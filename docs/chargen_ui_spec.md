@@ -253,9 +253,9 @@ arg1 == 98  → 0x5CCBF4: [0xB333C4].vtable[0x170]() → 0x526F00（リスト操
 | V-660-B1 | **close（v662）**。Main "Eyes" トグル（id 204）／Complexion スライダー（id 207）は **family に無く、HandleClick にメニュー側ハンドラも無い＝no menu handler**（`[0xB38FA0]` は HandleClick 内 0 参照）。**204 の toggle 値反転は widget 側の責務、207 は slider でドラッグ変更が正常**（HandleClick の不在とは独立）。family 全不一致は `0x5CDA11`（epilogue）で return（**Main 復帰ではない**）。family は **28**（26 tab + Random + Reset）で `static_assert(28)` は正しい | `[確定(命令)(negative)]` |
 | V-660-C1 | **close（v663）**。Race 説明文の受け先＝**pane `[0xB38F78]`("Race") × tile `[0xB38FB0]`("Race Description")**＝Race ページ text **id 212**。`0x5C7BA0` が `0x43534544`("DESC") を読み `0xFB4`(user6) へ `SetString`（フォールバック `0xA36430`=" "）。race 名は別 tile | `[確定(命令)]` |
 | V-664-2 | RACE **`ATTR`（16B）** レイアウト確定・実装済み: **16B = 男性 8u8 ＋ 女性 8u8**、`AttrIndex` 順 Strength..Luck（Oblivion.esm 15 レコード実測＋UESP 表一致）。`decodeRace` が populate（`RaceData::hasAttr`/`attrMale`/`attrFemale`）、`applyRace` が性別行を**代入**（#196/#204）。残: race 未選択時の戻し（#205） | `[確定]` |
-| V-664-3 | RACE に **starting-health フィールドが無い**（`RaceData.startingHealth` は幻）。プレイヤー HP の導出元（Endurance 由来か）と **真の base 値（属性 30 か 40 か）** は未計測 | `[未確定]` |
+| V-664-3 | **close（v636 / #200）**。プレイヤー HP の導出元は **Endurance**。level 1 の maxHealth = **2 × Endurance**（`fPCBaseHealthMult` 既定 2.0。`FUN_00548020` が `getAttr(5)`=Endurance に ×2.0）。NPC は別式 `(attr5+attr0) × fNPCAttributeHealthMult(0.5)`。**実装は #197**（`BASE_MAX_HEALTH=100` を式へ）。真の属性 base 値（30 か 40 か）は別途 | `[確定(命令)]` |
 
-**RE 待ち（ai-todo #179 に集約）**: `V-664-3`（HP 導出元・真の base 30 or 40）／morph・mesh 適用（`V-654-4` の残）。`V-664-2`（`ATTR` レイアウト）は解決済み（#196/#204）。health が揃うまで race 適用は **属性＋skill bonus＋spell に留まる**（§10.8）。
+**RE 待ち（ai-todo #179 に集約）**: morph・mesh 適用（`V-654-4` の残）。`V-664-2`（`ATTR` レイアウト）／`V-664-3`（HP 導出元＝2×Endurance）は解決済み（#196/#204/v636）。health の式は確定、実装は #197。
 
 ### V-649-1 の根拠（`[確定(命令)(negative)]`）
 
@@ -529,7 +529,7 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 - **適用順** `[方針]`: ①base へ revert（属性・skill・HP/MP/SP）②**RACE `ATTR` の base 属性を代入**（V-664-2。性別は `Player::isFemale()` で男性/女性行を選ぶ。`ATTR` 無しの race は 40 のまま）③race の skill bonus を加算（AV→skill は `Player::skillAvBindings()` の 1 表、AV 0x0C..0x20）④SPLO の spell を付与（**前 race の spell は除去**）⑤名前・raceFormID。**Gender トグルは race 適用の前に書く**（`applyRaceToPlayer` が `player.gender` で `ATTR` 行を選ぶ）。**gender 単独変更でも race を再適用**する（`chargen_commit.cpp`）。
 - **条件** `[方針]`: **race が変わったときだけ**（`raceChanged()`、原作 `0x51C090` no-op ガード）。同一 race の再適用は revert のため二重加算しない（host テストで固定）。
 - **RACE DATA skill bonus** `[確定(データ)]`: `DATA`（36B）byte0..13 = `7 × (int8 skillAV, int8 bonus)`（AV 0x0C..0x20、`0xFF`=未使用）。実測が既知値と一致（Redguard = Athletics/Blade/Blunt +10、HeavyArmor/LightArmor/Mercantile +5）。
-- **未配線** `[未確定]`: health（RACE に starting-health フィールドが無い＝`V-664-3`）と真の base 値（30 か 40 か）。属性（`V-664-2`）は配線済み。`Player::RaceBonus` は属性（`hasAttr`＋`attrs[8]`、性別選択済み）／skillBonuses／spells を運ぶ。
+- **未配線** `[未確定]`: health は **式が確定**（v636/#200: level 1 = 2 × Endurance）だが実装は #197（`BASE_MAX_HEALTH=100` を式へ）。真の属性 base 値（30 か 40 か）は別途。属性（`V-664-2`）は配線済み。`Player::RaceBonus` は属性（`hasAttr`＋`attrs[8]`、性別選択済み）／skillBonuses／spells を運ぶ。
 
 ### 10.9 Hair ページの toggle 214 Style / 215 Hair Color（v635 / ai-todo #201）`[確定(XML+命令)]`
 
