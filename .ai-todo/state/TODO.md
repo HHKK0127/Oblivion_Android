@@ -2,6 +2,8 @@
 
 ## Tasks
 
+- [ ] **#209** 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。 `#V-635-3` `#chargen` `#render`
+
 - [ ] **#208** host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_tail 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。 `#gotcha` `#harness`
 
 - [ ] **#207** 左右ヒットが「行の半分行」のヒューリスティックで原作の矢印矩形と不一致（211 Race / 214 Style / 215 Hair Color）。原作の race_template_toggle は left/_right の細い矢印矩形で ±1 を判定するが、port は pane_local_x >= row_width*0.5 で判定するため、行の中央（値表示の上）を叩いても値が変わる。矢印矩形の座標（race_template_toggle_left/_right の x/width）を XML から実測して合わせる。#206（min/max 供給と適用先）とは独立。 `#V-635-2` `#chargen`
@@ -43,7 +45,8 @@
 
 - [x] **#193** 【作製・高優先】nif-ffi の block_type_count を型名テーブル長に修正（実バグ）。nif_get_header_info が block_type_indices.len()（＝num_objects）を入れ、C++ shim が型名テーブルのループ回数に使っていた。86%（6896/8032）の実メッシュで型名を読み過ぎ空文字が並ぶ。lib.rs / nif_ffi.h ＋ C ABI の nobj!=ntyp テスト ＋ build_host_rust.sh の WSL ガード/--clean ＋ build_apk.sh ＋ gotchas #5-#7。commit cc556a80、実機 1 run PASS（chargen→commit→セル侵入、クラッシュ 0、blockTypes 81 行中 52 行が numBlocks!=blockTypes）。 `#bugfix` `#device` `#ffi` `#nif` (2026-11-28)
 
-- [ ] **#192** 【作製・高優先】nif-ffi の block_type_count を型名テーブル長に修正（実バグ）。nif_get_header_info が block_type_indices.len()（＝num_objects）を入れ、C++ shim が型名テーブルのループ回数に使っていた。86%（6896/8032）の実メッシュで型名を読み過ぎ空文字が並ぶ。lib.rs/  nif_ffi.h＋C ABI の nobj!=ntyp テスト＋build_host_rust.sh の WSL ガード/--clean＋build_apk.sh＋gotchas #5-#7。commit cc556a80、実機 1 run PASS（chargen→commit→セル侵入、クラッシュ 0、blockTypes 81 行中 52 行が numBlocks!=blockTypes）。 `#bugfix` `#device` `#ffi` `#nif`
+- [x] **#192** 【作製・高優先】nif-ffi の block_type_count を型名テーブル長に修正（実バグ）。nif_get_header_info が block_type_indices.len()（＝num_objects）を入れ、C++ shim が型名テーブルのループ回数に使っていた。86%（6896/8032）の実メッシュで型名を読み過ぎ空文字が並ぶ。lib.rs/  nif_ffi.h＋C ABI の nobj!=ntyp テスト＋build_host_rust.sh の WSL ガード/--clean＋build_apk.sh＋gotchas #5-#7。commit cc556a80、実機 1 run PASS（chargen→commit→セル侵入、クラッシュ 0、blockTypes 81 行中 52 行が numBlocks!=blockTypes）。 `#bugfix` `#device` `#ffi` `#nif` (2026-11-28)
+  > close（2026-11-28）。#193 の重複（本文が #193 と完全同一・同一 commit cc556a80）。#193 は close 済みのため、重複として閉じる。
 
 - [x] **#191** 【判断待ち・低優先】precheck の CN リストが日本語字 U+636E（「すえる」「すえおき」等で使う字）を誤検出する。CN_CHARS に U+636E が入っており（scripts/precheck.py:37 付近）、日本語文書で正当に使うと既定モードが FAIL、--all の baseline も押し上げる。STATE.md の該当行は allow-cn マーカーで回避済み。候補: (a) U+636E を CN_CHARS から除外し --all baseline を再測（日本語でも使う字のため『簡体字専用』の定義に反する） (b) 現状維持で都度 allow マーカー／言い換え。実測 2026-11-26: この誤検出で #189/#190 の文面を言い換えた。 `#approval` `#precheck` `#tooling` (2026-11-28)
   > 完了 2026-11-26: ユーザー裁定『除外』。CN_CHARS から U+636E を除去（88945c0f）。--audit を追加（CN_CHARS ∩ 常用漢字 を一覧。常用漢字は scripts/data/joyo_kanji.txt 2136 字、hiroshi-manabe/Joyo-Kanji-List 由来）。--all baseline を再測し 231→166（CN=163/FFFD=3/dotAV=0。U+636E の寄与は -51、tmp/re の RE 裁定文書に多用）。AGENTS に『除外判断のたびに --audit』を追記。
@@ -3799,11 +3802,6 @@
 
 ---
 
-## Task Metadata
-
-Task relationships and dependencies (managed by todo.ai tool).
-View with: `./todo.ai show <task-id>`
-
 <!-- TASK RELATIONSHIPS
 100:depends-on:98
 101:depends-on:97
@@ -3827,4 +3825,4 @@ View with: `./todo.ai show <task-id>`
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-28 22:42:14
+**ai-todo** | Last Updated: 2026-11-28 23:03:47
