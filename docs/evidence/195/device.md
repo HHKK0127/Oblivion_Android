@@ -44,3 +44,16 @@
 - **211 のマーカーが動かない（要修正候補）**: `RaceSexPanel::render()` は index cycler のマーカーを `Element.index` から描くが、**211 の index は `selected_race_index_` にあり `Element.index` は常に 0**。よって Race トグルのマーカーは選択が変わってもセル0のまま（説明文と race 名は正しく変わる）。修正案: `render()` で `RACE_TOGGLE_ID` だけ `selected_race_index_` / `raceCount()` を使う（2 行）。
 - **toggle widget の描画矩形が item 矩形と不一致（要調査）**: 実測で 214/215 の widget は x≈100..401（w≈301）、矢印高≈53。一方 `itemRectDevice` の計算は x=150.6, w=453, h=84。タップの当たり判定（`hitTestScreen`）は item 矩形側で正しく動く（row が一致）が、**描画側の位置/幅が合っていない**。`UIToggle` の `size`/`getAbsolutePosition()` のどこでずれるか未特定。
 - 実機で見えているのは placeholder の四角/バー（最終アートは後続）。
+
+## 追加修正: 211 のマーカー追従（2026-11-28・commit b8e51e00）
+
+上の「211 のマーカーが動かない」を修正。`toggleDisplayIndex`/`toggleDisplayCount` を追加し `render()` はこれを呼ぶだけ（211 は `selected_race_index_`/`raceCount()`、214/215 は `Element.index`/span）。host `RaceSexPanelTests 100/100`（新規 `[PASS] index cycler display: 211 follows the race state, 214 the descriptor`）。
+
+再ビルド（`BUILD SUCCESSFUL in 6m 34s`、APK mtime `2026-11-28 23:10:07`、端末 `lastUpdateTime=14:10:29`）→ 導入 → Race ページで確認:
+
+| 画像 | row1（211 Race）マーカー x |
+|---|---|
+| 初期（index0） | (127, 151) = 先頭セル |
+| 211 左タップ後（wrap） | **(351, 374) = 末尾セル** |
+
+説明文も Argonian → Imperial。**マーカーが選択に追従**することを実機で確認。残は `#209`（widget 描画矩形）。
