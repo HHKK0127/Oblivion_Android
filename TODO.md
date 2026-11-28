@@ -25,7 +25,8 @@
 - [x] **#201** #RE: 214 Style / 215 HairColor の扱いを確定する（bool 反転か index 巡回か）。docs/chargen_ui_spec.md §10 に 214/215 の記述は無く、巡回の記述は 211 Race のみ（§10.4「1 個のトグルで race を巡回選択」）。claims.md の「214/215 は index 巡回」は実装の無い仕様記述なので、決め打ちすると bool だった場合に逆の実装を積む。調べ方: 0xB39440 と同じ手順で 0x5CDF29 系の user0 読み手と、Race トグルの左右子（race_template_toggle_left/_right）に相当する子が 214/215 にあるかを XML と命令の両方で確認する。#199（トグルの ON/OFF の意味）と対。 `#214` `#215` `#RE` `#V-631-1b` `#chargen` (2026-11-28)
   > 裁定完了（v635 / 2026-11-28）。214/215 は bool 反転ではなく index 巡回（wrap）。決定打: Hair Color 適用 FUN_005c5f00 が user0 を [actor+0x8F0+idx*4] の添字に使う（bool では不成立）。XML race_template_toggle の user0 が <mod> で wrap（既定 user4=0/user5=1 のときだけ見かけ上 bool）。通知 dispatch FUN_005CC200 の 28 ブロックに 214/215 の行は 0 件（Hair は Red/Green/Blue/Length のみ）。Style=214 / HairColor=215（builder 生成順）。反映: tmp/re/v635_style_haircolor_ruling.md（新規）/ spec §10.9 追加 / §8 V-654-3 close（clamp→wrap に訂正）/ claims.md L54。次: #195 本体（UIToggle の index 化）。
 
-- [ ] **#200** #RE: health の定数確認 — Original Oblivion の health 式は maxHealth(level1)=2×Endurance（UESP で確定）だが、exe の係数（fHealth… 系）を命令で確認する。V-664-3 の実装前に必要（係数を推測で焼かない）。 `#RE` `#V-664-3` `#chargen`
+- [x] **#200** #RE: health の定数確認 — Original Oblivion の health 式は maxHealth(level1)=2×Endurance（UESP で確定）だが、exe の係数（fHealth… 系）を命令で確認する。V-664-3 の実装前に必要（係数を推測で焼かない）。 `#RE` `#V-664-3` `#chargen` (2026-11-28)
+  > close（2026-11-28 / v636）。PC base health（level 1）= Endurance × fPCBaseHealthMult。fPCBaseHealthMult の既定値は init thunk 実読で 2.0（実体 0xB37720、既定値リテラル 0xA379B4）。FUN_00548020 が `FILD [ESP+8]; FMUL [0xB37720]; JMP 0x9828C0`、呼び出し元 FUN_005222d0 @0x52263C が getAttr(5)=Endurance を渡す。属性名テーブル 0xA65B78.. で index5=Endurance を確認。NPC は別式 (attr5+attr0)×fNPCAttributeHealthMult(0.5)。詳細 tmp/re/v636_health_formula_ruling.md。
 
 - [ ] **#199** #RE: chargen トグル 4 つ（204 Eyes / 210 Gender / 214 Style / 215 HairColor）の ON/OFF の意味を確定する。何を変えるか（trait / モーフ / テクスチャ / 性別）。調べ方: 0xB39440（V-653-1）と同じ手順で 0x5CDF29 系の user0 読み手と HandleClick 0x5CC200 の該当分岐を追う。Eyes の反転実装はこれが無くても書けるが、期待値はこれで埋める。 `#RE` `#V-631-1b` `#chargen`
 
@@ -33,6 +34,7 @@
   > 2026-11-28 完了。ずれの向き＝『旧表が +1（実装が正しい）』で確定。実装 race_sex_panel.cpp の pane id（Main=0/Race=209/Hair=213/…/NoseTex=424）と docs/chargen_ui_spec.md §2・v634 が 3 者一致。旧表 Main=201 起点が誤り（Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 が全 20 pane に +1 で伝播。例外なし）。修正: ①STATE.md 3 箇所（直接編集）②両台帳 .ai-todo/state/TODO.md と TODO.md の #96 note 4 箇所（直接編集→accept_tamper 1 回→再読確認、2 台帳 IDENTICAL 復帰）③#198 description（modify_task）④tmp/re の v629/v631/v632/TODO_re49 に『旧値を消さず』v634 訂正ポインタ 1 行（値は不変、cd42d980）⑤session-memory.json に新規 1 件（append-only、bb684807）。再発防止は既存テスト『21 pane ids match spec §2』（kPaneId 全 21 件 = Main=0 + 20）が担保、外部契約の旨コメント追加。host ALL GREEN（EXIT=0）。旧値 grep の残りは訂正文脈/誤検出（Race∈Main=201 の 201 は要素 id）/append-only 台帳のみ。
 
 - [ ] **#197** docs/code 不一致③: game/player.h の BASE_MAX_HEALTH=100 と applyRace の maxHealth=BASE_MAX_HEALTH は、確定式 maxHealth(level1)=2×Endurance（Imperial=80/Argonian=60/Nord=100）と矛盾する。V-664-3 で式に置き換える。 `#V-664-3` `#chargen` `#docs-code-gap`
+  > 式確定（v636/#200）: level 1 の maxHealth = 2 × Endurance（fPCBaseHealthMult 既定 2.0）。実装: player.h の BASE_MAX_HEALTH=100 と applyRace の maxHealth=BASE_MAX_HEALTH を 2×Endurance へ。Imperial End40→80 / Argonian End30→60 / Nord End50→100。真の属性 base 値（30 か 40 か）は別（health 式には additive base 無し）。
 
 - [x] **#196** docs/code 不一致②: assets/esm_reader.h:702-709 の RaceData は attr を 7 個の uint8_t（Luck 無し・性別無し）で持つが、実測 ATTR は 16B = 男性 8 u8 + 女性 8 u8（順序 Str,Int,Wil,Agi,Spd,End,Per,Luck。Argonian/Imperial で UESP と完全一致）。V-664-2 で形を合わせる。 `#V-664-2` `#chargen` `#docs-code-gap` (2026-11-28)
   > 実装完了 commit 071b34e1（コード 7 ファイル）+ 33f84f36（STATE.md）。ATTR 16B を RaceData.attrMale/attrFemale[8] + attr(AttrIndex, bool female) で表現、decodeRace が populate（16B 未満は全体無視）、initializePlayerFromESM を {AttrIndex, 名前} 対応表 8 行（Luck 追加）に。host RaceDecodeTests 29/29・ALL GREEN。証拠はユニットテストのみ（呼び出し元 0 件の死コードのため実機/ golden 証拠なし）。
@@ -3803,6 +3805,11 @@
 
 ---
 
+## Task Metadata
+
+Task relationships and dependencies (managed by todo.ai tool).
+View with: `./todo.ai show <task-id>`
+
 <!-- TASK RELATIONSHIPS
 100:depends-on:98
 101:depends-on:97
@@ -3826,4 +3833,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-28 23:13:48
+**ai-todo** | Last Updated: 2026-11-28 23:18:59
