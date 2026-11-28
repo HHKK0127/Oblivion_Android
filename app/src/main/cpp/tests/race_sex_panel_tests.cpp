@@ -787,6 +787,37 @@ bool RaceSexPanelTests::runAllTests() {
             record("index cyclers (214/215): left/right step and wrap, checked unchanged",
                    ok, msg);
         }
+
+        // (k) index cycler display value (#195): 211 reads the race state
+        // (selectedRaceIndex/raceCount), 214 reads the descriptor index/span.
+        {
+            RaceSexPanel p;
+            p.init();
+            p.setAvailableRaces({{0x100, "Imperial", "d"}, {0x101, "Orc", "d"}});
+            const RaceSexPanel::Element* race = nullptr;
+            const RaceSexPanel::Element* style = nullptr;
+            for (const auto& e : p.elements()) {
+                if (e.id == RaceSexPanel::RACE_TOGGLE_ID) race = &e;
+                if (e.id == RaceSexPanel::STYLE_TOGGLE_ID) style = &e;
+            }
+            bool ok = race != nullptr && style != nullptr;
+            std::string msg;
+            if (ok) {
+                p.setSelectedRaceIndex(0);
+                ok = ok && p.toggleDisplayIndex(*race) == 0 &&
+                     p.toggleDisplayCount(*race) == p.raceCount();
+                p.setSelectedRaceIndex(p.raceCount() - 1);  // 211 follows the race
+                ok = ok && p.toggleDisplayIndex(*race) == p.raceCount() - 1;
+                p.setToggleRange(RaceSexPanel::STYLE_TOGGLE_ID, 0, 2);
+                ok = ok && p.toggleDisplayIndex(*style) ==
+                               p.toggleIndex(RaceSexPanel::STYLE_TOGGLE_ID) &&
+                     p.toggleDisplayCount(*style) == 3;
+            } else {
+                msg = "211/214 elements not found";
+            }
+            record("index cycler display: 211 follows the race state, 214 the descriptor",
+                   ok, msg);
+        }
     }
 
     // --- Random / Reset (spec §10.7; pure logic) ---

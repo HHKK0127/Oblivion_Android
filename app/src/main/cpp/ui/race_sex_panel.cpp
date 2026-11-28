@@ -795,9 +795,23 @@ void RaceSexPanel::render() {
         }
         if (!e.widget || !e.widget->isVisible()) continue;
         if (auto* toggle = dynamic_cast<UIToggle*>(e.widget.get())) {
-            toggle->renderIndex(e.index, e.index_max - e.index_min + 1);
+            toggle->renderIndex(toggleDisplayIndex(e), toggleDisplayCount(e));
         }
     }
+}
+
+int RaceSexPanel::toggleDisplayIndex(const Element& e) const {
+    // 211 Race keeps its index in selected_race_index_ (the toggle steps the race
+    // list); 214/215 keep it in the descriptor.
+    return e.id == RACE_TOGGLE_ID ? selected_race_index_ : e.index;
+}
+
+int RaceSexPanel::toggleDisplayCount(const Element& e) const {
+    if (e.id == RACE_TOGGLE_ID) {
+        const int n = raceCount();
+        return n > 0 ? n : 1;
+    }
+    return e.index_max - e.index_min + 1;
 }
 
 // ---------------------------------------------------------------------------

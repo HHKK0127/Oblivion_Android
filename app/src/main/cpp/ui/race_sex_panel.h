@@ -407,6 +407,13 @@ public:
     // widget holds no index). Everything else draws through UIPanel::render().
     void render() override;
 
+    // spec §10.9: what an index cycler draws. 211 Race's index lives in
+    // selected_race_index_ (not Element.index), so its display value/count come
+    // through these helpers; 214/215 read the descriptor. Kept out of render() so
+    // the host suite pins them without the GL stack.
+    int toggleDisplayIndex(const Element& e) const;
+    int toggleDisplayCount(const Element& e) const;
+
     // Device-space rectangle. The draw side and hitTestScreen() must share ONE
     // transform (canvas 1280x960 -> device via layoutScale() + race_window
     // origin), or a tap and its pixels drift apart.
