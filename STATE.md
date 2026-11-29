@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-11-29 — #197 gate ②（ロード再導出）＋ smoke ガード＋ health テスト追加
+
+- **裁定**: `loadGame` は `maxHealth` を生値で読むため、#197 以前のセーブは Endurance 6 でも maxHealth 80 のまま残る。全属性 read 後（health read の後）に `recomputeMaxHealth(false)` で再導出し、保存済み health は下方向のみクランプ（全快させない）。負値は `std::max(0, 2×Endurance)` で 0 床（ロードが生 int32 を食うため到達し得る）。
+- **単位（触った関数を限定）**: `save_manager.cpp`（`loadGame`/`restoreGameState` に各 1 行のみ）／`phase45_unit_tests.cpp`（Test 5.8）／`player.cpp`・`player.h`（`std::max`＋宣言コメント）／`race_sex_panel_tests.cpp`（health 3 本）／`run_smoke.sh`（guard）。`chargen_commit*`・`race_sex_panel*` 本体・`renderer.cpp` は不可触。
+- **実装**: ①`2eb07edb` smoke に dirty-tree fail-fast ガード（`git -c core.autocrlf=true`。WSL は CRLF worktree で全ファイル modified に見える罠を回避）／③`416dcdbe` `std::max(0,..)`＋health 3 本／②`d0efd0be` ロード再導出＋Test 5.8。golden `ae637318`／README `ea5ec397`。
+- **検証**: host `RaceSexPanelTests 108/108`・`Phase45UnitTests PASSED`（`Save_197HealthRederived` = 12/12, 80/50）・`HOST RUNNER ALL GREEN`。golden は linux-gnu で guard が `HEAD=d0efd0be / tree clean` を記録して採取、`compare_golden.py --require` = OK、差分は `maxHealth`/`health` の 2 行のみ。
+- **未確認**: 実機（Nord 100 / Argonian 60）、push（未）。
+- **起票（別単位）**: `renderer.cpp:1098` のデバッグ setAttribute が再計算しない／`chargen_commit.cpp:50-51` の stale コメント「Health is not wired yet」。
+
 ## 2026-11-29 — #197 maxHealth = 2 × Endurance（v636 の式を実装）
 
 - **実装**: `BASE_MAX_HEALTH = 2.0f * BASE_ATTRIBUTE`（=80、ATTR 無しのフォールバック）。`Player::recomputeMaxHealth()` = `maxHealth = 2 × Endurance; if (health > maxHealth) health = maxHealth;`。`resetAttributes()` の末尾と `applyRace()` の属性代入直後に呼ぶ。level 項は入れない（#200 の範囲外）。
