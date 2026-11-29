@@ -1158,6 +1158,54 @@ bool RaceSexPanelTests::runAllTests() {
             record("health: re-apply -> maxHealth stays 12 (no growth)",
                    h5.maxHealth == 12.0f,
                    "maxHealth=" + std::to_string(static_cast<int>(h5.maxHealth)));
+
+            // #197 increase direction: the same path must follow maxHealth UP,
+            // not only clamp it down. arg (Endurance 30 -> 60) then nord
+            // (Endurance 50 -> 100); health tracks the new maximum each step.
+            Player h6;
+            Player::RaceBonus arg30;
+            arg30.hasAttr = true;
+            arg30.attrs = {40, 40, 40, 40, 40, 30, 40, 40};  // Endurance 30 -> 60
+            h6.applyRace(arg30);
+            const bool up1 = (h6.maxHealth == 60.0f && h6.health == 60.0f);
+            Player::RaceBonus nord50;
+            nord50.hasAttr = true;
+            nord50.attrs = {40, 40, 40, 40, 40, 50, 40, 40};  // Endurance 50 -> 100
+            h6.applyRace(nord50);
+            const bool up2 = (h6.maxHealth == 100.0f && h6.health == 100.0f);
+            record("health: Endurance 30 -> 50 raises maxHealth and health (60 -> 100)",
+                   up1 && up2,
+                   "max=" + std::to_string(static_cast<int>(h6.maxHealth)) +
+                       " hp=" + std::to_string(static_cast<int>(h6.health)));
+
+            // #197 clamp path (refill=false): a caller that must not heal only
+            // clamps a current health that exceeds the new maximum.
+            Player h7;
+            h7.attributes.Endurance = 40;  // maxHealth 80
+            h7.health = 80.0f;
+            h7.attributes.Endurance = 20;  // new maxHealth 40
+            h7.recomputeMaxHealth(false);
+            record("health: refill=false clamps health to the new max (80 -> 40)",
+                   h7.maxHealth == 40.0f && h7.health == 40.0f,
+                   "max=" + std::to_string(static_cast<int>(h7.maxHealth)) +
+                       " hp=" + std::to_string(static_cast<int>(h7.health)));
+
+            // #197 boundary: Endurance 0 yields maxHealth 0 and health 0. This is
+            // NOT a death transition (takeDamage logs death only when health
+            // crosses from >=1.0 to 0), so no death fires here. A corrupt save
+            // can carry a negative Endurance; it is floored at 0, same result.
+            Player h8;
+            h8.attributes.Endurance = 0;
+            h8.recomputeMaxHealth(true);
+            const bool zero = (h8.maxHealth == 0.0f && h8.health == 0.0f);
+            Player h9;
+            h9.attributes.Endurance = -5;
+            h9.recomputeMaxHealth(true);
+            const bool negative = (h9.maxHealth == 0.0f && h9.health == 0.0f);
+            record("health: Endurance 0 and negative floor to maxHealth 0 / health 0",
+                   zero && negative,
+                   "zero=" + std::to_string(static_cast<int>(h8.maxHealth)) +
+                       " neg=" + std::to_string(static_cast<int>(h9.maxHealth)));
         }
 
         // Player::isFemale() is the single 0/1 test (V-631-1b inversion guard).

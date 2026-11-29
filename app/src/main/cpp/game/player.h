@@ -199,10 +199,11 @@ struct Player {
     // the same race does not double a bonus, and a different race leaves nothing
     // behind (the previous race's spells are removed first).
     void applyRace(const RaceBonus& rb);
-    // Derive maxHealth from Endurance (v636/#197: 2 × Endurance). refill=true
-    // sets health = maxHealth (chargen: a new character is at full health);
-    // refill=false only clamps a current health that exceeds the new max (a
-    // mid-game Endurance change). BASE_MAX_HEALTH is the no-race fallback.
+    // Derive maxHealth from Endurance (v636/#197: 2 × Endurance, floored at 0).
+    // refill=true sets health = maxHealth (chargen: a new character is at full
+    // health); refill=false only clamps a current health that exceeds the new
+    // max (the save load path re-derives without healing). BASE_MAX_HEALTH is
+    // the no-race fallback.
     void recomputeMaxHealth(bool refill);
     // Spell FormIDs granted by the last applyRace() (tests / callers).
     const std::vector<uint32_t>& raceGrantedSpells() const { return race_granted_spells_; }

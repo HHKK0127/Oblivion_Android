@@ -174,7 +174,10 @@ void Player::recomputeMaxHealth(bool refill) {
     // v636/#197: maxHealth(level 1) = 2 × Endurance (fPCBaseHealthMult = 2.0).
     // The level term (fStatsHealthLevelMult) is out of scope; a race without ATTR
     // keeps Endurance = BASE_ATTRIBUTE, so this equals BASE_MAX_HEALTH.
-    maxHealth = 2.0f * static_cast<float>(attributes.Endurance);
+    // Endurance is floored at 0: the save load path feeds a raw int32, so a
+    // corrupt save can carry a negative value, and a negative max would push
+    // health negative through the clamp below.
+    maxHealth = static_cast<float>(std::max(0, 2 * attributes.Endurance));
     if (refill || health > maxHealth) health = maxHealth;
 }
 
