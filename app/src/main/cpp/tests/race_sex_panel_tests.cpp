@@ -1112,6 +1112,54 @@ bool RaceSexPanelTests::runAllTests() {
                "Str=" + std::to_string(t.attributes.Strength) +
                    " Luck=" + std::to_string(t.attributes.Luck));
 
+        // v636/#197: maxHealth = 2 × Endurance; health clamps down to it.
+        {
+            Player h;  // base Endurance 40 -> 80
+            record("health: base Endurance 40 -> maxHealth 80",
+                   h.maxHealth == 80.0f && h.maxHealth == Player::BASE_MAX_HEALTH,
+                   "maxHealth=" + std::to_string(static_cast<int>(h.maxHealth)));
+
+            Player::RaceBonus r2;
+            r2.hasAttr = true;
+            r2.attrs = {1, 2, 3, 4, 5, 6, 7, 8};  // Endurance (index 5) = 6
+            Player h2;
+            h2.applyRace(r2);
+            record("health: race ATTR Endurance 6 -> maxHealth 12",
+                   h2.maxHealth == 12.0f && h2.health == 12.0f,
+                   "maxHealth=" + std::to_string(static_cast<int>(h2.maxHealth)));
+
+            Player h3;
+            Player::RaceBonus r3;  // hasAttr=false -> Endurance stays 40
+            h3.applyRace(r3);
+            record("health: no ATTR -> maxHealth 80 (BASE_MAX_HEALTH)",
+                   h3.maxHealth == 80.0f,
+                   "maxHealth=" + std::to_string(static_cast<int>(h3.maxHealth)));
+
+            // Endurance falls (Nord 50 -> Argonian 30): health clamps to the new max.
+            Player h4;
+            Player::RaceBonus nord;
+            nord.hasAttr = true;
+            nord.attrs = {40, 40, 40, 40, 40, 50, 40, 40};  // Endurance 50 -> 100
+            h4.applyRace(nord);
+            const bool nord100 = (h4.maxHealth == 100.0f);
+            Player::RaceBonus arg;
+            arg.hasAttr = true;
+            arg.attrs = {40, 40, 40, 40, 40, 30, 40, 40};  // Endurance 30 -> 60
+            h4.applyRace(arg);
+            const bool clamped = (h4.maxHealth == 60.0f && h4.health == 60.0f);
+            record("health: Endurance 50 -> 30 clamps health to the new max", nord100 && clamped,
+                   "max=" + std::to_string(static_cast<int>(h4.maxHealth)) +
+                       " hp=" + std::to_string(static_cast<int>(h4.health)));
+
+            // Re-applying the same race does not grow maxHealth.
+            Player h5;
+            h5.applyRace(r2);
+            h5.applyRace(r2);
+            record("health: re-apply -> maxHealth stays 12 (no growth)",
+                   h5.maxHealth == 12.0f,
+                   "maxHealth=" + std::to_string(static_cast<int>(h5.maxHealth)));
+        }
+
         // Player::isFemale() is the single 0/1 test (V-631-1b inversion guard).
         Player g2;
         g2.gender = 0;

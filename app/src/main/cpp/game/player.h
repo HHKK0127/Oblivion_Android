@@ -56,7 +56,10 @@ struct Player {
     // Panel and Legacy paths cannot drift apart.
     static constexpr int BASE_ATTRIBUTE = 40;
     static constexpr int BASE_SKILL = 10;
-    static constexpr float BASE_MAX_HEALTH = 100.0f;
+    // 2 × BASE_ATTRIBUTE: the ATTR-less fallback max health. A race with ATTR
+    // derives 2 × Endurance (v636/#197, fPCBaseHealthMult = 2.0); this constant
+    // is only what an actor with no race/ATTR (Endurance = BASE_ATTRIBUTE) gets.
+    static constexpr float BASE_MAX_HEALTH = 2.0f * BASE_ATTRIBUTE;
     static constexpr float BASE_MAX_MAGICKA = 100.0f;
     static constexpr float BASE_MAX_STAMINA = 100.0f;
 
@@ -196,6 +199,10 @@ struct Player {
     // the same race does not double a bonus, and a different race leaves nothing
     // behind (the previous race's spells are removed first).
     void applyRace(const RaceBonus& rb);
+    // Derive maxHealth from Endurance (v636/#197: 2 × Endurance) and clamp the
+    // current health to it. Called by resetAttributes() and by applyRace() after
+    // the attributes are final; BASE_MAX_HEALTH is only the no-race fallback.
+    void recomputeMaxHealth();
     // Spell FormIDs granted by the last applyRace() (tests / callers).
     const std::vector<uint32_t>& raceGrantedSpells() const { return race_granted_spells_; }
 

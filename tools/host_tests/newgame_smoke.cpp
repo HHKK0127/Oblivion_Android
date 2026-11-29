@@ -171,6 +171,10 @@ int main(int argc, char** argv) {
     o << "  \"raceApplied\": " << (res.raceApplied ? "true" : "false") << ",\n";
     o << "  \"pageCount\": " << RaceSexPanel::PAGE_COUNT << ",\n";
     o << "  \"itemCount\": " << itemTotal << ",\n";
+    // v636/#197: maxHealth = 2 × Endurance (health is the current HP, clamped to
+    // maxHealth). Pinned here so a health-formula change is visible to CI.
+    o << "  \"maxHealth\": " << f6(player.maxHealth) << ",\n";
+    o << "  \"health\": " << f6(player.health) << ",\n";
 
     const auto& a = player.attributes;
     o << "  \"attributes\": {\n";
