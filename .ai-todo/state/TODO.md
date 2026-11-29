@@ -2,13 +2,18 @@
 
 ## Tasks
 
+- [ ] **#211** #206 の適用先: actor 側の受け皿を作る。[+0x870]（hair mesh 選択、FUN_005c5b00）/ [+0x88C]（HairColor 値、FUN_005cdef0 が user0 をキャッシュ）+ [+0x8F0+idx*4]（16 件の色パレット、FUN_005c5f00 が user0 で添字）。#199 の Eyes [+0x87C] と同じ設計なので相互参照を張る。片方で決めたフィールド形をもう片方が使う。 `#V-635-1` `#chargen` `#player`
+
+- [ ] **#210** #206 の Style 暫定を消す: RACE の hair リスト（ESM HNAM）を parse し、性別ごとの hair style 件数を出す。原典: FUN_005c7ba0 の Style max = [race+0xE8]+0x8C のリンクリストを FUN_0051fe80（[node+0x48]&1）と FUN_0051ffd0（[node+0x48]&(2|4)、FUN_00519d20() の 0/1 で分岐）で数えた件数 − 1。併せて iHairColor00..15（16 件の RGB パック整数）を GameSetting から読む。#196 と同じ形（タグ経由・陰性対照つき）。完了で 214 の暫定 0..1 を実値へ。 `#RE` `#V-635-1` `#chargen` `#esm`
+
 - [ ] **#209** 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。 `#V-635-3` `#chargen` `#render`
 
 - [ ] **#208** host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_tail 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。 `#gotcha` `#harness`
 
 - [ ] **#207** 左右ヒットが「行の半分行」のヒューリスティックで原作の矢印矩形と不一致（211 Race / 214 Style / 215 Hair Color）。原作の race_template_toggle は left/_right の細い矢印矩形で ±1 を判定するが、port は pane_local_x >= row_width*0.5 で判定するため、行の中央（値表示の上）を叩いても値が変わる。矢印矩形の座標（race_template_toggle_left/_right の x/width）を XML から実測して合わせる。#206（min/max 供給と適用先）とは独立。 `#V-635-2` `#chargen`
 
-- [ ] **#206** #RE: 214 Style / 215 Hair Color の min/max 供給元（Style のメッシュ数・Hair Color の色数）と適用先（[+0x870] / [+0x88C] / [+0x8F0]）を確定する。v635 で index 巡回（wrap）と確定済みだが、範囲の実値と適用先は未確定（V-635-1）。ESM に無い可能性が高く BSA 側の調査になる。#199 とは独立（混ぜると膨らむ）。 `#RE` `#V-635-1` `#chargen`
+- [x] **#206** #RE: 214 Style / 215 Hair Color の min/max 供給元（Style のメッシュ数・Hair Color の色数）と適用先（[+0x870] / [+0x88C] / [+0x8F0]）を確定する。v635 で index 巡回（wrap）と確定済みだが、範囲の実値と適用先は未確定（V-635-1）。ESM に無い可能性が高く BSA 側の調査になる。#199 とは独立（混ぜると膨らむ）。 `#RE` `#V-635-1` `#chargen` (2026-11-29)
+  > close（範囲実装まで）。RE裁定: min/max は XML/INI ではなくコード供給（FUN_005c7ba0 の Tile::UpdateFloat(0xFB2=user4,min)/(0xFB3=user5,max)）。215 Hair Color = 0..15（定数、16 色パレット iHairColor00..15、[0xa468fc]=0x41700000=15.0f）→ 実装済み（build_hair の setToggleRange）。214 Style = 0..(race の hair リスト長 − 1)（[race+0xE8]+0x8C のリンクリストを FUN_0051fe80/FUN_0051ffd0 で数える。ESM HNAM）→ 未 parse のため暫定 0..1、実値はチケット #210。適用先 [+0x870]/[+0x88C]/[+0x8F0] は actor 受け皿なし → チケット #211（#199 Eyes [+0x87C] と相互参照）。[+0x8F0]=16 件、FUN_005ca010 の 0x5CA1EA がビルド時充填。検証: host RaceSexPanelTests 109/109（(l) 追加）、ALL GREEN。注意: 215 は範囲 16 でも色未適用で見た目不変。
 
 - [ ] **#205** 【作製・低優先・既存穴（非退行）】chargen::commit の race 適用ガード `npcMgr && player.raceFormID` により、race を未選択（raceFormID=0）に戻すと applyRaceToPlayer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。 `#V-664-2` `#chargen`
 
@@ -3834,4 +3839,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-29 15:51:42
+**ai-todo** | Last Updated: 2026-11-29 16:45:57
