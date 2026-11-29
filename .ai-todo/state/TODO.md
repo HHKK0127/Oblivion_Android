@@ -33,13 +33,14 @@
 - [x] **#198** 【作製・低優先・close】docs/code 不一致④: 旧 pane id 表（v629/v631/v632 の RE ノート。Main=201/Race=210/…/NoseTex=425）は **全 pane が +1 ずれ**（実装・`docs/chargen_ui_spec.md §2`・v634 の 3 者一致が正典。Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 の差が以降に +1 で伝播）。`STATE.md`（3 箇所）と両台帳（`.ai-todo/state/TODO.md` / `TODO.md`）を「旧→新」形式＋訂正マーカー（参照先 `docs/chargen_ui_spec.md §2`、補助 v634）に直した。再発防止に `race_sex_panel_tests.cpp` へ pane_ids_ 全 21 件（Main=0＋20）の期待値固定テストを追加。 `#ai-todo` `#chargen` `#docs-code-gap` (2026-11-29)
   > 2026-11-28 完了。ずれの向き＝『旧表が +1（実装が正しい）』で確定。実装 race_sex_panel.cpp の pane id（Main=0/Race=209/Hair=213/…/NoseTex=424）と docs/chargen_ui_spec.md §2・v634 が 3 者一致。旧表 Main=201 起点が誤り（Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 が全 20 pane に +1 で伝播。例外なし）。修正: ①STATE.md 3 箇所（直接編集）②両台帳 .ai-todo/state/TODO.md と TODO.md の #96 note 4 箇所（直接編集→accept_tamper 1 回→再読確認、2 台帳 IDENTICAL 復帰）③#198 description（modify_task）④tmp/re の v629/v631/v632/TODO_re49 に『旧値を消さず』v634 訂正ポインタ 1 行（値は不変、cd42d980）⑤session-memory.json に新規 1 件（append-only、bb684807）。再発防止は既存テスト『21 pane ids match spec §2』（kPaneId 全 21 件 = Main=0 + 20）が担保、外部契約の旨コメント追加。host ALL GREEN（EXIT=0）。旧値 grep の残りは訂正文脈/誤検出（Race∈Main=201 の 201 は要素 id）/append-only 台帳のみ。
 
-- [ ] **#197** docs/code 不一致③: game/player.h の BASE_MAX_HEALTH=100 と applyRace の maxHealth=BASE_MAX_HEALTH は、確定式 maxHealth(level1)=2×Endurance（Imperial=80/Argonian=60/Nord=100）と矛盾する。V-664-3 で式に置き換える。 `#V-664-3` `#chargen` `#docs-code-gap`
+- [x] **#197** docs/code 不一致③: game/player.h の BASE_MAX_HEALTH=100 と applyRace の maxHealth=BASE_MAX_HEALTH は、確定式 maxHealth(level1)=2×Endurance（Imperial=80/Argonian=60/Nord=100）と矛盾する。V-664-3 で式に置き換える。 `#V-664-3` `#chargen` `#docs-code-gap` (2026-11-29)
   > 式確定（v636/#200）: level 1 の maxHealth = 2 × Endurance（fPCBaseHealthMult 既定 2.0）。実装: player.h の BASE_MAX_HEALTH=100 と applyRace の maxHealth=BASE_MAX_HEALTH を 2×Endurance へ。Imperial End40→80 / Argonian End30→60 / Nord End50→100。真の属性 base 値（30 か 40 か）は別（health 式には additive base 無し）。
   > gate ② landing（push 前）。loadGame/restoreGameState が maxHealth を生値で読むため #197 以前のセーブが陳腐化（Endurance 6 でも maxHealth 80）する問題を修正。
   > - 実装: 全属性 read 後に recomputeMaxHealth(false)（再導出のみ・保存 health は下方向 clamp）。maxHealth = std::max(0, 2×Endurance)（負値 0 床）。
   > - commits: 2eb07edb(smoke guard) / 416dcdbe(health 3 本) / d0efd0be(load 再導出+Test 5.8) / ae637318(golden) / ea5ec397(README) / c48dc814(STATE) / 6fd7c170(spec §10.8)。
   > - 検証: host RaceSexPanel 108/108・Phase45 PASSED（Save_197HealthRederived=12/12, 80/50）・ALL GREEN。golden は linux-gnu（HEAD=d0efd0be/tree clean）で maxHealth 12/health 12、compare_golden --require OK。
   > - 残: 実機 Nord 100 / Argonian 60（push 後）。未達なら reopen。
+  > 実機達（2026-11-29, emulator-5554 / 1280x960 / density240 / rot1）。run1 Nord: race=0x000224FD hp=100/100 str=50 end=50。run2 Argonian(fresh, force-stop): race=0x00023FE9 hp=60/60 str=40 end=30（end=30 で ATTR 裏取り、別 formID）。APK mtime 15:43:42 > ビルド開始 15:36:38。証拠 docs/evidence/197/device.md（commit 55412e01）。限界: 1 セッション内の Nord→Argonian 切替は踏めない（commit 後に chargen が閉じ、console 文字入力 JNI 無し）。遷移の追従は host テスト（refills 50->30 / raises 30->50）が押さえる。
 
 - [x] **#196** docs/code 不一致②: assets/esm_reader.h:702-709 の RaceData は attr を 7 個の uint8_t（Luck 無し・性別無し）で持つが、実測 ATTR は 16B = 男性 8 u8 + 女性 8 u8（順序 Str,Int,Wil,Agi,Spd,End,Per,Luck。Argonian/Imperial で UESP と完全一致）。V-664-2 で形を合わせる。 `#V-664-2` `#chargen` `#docs-code-gap` (2026-11-29)
   > 実装完了 commit 071b34e1（コード 7 ファイル）+ 33f84f36（STATE.md）。ATTR 16B を RaceData.attrMale/attrFemale[8] + attr(AttrIndex, bool female) で表現、decodeRace が populate（16B 未満は全体無視）、initializePlayerFromESM を {AttrIndex, 名前} 対応表 8 行（Luck 追加）に。host RaceDecodeTests 29/29・ALL GREEN。証拠はユニットテストのみ（呼び出し元 0 件の死コードのため実機/ golden 証拠なし）。
@@ -3833,4 +3834,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-29 13:47:26
+**ai-todo** | Last Updated: 2026-11-29 15:51:42
