@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-11-29 — #199 RE裁定（Eyes = index cycler）＋ 204 を bool→index に訂正
+
+- **裁定（[部分確定]）**: `[+0x87C]` は Eyes の選択値キャッシュ。`FUN_005c7ba0` が Eyes 要素（ラベル `[0xB38F90]`=sEyes、ページ `[0xB38F70]`=sMain）に `PUSH 0xFB2`(min 0 @`0x5C7F59`) / `PUSH 0xFB3`(max = 眼リスト件数−1、`FILD [ESP+0x24]`=`EBP−1` @`0x5C7FBC`) を設定 → **bool ではなく index 巡回**。`[+0x87C]` の write×3 はすべて 0 リセット（`0x5C7BFF`/`0x5C7D84`/`0x5C7E0F`）、read は `FUN_005c9980`（tile 値と比較→適用→`FUN_005c91e0` で顔再構築）。眼 = **TESEyes フォーム**（`[0xB33A98]+0x3C`、`[node+0x28]` を `Characters\Eyes\EyeDefault.dds`=`0xA549D8` と strcmp）。
+- **実装**: `race_sex_panel.cpp` の `handleClick`（204 は consume のみ、**210 のみ反転**）／`render()` に 204／`doReset()` で 204 の index を 0／`build_main()` に `setToggleRange(EYES_TOGGLE_ID,0,1)`（暫定＋`#210` 注記）。`renderer.cpp` の `onTouchEvent` 当該分岐に `EYES_TOGGLE_ID` を追加（触ったのはこの分岐のみ）。
+- **検証**: host `RaceSexPanelTests 111/111`（204 の consume・index 巡回 wrap・checked 不変・Reset で index 0、210 のみ反転。既存の「204 unconsumed」を consume に更新）、`HOST RUNNER ALL GREEN`。`syntax_check_ui` OK（renderer.cpp 含む 6 TU）。
+- **起票**: チケット `#210`（眼リストの述語＝性別/playable と件数 ＋ ESM `HNAM`/`iHairColor00..15`）／チケット `#211`（Player の眼フィールド `[+0x87C]` の受け皿、`#199` 相互参照）。
+- **反映**: spec §10.6/§10.9・claims L54。
+- **未確認**: 実機。裁定の格は [部分確定]（XML `user4`/`user5` 実値が未読）。範囲は暫定 0..1。
+
 ## 2026-11-29 — #206 RE裁定（min/max 供給元）＋ Hair 範囲実装（215=15、214 暫定）
 
 - **裁定（供給元 = コード）**: min/max は XML 既定（0/1）ではなく、chargen メニュービルダー `FUN_005c7ba0` が `Tile::UpdateFloat(0xFB2=user4, min)` / `(0xFB3=user5, max)` で供給する。INI/ESM から直接読まない。`(min,max)` の対は 5 つ。
