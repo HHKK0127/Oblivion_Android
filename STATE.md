@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-11-29 — #197 maxHealth = 2 × Endurance（v636 の式を実装）
+
+- **実装**: `BASE_MAX_HEALTH = 2.0f * BASE_ATTRIBUTE`（=80、ATTR 無しのフォールバック）。`Player::recomputeMaxHealth()` = `maxHealth = 2 × Endurance; if (health > maxHealth) health = maxHealth;`。`resetAttributes()` の末尾と `applyRace()` の属性代入直後に呼ぶ。level 項は入れない（#200 の範囲外）。
+- **Legacy は定数経由のみ**: `ui_character_creation.cpp` は編集しない。`Player().maxHealth`（=80）を読む。Legacy は ATTR を適用しないので Endurance は 40 のまま＝2×40=80 と一致。導出させるのは ATTR 適用を Legacy に入れるとき（#202 側）。
+- **golden**: `newgame_smoke.cpp` に `maxHealth`/`health` の 2 キーを追加（キーが無いと CI が #197 を一切見ない）。golden を再採取（linux-gnu）。TestRaceA の Endurance（ATTR index 5）= 6 → maxHealth 12 / health 12。
+- **検証**: host `RaceSexPanelTests 105/105`（新規 5 件＝40→80 / ATTR 6→12 / ATTR 無し 80 / 下げ切替 clamp / 2 回適用で不増）、`HOST RUNNER ALL GREEN`。実機は Nord 100 / Argonian 60（clamp）。
+- **限界**: health は clamp のみで refill しない（`resetAttributes` が base で 80 に clamp するため、満タンから Nord を選ぶと health は 80 になる）。chargen で満タンにしたいなら属性代入後に `health = maxHealth` を足す（要判断）。
+
+
 ## 2026-11-28 — #195 実機確認（Hair 214/215・Race 211）＋ 台帳 close 3 件
 
 - **実機（emulator-5554 / `wm 1280x960` / density 240 / rotation 1）**: APK 再ビルド（`BUILD SUCCESSFUL in 9m 55s`、mtime 22:27:00、端末 `lastUpdateTime` 13:27:31＝ホスト 22:27 相当）。証拠 `docs/evidence/195/`。
