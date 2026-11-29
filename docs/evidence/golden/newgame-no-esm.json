@@ -6,6 +6,8 @@
   "raceApplied": true,
   "pageCount": 21,
   "itemCount": 118,
+  "maxHealth": 12.000000,
+  "health": 12.000000,
   "attributes": {
     "Strength": 1,
     "Intelligence": 2,
