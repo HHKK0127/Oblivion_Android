@@ -544,7 +544,10 @@ public:
     // soft keyboard attaches only while the creation panel is up on its NAME
     // tab, and the typed text as it arrives (RE task #123: realtime write).
     bool isCharacterNameInputActive() const;
-    void setCharacterName(const std::string& name);
+    // Applies a name typed into the shared Android sink and returns the string
+    // the field actually accepted (the Panel drops an over-wide name), so the
+    // caller can mirror the result back into its EditText.
+    std::string setCharacterName(const std::string& name);
     void handleOptionsCategoryRequest(OptionsUI::Category category);
     void pumpAudioOptions();
     void pumpGameplayOptions();

@@ -9076,8 +9076,11 @@ void Renderer::startGame() {
 }
 
 bool Renderer::isCharacterNameInputActive() const {
-    // Mirror the render gate: the keyboard belongs to the legacy NAME tab only.
-    return isLegacyChargenActive() && characterCreationUI->isNameInputActive();
+    // The keyboard belongs to whichever chargen UI is active: Legacy while its
+    // NAME tab is open, the Panel while race_name (id 10) is the armed text
+    // field (spec §10.1). The two are mutually exclusive by construction.
+    return (isLegacyChargenActive() && characterCreationUI->isNameInputActive()) ||
+           (isPanelChargenActive() && raceSexPanel->isNameInputActive());
 }
 
 void Renderer::setChargenUi(ChargenUi ui) {
@@ -9155,12 +9158,11 @@ void Renderer::setChargenUi(ChargenUi ui) {
             // spec §10.1: race_name shows the player's current name.
             //
             // The original compares the entered name against the saved name
-            // [0xB39440] (spec §10.3; V-653-1 still unresolved). Using the
-            // player's current name as the stand-in made Done always read as
-            // "unchanged" on New Game (and the panel has no name input to change
-            // it), so Done could never commit. Seed only the display name and
-            // leave the comparison target empty; an empty player_name_ would be
-            // rejected as Empty, so default it to a placeholder.
+            // [0xB39440] (spec §10.3; V-653-1 still unresolved), which is empty
+            // on a New Game, so "unchanged" cannot fire there. Seed only the
+            // display name and leave the comparison target empty; an empty
+            // player_name_ would be rejected as Empty, so default it to a
+            // placeholder (the IME overwrites it once race_name is tapped, #181).
             raceSexPanel->setPlayerName(player->name.empty() ? std::string("Adventurer")
                                                              : player->name);
             raceSexPanel->setCurrentName(std::string());
@@ -9183,16 +9185,33 @@ void Renderer::setChargenUi(ChargenUi ui) {
     chargenUi_ = ui;
 }
 
-void Renderer::setCharacterName(const std::string& name) {
+std::string Renderer::setCharacterName(const std::string& name) {
     // The Android side already gates on ownership, but the sink is shared with
     // the debug console, so refuse the write here too rather than letting a
     // stray call blank the field while another panel owns the keyboard.
     if (!isCharacterNameInputActive()) {
-        return;
+        return name;  // no owner: no-op
     }
-    if (characterCreationUI) {
+    if (isLegacyChargenActive() && characterCreationUI) {
         characterCreationUI->setPlayerName(name);
+        return name;
     }
+    // spec §10.1: the Panel's race_name is the field, so the live write lands in
+    // player_name_ (the next applyLayout paints it on the label). The panel drops
+    // a name wider than race_name's wrapwidth (425) - 5 = 420 px (FUN_0057de00),
+    // so return what the field now holds: the Android side mirrors it back into
+    // the shared EditText and drops the same keystroke.
+    if (isPanelChargenActive() && raceSexPanel) {
+        // Measure with the label's own font (Roboto, the MenuTextComponent
+        // default) at scale 1.0: the result is in canvas units, the same units as
+        // NAME_MAX_WIDTH, because the label draws at layoutScale(). 0 means the
+        // font metrics are not loaded yet, which must not reject.
+        const float width =
+            textRenderer ? textRenderer->getTextWidth(name, 1.0f, FontType::Roboto) : 0.0f;
+        raceSexPanel->trySetPlayerName(name, width);
+        return raceSexPanel->playerName();
+    }
+    return name;
 }
 
 bool Renderer::handleOptionsKey(int keyCode) {
