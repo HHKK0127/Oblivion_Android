@@ -789,6 +789,67 @@ void Phase45UnitTests::testSaveManager() {
                ok ? "captureGameState/restoreGameState keep magicka separate from stamina"
                   : "capture/restore magicka mismatch", dt);
     }
+
+    // Test 5.8: #197 - a loaded save re-derives maxHealth from Endurance.
+    // A pre-#197 save stored maxHealth as a literal (80) that is stale once a
+    // race ATTR applies (Endurance 6 -> maxHealth 12); loadGame must re-derive
+    // it. The saved health is preserved and clamped down only, never refilled.
+    {
+        float t0 = getTimeMs45();
+        const uint32_t slot = SaveSlotManager::QUICK_SAVE_SLOT;
+
+        WorldManager wm;
+        PlayerController pc;
+        bool setupOk = pc.initialize(&wm);
+
+        SaveManager mgr;
+        bool initOk = mgr.initialize();
+        mgr.setPlayerController(&pc);
+        mgr.setWorldManager(&wm);
+
+        bool caseA = false;
+        bool caseB = false;
+        if (setupOk && initOk) {
+            auto player = pc.getPlayer();
+            if (player) {
+                // Case A: pre-#197 bytes for a race ATTR (Endurance 6, stored
+                // maxHealth 80). Load must re-derive maxHealth = 12 and clamp
+                // the saved health (80) down to it.
+                player->attributes.Endurance = 6;
+                player->maxHealth = 80.0f;
+                player->health = 80.0f;
+                if (mgr.saveGame(slot, "Pre197HealthA")) {
+                    player->attributes.Endurance = 40;
+                    player->maxHealth = 1.0f;
+                    player->health = 1.0f;
+                    if (mgr.loadGame(slot)) {
+                        caseA = (player->maxHealth == 12.0f && player->health == 12.0f);
+                    }
+                }
+
+                // Case B: Endurance 40 with a mid-health save. maxHealth stays 80
+                // and the saved health 50 is preserved (a load never heals).
+                player->attributes.Endurance = 40;
+                player->maxHealth = 80.0f;
+                player->health = 50.0f;
+                if (mgr.saveGame(slot, "Pre197HealthB")) {
+                    player->health = 1.0f;
+                    if (mgr.loadGame(slot)) {
+                        caseB = (player->maxHealth == 80.0f && player->health == 50.0f);
+                    }
+                }
+            }
+        }
+
+        mgr.deleteSave(slot);
+        pc.cleanup();
+
+        bool ok = setupOk && initOk && caseA && caseB;
+        float dt = getTimeMs45() - t0;
+        record("Save_197HealthRederived", ok,
+               ok ? "load re-derives maxHealth and keeps saved health (12/12, 80/50)"
+                  : "maxHealth not re-derived on load", dt);
+    }
 }
 
 // ============================================================================

@@ -494,6 +494,13 @@ bool SaveManager::loadGame(uint32_t slotIndex) {
                 player->attributes.Personality = reader.readInt32();
                 player->attributes.Luck = reader.readInt32();
 
+                // #197: maxHealth is derived from Endurance, not stored
+                // authoritatively. Re-derive it now that every attribute is read
+                // (a pre-#197 save can carry a stale maxHealth, e.g. 80 for
+                // Endurance 6). refill=false keeps the saved health and only
+                // clamps it down, so a load never heals the player.
+                player->recomputeMaxHealth(false);
+
                 // Physics state
                 player->isOnGround = reader.readBool();
                 player->speed = reader.readFloat();
@@ -1101,6 +1108,9 @@ bool SaveManager::restoreGameState(const GameState& state) {
             player->maxMagicka = state.playerStatus.maxMana;
             player->stamina = state.playerStatus.stamina;
             player->maxStamina = state.playerStatus.maxStamina;
+            // #197: re-derive maxHealth from the player's Endurance (attributes
+            // are not part of GameState). refill=false clamps only.
+            player->recomputeMaxHealth(false);
             playerController_->setPosition(state.playerPosition);
         }
     }
