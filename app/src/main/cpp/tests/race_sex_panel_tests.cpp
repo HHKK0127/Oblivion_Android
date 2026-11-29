@@ -818,6 +818,51 @@ bool RaceSexPanelTests::runAllTests() {
             record("index cycler display: 211 follows the race state, 214 the descriptor",
                    ok, msg);
         }
+
+        // (l) built-in range (ticket #206): the builder supplies the index range
+        // itself (FUN_005c7ba0), overriding the XML default 0..1 — it is not read
+        // from INI/ESM. 215 Hair Color = 0..15 (a constant, the 16-entry
+        // iHairColor00..15 palette); 214 Style stays provisional 0..1 until the
+        // ESM hair list (HNAM) is parsed (ticket #210).
+        {
+            RaceSexPanel p;
+            p.init();
+            const RaceSexPanel::Element* style = nullptr;
+            const RaceSexPanel::Element* hairColor = nullptr;
+            for (const auto& e : p.elements()) {
+                if (e.id == RaceSexPanel::STYLE_TOGGLE_ID) style = &e;
+                if (e.id == RaceSexPanel::HAIR_COLOR_TOGGLE_ID) hairColor = &e;
+            }
+            bool ok = style != nullptr && hairColor != nullptr;
+            std::string msg;
+            if (ok) {
+                ok = ok && p.toggleDisplayCount(*hairColor) == 16;  // 0..15
+                ok = ok && p.toggleDisplayCount(*style) == 2;       // 0..1 provisional
+                const float w = 500.0f;
+                const int hc = RaceSexPanel::HAIR_COLOR_TOGGLE_ID;
+                p.stepToggleFromTap(hc, w - 1.0f, w);               // 0 -> 1
+                if (p.toggleIndex(hc) != 1) {
+                    ok = false;
+                    msg += " up=" + std::to_string(p.toggleIndex(hc));
+                }
+                for (int i = 0; i < 14; ++i) {                      // 1 -> 15
+                    p.stepToggleFromTap(hc, w - 1.0f, w);
+                }
+                if (p.toggleIndex(hc) != 15) {
+                    ok = false;
+                    msg += " max=" + std::to_string(p.toggleIndex(hc));
+                }
+                p.stepToggleFromTap(hc, w - 1.0f, w);               // 15 + right -> 0
+                if (p.toggleIndex(hc) != 0) {
+                    ok = false;
+                    msg += " wrap=" + std::to_string(p.toggleIndex(hc));
+                }
+            } else {
+                msg = "214/215 elements not found";
+            }
+            record("range (#206): 215 Hair Color 0..15 wraps 15->0; 214 Style stays 0..1",
+                   ok, msg);
+        }
     }
 
     // --- Random / Reset (spec §10.7; pure logic) ---

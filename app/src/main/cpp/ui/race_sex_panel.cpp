@@ -146,7 +146,19 @@ void RaceSexPanel::build_hair() {
     // Hair (slot +0x48, page id 213).
     pane_ids_[PAGE_HAIR] = alloc_id();          // 213
     add_toggle(PAGE_HAIR, "Style");             // 214
+    // ticket #206: the original's builder FUN_005c7ba0 supplies the index range
+    // itself via Tile::UpdateFloat(0xFB2=user4, min) / (0xFB3=user5, max),
+    // overriding the XML default 0..1 — it does not read the range from INI/ESM.
+    // Style: max = (the race's hair list length for the current gender) - 1,
+    // counted from the [race+0xE8]+0x8C list (ESM HNAM). Not parsed yet, so the
+    // template range stays provisional; ticket #210 supplies the real value.
+    setToggleRange(STYLE_TOGGLE_ID, 0, 1);
     add_toggle(PAGE_HAIR, "Hair Color");        // 215
+    // Hair Color: max = 15, a constant (the 16-entry iHairColor00..15 palette;
+    // FUN_005c7ba0 loads 15.0f from [0x00a468fc]). Confirmed by RE (ticket #206).
+    // The range only moves the marker over 16 cells; the colour is applied by
+    // ticket #211, so the visual does not change yet.
+    setToggleRange(HAIR_COLOR_TOGGLE_ID, 0, 15);
     add_slider(PAGE_HAIR, "Red");               // 216 (+217)
     add_slider(PAGE_HAIR, "Green");             // 218 (+219)
     add_slider(PAGE_HAIR, "Blue");              // 220 (+221)
