@@ -540,7 +540,10 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 - **通知 dispatch に 214/215 の行は無い** `[確定(命令)(negative)]`。`FUN_005CC200` の 28 ブロックで Hair に対応するのは 4 Red / 5 Green / 6 Blue / 7 Length のみ。クリックはメニュー側ハンドラに行かず、値変更は widget 側で完結（Race(211) と同じ構図）。
 - **要素名は GameSetting 実体** `[確定(命令)]`: `0xB38FB8`(`sStyle`="Style") / `0xB39330`(`sHairColor`="Hair Color"、文字列 `0xA638D8`)。毎 tick の `FUN_005cdef0` が `PUSH 0xFAE`(user0) を 12 回読み、**Style は int のまま `[+0x870]`、Hair Color は int のまま `[+0x88C]`** へキャッシュする（bool に正規化されるのは Gender だけ）。
 - **決定打** `[確定(命令)]`: Hair Color 適用 `FUN_005c5f00` が `user0` を **`[actor+0x8F0 + idx*4]` の添字**に使う（色テーブルの選択）。bool では成立しない。Style 適用 `FUN_005c5b00` も int のまま `[+0x870]` と比較する。
-- **min/max はコードが供給** `[確定(命令)]`: `FUN_005c7ba0` に `PUSH 0xFB2`(user4) / `PUSH 0xFB3`(user5) があり、`sStyle`/`sHairColor` を参照する＝ Race トグル（§10.4）と同じく件数が入る。
+- **min/max はコードが供給（チケット `#206` で確定）** `[確定(命令)]`: `FUN_005c7ba0` が `Tile::UpdateFloat(0xFB2=user4, min)` / `(0xFB3=user5, max)` で XML 既定（0/1）を上書きする。INI/ESM から直接読むのではない。`(min,max)` の対は 5 つ。
+  - **Hair Color(215): min 0.0 / max 15.0（定数）**。`FLD float [0x00a468fc]`（`read_memory` = `00 00 70 41` = `0x41700000` = 15.0f）→ `PUSH 0xfb3`（`0x5C89DB`）。16 色パレット `iHairColor00..15` の末尾 index。**INI/ESM 由来ではなくコード内定数**。
+  - **Style(214): min 0.0 / max = race の hair リスト長 − 1**。`[race+0xE8]+0x8C` のリンクリスト（`0x5C847F-0x5C8490`）を `FUN_0051fe80`(`[node+0x48]&1`) と `FUN_0051ffd0`(`[node+0x48]&(2|4)`、`FUN_00519d20()` の 0/1 で分岐) で数え、`FILD [ESP+0x24]`（=`count-1`）→ `PUSH 0xfb3`（`0x5C8826`）。**ESM `HNAM` 由来。未 parse のため port は暫定 0..1（チケット `#210`）**。
+  - `[+0x8F0]` の色パレットは **16 件**（`iHairColor00..15`、stride 4。名前配列 `[+0x930]`=16 件 `sHairColor0..15`）。`FUN_005ca010` の `0x5CA1EA` が**メニュービルド時**に GameSetting から充填（ロード時ではない）。配列長 16 と 215 の max 15 が整合。
 - **id 順** `[確定(命令)]`: builder `FUN_005ca010` の生成順で **Style=214 / Hair Color=215**（`0x5CA652` が先）。port `race_sex_panel.cpp:148-149` と一致。
-- **port の受け皿は無い** `[確定(データ)]`: `UIToggle` は `bool checked_` のみ（左右ヒット領域も index も持たない）。`add_toggle` は左右の子を生成しない。適用先（`[+0x870]`/`[+0x88C]`/`[+0x8F0]`）に相当する構造体も無い。→ `#195` 本体（`UIToggle` の index 化・wrap）＋ min/max 供給と適用先（別チケット）。
+- **port の受け皿は無い** `[確定(データ)]`: `UIToggle` は `bool checked_` のみ（左右ヒット領域も index も持たない）。`add_toggle` は左右の子を生成しない。適用先（`[+0x870]`/`[+0x88C]`/`[+0x8F0]`）に相当する構造体も無い。→ `#195` 本体（`UIToggle` の index 化・wrap）は landed。**範囲の実装はチケット `#206`**（215=15 を実値、214 は暫定 0..1。**215 は範囲 16 でも色が未適用なので見た目は変わらない＝マーカーが 16 セル動くだけ。色はチケット `#211` 待ち**）。**適用先はチケット `#211`**（`#199` の Eyes `[+0x87C]` と相互参照）。**214 の暫定を消すのはチケット `#210`**（ESM `HNAM`）。
 

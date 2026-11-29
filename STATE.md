@@ -2,6 +2,18 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-11-29 — #206 RE裁定（min/max 供給元）＋ Hair 範囲実装（215=15、214 暫定）
+
+- **裁定（供給元 = コード）**: min/max は XML 既定（0/1）ではなく、chargen メニュービルダー `FUN_005c7ba0` が `Tile::UpdateFloat(0xFB2=user4, min)` / `(0xFB3=user5, max)` で供給する。INI/ESM から直接読まない。`(min,max)` の対は 5 つ。
+  - **Hair Color(215): max 15.0（定数 `[0xa468fc]` = `00 00 70 41` = `0x41700000`）**。16 色パレット `iHairColor00..15` の末尾 index。3 サイト `0x5C8911`/`0x5C897A`/`0x5C89E7`（`[0x00b39330]`=sHairColor 読取）、max は `0x5C89DB`。
+  - **Style(214): max = `[race+0xE8]+0x8C` のリンクリスト長 − 1**（`FUN_0051fe80`=`[node+0x48]&1` と `FUN_0051ffd0`=`[node+0x48]&(2|4)` で数える。ESM `HNAM`）。min/max は `0x5C87AE`/`0x5C8826`、ラベルは `[0x00b38fb8]`=sStyle。
+  - `[+0x8F0]` = 16 件（`iHairColor00..15`、stride 4）。`FUN_005ca010` の `0x5CA1EA` がメニュービルド時に充填（ロード時ではない）。
+- **実装**: `race_sex_panel.cpp` の `build_hair()` に `setToggleRange(HAIR_COLOR_TOGGLE_ID, 0, 15)`（実値・確定）と `setToggleRange(STYLE_TOGGLE_ID, 0, 1)`（暫定＋`#210` 注記）。テスト (l) 追加（215 が 0..15 で 15→0 wrap、214 が暫定 0..1）。
+- **検証**: host `RaceSexPanelTests`（(l) 含む）、`HOST RUNNER: ALL GREEN`。
+- **起票**: チケット `#210`（ESM `HNAM` の性別別 hair 件数 ＋ `iHairColor00..15`。`#196` と同形）/ チケット `#211`（適用先 actor 受け皿 `[+0x870]`/`[+0x88C]`/`[+0x8F0]`、`#199` の Eyes `[+0x87C]` と相互参照）。**215 は範囲 16 でも色未適用のため見た目は変わらない（マーカーが 16 セル動くだけ。色はチケット `#211` 待ち）**。
+- **反映**: spec §10.9・claims L54。**`#206` は範囲実装で close**。
+- **未確認**: 実機（範囲はマーカー span に効くが実機確認は未。`#195` のマーカー追従は実機済み）。
+
 ## 2026-11-29 — #197 gate ②（ロード再導出）＋ smoke ガード＋ health テスト追加
 
 - **裁定**: `loadGame` は `maxHealth` を生値で読むため、#197 以前のセーブは Endurance 6 でも maxHealth 80 のまま残る。全属性 read 後（health read の後）に `recomputeMaxHealth(false)` で再導出し、保存済み health は下方向のみクランプ（全快させない）。負値は `std::max(0, 2×Endurance)` で 0 床（ロードが生 int32 を食うため到達し得る）。
