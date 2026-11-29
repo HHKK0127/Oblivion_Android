@@ -452,30 +452,33 @@ bool RaceSexPanelTests::runAllTests() {
         record("UIToggle flips checked on operation", start && on && off);
     }
 
-    // --- V-631-1b: toggles flip on tap, and the Gender value reaches the commit ---
-    // claims.md splits the five toggles: bool flips (204 Eyes, 210 Gender) vs
-    // index cyclers (211 Race, 214 Style, 215 Hair Color). Only the bool pair
-    // must flip here; a cycler that also flipped would write a bool where an
-    // index is expected.
+    // --- V-631-1b: only Gender flips; the rest are index cyclers (#199) ---
+    // claims.md splits the five toggles: one bool flip (210 Gender) vs four index
+    // cyclers (204 Eyes, 211 Race, 214 Style, 215 Hair Color). Eyes is an index
+    // cycler (#199): FUN_005c7ba0 gives it a min/max range and its [+0x87C] is an
+    // array index, so flipping it would write a bool where an index is expected.
     {
         RaceSexPanel panel3;
         panel3.init();
-        const int boolToggles[] = {RaceSexPanel::EYES_TOGGLE_ID,
-                                   RaceSexPanel::GENDER_TOGGLE_ID};
-        bool allFlip = true;
-        std::string flipMsg;
-        for (int id : boolToggles) {
-            const bool before = panel3.toggleChecked(id);
-            panel3.handleClick(id);
-            const bool after = panel3.toggleChecked(id);
-            if (before || !after) {
-                allFlip = false;
-                flipMsg += " id=" + std::to_string(id);
-            }
-        }
-        record("toggle: bool toggles (204/210) flip on tap (V-631-1b)", allFlip, flipMsg);
+        const bool before = panel3.toggleChecked(RaceSexPanel::GENDER_TOGGLE_ID);
+        panel3.handleClick(RaceSexPanel::GENDER_TOGGLE_ID);
+        const bool after = panel3.toggleChecked(RaceSexPanel::GENDER_TOGGLE_ID);
+        record("toggle: Gender (210) flips on tap (V-631-1b)", !before && after);
 
-        const int cyclerToggles[] = {RaceSexPanel::RACE_TOGGLE_ID,
+        // 204 is consumed (handleClick returns true) but changes nothing: the
+        // renderer routes it to stepToggleFromTap, so neither checked nor index
+        // may move here.
+        RaceSexPanel eyes;
+        eyes.init();
+        eyes.setToggleRange(RaceSexPanel::EYES_TOGGLE_ID, 0, 2);
+        eyes.stepToggleFromTap(RaceSexPanel::EYES_TOGGLE_ID, 499.0f, 500.0f);  // 0 -> 1
+        const bool consumed = eyes.handleClick(RaceSexPanel::EYES_TOGGLE_ID);
+        record("toggle: Eyes (204) is consumed, checked/index unchanged",
+               consumed && !eyes.toggleChecked(RaceSexPanel::EYES_TOGGLE_ID) &&
+                   eyes.toggleIndex(RaceSexPanel::EYES_TOGGLE_ID) == 1);
+
+        const int cyclerToggles[] = {RaceSexPanel::EYES_TOGGLE_ID,
+                                     RaceSexPanel::RACE_TOGGLE_ID,
                                      RaceSexPanel::STYLE_TOGGLE_ID,
                                      RaceSexPanel::HAIR_COLOR_TOGGLE_ID};
         bool cyclersClean = true;
@@ -487,7 +490,7 @@ bool RaceSexPanelTests::runAllTests() {
                 cyclerMsg += " id=" + std::to_string(id);
             }
         }
-        record("toggle: index cyclers (211/214/215) do not flip (claims.md)",
+        record("toggle: index cyclers (204/211/214/215) do not flip (claims.md)",
                cyclersClean, cyclerMsg);
     }
     {
@@ -586,15 +589,17 @@ bool RaceSexPanelTests::runAllTests() {
         record("handleClick: unmatched Done -> Main",
                panel2.currentPage() == Page::PAGE_MAIN);
 
-        // Main "Eyes" toggle (204) and "Complexion" slider (207) are NOT in
-        // FAMILY and have no click handler in the original (v662): the click is
-        // not consumed and the page stays Main (family no-match -> return, not
-        // the chain tail's Main return).
+        // Main "Complexion" slider (207) is NOT in FAMILY and has no click handler
+        // in the original (v662): the click is not consumed and the page stays
+        // Main (family no-match -> return, not the chain tail's Main return).
+        // "Eyes" (204) is different now: it is an index cycler (#199) that the
+        // renderer routes to stepToggleFromTap like 211, so handleClick consumes
+        // it (and changes nothing — the renderer owns the value change).
         panel2.setCurrentPage(Page::PAGE_MAIN);
         const bool eyesConsumed = panel2.handleClick(204);
         const bool compConsumed = panel2.handleClick(207);
-        record("handleClick(204/207): not in family -> unconsumed, page stays Main",
-               !eyesConsumed && !compConsumed && panel2.currentPage() == Page::PAGE_MAIN);
+        record("handleClick(204 consumes / 207 unconsumed), page stays Main",
+               eyesConsumed && !compConsumed && panel2.currentPage() == Page::PAGE_MAIN);
     }
 
     // --- name / confirm / commit + race toggle (spec §10.2/§10.3/§10.4) ---
@@ -761,13 +766,14 @@ bool RaceSexPanelTests::runAllTests() {
                        p.selectedRaceIndex() == 0);
         }
 
-        // (j) index cyclers (214 Style / 215 Hair Color, spec §10.9): the tapped
-        // half steps the descriptor index and the ends wrap; checked never
-        // changes. Widen 0..2 so a mid step is distinguishable from a wrap.
+        // (j) index cyclers (204 Eyes / 214 Style / 215 Hair Color, spec §10.9):
+        // the tapped half steps the descriptor index and the ends wrap; checked
+        // never changes. Widen 0..2 so a mid step is distinguishable from a wrap.
         {
             RaceSexPanel p;
             p.init();
-            const int cyclers[] = {RaceSexPanel::STYLE_TOGGLE_ID,
+            const int cyclers[] = {RaceSexPanel::EYES_TOGGLE_ID,
+                                   RaceSexPanel::STYLE_TOGGLE_ID,
                                    RaceSexPanel::HAIR_COLOR_TOGGLE_ID};
             const float w = 500.0f;
             bool ok = true;
@@ -784,7 +790,7 @@ bool RaceSexPanelTests::runAllTests() {
                 if (p.toggleIndex(id) != 0) { ok = false; msg += " wrapHi=" + std::to_string(id); }
                 if (p.toggleChecked(id)) { ok = false; msg += " checked=" + std::to_string(id); }
             }
-            record("index cyclers (214/215): left/right step and wrap, checked unchanged",
+            record("index cyclers (204/214/215): left/right step and wrap, checked unchanged",
                    ok, msg);
         }
 
@@ -1055,6 +1061,25 @@ bool RaceSexPanelTests::runAllTests() {
             record("reset: Yes -> all 90 sliders 0.0, page stays Face",
                    anyNonZero && allZero && p.currentPage() == Page::PAGE_FACE,
                    "n=" + std::to_string(resetVals.size()));
+        }
+        // Reset also returns the Eyes index cycler to 0 (#199): the original
+        // writes [+0x87C] = 0 in three places (the revert).
+        {
+            RaceSexPanel p;
+            p.init();
+            p.setCurrentPage(Page::PAGE_FACE);
+            std::function<void(bool)> pending;
+            p.setOnConfirm([&pending](const std::string&,
+                                      std::function<void(bool)> done) {
+                pending = std::move(done);
+            });
+            p.setToggleRange(RaceSexPanel::EYES_TOGGLE_ID, 0, 3);
+            p.stepToggleFromTap(RaceSexPanel::EYES_TOGGLE_ID, 499.0f, 500.0f);  // 0 -> 1
+            const bool moved = (p.toggleIndex(RaceSexPanel::EYES_TOGGLE_ID) == 1);
+            p.handleClick(RaceSexPanel::RESET_BUTTON_ID);
+            if (pending) pending(true);
+            record("reset: Yes returns the Eyes index cycler to 0 (#199)",
+                   moved && p.toggleIndex(RaceSexPanel::EYES_TOGGLE_ID) == 0);
         }
     }
 

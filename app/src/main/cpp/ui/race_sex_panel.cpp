@@ -130,6 +130,12 @@ void RaceSexPanel::build_main() {
     add_button(PAGE_MAIN, "Face");        // id 202
     add_button(PAGE_MAIN, "Hair");        // id 203
     add_toggle(PAGE_MAIN, "Eyes");        // id 204
+    // #199: Eyes is an index cycler, not a bool — FUN_005c7ba0 gives it a min/max
+    // range and its [+0x87C] is an array index into the TESEyes forms (the revert
+    // scans [0xB33A98]+0x3C for "Characters\Eyes\EyeDefault.dds"). max = (eye list
+    // length - 1); the predicate/count are not yet identified, so the range stays
+    // provisional. #210 supplies the real value.
+    setToggleRange(EYES_TOGGLE_ID, 0, 1);
     add_slider(PAGE_MAIN, "Age");         // id 205 (+206 user0)
     add_slider(PAGE_MAIN, "Complexion");  // id 207 (+208 user0)
 }
@@ -402,29 +408,27 @@ const char* RaceSexPanel::tileLabel(int tile) {
 }
 
 bool RaceSexPanel::handleClick(int arg1) {
-    // The race toggle (id 211) is not a page transition: its value change is
-    // driven by the tapped half (cycleRaceFromTap), so handleClick consumes it
-    // and does nothing (spec §10.4). The renderer routes id 211 to
-    // cycleRaceFromTap before calling handleClick.
-    if (arg1 == RACE_TOGGLE_ID) return true;
+    // The index cyclers (211 Race, 214 Style, 215 Hair Color, 204 Eyes) are not
+    // page transitions: their value change is driven by the tapped half
+    // (cycleRaceFromTap / stepToggleFromTap), so handleClick consumes them and
+    // does nothing (spec §10.4/§10.9). The renderer routes them before calling
+    // handleClick. 204 is an index cycler too (#199): FUN_005c7ba0 gives it a
+    // min/max range and its [+0x87C] is an array index, not a bool.
+    if (arg1 == RACE_TOGGLE_ID || arg1 == EYES_TOGGLE_ID) return true;
 
     // V-631-1b: spec §10.6 calls a toggle's value flip "the widget's own
     // responsibility", but nothing called UIToggle::toggleChecked(), so a tap on
-    // a toggle did nothing at all. claims.md (Panel lane, 残) splits the five
-    // toggles in two: bool flips (204 Eyes, 210 Gender) and index cyclers (211
-    // Race, 214 Style, 215 Hair Color). Only the bool pair flips here — the
-    // cyclers get their own left/right handling (211 is driven by
-    // cycleRaceFromTap) and must NOT also flip, or a bool would be written where
-    // an index is expected and the two paths would fight.
-    if (arg1 == EYES_TOGGLE_ID || arg1 == GENDER_TOGGLE_ID) {
+    // a toggle did nothing at all. Only 210 Gender flips now — the other four
+    // toggles are index cyclers with their own left/right handling, and flipping
+    // one would write a bool where an index is expected (the two paths would
+    // fight).
+    if (arg1 == GENDER_TOGGLE_ID) {
         if (Element* toggle = find_element_mutable(arg1)) {
             toggle->checked = !toggle->checked;
             if (auto* widget = dynamic_cast<UIToggle*>(toggle->widget.get())) {
                 widget->setChecked(toggle->checked);
             }
-            if (arg1 == GENDER_TOGGLE_ID) {
-                gender_female_ = toggle->checked;
-            }
+            gender_female_ = toggle->checked;
         }
     }
 
@@ -797,12 +801,12 @@ bool RaceSexPanel::raceChanged() const {
 void RaceSexPanel::render() {
     // Generic pass: the panel background and every child widget (including the
     // toggle boxes). Then the index cyclers draw their arrows/marker on top from
-    // the Element descriptor (211 Race, 214 Style, 215 Hair Color).
+    // the Element descriptor (211 Race, 214 Style, 215 Hair Color, 204 Eyes).
     UIPanel::render();
     for (const Element& e : elements_) {
         if (e.type != ElemType::Toggle) continue;
         if (e.id != RACE_TOGGLE_ID && e.id != STYLE_TOGGLE_ID &&
-            e.id != HAIR_COLOR_TOGGLE_ID) {
+            e.id != HAIR_COLOR_TOGGLE_ID && e.id != EYES_TOGGLE_ID) {
             continue;
         }
         if (!e.widget || !e.widget->isVisible()) continue;
@@ -942,6 +946,12 @@ void RaceSexPanel::doReset() {
     for (Element& e : elements_) {
         if (e.type != ElemType::Slider) continue;
         e.value = 0.0f;
+    }
+    // Reset also returns the Eyes index cycler to 0: FUN_005c7ba0 writes
+    // [+0x87C] = 0 in three places (the revert), so the selection returns to the
+    // first entry (#199).
+    if (Element* eyes = find_element_mutable(EYES_TOGGLE_ID)) {
+        eyes->index = 0;
     }
     if (on_layout_changed_) on_layout_changed_();
 }

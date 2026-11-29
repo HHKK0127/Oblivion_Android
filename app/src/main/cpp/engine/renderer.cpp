@@ -8382,10 +8382,11 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                 const int id = raceSexPanel->hitTestScreen(x, y);
                 if (id == RaceSexPanel::RACE_TOGGLE_ID ||
                     id == RaceSexPanel::STYLE_TOGGLE_ID ||
-                    id == RaceSexPanel::HAIR_COLOR_TOGGLE_ID) {
+                    id == RaceSexPanel::HAIR_COLOR_TOGGLE_ID ||
+                    id == RaceSexPanel::EYES_TOGGLE_ID) {
                     // spec §10.4/§10.9: the panel owns the left/right decision
-                    // from the tapped half of the row. 211 cycles the race; 214
-                    // Style / 215 Hair Color step their index cycler.
+                    // from the tapped half of the row. 211 cycles the race; 204
+                    // Eyes / 214 Style / 215 Hair Color step their index cycler.
                     const float s = raceSexPanel->layoutScale();
                     const float pane_x = (x - raceSexPanel->panelOriginX()) / s;
                     const float pane_w = static_cast<float>(
