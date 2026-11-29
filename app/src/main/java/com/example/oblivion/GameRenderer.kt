@@ -588,8 +588,13 @@ class GameRenderer : GLSurfaceView.Renderer {
     /** True while the character-creation NAME tab owns the soft keyboard. */
     external fun nativeIsCharacterNameInputActive(): Boolean
 
-    /** Pushes the name field as it is typed (RE task #123: realtime write). */
-    external fun nativeOnCharacterNameChanged(name: String)
+    /**
+     * Pushes the name field as it is typed (RE task #123: realtime write) and
+     * returns the name the field actually accepted. The Panel drops a keystroke
+     * that would overflow race_name, so the caller mirrors the returned string
+     * back into the shared sink.
+     */
+    external fun nativeOnCharacterNameChanged(name: String): String
 
     // Exit request check
     external fun nativeIsExitRequested(): Boolean

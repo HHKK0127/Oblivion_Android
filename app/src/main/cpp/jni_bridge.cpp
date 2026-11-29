@@ -428,20 +428,23 @@ Java_com_example_oblivion_GameRenderer_nativeIsCharacterNameInputActive(
                                                                     : JNI_FALSE;
 }
 
-extern "C" JNIEXPORT void JNICALL
+extern "C" JNIEXPORT jstring JNICALL
 Java_com_example_oblivion_GameRenderer_nativeOnCharacterNameChanged(
         JNIEnv* env,
         [[maybe_unused]] jobject obj,
         jstring name) {
     if (!g_renderer || !name) {
-        return;
+        return name;
     }
     const char* chars = env->GetStringUTFChars(name, nullptr);
     if (!chars) {
-        return;
+        return name;
     }
-    g_renderer->setCharacterName(std::string(chars));
+    // Returns the name the field accepted (the Panel drops an over-wide one), so
+    // the Android side can mirror it back into the shared EditText.
+    const std::string accepted = g_renderer->setCharacterName(std::string(chars));
     env->ReleaseStringUTFChars(name, chars);
+    return env->NewStringUTF(accepted.c_str());
 }
 
 extern "C" JNIEXPORT jboolean JNICALL

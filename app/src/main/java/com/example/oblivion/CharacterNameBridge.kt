@@ -88,7 +88,25 @@ class CharacterNameBridge(
             if (seeding || !running || !shown || consoleActive()) {
                 return
             }
-            rendererProvider()?.nativeOnCharacterNameChanged(s?.toString() ?: "")
+            val typed = s?.toString() ?: ""
+            val accepted = try {
+                rendererProvider()?.nativeOnCharacterNameChanged(typed) ?: return
+            } catch (e: Throwable) {
+                Log.e(TAG, "nativeOnCharacterNameChanged failed: ${e.message}")
+                return
+            }
+            // The field drops an over-wide keystroke (and the name field is
+            // cleared on a re-open), so mirror the accepted string back into the
+            // sink. seeding suppresses the watcher while we write.
+            if (accepted != typed) {
+                seeding = true
+                try {
+                    input.setText(accepted)
+                    input.setSelection(accepted.length)
+                } finally {
+                    seeding = false
+                }
+            }
         }
     }
 
