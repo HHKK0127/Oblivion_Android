@@ -3,8 +3,10 @@
 ## Tasks
 
 - [ ] **#211** #206 の適用先: actor 側の受け皿を作る。[+0x870]（hair mesh 選択、FUN_005c5b00）/ [+0x88C]（HairColor 値、FUN_005cdef0 が user0 をキャッシュ）+ [+0x8F0+idx*4]（16 件の色パレット、FUN_005c5f00 が user0 で添字）。#199 の Eyes [+0x87C] と同じ設計なので相互参照を張る。片方で決めたフィールド形をもう片方が使う。 `#V-635-1` `#chargen` `#player`
+  > 対象追記（#199）: Player の眼フィールド（[+0x87C] の受け皿。Eyes index）も作る。Eyes は index cycler（#199）。[+0x870] Style / [+0x88C] HairColor / [+0x87C] Eyes は同形（リスト添字キャッシュ）なのでフィールド形を共有する。#199 と相互参照。
 
 - [ ] **#210** #206 の Style 暫定を消す: RACE の hair リスト（ESM HNAM）を parse し、性別ごとの hair style 件数を出す。原典: FUN_005c7ba0 の Style max = [race+0xE8]+0x8C のリンクリストを FUN_0051fe80（[node+0x48]&1）と FUN_0051ffd0（[node+0x48]&(2|4)、FUN_00519d20() の 0/1 で分岐）で数えた件数 − 1。併せて iHairColor00..15（16 件の RGB パック整数）を GameSetting から読む。#196 と同じ形（タグ経由・陰性対照つき）。完了で 214 の暫定 0..1 を実値へ。 `#RE` `#V-635-1` `#chargen` `#esm`
+  > 対象追記（#199）: 眼リスト（[0xB33A98]+0x3C の TESEyes フォーム。述語 FUN_0051ed80 が何で絞るか＝性別/playable を特定）と件数も出す（204 Eyes の暫定 0..1 を実値へ）。原典: FUN_005c7ba0 の Eyes max = FILD(EBP-1)（0x5C7FBC）、EBP は 0x5C7CE1..0x5C7E38 のループ（[node+0x28] を "Characters\Eyes\EyeDefault.dds" と strcmp）。
 
 - [ ] **#209** 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。 `#V-635-3` `#chargen` `#render`
 
@@ -34,6 +36,8 @@
   > close（2026-11-28 / v636）。PC base health（level 1）= Endurance × fPCBaseHealthMult。fPCBaseHealthMult の既定値は init thunk 実読で 2.0（実体 0xB37720、既定値リテラル 0xA379B4）。FUN_00548020 が `FILD [ESP+8]; FMUL [0xB37720]; JMP 0x9828C0`、呼び出し元 FUN_005222d0 @0x52263C が getAttr(5)=Endurance を渡す。属性名テーブル 0xA65B78.. で index5=Endurance を確認。NPC は別式 (attr5+attr0)×fNPCAttributeHealthMult(0.5)。詳細 tmp/re/v636_health_formula_ruling.md。
 
 - [ ] **#199** #RE: chargen トグル 4 つ（204 Eyes / 210 Gender / 214 Style / 215 HairColor）の ON/OFF の意味を確定する。何を変えるか（trait / モーフ / テクスチャ / 性別）。調べ方: 0xB39440（V-653-1）と同じ手順で 0x5CDF29 系の user0 読み手と HandleClick 0x5CC200 の該当分岐を追う。Eyes の反転実装はこれが無くても書けるが、期待値はこれで埋める。 `#RE` `#V-631-1b` `#chargen`
+  > RE裁定（要確認）: [+0x87C] は Eyes の選択値キャッシュ。読手 = FUN_005c9980（*(int*)(actor+0x87C) を FUN_00588bd0()=GetFloat(tile) と比較→違えば適用→FUN_005c91e0() で顔再構築）。FUN_005c7ba0 内にも read×2（0x5C8033/0x5C804F）。書手 = FUN_005c7ba0 の 3 箇所（0x5C7BFF/0x5C7D84/0x5C7E0F。すべて XOR 直後の 0 リセット）。値域: FUN_005c7ba0 が Eyes 要素に PUSH 0xFB2(min)/PUSH 0xFB3(max) を設定（min=FLDZ 0.0 @0x5C7F59、max=FILD(EBP-1) @0x5C7FBC。EBP はリストを FUN_0051ed80 で数えた件数）→ 0/1 の bool ではなく配列添字（index 巡回）の可能性が高い。適用先 = TESEyes フォーム（テクスチャ）。リスト = [0xB33A98]+0x3C、[node+0x28] を "Characters\Eyes\EyeDefault.dds"（0xA549D8、実バイト確認）と strcmp。現在の眼の editor id（[node+0x1C]）を Eyes 要素の user6(0xFB4) へ。矛盾: port は 204 を bool 反転で実装（claims L54）→ index cycler に直す要判断。相互参照: チケット #211（[+0x870] Style / [+0x88C] HairColor と同じ『リスト添字キャッシュ』形。フィールド設計を共有）。
+  > 裁定の格: [部分確定]。XML race_template_toggle の user4/user5 実値（BSA 内）が未読のため要裏取り。ただし max = 眼リスト件数 − 1 であること自体は命令側で出ている（FUN_005c7ba0 0x5C7FBC の FILD(EBP-1)）。実装は止めずに進める。
 
 - [x] **#198** 【作製・低優先・close】docs/code 不一致④: 旧 pane id 表（v629/v631/v632 の RE ノート。Main=201/Race=210/…/NoseTex=425）は **全 pane が +1 ずれ**（実装・`docs/chargen_ui_spec.md §2`・v634 の 3 者一致が正典。Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 の差が以降に +1 で伝播）。`STATE.md`（3 箇所）と両台帳（`.ai-todo/state/TODO.md` / `TODO.md`）を「旧→新」形式＋訂正マーカー（参照先 `docs/chargen_ui_spec.md §2`、補助 v634）に直した。再発防止に `race_sex_panel_tests.cpp` へ pane_ids_ 全 21 件（Main=0＋20）の期待値固定テストを追加。 `#ai-todo` `#chargen` `#docs-code-gap` (2026-11-29)
   > 2026-11-28 完了。ずれの向き＝『旧表が +1（実装が正しい）』で確定。実装 race_sex_panel.cpp の pane id（Main=0/Race=209/Hair=213/…/NoseTex=424）と docs/chargen_ui_spec.md §2・v634 が 3 者一致。旧表 Main=201 起点が誤り（Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 が全 20 pane に +1 で伝播。例外なし）。修正: ①STATE.md 3 箇所（直接編集）②両台帳 .ai-todo/state/TODO.md と TODO.md の #96 note 4 箇所（直接編集→accept_tamper 1 回→再読確認、2 台帳 IDENTICAL 復帰）③#198 description（modify_task）④tmp/re の v629/v631/v632/TODO_re49 に『旧値を消さず』v634 訂正ポインタ 1 行（値は不変、cd42d980）⑤session-memory.json に新規 1 件（append-only、bb684807）。再発防止は既存テスト『21 pane ids match spec §2』（kPaneId 全 21 件 = Main=0 + 20）が担保、外部契約の旨コメント追加。host ALL GREEN（EXIT=0）。旧値 grep の残りは訂正文脈/誤検出（Race∈Main=201 の 201 は要素 id）/append-only 台帳のみ。
@@ -3839,4 +3843,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-29 16:45:57
+**ai-todo** | Last Updated: 2026-11-29 17:03:43
