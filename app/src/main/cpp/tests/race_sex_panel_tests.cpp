@@ -1141,13 +1141,13 @@ bool RaceSexPanelTests::runAllTests() {
             nord.hasAttr = true;
             nord.attrs = {40, 40, 40, 40, 40, 50, 40, 40};  // Endurance 50 -> 100
             h4.applyRace(nord);
-            const bool nord100 = (h4.maxHealth == 100.0f);
+            const bool nord100 = (h4.maxHealth == 100.0f && h4.health == 100.0f);
             Player::RaceBonus arg;
             arg.hasAttr = true;
             arg.attrs = {40, 40, 40, 40, 40, 30, 40, 40};  // Endurance 30 -> 60
             h4.applyRace(arg);
-            const bool clamped = (h4.maxHealth == 60.0f && h4.health == 60.0f);
-            record("health: Endurance 50 -> 30 clamps health to the new max", nord100 && clamped,
+            const bool refilled = (h4.maxHealth == 60.0f && h4.health == 60.0f);
+            record("health: Endurance 50 -> 30 refills health to the new max", nord100 && refilled,
                    "max=" + std::to_string(static_cast<int>(h4.maxHealth)) +
                        " hp=" + std::to_string(static_cast<int>(h4.health)));
 

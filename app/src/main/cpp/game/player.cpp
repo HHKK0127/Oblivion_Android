@@ -166,16 +166,16 @@ void Player::resetAttributes() {
     // The base is the Attributes struct's own defaults (BASE_ATTRIBUTE each).
     attributes = Attributes{};
     // Health is derived from Endurance (v636/#197): the base Endurance gives
-    // maxHealth = 2 × BASE_ATTRIBUTE, and the current health clamps down to it.
-    recomputeMaxHealth();
+    // maxHealth = 2 × BASE_ATTRIBUTE, and health refills to it (chargen base).
+    recomputeMaxHealth(true);
 }
 
-void Player::recomputeMaxHealth() {
+void Player::recomputeMaxHealth(bool refill) {
     // v636/#197: maxHealth(level 1) = 2 × Endurance (fPCBaseHealthMult = 2.0).
     // The level term (fStatsHealthLevelMult) is out of scope; a race without ATTR
     // keeps Endurance = BASE_ATTRIBUTE, so this equals BASE_MAX_HEALTH.
     maxHealth = 2.0f * static_cast<float>(attributes.Endurance);
-    if (health > maxHealth) health = maxHealth;
+    if (refill || health > maxHealth) health = maxHealth;
 }
 
 const std::array<Player::SkillAvBinding, 21>& Player::skillAvBindings() {
@@ -219,8 +219,8 @@ void Player::applyRace(const RaceBonus& rb) {
         }
     }
     // 1c. Health follows Endurance (v636/#197): the ATTR row may have changed it,
-    //     so derive maxHealth again and clamp the current health to it.
-    recomputeMaxHealth();
+    //     so derive maxHealth again and refill the current health to it.
+    recomputeMaxHealth(true);
     // 2. Drop the previous race's spells so a race switch leaves nothing behind.
     for (uint32_t s : race_granted_spells_) {
         auto it = std::find(knownSpells.begin(), knownSpells.end(), s);
