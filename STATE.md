@@ -2,6 +2,33 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-11-29 — #181 名前入力の実装（A トグル／幅ゲートの明示フォント／キャレット／(b) 同期）
+
+- **単一レーン**: `#181` はこのレーンが持つ。landing まで並行セッションは `race_sex_panel*` / `renderer.cpp` / `tests/race_sex_panel_tests.cpp` を不可触（claims.md の chargen-panel レーンとの重複回避）。
+- **レーン衝突の経緯**: 別レーンが `111e87a6` / `747e9a30` / `e5241a7d` / `47d2d429` / `db8046ea` で同機能を**コールバック式（`setNameWidthMeasure`）**で実装・コミット。当方のヘッダ差分が `db8046ea` に巻き込まれて HEAD がコンパイル不能になったため、`race_sex_panel.cpp` / `race_sex_panel_instantiator.cpp` / `renderer.cpp` / `race_sex_panel_tests.cpp` を人間承認の**パラメータ形**に揃えて `97253925` で修復。以後は本レーンが単一で持つ。
+- **裁定（A トグル、原作準拠 `[確定(命令)]`）**: 非 active タップ → `setNameInputActive(true)` ＋ `setPlayerName("")`（`0x5CC8AE → 0x5C2730`、`0x5C2739 PUSH 0xA2F7EC`（空グローバル、実読先頭 4B=0）→ `0x5C273E CALL 0x57FF20` が editor の `+0x18`/`+0x20` を空化）。active 中の再タップ → `setNameInputActive(false)` **のみでクリアしない**（`0x5CC25D` が `0x5CC277` へ落ち `0x5C2730` を通らない）。他のクリック・`cycleRaceFromTap`・`stepToggleFromTap` も `setNameInputActive(false)`（変化時のみ layout hook を発火しキャレットを消す）。`0x5C30C0` の SetString 元は editor の表示コピー（`FUN_00580120` が `+0x18` から作り caret を差して `+0x20` に持つ）で保存名 `[0xB39440]` は読まない。→ クリックで race_name 表示も player 名（`0x5C30C0` の `+0xA4` 書出）も**空**。
+- **裁定（B 幅ゲート `[確定(命令)]`）**: **文字数上限は無い**。実効上限は**描画幅**で `editor+0xc = wrapwidth(425) − 5 = 420`（`0x583DD0` の `ADD EAX,-0x5` @`0x583DD5`、`0x57DE00` が `0x5739C0` のグリフ幅総和を `0x9828C0` で int 化して比較。font 0）。`trySetPlayerName(name, measured_width)` は `measured_width > NAME_MAX_WIDTH(420)` で拒否（`<=` で受理＝原作 `SETLE`）。`measured_width` は `Renderer::setCharacterName` が `textRenderer->getTextWidth(name, 1.0f, FontType::Roboto)` で測って渡す（`getTextWidth` に**明示フォント版**を追加し `activeFont` 依存を外す）。`0.0f`（フォント未ロード）は**受理**。Done 検証（`0x5CCA77`）に幅チェックは無い（入力時のみ）。
+- **裁定（キャレット）**: `nameDisplayText(name, active)` が active のとき末尾に `_`（`0x7F` はフォント次第で不可視）。`applyLayout` がこれを `setText`。**表示専用で測定対象外**（renderer は raw の `name` を測る）。
+- **裁定（(b) 同期、`#213` は #181 に統合）**: `nativeOnCharacterNameChanged` が受理文字列を `jstring` で返し、`CharacterNameBridge.afterTextChanged` が `seeding` 付きで EditText に書き戻す。(a) 案の弱点は `afterTextChanged` が文字変化時しか発火しないため、パネルだけ空にすると次の 1 打鍵で復活する点。空化は IME show 時の `showNameInput` の `setText("")` で伝わる。
+- **実装**: `race_sex_panel.h/.cpp` に `NAME_INPUT_ID=10`・`NAME_CX/Y/W/H`（pane 外の race_name 矩形。中心基準）・`NAME_MAX_WIDTH=420`・`name_input_active_`・`isNameInputActive()`・`setNameInputActive(bool)`・`trySetPlayerName(name, measured_width)`・`nameDisplayText(name, active)`・`nameRectCanvas()`（rect の 1 定義。`hitTest` と `nameRectDevice` が共用）。`handleClick` 先頭で disarm、`arg1==10` は非 active→active で空化＋arm（トグル）。`renderer.cpp` は **2 関数のみ**: `isCharacterNameInputActive` = Legacy ∨ Panel、`setCharacterName` は Panel アクティブ時 `trySetPlayerName` を呼び**受理文字列を返す**。`text_renderer` に font 明示 overload。
+- **検証（WSL を正とする）**: WSL host `RaceSexPanelTests` **133/133** ＋ `HOST RUNNER: ALL GREEN`（`exit 0`）。`syntax_check_ui: OK (6 device-only TU(s))`（renderer.cpp 含む）。**参考**: MSVC `run_host_tests_msvc.ps1` → 135 TU → `133/133` ALL GREEN（MSVC はアーカイブ取り違えの罠があるため gate は WSL）。
+- **起票**: `#212`（`0xFF0`=`xdefault` の「入力中」表示。`#211` と独立）／`#213`（EditText とパネルの同期。**#181 に統合して close**）。
+- **反映**: spec §10.1（名前入力の実体 A/B ＋ 単位/フォント/IME 同期）。
+- **未確認（実機）**: (1) IME 出現・入力反映・Done commit (2) 幅超過の拒否が EditText に反映されるか (3) パネル空化時に EditText も空になるか（`showNameInput()` の `setText("")` と poll 200ms 依存。IME が既に show のケースで足りるか） (4) poll が EditText を native へ送る経路。`text_renderer.cpp`/`jni_bridge.cpp` は GL/android ヘッダ不在でローカル構文不可（APK ビルドで検証）。
+
+
+## 2026-11-29 — 名前入力（`race_name`）RE 裁定 A/B/C/D（コード変更なし）
+
+- **裁定（A `[確定(命令)]`）**: `0x5C30C0` が tile の `string`（`0xFDE`）に書く値は、text-input `[menu+0x8EC]` の**表示用コピー**（`0x580120` が `[+0x18]` から作り、キャレット `0x7F`/`0x7C` を差し込んで `[+0x20]` に持つ）。保存名 `[0xB39440]` は読まない（`search_instructions(0xb39440)` = 2 件、いずれも別関数）。
+- **訂正（A、`[確定(命令)(negative)]`）**: 「再クリックしても編集中の文字列は残る」は誤り。非アクティブからの `arg1==10` タップは `0x5CC8A6 JNZ` → `0x5CC8AE CALL 0x5C2730` → `0x5C2739 PUSH 0xA2F7EC`（空グローバル、実読先頭 4B=0）→ `0x5C273E CALL 0x57FF20` が `[+0x18]`/`[+0x20]` を空にする。アクティブ中の再タップは `0x5CC25D` を落ちて `0x5CC263 PUSH 0; CALL 0x57DD90`（非アクティブ化）→ `0x5CC277 CMP EBX,0x5A` → `JNZ 0x5CC8BA` で、`0x5C2730` を通らない＝バッファ保持。`tmp/re/v637_name_input_ruling.md` の A 節を訂正済み。
+- **裁定（B `[確定(命令)]`）**: **文字数上限は存在しない**。`0x57FF50` の既定ケースは長さ定数と比較せず、`0x57DE00`（`0x5739C0` のグリフ幅総和 → `0x9828C0` で int 化）で**描画幅**を測り `[+0xC]` と比べるだけ。`[+0xC]` は `0x583DD0` が `wrapwidth - 5` で設定。XML `race_name` は `<wrapwidth>425</wrapwidth>`・`<font>` 無し → **上限 420 単位 / フォント 0**。超過キーは捨てる（カーソル不変）。`0x4028D0` の u16 `0xFFFF` clamp は実質無制限。
+- **裁定（C `[確定(命令)]` 名前 / `[部分確定]` 意味）**: `0xFF0` = XML タグ **`xdefault`**（`FUN_0058a1c0` の `FUN_0058a0a0("xdefault",0xff0)`）。`&false;`=1 / `&true;`=2。書き込みは `0x5CC248`（`arg1==10` 経路で 1.0）と `0x5C45E0`（要素ファクトリで 2.0）。読みは `0x58E3B0` が**存在テストのみ**（`FUN_00588b50(0xff0)` 非 0、`visible==1.0` を除外、`listindex` 0xFAA で選択）。全 159 参照中、値の定数比較は 0 件。名前文字列に影響しない。
+- **裁定（D `[確定(命令)]`）**: `[menu+0x8EC]` は `0x5C4FCD PUSH 0x28` → `operator new(0x28)` → `0x57FE70` 初期化の **0x28B 非多態 POD**（vtable 無し、RTTI 無し）。レイアウト: `+0x00 u8 active` / `+0x04 i32 cursor` / `+0x08 u8 caret種別` / `+0x0C i32 幅上限` / `+0x10 i32 不明` / `+0x14 i32 font` / `+0x18 BSString 編集` / `+0x20 BSString 表示`。入力の dispatch はパネル vtable `0x00A6D38C` slot 12（`0x5C3DD0`）。
+- **反映**: `tmp/re/v637_name_input_ruling.md` を新規作成（既存ノートは未変更）。
+- **実装**: なし（裁定のみ。`race_sex_panel.*` / `renderer.cpp` / `chargen_commit*` は未接触）。`precheck` はコード変更が無いため未実行。
+- **検証**: Ghidra 実読のみ（`disassemble_bytes` / `disassemble_function` / `inspect_memory_content` / `search_instructions`）＋ `D:\re\race_sex_menu.xml` 実読。
+- **未確認**: `[+0x10]` の用途 / `xdefault` の 1.0 vs 2.0 の使い分け / `0x58E3B0` の `param_2`=104..107 のキーコード / 名前の最終保存経路 / `[+0x8EC]` の破棄経路。
+
 ## 2026-11-29 — #199 RE裁定（Eyes = index cycler）＋ 204 を bool→index に訂正
 
 - **裁定（[部分確定]）**: `[+0x87C]` は Eyes の選択値キャッシュ。`FUN_005c7ba0` が Eyes 要素（ラベル `[0xB38F90]`=sEyes、ページ `[0xB38F70]`=sMain）に `PUSH 0xFB2`(min 0 @`0x5C7F59`) / `PUSH 0xFB3`(max = 眼リスト件数−1、`FILD [ESP+0x24]`=`EBP−1` @`0x5C7FBC`) を設定 → **bool ではなく index 巡回**。`[+0x87C]` の write×3 はすべて 0 リセット（`0x5C7BFF`/`0x5C7D84`/`0x5C7E0F`）、read は `FUN_005c9980`（tile 値と比較→適用→`FUN_005c91e0` で顔再構築）。眼 = **TESEyes フォーム**（`[0xB33A98]+0x3C`、`[node+0x28]` を `Characters\Eyes\EyeDefault.dds`=`0xA549D8` と strcmp）。

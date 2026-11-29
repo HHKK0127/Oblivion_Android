@@ -714,15 +714,19 @@ void TextRenderer::drawOblivionText(const std::string& text, float x, float y,
 }
 
 float TextRenderer::getTextWidth(const std::string& text, float scale) {
+    return getTextWidth(text, scale, activeFont);
+}
+
+float TextRenderer::getTextWidth(const std::string& text, float scale, FontType font) {
     if (text.empty()) return 0.0f;
 
     // CJK strings are authored in UTF-8; measure by codepoint so a mixed
     // Latin/Japanese string is laid out exactly as it will be drawn.
     std::vector<unsigned int> codepoints = decodeUtf8(text);
 
-    // Use Oblivion font metrics when active font is not Roboto
-    if (activeFont != FontType::Roboto) {
-        int idx = static_cast<int>(activeFont);
+    // Use Oblivion font metrics when the requested font is not Roboto
+    if (font != FontType::Roboto) {
+        int idx = static_cast<int>(font);
         const OblivionFontAtlas& atlas = oblivionFonts[idx];
         if (atlas.textureId == 0 || atlas.glyphs.empty()) {
             return 0.0f;

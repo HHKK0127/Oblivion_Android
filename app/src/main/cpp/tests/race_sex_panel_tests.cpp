@@ -1633,13 +1633,26 @@ bool RaceSexPanelTests::runAllTests() {
         p.setPlayerName("Bendu Olo");
         record("setPlayerName stores the name", p.playerName() == "Bendu Olo");
 
-        // race_name canvas (250,-65) -> device (350,130,425,30) at 1:1.
+        // race_name is centre-justified: pane-local centre (250,-65), so the
+        // rect is 250 ± 425/2 = [37.5, 462.5]. At 1:1 (origin 100,195) the
+        // device rect is (137.5, 130, 425, 30).
         const auto nr = p.nameRectDevice();
-        record("nameRectDevice: 1280x960 (350,130,425,30)",
-               close(nr.x, 350.0f) && close(nr.y, 130.0f) && close(nr.w, 425.0f) &&
+        record("nameRectDevice: 1280x960 (137.5,130,425,30)",
+               close(nr.x, 137.5f) && close(nr.y, 130.0f) && close(nr.w, 425.0f) &&
                    close(nr.h, 30.0f),
                "(" + std::to_string(nr.x) + "," + std::to_string(nr.y) + "," +
                    std::to_string(nr.w) + "," + std::to_string(nr.h) + ")");
+
+        // hitTest() and nameRectDevice() share one rect (nameRectCanvas), so a tap
+        // at the rect's centre arms the name and one just outside does not.
+        const auto hr = p.nameRectCanvas();
+        const int hcx = static_cast<int>(hr.x + hr.w * 0.5f);
+        const int hcy = static_cast<int>(hr.y + hr.h * 0.5f);
+        record("hitTest: race_name centre -> id 10",
+               p.hitTest(hcx, hcy) == RaceSexPanel::NAME_INPUT_ID,
+               "(" + std::to_string(hcx) + "," + std::to_string(hcy) + ")");
+        record("hitTest: just left of the race_name rect -> not the name",
+               p.hitTest(static_cast<int>(hr.x) - 1, hcy) != RaceSexPanel::NAME_INPUT_ID);
 
         // §9.5b: visibleRows defaults to race_scroll_bar.user8 = 6 and can be set.
         record("visibleRows defaults to 6 (user8)", p.visibleRows() == 6,
@@ -1649,6 +1662,148 @@ bool RaceSexPanelTests::runAllTests() {
         record("setVisibleRows drives the culling",
                p.visibleRows() == 4 && p.isElementVisible(Page::PAGE_NOSE, 3) &&
                    !p.isElementVisible(Page::PAGE_NOSE, 4));
+    }
+
+    // --- #181: race_name (id 10) text-input arming (spec §10.1) ---
+    {
+        // A tap on race_name (id 10) arms the text edit and clears it (the
+        // original's 0x5C2730 clears the editor); any other click disarms it.
+        // The renderer routes the index cyclers to
+        // stepToggleFromTap/cycleRaceFromTap (not handleClick), so those must
+        // disarm too, or a tap on a toggle would leave the IME up.
+        RaceSexPanel p;
+        p.setScreenSize(1280, 960);
+        p.init();
+        record("name input: a hidden panel is not active", !p.isNameInputActive());
+
+        p.setVisible(true);
+        p.setCurrentPage(Page::PAGE_MAIN);
+        p.setPlayerName("Adventurer");
+        const bool armed = p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        record("handleClick(10): consumes, arms, and clears the name (0x5C2730)",
+               armed && p.isNameInputActive() && p.playerName().empty(),
+               "name=" + p.playerName());
+
+        // A re-tap while armed deactivates without clearing: 0x5CC25D falls
+        // through to 0x5CC277, so 0x5C2730 never runs — nothing is cleared and
+        // the saved name is not restored either.
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        record("handleClick(10) while armed and empty: inactive, still empty",
+               !p.isNameInputActive() && p.playerName().empty(),
+               "active=" + std::to_string(p.isNameInputActive()) +
+                   " name=" + p.playerName());
+
+        // Re-arm for the typed-name case below.
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        record("handleClick(10) re-arm after an empty re-tap: arms and clears",
+               p.isNameInputActive() && p.playerName().empty(),
+               "name=" + p.playerName());
+
+        // A second tap while the field is already armed disarms it without
+        // clearing (the original deactivates instead of re-running 0x5C2730).
+        p.setPlayerName("Martin");
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        record("handleClick(10) while armed: disarms, keeps the typed name",
+               !p.isNameInputActive() && p.playerName() == "Martin",
+               "active=" + std::to_string(p.isNameInputActive()) + " name=" + p.playerName());
+
+        // A third tap re-arms and clears.
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        record("handleClick(10) after disarming: re-arms and clears",
+               p.isNameInputActive() && p.playerName().empty(),
+               "name=" + p.playerName());
+
+        // Any other element's click disarms it first (here: Main Age, a family
+        // row with target -1, so the page stays).
+        p.handleClick(205);
+        record("handleClick(other): disarms the name field", !p.isNameInputActive());
+
+        // The index cyclers bypass handleClick in the renderer, so they disarm on
+        // their own (otherwise the renderer's toggle path would never clear it).
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        p.stepToggleFromTap(RaceSexPanel::EYES_TOGGLE_ID, 0.0f, 100.0f);
+        record("stepToggleFromTap: disarms the name field", !p.isNameInputActive());
+
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        p.cycleRaceFromTap(0.0f, 100.0f);
+        record("cycleRaceFromTap: disarms the name field", !p.isNameInputActive());
+
+        // setPlayerName is the IME sink: the live write lands in playerName().
+        p.setPlayerName("Martin");
+        record("setPlayerName updates playerName()", p.playerName() == "Martin");
+
+        // A hidden panel must not hold the keyboard even if armed.
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        p.setVisible(false);
+        record("hidden panel: isNameInputActive() false even when armed",
+               !p.isNameInputActive());
+    }
+
+    // --- #181: the name width clamp (spec §10.1) ---
+    {
+        // The original drops a keystroke whose rendered text would exceed
+        // race_name's wrapwidth (425) - 5 = 420 px (FUN_0057de00 measures the
+        // width; FUN_00583dd0 sets the limit). The renderer measures with the
+        // label's font and hands the width in, so the host feeds widths directly.
+        RaceSexPanel p;
+        p.setScreenSize(1280, 960);
+        p.init();
+        p.setVisible(true);
+        p.setCurrentPage(Page::PAGE_MAIN);
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);  // arm (clears the field)
+
+        const std::string atLimit(419, 'a');
+        record("width clamp: 419 is accepted",
+               p.trySetPlayerName(atLimit, 419.0f) && p.playerName() == atLimit,
+               "len=" + std::to_string(atLimit.size()));
+
+        const std::string atLimit420(420, 'b');
+        record("width clamp: exactly 420 is accepted (the limit is inclusive)",
+               p.trySetPlayerName(atLimit420, 420.0f) && p.playerName() == atLimit420,
+               "len=" + std::to_string(atLimit420.size()));
+
+        const std::string overLimit(421, 'c');
+        const std::string kept = p.playerName();
+        record("width clamp: 421 is rejected, previous kept",
+               !p.trySetPlayerName(overLimit, 421.0f) && p.playerName() == kept,
+               "len=" + std::to_string(overLimit.size()));
+
+        // A rejected keystroke must not close the field: the user keeps typing.
+        record("width clamp: a rejected name keeps the field armed",
+               p.isNameInputActive(),
+               "active=" + std::to_string(p.isNameInputActive()));
+
+        // 0 means the font metrics are not loaded yet: accept, never reject.
+        RaceSexPanel q;
+        q.setScreenSize(1280, 960);
+        q.init();
+        q.setVisible(true);
+        const std::string longName(500, 'a');
+        record("width clamp: width 0 (font not loaded) accepts a non-empty name",
+               q.trySetPlayerName(longName, 0.0f) && q.playerName() == longName);
+    }
+
+    // --- #181: the race_name caret is display-only (spec §10.1) ---
+    {
+        record("caret: a disarmed field paints the name alone",
+               RaceSexPanel::nameDisplayText("Martin", false) == "Martin");
+        record("caret: an armed field appends one caret at the end",
+               RaceSexPanel::nameDisplayText("Martin", true) == "Martin_");
+        record("caret: an armed empty field paints only the caret",
+               RaceSexPanel::nameDisplayText("", true) == "_");
+
+        // The clamp measures `name`, not the painted string, so a name at the
+        // limit still fits while its label carries one character more.
+        RaceSexPanel p;
+        p.setScreenSize(1280, 960);
+        p.init();
+        p.setVisible(true);
+        const std::string atLimit(419, 'a');
+        const std::string painted =
+            RaceSexPanel::nameDisplayText(atLimit, true);
+        record("caret: the caret is not part of the measured string",
+               p.trySetPlayerName(atLimit, 419.0f) && painted.size() == atLimit.size() + 1,
+               "painted=" + std::to_string(painted.size()));
     }
 
     return getFailCount() == 0;

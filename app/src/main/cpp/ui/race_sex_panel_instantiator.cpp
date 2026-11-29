@@ -177,7 +177,11 @@ void RaceSexPanel::applyLayout() {
         name_widget_->setVisible(true);
         setWidgetScale(name_widget_.get(), s);
         if (auto* text = dynamic_cast<oblivion::ui::MenuTextComponent*>(name_widget_.get())) {
-            text->setText(player_name_);
+            // §10.1: while the field is armed the original draws a caret at the
+            // cursor (FUN_00580120 inserts 0x7F/0x7C); the port has no cursor
+            // position, so it shows the caret at the end. The width clamp
+            // measures player_name_ without the caret (see NAME_MAX_WIDTH).
+            text->setText(nameDisplayText(player_name_, name_input_active_));
         }
     }
 }

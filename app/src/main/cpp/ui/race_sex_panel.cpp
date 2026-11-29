@@ -408,6 +408,25 @@ const char* RaceSexPanel::tileLabel(int tile) {
 }
 
 bool RaceSexPanel::handleClick(int arg1) {
+    // spec §10.1: FUN_005CC200 disarms race_name (id 10) first, then dispatches
+    // on arg1. While the editor is armed its head deactivates it (0x5CC263 ->
+    // FUN_0057dd90(editor, 0)) and the arg1==10 branch is skipped, so a second
+    // tap deactivates without clearing; while it is disarmed the branch runs
+    // 0x5C2730, which clears the editor before arming it.
+    const bool was_name_active = name_input_active_;
+    setNameInputActive(false);
+    if (arg1 == NAME_INPUT_ID) {
+        // spec §10.1: 0x5CC8AE -> 0x5C2730 -> FUN_0057ff20(editor, "") clears
+        // +0x18/+0x20, then FUN_0057dd90(editor, 1) arms with the cursor at the
+        // end. A tap while armed stops at the head's deactivate, so the buffer
+        // survives; the next tap clears it again.
+        if (!was_name_active) {
+            setNameInputActive(true);
+            setPlayerName(std::string());
+        }
+        return true;
+    }
+
     // The index cyclers (211 Race, 214 Style, 215 Hair Color, 204 Eyes) are not
     // page transitions: their value change is driven by the tapped half
     // (cycleRaceFromTap / stepToggleFromTap), so handleClick consumes them and
@@ -536,6 +555,15 @@ int RaceSexPanel::hitTest(int x, int y) const {
         return DONE_ID;
     }
 
+    // §10.1 race_name (id 10) sits above the pane (canvas y=-65), so the row
+    // math below would never reach it: hit it explicitly, the way the original's
+    // arg1==10 branch arms the text edit. Same rect as nameRectDevice().
+    const RectF name = nameRectCanvas();
+    if (static_cast<float>(x) >= name.x && static_cast<float>(x) < name.x + name.w &&
+        static_cast<float>(y) >= name.y && static_cast<float>(y) < name.y + name.h) {
+        return NAME_INPUT_ID;
+    }
+
     // §9.2 the right gutter holds the scroll bar, so it is not part of the pane.
     const int pane_w = paneWidth(current_page_);
     if (x < 0 || x >= pane_w) return -1;
@@ -623,15 +651,28 @@ RaceSexPanel::RectF RaceSexPanel::scrollBarRectDevice() const {
     return r;
 }
 
+RaceSexPanel::RectF RaceSexPanel::nameRectCanvas() const {
+    // §10.1 race_name (id 10) is centre-justified, so its rect is centred on
+    // NAME_CX (canvas 350). y=130 canvas is the rect's top.
+    RectF r;
+    r.x = static_cast<float>(NAME_CX) - static_cast<float>(NAME_WIDTH) * 0.5f;
+    r.y = static_cast<float>(NAME_Y);
+    r.w = static_cast<float>(NAME_WIDTH);
+    r.h = static_cast<float>(NAME_HEIGHT);
+    return r;
+}
+
 RaceSexPanel::RectF RaceSexPanel::nameRectDevice() const {
     // §10.1 race_name (id 10): justify centre at canvas x=350, y=130, wrapwidth
-    // 425. Relative to the race_window origin (100,195) that is (250,-65).
+    // 425. Relative to the race_window origin (100,195) the rect is centred on
+    // pane-local (250,-65).
+    const RectF c = nameRectCanvas();
     const float s = layoutScale();
     RectF r;
-    r.x = panelOriginX() + 250.0f * s;
-    r.y = panelOriginY() + (-65.0f) * s;
-    r.w = 425.0f * s;
-    r.h = 30.0f * s;
+    r.x = panelOriginX() + c.x * s;
+    r.y = panelOriginY() + c.y * s;
+    r.w = c.w * s;
+    r.h = c.h * s;
     return r;
 }
 
@@ -739,11 +780,18 @@ void RaceSexPanel::cycleRace(int delta) {
 }
 
 void RaceSexPanel::cycleRaceFromTap(float pane_local_x, float row_width) {
+    // spec §10.1: the renderer routes the index cyclers here instead of
+    // handleClick, so this must disarm race_name itself — the original disarms on
+    // every click (FUN_005CC200 head).
+    setNameInputActive(false);
     // spec §10.4: the left half steps back, the right half steps forward.
     cycleRace(pane_local_x >= row_width * 0.5f ? +1 : -1);
 }
 
 void RaceSexPanel::stepToggleFromTap(int id, float pane_local_x, float row_width) {
+    // spec §10.1: as with cycleRaceFromTap, the renderer bypasses handleClick for
+    // the index cyclers, so disarm race_name here too.
+    setNameInputActive(false);
     // spec §10.9: the tapped half of the row steps the index; the ends wrap
     // (same <mod> as the race toggle, V-654-3).
     Element* e = find_element_mutable(id);
@@ -833,6 +881,47 @@ int RaceSexPanel::toggleDisplayCount(const Element& e) const {
 // ---------------------------------------------------------------------------
 // Name + confirm + commit (spec §10.3).
 // ---------------------------------------------------------------------------
+
+void RaceSexPanel::setPlayerName(const std::string& name) {
+    player_name_ = name;
+    // race_name paints player_name_ in applyLayout(), so refresh the layout when
+    // the IME writes a new name. The host leaves the hook empty (no widgets), so
+    // this is a no-op there.
+    if (on_layout_changed_) on_layout_changed_();
+}
+
+bool RaceSexPanel::isNameInputActive() const {
+    // The IME belongs to race_name only while the panel is on screen: a hidden
+    // panel must not hold the keyboard (mirrors UICharacterCreation).
+    return isVisible() && name_input_active_;
+}
+
+void RaceSexPanel::setNameInputActive(bool active) {
+    if (name_input_active_ == active) return;
+    name_input_active_ = active;
+    // The label carries the caret, so the paint has to follow the state change
+    // (the original refreshes race_name right after FUN_0057dd90).
+    if (on_layout_changed_) on_layout_changed_();
+}
+
+bool RaceSexPanel::trySetPlayerName(const std::string& name, float measured_width) {
+    // spec §10.1: the original's input handler (FUN_0057ff50 -> FUN_0057de00)
+    // compares the candidate's rendered width against the editor's limit and
+    // drops the keystroke when it would overflow, so the field keeps its previous
+    // value. measured_width is the renderer's getTextWidth of `name` (the caret is
+    // display-only); 0 means the font metrics are not loaded yet, which must
+    // accept rather than reject everything.
+    if (measured_width > NAME_MAX_WIDTH) return false;
+    setPlayerName(name);
+    return true;
+}
+
+std::string RaceSexPanel::nameDisplayText(const std::string& name, bool active) {
+    // The original draws a caret glyph at the editor cursor (FUN_00580120 inserts
+    // 0x7F/0x7C); 0x7F has no glyph in the port's font, so use '_'. Display-only:
+    // the width clamp measures `name` without it.
+    return active ? name + "_" : name;
+}
 
 RaceSexPanel::NameCheck RaceSexPanel::validateName(const std::string& name) const {
     if (name.empty()) return NameCheck::Empty;

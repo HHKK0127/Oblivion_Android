@@ -43,6 +43,11 @@ public:
                     const glm::vec4& color, float scale = 1.0f);
 
     float getTextWidth(const std::string& text, float scale = 1.0f);
+    // Width with an explicit font, without touching activeFont. The menu label
+    // sets its own font (MenuTextComponent::render -> setActiveFont(font_)), so a
+    // measurement taken while another component's font is active must name the
+    // font it wants.
+    float getTextWidth(const std::string& text, float scale, FontType font);
     float getTextHeight(float scale = 1.0f) const;
     // Screen-space cap height (baseline to cap top) of the active Oblivion face at the
     // given scale. Lets callers place text by its baseline instead of its box top.

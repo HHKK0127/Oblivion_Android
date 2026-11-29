@@ -336,6 +336,25 @@ public:
     static constexpr int DONE_HEIGHT = 44;
     static constexpr int DONE_X = 323;
     static constexpr int DONE_Y = 591;
+    // §10.1 race_name (id 10): a top-level tile above the pane (canvas y=-65),
+    // not one of the pane rows, so the row math in hitTest() would miss it. A
+    // tap on it arms the text edit (the original's FUN_005CC200 arg1==10 branch).
+    static constexpr int NAME_INPUT_ID = 10;
+    // §10.1 race_name (id 10): justify centre at canvas x=350, y=130, wrapwidth
+    // 425. Pane-local (race_window origin (100,195)) the centre is (250,-65). The
+    // tile is CENTRE-justified, so NAME_CX is the rect's centre, not its left edge.
+    static constexpr int NAME_CX = 250;     // pane-local centre, = canvas 350 - 100
+    static constexpr int NAME_Y = -65;      // pane-local top,    = canvas 130 - 195
+    static constexpr int NAME_WIDTH = 425;
+    static constexpr int NAME_HEIGHT = 30;
+    // spec §10.1: the original drops a keystroke whose rendered text would exceed
+    // race_name's wrapwidth (425) - 5 = 420 (FUN_00583dd0 does `ADD EAX,-0x5` at
+    // 0x583DD5; FUN_0057de00 measures the width and compares it to that limit).
+    // This is a CANVAS-unit width, not device px: the label is drawn at
+    // layoutScale(), so the measure is taken at scale 1.0 with the label's font
+    // (getTextWidth(text, 1.0f, FontType::Roboto)). Do NOT multiply by
+    // layoutScale() here.
+    static constexpr float NAME_MAX_WIDTH = 420.0f;
     // Race page elements (spec §10.4): the race toggle and its description text.
     static constexpr int RACE_TOGGLE_ID = 211;
     static constexpr int RACE_DESC_ID = 212;
@@ -386,9 +405,31 @@ public:
 
     // --- Name label (spec §10.1) ---
     // The original sets race_name (id 10) to the player's current name on every
-    // build; the port shows the same string so the field is never blank.
-    void setPlayerName(const std::string& name) { player_name_ = name; }
+    // build; the port shows the same string so the field is never blank. The
+    // setter also fires the layout hook (applyLayout paints the label from
+    // player_name_), so the live IME write shows as it is typed.
+    void setPlayerName(const std::string& name);
     const std::string& playerName() const { return player_name_; }
+
+    // spec §10.1: race_name (id 10) is the text field. A tap on it while it is
+    // disarmed arms the edit (the original's FUN_005CC200 arg1==10 branch, which
+    // clears the editor first); a tap while it is armed deactivates it instead,
+    // keeping the buffer (0x5CC25D falls through to 0x5CC277, so 0x5C2730 is
+    // never reached). Any other click disarms it first. The renderer polls this
+    // to raise/lower the IME.
+    bool isNameInputActive() const;
+
+    // spec §10.1: the original drops a keystroke whose rendered text would exceed
+    // race_name's wrapwidth (425) - 5 = 420 px (FUN_0057de00), so the field never
+    // overflows. The renderer measures with the label's own font and hands the
+    // width in; 0 means the font metrics are not loaded yet, which accepts rather
+    // than rejects. Returns whether it was applied (the original drops the
+    // over-wide keystroke and keeps the previous name).
+    bool trySetPlayerName(const std::string& name, float measured_width);
+
+    // What race_name paints: `name`, plus a caret while the edit is armed. The
+    // caret is display-only — the width clamp measures `name` without it.
+    static std::string nameDisplayText(const std::string& name, bool active);
 
     // Pane-local (race_window) hit test -> runtime id; DONE_ID for the Done
     // button; -1 for the scroll gutter, empty rows, or a hidden panel.
@@ -430,8 +471,11 @@ public:
     RectF itemRectDevice(int slot, int row) const;
     RectF doneRectDevice() const;       // §9.3 Done (id 90), pane-external
     RectF scrollBarRectDevice() const;  // §9.3 race_scroll_bar, pane-external
-    // §10.1 race_name (id 10): the name label. Canvas x = race_background 70 +
-    // 560/2 (centre) = 350, y = 110 + 20 = 130 -> pane-local (250, -65).
+    // §10.1 race_name (id 10): the name label. Canvas centre (350,130) ->
+    // pane-local centre (250,-65). The tile is centre-justified, so the rect is
+    // NAME_CX ± NAME_WIDTH/2. One definition so hitTest() and nameRectDevice()
+    // cannot drift.
+    RectF nameRectCanvas() const;
     RectF nameRectDevice() const;
 
     // §9.5 row culling: UIComponent has no clip, so rows outside the window are
@@ -510,6 +554,13 @@ private:
     int visible_rows_ = 6;
     // §10.1 the name shown on race_name (player's current name).
     std::string player_name_;
+    // §10.1 race_name (id 10) owns the text edit while armed. A tap on it while
+    // disarmed arms it (and clears the buffer); a tap while armed disarms it and
+    // keeps the buffer; any other click disarms it first.
+    bool name_input_active_ = false;
+    // Arms/disarms the race_name edit and repaints the label, which carries the
+    // caret (the original refreshes race_name right after 0x57dd90).
+    void setNameInputActive(bool active);
     // The player's current name, the baseline for the "unchanged" check.
     std::string current_name_;
     // V-631-1b: the Gender toggle's value (false = Male, true = Female). Seeded
