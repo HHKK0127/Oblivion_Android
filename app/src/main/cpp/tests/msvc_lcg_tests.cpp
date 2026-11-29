@@ -230,9 +230,13 @@ bool MsvcLcgTests::runAllTests() {
         bool ok = oblivion::round_half_up(2.5f) == 3.0f &&
                   oblivion::round_half_up(-2.5f) == -2.0f &&
                   oblivion::round_half_up(-0.4f) == 0.0f &&
-                  oblivion::round_half_up(0.5f) == 1.0f;
+                  oblivion::round_half_up(0.5f) == 1.0f &&
+                  oblivion::round_half_up(1.5f) == 2.0f &&
+                  oblivion::round_half_up(2.4f) == 2.0f &&
+                  oblivion::round_half_up(-1.5f) == -1.0f;
         record("round_half_up_cases", ok,
-               ok ? "-2.5->-2, 2.5->3, -0.4->0, 0.5->1" : "unexpected rounding");
+               ok ? "-2.5->-2, 2.5->3, -0.4->0, 0.5->1, 1.5->2, 2.4->2, -1.5->-1"
+                  : "unexpected rounding");
     }
 
     // --- 12. round_half_up on integer-valued floats is identity ---
