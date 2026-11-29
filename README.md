@@ -28,7 +28,7 @@ development tags, not release versions.
 - [x] **Combat System** - Full damage calculation with stats and equipment
 - [x] **Quest System** - Multi-objective quests with rewards (gold, experience)
 - [x] **Magic System** - 6 schools with 10+ spells and mana management
-- [x] **Character Status** - Health, mana, stamina, attributes, skills
+- [x] **Character Status** - Health, mana, stamina, attributes, skills. `maxHealth` is derived from Endurance (x2, integer) and race `ATTR` modifiers feed the same path; health follows the new maximum when it changes (#197)
 - [x] **Localization** - Japanese + English (100+ UI translations, 28,686 JPWiki game strings; books, dialogue and quests resolve through it)
 - [x] **Performance Monitoring** - Frame timing, memory, CPU profiling
 - [x] **Text Rendering** - On-screen text with color and positioning
@@ -595,6 +595,13 @@ See [docs/README.md](docs/README.md) for complete documentation.
 - **Touch input during startup animations** - taps no longer dropped while animations run
 - **plugins.txt persistence** - plugin selection survives the Launcher Play path
 
+#### Health and attributes (#197)
+- **Health derived from Endurance** - `maxHealth` is computed as Endurance x2 (integer) instead of being a literal, in `Player::recomputeMaxHealth(bool refill)`
+- **Race `ATTR` modifiers applied** - a race's Endurance modifier feeds the same path (Endurance 6 -> `maxHealth` 12), and a character without the attribute keeps the base value (Endurance 40 -> `maxHealth` 80)
+- **Refill vs clamp** - `resetAttributes()` / `applyRace()` pass `refill = true` and heal to the new maximum; the save load path passes `refill = false` to re-derive the maximum without healing, clamping the saved health down only
+- **Boundary** - Endurance 0 yields `maxHealth` 0 and `health` 0; a corrupt save can carry a negative Endurance, which is floored at 0
+- **Host coverage** - both directions, re-apply idempotence, the `refill = false` clamp path, the 0/negative boundary and the save-load re-derivation, plus the race/sex panel suite, all green on the host runner
+
 ---
 
 ### [FIX] Recent Improvements (2026-09)
@@ -713,9 +720,9 @@ Proprietary - Experimental Port
 ---
 
 **Status**: Phase 65 in progress, Phase 68 complete — ESM-driven game systems and merchant trade landed; pure-logic asset/plugin layers migrating to Rust (Phases 1-3 done)
-**Last Updated**: 2026-11-01
+**Last Updated**: 2026-11-29
 **Version**: 0.1.0
-**Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, OpenAL 3D Audio, RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Spatial Audio (Phase 33), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder)
+**Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, OpenAL 3D Audio, RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Spatial Audio (Phase 33), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder), Endurance-derived maxHealth with race ATTR modifiers (#197)
 
 **Next**: Phase 65 remainder (object LOD `.lod`/`.cmp` loader + on-device verification), Phase 66 (characters and AI), Phase 70 (mods and load order)
 
@@ -746,7 +753,7 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 - [x] **戦闘システム** - ステータス・装備によるダメージ計算
 - [x] **クエストシステム** - マルチオブジェクト＋報酬（ゴールド、経験値）
 - [x] **魔法システム** - 6系統10種以上＋マナ管理
-- [x] **キャラクターステータス** - HP/MP/スタミナ/属性/スキル
+- [x] **キャラクターステータス** - HP/MP/スタミナ/属性/スキル。`maxHealth` は Endurance から算出（2倍・整数）し、種族の `ATTR` 補正も同じ経路に乗る。最大値が変われば health は新しい最大値に追従する (#197)
 - [x] **多言語化** - 日本語＋英語（UI翻訳100以上、JPWikiゲーム文字列28,686件。書籍・対話・クエストも参照）
 - [x] **パフォーマンス監視** - フレームタイム・メモリ・CPUプロファイル
 - [x] **テキストレンダリング** - カラー・位置指定対応のオンスクリーンテキスト
@@ -1162,6 +1169,13 @@ oblivion-android/
 - **起動アニメーション中のタッチ入力** - アニメーション実行中でもタップがドロップされなくなった
 - **plugins.txt の永続化** - プラグイン選択がランチャーのプレイ経路をまたいで維持される
 
+#### 体力と属性 (#197)
+- **Endurance 由来の体力** - `maxHealth` はリテラルではなく Endurance の2倍（整数）で算出する。実体は `Player::recomputeMaxHealth(bool refill)`
+- **種族 `ATTR` 補正の反映** - 種族の Endurance 補正も同じ経路に乗る（Endurance 6 → `maxHealth` 12）。属性を持たない場合は基準値のまま（Endurance 40 → `maxHealth` 80）
+- **全快とクランプの区別** - `resetAttributes()` / `applyRace()` は `refill = true` で新しい最大値まで全快させる。セーブのロード経路は `refill = false` で再導出のみ行い、保存済みの health は下方向にのみクランプする
+- **境界** - Endurance 0 は `maxHealth` 0 かつ `health` 0。破損セーブは負の Endurance を持ち得るが 0 に丸める
+- **ホスト側の網羅** - 増加・減少の両方向、再適用の冪等性、`refill = false` のクランプ経路、0/負値の境界、ロード時の再導出、加えて race/sex パネルのスイートがホストランナーで全て成功
+
 ---
 
 ### [FIX] 最近の改善 (2026-09)
@@ -1281,9 +1295,9 @@ oblivion-android/
 
 **状態**: Phase 65 進行中、Phase 68 完了 - ESMデータ駆動のゲームシステムと商店取引が完了。純粋ロジックのアセット/プラグイン層はRust移行中（Phase 1-3 完了）
 
-**最終更新**: 2026-11-01
+**最終更新**: 2026-11-29
 **バージョン**: 0.1.0
 
-**機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、OpenAL 3Dオーディオ、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC空間オーディオ（Phase 33）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー
+**機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、OpenAL 3Dオーディオ、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC空間オーディオ（Phase 33）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー、Endurance由来のmaxHealthと種族ATTR補正 (#197)
 
 **次回**: Phase 65 の残件（オブジェクトLOD `.lod`/`.cmp` ローダー＋実機検証）、Phase 66（キャラクターとAI）、Phase 70（モッドとロード順）
