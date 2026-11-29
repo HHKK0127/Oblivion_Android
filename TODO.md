@@ -2,6 +2,12 @@
 
 ## Tasks
 
+- [x] **#213** #181 の名前入力: EditText とパネルの同期。native は受理文字列を返す形にした（nativeOnCharacterNameChanged が String を返し、Java が戻り値で EditText を更新）。残る確認: (1) 幅超過の拒否が EditText に反映されること (2) クリックでパネルを空化したとき EditText も空になること（現状は IME show 時の showNameInput の setText("") に依存。IME が既に show のケースで足りるか） (3) poll が EditText を native へ送る経路の再確認。実機で検証。 `#V-635-1` `#chargen` `#ime` (2026-11-29)
+  > close（人間裁定 2026-11-29: #213 は起票しない／この単位に含める）: EditText とパネルの同期は #181 に含める。分けると #181 が「動くが表示が食い違う」状態で閉じるため。実装は nativeOnCharacterNameChanged が受理文字列を jstring で返し、CharacterNameBridge.afterTextChanged が seeding ガード付きで EditText に書き戻す（e5241a7d）。残る実機確認3点（(1) 幅超過の拒否が EditText に反映されるか (2) パネル空化時に EditText も空になるか — showNameInput の setText("") 依存、poll 200ms の窓 (3) poll が EditText を native へ送る経路）は #181 の note へ移した。
+
+- [x] **#212** #181 の名前入力で「入力中」の表示状態を実装する。原典: race_name tile の trait 0xFF0 が build 時 2.0（0x5CBC7A）／HandleClick 先頭で 1.0（0x5CC237）。入力中に見た目が変わる（text-edit active の表示）。裁定は [部分確定]（0xFF0 の意味が未確定）。#211（適用先）とは独立。 `#V-635-1` `#chargen` `#render` (2026-11-29)
+  > close（v637 裁定）: trait 0xFF0 = XML `xdefault`（FUN_0058a1c0 の FUN_0058a0a0("xdefault",0xff0)）。値は &false;=1.0 / &true;=2.0 として書かれるが（0x5CC237 の FLD1、0x5C45D9 の 2.0）、全 159 参照中で値の定数比較は 0 件。読むのは FUN_0058e3b0 の存在テスト FUN_00588b50(0xff0) のみで、方向キー/パッドのフォーカス候補マーカー。名前入力の見た目（キャレット）とは無関係。port 対応不要。入力中の視覚は 0x580120 が [+0x18] のカーソル位置へ 0x7F/0x7C を差し込むキャレットで、#181 側で扱う。根拠: tmp/re/v637_name_input_ruling.md の C 節。
+
 - [ ] **#211** #206 の適用先: actor 側の受け皿を作る。[+0x870]（hair mesh 選択、FUN_005c5b00）/ [+0x88C]（HairColor 値、FUN_005cdef0 が user0 をキャッシュ）+ [+0x8F0+idx*4]（16 件の色パレット、FUN_005c5f00 が user0 で添字）。#199 の Eyes [+0x87C] と同じ設計なので相互参照を張る。片方で決めたフィールド形をもう片方が使う。 `#V-635-1` `#chargen` `#player`
   > 対象追記（#199）: Player の眼フィールド（[+0x87C] の受け皿。Eyes index）も作る。Eyes は index cycler（#199）。[+0x870] Style / [+0x88C] HairColor / [+0x87C] Eyes は同形（リスト添字キャッシュ）なのでフィールド形を共有する。#199 と相互参照。
 
@@ -35,9 +41,10 @@
 - [x] **#200** #RE: health の定数確認 — Original Oblivion の health 式は maxHealth(level1)=2×Endurance（UESP で確定）だが、exe の係数（fHealth… 系）を命令で確認する。V-664-3 の実装前に必要（係数を推測で焼かない）。 `#RE` `#V-664-3` `#chargen` (2026-11-29)
   > close（2026-11-28 / v636）。PC base health（level 1）= Endurance × fPCBaseHealthMult。fPCBaseHealthMult の既定値は init thunk 実読で 2.0（実体 0xB37720、既定値リテラル 0xA379B4）。FUN_00548020 が `FILD [ESP+8]; FMUL [0xB37720]; JMP 0x9828C0`、呼び出し元 FUN_005222d0 @0x52263C が getAttr(5)=Endurance を渡す。属性名テーブル 0xA65B78.. で index5=Endurance を確認。NPC は別式 (attr5+attr0)×fNPCAttributeHealthMult(0.5)。詳細 tmp/re/v636_health_formula_ruling.md。
 
-- [ ] **#199** #RE: chargen トグル 4 つ（204 Eyes / 210 Gender / 214 Style / 215 HairColor）の ON/OFF の意味を確定する。何を変えるか（trait / モーフ / テクスチャ / 性別）。調べ方: 0xB39440（V-653-1）と同じ手順で 0x5CDF29 系の user0 読み手と HandleClick 0x5CC200 の該当分岐を追う。Eyes の反転実装はこれが無くても書けるが、期待値はこれで埋める。 `#RE` `#V-631-1b` `#chargen`
+- [x] **#199** #RE: chargen トグル 4 つ（204 Eyes / 210 Gender / 214 Style / 215 HairColor）の ON/OFF の意味を確定する。何を変えるか（trait / モーフ / テクスチャ / 性別）。調べ方: 0xB39440（V-653-1）と同じ手順で 0x5CDF29 系の user0 読み手と HandleClick 0x5CC200 の該当分岐を追う。Eyes の反転実装はこれが無くても書けるが、期待値はこれで埋める。 `#RE` `#V-631-1b` `#chargen` (2026-11-29)
   > RE裁定（要確認）: [+0x87C] は Eyes の選択値キャッシュ。読手 = FUN_005c9980（*(int*)(actor+0x87C) を FUN_00588bd0()=GetFloat(tile) と比較→違えば適用→FUN_005c91e0() で顔再構築）。FUN_005c7ba0 内にも read×2（0x5C8033/0x5C804F）。書手 = FUN_005c7ba0 の 3 箇所（0x5C7BFF/0x5C7D84/0x5C7E0F。すべて XOR 直後の 0 リセット）。値域: FUN_005c7ba0 が Eyes 要素に PUSH 0xFB2(min)/PUSH 0xFB3(max) を設定（min=FLDZ 0.0 @0x5C7F59、max=FILD(EBP-1) @0x5C7FBC。EBP はリストを FUN_0051ed80 で数えた件数）→ 0/1 の bool ではなく配列添字（index 巡回）の可能性が高い。適用先 = TESEyes フォーム（テクスチャ）。リスト = [0xB33A98]+0x3C、[node+0x28] を "Characters\Eyes\EyeDefault.dds"（0xA549D8、実バイト確認）と strcmp。現在の眼の editor id（[node+0x1C]）を Eyes 要素の user6(0xFB4) へ。矛盾: port は 204 を bool 反転で実装（claims L54）→ index cycler に直す要判断。相互参照: チケット #211（[+0x870] Style / [+0x88C] HairColor と同じ『リスト添字キャッシュ』形。フィールド設計を共有）。
   > 裁定の格: [部分確定]。XML race_template_toggle の user4/user5 実値（BSA 内）が未読のため要裏取り。ただし max = 眼リスト件数 − 1 であること自体は命令側で出ている（FUN_005c7ba0 0x5C7FBC の FILD(EBP-1)）。実装は止めずに進める。
+  > 実機達（2026-11-29, emulator-5554 / Override 1280x960 / density 240 / rot 1、1 プロセス 1 セッション）。実装: Eyes(204) を bool→index に訂正（handleClick は consume のみ・210 のみ反転／render() に 204／doReset() で 204 index 0／build_main setToggleRange(204,0,1)／renderer.cpp onTouchEvent の当該分岐に EYES_TOGGLE_ID）。実測: マーカー 0↔1（青 x 127..250 ↔ 251..299）、Reset→Yes で 1→0（251..299→127..250）、Gender(210) はチェック反転（変更画素 594、退行なし）。host RaceSexPanelTests 111/111、HOST RUNNER ALL GREEN、syntax_check_ui OK（renderer.cpp 含む）。証拠 docs/evidence/199/device.md（commit 2c2e4388）、raw は artifacts/199-device/。範囲は暫定 0..1（実 max = 眼リスト件数−1、チケット #210）。裁定の格は [部分確定]（XML user4/user5 実値が未読）。見た目（キャラの目）はチケット #211 待ち。
 
 - [x] **#198** 【作製・低優先・close】docs/code 不一致④: 旧 pane id 表（v629/v631/v632 の RE ノート。Main=201/Race=210/…/NoseTex=425）は **全 pane が +1 ずれ**（実装・`docs/chargen_ui_spec.md §2`・v634 の 3 者一致が正典。Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 の差が以降に +1 で伝播）。`STATE.md`（3 箇所）と両台帳（`.ai-todo/state/TODO.md` / `TODO.md`）を「旧→新」形式＋訂正マーカー（参照先 `docs/chargen_ui_spec.md §2`、補助 v634）に直した。再発防止に `race_sex_panel_tests.cpp` へ pane_ids_ 全 21 件（Main=0＋20）の期待値固定テストを追加。 `#ai-todo` `#chargen` `#docs-code-gap` (2026-11-29)
   > 2026-11-28 完了。ずれの向き＝『旧表が +1（実装が正しい）』で確定。実装 race_sex_panel.cpp の pane id（Main=0/Race=209/Hair=213/…/NoseTex=424）と docs/chargen_ui_spec.md §2・v634 が 3 者一致。旧表 Main=201 起点が誤り（Main だけ arg4=0 即値で counter 非消費＝id=0、その 1 が全 20 pane に +1 で伝播。例外なし）。修正: ①STATE.md 3 箇所（直接編集）②両台帳 .ai-todo/state/TODO.md と TODO.md の #96 note 4 箇所（直接編集→accept_tamper 1 回→再読確認、2 台帳 IDENTICAL 復帰）③#198 description（modify_task）④tmp/re の v629/v631/v632/TODO_re49 に『旧値を消さず』v634 訂正ポインタ 1 行（値は不変、cd42d980）⑤session-memory.json に新規 1 件（append-only、bb684807）。再発防止は既存テスト『21 pane ids match spec §2』（kPaneId 全 21 件 = Main=0 + 20）が担保、外部契約の旨コメント追加。host ALL GREEN（EXIT=0）。旧値 grep の残りは訂正文脈/誤検出（Race∈Main=201 の 201 は要素 id）/append-only 台帳のみ。
@@ -89,6 +96,9 @@
 - [ ] **#182** 【作製・中優先】Panel の race 名が描画されない: パネル Main で Player/Race/Face/Hair のラベルは出るが、種族名（ESM 由来）がプレースホルダのまま描画されない。BSA とは無関係（run 2 でも直らない）。実機スクショ artifacts/161-with-panel.png で確認。独立した描画欠陥。 `#chargen` `#fix` `#render` `#ui`
 
 - [ ] **#181** 【作製・中優先】Panel chargen に名前入力が無い: isCharacterNameInputActive() は isLegacyChargenActive() 限定（renderer.cpp:9054-9056）。Panel ではユーザーが名前を変更できない（現状は既定名を seed して Done を通す回避のみ）。Panel 側の名前入力（IME ブリッジ）を配線する。 `#chargen` `#fix` `#ui`
+  > 実装方針の確定（人間 2026-11-29）: (A) race_name は原作準拠 — 非 active タップでクリア＋activate（0x5CC8AE→0x5C2730→FUN_0057ff20）、active 中の再タップは非アクティブ化のみでクリアしない（0x5CC25D が 0x5CC277 へ落ちるため 0x5C2730 を通らない）。(B) native が受理文字列を返し Java 側が seeding 付きで書き戻す（(a) 案は不採用: afterTextChanged は文字が変わったときしか発火せず、パネルだけ空にすると次の1打鍵で復活する）。(C) 幅ゲートは renderer が測って渡す形: trySetPlayerName(name, measured_width)、measured_width は getTextWidth(name, 1.0f, FontType::Roboto)（activeFont 依存を外した明示版）、0.0f = フォント未ロードは受理。NAME_MAX_WIDTH = 420（wrapwidth 425 - 5、<= で受理）。(D) キャレットは nameDisplayText(name, active) で末尾に '_'（0x7F はフォント次第）、表示専用で測定対象外。
+  > 実機で確認する残点（#213 から移設）: (1) 幅超過の拒否が EditText に反映されること (2) パネルを空化したとき EditText も空になること（現状 showNameInput の setText("") と poll 200ms に依存。IME が既に show のケースで足りるか） (3) poll が EditText を native へ送る経路の再確認。
+  > 【単一レーン】#181 はこのレーンが持つ。landing まで並行セッションは race_sex_panel* / renderer.cpp / tests/race_sex_panel_tests.cpp を不可触（claims.md chargen-panel レーンとの重複回避）。実装は refactor 版を採用: trySetPlayerName(name, measured_width)（renderer が getTextWidth(name,1.0f,FontType::Roboto) で測定）/ setNameInputActive(bool)（変更時 layout hook）/ nameDisplayText(name, active)（caret 純関数）/ nameRectCanvas()（rect 1 定義）。handleClick(10) はトグル（was_name_active を disarm 前に取得、!was_name_active のときだけ arm+空化）。実機 Step1/2 PASS・Step3/4 は旧実装で FAIL（トグル欠落）→ 修正済み。
 
 - [ ] **#180** 【作製・中優先】V-653-1 本体: Panel chargen の「変更なし」判定は原作の保存名 [0xB39440] と比較する（spec §10.3）が、port は比較相手を空文字で代用している（renderer.cpp の setCurrentName(std::string())）。[0xB39440] の設定元（何がいつ書くか）を確定し、代用を正典に置き換える。 `#RE` `#chargen` `#fix` `#oblivion`
 
@@ -3843,4 +3853,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-29 17:03:43
+**ai-todo** | Last Updated: 2026-11-29 21:00:19
