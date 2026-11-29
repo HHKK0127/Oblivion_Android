@@ -192,3 +192,16 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
   `run_host_tests_msvc.ps1 -NoAsan` → `HOST RUNNER: ALL GREEN (0 suite(s) failed)`
   （2026-11-28 実測）。恒久対応は ai-todo #208（既定を repo 相対 `rust/` にし、
   解決後に必須シンボルの存在を検証して落とす）。
+
+## 14. `run_msvc_tests.cmd` のロックで exit 1 → ビルドは成功している（誤検知の罠）
+
+- **症状**: `run_host_tests_msvc.ps1` が run 手順で
+  `Set-Content ... run_msvc_tests.cmd ... being used by another process` と出て exit 1
+  （2026-11-29 実測、サーバ再起動で前回 run が残った直後）。
+- **原因**: 前回の中断が残した run 用 cmd のロック。**ビルドは成功している**（直前に
+  `Build OK: ...\tmp\host_tests\host_tests_msvc.exe` を出している）ので、この exit 1 は
+  テスト失敗の証拠にならない → **誤検知を生む罠**。落ちた原因をコードに求めない。
+- **正しい手順**: 再ビルドせず、ビルド済み `tmp/host_tests/host_tests_msvc.exe` を直接
+  実行して判定する（`Start-Process -RedirectStandardOutput tmp/host_tests/msvc_run.log`）。
+- **確認方法**: 直接実行の出力が `=== HOST RUNNER: ALL GREEN (0 suite(s) failed) ===`
+  で `exit=0`（2026-11-29 実測、`RaceSexPanelTests Total: 133 | Pass: 133 | Fail: 0`）。
