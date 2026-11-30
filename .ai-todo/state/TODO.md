@@ -2,6 +2,8 @@
 
 ## Tasks
 
+- [ ] **#215** host テストランナーのコンパイルを並列化する（性能・毎回の待ち時間削減）。現状: tools/host_tests/run_host_tests.sh は 1 回の g++ 呼び出しで約 135 TU を逐次コンパイルし、各 TU が esm_reader.h と大量の -include を再パースするため 20 分前後かかる（2026-11-30 実測: 25 分時点で 465 行・警告のみ＝まだコンパイル中、nproc=22 / load=1.11 で CPU は遊んでいる）。対策: 各 TU を別プロセスでコンパイルして xargs -P か Makefile の -j で並列化。並列度は nproc の半分程度に固定（メモリ・I/O とのバランス）。対象は run_host_tests.sh（MSVC 側 run_host_tests_msvc.ps1 も同様なら併せて）。期待: 20 分 → 2〜3 分。計測は変更前後で wall time を取り、TU 数・並列度・失敗時のエラー伝播（1 TU の失敗で全体が赤くなる）を確認する。 `#gotcha` `#harness`
+
 - [ ] **#214** #181 の未確認を解消する観測手段: `chargen commit applied` のログ行に `name=%s`（player.name）を足し、実機で受理名が player.name に乗ったことを直接観測できるようにする。現状は commit ログに名前が無く、名前を描く画面も無いため、ダイアログの名前長（accepted 長と一致）からしか推論できない。触る: game/chargen_commit.cpp の LOGI 1 行（#181 の受け入れ後に追加）。#181 の未確認項目として保持。 `#V-635-1` `#chargen` `#player`
 
 - [x] **#213** #181 の名前入力: EditText とパネルの同期。native は受理文字列を返す形にした（nativeOnCharacterNameChanged が String を返し、Java が戻り値で EditText を更新）。残る確認: (1) 幅超過の拒否が EditText に反映されること (2) クリックでパネルを空化したとき EditText も空になること（現状は IME show 時の showNameInput の setText("") に依存。IME が既に show のケースで足りるか） (3) poll が EditText を native へ送る経路の再確認。実機で検証。 `#V-635-1` `#chargen` `#ime` (2026-11-30)
@@ -15,6 +17,7 @@
 
 - [ ] **#210** #206 の Style 暫定を消す: RACE の hair リスト（ESM HNAM）を parse し、性別ごとの hair style 件数を出す。原典: FUN_005c7ba0 の Style max = [race+0xE8]+0x8C のリンクリストを FUN_0051fe80（[node+0x48]&1）と FUN_0051ffd0（[node+0x48]&(2|4)、FUN_00519d20() の 0/1 で分岐）で数えた件数 − 1。併せて iHairColor00..15（16 件の RGB パック整数）を GameSetting から読む。#196 と同じ形（タグ経由・陰性対照つき）。完了で 214 の暫定 0..1 を実値へ。 `#RE` `#V-635-1` `#chargen` `#esm`
   > 対象追記（#199）: 眼リスト（[0xB33A98]+0x3C の TESEyes フォーム。述語 FUN_0051ed80 が何で絞るか＝性別/playable を特定）と件数も出す（204 Eyes の暫定 0..1 を実値へ）。原典: FUN_005c7ba0 の Eyes max = FILD(EBP-1)（0x5C7FBC）、EBP は 0x5C7CE1..0x5C7E38 のループ（[node+0x28] を "Characters\Eyes\EyeDefault.dds" と strcmp）。
+  > RE 裁定 v638 完了（tmp/re/v638_hair_eye_source_ruling.md）。要点: (C-1) Style(214) のリストは RACE レコードの HNAM サブレコード（hair form ID の 4byte 配列）→ FUN_0052d800 の HNAM ケースが FUN_0052b550 で race+0x8C の hair リストへ追加（重複は formID +0xc で排除）。性別はサブレコード分岐ではなく hair フォームの [node+0x48] bit2/bit4 で選別（FUN_0051ffd0、FUN_00519d20 の 0/1 で bit2 か bit4 を見る）。グローバル髪リストではない。(C-2) Eyes(204) は [0xB33A98]+0x3C を FUN_0051ed80 = [node+0x30]&1 で数える（性別で絞らない）。(C-3) iHairColor00..15 は int GameSetting、値は 0xB393B8+i*8（既定 0x7E7E7E/0x373739/0x1F1F21… グレー系）。FUN_005ca010 が [actor+0x8F0+i*4] = [0xB393B8+i*8] を生値でコピー。表示は別ブロック sHairColor0..15 = 0xB39338+i*8 を [actor+0x930+i*8] に "%s" でコピー。(C-4) Eyes/Style とも user5(max)=件数-1（0x5C7FBC / 0x5C8815 の ADD -1 → FILD）。port が読むタグ: RACE.HNAM（hair）、RACE.ENAM（eyes、無ければグローバル）。port が持つ値: iHairColor00..15 を int(16個) そのまま。未確定: param_2+0x254 が size である直接確認、[obj+4]=='#' の意味、iHairColor のバイト順。
 
 - [ ] **#209** 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。 `#V-635-3` `#chargen` `#render`
 
@@ -3861,4 +3864,4 @@ View with: `./todo.ai show <task-id>`
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-30 14:03:09
+**ai-todo** | Last Updated: 2026-11-30 16:14:20
