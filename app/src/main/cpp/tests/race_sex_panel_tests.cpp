@@ -825,11 +825,11 @@ bool RaceSexPanelTests::runAllTests() {
                    ok, msg);
         }
 
-        // (l) built-in range (ticket #206): the builder supplies the index range
-        // itself (FUN_005c7ba0), overriding the XML default 0..1 — it is not read
-        // from INI/ESM. 215 Hair Color = 0..15 (a constant, the 16-entry
-        // iHairColor00..15 palette); 214 Style stays provisional 0..1 until the
-        // ESM hair list (HNAM) is parsed (ticket #210).
+        // (l) built-in range (#210): the builder supplies the index range itself
+        // (FUN_005c7ba0), overriding the XML default. 215 Hair Color = 0..15 (a
+        // constant, the 16-entry iHairColor00..15 palette); 214 Style / 204 Eyes
+        // are set by refreshIndexRanges() from the race counts, so with no race
+        // seeded they are 0..0 (a single cell).
         {
             RaceSexPanel p;
             p.init();
@@ -843,7 +843,7 @@ bool RaceSexPanelTests::runAllTests() {
             std::string msg;
             if (ok) {
                 ok = ok && p.toggleDisplayCount(*hairColor) == 16;  // 0..15
-                ok = ok && p.toggleDisplayCount(*style) == 2;       // 0..1 provisional
+                ok = ok && p.toggleDisplayCount(*style) == 1;       // 0..0 (no race)
                 const float w = 500.0f;
                 const int hc = RaceSexPanel::HAIR_COLOR_TOGGLE_ID;
                 p.stepToggleFromTap(hc, w - 1.0f, w);               // 0 -> 1
@@ -866,8 +866,80 @@ bool RaceSexPanelTests::runAllTests() {
             } else {
                 msg = "214/215 elements not found";
             }
-            record("range (#206): 215 Hair Color 0..15 wraps 15->0; 214 Style stays 0..1",
+            record("range (#210): 215 Hair Color 0..15 wraps 15->0; 214 Style 0..0 with no race",
                    ok, msg);
+        }
+    }
+
+    // --- #210: race/gender-driven index ranges (Eyes 204 / Style 214) ---
+    {
+        // A race's counts drive the ranges: Style follows the Gender toggle,
+        // Eyes does not. refreshIndexRanges() runs on seed / race change /
+        // gender flip, and setToggleRange clamps an index that no longer fits.
+        auto countOf = [](const RaceSexPanel& panel, int id) {
+            for (const auto& e : panel.elements()) {
+                if (e.id == id) return panel.toggleDisplayCount(e);
+            }
+            return 0;
+        };
+        const int kStyle = RaceSexPanel::STYLE_TOGGLE_ID;
+        const int kEyes = RaceSexPanel::EYES_TOGGLE_ID;
+
+        RaceSexPanel p;
+        p.init();
+        // Race 0: male 3 / female 2 / eyes 5.  Race 1: male 1 / female 1 / eyes 2.
+        p.setAvailableRaces({{0x100, "Imperial", "d", 3, 2, 5},
+                             {0x101, "Orc", "d", 2, 2, 2}});
+
+        // Initial: after setAvailableRaces the ranges are set (race 0, male).
+        {
+            const bool ok = countOf(p, kStyle) == 3 && countOf(p, kEyes) == 5;
+            record("range initial: setAvailableRaces seeds Style 0..2 / Eyes 0..4 (male)",
+                   ok, "style=" + std::to_string(countOf(p, kStyle)) +
+                       " eyes=" + std::to_string(countOf(p, kEyes)));
+        }
+
+        // Gender flip swaps the Style range (3 -> 2), Eyes is unchanged.
+        {
+            const int before = countOf(p, kStyle);
+            p.handleClick(RaceSexPanel::GENDER_TOGGLE_ID);  // Male -> Female
+            const int after = countOf(p, kStyle);
+            const bool ok = before == 3 && after == 2 && countOf(p, kEyes) == 5;
+            record("range gender flip: Style 3 -> 2 (female), Eyes stays 5", ok,
+                   "style " + std::to_string(before) + "->" + std::to_string(after));
+        }
+
+        // Race change swaps both, and an out-of-range index is clamped.
+        {
+            p.handleClick(RaceSexPanel::GENDER_TOGGLE_ID);  // back to Male
+            // Park the Eyes index at 4 (race 0's max) so race 1 (max 1) clamps it.
+            p.setToggleRange(kEyes, 0, 4);
+            for (int i = 0; i < 4; ++i) {
+                p.stepToggleFromTap(kEyes, 999.0f, 500.0f);
+            }
+            const int eyesBefore = p.toggleIndex(kEyes);
+            p.setSelectedRaceIndex(1);
+            const bool ok = eyesBefore == 4 && countOf(p, kStyle) == 2 &&
+                            countOf(p, kEyes) == 2 && p.toggleIndex(kEyes) == 1;
+            record("range race change: Style/Eyes follow the race, index clamps 4 -> 1", ok,
+                   "eyesBefore=" + std::to_string(eyesBefore) +
+                       " style=" + std::to_string(countOf(p, kStyle)) +
+                       " eyes=" + std::to_string(countOf(p, kEyes)) +
+                       " idx=" + std::to_string(p.toggleIndex(kEyes)));
+        }
+
+        // cycleRace routes through setSelectedRaceIndex, so the ranges follow.
+        {
+            RaceSexPanel q;
+            q.init();
+            q.setAvailableRaces({{0x100, "Imperial", "d", 3, 3, 5},
+                                 {0x101, "Orc", "d", 2, 2, 2}});
+            q.cycleRace(+1);  // -> race 1
+            const bool ok = q.selectedRaceIndex() == 1 && countOf(q, kStyle) == 2 &&
+                            countOf(q, kEyes) == 2;
+            record("range cycleRace: the ranges follow the cycled race", ok,
+                   "idx=" + std::to_string(q.selectedRaceIndex()) +
+                       " style=" + std::to_string(countOf(q, kStyle)));
         }
     }
 

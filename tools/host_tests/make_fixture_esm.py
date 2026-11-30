@@ -65,12 +65,18 @@ def attr_payload(male, female):
     return bytes(b)
 
 
-def race(formid, edid, full, desc, skills, spells, playable=True, attr_mf=None):
+def race(formid, edid, full, desc, skills, spells, playable=True, attr_mf=None,
+         hnam=None, enam=None):
     p = sub("EDID", zstr(edid)) + sub("FULL", zstr(full)) + sub("DESC", zstr(desc))
     if attr_mf is not None:
         p += sub("ATTR", attr_payload(*attr_mf))
     for s in spells:
         p += sub("SPLO", u32(s))
+    # HNAM/ENAM (#210, RE v638): hair/eye form IDs as a 4-byte array.
+    if hnam:
+        p += sub("HNAM", b"".join(u32(x) for x in hnam))
+    if enam:
+        p += sub("ENAM", b"".join(u32(x) for x in enam))
     p += sub("DATA", race_data(skills, playable))
     return rec("RACE", formid, p)
 
@@ -83,6 +89,16 @@ def bsgn(formid, edid, full):
     return rec("BSGN", formid, sub("EDID", zstr(edid)) + sub("FULL", zstr(full)))
 
 
+def hair(formid, flags):
+    """HAIR: EDID + DATA(1B flags). flags: 0x01 usable, 0x02 not male, 0x04 not female."""
+    return rec("HAIR", formid, sub("EDID", zstr("Hair")) + sub("DATA", bytes([flags & 0xFF])))
+
+
+def eyes(formid, flags):
+    """EYES: EDID + DATA(1B flags). flags: 0x01 usable."""
+    return rec("EYES", formid, sub("EDID", zstr("Eyes")) + sub("DATA", bytes([flags & 0xFF])))
+
+
 def build():
     # TestRaceA: Blade(0x0E)+10, HeavyArmor(0x12)+5, 2 racial spells. playable.
     # ATTR male 1..8 / female 11..18: all eight differ, so the host smoke golden
@@ -91,7 +107,8 @@ def build():
     race_a = race(0x00000010, "TestRaceA", "Test Race A", "A test race (A).",
                   [(0x0E, 10), (0x12, 5)] + [(0xFF, 0)] * 5,
                   [0x00000100, 0x00000101], True,
-                  attr_mf=([1, 2, 3, 4, 5, 6, 7, 8], [11, 12, 13, 14, 15, 16, 17, 18]))
+                  attr_mf=([1, 2, 3, 4, 5, 6, 7, 8], [11, 12, 13, 14, 15, 16, 17, 18]),
+                  hnam=[0x40, 0x41, 0x42, 0x43, 0x44], enam=[0x50, 0x51, 0x52])
     # TestRaceB: Armorer(0x0C)+7, 1 racial spell. playable.
     race_b = race(0x00000011, "TestRaceB", "Test Race B", "A test race (B).",
                   [(0x0C, 7)] + [(0xFF, 0)] * 6,
@@ -104,6 +121,9 @@ def build():
     out += grup("RACE", race_a + race_b + race_c)
     out += grup("CLAS", clas(0x00000020, "TestClass", "Test Class"))
     out += grup("BSGN", bsgn(0x00000030, "TestBirthsign", "Test Birthsign"))
+    out += grup("HAIR", hair(0x40, 0x01) + hair(0x41, 0x03) +
+                hair(0x42, 0x05) + hair(0x43, 0x00) + hair(0x44, 0x05))
+    out += grup("EYES", eyes(0x50, 0x01) + eyes(0x51, 0x01) + eyes(0x52, 0x00))
     return out
 
 

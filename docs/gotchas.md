@@ -205,3 +205,19 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
   実行して判定する（`Start-Process -RedirectStandardOutput tmp/host_tests/msvc_run.log`）。
 - **確認方法**: 直接実行の出力が `=== HOST RUNNER: ALL GREEN (0 suite(s) failed) ===`
   で `exit=0`（2026-11-29 実測、`RaceSexPanelTests Total: 133 | Pass: 133 | Fail: 0`）。
+
+## 15. `pkill -f run_host_tests` は自分自身のコマンドラインにマッチして自滅する
+
+- **症状**: WSL で host テストを打ち切ろうと
+  `wsl bash -lc "pkill -9 -f run_host_tests; ... bash tools/host_tests/run_host_tests.sh ..."`
+  を実行すると、**何も出力せず exit 1**。直後の run が起動しない（2026-11-30 実測）。
+- **原因**: `pkill -f <pattern>` は**自分自身のコマンドライン**にもマッチする。この
+  コマンドラインは `bash tools/host_tests/run_host_tests.sh` を含むため、パターンを
+  `run_host_tests` にしても `bash tools/host_tests/run_host_tests.sh` にしても
+  自分を SIGKILL してしまう。
+- **正しい手順**: 同一コマンド内で `pkill` を使わない。使うなら `[r]un_host_tests` の
+  ように 1 文字をクラス化して自分にマッチさせない。テストを打ち切るだけなら pkill を
+  外す（前回 run は既に死んでいることが多い）。
+- **確認方法**: pkill を外した
+  `wsl bash -lc "... bash tools/host_tests/run_host_tests.sh > /tmp/host_XXX.log 2>&1"`
+  がログを出して完走する（2026-11-30 実測）。

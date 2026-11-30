@@ -110,7 +110,10 @@ int main(int argc, char** argv) {
         if (race.fullName.empty() && race.editorID.empty()) continue;
         playable.push_back({race.formID,
                             race.fullName.empty() ? race.editorID : race.fullName,
-                            race.description});
+                            race.description,
+                            static_cast<int>(race.maleHairCount),
+                            static_cast<int>(race.femaleHairCount),
+                            static_cast<int>(race.eyeCount)});
     }
     if (playable.empty()) {
         std::fprintf(stderr, "newgame_smoke: no playable race in fixture\n");

@@ -44,6 +44,7 @@ constexpr uint32_t kDistinctForm = 0x00001002;
 constexpr uint32_t kShortForm = 0x00001000;
 constexpr uint32_t kOverForm = 0x00001001;
 constexpr uint32_t kNoAttrForm = 0x00001003;
+constexpr uint32_t kHairTestForm = 0x00001004;
 
 void putU32(std::vector<uint8_t>& v, uint32_t x) {
     v.push_back(static_cast<uint8_t>(x & 0xFF));
@@ -174,6 +175,45 @@ std::vector<uint8_t> buildEsm() {
         putSub(payload, "DESC", stringPayload("no-attr-desc"));
         putRecord(body, "RACE", kNoAttrForm, payload);
     }
+    // HairTest (#210): HNAM/ENAM lists whose HAIR/EYES flags exercise the
+    // gender filters. HAIR flags: 0x01 usable, 0x02 not male, 0x04 not female;
+    // EYES: 0x01 usable.
+    {
+        std::vector<uint8_t> payload;
+        putSub(payload, "EDID", stringPayload("HairTest"));
+        putSub(payload, "FULL", stringPayload("HairTest"));
+        std::vector<uint8_t> hnam;
+        for (uint32_t id : {0x200u, 0x201u, 0x202u, 0x203u, 0x204u}) putU32(hnam, id);
+        putSub(payload, "HNAM", hnam);
+        std::vector<uint8_t> enam;
+        for (uint32_t id : {0x300u, 0x301u, 0x302u}) putU32(enam, id);
+        putSub(payload, "ENAM", enam);
+        putSub(payload, "DATA", dataPayload());
+        putRecord(body, "RACE", kHairTestForm, payload);
+    }
+    // HAIR: 0x200 both, 0x201 female-only, 0x202 male-only, 0x203 no usable
+    // bit, 0x204 male-only.
+    {
+        const uint32_t ids[] = {0x200u, 0x201u, 0x202u, 0x203u, 0x204u};
+        const uint8_t flags[] = {0x01, 0x03, 0x05, 0x00, 0x05};
+        for (size_t i = 0; i < 5; ++i) {
+            std::vector<uint8_t> payload;
+            putSub(payload, "EDID", stringPayload("Hair"));
+            putSub(payload, "DATA", std::vector<uint8_t>{flags[i]});
+            putRecord(body, "HAIR", ids[i], payload);
+        }
+    }
+    // EYES: 0x300/0x301 usable, 0x302 not.
+    {
+        const uint32_t ids[] = {0x300u, 0x301u, 0x302u};
+        const uint8_t flags[] = {0x01, 0x01, 0x00};
+        for (size_t i = 0; i < 3; ++i) {
+            std::vector<uint8_t> payload;
+            putSub(payload, "EDID", stringPayload("Eyes"));
+            putSub(payload, "DATA", std::vector<uint8_t>{flags[i]});
+            putRecord(body, "EYES", ids[i], payload);
+        }
+    }
 
     // Top-level race group: type 0, label 'RACE'.
     std::vector<uint8_t> esm;
@@ -273,7 +313,7 @@ bool RaceDecodeTests::runAllTests() {
     oblivion::ESMFile file;
     const bool parsed = file.parseFromMemory("synthetic.esm", esm.data(), esm.size());
     record("ParseSyntheticEsm", parsed, parsed ? "parsed OK" : "parseFromMemory returned false");
-    record("SixRacesDecoded", file.getRaces().size() == 6,
+    record("SevenRacesDecoded", file.getRaces().size() == 7,
            "decoded " + std::to_string(file.getRaces().size()));
 
     const oblivion::RaceData* imperial = findRace(file, kImperialForm);
@@ -282,6 +322,47 @@ bool RaceDecodeTests::runAllTests() {
     const oblivion::RaceData* shortAttr = findRace(file, kShortForm);
     const oblivion::RaceData* overAttr = findRace(file, kOverForm);
     const oblivion::RaceData* noAttr = findRace(file, kNoAttrForm);
+    const oblivion::RaceData* hairTest = findRace(file, kHairTestForm);
+
+    // #210: resolve the appearance counts. Production does this in
+    // ESMManager::rebuildIndices (cross-plugin lookups); a single file's own
+    // lookups suffice here.
+    file.resolveRaceAppearanceCounts(
+        [&file](uint32_t id) -> const oblivion::HairData* {
+            for (const auto& h : file.getHairs()) if (h.formID == id) return &h;
+            return nullptr;
+        },
+        [&file](uint32_t id) -> const oblivion::EyesData* {
+            for (const auto& e : file.getEyes()) if (e.formID == id) return &e;
+            return nullptr;
+        });
+
+    if (hairTest) {
+        // HNAM = 0x200(both) 0x201(female) 0x202(male) 0x203(none) 0x204(male):
+        // male = 0x200+0x202+0x204 = 3, female = 0x200+0x201 = 2.
+        record("HairTestMaleCount", hairTest->maleHairCount == 3,
+               "male=" + std::to_string(hairTest->maleHairCount));
+        record("HairTestFemaleCount", hairTest->femaleHairCount == 2,
+               "female=" + std::to_string(hairTest->femaleHairCount));
+        // ENAM = 0x300 0x301 0x302; 0x302 has no usable bit.
+        record("HairTestEyeCount", hairTest->eyeCount == 2,
+               "eyes=" + std::to_string(hairTest->eyeCount));
+        record("HairTestHnamFormIds", hairTest->hairFormIDs.size() == 5,
+               "hnam=" + std::to_string(hairTest->hairFormIDs.size()));
+        record("HairTestEnamFormIds", hairTest->eyeFormIDs.size() == 3,
+               "enam=" + std::to_string(hairTest->eyeFormIDs.size()));
+    } else {
+        record("HairTestDecoded", false, "HairTest race missing");
+    }
+    if (imperial) {
+        // A race without HNAM/ENAM keeps 0/0/0 (a 0..0 single-cell cycler).
+        record("AppearanceCountsZeroWhenAbsent",
+               imperial->maleHairCount == 0 && imperial->femaleHairCount == 0 &&
+               imperial->eyeCount == 0,
+               "male=" + std::to_string(imperial->maleHairCount) +
+               " female=" + std::to_string(imperial->femaleHairCount) +
+               " eyes=" + std::to_string(imperial->eyeCount));
+    }
 
     // --- 16B normal: real Imperial (corpus) + all fields that follow ATTR ---
     if (imperial) {
