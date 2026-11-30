@@ -241,6 +241,13 @@ public:
         uint32_t form_id = 0;
         std::string name;
         std::string description;
+        // #210: per-gender hair style counts and the eye count. The panel does
+        // NOT count - the ESM resolves them (RaceData::maleHairCount etc.) and
+        // seedChargenRaces copies them in. Style max = count - 1; Eyes max =
+        // eyeCount - 1.
+        int maleHairCount = 0;
+        int femaleHairCount = 0;
+        int eyeCount = 0;
     };
 
     void setAvailableRaces(std::vector<RaceEntry> races);
@@ -256,9 +263,15 @@ public:
     void stepToggleFromTap(int id, float pane_local_x, float row_width);
     // Current index of an index-cycler toggle (0 for a non-toggle / unknown id).
     int toggleIndex(int id) const;
-    // spec §10.9 / #206: the index cycler's range (template user4/user5; default
-    // 0..1). #206 supplies the real list sizes; the port keeps 0..1 until then.
+    // spec §10.9 / #210: the index cycler's range (template user4/user5; default
+    // 0..1). The ESM supplies the real list sizes (RaceEntry counts); the panel
+    // sets max = count-1 via refreshIndexRanges().
     void setToggleRange(int id, int index_min, int index_max);
+    // #210: recompute the ranges that depend on the selected race and the Gender
+    // toggle (Eyes 204 / Style 214). Called on open (setAvailableRaces), on a
+    // race change (setSelectedRaceIndex) and right after the Gender toggle
+    // flips. setToggleRange clamps an index that no longer fits.
+    void refreshIndexRanges();
     // spec §10.4: the race toggle cycles on the tapped half of its row.
     // pane_local_x is the panel's own (canvas) x; row_width is the row width.
     // Left half = -1, right half = +1 (clamped).

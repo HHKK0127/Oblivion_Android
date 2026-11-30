@@ -3447,7 +3447,10 @@ void Renderer::seedChargenRaces() {
         if (race.fullName.empty() && race.editorID.empty()) continue;
         playable.push_back({race.formID,
                             race.fullName.empty() ? race.editorID : race.fullName,
-                            race.description});
+                            race.description,
+                            static_cast<int>(race.maleHairCount),
+                            static_cast<int>(race.femaleHairCount),
+                            static_cast<int>(race.eyeCount)});
     }
     if (playable.empty()) {
         LOGE("chargen: 0 playable races seeded (ESM missing or unparsed) - "

@@ -130,12 +130,10 @@ void RaceSexPanel::build_main() {
     add_button(PAGE_MAIN, "Face");        // id 202
     add_button(PAGE_MAIN, "Hair");        // id 203
     add_toggle(PAGE_MAIN, "Eyes");        // id 204
-    // #199: Eyes is an index cycler, not a bool — FUN_005c7ba0 gives it a min/max
-    // range and its [+0x87C] is an array index into the TESEyes forms (the revert
-    // scans [0xB33A98]+0x3C for "Characters\Eyes\EyeDefault.dds"). max = (eye list
-    // length - 1); the predicate/count are not yet identified, so the range stays
-    // provisional. #210 supplies the real value.
-    setToggleRange(EYES_TOGGLE_ID, 0, 1);
+    // #210: Eyes is an index cycler; FUN_005c7ba0 sets max = (the race's ENAM
+    // eye count passing the EYES flag bit1) - 1 (RE v638). refreshIndexRanges()
+    // sets the real range; 0..0 is the pre-seed default (no race yet).
+    setToggleRange(EYES_TOGGLE_ID, 0, 0);
     add_slider(PAGE_MAIN, "Age");         // id 205 (+206 user0)
     add_slider(PAGE_MAIN, "Complexion");  // id 207 (+208 user0)
 }
@@ -152,18 +150,17 @@ void RaceSexPanel::build_hair() {
     // Hair (slot +0x48, page id 213).
     pane_ids_[PAGE_HAIR] = alloc_id();          // 213
     add_toggle(PAGE_HAIR, "Style");             // 214
-    // ticket #206: the original's builder FUN_005c7ba0 supplies the index range
-    // itself via Tile::UpdateFloat(0xFB2=user4, min) / (0xFB3=user5, max),
-    // overriding the XML default 0..1 — it does not read the range from INI/ESM.
-    // Style: max = (the race's hair list length for the current gender) - 1,
-    // counted from the [race+0xE8]+0x8C list (ESM HNAM). Not parsed yet, so the
-    // template range stays provisional; ticket #210 supplies the real value.
-    setToggleRange(STYLE_TOGGLE_ID, 0, 1);
+    // #210: FUN_005c7ba0 supplies the index range via Tile::UpdateFloat(0xFB2=
+    // user4, min) / (0xFB3=user5, max), overriding the XML default. Style: max =
+    // (the race's HNAM hair count for the current gender) - 1, filtered by the
+    // HAIR flags (bit1 usable, bit2 not male, bit4 not female; RE v638).
+    // refreshIndexRanges() sets the real range; 0..0 is the pre-seed default.
+    setToggleRange(STYLE_TOGGLE_ID, 0, 0);
     add_toggle(PAGE_HAIR, "Hair Color");        // 215
     // Hair Color: max = 15, a constant (the 16-entry iHairColor00..15 palette;
-    // FUN_005c7ba0 loads 15.0f from [0x00a468fc]). Confirmed by RE (ticket #206).
-    // The range only moves the marker over 16 cells; the colour is applied by
-    // ticket #211, so the visual does not change yet.
+    // RE v638: FUN_005ca010 copies the 16 iHairColor settings straight into
+    // [actor+0x8F0+i*4]). The range only moves the marker over 16 cells; the
+    // colour is applied by ticket #211, so the visual does not change yet.
     setToggleRange(HAIR_COLOR_TOGGLE_ID, 0, 15);
     add_slider(PAGE_HAIR, "Red");               // 216 (+217)
     add_slider(PAGE_HAIR, "Green");             // 218 (+219)
@@ -448,6 +445,8 @@ bool RaceSexPanel::handleClick(int arg1) {
                 widget->setChecked(toggle->checked);
             }
             gender_female_ = toggle->checked;
+            // #210: Style is per gender, so the range follows the flip.
+            refreshIndexRanges();
         }
     }
 
@@ -753,17 +752,22 @@ void RaceSexPanel::endScrollDrag() { scroll_dragging_ = false; }
 void RaceSexPanel::setAvailableRaces(std::vector<RaceEntry> races) {
     races_ = std::move(races);
     selected_race_index_ = 0;
+    // #210: the newly seeded race's counts drive the Eyes/Style ranges.
+    refreshIndexRanges();
 }
 
 void RaceSexPanel::setSelectedRaceIndex(int index) {
     const int count = raceCount();
     if (count <= 0) {
         selected_race_index_ = 0;
+        refreshIndexRanges();  // #210: no race -> 0..0
         return;
     }
     if (index < 0) index = 0;
     if (index >= count) index = count - 1;
     selected_race_index_ = index;
+    // #210: the selected race's HNAM/ENAM counts drive the Eyes/Style ranges.
+    refreshIndexRanges();
 }
 
 void RaceSexPanel::cycleRace(int delta) {
@@ -776,7 +780,9 @@ void RaceSexPanel::cycleRace(int delta) {
     }
     int i = (selected_race_index_ + delta) % count;
     if (i < 0) i += count;
-    selected_race_index_ = i;
+    // #210: route through setSelectedRaceIndex so the Eyes/Style ranges follow
+    // the new race (i is already in [0, count), so the clamp is a no-op).
+    setSelectedRaceIndex(i);
 }
 
 void RaceSexPanel::cycleRaceFromTap(float pane_local_x, float row_width) {
@@ -817,6 +823,26 @@ void RaceSexPanel::setToggleRange(int id, int index_min, int index_max) {
     e->index_max = index_max;
     if (e->index < index_min) e->index = index_min;
     if (e->index > index_max) e->index = index_max;
+}
+
+void RaceSexPanel::refreshIndexRanges() {
+    // #210 / RE v638: Style's max is the selected race's HNAM count for the
+    // current gender; Eyes' max is the race's ENAM count. Both are count-1 (0
+    // for an absent list). Hair Color (215) stays 0..15 (a constant palette).
+    // setToggleRange clamps an index that no longer fits.
+    int maleHair = 0;
+    int femaleHair = 0;
+    int eyes = 0;
+    if (selected_race_index_ >= 0 &&
+        selected_race_index_ < static_cast<int>(races_.size())) {
+        const RaceEntry& race = races_[selected_race_index_];
+        maleHair = race.maleHairCount;
+        femaleHair = race.femaleHairCount;
+        eyes = race.eyeCount;
+    }
+    const int hair = gender_female_ ? femaleHair : maleHair;
+    setToggleRange(STYLE_TOGGLE_ID, 0, hair > 0 ? hair - 1 : 0);
+    setToggleRange(EYES_TOGGLE_ID, 0, eyes > 0 ? eyes - 1 : 0);
 }
 
 uint32_t RaceSexPanel::selectedRaceFormID() const {
