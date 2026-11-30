@@ -2,6 +2,8 @@
 
 ## Tasks
 
+- [ ] **#214** #181 の未確認を解消する観測手段: `chargen commit applied` のログ行に `name=%s`（player.name）を足し、実機で受理名が player.name に乗ったことを直接観測できるようにする。現状は commit ログに名前が無く、名前を描く画面も無いため、ダイアログの名前長（accepted 長と一致）からしか推論できない。触る: game/chargen_commit.cpp の LOGI 1 行（#181 の受け入れ後に追加）。#181 の未確認項目として保持。 `#V-635-1` `#chargen` `#player`
+
 - [x] **#213** #181 の名前入力: EditText とパネルの同期。native は受理文字列を返す形にした（nativeOnCharacterNameChanged が String を返し、Java が戻り値で EditText を更新）。残る確認: (1) 幅超過の拒否が EditText に反映されること (2) クリックでパネルを空化したとき EditText も空になること（現状は IME show 時の showNameInput の setText("") に依存。IME が既に show のケースで足りるか） (3) poll が EditText を native へ送る経路の再確認。実機で検証。 `#V-635-1` `#chargen` `#ime` (2026-11-30)
   > close（人間裁定 2026-11-29: #213 は起票しない／この単位に含める）: EditText とパネルの同期は #181 に含める。分けると #181 が「動くが表示が食い違う」状態で閉じるため。実装は nativeOnCharacterNameChanged が受理文字列を jstring で返し、CharacterNameBridge.afterTextChanged が seeding ガード付きで EditText に書き戻す（e5241a7d）。残る実機確認3点（(1) 幅超過の拒否が EditText に反映されるか (2) パネル空化時に EditText も空になるか — showNameInput の setText("") 依存、poll 200ms の窓 (3) poll が EditText を native へ送る経路）は #181 の note へ移した。
 
@@ -3831,6 +3833,11 @@
 
 ---
 
+## Task Metadata
+
+Task relationships and dependencies (managed by todo.ai tool).
+View with: `./todo.ai show <task-id>`
+
 <!-- TASK RELATIONSHIPS
 100:depends-on:98
 101:depends-on:97
@@ -3854,4 +3861,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-11-30 00:41:10
+**ai-todo** | Last Updated: 2026-11-30 14:03:09
