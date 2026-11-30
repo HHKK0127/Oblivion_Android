@@ -170,9 +170,11 @@ void RaceSexPanel::applyLayout() {
         scroll_bar_widget_->setVisible(itemCount(current_page_) > SCROLL_VISIBLE);
     }
     if (name_widget_) {
-        // §10.1: race_name shows the player's current name (never blank).
+        // §10.1: race_name is centre-justified, so MenuTextComponent centres the
+        // text on the widget's x. Place the widget at the rect's CENTRE (the rect
+        // itself is only for hitTest), or the text sits at the rect's left edge.
         const RectF r = nameRectDevice();
-        name_widget_->setPosition(r.x, r.y);
+        name_widget_->setPosition(r.x + r.w * 0.5f, r.y);
         name_widget_->setSize(r.w, r.h);
         name_widget_->setVisible(true);
         setWidgetScale(name_widget_.get(), s);
