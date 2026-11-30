@@ -2,7 +2,18 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
-## 2026-11-30 — #181 実機 Step 1〜6（名前入力）全 PASS・gotcha #14 追加
+## 2026-11-30 13:29–13:40 — #181 再実行（アンカー修正＋受理ログ）＋ ログ削除後のビルド
+
+- **アンカー修正**: `race_sex_panel_instantiator.cpp` の name widget を `setPosition(r.x + r.w * 0.5f, r.y)`（rect 中心）へ。`MenuTextComponent` は center-justify なので、left 指定だとラベルが rect の**左端**（device x≈184）に描かれ、長い名前で左半分が切れていた。`nameRectDevice()` の定義は不変（`hitTest` と共用のまま）。実機で中心 x≈377 を確認。
+- **一時ログ**: `CharacterNameBridge.afterTextChanged` に `name sync typed=… accepted=… after=…` を入れて実機計測 → **削除済み**（push 前）。計測値は `docs/evidence/181/device.md` に転記済み。
+- **実機（emulator-5554 / `Override size: 1280x960` / density 240 / `user_rotation=0`・`ROTATION_0` / APK 245,388,456 B mtime `2026/11/30 9:18:35`）**:
+  - Step1 `Character name input opened` + `mInputShown=true`、ラベル空＋caret／Step2 `Vesper_`／Step3 `closed` + 名前保持・caret 消滅／Step4 `opened` + 空＋caret／Step5 60 文字 → **全 66 行で `after == accepted`（不一致 0）**、`accepted` 最大 **32**、拒否行 28、`typed` 最大 33／Step6 ダイアログ名 **32 文字 = accepted 32** → Yes → `chargen commit applied: race=0x00023FE9 hp=60/60 str=40 end=30 gender=0` → 世界へ。**6 条件すべて PASS**。
+- **手順の罠**: IME 表示中はパネルが縮み Done (523,730) がキーボードの下に隠れる。最初の Done タップは `name sync typed=33 accepted=32` を 1 行増やしただけ。`input keyevent 4`（BACK）で IME を閉じてから Done を押した（caret は残る = armed のまま）。
+- **ビルド**: 一時ログ削除後に `.\gradlew.bat assembleDebug` → **`BUILD SUCCESSFUL in 1m 51s`**（13:38:59 → 13:40:52）。
+- **未確認**: `player.name` の実値は実機で観測していない。`chargen::commit` は非空名を `player.name` へ代入し（`game/chargen_commit.cpp:45-48`）、`in.name = raceSexPanel->playerName()`（`engine/renderer.cpp:9135`）だが、コミットログに名前は出ず、名前を描く画面も無い。確認できたのは**ダイアログの名前長 = accepted 長**まで。
+- **注**: 下の 2026-11-30 節は**旧 APK（23:39:44・アンカー修正前・ログ無し、`Boru` 経路）**の記録。履歴として残す。
+
+## 2026-11-30 — #181 実機 Step 1〜6（旧 APK・アンカー修正前）＋ gotcha #14
 
 - **HEAD**: detached `8a211dd9` から `git checkout master` → `78f6246a` / `fdf8c81a` / `3df01743` / `8a211dd9`（+ `2c2e4388`）が `git log --oneline -5` に並ぶ、`git status --short` 空。この後 `18c36283`（gotcha #14）と `10c57157`（別レーンの claims）が到着。
 - **docs**: `docs/gotchas.md` に **#14**（`run_msvc_tests.cmd` の `being used by another process` で exit 1 → **ビルドは成功**。ビルド済み `tmp/host_tests/host_tests_msvc.exe` を直接実行して判定する／確認方法 = `HOST RUNNER: ALL GREEN` + `exit=0`）を追加 → commit `18c36283`。
