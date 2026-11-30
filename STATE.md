@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-11-30 — #210 の裁定は既存（`f084f539`）／capstone で独立再確認＋補足を追加
+
+- **事故（ほぼ既存裁定を破壊していた）**: `tmp/re/v638_hair_eye_source_ruling.md` は **HEAD に追跡済みだが作業ツリーに不在**だったため、当方が同名で新規作成すると `git status` が ` M`（＝追跡ファイルの上書き）になった。コミット前に `git status --porcelain tmp/re` を見たことで検出 → 自分の版を `tmp/re/v638_hair_eye_esm_counts_supplement.md` へ退避し `git checkout --` で HEAD 版（178 行・Ghidra 実読）を復元。**追跡済みファイルが作業ツリーに無いときは `??` ではなく ` M` になる**。
+- **裁定の所在**: `f084f539 re v638: #210 Hair/Eyes のリスト出所と髪色パレットの裁定`（Ghidra 12.1.4 実読。`FUN_0052d800` の HNAM ケース、`FUN_0052b550`/`FUN_0052b610`、値 `0xB393B8+i*8`、登録 `0x9F7910`）。当方は上書きせず補足のみ追加。
+- **Ghidra MCP 停止**: `127.0.0.1:8089` に listen 無し（Ghidra 本体 java pid 19644 は稼働＝サーバだけ停止）。復帰は GUI の `Tools > GhidraMCP > Start Server`。停止中は `pefile` + `capstone 5.0.9` で同一バイナリを直接逆アセンブル（`tmp/disasm.py` / `tmp/find_calls.py` / `tmp/scan_traits.py`）。
+- **独立再確認の一致**: capstone の xref 探索が `PUSH 0xa639bc`（iHairColor00 の EDID）を **`0x9F7916`**（オペランド先頭＝裁定の `009f7915 PUSH 0xa639bc`）に一致＝別手法で同一箇所を再現。
+- **補足の内容（commit `c137baa9`）**: ①ESM 実測 — `RACE.HNAM` 15 レコード・件数 0..22・全 204 エントリが `HAIR`、`RACE.ENAM` 0..4 が `EYES` に解決。**陰性対照**: 同一 `HNAM` タグは `LTEX`×218（3B）と `WTHR`×37（56B）にもあり種別で絞る必要。②`sHairColor0..15` の実値 16 件（色名の文字列）。③`iHairColor*` は **ESM に 0 件**、EXE の既定値 **16 件すべて**を抽出（裁定は 00/01/02 のみ）。④**バイト順**: `0x00BBGGRR`（COLORREF 順）なら全 16 件が色名と整合（`iHairColor03=0x0041727A`→(122,114,65) 暖色の Blonde、`0x00RRGGBB` だと (65,114,122)=青緑で矛盾）＝裁定の未確定項目への追加証拠。
+- **並行レーン**: この時点で `esm_reader.{cpp,h}` / `race_decode_tests.cpp` / `make_fixture_esm.py` / `minimal.esm` / `newgame_smoke.cpp` / `renderer.cpp` / `race_sex_panel*` が別レーンの未コミット変更として出現（#210 の実装着手とみられる）。当方はこれらに触れず `tmp/re/` のみコミットした。
+
 ## 2026-11-30 13:29–13:40 — #181 再実行（アンカー修正＋受理ログ）＋ ログ削除後のビルド
 
 - **アンカー修正**: `race_sex_panel_instantiator.cpp` の name widget を `setPosition(r.x + r.w * 0.5f, r.y)`（rect 中心）へ。`MenuTextComponent` は center-justify なので、left 指定だとラベルが rect の**左端**（device x≈184）に描かれ、長い名前で左半分が切れていた。`nameRectDevice()` の定義は不変（`hitTest` と共用のまま）。実機で中心 x≈377 を確認。
