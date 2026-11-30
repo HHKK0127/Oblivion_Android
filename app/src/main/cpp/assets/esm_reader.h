@@ -732,6 +732,18 @@ struct RaceData {
     std::string femaleModelPath;
     std::vector<uint32_t> spellFormIDs;  // Racial spells (SPLO references)
     uint32_t startingHealth = 0;
+    // HNAM / ENAM (RE v638): the race's hair and eye form IDs, each a 4-byte
+    // array. Kept for #211, which applies the selected hair/eye to the actor.
+    std::vector<uint32_t> hairFormIDs;
+    std::vector<uint32_t> eyeFormIDs;
+    // #210: per-gender hair style counts and the eye count. Resolved in the
+    // manager's post-load pass, because the accept/reject flags live on the
+    // HAIR/EYES records, not on RACE (RE v638: HAIR bit1 = usable, bit2 = not
+    // male, bit4 = not female; EYES bit1 = usable). Style max = count - 1 and
+    // Eyes max = eyeCount - 1 (both are "count - 1" in the original).
+    uint32_t maleHairCount = 0;
+    uint32_t femaleHairCount = 0;
+    uint32_t eyeCount = 0;
     // DATA subrecord byte32..35 (u32 flags): bit0 = playable. Vanilla carries
     // DATA on all 15 races, so this stays 0 only for a record without it
     // (RE v369: the original copies DATA 36 bytes to [TESRace+0x50], byte32
@@ -1311,6 +1323,17 @@ public:
         // formID->name lookups owned by other files.
         size_t resolveClassReferences(
             const std::unordered_map<uint32_t, std::string>* external = nullptr);
+
+        // #210: post-load pass. Fills maleHairCount / femaleHairCount /
+        // eyeCount on every RACE from its HNAM / ENAM lists, keeping only the
+        // forms that pass the HAIR / EYES flag tests (HAIR: bit1 && !bit2 for
+        // male, bit1 && !bit4 for female; EYES: bit1). The lookups are the
+        // manager's findHair / findEyes so cross-plugin references resolve;
+        // ESMFile itself does not know ESMManager. Must run after all records
+        // are decoded and the manager's hair/eye indices are built.
+        void resolveRaceAppearanceCounts(
+            const std::function<const HairData*(uint32_t)>& findHair,
+            const std::function<const EyesData*(uint32_t)>& findEyes);
 
                 // Translate this file's FormIDs from its own MAST-relative index
                 // space into the manager's load-order space (see

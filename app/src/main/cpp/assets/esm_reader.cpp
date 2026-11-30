@@ -1856,6 +1856,26 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
         }
     }
 
+    // HNAM / ENAM (RE v638): the race's hair / eye form IDs, each a 4-byte
+    // array. The per-gender counts are NOT derived here - the accept/reject
+    // flags live on the HAIR/EYES records - so the manager's post-load pass
+    // resolves them (resolveRaceAppearanceCounts).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "HNAM", 4) == 0) {
+            for (size_t off = 0; off + 4 <= sub.data.size(); off += 4) {
+                uint32_t id;
+                std::memcpy(&id, sub.data.data() + off, 4);
+                race.hairFormIDs.push_back(id);
+            }
+        } else if (std::memcmp(sub.tag, "ENAM", 4) == 0) {
+            for (size_t off = 0; off + 4 <= sub.data.size(); off += 4) {
+                uint32_t id;
+                std::memcpy(&id, sub.data.data() + off, 4);
+                race.eyeFormIDs.push_back(id);
+            }
+        }
+    }
+
     // DATA subrecord (36 bytes): byte0..13 = 7 x (int8 skill AV index, int8
     // bonus) with AV 0x0C..0x20 (Armorer..Speechcraft) and 0xFF = unused slot;
     // byte14..15 reserved; byte16..31 = 4 floats (male/female height/weight);
@@ -3189,6 +3209,35 @@ size_t ESMFile::resolveClassReferences(
     return resolved;
 }
 
+void ESMFile::resolveRaceAppearanceCounts(
+    const std::function<const HairData*(uint32_t)>& findHair,
+    const std::function<const EyesData*(uint32_t)>& findEyes) {
+    // #210 / RE v638: Style counts the race's HNAM entries whose HAIR form
+    // passes the gender filter (HAIR flags: bit1 = usable, bit2 = not male,
+    // bit4 = not female); Eyes counts every ENAM entry whose EYES form is
+    // usable (bit1). The panel takes count-1 as the cycler max, so a race with
+    // no HNAM/ENAM gets 0 (a 0..0 single-cell cycler). The original's global
+    // eyes fallback (race+0xA8 empty -> [0xB33A98]+0x3C) is out of #210 scope.
+    for (auto& race : m_races) {
+        uint32_t male = 0;
+        uint32_t female = 0;
+        for (uint32_t id : race.hairFormIDs) {
+            const HairData* hair = findHair ? findHair(id) : nullptr;
+            if (!hair || (hair->flags & 0x01u) == 0) continue;
+            if ((hair->flags & 0x02u) == 0) ++male;
+            if ((hair->flags & 0x04u) == 0) ++female;
+        }
+        uint32_t eyes = 0;
+        for (uint32_t id : race.eyeFormIDs) {
+            const EyesData* eye = findEyes ? findEyes(id) : nullptr;
+            if (eye && (eye->flags & 0x01u) != 0) ++eyes;
+        }
+        race.maleHairCount = male;
+        race.femaleHairCount = female;
+        race.eyeCount = eyes;
+    }
+}
+
     void ESMFile::remapFormIDs(const std::vector<uint32_t>& indexMap) {
         auto remap = [&indexMap](uint32_t& id) { id = rebaseFormID(id, indexMap); };
 
@@ -3796,6 +3845,16 @@ void ESMManager::rebuildIndices() {
                 LOGI("Classes linked across plugins: %zu", resolved);
             }
         }
+    }
+
+    // #210: resolve the per-gender hair counts and the eye count on every RACE
+    // from HNAM/ENAM + the HAIR/EYES flags. Runs after the hair/eye indices are
+    // built so the lookups see every plugin.
+    for (auto& file : m_files) {
+        if (!file) continue;
+        file->resolveRaceAppearanceCounts(
+            [this](uint32_t id) { return findHair(id); },
+            [this](uint32_t id) { return findEyes(id); });
     }
 }
 
