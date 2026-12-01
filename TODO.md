@@ -2,6 +2,10 @@
 
 ## Tasks
 
+- [ ] **#218** MenuTextComponent の折り返しを実装する。## 事実: (1) app/src/main/cpp/ui/menu_text_component.h:47-49 が "Multi-line wrapping is not implemented yet"、wrap_width_ は set/get されるが描画で未使用。(2) race 説明文が右端で切れる（実機 docs/evidence/210/m-race-bsa1.png、BSA 投入後も同じ）。## 次: (a) wrap_width_ を実装（空白優先、語分割不可時は文字分割） (b) 折り返し時の行送りを font の行高から決める (c) 単体テストを 1 本（幅 420 / 長文で 3 行以上に割れ、語境界優先）。全メニュー共通のコンポーネントなので #217（パネル固有の表示）とは分ける。 `#render` `#text` `#ui`
+
+- [ ] **#217** パネル表示を spec に合わせる。## 事実: (1) 実機 chargen で Race/Gender/Hair/Eyes のラベルが暗色（median 輝度 65.0、背景 62）で読めない（docs/evidence/210/label-region-compare.png）。(2) 6 行あるはずの行が画面上 2 段に潰れている（y≈118 と y≈175 の 2 値のみ）。(3) 属性・技能の行が build_main の行集合に無い（Race/Face/Hair/Eyes/Age/Complexion のみ）。## 次: (a) docs/chargen_ui_spec.md の L498/L532 の矩形・色と app/src/main/cpp/ui/race_sex_panel.cpp のフォールバック定数を突き合わせる (b) 行オフセット（row*93）とラベル色の出所を spec に合わせる (c) 行集合に属性・技能を足す（値は Player::applyRace 側で適用済み）。注意: 灰色矩形 x≈100..402 y≈143..343 が spec どおりかも未確認。BSA は無関係（Oblivion - Misc.bsa を 1/22 にしても同一座標の画素が (62,62,73) で不変、2026-12-01 実測）。 `#chargen` `#render` `#spec`
+
 - [ ] **#216** probe_race_counts.py の出力行順が実機の巡回順と違うため、CSV/TSV の行番号でタップ数を決めると外す。CSV は `rows.sort(key=lambda x: (x["male"], x["female"], x["formid"]))`（probe_race_counts.py:150）で並べ替えており、UI は getAllRaces() の ESM レコード順。対策はどちらか 1 つ: (a) `--esm-order` を足して出力順を ESM 順に切り替えられるようにする、(b) CSV/TSV に `esm_index` 列（playable のみ 0..N-1、非 playable は空）を足す。作業場所は D:\re（リポジトリ外）なので、変更後は MANIFEST.sha256 を更新し、#210 の実機表（Argonian 0 / Nord 1 / Breton 2 / WoodElf 3 / Khajiit 4 / DarkElf 5 / Orc 6 / HighElf 7 / Redguard 8 / Imperial 9）と一致することを 1 回確認する。 #210 の検証には含めない。 `#RE` `#harness` `#probe`
 
 - [ ] **#215** host テストランナーのコンパイルを並列化する（性能・毎回の待ち時間削減）。現状: tools/host_tests/run_host_tests.sh は 1 回の g++ 呼び出しで約 135 TU を逐次コンパイルし、各 TU が esm_reader.h と大量の -include を再パースするため 20 分前後かかる（2026-11-30 実測: 25 分時点で 465 行・警告のみ＝まだコンパイル中、nproc=22 / load=1.11 で CPU は遊んでいる）。対策: 各 TU を別プロセスでコンパイルして xargs -P か Makefile の -j で並列化。並列度は nproc の半分程度に固定（メモリ・I/O とのバランス）。対象は run_host_tests.sh（MSVC 側 run_host_tests_msvc.ps1 も同様なら併せて）。期待: 20 分 → 2〜3 分。計測は変更前後で wall time を取り、TU 数・並列度・失敗時のエラー伝播（1 TU の失敗で全体が赤くなる）を確認する。 `#gotcha` `#harness`
@@ -18,7 +22,7 @@
 - [ ] **#211** #206 の適用先: actor 側の受け皿を作る。[+0x870]（hair mesh 選択、FUN_005c5b00）/ [+0x88C]（HairColor 値、FUN_005cdef0 が user0 をキャッシュ）+ [+0x8F0+idx*4]（16 件の色パレット、FUN_005c5f00 が user0 で添字）。#199 の Eyes [+0x87C] と同じ設計なので相互参照を張る。片方で決めたフィールド形をもう片方が使う。 `#V-635-1` `#chargen` `#player`
   > 対象追記（#199）: Player の眼フィールド（[+0x87C] の受け皿。Eyes index）も作る。Eyes は index cycler（#199）。[+0x870] Style / [+0x88C] HairColor / [+0x87C] Eyes は同形（リスト添字キャッシュ）なのでフィールド形を共有する。#199 と相互参照。
 
-- [ ] **#210** #206 の Style 暫定を消す: RACE の hair リスト（ESM HNAM）を parse し、性別ごとの hair style 件数を出す。原典: FUN_005c7ba0 の Style max = [race+0xE8]+0x8C のリンクリストを FUN_0051fe80（[node+0x48]&1）と FUN_0051ffd0（[node+0x48]&(2|4)、FUN_00519d20() の 0/1 で分岐）で数えた件数 − 1。併せて iHairColor00..15（16 件の RGB パック整数）を GameSetting から読む。#196 と同じ形（タグ経由・陰性対照つき）。完了で 214 の暫定 0..1 を実値へ。 `#RE` `#V-635-1` `#chargen` `#esm`
+- [x] **#210** #206 の Style 暫定を消す: RACE の hair リスト（ESM HNAM）を parse し、性別ごとの hair style 件数を出す。原典: FUN_005c7ba0 の Style max = [race+0xE8]+0x8C のリンクリストを FUN_0051fe80（[node+0x48]&1）と FUN_0051ffd0（[node+0x48]&(2|4)、FUN_00519d20() の 0/1 で分岐）で数えた件数 − 1。併せて iHairColor00..15（16 件の RGB パック整数）を GameSetting から読む。#196 と同じ形（タグ経由・陰性対照つき）。完了で 214 の暫定 0..1 を実値へ。 `#RE` `#V-635-1` `#chargen` `#esm` (2026-12-01)
   > 対象追記（#199）: 眼リスト（[0xB33A98]+0x3C の TESEyes フォーム。述語 FUN_0051ed80 が何で絞るか＝性別/playable を特定）と件数も出す（204 Eyes の暫定 0..1 を実値へ）。原典: FUN_005c7ba0 の Eyes max = FILD(EBP-1)（0x5C7FBC）、EBP は 0x5C7CE1..0x5C7E38 のループ（[node+0x28] を "Characters\Eyes\EyeDefault.dds" と strcmp）。
   > RE 裁定 v638 完了（tmp/re/v638_hair_eye_source_ruling.md）。要点: (C-1) Style(214) のリストは RACE レコードの HNAM サブレコード（hair form ID の 4byte 配列）→ FUN_0052d800 の HNAM ケースが FUN_0052b550 で race+0x8C の hair リストへ追加（重複は formID +0xc で排除）。性別はサブレコード分岐ではなく hair フォームの [node+0x48] bit2/bit4 で選別（FUN_0051ffd0、FUN_00519d20 の 0/1 で bit2 か bit4 を見る）。グローバル髪リストではない。(C-2) Eyes(204) は [0xB33A98]+0x3C を FUN_0051ed80 = [node+0x30]&1 で数える（性別で絞らない）。(C-3) iHairColor00..15 は int GameSetting、値は 0xB393B8+i*8（既定 0x7E7E7E/0x373739/0x1F1F21… グレー系）。FUN_005ca010 が [actor+0x8F0+i*4] = [0xB393B8+i*8] を生値でコピー。表示は別ブロック sHairColor0..15 = 0xB39338+i*8 を [actor+0x930+i*8] に "%s" でコピー。(C-4) Eyes/Style とも user5(max)=件数-1（0x5C7FBC / 0x5C8815 の ADD -1 → FILD）。port が読むタグ: RACE.HNAM（hair）、RACE.ENAM（eyes、無ければグローバル）。port が持つ値: iHairColor00..15 を int(16個) そのまま。未確定: param_2+0x254 が size である直接確認、[obj+4]=='#' の意味、iHairColor のバイト順。
   > 2026-12-01 実機 3 race 完了（emulator-5554 / APK sha256 50361cfa / Oblivion.esm 277,504,985B）。Step0: 説明文21枚の画素比較で c[i]==c[i+10] が全11組 0px（許容差1）、相異なる説明文 10 件、非playable 0 件 → 一覧 10 件。並びは Argonian,Nord,Breton,WoodElf,Khajiit,DarkElf,Orc,HighElf,Redguard,Imperial（CSV の行順は probe 側の (male,female,formid) ソートなので差は欠陥でない）。Step1-3: Argonian Style4/Eyes1（男女同値）、Khajiit Style 男5 女4 / Eyes1、WoodElf Style 男18 女13 / Eyes3（ENAM生4→実効3）。4・13・18 は巡回テストで確定（4/13/18 タップで1周、右端375を超えない）。判定条件「上限を超えて進めない」は wrap 実装（% span）と矛盾するため「巡回長=実件数」に置換。証拠 docs/evidence/210/（device.md, race-cycle-a/b.png, s1a〜s3f, w-tap1..18, wf-tap1..13, logcat-210.txt）、commit e38fa1c8。注意: pm clear で files/data が空になり ESM 不搭載→/data/local/tmp/Oblivion.esm から run-as cp で復旧。残: push 後の CI smoke-host と compare_golden 1 回を待って close。Khajiit Eyes の男側は未測（性別非依存は Argonian/WoodElf で確認）。
@@ -3842,6 +3846,11 @@
 
 ---
 
+## Task Metadata
+
+Task relationships and dependencies (managed by todo.ai tool).
+View with: `./todo.ai show <task-id>`
+
 <!-- TASK RELATIONSHIPS
 100:depends-on:98
 101:depends-on:97
@@ -3865,4 +3874,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-12-01 17:49:55
+**ai-todo** | Last Updated: 2026-12-01 18:27:00
