@@ -41,7 +41,7 @@ HOST_TESTS_SOURCE_ONLY=1 source tools/host_tests/run_host_tests.sh
 SMOKE_LOG="$HOST_LOG_DIR/newgame_smoke-$(date +%Y%m%d-%H%M%S)-$$.log"
 exec 3>&2
 exec 2> >(tee -a "$SMOKE_LOG" >&3)
-echo "newgame smoke log: $SMOKE_LOG"
+echo "newgame smoke log: $SMOKE_LOG" >&2
 host_prune_logs
 
 BIN="${TMPDIR:-/tmp}/host_tests/newgame_smoke"
