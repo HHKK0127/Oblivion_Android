@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-01 — #210 実機 3 race 確認（Step 0〜3）＋ `pm clear` で消えた ESM の復旧
+
+- **裁定**: ①条件「上限を超えて進めない」は実装（`% span` の巡回）と矛盾するため、判定式を「巡回長 = 実件数 かつ マーカー右端 ≤ 375」へ置換（実装は変更しない。spec §10.9 の `<mod>` 準拠）。②`D:\re\race_counts_210.csv` の行順と UI の並びが違うのは CSV 側の `rows.sort(key=(male, female, formid))`（`probe_race_counts.py:150`）によるもので、UI は `getAllRaces()` の ESM レコード順。差は欠陥ではない。
+- **反映**: `docs/evidence/210/device.md`（測定値・ログ原文・判定表・未確認）。
+- **実装**: なし（検証のみ）。`pm clear` 後の復旧として `run-as com.example.oblivion cp /data/local/tmp/Oblivion.esm files/data/` を実施。`/sdcard/Oblivion.esm` は `media_rw` 所有で app uid から `Permission denied`。
+- **検証**: ESM `[OK] Loaded Oblivion.esm (async, accepted esm size=277504985)`、`Found 15 races`。一覧 = 10 件（説明文バンドの 21 枚比較で `c[i]==c[i+10]` が全 11 組 0 px、相異なる説明文 10 種、非 playable 0 件）。Argonian Style 4 / Eyes 1、Khajiit Style 男 5・女 4 / Eyes 1、WoodElf Style 男 18・女 13 / Eyes 3。4・13・18 は巡回テストで確定（4 タップ / 13 タップ / 18 タップで 1 周）。
+- **未確認**: CI `smoke-host` / `compare_golden`（push 後）。Khajiit Eyes の男側（Eyes 性別非依存は Argonian / WoodElf で確認済み）。BSA は `0 / 22` のままで UI テクスチャ欠け（件数判定はマーカー幅で代替）。
+
 ## 2026-11-30 — #210 の裁定は既存（`f084f539`）／capstone で独立再確認＋補足を追加
 
 - **事故（ほぼ既存裁定を破壊していた）**: `tmp/re/v638_hair_eye_source_ruling.md` は **HEAD に追跡済みだが作業ツリーに不在**だったため、当方が同名で新規作成すると `git status` が ` M`（＝追跡ファイルの上書き）になった。コミット前に `git status --porcelain tmp/re` を見たことで検出 → 自分の版を `tmp/re/v638_hair_eye_esm_counts_supplement.md` へ退避し `git checkout --` で HEAD 版（178 行・Ghidra 実読）を復元。**追跡済みファイルが作業ツリーに無いときは `??` ではなく ` M` になる**。

@@ -1,0 +1,1481 @@
+12-01 08:05:02.016 I/OpenGLRenderer(  766): Davey! duration=1087ms; Flags=0, FrameTimelineVsyncId=3399503, IntendedVsync=99299071259714, Vsync=99299387926368, InputEventId=0, HandleInputStart=99299439527900, AnimationStart=99299440320100, PerformTraversalsStart=99299440369100, DrawStart=99299481503400, FrameDeadline=99299087926380, FrameInterval=99299395294300, FrameStartTime=16666666, SyncQueued=99299483322400, SyncStart=99299736697000, IssueDrawCommandsStart=99300042379800, SwapBuffers=99300372701100, FrameCompleted=99300412272400, DequeueBufferDuration=39700, QueueBufferDuration=2718500, GpuCompleted=99300411490000, SwapBuffersCompleted=99300412272400, DisplayPresentTime=0, CommandSubmissionCompleted=99300372701100, 
+12-01 08:05:16.544 I/GameRenderer(13175): Native library loaded successfully
+12-01 08:05:16.673 I/GameRenderer(13175): Application context set
+12-01 08:05:16.936 E/OpenGLRenderer(13175): Unable to match the desired swap behavior.
+12-01 08:05:16.985 E/GameRenderer(13175): ===== onSurfaceCreated CALLED - THIS SHOULD APPEAR IN LOGS =====
+12-01 08:05:16.988 I/GameRenderer(13175): === onSurfaceCreated called ===
+12-01 08:05:16.989 I/GameRenderer(13175): OpenGL Info - Vendor: Google (NVIDIA Corporation)
+12-01 08:05:16.989 I/GameRenderer(13175): OpenGL Info - Renderer: Android Emulator OpenGL ES Translator (NVIDIA RTX 500 Ada Generation Laptop GPU/PCIe/SSE2)
+12-01 08:05:16.991 I/GameRenderer(13175): OpenGL Info - Version: OpenGL ES 3.1 (4.5.0 NVIDIA 621.24)
+12-01 08:05:16.991 I/JNI_Bridge(13175): nativeSetDataPath: renderer not ready, path stored for init(): /data/user/0/com.example.oblivion/files/data
+12-01 08:05:16.991 I/GameRenderer(13175): BSA data path registered on native (pre-init): /data/user/0/com.example.oblivion/files/data
+12-01 08:05:16.993 I/GameRenderer(13175): Calling nativeInitEngine()
+12-01 08:05:16.994 I/JNI_Bridge(13175): Creating new Renderer instance...
+12-01 08:05:16.994 I/JNI_Bridge(13175): STEP 1: Allocating Renderer object...
+12-01 08:05:16.994 D/Renderer(13175): Renderer created with target FPS: 60
+12-01 08:05:16.994 I/JNI_Bridge(13175): STEP 1: SUCCESS - Renderer object allocated
+12-01 08:05:16.995 I/JNI_Bridge(13175): STEP 2: Calling Renderer::init(1920, 1080)...
+12-01 08:05:16.995 I/Renderer(13175): ===== Renderer::init() START with 1920x1080 =====
+12-01 08:05:16.996 E/Renderer(13175): SYNC_CHECKPOINT_1: init() called
+12-01 08:05:16.997 I/Renderer(13175): Renderer initializing: 1920x1080
+12-01 08:05:16.997 I/Renderer(13175): Step 1: Calling initLocalization()
+12-01 08:05:17.351 I/Renderer(13175): LocalizationManager initialized
+12-01 08:05:17.354 I/Renderer(13175): Step 1: initLocalization() completed
+12-01 08:05:17.354 E/Renderer(13175): SYNC_CHECKPOINT_2: localization done
+12-01 08:05:17.355 I/Renderer(13175): Step 2: Calling initGameSystems()
+12-01 08:05:17.355 I/Renderer(13175): === initGameSystems() called ===
+12-01 08:05:17.356 I/Renderer(13175): Actual OpenGL viewport: 1280x870
+12-01 08:05:17.357 I/Renderer(13175): Using actual viewport dimensions: 1280x870 (instead of init 1920x1080)
+12-01 08:05:17.357 I/Renderer(13175): Creating SettingsManager...
+12-01 08:05:17.369 I/Renderer(13175): SettingsManager initialized successfully
+12-01 08:05:17.374 I/Renderer(13175): LocalizationManager language synced from settings: en
+12-01 08:05:17.375 I/Renderer(13175): Target FPS changed to: 60 (16.67 ms per frame)
+12-01 08:05:17.379 I/Renderer(13175): Frame rate cap applied from settings: 60 fps
+12-01 08:05:17.383 I/Renderer(13175): Creating TextRenderer...
+12-01 08:05:17.389 D/TextRenderer(13175): TextRenderer created
+12-01 08:05:17.389 I/TextRenderer(13175): ===== TextRenderer::initialize() START =====
+12-01 08:05:17.389 I/TextRenderer(13175): AssetManager set: 0x7c757d0cfbf0
+12-01 08:05:17.389 D/TextRenderer(13175): Compiling text shaders
+12-01 08:05:17.404 D/TextRenderer(13175): Shaders compiled and linked (program=3)
+12-01 08:05:17.412 I/TextRenderer(13175): Text shader program=3 compiled
+12-01 08:05:17.420 I/TextRenderer(13175): Loading font: fonts/KingthingsPetrockLight.ttf via AAssetManager
+12-01 08:05:17.429 I/TextRenderer(13175): Font asset opened successfully
+12-01 08:05:17.484 I/TextRenderer(13175): Font data size: 29416 bytes
+12-01 08:05:17.502 I/TextRenderer(13175): Font loaded successfully: 29416 bytes
+12-01 08:05:17.510 I/TextRenderer(13175): Creating font texture atlas (512 x 512)
+12-01 08:05:17.511 I/TextRenderer(13175): stb_truetype font initialized successfully
+12-01 08:05:17.515 I/TextRenderer(13175): Font texture atlas created successfully with 95 glyphs cached
+12-01 08:05:17.818 I/TextRenderer(13175): CJK font loaded: fonts/SAIMOJI_Hokkyoku.ttf (4380648 bytes)
+12-01 08:05:18.301 I/TextRenderer(13175): CJK font loaded: fonts/TKaisho-GT01.ttc (7983296 bytes)
+12-01 08:05:18.301 I/TextRenderer(13175): TextRenderer initialized successfully
+12-01 08:05:18.302 D/TextRenderer(13175): TextRenderer screen size set to 1280 x 870
+12-01 08:05:18.304 I/Renderer(13175): TextRenderer initialized successfully with size 1280x870
+12-01 08:05:18.304 I/Renderer(13175): Creating UISystem...
+12-01 08:05:18.304 I/Renderer(13175): UISystem initialized successfully (Phase 9 UI Framework ready)
+12-01 08:05:18.304 I/Renderer(13175): Creating ResponsiveUIManager...
+12-01 08:05:18.305 I/Renderer(13175): ResponsiveUIManager initialized successfully
+12-01 08:05:18.305 I/Renderer(13175): Creating UIFloatingText...
+12-01 08:05:18.305 I/Renderer(13175): UIFloatingText initialized successfully
+12-01 08:05:18.305 I/Renderer(13175): SubtitleSystem initialized successfully
+12-01 08:05:18.305 I/Renderer(13175): Creating AnimationSubscriber...
+12-01 08:05:18.305 I/Renderer(13175): AnimationSubscriber created successfully
+12-01 08:05:18.305 I/Renderer(13175): Creating AudioSubscriber...
+12-01 08:05:18.305 I/Renderer(13175): AudioSubscriber created successfully
+12-01 08:05:18.306 I/Renderer(13175): Creating SpellSelectionPanel...
+12-01 08:05:18.328 I/Renderer(13175): SpellSelectionPanel initialized successfully
+12-01 08:05:18.328 I/Renderer(13175): Creating VirtualController...
+12-01 08:05:18.328 I/Renderer(13175): VirtualController initialized successfully
+12-01 08:05:18.328 I/Renderer(13175): Creating HUD System...
+12-01 08:05:18.329 D/HUDRenderer(13175): HUDRenderer created
+12-01 08:05:18.329 I/HUDRenderer(13175): HUDRenderer initialized (screen: 1280x870)
+12-01 08:05:18.330 I/Renderer(13175): HUDRenderer initialized successfully
+12-01 08:05:18.330 I/Renderer(13175): UIHudCompass initialized successfully
+12-01 08:05:18.330 I/Renderer(13175): UIHudStatusDisplay initialized successfully
+12-01 08:05:18.331 I/Renderer(13175): Crosshair initialized successfully
+12-01 08:05:18.331 I/Renderer(13175): UITargetInfo initialized successfully
+12-01 08:05:18.331 I/Renderer(13175): UIActiveEffects initialized successfully
+12-01 08:05:18.481 I/Renderer(13175): UIDialogue initialized successfully
+12-01 08:05:18.482 I/Renderer(13175): UIBookReader initialized successfully
+12-01 08:05:18.482 I/Renderer(13175): Creating ContainerMenu...
+12-01 08:05:18.627 I/Renderer(13175): UIContainerMenu initialized successfully
+12-01 08:05:18.627 I/Renderer(13175): Creating ShopMenu...
+12-01 08:05:18.627 I/Renderer(13175): UIShop initialized successfully
+12-01 08:05:18.627 I/Renderer(13175): Creating SleepWaitMenu...
+12-01 08:05:18.674 I/Renderer(13175): UISleepWaitMenu initialized successfully
+12-01 08:05:18.674 I/Renderer(13175): Creating LevelUpMenu...
+12-01 08:05:18.740 I/Renderer(13175): UILevelUpMenu initialized successfully
+12-01 08:05:18.742 I/Renderer(13175): Creating QuickKeysMenu...
+12-01 08:05:18.744 I/Renderer(13175): UIQuickKeysMenu initialized successfully
+12-01 08:05:18.744 I/Renderer(13175): Creating FastTravelController...
+12-01 08:05:18.744 I/Renderer(13175): FastTravelController created
+12-01 08:05:18.745 I/Renderer(13175): Creating CharacterCreation...
+12-01 08:05:18.746 W/Renderer(13175): CharacterCreation: AssetManager is not ready; ESM will be wired before New Game
+12-01 08:05:18.746 I/Renderer(13175): UICharacterCreation initialized successfully
+12-01 08:05:18.747 I/Renderer(13175): Creating DebugHUD...
+12-01 08:05:18.748 I/Renderer(13175): DebugHUD initialized successfully
+12-01 08:05:18.750 I/Renderer(13175): Creating GameConsole...
+12-01 08:05:18.751 I/Renderer(13175): GameConsole initialized successfully
+12-01 08:05:18.752 I/Renderer(13175): DebugMenu initialized successfully
+12-01 08:05:18.752 I/Renderer(13175): DebugSystem initialized successfully
+12-01 08:05:18.755 I/Renderer(13175): GameSystemRefs connected to game systems
+12-01 08:05:18.755 I/Renderer(13175): Creating NpcDebugVisualizer...
+12-01 08:05:18.756 I/Renderer(13175): NpcDebugVisualizer initialized successfully
+12-01 08:05:18.756 I/Renderer(13175): Creating WorldDebugInfo...
+12-01 08:05:18.756 I/Renderer(13175): WorldDebugInfo initialized successfully
+12-01 08:05:18.756 I/Renderer(13175): Creating PerformanceGraph...
+12-01 08:05:18.756 I/Renderer(13175): PerformanceGraph initialized successfully
+12-01 08:05:18.756 I/Renderer(13175): Creating DebugDraw...
+12-01 08:05:18.762 I/Renderer(13175): DebugDraw initialized successfully
+12-01 08:05:18.762 I/Renderer(13175): Creating SettingsUI...
+12-01 08:05:18.762 D/Renderer(13175): SettingsUI created
+12-01 08:05:18.841 I/Renderer(13175): SettingsUI: Panel background texture loaded: 60
+12-01 08:05:18.841 D/Renderer(13175): SettingsUI initialized
+12-01 08:05:18.841 I/Renderer(13175): SettingsUI initialized successfully
+12-01 08:05:18.843 I/Renderer(13175): Creating SaveLoadUI...
+12-01 08:05:18.843 I/Renderer(13175): SaveLoadUI created (full initialization deferred)
+12-01 08:05:18.843 I/Renderer(13175): Creating AssetManager...
+12-01 08:05:18.844 I/Renderer(13175): AssetManager initialized successfully
+12-01 08:05:18.844 I/Renderer(13175): Creating NpcManager...
+12-01 08:05:18.844 I/Renderer(13175): NpcManager initialized successfully
+12-01 08:05:18.844 I/Renderer(13175): Creating WorldManager...
+12-01 08:05:18.844 I/Renderer(13175): Calling WorldManager::initialize() with managers...
+12-01 08:05:18.859 I/Renderer(13175): WorldManager initialized successfully
+12-01 08:05:18.859 I/Renderer(13175): Creating ObjectPlacer...
+12-01 08:05:18.859 I/Renderer(13175): ObjectPlacer initialized successfully
+12-01 08:05:18.863 I/Renderer(13175): PlayerController initialized successfully
+12-01 08:05:18.864 I/Renderer(13175): Creating WorldLoader...
+12-01 08:05:18.864 I/Renderer(13175): WorldLoader initialized successfully
+12-01 08:05:18.864 I/Renderer(13175): Camera initialized
+12-01 08:05:18.868 I/Renderer(13175): InventoryManager initialized successfully
+12-01 08:05:18.868 I/Renderer(13175): DialogueManager initialized successfully
+12-01 08:05:18.868 I/Renderer(13175): BookReader initialized successfully
+12-01 08:05:18.871 I/Renderer(13175): QuestFlowController initialized successfully
+12-01 08:05:18.871 I/Renderer(13175): AlchemySystem initialized successfully
+12-01 08:05:18.872 I/Renderer(13175): EnchantingSystem initialized successfully
+12-01 08:05:18.873 I/Renderer(13175): InventoryUI initialized successfully
+12-01 08:05:18.878 I/Renderer(13175): PerformanceMonitor initialized
+12-01 08:05:18.878 I/Renderer(13175): SaveManager initialized
+12-01 08:05:18.878 I/Renderer(13175): Found 12 save slots
+12-01 08:05:19.076 D/TextRenderer(13175): Active font set to 2 (Kingthings Regular)
+12-01 08:05:19.076 D/TextRenderer(13175): Active font set to 0 (Roboto)
+12-01 08:05:19.161 D/TextRenderer(13175): Active font set to 2 (Kingthings Regular)
+12-01 08:05:19.161 D/TextRenderer(13175): Active font set to 0 (Roboto)
+12-01 08:05:19.161 I/Renderer(13175): Gameplay settings applied: difficulty=50 (x1.000) crosshair=1 subtitles=0/1
+12-01 08:05:19.253 D/TextRenderer(13175): Active font set to 2 (Kingthings Regular)
+12-01 08:05:19.253 D/TextRenderer(13175): Active font set to 0 (Roboto)
+12-01 08:05:19.409 D/TextRenderer(13175): Active font set to 2 (Kingthings Regular)
+12-01 08:05:19.409 D/TextRenderer(13175): Active font set to 0 (Roboto)
+12-01 08:05:19.686 I/Renderer(13175): SaveLoadUI initialized successfully (screen 1280x870)
+12-01 08:05:19.686 I/Renderer(13175): Initializing AudioManager...
+12-01 08:05:19.688 I/Renderer(13175): AudioManager initialized successfully
+12-01 08:05:19.689 D/Renderer(13175): Audio listener positioned at world center
+12-01 08:05:19.689 I/Renderer(13175): Loading sound definitions...
+12-01 08:05:19.690 I/Renderer(13175): Sound definitions loaded successfully
+12-01 08:05:19.691 I/Renderer(13175): Audio volumes applied from settings: master=1.00 music=0.30 effect=0.80 voice=0.80 foot=0.80
+12-01 08:05:19.691 I/Renderer(13175): Initializing ScriptManager...
+12-01 08:05:19.694 I/Renderer(13175): ScriptManager initialized successfully
+12-01 08:05:19.695 I/Renderer(13175): Initializing Jolt Physics...
+12-01 08:05:19.699 I/Renderer(13175): Jolt Physics initialized successfully
+12-01 08:05:19.700 I/Renderer(13175): Player physics character created at (0.00, 0.00, 0.00)
+12-01 08:05:19.702 I/Renderer(13175): Creating SkyWeatherSystem...
+12-01 08:05:19.703 I/Renderer(13175): SkyWeatherSystem initialized
+12-01 08:05:19.703 I/Renderer(13175): Creating MapSystem...
+12-01 08:05:19.703 I/Renderer(13175): MapSystem initialized
+12-01 08:05:19.763 I/Renderer(13175): MapUI created and registered in UISystem
+12-01 08:05:19.764 I/Renderer(13175): MiniMap created and registered in UISystem
+12-01 08:05:19.764 I/Renderer(13175): Creating InventoryGrid...
+12-01 08:05:19.764 I/Renderer(13175): InventoryGrid initialized (max weight 150.0 kg)
+12-01 08:05:19.764 I/Renderer(13175): EquipmentManager initialized
+12-01 08:05:19.764 I/Renderer(13175): EquipmentEffectSystem created (pending Player CharacterStatus integration)
+12-01 08:05:19.764 I/Renderer(13175): CrimeReputationSystem initialized
+12-01 08:05:19.765 I/Renderer(13175): Test items added to inventory
+12-01 08:05:19.767 I/Renderer(13175): UIInventoryPanel created and registered in UISystem
+12-01 08:05:19.768 I/Renderer(13175): UICharacterSheet created and registered in UISystem
+12-01 08:05:19.768 D/Renderer(13175): LauncherScreen created (Oblivion Authentic Launcher)
+12-01 08:05:20.015 I/Renderer(13175): Launcher textures loaded
+12-01 08:05:20.015 I/Renderer(13175): LauncherScreen initialized
+12-01 08:05:20.016 I/Renderer(13175): LauncherScreen initialized
+12-01 08:05:20.375 I/Renderer(13175): LoadingScreen initialized
+12-01 08:05:20.377 D/TitleScreen(13175): TitleScreen created (Oblivion Authentic Edition)
+12-01 08:05:20.378 D/TitleScreen(13175): === rebuildMenuLayout called, buttons=6, screen=1920x1080 ===
+12-01 08:05:20.382 I/TitleScreen(13175): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-01 08:05:20.382 I/TitleScreen(13175): Menu hit rect [0] 'Continue': x=[436.8..595.5] y=[799.7..897.6]
+12-01 08:05:20.382 I/TitleScreen(13175): Menu hit rect [1] 'New': x=[676.6..751.4] y=[799.7..897.6]
+12-01 08:05:20.382 I/TitleScreen(13175): Menu hit rect [2] 'Load': x=[832.4..914.7] y=[799.7..897.6]
+12-01 08:05:20.382 I/TitleScreen(13175): Menu hit rect [3] 'Options': x=[995.7..1130.5] y=[799.7..897.6]
+12-01 08:05:20.384 I/TitleScreen(13175): Menu hit rect [4] 'Credits': x=[1211.5..1333.0] y=[799.7..897.6]
+12-01 08:05:20.385 I/TitleScreen(13175): Menu hit rect [5] 'Exit': x=[1414.0..1483.2] y=[799.7..897.6]
+12-01 08:05:20.385 D/TitleScreen(13175): Menu row: startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-01 08:05:20.557 I/TitleScreen(13175): TitleScreen textures: bg=183 logo=184 logoBink=185 vignette=186 selectBar=187 selectCut=188
+12-01 08:05:20.563 I/TitleScreen(13175): BinkVideoPlayer not initialized, skipping intro video
+12-01 08:05:20.563 I/TitleScreen(13175): TitleScreen initialized (Oblivion Authentic) - skipping to MENU
+12-01 08:05:20.563 I/TextRenderer(13175): Loading Oblivion font: fnt=fonts/daedric_font.fnt png=fonts/daedric_font_0_lod_a.png type=1
+12-01 08:05:20.564 I/TextRenderer(13175):   fontSize=55.0 texName='daedric_font_0_Lod_A'
+12-01 08:05:20.564 I/TextRenderer(13175):   Parsed 56 glyph records (offset 344, stride 56)
+12-01 08:05:20.564 I/TextRenderer(13175):   Loaded 57 glyphs
+12-01 08:05:20.573 I/TextRenderer(13175):   Atlas: 512x512 (requested RGBA8)
+12-01 08:05:20.573 I/TextRenderer(13175):   Ink: rgb=28894 alpha=30766 -> sample alpha
+12-01 08:05:20.573 I/TextRenderer(13175):   Baseline: cap rows=44 (48 glyphs measured)
+12-01 08:05:20.576 I/TextRenderer(13175): Oblivion font loaded: type=1 texId=189 glyphs=57
+12-01 08:05:20.576 I/TextRenderer(13175): Loading Oblivion font: fnt=fonts/kingthings_regular.fnt png=fonts/kingthings_regular_0_lod_a.png type=2
+12-01 08:05:20.584 I/TextRenderer(13175):   fontSize=28.0 texName='Kingthings_Regular_0_Lod_A'
+12-01 08:05:20.584 I/TextRenderer(13175):   Parsed 141 glyph records (offset 344, stride 56)
+12-01 08:05:20.584 I/TextRenderer(13175):   Loaded 142 glyphs
+12-01 08:05:20.586 I/TextRenderer(13175):   Atlas: 512x512 (requested RGBA8)
+12-01 08:05:20.587 I/TextRenderer(13175):   Ink: rgb=30643 alpha=30570 -> sample alpha
+12-01 08:05:20.589 I/TextRenderer(13175):   Baseline: cap rows=24 (141 glyphs measured)
+12-01 08:05:20.594 I/TextRenderer(13175): Oblivion font loaded: type=2 texId=190 glyphs=142
+12-01 08:05:20.594 I/TextRenderer(13175): Loading Oblivion font: fnt=fonts/kingthings_shadowed.fnt png=fonts/kingthings_shadowed_0_lod_a.png type=3
+12-01 08:05:20.594 I/TextRenderer(13175):   fontSize=35.0 texName='Kingthings_Shadowed_0_Lod_A'
+12-01 08:05:20.594 I/TextRenderer(13175):   Parsed 141 glyph records (offset 344, stride 56)
+12-01 08:05:20.594 I/TextRenderer(13175):   Loaded 142 glyphs
+12-01 08:05:20.601 I/TextRenderer(13175):   Atlas: 512x512 (requested RGBA8)
+12-01 08:05:20.601 I/TextRenderer(13175):   Ink: rgb=31418 alpha=82044 -> sample RGB
+12-01 08:05:20.602 I/TextRenderer(13175):   Baseline: cap rows=29 (141 glyphs measured)
+12-01 08:05:20.605 I/TextRenderer(13175): Oblivion font loaded: type=3 texId=191 glyphs=142
+12-01 08:05:20.605 I/TextRenderer(13175): Loading Oblivion font: fnt=fonts/handwritten.fnt png=fonts/handwritten_0_lod_a.png type=4
+12-01 08:05:20.606 I/TextRenderer(13175):   fontSize=57.0 texName='Handwritten_0_Lod_A'
+12-01 08:05:20.606 I/TextRenderer(13175):   Parsed 140 glyph records (offset 344, stride 56)
+12-01 08:05:20.606 I/TextRenderer(13175):   Loaded 141 glyphs
+12-01 08:05:20.614 I/TextRenderer(13175):   Atlas: 512x512 (requested RGBA8)
+12-01 08:05:20.614 I/TextRenderer(13175):   Ink: rgb=43303 alpha=33988 -> sample alpha
+12-01 08:05:20.616 I/TextRenderer(13175):   Baseline: cap rows=34 (140 glyphs measured)
+12-01 08:05:20.622 I/TextRenderer(13175): Oblivion font loaded: type=4 texId=192 glyphs=141
+12-01 08:05:20.622 I/TextRenderer(13175): Loading Oblivion font: fnt=fonts/tahoma_bold_small.fnt png=fonts/tahoma_bold_small_0_lod_a.png type=5
+12-01 08:05:20.622 I/TextRenderer(13175):   fontSize=22.0 texName='Tahoma_Bold_Small_0_Lod_A'
+12-01 08:05:20.622 I/TextRenderer(13175):   Parsed 141 glyph records (offset 344, stride 56)
+12-01 08:05:20.622 I/TextRenderer(13175):   Loaded 142 glyphs
+12-01 08:05:20.624 I/TextRenderer(13175):   Atlas: 256x256 (requested RGBA8)
+12-01 08:05:20.624 I/TextRenderer(13175):   Ink: rgb=19667 alpha=19667 -> sample alpha
+12-01 08:05:20.624 I/TextRenderer(13175):   Baseline: cap rows=16 (141 glyphs measured)
+12-01 08:05:20.627 I/TextRenderer(13175): Oblivion font loaded: type=5 texId=193 glyphs=142
+12-01 08:05:20.627 D/TextRenderer(13175): Active font set to 2 (Kingthings Regular)
+12-01 08:05:20.627 I/Renderer(13175): Oblivion fonts loaded for title screen
+12-01 08:05:20.627 I/Renderer(13175): All game systems initialized
+12-01 08:05:20.640 I/Renderer(13175): DistantLodManager initialized for the render path
+12-01 08:05:20.640 I/Renderer(13175): Initializing Imperial Weave...
+12-01 08:05:20.642 I/Renderer(13175): QuestFlowController initialized successfully
+12-01 08:05:20.643 I/Renderer(13175): CombatManager connected to Imperial Weave EventBus
+12-01 08:05:20.643 I/Renderer(13175): PlayerController connected to Imperial Weave EventBus
+12-01 08:05:20.643 I/Renderer(13175): WorldLoader connected to Imperial Weave EventBus
+12-01 08:05:20.643 I/Renderer(13175): UIFloatingText connected to Imperial Weave EventBus
+12-01 08:05:20.644 I/Renderer(13175): AnimationSubscriber connected to Imperial Weave EventBus
+12-01 08:05:20.644 I/Renderer(13175): AudioSubscriber connected to Imperial Weave EventBus
+12-01 08:05:20.644 I/Renderer(13175): Imperial Weave initialized successfully
+12-01 08:05:20.644 I/Renderer(13175): Step 2: initGameSystems() completed
+12-01 08:05:20.644 E/Renderer(13175): SYNC_CHECKPOINT_3: game systems done
+12-01 08:05:20.644 I/Renderer(13175): Step 3: Initializing RetroFilter
+12-01 08:05:20.704 I/Renderer(13175): Step 3: RetroFilter initialized
+12-01 08:05:20.704 E/Renderer(13175): SYNC_CHECKPOINT_4: retrofilter done
+12-01 08:05:20.704 I/Renderer(13175): Applying registered game data path: /data/user/0/com.example.oblivion/files/data
+12-01 08:05:20.704 I/Renderer(13175): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data)...
+12-01 08:05:20.736 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Meshes.bsa
+12-01 08:05:20.736 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Textures - Compressed.bsa
+12-01 08:05:20.737 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Textures.bsa
+12-01 08:05:20.737 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Sounds.bsa
+12-01 08:05:20.738 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Voices1.bsa
+12-01 08:05:20.738 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Voices2.bsa
+12-01 08:05:20.739 W/Renderer(13175):   [--] BSA not found (optional): Oblivion - Misc.bsa
+12-01 08:05:20.739 W/Renderer(13175):   [--] BSA not found (optional): DLCShiveringIsles - Meshes.bsa
+12-01 08:05:20.744 W/Renderer(13175):   [--] BSA not found (optional): DLCShiveringIsles - Textures.bsa
+12-01 08:05:20.748 W/Renderer(13175):   [--] BSA not found (optional): DLCShiveringIsles - Textures - Compressed.bsa
+12-01 08:05:20.749 W/Renderer(13175):   [--] BSA not found (optional): DLCShiveringIsles - Sounds.bsa
+12-01 08:05:20.749 W/Renderer(13175):   [--] BSA not found (optional): DLCShiveringIsles - Voices.bsa
+12-01 08:05:20.749 W/Renderer(13175):   [--] BSA not found (optional): DLCShiveringIsles - Misc.bsa
+12-01 08:05:20.750 W/Renderer(13175):   [--] BSA not found (optional): Knights.bsa
+12-01 08:05:20.750 W/Renderer(13175):   [--] BSA not found (optional): DLCBattlehornCastle.bsa
+12-01 08:05:20.751 W/Renderer(13175):   [--] BSA not found (optional): DLCFrostcrag.bsa
+12-01 08:05:20.751 W/Renderer(13175):   [--] BSA not found (optional): DLCHorseArmor.bsa
+12-01 08:05:20.752 W/Renderer(13175):   [--] BSA not found (optional): DLCMehrunesRazor.bsa
+12-01 08:05:20.753 W/Renderer(13175):   [--] BSA not found (optional): DLCOrrery.bsa
+12-01 08:05:20.755 W/Renderer(13175):   [--] BSA not found (optional): DLCSpellTomes.bsa
+12-01 08:05:20.768 W/Renderer(13175):   [--] BSA not found (optional): DLCThievesDen.bsa
+12-01 08:05:20.768 W/Renderer(13175):   [--] BSA not found (optional): DLCVileLair.bsa
+12-01 08:05:20.769 I/Renderer(13175): Loaded 0 / 22 BSA archives
+12-01 08:05:20.770 I/Renderer(13175): Loading ESM game data (fallback, no plugins.txt)...
+12-01 08:05:20.771 I/Renderer(13175): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-01 08:05:20.772 I/Renderer(13175): Step 4: Calling ensureScenarioBuilt()
+12-01 08:05:20.772 I/Renderer(13175): Scenario build deferred until game data load completes
+12-01 08:05:20.772 I/Renderer(13175): Step 4: ensureScenarioBuilt() completed
+12-01 08:05:20.772 E/Renderer(13175): SYNC_CHECKPOINT_5: test scenario done
+12-01 08:05:20.772 I/Renderer(13175): ===== Renderer initialized successfully =====
+12-01 08:05:20.772 E/Renderer(13175): SYNC_CHECKPOINT_FINAL: SUCCESS
+12-01 08:05:20.773 I/JNI_Bridge(13175): SUCCESS: Renderer initialized successfully
+12-01 08:05:20.773 I/GameRenderer(13175): nativeInitEngine returned: handle=136841903503568
+12-01 08:05:20.776 I/GameRenderer(13175): SUCCESS: Native engine initialized with valid handle
+12-01 08:05:20.777 I/GameRenderer(13175): === onSurfaceChanged: 1280x870 ===
+12-01 08:05:20.780 D/GameRenderer(13175): Viewport set
+12-01 08:05:20.780 D/GameRenderer(13175): Calling nativeSetViewport
+12-01 08:05:20.782 I/Renderer(13175): ===== Renderer::resize() called with 1280x870 =====
+12-01 08:05:20.784 I/Renderer(13175): Renderer resized to: 1280x870
+12-01 08:05:20.784 I/Renderer(13175): ResponsiveUIManager updated, UI Scale: 0.81
+12-01 08:05:20.785 I/Renderer(13175): UI Scale factor: 0.81
+12-01 08:05:20.785 I/Renderer(13175): TextRenderer exists, calling setScreenSize(1280, 870)
+12-01 08:05:20.785 D/TextRenderer(13175): TextRenderer screen size set to 1280 x 870
+12-01 08:05:20.785 I/Renderer(13175): TextRenderer screen size updated to: 1280x870
+12-01 08:05:20.789 I/Renderer(13175): DebugMenu screen size updated to: 1280x870
+12-01 08:05:20.789 I/Renderer(13175): Virtual Controller screen size updated to: 1280x870
+12-01 08:05:20.789 I/HUDRenderer(13175): HUDRenderer resized to 1280x870
+12-01 08:05:20.789 I/Renderer(13175): HUDRenderer screen size updated to: 1280x870
+12-01 08:05:20.789 I/Renderer(13175): UIHudCompass screen size updated to: 1280x870
+12-01 08:05:20.789 I/Renderer(13175): UIHudStatusDisplay screen size updated to: 1280x870
+12-01 08:05:20.790 I/Renderer(13175): Crosshair screen size updated to: 1280x870
+12-01 08:05:20.790 I/Renderer(13175): UITargetInfo screen size updated to: 1280x870
+12-01 08:05:20.791 I/Renderer(13175): UIActiveEffects screen size updated to: 1280x870
+12-01 08:05:20.791 I/Renderer(13175): RetroFilter resolution updated to: 1280x870
+12-01 08:05:20.791 I/Renderer(13175): UISystem screen size updated to: 1280x870
+12-01 08:05:20.802 I/Renderer(13175): LauncherScreen screen size updated to: 1280x870
+12-01 08:05:20.802 D/TitleScreen(13175): === rebuildMenuLayout called, buttons=6, screen=1280x870 ===
+12-01 08:05:20.802 I/TitleScreen(13175): Menu hit layout (screen 1280x870): startX=291.2 baselineY=694.7 scale=0.6192 gap=23.5 cap=21.7
+12-01 08:05:20.804 I/TitleScreen(13175): Menu hit rect [0] 'Continue': x=[291.2..428.0] y=[661.0..704.2]
+12-01 08:05:20.804 I/TitleScreen(13175): Menu hit rect [1] 'New': x=[451.6..518.6] y=[661.0..704.2]
+12-01 08:05:20.804 I/TitleScreen(13175): Menu hit rect [2] 'Load': x=[542.1..619.2] y=[661.0..704.2]
+12-01 08:05:20.804 I/TitleScreen(13175): Menu hit rect [3] 'Options': x=[642.7..760.5] y=[661.0..704.2]
+12-01 08:05:20.804 I/TitleScreen(13175): Menu hit rect [4] 'Credits': x=[784.0..897.3] y=[661.0..704.2]
+12-01 08:05:20.804 I/TitleScreen(13175): Menu hit rect [5] 'Exit': x=[920.8..988.8] y=[661.0..704.2]
+12-01 08:05:20.804 D/TitleScreen(13175): Menu row: startX=291.2 baselineY=694.7 scale=0.6192 gap=23.5 cap=21.7
+12-01 08:05:20.804 I/Renderer(13175): TitleScreen screen size updated to: 1280x870
+12-01 08:05:20.804 I/Renderer(13175): SettingsUI screen size updated to: 1280x870
+12-01 08:05:20.805 I/Renderer(13175): SaveLoadUI screen size updated to: 1280x870
+12-01 08:05:20.805 D/GameRenderer(13175): nativeSetViewport completed
+12-01 08:05:20.811 D/GameRenderer(13175): View size set: 1280x870
+12-01 08:05:20.818 I/GameRenderer(13175): Pushed 1 display mode(s)
+12-01 08:05:20.820 D/GameRenderer(13175): initBinkVideo: gameSurfaceView is null (using XML GLSurfaceView), skipping BinkVideo init
+12-01 08:05:20.820 I/GameRenderer(13175): Title video check: appContext=true, titleVideoInitAttempted=false
+12-01 08:05:20.820 I/GameRenderer(13175): initTitleVideo called
+12-01 08:05:20.841 D/GameRenderer(13175): External files dir: /storage/emulated/0/Android/data/com.example.oblivion/files
+12-01 08:05:20.858 I/GameRenderer(13175): Title background selected: map_loop.mp4 (1% credits_menu easter egg)
+12-01 08:05:20.975 I/TitleScreen(13175): Video logo phase: 1
+12-01 08:05:20.975 I/GameRenderer(13175): Title video initialized: textureId=197, file=oblivion_iv_logo.mp4 -> map_loop.mp4
+12-01 08:05:20.978 I/TitleScreen(13175): Video background texture set: 197, active: 1
+12-01 08:05:20.978 I/Renderer(13175): Retrying game data load (1/300; data path present, archives not loaded)
+12-01 08:05:20.978 I/Renderer(13175): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-01 08:05:20.979 I/Renderer(13175): Loading ESM game data (fallback, no plugins.txt)...
+12-01 08:05:20.979 I/Renderer(13175): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-01 08:05:20.983 I/Renderer(13175): Auto-skipping launcher (IntroVideoActivity already played)
+12-01 08:05:20.984 D/TitleScreen(13175): === rebuildMenuLayout called, buttons=6, screen=1280x870 ===
+12-01 08:05:20.987 D/TitleScreen(13175): Menu row: startX=291.2 baselineY=694.7 scale=0.6192 gap=23.5 cap=21.7
+12-01 08:05:20.987 I/TitleScreen(13175): TitleScreen initialized (Oblivion Authentic) - skipping to MENU
+12-01 08:05:20.987 I/Renderer(13175): Oblivion fonts loaded for title screen (auto-skip)
+12-01 08:05:20.987 D/TitleScreen(13175): === rebuildMenuLayout called, buttons=6, screen=1280x870 ===
+12-01 08:05:20.988 D/TitleScreen(13175): Menu row: startX=291.2 baselineY=694.7 scale=0.6192 gap=23.5 cap=21.7
+12-01 08:05:21.191 I/TitleScreen(13175): Title theme BGM started
+12-01 08:05:21.191 I/TextRenderer(13175): Font size multiplier: 1.000
+12-01 08:05:21.191 I/TextRenderer(13175): Font alpha curve: lo=0.260 hi=0.700 enabled=1
+12-01 08:05:21.191 I/TextRenderer(13175): Font alpha curve enabled
+12-01 08:05:21.192 I/TextRenderer(13175): Font outline color: 0.46 0.23 0.13 0.85
+12-01 08:05:21.195 I/TextRenderer(13175): Font outline width: 0.45
+12-01 08:05:21.199 I/TextRenderer(13175): Font outline enabled
+12-01 08:05:21.199 I/TitleScreen(13175): TitleScreen legibility pass: ink curve 0.26/0.70 on, ink-coloured outline 0.45 px at alpha 0.85, shadow 0.075 of cap
+12-01 08:05:21.243 I/TitleScreen(13175): OES texture shader compiled and linked: program=48
+12-01 08:05:21.284 I/TitleScreen(13175): Menu hit layout (screen 1280x870): startX=291.2 baselineY=694.7 scale=0.7121 gap=23.5 cap=21.8
+12-01 08:05:21.285 I/TitleScreen(13175): Menu hit rect [0] 'Continue': x=[291.2..428.0] y=[661.0..704.2]
+12-01 08:05:21.285 I/TitleScreen(13175): Menu hit rect [1] 'New': x=[451.6..518.6] y=[661.0..704.2]
+12-01 08:05:21.285 I/TitleScreen(13175): Menu hit rect [2] 'Load': x=[542.1..619.2] y=[661.0..704.2]
+12-01 08:05:21.285 I/TitleScreen(13175): Menu hit rect [3] 'Options': x=[642.7..760.5] y=[661.0..704.2]
+12-01 08:05:21.286 I/TitleScreen(13175): Menu hit rect [4] 'Credits': x=[784.0..897.3] y=[661.0..704.2]
+12-01 08:05:21.287 I/TitleScreen(13175): Menu hit rect [5] 'Exit': x=[920.8..988.8] y=[661.0..704.2]
+12-01 08:05:22.014 I/Renderer(13175): Retrying game data load (2/300; data path present, archives not loaded)
+12-01 08:05:22.016 I/Renderer(13175): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-01 08:05:22.016 I/Renderer(13175): Loading ESM game data (fallback, no plugins.txt)...
+12-01 08:05:22.016 I/Renderer(13175): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-01 08:05:23.230 I/Renderer(13175): Retrying game data load (3/300; data path present, archives not loaded)
+12-01 08:05:23.230 I/Renderer(13175): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-01 08:05:23.230 I/Renderer(13175): Loading ESM game data (fallback, no plugins.txt)...
+12-01 08:05:28.560 I/Renderer(13175):   [OK] Extracted Oblivion.esm (277504985 bytes)
+12-01 08:05:28.624 I/Renderer(13175): Parsing Oblivion.esm on a worker thread...
+12-01 08:05:38.692 W/NuPlayerRenderer(  479): getPendingAudioPlayoutDurationUs: pendingUs -41310 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 2339024, audioSinkPlayedUs: 2380334
+12-01 08:05:38.887 W/NuPlayerRenderer(  479): getPendingAudioPlayoutDurationUs: pendingUs -60059 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 2365147, audioSinkPlayedUs: 2425206
+12-01 08:05:43.665 W/NuPlayerRenderer(  479): getPendingAudioPlayoutDurationUs: pendingUs -36707 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 3201065, audioSinkPlayedUs: 3237772
+12-01 08:05:48.469 W/NuPlayerRenderer(  479): getPendingAudioPlayoutDurationUs: pendingUs -11581 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 4402698, audioSinkPlayedUs: 4414279
+12-01 08:05:54.047 W/NuPlayerRenderer(  479): getPendingAudioPlayoutDurationUs: pendingUs -7717 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 5421473, audioSinkPlayedUs: 5429190
+12-01 08:05:54.945 I/GameRenderer(13175): Title IV logo completed, holding minimized frame for 1200ms
+12-01 08:05:55.938 I/Renderer(13175):   [OK] Loaded Oblivion.esm (async, accepted esm size=277504985)
+12-01 08:05:55.938 I/Renderer(13175): Record count: 1112136
+12-01 08:05:55.939 I/Renderer(13175): Plugin count: 1
+12-01 08:05:55.939 I/Renderer(13175): CELL records: 35494
+12-01 08:05:55.940 I/Renderer(13175): NPC_ records: 2482
+12-01 08:05:55.961 I/Renderer(13175): WEAP records: 1319
+12-01 08:05:56.056 I/Renderer(13175): === createTestScenario() START ===
+12-01 08:05:56.056 I/Renderer(13175): === Building world from ESM data ===
+12-01 08:05:56.057 I/Renderer(13175): SkyWeatherSystem: 21 WTHR records applied from ESM
+12-01 08:05:56.057 I/Renderer(13175): Loading 35494 cells from ESM data (84 worldspaces, main=0x0000003C with 14687 cells)
+12-01 08:05:56.085 I/Renderer(13175): Main worldspace 0x0000003C: per-cell XCLW water only (no WRLD default)
+12-01 08:05:56.085 I/Renderer(13175):   Cell: 0x00008175 '' () grid=[-1,-8]
+12-01 08:05:56.085 I/Renderer(13175):   Cell: 0x00008173 '' () grid=[-2,-8]
+12-01 08:05:56.086 I/Renderer(13175):   Cell: 0x00008172 '' () grid=[-3,-8]
+12-01 08:05:56.086 I/Renderer(13175):   Cell: 0x00008171 '' () grid=[-4,-8]
+12-01 08:05:56.086 I/Renderer(13175):   Cell: 0x00008170 '' () grid=[-5,-8]
+12-01 08:05:56.086 I/Renderer(13175):   Cell: 0x0000816F '' () grid=[-6,-8]
+12-01 08:05:56.086 I/Renderer(13175):   Cell: 0x0000816E '' () grid=[-7,-8]
+12-01 08:05:56.086 I/Renderer(13175):   Cell: 0x0000816D '' () grid=[-8,-8]
+12-01 08:05:56.133 I/Renderer(13175): Registered 14686 exterior cells (1855 interior skipped, 18952 other worldspaces skipped, 1 duplicate grid squares)
+12-01 08:05:56.166 I/GameRenderer(13175): Title IV logo hold done, switching to background: map_loop.mp4
+12-01 08:05:56.218 I/Renderer(13175): Indexed 579456 exterior reference positions for AI package locations
+12-01 08:05:56.223 I/Renderer(13175): Processing 1029280 references from ESM data (ACHR=2190, ACRE=1473, REFR=1025617)
+12-01 08:05:56.288 I/Renderer(13175):   Placed Creature: 0x000C46A5 'Skeleton' at (21795.2, 1741.4, 30902.1)
+12-01 08:05:56.310 I/Renderer(13175):   Placed Creature: 0x0018AE18 'Dog' at (29435.4, 4000.8, 1305.9)
+12-01 08:05:56.341 I/Renderer(13175):   Placed Creature: 0x000C4A64 'Skeleton' at (20548.9, 700.5, 33398.5)
+12-01 08:05:56.341 I/Renderer(13175):   Placed Creature: 0x000C49BA 'Skeleton' at (25946.1, 67.7, 33828.0)
+12-01 08:05:56.366 I/Renderer(13175):   Placed Creature: 0x0000089E 'Sheep' at (14490.7, 8976.5, 102435.0)
+12-01 08:05:56.372 I/Renderer(13175):   Placed Creature: 0x00030029 'Sheep' at (14477.4, 8971.2, 102337.1)
+12-01 08:05:56.373 I/Renderer(13175):   Placed Creature: 0x0003002C 'Sheep' at (14655.1, 8951.9, 102269.2)
+12-01 08:05:56.456 I/Renderer(13175):   Placed NPC: 0x000C535F 'Highwayman' at (59228.7, 1606.8, 29906.1)
+12-01 08:05:57.069 I/GameRenderer(13175): Title background playing: /storage/emulated/0/Android/data/com.example.oblivion/files/oblivion_assets/videos/map_loop.mp4
+12-01 08:05:57.069 I/TitleScreen(13175): Video logo phase: 0
+12-01 08:05:59.373 I/Renderer(13175): Placed 105 actors and 579351 object references (576617 resolved to a model, 393135 STAT, 2734 unresolvable; 449824 interior refs skipped, 0 unowned refs skipped)
+12-01 08:05:59.853 I/Renderer(13175): Door transitions: 4397 doors registered (6949 door REFRs, 2552 without XTEL, 0 target ref unresolved, 0 target cell unresolved)
+12-01 08:06:00.409 I/Renderer(13175): DialogueManager: 3817 dialogue trees loaded from ESM
+12-01 08:06:00.409 I/Renderer(13175): BookReader bound to ESMManager (887 books available)
+12-01 08:06:00.411 I/Renderer(13175): QuestFlowController: 390 quests registered from ESM
+12-01 08:06:00.411 I/Renderer(13175): Loading 31823 terrain records from ESM data
+12-01 08:06:00.435 I/Renderer(13175): Terrain assigned to 14686 cells (16103 records had no matching cell, 201082 ATXT/VTXT layers kept compact)
+12-01 08:06:00.436 I/Renderer(13175): Exterior cells with terrain: 14686
+12-01 08:06:00.553 I/Renderer(13175): Loaded 1319 weapons from ESM data
+12-01 08:06:00.553 I/Renderer(13175): Found 84 worldspaces
+12-01 08:06:00.745 I/Renderer(13175): Found 2386 leveled lists
+12-01 08:06:00.749 I/Renderer(13175):   LVLI=1996 LVLC=1 LVSP=389
+12-01 08:06:00.750 I/Renderer(13175): Spawned 0 NPCs from leveled creature lists
+12-01 08:06:00.750 I/Renderer(13175): Found 0 NavMesh records
+12-01 08:06:00.751 I/Renderer(13175):   Total: 0 vertices, 0 triangles
+12-01 08:06:00.751 I/Renderer(13175): AI Scheduler initialized with 105 registered NPCs
+12-01 08:06:00.751 I/Renderer(13175): Found 15 races
+12-01 08:06:00.785 I/Renderer(13175): Found 111 classes
+12-01 08:06:00.785 I/Renderer(13175): Found 887 books
+12-01 08:06:00.785 I/Renderer(13175):   Skill books: 542
+12-01 08:06:00.787 I/Renderer(13175): Found 604 clothing items
+12-01 08:06:00.787 I/Renderer(13175): Found 173 ingredients
+12-01 08:06:00.787 I/Renderer(13175): Found 253 alchemy items
+12-01 08:06:00.787 I/Renderer(13175): Found 407 misc items
+12-01 08:06:00.788 I/Renderer(13175): ESM-based world generation complete
+12-01 08:06:00.789 I/Renderer(13175): === Phase 31: Loading WorldEntities from NIF files ===
+12-01 08:06:00.859 W/Renderer(13175):   [--] Failed to load: meshes/characters/imperial/headhuman.nif
+12-01 08:06:00.886 W/Renderer(13175):   [--] Failed to load: meshes/creatures/horse/horse.nif
+12-01 08:06:00.886 W/Renderer(13175):   [--] Failed to load: meshes/architecture/farmhouse/farmhousedoor01.nif
+12-01 08:06:00.887 W/Renderer(13175):   [--] Failed to load: meshes/furniture/middleclass/middlechair01.nif
+12-01 08:06:00.918 W/Renderer(13175):   [--] Failed to load: meshes/architecture/castle/kvatch/kvatchcastledoor03.nif
+12-01 08:06:00.918 I/Renderer(13175): Phase 31: Loaded 0 WorldEntities (cache size=5)
+12-01 08:06:01.156 I/Renderer(13175): LoadingScreen auto-hidden (scenario built)
+12-01 08:06:03.221 W/NuPlayerRenderer(  479): getPendingAudioPlayoutDurationUs: pendingUs -6934 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 9496575, audioSinkPlayedUs: 9503509
+12-01 08:06:22.061 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:06:22.061 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (510.0, 681.0)
+12-01 08:06:22.061 I/Renderer(13175): Touch converted: (510.0, 681.0) -> (510.0, 681.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:06:22.062 I/TitleScreen(13175): Menu touch DOWN at (510.0, 681.0), panel pos=(0.0, 0.0), panel size=(1280.0, 870.0)
+12-01 08:06:22.062 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:06:22.267 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:06:22.267 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (510.0, 681.0)
+12-01 08:06:22.267 I/Renderer(13175): Touch converted: (510.0, 681.0) -> (510.0, 681.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:06:22.327 I/TitleScreen(13175): Menu selection: New Game
+12-01 08:06:22.327 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:06:22.563 I/TextRenderer(13175): Font alpha curve enabled
+12-01 08:06:22.563 I/TextRenderer(13175): Font alpha curve: lo=0.300 hi=0.720 enabled=1
+12-01 08:06:22.563 I/TextRenderer(13175): Font size multiplier: 1.150
+12-01 08:06:22.563 I/TextRenderer(13175): Font outline enabled
+12-01 08:06:22.563 I/TextRenderer(13175): Font outline width: 1.00
+12-01 08:06:22.563 I/TextRenderer(13175): Font outline color: 0.00 0.00 0.00 0.90
+12-01 08:06:22.602 I/Renderer(13175): Game started! Opening character creation (Panel, experimental).
+12-01 08:06:22.819 D/TextRenderer(13175): Active font set to 0 (Roboto)
+12-01 08:06:22.952 I/GameRenderer(13175): Title screen left - releasing title video
+12-01 08:06:23.670 I/TitleScreen(13175): Video background texture set: 0, active: 0
+12-01 08:06:23.670 I/Renderer(13175): BGM switch: category=explore key=music/explore_09 (combatChanged=0 cellChanged=1)
+12-01 08:06:23.993 I/Renderer(13175): Static shader compiled successfully
+12-01 08:06:25.436 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=72, radius=6000)
+12-01 08:06:25.555 I/Renderer(13175): Terrain shader compiled (program=54)
+12-01 08:06:25.585 I/Renderer(13175): Terrain mesh built for cell 12950 grid=(0,0) heights 2720.0..4464.0
+12-01 08:06:25.613 I/Renderer(13175): Terrain mesh built for cell 57 grid=(-1,-1) heights 3192.0..4784.0
+12-01 08:06:25.619 I/Renderer(13175): Terrain mesh built for cell 5998 grid=(-1,0) heights 2184.0..3976.0
+12-01 08:06:25.712 I/Renderer(13175): Terrain mesh built for cell 6017 grid=(-1,1) heights 1200.0..2936.0
+12-01 08:06:25.715 I/Renderer(13175): Terrain mesh built for cell 12904 grid=(0,-1) heights 3976.0..6128.0
+12-01 08:06:25.793 I/Renderer(13175): Terrain mesh built for cell 4082 grid=(0,1) heights 512.0..3008.0
+12-01 08:06:25.796 I/Renderer(13175): Terrain mesh built for cell 12840 grid=(1,-1) heights 4192.0..6176.0
+12-01 08:06:25.797 I/Renderer(13175): Terrain mesh built for cell 12941 grid=(1,0) heights 2560.0..4560.0
+12-01 08:06:25.837 I/Renderer(13175): Terrain mesh built for cell 4086 grid=(1,1) heights 928.0..3376.0
+12-01 08:06:26.100 W/Renderer(13175): Landscape texture unresolved for LTEX 00115DD1 (textures\landscape\TerrainHDGrass01SU.dds)
+12-01 08:06:26.103 W/Renderer(13175): Landscape texture unresolved for LTEX 00115DDE (textures\landscape\TerrainHDGrassClover01SU.dds)
+12-01 08:06:26.192 W/Renderer(13175): Landscape texture unresolved for LTEX 0001C7B7 (textures\landscape\TerrainHDGrassMoss01SU.dds)
+12-01 08:06:26.230 W/Renderer(13175): Landscape texture unresolved for LTEX 00150F3E (textures\landscape\TerrainHDForestGrassTwigsDirt01SU.dds)
+12-01 08:06:26.231 W/Renderer(13175): Landscape texture unresolved for LTEX 00115DF1 (textures\landscape\TerrainHDForestGrassDirtRocks01SU.dds)
+12-01 08:06:26.284 W/Renderer(13175): Landscape texture unresolved for LTEX 00150F3F (textures\landscape\TerrainHDForestMossGrassDirt01SU.dds)
+12-01 08:06:26.507 W/Renderer(13175): Landscape texture unresolved for LTEX 0001C7B6 (textures\landscape\TerrainHDRock01.dds)
+12-01 08:06:26.545 W/Renderer(13175): Landscape texture unresolved for LTEX 0009DA22 (textures\landscape\TerrainMudStone01.dds)
+12-01 08:06:26.546 W/Renderer(13175): Landscape texture unresolved for LTEX 0001C7B4 (textures\landscape\TerrainHDRocksDirtMoss01SU.dds)
+12-01 08:06:26.547 W/Renderer(13175): Landscape texture unresolved for LTEX 00027363 (textures\landscape\TerrainHDForestGrassDirtRocks01SU.dds)
+12-01 08:06:26.547 W/Renderer(13175): Landscape texture unresolved for LTEX 0001C8BB (textures\landscape\TerrainHDGrass01SU.dds)
+12-01 08:06:26.549 W/Renderer(13175): Landscape texture unresolved for LTEX 0001C8BA (textures\landscape\TerrainHDGrassClover01SU.dds)
+12-01 08:06:26.590 W/Renderer(13175): Landscape texture unresolved for LTEX 0002506E (textures\landscape\TerrainHDForestGrassLeaves01SU.dds)
+12-01 08:06:26.591 W/Renderer(13175): Landscape texture unresolved for LTEX 00027362 (textures\landscape\TerrainHDForestGrassTwigsDirt01SU.dds)
+12-01 08:06:26.591 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:06:26.591 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:06:26.591 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:06:26.692 I/Renderer(13175): Water shader compiled (program=57)
+12-01 08:06:26.694 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:06:27.339 I/Renderer(13175): Sky dome shader compiled (program=60), indices=2304
+12-01 08:07:20.715 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:07:20.716 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:07:20.717 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:07:20.718 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:07:27.104 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:07:27.106 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:07:27.108 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:07:27.109 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:07:31.580 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:07:35.761 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:07:35.761 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:07:35.761 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:07:35.774 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:07:45.356 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:07:45.357 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:07:45.357 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:07:45.364 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:07:53.910 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:07:53.911 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:07:53.912 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:07:53.914 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:07:53.921 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:00.791 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:00.796 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:00.798 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:00.804 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:09.027 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:09.027 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:09.027 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:09.031 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:14.942 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:08:16.652 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:16.652 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:16.652 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:16.655 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:20.803 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:20.803 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:20.803 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:20.807 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:24.788 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:08:24.793 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:24.794 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:24.794 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:24.795 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:29.000 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:29.000 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:29.001 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:29.002 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:37.338 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:37.338 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:37.338 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:37.343 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:40.155 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:08:41.942 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:41.943 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:41.945 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:41.946 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:47.034 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:47.034 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:47.034 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:47.035 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:54.751 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:08:54.760 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:08:54.761 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:08:54.776 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:08:54.784 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:08:56.197 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:08:56.197 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (300.0, 240.0)
+12-01 08:08:56.197 I/Renderer(13175): Touch converted: (300.0, 240.0) -> (300.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:08:56.198 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:08:56.225 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:08:56.225 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (300.0, 240.0)
+12-01 08:08:56.228 I/Renderer(13175): Touch converted: (300.0, 240.0) -> (300.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:08:56.231 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:09:01.232 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:01.232 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:01.233 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:01.234 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:11.806 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:11.815 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:11.820 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:11.822 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:14.278 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:09:17.413 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:17.414 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:17.415 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:17.421 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:22.765 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:22.771 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:22.772 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:22.778 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:28.147 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:09:28.154 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:28.154 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:28.154 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:28.159 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:31.794 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:31.794 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:31.794 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:31.795 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:37.447 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:37.447 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:37.447 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:37.455 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:40.337 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:09:41.928 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:41.928 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:41.928 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:41.932 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:46.118 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:09:46.123 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:09:46.123 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:09:46.123 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:09:46.131 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:09:46.131 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:09:46.132 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:09:46.132 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:09:46.240 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:46.241 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:46.241 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:46.246 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:50.992 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:09:51.001 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:51.001 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:51.003 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:51.004 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:09:59.850 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:09:59.851 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:09:59.855 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:09:59.862 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:08.005 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:08.006 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:08.006 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:08.009 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:10.430 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:10:11.979 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:11.979 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:11.979 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:11.980 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:15.713 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:15.713 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:15.713 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:15.715 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:19.599 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:10:19.606 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:19.606 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:19.606 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:19.609 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:23.345 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:23.345 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:23.347 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:23.354 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:26.821 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:26.821 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:26.821 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:26.823 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:28.543 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:10:30.251 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:30.251 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:30.251 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:30.257 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:33.743 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:33.743 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:33.743 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:33.744 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:38.979 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:10:38.990 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:38.990 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:38.991 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:38.992 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:42.795 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:42.795 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:42.795 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:42.796 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:46.137 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:46.138 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:46.138 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:46.139 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:47.922 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:10:49.518 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:49.519 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:49.519 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:49.522 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:53.064 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:53.065 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:53.065 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:53.069 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:10:56.357 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:10:56.360 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:10:56.360 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:10:56.360 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:10:56.362 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:00.206 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:00.206 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:00.206 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:00.212 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:03.621 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:03.621 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:03.621 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:03.622 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:06.013 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:11:09.759 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:09.763 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:09.763 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:09.769 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:15.440 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:15.440 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:15.440 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:15.442 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:19.012 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:11:19.015 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:19.015 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:19.016 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:19.018 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:22.582 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:22.582 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:22.585 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:22.586 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:27.528 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:27.530 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:27.531 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:27.532 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:32.062 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:11:35.962 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:35.963 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:35.963 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:35.986 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:41.075 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:41.076 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:41.076 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:41.083 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:45.829 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:45.830 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:11:45.830 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:45.830 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:45.846 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:45.847 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:11:45.847 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:45.847 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:46.931 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:11:46.936 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:46.936 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:46.937 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:46.938 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:48.872 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:48.872 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:11:48.887 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:48.890 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:48.902 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:48.902 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:11:48.902 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:48.903 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:52.292 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:52.292 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:11:52.292 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:52.293 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:52.368 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:52.368 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:11:52.368 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:52.368 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:55.816 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:55.816 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:11:55.817 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:55.817 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:55.831 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:55.831 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:11:55.832 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:55.832 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:56.692 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:11:56.692 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:11:56.693 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:11:56.697 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:11:58.980 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:58.980 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:11:58.986 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:58.987 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:11:58.999 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:11:58.999 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:11:58.999 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:11:59.000 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:01.792 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:01.801 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:12:01.801 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:01.802 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:01.830 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:01.836 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:12:01.836 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:01.837 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:04.903 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:04.933 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:12:04.934 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:04.950 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:05.011 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:05.011 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:12:05.017 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:05.018 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:05.266 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:05.267 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:05.267 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:05.279 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:08.348 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:08.350 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:12:08.351 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:08.356 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:08.387 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:08.387 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:12:08.388 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:08.388 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:10.291 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:12:11.455 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:11.455 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:12:11.455 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:11.455 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:11.510 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:11.511 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:12:11.511 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:11.511 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:14.145 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:14.145 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:14.146 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:14.147 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:14.223 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:14.223 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 330.0)
+12-01 08:12:14.223 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:14.224 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:14.268 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:12:14.268 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 330.0)
+12-01 08:12:14.268 I/Renderer(13175): Touch converted: (500.0, 330.0) -> (500.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:12:14.268 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:12:20.034 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:20.034 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:20.034 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:20.035 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:24.045 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:12:24.047 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:24.047 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:24.047 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:24.054 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:26.808 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:26.808 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:26.809 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:26.810 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:29.805 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:29.805 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:29.805 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:29.807 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:30.973 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:12:32.199 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:32.201 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:32.201 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:32.201 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:35.747 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:35.747 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:35.747 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:35.753 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:38.621 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:12:38.622 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:38.622 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:38.622 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:38.624 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:41.311 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:41.311 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:41.311 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:41.312 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:44.026 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:44.026 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:44.027 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:44.028 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:45.253 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:12:46.506 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:46.506 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:46.506 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:46.507 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:48.967 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:48.967 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:48.967 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:48.970 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:51.364 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:12:51.365 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:51.365 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:51.365 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:51.366 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:54.227 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:54.227 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:54.227 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:54.228 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:56.813 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:12:56.813 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:12:56.813 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:12:56.814 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:12:58.406 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:00.247 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:00.249 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:00.249 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:00.250 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:03.005 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:03.006 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:03.006 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:03.007 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:06.503 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:06.508 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:06.508 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:06.511 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:06.513 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:09.326 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:09.326 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:09.326 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:09.329 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:12.107 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:12.108 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:12.109 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:12.109 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:13.402 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:14.757 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:14.757 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:14.757 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:14.758 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:17.326 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:17.326 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:17.326 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:17.327 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:20.662 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:20.665 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:20.665 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:20.665 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:20.666 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:23.218 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:23.218 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:23.219 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:23.221 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:25.850 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:25.850 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:25.851 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:25.852 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:27.026 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:28.251 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:28.253 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:28.253 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:28.254 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:31.143 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:31.143 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:31.143 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:31.146 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:34.191 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:34.192 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:34.192 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:34.192 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:34.195 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:38.267 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:38.268 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:38.269 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:38.270 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:45.217 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:45.218 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:45.218 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:45.223 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:46.708 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:48.041 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:48.042 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:48.042 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:48.042 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:52.022 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:52.023 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:52.029 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:52.033 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:13:56.017 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:13:56.018 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:13:56.019 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:13:56.019 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:13:56.019 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:00.595 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:00.595 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:00.596 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:00.599 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:05.505 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:05.505 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:05.505 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:05.509 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:07.899 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:14:09.901 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:09.901 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:09.902 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:09.902 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:13.635 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:13.635 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:13.635 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:13.638 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:17.309 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:14:17.311 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:17.311 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:17.311 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:17.315 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:21.472 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:21.472 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:21.472 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:21.478 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:24.815 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:24.817 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:24.817 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:24.818 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:26.825 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:14:28.890 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:28.890 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:28.891 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:28.893 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:32.779 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:32.779 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:32.779 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:32.781 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:39.371 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:14:39.378 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:39.378 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:39.379 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:39.387 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:14:46.008 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:14:46.008 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:14:46.008 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:14:46.018 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:01.331 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:01.338 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:01.338 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:01.339 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:03.310 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:15:06.021 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:06.021 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:06.022 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:06.023 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:10.443 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:10.443 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:10.443 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:10.447 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:13.436 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:15:13.439 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:13.441 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:13.442 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:13.443 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:16.178 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:16.178 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:16.179 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:16.181 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:19.037 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:19.037 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:19.037 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:19.039 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:20.769 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:15:22.250 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:22.250 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:22.250 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:22.251 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:25.886 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:25.886 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:25.886 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:25.892 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:29.430 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:15:29.434 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:29.434 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:29.434 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:29.435 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:32.815 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:32.816 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:32.816 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:32.816 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:36.326 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:36.327 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:36.327 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:36.328 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:38.683 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:15:40.118 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:40.120 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:40.121 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:40.121 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:42.694 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:42.694 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:42.695 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:42.696 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:45.396 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:15:45.399 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:45.399 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:45.399 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:45.402 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:48.098 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:48.098 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:48.098 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:48.099 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:49.329 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:15:49.330 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (523.0, 733.0)
+12-01 08:15:49.330 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:15:49.331 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:15:49.339 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:15:49.342 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (523.0, 733.0)
+12-01 08:15:49.345 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:15:49.345 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:15:53.620 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:15:53.620 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:15:53.621 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:15:53.624 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:15:57.802 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:00.146 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:00.146 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:00.146 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:00.147 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:03.188 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:03.190 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:03.190 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:03.191 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:06.847 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:06.851 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:06.855 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:06.855 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:06.856 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:11.035 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:11.036 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:11.036 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:11.037 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:13.641 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:13.641 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:13.641 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:13.641 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:15.050 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:16.598 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:16.598 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:16.598 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:16.599 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:19.186 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:16:19.186 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (300.0, 420.0)
+12-01 08:16:19.186 I/Renderer(13175): Touch converted: (300.0, 420.0) -> (300.0, 420.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:16:19.186 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:16:19.189 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:16:19.189 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (300.0, 420.0)
+12-01 08:16:19.189 I/Renderer(13175): Touch converted: (300.0, 420.0) -> (300.0, 420.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:16:19.189 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:16:19.732 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:19.732 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:19.733 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:19.734 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:23.204 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:23.206 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:23.206 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:23.206 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:23.209 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:27.777 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:27.777 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:27.777 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:27.778 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:30.624 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:30.625 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:30.625 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:30.626 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:31.872 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:33.186 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:33.186 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:33.186 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:33.189 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:38.070 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:38.071 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:38.071 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:38.074 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:41.779 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:41.780 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:41.781 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:41.782 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:41.782 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:44.334 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:44.334 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:44.335 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:44.335 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:47.002 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:47.002 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:47.003 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:47.004 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:48.403 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:49.760 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:49.760 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:49.760 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:49.763 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:52.398 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:52.398 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:52.399 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:52.401 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:55.071 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:16:55.076 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:55.077 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:55.078 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:55.082 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:16:58.234 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:16:58.234 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:16:58.234 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:16:58.236 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:01.188 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:01.189 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:01.189 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:01.193 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:03.114 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:05.701 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:05.704 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:05.704 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:05.707 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:10.397 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:10.397 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:10.398 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:10.401 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:13.070 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:13.072 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:13.075 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:13.075 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:13.076 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:15.555 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:15.557 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:15.557 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:15.559 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:18.336 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:18.336 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:18.336 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:18.337 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:19.626 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:20.829 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:20.829 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:20.830 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:20.831 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:23.186 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:23.186 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:23.187 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:23.189 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:25.822 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:25.827 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:25.829 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:25.829 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:25.830 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:28.853 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:28.853 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:28.853 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:28.855 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:34.578 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:34.578 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:34.578 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:34.583 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:37.098 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:39.589 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:39.589 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:39.590 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:39.590 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:42.939 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:42.940 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:42.940 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:42.942 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:46.968 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:46.970 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:46.970 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:46.970 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:46.972 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:50.242 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:50.242 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:50.242 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:50.246 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:53.135 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:53.135 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:53.136 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:53.137 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:54.454 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:17:57.097 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:17:57.101 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:17:57.102 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:17:57.103 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:17:59.002 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:17:59.003 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (523.0, 733.0)
+12-01 08:17:59.003 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:17:59.003 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:17:59.013 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:17:59.013 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (523.0, 733.0)
+12-01 08:17:59.013 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:17:59.013 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:01.445 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:01.445 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:01.445 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:01.446 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:01.614 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:01.614 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (300.0, 240.0)
+12-01 08:18:01.614 I/Renderer(13175): Touch converted: (300.0, 240.0) -> (300.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:01.614 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:01.623 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:01.623 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (300.0, 240.0)
+12-01 08:18:01.623 I/Renderer(13175): Touch converted: (300.0, 240.0) -> (300.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:01.623 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:03.013 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:03.014 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (200.0, 330.0)
+12-01 08:18:03.015 I/Renderer(13175): Touch converted: (200.0, 330.0) -> (200.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:03.015 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:03.028 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:03.028 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (200.0, 330.0)
+12-01 08:18:03.028 I/Renderer(13175): Touch converted: (200.0, 330.0) -> (200.0, 330.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:03.028 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:06.015 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:06.015 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (523.0, 733.0)
+12-01 08:18:06.019 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:06.021 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:06.039 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:06.039 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (523.0, 733.0)
+12-01 08:18:06.039 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:06.040 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:06.074 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:18:06.109 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:06.109 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:06.109 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:06.117 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:11.107 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:11.107 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:11.107 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:11.112 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:15.383 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:15.383 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:15.383 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:15.387 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:17.583 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:18:19.082 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:19.082 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:19.083 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:19.084 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:22.707 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:22.709 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:22.711 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:22.712 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:25.618 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:18:25.620 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:25.620 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:25.620 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:25.622 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:31.396 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:31.398 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:31.398 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:31.402 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:35.061 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:35.061 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:35.062 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:35.067 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:39.011 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:18:40.243 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:40.244 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (300.0, 420.0)
+12-01 08:18:40.244 I/Renderer(13175): Touch converted: (300.0, 420.0) -> (300.0, 420.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:40.251 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:40.269 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:40.271 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (300.0, 420.0)
+12-01 08:18:40.271 I/Renderer(13175): Touch converted: (300.0, 420.0) -> (300.0, 420.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:40.271 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:42.404 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:42.405 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:42.407 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:42.409 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:44.270 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:44.270 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (523.0, 733.0)
+12-01 08:18:44.270 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:44.270 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:44.337 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:44.338 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (523.0, 733.0)
+12-01 08:18:44.340 I/Renderer(13175): Touch converted: (523.0, 733.0) -> (523.0, 733.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:44.340 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:45.895 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:45.895 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 520.0)
+12-01 08:18:45.896 I/Renderer(13175): Touch converted: (500.0, 520.0) -> (500.0, 520.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:45.900 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:45.904 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:45.904 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 520.0)
+12-01 08:18:45.904 I/Renderer(13175): Touch converted: (500.0, 520.0) -> (500.0, 520.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:45.904 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:48.478 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:48.479 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 520.0)
+12-01 08:18:48.479 I/Renderer(13175): Touch converted: (500.0, 520.0) -> (500.0, 520.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:48.479 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:48.524 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:18:48.527 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 520.0)
+12-01 08:18:48.527 I/Renderer(13175): Touch converted: (500.0, 520.0) -> (500.0, 520.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:18:48.532 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:18:49.829 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:49.829 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:49.830 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:49.837 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:18:57.438 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:18:57.446 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:18:57.446 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:18:57.450 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:18:57.451 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:04.618 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:04.619 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:04.619 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:04.622 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:11.146 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:11.146 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:11.146 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:11.147 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:13.083 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:19:15.246 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:15.247 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:15.247 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:15.249 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:18.844 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:18.846 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:18.846 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:18.847 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:20.785 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:20.785 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (300.0, 420.0)
+12-01 08:19:20.786 I/Renderer(13175): Touch converted: (300.0, 420.0) -> (300.0, 420.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:20.786 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:20.793 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:20.796 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (300.0, 420.0)
+12-01 08:19:20.796 I/Renderer(13175): Touch converted: (300.0, 420.0) -> (300.0, 420.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:20.796 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:22.363 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:19:22.367 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:22.368 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:22.368 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:22.369 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:24.340 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:24.340 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 240.0)
+12-01 08:19:24.341 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:24.341 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:24.373 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:24.373 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 240.0)
+12-01 08:19:24.373 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:24.375 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:26.298 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:26.298 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 240.0)
+12-01 08:19:26.298 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:26.298 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:26.323 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:26.323 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 240.0)
+12-01 08:19:26.323 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:26.323 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:26.551 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:26.551 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:26.551 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:26.553 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:28.259 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:28.266 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 240.0)
+12-01 08:19:28.267 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:28.267 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:28.279 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:28.279 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 240.0)
+12-01 08:19:28.280 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:28.280 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:30.199 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:30.201 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 240.0)
+12-01 08:19:30.202 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:30.203 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:30.214 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:30.214 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 240.0)
+12-01 08:19:30.214 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:30.214 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:30.492 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:30.492 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:30.492 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:30.493 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:32.137 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:32.137 I/Renderer(13175): === Touch event detected === ID: 0, Action: 0, Coords: (500.0, 240.0)
+12-01 08:19:32.138 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:32.138 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:32.140 D/JNIBridge(13175): Calling renderer->onTouchEvent...
+12-01 08:19:32.140 I/Renderer(13175): === Touch event detected === ID: 0, Action: 1, Coords: (500.0, 240.0)
+12-01 08:19:32.140 I/Renderer(13175): Touch converted: (500.0, 240.0) -> (500.0, 240.0) scale=1.000 view=(1280,870) gl=(1280,870)
+12-01 08:19:32.140 D/JNIBridge(13175): renderer->onTouchEvent returned
+12-01 08:19:32.478 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:19:35.017 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:35.018 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:35.018 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:35.029 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:39.997 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:39.999 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:40.000 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:40.002 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:42.675 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:19:42.679 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:42.680 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:42.683 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:42.685 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:45.348 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:45.350 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:45.351 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:45.352 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:50.835 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:50.838 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:50.838 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:50.843 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:54.387 I/Renderer(13175): Static: placed=1666, meshes=0, drawn=0, cache=0 (pending=1077, missing=0, radius=6000)
+12-01 08:19:56.186 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:56.187 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:56.187 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:56.191 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-01 08:19:59.310 I/Renderer(13175): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-01 08:19:59.310 I/Renderer(13175): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-01 08:19:59.310 I/Renderer(13175): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-01 08:19:59.313 I/Renderer(13175): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
