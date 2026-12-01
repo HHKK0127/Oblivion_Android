@@ -195,13 +195,17 @@ jobs:
 
       # Determinism: two runs must produce byte-identical JSON (fixed RNG seed,
       # no clock, relative paths). A non-zero diff stops the golden collection.
+      # RUNNER_TEMP, not the repo root: the shell creates a redirect target
+      # before it execs the program, so `> out1.json` dropped an untracked file
+      # in the worktree before run_smoke.sh even started, and its dirty-tree
+      # guard refused the run (exit 2, permanent red — 7 runs, 2026-11-29..30).
       - name: Run host smoke twice (determinism)
         shell: bash
         run: |
           set -euo pipefail
-          bash tools/host_tests/run_smoke.sh > out1.json
-          bash tools/host_tests/run_smoke.sh > out2.json
-          if ! diff -u out1.json out2.json; then
+          bash tools/host_tests/run_smoke.sh > "$RUNNER_TEMP/out1.json"
+          bash tools/host_tests/run_smoke.sh > "$RUNNER_TEMP/out2.json"
+          if ! diff -u "$RUNNER_TEMP/out1.json" "$RUNNER_TEMP/out2.json"; then
             echo "::error::host smoke output differs between two runs (non-deterministic)"
             exit 1
           fi
@@ -209,19 +213,19 @@ jobs:
 
       - name: Show smoke output
         shell: bash
-        run: cat out1.json
+        run: cat "$RUNNER_TEMP/out1.json"
 
       - name: Upload smoke output
         uses: actions/upload-artifact@v4
         with:
           name: newgame-smoke-json
-          path: out1.json
+          path: ${{ runner.temp }}/out1.json
           retention-days: 14
 
       - name: Compare against the golden
         shell: bash
         run: |
-          python3 scripts/compare_golden.py out1.json --require \
+          python3 scripts/compare_golden.py "$RUNNER_TEMP/out1.json" --require \
             --golden docs/evidence/golden/newgame-no-esm.json
 
   # 未マージブランチを最終コミット日で active / 中間 / stale に分けて可視化する

@@ -16,8 +16,8 @@ cd "$(dirname "$0")/../.."   # repo root
 
 # Fail fast on a dirty tree. The smoke JSON is the golden source, so a run whose
 # tree cannot be attributed to a SHA must not produce one. --porcelain excludes
-# ignored files, and the build output lives under ${TMPDIR:-/tmp} (outside the
-# repo), so this cannot trip on build artifacts. core.autocrlf=true is forced
+# ignored files, and the build output lives under artifacts/ (gitignored, inside
+# the repo), so this cannot trip on build artifacts. core.autocrlf=true is forced
 # because this script runs under WSL (linux-gnu) against a CRLF worktree whose
 # index is LF: with autocrlf unset, git reports every file as modified.
 _smoke_sha="$(git rev-parse --short HEAD)"
@@ -26,13 +26,22 @@ echo "smoke HEAD=${_smoke_sha}" >&2
 if [ -n "${_smoke_dirty}" ]; then
   echo "smoke: working tree is dirty, refusing to run" >&2
   printf '%s\n' "${_smoke_dirty}" >&2
+  echo "smoke: hint: redirect stdout to \$RUNNER_TEMP, not the repo root" >&2
   exit 2
 fi
 echo "smoke: tree clean" >&2
 
 # Pull in RUST_LIB_DIR, INCLUDES, DEFINES, EXTRA_LIBS, RUST_LIBS without
-# building or running the unit-test binary.
+# building or running the unit-test binary. This also defines TMPDIR (defaults
+# under artifacts/), HOST_LOG_DIR and host_prune_logs.
 HOST_TESTS_SOURCE_ONLY=1 source tools/host_tests/run_host_tests.sh
+
+# Keep a copy of this run under artifacts/host_logs. stdout stays the pure smoke
+# JSON (CI redirects it and compares byte-for-byte), so only stderr is mirrored.
+SMOKE_LOG="$HOST_LOG_DIR/newgame_smoke-$(date +%Y%m%d-%H%M%S)-$$.log"
+exec 2> >(tee -a "$SMOKE_LOG" >&2)
+echo "newgame smoke log: $SMOKE_LOG"
+host_prune_logs
 
 BIN="${TMPDIR:-/tmp}/host_tests/newgame_smoke"
 mkdir -p "$(dirname "$BIN")"
