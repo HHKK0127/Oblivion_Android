@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-11-28T00:00:00Z",
+  "lastUpdated": "2026-12-02T00:00:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -16074,7 +16074,7 @@
     },
     {
       "id": "opencode-pane-id-offset-correction-20261128",
-      "timestamp": "2026-11-28T00:00:00Z",
+      "timestamp": "2026-12-02T00:00:00Z",
       "priority": "high",
       "category": "reference",
       "tags": [
@@ -16087,14 +16087,91 @@
         "v634"
       ],
       "content": "2026-11-28（ai-todo #198・訂正）＝v629/v631/v632 の pane id 表は Main=201 起点で全 +1 ずれ。正値は Main=0 / Race=209 / Hair=213 / … / NoseTex=424（実装・docs/chargen_ui_spec.md §2・v634 の 3 者一致）。理由は Main だけ arg4=0 即値で counter 非消費（id=0）のため。"
+    },
+    {
+      "id": "opencode-v2-tui-plugin-dir-20261201",
+      "timestamp": "2026-12-02T00:00:00Z",
+      "priority": "high",
+      "category": "architecture",
+      "tags": [
+        "opencode",
+        "tui",
+        "plugin",
+        "cli.json",
+        "v2",
+        "ai-todo"
+      ],
+      "content": "2026-12-01（OpenCode 2.4.3）＝TUI プラグイン `ai-todo-sidebar` / `usage-meter` が表示されない原因は、`cli.json` の `plugins` に**ローカルファイルパス**（`./plugins/ai-todo-sidebar.tsx`）を書いていたこと。V2 はローカルパスが**ディレクトリ**でないと**無言でスキップ**する（docs/build/plugins/migrate-v1）。判別は `opencode plugin list` に ID が出ないこと（ディレクトリ形式の `continue-hidden` は出る）。正しい形は `plugins/<name>/tui.tsx` ＋ `cli.json` に `\"./plugins/<name>\"`。V1 の TUI 形状 `{ id, tui(api, options) }` + `api.slots.register({slots:{sidebar_content}})` / `api.command.register` / `api.theme.current` / `api.lifecycle.onDispose` は V2 で動かない。V2 は `export default { id, setup(context) }` で `context.ui.slot({ append: \"sidebar.content\", render })` / `context.keymap.layer(...)` / `context.ui.toast.show(...)`、cleanup は setup の戻り値。移植で復旧（`opencode plugin list` に `ai-todo-sidebar` が出現、マーカー `%TEMP%\\opencode\\plugin_aitodo_sidebar.log`）。"
+    },
+    {
+      "id": "opencode-v2-tui-context-theme-20261201",
+      "timestamp": "2026-12-02T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "opencode",
+        "tui",
+        "plugin",
+        "context",
+        "theme",
+        "opentui"
+      ],
+      "content": "2026-12-01（OpenCode 2.4.3・実測）＝TUI プラグイン context: `context.location` は `{directory, project}` で **TUI の起動 location**（この環境では `C:\\Chamber`）を返し、表示中セッションのプロジェクトと一致しない。`context.state` は undefined（V1 の `api.state.path` は無い）。表示中セッションのディレクトリは `context.ui.router.current().sessionID` → `context.data.session.get(id).location.directory`（session の keys = id/projectID/agent/model/cost/tokens/time/location/title）。theme は `context.theme.text.{base,muted,faint,action,formfield,feedback}`、実値 base=(191,189,182)/muted=(130,136,130)/faint=(86,91,102)、`theme.text.feedback.{error,warning,success,info}.{base,muted}`。値は OpenTUI RGBA オブジェクトで `<span style={{ fg }}>` にそのまま渡せる。**OpenTUI のテキストにフォントサイズは無い**（`StyleDefinition` = fg/bg/bold/italic/underline/dim、`TextBufferOptions` = fg/bg/selectionBg/selectionFg/selectable/attributes/wrapMode/textAlign/tabIndicator/truncate。fontSize/scale 無し）ので「文字を小さく」は不可、控えめにするなら fg を muted/faint にするか `dim`。"
+    },
+    {
+      "id": "opencode-host-rust-lib-order-20261202",
+      "timestamp": "2026-12-02T00:00:00Z",
+      "priority": "high",
+      "category": "error-solution",
+      "tags": [
+        "host",
+        "run_host_tests",
+        "rust",
+        "ffi",
+        "mingw",
+        "msvc",
+        "bug",
+        "219"
+      ],
+      "content": "2026-12-02（ai-todo #219）＝`tools/host_tests/run_host_tests.sh:106-117` の Rust FFI 探索順の欠陥。`_cand_triples` は `$RUST_HOST_TRIPLE`（scoop rustc = msvc）に `x86_64-pc-windows-gnu` を足すが、**triple ごとの候補 3 番目が `$RUST_DIR/target/release`** で、msvc の段で MSVC 製 `.a` を拾って `break` する。`have_rust_archives` は `libassets_ffi.a`/`libbsa_ffi.a`/`libplugin_ffi.a` の存在しか見ないので MSVC 側でも通る。症状は MinGW `ld` が `undefined reference to core::fmt::*` / `alloc::*` / `miniz_oxide` / `rustc_demangle` を出し `collect2.exe: error: ld returned 1 exit status`。**回避策**: `OBLIVION_RUST_HOST_TRIPLE=x86_64-pc-windows-gnu` を付ける（`target/gnu/x86_64-pc-windows-gnu/release` を選びリンク成功）。`run_host_tests_msvc.ps1` は MSVC リンカなので `target\\release`（MSVC）で正しく、欠陥は Git Bash(MinGW) 経路のみ。2026-12-01 実測: MSVC 側 `.a` の mtime は `2026-11-26T13:12`、gnu 側は `13:17`。"
+    },
+    {
+      "id": "opencode-215-host-parallel-verify-20261202",
+      "timestamp": "2026-12-02T00:00:00Z",
+      "priority": "medium",
+      "category": "architecture",
+      "tags": [
+        "host",
+        "run_host_tests",
+        "parallel",
+        "215",
+        "verification",
+        "negative-control"
+      ],
+      "content": "2026-12-02（ai-todo #215・検証完了）＝host ランナーの compile 並列化（`run_host_tests.sh:388-446`、`JOBS=nproc/2` → `xargs -P` → TU 別ログ → 失敗時は当該 TU のログだけ再掲）は**既にツリーにあった**（RE のコミットに取り込まれた帰属混在。当方は検証と台帳のみ）。陰性対照 2 つ＋緑を Git Bash / MinGW g++ 16.2.0（`OBLIVION_RUST_HOST_TRIPLE=x86_64-pc-windows-gnu`）で実測: N1 = `input_router_tests.cpp` に `#error` → `Compiling 135 TU(s) with -j11` → `error: compilation failed` → 壊した TU を名指し → exit 1。N2 = `record(..., false, ...)` → `InputRouterTests FAILED` のみ（他 41 suite PASSED）→ `HOST RUNNER: FAILED (1 suite(s) failed)` → exit 1。緑 = `HOST RUNNER: ALL GREEN (0 suite(s) failed)`・`RaceSexPanel 138/138`・SUITE PASSED 41/FAILED 0・exit 0。証拠 `docs/evidence/215/host-runner.md`、claims.md に `#215` 行、commit `2696d5be`（証拠）/`d33d9fef`（台帳）。短縮幅は未計測。"
+    },
+    {
+      "id": "opencode-217-premise-lane-20261202",
+      "timestamp": "2026-12-02T00:00:00Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "spec",
+        "217",
+        "lane",
+        "claims",
+        "race-sex-panel"
+      ],
+      "content": "2026-12-02（ai-todo #217・着手前の前提確認）＝`docs/chargen_ui_spec.md` の **L498 は §10.5「port 側の race 受け皿」の表見出し、L532 は §10.8「race の Player 適用」の見出し**で、矩形・色の定義ではない（チケットの参照行が誤り）。レイアウト仕様の実体は §9.1（`height 93` = 282 行）/ §9.2（race_window 500x558）/ §9.5（canvas→device の矩形表 369-375 行、座標系 333/354-358 行）/ §10.1（race_name wrapwidth 425）で、対応するコード定数は `app/src/main/cpp/ui/race_sex_panel.h:339-389`（ROW_HEIGHT 93 / WINDOW 500x558 / SCROLL_VISIBLE 6 / SCROLL_GUTTER 40 / DONE 323,591,177,44 / PANEL_CANVAS 100,195 / NAME_WIDTH 425 / NAME_MAX_WIDTH 420）にあり数値は仕様どおり。**レーン注意**: `race_sex_panel*` は `chargen-panel`（並行セッション）と `#181`（本セッション）が claims.md で宣言中で、#217 を着手する前に統合順の裁定が要る（claims.md ルール 5）。"
     }
   ],
   "metadata": {
-    "totalEntries": 1080,
+    "totalEntries": 1085,
     "compressedCount": 123,
     "sessionCount": 43,
-    "lastUpdated": "2026-11-28T00:00:00Z",
-    "entry_count": 1080,
-    "last_updated": "2026-11-28T00:00:00Z"
+    "lastUpdated": "2026-12-02T00:00:00Z",
+    "entry_count": 1085,
+    "last_updated": "2026-12-02T00:00:00Z"
   }
 }
