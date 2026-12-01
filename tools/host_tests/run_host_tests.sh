@@ -18,14 +18,19 @@ export TMPDIR HOST_ARTIFACTS_DIR HOST_LOG_DIR
 mkdir -p "$TMPDIR" "$HOST_LOG_DIR"
 
 # Keep the HOST_LOG_KEEP most recent *.log (by mtime) and drop the rest, so an
-# unattended loop cannot grow the directory without bound.
+# unattended loop cannot grow the directory without bound. Ends with `return 0`:
+# the last loop body command is often a false `[ ]` test, which would otherwise
+# make the function (and, under `set -e`, the whole script) exit non-zero.
 HOST_LOG_KEEP="${HOST_LOG_KEEP:-20}"
 host_prune_logs() {
   local _i=0 _f
   while IFS= read -r _f; do
     _i=$((_i + 1))
-    [ "$_i" -gt "$HOST_LOG_KEEP" ] && rm -f -- "$_f"
+    if [ "$_i" -gt "$HOST_LOG_KEEP" ]; then
+      rm -f -- "$_f"
+    fi
   done < <(ls -1t "$HOST_LOG_DIR"/*.log 2>/dev/null || true)
+  return 0
 }
 
 # On Windows the linked binary needs the compiler's own runtime DLLs
