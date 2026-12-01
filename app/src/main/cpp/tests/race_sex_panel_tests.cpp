@@ -889,7 +889,7 @@ bool RaceSexPanelTests::runAllTests() {
         p.init();
         // Race 0: male 3 / female 2 / eyes 5.  Race 1: male 1 / female 1 / eyes 2.
         p.setAvailableRaces({{0x100, "Imperial", "d", 3, 2, 5},
-                             {0x101, "Orc", "d", 2, 2, 2}});
+                             {0x101, "Orc", "d", 1, 1, 2}});
 
         // Initial: after setAvailableRaces the ranges are set (race 0, male).
         {
@@ -919,7 +919,8 @@ bool RaceSexPanelTests::runAllTests() {
             }
             const int eyesBefore = p.toggleIndex(kEyes);
             p.setSelectedRaceIndex(1);
-            const bool ok = eyesBefore == 4 && countOf(p, kStyle) == 2 &&
+            // Race 1 has one male Style entry, so its range is 0..0 (max = count-1).
+            const bool ok = eyesBefore == 4 && countOf(p, kStyle) == 1 &&
                             countOf(p, kEyes) == 2 && p.toggleIndex(kEyes) == 1;
             record("range race change: Style/Eyes follow the race, index clamps 4 -> 1", ok,
                    "eyesBefore=" + std::to_string(eyesBefore) +
@@ -928,14 +929,23 @@ bool RaceSexPanelTests::runAllTests() {
                        " idx=" + std::to_string(p.toggleIndex(kEyes)));
         }
 
+        // A one-entry Style list is a 0..0 range: stepping must not move it.
+        {
+            p.stepToggleFromTap(kStyle, 999.0f, 500.0f);  // tap right
+            p.stepToggleFromTap(kStyle, 1.0f, 1.0f);      // tap left
+            record("range single-entry: Style 0..0 stays at index 0",
+                   p.toggleIndex(kStyle) == 0,
+                   "idx=" + std::to_string(p.toggleIndex(kStyle)));
+        }
+
         // cycleRace routes through setSelectedRaceIndex, so the ranges follow.
         {
             RaceSexPanel q;
             q.init();
             q.setAvailableRaces({{0x100, "Imperial", "d", 3, 3, 5},
-                                 {0x101, "Orc", "d", 2, 2, 2}});
+                                 {0x101, "Orc", "d", 1, 1, 2}});
             q.cycleRace(+1);  // -> race 1
-            const bool ok = q.selectedRaceIndex() == 1 && countOf(q, kStyle) == 2 &&
+            const bool ok = q.selectedRaceIndex() == 1 && countOf(q, kStyle) == 1 &&
                             countOf(q, kEyes) == 2;
             record("range cycleRace: the ranges follow the cycled race", ok,
                    "idx=" + std::to_string(q.selectedRaceIndex()) +
