@@ -39,7 +39,8 @@ HOST_TESTS_SOURCE_ONLY=1 source tools/host_tests/run_host_tests.sh
 # Keep a copy of this run under artifacts/host_logs. stdout stays the pure smoke
 # JSON (CI redirects it and compares byte-for-byte), so only stderr is mirrored.
 SMOKE_LOG="$HOST_LOG_DIR/newgame_smoke-$(date +%Y%m%d-%H%M%S)-$$.log"
-exec 2> >(tee -a "$SMOKE_LOG" >&2)
+exec 3>&2
+exec 2> >(tee -a "$SMOKE_LOG" >&3)
 echo "newgame smoke log: $SMOKE_LOG"
 host_prune_logs
 

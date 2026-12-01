@@ -375,7 +375,8 @@ fi
 # log is a second copy. Smoke (HOST_TESTS_SOURCE_ONLY) returns above and never
 # reaches this, so its pure-JSON stdout is untouched.
 HOST_LOG="$HOST_LOG_DIR/host_tests-$(date +%Y%m%d-%H%M%S)-$$.log"
-exec > >(tee "$HOST_LOG") 2>&1
+exec 3>&1
+exec > >(tee "$HOST_LOG" >&3) 2>&1
 echo "host_tests log: $HOST_LOG"
 host_prune_logs
 
