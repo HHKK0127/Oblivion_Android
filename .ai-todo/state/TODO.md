@@ -5,6 +5,7 @@
 - [ ] **#218** MenuTextComponent の折り返しを実装する。## 事実: (1) app/src/main/cpp/ui/menu_text_component.h:47-49 が "Multi-line wrapping is not implemented yet"、wrap_width_ は set/get されるが描画で未使用。(2) race 説明文が右端で切れる（実機 docs/evidence/210/m-race-bsa1.png、BSA 投入後も同じ）。## 次: (a) wrap_width_ を実装（空白優先、語分割不可時は文字分割） (b) 折り返し時の行送りを font の行高から決める (c) 単体テストを 1 本（幅 420 / 長文で 3 行以上に割れ、語境界優先）。全メニュー共通のコンポーネントなので #217（パネル固有の表示）とは分ける。 `#render` `#text` `#ui`
 
 - [ ] **#217** パネル表示を spec に合わせる。## 事実: (1) 実機 chargen で Race/Gender/Hair/Eyes のラベルが暗色（median 輝度 65.0、背景 62）で読めない（docs/evidence/210/label-region-compare.png）。(2) 6 行あるはずの行が画面上 2 段に潰れている（y≈118 と y≈175 の 2 値のみ）。(3) 属性・技能の行が build_main の行集合に無い（Race/Face/Hair/Eyes/Age/Complexion のみ）。## 次: (a) docs/chargen_ui_spec.md の L498/L532 の矩形・色と app/src/main/cpp/ui/race_sex_panel.cpp のフォールバック定数を突き合わせる (b) 行オフセット（row*93）とラベル色の出所を spec に合わせる (c) 行集合に属性・技能を足す（値は Player::applyRace 側で適用済み）。注意: 灰色矩形 x≈100..402 y≈143..343 が spec どおりかも未確認。BSA は無関係（Oblivion - Misc.bsa を 1/22 にしても同一座標の画素が (62,62,73) で不変、2026-12-01 実測）。 `#chargen` `#render` `#spec`
+  > 合格条件: golden は 2026-12-01 の時点で緑のまま（暗色ラベルを 32×18 のセル平均が拾わないため）なので、CI 緑では閉じない。合格判定は実機スクショと docs/chargen_ui_spec.md の L498/L532（矩形・色）の比較で行う。実機テスト時は行が折り重なっているため画面位置で当てず、トグル id ごとのログ矩形（矢印 100..126 / 376..401、トラック 127..375 等）からタップ座標を取る。
 
 - [ ] **#216** probe_race_counts.py の出力行順が実機の巡回順と違うため、CSV/TSV の行番号でタップ数を決めると外す。CSV は `rows.sort(key=lambda x: (x["male"], x["female"], x["formid"]))`（probe_race_counts.py:150）で並べ替えており、UI は getAllRaces() の ESM レコード順。対策はどちらか 1 つ: (a) `--esm-order` を足して出力順を ESM 順に切り替えられるようにする、(b) CSV/TSV に `esm_index` 列（playable のみ 0..N-1、非 playable は空）を足す。作業場所は D:\re（リポジトリ外）なので、変更後は MANIFEST.sha256 を更新し、#210 の実機表（Argonian 0 / Nord 1 / Breton 2 / WoodElf 3 / Khajiit 4 / DarkElf 5 / Orc 6 / HighElf 7 / Redguard 8 / Imperial 9）と一致することを 1 回確認する。 #210 の検証には含めない。 `#RE` `#harness` `#probe`
 
@@ -3846,11 +3847,6 @@
 
 ---
 
-## Task Metadata
-
-Task relationships and dependencies (managed by todo.ai tool).
-View with: `./todo.ai show <task-id>`
-
 <!-- TASK RELATIONSHIPS
 100:depends-on:98
 101:depends-on:97
@@ -3874,4 +3870,4 @@ View with: `./todo.ai show <task-id>`
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-12-01 18:27:00
+**ai-todo** | Last Updated: 2026-12-01 18:29:50
