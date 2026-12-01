@@ -2,6 +2,18 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-01 — #215 host ランナー並列コンパイルの陰性対照 2 つと緑
+
+- **裁定**: 並列化（`tools/host_tests/run_host_tests.sh:388-446` の `xargs -P`）は RE のコミットで既に着地済み（帰属混在）。当方は検証と台帳のみを行う。
+- **反映**: `docs/claims.md` に `#215 host-runner 並列化` の行、`docs/evidence/215/host-runner.md`（陰性対照 2 つ＋緑）。
+- **実装**: なし（検証のみ）。
+- **検証**（Git Bash `C:\Program Files\Git\bin\bash.exe` / MinGW g++ 16.2.0、`OBLIVION_RUST_HOST_TRIPLE=x86_64-pc-windows-gnu`）:
+  N1 = `input_router_tests.cpp` に `#error` → `Compiling 135 TU(s) with -j11` → `error: compilation failed` → 壊した TU を名指し（`..._input_router_tests.cpp.o.log`）→ exit 1。
+  N2 = `runAllTests()` に `record(..., false, ...)` → `InputRouterTests FAILED` のみ（他 41 suite PASSED）→ `HOST RUNNER: FAILED (1 suite(s) failed)` → exit 1。
+  緑 = `HOST RUNNER: ALL GREEN (0 suite(s) failed)`、`RaceSexPanel 138/138`、`SUITE RESULT ... PASSED` 41 / FAILED 0、exit 0。
+- **未確認**: 短縮幅は未計測（「速くなった」とは書かない）。CI（ubuntu-latest）の並列度は `nproc` 依存。
+- **起票**: `#219`（`run_host_tests.sh:106-117` の Rust FFI 探索順が MinGW で MSVC 製 `rust/target/release` を優先し、`target/gnu/x86_64-pc-windows-gnu/release` に到達せず `undefined reference to core::fmt::*` でリンク失敗。`OBLIVION_RUST_HOST_TRIPLE` 明示で回避）。
+
 ## 2026-12-01 — #210 実機 3 race 確認（Step 0〜3）＋ `pm clear` で消えた ESM の復旧
 
 - **裁定**: ①条件「上限を超えて進めない」は実装（`% span` の巡回）と矛盾するため、判定式を「巡回長 = 実件数 かつ マーカー右端 ≤ 375」へ置換（実装は変更しない。spec §10.9 の `<mod>` 準拠）。②`D:\re\race_counts_210.csv` の行順と UI の並びが違うのは CSV 側の `rows.sort(key=(male, female, formid))`（`probe_race_counts.py:150`）によるもので、UI は `getAllRaces()` の ESM レコード順。差は欠陥ではない。
