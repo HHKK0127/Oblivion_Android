@@ -5,6 +5,29 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."   # repo root
 
+# Build outputs and logs live under the checkout, not ${TMPDIR:-/tmp}: a WSL
+# restart wipes /tmp and silently destroyed the #210 host evidence twice
+# (2026-11-30; the same class of loss as the 2026-11-22 %TEMP% cleanup).
+# artifacts/ is gitignored, so the smoke dirty-tree guard cannot trip on them.
+# HOST_ARTIFACTS_DIR / HOST_LOG_DIR / TMPDIR are overridable for a caller that
+# wants them elsewhere.
+HOST_ARTIFACTS_DIR="${HOST_ARTIFACTS_DIR:-$PWD/artifacts}"
+: "${TMPDIR:=$HOST_ARTIFACTS_DIR/tmp}"
+HOST_LOG_DIR="${HOST_LOG_DIR:-$HOST_ARTIFACTS_DIR/host_logs}"
+export TMPDIR HOST_ARTIFACTS_DIR HOST_LOG_DIR
+mkdir -p "$TMPDIR" "$HOST_LOG_DIR"
+
+# Keep the HOST_LOG_KEEP most recent *.log (by mtime) and drop the rest, so an
+# unattended loop cannot grow the directory without bound.
+HOST_LOG_KEEP="${HOST_LOG_KEEP:-20}"
+host_prune_logs() {
+  local _i=0 _f
+  while IFS= read -r _f; do
+    _i=$((_i + 1))
+    [ "$_i" -gt "$HOST_LOG_KEEP" ] && rm -f -- "$_f"
+  done < <(ls -1t "$HOST_LOG_DIR"/*.log 2>/dev/null || true)
+}
+
 # On Windows the linked binary needs the compiler's own runtime DLLs
 # (libstdc++-6, libgcc_s_seh-1, libwinpthread-1) on PATH at run time.
 # Git Bash puts its bundled /mingw64/bin first, whose older copies shadow the
@@ -308,9 +331,8 @@ echo "::group::Build host tests" >&2
 # Rust archives must follow the objects that reference them (link order).
 # Rust's std drags in winsock/ntdll/userenv symbols on a MinGW host only, so
 # keep those out of the Linux CI link line.
-# Host tests are a correctness gate, not a performance artifact.  This is one
-# deliberately large translation unit; -O2 makes local and CI compilation
-# needlessly long without improving the assertions being executed.
+# Host tests are a correctness gate, not a performance artifact.  -O0 keeps
+# compilation short without changing the assertions being executed.
 RUST_LIBS=(
   "$RUST_LIB_DIR/libassets_ffi.a"
   "$RUST_LIB_DIR/libbsa_ffi.a"
@@ -348,10 +370,80 @@ if [ "${HOST_TESTS_SOURCE_ONLY:-0}" = "1" ]; then
   return 0
 fi
 
-g++ -std=c++17 -O0 -ffunction-sections -fdata-sections \
-    "${DEFINES[@]}" "${INCLUDES[@]}" "${SOURCES[@]}" \
+# Mirror this run into artifacts/host_logs so a forgotten (or /tmp) caller
+# redirect cannot lose the evidence. stdout/stderr still reach the caller; the
+# log is a second copy. Smoke (HOST_TESTS_SOURCE_ONLY) returns above and never
+# reaches this, so its pure-JSON stdout is untouched.
+HOST_LOG="$HOST_LOG_DIR/host_tests-$(date +%Y%m%d-%H%M%S)-$$.log"
+exec > >(tee "$HOST_LOG") 2>&1
+echo "host_tests log: $HOST_LOG"
+host_prune_logs
+
+# #215: compile each translation unit in its own process, then link the objects.
+# A single g++ invocation over ~135 TUs is serial: on a 22-core host it took
+# ~20 minutes at load average ~1.1 (measured 2026-11-30). The flags, include
+# directories and object order are unchanged; only the compile is parallel.
+# Objects are rebuilt on every run because headers are not tracked, so caching
+# them could silently link stale code.
+OBJ_DIR="${TMPDIR:-/tmp}/host_tests/obj"
+rm -rf "$OBJ_DIR"
+mkdir -p "$OBJ_DIR"
+
+JOBS="${OBLIVION_HOST_JOBS:-}"
+if [ -z "$JOBS" ]; then
+  if command -v nproc >/dev/null 2>&1; then
+    JOBS=$(( $(nproc) / 2 ))
+  elif command -v sysctl >/dev/null 2>&1; then
+    JOBS=$(( $(sysctl -n hw.ncpu 2>/dev/null || echo 2) / 2 ))
+  else
+    JOBS=2
+  fi
+fi
+case "$JOBS" in
+  ''|*[!0-9]*) JOBS=2 ;;
+esac
+[ "$JOBS" -ge 1 ] || JOBS=1
+
+# The flags arrays cannot cross an xargs boundary, so write a one-TU compiler
+# script next to the objects. %q keeps the quoting of each array element.
+COMPILE_SH="$OBJ_DIR/compile_one.sh"
+{
+  echo '#!/usr/bin/env bash'
+  echo 'set -euo pipefail'
+  printf 'DEFINES=(%s)\n' "$(printf ' %q' "${DEFINES[@]}")"
+  printf 'INCLUDES=(%s)\n' "$(printf ' %q' "${INCLUDES[@]}")"
+  printf '%s\n' 'g++ -std=c++17 -O0 -ffunction-sections -fdata-sections "${DEFINES[@]}" "${INCLUDES[@]}" -c "$1" -o "$2"'
+} > "$COMPILE_SH"
+
+OBJ_LIST=()
+for _src in "${SOURCES[@]}"; do
+  _obj="$OBJ_DIR/${_src//\//_}.o"
+  OBJ_LIST+=("$_obj")
+  printf '%s\n%s\n' "$_src" "$_obj"
+done > "$OBJ_DIR/tu.list"
+
+echo "Compiling ${#SOURCES[@]} TU(s) with -j$JOBS" >&2
+# Each TU writes its own log so parallel stderr does not interleave. xargs
+# exits 123 when a child fails; `set -e` then stops the script, so a red TU
+# cannot produce a green build. Only the logs of TUs with no object are
+# replayed, which names the broken TU in the failure output.
+# $0 is the placeholder, so the script sees COMPILE_SH=$1, src=$2, obj=$3.
+if ! xargs -P "$JOBS" -n 2 bash -c 'bash "$1" "$2" "$3" > "$3.log" 2>&1' _ "$COMPILE_SH" < "$OBJ_DIR/tu.list"; then
+  echo "error: compilation failed. Logs of TUs that produced no object:" >&2
+  for _obj in "${OBJ_LIST[@]}"; do
+    if [ ! -f "$_obj" ] && [ -f "$_obj.log" ]; then
+      echo "--- ${_obj}.log" >&2
+      cat "$_obj.log" >&2
+    fi
+  done
+  exit 1
+fi
+rm -f "$OBJ_DIR"/*.log
+
+echo "Linking host tests" >&2
+g++ -O0 -o "$BIN" "${OBJ_LIST[@]}" \
     "${RUST_LIBS[@]}" ${EXTRA_LIBS[@]+"${EXTRA_LIBS[@]}"} \
-    -Wl,--gc-sections -o "$BIN" -lz
+    -Wl,--gc-sections -lz
 echo "::endgroup::" >&2
 
 echo "::group::Run host tests" >&2

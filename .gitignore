@@ -107,6 +107,16 @@ host_saves/
 
 # Smoke test output (docs/smoke-tests/*.sh writes screenshots and logcat dumps here)
 /artifacts/
+# Explicit so the host harness dirs stay ignored even if /artifacts/ moves:
+# run_host_tests.sh / run_smoke.sh put build scratch and self-copied logs here
+# (2026-11-30: /tmp logs were lost to a WSL restart).
+/artifacts/tmp/
+/artifacts/host_logs/
+
+# Host smoke JSON when a caller redirects to the repo root instead of
+# $RUNNER_TEMP (the 2026-11-29 CI red). Root-anchored; do not widen to out*.json.
+/out1.json
+/out2.json
 
 # Repo-root scratch: local build/launch logs and the local game-data pull.
 # oblivion_esm_pull/ holds the real Oblivion.esm used for offline verification;
