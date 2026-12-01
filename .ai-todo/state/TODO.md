@@ -2,6 +2,8 @@
 
 ## Tasks
 
+- [ ] **#219** `tools/host_tests/run_host_tests.sh:106-117` の Rust FFI ライブラリ探索が、MinGW(Git Bash) で **MSVC 製の `rust/target/release` を優先**してしまい、gnu 側 `rust/target/gnu/x86_64-pc-windows-gnu/release` に到達しない。## 事実: (1) `_cand_triples` は `$RUST_HOST_TRIPLE`（scoop rustc は msvc）に `x86_64-pc-windows-gnu` を追加するが、**triple ごとの候補 3 番目が `$RUST_DIR/target/release`** で、msvc の段で MSVC 製 `.a` を拾って `break` する。(2) `have_rust_archives` は `libassets_ffi.a`/`libbsa_ffi.a`/`libplugin_ffi.a` の存在しか見ないので MSVC 側でも通る。(3) 2026-12-01 実測: Git Bash で `run_host_tests.sh` を実行 → `rust/target/release/libassets_ffi.a`（mtime 2026-11-26T13:12）をリンクし、`undefined reference to core::fmt::*` / `alloc::*` / `miniz_oxide` / `rustc_demangle` で `collect2.exe: error: ld returned 1 exit status`（exit 1）。`OBLIVION_RUST_HOST_TRIPLE=x86_64-pc-windows-gnu` を付けると `target/gnu/x86_64-pc-windows-gnu/release` を選びリンク成功・全 suite 実行。## 次: (a) MinGW では gnu 候補を msvc 候補より先に試す（または triple ループの 3 番目 `target/release` を MSVC では採用しない） (b) 陰性対照: 壊した `.a` を置いた dir を選ばないこと／gnu 候補が優先されることを 1 回確認。## 注意: `run_host_tests_msvc.ps1` は MSVC リンカなので `target\release`（MSVC）で正しく、この欠陥は Git Bash(MinGW) 経路のみ。README は `run_host_tests.sh` を Git Bash/Linux/CI 用としているため、Windows ローカルの Git Bash 実行が壊れる。 `#bug` `#harness` `#host`
+
 - [ ] **#218** MenuTextComponent の折り返しを実装する。## 事実: (1) app/src/main/cpp/ui/menu_text_component.h:47-49 が "Multi-line wrapping is not implemented yet"、wrap_width_ は set/get されるが描画で未使用。(2) race 説明文が右端で切れる（実機 docs/evidence/210/m-race-bsa1.png、BSA 投入後も同じ）。## 次: (a) wrap_width_ を実装（空白優先、語分割不可時は文字分割） (b) 折り返し時の行送りを font の行高から決める (c) 単体テストを 1 本（幅 420 / 長文で 3 行以上に割れ、語境界優先）。全メニュー共通のコンポーネントなので #217（パネル固有の表示）とは分ける。 `#render` `#text` `#ui`
 
 - [ ] **#217** パネル表示を spec に合わせる。## 事実: (1) 実機 chargen で Race/Gender/Hair/Eyes のラベルが暗色（median 輝度 65.0、背景 62）で読めない（docs/evidence/210/label-region-compare.png）。(2) 6 行あるはずの行が画面上 2 段に潰れている（y≈118 と y≈175 の 2 値のみ）。(3) 属性・技能の行が build_main の行集合に無い（Race/Face/Hair/Eyes/Age/Complexion のみ）。## 次: (a) docs/chargen_ui_spec.md の L498/L532 の矩形・色と app/src/main/cpp/ui/race_sex_panel.cpp のフォールバック定数を突き合わせる (b) 行オフセット（row*93）とラベル色の出所を spec に合わせる (c) 行集合に属性・技能を足す（値は Player::applyRace 側で適用済み）。注意: 灰色矩形 x≈100..402 y≈143..343 が spec どおりかも未確認。BSA は無関係（Oblivion - Misc.bsa を 1/22 にしても同一座標の画素が (62,62,73) で不変、2026-12-01 実測）。 `#chargen` `#render` `#spec`
@@ -11,6 +13,7 @@
 
 - [ ] **#215** host テストランナーのコンパイルを並列化する（性能・毎回の待ち時間削減）。現状: tools/host_tests/run_host_tests.sh は 1 回の g++ 呼び出しで約 135 TU を逐次コンパイルし、各 TU が esm_reader.h と大量の -include を再パースするため 20 分前後かかる（2026-11-30 実測: 25 分時点で 465 行・警告のみ＝まだコンパイル中、nproc=22 / load=1.11 で CPU は遊んでいる）。対策: 各 TU を別プロセスでコンパイルして xargs -P か Makefile の -j で並列化。並列度は nproc の半分程度に固定（メモリ・I/O とのバランス）。対象は run_host_tests.sh（MSVC 側 run_host_tests_msvc.ps1 も同様なら併せて）。期待: 20 分 → 2〜3 分。計測は変更前後で wall time を取り、TU 数・並列度・失敗時のエラー伝播（1 TU の失敗で全体が赤くなる）を確認する。 `#gotcha` `#harness`
   > 2026-12-01: 並列化ブロック（OBJ_DIR/COMPILE_SH/xargs -P、-j nproc/2）は RE セッションの修正と同一ファイルで衝突し、commit 4f088f8b に取り込まれてコミットされた。私の単独コミットとしては残っていないが内容は HEAD に存在する。同一ファイルを RE がまだ編集中のため rebase せず、帰属混在のままとする（裁定済み）。残作業: (1) 組合せ版（bdfd7dfc 以降）で host 緑を再取得、(2) 1 TU を故意に壊して全体が赤くなる陰性対照、(3) wall time の記録（直列は 25 分時点未完了のログのみ、/tmp 消失）。
+  > 2026-12-01 陰性対照 2 つ＋緑（Git Bash, `C:\Program Files\Git\bin\bash.exe`）。N1: `app/src/main/cpp/tests/input_router_tests.cpp` 末尾に `#error NEGATIVE_CONTROL_215_N1` → `Compiling 135 TU(s) with -j11` → `error: compilation failed` → 壊した TU のログを名指し（`..._input_router_tests.cpp.o.log`）に `#error` 行 → exit 1。N2: `runAllTests()` の先頭に `record("negative control #215 N2", false, ...)` → リンク成功後 `[InputRouterTests] [FAIL] negative control #215 N2` → `--- SUITE RESULT: InputRouterTests FAILED ---` → `=== HOST RUNNER: FAILED (1 suite(s) failed) ===` → exit 1（他 suite は PASSED）。緑: 復元後 `HOST RUNNER: ALL GREEN`（RaceSexPanelTests 138/138）。※ 緑/N2 は `OBLIVION_RUST_HOST_TRIPLE=x86_64-pc-windows-gnu` を付けて実行（付けないと MSVC 側 `rust/target/release` を拾ってリンク失敗。原因は別チケット起票済み）。
 
 - [ ] **#214** #181 の未確認を解消する観測手段: `chargen commit applied` のログ行に `name=%s`（player.name）を足し、実機で受理名が player.name に乗ったことを直接観測できるようにする。現状は commit ログに名前が無く、名前を描く画面も無いため、ダイアログの名前長（accepted 長と一致）からしか推論できない。触る: game/chargen_commit.cpp の LOGI 1 行（#181 の受け入れ後に追加）。#181 の未確認項目として保持。 `#V-635-1` `#chargen` `#player`
 
@@ -3870,4 +3873,4 @@
 -->
 
 ---
-**ai-todo** | Last Updated: 2026-12-01 18:29:50
+**ai-todo** | Last Updated: 2026-12-01 19:18:39
