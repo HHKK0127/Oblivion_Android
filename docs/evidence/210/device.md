@@ -148,3 +148,32 @@ Gender の切替はチェックボックス領域（`x=112..133, y=163..189`）�
 | `w-tap1..18.png` | WoodElf 男 Style の 18 タップ |
 | `wf-tap1..13.png` | WoodElf 女 Style の 13 タップ |
 | `step0-racepage.png` / `step0-race1.png` | 初回 Step 0（Argonian → Nord） |
+
+## 画面レイアウトの前提（BSA 0/22 のまま計測した）
+
+計測時の `files/data` は `Oblivion.esm` だけで、ログは `Loaded 0 / 22 BSA archives`。
+ラベルが出ていないのではなく、暗色で描かれている。`Race` ラベル領域
+`x=340..420, y=200..240` の輝度は `min=36.7 / median=65.0 / max=86.7` で、背景は `(62,62,73)`。
+`Oblivion - Misc.bsa` を入れた後も `min=38.0 / median=65.0 / max=86.7` で同一
+（`label-region-compare.png` の左右、左が BSA 無し・右が BSA あり）。
+
+パネルの行矩形は `app/src/main/cpp/ui/race_sex_panel.h` の定数（`ROW_HEIGHT = 93`、
+`PANEL_CANVAS_X = 100.0f`、`PANEL_CANVAS_Y = 195.0f`、`CANVAS_WIDTH = 1280.0f`）で決まり、
+BSA に依存しない。`Oblivion - Misc.bsa`（7,229,551 B、sha256
+`a84290011a4ed5a1ca8d8cff3822eda67bbacd47c750744b7d786cc0a5527ca5`）を入れて
+`Loaded 1 / 22 BSA archives` にした後の同一座標 `(250,300)` は `(62,62,73)` で不変、
+矢印の位置も `100..126` / `376..401` のまま変わらない。
+したがって本計測の件数（マーカー幅と巡回）は BSA の有無に依存しない。
+
+`Oblivion - Menus.bsa` は手元の Data（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Data`）に
+存在しない。アプリが探す 22 名の一覧にも `Menus.bsa` は無く、メニュー系は
+`Oblivion - Misc.bsa` が担当する。
+
+## 折り返しと属性行（BSA ではない）
+
+- Race ページの説明文が 1 行で右端まで伸びるのは `MenuTextComponent` の
+  `wrap_width_` が未実装のため（`app/src/main/cpp/ui/menu_text_component.h:47-49` に
+  "Multi-line wrapping is not implemented yet"）。BSA の有無では変わらない。
+- 属性・技能の行は `RaceSexPanel` の行集合に無い（`build_main` は
+  Race / Face / Hair / Eyes / Age / Complexion の 6 行）。値の適用は
+  `Player::applyRace` 側で行われ、パネルには表示しない。

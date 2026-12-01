@@ -9,6 +9,8 @@ Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --w
 - **実装**: なし（検証のみ）。`pm clear` 後の復旧として `run-as com.example.oblivion cp /data/local/tmp/Oblivion.esm files/data/` を実施。`/sdcard/Oblivion.esm` は `media_rw` 所有で app uid から `Permission denied`。
 - **検証**: ESM `[OK] Loaded Oblivion.esm (async, accepted esm size=277504985)`、`Found 15 races`。一覧 = 10 件（説明文バンドの 21 枚比較で `c[i]==c[i+10]` が全 11 組 0 px、相異なる説明文 10 種、非 playable 0 件）。Argonian Style 4 / Eyes 1、Khajiit Style 男 5・女 4 / Eyes 1、WoodElf Style 男 18・女 13 / Eyes 3。4・13・18 は巡回テストで確定（4 タップ / 13 タップ / 18 タップで 1 周）。
 - **未確認**: CI `smoke-host` / `compare_golden`（push 後）。Khajiit Eyes の男側（Eyes 性別非依存は Argonian / WoodElf で確認済み）。BSA は `0 / 22` のままで UI テクスチャ欠け（件数判定はマーカー幅で代替）。
+- **追記（同日）**: push `890825fc..96f63b4e`（8 本）→ `bf2c1755`。CI `Android CI` `46610373689` = success（`New game host smoke` / `Compare against the golden` / `Native C++ host tests` / `Build debug APK` すべて success、`Run host smoke twice (determinism)` も success）。`Real-data gates` `46610373671` = success。https push は OAuth の `workflow` スコープ不足で拒否 → SSH 経路で push（`docs/gotchas.md` §16）。origin の push URL を SSH に変更済み。
+- **追記（画面）**: `Oblivion - Menus.bsa` は Data に存在せず、アプリの 22 名一覧も `Oblivion - Misc.bsa` を探す。Misc を入れて `Loaded 1 / 22` にしたが、パネルは不変（`(250,300)` が `(62,62,73)` のまま、矢印位置も同じ）。ラベルは BSA 無しでも暗色で描かれていた（輝度 `max=86.7`、`label-region-compare.png`）。説明文が折り返さないのは `MenuTextComponent` の wrap 未実装（`menu_text_component.h:47-49`）。属性行は `RaceSexPanel` の行集合に無い。いずれも #210 の欠陥ではない。
 
 ## 2026-11-30 — #210 の裁定は既存（`f084f539`）／capstone で独立再確認＋補足を追加
 
