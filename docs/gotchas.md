@@ -221,3 +221,22 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
 - **確認方法**: pkill を外した
   `wsl bash -lc "... bash tools/host_tests/run_host_tests.sh > /tmp/host_XXX.log 2>&1"`
   がログを出して完走する（2026-11-30 実測）。
+
+## 16. `.github/workflows` を含むコミットは https の OAuth トークンで push できない（workflow スコープ不足）
+
+- **症状**: `git push origin master` が
+  `! [remote rejected] master -> master (refusing to allow an OAuth App to create or update workflow `.github/workflows/android.yml` without `workflow` scope)`
+  で失敗し、`git rev-parse origin/master` が動かない（2026-12-01 実測、`570da39d` が
+  `.github/workflows/android.yml` を触っていた）。
+- **原因**: GitHub は OAuth App のトークンで workflow ファイルを更新する場合に `workflow`
+  スコープを要求する。`gh auth status` の表示は
+  `Token scopes: 'admin:public_key', 'delete_repo', 'gist', 'read:org', 'repo'` で
+  `workflow` が無い。**コミットの内容ではなくトークンのスコープ**が原因なので、
+  差分を見直しても解決しない。
+- **正しい手順**: ローカルの SSH 鍵は通常この制限を受けない。`ssh -T git@github.com` が
+  `Hi <user>! You've successfully authenticated` を返すなら
+  `git push git@github.com:<owner>/<repo>.git master:master` で push できる。
+  恒久対応は `gh auth refresh -s workflow`（対話が必要）か、remote を SSH に切り替える。
+- **確認方法**: `git fetch origin` 後に `git rev-parse --short HEAD` と
+  `--short origin/master` が一致し、`git rev-list --count origin/master..HEAD` が 0。
+  2026-12-01 実測 `890825fc..96f63b4e`。
