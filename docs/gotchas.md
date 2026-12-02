@@ -257,3 +257,20 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
 - **背景（同型の事故）**: 同じツリーで 2 レーンが同じファイルを触ると、片方の `git add -A` が
   他方の未コミット差分を飲み込む。2026-12-02 に `e6817611 fix(host): [ ] && cmd を if 形へ` が
   #219 の実装（`rust_dir_rank` / `_expected_triple`）を巻き込んでコミット・push した。
+
+## 18. `bash scripts/*.sh` は WSL に解決される（Gradle 起動スクリプトは SDK を見失う）
+
+- **症状**: `bash scripts/build_apk.sh` が
+  `SDK location not found. Define a valid SDK location with an ANDROID_HOME environment variable or
+  by setting the sdk.dir path ... at '/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/local.properties'`
+  で `BUILD FAILED`（2026-12-02 実測、約 1 分で失敗）。
+- **原因**: このシェルでは `bash` が `C:\WINDOWS\system32\bash.exe`（**WSL**）に解決される。
+  WSL から見た `local.properties` の `sdk.dir=C:\\Users\\hiroki.kogarumai\\AppData\\Local\\Android\\Sdk`
+  は解決できず、`ANDROID_HOME` も未設定（空）。§6 は `build_host_rust.sh` だけを名指ししていたが、
+  **Gradle を起動するスクリプト全般**（`build_apk.sh` など）が同じ罠を踏む。
+- **正しい手順**: Git Bash を明示して走らせる。
+  `& "C:\Program Files\Git\bin\bash.exe" -c "cd /c/Users/hiroki.kogarumai/Oblivion_Android && bash scripts/build_apk.sh"`
+- **確認方法**: 失敗ログのパスが `/mnt/c/...` なら WSL で走っている（Git Bash なら `/c/...`）。
+  `(Get-Command bash).Source` が `system32\bash.exe` なら WSL。`gradlew -q :app:help` が exit 0 なら
+  SDK は解決できている。
+
