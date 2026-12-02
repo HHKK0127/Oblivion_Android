@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-02 — CI 赤の修正（smoke 出力の自己撞着）・ログ退避・SSH push
+
+- **push**: 手元 5 本（`4f088f8b` `570da39d` `bdfd7dfc` `f4d23071` `7b204cf5`）は `origin/master` に含まれることを確認（`git branch -r --contains`）。**workflow を触るコミットは HTTPS の gh トークン（scopes に `workflow` 無し）で拒否されるため SSH で push する**。`origin` は push=SSH（`git@github.com:HHKK0127/Oblivion_Android.git`）。`gh auth refresh -s workflow` は不要（人間タスクから降ろしてよい）。
+- **裁定（smoke 赤の真因）**: `android.yml` の `> out1.json` が **exec 前にシェルがリポジトリ直下へ未追跡ファイルを作る** → `run_smoke.sh` の dirty-tree ガードが 1 回目を拒否（exit 2、`set -e` で 2 回目も走らない）＝7 連続 failure。修正は出力先を `$RUNNER_TEMP` へ。回帰点はガード `2eb07edb`。golden には一度も到達していなかった。
+- **検証**: クリーンな detached worktree（HEAD `7b204cf5`）で smoke → `rc=0`、`out1.json` 1801 B、**`compare_golden: OK: JSON ゴールデンと一致`（`rc=0`）**＝ fixture 600→988 B は golden 非影響。所要 2366 s（smoke は 135 TU を直列 g++、`TMPDIR` が `/mnt/c`）。
+- **golden の位置づけ（誤読防止）**: golden は**仕様ではなくスナップショット**。`str=1 end=6 hp=12/12` は現行実装の出力で、**#179（ATTR 基礎値 30 か 40 か）が動けば再生成対象**。golden を「正解」として #179 を止めない。CI だけ赤・ローカル緑なら環境差として報告し、**golden を緩めて合わせない**。
+- **反映（スクリプト規律）**: ①`set -e` 同型の掃除 — `[ … ] && cmd` を `if` 形へ（`run_host_tests.sh` の 3 箇所）＋ helper 関数末尾は `return 0`（`host_prune_logs` の即死バグが起点）。②`run_smoke.sh` 冒頭に **stdout 契約**を明記（stdout=JSON のみ、告知/進捗/診断は stderr、子出力は fd3 でログへ）。③ログは `HOST_LOG_DIR` を **worktree 外の絶対パス**（例 `/mnt/d/re/artifacts/host_logs`）に固定。未設定時のみ repo 相対へフォールバック。`git worktree remove` で消えない。
+- **未確認**: CI の `smoke-host` が初めて `compare_golden` に到達する（push 後）。`Native C++ host tests`（#210 レーン）はローカル未検証。
+- **隔離**: 0 B のジャンク 6 ファイル（`UI`/`animation`/`collision`+ZWSP/`skeleton`/`skinning`/`the`）は `artifacts/quarantine-untracked-20261201-160310/` へ退避（`git check-ignore -v` で `/artifacts/` 配下＝ignore を確認）。
+
 ## 2026-12-01 — #215 host ランナー並列コンパイルの陰性対照 2 つと緑
 
 - **裁定**: 並列化（`tools/host_tests/run_host_tests.sh:388-446` の `xargs -P`）は RE のコミットで既に着地済み（帰属混在）。当方は検証と台帳のみを行う。
