@@ -10,6 +10,13 @@
 # Usage: tools/host_tests/run_smoke.sh [fixture.esm]
 # Exit codes: the smoke tool's own (see newgame_smoke.cpp), plus 1 on build
 # failure.
+#
+# stdout contract (do not break):
+#   - stdout carries ONLY the smoke JSON. CI redirects it to out1.json, diffs two
+#     runs byte-for-byte, then compares it to the golden.
+#   - Log notices, progress and diagnostics go to stderr.
+#   - Build/child output is mirrored into $SMOKE_LOG via fd3 (see below).
+#   - Never print a path or status to stdout.
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."   # repo root
