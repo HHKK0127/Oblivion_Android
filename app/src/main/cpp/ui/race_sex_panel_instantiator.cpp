@@ -123,12 +123,12 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
     // call this hook to re-place and re-cull the widgets (spec §9.7).
     setOnLayoutChanged([this]() { applyLayout(); });
 
-    // #217: the widgets above were created after the panel's own setScreenSize(), and
-    // addChild() does not push the size down, so each one kept UIComponent's default
-    // (1920x1080). UIDrawHelper::drawColoredQuad builds its ortho projection from the
-    // size it is handed, so every quad (button background, toggle box, slider track)
-    // was drawn scaled by actual/default - the rows landed off-position while the text,
-    // which goes through TextRenderer, stayed put. Push the current size to them.
+    // belt and braces: addChild() also propagates the parent's screen size to every child
+    // (#222), so this is a second copy of the same value. Kept because the panel sets its
+    // own size explicitly and a child added outside addChild() would still be covered.
+    // #217: before #222 the widgets created above kept UIComponent's default 1920x1080 and
+    // every quad (button background, toggle box, slider track) was drawn scaled by
+    // actual/default while the text, which goes through TextRenderer, stayed put.
     onScreenResize(screenWidth, screenHeight);
 
     applyLayout();

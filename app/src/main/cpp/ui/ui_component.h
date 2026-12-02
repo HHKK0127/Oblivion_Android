@@ -146,6 +146,10 @@ public:
 
     glm::vec2 getPosition() const { return position; }
     glm::vec2 getSize() const { return size; }
+    // The cached screen size that UIDrawHelper::drawColoredQuad turns into an ortho
+    // projection (#222). Exposed so the host suite can assert that a child inherits it.
+    int getScreenWidth() const { return screenWidth; }
+    int getScreenHeight() const { return screenHeight; }
     glm::vec2 getAbsolutePosition() const;  // Absolute position after anchor adjustment
 
     /**

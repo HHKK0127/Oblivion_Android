@@ -50,6 +50,8 @@
 | #215 host-runner 並列化 | 本セッション | `tools/host_tests/run_host_tests.sh`（#215 の compile 並列ブロックのみ）, `docs/claims.md`, `docs/evidence/215/**` | master | active（並列化は着地済み。陰性対照 2 つ＋緑＋wall time 384.9 s を取得。`run_host_tests.sh` は 2026-12-02 に別レーンの編集再開で一旦引き渡し） |
 | #217 panel 表示 spec 整合 | 本セッション | `app/src/main/cpp/ui/race_sex_panel*`, `docs/chargen_ui_spec.md`, `docs/evidence/217/**`（`ui_toggle.*` / `ui_slider.*` は文字を描かないため不要と判明。`ui_button.*` は共用だが色はパネル側から既存の `setLabelColor` で設定するので変更しない） | master | active（`chargen-panel` と `#181` から `race_sex_panel*` を移管。`renderer.cpp` は #161 行のまま） |
 
+| #222 size 伝播 | 本セッション | `app/src/main/cpp/ui/ui_component.*`, `app/src/main/cpp/tests/race_sex_panel_tests.cpp`（#181 と同一セッション）, `docs/evidence/222/**` | master | active（`addChild` が親の `screenWidth`/`screenHeight` を子へ伝播。`#217` の `instantiate()` 呼び出しは二重の保険として残す） |
+
 ### Panel レーンに残っている項目（当方は `race_sex_panel*` / `ui_toggle*` / `chargen_commit*` を触らない。`renderer.cpp` は #161 行が担当）
 
 | 区分 | 項目 |

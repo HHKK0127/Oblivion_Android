@@ -1888,5 +1888,36 @@ bool RaceSexPanelTests::runAllTests() {
                "painted=" + std::to_string(painted.size()));
     }
 
+    // --- #222: a child added after the parent's setScreenSize() inherits the size ---
+    // UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is handed,
+    // so a child that kept UIComponent's 1920x1080 default would draw every quad at the
+    // wrong scale (#217). addChild must copy the parent's current size down.
+    {
+        // The parent must be owned by a shared_ptr: addChild calls shared_from_this().
+        auto parent = std::make_shared<UIComponent>("parent");
+        parent->setScreenSize(960, 421);
+        auto child = std::make_shared<UIComponent>("child");
+        parent->addChild(child);
+        record("addChild: a child added after setScreenSize inherits the size",
+               child->getScreenWidth() == 960 && child->getScreenHeight() == 421,
+               "got " + std::to_string(child->getScreenWidth()) + "x" +
+                   std::to_string(child->getScreenHeight()));
+
+        // A resize after the child is attached must still reach it.
+        parent->onScreenResize(1280, 960);
+        record("onScreenResize: an attached child follows a later resize",
+               child->getScreenWidth() == 1280 && child->getScreenHeight() == 960,
+               "got " + std::to_string(child->getScreenWidth()) + "x" +
+                   std::to_string(child->getScreenHeight()));
+
+        // The copy recurses, so a grandchild added to the child is covered too.
+        auto grandchild = std::make_shared<UIComponent>("grandchild");
+        child->addChild(grandchild);
+        record("addChild: a grandchild inherits through the subtree",
+               grandchild->getScreenWidth() == 1280 && grandchild->getScreenHeight() == 960,
+               "got " + std::to_string(grandchild->getScreenWidth()) + "x" +
+                   std::to_string(grandchild->getScreenHeight()));
+    }
+
     return getFailCount() == 0;
 }

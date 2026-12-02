@@ -179,6 +179,13 @@ void UIComponent::addChild(std::shared_ptr<UIComponent> child) {
     if (!child) return;
     child->setParent(shared_from_this());
     children.push_back(child);
+    // #222: UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is
+    // handed, so a child added after the parent's setScreenSize() would keep UIComponent's
+    // 1920x1080 default and draw every quad (button background, toggle box, slider track)
+    // at the wrong scale. Copy the parent's current size down; onScreenResize recurses into
+    // the child's own subtree, so a whole subtree added later is covered too. Done after
+    // the child is attached so any position work it does sees a parent.
+    child->onScreenResize(screenWidth, screenHeight);
 }
 
 void UIComponent::removeChild(std::shared_ptr<UIComponent> child) {
