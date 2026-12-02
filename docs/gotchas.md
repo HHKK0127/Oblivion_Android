@@ -240,3 +240,20 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
 - **確認方法**: `git fetch origin` 後に `git rev-parse --short HEAD` と
   `--short origin/master` が一致し、`git rev-list --count origin/master..HEAD` が 0。
   2026-12-01 実測 `890825fc..96f63b4e`。
+
+## 17. 実行中のスクリプトを編集すると、bash は途中から別内容を実行する
+
+- **症状**: `tools/host_tests/run_host_tests.sh` の実行中に同ファイルが別プロセスに書き換えられ、
+  `tools/host_tests/run_host_tests.sh: line 492: tions: command not found` で exit 127
+  （2026-12-02 実測。`-Wl,--gc-sections` の断片を読んだ）。`bash -n` は 0 で構文は正常。
+- **原因**: bash はスクリプトを**逐次読みしながら実行**する。実行中に書き換わると、後半は
+  **新しい内容**（または書き込み途中の断片）を実行する。よって「赤かった」も「緑だった」も、
+  どの版を走らせたのか分からない。
+- **正しい手順**: run の前後で `sha256` を取り、**一致した run だけを有効**とする。不一致の run は
+  結果を捨てる（赤も緑も）。
+- **確認方法**: run の直前と直後に
+  `(Get-FileHash tools/host_tests/run_host_tests.sh -Algorithm SHA256).Hash` を取り、一致を確認する。
+  2026-12-02 の事故では mtime が run 中に動いた（08:47:04 / 08:48:08 / 08:58:06）。
+- **背景（同型の事故）**: 同じツリーで 2 レーンが同じファイルを触ると、片方の `git add -A` が
+  他方の未コミット差分を飲み込む。2026-12-02 に `e6817611 fix(host): [ ] && cmd を if 形へ` が
+  #219 の実装（`rust_dir_rank` / `_expected_triple`）を巻き込んでコミット・push した。
