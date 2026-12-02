@@ -63,7 +63,7 @@ if [ -z "$RUST_HOST_TRIPLE" ]; then
   for _rustc in "$HOME/.cargo/bin/rustc" "/c/ProgramData/scoop/shims/rustc" "/usr/local/cargo/bin/rustc"; do
     if [ -x "$_rustc" ]; then
       RUST_HOST_TRIPLE="$("$_rustc" -vV | sed -n 's/^host: //p')"
-      [ -n "$RUST_HOST_TRIPLE" ] && break
+      if [ -n "$RUST_HOST_TRIPLE" ]; then break; fi
     fi
   done
 fi
@@ -93,43 +93,82 @@ if [ -z "${OBLIVION_RUST_SKIP_BUILD:-}" ]; then
   }
 fi
 
-RUST_LIB_DIR=""
-_cand_triples=("$RUST_HOST_TRIPLE")
+# The archives must match the compiler that will link them. Derive the expected
+# Rust triple from the C++ compiler rather than hardcoding MinGW (#219): a scoop
+# rustc reports an msvc host triple while g++ -dumpmachine reports
+# x86_64-w64-mingw32, whose Rust spelling is x86_64-pc-windows-gnu.
+_expected_triple=""
+if _cxx="$(command -v "${CXX:-g++}" 2>/dev/null)" \
+    && _machine="$("$_cxx" -dumpmachine 2>/dev/null)" && [ -n "$_machine" ]; then
+  case "$_machine" in
+    *-w64-mingw32) _expected_triple="${_machine%-w64-mingw32}-pc-windows-gnu" ;;
+    *) _expected_triple="$_machine" ;;
+  esac
+fi
+
+_cand_triples=()
+if [ -n "$RUST_HOST_TRIPLE" ]; then _cand_triples+=("$RUST_HOST_TRIPLE"); fi
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*)
-    # The host linker here is MinGW g++, which cannot consume MSVC-built
-    # archives, while scoop rustc reports an msvc host triple; the gnu-built
-    # archives live under target/gnu/x86_64-pc-windows-gnu/release.
+    # MinGW g++ cannot consume MSVC archives, which land in the triple-less
+    # target/release; the gnu-built archives live under target/gnu/<gnu-triple>.
     _cand_triples+=("x86_64-pc-windows-gnu")
     ;;
 esac
-for _t in "${_cand_triples[@]}"; do
-  for _cand in \
-      "$RUST_DIR/target/gnu/${_t}/release" \
-      "$RUST_DIR/target/${_t}/release" \
-      "$RUST_DIR/target/release"; do
+
+# Rank a candidate directory: 1 = the C++ compiler's own triple, 2 = a
+# triple-qualified directory, 3 = the triple-less target/release (cargo's
+# default output, and on Windows the MSVC archives). The first rank with a hit
+# wins, so a stray MSVC build can never beat the gnu archives (#219).
+rust_dir_rank() {
+  case "$1" in
+    "$RUST_DIR/target/release") echo 3 ;;
+    */"$_expected_triple"/release) if [ -n "$_expected_triple" ]; then echo 1; else echo 2; fi ;;
+    *) echo 2 ;;
+  esac
+}
+
+_explicit=()
+for _t in ${_cand_triples[@]+"${_cand_triples[@]}"}; do
+  _explicit+=("$RUST_DIR/target/gnu/${_t}/release" "$RUST_DIR/target/${_t}/release")
+done
+_explicit+=("$RUST_DIR/target/release")
+
+RUST_LIB_DIR=""
+for _rank in 1 2 3; do
+  for _cand in "${_explicit[@]}"; do
+    [ "$(rust_dir_rank "$_cand")" = "$_rank" ] || continue
     if have_rust_archives "$_cand"; then
       RUST_LIB_DIR="$_cand"
-      break
+      break 2
     fi
   done
-  [ -n "$RUST_LIB_DIR" ] && break
 done
 # Still nothing: search, skipping the cross builds (android/cmake) and the
 # intermediate deps/ copies, and accept only a directory with the full set
 # (target/gnu/release, for instance, has no esm/nif but does carry the three).
+# The same rank order applies, so the search cannot pick a worse directory than
+# the explicit list above would have.
 if [ -z "$RUST_LIB_DIR" ] && [ -d "$RUST_DIR/target" ]; then
   _found_all="$(find "$RUST_DIR/target" -name libassets_ffi.a -path '*/release/*' 2>/dev/null \
       | grep -vE '/(android|cmake|deps)/' | grep -vE '/(aarch64|armv7)-' | grep -v 'linux-android' || true)"
-  for _found in $_found_all; do
-    if have_rust_archives "$(dirname "$_found")"; then
-      RUST_LIB_DIR="$(dirname "$_found")"
-      break
-    fi
+  for _rank in 1 2 3; do
+    for _found in $_found_all; do
+      _dir="$(dirname "$_found")"
+      [ "$(rust_dir_rank "$_dir")" = "$_rank" ] || continue
+      if have_rust_archives "$_dir"; then
+        RUST_LIB_DIR="$_dir"
+        break 2
+      fi
+    done
   done
 fi
+if [ -n "$RUST_LIB_DIR" ]; then echo "Rust FFI lib dir: $RUST_LIB_DIR" >&2; fi
 if [ ! -f "$RUST_DIR/crates/assets-ffi/include/assets_ffi.h" ] || [ -z "$RUST_LIB_DIR" ]; then
   echo "error: Rust FFI not found under '$RUST_DIR' (needs crates/*/include headers and host-triple archives)." >&2
+  if [ -n "$_expected_triple" ]; then
+    echo "       expected '$RUST_DIR/target/gnu/$_expected_triple/release' (the C++ compiler's triple; build with scripts/build_host_rust.sh)." >&2
+  fi
   echo "       Set OBLIVION_RUST_DIR, or OBLIVION_RUST_HOST_TRIPLE when rustc is not on PATH." >&2
   exit 1
 fi
