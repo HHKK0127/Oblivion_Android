@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-02T00:00:00Z",
+  "lastUpdated": "2026-12-03T10:45:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -16164,14 +16164,179 @@
         "race-sex-panel"
       ],
       "content": "2026-12-02（ai-todo #217・着手前の前提確認）＝`docs/chargen_ui_spec.md` の **L498 は §10.5「port 側の race 受け皿」の表見出し、L532 は §10.8「race の Player 適用」の見出し**で、矩形・色の定義ではない（チケットの参照行が誤り）。レイアウト仕様の実体は §9.1（`height 93` = 282 行）/ §9.2（race_window 500x558）/ §9.5（canvas→device の矩形表 369-375 行、座標系 333/354-358 行）/ §10.1（race_name wrapwidth 425）で、対応するコード定数は `app/src/main/cpp/ui/race_sex_panel.h:339-389`（ROW_HEIGHT 93 / WINDOW 500x558 / SCROLL_VISIBLE 6 / SCROLL_GUTTER 40 / DONE 323,591,177,44 / PANEL_CANVAS 100,195 / NAME_WIDTH 425 / NAME_MAX_WIDTH 420）にあり数値は仕様どおり。**レーン注意**: `race_sex_panel*` は `chargen-panel`（並行セッション）と `#181`（本セッション）が claims.md で宣言中で、#217 を着手する前に統合順の裁定が要る（claims.md ルール 5）。"
+    },
+    {
+      "id": "opencode-chargen-hair-flag-polarity-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "hair",
+        "esm",
+        "211",
+        "re",
+        "210"
+      ],
+      "content": "2026-12-03（#211・v666 追補3）＝chargen HAIR のフラグ極性を命令＋実データで確定。**bit0=usable（`FUN_0051fe80`=`[+0x48]&1`）/ bit1=not-male（male は `0x520017 test [esi+0x48],2`）/ bit2=not-female（female は `0x520011 test [esi+0x48],4`）/ bit3=別用途 / bit4 不使用**（`.text` の `[+0x48]` 113 件走査で `0x10`/`0x20` マスク 0 件）。`test al,3`（`0x52DA89`）は HNAM サブレコード長の 4 倍数検査でフラグではない。**実 ESM 独立再計算（`/mnt/d/re/v666_23.py`）が実機値に一致**（Argonian 4/4/Eyes1、WoodElf 18/13/Eyes3、`docs/evidence/210/device.md` commit `3781af05`）。原典 v638/TODO #210 の『bit2/bit4』は誤記。port `esm_reader.cpp:3226-3228` は既に bit0/1/2（`8bf6cf4f`）で**実装変更不要**、誤っていたのはコメントのみ。fixture `make_fixture_esm.py:124-126`（0x01/0x02/0x04）= male3/female2。所見: Oblivion.esm の TES4 ヘッダは 20 B（24 ではない）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-r6-wrap-vs-fit-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "text",
+        "wrap",
+        "218",
+        "re"
+      ],
+      "content": "2026-12-03（#218・v667 追補3/4）＝chargen テキストの**折返し境界と fit 境界は別**。折返し = `FUN_00575b40` の `0x576019 cmp ebx,[eax+8]`、`[eax+8]` = `FUN_00575610` の params+8 = `ftol(GetFloat(0xFD4=wrapwidth))` = **生値 425**（race_name）。fit = `FUN_0057de00` の `0x57DE40 cmp eax,[esi+0xc]`、`[esi+0xc]` = **420**（`FUN_00583dd0`=`wrapwidth−5`、editor `[obj+0x8ec]`）。`+0xa0` は layout 経路で 0 参照。→ **#218 は 425 で折り返し、−5 を持ち込まない**。v667 §0-3/§5 の『実効幅 420』は誤り。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v671-eyedefault-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "eyes",
+        "211",
+        "re"
+      ],
+      "content": "2026-12-03（#211・v671）＝chargen EYES の `EyeDefault` フォールバック。実体は GameSetting ではなく **EYES レコード `eyeDefault`（formid `0x00027308`, FULL Blue, ICON `Characters\\\\Eyes\\\\EyeDefault.dds`, DATA 0x01）**。参照は `FUN_005c7ba0` `0x5C7E63` と `FUN_0052cd50` `0x52D0A2` の 2 命令のみ。**発動条件 = レースの EYES リスト `[race+0xA8]` が空のときだけ**（全件不適格では発動しない）。index は数値でなく ICON 文字列一致。HAIR 側に対応既定は無い（非対称）。**v670 の『ENAM 空判定 `0x5C86E7`』は HAIR 側の空分岐**（EYES は `0x5C7E3D`）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v669-dnam-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "race",
+        "dnam",
+        "esm",
+        "211",
+        "re"
+      ],
+      "content": "2026-12-03（#211・v669）＝RACE.DNAM。ハンドラは即値 cmp でなくローダ `FUN_0052d800`（ゲート formType=9）の差分テーブル。**`[race+0x94]`=male 既定 hair / `[race+0x98]`=female**（8B の formID 対、決定打は文字列 `Could not find male/female default hair`）。実行時は form ポインタ（ハッシュ `0xB0613C`、**線形探索でない**）。**解決失敗は 0（NULL）+ログ**。index 再導出は `FUN_005c7ba0` が HNAM(`race+0x8C`) を線形走査し `[actor+0x1C8]` 一致要素の適格 index を `[chargen+0x870]` へ。**一致なしは書かない=据え置き**（`0x5C85AD`=0 と `0x5C86AC`=counter のみが書手）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v670-hairlist-20261203",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "hair",
+        "211",
+        "re"
+      ],
+      "content": "2026-12-03（#211・v670 / v666 追補2）＝chargen hair リスト構築。リスト = RACE のリンクリスト（`[race+0x8C]`=HNAM / `[race+0xA8]`=ENAM）、**挿入時フィルタ無し**（消費側 `FUN_005c7ba0` で弾く）。弾くビット順 = bit0(usable)→bit1/bit2(性別)。**max = 適格件数−1**（`0x5C8811 add edx,-1`）、min=0、**0 件→min0/max−1**（skip も隠蔽もしない）。並び = ESM HNAM 記載順（sort しない）、寿命 = RACE 所有キャッシュ（race 変更で再構築しない）。EYES は同型でフィルタが `[+0x30]&1` のみ。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v664-label-color-20261203",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "color",
+        "217",
+        "re"
+      ],
+      "content": "2026-12-03（#217・v664 + 追補）＝chargen ラベル色。**`<text>` の既定色 = `RGB(117,59,33)`（不透明の茶）/ alpha 255**（TileText vtable `0xA6AEC4`（`?AVTileText@@`）slot+4 = `FUN_00592250`、要素生成 `FUN_00590330` が呼ぶ）。**v664 §1(c) の『既定=白』は誤り**（`FUN_00581CC0` はカーソル `Menus\\\\Misc\\\\cursor.dds` の初期化でテキストではない）。色 trait = `red=0xFCC`/`green=0xFCD`/`blue=0xFCE`/`alpha=0xFA7`。template 102/103 の `<text>` は色指定なし → 既定 (117,59,33)。**状態（通常/選択/無効）でラベル RGB は変わらない**（RGB を書くのは生成時 ctor のみ。状態で変わるのは alpha のみ: 無効 128→0 / 選択 0→255 / フェード 0→1）。コントラスト（背景 (62,62,73)）: 原作 (117,59,33) **1.21:1** / port `kLabelColor=(0.72,0.64,0.49)` 4.31:1 / 白 10.55:1。→ ed27414 の『暗色ラベル』は原作既定と整合（原作も低コントラスト）。port `menu_ui_builder` は未指定色を黒 (0.0f) にする（engine 既定 (117,59,33) と不一致）。キャンバス変換 = 1280x960 / letterbox `min(sw/1280,sh/960)` / 丸めなし / 共通 → 960x480=0.5（`0.439` は未確定）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v665-bsa-20261203",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "bsa",
+        "ui",
+        "224",
+        "217",
+        "re"
+      ],
+      "content": "2026-12-03（#217/#224・v665）＝BSA と UI データの所在。**22 名はコードのハードコード**（`app/src/main/cpp/engine/renderer.cpp:3228-3251 const char* bsaArchives[]`、ESM/INI 由来でない）。chargen XML / フォント `.fnt` = `Oblivion - Misc.bsa`（`menus\\\\chargen`, `fonts`）。ローディング = `Textures - Compressed.bsa`。**`chargen_skill_template`(`0xA6D758`) は全 17 BSA に 0 件**（出荷 XML は `skills_template` のみ、v668 U-1）。**`Oblivion - Menus.bsa` は原版に存在しない**（メニューは Misc 内）。`1/22` は**不在**（`filesDir/data` に Misc のみ、`loadArchive` はパス素直）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v671-clamp-20261203",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "211",
+        "re"
+      ],
+      "content": "2026-12-03（#211）＝据え置き index の clamp。`FUN_005c7ba0` の range 供給（min `0x5C87A8` user4 / max `0x5C8811 add edx,-1` user5）は現在値を丸めない。Style apply `FUN_005c5b00`（`0x5C5B8E fild [esi+0x870]`）も `[+0x870]` を max と比較せずそのまま使う。→ **原作は clamp しない**（port の clamp は原作非準拠）。据え置きの到達性（DNAM の form ∉ HNAM）は未確定。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-aitodo-wsl-root-20261203",
+      "priority": "medium",
+      "category": "gotcha",
+      "tags": [
+        "harness",
+        "wsl",
+        "mcp",
+        "ai-todo"
+      ],
+      "content": "2026-12-03＝環境が WSL に移行。**ai-todo MCP の起動失敗（NotFound: spawn `C:\\\\Users\\\\...\\\\ai-todo.exe`）の根因は設定の Windows パス**。修復として `~/.config/opencode/opencode.jsonc` の ai-todo を WSL 形式 `/home/hirokikogarumai/.local/bin/ai-todo` に直し、`--root /mnt/c/Users/hiroki.kogarumai/Oblivion_Android` を追加。`mcp.servers` に残る Windows パスは ghidra-mcp の `--directory C:\\\\...\\\\ghidra-mcp` のみ（`command[0]` が `/mnt/c/.../uv.exe` で整合）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-re-bundle-v664-671-20261203",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "re",
+        "211",
+        "217",
+        "218",
+        "summary"
+      ],
+      "content": "2026-12-03＝#211/#217/#218 の RE 束 v664〜v671 landed。内訳: v661(R2 属性/技能=SkillsMenu `0x408`)/v662(R1 トグルラベル rect, 追補275行)/v664(色/変換)/v665(BSA)/v666(R4 hair/eye, 追補2-3)/v667(R6 折返し, 追補-4)/v668(SkillsMenu スコープ, vtable `0xA6D71C` に訂正)/v669(DNAM)/v670(hair リスト)/v671(EyeDefault)。決着: 折返し425/fit420、HAIR bit0/1/2、DNAM male/female、EyeDefault=EYES `0x27308`、Style max=適格件数−1。`#218` 実装可、`#211` は clamp/色の最終判断待ち。採番台帳 `tmp/re/00_numbering_ledger.md`。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-chargen-217a-label-font-20261203",
+      "timestamp": "2026-12-03T10:45:00Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "217",
+        "222",
+        "225",
+        "font"
+      ],
+      "content": "2026-12-03＝#217 A（Toggle/Slider 行ラベル）landed（commit 106dd9a5、push 未）。正典 XML `<font>3</font>` は Tahoma_Bold_Small で、TextRenderer::FontType の enum 値 3（KingthingsShadowed）とは別物。初版が enum 3 を渡していたのを、menu_ui_builder.cpp:53-62 の変換と oblivion_ini_defaults.cpp sFontFile_3=Tahoma_Bold_Small の二重裏取りで TahomaBoldSmall(5) に修正（docs/gotchas.md 20）。ラベルは行 rect 原点 (0,0)・左寄せで、ボタン/矢印/トラックと重なる（正典どおり。矢印 x は 0 のため動かさない）。host RaceSexPanelTests 143/143、陰性対照（Text 除外を戻すと `hitTest: a Text row returns -1` が `got 212` で FAIL）。#217 を close（C→#224、矢印形状→#225）。#222 も Archived。"
+    },
+    {
+      "id": "opencode-wsl-migration-decision-20261203",
+      "timestamp": "2026-12-03T10:45:00Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "wsl",
+        "git",
+        "harness",
+        "env"
+      ],
+      "content": "2026-12-03＝開発環境を Windows(Git Bash) から WSL へ移行（ユーザー判断）。裁定: ビルドは Windows/Git Bash のまま（WSL の gradlew は aapt2.exe 拡張子問題で不可）、WSL は git・ホストテスト・adb（Windows 版 adb.exe を /mnt/c 経由）に限定。WSL の git は core.autocrlf 未設定だと CRLF 作業ツリー vs LF index を 855 ファイル差分と誤認 → core.autocrlf=true で 12 に戻る。commit は常にパス指定（git add -A 禁止）。host テストは WSL の g++/cargo で green。手順詳細は AGENTS.md 『WSL 検証ツール』節 / docs/gotchas.md 19。"
     }
   ],
   "metadata": {
-    "totalEntries": 1085,
+    "totalEntries": 1097,
     "compressedCount": 123,
-    "sessionCount": 43,
-    "lastUpdated": "2026-12-02T00:00:00Z",
-    "entry_count": 1085,
-    "last_updated": "2026-12-02T00:00:00Z"
+    "sessionCount": 44,
+    "lastUpdated": "2026-12-03T10:45:00Z",
+    "entry_count": 1097,
+    "last_updated": "2026-12-03T10:45:00Z"
   }
 }
