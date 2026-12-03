@@ -274,3 +274,36 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
   `(Get-Command bash).Source` が `system32\bash.exe` なら WSL。`gradlew -q :app:help` が exit 0 なら
   SDK は解決できている。
 
+## 19. WSL の git は `/mnt/c` 上の CRLF 作業ツリーと LF の index を「全ファイル差分」と見る
+
+- **症状**: WSL に移行した直後、`git diff --numstat | wc -l` が **855**（1484726 insertions /
+  1484657 deletions）。差分は全行が `-#pragma once` → `+#pragma once` の形で、実体が無い。
+- **原因**: Windows 側の作業ツリーは **CRLF**、index の blob は **LF**。Windows の git は
+  `core.autocrlf=true` で正規化するため差分が出ないが、**WSL 側は `core.autocrlf` 未設定**
+  （`core.filemode=false` のみ）なので CRLF をそのまま差分と見る。
+- **実測（2026-12-03）**: `file app/src/main/cpp/ui/ui_component.h` → `with CRLF line terminators`、
+  `git show :app/src/main/cpp/ui/ui_component.h | file -` → `ASCII text`（LF）。
+  `git diff --numstat --ignore-cr-at-eol | wc -l` = **12**、`git diff --numstat | wc -l` = 855。
+- **対処**: WSL 側に `git config core.autocrlf true`（可逆なローカル設定）。設定後は
+  `git diff --numstat | wc -l` が **12** に戻ることを確認する。**`git add -A` は使わない**
+  （Windows でも同じだが、WSL では 1 回で 148 万行を巻き込む）。恒久策は `.gitattributes` の
+  `* text=auto` だが全員の挙動が変わるので、必要になった時点で相談する。
+- **関連**: ビルドは WSL に移さない。`ANDROID_HOME` / `JAVA_HOME` を `/mnt/c` で指しても
+  Gradle は Linux と判定して `aapt2`（拡張子なし）を探し、実体が `aapt2.exe` なので詰まる。
+  **ビルドは Git Bash、WSL は git・ホストテスト・adb（Windows 版 `adb.exe` を `/mnt/c` 経由）**。
+
+## 20. XML の font 番号と `TextRenderer::FontType` の enum 値はずれる
+
+- **症状**: メニュー XML の `<font> 3 </font>` をそのまま `FontType::KingthingsShadowed`（enum 値 3）に
+  対応させると**別フォントになる**。`#217 A` でラベルが KingthingsShadowed で描かれた（2026-12-03 実測）。
+- **原因**: XML の `<font>` は `Oblivion_default.ini [Fonts]` の **1-based 番号**
+  （1 Kingthings_Regular / 2 Kingthings_Shadowed / 3 Tahoma_Bold_Small / 4 Daedric / 5 Handwritten）。
+  `FontType` は順序も基点も違い（`Roboto=0, Daedric=1, KingthingsRegular=2,
+  KingthingsShadowed=3, Handwritten=4, TahomaBoldSmall=5`）。**enum の数値を XML の番号と読み違える**と
+  off-by-one/並び違いになる。
+- **正しい変換**: `menu_ui_builder.cpp:53-62 xmlFontToFontType` を通す。**XML 3 → `FontType::TahomaBoldSmall`(5)**、
+  XML 2 → `KingthingsShadowed`(3)。裏取りは `system/oblivion_ini_defaults.cpp`（sFontFile_3 =
+  `Tahoma_Bold_Small.fnt`）と `tmp/re/v662_toggle_slider_label_rect.md` 追補（font index = font 値 − 1）。
+- **手書き UI の注意**: `race_sex_panel_*` のような C++ 直書きパネルは XML パーサを通らないので、
+  `setFont` に渡す enum を**自分で変換する**。必ず上表で対応を確認する。
+

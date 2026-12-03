@@ -154,6 +154,53 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 - 「未確認」を放置して出荷しない。実機未確認の項目は、確認するか、壊れている前提で扱う。ホスト緑＋実機未確認は「動く」ではない。
 - UI を触る変更は `## 見える進捗（ビジュアル・インクリメント）` のサイクルで行う。
 
+## WSL 検証ツール（導入と使い方）
+
+WSL は検証の道具を増やすために使う。**ビルドは Windows、adb は Windows 版 `adb.exe`**、
+WSL は git・ホストテスト・解析に限る。
+
+### 前提（崩すと壊れる）
+
+- Linux 版 adb サーバを起動しない（Windows の `adb.exe` と衝突して `offline` の往復になる）
+- `./gradlew` を WSL で回さない（`aapt2.exe` の拡張子問題。Linux SDK を別途入れるなら可）
+- `/mnt/c` 上のビルドは遅い。速度目的ならキャッシュ先を Linux FS に置く
+- コミットは常にパス指定（`git add -A` 禁止。CRLF で 855 ファイルを巻き込む）
+- **RE の probe** は WSL の `python3` に `capstone` も `pip` も無いため、Windows python を `uv` で回す: `uv run --with capstone python 'D:\re\<probe>.py'`（`uv.exe` = `/mnt/c/Users/hiroki.kogarumai/AppData/Local/hermes/bin/uv.exe`、capstone 5.0.7）。裁定は repo `tmp/re/`、probe と抽出物は `/mnt/d/re/`（`/mnt/d/re` は git 管理外）
+- **Oblivion.esm の TES4 ヘッダは 20 B**（24 B ではない。`GRUP` サイズはヘッダ込み）。ESM パーサを書くときはここで詰まる
+
+### 導入順
+
+1. `ccache`（`CCACHE_DIR=$HOME/.ccache`）
+2. `g++ -fsanitize=address,undefined`（テストビルドの別系統）
+3. `valgrind --tool=massif` / `heaptrack`（ピーク常駐の測定）
+4. `gdb`（クラッシュの即時確認）
+5. `shellcheck`（ハーネスの `set -e` × `A && B`）
+6. `hyperfine`（時間測定）
+7. `ripgrep` / `fd`（探索）
+
+**7 番以降は必要になってから。** 入れっぱなしにしない。
+
+### 導入したら必ず効果を測る
+
+- 各ツールは「入れた」ではなく「効いた」で判定する
+- `ccache` は `ccache -s` のヒット率とテスト 1 回の実時間。ヒットしないならフラグかパスが揃っていない
+- ASan / massif は**同じ入力で 1 回ずつ**動かし、確保量かピークが出ることを確認。出なければ計器になっていない
+- 効果が無いツールは外すか、使わない理由を `docs/gotchas.md` に書く
+
+### 用途ごとの決まり
+
+- **ASan / massif**: メモリの増加を疑うとき（ESM 解析、OOM、リーク）。実機の OOM はまずここで再現する
+- **gdb**: host テストが落ちたとき。`bad_weak_ptr` のような例外は backtrace を取ってから直す
+- **shellcheck**: `tools/host_tests/*.sh` を触ったら必ず。`-S warning` 以上を 0 にする
+- **hyperfine**: 速度の主張をするとき。条件（jobs、ウォームアップ、回数）を書く
+- **strace / ltrace**: IO が絡むとき（BSA の解決失敗など）。`-f` は重いので対象を絞る
+
+### 記録
+
+- 導入したツールとバージョンを `docs/gotchas.md` に 1 行
+- 測定値はチケットの証拠欄へ。**条件（jobs / 入力 / 回数）を必ず添える**
+- 効かなかった場合は「効かなかった」と書く（効いた前提で残さない）
+
 ## 見える進捗（ビジュアル・インクリメント）
 
 UI を触る作業は、**1 サイクル = 1 つの見える変化**で進める。
