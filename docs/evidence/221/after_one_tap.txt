@@ -1,0 +1,26 @@
+#221 AFTER (new renderer.cpp) - emulator-5554, 1920x1200, APK built 13:28:07
+# script: /tmp/opencode/probe221b.sh (ONE tap at (715,872) on the 3rd Menu hit layout)
+# host clock: 2026-12-03 14:36 (device log time 05:36)
+
+3rd Menu hit layout at +10800ms
+== ONE tap at (715,872) ==
+tap 1 sent
+DEFERRED logged at +200ms after tap
+CHARGEN OPEN at +500ms after tap (NO 2nd tap)
+== relevant logs ==
+12-03 05:36:10.390 I/TitleScreen( 4876): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 05:36:10.957 I/TitleScreen( 4876): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 05:36:11.129 I/Renderer( 4876): Auto-skipping launcher (IntroVideoActivity already played; data path valid)
+12-03 05:36:11.356 I/TitleScreen( 4876): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.9085 gap=61.3 cap=27.8
+12-03 05:36:12.432 I/TitleScreen( 4876): Menu touch DOWN at (715.0, 872.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1110.0)
+12-03 05:36:12.462 I/TitleScreen( 4876): Menu selection: New Game
+12-03 05:36:12.478 I/Renderer( 4876): New Game deferred until asset and ESM loading completes (tap kept; chargen opens when the data lands)
+12-03 05:36:13.240 I/Renderer( 4876):   [OK] Extracted Oblivion.esm (988 bytes)
+12-03 05:36:13.281 I/Renderer( 4876):   [OK] Loaded Oblivion.esm (async, accepted esm size=988)
+12-03 05:36:13.471 I/Renderer( 4876): Game started! Opening character creation (Panel, experimental).
+RESULT deferred=1 opened=1 taps=1
+
+# reading: the gate (gameDataLoadAttempted) was still closed 993ms after the tap
+# (async ESM load in flight). Old code called resetGameStarted()+return here and
+# dropped the tap; new code keeps it and chargen opens on the first frame the gate
+# opens - with no second tap.

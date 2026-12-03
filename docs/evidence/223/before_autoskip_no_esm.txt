@@ -1,0 +1,23 @@
+#223 BEFORE (old renderer.cpp at HEAD 97dc79ed) - emulator-5554, 1920x1200
+# old APK built 14:48:50 (stash of renderer.cpp only), script /tmp/opencode/before_run.sh
+# host clock 2026-12-03 14:54 (device log time 05:54), ESM hidden during the run
+
+########## BEFORE #223: ESM hidden -> old code auto-skips ##########
+-- logs (223 arm) --
+12-03 05:54:13.144 I/TitleScreen( 6570): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 05:54:13.672 I/TitleScreen( 6570): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 05:54:13.878 I/Renderer( 6570): Auto-skipping launcher (IntroVideoActivity already played)
+12-03 05:54:14.605 I/TitleScreen( 6570): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.9085 gap=61.3 cap=27.8
+RESULT_223 OLD=auto-skip (launcher unreachable)
+-rwxrwxrwx 1 hirokikogarumai hirokikogarumai 2603527 12月  3 14:54 docs/evidence/223/before_old_autoskip_title.png
+== restore ESM ==
+total 7092
+-rw-rw-rw- 1 u0_a192 u0_a192 7229551 2026-12-01 08:59 Oblivion - Misc.bsa
+-rw-rw-rw- 1 u0_a192 u0_a192     988 2026-12-02 06:51 Oblivion.esm
+BEFORE RUN DONE
+
+# reading: with no Oblivion.esm at the data path the OLD build still
+# auto-skips the launcher ("Auto-skipping launcher" without the
+# "; data path valid" suffix = old binary), so the only screen where the
+# player could pick a data path was unreachable -> stranded on the title
+# screen (screenshot: before_old_autoskip_title.png). ESM restored after run.

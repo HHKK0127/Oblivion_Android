@@ -1,0 +1,40 @@
+#221 BEFORE tap-2 probe (old renderer.cpp) - emulator-5554, 1920x1200
+# old APK installed 14:49 (built 14:48:50 from stash), script /tmp/opencode/probe221_before_tap2.sh
+# host clock 2026-12-03 14:59 (device log time 05:59)
+
+3rd Menu hit layout at +9400ms
+== tap 1 ==
+DEFERRED at +200ms
+CHARGEN STILL CLOSED 15s after tap1 (symptom)
+== tap 2 (workaround) ==
+CHARGEN NOT OPEN 30s after tap2
+== logs ==
+12-03 05:59:21.780 I/TitleScreen( 6837): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 05:59:22.039 I/TitleScreen( 6837): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 05:59:22.119 I/Renderer( 6837): Auto-skipping launcher (IntroVideoActivity already played)
+12-03 05:59:22.466 I/TitleScreen( 6837): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.9085 gap=61.3 cap=27.8
+12-03 05:59:23.240 I/TitleScreen( 6837): Menu touch DOWN at (715.0, 872.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1110.0)
+12-03 05:59:23.255 I/TitleScreen( 6837): Menu selection: New Game
+12-03 05:59:23.261 I/Renderer( 6837): New Game deferred until asset and ESM loading completes
+12-03 05:59:24.148 I/Renderer( 6837):   [OK] Extracted Oblivion.esm (988 bytes)
+12-03 05:59:24.166 I/Renderer( 6837):   [OK] Loaded Oblivion.esm (async, accepted esm size=988)
+RESULT before221 deferred=1 opened_after_tap1=0 opened_after_tap2=0
+
+# reading: the ESM landed at 05:59:24.166 (gate OPEN, 905 ms after tap 1), yet
+# a second tap at ~05:59:38 produced NO "Menu touch DOWN" and chargen never
+# opened within 30 s. The old code is a permanent deadlock, worse than the
+# ticket's "2 taps":
+#   1. title_screen.cpp:1253-1255 (handleMenuSelection, menu_new):
+#      state = TRANSITIONING; transitionAlpha = 0; gameStarted = true;
+#   2. title_screen.cpp update() has NO TRANSITIONING case (default: break,
+#      L475-476) and no assignment leaves that state -> terminal state.
+#   3. title_screen.cpp:1035-1095 (onTouchEvent) handles only INTRO_MOVIE /
+#      LOGO_DISPLAY / MENU / CREDITS -> taps in TRANSITIONING are dropped
+#      before the "Menu touch DOWN" log.
+#   4. old renderer.cpp deferred branch: resetGameStarted() sets
+#      gameStarted=false (title_screen.h:372) and returns -> the gate branch
+#      is never re-entered, so chargen can never open.
+#   5. renderFadeOut (L1015-1031) advances transitionAlpha by
+#      0.016/TRANSITION_FADE_DURATION per frame -> the screen stays black.
+# Two independent runs (before_run.sh 05:50 and this probe 05:59) both show
+# tap 2 producing no touch log at all.

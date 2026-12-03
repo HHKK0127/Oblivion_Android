@@ -1,0 +1,26 @@
+#221 BEFORE (old renderer.cpp at HEAD 97dc79ed) - emulator-5554, 1920x1200
+# old APK built 14:48:50 (stash of renderer.cpp only), script /tmp/opencode/before_run.sh
+# host clock 2026-12-03 14:50 (device log time 05:50)
+
+########## BEFORE #221: one immediate tap (old code) ##########
+3rd Menu hit layout at +11000ms
+== tap 1 at (715,872) ==
+DEFERRED logged at +200ms
+CHARGEN NOT OPEN after 60s with ONE tap  <-- old-code symptom
+== tap 2 (the workaround) ==
+-- logs (221 arm) --
+12-03 05:50:19.213 I/TitleScreen( 5612): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 05:50:19.515 I/TitleScreen( 5612): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 05:50:19.582 I/Renderer( 5612): Auto-skipping launcher (IntroVideoActivity already played)
+12-03 05:50:19.781 I/TitleScreen( 5612): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.9085 gap=61.3 cap=27.8
+12-03 05:50:20.548 I/TitleScreen( 5612): Menu touch DOWN at (715.0, 872.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1110.0)
+12-03 05:50:20.606 I/TitleScreen( 5612): Menu selection: New Game
+12-03 05:50:20.641 I/Renderer( 5612): New Game deferred until asset and ESM loading completes
+RESULT_221 deferred=1 opened_after_tap1=0
+
+# reading: on old code the first New Game tap is consumed (resetGameStarted()
+# at renderer.cpp old L5128) and chargen stays closed for the whole 60 s wait.
+# The old log line has no "(tap kept...)" suffix - that string only exists in
+# the new build, so this dump proves the OLD binary ran.
+# NOTE: the tap-2 workaround did not appear in this dump (no second
+# "Menu touch DOWN"); a dedicated tap-2 probe follows in before_tap2_dead.txt.

@@ -1,0 +1,27 @@
+#223 ARM B (data path INVALID -> launcher kept) - NEW renderer.cpp
+# emulator-5554, 1920x1200, APK built 13:28:07, script /tmp/opencode/test223.sh
+# host clock 2026-12-03 15:00 (device log time 05:00)
+
+### 1. hide the ESM
+-rw-rw-rw- 1 u0_a192 u0_a192 7229551 2026-12-01 08:59 Oblivion - Misc.bsa
+-rw-rw-rw- 1 u0_a192 u0_a192     988 2026-12-02 06:51 Oblivion.esm.hidden
+===== ARM: B: data path INVALID (ESM hidden) =====
+  marker seen at 36s
+-- markers --
+12-03 05:00:03.845 I/TitleScreen( 6553): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 05:00:04.152 I/TitleScreen( 6553): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 05:00:04.261 I/Renderer( 6553): Retrying game data load (1/300; data path present, archives not loaded)
+12-03 05:00:04.262 I/Renderer( 6553): Launcher kept: no usable game data path (dataPath='/data/user/0/com.example.oblivion/files/data')
+12-03 05:00:05.427 I/Renderer( 6553): Retrying game data load (2/300; data path present, archives not loaded)
+12-03 05:00:06.433 I/Renderer( 6553): Retrying game data load (3/300; data path present, archives not loaded)
+-- verdict --
+  => LAUNCHER KEPT (#223 negative branch)
+### 2. restore the ESM
+-rw-rw-rw- 1 u0_a192 u0_a192 7229551 2026-12-01 08:59 Oblivion - Misc.bsa
+-rw-rw-rw- 1 u0_a192 u0_a192     988 2026-12-02 06:51 Oblivion.esm
+RESTORED
+
+# reading: with no Oblivion.esm at the registered data path the auto-skip is
+# suppressed and the launcher (the only place the player can pick that path)
+# stays reachable. With the ESM present the launcher still auto-skips as before
+# (arm A), so the normal path is unchanged.

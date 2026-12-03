@@ -1,0 +1,3 @@
+12-03 06:08:36.774 I/TitleScreen( 7536): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 06:08:37.177 I/TitleScreen( 7536): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 06:08:37.321 I/Renderer( 7536): Launcher kept: no usable game data path (dataPath='/data/user/0/com.example.oblivion/files/data')

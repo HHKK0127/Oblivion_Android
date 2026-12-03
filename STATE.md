@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-03 — #221 New Game 1 タップ化・#223 launcher auto-skip 条件化（実機 A/B 検証済み）
+
+- **裁定（#221 の根因は「2 タップ」ではなく永続デッドロック）**: 旧ゲートは `resetGameStarted()`＋`return` で 1 タップ目を放棄。`handleMenuSelection`（`title_screen.cpp:1253-1255`）が `menu_new` で `state = TRANSITIONING` にするが `update()` に TRANSITIONING case が無く（`default: break` L475-476）、同状態を出る代入も無い＝終端状態。`onTouchEvent`（L1035-1095）は INTRO_MOVIE/LOGO_DISPLAY/MENU/CREDITS のみ処理するため 2 タップ目はログすら出ない。`renderFadeOut`（L1015-1031）が黒まで進めてそのまま。修正は `gameStarted` を保持し、ゲート開放時に else 分岐が `setChargenUi(ChargenUi::Panel)` を実行（黒フェードは chargen への遷移として機能）。
+- **裁定（#223）**: auto-skip の条件を「registered data path に `Oblivion.esm` が実在する」に限定（`renderer.cpp:4862-4902`、判定は `assetManager->getDataPath()`＋`std::ifstream(...).good()`）。skip 分は `launcherAutoSkipped = true`、keep 分は毎フレーム再評価。`maybeRetryGameDataLoad`（L3405）は不変更（初回失敗停止案は L3406-3410 のコメントが示す「登録後に抽出が済むまで待つ」経路を壊す。欠落時は `gameDataMissing_` で `seedChargenRaces` の `showMessage` が担う）。
+- **反映**: `docs/evidence/221/`（`before_one_tap.txt` / `before_tap2_dead.txt` / `after_one_tap.txt` / `after_chargen_one_tap.{txt,png}`）、`docs/evidence/223/`（`before_autoskip_no_esm.txt` / `before_old_autoskip_title.png` / `arm_a_autoskip.txt` / `arm_b_launcher_kept.txt` / `after_launcher_kept.{txt,png}`）。`docs/claims.md` に宣言行（`Renderer::render` のみ触る）。
+- **実装**: `app/src/main/cpp/engine/renderer.cpp` の `Renderer::render` のみ（47+/15−、`git stash` で同一端末 A/B）。`renderer.h` / `race_sex_panel*` / `ui_toggle*` / `ui_slider*` / `setChargenUi` 等は非接触。
+- **検証**（emulator-5554 / 1920x1200、`logcat -d -v time` フル）:
+  - `#221` before（旧 APK 14:48:50、stash build）: 1 タップ → `New Game deferred until asset and ESM loading completes` → 60 秒待って `Game started!` 0 件。専用 probe 2 回目（05:59）では tap2 後も `Menu touch DOWN` 0 件・30 秒で開かず。ESM は 05:59:24.166 にロード済み（ゲート開放後も入力死を確認）。
+  - `#221` after（new APK）: 1 タップ → `New Game deferred…(tap kept; chargen opens when the data lands)`（05:36:12.478）→ `Game started! Opening character creation`（05:36:13.471、+993 ms・タップ 1 回）。RaceSexPanel のスクショ `after_chargen_one_tap.png`。2 回目 run（06:13、タップ時ゲート既開き）も 1 タップで開く。
+  - `#223` before（ESM 隠匿・旧 APK）: `Auto-skipping launcher (IntroVideoActivity already played)`（接尾 `; data path valid` なし＝旧ビルド）→ title 停滞（`before_old_autoskip_title.png`）。
+  - `#223` after arm B（ESM 隠匿・new APK）: `Launcher kept: no usable game data path (dataPath='/data/user/0/com.example.oblivion/files/data')` → launcher 本体（Play/Data Files/Options…）のスクショ。arm A（ESM あり）: `Auto-skipping launcher (IntroVideoActivity already played; data path valid)`＝従来どおり。ESM 復元済み。
+  - host: `=== HOST RUNNER: ALL GREEN (0 suite(s) failed) ===`（`RaceSexPanel 145/145`、`HOST_EXIT=0`、ログ `/tmp/opencode/host_after_221_223.log`）。
+- **未確認**: 実 ESM（277,504,985 B）での deferred 窓。現環境はスタブ ESM（988 B）で、after 2 回目はタップ時点でゲートが開いており deferred 経路は 1 回目のみ通過。`#221` の長いパース中の黒画面（TRANSITIONING フェード完了後）の UX は未評価。
+
 ## 2026-12-02 — CI 赤の修正（smoke 出力の自己撞着）・ログ退避・SSH push
 
 - **push**: 手元 5 本（`4f088f8b` `570da39d` `bdfd7dfc` `f4d23071` `7b204cf5`）は `origin/master` に含まれることを確認（`git branch -r --contains`）。**workflow を触るコミットは HTTPS の gh トークン（scopes に `workflow` 無し）で拒否されるため SSH で push する**。`origin` は push=SSH（`git@github.com:HHKK0127/Oblivion_Android.git`）。`gh auth refresh -s workflow` は不要（人間タスクから降ろしてよい）。

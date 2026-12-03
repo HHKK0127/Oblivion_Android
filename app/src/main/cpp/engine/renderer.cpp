@@ -4862,8 +4862,26 @@ void Renderer::render(float deltaTime) {
     if (showLauncher && launcherScreen) {
         // Auto-skip launcher since IntroVideoActivity already played the intro
         static bool launcherAutoSkipped = false;
-        if (!launcherAutoSkipped) {
-            LOGI("Auto-skipping launcher (IntroVideoActivity already played)");
+        // #223: only skip when the registered data path actually holds the game
+        // data. The launcher is the only place the player can pick that path, so
+        // skipping it with no usable path stranded them on the title screen with
+        // "Game data was not found" plus the 1 Hz retry. Renderer::init() applies
+        // g_pendingDataPath to assetManager (L156-159) before the first render(),
+        // so this reads the path that is really in effect.
+        static bool launcherKeepLogged = false;
+        const std::string dataPathNow =
+            assetManager ? assetManager->getDataPath() : std::string();
+        const bool dataPathValid =
+            !dataPathNow.empty() && std::ifstream(dataPathNow + "/Oblivion.esm").good();
+        if (!launcherAutoSkipped && !dataPathValid) {
+            if (!launcherKeepLogged) {
+                launcherKeepLogged = true;
+                LOGI("Launcher kept: no usable game data path (dataPath='%s')",
+                     dataPathNow.c_str());
+            }
+        } else if (!launcherAutoSkipped) {
+            launcherKeepLogged = false;
+            LOGI("Auto-skipping launcher (IntroVideoActivity already played; data path valid)");
             showLauncher = false;
             showTitleScreen = true;
             if (titleScreen) {
@@ -5125,22 +5143,36 @@ void Renderer::render(float deltaTime) {
             // already visible. Character creation reads the parsed records,
             // so do not enter it until the worker has published a complete
             // data set on the render thread.
+            //
+            // #221: keep the request instead of dropping it. resetGameStarted()
+            // threw the first tap away, so only a second New Game tap ever found
+            // the gate open - the async ESM parse (submitESMParse below) leaves
+            // gameDataLoadAttempted false for its whole duration. gameStarted now
+            // stays set, and chargen opens on the first frame the gate is open.
+            // Logged once: this branch runs every frame until the data lands.
+            // There is no early return either - it skipped the overlay pass below
+            // (drawModalOverlays, debug menu, perf endFrame) on every frame.
+            static bool newGameDeferredLogged = false;
             if (!assetManager ||
                 !gameDataLoadAttempted.load(std::memory_order_acquire)) {
-                titleScreen->resetGameStarted();
-                LOGI("New Game deferred until asset and ESM loading completes");
-                return;
+                if (!newGameDeferredLogged) {
+                    newGameDeferredLogged = true;
+                    LOGI("New Game deferred until asset and ESM loading completes "
+                         "(tap kept; chargen opens when the data lands)");
+                }
+            } else {
+                newGameDeferredLogged = false;
+                showTitleScreen = false;
+                if (characterCreationUI) {
+                    characterCreationUI->setESMManager(&assetManager->getEsmManager());
+                }
+                // Default chargen UI is the RaceSexPanel (21-page wizard). It is
+                // EXPERIMENTAL: the race is carried as Player::raceFormID only —
+                // bonus/HP/spell/mesh are not applied (V-654-4). The console
+                // `chargenpanel` switches back to the Legacy UI.
+                setChargenUi(ChargenUi::Panel);
+                LOGI("Game started! Opening character creation (Panel, experimental).");
             }
-            showTitleScreen = false;
-            if (characterCreationUI) {
-                characterCreationUI->setESMManager(&assetManager->getEsmManager());
-            }
-            // Default chargen UI is the RaceSexPanel (21-page wizard). It is
-            // EXPERIMENTAL: the race is carried as Player::raceFormID only —
-            // bonus/HP/spell/mesh are not applied (V-654-4). The console
-            // `chargenpanel` switches back to the Legacy UI.
-            setChargenUi(ChargenUi::Panel);
-            LOGI("Game started! Opening character creation (Panel, experimental).");
         }
         // Render DebugMenu/GameConsole overlays on top of title screen too
         if (debugMenu) {

@@ -1,0 +1,22 @@
+#223 ARM A (data path VALID -> auto-skip) - NEW renderer.cpp
+# emulator-5554, 1920x1200, APK built 13:28:07, script /tmp/opencode/test223.sh
+# host clock 2026-12-03 14:59 (device log time 04:59)
+
+### 0. ESM present?
+total 7092
+drwx------ 2 u0_a192 u0_a192    4096 2026-12-03 04:48 .
+drwxrwx--x 4 u0_a192 u0_a192    4096 2026-12-03 04:42 ..
+-rw-rw-rw- 1 u0_a192 u0_a192 7229551 2026-12-01 08:59 Oblivion - Misc.bsa
+-rw-rw-rw- 1 u0_a192 u0_a192     988 2026-12-02 06:51 Oblivion.esm
+===== ARM: A: data path VALID (ESM present) =====
+  marker seen at 36s
+-- markers --
+12-03 04:59:14.234 I/TitleScreen( 6356): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 04:59:14.528 I/TitleScreen( 6356): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 04:59:14.591 I/Renderer( 6356): Retrying game data load (1/300; data path present, archives not loaded)
+12-03 04:59:14.591 I/Renderer( 6356): Auto-skipping launcher (IntroVideoActivity already played; data path valid)
+12-03 04:59:14.867 I/TitleScreen( 6356): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.9085 gap=61.3 cap=27.8
+12-03 04:59:15.593 I/Renderer( 6356): Retrying game data load (2/300; data path present, archives not loaded)
+12-03 04:59:16.642 I/Renderer( 6356): Retrying game data load (3/300; data path present, archives not loaded)
+-- verdict --
+  => AUTO-SKIP (launcher skipped)

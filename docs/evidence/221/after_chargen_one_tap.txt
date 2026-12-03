@@ -1,0 +1,8 @@
+12-03 06:12:57.114 I/TitleScreen( 7813): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-03 06:12:57.959 I/TitleScreen( 7813): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
+12-03 06:12:58.191 I/Renderer( 7813): Auto-skipping launcher (IntroVideoActivity already played; data path valid)
+12-03 06:13:01.244 I/Renderer( 7813):   [OK] Loaded Oblivion.esm (async, accepted esm size=988)
+12-03 06:13:02.017 I/TitleScreen( 7813): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.9085 gap=61.3 cap=27.8
+12-03 06:13:03.777 I/TitleScreen( 7813): Menu touch DOWN at (715.0, 872.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1110.0)
+12-03 06:13:03.861 I/TitleScreen( 7813): Menu selection: New Game
+12-03 06:13:04.030 I/Renderer( 7813): Game started! Opening character creation (Panel, experimental).
