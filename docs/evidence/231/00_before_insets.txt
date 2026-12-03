@@ -1,0 +1,12 @@
+  mCurrentFocus=Window{f9bacd7 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+  mFocusedApp=ActivityRecord{b39ab34 u0 com.example.oblivion/.MainActivity t79}
+      InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][960,29] visible=false
+      InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,421][960,480] visible=true
+    ITYPE_NAVIGATION_BAR -> Window{f9bacd7 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+    ITYPE_STATUS_BAR -> Window{f9bacd7 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+    ITYPE_NAVIGATION_BAR -> 
+   mSource=    InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,421][960,480] visible=true
+   mControl=    InsetsSourceControl type=ITYPE_NAVIGATION_BAR mLeash=Surface(name=Surface(name=175c8ff NavigationBar0)/@0x772ed15 - animation-leash)/@0x2a641b5 mSurfacePosition=Point(0, 421)
+   mFakeControl=    InsetsSourceControl type=ITYPE_NAVIGATION_BAR mLeash=null mSurfacePosition=Point(0, 0)
+    ITYPE_STATUS_BAR -> 
+   mSource=    InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][960,29] visible=false

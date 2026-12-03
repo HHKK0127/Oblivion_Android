@@ -1,0 +1,8 @@
+12-03 19:35:20.770 26329 26354 D TitleScreen: === rebuildMenuLayout called, buttons=6, screen=1920x1080 ===
+12-03 19:35:21.173 26329 26354 I RetroFilter: ===== RetroFilter::initialize(960, 421) =====
+12-03 19:35:21.186 26329 26354 I GameRenderer: === onSurfaceChanged: 960x421 ===
+12-03 19:35:21.187 26329 26354 D JNI_Bridge: nativeSetViewport called: 960 x 421
+12-03 19:35:21.187 26329 26354 D TitleScreen: === rebuildMenuLayout called, buttons=6, screen=960x421 ===
+12-03 19:35:21.188 26329 26354 D GameRenderer: View size set: 960x421
+12-03 19:35:21.244 26329 26354 D TitleScreen: === rebuildMenuLayout called, buttons=6, screen=960x421 ===
+12-03 19:35:21.244 26329 26354 D TitleScreen: === rebuildMenuLayout called, buttons=6, screen=960x421 ===

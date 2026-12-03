@@ -1,0 +1,2 @@
+12-03 20:53:50.448 29096 29122 I GameRenderer: === onSurfaceChanged: 960x480 ===
+12-03 20:53:50.448 29096 29122 D JNI_Bridge: nativeSetViewport called: 960 x 480

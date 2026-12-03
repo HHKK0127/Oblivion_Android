@@ -123,6 +123,9 @@ class MainActivity : Activity() {
             android.view.WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
         )
 
+        // Hide the system bars so the GL surface is laid out full-frame.
+        enterImmersiveMode()
+
         instance = this
 
         if (intent?.getBooleanExtra(EXTRA_RUN_NATIVE_TESTS, false) == true) {
@@ -172,6 +175,37 @@ class MainActivity : Activity() {
             }.start()
         } catch (e: Exception) {
             Log.e(TAG, "Exception in onCreate: ${e.message}", e)
+        }
+    }
+
+    /**
+     * Hides the status and navigation bars and keeps the GL surface full-frame.
+     *
+     * The surface view is laid out inside the window's content area, so the 59px
+     * navigation bar at 960x480 shrinks the surface to 960x421. That halved the
+     * chargen layout scale (min(960/1280, 421/960) = 0.4385 instead of 0.5), so
+     * the bars are hidden to hand the renderer the full 960x480.
+     *
+     * IMMERSIVE_STICKY lets the bars peek back on a swipe and auto-hide without a
+     * permanent relayout. Immersive mode is dropped whenever the window loses
+     * focus or an interruption appears, so it is re-applied in
+     * onWindowFocusChanged.
+     */
+    @Suppress("DEPRECATION")
+    private fun enterImmersiveMode() {
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+            or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+        )
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            enterImmersiveMode()
         }
     }
 
