@@ -19,6 +19,12 @@
 
 namespace {
 
+// COLOR_PARCHMENT from title_screen.h (0.72, 0.64, 0.49). Kept local so the panel does
+// not pull in the whole title screen header. Used for the Toggle/Slider row labels (#217 A).
+// TODO: share this with title_screen.h once a common color header exists.
+// (const, not constexpr: glm::vec4 is not a literal type.)
+const glm::vec4 kLabelColor(0.72f, 0.64f, 0.49f, 1.0f);
+
 // Set the text scale on whichever label-bearing widget this is. Both setters are
 // inline on their classes, so the dynamic_cast only needs the headers (no link
 // dependency on ui_button.cpp / menu_text_component.cpp).
@@ -82,6 +88,27 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
             // do the same for their buttons).
             widget->initialize();
             addChild(widget);
+        }
+        // #217 A: the XML gives Toggle/Slider rows a label <text> child of the row <rect>
+        // (offset (0,0), left justified). The XML <font> value is 3, which is
+        // Tahoma_Bold_Small (sFontFile_3), NOT TextRenderer::FontType value 3: the two
+        // numberings differ (xmlFontToFontType in menu_ui_builder.cpp:53-62 maps XML 3 ->
+        // FontType::TahomaBoldSmall(5); XML 2 -> KingthingsShadowed(3)). Button rows draw
+        // their own label, so only these two types get one. It is not pushed into
+        // elements_, so rowOfElement()/hitTest() never see it.
+        if (widget && (e.type == ElemType::Toggle || e.type == ElemType::Slider)) {
+            auto label =
+                std::make_shared<oblivion::ui::MenuTextComponent>(e.label, text_renderer);
+            label->setText(e.label);
+            label->setFont(FontType::TahomaBoldSmall);  // XML font 3
+            label->setJustify("left");  // XML has no <justify>; the default anchor is left
+            label->setTextColor(kLabelColor);
+            label->initialize();
+            e.label_widget = label;
+            // Deliberately NOT addChild(): RaceSexPanel::render() draws the index-cycler
+            // arrows/marker after UIPanel::render(), so a child label would sit under the
+            // left arrow (the XML puts the label at the row origin (0,0), the same x as the
+            // arrow). Rendering it after the arrows keeps it visible at the authored spot.
         }
     }
 
@@ -151,6 +178,14 @@ void RaceSexPanel::applyLayout() {
         e.widget->setSize(r.w, r.h);
         e.widget->setVisible(isElementVisible(e.page_slot, row));
         setWidgetScale(e.widget.get(), s);
+        // #217 A: the label sits at the row rect's origin (XML offset (0, 0)), so it
+        // shares the row's rect and visibility.
+        if (e.label_widget) {
+            e.label_widget->setPosition(r.x, r.y);
+            e.label_widget->setSize(r.w, r.h);
+            e.label_widget->setVisible(isElementVisible(e.page_slot, row));
+            setWidgetScale(e.label_widget.get(), s);
+        }
         // §10.4: the race toggle shows the selected race name; the description
         // text shows the selected race's description.
         if (e.id == RACE_TOGGLE_ID) {

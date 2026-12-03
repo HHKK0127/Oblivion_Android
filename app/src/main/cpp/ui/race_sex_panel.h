@@ -183,6 +183,14 @@ public:
         // race_sex_panel_instantiator.cpp). Null until then, so the host suite
         // exercises the descriptor without pulling in the GL / text stack.
         std::shared_ptr<UIComponent> widget;
+
+        // #217 A: label widget for Toggle/Slider rows. The XML puts a row's label in a
+        // <text> child of the row <rect> at offset (0, 0), font 3 (= Tahoma_Bold_Small /
+        // FontType::TahomaBoldSmall; see menu_ui_builder.cpp xmlFontToFontType), left
+        // justified (race_sex_menu.xml L464/L615; tmp/re/v662_toggle_slider_label_rect.md).
+        // Button rows draw their own label, so only Toggle/Slider get one here. Kept out of
+        // elements_ so hit testing never sees it (the <text> template is non-interactive).
+        std::shared_ptr<UIComponent> label_widget;
     };
 
     // +0x40: page id per slot (Main=0, others = ++counter at build time).

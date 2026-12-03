@@ -1888,6 +1888,23 @@ bool RaceSexPanelTests::runAllTests() {
                "painted=" + std::to_string(painted.size()));
     }
 
+    // --- #217 A: a <text> row is non-interactive (the original has no click handler) ---
+    {
+        RaceSexPanel t;
+        t.setScreenSize(1280, 960);
+        t.init();
+        t.setVisible(true);
+        t.setCurrentPage(Page::PAGE_RACE);
+        // Race page rows: 0 Gender (toggle), 1 Race (toggle), 2 Race Description (text).
+        record("hitTest: a Text row returns -1 (non-interactive)",
+               t.hitTest(10, 2 * 93) == -1,
+               "got " + std::to_string(t.hitTest(10, 2 * 93)));
+        record("hitTest: the Toggle rows on the same page still hit",
+               t.hitTest(10, 0) == 210 && t.hitTest(10, 93) == 211,
+               "got " + std::to_string(t.hitTest(10, 0)) + "," +
+                   std::to_string(t.hitTest(10, 93)));
+    }
+
     // --- #222: a child added after the parent's setScreenSize() inherits the size ---
     // UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is handed,
     // so a child that kept UIComponent's 1920x1080 default would draw every quad at the

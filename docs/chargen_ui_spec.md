@@ -100,7 +100,7 @@
 | 90 | `race_button_done` | 0x5A | `+0x3c` |
 
 - **id は保存される trait**: `SetFloat(tile, 0xFA8, id)` は「同値なら string trait 以外 skip」で格納（`0x58CA00`）。Main の `id=0` は既定 0 のため未格納、`&generic;` の `-1` は格納。
-- **label は `SetName`（`0x58A020`）→ `Tile::name`（trait `0xBBA`, `this+8`）**。`user2` ではない。
+- **label は `user2`（trait `0xFB0`）へ `SetString` で格納**する。builder は `SetString(tile, 0xFB0, label)` を呼び、ラベルの `<text>` は `parent()` の `user2` を読む。trait `0xBBA`(`name`) は pane/tile の**識別名**（`this+8`）であって、ラベル文字列の格納先ではない（RE 2026-12-02, `tmp/re/v662_toggle_slider_label_rect.md` 追補）。
 
 ### trait 表（出所: XOBSE `obse/obse/GameTiles.h` `eTileValue`、v634 §17 実読）`[確定(データ)]`
 
@@ -112,7 +112,7 @@
 | 0xFB4 | user6 | 0xFB5 | user7 | 0xFB6 | user8 |
 | 0xFDE | string | 0xFE1 | clicked（出所 XOBSE のみ・本 spec では未使用） | 0xBBA | **name** |
 
-- 本 spec が実際に使う trait は `0xFA8`(id) / `0xFAE`(user0) / `0xFB3`(user5) / `0xBBA`(name) / `0xFB5`(user7) / `0xFB6`(user8)。`0xFE1`=clicked は XOBSE 出所のみで、本 spec の実装では使用しない `[確定(データ)]`。
+- 本 spec が実際に使う trait は `0xFA8`(id) / `0xFAE`(user0) / `0xFB0`(user2, label) / `0xFB3`(user5) / `0xFB5`(user7) / `0xFB6`(user8)。`0xFE1`=clicked は XOBSE 出所のみで、本 spec の実装では使用しない `[確定(データ)]`。
 
 ### 名前引きヘルパ `0x5C3440` `[確定(命令)]`
 
@@ -224,7 +224,7 @@ arg1 == 98  → 0x5CCBF4: [0xB333C4].vtable[0x170]() → 0x526F00（リスト操
 3. メニューを開くたびに **21 pane スロットを NULL 初期化**（exe は消さないが安全側）。
 4. `&generic;`（-1）は非束縛。
 5. 遷移は 2 層: chain（Done/Return・現在ページで分岐）＋ family（**28 = 26 要素 + Random/Reset**）。family はタブボタンに限らず一部 toggle/slider を含む。**Main の Eyes トグル（204）/ Complexion スライダー（207）は family 外＝no menu handler (v662)**（204 は index 巡回（#199・widget 側が左右 ±1。`[+0x87C]` は配列添字で bool 反転ではない）、207 は slider でドラッグ変更が正常。§6.3）。
-6. label は `Tile::name`（`0xBBA`）。trait `0xFA8`=id / `0xFAE`=user0（現在ページ）/ `0xFB3`=user5（Done/Return ラベル）。
+6. label は `user2`（`0xFB0`）。trait `0xFA8`=id / `0xFAE`=user0（現在ページ）/ `0xFB3`=user5（Done/Return ラベル）。※ `0xBBA`(name) は pane/tile の識別名であり、ラベル文字列ではない（v662 追補）。
 7. `Element` は **descriptor**（`{id, user0_id, type, label, page_slot, value/min/max/step/jump, checked, widget}`）。identity は id（§0）。**widget 化は device-only の `RaceSexPanel::instantiate(TextRenderer*)`**（`app/src/main/cpp/ui/race_sex_panel_instantiator.cpp`）が行い `Element::widget` を埋める（Button→`UIButton`、Text→`MenuTextComponent`、Toggle→`UIToggle`、Slider→`UISlider`）。descriptor と widget を分けるのは `UIButton`/`MenuTextComponent` が `UISystem`/`TextRenderer` を引き込むため（コードベースの `menu_ui_builder`（descriptor・host 可） vs `menu_ui_instantiator`（device-only）と同じ分離）。slider/toggle の汎用 widget は既存に無いので新設（基底 `UIComponent`・命名は `UIButton` に準拠）。`add_*` のシグネチャは不変（パリティスクリプト `verify_race_sex_impl.py` は無変更）。
 
 ---

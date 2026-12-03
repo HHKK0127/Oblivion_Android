@@ -153,7 +153,9 @@ void RaceSexPanel::build_hair() {
     // #210: FUN_005c7ba0 supplies the index range via Tile::UpdateFloat(0xFB2=
     // user4, min) / (0xFB3=user5, max), overriding the XML default. Style: max =
     // (the race's HNAM hair count for the current gender) - 1, filtered by the
-    // HAIR flags (bit1 usable, bit2 not male, bit4 not female; RE v638).
+    // HAIR flags (bit0 usable, bit1 not male, bit2 not female; RE v670/v666,
+    // 2026-12-02: FUN_0051fe80 = [+0x48]&1, FUN_0051ffd0 tests bit1 for male /
+    // bit2 for female).
     // refreshIndexRanges() sets the real range; 0..0 is the pre-seed default.
     setToggleRange(STYLE_TOGGLE_ID, 0, 0);
     add_toggle(PAGE_HAIR, "Hair Color");        // 215
@@ -574,7 +576,14 @@ int RaceSexPanel::hitTest(int x, int y) const {
     if (ey < 0) return -1;
     const int row = ey / ROW_HEIGHT;
     if (row >= itemCount(current_page_)) return -1;
-    return elementIdAt(current_page_, row);
+    const int id = elementIdAt(current_page_, row);
+    // #217 A: the <text> template (id 104) is non-interactive - the original has no click
+    // handler for it - so a tap on a Text row must not return its id. find_element() is
+    // the same 0x94 lookup the rest of the class uses.
+    if (const Element* el = find_element(id)) {
+        if (el->type == ElemType::Text) return -1;
+    }
+    return id;
 }
 
 float RaceSexPanel::layoutScale() const {
@@ -887,6 +896,13 @@ void RaceSexPanel::render() {
         if (auto* toggle = dynamic_cast<UIToggle*>(e.widget.get())) {
             toggle->renderIndex(toggleDisplayIndex(e), toggleDisplayCount(e));
         }
+    }
+    // #217 A: the Toggle/Slider row labels are drawn here, after the arrows/marker, so
+    // they are not hidden by the left arrow that shares the row origin (see instantiate()).
+    // They are deliberately not children, so this is the only place they render.
+    for (const Element& e : elements_) {
+        if (!e.label_widget || !e.label_widget->isVisible()) continue;
+        e.label_widget->render();
     }
 }
 
