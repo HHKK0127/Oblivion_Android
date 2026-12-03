@@ -31,7 +31,40 @@ public:
     void setLabel(const std::string& label) { label_ = label; }
     const std::string& getLabel() const { return label_; }
 
+    // #225: override the index-cycler arrow geometry. The XML toggle template
+    // (race_sex_menu.xml L473/L508) draws shared_arrow_left/right at y=35,
+    // height=36, width 124 (left) / 121 (right) - NOT the vertically centred
+    // 0.8*row the default formula in renderIndex() uses. The default stays for
+    // every screen that does not call this; the chargen instantiator overrides
+    // it with the XML values (scaled to device pixels) so the label at the row
+    // origin (0,0) is not covered by the left arrow.
+    void setArrowGeometry(float leftW, float rightW, float height, float y) {
+        arrowWLeft_ = leftW;
+        arrowWRight_ = rightW;
+        arrowH_ = height;
+        arrowY_ = y;
+        hasArrowGeometry_ = true;
+    }
+    bool hasArrowGeometry() const { return hasArrowGeometry_; }
+
+    // Effective index-cycler arrow geometry (device px); `y` is relative to the
+    // row top. Used by renderIndex() and pinned by the host suite: with no
+    // override it is the historical default (0.8*row height, vertically centred,
+    // 0.6*height wide); after setArrowGeometry() it is exactly what was passed.
+    struct ArrowGeometry {
+        float leftW = 0.0f;
+        float rightW = 0.0f;
+        float height = 0.0f;
+        float y = 0.0f;
+    };
+    ArrowGeometry arrowGeometry() const;
+
 private:
     bool checked_ = false;
     std::string label_;
+    bool hasArrowGeometry_ = false;
+    float arrowWLeft_ = 0.0f;
+    float arrowWRight_ = 0.0f;
+    float arrowH_ = 0.0f;
+    float arrowY_ = 0.0f;
 };

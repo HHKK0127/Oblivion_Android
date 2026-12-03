@@ -68,6 +68,14 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
                 auto toggle = std::make_shared<UIToggle>(e.label);
                 toggle->setLabel(e.label);
                 toggle->setChecked(e.checked);
+                // #225: the XML toggle template's arrows (race_sex_menu.xml L473/L508):
+                // left x=0, right x=parent.width-121, both y=35 h=36 w=124/121. The
+                // template is authored in canvas px, so scale to device px here. This is
+                // the per-instance override: UIToggle's default formula stays untouched
+                // for every other screen.
+                const float arrowScale = layoutScale();
+                toggle->setArrowGeometry(124.0f * arrowScale, 121.0f * arrowScale,
+                                         36.0f * arrowScale, 35.0f * arrowScale);
                 widget = toggle;
                 break;
             }

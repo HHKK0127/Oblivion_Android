@@ -1905,6 +1905,35 @@ bool RaceSexPanelTests::runAllTests() {
                    std::to_string(t.hitTest(10, 93)));
     }
 
+    // --- #225: toggle index-cycler arrow geometry (default vs XML override) ---
+    {
+        // Default (no override) must keep the historical formula for every other screen:
+        // 0.8*row high, vertically centred, 0.6*height wide. Row height 93 -> h=74.4,
+        // y=(93-74.4)/2=9.3, w=74.4*0.6=44.64.
+        auto def = std::make_shared<UIToggle>("toggleDefault");
+        def->setSize(500.0f, 93.0f);
+        const auto gd = def->arrowGeometry();
+        record("toggle arrows: default stays 0.8*row / centred / 0.6*h",
+               !def->hasArrowGeometry() && std::fabs(gd.height - 74.4f) < 0.01f &&
+                   std::fabs(gd.y - 9.3f) < 0.01f && std::fabs(gd.leftW - 44.64f) < 0.01f &&
+                   std::fabs(gd.rightW - 44.64f) < 0.01f,
+               "h=" + std::to_string(gd.height) + " y=" + std::to_string(gd.y) +
+                   " wL=" + std::to_string(gd.leftW));
+
+        // Override (the chargen instantiator passes the XML values, scaled): exactly what
+        // was set, so the left arrow sits at y=35/h=36 and no longer covers the label.
+        auto ov = std::make_shared<UIToggle>("toggleOverride");
+        ov->setSize(578.0f, 107.5f);
+        ov->setArrowGeometry(143.4f, 139.9f, 41.6f, 40.5f);
+        const auto go = ov->arrowGeometry();
+        record("toggle arrows: setArrowGeometry overrides exactly",
+               ov->hasArrowGeometry() && std::fabs(go.leftW - 143.4f) < 0.01f &&
+                   std::fabs(go.rightW - 139.9f) < 0.01f &&
+                   std::fabs(go.height - 41.6f) < 0.01f && std::fabs(go.y - 40.5f) < 0.01f,
+               "h=" + std::to_string(go.height) + " y=" + std::to_string(go.y) +
+                   " wL=" + std::to_string(go.leftW) + " wR=" + std::to_string(go.rightW));
+    }
+
     // --- #222: a child added after the parent's setScreenSize() inherits the size ---
     // UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is handed,
     // so a child that kept UIComponent's 1920x1080 default would draw every quad at the

@@ -38,7 +38,7 @@
 
 | lane | owner | paths（glob） | branch | status |
 |---|---|---|---|---|
-| chargen-panel | 並行セッション | `app/src/main/cpp/ui/ui_toggle*`, `app/src/main/cpp/game/chargen_commit*`（`renderer.cpp` の chargen 配線は #161 行へ、`race_sex_panel*` は 2026-12-02 に #217 行へ引き渡し済み） | master 済み | active（下記の残のみ） |
+| chargen-panel | 並行セッション | `app/src/main/cpp/game/chargen_commit*`（`renderer.cpp` の chargen 配線は #161 行へ、`race_sex_panel*` は 2026-12-02 に #217 行へ、`ui_toggle*` は 2026-12-03 に #225 行へ引き渡し済み） | master 済み | active（下記の残のみ） |
 | #181 名前入力 | 本セッション | `app/src/main/cpp/ui/race_sex_panel*`, `app/src/main/cpp/ui/text_renderer.{h,cpp}`, `app/src/main/cpp/engine/renderer.{h,cpp}`, `app/src/main/cpp/tests/race_sex_panel_tests.cpp`, `app/src/main/cpp/jni_bridge.cpp`, `app/src/main/java/com/example/oblivion/{GameRenderer,CharacterNameBridge}.kt` | 済（master） | merged（2026-12-02 に `race_sex_panel*` を #217 行へ移管）。**単一レーン。landing まで `race_sex_panel*` / `renderer.cpp` / `tests/race_sex_panel_tests.cpp` は並行不可触**。2026-11-29 に並行レーンとの同一ツリー同時編集が発生し HEAD がコンパイル不能になった（ヘッダ差分の巻き込み）→ 人間承認のパラメータ形（`trySetPlayerName(name, measured_width)`）に揃えて修復し、以後は本レーンが単一で持つ |
 | ci-gates / golden | 本セッション→並行レーンが landing | `scripts/**`, `docs/evidence/**`, `docs/smoke-tests/**`, `.github/workflows/**`, `docs/claims.md` | master 済み | merged |
 | re | RE セッション | `tmp/re/**`, `D:\re\**` | —（成果は master へ `re vXXX:` コミット） | active |
@@ -49,6 +49,8 @@
 
 | #215 host-runner 並列化 | 本セッション | `tools/host_tests/run_host_tests.sh`（#215 の compile 並列ブロックのみ）, `docs/claims.md`, `docs/evidence/215/**` | master | active（並列化は着地済み。陰性対照 2 つ＋緑＋wall time 384.9 s を取得。`run_host_tests.sh` は 2026-12-02 に別レーンの編集再開で一旦引き渡し） |
 | #217 panel 表示 spec 整合 | 本セッション | `app/src/main/cpp/ui/race_sex_panel*`, `docs/chargen_ui_spec.md`, `docs/evidence/217/**`（`ui_toggle.*` / `ui_slider.*` は文字を描かないため不要と判明。`ui_button.*` は共用だが色はパネル側から既存の `setLabelColor` で設定するので変更しない） | master | active（`chargen-panel` と `#181` から `race_sex_panel*` を移管。`renderer.cpp` は #161 行のまま）。A（Toggle/Slider 行ラベル、font 3/parchment/行 rect (0,0)）実装・エミュレータ確認済み（Main/Race/Hair）。**矢印 x は正典 XML で行相対 0（`race_template_toggle_left` は `<x>0</x><y>35</y>` 124×36、ラベルは `<x>0</x><y>0</y>`）なので動かさない**。ラベルと矢印/トラックの重なりは、現行 `ui_toggle.cpp:39-47` が矢印を縦中央に 0.8×行高で描くため（上端 `abs.y+0.1H`、行高 93 で `abs.y+9.3`）。形状補正は `ui_toggle.*` の別チケット（h=36/y=35/w=124 をインスタンス上書き） |
+
+| #225 toggle 矢印形状 | 本セッション | `app/src/main/cpp/ui/ui_toggle.*`, `app/src/main/cpp/ui/race_sex_panel_instantiator.cpp`, `docs/evidence/225/**` | master | active（正典 XML `race_template_toggle_left/right` = x=0 / parent.width−me.width, **y=35, h=36, w=124/121** に合わせる。既定式は据え置き、インスタンス側 `setArrowGeometry` で上書きして他画面のトグルに影響を出さない。**矢印 x は正典 0 のため動かさない**。マーカー（`dialog_selection_full.dds` w=parent.width h=64 y=25）は XML 上 hover ハイライトで、port の動く青セルは XML 根拠が無い → 別途裁定） |
 
 | #222 size 伝播 | 本セッション | `app/src/main/cpp/ui/ui_component.*`（**済。`ui_component.*` は共有へ戻す**）, `app/src/main/cpp/tests/race_sex_panel_tests.cpp`, `docs/evidence/222/**` | **済（c941292c）** | 完了。`addChild` が親の `screenWidth`/`screenHeight` を子へ伝播。host テスト 3 本＋陰性対照（①③ FAIL / ② 仕様上 PASS）。`#217` の `instantiate()` 呼び出しは belt and braces として残置。限界: `launcher_screen` / `settings_ui` は auto-skip で到達不能、`title_screen` は動画背景で画素比較不能 |
 
