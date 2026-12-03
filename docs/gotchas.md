@@ -307,3 +307,63 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
 - **手書き UI の注意**: `race_sex_panel_*` のような C++ 直書きパネルは XML パーサを通らないので、
   `setFont` に渡す enum を**自分で変換する**。必ず上表で対応を確認する。
 
+## 21. Supermemory への書き込みは Code Mode のツールから呼べない（HTTP 直叩き）
+
+- **症状**: `execute`（Code Mode）で `tools.supermemory(...)` を呼ぶと `Error: Unknown tool 'supermemory'`。
+  `search` のカタログにも出ない。CLI（`node <plugin>/dist/cli.js`）は `install` / `login` / `logout` /
+  `status` のみで `add` は無い。
+- **原因**: プラグイン `opencode-supermemory` のツールは Code Mode のカタログに露出しない
+  （2026-12-03 復帰確認。`supermemory status` は `Connected: yes`）。
+- **正しい手順（書き込み）**: REST を直叩きする。
+  ```
+  POST https://api.supermemory.ai/v3/documents
+  Authorization: Bearer $SUPERMEMORY_API_KEY
+  Content-Type: application/json
+
+  { "content": "...", "containerTag": "repo_oblivion_android__4f57c0aee90cfcf6",
+    "metadata": { "type": "project-config", "sm_capture_mode": "tool" } }
+  ```
+  読みは `POST /v4/search`（body `{q, containerTag, limit, searchMode:"hybrid"}`）、一覧は
+  `POST /v3/documents/list`。`SUPERMEMORY_API_KEY` は `~/.config/opencode/opencode.jsonc` の env にあり、
+  **コミットしない**（ローテーションで腐る）。
+- **正典との関係**: 正典は `<project>/.github/memory/session-memory.json`。Supermemory へは裁定と罠のみ。
+  **食い違ったらレジャーが勝つ**。
+
+## 22. `ai-todo resolve_conflicts` は「検出」ではなく実際に採番を変える
+
+- **症状**: `resolve_conflicts` を呼ぶと重複 ID を検出し、**グローバルに改名する**（本文の参照込み）。
+  2026-12-03 実例: アクティブ `#156→#233` / `#137→#234` / `#123→#232`、
+  アーカイブ `#151→#235` / `#134→#236` / `#129→#237`。
+- **原因**: ツール名は detect だが実体は resolve。`lint` が「重複ヘッダ無し」と言っても発火する
+  （ヘッダ＋本文参照のペアを重複と誤認する）。
+- **正しい手順**: 呼ばない。重複が気になるときは手で確認する。**解決してしまったら必ず `TODO.md` の
+  番号を読み直す**（他チケットの参照が旧 ID のまま残る）。復元は逆改名（`#23x`→元 ID）。
+  backup は `.ai-todo/backups/todo.ai.<timestamp>`。
+
+## 23. Android 実機 / WSL 検証の罠（adb.exe・emulator 再起動・pm clear・python3）
+
+- **`adb.exe` は WSL パスを解決できない**: `/tmp/...` の APK を渡すと install が失敗する →
+  Windows 側へコピーして `C:\...` パスで `install` する。
+- **エミュレータ再起動は PowerShell で**: WSL の `nohup emulator.exe &` はプロセスグループごと死ぬ →
+  `powershell.exe -Command "Start-Process -FilePath '...emulator.exe' -ArgumentList '-avd','Pixel_API34' -WindowStyle Minimized"`
+  で独立起動。
+- **`pm clear` を使わない**: `files/data` が消えて ESM/BSA が失われる。ESM を一時的に隠すときは
+  `run-as <pkg> sh -c 'cd files/data && mv Oblivion.esm Oblivion.esm.hidden'`、テスト後に必ず戻す。
+- **`python` コマンドが無い**: `python3` を使う（`python3 scripts/precheck.py`）。
+- **logcat は全バッファ**: `logcat -d -v time` をファイルへ落として grep する（`-t N` は取りこぼす）。
+
+## 24. `.gitignore` が `*.log` を除外する（証拠ログは `.txt` で保存）
+
+- **症状**: `docs/evidence/<ticket>/*.log` を置いても git が追跡しない。
+- **原因**: `.gitignore:161` の `*.log`。
+- **正しい手順**: 証拠ログは `.txt` で保存する（既存慣例 `docs/evidence/210/logcat-210.txt`）。
+  恒久策は `.gitignore` に `!docs/evidence/**/*.log` の否定を足すことだが、既存 `.txt` はそのままでよい。
+
+## 25. `copilot-instructions.md` は台帳を「CRLF」と書くが、実データは LF
+
+- **症状**: `.github/copilot-instructions.md` の台帳書式は「2 スペースインデント・**CRLF**・末尾改行なし」だが、
+  `.github/memory/session-memory.json` の実データは **LF**（`CRLF` = 0、`LF` = 16000 超。2026-12-03 実測）。
+- **原因**: 記述が実データに追随していない。
+- **正しい手順**: **実データ（LF）に従う**。台帳を書き換えるときは既存の行末に合わせる（CRLF で書くと全行差分になる）。
+  判定は `python3 -c "d=open(p,'rb').read(); print(d.count(b'\r\n'), d.count(b'\n'))"`。
+

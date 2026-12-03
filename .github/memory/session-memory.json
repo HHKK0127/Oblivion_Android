@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-03T10:45:00Z",
+  "lastUpdated": "2026-12-03T00:00:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -9933,7 +9933,7 @@
         "2026-11-04",
         "opencode"
       ],
-      "content": "graphify --update 完遂＋Copilot バンドル後続（serial268〜273）納品。graphify: AST 128 files→5,763n/11,785e、docs 63件 chunk 抽出（63/63全読・coverage partial 0）→本グラフ 48,709n/122,919e、tmp/re サイド 80ファイル=1,209n を統合（re_graph:: ns 除去+dedup）し最終 **49,914n/124,584e/1,316communities・health OK・labels 572継承**。graph.html/GRAPH_REPORT/cost 更新、画像1,667件は今回 vision 抽出デフォールト（manifest 未スタンプで次回 --update 再キュー、tmp/re 352件中 80件分のみ反映）。V268（v275 3/3確定: [0xB06C74]=bFull Screen:Display storage・INI ローダ=FUN_004A8800 indirect write・int→float=read側 fild@0x58D336/fstp@0x589FDF・template999=Instantiate FUN_00585410 再生成型68呼主）。V269（v276 6/6: INI ドライバ=FUN_004A85A0@0x40E747/0x513C52・型番号 0x14/0x19=action 要素/属性形・TileTemplateItem RTTI 3実在・qword[0xB06148]=NiTPointerMap ±1 台帳の境界錯視・TESSaveLoadGame=非ポリモーフィック単例、メソッド不動点150、+0xB0..0x1BC=完全死窓）。V270（v277 ブリッジ地図 5領域: barter 差分=①sqrt 引数 min→**max**②sk 合成=**Luck+Merc×0.4−20**（port は skill+0.4Luck）③丸め=**ceil が正しい、v262/v264 の『floor FUN_00484370』表記は誤称**④財布=min クランプ（port は拒否）⑤tier/steal 欠落、商人=ACBS 財布＋会話テーマ一括改动が前提（CNTO gold は誤陽性/誤陰性両発生）、object LOD=Phase 68 で実装済のため前提文陳腐化、GMST/Script VM 側残=§67.6 付録29行・ScriptEventList 22ハンドラ・effectType 0代入）。V271（v278 2/2: +0x48 書込=[確定負]（跨関数候補5件全部別クラス）、**集計器 g9 バグ3件発見で v276 足場を訂正**: +0x44 は write-only でなく書込6点/3関数・読取17点/12関数、0x1FFFF000/0x60000000=サイズ上限でなく**属性グループマスク台帳**（A=bit12..28+bit7/B=bit29..30、FUN_004535A0=CheckFlags 経由で extra 0x1F/0x21/0x23/0x35 の分岐駆動、0x7FFFF000 は静的 producer ゼロ））。V272（v279 docs §57.5/§59.5 数式訂正ドラフト＋テスト照合）はサブエージェント起動が 'Upstream response was not valid JSON' を11/04 に3連続失敗して**保留**（中間物3本 %TEMP% 残存・同じ指示書で再投入可）。V273（v280 属性 bit 和訳束）起票済。台帳 TODO_re49.md: total=159 done=151 open=8（bak122・round_verify ALL OK）。実装侧向け差し替え順序注記（v277）: sqrt max 化と barter_price_tests 期待値差替は同一セッション必須（テストが誤式を固定化しているため）、ACBS barterGold と会話テーマ判定は一括、docs 数式誤記の訂正は port 修正より先でないと再迷走する。",
+      "content": "graphify --update 完遂＋Copilot バンドル後続（serial268〜273）納品。graphify: AST 128 files→5,763n/11,785e、docs 63件 chunk 抽出（63/63全読・coverage partial 0）→本グラフ 48,709n/122,919e、tmp/re サイド 80ファイル=1,209n を統合（re_graph:: ns 除去+dedup）し最終 **49,914n/124,584e/1,316communities・health OK・labels 572継承**。graph.html/GRAPH_REPORT/cost 更新、画像1,667件は今回 vision 抽出デフォールト（manifest 未スタンプで次回 --update 再キュー、tmp/re 352件中 80件分のみ反映）。V268（v275 3/3確定: [0xB06C74]=bFull Screen:Display storage・INI ローダ=FUN_004A8800 indirect write・int→float=read側 fild@0x58D336/fstp@0x589FDF・template999=Instantiate FUN_00585410 再生成型68呼主）。V269（v276 6/6: INI ドライバ=FUN_004A85A0@0x40E747/0x513C52・型番号 0x14/0x19=action 要素/属性形・TileTemplateItem RTTI 3実在・qword[0xB06148]=NiTPointerMap ±1 台帳の境界錯視・TESSaveLoadGame=非ポリモーフィック単例、メソッド不動点150、+0xB0..0x1BC=完全死窓）。V270（v277 ブリッジ地図 5領域: barter 差分=①sqrt 引数 min→**max**②sk 合成=**Luck+Merc×0.4−20**（port は skill+0.4Luck）③丸め=**ceil が正しい、v262/v264 の『floor FUN_00484370』表記は誤称**④財布=min クランプ（port は拒否）⑤tier/steal 欠落、商人=ACBS 財布＋会話テーマ一括改動が前提（CNTO gold は誤陽性/誤陰性両発生）、object LOD=Phase 68 で実装済のため前提文陳腐化、GMST/Script VM 側残=§67.6 付録29行・ScriptEventList 22ハンドラ・effectType 0代入）。V271（v278 2/2: +0x48 書込=[確定負]（跨関数候補5件全部別クラス）、**集計器 g9 バグ3件発見で v276 足場を訂正**: +0x44 は write-only でなく書込6点/3関数・読取17点/12関数、0x1FFFF000/0x60000000=サイズ上限でなく**属性グループマスク台帳**（A=bit12..28+bit7/B=bit29..30、FUN_004535A0=CheckFlags 経由で extra 0x1F/0x21/0x23/0x35 の分岐駆動、0x7FFFF000 は静的 producer ゼロ））。V272（v279 docs §57.5/§59.5 数式訂正ドラフト＋テスト照合）はサブエージェント起動が 'Upstream response was not valid JSON' を11/04 に3連続失敗して**保留**（中間物3本 %TEMP% 残存・同じ指示書で再投入可）。V273（v280 属性 bit 和訳束）起票済。台帳 TODO_re49.md: total=159 done=151 open=8（bak122・round_verify ALL OK）。実装侧向け差し替え順序注記（v277）: sqrt max 化と barter_price_tests 期待値差替は同一セッション必須（テストが誤式を固定化しているため）、ACBS barterGold と会話テーマ判定は一括、docs 数式誤記の訂正は port 修正より先でないと再迷走する。",
       "compressed": false
     },
     {
@@ -10184,7 +10184,7 @@
         "todo",
         "re49"
       ],
-      "content": "2026-11-09 TODO 起票ラウンド（STATE (as)）: **v341 §5 待記表のうち静的到達可 3 件を #118 次束Z として起票**（成果物 v345+ 予約・v343=#116/v344=#117 と連番確認の上、max pending=#117 を検証し BG と衝突なし）。#118 の範囲: ①59名登録順・文字列供給元・slot 充填元（Tile TD 0xB13240 imm32 参照 59 サイト 0x586C6A..0x5DD544＋NiTArray<Tile*> insert 0x42BB90 の this=0xB13970 呼び手 census・B139xx 浅層留保は解除宣言・#106 帯非深追い）②帯外 push 側 0x6765F0/0x678D30 の new サイズ＋vptr 書込照会＝679xxx 型名の静的縮小（v341 の『別起票扱い』経路）③0x4E4A10/0x42BB90/0x65C620 正式 fn 名＋0xB13970 宣言元。#82 note 更新: [0xB3BD00] 正式名の必要証拠は**起動後 .data 0xB3BD00 先頭 dword 1 語（vptr→COL→TD は画像内で静的引証可）**のみまで縮小。#63 note 更新: ダンプ優先度=vptr 1 語 > table1/table2 全文。教訓: 待記宣言クローズの際は『必要証拠の最小単位』まで分解して起票/note に落とすと、実機ゲートの依頼が 4 バイト取得まで简约化できる。",
+      "content": "2026-11-09 TODO 起票ラウンド（STATE (as)）: **v341 §5 待記表のうち静的到達可 3 件を #118 次束Z として起票**（成果物 v345+ 予約・v343=#116/v344=#117 と連番確認の上、max pending=#117 を検証し BG と衝突なし）。#118 の範囲: ①59名登録順・文字列供給元・slot 充填元（Tile TD 0xB13240 imm32 参照 59 サイト 0x586C6A..0x5DD544＋NiTArray<Tile*> insert 0x42BB90 の this=0xB13970 呼び手 census・B139xx 浅層留保は解除宣言・#106 帯非深追い）②帯外 push 側 0x6765F0/0x678D30 の new サイズ＋vptr 書込照会＝679xxx 型名の静的縮小（v341 の『別起票扱い』経路）③0x4E4A10/0x42BB90/0x65C620 正式 fn 名＋0xB13970 宣言元。#82 note 更新: [0xB3BD00] 正式名の必要証拠は**起動後 .data 0xB3BD00 先頭 dword 1 語（vptr→COL→TD は画像内で静的引証可）**のみまで縮小。#63 note 更新: ダンプ優先度=vptr 1 語 > table1/table2 全文。教訓: 待記宣言クローズの際は『必要証拠の最小単位』まで分解して起票/note に落とすと、実機ゲートの依頼が 4 バイト取得まで簡約化できる。",
       "compressed": false
     },
     {
@@ -11143,7 +11143,7 @@
         "chargen",
         "android"
       ],
-      "content": "2026-11-15 #45 N5b increment 4 完了: resolve を nif-core に移植（commit f431795e・branch n5b-keyframe-reader・base 024eda1a・3ファイル +460/-8）。NifParser::resolve_controller_references（orig_src nif_parser.cpp:3519-3543 の逐語移植: bounds チェックで resolved_bone_index 転送・in-range の keyframe data で clip 置換・範囲外は保持）＋ KeyframeData::to_clip（orig parseNiKeyframeData L3389-3483 の組立半分: rotation 追加→trans/scale を厳密 |Δt|<0.001 で最初の一致キーへマージ（後勝ち）→time ソート→duration=最終キー・name/frequency/tangent は orig が書かないため既定維持・type4 xyz チャンネルは orig に対応行為がなく対象外と明記）。orig の nodes[idx] null チェックが bounds に縮約される根拠=parseObjectArray L311-319 が全ブロック添字を充填。verifier 3ラウンド: REJECT（doc 誤主張「resolve が target_node_index を埋める」／clip の ABI 主張／テスト欠落2本=非既定 clip の範囲外保持＋rotation 値搬运）→修正→REJECT（修正文自体の clip 誤帰属1文＋テスト名ずれ）→修正＋改名→APPROVE（全項目・独立再実行 green）。gate: cargo test 193/31/0 warnings（base 187+6）・diff check 0・秘密情報0。C ABI は見送り明文化（nif_controlled_block に target_node_index 不在・orig も不書き・clip 不通過・出所は #145 確認対象＝今 ABI は推測）。C++ スタブは parity どおり false。v371（#145 完遂）で EXE 本体=StoreTargets(0x6C9590) の名前ベース解決と判明 → 次増分で StoreTargets 相当を実装（#45 に note 済・残点 V-371-2/3）。"
+      "content": "2026-11-15 #45 N5b increment 4 完了: resolve を nif-core に移植（commit f431795e・branch n5b-keyframe-reader・base 024eda1a・3ファイル +460/-8）。NifParser::resolve_controller_references（orig_src nif_parser.cpp:3519-3543 の逐語移植: bounds チェックで resolved_bone_index 転送・in-range の keyframe data で clip 置換・範囲外は保持）＋ KeyframeData::to_clip（orig parseNiKeyframeData L3389-3483 の組立半分: rotation 追加→trans/scale を厳密 |Δt|<0.001 で最初の一致キーへマージ（後勝ち）→time ソート→duration=最終キー・name/frequency/tangent は orig が書かないため既定維持・type4 xyz チャンネルは orig に対応行為がなく対象外と明記）。orig の nodes[idx] null チェックが bounds に縮約される根拠=parseObjectArray L311-319 が全ブロック添字を充填。verifier 3ラウンド: REJECT（doc 誤主張「resolve が target_node_index を埋める」／clip の ABI 主張／テスト欠落2本=非既定 clip の範囲外保持＋rotation 値搬運）→修正→REJECT（修正文自体の clip 誤帰属1文＋テスト名ずれ）→修正＋改名→APPROVE（全項目・独立再実行 green）。gate: cargo test 193/31/0 warnings（base 187+6）・diff check 0・秘密情報0。C ABI は見送り明文化（nif_controlled_block に target_node_index 不在・orig も不書き・clip 不通過・出所は #145 確認対象＝今 ABI は推測）。C++ スタブは parity どおり false。v371（#145 完遂）で EXE 本体=StoreTargets(0x6C9590) の名前ベース解決と判明 → 次増分で StoreTargets 相当を実装（#45 に note 済・残点 V-371-2/3）。"
     },
     {
       "id": "146-playable-filter-1e203e1b-2026-11-15",
@@ -12219,7 +12219,7 @@
         "rtti",
         "docs-gap"
       ],
-      "content": "2026-11-17 派生残点第31弾 v439（probe v439_1..8 全8本・v439_8 初回 IndexError→range guard 追加で再実行 EXIT=0）＝V-439-1..3 完遂: 成果物 tmp/re/v439_handler_diff_ruling.md・台帳 row415（bak265）・round_verify ALL OK（rows 31..415 / total 301 / done 296 / open 5）・STATE (fi)・ai-todo #151 note。[確定] type 0x03 handler（table[0]=0x4FDFA7）＝FormType byte-set 判定: movzx eax,byte [eax+4] → call 0x469520（FUN_00469520＝switch: case {0x13,0x14,0x15,0x16,0x19,0x1A,0x1B,0x21,0x22,0x26,0x27,0x28,0x2A,0x2B}→return1）→ 失敗 error \"Invalid inventory object '%s' for parameter %s.\"（0xA4B050）。[確定] type 0x15 handler（table[18]=0x4FE5CC）＝RTTI dynamic_cast 判定: push 0; push 0xB03268; push 0xB02F9C; push 0; push eax; call 0x9832e6 — FUN_009832e6 signature＝int(int*, int, _s_RTTICompleteObjectLocator*, TypeDescriptor*, int)＝MSVC __RTDynamicCast[確定(decompiled)]、引数 data 実読 0xB02F9C＝.?AVTESForm@@／0xB03268＝.?AVTESObject@@（隣接 .?AVTESObjectREFR@@/.?AVActor@@/.?AVTESNPC@@）→ TESForm→TESObject cast 検証 [確定]、失敗 error \"Invalid object '%s' for parameter %s.\"（0xA4AB30）。→ 語義差＝byte switch（inventory 资格）vs RTTI class 判定 [確定]。[確定] flag 配列 0xB0A54C＝stride-8・38 records {u8 A, u8 B, u16 pad, u32 id}: id＝type+1（type0..0x24 全一致）、type0x25 のみ id=0x00A51B8C（rdata ptr）で不一致＝表末尾 [部分確定]、id consumer [未確定]。v438 の「B=1,2,3... incrementing」は +4 の u32（type+1）の誤読と訂正（B は byte@+1 で {0,1} 二値）。[確定] flag A（byte@+0）: A=1 は type ∈ {0x01 Integer, 0x02 Float, 0x17 Stage} のみ（38中3）、consumer＝4FDEB0 mov bl,[eax*8+0xB0A54C]→4FDF22 test bl,bl; jne 0x4FDF44（A≠0 は guard skip）／A==0 は mov edx,[esp+0x228]; test; ja 0x4FECDD + mov cl,[esp+0x22c]; test; jne 0x4FECDD → error \"Parameter %s may not be a variable.\"（0xA4A800）→ A=0 では引数に変数不可・A=1（Integer/Float/Stage）のみ変数許容[確定(構造+文言)]、A＝変数許容 type マーカー [推定高]。guard operand は直書き・lea 全0件（4FDE3D cookie は push 前 displacement で別アドレス）→ FUN_004fd7c0 out-param 経由と推定 [未確定]。[確定] flag B（byte@+1）: B==0→9-case generic（0x4FEF5C remap→0x4FEF38）／B≠0→35-case object（0x4FEEAC）[確定]、B=1＝27 object/form 系・B=0＝11 scalar/keyword 系 [確定]→B＝object resolve 必要 type マーカー [推定高]。[確定] V-439-2 docs は不完全: gap 0x9E62B0→0x9F1C00 で segment start 3件（0x9E6640/0x9E6720/0x9E6CC0）を machine decode して実 function 確認（registration stub: push/push/mov ecx/call/push/call/pop ecx/ret・head annotation=(none)）、docs raw grep '0x9e66'/'0x9e67'＝0 hits・docs body 22行 vs machine 47KB → この gap 内に ≥64 個の未注記 function [確定]。[部分確定] 集計: gaps>0x200 の2734件→func-like segments 4471・1/gap 超過分＝1737 candidates（minseg=0x30 で <0x30 小 stub 除外＝下限）／ret-boundary census: 内部境界4558のうち ret 確認 2037（44.7%）。boundary 条件の seg_start reset 位置差で 4471 vs 4558 の計数差＝閾値依存を明記。大 gap に CC-run 2394/1572 の stub 集積地帯。総数 [未確定]（proxy 法と segment 法は厳密一致せず）。[部分確定] V-439-3 [esp+0x5c]: fill 点6件（direct 407CBA/407E5B/408F72 eax=0＋lea 経由 408FCF→FUN_00404fd0（string inspect [推定高]）／409027→FUN_00402da0（dtor/reset: *p=0 ゼロ化 [確定]）、隣接 408FC6 lea[esp+0x64]→0x4028d0 string ctor）＋0x40A29D への branch 0 件（fall-through のみ）[確定] → 直近 write は path 依存で value at read [未確定]。[推定高] flat array 先頭10件＝dead data 維持（追加証拠なし）。残点 V-440-1..3（1=FUN_00469520 の case 集合＝FormType enum 対応と 0x03 handler の byte[obj+4] identity【低】／2=flag A の他 consumer と +4 id(=type+1) の consumer・表末尾不一致の意味【低】／3=docs 欠落数の精密化（minseg=0x10 再 census＋ret-confirmed 2037 の docs-body-line vs machine-span 突合サンプリング）と [esp+0x5c] path CFG【低】）。教訓: 同名 type の別 handler は「error 文言＋call 先 helper の種別（byte switch vs RTTI cast）」で一撃分離（__RTDynamicCast は引数の RTTI TD 型で判別）／flag 配列は full dump で struct 復元（局所観察の「incrementing B」は実際には +4 の u32＝盤面全体 dump が誤読を検出）／docs 欠落の実証は「gap 内 segment start の machine 実読→docs raw grep 0 hits」が必須（aggregate 数値だけでは不十分）／census は閾値・boundary 条件のネスト位置で計数が変わる→引用時は定義併記／section 境界 annotation で range 破綻→gap walk に o<0/end>len guard 必須（v439_8 初回 IndexError）／[reg+disp] provenance は直書き0件＋lea0件なら out-param 経由を疑う（push 前後 displacement 別名 X vs X+0x10）。本日 push: v405→v438（467d3a50）34件＋本件 v439。v 採番 v439 消費（次=v440）。"
+      "content": "2026-11-17 派生残点第31弾 v439（probe v439_1..8 全8本・v439_8 初回 IndexError→range guard 追加で再実行 EXIT=0）＝V-439-1..3 完遂: 成果物 tmp/re/v439_handler_diff_ruling.md・台帳 row415（bak265）・round_verify ALL OK（rows 31..415 / total 301 / done 296 / open 5）・STATE (fi)・ai-todo #151 note。[確定] type 0x03 handler（table[0]=0x4FDFA7）＝FormType byte-set 判定: movzx eax,byte [eax+4] → call 0x469520（FUN_00469520＝switch: case {0x13,0x14,0x15,0x16,0x19,0x1A,0x1B,0x21,0x22,0x26,0x27,0x28,0x2A,0x2B}→return1）→ 失敗 error \"Invalid inventory object '%s' for parameter %s.\"（0xA4B050）。[確定] type 0x15 handler（table[18]=0x4FE5CC）＝RTTI dynamic_cast 判定: push 0; push 0xB03268; push 0xB02F9C; push 0; push eax; call 0x9832e6 — FUN_009832e6 signature＝int(int*, int, _s_RTTICompleteObjectLocator*, TypeDescriptor*, int)＝MSVC __RTDynamicCast[確定(decompiled)]、引数 data 実読 0xB02F9C＝.?AVTESForm@@／0xB03268＝.?AVTESObject@@（隣接 .?AVTESObjectREFR@@/.?AVActor@@/.?AVTESNPC@@）→ TESForm→TESObject cast 検証 [確定]、失敗 error \"Invalid object '%s' for parameter %s.\"（0xA4AB30）。→ 語義差＝byte switch（inventory 資格）vs RTTI class 判定 [確定]。[確定] flag 配列 0xB0A54C＝stride-8・38 records {u8 A, u8 B, u16 pad, u32 id}: id＝type+1（type0..0x24 全一致）、type0x25 のみ id=0x00A51B8C（rdata ptr）で不一致＝表末尾 [部分確定]、id consumer [未確定]。v438 の「B=1,2,3... incrementing」は +4 の u32（type+1）の誤読と訂正（B は byte@+1 で {0,1} 二値）。[確定] flag A（byte@+0）: A=1 は type ∈ {0x01 Integer, 0x02 Float, 0x17 Stage} のみ（38中3）、consumer＝4FDEB0 mov bl,[eax*8+0xB0A54C]→4FDF22 test bl,bl; jne 0x4FDF44（A≠0 は guard skip）／A==0 は mov edx,[esp+0x228]; test; ja 0x4FECDD + mov cl,[esp+0x22c]; test; jne 0x4FECDD → error \"Parameter %s may not be a variable.\"（0xA4A800）→ A=0 では引数に変数不可・A=1（Integer/Float/Stage）のみ変数許容[確定(構造+文言)]、A＝変数許容 type マーカー [推定高]。guard operand は直書き・lea 全0件（4FDE3D cookie は push 前 displacement で別アドレス）→ FUN_004fd7c0 out-param 経由と推定 [未確定]。[確定] flag B（byte@+1）: B==0→9-case generic（0x4FEF5C remap→0x4FEF38）／B≠0→35-case object（0x4FEEAC）[確定]、B=1＝27 object/form 系・B=0＝11 scalar/keyword 系 [確定]→B＝object resolve 必要 type マーカー [推定高]。[確定] V-439-2 docs は不完全: gap 0x9E62B0→0x9F1C00 で segment start 3件（0x9E6640/0x9E6720/0x9E6CC0）を machine decode して実 function 確認（registration stub: push/push/mov ecx/call/push/call/pop ecx/ret・head annotation=(none)）、docs raw grep '0x9e66'/'0x9e67'＝0 hits・docs body 22行 vs machine 47KB → この gap 内に ≥64 個の未注記 function [確定]。[部分確定] 集計: gaps>0x200 の2734件→func-like segments 4471・1/gap 超過分＝1737 candidates（minseg=0x30 で <0x30 小 stub 除外＝下限）／ret-boundary census: 内部境界4558のうち ret 確認 2037（44.7%）。boundary 条件の seg_start reset 位置差で 4471 vs 4558 の計数差＝閾値依存を明記。大 gap に CC-run 2394/1572 の stub 集積地帯。総数 [未確定]（proxy 法と segment 法は厳密一致せず）。[部分確定] V-439-3 [esp+0x5c]: fill 点6件（direct 407CBA/407E5B/408F72 eax=0＋lea 経由 408FCF→FUN_00404fd0（string inspect [推定高]）／409027→FUN_00402da0（dtor/reset: *p=0 ゼロ化 [確定]）、隣接 408FC6 lea[esp+0x64]→0x4028d0 string ctor）＋0x40A29D への branch 0 件（fall-through のみ）[確定] → 直近 write は path 依存で value at read [未確定]。[推定高] flat array 先頭10件＝dead data 維持（追加証拠なし）。残点 V-440-1..3（1=FUN_00469520 の case 集合＝FormType enum 対応と 0x03 handler の byte[obj+4] identity【低】／2=flag A の他 consumer と +4 id(=type+1) の consumer・表末尾不一致の意味【低】／3=docs 欠落数の精密化（minseg=0x10 再 census＋ret-confirmed 2037 の docs-body-line vs machine-span 突合サンプリング）と [esp+0x5c] path CFG【低】）。教訓: 同名 type の別 handler は「error 文言＋call 先 helper の種別（byte switch vs RTTI cast）」で一撃分離（__RTDynamicCast は引数の RTTI TD 型で判別）／flag 配列は full dump で struct 復元（局所観察の「incrementing B」は実際には +4 の u32＝盤面全体 dump が誤読を検出）／docs 欠落の実証は「gap 内 segment start の machine 実読→docs raw grep 0 hits」が必須（aggregate 数値だけでは不十分）／census は閾値・boundary 条件のネスト位置で計数が変わる→引用時は定義併記／section 境界 annotation で range 破綻→gap walk に o<0/end>len guard 必須（v439_8 初回 IndexError）／[reg+disp] provenance は直書き0件＋lea0件なら out-param 経由を疑う（push 前後 displacement 別名 X vs X+0x10）。本日 push: v405→v438（467d3a50）34件＋本件 v439。v 採番 v439 消費（次=v440）。"
     },
     {
       "id": "151-v440-type-byte-2026-11-17",
@@ -12599,7 +12599,7 @@
         "slot35",
         "param4"
       ],
-      "content": "2026-11-17 旧残点群消化第7弾 v463（probe v463_1 全1本 EXIT=0）＝V-463-1..3 完遂: 成果物 tmp/re/v463_predicate_ruling.md・台帳 row439（bak289）・round_verify ALL OK（rows 31..439 / total 325 / done 320 / open 5）・STATE (gg)・ai-todo #151 note。[確定相当] V-463-1 FUN_006DF060（NiLookAtInterpolator idx35 override）identity: L515290 undefined4 __thiscall(int self, int *palette): if (*(int*)(self+0x10)==0)（cache 未解決）{ iVar1=virtual[palette]+0x4C(*(self+0x14))（name を palette で resolve） if (iVar1==0) return 0;（resolve 失敗→false） *(self+0x10)=iVar1;（cache 格納） } return 1;（resolve 済み→true）[確定(構造)] → FUN_006DF060＝「interpolator の依存（self+0x14＝name）を palette で lazy resolve し、未解決なら0・解決済みなら1を返す predicate [確定相当]」。[確定相当] predicate slot35（+0x8C）の正式名＝「interpolator の依存解決（dependencies resolve）完了 predicate」: 根拠 (i) 恒真 impl 0x6FDFF0（27/28 クラス）＝resolve 不要 interpolator、(ii) NiLookAtInterpolator（look-at ターゲット名に依存）のみ override で name resolve を実行、(iii) v405 の \"failed to resolve dependencies\" ログ（0xA79CD8）経路と完全整合（predicate false 時に出るログ）→ slot35＝NiInterpolator::CanResolveDependencies 系 [確定相当]（英名自体は RTTI 由来で docs 無し＝[未確定]）。[確定相当] V-463-2 FUN_00668B30 第4引数 param_4（呼び出し0）の語: L429202-429218 if (param_4==0) { param_4=FUN_00446af0(uVar5); if (param_4==0) goto LAB_00668c15; }（0 なら FUN_00446AF0 で解決・失敗で早期 return） fVar6=FUN_0065fad0(param_4); FUN_00668070(param_4,0,param_5=='\\0'); if (*(char*)(self+0x6e5) && param_5=='\\0') … [確定(構造)] → param_4＝「class/form ptr（0＝未解決 → FUN_00446AF0 で lookup 解決）[確定相当]」、param_5＝char flag（FUN_00668070 第3引数へ転送＝usage 更新の種別 [推定]）。[未確定] V-463-2 FUN_005222D0 一語名: string pushes 0件（error 文言なし）・docs annotation はあるが名前は FUN_ のまま [確定(否定側)]。caller 8件は v406 と完全一致（record load FUN_00447300／script opcode 系3 FUN_0050A8A0/0050C430/0050CD30／skill band FUN_00523EB0／chargen FUN_00596980／menu FUN_005C28F0×2）→ 機能は v462 で確定相当、一語名は docs 由来で付けられない＝残点。[確定] V-463-3 移行方針: V-464 から旧残点（V-406-3 FUN_006ECC80 残り typed【中】／V-406-4 DATA+0x2C 意味／V-406-5 PTR_DAT_00B10D90 所有 fn）へ軸を移す [確定（作業方針）]。残点 V-464-1..3（1=旧残点 V-406-3（FUN_006ECC80 残り E8=500+ の CLAS 型再 typed・actor/chargen/menu 帯 0x5Exxxxx/0x5Bxxxxx/0x58xxxxx）【中】／2=旧残点 V-406-4（DATA+0x2C/form+0x64 と DATA+0x31/form+0x69 の意味・UESP 48/52byte 差分）と V-406-5（PTR_DAT_00B10D90 所有 fn と spec 名前テーブル書手）【低】／3=FUN_005222D0 一語名の別法（caller script opcode 名接続）と predicate slot35 英名（CanResolveDependencies [推定] の裏取り）【低】）。教訓: override のみを decompiled で読めば slot の正式意味が分かる（恒真 impl 27/28 は中身 mov al,1;ret で情報ゼロ・唯一の override body が何を判定するか全部語る）／「恒真多数派 vs override 少数派」の対比が slot semantic の決定打（多数派何もしない＝默认成功・少数派実処理＝条件付き成功）／過去のログ文言（v405 \"failed to resolve dependencies\"）と predicate false 経路の接続で英名系が裏付け（古い裁定の error 文言を predicate 調査で再利用）／`if (arg==0) arg=resolve_fn(...)` pattern は「引数＝ptr（0＝未解決）」の定番で param_4 の語が即決／一語名が docs に無い fn は string push 0件の否定側で「名付け不能」と確定し残点の形を変える。本日 push: v405→v462（acb1d032）58件＋本件 v463。v 採番 v463 消費（次=v464）。"
+      "content": "2026-11-17 旧残点群消化第7弾 v463（probe v463_1 全1本 EXIT=0）＝V-463-1..3 完遂: 成果物 tmp/re/v463_predicate_ruling.md・台帳 row439（bak289）・round_verify ALL OK（rows 31..439 / total 325 / done 320 / open 5）・STATE (gg)・ai-todo #151 note。[確定相当] V-463-1 FUN_006DF060（NiLookAtInterpolator idx35 override）identity: L515290 undefined4 __thiscall(int self, int *palette): if (*(int*)(self+0x10)==0)（cache 未解決）{ iVar1=virtual[palette]+0x4C(*(self+0x14))（name を palette で resolve） if (iVar1==0) return 0;（resolve 失敗→false） *(self+0x10)=iVar1;（cache 格納） } return 1;（resolve 済み→true）[確定(構造)] → FUN_006DF060＝「interpolator の依存（self+0x14＝name）を palette で lazy resolve し、未解決なら0・解決済みなら1を返す predicate [確定相当]」。[確定相当] predicate slot35（+0x8C）の正式名＝「interpolator の依存解決（dependencies resolve）完了 predicate」: 根拠 (i) 恒真 impl 0x6FDFF0（27/28 クラス）＝resolve 不要 interpolator、(ii) NiLookAtInterpolator（look-at ターゲット名に依存）のみ override で name resolve を実行、(iii) v405 の \"failed to resolve dependencies\" ログ（0xA79CD8）経路と完全整合（predicate false 時に出るログ）→ slot35＝NiInterpolator::CanResolveDependencies 系 [確定相当]（英名自体は RTTI 由来で docs 無し＝[未確定]）。[確定相当] V-463-2 FUN_00668B30 第4引数 param_4（呼び出し0）の語: L429202-429218 if (param_4==0) { param_4=FUN_00446af0(uVar5); if (param_4==0) goto LAB_00668c15; }（0 なら FUN_00446AF0 で解決・失敗で早期 return） fVar6=FUN_0065fad0(param_4); FUN_00668070(param_4,0,param_5=='\\0'); if (*(char*)(self+0x6e5) && param_5=='\\0') … [確定(構造)] → param_4＝「class/form ptr（0＝未解決 → FUN_00446AF0 で lookup 解決）[確定相当]」、param_5＝char flag（FUN_00668070 第3引数へ転送＝usage 更新の種別 [推定]）。[未確定] V-463-2 FUN_005222D0 一語名: string pushes 0件（error 文言なし）・docs annotation はあるが名前は FUN_ のまま [確定(否定側)]。caller 8件は v406 と完全一致（record load FUN_00447300／script opcode 系3 FUN_0050A8A0/0050C430/0050CD30／skill band FUN_00523EB0／chargen FUN_00596980／menu FUN_005C28F0×2）→ 機能は v462 で確定相当、一語名は docs 由来で付けられない＝残点。[確定] V-463-3 移行方針: V-464 から旧残点（V-406-3 FUN_006ECC80 残り typed【中】／V-406-4 DATA+0x2C 意味／V-406-5 PTR_DAT_00B10D90 所有 fn）へ軸を移す [確定（作業方針）]。残点 V-464-1..3（1=旧残点 V-406-3（FUN_006ECC80 残り E8=500+ の CLAS 型再 typed・actor/chargen/menu 帯 0x5Exxxxx/0x5Bxxxxx/0x58xxxxx）【中】／2=旧残点 V-406-4（DATA+0x2C/form+0x64 と DATA+0x31/form+0x69 の意味・UESP 48/52byte 差分）と V-406-5（PTR_DAT_00B10D90 所有 fn と spec 名前テーブル書手）【低】／3=FUN_005222D0 一語名の別法（caller script opcode 名接続）と predicate slot35 英名（CanResolveDependencies [推定] の裏取り）【低】）。教訓: override のみを decompiled で読めば slot の正式意味が分かる（恒真 impl 27/28 は中身 mov al,1;ret で情報ゼロ・唯一の override body が何を判定するか全部語る）／「恒真多数派 vs override 少数派」の対比が slot semantic の決定打（多数派何もしない＝既定成功・少数派実処理＝条件付き成功）／過去のログ文言（v405 \"failed to resolve dependencies\"）と predicate false 経路の接続で英名系が裏付け（古い裁定の error 文言を predicate 調査で再利用）／`if (arg==0) arg=resolve_fn(...)` pattern は「引数＝ptr（0＝未解決）」の定番で param_4 の語が即決／一語名が docs に無い fn は string push 0件の否定側で「名付け不能」と確定し残点の形を変える。本日 push: v405→v462（acb1d032）58件＋本件 v463。v 採番 v463 消費（次=v464）。"
     },
     {
       "id": "151-v464-clas-recv-2026-11-17",
@@ -16246,7 +16246,7 @@
         "217",
         "re"
       ],
-      "content": "2026-12-03（#217・v664 + 追補）＝chargen ラベル色。**`<text>` の既定色 = `RGB(117,59,33)`（不透明の茶）/ alpha 255**（TileText vtable `0xA6AEC4`（`?AVTileText@@`）slot+4 = `FUN_00592250`、要素生成 `FUN_00590330` が呼ぶ）。**v664 §1(c) の『既定=白』は誤り**（`FUN_00581CC0` はカーソル `Menus\\\\Misc\\\\cursor.dds` の初期化でテキストではない）。色 trait = `red=0xFCC`/`green=0xFCD`/`blue=0xFCE`/`alpha=0xFA7`。template 102/103 の `<text>` は色指定なし → 既定 (117,59,33)。**状態（通常/選択/無効）でラベル RGB は変わらない**（RGB を書くのは生成時 ctor のみ。状態で変わるのは alpha のみ: 無効 128→0 / 選択 0→255 / フェード 0→1）。コントラスト（背景 (62,62,73)）: 原作 (117,59,33) **1.21:1** / port `kLabelColor=(0.72,0.64,0.49)` 4.31:1 / 白 10.55:1。→ ed27414 の『暗色ラベル』は原作既定と整合（原作も低コントラスト）。port `menu_ui_builder` は未指定色を黒 (0.0f) にする（engine 既定 (117,59,33) と不一致）。キャンバス変換 = 1280x960 / letterbox `min(sw/1280,sh/960)` / 丸めなし / 共通 → 960x480=0.5（`0.439` は未確定）。",
+      "content": "2026-12-03（#217・v664）＝chargen ラベル色。XML 既定 = **白 `(255,255,255,255)`**（text ctor `FUN_00581CC0` が `0xA40098=255.0f` から設定、親継承でない）。色 trait = `red=0xFCC`/`green=0xFCD`/`blue=0xFCE`/`alpha=0xFA7`（仮説 0xFB7-9 は user9-11 で誤り）。template 102/103 の `<text>` は色指定なし。**状態（通常/選択/無効）でラベル RGB は変わらない**（無効は子 image alpha、選択は marker alpha のみ）。port `race_sex_panel_instantiator.cpp:26 kLabelColor=(0.72,0.64,0.49)` は原作と差。ed27414 の『暗色ラベル median 65』は **port 実機測定**（EXE と別物）。キャンバス変換 = 1280x960 / letterbox `min(sw/1280,sh/960)` / 丸めなし / 共通 → 960x480=0.5（`0.439` は未確定）。",
       "timestamp": "2026-12-03T00:00:00Z"
     },
     {
@@ -16329,14 +16329,211 @@
         "env"
       ],
       "content": "2026-12-03＝開発環境を Windows(Git Bash) から WSL へ移行（ユーザー判断）。裁定: ビルドは Windows/Git Bash のまま（WSL の gradlew は aapt2.exe 拡張子問題で不可）、WSL は git・ホストテスト・adb（Windows 版 adb.exe を /mnt/c 経由）に限定。WSL の git は core.autocrlf 未設定だと CRLF 作業ツリー vs LF index を 855 ファイル差分と誤認 → core.autocrlf=true で 12 に戻る。commit は常にパス指定（git add -A 禁止）。host テストは WSL の g++/cargo で green。手順詳細は AGENTS.md 『WSL 検証ツール』節 / docs/gotchas.md 19。"
+    },
+    {
+      "id": "opencode-wsl-capstone-20261203",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "harness",
+        "wsl",
+        "capstone"
+      ],
+      "content": "2026-12-03＝WSL 移行後、WSL の `python3` に `capstone` も `pip` も無い。RE の probe（`D:\\re\\v307_common.py` 依存）は **`uv run --with capstone python D:\\re\\<probe>.py`**（Windows python 3.14 / capstone 5.0.7。`uv.exe`=`/mnt/c/Users/hiroki.kogarumai/AppData/Local/hermes/bin/uv.exe`）で実行する。裁定は repo `tmp/re/`（757 .md）、probe は `/mnt/d/re/`（git 管理外。`/mnt/d/re` は git リポジトリではない）。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v664-label-color-correction-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "color",
+        "217",
+        "re",
+        "correction"
+      ],
+      "content": "2026-12-03（#217・v664 追補）＝**前エントリ `opencode-v664-label-color-20261203` の『既定=白 (255,255,255,255)』を訂正（superseded）**。正: `<text>` の既定色 = **`RGB(117,59,33)`（不透明の茶）/ alpha 255**（TileText vtable `0xA6AEC4`(`?AVTileText@@`) slot+4 = `FUN_00592250`、生成 `FUN_00590330` が呼ぶ）。前エントリの根拠 `FUN_00581CC0` は **カーソル**（`Menus\\\\Misc\\\\cursor.dds`）の初期化でテキストではない（誤同定）。**状態で RGB は変わらない**（状態で変わるのは alpha のみ）。コントラスト（背景 (62,62,73) 平均）: 原作 (117,59,33) 1.21:1 / port parchment (184,163,125) 4.31:1 / 白 10.55:1→ ed27414 の『暗色ラベル』は原作既定と整合。port `menu_ui_builder.h:58` は未指定色を 0.0f（黒）にする（engine 既定 (117,59,33) と不一致、別チケットで修正）。**正典は append-only: 誤りは旧エントリを書き換えず新エントリで訂正する。**",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-v672-scale-0439-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "217",
+        "render",
+        "re"
+      ],
+      "content": "2026-12-03（#217・v672）＝実機 960x480 で `layoutScale=0.439` の出所。**`421/960 = 0.43854` → 0.439**。port の `min(sw/1280, sh/960)` は正しく、**480 で計算していたのが誤り**。surface = **960x421**（navigation bar 59px 控除 = 48dp×1.21875、density 195/160）。根拠: `0a7bae3` 本文「実画面 960x421」＋実機ショット `docs/evidence/217/09|10|11`（y≥421 が純黒 nav bar）。theme `windowFullscreen=true`（`themes.xml:4`）= **status bar は隠す / nav bar は隠さない＝部分的全画面**。`MainActivity.kt:119-124` に immersive/insets 無し。画面サイズは常に GL surface 実寸（`renderer.cpp:186-189`/`glGetIntegerv(GL_VIEWPORT)`）。独立検算: `panelOriginX`(0.438541)=243.2（実測 243）、行ピッチ `93·s`=41。エミュレータ 1280x960→surface 1280x870→0.906。※ 実機 logcat/dumpsys は未保存。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-chargen-fullscreen-231-20261203",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "render",
+        "217",
+        "decision"
+      ],
+      "content": "2026-12-03 裁定（#231）＝chargen を**全画面化（immersive）**する。`MainActivity.kt:119-124` に `SYSTEM_UI_FLAG_IMMERSIVE_STICKY` + `HIDE_NAVIGATION`。理由: 原作に nav bar は無く、`windowFullscreen=true` は status bar だけ隠す中途半端。nav 方式で控除が変わる（3ボタン 59px / ジェスチャー ≈0）ため同一 APK が端末ごとに違うスケールで描かれる（行ピッチ 41 対 46.5）。→ surface 960x480、`min(0.75,0.5)=0.5`。**`#217` と分けた 1 コミット**。既存証拠 `docs/evidence/217/09|10|11`（0.439 で撮影）は撮り直すか `s=0.4385` 注記で残す（混在させない）。確認: `adb shell dumpsys window | grep -i mStableInsets`。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-parchment-provenance-20261203",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "color",
+        "217"
+      ],
+      "content": "2026-12-03＝port の chargen ラベル色の出所。`app/src/main/cpp/ui/race_sex_panel_instantiator.cpp:26 kLabelColor(0.72,0.64,0.49)` は `app/src/main/cpp/ui/title_screen.h:311 COLOR_PARCHMENT = glm::vec3(0.72f,0.64f,0.49f)` を流用。chargen ラベルへ使ったのは `106dd9a5`（#217 A）。**`docs/chargen_ui_spec.md` に parchment/背景の定義は 0 件**。`title_screen.h:314` のコメントは「原作メインメニューを模した」＝**目分量の推定定数**（`(0.459,0.231,0.129)`≠`(0.72,0.64,0.49)`）。方針: 背景が測定値でなければ**背景ごと原作へ戻す**、parchment に色を寄せない。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-memory-store-status-20261203",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "harness",
+        "memory",
+        "supermemory",
+        "gotcha"
+      ],
+      "content": "2026-12-03＝重要情報の保存先の現状。**正典は `<project>/.github/memory/session-memory.json`**（手順: grep → 再読込 → `entries[]` 追記 → `metadata` 更新 → `python tools/validate_memory_ledger.py`）。**append-only: 誤りは旧エントリを書き換えず新エントリで訂正する**（削除・in-place 書換は禁止。validator は timestamp 順の warning しか見ないので破れを検出しない）。**supermemory プラグイン `opencode-supermemory`（v2.3.0）は現状使えない**: `supermemory_recall` がツール一覧に出ず（`Unknown tool 'supermemory_recall'`）、書き込みツール `add` も無く、CLI も無い。`captureEveryNTurns: 0`（`~/.config/opencode/supermemory.json`）。→ **recall が動くまで `captureEveryNTurns` を上げない**。",
+      "timestamp": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "opencode-supermemory-api-works-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "harness",
+        "memory",
+        "supermemory"
+      ],
+      "content": "2026-12-03（訂正: `opencode-memory-store-status-20261203` の『使えない』を更新）＝有効な鍵（90 文字、`~/.config/opencode/opencode.jsonc` の `SUPERMEMORY_API_KEY`）を設定後、Supermemory は **HTTP API で読み書き可**（`Connected: yes`、API URL `https://api.supermemory.ai`）。書き込み = `POST /v3/documents` `{content, containerTags:[\"repo_oblivion_android__4f57c0aee90cfcf6\"], metadata}` → `{id,status:queued}`（200）。読み出し = `POST /v3/search` `{q, containerTag}` → `results[].chunks[].content`（200）。ツール `supermemory`(mode:add) / `supermemory_recall` は依然ツール一覧に未露出（`status` の `OpenCode V1 plugin entry: missing`）だが、API 経由で write/recall 可。project container = `repo_oblivion_android__4f57c0aee90cfcf6`。正典は引き続き JSON レジャー（この内容は API にも 4 件＋ping 1 件を登録済み）。"
+    },
+    {
+      "id": "opencode-v671-apply-clamp-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "211",
+        "re",
+        "hair"
+      ],
+      "content": "2026-12-03（#211・v671 追補3）＝適用側 `[+0x870]` の歩行。`FUN_005c5b00`→`FUN_005c50a0(1)` が `[+0x870]` を**適格カウンタの目標値**として `&race->hnam`（`[+0x8c]`, `{form@+0,next@+4}`）を歩き、一致時 `0x5C530C mov [actor+0x1c8],esi`。**丸めない・OOB しない**: apply 経路に user4/user5(`0xFB2`/`0xFB3`) 即値は 0 件（`0xFAE` のみ）。超過時は末尾 NULL で `al=0` の **no-op**（`[actor+0x1c8]` 据え置き）。終端 NULL は参照しない。件数 0 も no-op。Eyes 同型（`FUN_005c9980`→`FUN_005c3e10`, `[+0x87c]`, `[actor+0x1d0]`）。`0xB33A98` = **TESDataHandler**（`g_dataHandler`、ctor `0x446d80`、書込 `0x441B8A` 1 件）。→ port の clamp は原作に無く、正は **no-op（据え置き）**。"
+    },
+    {
+      "id": "opencode-v664-bg-contrast-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "color",
+        "217",
+        "re",
+        "correction"
+      ],
+      "content": "2026-12-03（#217・v664 追補2）＝**背景と contrast の訂正**。原作 `race_background` は `generic_background.xml`（`Oblivion - Misc.bsa`）→ `Menus\\\\GenericBackground\\\\center_background.dds`（1024x1024 羊皮紙、中心 (247,231,206)/四隅 (178,146,107)）。実機 `(62,62,73)` は **port の solid 塗り**（支配色 (61,61,73) 64.5%、原作テクスチャではない）。→ **原作ラベル (117,59,33) × 羊皮紙 = contrast 7.19:1（良好）**、port は 1.41:1。前追補の『1.21:1』は背景取り違え。`<text>` は 7/7 が `text`→0x387→TileText（`FUN_005902A0`→`FUN_0058FEC0`）。alpha: トグル矢印 = `copy128 → onlyif(user13) → add128` = **無効 128 止まり**、有効 255。`0x5905F0` は隣の Tile3D vtable(`0xA6AEF0`) slot+4（誤読）。→ **#230（ラベル既定 (117,59,33)）＋背景を羊皮紙テクスチャに戻す を 1 コミット**。"
+    },
+    {
+      "id": "opencode-chargen-221-newgame-gate-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "architecture",
+      "tags": [
+        "chargen",
+        "ui",
+        "221",
+        "render",
+        "title-screen",
+        "fix"
+      ],
+      "content": "2026-12-03（#221）＝New Game が2回タップ必要に見えた症状の根因と修正。**根因は『2タップ』ではなく title_screen の TRANSITIONING 永続デッドロック**: handleMenuSelection（title_screen.cpp:1253-1255）が state=TRANSITIONING にし、update() に case 無し（L475-476 default:break）・onTouchEvent（L1035-1095）も対象外 → 2タップ目は Menu touch DOWN 0 件（2回再現）。**修正**（commit c04f8c73・Renderer::render のみ）: resetGameStarted()+return を廃止し gameStarted を保持、ゲート開放時に else 分岐で setChargenUi(ChargenUi::Panel)（黒フェードは chargen 遷移として機能）。実機 after: 1タップ→deferred(05:36:12.478)→Game started!(05:36:13.471, +993ms)。証拠 docs/evidence/221/。未確認: 実ESM(277MB)の長い deferred 窓。"
+    },
+    {
+      "id": "opencode-chargen-223-launcher-autoskip-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "architecture",
+      "tags": [
+        "chargen",
+        "ui",
+        "223",
+        "render",
+        "launcher",
+        "fix"
+      ],
+      "content": "2026-12-03（#223）＝launcher（データパス選択画面）が auto-skip で到達不能だった件の修正（commit c04f8c73・Renderer::render）。auto-skip を『registered data path に Oblivion.esm が実在するときだけ』に限定（assetManager->getDataPath() + std::ifstream(path+\"/Oblivion.esm\").good()）。skip 分は launcherAutoSkipped=true、keep 分は毎フレーム再評価（ESM 出現後に skip）。maybeRetryGameDataLoad は不変更と裁定（初回失敗で止める案は renderer.cpp:3406-3410 の『登録後に抽出が済むまで待つ』経路を壊す）。欠落時フィードバックは gameDataMissing_ → seedChargenRaces の showMessage。検証: arm A（ESM あり）auto-skip／arm B（ESM 隠匿）Launcher kept＋launcher 本体スクショ。証拠 docs/evidence/223/。"
+    },
+    {
+      "id": "opencode-chargen-227-toggle-order-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "ui",
+        "227",
+        "toggle",
+        "slider",
+        "spec"
+      ],
+      "content": "2026-12-03（#227・人間裁定）＝toggle/slider 行の正典合わせの確定順序: **トラック → checkbox → 値テキスト → マーカー、1 項目 1 コミット**。青セル（UIToggle::renderIndex の track/count 幅セル＝XML に根拠なし）は値テキストが入るまで残す。Gender（bool 210）は checkbox が状態表示なのでセル撤去の影響なし（コミット本文に明記）。`ui_slider` 既定は変えず seam を切る。マーカー段（race_template_toggle_marker の alpha=copy255; mul parent._mouseover_any は touch に hover が無く常時非表示）の裁定は人間が決める（推測実装しない）。各段 before/after は同条件 1920x1200。正典 XML: race_sex_menu.xml L461-560。"
+    },
+    {
+      "id": "opencode-v673-zorder-dds-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "color",
+        "217",
+        "230",
+        "re"
+      ],
+      "content": "2026-12-03（#217/#230・v673）＝ラベル下の描画スタックと DDS。**DDS デコーダは既存**（`app/src/main/cpp/assets/dds_loader.cpp` が DXT1/3/5 + 非圧縮対応、`asset_manager.cpp:700 loadDDSTexture`）→ `center_background.dds`（1024x1024）を読める（追加実装不要）。**Z 順**: `RaceSexPanel::render()`（race_sex_panel.cpp:884）が `UIPanel::render()`（panel 背景）を呼び、ラベルの下に**不透明 quad** がある（device 実測 (62,62,73) の出所）→ **port のラベルは羊皮紙の直上に無い**。`(117,59,33)` を入れても背景を羊皮紙テクスチャに変えないと 1.21:1。**修正はセット**（panel 背景 → `center_background.dds` ＋ ラベル `(117,59,33)`）。未確認: 原作 `race_window` の不透明性、`generic_background.xml` 他メニューの重なり、`UIPanel` 背景色の合成式。"
+    },
+    {
+      "id": "opencode-chargen-230-229-commit-order-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "ui",
+        "229",
+        "230",
+        "color",
+        "background",
+        "commit-order"
+      ],
+      "content": "2026-12-03（人間裁定・訂正）＝chargen の『背景復元＋ラベル色 canon 化』は **1 コミットではなく 2 コミットに変更**（前エントリ `opencode-v664-bg-contrast-20261203` の『1 コミット』を supersede）。**順序は 背景（#229）→ 色（#230）**。理由: 1 コミットだと before/after が『背景が変わった』『色が変わった』の 2 変数になり色の効果が読めない。canon (117,59,33) は羊皮紙の上でこそ成立する色なので、**背景を先に入れないと色替え直後に読めなくなる**（現背景の solid 上で約 1.2:1）。背景が入るまでラベル色は動かさない。手順: (1) #229 で背景 `center_background.dds` を取得・適用（失敗時は現行単色へ退避）、before/after は羊皮紙上で撮る (2) その後 #230 を 1 行で canon 化。"
     }
   ],
   "metadata": {
-    "totalEntries": 1097,
+    "totalEntries": 1111,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-03T10:45:00Z",
-    "entry_count": 1097,
-    "last_updated": "2026-12-03T10:45:00Z"
+    "lastUpdated": "2026-12-03T00:00:00Z",
+    "entry_count": 1111,
+    "last_updated": "2026-12-03T00:00:00Z"
   }
 }
