@@ -37,6 +37,7 @@ device_y = (PANEL_CANVAS_Y + canvas_y) * s        # 960x421 も 960x480 も sh =
 
 - `09_chargen_layout_s05.png` — 上の `09_chargen_layout.png` を **s=0.5** で撮り直したもの
   （Echo Show 5 / 960x480 / fixture ESM `docs/evidence/fixtures/minimal.esm`、`New` 1 タップで Panel）。
+  - **色は #230 前**（当時の行ラベルは `COLOR_PARCHMENT (0.72,0.64,0.49)`。canon `(117,59,33)` への変更は `#230` で入る）。この画像は **x=210 の幾何の証拠**として有効。色を含む再撮は `#230` landed 後に 1 回で行う。
   - 計測（python 復号）: パネル左端 x = **210**（換算値どおり）。旧 `09_chargen_layout.png` は x = **121**
     （= 243.2×0.5。当時の子ウィジェット未伝播ズレ）。
   - 行: Eyes / Age / Complexion が s=0.5 の換算値（237.1 / 283.6 / 330.0）付近に描画。
