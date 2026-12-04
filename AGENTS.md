@@ -159,6 +159,8 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 WSL は検証の道具を増やすために使う。**ビルドは Windows、adb は Windows 版 `adb.exe`**、
 WSL は git・ホストテスト・解析に限る。
 
+リポジトリを WSL 内へ移す場合の 1 回きりの手順: `docs/agent/wsl_migration.md`（恒久ルールではない）。
+
 ### 前提（崩すと壊れる）
 
 - Linux 版 adb サーバを起動しない（Windows の `adb.exe` と衝突して `offline` の往復になる）
