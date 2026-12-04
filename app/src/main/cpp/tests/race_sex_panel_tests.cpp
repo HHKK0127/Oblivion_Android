@@ -1445,13 +1445,30 @@ bool RaceSexPanelTests::runAllTests() {
                s.hitTestScreen(110.0f, 195.0f) == 201 &&
                    s.hitTestScreen(100.0f, 195.0f) == 201 &&
                    s.hitTestScreen(99.0f, 195.0f) == -1);
-        // 1920x1080: scale 1.125, letterbox x offset 240 -> origin (352.5, 219.375).
+        // 1920x1080: scale 1.125. #237 (v675): the canvas origin x is 0 (the original
+        // left-anchors an absolute x at ui*s), so there is no horizontal centering;
+        // the panel origin is (112.5, 219.375).
         s.setScreenSize(1920, 1080);
-        record("hitTestScreen: 1920x1080 letterbox offset",
+        record("hitTestScreen: 1920x1080 no x offset, origin (112.5,219.375)",
                std::fabs(s.layoutScale() - 1.125f) < 1e-6f &&
-                   std::fabs(s.panelOriginX() - 352.5f) < 1e-3f &&
+                   std::fabs(s.panelOriginX() - 112.5f) < 1e-3f &&
                    std::fabs(s.panelOriginY() - 219.375f) < 1e-3f &&
-                   s.hitTestScreen(362.5f, 219.375f) == 201);
+                   s.hitTestScreen(123.75f, 219.375f) == 201);
+
+        // #237 (v675): canvasOriginX is 0 at every surface — the original
+        // left-anchors an absolute x at ui*s. 4:3 1280x960 had dx=0 before the
+        // change too (the no-regression case); 16:9 1920x1080 lost the port's
+        // 240px centering.
+        {
+            RaceSexPanel c;
+            c.setScreenSize(1280, 960);
+            const bool x43 = std::fabs(c.canvasOriginX() - 0.0f) < 1e-6f;
+            c.setScreenSize(1920, 1080);
+            const bool x169 = std::fabs(c.canvasOriginX() - 0.0f) < 1e-6f;
+            record("canvasOriginX: 0 at 4:3 (1280x960) and 16:9 (1920x1080) (#237)",
+                   x43 && x169,
+                   "4:3=" + std::to_string(x43) + " 16:9=" + std::to_string(x169));
+        }
     }
 
     // --- layout / draw rects + row culling (spec §9.5; pure logic) ---
@@ -1496,11 +1513,12 @@ bool RaceSexPanelTests::runAllTests() {
         p.setScrollRows(0);
         p.setCurrentPage(Page::PAGE_MAIN);
 
-        // 1920x1080: everything scales by 1.125 and shifts by the origin.
+        // 1920x1080: everything scales by 1.125 and starts at the panel origin
+        // (112.5, 219.375) — #237 removed the horizontal centering.
         p.setScreenSize(1920, 1080);
         const auto h0 = p.itemRectDevice(Page::PAGE_MAIN, 0);
-        record("itemRectDevice: 1920x1080 item 0 (352.5,219.375,562.5,104.625)",
-               close(h0.x, 352.5f) && close(h0.y, 219.375f) && close(h0.w, 562.5f) &&
+        record("itemRectDevice: 1920x1080 item 0 (112.5,219.375,562.5,104.625)",
+               close(h0.x, 112.5f) && close(h0.y, 219.375f) && close(h0.w, 562.5f) &&
                    close(h0.h, 104.625f),
                "(" + std::to_string(h0.x) + "," + std::to_string(h0.y) + "," +
                    std::to_string(h0.w) + "," + std::to_string(h0.h) + ")");
@@ -1747,15 +1765,29 @@ bool RaceSexPanelTests::runAllTests() {
                "(" + std::to_string(br.x) + "," + std::to_string(br.y) + "," +
                    std::to_string(br.w) + "," + std::to_string(br.h) + ")");
         {
-            // Letterboxed: 1920x1080 -> scale 1.125, canvas origin (240,0).
+            // 1920x1080 -> scale 1.125, canvas origin (0,0): #237 dropped the port's
+            // horizontal centering (v675: the original left-anchors an absolute x).
             RaceSexPanel q;
             q.setScreenSize(1920, 1080);
             const auto qb = q.backgroundRectDevice();
-            record("backgroundRectDevice: 1920x1080 (318.75,123.75,630,832.5)",
-                   close(qb.x, 318.75f) && close(qb.y, 123.75f) && close(qb.w, 630.0f) &&
+            record("backgroundRectDevice: 1920x1080 (78.75,123.75,630,832.5)",
+                   close(qb.x, 78.75f) && close(qb.y, 123.75f) && close(qb.w, 630.0f) &&
                        close(qb.h, 832.5f),
                    "(" + std::to_string(qb.x) + "," + std::to_string(qb.y) + "," +
                        std::to_string(qb.w) + "," + std::to_string(qb.h) + ")");
+        }
+        {
+            // #237: the emulator surface (Pixel_API34, 1920x1200) -> scale 1.25,
+            // canvas origin (0,0): race_background x = 70*1.25 = 87.5, y = 110*1.25
+            // = 137.5 — the values confirmed on device.
+            RaceSexPanel r;
+            r.setScreenSize(1920, 1200);
+            const auto rb = r.backgroundRectDevice();
+            record("backgroundRectDevice: 1920x1200 (87.5,137.5,700,925)",
+                   close(rb.x, 87.5f) && close(rb.y, 137.5f) && close(rb.w, 700.0f) &&
+                       close(rb.h, 925.0f),
+                   "(" + std::to_string(rb.x) + "," + std::to_string(rb.y) + "," +
+                       std::to_string(rb.w) + "," + std::to_string(rb.h) + ")");
         }
 
         // #229 fallback guard: the background draws only when EVERY slice id is
