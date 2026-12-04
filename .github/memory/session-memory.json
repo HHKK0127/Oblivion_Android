@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-03T00:00:00Z",
+  "lastUpdated": "2026-12-04T00:00:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -16526,14 +16526,457 @@
         "commit-order"
       ],
       "content": "2026-12-03（人間裁定・訂正）＝chargen の『背景復元＋ラベル色 canon 化』は **1 コミットではなく 2 コミットに変更**（前エントリ `opencode-v664-bg-contrast-20261203` の『1 コミット』を supersede）。**順序は 背景（#229）→ 色（#230）**。理由: 1 コミットだと before/after が『背景が変わった』『色が変わった』の 2 変数になり色の効果が読めない。canon (117,59,33) は羊皮紙の上でこそ成立する色なので、**背景を先に入れないと色替え直後に読めなくなる**（現背景の solid 上で約 1.2:1）。背景が入るまでラベル色は動かさない。手順: (1) #229 で背景 `center_background.dds` を取得・適用（失敗時は現行単色へ退避）、before/after は羊皮紙上で撮る (2) その後 #230 を 1 行で canon 化。"
+    },
+    {
+      "id": "opencode-contrast-4.31-vs-1.41-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "color",
+        "217"
+      ],
+      "content": "2026-12-03＝contrast の数値確定。parchment (184,163,125) on port 背景 (62,62,73) = **4.31:1（理論値、port 設定色）**。device 実グリフ最大 (83,83,94) on device 背景 (61,61,73) = **1.41:1（実測値）**。原作 (117,59,33) on 羊皮紙 (247,231,206) = 7.19:1、原作 on port 背景 = 1.21:1。**4.31 と 1.41 の差は「device のラベルが parchment で描かれていない」ことを示す**（実グリフは (71,71,82)..(83,83,94) で parchment (184,163,125) ではない）。結論『原作 7.19 > port』は不変。"
+    },
+    {
+      "id": "opencode-rulings-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "ui",
+        "render",
+        "217",
+        "231",
+        "230",
+        "decision"
+      ],
+      "content": "2026-12-03 裁定。①順序 = **#231（全画面化, immersive, 単独コミット）→ #230（ラベル (117,59,33) ＋ 背景を center_background.dds 羊皮紙テクスチャに戻す, 1 コミット）→ 証拠撮り直し**。全画面化でスケールが 0.4385→0.5 に変わり、それ以前の before/after が失効するため。②既存 docs/evidence/217/09|10|11 に s=0.4385 注記 → #231 landed 後に撮り直して外す。README 計測領域 (243/207.9/248.7) と TODO.md:1371 も更新。③#230 の条件（Z 順と DDS コスト）は確認済み: ラベル下地は port の panel 不透明背景（羊皮紙直上ではない）、DDS は既存。④画面寸法を扱う回は wm size + dumpsys window を docs/evidence/ に保存。"
+    },
+    {
+      "id": "opencode-231-immersive-landed-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "ui",
+        "render",
+        "217",
+        "231",
+        "android"
+      ],
+      "content": "2026-12-03（#231 landing）＝chargen の全画面化。MainActivity に immersive を追加し GL surface を 960x421(nav bar 59px 控除)→960x480 に。layoutScale = min(960/1280,421/960)=0.4385 → min(960/1280,480/960)=0.5。実装: onCreate の addFlags 後に enterImmersiveMode()、SYSTEM_UI_FLAG_IMMERSIVE_STICKY|HIDE_NAVIGATION|LAYOUT_FULLSCREEN|LAYOUT_HIDE_NAVIGATION|LAYOUT_STABLE、onWindowFocusChanged(hasFocus) で再適用。commit 40c5d6a6（worktree branch imm-231、push/merge 未）。実機 Echo Show 5/Android 11: before onSurfaceChanged 960x421 (ITYPE_NAVIGATION_BAR visible=true) → after 960x480 (visible=false)、3 run 一致。陰性対照: nav bar スワイプで visible=true→1s後 false、onSurfaceChanged 再発火なし。画素 下部59px before (2,2,2)→after (104,69,42)。証拠 docs/evidence/231/。verifier APPROVE、precheck OK。未確認: pm clear 無しの3run（BYOデータ）、IME併用。関連: docs/evidence/217/09|10|11 は s=0.4385 で失効 → 注記 commit 0cecec12。"
+    },
+    {
+      "id": "opencode-gotcha-gradle-daemon-rsp-20261203",
+      "timestamp": "2026-12-03T00:00:00Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "harness",
+        "build",
+        "gradle",
+        "android",
+        "gotcha"
+      ],
+      "content": "2026-12-03 罠＝新規 git worktree での Android フル native ビルドが `clang++: error: no such file or directory: '@CMakeFiles\\native-lib.dir\\<...>.cpp.o.rsp'` で落ちる。原因は **複数 Gradle デーモンが同一 worktree の app/.cxx を 並行ビルドし、ninja の response file(.rsp) を奪い合う**競合（ninja は使用後に rsp を消す）。前のビルドを SIGTERM した孤児デーモンが残ると再現。対策: `gradlew.bat --stop` で全デーモンを止めてから**単一の** assembleDebug を回す（`--max-workers=2` 併用）。実測: 失敗 19m/23m → stop 後 7m30s で BUILD SUCCESSFUL。worktree は C: 上に作る（WSL /home 上だと Windows ビルド不可）。git 管理外入力 `local.properties` と `app/src/main/assets/{textures/ui,videos}` をコピーする必要あり（`assets/data` は README のみ＝BYO）。"
+    },
+    {
+      "id": "opencode-231-merge-ime-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "chargen",
+        "231",
+        "harness",
+        "git",
+        "android",
+        "gotcha"
+      ],
+      "content": "2026-12-04（#231 merge）=master は別セッションで書き換えられ（c499e302→61150ffe は同内容の別ハッシュ）＋新コミット 966f4146（#229 羊皮紙 race_background を panel 背後に描画）/9c865609（#223 レビュー）/e1f1a09a が landed 済み。c499e302 起点の branch imm-231 は FF 不能。`git merge` は rewrite の副作用で renderer.cpp/claims.md/evidence221 が競合。→ **cherry-pick で 3 コミットを master へ**（40c5d6a6→1d673c17 / 0cecec12→8877ed85 / 3b0f876c→45459451。ハッシュは変わる）。続く 1acd45ff（README_scale_note の hash 修正）/ a590589f（IME・bottom-59px 検証）。**罠**: 共有メイン worktree で他セッションが master を書き換え/進める。STATE.md が dirty だと merge が『local changes would be overwritten』で弾かれる（rewrite で merge が STATE.md を書き換え扱いするため）。**IME 実機**: chargen NAME 欄（`race_name` id10、s=0.5 で x[228.75..441.25] y[65..80]）タップ → `CharacterNameBridge: Character name input opened`、IME 表示（`ITYPE_IME visible=true`）でも **onSurfaceChanged は再発火せず 960x480（scale 0.5 不変）→ adjustPan 不要**。**bottom-59px**: `docs/evidence/231/01_after_screen.png` は title 画面。下部 59px `(104,69,42)` は **title 背景（パーチメント）**で chargen パネルではない。証拠 docs/evidence/231/05_ime_*。"
+    },
+    {
+      "id": "opencode-v674-bg-occlusion-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "230",
+        "217",
+        "re",
+        "ui",
+        "color"
+      ],
+      "content": "2026-12-04 RE v674（#230 前提）＝**1 行結論: ラベル（`race_name` および行 `<text>`）の直下は羊皮紙（`race_background` の `center_background.dds`）で不透明塗りは無い**。ただし **port の button 行**（`add_button`、Main/Face/Shape/Tone 頁）だけは UIButton 塗り `(0.25,0.25,0.3,0.9)`＝実測 `(83,81,88)` の上にラベル（原作 template 101 は無地 → port 固有の逸脱）→ ここだけは canon `(117,59,33)` で 7.19:1 が成立しない。→ #230 は「button 行の塗りを廃して全ラベル canon」か「button 行のみ現状維持」を**人間が選ぶ**必要。原作 `race_window`（depth8, `clipwindow=true`）は filename/色/alpha を持たず quad を作らない（`clipwindow`=trait `0xfa4`、`FUN_0058b2f0` が読むだけ）。行 template 102/103 は塗り無し（全行一様）。s=0.5 矩形: `race_background` X[195,475) Y[55,425) / `race_window` X[210,460) Y[97.5,376.5)（完全内包、重なり 69750 px²）。port #229 はパネル透明化で羊皮紙を描画済み（`race_sex_panel_instantiator.cpp:186`）。**不一致**: #229(`966f4146`) コミット本文の『canon-coloured (117,59,33) text pixels』は実装と矛盾（name/description=白 `(255,255,255)`、行ラベル=`kLabelColor (184,163,125)`、`(117,59,33)` は存在しない）。未確定: port 汎用 XML 経路（`menu_ui_builder.cpp:103-104`）は alpha 無し rect を alpha=1.0 で塗る＝原作と逆（`race_window` が羊皮紙を覆う恐れ）／`drawGenericBackground()` の枠厚 44 device px 固定が原作 22 (s=0.5) と 2 倍ずれる。成果物 `tmp/re/v674_background_occlusion.md`。"
+    },
+    {
+      "id": "opencode-231-push-229correction-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "chargen",
+        "231",
+        "229",
+        "230",
+        "harness",
+        "gotcha",
+        "git"
+      ],
+      "content": "2026-12-04（#231 push・#229 訂正）。(1) **#230 は別レーンが実装中**（未コミットで `kLabelColor` を `(0.72,0.64,0.49)`→`(0.459,0.231,0.129)`=`(117,59,33)` に代入、`docs/evidence/230/` 作成）→ 並行レーン規則で当方は降り、残件を **#234** として起票（`menu_ui_builder` 未指定色→(117,59,33) / `kLabelColor` 上書き削除 / button 行塗り削除 / `drawGenericBackground` 枠厚 44 device px→s 倍 / alpha 未指定 rect を塗らない）。※`bd43cf4` のレジャーに『#230/#229 は背景→色の 2 コミット（1 コミット案を supersede）』が既記録。(2) **#229(`966f4146`) のコミット本文『canon-coloured (117,59,33) text pixels (611/74/250)』は誤り**。966f4146 時点の行ラベルは `kLabelColor(0.72,0.64,0.49)`=parchment、name/description は `MenuTextComponent` 既定の白。`after_race.png`(1920x1200) で exact (117,59,33)=**0**（±3=0, ±4=5, ±6=748, ±8=6086）。訂正コミット `961e495b` + `docs/evidence/229/CORRECTION.md`。(3) **push `961e495b`**（origin/master `e1f1a09a`→`961e495b`）。WSL の SSH が不通（`core.sshCommand=C:/WINDOWS/System32/OpenSSH/ssh.exe` を Linux git が exec 不可）→ **Windows 側 cmd.exe/git push** で実施。恒久策: WSL に openssh-client + 鍵コピー(chmod 600) + `core.sshCommand ssh`。(4) `imm-231` branch 削除・worktree 解除（残ディレクトリは `gradle-wrapper.jar` のロックで物理削除のみ未完）。(5) 直後に別レーンが master を `09d1dd1e feat(chargen): #230 label colour is the canon RGB(117,59,33)` に進めた。"
+    },
+    {
+      "id": "opencode-230-before-es5-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "230",
+        "217",
+        "evidence",
+        "gotcha"
+      ],
+      "content": "2026-12-04 `#230` before（Echo Show 5 / 960x480）。`961e495b`（`#229` 背景＋`#231`、`#230` 色変更前）でビルド（59m21s）→ `install -r`（`pm clear` なし、BYO 保持）→ `before_main_960x480.png` / `before_race_960x480.png` / `before_hair_960x480.png` ＋ `before_meta.txt`（apk sha256 `32f040fdef7d85c6d973532f14647a7bd4997ec88ae82d7e874ad7b79e1484b8` / HEAD `961e495b` / wm `960x480` / nav bar `visible=false`）。手順は `Main`→`Race`→`Done`→`Hair`、フル 960x480 トリミングなし。`before_main_960x480.png` が button 行（Race/Face/Hair）を含み `#234` ③ の before も兼ねる。**罠**: 他レーンが既に `#230` の before/after を**エミュレータ（1920x1200）**で commit 済み（`1608e7c1`: `before_race.png`/`after_race.png`）。当方が同 dir の `before_race.png` を上書きする事故 → `git checkout` で復元し、当方版は `*_960x480.png` に改名。**規約**: `docs/evidence/230/README.md` に 2 系統（emulator 1920x1200 / Echo Show 5 960x480）と『混在させない・after は同一デバイス/解像度/手順で』を明記。commit `e82c557e`（未 push）。`#230` 本体は別レーンが `1608e7c1` で push 済み。"
+    },
+    {
+      "id": "opencode-v678-skillsmenu-rows-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "224",
+        "re",
+        "skillsmenu",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v678（#224）＝SkillsMenu(`0x408`) 行定義。builder `FUN_005d6390` が mode 分岐（`0x5D653A`）: mode0=技能 **21 行**（`0x5D65AD cmp edi,0x15`）、mode1=属性 **8 行**（`0x5D66C4 cmp ebp,8`）。AV 添字変換 `FUN_00565be0`（jump table `0x565C30`、entry[0]=`0x565BF0` +0x00 / entry[2]=`0x565BFF` add eax,0x0c）→ 技能=AV `0x0C..0x20`、属性=AV `0x00..0x07`。ラベルは AV 名テーブル `0xB0A1A8`（`FUN_00565cc0`）。行 builder `FUN_005d6270` の trait: `0xFAF`(user1)=ラベル名 / `0xFB0`(user2)=AV 添字 / `0xFB1`(user3)=selected。行 rect は `skills_template` inner rect（id99, repeatvertical, h55, y=listindex*55, w=270）。見出しは menu `user5`(`0xFB3`) ← sMajorSkills(`0xB38630`)/sFavoredAttributes(`0xB38638`)。**v661 §5 の trait↔userN 割当を訂正**: 正は `0xFAF`=user1 / `0xFB0`=user2 / `0xFB1`=user3 / `0xFAA`=listindex。陰性対照 N1-N4（port Main 行と重複 0 / テンプレート名一致 / AV 範囲排他 / 範囲外 0）。未確認 U-1（#224 の実装前提リスク）: EXE は `chargen_skill_template`(`0xA6D758`) を引くが出荷 `skills_menu.xml` は `skills_template` のみ（完全一致 strcmp）→ tile が実体化しない可能性。成果物 `tmp/re/v678_skillsmenu_rows.md`（302 行）。"
+    },
+    {
+      "id": "opencode-v675-scaling-rule-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "correction",
+      "tags": [
+        "chargen",
+        "217",
+        "230",
+        "re",
+        "layout",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v675（R3, #217/#230 の座標の土台）＝**原作は letterbox/中央寄せをしない**。`FUN_00581cc0`（Menus Root）が `0xfcb`(width)/`0xfca`(height) を設定: 横長 width=`(W/H)*960`, height=960 / 縦長 width=1280, height=`(H/W)*1280`（アスペクト可変キャンバス、原点 (0,0)、余白なし）。定数 raw（`Oblivion.exe`）: f32 1280.0(`0xa688a8`)/960.0(`0xa68d78`)、f64 1280(`0xa688a0`)/960(`0xa68d70`)/**0.75**(`0xa31c70`, 4:3 判定)/214.0(`0xa6b808`)/160.0(`0xa6cba0`)。surface `W/H` = `0xb06c4c/50`。倍率 = **`min(W/1280, H/960)`**（等方、port の式と同じ）だが、**port の中央寄せ `dx=(W-1280*s)/2` は原作に無い**（差は水平のみ）。原版 panel x = `100*s`（960x480 で **50**、port は **210**）。dx: 1280x960=0 / 960x480=160 / 1920x1080=240 / 960x421=199.333。**文書訂正**: `RE_EXE_REPORT.md:1833` の `_DAT_00a31c70`「1.3333」は誤り（実値 **0.75**）、`v664:129`「1280/960 は EXE に定数なし」は誤り、`v664:134` の letterbox 判定は誤り。→ #217/#230 は非 4:3 で絶対 x が dx ずれる（port を左上アンカーに直す方向）。成果物 `tmp/re/v675_scaling_rule.md`。"
+    },
+    {
+      "id": "opencode-v679-wrap-rules-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "218",
+        "re",
+        "wrap",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v679（R6b, #218）＝折返し分割規則。本体 `FUN_00575b40`(`0x575B40`)、caller は layout `FUN_00576670` の 1 件のみ。文字走査 `0x575ED0`、候補は空白 `0x20`(`0x575FE1`) と `~` `0x7E`(`0x575FFB`) の 2 種のみ・**位置後勝ち**（`0x576011 mov [esp+0x3c],esi`）。閾値 `0x576019 cmp ebx,[eax+8]; jle` → `幅 > params+8` のときだけ折る。候補なし＝1 語超過は `0x57613F`→`0x57617A mov byte [esi+edi-1],0x2d`＝**文字分割＋`-`**。`~` は `\"-\\n\"` になり `~` は非描画（`0x57622C`）。行送り = font 行高 `[font_table+0]`（`0x5768C4..`）＋ font==3 で +6（`0x5766DC/E6`）。**行数上限は `params+0x14`**（`0x575BFC`→`0x575C10` 絶対 slot `E+0x4c`、判定 `0x57625E`）。`params+0xc` は clamp（`0x575B84`）以外で未読。**食い違い**: `tmp/re/v667_wrap_break_rule.md` の『行数上限 = params+0xc』は本実測（+0x14）と不一致 → v667 に訂正注記が要る。未確認: `params+0x14` に `0xFD5`(wraplimit)/`0xFD6`(wraplines) のどちらが入るか、`params+0xc` の用途、race_name の font index（font3 +6 の適用）。成果物 `tmp/re/v679_wrap_rules.md`。"
+    },
+    {
+      "id": "opencode-v677-toggle-value-text-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "227",
+        "re",
+        "value",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v677（R7, #227）＝値テキストの供給元。受け皿 = tile `user6`(`0xFB4`)、ラベル = `user2`(`0xFB0`)。`SetString`=`0x58CED0` / `SetFloat`=`0x58CEB0`。書き手 `FUN_005c7ba0` の `push 0xFB4` は 13 件（`0x5C7D26` Eyes / `0x5C850A` Hair / `0x5C8565` Style / `0x5C8100` Race / `0x5C8209` DESC / `0x5C86F3` 空Hair / `0x5C8D70` Gender）、`push 0xFB0` は **0 件**。FULL 名 = `[form+0x1C]`（`0x5C7D14`）、null→`0xA2F7EC`。HairColor = 色名テーブル `[this+0x930+idx*8]`（builder `0x5CA1DE` が GMST `sHairColorN` を `sprintf`）／RGB は `sCustomColor`=\"Custom color\"（`0x5C5E3A`）。hair bit3 立→空。**訂正**: 空 Hair リスト = `0x5C86E7` が `[0xB38B80]` = GMST **`sBald` = \"Bald\"** を渡す → `tmp/re/v670_hair_list_build.md` §3 の「空文字」を訂正。Age = slider で user6 は `SetFloat`（marker `0x5C953E`）、template 103 に値テキスト子が無く **原作に Age 数値テキストは無い**。陰性対照 A-E。未確認: Eyes の ENAM空∧EyeDefault不在時の user6、`[form+0x1C]`=TESFullName の型根拠、Gender 値源。成果物 `tmp/re/v677_toggle_value_text.md`。"
+    },
+    {
+      "id": "opencode-v676-toggle-parts-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "227",
+        "229",
+        "234",
+        "235",
+        "re",
+        "ui"
+      ],
+      "content": "2026-12-04 RE v676（R8, #227/#229/#234/#235）＝toggle/slider 正典定義（XML md5 `d367341334fa89101ba4fc077edb52fe` ＋ EXE）。**checkbox は XML にも builder にも無い**: toggle template の子は 6（label / left arrow / value / right arrow / marker / marker_2）、chargen 全域で `check*` 0 件。builder `FUN_005c4630`(`0x5C4630`) は tile を 1 個作るだけ。**bool toggle(Gender 210) の状態表示 = 値テキスト `user6` のみ**（`race_template_toggle_value`, center, y=`(93-me.h)/2+5`, wrap250, depth5）。**slider トラック = `race_template_slider_bar`**（`horizontal_scrollbar_line.dds` h16）: x∈[50, P-51]（inset=左右矢印幅 50/51）, y∈[45,61], alpha 128(user13), RGB tint なし。**toggle にトラック画像は無い**（左右矢印 `shared_arrow_left/right.dds` y=35 間の空隙 x∈[124,P-121] が実質トラック）。**マーカー alpha = `255 × parent._mouseover_any` の演算子を確定**: dispatcher `0x58C411` → jump table `0x58C998`（26）、比較演算子は**真=2.0/偽=1.0**（`gt` `0x58C4DD` 2/1）、`_mouseover_any`=1(hover)/0。`mouseover`=`0xFDD`(`0x58ABB5`), `alpha`=`0xFA7`(`0x58A951`)。**touch は hover 不可 → `_mouseover_any`=0 → マーカー常時 alpha0（非表示）** → port に hover 概念なし（人間裁定）。正典の実範囲は toggle L401-556 / slider L562-679（依頼の『L461-560』は概略）。陰性対照 NC-1..4。成果物 `tmp/re/v676_toggle_parts.md`。"
+    },
+    {
+      "id": "opencode-font3-height-overlap-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "217",
+        "227",
+        "235",
+        "font",
+        "layout"
+      ],
+      "content": "2026-12-04 font 3(`Tahoma_Bold_Small`) の実寸と矢印との重なり（実測）。`.fnt`（`app/src/main/assets/fonts/tahoma_bold_small.fnt`）の header `fontSize`=`00 00 b0 41`=**f32 22.0**、縦メトリクスは header 76..344 が 0（TextRenderer `text_renderer.cpp:1026` が atlas から復元）。実測（`docs/evidence/230/before_race_960x480.png`, s=0.5, Race ページ row0 `Gender`）: ラベルインクは device y≈**98..108** = canvas **y≈1..21**。矢印（#225 で `y=35 h=36`）は canvas y=**35..71** → **垂直には重ならない**（gap ≈14 canvas px）。→ ラベルと矢印の重なりは #225 で解消済み。`#235`（矢印 DDS）は『矢印がラベルに被る場合のみ』に縮小可、`v680`（インデント）の優先度は下げられる。#217 A 本文の『重なる』は #225 前の記述。"
+    },
+    {
+      "id": "opencode-v679-2-wraplimit-wraplines-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "correction",
+      "tags": [
+        "chargen",
+        "218",
+        "re",
+        "wrap",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v679 追補（#218）＝`params` フィールド同定。`params+8`=`wrapwidth`(0xFD4) / **`params+0xc`=`wraplimit`(0xFD5)** / **`params+0x14`=`wraplines`(0xFD6)**。trait 登録: `0x58AE7F push 0xFD4 \"wrapwidth\"` / `0x58AE5D push 0xFD5 \"wraplimit\"` / `0x58AE6E push 0xFD6 \"wraplines\"`。ctor `FUN_00575610` は `+8=*arg2/+0xc=*arg3/+0x10=0/+0x14=arg5`。`+0xc`(wraplimit) は clamp（`0x575B84`）以外に読まれない。**行数上限 = `params+0x14`(wraplines)**（`0x57625E`）→ v667 §3 の `+0xc` 帰属は誤り（v667 追補5 で訂正）。**上限到達 = 打ち切り**（超過行を捨て NUL 終端 `0x5762b0`、省略記号なし）。**空白も `~` も無い文字列 = 文字分割＋`-`**（`0x576176 mov 0x0a` / `0x57617a mov 0x2d`）。正典 `tmp/re/v679_wrap_rules.md` 追補 v679-2。"
+    },
+    {
+      "id": "opencode-xml-wrap-limits-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "218",
+        "xml",
+        "wrap"
+      ],
+      "content": "2026-12-04 XML の折返し制限実値（`tools/BSAFileExtractor/extracted/menus/chargen/race_sex_menu.xml`）。**`<wraplimit>`(0xFD5) はファイル内に 1 件も無い** → 全要素で未宣言＝trait getter 0。`race_name`(id10): `<wrapwidth>425</wrapwidth>` + `<wraplines>1</wraplines>`（L53-54）。`race_template_button_text`: wrapwidth 490（L350）。`race_template_toggle_value`: wrapwidth 250（L493）。`race_template_text`(template 104): `<wrapwidth><copy src=\"parent()\" trait=\"width\"/></wrapwidth>`（L690、動的）。→ `wraplimit` は常に既定 0 なので、実効幅は clamp（`0x575B84`）が 0 を『無制限』とするかで決まる（v679 追補3 待ち）。`race_name` は `wraplines=1` なので 1 行上限（打ち切り）。"
+    },
+    {
+      "id": "opencode-v675-2-device-x-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "correction",
+      "tags": [
+        "chargen",
+        "217",
+        "230",
+        "re",
+        "layout",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v675 追補（#217/#230）＝原作メニューの device x 算出命令。`FUN_00581cc0` が `0xb06c4c/50`（surface W/H）を読むのは `push 0xfcb`(width)/`push 0xfca`(height) の 2 箇所のみ（`0x581d9f fild [0xb06c4c]` / `0x581da9 fild [0xb06c50]`）、x を作る減算は無い。`FUN_0058e870`(layout) `0x58F4F4 fmul [0xa2faa0](×0.5)` → `fsubr` で node.x から `virtualW*0.5` を減算。`FUN_0057e7c0`(画面要素→device) `0x57E9A9 fdivr`(s=W/virtualW) → `0x57E9B5 fmul [esi+0x20]` → `0x57E9C2 faddp` で **device_x = s·node.x + W/2**。恒等式 `W/2 + s·(xml − virtualW/2) = s·xml`（diff≈1e-13）＝`−virtualW/2` と `+W/2` が相殺。**`(W−contentW)·0.5` 形は EXE 全体で Bink 動画の `FUN_004104c0`/`FUN_004105f0` のみ**（ワイド補正は固定 214.0 を Credits/SaveLoad の +0x54 に加減）。→ **原作 device x = `s·(絶対 xml x)`、原点 (0,0)、`dx` 無し [確定(命令)]**。port は余分な `(W−1280·s)/2` を加算（960x480: 原版 x=**50** / port **210**）。未確定: renderer 内部 ortho/viewport（一般要素 +W/2）は推定、`FUN_0057e7c0` のカーソル経路のみ直接観測。効く: #217/#230（port の水平中央寄せを 0 にする方向）。成果物 `tmp/re/v675_scaling_rule.md:211-402`。"
+    },
+    {
+      "id": "opencode-v679-3-clamp-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "correction",
+      "tags": [
+        "chargen",
+        "218",
+        "re",
+        "wrap",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v679 追補3（#218）＝clamp `0x575B84` の実体。生バイト `39 58 0c` = `cmp dword ptr [eax+0xc], ebx` / `0x575b87 7f 03 jg 0x575b8c` → 比較相手は **`+0xc` と 0**（ebx）。prologue は `+8`(`0x575b77`)/`+0xc`(`0x575b84`)/`+0x14`(`0x575b8c`) を各々 0 と比較する 3 つの同型 clamp、`edx=0x7fffffff` は `0x575b7a` で 1 回設定し再利用。**`+8` と `+0xc` を相互比較する命令は無い** → `min(wrapwidth, wraplimit)` ではない。`params+0xc` を読むのは `0x575b84` の 1 件のみ（0 なら `0x7fffffff` に正規化、本体未使用）。**実効幅 = `wrapwidth`(`params+8`)。`wrapwidth≤0` のときのみ `0x7fffffff`（無制限）**。→ race_name の実効幅 = **425**（v667 の 425 で正しい。#218 の 425 定数化は妥当）。陰性対照: replica で `+0xc` を 0/425/100/999 と振っても breaks 同一 `[(19,'space'),(39,'space')]`、`+8` を 425/100/60 と振ると 2/8/13 分割に変化。成果物 `tmp/re/v679_wrap_rules.md` 追補 v679-3。"
+    },
+    {
+      "id": "opencode-v683-mouseover-any-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "227",
+        "re",
+        "ui"
+      ],
+      "content": "2026-12-04 RE v683（#227）＝`_mouseover_any` の全式。EXE に `_mouseover_any` の registry site は **0 件**（`mouseover` は 1 件 `0x58ABB5`）。`gt` handler `0x58C4DD`: 既定 `mov [esp+0x14],2` → `fcompp/fnstsw/test ah,5/jnp` → 不成立 `mov [esp+0x14],1`。XML 定義 5 箇所（`race_sex_menu.xml:438-444` toggle 3 項 / `:590-595` slider 2→6 項 / `prefabs/horiz_floating_scroll.xml:45-53` / `prefabs/horizontal_scroll.xml:25-33` / `master_menu_file.txt:1705-1713`）。**全項 `mouseover` のみ**、op は `copy/add/sub/gt` のみ（`and/or/not/onlyif/min` は 0）。選択状態は式に入らない。選択中の別 alpha 経路なし。評価は値変化時（hover 毎フレーム相当）。→ 原作のマーカー alpha = `255×mouseover`。touch は hover 不可 → 常時 0 → 「押下中のみ表示」は**意図的逸脱**（#227）。成果物 `tmp/re/v683_mouseover_any.md`。"
+    },
+    {
+      "id": "opencode-v684-slider-drag-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "227",
+        "re",
+        "slider"
+      ],
+      "content": "2026-12-04 RE v684（#227）＝slider ドラッグ→値。**値の式は XML**（`horiz_floating_scroll.xml` L178-197 `_value_scrolled_to` = 矢印×`user3`(0.04) ＋ サイド×`user4`(0.1) ＋ `user9`(ドラッグ) ＋ `user5`(開始) を `<max user1>`/`<min user2>` でクランプ、`min=0x58C5C3`/`max=0x58C5EB`）。**engine は marker の `user9` だけを書く**: `FUN_005c3be0`(`0x5C3BE0`, RaceSexMenu vtable slot8) が `absX`(`0x588C50`) → `GetFloat(user8=0xFB6)` → `fdivr`(`0x5C3C4D`) → `SetFloat(user9=0xFB7)` ×3（`-1e9`→商→`0`）、**丸めなし**。同族の汎用縦スクロール `FUN_005934f0` は `ftol`(`0x593582`)。除数 `user8` = `(トラック幅 − marker幅39)/値域` = `rowW−140` px/unit（rowW=700→560）。端: **slider は clamp（wrap なし）**、toggle は `<mod>` で wrap。押下は絶対マップ（掴んだ位置へ飛ぶ）。**前提相違（重要）**: port の slider は**入力経路が無い**（`UISlider::stepValue` の呼出元はテストのみ、renderer chargen タッチは toggle 4 id のみ分岐、slider id は `handleClick` の fall-through `race_sex_panel.cpp:508-512` で false）。→ `#227` で slider 入力を新設する必要。成果物 `tmp/re/v684_slider_drag.md`。"
+    },
+    {
+      "id": "opencode-v685-description-block-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "218",
+        "re",
+        "wrap",
+        "description"
+      ],
+      "content": "2026-12-04 RE v685（#218）＝説明文ブロック。説明文 tile は builder `FUN_005ca010` の `0x5CA60B call 0x5C4800`（text 生成器）が `[0xB38FB0]`(sRaceDescription) で生成。`FUN_005c4800` は `0xA6D330`(`\"race_template_text\"`=template 104) → `0x585410` を実体化、書く trait は `0xFA8`(id)/`0xFAA`(listindex) のみ（**width/wrapwidth は書かない**）。XML template 104（L685-702）: `<wrapwidth><copy src=\"parent()\" trait=\"width\"/></wrapwidth>`、`<font>1</font>`（Kingthings_Regular、ラベルは 3）、`<string>`=user6、`<rect>` 無し、`<wraplines>` 無し、`<alpha>` 無し、`<y>`=listindex*93+20。属性レジストリ `FUN_0058A1C0` 実読: `0xFAA=listindex` / `0xFCB=width` / `0xFCA=height` / `0xFD4=wrapwidth` / `0xFD6=wraplines` / `0xFD0=childcount`。→ **説明文 wrapwidth = `parent().width` = pane 幅 = 500**（Race 頁 3 item、`race_window` 幅 500、pane 幅式 `parent().width − (childcount>6?40:0)`）。**`race_name` の 425 とは別 → `#218` は 2 つの幅**。スロット=user6。値供給: `0x5C8209 push 0xFB4`(DESC) / DESC 不在時 `0x5C823A push 0xA36430`(`\" \"`)。未確定: `parent()` 同一性、500 実測、`<clips>`、port の `wrap_width` が動的コピーで 0（`menu_ui_builder.cpp:127`）＆折返し未実装。成果物 `tmp/re/v685_description_block.md`。"
+    },
+    {
+      "id": "opencode-v689-esm-special-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "218",
+        "esm",
+        "re",
+        "wrap"
+      ],
+      "content": "2026-12-04 RE v689（#218, EXE 不要）＝`/mnt/d/re/Oblivion.esm` の RACE DESC/FULL 特殊文字。RACE records=**15** / FULL subrecords=14 / DESC subrecords=15 / compressed=0（ポートの 22 名ハードコードとは別系統）。**DESC/FULL に `~`(0x7E) は 0 件**（RACE 全体の `~`=8 は `FGGS`/`FGTS`/`FGGA` の float バイナリ）。**改行は DESC 2 件のみ**（Argonian `0x023FE9` recoff=`0x20409` suboff=`0x24` / DarkElf `0x0191C1` recoff=`0x2334F` suboff=`0x23`）、いずれも**末尾 CRLF**（内部改行なし）。最長 = WoodElf DESC **247 文字**。**425px 超え = 10 件**（非空 DESC 全部。最短非空 160 文字なので px/char≥2.66 で成立、換算の仮定に依らない）。**DESC 空 = 5 件**（VampireRace/Dremora/Sheogorath/GoldenSaint/DarkSeducer）、FULL 欠落 = VampireRace 1。陰性対照: `~` 無し=29、BOOK.DESC(887) では `~`=1/改行=505（計器感度確認）。未確定: 真の px 換算（`.fnt` が 0B）、末尾 CRLF の描画効果、DESC の font/wrapwidth。→ #218: `~` は実データに無いので『文字分割+`-`』は主に空白なし文字列向け。成果物 `tmp/re/v689_esm_special_chars.md`。"
+    },
+    {
+      "id": "opencode-v686-button-feedback-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "234",
+        "re",
+        "ui",
+        "button"
+      ],
+      "content": "2026-12-04 RE v686（#234 ③）＝button の選択・押下フィードバック。EXE token 全数（`push <id>; push <str>` を `.text` 全域走査）: `mouseover=0xfdd` / `clicked=0xfe1` / `alpha=0xfa7` / `filename=0xfe6` / `red/green/blue=0xfcc/fcd/fce` / `disablefade=0xfa9`。**`select`/`selected`/`disabled`/`enabled` token は 0 件**。hover 書き手 `FUN_005821f0`（hit-test `0x581390`@`0x582406` → `mouseover=0`@`0x582434` / `=1`@`0x5826f9`）。押下は `clicked=1`@`0x5825e4` / `=0`@`0x5825fa`（XML 消費者は L15 入力ルーティングと L314 template101 `user0`=index のみ）。getter `FUN_00588bd0` は未宣言 trait を 0。判定: button の hover 画像 = `race_template_button_marker` alpha=`255×parent().mouseover`（L363-366）/ **select なし** / **押下は視覚変化なし**（`clicked` は視覚未接続、`clicksound=2` の音のみ）/ **disabled なし**（`user13` は toggle/slider のみ）/ **塗り無し（v674 裏取り）**: rect `<alpha>0</alpha>`（L300）＋ `race_sex_menu.xml` 全体で `<red>` 0 件＋子に色 quad 0。陰性対照 NC-1..4（template101 は `parent().mouseover` 単項 vs toggle/slider は `parent()._mouseover_any` 多項）。→ 原作の button feedback は**画像（hover）のみ**で touch では出ない。port の `UIButton` 塗り・押下/無効色変化は**逆方向の逸脱**（v674 を拡張）。成果物 `tmp/re/v686_button_feedback.md`。"
+    },
+    {
+      "id": "opencode-234-3-button-ruling-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "234",
+        "227",
+        "ui",
+        "button",
+        "decision"
+      ],
+      "content": "2026-12-04 `#234` ③ 裁定＝**(b)**（原作の button feedback は存在し、touch で hover が無いだけ）。実装: ①`UIButton` 塗り `(0.25,0.25,0.3,0.9)`（`ui_button.cpp:23`）を削除。②`race_template_button_marker` を**押下中だけ** alpha255（離したら 0）。③`_mouseover_any` = 『押下中 true』の **1 機構**に統一し、toggle マーカー（#227）と button マーカーが共用。④逸脱として #227 の裁定と同欄に記載。**追加裁定**: 無効状態は色ではなく **alpha**（`disablefade`(`0xfa9`) トークンが実在 → 『disabled なし』ではない）。port の色変化による無効表現を alpha に置換（既定とテキスト側 128 の関係は v686 追補で確定）。**影響範囲（UIButton は共有）**: `engine/renderer.cpp`（HUD: attack/block/castSpell/quick slot）/ `ui/launcher_screen.cpp` / `ui/settings_ui.cpp` / `ui/spell_selection_panel.cpp` / `ui/title_screen.cpp` / `ui/race_sex_panel_instantiator.cpp`。→ chargen 以外の button メニューで before/after 各 1 枚、塗り前提レイアウトの可読性を確認。順序: dx=0 確認 → #230 after（=before 兼用）→ ③。"
+    },
+    {
+      "id": "opencode-v687-skill-value-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "224",
+        "re",
+        "skillsmenu"
+      ],
+      "content": "2026-12-04 RE v687（#224）＝SkillsMenu(`0x408`) の値列。行テンプレ `skills_template`（`skills_menu.xml` L522-637）の子は **4 個のみ**（`skills_template_name` text `parent().user1` / `skills_selected` image `parent().user3` / `skills_mouseover_marker` / `_2`）。**数値を読む子は 0 個**。行 builder `FUN_005d6270` が書く trait は `0xFAE`(user0)/`0xFAF`(user1)/`0xFB0`(user2)/`0xFB1`(user3=1.0)/`0xFAA`(listindex) の 5 個。**値スロット `user6`=`0xFB4` を `0x408` は一度も書かない**（RaceSex は `0x5C4798 push 0xFB4`、StatsMenu は値 user3 を `0x5DC85D push 0xFB1`）。値列を持つ隣接は **StatsMenu**（`stat_skill_template` の `stat_item_value` = string `parent().user3`, center, x=555, wrapwidth 250, user3 対 user7 で色 3 態）。→ **行に値要素は無い**。mode0/1 同じ（どちらも値なし）。port の `renderSkillsTab`（`Name: %.0f`）は原作に対応物なし。陰性対照 N1-N4（同 EXE で値スロットは書かれ得るのに 0x408 は 0 / StatsMenu は有 / 0-max で画素変化なし / 子 4 個に値 trait 0）。未確定 U-1..5（`chargen_skill_template`、AV テーブル `0xB127F8`/`0xB12880` 等）。成果物 `tmp/re/v687_skill_value_column.md`。"
+    },
+    {
+      "id": "opencode-237-dx-removed-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "237",
+        "render",
+        "layout",
+        "decision",
+        "landed"
+      ],
+      "content": "#237（dx 撤去・landed）。`RaceSexPanel::canvasOriginX()` を `(screenW − 1280·s)/2` → `0.0f`（コメント『中央寄せは port 独自。正典は dx（v675）』）。根拠 `tmp/re/v675_scaling_rule.md`: 原作は原点 (0,0) の可変キャンバスで、絶対 x を持つ要素は device x = `ui·s`（左アンカー）。port の水平中央寄せは divergence（dx = 960x480:160 / 1920x1080:240 / Echo surface:199.333）。`canvasOriginY()` は不変（v675 は x のみ）。commit `0e6dbb35`（push 済み）。検証（emulator-5554, 1920x1200, s=1.25）: 羊皮紙（race_background）左端 252→92（Δ160 = dx）、幅不変 688。期待値 = パネル左端 `100·s`=125 / 羊皮紙左端 `70·s`=87.5（実測 88 / 125）。4:3(1280x960) は dx=0 で不変。他画面（title/launcher/settings）の中央寄せ撤去は別裁定。"
+    },
+    {
+      "id": "opencode-gotcha-237-host-tests-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "chargen",
+        "237",
+        "host-tests",
+        "harness",
+        "gotcha",
+        "ci"
+      ],
+      "content": "#237（`canvasOriginX`=0）を precheck のみでコミット（`0e6dbb35`）→ CI `Native C++ host tests` が赤（run `47291553861`）。原因は `RaceSexPanelTests` 3 件が旧 dx=240 を固定したまま（`hitTestScreen: 1920x1080 letterbox offset` / `itemRectDevice ... (352.5,...)` / `backgroundRectDevice ... (318.75,...)`）。**`scripts/precheck.py` はテストを走らせない**。`canvasOrigin*` / `itemRect*` / `backgroundRect*` を触ったら、コミット前に `bash tools/host_tests/run_host_tests.sh` を必須にする（precheck 緑 ≠ テスト緑）。"
+    },
+    {
+      "id": "opencode-emulator-only-fixed-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "harness",
+        "emulator",
+        "device",
+        "decision"
+      ],
+      "content": "エミュレータ専用に固定（人間指示 2026-12-04）。adb は必ず `-s emulator-5554`（端末が 2 台見える: `emulator-5554` と USB 実機 `G0011K0602760BPN`。付け忘れは `more than one device` か実機誤爆）。面は **1920x1200 / 240dpi / SDK 34**（`sdk_gphone64_x86_64`, AVD Pixel_API34, `wm size` Override 無し）、`s=1.25`。dx=0 の確認値 = パネル左端 125 / 羊皮紙左端 87.5（実測 88 / 125）。データは fixture（実 ESM は必要時のみ）。証拠は `docs/evidence/` に端末名（Pixel_API34）と解像度を明記。USB 実機 `G0011K0602760BPN` = Amazon KFMAWI（Fire タブレット, MemTotal 1.8GB, 1200x1920, 240dpi, SDK 28）= 実 ESM 通し確認の候補（Echo より余裕）。Echo（192.168.16.157:5555, 960x480）は `adb connect` して fixture の下限確認のみ。ネットワーク端末は disconnect 済み。"
+    },
+    {
+      "id": "opencode-235-arrow-dds-landed-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "235",
+        "227",
+        "ui",
+        "landed"
+      ],
+      "content": "#235（矢印テクスチャ化）landed。commit `6e0c7848`。`UIToggle::setArrowTextures(unsigned left, unsigned right)` / `hasArrowTextures()` seam を追加。`renderIndex()` は両テクスチャ非 0 なら `UIDrawHelper::drawTexturedQuad`（色 white、UV `121/128 × 36/64` = 128x64 PNG 内の矢印本体 121x36）、未設定なら現行 `drawColoredQuad` へ退避。instantiator が矢印 PNG を 1 回 load してキャッシュ。幾何は #225 のまま（124/36/35・121/36/35、x は動かさない）。検証（emulator-5554, 1920x1200）: 左矢印矩形 before `(200,184,136)` 99%（クワッド）→ after 矢印アート `(64,64,64)`＋透明部に羊皮紙、差分 bbox x286..908 y404..448。陰性対照: PNG を隠すと `Failed to open asset` ×6 で before と同一色へ復帰。host `RaceSexPanelTests` 153/153。`ui_toggle.*` の claim は `#227` へ移管。"
+    },
+    {
+      "id": "opencode-gotcha-push-ssh-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "medium",
+      "category": "gotcha",
+      "tags": [
+        "harness",
+        "git",
+        "push",
+        "ssh",
+        "gotcha"
+      ],
+      "content": "WSL からの push 経路。`.git/config` の `core.sshCommand` は Windows パス（`C:/WINDOWS/System32/OpenSSH/ssh.exe`、local・Windows と共有・非追跡）で global 上書き不可。WSL では鍵を `~/.ssh` にコピーし `git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519\" push origin master` で通る（`0e6dbb35`→`326a575f` をこの経路で push）。恒久化は `.git/config` をパス無し `ssh` にする（両側 dry-run 確認後、CI 緑になってから）。WSL 移行手順は `docs/agent/wsl_migration.md`（commit `326a575f`、AGENTS.md の WSL 節から参照）。"
+    },
+    {
+      "id": "opencode-v688-scroll-marker-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "227",
+        "217",
+        "re",
+        "scroll"
+      ],
+      "content": "2026-12-04 RE v688（#227/#217）＝`vertical_scroll_marker`。trait id（capstone 逆行）: `visible=0xFA1`(登録 `0x58AE3B`)、`user1..10=0xFAF..0xFB8`、`filename=0xFE6`、`cropx=0xFDA`、`cropy=0xFD9`。`grep -aob` で `vertical_scroll_marker`/`_value_scrolled_to`/`_scrollable_range`/`all_general_scrollbar` は EXE に 0 件（幾何・式は XML データ）。rect = 親ローカル `x=0, y=式, w=20, h=42, depth=6`（親=`race_scroll_bar` `(480,25,20,508)`）。テクスチャ `Menus\\Shared\\all_general_scrollbar.dds`、`cropx` 既定 0 × `cropy=32`（`[0,20)×[32,74)`）。表示条件 = バーの `<visible> user2 > 0`（項目数>6）。位置式 `y = (parent.height−42)·(value−user1)/max(0, user2−user1)`（race は `user1=0` で `y=466·value/user2`）。非表示 = `user2≤0`。**バーの子でバー内を動く**（x[480,500) はバーと一致、下端 533=バー下端）。陰性対照 A: Main(6 項目) → `user2=0` → 非表示（Hair/Tone も =6、Shape9/Chin7/Mouth10/Nose14 は表示）。B: 重なり x/py 一致。C: cropx 非継承（画素で反証）。→ port は `scrollBarRectDevice` の外枠のみでマーカー未描画（本式で `scrollMarkerRect()` を追加可）。効く: #227/#217。成果物 `tmp/re/v688_scroll_marker.md`。"
     }
   ],
   "metadata": {
-    "totalEntries": 1111,
+    "totalEntries": 1142,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-03T00:00:00Z",
-    "entry_count": 1111,
-    "last_updated": "2026-12-03T00:00:00Z"
+    "lastUpdated": "2026-12-04T00:00:00Z",
+    "entry_count": 1142,
+    "last_updated": "2026-12-04T00:00:00Z"
   }
 }
