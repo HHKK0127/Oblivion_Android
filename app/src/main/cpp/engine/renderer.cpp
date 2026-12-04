@@ -4869,16 +4869,34 @@ void Renderer::render(float deltaTime) {
         // g_pendingDataPath to assetManager (L156-159) before the first render(),
         // so this reads the path that is really in effect.
         static bool launcherKeepLogged = false;
-        const std::string dataPathNow =
-            assetManager ? assetManager->getDataPath() : std::string();
-        const bool dataPathValid =
-            !dataPathNow.empty() && std::ifstream(dataPathNow + "/Oblivion.esm").good();
-        if (!launcherAutoSkipped && !dataPathValid) {
-            if (!launcherKeepLogged) {
-                launcherKeepLogged = true;
-                LOGI("Launcher kept: no usable game data path (dataPath='%s')",
-                     dataPathNow.c_str());
+        // Review fix: the keep branch runs every frame; opening the ESM file at
+        // 60 fps is needless I/O on /data, so re-check the path at most every
+        // 200 ms. The first evaluation happens on the first frame.
+        static float launcherPathCheckTimer = 0.0f;
+        static bool launcherPathChecked = false;
+        static bool launcherPathHasEsm = false;
+        if (!launcherAutoSkipped) {
+            launcherPathCheckTimer += deltaTime;
+            if (!launcherPathChecked || launcherPathCheckTimer >= 0.2f) {
+                launcherPathChecked = true;
+                launcherPathCheckTimer = 0.0f;
+                const std::string dataPathNow =
+                    assetManager ? assetManager->getDataPath() : std::string();
+                launcherPathHasEsm =
+                    !dataPathNow.empty() && std::ifstream(dataPathNow + "/Oblivion.esm").good();
+                if (!launcherPathHasEsm) {
+                    if (!launcherKeepLogged) {
+                        launcherKeepLogged = true;
+                        LOGI("Launcher kept: no usable game data path (dataPath='%s')",
+                             dataPathNow.c_str());
+                    }
+                } else {
+                    launcherKeepLogged = false;
+                }
             }
+        }
+        if (!launcherAutoSkipped && !launcherPathHasEsm) {
+            // Launcher stays reachable so the player can pick a data path.
         } else if (!launcherAutoSkipped) {
             launcherKeepLogged = false;
             LOGI("Auto-skipping launcher (IntroVideoActivity already played; data path valid)");

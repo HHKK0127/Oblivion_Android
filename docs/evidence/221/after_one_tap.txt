@@ -5,8 +5,8 @@
 3rd Menu hit layout at +10800ms
 == ONE tap at (715,872) ==
 tap 1 sent
-DEFERRED logged at +200ms after tap
-CHARGEN OPEN at +500ms after tap (NO 2nd tap)
+DEFERRED logged at +46ms after tap
+CHARGEN OPEN at +1039ms after tap (NO 2nd tap; +993ms after the deferral)
 == relevant logs ==
 12-03 05:36:10.390 I/TitleScreen( 4876): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
 12-03 05:36:10.957 I/TitleScreen( 4876): Menu hit layout (screen 1920x1110): startX=436.8 baselineY=886.3 scale=0.7900 gap=61.3 cap=27.8
