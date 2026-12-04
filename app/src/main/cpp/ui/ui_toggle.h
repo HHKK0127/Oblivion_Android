@@ -47,6 +47,15 @@ public:
     }
     bool hasArrowGeometry() const { return hasArrowGeometry_; }
 
+    // #235: the index-cycler arrows as textures (shared_arrow_left/right.dds,
+    // extracted to PNG at 128x64 with the arrow itself in the top-left 121x36).
+    // Zero means "no texture": renderIndex() then draws the coloured quads.
+    void setArrowTextures(unsigned int left, unsigned int right) {
+        arrowTexLeft_ = left;
+        arrowTexRight_ = right;
+    }
+    bool hasArrowTextures() const { return arrowTexLeft_ != 0 && arrowTexRight_ != 0; }
+
     // Effective index-cycler arrow geometry (device px); `y` is relative to the
     // row top. Used by renderIndex() and pinned by the host suite: with no
     // override it is the historical default (0.8*row height, vertically centred,
@@ -67,4 +76,6 @@ private:
     float arrowWRight_ = 0.0f;
     float arrowH_ = 0.0f;
     float arrowY_ = 0.0f;
+    unsigned int arrowTexLeft_ = 0;
+    unsigned int arrowTexRight_ = 0;
 };

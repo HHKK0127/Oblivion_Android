@@ -53,6 +53,15 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
             e.widget.reset();
         }
     }
+
+    // #235: the index-cycler arrows are the shared_arrow_left/right art, extracted
+    // to PNG (128x64, the arrow itself in the top-left 121x36). Load ONCE per
+    // process; a zero id leaves the widget on the coloured-quad fallback.
+    static const unsigned int arrowTexLeft =
+        TextureLoader::loadTextureFromAsset("textures/ui/menus/shared__shared_arrow_left.png");
+    static const unsigned int arrowTexRight =
+        TextureLoader::loadTextureFromAsset("textures/ui/menus/shared__shared_arrow_right.png");
+
     for (Element& e : elements_) {
         std::shared_ptr<UIComponent> widget;
         switch (e.type) {
@@ -82,6 +91,8 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
                 const float arrowScale = layoutScale();
                 toggle->setArrowGeometry(124.0f * arrowScale, 121.0f * arrowScale,
                                          36.0f * arrowScale, 35.0f * arrowScale);
+                // #235: texture the arrows (falls back to quads if a load failed).
+                toggle->setArrowTextures(arrowTexLeft, arrowTexRight);
                 widget = toggle;
                 break;
             }

@@ -63,10 +63,24 @@ void UIToggle::renderIndex(int index, int count) {
     const float awR = g.rightW;
 
     // Left / right arrows (race_template_toggle_left/_right, spec §10.9).
-    const glm::vec4 arrowColor(0.80f, 0.75f, 0.55f, 1.0f);
-    UIDrawHelper::drawColoredQuad(abs.x, y, awL, h, arrowColor, screenWidth, screenHeight);
-    UIDrawHelper::drawColoredQuad(abs.x + w - awR, y, awR, h, arrowColor, screenWidth,
-                                  screenHeight);
+    if (hasArrowTextures()) {
+        // #235: draw the extracted shared_arrow_left/right art. The PNG is 128x64
+        // with the arrow itself in the top-left 121x36, so the UVs select that
+        // region (the rest is transparent padding). Colour is white - the arrow
+        // shape comes from the texture's alpha, not a quad colour.
+        const glm::vec4 white(1.0f, 1.0f, 1.0f, 1.0f);
+        const float u1 = 121.0f / 128.0f;
+        const float v1 = 36.0f / 64.0f;
+        UIDrawHelper::drawTexturedQuad(abs.x, y, awL, h, arrowTexLeft_, white, screenWidth,
+                                       screenHeight, 0.0f, 0.0f, u1, v1);
+        UIDrawHelper::drawTexturedQuad(abs.x + w - awR, y, awR, h, arrowTexRight_, white,
+                                       screenWidth, screenHeight, 0.0f, 0.0f, u1, v1);
+    } else {
+        const glm::vec4 arrowColor(0.80f, 0.75f, 0.55f, 1.0f);
+        UIDrawHelper::drawColoredQuad(abs.x, y, awL, h, arrowColor, screenWidth, screenHeight);
+        UIDrawHelper::drawColoredQuad(abs.x + w - awR, y, awR, h, arrowColor, screenWidth,
+                                      screenHeight);
+    }
 
     // Position marker: cell `index` of `count` between the arrows. `count` is the
     // descriptor's index span (index_max - index_min + 1); `index` is the value

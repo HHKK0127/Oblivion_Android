@@ -1969,6 +1969,18 @@ bool RaceSexPanelTests::runAllTests() {
                    " wL=" + std::to_string(go.leftW) + " wR=" + std::to_string(go.rightW));
     }
 
+    // #235: the arrows use textures only when BOTH ids are non-zero; otherwise
+    // renderIndex() keeps the coloured-quad fallback (the on-device negative
+    // control hides the PNGs and expects the quads back).
+    {
+        UIToggle t;
+        record("arrow textures: default false", !t.hasArrowTextures());
+        t.setArrowTextures(1u, 2u);
+        record("arrow textures: both set -> true", t.hasArrowTextures());
+        t.setArrowTextures(1u, 0u);
+        record("arrow textures: one zero -> false (quad fallback)", !t.hasArrowTextures());
+    }
+
     // --- #222: a child added after the parent's setScreenSize() inherits the size ---
     // UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is handed,
     // so a child that kept UIComponent's 1920x1080 default would draw every quad at the
