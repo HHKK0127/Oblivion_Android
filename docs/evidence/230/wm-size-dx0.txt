@@ -1,0 +1,2 @@
+Physical size: 1920x1200
+Physical density: 240

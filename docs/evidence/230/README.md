@@ -18,3 +18,12 @@
 - 色変更後（parchment → canon `(117,59,33)`）は、**実機 Echo Show 5・960x480** で、**before と同じ画角・同じ手順**（フルフレーム、トリミングなし、`Main→Race→Done→Hair`）で撮ること。
 - **エミュレータ 1920x1200 は不可**（`s≈1.156` でフォント描画も違い、`before_race.png`/`after_race.png` の 1920x1200 は `s=0.5` の実機と比較できない）。960x480 の before と 1920x1200 の after を対にしない。
 - `#234` ③（button 塗り削除）後の before は `before_main_960x480.png`（button 行のラベルが潰れる前）。
+
+## emulator 1920x1200・dx=0 の after（当方・2026-12-04）
+
+- **帰属**: `#237`（dx 撤去）の後。`#231` で surface が 1920x1200（`s=1.25`）になり、`#237` でパネルが左へ 160px 移動した。
+- `after_race_dx0.png`（`emulator-5554`, `Pixel_API34`, 1920x1200, フルフレーム）: ラベル色は **`(117,59,33)`**（1765 px）= `#230` canon。`race_background` 左端 88px / Gender toggle box 左端 125px で **dx=0** を確認。
+- **用途**: `#234` ③（button 塗り削除）の before。
+- `wm-size-dx0.txt` = 面の一次資料（`Physical size: 1920x1200` / `Physical density: 240`）。
+
+> 方針変更（2026-12-04・人間指示）: 以後は**エミュレータ専用**（adb は `-s emulator-5554`、面 1920x1200）。Echo Show 5（960x480）は `adb connect` して fixture の下限確認のみに使う。上の「after を撮る側へ」の Echo 撮影指示はこの変更で不要。
