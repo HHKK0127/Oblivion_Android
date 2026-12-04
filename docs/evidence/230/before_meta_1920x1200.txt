@@ -1,0 +1,11 @@
+# #230 before — master + revert of 1608e7c1 (colour only)
+device: emulator-5554  1920x1200 (surface 1920x1200, s=1.25)
+date: 2026-12-04T09:24:25Z
+apk: /mnt/c/Users/hiroki.kogarumai/.local/share/opencode/worktree/a81be0/before230/app/build/outputs/apk/debug/app-debug.apk
+apk_sha256: 987d95bcb2ab1429aa5134de827302f486d140a3d85a9109e6f38aaaab5b3b15
+git_HEAD: 326a575f1e0cb0e7e347d4af47c50d5e9821acc1  (master + staged revert of 1608e7c1 code only)
+wm size:
+Physical size: 1920x1200
+wm density:
+Physical density: 240
+insets:

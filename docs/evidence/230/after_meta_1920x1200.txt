@@ -1,0 +1,10 @@
+# #230 after — master (colour (117,59,33) applied)
+device: emulator-5554  1920x1200 (surface 1920x1200, s=1.25)
+date: 2026-12-04T09:36:19Z
+apk_sha256: 3e038fba211f508b39b2bc2ec8974a86c083c65c9943981d232dbcaf1e76d21b
+git_HEAD: 326a575f1e0cb0e7e347d4af47c50d5e9821acc1  (master, no revert)
+wm size:
+Physical size: 1920x1200
+wm density:
+Physical density: 240
+insets:
