@@ -596,8 +596,10 @@ float RaceSexPanel::layoutScale() const {
 }
 
 float RaceSexPanel::canvasOriginX() const {
-    const float s = layoutScale();
-    return (static_cast<float>(screenWidth) - CANVAS_WIDTH * s) * 0.5f;
+    // 正典（v675）は原点 (0,0) の可変キャンバスで、絶対 x を持つ要素は device x =
+    // ui·s（左アンカーのまま）。port が加えていた (screenW − 1280·s)/2 の水平中央寄せは
+    // port 独自の divergence（v675 の dx 表）。dx を使わない（= 0）。
+    return 0.0f;
 }
 
 float RaceSexPanel::canvasOriginY() const {
