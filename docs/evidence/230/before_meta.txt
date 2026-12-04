@@ -1,0 +1,21 @@
+# #230 before — APK identity and device (Echo Show 5, 960x480)
+date: 2026-12-04T04:35:42Z
+apk: /mnt/c/Users/hiroki.kogarumai/.local/share/opencode/worktree/a81be0/before230/app/build/outputs/apk/debug/app-debug.apk
+apk_sha256: 32f040fdef7d85c6d973532f14647a7bd4997ec88ae82d7e874ad7b79e1484b8
+worktree: /mnt/c/Users/hiroki.kogarumai/.local/share/opencode/worktree/a81be0/before230
+git_HEAD: 961e495b4a0c5197dad5747d3fa2bec64e268f4e
+build: BUILD SUCCESSFUL (assembleDebug), install -r (no pm clear)
+
+screenshots (full frame 960x480, no trim):
+  before_main_960x480.png  = Main page (button rows Race/Face/Hair visible; also the #234 (3) before)
+  before_race_960x480.png  = Race page (Gender / Race toggle, race description)
+  before_hair_960x480.png  = Hair page (Style / Hair Color / Red / Green / Blue / Length)
+
+--- adb shell wm size ---
+Physical size: 960x480
+--- adb shell wm density ---
+Physical density: 195
+--- dumpsys window | grep -i inset ---
+  mCurrentFocus=Window{84d5f75 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+      InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][960,29] visible=false
+      InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,421][960,480] visible=false
