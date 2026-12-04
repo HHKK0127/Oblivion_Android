@@ -1,11 +1,13 @@
 #include "race_sex_panel.h"
 
+#include "../engine/texture_loader.h"
 #include "menu_text_component.h"
 #include "ui_button.h"
 #include "ui_component.h"
 #include "ui_slider.h"
 #include "ui_toggle.h"
 
+#include <array>
 #include <glm/glm.hpp>
 #include <memory>
 
@@ -153,6 +155,37 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
     // no close button (spec §9.5).
     setTitleBarHeight(0.0f);
     setCloseButtonVisible(false);
+
+    // #229: race_background (generic_background.xml) is a 9-slice of the same
+    // Menus\GenericBackground art the Options menus draw. Load it ONCE here (never
+    // per frame) and hand the ids to the panel. If ANY slice is missing the panel
+    // keeps UIPanel's solid fill as the fallback and stays opaque, so a device
+    // without the texture degrades to the old look instead of a blank panel.
+    {
+        const std::string dir = "textures/ui/menus/";
+        const char* const names[9] = {
+            "genericbackground__center_background.png",   // 0 centre
+            "genericbackground__edge_top.png",            // 1 top
+            "genericbackground__edge_bottom.png",         // 2 bottom
+            "genericbackground__edge_left.png",           // 3 left
+            "genericbackground__edge_right.png",          // 4 right
+            "genericbackground__top_left_corner.png",     // 5 top-left
+            "genericbackground__top_right_corner.png",    // 6 top-right
+            "genericbackground__bottom_left_corner.png",  // 7 bottom-left
+            "genericbackground__bottom_right_corner.png", // 8 bottom-right
+        };
+        std::array<unsigned int, 9> slices{};
+        bool ok = true;
+        for (int i = 0; i < 9; ++i) {
+            slices[i] = TextureLoader::loadTextureFromAsset(dir + names[i]);
+            if (slices[i] == 0) ok = false;
+        }
+        setBackgroundSlices(ok ? slices : std::array<unsigned int, 9>{});
+        // Transparent ONLY once the texture is in place; otherwise keep UIPanel's
+        // default solid fill (the same value) so the fallback is the old look.
+        setBackgroundColor(ok ? glm::vec4(0.0f, 0.0f, 0.0f, 0.0f)
+                              : glm::vec4(0.1f, 0.1f, 0.12f, 0.9f));
+    }
 
     // Page switches and scroll changes go through setScrollRows/handleClick, which
     // call this hook to re-place and re-cull the widgets (spec §9.7).

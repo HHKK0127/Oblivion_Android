@@ -1736,6 +1736,41 @@ bool RaceSexPanelTests::runAllTests() {
         record("hitTest: just left of the race_name rect -> not the name",
                p.hitTest(static_cast<int>(hr.x) - 1, hcy) != RaceSexPanel::NAME_INPUT_ID);
 
+        // #229: race_background (generic_background.xml) is authored on the canvas:
+        // x 70, y (960-740)/2 = 110, w 560, h 740 (user0/user1 = width/height). At
+        // 1280x960 the canvas is 1:1 so the device rect equals the canvas rect; the
+        // panel's own rect is the full screen (a container) and is NOT used here.
+        const auto br = p.backgroundRectDevice();
+        record("backgroundRectDevice: 1280x960 (70,110,560,740)",
+               close(br.x, 70.0f) && close(br.y, 110.0f) && close(br.w, 560.0f) &&
+                   close(br.h, 740.0f),
+               "(" + std::to_string(br.x) + "," + std::to_string(br.y) + "," +
+                   std::to_string(br.w) + "," + std::to_string(br.h) + ")");
+        {
+            // Letterboxed: 1920x1080 -> scale 1.125, canvas origin (240,0).
+            RaceSexPanel q;
+            q.setScreenSize(1920, 1080);
+            const auto qb = q.backgroundRectDevice();
+            record("backgroundRectDevice: 1920x1080 (318.75,123.75,630,832.5)",
+                   close(qb.x, 318.75f) && close(qb.y, 123.75f) && close(qb.w, 630.0f) &&
+                       close(qb.h, 832.5f),
+                   "(" + std::to_string(qb.x) + "," + std::to_string(qb.y) + "," +
+                       std::to_string(qb.w) + "," + std::to_string(qb.h) + ")");
+        }
+
+        // #229 fallback guard: the background draws only when EVERY slice id is
+        // non-zero. An all-zero set (the default, and the host build) means "no
+        // texture" and the panel keeps its solid fill - the on-device fallback.
+        {
+            RaceSexPanel bg;
+            record("hasBackgroundSlices: default is false", !bg.hasBackgroundSlices());
+            bg.setBackgroundSlices({1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u, 9u});
+            record("hasBackgroundSlices: all non-zero -> true", bg.hasBackgroundSlices());
+            bg.setBackgroundSlices({1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u, 0u});
+            record("hasBackgroundSlices: one zero -> false (fallback)",
+                   !bg.hasBackgroundSlices());
+        }
+
         // §9.5b: visibleRows defaults to race_scroll_bar.user8 = 6 and can be set.
         record("visibleRows defaults to 6 (user8)", p.visibleRows() == 6,
                std::to_string(p.visibleRows()));

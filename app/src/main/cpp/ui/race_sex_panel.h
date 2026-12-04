@@ -396,6 +396,18 @@ public:
     static constexpr float PANEL_CANVAS_X = 100.0f;
     static constexpr float PANEL_CANVAS_Y = 195.0f;
 
+    // §9 race_background (race_sex_menu.xml L19, generic_background.xml): the
+    // enclosing parchment panel, drawn as a 9-slice. Canvas rect = x 70, y
+    // (960-740)/2 = 110, w 560, h 740. user0/user1 ARE the width/height:
+    // generic_background.xml's own comment says "To set the width and height, use
+    // user0 and user1. This is because the border is built around the passed-in
+    // values." race_window (100,195,500,558), race_name (centre 350, y 130) and
+    // race_button_done are all children, so every element sits inside this rect.
+    static constexpr float BG_CANVAS_X = 70.0f;
+    static constexpr float BG_CANVAS_Y = 110.0f;
+    static constexpr float BG_CANVAS_W = 560.0f;
+    static constexpr float BG_CANVAS_H = 740.0f;
+
     // Item children of a page == the template's me().childcount.
     int itemCount(int slot) const;
     // §9.2: race_window width minus the scroll-bar gutter when >6 items.
@@ -461,6 +473,11 @@ public:
     // offset; pure logic, so the host suite pins it.
     int hitTestScreen(float screen_x, float screen_y) const;
     float layoutScale() const;
+    // Top-left of the centred 1280x960 canvas in device px. panelOrigin* add the
+    // race_window canvas origin; every canvas rect converts through these so one
+    // source (CANVAS_*) drives the letterbox.
+    float canvasOriginX() const;
+    float canvasOriginY() const;
     float panelOriginX() const;
     float panelOriginY() const;
 
@@ -468,6 +485,14 @@ public:
     // spec §10.9: draw the index cyclers' arrows/marker from the descriptor (the
     // widget holds no index). Everything else draws through UIPanel::render().
     void render() override;
+
+    // #229: the generic-background 9-slice GL ids, loaded once by the device-only
+    // instantiate() in UIDrawHelper::drawGenericBackground() order
+    // {centre, top, bottom, left, right, TL, TR, BL, BR}. All-zero (the default,
+    // and always on the host build) means "no texture": render() skips the
+    // background and UIPanel keeps its solid fill.
+    void setBackgroundSlices(const std::array<unsigned int, 9>& slices);
+    bool hasBackgroundSlices() const { return bg_ready_; }
 
     // spec §10.9: what an index cycler draws. 211 Race's index lives in
     // selected_race_index_ (not Element.index), so its display value/count come
@@ -498,6 +523,9 @@ public:
     // cannot drift.
     RectF nameRectCanvas() const;
     RectF nameRectDevice() const;
+    // §9 race_background: the parchment 9-slice rect, straight from the canvas
+    // constants (NOT the panel rect, which spans the whole screen as a container).
+    RectF backgroundRectDevice() const;
 
     // §9.5 row culling: UIComponent has no clip, so rows outside the window are
     // hidden instead. The default is race_scroll_bar.user8 = 6, which is also
@@ -570,6 +598,10 @@ private:
     std::shared_ptr<UIComponent> done_widget_;
     std::shared_ptr<UIComponent> scroll_bar_widget_;
     std::shared_ptr<UIComponent> name_widget_;   // §10.1 race_name (id 10)
+
+    // #229 generic-background 9-slice GL ids (see setBackgroundSlices()).
+    std::array<unsigned int, 9> bg_slices_{};
+    bool bg_ready_ = false;
 
     // §9.5 visible rows: race_scroll_bar.user8 (default 6).
     int visible_rows_ = 6;

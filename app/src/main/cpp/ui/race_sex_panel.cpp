@@ -1,5 +1,6 @@
 #include "race_sex_panel.h"
 
+#include "ui_draw_helper.h"
 #include "ui_toggle.h"
 
 #include <algorithm>
@@ -594,15 +595,23 @@ float RaceSexPanel::layoutScale() const {
     return s > 0.0f ? s : 1.0f;
 }
 
+float RaceSexPanel::canvasOriginX() const {
+    const float s = layoutScale();
+    return (static_cast<float>(screenWidth) - CANVAS_WIDTH * s) * 0.5f;
+}
+
+float RaceSexPanel::canvasOriginY() const {
+    const float s = layoutScale();
+    return (static_cast<float>(screenHeight) - CANVAS_HEIGHT * s) * 0.5f;
+}
+
 float RaceSexPanel::panelOriginX() const {
     // Centred canvas + race_window's canvas x (race_background 70 + window 30).
-    const float s = layoutScale();
-    return (static_cast<float>(screenWidth) - CANVAS_WIDTH * s) * 0.5f + PANEL_CANVAS_X * s;
+    return canvasOriginX() + PANEL_CANVAS_X * layoutScale();
 }
 
 float RaceSexPanel::panelOriginY() const {
-    const float s = layoutScale();
-    return (static_cast<float>(screenHeight) - CANVAS_HEIGHT * s) * 0.5f + PANEL_CANVAS_Y * s;
+    return canvasOriginY() + PANEL_CANVAS_Y * layoutScale();
 }
 
 int RaceSexPanel::hitTestScreen(float screen_x, float screen_y) const {
@@ -682,6 +691,31 @@ RaceSexPanel::RectF RaceSexPanel::nameRectDevice() const {
     r.w = c.w * s;
     r.h = c.h * s;
     return r;
+}
+
+RaceSexPanel::RectF RaceSexPanel::backgroundRectDevice() const {
+    // §9 race_background is authored on the canvas, so convert from canvasOrigin
+    // (NOT panelOrigin, which is the race_window origin). The 9-slice border is
+    // drawn OUTSIDE this rect by drawGenericBackground(), matching
+    // generic_background.xml (edges sit at x = -_border_thickness).
+    const float s = layoutScale();
+    RectF r;
+    r.x = canvasOriginX() + BG_CANVAS_X * s;
+    r.y = canvasOriginY() + BG_CANVAS_Y * s;
+    r.w = BG_CANVAS_W * s;
+    r.h = BG_CANVAS_H * s;
+    return r;
+}
+
+void RaceSexPanel::setBackgroundSlices(const std::array<unsigned int, 9>& slices) {
+    bg_slices_ = slices;
+    bg_ready_ = true;
+    for (unsigned int id : bg_slices_) {
+        if (id == 0) {
+            bg_ready_ = false;
+            break;
+        }
+    }
 }
 
 bool RaceSexPanel::isRowVisible(int row) const {
@@ -882,6 +916,15 @@ bool RaceSexPanel::raceChanged() const {
 // ---------------------------------------------------------------------------
 
 void RaceSexPanel::render() {
+    // #229: the parchment race_background sits behind every child. Draw it first;
+    // UIPanel::render() then draws the (transparent, once the texture loaded)
+    // panel and the children on top. With no slices loaded the panel keeps its
+    // solid fill and this is skipped, so the fallback is the old look.
+    if (bg_ready_) {
+        const RectF bg = backgroundRectDevice();
+        UIDrawHelper::drawGenericBackground(bg_slices_.data(), bg.x, bg.y, bg.w, bg.h,
+                                            screenWidth, screenHeight);
+    }
     // Generic pass: the panel background and every child widget (including the
     // toggle boxes). Then the index cyclers draw their arrows/marker on top from
     // the Element descriptor (211 Race, 214 Style, 215 Hair Color, 204 Eyes).
