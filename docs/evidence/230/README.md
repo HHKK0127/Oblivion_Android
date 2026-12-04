@@ -15,7 +15,6 @@
 
 ## after を撮る側へ
 
-- 色変更後（parchment → canon `(117,59,33)`）は、**同じデバイス・同じ解像度・同じ手順**で撮ること。
-- エミュレータで比較するなら、`before_race.png` / `after_race.png`（1920x1200）で既に揃っている。
-- Echo Show 5 で比較するなら after も **960x480**。960x480 の before と 1920x1200 の after を対にしない。
+- 色変更後（parchment → canon `(117,59,33)`）は、**実機 Echo Show 5・960x480** で、**before と同じ画角・同じ手順**（フルフレーム、トリミングなし、`Main→Race→Done→Hair`）で撮ること。
+- **エミュレータ 1920x1200 は不可**（`s≈1.156` でフォント描画も違い、`before_race.png`/`after_race.png` の 1920x1200 は `s=0.5` の実機と比較できない）。960x480 の before と 1920x1200 の after を対にしない。
 - `#234` ③（button 塗り削除）後の before は `before_main_960x480.png`（button 行のラベルが潰れる前）。
