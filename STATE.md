@@ -16,6 +16,27 @@ Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --w
   - host: `=== HOST RUNNER: ALL GREEN (0 suite(s) failed) ===`（`RaceSexPanel 145/145`、`HOST_EXIT=0`、ログ `/tmp/opencode/host_after_221_223.log`）。
 - **未確認**: 実 ESM（277,504,985 B）での deferred 窓。現環境はスタブ ESM（988 B）で、after 2 回目はタップ時点でゲートが開いており deferred 経路は 1 回目のみ通過。`#221` の長いパース中の黒画面（TRANSITIONING フェード完了後）の UX は未評価。
 
+## 2026-12-03 — RE 束（v664/v665/v669/v670/v671）landed・bit 極性の実機裏取り・WSL 移行
+
+- **裁定（bit 極性）**: HAIR フラグ = **bit0=usable / bit1=not-male / bit2=not-female / bit3=別用途 / bit4 不使用**（v666 追補3、probe `v666_22.py`。`[+0x48]` 113 件走査、`0x10`/`0x20` マスク 0 件）。`test al,3` は HNAM 長の 4 倍数検査（`0x52DA89`）。**実 ESM の独立再計算（`v666_23.py`）が実機値と一致**（Argonian 4/4/Eyes1、WoodElf 18/13/Eyes3、`docs/evidence/210/device.md` commit `3781af05`）。原典 v638/TODO の「bit2/bit4」は誤記。
+- **裁定（R6 fork）**: 折返し境界 = `params+8 = ftol(0xFD4)` = 生 wrapwidth（race_name **425**）。`renderer+0xc`=**420**（−5）は fit 述語 `FUN_0057de00` 専用。v667 追補3/4。`#218` は 425 で実装、−5 を持ち込まない。
+- **裁定（v664 色）**: `<text>` の**既定色 = `RGB(117,59,33)`（不透明の茶）/ alpha 255**（TileText vtable `0xA6AEC4`(`?AVTileText@@`) slot+4 = `FUN_00592250`、生成 `FUN_00590330`）。**v664 本文 §1(c) の「既定=白」は誤り**（`FUN_00581CC0` はカーソル `Menus\Misc\cursor.dds` の初期化）。色 trait = `red=0xFCC`/`green=0xFCD`/`blue=0xFCE`/`alpha=0xFA7`。**状態で RGB は変わらない**（変わるのは alpha のみ）。コントラスト（背景 (62,62,73)）原作 1.21:1 / port parchment 4.31:1 / 白 10.55:1。→ ed27414 の「暗色ラベル」は原作既定と整合。port `menu_ui_builder` は未指定を黒にする（engine 既定 (117,59,33) と不一致）。
+- **裁定（v665 BSA）**: 22 名は `renderer.cpp:3228-3251` の**ハードコード**。chargen XML/フォント = `Oblivion - Misc.bsa`。**`chargen_skill_template` は全 17 BSA に 0 件**。`Menus.bsa` は原版に存在しない。`1/22` = **不在**（`filesDir/data` に Misc のみ）。
+- **裁定（v669/v670/v671）**: DNAM = `[race+0x94]`male/`[race+0x98]`female（ハッシュ解決、失敗 0）。max = 適格件数−1、0 件→0/−1。`EyeDefault` = EYES レコード `0x27308`、発動は **ENAM 空のときだけ**。v670 の `0x5C86E7` は HAIR 側（EYES は `0x5C7E3D`）。
+- **反映**: `tmp/re/v664/v665/v666(追補2/3)/v667(追補〜4)/v668/v669/v670/v671`、`tmp/re/00_numbering_ledger.md`。`docs/chargen_ui_spec.md` label=`0xBBA`→`user2`。`esm_reader.cpp`/`race_sex_panel.cpp` のコメントを bit0/1/2 に訂正（**実装は元から正しく変更不要**）。`~/.config/opencode/opencode.jsonc` の ai-todo に `--root /mnt/c/.../Oblivion_Android` を追加（WSL 移行で `C:\...` の spawn が NotFound だったため）。
+- **検証**: `python3 scripts/precheck.py` = **OK**（WARN 1 = Panel レーン所有ファイル変更）。`v666_23.py` 実 ESM 再計算 = 実機値一致。
+- **未確認**: エンジンの状態別ラベル色（v664 追補2 で解決）、`FUN_005c50a0` 引数 1 の意味。**確定（追補）**: `0.439` = **`421/960`**（surface 960x421、nav bar 59px 控除。port 式は正しく 480 が誤り。部分的全画面 → `#231` で全画面化）。**色/背景（v664 追補2）**: 原作 `race_background` は `generic_background.xml` → `center_background.dds`（羊皮紙テクスチャ、中心 (247,231,206)）。実機 `(62,62,73)` は **port の solid 塗り**（原作ではない）。→ 原作ラベル `(117,59,33)` × 羊皮紙 = **contrast 7.19:1**（良好）、port は 1.41:1。前追補の「1.21:1」は背景取り違え。**背景ごと原作テクスチャに戻す**（`#230` とセット 1 コミット）。`<text>` は 7/7 が TileText 唯一経路、alpha 無効は **128 止まり**。**clamp（v671 追補3）**: 適用側は `[+0x870]` を適格カウンタ目標に `&race->hnam` を歩き、**丸めない・OOB しない（範囲外は no-op・据え置き）**。`0xB33A98` = `TESDataHandler`。
+- **起票**: `#224`（SkillsMenu + ClassMenu ウィザード移植、旧 #217 C から分離）。
+
+## 2026-12-02 — R6 追補（折返し算術の確定）・fit 420 の分離・spec 訂正・#217 C 分離
+
+- **裁定（R6 確定）**: chargen テキストの折返し境界 = `params+8` = `ftol(0xFD4)` = **生 wrapwidth（race_name 425）**。`renderer+0xc`（= `wrapwidth−5` = 420）は **fit 述語 `FUN_0057de00`**（`0x57DE40 cmp eax,[esi+0xc]`）専用で、**折返しには到達しない**（`+0xa0` は `FUN_00592390`/`FUN_00575B40` で 0 参照、`params+8` の書き手は ctor `0x575666` の 1 件のみ、`eax` は `0x576015 mov eax,[esp+0x1c]` 経由）。U-6/U-7 を閉止し、v667 §0-3/§5 の「折返し実効幅 420」を**訂正**（折返し 425 / fit 420）。
+- **反映**: `tmp/re/v667_wrap_break_rule.md`（追補・追補2・追補3・追補4）、`tmp/re/v669_race_dnam.md`（index 再導出の失敗側 = 据え置き）、`tmp/re/v668_skillsmenu_scope.md`（v668）、`tmp/re/00_numbering_ledger.md`（新設）。`docs/chargen_ui_spec.md` の label=`0xBBA` を `user2`(`0xFB0`) に訂正（L103/115/227）。R4 追補 `tmp/re/v666`・R1 追補 `tmp/re/v662` は landed（v666 の U-1〜U-5 / 陰性対照 A〜E 残存を確認）。
+- **実装**: なし（RE と docs 1 件のみ）。
+- **検証**: `scripts/precheck.py` OK（v662 追補）。`v667_verify17..19` の絶対スロット同定で fork を閉止。
+- **起票**: `#224`（SkillsMenu + ClassMenu ウィザードの移植、旧 #217 C から分離）。`#217` に C 再スコープの note（RaceSex の行集合とは分離）。
+- **未確認**: `#218` は「425 で折り返し、−5 を持ち込まない」で実装可。`R3`(`v664`)/`R5`(`v665`) の依頼文が本セッションの文脈に無い（要再提示）。
+
 ## 2026-12-02 — CI 赤の修正（smoke 出力の自己撞着）・ログ退避・SSH push
 
 - **push**: 手元 5 本（`4f088f8b` `570da39d` `bdfd7dfc` `f4d23071` `7b204cf5`）は `origin/master` に含まれることを確認（`git branch -r --contains`）。**workflow を触るコミットは HTTPS の gh トークン（scopes に `workflow` 無し）で拒否されるため SSH で push する**。`origin` は push=SSH（`git@github.com:HHKK0127/Oblivion_Android.git`）。`gh auth refresh -s workflow` は不要（人間タスクから降ろしてよい）。
@@ -25,6 +46,8 @@ Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --w
 - **反映（スクリプト規律）**: ①`set -e` 同型の掃除 — `[ … ] && cmd` を `if` 形へ（`run_host_tests.sh` の 3 箇所）＋ helper 関数末尾は `return 0`（`host_prune_logs` の即死バグが起点）。②`run_smoke.sh` 冒頭に **stdout 契約**を明記（stdout=JSON のみ、告知/進捗/診断は stderr、子出力は fd3 でログへ）。③ログは `HOST_LOG_DIR` を **worktree 外の絶対パス**（例 `/mnt/d/re/artifacts/host_logs`）に固定。未設定時のみ repo 相対へフォールバック。`git worktree remove` で消えない。
 - **未確認**: CI の `smoke-host` が初めて `compare_golden` に到達する（push 後）。`Native C++ host tests`（#210 レーン）はローカル未検証。
 - **隔離**: 0 B のジャンク 6 ファイル（`UI`/`animation`/`collision`+ZWSP/`skeleton`/`skinning`/`the`）は `artifacts/quarantine-untracked-20261201-160310/` へ退避（`git check-ignore -v` で `/artifacts/` 配下＝ignore を確認）。
+- **検証（受入再実行・worktree 外ログ）**: HEAD `25217541` のクリーンな detached worktree で smoke `rc=0`（1958 s）、`out1.json` 1801 B、`compare_golden: OK: JSON ゴールデンと一致`。ログは **worktree 外** `/mnt/d/re/artifacts/host_logs/newgame_smoke-20261202-142602-517.log`（41830 B）に残存し、`git worktree remove` 後も保持を確認（2026-12-01 のログ消失の構造的対策）。
+- **CI 緑**: `80d96f5a`（本節のコミット）の **Android CI が `success`（13m0s）** ＝ `smoke-host` が初めて `compare_golden` に到達して通過。以後の push（`46784141613` / `46786978808`）も success。ローカル緑＝CI 緑で環境差なし。
 
 ## 2026-12-01 — #215 host ランナー並列コンパイルの陰性対照 2 つと緑
 
