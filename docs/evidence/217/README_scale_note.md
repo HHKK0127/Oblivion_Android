@@ -4,7 +4,7 @@
 `11_after_rows_offset.png` は **#231（immersive 全画面化）以前** に取得されており、
 当時の GL surface は **960x421**、`layoutScale = min(960/1280, 421/960) = 0.4385` でした。
 
-- #231（commit `40c5d6a6`）で surface は **960x480**、`layoutScale = min(960/1280, 480/960) = 0.5` に
+- #231（commit `1d673c17`）で surface は **960x480**、`layoutScale = min(960/1280, 480/960) = 0.5` に
   変わったため、**これらの画像の座標は現在の画面と一致しません（混在させない）**。
 - #231 の before/after 証拠は `docs/evidence/231/` にあります。
 
