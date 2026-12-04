@@ -1,0 +1,5 @@
+  mCurrentFocus=Window{169df3c u0 com.example.oblivion/com.example.oblivion.MainActivity}
+      InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,421][960,480] visible=false
+      InsetsSource type=ITYPE_IME frame=[0,227][960,480] visibleFrame=[0,227][960,480] visible=true
+   mSource=    InsetsSource type=ITYPE_IME frame=[0,227][960,480] visibleFrame=[0,227][960,480] visible=true
+   mSource=    InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,421][960,480] visible=false

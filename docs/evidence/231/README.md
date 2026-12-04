@@ -40,3 +40,17 @@
 ## 一次資料（寸法）
 
 `adb shell wm size` / `adb shell wm density` / `adb shell dumpsys window | grep -i inset` の出力を上記 `.txt` に保存（`wm size` = `Physical size: 960x480`、`density` = `Physical density: 195`）。
+
+## merge 後の追加確認（2026-12-04）
+
+### IME（chargen の NAME 欄）
+
+- 手順: `MainActivity` 起動 → title の `New`（`(353,371)`）→ chargen → NAME 欄（`race_name`, id 10、矩形 x[228.75..441.25] y[65..80]）を `(335,72)` タップ。
+- 結果: `CharacterNameBridge: Character name input opened` で IME 起動。**`onSurfaceChanged` は再発火せず 960x480 のまま**（`05_ime_logcat.txt`）。`ITYPE_IME frame=[0,227][960,480] visible=true` / `ITYPE_NAVIGATION_BAR visible=false`（`05_ime_insets.txt`）。`wm size` 不変。
+- 判定: **IME は surface を縮めない（scale 0.5 のまま）→ `adjustPan` は不要**。GL 内容は不変で IME が下部をオーバーレイ（pan 挙動、`05_ime_tap_name.png`）。
+
+### 下部 59px の色の出所
+
+- `01_after_screen.png` の下部 59px 平均 `(104,69,42)` は **title 画面の背景（パーチメント）**であり、**chargen パネルではない**。`01_after_screen.png` は `MainActivity` 起動直後の title 画面（IV ロゴ＋Continue/New/Load/Options/Credits/Exit）。
+- before の下部 59px `(2,2,2)` は nav bar（黒）。after は title 背景が nav bar 領域まで伸びる。
+

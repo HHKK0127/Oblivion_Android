@@ -1,0 +1,2 @@
+Physical size: 960x480
+Physical density: 195

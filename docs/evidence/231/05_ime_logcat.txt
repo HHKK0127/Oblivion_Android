@@ -1,0 +1,4 @@
+12-04 10:06:47.474  7761  7761 I MainActivity: Character name input bridge ready
+12-04 10:06:52.518  7761  7788 I GameRenderer: === onSurfaceChanged: 960x480 ===
+12-04 10:06:52.521  7761  7788 D JNI_Bridge: nativeSetViewport called: 960 x 480
+12-04 10:07:12.698  7761  7761 I CharacterNameBridge: Character name input opened
