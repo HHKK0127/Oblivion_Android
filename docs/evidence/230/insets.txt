@@ -1,0 +1,4 @@
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+      ROTATION_180={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_270={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}

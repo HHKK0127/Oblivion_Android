@@ -21,11 +21,15 @@
 
 namespace {
 
-// COLOR_PARCHMENT from title_screen.h (0.72, 0.64, 0.49). Kept local so the panel does
-// not pull in the whole title screen header. Used for the Toggle/Slider row labels (#217 A).
-// TODO: share this with title_screen.h once a common color header exists.
+// #230: the Toggle/Slider row label colour is the engine default RGB(117,59,33).
+// Source: RE_EXE_REPORT.md:2174; TileText vtable 0xA6AEC4 slot+4 = FUN_00592250
+// (v664 訂正 - the default is NOT white; FUN_00581CC0 is the cursor). Canon, not
+// a preference: the original draws medium brown ink on the parchment
+// race_background (#229) at ~7.19:1 (centre) / 3.00:1 (corners). This replaced
+// COLOR_PARCHMENT (0.72,0.64,0.49), which was borrowed from title_screen.h and
+// was an eyeball estimate with no spec basis (opencode-parchment-provenance-20261203).
 // (const, not constexpr: glm::vec4 is not a literal type.)
-const glm::vec4 kLabelColor(0.72f, 0.64f, 0.49f, 1.0f);
+const glm::vec4 kLabelColor(0.459f, 0.231f, 0.129f, 1.0f);  // RGB(117,59,33)
 
 // Set the text scale on whichever label-bearing widget this is. Both setters are
 // inline on their classes, so the dynamic_cast only needs the headers (no link
