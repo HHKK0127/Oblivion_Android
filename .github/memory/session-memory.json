@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-04T00:00:00Z",
+  "lastUpdated": "2026-12-07T00:00:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -16969,14 +16969,85 @@
         "scroll"
       ],
       "content": "2026-12-04 RE v688（#227/#217）＝`vertical_scroll_marker`。trait id（capstone 逆行）: `visible=0xFA1`(登録 `0x58AE3B`)、`user1..10=0xFAF..0xFB8`、`filename=0xFE6`、`cropx=0xFDA`、`cropy=0xFD9`。`grep -aob` で `vertical_scroll_marker`/`_value_scrolled_to`/`_scrollable_range`/`all_general_scrollbar` は EXE に 0 件（幾何・式は XML データ）。rect = 親ローカル `x=0, y=式, w=20, h=42, depth=6`（親=`race_scroll_bar` `(480,25,20,508)`）。テクスチャ `Menus\\Shared\\all_general_scrollbar.dds`、`cropx` 既定 0 × `cropy=32`（`[0,20)×[32,74)`）。表示条件 = バーの `<visible> user2 > 0`（項目数>6）。位置式 `y = (parent.height−42)·(value−user1)/max(0, user2−user1)`（race は `user1=0` で `y=466·value/user2`）。非表示 = `user2≤0`。**バーの子でバー内を動く**（x[480,500) はバーと一致、下端 533=バー下端）。陰性対照 A: Main(6 項目) → `user2=0` → 非表示（Hair/Tone も =6、Shape9/Chin7/Mouth10/Nose14 は表示）。B: 重なり x/py 一致。C: cropx 非継承（画素で反証）。→ port は `scrollBarRectDevice` の外枠のみでマーカー未描画（本式で `scrollMarkerRect()` を追加可）。効く: #227/#217。成果物 `tmp/re/v688_scroll_marker.md`。"
+    },
+    {
+      "id": "opencode-v690-disablefade-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "correction",
+      "tags": [
+        "chargen",
+        "234",
+        "227",
+        "re",
+        "ui",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v690（#234 ③）＝disablefade と _mouseover_any。**訂正: `disablefade`(`0xfa9`) はメニュー開閉フェードの除外フラグ（既定 0.0、`&true;`=2.0）で、無効色の代替機構ではない**。`push 0xfa9` は 2 サイトのみ（読者 `0x57EA7C` / registry `0x58AA0C`）、読者は `FUN_0057EA20` のみ。`0x57ea88 fld [0xa379b4]`(=f32 2.0) → `0x57ea94 test ah,0x44` → 等値時 `0x57eabc push 0xfa1`(visible) 強制、非等値時 `0x57eae5 push 0xfa7`(alpha)→`0x57eaf3 fdiv [0xa3ddd8]`(255.0)。適用 alpha = `clamp(alpha(0xfa7)/255 × fade, 0, alpha/255)`。`FUN_00588bd0` は未宣言 trait に 0（ゼロ除算回避で `|fade|<1e-4` は 0）。**テキスト側 128 は disablefade と無関係**: 128 は `user13`→子 image の `<alpha>`（v664 §d）。→ **`#234` ③ の正しい無効 alpha 源は `user13`**（disablefade ではない）。`_mouseover_any` の直接書込は無し（XML 動的 trait、`push 0xfdd` は 33 サイトすべて定数 0/1、代表 `FUN_005821F0` `0x582434`/`0x5826f9`）。入力は `mouseover` のみ・押下非依存。押下中に行外→消灯（離上を待たない）。出荷 XML の `disablefade` は `menus/main/map_menu.xml:1389` のみ（chargen 0 件）。陰性対照 NC-1..5。成果物 `tmp/re/v690_disablefade_mouseover.md`。"
+    },
+    {
+      "id": "opencode-v691-appearance-apply-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "211",
+        "re",
+        "appearance"
+      ],
+      "content": "2026-12-04 RE v691（#211）＝外見適用の残り。**hair formID→mesh**: hair = `[npc+0x1C8]`（`TESHair*`）、mesh = `TESHair.MODL`。write `[npc+0x1C8]` = `0x5C530C`/`0x5C6F09`/`0x5C4989`/`0x5C4BCA`、read `0x52CD91`→`0x52CD97 mov [ebp+0x60],eax`。`[+0x88C]` 消費 = `0x5C8A56`/`0x5CE1C8`/`0x5CE240`（**chargen UI のみ、描画側に無い**）。3 成分は **UI スライダ 3 個**（`0xB38FC0`/`C8`/`D0`, `0x58CEB0`）で頂点色/マテリアル/シェーダ定数ではない。色表 `0x5C5F8C mov eax,[esi+eax*4+0x8f0]`、構築 `0x5CA1DE..0x5CA408`（16 件、builder `FUN_005ca010` ← `.data` `0xB39338`/`0xB393B8`）。eyes フォールバック `0x5C7E3D..0x5C7E69`。グローバル eyes リスト = `TESDataHandler` EYES リスト(`+0x3C`)、構築命令未ピン。**`[+0x87C]` は共有しない**（RaceSexMenu 専用）。差し替えは apply と**同一 tick**（`0x5CE547`→`FUN_005c9ba0`→`0x5C7800`）。vtable `0xA6D38C`（ctor `0x5C4E8C`）。ESM: HAIR 57（`EDID/FULL/MODL/MODB/ICON/DATA`）、EYES 13（`EDID/FULL/ICON/DATA`, **MODL 無し**）。陰性対照 4 件 PASS。**訂正**: v671 §3 の `+0x44` リストは該当命令 0 件。未確定 U-1（NIF ロード消費 `FUN_0052cd50`→`[+0x60]`）、U-2（`+0x3C` populate）、U-3。成果物 `tmp/re/v691_appearance_apply.md`。"
+    },
+    {
+      "id": "opencode-v692-classmenu-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "224",
+        "re",
+        "classmenu"
+      ],
+      "content": "2026-12-04 RE v692（#224）＝ClassMenu の行定義。**ClassMenu = menu `0x406`**（getID `FUN_00596CE0`=`mov eax,0x406; ret`）、vtable `0xA6B49C`、XML `Data\\Menus\\Chargen\\class_menu.xml`（`0xA6B53C`、load `0x59757D call 0x590420`）。行 builder `FUN_005971E0`（template `class_template` `0xA6B4E0`）。行ソース = **`[TESDataHandler 0xB33A98]+0x54`**（`FUN_00597340` 走査）。有効判定 `0x51BEC0`=`[node+0x60] bit0`、**名前昇順**（comparator `0x596C20`→`strcmp`）。行 trait: `0xFAA`=listindex / `0xFAF`=user1=クラス名 / `0xFB0`=user2=selected(2.0/1.0) / `0xFF0`=xdefault / `0xFC3`=user21=画像。行 widget = **`rect`（id99, height 50, y=listindex×50, window 高 600 → 同時 12 行）**。選択 = 行クリック（`FUN_00596FE0` id 0x63）→ `FUN_00596BC0` index→form 逆引き、`[menu+0x3C]`=選択 form。**Done**(id4)=`\"%s %s?\"` 確認→`FUN_00596A00` 適用 / **Create**(id5)=step=1。ウィザード `FUN_005976B0`（vtable +0x2C、jump table `0x5978B8`）: step1→SkillsMenu **mode 2(特化)**、step2→**mode 1(属性8)**、step3→**mode 0(技能21)**、step4=TextEditMenu(名前)、step5=確認→`FUN_005973F0` クラス確定。詳細パネル `FUN_00596CF0`: user1..7=主要技能名、user8=特化、user9-10=得意属性、user11-20=対応 AV、user21=画像。**`index→ラベル id` は EXE に固定テーブル無し**（クラス名はデータ駆動、SkillsMenu の AV 名テーブルとは別）。陰性対照 N1-N4（N3: ESM CLAS=111 で固定 index→名テーブル不可を実証）。未確定 U-1..U-5。成果物 `tmp/re/v692_classmenu_rows.md`。"
+    },
+    {
+      "id": "opencode-v693-preview-20261204",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "priority": "high",
+      "category": "reference",
+      "tags": [
+        "chargen",
+        "227",
+        "217",
+        "re",
+        "preview",
+        "correction"
+      ],
+      "content": "2026-12-04 RE v693（#227/#217）＝プレビュー矩形と Face/Shape。**プレビュー rect** = `race_player_grab`(id2) 800×1000、親 `race_background` 相対 (650,0)、無地・depth1 → canvas **X[720,1520) Y[110,1110)**。行は `race_window` canvas X[100,600) → **x 重なり 0**。**更新は変更時のみ**（tick 末尾 `0x5CE547`→`FUN_005c9ba0`→dirty check→差があるときだけ `FUN_005c7800`。毎フレームではない）。**Face = Button×4**（Shape/Tone/Random/Reset）/ **Shape = Button×9**（General(Face)/Brow/Cheeks/Chin/Eyes/Forehead/Jaw/Mouth/Nose）。行 rect = template101 `(0, i*93, parent.width, 93)`、pane 幅 Face 500 / Shape 460。『Face 系 10』= chain の遷移先 Shape の 10 サイト/9 名（Brow 重複）。**Brow 2 サイトは同一の重複**（probe2b: 20 命令 mnemonic 完全一致 `identical=True`）。陰性対照: Face vs Shape 互いに素（∅, 4 vs 9）/ preview vs row 重なり 0 / Brow 重複。**不一致**: `race_sex_panel.h:56-59` の「Brow = two distinct controls」は `docs/chargen_ui_spec.md:169`（重複）と矛盾（コメント訂正、表・挙動不変）。`v571`/`v353 §37` の「Face=Button×3」「Shape に Face(戻る) 行」は実測（Button×4 / 9 行）と不一致（v610 既訂正）。`v674`/`v675` の `x=650` は親 70 未加算の raw。**次**: メッシュ(NIF)解決は別依頼 **v694**（`FUN_005c7800`→`0x5551C0`）。成果物 `tmp/re/v693_preview_face_shape.md`。"
+    },
+    {
+      "id": "opencode-todo-unified-to-tsumugi-20261207",
+      "timestamp": "2026-12-07T00:00:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "todo",
+        "tsumugi",
+        "ai-todo",
+        "migration",
+        "harness",
+        "decision"
+      ],
+      "content": "TODO 台帳は **tsumugi に統一**（2026-12-07・人間指示）。ai-todo は廃止。正本は SQLite（`~/.local/share/tsumugi/todo.db`、project は `--root` 自動判定、export は `docs/todo.md` の一方向）。`TODO.md` / `.ai-todo/` は削除（commit `a7e22201`、backup `/tmp/opencode/ai-todo-backup-*`、git 履歴にも残る）。`~/.local/bin/ai-todo`（uv tool `ai-todo v3.0.2`）は `uv tool uninstall` 済み。操作は tsumugi MCP（`add_task`/`add_subtask`/`add_note`/`complete_task`/`update_task`、`expected_version` 楽観ロック、dry-run→apply）＋軽い読み取り CLI（`tsumugi list [--format plain|--etag|--with-source-ref]` / `show <id>` / `resolve <ai-todo-id>`）。サイドバーは `~/.config/opencode/plugins/tsumugi-sidebar`（`tui.json`/`cli.json`）。旧 ai-todo の `#NNN` は `source_ref=ai-todo:#NNN` で `resolve` から引ける（対応表で `docs/claims.md`/`tmp/re` を機械置換する）。設定: `opencode.jsonc`（ai-todo ブロック削除、tsumugi `disabled:false`）、`tui.json`/`cli.json`、`AGENTS.md`（TODO 節を tsumugi 手順へ）。"
     }
   ],
   "metadata": {
-    "totalEntries": 1142,
+    "totalEntries": 1147,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-04T00:00:00Z",
-    "entry_count": 1142,
-    "last_updated": "2026-12-04T00:00:00Z"
+    "lastUpdated": "2026-12-07T00:00:00Z",
+    "entry_count": 1147,
+    "last_updated": "2026-12-07T00:00:00Z"
   }
 }
