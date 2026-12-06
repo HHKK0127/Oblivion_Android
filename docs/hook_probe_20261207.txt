@@ -1,0 +1,1 @@
+tsumugi pre-commit hook probe; safe to delete
