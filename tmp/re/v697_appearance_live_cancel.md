@@ -52,6 +52,18 @@
   - else: `0x5CA001 mov byte [0xB3B4C8], 0` で戻る（何も適用しない）。
 - **commit 本体 `FUN_005c9cd0`**（`v697_probe7`）: menu `0x40C` 取得 → player NPC base（`vfunc_0x170`）→ `call 0x5273A0`・`call 0x5C91E0` → `0x553B30` で値を計算し `[esi+0x880]` へ → 要素 trait `user3`(0xFB1) を設定。→ **適用/再構築であり、退避値を書き戻す復元ではない** `[確定(命令)]`。
 
+### 5. 原作の終了は Done（commit）のみ ― 「中断」経路は無い `[確定(命令)]`
+
+- RaceSexMenu の終了は **Done（commit）経路のみ**:
+  - HandleClick `FUN_005cc200` の `id!=0x5A` 枝 → 確認ダイアログ `0x579C10`（cb `0x5C9FC0`）→ stage `0x578D70`==2 → **commit `FUN_005c9cd0`**。
+  - commit のコア `FUN_005c28f0` は `[0xB3B5D8]=1` を立てるだけ（v696: 外見は書かない）。
+- **復元（rollback）を行う関数は存在しない** `[確定(命令)(negative)]`:
+  - `FUN_005c28f0` / `FUN_005c9cd0` への **E8 参照は `0x5CCBE5` の 1 件のみ**（＝ commit の起動元）。両者は「閉じる/確定」の本体で、actor への復元書込を含まない（§1〜§4）。
+  - vtable `0xA6D38C` の非クリック/非 tick スロット（+0x04=`0x5C26D0` setter / +0x08=`0x5C2790` layout / +0x28=`0x5C2870` trait 更新）に **cancel は無い**。
+  - `[0xB3B5D8]` の読み手（tick / `FUN_005c2bf0`）はどちらも「止める」だけで復元しない（§1）。
+- → **原作の chargen に「編集を破棄して戻す」経路は無い**。Q4「中断で戻るか」は **「そもそもそのような経路が存在しない」**（戻る/戻らない以前）`[確定(命令)]`。
+- **ポート側** `[確定(コード)]`: `renderer.cpp:9969-9971` は chargen 中の back を **consume するだけ**（`LOGI("handleBackKey: Character creation - back consumed (cancel behavior pending RE #130)")`）で状態を変えない。＝ポートにも cancel/復元は無い（原作と一致）。実測: `emulator-5554` で `keyevent 4` が chargen を即閉じない（`docs/evidence/697/02_after_back.png`）。
+
 ---
 
 ## 判定
@@ -63,10 +75,9 @@
 | tick は actor を直接書くか | **直接は書かない（helper に委譲）**。tick のストアは menu フィールド（`edi+0x868/86C/870/87C/880/884/88C`）のみ、`[ebp+..]` 書込 0。actor への書込は委譲先 helper が行う（`0x5C5C30`/`0x5C5F00`/`0x5C5B00`…、v671） | §2 | `[確定(命令)]` |
 | open 時のスナップショット | **無い**（ctor は menu 外見フィールドをゼロ初期化、NPC コピー無し） | §3 | `[確定(命令)(negative)]` |
 | 確定/中断の実体 | confirm callback `0x5C9FC0`（stage==2）→ commit `0x5C9CD0`。stage≠2 は無適用 | §4 | `[確定(命令)]` |
-| 中断で戻るか | **戻さない（暫定）**。元値退避が無く、復元関数も未発見。編集は live 適用のまま残る | §1〜§4 | `[部分確定]` |
+| 中断で戻るか | **中断経路が存在しない**（close は Done/commit のみ）。復元関数は 0 件 | §5 | `[確定(命令)]` |
 
-- **含意（#211）**: 原作 RaceSexMenu は**編集を live で player NPC に適用し、閉じても（Cancel 相当でも）元に戻さない**。port も「中断で戻す」を実装しないのが正典（戻すなら原作に無い退避機構を足すことになる）。
-  - ただし最終確定には **open 本体 `FUN_00587d20`**（skill: ctor 呼び元）と close 経路の精査が要る（§未確定）。
+- **含意（#211）**: 原作 RaceSexMenu は**編集を live で actor に適用し、中断（cancel）経路そのものが無い**（close = Done のみ、復元関数 0）。**port にスナップショットも cancel 復元も不要**。逆に **開くときは actor の現在値でシード必須**（`FUN_005ca010`→`0x5C93F0`→`FUN_005c6860`、§3）。
 
 ## 陰性対照
 
@@ -80,7 +91,7 @@
 - **U-1（解消）**: open 経路は `FUN_00587d20`（factory, **alloc+ctor のみ**）→ ctor（外見フィールド 0 初期化）→ `FUN_005ca010`（init, slider を **actor 現在値でシード**）。**NPC→menu の「退避」コピーは無い**が、**現在値のシードはある** `[確定(命令)]`（§3）。
 - **U-2**: `FUN_005c9cd0`（commit）が race 変更後に player 外見を**再適用**する範囲と `call 0x5273A0`/`0x5C91E0`/`0x553B30` の役割 `[部分確定]`。
 - **U-3**: `[0xB3B4C8]` / `[0xB3B4C9]` の意味（chargen 系フラグ、本裁定では writer の値のみ）。
-- **U-4（実機観測・未完了）**: エミュレータ（`emulator-5554`, SDK34, 1920x1200）で chargen を開いた状態を確認したが、**このランの fixture は単一テストレース（"A test race (A)"）で、Race ページ（Gender/Race/Done）のみ表示し、外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無い**。Gender コントロールのタップ（`(172,322)`）は無反応、`keyevent 4`（ESC/back）でも chargen は閉じず・変化なし（`01_after_gender_tap.png`/`02_after_back.png` は `00_start.png` と同一）。→ **この fixture では「外見を変えて中断」を観測できない**。証拠 `docs/evidence/697/`（下記保存）。U-4 を `[確定]` へ上げるには**外見ウィジェットを持つ完全な chargen fixture（実 ESM 由来レース）**が要る `[未確定]`。
+- **U-4（解消）**: 原作に中断（cancel/復元）経路が無いことを命令で確定（§5）。よって「外見を変えて中断→残存」の実機観測は**不要**（そもそも中断が無い）。ポートも back を consume するだけ（`renderer.cpp:9969-9971`）。なお emulator fixture は外見ウィジェットを持たず（`docs/evidence/697/`）、将来 Hair/Eyes/Color を検証するには完全な chargen fixture が要る（別チケット）。
 
 ## 来歴
 

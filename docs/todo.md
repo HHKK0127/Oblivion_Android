@@ -2,12 +2,10 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: d2a661fb828f9d09c46587deb04e303edb9435d8 -->
+<!-- hash: 498348262f1f37ad442d25d61e0c4bb02db4b4b8 -->
 
 ## todo
 
-- [ ] `#001` #239 【作製・中優先】MainActivity を exported="true" にする。
-  > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
 - [ ] `#003` #236 【作製・中優先】Age の数値表示（原作に無い、touch 前提の代替）。
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
@@ -38,8 +36,6 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `#017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
   > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
-- [ ] `#018` 【作製・高優先】loose ESM の完全性を構造で検証する（settle の時間依存を外す）
-  > ai-todo:#186  1 Hz の maybeRetryGameDataLoad が cp 途中のファイルを開くと tellg() の部分サイズで read 成功→gameDataLoaded_=true で固定され、二度と読み直さない。実測 2026-11-25 (emulator-5554): push 277,504,985B の Oblivion.esm を後置き→ [OK] Extracted Oblivion.esm (148,828,160 bytes)（部分）→ Loading 1855 cells (0 worldspaces, main=0x00000000)。対策案: サイズ安定待ち（連続同サイズ）／一時ファイル+.tmp→rename／期待サイズ照合。app/src/main/cpp/assets/asset_manager.cpp:196-212。
 - [ ] `#019` 【作製・中優先】NIF オラクルを 100 件・NiNode 以外へ拡張。
   > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
 - [ ] `#020` 【作製・中優先】V-653-1 本体: Panel chargen の「変更なし」判定は原作の保存名 [0xB39440] と比較する（spec §10.3）が、port は比較相手を空文字で代用している（renderer.cpp の se
@@ -104,6 +100,15 @@
   > #225 でタブ/Done のボタンは UP 発火にしたが、toggle のタップ発火と slider のタップは今も DOWN 発火で中途半端。原作は同じ clicked (0xfe1) なので UP に寄せる（slider のドラッグ追従は DOWN のまま）。  対象: renderer.cpp の `cycleRaceFromTap` / `stepToggleFromTap` 呼出（DOWN ブロック）、race_sex_panel.cpp の該当メソッド。  規則: 離上が同じ行内のときだけ 1 step（行外離しは不発）。ドラッグ追従（slider）は DOWN のまま。  関連: #225 / #234。原作の UP 発火根拠: tmp/re/v701_click_timing.md（0x5823B1/0x58251B, mode2=just-released）。
 - [ ] `#230` 押下中にポインタが行外へ出ても marker が残る（位置ベースでない）
   > 押下中に指が行外へ出ても marker（および Done の hover overlay）が消えない。原作は位置ベース (mouseover) なので、行外に出た時点で消灯する。  対象: renderer.cpp の MOVE 経路。押下中の button に hover を再計算させ、行外で消灯・戻れば再点灯（視覚のみ）。UP の発火条件 releasedInside は既に正しいので、遷移の正しさには影響しない。  実測: docs/evidence/234/17-21（17 vs 18=5222px 保持中 marker 残存、17 vs 20=5222px 行内保持 marker）。関連: #225 / #234 / #229。
+- [ ] `#231` fixture ESM に hair/eyes/color を持たせ Hair ページを検証可能にする
+  > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
+
+## done
+
+- [x] `#001` #239 【作製・中優先】MainActivity を exported="true" にする。
+  > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
+- [x] `#018` 【作製・高優先】loose ESM の完全性を構造で検証する（settle の時間依存を外す）
+  > ai-todo:#186  1 Hz の maybeRetryGameDataLoad が cp 途中のファイルを開くと tellg() の部分サイズで read 成功→gameDataLoaded_=true で固定され、二度と読み直さない。実測 2026-11-25 (emulator-5554): push 277,504,985B の Oblivion.esm を後置き→ [OK] Extracted Oblivion.esm (148,828,160 bytes)（部分）→ Loading 1855 cells (0 worldspaces, main=0x00000000)。対策案: サイズ安定待ち（連続同サイズ）／一時ファイル+.tmp→rename／期待サイズ照合。app/src/main/cpp/assets/asset_manager.cpp:196-212。
 
 ## archived
 
