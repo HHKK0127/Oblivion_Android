@@ -70,9 +70,26 @@ public:
     void setPressedTexture(GLuint texId) { pressedTexture = texId; }
     void setDisabledTexture(GLuint texId) { disabledTexture = texId; }
 
+    // === Press marker (#234 item 3) ===
+    // The original chargen button row (race_sex_menu.xml template 101) is blank:
+    // no fill, and its only feedback is race_template_button_marker
+    // (Menus\Shared\dialog_selection_full.dds) drawn while the cursor hovers the
+    // row (alpha = 255 * parent().mouseover). Touch has no hover, so the port
+    // substitutes the press state and draws the marker while the row is held -
+    // an intentional deviation (tmp/re/v686_button_feedback.md). A zero texture
+    // id means "off": the row stays blank (canon), never a coloured-quad fallback.
+    void setMarkerTexture(GLuint texId) { markerTexture = texId; }
+    // The marker geometry is authored in canvas px; the panel passes
+    // layoutScale() so it scales with the row. Default 1.0 keeps the raw values.
+    void setMarkerScale(float scale) { markerScale = scale; }
+
 protected:
     void updateVisualState();
     void renderLabel() const;
+    // Device-px width of the drawn label (advance width of the first glyph's
+    // bearing included), the same measure renderLabel() centres on. Used to size
+    // the press marker (v686: min(textWidth + 30, 85) canvas px).
+    float labelVisibleWidth() const;
     glm::vec4 getCurrentColor() const;
 
 private:
@@ -107,4 +124,13 @@ private:
     GLuint hoverTexture = 0;
     GLuint pressedTexture = 0;
     GLuint disabledTexture = 0;
+
+    // Press marker (#234 item 3). Texture 0 = off (blank stays blank).
+    GLuint markerTexture = 0;
+    float markerScale = 1.0f;
+    // steady_clock ms of the last press. The 120 ms tail keeps a quick tap
+    // visible at 60fps (deviation, see the .cpp); the sentinel is far enough
+    // before boot that the tail test is false until the first press.
+    static constexpr long long MARKER_TAIL_MS = 120;
+    long long pressedAtMs = -MARKER_TAIL_MS * 1000;
 };

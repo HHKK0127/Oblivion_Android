@@ -1,7 +1,9 @@
 #include "ui_button.h"
 #include "text_renderer.h"
+#include "ui_draw_helper.h"
 #include "ui_system.h"
 #include "../audio/audio_manager.h"
+#include <algorithm>
 #include <cmath>
 #include <android/log.h>
 
@@ -10,6 +12,22 @@
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+
+namespace {
+
+// Monotonic clock for the press-marker minimum-display tail, matching
+// asset_manager.cpp's steadyMillis().
+long long steadyMillis() {
+    using namespace std::chrono;
+    return duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
+}
+
+// #234 item 3: dialog_selection_full.png is 2048x64 but only the left 1053 px
+// are painted (alpha > 0 up to x=1052, measured); the rest is transparent
+// padding. The marker samples just that span.
+constexpr float kMarkerU1 = 1053.0f / 2048.0f;
+
+}  // namespace
 
 UIButton::UIButton(const std::string& name)
     : UIComponent(name),
@@ -20,7 +38,11 @@ UIButton::UIButton(const std::string& name)
       enabled(true),
       pressed(false),
       hovered(false),
-      normalColor(0.25f, 0.25f, 0.3f, 0.9f),
+      // #234 item 3: the shared fill default is OFF (alpha 0). The original
+      // button row (race_sex_menu.xml template 101) is blank; its feedback is
+      // the press marker, not a fill. setNormalColor()/setBackgroundColor()
+      // stay as the seam for screens that set their own fill.
+      normalColor(0.25f, 0.25f, 0.3f, 0.0f),
       pressedColor(0.15f, 0.15f, 0.18f, 1.0f),
       hoverColor(0.35f, 0.35f, 0.4f, 0.95f),
       disabledColor(0.15f, 0.15f, 0.15f, 0.5f),
@@ -104,6 +126,43 @@ void UIButton::render() {
     // Render button background using updated visual state (includes children)
     UIComponent::render();
 
+    // #234 item 3: the original's row marker (race_template_button_marker). The
+    // original gates it on mouseover and touch has none, so the port draws it
+    // while the row is held (isPressed()) - an intentional deviation
+    // (tmp/re/v686_button_feedback.md). A short tail also draws it just after
+    // release so a fast tap is visible at 60fps (further deviation). Drawn here
+    // - after the background/children but before the label - so the marker sits
+    // *under* the label, which it overlaps in the row's top band (y 0..22).
+    if (markerTexture != 0) {
+        const bool tail = (steadyMillis() - pressedAtMs) < MARKER_TAIL_MS;
+        const bool markerVisible = isPressed() || tail;
+        if (markerVisible) {
+            const glm::vec2 absPos = getAbsolutePosition();
+            const glm::vec2 btnSize = getSize();
+            // Geometry is authored in canvas px (v686): w = min(textWidth + 30,
+            // 85), h = 64, x = row centre, y = 15. labelVisibleWidth() is device
+            // px, so divide by the scale before clamping, then scale back.
+            const float canvasW = std::min(labelVisibleWidth() / markerScale + 30.0f, 85.0f);
+            const float w = canvasW * markerScale;
+            // The marker geometry (h=64, y=15) is authored for the 93-tall list
+            // row (race_sex_menu.xml template 101). A shorter button - the Done
+            // row is 44 canvas tall - would spill the marker past its rect, so
+            // clamp the height to what is left below y=15 (v686 §h: Done is a
+            // button_long, not a template-101 row, so this is a port stopgap).
+            const float markerTop = 15.0f * markerScale;
+            float h = 64.0f * markerScale;
+            if (markerTop + h > btnSize.y) h = std::max(0.0f, btnSize.y - markerTop);
+            const float x = absPos.x + (btnSize.x - w) * 0.5f;
+            const float y = absPos.y + markerTop;
+            // White tint at full alpha (condition 2: alpha = isPressed() ? 1 : 0;
+            // the tail keeps the same 1.0 so it is actually visible). The shape
+            // comes from the PNG's alpha; uMax selects only its painted left half.
+            const glm::vec4 white(1.0f, 1.0f, 1.0f, 1.0f);
+            UIDrawHelper::drawTexturedQuad(x, y, w, h, markerTexture, white, screenWidth,
+                                           screenHeight, 0.0f, 0.0f, kMarkerU1, 1.0f);
+        }
+    }
+
     // Render label text
     renderLabel();
 
@@ -147,6 +206,9 @@ bool UIButton::onEvent(const UIEvent& event) {
     switch (event.type) {
         case UIEventType::TOUCH_DOWN:
             pressed = true;
+            // #234 item 3: stamp the press so render() can keep the marker up for
+            // a short tail after a fast tap (see MARKER_TAIL_MS).
+            pressedAtMs = steadyMillis();
             pressAnimTimer = PRESS_ANIM_DURATION;
             updateVisualState();
             return true;
@@ -198,6 +260,16 @@ void UIButton::setEnabled(bool e) {
 }
 
 void UIButton::updateVisualState() {
+    // #234 item 3: a row that carries a press marker is blank in EVERY state.
+    // The original chargen button row (race_sex_menu.xml template 101) has no
+    // fill at all (<alpha>0</alpha>); its only feedback is the marker image, so
+    // a pressed/hover fill would be a second, non-canon feedback
+    // (tmp/re/v686_button_feedback.md §a/§g). Marker-less buttons (HUD /
+    // launcher / settings / spell / title) keep their fill.
+    if (markerTexture != 0) {
+        setBackgroundColor(glm::vec4(0.0f, 0.0f, 0.0f, 0.0f));
+        return;
+    }
     if (!enabled) {
         setBackgroundColor(disabledColor);
     } else if (pressed) {
@@ -209,17 +281,22 @@ void UIButton::updateVisualState() {
     }
 }
 
+float UIButton::labelVisibleWidth() const {
+    if (!textRenderer || label.empty()) return 0.0f;
+    // getTextWidth returns sum of advanceX; renderText adds bearingX to the first
+    // glyph, so factor that in to keep the glyph bounds visually centered.
+    float textWidth = textRenderer->getTextWidth(label, labelScale);
+    float firstBearingX = textRenderer->getGlyphBearingX(label[0]) * labelScale;
+    return textWidth + firstBearingX;
+}
+
 void UIButton::renderLabel() const {
     if (!textRenderer || label.empty()) return;
 
     glm::vec2 absPos = getAbsolutePosition();
 
-    // Calculate accurate text dimensions
-    // getTextWidth returns sum of advanceX; renderText adds bearingX to the first glyph,
-    // so factor that in to keep the glyph bounds visually centered inside the button.
-    float textWidth = textRenderer->getTextWidth(label, labelScale);
-    float firstBearingX = textRenderer->getGlyphBearingX(label[0]) * labelScale;
-    float visibleWidth = textWidth + firstBearingX;
+    // Accurate text dimensions
+    float visibleWidth = labelVisibleWidth();
 
     // Calculate vertical metrics from first character's glyph data.
     // renderText places the glyph bitmap at y + (FONT_SIZE + bearingY) * scale.
@@ -247,9 +324,9 @@ void UIButton::renderLabel() const {
     if (normalColor.w == 0.0f) {
         if (pressed || hovered) {
             drawColor = glm::vec3(0.95f, 0.88f, 0.65f); // Bright gold highlight
-        } else {
-            drawColor = glm::vec3(0.65f, 0.58f, 0.44f); // Muted bronze/parchment
         }
+        // else: keep labelColor. The bronze override here destroyed the #230
+        // canon (117,59,33) now that the fill default is transparent (#234 ③).
     } else {
         if (!enabled) {
             drawColor = labelColor * 0.5f;

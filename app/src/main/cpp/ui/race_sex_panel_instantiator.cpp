@@ -62,6 +62,15 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
     static const unsigned int arrowTexRight =
         TextureLoader::loadTextureFromAsset("textures/ui/menus/shared__shared_arrow_right.png");
 
+    // #234 item 3: the chargen button row's canon feedback is
+    // race_template_button_marker = Menus\Shared\dialog_selection_full.dds
+    // (race_sex_menu.xml L360-394), extracted to PNG (2048x64, painted in the
+    // left 1053 px). Load ONCE per process; UIButton draws it as the press
+    // marker, and a zero id leaves the row blank (canon - no coloured-quad
+    // fallback, the opposite of the #235 arrow fallback).
+    static const unsigned int buttonMarkerTex = TextureLoader::loadTextureFromAsset(
+        "textures/ui/menus/dialog__dialog_selection_full.png");
+
     for (Element& e : elements_) {
         std::shared_ptr<UIComponent> widget;
         switch (e.type) {
@@ -69,6 +78,11 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
                 auto button = std::make_shared<UIButton>(e.label);
                 button->setLabel(e.label);
                 button->setTextRenderer(text_renderer);
+                // #234 item 3: blank row + press marker (the touch substitute for
+                // the original's hover marker). The marker geometry is canvas px,
+                // so hand the button the row's layout scale.
+                button->setMarkerTexture(buttonMarkerTex);
+                button->setMarkerScale(layoutScale());
                 widget = button;
                 break;
             }
@@ -144,6 +158,9 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
         auto done = std::make_shared<UIButton>("RaceDone");
         done->setLabel("Done");
         done->setTextRenderer(text_renderer);
+        // #234 item 3: the Done row gets the same blank + press-marker treatment.
+        done->setMarkerTexture(buttonMarkerTex);
+        done->setMarkerScale(layoutScale());
         done->initialize();
         done_widget_ = done;
         addChild(done_widget_);
