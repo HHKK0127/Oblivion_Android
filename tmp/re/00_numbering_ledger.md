@@ -68,6 +68,7 @@
 | v681 | `v681_rect_alpha_border.md` | 未指定 `<alpha>` は原作 0（不可視）で port 1.0 は逆／枠厚 44 は canvas（port は device 直書き）。④ 前確認: generic 経路は**テスト専用（live 未配線）**、rect 未指定 317/439。⑤ 受入: s 倍で emulator 44→55 |
 | v706 | `v706_button_long_on_crop.md` | button_long_on = shared_button_long_on.dds 256x64、crop(0,0,176,51)、UV 0.6875/0.796875。button_floating_2/3 も marker 系 |
 | v698 | `v698_user13_writer.md` | `user13`(0xFBB enabled) の書き手 35 サイト（chargen=FUN_005C34D0 動的7/FUN_005CA010 初期化5）。無効=矢印/バー alpha 128（marker 非依存）。V-616-3 を閉じ（個数のみ [部分確定]） |
+| v714 | `v714_attr_layout.md` | RACE `ATTR`=16B（8×int8 male + 8×int8 female 属性デルタ、[+0x74]/[+0x80]）。HP=Endurance×2.0、base=40（#179） |
 | v712 | `v712_scroll_input.md` | scroll 入力の意味論: arrow±user3/bar±user4/manual user9×user3、clamp[0,user2-user1]、慣性なし、**drag は原作にもある**（[確定負]）。wheel 実量は [未確定]（V-652-3） |
 | v713 | `v713_scroll_consume.md` | scroll 消費: 値=items・行原点=値×行高、`0x5C3BE0`(vtable+0x20) は pane の user8/user9 を更新（[部分確定]） |
 | v697 | `v697_appearance_live_cancel.md` | 外見の live 適用と「中断で戻るか」（#211）。`[0xB3B5D8]`=commit ラッチ（読: FUN_005c2bf0/tick）。tick は player 直接書込0（menu フィールドのみ＋helper）。ctor にスナップショット無し。→ **中断で戻さない** [部分確定] |
