@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 68e4ca869ada547d18652b406ec8a37ee9d65122 -->
+<!-- hash: 512b786ff7fc04469149ea4f3f515275f63b4648 -->
 
 ## todo
 
@@ -10,8 +10,6 @@
   > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
 - [ ] `#003` #236 【作製・中優先】Age の数値表示（原作に無い、touch 前提の代替）。
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
-- [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
-  > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
 - [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
   > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 - [ ] `#006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
@@ -98,6 +96,17 @@
   > ai-todo:#44
 - [ ] `#047` V168【要承認】: 台帳追記反映バッチ＋GT/docs 反映第2 — 人間承認待ち（serial 168）   \`#在庫:承認待ち\`
   > ai-todo:#20
+- [ ] `#224` host テストの UI ウィジェット stub を拡張する（ui_button.cpp / text_renderer.cpp を host suite へ）
+  > port 側の負債（tsumugi の backlog ではない）。host テストは `ui_button.cpp` をリンクしておらず、足すと `text_renderer.cpp`（`getTextWidth`/`getGlyphBearingX`/`getGlyphHeight`/`getGlyphOffsetY`/`renderText`）を要求 → 現行 stub は `stubs/GLES3/gl3.h` に `GL_R8`/`GL_RED`/`GL_UNPACK_ALIGNMENT`/`glPixelStorei`/`glTexSubImage2D` が無く、`android/asset_manager.h` に `AAsset_getBuffer` が無いためコンパイル不能。結果として `UIButton::onTouchDown`→`isPressed()` のようなウィジェット単位の host テストが書けない（③ で踏んだ）。対応: `tools/host_tests/run_host_tests.sh` の SOURCES に `ui_button.cpp`/`text_renderer.cpp` を追加し、GL/asset stub を拡張する。ゲート変更なので別コミット・要承認。
+- [ ] `#225` 【作製・中優先】chargen タブ行の遷移を DOWN から UP に寄せる（原作 clicked は離上系）
+  > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
+- [ ] `#226` test hook - replace the const_cast probe with a real seam once the
+  - app/src/main/cpp/tests/race_sex_panel_tests.cpp:373
+
+## in_progress
+
+- [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
+  > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
 
 ## done
 
@@ -310,10 +319,10 @@
   > ai-todo:#103  。完了条件: 復旧時の確認項目と再開地点を `STATE.md` に記録する。
 - [ ] `#149` 【自動・高優先】Android製品フローの回帰検証: \`assembleDebug\` → APK install → Pixel_API34 clean launch → Continue/New/Cancel/Create → logca
   > ai-todo:#100  t crash scan → screenshot確認を一連で実行し、タイトルからゲームワールドまでの成功条件を固定する。完了条件: 実行ログ、スクリーンショット、失敗時の再現手順を `STATE.md` に記録し、SIGSEGV/Fatal signalなしを確認する。
-- [ ] `#150` ShopMenuの初期可視状態を修正し、キャラクター作成後の移動を再検証
-  > ai-todo:#99.1
 - [ ] `#151` 【自動・高優先】キャラクター作成後のゲーム状態検証: Create後にプレイヤー名、選択種族、属性、スキル、カメラ、HUD、移動入力が実ゲーム状態へ反映されるか確認し、欠落箇所を最小修正する。
   > ai-todo:#99  元データ構造が不明な箇所は実装せず解析依頼へ分離する。完了条件: Create後の状態をログまたは画面証拠で確認し、未確認項目を明示する。
+- [ ] `#150` ShopMenuの初期可視状態を修正し、キャラクター作成後の移動を再検証
+  > ai-todo:#99.1
 - [ ] `#152` 【自動・高優先】タイトルメニュー全項目のエミュレータ検証: Continue/Load/Options/Credits/Exitをオリジナル素材で個別操作し、画面遷移、戻る操作、タッチhit-test、不可視UIによるイベント消費、クラッシ
   > ai-todo:#98  ュを確認する。完了条件: 6項目の結果表と再現座標を `STATE.md` に記録し、問題は個別修正タスクへ分割する。
 - [ ] `#153` 【解析依頼・高優先】オリジナルのキャラクター作成構造調査: 実ゲーム素材、メニューXML、ESMレコード、必要なRE証拠を突合し、Appearance画面、種族表示名、属性/スキルの選択モデル、NAME入力の保存先を特定する。

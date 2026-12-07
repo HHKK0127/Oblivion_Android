@@ -8331,6 +8331,14 @@ void Renderer::renderPlaceholderEntities() {
         glUseProgram(0);
     }
 
+// #234 item 3: the chargen button row (UIButton) that received the last
+// TOUCH_DOWN, so the matching TOUCH_UP reaches the same widget. UIButton draws
+// its press marker from isPressed(), which this down/up pair drives (the chargen
+// branch previously never called onTouchDown/onTouchUp). Reset on every DOWN so
+// no press survives into a new gesture. The widget is owned by raceSexPanel and
+// outlives the gesture; there is a single Renderer.
+static UIButton* chargenPressedButton = nullptr;
+
 void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
     LOGI("=== Touch event detected === ID: %d, Action: %d, Coords: (%.1f, %.1f)", pointerId, action, x, y);
 
@@ -8431,6 +8439,9 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         // falls through to a Done/pane hit. The pane hit uses hitTestScreen,
         // which shares the bar's transform.
         if (action == 0 || action == 5) {
+            // #234 item 3: no press survives into a new gesture (also covers the
+            // scroll-drag case, so no marker lingers while the list is dragged).
+            chargenPressedButton = nullptr;
             if (!raceSexPanel->beginScrollDrag(x, y)) {
                 const int id = raceSexPanel->hitTestScreen(x, y);
                 if (id == RaceSexPanel::RACE_TOGGLE_ID ||
@@ -8454,11 +8465,32 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                     // handleClick resets the scroll and fires the layout hook on
                     // a page change (spec §9.7).
                     raceSexPanel->handleClick(id);
+                    // #234 item 3: a button row (and the Done button) needs its
+                    // UIButton press state so the press marker is drawn; toggles
+                    // and sliders are handled by the panel path above and never
+                    // reach here. Press AFTER handleClick: a tab that navigated
+                    // on this DOWN is now hidden, and a hidden button never gets
+                    // the matching TOUCH_UP (UIButton::onEvent ignores a release
+                    // while hidden), which would strand its press state. So only
+                    // remember the button when the press actually took.
+                    if (UIComponent* hit = raceSexPanel->widgetForId(id)) {
+                        if (auto* button = dynamic_cast<UIButton*>(hit)) {
+                            if (button->onTouchDown(x, y, pointerId)) {
+                                chargenPressedButton = button;
+                            }
+                        }
+                    }
                 }
             }
         } else if (action == 2) {
             raceSexPanel->updateScrollDrag(y);
         } else if (action == 1 || action == 3 || action == 6) {
+            // #234 item 3: release the button pressed on DOWN (its marker goes
+            // off), then end the scroll drag as before.
+            if (chargenPressedButton) {
+                chargenPressedButton->onTouchUp(x, y, pointerId);
+                chargenPressedButton = nullptr;
+            }
             raceSexPanel->endScrollDrag();
         }
         return;

@@ -26,6 +26,14 @@ RaceSexPanel::Element* RaceSexPanel::find_element_mutable(int id) {
     return slot == 0 ? nullptr : &elements_[slot - 1];
 }
 
+UIComponent* RaceSexPanel::widgetForId(int id) const {
+    if (const Element* e = find_element(id)) return e->widget.get();
+    // The pane-external Done button (spec §9.3) is not one of elements_; hitTest
+    // reports it as DONE_ID, so return its widget for that id.
+    if (id == DONE_ID) return done_widget_.get();
+    return nullptr;
+}
+
 bool RaceSexPanel::toggleChecked(int id) const {
     const Element* e = find_element(id);
     return e != nullptr && e->type == ElemType::Toggle && e->checked;

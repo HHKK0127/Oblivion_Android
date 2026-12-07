@@ -123,6 +123,15 @@ void UIButton::cleanup() {
 
 bool UIButton::onEvent(const UIEvent& event) {
     if (!isVisible() || !enabled) {
+        // #234 item 3 (chargen press path): a button that becomes hidden during
+        // the gesture (a chargen tab navigates on DOWN) never gets a visible UP,
+        // so clear the press on TOUCH_UP even while hidden - otherwise `pressed`
+        // (and the press marker / pressed fill) would stick. Other event types
+        // keep the visibility guard.
+        if (event.type == UIEventType::TOUCH_UP) {
+            pressed = false;
+            updateVisualState();
+        }
         return false;
     }
 

@@ -362,6 +362,45 @@ bool RaceSexPanelTests::runAllTests() {
     }
     record("descriptor state (spec §5) + widget null pre-instantiate", stateOk, stateMsg);
 
+    // #234 item 3: widgetForId() is the accessor the renderer uses to route a
+    // chargen tap to a row's widget (UIButton), so the widget it returns must be
+    // the one whose runtime id was hit. Production widgets are created by
+    // instantiate() (device-only, host never runs it), so inject a probe widget
+    // directly to exercise the mapping, then clear it so the "null pre-instantiate
+    // state" above stays true for the rest of the suite. The element is found via
+    // find_element() and cast away from const only to install the probe (the
+    // panel and its elements_ vector are non-const).
+    // TODO: test hook - replace the const_cast probe with a real seam once the
+    // host suite can build the widgets.
+    {
+        RaceSexPanel::Element* known =
+            const_cast<RaceSexPanel::Element*>(panel.find_element(201));
+        if (known != nullptr) {
+            auto probe = std::make_shared<UIComponent>("wf-probe");
+            known->widget = probe;
+            record("widgetForId(known id) returns that element's widget",
+                   panel.widgetForId(201) == probe.get() &&
+                       panel.widgetForId(202) != probe.get(),
+                   "201 must map to its widget; a different id must not");
+            known->widget.reset();
+        } else {
+            record("widgetForId(known id) returns that element's widget", false,
+                   "find_element(201) is null");
+        }
+    }
+    record("widgetForId(unknown id) == nullptr", panel.widgetForId(999999) == nullptr,
+           "an unknown id must not resolve");
+    // widgetForId(DONE_ID) must agree with hitTest: a tap on the Done rect hits
+    // DONE_ID(90), and widgetForId resolves that id to the pane-external Done
+    // widget (created by the device-only instantiate(), so null pre-instantiate).
+    {
+        const int doneHit = panel.hitTest(RaceSexPanel::DONE_X + 1, RaceSexPanel::DONE_Y + 1);
+        record("hitTest(Done rect)==DONE_ID and widgetForId(DONE_ID) is the Done widget",
+               doneHit == RaceSexPanel::DONE_ID &&
+                   panel.widgetForId(RaceSexPanel::DONE_ID) == nullptr,
+               "done rect must map to DONE_ID; done_widget_ is null pre-instantiate");
+    }
+
     // --- transition tables (spec §6) ---
     // chain: 19 rows, pane in range, next is -1 or a valid page. Exactly one -1
     // (Main). Hub/leaf counts: 2 -> Face, 10 -> Shape (Brow appears twice), 6 -> Tone.

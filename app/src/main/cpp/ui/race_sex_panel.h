@@ -204,6 +204,14 @@ public:
     // Mutable variant, for the toggle flip in handleClick (V-631-1b).
     Element* find_element_mutable(int id);
 
+    // The widget of the element whose runtime id is `id`, or nullptr. Device-only
+    // (Element::widget is filled by instantiate(); null on the host). The
+    // pane-external Done button (spec §9.3) is not one of elements_ but hitTest
+    // reports it as DONE_ID, so its widget is returned for DONE_ID too. The
+    // renderer routes a chargen tap to the row's UIButton through this (the press
+    // marker is drawn from UIButton::isPressed()).
+    UIComponent* widgetForId(int id) const;
+
     // Turn the descriptors into live widgets (device-only: needs a TextRenderer
     // and a GL context). Fills Element::widget and parents each widget under the
     // panel. Defined in race_sex_panel_instantiator.cpp, which the host suite
