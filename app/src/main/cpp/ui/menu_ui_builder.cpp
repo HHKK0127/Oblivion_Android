@@ -100,8 +100,9 @@ MenuUiNode MenuUiBuilder::buildNode(const ResolvedWidget& widget) {
     node.width = widget.width;
     node.height = widget.height;
     node.depth = widget.depth;
-    // A tile that declares no <alpha> means fully opaque, not "alpha 1/255".
-    node.alpha = traitExists(widget.traits, "alpha") ? byteToUnit(widget.alpha) : 1.0f;
+    // A tile that declares no <alpha> is invisible (alpha 0), matching the
+    // original engine: an undeclared trait reads as fldz (0.0).
+    node.alpha = traitExists(widget.traits, "alpha") ? byteToUnit(widget.alpha) : 0.0f;
     node.red = byteToUnit(widget.red);
     node.green = byteToUnit(widget.green);
     node.blue = byteToUnit(widget.blue);

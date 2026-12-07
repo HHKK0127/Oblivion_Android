@@ -54,7 +54,7 @@ struct MenuUiNode {
     float depth = 0.0f;
     // Colour normalised to 0..1. The menus author 0..255 (alpha values in the
     // shipped data are only 0, 160, 200 and 255) so the builder divides by 255.
-    float alpha = 1.0f;  // stays 1.0 when the tile declares no <alpha>
+    float alpha = 1.0f;  // builder sets 0 when the tile declares no <alpha>
     float red = 0.0f, green = 0.0f, blue = 0.0f;
     bool visible = true;
 

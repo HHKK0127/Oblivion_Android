@@ -1167,9 +1167,10 @@ bool MenuXmlTests::runAllTests() {
                                                  def, err);
                 const auto widgets = MenuXmlInterpreter::resolve(def, MenuEvalContext{});
                 const MenuUiNode node = MenuUiBuilder::buildNode(widgets[0]);
-                // A tile without <alpha> is fully opaque, not 1/255.
-                record("M4 rect: alpha defaults to opaque when not authored",
-                       near(node.alpha, 1.0f));
+                // A tile without <alpha> is invisible (0), matching the
+                // original engine's fldz default for an undeclared trait.
+                record("M4 rect: alpha defaults to 0 when not authored",
+                       near(node.alpha, 0.0f));
             }
 
             // buildNode: image -----------------------------------------------------------

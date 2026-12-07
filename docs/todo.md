@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: b0d738c8ede694961bbf4a5eb747a3006f989945 -->
+<!-- hash: b553d104ebed74263f1e0840e744ad03549d61f9 -->
 
 ## todo
 
@@ -10,6 +10,8 @@
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
+- [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
+  > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 - [ ] `#006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
   > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
 - [ ] `#007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
@@ -96,11 +98,6 @@
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
 - [ ] `#232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
-
-## in_progress
-
-- [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
-  > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 
 ## done
 
