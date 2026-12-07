@@ -1,0 +1,40 @@
+2026-12-07 emulator-5554 (API 34, 1920x1200, 240 dpi) with the new APK
+(commit 0b6ee01a; esm_integrity.h comment-only edits after that build do not
+change behaviour).
+
+# The emulator loads the loose path, which is exactly the code under test:
+$ adb -s emulator-5554 logcat -d | grep -E 'Loose plugin|Loaded ESM|Extracted Oblivion'
+I AssetManager: Loose plugin Oblivion.esm is 988 bytes; waiting 1500 ms for it to settle
+D AssetManager: Loaded ESM from file: /data/user/0/com.example.oblivion/files/data/Oblivion.esm (988 bytes)
+I Renderer:   [OK] Extracted Oblivion.esm (988 bytes)
+
+# The fixture itself is structurally complete (pulled from the app sandbox):
+$ adb -s emulator-5554 exec-out run-as com.example.oblivion cat files/data/Oblivion.esm > fixture988.esm
+$ ls -l fixture988.esm
+-rw-r--r-- 988 fixture988.esm
+
+$ /tmp/opencode/esm_real_check fixture988.esm
+size=988 full=1 truncated(-32)=0
+
+Top-level elements (python struct walk, 20-byte headers):
+REC  TES4 at 0 dataSize=0
+GRUP at 20 size=470
+GRUP at 490 size=73
+GRUP at 563 size=81
+GRUP at 644 size=210
+GRUP at 854 size=134
+end pos 988 of 988
+
+# The walk accepted it, the ESM data loaded, and New Game reached chargen:
+$ adb -s emulator-5554 logcat -d | grep -E 'Menu selection|Found .* races'
+I TitleScreen: Menu selection: New Game
+I Renderer: Found 3 races
+
+Screenshot: 05_emulator_chargen_fixture988.png
+(Player / Race / Face / Hair / Eyes / Age / Complexion / Done panel rendered)
+
+# Note on the title menu: the drawn row sits at y~792 but the hit rectangles
+# are logged at y=[916.1..970.1], so a tap on the glyphs does nothing. Tapping
+# inside the hit rect (720, 943) selects New Game. Pre-existing UI mismatch,
+# not part of #18.
+I TitleScreen: Menu hit rect [1] 'New': x=[674.8..767.3] y=[916.1..970.1]
