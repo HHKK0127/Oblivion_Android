@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 1685fe5019571d08d19adf4f66b872be64aab72f -->
+<!-- hash: 3108872cdea678357a5ebba3497a54d4ab66e8e4 -->
 
 ## todo
 
@@ -100,8 +100,6 @@
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
 - [ ] `#232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
-- [ ] `#233` 【作製・高優先】タイトルメニューの描画位置とヒット矩形が 124 px ずれ、文字タップが効かない
-  > 2026-12-07 emulator-5554 (1920x1200, 240dpi) で再現。#18 のエミュレータ検証中に発見。logcat: `Menu hit rect [0] 'Continue': x=[436.8..625.5] y=[916.1..970.1]` に対し、描画は y≈792（screenshot docs/evidence/18/07_title_menu_drawn_row.png）。y=792 のタップは `Menu touch DOWN at (620.0, 792.0)` まで出るが selectedIndex が変わらず、y=943 のタップで `Menu selection: New Game`。title_screen.cpp は本チケットの範囲でのみ触る（#18 では未変更）。
 
 ## done
 
@@ -113,6 +111,8 @@
   > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
 - [x] `#228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
   > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
+- [x] `#233` 【作製・高優先】タイトルメニューの描画位置とヒット矩形が 124 px ずれ、文字タップが効かない
+  > 2026-12-07 emulator-5554 (1920x1200, 240dpi) で再現。#18 のエミュレータ検証中に発見。logcat: `Menu hit rect [0] 'Continue': x=[436.8..625.5] y=[916.1..970.1]` に対し、描画は y≈792（screenshot docs/evidence/18/07_title_menu_drawn_row.png）。y=792 のタップは `Menu touch DOWN at (620.0, 792.0)` まで出るが selectedIndex が変わらず、y=943 のタップで `Menu selection: New Game`。title_screen.cpp は本チケットの範囲でのみ触る（#18 では未変更）。
 
 ## archived
 
