@@ -1,0 +1,6 @@
+--- (b) re-capture, single run ---
+apk_sha256: f9ad4702596402967b4d030685528468e86700c964d42be62674ada753289255
+script_sha256: 9e78844172475968d87101e28a23d5f82131d391dced8b1d0912d1471b953ad2
+Face row centres (measured): Random (436,534) Reset (436,650) Done (639,1010)
+Random = FAMILY target -1 (no page change) -> marker observable while held.
+Done: no marker (button_long, v686 §h); press shows the restored fill.

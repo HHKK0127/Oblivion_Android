@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 498348262f1f37ad442d25d61e0c4bb02db4b4b8 -->
+<!-- hash: 1685fe5019571d08d19adf4f66b872be64aab72f -->
 
 ## todo
 
@@ -90,18 +90,18 @@
   > ai-todo:#20
 - [ ] `#224` host テストの UI ウィジェット stub を拡張する（ui_button.cpp / text_renderer.cpp を host suite へ）
   > port 側の負債（tsumugi の backlog ではない）。host テストは `ui_button.cpp` をリンクしておらず、足すと `text_renderer.cpp`（`getTextWidth`/`getGlyphBearingX`/`getGlyphHeight`/`getGlyphOffsetY`/`renderText`）を要求 → 現行 stub は `stubs/GLES3/gl3.h` に `GL_R8`/`GL_RED`/`GL_UNPACK_ALIGNMENT`/`glPixelStorei`/`glTexSubImage2D` が無く、`android/asset_manager.h` に `AAsset_getBuffer` が無いためコンパイル不能。結果として `UIButton::onTouchDown`→`isPressed()` のようなウィジェット単位の host テストが書けない（③ で踏んだ）。対応: `tools/host_tests/run_host_tests.sh` の SOURCES に `ui_button.cpp`/`text_renderer.cpp` を追加し、GL/asset stub を拡張する。ゲート変更なので別コミット・要承認。
-- [ ] `#225` 【作製・中優先】chargen タブ行の遷移を DOWN から UP に寄せる（原作 clicked は離上系）
-  > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
 - [ ] `#227` メニュー文字描画の正典（TileText 経路）の残点と、#137 非再現の確認
   > v664（label color/scale）と v566（左上ブロックの描画源＝characterCreationUI->render()）を前提に、**文字が実際にどう描かれるか**の未取得分を確定する。  未取得（列挙）: - フォント解決: XML の `<font>` 番号 → TileText が使うフォント（割当関数・サイズ・GMST/INI 指定） - `justify 0` の実挙動 - 描画順: TileText が menu の描画バッチでどの順に描かれるか  加えて: - **#137 の左上彩色ブロックが現行ビルドで再現しない**ことの確認（v566 mechanism は実測で反証済み） - 再現した場合の git bisect（#137 起票以降の変更）  関連: #217 / #137。出発点: tmp/re/v704_duplicate_triage.md（#034 の残項目切り出し）。
-- [ ] `#228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
-  > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
 - [ ] `#229` toggle のタップ発火と slider のタップを UP に寄せる（ドラッグ追従は除く）
   > #225 でタブ/Done のボタンは UP 発火にしたが、toggle のタップ発火と slider のタップは今も DOWN 発火で中途半端。原作は同じ clicked (0xfe1) なので UP に寄せる（slider のドラッグ追従は DOWN のまま）。  対象: renderer.cpp の `cycleRaceFromTap` / `stepToggleFromTap` 呼出（DOWN ブロック）、race_sex_panel.cpp の該当メソッド。  規則: 離上が同じ行内のときだけ 1 step（行外離しは不発）。ドラッグ追従（slider）は DOWN のまま。  関連: #225 / #234。原作の UP 発火根拠: tmp/re/v701_click_timing.md（0x5823B1/0x58251B, mode2=just-released）。
 - [ ] `#230` 押下中にポインタが行外へ出ても marker が残る（位置ベースでない）
   > 押下中に指が行外へ出ても marker（および Done の hover overlay）が消えない。原作は位置ベース (mouseover) なので、行外に出た時点で消灯する。  対象: renderer.cpp の MOVE 経路。押下中の button に hover を再計算させ、行外で消灯・戻れば再点灯（視覚のみ）。UP の発火条件 releasedInside は既に正しいので、遷移の正しさには影響しない。  実測: docs/evidence/234/17-21（17 vs 18=5222px 保持中 marker 残存、17 vs 20=5222px 行内保持 marker）。関連: #225 / #234 / #229。
 - [ ] `#231` fixture ESM に hair/eyes/color を持たせ Hair ページを検証可能にする
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
+- [ ] `#232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
+  > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
+- [ ] `#233` 【作製・高優先】タイトルメニューの描画位置とヒット矩形が 124 px ずれ、文字タップが効かない
+  > 2026-12-07 emulator-5554 (1920x1200, 240dpi) で再現。#18 のエミュレータ検証中に発見。logcat: `Menu hit rect [0] 'Continue': x=[436.8..625.5] y=[916.1..970.1]` に対し、描画は y≈792（screenshot docs/evidence/18/07_title_menu_drawn_row.png）。y=792 のタップは `Menu touch DOWN at (620.0, 792.0)` まで出るが selectedIndex が変わらず、y=943 のタップで `Menu selection: New Game`。title_screen.cpp は本チケットの範囲でのみ触る（#18 では未変更）。
 
 ## done
 
@@ -109,6 +109,10 @@
   > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
 - [x] `#018` 【作製・高優先】loose ESM の完全性を構造で検証する（settle の時間依存を外す）
   > ai-todo:#186  1 Hz の maybeRetryGameDataLoad が cp 途中のファイルを開くと tellg() の部分サイズで read 成功→gameDataLoaded_=true で固定され、二度と読み直さない。実測 2026-11-25 (emulator-5554): push 277,504,985B の Oblivion.esm を後置き→ [OK] Extracted Oblivion.esm (148,828,160 bytes)（部分）→ Loading 1855 cells (0 worldspaces, main=0x00000000)。対策案: サイズ安定待ち（連続同サイズ）／一時ファイル+.tmp→rename／期待サイズ照合。app/src/main/cpp/assets/asset_manager.cpp:196-212。
+- [x] `#225` 【作製・中優先】chargen タブ行の遷移を DOWN から UP に寄せる（原作 clicked は離上系）
+  > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
+- [x] `#228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
+  > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
 
 ## archived
 
