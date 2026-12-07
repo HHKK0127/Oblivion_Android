@@ -1,0 +1,39 @@
+2026-12-07 ARM timing of the shipped walk (non-recursive)
+
+Device: Fire HD 10 G0011K0602760BPN, Android 9 / API 28,
+        ro.product.cpu.abi=armeabi-v7a (32-bit; the arm64 build does not run here)
+Input:  /mnt/d/re/Oblivion.esm 277,504,985 B
+        sha256 a26e21ea8c3041f8737ffb3a266129dedb7f8a88590625ecfecd5eb7f66b4a70
+Probe:  D:\re\arm_probe\probe.cpp + walk_binding.cpp
+        (the call goes through a function pointer defined in a second TU, so it
+        cannot be hoisted or memoised; the bare single-TU build reported the
+        same numbers, which is what prompted checking the step count)
+Build:  NDK 26.1.10909125 (the app's ndkVersion)
+        clang++ --target=armv7a-linux-androideabi28 -O2 -static-libstdc++ \
+          probe.cpp walk_binding.cpp -o probe_armv7
+
+$ adb -s G0011K0602760BPN push D:\re\Oblivion.esm /data/local/tmp/Oblivion.esm
+277504985 bytes in 10.555s
+$ adb -s G0011K0602760BPN shell 'cd /data/local/tmp && ./probe_armv7 ./Oblivion.esm 7'
+file=./Oblivion.esm size=277504985 read=277504985 sample_sum=7302186
+iter=1 ok=1 ms=0.004
+iter=2 ok=1 ms=0.004
+iter=3 ok=1 ms=0.003
+iter=4 ok=1 ms=0.003
+iter=5 ok=1 ms=0.003
+iter=6 ok=1 ms=0.003
+iter=7 ok=1 ms=0.003
+
+Host x86-64 (same probe, -O2): 0.000-0.001 ms (below timer resolution).
+
+Why this is far below the earlier 31.26 ms:
+walkRecordsComplete does not descend into GRUPs. Oblivion.esm has 57
+top-level elements (1 TES4 record + 56 GRUPs; python seek walk), so the
+integrity check touches 57 headers no matter how large the file is. The
+31.26 ms figure came from tmp/opencode/esm_depth.cpp, a recursive counting
+walk that enumerated 1,167,017 records / 85,079 groups to depth 6; it was
+used to justify the non-recursive design, not to measure the shipped path.
+
+Conclusion: on both PC and the real ARM device the integrity check is
+microseconds. The 50 ms threshold (and the 100 ms thread-ification trigger)
+are not approached, so no thread change is needed.
