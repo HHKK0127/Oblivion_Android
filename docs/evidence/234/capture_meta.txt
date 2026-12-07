@@ -1,6 +1,6 @@
 single-run: yes (only this script touched the device)
 apk: /mnt/c/Users/hiroki.kogarumai/Oblivion_Android/app/build/outputs/apk/debug/app-debug.apk
-apk_sha256: 7bb09f4d66ed4d1b67a86a43bf3f96e8d71eb3026a4695ebc583a25cd92fb8bf
+apk_sha256: 6529239e259d2fd39609137c28dd5fa43b9d50917c324905361a6ef40205728e
 script: /tmp/opencode/capture_234b.sh
 script_sha256: 8d68eab8bc792eeceb03841b22fc6022eb077a69cb0f0788915b0f29a865bdc8
 wm size: Physical size: 1920x1200
@@ -8,5 +8,5 @@ wm density: Physical density: 240
 Done device rect: x[528.75..750] y[982.5..1037.5] (DONE_X=323 DONE_Y=591 W=177 H=44, s=1.25, panelOrigin (125,243.75)) -> centre (639,1010)
 Race row label centre (measured): (437,285); Hair row (434,519)
 --- arrival markers in logcat (chargen start) ---
-12-07 05:16:38.850 I/Renderer( 7752): Game started! Opening character creation (Panel, experimental).
+12-07 07:30:00.331 I/Renderer( 8931): Game started! Opening character creation (Panel, experimental).
 (NOTE: no per-page LOGI exists in the chargen path; arrival judged from the screenshots)

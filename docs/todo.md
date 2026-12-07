@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 0020f6fcb78ba9a49f05d7969746e7159787acdd -->
+<!-- hash: b3046fb5612d7a4287b6d3b19ad6bb6a6425d435 -->
 
 ## todo
 
@@ -10,6 +10,8 @@
   > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
 - [ ] `#003` #236 【作製・中優先】Age の数値表示（原作に無い、touch 前提の代替）。
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
+- [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
+  > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
 - [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
   > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 - [ ] `#006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
@@ -96,11 +98,8 @@
   > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
 - [ ] `#227` メニュー文字描画の正典（TileText 経路）の残点と、#137 非再現の確認
   > v664（label color/scale）と v566（左上ブロックの描画源＝characterCreationUI->render()）を前提に、**文字が実際にどう描かれるか**の未取得分を確定する。  未取得（列挙）: - フォント解決: XML の `<font>` 番号 → TileText が使うフォント（割当関数・サイズ・GMST/INI 指定） - `justify 0` の実挙動 - 描画順: TileText が menu の描画バッチでどの順に描かれるか  加えて: - **#137 の左上彩色ブロックが現行ビルドで再現しない**ことの確認（v566 mechanism は実測で反証済み） - 再現した場合の git bisect（#137 起票以降の変更）  関連: #217 / #137。出発点: tmp/re/v704_duplicate_triage.md（#034 の残項目切り出し）。
-
-## in_progress
-
-- [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
-  > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
+- [ ] `#228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
+  > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
 
 ## done
 

@@ -26,3 +26,9 @@
 - 条件 1（marker が Done 矩形内にクリップ）: **PASS**（106x37、下端 1037）。
 - 条件 2（離上後に marker が残らない）: **PASS**（閾値>30 の差分 0）。
 - 条件 3（byte-identity）: **FAIL（不可）** — 画面のサブ閾値ノイズで初期 Main と離上後もバイト差。**Pixel 閾値30 の代替で判定**（弱めた、と明記）。
+
+## Done hover (#234 ③) — 2026-12-07 / APK 6529239e
+
+- `v702`/`v705`/`v706`: 原作 Done は marker ではなく `button_long_on`（`shared_button_long_on.dds` 256x64、描画域 174x46、src crop (0,0,176,51)、**無クリップ**）。
+- 実装: Done の `setMarkerTexture` を外し `setHoverOverlay(doneHoverTex,176,51)`（無クリップ）に。marker 経路の clip は据え置き。
+- 実測（`04_done_downhold` − `01_main_nopress`）: **n=10852 / bbox x[529..745] y[983..1040] = 217x58 device**（旧 marker は 106x37）。幅 217=174 canvas×1.25、Done 下端 1037.5 を約 2.5 device 超える（＝**はみ出しが正典**）。

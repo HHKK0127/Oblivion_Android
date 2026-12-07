@@ -27,6 +27,11 @@ long long steadyMillis() {
 // padding. The marker samples just that span.
 constexpr float kMarkerU1 = 1053.0f / 2048.0f;
 
+// #234 item 3 (Done): button_long_on is shared_button_long_on.dds, a 256x64
+// atlas whose painted button is the top-left 176x51 (v706). uMax/vMax select it.
+constexpr float kLongOnU1 = 176.0f / 256.0f;
+constexpr float kLongOnV1 = 51.0f / 64.0f;
+
 }  // namespace
 
 UIButton::UIButton(const std::string& name)
@@ -159,6 +164,24 @@ void UIButton::render() {
         }
     }
 
+    // #234 item 3 (Done): the original button_long's hover is the button_long_on
+    // texture (Menus\Shared\shared_button_long_on.dds), authored 176x51 canvas and
+    // NOT clipped - it spills 7 canvas px below the 44-tall button (v702/v705/v706).
+    // Touch has no hover, so draw it while held (and for the short tail), like the
+    // marker, but with no clip. Distinct from the marker path above.
+    if (hoverOverlayTexture != 0) {
+        const bool tail = (steadyMillis() - pressedAtMs) < MARKER_TAIL_MS;
+        if (isPressed() || tail) {
+            const glm::vec2 absPos = getAbsolutePosition();
+            const float w = hoverOverlayW * hoverOverlayScale;
+            const float h = hoverOverlayH * hoverOverlayScale;
+            const glm::vec4 white(1.0f, 1.0f, 1.0f, 1.0f);
+            UIDrawHelper::drawTexturedQuad(absPos.x, absPos.y, w, h, hoverOverlayTexture,
+                                           white, screenWidth, screenHeight, 0.0f, 0.0f,
+                                           kLongOnU1, kLongOnV1);
+        }
+    }
+
     // Render label text
     renderLabel();
 
@@ -260,9 +283,11 @@ void UIButton::updateVisualState() {
     // The original chargen button row (race_sex_menu.xml template 101) has no
     // fill at all (<alpha>0</alpha>); its only feedback is the marker image, so
     // a pressed/hover fill would be a second, non-canon feedback
-    // (tmp/re/v686_button_feedback.md §a/§g). Marker-less buttons (HUD /
-    // launcher / settings / spell / title) keep their fill.
-    if (markerTexture != 0) {
+    // (tmp/re/v686_button_feedback.md §a/§g). The Done row is blank too, but its
+    // feedback is the hover overlay (button_long_on), not the marker (v702/v705).
+    // Marker-less/overlay-less buttons (HUD / launcher / settings / spell /
+    // title) keep their fill.
+    if (markerTexture != 0 || hoverOverlayTexture != 0) {
         setBackgroundColor(glm::vec4(0.0f, 0.0f, 0.0f, 0.0f));
         return;
     }

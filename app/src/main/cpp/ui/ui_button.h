@@ -83,6 +83,20 @@ public:
     // layoutScale() so it scales with the row. Default 1.0 keeps the raw values.
     void setMarkerScale(float scale) { markerScale = scale; }
 
+    // === Hover overlay (#234 item 3, Done) ===
+    // The original Done (race_sex_menu.xml race_button_done, button_long.xml) is
+    // NOT a marker row: its hover feedback is the button_long_on texture
+    // (Menus\Shared\shared_button_long_on.dds), authored 176x51 canvas and NOT
+    // clipped - it spills 7 canvas px below the 44-tall button (v702/v705/v706).
+    // Touch has no hover, so the port draws it while held, like the marker - but
+    // with no clip. Distinct from setMarkerTexture (which IS clipped to the row).
+    void setHoverOverlay(GLuint texId, float canvasW, float canvasH) {
+        hoverOverlayTexture = texId;
+        hoverOverlayW = canvasW;
+        hoverOverlayH = canvasH;
+    }
+    void setHoverOverlayScale(float scale) { hoverOverlayScale = scale; }
+
 protected:
     void updateVisualState();
     void renderLabel() const;
@@ -128,6 +142,12 @@ private:
     // Press marker (#234 item 3). Texture 0 = off (blank stays blank).
     GLuint markerTexture = 0;
     float markerScale = 1.0f;
+    // Hover overlay (#234 item 3, Done). Texture 0 = off. Authored in canvas px;
+    // the panel passes layoutScale() via setHoverOverlayScale().
+    GLuint hoverOverlayTexture = 0;
+    float hoverOverlayW = 0.0f;
+    float hoverOverlayH = 0.0f;
+    float hoverOverlayScale = 1.0f;
     // steady_clock ms of the last press. The 120 ms tail keeps a quick tap
     // visible at 60fps (deviation, see the .cpp); the sentinel is far enough
     // before boot that the tail test is false until the first press.

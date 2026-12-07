@@ -71,6 +71,12 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
     static const unsigned int buttonMarkerTex = TextureLoader::loadTextureFromAsset(
         "textures/ui/menus/dialog__dialog_selection_full.png");
 
+    // #234 item 3 (Done): the Done row's hover is button_long_on
+    // (Menus\Shared\shared_button_long_on.dds), NOT the row marker (v702/v705).
+    // 256x64 atlas, painted top-left 176x51 (v706).
+    static const unsigned int doneHoverTex = TextureLoader::loadTextureFromAsset(
+        "textures/ui/menus/shared__shared_button_long_on.png");
+
     for (Element& e : elements_) {
         std::shared_ptr<UIComponent> widget;
         switch (e.type) {
@@ -158,9 +164,11 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
         auto done = std::make_shared<UIButton>("RaceDone");
         done->setLabel("Done");
         done->setTextRenderer(text_renderer);
-        // #234 item 3: the Done row gets the same blank + press-marker treatment.
-        done->setMarkerTexture(buttonMarkerTex);
-        done->setMarkerScale(layoutScale());
+        // #234 item 3 (Done): NOT a marker row. The original button_long's hover
+        // is the button_long_on texture, 176x51 canvas, unclipped (it spills 7
+        // canvas px below the 44-tall button). v702/v705/v706.
+        done->setHoverOverlay(doneHoverTex, 176.0f, 51.0f);
+        done->setHoverOverlayScale(layoutScale());
         done->initialize();
         done_widget_ = done;
         addChild(done_widget_);
