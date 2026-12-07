@@ -1,0 +1,74 @@
+# tmp/re/ 採番台帳（used numbers）
+
+- 目的: 番号衝突（例: `v663` を R6 に切ろうとして既存 Random/Reset 裁定と衝突）を防ぐ。**依頼を切る前に本ファイルで空きを確認し、採番したらここに追記してから投入する。**
+- 更新日: 2026-12-02。基準: `tmp/re/*.md` の実ファイル名（`v<num>_*.md`）。
+- 判定語彙: 使用中 = 実ファイルあり / 予約 = 依頼済みで出力待ち / 空き = 未使用。
+
+## 使用中（実ファイルあり）
+
+| 番号 | 主なファイル | 備考 |
+|---|---|---|
+| v600–v649 | `v600_*`〜`v649_*` | 連番（`v650` は欠番） |
+| v651 | `v651_precheck_all_baseline_ruling.md` | |
+| v660 | `v660_random_reset_eyes_race_ruling.md` | |
+| v661 | `v661_attribute_skill_rows.md` | R2 属性/技能行（SkillsMenu `0x408`） |
+| v662 | `v662_toggle_slider_label_rect.md` | R1 トグル/スライダ label（`[部分確定]`） |
+| v663 | `v663_random_reset_impl_ruling.md` | Random/Reset 実装 |
+| v666 | `v666_hair_eye_apply_path.md` | R4 hair/eye 適用経路（追補・追補2・追補3） |
+| v667 | `v667_wrap_break_rule.md` | R6 折返し規則（追補・追補2・追補3 で算術を閉じた） |
+| v668 | `v668_skillsmenu_scope.md` | R2 SkillsMenu スコープ（vtable 訂正 C-1） |
+| v669 | `v669_race_dnam.md` | RACE.DNAM のサブレコード処理 |
+| v670 | `v670_hair_list_build.md` | hair リスト構築（適格フィルタ・max 式・0/−1 縮退） |
+| v665 | `v665_bsa_ui_data_locations.md` | BSA と UI データの所在 |
+| v664 | `v664_label_color_and_scale.md` | ラベル色（白）とキャンバス変換（0.439 は未確定） |
+| v671 | `v671_eye_default.md` | ENAM 空時の EyeDefault フォールバック |
+
+## 予約（依頼済み・出力待ち）
+
+| 番号 | 用途 | 状態 |
+|---|---|---|
+| — | なし | 次は v672 |
+
+## landed（本便）
+
+- v662 R1 追補: `tmp/re/v662_toggle_slider_label_rect.md` 133 → **275 行**（追補節のみ追加、2026-12-02 16:26）。`precheck.py` OK。
+- v666 R4 追補 §A〜§G: 2026-12-02 16:03 統合済み（U-1〜U-5 と陰性対照 A〜E は残存）。
+- v667 R6 追補＋追補2: 2026-12-02 追記（既存本文不変）。
+
+## 空き
+
+- `v650`, `v652`–`v659`, `v664`（予約）, `v665`（予約）, `v668`（予約）, `v669`（予約）, `v670`（予約）
+- **次に切るなら `v671`**。
+
+## 注意
+
+- 過去に同一番号へ複数ファイルが付いた例がある（`v635_*`×2、`v636_*`×2、`v637_*`×2、`v638_*`×3、`v640_*`×2）。**新規は 1 番号 1 ファイル**とし、追補は既存ファイルへ節を足す（上書きしない）。
+- 本表は `tmp/re/` 内の裁定書のみを対象とする。`D:\re\` の probe（`v667_verify*.py` 等）は本表の対象外だが、裁定書の probe 欄に必ず列挙する。
+
+## 追記（2026-12-04）
+
+| 番号 | 主なファイル | 備考 |
+|---|---|---|
+| v677 | `v677_toggle_value_text.md` | R7: toggle/slider 値テキスト（user6）の供給元（#227） |
+| v678 | `v678_skillsmenu_rows.md` | （別レーン） |
+| v679 | `v679_wrap_rules.md` | （別レーン） |
+
+- v677 は `FUN_005c7ba0`／`FUN_005c5f00`／`FUN_005c5c30` の `push 0xFB4`（value, user6）と `push 0xFB0`（label, user2）を分離。空 Hair の値は GMST `sBald`="Bald"（v670 §3 の「空文字」を訂正）。
+
+## 追記（2026-12-07）
+
+| 番号 | 主なファイル | 備考 |
+|---|---|---|
+| v694 | `v694_hud_buttons.md` | HUD の UIButton 4 サイトは port 独自・全テクスチャ無し・塗りのみ（#234 ③） |
+| v696 | `v696_commit_path.md` | `FUN_005C28F0`（commit/close）の書き込みは 3 件のみ・外見は書かない（#211/#234） |
+| v701 | `v701_click_timing.md` | `clicked` は per-frame パルス・送出は同一フレーム。DOWN/UP のエッジ方向は [未確定]（#234 ③） |
+| v704 | `v704_duplicate_triage.md` | #032/#033/#034 の重複判定。直撃 = v610 / v559 / v562+v566。推奨 close / close / close+残項目 |
+| v702 | `v702_done_rect_marker_clip.md` | Done は `button_long.xml`(177x44) の専用 rect。原作 Done に marker 無し＝clip は port stopgap（v701 追補で DOWN/UP=UP 確定） |
+| v705 | `v705_button_template_hover.md` | marker 系=101/102/103+button_floating、texture `*_on` 系=button_long/short/xtralong、なし=button_no_background。Done の hover は button_long_on |
+| v681 | `v681_rect_alpha_border.md` | 未指定 `<alpha>` は原作 0（不可視）で port 1.0 は逆／枠厚 44 は canvas（port は device 直書き）。④ 前確認: generic 経路は**テスト専用（live 未配線）**、rect 未指定 317/439。⑤ 受入: s 倍で emulator 44→55 |
+| v706 | `v706_button_long_on_crop.md` | button_long_on = shared_button_long_on.dds 256x64、crop(0,0,176,51)、UV 0.6875/0.796875。button_floating_2/3 も marker 系 |
+| v698 | `v698_user13_writer.md` | `user13`(0xFBB enabled) の書き手 35 サイト（chargen=FUN_005C34D0 動的7/FUN_005CA010 初期化5）。無効=矢印/バー alpha 128（marker 非依存）。V-616-3 を閉じ（個数のみ [部分確定]） |
+| v697 | `v697_appearance_live_cancel.md` | 外見の live 適用と「中断で戻るか」（#211）。`[0xB3B5D8]`=commit ラッチ（読: FUN_005c2bf0/tick）。tick は player 直接書込0（menu フィールドのみ＋helper）。ctor にスナップショット無し。→ **中断で戻さない** [部分確定] |
+
+- **未収録の欠落**: 本表には `v683`〜`v696` が**未反映**（ファイルは実在: `v683_mouseover_any`/`v684_slider_drag`/`v685_description_block`/`v686_button_feedback`/`v687_skill_value_column`/`v688_scroll_marker`/`v689_esm_special_chars`/`v690_disablefade_mouseover`/`v691_appearance_apply`/`v692_classmenu_rows`/`v693_preview_face_shape`/`v694_hud_buttons`/`v696_commit_path`）。`tmp/re/v680*`/`v682*`/`v695*`/`v697*`/`v699*`/`v700*`/`v703*` は **ファイルが存在しない**（生死確認の結果・2026-12-07）。
+- v694 は XML 正典（`menus/main/hud_main_menu.xml`）＋ port ソースの読みのみ。**バイナリ命令は踏まず**、Ghidra 停止（`list_instances` = instances 0）のため EXE は md5 同定にのみ使用。
