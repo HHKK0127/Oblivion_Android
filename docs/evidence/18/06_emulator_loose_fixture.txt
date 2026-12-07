@@ -38,3 +38,10 @@ Screenshot: 05_emulator_chargen_fixture988.png
 # inside the hit rect (720, 943) selects New Game. Pre-existing UI mismatch,
 # not part of #18.
 I TitleScreen: Menu hit rect [1] 'New': x=[674.8..767.3] y=[916.1..970.1]
+
+# [訂正 2026-12-07] 上の「drawn row sits at y~792」は目視推定の誤り。
+# 07_title_menu_drawn_row.png (1920x1200 RGBA) を zlib 展開して画素解析すると、
+# メニュー文字列の暗色画素は y=930..961（center 945）。hit rect は
+# y=[916.1..970.1]（center 943.1）で、cap=30.0 と文字高 31 px も一致する。
+# 描画と矩形はずれておらず、文字タップは効く（(720,943) で New Game 成立）。
+# 起票した #233 は誤報として close した。title_screen.cpp:357-364 は正しい。
