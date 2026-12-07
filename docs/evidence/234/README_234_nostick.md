@@ -40,5 +40,5 @@
 - 実測（chargen Main `17` 基準）:
   - タブ DOWN 保持（`20`）: 5222px bbox x[384..490] y[263..342] = **107x80 = 行 marker、ページ遷移なし**。
   - タブ UP（`21`）: 103415px 626x775 = **Race ページへ遷移**。
-  - 陰性対照（`17 → 18` 行外 MOVE 保持 → `19` 離上）: `17 vs 19` = **0px（遷移なし・離上後 marker 消灯）**。保持中 `18` は marker が残る（port は MOVE を button に転送しない＝`pressed` 維持。原作は位置ベース mouseover）。
+  - 陰性対照（`17 → 18` 行外 MOVE 保持 → `19` 離上）: `17 vs 19` = **0px（遷移なし・離上後 marker 消灯）**。保持中 `18` は marker が残る（port は MOVE を button に転送しない＝`pressed` 維持。原作は位置ベース mouseover）。**→ t#230（tsumugi `#230`。旧 ai-todo `#230`＝ラベル色＝tsumugi `#51` とは別。押下中に行外へ出ても marker が消えない、優先 low）**。
 - **注意: Done は UP でコミットし chargen が閉じる**。1 run で Done を叩くと以降の撮影は in-game になる。Done を使う run は、次の撮影の前に chargen を開き直すこと（`15`/`16` がこれで in-game になった）。
