@@ -32,3 +32,13 @@
 - `v702`/`v705`/`v706`: 原作 Done は marker ではなく `button_long_on`（`shared_button_long_on.dds` 256x64、描画域 174x46、src crop (0,0,176,51)、**無クリップ**）。
 - 実装: Done の `setMarkerTexture` を外し `setHoverOverlay(doneHoverTex,176,51)`（無クリップ）に。marker 経路の clip は据え置き。
 - 実測（`04_done_downhold` − `01_main_nopress`）: **n=10852 / bbox x[529..745] y[983..1040] = 217x58 device**（旧 marker は 106x37）。幅 217=174 canvas×1.25、Done 下端 1037.5 を約 2.5 device 超える（＝**はみ出しが正典**）。
+
+## #225: タブ遷移は UP 発火 — 2026-12-07 / APK fb6421a5
+
+- 原作のクリックは UP（v701: `0x5823B1 57` / `call 0x4031E0` mode=2 / `0x58251B cmp [esp+0x48]`）。
+- 実装: `renderer.cpp` の DOWN では押下のみ（marker 表示）、UP で**離上がボタン内のときだけ** `handleClick`。
+- 実測（chargen Main `17` 基準）:
+  - タブ DOWN 保持（`20`）: 5222px bbox x[384..490] y[263..342] = **107x80 = 行 marker、ページ遷移なし**。
+  - タブ UP（`21`）: 103415px 626x775 = **Race ページへ遷移**。
+  - 陰性対照（`17 → 18` 行外 MOVE 保持 → `19` 離上）: `17 vs 19` = **0px（遷移なし・離上後 marker 消灯）**。保持中 `18` は marker が残る（port は MOVE を button に転送しない＝`pressed` 維持。原作は位置ベース mouseover）。
+- **注意: Done は UP でコミットし chargen が閉じる**。1 run で Done を叩くと以降の撮影は in-game になる。Done を使う run は、次の撮影の前に chargen を開き直すこと（`15`/`16` がこれで in-game になった）。
