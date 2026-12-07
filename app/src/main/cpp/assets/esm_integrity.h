@@ -94,15 +94,26 @@ inline bool walkRecordsComplete(const uint8_t* data, std::size_t size) {
         }
         const uint8_t* h = data + pos;
         if (isGroupTag(h)) {
+            // GRUP: groupSize INCLUDES its own 20-byte header, so the whole
+            // region advances by groupSize alone. This is deliberately
+            // asymmetric with the record branch below - the format defines the
+            // two sizes differently (a record's dataSize is the payload after
+            // the header; a group's groupSize is the entire group). Do not
+            // "unify" the two advances into 20 + size: that overshoots every
+            // group by 20 bytes and breaks the real Oblivion.esm.
             const std::size_t groupSize = readU32le(h + 4);
-            // groupSize counts the header, and its u32 value cannot overflow a
-            // 64-bit size_t. A group smaller than its header, or one that runs
-            // past the buffer (a cut inside the group), is incomplete.
+            // groupSize is a u32 read from disk, so it cannot overflow size_t.
+            // Below 20 it cannot even cover its own header (and 0 would not
+            // advance the loop); over `remaining` the file was cut inside the
+            // group. Either way the plugin is incomplete.
             if (groupSize < kGrupHeaderSize || groupSize > remaining) {
                 return false;
             }
             pos += groupSize;
         } else {
+            // Record: dataSize is the on-disk payload size after the 20-byte
+            // header, so the element occupies 20 + dataSize. The asymmetry with
+            // the GRUP branch above is a property of the format, not a bug.
             const std::size_t dataSize = readU32le(h + 4);
             // Compare before adding so 20 + dataSize cannot wrap on 32-bit.
             if (dataSize > remaining - kRecordHeaderSize) {

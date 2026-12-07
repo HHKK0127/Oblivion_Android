@@ -283,6 +283,22 @@ bool EsmIntegrityTests::runAllTests() {
                " exclusive=" + std::to_string(exclusive.size()));
     }
 
+    // 14. An empty GRUP (groupSize == 20, its header alone) that ends at EOF
+    //     is accepted. This pins the asymmetry between the two branches: the
+    //     group advances by groupSize alone, so it lands exactly at the end.
+    //     If the record rule (20 + size) were applied to the group, the walk
+    //     would overshoot by 20 and reject. Together with "advance 24 instead
+    //     of 20 for records" this locks both directions.
+    {
+        Bytes b;
+        appendRecord(b, "TES4", 0);
+        Bytes empty;
+        appendGroup(b, 0u, 0u, empty);
+        record("empty group at EOF accepted",
+               b.size() == 40 && walkRecordsComplete(b.data(), b.size()),
+               "size=" + std::to_string(b.size()));
+    }
+
     const auto t1 = std::chrono::high_resolution_clock::now();
     const float ms = std::chrono::duration<float, std::milli>(t1 - t0).count();
     if (!results.empty()) results.back().durationMs = ms;
