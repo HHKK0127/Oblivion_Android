@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 3108872cdea678357a5ebba3497a54d4ab66e8e4 -->
+<!-- hash: b0d738c8ede694961bbf4a5eb747a3006f989945 -->
 
 ## todo
 
@@ -10,8 +10,6 @@
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
-- [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
-  > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 - [ ] `#006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
   > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
 - [ ] `#007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
@@ -40,8 +38,6 @@
   > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
 - [ ] `#020` 【作製・中優先】V-653-1 本体: Panel chargen の「変更なし」判定は原作の保存名 [0xB39440] と比較する（spec §10.3）が、port は比較相手を空文字で代用している（renderer.cpp の se
   > ai-todo:#180  tCurrentName(std::string())）。[0xB39440] の設定元（何がいつ書くか）を確定し、代用を正典に置き換える。
-- [ ] `#021` 【RE レーン依頼・中優先】chargen race 適用の残点（V-664-2/V-664-3）。
-  > ai-todo:#179  (1) RACE `ATTR`（16B）のレイアウト確定: 8 属性ぶんの値（30-50）を含むと見られるが、8×int16 で各値が同バイト重複に見え 2 スロットだけ相違（Oblivion.esm 実測: Imperial ATTR=`28281e1e282832322828281e1e283232`、Orc=`2d1e32231e321e322d282d231e321932`）。(2) プレイヤー HP の導出元（RACE に starting-health フィールドが無い。Endurance 由来か）と真の chargen base 値（属性 30 か 40 か）。根拠: port の `decodeRace` は ATTR/health 未パース＝`RaceData.attr*`/`startingHealth` は常に 0（`esm_reader.cpp:1860`）、spec §10.5/§10.8、RE_EXE_REPORT §46.1（name table 0x00B0A1A8）。対象 md5 cdd2f0c5eff198d4f26b7b5b54ce4930。     `#在庫:RE`
 - [ ] `#022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
   > ai-todo:#178  【証拠】emulator-5554 で `docs/smoke-tests/newgame.sh` を実行。タイトルの `Menu hit rect [1] 'New'` 中央 (485,682) をタップ → `Menu selection: New Game` 確認 → 約 13 秒後に `Process com.example.oblivion (pid 7948) has died: fg TOP`。【tombstone_24（15:30:20）】`signal 6 (SIGABRT)` / `Abort message: terminating due to uncaught exception of type std::__ndk1::bad_weak_ptr`。backtrace: `Renderer::render` → `Renderer::setChargenUi(ChargenUi::Panel)` → `RaceSexPanel::instantiate(TextRenderer*)+953` → `UIComponent::addChild(std::shared_ptr<UIComponent>)+242` → `__cxa_throw` → `abort`。tombstone_23（15:23）も同一。【原因】`UIComponent : public std::enable_shared_from_this<UIComponent>`（ui_component.h:80）で、`addChild` が `child->setParent(shared_from_this())` を呼ぶが、`RaceSexPanel` は `std::unique_ptr<RaceSexPanel> raceSexPanel;`（renderer.h:143）＋`std::make_unique<RaceSexPanel>()`（renderer.cpp:8943）で所有されているため `shared_from_this()` が `std::bad_weak_ptr` を投げ、未捕捉で abort。【修正案】(a) 直ちに解消: `raceSexPanel` を `std::shared_ptr` にし `std::make_shared<RaceSexPanel>()` で作る（2 行）。(b) 本質: `UIComponent` の親を非所有ポインタ（`UIComponent* parent_`）へ変え、`enable_shared_from_this` 依存を外す（renderer.h は 17 個の UI を unique_ptr で持つため同型の罠が残る）。【影響】chargen が描画されないため golden 採取は不能（`--update` を実行していたら Android ランチャー画面を golden に焼いていた）。
 - [ ] `#023` 【RE レーン依頼・中優先】Race ページの説明文本体（選択種族の DESC）の供給元と流し込み先 trait。
@@ -101,12 +97,19 @@
 - [ ] `#232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
 
+## in_progress
+
+- [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
+  > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
+
 ## done
 
 - [x] `#001` #239 【作製・中優先】MainActivity を exported="true" にする。
   > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
 - [x] `#018` 【作製・高優先】loose ESM の完全性を構造で検証する（settle の時間依存を外す）
   > ai-todo:#186  1 Hz の maybeRetryGameDataLoad が cp 途中のファイルを開くと tellg() の部分サイズで read 成功→gameDataLoaded_=true で固定され、二度と読み直さない。実測 2026-11-25 (emulator-5554): push 277,504,985B の Oblivion.esm を後置き→ [OK] Extracted Oblivion.esm (148,828,160 bytes)（部分）→ Loading 1855 cells (0 worldspaces, main=0x00000000)。対策案: サイズ安定待ち（連続同サイズ）／一時ファイル+.tmp→rename／期待サイズ照合。app/src/main/cpp/assets/asset_manager.cpp:196-212。
+- [x] `#021` 【RE レーン依頼・中優先】chargen race 適用の残点（V-664-2/V-664-3）。
+  > ai-todo:#179  (1) RACE `ATTR`（16B）のレイアウト確定: 8 属性ぶんの値（30-50）を含むと見られるが、8×int16 で各値が同バイト重複に見え 2 スロットだけ相違（Oblivion.esm 実測: Imperial ATTR=`28281e1e282832322828281e1e283232`、Orc=`2d1e32231e321e322d282d231e321932`）。(2) プレイヤー HP の導出元（RACE に starting-health フィールドが無い。Endurance 由来か）と真の chargen base 値（属性 30 か 40 か）。根拠: port の `decodeRace` は ATTR/health 未パース＝`RaceData.attr*`/`startingHealth` は常に 0（`esm_reader.cpp:1860`）、spec §10.5/§10.8、RE_EXE_REPORT §46.1（name table 0x00B0A1A8）。対象 md5 cdd2f0c5eff198d4f26b7b5b54ce4930。     `#在庫:RE`
 - [x] `#225` 【作製・中優先】chargen タブ行の遷移を DOWN から UP に寄せる（原作 clicked は離上系）
   > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
 - [x] `#228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）

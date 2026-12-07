@@ -79,7 +79,22 @@
 - **tail を踏む速いタップ**（<120 ms）の実測ログ／スクショ（tail の可視挙動・「marker 以外の描画」）。
 - 「離上後 tail」という表現自体、コードの tail（DOWN 起点）と一致しない。指示の語と実装の差は要統一。
 
+## 追補（2026-12-08）— 短タップで tail を測る試行 `[未確定]`
+
+- 目的: tail は DOWN 起点 120 ms。3.5 s 長押しでは効かないため、**短タップ**で「離上後に marker が残るか・何 ms か」を測る。
+- 実機: `emulator-5554`（1920x1200）。chargen Main を表示（タブ Race/Face/Hair ＋ Eyes/Age/Complexion/Done）。
+- 手順と結果 `[確定(実行)]`:
+  - **40 ms 指定タップ**（`input swipe 424 283 424 283 40`、Race タブ想定座標）→ 実測 **DOWN 23:39:31.911 → UP 32.007 = 96 ms**（タッチは受理）。tail は DOWN+120ms＝**UP+24ms**。
+  - **screenrecord**（`--time-limit 3 --bit-rate 8000000`）→ pull した mp4 は **3232 B・`Video: none`**（映像ストリーム無し）＝**空動画**。frame 抽出不可（`imageio-ffmpeg` でも "Output file does not contain any stream"）。
+  - **保持撮影**（`motionevent DOWN` → screencap → `UP`）: screencap 遅延で保持が **2022 ms**（DOWN 23:41:00.110 → UP 23:41:02.132）。`base.png` と `hold.png`/`after.png` は **完全同一**（閾値 40 で差分 nz=0）。
+- 判定:
+  - **離上後 tail（~24 ms）は screencap 遅延（~1.6 s）では捕捉不能**。screenrecord は当 emulator で空動画を返し frame 単位の実測不可。→ **U-4 相当の frame 実測は [未確定]**（当環境の計測器不足）。
+  - タブ行（Race 424,283）で **2 s 保持しても marker の画素差 0**（#225 の tab marker bbox x[384..490] y[263..342] 域と重なる座標だが差なし）。現行 emulator のビルド（別レーンが #234 ⑤/v695 を進行中の可能性）でタブが marker を出さない、または座標/当たり帯がずれている疑い。→ [未確定]。
+- 陰性対照: `base` vs `hold`（2 s 保持）= **差分 0**。→ 「押下中に marker が出る」ことすら当座標では観測できず（#225 の別ビルド証拠と不一致）。
+- 未確定: ①離上後 tail の実 ms（計測器: screenrecord が使える環境 or 高速 screencap が要る）、②現行ビルドのタブ marker の有無（#225 証拠との差）。
+
 ## 来歴
 
 - 2026-12-07 起票。`docs/evidence/234/logcat-234-b.txt`（汎用 logcat）＋ `ui_button.cpp/.h` の読み。新規 probe 無し（ログとコードのみ）。数値は原文のまま（touch は `.fff` 秒、EGL は avg/min/max/count）。
-- 効くチケット: **#234 ③**（押下 marker）・**t#228**（Done marker）。tail の可視検証は速いタップ撮影（別 capture）が必要。
+- 2026-12-08 追補: 短タップ（96 ms）＋ screenrecord（空動画）＋保持 screencap（差分 0）。frame 実測は計測器不足で [未確定]。
+- 効くチケット: **#234 ③**（押下 marker）・**t#228**（Done marker）。tail の可視検証は速いタップを撮れる環境（screenrecord が動く端末）が必要。
