@@ -38,11 +38,7 @@ UIButton::UIButton(const std::string& name)
       enabled(true),
       pressed(false),
       hovered(false),
-      // #234 item 3: the shared fill default is OFF (alpha 0). The original
-      // button row (race_sex_menu.xml template 101) is blank; its feedback is
-      // the press marker, not a fill. setNormalColor()/setBackgroundColor()
-      // stay as the seam for screens that set their own fill.
-      normalColor(0.25f, 0.25f, 0.3f, 0.0f),
+      normalColor(0.25f, 0.25f, 0.3f, 0.9f),
       pressedColor(0.15f, 0.15f, 0.18f, 1.0f),
       hoverColor(0.35f, 0.35f, 0.4f, 0.95f),
       disabledColor(0.15f, 0.15f, 0.15f, 0.5f),

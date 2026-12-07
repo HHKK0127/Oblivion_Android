@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 512b786ff7fc04469149ea4f3f515275f63b4648 -->
+<!-- hash: ba83f7769d7607099b22e35b8e387c305fcce86a -->
 
 ## todo
 
@@ -100,8 +100,6 @@
   > port 側の負債（tsumugi の backlog ではない）。host テストは `ui_button.cpp` をリンクしておらず、足すと `text_renderer.cpp`（`getTextWidth`/`getGlyphBearingX`/`getGlyphHeight`/`getGlyphOffsetY`/`renderText`）を要求 → 現行 stub は `stubs/GLES3/gl3.h` に `GL_R8`/`GL_RED`/`GL_UNPACK_ALIGNMENT`/`glPixelStorei`/`glTexSubImage2D` が無く、`android/asset_manager.h` に `AAsset_getBuffer` が無いためコンパイル不能。結果として `UIButton::onTouchDown`→`isPressed()` のようなウィジェット単位の host テストが書けない（③ で踏んだ）。対応: `tools/host_tests/run_host_tests.sh` の SOURCES に `ui_button.cpp`/`text_renderer.cpp` を追加し、GL/asset stub を拡張する。ゲート変更なので別コミット・要承認。
 - [ ] `#225` 【作製・中優先】chargen タブ行の遷移を DOWN から UP に寄せる（原作 clicked は離上系）
   > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
-- [ ] `#226` test hook - replace the const_cast probe with a real seam once the
-  - app/src/main/cpp/tests/race_sex_panel_tests.cpp:373
 
 ## in_progress
 
@@ -126,6 +124,8 @@
   > ai-todo:#207  原作の race_template_toggle は left/_right の細い矢印矩形で ±1 を判定するが、port は pane_local_x >= row_width*0.5 で判定するため、行の中央（値表示の上）を叩いても値が変わる。矢印矩形の座標（race_template_toggle_left/_right の x/width）を XML から実測して合わせる。#206（min/max 供給と適用先）とは独立。
 - [x] `#054` 【作製・中優先】Panel の race 名が描画されない: パネル Main で Player/Race/Face/Hair のラベルは出るが、種族名（ESM 由来）がプレースホルダのまま描画されない。
   > ai-todo:#182  BSA とは無関係（run 2 でも直らない）。実機スクショ artifacts/161-with-panel.png で確認。独立した描画欠陥。
+- [x] `#226` test hook - replace the const_cast probe with a real seam once the
+  - app/src/main/cpp/tests/race_sex_panel_tests.cpp:373
 
 ## archived
 
