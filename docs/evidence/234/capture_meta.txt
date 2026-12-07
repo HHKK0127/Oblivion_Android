@@ -1,6 +1,6 @@
 single-run: yes (only this script touched the device)
 apk: /mnt/c/Users/hiroki.kogarumai/Oblivion_Android/app/build/outputs/apk/debug/app-debug.apk
-apk_sha256: 087ed6e1c38a3ea84c94dbba848aa8841054a950be77a39faba7c26beb896a03
+apk_sha256: 7bb09f4d66ed4d1b67a86a43bf3f96e8d71eb3026a4695ebc583a25cd92fb8bf
 script: /tmp/opencode/capture_234b.sh
 script_sha256: 8d68eab8bc792eeceb03841b22fc6022eb077a69cb0f0788915b0f29a865bdc8
 wm size: Physical size: 1920x1200
@@ -8,16 +8,5 @@ wm density: Physical density: 240
 Done device rect: x[528.75..750] y[982.5..1037.5] (DONE_X=323 DONE_Y=591 W=177 H=44, s=1.25, panelOrigin (125,243.75)) -> centre (639,1010)
 Race row label centre (measured): (437,285); Hair row (434,519)
 --- arrival markers in logcat (chargen start) ---
-12-07 04:46:15.097 I/Renderer( 6760): Game started! Opening character creation (Panel, experimental).
+12-07 05:16:38.850 I/Renderer( 7752): Game started! Opening character creation (Panel, experimental).
 (NOTE: no per-page LOGI exists in the chargen path; arrival judged from the screenshots)
---- other-screen regression check (Unit B: fill default off) ---
-screen_title.png    : title menu (Continue/New/Load/Options/Credits/Exit) all filled
-screen_settings.png : Options overlay (Return/GamePlay/Video/Audio/Controls)
-screen_hud.png      : in-game HUD (F1-F4 quick slots, ATK/BLK/MAG, hotbar 0-9)
-code proof: setMarkerTexture() is only called in race_sex_panel_instantiator.cpp,
-  so updateVisualState()'s marker branch cannot affect any other screen; every
-  non-chargen UIButton calls setNormalColor() (renderer.cpp 334/367/389/466,
-  launcher_screen.cpp 120/415/487/592/633/647/743, settings_ui.cpp 94,
-  spell_selection_panel.cpp 86, title_screen.cpp 228).
-spell panel: not captured (MAG tap did not reach the callback in this build);
-  code-covered above.
