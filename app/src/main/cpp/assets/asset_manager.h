@@ -5,6 +5,7 @@
 #include "bsa_reader.h"
 #include "esm_reader.h"
 #include "plugin_list.h"
+#include "esm_integrity.h"
 #include "../geometry/mesh.h"
 #include "../geometry/material.h"
 #include <memory>
@@ -139,7 +140,7 @@ private:
     // LOOSE_ESM_STABLE_MS before the bytes are read, and a plugin whose size
     // did not change after a failed parse is not read again until the file is
     // touched (so a corrupt copy does not turn the 1 Hz retry into an I/O loop).
-    static constexpr long long LOOSE_ESM_STABLE_MS = 1500;
+    static constexpr long long LOOSE_ESM_STABLE_MS = kLooseEsmStableMs;
     mutable long long m_looseEsmSize = -1;
     mutable long long m_looseEsmMtime = 0;
     mutable long long m_looseEsmSeenAtMs = 0;

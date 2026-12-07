@@ -291,6 +291,7 @@ SOURCES=(
   app/src/main/cpp/dialogue/topic_resolver.cpp
   app/src/main/cpp/tests/player_character_state_tests.cpp
   app/src/main/cpp/tests/dds_upload_tests.cpp
+  app/src/main/cpp/tests/esm_integrity_tests.cpp
   app/src/main/cpp/game/player_character_state.cpp
   app/src/main/cpp/ui/xml_parser.cpp
   app/src/main/cpp/ui/menu_xml_interpreter.cpp

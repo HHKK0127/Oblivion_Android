@@ -268,17 +268,19 @@ bool AssetManager::extractEsmFromArchive(const std::string& esmName,
                      searchPath.c_str(), size);
                 return false;
             }
-            if (size != m_looseEsmSize || mtime != m_looseEsmMtime) {
+            const bool changed = (size != m_looseEsmSize || mtime != m_looseEsmMtime);
+            const long long elapsedMs = changed ? 0 : (nowMs - m_looseEsmSeenAtMs);
+            if (changed) {
                 m_looseEsmSize = size;
                 m_looseEsmMtime = mtime;
                 m_looseEsmSeenAtMs = nowMs;
-                m_looseEsmPending = true;
-                LOGI("Loose plugin %s is %lld bytes; waiting %lld ms for it to settle",
-                     searchPath.c_str(), size, static_cast<long long>(LOOSE_ESM_STABLE_MS));
-                return false;
             }
-            if (nowMs - m_looseEsmSeenAtMs < LOOSE_ESM_STABLE_MS) {
+            if (!isStableStat(m_looseEsmSize, m_looseEsmMtime, size, mtime, elapsedMs)) {
                 m_looseEsmPending = true;
+                if (changed) {
+                    LOGI("Loose plugin %s is %lld bytes; waiting %lld ms for it to settle",
+                         searchPath.c_str(), size, static_cast<long long>(LOOSE_ESM_STABLE_MS));
+                }
                 return false;
             }
 
@@ -304,6 +306,23 @@ bool AssetManager::extractEsmFromArchive(const std::string& esmName,
                             out.clear();
                             m_rejectedEsmSize = size;
                             m_rejectedEsmMtime = mtime;
+                            return false;
+                        }
+                        // #18: a copy that paused past the settle window can look
+                        // stable at a partial size, and hasTes4Header() only reads
+                        // the head. An ESM is self-describing, so walk every
+                        // record/GRUP and require them to fill the buffer exactly;
+                        // a truncated tail fails here. Treat that like "not ready
+                        // yet" (retry), not "no game data", because the copy may
+                        // still resume. The rejected memo keeps an unchanged,
+                        // incomplete file from being re-read every settle window.
+                        if (!walkRecordsComplete(out.data(), out.size())) {
+                            LOGE("Loose plugin %s is structurally incomplete (%zu bytes); waiting for the copy to finish",
+                                 searchPath.c_str(), out.size());
+                            out.clear();
+                            m_rejectedEsmSize = size;
+                            m_rejectedEsmMtime = mtime;
+                            m_looseEsmPending = true;
                             return false;
                         }
                         LOGD("Loaded ESM from file: %s (%zu bytes)", fullPath.c_str(), out.size());

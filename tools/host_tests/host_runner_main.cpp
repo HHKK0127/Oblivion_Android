@@ -39,6 +39,7 @@
 #include "tests/topic_resolve_tests.h"
 #include "tests/player_character_state_tests.h"
 #include "tests/dds_upload_tests.h"
+#include "tests/esm_integrity_tests.h"
 #include "tests/fader_slot_array_tests.h"
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
@@ -293,6 +294,14 @@ int main() {
             DdsUploadTests t;
             const bool ok = t.runAllTests();
             runSuite("DdsUploadTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // Loose-plugin structural completeness (#18): the settle time gate
+            // and the record/GRUP walk that rejects a truncated tail.
+            EsmIntegrityTests t;
+            const bool ok = t.runAllTests();
+            runSuite("EsmIntegrityTests", ok, t.getSummary(), failed);
         }
 
         {
