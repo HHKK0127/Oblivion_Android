@@ -27,12 +27,16 @@
         </activity>
 
         <!-- Java MainActivity + GLSurfaceView で OpenGL ES 3.0 レンダリング -->
+        <!-- exported="true" (#239): adb 直起動 (am start -n com.example.oblivion/.MainActivity)
+             を可能にする。intent-filter は無いのでランチャーには出ず、外部アプリ/adb からの
+             明示起動だけが通る。launchMode は未指定 (standard) のため、繰り返し起動すると
+             インスタンスが積まれる点は既知。 -->
         <activity
             android:name=".MainActivity"
             android:label="@string/app_name"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="landscape"
-            android:exported="false">
+            android:exported="true">
         </activity>
     </application>
 

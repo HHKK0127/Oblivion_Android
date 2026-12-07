@@ -1,0 +1,9 @@
+$ aapt2 dump xmltree app/build/outputs/apk/debug/app-debug.apk --file AndroidManifest.xml
+          E: activity (line=56)
+            A: android:label(0x01010001)=@0x7f0f001c
+            A: android:name(0x01010003)="com.example.oblivion.MainActivity"
+            A: android:exported(0x01010010)=true
+            A: android:screenOrientation(0x0101001e)=0
+            A: android:configChanges(0x0101001f)=0x000004a0
+
+APK: app/build/outputs/apk/debug/app-debug.apk 251595765 bytes 19:28:00

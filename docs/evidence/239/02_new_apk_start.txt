@@ -1,0 +1,28 @@
+2026-12-07 Fire HD 10 G0011K0602760BPN (API 28) after installing the new debug APK
+(AndroidManifest.xml MainActivity android:exported="true", no <intent-filter>)
+
+$ adb -s G0011K0602760BPN install -r C:\...\app\build\outputs\apk\debug\app-debug.apk
+Performing Streamed Install
+Success
+real 0m23.076s
+
+$ adb -s G0011K0602760BPN shell am force-stop com.example.oblivion
+$ adb -s G0011K0602760BPN shell am start -n com.example.oblivion/.MainActivity
+Starting: Intent { cmp=com.example.oblivion/.MainActivity }
+(no SecurityException; Start proc 11450:com.example.oblivion for activity .MainActivity)
+
+$ adb -s G0011K0602760BPN shell dumpsys activity activities | grep -i ResumedActivity
+  ResumedActivity: ActivityRecord{9d7d2e6 u0 com.example.oblivion/.MainActivity t38}
+
+# The display was asleep, which is why mCurrentFocus stayed on StatusBar:
+$ adb -s G0011K0602760BPN shell dumpsys power | grep mWakefulness
+  mWakefulness=Asleep
+$ adb -s G0011K0602760BPN shell input keyevent KEYCODE_WAKEUP
+$ adb -s G0011K0602760BPN shell wm dismiss-keyguard
+$ adb -s G0011K0602760BPN shell dumpsys power | grep mWakefulness
+  mWakefulness=Awake
+$ adb -s G0011K0602760BPN shell dumpsys window | grep -iE 'mCurrentFocus|mFocusedApp'
+    mFocusedApp=Token{70b1027 ActivityRecord{9d7d2e6 u0 com.example.oblivion/.MainActivity t38}}
+  mCurrentFocus=Window{7d2b15 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+
+Screenshot: 03_main_activity_title.png (title screen rendered).

@@ -1,0 +1,18 @@
+2026-12-07 Fire HD 10 G0011K0602760BPN (ro.build.version.sdk=28, Android 9)
+installed before this run: versionCode=1000 versionName=0.1.0 (exported=false)
+
+$ adb -s G0011K0602760BPN shell dumpsys window | grep -i mCurrentFocus
+  mCurrentFocus=Window{f65d84 u0 StatusBar}
+
+$ adb -s G0011K0602760BPN shell am force-stop com.example.oblivion
+$ adb -s G0011K0602760BPN shell am start -n com.example.oblivion/.MainActivity
+Starting: Intent { cmp=com.example.oblivion/.MainActivity }
+Security exception: Permission Denial: starting Intent { flg=0x10000000 cmp=com.example.oblivion/.MainActivity } from null (pid=11211, uid=2000) not exported from uid 10324
+
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.example.oblivion/.MainActivity } from null (pid=11211, uid=2000) not exported from uid 10324
+	at com.android.server.am.ActivityStackSupervisor.checkStartAnyActivityPermission(ActivityStackSupervisor.java:1824)
+	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:732)
+	...
+
+$ adb -s G0011K0602760BPN shell dumpsys window | grep -i mCurrentFocus
+  mCurrentFocus=Window{f65d84 u0 StatusBar}
