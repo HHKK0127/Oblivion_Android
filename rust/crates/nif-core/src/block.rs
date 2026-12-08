@@ -169,6 +169,15 @@ pub struct RigidBodyInfo {
     pub collision_group: u32,
     pub collision_filter: u32,
     pub is_trigger: bool,
+    /// `bhkRigidBodyCInfo` Collision Response byte (on-disk u8, early in the
+    /// record). Kept so the oracle can compare a scalar the old reader skipped.
+    pub collision_response: u8,
+    /// Linear / Angular Damping and the max velocities, read from the same
+    /// 196-byte block. The old reader skipped them; the oracle compares them now.
+    pub linear_damping: f32,
+    pub angular_damping: f32,
+    pub max_linear_velocity: f32,
+    pub max_angular_velocity: f32,
 }
 
 impl Default for RigidBodyInfo {
@@ -185,6 +194,11 @@ impl Default for RigidBodyInfo {
             collision_group: 0,
             collision_filter: 0,
             is_trigger: false,
+            collision_response: 0,
+            linear_damping: 0.0,
+            angular_damping: 0.0,
+            max_linear_velocity: 0.0,
+            max_angular_velocity: 0.0,
         }
     }
 }
@@ -719,7 +733,7 @@ impl<'a> BlockReader<'a> {
         self.r.skip(4); // Unused 01
         self.r.skip(4); // Havok Filter (duplicate)
         self.r.skip(4); // Unused 02
-        self.r.u8(); // Collision Response
+        info.collision_response = self.r.u8(); // Collision Response
         self.r.skip(1); // Unused 03
         self.r.skip(2); // Process Contact Callback Delay
         self.r.skip(4); // Unused 04
@@ -732,12 +746,12 @@ impl<'a> BlockReader<'a> {
         self.r.skip(16); // Center (hkVector4)
 
         info.mass = self.r.f32();
-        self.r.f32(); // Linear Damping
-        self.r.f32(); // Angular Damping
+        info.linear_damping = self.r.f32();
+        info.angular_damping = self.r.f32();
         info.friction = self.r.f32();
         info.restitution = self.r.f32();
-        self.r.f32(); // Max Linear Velocity
-        self.r.f32(); // Max Angular Velocity
+        info.max_linear_velocity = self.r.f32();
+        info.max_angular_velocity = self.r.f32();
         self.r.f32(); // Penetration Depth
         self.r.u8(); // Motion System
         self.r.u8(); // Deactivator Type

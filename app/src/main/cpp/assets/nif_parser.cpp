@@ -143,6 +143,11 @@ RigidBodyInfo convertBody(const nif_rigid_body& b) {
     info.collisionGroup = b.collision_group;
     info.collisionFilter = b.collision_filter;
     info.isTrigger = b.is_trigger != 0;
+    info.collisionResponse = b.collision_response;
+    info.linearDamping = b.linear_damping;
+    info.angularDamping = b.angular_damping;
+    info.maxLinearVelocity = b.max_linear_velocity;
+    info.maxAngularVelocity = b.max_angular_velocity;
     return info;
 }
 

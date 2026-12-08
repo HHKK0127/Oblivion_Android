@@ -35,6 +35,9 @@ rigid_body rotation=1 0 0 0 1 0 0 0 1
 rigid_body translation=3.3560946 3.47764683 3.13851881
 rigid_body scale=1
 rigid_body collision_group=0x00000004 collision_filter=0x00000000 is_trigger=0
+rigid_body collision_response=0x01
+rigid_body damping=0.100000001 0.0500000007
+rigid_body max_velocity=10000 31.4159012
 nodes=25
 node[0] name=ApparatusAlembicNovice type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

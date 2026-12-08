@@ -218,6 +218,11 @@ typedef struct nif_rigid_body {
     uint32_t collision_group;
     uint32_t collision_filter;
     uint32_t is_trigger;
+    uint32_t collision_response;
+    float linear_damping;
+    float angular_damping;
+    float max_linear_velocity;
+    float max_angular_velocity;
 } nif_rigid_body;
 
 /* One decoded Havok shape. `type` carries the CollisionShapeType numbering
@@ -257,7 +262,7 @@ typedef struct nif_collision_object {
  * 32-bit ones do not. */
 NIF_FFI_STATIC_ASSERT(sizeof(nif_skin_vertex_weight) == 8, nif_ffi_skin_vertex_weight_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_packed_weight) == 24, nif_ffi_packed_weight_size);
-NIF_FFI_STATIC_ASSERT(sizeof(nif_rigid_body) == 100, nif_ffi_rigid_body_size);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_rigid_body) == 120, nif_ffi_rigid_body_size);
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
 NIF_FFI_STATIC_ASSERT(sizeof(nif_skin_instance) == 24, nif_ffi_skin_instance_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_bone_data) == 64, nif_ffi_bone_data_size);
@@ -266,8 +271,8 @@ NIF_FFI_STATIC_ASSERT(sizeof(nif_partition) == 56, nif_ffi_partition_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_skin_partition) == 24, nif_ffi_skin_partition_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_shape) == 112, nif_ffi_shape_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_shape, vertices) == 40, nif_ffi_shape_vertices_offset);
-NIF_FFI_STATIC_ASSERT(sizeof(nif_collision_object) == 224, nif_ffi_collision_object_size);
-NIF_FFI_STATIC_ASSERT(offsetof(nif_collision_object, shape) == 112,
+NIF_FFI_STATIC_ASSERT(sizeof(nif_collision_object) == 240, nif_ffi_collision_object_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_collision_object, shape) == 128,
                       nif_ffi_collision_object_shape_offset);
 #else
 NIF_FFI_STATIC_ASSERT(sizeof(nif_skin_instance) == 20, nif_ffi_skin_instance_size);
@@ -277,8 +282,8 @@ NIF_FFI_STATIC_ASSERT(sizeof(nif_partition) == 32, nif_ffi_partition_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_skin_partition) == 16, nif_ffi_skin_partition_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_shape) == 80, nif_ffi_shape_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_shape, vertices) == 40, nif_ffi_shape_vertices_offset);
-NIF_FFI_STATIC_ASSERT(sizeof(nif_collision_object) == 188, nif_ffi_collision_object_size);
-NIF_FFI_STATIC_ASSERT(offsetof(nif_collision_object, shape) == 108,
+NIF_FFI_STATIC_ASSERT(sizeof(nif_collision_object) == 208, nif_ffi_collision_object_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_collision_object, shape) == 128,
                       nif_ffi_collision_object_shape_offset);
 #endif
 

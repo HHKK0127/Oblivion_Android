@@ -62,6 +62,9 @@ rigid_body rotation=1 0 0 0 1 0 0 0 1
 rigid_body translation=-4.38544774e-08 1.00490172e-06 11.9170294
 rigid_body scale=1
 rigid_body collision_group=0x00000000 collision_filter=0x00000000 is_trigger=0
+rigid_body collision_response=0x01
+rigid_body damping=20 0.00999999978
+rigid_body max_velocity=1000 0.00999999978
 nodes=415
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSBound typeIdx=1 parent=-1 children=0 hasGeom=0

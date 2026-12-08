@@ -33,6 +33,9 @@ rigid_body rotation=1 0 0 0 1 0 0 0 1
 rigid_body translation=-0.00326146837 0.0140312901 3.0786581
 rigid_body scale=1
 rigid_body collision_group=0x00000001 collision_filter=0x00000000 is_trigger=0
+rigid_body collision_response=0x01
+rigid_body damping=0 0
+rigid_body max_velocity=0 0
 nodes=28
 node[0] name=ShrineSacrificeAltarTagged01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

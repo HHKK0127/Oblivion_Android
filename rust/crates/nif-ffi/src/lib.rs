@@ -287,6 +287,11 @@ pub struct NifRigidBody {
     pub collision_group: u32,
     pub collision_filter: u32,
     pub is_trigger: u32,
+    pub collision_response: u32,
+    pub linear_damping: f32,
+    pub angular_damping: f32,
+    pub max_linear_velocity: f32,
+    pub max_angular_velocity: f32,
 }
 
 /// One decoded Havok shape; `shape_type` carries the `CollisionShapeType`
@@ -402,7 +407,7 @@ const _: () = assert!(size_of::<NifSkinVertexWeight>() == 8);
 const _: () = assert!(offset_of!(NifSkinVertexWeight, weight) == 4);
 const _: () = assert!(size_of::<NifPackedWeight>() == 24);
 const _: () = assert!(offset_of!(NifPackedWeight, weights) == 8);
-const _: () = assert!(size_of::<NifRigidBody>() == 100);
+const _: () = assert!(size_of::<NifRigidBody>() == 120);
 const _: () = assert!(align_of::<NifRigidBody>() == 4);
 const _: () = assert!(
     size_of::<NifSkinInstance>()
@@ -450,18 +455,12 @@ const _: () = assert!(offset_of!(NifShape, vertices) == 40);
 const _: () = assert!(
     size_of::<NifCollisionObject>()
         == match size_of::<*const u8>() {
-            8 => 224,
-            _ => 188,
+            8 => 240,
+            _ => 208,
         }
 );
 const _: () = assert!(offset_of!(NifCollisionObject, body) == 8);
-const _: () = assert!(
-    offset_of!(NifCollisionObject, shape)
-        == match size_of::<*const u8>() {
-            8 => 112,
-            _ => 108,
-        }
-);
+const _: () = assert!(offset_of!(NifCollisionObject, shape) == 128);
 const _: () = assert!(
     size_of::<NifTextKey>()
         == match size_of::<*const u8>() {
@@ -806,6 +805,11 @@ fn build_rigid_body(body: &RigidBodyInfo) -> NifRigidBody {
         collision_group: body.collision_group,
         collision_filter: body.collision_filter,
         is_trigger: u32::from(body.is_trigger),
+        collision_response: u32::from(body.collision_response),
+        linear_damping: body.linear_damping,
+        angular_damping: body.angular_damping,
+        max_linear_velocity: body.max_linear_velocity,
+        max_angular_velocity: body.max_angular_velocity,
     }
 }
 

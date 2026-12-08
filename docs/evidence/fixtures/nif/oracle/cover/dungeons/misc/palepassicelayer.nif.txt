@@ -30,6 +30,9 @@ rigid_body rotation=1 0 0 0 1 0 0 0 1
 rigid_body translation=57.150692 57.1506882 15.9325638
 rigid_body scale=1
 rigid_body collision_group=0x00000000 collision_filter=0x00000000 is_trigger=0
+rigid_body collision_response=0x01
+rigid_body damping=0.100000001 0.0500000007
+rigid_body max_velocity=10000 31.4159012
 nodes=13
 node[0] name=IcePad type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

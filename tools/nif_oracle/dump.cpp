@@ -172,6 +172,15 @@ int main(int argc, char** argv) {
             printf("rigid_body scale=%.9g\n", body.transform.scale);
             printf("rigid_body collision_group=0x%08X collision_filter=0x%08X is_trigger=%d\n",
                    body.collisionGroup, body.collisionFilter, body.isTrigger ? 1 : 0);
+            // #236: the five fields the reader used to skip. On-disk the
+            // response byte comes before the transform and the dampings/limits
+            // sit with mass/friction/restitution; the RigidBodyInfo order the
+            // header exposes is kept here so both dumps print the same order.
+            printf("rigid_body collision_response=0x%02X\n", body.collisionResponse);
+            printf("rigid_body damping=%.9g %.9g\n",
+                   body.linearDamping, body.angularDamping);
+            printf("rigid_body max_velocity=%.9g %.9g\n",
+                   body.maxLinearVelocity, body.maxAngularVelocity);
         } else {
             printf("rigid_body=none\n");
         }

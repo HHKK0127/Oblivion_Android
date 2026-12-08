@@ -259,6 +259,12 @@ struct RigidBodyInfo {
     uint32_t collisionGroup = 0;
     uint32_t collisionFilter = 0;
     bool isTrigger = false;
+    // #236: fields the reader used to skip. Kept so the oracle compares them.
+    uint32_t collisionResponse = 0;
+    float linearDamping = 0.0f;
+    float angularDamping = 0.0f;
+    float maxLinearVelocity = 0.0f;
+    float maxAngularVelocity = 0.0f;
 };
 
 struct CollisionObject {

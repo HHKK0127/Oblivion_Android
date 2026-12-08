@@ -369,7 +369,7 @@ static void check_skin_and_collision_abi(void)
     /* Sizes the Rust side asserts too. */
     CHECK(sizeof(nif_skin_vertex_weight) == 8);
     CHECK(sizeof(nif_packed_weight) == 24);
-    CHECK(sizeof(nif_rigid_body) == 100);
+    CHECK(sizeof(nif_rigid_body) == 120);
     CHECK(offsetof(nif_shape, vertices) == 40);
     CHECK(offsetof(nif_collision_object, body) == 8);
 
