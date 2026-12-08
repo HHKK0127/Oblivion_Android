@@ -26,6 +26,7 @@ blockCount=31
 bsxflags=1
   bsxflags[0]=33 (0x00000021)
 collision=none
+shape=none
 rigid_body=none
 nodes=31
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0

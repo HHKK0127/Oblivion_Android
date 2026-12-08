@@ -24,6 +24,7 @@ blockCount=17
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=9(bhkRigidBodyT) target_name=none
+shape type=0
 rigid_body=none
 nodes=17
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0

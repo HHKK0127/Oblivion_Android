@@ -23,6 +23,7 @@ blockCount=14
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
 collision node_index=0(NiNode) rigid_body_index=6(bhkRigidBody) target_name=IDPitFlr4Way01A
+shape type=6
 rigid_body mass=0 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

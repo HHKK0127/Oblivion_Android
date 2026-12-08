@@ -15,6 +15,7 @@ blockDataOffset=251 fileSize=5389
 blockCount=12
 bsxflags=0
 collision=none
+shape=none
 rigid_body=none
 nodes=12
 node[0] name=marker_light type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0

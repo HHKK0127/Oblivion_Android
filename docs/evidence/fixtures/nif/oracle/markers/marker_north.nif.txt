@@ -14,6 +14,7 @@ blockDataOffset=217 fileSize=1630
 blockCount=5
 bsxflags=0
 collision=none
+shape=none
 rigid_body=none
 nodes=5
 node[0] name=marker_north type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0

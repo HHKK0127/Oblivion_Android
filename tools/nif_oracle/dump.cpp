@@ -142,8 +142,28 @@ int main(int argc, char** argv) {
                    describe(collision.nodeIndex).c_str(),
                    describe(collision.rigidBodyIndex).c_str(),
                    collision.targetName.empty() ? "none" : collision.targetName.c_str());
+
+            // #236: the shape the body resolves to, and — for bhkListShape — its
+            // child list. Same rule as the collision refs: a block index plus the
+            // type it resolves to. Count before elements; 0xFFFFFFFF -> none.
+            const CollisionShape& shape = collision.shape;
+            printf("shape type=%d\n", static_cast<int>(shape.type));
+            if (shape.type == CollisionShapeType::List) {
+                printf("shape sub_shapes=%zu\n", shape.subShapeRefs.size());
+                for (size_t i = 0; i < shape.subShapeRefs.size(); ++i) {
+                    const uint32_t index = shape.subShapeRefs[i];
+                    if (index == 0xFFFFFFFFu) {
+                        printf("  sub_shape[%zu]=none\n", i);
+                    } else {
+                        const std::string type = parser.getBlockTypeName(index);
+                        printf("  sub_shape[%zu]=%u(%s)\n", i, index,
+                               type.empty() ? "?" : type.c_str());
+                    }
+                }
+            }
         } else {
             printf("collision=none\n");
+            printf("shape=none\n");
         }
     }
 

@@ -55,6 +55,7 @@ blockCount=541
 bsxflags=1
   bsxflags[0]=39 (0x00000027)
 collision node_index=277(NiNode) rigid_body_index=285(bhkRigidBody) target_name=none
+shape type=4
 rigid_body mass=180 friction=0.899999976 restitution=0.0299999993
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

@@ -58,6 +58,7 @@ blockCount=234
 bsxflags=1
   bsxflags[0]=1 (0x00000001)
 collision=none
+shape=none
 rigid_body=none
 nodes=234
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0

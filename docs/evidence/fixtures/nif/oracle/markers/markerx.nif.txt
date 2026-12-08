@@ -14,6 +14,7 @@ blockDataOffset=221 fileSize=2705
 blockCount=8
 bsxflags=0
 collision=none
+shape=none
 rigid_body=none
 nodes=8
 node[0] name=MarkerX type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0

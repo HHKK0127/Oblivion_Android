@@ -12,6 +12,7 @@ blockDataOffset=49 fileSize=1822
 blockCount=3
 bsxflags=0
 collision=none
+shape=none
 rigid_body=none
 nodes=3
 node[0] name=NiTriShape type=NiTriShape typeIdx=0 parent=-1 children=0 hasGeom=1

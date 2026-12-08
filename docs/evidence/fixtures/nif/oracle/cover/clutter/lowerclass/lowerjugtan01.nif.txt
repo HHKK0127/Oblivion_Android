@@ -26,6 +26,11 @@ blockCount=23
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=9(bhkRigidBodyT) target_name=LowerJugTan01
+shape type=7
+shape sub_shapes=3
+  sub_shape[0]=4(bhkConvexTransformShape)
+  sub_shape[1]=6(bhkConvexTransformShape)
+  sub_shape[2]=7(bhkCapsuleShape)
 rigid_body mass=1.20000005 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

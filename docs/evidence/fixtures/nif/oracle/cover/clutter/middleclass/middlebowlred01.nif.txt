@@ -25,6 +25,15 @@ blockCount=37
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=17(bhkRigidBody) target_name=MiddleBowlRed01
+shape type=7
+shape sub_shapes=7
+  sub_shape[0]=4(bhkConvexTransformShape)
+  sub_shape[1]=6(bhkConvexTransformShape)
+  sub_shape[2]=8(bhkConvexTransformShape)
+  sub_shape[3]=10(bhkConvexTransformShape)
+  sub_shape[4]=12(bhkConvexTransformShape)
+  sub_shape[5]=14(bhkConvexTransformShape)
+  sub_shape[6]=15(bhkConvexVerticesShape)
 rigid_body mass=1.5 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

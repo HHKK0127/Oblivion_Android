@@ -74,6 +74,7 @@ blockCount=3953
 bsxflags=1
   bsxflags[0]=11 (0x0000000B)
 collision node_index=3509(NiNode) rigid_body_index=3512(bhkRigidBodyT) target_name=none
+shape type=1
 rigid_body mass=0 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0
