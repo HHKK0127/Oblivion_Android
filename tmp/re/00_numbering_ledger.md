@@ -126,3 +126,4 @@
 - **A-2**: `[esp+0x24]` = 縦方向の累積高さ（px）。行数は `[esp+0x2c]`。`0xFD5` は高さ、`0xFD6` は行数。
 - **B-3 閉止**。v724 の canon 転記はレーン A/B/C 報告後にまとめる。
 - 未確認: E−140 の read 全列挙（既存 probe は store のみ）、ctor+0x18（結果長）の他経路 read。
+- **追補（`[esp+0x24]` 初期化）**: 初期化は `0x575BC4 mov [esp+0x1c],eax`＝`f2i(font+0x38->+0x850)`（slot E−1216）。ctor+0xc は値ロード 0 件（cmp/mov-INT_MAX/mov-tail のみ）で初期化元になり得ない。`[esp+0x24]` は `cmp` に現れない（`0x575F51` の cmp は E−1212 の別 slot）。→ **wraplimit(0xFD5) は完全に不活性、clamp も dead**。port は `0xFD5` を不活性 trait として扱う。`[確定(命令)(negative)]`
