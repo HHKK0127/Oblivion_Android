@@ -556,3 +556,16 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 - **id 順** `[確定(命令)]`: builder `FUN_005ca010` の生成順で **Style=214 / Hair Color=215**（`0x5CA652` が先）。port `race_sex_panel.cpp:148-149` と一致。
 - **port の受け皿は無い** `[確定(データ)]`: `UIToggle` は `bool checked_` のみ（左右ヒット領域も index も持たない）。`add_toggle` は左右の子を生成しない。適用先（`[+0x870]`/`[+0x88C]`/`[+0x8F0]`）に相当する構造体も無い。→ `#195` 本体（`UIToggle` の index 化・wrap）は landed。**範囲の実装はチケット `#206`**（215=15 を実値、214 は暫定 0..1。**215 は範囲 16 でも色が未適用なので見た目は変わらない＝マーカーが 16 セル動くだけ。色はチケット `#211` 待ち**）。**適用先はチケット `#211`**（`#199` の Eyes `[+0x87C]` と相互参照）。**214 の暫定を消すのはチケット `#210`**（ESM `HNAM`）。
 
+
+## 追補（2026-12-08）: v714–v719 の裁定（転記）
+
+直近の RE 裁定を転記する（解釈は加えない）。根拠は各 `tmp/re/` の裁定ファイル。
+
+- **v714** `tmp/re/v714_attr_layout.md`（commit `c376be76`）: RACE `ATTR` は 16 B = 8×int8 male + 8×int8 female の属性デルタ（`[+0x74]`/`[+0x80]`）。HP = Endurance×2.0、base=40。
+- **v715** `tmp/re/v715_statsmenu_values.md`（commit `966a803a`）: StatsMenu p3 の値列 `stat_item_value` は **id なし**・x555/y20・wrap 250・center・整形はグローバル `%0.f`（整数・小数なし、per-tile format なし）。
+- **v716** `tmp/re/v716_clas_bsgn.md`（commit `b448b1aa`）: CLAS 111 件・選択可 21（`DATA+0x28` bit0）・不可 90、BSGN 13 件・フラグなし（DATA 0 B）。
+  - **旧記述**: v261 の bit0 を「Autocalcs」としていた記述は、実データ相関により「選択可(playable)」へ更新。旧記述は履歴として残す（根拠: `v716` §判定）。
+- **v717** `tmp/re/v717_name_field.md`（commit `6af88bec` / `cc79707b`）: 名前欄の最大長は文字数でなく描画幅 `editor+0xC` = 420 px。禁止文字なし（空/全スペースのみ拒否）。拒否時は "You must first enter a valid name."、caret = `0x7F`、保存先 = `[obj+0xA4]`。
+- **v718** `tmp/re/v718_label_indent.md`（commit `d5fd764a`）: 行テンプレート 101/102/103 のラベルは全種 x=0・y=0（インデントなし）。button 行のみ表示名 `user6` が中央寄せ。
+- **v719** `tmp/re/v719_b37d00.md`（commit `1e9d38e7` / `c897d962`）: `[0xB37D00]` = INI `iClassCharactergenClass` の値 = formID `0x230E6`（CharactergenClass）。読み手 5 件はすべて `cmp [class+0xC]` の class 比較。
+  - **旧記述**: 「`[0xB37D00]` は選択 race の formID」は **[確定負]**（v719 §1）。旧記述は履歴として残す。port のガードは class 比較へ書き換える（`#16`）。
