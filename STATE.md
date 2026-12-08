@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-08 — #236 ペイロード・オラクル / #224.1 UIComponent / spec 転記 / launcher 回帰
+
+- **裁定**: v719 により `#16` のガードは race ではなく **class（CharactergenClass 0x230E6）比較**へ（チケット本文を書き換え、コードは凍結継続）。`#22` は実 ESM 277 MB でも 4 回未再現のため low の unreproduced。`#30` は Echo 未接続のため下限確認を保留。`#236` は索引が決定的なので ordinal.h を導入しない（生ポインタが出た時点で導入）。
+- **反映**: `#236` に BSXFlags（`nif_bsxflags_count/value`、追加のみ）・bhkCollisionObject（型付き索引）・bhkRigidBody（1 行 1 フィールド、`%.9g`）の dump を追加。期待値 104 本を `dump_orig` で再生成し `nif_oracle_check` 104 same / 0 diff。`scripts/nif_oracle_check.py` の `find_exe` は古い `.exe` を掴まないよう「新しいほう / 2 秒以内は失敗」に修正。
+- **実装**: `#224.1` の UIButton 押下テスト 7 件＋UIComponent テスト 4 件（可視性・親子・矩形・絶対座標）。`#17` の死コード `initializePlayerFromESM` を削除。`#6` の Supermemory namespace を `repo_oblivion_android__4f57c0aee90cfcf6` に統一。
+- **検証**: host suite ALL GREEN（UIButtonTests 7/7、UIComponentTests 4/4）、`assembleDebug` BUILD SUCCESSFUL 37m55s、`nif_coverage`（CI コマンド）119/119・versions 10、Fire HD 10 の launcher 押下は行内 86.91% の変化で塗りは消えず。`python3 scripts/precheck.py` OK。
+- **未確認**: `bhk*Shape` の可変長ペイロード（`bhkListShape` の子リスト / `bhkConvexVerticesShape` の頂点）は未 dump。`RigidBodyInfo` は layer/response/damping/max velocity を保持せず、検証には構造体拡張が要る（#236 に記録）。タブ id のログは `ui/` 凍結解除待ち。Echo Show 5 は未接続。
+
 ## 2026-12-08 — RE v735（A-8 訂正・depth 化）
 
 - **裁定（v735）**: `0xFAB`=**depth**（v733 の名前）に伴い、A-8-1 の「`0xFAB`=水平オフセット」を **`[確定(命令)(negative)]` 撤回**。`0x59272A` の 3 store は `edi+0x54`=座標A / **`edi+0x58`=GetFloat(0xFAB)×-0.008（変換後深度）** / `edi+0x5c`=座標B。depth が入るのは `+0x58` のみ（`0x576670` 既定は `+0x54=0/+0x58=0/+0x5c=縦オフセット`）。
