@@ -316,3 +316,13 @@
 - **`#20` への含意**: 比較相手は実行時 UI 要素 `0xFDE` の文字列で、`0xB39440` 側の canon 値は `"Enter character name."`（`0xA63B00`）。port の空文字代用は canon に置換える余地。
 - 陰性対照: 4 参照は値読み 2 / アドレス読み 2 に分裂 → 単一の比較相手は無い。値読み 2 件のみが同一対象（UI 要素 `0xFDE`）。
 - 未確認: `0x588C10` 木の母体クラス名、`0xB39440` が名前マップ `0xB35574` 経由で実行時書換されるか、`0x419A70`/`0x4055E0`/`0x981FB4` の関数名。
+
+## 追記（2026-12-08）— item4（v752, #16 class 比較の実体）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v752 | `v752_class_cmp.md` | 5 site（`0x51C097`/`0x522321`/`0x5C297F`/`0x66275D`/`0x663CB4`）の比較相手は**全件同一の `[[npcBase+0x104]+0xC]`**（TESNPC::npcClass `+0x104` の formID `+0xC`。xOBSE 照合）。差は npcBase 取得法（`0x5E3320`=`[this->vfunc_0x170()+0x104]` / `[edi+0x104]` 直読み / helper 引数）と INI 値の左右辺のみ。`0xB37D00` の**唯一の値書込=static init `0x419AA3`**（値 `0x230E6`、`0x419A70` 呼出、name `0xA5B4A8`=`"iClassCharactgenClass"`）。**commit 直前（`0x5C2986` 周辺）の書込=0**。絶対ストア（`89 05`/`a3`）=0。 |
+
+- **`#16` への含意**: commit ガードは「NPC の class formID `[[npcBase+0x104]+0xC]`」対「INI `iClassCharactgenClass`」。actor class 経路=`[[npcBase+0x104]+0xC]`。
+- 陰性対照: 5 site の相手は同一 1 種（ばらばらでない）。commit が設定値を書き戻す経路は無い（`[確定(命令)(negative)]`）。
+- 未確認: `0x522303 cmp [edi+0xc],0x7` の意味、`0x5E3320` の `vfunc_0x170` 名、`0x419A70` の他呼び元。
