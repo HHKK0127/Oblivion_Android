@@ -237,3 +237,14 @@
 | v745 追補 | `v745_partB_scope.md` | Part B **パッチ計画**（D1/D2/D4/D5/D6/D7/D8 の差分案・対象ファイル・前後断片・D6 両案比較）。**未適用（L2 待ち）**。 |
 
 - canon C 節に「depth は描画順に寄与しない」を追記。v679-3 追補（実効幅=wrapwidth）も canon に残置（v736/v737 と整合）。
+
+## 追記（2026-12-08）— v746 xOBSE 参照・Part B 適合テスト・slot 検算スクリプト
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v746 xOBSE | `v746_xobse_ref.md` | xOBSE（`~/xobse`、1.2.0416）を参照。**trait 名は自前 `trait_names.tsv` と全一致**（locus/depth/wrapwidth/wraplimit/wraplines/pagenum/ishtml/width/height/pagecount/justify/font…）。`NiObjects.h` **`m_localTranslate // 054`** が v738/v744 の `+0x54/58/5c`=x/y/z を裏取り。`Tile::unk24 // NiNode *` が v738 を裏取り。**訂正: `Value::+0x1A` = `bIsNum`（0=string/1=number）**（v743 の「modified」は誤り、`0x58CA06`=1/`0x58CA88`=0 と整合）。`AttachChild` の名前は xOBSE に無し（裏取り不能）。 |
+| v745 追補 | `v745_partB_scope.md` | Part B **適合テスト期待値表**（E1〜E8）＋ `menu_xml_tests.cpp` 追加テストの**パッチ**（未適用）。 |
+| 検算スクリプト | `D:\re\verify_slot.py`（repo 外） | E 相対 slot 検算。`--func/--at/--slot/--raw`。検算: `0x5926e5`=E−132 / `0x592417`=E−140 / `0x5926f6`=E−144 の 3 例 OK、誤値 `--slot -140` は FAIL（反証可能）。**`call` の net は `+retN`**（callee の `ret N` が引数を後始末）。 |
+
+- canon `0x588B80` 注記を「`bIsNum(!=0) または値!=0`」に訂正（`+0x1A`=bIsNum）。以後 slot を主張する裁定は `verify_slot.py` の出力を添える。
+- 未確認: `AttachChild` の名前（xOBSE 無し）、zword の `partial` 影響、E7/E8（`MenuTextComponent` 側）テスト。

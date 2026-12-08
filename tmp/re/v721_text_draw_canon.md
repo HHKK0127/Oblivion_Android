@@ -79,7 +79,7 @@
 
 ## 追補（2026-12-08）— 色/alpha ブロック（`FUN_00592390` L82-165）`[確定(命令)]`
 
-- 4 trait を **「存在チェック（`0x588B80`）→ 有れば GetFloat（`0x588BD0`）、無ければ `fldz`（=0.0）」** で読む: **v743 注記: `0x588B80` は「存在チェック」ではなく「明示設定 or 非 0」判定**（`cmp byte [slot+0x1a],0`（`modified`）→ 1、else `fvalue([slot+4])!=0` → 1、else 0）。`[確定(命令)]`
+- 4 trait を **「存在チェック（`0x588B80`）→ 有れば GetFloat（`0x588BD0`）、無ければ `fldz`（=0.0）」** で読む: **v743/v746 注記: `0x588B80` は `cmp byte [slot+0x1a],0; jne →1` / `fvalue([slot+4])!=0 → 1` / else 0**。`[確定(命令)]` **v746 訂正（xOBSE 裏取り）: `slot+0x1A` = `bIsNum`（0=string / 1=number）**（`GameTiles.h:395`。`0x58CA06` SetFloat が 1、`0x58CA88` SetString が 0 を書く）。v743 の「明示設定（modified）」は誤り。
   - red（`0xFCC`）→ `[esp+0x40]`、green（`0xFCD`）→ `[esp+0x44]`、blue（`0xFCE`）→ `[esp+0x48]`、alpha（`0xFA7`）→ `[esp+0x18]`。
 - 正規化: alpha は `fldz; fcom` で 0 と比較（`0x592553-55e`）、次いで `0xA3DDD8`（double。`fld qword [0xA3DDD8]`）で割る系（`0x59256E fdiv st(2)` 等）。RGB も `fucom` で同型に正規化（`0x592596`〜）。
 - → **未指定の rgb/alpha は 0.0 になる**（`fldz`）。`0xA40098` = 既定 alpha 候補（`0x592572` の else 枝）。

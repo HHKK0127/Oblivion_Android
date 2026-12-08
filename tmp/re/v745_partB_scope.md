@@ -208,3 +208,77 @@
 ## 来歴（パッチ計画）
 
 - 差分は canon B 節（v736/v737/v740/v741/v742/v743）と port 現行（`text_wrap.{h,cpp}` / `menu_text_component.{h,cpp}` / `menu_ui_builder.cpp` / `menu_ui_instantiator.cpp`）の突合による提案。**未適用。**
+
+---
+
+## Part B 適合テスト（期待値表＋パッチ。L1 中は適用しない）
+
+- canon B 節の規則を機械可読な期待値として固定する。`text_wrap::wrapText` に適用する L2 テストの期待値。
+
+### 期待値表
+
+| # | 入力 | maxWidth(px) | wraplines | 期待出力（行配列） | canon 根拠 |
+|---|---|---|---|---|---|
+| E1 | `"AB CD"`（A=20,B=20,space=10,C=20,D=20px, W=45） | 45 | ∞ | `{"AB", "CD"}`（空白は消える） | B-2 空白→改行置換 |
+| E2 | `"AB~CD"`（`~`=0 幅, W=35） | 35 | ∞ | `{"AB-" , "CD"}`（`~`→`-`＋改行、`~` 非表示） | B-2 `~`→`"-\n"` |
+| E3 | `"ABCDEF"`（各 20px, W=45, 空白なし） | 45 | ∞ | `{"AB-","CD-","EF"}`（候補なし→`-`＋改行） | B-2 候補なし文字分割 |
+| E4 | `"A\nB"`（幅超過なし） | 1000 | ∞ | `{"A","B"}`（明示改行が最優先） | B-2 明示改行優先 |
+| E5 | `"A\tB"`（`\t`=75px ストップ） | 100 | ∞ | タブは次の 75px 境界へ進む（候補=空白/`~` のみ） | B-2 タブ候補外 |
+| E6 | 5 行要する文 | 制限幅 | 3 | 3 行のみ、**超過分は破棄**、省略記号なし、最終行は最後の改行位置まで（行配列では `resize(3)`） | B-3 wraplines 停止＋trim |
+| E7 | 任意 | `wrapwidth<1`（例 0） | ∞ | viewport aspect（`w/h×960`）由来の幅で折返す | B-4/D8 正規化 |
+| E8 | 任意 | `ishtml>0` | ∞ | 計測スキップ、宣言サイズ採用（`0xFCB`←`0xFD4`、`0xFCA`←`wraplimit` 0→INT_MAX） | B-4 分岐 B |
+
+- 注: E7/E8 は `MenuTextComponent` 経路（`text_wrap` 単体ではない）。`text_wrap` 単体テストは E1〜E6。
+
+### テストパッチ（`app/src/main/cpp/tests/menu_xml_tests.cpp` へ追加。L1 中は適用しない）
+
+```cpp
+// --- Part B conformance (canon B section). Added for v745; apply at L2. ---
+namespace {
+// Minimal fake renderer: each ASCII glyph is 20px wide, space 10px, tab = 75px stop.
+class FakeMetrics : public TextRenderer {
+public:
+    float getTextWidth(const std::string& s, float) override {
+        float x = 0.0f;
+        for (char c : s) {
+            if (c == '\t') x = (float)(((int)(x / 75.0f) + 1) * 75);
+            else if (c == ' ') x += 10.0f;
+            else x += 20.0f;
+        }
+        return x;
+    }
+};
+}  // namespace
+
+static void test_partB_wrap() {
+    FakeMetrics r;
+    auto eq = [](const std::vector<std::string>& a, const std::vector<std::string>& b) {
+        return a == b;
+    };
+    // E1 space -> newline (space removed)
+    record("PBE1 space", eq(text_wrap::wrapText(&r, "AB CD", 45.0f, 1.0f),
+                            {"AB", "CD"}));
+    // E2 ~ -> "-\n" (tilde hidden)
+    record("PBE2 tilde", eq(text_wrap::wrapText(&r, "AB~CD", 35.0f, 1.0f),
+                            {"AB-", "CD"}));
+    // E3 no candidate -> '-' hard split
+    record("PBE3 charsplit", eq(text_wrap::wrapText(&r, "ABCDEF", 45.0f, 1.0f),
+                                {"AB-", "CD-", "EF"}));
+    // E4 explicit newline first
+    record("PBE4 newline", eq(text_wrap::wrapText(&r, "A\nB", 1000.0f, 1.0f),
+                              {"A", "B"}));
+    // E6 wraplines hard stop (+ trim, no ellipsis)
+    record("PBE6 wraplines", text_wrap::wrapText(&r, "AAAA\nBBBB\nCCCC\nDDDD", 45.0f, 1.0f,
+                                                 /*maxLines=*/2).size() == 2);
+}
+```
+
+- E5（タブ）は `FakeMetrics` のタブ 75px ストップで幅のみ検証（タブが候補にならないことは E1/E2 で担保）。
+- E7/E8 は `MenuTextComponent` テストとして別途（`wrapwidth<1` → aspect、`ishtml` → 宣言サイズ）。
+
+### D6 の両案比較（再掲）
+
+- **案 A（1 行維持）**: 差分最小・既存テスト無影響。原作の折返しを欠く。
+- **案 B（wrap 経路へ寄せる）**: 原作準拠。`label_widget` 等の複数行化を `wrap_width_ > 0` ゲートで抑える必要。→ **案 B + ゲートを推奨**。
+
+- **すべて L2 待ち。`app/` 未編集。**
