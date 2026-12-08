@@ -1,0 +1,16 @@
+2026-12-08 launcher marker/fill regression (Fire HD 10 G0011K0602760BPN, API 28,
+APK 13:06:07 sha256 6193681d…395a). Screen 1920x1200 (app landscape).
+No files/data (no ESM); the launcher stays up and Play advances to the title.
+
+launcher before : 15_launcher_before.png
+launcher hold   : 16_launcher_hold.png   (3 s press at Play (800,424), shot at 1.5 s)
+launcher after  : 17_launcher_after_title.png (release advanced to the title screen)
+
+Pixel diff (threshold 30, base vs hold):
+  Play row (676..1238, 395..455): mean 139.847, changed 29306 px = 86.91%
+  whole screen                   : mean 4.219,  changed 50850 px = 2.21%
+-> press feedback is localised to the Play row; the launcher fill/marker did not
+   disappear. The release navigates, so "after" is the title screen, not a
+   launcher stickiness frame.
+
+No capture_meta.txt edit (shared with another lane).
