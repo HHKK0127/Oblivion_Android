@@ -27,6 +27,8 @@ class GameRenderer : GLSurfaceView.Renderer {
 
     // Title screen video background
     private var titleVideoPlayer: MediaPlayer? = null
+    // Position-log budget for the title video diagnostics (#30); 0 = not running.
+    private var titleVideoPositionSamplesLeft = 0
     private var titleVideoSurfaceTexture: SurfaceTexture? = null
     private var titleVideoTextureId: Int = 0
     // Written by the frame-available callback (main looper), read from the GL thread.
@@ -277,6 +279,9 @@ class GameRenderer : GLSurfaceView.Renderer {
                 // the looping background on completion. Without the IV logo, play the
                 // background directly.
                 titleVideoPlayer = MediaPlayer().apply {
+                    // Attach before setSurface/setDataSource: a listener added after
+                    // prepare() misses errors raised during preparation (#30).
+                    attachTitleVideoDiagnostics(this)
                     setSurface(Surface(titleVideoSurfaceTexture))
                     val firstFile = ivLogoFile ?: backgroundFile
                     setDataSource(firstFile.absolutePath)
@@ -299,6 +304,7 @@ class GameRenderer : GLSurfaceView.Renderer {
                     prepare()
                     start()
                 }
+                startTitleVideoPositionLogs()
 
                 // While the IV logo clip plays, its own animated lockup is on screen, so the
                 // native logo must stay hidden or the two would overlap.
@@ -314,11 +320,60 @@ class GameRenderer : GLSurfaceView.Renderer {
 
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to init title video: ${e.message}", e)
+                Handler(Looper.getMainLooper()).removeCallbacks(titleVideoPositionLogger)
+                titleVideoPositionSamplesLeft = 0
+                titleVideoPlayer?.apply {
+                    setOnErrorListener(null)
+                    setOnInfoListener(null)
+                    setOnCompletionListener(null)
+                }
                 titleVideoPlayer?.release()
                 titleVideoPlayer = null
                 titleVideoSurfaceTexture?.release()
                 titleVideoSurfaceTexture = null
             }
+        }
+
+        // Diagnostics for the title video (#30). The player used to have only a
+        // completion listener, so a decode/prepare failure silently left the static
+        // background with nothing in logcat. The error codes mean different things
+        // (UNSUPPORTED = codec/format, IO = file/source), so log both numbers.
+        private fun attachTitleVideoDiagnostics(player: MediaPlayer) {
+            player.setOnErrorListener { _, what, extra ->
+                Log.e(TAG, "Title video error: what=$what extra=$extra " +
+                    "(UNKNOWN=1 SERVER_DIED=100 UNSUPPORTED=-1010 IO=-1004 " +
+                    "MALFORMED=-1007 TIMED_OUT=-110)")
+                true // handled: keep the native static background, no default dialog
+            }
+            player.setOnInfoListener { _, what, extra ->
+                Log.i(TAG, "Title video info: what=$what extra=$extra " +
+                    "(VIDEO_RENDERING_START=3)")
+                false
+            }
+        }
+
+        // Proof that frames advance (a still fallback would repeat one position).
+        // Three samples, one second apart, once per start; not a continuous log.
+        private val titleVideoPositionLogger = object : Runnable {
+            override fun run() {
+                val player = titleVideoPlayer ?: return
+                try {
+                    Log.i(TAG, "Title video position: ${player.currentPosition}ms / " +
+                        "${player.duration}ms (playing=${player.isPlaying})")
+                } catch (e: IllegalStateException) {
+                    Log.w(TAG, "Title video position unavailable: ${e.message}")
+                }
+                titleVideoPositionSamplesLeft--
+                if (titleVideoPositionSamplesLeft > 0) {
+                    Handler(Looper.getMainLooper()).postDelayed(this, 1000L)
+                }
+            }
+        }
+
+        private fun startTitleVideoPositionLogs() {
+            Handler(Looper.getMainLooper()).removeCallbacks(titleVideoPositionLogger)
+            titleVideoPositionSamplesLeft = 3
+            Handler(Looper.getMainLooper()).postDelayed(titleVideoPositionLogger, 0L)
         }
 
         // Helper: locate a title video under oblivion_assets/videos/ or videos/.
@@ -339,6 +394,9 @@ class GameRenderer : GLSurfaceView.Renderer {
             if (player == null || backgroundFile == null) return
             try {
                 player.reset()
+                // reset() drops the prepared state; re-attach before setDataSource so a
+                // failure in this second prepare is reported as well.
+                attachTitleVideoDiagnostics(player)
                 player.setDataSource(backgroundFile.absolutePath)
                 player.isLooping = true
                 player.setOnCompletionListener(null)
@@ -346,6 +404,7 @@ class GameRenderer : GLSurfaceView.Renderer {
                 player.prepare()
                 player.start()
                 Log.i(TAG, "Title background playing: ${backgroundFile.absolutePath}")
+                startTitleVideoPositionLogs()
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to switch title background: ${e.message}", e)
             }
@@ -353,6 +412,15 @@ class GameRenderer : GLSurfaceView.Renderer {
 
     private fun releaseTitleVideo() {
         try {
+            Handler(Looper.getMainLooper()).removeCallbacks(titleVideoPositionLogger)
+            titleVideoPositionSamplesLeft = 0
+            // Detach before release: a listener left attached can be invoked after
+            // release() and crash.
+            titleVideoPlayer?.apply {
+                setOnErrorListener(null)
+                setOnInfoListener(null)
+                setOnCompletionListener(null)
+            }
             titleVideoPlayer?.stop()
             titleVideoPlayer?.release()
             titleVideoPlayer = null
