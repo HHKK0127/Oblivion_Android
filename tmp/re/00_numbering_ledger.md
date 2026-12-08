@@ -277,7 +277,7 @@
 
 - port 差分: `kGenericBorder 44` = `_border_thickness` で一致。ただし port は (1) bottom/right に影 span（52/51）を含む（prefab は 44）、(2) 長さ軸 UV 0..1 伸縮（prefab は 1:1 最有力）、(3) center に zoom 無し、(4) 描画順が center 先（prefab は TL,T,TR,LC,C,RC,BL,B,BR）。
 - 未確認: crop→UV の 1:1 vs length stretch（`0x58EEEC` matrix 全読で閉じる候補）、`<tile>`(0xFCF) 既定、DDS shadow 幅。
-- **canon 追記（port 要件, 2026-12-08 裁定）**: bottom/right span=`52/51`（一律 44 にしない）/ 長さ軸 UV=`0..1` 伸縮 / center に `zoom−1`＋`depth2` / center 先描き / clamp 無し / 構造差（原作=XML 9 分割, port=engine）明記。**差2（横伸縮）・差4（順序）は撤回**（port 側が正しい）。方針=engine 実装を維持し数値と規則を原作へ合わせる（prefab 駆動へ作り替えない）。
+- **canon 追記（port 要件, 2026-12-08 裁定 / 2026-12-09 是正）**: bottom/right span=`52/51`（一律 44 にしない）/ **UV は crop 副矩形の正規化**（`u0=cropx/filewidth`・`du=width/filewidth`。全体 `0..1` ではない。`filewidth`(0xFE7)/`fileheight`(0xFE8) を保持）/ center に `zoom−1`＋`depth2` / center 先描き / clamp 無し / 構造差（原作=XML 9 分割, port=engine）明記。方針=engine 実装を維持し数値と規則を原作へ合わせる。**(訂正)**: 当初の「要件2 = 長さ軸 `0..1` 伸縮」は**裁定文の書き方の誤り**。当初 v723 事実「差2（横伸縮）」が正（撤回を**再撤回**）。**差4（順序）のみ撤回**（center 先描きは port 側が正しい）。→ **#240 close**。
 
 ## 追記（2026-12-08）— レーン O（v751, #225）
 
@@ -360,7 +360,7 @@
 |---|---|---|
 | v755 | `v755_9slice_uv.md` | 9-slice の crop→dest は **1:1 px**（matrix 段 `0x58EEEC`〜`0x58EF7D` に `fdiv`/`fmul` **0 件**、格納 12 float は `0`/`±w`(`0xFCB`)/`−h`(`0xFCA`) のみで `cropx` を含まない）。**UV 正規化は有り**（`0x58F191`〜`0x58F1D6`: `u0=cropx/filewidth`, `v0=cropy/fileheight`, `du=width/filewidth`, `dv=height/fileheight` → 4 texcoord を `[[ebp+0xb4]+0x28]` へ）。`filewidth=texW×(zoom/100)÷[esi+0x40]`（既定 `zoom=100`(0xFD2)/`[esi+0x40]=1.0` → `filewidth=texW`）。**実測**: crop grid **64** / bevel **45** / bottom span **52** / right span **51**（PNG alpha 実測。`edge_corners`=128²・`edge_horizontal`=1024×128・`edge_vertical`=128×1024・`center_background`=1024²）。 |
 
-- **矛盾（要 人間裁定）**: `v723` addendum の **port 要件2「長さ軸 UV `0..1` 伸縮が原作規則」は本項の命令と一致しない**（`0x58F1AC`: `u0=cropx/filewidth`、副矩形＝**1:1**、`width=800` vs `filewidth=1024` → `0.781` で `0..1` にならない）。**バイナリ由来の挙動としては `v723` 事実7（1:1）が正**。→ v723 の要件2 を機械的に書き換えず**両論併記**で人間判断に上げる（tsumugi 起票済み）。
+- **(解決 / 2026-12-09)**: 当初 v723 addendum の port 要件2「長さ軸 UV `0..1` 伸縮」は**裁定文の書き方の誤り**（依頼者の誤り）。正典は **UV = crop 副矩形の正規化**（`0x58F1AC`: `u0=cropx/filewidth`, `du=width/filewidth`; `width=800`/`filewidth=1024`→`0.781`）。争点は「UV 範囲が **crop か全体か**」。**決定: port を crop 副矩形 UV に直す＋`filewidth`/`fileheight` を保持**（tsumugi #240 close。実装は Part B）。
 - 陰性対照: region B（`0x58EEEC`、43 命令）に除算・乗算 0 件。角で `0..1` を仮定すると TL(cropx=0)/TR(cropx=64) が同一 UV になり破綻。cropx は UV 段にのみ出現（matrix に cropx なし）。
 - 未確認: `[esi+0x40]` を `1.0` 以外に上書きする経路（scale 系 trait）、`[esp+NN]` 完全スロット対応（objdump 手読み）、最終 raster `0x72A0F0`（UV×行列合成）未読。
 
