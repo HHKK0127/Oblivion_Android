@@ -1,0 +1,25 @@
+2026-12-08 Fire HD 10 G0011K0602760BPN (API 28, armeabi-v7a).
+APK 13:06:07, sha256 6193681df19916d2ad9dbf30d283323937e58a8f0ccc1bb25cf5aa2f16f9395a.
+Loose plugin: the REAL /mnt/d/re/Oblivion.esm, 277,504,985 B,
+sha256 a26e21ea8c3041f8737ffb3a266129dedb7f8a88590625ecfecd5eb7f66b4a70.
+Copied into files/data/Oblivion.esm (adb shell stdin truncated the stream at 31 B;
+adb push to /sdcard/Download + run-as cat worked; sha256 on device matched).
+
+Run 1
+I AssetManager: Loose plugin Oblivion.esm is 277504985 bytes; waiting 1500 ms for it to settle
+I Renderer:   [OK] Extracted Oblivion.esm (277504985 bytes)
+I Renderer: Loading 35494 cells from ESM data (84 worldspaces, main=0x0000003C with 14687 cells)
+I Renderer: Found 15 races
+(tap New Game at 720,943)
+-> chargen with the real world rendered behind it (05_firehd_real_esm_run1_chargen.png)
+pid 27324 alive; FATAL/AndroidRuntime/SIGSEGV 0
+
+Run 2 (force-stop, relaunch, 60 s for the 277 MB load, tap New Game)
+-> chargen (07_firehd_real_esm_run2_chargen.png), pid 28208 alive
+logcat -b all: 0 "FATAL EXCEPTION" / "AndroidRuntime: FATAL" / SIGSEGV for the app.
+The only lowmemorykiller line is
+  E lowmemorykiller: Error writing /proc/28648/oom_score_adj; errno=22
+for a different pid (an adj write error, not a kill of this app).
+
+Not reproduced with the real ESM either (2 runs). The 988 B fixture runs (01-03)
+stand as the "light data" case.

@@ -1,0 +1,29 @@
+2026-12-08 Fire HD 10 G0011K0602760BPN (API 28, armeabi-v7a).
+APK built 13:06:07, sha256 6193681df19916d2ad9dbf30d283323937e58a8f0ccc1bb25cf5aa2f16f9395a
+(contains #17: dead initializePlayerFromESM removed; no other app-code change in this build).
+Loose plugin: the 988 B fixture (TES4 + 5 GRUP), written to files/data/Oblivion.esm.
+
+Run 1
+$ adb -s G0011K0602760BPN shell am start -n com.example.oblivion/.MainActivity
+$ adb -s G0011K0602760BPN shell input tap 720 943        # New Game (hit rect y=916..970)
+I TitleScreen: Menu touch DOWN at (720.0, 943.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1200.0)
+I TitleScreen: Menu selection: New Game
+I Renderer: Game started! Opening character creation (Panel, experimental).
+$ adb shell pidof com.example.oblivion
+25746            # alive; no FATAL/AndroidRuntime line
+Screenshot: 02_firehd_chargen_run1.png (chargen panel rendered)
+
+Run 2 (force-stop, relaunch)
+I TitleScreen: Menu selection: New Game
+I Renderer: Game started! Opening character creation (Panel, experimental).
+$ adb shell pidof com.example.oblivion
+26538            # alive
+Screenshot: 03_firehd_chargen_run2.png
+
+# A first tap sent ~20 s after launch produced no "Menu touch DOWN" at all
+# (the app had not taken focus yet); it was repeated after the menu was up.
+# That is an input-focus issue, not a crash.
+
+Not reproduced: the ticket's crash (New Game with the default Panel) did not
+occur in either run. Caveat: the ESM here is the 988 B fixture, not the 277 MB
+real plugin; the original report did not name the plugin or the APK sha.
