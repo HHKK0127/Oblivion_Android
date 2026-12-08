@@ -372,3 +372,13 @@
 
 - 陰性対照: render の push 列（`0xFD4`/`0xFD5`/`0xFD6`/`0xFD1`/`0xFD7`/`0xFD8`）は各 1・混在なし。`xrefs`(32-bit incomplete) は根拠にしていない。
 - 未確認: node+0x18 スキップの到達性 `[部分確定]`（gate 充填経路未追跡）、vtable `0xA68A70` クラス名、pagecount(0xFEF) の出所（v758 領域）。
+
+## 追記（2026-12-08）— q v758（`0xFEF` pagecount producer/consumer）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v758 | `v758_pagecount.md` | `push 0xFEF` は**全域 2 件のみ**: 登録 `0x58ABC6`（`push 0xA6A43C`→`0x58A0A0`）と**唯一の SetFloat** `0x5928FE`（`FUN_00592390` TileText render 尾; `0x5928E5 fild [esp+0x98]`）。固定 offset 直書き 0。**reader = 0**（`0x588BD0`/`0x588C10`/`0x588B80` 前置 0 件, negative）。書込値の経路: `[esp+0x98]`＝`P+0x2C`（`P`=`0x59285C lea [esp+0x70]`）、`0x578960` が **`P+0x2C := P+0x0C`** と転記（`P+0x0C`=正規化ブロック `0x592553..` の out1）。実行条件= `ishtml!=0 || fontflag!=0` の `0x592784` 側のみ。**行数/`0xFD6`/`0xFCA`/`0xFCB`/子要素数のいずれでもない**（転記のみ）。`[部分確定]` |
+
+- 対比: pagenum(`0xFD7`)=render の**入力**、pagecount(`0xFEF`)=render の**出力**（プロトコル上は対、consumer 0）。
+- 陰性対照: 外部 producer 否定（値書込=render 内 1 件の自己設定）。自己 read-back 否定（`0xFEF` 再 GetFloat site 0）。wraplines 計数仮説否定（`0xFD6`→`P+0x20`、`0xFEF`→`P+0x2C`）。
+- 未確認: `P+0x0C`（out1）の数値的意味、id を計算で作って `0xFEF` を読み書きする経路、`0x578C10` の他 caller での `P+0x2C` 用途。
