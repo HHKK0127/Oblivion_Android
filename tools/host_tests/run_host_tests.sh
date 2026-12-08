@@ -238,6 +238,7 @@ SOURCES=(
   tools/host_tests/host_stub_syms.cpp
   tools/host_tests/host_gl_stubs.cpp
   tools/host_tests/host_physics_stubs.cpp
+  tools/host_tests/stubs/host_text_renderer_stubs.cpp
   app/src/main/cpp/tests/script_vm_tests.cpp
   app/src/main/cpp/tests/phase45_unit_tests.cpp
   app/src/main/cpp/tests/phase48_stress_test.cpp
@@ -260,6 +261,7 @@ SOURCES=(
   app/src/main/cpp/ui/race_sex_panel.cpp
   app/src/main/cpp/ui/ui_panel.cpp
   app/src/main/cpp/ui/ui_component.cpp
+  app/src/main/cpp/ui/ui_button.cpp
   app/src/main/cpp/ui/ui_draw_helper.cpp
   app/src/main/cpp/ui/ui_slider.cpp
   app/src/main/cpp/ui/ui_toggle.cpp
@@ -292,6 +294,7 @@ SOURCES=(
   app/src/main/cpp/tests/player_character_state_tests.cpp
   app/src/main/cpp/tests/dds_upload_tests.cpp
   app/src/main/cpp/tests/esm_integrity_tests.cpp
+  app/src/main/cpp/tests/ui_button_tests.cpp
   app/src/main/cpp/game/player_character_state.cpp
   app/src/main/cpp/ui/xml_parser.cpp
   app/src/main/cpp/ui/menu_xml_interpreter.cpp

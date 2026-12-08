@@ -40,6 +40,7 @@
 #include "tests/player_character_state_tests.h"
 #include "tests/dds_upload_tests.h"
 #include "tests/esm_integrity_tests.h"
+#include "tests/ui_button_tests.h"
 #include "tests/fader_slot_array_tests.h"
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
@@ -302,6 +303,14 @@ int main() {
             EsmIntegrityTests t;
             const bool ok = t.runAllTests();
             runSuite("EsmIntegrityTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // UIButton press pipeline (#224.1): ui_button.cpp is linked with the
+            // five TextRenderer symbols stubbed; DOWN sets pressed, UP clears it.
+            UIButtonTests t;
+            const bool ok = t.runAllTests();
+            runSuite("UIButtonTests", ok, t.getSummary(), failed);
         }
 
         {
