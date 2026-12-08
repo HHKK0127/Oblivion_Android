@@ -127,3 +127,4 @@
 - **B-3 閉止**。v724 の canon 転記はレーン A/B/C 報告後にまとめる。
 - 未確認: E−140 の read 全列挙（既存 probe は store のみ）、ctor+0x18（結果長）の他経路 read。
 - **追補（`[esp+0x24]` 初期化）**: 初期化は `0x575BC4 mov [esp+0x1c],eax`＝`f2i(font+0x38->+0x850)`（slot E−1216）。ctor+0xc は値ロード 0 件（cmp/mov-INT_MAX/mov-tail のみ）で初期化元になり得ない。`[esp+0x24]` は `cmp` に現れない（`0x575F51` の cmp は E−1212 の別 slot）。→ **wraplimit(0xFD5) は完全に不活性、clamp も dead**。port は `0xFD5` を不活性 trait として扱う。`[確定(命令)(negative)]`
+- **v721 B 節（統合 2026-12-08）**: `tmp/re/v721_text_draw_canon.md` に B-1（arg2=0xFD4/arg3=0xFD5/arg5=0xFD6/arg6=0xFD1、絶対番地 E−0x9C/−0x8C/−0x90/−0x84）・B-2（空白→改行置換 / `~`→`"-\n"` / 候補なし→`-`＋改行 / 明示改行最優先 / タブ候補外）・B-3（wraplines 停止 `0x57625E`→`0x57628A` trim、最後の改行まで NUL、記号なし、残テキスト破棄）・B-4（`0xFD5` 完全不活性、clamp dead、`[esp+0x24]` init=font+0x850）・B-5（持ち越し 5 件）・port 最終行を転記。
