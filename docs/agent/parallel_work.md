@@ -34,6 +34,31 @@
 - 並行で進めた項目は、コミット本文か報告に「ビルド待ちの間に実施」と書く
 - 濁った測定値は「同時ビルドあり」を添える。比較に使うなら取り直す
 
+## レーン分担（2026-12-08 現在）
+
+複数セッションが同じ本体ツリーで作業する。**編集域を分けて衝突を避ける。**
+
+| レーン | 担当 | 占有する編集域 |
+|---|---|---|
+| RE セッション（`ses_e55f5e1e…`）| NIF パーサ／chargen の RE 裁定 | `crates/nif-core` / `crates/nif-ffi` / `app/src/main/cpp/assets/nif_parser.*` / `tools/nif_oracle/*` / `docs/evidence/fixtures/nif/oracle/*` / `tmp/re/*`（裁定ノート・`00_numbering_ledger.md`）|
+| 作製・テストレーン（当方）| host テスト・docs 転記・回帰撮影 | `app/src/main/cpp/tests/*` / `tools/host_tests/*` / `docs/*` / `docs/evidence/*` / `STATE.md` |
+
+- **RE セッションは master を直接 push する。** ビルドを始める前に `git pull --rebase origin master` で追随する。
+- **`tmp/re/00_numbering_ledger.md` は RE が live 編集**。追記したい内容は `tmp/re/00_ledger_gaps.md`（別ファイル）へ退避し、RE が idle になったら台帳へ畳む。
+- RE が `npc_manager` / `tools/host_tests` / `race_sex_panel.cpp` に触れ始めたら、当方はそのファイルで停止する。
+
+## 凍結ファイル（本体編集不可）
+
+- `app/src/main/cpp/ui/*`（テスト追加のみ可）
+- `tmp/re/00_numbering_ledger.md`
+- `docs/evidence/234/capture_meta.txt`（レーン共有。別レーンは `capture_meta_<lane>.txt` を新規作成）
+
+## ビルドの直列化
+
+主ライン（NIF オラクル）のビルド／host suite と、並行ラインのビルド／suite を**同時に走らせない**。
+`/mnt/c` 上の I/O 競合で両方タイムアウトする（2026-12-07 実測: host suite と gradle を同時実行で両方 SIGTERM）。
+交互に走らせ、待ち時間に読み取り・docs・チケットを進める。
+
 ## 要点（最小版）
 
 - ビルド待ちは読み取り・台帳・docs・別チケットの実装に使う。ビルド対象ツリーは触らない。
