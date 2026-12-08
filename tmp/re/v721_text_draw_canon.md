@@ -515,6 +515,61 @@
 
 ---
 
+## 第三次 追補 B-1b 残り4（call 収支監査・絶対番地照合）`[確定(命令)]`
+
+### 事実（call 収支監査 `0x5924C0`〜`0x5926E5`、`ret` は実バイト）
+- `0x588B80`=`ret 4`(`c2 04 00`) / `0x588BD0`=`ret 4` / `0x588C10`=`ret 4` / `0x4028D0`=`ret 8`(`c2 08 00`): **push 数と一致、残余 0**。
+- `0x402E30`=`ret 0`(`c3`): push 2 + 直後 `add esp,0x10`。
+- `0x401F00`=`ret 0`(`c3`): push 1 + 直後 `add esp,4`。
+- `0x57D7A0` / `0x9828C0` / `0x576A30`=`ret 0`(`c3`): push 0（残余 0）。`0x70B780`=`ret 4`: push 1（残余 0）。
+- → **callee が捨てず caller も `add esp` しない（=収支の合わない）call は 0**。cdecl の 2 件は明示 `add esp` で対。**−4 は call の不整合由来ではない**。
+
+### 事実（絶対番地 `E`=entry esp、`M=raw−D`、絶対=`E+M`）
+- pipelined store の trait 割当（実バイトで再確認）: `push 0xFD4`→`[esp+0x20]`@`0x592402` / `push 0xFD5`→`[esp+0x30]`@`0x592417` / `push 0xFD6`→`[esp+0x2c]`@`0x59242C` / `push 0xFD1`→`[esp+0x38]`@`0x592441`。
+- **store**（`0x5923F0`〜`0x592510`。区間内で esp は変動するが D を各命令で積算）:
+
+| 命令 | raw | D | M | 絶対 | trait |
+|---|---|---|---|---|---|
+| 0x592402 | 0x20 | 0xBC | −0x9C | E−0x9C | 0xFD4 |
+| 0x592417 | 0x30 | 0xBC | −0x8C | E−0x8C | 0xFD5 |
+| 0x59242C | 0x2C | 0xBC | −0x90 | E−0x90 | 0xFD6 |
+| 0x592441 | 0x38 | 0xBC | −0x84 | E−0x84 | 0xFD1 |
+| 0x59249A | 0x34 | 0xBC | −0x88 | E−0x88 | 0xFD7 |
+| 0x5924E0 | 0x40 | 0xBC | −0x7C | E−0x7C | 0xFCD |
+| 0x592504 | 0x44 | 0xBC | −0x78 | E−0x78 | 0xFCE |
+
+- **tail**（`0x5926E5`〜`0x59270A`。`0x5926E9` 以降 push が 1 本ずつ増える）:
+
+| 命令 | raw | D | M | 絶対 | arg |
+|---|---|---|---|---|---|
+| 0x5926E5 | 0x34 | 0xB8 | −0x84 | E−0x84 | arg6 |
+| 0x5926EB | 0x50 | 0xBC | −0x6C | E−0x6C | arg8 |
+| 0x5926F6 | 0x38 | 0xC8 | −0x90 | E−0x90 | arg5 |
+| 0x5926FC | 0x44 | 0xD0 | −0x8C | E−0x8C | arg3 |
+| 0x592701 | 0x38 | 0xD4 | −0x9C | E−0x9C | arg2 |
+| 0x592706 | 0x40 | 0xD8 | −0x98 | E−0x98 | arg1 |
+
+### 判定
+- **絶対番地で一意に確定（前ターンと食い違いなし）** `[確定(命令)]`:
+  - **0xFD4 → arg2（ptr）** = `E−0x9C`
+  - **0xFD5 → arg3（ptr）** = `E−0x8C`
+  - **0xFD6 → arg5（val）** = `E−0x90`
+  - **0xFD1 → arg6（val, justify）** = `E−0x84`
+  - arg1=`E−0x98`（BSString 一時）/ arg4=0 / arg7=0xa / arg8=`E−0x6C` / arg9=1
+- **`0xFD7`（E−0x88）は 670 の引数に載らない**（tail の読む M に −0x88 が無い）。
+- **arg6 は 0xFD1（justify）であり 0xFD7 ではない**: justify の store は `E−0x84`、`0xFD7` の store は `E−0x88`。tail read `0x5926E5` は `E−0x84`。
+- **−4 の正体**: store `0x592441`（D=0xBC, raw 0x38）と read `0x5926E5`（D=0xB8, raw 0x34）の間で D が 4 減る（cdecl の `add esp` 収支）。raw も 4 減るため絶対番地は同一 `E−0x84`。**±4 ずれではなく、D 変化を raw が相殺した正常**。
+
+### 陰性対照
+- arg1 の絶対番地 `E−0x98` が `0x4028D0` の出力先（`0x592651 lea ecx,[esp+0x28]`、D=0xC0 → M=−0x98 → `E−0x98`）と**一致**。→ 絶対番地化は 4 ずれていない。arg1 が BSString と別番地になれば D 積算が誤っていたはず。
+
+### 未確定
+- arg8（`E−0x6C`）・arg9（=1）の実体/方向（B-1d 残り step 4/5）。
+- 0xFD4/0xFD5/0xFD6 の XML 名（wraplimit/wraplines/width の内訳）。
+
+### port 対応
+- 変更なし。wrap/justify の引数対応は前ターン（0xFD4=arg2 / 0xFD5=arg3 / 0xFD6=arg5 / 0xFD1=arg6）で正しく、絶対番地監査で裏付けられた。
+
 ## 参照
 
 - 命令: `FUN_00592390`（TileText render）、vtable `0xA6AEC4`、`0x588BD0`(GetFloat)/`0x588C10`(GetString)/`0x4028D0`(SetString)、`0x576A30`(font table)、`0x9828C0`(float→int)、`0x590580`(text node)、`0x6FF8A0`(draw)、fmt `0xA6B1A4`=`"%0.f"`、`0xA2F928`(double 1.0)。
