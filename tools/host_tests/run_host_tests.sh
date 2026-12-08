@@ -295,6 +295,7 @@ SOURCES=(
   app/src/main/cpp/tests/dds_upload_tests.cpp
   app/src/main/cpp/tests/esm_integrity_tests.cpp
   app/src/main/cpp/tests/ui_button_tests.cpp
+  app/src/main/cpp/tests/ui_component_tests.cpp
   app/src/main/cpp/game/player_character_state.cpp
   app/src/main/cpp/ui/xml_parser.cpp
   app/src/main/cpp/ui/menu_xml_interpreter.cpp

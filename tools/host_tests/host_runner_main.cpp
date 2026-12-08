@@ -41,6 +41,7 @@
 #include "tests/dds_upload_tests.h"
 #include "tests/esm_integrity_tests.h"
 #include "tests/ui_button_tests.h"
+#include "tests/ui_component_tests.h"
 #include "tests/fader_slot_array_tests.h"
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
@@ -311,6 +312,14 @@ int main() {
             UIButtonTests t;
             const bool ok = t.runAllTests();
             runSuite("UIButtonTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // UIComponent base behaviour: visibility, parent link, rect test,
+            // child absolute position. ui_component.cpp is already linked.
+            UIComponentTests t;
+            const bool ok = t.runAllTests();
+            runSuite("UIComponentTests", ok, t.getSummary(), failed);
         }
 
         {
