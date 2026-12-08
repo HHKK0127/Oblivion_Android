@@ -44,6 +44,9 @@ bsxflags=1
   bsxflags[0]=7 (0x00000007)
 collision node_index=10(NiNode) rigid_body_index=16(bhkRigidBody) target_name=none
 shape type=3
+shape center=-0.0716934428 -1.16086197 4.26782322
+shape half_extents=0 0 0
+shape radius=6.210567 height=4.57545471
 rigid_body mass=70 friction=0.600000024 restitution=0.200000003
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

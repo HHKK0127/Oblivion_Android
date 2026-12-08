@@ -195,7 +195,18 @@ int main(int argc, char** argv) {
             // type it resolves to. Count before elements; 0xFFFFFFFF -> none.
             const CollisionShape& shape = collision.shape;
             printf("shape type=%d\n", static_cast<int>(shape.type));
-            if (shape.type == CollisionShapeType::List) {
+            if (shape.type == CollisionShapeType::Box ||
+                shape.type == CollisionShapeType::Sphere ||
+                shape.type == CollisionShapeType::Capsule) {
+                // The fixed-size shapes: only scalars, no variable-length payload,
+                // so no SHA-1 is needed. On-disk order is center, half extents,
+                // radius, height.
+                printf("shape center=%.9g %.9g %.9g\n",
+                       shape.center.x, shape.center.y, shape.center.z);
+                printf("shape half_extents=%.9g %.9g %.9g\n",
+                       shape.halfExtents.x, shape.halfExtents.y, shape.halfExtents.z);
+                printf("shape radius=%.9g height=%.9g\n", shape.radius, shape.height);
+            } else if (shape.type == CollisionShapeType::List) {
                 printf("shape sub_shapes=%zu\n", shape.subShapeRefs.size());
                 for (size_t i = 0; i < shape.subShapeRefs.size(); ++i) {
                     const uint32_t index = shape.subShapeRefs[i];
