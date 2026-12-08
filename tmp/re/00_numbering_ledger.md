@@ -219,3 +219,11 @@
 
 - **決着**: **v738 が正しく、v735 の「fidiv は depth をクリップ z へ」は誤り（`[確定(命令)(negative)]` 撤回）**。depth=`+0x58`(y) / 座標=`+0x5c`(z) で別スロット・別系列。canon C 節を新設し E 分を転記（fidiv は v744 で解決）。`0x588B80` を「明示設定 or 非 0」に注記。
 - 未確認: 第 1 fidiv(÷W) の生存、aspect 戻りの最終用途、depth(y) が間接的に clip z へ写るか。
+
+## 追記（2026-12-08）— v745（Part B 棚卸し、読取りのみ）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v745 | `v745_partB_scope.md` | port 現行: `text_wrap.{h,cpp}`（空白のみ候補・排他閾値・`~` 無し・行数上限無し・タブ除去）／`MenuTextComponent::render` は **1 行描画で wrap 未実装**（`menu_text_component.h:47`）。canon B 節との差分 D1〜D8（候補に `~` 追加 / `~`→`"-\n"`・候補なし→`-`＋改行 / wraplines(+0x14) 停止＋trim / タブ 75px / 複数行描画 / `wraplines`+`ishtml` 配線 / 幅正規化）。D3（排他閾値）は現行一致。除外=#234⑤（chargen/options/message_box/dialogue）。 |
+
+- **Part B 書換は L2 待ち。本便は棚卸しのみ（`app/` 未編集・非ビルド）。**
