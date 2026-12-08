@@ -111,6 +111,17 @@
 - → 原因は描画条件ではなく **押下状態が入っていない**側。`onTouchDown`→`onEvent`（`:203`）の早期 return（`!isVisible() || !enabled`）／`contains`（既に [確定負] 追記5）／`hitTestScreen`・`widgetForId`（既に [確定負]）のいずれか。残るは **`!isVisible()`**（applyLayout の `isElementVisible`）or 撮影対象。`[未確定]`。
 - → `#225` の証拠（2 s 保持で 5222px）は、条件式上は**現行コードでも成立するはず**。よって「tail 実装前のビルド」ではなく、**`pressed` が立たない別要因**（ビルド差 or 対象差）。
 
+## 追記7（2026-12-08）— `isVisible()` と描画/イベントの対称性 `[確定(コード)]`
+
+- 問い（ユーザ）: (a) `isVisible()` は親を辿るか (b) 行ボタンの `visible` を誰がいつ false にするか (c) `render()` は `visible` を見るか（非対称の有無）。
+- 実読:
+  - **(a) 親を辿らない**: `UIComponent::isVisible()` = `return visible;`（`ui_component.h:136`）。**自身のフラグのみ**。
+  - **(c) `render()` も `visible` を見る（対称）**: `UIComponent::render()` = `if (!visible || !initialized) return;`（`ui_component.cpp:35`）。`renderChildren()` = `if (child && child->isVisible()) child->render();`（`:293`）。`UIButton::render()` = `if (!isVisible()) return;`（`ui_button.cpp:87`）。→ **描画とイベントは同じ `visible` を見る**。**「描画はされるが `onEvent` では弾かれる」非対称は [確定負]**。
+  - **(b) `visible` の設定元**: `applyLayout`（`race_sex_panel_instantiator.cpp:260`）= `e.widget->setVisible(isElementVisible(e.page_slot, row))`。`isElementVisible(slot,row)` = **`slot == current_page_ && isRowVisible(row)`**（`race_sex_panel.cpp:736-737`）。→ **ページコンテナは無く、widget 単位の `visible`**。Main のタブ行は `slot==PAGE_MAIN==current_page_` かつ窓内 → **`visible=true`**（描画されている以上 false ではない）。
+  - **返り値経路**: `UIButton::onEvent` の `!isVisible() || !enabled` は **早期 `return false`**（`ui_button.cpp:203-214`）。`onTouchDown` = `return onEvent(TOUCH_DOWN,…)`（`:259-262`）。renderer は true のときだけ `chargenPressedButton` を立てる（`renderer.cpp:8479-8482`）。→ **false が返れば押下は入らない**（あなたの指摘どおり）。
+- → **`!isVisible()` も [確定負]**（タブは描画＝visible=true）。`!enabled` も既定 true で [確定負]。→ `onEvent` の早期 return 3 条件（visible/enabled/contains）はすべて否定。
+- → 残候補: (i) **タップ座標 → 行の対応**（`hitTestScreen` がタブ 201 を返しているか。返っていれば `contains` も通るはず）、(ii) **別 APK での撮影**（別レーン再起動中のビルド）。`[未確定]`。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
@@ -120,4 +131,5 @@
 - 2026-12-08 追記4: `widgetForId` の id マップ（`id_to_index_`）は `add_element` のみが埋め、ラベルは入れない。Button 行はラベル自体を作らない。→ **「ラベルが id を上書き」仮説は [確定負]**。
 - 2026-12-08 追記5: `ChargenUi` 既定=None・New Game=Panel（**Legacy 仮説 [確定負]**）。`contains` と `hitTestScreen`/`itemRectDevice` は同じ `panelOriginX`/`layoutScale` を使い座標系一致（**canvas/device 取り違え [確定負]**）。
 - 2026-12-08 追記6: marker 条件式 = **`isPressed() || tail`**（tail 単独ではない）／金 = `pressed || hovered`。→ **「tail 単独」仮説 [確定負]**。どちらも出ない = `pressed` が false。残候補は `!isVisible()`/対象差 [未確定]。
+- 2026-12-08 追記7: `isVisible()` は**親を辿らない**（自身のフラグのみ）。`render` も `visible` を見る（**非対称 [確定負]**）。`visible` は `applyLayout` の `slot==current_page_`。→ **`!isVisible()` [確定負]**、`!enabled`/`contains` も [確定負]。残候補は「タップ→行の対応」or「別 APK」[未確定]。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
