@@ -45,6 +45,7 @@ blockCount=95
 bsxflags=1
   bsxflags[0]=33 (0x00000021)
 collision=none
+rigid_body=none
 nodes=95
 node[0] name=FireTorchSmall type=NiBillboardNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

@@ -34,6 +34,7 @@ blockCount=26
 bsxflags=1
   bsxflags[0]=1 (0x00000001)
 collision=none
+rigid_body=none
 nodes=26
 node[0] name=PCloud01-Emitter type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

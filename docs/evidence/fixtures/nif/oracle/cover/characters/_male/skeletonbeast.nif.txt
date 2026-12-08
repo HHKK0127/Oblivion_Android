@@ -25,6 +25,13 @@ blockCount=426
 bsxflags=1
   bsxflags[0]=7 (0x00000007)
 collision node_index=8(NiNode) rigid_body_index=12(bhkRigidBody) target_name=none
+rigid_body mass=59.9999962 friction=0.600000024 restitution=0.200000003
+rigid_body linear_velocity=0 0 0
+rigid_body angular_velocity=0 0 0
+rigid_body rotation=1 0 0 0 1 0 0 0 1
+rigid_body translation=8.58148681e-08 -0.126283735 9.6318922
+rigid_body scale=1
+rigid_body collision_group=0x00000008 collision_filter=0x00000000 is_trigger=0
 nodes=426
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSBound typeIdx=1 parent=-1 children=0 hasGeom=0

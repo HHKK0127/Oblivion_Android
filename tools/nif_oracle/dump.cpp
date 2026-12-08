@@ -147,6 +147,36 @@ int main(int argc, char** argv) {
         }
     }
 
+    // #236: bhkRigidBody / bhkRigidBodyT. One line per field, in the
+    // RigidBodyInfo order the header exposes (which is the on-disk order).
+    // Floats use %.9g: float32 round-trips at 9 significant digits, so a diff
+    // here means the two readers store a different value or width, not rounding.
+    {
+        RigidBodyInfo body;
+        if (parser.parseBhkRigidBody(body)) {
+            printf("rigid_body mass=%.9g friction=%.9g restitution=%.9g\n",
+                   body.mass, body.friction, body.restitution);
+            printf("rigid_body linear_velocity=%.9g %.9g %.9g\n",
+                   body.linearVelocity.x, body.linearVelocity.y, body.linearVelocity.z);
+            printf("rigid_body angular_velocity=%.9g %.9g %.9g\n",
+                   body.angularVelocity.x, body.angularVelocity.y, body.angularVelocity.z);
+            printf("rigid_body rotation=%.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g\n",
+                   body.transform.rotation.m[0][0], body.transform.rotation.m[0][1],
+                   body.transform.rotation.m[0][2], body.transform.rotation.m[1][0],
+                   body.transform.rotation.m[1][1], body.transform.rotation.m[1][2],
+                   body.transform.rotation.m[2][0], body.transform.rotation.m[2][1],
+                   body.transform.rotation.m[2][2]);
+            printf("rigid_body translation=%.9g %.9g %.9g\n",
+                   body.transform.translation.x, body.transform.translation.y,
+                   body.transform.translation.z);
+            printf("rigid_body scale=%.9g\n", body.transform.scale);
+            printf("rigid_body collision_group=0x%08X collision_filter=0x%08X is_trigger=%d\n",
+                   body.collisionGroup, body.collisionFilter, body.isTrigger ? 1 : 0);
+        } else {
+            printf("rigid_body=none\n");
+        }
+    }
+
     const auto& nodes = parser.getNodes();
     printf("nodes=%zu\n", nodes.size());
     for (size_t i = 0; i < nodes.size(); ++i) {

@@ -26,6 +26,13 @@ blockCount=23
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=9(bhkRigidBodyT) target_name=LowerJugTan01
+rigid_body mass=1.20000005 friction=0.300000012 restitution=0.300000012
+rigid_body linear_velocity=0 0 0
+rigid_body angular_velocity=0 0 0
+rigid_body rotation=1 0 0 0 1 0 0 0 1
+rigid_body translation=0.00199699542 0 0
+rigid_body scale=1
+rigid_body collision_group=0x00000004 collision_filter=0x00000000 is_trigger=0
 nodes=23
 node[0] name=LowerJugTan01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

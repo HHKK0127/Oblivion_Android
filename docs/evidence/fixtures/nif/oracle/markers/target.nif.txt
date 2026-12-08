@@ -20,6 +20,7 @@ blockDataOffset=292 fileSize=989
 blockCount=11
 bsxflags=0
 collision=none
+rigid_body=none
 nodes=11
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=NiZBufferProperty typeIdx=1 parent=-1 children=0 hasGeom=0

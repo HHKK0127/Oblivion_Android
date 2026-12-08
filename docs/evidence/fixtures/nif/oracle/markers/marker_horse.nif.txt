@@ -14,6 +14,7 @@ blockDataOffset=218 fileSize=1633
 blockCount=5
 bsxflags=0
 collision=none
+rigid_body=none
 nodes=5
 node[0] name=marker_horse type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name=marker_horse:0 type=NiTriStrips typeIdx=1 parent=-1 children=0 hasGeom=1

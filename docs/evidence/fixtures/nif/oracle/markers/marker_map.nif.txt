@@ -22,6 +22,7 @@ blockDataOffset=48 fileSize=3026
 blockCount=13
 bsxflags=0
 collision=none
+rigid_body=none
 nodes=13
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=NiZBufferProperty typeIdx=1 parent=-1 children=0 hasGeom=0

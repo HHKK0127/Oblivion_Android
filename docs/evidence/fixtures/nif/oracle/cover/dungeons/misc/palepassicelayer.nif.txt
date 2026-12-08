@@ -23,6 +23,13 @@ blockCount=13
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=4(bhkRigidBody) target_name=IcePad
+rigid_body mass=0 friction=0.100000001 restitution=0.300000012
+rigid_body linear_velocity=0 0 0
+rigid_body angular_velocity=0 0 0
+rigid_body rotation=1 0 0 0 1 0 0 0 1
+rigid_body translation=57.150692 57.1506882 15.9325638
+rigid_body scale=1
+rigid_body collision_group=0x00000000 collision_filter=0x00000000 is_trigger=0
 nodes=13
 node[0] name=IcePad type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0
