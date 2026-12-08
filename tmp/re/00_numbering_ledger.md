@@ -210,3 +210,12 @@
 
 - **v735 との突き合わせ（要検証）**: v735 は `-0.008` を depth→座標スケール、v738 は `fidiv[0xb06c50]`/`+1.0` を `+0x5c`(-y) 側と結論。`+0x58=depth` は両者一致。差は `0x57E7C0` の `fidiv` 系列の帰属で、L2 前に verifier で詰める候補。
 - 未確認: UI カメラ投影 near/far と `ZENABLE`/`ZWRITEENABLE` state、`0x403190` の意味、`+0x58` 二重加算、layout 子の vtable。
+
+## 追記（2026-12-08）— v744（`0x57E7C0` の fidiv 帰属決着）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v744 | `v744_e7c0_fidiv.md` | `0x57E7C0` 全域実読。**`0x57E8E3 fidiv [0xb06c50]` の被除数 = `0x57D7F0()`（aspect）の戻り（レジスタ）で depth ではない**。結果は `0x57E940 fstp`→`0x57E95B` で **`+0x5c`（z）**へ。depth は `GetFloat(0xFAB)×-0.008`（`0x57E8BD`/`0x57E8C3`→`0x57E958`）で **`+0x58`（y）に直接**。`+0x54`=入力 x のまま。第 1 の `0x57E853 fidiv [0xb06c4c]` 結果は `[esp+0x30]` 上書きで tile 非出力。 |
+
+- **決着**: **v738 が正しく、v735 の「fidiv は depth をクリップ z へ」は誤り（`[確定(命令)(negative)]` 撤回）**。depth=`+0x58`(y) / 座標=`+0x5c`(z) で別スロット・別系列。canon C 節を新設し E 分を転記（fidiv は v744 で解決）。`0x588B80` を「明示設定 or 非 0」に注記。
+- 未確認: 第 1 fidiv(÷W) の生存、aspect 戻りの最終用途、depth(y) が間接的に clip z へ写るか。

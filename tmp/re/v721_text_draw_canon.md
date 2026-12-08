@@ -79,7 +79,7 @@
 
 ## 追補（2026-12-08）— 色/alpha ブロック（`FUN_00592390` L82-165）`[確定(命令)]`
 
-- 4 trait を **「存在チェック（`0x588B80`）→ 有れば GetFloat（`0x588BD0`）、無ければ `fldz`（=0.0）」** で読む:
+- 4 trait を **「存在チェック（`0x588B80`）→ 有れば GetFloat（`0x588BD0`）、無ければ `fldz`（=0.0）」** で読む: **v743 注記: `0x588B80` は「存在チェック」ではなく「明示設定 or 非 0」判定**（`cmp byte [slot+0x1a],0`（`modified`）→ 1、else `fvalue([slot+4])!=0` → 1、else 0）。`[確定(命令)]`
   - red（`0xFCC`）→ `[esp+0x40]`、green（`0xFCD`）→ `[esp+0x44]`、blue（`0xFCE`）→ `[esp+0x48]`、alpha（`0xFA7`）→ `[esp+0x18]`。
 - 正規化: alpha は `fldz; fcom` で 0 と比較（`0x592553-55e`）、次いで `0xA3DDD8`（double。`fld qword [0xA3DDD8]`）で割る系（`0x59256E fdiv st(2)` 等）。RGB も `fucom` で同型に正規化（`0x592596`〜）。
 - → **未指定の rgb/alpha は 0.0 になる**（`fldz`）。`0xA40098` = 既定 alpha 候補（`0x592572` の else 枝）。
@@ -618,10 +618,20 @@
   - `edi+0x58` = **`GetFloat(0xFAB) × -0.008`**（変換後深度）
   - `edi+0x5c` = 座標 B（非深度。layout 既定 = 縦オフセット）
   - 生バイト: `0x592739 fmul [0xA68FD0]` → `0x592755/764/76f` の 3 store。`0x576670` の既定は `0x5767db/7e6/7f8`。
-- **`-0.008` の単位** `[部分確定]`: depth を座標空間へ落とす固定スケール（depth 1 単位 = −0.008 座標単位）。8 site 共通（`0x57E8BD`/`0x57E9CC`/`0x57F743`/`0x584ABC`/`0x58F3AE`/`0x58F49D`/`0x5920C1`/`0x592739`）。`0x57E7C0` では `+1.0` 後に viewport 次元（`0xb06c4c/50`、`0x4983AC` の D3D viewport 設定由来）で割って画素へ。
+- **`-0.008` の単位** `[部分確定]`: depth を座標空間へ落とす固定スケール（depth 1 単位 = −0.008 座標単位）。8 site 共通（`0x57E8BD`/`0x57E9CC`/`0x57F743`/`0x584ABC`/`0x58F3AE`/`0x58F49D`/`0x5920C1`/`0x592739`）。**v744 訂正**: `0x57E7C0` の `0x57E8E3 fidiv [0xb06c50]` は **depth を割る式ではなく**、被除数は `0x57D7F0()`（aspect）の戻りで、結果は `+0x5c`（z）へ。`+1.0` は z の clamp 上下限。depth×-0.008 は `+0x58`（y）に直接入る（`0x57E8C3`→`0x57E958`）。→ **v735 の「fidiv は depth をクリップ z へ」を撤回**（詳細 `tmp/re/v744_e7c0_fidiv.md`）。
 - **locus 鎖** `[確定(命令)]`: `0x588D90` は `+0x10` 親鎖を遡り、各祖先の子リストを `locus(0xFA6)==2.0`（`0xA379B4`）でゲートして `depth(0xFAB)` を累積。`0x589390` は同じ親鎖をルート直下まで遡る **鎖末端**（最深子ではない）。
 - **B-1d base** `[確定(命令)]`: `0x5763CA` の `ebx` = **ctor**（`+0` BSString 代入 `0x5763A6 call 0x4028D0`、`+8/+0xc/+0x10/+0x14/+0x18` の int 列）。arg3（`0xFD5`）は 1 dword なので構造体ではない。`0xFD4`/`0xFD5` は ctor 入口で clamp 正規化（`<=0→INT_MAX`）後、tail が計算値で上書きし、戻り後に `0x576740/0x576743` が *arg2/*arg3（render ローカル E−0x9C/E−0x8C）へ書き戻す。`0xFD5` は SetFloat されず render も E−0x8C を読まないため trait は入力のまま（実質 dead output）。詳細 `tmp/re/v737_wrap_stop_trim.md`。
 - 詳細・陰性対照・未確認は `tmp/re/v735_depth_and_fields.md`。B-2（`0xFD4` の分割ループ接続）には進んでいない。
+
+## C 節（統合 2026-12-08: depth 適用点と描画順。由来 v738/v744）`[確定(命令)]`／一部 `[部分確定]`
+
+- **`0x59277D` の consumer**: `[esi+0x24]` = **`NiNode`**（vtable `0xA7E38C`、RTTI `.?AVNiNode@@`）。`vtable+0x84`（`0xA7E410`）= **`0x70AF00` = `NiNode::AttachChild(NiAVObject*, bool)`**。子配列 `+0xac` へ append するだけで、`+0x54/58/5c` を直接読まない。`[確定(命令)]`
+- **`+0x54/58/5c` = NiTransform translate x / y / z**（`0x708450`→`0x718A50`→`0x70FD10` 閉合で同定）。`[確定(命令)]`
+- **depth は `+0x58`（y）**: `0x57E7C0` の `+0x58` は `GetFloat(0xFAB)×-0.008`（`0x57E8BD`/`0x57E8C3`→`0x57E958`）。`+0x5c`（z）は入力 z から aspect 系列を引いた座標値。`+0x54` は入力 x のまま。render（`0x592390`）も同型（`+0x54`←`0xFAD` x / `+0x58`←depth / `+0x5c`←`fchs(0xFAC)`）。
+- **`0x57E8E3 fidiv [0xb06c50]` の帰属 = `[矛盾]`（v744 で決着）**: 被除数は **`0x57D7F0()`（aspect）の戻り**で **depth ではない**。結果は **`+0x5c`（z）**へ。→ **v735 の「fidiv は depth をクリップ z へ落とす」を撤回**。depth は `+0x58`（y）に直接入る。`[確定(命令)]`
+- **`0xb06c4c/50` = viewport 幅/高**（`0x4983AC/B2`←`0xb06c5c/64`、D3D テクスチャ生成へ渡る）。`0xFD7`(pagenum) は render ローカル `E−0x28` に退避され depth 非読 → 独立。`[確定(命令)]`
+- **描画順 = z バッファ寄与 / ソートキー否定**。depth は translate.y で、`z`（`+0x5c`）とは別成分。→ **depth が描画順に直接寄与する証拠は無い**。`[部分確定]`
+- 詳細 `tmp/re/v738_depth_apply.md` / `tmp/re/v744_e7c0_fidiv.md`。
 
 ## B 節（統合 2026-12-08: 引数対応・分割規則・行数上限・`0xFD5` 不活性）
 
