@@ -1,0 +1,31 @@
+2026-12-08 Fire HD 10 G0011K0602760BPN (API 28, armeabi-v7a, low frame rate).
+APK 09:58:01 (contains the UP-cancel fix).
+
+The app renders 1920x1200 on a 1200x1920 panel; the hit rects are the same as
+the emulator's (TitleScreen: Menu hit layout (screen 1920x1200), New =
+x=[674.8..767.3] y=[916.1..970.1]), so the tap point is (720, 943).
+The device was asleep on the first launch (black screencap, no TitleScreen
+lines); KEYCODE_WAKEUP brought it back.
+
+1) Stuck path with the 956 B copy:
+   I TitleScreen: Menu selection: New Game                                   10:05:58.799
+   (black screen, 07_firehd_black.png)
+   W TitleScreen: New Game hand-off still pending; tap cancels the transition 10:06:04.648
+   I TitleScreen: Transition cancelled; back on the main menu                 10:06:04.649
+   -> title menu (08_firehd_escape_menu.png). Exactly one "Menu selection" line:
+      the same-gesture re-arm does not happen here either.
+
+2) The data arrives late (988 B fixture written at ~10:07:01):
+   I AssetManager: Loose plugin Oblivion.esm is 988 bytes; waiting 1500 ms ... 10:07:01.791
+   I Renderer:   [OK] Extracted Oblivion.esm (988 bytes)                      10:07:03.801
+   -> no "Game started!"; the menu is still on screen at 10:07:20
+      (09_firehd_late_handoff_menu.png).
+
+3) The player taps New Game again:
+   I TitleScreen: Menu selection: New Game                                   10:07:25.288
+   I Renderer: Game started! Opening character creation (Panel, experimental). 10:07:25.445
+   -> chargen (10_firehd_chargen.png).
+
+So the cancel works on the real device (the original symptom was input death,
+and this device renders at a much lower frame rate than the emulator), and a
+late hand-off does not start the game.
