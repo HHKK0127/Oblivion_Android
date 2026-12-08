@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 3171a39fd32f264f3e6458d8778d712d74a8b230 -->
+<!-- hash: 1e70c308cf2c0752c76340273aab8da49ba09fba -->
 
 ## todo
 
@@ -81,6 +81,7 @@
 - [ ] `    #224` host テストの UI ウィジェット stub を拡張する（ui_button.cpp / text_renderer.cpp を host suite へ）
   > port 側の負債（tsumugi の backlog ではない）。host テストは `ui_button.cpp` をリンクしておらず、足すと `text_renderer.cpp`（`getTextWidth`/`getGlyphBearingX`/`getGlyphHeight`/`getGlyphOffsetY`/`renderText`）を要求 → 現行 stub は `stubs/GLES3/gl3.h` に `GL_R8`/`GL_RED`/`GL_UNPACK_ALIGNMENT`/`glPixelStorei`/`glTexSubImage2D` が無く、`android/asset_manager.h` に `AAsset_getBuffer` が無いためコンパイル不能。結果として `UIButton::onTouchDown`→`isPressed()` のようなウィジェット単位の host テストが書けない（③ で踏んだ）。対応: `tools/host_tests/run_host_tests.sh` の SOURCES に `ui_button.cpp`/`text_renderer.cpp` を追加し、GL/asset stub を拡張する。ゲート変更なので別コミット・要承認。
 - [ ] `#224.001` TRANSITIONING の状態機械を純関数化して host テストで回す（#5 の残件）
+  > 2026-12-08 追記: UISlider/UIToggle は onTouch* を上書きしない（touch は panel 側）ため、setEnabled(false) の拒否・ドラッグ座標列・同一座標クリックは **widget 単体では検証不能**。host の ui_widget_tests は値代数（クランプ/往復/step/normalized/checked 反転）のみ。**panel 側の enabled 拒否は未検証**（race_sex_panel_tests に「disabled な toggle 行の DOWN が値を変えない」を足すか、パネル実装時に対応）。
 - [ ] `    #227` メニュー文字描画の正典（TileText 経路）の残点と、#137 非再現の確認
   > v664（label color/scale）と v566（左上ブロックの描画源＝characterCreationUI->render()）を前提に、**文字が実際にどう描かれるか**の未取得分を確定する。  未取得（列挙）: - フォント解決: XML の `<font>` 番号 → TileText が使うフォント（割当関数・サイズ・GMST/INI 指定） - `justify 0` の実挙動 - 描画順: TileText が menu の描画バッチでどの順に描かれるか  加えて: - **#137 の左上彩色ブロックが現行ビルドで再現しない**ことの確認（v566 mechanism は実測で反証済み） - 再現した場合の git bisect（#137 起票以降の変更）  関連: #217 / #137。出発点: tmp/re/v704_duplicate_triage.md（#034 の残項目切り出し）。
 - [ ] `    #228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）

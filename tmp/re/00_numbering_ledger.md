@@ -259,3 +259,12 @@
 - v745 適合テストに **E7/E8（`MenuTextComponent`）** と **E9/E10（`subtitle_system`/`ui_message_box` 回帰）** を追加。`text_wrap` 変更は 2 呼び出し元の前後比較必須。
 - canon C 節に `+0x5c` 累積（式）・`bIsNum` 訂正・`AttachChild` は xOBSE 無しを反映。
 - 未確認: `inputMgr+0x1b20/24/28` の厳密意味、クランプ上下限の由来、`0x57E7C0` が毎フレームか（要れば x32dbg）。
+
+## 追記（2026-12-08）— v748（`0x403190` 索引・入力フィールド）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v748 | `v748_input_fields.md` | `0x403190` = **1 始まり getter**（`sub 1`×3、`ret 4`）。`push 2` → **`[ecx+0x1b24]`**（v747 訂正不要、ユーザの 0 始まり仮説は生バイトで否定）。input manager `[+0x1b20..0x1b30]`=current 入力軸（5 dword、poll が `esi=&0x1b20` 経由で更新、init は `0x40433C..`）→ `[+0x1b34..0x1b44]`=previous へフレーム冒頭でスナップショット。クランプ上下限 `[esp+0x8]`=`+0x1b20`（入力）/`[esp+0x18]`=aspect1−const/`[esp+0x20]`=`z_old`＝**動的**。`z_new=clamp(z_old − (aspect2/H)·[+0x1b24])` 変更なし。呼び出し元は render/update パス（毎フレーム相当）。 |
+
+- Part B に **入力依存**（Δz が `+0x1b24`、上下限が動的）を明記。canon C 節の v747 行に「1 始まり getter」を追記。
+- 未確認: current 5 成分の名称（マウス X/Y/W 等）、poll のデバイス読み、最上位フレームループ。

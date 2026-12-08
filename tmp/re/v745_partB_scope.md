@@ -297,7 +297,8 @@ static void test_partB_wrap() {
 
 ### 状態性の注記（v747）
 
-- 原作の描画は **tile の状態（`m_localTranslate.z`=`+0x5c`、`0xFCB`/`0xFCA`）を毎フレーム書き換える**（v740/v746/v747。`+0x5c` は入力駆動の累積 `clamp(z_old − k·input2)`、クランプ付き・非単調）。→ **port の `MenuTextComponent::render` は「純関数」で組めない**（視差オフセット等の状態をコンポーネントに持たせる必要）。D6 案 B の実装時にこの前提を反映する。
+- 原作の描画は **tile の状態（`m_localTranslate.z`=`+0x5c`、`0xFCB`/`0xFCA`）を毎フレーム書き換える**（v740/v746/v747/v748。`+0x5c` は入力駆動の累積 `clamp(z_old − (aspect2/H)·input2)`、クランプ付き・非単調）。→ **port の `MenuTextComponent::render` は「純関数」で組めない**。
+- **入力依存**: Δz は `inputMgr+0x1b24`（`0x403190(2)`＝current 入力軸。v748）に依存し、クランプ上下限も `[+0x1b20]`（入力）/aspect/自己値と**動的**。→ port は **状態保持に加えて入力値の供給が要る**（`+0x1b20`/`+0x1b24` 相当の軸値）。D6 案 B の実装時にこの前提を反映する。
 
 ### D6 の両案比較（再掲）
 
