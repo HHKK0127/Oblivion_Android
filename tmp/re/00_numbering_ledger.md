@@ -87,3 +87,13 @@
 
 - **`v680`（行ラベルの x インデントの調査）は `v718` で決着 → close**。根拠: `v718_label_indent.md`（行テンプレート 101/102/103 のラベルは全種 x=0・y=0、button の表示名のみ user6 中央）。`v680` はファイルを作らず（`tmp/re/v680*` 不在）、session-memory の「優先度を下げられる」記述のみだったため **`v718` に統合**して閉じる。
 - **`#235`（= tsumugi `#49`、Toggle/Slider 矢印の DDS 描画）は既に archived**（arrow landed commit `6e0c7848`）。追加操作なし。
+
+## 追記（2026-12-08）— v733 / v734
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v733 | `v733_disasm_index.md` | `.text` 線形索引（2,277,975 行）と trait 名登録表の全 223 件。`0x58A0A0` は名前→id 登録器（`ret 8`、関数本体 `0x58A1C0..0x58B03A`）。`0xFD4`=wrapwidth / `0xFD5`=wraplimit / `0xFD6`=wraplines / `0xFAB`=depth / `0xFA6`=locus / `0xFD7`=pagenum。索引再生成コマンドを本文に固定 |
+| v734 | `v734_wraplimit_enforce.md` | `push 0xFD5` は 2 site（登録器 + render getter）のみ、`cmp esi,0xFD5` は 1 site（setter の再レイアウト分岐）。render 内に `cmp ...,0xA` は 0 件。行数上限としての強制点は `.text` に無い → `[確定(命令)(negative)]`。`0xFD5` は inout メトリクス扱いで B-2 の入力を外す |
+
+- 作業ディレクトリ: probe は `D:\re\`（`v733_probe2..5.py` / `v734_probe1..2.py`、`trait_names.tsv`）。裁定は `tmp/re/`。
+- `trait_names.tsv` は `D:\re\` に置いた作業物で、リポジトリには含めない（PROBE/抽出物の置き場ルール）。
