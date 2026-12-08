@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 99dfb187e2690613855e892f4062f1bb299b660c -->
+<!-- hash: 15bec58b6c59cce331e83ae99c5180a3dfdd922e -->
 
 ## todo
 
@@ -104,8 +104,6 @@
   - docs/task_id_map.md:98
 - [ ] `    #239` .md\` は**書換対象から除外**（旧台帳・裁定レジャー・tsumugi 生成物）。勝手に書き換えない。
   - docs/task_id_map.md:386
-- [ ] `    #240` 【裁定待ち】9-slice 長さ軸 UV: 原作は 1:1（crop/filewidth）だが v723 port 要件2 は 0..1 伸縮
-  > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
 
 ## done
 
@@ -115,6 +113,8 @@
   > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
 - [x] `    #019` 【作製・中優先】NIF オラクルを 100 件・NiNode 以外へ拡張。
   > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
+- [x] `    #240` 【裁定待ち】9-slice 長さ軸 UV: 原作は 1:1（crop/filewidth）だが v723 port 要件2 は 0..1 伸縮
+  > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
 
 ## archived
 
