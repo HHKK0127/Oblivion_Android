@@ -24,6 +24,8 @@ bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=5(bhkRigidBodyT) target_name=Broadsheet01
 shape type=5
+shape radius=0.100000001 strips_refs=1
+  strips_ref[0]=3(NiTriStripsData)
 rigid_body mass=0.100000001 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

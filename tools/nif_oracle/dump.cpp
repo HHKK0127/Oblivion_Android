@@ -207,6 +207,23 @@ int main(int argc, char** argv) {
                                type.empty() ? "?" : type.c_str());
                     }
                 }
+            } else if (shape.type == CollisionShapeType::TriMesh) {
+                // bhkNiTriStripsShape: the strip vertices live in separate
+                // bhkNiTriStripsData blocks, so only the references are here —
+                // same rule as the collision/list refs (index + resolved type,
+                // 0xFFFFFFFF -> none).
+                printf("shape radius=%.9g strips_refs=%zu\n", shape.radius,
+                       shape.stripsDataRefs.size());
+                for (size_t i = 0; i < shape.stripsDataRefs.size(); ++i) {
+                    const uint32_t index = shape.stripsDataRefs[i];
+                    if (index == 0xFFFFFFFFu) {
+                        printf("  strips_ref[%zu]=none\n", i);
+                    } else {
+                        const std::string type = parser.getBlockTypeName(index);
+                        printf("  strips_ref[%zu]=%u(%s)\n", i, index,
+                               type.empty() ? "?" : type.c_str());
+                    }
+                }
             } else if (shape.type == CollisionShapeType::ConvexHull) {
                 // bhkConvexVerticesShape: vertices (3 values) and planes
                 // (hkVector4: xyz=face normal, w=offset; 4 values). The two arrays
