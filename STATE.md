@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-08 — RE v738〜v743 とレーン A〜J（10 レーン）
+
+- **裁定（分岐/0xFCA）**: v740/v741。`FUN_00592390` の `call 0x576670` 可否 = `ishtml(0xFD8)>0` または font 表 `+0x14`（実質常に 0、v743）。分岐 A（計測）= `0xFCA`←layout 高さ、分岐 B（宣言採用）= `0xFCA`←正規化 `f2i(0xFD5)`（0→INT_MAX）。`0xFCB`←`f2i(0xFD4)`（両経路・無条件、`0xFD4<1` は viewport aspect `w/h×960` 由来）。`0xFCB`=width / `0xFCA`=height / `0xFEF`=pagecount。`0x58CEB0`=clamp 無し SetFloat（差分時のみ `+0x1a` modified）。
+- **裁定（depth）**: v738。`[esi+0x24]`=NiNode、`+0x84`=`0x70AF00`=AttachChild。`+0x54/58/5c`=NiTransform translate x/y/z、depth=`+0x58`。`0xFD7`(pagenum) 独立。描画順=z バッファ（ソートキー否定）。`0x57E7C0` の `fidiv` 帰属は v735 と差 → L2 前に verifier 候補。
+- **レーン**: A=v722 showMessage（`FUN_00579C10`、90 site、非ブロッキング、chargen 名検証 `0x5CCBC8`）/ B=v725（playable bit `0x51BEC0` 7 site、HAIR bit3=色名抑制のみ、EYES リスト `0x44D950`）/ C=v724（`0x576A30` font 表 5×ptr、OOB チェック無し、送り幅 `entry+0x30+0x24`、行高 `+0x850`）/ D=v739（render read 41/lea 9、E−0x8C read 2）/ E=v738 / F=v726（RACE FULL 14/15、DESC 15/15）/ G=v727（LoadingMenu、タイマ駆動、spinner なし）/ H=v729-v730（Random/Reset 227/228、UP 発火、`rand()`）/ I=v731-v732（変化ガード `0x5C2986`、`[0xB37D00]` 7 ref）/ J=t#232（canvasScale 未実装、report-only）。
+- **反映**: `tmp/re/v738_depth_apply.md`〜`v743_fontflag_mod1a.md`、`v722_showmessage.md`/`v724_font_table.md`/`v725_clas_hair_eyes.md`/`v726_race_strings.md`/`v727_loadingmenu.md`/`v729_random_reset.md`/`v731_changecheck_guard.md`/`v739_render_reads.md`/`232_canvas_scale.md`、canon B 節。commit `d1f444fe`〜`ba482be2`（push 済み・`origin==HEAD`）。
+- **実装**: なし（RE と port 調査のみ。`app/` 不接触）。J は L1 のため report-only。
+- **未確認**: font `+0x14` 非 0 経路、`0x58BEE0` arg 0/1 内部、`0x57D7A0` px 単位整合、v735 vs v738 の `fidiv` 帰属、UI カメラ near/far と ZENABLE state。L2 未許可（端末キュー t#235/#234⑤/J 適用は L2 後）。
+- **作業ツリー注意**: `tmp/re/v679_wrap_rules.md`・`tmp/re/v701_click_timing.md` に**既存の未 commit 追記**あり（本 wave 由来ではない。触れていない）。
+
 ## 2026-12-08 — #236 ペイロード・オラクル / #224.1 UIComponent / spec 転記 / launcher 回帰
 
 - **裁定**: v719 により `#16` のガードは race ではなく **class（CharactergenClass 0x230E6）比較**へ（チケット本文を書き換え、コードは凍結継続）。`#22` は実 ESM 277 MB でも 4 回未再現のため low の unreproduced。`#30` は Echo 未接続のため下限確認を保留。`#236` は索引が決定的なので ordinal.h を導入しない（生ポインタが出た時点で導入）。
