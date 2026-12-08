@@ -201,3 +201,12 @@
 
 - **統合**: `+0x1a` は trait set-flag（`0x588B80` が消費）で **commit `0x5C28F0` と独立** → v731 は独立に閉じる。分岐 B は実質 `ishtml>0` のみで決まる（`+0x14` 常に 0）。
 - 未確認: font `+0x14` の非 0 経路、`0x58BEE0` 内部の arg 0/1 動作、`0x57D7A0` の px 単位整合。
+
+## 追記（2026-12-08）— レーン E（v738 depth 適用点）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v738 | `v738_depth_apply.md` | `[esi+0x24]`=NiNode（vtable `0xA7E38C`、RTTI `.?AVNiNode@@`）、`vtable+0x84`=`0x70AF00`=**NiNode::AttachChild**（子配列 `+0xac` append、`+0x54/58/5c` 非読）。`+0x54/58/5c`=NiTransform translate **x/y/z**。depth=`+0x58`=`GetFloat(0xFAB)×-0.008`（`0x57E8C3`）。`0x57E8E3 fidiv [0xb06c50]` は `+0x5c`(-y) 由来の縦座標（depth 非介在、`[確定(命令)(negative)]`）、`+1.0` は clamp 上下限。`0xb06c4c/50`=viewport w/h（`0x4983AC/B2`）。`0xFD7` pagenum=`E−0x28`（`0x578C10` argv）で depth 非読。`0xFD4` は `0x576670` 引数→幅比較のみ。描画順=**z バッファ寄与 / ソートキー否定**（AttachChild append）。 |
+
+- **v735 との突き合わせ（要検証）**: v735 は `-0.008` を depth→座標スケール、v738 は `fidiv[0xb06c50]`/`+1.0` を `+0x5c`(-y) 側と結論。`+0x58=depth` は両者一致。差は `0x57E7C0` の `fidiv` 系列の帰属で、L2 前に verifier で詰める候補。
+- 未確認: UI カメラ投影 near/far と `ZENABLE`/`ZWRITEENABLE` state、`0x403190` の意味、`+0x58` 二重加算、layout 子の vtable。
