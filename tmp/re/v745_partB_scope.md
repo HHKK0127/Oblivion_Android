@@ -293,6 +293,15 @@ static void test_partB_wrap() {
 | E9 | `subtitle_system.cpp:60` `text_wrap::wrapText` | 字幕だけ長文を既存幅で折返し、**挙動が D1/D2/D4/D5 変更の前後で一致**（`~`/`-` を含まない入力）。回帰のみ |
 | E10 | `ui_message_box.cpp:172` `text_wrap::appendWrappedParagraph` | メッセージ本文の折返しが前後で一致（同条件）。回帰のみ |
 
+### E11（D10 9-slice UV。メイン設計・lane R が実装）
+
+| # | 条件 | 期待 | canon |
+|---|---|---|---|
+| E11a | 角 TL（cropx=0）と TR（cropx=64） | **同一 UV にならない**（cropx が UV に効く）。`0..1` 全体だと両者同じ UV になり破綻 | v755 |
+| E11b | top/bottom 辺 `width=800`、`filewidth=1024` | `uMax=(cropx+w)/filewidth=0.781`（`0..1` ではない） | v755 |
+
+- **反例（negative）**: `0..1`（全体）を仮定すると E11a の TL/TR が同一 UV、E11b で `1.0` になる → **FAIL**。crop 副矩形の正規化（`u0=cropx/filewidth`, `du=width/filewidth`）でのみ PASS。
+
 - **D1/D2/D4/D5 は `text_wrap.cpp` を変更するため、この 2 経路を必ず前後比較する**（`subtitle_system` / `ui_message_box`）。`ui_message_box` は `#234⑤` 対象のため、変更は `text_wrap` 内に限定し message_box 側のコードは触らない。
 
 ### 状態性の注記（v747）
