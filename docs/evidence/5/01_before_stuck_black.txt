@@ -1,0 +1,23 @@
+2026-12-08 emulator-5554 (API 34). APK before #5 (commit ca612ea0 era).
+Loose plugin replaced with a 956 B copy (the 988 B fixture cut by 32 B:
+  /tmp/opencode/esm_real_check -> size=956 full=0 truncated(-32)=0)
+
+$ adb -s emulator-5554 shell am start -n com.example.oblivion/.MainActivity
+$ adb -s emulator-5554 logcat -d | grep -E 'Loose plugin|not ready yet'
+12-07 23:47:06.105 14113 14136 I AssetManager: Loose plugin Oblivion.esm is 956 bytes; waiting 1500 ms for it to settle
+12-07 23:47:06.106 14113 14136 I Renderer: Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-07 23:47:06.182 14113 14136 I Renderer: Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-07 23:47:07.182 14113 14136 I Renderer: Oblivion.esm is present but not ready yet (copy in progress) - retrying
+...
+
+$ adb -s emulator-5554 shell input tap 720 943    # New Game (hit rect y=916..970)
+$ adb -s emulator-5554 logcat -d | grep -E 'Menu touch DOWN|Menu selection'
+12-07 23:47:13.806 14113 14113 I TitleScreen: Menu touch DOWN at (720.0, 943.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1200.0)
+12-07 23:47:13.829 14113 14113 I TitleScreen: Menu selection: New Game
+
+# 3 s later the screen is black (01_before_stuck_black.png).
+# A second tap at the same point produces NO TitleScreen line at all:
+#   onTouchEvent only handles INTRO_MOVIE / LOGO_DISPLAY / MENU / CREDITS,
+#   so TRANSITIONING is input-dead and the state never leaves (#221/#5).
+$ adb -s emulator-5554 logcat -d | grep -c 'Menu touch DOWN'
+1

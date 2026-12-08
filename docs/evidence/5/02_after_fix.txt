@@ -1,0 +1,40 @@
+2026-12-08 emulator-5554 (API 34, 1920x1200). APK built 09:07:27,
+251,597,138 B, from the tree with this title_screen change (the same build also
+carries the other lanes' in-flight edits; syntax-checked before the build).
+
+1) Normal path, no regression. Loose plugin restored to the 988 B fixture:
+   I AssetManager: Loose plugin Oblivion.esm is 988 bytes; waiting 1500 ms for it to settle
+   D AssetManager: Loaded ESM from file: /data/user/0/com.example.oblivion/files/data/Oblivion.esm (988 bytes)
+   I Renderer:   [OK] Extracted Oblivion.esm (988 bytes)
+   I TitleScreen: Menu selection: New Game
+   -> chargen (02_after_normal_chargen.png)
+
+2) Stuck path. Loose plugin replaced with the 956 B copy (988 B cut by 32 B;
+   /tmp/opencode/esm_real_check -> size=956 full=0):
+   W AssetManager: Loose plugin Oblivion.esm was rejected and is unchanged (956 bytes)
+   I Renderer: Oblivion.esm is present but not ready yet (copy in progress) - retrying
+   I TitleScreen: Menu selection: New Game          <- goes black from here
+   ... second tap ...
+   W TitleScreen: New Game hand-off still pending; tap cancels the transition
+   I TitleScreen: Transition cancelled; back on the main menu
+   -> title menu (03_after_tap_escape.png)
+
+   Note: the screenshot taken 2 s after the tap was still black. The menu frame
+   lands on the following frames (this emulator renders at ~130 ms/frame), so the
+   capture kept here is the one taken 3 s later, which shows the menu.
+
+3) Timeout path (no tap). Same 956 B plugin:
+   I TitleScreen: Menu selection: New Game          00:10:01.423
+   W TitleScreen: New Game hand-off did not arrive in 30 s; returning to the menu
+   I TitleScreen: Transition cancelled; back on the main menu   00:10:31.442
+   -> title menu (04_after_timeout_escape.png)
+   Measured interval: 30.019 s.
+
+Behaviour notes:
+- cancelTransition() clears gameStarted, i.e. it drops the renderer's pending
+  New Game request. If the data lands after the cancel, chargen does not open by
+  itself; the player taps New Game again (by then the gate is normally open).
+- The fade is advanced in update() with deltaTime. It used to be a fixed 1/60 s
+  step inside renderFadeOut(), which tied the fade to the frame rate and left
+  TRANSITIONING with no update path at all.
+- onKeyPress() maps Back to the same cancel, for keyboard/gamepad runs.
