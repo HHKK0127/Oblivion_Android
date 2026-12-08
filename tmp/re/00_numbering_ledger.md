@@ -277,3 +277,12 @@
 
 - port 差分: `kGenericBorder 44` = `_border_thickness` で一致。ただし port は (1) bottom/right に影 span（52/51）を含む（prefab は 44）、(2) 長さ軸 UV 0..1 伸縮（prefab は 1:1 最有力）、(3) center に zoom 無し、(4) 描画順が center 先（prefab は TL,T,TR,LC,C,RC,BL,B,BR）。
 - 未確認: crop→UV の 1:1 vs length stretch（`0x58EEEC` matrix 全読で閉じる候補）、`<tile>`(0xFCF) 既定、DDS shadow 幅。
+
+## 追記（2026-12-08）— レーン O（v751, #225）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v751 | `v751_pressed_order.md` | chargen タブ行タップの「ページ遷移」と `onTouchDown` の順序。**遷移が先**（pre-#225 の DOWN で `handleClick` が先行し行を `setVisible(false)` に落とす）。→ **`#225`（UP へ寄せる）で解決**（描画順ではない）。切替は `onTouchDown` の外（`RaceSexPanel` 側の兄弟呼び出し）。現行 `6c5bb29f` で DOWN=`onTouchDown` / UP=`handleClick` に分離済み。遮断は `ui_button.cpp:87 !isVisible()`（`137-140` の marker 到達前）。 |
+
+- 陰性対照: `target==-1` 行（Random 227 / Reset 228）は `current_page_` 不変 → `isElementVisible` 真 → marker は出る。既存実測 `docs/evidence/234/17` vs `20`（DOWN 保持）/ `17` vs `21`（UP 遷移）と整合。
+- 未確認: FAMILY/CHAIN 全行の id 対応、現行ビルドの実機 marker 再測。`#235` は禁止により未読。
