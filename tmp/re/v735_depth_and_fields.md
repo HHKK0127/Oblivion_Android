@@ -116,6 +116,7 @@
 ```
 
 - `0x4028D0` は `ecx`=this の `+0`（BSString: `+0`=data, `+6`=cap）へ文字列を代入する（`0x4028FA movzx eax,[edi+6]` / `0x40290A mov ecx,[edi]`）。`[確定(命令)]`
+- **base 同一性**: `0x5762E1`（`mov edx,[esp+0x1c]`）→ `0x5762E5 cmp ecx,[edx+0x10]` / `[edx+0x14]` の窓比較と、`0x57639F` の `[esp+0x1c]` は同一絶対スロット。間の `0x9828C0`（`ret 0`）は esp 不変、`0x401F00` は `0x576376 add esp,4` で push と対 → **esp は不変**。したがって `ebx` は窓比較の ctor と同一 base。`[確定(命令)]`
 - `ebx+0` に BSString、`ebx+8/+0xc/+0x10/+0x14/+0x18` に int 列 → **`+8=0xFD4 / +0xc=0xFD5 / +0x10=窓開始 / +0x14=0xFD6 / +0x18` を持つ ctor 構造体**と一致（B-1b）。`[確定(命令)]`
 - 一方 `arg3`（`0xFD5`）の実体は render 局所 `E−0x8C` の **1 dword**（`0x576743 mov [esi],eax` で書く）。構造体ではない。
 - → **`ebx` = ctor（構造体側）であって arg3 先ではない**。`[確定(命令)]`
