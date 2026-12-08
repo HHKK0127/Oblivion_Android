@@ -207,6 +207,19 @@ int main(int argc, char** argv) {
                                type.empty() ? "?" : type.c_str());
                     }
                 }
+            } else if (shape.type == CollisionShapeType::MoppBvTree) {
+                // bhkMoppBvTreeShape: one shape reference plus the MOPP byte code.
+                // The code can be tens of KB, so only its length and a SHA-1 are
+                // printed (a full hex dump would balloon the 104 expected dumps).
+                if (shape.childShapeRef == 0xFFFFFFFFu) {
+                    printf("shape child_shape=none");
+                } else {
+                    const std::string type = parser.getBlockTypeName(shape.childShapeRef);
+                    printf("shape child_shape=%u(%s)", shape.childShapeRef,
+                           type.empty() ? "?" : type.c_str());
+                }
+                printf(" mopp_len=%u mopp_sha1=%s\n", shape.moppDataSize,
+                       sha1_hex(shape.moppData.data(), shape.moppData.size()).c_str());
             } else if (shape.type == CollisionShapeType::TriMesh) {
                 // bhkNiTriStripsShape: the strip vertices live in separate
                 // bhkNiTriStripsData blocks, so only the references are here —

@@ -55,6 +55,7 @@ bsxflags=1
   bsxflags[0]=35 (0x00000023)
 collision node_index=18(NiNode) rigid_body_index=22(bhkRigidBody) target_name=none
 shape type=6
+shape child_shape=20(bhkNiTriStripsShape) mopp_len=82 mopp_sha1=e6c59124ed9ed8bb9f84075c9bc5fe1c25fe7c15
 rigid_body mass=0 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0
