@@ -102,7 +102,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v735 | `v735_depth_and_fields.md` | A-8 訂正（depth 化）。`0x59272A` の 3 store は `edi+0x54`=座標A / **`edi+0x58`=GetFloat(0xFAB)×-0.008（変換後深度）** / `edi+0x5c`=座標B。`0x576670` 既定 `+0x54=0/+0x58=0/+0x5c=縦オフセット`。`-0.008`(0xA68FD0) は 8 site 共通の depth→座標スケール、0x57E7C0 で viewport 次元（0xb06c4c/50）へ。`0x588D90`=親鎖(+0x10)を `locus(0xFA6)==2.0` ゲートで depth 累積、`0x589390`=親鎖をルート直下まで遡る **locus 鎖末端**（最深子ではない）。B-1d: `0x5763CA` の `ebx`=ctor（arg3 先ではない）→ 0xFD5 は writeback 1 回の純出力 |
+| v735 | `v735_depth_and_fields.md` | A-8 訂正（depth 化）。`0x59272A` の 3 store は `edi+0x54`=座標A / **`edi+0x58`=GetFloat(0xFAB)×-0.008（変換後深度）** / `edi+0x5c`=座標B。`0x576670` 既定 `+0x54=0/+0x58=0/+0x5c=縦オフセット`。`-0.008`(0xA68FD0) は 8 site 共通の depth→座標スケール、0x57E7C0 で viewport 次元（0xb06c4c/50）へ。`0x588D90`=親鎖(+0x10)を `locus(0xFA6)==2.0` ゲートで depth 累積、`0x589390`=親鎖をルート直下まで遡る **locus 鎖末端**（最深子ではない）。B-1d: `0x5763CA` の `ebx`=ctor（arg3 先ではない）→ `0xFD4`/`0xFD5` は clamp 正規化後 tail が上書きし `0x576740/0x576743` が render ローカル（E−0x9C/E−0x8C）へ書き戻す。`0xFD5` は SetFloat されず render も E−0x8C を読まないため trait は入力のまま（実質 dead output）。 |
 
 - v721 側に「第四次 追補 v735」を追記し、A-8-1 の「0xFAB=水平オフセット」を `[確定(命令)(negative)]` 撤回。`0x589390` の「最深子」を「locus 鎖末端」に訂正。C-0 の表題を「0xFAB(depth) の適用点」に変更（`tmp/re/v721_text_draw_canon.md`）。
 - tsumugi `#227` に v735 訂正 note（version 12）。
@@ -116,3 +116,13 @@
 
 - **B-2 の結論**: 「`0xFD5`(wraplimit) は無効」でも、**分割器は `0xFD6`(wraplines, +0x14) では止まる**（`0x57625E`、slot E−1160 = `0x575C10` の stash と同一）。したがって行数制限は「コピー段の窓だけ」ではない。B-3 で停止/trim（`0x57628A` の逆走査）と窓の関係を詰める。
 - 未確認: `0x57628A` trim の終端条件、render が渡す `0xFD6` の実数値（B-3 域）、`0x9854C0` の引数順、`0x401E60` の realloc 契約。
+
+## 追記（2026-12-08）— v737（B-3 停止と trim ＋ 0xFD5 escape）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v737 | `v737_wrap_stop_trim.md` | `0x57625E` の停止は `[esp+0x5c]`=上限（ctor+0x14, `0x575C10` stash, slot E−1160）/`[esp+0x2c]`=行カウンタ。条件は「行数 > 上限（厳密超過・signed）かつ出力長 > 0」（`0x576269 jle`/`0x576271 ja`）。trim は `0x57628A` で最後の改行まで逆走査→改行位置を NUL（`0x5762B0`）、バッファ=出力 `edi`、記号なし、残テキスト破棄。ctor+0xc=`[esp+0x24]`=trim 後高さ（行高を減算 `0x5762BD/0x5762C4`）。`0xFD5` は arg3=&E−140 へ書き戻すが SetFloat(0xFD5) 無し＋E−140 非読のため trait は入力のまま（実質 dead output）。 |
+
+- **A-2**: `[esp+0x24]` = 縦方向の累積高さ（px）。行数は `[esp+0x2c]`。`0xFD5` は高さ、`0xFD6` は行数。
+- **B-3 閉止**。v724 の canon 転記はレーン A/B/C 報告後にまとめる。
+- 未確認: E−140 の read 全列挙（既存 probe は store のみ）、ctor+0x18（結果長）の他経路 read。

@@ -5,7 +5,7 @@ Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --w
 ## 2026-12-08 — RE v735（A-8 訂正・depth 化）
 
 - **裁定（v735）**: `0xFAB`=**depth**（v733 の名前）に伴い、A-8-1 の「`0xFAB`=水平オフセット」を **`[確定(命令)(negative)]` 撤回**。`0x59272A` の 3 store は `edi+0x54`=座標A / **`edi+0x58`=GetFloat(0xFAB)×-0.008（変換後深度）** / `edi+0x5c`=座標B。depth が入るのは `+0x58` のみ（`0x576670` 既定は `+0x54=0/+0x58=0/+0x5c=縦オフセット`）。
-- **裁定**: `-0.008`(`0xA68FD0`) は 8 site 共通の **depth→座標スケール**。`0x57E7C0` では `+1.0` 後に viewport 次元（`0xb06c4c/50`、`0x4983AC` の D3D viewport 設定由来）で割って画素へ。`0x588D90` は `+0x10` 親鎖を `locus(0xFA6)==2.0` ゲートで depth 累積、`0x589390` は同じ親鎖をルート直下まで遡る **locus 鎖末端**（最深子ではない）。B-1d: `0x5763CA` の `ebx`=ctor（arg3 先ではない）→ `0xFD5` は `0x576743` の writeback 1 回の純出力。
+- **裁定**: `-0.008`(`0xA68FD0`) は 8 site 共通の **depth→座標スケール**。`0x57E7C0` では `+1.0` 後に viewport 次元（`0xb06c4c/50`、`0x4983AC` の D3D viewport 設定由来）で割って画素へ。`0x588D90` は `+0x10` 親鎖を `locus(0xFA6)==2.0` ゲートで depth 累積、`0x589390` は同じ親鎖をルート直下まで遡る **locus 鎖末端**（最深子ではない）。B-1d: `0x5763CA` の `ebx`=ctor（arg3 先ではない）→ `0xFD4`/`0xFD5` は clamp 正規化後 tail が上書きし `0x576740/0x576743` が render ローカル（E−0x9C/E−0x8C）へ書き戻す。`0xFD5` は SetFloat されず render も E−0x8C を読まないため trait は入力のまま（実質 dead output、`tmp/re/v737_wrap_stop_trim.md`）。
 - **反映**: `tmp/re/v735_depth_and_fields.md`（新規）/ `tmp/re/v721_text_draw_canon.md`（第四次 追補 v735＋A-8-1 撤回・C-0 表題変更）/ `tmp/re/00_numbering_ledger.md`。tsumugi `#227` に v735 訂正 note（version 12）。
 - **実装**: なし（RE のみ。`app/`/`rust/`/`tools/` 不接触）。B-2 以降は未着手。
 - **検証**: `0x592714`〜`0x59277F` / `0x5767C3`〜`0x5767F8` / `0x57E82A`〜`0x57E8C3` / `0x588D90` / `0x589390` / `0x57639F`〜`0x5763D7` を `objdump_text.txt` で実読。`python3 scripts/precheck.py` OK、`127c1545` を push（`origin==HEAD`）。

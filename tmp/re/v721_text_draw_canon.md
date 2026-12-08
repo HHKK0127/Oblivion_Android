@@ -620,5 +620,5 @@
   - 生バイト: `0x592739 fmul [0xA68FD0]` → `0x592755/764/76f` の 3 store。`0x576670` の既定は `0x5767db/7e6/7f8`。
 - **`-0.008` の単位** `[部分確定]`: depth を座標空間へ落とす固定スケール（depth 1 単位 = −0.008 座標単位）。8 site 共通（`0x57E8BD`/`0x57E9CC`/`0x57F743`/`0x584ABC`/`0x58F3AE`/`0x58F49D`/`0x5920C1`/`0x592739`）。`0x57E7C0` では `+1.0` 後に viewport 次元（`0xb06c4c/50`、`0x4983AC` の D3D viewport 設定由来）で割って画素へ。
 - **locus 鎖** `[確定(命令)]`: `0x588D90` は `+0x10` 親鎖を遡り、各祖先の子リストを `locus(0xFA6)==2.0`（`0xA379B4`）でゲートして `depth(0xFAB)` を累積。`0x589390` は同じ親鎖をルート直下まで遡る **鎖末端**（最深子ではない）。
-- **B-1d base** `[確定(命令)]`: `0x5763CA` の `ebx` = **ctor**（`+0` BSString 代入 `0x5763A6 call 0x4028D0`、`+8/+0xc/+0x10/+0x14/+0x18` の int 列）。arg3（`0xFD5`）は 1 dword なので構造体ではない。`0xFD5` は `0x576743` の writeback で 1 回だけ書かれる純出力。
+- **B-1d base** `[確定(命令)]`: `0x5763CA` の `ebx` = **ctor**（`+0` BSString 代入 `0x5763A6 call 0x4028D0`、`+8/+0xc/+0x10/+0x14/+0x18` の int 列）。arg3（`0xFD5`）は 1 dword なので構造体ではない。`0xFD4`/`0xFD5` は ctor 入口で clamp 正規化（`<=0→INT_MAX`）後、tail が計算値で上書きし、戻り後に `0x576740/0x576743` が *arg2/*arg3（render ローカル E−0x9C/E−0x8C）へ書き戻す。`0xFD5` は SetFloat されず render も E−0x8C を読まないため trait は入力のまま（実質 dead output）。詳細 `tmp/re/v737_wrap_stop_trim.md`。
 - 詳細・陰性対照・未確認は `tmp/re/v735_depth_and_fields.md`。B-2（`0xFD4` の分割ループ接続）には進んでいない。
