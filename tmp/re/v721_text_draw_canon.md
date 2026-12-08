@@ -394,12 +394,12 @@
   - `[esp+0x40]` = `0xFCD`（`0x5924E0`）
   - `[esp+0x44]` = `0xFCE`（`0x592504`）
   - render が `0x576670` へ渡すのは上記 **3 ポインタ（`lea[esp+0x40]/[esp+0x38]/[esp+0x44]`）＋ 3 値（`[esp+0x34]`/`[esp+0x38]`/`0`）**。
-  - `[esp+0x20]`(0xFD4) / `[esp+0x2c]`(0xFD6) / `[esp+0x30]`(0xFD5) は **`0x576670` の引数に載らない**。
+  - `[esp+0x20]`(0xFD4) / `[esp+0x2c]`(0xFD6) / `[esp+0x30]`(0xFD5) は **`0x576670` の引数に載らない**。 → **[訂正(命令)(negative)] この行は下節「B-1b 残り3」で撤回**（pending push と pipelined store の積算漏れ。実際は arg2=0xFD4 / arg3=0xFD5 / arg5=0xFD6 で載る）。
 
 ### 判定
 - **デリファレンス**: arg1/2/3 = ポインタ、arg4 以降 = 値。`[確定(命令)]`
 - **+8 = 幅様の x 上限**（`cmp ebx,[eax+8]`、`ebx` = x 差）。`[部分確定]`
-- **wrap 3 trait（`0xFD4`/`0xFD5`/`0xFD6`）は `0x576670` に「引数値としては」渡らない**。`[確定(命令)]`。**ポインタ経由は [未確定]**（下節「B-1b 残り2」で arg3 のポインタ先 INT_MAX 書込を確認、render ローカル照合待ち）。
+- **wrap 3 trait（`0xFD4`/`0xFD5`/`0xFD6`）は `0x576670` に「引数値としては」渡らない**。`[確定(命令)]`。 → **[訂正(命令)(negative)] この判定は下節「B-1b 残り3」で撤回**（0xFD4/0xFD5 はポインタ arg2/arg3、0xFD6 は値 arg5 で渡る）。
   - → 当初の「670 の引数 → ctor field → wrap trait 経路は [確定負]」は **撤回**。wrap は **render → 670 の一直線（単一呼び出し元）で必ず入る**（値かポインタのみ未確定）。
 
 ### 未確定（B-1b 残り）
@@ -433,8 +433,8 @@
 ### 判定
 - **`0x4028d0` = stdcall（`ret 8`）**。`[確定(命令)]`
 - **670 の引数同定（正規化後）**: arg1/2/3 = ポインタ、arg4/5/7 = 値。`[確定(命令)]`
-- **wrap 3 trait は 670 に「引数値としては」渡らない**。`[確定(命令)]`
-  - **「ポインタ経由」は [未確定]**: arg1/2/3 のポインタ先（= render の `lea[esp+0x40]/[esp+0x38]/[esp+0x44]` の指す先）が render の `0xFD4/0xFD5/0xFD6` スロットと一致するかは未照合。arg3 の INT_MAX 書込は wrap 系の既定化の可能性がある。
+- **wrap 3 trait は 670 に「引数値としては」渡らない**。`[確定(命令)]`。 → **[訂正(命令)(negative)] 撤回**（下節「B-1b 残り3」）。
+  - **「ポインタ経由」は [未確定]**: arg1/2/3 のポインタ先（= render の `lea[esp+0x40]/[esp+0x38]/[esp+0x44]` の指す先）が render の `0xFD4/0xFD5/0xFD6` スロットと一致するかは未照合。arg3 の INT_MAX 書込は wrap 系の既定化の可能性がある。 → **[訂正(命令)(negative)] 下節「B-1b 残り3」で arg2=0xFD4 / arg3=0xFD5 / arg5=0xFD6 に確定。**
 - **呼び出し元は一直線**（render → 670 → {ctor, 575B40}）なので、wrap は必ず **render → 670** の経路で入る（値かポインタかは上記の未確定のみ）。`[確定(命令)]`
 - **+8 = 幅様の x 上限**（`cmp ebx,[eax+8]`、`ebx`=x 差）。`[部分確定]`
 
@@ -445,13 +445,65 @@
 ### port 対応
 - (保留：render ローカル照合後)
 
+## 第三次 追補 B-1b 残り3（frame 正規化の確定・render ローカル ↔ 670 引数の 1:1）`[確定(命令)]`
+
+### 事実
+- **呼び出し規約**: `0x576670` = `ret 0x24`（`0x576A17 c2 24 00`）＝ stdcall **9 引数**。`0x4028D0` = `ret 8`（stdcall 2 引数）。render は `0x59270B mov ecx,ebp; 0x592714 call 0x576670`（`ecx`=`ebp`=font 表から取った font ポインタ＝this、9 引数はスタック）。
+- **670 引数の正規化**（entry `[esp+4]=arg1`。prologue `push -1/push 0x9be400/push fs:[0]/sub esp,0x50/push ebx/ebp/esi/edi/push cookie` ＝ D=0x70 で読み出し）:
+  - arg1=`[esp+0x74]`（N=0x04）→ **ポインタ**（`mov eax,[eax]` デリファレンス）
+  - arg2=`[esp+0x78]`（N=0x08）→ **ポインタ**（`mov ecx,[ebp]`）
+  - arg3=`[esp+0x7C]`（N=0x0C）→ **ポインタ**（`cmp [esi],ebx; mov [esi],0x7fffffff`）
+  - arg4=`[esp+0x80]`（N=0x10）→ **値**
+  - arg5=`[esp+0x84]`（N=0x14）→ **値**（0→0x7fffffff）
+  - arg6=`[esp+0x88]`（N=0x18）→ **値**（`0x576745`/`0x576829` で使用）
+  - arg7=`[esp+0x8C]`（N=0x1C）→ **値**
+- **render の trait ロード→局所ストアは pipelined（store が push より 1 trait 遅れる）**。生バイト付き:
+  - `0x5923E6 push 0xFD4` → `0x5923F1 call 0x588BD0` → `0x5923F6 call 0x9828C0`（eax=f2i(0xFD4)）→ `0x5923FB push 0xFD5` → `0x592402 mov dword [esp+0x20],eax`＝**0xFD4** を格納
+  - `0x5923FB push 0xFD5` → …`0x59240B f2i` → `0x592410 push 0xFD6` → `0x592417 mov [esp+0x30],eax`＝**0xFD5**
+  - `0x592410 push 0xFD6` → …`0x592420 f2i` → `0x592425 push 0xFD1` → `0x59242C mov [esp+0x2c],eax`＝**0xFD6**
+  - `0x592425 push 0xFD1` → …`0x592435 f2i` → `0x59243A push 0xFD3` → `0x592441 mov [esp+0x38],eax`＝**0xFD1**（justify）
+  - `0x592482 push 0xFD7` → …`0x59248E f2i` → `0x592493 push 0xFD8` → `0x59249A mov [esp+0x34],eax`＝**0xFD7**
+  - （`0xFD3`=font は `0x592445` で GetFloat→`0x592473 f2i`→`edi`→`0x59247A call 0x576A30` で fontTable → `ebp`。局所ストアではない）
+- **基準 B0 = `esp`@`0x5926E5`（pending push 0、D=0xB8）**。上の各ストアは push が 1 本 pending なので実アドレスは `[esp+raw] = B0-4+raw`:
+  - 0xFD4 → **B0+0x1C** / 0xFD5 → **B0+0x2C** / 0xFD6 → **B0+0x28** / 0xFD1 → **B0+0x34** / 0xFD7 → **B0+0x30**
+- **尾の 9 push（`0x5926E9`〜`0x59270A`）→ 670 引数**（stdcall 右→左、最後の push=arg1）。pending push 数を織り込んだ実アドレス:
+  - arg9=`push 1` / arg8=`lea[esp+0x50]`@`0x5926EB`=**B0+0x4C** / arg7=`push 0xa`
+  - arg6=`[esp+0x34]`@`0x5926E5`=**B0+0x34** = **0xFD1（justify, 値）**
+  - arg5=`[esp+0x38]`@`0x5926F6`=**B0+0x28** = **0xFD6（値）**
+  - arg4=`push ebx`=**0**
+  - arg3=`lea[esp+0x44]`@`0x5926FC`=**B0+0x2C** = **0xFD5（ポインタ）**
+  - arg2=`lea[esp+0x38]`@`0x592701`=**B0+0x1C** = **0xFD4（ポインタ）**
+  - arg1=`lea[esp+0x40]`@`0x592706`=**B0+0x20** = **BSString 一時**（`0x59263A`〜`0x592655` で `0x4028D0` assign、`<string>`=0xFDE）
+- **670 → ctor `0x575610`（`0x57670E`）の実引数**: `arg1=*670arg2` / `arg2=*670arg3` / `arg3=670arg4` / `arg4=670arg5` / `arg5=670arg7`。ctor のフィールド割当（B-1a）と合成:
+  - `+8`=*arg2=**0xFD4** / `+0xc`=*arg3=**0xFD5** / `+0x10`=arg4=**0** / `+0x14`=arg5=**0xFD6(0→INT_MAX)** / `+0x1c`(byte)=arg7=**0xa**
+- **670 → `0x575B40`（`0x576724`）の clamp 対象**: `0x576713 lea edx,[esp+0x3c]` = ctor オブジェクト（`0x57670A lea ecx,[esp+0x50]` と同一実体。ctor `ret 0x14` で esp が 0x14 戻るため一致）。`0x575B40` の `mov eax,[esp+0x4dc]` は entry 相対 `E+8`=**arg2**（arg1 ではない）。→ clamp は **ctor オブジェクトの `+8/+0xc/+0x14`** を読む。
+- **単一呼び出し元**（全 `e8` 走査）: `0x575B40`←`0x576724` / `0x575610`←`0x57670E` / `0x576670`←`0x592714`。一直線。
+
+### 判定
+- **wrap 3 trait は 670 に渡る**。`[確定(命令)]` — **0xFD4 → 670 arg2（ポインタ） / 0xFD5 → 670 arg3（ポインタ） / 0xFD6 → 670 arg5（値）**。
+  - → 前節「B-1b 残り」「B-1b 残り2」の **「670 非経由」は [確定(命令)(negative)] として撤回**。原因は (a) pending push を差し引かない raw オフセット照合、(b) pipelined store の 1 オフセットずれ（`0xFD4` の格納先を `0xFD5` と取り違え）。trait 属性自体（`[esp+0x20]`=0xFD4 等）は当初の記述が正しかった。
+- **ctor フィールド**: `+8`=0xFD4 / `+0xc`=0xFD5 / `+0x14`=0xFD6 / `+0x10`=0（行ウィンドウ開始） / `+0x1c`=0xa。`[確定(命令)]`
+- **+8 = x 差と比較される上限**（`0x576019 cmp ebx,[eax+8]`、`ebx`=x 差）＝ **0xFD4 がレイアウトの幅上限**。`[部分確定]`
+- **+0x14 = 行ウィンドウ終端、既定 0→INT_MAX** ＝ **0xFD6 が行数上限（wrap lines）**。`[確定(命令)]`
+- **clamp 対象 = ctor オブジェクト**（`0x575B40` の `[esp+0x4dc]`=arg2）。`[確定(命令)]`
+- **+8/+0xc/+0x14 は int**（ポインタでない）。`[確定(命令)]`（x 差比較・INT_MAX 代入）。
+
+### 未確定（B-1b 残り3）
+- **+0xc（0xFD5）の消費者**の意味（clamp は確認済み、比較/用途は B-1d）。
+- arg8（B0+0x4C）の実体、arg9（=1）の意味。
+- 0xFD4/0xFD5/0xFD6 の XML 名（wrap 系の内訳＝どれが wraplimit/wraplines/width か）。→ D か別便で name table を確認。
+
+### port 対応
+- **wrap は `0x576670`（レイアウト/計量）経由で ctor オブジェクトに載り、`0x575B40` が `+8`(0xFD4)/`+0xc`(0xFD5)/`+0x14`(0xFD6) を消費する**。port の適用点は「670 相当（計量）＋ 575B40 相当（行ウィンドウ/折返し）」の 2 関数。`+0x10`=行ウィンドウ開始、`+0x14`=行数上限。
+
 ## 第三次 追補 B/C/D（未着手・次便）
 
-- **B-1b**: arg1〜arg4 = int、arg5 = byte で**型は確定**。次は「引数順 → wrap trait（`0xFD4`/`0xFD5`/`0xFD6`）の割当」を clamp された 3 本（+8/+0xc/+0x14）と clamp 外れの +0x10 で切る。
+- **B-1b は完了**（「B-1b 残り3」で 1:1 確定。0xFD4=arg2(ptr) / 0xFD5=arg3(ptr) / 0xFD6=arg5(val) / 0xFD1=arg6(val)）。
+- **B-1d（次）**: `+0xc`（0xFD5）と `+8`（0xFD4）の消費者を `0x575B40` で読み、幅上限（0xFD4）と 0xFD5 の役割を断定。`+0x14`（0xFD6）= 行ウィンドウ終端は確定済み。
 - **C-0**（新規・繰り越し）: `0xFAB` の最終 x 加算点（`0x6FF8A0` 内）。加算が確認されても A-6 は再開しない。
 
 - B（wrap `0xFD4`/`0xFD5`/`0xFD6`）、C（描画順 `0x590580`→`0x6FF8A0`）、D（フォント表 `0x576A30`）。
-- B の手掛かり: `0x576670` 内 `0x57670E call 0x575610`（幅・行数引数）→ `0x576724 call 0x575B40`（分割後）。wrap trait は `[esp+0x20/0x30/0x2c]` として `0x576670` へ渡る。
+- B の手掛かり: `0x576670` 内 `0x57670E call 0x575610`（幅・行数引数）→ `0x576724 call 0x575B40`（分割後）。wrap trait は `[esp+0x20/0x30/0x2c]`（=0xFD4/0xFD5/0xFD6）として `0x576670` へ渡り、ctor `+8`/`+0xc`/`+0x14` に載る。
 
 ## 未確定 / 次便で厚くする点（§5）
 
