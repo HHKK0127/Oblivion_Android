@@ -119,7 +119,14 @@ private:
 
     // Transition fade
     float transitionAlpha = 0.0f;
+    // Time spent in TRANSITIONING. The renderer owns the actual hand-off (it
+    // waits for the ESM parse), so this state must not be terminal: without an
+    // exit path the screen would sit black with every tap dropped (#221, #5).
+    float transitionElapsed = 0.0f;
     static constexpr float TRANSITION_FADE_DURATION = 1.5f;
+    // Backstop for a hand-off that never arrives (for example a loose plugin
+    // that keeps failing the integrity walk, so the renderer keeps retrying).
+    static constexpr float TRANSITION_TIMEOUT_SECONDS = 30.0f;
 
     // Touch ripple effect
     static constexpr int MAX_RIPPLES = 4;
@@ -394,6 +401,9 @@ private:
     void transitionToMenu();
     void updateMenu(float deltaTime);
     void handleMenuSelection();
+    // Leave TRANSITIONING without starting the game (tap after the fade, or
+    // the timeout backstop). Drops the renderer's pending New Game request.
+    void cancelTransition();
     void buildGraphicalMenu();
     void rebuildMenuLayout();
     void computeMenuLayout();

@@ -472,6 +472,22 @@ void TitleScreen::update(float deltaTime) {
             creditsScrollY += deltaTime * 60.0f;
             break;
         }
+        case TitleScreenState::TRANSITIONING: {
+            // The game start itself belongs to the renderer (it waits for the ESM
+            // parse), but the fade does not, and this state used to have no update
+            // path at all: the fade was advanced from render() with a fixed 1/60 s
+            // step and taps were dropped here, so a hand-off that never arrived
+            // left a black, input-dead screen (#221, #5).
+            transitionElapsed += deltaTime;
+            transitionAlpha += deltaTime / TRANSITION_FADE_DURATION;
+            if (transitionAlpha > 1.0f) transitionAlpha = 1.0f;
+            if (transitionElapsed >= TRANSITION_TIMEOUT_SECONDS) {
+                LOGW("New Game hand-off did not arrive in %.0f s; returning to the menu",
+                     TRANSITION_TIMEOUT_SECONDS);
+                cancelTransition();
+            }
+            break;
+        }
         default:
             break;
     }
@@ -1013,9 +1029,8 @@ void TitleScreen::renderParticles() {
 }
 
 void TitleScreen::renderFadeOut() {
-    // Smooth fade to black transition
-    transitionAlpha += 0.016f / TRANSITION_FADE_DURATION; // Assuming ~60fps
-    if (transitionAlpha > 1.0f) transitionAlpha = 1.0f;
+    // transitionAlpha is advanced by update(): rendering must not mutate state, and
+    // the old fixed 0.016 step also made the fade depend on the frame rate.
 
     // Render the menu underneath fading out
     renderBackground(1.0f - transitionAlpha, true);
@@ -1084,6 +1099,14 @@ void TitleScreen::onTouchEvent(float x, float y, int action) {
                 }
             }
         }
+    } else if (state == TitleScreenState::TRANSITIONING) {
+        // The fade is done but the renderer's hand-off has not arrived yet (it is
+        // still waiting for the ESM). A tap returns to the menu instead of being
+        // swallowed; before this, TRANSITIONING was input-dead (#221, #5).
+        if (action == 0 && transitionAlpha >= 1.0f) {
+            LOGW("New Game hand-off still pending; tap cancels the transition");
+            cancelTransition();
+        }
     } else if (state == TitleScreenState::CREDITS) {
         if (action == 0) {
             // Tap to return to menu
@@ -1116,6 +1139,11 @@ void TitleScreen::onKeyPress(int key) {
             playUINavigateSound();
         } else if (key == 23 || key == 66) {
             handleMenuSelection();
+        }
+    } else if (state == TitleScreenState::TRANSITIONING) {
+        if (key == 4) {  // Back: the same escape as the tap, for gamepad/keyboard runs
+            LOGW("New Game hand-off still pending; Back cancels the transition");
+            cancelTransition();
         }
     } else if (state == TitleScreenState::CREDITS) {
         if (key == 4 || key == 23 || key == 66) {
@@ -1252,6 +1280,7 @@ void TitleScreen::handleMenuSelection() {
     } else if (selected == "menu_new") {
         state = TitleScreenState::TRANSITIONING;
         transitionAlpha = 0.0f;
+        transitionElapsed = 0.0f;
         gameStarted = true;
         LOGI("Menu selection: New Game");
     } else if (selected == "menu_load") {
@@ -1273,6 +1302,18 @@ void TitleScreen::handleMenuSelection() {
         quitRequested = true;
         LOGI("Menu selection: Exit");
     }
+}
+
+void TitleScreen::cancelTransition() {
+    // Leave TRANSITIONING without starting the game. gameStarted is the renderer's
+    // pending request flag, so clearing it here means the chargen will not open when
+    // the data finally lands; the player taps New Game again (and by then the gate
+    // is normally already open).
+    state = TitleScreenState::MENU;
+    gameStarted = false;
+    transitionAlpha = 0.0f;
+    transitionElapsed = 0.0f;
+    LOGI("Transition cancelled; back on the main menu");
 }
 
 void TitleScreen::spawnRipple(float x, float y) {
