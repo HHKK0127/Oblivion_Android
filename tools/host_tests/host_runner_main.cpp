@@ -42,6 +42,7 @@
 #include "tests/esm_integrity_tests.h"
 #include "tests/ui_button_tests.h"
 #include "tests/ui_component_tests.h"
+#include "tests/ui_widget_tests.h"
 #include "tests/fader_slot_array_tests.h"
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
@@ -320,6 +321,20 @@ int main() {
             UIComponentTests t;
             const bool ok = t.runAllTests();
             runSuite("UIComponentTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // UISlider value algebra: clamping, stepping, normalized().
+            UISliderTests t;
+            const bool ok = t.runAllTests();
+            runSuite("UISliderTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // UIToggle checked flag: setChecked round-trip, toggleChecked flips.
+            UIToggleTests t;
+            const bool ok = t.runAllTests();
+            runSuite("UIToggleTests", ok, t.getSummary(), failed);
         }
 
         {
