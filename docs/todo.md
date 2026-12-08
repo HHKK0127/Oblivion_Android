@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: d3ca195fcf700b11d5553afe09c7f4e40dbfd28c -->
+<!-- hash: 1f2358f0ee0b3bd6721cbc9bd4db14edc76c4e08 -->
 
 ## todo
 
@@ -95,6 +95,7 @@
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
 - [ ] `    #235` chargen パネルが title 上に描画されているのに、タッチは title 枝が消費する
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
+- [ ] `    #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
 
 ## done
 

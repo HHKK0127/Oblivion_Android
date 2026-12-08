@@ -570,6 +570,37 @@
 ### port 対応
 - 変更なし。wrap/justify の引数対応は前ターン（0xFD4=arg2 / 0xFD5=arg3 / 0xFD6=arg5 / 0xFD1=arg6）で正しく、絶対番地監査で裏付けられた。
 
+## 第三次 追補 B-1d（`+0xc` 消費者・arg8/arg9）`[確定(命令)]`／一部 `[未確定]`
+
+### 事実
+- **`+0xc`(0xFD5) の全アクセス**（`0x575B40` 全走査）: `0x575B84 cmp [eax+0xc],0` / `0x575B89 mov [eax+0xc],INT_MAX`（clamp: `<=0→INT_MAX`）/ `0x5763CA mov [ebx+0xc],edx`（tail writeback）。**これ以外の `[reg+0xc]` 読みは 0 件**。ループカウンタ / x 累積 / 文字位置 / 添字との比較は **0 箇所**。
+- **670 側の ctor 消費**: `0x576738 mov edx,[esp+0x44]`=`ctor+8` / `0x57673c mov eax,[esp+0x48]`=`ctor+0xc` → `0x576740 mov [ebp],edx` / `0x576743 mov [esi],eax`。670 prologue は `ebp=[esp+0x78]`=arg2 / `esi=[esp+0x7c]`=arg3（D=0x70、M=arg2=+8 / arg3=+0xc）。→ **`*arg2`(&0xFD4) に ctor+8、`*arg3`(&0xFD5) に ctor+0xc を書き戻す**。**0xFD4/0xFD5 はポインタ渡しの inout、0xFD6(arg5)/0xFD1(arg6) は値渡しで in**。
+- **`+0x14`(0xFD6) のカウンタ比較**: `0x5762e1 mov edx,[esp+0x1c]`(=ctor) → `0x5762e5 cmp ecx,[edx+0x10]`(start) / `0x5762ea cmp ecx,[edx+0x14]`(end)、`ecx`=行カウンタ（`0x576302 add ecx,1` は `[eax+edi]==0xa` のとき）。窓 `[+0x10,+0x14)` の範囲だけ文字をコピー。ただし `0x5762d1 cmp [ecx+0x10],0; 0x5762d5 je 0x576312` で **`+0x10`(start)==0 なら窓ループ自体を skip**。render は arg4=0（`0x5926fb push ebx`）→ **本番経路では窓ループは不実行**。
+- **`+0x14` のもう 1 読**: `0x575bfc mov eax,[edx+0x14]`（`edx=ctor`）→ `0x575c10 mov [esp+0x64],eax` に stash。後段消費は [未確定]。
+- **arg8（render 局所 `E−0x6C`）**: BEFORE `0x5925ec fstp [esp+0x50]`（種を書く）→ `0x5926eb lea ecx,[esp+0x50]`（arg8=そのアドレス）。AFTER `0x592807 mov edx,[esp+0x4c]`（`M=−0x6C` で**読み戻し**）。670 内では arg8 を `0x5767be call 0x574200`（`push eax`=arg8）と `0x576972 call 0x573f10`（`push ecx`=arg8）へ転送。
+- **arg9（=1）**: `0x57677d cmp byte [esp+0x94],0`（`[esp+0x94]`=arg9、M=+0x24）→ `0x576797 je 0x5767af`。arg9≠0 のときだけ `0x576799`〜`0x5767ab`（`[edi+0x2c]`/`[edi+0x38]` を使う整列オフセット計算）を実行。
+
+### 判定
+- **`+0xc`(0xFD5) はループカウンタと比較されない** `[確定(命令)(negative)]`。唯一の読みは clamp（`0` との比較）で、値は tail で計算値に上書きされ、670 が `*arg3` へ書き戻す。→ **「分割で生成する行数の上限」は 575B40 では成立しない**（見立てと矛盾）。
+- **`+0x14` と `+0xc` は同義でない** `[確定(命令)]`: `+0x14` は窓コピーループの行カウンタ比較（start=`+0x10`、end=`+0x14`、排他）に使われる**行ウィンドウ終端**。`+0xc` はカウンタ比較に一切出ない **inout 出力**。役割の段が違う。
+- **`+0xc` は分割ループ上限ではない** `[確定(命令)(negative)]` → 上限到達時の挙動は該当なし。
+- **arg8 = inout** `[確定(命令)]`（呼び出し前 seed `0x5925ec` ＋ 呼び出し後 read `0x592807`）。
+- **arg9 = bool** `[確定(命令)]`（`0x57677d cmp ...,0` ＋ `je`）。
+- **0xFD4/0xFD5 = inout（ポインタ書き戻し）、0xFD6/0xFD1 = in** `[確定(命令)]`。
+
+### 陰性対照
+- `+0xc` がカウンタ比較されるなら clamp 以外の `[reg+0xc]` 読みが存在するはずだが、全走査で 0 件 → negative 成立。
+- arg8 が pure-in なら呼び出し後 `E−0x6C` の読みが無いはずだが、`0x592807` に存在 → out 側（inout）成立。
+
+### 未確定 / 持ち越し
+- **`0xFD7`（E−0x88）は 670 の tail 引数に載らない**（絶対番地で確認済み）。B-1d では追わない・持ち越し。
+- `0xFD5`(ctor+0xc) の計算値の意味（行数/高さ等）と `+0x14` stash（`[esp+0x64]`）の後段消費。名称（wraplimit 等）は D/deferred。
+- `0x574200` / `0x573f10` が arg8 に何を書くか（inout の中身）。
+
+### port 対応
+- **0xFD4=幅（inout）/ 0xFD5=出力メトリクス（inout, カウンタ上限ではない）/ 0xFD6=行ウィンドウ終端（in, start!=0 のときのみ）/ 0xFD1=justify（in）**。arg8=inout 位置/計測、arg9=bool。
+- 「0xFD5=行数上限」で port すると誤り。行数を制限するのは 0xFD6 の窓（開始行!=0 のとき）。
+
 ## 参照
 
 - 命令: `FUN_00592390`（TileText render）、vtable `0xA6AEC4`、`0x588BD0`(GetFloat)/`0x588C10`(GetString)/`0x4028D0`(SetString)、`0x576A30`(font table)、`0x9828C0`(float→int)、`0x590580`(text node)、`0x6FF8A0`(draw)、fmt `0xA6B1A4`=`"%0.f"`、`0xA2F928`(double 1.0)。
