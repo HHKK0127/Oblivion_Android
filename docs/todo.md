@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: d08a2d57c2475771b7d929658f82442d13389c60 -->
+<!-- hash: 7ecddd559f96d50809f5c48afb0b63084af9673e -->
 
 ## todo
 
@@ -32,8 +32,6 @@
   > ai-todo:#208  il 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。
 - [ ] `    #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
-- [ ] `    #017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
-  > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
 - [ ] `    #019` 【作製・中優先】NIF オラクルを 100 件・NiNode 以外へ拡張。
   > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
 - [ ] `    #020` 【作製・中優先】V-653-1 本体: Panel chargen の「変更なし」判定は原作の保存名 [0xB39440] と比較する（spec §10.3）が、port は比較相手を空文字で代用している（renderer.cpp の se
@@ -99,6 +97,11 @@
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
 - [ ] `    #235` chargen パネルが title 上に描画されているのに、タッチは title 枝が消費する
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
+
+## done
+
+- [x] `    #017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
+  > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
 
 ## archived
 

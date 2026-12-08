@@ -1,0 +1,98 @@
+# v721 — メニュー文字描画の正典（TileText 経路）（採番 v721 / 効くチケット: **t#227**・#217/#234）
+
+- 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。
+- 目的: TileText の描画経路の全容（`t#227`）— **フォント解決・justify の実挙動・描画順**。陰性対照: 文字を持たない tile。
+- 先行: `v664`（`<text>` 既定色 = TileText vtable `0xA6AEC4` slot+4）、`v674`（ラベル直下の不透明塗り無し＝clipwindow）、`v679`（wrap 規則 `wrapwidth`=0xFD4/`wraplimit`=0xFD5/`wraplines`=0xFD6）、`v715`（数値 `<string>` の `%0.f`）、`v686`（button feedback）。
+- 手法: capstone 5.0.7（`uv run --with capstone python`、probe `D:\re\v721_probe1.py`、EXIT=0、出力 `D:\re\out_v721_render.txt` = `FUN_00592390` の 1825 行線形逆アセンブル）。**読み取りのみ**。
+- `[Ghidra:不可]` = instances 0。全根拠 capstone＋先行裁定。
+- 判定語彙: `[確定(命令)]` / `[部分確定]` / `[未確定]`。
+- **本稿は第一版**（構造の確定分）。残りの site（justify 描画・wrap 実装・draw call 連鎖）は §5 の probe 計画で次便に厚くする。
+
+---
+
+## 事実
+
+### 1. TileText クラスと vtable `[確定(命令)]`
+
+- **TileText vtable = `0xA6AEC4`（7 slot）**（`b07_vtable_index.md` L1542 と一致、v664）。
+- 実スロット（probe 実読）:
+
+| slot | 実体 | 備考 |
+|---|---|---|
+| +0x00 | `0x0058FF30` | dtor/ctor 系 |
+| +0x04 | `0x00592250`（head `0x00591DC0`） | **既定色 getter**（v664: `FUN_00592250` = 既定 `RGB(117,59,33)`） |
+| +0x08 | **`0x00592390`（head `0x592390`）** | **render（本稿の主対象）** |
+| +0x0C | `0x0058FE30`（head `0x0058FD90`） | — |
+| +0x10 | `0x0058FE40`（head `0x0058FD90`） | — |
+| +0x14 | `0x005922E0`（head `0x00591DC0`） | 色系（+0x04 と同 head） |
+| +0x18 | `0x00589D60` | — |
+
+### 2. render `FUN_00592390` が読む trait と font 解決 `[確定(命令)]`
+
+`FUN_00592390(this=esi)` の先頭（`out_v721_render.txt` L1-90）:
+
+- 読取 trait（`0x588BD0` = GetFloat, `0x588C10` = GetString）:
+  `0xFA1`(visible) / `0xFAC`(y) / `0xFD4`(wrapwidth) / `0xFD5`(wraplimit) / `0xFD6`(wraplines) / `0xFD1`(justify 系) / **`0xFD3`(font)** / `0xFD7` / `0xFD8` / `0xFCC`(red) / `0xFCD`(green) / `0xFCE`(blue) / `0xFA7`(alpha) / `0xFDE`(string) / `0xFAD`(x) / `0xFCB`(width) / `0xFCA`(height) / `0xFC8` / `0xFEF` / `0xFAB`。
+- **font 解決**（L41-66）:
+  ```
+  00592425  push 0xfd1 ; GetFloat(0xFD1) ; f2i -> [esp+0x2c]   ; justify 系（後段で使用）
+  0059243a  push 0xfd3 ; GetFloat(0xFD3)
+  0059244a  fld1 ; fcom st(1) ; ...                            ; 値と 1.0 を比較
+  0059246d  fsub qword [0xA2F928]                              ; - 1.0（1-based -> 0-based）
+  00592473  call 0x9828c0 ; mov edi,eax                        ; idx = f2i(font - 1.0)
+  0059247a  call 0x576a30                                       ; フォント表/コンテキスト取得
+  0059247f  mov ebp, dword ptr [eax + edi*4]                   ; ★ font = table[idx]
+  ```
+  - → **`0xFD3` = XML `<font>` 番号（1-based）**、`table = 0x576A30()`、**`font = table[font-1]`**。`0xA2F928` = double `1.0` の減算。
+- **justify** = `0xFD1`（f2i して保持。描画時の x 整列に使う。詳細は §5）。
+
+### 3. 描画の出口 `[確定(命令)]`
+
+- render 末尾（L460-496）: `0x590580(node=..., esi, this+0x24)` で **テキストの描画ノードを構築**し、`0x6FF8A0(this+0x24, node)` へ渡す。`0x5929F8 mov byte ptr [eax+0x7C], 1` 等のフラグ。
+- → TileText の描画は **`0x590580`（ノード構築, 呼び出し元=render のみ）→ `0x6FF8A0`（描画系）** の 2 段。
+
+### 4. 数値 `<string>` の整形（v715 の再掲）`[確定(命令)]`
+
+- `<string>`（`0xFDE`）が**非空文字列**なら文字列を採用（`0x4028D0`）、**空/未設定**なら `GetFloat(0xFDE)` を **`sprintf("%0.f")`**（fmt `0xA6B1A4`）。→ 数値は整数表示。
+
+---
+
+## 判定
+
+| 問い | 答え | 来歴 |
+|---|---|---|
+| TileText vtable / render slot | `0xA6AEC4` / slot+08 = `FUN_00592390` | `[確定(命令)]` §1 |
+| `<font>` 解決 | `0xFD3`（1-based）→ `fontTable[f2i(font-1)]`、`fontTable = 0x576A30()` | `[確定(命令)]` §2 |
+| 色 | `0xFCC/FCD/FCE`（rgb）＋ `0xFA7`（alpha）。既定色は slot+4 経由 `RGB(117,59,33)` | `[確定(命令)]` §1/§2、v664 |
+| `<string>` 整形 | 非空=文字列、空=数値 `%0.f` | `[確定(命令)]` §4、v715 |
+| 描画順 | render = 背景/子 → 本タイル文字（`0x590580`→`0x6FF8A0`） | `[部分確定]` §3 |
+| justify（`0xFD1`）の実挙動 | 保持は確認。left/center/right の x 反映は未読 | `[未確定]` §5 |
+
+---
+
+## 陰性対照
+
+- **N1（文字を持たない tile）**: `<string>`（`0xFDE`）が空 → `GetString` が `""` を返し **数値分岐（`GetFloat`→`%0.f`）** に落ちる（`0x59265C`）。→ 「文字が無い tile は何も描かない」ではなく **数値 0 を描く可能性**がある（数値 trait が無ければ `0`）。実機での空 tile の画素確認は `[未確定]`。§4/v715 追記。
+- **N2（font 番号の範囲外）**: `table[f2i(font-1)]` は範囲検査を本稿で確認していない（`t#224` のフォント表節 U と接続）`[未確定]`。
+
+---
+
+## 未確定 / 次便で厚くする点（§5）
+
+- **justify（`0xFD1`）の実挙動**: `f2i(0xFD1)` を x 整列へどう反映するか（left=0/center=1/right=2 の仮説と、`0x9244A-465` の `fld1/fcom` 分岐の意味）。
+- **wrap の実装**: `0xFD4`(wrapwidth)/`0xFD5`(wraplimit)/`0xFD6`(wraplines) の適用順（v679 と突合）。
+- **draw call 連鎖**: `0x590580`（ノード構築）と `0x6FF8A0`（描画）の内部、`TextRenderer` 側との対応。
+- **描画順**: Tile/TileRect/TileImage/TileText 間の z-order（`depth` trait の反映）。
+- **probe 計画**: `FUN_00592390` の L90-460（justify/wrap/色分岐の本体）を読む。`0x590580`/`0x6FF8A0` を単独逆アセンブル。`0x576A30`（フォント表）のエントリ数と各エントリ先頭（`v724` フォントテーブルと統合）。
+
+---
+
+## 参照
+
+- 命令: `FUN_00592390`（TileText render）、vtable `0xA6AEC4`、`0x588BD0`(GetFloat)/`0x588C10`(GetString)/`0x4028D0`(SetString)、`0x576A30`(font table)、`0x9828C0`(float→int)、`0x590580`(text node)、`0x6FF8A0`(draw)、fmt `0xA6B1A4`=`"%0.f"`、`0xA2F928`(double 1.0)。
+- probe: `D:\re\v721_probe1.py`、出力 `D:\re\out_v721_render.txt`（1825 行）。
+- 先行: `tmp/re/v664_*`（既定色）、`tmp/re/v679_wrap_rules.md`、`tmp/re/v715_statsmenu_values.md`、`tmp/re/v686_button_feedback.md`。
+
+### `t#227` への含意
+
+- メニュー文字は **`<font>`（1-based, `0xFD3`）→ `fontTable[font-1]`（`0x576A30()`）** で解決され、色は `0xFCC/FCD/FCE`＋`0xFA7`、`<string>` は文字列 or `%0.f`。描画は `0x590580`→`0x6FF8A0`。justify/wrap/描画順の本体は次便で確定する。
