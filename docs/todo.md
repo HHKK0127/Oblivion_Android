@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: 27186a3525b28bb1da3acb02b4a21c2e8fee579f -->
+<!-- hash: db03ac1e3cc1f64e92d406f187914fdbc860f0c1 -->
 
 ## todo
 
@@ -10,8 +10,6 @@
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `#004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
-- [ ] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
-  > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 - [ ] `#006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
   > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
 - [ ] `#007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
@@ -105,6 +103,8 @@
 
 - [x] `#001` #239 【作製・中優先】MainActivity を exported="true" にする。
   > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
+- [x] `#005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
+  > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
 - [x] `#018` 【作製・高優先】loose ESM の完全性を構造で検証する（settle の時間依存を外す）
   > ai-todo:#186  1 Hz の maybeRetryGameDataLoad が cp 途中のファイルを開くと tellg() の部分サイズで read 成功→gameDataLoaded_=true で固定され、二度と読み直さない。実測 2026-11-25 (emulator-5554): push 277,504,985B の Oblivion.esm を後置き→ [OK] Extracted Oblivion.esm (148,828,160 bytes)（部分）→ Loading 1855 cells (0 worldspaces, main=0x00000000)。対策案: サイズ安定待ち（連続同サイズ）／一時ファイル+.tmp→rename／期待サイズ照合。app/src/main/cpp/assets/asset_manager.cpp:196-212。
 - [x] `#021` 【RE レーン依頼・中優先】chargen race 適用の残点（V-664-2/V-664-3）。

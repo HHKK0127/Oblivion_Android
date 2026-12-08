@@ -79,10 +79,21 @@
 - → タブ 201-203 は**正しく button 押下枝に到達する**。仮説「タブ id が CHAIN/FAMILY で前消費」は **[確定負]**。
 - → 画素差 0 は **id 経路では説明できない**。残候補: `widgetForId(201)` が null / `onTouchDown` が false / marker 描画 / 撮影対象が Panel でない（legacy `UICharacterCreation`）。`[未確定]`。要: Random の 1 枚 or ログ 1 行。
 
+## 追記4（2026-12-08）— `widgetForId` の id マップ検証 `[確定(コード)]`
+
+- 仮説（ユーザ）: `#217 A` で各行に足したラベルが**同じ id** で登録され、`widgetForId(id)` がラベル（`MenuTextComponent`）を返すため `dynamic_cast<UIButton*>` が null になり `onTouchDown` に到達しない。
+- 検証:
+  - `widgetForId`（`race_sex_panel.cpp:29-35`）= `find_element(id)->widget.get()`（`id==DONE_ID` は `done_widget_`）。`find_element`（`:19-27`）は **`id_to_index_`** を引く。
+  - `id_to_index_` を埋めるのは **`add_element`（`:42-56`）のみ**（`id_to_index_[e.id] = idx;`）。ラベルは `e.label_widget`（`race_sex_panel_instantiator.cpp:144-157`）に入り、**`elements_` にも `id_to_index_` にも入れない**（`#217 A` の設計どおり）。
+  - さらに、**Button 行（タブ 201-203）はラベルを生成しない**（`instantiator.cpp:144` の条件は `ElemType::Toggle || ElemType::Slider` のみ）。タブは `ElemType::Button`（`:83`）。
+- → `widgetForId(201)` は **`e.widget` = `UIButton`（タブ）** を返す。`dynamic_cast<UIButton*>`（`renderer.cpp:8478`）は成功。**仮説は [確定負]**。
+- → 画素差 0 の原因は **id マップでもない**。残候補: `onTouchDown` → `onEvent` の `contains(event.x,event.y)`（ボタンの position/size）が false / 撮影対象が Panel でない（legacy `UICharacterCreation`）/ marker 描画。`[未確定]`。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
 - 2026-12-08 追記: drag-claim 仮説を `beginScrollDrag`/`isScrollBarHit`/`renderer.cpp:8449` の読みで **[確定負]**。タブは marker 装着済み。原因は下流 [未確定]。
 - 2026-12-08 追記2: `race_sex_panel`/`renderer` は未コミット無し（混在否定）。Random は Button 型。端末が別レーンに占有され Random 切り分けは保留。
 - 2026-12-08 追記3: タブ id 経路（`hitTest` の早期 return・DOWN 分岐順）を精査し「CHAIN/FAMILY 前消費」を **[確定負]**。原因は id 経路以外で [未確定]。
+- 2026-12-08 追記4: `widgetForId` の id マップ（`id_to_index_`）は `add_element` のみが埋め、ラベルは入れない。Button 行はラベル自体を作らない。→ **「ラベルが id を上書き」仮説は [確定負]**。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
