@@ -673,6 +673,7 @@ float normalizeWrapWidth(float wrapWidth, float viewportWidth, float viewportHei
 - 対象: `app/src/main/cpp/ui/menu_text_component.h` / `.cpp`。
 - **状態性要件（v747・必須）**: `MenuTextComponent` は `+0x5c` 相当（入力駆動・クランプ付き・非単調・フレームまたぎ）の**状態**と、その入力値（`+0x1b24` 相当の軸値）／上下限（`+0x1b20` 相当）を**メンバとして保持**する。`render()` は保持状態を読むだけで、`+0x5c` を純関数として再計算しない。→ **純関数で組まない**。
 - **D6 追記（v762, 2026-12-09）— x 状態の追加**: `0x57E7C0` は **x(`+0x54`) と z(`+0x5c`) の二軸**をマウスΔで更新しクランプする。→ D6 は z（`parallax_depth_`）に加え **x の状態も保持**する。追加メンバ `parallax_x_` / `parallax_x_low_` / `parallax_x_high_` / `parallax_input_x_`、追加 seam `setParallaxInput(...)` を x 引数へ拡張＋`updateParallax(aspectOverHeight, aspectOverWidth)` に 2 引数化（`x = clamp(x − (aspect/W)·axisX, lowX, highX)`）。**クランプ offset は x=−2.0 / z=+1.0 と異なる**（x 上限=`virtW/2−2.0`、z 上限=`virtH/2+1.0`。v762）。`render()` は `parallax_depth_` と `parallax_x_` を読むだけ。
+- **更新順（v763, 2026-12-09）**: 原作は **入力 x 更新（`0x57E7C0`）→ layout x 適用（render `0x592755 mov [edi+0x54],ecx`）** の順（`FUN_579CF0` の do-while 内で `0x579EC4 call 0x5821F0` が `0x579F39 call 0x57F170`(render) より前）。**render が `+0x54` の最後の writer ＝ layout 勝ち**（parallax は layout に上書きされる）。→ **port も render を最後の writer にする**（入力 x 状態を先に更新し、layout を render で最後に適用）。ここで port の更新順が決まる。
 - `menu_text_component.h` 変更前（全文）:
 
 ```cpp

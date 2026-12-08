@@ -393,6 +393,16 @@
 - 陰性対照: min 段の自己値は保持側 (st1) で誤認なし。max 段の下限は inline（3 スロット外）。
 - 未確認: `+0x58`(y) に書く値、縦方向格納先が `+0x5c`(z) である座標規約、offset（x:−2.0, z:+1.0）の由来、`0x57E7C0` 最上位フレームループ。
 
+## 追記（2026-12-09）— q v763（`0x57E7C0` と render の前後、`+0x54` の最終 writer）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v763 | `v763_update_order.md` | `call 0x57E7C0` は 3 件のみ（直接呼び）。`FUN_579CF0` の do-while 内で **`0x579EC4 call 0x5821F0`（更新→`0x582360 call 0x57E7C0`）が `0x579F39 call 0x57F170`（render）より前**。render 経路: `0x57F170`→`0x58FBA0`(R)→`0x58FC3E call 0x58E870`→`0x58E93C call [edx+8]`(tile vt slot2=`0x592390`)→`0x592755`。`+0x54` 書込み 2 site: **入力 x=`0x57E956 mov [eax],ecx`** / **layout=`0x592755 mov [edi+0x54],ecx`**（`fld [esp+0x64]`）。**render が `+0x54` の最後の writer → layout 勝ち**（parallax は layout に上書き）。 |
+
+- port 更新順: 入力 x 適用（`0x57E7C0`）→ **その後に** layout 由来 x 適用。**render を最後の writer にする**。
+- 陰性対照: `0x579EC4` が `0x579F39` より前に出現・間にループバック無し。`call 0x592390` は `.text` **0 件**（vtable 経由のみ、唯一の caller は `0x58E870`）。
+- 未確認: `0x5821F0` の `0x57E7C0` 呼び出しは状態 2/5 枝・render は非依存 → 同一フレームで両者が走る状態遷移の具体値。`0x592755` の供給 `[esp+0x64]` が trait `0xFAD` か。`[menu+0x1c]`(更新対象) と `[menu+0x68]`(render root) が同一 tile か。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
