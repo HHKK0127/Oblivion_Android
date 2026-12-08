@@ -59,6 +59,7 @@
 | `18_tab_drag_out_hold.png` / `19_tab_drag_out_released.png` | 行外 MOVE 保持 / 離上（遷移なし・marker 消灯）|
 | `20_tab_down_hold.png` | タブ DOWN 保持（107x80 の行 marker、遷移なし）|
 | `21_tab_up_race.png` | タブ UP（Race ページへ遷移）|
+| `15_tab_drag_out_hold.png` / `16_tab_drag_out_released.png` | 行外ドラッグ保持 / 離上（**未追跡**。他レーンが追跡するまで README のみ）|
 
 ## E. その他
 
