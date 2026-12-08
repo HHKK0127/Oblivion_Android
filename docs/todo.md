@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 00b21685e0842086514ff1150a297c52287f7732 -->
+<!-- hash: 99dfb187e2690613855e892f4062f1bb299b660c -->
 
 ## todo
 
@@ -104,6 +104,8 @@
   - docs/task_id_map.md:98
 - [ ] `    #239` .md\` は**書換対象から除外**（旧台帳・裁定レジャー・tsumugi 生成物）。勝手に書き換えない。
   - docs/task_id_map.md:386
+- [ ] `    #240` 【裁定待ち】9-slice 長さ軸 UV: 原作は 1:1（crop/filewidth）だが v723 port 要件2 は 0..1 伸縮
+  > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
 
 ## done
 

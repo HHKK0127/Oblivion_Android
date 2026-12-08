@@ -353,3 +353,13 @@
 
 - port 要件: `0xFCA`/`0xFCB` は **per-element 公開 trait として状態保持必須**（write 側も TEXT 以外に 42 site）。writer は計測結果を自身へ書き戻すのみで同一呼び出し内に自己消費なし、layout/scroll 消費者が後段で読む構造。
 - 未確認: 同一フレーム/次フレーム（vtable dispatch で走査順が静的解析に出ず**断定不可**。推定: container/scroll=次フレーム / 後続兄弟=同一フレーム）、site ごとの読取元が TileText か、`0x5B0E70`/`0x5BACB0` の用途。
+
+## 追記（2026-12-08）— q v755（9-slice crop/UV 確定）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v755 | `v755_9slice_uv.md` | 9-slice の crop→dest は **1:1 px**（matrix 段 `0x58EEEC`〜`0x58EF7D` に `fdiv`/`fmul` **0 件**、格納 12 float は `0`/`±w`(`0xFCB`)/`−h`(`0xFCA`) のみで `cropx` を含まない）。**UV 正規化は有り**（`0x58F191`〜`0x58F1D6`: `u0=cropx/filewidth`, `v0=cropy/fileheight`, `du=width/filewidth`, `dv=height/fileheight` → 4 texcoord を `[[ebp+0xb4]+0x28]` へ）。`filewidth=texW×(zoom/100)÷[esi+0x40]`（既定 `zoom=100`(0xFD2)/`[esi+0x40]=1.0` → `filewidth=texW`）。**実測**: crop grid **64** / bevel **45** / bottom span **52** / right span **51**（PNG alpha 実測。`edge_corners`=128²・`edge_horizontal`=1024×128・`edge_vertical`=128×1024・`center_background`=1024²）。 |
+
+- **矛盾（要 人間裁定）**: `v723` addendum の **port 要件2「長さ軸 UV `0..1` 伸縮が原作規則」は本項の命令と一致しない**（`0x58F1AC`: `u0=cropx/filewidth`、副矩形＝**1:1**、`width=800` vs `filewidth=1024` → `0.781` で `0..1` にならない）。**バイナリ由来の挙動としては `v723` 事実7（1:1）が正**。→ v723 の要件2 を機械的に書き換えず**両論併記**で人間判断に上げる（tsumugi 起票済み）。
+- 陰性対照: region B（`0x58EEEC`、43 命令）に除算・乗算 0 件。角で `0..1` を仮定すると TL(cropx=0)/TR(cropx=64) が同一 UV になり破綻。cropx は UV 段にのみ出現（matrix に cropx なし）。
+- 未確認: `[esi+0x40]` を `1.0` 以外に上書きする経路（scale 系 trait）、`[esp+NN]` 完全スロット対応（objdump 手読み）、最終 raster `0x72A0F0`（UV×行列合成）未読。
