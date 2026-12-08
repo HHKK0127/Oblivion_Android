@@ -277,6 +277,7 @@
 
 - port 差分: `kGenericBorder 44` = `_border_thickness` で一致。ただし port は (1) bottom/right に影 span（52/51）を含む（prefab は 44）、(2) 長さ軸 UV 0..1 伸縮（prefab は 1:1 最有力）、(3) center に zoom 無し、(4) 描画順が center 先（prefab は TL,T,TR,LC,C,RC,BL,B,BR）。
 - 未確認: crop→UV の 1:1 vs length stretch（`0x58EEEC` matrix 全読で閉じる候補）、`<tile>`(0xFCF) 既定、DDS shadow 幅。
+- **canon 追記（port 要件, 2026-12-08 裁定）**: bottom/right span=`52/51`（一律 44 にしない）/ 長さ軸 UV=`0..1` 伸縮 / center に `zoom−1`＋`depth2` / center 先描き / clamp 無し / 構造差（原作=XML 9 分割, port=engine）明記。**差2（横伸縮）・差4（順序）は撤回**（port 側が正しい）。方針=engine 実装を維持し数値と規則を原作へ合わせる（prefab 駆動へ作り替えない）。
 
 ## 追記（2026-12-08）— レーン O（v751, #225）
 

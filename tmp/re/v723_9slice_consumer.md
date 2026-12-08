@@ -120,3 +120,22 @@
 - 台帳で **v723 が未割当**（レーン割当が v722 → v725 と飛び、v723 を誰も取っていない）だったため本便で採番。
 - 先行: v273（XML タグ→typecode 全量表 / `TileImage` vt `0xA69110`）・v596（`cropx`=0xFDA / `cropy`=0xFD9・仮想解像度）・v679（wrap 規則）・v681（枠厚 44 は canvas、port は device 直書き）。
 - 結論: **9-slice は engine ロジックではなく prefab データ**。engine は各 `<image>` を汎用に描くだけ。port の `kGenericBorder 44` は `_border_thickness` と一致するが、影 span・長さ軸 UV・center の zoom・描画順で差がある。
+
+---
+
+## canon 追記（9-slice 節）— port 要件（2026-12-08 裁定）
+
+**方針**: port は **engine 側で 9-slice を組む構造を維持**し、数値と規則を原作へ合わせる。prefab 駆動へ作り替えない（Part B と衝突するため、いまは構造を変えない）。
+
+| # | port 要件 | 現行 port の状態 |
+|---|---|---|
+| 1 | bottom/right の span は **52 / 51**（一律 44 にしない） | `kGenericBottomAxis=52`/`kGenericRightAxis=51` を保持。実効 span=`44×52/45≈50.8`/`44×51/45≈49.9`。目安 52/51 との差（約 6〜7 px）を詰める |
+| 2 | 長さ軸の UV は **`0..1` の伸縮**（crop は 1:1 副矩形。伸縮は UV 側で行う） | 現行も top/bottom は `u 0..1` / left/right は `v 0..1` → **一致（維持）** |
+| 3 | center に **`zoom−1` と `depth2`** を適用 | 現行 **無し** → 追加 |
+| 4 | center の描画順（**center を先に描く**） | 現行 `slice[0]=center` を最初に描く → **一致（維持）** |
+| 5 | **clamp しない**（小矩形でははみ出す） | 現行 clamp 無し → **一致（維持）** |
+| 6 | **構造差の明記**: 原作=XML の 9 分割 / port=engine 実装。**数値合わせで近似**している | 明記済み（下記） |
+
+- 要件 1 の補足: prefab `_border_thickness`=44 を基準に、bottom/right は DDS の bevel+shadow 実寸 **52 / 51** を使う（一律 44 では約 6〜7 px の差）。
+- **覆し**: 上記「事実」の **差2（横伸縮）を撤回**（`0..1` 伸縮が原作規則で、port 側が正しい）。**差4（順序）を撤回**（center 先描きが正しく、port 側が正しい）。差1 は要件 1 の数値（52/51）に、差3 は要件 3（center zoom）に吸収。
+- 要件 2 の伸縮は「crop で 1:1 の副矩形を選び、UV `0..1` で dest 矩形へ伸縮」と読む。`[部分確定]` を維持（伸縮の実体は未確認のまま。要件として固定はする）。
