@@ -227,3 +227,13 @@
 | v745 | `v745_partB_scope.md` | port 現行: `text_wrap.{h,cpp}`（空白のみ候補・排他閾値・`~` 無し・行数上限無し・タブ除去）／`MenuTextComponent::render` は **1 行描画で wrap 未実装**（`menu_text_component.h:47`）。canon B 節との差分 D1〜D8（候補に `~` 追加 / `~`→`"-\n"`・候補なし→`-`＋改行 / wraplines(+0x14) 停止＋trim / タブ 75px / 複数行描画 / `wraplines`+`ishtml` 配線 / 幅正規化）。D3（排他閾値）は現行一致。除外=#234⑤（chargen/options/message_box/dialogue）。 |
 
 - **Part B 書換は L2 待ち。本便は棚卸しのみ（`app/` 未編集・非ビルド）。**
+
+## 追記（2026-12-08）— v746（depth/順序・zword 校正・Part B パッチ計画）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v746 | `v746_depth_order.md` | `+0x5c` の供給元 = **対象自身の前回 `+0x5c` − `aspect2/H×[esp+0x14]`**（自己参照派生、`0x57E834`/`0x57E8ED`/`0x57E95B`）。**depth(`+0x58`) は描画順に寄与しない（別軸視差、Δ=−0.008×depth は微小）** `[部分確定]`。第 1 `fidiv`(÷W, `0x57E853`) は `[esp+0x30]`/`[esp+0x20]` 上書きで **dead** `[確定(命令)(negative)]`。`text_wrap` 呼び出し元 = **`subtitle_system.cpp:60` / `ui_message_box.cpp:172`**（+ `ui_book_reader` の同名別関数）。 |
+| v746 zword 校正 | `v746_zword_calib.md` | `Oblivion.exe` を `~/zword/samples/` へコピー（md5 一致、binary_id `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`）。**C1(`0x588BAC`)/C2(`0x5926E5`) はバイト完全一致**（C2 は旧 capstone が落とした `0x5926EF push ecx` も含む）。**C3(`0x576A30`) の関数境界は不一致**（`partial`、extent=next_indexed_start）。`callers` も `partial`。→ **命令読みは zword 採用可、関数境界・caller 集合は objdump 正**。 |
+| v745 追補 | `v745_partB_scope.md` | Part B **パッチ計画**（D1/D2/D4/D5/D6/D7/D8 の差分案・対象ファイル・前後断片・D6 両案比較）。**未適用（L2 待ち）**。 |
+
+- canon C 節に「depth は描画順に寄与しない」を追記。v679-3 追補（実効幅=wrapwidth）も canon に残置（v736/v737 と整合）。

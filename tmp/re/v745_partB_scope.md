@@ -80,3 +80,131 @@
 - canon: `tmp/re/v721_text_draw_canon.md` B 節（v736/v737/v740/v741/v742/v743）＋ C 節（v738/v744）。
 - port: `app/src/main/cpp/ui/text_wrap.{h,cpp}` / `menu_text_component.{h,cpp}` / `menu_ui_builder.cpp` / `menu_ui_instantiator.cpp` の読取り。
 - **本便は棚卸しのみ。書換は L2 明示後（端末キューは t#235→#234⑤→J 適用の後）。**
+
+---
+
+## Part B パッチ計画（L2 待ち・編集なし。貼るだけ）
+
+- 対象は `app/src/main/cpp/ui/`。**未編集**。差分は提案。行番号は現行ファイル基準。
+- 共通: canon B 節（`tmp/re/v721_text_draw_canon.md`）。`wrapText` の既存 2 呼び出し元（`subtitle_system`/`ui_message_box`）の意味は維持。
+
+### D1/D2 — `text_wrap.cpp` の候補に `~` を追加し 3 出力を分岐
+
+- 対象: `text_wrap::appendWrappedParagraph`（`text_wrap.cpp:40-86`）。
+- 変更前（抜粋）:
+  ```cpp
+  size_t lastSpace = std::string::npos;
+  while (i < count) {
+      ...
+      if (paragraph[offsets[i]] == ' ') { lastSpace = i; }
+      ++i;
+  }
+  ...
+  const bool breakAtSpace = (lastSpace != std::string::npos && lastSpace > start);
+  size_t cut = breakAtSpace ? lastSpace : i;
+  if (cut <= start) cut = start + 1;
+  out.push_back(trimSpaces(paragraph.substr(offsets[start], offsets[cut] - offsets[start])));
+  if (breakAtSpace) ++cut;
+  ```
+- 変更後（案・canon 準拠）:
+  ```cpp
+  size_t lastCand = std::string::npos;   // 空白 or '~'
+  bool lastCandTilde = false;
+  while (i < count) {
+      ...
+      const char c = paragraph[offsets[i]];
+      if (c == ' ') { lastCand = i; lastCandTilde = false; }
+      else if (c == '~') { lastCand = i; lastCandTilde = true; }
+      ++i;
+  }
+  ...
+  if (lastCand != std::string::npos && lastCand > start) {
+      if (lastCandTilde) {
+          // canon: "-\n" を挿入（'~' は非表示）
+          out.push_back(trimSpaces(paragraph.substr(offsets[start], offsets[lastCand] - offsets[start])) + "-");
+          cut = lastCand + 1;
+      } else {
+          // canon: 空白を改行で置換（空白は残さない）＝現行と同じ
+          out.push_back(trimSpaces(paragraph.substr(offsets[start], offsets[lastCand] - offsets[start])));
+          cut = lastCand + 1;
+      }
+  } else {
+      // canon: 候補なし = 現在位置で文字分割し '-' を付ける
+      size_t hard = (i > start) ? i : start + 1;
+      out.push_back(trimSpaces(paragraph.substr(offsets[start], offsets[hard] - offsets[start])) + "-");
+      cut = hard;
+  }
+  start = cut;
+  while (start < count && paragraph[offsets[start]] == ' ') ++start;
+  ```
+- 期待挙動: 空白分割は現行と同一（空白は消える）。`~` 分割は `~` を `-`＋改行に変換。候補なしは `-` を付けて文字分割（現行は `-` なし）。
+
+### D4 — `wraplines` ハード停止と trim
+
+- 対象: `text_wrap::wrapText`（`text_wrap.cpp:88-109`）に `int maxLines`（既定 `INT_MAX`）を追加。
+- 変更後（要点）:
+  ```cpp
+  std::vector<std::string> wrapText(..., int maxLines) {
+      ... // 段落ごとに appendWrappedParagraph
+      if ((int)lines.size() > maxLines) {
+          lines.resize(maxLines);            // canon: 超過分は破棄
+          if (!lines.empty()) lines.back() = lines.back();  // 省略記号なし（NUL のみ）
+      }
+      ...
+  }
+  ```
+- canon 補足: 停止は「最終行の**改行位置まで逆走査**」だが、`wrapText` は行配列なので `resize(maxLines)` が等価（最後の行は破棄）。
+- 期待挙動: `maxLines` 超で残テキスト破棄、省略記号なし。
+
+### D5 — タブ = 75px ストップ（候補外）
+
+- 対象: `appendWrappedParagraph` の幅積算。
+- 変更前: 幅は `renderer->getTextWidth(substr)` で都度計測（タブは文字幅）。
+- 変更後（案）: `c == '\t'`（0x09）のとき、`x = (x / 75 + 1) * 75` のタブストップへ（canon `0x575F6F`）。実装は `x` を自前積算に切替える必要があり、`getTextWidth` 一括計測と両立しないため **D1/D2 と同時に「1 codepoint ずつ `x` を積算」へ作り替える**のが素直。
+- 期待挙動: タブは次の 75px 境界へ進み、候補（`~`/空白）にはならない。
+
+### D6 — `menu_text_component.cpp` の wrap 経路（両案比較）
+
+- **案 A（1 行維持）**: `render()`（`menu_text_component.cpp:15-33`）は現状のまま。`wrap_width_` は装飾用に保持するだけ。利点=差分最小・既存テスト無影響。欠点=長文がはみ出す（原作は折返す）。
+- **案 B（wrap 経路へ寄せる）**: `render()` を
+  ```cpp
+  textRenderer_->setActiveFont(font_);
+  const glm::vec2 abs = getAbsolutePosition();
+  std::vector<std::string> lines;
+  if (wrap_width_ > 0.0f) {
+      lines = text_wrap::wrapText(textRenderer_, text_, wrap_width_, scale_ /*, wraplines_*/);
+  } else {
+      lines.push_back(text_);
+  }
+  const float lineH = textRenderer_->getLineHeight(font_) * scale_;  // 要: 行高 API
+  float y = abs.y;
+  for (auto& ln : lines) {
+      float x = abs.x;
+      const float w = textRenderer_->getTextWidth(ln, scale_);
+      if (justify_ == "center") x -= w * 0.5f; else if (justify_ == "right") x -= w;
+      textRenderer_->renderText(ln, x, y, color_, scale_);
+      y += lineH;
+  }
+  ```
+  利点=原作準拠（折返し＋行数上限）。欠点=`TextRenderer` に行高 API が要る（`text_renderer.h` を確認）、`MenuTextComponent` の既存利用（label 等）が複数行化する影響を要検証。
+- **比較（1 段落）**: 案 A は原作挙動（`wrapwidth` で折返す）を欠き `menu_text_component.h:47` の「not implemented yet」を残す。案 B は canon 準拠だが、`label_widget`（justify left 固定・行ラベル）が `MenuTextComponent` を使うため、行ラベルが意図せず複数行化しないかを `wrap_width_` ゲート（`>0` のときだけ wrap）で抑える必要がある。`wrapwidth` を設定するのは長文要素（説明欄）だけで、ラベルは `wrapwidth` 未設定（0）なので、**案 B + ゲート**が原作準拠と回帰回避を両立する。よって **案 B を推奨**（`wrap_width_>0` のときだけ wrap）。
+
+### D7 — builder/instantiator に `wraplines`/`ishtml` を追加
+
+- `menu_ui_builder.cpp:112-128`: `node.wraplines = traitNumber(widget.traits, "wraplines", 0.0f)` / `node.ishtml = ...` を追加（`trait_names.tsv`: `0xFD6=wraplines`, `0xFD8=ishtml`）。
+- `menu_ui_instantiator.cpp:50-51`: `component->setWrapLines(node.wraplines)` / `component->setIsHtml(node.ishtml)` を追加。
+- 期待挙動: `wraplines` が D4 の `maxLines` に入る。
+
+### D8 — 幅正規化（`wrapwidth<1` / `ishtml`）
+
+- 対象: `MenuTextComponent::render`（または `setWrapWidth` 時）。
+- 変更後（案）: `wrap_width_ < 1.0f` なら viewport aspect（`w/h×960`）を幅に採用（canon `0x592680`/`0x57D7A0`）。`ishtml_ > 0` または font フラグ時は計測スキップで宣言サイズを採用（canon `0xFCA`/`0xFCB`）。
+- 期待挙動: `wrapwidth` 未設定（0）でも viewport 比ベースの幅で折返す。ただし **既定 0 を「無制限」として扱う既存挙動と衝突**するため、L2 時に既存テストで確認。
+
+- **すべて L2 待ち。`app/` 未編集。**
+
+---
+
+## 来歴（パッチ計画）
+
+- 差分は canon B 節（v736/v737/v740/v741/v742/v743）と port 現行（`text_wrap.{h,cpp}` / `menu_text_component.{h,cpp}` / `menu_ui_builder.cpp` / `menu_ui_instantiator.cpp`）の突合による提案。**未適用。**
