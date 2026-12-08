@@ -1,0 +1,27 @@
+2026-12-08 Fire HD 10 G0011K0602760BPN (API 28, armeabi-v7a).
+APK 13:06:07, sha256 6193681df19916d2ad9dbf30d283323937e58a8f0ccc1bb25cf5aa2f16f9395a.
+Chargen open with the real ESM (35494 cells / 15 races).
+
+Done rect from the code constants (race_sex_panel.h:364-367, layoutScale()):
+  DONE_X=323, DONE_Y=591, DONE_WIDTH=177, DONE_HEIGHT=44 (canvas)
+  screen 1920x1200 -> s=1.25, panelOrigin=(125.0, 243.75)
+  device rect: x 528.75..750.0, y 982.5..1037.5
+
+Base vs a 3 s press at (639, 1010), captured mid-hold:
+  Done rect region (528..750, 980..1040): 81.65% of pixels changed (mean 148.597)
+  whole panel (40..830, 80..1080):        1.38%
+  whole screen:                           0.47%
+-> the button_long_on overlay is drawn while Done is held: `pressed` is set and
+   the press feedback works for Done on this build.
+
+First attempt at (638, 835) changed 0 pixels: that point is above the Done rect.
+The label in the captured frame sits at the rect (panel bottom), not at the
+835 y estimated from the scaled preview.
+
+Context: v708b's "pressed is not set" was measured on tab rows (DOWN navigates
+and hides the row). It does not extend to Done; #228's tail premise stands.
+
+Release of the same press (UP after the 3 s hold) fired the button's click:
+the frame after the hold shows the confirmation dialog "a Player?  Yes / No"
+(03_done_release_dialog.png). So the whole Done pipeline works on this build:
+DOWN -> pressed + overlay, UP -> click callback.
