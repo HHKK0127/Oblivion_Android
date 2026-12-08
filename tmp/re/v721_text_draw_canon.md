@@ -326,6 +326,56 @@
 ### port 対応
 - (保留：B-1b で arg の意味確定後)
 
+## 第三次 追補 B-1b（引数供給元と `+0x10` 消費）`[確定(命令)]`／trait 割当は `[未確定]`
+
+### 事実
+- `0x575610` ctor への push（`0x5766EE`〜`0x57670E`、命令順）:
+  ```
+  005766ee mov ecx,[esp+0x8c]
+  005766fc mov ebp,[esp+0x78]
+  00576700 push ecx                 ; 5th push = arg5 = [esp+0x8c]
+  00576701 mov ecx,[ebp]            ; = *[esp+0x78]
+  00576704 push eax                 ; 4th push = arg4 = eax = [esp+0x84](0→0x7fffffff)
+  00576705 mov eax,[esi]            ; esi=[esp+0x7c]
+  00576707 push edx                 ; 3rd push = arg3 = edx = [esp+0x80]
+  00576708 push eax                 ; 2nd push = arg2 = *[esp+0x7c]
+  00576709 push ecx                 ; 1st push = arg1 = *[esp+0x78]
+  0057670a lea ecx,[esp+0x50]       ; this
+  0057670e call 0x575610
+  ```
+  → arg1=`*[esp+0x78]` / arg2=`*[esp+0x7c]` / arg3=`[esp+0x80]` / arg4=`eax`(`[esp+0x84]`) / arg5=`[esp+0x8c]`。
+- 0→INT_MAX の既定化（`0x576670` 内）: `0x5766C6 mov dword [esi],0x7fffffff`（`esi=[esp+0x7c]` の指す値）/ `0x5766D7 mov eax,0x7fffffff`（`eax=[esp+0x84]`）。
+- render からの push（`0x5926E9`〜`0x59270A`、命令順）: `push 1` / `push lea[esp+0x50]` / `push 0xa` / `push edx([esp+0x34])` / `push eax([esp+0x38])` / `push ebx(0)` / `push lea[esp+0x44]` / `push lea[esp+0x38]` / `push lea[esp+0x40]`。→ `0x576670` は **9 引数**。arg1/2/3 = **render ローカルへのポインタ**（`lea[esp+0x40]`/`[esp+0x38]`/`[esp+0x44]`）、arg4 = **定数 0**、arg5 = render ローカル値（`[esp+0x38]`）。
+- **`+0x10`/`+0x14` の消費者 = 行ウィンドウ**（`0x575B40` の行コピー/フィルタループ）:
+  ```
+  005762d1 cmp dword ptr [ecx+0x10], 0        [83 79 10 00]
+  005762d5 je  0x576312                        ; first==0 → fast path
+  005762e5 cmp ecx, dword ptr [edx+0x10]      [3b 4a 10]
+  005762e8 jb  0x5762fc                        ; line < +0x10 → skip
+  005762ea cmp ecx, dword ptr [edx+0x14]      [3b 4a 14]
+  005762ed jae 0x5762fc                        ; line >= +0x14 → skip
+  005762ef mov dl,[eax+edi] ; mov [edi+ebp],dl ; copy
+  005762fc cmp byte ptr [eax+edi],0xa ; jne 0x576305
+  00576302 add ecx,1                           ; line++ on '\n'
+  00576305 add eax,1 ; cmp eax,esi ; jb 0x5762e5
+  ```
+  → `ecx` = 現在行（`\n` で `add ecx,1`）。`+0x10 <= line < +0x14` の文字だけコピー。
+- `+0x10` の 0 クリア文脈: `0x5763BD-0x5763D7` で構造体初期化（`mov [ebx+8],ecx; [ebx+0xc],edx; [ebx+0x10],0; [ebx+0x14],eax; [ebx+0x18],esi`）。
+
+### 判定
+- **`+0x10` = 行ウィンドウ開始（先頭行）/ `+0x14` = 行ウィンドウ終端（排他）**。`[確定(命令)]`（`cmp ecx,[edx+0x10]; jb` と `cmp ecx,[edx+0x14]; jae`）。
+  - → **ユーザ仮説「+0x10=最大行数」は外れ**。+0x10 は**開始行**（0 が有効なので clamp 対象外）、+0x14 が**行上限**（0→INT_MAX）。既出 clamp（+0x14 のみ clamp）と整合。`[確定(命令)]`
+- ctor arg4 = `0x576670` arg4 = **定数 0** → INT_MAX → `+0x14`（無制限）。`[確定(命令)]`
+- ctor arg5 = `[esp+0x8c]`（render ローカル `[esp+0x34]`）→ `+0x1c` byte。`[確定(命令)]`
+- **wrap trait（`0xFD4`/`0xFD5`/`0xFD6`）の直接定数 push は無い**。ctor arg1/arg2/arg3 は render ローカル（`lea[esp+0x40]/[esp+0x38]/[esp+0x44]`）の値/ポインタ経由。→ **3 trait がどの ctor arg に載るかは render ローカルの供給元を辿るまで [未確定]**。
+
+### 未確定（B-1b）
+- ctor arg1（→+8）/ arg2（→+0xc）/ arg3（→+0x10）の render ローカル供給元 = wrap 幅/その他の割当（render `[esp+0x38/0x40/0x44]` の書き込み元を辿る）。
+- `+0x10` の `0x5763CD` 0 クリアはコピー先初期化の位置づけ（`[部分確定]`）。
+
+### port 対応
+- (保留：B-1b の trait 割当確定後)
+
 ## 第三次 追補 B/C/D（未着手・次便）
 
 - **B-1b**: arg1〜arg4 = int、arg5 = byte で**型は確定**。次は「引数順 → wrap trait（`0xFD4`/`0xFD5`/`0xFD6`）の割当」を clamp された 3 本（+8/+0xc/+0x14）と clamp 外れの +0x10 で切る。
