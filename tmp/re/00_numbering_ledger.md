@@ -149,3 +149,13 @@
 
 - **結論**: `wraplimit` は「layout をスキップする条件下でのみ」`0xFCA`（高さ）に効く。通常経路は layout 高さ。canon B-4/port を改訂。分岐 B は `0x578C10==0` で早期終了（書かない）。
 - 未確定: `[0xA2FAA8]` 値、fontflag `[+0x14]` の意味、`0x58CA00` 内部 clamp、`0x578C10` 判定の意味。
+
+## 追記（2026-12-08）— v741（分岐の構成要素）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v741 | `v741_branch_closure.md` | `0xFD8`=**ishtml**（`0x58AB3E`）、`0xA2FAA8`=**float 0.0**、`[esp+0x17]=(ishtml>0)`。font 表 `+0x14`=byte フラグ（v724、意味未確定）。`0x578C10`=**常に AL=1**（`0x578CBD ret 0x10`）→ 分岐 B の早期終了は**死コード**。`0x58CA00`=変更検出のみ、**clamp 無し**。`0xFCB`=width / `0xFCA`=height / `0xFEF`=pagecount。|
+
+- **非対称の正規化**: height(E−0x8C) の 0→INT_MAX は分岐 B のみ / width(E−0x9C) の <1→aspect（`0x592680`→`0x57D7A0`）は分岐前で両分岐。→ **分岐 B では `0xFD4` slot が `>=1` のとき `0xFCB`(width) に生値で入る**。
+- 分岐 B = 「ishtml>0 または fontflag!=0」＝計測せず宣言値（`0xFCA=height←0xFD5`）採用。canon B-4/port 改訂。
+- 未確定: font `+0x14` の writer/意味、`0x57D7A0` の定数値、`0x58CA00` 内 `0x588930`/`0x58bee0` の意味。
