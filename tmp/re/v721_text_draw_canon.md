@@ -85,6 +85,51 @@
 - → **未指定の rgb/alpha は 0.0 になる**（`fldz`）。`0xA40098` = 既定 alpha 候補（`0x592572` の else 枝）。
 - **`v664`（`<text>` 既定色 `RGB(117,59,33)`）との整合は `[部分確定]`**: v664 の既定は TileText *オブジェクト*の初期色（slot+4 getter）側と解釈すれば、trait 未指定時に 0 になる本ブロックと矛盾しない。突合は次便（`0x592250` と本ブロックの優先順）。
 
+## 第三次 追補 A — justify（`0xFD1`）`[確定(命令)]`
+
+### 事実
+- 読み出しとスタック配置（`FUN_00592390` L15-48）:
+  ```
+  005923f1 push 0xfd4 ; GetFloat ; f2i -> [esp+0x20]   ; wrapwidth
+  00592406 push 0xfd5 ; GetFloat ; f2i -> [esp+0x30]   ; (wrap 2)
+  0059241b push 0xfd6 ; GetFloat ; f2i -> [esp+0x2c]   ; (wrap 3)
+  00592430 push 0xfd1 ; GetFloat ; f2i -> [esp+0x38]   ; ★ justify
+  ```
+  （`0xFD1` の f2i は `0x592441 mov [esp+0x38], eax` に入る。※ `[esp+0x2c]` は 1 つ前の `0xFD6`。）
+- 使用: `0x5926F6 mov eax,[esp+0x38]` → `0x5926FA push eax` → `0x592714 call 0x576670`（**text layout**）。→ **justify は layout `0x576670` の引数**。
+- `0x576670` の justify 分岐（生バイトを伴う実読）:
+  ```
+  00576745  mov  eax,[esp+0x88]     ; justify arg
+  00576751  mov  dword ptr [esp+0x74], ebx   ; offset = 0（既定）
+  0057674e  cmp  eax, 4
+  00576755  jne  0x576763
+  00576757  mov  ecx,[esp+0x5c]     ; text width
+  0057675b  neg  ecx                ; ★ offset = -width（右）
+  0057675d  mov  [esp+0x74], ecx
+  00576763  cmp  eax, 2
+  00576766  jne  0x57677d
+  00576768  ... call 0x573d20 ...   ; width
+  00576772  cdq ; sub eax,edx ; sar eax,1 ; neg eax   ; ★ offset = -(width/2)（中央）
+  00576779  mov  [esp+0x74], eax
+  0057677d  fild dword ptr [esp+0x74] ; fstp [esp+0x30]  ; x offset
+  ```
+
+### 判定
+- **A-2（一行断定）**: **justify `0` = 左寄せ（x-offset 0＝無変換）**。`cmp eax,4`/`cmp eax,2` のいずれにも該当せず、既定 `[esp+0x74]=0` に落ちる。`[確定(命令)]`
+- **A-3（x 原点の数式）**: `x_text = x_rect + offset`、`offset = 0`(justify∉{2,4}) / `-(width/2)`(justify==2) / `-width`(justify==4)。`width` = 計測後の文字列幅。`[確定(命令)]`
+- 既定（`0xFD1` 不在）: `0x588BD0` が未宣言 trait を `fldz`(=0.0) で返す（v686）→ `f2i(0.0)=0` → **未指定も左寄せ**。`[部分確定]`（既定 0.0 は v686 reliant）
+
+### port 対応
+- port の `label_widget`（toggle/slider 行）は justify left 固定（`race_sex_panel_instantiator.cpp:149`）＝ **justify 0 と一致**。center/right を使う要素（`race_template_*_value`・`stat_item_value` 等）は port では別 widget の `MenuTextComponent::setJustify` で再現する。→ **t#227 の残差（行ラベルの x）は offset 0 で確定**。A-3 の式は port の `label_widget` の x 計算にそのまま写せる（offset=0 の行は加算不要）。
+
+### 未確定（A）
+- justify enum の全値対応（`0`/`1` が同じ左か、`3` の挙動か）。本稿は `0`/`2`/`4` のみ確認。`[未確定]`
+
+## 第三次 追補 B/C/D（未着手・次便）
+
+- B（wrap `0xFD4`/`0xFD5`/`0xFD6`）、C（描画順 `0x590580`→`0x6FF8A0`）、D（フォント表 `0x576A30`）。
+- B の手掛かり: `0x576670` 内 `0x57670E call 0x575610`（幅・行数引数）→ `0x576724 call 0x575B40`（分割後）。wrap trait は `[esp+0x20/0x30/0x2c]` として `0x576670` へ渡る。
+
 ## 未確定 / 次便で厚くする点（§5）
 
 - **justify（`0xFD1`）の実挙動**: `f2i(0xFD1)` を x 整列へどう反映するか（left=0/center=1/right=2 の仮説と、`0x9244A-465` の `fld1/fcom` 分岐の意味）。
