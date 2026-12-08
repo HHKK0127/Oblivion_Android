@@ -335,3 +335,12 @@
 
 - 陰性対照: 8 件網羅（`0x5222D0` のデータ間接呼び=0）、`param_2` 差分実在、slider 経路なし。
 - 未確認: `0x523F40` 正式名、RACE ATTR デルタ**適用** site、`FUN_0066C200`/`FUN_00519C10` identity、`[player+0x84]` の種別、Ghidra と objdump の境界差 4 箇所（`0x50AAA0`/`0x50C6E0`/`0x523F40`/`0x596A00`、objdump を正とした）。
+
+## 追記（2026-12-08）— lane N（v750, #236 legacy bhk）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v750 | `v750_bhk_legacy.md` | `handscythe01`/`oar01` の NIF ヘッダ = **`10.0.1.0`**（`0x0A000100`、BSVER 0）。`nif.xml`（`niftools/nifxml` @`970a6238`）の `bhkRigidBody` は `Rigid Body Info` を vercond **3 分岐**（`550_660`/`2010`/`2014`）。**判別子 = NIF ヘッダバージョン**。境界: BSVER **≤34/≥83/=130**、CInfo `196↔168` は NIF 版 **10.1.0.0**、`Unknown Int` は **10.0.1.2**。該当定義 = `bhkRigidBodyCInfo550_660` の **168B 変種**、Shape 参照 = block **+0**（実測 26 = `bhkListShape`）。パーサ失敗 = **196B 固定読みで 168B の 28B 超読み** → body 未完 → shape 未解決。 |
+
+- 陰性対照: CInfo を 196B 固定にすると block27 = 240B・`trailer at 2090` 非着地（168B を裏取り）。20.0.0.4 は解決（一律故障でない）。
+- 未確認: 168B CInfo 末尾 16B の内訳（`70 3f` が範囲外）、`2010`/`2014` の 212B は算出のみ未バイト検証、10.0.1.0 の剛体付き検体は 41 件中 3 件のみ walk 成功。
