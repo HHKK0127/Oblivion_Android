@@ -168,3 +168,19 @@
 
 - **canon 訂正**: `0x58CEB0`/`0x58CA00` を「clamp 無し／既存値比較で modified(`+0x1a`) を立てる」に。旧「素の SetFloat、既存値 read 無し」を `[確定(命令)(negative)]` 撤回。port に「差分時のみ modified」を追記。
 - 未確定: font `+0x14` writer/意味、`0x57D7A0` の px 妥当性、`0x58BEE0` の引数 1、`+0x1a` 読み手と commit 連携。
+
+## 追記（2026-12-08）— レーン J（t#232 canvasScale, report-only）
+
+- 専有 `tmp/re/232_canvas_scale.md`（**L1 のため `app/` 未編集・非ビルド**。置換案スニペットと机上数値のみ、適用は L2 待ち）。
+- `UIDrawHelper::canvasScale(screenW,screenH)` = **生 device px・base 1280x960・一様 `min`**（`docs/todo.md:95`）。ただし**実装は現行ツリーに無い**（`grep` 一致は `docs/todo.md` のみ、`git log -S "canvasScale" -- app/` = 0 件）→ **docs と code の食い違い**。
+- 4 site 分類: ①`UIInventoryPanel::onScreenResize`（min・生 device）②`loading_screen`（min・生 device、4 重複）③`ui_container_menu`（軸別・生 device）④`ui_sleep_wait_menu`（軸別・生 device）。既スケール値は ③ の `1280*sx` のみ。
+- 机上一致: ① ② は `canvasScale` 置換で `1.25`/`1.0` 一致。③ ④ は潰すと `1920` vs `1600`（Δ320）で非一致 → **現行維持**、枠厚のみ `canvasScale`。
+- port 要件/適用: **L2 明示後**に ① ② を drop-in、③ ④ は維持（要件判断待ち）。
+
+## 追記（2026-12-08）— レーン I（v731/v732 変更検出と race guard）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v731/v732 | `v731_changecheck_guard.md` | v731 `FUN_005C28F0` の変化ガード `0x5C2986 je 0x5C2ABC`。比較 = `[0xB37D00]`（CharactergenClass）vs `[[g_thePlayer→vfunc_170()+0x104]+0xC]`（`0x5C2983`）。不変時は **revert 塊（`0x5C29F1/0x5C2A01` の `[player+0x184]/[player+0x1DC]=0` 含む）を飛ばすだけで早期 return せず**、`0x5222D0`（class 再適用）と共通尾 `0x5C2AC5` は両枝実行。`[player+0x184]/[player+0x1DC]` は読取 0・書 2。v732 `[0xB37D00]` 参照 7 件 = 値読取 5（`FUN_0051C090`/`0x5222D0`/`0x5C28F0`/`FUN_00662750`/`FUN_00663C50`）＋ addr 2（init/dtor）、書 0。不一致でメッセージ無し。port 差分: `chargen_commit.cpp:40` の `player.raceFormID`（race=0 参照）→ class-vs-CharactergenClass。 |
+
+- 未確認: `FUN_005222D0` の `[esp+0x6]` フラグ消費、port `Player` の class formID フィールド名。
