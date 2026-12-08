@@ -338,3 +338,115 @@
 ### 来歴
 
 - 2026-12-04: v679 追補（R6b-2、`#218`）。capstone 5.0.7 で `FUN_00592390` の frame を esp 記号追跡＋局所レジスタ解決（`v679_probe6.py`／`v679_07.txt`）し、layout の 9 引数を絶対 slot へ解決。ctor `FUN_00575610` の 5 引数対応（`v679_02.txt`）と trait 登録（`v679_probe8.py`／`v679_08.txt`：0xFD4=wrapwidth, 0xFD5=wraplimit, 0xFD6=wraplines）から `params+8=wrapwidth` / `params+0xc=wraplimit` / `params+0x10=0` / `params+0x14=wraplines` / `params+0x1c=0x0a` を確定。行数上限の分岐先 `0x57628A` と `0x5762B0` の NUL 終端（打ち切り、省略記号なし）、空白なし経路 `0x57613F`→`0x576176`/`0x57617A`（文字分割＋`-`）を命令で示した。これにより **v667 §3 の「`[eax+0xc]`＝行数上限」を訂正**（§A・§判定）。既存本文は不変、`%TEMP%` 不使用、追記のみ。
+
+---
+
+## 追補 v679-3 — `0x575B84` の実体：実効折返し幅は `wraplimit` で clamp されない（#218）
+
+- 依頼: v679 追補3。`FUN_00575b40` prologue の `0x575B81`（`+8` ≤ 0 → `0x7fffffff`）と `0x575B84` の実体。疑義「`wraplimit`（`params+0xc`）が `0x575B84` で clamp に使われるなら実効折返し幅は `min(425, wraplimit)` になる」を命令で検証する。**効くチケット: #218**。本章は既存本文（§0〜§5・追補 v679-2）を置き換えない（不変）。
+- 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、image base `0x400000`）`[命令]`。
+- 手段: **capstone 5.0.7**（`uv run --with capstone python`）。線形逆アセンブル＋生バイト＋ `[reg+disp]` オペランド列挙。
+- probe / 出力（すべて `EXIT=0`、`%TEMP%` 不使用、成果物は `D:\re\` 配下）:
+
+| probe | 出力 | 内容 |
+|---|---|---|
+| `D:\re\v679_probe10.py` | `D:\re\out\v679_10.txt` | prologue 生バイト＋線形逆アセンブル、`[reg+8/0xc/0x10/0x14]` 全タッチ列挙 |
+| `D:\re\v679_probe11.py` | `D:\re\out\v679_11.txt` | prologue 復号、`[reg+0xc]`/`[reg+8]` read 列挙、clamp を写した replica 陰性対照 |
+
+- 判定語彙: `[確定(命令)]` / `[部分確定]` / `[未確定]`。「知り方」は散文にのみ記す。
+
+---
+
+### 事実
+
+#### A. prologue は 3 フィールドを各々「0 と比較」して独立に clamp する `[確定(命令)]`
+
+`0x575B77..0x575B94` の命令と生バイト（`v679_10.txt` の PROLOGUE／RAW セクション）:
+
+| addr | bytes | asm | 意味 |
+|---|---|---|---|
+| 00575b77 | `39 58 08` | `cmp dword ptr [eax+8], ebx` | `params+8` を 0 と比較 |
+| 00575b7a | `ba ff ff ff 7f` | `mov edx, 0x7fffffff` | 上限値 `0x7fffffff` を `edx` へ |
+| 00575b7f | `7f 03` | `jg 0x575b84` | `+8 > 0` なら skip |
+| 00575b81 | `89 50 08` | `mov dword ptr [eax+8], edx` | **`+8` の clamp 本体**（≤0 → `0x7fffffff`） |
+| 00575b84 | `39 58 0c` | `cmp dword ptr [eax+0xc], ebx` | **`+0xc` を 0 と比較**（`+8` とは比較しない） |
+| 00575b87 | `7f 03` | `jg 0x575b8c` | `+0xc > 0` なら skip |
+| 00575b89 | `89 50 0c` | `mov dword ptr [eax+0xc], edx` | `+0xc` の clamp 本体（≤0 → `0x7fffffff`） |
+| 00575b8c | `39 58 14` | `cmp dword ptr [eax+0x14], ebx` | `+0x14` を 0 と比較 |
+| 00575b8f | `7f 03` | `jg 0x575b94` | `+0x14 > 0` なら skip |
+| 00575b91 | `89 50 14` | `mov dword ptr [eax+0x14], edx` | `+0x14` の clamp 本体（≤0 → `0x7fffffff`） |
+
+- `ebx = 0`（`0x575b64 xor ebx,ebx`）。`edx = 0x7fffffff` は `0x575b7a` で 1 回だけ設定され、3 つの clamp すべてで再利用される。**`+8` と `+0xc` を相互比較する命令は存在しない**（`0x575b84` は `[eax+0xc]` と `ebx`(0) の比較）。
+- `eax` = params。prologue `0x575b6d mov [esp+0x14],eax` の絶対 slot は **`E-1224`**（`v679_02.txt` 行 73）。wrap ループの閾値は `0x576015 mov eax,[esp+0x1c]`（絶対 slot **`E-1224`**、`v679_02.txt` 行 78）→ `0x576019 cmp ebx,[eax+8]`。よって **clamp の `[eax+8]` と閾値の `[eax+8]` は同一フィールド（`params+8`）**。
+  - 検算（python）: `0x575b6d` の esp = `E-0x4dc`、`E-0x4dc+0x14 = E-1224`。prologue の `0x575bc4 [esp+0x1c]` は esp が 8 低く **`E-1216`**（ftol 結果を入れる**別スロット**）で、loop の `[esp+0x1c]`（`E-1224`）とは別物。
+
+#### B. `params+0xc` を「読む」命令は `0x575B84` のみ `[確定(命令)]`
+
+関数全体（`0x575b40..0x5763f7`）で `[reg+0xc]` を含む命令は 3 件のみ（`v679_11.txt` §2 / `v679_10.txt` のタッチ列挙）:
+
+- `0x575b84 cmp [eax+0xc], ebx`（**唯一の read** = clamp の比較）
+- `0x575b89 mov [eax+0xc], edx`（clamp の store）
+- `0x5763ca mov [ebx+0xc], edx`（末尾の**別オブジェクト**への出力書込み。read ではない）
+
+→ `params+0xc`（`wraplimit`）を読む命令は `0x575b84` 以外に無い（v679-2 §A の再確認）。
+
+#### C. 折返し閾値は `params+8` だけを見る `[確定(命令)]`
+
+- `0x576019 cmp ebx,[eax+8]; 0x57601c jle 0x576226`（`v679_10.txt` FULL の 380 行目付近）。`ebx` = 積算幅、`[eax+8]` = clamp 済み `params+8`。→ **`params+0xc` は閾値計算に入らない**。
+- `callers_of(0x575B40) = ['0x576724']` の 1 件のみ（`v679_10.txt` 行 2）。別経路で `+0xc` を width として使う呼出は無い。
+
+---
+
+### 判定
+
+| 問い | 答え | ラベル |
+|---|---|---|
+| `0x575B84` は何と比較するか | **`[eax+0xc]`（`params+0xc` = wraplimit）を `ebx`(=0) と比較**。`+8` とは比較しない（生バイト `39 58 0c`） | [確定(命令)] |
+| `0x575B84` の分岐先 | `jg 0x575b8c`（`+0xc > 0` なら clamp を skip）。`+0xc ≤ 0` なら `0x575b89 mov [eax+0xc], edx` で `0x7fffffff` | [確定(命令)] |
+| `wrapwidth > wraplimit` のとき | **どちらも落とさない／無視もしない**。`+8` と `+0xc` は独立に「≤0 → `0x7fffffff`」されるだけ。`+0xc` は本体で読み返されない | [確定(命令)] |
+| `+0xc` が 0 のとき | `0x575b89` で `0x7fffffff` に正規化（意味は「無制限」だが、そもそも本体で未使用） | [確定(命令)] |
+| 折返し候補・境界 | 変化なし（v679 §1・追補 v679-2 の追認） | [確定(命令)] |
+
+- **実効幅 = `wrapwidth`（`params+8`）。`wrapwidth ≤ 0` のときのみ `0x7fffffff`（実質無制限）。`min(wrapwidth, wraplimit)` ではない。`wraplimit`（`params+0xc`）は関与しない。** → race_name では **実効幅 = 425**（`params+8` = `ftol(0xFD4)`、v667）。
+- **#218 への含意**: 追補 v679-2・v667 の「race_name の折返し幅 = 425（`params+8`）」は**正しい**。`0x575B84` は `wraplimit` を 0 と比べるだけで、`+8` を `+0xc` に落とす経路は無い。**port の 425 定数化は妥当**。ただし原作挙動として「`wrapwidth ≤ 0` なら無制限（`0x7fffffff`）」の正規化は残すこと（`425` は >0 なので race_name では発火しない）。
+
+---
+
+### 陰性対照
+
+- **A. `wraplimit` を 0 / 425 / 100 / 999 と振っても折返しが変わらない（`min` の反証）**。prologue の 3 clamp をそのまま写した replica（`v679_probe11.py` → `v679_11.txt`、命令列の複製・1 グリフ 20px、`'The quick brown fox jumps over the lazy dog'`）:
+
+  ```
+  [A] +8=425 固定、+0xc を変化:
+      +8=425 +0xc=0   (-> 2147483647)  breaks=[(19,'space'),(39,'space')]
+      +8=425 +0xc=425 (-> 425)         breaks=[(19,'space'),(39,'space')]
+      +8=425 +0xc=100 (-> 100)         breaks=[(19,'space'),(39,'space')]
+      +8=425 +0xc=999 (-> 999)         breaks=[(19,'space'),(39,'space')]
+  ```
+
+  `+0xc=100`（`+8` より小さい）でも breaks は `+8=425` と同一。**もし `min(425, wraplimit)` なら `+0xc=100` は下記 `[B]` の `+8=100` と同じ 8 分割になるはずだが、ならない**。→ `wraplimit` は実効幅に関与しない。`[確定(命令)]`（分岐条件は命令、replica は補助）。
+- **B. `+8` を振ると折返しが変わる（幅の決定因子は `+8`）**。同 replica、`+0xc=425` 固定:
+
+  ```
+  [B] +8 を変化、+0xc=425 固定:
+      +8=425 (-> 425) breaks=[(19,'space'),(39,'space')]                          ; 2 分割
+      +8=100 (-> 100) breaks=[(3,..),(9,..),(16,..),(21,..),(27,..),(33,..),(37,..),(42,..)]  ; 8 分割
+      +8=60  (-> 60)  breaks=[13 個（char-split(-) を含む）]
+  ```
+
+  → 折返しは `+8` のみの関数。`[確定(命令)]`
+- **C. `+0xc` を読む命令が 1 件だけであること**（§B の列挙）。`params+0xc` の read は `0x575b84` のみ。他は store（`0x575b89`）と別オブジェクト書込み（`0x5763ca`）。`[確定(命令)]`
+- 注: A/B の数値は命令列を写した複製（原作 EXE の実行ではない）。分岐条件そのものは `v679_10.txt` のアドレス・生バイトで示した。
+
+---
+
+### 未確定
+
+- **U-8. `wraplimit`（0xFD5）の本来の用途**: wrap 本体では読まれない（`0x575b84` の clamp のみ）。ゲーム側の別経路（tile 寸法など）で使われる可能性は未確認。`[未確定]`
+- **U-9. `+0x14`（wraplines）clamp との関係**: 本追補は `0x575B84`（`+0xc`）に限定。`+0x14` の clamp は同型（`0x575b8c..0x575b91`）であることを確認したが、`+0xc` を「行数系」として読む第三の呼出経路の有無は呼出元 1 件の範囲では未確認。`[部分確定]`
+
+---
+
+### 来歴
+
+- 2026-12-04: v679 追補3（R6b-3、`#218`）。`FUN_00575b40` prologue を capstone 5.0.7 で生バイト付き再逆アセンブル（`v679_probe10.py`／`v679_10.txt`）し、`0x575B84` が `[eax+0xc]` を `ebx`(=0) と比較する命令（`39 58 0c`）であり `+8` との相互比較が存在しないことを確定。`esp` 絶対スロット（params = `E-1224`、`v679_02.txt` 行 73/78）で clamp の `[eax+8]` と閾値 `0x576019` の `[eax+8]` が同一フィールドであることを示した。`params+0xc` の read は `0x575b84` の 1 件のみ（`v679_11.txt` §2）。prologue の clamp を写した replica（`v679_probe11.py`）で `+0xc` を 0/425/100/999 と振っても出力不変、`+8` を振ると出力が変わることを示し、**実効幅 = `wrapwidth`（`min` ではない）** を確定した。既存本文は不変、`%TEMP%` 不使用、追記のみ。

@@ -99,3 +99,28 @@
 
 - 2026-12-07 起票・取得。probe `D:\re\v701_probe1.py`（`FUN_005821F0` 全域直デコード・`FUN_004031E0`/`FUN_00403190` 逆アセンブル・`0xA2F928` 定数検算）。**EXIT=0**。GhidraMCP は起動インスタンス無し（`list_instances`）。`%TEMP%` 不使用。
 - 本裁定は v690 §f を「同一フレーム送出」まで進め、**DOWN/UP のエッジ方向は次 probe 送り**（[未確定]）。`#234` ③ の Unit A（clip）の採否は v702 が決める。
+
+---
+
+## 追補（2026-12-07）— DOWN/UP の確定（逆コンパイル）
+
+- **逆コンパイル資料** `docs/Oblivion_decompiled.c`（27.7M）で確定（capstone 線形デコードで未取得だった部分）。出典は `[decomp]`。
+- **入力状態の向き** `[確定(命令)]`: poll `FUN_004046A0` が frame 冒頭で `0x4047AC mov eax,[ebx+0x1B2C]` → `0x4047C7 mov [ebx+0x1B40], eax`（B=A コピー）。→ **`[mgr+0x1B2C]` = 現フレーム / `[mgr+0x1B40]` = 前フレーム**。
+- **`FUN_004031E0(mgr, id, mode)`**（`docs/Oblivion_decompiled.c:2481`）の mode 意味: `case0` = 現フレーム押下（level）／`case1` = **just-pressed**／`case2` = **just-released**／`case3` = 変化（XOR）／`case4` = `[mgr+0x1B50]`。
+- **クリック塊のゲート = `FUN_004031E0(0,2)` の戻り** `[確定(命令)]`（バイト）:
+  - `0x5823AF 6a 02` `push 2` ／ `0x5823B1 57` `push edi(0)` ／ `0x5823B8 e8 23 0e e8 ff` `call 0x4031E0` → **`(id=0, mode=2)`**。
+  - `0x5823C1 89 44 24 50` `mov [esp+0x50], eax`。この時点で直前に `push edi`×2（`0x5823BD`/`0x5823BE`）があるため esp=frame−8、**絶対スロット = frame+0x48**。
+  - `0x58251B 39 7c 24 48` `cmp [esp+0x48], edi(0)` ／ `0x58251F 0f 84 2a 01 00 00` `je 0x58264F` → **クリック塊のゲート（同スロット）**。
+  - → ゲート = `FUN_004031E0(0, mode=2)` の戻り。次に clicksound(`0xfe5`) → clickcount(`0xfe2`/`0xfe3`) → `clicked(0xfe1)=1`→`0` → `id(0xfa8)` → `vtable+0xc` 送出（`0x5825AC..0x58262E`）。
+- **mode2 = just-released** `[確定(命令)]`: `FUN_004031E0`（`0x4031E0`）の jump table（`0x4032B8`）case2 = `0x40324A f6 84 0a 2c 1b 00 00 80 test byte [edx+ecx+0x1B2C],0x80`（現フレーム）→ `0x403254 f6 84 0a 40 1b 00 00 80 test byte [edx+ecx+0x1B40],0x80`（前フレーム）= **現フレーム bit 0 かつ 前フレーム bit 1** ＝「離した瞬間」。配列の向きは `FUN_004046A0` `0x4047AC 8b 83 2c 1b 00 00 mov eax,[ebx+0x1B2C]` ／ `0x4047C7 89 83 40 1b 00 00 mov [ebx+0x1B40], eax`（B=A コピー＝**前=現**）。
+- → **原作のメニュークリック（`clicked` パルス＋コマンド送出）は離上（UP）エッジで発火する** `[確定(命令)]`（逆コンパイル `docs/Oblivion_decompiled.c:288829 local_1fc=FUN_004031e0(0,2)` / `:288877 if(local_1fc!=0)` は**補強**であり、確定はバイト）。
+- `local_1f8 = FUN_004031e0(0,1)`（just-pressed）はクリックに未使用（`param_1+0xb9` のデバッグ inspector 分岐のみ）。`local_1f0 = FUN_004031e0(0,0)`（level）は hover クリア（`if ((piVar10 != hover) && (local_1f0 == 0))`）に使用。
+- 線形 capstone でゲート値（`[esp+0x48]`）の供給を確定できなかった原因 = **`[esp+X]` が push で変動**し、同一関数内で `[esp+0x48]` が別枝の文字列バッファとも重なるため。逆コンパイルで解消（`local_1fc`）。
+- **陰性対照（追加）**: 押したまま移動 → level(`local_1f0`)!=0 の間は hover クリアが抑止され、離上時のゲート条件 `[mgr+0x9c]!=0` かつ `[mgr+0xa0]∈{0,`hover`}` かつ `tile+0x24==1` を満たす行だけクリックされる。→ 「押下位置と離上位置が同じ行」でのみ発火（drag-away で不発）`[確定(decomp)]`。
+- **含意**: port の chargen タブは `renderer.cpp:8467` が DOWN で `handleClick` を呼び、原作（UP）と**不一致** → **`#225`「原作 clicked は離上系」の前提は正しい**。port の `UIButton`（`TOUCH_UP` で callback）は原作に一致。`mouseover` は位置ベース（v690）でクリックとは別。
+
+### 来歴（追補）
+
+- 逆コンパイル `docs/Oblivion_decompiled.c`: `FUN_004031e0` 定義 `:2480-2481`／`FUN_005821f0` 定義 `:288711`／`local_1fc = FUN_004031e0(0,2)` `:288829`／`if (local_1fc != 0)` `:288877`。
+- 命令側（capstone）: poll `FUN_004046A0` `0x4047AC`/`0x4047C7`／`FUN_00404150`（input init）`0x40434E`/`0x40436C`／drop-in `FUN_004031E0` case 分岐。
+- 本追補は前節の [未確定]「クリックのエッジ方向」を **UP で確定**し、`FUN_005821F0` のゲートは `FUN_004031E0(0,2)`（just-released）と同定した。
