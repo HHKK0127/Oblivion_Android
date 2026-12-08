@@ -72,6 +72,7 @@
 | v712 | `v712_scroll_input.md` | scroll 入力の意味論: arrow±user3/bar±user4/manual user9×user3、clamp[0,user2-user1]、慣性なし、**drag は原作にもある**（[確定負]）。wheel 実量は [未確定]（V-652-3） |
 | v713 | `v713_scroll_consume.md` | scroll 消費: 値=items・行原点=値×行高、`0x5C3BE0`(vtable+0x20) は pane の user8/user9 を更新（[部分確定]） |
 | v697 | `v697_appearance_live_cancel.md` | 外見の live 適用と「中断で戻るか」（#211）。`[0xB3B5D8]`=commit ラッチ（読: FUN_005c2bf0/tick）。tick は player 直接書込0（menu フィールドのみ＋helper）。ctor にスナップショット無し。→ **中断で戻さない** [部分確定] |
+| v715 | `v715_statsmenu_values.md` | StatsMenu p3 の値列 `stat_item_value`（`#224`/`t#021`）: **id なし**・x555/y20・wrap 250・center・`<string>`=`parent().user3`（`0xFB1`=skill current, `fild dword`）・色=user3 vs user7 の under(208,0,0)/even(51,79,142)/over(0,128,0)。**整形=グローバル `%0.f`（整数・小数なし、per-tile format 無し）**＝v687 U-4 解消。render `FUN_00592390`（vtable 0xA6AEC4 slot+08）。loader の float/string は [部分確定] |
 
 - **未収録の欠落**: 本表には `v683`〜`v696` が**未反映**（ファイルは実在: `v683_mouseover_any`/`v684_slider_drag`/`v685_description_block`/`v686_button_feedback`/`v687_skill_value_column`/`v688_scroll_marker`/`v689_esm_special_chars`/`v690_disablefade_mouseover`/`v691_appearance_apply`/`v692_classmenu_rows`/`v693_preview_face_shape`/`v694_hud_buttons`/`v696_commit_path`）。`tmp/re/v680*`/`v682*`/`v695*`/`v697*`/`v699*`/`v700*`/`v703*` は **ファイルが存在しない**（生死確認の結果・2026-12-07）。
 - v694 は XML 正典（`menus/main/hud_main_menu.xml`）＋ port ソースの読みのみ。**バイナリ命令は踏まず**、Ghidra 停止（`list_instances` = instances 0）のため EXE は md5 同定にのみ使用。

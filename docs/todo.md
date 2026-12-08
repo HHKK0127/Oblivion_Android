@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 4 -->
-<!-- hash: b553d104ebed74263f1e0840e744ad03549d61f9 -->
+<!-- hash: 27186a3525b28bb1da3acb02b4a21c2e8fee579f -->
 
 ## todo
 
@@ -98,6 +98,8 @@
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
 - [ ] `#232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
+- [ ] `#234` TRANSITIONING の状態機械を純関数化して host テストで回す（#5 の残件）
+  > #5（commit 4b524175）の検証はビルド＋実機のみ。陰性対照（タイムアウト 30.019 s / タップ復帰）は実機で確認済みだが、回帰は手でしか回せない。純関数化したら docs/evidence/5 の 3 ケースをテストに移す。
 
 ## done
 
