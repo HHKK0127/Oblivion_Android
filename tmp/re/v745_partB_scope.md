@@ -1164,3 +1164,12 @@ git apply -R tmp/re/v745_partB.patch
 - **font 表フラグ（`0x576A30()+0x14`）**: v743/v742 で writer 0 件・実質常に 0。port に相当なし（E8 の fontflag 条件は実質 `ishtml>0` のみ）。
 - **障壁 1 の代替**: D9 を使わず `getTextWidth` を virtual 化する案、または host スタブ（`host_text_renderer_stubs.cpp`）を可変化する案もある。前者は本番 API 変更、後者は UIButton テストのメトリクス（8px/byte）に波及するため D9 を推奨。
 - **E9/E10 の実測**: L2 で前後比較（空白折返し入力）。硬分割 `-` の差分は意図的変更として分離記録する。
+
+---
+
+## 追記（メイン裁定 2026-12-08）— D9 の production / test-only の明示
+
+- **採用: 前者（`TextMeasurer` を production 経路にも通す）**。D9 の `TextMeasurer`（`std::function<float(const std::string&)>`）は `appendWrappedParagraph`/`wrapText` の**引数**になり、production の呼び出し元（`subtitle_system.cpp:60` / `ui_message_box.cpp:172`）が `renderer->getTextWidth` を包む lambda を渡す。テストは fake を渡す。→ **計測コードは 1 本**、二重実装なし。
+- **D6 への影響**: `MenuTextComponent` の wrap 経路も同じ `TextMeasurer` を渡す（`render` 内の `textRenderer_->getTextWidth` 直呼びを seam に置換）。→ D6 のパッチに `measure` の供給 1 行を追加する（D6 本体に含める）。
+- **`ui/text_wrap.cpp` の host `SOURCES` 追加はテスト基盤の変更** → **単独 commit**（D1〜D8 のパッチとは分ける）。対象: `tools/host_tests/run_host_tests.sh`（`app/` 外、`tools/` だが**テスト基盤のみ**。L1 の `tools/` 編集禁止は「プロダクト経路」を指し、host ランナーの SOURCES 追加は許容範囲として人間承認済みの運用）。
+- **test-only 差し替え案は採らない**: `getTextWidth` が非 `virtual` で `FakeMetrics` が静的束縛されるため、継ぎ目を production 型（関数引数）に置くのが唯一の clean な解（`host_text_renderer_stubs.cpp` 可変化案は UIButton の 8px/byte メトリクスに波及）。

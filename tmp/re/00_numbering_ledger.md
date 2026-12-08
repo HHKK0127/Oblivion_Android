@@ -297,6 +297,7 @@
 - E 対応: D1→E2 / D2→E1・E2・E3 / D3→変更なし（回帰のみ）/ D4→E6 / D5→E5 / D6→E1〜E5＋E7/E8（部分）/ D7→E6・E8 / D8→E7・E8。E9/E10 は「`~` を含まず空白で折れる入力での回帰」に限定。
 - 陰性対照: 現行 port は E2/E3/E6 を満たさない（パッチ後に pass）。`/tmp/opencode/wrapsim.py` で E1〜E6 一致。`wrapText("AB",45)=={"AB"}` / `wrapText("A~B",1000)=={"AB"}` を追加陰性対照として固定。
 - 未確認: D9 継ぎ目の要裁定、E7 の 0 分岐（canon=viewport aspect vs 既存=無制限）、行頭タブの空行、`~` 分割の行数 +2 と `resize` の 1 行差、D8 の非対称（`0xFCA`/`0xFCB` 未保持）。
+- **メイン裁定（D9 の production/test-only）**: `TextMeasurer`（`std::function`）を **production 経路にも通す**（`appendWrappedParagraph`/`wrapText` の引数化、呼び出し元 `subtitle_system.cpp:60`/`ui_message_box.cpp:172` が `renderer->getTextWidth` を包む lambda を渡す）。**D6 にも影響**（`MenuTextComponent` の wrap 経路も `measure` を渡す）。`ui/text_wrap.cpp` の host `SOURCES` 追加は**テスト基盤の変更→単独 commit**。test-only 差し替えは採らない。
 
 ## 追記（2026-12-08）— レーン K（v749, 入力成分名/poll/AttachChild）
 
