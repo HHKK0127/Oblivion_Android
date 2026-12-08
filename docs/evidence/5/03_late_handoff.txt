@@ -1,0 +1,30 @@
+2026-12-08 emulator-5554 (API 34). APK built 09:58:01 (contains the UP-cancel fix
+and TRANSITION_HANDOFF_TIMEOUT_SECONDS).
+
+A) Cancel first, then the data arrives late.
+   Start with the 956 B copy (rejected and unchanged):
+   I TitleScreen: Menu selection: New Game                                        00:59:52.271
+   W TitleScreen: New Game hand-off still pending; tap cancels the transition     00:59:55.728
+   I TitleScreen: Transition cancelled; back on the main menu                     00:59:55.731
+
+   Exactly one "Menu selection: New Game". The same gesture's UP no longer
+   re-selects the item: with the cancel on DOWN, the UP fell into the MENU branch
+   and re-armed the request at +88 ms (measured 00:46:12.128 -> 00:46:12.216).
+
+   Replace the plugin with the 988 B fixture (the data now arrives late):
+   D AssetManager: Loaded ESM from file: .../files/data/Oblivion.esm (988 bytes)  01:00:17.591
+   -> no "Game started!" line; the title menu stays (05_after_late_handoff_menu.png).
+
+B) The player taps New Game again after the data landed:
+   I TitleScreen: Menu selection: New Game                                        01:00:36.506
+   I Renderer: Game started! Opening character creation (Panel, experimental).    01:00:36.886
+   -> chargen (06_after_late_handoff_chargen.png). The ESM was already parsed at
+      this point, so this is the normal single hand-off, not a second init: the
+      parse runs only while gameDataLoaded_ is false, and the scenario build is
+      guarded by scenarioBuilt.
+
+Conclusion: dropping gameStarted in cancelTransition() is enough. There is no
+separate pending flag; the renderer re-reads isGameStarted() every frame
+(renderer.cpp:5159) and nothing else opens chargen, so a late hand-off cannot
+start the game. The only way the request came back was the same-gesture UP, which
+is now handled in the TRANSITIONING branch (cancel on UP, then return).
