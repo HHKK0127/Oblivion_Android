@@ -64,8 +64,17 @@
 - 補: タブ行（`ElemType::Button`）には `button->setMarkerTexture(buttonMarkerTex)` が付く（`race_sex_panel_instantiator.cpp:90`）。→ marker 未装着でもない。
 - → 画素差 0 の原因は**下流**（`hitTest` がタブ id を返すか／`widgetForId(id)`／`onTouchDown` の戻り／marker の描画）で **[未確定]**。要: ログ 1 行（`hitTestScreen` の戻り id）か、#225 と同一 APK での再取得。
 
+## 追記2（2026-12-08）— 混在ビルド確認と Random 切り分けの保留
+
+- **混在ビルド確認** `[確定]`: `git status -- 'app/src/main/cpp/ui/race_sex_panel*' 'app/src/main/cpp/engine/renderer.cpp'` は**空**（未コミット無し）。→ テスト対象 APK は（`race_sex_panel`/`renderer` については）HEAD と混在していない。`hitTest`/`hitTestScreen` は同一ファイルで、未コミットではない。
+- **Random の型** `[確定(コード)]`: `add_button(PAGE_FACE, "Random")`（`race_sex_panel.cpp:187`）＝ `ElemType::Button` → `setMarkerTexture(buttonMarkerTex)` の対象。タブ（201-203, `add_button(PAGE_MAIN, ...)`）と同じ型。
+- **Random 切り分け** `[未確定/保留]`: emulator のアプリ PID が **10831 → 14528** に変化（**別レーンが再起動/再インストール**）。Face タブ tap も Random 保持も chargen に届かず（logcat は (720,943) の別タップのみ）。→ **端末が別レーンに占有されている間は切り分け保留**（検証直列ルール）。次手: 端末が空いたら Face ページの Random（(436,534) 目安）を保持して marker の有無を 1 枚撮る。
+  - Random で marker が出る → `hitTest` 正常、タブ固有（id 201-203 経路）の問題。
+  - 出ない → `hitTestScreen`/`widgetForId`/`onTouchDown` の共通経路。ログ 1 行の価値あり。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
 - 2026-12-08 追記: drag-claim 仮説を `beginScrollDrag`/`isScrollBarHit`/`renderer.cpp:8449` の読みで **[確定負]**。タブは marker 装着済み。原因は下流 [未確定]。
+- 2026-12-08 追記2: `race_sex_panel`/`renderer` は未コミット無し（混在否定）。Random は Button 型。端末が別レーンに占有され Random 切り分けは保留。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
