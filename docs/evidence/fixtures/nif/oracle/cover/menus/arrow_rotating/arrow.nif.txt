@@ -27,6 +27,8 @@ blockTypes=20
 blockTypeIndices=25 hash=a17031c0375f2620
 blockDataOffset=604 fileSize=2445
 blockCount=25
+bsxflags=1
+  bsxflags[0]=1 (0x00000001)
 nodes=25
 node[0] name=Dummy01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

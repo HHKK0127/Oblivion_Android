@@ -309,6 +309,14 @@ int nif_parse_memory(void *handle, const uint8_t *data, size_t length);
  * the call failed; nif_last_error() says why. */
 uint32_t nif_block_count(void *handle);
 
+/* Writes the number of BSXFlags values collected by the block walk to
+ * `out_count` (#236). */
+int nif_bsxflags_count(void *handle, uint32_t *out_count);
+
+/* Writes the BSXFlags value at `index` to `out_value`. Returns 0 on success,
+ * a negative NIF_ERROR_* code on failure (out-of-range index included). */
+int nif_bsxflags_value(void *handle, uint32_t index, uint32_t *out_value);
+
 /* Writes the number of decoded meshes to `out_count`. The count is what
  * `extractAllGeometry()` would report: shapes whose payload decoded, in block
  * order. */

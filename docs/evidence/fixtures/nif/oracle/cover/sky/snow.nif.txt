@@ -33,6 +33,8 @@ blockTypes=26
 blockTypeIndices=26 hash=7a1cc351e0fdcc7a
 blockDataOffset=703 fileSize=1441993
 blockCount=26
+bsxflags=1
+  bsxflags[0]=1 (0x00000001)
 nodes=26
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

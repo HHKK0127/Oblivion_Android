@@ -27,6 +27,8 @@ blockTypes=20
 blockTypeIndices=48 hash=5b00702c24f53a12
 blockDataOffset=636 fileSize=5671
 blockCount=48
+bsxflags=1
+  bsxflags[0]=1 (0x00000001)
 nodes=48
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

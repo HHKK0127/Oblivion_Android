@@ -1028,6 +1028,60 @@ pub unsafe extern "C" fn nif_block_count(handle: *mut Handle) -> u32 {
     guard(0, handle, |borrowed| borrowed.parser.block_count())
 }
 
+/// Writes the number of `BSXFlags` values collected by the block walk to
+/// `out_count` (#236).
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract, and `out_count` must be
+/// NULL or point to one writable `uint32_t`.
+#[no_mangle]
+pub unsafe extern "C" fn nif_bsxflags_count(handle: *mut Handle, out_count: *mut u32) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        if out_count.is_null() {
+            return fail(
+                borrowed,
+                NIF_ERROR_INVALID_ARGUMENT,
+                "the BSXFlags count out-parameter is NULL",
+            );
+        }
+        *out_count = borrowed.parser.bsx_flags().len() as u32;
+        succeed(borrowed)
+    })
+}
+
+/// Writes the `BSXFlags` value at `index` to `out_value` (#236).
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract, and `out_value` must be
+/// NULL or point to one writable `uint32_t`.
+#[no_mangle]
+pub unsafe extern "C" fn nif_bsxflags_value(
+    handle: *mut Handle,
+    index: u32,
+    out_value: *mut u32,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        if out_value.is_null() {
+            return fail(
+                borrowed,
+                NIF_ERROR_INVALID_ARGUMENT,
+                "the BSXFlags value out-parameter is NULL",
+            );
+        }
+        match borrowed.parser.bsx_flags().get(index as usize) {
+            Some(value) => {
+                *out_value = *value;
+                succeed(borrowed)
+            }
+            None => fail(
+                borrowed,
+                NIF_ERROR_INVALID_ARGUMENT,
+                "the BSXFlags index is out of range",
+            ),
+        }
+    })
+}
+
 /// Writes the number of decoded meshes to `out_count`.
 ///
 /// # Safety

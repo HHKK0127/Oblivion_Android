@@ -230,6 +230,18 @@ bool NIFParser::parseFile(const std::string& filepath) {
     return parseFromData(data);
 }
 
+uint32_t NIFParser::bsxFlagsCount() const {
+    uint32_t count = 0;
+    if (!m_handle) return 0;
+    if (nif_bsxflags_count(m_handle, &count) < 0) return 0;
+    return count;
+}
+
+bool NIFParser::bsxFlagValue(uint32_t index, uint32_t& outValue) const {
+    if (!m_handle) return false;
+    return nif_bsxflags_value(m_handle, index, &outValue) >= 0;
+}
+
 bool NIFParser::parseFromData(const std::vector<uint8_t>& data) {
     LOGD("=== Starting NIF parse from buffer (%zu bytes) ===", data.size());
 

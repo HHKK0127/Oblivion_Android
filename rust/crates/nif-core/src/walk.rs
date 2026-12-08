@@ -53,6 +53,9 @@ pub(crate) struct WalkState {
     pub(crate) trailer_value_count: u32,
     /// Tool data skipped before a repeated trailer.
     pub(crate) trailing_data_size: usize,
+    /// `BSXFlags` values, in block order. The oracle dumps these so the two
+    /// parsers can be compared on a scalar payload, not just the type table.
+    pub(crate) bsx_flags: Vec<u32>,
 }
 
 /// Result of one walk: the cursor position it stopped at, plus its outcome.
@@ -1264,9 +1267,18 @@ impl<'a> Walker<'a> {
                 self.skip_string_array(1); // Name
                 self.skip(1); // Boolean Data
             }
-            "NiIntegerExtraData" | "BSXFlags" => {
+            "NiIntegerExtraData" => {
                 self.skip_string_array(1); // Name
                 self.skip(4); // Integer Data
+            }
+            "BSXFlags" => {
+                self.skip_string_array(1); // Name
+                let value = self.u32();
+                if !self.failed() {
+                    // Kept for the differential oracle (#236). The walk itself
+                    // does not use the value.
+                    self.state.bsx_flags.push(value);
+                }
             }
             "BSBound" => {
                 self.skip_string_array(1); // Name

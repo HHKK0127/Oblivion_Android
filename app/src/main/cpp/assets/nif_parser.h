@@ -31,6 +31,12 @@ public:
     // must walk the blocks in order, starting at getBlockDataOffset(). parseFile()
     // keeps the whole file resident so that walking can happen after it returns.
     uint32_t getBlockCount() const { return static_cast<uint32_t>(header.blockTypeIndices.size()); }
+
+    // #236: BSXFlags values collected by the Rust block walk, in block order.
+    // The oracle dumps these so the original parser and this one are compared
+    // on a scalar payload, not only on the block type table.
+    uint32_t bsxFlagsCount() const;
+    bool bsxFlagValue(uint32_t index, uint32_t& outValue) const;
     std::string getBlockTypeName(uint32_t index) const;
     bool hasBlockType(const std::string& typeName) const;
     size_t getBlockDataOffset() const { return header.blockDataOffset; }

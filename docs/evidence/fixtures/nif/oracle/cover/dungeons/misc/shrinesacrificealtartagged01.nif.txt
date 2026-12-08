@@ -23,6 +23,8 @@ blockTypes=16
 blockTypeIndices=28 hash=c1fe540c70c1efea
 blockDataOffset=474 fileSize=10474
 blockCount=28
+bsxflags=1
+  bsxflags[0]=2 (0x00000002)
 nodes=28
 node[0] name=ShrineSacrificeAltarTagged01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

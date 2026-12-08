@@ -22,6 +22,8 @@ blockTypes=15
 blockTypeIndices=38 hash=a3ed692118245583
 blockDataOffset=470 fileSize=40094
 blockCount=38
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=38
 node[0] name=sign02 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

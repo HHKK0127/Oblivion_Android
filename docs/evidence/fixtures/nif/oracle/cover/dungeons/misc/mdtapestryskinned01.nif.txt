@@ -28,6 +28,8 @@ blockTypes=21
 blockTypeIndices=99 hash=0b05285ac488c446
 blockDataOffset=716 fileSize=35906
 blockCount=99
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=99
 node[0] name=MDTapestrySkinned01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

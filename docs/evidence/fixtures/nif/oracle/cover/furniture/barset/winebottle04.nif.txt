@@ -24,6 +24,8 @@ blockTypes=17
 blockTypeIndices=31 hash=4654c3cee18f096f
 blockDataOffset=503 fileSize=37739
 blockCount=31
+bsxflags=1
+  bsxflags[0]=3 (0x00000003)
 nodes=31
 node[0] name=winebottle01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

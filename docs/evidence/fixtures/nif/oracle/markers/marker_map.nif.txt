@@ -20,6 +20,7 @@ blockTypes=13
 blockTypeIndices=13 hash=b41d88fb924a39b7
 blockDataOffset=48 fileSize=3026
 blockCount=13
+bsxflags=0
 nodes=13
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=NiZBufferProperty typeIdx=1 parent=-1 children=0 hasGeom=0

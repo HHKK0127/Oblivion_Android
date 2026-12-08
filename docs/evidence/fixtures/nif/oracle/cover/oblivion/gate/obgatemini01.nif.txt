@@ -60,6 +60,8 @@ blockTypes=53
 blockTypeIndices=633 hash=0f9f4fa29a6bbee4
 blockDataOffset=2543 fileSize=241179
 blockCount=633
+bsxflags=1
+  bsxflags[0]=43 (0x0000002B)
 nodes=633
 node[0] name=OBgateMini01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

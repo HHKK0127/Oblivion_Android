@@ -437,6 +437,13 @@ impl NifParser {
     /// The geometry stays where the parser put it: callers read through this
     /// view instead of taking a copy, which is what lets the C ABI hand out
     /// pointers into the parser's own buffers.
+    /// `BSXFlags` values collected by the block walk, in block order (#236).
+    /// The walk already reads the scalar; this exposes it to the oracle so the
+    /// original C++ parser and this one can be compared on a payload value.
+    pub fn bsx_flags(&self) -> &[u32] {
+        &self.walk.bsx_flags
+    }
+
     pub fn geometry_nodes(&self) -> impl Iterator<Item = (u32, &Geometry)> {
         self.nodes
             .iter()

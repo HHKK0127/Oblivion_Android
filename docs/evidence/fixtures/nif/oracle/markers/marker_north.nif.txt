@@ -12,6 +12,7 @@ blockTypes=5
 blockTypeIndices=5 hash=9ac45cbc1007521f
 blockDataOffset=217 fileSize=1630
 blockCount=5
+bsxflags=0
 nodes=5
 node[0] name=marker_north type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name=marker_north:0 type=NiTriShape typeIdx=1 parent=-1 children=0 hasGeom=1

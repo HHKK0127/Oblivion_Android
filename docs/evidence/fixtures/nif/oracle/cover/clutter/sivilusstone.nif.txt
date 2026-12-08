@@ -23,6 +23,8 @@ blockTypes=16
 blockTypeIndices=27 hash=f72001322b034267
 blockDataOffset=473 fileSize=30857
 blockCount=27
+bsxflags=1
+  bsxflags[0]=3 (0x00000003)
 nodes=27
 node[0] name=CrystalBall02 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

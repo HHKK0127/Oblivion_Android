@@ -51,6 +51,8 @@ blockTypes=44
 blockTypeIndices=89 hash=85a07889ec34cb03
 blockDataOffset=1258 fileSize=31624
 blockCount=89
+bsxflags=1
+  bsxflags[0]=35 (0x00000023)
 nodes=89
 node[0] name=ARGasTrapGrate01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

@@ -49,6 +49,8 @@ blockTypes=42
 blockTypeIndices=351 hash=6c91c51a5e79f150
 blockDataOffset=1741 fileSize=505076
 blockCount=351
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=351
 node[0] name=BlackwoodPump01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

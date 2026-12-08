@@ -20,6 +20,8 @@ blockTypes=13
 blockTypeIndices=14 hash=0c75f5ee7b24d9dc
 blockDataOffset=381 fileSize=8641
 blockCount=14
+bsxflags=1
+  bsxflags[0]=3 (0x00000003)
 nodes=14
 node[0] name=SoulGemLesser01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

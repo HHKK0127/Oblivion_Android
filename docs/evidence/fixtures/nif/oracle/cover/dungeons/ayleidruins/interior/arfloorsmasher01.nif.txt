@@ -30,6 +30,8 @@ blockTypes=23
 blockTypeIndices=48 hash=c1fccd7e75e2144e
 blockDataOffset=701 fileSize=9707
 blockCount=48
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=48
 node[0] name=ARFloorSMASHER01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

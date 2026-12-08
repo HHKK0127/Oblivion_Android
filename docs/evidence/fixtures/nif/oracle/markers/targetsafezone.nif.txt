@@ -17,6 +17,7 @@ blockTypes=10
 blockTypeIndices=10 hash=4b01d17e5accc61a
 blockDataOffset=271 fileSize=961
 blockCount=10
+bsxflags=0
 nodes=10
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=NiZBufferProperty typeIdx=1 parent=-1 children=0 hasGeom=0

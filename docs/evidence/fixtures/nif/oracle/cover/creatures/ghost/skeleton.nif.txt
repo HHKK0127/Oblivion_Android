@@ -52,6 +52,8 @@ blockTypes=45
 blockTypeIndices=752 hash=c1c7b9302d768758
 blockDataOffset=2528 fileSize=145006
 blockCount=752
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=752
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSBound typeIdx=1 parent=-1 children=0 hasGeom=0

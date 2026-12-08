@@ -25,6 +25,8 @@ blockTypes=18
 blockTypeIndices=25 hash=541af54a5dcf3c9b
 blockDataOffset=512 fileSize=96944
 blockCount=25
+bsxflags=1
+  bsxflags[0]=3 (0x00000003)
 nodes=25
 node[0] name=ApparatusAlembicNovice type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

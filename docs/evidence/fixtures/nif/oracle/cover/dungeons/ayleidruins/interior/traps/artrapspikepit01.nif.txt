@@ -34,6 +34,8 @@ blockTypes=27
 blockTypeIndices=64 hash=2f4126a047796884
 blockDataOffset=812 fileSize=210579
 blockCount=64
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=64
 node[0] name=ARTrapSpikePit01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

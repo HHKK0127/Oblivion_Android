@@ -44,6 +44,8 @@ blockTypes=37
 blockTypeIndices=142 hash=9bd641d4076dd675
 blockDataOffset=1191 fileSize=22632
 blockCount=142
+bsxflags=1
+  bsxflags[0]=1 (0x00000001)
 nodes=142
 node[0] name=EmitterRoot type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

@@ -20,6 +20,8 @@ blockTypes=13
 blockTypeIndices=13 hash=b41d88fb924a39b7
 blockDataOffset=388 fileSize=1904
 blockCount=13
+bsxflags=1
+  bsxflags[0]=3 (0x00000003)
 nodes=13
 node[0] name=IcePad type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

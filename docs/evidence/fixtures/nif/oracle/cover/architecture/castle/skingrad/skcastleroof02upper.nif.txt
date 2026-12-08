@@ -21,6 +21,8 @@ blockTypes=14
 blockTypeIndices=27 hash=845b988e2cd5ce3f
 blockDataOffset=437 fileSize=5576
 blockCount=27
+bsxflags=1
+  bsxflags[0]=2 (0x00000002)
 nodes=27
 node[0] name=SkCastleRoof02Upper type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

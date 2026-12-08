@@ -15,6 +15,7 @@ blockTypes=8
 blockTypeIndices=13 hash=86bd75592d513acf
 blockDataOffset=293 fileSize=26188
 blockCount=13
+bsxflags=0
 nodes=13
 node[0] name=FurnitureMarker03 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSFurnitureMarker typeIdx=1 parent=-1 children=0 hasGeom=0

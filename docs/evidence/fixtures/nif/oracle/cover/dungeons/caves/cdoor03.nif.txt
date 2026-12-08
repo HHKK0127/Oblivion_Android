@@ -30,6 +30,8 @@ blockTypes=23
 blockTypeIndices=65 hash=7ed3d36b94880293
 blockDataOffset=722 fileSize=65627
 blockCount=65
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=65
 node[0] name=CDoor03 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

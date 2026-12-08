@@ -42,6 +42,8 @@ blockTypes=35
 blockTypeIndices=95 hash=77bc7e3284196a04
 blockDataOffset=1047 fileSize=9620
 blockCount=95
+bsxflags=1
+  bsxflags[0]=33 (0x00000021)
 nodes=95
 node[0] name=FireTorchSmall type=NiBillboardNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

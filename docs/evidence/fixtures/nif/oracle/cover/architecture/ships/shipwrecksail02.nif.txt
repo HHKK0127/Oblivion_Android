@@ -27,6 +27,8 @@ blockTypes=20
 blockTypeIndices=37 hash=5722e9a663ff69b8
 blockDataOffset=560 fileSize=12259
 blockCount=37
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=37
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

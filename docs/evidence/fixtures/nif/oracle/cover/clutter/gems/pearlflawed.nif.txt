@@ -18,6 +18,8 @@ blockTypes=11
 blockTypeIndices=11 hash=2c24ad59aa8be890
 blockDataOffset=336 fileSize=5203
 blockCount=11
+bsxflags=1
+  bsxflags[0]=3 (0x00000003)
 nodes=11
 node[0] name=Pearl type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

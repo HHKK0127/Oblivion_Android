@@ -55,6 +55,8 @@ blockTypes=48
 blockTypeIndices=369 hash=1bb9331b84185bdc
 blockDataOffset=1910 fileSize=69283
 blockCount=369
+bsxflags=1
+  bsxflags[0]=43 (0x0000002B)
 nodes=369
 node[0] name=FlashGlow01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

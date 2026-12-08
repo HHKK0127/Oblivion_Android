@@ -111,6 +111,19 @@ int main(int argc, char** argv) {
     printf("blockDataOffset=%zu fileSize=%zu\n", h.blockDataOffset, parser.getFileSize());
     printf("blockCount=%u\n", parser.getBlockCount());
 
+    // #236: scalar payload values, in block order. Decimal + hex so a
+    // off-by-one or a swapped field is visible at a glance.
+    const uint32_t bsxCount = parser.bsxFlagsCount();
+    printf("bsxflags=%u\n", bsxCount);
+    for (uint32_t i = 0; i < bsxCount; ++i) {
+        uint32_t value = 0;
+        if (parser.bsxFlagValue(i, value)) {
+            printf("  bsxflags[%u]=%u (0x%08X)\n", i, value, value);
+        } else {
+            printf("  bsxflags[%u]=?\n", i);
+        }
+    }
+
     const auto& nodes = parser.getNodes();
     printf("nodes=%zu\n", nodes.size());
     for (size_t i = 0; i < nodes.size(); ++i) {

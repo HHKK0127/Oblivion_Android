@@ -60,6 +60,8 @@ blockTypes=53
 blockTypeIndices=360 hash=749f17ce295b7cab
 blockDataOffset=2004 fileSize=125110
 blockCount=360
+bsxflags=1
+  bsxflags[0]=11 (0x0000000B)
 nodes=360
 node[0] name=SigilStone01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

@@ -17,6 +17,8 @@ blockTypes=10
 blockTypeIndices=12 hash=b212a1ae5afa8238
 blockDataOffset=323 fileSize=2864
 blockCount=12
+bsxflags=1
+  bsxflags[0]=35 (0x00000023)
 nodes=12
 node[0] name=TrigArea02 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0
