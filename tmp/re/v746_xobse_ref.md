@@ -74,7 +74,7 @@
 
 ## 未確認 / 持ち越し
 
-- v738 の `vtable+0x84` = `0x70AF00` = AttachChild の**名前**（xOBSE に無し。RTTI は `.AVNiNode@@` のみ）。
+- v738 の `vtable+0x84` = `0x70AF00` = AttachChild の**名前**（xOBSE に無し。RTTI 名は NiNode の型記述子のみ）。
 - `Tile::Value::exprList`(10) と v743 の `+0x10`（行ウィンドウ開始）の関係（別構造体の可能性）。
 - xOBSE の `NiVector3`/`NiMatrix33` の正確なバイト長（`m_localRotate` 030 → `m_localTranslate` 054 = 0x24 = 3x3 float。整合）。
 
