@@ -31,10 +31,39 @@ DUMP_ORIG = os.path.join(REPO, "tmp", "nif_oracle", "dump_orig")
 
 
 def find_exe(path):
-    for cand in (path + ".exe", path):
-        if os.path.isfile(cand):
-            return cand
-    return None
+    """Locate dump_orig / dump_rust, preferring the build that is actually newer.
+
+    Both a native ELF (no extension) and a Windows build (path + ".exe") can
+    live in tmp/nif_oracle. Choosing the wrong one fails silently: on
+    2026-12-08 a stale dump_orig.exe rewrote all 104 expected dumps with
+    parse=0. Rules:
+      - only one present -> use it;
+      - both present -> warn, use the newer by mtime;
+      - mtimes within 2 s -> fail instead of guessing.
+    """
+    exe = path + ".exe"
+    have_native = os.path.isfile(path)
+    have_exe = os.path.isfile(exe)
+    if have_native and not have_exe:
+        return path
+    if have_exe and not have_native:
+        return exe
+    if not have_native and not have_exe:
+        return None
+
+    m_native = os.path.getmtime(path)
+    m_exe = os.path.getmtime(exe)
+    print(
+        "warning: both %s and %s exist (mtime %.0f vs %.0f); using the newer"
+        % (path, exe, m_native, m_exe),
+        file=sys.stderr,
+    )
+    if abs(m_native - m_exe) <= 2.0:
+        sys.exit(
+            "error: cannot choose between %s and %s (mtimes within 2 s); "
+            "remove the stale build and rebuild" % (path, exe)
+        )
+    return path if m_native > m_exe else exe
 
 
 def run(exe_path, nif):
