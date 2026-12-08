@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: ed0d13489da52dc37b118c0841e8177f61de4d67 -->
+<!-- hash: 555437c6f7abe88d99638305c6939c0a2a419500 -->
 
 ## todo
 
@@ -30,7 +30,7 @@
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [ ] `    #015` host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_ta
   > ai-todo:#208  il 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。
-- [ ] `    #016` 【作製・低優先・既存穴（非退行）】chargen::commit の race 適用ガード \`npcMgr &amp;&amp; player.raceFormID\` により、race を未選択（raceFormID=0）に戻すと applyRaceToP
+- [ ] `    #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `    #017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
   > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。

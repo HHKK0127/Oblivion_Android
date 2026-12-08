@@ -122,6 +122,30 @@
 - → **`!isVisible()` も [確定負]**（タブは描画＝visible=true）。`!enabled` も既定 true で [確定負]。→ `onEvent` の早期 return 3 条件（visible/enabled/contains）はすべて否定。
 - → 残候補: (i) **タップ座標 → 行の対応**（`hitTestScreen` がタブ 201 を返しているか。返っていれば `contains` も通るはず）、(ii) **別 APK での撮影**（別レーン再起動中のビルド）。`[未確定]`。
 
+## 追記8（2026-12-08）— `onTouchEvent` の早期 return（title 枝が chargen ゲートを飛ばす）`[確定(コード)]`
+
+- **ログ位置**: `"=== Touch event detected ==="` は `renderer.cpp:8346` = **`Renderer::onTouchEvent` の最初の行**（座標変換・全ゲートより前）。→ **このログは「renderer がタッチを受け取った」ことしか示さない**。パネル到達の証明にはならない。
+- **早期 return の実在**（`renderer.cpp:8417-8430`）:
+  ```
+  8424  if (showTitleScreen && titleScreen) {
+  8425      if (dispatchTitleDialogTouch(x, y, action)) return;
+  8428      titleScreen->onTouchEvent(x, y, action);
+  8429      return;   // ← ここで抜ける。chargen ゲート(8440)へ到達しない
+  8430  }
+  8434  if (isLegacyChargenActive()) { ...; return; }
+  8440  if (isPanelChargenActive()) { ... 押下 ... }
+  ```
+- **描画は title パスにもある**: `renderer.cpp:5238-5245`「Character creation overlay on top of title screen」＝ **`showTitleScreen` 真でも `raceSexPanel` を描画**する（`isPanelChargenActive()` のとき）。ゲームパス（`:5832-5838`）にも別に描画。
+- → **`showTitleScreen == true` のとき、パネルは「描画されるがタッチは title が消費」する**。= 「ログには座標が出るが panel は押下を受けない」症状と完全一致。
+- `showTitleScreen` が false になるのは **New Game でデータ到着後**（`:5183`）。→ 通常の New Game 経路なら false で、chargen ゲートに届く。**この罠にかかるのは、title 画面のまま `chargenpanel` コンソールコマンド等で panel を重ねたとき**（`setChargenUi(Panel)` は `showTitleScreen` を触らない）。
+- 修正方向: `onTouchEvent` の title 枝（8424）の**前**に `isChargenUiActive()`（または `isPanelChargenActive()`）を置き、chargen が active なら chargen ゲートへ回す（描画 5238 と対称にする）。
+
+### ユーザ 3 点の回答
+
+1. **log にタブ座標の Action 0/1 があるか** → **ある**（`(424,283)` Action 0 @23:41:00.110 / Action 1 @23:41:02.132、`(250,302)` も同様）。ただし §ログ位置のとおり **renderer 到達のみ**を示す。
+2. **DOWN→UP の実時間** → **2022 ms**（424,283）/ **3519 ms**（250,302）。`input motionevent DOWN … sleep … UP` で**実保持**。数十 ms ではない。→ 「保持していない」は [確定負]（renderer 視点）。
+3. **`input swipe x y x y 2000` での再取得** → **未実施**（端末は並行レーン待ち）。ただし §早期 return が原因なら、保持方法を変えても **title 枝が消費する限り panel には届かない**（= swipe でも出ない可能性）。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
@@ -130,6 +154,7 @@
 - 2026-12-08 追記3: タブ id 経路（`hitTest` の早期 return・DOWN 分岐順）を精査し「CHAIN/FAMILY 前消費」を **[確定負]**。原因は id 経路以外で [未確定]。
 - 2026-12-08 追記4: `widgetForId` の id マップ（`id_to_index_`）は `add_element` のみが埋め、ラベルは入れない。Button 行はラベル自体を作らない。→ **「ラベルが id を上書き」仮説は [確定負]**。
 - 2026-12-08 追記5: `ChargenUi` 既定=None・New Game=Panel（**Legacy 仮説 [確定負]**）。`contains` と `hitTestScreen`/`itemRectDevice` は同じ `panelOriginX`/`layoutScale` を使い座標系一致（**canvas/device 取り違え [確定負]**）。
-- 2026-12-08 追記6: marker 条件式 = **`isPressed() || tail`**（tail 単独ではない）／金 = `pressed || hovered`。→ **「tail 単独」仮説 [確定負]**。どちらも出ない = `pressed` が false。残候補は `!isVisible()`/対象差 [未確定]。
-- 2026-12-08 追記7: `isVisible()` は**親を辿らない**（自身のフラグのみ）。`render` も `visible` を見る（**非対称 [確定負]**）。`visible` は `applyLayout` の `slot==current_page_`。→ **`!isVisible()` [確定負]**、`!enabled`/`contains` も [確定負]。残候補は「タップ→行の対応」or「別 APK」[未確定]。
+- 2026-12-08 追記6: marker 条件式 = **`isPressed() || tail`**（tail 単独ではない）／金 = `pressed || hovered`。→ **「tail 単独」仮説 [確定負]**。
+- 2026-12-08 追記7: `isVisible()` は**親を辿らない**。`render` も `visible` を見る（非対称 [確定負]）。→ `!isVisible()`/`!enabled`/`contains` [確定負]。
+- 2026-12-08 追記8: **`onTouchEvent` は `showTitleScreen && titleScreen` で早期 return（`:8424-8429`）し chargen ゲート（`:8440`）へ届かない**。panel は title パスでも描画（`:5238`）→ **title 重ね時に「描画されるがタッチ死」**。ログは `onTouchEvent` 先頭（`:8346`）で panel 到達を示さない。保持は実 2.0/3.5 s。→ **最有力候補（title 枝の消費）**。`[部分確定]`（showTitleScreen 真での撮影だったかは未確認）。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
