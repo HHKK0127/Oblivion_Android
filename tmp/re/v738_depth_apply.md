@@ -234,8 +234,8 @@ store: (+0x54,+0x58,+0x5c) = (x', d', z')                  ; 0x57E956..0x57E95B
 
 - 条件1（クラス名と軸割当）: **PASS** `[確定(命令)]` — `NiNode`（`0xA7E38C` / RTTI `.?AVNiNode@@`）、`+0x84`=`0x70AF00`=`AttachChild`（`+0x54/58/5c` を読まない）。軸は `+0x54=x` / `+0x58=y(depth)` / `+0x5c=z(−y)`（NiTransform 閉合 `+0x30+0x34=+0x64`、`0x70FD10`+`0x718A50`）。
 - 条件2（式）: **PASS（前提を訂正）** `[確定(命令)]` — depth は `d'=−0.008d` で `+0x58` のみ。`fidiv [0xb06c50]` と `+1.0`（`0x57E8CC`/`0x57E911`）は `+0x5c` 由来の縦座標 z' の式。depth を H で割る式は存在しない `[確定(命令)(negative)]`。
-- 条件3（viewport 裏付け）: **PASS** `[部分確定]` — `0x4983AC/B2` のコピー元 `0xb06c5c`/`0xb06c64` は `0x497C18/1D` の setter（`0x5DDAA8`・`0x5DF1E9`）由来、`D3DFMT_A8R8G8B8` のテクスチャ生成に width/height で渡る。
-- 条件4（0xFD7 独立）: **PASS** `[確定(命令)]` — E−0x28（`0x578C10` argv）のみ、depth slot 非読。
+- 条件3（viewport 裏付け）: **PASS** `[部分確定]` — `0x4983AC/B2` のコピー元 `0xb06c5c`/`0xb06c64` は `0x497C18/1D` の setter（`0x5DDAA0`・`0x5DF1E9`）由来、`D3DFMT_A8R8G8B8` のテクスチャ生成に width/height で渡る。
+- 条件4（0xFD7 独立）: **PASS** `[確定(命令)]` — render ローカル E−0x28 へ退避、depth slot 非読。
 - 条件5（描画順）: **PASS（z バッファ、ソートキー否定）** `[部分確定]` — 1・2 の幾何座標化から。ZENABLE/投影は未読。
 - 条件6（0xFD4 非干渉）: **PASS** `[確定(命令)]` — `0x576670` 引数 → 幅比較のみ。
 
@@ -244,7 +244,7 @@ store: (+0x54,+0x58,+0x5c) = (x', d', z')                  ; 0x57E956..0x57E95B
 ## 陰性対照
 
 - **slot 追跡の罠（陰性対照 1）**: `0x57E8B2` と `0x57E8C3` は同じ `[esp+0x30]` に見えるが、間の `0x588BD0` が `ret 4` なので D が 4 戻る。素朴に D を積むと両方が同じ slot になり、depth を x slot（`+0x54`）に誤割当する。callee cleanup を入れると `0x57E8B2`=E+0x2c（x）、`0x57E8C3`=E+0x30（depth）に分離する。`0x588BD0` の末尾 `c2 04 00` を実読して確定。
-- **閉合の陰性（陰性対照 2）**: `+0x30` の NiTransform を `+0x64` の m_kWorld と誤らないため、`0x708450` の 2 回の `lea ecx,[esi+0x30]/[esi+0x64]`+`call 0x718A50` と、`+0x98` の property list vtable `0xa7df14` の位置で `+0x30+0x34=+0x64`、`+0x64+0x34=+0x98` を閉じた。1 箇所でもずれれば property list と重なる。
+- **閉合の陰性（陰性対照 2）**: `+0x30` の NiTransform を `+0x64` の m_kWorld と誤らないため、`0x7084AD`/`0x7084C1` の 2 回の `lea ecx,[esi+0x30]/[esi+0x64]`+`call 0x718A50` と、`+0x98` の property list vtable `0xa7df14` の位置で `+0x30+0x34=+0x64`、`+0x64+0x34=+0x98` を閉じた。1 箇所でもずれれば property list と重なる。
 - **vtable index の陰性（陰性対照 3）**: `0xA7E40C`=`0x70AB90` / `0xA7E410`=`0x70AF00` / `0xA7E414`=`0x70B120`。`+0x84` を 1 slot ずらすと別関数になる。生バイト `00 af 70 00` で固定。
 - **depth 非介在の陰性（陰性対照 4）**: `0x57E8D6` が読むのは E+0x34（`+0x5c` のコピー）で、depth の E+0x30 ではない。順序を入れ替えると「depth が縦座標に入る」誤読になる。
 
@@ -253,6 +253,7 @@ store: (+0x54,+0x58,+0x5c) = (x', d', z')                  ; 0x57E956..0x57E95B
 ## 未確定
 
 - UI カメラの投影行列（near/far）と D3D `ZENABLE`/`ZWRITEENABLE` の実 state。したがって「z バッファで前後が決まる」は**機構**の断定で、最終 pass の state は未読。
+- テキスト quad はフォントアトラス由来で alpha 前提。エンジンの alpha 距離ソートが同じ Y を二次的に使う可能性は本レーンで読んでいない（明示 sort-key 経路は無い、という主張の範囲は `AttachChild` と tile 更新経路まで）。
 - `0x403190(1)/(2)`（`[[0xB33398]+0x20 + 0x1B20/0x1B24]`）の意味（s50_section.md は `[0xB33398]+0x20`=input mgr と記す）。0x57E7C0 では `fimul` の整数乗数として使われるが、値の名前は未確定。
 - `+0x58` の depth が親 NiNode と layout 子の両方に書かれる（`0x592764` と `0x57E8C3`）ため、world で depth が二重加算されるかは layout 子の親子関係（`0x576670` 側）依存。本レーンでは未確認。
 - `0x576670`（layout）の戻りオブジェクトのクラスは未特定（触れない指定）。`+0x84` が AttachChild であることは確定したが、子の vtable は未読。
@@ -264,6 +265,6 @@ store: (+0x54,+0x58,+0x5c) = (x', d', z')                  ; 0x57E956..0x57E95B
 - v735: `+0x58`=`GetFloat(0xFAB)×-0.008`、`0x57E7C0` の同型上書き、`0xFD4/0xFD5` の wrap 側。
 - v736/v737: `0xFD4` の行幅比較（`0x576019`）と wrap 停止。本稿は 0xFD4 を再解析せず引用。
 - v739: `FUN_00592390` の `[esp+X]` 全 read 表。`0x592755`=`+0x54`←`0xFAD`、`0x59276F`=`+0x5c`←`fchs(0xFAC)`。
-- v738（本稿）: `0x59277D` の `vtable+0x84`=`0x70AF00`=`NiNode::AttachChild`、`+0x54/58/5c`=NiTransform translate x/y/z（閉合で確定）、`0x57E7C0` の式を callee-cleanup 込みで再計算、`0xFD7` 独立、0xFD4 非干渉。depth は `+0x58`（Y）で、`fidiv [0xb06c50]`/`+1.0` は縦座標（`+0x5c`→`+0x5c`）側。
+- v738（本稿）: `0x59277D` の `vtable+0x84`=`0x70AF00`=`NiNode::AttachChild`、`+0x54/58/5c`=NiTransform translate x/y/z（閉合で確定）、`0x57E7C0` の式を callee-cleanup 込みで再計算、`0xFD7` 独立、0xFD4 非干渉。depth は `+0x58`（Y）で、`fidiv [0xb06c50]`/`+1.0` は縦座標（`0xFAC`→`+0x5c`）側。
 
 台帳追記用: `v738 | depth 適用点 | [esi+0x24]=NiNode(vtable 0xA7E38C, RTTI .?AVNiNode@@), +0x84=0x70AF00=AttachChild(子配列+0xac append, +0x54/58/5c 非読), +0x54/58/5c=NiTransform translate x/y/z (0x708450→0x718A50→0x70FD10 identity; +0x30+0x34=+0x64, +0x64+0x34=+0x98), depth=+0x58=GetFloat(0xFAB)*-0.008 (0x57E8C3), 0x57E8E3 fidiv[0xb06c50] は +0x5c(-y) 由来の縦座標 (depth 非介在, negative), +1.0 は clamp 上下限 0x57E8CC/0x57E911, 0xb06c4c/50=viewport w/h (0x4983AC/B2←0xb06c5c/64←0x497C18/1D; D3DFMT_A8R8G8B8 の texture 生成へ), 0xFD7 pagenum=E-0x28 (0x578C10 argv, depth 非読) 独立, 0xFD4=0x576670 引数→幅比較のみ, 描画順=z バッファ寄与/ソートキー否定 (AttachChild append), ZENABLE・投影 near/far 未読`
