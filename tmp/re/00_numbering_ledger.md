@@ -305,3 +305,13 @@
 | v749 | `v749_input_names.md` | poll `0x4046A0` の `[ecx+0x24]`(GetDeviceState) は 3 件: `0x40470F`(Joystick 0x50→`[ebx+0x30+i*0xa0]`)/`0x404788`(Keyboard 0x100→`[ebx+0x18f4]`)/**`0x40482A`(Mouse 0x14→`[ebx+0x1b20]`)**。→ `[+0x1b20..0x1b30]` を書くのは**マウス 1 呼び出しのみ**。名称=DIMOUSESTATE2 順: `+0x1b20`=マウスX / `+0x1b24`=マウスY / `+0x1b28`=ホイール / `+0x1b2c`・`+0x1b30`=ボタン。**`input2=[+0x1b24]`=マウス Y**（v747/v748 訂正不要）。previous はボタンのエッジ検出（`0x4031E0`: `+0x1b40`(prev) XOR `+0x1b2c`(cur)）にのみ使い、軸成分は読まない。`AttachChild` = xOBSE に **0 件**、`+0x84` スロット名は `AddObject`（`0x70AF00`: `0x70AF59 lea ecx,[ebx+0xac]`＋`0x7074B0` が子 `+0x1c` に親を書く）。ctor `0x404150`: `GUID_SysKeyboard`/`GUID_SysMouse`/`IID_IDirectInput8A`/c_dfDIMouse2(`0x14`)/c_dfDIKeyboard(`0x100`)/c_dfDIJoystick(`0x50`)（`.rdata` 実読）。 |
 
 - 未確認: c_dfDIMouse2 `dwFlags=0x2`(RELAXIS) の実行観測、`0x4031E0` arg1 の特殊値 8/9、A/B バッファの消費者、`0x57E7C0` 最上位ループ。
+
+## 追記（2026-12-08）— lane P（v753, #20 `0xB39440` の比較相手）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v753 | `v753_b39440_cmp.md` | `0xB39440` の LE 絶対 `40 94 B3 00` は **4 件のみ**（objdump grep 一致）。**4 件は同一相手ではない**: `0x5CBC60 mov ecx,[0xB39440]`→`call 0x58CED0`（UI 要素 `0xFDE` へ文字列設定）/ `0x5CCAE2 mov edi,[0xB39440]`→`call 0x98539F`=`strcmp(GetString([esi+0x30],0xFDE), 値)` / `0x9F7B3A mov ecx,0xB39440`→`call 0x419A70` this（arg1=`"sEnterName"`/arg2=`"Enter character name."`）/ `0xA22FA0 mov ecx,0xB39440`→`jmp 0x4055E0` this（破棄）。値は空文字ではない（`0x9F7B3F`→`0x419A70` が `"Enter character name."`=`0xA63B00` を書く）。**空文字代用は canon ではない**。領域=8B ストライド `0xB393E0…`（`sEnterName` 等）、書き手=`0x419A70`。 |
+
+- **`#20` への含意**: 比較相手は実行時 UI 要素 `0xFDE` の文字列で、`0xB39440` 側の canon 値は `"Enter character name."`（`0xA63B00`）。port の空文字代用は canon に置換える余地。
+- 陰性対照: 4 参照は値読み 2 / アドレス読み 2 に分裂 → 単一の比較相手は無い。値読み 2 件のみが同一対象（UI 要素 `0xFDE`）。
+- 未確認: `0x588C10` 木の母体クラス名、`0xB39440` が名前マップ `0xB35574` 経由で実行時書換されるか、`0x419A70`/`0x4055E0`/`0x981FB4` の関数名。
