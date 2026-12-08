@@ -74,10 +74,6 @@ public:
      */
     std::shared_ptr<NPC> getNpcByFormID(uint32_t formID) const;
 
-    // ESM-driven player initialization
-    void initializePlayerFromESM(NPC& player, uint32_t raceFormID,
-                                  uint32_t classFormID, uint32_t birthsignFormID);
-
     // Apply a RACE record's skill bonuses and racial spells to the game Player
     // (V-664). Reverts to the chargen base first, so re-applying is idempotent.
     // Returns false when the race is unknown.

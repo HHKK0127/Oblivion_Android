@@ -13,8 +13,8 @@ CommitResult commit(NpcManager* npcMgr, Player& player, const CommitInput& in) {
     //
     // V-664: the race application reverts to the chargen base and applies the
     // race's base attributes (ATTR), skill bonuses and racial spells through
-    // NpcManager (Player is not an NPC, so the NPC path initializePlayerFromESM
-    // cannot be used). Health is not wired yet (V-664-3).
+    // NpcManager::applyRaceToPlayer (Player is not an NPC, so the NPC paths do
+    // not apply). Health is not wired yet (V-664-3).
     //
     // V-631-1b / V-664-2: write the Gender toggle FIRST. applyRaceToPlayer()
     // picks the RACE ATTR male/female row from player.gender, so writing it

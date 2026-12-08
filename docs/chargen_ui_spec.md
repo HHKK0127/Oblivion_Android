@@ -244,10 +244,10 @@ arg1 == 98  → 0x5CCBF4: [0xB333C4].vtable[0x170]() → 0x526F00（リスト操
 | V-653-1 | `[0xB39440]`（`race_name` の値の片方）の設定元。`.data` 実行時初期化で `.text` に絶対書き込み 0 件（§10.1） | `[未確定]` |
 | V-653-2 | **選択 race の出所は判明**（Race トグル id 211、レンジ/文字列は `FUN_005C7BA0` が `[player+0xE8]+0xA8` のリンクリストから設定＝§10.4）。残るは `[0xB37D00]`（選択 race FormID）の**書き手**と、`0x5C28F0`（commit）/`0x5C9CD0`（Random 本体）の各 callee（`0x9832E6`/`0x5C91E0`/`0x984BCF`/`0x5221C0`/`0x553B30`）の役割 | `[部分確定]` |
 | V-653-3 | 名前検証の成功/失敗時のダイアログ文言と `0x5C2BA0` callback の動作（§10.3） | `[未確定]` |
-| V-654-1 | **close**。port に race 受け皿あり（一覧 `ESMManager::getAllRaces()` ＋ playable フィルタ `(flags & 1u)`、適用 `NpcManager::initializePlayerFromESM()` ＋ `Player::raceFormID`）。§10.5 | `[確定(データ)]` |
+| V-654-1 | **close**。port に race 受け皿あり（一覧 `ESMManager::getAllRaces()` ＋ playable フィルタ `(flags & 1u)`、適用 `NpcManager::applyRaceToPlayer()`（`game/chargen_commit.cpp` の `chargen::commit`）＋ `Player::raceFormID`）。§10.5 | `[確定(データ)]` |
 | V-654-2 | 確認文の冠詞（`[0xB38660]`/`[0xB38668]` = "a"/"an"）の判定ロジックは**未計測**。当面「先頭が母音なら an、他は a」の簡易規則 | `[未確定]` |
 | V-654-3 | **close（v635）**。race トグル（template 102）の端挙動は **wrap**。XML `user0` の式が `<mod>`（`race_sex_menu.xml` L417-430）＝ clamp する要素が無い。**実装の `clamp` は原作とずれ**（`cycleRace`→`setSelectedRaceIndex`。`#195` 本体で wrap に直す） | `[確定(XML)]` |
-| V-654-4 | **一部 close（v664）**。`Player` への race 適用は **属性（RACE `ATTR`）＋ skill bonus（RACE DATA）＋ racial spell（SPLO）を実装**（`Player::applyRace`、§10.8）。**残**: health（`V-664-3`）・mesh/morph（未適用）。`NpcManager::initializePlayerFromESM` は `NPC&` を取り `Player` は別 struct のため、`applyRaceToPlayer` を新設 | `[部分確定]` |
+| V-654-4 | **一部 close（v664）**。`Player` への race 適用は **属性（RACE `ATTR`）＋ skill bonus（RACE DATA）＋ racial spell（SPLO）を実装**（`Player::applyRace`、§10.8）。**残**: health（`V-664-3`）・mesh/morph（未適用）。旧 `NpcManager::initializePlayerFromESM`（削除済み・呼び出し元 0 件）は `NPC&` を取り `Player` は別 struct のため、`applyRaceToPlayer` を新設 | `[部分確定]` |
 | V-660-A1 | **close（v663）**。Reset の既定値＝**raw 0**。`0x521E40` は `0x5538D0`（`[0xb39b80]+8`）→ `0x5528F0(src=テンプレート, dest=actor)` → `0x552880`（3 群 50/30/50 = **130** を `0.0`）の順で、**actor のモーフ値は最終的に 0.0**。対象は**全モーフ（カレントページ非依存）**。`-2.0` は Reset 経路に無い | `[確定(命令)]` |
 | V-660-A2 | **close（v663）**。乱数源＝**CRT `rand()`**（`0x9859DD`、MSVC LCG `*0x343fd+0x269ec3, (>>16)&0x7fff`、[0,32767]）、`0x47DF80` 経由。raw=`rand()/32767*50+15`∈**[15,65]**（`0x5273A0` で clamp）、`value=(raw-15)/50`∈[0,1]。`user3`(0xFB1) は (Main,Age)/(Main,Complexion) へ 3 連書き（sentinel/値/0.0、最終 0.0） | `[確定(命令)]` |
 | V-660-B1 | **close（v662）**。Main "Eyes" トグル（id 204）／Complexion スライダー（id 207）は **family に無く、HandleClick にメニュー側ハンドラも無い＝no menu handler**（`[0xB38FA0]` は HandleClick 内 0 参照）。**204 は index 巡回（#199・widget 側が左右 ±1。`[+0x87C]` は配列添字で bool 反転ではない）、207 は slider でドラッグ変更が正常**（HandleClick の不在とは独立）。family 全不一致は `0x5CDA11`（epilogue）で return（**Main 復帰ではない**）。family は **28**（26 tab + Random + Reset）で `static_assert(28)` は正しい | `[確定(命令)(negative)]` |
@@ -464,7 +464,7 @@ Done(arg1=0x5A) → 0x5CC280（user0 比較）→ 0x5CCA77（名前検証）
 - 成功側（`0x5CCB0E`〜）: `sprintf("%s %s?" /*0xA6B4D8*/, 冠詞 /*[0xB38660]/[0xB38668]*/, 名前)`（`0x402E30`）を作り、`0x579C10` を callback `0x5C2BA0` 付きで呼ぶ。
 - `0x579C10` は menu メッセージ送出系（内部で `0x582160`=FindMenu を反復）。→ **失敗時は通知/ダイアログで戻る（無視ではない）**。成功側も `"%s %s?"` から**確認ダイアログ**。厳密な文言・`0x5C2BA0` callback は **V-653-3**。
 - **確定チェーン（実測）**: Done(`0x5A`) → 名前検証 → `0x579C10`（callback **`0x5C2BA0`**）→ Yes で `0x5C2BA0` → `0x5C28F0`（**commit**）→ 適用。`0x5C2BA0` は `0x578D70()` が 2 のときだけ `0x5C28F0` へ。`0x5C9CD0` は Random 本体（v660）。
-- **実装（row656）**: `RaceSexPanel::handleDone()` が検証（`NameCheck` = Empty/HasSpace/Unchanged）→ `on_notify_`（通知のみ・commit しない）or `on_confirm_`（`"%s %s?"` = 冠詞＋名前）。Yes で `commit()`（`confirmed_=true` → `on_commit_`）。renderer は `showMessage(body, {"OK"})` / `showMessage(body, {"Yes","No"})`（`UIMessageBox`）に委譲し、`on_commit_` で **race（変化時のみ `player->raceFormID`＋`initializePlayerFromESM`）＋名前反映 → `setChargenUi(None)`**。冠詞は `articleFor()`（先頭母音で "an"、他は "a"／`V-654-2`）。race 適用は **`Player::raceFormID` のみ**（`NpcManager::initializePlayerFromESM` は `NPC&` を取り、`Player` は別 struct で呼べない／`V-654-4`）。
+- **実装（row656）**: `RaceSexPanel::handleDone()` が検証（`NameCheck` = Empty/HasSpace/Unchanged）→ `on_notify_`（通知のみ・commit しない）or `on_confirm_`（`"%s %s?"` = 冠詞＋名前）。Yes で `commit()`（`confirmed_=true` → `on_commit_`）。renderer は `showMessage(body, {"OK"})` / `showMessage(body, {"Yes","No"})`（`UIMessageBox`）に委譲し、`on_commit_` で **race（変化時のみ `player->raceFormID`＋`applyRaceToPlayer`）＋名前反映 → `setChargenUi(None)`**。冠詞は `articleFor()`（先頭母音で "an"、他は "a"／`V-654-2`）。race 適用は **`Player::raceFormID` のみ**（旧 `NpcManager::initializePlayerFromESM` は `NPC&` を取り、`Player` は別 struct で呼べなかった／`V-654-4`）。
 
 ### 10.4 Race ページの中身（race 選択の実体）`[確定(命令)]`
 
@@ -499,12 +499,12 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 |---|---|---|
 | race 一覧 | `ESMManager::getAllRaces()` → `std::vector<RaceData>` | `esm_reader.h:1665`、`ui_character_creation.cpp:715` |
 | playable フィルタ | `(race.flags & 1u)` | `ui_character_creation.cpp:721`（原作の race リスト走査 bit `[TESRace+0x70]` bit0 = DATA byte32 bit0, RE v369 と同一） |
-| race 適用 | `NpcManager::initializePlayerFromESM(player, raceFormID, classFormID, birthsignFormID)` | `npc_manager.h:77` |
+| race 適用 | `NpcManager::applyRaceToPlayer(player, raceFormID)`（`chargen::commit` から呼ぶ） | `npc_manager.h`（宣言） |
 | 選択 race の保持 | `Player::raceFormID` | `npc.h:31`、`renderer.cpp:924` |
 | 名前の適用 | `player->name = character.name` | `renderer.cpp:922` |
 
 - `RaceData` の実装状況（v664 実測＋#196/#204）: **`fullName` / `description` / `maleModelPath` / `femaleModelPath` / `spellFormIDs`(SPLO) / `skillBonuses`(DATA) / `flags` / `attrMale`/`attrFemale`(＋`hasAttr`) は populate される**。`attr*` は `ATTR`（16B = 男性 8u8 ＋ 女性 8u8、`AttrIndex` 順 Strength..Luck）から（#196）。一方 **`startingHealth` は未 populate**（health の導出元は `V-664-3`）。`skillBonuses` は `pair<uint8_t AV, int8_t bonus>`（AV 0x0C..0x20、`0xFF`=未使用スロット）。
-- → **`V-654-1` はクローズ**。`commit()` は選択 race を適用できる（Legacy と同じ `player->raceFormID` ＋ `initializePlayerFromESM`）。
+- → **`V-654-1` はクローズ**。`commit()` は選択 race を適用できる（Legacy と同じ `player->raceFormID` ＋ `applyRaceToPlayer`）。
 
 ### 10.6 Random/Reset 本体・Main "Eyes" トグル・Race 説明文（v660 / ai-todo #175-#177）`[部分確定]`
 
