@@ -296,3 +296,11 @@
 - E 対応: D1→E2 / D2→E1・E2・E3 / D3→変更なし（回帰のみ）/ D4→E6 / D5→E5 / D6→E1〜E5＋E7/E8（部分）/ D7→E6・E8 / D8→E7・E8。E9/E10 は「`~` を含まず空白で折れる入力での回帰」に限定。
 - 陰性対照: 現行 port は E2/E3/E6 を満たさない（パッチ後に pass）。`/tmp/opencode/wrapsim.py` で E1〜E6 一致。`wrapText("AB",45)=={"AB"}` / `wrapText("A~B",1000)=={"AB"}` を追加陰性対照として固定。
 - 未確認: D9 継ぎ目の要裁定、E7 の 0 分岐（canon=viewport aspect vs 既存=無制限）、行頭タブの空行、`~` 分割の行数 +2 と `resize` の 1 行差、D8 の非対称（`0xFCA`/`0xFCB` 未保持）。
+
+## 追記（2026-12-08）— レーン K（v749, 入力成分名/poll/AttachChild）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v749 | `v749_input_names.md` | poll `0x4046A0` の `[ecx+0x24]`(GetDeviceState) は 3 件: `0x40470F`(Joystick 0x50→`[ebx+0x30+i*0xa0]`)/`0x404788`(Keyboard 0x100→`[ebx+0x18f4]`)/**`0x40482A`(Mouse 0x14→`[ebx+0x1b20]`)**。→ `[+0x1b20..0x1b30]` を書くのは**マウス 1 呼び出しのみ**。名称=DIMOUSESTATE2 順: `+0x1b20`=マウスX / `+0x1b24`=マウスY / `+0x1b28`=ホイール / `+0x1b2c`・`+0x1b30`=ボタン。**`input2=[+0x1b24]`=マウス Y**（v747/v748 訂正不要）。previous はボタンのエッジ検出（`0x4031E0`: `+0x1b40`(prev) XOR `+0x1b2c`(cur)）にのみ使い、軸成分は読まない。`AttachChild` = xOBSE に **0 件**、`+0x84` スロット名は `AddObject`（`0x70AF00`: `0x70AF59 lea ecx,[ebx+0xac]`＋`0x7074B0` が子 `+0x1c` に親を書く）。ctor `0x404150`: `GUID_SysKeyboard`/`GUID_SysMouse`/`IID_IDirectInput8A`/c_dfDIMouse2(`0x14`)/c_dfDIKeyboard(`0x100`)/c_dfDIJoystick(`0x50`)（`.rdata` 実読）。 |
+
+- 未確認: c_dfDIMouse2 `dwFlags=0x2`(RELAXIS) の実行観測、`0x4031E0` arg1 の特殊値 8/9、A/B バッファの消費者、`0x57E7C0` 最上位ループ。
