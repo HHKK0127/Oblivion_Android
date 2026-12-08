@@ -392,3 +392,13 @@
 - **[確定(命令)(negative)] v748 §3 訂正**: `[esp+0x8]`/`[esp+0x18]` は**ブロック1 = x クランプ**の値（z ではない）。x クランプ=`max(min(x_new, virtW/2−2.0), −virtW/2−2.0)`。マウス X/Y は **Δドライバであり限界値ではない**。4:3(1280×960) で x上限638/下限−642、z上限481/下限−479。v748 §3 は旧記述を残し negative 注記を追加。
 - 陰性対照: min 段の自己値は保持側 (st1) で誤認なし。max 段の下限は inline（3 スロット外）。
 - 未確認: `+0x58`(y) に書く値、縦方向格納先が `+0x5c`(z) である座標規約、offset（x:−2.0, z:+1.0）の由来、`0x57E7C0` 最上位フレームループ。
+
+## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v759 | `v759_frame_loop.md` | `0x57E7C0` の call は 3 件のみ（直接呼び、vtable 非経由）。level-1: `0x5799AA`→`FUN_579970`←`0x494D17`(MessageHandler vtable[9]) / `0x582100`→`FUN_581CC0`←`0x5821CC`(`FUN_582160`) / `0x582360`→`FUN_5821F0`←`0x579EC4`(`FUN_579CF0`)。**`FUN_579CF0` は do-while（`PeekMessageA` ポンプ＋更新、後方分岐 `0x579F6C je 0x579E00`）**。→ **UI 更新ループの各反復（毎フレーム相当）で呼ばれる**（site C）。site B（`0x582100`）= singleton 遅延生成の **1 回のみ**（毎フレームでない）。ゲート: site C=`[singleton+0x8]∈{2,5}` / site A=`[0xB06B16]!=0` かつ `al==0xFF`。`or WORD [node+0x18],1`(`0x58210B`)=node dirty マーク（入口 `0x57E7F3` でクリア）。RTTI: `0xA69110`=TileImage / `0xA6AEC4`=TileText / `0xA69138`=TileRect / `0xA3DA08`=MessageHandler。 |
+
+- 総合: 「無条件ではなく menu 状態でゲート」の意味で `[部分確定]`。
+- 陰性対照: 毎フレーム経路（`0x579E00`→PeekMessageA→`0x579EC4 call 0x5821F0`→`0x582360 call 0x57E7C0`、後方分岐で閉合）。非毎フレーム（`0x5821CC` は null 判定内・global 書込 `0x5821C7` のみ）。
+- 未確認: `FUN_4949E0`（site A level-2）が毎フレームか（x32dbg `0x494D17` ブレーク実測要）、`FUN_579CF0` の 3 caller が毎フレームか、node フラグ語 bit 体系。
