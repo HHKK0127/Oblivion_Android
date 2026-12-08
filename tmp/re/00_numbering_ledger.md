@@ -268,3 +268,12 @@
 
 - Part B に **入力依存**（Δz が `+0x1b24`、上下限が動的）を明記。canon C 節の v747 行に「1 始まり getter」を追記。
 - 未確認: current 5 成分の名称（マウス X/Y/W 等）、poll のデバイス読み、最上位フレームループ。
+
+## 追記（2026-12-08）— v723（9-slice consumer）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v723 | `v723_9slice_consumer.md` | **9-slice は engine ロジックではなく prefab データ**（`generic_background.xml` の 9 個の `<image>` 子要素）。`border`/`thickness`/`slice` trait は **0 件**（trait 表 224 行・`.text` 全体）。`_border_thickness`=44 は prefab カスタム trait。分割規則=角 44×44（crop 64 グリッド C0/64）、辺 W/H×44、center のみ `zoom−1`/`depth2`。clamp 無し（小矩形は重なり）。値は canvas 単位（v596 の仮想 1280×960 + ortho）。crop=`0xFDA`/`0xFD9`（getter `0x588BD0`）、`filewidth/height`=`0xFE7`/`0xFE8` 実行時計算（`FUN_0058E870` `0x58ED64`/`0x58EE0A`）。TileImage vt `0xA69110` slot[2]=`0x591600` render。 |
+
+- port 差分: `kGenericBorder 44` = `_border_thickness` で一致。ただし port は (1) bottom/right に影 span（52/51）を含む（prefab は 44）、(2) 長さ軸 UV 0..1 伸縮（prefab は 1:1 最有力）、(3) center に zoom 無し、(4) 描画順が center 先（prefab は TL,T,TR,LC,C,RC,BL,B,BR）。
+- 未確認: crop→UV の 1:1 vs length stretch（`0x58EEEC` matrix 全読で閉じる候補）、`<tile>`(0xFCF) 既定、DDS shadow 幅。

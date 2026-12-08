@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 1e70c308cf2c0752c76340273aab8da49ba09fba -->
+<!-- hash: f075e2f4ed28263d792542aef96fbc5594d0c99b -->
 
 ## todo
 
@@ -99,6 +99,7 @@
 - [ ] `    #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
   > 2026-12-08 BSXFlags 増分 landed（commit 88bde3e3）。実装: nif-core の WalkState.bsx_flags（BSXFlags 腕で u32 を保持）、nif-ffi の nif_bsxflags_count / nif_bsxflags_value（追加のみ）、app NIFParser の bsxFlagsCount/bsxFlagValue、dump.cpp の bsxflags 行（10進+16進）、orig_src（ローカル専用）にも同じ収集。検証: fixture で BSXFlags を含む 75 本のうち 75 本すべて dump_orig=dump_rust（値は 0x2 の非ゼロ）、nif_oracle_check 104 same / 0 diff、assembleDebug BUILD SUCCESSFUL 37m55s。罠: scripts/nif_oracle_check.py --update の find_exe は path+'.exe' を先に見るため、古い Windows 版 dump_orig.exe があると 104 本が parse=0 で焼き直される。今回は .exe を退避して ELF 版で再生成し、amend した。次は bhkCollisionObject の 1 参照で序数規約（ordinal.h）を入れる。
 - [ ] `    #237` 【作製・低】disablefade のフェード除外と _mouseover_any の供給を port に反映する（v690）
+  > 【zword で FUN_0057EA20 を確認（2026-12-08）】instructions_at で命令単位は完全一致（0x57ea7c `push 0FA9h` → 0x57ea83 call 0x588BD0(GetTraitF) → 0x57ea88 `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h` → `jp 0x57EAE5` → 0x57ea99 `fld [esp+1Ch]`(=param_2) → `fabs` → `fld1`/`fcom` → `test ah,41h` → `jne`）。decompile の疑似コードは 32-bit x86 の operand が未モデル（__opaque 多発）で低忠実度 → 32-bit では instructions_at を使う。実装は凍結解除後。
 
 ## done
 
