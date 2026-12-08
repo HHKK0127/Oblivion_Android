@@ -376,6 +376,40 @@
 ### port 対応
 - (保留：B-1b の trait 割当確定後)
 
+## 第三次 追補 B-1b 残り（デリファレンス確定・+8 消費者・render ローカル供給元）
+
+### 事実
+- **デリファレンス**（`0x576670` 内、生バイト付き）:
+  - `0x576699 mov eax,[esp+0x74]; 0x57669D mov eax,[eax]` → ポインタ引数を**デリファレンス**
+  - `0x5766FC mov ebp,[esp+0x78]; 0x576701 mov ecx,[ebp]` → ポインタ（**デリファレンス**）
+  - `0x5766BA mov esi,[esp+0x7c]; 0x5766BE cmp dword [esi],ebx; 0x5766C6 mov dword [esi],0x7fffffff` → ポインタ（**デリファレンス＋書込**）
+  - `0x5766F5 mov edx,[esp+0x80]` → **値**（そのまま push）
+  - `0x5766CC mov eax,[esp+0x84]; cmp eax,ebx` → **値**
+  - `0x5766EE mov ecx,[esp+0x8c]` → **値**
+  → 引数は**値とポインタの混在**。arg1/arg2/arg3 = **ポインタ**、arg4 以降 = **値**（render 側の `lea` と一致）。
+- **+8 消費者**: `0x57600F sub ebx,eax` → `0x576019 cmp ebx, dword ptr [eax+8]`（`3b 58 08`）→ `jle 0x576226`。`ebx` は差（x 系）なので、**+8 は幅様の x 上限と比較**。
+- **render ローカル供給元（実測、同一直線領域で esp 安定）**:
+  - `[esp+0x38]` = `0xFD1`(justify)（`0x592441`）
+  - `[esp+0x34]` = `0xFD7`（`0x59249A`）
+  - `[esp+0x40]` = `0xFCD`（`0x5924E0`）
+  - `[esp+0x44]` = `0xFCE`（`0x592504`）
+  - render が `0x576670` へ渡すのは上記 **3 ポインタ（`lea[esp+0x40]/[esp+0x38]/[esp+0x44]`）＋ 3 値（`[esp+0x34]`/`[esp+0x38]`/`0`）**。
+  - `[esp+0x20]`(0xFD4) / `[esp+0x2c]`(0xFD6) / `[esp+0x30]`(0xFD5) は **`0x576670` の引数に載らない**。
+
+### 判定
+- **デリファレンス**: arg1/2/3 = ポインタ、arg4 以降 = 値。`[確定(命令)]`
+- **+8 = 幅様の x 上限**（`cmp ebx,[eax+8]`、`ebx` = x 差）。`[部分確定]`
+- **wrap 3 trait（`0xFD4`/`0xFD5`/`0xFD6`）は `0x576670` の引数に渡らない**（渡るのは `0xFD1`/`0xFD7`/`0xFCD`/`0xFCE`）。`[確定(命令)]`
+  - → **「670 の引数 → ctor field → wrap trait」経路は [確定負]**。wrap trait は別系統でレイアウト struct に入る（clamp 対象 struct = `0x575B40` の `[esp+0x4dc]`）。
+
+### 未確定（B-1b 残り）
+- **ctor `0x575610` の引数 ↔ 呼び出し元 render ローカルの 1:1**: `0x576670` の frame は内部 call（`0x4028d0` 等）の calling convention と push で esp が動くため、`[esp+0x7x]` の同定に ±4 の不確かさ。先に `0x4028d0` の ret 種別を確定すれば閉じる。
+- `+0xc` の消費者（`0x5763CA` はストアのみ確認）。
+- clamp 対象 struct（`0x575B40` の `[esp+0x4dc]`）の生成元と wrap の入口。
+
+### port 対応
+- (保留：wrap の入口が別系統と判明したため、B-2 の適用点は wrap 入口の特定後)
+
 ## 第三次 追補 B/C/D（未着手・次便）
 
 - **B-1b**: arg1〜arg4 = int、arg5 = byte で**型は確定**。次は「引数順 → wrap trait（`0xFD4`/`0xFD5`/`0xFD6`）の割当」を clamp された 3 本（+8/+0xc/+0x14）と clamp 外れの +0x10 で切る。
