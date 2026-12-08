@@ -72,9 +72,17 @@
   - Random で marker が出る → `hitTest` 正常、タブ固有（id 201-203 経路）の問題。
   - 出ない → `hitTestScreen`/`widgetForId`/`onTouchDown` の共通経路。ログ 1 行の価値あり。
 
+## 追記3（2026-12-08）— タブ id 経路のコード精査 `[確定(コード)]`
+
+- `hitTestScreen`（`:627`）→ `hitTest`（`:558-596`）の早期 return は **Done(90) / race_name(10) / `x>=pane_w` / `ey<0` / `row>=itemCount` / Text 行** のみ。**タブ専用の早期 return は無い**。Main のタブ行は `elementIdAt(current_page_, row)` で **201/202/203** を返す。
+- DOWN ブロック（`renderer.cpp:8444-8486`）の分岐順: `beginScrollDrag` → `hitTestScreen` → **toggle id（211/204/214/215）のみ toggle 枝** → `else if (id>=0)` → `widgetForId(id)` → `onTouchDown`。**FAMILY/CHAIN の前消費は無い**（renderer の touch 経路に FAMILY/CHAIN 処理自体が無い）。
+- → タブ 201-203 は**正しく button 押下枝に到達する**。仮説「タブ id が CHAIN/FAMILY で前消費」は **[確定負]**。
+- → 画素差 0 は **id 経路では説明できない**。残候補: `widgetForId(201)` が null / `onTouchDown` が false / marker 描画 / 撮影対象が Panel でない（legacy `UICharacterCreation`）。`[未確定]`。要: Random の 1 枚 or ログ 1 行。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
 - 2026-12-08 追記: drag-claim 仮説を `beginScrollDrag`/`isScrollBarHit`/`renderer.cpp:8449` の読みで **[確定負]**。タブは marker 装着済み。原因は下流 [未確定]。
 - 2026-12-08 追記2: `race_sex_panel`/`renderer` は未コミット無し（混在否定）。Random は Button 型。端末が別レーンに占有され Random 切り分けは保留。
+- 2026-12-08 追記3: タブ id 経路（`hitTest` の早期 return・DOWN 分岐順）を精査し「CHAIN/FAMILY 前消費」を **[確定負]**。原因は id 経路以外で [未確定]。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
