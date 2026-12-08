@@ -100,6 +100,17 @@
   - `hitTestScreen`（`:627`）= `(screen_x - panelOriginX())/layoutScale()` → `hitTest`。`itemRectDevice`（`:648-657`）= `panelOriginX() + canvas.x*layoutScale()`。**両者は同じ `panelOriginX()`／`layoutScale()` を使う** → 座標系は一致。ヒットした点は device でも行 rect の内側（±8 px 以内）→ **`contains` は通る**。→ **canvas/device 取り違え仮説は [確定負]**。
 - → 残候補: Button の `onEvent`（`ui_button.cpp:203`）の `!isVisible()`（applyLayout の `isElementVisible`）／marker 描画／**タップ座標が別の行（Text/Slider）に落ちている**。`[未確定]`。
 
+## 追記6（2026-12-08）— marker 描画条件式の実読（tail 単独仮説 `[確定負]`）`[確定(コード)]`
+
+- 仮説（ユーザ）: `MARKER_TAIL_MS`＝DOWN 起点 120 ms のため、描画条件が **tail 単独**なら 2〜3.5 s 保持では窓外で marker も金ハイライトも出ない（症状と一致）。
+- 実読（`ui_button.cpp` 現物）:
+  - marker（`:137-140`）: `if (markerTexture != 0) { tail = (steadyMillis()−pressedAtMs) < MARKER_TAIL_MS; markerVisible = isPressed() || tail; if (markerVisible) draw; }` → **`isPressed() || tail`**（tail 単独ではない）。
+  - Done hover overlay（`:172-174`）: `if (isPressed() || tail) draw;` → 同じ。
+  - 金ハイライト（`:345-348`）: `if (normalColor.w == 0.0f) { if (pressed || hovered) drawColor = gold; }` → **`pressed || hovered`**（tail を見ない）。
+- → **「tail 単独」仮説は [確定負]**。保持中（2〜3.5 s）は `isPressed()==true` のはずで、marker も金も出る条件。**どちらも出ない = `pressed` が false**。
+- → 原因は描画条件ではなく **押下状態が入っていない**側。`onTouchDown`→`onEvent`（`:203`）の早期 return（`!isVisible() || !enabled`）／`contains`（既に [確定負] 追記5）／`hitTestScreen`・`widgetForId`（既に [確定負]）のいずれか。残るは **`!isVisible()`**（applyLayout の `isElementVisible`）or 撮影対象。`[未確定]`。
+- → `#225` の証拠（2 s 保持で 5222px）は、条件式上は**現行コードでも成立するはず**。よって「tail 実装前のビルド」ではなく、**`pressed` が立たない別要因**（ビルド差 or 対象差）。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
@@ -108,4 +119,5 @@
 - 2026-12-08 追記3: タブ id 経路（`hitTest` の早期 return・DOWN 分岐順）を精査し「CHAIN/FAMILY 前消費」を **[確定負]**。原因は id 経路以外で [未確定]。
 - 2026-12-08 追記4: `widgetForId` の id マップ（`id_to_index_`）は `add_element` のみが埋め、ラベルは入れない。Button 行はラベル自体を作らない。→ **「ラベルが id を上書き」仮説は [確定負]**。
 - 2026-12-08 追記5: `ChargenUi` 既定=None・New Game=Panel（**Legacy 仮説 [確定負]**）。`contains` と `hitTestScreen`/`itemRectDevice` は同じ `panelOriginX`/`layoutScale` を使い座標系一致（**canvas/device 取り違え [確定負]**）。
+- 2026-12-08 追記6: marker 条件式 = **`isPressed() || tail`**（tail 単独ではない）／金 = `pressed || hovered`。→ **「tail 単独」仮説 [確定負]**。どちらも出ない = `pressed` が false。残候補は `!isVisible()`/対象差 [未確定]。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。

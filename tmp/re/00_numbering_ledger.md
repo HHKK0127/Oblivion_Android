@@ -80,3 +80,8 @@
 
 - **未収録の欠落**: 本表には `v683`〜`v696` が**未反映**（ファイルは実在: `v683_mouseover_any`/`v684_slider_drag`/`v685_description_block`/`v686_button_feedback`/`v687_skill_value_column`/`v688_scroll_marker`/`v689_esm_special_chars`/`v690_disablefade_mouseover`/`v691_appearance_apply`/`v692_classmenu_rows`/`v693_preview_face_shape`/`v694_hud_buttons`/`v696_commit_path`）。`tmp/re/v680*`/`v682*`/`v695*`/`v697*`/`v699*`/`v700*`/`v703*` は **ファイルが存在しない**（生死確認の結果・2026-12-07）。
 - v694 は XML 正典（`menus/main/hud_main_menu.xml`）＋ port ソースの読みのみ。**バイナリ命令は踏まず**、Ghidra 停止（`list_instances` = instances 0）のため EXE は md5 同定にのみ使用。
+
+## 追記（2026-12-08）— v680 の close
+
+- **`v680`（行ラベルの x インデントの調査）は `v718` で決着 → close**。根拠: `v718_label_indent.md`（行テンプレート 101/102/103 のラベルは全種 x=0・y=0、button の表示名のみ user6 中央）。`v680` はファイルを作らず（`tmp/re/v680*` 不在）、session-memory の「優先度を下げられる」記述のみだったため **`v718` に統合**して閉じる。
+- **`#235`（= tsumugi `#49`、Toggle/Slider 矢印の DDS 描画）は既に archived**（arrow landed commit `6e0c7848`）。追加操作なし。
