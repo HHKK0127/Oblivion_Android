@@ -53,7 +53,19 @@
 - `race_sex_panel_instantiator.cpp` が tab 行に marker を付けているか（現行ビルド）。
 - `screenrecord` は当 emulator で空動画（`Video: none`）＝ frame 実測不可（`v708` 追補と同じ計測器不足）。
 
+## 追記（2026-12-08）— drag-claim 仮説の検証 `[確定(コード)]`
+
+- 仮説（ユーザ）: DOWN で無条件に scroll drag が始まり、押下枝に入らない。
+- 検証:
+  - `beginScrollDrag`（`race_sex_panel.cpp:775`）は `isScrollBarHit`（`:776`）でゲート。
+  - `isScrollBarHit`（`:766-773`）は **`itemCount(current_page_) <= SCROLL_VISIBLE` なら `return false`**（`:769`）。Main は 6 項目＝スクロール不能 → **false**。
+  - → `renderer.cpp:8449 if (!raceSexPanel->beginScrollDrag(x, y)) { …押下… }` の**押下枝は Main のタブで実行される**。
+- → **drag-claim 仮説は [確定負]**。
+- 補: タブ行（`ElemType::Button`）には `button->setMarkerTexture(buttonMarkerTex)` が付く（`race_sex_panel_instantiator.cpp:90`）。→ marker 未装着でもない。
+- → 画素差 0 の原因は**下流**（`hitTest` がタブ id を返すか／`widgetForId(id)`／`onTouchDown` の戻り／marker の描画）で **[未確定]**。要: ログ 1 行（`hitTestScreen` の戻り id）か、#225 と同一 APK での再取得。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
+- 2026-12-08 追記: drag-claim 仮説を `beginScrollDrag`/`isScrollBarHit`/`renderer.cpp:8449` の読みで **[確定負]**。タブは marker 装着済み。原因は下流 [未確定]。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
