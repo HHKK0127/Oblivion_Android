@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 7ecddd559f96d50809f5c48afb0b63084af9673e -->
+<!-- hash: 19a17d46f1e501843dbd64f6ffdde41c412e72aa -->
 
 ## todo
 
@@ -10,8 +10,6 @@
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `    #004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
-- [ ] `    #006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
-  > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
 - [ ] `    #007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
   > ai-todo:#229  （commit 6e0c7848）で**矢印**は landed、背景 9 スライスも 061e5515 で landed。**残は checkbox のみ**。checkbox は XML に無い発明（原作 template 101 は無地）なので、 の裁定（残す/撤去）に従う。
 - [ ] `    #008` 【作製・中優先】toggle/slider 行の「マーカー/値テキスト/トラック」を正典 XML に合わせる（#225 の矢印とは別）。
@@ -100,6 +98,8 @@
 
 ## done
 
+- [x] `    #006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
+  > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
 - [x] `    #017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
   > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
 
