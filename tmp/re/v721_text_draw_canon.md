@@ -287,7 +287,49 @@
 - `[esi]` の BSStringT の用途（メモリトラッカ "MemoryHeap::MemoryProblem"）。
 - **arg1〜arg4 の型が未確定のため B-1b は保留**。
 
+## 第三次 追補 A-9（`0x588D90` の累積対象）`[確定(命令)]`
+
+### 事実
+- `0x588D90`（0x100 B）は **幅系 trait の `push` を含まない**: `push 0xFCB` = no、`push 0xFCA` = no。`push 0xFAB` = YES のみ（`0x588D95`）。
+- 累積対象 = `acc = this.0xFAB` ＋ 子 node の `0xFAB`（`0xFA6` ゲート付き、`0x588E33 fadd dword [esp+8]` 系）。
+
+### 判定
+- **幅を累積しない**（幅 trait は読まない）。累積するのは **0xFAB（自身 ＋ 子 node の 0xFAB）**。`[確定(命令)]`
+- → A-8 の「width 項を含まない」は**命令木の上で確定**。A-6 の機構差判定は**維持**。**A-8 は [部分確定] のまま close**（`0xFA6` の意味は未確定だが、幅 trait 累積ではない）。
+- **C に C-0 を繰り越し**: `0xFAB` の最終 x 加算点（`0x6FF8A0` 内）。C-0 で加算が確認されても A-6 は再開しない（機構差は確定済み）。
+
+### port 対応
+- 追加なし（A-6 の降格維持）。
+
+## 第三次 追補 型確定（arg1〜arg4 → B-1b 前段）`[確定(命令)]`
+
+### 事実
+- clamp 3 サイト（`0x575B40`）、clamp 値 `mov edx,0x7fffffff`（`ba ff ff ff 7f`）:
+  - `0x575B77 cmp dword ptr [eax+8], ebx(0) ; jg 0x575B84`（`39 58 08 / 7f 03`）
+  - `0x575B84 cmp dword ptr [eax+0xc], ebx ; jg 0x575B8C`（`39 58 0c / 7f 03`）
+  - `0x575B8C cmp dword ptr [eax+0x14], ebx ; jg 0x575B94`（`39 58 14 / 7f 03`）
+  → 3 本とも **`cmp dword` ＋ 符号付き `jg`**。
+- **clamp 外れ = `+0x10`**（`+8`/`+0xc`/`+0x14` の 3 本のみ clamp）。`+0x10` の使用: `0x5762D1 cmp dword ptr [ecx+0x10],0`（`83 79 10 00`）、`0x5763CD mov dword ptr [ebx+0x10],0`（`c7 43 10 00 00 00 00`）。**float 演算なし**。
+- clamp 通過後の演算: `add dword ptr [esp+0x18], eax`（`0x575F03`/`0x57618E`/`0x57623A`）等 **整数 add**。float mul/div なし。
+- arg5 側（+0x1c）: `0x575CBA cmp cl, byte ptr [ebp+0x1c]`（`3a 4d 1c`）、`0x575EEF mov cl,[edx+0x1c]`、`0x576296 mov al,[eax+0x1c]` → **byte 読み書き**。
+
+### 判定
+- **arg1→+8 / arg2→+0xc / arg4→+0x14 = int**（clamp は `cmp dword`＋符号付き `jg`、演算は整数 add）。`[確定(命令)]`
+- **arg3→+0x10 = int（clamp 対象外）**。`cmp dword [..+0x10],0` と 0 クリアのみで float 演算なし → **[部分確定]**（int 系のモード/カウンタ）。`[確認: float の証拠なし]`
+- **arg5→+0x1c = byte（bool/char）**（`cmp cl, byte [..+0x1c]`）。`[確定(命令)]`
+- → **5 引数に float は無い**（全 dword が int 系）。`[確定(命令)]`
+- clamp 外れの `+0x10` は `+0x1c`(byte) とは**別物**。→ **数値 dword 引数は 4 本（+8/+0xc/+0x10/+0x14）**。
+
+### 未確定
+- arg3(+0x10) の意味（int のモード/カウンタ等）。→ B-1b で決定。
+
+### port 対応
+- (保留：B-1b で arg の意味確定後)
+
 ## 第三次 追補 B/C/D（未着手・次便）
+
+- **B-1b**: arg1〜arg4 = int、arg5 = byte で**型は確定**。次は「引数順 → wrap trait（`0xFD4`/`0xFD5`/`0xFD6`）の割当」を clamp された 3 本（+8/+0xc/+0x14）と clamp 外れの +0x10 で切る。
+- **C-0**（新規・繰り越し）: `0xFAB` の最終 x 加算点（`0x6FF8A0` 内）。加算が確認されても A-6 は再開しない。
 
 - B（wrap `0xFD4`/`0xFD5`/`0xFD6`）、C（描画順 `0x590580`→`0x6FF8A0`）、D（フォント表 `0x576A30`）。
 - B の手掛かり: `0x576670` 内 `0x57670E call 0x575610`（幅・行数引数）→ `0x576724 call 0x575B40`（分割後）。wrap trait は `[esp+0x20/0x30/0x2c]` として `0x576670` へ渡る。
