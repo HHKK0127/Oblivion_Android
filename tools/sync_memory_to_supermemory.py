@@ -32,8 +32,11 @@ the sync. The key is never written to disk or printed by this script.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -44,7 +47,31 @@ LEDGER_PATH = os.path.join(REPO_ROOT, ".github", "memory", "session-memory.json"
 MCP_CONFIG_PATH = os.path.join(os.path.expanduser("~"), ".copilot", "mcp-config.json")
 
 API_BASE = "https://api.supermemory.ai"
-DEFAULT_NAMESPACE = "opencode_project_470935b226aa5f24"
+def default_namespace() -> str:
+    """Namespace of this repo, derived with the opencode plugin / `sm` rule.
+
+    repo_{lower(repo dirname)}__{sha256(lower(host/owner/repo))[:16]}
+
+    The plugin and the `sm` helper already use this form, so the sync must write
+    to the same space instead of a project-specific literal (#6). The literal is
+    kept as a fallback for checkouts without a readable origin remote.
+    """
+    fallback = "repo_oblivion_android__4f57c0aee90cfcf6"
+    try:
+        url = subprocess.check_output(
+            ["git", "-C", REPO_ROOT, "remote", "get-url", "origin"],
+            text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception:
+        return fallback
+    m = re.match(r"(?:git@|https?://)([^/:]+)[:/](.+?)(?:\.git)?$", url)
+    if not m:
+        return fallback
+    host, path = m.group(1), m.group(2)
+    digest = hashlib.sha256(f"{host}/{path}".lower().encode()).hexdigest()[:16]
+    return f"repo_{os.path.basename(REPO_ROOT).lower()}__{digest}"
+
+
+DEFAULT_NAMESPACE = default_namespace()
 LEDGER_MARKER = "Oblivion_Android/.github/memory/session-memory.json"
 
 BATCH_SIZE = 100
