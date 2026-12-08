@@ -569,3 +569,26 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 - **v718** `tmp/re/v718_label_indent.md`（commit `d5fd764a`）: 行テンプレート 101/102/103 のラベルは全種 x=0・y=0（インデントなし）。button 行のみ表示名 `user6` が中央寄せ。
 - **v719** `tmp/re/v719_b37d00.md`（commit `1e9d38e7` / `c897d962`）: `[0xB37D00]` = INI `iClassCharactergenClass` の値 = formID `0x230E6`（CharactergenClass）。読み手 5 件はすべて `cmp [class+0xC]` の class 比較。
   - **旧記述**: 「`[0xB37D00]` は選択 race の formID」は **[確定負]**（v719 §1）。旧記述は履歴として残す。port のガードは class 比較へ書き換える（`#16`）。
+
+## 追補（2026-12-08 第2）: v720–v755 の裁定（転記のみ）
+
+読了時点の commit sha を固定して引用する（RE レーンが同ファイルを追記中のため）。
+
+- **v721** `tmp/re/v721_text_draw_canon.md`（`cb09a39c`）: メニュー文字描画の正典（TileText 経路）。`0xFD4=wrapwidth` / `0xFD5=wraplimit` / `0xFD6=wraplines` / `0xFAB=depth` / `0xFA6=locus` / `0xFD7=pagenum`（v733 で名前確定）。`0xFCB`=width / `0xFCA`=height / `0xFEF`=pagecount。
+- **v722** `tmp/re/v722_showmessage.md`（`d1f444fe`）: メッセージは `FUN_00579C10` 経由の非ブロッキング表示（MessageBox → MessageMenu）。chargen の名前検証は `0x5CCBC8`。
+- **v723 / v755** `tmp/re/v723_9slice_consumer.md`（`664decb4`）: 9-slice（generic_background）の consumer と分割規則、crop → 描画矩形の 1:1 px / UV 伸縮。
+- **v724** `tmp/re/v724_font_table.md`（`d1f444fe`）: `0x576A30` のフォント表（5×ptr、OOB チェック無し）。送り幅は `entry+0x30+0x24`、行高は `+0x850`。
+- **v725** `tmp/re/v725_clas_hair_eyes.md`（`d1f444fe`）: CLAS playable bit（`0x51BEC0`、7 site）／HAIR bit3 は色名抑制のみ／EYES リスト `0x44D950`。
+- **v726** `tmp/re/v726_race_strings.md`（`0b6601ac`）: RACE の FULL 14/15・DESC 15/15（件数・formID・consumer）。
+- **v727** `tmp/re/v727_loadingmenu.md`（`0b6601ac`）: LoadingMenu はタイマ駆動で spinner 無し。
+- **v729** `tmp/re/v729_random_reset.md`（`0b6601ac`）: chargen Random=id 227 / Reset=id 228、UP 発火、乱数は `rand()`。
+- **v745** `tmp/re/v745_partB_scope.md`（`fde7774f`）: Part B（wrap/justify）の port 実装スコープと除外。
+- **v749** `tmp/re/v749_input_names.md`（`9f8aaf0e`）: 入力軸 5 成分の名称、poll のデバイス読み、previous との delta。
+- **v750** `tmp/re/v750_bhk_legacy.md`（`61ccb7d3`）: legacy `bhkRigidBody` は NIF 版で変種が決まる（10.0.1.0 は 550_660 の 168 B）。判別子は NIF ヘッダバージョン。
+- **v751** `tmp/re/v751_pressed_order.md`（`55bdc583`）: chargen タブ行のページ遷移が `onTouchDown` より先に走る → UP 側修正で足りる（#225）。
+- **v752** `tmp/re/v752_class_cmp.md`（`c8045418`）: `0xB37D00`（`iClassCharactergenClass`）の比較は 5 site、相手は NPC class formID。
+- **v753** `tmp/re/v753_b39440_cmp.md`（`8ec9e4f9`）: `0xB39440` は参照 4 件（値読み 2・即値 2）、`cmp`/`test` 直接比較は 0 件。ctor 引数から `"Enter character name."` のラベル文字列と判明。
+  - **旧記述**: 「port の空文字代用は canon の可能性が高い」は **[確定負]**（v753）。旧記述は履歴として残す。
+- **v754** `tmp/re/v754_derived_recalc.md`（`52109255`）: 派生値再計算は commit/confirm で発火（slider では無い）。HP 式は `FUN_00548020`。
+
+注: 上記は転記のみ。判断・実装は各チケット（`#16` / `#20` / `#225` / `#236` / `#237` 等）で行う。
