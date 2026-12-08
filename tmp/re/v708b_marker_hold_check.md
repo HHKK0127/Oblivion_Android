@@ -140,6 +140,8 @@
 - `showTitleScreen` が false になるのは **New Game でデータ到着後**（`:5183`）。→ 通常の New Game 経路なら false で、chargen ゲートに届く。**この罠にかかるのは、title 画面のまま `chargenpanel` コンソールコマンド等で panel を重ねたとき**（`setChargenUi(Panel)` は `showTitleScreen` を触らない）。
 - 修正方向: `onTouchEvent` の title 枝（8424）の**前**に `isChargenUiActive()`（または `isPanelChargenActive()`）を置き、chargen が active なら chargen ゲートへ回す（描画 5238 と対称にする）。
 
+- → **tsumugi `#235` 起票**（2026-12-08）: 本項を欠陥としてチケット化（priority high。対象 `:8424-8430` 早期 return ／ `:5238-5245` 描画。修正方向 = title 枝の前に chargen ゲート＋パネル外は title へ、陰性対照 = パネル外タップで title 反応、関連 `#217`/`#234`/`t#225`）。
+
 ### ユーザ 3 点の回答
 
 1. **log にタブ座標の Action 0/1 があるか** → **ある**（`(424,283)` Action 0 @23:41:00.110 / Action 1 @23:41:02.132、`(250,302)` も同様）。ただし §ログ位置のとおり **renderer 到達のみ**を示す。
