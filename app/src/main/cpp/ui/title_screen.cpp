@@ -481,9 +481,9 @@ void TitleScreen::update(float deltaTime) {
             transitionElapsed += deltaTime;
             transitionAlpha += deltaTime / TRANSITION_FADE_DURATION;
             if (transitionAlpha > 1.0f) transitionAlpha = 1.0f;
-            if (transitionElapsed >= TRANSITION_TIMEOUT_SECONDS) {
+            if (transitionElapsed >= TRANSITION_HANDOFF_TIMEOUT_SECONDS) {
                 LOGW("New Game hand-off did not arrive in %.0f s; returning to the menu",
-                     TRANSITION_TIMEOUT_SECONDS);
+                     TRANSITION_HANDOFF_TIMEOUT_SECONDS);
                 cancelTransition();
             }
             break;
@@ -1103,7 +1103,13 @@ void TitleScreen::onTouchEvent(float x, float y, int action) {
         // The fade is done but the renderer's hand-off has not arrived yet (it is
         // still waiting for the ESM). A tap returns to the menu instead of being
         // swallowed; before this, TRANSITIONING was input-dead (#221, #5).
-        if (action == 0 && transitionAlpha >= 1.0f) {
+        //
+        // Cancel on UP, not DOWN: cancelling on DOWN set the state to MENU, and the
+        // UP of that same gesture then fell into the MENU branch below, re-selected
+        // New Game and re-armed the hand-off (measured: cancel at +0 ms, a second
+        // "Menu selection: New Game" at +88 ms, then the game started when the ESM
+        // landed). Handling the UP here returns before the MENU branch.
+        if (action == 1 && transitionAlpha >= 1.0f) {
             LOGW("New Game hand-off still pending; tap cancels the transition");
             cancelTransition();
         }

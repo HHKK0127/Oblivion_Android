@@ -124,9 +124,10 @@ private:
     // exit path the screen would sit black with every tap dropped (#221, #5).
     float transitionElapsed = 0.0f;
     static constexpr float TRANSITION_FADE_DURATION = 1.5f;
-    // Backstop for a hand-off that never arrives (for example a loose plugin
-    // that keeps failing the integrity walk, so the renderer keeps retrying).
-    static constexpr float TRANSITION_TIMEOUT_SECONDS = 30.0f;
+    // Upper bound on waiting for the renderer's hand-off (it waits for the ESM
+    // parse). After this the title screen cancels back to the menu, so a plugin
+    // that is never accepted cannot leave a black, input-dead screen (#5).
+    static constexpr float TRANSITION_HANDOFF_TIMEOUT_SECONDS = 30.0f;
 
     // Touch ripple effect
     static constexpr int MAX_RIPPLES = 4;
