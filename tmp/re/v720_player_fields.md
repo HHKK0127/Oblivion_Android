@@ -92,7 +92,7 @@
 ## 未確定
 
 - **U-1**: レベルアップ（`FUN_0066C3E0` ApplyLevelUp, `s58`）が `[player+0x184] -= iLevelUpSkillCount` する**正確な site**。全走査の書き込み site（add/mov）に `sub [..+0x184]` が出ない（computed base 経由の可能性）`[部分確定]`。
-- **U-2**: `+0x1DC` の型（byte フラグ vs dword union）。`0x50D2B1`/`0x5C2A01` は byte、他オブジェクトの site は dword `=0` `[部分確定]`。
+- **U-2（解消・byte 確定）**: **`[player+0x1DC]` は byte**（`0x50D2B1 mov byte ptr [ecx+0x1DC], 1` / `0x5C2A01 mov byte ptr [edx+0x1DC], 0`）。他オブジェクトの `mov dword ptr [..+0x1dc], 0` site は**別オブジェクト**（§4）で player フィールドではない。→ U から除外。
 - **U-3**: `[player+0x1DC]` の player-base 読み手の完全列挙（sleep 経路は `[部分確定]`）。
 - **U-4**: `FUN_0050D020` の正式名（v406 は advance 系と推定）`[未確定]`。
 
