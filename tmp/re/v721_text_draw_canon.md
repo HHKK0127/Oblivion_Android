@@ -668,7 +668,7 @@
 - **tail（合流 `0x592933`/`0x592947`）**: **`0xFCB` ← `f2i(0xFD4)`**（`0x592933 fild [E−0x9C]`→`0x59293D push 0xFCB`）、**`0xFCA` ← E−0x8C**（`0x592947 fild [E−0x8C]`→`0x592951 push 0xFCA`）。trait 名（v733/`trait_names.tsv`）: **`0xFCB`=width / `0xFCA`=height / `0xFEF`=pagecount（`0x5928FE push 0xFEF`）**。両分岐共通で**ゲート無し**。`[確定(命令)]`
 - **分岐条件の意味（v741）**: `0xFD8` = **`ishtml`**（`0x58AB3E`）。`0x5924A3 fcomp [0xA2FAA8]`（=0.0）で `[esp+0x17] = (ishtml > 0)`。font 表 `+0x14` = byte フラグ（v724、init 0）。→ **分岐 B = 「ishtml>0 または fontflag!=0」＝計測せず宣言値採用**。`0x578C10` は **常に AL=1**（`0x578CBD ret 0x10`、`0x578CA8 mov al,1`）→ 早期終了は **死コード**（分岐 B は常に tail へ）。`[確定(命令)]`
 - **正規化は非対称（v741）**: `E−0x8C`（height）の 0→INT_MAX は**分岐 B のみ**。`E−0x9C`（width）の <1→aspect 再計算（`0x592680`→`0x57D7A0`）は**分岐前**で両分岐。→ **分岐 B では `0xFD4` slot が `>=1` のとき生値のまま `0xFCB`（width）に入る**。`[確定(命令)]`
-- **`0x58CEB0` = 素の SetFloat**（trait,float / `ret 8`）。内部 `0x58CA00` は**変更検出のみで clamp 無し**（`fucompp`＋`fstp [esi+4]`、min/max 比較なし）。既存裁定の "UpdateFloat" 呼称は本体と不整合。`[確定(命令)]`
+- **`0x58CEB0` = SetFloat ラッパ**（trait,float / `ret 8`）。内部 `0x58CA00` は **clamp 無し**（min/max 比較なし）だが、**`fucompp` で既存値と比較し、差分時のみ `+0x1a` に modified フラグを立てる**（`0x58CA06 c6 46 1a 01`）。旧記述「既存値 read 無しの素の SetFloat」は `[確定(命令)(negative)]` 撤回。`[確定(命令)]`（clamp 無し）、`[部分確定]`（`+0x1a` 読み手は未特定）
 
 ### B-5 未確定の持ち越し（1 箇所）
 
@@ -684,7 +684,9 @@
   - **通常経路（分岐 A、`0x576670` を呼ぶ）**: `0xFCA` ← **layout 高さ**（ctor+0xc の writeback `0x576743`）。`0xFD5` は不関与。
   - **layout スキップ経路（分岐 B）**: `0xFCA` ← **`f2i(0xFD5)`（0→INT_MAX）**。
   - `0xFCB` ← `f2i(0xFD4)`（両経路共通・無条件）。
-  - **正規化は非対称**: height（E−0x8C）の 0→INT_MAX は分岐 B のみ。width（E−0x9C）の <1→aspect は分岐前（両分岐）。→ **分岐 B では `0xFD4` slot が生値のまま `0xFCB`（width）に入る**（`0xFD4 < 1` のときは aspect 値）。
+  - **正規化は非対称**: height（E−0x8C）の 0→INT_MAX は分岐 B のみ。width（E−0x9C）の <1→aspect（`0x592680`→`0x57D7A0`＝`0xb06c4c/0xb06c50×960`）は分岐前（両分岐）。
+  - → **分岐 B では `0xFD4` slot が `>=1` のとき生値のまま `0xFCB`（width）に入る**（`0xFD4 < 1` のときは aspect 由来の幅スケール）。
+  - **`0x58CEB0` 相当は差分時のみ modified を立てる**（`fucompp` 比較、clamp 無し）。
   - → **`wraplimit` が高さとして効くのは「layout をスキップする条件（ishtml>0 または fontflag!=0）のみ」**。port は `0xFD8`(ishtml) と font フラグの 2 条件を実装する。
 - **行数制御は `0xFD6`（wraplines）のハード停止と trim のみ**。超過時は最後の改行まで逆走査して NUL で切り、残テキストは破棄。省略記号なし。
 - **`0x576A30`（font 表）は範囲チェック無し（OOB）**（v724）。port は必ず境界を入れる。

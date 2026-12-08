@@ -159,3 +159,12 @@
 - **非対称の正規化**: height(E−0x8C) の 0→INT_MAX は分岐 B のみ / width(E−0x9C) の <1→aspect（`0x592680`→`0x57D7A0`）は分岐前で両分岐。→ **分岐 B では `0xFD4` slot が `>=1` のとき `0xFCB`(width) に生値で入る**。
 - 分岐 B = 「ishtml>0 または fontflag!=0」＝計測せず宣言値（`0xFCA=height←0xFD5`）採用。canon B-4/port 改訂。
 - 未確定: font `+0x14` の writer/意味、`0x57D7A0` の定数値、`0x58CA00` 内 `0x588930`/`0x58bee0` の意味。
+
+## 追記（2026-12-08）— v742（残り 3 穴）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v742 | `v742_residuals.md` | `0xB3A6BC` アクセスは 5 件のみ（getter load/store `0x576A51/7B/92`、cleanup `0x577270/8B`）→ グローバル経由の `[+0x14]` writer は **0 件**。`0xa68d70`=960.0 / `0xa688a8`=float 1280.0 / `0xa688a0`=1280.0。`0x57D7A0()=0xb06c4c/0xb06c50×960`（順序なし 1280）。`0x588930`=リスト破棄（unlink+free）/ `0x58BEE0`=型(`+0x18`)/値(`+4`) の変更適用 dispatcher。`+0x1a` 読み手は offset 非一意（166 件）で未特定。writer=`0x58CA06`(1)/`0x58CA88`(0)。 |
+
+- **canon 訂正**: `0x58CEB0`/`0x58CA00` を「clamp 無し／既存値比較で modified(`+0x1a`) を立てる」に。旧「素の SetFloat、既存値 read 無し」を `[確定(命令)(negative)]` 撤回。port に「差分時のみ modified」を追記。
+- 未確定: font `+0x14` writer/意味、`0x57D7A0` の px 妥当性、`0x58BEE0` の引数 1、`+0x1a` 読み手と commit 連携。
