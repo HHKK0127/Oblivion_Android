@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
 
+## 2026-12-08 (2) — #236 ペイロード・オラクル第2増分 / UI widget テスト / docs
+
+- **裁定**: `#16` は `v719` で class（CharactergenClass 0x230E6）比較へ（設計メモ追記、コードは凍結）。`#20` は `v709` で「`[0xB39440]` の書き手 0 件 → port の空文字代用は canon の可能性が高い」を設計メモに。`#237`（disablefade のフェード除外と `_mouseover_any` 供給、v690 根拠）を低優先で起票。`#236` は索引が決定的なので ordinal.h を導入しない決定。
+- **反映**: `#236` 第2増分で `RigidBodyInfo` の欠落 5 フィールド（collision_response / linear_damping / angular_damping / max_linear_velocity / max_angular_velocity）を Rust→FFI→C++→orig の 4 箇所に追加し dump。サイズ assert を 3 箇所更新（nif_rigid_body 100→120、nif_collision_object 224→240(64)/188→208(32)、shape offset 128）。`.gitignore` の fixture ESM whitelist を `!docs/evidence/*/fixture*.esm` へ。`docs/chargen_ui_spec.md` に v714–v719 転記。`docs/evidence/234/README.md` 索引。`docs/agent/parallel_work.md` にレーン分担。
+- **実装**: `UISliderTests` 5 / `UIToggleTests` 2 を host suite へ追加（ui_widget_tests）。
+- **検証**: `cargo test --workspace` 全緑（nif-core 46 passed）、`c_abi_check` 全 assertion pass、`nif_oracle_check` 104 same / 0 diff、host suite ALL GREEN（UISlider 5/5, UIToggle 2/2）、Fire HD 10 で launcher 押下 86.91%（行内）、MAG 保持 15.24%・離上後 0.00%。commit `f31e3019` / `99820234` / `62590cee` / `45c5111e` / `8dee84b5` / `21be1a98`。
+- **未確認**: `bhk*Shape` の可変長ペイロード。spell パネルは fixture ESM で 0 spells のため未取得。タブ id ログは凍結解除待ち。Echo Show 5 未接続。
+
 ## 2026-12-08 — RE v738〜v743 とレーン A〜J（10 レーン）
 
 - **裁定（分岐/0xFCA）**: v740/v741。`FUN_00592390` の `call 0x576670` 可否 = `ishtml(0xFD8)>0` または font 表 `+0x14`（実質常に 0、v743）。分岐 A（計測）= `0xFCA`←layout 高さ、分岐 B（宣言採用）= `0xFCA`←正規化 `f2i(0xFD5)`（0→INT_MAX）。`0xFCB`←`f2i(0xFD4)`（両経路・無条件、`0xFD4<1` は viewport aspect `w/h×960` 由来）。`0xFCB`=width / `0xFCA`=height / `0xFEF`=pagecount。`0x58CEB0`=clamp 無し SetFloat（差分時のみ `+0x1a` modified）。
