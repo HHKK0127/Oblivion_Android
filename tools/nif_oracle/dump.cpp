@@ -26,6 +26,53 @@ uint64_t hash_vec(const std::vector<T>& v) {
     return fnv1a(v.data(), v.size() * sizeof(T));
 }
 
+// Minimal SHA-1, used for the large variable-length payloads (#236) where the
+// first/last few elements would hide a shift in the middle. The bytes hashed are
+// the raw little-endian floats, so the digest is over what is on disk.
+std::string sha1_hex(const void* data, size_t size) {
+    const auto* p = static_cast<const unsigned char*>(data);
+    uint32_t h[5] = {0x67452301u, 0xEFCDAB89u, 0x98BADCFEu, 0x10325476u, 0xC3D2E1F0u};
+    auto rol = [](uint32_t x, int n) { return (x << n) | (x >> (32 - n)); };
+
+    std::vector<unsigned char> msg(p, p + size);
+    const uint64_t bitLen = static_cast<uint64_t>(size) * 8;
+    msg.push_back(0x80);
+    while (msg.size() % 64 != 56) msg.push_back(0x00);
+    for (int i = 7; i >= 0; --i) {
+        msg.push_back(static_cast<unsigned char>((bitLen >> (i * 8)) & 0xFF));
+    }
+
+    for (size_t off = 0; off < msg.size(); off += 64) {
+        uint32_t w[80];
+        for (int i = 0; i < 16; ++i) {
+            w[i] = (static_cast<uint32_t>(msg[off + i * 4]) << 24) |
+                   (static_cast<uint32_t>(msg[off + i * 4 + 1]) << 16) |
+                   (static_cast<uint32_t>(msg[off + i * 4 + 2]) << 8) |
+                   static_cast<uint32_t>(msg[off + i * 4 + 3]);
+        }
+        for (int i = 16; i < 80; ++i) {
+            w[i] = rol(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+        }
+        uint32_t a1 = h[0], b1 = h[1], c1 = h[2], d1 = h[3], e1 = h[4];
+        for (int i = 0; i < 80; ++i) {
+            uint32_t f, k;
+            if (i < 20)      { f = (b1 & c1) | (~b1 & d1);         k = 0x5A827999u; }
+            else if (i < 40) { f = b1 ^ c1 ^ d1;                   k = 0x6ED9EBA1u; }
+            else if (i < 60) { f = (b1 & c1) | (b1 & d1) | (c1 & d1); k = 0x8F1BBCDCu; }
+            else             { f = b1 ^ c1 ^ d1;                   k = 0xCA62C1D6u; }
+            const uint32_t tmp = rol(a1, 5) + f + e1 + k + w[i];
+            e1 = d1; d1 = c1; c1 = rol(b1, 30); b1 = a1; a1 = tmp;
+        }
+        h[0] += a1; h[1] += b1; h[2] += c1; h[3] += d1; h[4] += e1;
+    }
+
+    char out[41];
+    for (int i = 0; i < 5; ++i) {
+        snprintf(out + i * 8, 9, "%08x", h[i]);
+    }
+    return std::string(out);
+}
+
 // Floats print as their raw IEEE-754 bits. %a renders denormals and NaN
 // differently under glibc and the MSVC runtime, so the text is not portable even
 // when the value is (found on the legacy 4.0.0.2 markers, 2026-11-26).
@@ -160,6 +207,48 @@ int main(int argc, char** argv) {
                                type.empty() ? "?" : type.c_str());
                     }
                 }
+            } else if (shape.type == CollisionShapeType::ConvexHull) {
+                // bhkConvexVerticesShape: vertices and normals are two equal-count
+                // arrays, so the count is printed once. Vertices are 3 values,
+                // normals are hkVector4 (4 values). Past 32 elements only the
+                // first/last 16 are printed, plus a SHA-1 over the whole raw array
+                // so a shift in the middle still shows up (#236).
+                const size_t nv = shape.vertices.size();
+                const size_t nn = shape.normals.size();
+                printf("shape vertices=%zu normals=%zu\n", nv, nn);
+                const size_t LIMIT = 16;
+                auto emit_vertices = [&](size_t begin, size_t end) {
+                    for (size_t i = begin; i < end; ++i) {
+                        const NIFVector3& v = shape.vertices[i];
+                        printf("  vertex[%zu]=%.9g %.9g %.9g\n", i, v.x, v.y, v.z);
+                    }
+                };
+                auto emit_normals = [&](size_t begin, size_t end) {
+                    for (size_t i = begin; i < end; ++i) {
+                        const NIFVector4& n = shape.normals[i];
+                        printf("  normal[%zu]=%.9g %.9g %.9g %.9g\n", i, n.x, n.y, n.z, n.w);
+                    }
+                };
+                if (nv <= 2 * LIMIT) {
+                    emit_vertices(0, nv);
+                } else {
+                    emit_vertices(0, LIMIT);
+                    printf("  vertices_middle=%zu\n", nv - 2 * LIMIT);
+                    emit_vertices(nv - LIMIT, nv);
+                }
+                printf("shape vertices_sha1=%s\n",
+                       sha1_hex(shape.vertices.data(),
+                                shape.vertices.size() * sizeof(NIFVector3)).c_str());
+                if (nn <= 2 * LIMIT) {
+                    emit_normals(0, nn);
+                } else {
+                    emit_normals(0, LIMIT);
+                    printf("  normals_middle=%zu\n", nn - 2 * LIMIT);
+                    emit_normals(nn - LIMIT, nn);
+                }
+                printf("shape normals_sha1=%s\n",
+                       sha1_hex(shape.normals.data(),
+                                shape.normals.size() * sizeof(NIFVector4)).c_str());
             }
         } else {
             printf("collision=none\n");

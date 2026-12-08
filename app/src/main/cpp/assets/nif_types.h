@@ -241,6 +241,8 @@ struct CollisionShape {
     float radius = 0.0f;
     float height = 0.0f;
     std::vector<NIFVector3> vertices;
+    // Convex-hull normals (hkVector4, w kept). #236: the reader used to skip them.
+    std::vector<NIFVector4> normals;
     std::vector<NIFTriangle> triangles;
     std::vector<uint8_t> moppData;
     uint32_t moppDataSize = 0;

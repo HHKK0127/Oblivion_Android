@@ -24,6 +24,21 @@ bsxflags=1
   bsxflags[0]=3 (0x00000003)
 collision node_index=0(NiNode) rigid_body_index=4(bhkRigidBody) target_name=IcePad
 shape type=4
+shape vertices=4 normals=8
+  vertex[0]=-57.150692 -57.150692 0
+  vertex[1]=-57.150692 57.150692 0
+  vertex[2]=57.150692 -57.150692 0
+  vertex[3]=57.150692 57.150692 0
+shape vertices_sha1=8625931aee4679dae66802a74e9ae5fb94c7682c
+  normal[0]=-1 -0 -0 -57.150692
+  normal[1]=-0.707106769 -0.707106769 -0 -0
+  normal[2]=-0 -1 -0 -57.150692
+  normal[3]=-0 -0 -1 -0
+  normal[4]=0 -0 1 -0
+  normal[5]=0 1 0 -57.150692
+  normal[6]=0.707106769 0.707106769 0 -0
+  normal[7]=1 -0 -0 -57.150692
+shape normals_sha1=071e06f0b3b053c2b09c9ad295cf3a8cdcd805a8
 rigid_body mass=0 friction=0.100000001 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

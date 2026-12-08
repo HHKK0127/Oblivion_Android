@@ -34,6 +34,23 @@ bsxflags=1
   bsxflags[0]=11 (0x0000000B)
 collision node_index=14(NiNode) rigid_body_index=17(bhkRigidBody) target_name=none
 shape type=4
+shape vertices=8 normals=6
+  vertex[0]=-34.467144 -34.2751007 3.54199409
+  vertex[1]=-34.467144 -34.2750969 -127.586411
+  vertex[2]=-34.467144 34.4893723 -127.586411
+  vertex[3]=-34.467144 34.4893723 3.54199362
+  vertex[4]=34.289196 -34.2751083 3.5419898
+  vertex[5]=34.289196 -34.2751045 -127.586411
+  vertex[6]=34.289196 34.4893684 -127.586411
+  vertex[7]=34.289196 34.4893684 3.54198909
+shape vertices_sha1=2b900579e35b0aed0f261ba142031b7d8049758d
+  normal[0]=-1 -0 -0 -34.467144
+  normal[1]=-1.1096278e-07 -1 -2.90913125e-08 -34.2751045
+  normal[2]=0 0 -1 -127.586411
+  normal[3]=5.54813901e-08 1 0 -34.4893684
+  normal[4]=6.24165608e-08 6.93435354e-09 1 -3.54199171
+  normal[5]=1 0 0 -34.289196
+shape normals_sha1=fa75f88cf560a410cdaf8dcc9d14fcd5d2c5c7d6
 rigid_body mass=0 friction=0.300000012 restitution=0.300000012
 rigid_body linear_velocity=0 0 0
 rigid_body angular_velocity=0 0 0

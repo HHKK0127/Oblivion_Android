@@ -306,6 +306,8 @@ pub struct NifShape {
     pub height: f32,
     pub vertex_count: u32,
     pub vertices: *const f32,
+    pub normal_count: u32,
+    pub normals: *const f32,
     pub triangle_count: u32,
     pub triangles: *const u16,
     pub mopp_data_size: u32,
@@ -447,16 +449,16 @@ const _: () = assert!(
 const _: () = assert!(
     size_of::<NifShape>()
         == match size_of::<*const u8>() {
-            8 => 112,
-            _ => 80,
+            8 => 128,
+            _ => 88,
         }
 );
 const _: () = assert!(offset_of!(NifShape, vertices) == 40);
 const _: () = assert!(
     size_of::<NifCollisionObject>()
         == match size_of::<*const u8>() {
-            8 => 240,
-            _ => 208,
+            8 => 256,
+            _ => 216,
         }
 );
 const _: () = assert!(offset_of!(NifCollisionObject, body) == 8);
@@ -829,6 +831,8 @@ fn build_shape(shape: &CollisionShape) -> NifShape {
         height: shape.height,
         vertex_count: shape.vertices.len() as u32,
         vertices: shape.vertices.as_ptr().cast::<f32>(),
+        normal_count: shape.normals.len() as u32,
+        normals: shape.normals.as_ptr().cast::<f32>(),
         triangle_count: shape.triangles.len() as u32,
         triangles: shape.triangles.as_ptr().cast::<u16>(),
         mopp_data_size: shape.mopp_data_size,
