@@ -363,3 +363,12 @@
 - **矛盾（要 人間裁定）**: `v723` addendum の **port 要件2「長さ軸 UV `0..1` 伸縮が原作規則」は本項の命令と一致しない**（`0x58F1AC`: `u0=cropx/filewidth`、副矩形＝**1:1**、`width=800` vs `filewidth=1024` → `0.781` で `0..1` にならない）。**バイナリ由来の挙動としては `v723` 事実7（1:1）が正**。→ v723 の要件2 を機械的に書き換えず**両論併記**で人間判断に上げる（tsumugi 起票済み）。
 - 陰性対照: region B（`0x58EEEC`、43 命令）に除算・乗算 0 件。角で `0..1` を仮定すると TL(cropx=0)/TR(cropx=64) が同一 UV になり破綻。cropx は UV 段にのみ出現（matrix に cropx なし）。
 - 未確認: `[esi+0x40]` を `1.0` 以外に上書きする経路（scale 系 trait）、`[esp+NN]` 完全スロット対応（objdump 手読み）、最終 raster `0x72A0F0`（UV×行列合成）未読。
+
+## 追記（2026-12-08）— q v756（`0xFD7` pagenum consumer）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v756 | `v756_pagenum.md` | `0xFD7` の即値 site は **3 件のみ**: 登録 `0x58ABD7`（`push 0xA6A434`→`0x58A0A0`）/ getter `0x592482`（`0x588BD0`→`0x9828C0`, `FUN_00592390` TileText render 内, 値 `E−0x88`）/ その他 `0x58B34B`（`FUN_0058B2F0` の `0xFD3`〜`0xFD8` 一括分岐→`or [edi+0x2c],2`）。**ページ送り比較ロジック = 0**（`[確定(命令)(negative)]`）。値は layout node（vtable `0xA68A70`）`+0x18` に入り、唯一の読み `0x578B7A mov ecx,[ebp+0x18]` で**デクリメント付きスキップカウンタ**（next リンクを pagenum 回たどる索引）。分岐 A では pagenum 破棄（`E−0x88` 上書き）、分岐 B で `E−0x28` 退避→layout 段（`0x578960`）。`0xFEF`(pagecount) は render 尾 `0x5928FE push 0xFEF`→`0x59290D SetFloat` の**出力**。両者比較命令なし。 |
+
+- 陰性対照: render の push 列（`0xFD4`/`0xFD5`/`0xFD6`/`0xFD1`/`0xFD7`/`0xFD8`）は各 1・混在なし。`xrefs`(32-bit incomplete) は根拠にしていない。
+- 未確認: node+0x18 スキップの到達性 `[部分確定]`（gate 充填経路未追跡）、vtable `0xA68A70` クラス名、pagecount(0xFEF) の出所（v758 領域）。
