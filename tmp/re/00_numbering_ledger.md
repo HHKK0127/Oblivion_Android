@@ -184,3 +184,20 @@
 | v731/v732 | `v731_changecheck_guard.md` | v731 `FUN_005C28F0` の変化ガード `0x5C2986 je 0x5C2ABC`。比較 = `[0xB37D00]`（CharactergenClass）vs `[[g_thePlayer→vfunc_170()+0x104]+0xC]`（`0x5C2983`）。不変時は **revert 塊（`0x5C29F1/0x5C2A01` の `[player+0x184]/[player+0x1DC]=0` 含む）を飛ばすだけで早期 return せず**、`0x5222D0`（class 再適用）と共通尾 `0x5C2AC5` は両枝実行。`[player+0x184]/[player+0x1DC]` は読取 0・書 2。v732 `[0xB37D00]` 参照 7 件 = 値読取 5（`FUN_0051C090`/`0x5222D0`/`0x5C28F0`/`FUN_00662750`/`FUN_00663C50`）＋ addr 2（init/dtor）、書 0。不一致でメッセージ無し。port 差分: `chargen_commit.cpp:40` の `player.raceFormID`（race=0 参照）→ class-vs-CharactergenClass。 |
 
 - 未確認: `FUN_005222D0` の `[esp+0x6]` フラグ消費、port `Player` の class formID フィールド名。
+
+## 追記（2026-12-08）— レーン F/G/H（v726/v727/v729-v730）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v726 | `v726_race_strings.md` | ESM md5 `1d276c84cbefb66cb420150801f49f3d`。RACE 総数 15。**FULL 14/15**（欠落= `0x000019` VampireRace、空 0）。consumer `0x5C80EE` が `[TESRace+0x1C]`（TESFullName BSString）を `0xFB4` へ SetString（builder `0x5CA010`→`0x5CBC8F call 0x5C7BA0`）。**DESC 15/15**（空 5、本文 10=playable 10）。consumer `0x5C81E5`（'DESC'）。改行 `0x0D0A` 2 件のみ。 |
+| v727 | `v727_loadingmenu.md` | LoadingMenu XML=`Data\Menus\loading_menu.xml`（`0x5ADD2D push 0xa69b6c`→`0x590420`）。user3 writer=`0x5ADA89`(`0x58CEB0`) / user2=`0x5AD906`(`0x58CED0`) / **user4 writer なし**。供給=`0x5ADEC0`（`0x57B97F`）→`0x5AD980` が `GetTickCount` 差分 1% 追従（タイマ駆動）。開=`0x40DF10`(`0xB3B72A`、set `0x5D69CA` SleepWaitMenu)→`0x440AF0(1,1,0)`。**回転アイコンなし**（negative）。 |
+| v729/v730 | `v729_random_reset.md` | Random/Reset = runtime id **227**（`0x5CA7F5`）/ **228**（`0x5CA839`）、XML は template 101 のみ。発火=**UP（`FUN_004031E0(0,2)`、v701 整合）**。Random: `RaceSexMenu[+0x880]`(age)/`[+0x884]`(complexion)＋trait `0xFB1`、乱数源=CRT `rand()`（`0x47DF80`、raw `rand()/32767*50+15`∈[15,65]）。Reset: actor 既定テンプレ `0x5528F0`→`0x552880` 0.0 上書き（実効 raw 0.0）。**両本体は commit `0x5C28F0` を呼ばない**（negative）。新規 V-729-1（Random=全スライダーは未裏付け、[部分確定]）。 |
+
+## 追記（2026-12-08）— v743（font +0x14 / +0x1a / 0x58BEE0 / 0x57D7A0）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v743 | `v743_fontflag_mod1a.md` | `call 0x576a30`=27（全て戻りポインタを読むだけ、`[table+0x14]` を書く site **0 件**）。`0x576A7B`/`0x576A92` は **global ポインタ代入**（`+0x14` ではない）。ctor `0x576420` が `0x576556` で `+0x14=0` 初期化。→ **`+0x14` 非 0 writer なし（実質常に 0）**。trait slot `+0x1a` の読み手=`0x588BAC`（`0x588B80` Has/set 判定 `modified||value!=0`）。`0x58BEE0` 引数=bool（1=適用/0=解除）。`0x57D7A0` 呼び出し元 38（汎用寸法ヘルパ）。 |
+
+- **統合**: `+0x1a` は trait set-flag（`0x588B80` が消費）で **commit `0x5C28F0` と独立** → v731 は独立に閉じる。分岐 B は実質 `ishtml>0` のみで決まる（`+0x14` 常に 0）。
+- 未確認: font `+0x14` の非 0 経路、`0x58BEE0` 内部の arg 0/1 動作、`0x57D7A0` の px 単位整合。
