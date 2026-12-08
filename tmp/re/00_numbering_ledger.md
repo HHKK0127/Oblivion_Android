@@ -326,3 +326,12 @@
 - **`#16` への含意**: commit ガードは「NPC の class formID `[[npcBase+0x104]+0xC]`」対「INI `iClassCharactgenClass`」。actor class 経路=`[[npcBase+0x104]+0xC]`。
 - 陰性対照: 5 site の相手は同一 1 種（ばらばらでない）。commit が設定値を書き戻す経路は無い（`[確定(命令)(negative)]`）。
 - 未確認: `0x522303 cmp [edi+0xc],0x7` の意味、`0x5E3320` の `vfunc_0x170` 名、`0x419A70` の他呼び元。
+
+## 追記（2026-12-08）— item6（v754, 派生値再計算の発火）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v754 | `v754_derived_recalc.md` | HP 計算 = `FUN_00548020`（`FILD [esp+8]; FMUL [0xB37720]=2.0`）。再計算本体 = `FUN_005222D0`（呼び元 **8 件**）。**発火 = 確定時（commit / Yes cb）**、slider handler `0x5C3BE0` と click handler `0x5CC200` は 8 件に**不在**。別枠: **load**=`0x447300` sweep（param0, derived 書込）/ **commit**=`FUN_005C28F0`・`0x596A00`（ClassMenu cb, param1）/ **levelup**=`FUN_0066C200`→`FUN_00519C50`（`FUN_005222D0` 非経由）。属性 8＋skill 21 は常時、derived 3 値は `param_2==0` のみ（`0x522684 cmp [esp+0x30],0`）。**ATTR デルタ→再計算は跨ぎ**（再計算は属性 byte を読むだけ）。 |
+
+- 陰性対照: 8 件網羅（`0x5222D0` のデータ間接呼び=0）、`param_2` 差分実在、slider 経路なし。
+- 未確認: `0x523F40` 正式名、RACE ATTR デルタ**適用** site、`FUN_0066C200`/`FUN_00519C10` identity、`[player+0x84]` の種別、Ghidra と objdump の境界差 4 箇所（`0x50AAA0`/`0x50C6E0`/`0x523F40`/`0x596A00`、objdump を正とした）。
