@@ -97,3 +97,13 @@
 
 - 作業ディレクトリ: probe は `D:\re\`（`v733_probe2..5.py` / `v734_probe1..2.py`、`trait_names.tsv`）。裁定は `tmp/re/`。
 - `trait_names.tsv` は `D:\re\` に置いた作業物で、リポジトリには含めない（PROBE/抽出物の置き場ルール）。
+
+## 追記（2026-12-08）— v735
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v735 | `v735_depth_and_fields.md` | A-8 訂正（depth 化）。`0x59272A` の 3 store は `edi+0x54`=座標A / **`edi+0x58`=GetFloat(0xFAB)×-0.008（変換後深度）** / `edi+0x5c`=座標B。`0x576670` 既定 `+0x54=0/+0x58=0/+0x5c=縦オフセット`。`-0.008`(0xA68FD0) は 8 site 共通の depth→座標スケール、0x57E7C0 で viewport 次元（0xb06c4c/50）へ。`0x588D90`=親鎖(+0x10)を `locus(0xFA6)==2.0` ゲートで depth 累積、`0x589390`=親鎖をルート直下まで遡る **locus 鎖末端**（最深子ではない）。B-1d: `0x5763CA` の `ebx`=ctor（arg3 先ではない）→ 0xFD5 は writeback 1 回の純出力 |
+
+- v721 側に「第四次 追補 v735」を追記し、A-8-1 の「0xFAB=水平オフセット」を `[確定(命令)(negative)]` 撤回。`0x589390` の「最深子」を「locus 鎖末端」に訂正。C-0 の表題を「0xFAB(depth) の適用点」に変更（`tmp/re/v721_text_draw_canon.md`）。
+- tsumugi `#227` に v735 訂正 note（version 12）。
+- 未確認: `+0x54/+0x5c` の軸名（x/y）、`A`/`B` の render ローカル供給元（E−0x5C / E−0x70）、`0xb06c4c/50` の直接ラベル。B-2 以降は未着手。
