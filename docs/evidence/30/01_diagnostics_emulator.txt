@@ -1,0 +1,15 @@
+2026-12-08 emulator-5554 (API 34). APK built 11:32:28, 4b5a6372653208772b53acb8d201ab40d83fe0480bbaf302475efb19ab3d68c3
+
+$ adb -s emulator-5554 logcat -d | grep -E 'Title video (info|error|position)|Title background playing'
+12-08 02:33:18.723 16378 16378 I GameRenderer: Title video position: 0ms / 13947ms (playing=true)
+12-08 02:33:19.418 16378 16378 I GameRenderer: Title video info: what=3 extra=0 (VIDEO_RENDERING_START=3)
+12-08 02:33:19.727 16378 16378 I GameRenderer: Title video position: 315ms / 13947ms (playing=true)
+12-08 02:33:20.780 16378 16378 I GameRenderer: Title video position: 1342ms / 13947ms (playing=true)
+12-08 02:33:34.994 16378 16378 I GameRenderer: Title background playing: /storage/emulated/0/Android/data/com.example.oblivion/files/oblivion_assets/videos/map_loop.mp4
+12-08 02:33:35.038 16378 16378 I GameRenderer: Title video position: 0ms / 25025ms (playing=true)
+12-08 02:33:35.807 16378 16378 I GameRenderer: Title video info: what=3 extra=0 (VIDEO_RENDERING_START=3)
+12-08 02:33:36.050 16378 16378 I GameRenderer: Title video position: 200ms / 25025ms (playing=true)
+12-08 02:33:37.085 16378 16378 I GameRenderer: Title video position: 1268ms / 25025ms (playing=true)
+
+# info what=3 is MEDIA_INFO_VIDEO_RENDERING_START; the position samples
+# are 0 / ~1 s / ~2 s and increase, so the decoder is advancing.

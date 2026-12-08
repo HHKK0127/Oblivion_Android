@@ -1,0 +1,9 @@
+2026-12-08 mp4 box parse (no ffprobe in this WSL; avcC read directly).
+
+map_loop.mp4            1280x720  avcC=(configurationVersion=1, AVCProfileIndication=100, profile_compatibility=0, AVCLevelIndication=31)
+oblivion_iv_logo.mp4    1280x720  avcC=(1, 100, 0, 31)
+
+AVCProfileIndication 100 = High profile, level 3.1.
+Both clips are High profile. They play on the two devices checked, but a device
+with a High-profile-limited decoder would fail; keep as a known risk, not proven
+cause of #30.
