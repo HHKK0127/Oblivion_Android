@@ -344,3 +344,12 @@
 
 - 陰性対照: CInfo を 196B 固定にすると block27 = 240B・`trailer at 2090` 非着地（168B を裏取り）。20.0.0.4 は解決（一律故障でない）。
 - 未確認: 168B CInfo 末尾 16B の内訳（`70 3f` が範囲外）、`2010`/`2014` の 212B は算出のみ未バイト検証、10.0.1.0 の剛体付き検体は 41 件中 3 件のみ walk 成功。
+
+## 追記（2026-12-08）— q v757（`0xFCA`/`0xFCB` の後読み消費者）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v757 | `v757_fc_fca_readback.md` | `push 0xFCA`=73 / `push 0xFCB`=57 件（全文）。call 先分類: GetFloat `0x588BD0`=83 / SetFloat `0x58CEB0`=41 / trait 名登録 `0x58A0A0`=2 / `0x57D300`(SetFloat write)=4。**読み手=83 site / 37 関数**（`0xFCA` 49＋`0xFCB` 34）。用途 3 系: スクロール範囲（`fca` を分母に `fdivr`・[0,1] clamp→`0xFB3`/`0xFB7`）**10** / 兄弟・親サイズ伝播・マージン控除 **20**（`0x597D00`/`0x5A9C40`/`0x5B1660` は v721 の justify==2 consumer）/ 自矩形・scale **6**（`0x591DC0`=RECT / `0x592A70`=WINDOW render）/ measure 積算 `0x58E870` 1。writer=`FUN_00592390`（TileText render）末尾 `0x59293D`/`0x592951`、**自己読み 0**。`[確定(命令)(negative)]` |
+
+- port 要件: `0xFCA`/`0xFCB` は **per-element 公開 trait として状態保持必須**（write 側も TEXT 以外に 42 site）。writer は計測結果を自身へ書き戻すのみで同一呼び出し内に自己消費なし、layout/scroll 消費者が後段で読む構造。
+- 未確認: 同一フレーム/次フレーム（vtable dispatch で走査順が静的解析に出ず**断定不可**。推定: container/scroll=次フレーム / 後続兄弟=同一フレーム）、site ごとの読取元が TileText か、`0x5B0E70`/`0x5BACB0` の用途。
