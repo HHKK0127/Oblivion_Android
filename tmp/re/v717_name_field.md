@@ -29,6 +29,7 @@
   ```
   → **受理条件 = `width(str) <= editor+0xC`**。
 - `editor+0xC` = `f2i(GetFloat(race_name, 0xFD4=wrapwidth)) − 5` = **425 − 5 = 420 px**（spec §428、`FUN_00583dd0`）。XML に **`maxlength` は無い**。→ **文字数上限は無く、描画幅 420 px が実効上限**。
+- **幅 420 = テキスト fit 述語と同値の共有**: `v679`（wrap 規則）の **fit 述語 `FUN_0057de00` が使う `renderer+0xc` = 420（= `wrapwidth` 425 − 5）** と、名前欄の `editor+0xC` = 420 は**同じ値**。→ 名前欄の入力 clamp と `<text>` の折返し/fit は**同じ「wrapwidth − 5」幅を共有**する（片方だけ変えると不整合）。`[確定(命令)]`
 - **Done 検証（`0x5CCA77`）に幅チェックは無い**（幅 clamp は入力時のみ）。`[確定(命令)]`
 
 ### 3. カーソル（caret）= **`0x7F`** `[確定(命令)]`
