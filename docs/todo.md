@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 19a17d46f1e501843dbd64f6ffdde41c412e72aa -->
+<!-- hash: 67ab17f5934c73e464679603bb8633c2fa26050a -->
 
 ## todo
 
@@ -85,6 +85,8 @@
 - [ ] `#224.001` TRANSITIONING の状態機械を純関数化して host テストで回す（#5 の残件）
 - [ ] `    #227` メニュー文字描画の正典（TileText 経路）の残点と、#137 非再現の確認
   > v664（label color/scale）と v566（左上ブロックの描画源＝characterCreationUI->render()）を前提に、**文字が実際にどう描かれるか**の未取得分を確定する。  未取得（列挙）: - フォント解決: XML の `<font>` 番号 → TileText が使うフォント（割当関数・サイズ・GMST/INI 指定） - `justify 0` の実挙動 - 描画順: TileText が menu の描画バッチでどの順に描かれるか  加えて: - **#137 の左上彩色ブロックが現行ビルドで再現しない**ことの確認（v566 mechanism は実測で反証済み） - 再現した場合の git bisect（#137 起票以降の変更）  関連: #217 / #137。出発点: tmp/re/v704_duplicate_triage.md（#034 の残項目切り出し）。
+- [ ] `    #228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
+  > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
 - [ ] `    #229` toggle のタップ発火と slider のタップを UP に寄せる（ドラッグ追従は除く）
   > #225 でタブ/Done のボタンは UP 発火にしたが、toggle のタップ発火と slider のタップは今も DOWN 発火で中途半端。原作は同じ clicked (0xfe1) なので UP に寄せる（slider のドラッグ追従は DOWN のまま）。  対象: renderer.cpp の `cycleRaceFromTap` / `stepToggleFromTap` 呼出（DOWN ブロック）、race_sex_panel.cpp の該当メソッド。  規則: 離上が同じ行内のときだけ 1 step（行外離しは不発）。ドラッグ追従（slider）は DOWN のまま。  関連: #225 / #234。原作の UP 発火根拠: tmp/re/v701_click_timing.md（0x5823B1/0x58251B, mode2=just-released）。
 - [ ] `    #230` 押下中にポインタが行外へ出ても marker が残る（位置ベースでない）
@@ -477,8 +479,6 @@
   > #234 ③ の押下マーカー検証（2026-12-07）で判明。renderer.cpp:8467 が DOWN(action==0) で handleClick を呼び、FAMILY 行が即ページ変更 → タブは DOWN で隠れるため marker が原理的に見えない。原作は clicked(0xfe1) が離上系（tmp/re/v686_button_feedback.md §d）。起票元: #234 ③。
 - [ ] `    #226` test hook - replace the const_cast probe with a real seam once the
   - app/src/main/cpp/tests/race_sex_panel_tests.cpp:373
-- [ ] `    #228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
-  > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
 - [ ] `    #233` 【作製・高優先】タイトルメニューの描画位置とヒット矩形が 124 px ずれ、文字タップが効かない
   > 2026-12-07 emulator-5554 (1920x1200, 240dpi) で再現。#18 のエミュレータ検証中に発見。logcat: `Menu hit rect [0] 'Continue': x=[436.8..625.5] y=[916.1..970.1]` に対し、描画は y≈792（screenshot docs/evidence/18/07_title_menu_drawn_row.png）。y=792 のタップは `Menu touch DOWN at (620.0, 792.0)` まで出るが selectedIndex が変わらず、y=943 のタップで `Menu selection: New Game`。title_screen.cpp は本チケットの範囲でのみ触る（#18 では未変更）。
 

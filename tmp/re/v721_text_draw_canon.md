@@ -216,6 +216,77 @@
 ### port 対応
 - → **`==2→center` は text render 経路（`FUN_00576670`）で成立**。他 3 関数の `==2` は **`0xFAB` の意味が決まるまで [未確定]**（中央寄せの別実装 or 別用途）。t#227 の降格は維持。
 
+## 第三次 追補 A-8（`0xFAB` の正体・A-6 [未確定] の決着）`[確定(命令)]`／一部 `[部分確定]`
+
+### 事実
+- setter 同定: `0x58CEB0` = **SetFloat**（`mov eax,[esp+4]`=trait; `call 0x58B220`(trait 取得); `fld dword [esp+8]`(float 値)→`fstp`）。`0x58CED0` = **SetInt/Ptr**（`mov ecx,[esp+8]`(整数値)→`call 0x58CA50`）。生バイト `0x58CEB0 8b 44 24 04 / 0x58CEBE d9 44 24 08`。
+- `push 0xFAB`（`68 ab 0f 00 00`）は `.text` に **85 site**: 直後 `call 0x588BD0`(read)=**15**、直後 `call 0x58CEB0`(write)=**70**、その他 0（probe9 全列挙）。
+- **render の read**（`0x59272A`、`FUN_00592390`、layout `0x576670` 直後）:
+  ```
+  00592714 call 0x576670            ; layout → edi
+  0059271b mov ecx,[edi+0x54] ; mov [esi+0x44],ecx
+  00592721 mov edx,[edi+0x58] ; mov [esi+0x48],edx
+  00592727 mov eax,[edi+0x5c] ; mov [esi+0x4c],eax
+  0059272a push 0xfab ; mov ecx,esi ; call 0x588bd0 ; fmul qword [0xA68FD0] ; fstp [esp+0x3c]
+  ...  0059276f mov [edi+0x5c],eax   (等: edi+0x54/58/5c へ書き戻し)
+  ```
+  → **render は 0xFAB を読み、`×(double)0xA68FD0` してテキスト幾何（`edi+0x54/58/5c`）へ書き戻す**。`0xA68FD0`(8B)=`00 00 00 e0 4d 62 80 bf`=**double `-0.008`**。
+- `0x588D90`（`sub esp,8`）= **0xFAB 累積 getter**: `acc = this.0xFAB`（`0x588D95 push 0xFAB; call 0x588BD0`→`fstp [esp+8]`）→ 子リスト `[esi+0x10]` を `[edx+0x18]==0xFA6`（`0x588DCA cmp cx,0xfa6`）で探索。node 値 `==2.0`（`fcomp [0xA379B4]`）なら別枝、否なら `0x582160` 経由で `0xFAB` node を探し `acc` に加算（`0x588E33 fadd dword [esp+8]`）。`0x588E46 fld [esp+8]` で返す。
+- `0x589390` = **最深子タイル取得**（`ecx`→`[eax+0x10]` を子が尽きるまで下降、`ret`）。
+- 3 consumer の FPU 順（`0x597DCC`〜`0x597E0A`、生バイト付き）:
+  ```
+  00597dcc fldz ; fstp [esp+0x20]                       [d9 ee / dd 5c 24 20]
+  00597dd4 call 0x588d90            ; X = acc(this)
+  00597dd9 fsub qword [0xA2FAA0]                        [dc 25 a0 fa a2 00]  ; X - 0.5
+  00597de2 fstp qword [esp+0x18]                        [dd 5c 24 18]
+  00597de6 call 0x589390            ; -> 最深子
+  00597ded call 0x588d90            ; Y = acc(最深子)
+  00597df2 fsubr qword [esp+0x18]                       [dc 6c 24 18]  ; (X-0.5) - Y
+  00597e05 push 0xFAB ; call 0x58CEB0                   ; [esi+0x34].0xFAB = (X-0.5)-Y
+  00597e1b push 0xFCB ; call 0x58CEB0                   ; width 設定（0xFAB の「後」）
+  ```
+- `0xFA6` の名前: `FUN_0058a1c0` に `push 0xFA6` は無い → **[未確定]**（未登録）。`0xFA6` は `0x588D90` 内の `==2.0` ゲート付き内部マーカー。
+
+### 判定
+- **A-8-1**: render は 0xFAB を読み `×(double)-0.008` してテキスト幾何へ書き戻す → **0xFAB は水平オフセット量（テキスト幾何が消費）**。`[確定(命令)]`（幾何の消費。x そのものかは [部分確定]）
+- **A-8-2**: `fsubr`（`dc 6c 24 18`）= `st0 = [esp+0x18] - st0 = (X-0.5) - Y`。**`0.0-(X-0.5)` 型の反転ではない**。`[確定(命令)]`
+- **A-8-3**: store 先は **子タイル `[esi+0x34]`** の 0xFAB（setter 第1引数=0xFAB）。`[確定(命令)]`
+- **A-8-4**: `0xFA6` の名前 = **[未確定]**。
+- **A-8-5**: 順序 = **0xFAB（`0x597E05`）→ 0xFCB（`0x597E1B`）**。`[確定(命令)]`
+- **A-8 決着**: 3 consumer が 0xFAB に書く値は `(acc(this) - 0.5) - acc(最深子)`。**width / (width/2) を含まない**（`0.5` は定数、`fdiv`/`/2` 無し）。→ **「同じ中央寄せの trait 経由実装」は [確定負]**。3 consumer の `==2` 分岐は **`FUN_00576670` の half-width 中央寄せとは別機構（tile 連鎖のオフセット差）**。**A-6 の [未確定] はここで close**。`[部分確定]`（`0xFA6` の意味が未確定のため完全確定にはしない）。
+
+### port 対応
+- port の `==2→center` は **text render 経路（`FUN_00576670`=`-(width/2)`）で成立**。他 3 consumer はオフセット差（幅を使わない）なので `setJustify(center)` と同一視しない。→ t#227 の `==2→center`（text 経路限定）を維持。`0xFAB` は port の layout 出力→描画の水平オフセットに相当。
+
+## 第三次 追補 B-1a（`0x575610` ctor 全文）`[確定(命令)]`／型の一部 `[未確定]`
+
+### 事実
+- 全 bytes `0x575610`〜`0x575693 ret 0x14`（probe11）。SEH プロローグ後 esp0 で **5 引数** = `[esp0+0x20]`(arg1)/`+0x24`(arg2)/`+0x28`(arg3)/`+0x2c`(arg4)/`+0x30`(arg5,byte)。
+- ストア先（this=`ecx`→`esi`）:
+  - `[esi]`=0（`0x57563b mov [esi],edi`）
+  - `[esi+4]`=0 word（`0x57563d 66 89 7e 04`）, `[esi+6]`=0 word（`0x575641 66 89 7e 06`）
+  - `[esi+8]`=arg1（`0x575666 89 46 08`）
+  - `[esi+0xc]`=arg2（`0x57566d 89 4e 0c`）
+  - `[esi+0x10]`=arg3（`0x575677 89 56 10`）
+  - `[esi+0x14]`=arg4（`0x575674 89 46 14`）
+  - `[esi+0x18]`=0（`0x57567a 89 7e 18`）
+  - `[esi+0x1c]`=arg5 byte（`0x57567d 88 4e 1c`）
+  - `[esi+0x20]`=0（`0x57564f`）, `[esi+0x24]`=0（`0x575652`）
+- 内部呼び出し `0x575655 call 0x4028d0`（arg0=`0xA2F7EC`, arg1=0, ecx=this）。`0x4028d0` = **BSStringT 風 assign**（`ecx`=dest、`ebp`=src を strlen、`[edi]`=buffer/`[edi+6]`=word len）。`0xA2F7EC`=`"MemoryHeap::MemoryProblem"`。→ this 先頭にデバッグ文字列を代入。
+- `ret 0x14`（`c2 14 00`, `0x575693`）= **5 引数の後始末**。
+
+### 判定
+- **引数→フィールド（直接）**: arg1→+8 / arg2→+0xc / arg3→+0x10 / arg4→+0x14 / arg5→+0x1c。**全て「そのままストア」＝演算なし**。`[確定(命令)]`
+- **定数/ゼロ**: +0 / +4(w) / +6(w) / +0x18 / +0x20 / +0x24 = 0。`[確定(命令)]`
+- **型**: arg5 = **byte**（`mov cl,[esp+0x30]; mov [esi+0x1c],cl`）＝フラグ/bool 系 `[部分確定]`。arg1〜arg4 = dword。**int か float ビットかは `0x575B40` の消費者で確定するまで [未確定]**。
+- **`+0x14` 帰属 = 決着**: ctor 範囲内の正規フィールド（`0x575674` で書き込み）。`ret 0x14` は引数後始末でサイズではない。`[確定(命令)]`
+- **派生フィールド**: 本 ctor 内に「引数を演算した」ストアは無い（arg は直接ストアのみ）。行高・累積幅などの派生は `0x575B40` 側。`[確定(命令)]`
+
+### 未確定（B-1a）
+- arg1〜arg4 の型（int / float ビット）。→ `0x575B40` の clamp 消費者で確定。
+- `[esi]` の BSStringT の用途（メモリトラッカ "MemoryHeap::MemoryProblem"）。
+- **arg1〜arg4 の型が未確定のため B-1b は保留**。
+
 ## 第三次 追補 B/C/D（未着手・次便）
 
 - B（wrap `0xFD4`/`0xFD5`/`0xFD6`）、C（描画順 `0x590580`→`0x6FF8A0`）、D（フォント表 `0x576A30`）。
