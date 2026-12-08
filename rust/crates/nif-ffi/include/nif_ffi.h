@@ -236,8 +236,8 @@ typedef struct nif_shape {
     float height;
     uint32_t vertex_count;
     const float *vertices;            /* 3 * vertex_count */
-    uint32_t normal_count;            /* convex hull only; hkVector4 */
-    const float *normals;             /* 4 * normal_count */
+    uint32_t plane_count;             /* convex hull only; hkVector4 */
+    const float *planes;              /* 4 * plane_count; xyz=normal, w=offset */
     uint32_t triangle_count;
     const uint16_t *triangles;        /* 3 * triangle_count */
     uint32_t mopp_data_size;

@@ -149,9 +149,10 @@ pub struct CollisionShape {
     pub radius: f32,
     pub height: f32,
     pub vertices: Vec<Vector3>,
-    /// Convex-hull normals as stored on disk (hkVector4, w kept). The old reader
-    /// skipped them; the oracle compares them now (#236).
-    pub normals: Vec<Vector4>,
+    /// Convex-hull planes as stored on disk (hkVector4: xyz is the face normal,
+    /// w is the plane offset — not a unit normal). The old reader skipped them;
+    /// the oracle compares them now (#236).
+    pub planes: Vec<Vector4>,
     pub triangles: Vec<[u16; 3]>,
     pub mopp_data: Vec<u8>,
     pub mopp_data_size: u32,
@@ -937,19 +938,19 @@ impl<'a> BlockReader<'a> {
             return CollisionShape::default();
         }
 
-        let num_normals = self.r.u32();
+        let num_planes = self.r.u32();
         if self.r.has_error() {
             return CollisionShape::default();
         }
-        if num_normals > MAX_CONVEX_VERTICES {
+        if num_planes > MAX_CONVEX_VERTICES {
             self.r.set_error();
             return CollisionShape::default();
         }
         // hkVector4: four f32. The w component is kept so the dump is a faithful
         // copy of the block (a shift shows up instead of being masked).
-        let mut normals = Vec::with_capacity(num_normals as usize);
-        for _ in 0..num_normals {
-            normals.push(Vector4 {
+        let mut planes = Vec::with_capacity(num_planes as usize);
+        for _ in 0..num_planes {
+            planes.push(Vector4 {
                 x: self.r.f32(),
                 y: self.r.f32(),
                 z: self.r.f32(),
@@ -964,7 +965,7 @@ impl<'a> BlockReader<'a> {
             shape_type: ShapeType::ConvexHull,
             radius,
             vertices,
-            normals,
+            planes,
             ..CollisionShape::default()
         }
     }

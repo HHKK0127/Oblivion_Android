@@ -208,14 +208,15 @@ int main(int argc, char** argv) {
                     }
                 }
             } else if (shape.type == CollisionShapeType::ConvexHull) {
-                // bhkConvexVerticesShape: vertices and normals are two equal-count
-                // arrays, so the count is printed once. Vertices are 3 values,
-                // normals are hkVector4 (4 values). Past 32 elements only the
-                // first/last 16 are printed, plus a SHA-1 over the whole raw array
-                // so a shift in the middle still shows up (#236).
+                // bhkConvexVerticesShape: vertices (3 values) and planes
+                // (hkVector4: xyz=face normal, w=offset; 4 values). The two arrays
+                // do not have to be the same length, so each count is printed.
+                // Past 32 elements only the first/last 16 are printed, plus a
+                // SHA-1 over the whole raw array so a shift in the middle still
+                // shows up (#236).
                 const size_t nv = shape.vertices.size();
-                const size_t nn = shape.normals.size();
-                printf("shape vertices=%zu normals=%zu\n", nv, nn);
+                const size_t nn = shape.planes.size();
+                printf("shape vertices=%zu planes=%zu\n", nv, nn);
                 const size_t LIMIT = 16;
                 auto emit_vertices = [&](size_t begin, size_t end) {
                     for (size_t i = begin; i < end; ++i) {
@@ -223,10 +224,10 @@ int main(int argc, char** argv) {
                         printf("  vertex[%zu]=%.9g %.9g %.9g\n", i, v.x, v.y, v.z);
                     }
                 };
-                auto emit_normals = [&](size_t begin, size_t end) {
+                auto emit_planes = [&](size_t begin, size_t end) {
                     for (size_t i = begin; i < end; ++i) {
-                        const NIFVector4& n = shape.normals[i];
-                        printf("  normal[%zu]=%.9g %.9g %.9g %.9g\n", i, n.x, n.y, n.z, n.w);
+                        const NIFVector4& n = shape.planes[i];
+                        printf("  plane[%zu]=%.9g %.9g %.9g %.9g\n", i, n.x, n.y, n.z, n.w);
                     }
                 };
                 if (nv <= 2 * LIMIT) {
@@ -240,15 +241,15 @@ int main(int argc, char** argv) {
                        sha1_hex(shape.vertices.data(),
                                 shape.vertices.size() * sizeof(NIFVector3)).c_str());
                 if (nn <= 2 * LIMIT) {
-                    emit_normals(0, nn);
+                    emit_planes(0, nn);
                 } else {
-                    emit_normals(0, LIMIT);
-                    printf("  normals_middle=%zu\n", nn - 2 * LIMIT);
-                    emit_normals(nn - LIMIT, nn);
+                    emit_planes(0, LIMIT);
+                    printf("  planes_middle=%zu\n", nn - 2 * LIMIT);
+                    emit_planes(nn - LIMIT, nn);
                 }
-                printf("shape normals_sha1=%s\n",
-                       sha1_hex(shape.normals.data(),
-                                shape.normals.size() * sizeof(NIFVector4)).c_str());
+                printf("shape planes_sha1=%s\n",
+                       sha1_hex(shape.planes.data(),
+                                shape.planes.size() * sizeof(NIFVector4)).c_str());
             }
         } else {
             printf("collision=none\n");

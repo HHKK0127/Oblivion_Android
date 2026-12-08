@@ -108,13 +108,13 @@ CollisionShape convertShape(const nif_shape& s) {
                                                 s.vertices[i * 3 + 2]));
         }
     }
-    if (s.normals && s.normal_count) {
-        shape.normals.reserve(s.normal_count);
-        for (uint32_t i = 0; i < s.normal_count; i++) {
-            shape.normals.push_back(NIFVector4(s.normals[i * 4 + 0],
-                                               s.normals[i * 4 + 1],
-                                               s.normals[i * 4 + 2],
-                                               s.normals[i * 4 + 3]));
+    if (s.planes && s.plane_count) {
+        shape.planes.reserve(s.plane_count);
+        for (uint32_t i = 0; i < s.plane_count; i++) {
+            shape.planes.push_back(NIFVector4(s.planes[i * 4 + 0],
+                                              s.planes[i * 4 + 1],
+                                              s.planes[i * 4 + 2],
+                                              s.planes[i * 4 + 3]));
         }
     }
     if (s.triangles && s.triangle_count) {

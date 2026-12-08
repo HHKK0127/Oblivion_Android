@@ -372,7 +372,7 @@ static void check_skin_and_collision_abi(void)
     CHECK(sizeof(nif_rigid_body) == 120);
     CHECK(sizeof(nif_shape) == (sizeof(void *) == 8 ? 128 : 88));
     CHECK(offsetof(nif_shape, vertices) == 40);
-    CHECK(offsetof(nif_shape, normals) == (sizeof(void *) == 8 ? 56 : 48));
+    CHECK(offsetof(nif_shape, planes) == (sizeof(void *) == 8 ? 56 : 48));
     CHECK(offsetof(nif_collision_object, body) == 8);
 
     /* NULL and misaligned out-records are rejected before anything is read. */
