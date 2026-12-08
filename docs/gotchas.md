@@ -314,18 +314,24 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
   `status` のみで `add` は無い。
 - **原因**: プラグイン `opencode-supermemory` のツールは Code Mode のカタログに露出しない
   （2026-12-03 復帰確認。`supermemory status` は `Connected: yes`）。
-- **正しい手順（書き込み）**: REST を直叩きする。
+- **正しい手順（2026-12-07 以降）**: ヘルパー `sm`（`~/.local/bin/sm`）を使う。旧 `/v3/documents`・
+  `/v4/search` は非推奨（OAuth トークンでは 401）なので、`/ns/{namespace}/...` に移行済み。
+  ```bash
+  sm search "query" -l 5            # POST /ns/{ns}/search
+  sm list --type documents          # POST /ns/{ns}/list/documents
+  sm add --file note.md --type decision --project Oblivion_Android
+  sm get <document-id>
+  sm doctor                         # 認証と namespace の疎通確認
   ```
-  POST https://api.supermemory.ai/v3/documents
-  Authorization: Bearer $SUPERMEMORY_API_KEY
-  Content-Type: application/json
-
-  { "content": "...", "containerTag": "repo_oblivion_android__4f57c0aee90cfcf6",
-    "metadata": { "type": "project-config", "sm_capture_mode": "tool" } }
-  ```
-  読みは `POST /v4/search`（body `{q, containerTag, limit, searchMode:"hybrid"}`）、一覧は
-  `POST /v3/documents/list`。`SUPERMEMORY_API_KEY` は `~/.config/opencode/opencode.jsonc` の env にあり、
-  **コミットしない**（ローテーションで腐る）。
+  namespace は git remote から自動導出（`repo_{lower(dirname)}__{sha256(lower(host/owner/repo))[:16]}`）。
+  本リポジトリは `repo_oblivion_android__4f57c0aee90cfcf6`。
+- **認証**: 2026-12-07 に OAuth へ移行。資格情報は `~/.supermemory-opencode/credentials.json`（0600、60分+refresh）。
+  `sm` 用の恒久キーは `~/.config/opencode/secrets/supermemory.env`（0600）に退避し、config には書かない。
+  `opencode.jsonc` の `env` はプラグインの `process.env` に渡らない（実測）ので、キーを置いても認証されない
+  （`~/.opencode-supermemory.log` に `not authenticated yet` が並ぶ）。
+- **例外（台帳の逐語同期）**: `tools/sync_memory_to_supermemory.py` は LLM 抽出で否定条件が落ちるのを避けるため、
+  legacy `POST /v4/memories` を意図的に使い続ける（新 API に逐語書き込みの代替が無い）。検索・一覧・通常の裁定書き込みは
+  `sm`／新 API を使う。
 - **正典との関係**: 正典は `<project>/.github/memory/session-memory.json`。Supermemory へは裁定と罠のみ。
   **食い違ったらレジャーが勝つ**。
 

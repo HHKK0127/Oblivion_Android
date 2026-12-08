@@ -58,7 +58,12 @@ Persistent memory (migrated from GitHub Copilot) lives in `~/.config/opencode/me
 ## 重要情報の保存（正典は JSON レジャー）
 - **正典は `<project>/.github/memory/session-memory.json`**（RE/判断の記録）。手順は「grep で確認 → 書く直前に再読込 → `entries[]` に追記 → `metadata` 更新 → `python tools/validate_memory_ledger.py`」。
 - **レジャーと Supermemory の内容が食い違ったらレジャーが勝つ**。
-- **Supermemory（補助・2026-12-03 復帰）**: 接続済み（project container `repo_oblivion_android__<hash>`）。ツール名 `supermemory` は存在するが **Code Mode からは呼べない**（`Unknown tool 'supermemory'`）。CLI は `install` / `login` / `logout` / `status` のみ。書き込みは HTTP 直叩き: `POST https://api.supermemory.ai/v3/documents`、`Authorization: Bearer $SUPERMEMORY_API_KEY`（キーは `~/.config/opencode/` 側に置き、AGENTS.md には書かない）、body `{content, containerTag, metadata}`。読みは `POST /v4/search`。Supermemory へは**裁定と罠のみ**、append-only で。capture は session end のみ、開始時に recall する。
+- **Supermemory（補助・2026-12-07 認証を OAuth へ移行）**: 接続済み（OAuth。資格情報は `~/.supermemory-opencode/credentials.json` 0600、60分トークン+refresh）。ツール名 `supermemory` は存在するが **Code Mode からは呼べない**（`Unknown tool 'supermemory'`）。CLI は `install` / `login` / `logout` / `status` のみ。
+- **読み書きは新 API `/ns/{namespace}/...`**（旧 `/v4/search`・`/v3/documents` は非推奨で OAuth 不可）。ヘルパー `sm`（`~/.local/bin/sm` → `~/.config/opencode/bin/sm`）を使う:
+  `sm search "query" -l 5` / `sm list --type documents` / `sm get <id>` / `sm add --file note.md --type decision --project Oblivion_Android` / `sm delete doc|mem <id...>` / `sm doctor`。
+- namespace は git remote から自動導出（plugin と同一規則 `repo_{lower(dirname)}__{sha256(lower(host/owner/repo))[:16]}`）。本リポジトリは `repo_oblivion_android__4f57c0aee90cfcf6`。旧ハッシュ `repo_oblivion_android__731a0cabfd07b0da` に 7 件残存（要整理）。
+- **APIキーは config に書かない**。`~/.config/opencode/secrets/supermemory.env`（0600）に退避済みで `sm` が読む。`opencode.jsonc` の `env` はプラグインに渡らない（実測）ので、キーは置かない。
+- Supermemory へは**裁定と罠のみ**、append-only で。capture は session end のみ、開始時に recall する。台帳の逐語同期（`tools/sync_memory_to_supermemory.py`）だけは抽出を避けるため legacy `/v4/memories` を意図的に使い続ける（新 API に逐語書き込みの代替が無い）。
 - **登録タイミング5類型**: ①タスク/依頼の完了直後（成果物ファイル名・判定の内訳・件数）②正典を覆す発見・訂正・GT変更・オブジェクト同定 ③ハーネス/ツールの罠と解決策（再発する手法の欠陥）④人間の決定事項・制約 ⑤ユーザーが明示した指示。
 - **書式**: 要点＋証拠（アドレス・ファイル・数値）＋簡潔なタグ。全文転写や進捗ログは入れない。
 - **点検**: `ai-todo` の `complete_task` 直後、セッション終了前、「進捗どう」確認時に登録漏れを棚卸しする。重複はレジャー内の `id` で確認する。
