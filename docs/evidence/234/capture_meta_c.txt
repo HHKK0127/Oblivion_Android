@@ -14,3 +14,22 @@ Pixel diff (threshold 30, base vs hold):
    launcher stickiness frame.
 
 No capture_meta.txt edit (shared with another lane).
+
+2026-12-08 spell / HUD (Fire HD 10, same APK). fixture ESM (988 B) -> New Game ->
+chargen -> Done (639,1010) -> confirm dialog -> Yes -> HUD.
+
+Note: the Done confirmation dialog's Yes button is at the bodyRect centre x=960,
+not at the drawn glyph; tapping (960,480..600) confirmed ("NpcManager: chargen
+commit applied"). Coordinates recorded so the next run does not repeat the miss.
+
+21_hud_first_frame.png : HUD first frame + "You awaken..." message box
+18/19/20               : MAG (CastSpellButton) before / 3 s hold / after
+
+MAG rect (1764..1897, 733..866) pixel diff:
+  before vs hold : 15.24% changed (fill feedback present)
+  before vs after: 0.00% changed (no press stickiness)
+
+SpellSelectionPanel could not be captured: with the fixture ESM the SpellManager
+loads 0 spells ("SpellManager: Loaded 0 spells from ESM data"), so MAG does not
+open the panel (UISystem log: SpellSelectionPanel vis=0). Capturing the spell
+list needs a real ESM (spells present). Deferred.
