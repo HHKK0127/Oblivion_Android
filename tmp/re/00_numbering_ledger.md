@@ -248,3 +248,14 @@
 
 - canon `0x588B80` 注記を「`bIsNum(!=0) または値!=0`」に訂正（`+0x1A`=bIsNum）。以後 slot を主張する裁定は `verify_slot.py` の出力を添える。
 - 未確認: `AttachChild` の名前（xOBSE 無し）、zword の `partial` 影響、E7/E8（`MenuTextComponent` 側）テスト。
+
+## 追記（2026-12-08）— v747（`+0x5c` 累積）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v747 | `v747_z_cumulative.md` | `[esp+0x14]`=`0x403190(2)`=`[inputMgr+0x1b24]`（入力軸値）。`+0x5c` の read 元 = **tile の NiNode `[[tile+0x1c]+0x24]+0x5c`**（毎回読み直し）。更新 = `z_new = clamp(z_old − (aspect2/H)·input2)`、**クランプ付き・非単調**（入力駆動）。`0x57E7C0` 呼び出し元 3 件（`0x5799AA`/`0x582100`/`0x582360`）。|
+
+- **含意**: 原作の描画は tile 状態（`+0x5c`/`0xFCB`/`0xFCA`）を毎フレーム書き換える → **port の描画は純関数にできない**（v745 に注記追記）。
+- v745 適合テストに **E7/E8（`MenuTextComponent`）** と **E9/E10（`subtitle_system`/`ui_message_box` 回帰）** を追加。`text_wrap` 変更は 2 呼び出し元の前後比較必須。
+- canon C 節に `+0x5c` 累積（式）・`bIsNum` 訂正・`AttachChild` は xOBSE 無しを反映。
+- 未確認: `inputMgr+0x1b20/24/28` の厳密意味、クランプ上下限の由来、`0x57E7C0` が毎フレームか（要れば x32dbg）。

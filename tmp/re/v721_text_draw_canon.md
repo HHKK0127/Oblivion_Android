@@ -631,6 +631,8 @@
 - **`0x57E8E3 fidiv [0xb06c50]` の帰属 = `[矛盾]`（v744 で決着）**: 被除数は **`0x57D7F0()`（aspect）の戻り**で **depth ではない**。結果は **`+0x5c`（z）**へ。→ **v735 の「fidiv は depth をクリップ z へ落とす」を撤回**。depth は `+0x58`（y）に直接入る。`[確定(命令)]`
 - **`0xb06c4c/50` = viewport 幅/高**（`0x4983AC/B2`←`0xb06c5c/64`、D3D テクスチャ生成へ渡る）。`0xFD7`(pagenum) は render ローカル `E−0x28` に退避され depth 非読 → 独立。`[確定(命令)]`
 - **描画順 = z バッファ寄与 / ソートキー否定**。depth は translate.y で、`z`（`+0x5c`）とは別成分。**v746 追記**: `+0x5c` の供給元は「対象自身の前回 `+0x5c` − `aspect2/H×[esp+0x14]`」（`0x57E834`/`0x57E8ED`）で **layout 縦ベースラインと別の派生物**。depth(`+0x58`) の Δ は `−0.008×depth`（微小）で z バッファ深さキーとして不自然。→ **`depth`(0xFAB) は描画順に寄与しない（別軸視差）** `[部分確定]`（UI カメラ向き未読）。第 1 `fidiv`(÷W, `0x57E853`) の結果は `[esp+0x30]`/`[esp+0x20]` 上書きで **dead**。詳細 `tmp/re/v746_depth_order.md`。
+- **v747 追記**: `+0x5c` は **入力駆動の累積** `z_new = clamp(z_old − (aspect2/H)·input2)`（`input2`=`0x403190(2)`=`[inputMgr+0x1b24]`）。read 元は **tile の NiNode `[[tile+0x1c]+0x24]+0x5c`**（毎回読み直し）、`0x57E7C0` 呼び出し元 3 件。**クランプ付き・非単調**。→ 描画は tile の状態を毎フレーム書き換える（**純関数でない**）。`[部分確定]`
+- **v746（xOBSE）**: trait 名は xOBSE `GameTiles.{h,cpp}` と全一致。`+0x54/58/5c`=`NiObjects.h m_localTranslate //054` で裏取り。**`Value::+0x1A` = `bIsNum`（0=string/1=number）**（v743 の「modified」を訂正）。`vtable+0x84`=`0x70AF00` の名前 `AttachChild` は **xOBSE に無く裏取り不能**（v738 の RTTI/挙動由来 `[部分確定]` を維持）。
 - 詳細 `tmp/re/v738_depth_apply.md` / `tmp/re/v744_e7c0_fidiv.md`。
 
 ## B 節（統合 2026-12-08: 引数対応・分割規則・行数上限・`0xFD5` 不活性）

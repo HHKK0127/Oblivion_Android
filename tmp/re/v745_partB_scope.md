@@ -274,7 +274,30 @@ static void test_partB_wrap() {
 ```
 
 - E5（タブ）は `FakeMetrics` のタブ 75px ストップで幅のみ検証（タブが候補にならないことは E1/E2 で担保）。
-- E7/E8 は `MenuTextComponent` テストとして別途（`wrapwidth<1` → aspect、`ishtml` → 宣言サイズ）。
+
+### E7/E8（`MenuTextComponent` 側）期待値
+
+| # | 条件 | 期待 | canon |
+|---|---|---|---|
+| E7 | `wrapwidth=0`（<1）、viewport 1280×960 | 実効幅 = `1280/960×960 = 1280`px として折返す（`0x57D7A0`=`w/h×960`）。0 を「無制限」にしない | `0x592680`<1 分岐 |
+| E8 | `ishtml=2`（>0）または font フラグ非 0 | 計測スキップ、`0xFCB`=宣言 `wrapwidth`、`0xFCA`=`wraplimit`（0→INT_MAX）で折返し | 分岐 B（v740/v741） |
+| E8' | `ishtml=0` かつ font フラグ 0 | 計測経路（`0xFCA`←layout 高さ） | 分岐 A |
+
+- E7 は「既定 0 を無制限として扱う既存挙動」との衝突を明示（L2 で要確認）。
+- E8/E8' は `MenuTextComponent::render` に `ishtml_`/font フラグが渡る前提（D7 の配線）。
+
+### E9/E10（既存 2 呼び出し元の回帰。必須）
+
+| # | 経路 | 期待 |
+|---|---|---|
+| E9 | `subtitle_system.cpp:60` `text_wrap::wrapText` | 字幕だけ長文を既存幅で折返し、**挙動が D1/D2/D4/D5 変更の前後で一致**（`~`/`-` を含まない入力）。回帰のみ |
+| E10 | `ui_message_box.cpp:172` `text_wrap::appendWrappedParagraph` | メッセージ本文の折返しが前後で一致（同条件）。回帰のみ |
+
+- **D1/D2/D4/D5 は `text_wrap.cpp` を変更するため、この 2 経路を必ず前後比較する**（`subtitle_system` / `ui_message_box`）。`ui_message_box` は `#234⑤` 対象のため、変更は `text_wrap` 内に限定し message_box 側のコードは触らない。
+
+### 状態性の注記（v747）
+
+- 原作の描画は **tile の状態（`m_localTranslate.z`=`+0x5c`、`0xFCB`/`0xFCA`）を毎フレーム書き換える**（v740/v746/v747。`+0x5c` は入力駆動の累積 `clamp(z_old − k·input2)`、クランプ付き・非単調）。→ **port の `MenuTextComponent::render` は「純関数」で組めない**（視差オフセット等の状態をコンポーネントに持たせる必要）。D6 案 B の実装時にこの前提を反映する。
 
 ### D6 の両案比較（再掲）
 
