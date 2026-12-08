@@ -89,6 +89,17 @@
 - → `widgetForId(201)` は **`e.widget` = `UIButton`（タブ）** を返す。`dynamic_cast<UIButton*>`（`renderer.cpp:8478`）は成功。**仮説は [確定負]**。
 - → 画素差 0 の原因は **id マップでもない**。残候補: `onTouchDown` → `onEvent` の `contains(event.x,event.y)`（ボタンの position/size）が false / 撮影対象が Panel でない（legacy `UICharacterCreation`）/ marker 描画。`[未確定]`。
 
+## 追記5（2026-12-08）— 撮影対象と `contains` の静的確認 `[確定(コード)]`
+
+- 仮説（ユーザ）: 動いているのが **Legacy `UICharacterCreation`** なら `hitTest` が −1 を返し、見た目は似たまま押下だけ死ぬ。
+- 検証:
+  - **`ChargenUi` の既定 = `ChargenUi::None`**（`renderer.h:240`）。New Game 経路は **`setChargenUi(ChargenUi::Panel)`**（`renderer.cpp:5191`、コメントも「Default chargen UI is the RaceSexPanel」）。→ New Game で動くのは **Panel**（= `raceSexPanel`）。**Legacy 仮説は [確定負]**（`chargenpanel` コンソールコマンド `refs.toggleChargenPanel`（`:2037-2041`）は Panel↔Legacy の切替で、既定は Panel。`:2038` のコメント「default Legacy」は**古い**）。
+  - `isPanelChargenActive()`（`renderer.h:248`）= `chargenUi_==Panel && raceSexPanel && raceSexPanel->isVisible()`。タッチ DOWN は `renderer.cpp:8440 if (isPanelChargenActive())` に入る（`:8434` の Legacy 枝は別）。
+- `contains`（`ui_component.cpp:158-164`）と座標系:
+  - `contains` は `getAbsolutePosition()`（= applyLayout が `itemRectDevice` で設定した **device 座標**）±8 px で判定。
+  - `hitTestScreen`（`:627`）= `(screen_x - panelOriginX())/layoutScale()` → `hitTest`。`itemRectDevice`（`:648-657`）= `panelOriginX() + canvas.x*layoutScale()`。**両者は同じ `panelOriginX()`／`layoutScale()` を使う** → 座標系は一致。ヒットした点は device でも行 rect の内側（±8 px 以内）→ **`contains` は通る**。→ **canvas/device 取り違え仮説は [確定負]**。
+- → 残候補: Button の `onEvent`（`ui_button.cpp:203`）の `!isVisible()`（applyLayout の `isElementVisible`）／marker 描画／**タップ座標が別の行（Text/Slider）に落ちている**。`[未確定]`。
+
 ## 来歴
 
 - 2026-12-08 起票。emulator-5554 で tab 保持 2 回（座標 2 種）＋ Face/Random。`ui_button.cpp` の透過/ラベル条件を確認。画素差 0、原因は [未確定]。
@@ -96,4 +107,5 @@
 - 2026-12-08 追記2: `race_sex_panel`/`renderer` は未コミット無し（混在否定）。Random は Button 型。端末が別レーンに占有され Random 切り分けは保留。
 - 2026-12-08 追記3: タブ id 経路（`hitTest` の早期 return・DOWN 分岐順）を精査し「CHAIN/FAMILY 前消費」を **[確定負]**。原因は id 経路以外で [未確定]。
 - 2026-12-08 追記4: `widgetForId` の id マップ（`id_to_index_`）は `add_element` のみが埋め、ラベルは入れない。Button 行はラベル自体を作らない。→ **「ラベルが id を上書き」仮説は [確定負]**。
+- 2026-12-08 追記5: `ChargenUi` 既定=None・New Game=Panel（**Legacy 仮説 [確定負]**）。`contains` と `hitTestScreen`/`itemRectDevice` は同じ `panelOriginX`/`layoutScale` を使い座標系一致（**canvas/device 取り違え [確定負]**）。
 - 効くチケット: **#234 ③**・**t#228**。`#225` 証拠との矛盾は同一 APK 再取得で解消する見込み。
