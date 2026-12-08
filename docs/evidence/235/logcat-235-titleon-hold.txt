@@ -1,0 +1,184 @@
+--------- beginning of main
+12-08 07:25:04.887   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(21)
+12-08 07:25:04.895 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:04.910 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:04.937   413   508 D AF::Track: interceptBuffer: took 5001us to intercept 0 tracks
+12-08 07:25:05.092   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(66)
+12-08 07:25:05.295   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101063988387100
+12-08 07:25:05.296 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:05.305 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:05.327   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(11)
+12-08 07:25:05.449  1053  1053 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=407.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101064138, downTime=101064138, deviceId=-1, source=0x1002, displayId=0, eventId=-588815016 }
+12-08 07:25:05.452 19448 19448 D MainActivity: GLSurfaceView touch DOWN at (360.0, 407.0)
+12-08 07:25:05.457 19448 19448 D MainActivity: isNativeMenuVisible=false
+12-08 07:25:05.457   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(31)
+12-08 07:25:05.457 19448 19448 D MainActivity: shouldForwardToNative=true isDebugPanelVisible=false isNativeMenuVisible=false isScrollViewScrolling=false
+12-08 07:25:05.459 19448 19448 D JNIBridge: nativeOnTouchEvent called: handle=134639351399472, pointerId=0, x=360.0, y=407.0, action=0
+12-08 07:25:05.459 19448 19448 D JNIBridge: Calling renderer->onTouchEvent...
+12-08 07:25:05.460 19448 19448 I Renderer: === Touch event detected === ID: 0, Action: 0, Coords: (360.0, 407.0)
+12-08 07:25:05.460 19448 19448 I Renderer: Touch converted: (360.0, 407.0) -> (360.0, 407.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-08 07:25:05.479 19448 19448 I TitleScreen: Menu touch DOWN at (360.0, 407.0), panel pos=(0.0, 0.0), panel size=(1920.0, 1200.0)
+12-08 07:25:05.482 19448 19448 D JNIBridge: renderer->onTouchEvent returned
+12-08 07:25:05.487 19448 19448 D MainActivity: Forwarded touch to native: (360.0, 407.0) action=0
+12-08 07:25:05.512   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(9)
+12-08 07:25:05.554   413   508 D AF::Track: interceptBuffer: took 1481us to intercept 0 tracks
+12-08 07:25:05.558   485 19539 W NuPlayerRenderer: getPendingAudioPlayoutDurationUs: pendingUs -849 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 72921882, audioSinkPlayedUs: 72922731
+12-08 07:25:05.625   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101064318389300
+12-08 07:25:05.749   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101064442358000
+12-08 07:25:05.797   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(6)
+12-08 07:25:05.890   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:25:05.910 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:05.948 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:05.984 19448 19482 D EGL_emulation: app_time_stats: avg=416.77ms min=210.29ms max=663.52ms count=3
+12-08 07:25:06.016   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(31)
+12-08 07:25:06.333 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:06.337 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:06.358   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101065051302800
+12-08 07:25:06.463   413   508 D AF::Track: interceptBuffer: took 3887us to intercept 0 tracks
+12-08 07:25:06.464   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(10)
+12-08 07:25:06.560   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(21)
+12-08 07:25:06.581 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:06.583 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:06.591   413   508 D AF::Track: interceptBuffer: took 1161us to intercept 0 tracks
+12-08 07:25:06.720   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(20)
+12-08 07:25:06.722 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:06.742 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:06.817   413   508 D AF::Track: interceptBuffer: took 7506us to intercept 0 tracks
+12-08 07:25:06.818   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(15)
+12-08 07:25:06.860   413   508 D AF::Track: interceptBuffer: took 2145us to intercept 0 tracks
+12-08 07:25:06.911 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:06.921 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:07.131   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(62)
+12-08 07:25:07.167 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:07.167   413   508 D AF::Track: interceptBuffer: took 2104us to intercept 0 tracks
+12-08 07:25:07.174 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:07.194   413   508 D AF::Track: interceptBuffer: took 1087us to intercept 0 tracks
+12-08 07:25:07.198 19448 19482 D EGL_emulation: app_time_stats: avg=242.69ms min=158.27ms max=364.92ms count=5
+12-08 07:25:07.240   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(15)
+12-08 07:25:07.279   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(9)
+12-08 07:25:07.341   413   508 D AF::Track: interceptBuffer: took 1447us to intercept 0 tracks
+12-08 07:25:07.347   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101066035668200
+12-08 07:25:07.359 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:07.366 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:07.386   413   508 D AF::Track: interceptBuffer: took 8199us to intercept 0 tracks
+12-08 07:25:07.431   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(12)
+12-08 07:25:07.470   413   508 D AF::Track: interceptBuffer: took 719us to intercept 0 tracks
+12-08 07:25:07.538   413   508 D AF::Track: interceptBuffer: took 13813us to intercept 0 tracks
+12-08 07:25:07.543   485 19541 D BufferPoolAccessor2.0: bufferpool2 0x72a82745f178 : 8(65536 size) total buffers - 4(32768 size) used buffers - 2830/2842 (recycle/alloc) - 20/5678 (fetch/transfer)
+12-08 07:25:07.632   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:25:07.647 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:07.652 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:07.779 19641 19641 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-08 07:25:07.781 19641 19641 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 07:25:07.804   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:25:07.870   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:25:07.930   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+--------- beginning of kernel
+12-08 07:25:07.896     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-08 07:25:07.965 19641 19642 I Gralloc4: mapper 4.x is not supported
+12-08 07:25:08.052 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:08.056 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:08.073   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101066766316500
+12-08 07:25:08.089   413   508 D AF::Track: interceptBuffer: took 1439us to intercept 0 tracks
+12-08 07:25:08.206 19448 19482 D EGL_emulation: app_time_stats: avg=333.48ms min=200.72ms max=514.82ms count=3
+12-08 07:25:08.219   485 19563 D BufferPoolAccessor2.0: bufferpool2 0x72a8274584c8 : 8(50331648 size) total buffers - 4(25165824 size) used buffers - 2033/2041 (recycle/alloc) - 12/2033 (fetch/transfer)
+12-08 07:25:08.317   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(21)
+12-08 07:25:08.383   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(7)
+12-08 07:25:08.444 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:08.449 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:08.462   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(12)
+12-08 07:25:08.515   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(9)
+12-08 07:25:08.666   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(12)
+12-08 07:25:08.672   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101067365262800
+12-08 07:25:08.787   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(11)
+12-08 07:25:08.855   485 19539 W NuPlayerRenderer: getPendingAudioPlayoutDurationUs: pendingUs -44522 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 74776575, audioSinkPlayedUs: 74821097
+12-08 07:25:08.867 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:08.876 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:08.900   413   508 D AF::Track: interceptBuffer: took 2968us to intercept 0 tracks
+12-08 07:25:08.901   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101067594552100
+12-08 07:25:09.004   485 19539 D AudioTrack: getTimestamp_l(108): device stall time corrected using current time 101067697353900
+12-08 07:25:09.026 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:09.030 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:09.080   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(33)
+12-08 07:25:09.219   496 19543 D BufferPoolAccessor2.0: bufferpool2 0x720706cce7b8 : 4(18432 size) total buffers - 2(9216 size) used buffers - 2877/2881 (recycle/alloc) - 17/2880 (fetch/transfer)
+12-08 07:25:09.254   413   508 D AF::Track: interceptBuffer: took 836us to intercept 0 tracks
+12-08 07:25:09.282   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(29)
+12-08 07:25:09.310   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:25:09.379 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:09.391   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(18)
+12-08 07:25:09.398 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:09.420 19448 19482 D EGL_emulation: app_time_stats: avg=294.13ms min=122.55ms max=461.99ms count=4
+12-08 07:25:09.559   413   508 D AF::Track: interceptBuffer: took 1331us to intercept 0 tracks
+12-08 07:25:09.589 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:09.598 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:09.640   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(22)
+12-08 07:25:09.665   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:25:09.830   413   508 D AF::Track: interceptBuffer: took 2609us to intercept 0 tracks
+12-08 07:25:09.891   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(10)
+12-08 07:25:09.933 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:09.937 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:10.093 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:10.094 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:10.226 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:10.250   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(20)
+12-08 07:25:10.254 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:10.304   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:25:10.382   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(19)
+12-08 07:25:10.455 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:10.457 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:10.468 19448 19482 D EGL_emulation: app_time_stats: avg=209.16ms min=110.66ms max=342.33ms count=5
+12-08 07:25:10.470 19448 19482 I Renderer: Title screen active (frame 720), titleStarted=0
+12-08 07:25:10.497   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(16)
+12-08 07:25:10.546   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(13)
+12-08 07:25:10.607 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:10.637   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(16)
+12-08 07:25:10.646 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:10.886   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(21)
+12-08 07:25:10.887 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:10.890 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:10.906   413   508 D AF::Track: interceptBuffer: took 3915us to intercept 0 tracks
+12-08 07:25:10.925   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(11)
+12-08 07:25:10.993   413   508 D AF::Track: interceptBuffer: took 4702us to intercept 0 tracks
+12-08 07:25:11.035 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.039 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.060   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(31)
+12-08 07:25:11.125   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:25:11.229 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.237 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.253   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(10)
+12-08 07:25:11.342   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(7)
+12-08 07:25:11.346 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.363 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.518 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.524 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.551 19448 19482 D EGL_emulation: app_time_stats: avg=178.30ms min=116.92ms max=235.82ms count=6
+12-08 07:25:11.557  1053  1053 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=407.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101070246, downTime=101070246, deviceId=-1, source=0x1002, displayId=0, eventId=-633583667 }
+12-08 07:25:11.557 19448 19448 D JNIBridge: nativeOnTouchEvent called: handle=134639351399472, pointerId=0, x=360.0, y=407.0, action=1
+12-08 07:25:11.558 19448 19448 D JNIBridge: Calling renderer->onTouchEvent...
+12-08 07:25:11.558 19448 19448 I Renderer: === Touch event detected === ID: 0, Action: 1, Coords: (360.0, 407.0)
+12-08 07:25:11.558 19448 19448 I Renderer: Touch converted: (360.0, 407.0) -> (360.0, 407.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-08 07:25:11.558 19448 19448 D JNIBridge: renderer->onTouchEvent returned
+12-08 07:25:11.709 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.722 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.858 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.862 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.957   413   508 D AF::Track: interceptBuffer: took 1062us to intercept 0 tracks
+12-08 07:25:11.970 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:11.972 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:11.993   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(141)
+12-08 07:25:12.017   413   508 D AF::Track: interceptBuffer: took 3151us to intercept 0 tracks
+12-08 07:25:12.020   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(8)
+12-08 07:25:12.147 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:12.154 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:12.320   413   508 D AF::Track: interceptBuffer: took 836us to intercept 0 tracks
+12-08 07:25:12.322 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:12.325 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:12.329   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(62)
+12-08 07:25:12.395 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:12.428 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:12.519   413   508 D AF::Track: interceptBuffer: took 1417us to intercept 0 tracks
+12-08 07:25:12.593 19448 19482 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:25:12.598 19448 19482 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:25:12.619 19448 19482 D EGL_emulation: app_time_stats: avg=151.24ms min=101.33ms max=212.38ms count=7
+12-08 07:25:12.647   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(14)
+12-08 07:25:12.653     0     0 I logd    : logdr: UID=2000 GID=2000 PID=19648 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

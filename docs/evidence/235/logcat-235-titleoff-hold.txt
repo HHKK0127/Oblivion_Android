@@ -1,0 +1,973 @@
+--------- beginning of main
+12-08 07:21:30.025 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.035   413   508 D AF::Track: interceptBuffer: took 3296us to intercept 0 tracks
+12-08 07:21:30.039 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.066 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.098 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.150 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.167 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+--------- beginning of system
+12-08 07:21:30.174   566   654 W CpuMonitorService: Current CPU frequency (1939710) is greater than maximum CPU frequency (2) for policy ID (0). Skipping CPU frequency policy
+12-08 07:21:30.174   566   654 W CpuMonitorService: Current CPU frequency (2326514) is greater than maximum CPU frequency (2) for policy ID (1). Skipping CPU frequency policy
+12-08 07:21:30.174   566   654 W CpuMonitorService: Current CPU frequency (2311844) is greater than maximum CPU frequency (2) for policy ID (2). Skipping CPU frequency policy
+12-08 07:21:30.175   566   654 W CpuMonitorService: Current CPU frequency (2082428) is greater than maximum CPU frequency (2) for policy ID (3). Skipping CPU frequency policy
+12-08 07:21:30.209 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.224 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.257 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.279 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.307   413   508 D AF::Track: interceptBuffer: took 1184us to intercept 0 tracks
+12-08 07:21:30.321 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.337   413   508 D AF::Track: interceptBuffer: took 2469us to intercept 0 tracks
+12-08 07:21:30.353 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.394 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.416  1053  1053 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=360.0, y[0]=407.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=100849103, downTime=100849103, deviceId=-1, source=0x1002, displayId=0, eventId=-1038246515 }
+12-08 07:21:30.418 16378 16378 D MainActivity: GLSurfaceView touch DOWN at (360.0, 407.0)
+12-08 07:21:30.420 16378 16378 D MainActivity: isNativeMenuVisible=false
+12-08 07:21:30.421 16378 16378 D MainActivity: shouldForwardToNative=true isDebugPanelVisible=false isNativeMenuVisible=false isScrollViewScrolling=false
+12-08 07:21:30.422 16378 16378 D JNIBridge: nativeOnTouchEvent called: handle=134639351394320, pointerId=0, x=360.0, y=407.0, action=0
+12-08 07:21:30.422 16378 16378 D JNIBridge: Calling renderer->onTouchEvent...
+12-08 07:21:30.425 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.428 16378 16378 I Renderer: === Touch event detected === ID: 0, Action: 0, Coords: (360.0, 407.0)
+12-08 07:21:30.428 16378 16378 I Renderer: Touch converted: (360.0, 407.0) -> (360.0, 407.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-08 07:21:30.428 16378 16378 D JNIBridge: renderer->onTouchEvent returned
+12-08 07:21:30.428 16378 16378 D MainActivity: Forwarded touch to native: (360.0, 407.0) action=0
+12-08 07:21:30.487 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.516 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.567   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(7)
+12-08 07:21:30.567 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.582 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.603   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(6)
+12-08 07:21:30.619 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.634 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.672 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.692 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.735 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.737   413   508 D AF::Track: interceptBuffer: took 574us to intercept 0 tracks
+12-08 07:21:30.748 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.787 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.801 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.823 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.844 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.879 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.909 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:30.913 16378 16410 D EGL_emulation: app_time_stats: avg=59.70ms min=42.36ms max=99.57ms count=17
+12-08 07:21:30.935 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:30.965 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.014 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.026 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.058 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.079 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.130 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.172 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.226 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.241 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.261 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.271 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.302 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.335 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.358 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.387 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.414 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.439 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.492 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.509 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.530   413   508 D AF::Track: interceptBuffer: took 946us to intercept 0 tracks
+12-08 07:21:31.535 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.544 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.559 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.578 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.599 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.623 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.652 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.663 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.685 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.702 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.747 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.761 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.775   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 1010/1018 (recycle/alloc) - 8/2032 (fetch/transfer)
+12-08 07:21:31.783 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.787   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 1013/1017 (recycle/alloc) - 7/1016 (fetch/transfer)
+12-08 07:21:31.810 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.832 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.856 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.878 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.888 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.914 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.947 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:31.957 16378 16410 D EGL_emulation: app_time_stats: avg=51.66ms min=31.56ms max=107.93ms count=20
+12-08 07:21:31.980 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:31.997 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.014 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.041 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.067 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.095 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.126 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.156 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.180 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.207 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.228 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.253 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.292 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.303 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.322 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.340 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.365 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.381 19398 19398 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-08 07:21:32.390 19398 19398 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 07:21:32.392 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.439 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+--------- beginning of kernel
+12-08 07:21:32.410     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-08 07:21:32.444   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 07:21:32.451 19398 19399 I Gralloc4: mapper 4.x is not supported
+12-08 07:21:32.490 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.529   413   508 D AF::Track: interceptBuffer: took 1571us to intercept 0 tracks
+12-08 07:21:32.554   413   508 D AF::Track: interceptBuffer: took 4779us to intercept 0 tracks
+12-08 07:21:32.571 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.602 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.658 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.686 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.717 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.746 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.798 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.832 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.847   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:21:32.897 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.910 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.944 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:32.961 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:32.973 16378 16410 D EGL_emulation: app_time_stats: avg=63.31ms min=42.92ms max=120.22ms count=16
+12-08 07:21:33.001 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.035 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.078 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.102 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.127   413   508 D AF::Track: interceptBuffer: took 9504us to intercept 0 tracks
+12-08 07:21:33.154 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.176 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.208   413   508 D AF::Track: interceptBuffer: took 4781us to intercept 0 tracks
+12-08 07:21:33.210 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.246   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:21:33.252 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.295 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.320 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.358 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.378 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.469 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.502 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.503   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(2)
+12-08 07:21:33.561 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.575 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.605   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:21:33.643   413   508 D AF::Track: interceptBuffer: took 751us to intercept 0 tracks
+12-08 07:21:33.684 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.704 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.735 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.756 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.797 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.837 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.880   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(14)
+12-08 07:21:33.892 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:33.911   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(9)
+12-08 07:21:33.922 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:33.987   413   508 D AF::Track: interceptBuffer: took 2583us to intercept 0 tracks
+12-08 07:21:33.995 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.025 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.039 16378 16410 D EGL_emulation: app_time_stats: avg=80.92ms min=53.02ms max=116.71ms count=13
+12-08 07:21:34.050   413   508 D AF::Track: interceptBuffer: took 1227us to intercept 0 tracks
+12-08 07:21:34.085 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.097 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.121   413   508 D AF::Track: interceptBuffer: took 781us to intercept 0 tracks
+12-08 07:21:34.136   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(13)
+12-08 07:21:34.157 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.190 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.223 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.238 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.275 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.311 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.323 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.348 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.357   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(8)
+12-08 07:21:34.385   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(11)
+12-08 07:21:34.385 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.396 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.411 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.434 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.448 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.466 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.483 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.501 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.550 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.566 16378 16410 D TextRenderer: Active font set to 5 (Tahoma Bold Small)
+12-08 07:21:34.578 16378 16378 D JNIBridge: nativeOnTouchEvent called: handle=134639351394320, pointerId=0, x=360.0, y=407.0, action=1
+12-08 07:21:34.579  1053  1053 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=360.0, y[0]=407.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=100853268, downTime=100853268, deviceId=-1, source=0x1002, displayId=0, eventId=-108196522 }
+12-08 07:21:34.579 16378 16378 D JNIBridge: Calling renderer->onTouchEvent...
+12-08 07:21:34.579 16378 16378 I Renderer: === Touch event detected === ID: 0, Action: 1, Coords: (360.0, 407.0)
+12-08 07:21:34.584 16378 16378 I Renderer: Touch converted: (360.0, 407.0) -> (360.0, 407.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-08 07:21:34.587 16378 16378 I MainActivity: Loading SE: audio/sounds/ui/ui_message.wav
+12-08 07:21:34.599 16378 16378 I MainActivity: SE playing queued: ui/ui_message.wav
+12-08 07:21:34.600 16378 16378 D AudioJNI: playSE called: ui/ui_message.wav
+12-08 07:21:34.607 16378 16378 D AudioManager: SE playing via Java SoundPool: clipId=27, file=ui/ui_message.wav
+12-08 07:21:34.607 16378 16410 D TextRenderer: Active font set to 0 (Roboto)
+12-08 07:21:34.608 16378 16378 D JNIBridge: renderer->onTouchEvent returned
+12-08 07:21:34.619 16378 19405 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-08 07:21:34.649 16378 19406 D CCodec  : allocate(c2.android.raw.decoder)
+12-08 07:21:34.661 16378 19406 I CCodec  : setting up 'default' as default (vendor) store
+12-08 07:21:34.683 16378 19406 I CCodec  : Created component [c2.android.raw.decoder]
+12-08 07:21:34.686 16378 19406 D CCodecConfig: read media type: audio/raw
+12-08 07:21:34.698 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-08 07:21:34.702 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-08 07:21:34.702 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-08 07:21:34.702 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-08 07:21:34.703 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-08 07:21:34.707 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-08 07:21:34.708 16378 19406 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-08 07:21:34.719 16378 19406 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-08 07:21:34.719 16378 19406 D CCodecConfig: c2 config diff is Dict {
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-08 07:21:34.719 16378 19406 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-08 07:21:34.719 16378 19406 D CCodecConfig: }
+12-08 07:21:34.729 16378 19406 D MediaCodec: flushMediametrics
+12-08 07:21:34.730 16378 19406 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-08 07:21:34.730 16378 19406 D CCodecConfig: no c2 equivalents for durationUs
+12-08 07:21:34.730 16378 19406 D CCodecConfig: no c2 equivalents for track-id
+12-08 07:21:34.730 16378 19406 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-08 07:21:34.730 16378 19406 D CCodecConfig: no c2 equivalents for flags
+12-08 07:21:34.740 16378 19406 W Codec2Client: query -- param skipped: index = 1107298332.
+12-08 07:21:34.740 16378 19406 D CCodec  : encoding statistics level = 0
+12-08 07:21:34.740 16378 19406 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t android._codec-pcm-encoding = 2
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t bitrate = 64000
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t channel-count = 2
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t max-input-size = 65536
+12-08 07:21:34.740 16378 19406 D CCodec  :   string mime = "audio/raw"
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t pcm-encoding = 2
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t sample-rate = 44100
+12-08 07:21:34.740 16378 19406 D CCodec  : }
+12-08 07:21:34.740 16378 19406 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t android._codec-pcm-encoding = 2
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t channel-count = 2
+12-08 07:21:34.740 16378 19406 D CCodec  :   string mime = "audio/raw"
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t pcm-encoding = 2
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t sample-rate = 44100
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t channel-mask = 0
+12-08 07:21:34.740 16378 19406 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-08 07:21:34.740 16378 19406 D CCodec  : }
+12-08 07:21:34.742 16378 19406 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-08 07:21:34.748 16378 19406 W Codec2Client: query -- param skipped: index = 1342179345.
+12-08 07:21:34.748 16378 19406 W Codec2Client: query -- param skipped: index = 2415921170.
+12-08 07:21:34.758 16378 19406 D CCodecBufferChannel: [c2.android.raw.decoder#759] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-08 07:21:34.766   485  4049 D BufferPoolAccessor2.0: bufferpool2 0x72a82745f178 : 0(0 size) total buffers - 0(0 size) used buffers - 496172/496185 (recycle/alloc) - 2167/991602 (fetch/transfer)
+12-08 07:21:34.767 16378 19406 I CCodecBufferChannel: [c2.android.raw.decoder#759] Created output block pool with allocatorID 16 => poolID 118 - OK
+12-08 07:21:34.768 16378 19406 D CCodecBufferChannel: [c2.android.raw.decoder#759] Configured output block pool ids 118 => OK
+12-08 07:21:34.768 16378 19362 D BufferPoolAccessor2.0: bufferpool2 0x7a73babc7428 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-08 07:21:34.769 16378 19362 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a73babc7428 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 82% unfetched
+12-08 07:21:34.769   485  4049 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72a82745f178 cached: 0/0M, 0/0% in use; allocs: 496185, 100% recycled; transfers: 991602, 100% unfetched
+12-08 07:21:34.775   496 19407 D SimpleC2Component: Using output block pool with poolID 118 => got 118 - 0
+12-08 07:21:34.779   482  5804 D MediaBufferGroup: creating MemoryDealer
+12-08 07:21:34.861   413   508 D AF::Track: interceptBuffer: took 3685us to intercept 0 tracks
+12-08 07:21:35.002 16378 19406 D CCodecBufferChannel: [c2.android.raw.decoder#759] MediaCodec discarded an unknown buffer
+12-08 07:21:35.003 16378 19406 D CCodecBufferChannel: [c2.android.raw.decoder#759] MediaCodec discarded an unknown buffer
+12-08 07:21:35.003 16378 19406 D CCodecBufferChannel: [c2.android.raw.decoder#759] MediaCodec discarded an unknown buffer
+12-08 07:21:35.024   496  5803 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x720706ccfed8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-08 07:21:35.027 16378 19408 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 07:21:35.027   496  7266 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 07:21:35.032 16378 19405 D MediaCodec: flushMediametrics
+12-08 07:21:35.046 16378 16410 D EGL_emulation: app_time_stats: avg=47.48ms min=28.65ms max=92.81ms count=21
+12-08 07:21:35.063   413  5517 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-08 07:21:35.067   413  5517 D AF::TrackHandle: OpPlayAudio: track:147 usage:1 not muted
+12-08 07:21:35.083   413   413 D audioserver: FGS Logger Transaction failed
+12-08 07:21:35.083   413   413 D audioserver: -129
+12-08 07:21:35.246   413   508 D AF::Track: interceptBuffer: took 1002us to intercept 0 tracks
+12-08 07:21:35.427   413   508 D AF::Track: interceptBuffer: took 1242us to intercept 0 tracks
+12-08 07:21:35.918 19412 19412 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-08 07:21:35.919 19412 19412 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 07:21:35.945     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-08 07:21:35.988   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 07:21:35.988 19412 19413 I Gralloc4: mapper 4.x is not supported
+12-08 07:21:35.993   413   508 D AF::Track: interceptBuffer: took 508us to intercept 0 tracks
+12-08 07:21:36.086   413   508 D AF::Track: interceptBuffer: took 3356us to intercept 0 tracks
+12-08 07:21:36.112   413   508 D AF::Track: interceptBuffer: took 1374us to intercept 0 tracks
+12-08 07:21:36.125 16378 16410 D EGL_emulation: app_time_stats: avg=42.80ms min=14.65ms max=120.90ms count=24
+12-08 07:21:36.156   413   508 D AF::Track: interceptBuffer: took 1418us to intercept 0 tracks
+12-08 07:21:36.203   413   508 D AF::Track: interceptBuffer: took 958us to intercept 0 tracks
+12-08 07:21:36.210   413   508 D AF::Track: interceptBuffer: took 579us to intercept 0 tracks
+12-08 07:21:36.232   413   508 D AF::Track: interceptBuffer: took 5587us to intercept 0 tracks
+12-08 07:21:36.382   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(9)
+12-08 07:21:36.496   413   508 D AF::Track: interceptBuffer: took 5562us to intercept 0 tracks
+12-08 07:21:36.526   413   508 D AF::Track: interceptBuffer: took 501us to intercept 0 tracks
+12-08 07:21:36.560   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(17)
+12-08 07:21:36.644 16378 16410 D WorldManager: World Status: 0 cells, 0 active, Memory: 0.00 MB, Day: 5, Time: 20.6
+12-08 07:21:36.851   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:21:37.081   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:21:37.086   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 1214/1222 (recycle/alloc) - 16/2440 (fetch/transfer)
+12-08 07:21:37.105   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(6)
+12-08 07:21:37.130   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 1215/1221 (recycle/alloc) - 10/1220 (fetch/transfer)
+12-08 07:21:37.209 16378 16410 D EGL_emulation: app_time_stats: avg=71.25ms min=47.32ms max=99.03ms count=15
+12-08 07:21:37.282   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(23)
+12-08 07:21:37.301   413   508 D AF::Track: interceptBuffer: took 7977us to intercept 0 tracks
+12-08 07:21:37.358   413   508 D AF::Track: interceptBuffer: took 7403us to intercept 0 tracks
+12-08 07:21:37.386   413   508 D AF::Track: interceptBuffer: took 1143us to intercept 0 tracks
+12-08 07:21:37.470   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:21:37.626   413   508 D AF::Track: interceptBuffer: took 3772us to intercept 0 tracks
+12-08 07:21:37.695   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:21:37.797   413   508 D AF::Track: interceptBuffer: took 1383us to intercept 0 tracks
+12-08 07:21:37.851   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(17)
+12-08 07:21:37.919   413   508 D audioserver: FGS Logger Transaction failed
+12-08 07:21:37.919   413   508 D audioserver: -129
+12-08 07:21:38.061     0     0 I logd    : logdr: UID=2000 GID=2000 PID=19415 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 07:21:38.223 16378 16410 D EGL_emulation: app_time_stats: avg=66.84ms min=26.28ms max=170.92ms count=15
+12-08 07:21:39.010   413   508 D AF::Track: interceptBuffer: took 1981us to intercept 0 tracks
+12-08 07:21:39.126   413   508 D AF::Track: interceptBuffer: took 1151us to intercept 0 tracks
+12-08 07:21:39.264 16378 16410 D EGL_emulation: app_time_stats: avg=41.27ms min=29.28ms max=64.52ms count=25
+12-08 07:21:39.780 16378 19361 D BufferPoolAccessor2.0: bufferpool2 0x7a73babc8d98 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/30 (fetch/transfer)
+12-08 07:21:39.780 16378 19361 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-08 07:21:40.166   496   790 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-08 07:21:40.300 16378 16410 D EGL_emulation: app_time_stats: avg=42.18ms min=25.69ms max=71.70ms count=24
+12-08 07:21:40.680   485  4019 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-08 07:21:40.801   413   508 D AF::Track: interceptBuffer: took 1359us to intercept 0 tracks
+12-08 07:21:41.006   413   508 D AF::Track: interceptBuffer: took 1307us to intercept 0 tracks
+12-08 07:21:41.117   413   508 D AF::Track: interceptBuffer: took 844us to intercept 0 tracks
+12-08 07:21:41.189   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:21:41.295   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:21:41.300   413   508 D AF::Track: interceptBuffer: took 840us to intercept 0 tracks
+12-08 07:21:41.316 16378 16410 D EGL_emulation: app_time_stats: avg=43.80ms min=28.39ms max=62.45ms count=23
+12-08 07:21:41.388   413   508 D AF::Track: interceptBuffer: took 1170us to intercept 0 tracks
+12-08 07:21:41.687   413   508 D AF::Track: interceptBuffer: took 2552us to intercept 0 tracks
+12-08 07:21:41.818   413   508 D AF::Track: interceptBuffer: took 1049us to intercept 0 tracks
+12-08 07:21:41.910   413   508 D AF::Track: interceptBuffer: took 2199us to intercept 0 tracks
+12-08 07:21:42.208   413   508 D AF::Track: interceptBuffer: took 4361us to intercept 0 tracks
+12-08 07:21:42.356 16378 16410 D EGL_emulation: app_time_stats: avg=44.51ms min=34.54ms max=59.10ms count=23
+12-08 07:21:42.529   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 1423/1431 (recycle/alloc) - 16/2858 (fetch/transfer)
+12-08 07:21:42.534   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 1424/1430 (recycle/alloc) - 11/1429 (fetch/transfer)
+12-08 07:21:42.753   413   508 D AF::Track: interceptBuffer: took 854us to intercept 0 tracks
+12-08 07:21:42.793   413   508 D AF::Track: interceptBuffer: took 1384us to intercept 0 tracks
+12-08 07:21:42.822   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:21:42.907   413   508 D AF::Track: interceptBuffer: took 565us to intercept 0 tracks
+12-08 07:21:43.000   413   508 D AF::Track: interceptBuffer: took 1859us to intercept 0 tracks
+12-08 07:21:43.040   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(22)
+12-08 07:21:43.221   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:21:43.383 16378 16410 D EGL_emulation: app_time_stats: avg=37.30ms min=22.17ms max=68.90ms count=27
+12-08 07:21:43.686 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:21:43.686 16378 16410 D PerformanceMonitor: Total Frames: 185357
+12-08 07:21:43.686 16378 16410 D PerformanceMonitor: Current FPS: 52.4
+12-08 07:21:43.686 16378 16410 D PerformanceMonitor: Average Frame Time: 47.62 ms
+12-08 07:21:43.688 16378 16410 D PerformanceMonitor: Min Frame Time: 11.03 ms
+12-08 07:21:43.689 16378 16410 D PerformanceMonitor: Max Frame Time: 242.91 ms
+12-08 07:21:43.689 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:21:43.689 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:21:44.088   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(10)
+12-08 07:21:44.258   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(33)
+12-08 07:21:44.402   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(20)
+12-08 07:21:44.492   413   508 D AF::Track: interceptBuffer: took 1539us to intercept 0 tracks
+12-08 07:21:44.531 16378 16410 D EGL_emulation: app_time_stats: avg=61.49ms min=19.11ms max=248.54ms count=18
+12-08 07:21:44.993   413   508 D AF::Track: interceptBuffer: took 1213us to intercept 0 tracks
+12-08 07:21:45.172   566  2271 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-08 07:21:45.191   566  2271 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=100863881 mSleepTimeMs=0 mIdleTimeMs=100086136 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-08 07:21:45.197   566   606 E system_server: Cannot read thread CPU times for PID 566
+12-08 07:21:45.246   359   410 I netd    : tetherGetStats() -> {[]} <0.74ms>
+12-08 07:21:45.255   566   607 W CpuPowerCalculator: UID 10192 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.255   566   607 W CpuPowerCalculator: UID 10192 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.256   566   607 W CpuPowerCalculator: UID 10192 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.257   566   607 W CpuPowerCalculator: UID 10192 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.258   566   607 W CpuPowerCalculator: UID 10191 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.259   566   607 W CpuPowerCalculator: UID 10191 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.266   566   607 W CpuPowerCalculator: UID 10191 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.268   566   607 W CpuPowerCalculator: UID 10191 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.269   566   607 W CpuPowerCalculator: UID 10191 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.272   566   607 W CpuPowerCalculator: UID 10184 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.272   566   607 W CpuPowerCalculator: UID 10184 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.274   566   607 W CpuPowerCalculator: UID 10184 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.274   566   607 W CpuPowerCalculator: UID 10184 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.275   566   607 W CpuPowerCalculator: UID 10184 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.281   566   607 W CpuPowerCalculator: UID 10182 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.282   566   607 W CpuPowerCalculator: UID 10182 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.282   566   607 W CpuPowerCalculator: UID 10182 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.283   566   607 W CpuPowerCalculator: UID 10182 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.283   566   607 W CpuPowerCalculator: UID 10178 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.287   566   607 W CpuPowerCalculator: UID 10178 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.289   566   607 W CpuPowerCalculator: UID 10178 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.289   566   607 W CpuPowerCalculator: UID 10172 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.289   566   607 W CpuPowerCalculator: UID 10172 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.290   566   607 W CpuPowerCalculator: UID 10172 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.290   566   607 W CpuPowerCalculator: UID 10172 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.290   566   607 W CpuPowerCalculator: UID 10171 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.292   566   607 W CpuPowerCalculator: UID 10171 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.292   566   607 W CpuPowerCalculator: UID 10171 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.292   566   607 W CpuPowerCalculator: UID 10171 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.292   566   607 W CpuPowerCalculator: UID 10170 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.293   566   607 W CpuPowerCalculator: UID 10170 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.293   566   607 W CpuPowerCalculator: UID 10170 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.295   566   607 W CpuPowerCalculator: UID 10170 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.295   566   607 W CpuPowerCalculator: UID 10169 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.295   566   607 W CpuPowerCalculator: UID 10169 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.295   566   607 W CpuPowerCalculator: UID 10169 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.296   566   607 W CpuPowerCalculator: UID 10169 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.296   566   607 W CpuPowerCalculator: UID 10168 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.301   566   607 W CpuPowerCalculator: UID 10168 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.302   566   607 W CpuPowerCalculator: UID 10168 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.302   566   607 W CpuPowerCalculator: UID 10168 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.303   566   607 W CpuPowerCalculator: UID 10168 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.303   566   607 W CpuPowerCalculator: UID 10166 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.305   566   607 W CpuPowerCalculator: UID 10166 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.308   566   607 W CpuPowerCalculator: UID 10166 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.310   566   607 W CpuPowerCalculator: UID 10161 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.311   566   607 W CpuPowerCalculator: UID 10161 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.313   566   607 W CpuPowerCalculator: UID 10161 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.313   566   607 W CpuPowerCalculator: UID 10161 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.313   566   607 W CpuPowerCalculator: UID 10161 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.315   566   607 W CpuPowerCalculator: UID 10156 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.315   566   607 W CpuPowerCalculator: UID 10156 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.319   566   607 W CpuPowerCalculator: UID 10156 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.320   566   607 W CpuPowerCalculator: UID 10156 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.320   566   607 W CpuPowerCalculator: UID 10156 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.320   566   607 W CpuPowerCalculator: UID 10154 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.320   566   607 W CpuPowerCalculator: UID 10154 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.321   566   607 W CpuPowerCalculator: UID 10154 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.321   566   607 W CpuPowerCalculator: UID 10154 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.323   566   607 W CpuPowerCalculator: UID 10153 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.326   566   607 W CpuPowerCalculator: UID 10153 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.327   566   607 W CpuPowerCalculator: UID 10153 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.327   566   607 W CpuPowerCalculator: UID 10153 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.327   566   607 W CpuPowerCalculator: UID 10150 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.327   566   607 W CpuPowerCalculator: UID 10150 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.328   566   607 W CpuPowerCalculator: UID 10150 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.328   566   607 W CpuPowerCalculator: UID 10150 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.328   566   607 W CpuPowerCalculator: UID 10149 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.328   566   607 W CpuPowerCalculator: UID 10149 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.349   566   607 W CpuPowerCalculator: UID 10149 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.349   566   607 W CpuPowerCalculator: UID 10149 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.354   566   607 W CpuPowerCalculator: UID 10149 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.358   566   607 W CpuPowerCalculator: UID 10147 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.358   566   607 W CpuPowerCalculator: UID 10147 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.359   566   607 W CpuPowerCalculator: UID 10147 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.359   566   607 W CpuPowerCalculator: UID 10147 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.359   566   607 W CpuPowerCalculator: UID 10144 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.360   566   607 W CpuPowerCalculator: UID 10144 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.361   566   607 W CpuPowerCalculator: UID 10144 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.366   566   607 W CpuPowerCalculator: UID 10144 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.366   566   607 W CpuPowerCalculator: UID 10143 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.366   566   607 W CpuPowerCalculator: UID 10143 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.367   566   607 W CpuPowerCalculator: UID 10143 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.367   566   607 W CpuPowerCalculator: UID 10143 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.367   566   607 W CpuPowerCalculator: UID 10139 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.371   566   607 W CpuPowerCalculator: UID 10139 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.371   566   607 W CpuPowerCalculator: UID 10139 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.372   566   607 W CpuPowerCalculator: UID 10138 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.372   566   607 W CpuPowerCalculator: UID 10138 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.378   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:21:45.379   566   607 W CpuPowerCalculator: UID 10138 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.381   566   607 W CpuPowerCalculator: UID 10138 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.381   566   607 W CpuPowerCalculator: UID 10133 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.381   566   607 W CpuPowerCalculator: UID 10133 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.381   566   607 W CpuPowerCalculator: UID 10133 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.382   566   607 W CpuPowerCalculator: UID 10133 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.382   566   607 W CpuPowerCalculator: UID 10132 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.383   566   607 W CpuPowerCalculator: UID 10132 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.383   566   607 W CpuPowerCalculator: UID 10132 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.383   566   607 W CpuPowerCalculator: UID 10132 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.387   566   607 W CpuPowerCalculator: UID 10132 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.389   566   607 W CpuPowerCalculator: UID 10131 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.389   566   607 W CpuPowerCalculator: UID 10131 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.390   566   607 W CpuPowerCalculator: UID 10131 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.391   566   607 W CpuPowerCalculator: UID 10131 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.392   566   607 W CpuPowerCalculator: UID 10130 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.392   566   607 W CpuPowerCalculator: UID 10130 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.393   566   607 W CpuPowerCalculator: UID 10130 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.393   566   607 W CpuPowerCalculator: UID 10130 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.393   566   607 W CpuPowerCalculator: UID 10129 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.394   566   607 W CpuPowerCalculator: UID 10129 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.394   566   607 W CpuPowerCalculator: UID 10129 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.394   566   607 W CpuPowerCalculator: UID 10129 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.394   566   607 W CpuPowerCalculator: UID 10128 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.394   566   607 W CpuPowerCalculator: UID 10128 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.395   566   607 W CpuPowerCalculator: UID 10128 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.395   566   607 W CpuPowerCalculator: UID 10128 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.404   566   607 W CpuPowerCalculator: UID 10128 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.404   566   607 W CpuPowerCalculator: UID 10127 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.404   566   607 W CpuPowerCalculator: UID 10127 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.405   566   607 W CpuPowerCalculator: UID 10127 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.405   566   607 W CpuPowerCalculator: UID 10127 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.405   566   607 W CpuPowerCalculator: UID 10125 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.405   566   607 W CpuPowerCalculator: UID 10125 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.417   566   607 W CpuPowerCalculator: UID 10125 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.418   566   607 W CpuPowerCalculator: UID 10125 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.418   566   607 W CpuPowerCalculator: UID 10124 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.425   566   607 W CpuPowerCalculator: UID 10124 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.437   566   607 W CpuPowerCalculator: UID 10124 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.437   566   607 W CpuPowerCalculator: UID 10124 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.437   566   607 W CpuPowerCalculator: UID 10123 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.446   566   607 W CpuPowerCalculator: UID 10123 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.448   566   607 W CpuPowerCalculator: UID 10123 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.450   566   607 W CpuPowerCalculator: UID 10123 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.456   566   607 W CpuPowerCalculator: UID 10121 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.458   566   607 W CpuPowerCalculator: UID 10121 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.458   566   607 W CpuPowerCalculator: UID 10121 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.459   566   607 W CpuPowerCalculator: UID 10121 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.464   566   607 W CpuPowerCalculator: UID 10121 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.464   566   607 W CpuPowerCalculator: UID 10120 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.465   566   607 W CpuPowerCalculator: UID 10120 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.469   566   607 W CpuPowerCalculator: UID 10120 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.469   566   607 W CpuPowerCalculator: UID 10120 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.471   566   607 W CpuPowerCalculator: UID 10120 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.471   566   607 W CpuPowerCalculator: UID 10118 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.473   566   607 W CpuPowerCalculator: UID 10118 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.474   566   607 W CpuPowerCalculator: UID 10118 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.482   566   607 W CpuPowerCalculator: UID 10118 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.482   566   607 W CpuPowerCalculator: UID 10117 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.484   566   607 W CpuPowerCalculator: UID 10117 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.484   566   607 W CpuPowerCalculator: UID 10117 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.485   566   607 W CpuPowerCalculator: UID 10117 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.490   566   607 W CpuPowerCalculator: UID 10116 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.493   566   607 W CpuPowerCalculator: UID 10116 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.493   566   607 W CpuPowerCalculator: UID 10116 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.499   566   607 W CpuPowerCalculator: UID 10116 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.503   566   607 W CpuPowerCalculator: UID 10105 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.505   566   607 W CpuPowerCalculator: UID 10105 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.509   566   607 W CpuPowerCalculator: UID 10105 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.510   566   607 W CpuPowerCalculator: UID 10105 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.510   566   607 W CpuPowerCalculator: UID 10104 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.511   566   607 W CpuPowerCalculator: UID 10104 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.511   566   607 W CpuPowerCalculator: UID 10104 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.511   566   607 W CpuPowerCalculator: UID 10104 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.511   566   607 W CpuPowerCalculator: UID 10104 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.511   566   607 W CpuPowerCalculator: UID 10099 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.511   566   607 W CpuPowerCalculator: UID 10099 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.518   566   607 W CpuPowerCalculator: UID 10099 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.519   566   607 W CpuPowerCalculator: UID 10099 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.519   566   607 W CpuPowerCalculator: UID 10094 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.523   566   607 W CpuPowerCalculator: UID 10094 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.524   566   607 W CpuPowerCalculator: UID 10094 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.525   566   607 W CpuPowerCalculator: UID 10094 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.525   566   607 W CpuPowerCalculator: UID 10089 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.525   566   607 W CpuPowerCalculator: UID 10089 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.526   566   607 W CpuPowerCalculator: UID 10089 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.526   566   607 W CpuPowerCalculator: UID 10089 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.527   566   607 W CpuPowerCalculator: UID 10089 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.527   566   607 W CpuPowerCalculator: UID 10086 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.528   566   607 W CpuPowerCalculator: UID 10086 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.534   566   607 W CpuPowerCalculator: UID 10086 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.535   566   607 W CpuPowerCalculator: UID 10086 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.537   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:21:45.537   566   607 W CpuPowerCalculator: UID 10086 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.537   566   607 W CpuPowerCalculator: UID 10085 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.538   566   607 W CpuPowerCalculator: UID 10085 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.538   566   607 W CpuPowerCalculator: UID 10085 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.538   566   607 W CpuPowerCalculator: UID 10085 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.538   566   607 W CpuPowerCalculator: UID 10083 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.538   566   607 W CpuPowerCalculator: UID 10083 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.539   566   607 W CpuPowerCalculator: UID 10083 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.541   566   607 W CpuPowerCalculator: UID 10083 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.541   566   607 W CpuPowerCalculator: UID 10083 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.541   566   607 W CpuPowerCalculator: UID 9999 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 9999 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 2000 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 2000 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 2000 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 2000 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 1092 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.542   566   607 W CpuPowerCalculator: UID 1092 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.543   566   607 W CpuPowerCalculator: UID 1086 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.543   566   607 W CpuPowerCalculator: UID 1086 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.543   566   607 W CpuPowerCalculator: UID 1082 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.543   566   607 W CpuPowerCalculator: UID 1082 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.546   566   607 W CpuPowerCalculator: UID 1073 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.546   566   607 W CpuPowerCalculator: UID 1073 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.546   566   607 W CpuPowerCalculator: UID 1073 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1073 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1072 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1072 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1069 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1069 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1068 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.547   566   607 W CpuPowerCalculator: UID 1068 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.548   566   607 W CpuPowerCalculator: UID 1068 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.548   566   607 W CpuPowerCalculator: UID 1068 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.548   566   607 W CpuPowerCalculator: UID 1067 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.548   566   607 W CpuPowerCalculator: UID 1067 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.549   566   607 W CpuPowerCalculator: UID 1066 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.550   566   607 W CpuPowerCalculator: UID 1066 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.550   566   607 W CpuPowerCalculator: UID 1058 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.551   566   607 W CpuPowerCalculator: UID 1058 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.551   566   607 W CpuPowerCalculator: UID 1053 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.551   566   607 W CpuPowerCalculator: UID 1053 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.552   566   607 W CpuPowerCalculator: UID 1047 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.560   566   607 W CpuPowerCalculator: UID 1047 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.561   566   607 W CpuPowerCalculator: UID 1046 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.563   566   607 W CpuPowerCalculator: UID 1046 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.563   566   607 W CpuPowerCalculator: UID 1041 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.574   566   607 W CpuPowerCalculator: UID 1041 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.574   566   607 W CpuPowerCalculator: UID 1040 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.574   566   607 W CpuPowerCalculator: UID 1040 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.575   566   607 W CpuPowerCalculator: UID 1036 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.576 16378 16410 D EGL_emulation: app_time_stats: avg=60.89ms min=32.04ms max=144.73ms count=17
+12-08 07:21:45.577   566   607 W CpuPowerCalculator: UID 1036 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.577   566   607 W CpuPowerCalculator: UID 1021 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.577   566   607 W CpuPowerCalculator: UID 1021 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.578   566   607 W CpuPowerCalculator: UID 1020 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.578   566   607 W CpuPowerCalculator: UID 1020 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.578   566   607 W CpuPowerCalculator: UID 1019 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.579   566   607 W CpuPowerCalculator: UID 1019 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.579   566   607 W CpuPowerCalculator: UID 1017 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.579   566   607 W CpuPowerCalculator: UID 1017 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.581   566   607 W CpuPowerCalculator: UID 1013 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.582   566   607 W CpuPowerCalculator: UID 1013 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.582   566   607 W CpuPowerCalculator: UID 1010 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.589   566   607 W CpuPowerCalculator: UID 1010 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.590   566   607 W CpuPowerCalculator: UID 1002 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.593   566   607 W CpuPowerCalculator: UID 1002 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.593   566   607 W CpuPowerCalculator: UID 1002 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.593   566   607 W CpuPowerCalculator: UID 1002 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.594   566   607 W CpuPowerCalculator: UID 1001 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.594   566   607 W CpuPowerCalculator: UID 1001 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.596   566   607 W CpuPowerCalculator: UID 1001 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.597   566   607 W CpuPowerCalculator: UID 1001 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.597   566   607 W CpuPowerCalculator: UID 1000 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.597   566   607 W CpuPowerCalculator: UID 1000 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.597   566   607 W CpuPowerCalculator: UID 1000 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.598   566   607 W CpuPowerCalculator: UID 1000 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.599   566   607 W CpuPowerCalculator: UID 0 CPU cluster # mismatch: Power Profile # 2 actual # 4
+12-08 07:21:45.600   566   607 W CpuPowerCalculator: UID 0 CPU freq # mismatch: Power Profile # 2 actual # 8
+12-08 07:21:45.695   413   508 D AF::Track: interceptBuffer: took 1040us to intercept 0 tracks
+12-08 07:21:45.855   413   508 D AF::Track: interceptBuffer: took 1192us to intercept 0 tracks
+12-08 07:21:46.042   413   508 D AF::Track: interceptBuffer: took 3842us to intercept 0 tracks
+12-08 07:21:46.310   413   508 D AF::Track: interceptBuffer: took 1455us to intercept 0 tracks
+12-08 07:21:46.420   413   508 D AF::Track: interceptBuffer: took 949us to intercept 0 tracks
+12-08 07:21:46.611 16378 16410 D EGL_emulation: app_time_stats: avg=44.33ms min=31.55ms max=65.68ms count=23
+12-08 07:21:46.806   413   508 D AF::Track: interceptBuffer: took 1056us to intercept 0 tracks
+12-08 07:21:47.620 16378 16410 D EGL_emulation: app_time_stats: avg=45.16ms min=30.09ms max=61.02ms count=22
+12-08 07:21:47.759   413   508 D AF::Track: interceptBuffer: took 3888us to intercept 0 tracks
+12-08 07:21:47.848   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 1626/1634 (recycle/alloc) - 16/3264 (fetch/transfer)
+12-08 07:21:47.862   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 1627/1633 (recycle/alloc) - 11/1632 (fetch/transfer)
+12-08 07:21:48.235   413   508 D AF::Track: interceptBuffer: took 614us to intercept 0 tracks
+12-08 07:21:48.636 16378 16410 D EGL_emulation: app_time_stats: avg=55.96ms min=43.21ms max=79.99ms count=18
+12-08 07:21:48.804   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:21:49.004   413   508 D AF::Track: interceptBuffer: took 2343us to intercept 0 tracks
+12-08 07:21:49.026   413   508 D AF::Track: interceptBuffer: took 1309us to intercept 0 tracks
+12-08 07:21:49.117   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:21:49.212   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(8)
+12-08 07:21:49.282   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:21:49.288   413   508 D AF::Track: interceptBuffer: took 805us to intercept 0 tracks
+12-08 07:21:49.503   413   508 D AF::Track: interceptBuffer: took 1089us to intercept 0 tracks
+12-08 07:21:49.689 16378 16410 D EGL_emulation: app_time_stats: avg=69.31ms min=46.09ms max=126.20ms count=15
+12-08 07:21:49.758   566  2271 D WifiNl80211Manager: Scan result ready event
+12-08 07:21:49.759   566  2271 D WifiNative: Scan result ready event
+12-08 07:21:49.835   413   508 D AF::Track: interceptBuffer: took 2074us to intercept 0 tracks
+12-08 07:21:49.990   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(14)
+12-08 07:21:50.106   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(30)
+12-08 07:21:50.136   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(7)
+12-08 07:21:50.139   413   508 D AF::Track: interceptBuffer: took 857us to intercept 0 tracks
+12-08 07:21:50.162   413   508 D AF::Track: interceptBuffer: took 4385us to intercept 0 tracks
+12-08 07:21:50.211   413   508 D AF::Track: interceptBuffer: took 6936us to intercept 0 tracks
+12-08 07:21:50.251   413   508 D AF::Track: interceptBuffer: took 1220us to intercept 0 tracks
+12-08 07:21:50.705   413   508 D AF::Track: interceptBuffer: took 1326us to intercept 0 tracks
+12-08 07:21:50.727 16378 16410 D EGL_emulation: app_time_stats: avg=73.76ms min=35.24ms max=122.80ms count=14
+12-08 07:21:51.714   413   508 D AF::Track: interceptBuffer: took 741us to intercept 0 tracks
+12-08 07:21:51.777 16378 16410 D EGL_emulation: app_time_stats: avg=51.73ms min=35.77ms max=63.23ms count=20
+12-08 07:21:51.905   413   508 D AF::Track: interceptBuffer: took 828us to intercept 0 tracks
+12-08 07:21:52.155   413   508 D AF::Track: interceptBuffer: took 1206us to intercept 0 tracks
+12-08 07:21:52.222   413   508 D AF::Track: interceptBuffer: took 1693us to intercept 0 tracks
+12-08 07:21:52.745   413   508 D AF::Track: interceptBuffer: took 740us to intercept 0 tracks
+12-08 07:21:52.784 16378 16410 D EGL_emulation: app_time_stats: avg=49.92ms min=35.87ms max=67.70ms count=20
+12-08 07:21:52.838   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:21:53.240   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 4(32768 size) used buffers - 1839/1847 (recycle/alloc) - 16/3691 (fetch/transfer)
+12-08 07:21:53.244   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(2)
+12-08 07:21:53.247   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 2(9216 size) used buffers - 1840/1846 (recycle/alloc) - 12/1846 (fetch/transfer)
+12-08 07:21:53.793 16378 16410 D EGL_emulation: app_time_stats: avg=46.86ms min=34.01ms max=81.47ms count=21
+12-08 07:21:54.381   413   508 D AF::Track: interceptBuffer: took 4058us to intercept 0 tracks
+12-08 07:21:54.465   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:21:54.674   413   508 D AF::Track: interceptBuffer: took 1686us to intercept 0 tracks
+12-08 07:21:54.826 16378 16410 D EGL_emulation: app_time_stats: avg=44.67ms min=28.25ms max=62.54ms count=23
+12-08 07:21:55.444   413   508 D AF::Track: interceptBuffer: took 1082us to intercept 0 tracks
+12-08 07:21:55.863 16378 16410 D EGL_emulation: app_time_stats: avg=43.93ms min=27.41ms max=58.11ms count=23
+12-08 07:21:56.508   413   508 D AF::Track: interceptBuffer: took 629us to intercept 0 tracks
+12-08 07:21:56.643   413   508 D AF::Track: interceptBuffer: took 1196us to intercept 0 tracks
+12-08 07:21:56.777   413   508 D AF::Track: interceptBuffer: took 868us to intercept 0 tracks
+12-08 07:21:56.918 16378 16410 D EGL_emulation: app_time_stats: avg=41.10ms min=21.37ms max=64.21ms count=25
+12-08 07:21:57.167   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:21:57.234   413   508 D AF::Track: interceptBuffer: took 1802us to intercept 0 tracks
+12-08 07:21:57.317   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:21:57.503   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(7)
+12-08 07:21:57.934 16378 16410 D EGL_emulation: app_time_stats: avg=43.51ms min=27.99ms max=76.32ms count=23
+12-08 07:21:58.364   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 2029/2037 (recycle/alloc) - 16/4070 (fetch/transfer)
+12-08 07:21:58.546   413   508 D AF::Track: interceptBuffer: took 526us to intercept 0 tracks
+12-08 07:21:58.615   413   508 D AF::Track: interceptBuffer: took 1082us to intercept 0 tracks
+12-08 07:21:58.700   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 2043/2049 (recycle/alloc) - 13/2048 (fetch/transfer)
+12-08 07:21:58.710   413   508 D AF::Track: interceptBuffer: took 1259us to intercept 0 tracks
+12-08 07:21:58.935 16378 16410 D EGL_emulation: app_time_stats: avg=37.25ms min=19.90ms max=59.02ms count=26
+12-08 07:21:59.004 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:21:59.004 16378 16410 D PerformanceMonitor: Total Frames: 185657
+12-08 07:21:59.004 16378 16410 D PerformanceMonitor: Current FPS: 22.4
+12-08 07:21:59.004 16378 16410 D PerformanceMonitor: Average Frame Time: 43.90 ms
+12-08 07:21:59.006 16378 16410 D PerformanceMonitor: Min Frame Time: 12.91 ms
+12-08 07:21:59.006 16378 16410 D PerformanceMonitor: Max Frame Time: 245.84 ms
+12-08 07:21:59.006 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:21:59.006 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:21:59.660   413   508 D AF::Track: interceptBuffer: took 885us to intercept 0 tracks
+12-08 07:21:59.906   413   508 D AF::Track: interceptBuffer: took 1100us to intercept 0 tracks
+12-08 07:21:59.951 16378 16410 D EGL_emulation: app_time_stats: avg=40.28ms min=29.56ms max=65.32ms count=24
+12-08 07:22:00.016  1507  1692 I AiAiEcho: Predicting[0]: 
+12-08 07:22:00.034  1507  1692 I AiAiEcho: EchoTargets: 
+12-08 07:22:00.034  1507  1692 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 07:22:00.034  1507  1692 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 07:22:00.043  1507  1692 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 07:22:00.046   413   508 D AF::Track: interceptBuffer: took 2317us to intercept 0 tracks
+12-08 07:22:00.047   794   794 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 07:22:00.268   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:22:00.385   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:22:00.561   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(21)
+12-08 07:22:00.968 16378 16410 D EGL_emulation: app_time_stats: avg=44.74ms min=22.37ms max=53.95ms count=22
+12-08 07:22:01.198   413   508 D AF::Track: interceptBuffer: took 957us to intercept 0 tracks
+12-08 07:22:01.985 16378 16410 D EGL_emulation: app_time_stats: avg=45.32ms min=31.81ms max=58.01ms count=22
+12-08 07:22:02.355   413   508 D AF::Track: interceptBuffer: took 1383us to intercept 0 tracks
+12-08 07:22:02.465   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(6)
+12-08 07:22:02.583   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(18)
+12-08 07:22:02.700   413   508 D AF::Track: interceptBuffer: took 805us to intercept 0 tracks
+12-08 07:22:02.834   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:22:03.010 16378 16410 D EGL_emulation: app_time_stats: avg=48.09ms min=30.86ms max=62.39ms count=21
+12-08 07:22:03.283   413   508 D AF::Track: interceptBuffer: took 1886us to intercept 0 tracks
+12-08 07:22:03.419   413   508 D AF::Track: interceptBuffer: took 1433us to intercept 0 tracks
+12-08 07:22:03.718   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 7(57344 size) used buffers - 2241/2249 (recycle/alloc) - 16/4489 (fetch/transfer)
+12-08 07:22:04.013   413   508 D AF::Track: interceptBuffer: took 725us to intercept 0 tracks
+12-08 07:22:04.023 16378 16410 D EGL_emulation: app_time_stats: avg=38.30ms min=22.99ms max=51.09ms count=26
+12-08 07:22:04.047   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 2248/2254 (recycle/alloc) - 13/2253 (fetch/transfer)
+12-08 07:22:04.146   413   508 D AF::Track: interceptBuffer: took 985us to intercept 0 tracks
+12-08 07:22:04.169   413   508 D AF::Track: interceptBuffer: took 936us to intercept 0 tracks
+12-08 07:22:04.645   413   508 D AF::Track: interceptBuffer: took 812us to intercept 0 tracks
+12-08 07:22:04.781   413   508 D AF::Track: interceptBuffer: took 1298us to intercept 0 tracks
+12-08 07:22:04.955   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:22:04.985   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:22:05.051 16378 16410 D EGL_emulation: app_time_stats: avg=53.78ms min=34.08ms max=144.88ms count=19
+12-08 07:22:05.163   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:22:05.176   413   508 D AF::Track: interceptBuffer: took 3181us to intercept 0 tracks
+12-08 07:22:05.246   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:05.363   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(48)
+12-08 07:22:06.079 16378 16410 D EGL_emulation: app_time_stats: avg=48.03ms min=30.65ms max=170.22ms count=21
+12-08 07:22:07.123 16378 16410 D EGL_emulation: app_time_stats: avg=41.54ms min=29.01ms max=66.18ms count=25
+12-08 07:22:07.825   413   508 D AF::Track: interceptBuffer: took 1438us to intercept 0 tracks
+12-08 07:22:08.055   413   508 D AF::Track: interceptBuffer: took 2044us to intercept 0 tracks
+12-08 07:22:08.141 16378 16410 D EGL_emulation: app_time_stats: avg=38.26ms min=27.06ms max=59.49ms count=26
+12-08 07:22:08.408 16378 16410 D WorldManager: World Status: 0 cells, 0 active, Memory: 0.00 MB, Day: 5, Time: 20.8
+12-08 07:22:08.725   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 2425/2433 (recycle/alloc) - 16/4862 (fetch/transfer)
+12-08 07:22:09.060   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 2439/2445 (recycle/alloc) - 13/2444 (fetch/transfer)
+12-08 07:22:09.156 16378 16410 D EGL_emulation: app_time_stats: avg=32.40ms min=21.49ms max=49.86ms count=30
+12-08 07:22:10.181 16378 16410 D EGL_emulation: app_time_stats: avg=29.31ms min=15.43ms max=56.83ms count=33
+12-08 07:22:10.340   413   508 D AF::Track: interceptBuffer: took 721us to intercept 0 tracks
+12-08 07:22:11.086   413   508 D AF::Track: interceptBuffer: took 655us to intercept 0 tracks
+12-08 07:22:11.130 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:22:11.130 16378 16410 D PerformanceMonitor: Total Frames: 185957
+12-08 07:22:11.131 16378 16410 D PerformanceMonitor: Current FPS: 41.7
+12-08 07:22:11.131 16378 16410 D PerformanceMonitor: Average Frame Time: 34.14 ms
+12-08 07:22:11.131 16378 16410 D PerformanceMonitor: Min Frame Time: 12.75 ms
+12-08 07:22:11.132 16378 16410 D PerformanceMonitor: Max Frame Time: 160.41 ms
+12-08 07:22:11.132 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:22:11.132 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:22:11.195 16378 16410 D EGL_emulation: app_time_stats: avg=28.03ms min=15.37ms max=39.70ms count=34
+12-08 07:22:11.539   413   508 D AF::Track: interceptBuffer: took 654us to intercept 0 tracks
+12-08 07:22:11.654   413   508 D AF::Track: interceptBuffer: took 1378us to intercept 0 tracks
+12-08 07:22:12.220 16378 16410 D EGL_emulation: app_time_stats: avg=28.26ms min=15.16ms max=52.17ms count=34
+12-08 07:22:12.818   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:22:13.059   413   508 D AF::Track: interceptBuffer: took 941us to intercept 0 tracks
+12-08 07:22:13.185   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:13.223 16378 16410 D EGL_emulation: app_time_stats: avg=29.43ms min=16.59ms max=49.64ms count=32
+12-08 07:22:13.825   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 2621/2629 (recycle/alloc) - 16/5254 (fetch/transfer)
+12-08 07:22:14.102   413   508 D AF::Track: interceptBuffer: took 1280us to intercept 0 tracks
+12-08 07:22:14.211   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 2635/2641 (recycle/alloc) - 13/2640 (fetch/transfer)
+12-08 07:22:14.260   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:22:14.263 16378 16410 D EGL_emulation: app_time_stats: avg=42.61ms min=27.21ms max=96.05ms count=24
+12-08 07:22:14.433   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(2)
+12-08 07:22:14.554   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(54)
+12-08 07:22:14.786   413   508 D AF::Track: interceptBuffer: took 4189us to intercept 0 tracks
+12-08 07:22:14.938   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:22:15.309 16378 16410 D EGL_emulation: app_time_stats: avg=69.11ms min=31.44ms max=286.46ms count=15
+12-08 07:22:15.321   413   508 D AF::Track: interceptBuffer: took 744us to intercept 0 tracks
+12-08 07:22:15.483   413   508 D AF::Track: interceptBuffer: took 1755us to intercept 0 tracks
+12-08 07:22:15.568   483   624 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:6, item map items:1700
+12-08 07:22:15.593   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(3)
+12-08 07:22:16.312 16378 16410 D EGL_emulation: app_time_stats: avg=36.83ms min=22.17ms max=70.61ms count=26
+12-08 07:22:16.454   413   508 D AF::Track: interceptBuffer: took 1013us to intercept 0 tracks
+12-08 07:22:17.183   413   508 D AF::Track: interceptBuffer: took 1564us to intercept 0 tracks
+12-08 07:22:17.352 16378 16410 D EGL_emulation: app_time_stats: avg=32.05ms min=19.52ms max=43.73ms count=31
+12-08 07:22:17.386   413   508 D AF::Track: interceptBuffer: took 817us to intercept 0 tracks
+12-08 07:22:17.767   413   508 D AF::Track: interceptBuffer: took 724us to intercept 0 tracks
+12-08 07:22:17.973   413   508 D AF::Track: interceptBuffer: took 1075us to intercept 0 tracks
+12-08 07:22:18.353 16378 16410 D EGL_emulation: app_time_stats: avg=29.57ms min=15.24ms max=45.46ms count=32
+12-08 07:22:18.815   413   508 D AF::Track: interceptBuffer: took 784us to intercept 0 tracks
+12-08 07:22:19.170   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 2822/2830 (recycle/alloc) - 16/5656 (fetch/transfer)
+12-08 07:22:19.383 16378 16410 D EGL_emulation: app_time_stats: avg=27.32ms min=19.21ms max=39.14ms count=36
+12-08 07:22:19.870   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 2852/2858 (recycle/alloc) - 13/2857 (fetch/transfer)
+12-08 07:22:19.945   413   508 D AF::Track: interceptBuffer: took 1190us to intercept 0 tracks
+12-08 07:22:20.390 16378 16410 D EGL_emulation: app_time_stats: avg=27.91ms min=16.79ms max=39.34ms count=33
+12-08 07:22:21.128   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(8)
+12-08 07:22:21.371   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:21.403 16378 16410 D EGL_emulation: app_time_stats: avg=28.15ms min=17.09ms max=51.15ms count=33
+12-08 07:22:21.463 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:22:21.463 16378 16410 D PerformanceMonitor: Total Frames: 186257
+12-08 07:22:21.464 16378 16410 D PerformanceMonitor: Current FPS: 33.7
+12-08 07:22:21.465 16378 16410 D PerformanceMonitor: Average Frame Time: 28.10 ms
+12-08 07:22:21.465 16378 16410 D PerformanceMonitor: Min Frame Time: 12.46 ms
+12-08 07:22:21.465 16378 16410 D PerformanceMonitor: Max Frame Time: 279.13 ms
+12-08 07:22:21.465 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:22:21.465 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:22:21.533   413   508 D AF::Track: interceptBuffer: took 777us to intercept 0 tracks
+12-08 07:22:21.668   413   508 D AF::Track: interceptBuffer: took 1273us to intercept 0 tracks
+12-08 07:22:22.435 16378 16410 D EGL_emulation: app_time_stats: avg=29.54ms min=15.92ms max=41.23ms count=33
+12-08 07:22:22.711   413   508 D AF::Track: interceptBuffer: took 1190us to intercept 0 tracks
+12-08 07:22:22.782   413   508 D AF::Track: interceptBuffer: took 2835us to intercept 0 tracks
+12-08 07:22:22.801   413   508 D AF::Track: interceptBuffer: took 673us to intercept 0 tracks
+12-08 07:22:22.823   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:22:22.963   413   508 D AF::Track: interceptBuffer: took 921us to intercept 0 tracks
+12-08 07:22:23.278   413   508 D AF::Track: interceptBuffer: took 641us to intercept 0 tracks
+12-08 07:22:23.454 16378 16410 D EGL_emulation: app_time_stats: avg=34.32ms min=18.64ms max=77.06ms count=27
+12-08 07:22:24.290   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3021/3029 (recycle/alloc) - 16/6054 (fetch/transfer)
+12-08 07:22:24.368   413   508 D AF::Track: interceptBuffer: took 1917us to intercept 0 tracks
+12-08 07:22:24.484 16378 16410 D EGL_emulation: app_time_stats: avg=41.88ms min=28.27ms max=78.77ms count=24
+12-08 07:22:24.731   413   508 D AF::Track: interceptBuffer: took 1852us to intercept 0 tracks
+12-08 07:22:24.774   413   508 D AF::Track: interceptBuffer: took 1310us to intercept 0 tracks
+12-08 07:22:24.921   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 3046/3052 (recycle/alloc) - 13/3051 (fetch/transfer)
+12-08 07:22:25.383   413   508 D AF::Track: interceptBuffer: took 839us to intercept 0 tracks
+12-08 07:22:25.534 16378 16410 D EGL_emulation: app_time_stats: avg=30.85ms min=18.22ms max=47.86ms count=32
+12-08 07:22:26.456   413   508 D AF::Track: interceptBuffer: took 858us to intercept 0 tracks
+12-08 07:22:26.535 16378 16410 D EGL_emulation: app_time_stats: avg=38.01ms min=24.92ms max=58.54ms count=26
+12-08 07:22:26.639   413   508 D AF::Track: interceptBuffer: took 1092us to intercept 0 tracks
+12-08 07:22:27.579 16378 16410 D EGL_emulation: app_time_stats: avg=37.71ms min=18.63ms max=52.45ms count=27
+12-08 07:22:27.586   413   508 D AF::Track: interceptBuffer: took 840us to intercept 0 tracks
+12-08 07:22:27.687   566   768 E ClipboardService: Denying clipboard access to com.android.chrome, application is not in focus nor is it a system service for user 0
+12-08 07:22:27.711  1507  1739 I AiAiTranslate: C2T - not in a conversation
+12-08 07:22:27.713   794   794 I ClipboardListener: Clipboard overlay suppressed.
+12-08 07:22:27.830   413   508 D AF::Track: interceptBuffer: took 1270us to intercept 0 tracks
+12-08 07:22:27.861   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:22:28.333   413   508 D AF::Track: interceptBuffer: took 3029us to intercept 0 tracks
+12-08 07:22:28.583 16378 16410 D EGL_emulation: app_time_stats: avg=54.68ms min=38.53ms max=92.46ms count=18
+12-08 07:22:28.774   413   508 D AF::Track: interceptBuffer: took 7049us to intercept 0 tracks
+12-08 07:22:29.302 16378 16410 D WorldManager: World Status: 0 cells, 0 active, Memory: 0.00 MB, Day: 5, Time: 21.0
+12-08 07:22:29.312   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:29.465   413   508 D AF::Track: interceptBuffer: took 807us to intercept 0 tracks
+12-08 07:22:29.635 16378 16410 D EGL_emulation: app_time_stats: avg=49.39ms min=31.35ms max=148.74ms count=21
+12-08 07:22:29.723   413   508 D AF::Track: interceptBuffer: took 5386us to intercept 0 tracks
+12-08 07:22:29.919   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3236/3244 (recycle/alloc) - 16/6484 (fetch/transfer)
+12-08 07:22:29.929   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 3237/3243 (recycle/alloc) - 14/3242 (fetch/transfer)
+12-08 07:22:30.032   413   508 D AF::Track: interceptBuffer: took 1131us to intercept 0 tracks
+12-08 07:22:30.080   413   508 D AF::Track: interceptBuffer: took 1196us to intercept 0 tracks
+12-08 07:22:30.282   566   654 W CpuMonitorService: Current CPU frequency (2199072) is greater than maximum CPU frequency (2) for policy ID (0). Skipping CPU frequency policy
+12-08 07:22:30.284   566   654 W CpuMonitorService: Current CPU frequency (1997794) is greater than maximum CPU frequency (2) for policy ID (1). Skipping CPU frequency policy
+12-08 07:22:30.284   566   654 W CpuMonitorService: Current CPU frequency (1988046) is greater than maximum CPU frequency (2) for policy ID (2). Skipping CPU frequency policy
+12-08 07:22:30.293   566   654 W CpuMonitorService: Current CPU frequency (2035758) is greater than maximum CPU frequency (2) for policy ID (3). Skipping CPU frequency policy
+12-08 07:22:30.677 16378 16410 D EGL_emulation: app_time_stats: avg=35.86ms min=19.67ms max=59.70ms count=28
+12-08 07:22:31.705 16378 16410 D EGL_emulation: app_time_stats: avg=35.18ms min=20.09ms max=57.42ms count=28
+12-08 07:22:31.961   413   508 D AF::Track: interceptBuffer: took 2722us to intercept 0 tracks
+12-08 07:22:32.781 16378 16410 D EGL_emulation: app_time_stats: avg=62.69ms min=39.02ms max=108.60ms count=17
+12-08 07:22:32.792   413   508 D AF::Track: interceptBuffer: took 606us to intercept 0 tracks
+12-08 07:22:32.823   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:22:32.836   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:22:32.982   413   508 D AF::Track: interceptBuffer: took 1310us to intercept 0 tracks
+12-08 07:22:33.209   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(1)
+12-08 07:22:33.812 16378 16410 D EGL_emulation: app_time_stats: avg=60.15ms min=38.80ms max=99.92ms count=17
+12-08 07:22:34.040 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:22:34.040 16378 16410 D PerformanceMonitor: Total Frames: 186557
+12-08 07:22:34.040 16378 16410 D PerformanceMonitor: Current FPS: 14.3
+12-08 07:22:34.041 16378 16410 D PerformanceMonitor: Average Frame Time: 34.74 ms
+12-08 07:22:34.041 16378 16410 D PerformanceMonitor: Min Frame Time: 13.63 ms
+12-08 07:22:34.048 16378 16410 D PerformanceMonitor: Max Frame Time: 143.68 ms
+12-08 07:22:34.048 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:22:34.048 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:22:34.831 16378 16410 D EGL_emulation: app_time_stats: avg=56.05ms min=33.41ms max=90.50ms count=18
+12-08 07:22:34.902   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(2)
+12-08 07:22:35.187   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3438/3446 (recycle/alloc) - 16/6888 (fetch/transfer)
+12-08 07:22:35.192   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 3439/3445 (recycle/alloc) - 15/3444 (fetch/transfer)
+12-08 07:22:35.243   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(2)
+12-08 07:22:35.496   413   508 D AF::Track: interceptBuffer: took 1649us to intercept 0 tracks
+12-08 07:22:35.856 16378 16410 D EGL_emulation: app_time_stats: avg=50.93ms min=39.68ms max=66.98ms count=20
+12-08 07:22:35.994   413   508 D AF::Track: interceptBuffer: took 949us to intercept 0 tracks
+12-08 07:22:36.266   413   508 D AF::Track: interceptBuffer: took 925us to intercept 0 tracks
+12-08 07:22:36.893 16378 16410 D EGL_emulation: app_time_stats: avg=48.55ms min=28.88ms max=67.67ms count=21
+12-08 07:22:37.248   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:37.923 16378 16410 D EGL_emulation: app_time_stats: avg=43.73ms min=28.93ms max=66.38ms count=23
+12-08 07:22:38.942 16378 16410 D EGL_emulation: app_time_stats: avg=50.57ms min=34.12ms max=76.69ms count=20
+12-08 07:22:39.029   413   508 D AF::Track: interceptBuffer: took 656us to intercept 0 tracks
+12-08 07:22:39.283   413   508 D AF::Track: interceptBuffer: took 4737us to intercept 0 tracks
+12-08 07:22:39.552   413   508 D AF::Track: interceptBuffer: took 836us to intercept 0 tracks
+12-08 07:22:39.979 16378 16410 D EGL_emulation: app_time_stats: avg=48.63ms min=36.20ms max=67.20ms count=21
+12-08 07:22:40.306   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3634/3642 (recycle/alloc) - 16/7280 (fetch/transfer)
+12-08 07:22:40.325   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 3635/3641 (recycle/alloc) - 15/3640 (fetch/transfer)
+12-08 07:22:40.992 16378 16410 D EGL_emulation: app_time_stats: avg=39.50ms min=26.28ms max=56.90ms count=25
+12-08 07:22:42.028 16378 16410 D EGL_emulation: app_time_stats: avg=35.23ms min=25.42ms max=53.05ms count=29
+12-08 07:22:42.387   413   508 D AF::Track: interceptBuffer: took 862us to intercept 0 tracks
+12-08 07:22:42.841   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:22:43.029 16378 16410 D EGL_emulation: app_time_stats: avg=40.64ms min=26.68ms max=63.48ms count=24
+12-08 07:22:44.066 16378 16410 D EGL_emulation: app_time_stats: avg=55.17ms min=27.21ms max=123.12ms count=18
+12-08 07:22:44.154   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:22:44.279   413   508 D AF::Track: interceptBuffer: took 4096us to intercept 0 tracks
+12-08 07:22:44.340   413   508 D AF::Track: interceptBuffer: took 2043us to intercept 0 tracks
+12-08 07:22:44.772   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(7)
+12-08 07:22:45.093 16378 16410 D EGL_emulation: app_time_stats: avg=170.46ms min=108.83ms max=305.72ms count=6
+12-08 07:22:45.194   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:45.222   413   508 D AF::Track: interceptBuffer: took 1967us to intercept 0 tracks
+12-08 07:22:45.419   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3829/3837 (recycle/alloc) - 16/7670 (fetch/transfer)
+12-08 07:22:45.429   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 3830/3836 (recycle/alloc) - 16/3835 (fetch/transfer)
+12-08 07:22:45.835   413   508 D AF::Track: interceptBuffer: took 2762us to intercept 0 tracks
+12-08 07:22:45.922   413   508 D AF::Track: interceptBuffer: took 865us to intercept 0 tracks
+12-08 07:22:46.150 16378 16410 D EGL_emulation: app_time_stats: avg=54.68ms min=33.19ms max=87.83ms count=19
+12-08 07:22:46.917   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(5)
+12-08 07:22:46.989   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:22:47.166 16378 16410 D EGL_emulation: app_time_stats: avg=50.10ms min=33.52ms max=89.37ms count=20
+12-08 07:22:47.261   413   508 D AF::Track: interceptBuffer: took 797us to intercept 0 tracks
+12-08 07:22:47.528   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(4)
+12-08 07:22:47.535   413   508 D AF::Track: interceptBuffer: took 761us to intercept 0 tracks
+12-08 07:22:48.170 16378 16410 D EGL_emulation: app_time_stats: avg=39.45ms min=20.91ms max=55.53ms count=25
+12-08 07:22:48.714 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:22:48.714 16378 16410 D PerformanceMonitor: Total Frames: 186857
+12-08 07:22:48.714 16378 16410 D PerformanceMonitor: Current FPS: 19.2
+12-08 07:22:48.714 16378 16410 D PerformanceMonitor: Average Frame Time: 42.18 ms
+12-08 07:22:48.716 16378 16410 D PerformanceMonitor: Min Frame Time: 13.43 ms
+12-08 07:22:48.717 16378 16410 D PerformanceMonitor: Max Frame Time: 279.77 ms
+12-08 07:22:48.717 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:22:48.717 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:22:49.070   413   508 D AF::Track: interceptBuffer: took 846us to intercept 0 tracks
+12-08 07:22:49.095   413   508 D AF::Track: interceptBuffer: took 922us to intercept 0 tracks
+12-08 07:22:49.193 16378 16410 D EGL_emulation: app_time_stats: avg=30.17ms min=18.85ms max=60.78ms count=31
+12-08 07:22:50.184   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(9)
+12-08 07:22:50.193 16378 16410 D EGL_emulation: app_time_stats: avg=28.17ms min=16.86ms max=43.29ms count=33
+12-08 07:22:51.020   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 4043/4051 (recycle/alloc) - 16/8098 (fetch/transfer)
+12-08 07:22:51.035   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 4044/4050 (recycle/alloc) - 18/4049 (fetch/transfer)
+12-08 07:22:51.199 16378 16410 D EGL_emulation: app_time_stats: avg=27.22ms min=17.88ms max=37.08ms count=35
+12-08 07:22:51.767   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(17)
+12-08 07:22:51.885   413   508 D AF::Track: interceptBuffer: took 1071us to intercept 0 tracks
+12-08 07:22:52.234 16378 16410 D EGL_emulation: app_time_stats: avg=26.36ms min=13.23ms max=41.46ms count=35
+12-08 07:22:52.720   413   508 D AF::Track: interceptBuffer: took 691us to intercept 0 tracks
+12-08 07:22:52.816   794   794 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-08 07:22:53.142   777   777 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-08 07:22:53.175   413   508 D AudioFlinger: mixer(0x734cd0f8f930) throttle end: throttle time(2)
+12-08 07:22:53.246 16378 16410 D EGL_emulation: app_time_stats: avg=29.03ms min=14.65ms max=55.85ms count=32
+12-08 07:22:53.830   413   508 D AF::Track: interceptBuffer: took 869us to intercept 0 tracks
+12-08 07:22:54.259 16378 16410 D EGL_emulation: app_time_stats: avg=27.27ms min=17.96ms max=41.64ms count=35
+12-08 07:22:55.263 16378 16410 D EGL_emulation: app_time_stats: avg=28.82ms min=12.00ms max=52.58ms count=32
+12-08 07:22:55.576   413   508 D AF::Track: interceptBuffer: took 1373us to intercept 0 tracks
+12-08 07:22:56.091   485 19373 D BufferPoolAccessor2.0: bufferpool2 0x72a82745a088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 4235/4243 (recycle/alloc) - 16/8482 (fetch/transfer)
+12-08 07:22:56.104   496 19374 D BufferPoolAccessor2.0: bufferpool2 0x720706cd66e8 : 4(18432 size) total buffers - 1(4608 size) used buffers - 4236/4242 (recycle/alloc) - 18/4241 (fetch/transfer)
+12-08 07:22:56.294 16378 16410 D EGL_emulation: app_time_stats: avg=28.53ms min=18.03ms max=52.56ms count=33
+12-08 07:22:57.209   413   508 D AF::Track: interceptBuffer: took 743us to intercept 0 tracks
+12-08 07:22:57.255   413   508 D AF::Track: interceptBuffer: took 992us to intercept 0 tracks
+12-08 07:22:57.308 16378 16410 D EGL_emulation: app_time_stats: avg=29.30ms min=14.75ms max=46.81ms count=33
+12-08 07:22:57.503   413   508 D AF::Track: interceptBuffer: took 788us to intercept 0 tracks
+12-08 07:22:57.526   413   508 D AF::Track: interceptBuffer: took 920us to intercept 0 tracks
+12-08 07:22:57.660   413   508 D AF::Track: interceptBuffer: took 588us to intercept 0 tracks
+12-08 07:22:57.792 16378 16410 D PerformanceMonitor: ========== Performance Report ==========
+12-08 07:22:57.792 16378 16410 D PerformanceMonitor: Total Frames: 187157
+12-08 07:22:57.792 16378 16410 D PerformanceMonitor: Current FPS: 33.4
+12-08 07:22:57.793 16378 16410 D PerformanceMonitor: Average Frame Time: 23.78 ms
+12-08 07:22:57.793 16378 16410 D PerformanceMonitor: Min Frame Time: 11.06 ms
+12-08 07:22:57.795 16378 16410 D PerformanceMonitor: Max Frame Time: 46.67 ms
+12-08 07:22:57.795 16378 16410 D PerformanceMonitor: Memory Usage: 0.0%
+12-08 07:22:57.795 16378 16410 D PerformanceMonitor: =========================================
+12-08 07:22:57.797   413   508 D AF::Track: interceptBuffer: took 711us to intercept 0 tracks
+12-08 07:22:58.320 16378 16410 D EGL_emulation: app_time_stats: avg=30.25ms min=15.92ms max=41.25ms count=32
+12-08 07:22:58.504   413   508 D AF::Track: interceptBuffer: took 958us to intercept 0 tracks
+12-08 07:22:59.345 16378 16410 D EGL_emulation: app_time_stats: avg=29.89ms min=19.93ms max=40.88ms count=33
+12-08 07:22:59.509   413   508 D AF::Track: interceptBuffer: took 3972us to intercept 0 tracks
+12-08 07:22:59.546     0     0 I logd    : logdr: UID=2000 GID=2000 PID=19423 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
