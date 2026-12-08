@@ -29,6 +29,7 @@ blockDataOffset=600 fileSize=5096
 blockCount=32
 bsxflags=1
   bsxflags[0]=27 (0x0000001B)
+collision node_index=15(NiNode) rigid_body_index=18(bhkRigidBody) target_name=none
 nodes=32
 node[0] name=ShingleOnFire01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

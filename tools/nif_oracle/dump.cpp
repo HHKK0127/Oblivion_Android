@@ -124,6 +124,29 @@ int main(int argc, char** argv) {
         }
     }
 
+    // #236: bhkCollisionObject references. Block indices are deterministic, so
+    // they are printed as-is, each with the type it resolves to: an index that
+    // matches but points at a different type still shows up as a diff.
+    {
+        CollisionObject collision;
+        if (parser.parseBhkCollisionObject(collision)) {
+            auto describe = [&parser](uint32_t index) -> std::string {
+                if (index == 0xFFFFFFFFu) return "none";
+                const std::string type = parser.getBlockTypeName(index);
+                char buf[64];
+                snprintf(buf, sizeof(buf), "%u(%s)", index,
+                         type.empty() ? "?" : type.c_str());
+                return buf;
+            };
+            printf("collision node_index=%s rigid_body_index=%s target_name=%s\n",
+                   describe(collision.nodeIndex).c_str(),
+                   describe(collision.rigidBodyIndex).c_str(),
+                   collision.targetName.empty() ? "none" : collision.targetName.c_str());
+        } else {
+            printf("collision=none\n");
+        }
+    }
+
     const auto& nodes = parser.getNodes();
     printf("nodes=%zu\n", nodes.size());
     for (size_t i = 0; i < nodes.size(); ++i) {

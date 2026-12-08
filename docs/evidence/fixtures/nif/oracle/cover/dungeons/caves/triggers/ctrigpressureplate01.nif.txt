@@ -31,6 +31,7 @@ blockDataOffset=660 fileSize=24588
 blockCount=35
 bsxflags=1
   bsxflags[0]=11 (0x0000000B)
+collision node_index=13(NiNode) rigid_body_index=15(bhkRigidBody) target_name=none
 nodes=35
 node[0] name=CTrigPressurePlate01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

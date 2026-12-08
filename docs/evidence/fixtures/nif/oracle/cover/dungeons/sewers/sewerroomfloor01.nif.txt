@@ -22,6 +22,7 @@ blockDataOffset=390 fileSize=1948
 blockCount=14
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
+collision node_index=0(NiNode) rigid_body_index=6(bhkRigidBody) target_name=sewerRoomFloor01
 nodes=14
 node[0] name=sewerRoomFloor01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

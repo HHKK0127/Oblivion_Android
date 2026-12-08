@@ -10,6 +10,7 @@ blockTypeIndices=2 hash=3150e0a0869f4e0a
 blockDataOffset=106 fileSize=523
 blockCount=2
 bsxflags=0
+collision=none
 nodes=2
 node[0] name= type=NiTriStrips typeIdx=0 parent=-1 children=0 hasGeom=1
 geom[0] name=

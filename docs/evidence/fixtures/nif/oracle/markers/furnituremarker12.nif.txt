@@ -16,6 +16,7 @@ blockTypeIndices=15 hash=bc58126acf9ec0ba
 blockDataOffset=299 fileSize=27822
 blockCount=15
 bsxflags=0
+collision=none
 nodes=15
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSFurnitureMarker typeIdx=1 parent=-1 children=0 hasGeom=0

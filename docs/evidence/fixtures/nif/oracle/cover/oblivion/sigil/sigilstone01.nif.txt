@@ -62,6 +62,7 @@ blockDataOffset=2004 fileSize=125110
 blockCount=360
 bsxflags=1
   bsxflags[0]=11 (0x0000000B)
+collision node_index=216(NiNode) rigid_body_index=221(bhkRigidBody) target_name=none
 nodes=360
 node[0] name=SigilStone01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

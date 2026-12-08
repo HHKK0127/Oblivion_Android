@@ -14,6 +14,7 @@ blockTypeIndices=9 hash=7939c0291fad620a
 blockDataOffset=244 fileSize=3575
 blockCount=9
 bsxflags=0
+collision=none
 nodes=9
 node[0] name=Marker_error type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name=Marker_error:0 type=NiTriShape typeIdx=1 parent=-1 children=0 hasGeom=1

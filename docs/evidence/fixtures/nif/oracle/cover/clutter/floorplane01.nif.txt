@@ -20,6 +20,7 @@ blockDataOffset=272 fileSize=1289
 blockCount=11
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
+collision node_index=0(NiNode) rigid_body_index=3(bhkRigidBodyT) target_name=none
 nodes=11
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

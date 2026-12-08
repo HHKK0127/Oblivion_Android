@@ -22,6 +22,7 @@ blockDataOffset=447 fileSize=80572
 blockCount=47
 bsxflags=1
   bsxflags[0]=11 (0x0000000B)
+collision node_index=0(NiNode) rigid_body_index=5(bhkRigidBodyT) target_name=Arrow
 nodes=47
 node[0] name=Arrow type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

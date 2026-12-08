@@ -22,6 +22,7 @@ blockDataOffset=388 fileSize=1904
 blockCount=13
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
+collision node_index=0(NiNode) rigid_body_index=4(bhkRigidBody) target_name=IcePad
 nodes=13
 node[0] name=IcePad type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

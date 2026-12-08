@@ -22,6 +22,7 @@ blockDataOffset=452 fileSize=6132
 blockCount=42
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
+collision node_index=0(NiNode) rigid_body_index=6(bhkRigidBodyT) target_name=SkCastleWallEx01
 nodes=42
 node[0] name=SkCastleWallEx01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

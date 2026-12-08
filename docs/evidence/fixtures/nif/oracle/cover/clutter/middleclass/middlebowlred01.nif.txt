@@ -24,6 +24,7 @@ blockDataOffset=479 fileSize=19830
 blockCount=37
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
+collision node_index=0(NiNode) rigid_body_index=17(bhkRigidBody) target_name=MiddleBowlRed01
 nodes=37
 node[0] name=MiddleBowlRed01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

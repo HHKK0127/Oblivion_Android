@@ -13,6 +13,7 @@ blockTypeIndices=8 hash=6066c9faa2eb76e8
 blockDataOffset=221 fileSize=2705
 blockCount=8
 bsxflags=0
+collision=none
 nodes=8
 node[0] name=MarkerX type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name=MarkerX:0 type=NiTriStrips typeIdx=1 parent=-1 children=0 hasGeom=1

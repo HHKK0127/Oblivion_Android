@@ -54,6 +54,7 @@ blockDataOffset=1241 fileSize=12813
 blockCount=72
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
+collision node_index=30(NiNode) rigid_body_index=32(bhkRigidBodyT) target_name=none
 nodes=72
 node[0] name=SigilLightTowerBase type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

@@ -23,6 +23,7 @@ blockDataOffset=1433 fileSize=59748
 blockCount=540
 bsxflags=1
   bsxflags[0]=7 (0x00000007)
+collision node_index=7(NiNode) rigid_body_index=11(bhkRigidBody) target_name=none
 nodes=540
 node[0] name=Scene Root type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSBound typeIdx=1 parent=-1 children=0 hasGeom=0

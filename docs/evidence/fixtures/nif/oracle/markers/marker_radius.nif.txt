@@ -11,6 +11,7 @@ blockTypeIndices=3 hash=c1928e536dc49748
 blockDataOffset=49 fileSize=1822
 blockCount=3
 bsxflags=0
+collision=none
 nodes=3
 node[0] name=NiTriShape type=NiTriShape typeIdx=0 parent=-1 children=0 hasGeom=1
 geom[0] name=NiTriShape

@@ -57,6 +57,7 @@ blockDataOffset=1910 fileSize=69283
 blockCount=369
 bsxflags=1
   bsxflags[0]=43 (0x0000002B)
+collision node_index=364(NiNode) rigid_body_index=367(bhkRigidBody) target_name=none
 nodes=369
 node[0] name=FlashGlow01 type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0
