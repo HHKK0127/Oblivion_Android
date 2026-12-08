@@ -286,3 +286,13 @@
 
 - 陰性対照: `target==-1` 行（Random 227 / Reset 228）は `current_page_` 不変 → `isElementVisible` 真 → marker は出る。既存実測 `docs/evidence/234/17` vs `20`（DOWN 保持）/ `17` vs `21`（UP 遷移）と整合。
 - 未確認: FAMILY/CHAIN 全行の id 対応、現行ビルドの実機 marker 再測。`#235` は禁止により未読。
+
+## 追記（2026-12-08）— レーン L（v745 追補, Part B パッチ適用可能化）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v745 追補 | `v745_partB_scope.md`（`:312-`） | Part B **パッチ適用可能化**（約 850 行）。D1/D2/D4/D5/D6/D7/D8 の**完全断片**（変更前後・`...` 不使用）、D8=`normalizeWrapWidth`＋`text_renderer.h` viewport getter、D7=builder(`menu_ui_builder.cpp`)/instantiator、**E1〜E10 期待値表**、`menu_xml_tests.cpp` 追加テスト断片、**適用順**、ロールバック 1 ブロック。**新規発見 D9（`TextMeasurer` 継ぎ目）**: `TextRenderer::getTextWidth` が非 `virtual` のため `FakeMetrics : TextRenderer` が静的束縛で効かず host がリンク不能 → D9 で解決（既存 D 番号不変）。`ui/text_wrap.cpp` を host `SOURCES` に追加。**E2 の `W=35` は誤り → `W=45`** に訂正。状態性: D6 に `parallax_depth_`（`+0x5c` 相当）と入力値（`+0x1b24`）/上下限（`+0x1b20`）をメンバ保持、`updateParallax` がフレーム更新・`render` は読むだけ（純関数で組まない）。 |
+
+- E 対応: D1→E2 / D2→E1・E2・E3 / D3→変更なし（回帰のみ）/ D4→E6 / D5→E5 / D6→E1〜E5＋E7/E8（部分）/ D7→E6・E8 / D8→E7・E8。E9/E10 は「`~` を含まず空白で折れる入力での回帰」に限定。
+- 陰性対照: 現行 port は E2/E3/E6 を満たさない（パッチ後に pass）。`/tmp/opencode/wrapsim.py` で E1〜E6 一致。`wrapText("AB",45)=={"AB"}` / `wrapText("A~B",1000)=={"AB"}` を追加陰性対照として固定。
+- 未確認: D9 継ぎ目の要裁定、E7 の 0 分岐（canon=viewport aspect vs 既存=無制限）、行頭タブの空行、`~` 分割の行数 +2 と `resize` の 1 行差、D8 の非対称（`0xFCA`/`0xFCB` 未保持）。
