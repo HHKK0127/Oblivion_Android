@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: fc8f81fc1bb4570810874b68dd705e5961d49a67 -->
+<!-- hash: 3171a39fd32f264f3e6458d8778d712d74a8b230 -->
 
 ## todo
 
@@ -97,6 +97,7 @@
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
 - [ ] `    #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
   > 2026-12-08 BSXFlags 増分 landed（commit 88bde3e3）。実装: nif-core の WalkState.bsx_flags（BSXFlags 腕で u32 を保持）、nif-ffi の nif_bsxflags_count / nif_bsxflags_value（追加のみ）、app NIFParser の bsxFlagsCount/bsxFlagValue、dump.cpp の bsxflags 行（10進+16進）、orig_src（ローカル専用）にも同じ収集。検証: fixture で BSXFlags を含む 75 本のうち 75 本すべて dump_orig=dump_rust（値は 0x2 の非ゼロ）、nif_oracle_check 104 same / 0 diff、assembleDebug BUILD SUCCESSFUL 37m55s。罠: scripts/nif_oracle_check.py --update の find_exe は path+'.exe' を先に見るため、古い Windows 版 dump_orig.exe があると 104 本が parse=0 で焼き直される。今回は .exe を退避して ELF 版で再生成し、amend した。次は bhkCollisionObject の 1 参照で序数規約（ordinal.h）を入れる。
+- [ ] `    #237` 【作製・低】disablefade のフェード除外と _mouseover_any の供給を port に反映する（v690）
 
 ## done
 

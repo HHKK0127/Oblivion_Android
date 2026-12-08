@@ -140,3 +140,12 @@
 
 - **canon B-4 更新（v739 反映）**: `E−0x8C` の値 read = 2 件（`0x592822` 0→INT_MAX / `0x592947`→`0xFCA`）。→ **0xFD5 スロット（layout 高さ）は `0xFCA` に消費される**。「出力未消費」は撤回。port は 0xFD5 を入力として保持しつつ、`0xFCB←0xFD4`（幅）/`0xFCA←0xFD5`（高さ）を実装する。`[確定(命令)]`
 - 未確定: v722 arg2 consumer / v724 `font+0x0C` 等 / v725 `0xB33A98` RTTI / v739 分岐A/B の「生値 vs 正規化」区別・`0x58CEB0`=UpdateFloat の再検証。
+
+## 追記（2026-12-08）— v740（分岐条件と 0xFCA/0xFCB）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v740 | `v740_fca_fcb.md` | `0x5926A4`/`0x5926B3` の分岐（`[esp+0x17]`=`0xFD8` 由来、fontflag=`0x576A30()[+0x14]`）。**分岐 A（条件=両 0、`0x576670` を呼ぶ）**: `0x576743` writeback で E−0x8C ← layout 高さ → `0xFCA`←layout 高さ。**分岐 B（呼ばない）**: `0x592822`→`0x592909` で E−0x8C ← 正規化 `f2i(0xFD5)`（0→INT_MAX）→ `0xFCA`←正規化値。合流 `0x592933 fild [E−0x9C]→push 0xFCB`（`0xFCB`←`f2i(0xFD4)`）/ `0x592947 fild [E−0x8C]→push 0xFCA`。`0x58CEB0`=素の SetFloat（`ret 8`、既存値 read/clamp 無し）。 |
+
+- **結論**: `wraplimit` は「layout をスキップする条件下でのみ」`0xFCA`（高さ）に効く。通常経路は layout 高さ。canon B-4/port を改訂。分岐 B は `0x578C10==0` で早期終了（書かない）。
+- 未確定: `[0xA2FAA8]` 値、fontflag `[+0x14]` の意味、`0x58CA00` 内部 clamp、`0x578C10` 判定の意味。
