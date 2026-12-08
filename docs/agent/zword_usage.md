@@ -150,6 +150,8 @@
 - **`search_bytes` は強い**: データ参照は 4 バイト LE のアドレスパターンで引ける。
   例 `00 7D B3 00` → `0xB37D00` の 7 件（`0x51c097` ほか）を `status:complete` で返した。
 - **`instructions_at` も正確**: 命令と元バイトが一致（例 `0x57ea7c 68a90f0000 push 0FA9h`）。`instruction` / `bytes` / `file_offset` / `immediates` を返す。
-- **`xrefs` は当てにならない**: `reference_index` が `incomplete`（未デコード executable 約 4.47 MB）で、既知の参照を持つ `0xB37D00`/`0xB39440` にも **0 件**を返す。`status:partial` の 0 件は「無い」証明にならない。データ参照は `search_bytes` で引く。
-- **`decompile` の疑似コードは低忠実度**: 32-bit x86 の operand/命令が未モデルで `__opaque("instruction or operand form is not modeled for 32-bit x86")` が多発。分岐の骨格（`push 0FA9h` → `call GetTraitF` → `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h`）は読めるが、そのまま実装判断には使わない。**32-bit では `instructions_at` を一次資料にする**。
+- **`xrefs` は当てにならない（0 件＝参照なし、と誤読しない）**: 32-bit では `reference_index: incomplete` を返し（未デコード executable 約 4.47 MB）、**既知の参照を持つ `0xB37D00`/`0xB39440` にも 0 件**を返す。`status:partial` の 0 件は「無い」証明にならない。
+  → **参照探索は `search_bytes` で LE の絶対アドレスを直接引く**（例 `0xB37D00` → `00 7D B3 00`、`0xB39440` → `40 94 B3 00`）。実測で前者 7 件・後者 4 件を `status:complete` で返した。
+- **`decompile` の疑似コードは低忠実度**: 32-bit x86 の operand/命令が未モデルで `__opaque("instruction or operand form is not modeled for 32-bit x86")` が多発。
+  → **疑似コードではなく `instructions_at` で命令列（`address` / `bytes` / `instruction` / `file_offset` / `immediates`）を取り、自分で読む。** 例: `0x57ea7c 68a90f0000 push 0FA9h` → `call 0x588BD0`(GetTraitF) → `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h`。
 - 用途: 文字列/バイト探索・xref（`search_bytes`）・命令列の正確な引用。疑似コードの解釈と型付けは Ghidra（停止中）または capstone/objdump に譲る。
