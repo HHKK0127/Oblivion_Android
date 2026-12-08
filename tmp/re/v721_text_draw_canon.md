@@ -661,17 +661,17 @@
 - **clamp は dead**: tail（`0x5763CA`、callee 内）が writeback（`0x576743`、戻り後）より先に ctor+0xc を高さで上書きする。clamp の INT_MAX はどこにも読まれない。
 - **`[esp+0x24]` の初期化** = `0x575BA9 d9 80 50 08 00 00`（`fld [font+0x38->+0x850]`）→ `0x575BC4 89 44 24 1c`。slot は `[esp+0x24]`@`0x575F37` と同一 **E−1216**（esp=E−1244 / E−1252、差 8）。**行高の累積初期値はフォント縦メトリクス**で、ctor+0xc ではない。`[確定(命令)]`
 - **比較なし**: `[esp+0x24]` は `cmp` に現れない。`0x575F51` の cmp は E−1212 の別 slot。`[確定(命令)(negative)]`
-- render は `0xFD5` を **SetFloat しない**（`push 0xFD5` は getter `0x5923FB` の 1 site のみ）。E−140 の消費は D 待ち（B-5）。
+- render は `0xFD5` を **SetFloat しない**（`push 0xFD5` は getter `0x5923FB` の 1 site のみ）。ただし **レーン D（v739）の機械列挙で E−0x8C の値 read = 2 件**を確認: `0x592822 8b 4c 24 2c`（0 判定→0 なら `0x7FFFFFFF`）と `0x592947 db 44 24 2c`（`fild`→`0x592951 push 0xFCA`→`0x592956 call 0x58CEB0`）。→ **0xFD5 スロット（layout 高さ）は 0xFCA へ消費される**。`[確定(命令)]`（「出力未消費」は否定）
 
 ### B-5 未確定の持ち越し（1 箇所）
 
 - `0xFD7`（pagenum）の consumer（t#227 持ち越し）。
 - `ctor+0x18`（結果長）の他経路 read（`0x576670` は `+0x18` を読まず、BSString ヘッダ経由の見込み）。
-- `E−140`（`0xFD5` の書き戻し先）の消費判定（レーン D v739 待ち）。
+- `E−140`（`0xFD5` の書き戻し先）の消費は **v739 で閉止**（`0xFCA` へ）。残るのは分岐 A/B で「生値」か「正規化値」かの区別のみ。
 - `0x9854C0`（trim のシフト）の引数順（dst/src/len）。
 - `0x401E60`（realloc）の第 2 引数がバイト数かの契約。
 
 ### port 仕様 最終行（確定）
 
-- **`0xFD5`（wraplimit）は完全不活性**。入力は保持されるが値ロードも比較もされず、clamp も dead。port は trait を保持するだけでよい。
+- **`0xFD5`（wraplimit）は入力としては完全不活性**（値ロード 0・比較 0・clamp dead）。ただし **layout 後の高さは `0xFD5` スロット（E−0x8C）経由で `0xFCA` に書かれる**（`0x592947 fild [E−0x8C]` → `0x592951 push 0xFCA` → `0x592956 call 0x58CEB0`）。同様に `0xFCB` ← `0xFD4`（`0x592933`/`0x59293D`）。port は 0xFD5 を保持しつつ、**0xFCA/0xFCB に layout 幅/高さを反映する**。
 - **行数制御は `0xFD6`（wraplines）のハード停止と trim のみ**。超過時は最後の改行まで逆走査して NUL で切り、残テキストは破棄。省略記号なし。

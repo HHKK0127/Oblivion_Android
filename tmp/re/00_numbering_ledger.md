@@ -128,3 +128,15 @@
 - 未確認: E−140 の read 全列挙（既存 probe は store のみ）、ctor+0x18（結果長）の他経路 read。
 - **追補（`[esp+0x24]` 初期化）**: 初期化は `0x575BC4 mov [esp+0x1c],eax`＝`f2i(font+0x38->+0x850)`（slot E−1216）。ctor+0xc は値ロード 0 件（cmp/mov-INT_MAX/mov-tail のみ）で初期化元になり得ない。`[esp+0x24]` は `cmp` に現れない（`0x575F51` の cmp は E−1212 の別 slot）。→ **wraplimit(0xFD5) は完全に不活性、clamp も dead**。port は `0xFD5` を不活性 trait として扱う。`[確定(命令)(negative)]`
 - **v721 B 節（統合 2026-12-08）**: `tmp/re/v721_text_draw_canon.md` に B-1（arg2=0xFD4/arg3=0xFD5/arg5=0xFD6/arg6=0xFD1、絶対番地 E−0x9C/−0x8C/−0x90/−0x84）・B-2（空白→改行置換 / `~`→`"-\n"` / 候補なし→`-`＋改行 / 明示改行最優先 / タブ候補外）・B-3（wraplines 停止 `0x57625E`→`0x57628A` trim、最後の改行まで NUL、記号なし、残テキスト破棄）・B-4（`0xFD5` 完全不活性、clamp dead、`[esp+0x24]` init=font+0x850）・B-5（持ち越し 5 件）・port 最終行を転記。
+
+## 追記（2026-12-08）— レーン A/B/C/D（v722/v724/v725/v739）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v722 | `v722_showmessage.md` | showMessage = `FUN_00579C10`（cdecl 可変長、text,cb,flag,btn1,...,NULL→`0x5BC8B0`/`0x5BCC00`）。call site 90（即値 0 / GMST 66 / 可変 20 / 間接 3 / 戻値 1）。**非ブロッキング**（直後 add esp）。chargen 名検証 = `FUN_005CC200` id 0x5A → `0x5CCA77` → site `0x5CCBC8`。XML `menus/message_menu.xml`。 |
+| v724 | `v724_font_table.md` | `0x576A30`=font-table lazy singleton（引数0・`ret c3`×2・0x18B・ctor `0x576420`）。表 5×ptr(4B)、索引 `f2i(0xFD3-1.0)`@`0x9828C0`、**範囲チェック無し（OOB）**。fontobject 0x3C / FontData `0x3928=0x128+256*0x38` / glyph `0x38`。**送り幅=`entry+0x30+entry+0x24`、行高=`FontData+0x850`（=`glyph[0x20=space]+0x28`）**、`[0xB24/0xB30]`=ハイフングリフ。既定 font=3。 |
+| v725 | `v725_clas_hair_eyes.md` | CLAS playable bit0 は getter `0x51BEC0` の **7 site** に集約。21/111 選別は `FUN_00597340`（ClassMenu 0x406）の `0x59737A je`。**HAIR.DATA は 1 byte(`+0x48`)、bit3 は色名ラベル抑制のみ（候補除外なし）**。EYES.DATA は `+0x30` bit0、グローバル EYES リストは `0x44D950` 型8→`lea [edi+0x3c]` で構築（v691 U-2 訂正）。 |
+| v739 | `v739_render_reads.md` | `FUN_00592390` D₀=E−184（ret で 0 閉合）。値 read 41 / lea 9 / store 68。**E−0x8C(0xFD5) の値 read=2**（`0x592822` 0判定 / `0x592947 fild`→`0x592951 push 0xFCA`→`0x58CEB0`）+ lea 1（`0x5926FC`=0x576670 arg3）+ 再 store 1（`0x592909`）。E−0x5C←0xFAD=`x`、E−0x70←`fchs(0xFAC)`=`−y`。`edi+0x54←E−0x5C`、`edi+0x5c←E−0x70`。検算 0x592441=E−0x84=0xFD1 / 0x592417=E−0x8C=0xFD5 / 0x5926F6=E−0x90。 |
+
+- **canon B-4 更新（v739 反映）**: `E−0x8C` の値 read = 2 件（`0x592822` 0→INT_MAX / `0x592947`→`0xFCA`）。→ **0xFD5 スロット（layout 高さ）は `0xFCA` に消費される**。「出力未消費」は撤回。port は 0xFD5 を入力として保持しつつ、`0xFCB←0xFD4`（幅）/`0xFCA←0xFD5`（高さ）を実装する。`[確定(命令)]`
+- 未確定: v722 arg2 consumer / v724 `font+0x0C` 等 / v725 `0xB33A98` RTTI / v739 分岐A/B の「生値 vs 正規化」区別・`0x58CEB0`=UpdateFloat の再検証。
