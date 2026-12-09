@@ -430,6 +430,15 @@
 - port の `filewidth`/`fileheight` の実体 = 各**分割テクスチャ**の寸法（edge は 1024×64、隅は 64×64）。`[部分確定]`。
 - 受入: 保持設計 / crop 表 / 差分 / 反例 2 件（詳細はファイル）。
 
+## 追記（2026-12-09）— v765（bhk CInfo 末尾 16B・2010/2014, lane T）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v765 | `v765_bhk_cinfo_tail.md` | `nif.xml:2837-2841` の `bhkRigidBodyCInfo550_660` 末尾 16B = `Motion System`(1) + `Deactivator Type`(1) + `Solver Deactivation`(1) + `Quality Type`(1) + `Unused 05`(12)（CInfo 相対 **`+152..+167`**）。enum 値域 Motion 0..9 / Deactivator 0..2 / Solver 0..5 / Quality 0..9。**実測**: `handscythe01`/`oar01` 末尾 `04 02 70 3f …` → Motion=04 BOX / Deact=02 SPATIAL / **Solver=`0x70`(112)・Quality=`0x3f`(63) は値域外**（v750 の `70 3f` = CInfo+154/+155）。`floorplane01`=07 FIXED/01 NEVER、`ungrdltraphingedoor`=06 KEYFRAMED/02 SPATIAL、`scythe01`(196 変種)=02 LOW/04 MOVING（全妥当）。**`2010`/`2014`(212B) の検体=0 件**（コーパス最大 BSVER=11）。分岐仕様: ① NIF<10.1.0.0(BSVER≤34)→`550_660` **168B** / ② NIF≥10.1.0.0→**196B** / ③ BSVER≥83→`2010` **212B**, BSVER=130→`2014`。移植パーサは①②のみ（`walk.rs:1927`）、③未実装。 |
+
+- 陰性対照: 5 検体 trailer 厳密着地。`scythe01`(196) は nif.xml 通り全妥当（裏取り）。`handscythe01`/`oar01` の +154/+155 は値域外＝逸脱。
+- 未確認: +154..+167 が意味値か未初期化残留か（当該 168 剛体 4 件のみ）、168 変種 bytes[2..15] の正確な境界、`2010`/`2014` のバイト検証（検体 0）。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
