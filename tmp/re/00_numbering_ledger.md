@@ -617,7 +617,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v785 | `v785_y_value.md` | `+0x58`（`m_localTranslate.y`）の供給元 = 全 6 サイトで `GetFloat(0xFAB)` × `[0xA68FD0]`(-0.008): `57E958`（入力/ortho `57E7C0`）/`584ADD`/`58F435`（`58E870`、累算 `[部分確定]`）/`5920EF`（TileRect::render）/`592764`（TileText::render）/`592D24`（TileWindow::render）。**`-0.008×depth` は必ず `+0x58`(y) に入り、`+0x54`(x)/`+0x5c`(画面縦) には入らない**（v778 と一致）。`0x57E3F0`=**+virtH/2** / `0x57E390`=**-virtH/2**（`57D7F0` virtH を再計算×0.5、`57E7C0` の**画面縦クリップ境界**）。**ノード z(画面縦) に ±virtH/2、ノード y は depth 専用**。 |
+| v785 | `v785_y_value.md` | `+0x58`（`m_localTranslate.y`）の供給元 = 全 6 サイトで `GetFloat(0xFAB)` × `[0xA68FD0]`(-0.008): `57E958`（入力/ortho `57E7C0`）/`584ADD`/`58F435`（`58E870`、累算 `[部分確定]`）/`5920EF`（TileRect::render）/`592764`（TileText::render）/`592D24`（TileWindow::render）。**`-0.008×depth` は必ず `+0x58`(y) に入り、`+0x54`(x)/`+0x5c`(画面縦) には入らない**（v778 と一致）。`0x57E3F0`=**+virtH/2** / `0x57E390`=**-virtH/2**（`57D7F0` virtH を再計算×0.5、`57E7C0` の**画面縦クリップ境界**）。**ノード z(画面縦) に ±virtH/2、ノード y は depth 専用**。→ **座標系 canon を `v721_text_draw_canon.md` 冒頭に明記**（`+0x54`=x / `+0x58`=y=奥行き / `+0x5c`=z=画面縦。UI 平面=x-z、z バッファ順=画面縦順、depth は順序に効かない）。 |
 
 - 陰性: `fmul [0xA68FD0]` 全 9 サイト中 `+0x54`/`+0x5c` store に至るもの **0 件**。
 - 未確認: `TileImage::render`(`0x591600`) 本体に `+0x58` store **0 件**（9-slice の depth→y が親 C 由来か別経路か未確定）、`58F435` の軸対応（`[部分確定]`）、共有 transform `0xB3F9A8/B0` の設定元。
