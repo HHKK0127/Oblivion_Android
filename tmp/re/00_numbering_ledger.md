@@ -736,3 +736,13 @@
 - 陰性: v795 = BookMenu vtable 0xA6B334 ↔ class 1026 一致、v792 独立表と 46/46 vtable 一致。v796 = `root`/`this(` は src 0 件＋名前表非登録。
 - 未確認: `0xB13970` の読出経路、`0x582160` singleton クラス名、`last()` の `[menu+0x44]` 意味。
 - precheck OK。`app/` 非接触。（サブレーン v795/v796 をメインが landing）
+
+## 追記（2026-12-09）— キュー第3波 v798（`xdefault` 経路）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v798 | `v798_xdefault.md` | `<xdefault>`(0xFF0) の site = **238 / 39 ファイル**（`master_menu_file.txt` は concat 開発用＝非対象）。クリック帯 `0x57FB8C-0x57FC10` の唯一分岐: `GetFloat(child,0xFF0)` を **float 0.0**（`[0xA2FAA8]`=`00000000`）と `fcomp` → **`xdefault > 0` のときだけ**カウンタ `[esi+0x8c]+=1` して `0x57D300(child,0xFF0,counter)` で書き戻し。`<=0`/NaN は `0x57FBC9`。合流後 `child.mouseover(0xFDD)=1` → **slot4 `[Menu vtable+0x10](Menu*, id, Tile*)`** 呼び出し。`0x57FBF1` は `push 0xFA8`（分岐命令ではない）。xdefault=0xFF0 登録 `0x58AF29`。 |
+
+- 陰性: slot4=vtable+0x10 を exe 直読で v792 §2.2 と 7/7 一致。clicked 帯（`test ah,0x44`/`jnp`）と本帯（`test ah,0x41`/`jne`）で条件が異なる。実値に `>0`（true/xboxhint/正数）と `<=0`（`-1`×4）が混在＝両分岐が到達可能。
+- 未確認: `&false;`/`&true;`/`&xboxhint;` の float 評価（`&false;`=1 なら「>0」を満たす＝除外にならない）、`this`(`[esi+0x88]`) のクラス名、残りメニューの slot4 id 集合。
+- precheck OK。`app/` 非接触。（サブレーン v798 をメインが landing）
