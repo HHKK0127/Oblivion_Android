@@ -297,8 +297,10 @@ static void test_partB_wrap() {
 
 | # | 条件 | 期待 | canon |
 |---|---|---|---|
-| E11a | 角 TL（cropx=0）と TR（cropx=64） | **同一 UV にならない**（cropx が UV に効く）。`0..1` 全体だと両者同じ UV になり破綻 | v755 |
-| E11b | top/bottom 辺 `width=800`、`filewidth=1024` | `uMax=(cropx+w)/filewidth=0.781`（`0..1` ではない） | v755 |
+| E11a | 角 TL（cropx=0）と TR（cropx=64） | **同一 UV にならない**（cropx=trait `0xFDA` が UV に効く）。`0..1` 全体だと両者同じ UV になり破綻 | v755 |
+| E11b | top/bottom 辺 `width=800`(trait `0xFCB`)、`filewidth=1024`(trait `0xFE7`) | `uMax=(cropx+w)/filewidth=0.781`（`0..1` ではない） | v755 |
+
+- **構造差**: 原作は prefab XML の 9 `<image>` を engine が汎用描画（engine に 9-slice ロジックなし。`FUN_0058E870` は 1 呼び出し=1 区画、v775）。port は engine 側で 9 区画の crop を**合成**する。D10 はこの構造差を前提にした近似（`filewidth` は各分割テクスチャ寸法）。`cropx`/`cropy`=`0xFDA`/`0xFD9`、`filewidth`/`fileheight`=`0xFE7`/`0xFE8`、`zoom`=`0xFD2`。
 
 - **反例（negative）**: `0..1`（全体）を仮定すると E11a の TL/TR が同一 UV、E11b で `1.0` になる → **FAIL**。crop 副矩形の正規化（`u0=cropx/filewidth`, `du=width/filewidth`）でのみ PASS。
 

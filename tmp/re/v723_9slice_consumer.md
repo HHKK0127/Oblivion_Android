@@ -140,3 +140,16 @@
 - **覆し（要件2 の是正・2026-12-08, v755）**: 当初の「要件2 = 長さ軸 UV `0..1` 伸縮」は**裁定文の書き方の誤り**（依頼者の誤りとして canon に残す）。正典は **UV = crop 副矩形の正規化**（`0x58F1AC`: `u0=cropx/filewidth`, `du=width/filewidth`; `filewidth=texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`）。`width=800`/`filewidth=1024`→`0.781` で `0..1` にならない。→ **当初の v723 事実「差2（横伸縮）」が正**（撤回を再撤回）。争点は「UV 範囲が **crop か全体か**」で、両者とも dest は伸縮する。→ **決定: port を crop 副矩形 UV に直す＋`filewidth`/`fileheight` を保持**（好みの問題ではない）。
 - **差4（順序）は撤回のまま**（center 先描きが正しく、port 側が正しい）。差1 は要件 1 の数値（52/51）に、差3 は要件 3（center zoom）に吸収。
 - 要件 2 の伸縮の実体は v755 で `[確定(命令)]`。
+
+---
+
+## 訂正追記（2026-12-09）— trait id 対応（crop 4 値 と filewidth/fileheight を混同しない）`[確定(命令)(negative)]`
+
+- **否認する対応（negative）**: `0xFDA`/`0xFD9` を `filewidth`/`fileheight` とする読みは**誤り**。`0xFDA`/`0xFD9` は **crop 4 値の側**（`cropx`/`cropy`）。
+- **正の対応**:
+  - crop 4 値: `cropx`=`0xFDA`（別名 `cropoffsetx`）/ `cropy`=`0xFD9`（別名 `cropoffsety`）/ `width`=`0xFCB` / `height`=`0xFCA`。
+  - UV の分母: `filewidth`=**`0xFE7`** / `fileheight`=**`0xFE8`**。
+  - `zoom`=`0xFD2`。
+- **`0x58F1AC` は命令**: `fdivp st(2),st`（= `u0=cropx/filewidth`）。関数入口ではない。実体 = `FUN_0058E870`（`0x58E870`〜`0x58FBA0`）、caller = **12 関数 / 13 箇所**、**1 呼び出し=1 区画**（区画セレクタ・9 回ループは **0 件**）→ **engine に 9-slice ロジックは無い**（v775）。
+- **UV の分母は素のテクスチャ幅ではない**: `filewidth = texW × (zoom/100) ÷ [esi+0x40]`（`zoom`=`0xFD2` 既定 `100.0`、`[esi+0x40]` は TileImage ctor `0x581882` で `1.0f`）→ 既定で `filewidth=texW`。`zoom<0`（center の `-1`）で `filewidth := width` になり **center のみ `0..1`**（v745 D10 事実 2 の分岐）。
+- **構造差の明記**: 原作 = prefab XML の 9 `<image>` を engine が汎用描画（分割ロジックなし）。port = engine が 9 区画の crop を合成する（D10 はこの構造差を前提に数値を合わせる近似）。

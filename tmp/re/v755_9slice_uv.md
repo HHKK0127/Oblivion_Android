@@ -121,7 +121,7 @@ prefab `generic_background.xml`（`tools/BSAFileExtractor/extracted/menus/prefab
 
 ## 未確認
 
-- `[esi+0x40]` を `1.0` 以外へ上書きする経路（scale 系 trait）の有無。既定は ctor `0x581882` の `1.0f`。
+- **UV 分母のスケール**: `[esi+0x40]` を `1.0` 以外へ上書きする経路（scale 系 trait）の有無。既定は ctor `0x581882` の `1.0f`。`filewidth=texW×(zoom/100)÷[esi+0x40]` の分母項であり、`zoom`(`0xFD2`) と組で UV の分母をスケールする（`1.0` 以外の供給経路は未確認）。
 - `0x58F191` 前後の `[esp+NN]` スロット対応。関数内 `push`/`pop` の net offset が読み切りでなく、`fdivp`/`fdivr` の除数が `filewidth`/`fileheight` であることは `0x58F0BF`/`0x58F166` の格納と式の一致で確認したが、`width`/`height` の完全なスロット対応は objdump 手読み（zword の IR は `partial`）。
 - 最終 raster: `0x72A0F0`（node 構築、`0x58F25D` から呼ぶ）が UV と行列をどう合成するか未読。
 - **裁定との矛盾（要再確認）**: `v723` addendum 要件2「長さ軸の UV は `0..1` の伸縮が原作規則」は、本項の命令（crop 副矩形 `cropx/filewidth` の正規化＝1:1）と**一致しない**。`v723` 事実7（1:1）の方が命令と整合する。

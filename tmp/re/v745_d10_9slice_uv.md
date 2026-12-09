@@ -89,12 +89,16 @@
 
 - crop グリッド **64** / bevel **45**（行・列 0..44）/ bottom span **52** / right span **51** / `_border_thickness`=**44**（v755 事実5、port 定数 `:444-448` と一致）。`[確定(アドレス)]`
 
-### 6. `filewidth`/`fileheight` の保持設計
+### 6. `filewidth`/`fileheight` の保持設計（`zoom`・`[esi+0x40]` を含む）
 
 - 原作は **描画時に計算**（事実 2）。port も同様に **描画時取得＋キャッシュ** を採る（`ui_draw_helper.cpp` 内のみ、`drawGenericBackground` のシグネチャ不変＝呼び出し 9 箇所を触らない）。
-  - `glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH/HEIGHT)` で base level 寸法を取得。テクスチャ寸法は upload 後不変なので、既存 `uniformLocationCache`（`:15-18`）と同じ理由で `GLuint → {w,h}` を memoize する。
-  - 既定（zoom 100・`[esi+0x40]`=1.0f）で `filewidth=texW` なので、取得した寸法がそのまま `filewidth`。`zoom` を可変にする将来対応は `zoom` 引数の追加（既定 100）で、本パッチの範囲外。
-  - cache は `cleanup()` の `clearUniformLocationCache()`（`:336`）の直後で消す（id 再利用で古い寸法を引かないため）。
+- **分母の全項を保持する**: 原作 `filewidth = texW × (zoom/100) ÷ [esi+0x40]` の 3 項（`texW` / `zoom` / `[esi+0x40]`）を port も持つ。素のテクスチャ幅を分母にはしない。
+  - `texW`/`texH` = `glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH/HEIGHT)` で base level 寸法を取得。テクスチャ寸法は upload 後不変なので、既存 `uniformLocationCache`（`:15-18`）と同じ理由で `GLuint → {w,h}` を memoize する。
+  - `zoom` = 原作 trait **`0xFD2`**（既定 `100.0`）。port は named constant **`kGenericTextureZoom = 100.0f`** として保持（辺は `<zoom>` 未設定＝既定 100）。
+  - `[esi+0x40]` = 原作 TileImage ctor フィールド（`0x581882`、既定 `1.0f`）。port は named constant **`kGenericTileScale = 1.0f`** として保持。
+  - → 実効 `fileScale = (kGenericTextureZoom / 100.0f) / kGenericTileScale`。既定（`100`・`1.0`）で `fileScale = 1.0`、`filewidth = texW`。
+- **center は branch で `0..1`**: 原作 center の `zoom=-1`（`<zoom>-1</zoom>`）は `0x58EFDF`/`0x58F006` の分岐で `filewidth := width` に落ちる（事実 2）。port は center を 4 引数オーバーロード（`0..1`）で描くため同値。`fileScale` は 4 辺にのみ適用する。
+- cache は `cleanup()` の `clearUniformLocationCache()`（`:336`）の直後で消す（id 再利用で古い寸法を引かないため）。
 - 代替案（採らない）: ロード時に各呼び出し元が寸法を保持し `filewidth[9]`/`fileheight[9]` を引数で渡す。9 呼び出し元＋ヘッダ改変が要り、原作（描画時計算）からも離れる。
 
 ---
@@ -117,6 +121,13 @@
 #### (a) 先頭の匿名名前空間（`:9-35`）に寸法キャッシュを追記（`clearUniformLocationCache()` の直後、`:33` の次）
 
 ```cpp
+
+// UV denominator, faithful to the original filewidth = texW * (zoom/100) / [esi+0x40]:
+// zoom is trait 0xFD2 (default 100.0f; edges leave <zoom> unset), and [esi+0x40] is the
+// TileImage ctor field (0x581882, default 1.0f). Kept as named constants so the full
+// formula is preserved; with the defaults fileScale == 1.0 and filewidth == texW.
+constexpr float kGenericTextureZoom = 100.0f;
+constexpr float kGenericTileScale = 1.0f;
 
 // glGetTexLevelParameteriv is a synchronous round trip to the GL server, and a
 // texture's size is fixed once uploaded, so the dimensions are memoized by texture
@@ -191,12 +202,16 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
     // Crop sub-rectangle UV (original: u0 = cropx/filewidth, du = width/filewidth,
     // 0x58F1AC / 0x58F1C6). Each slice in the port is a pre-split tile, so its own
     // texture is the crop region and filewidth/fileheight are that texture's size. The
-    // length axis samples only the first w/h px and is drawn 1:1, so uMax/vMax is
-    // w/filewidth (or h/fileheight), never 1.0: 0..1 is only right when w == filewidth.
-    const float topU = (slices[1] != 0) ? w / textureSize(slices[1]).w : 1.0f;
-    const float bottomU = (slices[2] != 0) ? w / textureSize(slices[2]).w : 1.0f;
-    const float leftV = (slices[3] != 0) ? h / textureSize(slices[3]).h : 1.0f;
-    const float rightAxisV = (slices[4] != 0) ? h / textureSize(slices[4]).h : 1.0f;
+    // original divides by filewidth = texW * (zoom/100) / [esi+0x40] (0x58F092 / 0x58F0BB;
+    // zoom = trait 0xFD2, [esi+0x40] = TileImage ctor field 0x581882); the port keeps those
+    // two factors as constants (defaults 100 and 1.0 -> fileScale = 1.0). The length axis
+    // samples only the first w/h px and is drawn 1:1, so uMax/vMax is w/filewidth (or
+    // h/fileheight), never 1.0: 0..1 is only right when w == filewidth.
+    const float fileScale = (kGenericTextureZoom / 100.0f) / kGenericTileScale;
+    const float topU = (slices[1] != 0) ? w / (textureSize(slices[1]).w * fileScale) : 1.0f;
+    const float bottomU = (slices[2] != 0) ? w / (textureSize(slices[2]).w * fileScale) : 1.0f;
+    const float leftV = (slices[3] != 0) ? h / (textureSize(slices[3]).h * fileScale) : 1.0f;
+    const float rightAxisV = (slices[4] != 0) ? h / (textureSize(slices[4]).h * fileScale) : 1.0f;
 
     if (slices[0] != 0) {
         drawTexturedQuad(x, y, w, h, slices[0], white, screenW, screenH);
@@ -257,6 +272,8 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 
 #### E11a — 隅 TL（cropx=0）と TR（cropx=64）が同一 UV にならないこと
 
+- cropx = trait **`0xFDA`**（cropy = `0xFD9`。`width`=`0xFCB` / `height`=`0xFCA`）。
+
 - 原作アトラス `edge_corners`（128×128）で `cropx` を UV に効かせた場合:
   - TL: u `[0/128, 44/128]` = `[0, 0.344]`（`v` も `[0, 0.344]`）。
   - TR: u `[64/128, 108/128]` = `[0.500, 0.844]`（`v` は `[0, 0.344]`）。
@@ -264,6 +281,8 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 - port では TL/TR が別ファイル（`top_left_corner.png`/`top_right_corner.png`）なので `cropx` はファイル選択で実現済み。各ファイル内 UV は両者とも `[0, 45/64]`（同じ数値）だが**テクスチャが異なる**ため同一描画にはならない。→ port 構造の下でも E11a は成立。`[部分確定]`
 
 #### E11b — top/bottom 辺 `width=800`・`filewidth=1024` で `0.781`（`0..1` にならない）
+
+- `width` = trait **`0xFCB`**（=800）、`filewidth` = trait **`0xFE7`**（=`edge_horizontal` の 1024）。`0xFDA`/`0xFD9` は crop offset であり filewidth/fileheight ではない。
 
 - `uMax = (cropx + width)/filewidth = (0 + 800)/1024 = 0.78125`（≈`0.781`）。
 - **反例（negative）**: `0..1` を仮定すると `uMax = 1.0` → 期待 `0.781` と不一致 → **FAIL**。crop 正規化でのみ PASS。
