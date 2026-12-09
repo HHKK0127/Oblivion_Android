@@ -421,6 +421,15 @@
 - 陰性対照: panel 外 `(1750,200)`=inside False → title 維持。既定ラッチ None → 旧挙動（回帰なし）。
 - 未確認: ビルド/実機未実行（L1。修正後 marker の実行観測なし）、`#160` 合成時の優先、マルチタッチ owner（単一・pointerId 非保持）、name/Done を矩形端に使う境界の妥当性。
 
+## 追記（2026-12-09）— v745 D10（9-slice crop 副矩形 UV パッチ設計, lane R）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v745 D10 | `v745_d10_9slice_uv.md` | Part B **D10** の設計（基準 commit `806ef22e`、`app/` 未編集）。修正対象 = **4 辺（top/bottom/left/right）の長さ軸 UV のみ**（現行 `uMax/vMax=1.0`。4 隅は既に crop、center は `0..1` が正しい）。UV を `crop 副矩形 / filewidth`（`u0=cropx/filewidth`, `du=width/filewidth`, `0x58f1ac`）へ。`filewidth`/`fileheight` は**原作実行時計算**（`texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`; `0x58f092/0x58f0bb`）。**特殊分岐**: `tile(0xFCF)==-1.0` または `zoom<0` で `filewidth=width` になり UV が結果的に `0..1`（prefab は未設定→既定は crop）。crop 表 = 44 グリッド・64 間隔・bevel 45・span bottom 52 / right 51 / 他 44。**D10 は独立・先頭**。E11a/E11b の反例つき。 |
+
+- port の `filewidth`/`fileheight` の実体 = 各**分割テクスチャ**の寸法（edge は 1024×64、隅は 64×64）。`[部分確定]`。
+- 受入: 保持設計 / crop 表 / 差分 / 反例 2 件（詳細はファイル）。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |

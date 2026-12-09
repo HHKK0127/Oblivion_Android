@@ -1,0 +1,299 @@
+# v745 D10 — 9-slice (generic_background) crop 副矩形 UV パッチ設計
+
+- **基準 commit: `806ef22eacd6a7e273ebe27750a1359ead7a4fac`（HEAD）**。HEAD が動いたら本書を再生成する。
+- 種別: **設計のみ（読むだけ。`app/` は未編集・非ビルド、L1）**。パッチは本書に置く。commit はメインが代行。
+- 目的: Part B の D10（9-slice の UV を「テクスチャ全体 `0..1`」から「crop 副矩形の正規化」へ）。E11（E11a/E11b）を通す。
+- 正典: `/mnt/d/re/objdump_text.txt` ＋ `/mnt/d/re/addr_index.tsv`（`0xVA<TAB>行`。以下「行」はすべて objdump_text.txt の行）。
+- 関連裁定: `tmp/re/v723_9slice_consumer.md`（port 要件 2 / 覆し）・`tmp/re/v755_9slice_uv.md`（crop 副矩形 UV の命令確定）・`tmp/re/v745_partB_scope.md`（E11、`:296-305`）。
+- 判定語: `[確定(アドレス)]` / `[部分確定]` / `[推測]`。アドレスは 6 桁小文字表記。
+- **D10 は独立し、Part B の先頭に置いて単独検証する**（他の D1〜D9 と依存しない。`ui_draw_helper.cpp` のみを触る）。
+
+---
+
+## 事実
+
+### 1. 現行の 9-slice 描画関数と `kGenericBorder`・現状 UV（行番号付き）
+
+- 関数: `UIDrawHelper::drawGenericBackground`（`app/src/main/cpp/ui/ui_draw_helper.cpp:452-500`）。宣言は `ui_draw_helper.h:55`。
+- スライス添字（`ui_draw_helper.h:51-53`）: `[0]=center / [1]=top / [2]=bottom / [3]=left / [4]=right / [5]=TL / [6]=TR / [7]=BL / [8]=BR`。`0` は skip。
+- `kGenericBorder` の使用: 定義 `:444`（`= 44.0f`）、使用 `:456`（`const float solid = kGenericBorder;`）。近傍定数 `:445-448`（`kGenericTileAxis=64` / `kGenericSolidAxis=45` / `kGenericBottomAxis=52` / `kGenericRightAxis=51`）。
+- **現状の長さ軸 UV は `0..1`（テクスチャ全体）**。`drawTexturedQuad` の引数は `(uMin,vMin,uMax,vMax)`:
+  - `:466` center … 4 引数オーバーロード → `0..1`×`0..1`。
+  - `:470` top … `0.0f, 0.0f, 1.0f, solidU`（uMax=**1.0**）。
+  - `:474` bottom … `0.0f, 0.0f, 1.0f, bottomV`（uMax=**1.0**）。
+  - `:478` left … `0.0f, 0.0f, solidU, 1.0f`（vMax=**1.0**）。
+  - `:482` right … `0.0f, 0.0f, rightU, 1.0f`（vMax=**1.0**）。
+  - `:486/490/494/498` の 4 隅 … 両軸とも `solidU`/`rightU`/`bottomV` の crop（`0..1` ではない）。
+- `drawTexturedQuad`（`:418-423`）は `(x,y,uMin,vMin)…(x+w,y+h,uMax,vMax)` の 4 頂点を `GL_TRIANGLE_STRIP` で描く。UV 引数をそのまま頂点へ渡すだけ。`[確定(アドレス)]`
+- → **修正対象は 4 辺（top/bottom/left/right）の長さ軸のみ**。4 隅はすでに crop（厚み軸）で、center は後述のとおり `0..1` が正しい。`[確定(アドレス)]`
+
+### 2. 原作の `filewidth`/`fileheight` は実行時計算（既定 `filewidth=texW`）
+
+- 本設計の対象関数 `FUN_0058e870`（entry `0x58e870`、行 577926）内。UV 正規化は `0x58f191`〜`0x58f1d6`（行 578637-578658）。`[確定(アドレス)]`
+- 式（`v755` を objdump で再確認。`u0`=`0x58f1ac`、`du`=`0x58f1c6`、`v0`=`0x58f1be`、`dv`=`0x58f1d2`）:
+
+| 値 | アドレス | 命令（抜粋） | 式 |
+|---|---|---|---|
+| u0 | `0x58f1a2`/`0x58f1ac`/`0x58f1b0` | `fld [esp+0x2c]` / `fdivp st(2),st` / `fstp [esp+0x34]` | `cropx / filewidth` |
+| v0 | `0x58f1b4`/`0x58f1be`/`0x58f1c2` | `fld [esp+0x38]` / `fdivp st(2),st` / `fstp [esp+0x38]` | `cropy / fileheight` |
+| du | `0x58f1c6`/`0x58f1ca`/`0x58f1ce` | `fld [esp+0x20]` / `fdivrp st(2),st` / `fstp [esp+0x20]` | `width / filewidth` |
+| dv | `0x58f1d2`/`0x58f1d6` | `fdivr DWORD [esp+0x24]` / `fstp [esp+0x2c]` | `height / fileheight` |
+
+- texcoord 4 組は `0x58f1da`〜`0x58f25a`（行 578659-578696）で `(u0,v0) (u0,v0+dv) (u0+du,v0) (u0+du,v0+dv)` として格納（`fadd st,st(2)` `0x58f205`、`faddp` `0x58f221` 等）。`[確定(アドレス)]`
+- `cropx`=`0xFDA`（`0x58ee9b` で取得、`[esp+0x2c]`=行 578418）、`cropy`=`0xFD9`（`0x58eeab`、`[esp+0x38]`）、`width`=`0xFCB`（`0x58ee79` 付近、`[esp+0x20]`）、`height`=`0xFCA`（`0x58ee8b`、`[esp+0x24]`）。`[確定(アドレス)]`
+- **`filewidth` の実行時計算**（`0x58f092`/`0x58f0bb`、行 578556/578568）: `filewidth = texW × (zoom/100) ÷ [esi+0x40]`。`zoom`(0xFD2) 既定は `0x58f018 fld [0xa2fe7c]`=100.0、`[esi+0x40]` は ctor `0x581880`/`0x581882` で `1.0f`。
+  - → **既定 `filewidth = texW`**（`texW` は texture vtable `[edx+0x4c]` の int）。`fileheight` も同様（`0x58f0cc`〜`0x58f166`）。`[確定(アドレス)]`
+- 特殊分岐（`filewidth = width` になる 2 経路。UV が結果的に `0..1`）:
+  - `0x58efdf`：`tile`(0xFCF) == `-1.0`（`0xa30634`）→ `0x58f181 fld [esp+0x20]` / `fstp [esp+0x18]`（`filewidth := width`）。`[確定(アドレス)]`
+  - `0x58f006`：`zoom < 0` → `0x58f17d` 経由で同着地（`[esp+0x20]`→filewidth）。`[確定(アドレス)]`
+  - → **center は `<zoom>-1</zoom>` を持つので center の UV は `0..1` のまま**（後述 3）。`[確定(アドレス)]`
+- 行列側（`0x58eeec`〜`0x58ef7d`、crop→dest の 12 float）には `fdiv`/`fmul` が 1 命令も無く、crop→dest は pixel 空間（1:1）。UV の crop 正規化（↑）と合わせ、**source px = dest px**（`width == width`）。`[確定(アドレス)]`
+
+### 3. 9 区画の crop（原作側。`edge_corners`/`edge_horizontal`/`edge_vertical`/`center_background` のアトラス座標）
+
+- prefab: `tools/BSAFileExtractor/extracted/menus/prefabs/generic_background.xml`。`_border_thickness=44`、`_tile_size=1`、`user0=800`/`user1=500`（＝既定 W×H）。crop グリッド **64**。`[確定(アドレス)]`（XML 実読）
+- `width`(0xFCB)/`height`(0xFCA) は各 `<image>` の宣言値: 辺（top/bottom）は `width=_rounded_width`(=W)・`height=44`、辺（left/right）は `width=44`・`height=_rounded_height`(=H)、隅は 44×44、center は W×H。
+
+| 区画（XML 子順） | port idx | アトラス | アトラス寸 | cropx | cropy | width | height | u 範囲 | v 範囲 |
+|---|---|---|---|---|---|---|---|---|---|
+| Background_TopLeft | 5 | edge_corners | 128×128 | 0 | 0 | 44 | 44 | `[0, 44/128]`=`[0, 0.344]` | `[0, 0.344]` |
+| Background_Top | 1 | edge_horizontal | 1024×128 | 0 | 0 | W | 44 | `[0, W/1024]` | `[0, 44/128]`=`[0, 0.344]` |
+| Background_TopRight | 6 | edge_corners | 128×128 | 64 | 0 | 44 | 44 | `[64/128, 108/128]`=`[0.500, 0.844]` | `[0, 0.344]` |
+| Background_LeftCenter | 3 | edge_vertical | 128×1024 | 0 | 0 | 44 | H | `[0, 0.344]` | `[0, H/1024]` |
+| Background_Center | 0 | center_background | 1024×1024 | – | – | W | H | `[0, 1]`（zoom −1） | `[0, 1]` |
+| Background_RightCenter | 4 | edge_vertical | 128×1024 | 64 | 0 | 44 | H | `[64/128, 108/128]`=`[0.500, 0.844]` | `[0, H/1024]` |
+| Background_BottomLeft | 7 | edge_corners | 128×128 | 0 | 64 | 44 | 44 | `[0, 0.344]` | `[64/128, 108/128]`=`[0.500, 0.844]` |
+| Background_Bottom | 2 | edge_horizontal | 1024×128 | 0 | 64 | W | 44 | `[0, W/1024]` | `[64/128, 108/128]`=`[0.500, 0.844]` |
+| Background_BottomRight | 8 | edge_corners | 128×128 | 64 | 64 | 44 | 44 | `[0.500, 0.844]` | `[0.500, 0.844]` |
+
+- center だけ `cropx`/`cropy` 未設定（`0`）＋ `<zoom>-1</zoom>` `<depth>2</depth>`。`[確定(アドレス)]`
+- → 原作の UV は「crop 副矩形 / filewidth」。`0..1` ではない（`width < filewidth` で `uMax < 1`）。`[確定(アドレス)]`
+
+### 4. port の実体はアトラスではなく「9 枚の事前分割テクスチャ」
+
+- port がロードする asset（`app/src/main/assets/textures/ui/menus/genericbackground__*.png`、実測）:
+
+| ファイル | 寸法 |
+|---|---|
+| center_background.png | 1024×1024 |
+| edge_top.png | 1024×64 |
+| edge_bottom.png | 1024×64 |
+| edge_left.png | 64×1024 |
+| edge_right.png | 64×1024 |
+| top_left_corner.png / top_right_corner.png / bottom_left_corner.png / bottom_right_corner.png | 64×64 |
+
+- → port の各スライス = アトラスの 1 タイルそのもの（`edge_top` = `edge_horizontal` の上段 64 行、隅 = `edge_corners` の 1 セル）。**`cropx`/`cropy` は「どのファイルをロードするか」で実現済み**。`[確定(アドレス)]`（PNG ヘッダ実測）
+- したがって port の `filewidth`/`fileheight` は **アトラス寸ではなく、各分割テクスチャ自身の寸法**（`edge_top` は 1024×64、隅は 64×64）。アトラス `edge_horizontal`（1024×128）の高さ 128 ではない。`[部分確定]`（v755 の crop 副矩形規則を port の分割テクスチャへ写すとこの解釈になる）
+
+### 5. span と bevel の実測（PNG alpha）
+
+- crop グリッド **64** / bevel **45**（行・列 0..44）/ bottom span **52** / right span **51** / `_border_thickness`=**44**（v755 事実5、port 定数 `:444-448` と一致）。`[確定(アドレス)]`
+
+### 6. `filewidth`/`fileheight` の保持設計
+
+- 原作は **描画時に計算**（事実 2）。port も同様に **描画時取得＋キャッシュ** を採る（`ui_draw_helper.cpp` 内のみ、`drawGenericBackground` のシグネチャ不変＝呼び出し 9 箇所を触らない）。
+  - `glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH/HEIGHT)` で base level 寸法を取得。テクスチャ寸法は upload 後不変なので、既存 `uniformLocationCache`（`:15-18`）と同じ理由で `GLuint → {w,h}` を memoize する。
+  - 既定（zoom 100・`[esi+0x40]`=1.0f）で `filewidth=texW` なので、取得した寸法がそのまま `filewidth`。`zoom` を可変にする将来対応は `zoom` 引数の追加（既定 100）で、本パッチの範囲外。
+  - cache は `cleanup()` の `clearUniformLocationCache()`（`:336`）の直後で消す（id 再利用で古い寸法を引かないため）。
+- 代替案（採らない）: ロード時に各呼び出し元が寸法を保持し `filewidth[9]`/`fileheight[9]` を引数で渡す。9 呼び出し元＋ヘッダ改変が要り、原作（描画時計算）からも離れる。
+
+---
+
+## 判定
+
+| 問 | 答え | ラベル |
+|---|---|---|
+| 1 現行 UV は全体 `0..1` か | **辺の長さ軸のみ `0..1`**（`:470/474/478/482`）。隅の厚み軸はすでに crop | `[確定(アドレス)]` |
+| 2 `filewidth`/`fileheight` は実行時計算か | **是**。`filewidth=texW×(zoom/100)÷[esi+0x40]`、既定 `texW`（`0x58f092`/`0x58f0bb`） | `[確定(アドレス)]` |
+| 3 crop 副矩形 UV の式 | `u0=cropx/filewidth`, `du=width/filewidth`（`0x58f1ac`/`0x58f1c6`）, v も同様 | `[確定(アドレス)]` |
+| 4 center の UV | `<zoom>-1</zoom>` により `0..1`（変更不要） | `[確定(アドレス)]` |
+| 5 port の `filewidth` の実体 | 各分割テクスチャの寸法（edge は 1024×64、隅は 64×64） | `[部分確定]` |
+| 6 D10 の修正範囲 | 4 辺の長さ軸のみ（隅・center は不変） | `[確定(アドレス)]` |
+
+### 4'. UV 置換の差分（完全断片。`...` 不使用）
+
+`app/src/main/cpp/ui/ui_draw_helper.cpp` のみ。**D1〜D9 のいずれとも独立。先頭に置き、これ単体で当てて検証する。**
+
+#### (a) 先頭の匿名名前空間（`:9-35`）に寸法キャッシュを追記（`clearUniformLocationCache()` の直後、`:33` の次）
+
+```cpp
+
+// glGetTexLevelParameteriv is a synchronous round trip to the GL server, and a
+// texture's size is fixed once uploaded, so the dimensions are memoized by texture
+// id (same rationale as uniformLocationCache above). The original derives
+// filewidth/fileheight at draw time (filewidth = texW * zoom/100 / [esi+0x40];
+// 0x58F092 / 0x58F0BB), and with its defaults (zoom 100, [esi+0x40] 1.0f)
+// filewidth = texW, so the crop UV has to use the real texture size.
+struct TextureSize {
+    float w;
+    float h;
+};
+
+std::unordered_map<GLuint, TextureSize>& textureSizeCache() {
+    static std::unordered_map<GLuint, TextureSize> cache;
+    return cache;
+}
+
+TextureSize textureSize(GLuint tex) {
+    auto& cache = textureSizeCache();
+    auto it = cache.find(tex);
+    if (it != cache.end()) {
+        return it->second;
+    }
+    GLint w = 0;
+    GLint h = 0;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH, &w);
+    glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_HEIGHT, &h);
+    const TextureSize size{static_cast<float>(w), static_cast<float>(h)};
+    cache.emplace(tex, size);
+    return size;
+}
+
+void clearTextureSizeCache() {
+    textureSizeCache().clear();
+}
+```
+
+#### (b) `cleanup()`（`:336`）で cache を破棄
+
+変更前（`:336`）:
+
+```cpp
+    clearUniformLocationCache();
+}
+```
+
+変更後:
+
+```cpp
+    clearUniformLocationCache();
+    clearTextureSizeCache();
+}
+```
+
+#### (c) `drawGenericBackground`（`:452-500`）全文・変更後
+
+```cpp
+void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
+                                         float x, float y, float w, float h,
+                                         int screenW, int screenH, float alpha) {
+    const glm::vec4 white(1.0f, 1.0f, 1.0f, alpha);
+    const float solid = kGenericBorder;
+    const float solidU = kGenericSolidAxis / kGenericTileAxis;
+    const float bottomV = kGenericBottomAxis / kGenericTileAxis;
+    const float rightU = kGenericRightAxis / kGenericTileAxis;
+    // The bevel keeps the authored 44 px thickness; the shadow spans are scaled by the
+    // same ratio so the shadow keeps its authored width instead of being stretched.
+    const float bottomSpan = solid * kGenericBottomAxis / kGenericSolidAxis;
+    const float rightSpan = solid * kGenericRightAxis / kGenericSolidAxis;
+
+    // Crop sub-rectangle UV (original: u0 = cropx/filewidth, du = width/filewidth,
+    // 0x58F1AC / 0x58F1C6). Each slice in the port is a pre-split tile, so its own
+    // texture is the crop region and filewidth/fileheight are that texture's size. The
+    // length axis samples only the first w/h px and is drawn 1:1, so uMax/vMax is
+    // w/filewidth (or h/fileheight), never 1.0: 0..1 is only right when w == filewidth.
+    const float topU = (slices[1] != 0) ? w / textureSize(slices[1]).w : 1.0f;
+    const float bottomU = (slices[2] != 0) ? w / textureSize(slices[2]).w : 1.0f;
+    const float leftV = (slices[3] != 0) ? h / textureSize(slices[3]).h : 1.0f;
+    const float rightAxisV = (slices[4] != 0) ? h / textureSize(slices[4]).h : 1.0f;
+
+    if (slices[0] != 0) {
+        drawTexturedQuad(x, y, w, h, slices[0], white, screenW, screenH);
+    }
+    if (slices[1] != 0) {
+        drawTexturedQuad(x, y - solid, w, solid, slices[1], white, screenW, screenH,
+                         0.0f, 0.0f, topU, solidU);
+    }
+    if (slices[2] != 0) {
+        drawTexturedQuad(x, y + h, w, bottomSpan, slices[2], white, screenW, screenH,
+                         0.0f, 0.0f, bottomU, bottomV);
+    }
+    if (slices[3] != 0) {
+        drawTexturedQuad(x - solid, y, solid, h, slices[3], white, screenW, screenH,
+                         0.0f, 0.0f, solidU, leftV);
+    }
+    if (slices[4] != 0) {
+        drawTexturedQuad(x + w, y, rightSpan, h, slices[4], white, screenW, screenH,
+                         0.0f, 0.0f, rightU, rightAxisV);
+    }
+    if (slices[5] != 0) {
+        drawTexturedQuad(x - solid, y - solid, solid, solid, slices[5], white, screenW,
+                         screenH, 0.0f, 0.0f, solidU, solidU);
+    }
+    if (slices[6] != 0) {
+        drawTexturedQuad(x + w, y - solid, rightSpan, solid, slices[6], white, screenW,
+                         screenH, 0.0f, 0.0f, rightU, solidU);
+    }
+    if (slices[7] != 0) {
+        drawTexturedQuad(x - solid, y + h, solid, bottomSpan, slices[7], white, screenW,
+                         screenH, 0.0f, 0.0f, solidU, bottomV);
+    }
+    if (slices[8] != 0) {
+        drawTexturedQuad(x + w, y + h, rightSpan, bottomSpan, slices[8], white,
+                         screenW, screenH, 0.0f, 0.0f, rightU, bottomV);
+    }
+}
+```
+
+- 差分の実体: `topU`/`bottomU`/`leftV`/`rightAxisV` の 4 値だけ。変更前は長さ軸が**文字定数 `1.0f`**（`:470/474/478/482`）だった。それ以外の引数（厚み軸 `solidU`/`bottomV`/`rightU`、dest 矩形）は不変。center は 4 引数オーバーロードのままで不変（=`0..1` が正しい）。
+- 既定パネル（prefab `user0=800`/`user1=500` → W=800/H=500）での値:
+
+| 辺 | dest (w×h) | 長さ軸 UV | 厚み軸 UV |
+|---|---|---|---|
+| top | 800×44 | u `[0, 800/1024]`=`[0, 0.781]` | v `[0, 45/64]`=`[0, 0.703]` |
+| bottom | 800×50.844 | u `[0, 0.781]` | v `[0, 52/64]`=`[0, 0.812]` |
+| left | 44×500 | v `[0, 500/1024]`=`[0, 0.488]` | u `[0, 45/64]`=`[0, 0.703]` |
+| right | 49.867×500 | v `[0, 0.488]` | u `[0, 51/64]`=`[0, 0.797]` |
+| 隅 | 44×44 | u `[0, 0.703]` | v `[0, 0.703]` |
+| center | 800×500 | `[0, 1]` | `[0, 1]` |
+
+### 5'. span と bevel の反映
+
+- 厚み軸は変更前のまま（`kGenericSolidAxis=45`=bevel、`kGenericBottomAxis=52`=bevel+影 7、`kGenericRightAxis=51`=bevel+影 6）。隅は両軸 `solidU`。center は `0..1`。事実 5 の実測（bevel 45 / bottom 52 / right 51 / border 44）と一致。`[確定(アドレス)]`
+- 注: 原作 prefab の bottom/right `height`/`width` は **44（`_border_thickness`）**（＝crop も 44）。port は canon 裁定的に **52/51（DDS の bevel+影の実寸）** を採る（`v723` addendum 要件 1）。この 1 点だけ原作より 6〜7 px 厚い（意図的な port 側の決定。未確認に記載）。`[確定(アドレス)]`
+
+### 6'. E11 の反例（陰性対照つき）
+
+#### E11a — 隅 TL（cropx=0）と TR（cropx=64）が同一 UV にならないこと
+
+- 原作アトラス `edge_corners`（128×128）で `cropx` を UV に効かせた場合:
+  - TL: u `[0/128, 44/128]` = `[0, 0.344]`（`v` も `[0, 0.344]`）。
+  - TR: u `[64/128, 108/128]` = `[0.500, 0.844]`（`v` は `[0, 0.344]`）。
+- **反例（negative）**: `0..1`（全体）を仮定すると TL・TR とも u `[0, 1]` = 同一 → `edge_corners` の 128×128 全体が両隅へ圧縮され、右隅のベベルが左隅へ出る → **FAIL**。crop 副矩形（`cropx` が UV に現れる）でのみ PASS。
+- port では TL/TR が別ファイル（`top_left_corner.png`/`top_right_corner.png`）なので `cropx` はファイル選択で実現済み。各ファイル内 UV は両者とも `[0, 45/64]`（同じ数値）だが**テクスチャが異なる**ため同一描画にはならない。→ port 構造の下でも E11a は成立。`[部分確定]`
+
+#### E11b — top/bottom 辺 `width=800`・`filewidth=1024` で `0.781`（`0..1` にならない）
+
+- `uMax = (cropx + width)/filewidth = (0 + 800)/1024 = 0.78125`（≈`0.781`）。
+- **反例（negative）**: `0..1` を仮定すると `uMax = 1.0` → 期待 `0.781` と不一致 → **FAIL**。crop 正規化でのみ PASS。
+- port 版: `topU = w / textureSize(slices[1]).w = 800 / 1024 = 0.781`（`edge_top.png` は 1024 幅）。同一値。`[確定(アドレス)]`
+
+---
+
+## 陰性対照
+
+- **現行 port には crop 正規化が 1 件も無く、長さ軸が文字定数 `1.0f` であること**:
+  - `grep -cE "filewidth|fileheight" app/src/main/cpp/ui/ui_draw_helper.cpp` = **0**、`grep -rc "textureSize" app/src/main/cpp/ui/ui_draw_helper.cpp` = **0**。
+  - 辺の長さ軸に `1.0f` を使う行: `:470`（top uMax）・`:474`（bottom uMax）・`:478`（left vMax）・`:482`（right vMax）の 4 件（`0.0f, 0.0f, 1.0f, …` / `0.0f, 0.0f, …, 1.0f`）。
+  - → **E11b の反例（`0..1` 仮定）は現行コードそのもの**。パッチ後は同 4 行が `topU`/`bottomU`/`leftV`/`rightAxisV` に置き換わり、既定パネルで `0.781`/`0.488` になる。`[確定(アドレス)]`
+
+---
+
+## 未確認
+
+- **`filewidth`/`fileheight` を port の分割テクスチャ寸法とする解釈**（事実 4）: 原作は単一アトラス（`edge_horizontal` 1024×128）を前提に `fileheight=128`。port は上段 64 行だけの `edge_top.png`（1024×64）を使うため `fileheight=64`。両者は**同じ source 画素**（行 0..44）を指すが、`dv=44/64=0.688`（port）と `dv=44/128=0.344`（原作）は数値が異なる。アトラスへ差し替える案（assets に `edge_corners`/`edge_horizontal`/`edge_vertical` を追加し 9 呼び出し元を改修）は影響が大きいため本 D10 では採らない。`[部分確定]`
+- **bottom/right の厚み 44 vs 52/51**: 原作 prefab は 44（crop も 44）、port は 52/51（canon addendum 要件 1）。この 6〜7 px 差は本 D10 では是正しない（別裁定）。`[確定(アドレス)]`
+- **`tile`(0xFCF) == -1 の分岐**（事実 2）: `filewidth := width` で UV `0..1` になる経路。`generic_background.xml` は `<tile>` を設定しないため既定値に依存する。既定値と、既定が本分岐を踏むかは未確定（`0..1` を採るなら D10 の前提が崩れる）。`[推測]`
+- **`w > filewidth`（例 W>1024）** のときの sampler 挙動: port のテクスチャは `GL_CLAMP_TO_EDGE`（`app/src/main/cpp/engine/texture_loader.cpp:65-66`）なので `uMax>1` は端クランプ。原作が repeat するかは未読。既定パネル（W=800）では発生しない。`[推測]`
+- **`drawTexturedQuad` の UV が頂点へ正しく載るか**（`:418-423` は引数をそのまま渡すだけ）は静的に読めるが、実機の画素差は未確認（L1 のため実行していない）。`[部分確定]`
+- **`glGetTexLevelParameteriv` の戻り（mip 0 寸法）**: loader は `GL_LINEAR_MIPMAP_LINEAR`（`texture_loader.cpp:63`）で mip を生成するため level 0 = base 寸法。実機で 1024/64/64 が返ることは未確認。`[推測]`
+
+---
+
+## 来歴
+
+- 目的: Part B D10（`v745_partB_scope.md:296-305` の E11）の設計固定。基準 commit `806ef22eacd6a7e273ebe27750a1359ead7a4fac`。
+- 手順: `drawGenericBackground`（`ui_draw_helper.cpp:437-500`）実読 → `kGenericBorder`/`0..1` を行番号で固定（事実1）。`generic_background.xml` 実読で crop 表（事実3）。objdump `0x58f191`〜`0x58f1d6` を実読して UV 式を再確認（事実2）。`0x58f092`/`0x58f0bb` の filewidth 計算と `0x581882` の `[esi+0x40]=1.0f` を確認。port asset 9 枚の PNG 寸法を実測（事実4）。
+- 主要アドレス: `0x58f1ac`（u0）`0x58f1c6`（du）`0x58f1be`（v0）`0x58f1d2`（dv）`0x58f092`/`0x58f0bb`（filewidth）`0x58eff6`/`0x58f006`（filewidth=width の分岐）`0x58ee9b`/`0x58eeab`/`0x58ee79`/`0x58ee8b`（cropx/cropy/width/height 取得）`0x581880`/`0x581882`（`[esi+0x40]=1.0f`）。
+- 結び: **修正は 4 辺の長さ軸のみ**（`1.0f` → `w/filewidth`、`h/fileheight`）。隅・center は不変。`filewidth`/`fileheight` は描画時取得＋キャッシュ（`ui_draw_helper.cpp` 内、シグネチャ不変）。**未適用（L2 待ち）。commit しない。**
