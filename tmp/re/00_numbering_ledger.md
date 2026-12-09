@@ -499,6 +499,16 @@
 - 陰性対照: 文書 `Unused` 節（`:591-603`）は `clickedfunc`/`linecount`/`repeat*`/`returnvalue` を dead と明記するが **`wraplimit` は含まない** → 文書は dead trait を検出できる＝「`wraplimit` が定義として引ける」ことは grep 漏れでなく文書が**使用中と分類している証拠**（正の対照）。
 - 未確認: `ishtml` の HTML タグ処理器の所在、`wraplimit` の**二面性**（行数は不活性だが分岐 B で `0xFCA←f2i(0xFD5)` の高さ入力＝v740/v741）、`[0xA2FAA8]` の設計意図。
 
+## 追記（2026-12-09）— v775（crop 消費側, 依頼4）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v775 | `v775_crop_consumer.md` | `0x58F1AC`=`fdivp st(2),st`（**命令**、関数入口でない）。`call 0x58F1AC`=0。内包関数=`FUN_0058E870`（`0x58E870`〜`0x58FBA0`）。**caller=12 関数 / 13 箇所**。**供給元=XML trait**（計算でない）: getter `0x588BD0` で `cropx`(`0xFDA`)/`cropy`(`0xFD9`)/`width`(`0xFCB`)/`height`(`0xFCA`)。登録表 `FUN_0058A020` で `cropx`=`cropoffsetx`=0xFDA・`cropy`=`cropoffsety`=0xFD9。**代入順**: `0x58F1AC` u0=cropx/fw → `0x58F1BE` v0=cropy/fh → `0x58F1CA` du=width/fw → `0x58F1D2` dv=height/fh。`fw=texW×(zoom/100)÷[esi+0x40]`（`0xA309F0`=100.0、既定 `[esi+0x40]`=1.0 → `fw=texW`）。**9 区画=prefab の 9 `<image>`、`FUN_0058E870` は 1 呼び出し=1 区画（区画セレクタ/ループなし）**。 |
+
+- **D10 に必要な trait id**: `cropx`=`0xFDA` / `cropy`=`0xFD9` / `width`=`0xFCB` / `height`=`0xFCA` / `filewidth`=`0xFE7` / `fileheight`=`0xFE8`（すべて XML trait、port は保持が要る）。
+- 陰性対照: `FUN_0058E870` 全域の FP 除算/正規化=**4 本のみ**（1 ブロック `0x58F1AC`/`BE`/`CA`/`D2` に集中）。slice 番号分岐・9 回ループ **0 件**（「UV が複数区画を切り替える」は不成立）。
+- 未確認: `[esi+0x40]` を `1.0` 以外にする経路（v755 継続）、texture 不在分岐（`0x58EF82 je 0x58F191`）、XML parser→trait setter（`0x58CEB0`/`0x57D300`）経路、9 要素の object 共有。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
