@@ -603,6 +603,16 @@
 - 未確認: `[+0x10]` の意味、v769 の名 tile（`0x5CCA86`）の具体 vtable、既定空文字列 `0xA2F7EC`。
 - precheck OK。`app/` 非接触。
 
+## 追記（2026-12-09）— v788（depth→y の波及と C の実体）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v788 | `v788_depth_parent.md` | **C の実体**=`[単体+0x1C]`=**カーソル `TileImage`（`Menus\Misc\cursor.dds`）**、C=その `NiNode`（親=単体 scene-root `[単体+0x58]`。`581F80 call 0x581810`=`TileImage` ct。`5820AD call [edx+0x84]`=`NiNode::AttachChild`）。**9 `<image>` の親ではない**（9 の scene 親= `<rect>`=`TileRect` の `NiNode [rect+0x24]`、`5894D0` は `[+0x10]` 上方向）。**depth→y は「グループ親で 1 回」ではない**: `58E870`@`58F435` が render 中の tile **自身の `0xFAB`** を、その tile の**自ジオメトリ子ノード**（`NiTriShape`/`BSScissorTriShape`）へ書く（`-0.008`）。だから `TileImage::render`(`0x591600`) に `+0x58` が無い。**含意**: port は 9 `<image>` へ 9 回積む必要はなく、グループ親（`<rect>`）で 1 回適用すれば**等価**（`-0.008×depth` は depth=2 でも `-0.016` canvas＝sub-pixel）`[推測]`。v785 の括弧「TileText render 由来」を訂正（`5926F3` は TileText 自身の node）。 |
+
+- 陰性: 単体生存期の `mov [reg+0x1C],reg` は **2 件のみ**（ctor `5803F8`=0 / カーソル `5820FD`）。C が rect なら vtable は `0xA69138` だが実際は `TileImage`(`0xA69110`)+`cursor.dds`（vtable が異なる）。
+- 未確認: `0xB3FCD4` の静的値（実行時グローバル）、`58F435` が 9 枚すべて/center のみか（`[部分確定]`）、共有 transform `0xB3F9A8/B0` の設定元。
+- precheck OK。`app/` 非接触。
+
 ## 追記（2026-12-09）— v787（GMST 不一致 226 件の一覧）
 
 | 番号 | ファイル | 内容 |
