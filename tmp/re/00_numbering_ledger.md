@@ -477,6 +477,16 @@
 - 陰性対照: CInfo フィールド算術が v750/v765 のバイト着地（`trailer remain 8`）を再現。`BSStreamHeader` 無視で 41 vs 正常 8026。
 - 未確認: 10.1.0.x の box 等 4 B ずれ（per-block prefix 由来の推定）、`bhkPackedNiTriStrips*` コーパス 0 件の理由、2010/2014 の 212 B は nif.xml 算出のみ、`#BETHESDA#` が 10.0.1.0 を含まない件のゲーム側扱い。
 
+## 追記（2026-12-09）— v774（派生値関数の一族・#244 実体確定）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v774 | `v774_derived_family.md` | `0x548030` が読む 5 スロットは **GMST キャッシュ**（登録 `0x41BAE0` が editorID で書く。`0x41BB10 fstp [esi]`）: `0xB37670`=`fSkillUseSpecMult`(0.75) / `0xB37678`=`fSkillUseMajorMult`(0.75) / `0xB37680`=`fSkillUseMinorMult`(1.25) / `0xB37D90`=`fSkillUseExp`(1.0) / `0xB37D98`=`fSkillUseFactor`(1.0)。関数表 `0x548020`〜: `0x548020`=HP / `0x548030`=**skill use** / `0x5480A0`=level-up 倍率 index / `0x548130`=barter haggle / `0x5481C0`=barter 買値。`0x548030` の実引数（caller `0x663CF5`）= `0x5F1910(actor,skill)`（計算値）/ `[class+0x40]==[form+0x34]`(sete) / `0x51C090(class,skill)`（major 述語）＝**GMST 由来でも定数でもない**。`0x985B70`=**pow**（`0x985C1A fyl2x`）。格納先=`0x663D1D fstp [edi+eax*4+0x7A4]`＝**actor の skill 別 float 配列**。 |
+
+- **`#244` = 否定（close）**: `0x548030` は `fSkillUseSpec/Major/MinorMult` を選ぶ **SkillUse 式**（UESP Increasing Skills 側）で **NewFormula ではない**（`NewFormula` は 2006 非在＝v772/v773 と整合）。→「別用途（SkillUse）の分岐」として閉じる。
+- 陰性対照: 同じ即値 grep が `0xB35464` で直接 store を検出（`0x548113 mov ds:0xB35464,ecx`）、未使用パディング `0xB37554` は 0 件。
+- 未確認: 間接形 store は即値 grep で捕捉不能、caller `0x663C50` 正式名、`0x548130/0x5481C0` の細部、`iLevelUp01..08Mult` 個別既定値。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
