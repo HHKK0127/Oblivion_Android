@@ -1160,6 +1160,17 @@ impl<'a> BlockReader<'a> {
     /// (material / sub shapes / vertices / triangles) and read garbage from the
     /// only shipped block (nif.xml:3179, v771 §3.4).
     fn read_mesh_shape(&mut self) -> CollisionShape {
+        // nif.xml declares this layout for 10.0.1.0 only and no later header
+        // has a `bhkMeshShape` block (later games use
+        // `bhkNiTriStripsShape` / `bhkPackedNiTriStripsShape`). The old reader
+        // also accepted the later documented layout; keeping that here would
+        // silently misread a modern file that still names this type, so fail
+        // the read the same way an unsupported shape does. The boundary is the
+        // same 10.1.0.0 gate `read_mopp_bv_tree_shape` uses.
+        if self.header.version >= 0x0A01_0000 {
+            self.r.set_error();
+            return CollisionShape::default();
+        }
         let mut shape = CollisionShape {
             shape_type: ShapeType::TriMesh,
             ..CollisionShape::default()

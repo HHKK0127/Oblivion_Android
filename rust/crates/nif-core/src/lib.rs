@@ -1288,6 +1288,37 @@ mod tests {
     }
 
     #[test]
+    fn mesh_shape_is_rejected_on_modern_headers() {
+        // nif.xml only declares bhkMeshShape for 10.0.1.0. A later header that
+        // still names the type must not be read with the legacy layout: the
+        // read fails instead of reporting garbage fields.
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.4",
+            0x1400_0004,
+            11,
+            11,
+            &["NiNode", "bhkMeshShape"],
+            &[0, 1],
+        );
+        let mut built = Built::with_header(header);
+        built.block(ninode_table("Modern"));
+        built.block(bhk_mesh_shape());
+        let (bytes, blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(parser.block_body_offset(1), blocks[1].0);
+        assert_eq!(parser.block_body_end(1), blocks[1].1);
+
+        let (shape, complete) = parser
+            .parse_shape()
+            .expect("the block name is still found");
+        assert!(!complete, "the 10.0.1.0-only read must not succeed here");
+        assert_eq!(shape.shape_type, ShapeType::None);
+        assert!(shape.strips_data_refs.is_empty());
+    }
+
+    #[test]
     fn netimmerse_10_0_1_2_carries_the_bethesda_stream_header() {
         let header = netimmerse_header(
             "NetImmerse File Format, Version 10.0.1.2",
