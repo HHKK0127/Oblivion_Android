@@ -490,6 +490,15 @@
 - 陰性対照: 同じ即値 grep が `0xB35464` で直接 store を検出（`0x548113 mov ds:0xB35464,ecx`）、未使用パディング `0xB37554` は 0 件。
 - 未確認: 間接形 store は即値 grep で捕捉不能、caller `0x663C50` 正式名、`0x548130/0x5481C0` の細部、`iLevelUp01..08Mult` 個別既定値。
 
+## 追記（2026-12-09）— v777（A4: XML trait 文書定義・乖離）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v777 | `v777_xml_traits.md` | UESP `Oblivion_Mod:Oblivion_XML/Traits`（`sources/uesp-oblivion-xml-traits.md`, 38,878 字）＋ cs.uesp.net `List_of_Element_Codes`（5644 字）取得。**乖離（コードを正）**: 文書は `wraplimit`(`0xFD5`)=行数制限・`wraplines`(`0xFD6`)=その alias とするが、**コードは逆**（`wraplines`=実効上限、`wraplimit`=行数比較 **0 件**の dead）。`isHTML`(`0xFD8`)=非 0 で計測スキップ・宣言サイズ採用（コード）＝文書「HTML parse」と**整合（補強止まり）**。`wrapwidth`(`0xFD4`)=<1 で **viewport 比**（文書「画面幅」と概ね整合）。 |
+
+- 陰性対照: 文書 `Unused` 節（`:591-603`）は `clickedfunc`/`linecount`/`repeat*`/`returnvalue` を dead と明記するが **`wraplimit` は含まない** → 文書は dead trait を検出できる＝「`wraplimit` が定義として引ける」ことは grep 漏れでなく文書が**使用中と分類している証拠**（正の対照）。
+- 未確認: `ishtml` の HTML タグ処理器の所在、`wraplimit` の**二面性**（行数は不活性だが分岐 B で `0xFCA←f2i(0xFD5)` の高さ入力＝v740/v741）、`[0xA2FAA8]` の設計意図。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |

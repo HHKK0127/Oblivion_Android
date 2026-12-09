@@ -2483,6 +2483,7 @@ sYour	Your
 ### A4 — `ishtml`/`wrapwidth`/`wraplimit`/`wraplines` の**文書定義は未取得**（コーパス 0 件）
 - sources に該当ページ無し（`grep` 0 件）。→ **要取得**（CS wiki の Element Codes / Tile traits 等）。
 - コード側: **`wraplimit`(`0xFD5`) は完全不活性**（`tmp/re/v679_wrap_rules.md` / `v736_wrap_split.md` / `v737_wrap_stop_trim.md`: 比較 0 件・clamp dead）。→ 文書が「行数を制限」と書いてもコードは使わない＝**乖離候補（文書未取得のため未確定）**。`wraplines`(`0xFD6`) はハード停止＋trim で有効。
+- **（v777 追記・2026-12-09）**: 文書は取得済み（`sources/uesp-oblivion-xml-traits.md:559-561`）。**乖離確定（コードを正）**: 文書は `wraplimit`=行数制限・`wraplines`=alias だが、**コードは逆**（`wraplines` が実効上限、`wraplimit` は dead）。`isHTML`=整合、`wrapwidth`<1 は viewport 比。詳細 `tmp/re/v777_xml_traits.md`。
 
 ### 規約の再確認
 - 引用は `ファイル名＋行` まで。`tmp/re/` には引用だけ（本文コピー・5.6MB 取込なし）。
