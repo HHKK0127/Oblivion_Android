@@ -17209,7 +17209,7 @@
         "trait-id",
         "oblivion"
       ],
-      "content": "正典訂正・罠（9-slice の trait id）: 0xFDA/0xFD9 は cropx/cropy（別名 cropoffsetx/cropoffsety）で、filewidth/fileheight ではない。filewidth=0xFE7 / fileheight=0xFE8 / zoom=0xFD2。UV 分母 = texW×(zoom/100)÷[esi+0x40]（[esi+0x40]=TileImage ctor 0x581882, 既定 1.0f＝UV 分母のスケール）。crop 4 値 = 0xFDA/0xFD9/0xFCB/0xFCA。center のみ zoom=-1 分岐（0x58EFDF/0x58F006）で filewidth:=width → UV 0..1。0x58F1AC は命令（fdivp）で関数入口ではなく、内包関数 FUN_0058E870（0x58E870-0x58FBA0, caller 12 関数/13 箇所）は 1 呼び出し=1 区画＝engine に 9-slice ロジックは無い。D10 は zoom/[esi+0x40] を named constant（kGenericTextureZoom/kGenericTileScale）で保持。構造差: 原作=prefab 9 <image> / port=engine 合成。根拠 tmp/re/v775_crop_consumer.md・v745_d10_9slice_uv.md・v755_9slice_uv.md・v723（訂正追記）。commit aa73e244。"
+      "content": "9-slice の trait id 補完（v723 の欠け＝実行時計算の分母の id。0xFDA/0xFD9=cropx/cropy で filewidth/fileheight ではない）: filewidth=0xFE7 / fileheight=0xFE8 / zoom=0xFD2。UV 分母 = texW×(zoom/100)÷[esi+0x40]（[esi+0x40]=TileImage ctor 0x581882, 既定 1.0f＝UV 分母のスケール）。crop 4 値 = 0xFDA/0xFD9/0xFCB/0xFCA。center のみ zoom=-1 分岐（0x58EFDF/0x58F006）で filewidth:=width → UV 0..1。0x58F1AC は命令（fdivp）で関数入口ではなく、内包関数 FUN_0058E870（0x58E870-0x58FBA0, caller 12 関数/13 箇所）は 1 呼び出し=1 区画＝engine に 9-slice ロジックは無い。D10 は zoom/[esi+0x40] を named constant（kGenericTextureZoom/kGenericTileScale）で保持。構造差: 原作=prefab 9 <image> / port=engine 合成。根拠 tmp/re/v775_crop_consumer.md・v745_d10_9slice_uv.md・v755_9slice_uv.md・v723（訂正追記）。commit aa73e244。"
     }
   ],
   "metadata": {
