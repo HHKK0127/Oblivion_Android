@@ -695,3 +695,13 @@
 - 陰性: slot3 を `cmp ebx,imm` で走査し 3 本を検出（slot2/slot5 等は非該当）。XML site は `chargen/race_sex_menu.xml` 単体で確認。
 - 未確認: id 10/90/98 各分岐の詳細効果（呼び先本体未読）、`me()` の C++ 解決コード（v796）。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— キュー第3波 v794（メニュー click id 集合）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v794 | `v794_menu_click_ids.md` | 47 メニュー slot3(`+0xC`) の `cmp reg,imm`（imm<0x1000）を機械抽出。**8 stub**（BreathMenu/CreditsMenu/HUDInfoMenu/HUDSubtitleMenu/LoadingMenu/LockPickMenu/MagicPopupMenu/QuickKeysMenu = `0x60CF60 ret 8`）、39 が実ハンドラ。id 候補は menu ごとに reg が異なる（`eax`/`edi`/`ebx` 等）ため **候補**（`[部分確定]`）。小さい値=button id、`0x3E8`/`0x3E9`/`0x414`=**メニュー class id**（button id ではない）。確定実読 = BookMenu(0x1F/0x20)/GenericMenu(id 分岐なし)/StatsMenu(0..4 clamp)/RaceSexMenu(0xA/0x5A/0x62)。44 件は分割 A/B/C の作業単位を提示（実読未完）。 |
+
+- 陰性: 8 stub を識別、既知の実読値（BookMenu 0x1F / RaceSexMenu 0x5A）が候補列に含まれる。
+- 未確認: 各 menu の真の button id（arg1 レジスタ同定）、44 件の実読。
+- precheck OK。`app/` 非接触。
