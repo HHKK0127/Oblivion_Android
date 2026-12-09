@@ -1432,13 +1432,18 @@ pub unsafe extern "C" fn nif_parse_shape(handle: *mut Handle, out: *mut NifShape
             Ok(out) => out,
             Err(code) => return code,
         };
-        let parsed = match borrowed.parser.parse_shape() {
+        let (parsed, complete) = match borrowed.parser.parse_shape() {
             Some(parsed) => parsed,
             None => return no_block(borrowed, "bhkShape"),
         };
         let record = build_shape(&parsed);
         borrowed.shape = Some(parsed);
         *out = record;
+        if !complete {
+            // The original fills its caller's struct and returns false; this is
+            // the same partial record with a distinct code.
+            return fail(borrowed, NIF_ERROR_INCOMPLETE, "the shape read stopped partway");
+        }
         succeed(borrowed)
     })
 }

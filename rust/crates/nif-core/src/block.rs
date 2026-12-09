@@ -21,7 +21,7 @@ use std::mem::{offset_of, size_of};
 
 use crate::header::Header;
 use crate::reader::Reader;
-use crate::walk::{locate_block, WalkState};
+use crate::walk::{block_body_prefix, locate_block, WalkState};
 use crate::{Matrix3x3, Node, Transform, Vector3, Vector4};
 
 // The C ABI points at these two directly, so their layouts are part of the
@@ -679,7 +679,9 @@ impl<'a> BlockReader<'a> {
             // sees; the shape is only followed on a complete read.
             object.body_info = read.info;
             if read.complete && read.shape_index != 0xFFFF_FFFF {
-                if let Some(shape) = self.parse_shape_at(read.shape_index) {
+                // A shape whose own read stops partway still replaces the
+                // default: the original keeps whatever the reader filled.
+                if let Some((shape, _complete)) = self.parse_shape_at(read.shape_index) {
                     object.shape = shape;
                 }
             }
@@ -708,15 +710,39 @@ impl<'a> BlockReader<'a> {
     /// | Entity Info(4) | Rigid Body Info(196) | Num Constraints | Constraints |
     /// Body Flags.
     ///
-    /// The legacy files below 10.1.0.0 are shorter than that sum, so a reader
-    /// that follows the layout runs past the block and trips the constraint
-    /// check on the bytes that follow — which is where the original stops too,
-    /// leaving everything it read in the caller's struct.
+    /// The 10.0.1.x / 10.1.0.x files differ in two ways (v750):
+    ///   * the block's leading word is the Shape reference, and the next word is
+    ///     nif.xml's `Unknown Int` (the walk treats the leading word as the
+    ///     per-block prefix, so `locate()` lands after Shape — the reader has to
+    ///     start at the raw offset instead);
+    ///   * `bhkRigidBodyCInfo550_660` is 168 bytes below 10.1.0.0: the leading
+    ///     six fields and the three Max fields only exist from 10.1.0.0 on, so
+    ///     196 - 16 - 12 = 168.
+    ///
+    /// A reader that follows the 20.x layout on a legacy file runs past the
+    /// block and trips the constraint check on the bytes that follow — which is
+    /// where the original stops too, leaving everything it read in the caller's
+    /// struct.
     pub(crate) fn parse_rigid_body_at(&mut self, index: u32) -> Option<RigidBodyRead> {
-        let offset = self.locate(index)?;
-        self.r.set_pos(offset);
+        let raw = *self.walk.offsets.get(index as usize)?;
+        let end = *self.walk.ends.get(index as usize)?;
+        let type_name = self.block_type_name(index);
+        let prefix =
+            block_body_prefix(self.header.version, self.walk.block_prefix, &type_name) as usize;
+        if raw > end {
+            return None;
+        }
+        self.r.set_pos(raw);
 
         let shape_index = self.r.u32();
+
+        // The leading word is the Shape reference on every version. On the
+        // 10.0.1.x / 10.1.0.x files the walk counted that word as the per-block
+        // prefix and the following word as `Unknown Int`, so the reader skips it
+        // to stay aligned with the measured block.
+        if prefix != 0 {
+            self.r.skip(4); // Unknown Int (until 10.0.1.2 per nif.xml; needed at 10.1.0.x too)
+        }
 
         // Havok Filter at the bhkWorldObject level carries the layer/group bits
         // the rest of the engine uses for collision filtering.
@@ -733,13 +759,17 @@ impl<'a> BlockReader<'a> {
         self.r.skip(20); // World Object Info
         self.r.skip(4); // Entity Info
 
-        // bhkRigidBodyCInfo550_660 (196 bytes)
-        self.r.skip(4); // Unused 01
-        self.r.skip(4); // Havok Filter (duplicate)
-        self.r.skip(4); // Unused 02
-        info.collision_response = self.r.u8(); // Collision Response
-        self.r.skip(1); // Unused 03
-        self.r.skip(2); // Process Contact Callback Delay
+        // bhkRigidBodyCInfo550_660: 196 bytes from 10.1.0.0, 168 below it (v750).
+        // The leading six fields (16 B) exist only from 10.1.0.0 on.
+        let modern_cinfo = self.header.version >= 0x0A01_0000;
+        if modern_cinfo {
+            self.r.skip(4); // Unused 01
+            self.r.skip(4); // Havok Filter (duplicate)
+            self.r.skip(4); // Unused 02
+            info.collision_response = self.r.u8(); // Collision Response
+            self.r.skip(1); // Unused 03
+            self.r.skip(2); // Process Contact Callback Delay
+        }
         self.r.skip(4); // Unused 04
 
         let translation = self.hk_vector3();
@@ -754,9 +784,12 @@ impl<'a> BlockReader<'a> {
         info.angular_damping = self.r.f32();
         info.friction = self.r.f32();
         info.restitution = self.r.f32();
-        info.max_linear_velocity = self.r.f32();
-        info.max_angular_velocity = self.r.f32();
-        self.r.f32(); // Penetration Depth
+        if modern_cinfo {
+            // The three Max fields (12 B) also exist only from 10.1.0.0 on.
+            info.max_linear_velocity = self.r.f32();
+            info.max_angular_velocity = self.r.f32();
+            self.r.f32(); // Penetration Depth
+        }
         self.r.u8(); // Motion System
         self.r.u8(); // Deactivator Type
         self.r.u8(); // Solver Deactivation
@@ -809,7 +842,7 @@ impl<'a> BlockReader<'a> {
 
     /// The first shape-derived block in the file. `bhkShape` is abstract: the
     /// concrete reader is picked from the block's own type name.
-    pub(crate) fn parse_shape(&mut self) -> Option<CollisionShape> {
+    pub(crate) fn parse_shape(&mut self) -> Option<(CollisionShape, bool)> {
         let index = self.seek_to_any_block_of_type(&[
             "bhkSphereShape",
             "bhkBoxShape",
@@ -823,8 +856,11 @@ impl<'a> BlockReader<'a> {
         self.parse_shape_at(index)
     }
 
-    /// The shape carried by a known block.
-    pub(crate) fn parse_shape_at(&mut self, index: u32) -> Option<CollisionShape> {
+    /// The shape carried by a known block, with a flag for whether the read ran
+    /// to the end. A read that stopped partway still returns the fields it
+    /// filled, which is what the original leaves in its caller's struct (its
+    /// shape readers set `type` and push references before they can fail).
+    pub(crate) fn parse_shape_at(&mut self, index: u32) -> Option<(CollisionShape, bool)> {
         let type_name = self.block_type_name(index);
         let offset = self.locate(index)?;
         self.r.set_pos(offset);
@@ -844,13 +880,11 @@ impl<'a> BlockReader<'a> {
                 CollisionShape::default()
             }
         };
-        // Every reader leaves the sticky flag raised when it gave up, so this
-        // is where "could not read this shape" becomes `None` — the same point
-        // the C++ reader returns false.
-        if self.r.has_error() {
-            return None;
-        }
-        Some(shape)
+        // Every reader leaves the sticky flag raised when it gave up. The
+        // partial shape is still returned (the original keeps it); `complete`
+        // is the failure signal the callers turn into their own contract.
+        let complete = !self.r.has_error();
+        Some((shape, complete))
     }
 
     /// Material | Radius | Unused01[8] | Dimensions(hkVector4) | Unused Float.
@@ -1018,17 +1052,28 @@ impl<'a> BlockReader<'a> {
     /// Filters | Filters. The material follows the sub-shape array here, which
     /// is what distinguishes the list shape from every other one.
     fn read_list_shape(&mut self) -> CollisionShape {
+        // Built incrementally: the original's reader sets `type` and pushes the
+        // sub-shape references before it can fail on the filter count, so a
+        // partial list shape still reaches the caller (v750 corpus: the legacy
+        // 168-byte bodies end in a list whose filter count is garbage).
+        let mut shape = CollisionShape {
+            shape_type: ShapeType::List,
+            ..CollisionShape::default()
+        };
         let num_sub_shapes = self.r.u32();
         if self.r.has_error() {
-            return CollisionShape::default();
+            return shape;
         }
         if num_sub_shapes > MAX_LIST_SUB_SHAPES {
             self.r.set_error();
-            return CollisionShape::default();
+            return shape;
         }
-        let mut sub_shape_refs = Vec::with_capacity(num_sub_shapes as usize);
+        shape.sub_shape_refs.reserve(num_sub_shapes as usize);
         for _ in 0..num_sub_shapes {
-            sub_shape_refs.push(self.r.u32());
+            shape.sub_shape_refs.push(self.r.u32());
+        }
+        if self.r.has_error() {
+            return shape;
         }
 
         self.r.skip(4); // Material
@@ -1037,22 +1082,14 @@ impl<'a> BlockReader<'a> {
 
         let num_filters = self.r.u32();
         if self.r.has_error() {
-            return CollisionShape::default();
+            return shape;
         }
         if num_filters > MAX_SHAPE_FILTERS {
             self.r.set_error();
-            return CollisionShape::default();
+            return shape;
         }
         self.r.skip((num_filters as usize).saturating_mul(4));
-        if self.r.has_error() {
-            return CollisionShape::default();
-        }
-
-        CollisionShape {
-            shape_type: ShapeType::List,
-            sub_shape_refs,
-            ..CollisionShape::default()
-        }
+        shape
     }
 
     /// Shape ref | Unused01[12] | Scale | MOPP code { size | offset[16] |
@@ -1063,31 +1100,39 @@ impl<'a> BlockReader<'a> {
     /// same, and the oracle is what would notice if that ever disagreed with a
     /// shipped file.
     fn read_mopp_bv_tree_shape(&mut self) -> CollisionShape {
+        // Built incrementally like the list shape: the type and the wrapped
+        // shape reference are kept even when the MOPP block cannot be read
+        // (legacy bodies leave a garbage size here), which is what the original
+        // leaves in its caller's struct.
+        // Only the type survives a failed read: the original reads each field
+        // into a local and writes it to the caller's struct after its checks, so
+        // a garbage MOPP size never reaches the caller (and must not reach the
+        // C ABI, which would copy that many bytes from the record).
+        let mut shape = CollisionShape {
+            shape_type: ShapeType::MoppBvTree,
+            ..CollisionShape::default()
+        };
         let child_shape_ref = self.r.u32();
         self.r.skip(12); // Unused 01
         self.r.f32(); // Scale
         let mopp_data_size = self.r.u32();
         self.r.skip(16); // Offset (hkVector4)
         if self.r.has_error() {
-            return CollisionShape::default();
+            return shape;
         }
         if mopp_data_size > MAX_MOPP_DATA_SIZE {
             self.r.set_error();
-            return CollisionShape::default();
+            return shape;
         }
 
         let mut mopp_data = vec![0u8; mopp_data_size as usize];
         if mopp_data_size > 0 && !self.r.read_bytes(&mut mopp_data) {
-            return CollisionShape::default();
+            return shape;
         }
-
-        CollisionShape {
-            shape_type: ShapeType::MoppBvTree,
-            child_shape_ref,
-            mopp_data_size,
-            mopp_data,
-            ..CollisionShape::default()
-        }
+        shape.child_shape_ref = child_shape_ref;
+        shape.mopp_data_size = mopp_data_size;
+        shape.mopp_data = mopp_data;
+        shape
     }
 
     /// Material | Radius | unknowns | Num Sub Shapes | refs | Num Vertices |

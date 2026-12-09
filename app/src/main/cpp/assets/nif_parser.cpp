@@ -675,11 +675,15 @@ bool NIFParser::parseBhkRigidBody(RigidBodyInfo& info) {
 bool NIFParser::parseBhkShape(CollisionShape& shape) {
     nif_shape rec;
     std::memset(&rec, 0, sizeof(rec));
-    if (nif_parse_shape(m_handle, &rec) != NIF_OK) {
+    const int rc = nif_parse_shape(m_handle, &rec);
+    if (rc != NIF_OK && rc != NIF_ERROR_INCOMPLETE) {
         return false;
     }
+    // INCOMPLETE reproduces the original's partial-shape path: the fields read
+    // before the failure are still handed to the caller, and only the return
+    // value reports that the read stopped partway.
     shape = convertShape(rec);
-    return true;
+    return rc == NIF_OK;
 }
 
 // Per-type shape readers have no separate Rust entry points; nif_parse_shape

@@ -22,8 +22,18 @@ blockCount=31
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
 collision node_index=0(NiNode) rigid_body_index=5(bhkRigidBodyT) target_name=none
-shape type=0
-rigid_body=none
+shape type=6
+shape child_shape=0(NiNode) mopp_len=0 mopp_sha1=da39a3ee5e6b4b0d3255bfef95601890afd80709
+rigid_body mass=0 friction=0.300000012 restitution=0.300000012
+rigid_body linear_velocity=0 0 0
+rigid_body angular_velocity=0 0 0
+rigid_body rotation=1 0 0 0 1 0 0 0 1
+rigid_body translation=12.9630985 14.1625404 -0.884075284
+rigid_body scale=1
+rigid_body collision_group=0x00000000 collision_filter=0x00000000 is_trigger=0
+rigid_body collision_response=0x00
+rigid_body damping=0.100000001 0.0500000007
+rigid_body max_velocity=0 0
 nodes=31
 node[0] name= type=NiNode typeIdx=0 parent=-1 children=0 hasGeom=0
 node[1] name= type=BSXFlags typeIdx=1 parent=-1 children=0 hasGeom=0

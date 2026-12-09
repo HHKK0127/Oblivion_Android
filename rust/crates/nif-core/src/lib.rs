@@ -503,8 +503,9 @@ impl NifParser {
             .parse_rigid_body()
     }
 
-    /// The first shape-derived block in the file.
-    pub fn parse_shape(&self) -> Option<CollisionShape> {
+    /// The first shape-derived block in the file, plus whether its read ran to
+    /// the end. A partial read still returns the fields it filled.
+    pub fn parse_shape(&self) -> Option<(CollisionShape, bool)> {
         block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes).parse_shape()
     }
 
