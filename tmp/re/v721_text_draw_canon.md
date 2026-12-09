@@ -42,6 +42,7 @@
 
 - 読取 trait（`0x588BD0` = GetFloat, `0x588C10` = GetString）:
   `0xFA1`(visible) / `0xFAC`(y) / `0xFD4`(wrapwidth) / `0xFD5`(wraplimit) / `0xFD6`(wraplines) / `0xFD1`(justify 系) / **`0xFD3`(font)** / `0xFD7` / `0xFD8` / `0xFCC`(red) / `0xFCD`(green) / `0xFCE`(blue) / `0xFA7`(alpha) / `0xFDE`(string) / `0xFAD`(x) / `0xFCB`(width) / `0xFCA`(height) / `0xFC8` / `0xFEF` / `0xFAB`。
+- **trait 消費の 2 経路（canon 1 行, v790）**: trait の消費は **(a) C++ の即値読み**（本節の `push 0xFDx; call GetFloat` 形）と **(b) XML の名前解決**（`trait="name"` → compile で id 化 → eval。`copy` `0x58C381` / `lt` `0x58C595`）の 2 経路がある。**即値 census の 0 は (a) の否定にすぎず、(b) を測るまで「consumer 無し」と言えない**。例: `pagecount`(0xFEF) は即値 reader 0 だが XML 3 site（`book_menu.xml:60/65/241`）で消費。詳細 `tmp/re/v790_trait_consumer_paths.md`。
 - **font 解決**（L41-66）:
   ```
   00592425  push 0xfd1 ; GetFloat(0xFD1) ; f2i -> [esp+0x2c]   ; justify 系（後段で使用）

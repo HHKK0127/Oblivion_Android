@@ -652,3 +652,14 @@
 - 陰性: 走査器は生存（パターン 3/5/6/8/10 を検出、1/2/4/7/9 は 0 または正しい negative/文書主張）。
 - 未確認: `pagecount` のデータ駆動 reader（v758 追記）、L2 後の `app/` 走査（未実施）。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v790（trait 消費の 2 経路）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v790 | `v790_trait_consumer_paths.md` | 「即値 census で reader 0」の総ざらい（v789 パターン 9 の一般化）。**一般則**: trait の消費は **(a) C++ 即値読み**と **(b) XML 名前解決**の 2 経路。**即値 census の 0 は (a) の否定にすぎない**。実測: `pagecount`(0xFEF)=C++ 即値 reader **0** / XML consumer **3**（`book_menu.xml:60/65 <copy>`、`:241 <lt>`）。`wraplimit`(0xFD5)=C++ 行数比較 0・XML **set 6 / read 0**（dead のまま）。`pagenum`(0xFD7)=C++ reader 1・XML set 2 / read 0。`childcount`/`child_count`=XML copy 読 40/36。`returnvalue`/`repeat*`=XML set のみ、`linecount`/`clickedfunc`=XML 不在。**名前解決経路の確認**（1 本）: 登録 `0x58ABC6` → compile で id 化しノード `+0x18`（`copy` `0x58C381` が `[edi+0x18]` を id 比較）→ eval `0x58BEE0`→`0x58B220(this,id)` が slot 解決 → `copy`(`0x58C381`)/`lt`(`0x58C595`)。 |
+
+- 反映: `v758`（§7/判定 row2/port 要件/追記を「即値 site 0。XML consumer は 3 件」へ）、`v756`（pagenum の XML set 2/read 0）、`v777`・`v721`（一般則 1 行）。
+- 陰性: `pagecount` read 3 を検出、`wraplimit`/`pagenum`（read 0）/`linecount`/`clickedfunc`（XML 不在）を 0 として観測。`master_menu_file.txt` 除外でも `book_menu.xml` 単体で pagecount 3 site。
+- 未確認: name→id lookup 関数本体（eval 側 `+0x18` で確認、lookup は `[部分確定]`）、`returnvalue`/`repeat*`/`linecount`/`clickedfunc` の C++ reader 数。
+- precheck OK。`app/` 非接触。

@@ -30,6 +30,9 @@
 - trait 名↔番号: `0xFD4 = wrapwidth` / `0xFD5 = wraplimit` / `0xFD6 = wraplines`（`tmp/re/v679_wrap_rules.md:219-224`）。`0xFD8 = ishtml`（登録 `0x58AB3E`、`tmp/re/v741_branch_closure.md` §1 `[確定(ESM)]`）。CS の数値（§1）と一致。
 - **実効の行数上限 = `params+0x14` = `wraplines`(0xFD6)**: `tmp/re/v679_wrap_rules.md:231,298`（本体 `0x57625E`）／`tmp/re/v736_wrap_split.md:127,173`／`tmp/re/v737_wrap_stop_trim.md:41-47`。
 - **`wraplimit`(0xFD5) は行数比較に 0 件**: `ctor+0xc` の値ロード 0 件・clamp は tail で上書きされ dead（`tmp/re/v737_wrap_stop_trim.md:140,142`）／`.text` に `0xFD5` を行数上限として比較する命令は存在しない（`tmp/re/v734_wraplimit_enforce.md:85`）／本体でクランプ以外に読みなし（`tmp/re/v679_wrap_rules.md:231,303`）。
+- **trait 消費は 2 経路**（canon 1 行、v790）: **(a) C++ の即値読み**と **(b) XML の名前解決**（`trait="name"` → compile で id 化 → eval）。**即値 census の 0 は (a) の否定にすぎず、(b) を測るまで「consumer 無し」と言えない**。実測（`tmp/re/v790_trait_consumer_paths.md`）:
+  - `pagecount`(0xFEF): C++ 即値 reader **0** だが **XML 3 site で消費**（`menus/book_menu.xml:60/65` `<copy>`、`:241` `<lt>`）。
+  - `wraplimit`(0xFD5): XML は **set 6 / read 0**（`book_menu.xml:105/136` `680`、`ingredient_select_menu.xml:366/381/512/527` `1|2`）＝ **set されるが読まれない**（コードも行数上限では読まない → dead のまま）。
 - **`ishtml`(0xFD8) > 0 で計測スキップ・宣言サイズ採用**: `[esp+0x17]=(ishtml>0)`（`tmp/re/v741_branch_closure.md:77`）、`ishtml>0` または font flag ≠0 で layout（`0x576670`）を呼ばず `0xFCA`(height) ← 正規化 `f2i(0xFD5)`（`tmp/re/v740_fca_fcb.md` §7 分岐 B、`tmp/re/v741_branch_closure.md:85-86`）。
 
 ### 3. 対置（文書 ↔ コード）

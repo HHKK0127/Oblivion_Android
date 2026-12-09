@@ -132,7 +132,7 @@ grep -nE "push +(0x)?fef\b" objdump_text.txt   ->  2 件（§2）
 ```
 
 - 2 件は登録 (`0x58ABC6`) と SetFloat (`0x5928FE`)。**`0x588BD0`(GetFloat) / `0x588C10`(GetString) / `0x588B80`(HasTrait) の直前に `push 0xfef` は 0 件**。
-- → **`0xFEF` を即値 id で読む site は 0 件（reader negative）**。engine 内に consumer 無し。
+- → **`0xFEF` を即値 id で読む site は 0 件（reader negative）**。engine 内に consumer 無し。 **`[確定(命令)(negative)]`（2026-12-09 v790）**: この「reader 0」は **即値 `push 0xFEF` census に限る**。XML は `pagecount` を **3 site で読む**（`menus/book_menu.xml:60/65 <copy>`、`:241 <lt src="book_page_1_text" trait="pagecount"/>`）。trait 名は compile 時に id `0xFEF` へ解決されノード `+0x18` に入るため eval 経路に `push 0xFEF` は出ない（`copy` `0x58C381` が `[edi+0x18]` を id 比較）。→ **「即値 site 0。XML consumer は 3 件」**（詳細 `tmp/re/v790_trait_consumer_paths.md`）。
 - （注意）`xrefs` は 32-bit で `incomplete`。id を計算で作る経路は本 census では否定できない（未確認）。
 
 ### 8. `0xFD7`（pagenum）との整合（1 行）
@@ -146,7 +146,7 @@ grep -nE "push +(0x)?fef\b" objdump_text.txt   ->  2 件（§2）
 | 問 | 答え | ラベル |
 |---|---|---|
 | 1 writer 全件 | 値書込 = **`0x5928FE`（`SetFloat(0xFEF)`）1 件のみ**。他は登録 `0x58ABC6` / `0x589FC6`。固定 offset 直書き 0 件 | `[確定(命令)]` |
-| 2 reader 全件 | **0 件**（`push 0xfef` 全 2 件は writer/登録。GetFloat/GetString/HasTrait 前置 0） | `[確定(命令)]` |
+| 2 reader 全件 | **即値 site 0 件**（`push 0xfef` 全 2 件は writer/登録。GetFloat/GetString/HasTrait 前置 0）。**XML consumer は 3 件**（`menus/book_menu.xml:60/65` `<copy>`、`:241` `<lt>`。v790） | `[確定(命令)]` |
 | 3 何が数えるか | **行数・`0xFD6`・`0xFCA`/`0xFCB`・子要素数のいずれでもない**。`0x578C10`→`0x578960` が `P+0x2C := P+0x0C` と転記するのみ。`P+0x0C` = 正規化ブロック(`0x592553..0x592613`)の 2 番目の出力 | `[部分確定]` |
 | 4 値の由来 | `0x5927CF` で `0` 初期化 → `0x578C10`(=`0x578960`) が `P+0x2C` を `P+0x0C` で上書き → `0x5928E5 fild` → SetFloat。`P+0x2C`=`P+0x0C`=green 系正規化値 | `[部分確定]`（転記は `[確定(命令)]`、値の意味は未確定） |
 | 5 実行条件 | `0x592784` 側（`ishtml!=0 \|\| fontflag!=0`）のみ。`0x5926BC` 側は `0x59277F jmp 0x592933` で飛ばす | `[確定(命令)]` |
@@ -154,7 +154,7 @@ grep -nE "push +(0x)?fef\b" objdump_text.txt   ->  2 件（§2）
 
 ### port 要件（3 行）
 
-- `0xFEF` は **producer のみ・consumer 0**。port で pagecount を「総ページ数」として扱うなら、engine は本ビルドでその値を与えていない（本経路は色正規化値を書くだけ）。
+- `0xFEF` は **C++ 即値では producer のみ・consumer 0**。**XML は `pagecount` を 3 site で消費する**（`book_menu.xml:60/65/241`、v790）。port で pagecount を「総ページ数」として扱うなら、engine は本ビルドでその値を与えていない（本経路は色正規化値を書くだけ）。**→ XML consumer は在るので、port は `pagecount` の読み手（`<copy>`/`<lt>` の trait 解決）を実装する必要がある**（値が「総ページ数」でない producer 側の問題は別・v758 §6）。
 - 書込は `ishtml`/`fontflag` 条件側にのみ走る（`0x5926BC` 側では pagecount は不変）。
 - 値は必ず `0` か `P+0x0C`（`0x578960` が early-return する入力では `0` のまま。`0x578960` は arg1 の `[arg1]==0` と `0x577C10` 戻り≠0 で早期 return）。
 
@@ -183,6 +183,7 @@ grep -nE "push +(0x)?fef\b" objdump_text.txt   ->  2 件（§2）
 - 本項の「reader 0」は **`push 0xFEF` 即値を前置する `GetFloat`/`GetString`/`HasTrait` の census に限る**（§7）。id を実行時に計算する経路は本 census では否定できない（§7 注意・§未確認に既記）。
 - **データ側は `pagecount` を消費している**: `menus/book_menu.xml:60`・`:65`（`<copy src="book_page_1_text" trait="pagecount"/>`）と `:241`（`<lt src="book_page_1_text" trait="pagecount"/>`）。`master_menu_file.txt:2321/2326/2502` も同一。
 - → したがって **「consumer 0」は「即値 id で読む site が 0」の意味に限定**する。trait 名→id 解決（`0x589FC6`/`0x58A0A0`）を経由する**データ駆動 read の有無は未確認**（`book_menu.xml` が消費する以上、reader が存在する蓋然性が高い）。`[部分確定]`
+- **確定（2026-12-09 v790）**: データ駆動 read は**存在する**。経路 = 登録（`0x58ABC6`）→ compile で `trait="pagecount"` を id `0xFEF` に解決しノード `+0x18` へ → eval `0x58BEE0`→`0x58B220(this,id)` が id 一致 slot を解決 → `copy`(`0x58C381`)/`lt`(`0x58C595`)。主文の「reader 0」は **即値 census 限定**。`[確定(命令)]`（`tmp/re/v790_trait_consumer_paths.md` §4）
 - 値の意味（`P+0x0C`=out1 が色正規化値か）も §未確認のまま。
 
 ---

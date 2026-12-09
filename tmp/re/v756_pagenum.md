@@ -96,7 +96,7 @@
 - 条件2（`cmp 0xFD7` の分類）: **PASS** — `0x58B34B` 1 件、`FUN_0058B2F0` の再レイアウト要求分岐（`0xFD3`〜`0xFD8` 一括）。
 - 条件3（getter 所属関数の断定）: **PASS** — `FUN_00592390`（TileText render、`0x592390..0x592A5F`）。値は `E−0x88` → 分岐 B で `E−0x28`（構造体 +0x24）。
 - 条件4（ページ送り比較ロジックの断定）: **`[確定(命令)(negative)]`** — **pagenum を大小比較する命令は存在しない**。値は layout node(`0xA68A70`)+0x18 に入り、唯一の読み `0x578B7A` で**デクリメント・スキップカウンタ**（`0x578B80..8d`）として使われる。`cmp`/`fcomp` は無い。「前後ページの比較（pagenum vs 境界/pagecount）」に相当するコードは **0 件**。
-- **consumer の結論**: `0xFD7` の実 consumer は render `FUN_00592390` の 1 getter（`0x592482`）のみで、値は「pagenum 番目の layout node を選ぶ索引」として layout 段（`0x578C10`→`0x578960`）へ渡る。render 内で直接消費されるのは分岐 B のみ（分岐 A は破棄）。
+- **consumer の結論**: `0xFD7` の実 consumer は render `FUN_00592390` の 1 getter（`0x592482`）のみで、値は「pagenum 番目の layout node を選ぶ索引」として layout 段（`0x578C10`→`0x578960`）へ渡る。render 内で直接消費されるのは分岐 B のみ（分岐 A は破棄）。 **`[確定(命令)]`（2026-12-09 v790）**: **XML 側も consumer 0**。`menus/book_menu.xml:108/139` が `<pagenum>` を **set**（値は `<copy src="book_background" trait="_pagenum"/>`）するのみで、`trait="pagenum"` の read site は **0**。→ pagenum は C++ reader 1 / XML set 2 / XML read 0（`tmp/re/v790_trait_consumer_paths.md`）。
 - 条件5（`0xFEF` pagecount との関係、1 行）: **PASS** — `0xFD7`(pagenum) は render の**入力**（GetFloat→node+0x18 のページ索引）である一方、`0xFEF`(pagecount) は同 render 尾 `0x5928FE push 0xFEF` → `0x59290D call 0x58CEB0`(SetFloat) で**出力**され、両者を比較する命令は無い（相補だが非参照）。
 - 条件6（port 要件、2 行）:
   - pagenum は「読み取り専用 float trait → f2i → layout node のページ索引」として実装する（前後ページのゲート判定は作らない。実バイナリにその比較は無い）。
