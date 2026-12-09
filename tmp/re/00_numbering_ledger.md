@@ -562,3 +562,24 @@
 - 陰性: scan に pre-5.0.0.1 分岐を足すと `8026/6`→`8032/0`。切詰入力（`0x28`/`0x20` B・`num_objects=0`）で落ちる（無条件受理でない）。
 - 未確認: 6 件の geometry 個別突合、Morrowind 帰属は版域推定、`D:` 切断で md5 は v776 記載値を引用。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v780（GMST キャッシュ表 global→editorID→値）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v780 | `v780_gmst_cache.md` | 初期化ルーチン=共有 ctor 2 本（int/str `0x419A70`・float `0x41BAE0`）。ctor 呼出 992+1312=**2304**（=`s50_gmst_full.txt` 行数）。スロット 8B `{値(4B); editorID 文字列番地(4B)}`。editorID 再抽出で global/editorID 不一致 0。**ESM(v773) 382 と突合 → 主表 378 / 別表 1926**。ESM 在で EXE 未登録=4（`fRegionGenTex*`）。値一致 44 / **不一致 226**（v773 §4 と一致）。 |
+
+- **別表（EXE が焼くが ESM に無い＝EXE 既定の幻。port に写さない）**の代表: `fSkillUseMinorMult`(`b37680`)=1.25 / `fSkillUseMajorMult`(`b37678`)=0.75 / `fSkillUseSpecMult`(`b37670`)=0.75 / `fPCBaseHealthMult`(`b37720`)=2.0 / `fEnchantPettyLimit`(`b39534`,DYN)=15.0 / `iMagicMaxSummonedCreatureTypes`(`b33554`)=10。
+- 陰性: 架空 ctor（`0x41BAE1`/`0x419A71`）=0 件、代表スロットへの直接 store（`mov ds:0xB37670,…`）=0 件（v774 §1 と独立整合）。
+- 未確認: `0x981FB4` thunk 全 2944 のうち ctor 直後でない 888 件の素性、別表 1926 の意味分類は人間裁定、DYN 形 248 件の間接は実機未観測。
+- precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v783（`0x522303` と `0x5E3320` の同定）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v783 | `v783_class_flag.md` | `0x522303 cmp [edi+0xc],7` の `edi`=**TESNPC**（`FUN_005222D0` の this）、`+0xc`=**`TESForm::refID`**。`7`=**プレイヤーNPC formID `0x00000007`** との同一性（`cmp`+`jne` の等値のみ、**フラグ/列挙でない**）。`[reg+0xc]` の imm 比較は全 350 件、`==7` は 8 件（NPC 領域 7 件）。`0x5E3320` の `this`=Character（g_thePlayer `0xB333C4`）、vtable `0xA73A0C`、slot `0x170`=`[0xA73B7C]`=`0x4D9B40`=**`mov eax,[ecx+0x1c]; ret`（baseForm getter）** → 戻り `TESForm*`。`+0x104`=**TESNPC**（npcClass）。**`#16` の `[[npcBase+0x104]+0xC]` 経路と整合**。 |
+
+- 陰性: 対象物体の `+0xc` に `test`/`and`/`bt` 0 件（**flag 仮説却下**）、NPC 領域で `+0xc` の等値は `==7` のみ（**enum 仮説却下**）。
+- 未確認: `0x5E3320` の this クラス名（PDB 不在で名前断定不可）、`0x52E082`/`FUN_005222D0` の下流。
+- precheck OK。`app/` 非接触。
