@@ -674,3 +674,14 @@
 - 陰性: `clickedfunc`/`linecount`（XML 0・即値 1=登録）を 0、`clicked`（read 218）/`clicksound`（C++ 5）を非 0 として観測。`0x588BD0`/`0x58B220` の id 一致は v790 と同機構。
 - 未確認: メニュー cmd テーブルの id ハンドラ一覧、`0x5898F0` の戻りのクラス名。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v792（メニュー cmd と clicked ゲート）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v792 | `v792_menu_cmd_clicked.md` | `0x5898F0` の戻り `ebp` = **`[TileMenu+0x44]` = `Menu` オブジェクト**（設定元 = TileMenu SetTrait `0x591C50` が `class`(0xFA2) を `f2i` → factory `0x587D20` で生成・格納。基底 RTTI `.?AVMenu@@` vtable `0xA696DC`）。**メニュー class ファクトリ** `0x587D20`（class id `0x3E9..0x41B`=1001..1051 の **51 件** jump table `0x5887B8`。default 4 件=1029/1031/1033/1050）。**click dispatch = `[Menu vtable+0xC]` は class ごとの仮想 1 本**（フラットな id→handler 表ではない。47 メニューの slot3/4 を列挙。no-op stub=`0x60CF60 ret 8`）。代表 3: BookMenu `0x595FC0`（id 0x1F/0x20 分岐）/ StatsMenu `0x5DCD70`（mode）/ GenericMenu `0x5A3D80`。`[vtable+0x10]`（`0x57FBF1`）= **同オブジェクト・同 vtable の別スロット**。**XML `clicked`**: 1=押下/0=非押下の**数値パルス**（直前演算子 `ref` 184 / `copy` 15 / `sub` 13 / `add` 6、`onlyif` は 0）。3 例= `book_menu.xml:26`（ref 伝播）/`:370-371`（scroll step）/`race_sex_menu.xml:314`（index++）。 |
+
+- 反映: port 要件 2 行（id→メニュー別ハンドラ、`clicked` は数値パルス）。
+- 陰性: `0x60CF60`（`ret 8`）を stub 識別、factory 51 エントリ読み切り、`clicked` の `onlyif`=0。
+- 未確認: 各メニューが扱う id の全集合（代表 3 のみ実読）、`0x587B20` の探索範囲。
+- precheck OK。`app/` 非接触。
