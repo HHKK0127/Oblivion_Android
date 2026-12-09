@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-09T01:40:00Z",
+  "lastUpdated": "2026-12-09T04:20:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17196,15 +17196,29 @@
         "gmst"
       ],
       "content": "imozuru 調査成果（2026-12-09, 参照）。`~/research/oblivion-game-spec/`（sources 67→78・4周・英/日、原文 71 件）。主題=Oblivion(2006) のゲーム仕様。我々の RE と整合: 公式パッチ v1.2.0416=正典 exe/xOBSE / 派生式の形差（classic Fatigue=End+Str+Agi+Wil, Magicka=Int+Int×fPCBaseMagickaMult, HP=End×2+40）/ A-bomb / NetImmerse→Gamebryo(NIF 10.0.1.0)。**訂正（v772/v773）**: `NewFormula*`（FatigueMult 等 8 名）は **Oblivion Remastered(2025) 専用**で 2006 非在（classic GMST 0 件・ESM/EXE 0 件）。UESP Fatigue/Health/Magicka の NewFormula 式は Remaster 由来＝2006 に混ぜない。ESM GMST 実値（v773, 382 件）: fPCBaseMagickaMult=1.0 / fSkillUseFactor=0.35 / fSkillUseExp=1.5。**CS 既定は canon でなく ESM が正**。リポジトリには 5.6MB を入れず引用のみ（詳細は tmp/re/v772_research_gmst.md / v773_esm_gmst.md）。RE 関心: 0x548030 の bool 分岐（GMST 0xB37670/78/80,0xB37D90/98）＝NewFormula ではない見込み（tsumugi #244, v774 で確定）。"
+    },
+    {
+      "id": "opencode-canon-trait-id-crop-vs-filewidth-20261209",
+      "timestamp": "2026-12-09T04:20:00Z",
+      "priority": "high",
+      "category": "re",
+      "tags": [
+        "re",
+        "canon",
+        "9-slice",
+        "trait-id",
+        "oblivion"
+      ],
+      "content": "正典訂正・罠（9-slice の trait id）: 0xFDA/0xFD9 は cropx/cropy（別名 cropoffsetx/cropoffsety）で、filewidth/fileheight ではない。filewidth=0xFE7 / fileheight=0xFE8 / zoom=0xFD2。UV 分母 = texW×(zoom/100)÷[esi+0x40]（[esi+0x40]=TileImage ctor 0x581882, 既定 1.0f＝UV 分母のスケール）。crop 4 値 = 0xFDA/0xFD9/0xFCB/0xFCA。center のみ zoom=-1 分岐（0x58EFDF/0x58F006）で filewidth:=width → UV 0..1。0x58F1AC は命令（fdivp）で関数入口ではなく、内包関数 FUN_0058E870（0x58E870-0x58FBA0, caller 12 関数/13 箇所）は 1 呼び出し=1 区画＝engine に 9-slice ロジックは無い。D10 は zoom/[esi+0x40] を named constant（kGenericTextureZoom/kGenericTileScale）で保持。構造差: 原作=prefab 9 <image> / port=engine 合成。根拠 tmp/re/v775_crop_consumer.md・v745_d10_9slice_uv.md・v755_9slice_uv.md・v723（訂正追記）。commit aa73e244。"
     }
   ],
   "metadata": {
-    "totalEntries": 1157,
+    "totalEntries": 1158,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-09T01:40:00Z",
-    "entry_count": 1157,
-    "last_updated": "2026-12-09T01:22:06Z"
+    "lastUpdated": "2026-12-09T04:20:00Z",
+    "entry_count": 1158,
+    "last_updated": "2026-12-09T04:20:00Z"
   },
-  "last_updated": "2026-12-09T01:40:00Z"
+  "last_updated": "2026-12-09T04:20:00Z"
 }

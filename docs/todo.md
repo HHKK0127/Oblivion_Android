@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 7ab4aaa05b5066dd7f227af4ec02bc97b252ec37 -->
+<!-- hash: 77a2faa8de5f71c1479727c3c55d4c17d60a06e6 -->
 
 ## todo
 
@@ -30,8 +30,6 @@
   > ai-todo:#208  il 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。
 - [ ] `    #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
-- [ ] `    #020` 【解析】chargen の「変更なし」判定が実際に何を比較するかを特定する
-  > ai-todo:#180  tCurrentName(std::string())）。[0xB39440] の設定元（何がいつ書くか）を確定し、代用を正典に置き換える。
 - [ ] `    #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
   > ai-todo:#178  【証拠】emulator-5554 で `docs/smoke-tests/newgame.sh` を実行。タイトルの `Menu hit rect [1] 'New'` 中央 (485,682) をタップ → `Menu selection: New Game` 確認 → 約 13 秒後に `Process com.example.oblivion (pid 7948) has died: fg TOP`。【tombstone_24（15:30:20）】`signal 6 (SIGABRT)` / `Abort message: terminating due to uncaught exception of type std::__ndk1::bad_weak_ptr`。backtrace: `Renderer::render` → `Renderer::setChargenUi(ChargenUi::Panel)` → `RaceSexPanel::instantiate(TextRenderer*)+953` → `UIComponent::addChild(std::shared_ptr<UIComponent>)+242` → `__cxa_throw` → `abort`。tombstone_23（15:23）も同一。【原因】`UIComponent : public std::enable_shared_from_this<UIComponent>`（ui_component.h:80）で、`addChild` が `child->setParent(shared_from_this())` を呼ぶが、`RaceSexPanel` は `std::unique_ptr<RaceSexPanel> raceSexPanel;`（renderer.h:143）＋`std::make_unique<RaceSexPanel>()`（renderer.cpp:8943）で所有されているため `shared_from_this()` が `std::bad_weak_ptr` を投げ、未捕捉で abort。【修正案】(a) 直ちに解消: `raceSexPanel` を `std::shared_ptr` にし `std::make_shared<RaceSexPanel>()` で作る（2 行）。(b) 本質: `UIComponent` の親を非所有ポインタ（`UIComponent* parent_`）へ変え、`enable_shared_from_this` 依存を外す（renderer.h は 17 個の UI を unique_ptr で持つため同型の罠が残る）。【影響】chargen が描画されないため golden 採取は不能（`--update` を実行していたら Android ランチャー画面を golden に焼いていた）。
 - [ ] `    #023` 【RE レーン依頼・中優先】Race ページの説明文本体（選択種族の DESC）の供給元と流し込み先 trait。
@@ -105,6 +103,7 @@
 - [ ] `    #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `    #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
+- [ ] `    #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
 
 ## done
 
@@ -114,6 +113,8 @@
   > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
 - [x] `    #019` 【作製・中優先】NIF オラクルを 100 件・NiNode 以外へ拡張。
   > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
+- [x] `    #020` 【解析】chargen の「変更なし」判定が実際に何を比較するかを特定する
+  > ai-todo:#180  tCurrentName(std::string())）。[0xB39440] の設定元（何がいつ書くか）を確定し、代用を正典に置き換える。
 - [x] `    #240` 【裁定待ち】9-slice 長さ軸 UV: 原作は 1:1（crop/filewidth）だが v723 port 要件2 は 0..1 伸縮
   > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
 - [x] `    #243` v772 コーパス補完: 4 FAIL 再取得 + cs.uesp.net GMST 全一覧 + NewFormula 抽出
