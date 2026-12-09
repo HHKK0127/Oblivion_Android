@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-07T00:00:00Z",
+  "lastUpdated": "2026-12-09T01:22:06Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17040,14 +17040,170 @@
         "decision"
       ],
       "content": "TODO 台帳は **tsumugi に統一**（2026-12-07・人間指示）。ai-todo は廃止。正本は SQLite（`~/.local/share/tsumugi/todo.db`、project は `--root` 自動判定、export は `docs/todo.md` の一方向）。`TODO.md` / `.ai-todo/` は削除（commit `a7e22201`、backup `/tmp/opencode/ai-todo-backup-*`、git 履歴にも残る）。`~/.local/bin/ai-todo`（uv tool `ai-todo v3.0.2`）は `uv tool uninstall` 済み。操作は tsumugi MCP（`add_task`/`add_subtask`/`add_note`/`complete_task`/`update_task`、`expected_version` 楽観ロック、dry-run→apply）＋軽い読み取り CLI（`tsumugi list [--format plain|--etag|--with-source-ref]` / `show <id>` / `resolve <ai-todo-id>`）。サイドバーは `~/.config/opencode/plugins/tsumugi-sidebar`（`tui.json`/`cli.json`）。旧 ai-todo の `#NNN` は `source_ref=ai-todo:#NNN` で `resolve` から引ける（対応表で `docs/claims.md`/`tmp/re` を機械置換する）。設定: `opencode.jsonc`（ai-todo ブロック削除、tsumugi `disabled:false`）、`tui.json`/`cli.json`、`AGENTS.md`（TODO 節を tsumugi 手順へ）。"
+    },
+    {
+      "id": "oblivion-re-v694-hud-buttons-20261207",
+      "timestamp": "2026-12-07T04:54:08Z",
+      "priority": "medium",
+      "category": "finding",
+      "compressed": false,
+      "tags": [
+        "re",
+        "xml",
+        "chargen",
+        "hud",
+        "button",
+        "234"
+      ],
+      "content": "RE v694（`tmp/re/v694_hud_buttons.md`・#234 ③）。port の HUD UIButton 4 サイト（`engine/renderer.cpp` 329 AttackButton / 362 BlockButton / 384 CastSpellButton / 461 QuickSlot1..4, `QUICK_SLOT_COUNT=4`）は **port 独自**で原作 XML/template に対応物なし。`renderer.cpp` に `set{Normal,Hover,Pressed,Disabled,Marker}Texture` は 0 件＝塗り（`setNormalColor` alpha 0.6-0.7）が唯一の背景。原作 `tools/BSAFileExtractor/extracted/menus/main/hud_main_menu.xml`（889 行）は `button` 0・`mouseover` 0（実体は DDS/NIF の受動表示）。陰性対照: chargen template 101（`race_sex_menu.xml` alpha 0＋`race_template_button_marker`）は塗り無し＋marker で HUD と逆。→ #234 ③ は『chargen 行のみ透明化』が正しい。capstone 不要（XML＋ソース読みのみ）。"
+    },
+    {
+      "id": "oblivion-re-v696-commit-path-20261207",
+      "timestamp": "2026-12-07T04:54:08Z",
+      "priority": "high",
+      "category": "finding",
+      "compressed": false,
+      "tags": [
+        "re",
+        "capstone",
+        "chargen",
+        "commit",
+        "appearance",
+        "211",
+        "234"
+      ],
+      "content": "RE v696（`tmp/re/v696_commit_path.md`・#211/#234）。`FUN_005C28F0`（=RaceSexMenu close cb C・`0x5C28F0..0x5C2B41` 163 命令・末尾 `0x5C2B42 int3`）の**書込は 3 件のみ** [capstone]: `0x5C2959 [0xB3B5D8]=1`（無条件）／`0x5C29F1 [g_thePlayer+0x184]=0`／`0x5C2A01 [g_thePlayer+0x1DC]=0`（後2つは非等値枝のみ）。**race/class/birthsign/name/hair/eyes/color/morph の直接書込は 0**。外見は編集中 tick `FUN_005cdef0` が live 適用（v691）、name は `FUN_005C30C0`→`[npc+0xA4]`。ガード=`[0xB37D00] == [FUN_005E3320(player)+0xC]`、`FUN_005E3320(player)=[g_thePlayer→vfunc_0x170()+0x104]`（probe2 実測）。`je 0x5C2ABC` は revert 塊 `0x5C298C..0x5C2ABA` をスキップ、**両枝で `FUN_005222D0(_,1)`（class/derived 再適用）**。→ v660 の『commit=`0x5C28F0`』は外見適用でなく class 再適用を指す（精密化）。probe `D:\\re\\v696_probe1.py`/`probe2.py` EXIT=0。"
+    },
+    {
+      "id": "oblivion-234-3-ruling-chargen-only-20261207",
+      "timestamp": "2026-12-07T04:54:08Z",
+      "priority": "high",
+      "category": "decision",
+      "compressed": false,
+      "tags": [
+        "chargen",
+        "ui",
+        "button",
+        "marker",
+        "234",
+        "decision"
+      ],
+      "content": "#234 ③ 裁定（人間・2026-12-07）: **chargen 行のみ塗りを抑止**、`UIButton` の**既定の塗りは変えない**。chargen の行生成時だけ塗りを抑止する opt-out（またはフラグ）を渡す。押下マーカー（`race_template_button_marker`）も chargen 行のみ。**`renderer.cpp` は触らない**、他画面の before/after も不要。理由: HUD/launcher/settings 等は port 独自で塗りが唯一の視覚（v694）、既定を変えると巻き添え。無効 alpha 源は `user13`（v690）、`disablefade`(0xfa9) はメニュー開閉フェード除外フラグで無効色の代替ではない。"
+    },
+    {
+      "id": "oblivion-234-3-impl-state-conflict-20261207",
+      "timestamp": "2026-12-07T04:54:08Z",
+      "priority": "high",
+      "category": "decision",
+      "compressed": false,
+      "tags": [
+        "chargen",
+        "ui",
+        "button",
+        "marker",
+        "234",
+        "harness",
+        "uncommitted"
+      ],
+      "content": "#234 ③ 実装の現況（2026-12-07 実測・作業前に要確認）: `app/src/main/cpp/ui/ui_button.cpp` に**未コミット差分（+95/−9、mtime 2026-12-07 13:41）**があり、既に A1 の marker クリップ節（152-156）と A2 の押下塗り抑制節（262-272 `if(markerTexture!=0){setBackgroundColor(透明);return;}`）を含む。**worktree `t4-button-press-marker`（HEAD c2e24278）にも同一の未コミット差分**。さらに共有既定を `normalColor(...,0.9f)`→`(...,0.0f)` に変更（前回裁定『既定は変えない』と矛盾・A2 抑制節があれば不要）。A1 幾何: `·s`(=`markerScale`=`layoutScale()`) は w/h/y に適用済み、`85` は canvas 上限、height は Done で `btnSize.y−15·s`（device 36.25）へ clip（行は 80 device）。→ 二重実装回避のため、既定 alpha の扱いと差分の帰属を人間確認中。"
+    },
+    {
+      "id": "opencode-named-funcs-cache-gap-20261207",
+      "timestamp": "2026-12-07T04:54:08Z",
+      "priority": "medium",
+      "category": "gotcha",
+      "compressed": false,
+      "tags": [
+        "harness",
+        "capstone",
+        "cache",
+        "gotcha",
+        "exe"
+      ],
+      "content": "harness 罠: `tmp/re/cache/named_funcs.txt`（Ghidra FunctionManager 台帳）は **`005B`/`005C`/`005D` 域が欠落**。`v307_common.py` の `find_head` はこの域で誤答する（v363 §5-5 の find_head 誤答と同根）。`0x5C2xxx` の関数境界は**直アドレス aligned decode ＋ `int3` padding** で確定する（v696 実例: `FUN_005C28F0`=`0x5C28F0..0x5C2B41`、近傍 head `0x5C2B50`）。probe は `D:\\re\\` に置き `uv run --with capstone python 'D:\\re\\<probe>.py'`（uv.exe=`/mnt/c/Users/hiroki.kogarumai/AppData/Local/hermes/bin/uv.exe`）。"
+    },
+    {
+      "id": "opencode-partb-tsumugi-id-remap-rule-20261207",
+      "timestamp": "2026-12-07T04:54:08Z",
+      "priority": "medium",
+      "category": "decision",
+      "compressed": false,
+      "tags": [
+        "re",
+        "todo",
+        "migration",
+        "tsumugi",
+        "gotcha"
+      ],
+      "content": "Part B（`#NNN`→`t#N` 振り直し）の判別は**ファイル単位**。除外: カウンタ/節番号を使う解析メモ（`tmp/re/b01_counter.md` 型＝`#25/#26` は書手/読手の索引でタスク参照でない・2026-12-07 実測）、`.github/memory/**`（append-only を壊さない）、`docs/evidence/**`（測定記録の同一性）、対応表。含める: `TODO_re49.md`／`tmp/re/*.md`／`docs/*.md`／`AGENTS*`／ソースのコメント（`//`,`/* */` のみ。文字列リテラルは踏まない）。置換形式は `t#<新>` のみ＋対応を `docs/task_id_map.md` に残す。`docs/claims.md` は既に `t#` 置換済み（commit `75415749`）。対応表 `~/.local/share/tsumugi/migration/map-prod.csv`（47 行）＋`tsumugi resolve <旧id>`。"
+    },
+    {
+      "category": "decision",
+      "priority": "high",
+      "tags": [
+        "esm",
+        "loose-plugin",
+        "structure",
+        "oblivion",
+        "t18",
+        "landed"
+      ],
+      "content": "#18 着地（2026-12-07、commit 0b6ee01a）: loose ESM の受理を settle の時間判定からレコード歩きの構造判定へ置換。`app/src/main/cpp/assets/esm_integrity.h` に純関数 isStableStat / walkRecordsComplete。実測: Oblivion.esm 277,504,985B は (record 20B, GRUP 20B, groupSize はヘッダ込み) でのみ EOF ちょうど=1、24B 系 3 通りは 0。groupSize をヘッダ後バイト数と解釈すると必ず破綻（esm_reader.h:106 と Rust GROUP_HEADER_SIZE=20 が一致）。GRUP は降下せず size スキップ（切り詰めは必ず size 超過として出る）。歩き所要はメモリ上 277MB で median 31.26ms / max 34.17ms。検出限界: レコード境界ちょうど切断と零点埋め末尾(20B 倍数)は受理される（期待サイズの情報源が無い）。host suite 42 suites 全緑、gradle BUILD SUCCESSFUL。",
+      "id": "25dc2420-2ba6-4944-a0d0-dc2c969e44d3",
+      "timestamp": "2026-12-07T10:50:18Z",
+      "compressed": false
+    },
+    {
+      "category": "decision",
+      "priority": "high",
+      "tags": [
+        "android",
+        "manifest",
+        "exported",
+        "fire-hd",
+        "t239",
+        "landed"
+      ],
+      "content": "#239 着地（2026-12-07、commit 92e28fcd）: MainActivity を android:exported=\"true\"（intent-filter 無し=ランチャー非表示、launchMode 未指定=多重起動は既知）。Fire HD 10 G0011K0602760BPN (API 28) で旧 APK は `Permission Denial: ... not exported from uid 10324`、新 APK は am start 成功・ResumedActivity=MainActivity。mCurrentFocus が StatusBar のままになる原因はアプリではなく画面スリープ（mWakefulness=Asleep → KEYCODE_WAKEUP で Awake、その後 mCurrentFocus=com.example.oblivion/.MainActivity）。証拠 docs/evidence/239/01-04。",
+      "id": "2451da9e-a1b3-48cc-8494-3fd917dea515",
+      "timestamp": "2026-12-07T10:50:18Z",
+      "compressed": false
+    },
+    {
+      "category": "gotcha",
+      "priority": "medium",
+      "tags": [
+        "harness",
+        "build",
+        "gradle",
+        "host-tests"
+      ],
+      "content": "ビルド罠（2026-12-07 実測）: host suite (`tools/host_tests/run_host_tests.sh`) と `./gradlew assembleDebug` を同時に走らせると /mnt/c 上で I/O 競合し、両方 30 分で SIGTERM。逐次実行が正。gradle 単独は 22m21s、host suite は約 25 分。バックグラウンド実行の timeout は 3600s を指定する。",
+      "id": "43ba60bd-a63c-4e82-b10a-05cb62ded80c",
+      "timestamp": "2026-12-07T10:50:18Z",
+      "compressed": false
+    },
+    {
+      "id": "opencode-b-imozuru-oblivion-spec-20261209",
+      "timestamp": "2026-12-09T01:22:06Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "imozuru",
+        "oblivion-spec",
+        "reference",
+        "source",
+        "gmst"
+      ],
+      "content": "imozuru 調査成果（2026-12-09, ユーザー収集・参照）: `~/research/oblivion-game-spec/`（imozuru 出力。sources 67・4周・英/日、`report.html` に原文 71 件）。主題=Oblivion(2006) のゲーム仕様（レベルスケーリング/スキル・属性/戦闘・魔法式/バグ/公式・非公式パッチ/エンジン・ミドルウェア）。一次資料は `file:行`＋引用。我々の RE と整合: (1) 公式パッチ v1.2.0416 = 正典 exe / xOBSE 1.2.0416。 (2) 派生式 Fatigue=End+Str+Agi+Wil, Magicka=Int+Int×fPCBaseMagickaMult = v714 HP=End×2+40 と同族。 (3) A-bomb(エフェクト遅延) = 我々の関心と一致。 (4) NetImmerse→Gamebryo 系譜 = NIF 版番号(10.0.1.0/20.0.0.4)と整合。RE に効く GMST 名: fPCBaseMagickaMult=1.0 / NewFormulaFatigueMult=4.0 / FSkillUseFactor=0.35 / FSkillUseExp=1.5 / FSkillUseMinor=1.25。Gap(429 等): GMST 全既定値一覧(cs.uesp.net Settings)未取得 / GDC2006 Radiant AI 講演 / Gamebryo・Havok 版番号 / FaceGen↔Oblivion。FAIL 取得 4(uesp glitches,official-patches,xbox,ps3)。注意: 2006 版と 2025 リマスターのバグ情報が混在 → port 参照は 2006 版を主に。"
     }
   ],
   "metadata": {
-    "totalEntries": 1147,
+    "totalEntries": 1157,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-07T00:00:00Z",
-    "entry_count": 1147,
-    "last_updated": "2026-12-07T00:00:00Z"
+    "lastUpdated": "2026-12-09T01:22:06Z",
+    "entry_count": 1157,
+    "last_updated": "2026-12-09T01:22:06Z"
   }
 }
