@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 8e733c2be0544fcd580058d57921791973fbac0c -->
+<!-- hash: 7ab4aaa05b5066dd7f227af4ec02bc97b252ec37 -->
 
 ## todo
 
@@ -104,8 +104,6 @@
   > port は現在テクスチャ全体 0..1。原作は u0=cropx/filewidth, du=width/filewidth（crop 副矩形を filewidth(0xFE7)/fileheight(0xFE8) で正規化、0x58F1AC, v755）。port を crop 副矩形 UV へ直し filewidth/fileheight を保持。bottom/right span=52/51、center に zoom-1/depth2、clamp 無し。根拠 tmp/re/v723_9slice_consumer.md / tmp/re/v755_9slice_uv.md。実装は Part B（L2）。
 - [ ] `    #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
-- [ ] `    #244` 【RE・中】0x548030 の bool 分岐＝NewFormula 系候補（GMST 0xB37670/78/80, 0xB37D90/98）
-  > 2026-12-09（FUN_00548020 の 1 回確認）。FUN_00548020（0x548020-0x54802A）= `fild [esp+8]; fmul [0xB37720]; jmp 0x9828c0` の単一式で NewFormula 分岐なし。一方、直後の別関数 0x548030 は `cmp byte [esp+8],0; je→fld1 else fld [0xB37670]` ＋ `cmp byte [esp+0xc],0; je→fld [0xB37680] else fld [0xB37678]` で bool フラグにより異なる GMST 定数を選ぶ。続いて `fild [esp+4]; fmul [0xB37D98]; fld [0xB37D90]; call 0x985B70; fmul(...)…`。文書側の NewFormulaFatigueMult/NewFormulaAgilityMult/NewFormulaWillpowerMult（UESP Fatigue）と、FSkillUseFactor(0.35)/FSkillUseExp(1.5)/FSkillUseMinor(1.25)（UESP Increasing Skills）が候補。**v772（文書側の NewFormula 名）・v773（ESM 実値）と突合して、どの GMST がどの bool 分岐か（=疲労/マジカの新旧式か）を確定**し、port のフラグ分岐実装要否を決める。根拠: objdump 0x548030-0x548093。
 - [ ] `    #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
 
 ## done
@@ -120,6 +118,8 @@
   > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
 - [x] `    #243` v772 コーパス補完: 4 FAIL 再取得 + cs.uesp.net GMST 全一覧 + NewFormula 抽出
   > 成果物 tmp/re/v772_research_gmst.md（2260→2267名）。4 FAIL=全て404（fetch.py+curl）。GMST 2267名/既定値612。NewFormula 8名（すべてRemastered; classic 0件）。コーパス 67→78（新規11+更新1）。commit なし。
+- [x] `    #244` 【RE・中】0x548030 の bool 分岐＝NewFormula 系候補（GMST 0xB37670/78/80, 0xB37D90/98）
+  > 2026-12-09（FUN_00548020 の 1 回確認）。FUN_00548020（0x548020-0x54802A）= `fild [esp+8]; fmul [0xB37720]; jmp 0x9828c0` の単一式で NewFormula 分岐なし。一方、直後の別関数 0x548030 は `cmp byte [esp+8],0; je→fld1 else fld [0xB37670]` ＋ `cmp byte [esp+0xc],0; je→fld [0xB37680] else fld [0xB37678]` で bool フラグにより異なる GMST 定数を選ぶ。続いて `fild [esp+4]; fmul [0xB37D98]; fld [0xB37D90]; call 0x985B70; fmul(...)…`。文書側の NewFormulaFatigueMult/NewFormulaAgilityMult/NewFormulaWillpowerMult（UESP Fatigue）と、FSkillUseFactor(0.35)/FSkillUseExp(1.5)/FSkillUseMinor(1.25)（UESP Increasing Skills）が候補。**v772（文書側の NewFormula 名）・v773（ESM 実値）と突合して、どの GMST がどの bool 分岐か（=疲労/マジカの新旧式か）を確定**し、port のフラグ分岐実装要否を決める。根拠: objdump 0x548030-0x548093。
 
 ## archived
 

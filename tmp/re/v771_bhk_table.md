@@ -295,11 +295,22 @@ CInfo 内の版差: `bhkRagdollConstraintCInfo`/`bhkLimitedHingeConstraintCInfo`
 - **出現しない** nif.xml 定義（Oblivion 版域で実在しうるがコーパス 0 件）`[確定(アドレス)]`: `bhkPlaneShape` / `bhkCylinderShape` / `bhkAabbPhantom` / `bhkPCollisionObject` / `bhkBallAndSocketConstraint` / `bhkBallSocketConstraintChain` / `bhkBreakableConstraint` / `bhkOrientHingedBodyAction` / `bhkPoseArray` / `bhkRagdollTemplate(Data)` / `bhkPackedNiTriStripsShape` / `hkPackedNiTriStripsData`。FO3+/Skyrim/FO4 型も 0 件。
 - 値リーダを持たないが走査だけはする（= コーパスで値解決されない）shape/constraint: `bhkTransformShape` / `bhkConvexTransformShape` / `bhkConvexSweepShape` / `bhkMultiSphereShape` / `bhkSimpleShapePhantom`、および全 constraint。`bhkListShape` の値リーダは sub-shape ref を保持するが、sub が `bhkTransformShape` の場合その中身は解決しない。
 
+版別の bhk 型内訳 `[確定(アドレス)]`（同縦断、型名表ベース）:
+
+| NIF version | bhk を持つファイル | 主な bhk 型（件数） |
+|---|---:|---|
+| `10.0.1.0` | 4 / 41 | CollisionObject(4) RigidBodyT(4) BoxShape(3) ConvexSweepShape(2) ListShape(2) TransformShape(2) MeshShape(1) MoppBvTreeShape(1) |
+| `10.0.1.2` | 2 / 23 | MoppBvTreeShape(2) NiTriStripsShape(2) CollisionObject(2) RigidBodyT(1) RigidBody(1) |
+| `10.1.0.101` / `10.1.0.106` | **0** / 90 | **bhk ブロック無し** |
+| `10.2.0.0` | 347 / 490 | CollisionObject(347) MoppBvTreeShape(218) NiTriStripsShape(218) RigidBody(210) RigidBodyT(143) BoxShape(74) ConvexVerticesShape(56) CapsuleShape(11) SPCollisionObject/SimpleShapePhantom(5/5) ほか |
+| `20.0.0.4` | 6048 / 7282 | §4.3 の全型（BoxShape 605、ConvexVerticesShape 1205、CapsuleShape 198 ほか） |
+| `20.0.0.5` | **0** / 100 | **bhk ブロック無し** |
+
 #### 4.4 走査サイズの版差と nif.xml のずれ `[部分確定]`
 
 `walk.rs` はブロック本体の先頭に **per-block prefix 4 B** を置く（`walk.rs:152-157`、version `0x0A00_0100..=0x0A01_006A`、すなわち 10.0.1.x と 10.1.0.x）。`block_body_prefix`（`walk.rs:77-88`）は `bhkCollisionObject`/`bhkBlendCollisionObject`/`bhkSPCollisionObject` で 0、10.0.1.2 以下では `bhkListShape`/`bhkMeshShape` で 0、他は 4。
-- 10.0.1.0 の `bhkBoxShape` は walk = prefix4 + `4+4+8+12+4` = **36 B**、nif.xml の算術 = `HavokMaterial(8)+Radius(4)+8+12+4` = **36 B**。一致（§4.3 の 41 件で walk 成功と整合）。
-- 10.1.0.x では nif.xml の `HavokMaterial` が 4 B になる（`Unknown Int until 10.0.1.2`）ため nif.xml 算術は **32 B** だが、walk は prefix4 + 32 = **36 B**。**両者の差 4 B は per-block prefix を nif.xml が `HavokMaterial` の追加語としてしか表現しないため**と見られる `[推測]`。物理ファイルが prefix を持つ（walk 成功）こと自体は測定済みだが、box 形状を含む 10.1.0.x 検体で直接の着地裏取りは未実施 `[未確定]`。
+- 10.0.1.0 の `bhkBoxShape` は walk = prefix4 + `4+4+8+12+4` = **36 B**、nif.xml の算術 = `HavokMaterial(8)+Radius(4)+8+12+4` = **36 B**。一致（§4.3 の box 3 件。`handscythe01` は `dump_rust` で `parse=1`・`shape type=7`（List）を実測）。
+- 10.1.0.x では nif.xml の `HavokMaterial` が 4 B になる（`Unknown Int until 10.0.1.2`）ため nif.xml 算術は **32 B** だが、walk は prefix4 + 32 = **36 B**。**両者の差 4 B は per-block prefix を nif.xml が `HavokMaterial` の追加語としてしか表現しないため**と見られる `[推測]`。ただし **10.1.0.x（10.1.0.101/106、計 90 ファイル）には bhk ブロックが 1 件も無く**（§4.3 の版別内訳）、この差はコーパスで顕在化しない `[確定(アドレス)]`。box は `10.0.1.0`（prefix4+32=36、nif.xml 36）と `10.2.0.0`/`20.0.0.4`（`block_prefix=0`、Material 4 → nif.xml 32 = walk 32）にのみ現れ、両版で一致する `[確定(アドレス)]`。
 - `hkSubPartData`（`nif.xml:2301`）= `HavokFilter(4)+NumVertices(4)+HavokMaterial(8/4)` → 10.0.1.2 以下 = **16 B**、10.1.0.0 以降 = **12 B**。walk の `bhkPackedNiTriStripsShape` は常に `12*N`（`walk.rs:2142`）なので、10.0.1.2 以下では **4 B 不足**する。ただし `bhkPackedNiTriStripsShape`/`hkPackedNiTriStripsData` はコーパス 0 件のため実害は表面化しない `[確定(アドレス)]`。
 
 #### 4.5 版域の選択（CInfo）
@@ -333,12 +344,12 @@ CInfo 内の版差: `bhkRagdollConstraintCInfo`/`bhkLimitedHingeConstraintCInfo`
 - **陽性（CInfo 算術の裏取り）** `[確定(アドレス)]`: `bhkRigidBodyCInfo550_660` のフィールド合計が 168/196、`bhkRigidBody` ブロックが 212（10.0.1.0）/ 236（20.0.0.4）— いずれも v750/v765 のバイト着地実測（`trailer remain 8`）と一致。算術モデルが実測を再現しないなら値がずれる。
 - **陰性（ヘッダ走査）** `[確定(アドレス)]`: `BSStreamHeader` を無視した走査は 10.0.1.0 の 41 件しか解析できず（7991 未解析）、正しい走査は 8026/8032 を解析（6 未解析）。両者の差がヘッダ挿入の存在を裏取りする。版ヒストグラム（41/23/8/82/490/7282/100）は v765 の既測と一致。
 - **陰性（コーパス型域）** `[確定(アドレス)]`: 型名表の縦断で `bhkPlaneShape`/`bhkCylinderShape` は 0 件。walk がこれらを実装していないことは本コーパスでは欠落にならない（実装漏れが顕在化しないことの裏取り）。
-- **陰性（prefix の裏取り）** `[部分確定]`: 10.0.1.0 の `bhkBoxShape` は nif.xml 算術（36）と walk（prefix4+32=36）が一致する。10.1.0.x だけ両者が 4 B ずれる。差が prefix 由来である推定は、10.0.1.0 で両者が一致することと整合（prefix を除いた nif.xml 算術が 10.0.1.0 で 36 になるのは `HavokMaterial` 8 B のため）。
+- **陰性（prefix の裏取り）** `[確定(アドレス)]`: `bhkBoxShape` は bhk を持つ版ごとに nif.xml 算術と walk が一致する — 10.0.1.0 は 36（prefix4+32 / Material 8）、10.2.0.0・20.0.0.4 は 32（`block_prefix=0` / Material 4）。10.1.0.x のみ 4 B ずれ得るが、当該版に bhk は 0 件（§4.3）。差が prefix 由来である推定は、10.0.1.0 で両者が一致することと整合（prefix を除いた nif.xml 算術が 10.0.1.0 で 36 になるのは `HavokMaterial` 8 B のため）。
 
 ## 未確認
 
-- `[未確定]` 10.1.0.x（10.1.0.101/106）の box 等を含む検体での walk 着地の直接実測。§4.4 の prefix 4 B 差が物理ファイルに存在するかは、当該版で walk が着地する検体を 1 件走らせて `parse=1` を確認する必要がある（本 v771 では未実施）。
-- `[未確定]` `bhkPackedNiTriStripsShape`/`hkPackedNiTriStripsData`（walk 実装済み）が本コーパス 0 件である理由。Shivering Isles（20.0.0.5、100 件）に含まれるかは抽出範囲依存で、v750 の「SI メッシュに同梱」との整合は未確認。
+- `[確定(アドレス)]` 10.1.0.x（10.1.0.101/106、計 90 ファイル）には bhk ブロックが 1 件も無い（§4.3 の版別内訳）。よって §4.4 の box prefix 4 B 差はコーパスで顕在化しない。10.0.1.0 で nif.xml 算術 36 = walk 36、10.2.0.0/20.0.0.4 で 32 = 32 が一致する。box を含む 10.1.0.x 検体の着地実測は**検体が存在しないため不能**（未確認ではなく対象外）。
+- `[未確定]` `bhkPackedNiTriStripsShape`/`hkPackedNiTriStripsData`（walk 実装済み）が本コーパス 0 件である理由。版別内訳では `20.0.0.5`（100 件）も bhk 0 件であり、Shivering Isles の packed 形状は本抽出範囲に含まれない。v750 の「SI メッシュに同梱」との抽出範囲依存の整合は未確認。
 - `[未確定]` `bhkRigidBodyCInfo2010`/`2014` の 212 B は nif.xml からの算出のみ（BSVER>=83 の検体 0 件、バイト検証不能）。v765 と同一の未確認。
 - `[部分確定]` `#BETHESDA#` verset が 10.0.1.0 を含まない件は、nif.xml の定義レベルの版域とコーパス実在（41 件）の矛盾。ゲーム側の扱い（特別扱いか非対応か）は未確認。
 - `[未確定]` 値リーダ未実装の shape（`bhkTransformShape` 等）が解決されない場合、ゲーム側でどの程度の衝突精度が失われるか（nif.xml の定義はあるが block.rs は読まない）。
