@@ -458,6 +458,16 @@
 - 陰性対照: 無条件なら `0x592755` を飛ばす分岐なし。しかし flag 成立側は Path B→`0x592933` 合流で `0x592755` を通らない。Path B 区間に `+0x54` store 0。
 - 未確認: 位相をまたぐ同一 tile インスタンス（state 1 枝 vs 2/5 枝、`[menu+0x1c]` が `[menu+0x68]` 根に含まれるか）は `[部分確定]`。Path A/B の意味・flag trait `0xFD8`/`[0x576a30()+0x14]` 名称未確定。
 
+## 追記（2026-12-09）— v773（ESM GMST 実値）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v773 | `v773_esm_gmst.md` | `Oblivion.esm`（277,504,985 B, md5 `1d276c84cbefb66cb420150801f49f3d`, read-only）から **GMST 382 件**（f=243/i=31/s=108）。レコード/GRUP ヘッダ **20 B**、TES4 `dataSize`=744、TES4 直後の `GRUP`=**764**、GMST=`EDID`+`DATA`、型=editorID 接頭辞。優先実値: `fPCBaseMagickaMult`=**1.0** / `fNPCBaseMagickaMult`=1.5 / `fSkillUseFactor`=**0.35** / `fSkillUseExp`=**1.5**。HP 関連: `fNPCAttributeHealthMult`=0.5 / `iNPCBasePerLevelHealthMult`=4 / `fLowLevelNPCBaseHealthMult`=0.4 / `iLowLevelNPCMaxLevel`=4 / `fStatsHealthStartMult`=1.0。**`fPCBaseHealthMult`/`fNPCHealth*` は ESM 不在**。EXE 登録既定層との突合=一致 2/不一致 7/未登録 6（ESM を正。例 `fSkillUseFactor` 0.35 vs 1.0）。**`fNewFormulaFatigueMult` は ESM にも EXE にも無い（Oblivion 非存在）**。 |
+
+- **`#244` への含意**: UESP 由来の `NewFormulaFatigueMult` は **Oblivion に存在しない**（ESM/EXE 0 件）。→ `0x548030` の分岐が NewFormula でない可能性が高い（v774 の GMST キャッシュ判定で確定）。
+- 陰性対照: 16 B ヘッダで先頭即エラー / 20 B で 0 errors（全 1,167,016 records）。不在主張の生バイト走査（`fPCBaseHealthMult`/`fNewFormulaFatigueMult`/`fSkillUseMinorMult`/`MajorMult`/`SpecMult`/`fNPCHealthMult`=0 件）。独立測定 `tmp/re/s50_gmst_esm2.txt` と **378/378 一致**。
+- 未確認: CS 既定そのもの未取得（v772 不在）、HP の `+40` に相当する単独 GMST なし、ESM 未登録キーの実行挙動。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
