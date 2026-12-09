@@ -519,9 +519,9 @@
 - 陰性対照: 毎フレーム経路（`0x579E00`→PeekMessageA→`0x579EC4 call 0x5821F0`→`0x582360 call 0x57E7C0`、後方分岐で閉合）。非毎フレーム（`0x5821CC` は null 判定内・global 書込 `0x5821C7` のみ）。
 - 未確認: `FUN_4949E0`（site A level-2）が毎フレームか（x32dbg `0x494D17` ブレーク実測要）、`FUN_579CF0` の 3 caller が毎フレームか、node フラグ語 bit 体系。
 
-## canon 訂正（2026-12-09）— trait id 対応（crop 4 値 と filewidth/fileheight）`[確定(命令)(negative)]`
+## canon 補完（2026-12-09）— trait id（filewidth/fileheight の id と UV 分母）`[確定(命令)]`
 
-- **否認**: `0xFDA`/`0xFD9` を `filewidth`/`fileheight` とする読みは**誤り**（repo 全体 grep で該当 0 件。誤記の混入元ファイルは特定できず）。
+- **趣旨（補完）**: v723 は crop=`0xFDA`/`0xFD9`・`filewidth`/`fileheight`=実行時計算と**正しく**記述しており、ラベル混同は無い。欠けていたのは**実行時計算の分母の id が trait `0xFE7`/`0xFE8`** という点。`0xFDA`/`0xFD9` を filewidth/fileheight とする読みは**誤り**（`[確定(命令)(negative)]`。repo 全体 grep で該当 0 件）。
 - **正**: crop 4 値 = `cropx`(`0xFDA`=`cropoffsetx`) / `cropy`(`0xFD9`=`cropoffsety`) / `width`(`0xFCB`) / `height`(`0xFCA`)。UV 分母 = `filewidth`(**`0xFE7`**) / `fileheight`(**`0xFE8`**)。`zoom`=`0xFD2`。エイリアスは v596（`cropx`=`cropoffsetx`=0xFDA・`cropy`=`cropoffsety`=0xFD9）。
 - **UV 分母 = `texW × (zoom/100) ÷ [esi+0x40]`**: `0xFDA`/`0xFD9` は分母に入らない。`[esi+0x40]`=TileImage ctor `0x581882`（既定 `1.0f`）＝**UV 分母のスケール**。既定で `filewidth=texW`、center の `zoom=-1` で `filewidth:=width`（`0x58EFDF`/`0x58F006`）→ center のみ `0..1`。
 - **D10 へ反映**: `zoom`/`[esi+0x40]` を named constant（`kGenericTextureZoom=100.0f` / `kGenericTileScale=1.0f`）で保持。`v745_d10_9slice_uv.md` §6・断片 (a)/(c)、`v745_partB_scope.md` E11、`v723_9slice_consumer.md` 訂正追記、`v755_9slice_uv.md` 未確認へ反映済。

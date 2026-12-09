@@ -143,9 +143,10 @@
 
 ---
 
-## 訂正追記（2026-12-09）— trait id 対応（crop 4 値 と filewidth/fileheight を混同しない）`[確定(命令)(negative)]`
+## 追記（2026-12-09）— trait id の補完（filewidth/fileheight の id と UV 分母）`[確定(命令)]`
 
-- **否認する対応（negative）**: `0xFDA`/`0xFD9` を `filewidth`/`fileheight` とする読みは**誤り**。`0xFDA`/`0xFD9` は **crop 4 値の側**（`cropx`/`cropy`）。
+- **本節の趣旨（補完）**: v723 本文は「crop 設定 = `0xFDA`/`0xFD9`、`filewidth`/`fileheight` は実行時計算」と**正しく**書いており、ラベル混同は無い。欠けていたのは**実行時計算の分母の id が trait `0xFE7`/`0xFE8`** という点。以下で id を補完する。
+- `0xFDA`/`0xFD9` を `filewidth`/`fileheight` とする読みは**誤り**（`[確定(命令)(negative)]`）。`0xFDA`/`0xFD9` は **crop 4 値の側**（`cropx`/`cropy`）。
 - **正の対応**:
   - crop 4 値: `cropx`=`0xFDA`（別名 `cropoffsetx`）/ `cropy`=`0xFD9`（別名 `cropoffsety`）/ `width`=`0xFCB` / `height`=`0xFCA`。
   - UV の分母: `filewidth`=**`0xFE7`** / `fileheight`=**`0xFE8`**。

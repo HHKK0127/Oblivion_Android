@@ -46,7 +46,7 @@ v750（`tmp/re/v750_bhk_legacy.md`）・v765（`tmp/re/v765_bhk_cinfo_tail.md`�
   | `20.0.0.5` (0x14000005) | 100 | 10/11 | 11 | Shivering Isles |
   | 計 | 8026 解析 / 8032（6 未解析） | | | v765 の履歴と一致 |
 
-  - ヘッダ実測（scan 手法、`[確定(アドレス)]`）: Bethesda ストリームでは nif.xml `Header` の `BS Header` (`#BSSTREAMHEADER#`) フィールドが `Num Blocks` と `Num Block Types` の間に挿入される。`BSStreamHeader` (`nif.xml:1952-1960`) = `BS Version(ulittle32)` + `Author(ExportString)` + `Unknown Int(uint, BS Version>130)` + `Process Script(ExportString, BS Version<131)` + `Export Script(ExportString)` + `Max Filepath(ExportString, BS Version>=103)`。`ExportString` (`nif.xml:1889`) = `Length(byte)` + `char[Length]`。この挿入を無視すると 10.0.1.0 以外の全ファイルで型名表の読み出しが失敗する（実測: 未対応時は 41 件しか解析できない）。
+  - ヘッダ実測（scan 手法、`[確定(アドレス)]`）: Bethesda ストリームでは nif.xml `Header` の `BS Header` (`#BSSTREAMHEADER#`) フィールドが `Num Blocks` と `Num Block Types` の間に挿入される。`BSStreamHeader` (`nif.xml:1952-1960`) = `BS Version(ulittle32)` + `Author(ExportString)` + `Unknown Int(uint, BS Version>130)` + `Process Script(ExportString, BS Version<131)` + `Export Script(ExportString)` + `Max Filepath(ExportString, BS Version>=103)`。`ExportString` (`nif.xml:1889`) = `Length(byte)` + `char[Length]`。**`#BSSTREAMHEADER#` は nif.xml の condexpr トークンで、ファイルにバイトを持たない**（v776: grep 0 件）。**通過数は「挿入の有無」ではなくバージョン分岐で決まる**（v776）: condexpr を実装した正しい走査は 8026/8032（本 v771 の scan）/ 8032/8032（walk, v776）、`skip_bs=False`（無視）では 10.0.1.0 の 41 件のみ（7991 未解析）を独立再現。
 
 ### 2. `bhk*`/`hk*` 定義の全リスト（105 件）
 
@@ -342,7 +342,7 @@ CInfo 内の版差: `bhkRagdollConstraintCInfo`/`bhkLimitedHingeConstraintCInfo`
 
 - **陽性（定義数の裏取り）** `[確定(アドレス)]`: 105 件は `name="bhk|hk"` の全定義を構文抽出した件数（niobject 64 + struct 29 + enum 10 + bitfield 1 + bitflags 1）。1 件でも取りこぼすと §2 表の行数が減る。
 - **陽性（CInfo 算術の裏取り）** `[確定(アドレス)]`: `bhkRigidBodyCInfo550_660` のフィールド合計が 168/196、`bhkRigidBody` ブロックが 212（10.0.1.0）/ 236（20.0.0.4）— いずれも v750/v765 のバイト着地実測（`trailer remain 8`）と一致。算術モデルが実測を再現しないなら値がずれる。
-- **陰性（ヘッダ走査）** `[確定(アドレス)]`: `BSStreamHeader` を無視した走査は 10.0.1.0 の 41 件しか解析できず（7991 未解析）、正しい走査は 8026/8032 を解析（6 未解析）。両者の差がヘッダ挿入の存在を裏取りする。版ヒストグラム（41/23/8/82/490/7282/100）は v765 の既測と一致。
+- **陰性（ヘッダ走査）** `[確定(アドレス)]`: `#BSSTREAMHEADER#` は nif.xml の **condexpr トークン（バイト無し, v776 grep 0 件）**。通過数はバージョン分岐で決まる。`skip_bs=False`（無視）の走査は 10.0.1.0 の 41 件のみ（7991 未解析）で、正しい走査（8026/8032, v771 scan / 8032/8032 walk, v776）と差が出る＝この差が condexpr 分岐の要否を裏取りする（v776 で独立再現）。版ヒストグラム（41/23/8/82/490/7282/100）は v765 の既測と一致。
 - **陰性（コーパス型域）** `[確定(アドレス)]`: 型名表の縦断で `bhkPlaneShape`/`bhkCylinderShape` は 0 件。walk がこれらを実装していないことは本コーパスでは欠落にならない（実装漏れが顕在化しないことの裏取り）。
 - **陰性（prefix の裏取り）** `[確定(アドレス)]`: `bhkBoxShape` は bhk を持つ版ごとに nif.xml 算術と walk が一致する — 10.0.1.0 は 36（prefix4+32 / Material 8）、10.2.0.0・20.0.0.4 は 32（`block_prefix=0` / Material 4）。10.1.0.x のみ 4 B ずれ得るが、当該版に bhk は 0 件（§4.3）。差が prefix 由来である推定は、10.0.1.0 で両者が一致することと整合（prefix を除いた nif.xml 算術が 10.0.1.0 で 36 になるのは `HavokMaterial` 8 B のため）。
 
