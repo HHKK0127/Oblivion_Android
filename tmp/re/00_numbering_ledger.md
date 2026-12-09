@@ -685,3 +685,13 @@
 - 陰性: `0x60CF60`（`ret 8`）を stub 識別、factory 51 エントリ読み切り、`clicked` の `onlyif`=0。
 - 未確認: 各メニューが扱う id の全集合（代表 3 のみ実読）、`0x587B20` の探索範囲。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— キュー第3波 v793（RaceSexMenu click id と `me()`）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v793 | `v793_racesex_click.md` | RaceSexMenu slot3(`+0xC`)=`0x5CC200`（大小 1762 命令）。**id 分岐は `cmp ebx,imm` の 3 本のみ = `0x0A`(10)/`0x5A`(90)/`0x62`(98)**（＋汎用フォールスルー `0x5CC8BA`）。XML の id 100..104（race/class ボタン）は slot3 で分岐されず XML 式が処理。`me()`=**式を持つ要素自身**（self）。`race_sex_menu.xml:314` の `user0`=`me().clicked + me().user3`、`<max>0</max>`=**下限 0 クランプ**、**毎フレーム再計算（level、アキュムレータではない）** → `clicked`=1 の間だけ +1。`user3`=**"manual set value"（基点）**、`user1`=starting value / `user2`=text label / `user6`=button name。要素はリスト項目で未処理コマンドを親へ委譲（`xlist`=`&xitem;`）。 |
+
+- 陰性: slot3 を `cmp ebx,imm` で走査し 3 本を検出（slot2/slot5 等は非該当）。XML site は `chargen/race_sex_menu.xml` 単体で確認。
+- 未確認: id 10/90/98 各分岐の詳細効果（呼び先本体未読）、`me()` の C++ 解決コード（v796）。
+- precheck OK。`app/` 非接触。
