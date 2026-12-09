@@ -16,7 +16,7 @@
 ### (b) `PR #1234`（例示）— `skills/loop-triage/SKILL.md:43`
 
 - 文脈（原文）: `- Any facts the loop should remember for the next run (for example, "PR #1234 now has 2 approvals")`
-- **自動置換不可の理由**: `#1234` は**例示用の PR 番号**（チケットでない）。置換しない。
+- **自動置換不可の理由**: `#1234` は**例示用の PR 番号**（チケットでない）。置換しない。**マップ外なので `$&`（不変）になるが、保険として `skills/loop-triage/**` をファイル除外に追加**（`docs/task_id_map.md` §8。regex の `(?![0-9a-fA-F;])` は末尾 digit を排除するため `#20090216` 等の部分一致もしない）。
 
 ### (c) Havok `BUILD#date`（8 桁日付）— `tmp/re/v243_process_havok_residuals7.md:11` / `tmp/re/v245_process_havok_residuals8.md:11,91` / `tmp/re/v249_process_havok_residuals10.md:135,349`
 
