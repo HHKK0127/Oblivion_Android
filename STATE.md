@@ -1,6 +1,15 @@
 # Loop State — My Project
 
-Rust host-tests baseline: **197 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186 の末尾 3 テスト）。
+Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
+
+## 2026-12-09 — #236 bhkMeshShape（10.0.1.0）と legacy MOPP
+
+- **裁定**: `bhkMeshShape` は `nif.xml:3179` の 10.0.1.0 レイアウト（Unknown01[2] / Radius / Unknown02[2] / Scale:hkVector4 / Num Shape Properties / 12B プロパティ / Unknown03[3] / Num Strips Data / strips refs）。旧リーダは後代の documented レイアウト（material / sub shapes / vertices / triangles）で、唯一の実ブロックからゴミを読んでいた。頂点は別の `NiTriStripsData` ブロックにあるため `bhkNiTriStripsShape` と同じ TriMesh 型を流用し、`ShapeType::Mesh` の新設はしない。
+- **裁定**: 10.1.0.0 未満の `bhkMoppBvTreeShape` は child shape ref が per-block prefix 語にあり、MOPP コードの前に Offset(hkVector4, 16B) が無い。ゲートは**ヘッダバージョン**（`>= 0x0A01_0000`）で切る。
+- **反映**: `rust/crates/nif-core/src/block.rs` の `read_mesh_shape` を上記レイアウトへ書き換え（型・件数上限・部分保持は既存規則どおり）、`read_mopp_bv_tree_shape` に legacy 分岐、`tools/nif_oracle/dump.cpp` に `mesh_shape` 節（最初の bhkShape ブロックが `bhkMeshShape` のときだけ読む。Mopp の子は実ファイルで MOPP サイズが不正なため collision 経由では届かない）。
+- **実装**: Rust 単体テスト `mesh_shape_reads_the_ten_bit_layout_and_keeps_the_strips_refs`（合成 10.0.1.0 ファイルで walker の消費バイトと shape 値を検証）。
+- **検証**: `cargo test --offline --workspace` **198 passed / 31 suites**（nif-core 47）、`nif_oracle_check` **104 same / 0 diff**（期待値が変わったのは `ungrdltraphingedoor` の 1 本だけ）、`c_abi_check` all assertions passed、`python3 scripts/precheck.py` OK。dump 実測: `shape child_shape=3(bhkMeshShape) mopp_len=1641 mopp_sha1=f7382c2a...` / `mesh_shape radius=0.100000001 strips_refs=1` / `strips_ref[0]=2(NiTriStripsData)`。
+- **未確認**: `bhkMeshShape` を持つ実ファイルはコーパス 104 本で `cover/architecture/basementsections/ungrdltraphingedoor.nif` の 1 本のみ（BSA 不在で追加検証できない）。ストリップ頂点・三角形そのものは `NiTriStripsData` 側の読取で、本増分の対象外。
 
 ## 2026-12-08 (2) — #236 ペイロード・オラクル第2増分 / UI widget テスト / docs
 

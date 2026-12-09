@@ -883,6 +883,26 @@ mod tests {
         body
     }
 
+    /// bhkMeshShape body (10.0.1.0 only, nif.xml:3179): Unknown 01 (2 u32),
+    /// Radius, Unknown 02 (2 u32), Scale (hkVector4), Num Shape Properties,
+    /// the 12-byte properties, Unknown 03 (3 u32), Num Strips Data, refs.
+    /// The block reads its own eight leading bytes, so it is NOT `prefixed`.
+    fn bhk_mesh_shape() -> Vec<u8> {
+        let mut body = Vec::new();
+        body.extend_from_slice(&0u32.to_le_bytes()); // Unknown 01[0]
+        body.extend_from_slice(&0u32.to_le_bytes()); // Unknown 01[1]
+        body.extend_from_slice(&0.1f32.to_le_bytes()); // Radius
+        body.extend_from_slice(&0u32.to_le_bytes()); // Unknown 02[0]
+        body.extend_from_slice(&0u32.to_le_bytes()); // Unknown 02[1]
+        body.extend_from_slice(&[0u8; 16]); // Scale (hkVector4)
+        body.extend_from_slice(&1u32.to_le_bytes()); // Num Shape Properties
+        body.extend_from_slice(&[0u8; 12]); // Shape Properties[0]
+        body.extend_from_slice(&[0u8; 12]); // Unknown 03
+        body.extend_from_slice(&1u32.to_le_bytes()); // Num Strips Data
+        body.extend_from_slice(&1u32.to_le_bytes()); // Strips Data[0]
+        body
+    }
+
     /// A body as the 10.0.1.x / 10.1.0.x walker expects it: one leading zero
     /// word in front of the record.
     fn prefixed(mut body: Vec<u8>) -> Vec<u8> {
@@ -1235,6 +1255,36 @@ mod tests {
         // The name read does not skip the per-block prefix, so the root name
         // comes back empty on this family, exactly as the C++ parser reports it.
         assert_eq!(parser.nodes()[0].name, "");
+    }
+
+    #[test]
+    fn mesh_shape_reads_the_ten_bit_layout_and_keeps_the_strips_refs() {
+        let header = netimmerse_header(
+            "NetImmerse File Format, Version 10.0.1.0",
+            0x0A00_0100,
+            &["NiNode", "bhkMeshShape"],
+            &[0, 1],
+        );
+        let mut built = Built::with_header(header);
+        built.block(prefixed(ninode_table("Door")));
+        built.block(bhk_mesh_shape());
+        let (bytes, blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        // bhkMeshShape reads its own leading words, so the walker must consume
+        // the body exactly, with no per-block prefix in front of it.
+        assert_eq!(parser.block_body_offset(1), blocks[1].0);
+        assert_eq!(parser.block_body_end(1), blocks[1].1);
+
+        let (shape, complete) = parser.parse_shape().expect("the file carries a mesh shape");
+        assert!(complete);
+        assert_eq!(shape.shape_type, ShapeType::TriMesh);
+        assert_eq!(shape.radius.to_bits(), 0x3DCC_CCCD);
+        assert_eq!(shape.strips_data_refs, vec![1]);
+        // The strip vertices live in the separate NiTriStripsData block.
+        assert!(shape.vertices.is_empty());
+        assert!(shape.triangles.is_empty());
     }
 
     #[test]

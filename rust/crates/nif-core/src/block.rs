@@ -1112,11 +1112,26 @@ impl<'a> BlockReader<'a> {
             shape_type: ShapeType::MoppBvTree,
             ..CollisionShape::default()
         };
-        let child_shape_ref = self.r.u32();
+        // Below 10.1.0.0 the wrapped shape reference is the per-block prefix
+        // word, which `locate` has already stepped past, and the MOPP code has
+        // no Offset field yet (v779 corpus: ungrltraphingedoor's prefix is 3 and
+        // its code size sits four bytes earlier than the modern reader looks).
+        let modern = self.header.version >= 0x0A01_0000;
+        let child_shape_ref = if modern {
+            self.r.u32()
+        } else {
+            let body = self.r.pos();
+            self.r.set_pos(body.saturating_sub(4));
+            let child = self.r.u32();
+            self.r.set_pos(body);
+            child
+        };
         self.r.skip(12); // Unused 01
         self.r.f32(); // Scale
         let mopp_data_size = self.r.u32();
-        self.r.skip(16); // Offset (hkVector4)
+        if modern {
+            self.r.skip(16); // Offset (hkVector4)
+        }
         if self.r.has_error() {
             return shape;
         }
@@ -1135,59 +1150,49 @@ impl<'a> BlockReader<'a> {
         shape
     }
 
-    /// Material | Radius | unknowns | Num Sub Shapes | refs | Num Vertices |
-    /// Vertices (hkVector4, w dropped) | Num Triangles | triangles with a
-    /// material word each. 10.0.1.0 only in retail data.
+    /// `bhkMeshShape` (10.0.1.0 only): Unknown 01 (2 u32) | Radius | Unknown 02
+    /// (2 u32) | Scale (hkVector4) | Num Shape Properties | properties (12 B
+    /// each) | Unknown 03 (3 u32) | Num Strips Data | strips refs.
+    ///
+    /// The strip vertices live in separate `NiTriStripsData` blocks, so this
+    /// shape carries no vertices or triangles of its own — the same split as
+    /// `bhkNiTriStripsShape`. The old reader used a later documented layout
+    /// (material / sub shapes / vertices / triangles) and read garbage from the
+    /// only shipped block (nif.xml:3179, v771 §3.4).
     fn read_mesh_shape(&mut self) -> CollisionShape {
-        self.r.u32(); // Material
-        let radius = self.r.f32();
-        self.r.skip(8); // Unknown 01
-        self.r.skip(4); // Unknown 02
-        self.r.skip(4); // Unknown 03
-
-        let num_sub_shapes = self.r.u32();
-        for _ in 0..num_sub_shapes {
-            if self.r.has_error() {
-                break;
-            }
-            self.r.u32(); // Sub shape ref
-        }
-        self.r.skip(4); // Unknown 04
-        self.r.skip(4); // Unknown 05
-
-        let num_vertices = self.r.u32();
-        let mut vertices = Vec::with_capacity(num_vertices as usize);
-        for _ in 0..num_vertices {
-            if self.r.has_error() {
-                break;
-            }
-            vertices.push(self.hk_vector3());
-        }
-        if self.r.has_error() {
-            return CollisionShape::default();
-        }
-
-        let num_triangles = self.r.u32();
-        let mut triangles = Vec::with_capacity(num_triangles as usize);
-        for _ in 0..num_triangles {
-            if self.r.has_error() {
-                break;
-            }
-            let triangle = [self.r.u16(), self.r.u16(), self.r.u16()];
-            self.r.u16(); // per-triangle material
-            triangles.push(triangle);
-        }
-        if self.r.has_error() {
-            return CollisionShape::default();
-        }
-
-        CollisionShape {
+        let mut shape = CollisionShape {
             shape_type: ShapeType::TriMesh,
-            radius,
-            vertices,
-            triangles,
             ..CollisionShape::default()
+        };
+        self.r.skip(8); // Unknown 01 (2 u32)
+        shape.radius = self.r.f32();
+        self.r.skip(8); // Unknown 02 (2 u32)
+        self.r.skip(16); // Scale (hkVector4)
+
+        let num_shape_properties = self.r.u32();
+        if self.r.has_error() {
+            return shape;
         }
+        if num_shape_properties > MAX_LIST_SUB_SHAPES {
+            self.r.set_error();
+            return shape;
+        }
+        self.r.skip((num_shape_properties as usize).saturating_mul(12));
+
+        self.r.skip(12); // Unknown 03 (3 u32)
+        let num_strips_data = self.r.u32();
+        if self.r.has_error() {
+            return shape;
+        }
+        if num_strips_data > MAX_STRIPS_DATA {
+            self.r.set_error();
+            return shape;
+        }
+        shape.strips_data_refs.reserve(num_strips_data as usize);
+        for _ in 0..num_strips_data {
+            shape.strips_data_refs.push(self.r.u32());
+        }
+        shape
     }
 
     // -----------------------------------------------------------------

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: b28a4dba0f444a6f4e632bbf8aaf25300a664451 -->
+<!-- hash: 57b6fc6618909379e9a1f057a244c10bb7c1c1fd -->
 
 ## todo
 
@@ -104,6 +104,7 @@
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `    #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
 - [ ] `    #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
+  > [スコープ 2026-12-09] 「MAG パネルが 0 件でも開く」と「開始呪文を与えて 1 件以上にする」は別の症状・別の修正。前者は開閉経路（playerSpells.empty() 早期 return / spellSelectionPanel null）、後者は呪文付与（ゲームデータ初期化）。一次原因を実機ログで特定するまで、どちらの修正にも入らない。
 - [ ] `    #247` .md\` 869）。→ **除外は効いている**。
   - tmp/re/v766_taskid_manual.md:84
 

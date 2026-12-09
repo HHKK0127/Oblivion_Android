@@ -26,6 +26,26 @@ uint64_t hash_vec(const std::vector<T>& v) {
     return fnv1a(v.data(), v.size() * sizeof(T));
 }
 
+// bhkNiTriStripsShape / bhkMeshShape: the strip vertices live in separate
+// bhkNiTriStripsData blocks, so the shape itself only carries the references —
+// same rule as the collision/list refs (index + resolved type, 0xFFFFFFFF ->
+// none). `prefix` keeps the existing "shape ..." lines byte-identical.
+void print_strips_shape(const NIFParser& parser, const CollisionShape& shape,
+                        const char* prefix) {
+    printf("%s radius=%.9g strips_refs=%zu\n", prefix, shape.radius,
+           shape.stripsDataRefs.size());
+    for (size_t i = 0; i < shape.stripsDataRefs.size(); ++i) {
+        const uint32_t index = shape.stripsDataRefs[i];
+        if (index == 0xFFFFFFFFu) {
+            printf("  strips_ref[%zu]=none\n", i);
+        } else {
+            const std::string type = parser.getBlockTypeName(index);
+            printf("  strips_ref[%zu]=%u(%s)\n", i, index,
+                   type.empty() ? "?" : type.c_str());
+        }
+    }
+}
+
 // Minimal SHA-1, used for the large variable-length payloads (#236) where the
 // first/last few elements would hide a shift in the middle. The bytes hashed are
 // the raw little-endian floats, so the digest is over what is on disk.
@@ -232,22 +252,7 @@ int main(int argc, char** argv) {
                 printf(" mopp_len=%u mopp_sha1=%s\n", shape.moppDataSize,
                        sha1_hex(shape.moppData.data(), shape.moppData.size()).c_str());
             } else if (shape.type == CollisionShapeType::TriMesh) {
-                // bhkNiTriStripsShape: the strip vertices live in separate
-                // bhkNiTriStripsData blocks, so only the references are here —
-                // same rule as the collision/list refs (index + resolved type,
-                // 0xFFFFFFFF -> none).
-                printf("shape radius=%.9g strips_refs=%zu\n", shape.radius,
-                       shape.stripsDataRefs.size());
-                for (size_t i = 0; i < shape.stripsDataRefs.size(); ++i) {
-                    const uint32_t index = shape.stripsDataRefs[i];
-                    if (index == 0xFFFFFFFFu) {
-                        printf("  strips_ref[%zu]=none\n", i);
-                    } else {
-                        const std::string type = parser.getBlockTypeName(index);
-                        printf("  strips_ref[%zu]=%u(%s)\n", i, index,
-                               type.empty() ? "?" : type.c_str());
-                    }
-                }
+                print_strips_shape(parser, shape, "shape");
             } else if (shape.type == CollisionShapeType::ConvexHull) {
                 // bhkConvexVerticesShape: vertices (3 values) and planes
                 // (hkVector4: xyz=face normal, w=offset; 4 values). The two arrays
@@ -295,6 +300,37 @@ int main(int argc, char** argv) {
         } else {
             printf("collision=none\n");
             printf("shape=none\n");
+        }
+    }
+
+    // #236: bhkMeshShape (10.0.1.0 only) is always wrapped by a
+    // bhkMoppBvTreeShape, so the collision object's shape never reaches it. Read
+    // the file's first bhkShape-derived block directly and dump it when that
+    // block is a mesh — the only shipped mesh block sits behind a Mopp whose
+    // code size is garbage in the retail file, so the wrapped read stops early.
+    {
+        static const char* const kShapeTypes[] = {
+            "bhkSphereShape", "bhkBoxShape", "bhkCapsuleShape",
+            "bhkConvexVerticesShape", "bhkNiTriStripsShape",
+            "bhkMoppBvTreeShape", "bhkListShape", "bhkMeshShape"};
+        uint32_t first = 0xFFFFFFFFu;
+        for (uint32_t i = 0; i < parser.getBlockCount() && first == 0xFFFFFFFFu; ++i) {
+            const std::string t = parser.getBlockTypeName(i);
+            for (const char* s : kShapeTypes) {
+                if (t == s) {
+                    first = i;
+                    break;
+                }
+            }
+        }
+        if (first != 0xFFFFFFFFu &&
+            parser.getBlockTypeName(first) == "bhkMeshShape") {
+            CollisionShape mesh;
+            if (parser.parseBhkShape(mesh)) {
+                print_strips_shape(parser, mesh, "mesh_shape");
+            } else {
+                printf("mesh_shape=none\n");
+            }
         }
     }
 
