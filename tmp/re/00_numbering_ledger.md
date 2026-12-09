@@ -715,3 +715,13 @@
 - 陰性: 11 件を call 分類（登録 1/SetFloat 10）、`GetFloat(0xFE1)`=0、XML の `mul`=0。
 - 未確認: `[esi+0x98]` の意味、`0x580xxx` 6 site の入力種別。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— キュー第3波 v797（`user0..user9` の全 XML site 分類）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v797 | `v797_user_traits.md` | `user0..user9` の全 XML site **2733 行**を抽出し分類。**canonical 束 = scroll prefab**（`prefabs/vertical_scroll.xml:14-26` / `horizontal_scroll.xml`）: user1=min / user2=max / user3=step / user4=jump / user5=start / user6=marker id / user7=current（**読み専用 `DO NOT SET`**）/ user8=可視 item 数 / user9=manual step。**`user0` は scroll 束の外＝汎用スロット**（tab / 行 index / 文字列 / 状態）。同一 index がメニューごとに別義（stats/container/inventory の表）。site 数: user0 292/385 / user1 209/234 / … / user7 が読み 158>設定 33。 |
+
+- 陰性: 集約コピー `master_menu_file.txt`（63/89 本）を除いても site 2733 残存。設定タグ数が非一様（user0=292 / user7=33 / user25=1）＝分類に意味がある。
+- 未確認: 全 2733 site の逐行は未読（代表 3 経路で確定）、`user10..25` は対象外。
+- precheck OK。`app/` 非接触。（サブレーン v797 の成果をメインが landing）
