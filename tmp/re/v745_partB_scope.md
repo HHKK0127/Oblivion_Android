@@ -299,6 +299,7 @@ static void test_partB_wrap() {
 |---|---|---|---|
 | E11a | 角 TL（cropx=0）と TR（cropx=64） | **同一 UV にならない**（cropx=trait `0xFDA` が UV に効く）。`0..1` 全体だと両者同じ UV になり破綻 | v755 |
 | E11b | top/bottom 辺 `width=800`(trait `0xFCB`)、`filewidth=1024`(trait `0xFE7`) | `uMax=(cropx+w)/filewidth=0.781`（`0..1` ではない） | v755 |
+| E11c | Center（`<zoom>-1</zoom>`, `depth=2`） | UV `0..1`（`filewidth:=width` 分岐）。depth-y=`-0.008×2=-0.016`（辺 8 枚は `0`） | v775/v788 |
 
 - **構造差**: 原作は prefab XML の 9 `<image>` を engine が汎用描画（engine に 9-slice ロジックなし。`FUN_0058E870` は 1 呼び出し=1 区画、v775）。port は engine 側で 9 区画の crop を**合成**する。D10 はこの構造差を前提にした近似（`filewidth` は各分割テクスチャ寸法）。`cropx`/`cropy`=`0xFDA`/`0xFD9`、`filewidth`/`fileheight`=`0xFE7`/`0xFE8`、`zoom`=`0xFD2`。
 

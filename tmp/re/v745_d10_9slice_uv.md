@@ -70,6 +70,26 @@
 - center だけ `cropx`/`cropy` 未設定（`0`）＋ `<zoom>-1</zoom>` `<depth>2</depth>`。`[確定(アドレス)]`
 - → 原作の UV は「crop 副矩形 / filewidth」。`0..1` ではない（`width < filewidth` で `uMax < 1`）。`[確定(アドレス)]`
 
+### 3'. 9 枚の実値表（prefab 実値＋分岐条件）`[確定(XML)]`
+
+`generic_background.xml`（`_border_thickness`=44 / `_tile_size`=1 / `user0`=800 / `user1`=500）の 9 枚を、D10 が要する全実値で一覧する。`W`=`_rounded_width`(=user0)、`H`=`_rounded_height`(=user1)。
+
+| 区画 | idx | cropx | cropy | width | height | zoom(0xFD2) | depth(0xFAB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Background_TopLeft | 5 | 0 | 0 | 44 | 44 | 未設定(100) | 未設定(0) |
+| Background_Top | 1 | 0 | 0 | W | 44 | 未設定(100) | 未設定(0) |
+| Background_TopRight | 6 | 64 | 0 | 44 | 44 | 未設定(100) | 未設定(0) |
+| Background_LeftCenter | 3 | 0 | 0 | 44 | H | 未設定(100) | 未設定(0) |
+| **Background_Center** | 0 | – | – | W | H | **−1** | **2** |
+| Background_RightCenter | 4 | 64 | 0 | 44 | H | 未設定(100) | 未設定(0) |
+| Background_BottomLeft | 7 | 0 | 64 | 44 | 44 | 未設定(100) | 未設定(0) |
+| Background_Bottom | 2 | 0 | 64 | W | 44 | 未設定(100) | 未設定(0) |
+| Background_BottomRight | 8 | 64 | 64 | 44 | 44 | 未設定(100) | 未設定(0) |
+
+- **span / bevel**: bevel=**45**（`edge_*` の rows/cols 0..44）、bottom span=**52**、right span=**51**。`_border_thickness`=**44**（角 44×44・辺厚 44、crop も 44）。長さ軸 span は Top/Bottom=`W`、Left/Right=`H`。
+- **`zoom=-1` は center 分岐の条件そのもの** `[確定(XML)]`＋`[確定(アドレス)]`: **Center のみ `<zoom>-1</zoom>`** → 事実 2 の `0x58EFDF`（`tile==-1.0`）/`0x58F006`（`zoom<0`）分岐に入り **`filewidth := width`** → **UV が `0..1`**。他 8 枚（`<zoom>` 未設定＝既定 `100`）は `filewidth=texW` で **crop 副矩形**。XML 実値とコード分岐が一致する（v775）。
+- **depth→y と z は per-image**: 9 枚の `<depth>` は一致しない（**Center=`2`、他 8 枚=`0`**、親 rect も未設定）。depth→y（`-0.008×depth`）は `v788` により**各 `<image>` の自ジオメトリ子ノード**へ書かれる。→ **Center のみ `-0.016` canvas**、他 8 枚は `0`。z(`+0x5c`, 画面縦) も per-tile 累積（`v748`）。**「係数が小さい（sub-pixel）から省略可」とはしない**。Center だけ値が違うのでまとめると差が出る。**D10 は per-image で実装する**。`[確定(XML)]`＋`[部分確定]`
+
 ### 4. port の実体はアトラスではなく「9 枚の事前分割テクスチャ」
 
 - port がロードする asset（`app/src/main/assets/textures/ui/menus/genericbackground__*.png`、実測）:
@@ -288,6 +308,11 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 - `uMax = (cropx + width)/filewidth = (0 + 800)/1024 = 0.78125`（≈`0.781`）。
 - **反例（negative）**: `0..1` を仮定すると `uMax = 1.0` → 期待 `0.781` と不一致 → **FAIL**。crop 正規化でのみ PASS。
 - port 版: `topU = w / textureSize(slices[1]).w = 800 / 1024 = 0.781`（`edge_top.png` は 1024 幅）。同一値。`[確定(アドレス)]`
+
+#### E11c — Center は `zoom=-1` 分岐で `0..1`＋depth-y `-0.016`（辺と別期待値）
+
+- Center は `<zoom>-1</zoom>`（実値表 §3'）→ 事実 2 の `0x58EFDF`/`0x58F006` 分岐で **`filewidth := width`** → **UV `[0,1]`**（辺の crop 副矩形とは**別分岐**）。`depth=2` → y に `-0.008×2 = -0.016` canvas（辺 8 枚は `0`。v788）。
+- **反例（negative）**: Center を辺と同じ crop 副矩形式（`width/filewidth`）で扱うと UV `[0, W/1024]` になり **FAIL**。逆に辺を Center と同じ `0..1` にすると E11b が **FAIL**。→ **辺と Center は別の期待値**（Center=`0..1`＋`-0.016`／辺=crop 副矩形＋`0`）。
 
 ---
 

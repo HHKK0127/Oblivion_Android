@@ -425,7 +425,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v745 D10 | `v745_d10_9slice_uv.md` | Part B **D10** の設計（基準 commit `806ef22e`、`app/` 未編集）。修正対象 = **4 辺（top/bottom/left/right）の長さ軸 UV のみ**（現行 `uMax/vMax=1.0`。4 隅は既に crop、center は `0..1` が正しい）。UV を `crop 副矩形 / filewidth`（`u0=cropx/filewidth`, `du=width/filewidth`, `0x58f1ac`）へ。`filewidth`/`fileheight` は**原作実行時計算**（`texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`; `0x58f092/0x58f0bb`）。**特殊分岐**: `tile(0xFCF)==-1.0` または `zoom<0` で `filewidth=width` になり UV が結果的に `0..1`（prefab は未設定→既定は crop）。crop 表 = 44 グリッド・64 間隔・bevel 45・span bottom 52 / right 51 / 他 44。**D10 は独立・先頭**。E11a/E11b の反例つき。 |
+| v745 D10 | `v745_d10_9slice_uv.md` | Part B **D10** の設計（基準 commit `806ef22e`、`app/` 未編集）。修正対象 = **4 辺（top/bottom/left/right）の長さ軸 UV のみ**（現行 `uMax/vMax=1.0`。4 隅は既に crop、center は `0..1` が正しい）。UV を `crop 副矩形 / filewidth`（`u0=cropx/filewidth`, `du=width/filewidth`, `0x58f1ac`）へ。`filewidth`/`fileheight` は**原作実行時計算**（`texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`; `0x58f092/0x58f0bb`）。**特殊分岐**: `tile(0xFCF)==-1.0` または `zoom<0` で `filewidth=width` になり UV が結果的に `0..1`（prefab は未設定→既定は crop）。crop 表 = 44 グリッド・64 間隔・bevel 45・span bottom 52 / right 51 / 他 44。**D10 は独立・先頭**。E11a/E11b の反例つき。**更新（2026-12-09）**: §3' に **9 枚の実値表**（`depth`=Center `2`/他 `0`、`zoom`=Center `−1`/他 `100`、crop、span 44/bottom 52/right 51、bevel 45）。**`zoom=-1` = center 分岐（`0x58EFDF`/`0x58F006` で `filewidth:=width` → `0..1`）の条件そのもの**（XML 実値とコード分岐が一致）。**depth→y と z は per-image**（Center のみ `-0.016` canvas。v788）。**E11c（Center=`0..1`＋`-0.016`、辺と別期待値）** を追加。 |
 
 - port の `filewidth`/`fileheight` の実体 = 各**分割テクスチャ**の寸法（edge は 1024×64、隅は 64×64）。`[部分確定]`。
 - 受入: 保持設計 / crop 表 / 差分 / 反例 2 件（詳細はファイル）。
