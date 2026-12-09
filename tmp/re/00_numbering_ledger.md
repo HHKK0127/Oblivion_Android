@@ -411,6 +411,16 @@
 
 - D10/E11 を `v745` に追加（E11 メイン設計）。`#241`=D10 追跡、`#242`=書換の入れ物。
 
+## 追記（2026-12-09）— v764（`t#235` 修正パッチ）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v764 | `v764_t235_patch.md` | `t#235` の修正パッチ（基準 commit `806ef22e`、`renderer.cpp` のみ **59 行・3 ハンク**、`git apply --check`=**OK**）。title 枝（`:8424-8430 return`）が chargen ゲート（`:8434 legacy` / `:8440 panel`）へ届かない問題に、**DOWN で owner をラッチ**（`enum class TitleChargenOwner{None,Title,ChargenPanel}`）＋パネル実矩形判定（定数焼きなし）を追加。title 枝内で owner ラッチ後、パネル所有なら既存 `:8440` ゲートへ**フォールスルー**（複製なし）、矩形外は `titleScreen->onTouchEvent`。UP/CANCEL で解除。受入 3 点を差分コメントに明記。 |
+
+- 矩形導出: `hitTestScreen`（`race_sex_panel.cpp:627-632`）と同一変換（`panelOriginX()`/`layoutScale()`/`WINDOW_WIDTH`/`NAME_Y`/`DONE_Y+DONE_HEIGHT`）。検算 1280×960→x`[100,600)` y`[130,830)`、1920×1200→x`[125,750)` y`[162.5,1037.5)`。repro 実測面板 `x=127..748` と整合。
+- 陰性対照: panel 外 `(1750,200)`=inside False → title 維持。既定ラッチ None → 旧挙動（回帰なし）。
+- 未確認: ビルド/実機未実行（L1。修正後 marker の実行観測なし）、`#160` 合成時の優先、マルチタッチ owner（単一・pointerId 非保持）、name/Done を矩形端に使う境界の妥当性。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
