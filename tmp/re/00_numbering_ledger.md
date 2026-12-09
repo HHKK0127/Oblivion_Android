@@ -468,6 +468,15 @@
 - 陰性対照: 16 B ヘッダで先頭即エラー / 20 B で 0 errors（全 1,167,016 records）。不在主張の生バイト走査（`fPCBaseHealthMult`/`fNewFormulaFatigueMult`/`fSkillUseMinorMult`/`MajorMult`/`SpecMult`/`fNPCHealthMult`=0 件）。独立測定 `tmp/re/s50_gmst_esm2.txt` と **378/378 一致**。
 - 未確認: CS 既定そのもの未取得（v772 不在）、HP の `+40` に相当する単独 GMST なし、ESM 未登録キーの実行挙動。
 
+## 追記（2026-12-09）— v771（bhk 全表）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v771 | `v771_bhk_table.md` | `nif.xml` @`970a6238`（md5 `47a04c96…`）の `bhk`/`hk` 全定義 **105 件**（niobject 64/struct 29/enum 10/bitfield 1/bitflags 1）。版域: BSVER **34** で CInfo `550_660→2010`、**83** で 2010、**130** で 2014。NIF **10.1.0.0** で 550_660 が **168→196 B**、**10.0.1.2** で `Unknown Int`/`HavokMaterial` 除去。CInfo サイズ `550_660`=168/196・`2010`/`2014`=212。剛体ブロック **212 B**(10.0.1.0)／**236 B**(20.0.0.4)＝v750/v765 と一致。コーパス 8032 NIF 中 8026 解析、bhk 出現 **25 型**。**Bethesda ストリームは `Num Blocks` と `Num Block Types` の間に `BSStreamHeader`（`#BSSTREAMHEADER#`）**が入る（無視すると 10.0.1.0 の **41 件のみ**解析、正常 8026）。 |
+
+- 陰性対照: CInfo フィールド算術が v750/v765 のバイト着地（`trailer remain 8`）を再現。`BSStreamHeader` 無視で 41 vs 正常 8026。
+- 未確認: 10.1.0.x の box 等 4 B ずれ（per-block prefix 由来の推定）、`bhkPackedNiTriStrips*` コーパス 0 件の理由、2010/2014 の 212 B は nif.xml 算出のみ、`#BETHESDA#` が 10.0.1.0 を含まない件のゲーム側扱い。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
