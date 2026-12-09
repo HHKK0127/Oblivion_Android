@@ -178,6 +178,15 @@ grep -nE "push +(0x)?fef\b" objdump_text.txt   ->  2 件（§2）
 
 ---
 
+## 追記（2026-12-09）— 「reader 0」の適用範囲（監査・v789）
+
+- 本項の「reader 0」は **`push 0xFEF` 即値を前置する `GetFloat`/`GetString`/`HasTrait` の census に限る**（§7）。id を実行時に計算する経路は本 census では否定できない（§7 注意・§未確認に既記）。
+- **データ側は `pagecount` を消費している**: `menus/book_menu.xml:60`・`:65`（`<copy src="book_page_1_text" trait="pagecount"/>`）と `:241`（`<lt src="book_page_1_text" trait="pagecount"/>`）。`master_menu_file.txt:2321/2326/2502` も同一。
+- → したがって **「consumer 0」は「即値 id で読む site が 0」の意味に限定**する。trait 名→id 解決（`0x589FC6`/`0x58A0A0`）を経由する**データ駆動 read の有無は未確認**（`book_menu.xml` が消費する以上、reader が存在する蓋然性が高い）。`[部分確定]`
+- 値の意味（`P+0x0C`=out1 が色正規化値か）も §未確認のまま。
+
+---
+
 ## 来歴
 
 - 本便: `push 0xfef` census（objdump 全域 2 件）、`0x5928FE`/`0x5928E5`/`0x5927CF` 実読、`esp` 相対算術（直線区間）、`0x578c10`/`0x578960` 本体（zword）、`0x58A0A0` 本体、`push 0xfd7` census（2 件）。

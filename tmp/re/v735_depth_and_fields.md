@@ -120,7 +120,7 @@
 - `ebx+0` に BSString、`ebx+8/+0xc/+0x10/+0x14/+0x18` に int 列 → **`+8=0xFD4 / +0xc=0xFD5 / +0x10=窓開始 / +0x14=0xFD6 / +0x18` を持つ ctor 構造体**と一致（B-1b）。`[確定(命令)]`
 - 一方 `arg3`（`0xFD5`）の実体は render 局所 `E−0x8C` の **1 dword**（`0x576743 mov [esi],eax` で書く）。構造体ではない。
 - → **`ebx` = ctor（構造体側）であって arg3 先ではない**。`[確定(命令)]`
-- → `0xFD4`/`0xFD5` は ctor 入口で clamp 正規化（`<=0→INT_MAX`）された後、layout tail（`0x5763BD-d7`）が計算値で上書きし、戻り後に `0x576740`/`0x576743` が *arg2/*arg3（render ローカル E−0x9C/E−0x8C）へ書き戻す（実行順: `0x5763CA` → `0x576740/0x576743`）。`0xFD5`（=高さ）は SetFloat(0xFD5) が無く render も E−0x8C を読まないため、tile の trait は入力のまま（実質 dead output）。詳細 `tmp/re/v737_wrap_stop_trim.md`。`[確定(命令)]`
+- → `0xFD4`/`0xFD5` は ctor 入口で clamp 正規化（`<=0→INT_MAX`）された後、layout tail（`0x5763BD-d7`）が計算値で上書きし、戻り後に `0x576740`/`0x576743` が *arg2/*arg3（render ローカル E−0x9C/E−0x8C）へ書き戻す（実行順: `0x5763CA` → `0x576740/0x576743`）。`0xFD5`（=高さ）は SetFloat(0xFD5) が無く render も E−0x8C を読まないため、tile の trait は入力のまま（実質 dead output）。詳細 `tmp/re/v737_wrap_stop_trim.md`。`[確定(命令)]` **`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: 「render も `E−0x8C` を読まない（実質 dead output）」は**誤り**。v739 の機械列挙で `E−0x8C` の値 read = **2 件**（`0x592822` 0→INT_MAX / `0x592947 fild`→`push 0xFCA`）。正: **render は `E−0x8C`（=分岐 A は layout 高さ / 分岐 B は `f2i(0xFD5)`）を `0xFCA` へ書き出す**。`0xFD5` が `0xFCA` に入るのは **分岐 B（`ishtml>0` または `fontflag!=0`）のときだけ**（v740）。
 
 ---
 

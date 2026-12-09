@@ -73,7 +73,7 @@
 - `cropx`/`cropy` は**ソース画素 offset**。`filewidth`/`fileheight` は実行時計算（**正規化 UV にのみ必要**）。
 - → source の `width×height` px 副矩形を `(cropx,cropy)` から取り、declared の矩形へ **1:1（伸縮なし）**で貼る、が最有力。`[部分確定]`
   - 傍証: `FUN_0058E870` の matrix 組立（`0x58EEEC`〜`0x58EF7D`）は size 正規化の `fdiv` を含まない（pixel 空間）。`filewidth` を計算するのは `cropx/filewidth` を作るため（=正規化 UV）で、これは 1:1 前提。
-  - 反証候補: engine が length 軸に UV 0..1 を張るなら、この限りではない（下記 未確認）。
+  - 反証候補: engine が length 軸に UV 0..1 を張るなら、この限りではない（下記 未確認）。 **`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: この反証候補は**棄却済み**。v755/v775 の命令実読で、engine の UV は **crop 副矩形の正規化**（`u0=cropx/filewidth`, `du=width/filewidth`、`0x58F1AC`）で、**engine が length 軸に UV `0..1` 全体を張る経路は無い**（`0x58F1AC`〜`0x58F25A`）。`0..1` になるのは `filewidth==width` のときだけ＝ **Center（`zoom=-1`）のみ**。→ 9-slice の UV は **crop 副矩形**が正（Center だけ `0..1`）。
 
 ---
 

@@ -123,7 +123,7 @@
 |---|---|---|
 | v737 | `v737_wrap_stop_trim.md` | `0x57625E` の停止は `[esp+0x5c]`=上限（ctor+0x14, `0x575C10` stash, slot E−1160）/`[esp+0x2c]`=行カウンタ。条件は「行数 > 上限（厳密超過・signed）かつ出力長 > 0」（`0x576269 jle`/`0x576271 ja`）。trim は `0x57628A` で最後の改行まで逆走査→改行位置を NUL（`0x5762B0`）、バッファ=出力 `edi`、記号なし、残テキスト破棄。ctor+0xc=`[esp+0x24]`=trim 後高さ（行高を減算 `0x5762BD/0x5762C4`）。`0xFD5` は arg3=&E−140 へ書き戻すが SetFloat(0xFD5) 無し＋E−140 非読のため trait は入力のまま（実質 dead output）。 |
 
-- **A-2**: `[esp+0x24]` = 縦方向の累積高さ（px）。行数は `[esp+0x2c]`。`0xFD5` は高さ、`0xFD6` は行数。
+- **A-2**: `[esp+0x24]` = 縦方向の累積高さ（px）。行数は `[esp+0x2c]`。`0xFD5` は高さ、`0xFD6` は行数。 **`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: この「`0xFD5` = 高さ」は **trait の用途ラベル**に過ぎない。`wraplimit` が高さとして効くのは **分岐 B（`ishtml>0` または `fontflag!=0`）のときだけ**（通常経路は layout 高さ。v740/v741）。行数上限としては完全不活性（v737）。
 - **B-3 閉止**。v724 の canon 転記はレーン A/B/C 報告後にまとめる。
 - 未確認: E−140 の read 全列挙（既存 probe は store のみ）、ctor+0x18（結果長）の他経路 read。
 - **追補（`[esp+0x24]` 初期化）**: 初期化は `0x575BC4 mov [esp+0x1c],eax`＝`f2i(font+0x38->+0x850)`（slot E−1216）。ctor+0xc は値ロード 0 件（cmp/mov-INT_MAX/mov-tail のみ）で初期化元になり得ない。`[esp+0x24]` は `cmp` に現れない（`0x575F51` の cmp は E−1212 の別 slot）。→ **wraplimit(0xFD5) は完全に不活性、clamp も dead**。port は `0xFD5` を不活性 trait として扱う。`[確定(命令)(negative)]`
@@ -138,7 +138,7 @@
 | v725 | `v725_clas_hair_eyes.md` | CLAS playable bit0 は getter `0x51BEC0` の **7 site** に集約。21/111 選別は `FUN_00597340`（ClassMenu 0x406）の `0x59737A je`。**HAIR.DATA は 1 byte(`+0x48`)、bit3 は色名ラベル抑制のみ（候補除外なし）**。EYES.DATA は `+0x30` bit0、グローバル EYES リストは `0x44D950` 型8→`lea [edi+0x3c]` で構築（v691 U-2 訂正）。 |
 | v739 | `v739_render_reads.md` | `FUN_00592390` D₀=E−184（ret で 0 閉合）。値 read 41 / lea 9 / store 68。**E−0x8C(0xFD5) の値 read=2**（`0x592822` 0判定 / `0x592947 fild`→`0x592951 push 0xFCA`→`0x58CEB0`）+ lea 1（`0x5926FC`=0x576670 arg3）+ 再 store 1（`0x592909`）。E−0x5C←0xFAD=`x`、E−0x70←`fchs(0xFAC)`=`−y`。`edi+0x54←E−0x5C`、`edi+0x5c←E−0x70`。検算 0x592441=E−0x84=0xFD1 / 0x592417=E−0x8C=0xFD5 / 0x5926F6=E−0x90。 |
 
-- **canon B-4 更新（v739 反映）**: `E−0x8C` の値 read = 2 件（`0x592822` 0→INT_MAX / `0x592947`→`0xFCA`）。→ **0xFD5 スロット（layout 高さ）は `0xFCA` に消費される**。「出力未消費」は撤回。port は 0xFD5 を入力として保持しつつ、`0xFCB←0xFD4`（幅）/`0xFCA←0xFD5`（高さ）を実装する。`[確定(命令)]`
+- **canon B-4 更新（v739 反映）**: `E−0x8C` の値 read = 2 件（`0x592822` 0→INT_MAX / `0x592947`→`0xFCA`）。→ **0xFD5 スロット（layout 高さ）は `0xFCA` に消費される**。「出力未消費」は撤回。port は 0xFD5 を入力として保持しつつ、`0xFCB←0xFD4`（幅）/`0xFCA←0xFD5`（高さ）を実装する。`[確定(命令)]` **`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: 「`0xFCA←0xFD5`（高さ）を実装する」は**無条件では誤り**（v740 が後続で訂正）。`0xFD5` が `0xFCA` に入るのは **分岐 B（`ishtml>0` または `fontflag!=0`）のときだけ**。通常経路（分岐 A）の `0xFCA` は **layout 高さ**（`0x576743` writeback）で `0xFD5` は不関与。`0xFCB←f2i(0xFD4)` は両経路共通。
 - 未確定: v722 arg2 consumer / v724 `font+0x0C` 等 / v725 `0xB33A98` RTTI / v739 分岐A/B の「生値 vs 正規化」区別・`0x58CEB0`=UpdateFloat の再検証。
 
 ## 追記（2026-12-08）— v740（分岐条件と 0xFCA/0xFCB）
@@ -631,4 +631,24 @@
 
 - 陰性: `fmul [0xA68FD0]` 全 9 サイト中 `+0x54`/`+0x5c` store に至るもの **0 件**。
 - 未確認: `TileImage::render`(`0x591600`) 本体に `+0x58` store **0 件**（9-slice の depth→y が親 C 由来か別経路か未確定）、`58F435` の軸対応（`[部分確定]`）、共有 transform `0xB3F9A8/B0` の設定元。
+- precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v778（文書⇔コード乖離の一覧）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v778 | `v778_doc_code_divergence.md` | UESP XML traits 文書 vs 実装の乖離一覧（方針=**食い違えば実装を正**、文書一致は補強止まり＝`[確定(アドレス)]` に上げない）。4 項: (1) `wraplimit`(`0xFD5`)=文書「行数制限」/実装=行数比較 **0 件 dead**（実効上限は `wraplines`=`0xFD6`）。(2) `depth`(`0xFAB`)=文書「描画順（深度ソート）」/実装=`+0x58`(y) へ `-0.008×depth` の**視差**（明示ソート 0、前後は z バッファ）。文書 `-0.008` 数値は一致（補強止まり）。(3) `pagecount`(`0xFEF`)=文書「HR で自動設定」/実装=writer 1 件（`0x5928FE`、値=色正規化候補 out1）・reader 即値 **0**（v758）。(4) HAIR.DATA `bit3`=文書**未記載**（片側欠落）/実装=**髪色名ラベルの抑制のみ**（候補除外なし、v725）。 |
+
+- 陰性: `push 0xfab`=**89 件**（depth、census 生存確認）/ `0xfd5`・`0xfd6`・`0xfef`・`0xfd7`=各 2（登録＋読取）。文書の `Unused` 分類器（`:591-603`）は動作（`wraplimit` は含まれない＝文書が実際に行数制限と分類している証拠）。
+- 未確認: HAIR.DATA `bit3` の UESP/CS ページ不在（片側欠落）、`depth`「2 units 間隔」定数 `0xA379B4` の二文脈区別、`pagecount` の**データ駆動 reader 経路**（`book_menu.xml` が消費するため存在する蓋然性が高い。同 file の pagecount 行に注記、v758 追記参照）。
+- precheck OK。`app/` 非接触。commit はメインで実施。
+
+## 追記（2026-12-09）— v789（canon 整合監査）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v789 | `v789_canon_consistency.md` | 静的フェーズ締めの canon 矛盾走査。**10 種パターン**（depth 水平 / `0xFDA`・`0xFD9`=file / `+0x54`・`+0x5c` 同一欄 / `0xFAB`=x 加算 / 親 1 回等価 / `#BSSTREAMHEADER#` バイト / `wraplimit` 行数制限 / `wraplimit` 高さ / `pagecount` consumer / 9-slice UV `0..1` 全体）を `tmp/re/*.md`＋`docs/*.md` で grep。**残骸 3 件（第 1 便）＋5 件（第 2 便）に `[確定(命令)(negative)]` をその場に付与**（削除せず）。`docs/` はほぼ 0（パターン 9 の例示 1 件のみ＝実データと整合）。`app/` は L1 対象外のため **L2 後に同一 10 パターンを `app/src/main/cpp` へ走査**（§5）。 |
+
+- 陰性: 走査器は生存（パターン 3/5/6/8/10 を検出、1/2/4/7/9 は 0 または正しい negative/文書主張）。
+- 未確認: `pagecount` のデータ駆動 reader（v758 追記）、L2 後の `app/` 走査（未実施）。
 - precheck OK。`app/` 非接触。
