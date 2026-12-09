@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 77a2faa8de5f71c1479727c3c55d4c17d60a06e6 -->
+<!-- hash: 6af708fd396ac07c45d6c3925b52193b13a387fa -->
 
 ## todo
 
@@ -104,6 +104,8 @@
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `    #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
 - [ ] `    #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
+- [ ] `    #247` .md\` 869）。→ **除外は効いている**。
+  - tmp/re/v766_taskid_manual.md:84
 
 ## done
 

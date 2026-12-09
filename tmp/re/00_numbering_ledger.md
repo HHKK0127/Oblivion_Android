@@ -552,3 +552,13 @@
 - 陰性: exe 文字列計器（捏造語=0 / `NiNode`=FOUND / FO3+専用 `bhkCompressedMeshShape`=ABSENT）。
 - 未確認: Oblivion 他 BSA/DLC 未抽出（点1）、212 B は nif.xml 算出のみ（点2）、型選択は間接証拠まで（点3）。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v782（scan 経路で落ちる 6 件）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v782 | `v782_nif_scan_gap.md` | 6 件＝`meshes/marker_*.nif`（arrow/divine/map/radius/temple/travel）。版 `4.0.0.2`×4 / `4.2.1.0`×1 / `3.3.0.13`×1、落ちた位置 `0x32`/`0x33`（ブロック0 のインライン型名長 u32 を `Num Block Types` と誤読、値 `0x694E0000`）。**scan 固有**（`header.rs:128-136` の pre-5.0.0.1 分岐を scan が持たない）。walk 6/6 `walked=true`（`walk_error=""`・`pos==len`）＝**walk は壊れていない**。形式差（Morrowind 期、型名がインライン）で破損でない。本体(rust) は pre-5.0.0.1 経路を既に持つ→**修正不要**。方針推奨=(b) 6 件は walk 固定。 |
+
+- 陰性: scan に pre-5.0.0.1 分岐を足すと `8026/6`→`8032/0`。切詰入力（`0x28`/`0x20` B・`num_objects=0`）で落ちる（無条件受理でない）。
+- 未確認: 6 件の geometry 個別突合、Morrowind 帰属は版域推定、`D:` 切断で md5 は v776 記載値を引用。
+- precheck OK。`app/` 非接触。
