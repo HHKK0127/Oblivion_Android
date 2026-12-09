@@ -53,6 +53,12 @@
 - `tmp/re/00_numbering_ledger.md`
 - `docs/evidence/234/capture_meta.txt`（レーン共有。別レーンは `capture_meta_<lane>.txt` を新規作成）
 
+## チケット id の対応（2026-12-09 実測）
+
+- tsumugi の現 id は番号だけ。`tsumugi show <id>` の title で同一性を確かめる。本ラインで使うのは `20`（chargen 変更なし判定・archived）/ `16`（commit ガード）/ `246`（MAG）/ `229`（toggle/slider UP）/ `237`（disablefade）。
+- `tsumugi resolve <旧 ai-todo 番号>` は**当てにしない**。実測: `resolve 20` → `47`（別タスク「V168…」）、`resolve 16` / `resolve 4` は `NOT_FOUND`。旧番号からは引かない。
+- orchestrator の通し番号 `#4` は tsumugi `#4`（menu_ui_builder）と**別物**（`#246` の description に記載済み）。`#020` などの 0 埋め番号は `tmp/re` 台帳の番号で、tsumugi の id とは別系統。
+
 ## ビルドの直列化
 
 主ライン（NIF オラクル）のビルド／host suite と、並行ラインのビルド／suite を**同時に走らせない**。
