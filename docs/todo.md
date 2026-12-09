@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 6af708fd396ac07c45d6c3925b52193b13a387fa -->
+<!-- hash: b28a4dba0f444a6f4e632bbf8aaf25300a664451 -->
 
 ## todo
 
@@ -107,23 +107,6 @@
 - [ ] `    #247` .md\` 869）。→ **除外は効いている**。
   - tmp/re/v766_taskid_manual.md:84
 
-## done
-
-- [x] `    #006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
-  > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
-- [x] `    #017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
-  > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
-- [x] `    #019` 【作製・中優先】NIF オラクルを 100 件・NiNode 以外へ拡張。
-  > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
-- [x] `    #020` 【解析】chargen の「変更なし」判定が実際に何を比較するかを特定する
-  > ai-todo:#180  tCurrentName(std::string())）。[0xB39440] の設定元（何がいつ書くか）を確定し、代用を正典に置き換える。
-- [x] `    #240` 【裁定待ち】9-slice 長さ軸 UV: 原作は 1:1（crop/filewidth）だが v723 port 要件2 は 0..1 伸縮
-  > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
-- [x] `    #243` v772 コーパス補完: 4 FAIL 再取得 + cs.uesp.net GMST 全一覧 + NewFormula 抽出
-  > 成果物 tmp/re/v772_research_gmst.md（2260→2267名）。4 FAIL=全て404（fetch.py+curl）。GMST 2267名/既定値612。NewFormula 8名（すべてRemastered; classic 0件）。コーパス 67→78（新規11+更新1）。commit なし。
-- [x] `    #244` 【RE・中】0x548030 の bool 分岐＝NewFormula 系候補（GMST 0xB37670/78/80, 0xB37D90/98）
-  > 2026-12-09（FUN_00548020 の 1 回確認）。FUN_00548020（0x548020-0x54802A）= `fild [esp+8]; fmul [0xB37720]; jmp 0x9828c0` の単一式で NewFormula 分岐なし。一方、直後の別関数 0x548030 は `cmp byte [esp+8],0; je→fld1 else fld [0xB37670]` ＋ `cmp byte [esp+0xc],0; je→fld [0xB37680] else fld [0xB37678]` で bool フラグにより異なる GMST 定数を選ぶ。続いて `fild [esp+4]; fmul [0xB37D98]; fld [0xB37D90]; call 0x985B70; fmul(...)…`。文書側の NewFormulaFatigueMult/NewFormulaAgilityMult/NewFormulaWillpowerMult（UESP Fatigue）と、FSkillUseFactor(0.35)/FSkillUseExp(1.5)/FSkillUseMinor(1.25)（UESP Increasing Skills）が候補。**v772（文書側の NewFormula 名）・v773（ESM 実値）と突合して、どの GMST がどの bool 分岐か（=疲労/マジカの新旧式か）を確定**し、port のフラグ分岐実装要否を決める。根拠: objdump 0x548030-0x548093。
-
 ## archived
 
 - [ ] `    #001` #239 【作製・中優先】MainActivity を exported="true" にする。
@@ -132,8 +115,16 @@
   > ai-todo:#237  根拠: `v675`（`tmp/re/v675_scaling_rule.md`）で原版は原点 (0,0) の可変キャンバスで、絶対 x を持つ要素は device x = `ui·s`（左アンカーのまま）。port が加えていた `canvasOriginX = (screenW − 1280·s)/2` は port 独自の divergence（v675 の dx 表: 960x480 で dx=160、1920x1080 で dx=240、Echo surface で dx=199.333）。実装: `RaceSexPanel::canvasOriginX()` を `0.0f` に（コメントに『中央寄せは port 独自。正典は dx』）。**`canvasOriginY()` は動かさない**（v675 は x のみ）。検証: before（dx あり・`docs/evidence/235/after_race.png`）と after（dx 無し）の同条件 1920x1200 差分で『パネル全体が左へ dx=160 動いた』を示す。**4:3（1280x960）では dx=0 で不変**を確認。**別項目**: 他画面（title / launcher / settings）の同種の中央寄せを 0 にするかは別裁定（同じ関数が各画面にあれば同じ修正だが本件に混ぜない）。
 - [ ] `    #005` 【作製・中優先】\`title_screen::update()\` に \`TRANSITIONING\` の遷移（またはタイムアウト離脱）を入れる。
   > ai-todo:#233  根因（#221）: `handleMenuSelection`（title_screen.cpp:1253-1255）が `state = TRANSITIONING` にするが、`update()` に case が無く（L475-476 `default: break`）、`onTouchEvent`（L1035-1095）も対象外 → **終端状態＝入力死**（tap2 で Menu touch DOWN 0 件を 2 回再現）。 は `Renderer::render` 側で「ゲート開放時に chargen を開く」暫定で救ったが、**`title_screen` 側は未修正**のまま。将来 `TRANSITIONING` を設定する経路が増えると同じデッドロックが戻る。対応: `update()` に `TRANSITIONING` のケース（フェード完了で離脱、またはタイムアウト離脱）を入れる。確認: 実機で `menu_new` 後の状態遷移、または host テスト。
+- [ ] `    #006` 【作製・中優先】\`tools/sync_memory_to_supermemory.py\` の既定 namespace が opencode プラグインと不一致。
+  > ai-todo:#232  既定は `opencode_project_470935b226aa5f24` だが、opencode-supermemory プラグイン（v2.3.0）が読み書きする project container は `repo_oblivion_android__4f57c0aee90cfcf6`。→ 同期したつもりで opencode 側から recall されない（Copilot 側の namespace にだけ入る）。対応: 既定を plugin 側に合わせる、または `--namespace` を明示必須にして両対応を doc 化。確認: 台帳の 1 エントリを sync し、plugin の `POST /v4/search`（containerTag=repo_oblivion_android__4f57c0aee90cfcf6）でヒットすることを確認する。
+- [ ] `    #017` 【作製・中優先】NpcManager::initializePlayerFromESM は呼び出し元 0 件の死コード（grep は定義とログのみ）。
+  > ai-todo:#202  書き込み先は NPC::status.attributes（std::unordered_map<string,float>）で、Player の attributes 構造体には届かない。chargen の race 適用は現状 Player::applyRace（skill/spell のみ）が担当。#196 でこの関数に ATTR 8 属性の対応表を入れたが呼ばれないので挙動には出ない。掃除するか、Player 経路へ統合するかを決める（V-664-2 の Player 適用段と併せて）。
 - [ ] `    #018` 【作製・高優先】loose ESM の完全性を構造で検証する（settle の時間依存を外す）
   > ai-todo:#186  1 Hz の maybeRetryGameDataLoad が cp 途中のファイルを開くと tellg() の部分サイズで read 成功→gameDataLoaded_=true で固定され、二度と読み直さない。実測 2026-11-25 (emulator-5554): push 277,504,985B の Oblivion.esm を後置き→ [OK] Extracted Oblivion.esm (148,828,160 bytes)（部分）→ Loading 1855 cells (0 worldspaces, main=0x00000000)。対策案: サイズ安定待ち（連続同サイズ）／一時ファイル+.tmp→rename／期待サイズ照合。app/src/main/cpp/assets/asset_manager.cpp:196-212。
+- [ ] `    #019` 【作製・中優先】NIF オラクルを 100 件・NiNode 以外へ拡張。
+  > ai-todo:#185  現状 tmp/nif_oracle は LOD 100 件（NiTriStrips / NiTriStripsData の 2 型のみ）をバイト検証。実コーパスは 119 型（meshes_extracted 118 ∪ tools/BSAFileExtractor 119）。`scripts/nif_coverage.py --oracle tmp/nif_oracle --corpus meshes_extracted` で oracle_verified=2 / unverified=117（98.3%）。未検証を頻度順に出せる（NiNode 7896 / NiMaterialProperty 7871 / NiSourceTexture 7850 / NiTriStripsData 7038 / bhkCollisionObject 6401 …）。オラクルの入力 NIF を meshes_extracted・tools/BSAFileExtractor の NiNode/bhk 系へ広げ、型カバレッジを上げる。RE/解析タスク。実測 2026-11-25。
+- [ ] `    #020` 【解析】chargen の「変更なし」判定が実際に何を比較するかを特定する
+  > ai-todo:#180  tCurrentName(std::string())）。[0xB39440] の設定元（何がいつ書くか）を確定し、代用を正典に置き換える。
 - [ ] `    #021` 【RE レーン依頼・中優先】chargen race 適用の残点（V-664-2/V-664-3）。
   > ai-todo:#179  (1) RACE `ATTR`（16B）のレイアウト確定: 8 属性ぶんの値（30-50）を含むと見られるが、8×int16 で各値が同バイト重複に見え 2 スロットだけ相違（Oblivion.esm 実測: Imperial ATTR=`28281e1e282832322828281e1e283232`、Orc=`2d1e32231e321e322d282d231e321932`）。(2) プレイヤー HP の導出元（RACE に starting-health フィールドが無い。Endurance 由来か）と真の chargen base 値（属性 30 か 40 か）。根拠: port の `decodeRace` は ATTR/health 未パース＝`RaceData.attr*`/`startingHealth` は常に 0（`esm_reader.cpp:1860`）、spec §10.5/§10.8、RE_EXE_REPORT §46.1（name table 0x00B0A1A8）。対象 md5 cdd2f0c5eff198d4f26b7b5b54ce4930。     `#在庫:RE`
 - [ ] `    #032` 【RE レーン依頼・#101 の残件（A）】**RaceSexMenu(0x40C) の \`user0\` ページ構成・並び順・各ページの要素一覧**を確定してほしい。
@@ -500,4 +491,10 @@
   - app/src/main/cpp/tests/race_sex_panel_tests.cpp:373
 - [ ] `    #233` 【作製・高優先】タイトルメニューの描画位置とヒット矩形が 124 px ずれ、文字タップが効かない
   > 2026-12-07 emulator-5554 (1920x1200, 240dpi) で再現。#18 のエミュレータ検証中に発見。logcat: `Menu hit rect [0] 'Continue': x=[436.8..625.5] y=[916.1..970.1]` に対し、描画は y≈792（screenshot docs/evidence/18/07_title_menu_drawn_row.png）。y=792 のタップは `Menu touch DOWN at (620.0, 792.0)` まで出るが selectedIndex が変わらず、y=943 のタップで `Menu selection: New Game`。title_screen.cpp は本チケットの範囲でのみ触る（#18 では未変更）。
+- [ ] `    #240` 【裁定待ち】9-slice 長さ軸 UV: 原作は 1:1（crop/filewidth）だが v723 port 要件2 は 0..1 伸縮
+  > 2026-12-08 v755 で命令確定: 原作 9-slice の crop→dest は 1:1 px（matrix 段 0x58EEEC〜0x58EF7D に fdiv/fmul 0 件）。UV は 0x58F191〜0x58F1D6 で u0=cropx/filewidth, du=width/filewidth（crop 副矩形を正規化）。width=800/filewidth=1024 → 0.781 で 0..1 にならない。→ 原作は『crop 副矩形を同寸 dest へ 1:1』。一方 v723 addendum の port 要件2（人間裁定）は『長さ軸 UV 0..1 伸縮』で矛盾。バイナリ挙動は 1:1（v723 事実7）が正。port の現行実装は 0..1（全 1024 を w へ squeeze）。裁定: port を 1:1（u=cropx/filewidth..(cropx+w)/filewidth）に直すか、0..1 を維持するか。根拠 tmp/re/v755_9slice_uv.md / tmp/re/v723_9slice_consumer.md。
+- [ ] `    #243` v772 コーパス補完: 4 FAIL 再取得 + cs.uesp.net GMST 全一覧 + NewFormula 抽出
+  > 成果物 tmp/re/v772_research_gmst.md（2260→2267名）。4 FAIL=全て404（fetch.py+curl）。GMST 2267名/既定値612。NewFormula 8名（すべてRemastered; classic 0件）。コーパス 67→78（新規11+更新1）。commit なし。
+- [ ] `    #244` 【RE・中】0x548030 の bool 分岐＝NewFormula 系候補（GMST 0xB37670/78/80, 0xB37D90/98）
+  > 2026-12-09（FUN_00548020 の 1 回確認）。FUN_00548020（0x548020-0x54802A）= `fild [esp+8]; fmul [0xB37720]; jmp 0x9828c0` の単一式で NewFormula 分岐なし。一方、直後の別関数 0x548030 は `cmp byte [esp+8],0; je→fld1 else fld [0xB37670]` ＋ `cmp byte [esp+0xc],0; je→fld [0xB37680] else fld [0xB37678]` で bool フラグにより異なる GMST 定数を選ぶ。続いて `fild [esp+4]; fmul [0xB37D98]; fld [0xB37D90]; call 0x985B70; fmul(...)…`。文書側の NewFormulaFatigueMult/NewFormulaAgilityMult/NewFormulaWillpowerMult（UESP Fatigue）と、FSkillUseFactor(0.35)/FSkillUseExp(1.5)/FSkillUseMinor(1.25)（UESP Increasing Skills）が候補。**v772（文書側の NewFormula 名）・v773（ESM 実値）と突合して、どの GMST がどの bool 分岐か（=疲労/マジカの新旧式か）を確定**し、port のフラグ分岐実装要否を決める。根拠: objdump 0x548030-0x548093。
 
