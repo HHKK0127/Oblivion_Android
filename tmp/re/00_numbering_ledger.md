@@ -449,6 +449,15 @@
 - 未確認: `cap 4.0` の根拠（`app/`・`docs/`・`tmp/re/` 0 件、task 指示の sanity 上限）、「`s` 乗算を内包」の語の一意化（本稿は戻り値=乗数、`44*s` は参考へ分離）、軸別 2 サイトを min へ潰すかは人間裁定（#232 と同一）。
 - **追補（lane U, 2026-12-09）— `s`＝`canvasScale` 一本化**: canonical `s`=`RaceSexPanel::layoutScale()`（`race_sex_panel.cpp:598-604`）の return を **`UIDrawHelper::canvasScale(screenWidth, screenHeight)`** へ置換（`#234⑤` の本体）。drop-in= `ui_inventory_panel.cpp:366-380` / `loading_screen.cpp:117-119/168-170/186-188/220-222`。**cap 4.0 は外す推奨**（現行 `s` に上限なし。cap は `W>5120 && H>3840` のみ作用＝実機非到達の死定数。`5120×3840`=4.0 不変、`5760×4320` で `4.5→4.0`）。**J 本体=2 ファイル 5 行**（`loading_screen.cpp:119/170/188/222`＋`ui_inventory_panel.cpp:374`。`race_sex_panel.cpp:602` は `s` 定義そのもの）。**`ui_container_menu`/`ui_sleep_wait_menu` は軸別（`min` 0 件）→ J から落下**。`ui_container_menu.cpp:750-754` の `1280*sx` は **device 維持**（`sx` を落とさない。全 15 呼び出し元の契約を変えない）。**同一性検算**: 1920×1200(1.25)/1480×1200(1.15625)/1280×960(1.0)/960×421(0.43854) で `s`==`canvasScale`（`eq=True`）。 |
 
+## 追記（2026-12-09）— v768（v763 追補: `0x592755` の条件性・base 同一性）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v768 | `v768_lastwriter_cond.md` | `0x592755 mov [edi+0x54],ecx` は**条件付き**（`0x5926A4/A6B6` の 2 つの `jne 0x592784`: `[esp+0x17]==0 && [[0x576a30()]+0x14]==0` のときのみ Path A で実行。Path B に `+0x54` store 0）。**base は別オブジェクト**: parallax=`[[menu+0x1c]+0x24]`=NiNode C（vt `0xA7E38C`、render が `[esi+0x24]` に格納する C）の `+0x54`、render=`edi`=layout 子（vt `0xA3FC04`、`0x576670`→`0x574200` 戻り、malloc 0xD0）の `+0x54`。`edi` は C の子（`call [vt+0x84]`=AttachChild）→ 同一 struct.field ではない。→ **D6 は `parallax_x_` を残す**（別スロット＋条件付きで両方生きる）。**v763 の「同一欄・layout 勝ち」は誤り**（v768 訂正）。 |
+
+- 陰性対照: 無条件なら `0x592755` を飛ばす分岐なし。しかし flag 成立側は Path B→`0x592933` 合流で `0x592755` を通らない。Path B 区間に `+0x54` store 0。
+- 未確認: 位相をまたぐ同一 tile インスタンス（state 1 枝 vs 2/5 枝、`[menu+0x1c]` が `[menu+0x68]` 根に含まれるか）は `[部分確定]`。Path A/B の意味・flag trait `0xFD8`/`[0x576a30()+0x14]` 名称未確定。
+
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 
 | 番号 | ファイル | 内容 |
