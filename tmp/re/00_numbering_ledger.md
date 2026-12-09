@@ -705,3 +705,13 @@
 - 陰性: 8 stub を識別、既知の実読値（BookMenu 0x1F / RaceSexMenu 0x5A）が候補列に含まれる。
 - 未確認: 各 menu の真の button id（arg1 レジスタ同定）、44 件の実読。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— キュー第3波 v799（`clicked` の書き手と加算式）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v799 | `v799_clicked_writers.md` | `push 0xFE1` 11 件（1 登録＋**10 SetFloat**）。write site は `0x57FC80`/`0x57FC92` 以外に **`0x580EC1`/`0x580ED3`/`0x580FB5`/`0x580FC7`/`0x58110B`/`0x58111D`（`fld1`/`fldz`）＋`0x5825E4`/`0x5825FA`（`[esi+0x98]`）**。値 = 1×4 / 0×4 / `[esi+0x98]`×2。**`GetFloat(0xFE1)`=0 → `clicked` は C++ write-only**。XML の `add`(6)/`sub`(13) は全 site が **scroll/index の ±1 ステップ**、`mul`=0。→ port は `clicked` を **float(1/0)** で保持（bool 不可）。 |
+
+- 陰性: 11 件を call 分類（登録 1/SetFloat 10）、`GetFloat(0xFE1)`=0、XML の `mul`=0。
+- 未確認: `[esi+0x98]` の意味、`0x580xxx` 6 site の入力種別。
+- precheck OK。`app/` 非接触。
