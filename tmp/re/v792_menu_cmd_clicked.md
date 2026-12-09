@@ -13,7 +13,7 @@
   ```
   591c50: cmp [esp+0x4],0xfa2        ; trait == class (0xFA2) ?
   591c62: call 0x9828c0              ; f2i(class id)
-  591c6c: call 0x587b20              ; find menu by class id
+  591c6c: call 0x587b20              ; ★ v795 訂正: find ではない（bool 1 個の lazy-init）
   591c76: call 0x587d20              ; create menu (factory)
   591c7d: mov DWORD PTR [esi+0x44],eax   ; ★ [TileMenu+0x44] = Menu
   ```
@@ -121,7 +121,7 @@
 ## 未確認
 
 - 各メニューの `[vtable+0xC]` ハンドラが扱う **全 id 集合**（本便は代表 3 件を実読。残り 44 件の id 分岐は未読）。
-- `0x587B20`(find by class id) の探索範囲（開いているメニュー表）。
+- `0x587B20`(find by class id) の探索範囲（開いているメニュー表）。 **`[確定(命令)(negative)]`（2026-12-09 v795）**: `0x587B20` は「find by class id」では**ない**（引数は bool 1 個、ループも class id 比較も無し。`0xB13970`（`NiTArray<PAVTile>`）を `SetSize(0x33=51)` で遅延初期化し `0xB3A708` を返すだけ）。class id は **factory `0x587D20` が消費**。開いているメニューの class id 探索は **`0x5878B0`(bool)/`0x5877D0`(Menu*)** で、`[[0x582160()+0x68]+0x34]` の**単方向リンクリスト**を `[menu vtable+0x34]()`==classid で照合する線形走査。詳細 `tmp/re/v795_class_factory.md`。
 - `0x5898F0` の親鎖が「末端」まで届く理由（`param[4]` 二重歩き、V144-a の残点）。
 
 ## 来歴

@@ -725,3 +725,14 @@
 - 陰性: 集約コピー `master_menu_file.txt`（63/89 本）を除いても site 2733 残存。設定タグ数が非一様（user0=292 / user7=33 / user25=1）＝分類に意味がある。
 - 未確認: 全 2733 site の逐行は未読（代表 3 経路で確定）、`user10..25` は対象外。
 - precheck OK。`app/` 非接触。（サブレーン v797 の成果をメインが landing）
+
+## 追記（2026-12-09）— キュー第3波 v795（class ファクトリ 51 件）/ v796（セレクタ群）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v795 | `v795_class_factory.md` | `0x587D20` jump table `0x5887B8` の**全 51 件**（class id `0x3E9..0x41B`=1001..1051）→ target/size/ctor/Menu(RTTI)/vtable を exe 直読で列挙。**default 4 件=1029/1031/1033/1050**。**訂正**: `0x587B20` は「find by class id」ではなく **bool 1 個の lazy-init**（`0xB13970`(NiTArray) を SetSize(51)）。class id → menu 索引は **固定 51 スロット配列 `0xB13970[classid-0x3E9]`**（書込のみ）。開いているメニューの探索は **`0x5878B0`(bool)/`0x5877D0`(Menu*)** のリンクリスト線形走査（`[menu vtable+0x34]()`==classid）。→ `v792` に negative 注記済。 |
+| v796 | `v796_selectors.md` | XML `src=` セレクタ全件: `parent`(2809)/`me`(2703)/`strings`(764)/`screen`(673)/`child`(420)/`sibling`(178)/`last`(6)。`root()`/`this()` は**非存在**（陰性対照）。返り値: `me()`=自己 / `parent()`=親 `[self+0x10]` / `child(NAME)`=子孫名前一致（深さ優先）/ `sibling(NAME)`=兄弟名前一致 / `screen()`=global manager `+0x68`(MenuRoot) / `strings()`=manager `+0x6c`(strings.xml) / `last()`=`0x5898F0(self)+0x10`。名前→ID 登録（`0x58AFC2-0x58B034`）: parent 0x1389/me 0x138a/sibling 0x138c/child 0x138d/screen 0x138e/strings 0x138f（0x138b 未登録）。解決関数 `0x58B800`＋jump table `0x58BAB4`。 |
+
+- 陰性: v795 = BookMenu vtable 0xA6B334 ↔ class 1026 一致、v792 独立表と 46/46 vtable 一致。v796 = `root`/`this(` は src 0 件＋名前表非登録。
+- 未確認: `0xB13970` の読出経路、`0x582160` singleton クラス名、`last()` の `[menu+0x44]` 意味。
+- precheck OK。`app/` 非接触。（サブレーン v795/v796 をメインが landing）
