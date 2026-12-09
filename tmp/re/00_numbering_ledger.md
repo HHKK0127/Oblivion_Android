@@ -535,4 +535,5 @@
 | v769 | `v769_name_unchanged.md` | 名前確定ハンドラ=`FUN_005CC200` id `0x5A`→`5CCA77`。名前書込=**無条件**（`5CC272`→`0x5C30C0`→`5C30FD lea ecx,[edi+0xA4]`/`5C3103 call 0x4028D0`、`[player vfunc+0x170()]+0xA4`=TESFullName.name）。**「変更なし」判定は存在するが比較相手=`[0xB39440]`=sEnterName「Enter character name.」（プレースホルダ）**（`5CCAF4 call 0x98539F`=strcmp）でエラー通知ゲート。**保存名との比較ではない**、書込みのゲートでもない。→ **書込みは毎回**（`5CC272` `[確定(negative)]`）。 |
 | v770 | `v770_mag_null.md` | MAG onClick ガード 4 項は **`Renderer`/`PlayerController` 所有メンバ＋`getPlayer()` メソッド**（singleton getter 0）。代入順 `spellManager`→`combatManager`→`playerController`→`player`（ガード順一致）。**HUD 到達＝`init()` 成功＝4 項とも non-null** → 既定経路で false は **unreachable**（`[確定(ソース)(negative)]`）。**初期化順の欠陥でも未初期化でもない**。exe に対応 4 経路なし（文字列 0 件）。「MAG が何もしない」実症状は別（`playerSpells.empty()`/`spellSelectionPanel`）`[推測]`。 |
 
+- **残差（scan 経路の 6 件）**: walk は 8032/8032 だが **scan は 8026/8032（6 未解析）**。6 件＝pre-5.0.0.1 marker（`4.0.0.2`×4 / `4.2.1.0`×1 / `3.3.0.13`×1）で、型名表前提の scan が落とす分。port は `has_block_type_table=false` 経路で通す（v776）。→ **`#236` に残差として保持**（walk の緑で閉じない）。
 - precheck OK。`app/` 非接触（v776/v770 は読むだけ、v769 は objdump）。
