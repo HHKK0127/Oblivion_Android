@@ -80,7 +80,7 @@
 | Background_Top | 1 | 0 | 0 | W | 44 | 未設定(100) | 未設定(0) |
 | Background_TopRight | 6 | 64 | 0 | 44 | 44 | 未設定(100) | 未設定(0) |
 | Background_LeftCenter | 3 | 0 | 0 | 44 | H | 未設定(100) | 未設定(0) |
-| **Background_Center** | 0 | – | – | W | H | **−1** | **2** |
+| **Background_Center** | 0 | 0(未設定) | 0(未設定) | W | H | **−1** | **2** |
 | Background_RightCenter | 4 | 64 | 0 | 44 | H | 未設定(100) | 未設定(0) |
 | Background_BottomLeft | 7 | 0 | 64 | 44 | 44 | 未設定(100) | 未設定(0) |
 | Background_Bottom | 2 | 0 | 64 | W | 44 | 未設定(100) | 未設定(0) |

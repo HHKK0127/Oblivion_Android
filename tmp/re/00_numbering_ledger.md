@@ -397,7 +397,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v763 | `v763_update_order.md` | `call 0x57E7C0` は 3 件のみ（直接呼び）。`FUN_579CF0` の do-while 内で **`0x579EC4 call 0x5821F0`（更新→`0x582360 call 0x57E7C0`）が `0x579F39 call 0x57F170`（render）より前**。render 経路: `0x57F170`→`0x58FBA0`(R)→`0x58FC3E call 0x58E870`→`0x58E93C call [edx+8]`(tile vt slot2=`0x592390`)→`0x592755`。`+0x54` 書込み 2 site: **入力 x=`0x57E956 mov [eax],ecx`** / **layout=`0x592755 mov [edi+0x54],ecx`**（`fld [esp+0x64]`）。**render が `+0x54` の最後の writer → layout 勝ち**（parallax は layout に上書き）。 |
+| v763 | `v763_update_order.md` | `call 0x57E7C0` は 3 件のみ（直接呼び）。`FUN_579CF0` の do-while 内で **`0x579EC4 call 0x5821F0`（更新→`0x582360 call 0x57E7C0`）が `0x579F39 call 0x57F170`（render）より前**。render 経路: `0x57F170`→`0x58FBA0`(R)→`0x58FC3E call 0x58E870`→`0x58E93C call [edx+8]`(tile vt slot2=`0x592390`)→`0x592755`。`+0x54` 書込み 2 site: **入力 x=`0x57E956 mov [eax],ecx`** / **layout=`0x592755 mov [edi+0x54],ecx`**（`fld [esp+0x64]`）。**render が `+0x54` の最後の writer → layout 勝ち**（parallax は layout に上書き）。 **`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: 「同一欄・layout 勝ち」は**誤り**（v768 訂正）。`+0x54` は**別オブジェクト**（parallax=`[[menu+0x1c]+0x24]`=NiNode C の `+0x54` / render=`edi`=layout 子（vt `0xA3FC04`）の `+0x54`）で、store は**条件付き**（`[esp+0x17]==0 && [[0x576a30()]+0x14]==0`）。→ D6 は `parallax_x_` を残す。 |
 
 - port 更新順: 入力 x 適用（`0x57E7C0`）→ **その後に** layout 由来 x 適用。**render を最後の writer にする**。
 - 陰性対照: `0x579EC4` が `0x579F39` より前に出現・間にループバック無し。`call 0x592390` は `.text` **0 件**（vtable 経由のみ、唯一の caller は `0x58E870`）。
@@ -473,7 +473,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v771 | `v771_bhk_table.md` | `nif.xml` @`970a6238`（md5 `47a04c96…`）の `bhk`/`hk` 全定義 **105 件**（niobject 64/struct 29/enum 10/bitfield 1/bitflags 1）。版域: BSVER **34** で CInfo `550_660→2010`、**83** で 2010、**130** で 2014。NIF **10.1.0.0** で 550_660 が **168→196 B**、**10.0.1.2** で `Unknown Int`/`HavokMaterial` 除去。CInfo サイズ `550_660`=168/196・`2010`/`2014`=212。剛体ブロック **212 B**(10.0.1.0)／**236 B**(20.0.0.4)＝v750/v765 と一致。コーパス 8032 NIF 中 8026 解析、bhk 出現 **25 型**。**Bethesda ストリームは `Num Blocks` と `Num Block Types` の間に `BSStreamHeader`（`#BSSTREAMHEADER#`）**が入る（無視すると 10.0.1.0 の **41 件のみ**解析、正常 8026）。 |
+| v771 | `v771_bhk_table.md` | `nif.xml` @`970a6238`（md5 `47a04c96…`）の `bhk`/`hk` 全定義 **105 件**（niobject 64/struct 29/enum 10/bitfield 1/bitflags 1）。版域: BSVER **34** で CInfo `550_660→2010`、**83** で 2010、**130** で 2014。NIF **10.1.0.0** で 550_660 が **168→196 B**、**10.0.1.2** で `Unknown Int`/`HavokMaterial` 除去。CInfo サイズ `550_660`=168/196・`2010`/`2014`=212。剛体ブロック **212 B**(10.0.1.0)／**236 B**(20.0.0.4)＝v750/v765 と一致。コーパス 8032 NIF 中 8026 解析、bhk 出現 **25 型**。**Bethesda ストリームは `Num Blocks` と `Num Block Types` の間に `BSStreamHeader`（`#BSSTREAMHEADER#`）**が入る（無視すると 10.0.1.0 の **41 件のみ**解析、正常 8026）。**`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: `#BSSTREAMHEADER#` は **nif.xml の condexpr トークン（ファイルにバイト無し）**。「挿入を無視すると 41 件」は**誤り**（正: condexpr 分岐で通過数が決まる。`skip_bs=False`→41 は独立再現。v771 doc `:49/:345`・v776）。 |
 
 - 陰性対照: CInfo フィールド算術が v750/v765 のバイト着地（`trailer remain 8`）を再現。`BSStreamHeader` 無視で 41 vs 正常 8026。
 - **更新（2026-12-09）**: 版別 bhk 内訳（§4.3）を追加。**10.1.0.x（10.1.0.101/106、計 90）は bhk 0 件** → box 等の 4 B 差（per-block prefix 由来）はコーパスで**顕在化しない**（10.0.1.0=36/36、10.2.0.0・20.0.0.4=32/32 一致）。`hkSubPartData` 16 B 変種も packed 形状 0 件で実害なし。→ 当該 `[未確定]` を「検体不存在のため対象外」に確定置換。
