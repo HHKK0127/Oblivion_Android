@@ -576,7 +576,8 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 
 - **v721** `tmp/re/v721_text_draw_canon.md`（`cb09a39c`）: メニュー文字描画の正典（TileText 経路）。`0xFD4=wrapwidth` / `0xFD5=wraplimit` / `0xFD6=wraplines` / `0xFAB=depth` / `0xFA6=locus` / `0xFD7=pagenum`（v733 で名前確定）。`0xFCB`=width / `0xFCA`=height / `0xFEF`=pagecount。
 - **v722** `tmp/re/v722_showmessage.md`（`d1f444fe`）: メッセージは `FUN_00579C10` 経由の非ブロッキング表示（MessageBox → MessageMenu）。chargen の名前検証は `0x5CCBC8`。
-- **v723 / v755** `tmp/re/v723_9slice_consumer.md`（`664decb4`）: 9-slice（generic_background）の consumer と分割規則、crop → 描画矩形の 1:1 px / UV 伸縮。
+- **v723 / v755** `tmp/re/v723_9slice_consumer.md`（`664decb4`）: 9-slice（generic_background）の consumer と分割規則、crop → 描画矩形の 1:1 px。
+  - **訂正（2026-12-09・commit `81dc43f3`）**: 上記の「UV 伸縮」は誤り。原作の UV は **crop 副矩形の正規化**（`u0=cropx/filewidth`・`du=width/filewidth`、v も同様。`0x58F1AC`）で、テクスチャ全体の `0..1` ではない。`filewidth`(0xFE7)/`fileheight`(0xFE8) を保持する。port の全体 `0..1` は**要修正**（別位置を引き伸ばしている）。`#240` は close、実装は `#241`（Part B）。
 - **v724** `tmp/re/v724_font_table.md`（`d1f444fe`）: `0x576A30` のフォント表（5×ptr、OOB チェック無し）。送り幅は `entry+0x30+0x24`、行高は `+0x850`。
 - **v725** `tmp/re/v725_clas_hair_eyes.md`（`d1f444fe`）: CLAS playable bit（`0x51BEC0`、7 site）／HAIR bit3 は色名抑制のみ／EYES リスト `0x44D950`。
 - **v726** `tmp/re/v726_race_strings.md`（`0b6601ac`）: RACE の FULL 14/15・DESC 15/15（件数・formID・consumer）。
