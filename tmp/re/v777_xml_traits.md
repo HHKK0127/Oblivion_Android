@@ -22,7 +22,7 @@
 | `wrapwidth` | "word-wrap to avoid exceeding this width in pixels" / "rounded down to the nearest integer. If it is lower than 1, then the (normalized) width of the screen is used instead." | `uesp-oblivion-xml-traits.md:567-571` |
 
 - 文書の `wrapwidth` は「丸め（`f2i`）」と「<1 の代替」の 2 点を明記する（`:571`）。
-- 文書の `Unused` 節は**別の 5 trait** を dead と明記する: `clickedfunc`/`linecount`/`repeathorizontal`/`repeatvertical`/`returnvalue`（`uesp-oblivion-xml-traits.md:591,595-603`、「Disassembly of the executable confirms that these traits are considered valid, but are never actually used by the executable.」`:593`）。**`wraplimit` はこの節に無い**（文書は `wraplimit` を「使用中」とみなしている）。
+- 文書の `Unused` 節は**別の 5 trait** を dead と明記する: `clickedfunc`/`linecount`/`repeathorizontal`/`repeatvertical`/`returnvalue`（`uesp-oblivion-xml-traits.md:591,595-603`、「Disassembly of the executable confirms that these traits are considered valid, but are never actually used by the executable.」`:593`）。**`wraplimit` はこの節に無い**（文書は `wraplimit` を「使用中」とみなしている）。 **`[確定(命令)]`（2026-12-09 v791）**: この 5 件は **コードでも dead**（C++ 即値 reader **0**＝`push <id>` は登録 1 件のみ／**XML read 0**）。`repeathorizontal`/`repeatvertical`/`returnvalue` は XML で **set される**（27/48/2）が read されない＝ **consumer ではない**。`clickedfunc`/`linecount` は XML にも不在。→ **文書とコード一致**（乖離なし）。詳細 `tmp/re/v791_click_line_repeat.md`。
 - CS ページは**名前↔数値のみ**で意味記述を持たない: `ishtml`=`0x0FD8`（`cs-list-of-element-codes.md:186-188`）、`wraplimit`=`0x0FD5`（`:510-512`）、`wraplines`=`0x0FD6`（`:514-516`）、`wrapwidth`=`0x0FD4`（`:518-520`）。
 
 ### 2. コード側 `[確定(命令)]`

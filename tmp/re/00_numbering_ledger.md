@@ -663,3 +663,14 @@
 - 陰性: `pagecount` read 3 を検出、`wraplimit`/`pagenum`（read 0）/`linecount`/`clickedfunc`（XML 不在）を 0 として観測。`master_menu_file.txt` 除外でも `book_menu.xml` 単体で pagecount 3 site。
 - 未確認: name→id lookup 関数本体（eval 側 `+0x18` で確認、lookup は `[部分確定]`）、`returnvalue`/`repeat*`/`linecount`/`clickedfunc` の C++ reader 数。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v791（残る census 盲点の分類）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v791 | `v791_click_line_repeat.md` | click/repeat/line/returnvalue 系の 3 値分類。`clickedfunc`(0xFE4)=**C++ 0（登録のみ）/ XML 0 → 両方 0（dead）**、`linecount`(0xFEE)=両方 0。`returnvalue`(0xFEB)=C++ 0 / XML **set 2 のみ（read 0）**。`repeatvertical`(0xFE9)/`repeathorizontal`(0xFEA)=C++ 0 / XML **set 48/27 のみ（read 0）** → **XML set-only は consumer としない**。`repeat`/`repeatcount`/`repeatinterval` は **trait 不在**。`clicked`(0xFE1)=C++ 10 / XML read **218**（`ref`/`copy`）→ consumer あり。**ボタン発火の経路**: `clickedfunc` ではなく **`id`(0xFA8)** を引数に**メニュー cmd テーブル（vtable `+0xC`/`+0x10`）を呼ぶ**（`0x57FC27`〜 / `0x57FBF1`〜。clicksound/clickcountbefore 読み・clickcountafter/clicked 書き）。→ **`clickedfunc` は発火の中心ではなく dead**。eval 演算子 27 種を列挙（`0x7D1`〜`0x7EB`、`copy` `0x58C381` / `lt` `0x58C595` / `ref` `0x7EB` 等）。`linecount` と `0x591600` は **接続なし**。**文書 `Unused` 5 件とコードは一致**（乖離なし）。 |
+
+- 反映: `v777`（`Unused` 5 件のコード一致を追記）。
+- 陰性: `clickedfunc`/`linecount`（XML 0・即値 1=登録）を 0、`clicked`（read 218）/`clicksound`（C++ 5）を非 0 として観測。`0x588BD0`/`0x58B220` の id 一致は v790 と同機構。
+- 未確認: メニュー cmd テーブルの id ハンドラ一覧、`0x5898F0` の戻りのクラス名。
+- precheck OK。`app/` 非接触。
