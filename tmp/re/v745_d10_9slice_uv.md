@@ -1,6 +1,7 @@
 # v745 D10 — 9-slice (generic_background) crop 副矩形 UV パッチ設計
 
 - **基準 commit: `806ef22eacd6a7e273ebe27750a1359ead7a4fac`（HEAD）**。HEAD が動いたら本書を再生成する。
+- **最終検証（2026-12-09, HEAD `3ad04c6e`）: 陳腐化なし**。`git log --oneline 806ef22e..HEAD -- app/src/main/cpp/ui/ui_draw_helper.cpp` は**空**（`065f1f4e` 以前/以降とも変更 0 件）。前提行が現行と一致: `kGenericBorder`=`444` / `drawGenericBackground`=`452` / `cleanup`=`336`（`clearUniformLocationCache`）/ 匿名名前空間=`9-35`。※D10 は統一 diff でなく C++ 断片のため `git apply` 対象ではなく、行一致で検証。
 - 種別: **設計のみ（読むだけ。`app/` は未編集・非ビルド、L1）**。パッチは本書に置く。commit はメインが代行。
 - 目的: Part B の D10（9-slice の UV を「テクスチャ全体 `0..1`」から「crop 副矩形の正規化」へ）。E11（E11a/E11b）を通す。
 - 正典: `/mnt/d/re/objdump_text.txt` ＋ `/mnt/d/re/addr_index.tsv`（`0xVA<TAB>行`。以下「行」はすべて objdump_text.txt の行）。

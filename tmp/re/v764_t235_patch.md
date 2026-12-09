@@ -2,6 +2,7 @@
 
 - 目的: `t#235` の欠陥（title 枝の早期 return が chargen パネルの touch を飲む）を、title 枝の手前でパネル実矩形判定＋ DOWN での gesture owner ラッチで直す。
 - 基準 commit: **`806ef22e`**（HEAD。`806ef22eacd6a7e273ebe27750a1359ead7a4fac`）。基準が動いたら本パッチを再生成する。
+- **最終検証（2026-12-09, HEAD `3ad04c6e`）: `git apply --check` = OK**。`git log --oneline 806ef22e..HEAD -- app/src/main/cpp/engine/renderer.cpp` は**空**（`065f1f4e` 以前/以降とも変更 0 件）。→ **陳腐化なし**（再生成不要）。
 - 対象: `app/src/main/cpp/engine/renderer.cpp`（共用ファイル）。**`app/` は読むだけ・未編集**（L1）。差分は本ファイルにのみ置く。
 - 判定語: `[確定(アドレス)]` / `[部分確定]` / `[推測]`。取得は現行ファイルのソース読み。
 

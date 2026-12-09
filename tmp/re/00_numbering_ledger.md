@@ -537,3 +537,18 @@
 
 - **残差（scan 経路の 6 件）**: walk は 8032/8032 だが **scan は 8026/8032（6 未解析）**。6 件＝pre-5.0.0.1 marker（`4.0.0.2`×4 / `4.2.1.0`×1 / `3.3.0.13`×1）で、型名表前提の scan が落とす分。port は `has_block_type_table=false` 経路で通す（v776）。→ **`#236` に残差として保持**（walk の緑で閉じない）。
 - precheck OK。`app/` 非接触（v776/v770 は読むだけ、v769 は objdump）。
+
+## 追記（2026-12-09）— v779（bhk 残差 3 点の振り分け）
+
+| 点 | 内容 | 振り分け | 確度 |
+|---|---|---|---|
+| 1 | `bhkPackedNiTriStripsShape` / `hkPackedNiTriStripsData` 0 件 | **要検体** | `[確定(アドレス)]` |
+| 2 | `bhkRigidBodyCInfo2010` / `2014` 212 B | **要検体** | `[確定(アドレス)]` |
+| 3 | `#BETHESDA#` が 10.0.1.0 を含まない | **対象外** | `[確定(アドレス)]` |
+
+- **訂正**: `#BETHESDA#` は **verset**（`nif.xml:41/43`）で **condexpr ではない**（`#BSSTREAMHEADER#`=`nif.xml:35/38`）。verset はバイトを持たずフィールド挿入/省略を起こさない → 点 3 は**対象外**（ヘッダ文字列の有無で分岐不要）。v779 起票時の「condexpr」前提は誤り（v779 が訂正）。
+- 点 1 根拠: nif.xml 版条件（verset）はコーパス版を被覆＋ exe が実クラス保持（`.?AVbhkPackedNiTriStripsShape@@` @`0xf2f348` / `.?AVhkPackedNiTriStripsData@@`）＋コーパス 0 件（`bhkNiTriStripsShape`=4466 が常陽性対照）。walk 8032/8032 再走。
+- 点 2 根拠: 必要検体 BSVER≥83（2010、NIF 20.2.0.7/Skyrim 圏）or BSVER==130（2014、FO4）。コーパス最大 BSVER=11、41 件/8032 中 0。
+- 陰性: exe 文字列計器（捏造語=0 / `NiNode`=FOUND / FO3+専用 `bhkCompressedMeshShape`=ABSENT）。
+- 未確認: Oblivion 他 BSA/DLC 未抽出（点1）、212 B は nif.xml 算出のみ（点2）、型選択は間接証拠まで（点3）。
+- precheck OK。`app/` 非接触。
