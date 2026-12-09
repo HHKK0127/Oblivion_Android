@@ -447,6 +447,7 @@
 
 - 陰性対照: 1280×960 で `44*s=44`（不変）、1920×1200 で `55`（`1.5` を捨てる＝min の向き正）。7680×4320→cap 4.0。0/負→1.0。
 - 未確認: `cap 4.0` の根拠（`app/`・`docs/`・`tmp/re/` 0 件、task 指示の sanity 上限）、「`s` 乗算を内包」の語の一意化（本稿は戻り値=乗数、`44*s` は参考へ分離）、軸別 2 サイトを min へ潰すかは人間裁定（#232 と同一）。
+- **追補（lane U, 2026-12-09）— `s`＝`canvasScale` 一本化**: canonical `s`=`RaceSexPanel::layoutScale()`（`race_sex_panel.cpp:598-604`）の return を **`UIDrawHelper::canvasScale(screenWidth, screenHeight)`** へ置換（`#234⑤` の本体）。drop-in= `ui_inventory_panel.cpp:366-380` / `loading_screen.cpp:117-119/168-170/186-188/220-222`。**cap 4.0 は外す推奨**（現行 `s` に上限なし。cap は `W>5120 && H>3840` のみ作用＝実機非到達の死定数。`5120×3840`=4.0 不変、`5760×4320` で `4.5→4.0`）。**J 本体=2 ファイル 5 行**（`loading_screen.cpp:119/170/188/222`＋`ui_inventory_panel.cpp:374`。`race_sex_panel.cpp:602` は `s` 定義そのもの）。**`ui_container_menu`/`ui_sleep_wait_menu` は軸別（`min` 0 件）→ J から落下**。`ui_container_menu.cpp:750-754` の `1280*sx` は **device 維持**（`sx` を落とさない。全 15 呼び出し元の契約を変えない）。**同一性検算**: 1920×1200(1.25)/1480×1200(1.15625)/1280×960(1.0)/960×421(0.43854) で `s`==`canvasScale`（`eq=True`）。 |
 
 ## 追記（2026-12-08）— q v759（`0x57E7C0` の外側ループ）
 

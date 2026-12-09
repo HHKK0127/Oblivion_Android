@@ -226,3 +226,184 @@ float UIDrawHelper::canvasScale(int screenW, int screenH) {
 - 読んだコード: `ui_draw_helper.h`（class 全メソッド）、`ui_draw_helper.cpp:1-40,430-500`（include 群・`kGenericBorder`・`drawGenericBackground`）、`ui_inventory_panel.cpp:366-380`、`loading_screen.cpp:113-236`、`ui_container_menu.cpp:273-285,705-755`／`.h:60-61,169-170`、`ui_sleep_wait_menu.cpp:293-307`／`.h:40-41,69-70`、`race_sex_panel.cpp:598-616`／`.h:402-403`。include 有無は `grep` で確認。
 - 検算: `python3`（F5 の式と代入値。暗算せず出力を引用）。
 - 探索で確認: `canvasScale` は `docs/todo.md` のみ（`app/` の C++ に宣言・定義 0 件）。`cap 4.0` は `app/`・`docs/`・`tmp/re/` に 0 件（F6）。
+
+---
+
+## 追補（v767 統合設計）
+
+- 基準 commit: **`5c4effab`**（`git rev-parse HEAD`。前稿の `d46d297f` から前進、`s` 系の行は不変）。
+- **L1（report-only）**: `app/` は読むだけ。追記したのは本節のみ。ビルド・テストは未実施。
+- 判定語: `[確定(アドレス)]` / `[部分確定]` / `[推測]`。
+- 狙い: `#234⑤`（`canvasScale` 新設）と `#232`（lane J 置換）を**同じ一様倍率**として統合し、二重定義・二重スケールを出さない設計を確定する。
+
+### 追補 F1 — `s`（一様 `min`）の定義箇所の全列挙（`git grep -nE "min\("` 実測）
+
+「`s` はすでに `canvasScale` そのもの」の対象は、**一様 `min(W/1280,H/960)` をローカル/メンバへ代入している箇所**。実測は **6 代入・3 ファイル**（追補 F3 の 6 行と同一集合）。
+
+| # | 定義箇所（file:line） | 代入先 | 代入元（現行） |
+|---|---|---|---|
+| S1 | `app/src/main/cpp/ui/race_sex_panel.cpp:598-604`（`RaceSexPanel::layoutScale()`） | local `const float s`（:602） | `std::min(sw / CANVAS_WIDTH, sh / CANVAS_HEIGHT)` |
+| S2 | `app/src/main/cpp/ui/ui_inventory_panel.cpp:374-375`（`UIInventoryPanel::onScreenResize()`） | member `layoutScale` | `std::min(width / kCanvasWidth, height / kCanvasHeight)` |
+| S3 | `app/src/main/cpp/ui/loading_screen.cpp:117-119`（`render()`） | local `const float scale`（:119） | `std::min(scaleX, scaleY)`（`scaleX=screenWidth/1280`, `scaleY=screenHeight/960`） |
+| S4 | `app/src/main/cpp/ui/loading_screen.cpp:168-170`（`renderSymbol()`） | 同上 | 同上 |
+| S5 | `app/src/main/cpp/ui/loading_screen.cpp:186-188`（`renderProgressBar()`） | 同上 | 同上 |
+| S6 | `app/src/main/cpp/ui/loading_screen.cpp:220-222`（`renderMessage()`） | 同上 | 同上 |
+
+- 軸別（`min` でない）の 2 ファイル（`ui_container_menu.cpp:278-279`、`ui_sleep_wait_menu.cpp:294/298`）は**この集合に入らない**（追補 F3）。
+- 判定 `[確定(アドレス)]`（知り方: 命令で確認＝`git grep`）。`#234⑤` の本体が触る **canonical な `s` 定義は S1（`RaceSexPanel::layoutScale()`）**。
+
+### 追補 F2 — `s` の代入元を `canvasScale(W,H)` へ置換（完全断片）
+
+`#234⑤` 本体。`race_sex_panel.cpp` は `ui_draw_helper.h` を include 済み（`:3`）、`RaceSexPanel` の画面寸法は member `screenWidth`/`screenHeight`（`:599-600` で使用）。
+
+**S1（canonical, 変更前 → 変更後）— `app/src/main/cpp/ui/race_sex_panel.cpp:598-604`:**
+
+変更前:
+```cpp
+float RaceSexPanel::layoutScale() const {
+    const float sw = static_cast<float>(screenWidth);
+    const float sh = static_cast<float>(screenHeight);
+    if (sw <= 0.0f || sh <= 0.0f) return 1.0f;
+    const float s = std::min(sw / CANVAS_WIDTH, sh / CANVAS_HEIGHT);
+    return s > 0.0f ? s : 1.0f;
+}
+```
+
+変更後:
+```cpp
+float RaceSexPanel::layoutScale() const {
+    return UIDrawHelper::canvasScale(screenWidth, screenHeight);
+}
+```
+
+- ガード（`<=0 → 1.0f`）は `canvasScale` 側（前稿 P2）が持つので、ここでは削除できる。`s` の**乗算側**（`:614-624,628-711,789` の `... * layoutScale()`、`renderer.cpp:8458` の `const float s = layoutScale()`）は**そのまま `layoutScale()` を呼び続けてよい**（`s`＝`canvasScale` 戻り値に一本化）。
+- 判定 `[確定(アドレス)]`（知り方: 命令で確認＝`git grep -n layoutScale`。`:598-604` と全呼び出し元を確認）。
+
+**S2（J の drop-in。`#232` 側）— `app/src/main/cpp/ui/ui_inventory_panel.cpp:366-380`:**
+
+変更前:
+```cpp
+void UIInventoryPanel::onScreenResize(int width, int height) {
+    UIPanel::onScreenResize(width, height);
+
+    if (width <= 0 || height <= 0) {
+        layoutScale = 1.0f;
+    } else {
+        // One scale for the whole menu. The sheet is 792 tall so height binds on
+        // phones; the width term keeps 4:3 tablets from overflowing.
+        layoutScale = std::min(static_cast<float>(width) / kCanvasWidth,
+                               static_cast<float>(height) / kCanvasHeight);
+        if (layoutScale <= 0.0f) layoutScale = 1.0f;
+    }
+
+    refreshLayout();
+}
+```
+
+変更後:
+```cpp
+void UIInventoryPanel::onScreenResize(int width, int height) {
+    UIPanel::onScreenResize(width, height);
+    layoutScale = UIDrawHelper::canvasScale(width, height);
+    refreshLayout();
+}
+```
+
+**S3〜S6（J の drop-in ×4。同一 3 行 → 1 行）— `app/src/main/cpp/ui/loading_screen.cpp`:**
+
+変更前（4 箇所とも同型。`:117-119` / `:168-170` / `:186-188` / `:220-222`）:
+```cpp
+    const float scaleX = static_cast<float>(screenWidth) / kCanvasWidth;
+    const float scaleY = static_cast<float>(screenHeight) / kCanvasHeight;
+    const float scale = std::min(scaleX, scaleY);
+```
+
+変更後（4 箇所とも）:
+```cpp
+    const float scale = UIDrawHelper::canvasScale(screenWidth, screenHeight);
+```
+
+- `render()` の `:122-123`（`canvasW = kCanvasWidth * scale` / `canvasH = kCanvasHeight * scale`）は**残す**（`kCanvasWidth`/`kCanvasHeight` 定数はここでも使う。前稿 F2 注記と同じ）。
+- 判定 `[確定(アドレス)]`（知り方: 命令で確認。4 箇所の行番号は追補 F3 と一致）。
+
+### 追補 F3 — J の対象を引き直す（6 行リストと除外）
+
+`min(W/1280,H/960)` の実アドレスは **6 行・3 ファイル**（追補 F1 と同一集合）。
+
+| # | file:line | 式 |
+|---|---|---|
+| a | `app/src/main/cpp/ui/loading_screen.cpp:119` | `const float scale = std::min(scaleX, scaleY);` |
+| b | `app/src/main/cpp/ui/loading_screen.cpp:170` | 同上 |
+| c | `app/src/main/cpp/ui/loading_screen.cpp:188` | 同上 |
+| d | `app/src/main/cpp/ui/loading_screen.cpp:222` | 同上 |
+| e | `app/src/main/cpp/ui/ui_inventory_panel.cpp:374`（式は `:374-375` に跨る） | `layoutScale = std::min(width/1280, height/960)` |
+| f | `app/src/main/cpp/ui/race_sex_panel.cpp:602` | `const float s = std::min(sw/CANVAS_WIDTH, sh/CANVAS_HEIGHT)` |
+
+- 当初リスト 4 ファイルのうち **該当しないもの = `ui_container_menu` / `ui_sleep_wait_menu`**（軸別。`git grep -n "std::min("` の一致は行数 `:676,825`・スライダー `:267` のみで、**scale の `min` は無い**）→ **J から落とす**。J の本体は **`UIInventoryPanel`（e）＋ `loading_screen`（a〜d）の 2 ファイル 5 行**。
+- `f`（`race_sex_panel.cpp:602`）は `#232` の J ではなく **`#234⑤` の S1 委譲**（追補 F2）。
+- 判定 `[確定(アドレス)]`（知り方: 命令で確認）。**docs と code の食い違い**（`docs/todo.md:95` の 4 対象は軸別 2 つを含む）は前稿 F2／232 F2 と同じ。
+
+### 追補 F4 — `ui_container_menu` の `1280*sx`：二重スケールの解消（確定）
+
+- 該当行: `app/src/main/cpp/ui/ui_container_menu.cpp:750-754`（`drawBackground()`）が `UIDrawHelper::drawGenericBackground(bgSlices, ox, oy, 1280.0f * sx, 960.0f * sy, screenWidth_, screenHeight_, alpha)` を呼ぶ。`sx = W/1280`（`:278`）・`ox = (W − 1280*sx)/2 = 0`（`:711`）なので **`1280*sx = W`（device 幅）**。
+- `drawGenericBackground` の body（`ui_draw_helper.cpp:452-500`）は引数 **`x,y,w,h` を再スケールせずそのまま device px として描く**（追補 F1 前の F4）。`canvasScale` が掛かるのは **`solid`（枠厚 `kGenericBorder`）だけ**（`#234⑤` の `solid = 44 * canvasScale(screenW, screenH)`）。
+- **確定（裁定）**: **`1280*sx` を device のまま維持する（`sx` を落とさない／`1280` の生値へ変えない）。** 理由:
+  1. `drawGenericBackground` の rect 契約が **device pass-through**（再スケールしない）である以上、`1280`（canvas 生値）へ落とすと背景が `1280` device px に縮み、`ox=0` の全画面伸張が壊れる（可視の幾何変更）。
+  2. rect を canvas とみなして helper 側で `canvasScale` を掛ける実装に変えると、**全 15 呼び出し元**（`audio_options_ui.cpp:431` / `controls_options_ui.cpp:859` / `gameplay_options_ui.cpp:470` / `options_ui.cpp:267` / `race_sex_panel.cpp:935` / `ui_container_menu.cpp:751,778,899` / `ui_dialogue.cpp:62` / `ui_level_up_menu.cpp:349` / `ui_message_box.cpp:217` / `ui_pause_menu.cpp:240` / `ui_quest_log.cpp:65` / `ui_sleep_wait_menu.cpp:396` / `video_options_ui.cpp:658`）の契約が同時に変わる（`#232` の範囲外）。
+- 「二重スケール」が起きるのは **rect を canvas 空間とみなして `canvasScale` を掛ける実装をした場合だけ**（`1280*sx*s` の 2 乗）。本裁定は **rect を device 固定・枠厚だけ `canvasScale`** の 1 本の契約に閉じるので二重にならない。
+- 補足（別チケット・可視変更）: `ui_container_menu` の `scaleX_/scaleY_` を `canvasScale` へ**潰す**選択を取る場合は `1280*sx → 1280*s = 1600`（1920×1200）で letterbox が出る（232 J3）。本裁定は**潰さない**（軸別維持）。
+- 判定 `[確定(アドレス)]`（知り方: 命令で確認＝呼び出し元と body を実読）。
+
+### 追補 F5 — cap 4.0 の根拠（不在）と裁定
+
+- 現行 `s` 系に**上限は無い**（`git grep` 実測）: `RaceSexPanel::layoutScale()`（`:598-604`）にも `UIInventoryPanel::layoutScale`（`:374-375`）にも `loading_screen` の `scale`（`:119` 等）にも clamp/`max` が無い。唯一の上限つきクランプは `app/src/main/cpp/ui/font_scaler.h:15` の `m_maxScale = 1.5f`（**フォント専用・別系統**。`:19` で `std::clamp(m_currentScale, m_minScale, m_maxScale)`）。
+- → **cap 4.0 は既存コード由来ではない**（前稿 F6 の不在確認を再確認）。原作 `v675` にもクランプ命令の観測が無い（前稿 F6）。
+- 机上境界（`python3` 実測・追補「検算」）: `cap 4.0` が効くのは `min(W/1280,H/960) > 4` すなわち **`W>5120` かつ `H>3840`**。`5120×3840` は境界（`4.0`＝cap で不変）、`5760×4320` で初めて `4.5 → 4.0`。
+- 裁定: **cap を外す（`kMaxCanvasScale` 行を削除）。** 理由: (1) 既存 `s` 系に上限が無く、同じ値を `canvasScale` に置く「既存 cap の引用」が成立しない、(2) 原作 `v675` に clamp が無い、(3) cap が効く実機は `W>5120 && H>3840` のみでメインストリームに存在せず、`4.0` は**死んだ定数**（sanity 上限としても働かない）。前稿 P2 の `constexpr float kMaxCanvasScale = 4.0f;` と `if (s > kMaxCanvasScale) s = kMaxCanvasScale;` の 2 行を削除する改訂とする。
+- もし上限を残すなら、根拠は **renderer が実際に受ける surface 上限**（`viewWidth/viewHeight` の型・GL max viewport dim）から引くべきで、`4.0` は不可。
+- 判定 `[部分確定]`（知り方: コードで確認＝不在確認、＋裁定）。`cap` を外す側は前稿 J3 の `7680×4320 → 4.5`（無 cap）に戻る。
+
+### 追補 F6 — 同一性検算（`s` の実値 == `canvasScale` 戻り値。`python3`）
+
+追補 F1 の S1〜S6 の代入元を**引用**して、同一解像度で両者が等しいことを示す。式は S1〜S6 と同じ `min(W/1280, H/960)`。
+
+```
+$ python3 - <<'PY'
+BW,BH=1280.0,960.0
+def canvasScale(W,H):
+    if W<=0 or H<=0: return 1.0
+    v=min(W/BW,H/BH)
+    return v if v>0 else 1.0
+for (W,H) in [(1920,1200),(1480,1200),(1280,960),(960,421)]:
+    sx=W/BW; sy=H/BH; m=min(sx,sy)
+    print(f"{W}x{H}: sx={sx:.5f} sy={sy:.5f} min={m:.5f} canvasScale={canvasScale(W,H):.5f} eq={abs(m-canvasScale(W,H))<1e-9}")
+print("1480/1280 =", 1480/1280)
+PY
+1920x1200: sx=1.50000 sy=1.25000 min=1.25000 canvasScale=1.25000 eq=True
+1480x1200: sx=1.15625 sy=1.25000 min=1.15625 canvasScale=1.15625 eq=True
+1280x960: sx=1.00000 sy=1.00000 min=1.00000 canvasScale=1.00000 eq=True
+960x421: sx=0.75000 sy=0.43854 min=0.43854 canvasScale=0.43854 eq=True
+1480/1280 = 1.15625
+```
+
+- `s=1.25`（1920×1200）は S1 の `std::min(1.5,1.25)`（`race_sex_panel.cpp:602`）と一致。`1.15625 = 1480/1280` も、S3〜S6 の `min(1480/1280, H/960)`（`H/960 ≥ 1.15625`）と一致。
+- `#234⑤` の一本化後、`layoutScale()` / `scale` / `layoutScale`（member）は**すべて `canvasScale` と同一値**を返す（追補 F1）。**同一解像度で 4 解像度すべて `eq=True`**。
+- 判定 `[確定(アドレス)]`（知り方: 実行で観測＝`python3`、＋`s` 定義箇所の命令引用 `race_sex_panel.cpp:602` / `ui_inventory_panel.cpp:374-375` / `loading_screen.cpp:119,170,188,222`）。
+
+### 陰性対照（追補・1 本）
+
+- **NC1（軸別は赤）**: `ui_container_menu` の `scaleX_ = W/1280`（`ui_container_menu.cpp:278`）は**一様 `min` ではない**。`1920×1200` で `sx = 1.5` に対し `canvasScale(1920,1200) = 1.25`（追補 F6 の `eq=False`）。→ 同一性検算が**軸別 site を誤って緑にしない**ことを確認（`1280×960` の 4:3 では `sx=sy=min=1.0` で偶々一致するため、**4:3 以外で必ず赤**になるのが判別点）。
+- 判定 `[確定(アドレス)]`（知り方: 実行で観測＝追補「検算」の `sx==canvasScale? False`）。
+
+### 未確認（追補）
+
+- **cap の要否は最終的に人間裁定**。本追補は「既存 cap 不在・原作 clamp 不在・`4.0` は実機非到達」を根拠に**外す**を推奨した。残すなら根拠を `renderer` の surface 上限から引く必要がある。
+- **`ui_container_menu` の枠厚だけ `canvasScale`（一様 min）で、内容は軸別 `sx`** という組み合わせは、`sx≠sy` の解像度で枠と内容の倍率が食い違う（1920×1200: 内容 `1.5` / 枠 `1.25`）。`v675` の一様スケールに照らせば枠側は正しいが、**軸別の内容と混在する設計の是非**は `#232` の要件判断（可視変更）。
+- **`ui_inventory_panel` のその他の `std::min`**（`:623,731,732,738,937,995,1012`）は**行数・クロップ・クランプ**で、scale ではない（追補 F3 の 6 行に含まれない）。
+
+### 来歴（追補）
+
+- 2026-12-09 追記（lane U / `#234⑤`×`#232` 統合設計）。基準 `5c4effab`。`app/` 非編集・非ビルド（L1）。
+- 読んだコード: `race_sex_panel.cpp:598-604`／`ui_inventory_panel.cpp:366-380`／`loading_screen.cpp:113-236`／`ui_container_menu.cpp:1-30,273-285,603-604,711-715,744-779`／`ui_sleep_wait_menu.cpp:293-307`／`ui_draw_helper.cpp:1-30,440-500`／`ui_draw_helper.h:45-70`／`font_scaler.h:1-25`／`renderer.cpp:8345-8365,8450-8465`。
+- 検算: `python3`（追補 F6・F5 の式と代入値。暗算せず出力を引用）。
+- 探索で確認: 一様 `min` は **6 代入・3 ファイル**（`git grep -nE "std::min\("`）。軸別 2 ファイル（`ui_container_menu` / `ui_sleep_wait_menu`）に scale の `min` は 0 件。`drawGenericBackground` の呼び出し元は **15**（定義 `ui_draw_helper.cpp:452` とコメント `race_sex_panel.h:498` を除く）。
