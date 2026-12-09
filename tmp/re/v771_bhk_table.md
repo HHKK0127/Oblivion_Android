@@ -30,7 +30,7 @@ v750（`tmp/re/v750_bhk_legacy.md`）・v765（`tmp/re/v765_bhk_cinfo_tail.md`�
   | `#BS_FO4#` | `(#BSVER# == 130)` | FO4（dev 132/139 除く） |
   | `#BS_FO4_2#` | `(#BSVER# >= 130) && (#BSVER# <= 139)` | FO4/76 + dev |
 
-- `#BETHESDA#` の verset（`nif.xml:43`）`[確定(アドレス)]`:
+- `#BETHESDA#` の verset（`nif.xml:43`）`[確定(アドレス)]`。**`#BETHESDA#` は verset であり、`#BSSTREAMHEADER#`（condexpr, `nif.xml:35/38`）とは別トークン種**（v779/v786）。verset は定義レベルの版域で、バイトを持たずフィールド挿入/省略を起こさない:
   `V10_0_1_2 V10_1_0_101 V10_1_0_106 V10_2_0_0__10 V20_0_0_4__10 V20_0_0_4__11 V20_0_0_5_OBL V20_2_0_7__11_1..__11_8 V20_2_0_7_FO3 V20_2_0_7_SKY V20_2_0_7_SSE V20_2_0_7_FO4 V20_2_0_7_F76`。
   - 注意 `[部分確定]`: **`V10_0_1_0` は `#BETHESDA#` に含まれない**。にもかかわらずコーパスには version `10.0.1.0` の Bethesda NIF が 41 件あり、`bhkCollisionObject`/`bhkRigidBodyT` を持つ（§4）。nif.xml の `versions="#BETHESDA#"` は 10.0.1.0 を厳密には被覆しない（10.0.1.0 は Zoo Tycoon 2 / Civilization IV と共用の版）。個別フィールドの `since`/`until`（`10.0.1.2`・`10.1.0.0`）が 10.0.1.0 を救う形になっている。
 - コーパス版域（`tools/BSAFileExtractor/extracted`、8032 NIF、ヘッダ全走査）`[確定(アドレス)]`:

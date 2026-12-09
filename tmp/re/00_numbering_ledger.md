@@ -583,3 +583,22 @@
 - 陰性: 対象物体の `+0xc` に `test`/`and`/`bt` 0 件（**flag 仮説却下**）、NPC 領域で `+0xc` の等値は `==7` のみ（**enum 仮説却下**）。
 - 未確認: `0x5E3320` の this クラス名（PDB 不在で名前断定不可）、`0x52E082`/`FUN_005222D0` の下流。
 - precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v781（テキスト描画の残差 4 点）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v781 | `v781_text_residuals.md` | **UV 乗算は「前」**: `0x72A0F0`（raster, `0x72A0F0`〜`0x72A6AB`）は UI 頂点の bounding-sphere（中心+半径）で **UV/行列に触れない**（texcoord 参照 0・`fdiv` 0・`fmul` は ×0.5 と二乗のみ）。crop 正規化は上流 `FUN_0058E870` の `0x58F1AC`〜`0x58F25A` で完了。**raster で生 crop を割る経路なし** → E11 反例は `0x72A0F0` では成立せず上流で成立。vtable `0xA68A70`=**`NiTList<class TextPage::FontManager *>`（RTTI）**（構築 `0x577DD9`/`0x5789E6`）。`P+0x0C`(out1)=色正規化ブロックの第2出力=**定数 255.0**（writer `0x592813`、reader `0x578B6A`→`P+0x2C`→`pagecount(0xFEF)`）。`0x5B0E70`=`0xFCB`/5 の水平 5 分割、`0x5BACB0`=`0xFCA`＋累積 offset の行高（HTML 行ループ。`0x5BB127` は `SetFloat`=write）。 |
+
+- 未確認: `0xA68A70` node の `+0x10/+0x14/+0x18`（`NiTList` と不整合）、`P+0x0C` の色成分並び、`0x5B0E70` の 5 分割の意味・所属クラス。
+- precheck OK。`app/` 非接触。
+
+## 追記（2026-12-09）— v786（`0x588C10` の母体クラス）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v786 | `v786_tree_class.md` | `0x588C10`=**基底 `Tile` の非仮想 getter**（`[this+0x18]`=trait リスト head を線形探索し `entry+8` の文字列を返す。不一致時 `0xA2F7EC`＝空文字列）。RTTI: `TileImage`=`0xA69110`（`.?AVTileImage@@`）/ `TileRect`=`0xA69138`（`.?AVTileRect@@`）/ `Tile` 基底=`0xA690E8`（`.?AVTile@@`）。9 `<image>` の親=`<rect>`=`TileRect`（`class_menu.xml:35`/`negotiate_menu.xml:17`）。traps: **COL フィールドは image_base 加算済み VA**（RVA で辿ると外す）。 |
+
+- 陰性: `.rdata` 1466 vtable 走査で `0x588C10`/`0x588BD0` は **0 件**（非仮想基底メソッド）。
+- 未確認: `[+0x10]` の意味、v769 の名 tile（`0x5CCA86`）の具体 vtable、既定空文字列 `0xA2F7EC`。
+- precheck OK。`app/` 非接触。
