@@ -196,8 +196,21 @@
 **2. XML の `user3` 読み 3 サイトの親タイル**（= item/template タイル。scroll ではない）
 - `race_sex_menu.xml:315` `<add src="me()" trait="user3"/>` — 親 = **`race_template_button`**（`race_template_button_layout`, id 101）→ `me()` = **button item tile**。
 - `race_sex_menu.xml:422` `<add src="me()" trait="user3"/>` — 親 = **`race_template_toggle`**（id 102）→ `me()` = **toggle tile**。
-- `race_sex_menu.xml:644` `<user5> <copy src="parent()" trait="user3"/> </user5>` — 親 = **`race_template_slider_bar`**（`race_template_toggle` 内の image）→ `parent()` = **toggle tile**。
-- → 3 サイトとも **item/template タイル**を読む（= `user3` は実効 0）。scroll タイルの step user3 とは**別母集団**（XML 側でも裏取り）。`[確定(XML)]`
+- `race_sex_menu.xml:644` `<user5> <copy src="parent()" trait="user3"/> </user5>` — 親 = **`race_template_slider_bar`**（`<template name="race_template_slider">` :562 の `race_template_slider` rect 内の image :624）→ `parent()` = **`race_template_slider`**（**toggle ではない**）。→ **`:644` は (A) 母集団**（slider の静値 user3 = 0）を読む。
+- **訂正（指摘 A）**: 3 サイトの内訳 = `:315`（button, **(B)**）/ `:422`（toggle, **(B)**）/ **`:644`（slider, (A)）**。→ **2 サイトが (B)、1 サイトが (A)**。「3 サイトとも実効 0」は**誤り**（`:644` は slider の静値 user3）。`[確定(XML)]`
+
+**2b. slider と bar の user3（指摘 B）**
+- `race_template_slider`（rect :563, id 103）: `<user3> 0 </user3>`（:580 静的 "manual set value"）。`race_template_slider_bar`（image :624）: `<user3>` = **step distance**（:638-643、`0.04`/`0.05`）、`<user5>` = `parent().user3` = **slider の user3 = 0**。
+- → **bar の step user3 = 0.04（生きている）**、slider の user3 = 0（静的、C++ は item/template タイルのみ書くので slider は触らない）。**step 0 の実害なし**（bar の step ≠ 0）。`[確定(XML)]`
+
+**C. `0x5C4630` の write は無条件（指摘 C）**
+- `0x5C4630`（`0x5C4630`-`0x5C47F3`）内の `jcc` は **1 件のみ**、write 列（`0x5C472D`-`0x5C476A`）の直前は**直線**（SetFloat 連続）。→ **`user3 := 0` は引数非依存・無条件**。5 caller の引数（`[esi+0x40]`/`[esi+0x44]`/`[esi+0x48]`）は `0x585410(name, arg)` の lookup 用で、書込み条件には使われない。→ 「open で無条件 0」維持。`[確定(アドレス)]`
+
+**D. `add trait="user3"` の評価は残す（指摘 D）**
+- `:315`/`:422` の `<add src="me()" trait="user3"/>` は user3=0 で**加算として無効**だが、port は「**user3 を読んで加算する**」形を保つ（0 決め打ちで式を削らない）。後の改変に耐える。`[確定(XML)]`
+
+**E. (A) の一般化（指摘 E）**
+- `user3 = step` は RaceSex 固有でなく **scroll 系タイルの体系的な慣習**（`vertical_scroll.xml:18` が裏取り）。→ 母集団 (A) = 「**scroll 系 = step（system-wide）**」と一般化する。
 
 **3. slot3(click) と slot11 のフレーム内順序 → 非拘束（open）**
 - slot3（click）= **input 経路**（`0x57F9F0` = Tile::HandleClick）。slot11 = **engine 帯（`0x89`-`0x92`、23 site）**。両者は**別経路**。
