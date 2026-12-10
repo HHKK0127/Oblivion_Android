@@ -1,5 +1,6 @@
 #pragma once
 
+#include <climits>
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -28,7 +29,9 @@ void appendWrappedParagraph(TextRenderer* renderer, const std::string& paragraph
                             float maxWidth, float scale, std::vector<std::string>& out);
 
 // Splits on '\n' and wraps every paragraph. Always returns at least one line.
+// maxLines limits the total line count (canon: the original stops at wraplines 0xFD6 and
+// drops the rest, with no ellipsis); lines beyond it are discarded.
 std::vector<std::string> wrapText(TextRenderer* renderer, const std::string& text,
-                                  float maxWidth, float scale);
+                                  float maxWidth, float scale, int maxLines = INT_MAX);
 
 }  // namespace text_wrap

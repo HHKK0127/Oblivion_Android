@@ -1,6 +1,7 @@
 #include "text_wrap.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include "text_renderer.h"
 
@@ -46,39 +47,66 @@ void appendWrappedParagraph(TextRenderer* renderer, const std::string& paragraph
         return;
     }
 
+    // canon (v721 B-2 / v736): break candidates are ' ' and '~'. A tab advances to the next
+    // 75px stop (0x575F6F) and is never a candidate. Width is accumulated one codepoint at a
+    // time so the tab stop and the candidates share the same cursor.
+    constexpr float kTabStop = 75.0f;
+
     size_t start = 0;
     while (start < count) {
         size_t i = start;
-        size_t lastSpace = std::string::npos;
+        float x = 0.0f;
+        size_t lastCand = std::string::npos;
+        bool lastCandTilde = false;
         while (i < count) {
             const size_t end = (i + 1 < count) ? offsets[i + 1] : paragraph.size();
-            const float width =
-                renderer->getTextWidth(paragraph.substr(offsets[start], end - offsets[start]), scale);
-            if (width > maxWidth && i > start) {
+            const char c = paragraph[offsets[i]];
+            float advance;
+            if (c == '\t') {
+                advance = kTabStop - std::fmod(x, kTabStop);
+            } else {
+                advance = renderer->getTextWidth(
+                    paragraph.substr(offsets[i], end - offsets[i]), scale);
+            }
+            if (x + advance > maxWidth && i > start) {
                 break;
             }
-            if (paragraph[offsets[i]] == ' ') {
-                lastSpace = i;
+            x += advance;
+            if (c == ' ') {
+                lastCand = i;
+                lastCandTilde = false;
+            } else if (c == '~') {
+                lastCand = i;
+                lastCandTilde = true;
             }
             ++i;
         }
 
         if (i >= count) {
-            out.push_back(trimSpaces(paragraph.substr(offsets[start])));
+            std::string tail = paragraph.substr(offsets[start]);
+            // A '~' that never became a break point is an invisible soft hyphen.
+            tail.erase(std::remove(tail.begin(), tail.end(), '~'), tail.end());
+            out.push_back(trimSpaces(tail));
             break;
         }
 
-        const bool breakAtSpace = (lastSpace != std::string::npos && lastSpace > start);
-        size_t cut = breakAtSpace ? lastSpace : i;
-        if (cut <= start) {
-            cut = start + 1;  // single codepoint wider than the wrap width
+        if (lastCand != std::string::npos && lastCand > start) {
+            std::string line = trimSpaces(
+                paragraph.substr(offsets[start], offsets[lastCand] - offsets[start]));
+            line.erase(std::remove(line.begin(), line.end(), '~'), line.end());
+            if (lastCandTilde) line += "-";  // '~' -> "-" at the break (canon: "-\n")
+            out.push_back(line);
+            start = lastCand + 1;
+        } else {
+            // No candidate in range: split between codepoints and append '-' (canon).
+            const size_t hard = (i > start) ? i : start + 1;
+            std::string line = trimSpaces(
+                paragraph.substr(offsets[start], offsets[hard] - offsets[start]));
+            line.erase(std::remove(line.begin(), line.end(), '~'), line.end());
+            line += "-";
+            out.push_back(line);
+            start = hard;
         }
-        out.push_back(trimSpaces(paragraph.substr(offsets[start], offsets[cut] - offsets[start])));
-
-        if (breakAtSpace) {
-            ++cut;  // consume the space we broke on
-        }
-        start = cut;
         while (start < count && paragraph[offsets[start]] == ' ') {
             ++start;
         }
@@ -86,7 +114,7 @@ void appendWrappedParagraph(TextRenderer* renderer, const std::string& paragraph
 }
 
 std::vector<std::string> wrapText(TextRenderer* renderer, const std::string& text,
-                                  float maxWidth, float scale) {
+                                  float maxWidth, float scale, int maxLines) {
     std::vector<std::string> lines;
     if (renderer == nullptr) {
         lines.push_back(trimSpaces(text));
@@ -104,6 +132,11 @@ std::vector<std::string> wrapText(TextRenderer* renderer, const std::string& tex
     }
     if (lines.empty()) {
         lines.push_back(std::string());
+    }
+    // canon B-3: stop at wraplines and drop the rest, with no ellipsis. The line array
+    // equivalent of "trim at the last newline" is resizing to maxLines.
+    if (maxLines > 0 && static_cast<int>(lines.size()) > maxLines) {
+        lines.resize(static_cast<size_t>(maxLines));
     }
     return lines;
 }
