@@ -279,3 +279,12 @@
 - **根拠**: oracle 期待値 104 本を集計。`bt[..]=bhkCollisionObject` を持つファイルで `collision=none` は 0、`rigid_body_index=none` は 0、`bt[..]=bhkRigidBody*` を持つのに `rigid_body=none` も 0。
 - **含意**: 10.0.1.x の prefix 族でも collision object → rigid body の解決は成功しており legacy 読みの穴は無い。`collision=none` は「データが無い」。詳細は `#236` note。
 - **次**: Phase 5（`#246` MAG 実機ログ）。
+
+## 追記（2026-12-10）— #236 Phase 5（#246 MAG 実機ログ・分岐特定）
+
+- **ゲームデータ欠落を解消**: デバイスに ESM が無く chargen が races を見つけられなかったため、`D:\re\Oblivion.esm`（277,504,985 B）を push し `run-as` で `files/data/Oblivion.esm` に配置 → New Game で HUD 到達。
+- **分岐特定**: MAG 押下で `Cast spell button pressed` → `Player equippedSpells count: 0, knownSpells count: 3` → `Opened spell selection panel with 3 spells`。**`renderer.cpp:422` のパネル表示分岐**が走り、`:417` の `playerSpells.empty()` 早期 return は未到達（spells 3 件）。「MAG が何も起きない」は spells を持つプレイヤーでは再現しない。
+- **罠 1（LOGD 抑制）**: デバイス既定ログレベルで `D/` 行が出ない。`setprop log.tag.Renderer DEBUG` / `log.tag.UISystem DEBUG` で初めて見える。以前の「実機ログ未取得」の一因。
+- **罠 2（当たり判定の重なり）**: MAG ボタン矩形 (1764,733)-(1897,866) の左半分は仮想コントローラ右スティック円（中心 (1735,840) 半径 115.6）に覆われ、UISystem 到達前に消費される。`(1885,745)` は円外で届く。
+- **証拠**: `/tmp/opencode/p5/246_mag_onclick.txt` / `26_spellpanel.png`。詳細は `#246` note。
+- **未確認**: 2026-12-08 ビルドでの観測（現 master のビルドでは未確認）。MAG onClick の文字列と分岐順はバイナリ内文字列・ログでソース一致を確認済み。
