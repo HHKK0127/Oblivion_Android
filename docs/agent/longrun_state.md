@@ -297,3 +297,11 @@
 - **tsumugi**: #250（VC 矩形）、#251（#246 本体 RE）、#252（SpellSelect）、#253（HavokMaterial fixture）、#254（bhkPackedNiTriStrips 保留）。#246 に「HUD は HUDMainMenu で Tile→TileMenu→Menu 系譜／blocked_on_RE」note。
 - **A-0 の 3 件**（click 永続化＝menu.user0 が選択 id 保持／user3 retain＝実効 0／last() docs）は canon で解決済み（v820/v800/`ca878e7a`）。
 - **パイロット前提（未決）**: pane は `race_sex_menu.xml:275` に `<user0> 0 </user0>` literal を持ち、canon の `user0 = clicked + user3` は pane で成立しない疑い。式の基数（`:=` か `+=`）はレーン S/X が確認中。**確定までパイロットに入らない**。
+
+## 追記（2026-12-10 夜）— #246 Phase 5 現 master 再確認＋パッチ landing
+
+- **現 master ビルドで Phase 5 再確認**（APK mtime 2026-12-10 19:39:40、install -r、データ保持）。結果は旧ビルドと同一: `Cast spell button pressed` → `Player equippedSpells count: 0, knownSpells count: 3` → `Opened spell selection panel with 3 spells`。**`:422` 到達 / `:417` 未到達**。
+- **`#246` パッチ landing**: `5333edfa` — `renderer.cpp` の MAG onClick から `playerSpells.empty()` 早期 return を削除（1 箇所、4 行）。`git apply --check` → apply → precheck OK。差分は `docs/evidence/246/mag_empty_panel.diff`。**実機未確認**（次ビルドで MAG 0 件時も開くことを確認する）。
+- **RE 起票の重複整理**: RE レーンが #250〜#254 を起票。本セッションの #249（MAG が VC 右スティック円に覆われる）と #250（VC 右スティック矩形を実測に合わせる）は同一欠陥の別面 → 相互に cross-ref note。#249 の実測（MAG 矩形 1764..1897/733..866、円 中心(1735,840) r=115.6、tap (1885,745) のみ到達）を #250 に転記。
+- **端末後始末**: `files/data/Oblivion.esm` と `/sdcard/Download/Oblivion.esm` を削除（`files/data` は空）。`setprop log.tag.Renderer ""` / `log.tag.UISystem ""` で戻し、`svc power stayon false`。**`settings put system screen_off_timeout 1800000` は変更したまま**（元値不明、実害なし）。
+- **罠（記録）**: `pgrep -f 'gradlew.bat assembleDebug'` は監視スクリプト自身のコマンドラインにマッチして永久ループする。ビルド完了待ちは `pgrep` の自己除外、または PID 直指定で行う。
