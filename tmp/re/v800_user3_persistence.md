@@ -245,8 +245,9 @@
 
 ### 追補5（指摘 A〜D、最終）
 
-**A. `0x5C4630`-`0x5C472D` に `jmp`/`loop`/`jecxz` は 0 件 → C 完全に閉じる**
-- `awk '/^ *5c4630:/{f=1} f{print} f&&/^ *5c472d:/{exit}'` の `grep -cE "\bjmp |\bloop |\bjecxz "` = **0**。write 列（`0x5C472D`-`0x5C476A`）へ**後方から飛び込む経路は無い**（唯一の jcc `0x5C47A8` も write 列の後方）。→ `user3 := 0` は**無条件**、C は skip 不能。`[確定(アドレス)]`
+**A. `0x5C4630`-`0x5C472D` に分岐・早期 return は 0 件 → C 完全に閉じる**
+- 広い正規表現 `grep -cE "\b(l?jmpq?|loop(e|ne|z|nz)?|jecxz)\b"` = **0**（`ljmp`/`jmpq`/`loop*`/`jecxz` を含む。`\bjmp ` だけでは `jmpq` を落とす）。範囲内 `ret` も `grep -cE "\bret\b"` = **0**。
+- → write 列（`0x5C472D`-`0x5C476A`）へ飛び込む分岐・早期 return は無い（唯一の jcc `0x5C47A8` も write 列の後方）。`user3 := 0` は**無条件**、C は skip 不能。**`[確定(命令)(negative)]`**（条件付きと読む余地なし）。
 
 **B. `bar.user7` の書き手と `slider.user0` の読み手 → L2 後（`user7` の項）**
 - slider rect の `user0 = child(race_template_slider_bar).user7`（`:577`）、bar は `user7` を持たない（user1..6/8/13）。bar の `user7` 相当（現在値）の供給元と slider `user0` の XML consumer が未採取 → **step 0.04 が実際にどこへ流れるか**（位置鎖の成立/不成立）は L2 後の走査項目。`[未確定]`
