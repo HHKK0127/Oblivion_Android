@@ -19,6 +19,16 @@
 
 ---
 
+## L2 適用 landing（2026-12-10）
+
+- **S（`t#235`）**: `454d3c5f` — `renderer.cpp` 単独（3 ハンク、57+/2−）。`Renderer::onTouchEvent` に gesture owner ラッチ（DOWN で panel 矩形/title を判定 → MOVE/UP/CANCEL は保持、UP/CANCEL/BACK で解除）。証拠 `docs/evidence/t235/t235_applied.diff`。ビルド OK（`gradlew.bat assembleDebug` 21m47s）。
+- **`#234⑤`**: `af248175` — `UIDrawHelper::canvasScale(W,H)=min(W/1280,H/960)`（**cap 無し**、非正→`1.0`）を `ui_draw_helper.h/.cpp` に新設、`RaceSexPanel::layoutScale()` を委譲。机上一致 1920×1200→`1.25` / 1280×960→`1.0` / ガード→`1.0`。証拠 `docs/evidence/234/canvasScale_234_5.diff`。ビルド OK（15m13s）。
+- **J**: `16fc1aee` — `loading_screen.cpp`（`render`/`renderSymbol`/`renderProgressBar`/`renderMessage` の 4 サイト）＋ `ui_inventory_panel.cpp`（`onScreenResize` 1 サイト）を `canvasScale` へ。証拠 `docs/evidence/234/j_canvasScale.diff`。ビルド OK（1m57s）。
+- **未確認（実機）**: S の受入 3 点（①押下 marker ②パネル外 title ③owner 一貫）、`#234⑤`/J の実機一致（1920×1200 で `s`==1.25 / 1280×960 で `s`==1.0）。`v784` §3 に従い `pm clear` から既定経路 3 run、`adb shell wm size`＋inset を `docs/evidence/` に残す。ホスト緑を完了と呼ばない。
+- **次**: Part B **D10 先頭**（9-slice UV）→ D1〜D10。
+
+---
+
 # 00_longrun_state — 長時間キュー 再開点（唯一の resume point）
 
 最終更新: 2026-12-09（静的事項フェーズ終了・L2 待ち）。**次に読む者はここから始める。**
