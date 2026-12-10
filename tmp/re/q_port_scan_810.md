@@ -142,3 +142,7 @@
 **判定範囲（「非テスト呼出 0」の根拠）**: `grep -rlnE "Menu(XmlInterpreter|UiBuilder|UiInstantiator)" app/src/main/cpp --include=*.cpp --include=*.h` から `graphify-out/` を除外。ヒットは各クラスの `.cpp/.h` と `tests/menu_xml_tests.cpp` のみ。JNI（`jni_bridge.cpp`/`native_activity.cpp`）参照 0。`CMakeLists.txt` には 3 ファイルとも含まれる（ビルドはされるが未使用）。
 
 **user0 consumer 不在の意味（1 行）**: `menuTrait`/`widgetTrait` の別マップで owner 別義は潰れていないが、tile `user0`（押下インジケータ）の consumer は 0 → **port の表示は `clicked` を見ていない**（未使用）。配線判断の材料。
+
+**`wrapwidth` の id は `0xFD4` で確定（「仮置き」は誤り）**
+- 台帳 v733（`tmp/re/00_numbering_ledger.md`）: trait 名登録器 `0x58A0A0`（登録表 `0x58A1C0..0x58B03A`）で **`0xFD4`=wrapwidth / `0xFD5`=wraplimit / `0xFD6`=wraplines**。`tmp/re/v721_text_draw_canon.md:44` も `0xFD4`(wrapwidth) と明記。
+- → `0xFD4` は**確定**（exe 即値ではなく名前登録表由来の `[確定(命令)]`）。本便 Task 2 の「仮置き」表記を取り下げる。
