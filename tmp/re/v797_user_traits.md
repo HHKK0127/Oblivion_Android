@@ -81,6 +81,10 @@ prefabs/vertical_scroll.xml:26  <user9> 0 </user9>    <!-- Manual step value (mu
 - `prefabs/vertical_scroll.xml:18` `<!-- ... scroll arrow is clicked on, this is how many items it will advance -->`。
 - `container_menu.xml:2165` `<user3> Second Value </user3> <!-- 2nd column value -->` — 一覧の第 2 列。
 - 他: `mode of menu: 0=skills,1=attributes,2=specialization`（chargen/skills_menu.xml:14）。→ scroll step [確定(XML)]
+- **canon 更新（2026-12-10, v800）— `user3` は 2 つの無関係な母集団に割れる**:
+  - **(A) scroll/slider タイル**（`vertical_scroll.xml:18` の step、`race_sex_menu.xml:188` `<user3> 1 </user3>`、`:638-643` slider step）: **XML 静値**で生きている（step distance）。
+  - **(B) item/template タイル**（`race_template_button`/`race_template_toggle`）: `user0 = clicked + user3`（`:315`/`:422`）の **"manual set value"** だが、**C++ が open/refresh で `user3 := 0` を書く**（`0x5C4630`=`race_template_toggle` タイル / `0x5C6EA0`/`0x5C8AF9`/`0x5C2B50`=item タイル。`user3 := -user0` と `:= INT_MIN` は同一基本ブロックで**死書込み**、実効 `0`）。→ **(B) では `user3` は実効 0 の死スロットで `user0 = clicked + user3` は `user0 = clicked` に縮退**。
+  - → port は `user3` を「意味のある状態変数」として実装しない。(A)=静的な step、(B)=実効 0。`[確定(アドレス)]`（詳細 `tmp/re/v800_user3_persistence.md`）
 
 #### user4 — scroll jump（バークリック時の増分）
 - `prefabs/vertical_scroll.xml:19` `<!-- ... scroll bar is clicked on, this is how many items it will advance -->`。

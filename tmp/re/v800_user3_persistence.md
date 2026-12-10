@@ -187,6 +187,29 @@
 
 **4/5（L2 後）**: 4 = MenuRoot の user0 を 2.0 にする writer（未確認）。5 = **「クリック時に menu 側の退避スロットへ保存」は未検証**（`user3` が open で 0 に落ち、`user0 = clicked + user3` だけなら click の効果は残らない。次段で user0 の再計算元を確認する）。
 
+### 追補3（canon 衛生、指摘 1〜4）
+
+**1. `user3` の canon 定義更新**（`v797_user_traits.md` §user3 に反映済）
+- `user3` は 2 母集団: **(A) scroll/slider タイル**（XML 静値の step、生きている）/ **(B) item/template タイル**（C++ が open で `user3 := 0`、`user0 = clicked + user3` は `user0 = clicked` に**縮退**）。
+- → port は `user3` を「意味のある状態変数」として実装しない。
+
+**2. XML の `user3` 読み 3 サイトの親タイル**（= item/template タイル。scroll ではない）
+- `race_sex_menu.xml:315` `<add src="me()" trait="user3"/>` — 親 = **`race_template_button`**（`race_template_button_layout`, id 101）→ `me()` = **button item tile**。
+- `race_sex_menu.xml:422` `<add src="me()" trait="user3"/>` — 親 = **`race_template_toggle`**（id 102）→ `me()` = **toggle tile**。
+- `race_sex_menu.xml:644` `<user5> <copy src="parent()" trait="user3"/> </user5>` — 親 = **`race_template_slider_bar`**（`race_template_toggle` 内の image）→ `parent()` = **toggle tile**。
+- → 3 サイトとも **item/template タイル**を読む（= `user3` は実効 0）。scroll タイルの step user3 とは**別母集団**（XML 側でも裏取り）。`[確定(XML)]`
+
+**3. slot3(click) と slot11 のフレーム内順序 → 非拘束（open）**
+- slot3（click）= **input 経路**（`0x57F9F0` = Tile::HandleClick）。slot11 = **engine 帯（`0x89`-`0x92`、23 site）**。両者は**別経路**。
+- **user3 の実効が常に `:= 0`**（`-user0` は死書込み）なので、frame でも open でも `user0 = clicked` で**同一結果** → **順序は非拘束**。23 site は「slot11 が汎用仮想である」ことの証拠で、周期の証拠ではない。`[部分確定]`（順序は open のまま）
+
+**4. `0xA6D318` の型**
+- `0xA6D318` = **`const char*`**（`.rdata` の文字列 `"race_template_toggle"` の先頭 VA）。**trait id ではない**（trait id は `0xFA8` 級の小整数）。
+- `0x585410(name_ptr, ...)` = **名前でタイルを引く**経路 → **v790 の一般則「消費は (a) 即値 id と (b) 名前解決の 2 経路」の (b) の実例**。`[確定(アドレス)]`
+
+**INT_MIN 3 サイトへの negative 注記**
+- `0x5C8AF9`/`0x5C8BA9`/`0x5C9E25` の `SetFloat(user3, INT_MIN)` は **`[確定(命令)(negative)]`**: 同一基本ブロック内で直後に `[esp+X]`→`0.0` と上書きされ、**実効なし**。「sentinel」に戻さない。
+
 ## 来歴
 
 - ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。
