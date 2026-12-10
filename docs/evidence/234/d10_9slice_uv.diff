@@ -1,0 +1,75 @@
+diff --git a/app/src/main/cpp/ui/ui_draw_helper.cpp b/app/src/main/cpp/ui/ui_draw_helper.cpp
+index 52704e72..aefb42e3 100644
+--- a/app/src/main/cpp/ui/ui_draw_helper.cpp
++++ b/app/src/main/cpp/ui/ui_draw_helper.cpp
+@@ -1,4 +1,5 @@
+ #include "ui_draw_helper.h"
++#include "../engine/texture_loader.h"
+ #include <algorithm>
+ #include <android/log.h>
+ #include <string>
+@@ -33,6 +34,13 @@ void clearUniformLocationCache() {
+     uniformLocationCache().clear();
+ }
+ 
++// UV denominator, faithful to the original filewidth = texW * (zoom/100) / [esi+0x40]:
++// zoom is trait 0xFD2 (default 100.0f; edges leave <zoom> unset) and [esi+0x40] is the
++// TileImage ctor field (0x581882, default 1.0f). Kept as named constants so the full
++// formula is preserved; with the defaults fileScale == 1.0 and filewidth == texW.
++constexpr float kGenericTextureZoom = 100.0f;
++constexpr float kGenericTileScale = 1.0f;
++
+ }  // namespace
+ 
+ GLuint UIDrawHelper::s_colorProgram = 0;
+@@ -474,24 +482,46 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
+     const float bottomSpan = solid * kGenericBottomAxis / kGenericSolidAxis;
+     const float rightSpan = solid * kGenericRightAxis / kGenericSolidAxis;
+ 
++    // Crop sub-rectangle UV (original: u0 = cropx/filewidth, du = width/filewidth,
++    // 0x58F1AC / 0x58F1C6). Each slice in the port is a pre-split tile, so its own
++    // texture is the crop region and filewidth/fileheight are that texture's size. The
++    // original divides by filewidth = texW * (zoom/100) / [esi+0x40] (0x58F092 / 0x58F0BB);
++    // the port keeps those two factors as constants (defaults 100 and 1.0 -> fileScale 1.0).
++    // The length axis samples only the first w/h px and is drawn 1:1, so uMax/vMax is
++    // w/filewidth (or h/fileheight), never 1.0: 0..1 is only right when w == filewidth.
++    // The size comes from TextureLoader's upload-time registry (all slices are loaded
++    // via loadTextureFromAsset); a missing entry falls back to the stretched 0..1 UV.
++    const float fileScale = (kGenericTextureZoom / 100.0f) / kGenericTileScale;
++    auto sliceAxisUV = [&](GLuint tex, float length, bool useWidth) -> float {
++        int tw = 0;
++        int th = 0;
++        if (tex == 0 || !TextureLoader::getTextureSize(tex, tw, th)) return 1.0f;
++        const float fileAxis = static_cast<float>(useWidth ? tw : th) * fileScale;
++        return fileAxis > 0.0f ? length / fileAxis : 1.0f;
++    };
++    const float topU = sliceAxisUV(slices[1], w, true);
++    const float bottomU = sliceAxisUV(slices[2], w, true);
++    const float leftV = sliceAxisUV(slices[3], h, false);
++    const float rightAxisV = sliceAxisUV(slices[4], h, false);
++
+     if (slices[0] != 0) {
+         drawTexturedQuad(x, y, w, h, slices[0], white, screenW, screenH);
+     }
+     if (slices[1] != 0) {
+         drawTexturedQuad(x, y - solid, w, solid, slices[1], white, screenW, screenH,
+-                         0.0f, 0.0f, 1.0f, solidU);
++                         0.0f, 0.0f, topU, solidU);
+     }
+     if (slices[2] != 0) {
+         drawTexturedQuad(x, y + h, w, bottomSpan, slices[2], white, screenW, screenH,
+-                         0.0f, 0.0f, 1.0f, bottomV);
++                         0.0f, 0.0f, bottomU, bottomV);
+     }
+     if (slices[3] != 0) {
+         drawTexturedQuad(x - solid, y, solid, h, slices[3], white, screenW, screenH,
+-                         0.0f, 0.0f, solidU, 1.0f);
++                         0.0f, 0.0f, solidU, leftV);
+     }
+     if (slices[4] != 0) {
+         drawTexturedQuad(x + w, y, rightSpan, h, slices[4], white, screenW, screenH,
+-                         0.0f, 0.0f, rightU, 1.0f);
++                         0.0f, 0.0f, rightU, rightAxisV);
+     }
+     if (slices[5] != 0) {
+         drawTexturedQuad(x - solid, y - solid, solid, solid, slices[5], white, screenW,
