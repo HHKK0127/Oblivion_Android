@@ -367,6 +367,11 @@ public:
             }
             if (call.fn == "last") {
                 // "last()" = the tile declared just before the current one.
+                // NOTE: the original's last() is NOT the last/previous sibling. It resolves
+                //   [[0x5898F0(self)]+0x10] (a menu-axis field; 0x58B84B -> call 0x5898F0 ->
+                //   mov eax,[eax+0x10]). This port returns the PREVIOUS SIBLING instead, so
+                //   the two share a name but not an axis. Do not rely on last() as "sibling"
+                //   if the XML evaluator is wired live; see MENU_XML_INTERPRETER_DESIGN.md.
                 if (!ctx.widget_def) return EvalValue{};
                 const WidgetDef* prev = findPreviousSibling(*ctx.widget_def, ctx);
                 if (!prev) return EvalValue{};

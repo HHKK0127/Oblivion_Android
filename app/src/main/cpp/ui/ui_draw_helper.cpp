@@ -362,6 +362,7 @@ void UIDrawHelper::cleanup() {
     s_initialized = false;
 
     clearUniformLocationCache();
+    warnedTextureIds().clear();
 }
 
 void UIDrawHelper::ensureInit() {
