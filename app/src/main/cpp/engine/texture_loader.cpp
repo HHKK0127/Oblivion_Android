@@ -98,3 +98,8 @@ bool TextureLoader::getTextureSize(GLuint textureId, int& width, int& height) {
     }
     return false;
 }
+
+void TextureLoader::clearCache() {
+    std::lock_guard<std::mutex> lock(s_textureMutex);
+    s_textureSizes.clear();
+}

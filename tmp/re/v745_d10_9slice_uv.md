@@ -373,3 +373,18 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 - **条件 3（`kGenericTileScale` = `[esi+0x40]` の妥当性）**: `[esi+0x40]` は TileImage ctor フィールド（`0x581882`、既定 `1.0f`、`v745` 事実 2）。`generic_background.xml` は `_tile_size=1`（別物＝border 反復長）以外にスケール設定を持たず、`[esi+0x40]` を上書きしない。→ `drawGenericBackground` の全 caller は `generic_background` スライスを使うため、**定数 `1.0f` で現行全 caller に一致**。将来 `[esi+0x40]` を変える caller が出たら引数化が要る（`[部分確定]`）。
 - **条件 4（コンテキストロス/再ロードのキャッシュ失効）**: `TextureLoader::s_textureSizes` を消すのは `TextureLoader::deleteTexture` のみ（`texture_loader.cpp:81-88`）。`AssetManager::reloadAllAssets`→`clearCache`（`asset_manager.cpp:847-852`）は `textureCache` を消すだけで `s_textureSizes` は消さない。→ **失効漏れの余地あり**（ID 再利用時に古い寸法を引く）。ただし各アップロードが自分の寸法を登録し直すため、実害は ID 再利用かつ未 delete のときに限る。`TextureLoader` の context-loss ハンドラの有無は未確認（`[未確定]`、別チケット）。
 - **条件 6（全 caller とテクスチャ取得元）**: `drawGenericBackground` の caller は **15**（`audio_options_ui.cpp:431` / `controls_options_ui.cpp:859` / `gameplay_options_ui.cpp:470` / `options_ui.cpp:267` / `race_sex_panel.cpp:931` / `ui_container_menu.cpp:751,778,899` / `ui_dialogue.cpp:62` / `ui_level_up_menu.cpp:349` / `ui_message_box.cpp:217` / `ui_pause_menu.cpp:240` / `ui_quest_log.cpp:65` / `ui_sleep_wait_menu.cpp:396` / `video_options_ui.cpp:658`）。テクスチャは各 caller が `TextureLoader::loadTextureFromAsset`（または `uiTex` 経由）で読む `generic_background` 9 枚。`[確定(ソース)]`
+
+## 追補 3（条件 1・3・4 の再確認、2026-12-10）
+
+**条件 1（GL 二次手段）は不可能と確定 — 前提の誤り**
+- NDK `GLES3/gl3.h` を直接 grep: `glGetTexLevelParameteriv`=**0 件**、`GL_TEXTURE_WIDTH`=**0 件**（`gl3.h` の `glGetTex*` は `glGetTexParameterfv/iv` のみ）。`GLES3/gl31.h` にのみ 1 件ずつ。
+- **`glGetTexLevelParameteriv` は GLES 3.1 の関数**（ES 3.0 の `gl3.h` に無い）。アプリは **ES 3.0 コンテキスト**（`native_activity.cpp:76 EGL_OPENGL_ES3_BIT` / `:96 EGL_CONTEXT_CLIENT_VERSION, 3`）→ ES 3.0 で ES 3.1 関数は**実行時に未定義**。
+- → 自己宣言でコンパイルを通しても**実機で動かない**（ホストスタブ以前の問題）。GL フォールバックは採用しない。一次=`TextureLoader::getTextureSize`、二次=`0..1`。`[確定(アドレス)]`
+
+**条件 3（15 caller の登録）**
+- 15 caller はすべて `TextureLoader::loadTextureFromAsset`（`uiTex` 経由含む）で generic_background 9 枚を読む。`race_sex_panel` も `race_sex_panel_instantiator.cpp:220` 経由。→ **全件登録済み**。
+- `loadTextureFromAsset` は毎回 `s_textureSizes[id]={w,h}` を**上書き**（`texture_loader.cpp:73`）→ 再アップロードで寸法は更新され、`0..1` は理論上到達しない。`[確定(ソース)]`
+
+**条件 4（失効）**
+- `TextureLoader::clearCache()`（`s_textureSizes.clear()`、mutex 下）を新設。`Renderer::cleanup()`（`renderer.cpp`、`UIDrawHelper::cleanup()` の直後）で呼ぶ。EGL コンテキスト再生成で ID 再利用時に古い寸法を引かない。
+- 二重の安全: `loadTextureFromAsset` が再アップロードで上書きするため、`clearCache` が無くても実害は限定的（ID 再利用かつ未 delete のときのみ）。`[確定(ソース)]`

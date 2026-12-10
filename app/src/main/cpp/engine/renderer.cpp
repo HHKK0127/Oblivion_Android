@@ -8827,6 +8827,9 @@ void Renderer::cleanup() {
 
     // Clean up static UI drawing programs/buffers to prevent stale GL context handles across EGL context recreations
     UIDrawHelper::cleanup();
+    // The GL context is going away: drop the cached texture sizes so a reused texture id
+    // cannot resolve to a stale size after the textures are re-uploaded.
+    TextureLoader::clearCache();
 
     if (mapSystem) {
         mapSystem.reset();

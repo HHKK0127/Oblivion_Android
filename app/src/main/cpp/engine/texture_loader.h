@@ -34,6 +34,12 @@ public:
      */
     static bool getTextureSize(GLuint textureId, int& width, int& height);
 
+    /**
+     * @brief Drop the cached texture sizes. Call when the GL context is (re)created so a
+     *        reused texture id can never resolve to a stale size.
+     */
+    static void clearCache();
+
 private:
     static std::unordered_map<GLuint, std::pair<int, int>> s_textureSizes;
     static std::mutex s_textureMutex;
