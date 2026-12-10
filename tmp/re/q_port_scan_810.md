@@ -130,3 +130,15 @@
 - L2 で XML 評価器を live 配線する前に、(a) `cropoffset*` を `ResolvedWidget`/`MenuUiNode` へ追加、(b) `last()` を原作 `[[0x5898F0(self)]+0x10]` に合わせるか port 独自仕様として明文化、の 2 点を起票候補に。
 - `wraplimit` を port が実装しない方針の明文化（consumer 0 の裏取りは本ファイル）。
 - `Element::user3`（write-only, final 0.0）は canon と実効一致。テスト観測フィールドとして残すか、コメントで「状態変数ではない」と明記するかは人間判断。
+
+## 追補（訂正、2026-12-10）— builder/instantiator は dead、wrapwidth consumer も dead
+
+**訂正: 「唯一の生きた consumer は wrapwidth」は誤り**
+- `MenuUiBuilder` は `MenuUiInstantiator` からのみ呼ばれ、`MenuUiInstantiator` は**非テスト呼出 0**（`tests/` にも参照なし。`ui/menu_ui_instantiator.*` 自身のみ）。
+- `MenuXmlInterpreter` も非テスト呼出 0（`tests/menu_xml_tests.cpp` のみ）。
+- 3 クラスとも `CMakeLists.txt:437-440` でビルド対象だが **live の呼出は 0** → `ui/menu_ui_builder.cpp:128` の `wrapwidth` consumer は **dead code**。
+- → 訂正: **XML パスの trait consumer は全て dead（live 0）**。live な trait 保持は手書きパネル（`ui/race_sex_panel.h:179` の `Element::user3` 等）のみ。「wrapwidth のみ live」は取り下げ。
+
+**判定範囲（「非テスト呼出 0」の根拠）**: `grep -rlnE "Menu(XmlInterpreter|UiBuilder|UiInstantiator)" app/src/main/cpp --include=*.cpp --include=*.h` から `graphify-out/` を除外。ヒットは各クラスの `.cpp/.h` と `tests/menu_xml_tests.cpp` のみ。JNI（`jni_bridge.cpp`/`native_activity.cpp`）参照 0。`CMakeLists.txt` には 3 ファイルとも含まれる（ビルドはされるが未使用）。
+
+**user0 consumer 不在の意味（1 行）**: `menuTrait`/`widgetTrait` の別マップで owner 別義は潰れていないが、tile `user0`（押下インジケータ）の consumer は 0 → **port の表示は `clicked` を見ていない**（未使用）。配線判断の材料。

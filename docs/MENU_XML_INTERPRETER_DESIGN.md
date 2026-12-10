@@ -143,9 +143,11 @@ Oblivion Steam版のメニューXML（`menus\*.xml`）をパース・評価し�
 | `ウィジェット名` | 名前付きウィジェットのtrait | `<copy src="book_prev" trait="clicked"/>` |
 | `child(NAME)` | 直下の子ウィジェットのtrait | `<copy src="child(quantity_scroll)" trait="x"/>` |
 | `sibling(NAME)` | 同じ親を持つ兄弟ウィジェットのtrait | `<copy src="sibling(okay)" trait="y"/>` |
-| `last()` | 同じ親の最後の兄弟ウィジェットのtrait | `<copy src="last()" trait="y"/>` |
+| `last()` | **原作**: `[[0x5898F0(self)]+0x10]`（`0x58B84B`→`call 0x5898F0`→`mov eax,[eax+0x10]`。`0x5898F0` は `[menu+0x44]` を返す。フィールド意味は未確認）。**port**: 直前兄弟。→ **同名で別物（原作は menu 軸、port は兄弟軸）** | `<copy src="last()" trait="y"/>` |
 
-`child()` は直接の子のみ、`sibling()` / `last()` は同じ親の子リストを対象とする。親を持たない（メニュー直下の）ウィジェットでは `sibling()` / `last()` はメニューの直下タイル列を対象とする。
+`child()` は直接の子のみ、`sibling()` は同じ親の子リストを対象とする。親を持たない（メニュー直下の）ウィジェットでは `sibling()` はメニューの直下タイル列を対象とする。
+
+> **`last()` の乖離（2026-12-10, v810）**: 原作の `last()` は「最後の兄弟」ではなく `[[0x5898F0(self)]+0x10]`（menu 軸）を返す。port の実装（`ui/menu_xml_interpreter.cpp:368-374`）は「直前兄弟」で軸が異なる。**同じ名前で別物**を返しているため、評価器を live 配線する場合は原作準拠へ直すか、port 独自仕様として明記するかの判断が要る。本修正は docs のみ、コードは未変更。
 
 ### 3.5 エンティティ・文字列定数
 
