@@ -596,11 +596,7 @@ int RaceSexPanel::hitTest(int x, int y) const {
 }
 
 float RaceSexPanel::layoutScale() const {
-    const float sw = static_cast<float>(screenWidth);
-    const float sh = static_cast<float>(screenHeight);
-    if (sw <= 0.0f || sh <= 0.0f) return 1.0f;
-    const float s = std::min(sw / CANVAS_WIDTH, sh / CANVAS_HEIGHT);
-    return s > 0.0f ? s : 1.0f;
+    return UIDrawHelper::canvasScale(screenWidth, screenHeight);
 }
 
 float RaceSexPanel::canvasOriginX() const {

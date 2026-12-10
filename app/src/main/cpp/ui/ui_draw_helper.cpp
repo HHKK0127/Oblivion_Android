@@ -1,4 +1,5 @@
 #include "ui_draw_helper.h"
+#include <algorithm>
 #include <android/log.h>
 #include <string>
 #include <unordered_map>
@@ -237,6 +238,15 @@ GLuint UIDrawHelper::compileShader(GLenum type, const char* source) {
         return 0;
     }
     return shader;
+}
+
+float UIDrawHelper::canvasScale(int screenW, int screenH) {
+    constexpr float kCanvasW = 1280.0f;
+    constexpr float kCanvasH = 960.0f;
+    if (screenW <= 0 || screenH <= 0) return 1.0f;
+    const float s = std::min(static_cast<float>(screenW) / kCanvasW,
+                             static_cast<float>(screenH) / kCanvasH);
+    return s > 0.0f ? s : 1.0f;
 }
 
 void UIDrawHelper::initialize() {

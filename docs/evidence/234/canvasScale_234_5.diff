@@ -1,0 +1,64 @@
+diff --git a/app/src/main/cpp/ui/race_sex_panel.cpp b/app/src/main/cpp/ui/race_sex_panel.cpp
+index 5ad165c1..0e60e493 100644
+--- a/app/src/main/cpp/ui/race_sex_panel.cpp
++++ b/app/src/main/cpp/ui/race_sex_panel.cpp
+@@ -596,11 +596,7 @@ int RaceSexPanel::hitTest(int x, int y) const {
+ }
+ 
+ float RaceSexPanel::layoutScale() const {
+-    const float sw = static_cast<float>(screenWidth);
+-    const float sh = static_cast<float>(screenHeight);
+-    if (sw <= 0.0f || sh <= 0.0f) return 1.0f;
+-    const float s = std::min(sw / CANVAS_WIDTH, sh / CANVAS_HEIGHT);
+-    return s > 0.0f ? s : 1.0f;
++    return UIDrawHelper::canvasScale(screenWidth, screenHeight);
+ }
+ 
+ float RaceSexPanel::canvasOriginX() const {
+diff --git a/app/src/main/cpp/ui/ui_draw_helper.cpp b/app/src/main/cpp/ui/ui_draw_helper.cpp
+index 3ae2532c..d02d491e 100644
+--- a/app/src/main/cpp/ui/ui_draw_helper.cpp
++++ b/app/src/main/cpp/ui/ui_draw_helper.cpp
+@@ -1,4 +1,5 @@
+ #include "ui_draw_helper.h"
++#include <algorithm>
+ #include <android/log.h>
+ #include <string>
+ #include <unordered_map>
+@@ -239,6 +240,15 @@ GLuint UIDrawHelper::compileShader(GLenum type, const char* source) {
+     return shader;
+ }
+ 
++float UIDrawHelper::canvasScale(int screenW, int screenH) {
++    constexpr float kCanvasW = 1280.0f;
++    constexpr float kCanvasH = 960.0f;
++    if (screenW <= 0 || screenH <= 0) return 1.0f;
++    const float s = std::min(static_cast<float>(screenW) / kCanvasW,
++                             static_cast<float>(screenH) / kCanvasH);
++    return s > 0.0f ? s : 1.0f;
++}
++
+ void UIDrawHelper::initialize() {
+     if (s_initialized) return;
+ 
+diff --git a/app/src/main/cpp/ui/ui_draw_helper.h b/app/src/main/cpp/ui/ui_draw_helper.h
+index efb3c202..a7594201 100644
+--- a/app/src/main/cpp/ui/ui_draw_helper.h
++++ b/app/src/main/cpp/ui/ui_draw_helper.h
+@@ -56,6 +56,16 @@ public:
+                                       float x, float y, float w, float h,
+                                       int screenW, int screenH, float alpha = 1.0f);
+ 
++    /**
++     * @brief Uniform canvas scale for the 1280x960 reference canvas.
++     *
++     * Returns the single multiplier that maps a canvas-space length to device px:
++     *   device = canvas * canvasScale(screenW, screenH)
++     * s = min(screenW / 1280, screenH / 960). A non-positive screenW or screenH
++     * returns 1.0f.
++     */
++    static float canvasScale(int screenW, int screenH);
++
+     /**
+      * @brief Draw border (4-edge quad)
+      */

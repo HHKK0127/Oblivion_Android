@@ -57,6 +57,16 @@ public:
                                       int screenW, int screenH, float alpha = 1.0f);
 
     /**
+     * @brief Uniform canvas scale for the 1280x960 reference canvas.
+     *
+     * Returns the single multiplier that maps a canvas-space length to device px:
+     *   device = canvas * canvasScale(screenW, screenH)
+     * s = min(screenW / 1280, screenH / 960). A non-positive screenW or screenH
+     * returns 1.0f.
+     */
+    static float canvasScale(int screenW, int screenH);
+
+    /**
      * @brief Draw border (4-edge quad)
      */
     static void drawBorder(float x, float y, float w, float h,
