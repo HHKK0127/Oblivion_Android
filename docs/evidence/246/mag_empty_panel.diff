@@ -1,0 +1,14 @@
+--- a/app/src/main/cpp/engine/renderer.cpp
++++ b/app/src/main/cpp/engine/renderer.cpp
+@@ -414,11 +414,6 @@
+                             }
+                         }
+ 
+-                        if (playerSpells.empty()) {
+-                            LOGD("No spells available for player");
+-                            return;
+-                        }
+-
+                         if (spellSelectionPanel) {
+                             spellSelectionPanel->setSpells(playerSpells);
+                             spellSelectionPanel->setVisible(true);
