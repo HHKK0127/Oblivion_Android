@@ -249,3 +249,15 @@
 - **検証**: `cargo test --offline --workspace` 200 passed / 31 suites、`c_abi_check` all assertions passed、`nif_oracle_check` 104 same / 0 diff、rust と orig の dump は 104 本すべて `cmp` 一致。期待値は `dump_orig` で再生成（差分 72 本、32 本は `NiTriStripsData` 無しで不変）。
 - **未確認**: Android 実機ビルドは未実施（ホスト `dump_rust` が `nif_parser.cpp` を含めてコンパイル済みなだけ）。
 - **次**: Phase 2（`parse_shape_at` の未対応 3 型）→ Phase 3（合成バイトの閾値境界）→ Phase 4（legacy 15 本の分類）→ Phase 5（`#246` MAG 実機ログ）。
+
+## 追記（2026-12-10）— #236 Phase 2（bhkTransformShape / bhkMultiSphereShape）
+
+- **landing**: `26c26e85`（push 済み）。`ShapeType` に `Transform = 8` / `MultiSphere = 9` を追記（既存番号不変、`nif_ffi.h` / `nif_types.h` も同番号）。`read_transform_shape` / `read_multi_sphere_shape` を `parse_shape_at` の match に追加。`dump.cpp` に両型の出力分岐、`orig_src` に同リーダー。
+- **bhkTransformShape**: `Shape(Ref) | Material | Radius | Unused 01[8] | Transform(Matrix44=64B)`。10.0.1.x / 10.1.0.x は参照が per-block prefix 語 → `body-4` から読む（`read_mopp_bv_tree_shape` と同型）。Transform 64B は C にフィールドが無いため消費のみ。body = 88B(prefix 族) / 84B(20.0.0.x)。
+- **bhkMultiSphereShape**: `Material(4) | Shape Property(12) | Num Spheres(4) | NiBound[N](center12+radius4)`。centers → `vertices`、最大 NiBound radius → `radius`。nif.xml range 1:8 の外は error。
+- **prefix 族の material 幅**: nif.xml は HavokMaterial の Unknown Int を `until=10.0.1.2` と宣言するが、walker は 10.1.0.106 まで prefix を付け `bhkRigidBody` も余分な語を要求する。bhkTransformShape も prefix 族は material 8B（10.1.0.0 合成で 88B を確認）。
+- **検体**: bhkTransformShape 4 本（handscythe01×8 / oar01×2 / artrapspikepit01 / trigzone02）、bhkMultiSphereShape 1 本（apparatusalembicnovice）。いずれも collision object の shape にはならないため 104 dumps は不変（`nif_oracle_check` 104 same / 0 diff、期待どおり）。
+- **bhkCylinderShape は実装しない**: 検体 0 かつ `walk.rs` に skip 表が無い（リーダーが到達不能・未検証）。合成バイトで walk を通せず実ファイルの陰性対照が取れないため。理由を `#236` に note 済み。
+- **検証**: `cargo test --offline --workspace` 204 passed / 31 suites（`transform_shape_*` 3 経路 + `multi_sphere_*` を追加）、`c_abi_check` all assertions passed、`nif_oracle_check` 104 same / 0 diff、precheck OK。
+- **未確認**: 10.0.2.0 / 10.1.0.x の bhkTransformShape 実ファイル（fixture 0 本）＝合成テストのみ。Android 実機ビルドは未実施。
+- **次**: Phase 3（`bhkPackedNiTriStripsShape` / `bhkMeshShape` 現代レイアウト / `NiTriStripsData` 閾値 64/65 を合成バイトで読ませる）→ Phase 4（legacy 15 本の分類）→ Phase 5（`#246` MAG 実機ログ）。
