@@ -388,3 +388,7 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 **条件 4（失効）**
 - `TextureLoader::clearCache()`（`s_textureSizes.clear()`、mutex 下）を新設。`Renderer::cleanup()`（`renderer.cpp`、`UIDrawHelper::cleanup()` の直後）で呼ぶ。EGL コンテキスト再生成で ID 再利用時に古い寸法を引かない。
 - 二重の安全: `loadTextureFromAsset` が再アップロードで上書きするため、`clearCache` が無くても実害は限定的（ID 再利用かつ未 delete のときのみ）。`[確定(ソース)]`
+
+**条件 1（未登録時の warn）— GL 経路を捨てた今の唯一の検出点**
+- `TextureLoader::getTextureSize` が miss したら `__android_log_print(ANDROID_LOG_WARN, "UIDrawHelper", ...)` を **id ごと 1 回**（`warnedTextureIds()`）。
+- 全 live caller は登録済みなので通常は出ないが、ロード失敗・ID 不一致を無言で 0..1 にせず log に出す。

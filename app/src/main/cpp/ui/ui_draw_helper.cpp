@@ -41,6 +41,14 @@ void clearUniformLocationCache() {
 constexpr float kGenericTextureZoom = 100.0f;
 constexpr float kGenericTileScale = 1.0f;
 
+// Unregistered textures (getTextureSize miss) are a safety net, not an expected path:
+// every live caller loads the 9 slices through TextureLoader. Warn once per id so a
+// mismatched load shows up in the log instead of silently falling back to 0..1.
+std::unordered_map<GLuint, bool>& warnedTextureIds() {
+    static std::unordered_map<GLuint, bool> ids;
+    return ids;
+}
+
 }  // namespace
 
 GLuint UIDrawHelper::s_colorProgram = 0;
@@ -497,6 +505,12 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
         int th = 0;
         if (tex != 0 && TextureLoader::getTextureSize(tex, tw, th)) {
             return static_cast<float>(useWidth ? tw : th);
+        }
+        if (tex != 0 && !warnedTextureIds()[tex]) {
+            warnedTextureIds()[tex] = true;
+            __android_log_print(ANDROID_LOG_WARN, "UIDrawHelper",
+                                "drawGenericBackground: texture %u not registered; UV falls back to 0..1",
+                                tex);
         }
         return 0.0f;  // unknown size -> sliceAxisUV falls back to the stretched 0..1 UV
     };
