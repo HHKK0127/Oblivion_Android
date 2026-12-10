@@ -746,3 +746,13 @@
 - 陰性: slot4=vtable+0x10 を exe 直読で v792 §2.2 と 7/7 一致。clicked 帯（`test ah,0x44`/`jnp`）と本帯（`test ah,0x41`/`jne`）で条件が異なる。実値に `>0`（true/xboxhint/正数）と `<=0`（`-1`×4）が混在＝両分岐が到達可能。
 - 未確認: `&false;`/`&true;`/`&xboxhint;` の float 評価（`&false;`=1 なら「>0」を満たす＝除外にならない）、`this`(`[esi+0x88]`) のクラス名、残りメニューの slot4 id 集合。
 - precheck OK。`app/` 非接触。（サブレーン v798 をメインが landing）
+
+## 追記（2026-12-10）— v800（`user3` の書き手と RaceSex commit）
+
+| 番号 | ファイル | 内容 |
+|---|---|---|
+| v800 | `v800_user3_persistence.md` | **`user3`(0xFB1) の書き手**: XML は静的值のみ（`race_sex_menu.xml:320/433/580` `<user3> 0 </user3>` ＋読み `:315/422/644`、動的書込 0）。**C++ が書く**（`push 0xFB1`=189、`SetFloat`=**131 writer**）。RaceSex 帯の書込は **`user3 := -user0`（`fchs`）＋ `:=0/arg/sentinel` の reset**（`0x5C472D`/`0x5C6F74`/`0x5C2B50`、`0x5C8AF9`=`[0xA6D2D8]`=-2147483648.0）。**`user3 := user0`（正の retain）は 0 件** → 「`user3` 追従で永続化」は確認できず（`[部分確定]`）。トリガ = **item 構築/更新**（`0x5CC107` の 16-item ループ、DOWN/UP ではない）。id `0x62`(`0x5C91E0`)=確定（`0x5C2F20`=sex toggle 経由）。`0x5C28F0` の直接 caller 0。**訂正**: `0x5C30C0` は `0xFDE`(string)、`0x5C2730` は `0xFD3`/`0xFD4`（`0xFD8` ではない）。**port に評価器あり**（`ui/menu_xml_interpreter.{cpp,h}`）＝新規起票不要、`last()` の意味に乖離 1 件。 |
+
+- 陰性: `push 0xFB1` 189 件を call 分類、`user0→user3` は `fchs` 付きのみ、`call 0x5C28F0`=0 件、port 評価器の実体確認。
+- 未確認: click 結果の永続化の実体（menu 側の保持先）、`0x5C28F0` の呼出経路、port の `clicked`/`user3` 配線。
+- precheck OK。`app/` 非接触（読み取りのみ）。

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 57b6fc6618909379e9a1f057a244c10bb7c1c1fd -->
+<!-- hash: 55ed1479bdf0b713dd27c3510e0e29fd5988ae4a -->
 
 ## todo
 
@@ -107,6 +107,7 @@
   > [スコープ 2026-12-09] 「MAG パネルが 0 件でも開く」と「開始呪文を与えて 1 件以上にする」は別の症状・別の修正。前者は開閉経路（playerSpells.empty() 早期 return / spellSelectionPanel null）、後者は呪文付与（ゲームデータ初期化）。一次原因を実機ログで特定するまで、どちらの修正にも入らない。
 - [ ] `    #247` .md\` 869）。→ **除外は効いている**。
   - tmp/re/v766_taskid_manual.md:84
+- [ ] `    #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
 
 ## archived
 
