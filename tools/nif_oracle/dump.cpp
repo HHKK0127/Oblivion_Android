@@ -336,6 +336,41 @@ int main(int argc, char** argv) {
                        sha1_hex(shape.moppData.data(), shape.moppData.size()).c_str());
             } else if (shape.type == CollisionShapeType::TriMesh) {
                 print_strips_shape(parser, shape, "shape");
+            } else if (shape.type == CollisionShapeType::Transform) {
+                // #236: bhkTransformShape is a wrapper. The 4x4 transform has no
+                // C field, so only the wrapped reference and radius are compared.
+                if (shape.childShapeRef == 0xFFFFFFFFu) {
+                    printf("shape child_shape=none");
+                } else {
+                    const std::string type = parser.getBlockTypeName(shape.childShapeRef);
+                    printf("shape child_shape=%u(%s)", shape.childShapeRef,
+                           type.empty() ? "?" : type.c_str());
+                }
+                printf(" radius=%.9g\n", shape.radius);
+            } else if (shape.type == CollisionShapeType::MultiSphere) {
+                // #236: the NiBound centers are exposed through `vertices`, the
+                // largest bound radius through `radius`. Same print rule as the
+                // convex hull: all points up to 32, then first/last 16 plus a
+                // SHA-1 over the whole array.
+                const size_t nv = shape.vertices.size();
+                printf("shape radius=%.9g spheres=%zu\n", shape.radius, nv);
+                const size_t LIMIT = 16;
+                auto emit_spheres = [&](size_t begin, size_t end) {
+                    for (size_t i = begin; i < end; ++i) {
+                        const NIFVector3& v = shape.vertices[i];
+                        printf("  sphere[%zu]=%.9g %.9g %.9g\n", i, v.x, v.y, v.z);
+                    }
+                };
+                if (nv <= 2 * LIMIT) {
+                    emit_spheres(0, nv);
+                } else {
+                    emit_spheres(0, LIMIT);
+                    printf("  spheres_middle=%zu\n", nv - 2 * LIMIT);
+                    emit_spheres(nv - LIMIT, nv);
+                }
+                printf("shape spheres_sha1=%s\n",
+                       sha1_hex(shape.vertices.data(),
+                                shape.vertices.size() * sizeof(NIFVector3)).c_str());
             } else if (shape.type == CollisionShapeType::ConvexHull) {
                 // bhkConvexVerticesShape: vertices (3 values) and planes
                 // (hkVector4: xyz=face normal, w=offset; 4 values). The two arrays

@@ -239,7 +239,12 @@ enum class CollisionShapeType : uint32_t {
     ConvexHull,
     TriMesh,
     MoppBvTree,
-    List
+    List,
+    // #236: appended so the existing numbers stay put; nif_ffi.h carries the
+    // same numbering. Transform = bhkTransformShape, MultiSphere =
+    // bhkMultiSphereShape.
+    Transform,
+    MultiSphere
 };
 
 struct CollisionShape {

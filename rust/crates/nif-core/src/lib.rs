@@ -1810,6 +1810,182 @@ mod tests {
     }
 
     #[test]
+    fn transform_shape_reads_the_ref_from_the_prefix_on_legacy_headers() {
+        // 10.0.1.0 keeps the wrapped shape reference in the per-block prefix and
+        // HavokMaterial's 4-byte Unknown Int in the body: 4 + 8 + 4 + 8 + 64.
+        let header = netimmerse_header(
+            "NetImmerse File Format, Version 10.0.1.0",
+            0x0A00_0100,
+            &["bhkTransformShape"],
+            &[0],
+        );
+        let mut body = 0u32.to_le_bytes().to_vec(); // prefix: the Shape reference
+        body.extend_from_slice(&[0u8; 8]); // HavokMaterial
+        body.extend_from_slice(&0.25f32.to_le_bytes()); // Radius
+        body.extend_from_slice(&[0u8; 8]); // Unused 01
+        body.extend_from_slice(&[0u8; 64]); // Transform
+        assert_eq!(body.len(), 88);
+
+        let mut built = Built::with_header(header);
+        built.block(body);
+        let (bytes, blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(parser.block_body_end(0) - parser.block_body_offset(0), 88);
+        assert_eq!(blocks[0].1 - blocks[0].0, 88);
+
+        let mut reader = super::block::BlockReader::new(
+            &parser.data,
+            &parser.header,
+            &parser.walk,
+            &parser.nodes,
+        );
+        let (shape, complete) = reader.parse_shape_at(0).expect("block 0 is a transform shape");
+        assert!(complete);
+        assert_eq!(shape.shape_type, ShapeType::Transform);
+        assert_eq!(shape.child_shape_ref, 0);
+        assert_eq!(shape.radius, 0.25);
+    }
+
+    #[test]
+    fn transform_shape_keeps_the_prefix_material_width_on_10_1_0_x() {
+        // 10.1.0.x is still a prefix family: the walker steps over the leading
+        // word (the Shape reference) and the body keeps the 8-byte material,
+        // so the block measures 88 bytes like 10.0.1.x.
+        let header = netimmerse_header(
+            "NetImmerse File Format, Version 10.1.0.0",
+            0x0A01_0000,
+            &["bhkTransformShape"],
+            &[0],
+        );
+        let mut body = 7u32.to_le_bytes().to_vec(); // prefix: the Shape reference
+        body.extend_from_slice(&[0u8; 8]); // HavokMaterial
+        body.extend_from_slice(&0.75f32.to_le_bytes()); // Radius
+        body.extend_from_slice(&[0u8; 8]); // Unused 01
+        body.extend_from_slice(&[0u8; 64]); // Transform
+        assert_eq!(body.len(), 88);
+
+        let mut built = Built::with_header(header);
+        built.block(body);
+        let (bytes, blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(parser.block_body_end(0) - parser.block_body_offset(0), 88);
+        assert_eq!(blocks[0].1 - blocks[0].0, 88);
+
+        let mut reader = super::block::BlockReader::new(
+            &parser.data,
+            &parser.header,
+            &parser.walk,
+            &parser.nodes,
+        );
+        let (shape, complete) = reader.parse_shape_at(0).expect("block 0 is a transform shape");
+        assert!(complete);
+        assert_eq!(shape.shape_type, ShapeType::Transform);
+        assert_eq!(shape.child_shape_ref, 7);
+        assert_eq!(shape.radius, 0.75);
+    }
+
+    #[test]
+    fn transform_shape_reads_the_ref_inline_on_modern_headers() {
+        // 20.0.0.x has no prefix and a 4-byte HavokMaterial: 4 + 4 + 4 + 8 + 64.
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.5",
+            0x1400_0005,
+            11,
+            11,
+            &["bhkTransformShape"],
+            &[0],
+        );
+        let mut body = 3u32.to_le_bytes().to_vec(); // Shape reference
+        body.extend_from_slice(&[0u8; 4]); // Material
+        body.extend_from_slice(&0.5f32.to_le_bytes()); // Radius
+        body.extend_from_slice(&[0u8; 8]); // Unused 01
+        body.extend_from_slice(&[0u8; 64]); // Transform
+        assert_eq!(body.len(), 84);
+
+        let mut built = Built::with_header(header);
+        built.block(body);
+        let (bytes, _blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        let mut reader = super::block::BlockReader::new(
+            &parser.data,
+            &parser.header,
+            &parser.walk,
+            &parser.nodes,
+        );
+        let (shape, complete) = reader.parse_shape_at(0).expect("block 0 is a transform shape");
+        assert!(complete);
+        assert_eq!(shape.shape_type, ShapeType::Transform);
+        assert_eq!(shape.child_shape_ref, 3);
+        assert_eq!(shape.radius, 0.5);
+    }
+
+    #[test]
+    fn multi_sphere_shape_keeps_every_bound_center_and_the_largest_radius() {
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.5",
+            0x1400_0005,
+            11,
+            11,
+            &["bhkMultiSphereShape"],
+            &[0],
+        );
+        let mut body = Vec::new();
+        push_u32(&mut body, 0); // Material
+        body.extend_from_slice(&[0u8; 12]); // Shape Property
+        push_u32(&mut body, 2); // Num Spheres
+        for (center, radius) in [
+            ([1.0f32, 2.0, 3.0], 0.5f32),
+            ([4.0f32, 5.0, 6.0], 0.75f32),
+        ] {
+            for value in center {
+                push_f32(&mut body, value);
+            }
+            push_f32(&mut body, radius);
+        }
+        assert_eq!(body.len(), 52);
+
+        let mut built = Built::with_header(header);
+        built.block(body);
+        let (bytes, _blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        let mut reader = super::block::BlockReader::new(
+            &parser.data,
+            &parser.header,
+            &parser.walk,
+            &parser.nodes,
+        );
+        let (shape, complete) = reader
+            .parse_shape_at(0)
+            .expect("block 0 is a multi sphere shape");
+        assert!(complete);
+        assert_eq!(shape.shape_type, ShapeType::MultiSphere);
+        assert_eq!(shape.radius, 0.75);
+        assert_eq!(
+            shape.vertices,
+            vec![
+                Vector3 {
+                    x: 1.0,
+                    y: 2.0,
+                    z: 3.0
+                },
+                Vector3 {
+                    x: 4.0,
+                    y: 5.0,
+                    z: 6.0
+                }
+            ]
+        );
+    }
+
+    #[test]
     fn strip_expansion_winds_every_other_triangle_backwards() {
         let mut triangles = Vec::new();
         super::geometry::append_strip_triangles(&[10, 11, 12, 13, 14], &[5], &mut triangles);

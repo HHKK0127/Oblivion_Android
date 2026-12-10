@@ -44,6 +44,8 @@ const MAX_STRIPS_DATA: u32 = 4096;
 const MAX_SHAPE_FILTERS: u32 = 4096;
 const MAX_LIST_SUB_SHAPES: u32 = 4096;
 const MAX_MOPP_DATA_SIZE: u32 = 1 << 20;
+/// nif.xml declares `Num Spheres` as `range="1:8"`.
+const MAX_MULTI_SPHERES: u32 = 8;
 // Animation limits — the same two values `nif_parser.cpp` keeps for the
 // controller manager and sequence readers that moved here.
 const MAX_CONTROLLER_SEQUENCES: u32 = 4096;
@@ -136,6 +138,14 @@ pub enum ShapeType {
     TriMesh = 5,
     MoppBvTree = 6,
     List = 7,
+    /// bhkTransformShape: a shape reference plus a 4x4 transform. The C schema
+    /// has no transform field, so only `radius` and `child_shape_ref` are
+    /// exposed; the 64 transform bytes are consumed so the extent still matches
+    /// what the walker measured.
+    Transform = 8,
+    /// bhkMultiSphereShape: the NiBound centers go to `vertices` and the
+    /// largest NiBound radius to `radius`.
+    MultiSphere = 9,
 }
 
 /// A decoded Havok shape. Which fields are populated depends on `shape_type`;
@@ -889,6 +899,8 @@ impl<'a> BlockReader<'a> {
             "bhkMoppBvTreeShape" => self.read_mopp_bv_tree_shape(),
             "bhkListShape" => self.read_list_shape(),
             "bhkMeshShape" => self.read_mesh_shape(),
+            "bhkTransformShape" => self.read_transform_shape(),
+            "bhkMultiSphereShape" => self.read_multi_sphere_shape(),
             _ => {
                 // Unsupported shape type: the original reports failure here.
                 self.r.set_error();
@@ -1219,6 +1231,86 @@ impl<'a> BlockReader<'a> {
             shape.strips_data_refs.push(self.r.u32());
         }
         shape
+    }
+
+    /// bhkTransformShape: Shape | Material | Radius | Unused 01[8] |
+    /// Transform(Matrix44).
+    ///
+    /// Meshes from the 10.0.1.x and 10.1.0.x lines treat each block's first
+    /// word as a prefix that `locate` already stepped over; for this type that
+    /// word is the Shape reference, so it is read back from just before the
+    /// body (the same rule `bhkMoppBvTreeShape` follows). 20.0.0.x has no
+    /// prefix and the reference is the first body word.
+    ///
+    /// nif.xml drops HavokMaterial's `Unknown Int` after 10.0.1.2, but the
+    /// walker prefixes every block through 10.1.0.106 and the corpus needs the
+    /// extra word on `bhkRigidBody` there too, so the whole prefix family keeps
+    /// the 8-byte material and the body measures 88 bytes: oar01 (10.0.1.0) is
+    /// 88, trigzone02 (10.0.2.0) and artrapspikepit01 (20.0.0.4) are 84.
+    fn read_transform_shape(&mut self) -> CollisionShape {
+        let prefix =
+            block_body_prefix(self.header.version, self.walk.block_prefix, "bhkTransformShape");
+        let child_shape_ref = if prefix == 0 {
+            self.r.u32()
+        } else {
+            let body = self.r.pos();
+            self.r.set_pos(body.saturating_sub(prefix as usize));
+            let child = self.r.u32();
+            self.r.set_pos(body);
+            child
+        };
+        let material_size = if prefix > 0 { 8 } else { 4 };
+        self.r.skip(material_size); // HavokMaterial
+        let radius = self.r.f32();
+        self.r.skip(8); // Unused 01
+        self.r.skip(64); // Transform: Matrix44 has no field in the C schema
+        if self.r.has_error() {
+            return CollisionShape::default();
+        }
+        CollisionShape {
+            shape_type: ShapeType::Transform,
+            radius,
+            child_shape_ref,
+            ..CollisionShape::default()
+        }
+    }
+
+    /// bhkMultiSphereShape: Material | Shape Property(12) | Num Spheres |
+    /// Spheres (NiBound: center(12) + radius(4) each).
+    ///
+    /// The C schema has one radius and one vertex array, so the sphere centers
+    /// are exposed through `vertices` and the largest bound radius through
+    /// `radius`. nif.xml caps the count at 8; a larger count is treated as a
+    /// corrupt read instead of driving a huge loop.
+    fn read_multi_sphere_shape(&mut self) -> CollisionShape {
+        self.r.skip(4); // Material
+        self.r.skip(12); // Shape Property (bhkWorldObjCInfoProperty)
+        let num_spheres = self.r.u32();
+        if self.r.has_error() {
+            return CollisionShape::default();
+        }
+        if num_spheres == 0 || num_spheres > MAX_MULTI_SPHERES {
+            self.r.set_error();
+            return CollisionShape::default();
+        }
+        let mut vertices = Vec::with_capacity(num_spheres as usize);
+        let mut radius = 0.0f32;
+        for _ in 0..num_spheres {
+            vertices.push(self.vector3());
+            let bound_radius = self.r.f32();
+            if bound_radius > radius {
+                radius = bound_radius;
+            }
+        }
+        if self.r.has_error() {
+            return CollisionShape::default();
+        }
+        CollisionShape {
+            shape_type: ShapeType::MultiSphere,
+            radius,
+            vertices,
+            ..CollisionShape::default()
+        }
     }
 
     // -----------------------------------------------------------------

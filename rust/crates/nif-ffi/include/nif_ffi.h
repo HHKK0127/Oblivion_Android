@@ -226,8 +226,8 @@ typedef struct nif_rigid_body {
 } nif_rigid_body;
 
 /* One decoded Havok shape. `type` carries the CollisionShapeType numbering
- * (None = 0 .. List = 7) and which of the payloads is populated follows it;
- * the reference arrays are block table indices for the caller to follow. */
+ * (None = 0 .. MultiSphere = 9) and which of the payloads is populated follows
+ * it; the reference arrays are block table indices for the caller to follow. */
 typedef struct nif_shape {
     uint32_t type;
     float center[3];
