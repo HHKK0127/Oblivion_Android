@@ -261,3 +261,30 @@
 ## 来歴
 
 - ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。
+
+## 追補6（lane S/X の確定、2026-12-10）— `user0` は `+=`、`0x5B6CC4` は MapMenu
+
+**1. `user0` の再計算は `+=`（基数＝現在値）。`:= clicked + user3`（基数 0）は誤り**
+- 評価器 acc は `Tile::Value::number(+0x04)`。`0x58BEE0` 冒頭 `0x58BF74 fld [esi+4]`（現在値）を基数に畳み、`0x58CA34 fstp [esi+4]` で書戻す → **`user0_new = max(user0_old + clicked + user3, 0)`**。
+- 根拠 XML: button 行 `race_sex_menu.xml:313-317` = `<add me().clicked/> <add me().user3/> <max>0</max>`。`clicked` は 1 パルスで index が 1 進む。
+- → canon の `user0 = clicked + user3` は「**`+=`（base=現在値）**」に訂正。`docs/chargen_ui_spec.md:546-547` と port `menu_xml_interpreter.cpp` の zero-seed（L224/268）が要確認。
+
+**2. `0x5B6CC4` は scroll ではない — MapMenu slot4（マップアイコン click）**
+- `0x5B6C90` = 関数 head、vtable `0xA6CC9C` slot4、RTTI `.?AVMapMenu@@`。caller = `0x57FC0A call [vtable+0x10]`、id = `ftol(GetFloat(menu,0xFA8))`。
+- `0x2B`(43) = `map_menu.xml` の `map_world_icon` の `<id>43</id>`（**入力イベントコードではなくタイル id**）。
+- 効果: `user7=100.0`、`this.[+0x5c]` に絶対 depth/x/y 複写、`string←user4`、`visible=2.0`。`push 0xFE1`(clicked)=0・`push 0xFB7`(user9)=0。
+- → **R の「scroll タイル／関数 `0x5B6040`」は誤帰属**（`0x5B6040` dword=0 件）。スクロールは別途。
+
+**3. pane の `user0` と `<visible>`**
+- pane `:275` は `<user0> 0 </user0>`（literal）。builder `0x5C4340` が `pane.id := index`（`0x5C43F5`）と `pane.user0 := index`（`0x5C4435`）を**両方**書く。
+- `<visible>`（`:250-253`）= `me.user0 == RaceSexMenu.user0`。C++ `0x5C6483-8A` は `GetFloat(menu.[+4],0xFAE) vs GetFloat(pane,0xFA8)` = **`menu.user0 == pane.id`**（builder が両方 index にするので等価）。周期 = `menu.user0 != user10(0xFB8)` の**変化時のみ**（`0x5C9B0C`）。
+- falsy は fade `0x57EA20` と hit-test `0x581390` の**両方**が消費（描画スキップ＋ヒット除外。極性の厳密値は未確認）。
+- → pane の `user0` は「static 0」ではなく、**builder が index を書く**（S の「static 0」は初期値のみ）。
+
+**4. `RaceSexMenu.user0` = 現在ページ id**
+- `0x5C3110` = `__thiscall ret 8`、名前(BSString)→`0x98539F`(strcmp) で section tile を返す（`sMain→[this+0x40]`）。`.id(0xFA8)`=section の `<id>`。
+- `0x5CBBAE` = `SetFloat(menu root, user0, GetSectionTile("sMain").id)`。
+
+**5. user trait は user7 だけでなく全 user0..13 に engine writer**
+- census: user0..user13 すべてに SetFloat writer（user3=127 / user7=24 / user9=139）。`0xFB1..0xFBB` = user3..user13（従来の「user1..9」前提を訂正）。
+- → 「user7 絶対 read-only」は誤り。read-only 記述は trait ごとに再点検。
