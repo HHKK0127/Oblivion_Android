@@ -99,7 +99,7 @@
 ### A. HEAD の矛盾（解消）
 
 - `git merge-base --is-ancestor 7203bb9c b887d2ff` = **YES**（`7203bb9c` は `b887d2ff` の**祖先**）。`git branch --contains 7203bb9c`/`b887d2ff` とも `* master`、`git worktree list` の master worktree は `b887d2ff`。
-- → **矛盾なし**。`7203bb9c`（実装セッションの #236 ゲート）は v800 より**前**に入っていた。`HEAD==origin==b887d2ff` は我々の worktree（master）の等式として正しい。`[確定]`
+- → **矛盾なし**。`7203bb9c`（実装セッションの #236 ゲート）は **`b887d2ff` の landing 時点で既に履歴内**（=祖先）にあった。新規事象ではない。`HEAD==origin==b887d2ff` は我々の worktree（master）の等式として正しい。`[確定]`
 
 ### B. `0x5CC107` の発火頻度（本件の核心）
 
@@ -135,6 +135,37 @@
 - exe 全体で LE 絶対 `F0 28 5C 00` を検索 → **0 件**（`0x5C28F0` を指す dword が vtable/関数ポインタ表にも無い）。
 - → `[確定(アドレス)(negative)]` を**維持**（direct-only ではなくデータ出現 0 を確認）。
 - 参考: `0x5CA010`/`0x5C4630`/`0x5C6EA0`/`0x57B7E0`/`0x66EAF0` も LE 出現 **0**（direct 呼出のみ）。
+
+### 追補（指摘 1〜7）
+
+**1. B の残り（caller 実アドレス＋dispatch 到達）**
+- `0x5C4630`（func `0x5C4630`-`0x5C47F3`）の caller = `0x5CA53A`/`0x5CA5C9`/`0x5CA5EB`/`0x5CA652`/`0x5CA674` — **すべて `0x5CA010`（0x5CA010-0x5CC1CA）内**。
+- `0x5C6EA0`（func `0x5C6EA0`-`0x5C7061`）の caller = `0x5CBC9F`（**`0x5CA010` 内**）/ `0x5CDBDD`（func `0x5CDA30`-`0x5CDEEA`）。
+- `0x5CDA30` ← `0x5CE2B4`（func `0x5CDEF0`-`0x5CE561`）← `0x5CE613`（**`0x5CE570` = RaceSexMenu vtable slot11 内**）。
+- **click dispatch（slot3 = `0x5CC200`-`0x5CDA23`）は `0x5C4630`/`0x5C6EA0` を call しない**（dispatch 範囲からの直接 caller = **0**）。
+- → **`user3 := -user0` は click dispatch 配下にない**。到達元 = `0x5CA010`（open/build）と **RaceSexMenu slot11（`0x5CE570`）**。→ B の結論（**open/refresh 時**）を維持。`[部分確定]`（slot11 の呼出周期は未確定）
+
+**2. `0x57B7E0` の `[+0x68].user0 == 2.0`**
+- `0x57B7E0` の `0x582160(0,1)` = **manager singleton**（`0xB3A6E0`、`0x582160` 先頭 `mov eax,ds:0xb3a6e0`）。その `[+0x68]` = **MenuRoot**（v796: `screen()` = `[manager+0x68]`、名前 `MenuRoot`）。
+- → `user0==2.0` は **MenuRoot の user0**（別オブジェクト）。race item の user0（index）とは**別オブジェクトの同 trait ID**。→ 「同一スロット」ではない。`[部分確定]`
+
+**3. INT_MIN の clamp 読み（否定）**
+- INT_MIN（`[0xA6D2D8]`）を積む 3 サイト（`0x5C8AF9`/`0x5C8BA9`/`0x5C9E25`）はいずれも **`user3 := INT_MIN` → `user3 := [esp+X]` → `user3 := 0.0`**（`fldz`）の 3 連続 SetFloat。**間に clamp 命令なし**。
+- → INT_MIN は**直後に上書き**され（net = 0.0）、clamp 用の確定値ではない。→ 「clamp 用の負値」読みは**支持されない**。`[部分確定]`（transient の意図は未確定）
+
+**4. D の関数スコープ再走査**
+- `GetFloat(0xFAE)` と `SetFloat(0xFB1)` が**同一関数に共存**する関数 = **44**。うち **`user0` 読 → 8 命令以内に `user3` 書 の直接ペア = 3（すべて `fchs`）**（`0x5C2B55→0x5C2B67` / `0x5C472D→0x5C473F` / `0x5C6F74→0x5C6F86`）。
+- → 44 は「同関数で両 trait を使う」だけ。直接ペアは 3 のまま → **retain 0 の結論を維持**。
+
+**5. D と E の突合（1 文）**
+- **帯外 writer 80 のうち `GetFloat(0xFAE)` 由来は 0**（直接ペア 3 = 帯内 2 ＋ 帯外 1=`0x5C2B67`。これは `fchs` で retain でない）。→ 帯外 80 は `user0` 以外の源から書いており、D と両立する。
+
+**6. A の文言**（上で訂正済）: `7203bb9c` は `b887d2ff` の **landing 時点で既に履歴内**（祖先）。新規事象ではない。
+
+**7. F の陽性対照（差し替え）**
+- LE 絶対検索の陽性対照: **`0x5CC200` → 1 件**（`0x66C598` = RaceSexMenu vtable slot3 の格納）、**`0x595FC0` → 1 件**（`0x66A540` = BookMenu vtable slot3）。→ **検索器は vtable スロット値を検出できる**（陽性成立）。
+- `0x5C28F0` → **0 件**（`0x5CA010`/`0x5C4630`/`0x5C6EA0`/`0x5CDA30`/`0x5CDEF0` も 0）。
+- **negative の前提**: computed call（`call [base+idx*4]`）でも base が静的なら格納は `.rdata` に残る → データ出現 0 は「vtable/関数ポインタ表に無い」の証拠になる。`[確定(アドレス)(negative)]` 維持。
 
 ## 来歴
 
