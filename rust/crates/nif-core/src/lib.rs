@@ -1809,6 +1809,136 @@ mod tests {
         assert!(parser.parse_tri_strips_data(1).is_none());
     }
 
+    /// hkPackedNiTriStripsData body (20.0.0.5): Num Triangles, the triangles
+    /// (Triangle = 3 u16 + Welding Info u16 + the 12-byte normal nif.xml drops
+    /// after 20.0.0.5), Num Vertices and the vertices. Two triangles and four
+    /// vertices measure 96 bytes, matching the walker's Shivering Isles note.
+    fn hk_packed_ni_tri_strips_data() -> Vec<u8> {
+        let mut body = Vec::new();
+        push_u32(&mut body, 2); // Num Triangles
+        for _ in 0..2 {
+            for corner in [0u16, 1, 2] {
+                push_u16(&mut body, corner);
+            }
+            push_u16(&mut body, 0); // Welding Info
+            body.extend_from_slice(&[0u8; 12]); // Triangle normal
+        }
+        push_u32(&mut body, 4); // Num Vertices
+        for vertex in [
+            [0.0f32, 0.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [1.0, 1.0, 0.0],
+            [0.0, 1.0, 0.0],
+        ] {
+            for value in vertex {
+                push_f32(&mut body, value);
+            }
+        }
+        body
+    }
+
+    /// bhkPackedNiTriStripsShape body (20.0.0.5): Num Sub Shapes, the
+    /// hkSubPartData records, User Data, Unused 01, Radius, Unused 02, Scale,
+    /// Radius Copy, Scale Copy and the Data reference. One sub shape measures
+    /// 70 bytes, matching the walker's Shivering Isles note.
+    fn bhk_packed_ni_tri_strips_shape(data_ref: u32) -> Vec<u8> {
+        let mut body = Vec::new();
+        push_u16(&mut body, 1); // Num Sub Shapes
+        body.extend_from_slice(&[0u8; 12]); // hkSubPartData[0]
+        push_u32(&mut body, 0); // User Data
+        body.extend_from_slice(&[0u8; 4]); // Unused 01
+        push_f32(&mut body, 0.1); // Radius
+        body.extend_from_slice(&[0u8; 4]); // Unused 02
+        body.extend_from_slice(&[0u8; 16]); // Scale
+        push_f32(&mut body, 0.1); // Radius Copy
+        body.extend_from_slice(&[0u8; 16]); // Scale Copy
+        push_u32(&mut body, data_ref); // Data
+        body
+    }
+
+    #[test]
+    fn packed_ni_tri_strips_blocks_walk_but_their_shape_is_not_read() {
+        // No shipped fixture carries these blocks, so the walker's measured
+        // sizes (ruinsonroomfloora01, Shivering Isles 20.0.0.5) are pinned with
+        // synthetic bytes. The original reader only measures them and refuses
+        // the shape read, so the Rust reader must fail the same way.
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.5",
+            0x1400_0005,
+            11,
+            11,
+            &["hkPackedNiTriStripsData", "bhkPackedNiTriStripsShape"],
+            &[0, 1],
+        );
+        let mut built = Built::with_header(header);
+        built.block(hk_packed_ni_tri_strips_data());
+        built.block(bhk_packed_ni_tri_strips_shape(0));
+        let (bytes, blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(parser.block_body_end(0) - parser.block_body_offset(0), 96);
+        assert_eq!(blocks[0].1 - blocks[0].0, 96);
+        assert_eq!(parser.block_body_end(1) - parser.block_body_offset(1), 70);
+        assert_eq!(blocks[1].1 - blocks[1].0, 70);
+
+        let mut reader = super::block::BlockReader::new(
+            &parser.data,
+            &parser.header,
+            &parser.walk,
+            &parser.nodes,
+        );
+        let (shape, complete) = reader
+            .parse_shape_at(1)
+            .expect("the block name is still found");
+        assert!(!complete, "the packed shape has no reader on either side");
+        assert_eq!(shape.shape_type, ShapeType::None);
+    }
+
+    #[test]
+    fn tri_strips_data_keeps_the_sixty_four_and_sixty_five_element_arrays() {
+        // The oracle's window is 64: at or below it every element is printed,
+        // above it only the first and last 16 plus a SHA-1. Both sides share the
+        // window, so the boundary is really about the reader keeping the arrays
+        // whole — pin it on either side of 64.
+        for count in [64usize, 65usize] {
+            let vertices: Vec<[f32; 3]> = (0..count)
+                .map(|i| [i as f32, (i * 2) as f32, 0.0])
+                .collect();
+            let points: Vec<u16> = (0..count as u16).collect();
+            let header = gamebryo_header(
+                "Gamebryo File Format, Version 20.0.0.5",
+                0x1400_0005,
+                11,
+                11,
+                &["NiTriStripsData"],
+                &[0],
+            );
+            let body = strips_data_body(
+                &vertices,
+                None,
+                &[count as u16],
+                &points,
+                count as u16 - 2,
+            );
+            let mut built = Built::with_header(header);
+            built.block(body);
+            let (bytes, _ranges) = built.trailer(&[0]);
+
+            let parser = parse(&bytes);
+            assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+            let data = parser
+                .parse_tri_strips_data(0)
+                .expect("the block is a NiTriStripsData");
+            assert_eq!(data.vertex_count, count as u32);
+            assert_eq!(data.vertices.len(), count);
+            assert_eq!(data.strip_lengths, vec![count as u16]);
+            assert_eq!(data.strip_points.len(), count);
+            assert_eq!(data.strip_points[0], 0);
+            assert_eq!(data.strip_points[count - 1], count as u16 - 1);
+        }
+    }
+
     #[test]
     fn transform_shape_reads_the_ref_from_the_prefix_on_legacy_headers() {
         // 10.0.1.0 keeps the wrapped shape reference in the per-block prefix and
