@@ -288,3 +288,12 @@
 - **罠 2（当たり判定の重なり）**: MAG ボタン矩形 (1764,733)-(1897,866) の左半分は仮想コントローラ右スティック円（中心 (1735,840) 半径 115.6）に覆われ、UISystem 到達前に消費される。`(1885,745)` は円外で届く。
 - **証拠**: `/tmp/opencode/p5/246_mag_onclick.txt` / `26_spellpanel.png`。詳細は `#246` note。
 - **未確認**: 2026-12-08 ビルドでの観測（現 master のビルドでは未確認）。MAG onClick の文字列と分岐順はバイナリ内文字列・ログでソース一致を確認済み。
+
+## 追記（2026-12-10 後半）— Part B 進行・並行レーン・起票
+
+- **Part B D1/D2/D4/D5**: `90e47b38` — `text_wrap.cpp` に `~` 候補（折返しで `-`、非折返しは不可視）、候補なしの `-` 挿入、`wrapText` の `maxLines`（wraplines 停止・超過破棄）、タブ 75px ストップ（1 codepoint ずつ積算）。ビルド OK（4m12s）／ホストテスト ALL GREEN。
+- **D10 条件 1〜6 完了**: `cbfac3ca`（item4 clearCache）／`6c8e32a4`（item1 warn）／`6aed94b6`（last コメント＋warn クリア）／`b30436ac`（wrapwidth 0xFD4 確定）／`ca878e7a`（last() docs）。GL フォールバックは `glGetTexLevelParameteriv` が **GLES 3.1**（アプリは ES 3.0）のため不採用 → `TextureLoader::getTextureSize`＋`0..1`＋warn。
+- **並行レーン**: Q=`a2a6a03d`（XML 評価器スタックは live 未配線・全 dead）、R=`9fb99567`（user0 writer 5 site・2.0 単一 site・id 3 件・slot11=frame・user7 は engine 書込）。S/U/T/X/V は走行中。
+- **tsumugi**: #250（VC 矩形）、#251（#246 本体 RE）、#252（SpellSelect）、#253（HavokMaterial fixture）、#254（bhkPackedNiTriStrips 保留）。#246 に「HUD は HUDMainMenu で Tile→TileMenu→Menu 系譜／blocked_on_RE」note。
+- **A-0 の 3 件**（click 永続化＝menu.user0 が選択 id 保持／user3 retain＝実効 0／last() docs）は canon で解決済み（v820/v800/`ca878e7a`）。
+- **パイロット前提（未決）**: pane は `race_sex_menu.xml:275` に `<user0> 0 </user0>` literal を持ち、canon の `user0 = clicked + user3` は pane で成立しない疑い。式の基数（`:=` か `+=`）はレーン S/X が確認中。**確定までパイロットに入らない**。

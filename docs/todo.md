@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 80415f19e7a47f10d7cdb70f1940790a625696c6 -->
+<!-- hash: 29f2d81be7f46972edca969bcf655bc798be8df3 -->
 
 ## todo
 
@@ -109,6 +109,11 @@
   - tmp/re/v766_taskid_manual.md:84
 - [ ] `    #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
 - [ ] `    #249` 【作製・中】HUD の MAG ボタンが仮想コントローラ右スティック円に覆われ、左半分がタップ不能
+- [ ] `    #250` 【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる
+- [ ] `    #251` 【RE・#246 本体】HUD magic アイコンのクリック/詠唱キーを分離し 0 件時分岐を確定
+- [ ] `    #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
+- [ ] `    #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
+- [ ] `    #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
 
 ## archived
 
