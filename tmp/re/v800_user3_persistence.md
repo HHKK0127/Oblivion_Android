@@ -223,6 +223,26 @@
 **INT_MIN 3 サイトへの negative 注記**
 - `0x5C8AF9`/`0x5C8BA9`/`0x5C9E25` の `SetFloat(user3, INT_MIN)` は **`[確定(命令)(negative)]`**: 同一基本ブロック内で直後に `[esp+X]`→`0.0` と上書きされ、**実効なし**。「sentinel」に戻さない。
 
+### 追補4（指摘 1〜5、最終）
+
+**1. `:644` は bar の `user5`（user3 ではない）→ B 維持**
+- `race_sex_menu.xml:624-648`（`race_template_slider_bar` image）: `:638-642` `<user3>` = step distance（`0.04`/`0.05`）、`:643` `<user4>` = jump、**`:644` `<user5> <copy src="parent()" trait="user3"/> </user5>`**。
+- → `:644` が書くのは **bar の `user5`**（`parent()`=slider の user3=0 を user5 へコピー）。**bar の `user3`（0.04 step）は不変**。→ **step 0 の実害なし**（B 維持）。`[確定(XML)]`
+
+**2. 文言訂正: 値は依然すべて 0（分類のみ訂正）**
+- `:315`/`:422`/`:644` の**読む値は 3 サイトとも 0**（`:644` は (A) slider の静値 0）。誤っていたのは「3 サイトとも (B)」という**分類**のみ。→ canon は「**3 サイトとも値は 0（`:644` は (A) 由来の 0）**」と表現する（「実効 0 は誤り」は撤回）。`[確定(XML)]`
+
+**3. `0x5C4630` の唯一の jcc は write 列の後方 → 無条件**
+- `0x5C4630` 内の jcc = **`0x5C47A8: je 0x5C47C0`**（1 件のみ）。**write 列（`0x5C472D`-`0x5C476A`）より後方**。→ write は skip され得ない = **無条件**。C 維持。`[確定(アドレス)]`
+
+**4. `:251` は pane の user0（bar ではない）**
+- `race_sex_menu.xml:247-253`（`race_template_pane` / `race_pane` rect, id 100）: `<visible> = (me().user0 == RaceSexMenu.user0)`。→ 読むのは **pane の user0**（bar ではない）。
+- **`race_template_slider_bar` は `<user0>` を持たない**（user1..user6/user8/user13 のみ）。→ bar の user0 は未使用。slider rect の user0 = `child(race_template_slider_bar).user7`。→ 「bar の user0 = clicked + user3」の前提は成立しない。`[確定(XML)]`
+- 補足: `user0 = clicked + user3` の原始演算は **item/template タイル（button/toggle）**の式（`:315`/`:422`）。pane の user0 は状態値（menu の user0 と比較）。
+
+**5. `vertical_scroll.xml:18` の実値 = 1（非 0）**
+- `vertical_scroll.xml:18` `<user3> 1 </user3>`（step = **1**）。`horizontal_scroll.xml:16` も `<user3> 1 </user3>`。→ scroll 系は**既定 step 1 を持つ**（名目でなく実値）。`<user3>` を持つ prefab = **7**（button_long/horizontal_scroll/horiz_floating_scroll/item_listing/skill_item/vertical_scroll/vert_floating_scroll）。`[確定(XML)]`
+
 ## 来歴
 
 - ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。
