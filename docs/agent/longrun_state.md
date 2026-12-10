@@ -28,6 +28,7 @@
 - **Part B D10**: `891bbe8b` — `drawGenericBackground` の辺の長さ軸 UV を `1.0f` → `length/fileAxis`（top/bottom uMax, left/right vMax）へ。既定パネルで top/bottom u=`800/1024`=`0.781`、left/right v=`500/1024`=`0.488`。隅・center は不変。証拠 `docs/evidence/234/d10_9slice_uv.diff`。
   - **設計（`v745`）からの逸脱**: 設計は `glGetTexLevelParameteriv(GL_TEXTURE_WIDTH)` で寸法取得だが、`GLES3/gl3.h` に `GL_TEXTURE_WIDTH`/`GL_TEXTURE_HEIGHT` が無く**ビルド不能**（トークンは `gl31.h`/`gl32.h` のみ）。→ 既存の `TextureLoader::getTextureSize`（アップロード時登録の寸法キャッシュ、`ui_component.cpp:240` 等と同型）へ適応。UI スライスは `loadTextureFromAsset` 経由で登録済み。未登録は `0..1` フォールバック。
   - ビルド OK（1m4s）／ホストテスト **ALL GREEN**（`RaceSexPanelTests` 158/158）。
+  - **条件 follow-up**: `222aecbb` — `textureAxis` ヘルパ抽出（挙動不変）。**条件 1（GL 二次手段）は未達**: `gl3.h` に `glGetTexLevelParameteriv` と `GL_TEXTURE_WIDTH/HEIGHT` の両方が無く、host スタブ `gl31.h` は空・`host_gl_stubs.cpp` に no-op 無し（`tools/` 範囲外）。→ 一次=`TextureLoader::getTextureSize`、二次=`0..1`。条件 2/3/4/6 を `v745` 追補 2 に記録（9 スライスは別ファイル／`[esi+0x40]` 定数は現行 caller で妥当／`reloadAllAssets` は `s_textureSizes` を消さない＝失効漏れの余地あり（`[未確定]`）／caller 15 件）。
 - **未確認（実機）**: S の受入 3 点（①押下 marker ②パネル外 title ③owner 一貫）、`#234⑤`/J の実機一致（1920×1200 で `s`==1.25 / 1280×960 で `s`==1.0）、D10 の画素差（E11a/b/c）。`v784` §3 に従い `pm clear` から既定経路 3 run、`adb shell wm size`＋inset を `docs/evidence/` に残す。ホスト緑を完了と呼ばない。
 - **次**: Part B D1〜D9（D10 は landing 済み）。
 
