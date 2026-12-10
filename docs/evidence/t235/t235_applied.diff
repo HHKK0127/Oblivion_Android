@@ -1,0 +1,88 @@
+diff --git a/app/src/main/cpp/engine/renderer.cpp b/app/src/main/cpp/engine/renderer.cpp
+index 022a21bc..f6ed0ffe 100644
+--- a/app/src/main/cpp/engine/renderer.cpp
++++ b/app/src/main/cpp/engine/renderer.cpp
+@@ -8342,6 +8342,14 @@ static UIButton* chargenPressedButton = nullptr;
+ // original's clicked edge) only when the release stays inside the button.
+ static int chargenPressedId = -1;
+ 
++// t#235: while the title screen is up the chargen panel can still be drawn on
++// top of it (see the render gate above). A gesture belongs to exactly one of the
++// two surfaces: the panel when DOWN lands in its device rect, the title menu
++// otherwise. The owner is latched on DOWN and held for MOVE/UP/CANCEL so a drag
++// that leaves the surface it started on never jumps to the other mid-gesture.
++enum class TitleChargenOwner { None, Title, ChargenPanel };
++static TitleChargenOwner titleChargenOwner = TitleChargenOwner::None;
++
+ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
+     LOGI("=== Touch event detected === ID: %d, Action: %d, Coords: (%.1f, %.1f)", pointerId, action, x, y);
+ 
+@@ -8421,12 +8429,57 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
+     // Options sub-panels): it is drawn on top of the title, so it has to see the tap
+     // first (#160 - otherwise the LOAD GAME dialog could only be closed with BACK and
+     // the title menu behind it never registered a press).
++    // t#235: the chargen panel is drawn on top of the title as well (see the
++    // render gate above), so a tap there must reach it instead of the title menu.
++    // On DOWN the panel's device rect decides the gesture owner (panel / title)
++    // and the choice is latched for the whole gesture, so MOVE/UP go to the same
++    // surface. A DOWN outside the panel keeps the title-first behaviour above.
++    // Acceptance (t#235):
++    //   1. a DOWN on a panel row shows its press marker (the panel owns it);
++    //   2. a DOWN outside the panel still reaches the title menu;
++    //   3. DOWN -> MOVE/UP keeps one owner (the latched surface), and the
++    //      release (UP/CANCEL) clears the latch.
++    bool chargenPanelOwnsTouch = false;
+     if (showTitleScreen && titleScreen) {
+         if (dispatchTitleDialogTouch(x, y, action)) {
+             return;
+         }
+-        titleScreen->onTouchEvent(x, y, action);
+-        return;
++        if (isPanelChargenActive()) {
++            if (action == 0 || action == 5) { // DOWN: latch the gesture owner
++                // Real panel rect from the panel's own transform (panelOriginX/Y
++                // plus layoutScale) - the SAME transform hitTestScreen() uses, so
++                // the rect and the hit test cannot drift; no screen constants are
++                // baked in. The span covers race_name (above the window) through
++                // the Done button (below it), i.e. every interactive panel pixel.
++                const float s = raceSexPanel->layoutScale();
++                const float panel_left = raceSexPanel->panelOriginX();
++                const float panel_right =
++                    panel_left + static_cast<float>(RaceSexPanel::WINDOW_WIDTH) * s;
++                const float panel_top =
++                    raceSexPanel->panelOriginY() +
++                    static_cast<float>(RaceSexPanel::NAME_Y) * s;
++                const float panel_bottom =
++                    raceSexPanel->panelOriginY() +
++                    static_cast<float>(RaceSexPanel::DONE_Y + RaceSexPanel::DONE_HEIGHT) * s;
++                const bool insidePanel =
++                    x >= panel_left && x < panel_right &&
++                    y >= panel_top && y < panel_bottom;
++                titleChargenOwner = insidePanel
++                                        ? TitleChargenOwner::ChargenPanel
++                                        : TitleChargenOwner::Title;
++            }
++            chargenPanelOwnsTouch =
++                (titleChargenOwner == TitleChargenOwner::ChargenPanel);
++        }
++        if (!chargenPanelOwnsTouch) {
++            titleScreen->onTouchEvent(x, y, action);
++            if (action == 1 || action == 6 || action == 3) { // UP or CANCEL: release
++                titleChargenOwner = TitleChargenOwner::None;
++            }
++            return;
++        }
++        // The panel owns this gesture: fall through to the chargen gate below so
++        // the panel row shows its press marker and navigates as usual.
+     }
+ 
+     // Mirror the render gate so the panel cannot swallow touches while the
+@@ -8501,6 +8554,8 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
+                 chargenPressedId = -1;
+             }
+             raceSexPanel->endScrollDrag();
++            // t#235: the gesture is finished - drop the owner latch.
++            titleChargenOwner = TitleChargenOwner::None;
+         }
+         return;
+     }
