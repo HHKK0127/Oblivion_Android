@@ -5,6 +5,7 @@
   - `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Data\DLCShiveringIsles - Meshes.bsa` = 122,339,871 B
   - `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Data\Oblivion - Meshes.bsa`（base・走査のみ。既存展開 `tools/BSAFileExtractor/extracted/meshes/` を使用）
 - D: は WSL から未マウント（`ls /mnt/d` → `No such device`）。読取は Windows `powershell.exe` の `Copy-Item` で `%TEMP%` へ写し、WSL 側 `/mnt/c/.../Temp` から解析。**原本は書換なし**。
+- 来歴の裏取り: `%TEMP%\si_havok\SI-Meshes.bsa`（D: 写し）の sha256 = `dfbab7476b280ea96da2b76e5b97e7b3ead996856279fb60aba648ae32f925f0`。**独立ツリー** `C:\Program Files (x86)\Steam\steamapps\common\Oblivion\Data\DLCShiveringIsles - Meshes.bsa` も同 sha256 で一致（同一市販ファイル）。base 側も `C:\...\Steam\...\Oblivion - Meshes.bsa` = `d05bb62f933856105536beb06c26bcdf5fa37f685152a39ece587e7f26b4e99b`（640.3 MB）。
 - 採番: 台帳の最終番号 = `990`（`tmp/re/y_apply_name_990.md`）＋80 = **1070**。本ファイル `tmp/re/w_havok_fixture_1070.md`。
 
 ## 事実
@@ -100,8 +101,7 @@
 
 - `bhkPackedNiTriStripsShape` ブロックの**生バイト範囲（開始/終了オフセット）は未取得**。Oblivion NiHeader にブロックサイズ表が無く、当該型はリーダーが意図的に非解釈（`#236` Phase 3）のため、前段ブロックを歩かないと境界が出ない。→ HavokMaterial 前後の hex 提示（タスク2）は `bhkTransformShape` 不在のため対象外、packed 側も未実施。
 - `10.0.2.0` の実検体: base に 3 本実在（`arswingblade01.nif` / `artraplongspikes01.nif` / `trigzone02.nif`、`bhkTransformShape` 含む）。`docs/agent/longrun_state.md` の「10.0.2.0 … fixture 0 本」と**矛盾**（`trigzone02.nif` は同節が挙げる 4 検体の 1 つ）。両論併記・未裁定（`docs/` は本レーン非接触）。
-- 原本 `D:` の BSA そのもののハッシュは未取得（WSL 未マウント）。sha256 は `%TEMP%` への `Copy-Item` 写しに対する値。
-- **方針の矛盾（人間裁定待ち）**: `.gitignore:22` の `*.nif` により `docs/evidence/havok/*.nif` は既定で無視される（例外は `docs/evidence/fixtures/**` のみ）。本 commit は `git add -f` で強制追跡した（`.gitignore` は**非改変**）。持続化するなら `!docs/evidence/havok/**/*.nif` の追加が必要だが、これは config 変更のため人間判断。
+- 方針の矛盾（人間裁定待ち）: `.gitignore:22` の `*.nif` により `docs/evidence/havok/*.nif` は既定で無視される（例外は `docs/evidence/fixtures/**` のみ）。本 commit は `git add -f` で強制追跡した（`.gitignore` は**非改変**）。持続化するなら `!docs/evidence/havok/**/*.nif` の追加が必要だが、これは config 変更のため人間判断。
 - AGENTS.md「`docs/evidence/fixtures/` 以外にバイナリ（BSA/ESM/DDS/NIF）を置かない」と、本タスクの配置先指示（`docs/evidence/havok/`）が食い違う。本レーンはタスク指示を採用（両論併記・未裁定）。
 - `git fetch` は WSL で失敗（`cannot exec 'C:/WINDOWS/System32/OpenSSH/ssh.exe'`）。commit 時点は `HEAD==origin==61c46918`（ローカル ref の比較のみ）。
 
