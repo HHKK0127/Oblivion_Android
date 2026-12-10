@@ -243,6 +243,20 @@
 **5. `vertical_scroll.xml:18` の実値 = 1（非 0）**
 - `vertical_scroll.xml:18` `<user3> 1 </user3>`（step = **1**）。`horizontal_scroll.xml:16` も `<user3> 1 </user3>`。→ scroll 系は**既定 step 1 を持つ**（名目でなく実値）。`<user3>` を持つ prefab = **7**（button_long/horizontal_scroll/horiz_floating_scroll/item_listing/skill_item/vertical_scroll/vert_floating_scroll）。`[確定(XML)]`
 
+### 追補5（指摘 A〜D、最終）
+
+**A. `0x5C4630`-`0x5C472D` に `jmp`/`loop`/`jecxz` は 0 件 → C 完全に閉じる**
+- `awk '/^ *5c4630:/{f=1} f{print} f&&/^ *5c472d:/{exit}'` の `grep -cE "\bjmp |\bloop |\bjecxz "` = **0**。write 列（`0x5C472D`-`0x5C476A`）へ**後方から飛び込む経路は無い**（唯一の jcc `0x5C47A8` も write 列の後方）。→ `user3 := 0` は**無条件**、C は skip 不能。`[確定(アドレス)]`
+
+**B. `bar.user7` の書き手と `slider.user0` の読み手 → L2 後（`user7` の項）**
+- slider rect の `user0 = child(race_template_slider_bar).user7`（`:577`）、bar は `user7` を持たない（user1..6/8/13）。bar の `user7` 相当（現在値）の供給元と slider `user0` の XML consumer が未採取 → **step 0.04 が実際にどこへ流れるか**（位置鎖の成立/不成立）は L2 後の走査項目。`[未確定]`
+
+**C. `user0` は所有者ごとに別義（canon 1 行）**
+- **menu の `user0` = 状態**（`RaceSexMenu.user0`、`== 2.0` ゲート）。**tile の `user0` = 押下インジケータ**（`clicked + user3` の結果）。同じ trait id が **owner で意味を変える**。`user3` と同じ母集団分離を `user0` にも適用する。`[確定(命令)]`（詳細 `v797` §user0）
+
+**D. bar の `user0` = 生成されるが未消費（canon 1 行）**
+- engine が全タイルで `user0 = clicked + user3` を回すなら bar にも `user0` はできるが、**bar に XML consumer が無い**（`race_template_slider_bar` は `<user0>` を持たない）→ 「bar では成立しない」ではなく「**生成されるが未消費**」。port で「consumer 無しだから計算しない」と最適化すると、後で consumer が付いたときに壊れる。`[確定(XML)]`
+
 ## 来歴
 
 - ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。

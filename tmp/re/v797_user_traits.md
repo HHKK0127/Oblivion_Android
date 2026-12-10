@@ -65,6 +65,11 @@ prefabs/vertical_scroll.xml:26  <user9> 0 </user9>    <!-- Manual step value (mu
 - `lockpick_menu.xml:105` `<user0> 1 </user0> <!-- animation to play -->` — 再生アニメ番号。
 - `dialog/alchemy.xml:670` `<user0></user0> <!-- effect description string -->` — 効果説明文字列。
 - その他の観測ラベル: `stack count` / `position in list - set by code` / `current tab` / `list index` / `menu width` / `set by code - number of visible elements in list` など。→ 汎用プロパティ／index [部分確定]
+- **canon 更新（2026-12-10, v800 追補5 C/D）— `user0` は owner で意味が割れる**:
+  - **menu の `user0` = 状態**（`RaceSexMenu.user0`、`== 2.0` ゲート / `race_pane` の `visible = (me().user0 == RaceSexMenu.user0)`）。
+  - **tile の `user0` = 押下インジケータ**（engine の `user0 = clicked + user3` の結果）。
+  - → `user3` と同じ**母集団分離**を `user0` にも適用する。`[確定(命令)]`
+  - **bar（`race_template_slider_bar`）は `<user0>` を持たない** → tile として `user0` は**生成されるが未消費**。「consumer 無しだから計算しない」と最適化しない（後で consumer が付くと壊れる）。`[確定(XML)]`
 
 #### user1 — scroll 最小値（多数派）
 - `prefabs/vertical_scroll.xml:14` `<!-- Minimum value that can be scrolled to -->`。

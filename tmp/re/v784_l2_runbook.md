@@ -108,6 +108,25 @@ git checkout -- app/src/main/cpp/ui/race_sex_panel.cpp
 
 ---
 
+## 8. L2 後の走査リスト（`app/src/main/cpp`、最初の commit 前に実行）
+
+基点 SHA = `b887d2ff`。`app/` を触る最初の commit の前に、下記を上から消化する。
+
+| # | 項目 | 出典 |
+|---|---|---|
+| 1 | v789 の 10 パターン走査（古い断定コメントを先に掃く） | `v789_canon_consistency.md` §1 |
+| 2 | v790 trait 消費の 2 経路（即値 + XML 名前解決） | `v790_trait_consumer_paths.md` |
+| 3 | v792 per-menu 仮想 click / `clicked`=数値パルス（bool 不可） | `v792_menu_cmd_clicked.md` |
+| 4 | v791 `clickedfunc` dead（発火は `id`→menu cmd） | `v791_click_line_repeat.md` |
+| 5 | v800 `user3` 2 母集団 / `user0` owner 別義（追補5 C/D） | `v800_user3_persistence.md` |
+| 6 | **A**: `jmp`/`loop`/`jecxz` census（`0x5C4630`-`0x5C472D`）＝ 0 件で C 閉（済、`v800` 追補5） | `v800_user3_persistence.md` |
+| 7 | **B**: `bar.user7` の供給元と `slider.user0` の XML consumer → step 0.04 の流れ先 | `v800_user3_persistence.md` 追補5 B |
+| 8 | `last()` の意味の乖離（`menu_xml_interpreter.{cpp,h}`） | `v800_user3_persistence.md` §未確認 |
+
+- 5 の `user0` 再計算元（退避先の存在）は `click 結果の永続化` 項で**未検証のまま**維持。
+
+---
+
 ## 来歴
 
 - 目的: L2 到着時の適用を 1 ファイルで固定（ユーザー指示 2026-12-09）。S=`v764`（`t#235`）／#234⑤=`v767`（canvasScale）／J=`v767` F2 の残り 5 行／Part B=`v745_partB_scope`・`v745_d10`。
