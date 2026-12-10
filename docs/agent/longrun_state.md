@@ -262,3 +262,20 @@
 - **検証**: `cargo test --offline --workspace` 204 passed / 31 suites（`transform_shape_*` 3 経路 + `multi_sphere_*` を追加）、`c_abi_check` all assertions passed、`nif_oracle_check` 104 same / 0 diff、precheck OK。
 - **未確認**: 10.0.2.0 / 10.1.0.x の bhkTransformShape 実ファイル（fixture 0 本）＝合成テストのみ。Android 実機ビルドは未実施。
 - **次**: Phase 3（`bhkPackedNiTriStripsShape` / `bhkMeshShape` 現代レイアウト / `NiTriStripsData` 閾値 64/65 を合成バイトで読ませる）→ Phase 4（legacy 15 本の分類）→ Phase 5（`#246` MAG 実機ログ）。
+
+## 追記（2026-12-10）— #236 Phase 3（合成バイトの単体テスト）
+
+- **landing**: `86d6188e`（push 済み）。`rust/crates/nif-core/src/lib.rs` のテストのみ（fixture 不変）。
+- **bhkPackedNiTriStripsShape / hkPackedNiTriStripsData**: 合成ファイルが walk 成功し、walker が ruinsonroomfloora01 で実測した 96B / 70B と一致。shape 読みは `complete=false`（原作も `parseBhkShapeAt` に case が無く `seekToAnyBlockOfType` リストにも無い → 両者一致）。fixture 0 本のため合成バイトが唯一の被覆。→ **reader は追加しない**（原作が読まないので、追加すると parity が崩れる）。
+- **NiTriStripsData**: 64 / 65 要素の vertex / strip / point 配列を丸ごと保持。
+- **print window 境界の実測**: 合成 NIF（`/tmp/opencode/p3boundary`、fixture ではない）を dump_rust / dump_orig の両方で実行。64 → middle 行 0・全 64 要素、65 → middle 行 2（vertices=33 / points=33）・先頭16＋末尾16。stdout は rust==orig で 1 バイト一致。
+- **検証**: `cargo test --offline --workspace` 206 passed / 31 suites、`c_abi_check` all assertions passed、`nif_oracle_check` 104 same / 0 diff、precheck OK。
+- **bhkMeshShape**: 現代レイアウトの版ゲート（`mesh_shape_is_rejected_on_modern_headers`）と 10.0.1.0 合成読み（`mesh_shape_reads_the_ten_bit_layout_and_keeps_the_strips_refs`）は Phase 0-1 で既存 → 追加なし。
+
+## 追記（2026-12-10）— #236 Phase 4（legacy 15 本の分類）
+
+- **結論**: version < 0x0A010000 の 15 本のうち rigid body が読めない 11 本は、**すべて `bhkCollisionObject` ブロックを持たない**（bhk* ブロック 0、読取失敗ではない）。「持つが rigid body 無し」は 0 件。
+- **内訳**: 4 本（ungrdltraphingedoor / handscythe01 / oar01 / floorplane01、すべて 10.0.1.0）は collision も rigid body も読めた。11 本（marker_radius / marker_arrow / marker_divine / marker_temple / marker_travel / marker_map / target / targetsafezone / minotaurold / editorlandplane / marker_prison）は bhk* ブロック 0。
+- **根拠**: oracle 期待値 104 本を集計。`bt[..]=bhkCollisionObject` を持つファイルで `collision=none` は 0、`rigid_body_index=none` は 0、`bt[..]=bhkRigidBody*` を持つのに `rigid_body=none` も 0。
+- **含意**: 10.0.1.x の prefix 族でも collision object → rigid body の解決は成功しており legacy 読みの穴は無い。`collision=none` は「データが無い」。詳細は `#236` note。
+- **次**: Phase 5（`#246` MAG 実機ログ）。
