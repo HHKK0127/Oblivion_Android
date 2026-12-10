@@ -24,8 +24,12 @@
 - **S（`t#235`）**: `454d3c5f` — `renderer.cpp` 単独（3 ハンク、57+/2−）。`Renderer::onTouchEvent` に gesture owner ラッチ（DOWN で panel 矩形/title を判定 → MOVE/UP/CANCEL は保持、UP/CANCEL/BACK で解除）。証拠 `docs/evidence/t235/t235_applied.diff`。ビルド OK（`gradlew.bat assembleDebug` 21m47s）。
 - **`#234⑤`**: `af248175` — `UIDrawHelper::canvasScale(W,H)=min(W/1280,H/960)`（**cap 無し**、非正→`1.0`）を `ui_draw_helper.h/.cpp` に新設、`RaceSexPanel::layoutScale()` を委譲。机上一致 1920×1200→`1.25` / 1280×960→`1.0` / ガード→`1.0`。証拠 `docs/evidence/234/canvasScale_234_5.diff`。ビルド OK（15m13s）。
 - **J**: `16fc1aee` — `loading_screen.cpp`（`render`/`renderSymbol`/`renderProgressBar`/`renderMessage` の 4 サイト）＋ `ui_inventory_panel.cpp`（`onScreenResize` 1 サイト）を `canvasScale` へ。証拠 `docs/evidence/234/j_canvasScale.diff`。ビルド OK（1m57s）。
-- **未確認（実機）**: S の受入 3 点（①押下 marker ②パネル外 title ③owner 一貫）、`#234⑤`/J の実機一致（1920×1200 で `s`==1.25 / 1280×960 で `s`==1.0）。`v784` §3 に従い `pm clear` から既定経路 3 run、`adb shell wm size`＋inset を `docs/evidence/` に残す。ホスト緑を完了と呼ばない。
-- **次**: Part B **D10 先頭**（9-slice UV）→ D1〜D10。
+- **`#234⑤` 注記**: `c539f11a` — `canvasScale` のガード後三項が防御専用（死分岐）と 1 行注記。
+- **Part B D10**: `891bbe8b` — `drawGenericBackground` の辺の長さ軸 UV を `1.0f` → `length/fileAxis`（top/bottom uMax, left/right vMax）へ。既定パネルで top/bottom u=`800/1024`=`0.781`、left/right v=`500/1024`=`0.488`。隅・center は不変。証拠 `docs/evidence/234/d10_9slice_uv.diff`。
+  - **設計（`v745`）からの逸脱**: 設計は `glGetTexLevelParameteriv(GL_TEXTURE_WIDTH)` で寸法取得だが、`GLES3/gl3.h` に `GL_TEXTURE_WIDTH`/`GL_TEXTURE_HEIGHT` が無く**ビルド不能**（トークンは `gl31.h`/`gl32.h` のみ）。→ 既存の `TextureLoader::getTextureSize`（アップロード時登録の寸法キャッシュ、`ui_component.cpp:240` 等と同型）へ適応。UI スライスは `loadTextureFromAsset` 経由で登録済み。未登録は `0..1` フォールバック。
+  - ビルド OK（1m4s）／ホストテスト **ALL GREEN**（`RaceSexPanelTests` 158/158）。
+- **未確認（実機）**: S の受入 3 点（①押下 marker ②パネル外 title ③owner 一貫）、`#234⑤`/J の実機一致（1920×1200 で `s`==1.25 / 1280×960 で `s`==1.0）、D10 の画素差（E11a/b/c）。`v784` §3 に従い `pm clear` から既定経路 3 run、`adb shell wm size`＋inset を `docs/evidence/` に残す。ホスト緑を完了と呼ばない。
+- **次**: Part B D1〜D9（D10 は landing 済み）。
 
 ---
 
