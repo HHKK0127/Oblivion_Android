@@ -1,0 +1,207 @@
+# longrun_state — 長時間キューの再開点（追跡下の正本）
+
+- 取得: 2026-12-10 15:40 JST 時点の `tmp/re/00_longrun_state.md` の写し。
+- `tmp/re/00_longrun_state.md` は `.gitignore:81`（`/tmp/re/*`）で追跡外のため、セッションが落ちると復元できない。本ファイルを再開点の正本とする。
+- 以後の更新は本ファイルに行う。`tmp/re` 側は RE 走行レーンの作業用スクラッチで、正本ではない。
+- 内容は取得時点の snapshot。RE レーンが v801 以降を進めた場合は、その裁定ファイル（`tmp/re/*.md`）を正として本ファイルへ追記する。
+- `tmp/re` の走行中レーンが専有するファイルには触らない（この写しの取得時点で v793〜v800 は完了・`HEAD==origin==786d9605`）。
+
+---
+
+# 00_longrun_state — 長時間キュー 再開点（唯一の resume point）
+
+最終更新: 2026-12-09（静的事項フェーズ終了・L2 待ち）。**次に読む者はここから始める。**
+
+## 運用
+- 単一オーケストレータ（メイン）が `## キュー` を上から順に消化。独立項目はサブレーンに最大 6 本まで並行。
+- 1 項目完了ごとに: 裁定ファイル → `python3 scripts/precheck.py <files>` → 台帳追記 → `git commit -m ... -- <paths>`（パス列挙のみ）→ push → `HEAD==origin` 確認。
+- 迷ったら `## 分岐の既定` に従う。既定が無い分岐だけ `tmp/re/HALT.md` に書いてその項目を飛ばす。
+- 進捗は本ファイルに 1 行ずつ追記。
+
+## 分岐の既定
+- trait 読み手 0 件 → `[確定(命令)(negative)]` を書いて次へ。
+- 関数 0x800 超 → `instruction_address` で中心を切り `next_call` で分割。
+- 同一項目 3 回失敗 → `[未確定]`＋探した範囲を書いて閉じ、次へ。
+- 数値が 2 通り → 両方残して `[未確定]`。
+- 既存 canon と矛盾 → 「矛盾」と書き、既存側を書き換えず両論併記で次へ。
+- `index.lock` 衝突 → 数秒待って 1 回だけ再試行。
+
+## 禁止
+- `app/` `rust/` `tools/` 編集。端末/エミュレータ使用。原本 exe/ESM/BSA 上書き。
+- `xrefs` 0 件を「無い」の根拠にしない。`partial` を「存在しない」と読まない。
+- task-id 一括書換（全レーン 0 本になってから）。走行レーン範囲（下記専有）には触らない。
+
+## 走行中レーン（専有・終わるまで触らない）
+| レーン | 専有ファイル | 状態 |
+|---|---|---|
+| N (#236) | `tmp/re/v750_bhk_legacy.md` | 走行中 |
+| item4 (#16) | `tmp/re/v752_class_cmp.md` | 走行中 |
+| item5 (#20) | `tmp/re/v753_b39440_cmp.md` | 走行中 |
+| item6 (v714) | `tmp/re/v754_derived_recalc.md` | 走行中 |
+| K (#入力名) | `tmp/re/v749_input_names.md` | **完了** commit `9f8aaf0e` |
+| M (task-id) | `docs/task_id_map.md` | **完了** commit `5b8ddedd` |
+| L (Part B) | `tmp/re/v745_partB_scope.md` | **完了** commit `22b3b0dc` |
+| O (#225) | `tmp/re/v751_pressed_order.md` | **完了** commit `55bdc583` |
+
+## キュー（上から順・走行レーンが空いたら起動）
+| # | 項目 | ファイル | 状態 |
+|---|---|---|---|
+| v755 | 9-slice crop/UV 確定 | `tmp/re/v755_9slice_uv.md` | 未着手 |
+| v756 | `0xFD7`(pagenum) consumer | `tmp/re/v756_pagenum.md` | 未着手 |
+| v757 | `0xFCA`/`0xFCB` 書戻し消費者 | `tmp/re/v757_fc_fca_readback.md` | 未着手 |
+| v758 | `0xFEF`(pagecount) producer/consumer | `tmp/re/v758_pagecount.md` | 未着手 |
+| v759 | `0x57E7C0` 外側ループ | `tmp/re/v759_frame_loop.md` | 未着手 |
+| v762 | クランプ上下限の由来 | `tmp/re/v762_clamp_bounds.md` | 未着手 |
+| v769 | 名前の「変更なし」判定（#20） | `tmp/re/v769_name_unchanged.md` | 完了 `211ab257` |
+| v770 | MAG の onClick false 原因（#4） | `tmp/re/v770_mag_null.md` | 完了 `5276eec0` |
+| v771 | bhk 全表 | `tmp/re/v771_bhk_table.md` | 完了 `91be0ee7`+`0c17e6ad` |
+| v772 | コーパス補完（4 FAIL＋GMST＋NewFormula） | `tmp/re/v772_research_gmst.md` | 完了 `47689fe1` |
+| v773 | ESM GMST 実値 | `tmp/re/v773_esm_gmst.md` | 完了 `6c1656fb` |
+| v774 | 派生値関数の一族（#244→close） | `tmp/re/v774_derived_family.md` | 完了 `739b589f` |
+| v775 | crop 消費側 | `tmp/re/v775_crop_consumer.md` | 完了 `72f64724` |
+| v776 | `#BSSTREAMHEADER#` 見直し | `tmp/re/v776_bsstreamheader.md` | 完了 `296eb580` |
+| v777 | A4 XML traits 文書 | `tmp/re/v777_xml_traits.md` | 完了 `43da4476` |
+| canon | trait id 訂正（crop 4 値 vs filewidth/fileheight）＋D10 zoom/[esi+0x40] 保持 | `tmp/re/v723_9slice_consumer.md`/`v745_d10_9slice_uv.md`/`v745_partB_scope.md`/`v755_9slice_uv.md` | 完了 `aa73e244` |
+| v778 | 文書⇔コード乖離の一覧（wraplimit/depth/pagecount/HAIR bit3） | `tmp/re/v778_doc_code_divergence.md` | 完了 |
+| v779 | bhk 残差の振り分け（対象外/要検体/実装要） | `tmp/re/v779_bhk_residuals.md` | 完了 `b3d0fda1` |
+| v780 | GMST キャッシュ表（global→editorID→値） | `tmp/re/v780_gmst_cache.md` | 完了 |
+| v781 | テキスト描画の残差 4 点（raster/vtable 0xA68A70/out1/0x5B0E70） | `tmp/re/v781_text_residuals.md` | 完了 |
+| v782 | scan 経路で落ちる 6 件（#236 残差） | `tmp/re/v782_nif_scan_gap.md` | 完了 |
+| v783 | `0x522303 cmp [edi+0xc],0x7` と `0x5E3320 vfunc_0x170` の同定 | `tmp/re/v783_class_flag.md` | 完了 |
+| v786 | `0x588C10` の母体クラス名（RTTI） | `tmp/re/v786_tree_class.md` | 完了 |
+| v787 | GMST 不一致 226 件の一覧（#780 の運用規則） | `tmp/re/v787_gmst_mismatch.md` | 完了 |
+| v788 | depth→y の波及と C の実体 | `tmp/re/v788_depth_parent.md` | 完了 |
+| v789 | canon 整合監査（訂正残骸の一掃） | `tmp/re/v789_canon_consistency.md` | 完了 |
+| v790 | trait 消費の 2 経路（即値 vs XML 名前解決） | `tmp/re/v790_trait_consumer_paths.md` | 完了 |
+| v791 | 残る census 盲点（click/repeat/line/returnvalue） | `tmp/re/v791_click_line_repeat.md` | 完了 |
+| v792 | メニュー cmd と clicked ゲート | `tmp/re/v792_menu_cmd_clicked.md` | 完了 |
+| v784 | L2 適用ランブック | `tmp/re/v784_l2_runbook.md` | 完了 `42ecb090` |
+| v785 | `+0x58`(y) の供給元 / `0x57E3F0`・`0x57E390` | `tmp/re/v785_y_value.md` | 完了 |
+
+- v760（入力 5 成分名）/ v761（AttachChild 名）は **K（v749）完了により充足** → スキップ。
+
+## メイン作業（キュー前後）
+- [x] v723 canon 追記（port 要件）→ commit `b1183b63`
+- [x] tsumugi #225 に v751 根拠の note 追記（#225 は既 archived・note 追加済み）
+- [x] lane L D9（`TextMeasurer`）の production 明示を `v745` に追記 → commit `fde7774f`
+
+## チェックポイント
+- 2026-12-08T00:00 `init` — キュー開始・state 作成。走行 4 本（N/item4/item5/item6）。
+- 2026-12-08T00:10 v723 canon 追記（port 要件）→ commit `b1183b63`（STATE はローカル追跡外）。
+- 2026-12-08T00:10 lane K（v749）→ `9f8aaf0e` / lane M（`docs/task_id_map.md`）→ `5b8ddedd` / lane L（v745 追補）→ `22b3b0dc` / lane O（v751）→ `55bdc583` / lane P（v753）→ `8ec9e4f9`。
+- 2026-12-08T00:15 v755 / v756 / v757 起動。走行 6 本（N/item4/item6/v755/v756/v757）＝上限。
+- 2026-12-08T00:25 item4（v752_class_cmp, #16）→ `c8045418`。v758 起動。走行 6 本（N/item6/v755/v756/v757/v758）。
+- 2026-12-08T00:35 item6（v754_derived_recalc）→ `52109255`。v759 起動。走行 6 本（N/v755/v756/v757/v758/v759）。残キュー: v762 のみ。
+- 2026-12-08T00:45 lane N（v750_bhk_legacy, #236）→ `61ccb7d3`。v762 起動。**全キュー項目起動済み**。走行 6 本（v755/v756/v757/v758/v759/v762）。
+- 2026-12-08T01:00 q v757（0xFCA/0xFCB readback）→ `5fde9e9b`。
+- 2026-12-08T01:10 q v755（9-slice crop/UV）→ `664decb4`。**矛盾: 原作は 1:1、v723 port 要件2（0..1 伸縮）と不一致 → tsumugi #240 起票（両論併記・人間判断）**。走行 4 本（v756/v758/v759/v762）。
+- 2026-12-08T01:20 q v756（pagenum）→ `fc639138`。
+- 2026-12-08T01:30 q v758（pagecount）→ `2993cb10`。
+- 2026-12-08T01:40 q v762（clamp bounds、**v748 §3 訂正**）→ `cad8acc0`。走行 1 本（v759）。
+- 後: `## 総括` を追記し、未 commit が 0 であることを確認して停止（task-id 一括書換は次回・人間ゲート）。
+
+## 第2波（2026-12-09）
+- v767（`#234⑤` canvasScale）→ `5c4effab`＋lane U 追補 `06b3012d`（`s`＝`canvasScale`・**cap 外す最終裁定**）。
+- v768（v763 追補）→ `d0ecb216`（`0x592755` は条件付き・別オブジェクト → **D6 は `parallax_x_` を残す**。v763 訂正）。
+- v766（task-id 手作業）→ `f6be69da`＋`33bac9df`（regex 確認・除外追加）。
+- メモリ: imozuru 調査＋訂正 `25216e71`/`dcd58f88`。
+- v771〜v774 landing（bhk 全表 / コーパス / ESM GMST / 派生値一族）。**#244 close**（SkillUse 式）。
+- v745 D6（x 状態）→ `05533329`（v768 で `parallax_x_` 残置に訂正）。v723 要件2 是正 → `81dc43f3`。
+- 走行 5 本（2026-12-09）: v769（#20 名前変更なし判定）/ v770（#4 MAG null）/ v775（crop 消費側）/ v776（`#BSSTREAMHEADER#`）/ v777（A4 XML traits）。
+
+---
+
+## 総括（2026-12-08 キュー完走）
+
+- **完走**: v755 / v756 / v757 / v758 / v759 / v762 の 6 項すべて landing。v760（入力名）/ v761（AttachChild）は **K（v749）完了で充足** → スキップ。
+- **landing commit（本 run）**: v723 `ea852ee7`+`b1183b63` / v745 L `22b3b0dc`+D9 `fde7774f` / v749 K `9f8aaf0e` / v750 N `61ccb7d3` / v751 O `55bdc583` / v752 item4 `c8045418` / v753 P `8ec9e4f9` / v754 item6 `52109255` / v755 `664decb4` / v756 `fc639138` / v757 `5fde9e9b` / v758 `2993cb10` / v759 `8889a90a` / v762 `cad8acc0` / task_id_map `5b8ddedd`。
+- **要人間判断**: tsumugi **#240**（9-slice 長さ軸 UV: 原作は 1:1、v723 port 要件2 は 0..1 伸縮）。
+- **訂正**: **v748 §3 を v762 が `[確定(命令)(negative)]` 訂正**（`[esp+0x8]`/`[esp+0x18]` は x クランプの値）。
+- **未確定（持ち越し）**:
+  - 9-slice: `[esi+0x40]` を 1.0 以外にする経路、最終 raster `0x72A0F0`。
+  - pagenum/pagecount: node+0x18 スキップ到達性、vtable `0xA68A70` クラス名、`P+0x0C` の意味。
+  - `0xFCA`/`0xFCB`: 同一/次フレームの別、`0x5B0E70`/`0x5BACB0` 用途。
+  - `0x57E7C0`: `FUN_4949E0` が毎フレームか（x32dbg 要）、node flag bit 体系。
+  - clamp: offset（x:−2.0, z:+1.0）の由来、`+0x58`(y) の値。
+  - bhk: 168B CInfo 末尾 16B、`2010`/`2014` 未バイト検証。
+  - #16: `0x522303 cmp [edi+0xc],0x7`、`0x5E3320 vfunc_0x170` 名。 #20: `0x588C10` 木の母体クラス、`0xB39440` 実行時書換。
+- **task-id 一括書換ドライラン（読み取り専用・未書き込み）**: 提案コマンドで **tokens=4973 / lines=3109 / files=561**。上位 = `STATE.md` 1903 / `docs/task_id_map.md` 292（**自己一致＝除外漏れ**）/ `tmp/re/v311_label_dispatch_crosscheck.md` 131 / `tmp/re/v236…` 57 / …。
+  - **除外リストの不足**: `docs/task_id_map.md` 自身を除外に追加要。`#192`/`#193`→`t#78` 衝突未解決。→ **除外が揃っていないため書換本体は次回・人間ゲート**。
+- **未 commit（追跡対象・私の成果ではない）**: `tmp/re/v738_depth_apply.md`（M）・`docs/agent/AGENTS.local.md`・`docs/gotchas.md`（他セッション）。`docs/evidence/230|234` の未追跡 PNG/logcat（他レーン）。私の v*.md 成果は全 commit 済み。`tmp/re/00_longrun_state.md` は .gitignore で**追跡外（ローカル）**。
+
+## 追記（2026-12-09）— 統合指示の処理（v763-v766 / R/S/T）
+
+- v763（`806ef22e`）: `0x57E7C0` は tile render より**前** → layout 勝ち。
+- v764（`589e3be8`）: `t#235` パッチ（`renderer.cpp` 59 行・3 ハンク、`git apply --check` OK、基準 `806ef22e`）。
+- v765（`d46d297f`）: bhk CInfo 末尾 16B（Motion/Deact/Solver/Quality＋Unused 12）。2010/2014 検体 0。
+- v745 D10（`6ee9ad06`）: 9-slice crop 副矩形 UV パッチ設計（辺のみ。隅は既に crop）。E11 は `f6be69da`。
+- v766（`f6be69da`）: task-id 手作業 3 件（#192/#193→t#78 衝突が実判断）。
+- v738_depth_apply（`a5883f41`）/ supermemory sm doc（`4c0c9941`）も landing。
+- #238/#239 削除・#16/#20/#227/#236/#241/#242 note・#240 close。
+- **L2 到着後**: `t#235` 適用（v764）→ 比較 → `#234⑤` → J → Part B（**D10 先頭**、R の設計）。task-id 書換本体は人間承認後（3 分割）。
+
+## 追記（2026-12-09 後半）— v769/v770/v775/v776/v777 完了＋canon 訂正
+
+- v769（`211ab257`）: 名前確定は**無条件書込み**（`5CC272`）。「変更なし」比較は**プレースホルダ**（`0xB39440`="Enter character name."）用のエラーゲート。→ `#20` は「port は毎回書く」。
+- v770（`5276eec0`）: MAG onClick ガード false は**既定経路で unreachable**（HUD 到達＝init 成功＝4 項 non-null）。**初期化順の欠陥でも未初期化でもない**。→ `#4` 前提（既定経路で null）は否定。実症状は別（`playerSpells.empty()` 等）。
+- v775（`72f64724`）: crop 供給元=XML trait、`0x58F1AC` は命令×`FUN_0058E870`（1 呼び出し=1 区画）。
+- v776（`296eb580`）: `BSStreamHeader` は実装済み・**walk 8032/8032** → 差し戻し不要。
+- v777（`43da4476`）: `wraplimit`/`wraplines` 文書⇔コード乖離（コード正）。
+- **canon 訂正（`aa73e244`）**: `0xFDA`/`0xFD9`=`cropx`/`cropy`（≠ filewidth/fileheight）。`filewidth`=`0xFE7`/`fileheight`=`0xFE8`/`zoom`=`0xFD2`。UV 分母=`texW×(zoom/100)÷[esi+0x40]`。D10 に zoom/[esi+0x40] 保持を追加。
+- 走行 0 本。`HEAD==origin==aa73e244`。
+
+## 静的事項フェーズ 終了（2026-12-09）
+
+- **静的キューはここで尽きた**: v778（本便 landing）+ v789（canon 整合監査、**10 パターン**）で静的フェーズ終了。以降は **L2 待ち**。
+- **再開方法**: `## キュー` は消化済み。L2 が来たら `tmp/re/v784_l2_runbook.md` の順（`t#235` → 前後比較 → `#234⑤` → J → Part B **D10 先頭**）。
+- **L2 後の最初の作業**: `app/src/main/cpp` に v789 の 10 パターン走査（`tmp/re/v789_canon_consistency.md` §5）。コード内コメントの古い断定を先に掃く。
+- **持ち越し（L2 外・検体/実機待ち）**: `#236` の `bhkPackedNiTriStripsShape` / `hkPackedNiTriStripsData`（検体 **0** → **検体が入ったら再受入**。「退行なし」に丸めない）、`#246`（MAG 実症状 → 実機ログ待ち）。
+- **追加の静的依頼が来たら**: 「L2 後に回すか、独立か」を**先に判定**する。独立でないものを L2 適用中に積むと canon が動いて陳腐化する（ユーザー指示 2026-12-09）。
+- **pagecount の確認（v790 で確定）**: `book_menu.xml:60/65/241` が `trait="pagecount"` で消費（XML consumer 3）。名前解決経路を命令で確認（登録 `0x58ABC6` → compile で id 化しノード `+0x18` → eval `0x58BEE0`→`0x58B220(this,id)` が slot 解決 → `copy` `0x58C381` / `lt` `0x58C595`）。**一般則**: 「即値 census の 0 は (a) C++ 即値読みの否定にすぎない（(b) XML 名前解決を測るまで consumer 無しと言えない）」を `v721`/`v777` に 1 行。`tmp/re/v790_trait_consumer_paths.md`。
+- **v790 完了**（`v758`/`v756`/`v777`/`v721` 書き換え済み）、**v791 完了**（`v777` 追記。`clickedfunc` はボタン発火の中心ではなく **`id`(0xFA8) → メニュー cmd テーブル（vtable `+0xC`/`+0x10`）** が実体。`tmp/re/v791_click_line_repeat.md`）。**v792 完了**（`ebp`=`[TileMenu+0x44]`=**`Menu`**、click=**per-menu 仮想 `[vtable+0xC]`**、`[vtable+0x10]`=同 vtable 別スロット、`clicked`=**1/0 の数値パルス**。`tmp/re/v792_menu_cmd_clicked.md`）。
+
+## 第3波（2026-12-09）— キュー v793〜v799（click / menu / selector）
+
+- 運用: 単一オーケストレータ、独立はサブレーン最大 4。1 項目ごと 裁定 → `precheck` → 台帳 → パス列挙 commit → push → `HEAD==origin`。**L2 到着でキューを止め `v784` ランブックへ切替**（走行は landing まで待ち、新規起動しない）。
+- 禁止: `app/`/`rust/`/`tools/` 編集、実装セッション持ち物の commit、原本上書き、`xrefs` 0 を「無い」の根拠、即値 census 0 を「consumer 無し」断定（v790）。
+- 既定: trait C++ reader 0 → XML 名で 3 値分類（set-only は consumer 扱いしない）／既存 canon 矛盾 → 両論併記＋negative／同一項目 3 回失敗 → `[未確定]`。
+
+| 項目 | 内容 | ファイル | 状態 |
+|---|---|---|---|
+| v793 | RaceSexMenu の click id と `me()` | `tmp/re/v793_racesex_click.md` | 完了 `7e74428d` |
+| v794 | 残り 44 メニューの click id 集合 | `tmp/re/v794_menu_click_ids.md` | 完了（候補抽出） |
+| v795 | class id とファクトリ（`0x587D20` / `0x587B20`） | `tmp/re/v795_class_factory.md` | 完了 |
+| v796 | セレクタ群（`me()`/`this()`/`parent()`…） | `tmp/re/v796_selectors.md` | 完了 |
+| v797 | `user0..user9` の全 XML site 分類 | `tmp/re/v797_user_traits.md` | 完了 |
+| v798 | `xdefault`(0xFF0) 経路 | `tmp/re/v798_xdefault.md` | 完了 |
+| v799 | `clicked` の書き手と加算式（全件） | `tmp/re/v799_clicked_writers.md` | 完了 |
+| v800 | `user3` の書き手（永続化）と RaceSex commit | `tmp/re/v800_user3_persistence.md` | 完了 |
+
+- HALT 条件: md5 不一致 / `precheck` 2 連続失敗 / 索引破壊 / L2 到着（切替）。md5 確認済: exe `cdd2f0c5eff198d4f26b7b5b54ce4930` / objdump `e32d8669108dab85c334ce1a8d6f9f7c`。
+
+## 総括（2026-12-09 キュー第3波 v793〜v799 完走）
+
+- **完走**: v793 `7e74428d` / v794 `131878a5` / v795+v796 `070b3cb1` / v797 `fa2935aa` / v798 `154c6f09` / v799 `11f319f7`。すべて landing・push 済（`HEAD==origin==154c6f09`）。
+- **飛ばした項目**: なし（HALT なし、md5 一致）。v794 の 44 件実読は「候補抽出＋分割 A/B/C 提示」で部分完了（`[部分確定]`）。
+- **未確定一覧**:
+  - v794: 各 menu の真の button id（arg1 レジスタ同定）＝ 44 件の実読が未完（分割 A/B/C）。
+  - v793: id 10/90/98 分岐の詳細効果（呼び先本体未読）。
+  - v795: `0xB13970`（51 スロット配列）の読出経路、`0x582160` singleton クラス名。
+  - v796: `sibling()` 空引数の wrap、`last()` の `[menu+0x44]` 意味、`0x138b` 未登録穴。
+  - v797: 全 2733 site の逐行未読（代表 3 経路）。
+  - v798: `&false;` の float 評価、`this`(`[esi+0x88]`) クラス名。
+  - v799: `[esi+0x98]` の意味、`0x580xxx` 6 site の入力種別。
+  - `#236` 0 型（`bhkPackedNiTriStrips*`、検体 0・再受入待ち）/ `#246`（MAG 実症状・実機ログ待ち）。
+- **実装に効く確定**（L2 後の `app/` 走査観点に追加）: `clicked`=**float(1/0) の数値パルス**（bool 不可、v792/v799）/ `clickedfunc` は **dead**（v791）/ per-menu 仮想 click（v792）/ trait の **2 経路**（v790）/ `user0`=汎用・`user1..9`=scroll 束（v797）/ セレクタ `me()`=self（v796）。
+- **L2 到着でこのキューは停止**。切替は `v784` ランブック（`t#235` → 前後比較 → `#234⑤` → J → Part B D10 先頭）。
+
+## 追記（2026-12-10）— v800（`user3` の書き手）
+
+- **`user3`(0xFB1) は C++ が書く**（`SetFloat`=131 site。XML は静的置値＋読みのみ）。RaceSex 帯の書込は **reset**（`user3 := -user0`→`:=0`。`0x5C472D`/`0x5C6F74`/`0x5C2B50`）と **sentinel**（`[0xA6D2D8]`=-2147483648.0）。**`user3 := user0`（retain）は 0 件** → 「`user3` 追従で永続化」は確認できず。トリガ = item 構築/更新（`0x5CC107` 16-item ループ）。→ port は `user0=clicked+user3` を毎フレーム再計算、恒久 index は menu 側で保持。
+- **port に XML 式評価器あり**: `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（`MenuExpressionEvaluator`、セレクタ/演算子対応）。→ **「評価器の要否」の起票は不要**。`last()` の意味に乖離 1 件（L2 後の走査対象）。
+- 訂正: `0x5C30C0`=`0xFDE`(string) / `0x5C2730`=`0xFD3`/`0xFD4`（`0xFD8` ではない）。
+- 詳細 `tmp/re/v800_user3_persistence.md`。`HEAD==origin==b887d2ff`。
+- **v800 追試 A〜F 済**（v800 §追記）: **A**=HEAD 矛盾なし（`7203bb9c` は `b887d2ff` の**祖先**）/ **B**=item build(`0x5CA010`) は **RaceSexMenu open/生成時**（`GetMenuByID(0x40C)`、毎フレームではない）/ **C**=`[0xA6D2D8]` の比較 consumer 0 件 → 「sentinel」は `[部分確定]` に降格 / **D**=正の retain は **全 exe 0 件**（3 site すべて `fchs`）/ **E**=writer 131 のうち **帯外 80**（user3 は RaceSex 専用ではない）/ **F**=`0x5C28F0` の LE 絶対出現 **0 件**（negative 維持）。
+- **L2 後の `app/` 走査基点 SHA = `b887d2ff`**（`7203bb9c` は `rust/crates/nif-core` のみで `app/src/main/cpp` 非接触）。**`#236` は `bhkPackedNiTriStrips*` 検体 0 で `blocked_on_fixture` 維持**（`7203bb9c` の `bhkMeshShape` ゲートでは閉じない）。
+- **追補 1〜7 完了**（v800 §追補、`86f3e2ec`）: **1**=`user3 := -user0` は **click dispatch 配下にない**（到達元 `0x5CA010`=open/build と RaceSexMenu slot11 `0x5CE570`）→ B の結論「open/refresh 時」維持 / **2**=`0x57B7E0` の `[+0x68]`=MenuRoot（別オブジェクト）/ **3**=INT_MIN は直後に上書き（clamp 否定）/ **4**=関数共存 44・直接ペア 3（fchs）/ **5**=帯外 80 の user0 由来 0 / **6**=A 文言訂正 / **7**=LE 陽性対照成立。
+- **静的キュー閉幕（2026-12-10）**: v793〜v800（+ 追補 1〜7・追補2 1〜3・追補3 canon 衛生）完了、HALT なし。**追補2**: B=**(c) 確定**（`0x5C472D`/`0x5C4751` 同一基本ブロックで `-user0` は死書込み、実効 `user3:=0`、**発振なし**）/ SetFloat 受け手=**別タイル**（`race_template_toggle`/item tile、`this` でない）/ INT_MIN も死書込み（実効 0.0）。**追補3（canon 衛生）**: `user3` を **2 母集団**（(A) scroll/slider=静値 step / (B) item/template=実効 0）として `v797` §user3 に反映、XML 読み 3 site は `:315`/`:422`=item/template (B)、**`:644`=slider (A)**（親=`race_template_slider` rect）、`0xA6D318`=`const char*`（trait id ではない）。**v784 ランブック起動可**（`t#235` → 前後比較 → `#234⑤` → J → Part B D10 先頭）。`HEAD==origin==786d9605`（追補3〜5 canon 衛生）。
