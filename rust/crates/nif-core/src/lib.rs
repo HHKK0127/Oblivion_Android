@@ -32,7 +32,7 @@ pub use block::{
     AnimationClip, AnimationKeyframe, BoneData, CollisionObject, CollisionShape, ControllerManager,
     ControllerSequence, FloatKey, FloatKeyGroup, KeyframeController, KeyframeData, PackedWeight,
     Partition, QuaternionKey, RigidBodyInfo, RigidBodyRead, ShapeType, SkinData, SkinInstance,
-    SkinPartition, StringPalette, TextKey, Vector3Key, Vector3KeyGroup, VertexWeight,
+    SkinPartition, StringPalette, TextKey, TriStripsData, Vector3Key, Vector3KeyGroup, VertexWeight,
 };
 
 use std::fmt;
@@ -198,6 +198,15 @@ pub struct Geometry {
     pub colors: Vec<Vector4>,
     pub tex_coords: Vec<[f32; 2]>,
     pub triangles: Vec<[u16; 3]>,
+    /// Num Vertices as declared on disk, before any Has Vertices gate. The
+    /// strip-data oracle prints this even when the vertex array is absent.
+    pub declared_vertex_count: u32,
+    /// `NiTriStripsData` only: Num Triangles from the tail. Triangles are kept
+    /// expanded in `triangles`, but the raw strip payload below is what the
+    /// oracle compares so strip boundaries are not lost (#236).
+    pub strip_triangle_count: u32,
+    pub strip_lengths: Vec<u16>,
+    pub strip_points: Vec<u16>,
     pub diffuse_texture: String,
     pub normal_texture: String,
     /// Block table index of the attached material property, or `u32::MAX`.
@@ -216,6 +225,10 @@ impl Default for Geometry {
             colors: Vec::new(),
             tex_coords: Vec::new(),
             triangles: Vec::new(),
+            declared_vertex_count: 0,
+            strip_triangle_count: 0,
+            strip_lengths: Vec::new(),
+            strip_points: Vec::new(),
             diffuse_texture: String::new(),
             normal_texture: String::new(),
             // The C++ struct initialises both refs to 0xFFFFFFFFu: "no
@@ -461,6 +474,16 @@ impl NifParser {
         self.geometry_nodes()
             .map(|(_, geometry)| geometry.clone())
             .collect()
+    }
+
+    /// One `NiTriStripsData` block, decoded without expanding its strips (#236).
+    /// `index` is a block-table index; `None` when that block is not a
+    /// `NiTriStripsData`, was not walked, or its payload did not decode.
+    pub fn parse_tri_strips_data(&self, index: u32) -> Option<TriStripsData> {
+        let mut no_nodes: [Node; 0] = [];
+        let mut decoder =
+            geometry::Decoder::new(&self.data, &self.header, &self.walk, &mut no_nodes);
+        decoder.decode_tri_strips_data(index)
     }
 
     // -----------------------------------------------------------------
@@ -1037,10 +1060,11 @@ mod tests {
         uvs: Option<&[[f32; 2]]>,
         strip_lengths: &[u16],
         points: &[u16],
+        num_triangles: u16,
     ) -> Vec<u8> {
         let mut body = Vec::new();
         shape_data_header(&mut body, vertices, None, None, uvs);
-        push_u16(&mut body, 0); // num triangles
+        push_u16(&mut body, num_triangles);
         push_u16(&mut body, strip_lengths.len() as u16);
         for length in strip_lengths {
             push_u16(&mut body, *length);
@@ -1725,6 +1749,7 @@ mod tests {
             Some(&[[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]),
             &[4],
             &[0, 1, 2, 3],
+            0,
         ));
         let (bytes, _) = built.trailer(&[0]);
 
@@ -1738,6 +1763,50 @@ mod tests {
         assert_eq!(geometry.tex_coords.len(), 4);
         assert_eq!(geometry.triangles, vec![[0u16, 1, 2], [2, 1, 3]]);
         assert_eq!(parser.extract_all_geometry().len(), 1);
+    }
+
+    #[test]
+    fn tri_strips_data_decodes_the_raw_payload_before_expansion() {
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.5",
+            0x1400_0005,
+            11,
+            11,
+            &["NiTriStripsData"],
+            &[0],
+        );
+        let body = strips_data_body(
+            &[[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0]],
+            Some(&[[0.0, 0.0], [1.0, 0.0], [1.0, 1.0]]),
+            &[3],
+            &[0, 1, 2],
+            1,
+        );
+        let body_len = body.len() as u32;
+        let mut built = Built::with_header(header);
+        built.block(body);
+        let (bytes, ranges) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        let data = parser
+            .parse_tri_strips_data(0)
+            .expect("the block is a NiTriStripsData");
+
+        // The measured body size is what the oracle prints (past the prefix;
+        // this header has none).
+        assert_eq!(data.body_size, body_len);
+        assert_eq!(data.body_size as usize, ranges[0].1 - ranges[0].0);
+        assert_eq!(data.vertex_count, 3);
+        assert_eq!(data.vertices.len(), 3);
+        assert_eq!(data.triangle_count, 1);
+        // Raw strips stay as stored: one strip of three points.
+        assert_eq!(data.strip_lengths, vec![3]);
+        assert_eq!(data.strip_points, vec![0, 1, 2]);
+        // A data block alone is not a mesh node.
+        assert!(parser.nodes()[0].geometry.is_none());
+        // A block of another type is rejected rather than decoded.
+        assert!(parser.parse_tri_strips_data(1).is_none());
     }
 
     #[test]

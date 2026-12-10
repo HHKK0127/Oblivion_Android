@@ -17,6 +17,19 @@ blockTypeIndices=9 hash=3616f6325eb80283
 blockDataOffset=303 fileSize=1139
 blockCount=9
 bsxflags=0
+stripdata[8] size=167 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=-512 512 0
+  stripdata_vertex[1]=-512 -512 0
+  stripdata_vertex[2]=512 512 0
+  stripdata_vertex[3]=512 -512 0
+stripdata[8] vertices_sha1=b3f88e1ad98b062bc34fa4ed5552a30ba2d43721
+  strip_length[0]=4
+stripdata[8] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[8] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
 collision=none
 shape=none
 rigid_body=none

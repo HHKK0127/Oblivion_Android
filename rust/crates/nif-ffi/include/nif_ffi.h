@@ -259,6 +259,23 @@ typedef struct nif_collision_object {
     nif_shape shape;
 } nif_collision_object;
 
+/* One NiTriStripsData block, before triangle expansion (#236). `body_size` is
+ * the measured block body (past the per-block prefix). `vertex_count` and
+ * `triangle_count` are the on-disk declarations; `vertices_read` is how many
+ * vertices actually decoded. The raw `strip_lengths` / `strip_points` keep the
+ * strip boundaries that triangle expansion loses. */
+typedef struct nif_tri_strips_data {
+    uint32_t body_size;
+    uint32_t vertex_count;
+    uint32_t vertices_read;
+    uint32_t triangle_count;
+    uint32_t strip_count;
+    uint32_t strip_point_count;
+    const float *vertices;          /* 3 * vertices_read */
+    const uint16_t *strip_lengths;  /* strip_count */
+    const uint16_t *strip_points;   /* strip_point_count */
+} nif_tri_strips_data;
+
 /* Skin and collision layout checks against the Rust definitions. Every size
  * depends on the pointer width: 64-bit pointers need alignment padding that
  * 32-bit ones do not. */
@@ -276,6 +293,9 @@ NIF_FFI_STATIC_ASSERT(offsetof(nif_shape, vertices) == 40, nif_ffi_shape_vertice
 NIF_FFI_STATIC_ASSERT(sizeof(nif_collision_object) == 256, nif_ffi_collision_object_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_collision_object, shape) == 128,
                       nif_ffi_collision_object_shape_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_tri_strips_data) == 48, nif_ffi_tri_strips_data_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_tri_strips_data, vertices) == 24,
+                      nif_ffi_tri_strips_data_vertices_offset);
 #else
 NIF_FFI_STATIC_ASSERT(sizeof(nif_skin_instance) == 20, nif_ffi_skin_instance_size);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_bone_data) == 60, nif_ffi_bone_data_size);
@@ -287,6 +307,9 @@ NIF_FFI_STATIC_ASSERT(offsetof(nif_shape, vertices) == 40, nif_ffi_shape_vertice
 NIF_FFI_STATIC_ASSERT(sizeof(nif_collision_object) == 216, nif_ffi_collision_object_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_collision_object, shape) == 128,
                       nif_ffi_collision_object_shape_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_tri_strips_data) == 36, nif_ffi_tri_strips_data_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_tri_strips_data, vertices) == 24,
+                      nif_ffi_tri_strips_data_vertices_offset);
 #endif
 
 /* A static, NUL-terminated version banner, for logs and crash reports. */
@@ -373,6 +396,13 @@ int nif_parse_rigid_body(void *handle, nif_rigid_body *out);
 
 /* Fills `out` with the first shape-derived block of the file. */
 int nif_parse_shape(void *handle, nif_shape *out);
+
+/* Decodes the NiTriStripsData block at block-table `index` into `out` (#236).
+ * The arrays are the on-disk payload before triangle expansion, so strip
+ * boundaries survive the comparison; they borrow from the handle under the
+ * same rules as nif_shape. Returns NIF_ERROR_NO_BLOCK when the block is not a
+ * NiTriStripsData, was not walked, or its payload did not decode. */
+int nif_parse_tri_strips_data(void *handle, uint32_t index, nif_tri_strips_data *out);
 
 /* Fills `out` with the first bhkCollisionObject / bhkBlendCollisionObject,
  * body and shape already resolved. A body or shape that could not be read

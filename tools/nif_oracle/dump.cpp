@@ -46,6 +46,75 @@ void print_strips_shape(const NIFParser& parser, const CollisionShape& shape,
     }
 }
 
+// Defined below, after the dump helpers that use it.
+std::string sha1_hex(const void* data, size_t size);
+
+// #236: one NiTriStripsData block. The strip payload is printed raw (no triangle
+// expansion) so the strip boundaries survive the comparison. Up to 64 elements
+// are printed whole; past that only the first/last 16 plus a SHA-1 over the full
+// raw array, the same rule the convex-hull arrays use.
+void print_tri_strips_data(uint32_t index, const NIFTriStripsData& data) {
+    const size_t LIMIT = 16;
+    const size_t WINDOW = 64;
+    printf("stripdata[%u] size=%u verts=%u read=%zu tris=%u strips=%zu points=%zu\n",
+           index, data.bodySize, data.vertexCount, data.vertices.size(),
+           data.triangleCount, data.stripLengths.size(), data.stripPoints.size());
+
+    const size_t nv = data.vertices.size();
+    auto emit_vertices = [&](size_t begin, size_t end) {
+        for (size_t i = begin; i < end; ++i) {
+            const NIFVector3& v = data.vertices[i];
+            printf("  stripdata_vertex[%zu]=%.9g %.9g %.9g\n", i, v.x, v.y, v.z);
+        }
+    };
+    if (nv <= WINDOW) {
+        emit_vertices(0, nv);
+    } else {
+        emit_vertices(0, LIMIT);
+        printf("  stripdata_vertices_middle=%zu\n", nv - 2 * LIMIT);
+        emit_vertices(nv - LIMIT, nv);
+    }
+    printf("stripdata[%u] vertices_sha1=%s\n", index,
+           sha1_hex(data.vertices.data(),
+                    data.vertices.size() * sizeof(NIFVector3)).c_str());
+
+    const size_t nl = data.stripLengths.size();
+    auto emit_lengths = [&](size_t begin, size_t end) {
+        for (size_t i = begin; i < end; ++i) {
+            printf("  strip_length[%zu]=%u\n", i,
+                   static_cast<unsigned>(data.stripLengths[i]));
+        }
+    };
+    if (nl <= WINDOW) {
+        emit_lengths(0, nl);
+    } else {
+        emit_lengths(0, LIMIT);
+        printf("  strip_lengths_middle=%zu\n", nl - 2 * LIMIT);
+        emit_lengths(nl - LIMIT, nl);
+    }
+    printf("stripdata[%u] lengths_sha1=%s\n", index,
+           sha1_hex(data.stripLengths.data(),
+                    data.stripLengths.size() * sizeof(uint16_t)).c_str());
+
+    const size_t np = data.stripPoints.size();
+    auto emit_points = [&](size_t begin, size_t end) {
+        for (size_t i = begin; i < end; ++i) {
+            printf("  strip_point[%zu]=%u\n", i,
+                   static_cast<unsigned>(data.stripPoints[i]));
+        }
+    };
+    if (np <= WINDOW) {
+        emit_points(0, np);
+    } else {
+        emit_points(0, LIMIT);
+        printf("  strip_points_middle=%zu\n", np - 2 * LIMIT);
+        emit_points(np - LIMIT, np);
+    }
+    printf("stripdata[%u] points_sha1=%s\n", index,
+           sha1_hex(data.stripPoints.data(),
+                    data.stripPoints.size() * sizeof(uint16_t)).c_str());
+}
+
 // Minimal SHA-1, used for the large variable-length payloads (#236) where the
 // first/last few elements would hide a shift in the middle. The bytes hashed are
 // the raw little-endian floats, so the digest is over what is on disk.
@@ -189,6 +258,20 @@ int main(int argc, char** argv) {
         } else {
             printf("  bsxflags[%u]=?\n", i);
         }
+    }
+
+    // #236: every NiTriStripsData block, decoded without expanding its strips,
+    // so strip lengths and point indices are compared as stored.
+    for (uint32_t i = 0; i < parser.getBlockCount(); ++i) {
+        if (parser.getBlockTypeName(i) != "NiTriStripsData") {
+            continue;
+        }
+        NIFTriStripsData data;
+        if (!parser.parseTriStripsData(i, data)) {
+            printf("stripdata[%u]=none\n", i);
+            continue;
+        }
+        print_tri_strips_data(i, data);
     }
 
     // #236: bhkCollisionObject references. Block indices are deterministic, so

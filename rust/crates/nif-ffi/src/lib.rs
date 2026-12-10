@@ -31,7 +31,7 @@ use std::panic::catch_unwind;
 use nif_core::{
     CollisionObject, CollisionShape, ControllerSequence, FloatKey, Geometry, KeyframeData,
     Matrix3x3, NifError, NifParser, RigidBodyInfo, SkinData, SkinInstance, SkinPartition,
-    Transform,
+    Transform, TriStripsData,
 };
 
 /// The call succeeded.
@@ -329,6 +329,41 @@ pub struct NifCollisionObject {
     pub shape: NifShape,
 }
 
+/// One `NiTriStripsData` block, before triangle expansion (#236). The three
+/// pointers borrow from the handle, like `nif_shape`; the raw strip payload is
+/// what lets the oracle compare strip boundaries that expansion would lose.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifTriStripsData {
+    /// Measured block body size, past the per-block prefix.
+    pub body_size: u32,
+    /// Num Vertices as declared on disk.
+    pub vertex_count: u32,
+    /// Length of the `vertices` array actually decoded.
+    pub vertices_read: u32,
+    /// Num Triangles as declared on disk.
+    pub triangle_count: u32,
+    /// Number of entries in `strip_lengths`.
+    pub strip_count: u32,
+    /// Number of entries in `strip_points` (sum of the strip lengths).
+    pub strip_point_count: u32,
+    pub vertices: *const f32,
+    pub strip_lengths: *const u16,
+    pub strip_points: *const u16,
+}
+
+// Six scalars, then three pointers: 48 bytes on 64-bit, 36 on 32-bit. The
+// offset check pins where the first pointer starts so the C header's assert
+// and this one fail together.
+const _: () = assert!(
+    size_of::<NifTriStripsData>()
+        == match size_of::<*const f32>() {
+            8 => 48,
+            _ => 36,
+        }
+);
+const _: () = assert!(offset_of!(NifTriStripsData, vertices) == 24);
+
 // ---------------------------------------------------------------------------
 // Animation
 //
@@ -625,6 +660,8 @@ pub struct Handle {
     skin_partition_records: Vec<NifPartition>,
     shape: Option<CollisionShape>,
     collision: Option<CollisionObject>,
+    /// The last `NiTriStripsData` read; the record's pointers borrow from it.
+    tri_strips_data: Option<TriStripsData>,
     /// POD mirror of the parsed controller manager, plus the string storage
     /// its sequences' names and text key values point into.
     controller_sequences: Vec<NifControllerSequence>,
@@ -845,6 +882,23 @@ fn build_shape(shape: &CollisionShape) -> NifShape {
     }
 }
 
+/// The strip-data record, with every pointer aiming into the handle's copy of
+/// the parsed block. `Vector3` is three `f32` wide (asserted in `-core`), so the
+/// vertex run can be handed out as `const float *`.
+fn build_tri_strips_data(data: &TriStripsData) -> NifTriStripsData {
+    NifTriStripsData {
+        body_size: data.body_size,
+        vertex_count: data.vertex_count,
+        vertices_read: data.vertices.len() as u32,
+        triangle_count: data.triangle_count,
+        strip_count: data.strip_lengths.len() as u32,
+        strip_point_count: data.strip_points.len() as u32,
+        vertices: data.vertices.as_ptr().cast::<f32>(),
+        strip_lengths: data.strip_lengths.as_ptr(),
+        strip_points: data.strip_points.as_ptr(),
+    }
+}
+
 /// Validate an out-pointer for a POD record: non-NULL and correctly aligned.
 /// The failure is recorded on the handle before it is handed back.
 fn out_record<T>(handle: &mut Handle, out: *mut T, what: &str) -> Result<*mut T, c_int> {
@@ -926,6 +980,7 @@ pub extern "C" fn nif_create() -> *mut Handle {
             skin_partition_records: Vec::new(),
             shape: None,
             collision: None,
+            tri_strips_data: None,
             controller_sequences: Vec::new(),
             controller_blocks: Vec::new(),
             controller_text_keys: Vec::new(),
@@ -1444,6 +1499,34 @@ pub unsafe extern "C" fn nif_parse_shape(handle: *mut Handle, out: *mut NifShape
             // the same partial record with a distinct code.
             return fail(borrowed, NIF_ERROR_INCOMPLETE, "the shape read stopped partway");
         }
+        succeed(borrowed)
+    })
+}
+
+/// Decodes the `NiTriStripsData` block at `index` (a block-table index) and
+/// fills `out` with its raw payload (#236).
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_tri_strips_data(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifTriStripsData,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "tri strips data") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_tri_strips_data(index) {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiTriStripsData"),
+        };
+        let record = build_tri_strips_data(&parsed);
+        borrowed.tri_strips_data = Some(parsed);
+        *out = record;
         succeed(borrowed)
     })
 }

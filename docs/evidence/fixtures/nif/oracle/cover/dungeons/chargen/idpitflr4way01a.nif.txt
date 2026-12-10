@@ -22,6 +22,32 @@ blockDataOffset=390 fileSize=1972
 blockCount=14
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
+stripdata[3] size=178 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=128 -128 0
+  stripdata_vertex[1]=128 128 0
+  stripdata_vertex[2]=-128 -128 0
+  stripdata_vertex[3]=-128 128 0
+stripdata[3] vertices_sha1=2bf6a7669fab80ee742d913a7c904d10cbb47ca6
+  strip_length[0]=4
+stripdata[3] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[3] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
+stripdata[13] size=178 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=128 -128 0
+  stripdata_vertex[1]=128 128 0
+  stripdata_vertex[2]=-128 -128 0
+  stripdata_vertex[3]=-128 128 0
+stripdata[13] vertices_sha1=2bf6a7669fab80ee742d913a7c904d10cbb47ca6
+  strip_length[0]=4
+stripdata[13] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[13] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
 collision node_index=0(NiNode) rigid_body_index=6(bhkRigidBody) target_name=IDPitFlr4Way01A
 shape type=6
 shape child_shape=4(bhkNiTriStripsShape) mopp_len=15 mopp_sha1=326020e94b8d4c239915972fe94e3cd03b113409

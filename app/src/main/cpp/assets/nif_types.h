@@ -194,6 +194,14 @@ struct NIFGeometry {
     std::vector<NIFVector4> colors;
     std::vector<glm::vec2> texCoords;
     std::vector<NIFTriangle> triangles;
+    // #236: NiTriStripsData keeps its raw payload before triangle expansion.
+    // `declaredVertexCount` is the on-disk Num Vertices (the array is absent
+    // when Has Vertices is 0), `stripTriangleCount` is Num Triangles and the
+    // two vectors are the strip lengths and point indices exactly as stored.
+    uint32_t declaredVertexCount = 0;
+    uint32_t stripTriangleCount = 0;
+    std::vector<uint16_t> stripLengths;
+    std::vector<uint16_t> stripPoints;
     
     // Material/Texture references
     std::string diffuseTexture;
@@ -276,6 +284,16 @@ struct CollisionObject {
     CollisionShape shape;
     RigidBodyInfo bodyInfo;
     std::string targetName;
+};
+
+// #236: one NiTriStripsData block, decoded without expanding its strips.
+struct NIFTriStripsData {
+    uint32_t bodySize = 0;          // measured body, past the per-block prefix
+    uint32_t vertexCount = 0;       // Num Vertices as declared on disk
+    std::vector<NIFVector3> vertices;
+    uint32_t triangleCount = 0;     // Num Triangles as declared on disk
+    std::vector<uint16_t> stripLengths;
+    std::vector<uint16_t> stripPoints;
 };
 
 // ============================================

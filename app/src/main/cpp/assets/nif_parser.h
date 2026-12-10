@@ -86,6 +86,9 @@ public:
     bool parseBhkListShape(CollisionShape& shape);
     bool parseBhkCollisionFilter(uint32_t& group, uint32_t& filter);
 
+    // #236: decode the NiTriStripsData block at a block-table index.
+    bool parseTriStripsData(uint32_t index, NIFTriStripsData& data);
+
 private:
     // Copy the header, the node table, the root indices and the resident file
     // image out of the Rust parse so the inline getters above can hand out

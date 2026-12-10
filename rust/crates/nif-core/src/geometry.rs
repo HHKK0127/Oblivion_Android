@@ -15,7 +15,7 @@
 use crate::header::Header;
 use crate::reader::Reader;
 use crate::walk::{locate_block, WalkState};
-use crate::{Geometry, Matrix3x3, Node, Transform, Vector3, Vector4};
+use crate::{Geometry, Matrix3x3, Node, Transform, TriStripsData, Vector3, Vector4};
 
 /// Decodes every mesh block of one file into its node.
 pub(crate) struct Decoder<'a> {
@@ -246,6 +246,7 @@ impl<'a> Decoder<'a> {
         if self.r.has_error() {
             return false;
         }
+        geometry.declared_vertex_count = num_vertices;
         if self.header.version >= 0x0A01_0000 {
             self.r.skip(2); // Keep Flags, Compress Flags
         }
@@ -357,7 +358,7 @@ impl<'a> Decoder<'a> {
         }
 
         // NiTriStripsData
-        self.r.skip(2); // Num Triangles
+        geometry.strip_triangle_count = self.r.u16() as u32; // Num Triangles
         let num_strips = self.r.u16() as u32;
         if self.r.has_error() {
             return false;
@@ -406,9 +407,37 @@ impl<'a> Decoder<'a> {
                 return false;
             }
             append_strip_triangles(&points, &strip_lengths, &mut geometry.triangles);
+            geometry.strip_lengths = strip_lengths;
+            geometry.strip_points = points;
+        } else {
+            geometry.strip_lengths = strip_lengths;
         }
 
         !geometry.vertices.is_empty()
+    }
+
+    /// Decode one `NiTriStripsData` block without expanding its strips, so the
+    /// oracle can compare the raw lengths and point indices (#236). `None` when
+    /// the block is not of that type, the walk did not reach it, or the payload
+    /// did not decode.
+    pub(crate) fn decode_tri_strips_data(&mut self, index: u32) -> Option<TriStripsData> {
+        if self.block_type_name(index) != "NiTriStripsData" {
+            return None;
+        }
+        let start = self.locate(index)?;
+        let end = *self.walk.ends.get(index as usize)?;
+        let mut geometry = Geometry::default();
+        if !self.read_geometry_data(index, "NiTriStripsData", &mut geometry) {
+            return None;
+        }
+        Some(TriStripsData {
+            body_size: end.saturating_sub(start) as u32,
+            vertex_count: geometry.declared_vertex_count,
+            vertices: geometry.vertices,
+            triangle_count: geometry.strip_triangle_count,
+            strip_lengths: geometry.strip_lengths,
+            strip_points: geometry.strip_points,
+        })
     }
 
     /// NiTexturingProperty -> base texture slot -> NiSourceTexture -> File Name.

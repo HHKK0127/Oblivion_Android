@@ -56,6 +56,32 @@ blockDataOffset=2047 fileSize=154958
 blockCount=452
 bsxflags=1
   bsxflags[0]=1 (0x00000001)
+stripdata[277] size=146 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=1 -7.42263353e-08 -1.00001562
+  stripdata_vertex[1]=1 -5.54063945e-07 1.00001562
+  stripdata_vertex[2]=-1 5.29436079e-07 -0.999984384
+  stripdata_vertex[3]=-1 2.93380026e-07 0.999984384
+stripdata[277] vertices_sha1=44192cdec9d3cbef3e9a653eebe25659ba5045c0
+  strip_length[0]=4
+stripdata[277] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[277] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
+stripdata[280] size=146 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=1 -7.42263353e-08 -1.00001562
+  stripdata_vertex[1]=1 -5.54063945e-07 1.00001562
+  stripdata_vertex[2]=-1 5.29436079e-07 -0.999984384
+  stripdata_vertex[3]=-1 2.93380026e-07 0.999984384
+stripdata[280] vertices_sha1=44192cdec9d3cbef3e9a653eebe25659ba5045c0
+  strip_length[0]=4
+stripdata[280] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[280] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
 collision=none
 shape=none
 rigid_body=none

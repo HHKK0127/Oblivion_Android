@@ -22,6 +22,19 @@ blockDataOffset=388 fileSize=1904
 blockCount=13
 bsxflags=1
   bsxflags[0]=3 (0x00000003)
+stripdata[12] size=178 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=-400 400 0
+  stripdata_vertex[1]=-400 -400 0
+  stripdata_vertex[2]=400 400 0
+  stripdata_vertex[3]=400 -400 0
+stripdata[12] vertices_sha1=f119bbbaa5643a29363c55dfdee65ae4d3c67dff
+  strip_length[0]=4
+stripdata[12] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[12] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
 collision node_index=0(NiNode) rigid_body_index=4(bhkRigidBody) target_name=IcePad
 shape type=4
 shape vertices=4 planes=8

@@ -20,6 +20,19 @@ blockDataOffset=272 fileSize=1289
 blockCount=11
 bsxflags=1
   bsxflags[0]=2 (0x00000002)
+stripdata[10] size=167 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=-128 128 0
+  stripdata_vertex[1]=-128 -128 0
+  stripdata_vertex[2]=128 128 0
+  stripdata_vertex[3]=128 -128 0
+stripdata[10] vertices_sha1=2f909c9fc1834cdbe0ba7d7c6a5f73be139173b2
+  strip_length[0]=4
+stripdata[10] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[10] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
 collision node_index=0(NiNode) rigid_body_index=3(bhkRigidBodyT) target_name=none
 shape type=1
 shape center=0 0 0

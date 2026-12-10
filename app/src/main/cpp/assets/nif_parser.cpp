@@ -700,3 +700,34 @@ bool NIFParser::parseBhkListShape(CollisionShape& /*shape*/) { return false; }
 bool NIFParser::parseBhkCollisionFilter(uint32_t& /*group*/, uint32_t& /*filter*/) {
     return false;
 }
+
+// #236: the raw NiTriStripsData payload comes from Rust before triangle
+// expansion, so the oracle can compare the strip boundaries themselves.
+bool NIFParser::parseTriStripsData(uint32_t index, NIFTriStripsData& data) {
+    if (!m_handle) {
+        return false;
+    }
+    nif_tri_strips_data rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_tri_strips_data(m_handle, index, &rec) != NIF_OK) {
+        return false;
+    }
+
+    data = NIFTriStripsData();
+    data.bodySize = rec.body_size;
+    data.vertexCount = rec.vertex_count;
+    data.vertices.reserve(rec.vertices_read);
+    for (uint32_t i = 0; i < rec.vertices_read; ++i) {
+        data.vertices.emplace_back(rec.vertices[i * 3 + 0], rec.vertices[i * 3 + 1],
+                                   rec.vertices[i * 3 + 2]);
+    }
+    data.triangleCount = rec.triangle_count;
+    if (rec.strip_count != 0) {
+        data.stripLengths.assign(rec.strip_lengths, rec.strip_lengths + rec.strip_count);
+    }
+    if (rec.strip_point_count != 0) {
+        data.stripPoints.assign(rec.strip_points,
+                                rec.strip_points + rec.strip_point_count);
+    }
+    return true;
+}

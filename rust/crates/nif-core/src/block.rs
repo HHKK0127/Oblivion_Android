@@ -161,6 +161,21 @@ pub struct CollisionShape {
     pub sub_shape_refs: Vec<u32>,
 }
 
+/// A decoded `NiTriStripsData` block, kept before triangle expansion so the
+/// oracle can compare the on-disk strip payload (#236). `body_size` is the
+/// measured block body (past the per-block prefix).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct TriStripsData {
+    pub body_size: u32,
+    /// Num Vertices as declared on disk.
+    pub vertex_count: u32,
+    pub vertices: Vec<Vector3>,
+    /// Num Triangles as declared on disk.
+    pub triangle_count: u32,
+    pub strip_lengths: Vec<u16>,
+    pub strip_points: Vec<u16>,
+}
+
 /// The numbers a caller draws a rigid body with, matching `RigidBodyInfo`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RigidBodyInfo {

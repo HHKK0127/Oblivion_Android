@@ -28,6 +28,19 @@ blockDataOffset=592 fileSize=2136
 blockCount=42
 bsxflags=1
   bsxflags[0]=1 (0x00000001)
+stripdata[41] size=126 verts=4 read=4 tris=2 strips=1 points=4
+  stripdata_vertex[0]=23.9347076 -145.903183 0
+  stripdata_vertex[1]=23.9347076 145.903183 0
+  stripdata_vertex[2]=-23.9347076 -145.903183 0
+  stripdata_vertex[3]=-23.9347076 145.903183 0
+stripdata[41] vertices_sha1=b6fdba9a474b8b5f1732c7af897504b5a22f44da
+  strip_length[0]=4
+stripdata[41] lengths_sha1=4e22436534f7ddda6023610945ad3fb84b08d5f2
+  strip_point[0]=0
+  strip_point[1]=1
+  strip_point[2]=2
+  strip_point[3]=3
+stripdata[41] points_sha1=49d37f371d9f609c36746b7a1296f7c51dc5b015
 collision=none
 shape=none
 rigid_body=none
