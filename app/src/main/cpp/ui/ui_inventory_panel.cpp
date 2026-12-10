@@ -365,17 +365,7 @@ void UIInventoryPanel::setPage(int value) {
 
 void UIInventoryPanel::onScreenResize(int width, int height) {
     UIPanel::onScreenResize(width, height);
-
-    if (width <= 0 || height <= 0) {
-        layoutScale = 1.0f;
-    } else {
-        // One scale for the whole menu. The sheet is 792 tall so height binds on
-        // phones; the width term keeps 4:3 tablets from overflowing.
-        layoutScale = std::min(static_cast<float>(width) / kCanvasWidth,
-                               static_cast<float>(height) / kCanvasHeight);
-        if (layoutScale <= 0.0f) layoutScale = 1.0f;
-    }
-
+    layoutScale = UIDrawHelper::canvasScale(width, height);
     refreshLayout();
 }
 

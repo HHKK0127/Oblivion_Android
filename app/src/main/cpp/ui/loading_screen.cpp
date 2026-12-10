@@ -114,9 +114,7 @@ void LoadingScreen::render() {
     if (!visible) return;
 
     // Scale from the 1280x960 canvas to the actual screen
-    const float scaleX = static_cast<float>(screenWidth) / kCanvasWidth;
-    const float scaleY = static_cast<float>(screenHeight) / kCanvasHeight;
-    const float scale = std::min(scaleX, scaleY);
+    const float scale = UIDrawHelper::canvasScale(screenWidth, screenHeight);
 
     // Centre the canvas on screen
     const float canvasW = kCanvasWidth * scale;
@@ -165,9 +163,7 @@ void LoadingScreen::render() {
 void LoadingScreen::renderSymbol() {
     if (symbolTexture == 0) return;
 
-    const float scaleX = static_cast<float>(screenWidth) / kCanvasWidth;
-    const float scaleY = static_cast<float>(screenHeight) / kCanvasHeight;
-    const float scale = std::min(scaleX, scaleY);
+    const float scale = UIDrawHelper::canvasScale(screenWidth, screenHeight);
 
     const float symbolSize = kSymbolSize * scale;
     const float symbolX = (screenWidth - symbolSize) * 0.5f;
@@ -183,9 +179,7 @@ void LoadingScreen::renderSymbol() {
 }
 
 void LoadingScreen::renderProgressBar() {
-    const float scaleX = static_cast<float>(screenWidth) / kCanvasWidth;
-    const float scaleY = static_cast<float>(screenHeight) / kCanvasHeight;
-    const float scale = std::min(scaleX, scaleY);
+    const float scale = UIDrawHelper::canvasScale(screenWidth, screenHeight);
 
     const float barW = kProgressBarWidth * scale;
     const float barH = kProgressBarHeight * scale;
@@ -217,9 +211,7 @@ void LoadingScreen::renderProgressBar() {
 void LoadingScreen::renderMessage() {
     if (!textRenderer || messageText.empty()) return;
 
-    const float scaleX = static_cast<float>(screenWidth) / kCanvasWidth;
-    const float scaleY = static_cast<float>(screenHeight) / kCanvasHeight;
-    const float scale = std::min(scaleX, scaleY);
+    const float scale = UIDrawHelper::canvasScale(screenWidth, screenHeight);
 
     const float textY = screenHeight * 0.5f + (kProgressBarY * scale) + kProgressBarHeight * scale + 30.0f * scale;
 
