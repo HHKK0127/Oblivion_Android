@@ -342,3 +342,34 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 - 手順: `drawGenericBackground`（`ui_draw_helper.cpp:437-500`）実読 → `kGenericBorder`/`0..1` を行番号で固定（事実1）。`generic_background.xml` 実読で crop 表（事実3）。objdump `0x58f191`〜`0x58f1d6` を実読して UV 式を再確認（事実2）。`0x58f092`/`0x58f0bb` の filewidth 計算と `0x581882` の `[esi+0x40]=1.0f` を確認。port asset 9 枚の PNG 寸法を実測（事実4）。
 - 主要アドレス: `0x58f1ac`（u0）`0x58f1c6`（du）`0x58f1be`（v0）`0x58f1d2`（dv）`0x58f092`/`0x58f0bb`（filewidth）`0x58eff6`/`0x58f006`（filewidth=width の分岐）`0x58ee9b`/`0x58eeab`/`0x58ee79`/`0x58ee8b`（cropx/cropy/width/height 取得）`0x581880`/`0x581882`（`[esi+0x40]=1.0f`）。
 - 結び: **修正は 4 辺の長さ軸のみ**（`1.0f` → `w/filewidth`、`h/fileheight`）。隅・center は不変。`filewidth`/`fileheight` は描画時取得＋キャッシュ（`ui_draw_helper.cpp` 内、シグネチャ不変）。**未適用（L2 待ち）。commit しない。**
+
+---
+
+## 追補（L2 実装時の逸脱、2026-12-10）
+
+- **実装 commit**: `891bbe8b`（初版）。
+
+**逸脱 1: GL クエリ不可（設計 §6 / P2 の `glGetTexLevelParameteriv`）**
+- Android NDK の `GLES3/gl3.h` は **関数 `glGetTexLevelParameteriv` と `GL_TEXTURE_WIDTH`/`GL_TEXTURE_HEIGHT` の両方を持たない**（実測: `gl3.h` 内 0 件、`GLES3/gl31.h`/`gl32.h` 内 1 件）。
+- → ビルド FAIL: `error: use of undeclared identifier 'GL_TEXTURE_WIDTH'`、続いて自前 enum を足すと `error: use of undeclared identifier 'glGetTexLevelParameteriv'`（関数も `gl3.h` に無い）。
+
+**逸脱 2: host スタブも不可**
+- ホストテストの `tools/host_tests/stubs/GLES3/gl31.h` は **2 行**（`#include <GLES3/gl3.h>` のみ）でトークン・関数を宣言せず、`host_gl_stubs.cpp` に `glGetTexLevelParameteriv` の no-op も無い。
+- → `gl31.h` を include してもホストリンクが壊れる。`tools/` は実装セッションの持ち物（本レーン範囲外）なので、スタブ追加はしない。
+
+**適応**
+- 既存の **`TextureLoader::getTextureSize(GLuint, int&, int&)`**（アップロード時に `s_textureSizes` へ登録した寸法。`ui_component.cpp:240`・`ui_inventory_panel.cpp:705` と同型）を**一次手段**に。
+- 未登録は **`0..1` フォールバック**（`ui_component.cpp` の stretch フォールバックと同趣旨）。UI スライスは `uiTex`→`TextureLoader::loadTextureFromAsset` 経由で**登録済み**。
+- **撤去した設計関数 3 つ**: `textureSize(GLuint)` / `textureSizeCache()` / `clearTextureSizeCache()`（設計 §(a)・§(b)）は**実装しない**。`cleanup()` への `clearTextureSizeCache()` 追加も不要（`TextureLoader::deleteTexture` が `s_textureSizes` から消す）。
+- **残置した設計要素**: `kGenericTextureZoom`/`kGenericTileScale`、`fileScale`、4 辺の `length/fileAxis` 置換、隅・center 不変。
+
+**条件 1（GL 二次手段）は未達** — 上記の理由で GL クエリのフォールバックは入れられない。一次手段が `TextureLoader::getTextureSize`、二次手段が `0..1`。`tools/` に host スタブ（`glGetTextureLevelParameteriv` の no-op とトークン）を足せば設計どおりにできるが、本レーンでは触らない。
+
+**検証**: `gradlew.bat assembleDebug` OK／ホストテスト ALL GREEN（`RaceSexPanelTests` 158/158）。既定パネル top/bottom u=`0.781`、left/right v=`0.488`。
+
+## 追補 2（条件 2〜4・6 の確認、2026-12-10）
+
+- **条件 2（9 辺が別テクスチャか）**: **9 種とも別ファイル**。`kGenericBgKeys[9]` = `genericbackground__center_background` / `__edge_top` / `__edge_bottom` / `__edge_left` / `__edge_right` / `__top_left_corner` / `__top_right_corner` / `__bottom_left_corner` / `__bottom_right_corner`（`ui_container_menu.cpp:42-50,207-212`）。各 `uiTex("menus/" + key)` が別 ID → `length/fileAxis` の分母は**各辺自身の寸法**で正しい。`[確定(ソース)]`
+- **条件 3（`kGenericTileScale` = `[esi+0x40]` の妥当性）**: `[esi+0x40]` は TileImage ctor フィールド（`0x581882`、既定 `1.0f`、`v745` 事実 2）。`generic_background.xml` は `_tile_size=1`（別物＝border 反復長）以外にスケール設定を持たず、`[esi+0x40]` を上書きしない。→ `drawGenericBackground` の全 caller は `generic_background` スライスを使うため、**定数 `1.0f` で現行全 caller に一致**。将来 `[esi+0x40]` を変える caller が出たら引数化が要る（`[部分確定]`）。
+- **条件 4（コンテキストロス/再ロードのキャッシュ失効）**: `TextureLoader::s_textureSizes` を消すのは `TextureLoader::deleteTexture` のみ（`texture_loader.cpp:81-88`）。`AssetManager::reloadAllAssets`→`clearCache`（`asset_manager.cpp:847-852`）は `textureCache` を消すだけで `s_textureSizes` は消さない。→ **失効漏れの余地あり**（ID 再利用時に古い寸法を引く）。ただし各アップロードが自分の寸法を登録し直すため、実害は ID 再利用かつ未 delete のときに限る。`TextureLoader` の context-loss ハンドラの有無は未確認（`[未確定]`、別チケット）。
+- **条件 6（全 caller とテクスチャ取得元）**: `drawGenericBackground` の caller は **15**（`audio_options_ui.cpp:431` / `controls_options_ui.cpp:859` / `gameplay_options_ui.cpp:470` / `options_ui.cpp:267` / `race_sex_panel.cpp:931` / `ui_container_menu.cpp:751,778,899` / `ui_dialogue.cpp:62` / `ui_level_up_menu.cpp:349` / `ui_message_box.cpp:217` / `ui_pause_menu.cpp:240` / `ui_quest_log.cpp:65` / `ui_sleep_wait_menu.cpp:396` / `video_options_ui.cpp:658`）。テクスチャは各 caller が `TextureLoader::loadTextureFromAsset`（または `uiTex` 経由）で読む `generic_background` 9 枚。`[確定(ソース)]`

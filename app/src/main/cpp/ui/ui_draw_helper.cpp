@@ -492,11 +492,16 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
     // The size comes from TextureLoader's upload-time registry (all slices are loaded
     // via loadTextureFromAsset); a missing entry falls back to the stretched 0..1 UV.
     const float fileScale = (kGenericTextureZoom / 100.0f) / kGenericTileScale;
-    auto sliceAxisUV = [&](GLuint tex, float length, bool useWidth) -> float {
+    auto textureAxis = [&](GLuint tex, bool useWidth) -> float {
         int tw = 0;
         int th = 0;
-        if (tex == 0 || !TextureLoader::getTextureSize(tex, tw, th)) return 1.0f;
-        const float fileAxis = static_cast<float>(useWidth ? tw : th) * fileScale;
+        if (tex != 0 && TextureLoader::getTextureSize(tex, tw, th)) {
+            return static_cast<float>(useWidth ? tw : th);
+        }
+        return 0.0f;  // unknown size -> sliceAxisUV falls back to the stretched 0..1 UV
+    };
+    auto sliceAxisUV = [&](GLuint tex, float length, bool useWidth) -> float {
+        const float fileAxis = textureAxis(tex, useWidth) * fileScale;
         return fileAxis > 0.0f ? length / fileAxis : 1.0f;
     };
     const float topU = sliceAxisUV(slices[1], w, true);
