@@ -414,11 +414,6 @@ void Renderer::resize(unsigned int width, unsigned int height) {
                             }
                         }
 
-                        if (playerSpells.empty()) {
-                            LOGD("No spells available for player");
-                            return;
-                        }
-
                         if (spellSelectionPanel) {
                             spellSelectionPanel->setSpells(playerSpells);
                             spellSelectionPanel->setVisible(true);

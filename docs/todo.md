@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 29f2d81be7f46972edca969bcf655bc798be8df3 -->
+<!-- hash: 4f16362d4be9477ee9d4f114361d42da1172e296 -->
 
 ## todo
 
@@ -114,6 +114,10 @@
 - [ ] `    #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
 - [ ] `    #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
 - [ ] `    #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
+- [ ] `    #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
+- [ ] `    #256` 【RE】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
+- [ ] `    #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
+- [ ] `    #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
 
 ## archived
 

@@ -19,10 +19,10 @@ if (playerSpells.empty()) {
 
 ## 状態
 
-- **未適用。** `renderer.cpp` は別レーン所有のため、ここでは差分のみ用意。
-- 適用は「現 master のビルドで Phase 5 を 1 回再確認 → 当てる」の順（ユーザー指示 2026-12-10）。
+- **適用済み（2026-12-10）。** 現 master のビルドで Phase 5 を再確認（`Cast spell button pressed` → `equippedSpells 0, knownSpells 3` → `Opened spell selection panel with 3 spells`）した後に当てた。
+- 適用したのは差分のみ（`git apply`）。`renderer.cpp` は別レーン所有のため、変更は最小 1 箇所。
 
-## 当て方
+## 当て方（再現用）
 
 ```
 git apply --check docs/evidence/246/mag_empty_panel.diff   # まず検査
