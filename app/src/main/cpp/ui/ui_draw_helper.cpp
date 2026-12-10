@@ -246,6 +246,8 @@ float UIDrawHelper::canvasScale(int screenW, int screenH) {
     if (screenW <= 0 || screenH <= 0) return 1.0f;
     const float s = std::min(static_cast<float>(screenW) / kCanvasW,
                              static_cast<float>(screenH) / kCanvasH);
+    // The guard above leaves both ratios > 0, so s is always > 0 here; the
+    // ternary is defensive only (no caller can reach the 1.0f arm).
     return s > 0.0f ? s : 1.0f;
 }
 
