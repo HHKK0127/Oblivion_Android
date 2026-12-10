@@ -8,6 +8,17 @@
 
 ---
 
+## L2 enable（2026-12-10）— `v784` 起動
+
+- **L2 enable（人間承認、2026-12-10）**。`app/` の編集禁止を解除。適用順は `v784`（`t#235` → 前後比較 → `#234⑤` → J → Part B D10 先頭）。
+- **編集可**: `app/src/main/cpp/engine/renderer.cpp` と `v784` 表の対象（`ui_draw_helper.h`/`ui_draw_helper.cpp`/`race_sex_panel.cpp`/`loading_screen.cpp`/`ui_inventory_panel.cpp`）。
+- **触らない**: `rust/`・`tools/`（実装セッションの持ち物）、`app/src/main/cpp/assets/esm_reader.cpp`。上記以外の `app/` は必要時に個別確認。
+- **適用規約**: ①直前に `git apply --check`（`v784` §0）②`grep '^@@'` で 3 ハンクが `onTouchEvent` 内か確認③`git status --porcelain` で `renderer.cpp` 未変更確認④前後比較は**必ずペア**⑤commit はパス列挙で `renderer.cpp` 単独（`git add -A` 禁止）⑥巻き戻しは `git checkout -- <file>`（`git checkout .` 禁止）⑦commit 前に `git fetch`＋`HEAD==origin`。
+- **state 更新は専用 commit**（裁定 3）。この記録の `HEAD_before_this_commit=349d507d`。
+- デバイス: `emulator-5554` 無し、実機 2 台（`G0011K0602760BPN`=KFMAWI / `192.168.16.157:5555`=Echo Show 5）。`t#235` はコード差分で足りる。実機確認段（`#234⑤` 以降）は空き確認の上で後段に置く。
+
+---
+
 # 00_longrun_state — 長時間キュー 再開点（唯一の resume point）
 
 最終更新: 2026-12-09（静的事項フェーズ終了・L2 待ち）。**次に読む者はここから始める。**
