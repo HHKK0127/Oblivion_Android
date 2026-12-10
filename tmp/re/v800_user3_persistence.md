@@ -167,6 +167,26 @@
 - `0x5C28F0` → **0 件**（`0x5CA010`/`0x5C4630`/`0x5C6EA0`/`0x5CDA30`/`0x5CDEF0` も 0）。
 - **negative の前提**: computed call（`call [base+idx*4]`）でも base が静的なら格納は `.rdata` に残る → データ出現 0 は「vtable/関数ポインタ表に無い」の証拠になる。`[確定(アドレス)(negative)]` 維持。
 
+### 追補2（指摘 1〜3、最終 3 点）
+
+**1. slot11 の周期と分岐構造 → (c) 確定**
+- slot11（`[menu+0x2C]`）の caller = **23 site（すべて間接）**、所属関数は engine 帯（`0x899B6A`/`0x89B3CC`/`0x89D0C4`/`0x8D33E0`/`0x8F59E0`/`0x92A350` …）。基底 `Menu` slot11 = `0x60D0A0: ret`（no-op）、RaceSexMenu slot11 = `0x5CE570`。
+- **`0x5C472D`/`0x5C4751` は同一基本ブロック**（`0x5C472D`〜`0x5C476A` に `jcc` なし）: `user3 := -user0`（`0x5C4746`）→ `:= 0`（`0x5C4758`）→ `:= 0`（`0x5C476A`）。
+- → **`-user0` は死書込み**（直後に上書き）。実効 = **`user3 := 0`**。→ **(c) 確定**: `-user0` は死経路、効くのは `:= 0` のみ。
+- → **発振しない**（`u = clicked + 0 = clicked` の 0/1）。B = 「open/refresh（および slot11）で `user3 := 0`」。`[確定(アドレス)]`
+
+**2. SetFloat の受け手オブジェクト（別タイル）**
+- `0x5C4630`: `0x585410(0xA6D318, arg)`（`0xA6D318` = **`"race_template_toggle"`**）で**名前からタイルを取得** → `esi` = その tile → `esi` に user3 を書く（`ecx=esi`）。**`this`(edi) ではない**。
+- `0x5C6EA0`/`0x5C8AF9`: `call 0x5C3440`（item tile 取得）の戻り（`eax`→`esi`/`ebp`）に user3 を書く。
+- `0x5C2B50`: 引数（`[esp+8]`）= `0x5CC107` ループが `0x5C3440` の戻り（item tile）を渡す → item tile に書く。
+- → **書き先 = 別タイル**（`race_template_toggle` tile / item tile）。**scroll bar の user3（step=`1`）とは別タイル** → 「user3=0 で step 消失」の反例は**立たない**。`[確定(アドレス)]`
+
+**3. INT_MIN 3 サイトの分岐構造（同一基本ブロック）**
+- `0x5C8AF9`〜`0x5C8B26` は**同一基本ブロック**（`jcc` なし）: `user3 := INT_MIN`（`0x5C8B00`）→ `:= [esp+0x1c]`（`0x5C8B14`）→ `:= 0.0`（`0x5C8B26`）。
+- → INT_MIN と `[esp+0x1c]` は**死書込み**、実効 = **`0.0`**。→ 「clamp 用の負値」に戻さず、**「INT_MIN は書くが即上書き、実効なし」**で確定。`[確定(アドレス)]`
+
+**4/5（L2 後）**: 4 = MenuRoot の user0 を 2.0 にする writer（未確認）。5 = **「クリック時に menu 側の退避スロットへ保存」は未検証**（`user3` が open で 0 に落ち、`user0 = clicked + user3` だけなら click の効果は残らない。次段で user0 の再計算元を確認する）。
+
 ## 来歴
 
 - ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。
