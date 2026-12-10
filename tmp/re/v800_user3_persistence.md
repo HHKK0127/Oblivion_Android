@@ -94,6 +94,48 @@
 - `0x5C28F0` の呼出経路（vtable/間接）。
 - port の `clicked`/`user3` 配線の実装状況（評価器はあるが menu cmd 配線は L2 後の走査対象）。
 
+## 追記（2026-12-10）— 指摘 A〜F の追試
+
+### A. HEAD の矛盾（解消）
+
+- `git merge-base --is-ancestor 7203bb9c b887d2ff` = **YES**（`7203bb9c` は `b887d2ff` の**祖先**）。`git branch --contains 7203bb9c`/`b887d2ff` とも `* master`、`git worktree list` の master worktree は `b887d2ff`。
+- → **矛盾なし**。`7203bb9c`（実装セッションの #236 ゲート）は v800 より**前**に入っていた。`HEAD==origin==b887d2ff` は我々の worktree（master）の等式として正しい。`[確定]`
+
+### B. `0x5CC107` の発火頻度（本件の核心）
+
+- `0x5CC107` を含む関数 = **`0x5CA010`**。その先頭は `push 0x40C; call 0x589B70`（=GetMenuByID(1036=RaceSexMenu)）→ 存在すれば `0x5CC1DD` へ、無ければ `0x582160(0,1)` で生成。→ **`0x5CA010` は RaceSexMenu の「open/生成」関数**。`[確定(アドレス)]`
+- caller 連鎖:
+  - `0x5CC107` ← `0x5CA010` ← **`0x57B7E0`**（`0x582160` で menu manager 取得 → `[+0x1c]`/`[+0x68]` 検査 → `[+0x68].user0(0xFAE)==2.0`(0xA379B4) ゲート → `0x9832E6` cast → `0x5CA010(1)`）。
+  - `0x57B7E0` ← **`0x505850`**（`if [0xB333C4](Player)!=0 call 0x57B7E0; return 1`。LE 参照 `0x70D6E8` に 1 件＝vtable/関数表スロット）／ **`0x66EAF0`**（engine、direct caller 15）。
+  - `0x5C472D` ← `0x5C4630` ← `0x5CA53A`/`0x5CA5C9`/`0x5CA5EB`/`0x5CA652`/`0x5CA674`（0x5CAxxx）。
+  - `0x5C6F74` ← `0x5C6EA0` ← `0x5CBC9F`/`0x5CDBDD`。
+- → **item build（`0x5CC107`）は「メニュー open/生成時」**（`0x5CA010` が `GetMenuByID(0x40C)` で存在チェックし、無い時のみ構築）。(b)/(c) ではない。`[部分確定]`（`0x66EAF0`/`0x505850` の完全な呼出周期は未確定）
+- **含意**: user3 の reset は **メニュー open 時**に走る。→「押下中のみ index が動く」は、open 以降 user3 が基準値のまま（(a)）で整合。`user0 = clicked + user3` は同フレーム内の一時合成。
+
+### C. sentinel `-2147483648.0` の consumer（未検出 → 降格）
+
+- `0xA6D2D8` の全参照 = **19 件、すべて `fld DWORD PTR ds:0xa6d2d8`**（`0x5C4590`/`0x5C5FFF`/…/`0x802B3A`/`0x88DE94`/`0x88DF51`）。**`cmp`/`comisd` で `0xA6D2D8` を比較する site は 0 件**。
+- `0xFB1` を `INT_MIN`(0x80000000)/`0xCF000000` と比較する命令も **0 件**。
+- → **「sentinel」は命名にすぎない**（consumer 未検出）。`[部分確定]` に**降格**（`[確定]` を撤回）。
+
+### D. 「retain 0 件」の scope（全 exe）
+
+- 全 exe で **`push 0xFAE` + `GetFloat(0x588BD0)` → 8 命令以内に `push 0xFB1` + `SetFloat(0x58CEB0)`** を機械走査 → **3 件、すべて `fchs` 付き（= `-user0`）**:
+  - `0x5C2B55→0x5C2B67`（**帯外**、`0x5C2B50` 内）
+  - `0x5C472D→0x5C473F`（帯内）/ `0x5C6F74→0x5C6F86`（帯内）
+- → **`user3 := user0`（正の retain）は exe 全体で 0 件**（帯内 2・帯外 1、すべて negate）。`[確定(アドレス)]`（帯外にも retain なし＝「他メニューは retain する」可能性は否定）
+
+### E. writer 131 の帯外分布
+
+- `push 0xFB1` + `SetFloat` の writer = **131**。うち **帯内(0x5C4000-0x5D0000) = 51 / 帯外 = 80**（0x59=11 / 0x5A=24 / 0x5B=16 / 0x5C=4 / 0x5D=25）。
+- → **`user3` は RaceSex 専用スロットではない**（80 site が他メニュー）。他メニューの `user3` は別義（scroll step / manual set 等）であり、RaceSex の reset 機構を一般化しない。`[確定(アドレス)]`
+
+### F. `0x5C28F0` の直接 caller 0（間接も確認）
+
+- exe 全体で LE 絶対 `F0 28 5C 00` を検索 → **0 件**（`0x5C28F0` を指す dword が vtable/関数ポインタ表にも無い）。
+- → `[確定(アドレス)(negative)]` を**維持**（direct-only ではなくデータ出現 0 を確認）。
+- 参考: `0x5CA010`/`0x5C4630`/`0x5C6EA0`/`0x57B7E0`/`0x66EAF0` も LE 出現 **0**（direct 呼出のみ）。
+
 ## 来歴
 
 - ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。

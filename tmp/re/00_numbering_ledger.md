@@ -756,3 +756,4 @@
 - 陰性: `push 0xFB1` 189 件を call 分類、`user0→user3` は `fchs` 付きのみ、`call 0x5C28F0`=0 件、port 評価器の実体確認。
 - 未確認: click 結果の永続化の実体（menu 側の保持先）、`0x5C28F0` の呼出経路、port の `clicked`/`user3` 配線。
 - precheck OK。`app/` 非接触（読み取りのみ）。
+- **追試 A〜F（2026-12-10）**: A=HEAD 矛盾なし（`7203bb9c` は `b887d2ff` の**祖先**）/ B=item build `0x5CA010` は **RaceSexMenu open/生成時**（`GetMenuByID(0x40C)`、毎フレームではない）/ C=`[0xA6D2D8]` の比較 consumer **0 件** → 「sentinel」は `[部分確定]` に**降格** / D=正の retain **全 exe 0 件**（3 site すべて `fchs`）/ E=writer 131 のうち **帯外 80**（`user3` は RaceSex 専用でない）/ F=`0x5C28F0` の LE 絶対出現 **0 件**（negative 維持）。走査基点 SHA=`b887d2ff`（`7203bb9c` は `rust/nif-core` のみ）。
