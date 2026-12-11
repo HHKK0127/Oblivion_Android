@@ -105,3 +105,16 @@
 - **user0 の tile**: `0x5b5034` は `call 0x402e30`(sprintf) 直後に `[esi+0x2c]`（テキスト tile）へ SetString(user0)、`0x5b5049` は別 tile `ebx`（リスト pane）へ SetFloat(user0)。→ 同一 tile に両型は来ない。`[部分確定]`
 - **`0xb3b0b0` bucket0**: index（`esi*16`）の導出と「bucket0 のみ drain」の理由は未確定（teardown `0x58bd50` は bucket0 固定）。`[部分確定]`
 - **GetFloat(user0) 125 site の receiver**: item tile か menu か未分類。`[部分確定]`
+
+## trait id 表（実測・登録解決 2026-12-11）
+
+`0x58A0A0` 登録列を文字列へ解決して確定:
+- `0xFCA`=**height**、`0xFCB`=width、`0xFD2`=zoom、`0xFD3`=font、`0xFD4`=wrapwidth、`0xFD5`=wraplimit（**dead**）、`0xFD6`=wraplines、`0xFD8`=**ishtml**、`0xFDE`=string、`0xFEF`=**pagecount**、`0xFF0`=xdefault、`0xFAE`=user0、`0xFE1`=clicked、`0xFDD`=mouseover。
+- **訂正**: 旧記述「0xFCA=ishtml」は誤り。**0xFCA=height、0xFD8=ishtml**。
+
+## パイロット入力（AA 実測）
+
+- `BOOK.DESC` はマークアップ有り（先頭 200 件中 129 件、`<br`=1583）。→ ishtml 分岐は**実装対象**。
+- ishtml reader = 単一 site `0x592493`（getTraitFloat 0xFD8）→ false=`0x576670`(plain) / true=`0x578c10`(HTML)。`<br>` 強制改行 = **0x0A 挿入**（`0x585156`）。
+- 折り返し: `0x58E870` に高さ引数なし。height(0xFCA) は内部 read、height/width/pagecount は**出力**（`0x592951`/`0x59293d`/`0x5928fe`）。縦制約は `wraplines`(0xFD6)。`book_menu.xml` は wraplines 未設定・`<height> 600`(window)・`<ishtml> true`。
+- font(0xFD3) は **1-based id** → `int(font-1)` を `0x576a30`（font manager）`[eax+edi*4]` で解決。描画は font 再解決しない（組版時のみ）。
