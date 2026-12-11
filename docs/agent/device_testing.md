@@ -80,3 +80,15 @@
 - 検証で `settings put` / `svc power` を変えたら、**元値に戻す**。
 - 元値が分からない設定（`screen_off_timeout` など）は、**戻さず「変更した」と報告・記録に残す**（推定値で上書きしない）。
   例: `settings put system screen_off_timeout 1800000`（既定へ戻せない場合はその旨を書く）。
+
+## adb とパス（Windows バイナリ）
+
+- `adb.exe` は Windows の実行ファイルなので、**WSL の `/tmp/...` や `/mnt/d/...` を読めない**（`failed to stat ...`）。
+  APK を退避して後から `install -r` するなら、**Windows 可視パス**（リポジトリ内 `app/build/outputs/apk/debug/` など）に置く。
+- `git apply` はリポジトリ相対なので WSL 側で動く。混同しない。
+
+## コンソール（デバッグ）を実機で開く
+
+- デバッグパネル: `D` ボタン（`btn_debug_toggle`、bounds `[15,15][69,69]` → tap `(42,42)`）→ `Debug Console`（`btn_debug_console`、bounds `[15,142][405,196]` → tap `(210,169)`）。
+- コマンド入力: コンソールが開くと `console_input_sink`（EditText）が focus を取る。`adb shell input text <cmd>` → `adb shell input keyevent 66`(Enter) で送信、`keyevent 111`(ESC) で閉じる。
+- `uiautomator dump` の bounds は **1920x1128**（画面 1920x1200 から nav 72px 控除）。tap 座標はこの系で読める。

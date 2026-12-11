@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: b05ed2b27ceeda5a8a84808b01a518da45165865 -->
+<!-- hash: 89d36adc807d1f2b5933c67e119970f2f6ffcbc4 -->
 
 ## todo
 
@@ -127,7 +127,11 @@
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `    #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
   > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
-- [ ] `    #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
+
+## done
+
+- [x] `    #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
+  > landed: commit 8b710ec3（push 済み、HEAD=origin/master=8b710ec3）。  実装: `ui/game_console.h`（GameSystemRefs::clearSpells ＋ cmdClearSpells 宣言）、`ui/game_console.cpp`（registerCommand("clearspells") ＋ cmdClearSpells）、`engine/renderer.cpp` ref 1 行。  実機確認（G0011K0602760BPN、実 ESM、before/after 両ビルド）: - after: `console clearspells: known=3 equipped=0` → MAG で `Opened spell selection panel with 0 spells`（空パネルが開く）。 - before（早期 return を一時的に戻したビルド）: MAG で `No spells available for player`（パネル開かず）。 - 3 件ケース（回帰）: `Opened spell selection panel with 3 spells`。 証拠: docs/evidence/246/{01,02,03}_*、README。
 
 ## archived
 

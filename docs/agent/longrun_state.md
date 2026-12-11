@@ -314,3 +314,15 @@
 - **0 件ケースは到達不可**: `renderer.cpp:3441` が `(race.flags & 1u) == 0 → continue` で playable 種族のみ列挙、全 playable 種族が racial spell を持つ、コンソールに呪文削除コマンドなし、`applyRace`（`player.cpp:227-244`）が必ず付与。Race ページのスライダーで race 変更は可（Argonian→Imperial を実機確認）だが提示は playable のみ。→ **0 件分岐はコード読解でのみ確認**。受入を実機で測るにはテスト用フック（例 `clearspells`）が要る（`ui/game_console.*` 凍結＋`renderer.cpp` に refs 1 本）→ 人間判断待ち。
 - **起票・整理**: `#259`（空リストのプレースホルダ、`#246` 残件・`#246` は閉じない）。`#250` に修正規則「**UI 矩形 > 仮想スティック円**」を記載し `#249` から参照（両 close は修正後）。`device_testing.md` に罠 2 件（`pgrep` 自己マッチ／設定の後始末）→ `fcc77691`。
 - **後始末**: ESM 削除（`files/data` 空）、`log.tag` 空、`stayon false`。
+
+## 追記（2026-12-11 16:13）— clearspells 実装・#246 実機確定
+
+- **test hook `clearspells` を実装**: `ui/game_console.h`（`GameSystemRefs::clearSpells` ＋ `cmdClearSpells` 宣言）、`ui/game_console.cpp`（`registerCommand("clearspells")` ＋ 実装）、`engine/renderer.cpp` は ref 1 行（known/equipped を clear し `console clearspells: known=%zu equipped=%zu` を LOGI）。commit `8b710ec3`（push 済み）。起票 `#260`（close 済み）。`#259` の受入を更新（空でも開き「呪文なし」相当の 1 行を出す／空箱は不可／原作文言は未取得のため仮テキスト可）。
+- **実機確認（2 ビルド、before/after 対）**:
+  - after（パッチ済み）: `console clearspells: known=3 equipped=0` → MAG で `Opened spell selection panel with 0 spells`（空パネルが開く）。画面 `docs/evidence/246/02_after_0spell_empty_panel.png`。
+  - before（早期 return を一時的に戻したビルド）: MAG で `No spells available for player`（パネル開かず）。画面 `03_before_0spell_nothing.png`。
+  - 3 件回帰: `Opened spell selection panel with 3 spells`。画面 `01_after_3spell_panel.png`。
+- → **`#246` の受入「0 件で MAG がパネルを開く」は実機で証明済み**。残件は `#259`（空箱のプレースホルダ）。
+- **コンソールの開き方（実機手順）**: `D`(42,42) → `Debug Console`(210,169) → `input text clearspells` → `keyevent 66` → `keyevent 111`(ESC) → `D` でパネルを閉じる。`uiautomator dump` の bounds は 1920x1128（nav 72px）。`btn_debug_console` bounds `[15,142][405,196]`。
+- **後始末**: ESM 削除、`log.tag.Renderer`/`UISystem`/`ConsoleInputBridge` 空、`stayon false`。端末の APK は after ビルド（sha256 `0f0533a07c09675716cd02905389c9197f363645ff9eb71307b1b33e9e5d08a2`）。**古い `app/build/outputs/apk/debug/app-debug.apk`（before ビルド）は削除**（ソースと不一致のため。次回は要ビルド）。
+- **注意（並行レーン）**: ローカル HEAD は並行 RE セッションの commit `27433d19`（`tmp/re/evt_model_design.md`）が 1 つ先行している（本作業分 `8b710ec3` は push 済み）。
