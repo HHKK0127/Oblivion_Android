@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: ab0727f43d223efb5b7468795d7e1f86e3a11b9e -->
+<!-- hash: 35c051898b94eab57297d980c20d9d981c7c093c -->
 
 ## todo
 
@@ -117,7 +117,9 @@
 - [ ] `    #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
 - [ ] `    #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
 - [ ] `    #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
+  > D9 文言訂正: 原作 OK は stats を再計算しない（0x5C2F20 は見た目適用のみ、stats/name writer 0）。port が stats 再計算しているなら『削除』が正しい。D9 は『原作に合わせ stats 再計算を外す』と読み替える。
 - [ ] `    #256` 【RE】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
+  > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
 - [ ] `    #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
 - [ ] `    #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
 - [ ] `    #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す

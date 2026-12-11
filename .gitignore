@@ -170,3 +170,6 @@ graphify-out/
 
 # Vendored Rust workspace: build output stays local (source under rust/).
 rust/target/
+
+# Havok fixture (lane W / v1070). *.nif は 22 行目で無視されるため再包含。
+!docs/evidence/fixtures/havok/**
