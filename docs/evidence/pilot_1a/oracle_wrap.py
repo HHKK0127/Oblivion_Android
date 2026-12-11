@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Independent re-implementation of UIBookReader::wrapText for pilot 1a.
+
+Inputs (all local, no device access):
+  * Oblivion.esm BOOK DESC subrecords for the three fixtures
+  * app/src/main/assets/fonts/tahoma_bold_small.fnt (glyph advances)
+  * the "paginate:" / "wrapline" log lines captured from the device
+
+It re-derives the greedy wrap from the .fnt advance table and compares it with
+what the device logged. It deliberately does not call any C++ code: the only
+shared artefacts are the raw .fnt and the raw DESC bytes.
+
+Width model (text_renderer.cpp getTextWidth, non-Roboto branch):
+    fontScale = 0.85 * (atlas.fontSize / 22) * fontSizeMultiplier
+    width     = sum over codepoints of atlas.advance * fontScale
+fontSizeMultiplier is runtime state (TextRenderer::fontSizeMultiplier_), so it is
+FITTED from the logged rows and every row must agree with the same value.
+Codepoints with no glyph record fall through to the CJK face in the C++ path;
+those rows are reported but not width-compared (the oracle has no Noto metrics).
+
+Usage:
+  python3 oracle_wrap.py <logcat.txt> [...]
+"""
+
+import struct
+import sys
+
+ESM = "/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion.esm"
+FNT = "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/app/src/main/assets/fonts/tahoma_bold_small.fnt"
+
+BODY_SCALE = 0.85           # UIBookReader::paginate / renderBody bodyScale
+WANT = [0x0008DC4A, 0x0006B5C0, 0x0006B5D3]
+
+
+def read_books(path, want):
+    raw = open(path, "rb").read()
+    out = {}
+    i, n = 0, len(raw)
+    while i + 20 <= n:
+        tag = raw[i:i + 4]
+        size = struct.unpack_from("<I", raw, i + 4)[0]
+        if tag == b"GRUP" and raw[i + 8:i + 12] == b"BOOK":
+            sub = raw[i + 20:i + size]
+            j = 0
+            while j + 20 <= len(sub):
+                tt = sub[j:j + 4]
+                ss = struct.unpack_from("<I", sub, j + 4)[0]
+                fid = struct.unpack_from("<I", sub, j + 12)[0]
+                if tt == b"BOOK" and fid in want:
+                    d = sub[j + 20:j + 20 + ss]
+                    k = 0
+                    subs = {}
+                    while k + 6 <= len(d):
+                        st = d[k:k + 4]
+                        sz = struct.unpack_from("<H", d, k + 4)[0]
+                        subs.setdefault(st, d[k + 6:k + 6 + sz])
+                        k += 6 + sz
+                    out[fid] = subs.get(b"DESC", b"")
+                j += 20 + ss
+            break
+        i += 20 + size
+    return out
+
+
+def strip_markup(b):
+    """Mirror of stripMarkup(): drop <...>, turn <br>/<p>/</p>/<div> into '\n'."""
+    s = b.split(b"\0")[0].decode("cp1252")
+    out = []
+    i = 0
+    while i < len(s):
+        if s[i] != "<":
+            out.append(s[i])
+            i += 1
+            continue
+        close = s.find(">", i)
+        if close < 0:
+            out.append(s[i:])
+            break
+        tag = s[i + 1:close].lower()
+        if tag.startswith(("br", "p", "/p", "div")):
+            out.append("\n")
+        i = close + 1
+    return "".join(out)
+
+
+def load_advances(path):
+    buf = open(path, "rb").read()
+    font_size = struct.unpack_from("<f", buf, 0)[0]
+    adv = {}
+    for i in range(255):
+        off = 344 + i * 56
+        if off + 56 > len(buf):
+            break
+        f = struct.unpack_from("<14f", buf, off)
+        if f[3] == 0.0 and f[4] == 0.0 and f[5] == 0.0 and f[11] == 0.0:
+            continue
+        adv[i + 1] = f[11]          # record i -> codepoint i+1
+    adv.setdefault(32, font_size * 0.35)   # synthesized space
+    return font_size, adv
+
+
+def line_width(text, font_size, adv, mult):
+    fscale = BODY_SCALE * (font_size / 22.0) * mult
+    return sum(adv[ord(c)] * fscale for c in text)
+
+
+def wrap(text, max_width, font_size, adv, mult):
+    cps = list(text)
+    count = len(cps)
+    fscale = BODY_SCALE * (font_size / 22.0) * mult
+    lines = []
+    start = 0
+    while start < count:
+        i = start
+        last_space = -1
+        x = 0.0
+        while i < count:
+            ch = cps[i]
+            if ch == "\n":
+                break
+            cp = ord(ch)
+            a = adv.get(cp, adv[32]) * fscale
+            if x + a > max_width and i > start:
+                break
+            x += a
+            if ch == " ":
+                last_space = i
+            i += 1
+        if i >= count:
+            lines.append((start, count))
+            start = count
+        elif cps[i] == "\n":
+            lines.append((start, i))
+            start = i + 1
+        elif last_space >= 0 and last_space > start:
+            lines.append((start, last_space))
+            start = last_space + 1
+        else:
+            lines.append((start, i))
+            start = i
+    return lines or [(0, 0)]
+
+
+def parse_log(paths):
+    """-> {formid: {"bodyChars", "bodyWidth", "rows": [(idx,s,e,w)]}}"""
+    books = {}
+    cur = None
+    for path in paths:
+        for line in open(path, errors="ignore"):
+            if "paginate: bodyChars=" in line:
+                body = line.split("paginate: bodyChars=")[1]
+                cur = {
+                    "bodyChars": int(body.split()[0]),
+                    "bodyWidth": float(body.split("bodyWidth=")[1].split()[0]),
+                    "rows": [],
+                }
+            elif "wrapline\t" in line and cur is not None:
+                idx, s, e, w = line.split("wrapline\t")[1].split("\t")
+                cur["rows"].append((int(idx), int(s), int(e), float(w)))
+            elif "Book opened: 0x" in line and cur is not None:
+                fid = int(line.split("Book opened: 0x")[1][:8], 16)
+                books[fid] = cur
+                cur = None
+    return books
+
+
+def main():
+    font_size, adv = load_advances(FNT)
+    print(f".fnt fontSize={font_size:.3f} glyphs={len(adv)}")
+
+    descs = read_books(ESM, set(WANT))
+    logs = parse_log(sys.argv[1:])
+    print(f"books with a log block: {[hex(k) for k in logs]}")
+
+    fails = 0
+    mult = None
+    for fid in WANT:
+        if fid not in logs:
+            print(f"\n=== 0x{fid:08X} MISSING log block")
+            fails += 1
+            continue
+        text = strip_markup(descs[fid])
+        got = logs[fid]
+        maxw = got["bodyWidth"]
+        # fit the runtime fontSizeMultiplier from the first fully-covered row
+        first = next((r for r in got["rows"]
+                      if all(ord(c) in adv for c in text[r[1]:r[2]]) and r[2] > r[1]), None)
+        if first and mult is None:
+            base = line_width(text[first[1]:first[2]], font_size, adv, 1.0)
+            mult = first[3] / base
+        use_mult = mult if mult else 1.0
+
+        exp = wrap(text, maxw, font_size, adv, use_mult)
+        print(f"\n=== 0x{fid:08X} DESC={len(descs[fid])}B bodyChars oracle={len(text)} "
+              f"device={got['bodyChars']} maxWidth={maxw:.2f}")
+        if len(text) != got["bodyChars"]:
+            print("  FAIL bodyChars")
+            fails += 1
+        if len(exp) != len(got["rows"]):
+            print(f"  FAIL line count oracle={len(exp)} device={len(got['rows'])}")
+            fails += 1
+        for k, (_, ds, de, dw) in enumerate(got["rows"]):
+            os_, oe = exp[k] if k < len(exp) else (-1, -1)
+            seg = text[ds:de]
+            covered = all(ord(c) in adv for c in seg)
+            ow = line_width(seg, font_size, adv, use_mult) if covered else None
+            breaks_ok = (ds, de) == (os_, oe)
+            width_ok = (ow is None) or abs(ow - dw) < 0.02
+            over = covered and ow > maxw + 1e-3
+            ok = breaks_ok and width_ok and not over
+            if not ok:
+                fails += 1
+            note = "" if covered else " (cp not in .fnt -> CJK path, width not compared)"
+            print(f"  line {k}: oracle[{os_},{oe}) dev[{ds},{de}) "
+                  f"width={'--' if ow is None else f'{ow:.2f}'} dev {dw:.2f} "
+                  f"{'ok' if ok else 'FAIL'}{note}")
+        # maximality: the codepoint that starts the next row must not have fit
+        for k, (_, ds, de, dw) in enumerate(got["rows"][:-1]):
+            if de >= len(text) or text[de] in ("\n", " "):
+                continue
+            seg = text[ds:de]
+            if not all(ord(c) in adv for c in seg):
+                continue
+            nxt = line_width(seg, font_size, adv, use_mult) + \
+                adv.get(ord(text[de]), adv[32]) * BODY_SCALE * (font_size / 22.0) * use_mult
+            if nxt <= maxw + 1e-3:
+                print(f"  FAIL maximality line {k}: next cp fits ({nxt:.2f} <= {maxw:.2f})")
+                fails += 1
+
+    print(f"\nfitted fontSizeMultiplier={mult}")
+    print(f"RESULT failures={fails}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

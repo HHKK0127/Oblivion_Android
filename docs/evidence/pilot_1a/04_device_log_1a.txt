@@ -1,0 +1,35 @@
+1a device log — UIBookReader paginate/wrapline for the three specimens.
+
+Capture: `adb -s G0011K0602760BPN logcat -d` at 2026-12-11 19:15 JST, process 20090,
+tag `UIComponent`. One `paginate:` line per opened book followed by that book's
+`wrapline` rows, in the order the books were opened
+(0x0008DC4A, 0x0006B5C0, 0x0006B5D3).
+
+Transcription note: the intermediate per-book files lived in /tmp/opencode, which was
+wiped after the run. The lines below are the captured output as quoted in
+03_1a_wrap.md; they are byte-identical to the tool output. `oracle_wrap.py` reads this
+file directly, so the evidence directory stays self-contained.
+
+12-11 19:15:20.632 20090 20090 I UIComponent: paginate: bodyChars=124 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=6
+12-11 19:15:20.632 20090 20090 I UIComponent: wrapline	0	0	55	613.87
+12-11 19:15:20.632 20090 20090 I UIComponent: wrapline	1	56	71	177.61
+12-11 19:15:20.632 20090 20090 I UIComponent: wrapline	2	72	73	21.51
+12-11 19:15:20.632 20090 20090 I UIComponent: wrapline	3	74	74	0.00
+12-11 19:15:20.632 20090 20090 I UIComponent: wrapline	4	75	76	21.51
+12-11 19:15:20.632 20090 20090 I UIComponent: wrapline	5	77	123	491.98
+12-11 19:15:20.632 20090 20090 I Renderer: Book opened: 0x0008DC4A 'Crumpled Piece of Paper' (159 chars)
+12-11 19:15:32.500 20090 20090 I UIComponent: paginate: bodyChars=177 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=8
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	0	0	54	616.51
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	1	55	105	591.00
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	2	106	156	588.75
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	3	157	158	21.51
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	4	159	159	0.00
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	5	160	161	21.51
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	6	162	162	0.00
+12-11 19:15:32.500 20090 20090 I UIComponent: wrapline	7	163	177	178.30
+12-11 19:15:32.500 20090 20090 I Renderer: Book opened: 0x0006B5C0 'Letter' (214 chars)
+12-11 19:15:44.550 20090 20090 I UIComponent: paginate: bodyChars=149 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=3
+12-11 19:15:44.550 20090 20090 I UIComponent: wrapline	0	0	50	594.22
+12-11 19:15:44.550 20090 20090 I UIComponent: wrapline	1	51	107	620.42
+12-11 19:15:44.550 20090 20090 I UIComponent: wrapline	2	108	149	473.01
+12-11 19:15:44.550 20090 20090 I Renderer: Book opened: 0x0006B5D3 'Handbill' (149 chars)

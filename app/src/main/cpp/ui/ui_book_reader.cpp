@@ -2,9 +2,17 @@
 #include "placeholder_assets.h"
 #include "ui_draw_helper.h"
 #include <GLES3/gl3.h>
+#include <android/log.h>
 #include <algorithm>
 #include <cctype>
 #include <sstream>
+
+#ifndef LOG_TAG
+#define LOG_TAG "UIBookReader"
+#endif
+#ifndef LOGI
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#endif
 
 namespace {
 
@@ -43,51 +51,111 @@ std::string stripMarkup(const std::string& in) {
     return out;
 }
 
-// Greedy word wrap. CJK text has no spaces, so a run without a break
-// opportunity is split at the character budget instead of overflowing.
-std::vector<std::string> wrapText(const std::string& text, size_t maxChars) {
-    std::vector<std::string> lines;
-    if (maxChars == 0) return lines;
-
-    std::istringstream stream(text);
-    std::string paragraph;
-
-    while (std::getline(stream, paragraph)) {
-        if (!paragraph.empty() && paragraph.back() == '\r') {
-            paragraph.pop_back();
+// Byte offset of each UTF-8 codepoint in s (its lead byte).
+std::vector<size_t> utf8Offsets(const std::string& s) {
+    std::vector<size_t> offsets;
+    for (size_t i = 0; i < s.size();) {
+        offsets.push_back(i);
+        const unsigned char c = static_cast<unsigned char>(s[i]);
+        size_t len = 1;
+        if ((c & 0xE0) == 0xC0) {
+            len = 2;
+        } else if ((c & 0xF0) == 0xE0) {
+            len = 3;
+        } else if ((c & 0xF8) == 0xF0) {
+            len = 4;
         }
+        i += std::min(len, s.size() - i);
+    }
+    return offsets;
+}
 
-        if (paragraph.empty()) {
-            lines.emplace_back();
-            continue;
+// One wrapped line plus the codepoint range [startChar, endChar) it was taken
+// from, so pagination can report where each page starts and ends in the body.
+struct WrappedLine {
+    std::string text;
+    size_t startChar = 0;
+    size_t endChar = 0;
+    float width = 0.0f;
+};
+
+// Greedy wrap measured in pixels with TextRenderer::getTextWidth, so a line that
+// paginate accepts never overflows the drawn width. Paragraph breaks ('\n' from
+// stripMarkup's <br>/<p>) stay hard breaks. CJK runs carry no spaces, so when no
+// word boundary fits the line is split between codepoints.
+std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
+                                  TextRenderer* tr, float scale) {
+    std::vector<WrappedLine> lines;
+    const std::vector<size_t> offsets = utf8Offsets(text);
+    const size_t count = offsets.size();
+
+    if (!tr || maxWidth <= 0.0f) {
+        lines.push_back(WrappedLine{text, 0, count});
+        return lines;
+    }
+
+    auto byteEnd = [&](size_t cp) {
+        return (cp + 1 < count) ? offsets[cp + 1] : text.size();
+    };
+    auto emit = [&](size_t startCp, size_t endCp) {
+        WrappedLine line;
+        if (endCp > startCp) {
+            const size_t begin = offsets[startCp];
+            line.text = text.substr(begin, byteEnd(endCp - 1) - begin);
         }
+        line.startChar = startCp;
+        line.endChar = endCp;
+        // Exact width of what will be drawn: a word break shortens the line below
+        // the value the scan accumulated, and the oracle compares this number.
+        line.width = line.text.empty() ? 0.0f
+                                       : tr->getTextWidth(line.text, scale);
+        lines.push_back(std::move(line));
+    };
 
-        std::string line;
+    size_t start = 0;
+    while (start < count) {
+        size_t i = start;
         size_t lastSpace = std::string::npos;
-
-        for (char ch : paragraph) {
-            line.push_back(ch);
+        float x = 0.0f;
+        while (i < count) {
+            const char ch = text[offsets[i]];
+            if (ch == '\n') {
+                break;
+            }
+            // No kerning: the width of a run is the sum of per-codepoint advances,
+            // so accumulate one codepoint at a time instead of re-measuring the
+            // whole prefix on each step.
+            const size_t end = byteEnd(i);
+            const float advance =
+                tr->getTextWidth(text.substr(offsets[i], end - offsets[i]), scale);
+            if (x + advance > maxWidth && i > start) {
+                break;
+            }
+            x += advance;
             if (ch == ' ') {
-                lastSpace = line.size() - 1;
+                lastSpace = i;
             }
-
-            if (line.size() >= maxChars) {
-                if (lastSpace != std::string::npos && lastSpace > 0) {
-                    lines.push_back(line.substr(0, lastSpace));
-                    line = line.substr(lastSpace + 1);
-                } else {
-                    lines.push_back(line);
-                    line.clear();
-                }
-                lastSpace = std::string::npos;
-            }
+            ++i;
         }
 
-        if (!line.empty()) {
-            lines.push_back(line);
+        if (i >= count) {
+            emit(start, count);
+            start = count;
+        } else if (text[offsets[i]] == '\n') {
+            emit(start, i);            // hard break; empty lines stay empty
+            start = i + 1;
+        } else if (lastSpace != std::string::npos && lastSpace > start) {
+            emit(start, lastSpace);    // break at the word boundary, drop the space
+            start = lastSpace + 1;
+        } else {
+            emit(start, i);            // no boundary: split before the overflowing cp
+            start = i;
         }
     }
 
+    if (lines.empty()) {
+        lines.push_back(WrappedLine{std::string(), 0, 0});
+    }
     return lines;
 }
 
@@ -139,33 +207,62 @@ void UIBookReader::closeBook() {
 void UIBookReader::paginate(const std::string& body) {
     pages.clear();
 
-    const int linesPerPage = getLinesPerPage();
-    if (linesPerPage <= 0) {
+    // book_menu.xml:104 sets book_page_1_text's <wrapwidth> from BookMenu.user4.
+    // For a book, user0 is 1 (book_menu.xml:11 comment "false = scroll, true =
+    // book"; 0x596067 writes user0 from the book record), so the <user4> node
+    // book_menu.xml:15-19 evaluates to 0 + 510: the 260 is dropped by
+    // <onlyifnot ... trait="user0"/>. XML lengths live in the 1280x960 menu
+    // canvas, so the drawn width is 510 * canvasScale.
+    // 1b replaces kBookPageWidthXml with the value supplied by the menu evaluator.
+    static constexpr float kBookPageWidthXml = 510.0f;
+    static constexpr float kMenuCanvasWidth = 1280.0f;
+    static constexpr float kMenuCanvasHeight = 960.0f;
+
+    const float canvasScale = std::min(
+        static_cast<float>(screenWidth) / kMenuCanvasWidth,
+        static_cast<float>(screenHeight) / kMenuCanvasHeight);
+    const float bodyWidth = kBookPageWidthXml * canvasScale;
+    const float bodyScale = 0.85f;  // must match renderBody's renderText scale
+
+    // A zero width would loop forever in wrapText; say why the page is unbroken so
+    // the next run does not have to rediscover it.
+    if (!textRenderer || bodyWidth <= 0.0f) {
+        LOGI("paginate: no width (textRenderer=%p bodyWidth=%.2f) -> single page",
+             static_cast<void*>(textRenderer), bodyWidth);
         pages.push_back(body);
         return;
     }
 
-    // Approximate the character budget from the panel width. The Oblivion
-    // face is proportional, so this is a conservative estimate that keeps
-    // lines inside the frame.
-    const float bodyWidth = getBodyWidth();
-    const size_t maxChars = static_cast<size_t>(std::max(16.0f, bodyWidth / 11.0f));
+    const size_t bodyChars = utf8Offsets(body).size();
 
-    const std::vector<std::string> lines = wrapText(body, maxChars);
-    if (lines.empty()) {
-        pages.emplace_back();
-        return;
+    // openBook() turns book style on right after paginate(), and that selects the
+    // TKaisho CJK face the body is drawn with. Measure with it on so the wrapped
+    // width matches the drawn width.
+    textRenderer->setBookStyle(true);
+
+    const std::vector<WrappedLine> lines =
+        wrapText(body, bodyWidth, textRenderer, bodyScale);
+
+    LOGI("paginate: bodyChars=%zu bodyWidth=%.2f scale=%.2f font=%s "
+         "screen=%dx%d canvasScale=%.4f linesPerPage=unlimited lines=%zu",
+         bodyChars, bodyWidth, bodyScale,
+         textRenderer->getFontTypeName(textRenderer->getActiveFont()),
+         screenWidth, screenHeight, canvasScale, lines.size());
+
+    // 1a compares line breaks, not page boundaries, so every line lands on one
+    // page. 1a-2 adds the real vertical cap (book_page_1_window height 600).
+    for (size_t i = 0; i < lines.size(); ++i) {
+        // Tab separated so the harness can diff this against the oracle row by row.
+        LOGI("wrapline\t%zu\t%zu\t%zu\t%.2f", i, lines[i].startChar,
+             lines[i].endChar, lines[i].width);
     }
 
-    for (size_t i = 0; i < lines.size(); i += static_cast<size_t>(linesPerPage)) {
-        const size_t end = std::min(lines.size(), i + static_cast<size_t>(linesPerPage));
-        std::string page;
-        for (size_t j = i; j < end; ++j) {
-            if (!page.empty()) page.push_back('\n');
-            page += lines[j];
-        }
-        pages.push_back(std::move(page));
+    std::string page;
+    for (size_t i = 0; i < lines.size(); ++i) {
+        if (i > 0) page.push_back('\n');
+        page += lines[i].text;
     }
+    pages.push_back(std::move(page));
 }
 
 void UIBookReader::update(float deltaTime) {
@@ -289,11 +386,6 @@ float UIBookReader::getBodyTop() const {
 
 float UIBookReader::getBodyWidth() const {
     return getContentSize().x;
-}
-
-int UIBookReader::getLinesPerPage() const {
-    const float available = getContentSize().y - 44.0f - 48.0f;
-    return static_cast<int>(available / LINE_H);
 }
 
 bool UIBookReader::isInsidePrevButton(float x, float y) const {
