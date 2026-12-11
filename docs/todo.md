@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 35c051898b94eab57297d980c20d9d981c7c093c -->
+<!-- hash: 31ad2cc358754604946f27eba1b97348155f5a0c -->
 
 ## todo
 
@@ -122,6 +122,7 @@
   > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
 - [ ] `    #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
 - [ ] `    #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
+  > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `    #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
 
 ## archived

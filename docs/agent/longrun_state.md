@@ -304,4 +304,13 @@
 - **`#246` パッチ landing**: `5333edfa` — `renderer.cpp` の MAG onClick から `playerSpells.empty()` 早期 return を削除（1 箇所、4 行）。`git apply --check` → apply → precheck OK。差分は `docs/evidence/246/mag_empty_panel.diff`。**実機未確認**（次ビルドで MAG 0 件時も開くことを確認する）。
 - **RE 起票の重複整理**: RE レーンが #250〜#254 を起票。本セッションの #249（MAG が VC 右スティック円に覆われる）と #250（VC 右スティック矩形を実測に合わせる）は同一欠陥の別面 → 相互に cross-ref note。#249 の実測（MAG 矩形 1764..1897/733..866、円 中心(1735,840) r=115.6、tap (1885,745) のみ到達）を #250 に転記。
 - **端末後始末**: `files/data/Oblivion.esm` と `/sdcard/Download/Oblivion.esm` を削除（`files/data` は空）。`setprop log.tag.Renderer ""` / `log.tag.UISystem ""` で戻し、`svc power stayon false`。**`settings put system screen_off_timeout 1800000` は変更したまま**（元値不明、実害なし）。
-- **罠（記録）**: `pgrep -f 'gradlew.bat assembleDebug'` は監視スクリプト自身のコマンドラインにマッチして永久ループする。ビルド完了待ちは `pgrep` の自己除外、または PID 直指定で行う。
+- **罠（記録）**: `pgrep -f 'gradlew.bat assembleDebug'` は監視スクリプト自身のコマンドラインにマッチして無限ループする。ビルド完了待ちは `pgrep` の自己除外、または PID 直指定で行う。
+
+## 追記（2026-12-11）— #246 実機確認（ビルド→3 件 PASS、0 件は到達不可）
+
+- **ビルド**: `gradlew.bat assembleDebug` が `BUILD SUCCESSFUL in 4m 52s`（APK mtime 2026-12-11 14:30:55）。`install -r` Success。**パッチはコンパイル可**（未確認だった「コンパイル未確認の renderer.cpp」は解消）。
+- **ビルド前チェック（空リスト経路）**: `playerSpells[0]` なし・除算なし・0 件の早期 return なし（`spell_selection_panel.cpp:64-126` は `for (i < spells.size())` のみ、`UIPanel` は減算のみ、`renderer.cpp:430` の `selectedSpell` は到達不能）。→ パッチ差し替え不要。
+- **3 件ケース PASS（回帰）**: 実 ESM、`New→chargen→Done→Yes→HUD→MAG` で `equippedSpells 0, knownSpells 3` → `Opened spell selection panel with 3 spells`。画面に 3 行。**ただしパッチ前後で同一**（playerSpells=3 で早期 return を踏まない）＝回帰確認であって修正の証明ではない。
+- **0 件ケースは到達不可**: `renderer.cpp:3441` が `(race.flags & 1u) == 0 → continue` で playable 種族のみ列挙、全 playable 種族が racial spell を持つ、コンソールに呪文削除コマンドなし、`applyRace`（`player.cpp:227-244`）が必ず付与。Race ページのスライダーで race 変更は可（Argonian→Imperial を実機確認）だが提示は playable のみ。→ **0 件分岐はコード読解でのみ確認**。受入を実機で測るにはテスト用フック（例 `clearspells`）が要る（`ui/game_console.*` 凍結＋`renderer.cpp` に refs 1 本）→ 人間判断待ち。
+- **起票・整理**: `#259`（空リストのプレースホルダ、`#246` 残件・`#246` は閉じない）。`#250` に修正規則「**UI 矩形 > 仮想スティック円**」を記載し `#249` から参照（両 close は修正後）。`device_testing.md` に罠 2 件（`pgrep` 自己マッチ／設定の後始末）→ `fcc77691`。
+- **後始末**: ESM 削除（`files/data` 空）、`log.tag` 空、`stayon false`。
