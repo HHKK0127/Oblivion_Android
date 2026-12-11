@@ -75,3 +75,18 @@
 - **XML 側の `trait="string"` は 39 件、すべて読み/初期化**: `<string> <copy src="parent()" trait="string"/></string>`（string→string）または `<string></string>`（空 init）。**数値式を string trait へ書く箇所は 0 件**。race_sex_menu の `race_name` は `<string></string>` 初期化のみ。→ 具体経路では 0xFDE 汚染なし。`[部分確定]`（計算 id generic setter の全 caller は未走査）
 - **user0 の型混在は「同一 builder 関数」だが「別 tile」**: 11 関数が user0 を SetFloat と SetString の両方で書く（例 `0x5b4e10`）。ただし SetString の receiver（`ecx=[esi+0x2c]` 等）と SetFloat の receiver（`ecx=ebx` 等）は**別 tile**。同関数内に GetFloat(user0) は 0。→ 同一 tile の数値 consumer が 0 を見る経路は未観測。`[部分確定]`
 - **`0xb3b0b0` は name registry ではない公算（ユーザー仮説を一部否定）**: `0xb3b0b0` は **16 バイト bucket のハッシュ表**（`this=0xb3b0b0+hash*16`、`0x6aa320` は汎用 container push で**全 23 呼出**）。trait **名前登録は別 map `0xb13bc4`**（`0x58a158: mov ecx,0xb13bc4; call 0x42d800`）。`0xb3b0bc` = bucket[0] の count（`0x6aa349 add [esi+0xc],1`）。teardown `0x58bd50` は bucket0 を drain し `0x58bee0` を呼ぶ（評価）。→ 「name registry の bucket0」ではなく、**bucket 配列の 0 番を teardown で drain する構造**。name か pending かは未決。`[部分確定]`
+
+## 追補 v5（0xFDE 汚染の最終判定・本便）
+
+- **trait 名**: `0xFDD`="mouseover"、`0xFDE`="string"、`0xFE1`="clicked"、`0xFAE`="user0"。
+- **非即値 SetFloat 9 件の id を全数確定**:
+  - `0x578ed0` caller = 即値 `0xFF0`(2)/`0xFBB`(4)。`0x57d300` caller = `0xFF0`/`0xFE7`/`0xFE8`/`0xFCB`/`0xFCA`。
+  - `0x57f9f0`（#3）= `0xFDD`(mouseover)/`0xFE1`(clicked) のみ。
+  - `0x596cf0`（#5）= `ebx+0xFB9`（0xFB9..0xFBF）。
+  - `0x5a4247`（#6/7/8）= id 表 `0xfa1,0xfa5,0xfab,0xfae..0xfc2`（0xFDE 無し）。
+  - `0x5ddea0`（#9）= `0xFB3`（`push ecx` は値スロット pre-alloc）。
+  - **`0x586000`（#4）だけが名前→id 解決 `0x588ef0` を通す**。format `0xa69db4`="set trait %s %s %f" → コンソール/debug コマンド。
+- → `0xFDE` の SetFloat は「コンソール `set trait ... string ...`」でのみ到達。通常 XML/ゲームプレイ経路は 0。`0xFDE` 例外は gameplay では実質不要、console では到達可能。`[確定(命令)]`
+- **user0 の tile**: `0x5b5034` は `call 0x402e30`(sprintf) 直後に `[esi+0x2c]`（テキスト tile）へ SetString(user0)、`0x5b5049` は別 tile `ebx`（リスト pane）へ SetFloat(user0)。→ 同一 tile に両型は来ない。`[部分確定]`
+- **`0xb3b0b0` bucket0**: index（`esi*16`）の導出と「bucket0 のみ drain」の理由は未確定（teardown `0x58bd50` は bucket0 固定）。`[部分確定]`
+- **GetFloat(user0) 125 site の receiver**: item tile か menu か未分類。`[部分確定]`
