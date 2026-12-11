@@ -1,0 +1,28 @@
+device=G0011K0602760BPN
+wm size=Physical size: 1200x1920 
+wm density=Physical density: 240 
+app=1920x1128 / s=1.175   (uiautomator app content bounds [0,0][1920,1128]; screencap 1920x1200)
+nav: settings put global policy_control immersive.full=com.example.oblivion ; (previous=null)
+mStable=mStable=[0,36][1920,1128]
+version:     versionCode=1000 minSdk=25 targetSdk=34     lastUpdateTime=2026-12-11 16:09:27 
+build HEAD (worktree edited 1a, NOT the installed APK): 12886e0e1e9b2bdec428058481ebc7118070233f
+installed APK provenance: versionCode=1000 lastUpdateTime=2026-12-11 16:09:27 (pre-1a, built before this session's edit; exact source HEAD 未確認)
+coordinate system: 本端末ローカル (app 1920x1128)。エミュレータ 1920x1200 とは非互換。
+
+=== BLOCKER: no game data on device ===
+-- logcat --
+12-11 16:34:11.567  5022  5049 E AssetManager: ESM file not found: Oblivion.esm
+12-11 16:34:11.567  5022  5049 E Renderer: Oblivion.esm not found - chargen will have NO races
+12-11 16:34:12.575  5022  5049 E AssetManager: ESM file not found: Oblivion.esm
+12-11 16:34:12.575  5022  5049 E Renderer: Oblivion.esm not found - chargen will have NO races
+-- device asset dir (no .esm/.bsa) --
+Roboto-Regular.ttf
+audio
+data
+fonts
+images
+localization
+textures
+version.txt
+videos
+webkit
