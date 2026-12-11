@@ -59,3 +59,12 @@
 - **`0xb3b0bc`（flush キュー）への直接 store = 0 件**。`mov ebp,0xb3b0bc`（`0x58bd54`）は読取のみ。base `0xb3b0b0` は 16 バイト entry のハッシュ表（`0x6aa320` 挿入、`[eax*16+0xb3b0b4]`）。flush `0x58bd50` は teardown 専用で、**リストが実際に populate される経路は未確認 → 実質デッドの可能性大**。`[部分確定]`
 - **trait id**: `0xFAE`=`"user0"`（`0xa6a3c0`）、`0xFDE`=`"string"`（`0xa6a3d8`）。`push 0xfae` は 322 site で大半が汎用 XML trait 操作。行 user0 の C++ 専用 reader は未特定（リスト位置の実体は `race_scroll_bar.user7`）。`[部分確定]`
 - **min/max**: `fmin`/`fmax`/`minss`/`maxss` の呼出 **0 件**（x87 inline）。標準意味論（`min`=小さい方=上限 / `max`=大きい方=下限）と v762 の clamp 式で [部分確定]。XML 演算子ハンドラ本体は未逆アセンブル。
+
+## 追補 v3（0xFDE 例外・型混在・0xb3b0bc 訂正・本便）
+
+- **`SetFloat 0x58ca00` の評価条件（確定）**: `fucompp; fnstsw ax; test ah,0x44; jp 0x58ca1f`（`0x58ca0e`）で **同値ならスキップ**、`cmp WORD [esi+0x18],0xfde; jne 0x58ca45` で **trait `0xFDE` だけ同値でも常時 eval**。設計にこの 2 点（同値スキップ＋`0xFDE` 例外）を明記しないと port が「全部 eval」を実装する。
+- **`0xFDE` は SetFloat される経路が 0（literal `push 0xfde` 163 site の内訳）**: `0x58ced0`(SetString)=140 / `0x588c10`(GetString)=21 / `0x58a0a0`(登録)=1 / `0x588bd0`(GetFloat、type-aware getter の分岐)=1。**`0x58ceb0`/SetFloat は 0**。→ 名前欄は数値で汚染されず、`0xFDE` の SetFloat 例外は literal id では**未到達（防御的）**。`[確定(データ)]`（computed id の範囲代入は未走査）
+- **type-aware getter（`0x5926xx`、`0xFDE` 用）**: `GetString(0xfde)` が非 null かつ先頭≠0（非空）なら**文字列**、空/null なら `GetFloat(0xfde)` を書式化（`0x402e30`）。→ 同一 trait に string と float が両方あると、**非空文字列が勝ち float は無視される**（stale 露出）。`[確定(命令)]`
+- **型混在は trait id 単位で存在**: `push 0xfae`(user0) 322 site = `0x588bd0`(GetFloat)=125 / `0x58ceb0`(SetFloat)=121 / `0x58ced0`(SetString)=35 / `0x4028d0`(文字列代入内部)=31 / `0x589980`=5 / `0x419b10`=4 / 登録=1。→ **user0 は数値でも文字列でも書かれる**（メニュー横断）。同一メニュー内で同一 instance が両型に書かれるかの列挙は未実施。`[部分確定]`
+- **`0xb3b0bc` は dead ではない（前便訂正）**: `0x6aa320`（intrusive list push）が `0x6aa349: add DWORD PTR [esi+0xc],0x1` で **`+0xc` に store する**。`0x58a193: add ecx,0xb3b0b0; ...; call 0x6aa320` で `esi` は bucket 先頭（`bucket[index]=0xb3b0b0+index*16`）。`+0xc`=**count**、`+4`=head。flush `0x58bd50` は bucket0 の count(`0xb3b0bc`)と head(`0xb3b0b4`)を読み、teardown で pop する。→ **store あり＝remnant 扱いを撤回**。runtime に bucket0 が「pending」を意味するかは未確定。`[部分確定]`
+- **min/max opcode**: 演算子登録 `0x58a0a0` で **`min`=0x7DD**（`0x58a824`）/ **`max`=0x7DE**（`0x58a813`）。評価器の switch（`0x58d8b6` の `cmp eax,0x7d1`/`0x7eb` は token パーサの範囲で、min/max の数値畳み込みではない）。handler 本体は未特定 → 方向は標準意味論で [部分確定]。
