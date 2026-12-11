@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: f862c6f9ca9ada9a356df166cb53e13372f499b0 -->
+<!-- hash: ab0727f43d223efb5b7468795d7e1f86e3a11b9e -->
 
 ## todo
 
@@ -120,6 +120,7 @@
 - [ ] `    #256` 【RE】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
 - [ ] `    #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
 - [ ] `    #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
+- [ ] `    #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
 
 ## archived
 

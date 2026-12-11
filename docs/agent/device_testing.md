@@ -68,3 +68,15 @@
   `view=(W,H) gl=(W,H) scale=1.000` が出るので、それでタップ座標が 1:1 か確認できる。
 - 画面の実寸は `adb shell wm size`、控除は `dumpsys window | grep -i inset`。
   撮った画像は `exec-out screencap -p > x.png` の実ピクセルで測る（目分量の倍率は外す）。
+
+## ビルド完了待ち
+
+- `pgrep -f 'gradlew.bat assembleDebug'` を待ちループに使うと、**監視スクリプト自身のコマンドラインにマッチして無限ループする**（2026-12-10 にこれで 1 時間空振り）。
+  代わりに **APK の mtime を見る**（`stat -c '%y' app/build/outputs/apk/debug/app-debug.apk` を開始時の値と比較）か、
+  **デーモンを見る**（`pgrep -f 'GradleDaemon'`。`-f` を使うなら自己除外を付ける）。
+
+## 端末設定を触ったら
+
+- 検証で `settings put` / `svc power` を変えたら、**元値に戻す**。
+- 元値が分からない設定（`screen_off_timeout` など）は、**戻さず「変更した」と報告・記録に残す**（推定値で上書きしない）。
+  例: `settings put system screen_off_timeout 1800000`（既定へ戻せない場合はその旨を書く）。
