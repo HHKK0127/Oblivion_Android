@@ -111,6 +111,10 @@ public:
         std::function<void(uint32_t)> equipSpell;
         std::function<std::string()> listSpells;
         std::function<void(const std::string&, float, float)> createSpell;
+        // Test hook: drop every known/equipped player spell so the empty-spell
+        // panel path can be exercised on device (#246 / #259). No-op if the
+        // player is unavailable.
+        std::function<void()> clearSpells;
 
         // Quest
         std::function<void(uint32_t)> acceptQuest;
@@ -440,6 +444,7 @@ private:
     void cmdEquipSpell(const std::vector<std::string>& args);
     void cmdListSpells(const std::vector<std::string>& args);
     void cmdCreateSpell(const std::vector<std::string>& args);
+    void cmdClearSpells(const std::vector<std::string>& args);
 
     // Quest commands
     void cmdAcceptQuest(const std::vector<std::string>& args);

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 8 -->
-<!-- hash: 31ad2cc358754604946f27eba1b97348155f5a0c -->
+<!-- hash: b05ed2b27ceeda5a8a84808b01a518da45165865 -->
 
 ## todo
 
@@ -113,7 +113,9 @@
 - [ ] `    #250` 【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる
   > 【関連・2026-12-10】HUD 側の症状票 #249「HUD の MAG ボタンが VC 右スティック円に覆われ、左半分がタップ不能」が別途ある。 実測: MAG 矩形 (1764,733)-(1897,866)、右スティック円 中心(1735,840) r=115.6 → x1619..1850 を覆う。tap (1845,785)/(1845,800) は UISystem 未到達、tap (1885,745) は 'event consumed by CastSpellButton'。VC は非表示なのにヒットだけ残る。 本 #250 でヒット矩形を実測に合わせれば #249 も解ける見込み。
 - [ ] `    #251` 【RE・#246 本体】HUD magic アイコンのクリック/詠唱キーを分離し 0 件時分岐を確定
+  > 呪文状態の操作はコンソール `clearspells`（known/equipped を空にする test hook）を使える。使い捨てではない。
 - [ ] `    #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
+  > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [ ] `    #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
 - [ ] `    #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
 - [ ] `    #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
@@ -124,6 +126,8 @@
 - [ ] `    #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `    #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
+  > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
+- [ ] `    #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
 
 ## archived
 

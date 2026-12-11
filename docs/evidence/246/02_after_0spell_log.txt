@@ -1,0 +1,17 @@
+# #246 実機ログ: パッチ後・呪文 0 件で MAG（修正の証明）
+# APK: app-debug.apk (mtime 2026-12-11 15:40:24, sha256 0f0533a07c09675716cd02905389c9197f363645ff9eb71307b1b33e9e5d08a2)
+# 手順: HUD -> デバッグパネル(D) -> Debug Console -> "clearspells" -> Enter -> ESC でコンソールを閉じる -> MAG 押下
+# 取得: adb -s G0011K0602760BPN logcat -d --pid=<pid>
+
+# clearspells 実行（test hook）
+12-11 15:50:57.819 31927 31927 I ConsoleInputBridge: Console command: clearspells
+12-11 15:50:58.021 31927 31927 I JNI_Bridge: nativeExecuteConsoleCommand: clearspells
+12-11 15:50:58.083 31927 31927 I Renderer: console clearspells: known=3 equipped=0
+
+# MAG 押下（0 件）
+12-11 15:51:32.652 31927 31927 D Renderer: Cast spell button pressed
+12-11 15:51:32.653 31927 31927 D Renderer: Player equippedSpells count: 0, knownSpells count: 0
+12-11 15:51:32.653 31927 31927 D Renderer: Opened spell selection panel with 0 spells
+
+# 画面: 02_after_0spell_empty_panel.png（0 件でパネルが開く＝空箱。#259 の基準画像）
+# 早期 return（"No spells available for player"）は出ていない。

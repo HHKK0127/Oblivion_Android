@@ -576,6 +576,7 @@ void GameConsole::registerBuiltinCommands() {
     registerCommand("equipspell", "Equip spell: equipspell <spellId>", [this](const std::vector<std::string>& args) { cmdEquipSpell(args); });
     registerCommand("listspells", "List known spells", [this](const std::vector<std::string>& args) { cmdListSpells(args); });
     registerCommand("createspell", "Create spell: createspell <name> <damage> <manaCost>", [this](const std::vector<std::string>& args) { cmdCreateSpell(args); });
+    registerCommand("clearspells", "Clear all known/equipped player spells (test hook)", [this](const std::vector<std::string>& args) { cmdClearSpells(args); });
     registerCommand("spellinfo", "Get spell info: spellinfo <spellId>", [this](const std::vector<std::string>& args) {
         if (args.size() < 2) {
             print("Usage: spellinfo <spellId>");
@@ -2143,6 +2144,16 @@ void GameConsole::cmdCreateSpell(const std::vector<std::string>& args) {
         }
     } catch (...) {
         appendOutput("Invalid args. Use: createspell <name> <damage> <manaCost>");
+    }
+}
+
+void GameConsole::cmdClearSpells(const std::vector<std::string>& args) {
+    (void)args;
+    if (gameRefs.clearSpells) {
+        gameRefs.clearSpells();
+        appendOutput("Cleared player spells");
+    } else {
+        appendOutput("Magic system not connected");
     }
 }
 

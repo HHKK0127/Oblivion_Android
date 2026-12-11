@@ -1,0 +1,13 @@
+# #246 実機ログ: パッチ前・呪文 0 件で MAG（早期 return が効くことの確認）
+# APK: app-debug.apk (mtime 2026-12-11 16:03:29, 早期 return を一時的に戻した「before」ビルド)
+# 手順: HUD -> デバッグパネル(D) -> Debug Console -> "clearspells" -> Enter -> ESC -> パネルを閉じる -> MAG 押下
+# 取得: adb -s G0011K0602760BPN logcat -d --pid=<pid>
+
+12-11 16:07:46.201  2927  2927 D Renderer: Cast spell button pressed
+12-11 16:07:46.201  2927  2927 D Renderer: Player equippedSpells count: 0, knownSpells count: 0
+12-11 16:07:46.201  2927  2927 D Renderer: No spells available for player
+
+# 画面: 03_before_0spell_nothing.png（パネルは開かない。MAG 押下で何も起きない）
+# "Opened spell selection panel with 0 spells" は出ない。
+# 注: clearspells は直前の logcat -c でログが消えたため行は残っていないが、
+#     "knownSpells count: 0" がフックが効いた証拠。

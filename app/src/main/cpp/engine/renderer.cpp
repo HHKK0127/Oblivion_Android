@@ -1219,6 +1219,7 @@ bool Renderer::initGameSystems() {
     refs.listSpells = []() -> std::string {
         return "Spells available";
     };
+    refs.clearSpells = [this]() { if (playerController && playerController->getPlayer()) { auto& p = *playerController->getPlayer(); LOGI("console clearspells: known=%zu equipped=%zu", p.knownSpells.size(), p.equippedSpells.size()); p.knownSpells.clear(); p.equippedSpells.clear(); } };
     refs.createSpell = [this](const std::string& name, float dmg, float cost) {
         if (spellManager) spellManager->createSpell(name, name, MagicSchool::DESTRUCTION, cost, dmg);
     };

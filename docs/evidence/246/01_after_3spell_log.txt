@@ -1,0 +1,14 @@
+# #246 実機ログ: パッチ後・呪文 3 件で MAG（回帰）
+# APK: app-debug.apk (mtime 2026-12-11 15:40:24, sha256 0f0533a07c09675716cd02905389c9197f363645ff9eb71307b1b33e9e5d08a2)
+# 手順: New -> chargen(Argonian) -> Done -> Yes -> HUD -> MAG 押下
+# 取得: adb -s G0011K0602760BPN logcat -d --pid=<pid>
+
+12-11 15:49:36.407 31927 31927 D Renderer: Cast spell button pressed
+12-11 15:49:36.407 31927 31927 D Renderer: Player equippedSpells count: 0, knownSpells count: 3
+12-11 15:49:36.407 31927 31927 D Renderer:   knownSpell ID=293582 -> Argonian Disease Resistance
+12-11 15:49:36.411 31927 31927 D Renderer:   knownSpell ID=293581 -> Argonian Poison Immunity
+12-11 15:49:36.411 31927 31927 D Renderer:   knownSpell ID=293590 -> Argonian Water Breathing
+12-11 15:49:36.411 31927 31927 D Renderer: Opened spell selection panel with 3 spells
+
+# 画面: 01_after_3spell_panel.png（3 行表示）
+# 注: この 3 件ケースはパッチ前後で同一（早期 return を踏まない）＝回帰確認。
