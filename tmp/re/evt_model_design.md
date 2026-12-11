@@ -3,6 +3,21 @@
 - 出典: lane S/X/Y（v840/v890/v990）＋ 本便の objdump 実読。`app/` 非接触（設計のみ）。
 - 目的: パイロット項目 3（`clicked` パルス・`user3`=0）を通すための評価器イベント化の仕様。
 
+## CANON（凍結 2026-12-11）
+
+評価モデルの RE はここで凍結。以下を `[確定(命令)]` 群として扱う（根拠は下節＋追補 v1〜v5）。
+
+- 式評価は **trait 書込に同期**。**per-frame 評価は無い**（`call 0x58bee0` の呼出元 8 件＝値 setter 2・依存/観測登録 3・teardown flush 1・batch 1、フレームループ 0）。
+- 評価は **per-tile**。再入は `0x58bad0`（100 要素**全走査**スタック、既評価中 skip）。port は 101 スロット・深さ上限 64・上限 WARN。
+- バッチ抑制 `[0xb3b0a1]`＋解除後一括。`0xFA2`=`class` は常時伝播（抑制中も評価、一括から除外）。
+- `+0x1a` = **bIsNum**（1=number/0=string）。**SetFloat** eval = 同値スキップ（`fucompp`）＋ `0xFDE` 例外（console 限定）。**SetString** eval = **型反転 OR 内容変化**、既 string かつ同一は完全 no-op。
+- `<min>`=小さい方=**上限** / `<max>`=大きい方=**下限**（jump table `0x58c998`、handler `0x58c5c3`/`0x58c5eb`）。
+- `0xFDE`(string) の SetFloat は **console `set trait`（`0x586000`）のみ**。通常プレイ経路 0。
+
+## バックログ（モデル外・単独小項目）
+
+- `0xb3b0b0` の bucket 配列: index は名前先頭文字ハッシュ（`sub 0x20`/`cmp 0x1a`）、bucket0 は catch-all。teardown `0x58bd50` が bucket0 のみ drain する理由は未確定。Z（`0x585410`/`xdefault`/open-close）とは混ぜない。
+
 ## 原作モデル（確定）
 
 - **式評価は trait 書込に同期**。`call 0x58bee0` の呼出元 8 件の内訳は次の通り（**値 setter 2・依存/観測登録 3・flush・batch**）。**per-frame 評価は無い**。`[確定(命令)]`
