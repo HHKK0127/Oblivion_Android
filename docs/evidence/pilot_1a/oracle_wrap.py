@@ -63,11 +63,19 @@ def read_books(path, want):
 
 
 def strip_markup(b):
-    """Mirror of stripMarkup(): drop <...>, turn <br>/<p>/</p>/<div> into '\n'."""
+    """Mirror of stripMarkup(): drop CR, drop <...>, turn <br>/<p>/</p>/<div> into '\n'.
+
+    CR is dropped because the original compares characters against 0x0A only
+    (menu text scanner 0x58dcf7) and never against 0x0D. LF is kept: its role in
+    the book HTML path is not settled yet.
+    """
     s = b.split(b"\0")[0].decode("cp1252")
     out = []
     i = 0
     while i < len(s):
+        if s[i] == "\r":
+            i += 1
+            continue
         if s[i] != "<":
             out.append(s[i])
             i += 1

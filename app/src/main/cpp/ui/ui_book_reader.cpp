@@ -24,6 +24,15 @@ std::string stripMarkup(const std::string& in) {
     out.reserve(in.size());
 
     for (size_t i = 0; i < in.size(); ) {
+        // The original never treats CR as a line break: no cmp against 0x0D
+        // exists in either the book TEXT band (0x576ab0..0x578960) or the menu
+        // text scanner (0x58dbd0..0x590420), which only does "cmp al,0Ah" for LF
+        // at 0x58dcf7. Book DESC text is CRLF, so leaving CR in produced extra
+        // 21.51px lines. Drop it. LF is left untouched: its role is not settled.
+        if (in[i] == '\r') {
+            ++i;
+            continue;
+        }
         if (in[i] != '<') {
             out.push_back(in[i++]);
             continue;
