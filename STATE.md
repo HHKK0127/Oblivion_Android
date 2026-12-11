@@ -2,6 +2,22 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-11 (2) — pilot 1a: 幅 510 を供給し、3 冊 17 行がオラクルと一致
+
+- **裁定**: 1a の幅は `book_menu.xml:15-19` の `<user4>` から取る。`<onlyifnot src="me()" trait="user0"/>` は直前の `<copy>260</copy>` にのみ掛かり、`<add>510</add>` は無条件（同型の `enchantment.xml:99-103` が 383 になり成立しないことで確認）。`user0` の供給は exe `0x596020` の `0x596067` 1 箇所のみで、`[book+0x88]&1`（=BOOK DATA flags bit0、`v242:99`）が真なら 1.0。検体 3 冊の DATA 先頭は全て `0x01` → **book は 510 / scroll は 770**。1a は 510 のみ実装。
+- **反映**: `docs/evidence/pilot_1a/02_condition1_user4_user0.md`（XML+exe+ESM の根拠）、`03_1a_wrap.md`（実装・ログ原文・オラクル・陰性対照・判定）、`04_device_log_1a.txt`（端末ログ 3 冊分の保存）、`oracle_wrap.py`（独立オラクル）。`00_provenance.md` の「s=1.175」は本文幅には当たらない旨を訂正（`[確定(命令)(negative)]`）。
+- **実装**: `app/src/main/cpp/ui/ui_book_reader.cpp` `paginate()`/`wrapText()` のみ（`render` 不可触）。`kBookPageWidthXml = 510.0f` × `canvasScale = min(sw/1280, sh/960)`、行数上限なし（1a-2 で導入）、幅 0 の早期 return に理由ログ、`wrapline<TAB>idx<TAB>start<TAB>end<TAB>width` の 1 行 1 レコード。1a で未使用になった `getLinesPerPage()` は宣言・定義とも削除。
+- **検証**: 実機ログ `paginate: bodyChars=124 bodyWidth=637.50 ... screen=1920x1200 canvasScale=1.2500`（幅 510×1.25）。オラクル `RESULT failures=0`（3 冊 17 行の `[startChar,endChar)` 一致、比 1.15 が 10 行で ±2.6e-5）。陰性対照 `bodyWidth=600` で `failures=4`。`assembleDebug` BUILD SUCCESSFUL、host suite ALL GREEN（UIToggle 2/2、RaceSexPanel 158/158）、`precheck: OK`。commit / push はこの節の後。
+- **未確認**: ①`canvasScale=1.25` はバグの疑い（`app=1920x1128` に対し `screenHeight=1200`、footer が nav に隠れる可能性）。確認中に端末が adb から消え（`adb devices` 空、wifi `offline`）未実施。②`\r` 行（CRLF の `\r` が独立行として 4 行出る）は原作の HTML 正規化（`0x584fe1`/`0x578c10`）が `0x0D` を落とすか未確認。推定で正規化しない。③`user4` の false 分岐（260）は 1a 未カバー → 1b で bit0=0 の書物を 1 冊必須。
+
+## 2026-12-11 — pilot 1a（book reader ページ分割）: after 実測で不発
+
+- **裁定**: 1a パッチはビルドに入ったが実機では `wrapText` に到達しない（[確定(実行)]）。`UIPanel` 既定 size 100x100 → `getContentSize().y=40` → `getLinesPerPage()=(40-44-48)/26=-2` → `paginate()` が `pages.push_back(body); return;`。`bookReaderUI` に `setSize`/`setPosition` を呼ぶ箇所は 0 件（grep）。before/after は同一挙動。
+- **反映**: `docs/evidence/pilot_1a/00_provenance.md`（before HEAD・s=1.175・ESM md5・検体 FormID）、`01_1a_inert.md`（早期 return の式、陰性対照、`book_menu.xml` の `user4`/`height` canon）。
+- **実装**: なし。`ui_book_reader.cpp` の stash パッチは apply 済み・未 commit、`stash@{0}` も保持。
+- **検証**: `assembleDebug` BUILD SUCCESSFUL、host suite ALL GREEN（RaceSexPanelTests 158/158）。実機 3 冊で `paginate:` ログ 0 行（陰性対照: 導入 APK の `lib/arm64-v8a/libnative-lib.so` に format string 各 1 件、同区間の `Book opened` は取得済み）、footer は 3 冊とも `1 / 1`、本文は折り返されず 1 行。
+- **未確認**: 幅と行数上限の供給経路（`user4=510`×s / `height=600`）。1a-2・1b・項目 4 は未着手。
+
 ## 2026-12-09 — #236 bhkMeshShape（10.0.1.0）と legacy MOPP
 
 - **裁定**: `bhkMeshShape` は `nif.xml:3179` の 10.0.1.0 レイアウト（Unknown01[2] / Radius / Unknown02[2] / Scale:hkVector4 / Num Shape Properties / 12B プロパティ / Unknown03[3] / Num Strips Data / strips refs）。旧リーダは後代の documented レイアウト（material / sub shapes / vertices / triangles）で、唯一の実ブロックからゴミを読んでいた。頂点は別の `NiTriStripsData` ブロックにあるため `bhkNiTriStripsShape` と同じ TriMesh 型を流用し、`ShapeType::Mesh` の新設はしない。
