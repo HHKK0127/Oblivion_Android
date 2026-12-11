@@ -8,7 +8,7 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **反映**: `docs/evidence/pilot_1a/02_condition1_user4_user0.md`（XML+exe+ESM の根拠）、`03_1a_wrap.md`（実装・ログ原文・オラクル・陰性対照・判定）、`04_device_log_1a.txt`（端末ログ 3 冊分の保存）、`oracle_wrap.py`（独立オラクル）。`00_provenance.md` の「s=1.175」は本文幅には当たらない旨を訂正（`[確定(命令)(negative)]`）。
 - **実装**: `app/src/main/cpp/ui/ui_book_reader.cpp` `paginate()`/`wrapText()` のみ（`render` 不可触）。`kBookPageWidthXml = 510.0f` × `canvasScale = min(sw/1280, sh/960)`、行数上限なし（1a-2 で導入）、幅 0 の早期 return に理由ログ、`wrapline<TAB>idx<TAB>start<TAB>end<TAB>width` の 1 行 1 レコード。1a で未使用になった `getLinesPerPage()` は宣言・定義とも削除。
 - **検証**: 実機ログ `paginate: bodyChars=124 bodyWidth=637.50 ... screen=1920x1200 canvasScale=1.2500`（幅 510×1.25）。オラクル `RESULT failures=0`（3 冊 17 行の `[startChar,endChar)` 一致、比 1.15 が 10 行で ±2.6e-5）。陰性対照 `bodyWidth=600` で `failures=4`。`assembleDebug` BUILD SUCCESSFUL、host suite ALL GREEN（UIToggle 2/2、RaceSexPanel 158/158）、`precheck: OK`。commit / push はこの節の後。
-- **未確認**: ①`canvasScale=1.25` はバグの疑い（`app=1920x1128` に対し `screenHeight=1200`、footer が nav に隠れる可能性）。確認中に端末が adb から消え（`adb devices` 空、wifi `offline`）未実施。②`\r` 行（CRLF の `\r` が独立行として 4 行出る）は原作の HTML 正規化（`0x584fe1`/`0x578c10`）が `0x0D` を落とすか未確認。推定で正規化しない。③`user4` の false 分岐（260）は 1a 未カバー → 1b で bit0=0 の書物を 1 冊必須。
+- **未確認**: ①`canvasScale=1.25` はバグの疑い（`app=1920x1128` に対し `screenHeight=1200`、footer が nav に隠れる可能性）。確認中に端末が adb から消え（`adb devices` 空、wifi `offline`）未実施。②`\r` 行は裁定済み＝原作は生の CR/LF を捨てる（`0x584f10` の `0x585032`/`0x585037`/`0x58503c` → `0x585065`、`<br>` の格納は `0x585156`。`docs/evidence/pilot_1a/05_crlf_ruling.md`）。実装は端末復帰後に実測とセットで。③`user4` の false 分岐（260）は 1a 未カバー → 1b で bit0=0 の書物を 1 冊必須。
 
 ## 2026-12-11 — pilot 1a（book reader ページ分割）: after 実測で不発
 
