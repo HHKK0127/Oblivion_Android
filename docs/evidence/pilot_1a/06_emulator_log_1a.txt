@@ -1,0 +1,23 @@
+12-12 05:09:01.905  5098  5098 I UIComponent: paginate: bodyChars=122 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=6
+12-12 05:09:01.905  5098  5098 I UIComponent: wrapline	0	0	55	613.87
+12-12 05:09:01.905  5098  5098 I UIComponent: wrapline	1	56	71	177.61
+12-12 05:09:01.905  5098  5098 I UIComponent: wrapline	2	72	72	0.00
+12-12 05:09:01.905  5098  5098 I UIComponent: wrapline	3	73	73	0.00
+12-12 05:09:01.906  5098  5098 I UIComponent: wrapline	4	74	74	0.00
+12-12 05:09:01.906  5098  5098 I UIComponent: wrapline	5	75	121	491.98
+12-12 05:09:01.906  5098  5098 I Renderer: Book opened: 0x0008DC4A 'Crumpled Piece of Paper' (159 chars)
+12-12 05:09:14.217  5098  5098 I UIComponent: paginate: bodyChars=175 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=8
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	0	0	54	616.51
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	1	55	105	591.00
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	2	106	156	588.75
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	3	157	157	0.00
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	4	158	158	0.00
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	5	159	159	0.00
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	6	160	160	0.00
+12-12 05:09:14.218  5098  5098 I UIComponent: wrapline	7	161	175	178.30
+12-12 05:09:14.218  5098  5098 I Renderer: Book opened: 0x0006B5C0 'Letter' (214 chars)
+12-12 05:09:26.463  5098  5098 I UIComponent: paginate: bodyChars=149 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=3
+12-12 05:09:26.463  5098  5098 I UIComponent: wrapline	0	0	50	594.22
+12-12 05:09:26.463  5098  5098 I UIComponent: wrapline	1	51	107	620.42
+12-12 05:09:26.465  5098  5098 I UIComponent: wrapline	2	108	149	473.01
+12-12 05:09:26.465  5098  5098 I Renderer: Book opened: 0x0006B5D3 'Handbill' (149 chars)

@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-12 — 1a 再測（エミュレータ）で CR 除去を実測、android MCP の ADB_PATH は未対応
+
+- **裁定**: `android-mcp-server` の `discoverPath()` は `ANDROID_HOME`→macOS→`PATH` のみで **`ADB_PATH` を読まない**（`dist/adb.js:9-24`）。Windows `adb.exe` を指す差し替えは無効なので、android upstream は quarantine に戻した（Linux adb を起動させない）。
+- **反映**: `docs/evidence/pilot_1a/06_emulator_log_1a.txt`（生ログ）、`07_emulator_1a.md`（幾何・ログ・オラクル・パネル寸法・ADB_PATH の副産物）。
+- **実装**: なし（コード変更は前回の CR 除去 `c132377a` のまま）。
+- **検証**: `emulator-5554`（Pixel_API34、1920x1200/240dpi、`app=1920x1110`、renderer `screen=1920x1200`）で 3 冊。`bodyChars=122/175/149`、`bodyWidth=637.50`（`canvasScale=1.25`）、行数 6/8/3、**21.51px の `\r` 行は 0**。オラクルは `RESULT failures=0`（17 行）。ESM は canon md5 `1d276c84cbefb66cb420150801f49f3d`。
+- **未確認**: ①「footer が nav bar に隠れるか」は判定不能 — `bookReaderUI` が既定 100x100 のままで footer が画面下端に無い。パネル全画面化後の実測が必要。②`<br>`/LF のモデル（t#261.4/261.5）。③`<div>`/`<p>`。
+
 ## 2026-12-11 (2) — pilot 1a: 幅 510 を供給し、3 冊 17 行がオラクルと一致
 
 - **裁定**: 1a の幅は `book_menu.xml:15-19` の `<user4>` から取る。`<onlyifnot src="me()" trait="user0"/>` は直前の `<copy>260</copy>` にのみ掛かり、`<add>510</add>` は無条件（同型の `enchantment.xml:99-103` が 383 になり成立しないことで確認）。`user0` の供給は exe `0x596020` の `0x596067` 1 箇所のみで、`[book+0x88]&1`（=BOOK DATA flags bit0、`v242:99`）が真なら 1.0。検体 3 冊の DATA 先頭は全て `0x01` → **book は 510 / scroll は 770**。1a は 510 のみ実装。
