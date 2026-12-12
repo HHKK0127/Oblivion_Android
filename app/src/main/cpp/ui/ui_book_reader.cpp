@@ -33,10 +33,13 @@ std::string stripMarkup(const std::string& in) {
     out.reserve(in.size());
 
     for (size_t i = 0; i < in.size(); ) {
-        // The original never compares a character against 0x0A or 0x0D anywhere
-        // in the book text band (0x576ab0..0x578960): breaks come from tags only
-        // (0x577c10 compares tag names: BR +1, P +2, DIV +1). Raw CR/LF in the
-        // DESC are therefore not line breaks, so drop both.
+        // The default path does accumulate the byte (0x577120 stores it at
+        // run+4 and 0x577b40 appends the run), but the advance is 0: the glyph
+        // record for 0x0A/0x0D has +0x24 == 0, which takes the zero branch at
+        // 0x57715c..0x577170. Nothing in the book text band compares 0x0A/0x0D,
+        // so raw CR/LF are invisible, not breaks. Drop them: keeping them would
+        // let the port's CJK fallback supply a 21.51px advance that the original
+        // never has.
         if (in[i] == '\r' || in[i] == '\n') {
             ++i;
             continue;
@@ -53,13 +56,31 @@ std::string stripMarkup(const std::string& in) {
             break;
         }
 
-        std::string tag = in.substr(i + 1, close - i - 1);
-        std::transform(tag.begin(), tag.end(), tag.begin(),
+        // 0x577c10 compares tag names with strcmp: "BR" (+1), "P" (+2),
+        // "HR", "DIV" (+1) and "/FONT". A leading '/' is preserved, so closing
+        // tags ("/P", "/DIV") never match those names and add no break.
+        size_t nameEnd = i + 1;
+        while (nameEnd < close &&
+               !std::isspace(static_cast<unsigned char>(in[nameEnd]))) {
+            ++nameEnd;
+        }
+        std::string name = in.substr(i + 1, nameEnd - i - 1);
+        std::transform(name.begin(), name.end(), name.begin(),
                        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
-        if (tag.rfind("br", 0) == 0 || tag.rfind("p", 0) == 0 ||
-            tag.rfind("/p", 0) == 0 || tag.rfind("div", 0) == 0) {
+        if (name == "br" || name == "div") {
             out.push_back('\n');
+        } else if (name == "p") {
+            out.push_back('\n');
+            out.push_back('\n');
+        } else if (name == "hr") {
+            // 0x5787f5: the book page has a finite wrap width (book_menu.xml
+            // wrapwidth = user4 = 510, wraplimit = 680), so HR clears the pending
+            // break count and raises the rule flag instead of adding two lines.
+            // The port cannot draw the rule; dropping the tag matches the count.
+            while (!out.empty() && out.back() == '\n') {
+                out.pop_back();
+            }
         }
 
         i = close + 1;

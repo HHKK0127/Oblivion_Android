@@ -11,6 +11,7 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **追記（同日）**: パネルを `book_page_1_window`（x=45,y=45,w=510,h=600 × 1.25）に設定（`7b0c1fc6`）。`book window: x=56.2 y=56.2 w=637.5 h=750.0`、footer は y≈773 でエミュレータの nav（90px）に隠れない。before/after を同寸法で撮り直し（`8a54d128`、本文領域の画素差 1.70% / 7.74% / 12.73%）。android MCP は `ANDROID_HOME` シム（`~/win-sdk-shim`）で復旧（`adb_shell wm size` 成功、Linux adb 0 件）。バー高は実機 72px / エミュ 90px。
 - **改行モデル確定（tag-only）**: book の改行はタグだけ（`0x577c10` が `BR`+1 / `P`+2 / `DIV`+1 を `strcmp` で分岐、book テキスト帯に 0x0A/0x0D 比較 0 件）。`stripMarkup` は生 CR/LF を捨てる。エミュレータ 6 冊で chars/lines/境界すべて一致（4/6/3/5/75/6 行）。
 - **未確認**: ①「footer が nav bar に隠れるか」は実機では未判定 — `bookReaderUI` が既定 100x100 のままで footer が画面下端に無い。パネル全画面化後の実測が必要。②`<br>`/LF のモデル（t#261.4/261.5）。③`<div>`/`<p>`。
+- **追記（同日・タグの詰め）**: 閉じタグの根拠を訂正（`0x577c10` に `cmp 0x2f` が無いことではなく、`0x57882B` が `"/FONT"` 0xA68A94 を比較する＝名前抽出が '/' を保持する）。`HR` は `0x5787F5` で、本の wrap（`book_menu.xml:104-105` の 510/680）は有限なので **+0 行**（保留改行をクリア、罫線フラグのみ）。生 CR/LF は既定経路で積まれるが、`.fnt` record の `+0x24==0`（`0x57715C`）で **前進 0**。`<p>`→2 と完全一致タグ名を実装。Ancotar 46→57 行（`<p>` 11 個）、他 6 冊不変、Alyssa（HR 23 冊側）78 行。8 冊で chars/lines/境界一致 `failures=0`。`14_p_hr_measure.md` / `14_ancotar_before|after.png` / `15_16accords_br.png`。文字幅は exe が `+0x24+0x2c+0x30`（141 中 140 が `0,-1`＝**幅−1**）で port は `+0x24` のみ（別チケット）。
 
 ## 2026-12-11 (2) — pilot 1a: 幅 510 を供給し、3 冊 17 行がオラクルと一致
 

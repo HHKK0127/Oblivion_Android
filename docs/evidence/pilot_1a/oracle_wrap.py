@@ -63,11 +63,12 @@ def read_books(path, want):
 
 
 def strip_markup(b):
-    """Mirror of stripMarkup(): drop raw CR/LF, drop <...>, turn <br>/<p>/</p>/<div> into '\n'.
+    """Mirror of stripMarkup(): drop raw CR/LF, drop <...>, expand book tags.
 
-    CR is dropped because the original compares characters against 0x0A only
-    (menu text scanner 0x58dcf7) and never against 0x0D. LF is kept: its role in
-    the book HTML path is not settled yet.
+    Raw CR/LF are dropped because the glyph record for 0x0A/0x0D has +0x24 == 0
+    (0x57715c takes the zero branch), so they are invisible, not breaks.
+    0x577c10 compares tag names: BR +1, P +2, DIV +1, HR clears the pending
+    breaks when the wrap width is finite (the book page always is).
     """
     s = b.split(b"\0")[0].decode("cp1252")
     out = []
@@ -84,9 +85,19 @@ def strip_markup(b):
         if close < 0:
             out.append(s[i:])
             break
-        tag = s[i + 1:close].lower()
-        if tag.startswith(("br", "p", "/p", "div")):
+        body = s[i + 1:close]
+        parts = body.split(None, 1)
+        name = parts[0].lower() if parts else ""
+        # 0x577c10: BR = +1 line, P = +2 lines, DIV = +1 line, HR clears the
+        # pending breaks (finite wrap width). The name keeps a leading '/', so
+        # closing tags do not match.
+        if name in ("br", "div"):
             out.append("\n")
+        elif name == "p":
+            out.append("\n\n")
+        elif name == "hr":
+            while out and out[-1] == "\n":
+                out.pop()
         i = close + 1
     return "".join(out)
 
