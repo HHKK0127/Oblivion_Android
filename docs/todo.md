@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: d689617300eccb236e87575074f4472eb26507be -->
+<!-- hash: 52b56f35d62b187a902a77d943f3acfbacd6fff6 -->
 
 ## todo
 
@@ -112,8 +112,6 @@
   > 【重複候補・2026-12-10】RE レーンが #250「【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる」を起票。  - 関係: 同一の欠陥（VC 右スティックの拡張ヒット円が HUD ボタンを覆う）を、#250 は『VC 矩形を実測に合わせる』側から、本 #249 は『MAG 左 86px がタップ不能』という HUD 側の症状・受入から記述。 - 修正の方向は 2 通り: (a) #250 のとおり VC ヒット矩形を実測（描画）に一致させる、(b) HUD ボタンのタップ優先順を UI 側へ寄せる。 - 提案: #250 が (a) を解けば本 #249 も解ける見込み。統合するか、#249 を『受入（MAG 左 86px が UISystem に届く）を固定する回帰』として残すかは人間判断。find_duplicates は 0.83 未満で同一視していない。
 - [ ] `      #250` 【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる
   > 【関連・2026-12-10】HUD 側の症状票 #249「HUD の MAG ボタンが VC 右スティック円に覆われ、左半分がタップ不能」が別途ある。 実測: MAG 矩形 (1764,733)-(1897,866)、右スティック円 中心(1735,840) r=115.6 → x1619..1850 を覆う。tap (1845,785)/(1845,800) は UISystem 未到達、tap (1885,745) は 'event consumed by CastSpellButton'。VC は非表示なのにヒットだけ残る。 本 #250 でヒット矩形を実測に合わせれば #249 も解ける見込み。
-- [ ] `      #251` 【RE・#246 本体】HUD magic アイコンのクリック/詠唱キーを分離し 0 件時分岐を確定
-  > 呪文状態の操作はコンソール `clearspells`（known/equipped を空にする test hook）を使える。使い捨てではない。
 - [ ] `      #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [ ] `      #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
@@ -136,12 +134,16 @@
 - [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `#261.2.004` 【RE】空白幅の供給元（.fnt の space record が空）
   > 調査中: space (cp=32) の record は f9=f10=f11=0, f12=8.0 (tahoma) / 11 (kingthings_regular) / 14 (shadowed) / 17 (handwritten) / 19 (daedric)。前進計算の 2 箇所（0x577120 の 0x57715C、0x576F30 の 0x576FFA）は +0x24==0 で 0 を返すので、空白幅は glyph 計量の外。0x576AB0 が読む 0xA68A7C/80/84 は 0.1294/0.2314/0.4588 の RGB 色で空白幅ではない。port の fontSize*0.35f は text_renderer.cpp:973 の 1 箇所だけで出典コメントなし（tahoma で 7.7、record の f12=8.0 と 0.3px 差）。layout 側の語間ギャップか font 既定値かの特定が残り、推測で置換しない。
+- [ ] `#261.2.006` 【RE】IMG の幅占有（SRC の後続とサイズの置き場）
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
   > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
+- [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 
 ## done
 
+- [x] `      #251` 【RE・#246 本体】HUD magic アイコンのクリック/詠唱キーを分離し 0 件時分岐を確定
+  > 呪文状態の操作はコンソール `clearspells`（known/equipped を空にする test hook）を使える。使い捨てではない。
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
   > landed: commit 8b710ec3（push 済み、HEAD=origin/master=8b710ec3）。  実装: `ui/game_console.h`（GameSystemRefs::clearSpells ＋ cmdClearSpells 宣言）、`ui/game_console.cpp`（registerCommand("clearspells") ＋ cmdClearSpells）、`engine/renderer.cpp` ref 1 行。  実機確認（G0011K0602760BPN、実 ESM、before/after 両ビルド）: - after: `console clearspells: known=3 equipped=0` → MAG で `Opened spell selection panel with 0 spells`（空パネルが開く）。 - before（早期 return を一時的に戻したビルド）: MAG で `No spells available for player`（パネル開かず）。 - 3 件ケース（回帰）: `Opened spell selection panel with 3 spells`。 証拠: docs/evidence/246/{01,02,03}_*、README。
 - [x] `  #261.001` 1a 横折り返し（510×canvasScale・oracle 突合）

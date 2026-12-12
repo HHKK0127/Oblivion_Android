@@ -57,3 +57,31 @@ negative-control mismatches: 1
 
 - 139 冊のうち、8 冊以外は実機で測っていない（モデル上は 1 冊あたり 1 行以上減る）。
 - 1a-2 の pagecount はこの trim 後の行数で計算する。
+
+## 検体追加（11 冊）
+
+末尾 2 改行以上の短い本と、中間 `<br><br>` の本:
+
+```
+書物                              bodyChars   lines
+----------------------------------------------------
+0x0000C22A Sealed Forged Candidate List   235       9
+0x00022DB0 Elder Scroll                     5       5
+0x00028D79 List of Death                  246      14
+0x00028D7C List of Death                  279      15
+0x00028D7F List of Death                  213      10
+0x00028D80 List of Death                  208      10
+0x00028D82 List of Death                  209      10
+0x00094085 Mysterious Scroll                5       5
+0x000AA082 Crumpled Piece of Paper        225       8
+0x000C7631 Handwritten Note               186       5
+0x000CD31E Elder Scroll                     5       5
+```
+
+- 11 冊すべてオラクル（trim あり）と chars・lines・境界一致、`failures=0`。
+  これで trim 後の実測は **8 + 11 = 19 冊**。
+- Elder Scroll 3 冊は本文がほぼ `<IMG>` で、trim 後 5 文字・5 行。
+- 中間連続改行の確認: `0x000C7631 Handwritten Note` は
+  `To the Anchorites:\n\nPlace your Grand Soul Gems...` で、中間の空行が
+  行数 5 に含まれる（trim は末尾だけに効く）。`<br><br>text` は畳まれない。
+- 生ログ: `20_trim11_log.txt`。
