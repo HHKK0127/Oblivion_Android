@@ -767,3 +767,11 @@
 | v850 | `tmp/re/u_port_scroll_850.md` | port scroll 全数（12 系統＋`UIButton::pressed`）／`_value_scrolled_to` 相当なし／race 一覧=左右半分タップ cycler・ドラッグ不可／user1/2/4/9 メンバなし／XML prefab・`UIScrollBar` 0 |
 | v861 | `tmp/re/t_ps3_assets_861.md` | E:=物理 USB 光学ドライブ（`OBLIVION GOTY`、`BLJS10034`）／`EBOOT`・`INI` 暗号化／`.ird`/`.dkey`/`ps3dec`/PS3 ISO すべて 0 件 → **P 保留** |
 | v890 | `tmp/re/x_scroll_visible_890.md` | **`0x5B6CC4`=MapMenu slot4（マップアイコン click）**、scroll 前提を反証（R の `0x5B6040`/scroll は誤帰属）／pane `<visible>`=`menu.user0==pane.id`（builder が `pane.user0:=index` も書く）、周期=ページ変化時／`0x5C3110`=名前→section／**`user0` 再計算は `+=`（基数=現在値）**、`:=` は誤り |
+
+| v862 | `tmp/re/v862_aa_book_wrap.md` | AA: BOOK 縦の制約は `wraplines`(`0xFD6`)、`height`(`0xFCA`) は出力、`pagecount`(`0xFEF`) は組版戻り値（行数算定式は [部分確定]）、font は `int(font-1.0)` で `0x576a30->fonts[]` [確定(命令)] |
+| v863 | `tmp/re/v863_ab_misc.md` | AB: manager singleton 解除=`0x583E30`（dtor `0x581A50` が `ds:0xb3a6e0` を null）／`0x582160` は lazy getter／`0x588BD0` 1073 site の直前 push は `0xFAE` 系／item tile 実体は [部分確定] |
+| v864 | `tmp/re/v864_ac_ps3.md` | AC: PS3 BLJS10034 復号成功（70 ファイル / 5,988,149,355 B）／ESM は LE（`HEDR` float 1.0）／BSA v103・LE、flags は PS3 `0x73f`/`0x73b` vs PC `0x703`／APP_VER 02.00 の鍵が IRD と一致 [確定(実行で観測)] |
+| v891 | `tmp/re/v891_af_book_tags_port.md` | AF（旧 v870）: 原作 IMG は `SRC`/`WIDTH`/`HEIGHT` を解釈、port は画像配置なし／閉じタグは除去のみ（`/` を保持して比較）／`<br>` は `strcmp`（大小区別）で port は `tolower`／末尾の保留改行は可視文字で 0 に戻る [確定(アドレス/命令)]。引用符内 `>` は [未確定] |
+| v871 | `tmp/re/v871_ad_hud_magic.md` | AD: HUD magic はクリック（cover id **11**）と詠唱キー（action 7 = 既定 C）で別ハンドラ／slot3 は id 9/10/11/12 の 4 分岐／0 件時は空メニュー [確定(命令)] |
+| v872 | `tmp/re/v872_ae_scroll.md` | AE: slot3 に渡るのはクリック tile の id（`0xFA8`）を ftol した整数、アローは id=-1 で専用ハンドラ無し／`GetFloat(0xFE1)` 0 件／キー・ホイールは `user5` pulse、累積は XML `<add>`／移動は行高×`user7` の y シフト [確定(命令/XML)] |
+| 注記 | — | v870 は 2 系統あった（commit 済み `v_spell_870.md` = HUD magic と、AF の book タグ調査）。後者を **v891 に改名**（台帳最終 v890 の次）。以降の AF 連番は v891 系を使う。 |
