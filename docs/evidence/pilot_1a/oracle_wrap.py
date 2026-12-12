@@ -99,7 +99,7 @@ def strip_markup(b):
             while out and out[-1] == "\n":
                 out.pop()
         i = close + 1
-    return "".join(out)
+    return "".join(out).rstrip("\n")
 
 
 def load_advances(path):

@@ -86,6 +86,14 @@ std::string stripMarkup(const std::string& in) {
         i = close + 1;
     }
 
+    // 0x577c10 only applies pending breaks when the next visible character is
+    // appended (0x577f05); breaks left at the very end of the text are never
+    // emitted. 139 of the 887 books end with two or more break tags, so this
+    // trim removes a phantom trailing blank line.
+    while (!out.empty() && out.back() == '\n') {
+        out.pop_back();
+    }
+
     return out;
 }
 

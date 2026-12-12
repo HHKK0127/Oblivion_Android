@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 4a140345b1809bcf0894c6398c5d38739e902b1a -->
+<!-- hash: d689617300eccb236e87575074f4472eb26507be -->
 
 ## todo
 
@@ -135,7 +135,7 @@
 - [ ] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
 - [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `#261.2.004` 【RE】空白幅の供給元（.fnt の space record が空）
-- [ ] `#261.2.005` 【RE】&lt;br> 直後の先頭空白（畳み込みが落とすか）
+  > 調査中: space (cp=32) の record は f9=f10=f11=0, f12=8.0 (tahoma) / 11 (kingthings_regular) / 14 (shadowed) / 17 (handwritten) / 19 (daedric)。前進計算の 2 箇所（0x577120 の 0x57715C、0x576F30 の 0x576FFA）は +0x24==0 で 0 を返すので、空白幅は glyph 計量の外。0x576AB0 が読む 0xA68A7C/80/84 は 0.1294/0.2314/0.4588 の RGB 色で空白幅ではない。port の fontSize*0.35f は text_renderer.cpp:973 の 1 箇所だけで出典コメントなし（tahoma で 7.7、record の f12=8.0 と 0.3px 差）。layout 側の語間ギャップか font 既定値かの特定が残り、推測で置換しない。
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
   > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
@@ -147,6 +147,8 @@
 - [x] `  #261.001` 1a 横折り返し（510×canvasScale・oracle 突合）
 - [x] `#261.2.003` 【RE】前進幅 +0x24+0x2c+0x30 の意味（0,-1 の既定・例外 1 件）
   > 確定（commit aabfbc6e）: 前進 = record+0x24 + 0x2c + 0x30（0x57715C..0x577173、+0x24==0 の record は 0）。record は 296+cp*56 で全 5 フォントが 14,632B。tahoma は 141 中 140 が (+0x2c,+0x30)=(0,-1)、例外は cp=236 'ì' の (8,-1,-1)→6。handwritten 'A' は (34,-4,-2)、daedric 'A' は (25,0,0) でフォントごとに実値。旧ローダの f[0]=-1 は 8B ずらしで前 record の右ベアリングを読んでいたため。実装は base 296・codepoint 索引・advance=w+a+b。8 冊再測 4/6/3/5/71/5/55/73、oracle failures=0。旧モデル (adv=w) は長い 4 冊だけ不一致（陰性対照 4 件）。
+- [x] `#261.2.005` 【RE】&lt;br> 直後の先頭空白（畳み込みが落とすか）
+  > 確定: 0x5787CF の BR 分岐は add dword [esp+18h],1 と jmp 0x577DF8 だけで、バッファ長や空フラグをリセットしない。0x577B40 の範囲にも cmp 0x20 は 0 件。よって <br> 直後の空白は run として残る。port の「先頭空白を保持」は原作と一致（16 Accords の ' Volume VI' はそのまま）。887 冊の <br> + space は 35 件。commit 3b7e72cc + trim の次コミット、docs/evidence/pilot_1a/16_advance_minus_one.md §10。
 - [x] `  #261.004` 【RE】区切りラン 0x1E/0x14/0x23/0x19 の幅を確定
   > CS 1.2.404 の傍証（docs/evidence/pilot_1a/09_construction_set.md）: TESConstructionSet.exe 0x1178e4 が CRLF(0D 0A) を dword '<br>' へ置換する。BookExport は <div align="left"> を付け、逆変換（<br>→CRLF）は 0 件。作者は改行を CRLF で保存し、CS の整形は <br>。よってゲームは両方を改行として扱う必要があり、0x58dd8f の畳み込みが必須。残: 種別 0x1E/0x14/0x23/0x19 の幅、<br><br> の畳み込み範囲。
 - [x] `  #261.005` 【RE】&lt;div>/&lt;p> と &lt;br> の扱い（タグ名判別の所在）
