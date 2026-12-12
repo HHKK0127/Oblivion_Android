@@ -56,6 +56,52 @@ BOOK ダイアログのフラグ名としては「Scroll」相当。**bit0 = Scr
 - 言えない: `<br>` と `<div>`/`<p>` が同じ値か（`0x58d2f0` の種別書き換えの意味）。
 - 言えない: 連続 `<br><br>` が 2 改行か 1 改行か（畳み込みの適用範囲）。
 
+
+## 1a. インポート側の `<br>` 扱い（追記）
+
+`BookExport\*.txt` を読む関数（VA `0x517670` 付近）の実命令:
+
+```
+517868  cmp  byte [eax+esi],0Dh      ; 1 パス目: CRLF を数えて +4 バイト/個を確保
+51786e  cmp  byte [eax+esi+1],0Ah
+517875  add  edx,4
+...
+5178d7  cmp  byte [eax+esi],0Dh      ; 2 パス目: 同じ位置で
+5178dd  cmp  byte [eax+esi+1],0Ah
+5178e4  mov  dword [ecx],'<br>'      ; "<br>" を書き、
+5178ea  add  ecx,4
+5178ed  mov  dl,[eax+esi]            ; 元の文字（CR）も続けてコピー
+5178f0  mov  [ecx],dl
+```
+
+- インポートは**タグを捨てていない**。逆に、テキストファイルの CRLF の位置へ
+  **`<br>` を挿入**し、元の CR/LF もそのまま残す（`<br>` + CRLF）。
+- したがって「逆変換が 0 件だから `<br>` は改行」という論法は使わない。
+  ここで言えるのは **CS が改行位置に `<br>` を置く**（作者側の等価表現）まで。
+- `<br>` + CRLF が 2 改行にならないためには、ゲーム側の畳み込み（`0x58dd8f`）が要る。
+
+## 使い道の限定（1 行）
+
+CS は**作者側の表現の傍証とレコード定義の裏取り**に限る。描画・折り返し・行送りは
+ゲーム exe が正典で、CS のプレビューは当てにしない。
+
+## 導入物と戻し方
+
+- インストール先: `C:\Program Files (x86)\Steam\steamapps\common\Oblivion\`
+- 追加された主なファイル: `TESConstructionSet.exe`（7.1 MB、PE32）
+- スタートメニュー: `Bethesda Softworks\Oblivion\The Elder Scrolls Construction Set.lnk`
+- 戻し方: 同フォルダの `Uninstall Construction Set.lnk`（または
+  `appwiz.cpl` の「Oblivion - Construction Set」）で削除。
+
+## canon の不変確認（同日）
+
+```
+Oblivion.exe       cdd2f0c5eff198d4f26b7b5b54ce4930  (7,898,624 B)
+Data/Oblivion.esm  1d276c84cbefb66cb420150801f49f3d  (277,504,985 B)
+```
+
+CS の追加後も正典は不変。
+
 ## 未確認
 
 - CS の BOOK ダイアログ資源と `Scroll` 文字列の対応（bit0 の正式名）。

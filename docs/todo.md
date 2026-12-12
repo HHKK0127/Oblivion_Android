@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 048291f6d86a07d699f016782112248f14fd612b -->
+<!-- hash: 9c454b051a0fd6cda36e465daa38c93a85a504a0 -->
 
 ## todo
 
@@ -134,6 +134,7 @@
 - [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `  #261.004` 【RE】区切りラン 0x1E/0x14/0x23/0x19 の幅を確定
+  > CS 1.2.404 の傍証（docs/evidence/pilot_1a/09_construction_set.md）: TESConstructionSet.exe 0x1178e4 が CRLF(0D 0A) を dword '<br>' へ置換する。BookExport は <div align="left"> を付け、逆変換（<br>→CRLF）は 0 件。作者は改行を CRLF で保存し、CS の整形は <br>。よってゲームは両方を改行として扱う必要があり、0x58dd8f の畳み込みが必須。残: 種別 0x1E/0x14/0x23/0x19 の幅、<br><br> の畳み込み範囲。
 - [ ] `  #261.005` 【RE】&lt;div>/&lt;p> と &lt;br> の扱い（タグ名判別の所在）
 - [ ] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
   > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
