@@ -63,7 +63,7 @@ def read_books(path, want):
 
 
 def strip_markup(b):
-    """Mirror of stripMarkup(): drop CR, drop <...>, turn <br>/<p>/</p>/<div> into '\n'.
+    """Mirror of stripMarkup(): drop raw CR/LF, drop <...>, turn <br>/<p>/</p>/<div> into '\n'.
 
     CR is dropped because the original compares characters against 0x0A only
     (menu text scanner 0x58dcf7) and never against 0x0D. LF is kept: its role in
@@ -73,7 +73,7 @@ def strip_markup(b):
     out = []
     i = 0
     while i < len(s):
-        if s[i] == "\r":
+        if s[i] == "\r" or s[i] == "\n":
             i += 1
             continue
         if s[i] != "<":
