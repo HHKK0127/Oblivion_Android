@@ -62,3 +62,58 @@ RESULT failures=0
 そのため `ADB_PATH` を Windows の `adb.exe` に向けても Linux SDK の adb が使われる。
 → android upstream は再び quarantine に戻した（Linux adb を起動させないため）。
 エミュレータ操作は Windows の `adb.exe -s emulator-5554` を直接使う。
+
+## 追記 — パネル寸法（book_page_1_window）と footer 可視
+
+`openBook` に `book_menu.xml` の `book_page_1_window`（x=45, y=45, w=user4=510, h=600）を
+`scale = min(sw/1280, sh/960)` 倍で適用し、title bar と content margin を 0 にした
+（commit `7b0c1fc6`）。実測ログ:
+
+```
+book window: x=56.2 y=56.2 w=637.5 h=750.0 scale=1.2500
+paginate: bodyChars=122 bodyWidth=637.50 ...
+paginate: bodyChars=175 bodyWidth=637.50 ...
+paginate: bodyChars=149 bodyWidth=637.50 ...
+```
+
+- エミュレータのスクショで footer（`< Prev  1 / 1  Next >`）は **y≈773** に出る。
+  画面下端（1200）から 427px 上なので、**エミュレータでは nav bar に隠れない**。
+- 端末ごとのバー高（混同しないこと）:
+
+```
+端末                         app=         バー高   備考
+---------------------------------------------------------------
+実機 G0011K0602760BPN        1920x1128    72px     nav bar 控除
+エミュレータ emulator-5554   1920x1110    90px     3-button/gesture 設定
+```
+
+- どちらも Renderer に渡る `screenHeight` は 1200（`app=` ではない）。
+  footer の遮蔽判定は **パネル寸法を入れた後**に初めて意味を持つ。
+- パネル全画面化後も `render()` は不可触（サイズ・位置のみ）。
+
+## オラクル一致の意味（誤読防止）
+
+- `oracle_wrap.py` は **この port の折り返しモデルを Python で再実装**したもので、
+  一致は「実装とオラクルの一致」を意味する。**原作との一致ではない**。
+- 原作側の根拠は `05_crlf_ruling.md` に記録した命令:
+  `0x58dd8a`（バッファ空なら区切りを出さない）と `0x58ddc8`（区切り後にバッファを空にする）
+  ＝ 連続空白の畳み込み。これと `0x58dd86`（`<= 0x20` は空白類）が、
+  「CR を落としても出力が変わらない」ことの根拠。
+- したがって 17 行一致は **境界モデルの実装一致**、原作との最終一致は
+  `<br>`/LF の裁定（t#261.4）後に判定する。
+
+## 追記 — android MCP の復旧（`ANDROID_HOME` シム）
+
+- `ANDROID_HOME=<Windows SDK>` を直接入れても失敗（`spawn adb ENOENT`）。
+  理由は `discoverPath(join("platform-tools", "adb"))` が **拡張子なしの `adb`** を探すため。
+  Windows SDK には `adb.exe` しか無い。
+- `~/win-sdk-shim/platform-tools/adb`（`exec .../adb.exe "$@"` の 1 行スクリプト）を作り、
+  `ANDROID_HOME=/home/hirokikogarumai/win-sdk-shim` にしたところ成功:
+
+```
+android:list_devices  -> emulator-5554 [device] model:sdk_gphone64_x86_64
+android:adb_shell wm size -> Physical size: 1920x1200
+```
+
+- Linux adb プロセスは 0 件（`pgrep -af "android-sdk/platform-tools/adb"`）。
+- `emulator/emulator` にも同じシムを置いた（`start_emulator` 用）。
