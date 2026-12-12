@@ -326,3 +326,22 @@
 - **コンソールの開き方（実機手順）**: `D`(42,42) → `Debug Console`(210,169) → `input text clearspells` → `keyevent 66` → `keyevent 111`(ESC) → `D` でパネルを閉じる。`uiautomator dump` の bounds は 1920x1128（nav 72px）。`btn_debug_console` bounds `[15,142][405,196]`。
 - **後始末**: ESM 削除、`log.tag.Renderer`/`UISystem`/`ConsoleInputBridge` 空、`stayon false`。端末の APK は after ビルド（sha256 `0f0533a07c09675716cd02905389c9197f363645ff9eb71307b1b33e9e5d08a2`）。**古い `app/build/outputs/apk/debug/app-debug.apk`（before ビルド）は削除**（ソースと不一致のため。次回は要ビルド）。
 - **注意（並行レーン）**: ローカル HEAD は並行 RE セッションの commit `27433d19`（`tmp/re/evt_model_design.md`）が 1 つ先行している（本作業分 `8b710ec3` は push 済み）。
+
+---
+
+## 2026-12-13 — book pilot longrun（v900）
+
+- **現在ステージ**: 0（前提 RE）。正本は `tmp/re/v900_longrun_book_pilot.md`。
+- **次の一歩**: 0.2 `[esp+0x2c]` の供給元 / 0.3 `0x98(%esp)` の丸め / 0.5 他書体 3 冊。
+- **0.1 (261.2.6)**: IMG は行幅 0（`0x577c10..0x579000` に `0xE0/0xE4` の読み 0 件、
+  WIDTH/HEIGHT は `0x57834B/0x57837C` で parse のみ。描画は stage 2）。
+- **0.4**: `f12 → +0x24` はループ `0x5745AA..0x57477E` の外で 1 回。space record
+  （`0x828+0x30`）だけで、他グリフの `+0x30` は残る（前進式は不変）。
+- **0.5 結果（2/3、1 件 FAIL）**: 0x43F76 は 162/162、0x185934 は 54/54 で一致。
+  0xC7B33 は実測 1067 chars / 29 lines、oracle 1069 / 31 で不一致。
+  アプリは **English**（LocalizationManager ログ `Current Language: English`）で、翻訳経路ではない。
+  ESM reader の `book.description = getString("DESC")` は NUL までで、Python の DESC と同長の想定。
+  Python で strip を再現すると 1069 になり、実測だけ 2 文字短い。tag 列は `<p> <br> <font> <p> <p> <br> <p> <font> <hr>...`。
+  **原因未特定**: 次の一手は `paginate` 直前で `body.size()` と先頭 40 文字を一時ログに出す
+  （ESM reader の raw か strip か切り分け）。他書体の f12 は book では効かない（Tahoma 固定）。
+- **HEAD_before_this_commit**: `5f6e8cdb`（push は人間承認待ち）。
