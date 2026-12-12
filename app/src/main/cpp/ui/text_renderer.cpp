@@ -910,7 +910,7 @@ bool TextRenderer::loadOblivionFnt(const char* fntPath, const char* pngPath, Fon
         return false;
     }
 
-    // Parse header (76 bytes)
+    // Header: 296 bytes (only the float size and the texture name are used here)
     float fontSize;
     memcpy(&fontSize, fntBuf + 0, 4);
     char texName[65] = {0};
@@ -919,57 +919,50 @@ bool TextRenderer::loadOblivionFnt(const char* fntPath, const char* pngPath, Fon
     oblivionFonts[idx].fontSize = fontSize;
     LOGI("  fontSize=%.1f texName='%s'", fontSize, texName);
 
-    // Parse glyph records (56 bytes each, 255 records starting at offset 344)
-    // Record layout (14 floats):
-    //   [0]  bearing_x (float)
-    //   [1]  advance   (float)
-    //   [2]  padding   (float, always 0)
-    //   [3]  u0        (float, texture U left)
-    //   [4]  v0        (float, texture V top)
-    //   [5]  u1        (float, texture U right, same row as v0)
-    //   [6]  v0_dup    (float, duplicate of v0)
-    //   [7]  u0_dup    (float, duplicate of u0)
-    //   [8]  v1        (float, texture V bottom)
-    //   [9]  u1_dup    (float, duplicate of u1)
-    //   [10] v1_dup    (float, duplicate of v1)
-    //   [11] width     (float, pixel width)
-    //   [12] height    (float, pixel height)
-    //   [13] padding   (float, always 0)
-    // Record index = ASCII code (32..254)
-    static const int GLYPH_START_OFFSET = 344;
+    // Parse glyph records: 256 x 56 bytes starting at offset 296 (every shipped
+    // .fnt is exactly 296 + 256*56 bytes).
+    // Record layout (14 floats), confirmed against 0x577120 and the UV quad:
+    //   [0]  padding
+    //   [1]  u0   [2] v0   [3] u1     (top edge)
+    //   [4]  v0   [5] u0   [6] v1     (bottom edge; [6] is the second v)
+    //   [7]  u1   [8] v1
+    //   [9]  ink width
+    //   [10] ink height
+    //   [11] left side bearing    (0 for 140 of tahoma's 141 glyphs)
+    //   [12] right side bearing   (-1 for 140 of 141, -1 for the exception)
+    //   [13] vertical offset (not part of the advance)
+    // Record index = codepoint (0..255).
+    //
+    // The original advances by round(record+0x24 + record+0x2C + record+0x30):
+    // ink width plus both side bearings (0x57715C..0x577173). tahoma's 'A' is
+    // 17 wide with bearings 0/-1, so it advances 16, not 17.
+    static const int GLYPH_START_OFFSET = 296;
     static const int GLYPH_STRIDE = 56;
-    static const int GLYPH_COUNT = 255;
+    static const int GLYPH_COUNT = 256;
 
     oblivionFonts[idx].glyphs.clear();
     int parsedCount = 0;
-    for (int i = 0; i < GLYPH_COUNT; i++) {
-        int off = GLYPH_START_OFFSET + i * GLYPH_STRIDE;
+    for (int cp = 0; cp < GLYPH_COUNT; cp++) {
+        int off = GLYPH_START_OFFSET + cp * GLYPH_STRIDE;
         if (off + GLYPH_STRIDE > (int)fntSize) break;
 
         const float* f = (const float*)(fntBuf + off);
 
-        // Skip empty records (bearing_x == 2.0 and advance == 0 and no UV)
-        if (f[3] == 0.0f && f[4] == 0.0f && f[5] == 0.0f && f[11] == 0.0f)
+        // Empty record: no UV and no ink width (space is one of these).
+        if (f[1] == 0.0f && f[2] == 0.0f && f[3] == 0.0f && f[9] == 0.0f)
             continue;
 
         OblivionGlyph g;
-        // Every cell is a tight box around its own ink, so consecutive cells must be
-        // butted together: the advance is the cell width and the bearing is zero.
-        // f[1] is not an advance (look-alike glyphs carry wildly different values,
-        // e.g. '/'=3 vs '\'=22) and f[0] is -1 for every glyph except '!'.
         g.bearing_x = 0.0f;
-        g.advance   = f[11];
-        g.u0        = f[3];   // texture U left
-        g.v0        = f[4];   // texture V top
-        g.u1        = f[5];   // texture U right
-        g.v1        = f[8];   // texture V bottom (f[8] is the second row's v)
-        g.width     = f[11];  // pixel width
-        g.height    = f[12];  // pixel height
+        g.advance   = f[9] + f[11] + f[12];
+        g.u0        = f[1];
+        g.v0        = f[2];
+        g.u1        = f[3];
+        g.v1        = f[6];
+        g.width     = f[9];
+        g.height    = f[10];
         g.baseline_rel = 0.0f;  // measured from the atlas below
-        // Record index maps to codepoint as (record + 1): record 0 -> ASCII 1,
-        // record 32 -> ASCII 33 ('!'), record 65 -> ASCII 66 ('B'), etc.
-        // Verified by template-matching each glyph against reference renderings.
-        oblivionFonts[idx].glyphs[i + 1] = g;
+        oblivionFonts[idx].glyphs[cp] = g;
         parsedCount++;
     }
 

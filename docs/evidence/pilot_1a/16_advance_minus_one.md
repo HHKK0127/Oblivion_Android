@@ -1,0 +1,102 @@
+# 前進 = `+0x24 + 0x2c + 0x30`（tahoma はほぼ幅−1）— 実装と 8 冊再測
+
+日付: 2026-12-12 / 端末 `emulator-5554`（1920x1200, 240dpi, `canvasScale=1.25`）
+コード: `app/src/main/cpp/ui/text_renderer.cpp` の `.fnt` ローダ、`oracle_wrap.py` の `load_advances`。
+
+## 1. 命令
+
+`0x577120`（1 文字の前進を計算）:
+
+```
+577155  lea  ecx,[edx+ecx*8+0x128]   ; record = [font+0x38] + 0x128 + char*0x38
+57715c  fcomps [ecx+0x24]            ; 0 と record+0x24
+577164  jnp  0x57716e                ; 等しい → 0 幅
+577166  flds [ecx+0x30]              ; 非 0 → +0x30
+577169  fadds [ecx+0x2c]             ;        +0x2c
+57716e  fldz                         ; 等しい場合の 0
+577170  fadds [ecx+0x24]             ;        +0x24
+577173  call 0x9828c0                ; float → int（丸め）
+57717a  mov  [esi+0x24], eax         ; run の幅
+```
+
+→ 前進 = `record+0x24 + record+0x2c + record+0x30`（`+0x24 == 0` の record だけ 0）。
+
+## 2. record の実体
+
+全 5 フォントが `296 + 256*56 = 14,632` バイト（ヘッダ 296、56B×256、codepoint そのもの）。
+14 float の並び（UV 4 隅の実値で確認）:
+
+```
+[0]      padding
+[1..8]   UV quad: u0,v0, u1,v0, u0,v1, u1,v1
+[9]      ink width
+[10]     ink height
+[11]     left side bearing
+[12]     right side bearing
+[13]     vertical offset（前進には使われない）
+```
+
+- tahoma の `tahoma_bold_small.fnt`: 非空 141 record 中 **140 が `(+0x2c,+0x30)=(0,-1)`**。
+  'A' は w=17、bearings 0/-1 → **前進 16**（port の旧値 17）。
+- 例外 1 件: **cp=236 `ì`**、w=8、bearings -1/-1 → 前進 **6**。特別扱い不要（同じ式）。
+- フォントごとに実値が違う: `handwritten` の 'A' は (34,-4,-2) → 28、
+  `daedric_font` の 'A' は (25,0,0) → 25。`kingthings_shadowed` は (35,0,-4) → 31。
+- 最小前進は tahoma 4（`'`）、handwritten 2、daedric 1。負値は 0 件。
+- 旧ローダで `f[0]` が常に -1 に見えたのは、8 バイトずらして読んでいたため
+  （`f[0]` = 前 record の `+0x30` = -1）。今回 base 296・codepoint 索引に直した。
+
+## 3. 実装
+
+- `text_renderer.cpp`: `GLYPH_START_OFFSET=296`、`GLYPH_COUNT=256`、索引は codepoint。
+  `advance = f[9] + f[11] + f[12]`。UV は `f[1],f[2],f[3],f[6]`、幅 `f[9]`、高さ `f[10]`。
+- 旧実装との差は前進だけで、UV・幅・高さは 141 record すべて同値（python で全数比較、diff 0）。
+- 影響は Oblivion フォント（`FontType != Roboto`）の全 UI テキスト。TTF 側は不変。
+
+## 4. 実測（8 冊、`paginate:` ログ）
+
+```
+書物                              adv=w (旧)   adv=w+a+b (新)
+---------------------------------------------------------------
+0x0008DC4A Crumpled Piece of Paper      4            4
+0x0006B5C0 Letter                       6            6
+0x0006B5D3 Handbill                     3            3
+0x00071D50 Public Notice                5            5
+0x0008DCCB 16 Accords of Madness v.VI  75           71
+0x000B162F House Upper Wall Hangings    6            5
+0x00185934 Ancotar's Journal           57           55
+0x0008209A Alyssa's Journal            78           73
+```
+
+- 新モデルでオラクルと **8 冊すべて chars・lines・境界一致、`RESULT failures= 0`**。
+- 生ログは `16_advance_log.txt`。
+- 変化は長い本だけ（2958 字で −4 行）。1px/字 × 約 3000 字を 71 行で割ると
+  約 42px/行で、637px 行の 6.6%。オーダーが合う。
+
+## 5. 陰性対照（旧モデルで判別できるか）
+
+同じログを `adv=w` で突合:
+
+```
+0x0006B5C0 lines 6/6 ok
+0x0006B5D3 lines 3/3 ok
+0x00071D50 lines 5/5 ok
+0x0008209A lines 78/73 MISMATCH
+0x0008DC4A lines 4/4 ok
+0x0008DCCB lines 75/71 MISMATCH
+0x000B162F lines 6/5 MISMATCH
+0x00185934 lines 57/55 MISMATCH
+negative-control mismatches: 4
+```
+
+- 短い 3 冊は両モデルで同じ、長い 4 冊だけ旧モデルが落ちる。
+  → −1 の実装が行数に効いており、測定は両モデルを判別している。
+
+## 未確認（261.2.4 / 261.2.5）
+
+- space（cp=32）の record は空。port は `fontSize*0.35` を合成したままで、
+  原作の空白幅の出所は未確定。
+- `<br>` 直後の先頭空白は port が保持している。原作が落とすかは未確定
+  （`<br> + space` は 887 冊で 35 件、`<br> + CR` は 14,175 件）。
+- この 2 点が閉じるまで 1a-2 のページ境界は確定しない（`261.2` の blocker）。
+- 他の UI（メニュー等）の文字間隔は未確認。今回の変更は Oblivion フォント全体に効くため、
+  エミュレータで menu を 1 画面だけ見て、詰まりすぎ・重なりが無いことを確認する。

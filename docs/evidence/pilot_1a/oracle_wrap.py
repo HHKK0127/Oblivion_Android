@@ -103,18 +103,23 @@ def strip_markup(b):
 
 
 def load_advances(path):
+    """Advance per codepoint: round(record+0x24 + +0x2C + +0x30).
+
+    Records start at 296 (file is 296 + 256*56), indexed by codepoint.
+    """
     buf = open(path, "rb").read()
     font_size = struct.unpack_from("<f", buf, 0)[0]
     adv = {}
-    for i in range(255):
-        off = 344 + i * 56
+    for cp in range(256):
+        off = 296 + cp * 56
         if off + 56 > len(buf):
             break
         f = struct.unpack_from("<14f", buf, off)
-        if f[3] == 0.0 and f[4] == 0.0 and f[5] == 0.0 and f[11] == 0.0:
+        if f[1] == 0.0 and f[2] == 0.0 and f[3] == 0.0 and f[9] == 0.0:
             continue
-        adv[i + 1] = f[11]          # record i -> codepoint i+1
-    adv.setdefault(32, font_size * 0.35)   # synthesized space
+        adv[cp] = f[9] + f[11] + f[12]   # ink width + both side bearings
+    # Space has an empty record; the source of its real width is task 261.2.4.
+    adv.setdefault(32, font_size * 0.35)
     return font_size, adv
 
 

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 4e7b8a11d3fdeb049cb5d84789d1c61fd2e35d90 -->
+<!-- hash: f4d1c5aad7805a50c38530e66c8f3ed9ab6ce410 -->
 
 ## todo
 
@@ -117,6 +117,7 @@
 - [ ] `      #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [ ] `      #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
+  > 現在地: SI の 10.1.0.x は 0 件で決着、packed は 762 検体。残るのは 10.0.2.0 の 88B/4B 確定のみで、258 の裁定後に短く閉じる。優先を low に下げる。
 - [ ] `      #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
 - [ ] `      #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
   > D9 文言訂正: 原作 OK は stats を再計算しない（0x5C2F20 は見た目適用のみ、stats/name writer 0）。port が stats 再計算しているなら『削除』が正しい。D9 は『原作に合わせ stats 再計算を外す』と読み替える。
@@ -129,12 +130,18 @@
   > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
   > 現状（2026-12-12）: 1a は commit 02eea8c9 / c132377a、evidence は docs/evidence/pilot_1a/（00_provenance, 02_condition1, 03_1a_wrap, 04_device_log, 05_crlf_ruling, oracle_wrap.py）。幅の根拠は book_menu.xml:15-19 の user4=510（user0=true）＋ exe 0x596067。canvasScale は 1.25（screen=1920x1200）。残: LF/<br> のモデル（t#261.4/261.5）、端末復帰待ち（t#261.6/261.7）。
-- [ ] `  #261.002` 1a-2 縦・ページ境界・pagecount（0xFEF）
-- [ ] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
-- [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
   > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
+
+## blocked
+
+- [ ] `  #261.002` 1a-2 縦・ページ境界・pagecount（0xFEF）
+- [ ] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
+- [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
+- [ ] `#261.2.003` 【RE】前進幅 +0x24+0x2c+0x30 の意味（0,-1 の既定・例外 1 件）
+- [ ] `#261.2.004` 【RE】空白幅の供給元（.fnt の space record が空）
+- [ ] `#261.2.005` 【RE】&lt;br> 直後の先頭空白（畳み込みが落とすか）
 
 ## done
 
