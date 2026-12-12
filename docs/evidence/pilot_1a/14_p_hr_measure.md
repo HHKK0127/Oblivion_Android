@@ -68,3 +68,22 @@ HR          +0 (本)   0x5787F5  params+0x20 != 0x7fffffff →
 - `HR` の罫線そのものの描画（port は捨てる。行数は一致）。
 - `<IMG>` の描画と `SRC` の消費範囲。
 - 先頭タグの改行が最初のページで空行になるか（原作はページ分割で落とす可能性）。
+
+## 陰性対照（p→1 に戻すと判別できるか）
+
+オラクルの strip だけ `<p>`→1 に戻し、同じログと突合:
+
+```
+0x0006B5C0 lines 6/6 ok
+0x0006B5D3 lines 3/3 ok
+0x00071D50 lines 5/5 ok
+0x0008209A lines 78/78 ok
+0x0008DC4A lines 4/4 ok
+0x0008DCCB lines 75/75 ok
+0x000B162F lines 6/6 ok
+0x00185934 lines 46/57 MISMATCH
+negative-control mismatches: 1
+```
+
+- `<p>` を持つ Ancotar だけが落ち、`<p>` 0 個の 7 冊は通る。
+  → Ancotar の +11 行は `<p>`→2 の寄与で、測定全体のノイズではない。

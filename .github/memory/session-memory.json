@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T12:30:00Z",
+  "lastUpdated": "2026-12-12T13:05:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17302,15 +17302,71 @@
         "oblivion"
       ],
       "content": "撤回した誤り（再発防止）: (1) 0x5769bd の 3c 0a は cmp byte [edx+ecx],0 の途中で LF 比較ではない。(2) 0x584f10 は book 経路ではない（0x585220 経由で 0x589110/0x58dbd0 から。book は 0x578C10→0x578960 と 0x577c10）。(3) 0x58a020 の div はメニュー XML 式評価器の除算。(4) 0x0A/0x0F は文字でなくテキストラン種別で 0x1E/0x14/0x23/0x19 へ書き換わる。(5) 『タグ名を比較していない』は 0x58dbd0（メニューのトークナイザ）だけの話で、book は 0x577c10 で名前比較する。"
+    },
+    {
+      "id": "opencode-book-crlf-advance-zero-20261212",
+      "timestamp": "2026-12-12T13:05:00Z",
+      "priority": "high",
+      "category": "re",
+      "tags": [
+        "book",
+        "re",
+        "crlf",
+        "font",
+        "advance"
+      ],
+      "content": "生 CR/LF は原作の既定経路で確かに積まれる（0x577EF4 が 1 バイト読み、0x577120 が run+4 に格納し 0x577B40 が run を追加）。ただし幅は 0: 0x577155 が record=font+0x128+char*0x38 を引き、0x57715C の fcomps [record+0x24] が 0 なら 0 幅（0x57716E の fldz）、非 0 なら +0x30++0x2C++0x24。0x0A/0x0D の record は全 0 なので前進 0・改行なし。よって stripMarkup の除去は原作と同じ折返し/行数。port で残すと .fnt にグリフが無く CJK フォールバックで 21.51px になる（原作に無い）。.fnt の record 基点は 296+cp*56（ファイル長 14,632=296+256*56）。"
+    },
+    {
+      "id": "opencode-book-closing-tags-slash-20261212",
+      "timestamp": "2026-12-12T13:05:00Z",
+      "priority": "high",
+      "category": "re",
+      "tags": [
+        "book",
+        "re",
+        "tag",
+        "closing-tag",
+        "html"
+      ],
+      "content": "閉じタグは改行を出さない。根拠は『0x577c10 に cmp '/' が無い』ではない（それは根拠にならない）。0x57882B が push する文字列は 0xA68A94 = \"/FONT\"（実バイト確認）で、開き <font> を \"FONT\" で比較する箇所は無い。閉じタグ処理が \"/FONT\" に一致する以上、名前抽出は先頭 '/' を保持する。よって </p>=\"/P\"、</div>=\"/DIV\" は \"P\"/\"DIV\" に一致せず +N を出さない。887 冊のタグ名は BR 14745 / DIV 770 / FONT 528 / P 312 / IMG 299 / HR 87 / 閉じタグ 123（/DIV 50, /FONT 44, /P 22）/ <FONT 3 のみで、自己終了タグ 0 件。完全一致比較で安全。"
+    },
+    {
+      "id": "opencode-book-hr-line-count-20261212",
+      "timestamp": "2026-12-12T13:05:00Z",
+      "priority": "high",
+      "category": "re",
+      "tags": [
+        "book",
+        "re",
+        "hr",
+        "wrap",
+        "xml"
+      ],
+      "content": "HR の行数分岐は 0x5787F5: 一致後 edx=[ebp+0xc]（レイアウト params）の +0x20 を 0x7fffffff と比較。等しければ +2 行（0x578813）、そうでなければ [esp+34h]=1（罫線フラグ）と [esp+18h]=0（保留改行のクリア、0x578822）。book のテキスト widget は book_menu.xml:104-105 で wrapwidth=user4=510、wraplimit=680 の両方が有限（呼び出し元 0x5927F8/0x59283D は 0 のときだけ INF）。よって本の HR は +0 行で、直前の <br> 等の保留改行を消す。罫線自体は port 未描画なのでタグを捨てるのが行数一致。HR を含む本は 23/887（Alyssa's Journal 等）。"
+    },
+    {
+      "id": "opencode-font-advance-minus-one-20261212",
+      "timestamp": "2026-12-12T13:05:00Z",
+      "priority": "medium",
+      "category": "gotcha",
+      "tags": [
+        "font",
+        "fnt",
+        "advance",
+        "wrap",
+        "gotcha"
+      ],
+      "content": "exe の文字前進は record の +0x24 + 0x2C + 0x30 を float→int で丸めた値（0x577166..0x577173）。tahoma_bold_small.fnt の非空 141 record 中 140 が (+0x2C,+0x30)=(0,-1)、1 件が (-1,-1) なので原作の前進はほぼ『幅−1』。port は +0x24 のみ（=幅）で 1px/字 広い。space は record が空（+0x24=0）で、port は fontSize*0.35 を合成しているが原作の空白幅の出所は未確定。この差は折返し境界に効くため、book の行数一致（port と oracle）を原作一致と呼ばない。global な font metric 変更は別チケット。"
     }
   ],
   "metadata": {
-    "totalEntries": 1165,
+    "totalEntries": 1169,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-12T12:30:00Z",
-    "entry_count": 1165,
-    "last_updated": "2026-12-12T12:30:00Z"
+    "lastUpdated": "2026-12-12T13:05:00Z",
+    "entry_count": 1169,
+    "last_updated": "2026-12-12T13:05:00Z"
   },
-  "last_updated": "2026-12-12T12:30:00Z"
+  "last_updated": "2026-12-12T13:05:00Z"
 }
