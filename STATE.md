@@ -8,7 +8,8 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **反映**: `docs/evidence/pilot_1a/06_emulator_log_1a.txt`（生ログ）、`07_emulator_1a.md`（幾何・ログ・オラクル・パネル寸法・ADB_PATH の副産物）。
 - **実装**: なし（コード変更は前回の CR 除去 `c132377a` のまま）。
 - **検証**: `emulator-5554`（Pixel_API34、1920x1200/240dpi、`app=1920x1110`、renderer `screen=1920x1200`）で 3 冊。`bodyChars=122/175/149`、`bodyWidth=637.50`（`canvasScale=1.25`）、行数 6/8/3、**21.51px の `\r` 行は 0**。オラクルは `RESULT failures=0`（17 行）。ESM は canon md5 `1d276c84cbefb66cb420150801f49f3d`。
-- **未確認**: ①「footer が nav bar に隠れるか」は判定不能 — `bookReaderUI` が既定 100x100 のままで footer が画面下端に無い。パネル全画面化後の実測が必要。②`<br>`/LF のモデル（t#261.4/261.5）。③`<div>`/`<p>`。
+- **追記（同日）**: パネルを `book_page_1_window`（x=45,y=45,w=510,h=600 × 1.25）に設定（`7b0c1fc6`）。`book window: x=56.2 y=56.2 w=637.5 h=750.0`、footer は y≈773 でエミュレータの nav（90px）に隠れない。before/after を同寸法で撮り直し（`8a54d128`、本文領域の画素差 1.70% / 7.74% / 12.73%）。android MCP は `ANDROID_HOME` シム（`~/win-sdk-shim`）で復旧（`adb_shell wm size` 成功、Linux adb 0 件）。バー高は実機 72px / エミュ 90px。
+- **未確認**: ①「footer が nav bar に隠れるか」は実機では未判定 — `bookReaderUI` が既定 100x100 のままで footer が画面下端に無い。パネル全画面化後の実測が必要。②`<br>`/LF のモデル（t#261.4/261.5）。③`<div>`/`<p>`。
 
 ## 2026-12-11 (2) — pilot 1a: 幅 510 を供給し、3 冊 17 行がオラクルと一致
 
