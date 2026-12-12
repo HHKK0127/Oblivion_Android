@@ -16,6 +16,15 @@
 
 namespace {
 
+// book_menu.xml geometry. XML lengths live in the 1280x960 menu canvas, so the
+// drawn size is the XML value times min(screenW/1280, screenH/960).
+constexpr float kMenuCanvasWidth = 1280.0f;
+constexpr float kMenuCanvasHeight = 960.0f;
+constexpr float kBookPageWidthXml = 510.0f;   // <user4> with user0 = true
+constexpr float kBookWindowX = 45.0f;         // book_page_1_window <x>
+constexpr float kBookWindowY = 45.0f;         // book_page_1_window <y>
+constexpr float kBookWindowHeightXml = 600.0f; // book_page_1_window <height>
+
 // Oblivion book bodies carry HTML-like markup (<font>, <DIV>, <br>, <IMG>).
 // The panel renders plain text, so tags are stripped and <br>/<p> become
 // line breaks.
@@ -199,6 +208,18 @@ bool UIBookReader::initialize(TextRenderer* tr) {
 void UIBookReader::openBook(const std::string& title, const std::string& body) {
     bookTitle = title;
     currentPage = 0;
+
+    // Take the book window's geometry from book_menu.xml instead of leaving the
+    // panel at UIPanel's 100x100 default. The window is a plain rect: no title
+    // bar, no content margin, so the text content is the window itself.
+    const float scale = menuScale();
+    setTitleBarHeight(0.0f);
+    setContentMargin(0.0f);
+    setPosition(kBookWindowX * scale, kBookWindowY * scale);
+    setSize(kBookPageWidthXml * scale, kBookWindowHeightXml * scale);
+    LOGI("book window: x=%.1f y=%.1f w=%.1f h=%.1f scale=%.4f",
+         getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale);
+
     paginate(stripMarkup(body));
     setVisible(true);
     if (textRenderer) textRenderer->setBookStyle(true);
@@ -220,16 +241,9 @@ void UIBookReader::paginate(const std::string& body) {
     // For a book, user0 is 1 (book_menu.xml:11 comment "false = scroll, true =
     // book"; 0x596067 writes user0 from the book record), so the <user4> node
     // book_menu.xml:15-19 evaluates to 0 + 510: the 260 is dropped by
-    // <onlyifnot ... trait="user0"/>. XML lengths live in the 1280x960 menu
-    // canvas, so the drawn width is 510 * canvasScale.
-    // 1b replaces kBookPageWidthXml with the value supplied by the menu evaluator.
-    static constexpr float kBookPageWidthXml = 510.0f;
-    static constexpr float kMenuCanvasWidth = 1280.0f;
-    static constexpr float kMenuCanvasHeight = 960.0f;
-
-    const float canvasScale = std::min(
-        static_cast<float>(screenWidth) / kMenuCanvasWidth,
-        static_cast<float>(screenHeight) / kMenuCanvasHeight);
+    // <onlyifnot ... trait="user0"/>. 1b replaces kBookPageWidthXml with the
+    // value supplied by the menu evaluator.
+    const float canvasScale = menuScale();
     const float bodyWidth = kBookPageWidthXml * canvasScale;
     const float bodyScale = 0.85f;  // must match renderBody's renderText scale
 
@@ -391,6 +405,11 @@ void UIBookReader::renderPageFooter() {
 
 float UIBookReader::getBodyTop() const {
     return getContentPosition().y + 44.0f;
+}
+
+float UIBookReader::menuScale() const {
+    return std::min(static_cast<float>(screenWidth) / kMenuCanvasWidth,
+                    static_cast<float>(screenHeight) / kMenuCanvasHeight);
 }
 
 float UIBookReader::getBodyWidth() const {

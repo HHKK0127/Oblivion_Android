@@ -64,6 +64,7 @@ private:
 
     float getBodyTop() const;
     float getBodyWidth() const;
+    float menuScale() const;
 
     bool isInsidePrevButton(float x, float y) const;
     bool isInsideNextButton(float x, float y) const;
