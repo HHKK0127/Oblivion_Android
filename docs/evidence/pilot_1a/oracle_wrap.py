@@ -110,16 +110,20 @@ def load_advances(path):
     buf = open(path, "rb").read()
     font_size = struct.unpack_from("<f", buf, 0)[0]
     adv = {}
+    space_adv = None
     for cp in range(256):
         off = 296 + cp * 56
         if off + 56 > len(buf):
             break
         f = struct.unpack_from("<14f", buf, off)
+        # The engine's font loader moves the space record's +0x30 into +0x24
+        # (0x574784..0x5747a1), so that is the space advance.
+        if cp == 32:
+            space_adv = f[12]
         if f[1] == 0.0 and f[2] == 0.0 and f[3] == 0.0 and f[9] == 0.0:
             continue
         adv[cp] = f[9] + f[11] + f[12]   # ink width + both side bearings
-    # Space has an empty record; the source of its real width is task 261.2.4.
-    adv.setdefault(32, font_size * 0.35)
+    adv[32] = space_adv if (space_adv and space_adv > 0.0) else font_size * 0.35
     return font_size, adv
 
 

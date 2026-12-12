@@ -1,0 +1,359 @@
+12-12 14:16:25.340 14378 14378 I UIComponent: paginate: bodyChars=119 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=4
+12-12 14:16:25.340 14378 14378 I UIComponent: wrapline	0	0	55	572.82
+12-12 14:16:25.340 14378 14378 I UIComponent: wrapline	1	56	71	164.22
+12-12 14:16:25.340 14378 14378 I UIComponent: wrapline	2	72	72	0.00
+12-12 14:16:25.340 14378 14378 I UIComponent: wrapline	3	73	119	458.45
+12-12 14:16:25.340 14378 14378 I Renderer: Book opened: 0x0008DC4A 'Crumpled Piece of Paper' (159 chars)
+12-12 14:16:38.780 14378 14378 I UIComponent: paginate: bodyChars=173 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=6
+12-12 14:16:38.780 14378 14378 I UIComponent: wrapline	0	0	54	577.70
+12-12 14:16:38.780 14378 14378 I UIComponent: wrapline	1	55	108	592.36
+12-12 14:16:38.780 14378 14378 I UIComponent: wrapline	2	109	156	511.23
+12-12 14:16:38.780 14378 14378 I UIComponent: wrapline	3	157	157	0.00
+12-12 14:16:38.780 14378 14378 I UIComponent: wrapline	4	158	158	0.00
+12-12 14:16:38.780 14378 14378 I UIComponent: wrapline	5	159	173	167.15
+12-12 14:16:38.780 14378 14378 I Renderer: Book opened: 0x0006B5C0 'Letter' (214 chars)
+12-12 14:16:52.302 14378 14378 I UIComponent: paginate: bodyChars=149 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=3
+12-12 14:16:52.302 14378 14378 I UIComponent: wrapline	0	0	56	617.78
+12-12 14:16:52.302 14378 14378 I UIComponent: wrapline	1	57	116	612.89
+12-12 14:16:52.302 14378 14378 I UIComponent: wrapline	2	117	149	345.06
+12-12 14:16:52.302 14378 14378 I Renderer: Book opened: 0x0006B5D3 'Handbill' (149 chars)
+12-12 14:17:05.205 14378 14378 I UIComponent: paginate: bodyChars=247 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=5
+12-12 14:17:05.205 14378 14378 I UIComponent: wrapline	0	0	54	570.86
+12-12 14:17:05.205 14378 14378 I UIComponent: wrapline	1	55	111	588.46
+12-12 14:17:05.205 14378 14378 I UIComponent: wrapline	2	112	166	600.18
+12-12 14:17:05.205 14378 14378 I UIComponent: wrapline	3	167	221	559.13
+12-12 14:17:05.205 14378 14378 I UIComponent: wrapline	4	222	247	296.18
+12-12 14:17:05.205 14378 14378 I Renderer: Book opened: 0x00071D50 'Public Notice' (261 chars)
+12-12 14:17:18.544 14378 14378 I UIComponent: paginate: bodyChars=2958 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=73
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	3	3	3	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	4	4	30	300.09
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	5	31	41	122.19
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	6	42	42	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	7	43	56	121.21
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	8	57	57	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	9	58	58	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	10	59	59	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	11	60	116	605.07
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	12	117	172	592.36
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	13	173	228	610.94
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	14	229	284	573.79
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	15	285	310	267.84
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	16	311	311	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	17	312	369	608.98
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	18	370	423	579.66
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	19	424	475	540.56
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	20	476	528	571.84
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	21	529	582	561.09
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	22	583	637	591.39
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	23	638	655	155.42
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	24	656	656	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	25	657	714	611.91
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	26	715	771	610.94
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	27	772	818	478.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	28	819	874	594.32
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	29	875	934	629.51
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	30	935	973	406.64
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	31	974	974	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	32	975	1033	617.78
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	33	1034	1086	549.35
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	34	1087	1139	587.48
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	35	1140	1198	620.71
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	36	1199	1249	567.93
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	37	1250	1286	363.63
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	38	1287	1287	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	39	1288	1342	557.18
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	40	1343	1392	549.36
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	41	1393	1452	609.96
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	42	1453	1507	554.24
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	43	1508	1556	501.46
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	44	1557	1609	567.93
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	45	1610	1668	608.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	46	1669	1710	399.80
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	47	1711	1711	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	48	1712	1767	602.14
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	49	1768	1823	591.39
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	50	1824	1878	569.88
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	51	1879	1934	592.36
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	52	1935	1997	629.51
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	53	1998	2050	560.11
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	54	2051	2106	563.04
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	55	2107	2162	576.73
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	56	2163	2218	580.63
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	57	2219	2270	529.80
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	58	2271	2329	602.14
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	59	2330	2387	582.59
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	60	2388	2447	598.23
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	61	2448	2475	303.02
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	62	2476	2476	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	63	2477	2532	587.48
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	64	2533	2590	611.91
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	65	2591	2648	597.25
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	66	2649	2707	607.03
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	67	2708	2708	0.00
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	68	2709	2763	585.52
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	69	2764	2822	619.74
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	70	2823	2872	556.20
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	71	2873	2929	599.21
+12-12 14:17:18.544 14378 14378 I UIComponent: wrapline	72	2930	2958	284.45
+12-12 14:17:18.544 14378 14378 I Renderer: Book opened: 0x0008DCCB '16 Accords of Madness, v. VI' (3172 chars)
+12-12 14:17:31.989 14378 14378 I UIComponent: paginate: bodyChars=256 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=5
+12-12 14:17:31.989 14378 14378 I UIComponent: wrapline	0	0	59	602.14
+12-12 14:17:31.989 14378 14378 I UIComponent: wrapline	1	60	112	561.08
+12-12 14:17:31.989 14378 14378 I UIComponent: wrapline	2	113	167	573.79
+12-12 14:17:31.989 14378 14378 I UIComponent: wrapline	3	168	223	604.09
+12-12 14:17:31.989 14378 14378 I UIComponent: wrapline	4	224	256	366.56
+12-12 14:17:31.989 14378 14378 I Renderer: Book opened: 0x000B162F 'House Upper Wall Hangings' (274 chars)
+12-12 14:17:45.179 14378 14378 I UIComponent: paginate: bodyChars=2183 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=54
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	2	2	59	628.53
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	3	60	119	619.74
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	4	120	178	621.69
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	5	179	218	414.46
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	6	219	219	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	7	220	269	519.05
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	8	270	327	613.87
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	9	328	356	291.30
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	10	357	357	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	11	358	408	551.31
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	12	409	467	601.16
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	13	468	521	563.04
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	14	522	558	348.97
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	15	559	559	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	16	560	612	587.48
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	17	613	668	585.52
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	18	669	715	489.73
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	19	716	716	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	20	717	773	625.60
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	21	774	824	571.84
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	22	825	884	621.69
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	23	885	946	630.49
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	24	947	947	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	25	948	1005	607.03
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	26	1006	1058	556.20
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	27	1059	1082	253.17
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	28	1083	1083	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	29	1084	1143	605.07
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	30	1144	1200	604.09
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	31	1201	1259	625.60
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	32	1260	1314	597.25
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	33	1315	1347	324.53
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	34	1348	1348	0.00
+12-12 14:17:45.179 14378 14378 I UIComponent: wrapline	35	1349	1404	585.52
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	36	1405	1457	597.25
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	37	1458	1512	560.11
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	38	1513	1574	628.53
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	39	1575	1625	571.84
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	40	1626	1681	606.05
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	41	1682	1736	549.35
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	42	1737	1745	89.93
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	43	1746	1746	0.00
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	44	1747	1799	598.23
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	45	1800	1859	584.54
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	46	1860	1874	136.85
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	47	1875	1875	0.00
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	48	1876	1936	620.71
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	49	1937	1989	569.88
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	50	1990	2044	595.30
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	51	2045	2102	626.58
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	52	2103	2160	629.51
+12-12 14:17:45.180 14378 14378 I UIComponent: wrapline	53	2161	2183	242.42
+12-12 14:17:45.180 14378 14378 I Renderer: Book opened: 0x00185934 'Ancotar's Journal' (2258 chars)
+12-12 14:17:58.792 14378 14378 I UIComponent: paginate: bodyChars=2743 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=75
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	0	0	19	213.10
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	1	20	78	620.71
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	2	79	131	533.72
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	3	132	155	244.38
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	4	156	156	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	5	157	210	599.21
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	6	211	266	575.75
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	7	267	319	552.29
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	8	320	331	116.32
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	9	332	332	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	10	333	353	220.92
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	11	354	408	549.35
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	12	409	467	618.76
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	13	468	521	583.57
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	14	522	529	88.95
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	15	530	588	622.67
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	16	589	636	516.12
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	17	637	695	601.16
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	18	696	702	50.83
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	19	703	703	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	20	704	725	228.74
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	21	726	784	589.43
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	22	785	845	597.25
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	23	846	902	625.60
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	24	903	954	550.33
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	25	955	955	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	26	956	977	232.65
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	27	978	1026	535.67
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	28	1027	1085	616.80
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	29	1086	1139	562.06
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	30	1140	1147	73.31
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	31	1148	1148	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	32	1149	1170	234.60
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	33	1171	1226	593.34
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	34	1227	1282	605.07
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	35	1283	1342	629.51
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	36	1343	1399	597.25
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	37	1400	1460	625.60
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	38	1461	1514	592.37
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	39	1515	1528	140.76
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	40	1529	1529	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	41	1530	1551	235.58
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	42	1552	1607	596.28
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	43	1608	1660	551.31
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	44	1661	1711	518.08
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	45	1712	1712	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	46	1713	1734	231.67
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	47	1735	1790	576.72
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	48	1791	1849	625.60
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	49	1850	1909	621.69
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	50	1910	1969	622.67
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	51	1970	2011	432.05
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	52	2012	2012	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	53	2013	2019	72.33
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	54	2020	2029	86.02
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	55	2030	2057	331.37
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	56	2058	2068	105.57
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	57	2069	2081	131.96
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	58	2082	2136	610.94
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	59	2137	2152	167.15
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	60	2153	2197	496.57
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	61	2198	2217	216.03
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	62	2218	2218	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	63	2219	2226	83.09
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	64	2227	2287	626.58
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	65	2288	2345	626.58
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	66	2346	2402	587.48
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	67	2403	2441	399.80
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	68	2442	2442	0.00
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	69	2443	2459	183.77
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	70	2460	2511	575.75
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	71	2512	2567	600.19
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	72	2568	2626	624.62
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	73	2627	2685	610.94
+12-12 14:17:58.792 14378 14378 I UIComponent: wrapline	74	2686	2743	592.37
+12-12 14:17:58.792 14378 14378 I Renderer: Book opened: 0x0008209A 'Alyssa's Journal' (2949 chars)
+12-12 14:18:13.364 14378 14378 I UIComponent: paginate: bodyChars=235 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=9
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	0	0	49	534.69
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	1	50	64	176.93
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	2	65	65	0.00
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	3	66	122	624.62
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	4	123	129	65.49
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	5	130	130	0.00
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	6	131	180	505.37
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	7	181	181	0.00
+12-12 14:18:13.364 14378 14378 I UIComponent: wrapline	8	182	235	602.14
+12-12 14:18:13.364 14378 14378 I Renderer: Book opened: 0x0000C22A 'Sealed Forged Candidate List' (280 chars)
+12-12 14:18:27.855 14378 14378 I UIComponent: paginate: bodyChars=5 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=5
+12-12 14:18:27.855 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:18:27.855 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:18:27.855 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:18:27.855 14378 14378 I UIComponent: wrapline	3	3	3	0.00
+12-12 14:18:27.855 14378 14378 I UIComponent: wrapline	4	4	5	7.82
+12-12 14:18:27.855 14378 14378 I Renderer: Book opened: 0x00022DB0 'Elder Scroll' (97 chars)
+12-12 14:18:42.529 14378 14378 I UIComponent: paginate: bodyChars=246 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=14
+12-12 14:18:42.529 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:18:42.529 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:18:42.529 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:18:42.529 14378 14378 I UIComponent: wrapline	3	3	61	614.85
+12-12 14:18:42.529 14378 14378 I UIComponent: wrapline	4	62	95	338.21
+12-12 14:18:42.529 14378 14378 I UIComponent: wrapline	5	96	96	0.00
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	6	97	115	206.25
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	7	116	131	162.26
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	8	132	132	0.00
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	9	133	133	0.00
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	10	134	187	627.56
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	11	188	236	503.41
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	12	237	237	0.00
+12-12 14:18:42.532 14378 14378 I UIComponent: wrapline	13	238	246	75.27
+12-12 14:18:42.532 14378 14378 I Renderer: Book opened: 0x00028D79 'List of Death' (314 chars)
+12-12 14:18:57.140 14378 14378 I UIComponent: paginate: bodyChars=279 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=15
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	3	3	61	614.85
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	4	62	95	338.21
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	5	96	96	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	6	97	97	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	7	98	113	162.26
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	8	114	164	509.28
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	9	165	165	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	10	166	166	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	11	167	220	627.56
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	12	221	269	503.41
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	13	270	270	0.00
+12-12 14:18:57.141 14378 14378 I UIComponent: wrapline	14	271	279	75.27
+12-12 14:18:57.141 14378 14378 I Renderer: Book opened: 0x00028D7C 'List of Death' (347 chars)
+12-12 14:19:11.908 14378 14378 I UIComponent: paginate: bodyChars=213 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=10
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	3	3	62	626.58
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	4	63	99	360.70
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	5	100	100	0.00
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	6	101	154	627.56
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	7	155	203	503.41
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	8	204	204	0.00
+12-12 14:19:11.908 14378 14378 I UIComponent: wrapline	9	205	213	75.27
+12-12 14:19:11.908 14378 14378 I Renderer: Book opened: 0x00028D7F 'List of Death' (270 chars)
+12-12 14:19:26.502 14378 14378 I UIComponent: paginate: bodyChars=208 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=10
+12-12 14:19:26.502 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:19:26.502 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:19:26.502 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:19:26.502 14378 14378 I UIComponent: wrapline	3	3	60	570.86
+12-12 14:19:26.502 14378 14378 I UIComponent: wrapline	4	61	94	338.21
+12-12 14:19:26.504 14378 14378 I UIComponent: wrapline	5	95	95	0.00
+12-12 14:19:26.504 14378 14378 I UIComponent: wrapline	6	96	149	627.56
+12-12 14:19:26.505 14378 14378 I UIComponent: wrapline	7	150	198	503.41
+12-12 14:19:26.505 14378 14378 I UIComponent: wrapline	8	199	199	0.00
+12-12 14:19:26.505 14378 14378 I UIComponent: wrapline	9	200	208	75.27
+12-12 14:19:26.505 14378 14378 I Renderer: Book opened: 0x00028D80 'List of Death' (248 chars)
+12-12 14:19:41.724 14378 14378 I UIComponent: paginate: bodyChars=209 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=10
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	3	3	61	594.32
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	4	62	95	338.21
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	5	96	96	0.00
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	6	97	150	627.56
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	7	151	199	503.41
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	8	200	200	0.00
+12-12 14:19:41.724 14378 14378 I UIComponent: wrapline	9	201	209	75.27
+12-12 14:19:41.724 14378 14378 I Renderer: Book opened: 0x00028D82 'List of Death' (257 chars)
+12-12 14:19:56.102 14378 14378 I UIComponent: paginate: bodyChars=5 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=5
+12-12 14:19:56.102 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:19:56.102 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:19:56.102 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:19:56.102 14378 14378 I UIComponent: wrapline	3	3	3	0.00
+12-12 14:19:56.102 14378 14378 I UIComponent: wrapline	4	4	5	7.82
+12-12 14:19:56.102 14378 14378 I Renderer: Book opened: 0x00094085 'Mysterious Scroll' (100 chars)
+12-12 14:20:10.869 14378 14378 I UIComponent: paginate: bodyChars=225 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=8
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	2	2	9	81.13
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	3	10	10	0.00
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	4	11	67	602.14
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	5	68	125	599.21
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	6	126	180	574.77
+12-12 14:20:10.869 14378 14378 I UIComponent: wrapline	7	181	225	476.04
+12-12 14:20:10.869 14378 14378 I Renderer: Book opened: 0x000AA082 'Crumpled Piece of Paper' (253 chars)
+12-12 14:20:25.135 14378 14378 I UIComponent: paginate: bodyChars=186 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=5
+12-12 14:20:25.135 14378 14378 I UIComponent: wrapline	0	0	18	195.50
+12-12 14:20:25.135 14378 14378 I UIComponent: wrapline	1	19	19	0.00
+12-12 14:20:25.135 14378 14378 I UIComponent: wrapline	2	20	73	560.11
+12-12 14:20:25.137 14378 14378 I UIComponent: wrapline	3	74	131	593.34
+12-12 14:20:25.165 14378 14378 I UIComponent: wrapline	4	132	186	598.23
+12-12 14:20:25.165 14378 14378 I Renderer: Book opened: 0x000C7631 'Handwritten Note' (217 chars)
+12-12 14:20:40.255 14378 14378 I UIComponent: paginate: bodyChars=5 bodyWidth=637.50 scale=0.85 font=Tahoma Bold Small screen=1920x1200 canvasScale=1.2500 linesPerPage=unlimited lines=5
+12-12 14:20:40.255 14378 14378 I UIComponent: wrapline	0	0	0	0.00
+12-12 14:20:40.255 14378 14378 I UIComponent: wrapline	1	1	1	0.00
+12-12 14:20:40.255 14378 14378 I UIComponent: wrapline	2	2	2	0.00
+12-12 14:20:40.255 14378 14378 I UIComponent: wrapline	3	3	3	0.00
+12-12 14:20:40.255 14378 14378 I UIComponent: wrapline	4	4	5	7.82
+12-12 14:20:40.255 14378 14378 I Renderer: Book opened: 0x000CD31E 'Elder Scroll' (97 chars)

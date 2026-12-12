@@ -942,11 +942,18 @@ bool TextRenderer::loadOblivionFnt(const char* fntPath, const char* pngPath, Fon
 
     oblivionFonts[idx].glyphs.clear();
     int parsedCount = 0;
+    float spaceAdvance = 0.0f;   // space record's +0x30, moved to +0x24 by the loader
     for (int cp = 0; cp < GLYPH_COUNT; cp++) {
         int off = GLYPH_START_OFFSET + cp * GLYPH_STRIDE;
         if (off + GLYPH_STRIDE > (int)fntSize) break;
 
         const float* f = (const float*)(fntBuf + off);
+
+        // The engine's font loader swaps the space record's +0x30 into +0x24
+        // before the text code runs (0x574784..0x5747A1: flds 0x858 / fstps
+        // 0x84C, i.e. record 0x828 +0x30 -> +0x24), so the space advance is
+        // that value: 8 for tahoma, 11/14/17/19 for the other four fonts.
+        if (cp == 32) spaceAdvance = f[12];
 
         // Empty record: no UV and no ink width (space is one of these).
         if (f[1] == 0.0f && f[2] == 0.0f && f[3] == 0.0f && f[9] == 0.0f)
@@ -970,7 +977,7 @@ bool TextRenderer::loadOblivionFnt(const char* fntPath, const char* pngPath, Fon
     if (oblivionFonts[idx].glyphs.find(32) == oblivionFonts[idx].glyphs.end()) {
         OblivionGlyph space;
         space.bearing_x = 0.0f;
-        space.advance   = fontSize * 0.35f;
+        space.advance   = spaceAdvance > 0.0f ? spaceAdvance : fontSize * 0.35f;
         space.u0 = space.v0 = space.u1 = space.v1 = 0.0f;
         space.width = space.height = 0.0f;
         space.baseline_rel = 0.0f;
