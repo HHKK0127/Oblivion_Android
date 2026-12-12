@@ -1,0 +1,22 @@
+# 左スティック円 vs UISystem 可視矩形（2026-12-13, emulator-5554）
+# 取得: setprop log.tag.UISystem DEBUG; logcat の "UISystem:   - '<name>' at (x,y) size (wxh) vis en hit"
+# 左スティック: center=(185,840) r=115.6（ジオメトリ: 1920*0.05+88.9, 1200*0.70, r=88.9*1.3）
+# 判定: 可視 (vis=1) かつ 円と矩形の距離 <= r なら交差
+
+component              rect                     vis   dist    overlap
+AttackButton           (1764,1044) 133x133       1     1592.1  no
+BlockButton            (1764,889) 133x133        1     1579.8  no
+CastSpellButton        (1764,733) 133x133        1     1579.0  no
+Character              (760,310) 400x580         0      575.0  no
+Inventory              (0,0) 100x100             0      744.9  no
+Joystick               (56,811) 333x333          0        0.0  no（レガシーのスティック本体。VC 有効時は vis=0）
+MiniMap                (1700,20) 200x200         1     1637.0  no
+QuickSlot1             (1567,22) 78x78           1     1567.6  no
+QuickSlot2             (1651,22) 78x78           1     1642.2  no
+QuickSlot3             (1736,22) 78x78           1     1718.5  no
+QuickSlot4             (1820,22) 78x78           1     1794.7  no
+SpellSelectionPanel    (528,240) 864x720         0      343.0  no
+World Map              (192,120) 1536x960        0        7.0  no（vis=0。可視時は anyMenuOpen() で VC 自体が止まる）
+
+結論: 可視 UI 矩形で左スティック円に交差するものは 0 件。
+唯一重なるのは vis=0 の Joystick（レガシー操作系の本体）と vis=0 の World Map のみ。

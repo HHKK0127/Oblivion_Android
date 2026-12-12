@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 9fca700312f498b79c0d2125361b6443ef4908f8 -->
+<!-- hash: 42c01b6e8221d9b5c3f5814be2172a272929efea -->
 
 ## todo
 
@@ -108,10 +108,6 @@
 - [ ] `      #247` .md\` 869）。→ **除外は効いている**。
   - tmp/re/v766_taskid_manual.md:84
 - [ ] `      #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
-- [ ] `      #249` 【作製・中】HUD の MAG ボタンが仮想コントローラ右スティック円に覆われ、左半分がタップ不能
-  > 【重複候補・2026-12-10】RE レーンが #250「【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる」を起票。  - 関係: 同一の欠陥（VC 右スティックの拡張ヒット円が HUD ボタンを覆う）を、#250 は『VC 矩形を実測に合わせる』側から、本 #249 は『MAG 左 86px がタップ不能』という HUD 側の症状・受入から記述。 - 修正の方向は 2 通り: (a) #250 のとおり VC ヒット矩形を実測（描画）に一致させる、(b) HUD ボタンのタップ優先順を UI 側へ寄せる。 - 提案: #250 が (a) を解けば本 #249 も解ける見込み。統合するか、#249 を『受入（MAG 左 86px が UISystem に届く）を固定する回帰』として残すかは人間判断。find_duplicates は 0.83 未満で同一視していない。
-- [ ] `      #250` 【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる
-  > 【関連・2026-12-10】HUD 側の症状票 #249「HUD の MAG ボタンが VC 右スティック円に覆われ、左半分がタップ不能」が別途ある。 実測: MAG 矩形 (1764,733)-(1897,866)、右スティック円 中心(1735,840) r=115.6 → x1619..1850 を覆う。tap (1845,785)/(1845,800) は UISystem 未到達、tap (1885,745) は 'event consumed by CastSpellButton'。VC は非表示なのにヒットだけ残る。 本 #250 でヒット矩形を実測に合わせれば #249 も解ける見込み。
 - [ ] `      #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [ ] `      #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
@@ -124,8 +120,6 @@
 - [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
 - [ ] `      #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
-- [ ] `      #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
-  > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
   > 現状（2026-12-12）: 1a は commit 02eea8c9 / c132377a、evidence は docs/evidence/pilot_1a/（00_provenance, 02_condition1, 03_1a_wrap, 04_device_log, 05_crlf_ruling, oracle_wrap.py）。幅の根拠は book_menu.xml:15-19 の user4=510（user0=true）＋ exe 0x596067。canvasScale は 1.25（screen=1920x1200）。残: LF/<br> のモデル（t#261.4/261.5）、端末復帰待ち（t#261.6/261.7）。
 - [ ] `  #261.002` 1a-2 縦・ページ境界・pagecount（0xFEF）
@@ -140,8 +134,14 @@
 
 ## done
 
+- [x] `      #249` 【作製・中】HUD の MAG ボタンが仮想コントローラ右スティック円に覆われ、左半分がタップ不能
+  > 【重複候補・2026-12-10】RE レーンが #250「【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる」を起票。  - 関係: 同一の欠陥（VC 右スティックの拡張ヒット円が HUD ボタンを覆う）を、#250 は『VC 矩形を実測に合わせる』側から、本 #249 は『MAG 左 86px がタップ不能』という HUD 側の症状・受入から記述。 - 修正の方向は 2 通り: (a) #250 のとおり VC ヒット矩形を実測（描画）に一致させる、(b) HUD ボタンのタップ優先順を UI 側へ寄せる。 - 提案: #250 が (a) を解けば本 #249 も解ける見込み。統合するか、#249 を『受入（MAG 左 86px が UISystem に届く）を固定する回帰』として残すかは人間判断。find_duplicates は 0.83 未満で同一視していない。
+- [x] `      #250` 【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる
+  > 【関連・2026-12-10】HUD 側の症状票 #249「HUD の MAG ボタンが VC 右スティック円に覆われ、左半分がタップ不能」が別途ある。 実測: MAG 矩形 (1764,733)-(1897,866)、右スティック円 中心(1735,840) r=115.6 → x1619..1850 を覆う。tap (1845,785)/(1845,800) は UISystem 未到達、tap (1885,745) は 'event consumed by CastSpellButton'。VC は非表示なのにヒットだけ残る。 本 #250 でヒット矩形を実測に合わせれば #249 も解ける見込み。
 - [x] `      #251` 【RE・#246 本体】HUD magic アイコンのクリック/詠唱キーを分離し 0 件時分岐を確定
   > 呪文状態の操作はコンソール `clearspells`（known/equipped を空にする test hook）を使える。使い捨てではない。
+- [x] `      #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
+  > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
   > landed: commit 8b710ec3（push 済み、HEAD=origin/master=8b710ec3）。  実装: `ui/game_console.h`（GameSystemRefs::clearSpells ＋ cmdClearSpells 宣言）、`ui/game_console.cpp`（registerCommand("clearspells") ＋ cmdClearSpells）、`engine/renderer.cpp` ref 1 行。  実機確認（G0011K0602760BPN、実 ESM、before/after 両ビルド）: - after: `console clearspells: known=3 equipped=0` → MAG で `Opened spell selection panel with 0 spells`（空パネルが開く）。 - before（早期 return を一時的に戻したビルド）: MAG で `No spells available for player`（パネル開かず）。 - 3 件ケース（回帰）: `Opened spell selection panel with 3 spells`。 証拠: docs/evidence/246/{01,02,03}_*、README。
 - [x] `  #261.001` 1a 横折り返し（510×canvasScale・oracle 突合）
