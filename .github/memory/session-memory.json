@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-09T04:20:00Z",
+  "lastUpdated": "2026-12-12T12:30:00Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17210,15 +17210,107 @@
         "oblivion"
       ],
       "content": "9-slice の trait id 補完（v723 の欠け＝実行時計算の分母の id。0xFDA/0xFD9=cropx/cropy で filewidth/fileheight ではない）: filewidth=0xFE7 / fileheight=0xFE8 / zoom=0xFD2。UV 分母 = texW×(zoom/100)÷[esi+0x40]（[esi+0x40]=TileImage ctor 0x581882, 既定 1.0f＝UV 分母のスケール）。crop 4 値 = 0xFDA/0xFD9/0xFCB/0xFCA。center のみ zoom=-1 分岐（0x58EFDF/0x58F006）で filewidth:=width → UV 0..1。0x58F1AC は命令（fdivp）で関数入口ではなく、内包関数 FUN_0058E870（0x58E870-0x58FBA0, caller 12 関数/13 箇所）は 1 呼び出し=1 区画＝engine に 9-slice ロジックは無い。D10 は zoom/[esi+0x40] を named constant（kGenericTextureZoom/kGenericTileScale）で保持。構造差: 原作=prefab 9 <image> / port=engine 合成。根拠 tmp/re/v775_crop_consumer.md・v745_d10_9slice_uv.md・v755_9slice_uv.md・v723（訂正追記）。commit aa73e244。"
+    },
+    {
+      "id": "opencode-book-pilot-1a-width-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "book",
+        "pilot",
+        "pagecount",
+        "ui",
+        "xml"
+      ],
+      "content": "book reader 1a の幅は book_menu.xml の <user4> から: <copy>260</copy> は <onlyifnot trait=\"user0\"/> が掛かり（同型の enchantment.xml:99-103 が 383 になり成立しないことで確認）、<add>510</add> は無条件。book は user0=true（exe 0x596020 の 0x596067 が [book+0x88]&1 から 1.0 を SetFloat(0xFAE)、DATA bit0=1 の検体 3 冊で確認）→ 幅 510。実装は kBookPageWidthXml=510.0f × min(sw/1280,sh/960)。(user0=false の 260 側は 1b で検証必須)"
+    },
+    {
+      "id": "opencode-book-linebreak-tagonly-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "high",
+      "category": "re",
+      "tags": [
+        "book",
+        "re",
+        "linebreak",
+        "tag",
+        "oblivion"
+      ],
+      "content": "book 本文の改行はタグのみ。book タグ解析は 0x577c10（strcmp 0x98262D）で名前比較: BR(0xA68AA0)→[esp+18h]+=1 @0x5787CF / P(0xA61EB4)→+=2 @0x5787EB / DIV(0xA68ADC)→+=1 @0x57841E / HR(0xA68A9C) / IMG(0xA68AF4)+SRC(0xA68AF0) / FONT(0xA68A95)。book テキスト帯 0x576ab0..0x578960 に cmp 0x0A/0x0D の実命令は 0 件 → DESC の生 CRLF は改行でない。stripMarkup は生 CR/LF を捨てる（実装・commit 1b5d3558）。エミュレータ 6 冊: Crumpled 4 / Letter 6 / Handbill 3 / Public Notice 5 / 16 Accords 75 / House 6 行、オラクルと chars/lines/境界一致。CRLF だけの本は融合する（House の実画面で確認）。"
+    },
+    {
+      "id": "opencode-book-oracle-not-original-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "medium",
+      "category": "gotcha",
+      "tags": [
+        "book",
+        "oracle",
+        "verification"
+      ],
+      "content": "oracle_wrap.py は port の折り返しモデルを Python で再実装したもの。17 行/6 冊の一致は『実装とオラクルの一致』であり原作との一致ではない。原作側の根拠は exe の命令（0x577c10 のタグ分岐と、0x58dd8f/0x58ddc8 の畳み込み）。oracle 一致を報告するときは必ずこの区別を書く。"
+    },
+    {
+      "id": "opencode-cs-bookexport-witness-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "medium",
+      "category": "re",
+      "tags": [
+        "cs",
+        "construction-set",
+        "book",
+        "authoring"
+      ],
+      "content": "Oblivion Construction Set 1.2.404 を Steam の Oblivion フォルダに導入（TESConstructionSet.exe、追加後も Oblivion.exe cdd2f0c5… / Oblivion.esm 1d276c84… は不変）。CS は作者側の表現の傍証に限り、描画は持たない。エクスポート 0x5172b0 は <img> 以外の全タグを削除し DESC の CRLF をそのまま txt へ書く。インポート 0x517670（caller 0x41b329）は CRLF の前に <br> を再挿入する（<br>+\r\n）。よって <br> は CRLF から機械生成される目印で、改行の実体は CRLF。DESC の <br> 直後が CRLF の分布 14,260/14,745 と一致。"
+    },
+    {
+      "id": "opencode-mcpproxy-adbpath-shim-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "mcpproxy",
+        "mcp",
+        "adb",
+        "harness"
+      ],
+      "content": "mcpproxy 運用: (1) android-mcp-server の discoverPath() は ADB_PATH を読まず ANDROID_HOME→macOS SDK→PATH の順で『拡張子なし adb』を探す。Windows の adb.exe を指すには ~/win-sdk-shim/platform-tools/adb（exec adb.exe \"$@\"）と emulator/emulator のシムを作り ANDROID_HOME をそこへ向ける（list_devices→emulator-5554、adb_shell wm size 成功、Linux adb 0 件）。(2) android upstream は既定で quarantined=true（Linux adb を起動させない）。(3) mcpproxy は既定 off。~/.local/bin/mcpx on|off|status で opencode.jsonc の mcp.mcpproxy.enabled を切替（書込前に .bak、JSONC パース＋変更範囲検証、失敗時は自動復元。ホットリロードで即反映）。"
+    },
+    {
+      "id": "opencode-emulator-geometry-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "medium",
+      "category": "gotcha",
+      "tags": [
+        "emulator",
+        "adb",
+        "canvas-scale",
+        "geometry"
+      ],
+      "content": "エミュレータ Pixel_API34 (emulator-5554) の幾何: dumpsys は app=1920x1110（バー 90px）、実機 G0011K0602760BPN は app=1920x1128（バー 72px）。どちらも Renderer に渡る screenHeight は 1200 で canvasScale=1.25。book_page_1_window 適用後は x=56.2 y=56.2 w=637.5 h=750、footer は y≈773 でエミュレータでは nav に隠れない（実機は未判定）。ESM は emulator の files/data に canon md5 で存在。adb.exe は WSL パスを stat できないので install は C:\\... のパスで渡す。"
+    },
+    {
+      "id": "opencode-book-re-retractions-20261212",
+      "timestamp": "2026-12-12T12:30:00Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "book",
+        "re",
+        "retraction",
+        "oblivion"
+      ],
+      "content": "撤回した誤り（再発防止）: (1) 0x5769bd の 3c 0a は cmp byte [edx+ecx],0 の途中で LF 比較ではない。(2) 0x584f10 は book 経路ではない（0x585220 経由で 0x589110/0x58dbd0 から。book は 0x578C10→0x578960 と 0x577c10）。(3) 0x58a020 の div はメニュー XML 式評価器の除算。(4) 0x0A/0x0F は文字でなくテキストラン種別で 0x1E/0x14/0x23/0x19 へ書き換わる。(5) 『タグ名を比較していない』は 0x58dbd0（メニューのトークナイザ）だけの話で、book は 0x577c10 で名前比較する。"
     }
   ],
   "metadata": {
-    "totalEntries": 1158,
+    "totalEntries": 1165,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-09T04:20:00Z",
-    "entry_count": 1158,
-    "last_updated": "2026-12-09T04:20:00Z"
+    "lastUpdated": "2026-12-12T12:30:00Z",
+    "entry_count": 1165,
+    "last_updated": "2026-12-12T12:30:00Z"
   },
-  "last_updated": "2026-12-09T04:20:00Z"
+  "last_updated": "2026-12-12T12:30:00Z"
 }
