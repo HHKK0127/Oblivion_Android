@@ -1,5 +1,9 @@
 # 末尾の改行タグは出力されない — trim の実装と 8 冊再測
 
+> 注意: 本文の行数は space=7.7（`fontSize*0.35`）時点の値。`261.2.4` で space=f12（tahoma 8.0）に
+> 変わったため、16 Accords は 73、Alyssa's Journal は 75 行（`21_space_f12.md`）。trim の
+> 効果（Ancotar 55→54 など）は変わらない。
+
 日付: 2026-12-12 / 端末 `emulator-5554`（1920x1200, 240dpi）
 
 ## 根拠
