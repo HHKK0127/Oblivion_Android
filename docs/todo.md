@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 40ae3f93b8437a027d800d1abaf890c121d4ed0f -->
+<!-- hash: 126d382155816c1e7ebade5f36fcd5514d356ffb -->
 
 ## todo
 
@@ -135,8 +135,6 @@
 - [ ] `#261.2.006` 【RE】IMG の幅占有（SRC の後続とサイズの置き場）
   > 部分確定: IMG 分岐 0x578144 は SRC の後、0x57834B で WIDTH（0xA68AE8）→ 0xE0、0x57837C で HEIGHT（0xA68AE0）→ 0xE4 に数値を格納する（0x98629E で parse）。ただし 0x578000..0x578960 に 0xE0/0xE4 の読み出しが見当たらず、画像 run の幅が行幅に加算されるかはまだ未確定。run 作成は 0x5783B1 の 0x577060/0x577B40 経由で、現在の char 状態 [esi] を使う。次は 0x5783B1 で [esi+0x24] に 0xE0 が入るか、またはタグ情報の出力先を読む。16 Accords の 1 行目は 'ircine's Tale' が短いため、62px の有無で行数は変わらない見込み。
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
-- [ ] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
-  > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 
 ## done
@@ -156,6 +154,8 @@
   > CS 1.2.404 の傍証（docs/evidence/pilot_1a/09_construction_set.md）: TESConstructionSet.exe 0x1178e4 が CRLF(0D 0A) を dword '<br>' へ置換する。BookExport は <div align="left"> を付け、逆変換（<br>→CRLF）は 0 件。作者は改行を CRLF で保存し、CS の整形は <br>。よってゲームは両方を改行として扱う必要があり、0x58dd8f の畳み込みが必須。残: 種別 0x1E/0x14/0x23/0x19 の幅、<br><br> の畳み込み範囲。
 - [x] `  #261.005` 【RE】&lt;div>/&lt;p> と &lt;br> の扱い（タグ名判別の所在）
   > 0x58d8b6 付近の選択子は [node+0x10] の trait 範囲（0x7D1..0x7EB / 0xFA1..0x1001 / 0x2710）で、タグ名ではない。0x0A→0x14 or 0x1E、0x0F→0x19 or 0x23 の振り分けはこの範囲で決まる。したがって <br> と <div>/<p> は名前で区別されない（開き/閉じの差のみ）。実装は 261.4 の描画側判定待ち。
+- [x] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
+  > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
 - [x] `  #261.007` 【端末待ち】mcpproxy android upstream の ADB_PATH 実動作確認
   > 結論: ADB_PATH は未対応。android-mcp-server の discoverPath()（dist/adb.js:9-24）は ANDROID_HOME → macOS SDK → PATH の順でしか探さず、ADB_PATH を読まない。Windows adb.exe を指しても Linux SDK の adb が使われる。エミュレータを立てても android:list_devices は No devices のまま（restart 後も同じ）。android upstream は quarantine に戻した。エミュレータ操作は adb.exe -s emulator-5554 を直接使う。
 

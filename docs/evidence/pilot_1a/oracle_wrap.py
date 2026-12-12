@@ -205,6 +205,21 @@ def parse_log(paths):
     return books
 
 
+def space_px(text):
+    """argparse type for --space: a finite advance in px, 0..100 inclusive.
+
+    A bad value must fail loudly: falling back to the .fnt default on a typo
+    would silently compare with the wrong model and look like a pass.
+    """
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}")
+    if not (0.0 <= value <= 100.0):
+        raise argparse.ArgumentTypeError(f"out of range 0..100 px: {value}")
+    return value
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Re-derive UIBookReader::wrapText and compare with device logs.",
@@ -220,8 +235,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("logs", nargs="+", help="logcat dump(s) with paginate/wrapline lines")
-    ap.add_argument("--space", type=float, default=None,
-                    help="override the space advance in px (default: the .fnt f12, 8.0 for tahoma)")
+    ap.add_argument("--space", type=space_px, default=None,
+                    help="override the space advance in px, 0..100 (default: the .fnt f12, 8.0 for tahoma)")
     args = ap.parse_args()
 
     font_size, adv = load_advances(FNT)
