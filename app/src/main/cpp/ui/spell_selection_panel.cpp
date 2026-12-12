@@ -46,6 +46,28 @@ void SpellSelectionPanel::setTextRenderer(TextRenderer* renderer) {
 void SpellSelectionPanel::refresh() {
     clearSpellButtons();
     createSpellButtons();
+    if (spells.empty()) {
+        LOGD_SP("Empty spell list: placeholder row will be drawn");
+    }
+}
+
+void SpellSelectionPanel::render() {
+    UIPanel::render();
+    if (!isVisible() || !textRenderer || !spells.empty()) return;
+
+    // #259: an empty list must still say so instead of drawing an empty box.
+    // The original's wording is not captured yet, so this is provisional and
+    // kept in English to match the rest of this panel.
+    static const std::string kEmptyLabel = "No spells known";
+    const float kScale = 0.7f;
+    const float tw = textRenderer->getTextWidth(kEmptyLabel, kScale);
+    const float th = textRenderer->getTextHeight(kScale);
+    glm::vec2 contentPos = getContentPosition();
+    glm::vec2 contentSize = getContentSize();
+    textRenderer->renderText(kEmptyLabel,
+                             contentPos.x + (contentSize.x - tw) * 0.5f,
+                             contentPos.y + (contentSize.y - th) * 0.5f,
+                             glm::vec4(0.75f, 0.75f, 0.8f, 0.9f), kScale);
 }
 
 // Returns background color for spell school (used as icon substitute)

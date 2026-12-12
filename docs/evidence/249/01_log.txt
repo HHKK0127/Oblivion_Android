@@ -1,0 +1,32 @@
+# #249/#250 UI rect > stick: emulator-5554 (2026-12-13)
+# MAG rect=(1765..1898, 734..867), right stick center=(1735,840) hit_r=115.6
+# tap (1770,750) is inside BOTH; UISystem won. Stick drag (185,840)->(185,780) still reached VC.
+run.log:12-12 16:01:45.377 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=1
+run.log:12-12 16:01:45.377 15937 15937 I UISystem: UISystem::dispatchEvent: event consumed by 'CastSpellButton'
+run.log:12-12 16:01:45.377 15937 15937 I Renderer: Touch consumed by UISystem
+run.log:12-12 16:01:45.397 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=1
+run.log:12-12 16:01:45.397 15937 15937 D Renderer: Cast spell button pressed
+run.log:12-12 16:01:45.397 15937 15937 D Renderer: Opened spell selection panel with 0 spells
+run.log:12-12 16:01:45.398 15937 15937 I UISystem: UISystem::dispatchEvent: event consumed by 'CastSpellButton'
+run.log:12-12 16:01:45.398 15937 15937 I Renderer: Touch consumed by UISystem
+regress.log:12-12 16:03:00.258 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.262 15937 15937 D VirtualController: D-pad DOWN: direction=1 pointer=0
+regress.log:12-12 16:03:00.363 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.385 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.417 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.439 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.459 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.504 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.545 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.580 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.619 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.661 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.698 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:00.703 15937 15937 D VirtualController: D-pad UP: pointer=0
+regress.log:12-12 16:03:02.072 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:02.072 15937 15937 I UISystem: UISystem::dispatchEvent: event consumed by 'AttackButton'
+regress.log:12-12 16:03:02.072 15937 15937 I Renderer: Touch consumed by UISystem
+regress.log:12-12 16:03:02.143 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+regress.log:12-12 16:03:02.143 15937 15937 D Renderer: ATK button callback fired! playerController=0x7f38bc6fe110 combatManager=0x7f38ec712750 worldManager=0x7f395c6ed950
+regress.log:12-12 16:03:02.164 15937 15937 I UISystem: UISystem::dispatchEvent: event consumed by 'AttackButton'
+regress.log:12-12 16:03:02.164 15937 15937 I Renderer: Touch consumed by UISystem

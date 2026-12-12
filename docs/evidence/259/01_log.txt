@@ -1,0 +1,13 @@
+# #259 placeholder: emulator-5554 (2026-12-13)
+# APK mtime 2026-12-13 00:32:11 / commit pending
+# 手順: clearspells -> MAG 左半分 (1770,750) をタップ
+12-12 16:01:45.377 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=1
+12-12 16:01:45.377 15937 15937 I UISystem: UISystem::dispatchEvent: event consumed by 'CastSpellButton'
+12-12 16:01:45.377 15937 15937 I Renderer: Touch consumed by UISystem
+12-12 16:01:45.397 15937 15937 I UISystem:   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=1
+12-12 16:01:45.397 15937 15937 D Renderer: Cast spell button pressed
+12-12 16:01:45.397 15937 15937 D Renderer: Player equippedSpells count: 0, knownSpells count: 0
+12-12 16:01:45.397 15937 15937 D SpellSelectionPanel: Empty spell list: placeholder row will be drawn
+12-12 16:01:45.397 15937 15937 D Renderer: Opened spell selection panel with 0 spells
+12-12 16:01:45.398 15937 15937 I UISystem: UISystem::dispatchEvent: event consumed by 'CastSpellButton'
+12-12 16:01:45.398 15937 15937 I Renderer: Touch consumed by UISystem

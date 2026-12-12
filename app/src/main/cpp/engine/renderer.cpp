@@ -8604,6 +8604,29 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         return;
     }
 
+    // #250 (rule shared with #249): a visible UI rectangle wins over a
+    // virtual-stick circle. Dispatch UISystem first and let only an unhandled
+    // touch reach the stick; the reverse order let the right stick swallow the
+    // left half of the MAG button. Modal panels and the console/dialogue
+    // branches above already returned, so this only reorders the in-game pair.
+    if (uiSystem) {
+        LOGI("Renderer: dispatching to UISystem: action=%d, x=%.1f, y=%.1f", action, x, y);
+        bool uiHandled = false;
+        if (action == 0 || action == 5) {
+            uiHandled = uiSystem->onTouchDown(x, y, pointerId);
+        } else if (action == 1 || action == 6) {
+            uiHandled = uiSystem->onTouchUp(x, y, pointerId);
+        } else if (action == 2) {
+            uiHandled = uiSystem->onTouchMove(x, y, dx, dy, pointerId);
+        }
+        
+        if (uiHandled) {
+            LOGI("Touch consumed by UISystem");
+            return;
+        }
+        LOGI("UISystem did not handle touch");
+    }
+
     // Virtual Controller: the on-screen gamepad owns its hit areas during
     // normal gameplay. Modal panels are excluded by the anyMenuOpen() gate, and
     // the MessageMenu / DebugMenu / GameConsole / dialogue branches above
@@ -8623,25 +8646,6 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         if (vcHandled) {
             return;
         }
-    }
-
-    // Phase 9: UISystem handles all actions
-    if (uiSystem) {
-        LOGI("Renderer: dispatching to UISystem: action=%d, x=%.1f, y=%.1f", action, x, y);
-        bool uiHandled = false;
-        if (action == 0 || action == 5) {
-            uiHandled = uiSystem->onTouchDown(x, y, pointerId);
-        } else if (action == 1 || action == 6) {
-            uiHandled = uiSystem->onTouchUp(x, y, pointerId);
-        } else if (action == 2) {
-            uiHandled = uiSystem->onTouchMove(x, y, dx, dy, pointerId);
-        }
-        
-        if (uiHandled) {
-            LOGI("Touch consumed by UISystem");
-            return;
-        }
-        LOGI("UISystem did not handle touch");
     }
 
     // Options sub-panels that own a slider need ACTION_MOVE and ACTION_UP as

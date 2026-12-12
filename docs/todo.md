@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 126d382155816c1e7ebade5f36fcd5514d356ffb -->
+<!-- hash: 9fca700312f498b79c0d2125361b6443ef4908f8 -->
 
 ## todo
 
@@ -134,6 +134,7 @@
 - [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `#261.2.006` 【RE】IMG の幅占有（SRC の後続とサイズの置き場）
   > 部分確定: IMG 分岐 0x578144 は SRC の後、0x57834B で WIDTH（0xA68AE8）→ 0xE0、0x57837C で HEIGHT（0xA68AE0）→ 0xE4 に数値を格納する（0x98629E で parse）。ただし 0x578000..0x578960 に 0xE0/0xE4 の読み出しが見当たらず、画像 run の幅が行幅に加算されるかはまだ未確定。run 作成は 0x5783B1 の 0x577060/0x577B40 経由で、現在の char 状態 [esi] を使う。次は 0x5783B1 で [esi+0x24] に 0xE0 が入るか、またはタグ情報の出力先を読む。16 Accords の 1 行目は 'ircine's Tale' が短いため、62px の有無で行数は変わらない見込み。
+- [ ] `#261.2.007` 【端末待ち】実機 app=1128 で book footer の nav 遮蔽を判定
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 

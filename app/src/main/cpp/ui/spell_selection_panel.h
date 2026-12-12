@@ -19,6 +19,7 @@ public:
 
     bool initialize() override;
     void cleanup() override;
+    void render() override;
 
     // Set the list of spells to display
     void setSpells(const std::vector<std::shared_ptr<Spell>>& spellList);
