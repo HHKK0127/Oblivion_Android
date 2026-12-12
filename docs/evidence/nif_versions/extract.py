@@ -47,10 +47,12 @@ def main():
         tag = ""
         for m in tag_re.finditer(line):
             tag = m.group(1)
+        name = re.search(r'name="([^"]*)"', line)
+        label = f"{tag}({name.group(1)})" if name else tag
         for attr, bucket in (("since", since), ("until", until)):
             m = re.search(attr + r'="([0-9.]+)"', line)
             if m:
-                bucket[m.group(1)].append((tag, lineno))
+                bucket[m.group(1)].append((label, lineno))
 
     declared = {v["num"] for v in versions}
     band = {"10.0.1.0", "10.0.1.2", "10.0.1.3", "10.0.1.4", "10.0.1.8",

@@ -163,138 +163,138 @@ value        declared  since  until
 ### 10.0.1.0 (0x0A000100)
 
 ```text
-line  3222  field
-line  3365  field
-line  3366  field
-line  3494  field
-line  3841  field
-line  3842  field
-line  3843  field
-line  3866  field
-line  3890  field
-line  3915  field
-line  4000  field
-line  4001  field
+line  3222  field(Name)
+line  3365  field(Num Extra Data List)
+line  3366  field(Extra Data List)
+line  3494  field(Collision Object)
+line  3841  field(Has Shader)
+line  3842  field(Shader Name)
+line  3843  field(Shader Extra Data)
+line  3866  field(Material Data)
+line  3890  field(Data Flags)
+line  3915  field(Consistency Flags)
+line  4000  field(Has Rotations)
+line  4001  field(Rotations)
 ... 8 more
 ```
 
 ### 10.0.1.2 (0x0A000102)
 
 ```text
-line  3627  field
-line  2152  ~field
-line  2155  ~field
-line  2159  ~field
-line  2161  ~field
-line  2295  ~field
-line  2768  ~field
-line  4365  ~field
-line  5149  ~field
-line  5231  ~field
-line  5286  ~field
-line  5301  ~field
+line  3627  field(Morpher Flags)
+line  2152  ~field(Vertex Map)
+line  2155  ~field(Vertex Weights)
+line  2159  ~field(Strips)
+line  2161  ~field(Triangles)
+line  2295  ~field(Unknown Int)
+line  2768  ~field(Unknown Int)
+line  4365  ~field(Flags)
+line  5149  ~field(Flags)
+line  5231  ~field(Flags)
+line  5286  ~field(Triangles)
+line  5301  ~field(Points)
 ```
 
 ### 10.0.1.3 (0x0A000103)
 
 ```text
-line  5287  field
-line  5300  field
-line  5302  field
-line  5117  ~field
-line  5121  ~field
+line  5287  field(Triangles)
+line  5300  field(Has Points)
+line  5302  field(Points)
+line  5117  ~field(Use Internal)
+line  5121  ~field(Pixel Data)
 ```
 
 ### 10.0.1.4 (0x0A000104)
 
 ```text
-line  5122  field
+line  5122  field(Pixel Data)
 ```
 
 ### 10.0.1.8 (0x0A000108)
 
 ```text
-line  1969  field
+line  1969  field(User Version)
 ```
 
 ### 10.1.0.0 (0x0A010000)
 
 ```text
-line  2055  field
-line  2056  field
-line  2057  field
-line  2058  field
-line  2059  field
-line  2060  field
-line  2151  field
-line  2153  field
-line  2154  field
-line  2156  field
-line  2158  field
-line  2160  field
+line  2055  field(Has Texture Transform)
+line  2056  field(Translation)
+line  2057  field(Scale)
+line  2058  field(Rotation)
+line  2059  field(Transform Method)
+line  2060  field(Center)
+line  2151  field(Has Vertex Map)
+line  2153  field(Vertex Map)
+line  2154  field(Has Vertex Weights)
+line  2156  field(Vertex Weights)
+line  2158  field(Has Faces)
+line  2160  field(Strips)
 ... 47 more
 ```
 
 ### 10.2.0.0 (0x0A020000)
 
 ```text
-line  1938  field
-line  1939  field
-line  1940  field
-line  1941  field
-line  1942  field
-line  1943  field
-line  3633  field
-line  3634  field
-line  3790  field
-line  3848  field
-line  4042  field
-line  4043  field
+line  1938  field(String Palette)
+line  1939  field(Node Name Offset)
+line  1940  field(Property Type Offset)
+line  1941  field(Controller Type Offset)
+line  1942  field(Controller ID Offset)
+line  1943  field(Interpolator ID Offset)
+line  3633  field(Num Unknown Ints)
+line  3634  field(Unknown Ints)
+line  3790  field(Extra Data Name)
+line  3848  field(Cyanide Unknown)
+line  4042  field(Default Pool Size)
+line  4043  field(Fill Pools On Load)
 ... 7 more
 ```
 
 ### 20.0.0.2 (0x14000002)
 
 ```text
-line  4033  field
-line  4034  field
-line  4873  field
-line  4876  field
-line  4877  field
-line  4878  field
+line  4033  field(Has Rotation Speeds)
+line  4034  field(Rotation Speeds)
+line  4873  field(Rotation Speed Variation)
+line  4876  field(Rotation Angle)
+line  4877  field(Rotation Angle Variation)
+line  4878  field(Random Rot Speed Sign)
 ```
 
 ### 20.0.0.3 (0x14000003)
 
 ```text
-line  1968  field
-line  5450  ~field
+line  1968  field(Endian Type)
+line  5450  ~field(Accumulator)
 ```
 
 ### 20.0.0.4 (0x14000004)
 
 ```text
-line  3916  field
-line  4002  field
-line  4004  field
-line  4005  field
+line  3916  field(Additional Data)
+line  4002  field(Has Rotation Angles)
+line  4004  field(Has Rotation Axes)
+line  4005  field(Rotation Axes)
 ```
 
 ### 20.0.0.5 (0x14000005)
 
 ```text
-line  1666  ~field
-line  1728  ~field
-line  2046  ~field
-line  2047  ~field
-line  2050  ~field
-line  2250  ~field
-line  2286  ~field
-line  2296  ~field
-line  2450  ~field
-line  2451  ~field
-line  2452  ~field
-line  2453  ~field
+line  1666  ~field(String)
+line  1728  ~field(String)
+line  2046  ~field(Clamp Mode)
+line  2047  ~field(Filter Mode)
+line  2050  ~field(UV Set)
+line  2250  ~field(Normal)
+line  2286  ~field(Layer)
+line  2296  ~field(Material)
+line  2450  ~field(Pivot A)
+line  2451  ~field(Perp Axis In A1)
+line  2452  ~field(Perp Axis In A2)
+line  2453  ~field(Pivot B)
 ... 27 more
 ```
 
