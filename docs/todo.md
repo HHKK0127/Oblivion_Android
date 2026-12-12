@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 52b56f35d62b187a902a77d943f3acfbacd6fff6 -->
+<!-- hash: 40ae3f93b8437a027d800d1abaf890c121d4ed0f -->
 
 ## todo
 
@@ -132,9 +132,8 @@
   > blocker は外した（tsumugi は親が blocked だと子も blocked にするため、子 5 件を blocker にすると『261.2 が子を待ち、子が親に止められる』デッドロックになる）。着手条件は description に残す: 261.2.1〜261.2.5 が閉じてから。261.2.3 は 2026-12-12 に done。
 - [ ] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
 - [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
-- [ ] `#261.2.004` 【RE】空白幅の供給元（.fnt の space record が空）
-  > 調査中: space (cp=32) の record は f9=f10=f11=0, f12=8.0 (tahoma) / 11 (kingthings_regular) / 14 (shadowed) / 17 (handwritten) / 19 (daedric)。前進計算の 2 箇所（0x577120 の 0x57715C、0x576F30 の 0x576FFA）は +0x24==0 で 0 を返すので、空白幅は glyph 計量の外。0x576AB0 が読む 0xA68A7C/80/84 は 0.1294/0.2314/0.4588 の RGB 色で空白幅ではない。port の fontSize*0.35f は text_renderer.cpp:973 の 1 箇所だけで出典コメントなし（tahoma で 7.7、record の f12=8.0 と 0.3px 差）。layout 側の語間ギャップか font 既定値かの特定が残り、推測で置換しない。
 - [ ] `#261.2.006` 【RE】IMG の幅占有（SRC の後続とサイズの置き場）
+  > 部分確定: IMG 分岐 0x578144 は SRC の後、0x57834B で WIDTH（0xA68AE8）→ 0xE0、0x57837C で HEIGHT（0xA68AE0）→ 0xE4 に数値を格納する（0x98629E で parse）。ただし 0x578000..0x578960 に 0xE0/0xE4 の読み出しが見当たらず、画像 run の幅が行幅に加算されるかはまだ未確定。run 作成は 0x5783B1 の 0x577060/0x577B40 経由で、現在の char 状態 [esi] を使う。次は 0x5783B1 で [esi+0x24] に 0xE0 が入るか、またはタグ情報の出力先を読む。16 Accords の 1 行目は 'ircine's Tale' が短いため、62px の有無で行数は変わらない見込み。
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `  #261.006` 【端末待ち】canvasScale=1.25 と CR 行幅の実測
   > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
@@ -149,6 +148,8 @@
 - [x] `  #261.001` 1a 横折り返し（510×canvasScale・oracle 突合）
 - [x] `#261.2.003` 【RE】前進幅 +0x24+0x2c+0x30 の意味（0,-1 の既定・例外 1 件）
   > 確定（commit aabfbc6e）: 前進 = record+0x24 + 0x2c + 0x30（0x57715C..0x577173、+0x24==0 の record は 0）。record は 296+cp*56 で全 5 フォントが 14,632B。tahoma は 141 中 140 が (+0x2c,+0x30)=(0,-1)、例外は cp=236 'ì' の (8,-1,-1)→6。handwritten 'A' は (34,-4,-2)、daedric 'A' は (25,0,0) でフォントごとに実値。旧ローダの f[0]=-1 は 8B ずらしで前 record の右ベアリングを読んでいたため。実装は base 296・codepoint 索引・advance=w+a+b。8 冊再測 4/6/3/5/71/5/55/73、oracle failures=0。旧モデル (adv=w) は長い 4 冊だけ不一致（陰性対照 4 件）。
+- [x] `#261.2.004` 【RE】空白幅の供給元（.fnt の space record が空）
+  > 調査中: space (cp=32) の record は f9=f10=f11=0, f12=8.0 (tahoma) / 11 (kingthings_regular) / 14 (shadowed) / 17 (handwritten) / 19 (daedric)。前進計算の 2 箇所（0x577120 の 0x57715C、0x576F30 の 0x576FFA）は +0x24==0 で 0 を返すので、空白幅は glyph 計量の外。0x576AB0 が読む 0xA68A7C/80/84 は 0.1294/0.2314/0.4588 の RGB 色で空白幅ではない。port の fontSize*0.35f は text_renderer.cpp:973 の 1 箇所だけで出典コメントなし（tahoma で 7.7、record の f12=8.0 と 0.3px 差）。layout 側の語間ギャップか font 既定値かの特定が残り、推測で置換しない。
 - [x] `#261.2.005` 【RE】&lt;br> 直後の先頭空白（畳み込みが落とすか）
   > 確定: 0x5787CF の BR 分岐は add dword [esp+18h],1 と jmp 0x577DF8 だけで、バッファ長や空フラグをリセットしない。0x577B40 の範囲にも cmp 0x20 は 0 件。よって <br> 直後の空白は run として残る。port の「先頭空白を保持」は原作と一致（16 Accords の ' Volume VI' はそのまま）。887 冊の <br> + space は 35 件。commit 3b7e72cc + trim の次コミット、docs/evidence/pilot_1a/16_advance_minus_one.md §10。
 - [x] `  #261.004` 【RE】区切りラン 0x1E/0x14/0x23/0x19 の幅を確定
