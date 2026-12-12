@@ -19,9 +19,22 @@ Codepoints with no glyph record fall through to the CJK face in the C++ path;
 those rows are reported but not width-compared (the oracle has no Noto metrics).
 
 Usage:
-  python3 oracle_wrap.py <logcat.txt> [...]
+  python3 oracle_wrap.py <logcat.txt> [...] [--space PX]
+
+Reproduction notes:
+  * The space (cp=32) advance is the .fnt record's f12, moved into +0x24 by
+    the engine's font loader (0x574784..0x5747A1): 8.0 for tahoma. Logs
+    captured before that change used 0.35*fontSize = 7.7 and fail the width
+    check by ~0.5 px with the default; pass --space 7.7 to reproduce them.
+    Row boundaries still match for those logs.
+  * The three fixtures 0x8DC4A / 0x6B5C0 / 0x6B5D3 are hard-coded. A log
+    without all three prints "MISSING log block" and floors failures at 3,
+    so RESULT failures=0 is only reachable with a log that contains them.
+  * Agreement is implementation-vs-oracle: this script re-implements the port
+    model, so it does not by itself prove agreement with the original engine.
 """
 
+import argparse
 import struct
 import sys
 
@@ -193,11 +206,32 @@ def parse_log(paths):
 
 
 def main():
+    ap = argparse.ArgumentParser(
+        description="Re-derive UIBookReader::wrapText and compare with device logs.",
+        epilog=(
+            "Reproduction notes: logs captured before the f12 space-advance "
+            "change (space = 0.35*fontSize = 7.7 for tahoma) fail width by "
+            "~0.5 px at the default; pass --space 7.7 for them (boundaries "
+            "still match). A log without the three fixtures "
+            "(0x8DC4A/0x6B5C0/0x6B5D3) reports MISSING log block and floors "
+            "failures at 3. Agreement is implementation-vs-oracle, not "
+            "original-vs-port."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ap.add_argument("logs", nargs="+", help="logcat dump(s) with paginate/wrapline lines")
+    ap.add_argument("--space", type=float, default=None,
+                    help="override the space advance in px (default: the .fnt f12, 8.0 for tahoma)")
+    args = ap.parse_args()
+
     font_size, adv = load_advances(FNT)
+    if args.space is not None:
+        adv[32] = args.space
+        print(f"space override = {args.space:.3f}")
     print(f".fnt fontSize={font_size:.3f} glyphs={len(adv)}")
 
     descs = read_books(ESM, set(WANT))
-    logs = parse_log(sys.argv[1:])
+    logs = parse_log(args.logs)
     print(f"books with a log block: {[hex(k) for k in logs]}")
 
     fails = 0
