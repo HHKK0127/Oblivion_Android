@@ -98,5 +98,24 @@ negative-control mismatches: 4
 - `<br>` 直後の先頭空白は port が保持している。原作が落とすかは未確定
   （`<br> + space` は 887 冊で 35 件、`<br> + CR` は 14,175 件）。
 - この 2 点が閉じるまで 1a-2 のページ境界は確定しない（`261.2` の blocker）。
-- 他の UI（メニュー等）の文字間隔は未確認。今回の変更は Oblivion フォント全体に効くため、
-  エミュレータで menu を 1 画面だけ見て、詰まりすぎ・重なりが無いことを確認する。
+- 他の UI（メニュー等）の文字間隔は RaceSex の 1 画面だけ確認した（§7）。inventory 等は未確認。
+
+## 6. 符号と件数（指摘対応）
+
+- 符号: `.fnt` の `+0x24 / +0x2c / +0x30` は 4 バイト IEEE float。cp=236 の実バイトは
+  8.0 = `00000041`、-1.0 = `000080bf`、-1.0 = `000080bf`。exe も
+  `flds [ecx+0x30]` / `fadds [ecx+0x2c]` / `fadds [ecx+0x24]`（0x577166..0x577170）で
+  float として読む。port の宣言は `const float* f`（`text_renderer.cpp:949`）、
+  `advance = f[9] + f[11] + f[12]`。**signed char ではないので 255 にならない**。
+- 件数: 全 5 フォントが **14,632 B = 296 + 256×56（1 フォントあたり）**。合計 73,160 B。
+  非空 record は tahoma 141 / kingthings_regular 141 / kingthings_shadowed 141 /
+  handwritten 140 / daedric 56。**141 は tahoma の非空数**で、ローダの上限ではない。
+- ローダ: `GLYPH_COUNT=256` を回し、`off + GLYPH_STRIDE > fntSize` で break
+  （`text_renderer.cpp:947`）。ファイル長から件数を出し、256 で頭打ち。141 決め打ちは無い。
+
+## 7. menu 1 画面（回帰確認）
+
+`17_menu_racesex_adv.png`（`emulator-5554`、1920x1200、新 APK）。RaceSex の
+Player / Race / Face / Hair / Eyes / Age / Complexion / Done が重なり・切れなく読める。
+前進 −1 で詰まるが、ラベルの重なりは見えない。before は未撮影（旧 APK の再ビルドが必要）
+なので、画素差分ではなく目視の回帰確認。inventory 等の他画面は未確認。

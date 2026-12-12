@@ -1,5 +1,10 @@
 # 1a before/after — パネルを book_page_1_window に合わせた状態で撮り直し
 
+> 注意（2026-12-12 追記）: この節の before `43/44/45` と after `50/51/52` は
+> **前進モデルが旧 `adv = w`（record+0x24 のみ）** のときの画像。`261.2.3` で
+> `advance = w + a + b`（tahoma は幅−1）に変わったため、同じ after にはならない。
+> 数値を突き合わせるときは `16_advance_minus_one.md` のモデルを使うこと。
+
 日付: 2026-12-12 / 端末: `emulator-5554`（Pixel_API34, 1920x1200, 240dpi）
 APK:
 - after: commit `7b0c1fc6`（パネル寸法あり、1a の画素折り返し、CR 除去）
