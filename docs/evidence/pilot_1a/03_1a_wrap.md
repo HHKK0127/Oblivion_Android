@@ -96,6 +96,10 @@ RESULT failures=0
 ```
 
 - 3 冊・17 行すべてで `[startChar,endChar)` が一致。幅も 0.01 px 以内で一致。
+  **この一致は「実装とオラクルの一致」であり、原作との一致ではない**（oracle は port の
+  モデルを Python で再実装したもの）。原作側の根拠は `05_crlf_ruling.md` の命令
+  （`0x58dd8a` の空バッファ判定と `0x58ddc8` のクリア＝連続区切りの畳み込み）で、
+  `<br>`/LF の裁定後に原作一致を判定する。
 - `fontSizeMultiplier` はログから **1.15** と逆算された。**ただしこの値は原作 XML 由来ではない**:
   `app/src/main/cpp/ui/text_renderer.h:251` の `float fontSizeMultiplier_ = 1.15f;` =
   **port が置いた定数**（`book_menu.xml` に `<scale>` は無い）。したがって
