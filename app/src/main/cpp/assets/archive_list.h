@@ -12,8 +12,8 @@
 // retail behaviour; kLastListed keeps the port's pre-#266 convention so the
 // direction can be flipped and tested both ways.
 //
-// The engine reads the string into a 256-byte buffer (255 characters plus the
-// terminator), so anything past 255 characters is cut off. parseArchiveList
+// UESP (BSAs and Archive Invalidation, "Some Facts"): "The sArchiveList is
+// limited to 256 characters." Anything past 256 is cut off. parseArchiveList
 // reports that instead of silently dropping entries.
 
 #include <cstddef>
@@ -22,8 +22,8 @@
 
 namespace oblivion {
 
-/// Longest sArchiveList the original can hold (256-byte buffer minus the NUL).
-inline constexpr std::size_t kArchiveListMaxChars = 255;
+/// Longest sArchiveList the original can hold (UESP: 256 characters).
+inline constexpr std::size_t kArchiveListMaxChars = 256;
 
 enum class ArchivePriority : unsigned char {
     kFirstListed = 0,  ///< First archive in sArchiveList wins (retail).

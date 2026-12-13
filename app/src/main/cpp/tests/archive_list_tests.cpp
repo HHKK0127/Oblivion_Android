@@ -101,9 +101,16 @@ bool ArchiveListTests::runAllTests() {
         record("cut right after a comma keeps the complete entry",
                list.truncated && list.names.size() == 1 && list.names[0] == kept);
 
-        const std::string exact(255, 'z');  // exactly the limit: no truncation
+        const std::string exact(256, 'z');  // exactly the limit: no truncation
         const oblivion::ArchiveList fit = oblivion::parseArchiveList(exact);
-        record("exactly 255 chars is not truncated", !fit.truncated && fit.names.size() == 1);
+        record("exactly 256 chars is not truncated", !fit.truncated && fit.names.size() == 1);
+
+        // 257 chars: one past the limit, cut exactly after a comma at index 255,
+        // so the last complete entry survives and the partial tail is dropped.
+        const std::string kept255(255, 'q');
+        const oblivion::ArchiveList over = oblivion::parseArchiveList(kept255 + ",X");
+        record("257 chars truncates but keeps the complete entry",
+               over.truncated && over.names.size() == 1 && over.names[0] == kept255);
     }
 
     // 3. Search order both ways (entry point for pickAsset's priority).

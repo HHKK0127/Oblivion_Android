@@ -29,6 +29,29 @@ kKnownUnimplementedExtensions  kf egm spt tri cmp egt scc tex txt obj kfm ifl fi
   フォント作業が続く間は未対応として見え続けるのが正しい（優先度を上げる候補）。
 - `txt` は BSA 内 72 件を読む経路が無い（`plugins.txt` はデータ直下で BSA ではない）。
 
+### 各拡張子の用途（一次資料）
+
+「存在する」ではなく「何であり、どこで使われるか」を保存原文で確認した。
+原文は `~/research/oblivion-game-spec/sources/` に保存（以下はファイル名:行）。
+
+```text
+kf   sumner-file-extensions.md:46  「キャラクターやクリーチャー等のモーションのファイル」
+egm  sumner-file-extensions.md:32  「頭部のegmファイルは顔かたちに影響します」
+egt  sumner-file-extensions.md:33  「頭部のegtファイルは顔色に影響します」
+tri  sumner-file-extensions.md:34  「頭部のtriファイルは顔の表情に影響します」
+lip  sumner-file-extensions.md:53  「同名の『.lip』ファイルがあります」（口パク）
+spt  cs-tree.md:10,38              「imported ... as .SPT files」「3D tree model」（SpeedTree）
+lod  wrye-bash-distant-lod.md:46   「defines which far mesh (*_far.nif) is placed in the world」
+cmp  wrye-bash-distant-lod.md:41   「*.LOD and *.CMP」に言及、目的は不明（解説者も不明と明記）
+tex  cs-extra-fonts-menuque.md:12  .fnt と対のフォントテクスチャ（Fonts\Extra）
+```
+
+- `kfm` / `scc` / `ifl` / `fim` は、日英の探索で用途を明記した一次資料が見つからなかった。
+  ローダが無いことはコードで確認済みなので、未対応として報告を続ける（用途が判明したら追記）。
+- `obj` / `bat` / `html` / `ctl` / `psd` も同様（開発用の残骸と推定。推定は証拠ではない）。
+- 用途が分かったことで、`kf`（モーション）と `egm`/`egt`/`tri`（表情・顔）は実装優先度の判断材料になる。
+  `spt` は SpeedTree なので描画側の対応が前提。
+
 ### 音声（mp3 / wav）の読み取り経路
 
 `mp3` 50,943 件・`wav` 2,093 件は「読める」だけでなく再生まで接続されている:

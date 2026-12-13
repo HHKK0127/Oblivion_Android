@@ -19,18 +19,24 @@
 - **スキップして 1 回だけ警告**。起動は失敗させない（DLC 未導入が普通）。
 - 警告は BSA スキャンの 1 回ゲート内なので、毎フレームは出ない。
 
-### 3. 255 文字上限
+### 3. 256 文字上限
 
-- 原作は 256 バイトバッファ（255 文字 + NUL）で読むため、**255 文字で切り詰め**、切ったことを警告に出す。
+- UESP (BSAs and Archive Invalidation, "Some Facts"): 「The sArchiveList is limited to 256 characters.」
+  したがって **256 文字で切り詰め**、切ったことを警告に出す。
 - 切り詰めはカンマ分割の前に行い、半端な末尾エントリを作らない。
 
 ## 優先方向（先頭勝ち／末尾勝ち）
 
-- 原作は `sArchiveList` の**先頭が勝つ**。UESP Mod talk（BSA File Format）:
-  「公式 BSA を上書きするには、カスタム BSA を公式より**前**に、かつ bit 8 を立てて
-  `sArchiveList` に載せる必要がある」。RE でも master archive ロード `0x42F610` が
-  `sArchiveList`（既定 6 本の順序）で優先度順に読む（`docs/RE_EXE_REPORT.md:10544`）。
-- 実装は `assets/archive_list.h` の `ArchivePriority` 1 つ:
+- 原作は `sArchiveList` の**先頭が勝つ** `[中]`。根拠:
+  - UESP `User:DavidJCobb/Sandboxes/Oblivion file handling`（逆コンパイル由来の解説、保存済み）:
+    「searches through all loaded BSAs, in order from the earliest-loaded archive to the latest-loaded
+    archive; this means that assets in vanilla archives are preferred over conflicting assets in mod archives」。
+  - CS `Oblivion_Mods_FAQ` 5.4.1 の BSA-redirection: ダミー BSA を `SArchiveList` の**先頭**に置く例
+    （`SArchiveList=DUMMYFILE.bsa, Oblivion - Meshes.bsa, ...`）。先頭＝最初に読まれる、の運用上の裏付け。
+  - 同じ解説の注意: 「the game remembers the last archive that successfully provided a file; the next
+    search will check that file first, out of order」→ **例外があり「ほぼ常に」先頭勝ち**。
+    port はこの sticky キャッシュを実装していない（決定的に先頭勝ち）ので、そこは原作と差がある。
+  - 公式文書の記述ではないため `[確定]` にはしない。- 実装は `assets/archive_list.h` の `ArchivePriority` 1 つ:
   `kFirstListed`（原作・既定）と `kLastListed`（#266 以前の port の末尾勝ち）。
   `pickAsset()` は `archiveSearchOrder()` の返す順で探すため、両方向が同じ経路で効く。
 - `ArchivePriority` は **`AssetManager` の設定値**（`setArchivePriority()` / `getArchivePriority()`）。
@@ -39,7 +45,7 @@
 - `reorderArchivesByPluginOrder()` はプラグイン BSA を「勝つ端」へ寄せる（先頭勝ちなら前、末尾勝ちなら後ろ）。
 
 ```text
-assets/archive_list.h    parseArchiveList()（カンマ分割・trim・空要素除去・255 切り詰め）
+assets/archive_list.h    parseArchiveList()（カンマ分割・trim・空要素除去・256 切り詰め）
                          archiveSearchOrder()（探索順）/ ArchivePriority
 asset_manager.*          setArchivePriority() / pickAsset() が archiveSearchOrder() を使う
 renderer.cpp             <dataPath>/Oblivion.ini の sArchiveList を読み、DLC を実在分だけ追記して順にロード
@@ -49,8 +55,8 @@ renderer.cpp             <dataPath>/Oblivion.ini の sArchiveList を読み、DL
 
 ```text
 分割      : 前後空白の trim、空要素の除去、順序保持
-255 文字  : truncated=true、255 を超えない、エントリは壊れない
-境界      : カンマ直後（255 文字目）で切れると最後の完全なエントリが残る / 255 ちょうどは切らない
+256 文字  : truncated=true、256 を超えない、エントリは壊れない
+境界      : カンマ直後で切れると最後の完全なエントリが残る / 256 ちょうどは切らない
 探索順    : first=[0,1,2] / last=[2,1,0]、空リストは空
 INI 無し  : OblivionIni は kDefault、6 本、先頭 Meshes / 末尾 Misc
 INI あり  : ファイルの 2 本が既定を置き換える
