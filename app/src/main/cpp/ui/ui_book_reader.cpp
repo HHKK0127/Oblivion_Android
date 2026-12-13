@@ -57,8 +57,10 @@ constexpr float kBookNum1X = 300.0f;           // book_page_1_num <x>
 constexpr float kBookNum2X = 850.0f;           // book_page_2_num <x>
 constexpr float kBookPrevRightXml = 553.0f;    // book_prev right edge = x + width
 constexpr float kBookNextX = 600.0f;           // book_next <x>
-constexpr float kBookButtonW = 90.0f;
-constexpr float kBookButtonH = 30.0f;
+constexpr float kBookTakeX = 50.0f;            // book_take <x>, grows right
+constexpr float kBookExitX = 1110.0f;          // book_exit right edge, grows left
+constexpr float kBookButtonH = 44.0f;          // button_short <height>
+constexpr float kBookButtonTextScale = 0.8f;   // label scale used for draw+measure
 constexpr float kBookBgWidthXml = 1152.0f;     // book_background <width>
 constexpr float kBookBgHeightXml = 856.0f;     // book_background <height>
 
@@ -277,7 +279,7 @@ UIBookReader::UIBookReader(const std::string& title)
     setBackgroundColor(glm::vec4(0.0f, 0.0f, 0.0f, 0.0f));
     setBorderWidth(0.0f);  // book_menu.xml has no border trait
     setTitleBarColor(glm::vec4(0.0f, 0.0f, 0.0f, 0.0f));  // title drawn in the body
-    setCloseButtonVisible(true);
+    setCloseButtonVisible(false);  // book_exit at (1110-w, 765) replaces it
     setDraggable(false);
 }
 
@@ -291,8 +293,10 @@ bool UIBookReader::initialize(TextRenderer* tr) {
     return true;
 }
 
-void UIBookReader::openBook(const std::string& title, const std::string& body) {
+void UIBookReader::openBook(const std::string& title, const std::string& body,
+                            uint8_t flags) {
     bookTitle = title;
+    bookFlags_ = flags;
     spread_ = 0;
 
     // book_menu.xml:107 sets the body font from BookMenu.user5, which is 1
@@ -451,18 +455,31 @@ bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     if (touchDown_) return true;
     touchDown_ = true;
 
-    if (isInsideCloseButton(x, y)) {
+    // Footer: four button_short children at y765. A hidden button never hits;
+    // Take follows BOOK DATA bit 1, Prev/Next follow their page conditions.
+    if (isTakeVisible() &&
+        isInsideFooterButton("Take", kBookTakeX, false, x, y)) {
+        // book_take moves the book into the inventory in the original. The port
+        // has no inventory path yet, so this only closes. Known gaps: the book
+        // stays readable and can be taken again.
+        LOGI("Book take: inventory not implemented, closing");
         closeBook();
         return true;
     }
 
-    if (isInsidePrevButton(x, y)) {
+    if (isInsideFooterButton("Exit", kBookExitX, true, x, y)) {
+        closeBook();
+        return true;
+    }
+
+    if (spread_ > 0 && isInsideFooterButton("Prev", kBookPrevRightXml, true, x, y)) {
         spread_ = std::max(0, spread_ - 2);
         return true;
     }
 
-    if (isInsideNextButton(x, y)) {
-        if (spread_ + 2 < static_cast<int>(pages.size())) spread_ += 2;
+    if (spread_ + 2 < static_cast<int>(pages.size()) &&
+        isInsideFooterButton("Next", kBookNextX, false, x, y)) {
+        spread_ += 2;
         return true;
     }
 
@@ -552,33 +569,43 @@ void UIBookReader::renderPageFooter() {
     const float canvasScale = menuScale();
     const float baseX = getContentPosition().x;
     const float footerY = getContentPosition().y + kBookFooterYXml * canvasScale;
-    const FontType f = textRenderer->getActiveFont();
     const glm::vec3 ink(PlaceholderAssets::Colors::BROWN_ACCENT);
+
+    // button_short_text takes its font from the prefab default user2 = 1
+    // (Kingthings). Set it for the whole footer so measurement and draw agree.
+    const FontType savedFont = textRenderer->getActiveFont();
+    textRenderer->setActiveFont(FontType::KingthingsRegular);
 
     auto num = [&](int pageNo, float cx) {
         const std::string label = std::to_string(pageNo);
-        const float w = textRenderer->getTextWidth(label, 0.8f, f);
+        const float w = textRenderer->getTextWidth(label, 0.8f, FontType::KingthingsRegular);
         textRenderer->renderText(label, cx - w * 0.5f, footerY, ink, 0.8f);
     };
     // num is <visible>&true</visible>: both slots show, even for a missing page.
     num(spread_ + 1, baseX + kBookNum1X * canvasScale);
     num(spread_ + 2, baseX + kBookNum2X * canvasScale);
 
-    auto button = [&](const char* label, float x0, float w) {
+    // Labels are strings.xml _take/_prev/_next/_exit ("Take"/"Prev"/"Next"/"Exit").
+    // The port used "< Prev"/"Next >"; those arrows are not in the XML.
+    auto button = [&](const char* label, float anchorXml, bool growLeft) {
+        const FooterButtonRect r = footerButtonRect(label, anchorXml, growLeft);
         UIDrawHelper::drawColoredQuad(
-            x0, footerY - 6.0f * canvasScale, w, kBookButtonH * canvasScale,
+            r.x0, r.y0, r.width, r.height,
             glm::vec4(ink.x, ink.y, ink.z, 0.85f), screenWidth, screenHeight);
-        const float tw = textRenderer->getTextWidth(label, 0.8f, f);
-        textRenderer->renderText(label, x0 + (w - tw) * 0.5f, footerY,
-            glm::vec3(1.0f, 0.96f, 0.88f), 0.8f);
+        const float tw = textRenderer->getTextWidth(label, kBookButtonTextScale,
+                                                   FontType::KingthingsRegular);
+        textRenderer->renderText(label, r.x0 + (r.width - tw) * 0.5f, r.y0,
+            glm::vec3(1.0f, 0.96f, 0.88f), kBookButtonTextScale);
     };
+    if (isTakeVisible()) button("Take", kBookTakeX, false);
     // prev visible when _pagenum > 1; next when _pagenum+2 < pagecount.
-    if (spread_ > 0) {
-        button("< Prev", baseX + (kBookPrevRightXml - kBookButtonW) * canvasScale, kBookButtonW * canvasScale);
-    }
+    if (spread_ > 0) button("Prev", kBookPrevRightXml, true);
     if (spread_ + 2 < static_cast<int>(pages.size())) {
-        button("Next >", baseX + kBookNextX * canvasScale, kBookButtonW * canvasScale);
+        button("Next", kBookNextX, false);
     }
+    button("Exit", kBookExitX, true);  // <visible> &true; no clicksound
+
+    textRenderer->setActiveFont(savedFont);
 }
 
 float UIBookReader::getBodyTop() const {
@@ -598,22 +625,27 @@ float UIBookReader::menuScale() const {
                     static_cast<float>(screenHeight) / kMenuCanvasHeight);
 }
 
-bool UIBookReader::isInsidePrevButton(float x, float y) const {
-    if (spread_ <= 0) return false;
+UIBookReader::FooterButtonRect UIBookReader::footerButtonRect(
+        const char* label, float anchorXml, bool growLeft) const {
+    FooterButtonRect r{0.0f, 0.0f, 0.0f, 0.0f};
+    if (!textRenderer) return r;
     const float canvasScale = menuScale();
-    const float baseX = getContentPosition().x;
-    const float y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
-    const float x1 = baseX + kBookPrevRightXml * canvasScale;
-    return x >= x1 - kBookButtonW * canvasScale && x <= x1 &&
-           y >= y0 && y <= y0 + kBookButtonH * canvasScale;
+    // button_short <width> = child(button_short_text) y + width. The text y is
+    // 0, so the button is exactly as wide as its label; the anchor is fixed.
+    const float w = textRenderer->getTextWidth(label, kBookButtonTextScale,
+                                               FontType::KingthingsRegular);
+    r.width = w;
+    r.height = kBookButtonH * canvasScale;
+    r.y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
+    r.x0 = getContentPosition().x + anchorXml * canvasScale +
+           (growLeft ? -w : 0.0f);
+    return r;
 }
 
-bool UIBookReader::isInsideNextButton(float x, float y) const {
-    if (spread_ + 2 >= static_cast<int>(pages.size())) return false;
-    const float canvasScale = menuScale();
-    const float baseX = getContentPosition().x;
-    const float y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
-    const float x0 = baseX + kBookNextX * canvasScale;
-    return x >= x0 && x <= x0 + kBookButtonW * canvasScale &&
-           y >= y0 && y <= y0 + kBookButtonH * canvasScale;
+bool UIBookReader::isInsideFooterButton(const char* label, float anchorXml,
+                                        bool growLeft, float x, float y) const {
+    const FooterButtonRect r = footerButtonRect(label, anchorXml, growLeft);
+    return r.width > 0.0f &&
+           x >= r.x0 && x <= r.x0 + r.width &&
+           y >= r.y0 && y <= r.y0 + r.height;
 }

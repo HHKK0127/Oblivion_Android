@@ -28,8 +28,10 @@ public:
      * @brief Open a book
      * @param title Book title (already localized)
      * @param body Book body text (already localized)
+     * @param flags BOOK DATA flags: 0x01 Scroll, 0x02 Can't be taken
      */
-    void openBook(const std::string& title, const std::string& body);
+    void openBook(const std::string& title, const std::string& body,
+                  uint8_t flags = 0);
     void closeBook();
 
     void update(float deltaTime) override;
@@ -52,6 +54,10 @@ private:
     std::string bookTitle;
     std::vector<std::string> pages;
     int spread_ = 0;  // left page index of the spread (0,2,4,...)
+    // BOOK DATA flags, needed by book_take: <visible> is BookMenu.user3, which
+    // BookMenu::Open sets from bit 1 (0x5960a5). While the parse is unavailable
+    // the button is hidden, never shown for a book that cannot be taken.
+    uint8_t bookFlags_ = 0;
     // One gesture = one page turn: DOWN fires, UP clears, close clears. Without
     // this a second pointer DOWN (or a re-dispatched DOWN) turns two pages.
     bool touchDown_ = false;
@@ -91,6 +97,14 @@ private:
     float getBodyTop() const;
     float menuScale() const;
 
-    bool isInsidePrevButton(float x, float y) const;
-    bool isInsideNextButton(float x, float y) const;
+    // button_short.xml: width = child text.y (0) + child text.width, height 44.
+    // The label is the only source of width, and the anchor is fixed:
+    // take 50 (grows right), prev 553 (grows left), next 600 (right),
+    // exit 1110 (grows left). Draw and hit test share this one rect.
+    struct FooterButtonRect { float x0; float width; float y0; float height; };
+    FooterButtonRect footerButtonRect(const char* label, float anchorXml,
+                                      bool growLeft) const;
+    bool isInsideFooterButton(const char* label, float anchorXml,
+                              bool growLeft, float x, float y) const;
+    bool isTakeVisible() const { return (bookFlags_ & 0x02) == 0; }
 };

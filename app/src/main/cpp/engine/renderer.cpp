@@ -4801,7 +4801,7 @@ bool Renderer::openBook(uint32_t bookFormID) {
         return false;
     }
 
-    bookReaderUI->openBook(title, body);
+    bookReaderUI->openBook(title, body, book->flags);
     LOGI("Book opened: 0x%08X '%s' (%zu chars)", bookFormID, title.c_str(), body.size());
     return true;
 }
