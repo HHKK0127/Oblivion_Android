@@ -3,6 +3,7 @@
 #include "nif_parser.h"
 #include "dds_loader.h"
 #include "bsa_reader.h"
+#include "archive_list.h"
 #include "esm_reader.h"
 #include "plugin_list.h"
 #include "esm_integrity.h"
@@ -27,6 +28,12 @@ public:
     // BSA Archive Management
     bool loadArchive(const std::string& bsaPath);
     void closeAllArchives();
+
+    // Which end of the loaded archive list answers first when two archives hold
+    // the same file (#266). kFirstListed reproduces the retail sArchiveList
+    // behaviour; kLastListed keeps the port's older last-loaded-wins rule.
+    void setArchivePriority(oblivion::ArchivePriority priority) { m_archivePriority = priority; }
+    oblivion::ArchivePriority getArchivePriority() const { return m_archivePriority; }
 
     // Asset loading from BSA (path is the game path like "meshes\\architecture\\...")
     std::shared_ptr<Mesh> loadNifMesh(const std::string& nifPath);
@@ -150,6 +157,7 @@ private:
     bool looseBeatsArchive(const std::string& looseFullPath,
                            const BSArchive& archive) const;
     bool m_invalidateOlderFiles = true;
+    oblivion::ArchivePriority m_archivePriority = oblivion::ArchivePriority::kFirstListed;
 
     // Parsers
     std::shared_ptr<NIFParser> nifParser;

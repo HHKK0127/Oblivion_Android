@@ -454,17 +454,20 @@ bool AssetManager::loadEsmFromArchive(const std::string& esmName) {
                 pluginBsaNames.insert(bsaName);
             }
 
-            // Stable partition: archives whose BSA name matches a plugin in the load
-            // order are moved to the front, preserving their relative order so that
-            // later-loaded plugins' BSAs end up earlier in the search order.
-            // (loadFileData searches in reverse, so earlier in the vector = higher priority.)
+            // Stable partition: archives whose BSA name matches a loaded plugin are
+            // moved to the priority end of the list, preserving their relative order
+            // so later-loaded plugins win over earlier ones. Which end is the
+            // priority end follows the sArchiveList rule (#266): first-listed mode
+            // probes the front, last-listed mode probes the back.
+            const bool pluginsAtFront =
+                m_archivePriority == oblivion::ArchivePriority::kFirstListed;
             std::stable_partition(m_archives.begin(), m_archives.end(),
-                [&pluginBsaNames](const std::unique_ptr<BSArchive>& archive) {
+                [&pluginBsaNames, pluginsAtFront](const std::unique_ptr<BSArchive>& archive) {
                     std::string name = archive->getFilePath();
                     size_t sep = name.find_last_of("/\\");
                     if (sep != std::string::npos) name = name.substr(sep + 1);
                     std::transform(name.begin(), name.end(), name.begin(), ::tolower);
-                    return pluginBsaNames.count(name) > 0;
+                    return (pluginBsaNames.count(name) > 0) == pluginsAtFront;
                 });
 
             LOGD("BSA archives reordered by plugin priority (%zu archives)", m_archives.size());
@@ -630,11 +633,13 @@ std::string AssetManager::describeAsset(const std::string& path) const {
 AssetManager::AssetPick AssetManager::pickAsset(const std::string& candidate) const {
     AssetPick pick;
 
-    // Archives are searched in reverse order: the last loaded archive has the
-    // highest priority (same rule as before this change).
+    // Which end of the list answers is the [Archive] sArchiveList rule (#266):
+    // the first listed archive wins in the retail engine, the last loaded one
+    // in the port's older convention. Both directions run through the same
+    // helper so the two cannot drift apart.
     const BSAFileEntry* entry = nullptr;
     size_t archiveIndex = 0;
-    for (size_t i = m_archives.size(); i-- > 0;) {
+    for (size_t i : oblivion::archiveSearchOrder(m_archives.size(), m_archivePriority)) {
         entry = m_archives[i]->findFile(candidate);
         if (entry != nullptr) {
             archiveIndex = i;

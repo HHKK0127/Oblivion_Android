@@ -14,6 +14,7 @@
 #include "../world/game_state_report.h"
 #include "../system/display_modes.h"
 #include "../system/oblivion_ini_defaults.h"
+#include "../system/oblivion_ini.h"
 #include "../world/door.h"
 #include "../game/container.h"
 #include "../game/encumbrance.h"
@@ -3225,14 +3226,11 @@ void Renderer::loadBSAArchives() {
         ~LoadingGuard() { flag->store(false, std::memory_order_release); }
     } loadingGuard{&archivesLoading_};
 
-    const char* bsaArchives[] = {
-        "Oblivion - Meshes.bsa",
-        "Oblivion - Textures - Compressed.bsa",
-        "Oblivion - Textures.bsa",
-        "Oblivion - Sounds.bsa",
-        "Oblivion - Voices1.bsa",
-        "Oblivion - Voices2.bsa",
-        "Oblivion - Misc.bsa",
+    // Retail DLC installers append their archives to sArchiveList. The port has
+    // no launcher, so the shipped DLC archives are appended here when they exist
+    // and the INI does not list them (the default sArchiveList covers only the
+    // six base archives). Order is kept: base archives, then DLC (#266).
+    static const char* const kDlcArchives[] = {
         "DLCShiveringIsles - Meshes.bsa",
         "DLCShiveringIsles - Textures.bsa",
         "DLCShiveringIsles - Textures - Compressed.bsa",
@@ -3261,18 +3259,51 @@ void Renderer::loadBSAArchives() {
             assetManager->setInvalidateOlderFiles(enabled);
             LOGI("bInvalidateOlderFiles=%d (loose vs BSA priority)", enabled ? 1 : 0);
         }
-        LOGI("Loading BSA archives (dataPath: %s)...", assetManager->getDataPath().c_str());
-        int loadedCount = 0;
-        for (const auto& bsa : bsaArchives) {
-            if (assetManager->loadArchive(bsa)) {
-                loadedCount++;
-                LOGI("  [OK] Loaded BSA: %s", bsa);
-            } else {
-                LOGW("  [--] BSA not found (optional): %s", bsa);
+        // [Archive] sArchiveList: the INI file wins, the merged default table
+        // (six base archives) answers when the file or key is missing. A
+        // missing archive is skipped with one warning - DLC that is not
+        // installed is the normal case, not a startup failure (#266).
+        oblivion::OblivionIni ini;
+        const std::string iniPath = assetManager->getDataPath() + "/Oblivion.ini";
+        const bool iniFromFile = ini.load_file(iniPath);
+        const oblivion::ArchiveList listed =
+            oblivion::parseArchiveList(ini.get_string("Archive", "sArchiveList"));
+        if (listed.truncated) {
+            LOGW("sArchiveList exceeds %zu chars - truncated",
+                 oblivion::kArchiveListMaxChars);
+        }
+        std::vector<std::string> archiveNames = listed.names;
+        auto toLower = [](std::string text) {
+            std::transform(text.begin(), text.end(), text.begin(),
+                           [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+            return text;
+        };
+        for (const char* dlc : kDlcArchives) {
+            const std::string wanted = toLower(dlc);
+            const bool alreadyListed =
+                std::any_of(archiveNames.begin(), archiveNames.end(),
+                            [&](const std::string& n) { return toLower(n) == wanted; });
+            if (alreadyListed) {
+                continue;
+            }
+            std::ifstream dlcFile(assetManager->getDataPath() + "/" + dlc, std::ios::binary);
+            if (dlcFile.good()) {
+                archiveNames.emplace_back(dlc);
             }
         }
-        LOGI("Loaded %d / %zu BSA archives", loadedCount,
-             sizeof(bsaArchives) / sizeof(bsaArchives[0]));
+        LOGI("Loading BSA archives (dataPath: %s, sArchiveList: %s)...",
+             assetManager->getDataPath().c_str(),
+             iniFromFile ? iniPath.c_str() : "built-in defaults");
+        int loadedCount = 0;
+        for (const auto& bsa : archiveNames) {
+            if (assetManager->loadArchive(bsa)) {
+                loadedCount++;
+                LOGI("  [OK] Loaded BSA: %s", bsa.c_str());
+            } else {
+                LOGW("  [--] BSA listed but not found (skipped): %s", bsa.c_str());
+            }
+        }
+        LOGI("Loaded %d / %zu BSA archives", loadedCount, archiveNames.size());
         archivesLoaded = true;
     } else {
         LOGI("loadBSAArchives: BSA scan already done, retrying the ESM load");
@@ -4758,6 +4789,14 @@ bool Renderer::openBook(uint32_t bookFormID) {
         ? localizationManager->getFullText("BOOK", bookFormID, book->fullName)
         : book->fullName;
     const std::string body = bookReader->getBookDescription(bookFormID);
+    if (body.empty()) {
+        // The ESM decodes on a worker thread. Opening before the book's DESC is
+        // published used to show a blank page with no explanation; refuse and say
+        // why so a start-up `readbook` cannot silently render nothing.
+        LOGW("openBook: 0x%08X has no text yet (ESM still loading or empty DESC)",
+             bookFormID);
+        return false;
+    }
 
     bookReaderUI->openBook(title, body);
     LOGI("Book opened: 0x%08X '%s' (%zu chars)", bookFormID, title.c_str(), body.size());

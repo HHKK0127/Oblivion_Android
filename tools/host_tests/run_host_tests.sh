@@ -252,6 +252,7 @@ SOURCES=(
   app/src/main/cpp/tests/interior_cell_tests.cpp
   app/src/main/cpp/tests/gamestate_report_tests.cpp
   app/src/main/cpp/tests/asset_path_tests.cpp
+  app/src/main/cpp/tests/archive_list_tests.cpp
   app/src/main/cpp/tests/asset_priority_bsa_tests.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
   app/src/main/cpp/tests/menu_xml_tests.cpp
