@@ -15,6 +15,7 @@
 #include "tests/gamestate_report_tests.h"
 #include "tests/asset_path_tests.h"
 #include "tests/archive_list_tests.h"
+#include "tests/asset_extension_tests.h"
 #include "tests/armo_subrecords_tests.h"
 #include "tests/asset_priority_bsa_tests.h"
 #include "tests/mesh_builder_tests.h"
@@ -138,6 +139,10 @@ int main() {
         ArchiveListTests t;
         const bool ok = t.runAllTests();
         runSuite("ArchiveListTests", ok, t.getSummary(), failed);
+    }    {
+        AssetExtensionTests t;
+        const bool ok = t.runAllTests();
+        runSuite("AssetExtensionTests", ok, t.getSummary(), failed);
     }
     {
         ArmoSubrecordTests t;

@@ -29,6 +29,12 @@ public:
     bool loadArchive(const std::string& bsaPath);
     void closeAllArchives();
 
+    // Logs one INFO line per unsupported extension present in the scanned
+    // archives, with a file count (#269). Call once after the startup scan: the
+    // counts come from the loaded entry lists, so repeated calls do not grow
+    // anything. The supported set lives in assets/asset_extensions.h.
+    void logUnsupportedExtensions() const;
+
     // Which end of the loaded archive list answers first when two archives hold
     // the same file (#266). kFirstListed reproduces the retail sArchiveList
     // behaviour; kLastListed keeps the port's older last-loaded-wins rule.

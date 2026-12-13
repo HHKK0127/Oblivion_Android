@@ -1,6 +1,7 @@
 #include "asset_manager.h"
 #include "asset_path_resolver.h"
 #include "asset_priority.h"
+#include "asset_extensions.h"
 #include "mesh_builder.h"
 #include "../game/gmst_defaults.h"
 #include <android/log.h>
@@ -17,8 +18,10 @@
 #undef LOGD
 #undef LOGW
 #undef LOGE
+#undef LOGI
 #define LOG_TAG "AssetManager"
 #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
@@ -158,6 +161,22 @@ bool AssetManager::loadArchive(const std::string& bsaPath) {
     return true;
 }
 
+void AssetManager::logUnsupportedExtensions() const {
+    std::vector<std::string> extensions;
+    for (const auto& archive : m_archives) {
+        for (const auto& entry : archive->getFiles()) {
+            extensions.push_back(entry.extension);
+        }
+    }
+    for (const auto& count : oblivion::countUnsupportedExtensions(extensions)) {
+        if (count.kind == oblivion::AssetExtensionKind::kKnownUnimplemented) {
+            LOGI("unsupported extension: .%s (%zu files)", count.extension.c_str(), count.files);
+        } else {
+            LOGI("unknown extension: .%s (%zu files) - add it to asset_extensions.h",
+                 count.extension.c_str(), count.files);
+        }
+    }
+}
 void AssetManager::closeAllArchives() {
     LOGD("Closing %zu BSA archives", m_archives.size());
     m_archives.clear();

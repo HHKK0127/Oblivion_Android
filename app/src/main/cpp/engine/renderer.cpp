@@ -3304,6 +3304,9 @@ void Renderer::loadBSAArchives() {
             }
         }
         LOGI("Loaded %d / %zu BSA archives", loadedCount, archiveNames.size());
+        // One INFO line per extension with no reader (#269). Derived from the
+        // scanned entry lists, so a second scan would report the same counts.
+        assetManager->logUnsupportedExtensions();
         archivesLoaded = true;
     } else {
         LOGI("loadBSAArchives: BSA scan already done, retrying the ESM load");
