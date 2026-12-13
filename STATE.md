@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-13 (3) — STOP 5 承認・push、BOOK DATA 10B、take/exit の分離
+
+- **裁定**: `761bcef7`/`2f3faeae` は verifier APPROVE（紙 240/1679/65/1134 を `png_paper_edges.py` で再現、`compare_scale` は books=35 failures=0 scale_invariance_mismatch=0、touch 配送は修正前 0 件→修正後 2 行）。push 承認に従い `24113913` まで origin/master と一致。`WRONG_FONT`/`SCALE_INVARIANT_BROKEN` は explicit face 化で構造的に発火不能なので、端末再発火はせずホストテスト化へ回す（ユーザー裁定）。
+- **裁定**: BOOK DATA は 10 B（Flags u8@0 / Teaches s8@1 / Value u32@2 / Weight f32@6、887/887）。旧 `+4` の 4 B 読みは Value 上位 + Weight 下位で、Teaches は FormID ではなくスキル index（`0x565be0(2, idx)` が `idx+0xC`）。bit1 = Can't be taken は 9 冊（`docs/evidence/pilot_1a/37_book_data_flags.md`）。
+- **反映**: `esm_reader.h/.cpp` の `BookData` を 10 B に修正（`teachesSkillID`/`teachesSkillLevel` 削除、`flags`/`teaches`/`value`/`weight` を実値で充填）。`book_reader.cpp` は teaches index を `SKIL` の `SKDT[0]` で解決。`renderer.cpp` は skill book 数の判定だけ `teaches >= 0` に変更（`openBook` の flags 引数は IMG land 後に再適用）。
+- **実装**: take/exit の UI（4 要素をラベル実測幅・アンカー固定・同一矩形で描画/当たり判定、`book_exit` を 1110−w へ、port close 撤去、take は flags bit1 で非表示）は `ui_book_reader.*` が #271 レーンと衝突したため **`tmp/re/takeexit_ui.patch` に退避**。共有 2 ファイルは #271 の変更だけを残して戻した（sha256 一致確認）。
+- **検証**: `list_take_books.py` で 887 冊を走査（bit1 = 9 冊、検体 0x0008B60A flags=0x02）。`precheck: OK`。**この commit のコンパイルは未取得**（`build_takeexit.log` の失敗は IMG レーンの書きかけヘッダ `imageSizeResolver_` を拾ったもので、take/exit の可否の証拠にはならない）。IMG land 後のビルドで取る。
+- **未確認**: take/exit の実機（0x1C162 で take/exit のみ、0x8B60A で take 非表示、0x8209A sp2 で prev 表示・next 非表示）、skill book の実行時付与、`book_take` の所持品移動（スタブ、既知の穴 = 取った本が消えない・二重に取れる）。
+
+
 ## 2026-12-12 — 1a 再測（エミュレータ）で CR 除去を実測、android MCP の ADB_PATH は未対応
 
 - **裁定**: `android-mcp-server` の `discoverPath()` は `ANDROID_HOME`→macOS→`PATH` のみで **`ADB_PATH` を読まない**（`dist/adb.js:9-24`）。Windows `adb.exe` を指す差し替えは無効なので、android upstream は quarantine に戻した（Linux adb を起動させない）。

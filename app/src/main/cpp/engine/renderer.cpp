@@ -4252,7 +4252,7 @@ void Renderer::ensureScenarioBuilt() {
                 LOGI("Found %zu books", books.size());
                 size_t skillBookCount = 0;
                                 for (const auto& book : books) {
-                                    if (book.teachesSkillID != 0) skillBookCount++;
+                                    if (book.teaches >= 0) skillBookCount++;
                                 }
                 LOGI("  Skill books: %zu", skillBookCount);
 

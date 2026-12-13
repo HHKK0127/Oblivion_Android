@@ -59,11 +59,11 @@ private:
     const LocalizationManager* localizationManager = nullptr;
 
     /**
-     * @brief Resolve a skill formID to a skill name
-     * @param skillFormID The skill formID from the book
+     * @brief Resolve a skill index to a skill name
+     * @param skillIndex DATA.Teaches (0..20), matched against SKIL SKDT[0]
      * @return Skill name string, or empty if not found
      */
-    std::string resolveSkillName(uint32_t skillFormID) const;
+    std::string resolveSkillName(uint32_t skillIndex) const;
 };
 
 } // namespace oblivion

@@ -1784,17 +1784,20 @@ void ESMFile::decodeBook(const ESMRecord& rec) {
     book.modelPath = rec.getString("MODL");
     book.description = rec.getString("DESC");
 
-    // DATA: book data (flags 4 bytes + teachesSkill 4 bytes)
+    // DATA (10 bytes): Flags u8 @0, Teaches s8 @1 (0xFF = none), Value u32 @2,
+    // Weight f32 @6. The old code read 4 bytes at +0 as flags and 4 bytes at +4
+    // as a skill FormID: +4 is actually Value's high half + Weight's low half,
+    // and Teaches is at +1 (AH v881, verified on 887 records).
     auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 4) {
-        uint32_t flags;
-        std::memcpy(&flags, data->data.data(), 4);
-        if (flags & 0x01 && data->size() >= 8) {
-            // Bit 0 set = skill book; teachesSkill is the skill FormID
-            uint32_t teachesSkill;
-            std::memcpy(&teachesSkill, data->data.data() + 4, 4);
-            book.teachesSkillID = teachesSkill;
-            book.teachesSkillLevel = 1;  // Default +1 for skill books
+    if (data && data->size() >= 2) {
+        book.flags = data->data[0];
+        const int8_t teaches = static_cast<int8_t>(data->data[1]);
+        book.teaches = (teaches == -1) ? -1 : teaches;
+        if (data->size() >= 6) {
+            std::memcpy(&book.value, data->data.data() + 2, 4);
+        }
+        if (data->size() >= 10) {
+            std::memcpy(&book.weight, data->data.data() + 6, 4);
         }
     }
 

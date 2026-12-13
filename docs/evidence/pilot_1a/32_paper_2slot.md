@@ -1,7 +1,10 @@
 # 32 — 紙の実測と 2 スロット表示、book touch の欠落
 
 計測日: 2026-12-13。build `build_2slot_paper.log`（紙基準）+ `build_touch.log`（タッチ配送）。
-スクショ: `/tmp/opencode/emu/test_book_world.png`（0x1C162）、`sp1/sp2_0x8209A.png`。
+スクショ（commit 済み）: `33_2slot_0x1C162.png`、`34_2slot_0x8209A_sp1.png`、
+`35_2slot_0x8209A_sp2.png`、`36_2slot_0x38B2F.png`。
+本ファイルの §1〜§3 の測定はタッチ修正前の `/tmp` 画像で行った（§2 の「next が効かない」は
+その時点の症状。修正後の再撮は §2 の追記と 34/35 を参照）。
 
 ## 1. 紙（book_background）の実測
 
@@ -27,7 +30,13 @@ paper bbox = x[240,1679] y[65,1134]  (実効 240..1680 / 65..1135)
 
 `sp1/sp2_0x8209A.png`（3 ページの本）: 左スロットに p1「Second Seed…」、
 右スロットに p2「11th Mid Year…」、右 num「2」、Next 表示。2 枚は Frame カウンタ以外
-同一＝next タップが効いていない。
+同一＝next タップが効いていない（**タッチ修正前の症状**）。
+
+**追記（同日・touch 配送後）**: `761bcef7` で renderer が book にタッチを配送するように
+なった後は sp1/sp2 が別画像になり（md5 2780618… / 919aa11…）、sp2 は左 p3 本文・
+右 p4 空・右 num「4」・Prev 表示・Next 非表示。証拠は `34`/`35`。
+（検証ログ: 34 と 35 の画素差 562,515 px、footer 帯の dark 画素は 34 が next=3832,
+35 が prev=3893 / next=0。）
 
 ## 3. book touch の欠落（port のバグ）
 

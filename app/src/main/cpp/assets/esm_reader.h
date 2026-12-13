@@ -684,8 +684,12 @@ struct BookData {
     std::string editorID;
     std::string fullName;
     std::string description;           // DESC subrecord
-    uint32_t teachesSkillID = 0;       // Skill FormID (from DATA: flags bit 0)
-    uint8_t teachesSkillLevel = 0;     // Skill increase level
+    // DATA is 10 bytes in every record (887/887 in Oblivion.esm):
+    //   Flags u8 @0 (0x01 Scroll, 0x02 Can't be taken), Teaches s8 @1
+    //   (0xFF = none), Value u32 @2, Weight f32 @6.
+    // The engine copies only the first 2 bytes into +0x88 (AH v881).
+    uint8_t flags = 0;
+    int8_t teaches = -1;               // skill index 0..20, -1 = none
     uint32_t value = 0;
     float weight = 0.0f;
     std::string modelPath;
