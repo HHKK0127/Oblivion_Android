@@ -42,7 +42,7 @@ policy. The OpenCode loop files (`AGENTS.md`, `loop-constraints.md`, and
 - **台帳の同期コマンド**: `python tools/sync_memory_to_supermemory.py`（`--dry-run` で差分のみ確認、`--namespace` でスペース指定）。台帳の**追記（`to push`）と訂正（`to update`）の両方**を検出して反映する冪等な収束同期なので、台帳を編集した後は何度実行しても安全。差分が 0 になれば一致
 - **冪等キー**: 各メモリの `metadata.entryId`（= 台帳エントリの `id`）。`content` は逐語コピー、`metadata` に `category` / `priority` / `recordedAt` / `source` / `ledger` / `compressed` / `tags` を保持
 - **API キー**: `~/.copilot/mcp-config.json` の `mcpServers.supermemory.headers.Authorization` を第一候補とし、環境変数 `SUPERMEMORY_API_KEY` は第二候補。各候補を実際に認証させて通ったものを使う。**キーの値はコミットしない**
-- **書き込み経路**: 逐語保存には REST `POST https://api.supermemory.ai/v4/memories` を使う（document ingestion は LLM 抽出が入り否定条件が落ちるため不可）。MCP ツールの `add_memory` は LLM 経由の要約が入るので台帳の複製には使わない
+- **書き込み経路**: 逐語保存には REST `POST https://api.supermemory.ai/v4/memories` を使う（document ingestion は LLM 抽出が入り否定条件が落ちるため不可）。MCP ツールの `add_memory` は LLM 経由の要約が入るので台帳の複製には使わない。**2026-12-07 補足**: `/v4/memories` は OpenAPI から外れた legacy 経路だが、逐語保証のある代替が新 `/ns/{namespace}/...` に無いため意図的に継続する。検索・一覧・通常の裁定書き込みは新 API を使う（OpenCode 側は `sm` ヘルパー）
 - **背景**: 2026-10-22 の全件突合でローカル 580 件に対し Supermemory 側は 412 件・逐語一致 0 件だった。台帳を捨てると 2026-10-21 以前の 537 件と制約・決定の根拠が失われるため、正本はローカルに固定した（詳細は台帳 id `copilot-supermemory-sync-policy-20261022`）。**2026-10-22 のユーザー指示で Copilot 側の書き込み先のみ Supermemory へ変更したが、上記の制約は未解決のまま残る**
 
 ## Git 操作ポリシー
