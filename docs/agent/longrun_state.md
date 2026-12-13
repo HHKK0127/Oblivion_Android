@@ -430,3 +430,22 @@
   ガード自体は HEAD に存在（`openBook: ... has no text yet`）。
 - HEAD = `85c15ce2`（book 本体 + evidence 25〜28 + state + runbook）。**push は未**。
 - 次: verifier、AK/AM の結果、1a-2（縦上限 680 virtual = 850 screen）、title を消すか。
+
+---
+
+## 2026-12-13 — STOP 5: 2 スロット見開き・紙基準・touch 配送（commit 761bcef7）
+
+- **紙 bbox 実測 = x[240,1679] y[65,1134]**（実効 240..1680 / 65..1135 device）。
+  s=1.25（screen 1920×1200）、正規化 1536×960 の中央寄せ。1110/1.15625 ではない。
+- `book_page_1_window` 等は `book_background` の子。座標は紙基準で張り出し 0。
+  panel=紙、本文 paperY+61、footer paperY+765、左右 paperX+45/600。枠線 0（XML に無い）。
+- **2 スロット**: 0x8209A の sp2 で左 p3 本文・右 p4 空・右 num「4」・prev 表示・
+  next 非表示を実機確認。`pages=` は不変（0x8209A=3、0x38B2F=1、0x1C162=1）。
+- **touch 欠落**: renderer が book に配送しておらず prev/next/close が死んでいた。
+  GameConsole 分岐の後に配送を追加して解決。
+- **0x38B2F**: 本文が紙下端 1135 を越え画面下端 1200 まで続く（no clip、immersive）。
+  AP の「book は clip しない」と一致。SCISSORTESTENABLE は 174（178 は MINTESSELLATION）。
+- **マーカー**: `29_pages_log.txt` に WRONG_FONT / SCALE_INVARIANT_BROKEN の実発火
+  （Tahoma 競合）。現行は explicit face のため WRONG_FONT は構造的に発火しない。
+  意図的な発火 run は未実施（必要なら一時ビルド）。
+- HEAD = `761bcef7`（origin より 1 先行、push は承認待ち）。
