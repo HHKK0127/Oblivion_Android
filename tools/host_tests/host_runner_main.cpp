@@ -16,6 +16,7 @@
 #include "tests/asset_path_tests.h"
 #include "tests/archive_list_tests.h"
 #include "tests/asset_extension_tests.h"
+#include "tests/book_image_token_tests.h"
 #include "tests/armo_subrecords_tests.h"
 #include "tests/asset_priority_bsa_tests.h"
 #include "tests/mesh_builder_tests.h"
@@ -143,6 +144,10 @@ int main() {
         AssetExtensionTests t;
         const bool ok = t.runAllTests();
         runSuite("AssetExtensionTests", ok, t.getSummary(), failed);
+    }    {
+        BookImageTokenTests t;
+        const bool ok = t.runAllTests();
+        runSuite("BookImageTokenTests", ok, t.getSummary(), failed);
     }
     {
         ArmoSubrecordTests t;
