@@ -10,6 +10,7 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **実装**: take/exit の UI（4 要素をラベル実測幅・アンカー固定・同一矩形で描画/当たり判定、`book_exit` を 1110−w へ、port close 撤去、take は flags bit1 で非表示）は `ui_book_reader.*` が #271 レーンと衝突したため **`tmp/re/takeexit_ui.patch` に退避**。共有 2 ファイルは #271 の変更だけを残して戻した（sha256 一致確認）。
 - **検証**: `list_take_books.py` で 887 冊を走査（bit1 = 9 冊、検体 0x0008B60A flags=0x02）。`precheck: OK`。**この commit のコンパイルは未取得**（`build_takeexit.log` の失敗は IMG レーンの書きかけヘッダ `imageSizeResolver_` を拾ったもので、take/exit の可否の証拠にはならない）。IMG land 後のビルドで取る。
 - **検証（push ゲート・同日）**: `git grep imageSizeResolver_ 8b277722 -- app/` = 0 件、include 元は commit 済みの `book_image_token_tests.cpp` のみ。clean worktree（`/mnt/c/Users/hiroki.kogarumai/oblivion_head_check`）で `tools/host_tests/run_host_tests.sh` = **51 suites PASSED / ALL GREEN**（Rust FFI は worktree 内で 23:43 に新規ビルド）。同 worktree の `gradlew.bat assembleDebug` = **BUILD SUCCESSFUL in 2h 2m 4s**（43 executed）。push = `24113913..8b277722`、origin/master = 8b277722。
+- **検証（take/exit・同日）**: `7d4245b1` をビルド（10m 57s）し、`46_take_exit.md` の 3 枚で確認。take は 0x8B60A（flags=0x02）で quad 0 件、0x1C162/0x8209A で表示。exit の右端は実測 1626（期待 1627.5、幅 83 = "Exit"）、prev の右端は 930（期待 931.25、幅 76 = "Prev"）、pages=3 の sp2 で next 0 件。ラベルは "Take"/"Prev"/"Exit"（矢印なし）。port close は写らない。
 - **未確認**: take/exit の実機（0x1C162 で take/exit のみ、0x8B60A で take 非表示、0x8209A sp2 で prev 表示・next 非表示）、skill book の実行時付与、`book_take` の所持品移動（スタブ、既知の穴 = 取った本が消えない・二重に取れる）。
 
 
