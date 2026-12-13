@@ -384,4 +384,4 @@
   `296 + 256*56 = 14,632` で暗黙に 256。port の 296 固定は正しい（変更不要）。
   fontSize は先頭 4B（22/28/35/55/57）。
 - `https://cs.uesp.net/wiki/Font` は **404**（外部にヘッダ仕様なし）。
-- **HEAD_before_this_commit**: 次に記録（push は人間承認待ち）。
+- **HEAD_before_this_commit**: `73d54510`（push は人間承認待ち）。
