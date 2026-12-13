@@ -412,3 +412,19 @@
 - **状態**: 未 commit（text_renderer.h/.cpp, ui_book_reader.*, book_reader.cpp,
   oracle_wrap.py, evidence 25, runbook, この節）。HEAD=`d23c946a`。
 - **次**: ビルド → ESM 完了待ち → 35 冊 + 0xC7B33 2 回読み + bookdesc。oracle(fontScale=1.25) と突合。
+
+---
+
+## 2026-12-13 — STOP 4: 35 冊の行区切り一致（commit 85c15ce2）
+
+- **結果**: 35 冊で `failures=0` / `scale_invariance_mismatch=0`。chars・行数・
+  **wrapline の start/end まで** oracle と一致。`font=Kingthings` 35/35、
+  `fontScale=1.4375` 35/35、`WRONG_FONT` / `SCALE_INVARIANT_BROKEN` は 0。
+- 代表: 0x1C162 4467 chars / 205 行、0x38B2F 3536 / 152、0x8DCCB 2958 / 149、
+  **0x8209A 2743 / 134**（Alyssa 復活）。
+- 0xC7B33 の 2 文字差は **oracle の `<p>` バグ**（`"\n\n"` を 1 要素で積み、直後の
+  `<hr>` が末尾改行を消せない）。app は正しく、oracle を修正して 1067 で一致。
+- 空本文ガードは asset レーンの `eb010217`（renderer.cpp 一括 commit）に巻き込まれた。
+  ガード自体は HEAD に存在（`openBook: ... has no text yet`）。
+- HEAD = `85c15ce2`（book 本体 + evidence 25〜28 + state + runbook）。**push は未**。
+- 次: verifier、AK/AM の結果、1a-2（縦上限 680 virtual = 850 screen）、title を消すか。

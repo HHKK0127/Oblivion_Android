@@ -242,3 +242,12 @@ AF の欠け一覧に沿って、`IMG`（`src` 消費とサイズ）、`FONT`（
   app は `push_back('\n')` を 2 回で正しい。
 - 修正: `oracle_wrap.strip_markup` を `append("\n")` 2 回に。0xC7B33 は oracle も 1067。
 - 影響: `<p>` の直後に `<hr>` がある本（0xC7B33 等）だけ行数が 2 文字分変わる。
+
+---
+
+## 2026-12-13 — 35 冊 緑（commit 85c15ce2）
+
+- 35/35 `ok`、`failures=0`、`scale_invariance_mismatch=0`、`font=Kingthings`、
+  `fontScale=1.4375`、マーカー 0。wrapline の start/end まで一致。
+- 0x8209A 2743 chars / 134 行（Alyssa）。0xC7B33 は oracle 修正で 1067 一致。
+- 証拠: `docs/evidence/pilot_1a/28_scale_fix_log.txt`。
