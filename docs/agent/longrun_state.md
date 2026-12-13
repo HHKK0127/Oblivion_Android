@@ -345,3 +345,21 @@
   **原因未特定**: 次の一手は `paginate` 直前で `body.size()` と先頭 40 文字を一時ログに出す
   （ESM reader の raw か strip か切り分け）。他書体の f12 は book では効かない（Tahoma 固定）。
 - **HEAD_before_this_commit**: `5f6e8cdb`（push は人間承認待ち）。
+
+---
+
+## 2026-12-13 — STOP: book の base font は Kingthings_Regular（user5=1）
+
+- `book_menu.xml:20` は `<user5> 1 </user5> <!-- font -->`。**全書物共通**（書物ごとの差はない）。
+- font table は `0xB12E1C` のポインタ列:
+  `[0] Kingthings_Regular / [1] Kingthings_Shadowed / [2] Tahoma / [3] Daedric / [4] Handwritten`。
+- `<font face=4>` が Daedric を指す（`jpwiki_localization.tsv` の "Daedric Font" 行）→ **face は 1-based**。
+  よって `user5=1` = **Kingthings_Regular**（fontSize 28、space f12=11）。
+- port の book reader は `setBookStyle(true)` 後の active font が **Tahoma Bold Small**（fontSize 22、space 8）。
+  **原作の book base font ではない**。
+- 影響: 1a / 1a-2 の 19 冊の行数は Tahoma 22 の値で、原作の Kingthings 28 とは一致しない。
+  `261.2.4` の f12=8 も Tahoma の値。book の base は **11**。
+- 次: book の base font を `FontType::KingthingsRegular` にし、19 冊を再測。inline `<font face=N>` は stage 2。
+- 0.5 の `0xC7B33` 差（1067/29 vs 1069/31）は **本文の別問題**（raw/strip）。diag log は
+  `ui_book_reader.cpp` に未コミットで入っている（`bookraw` / `bookstrip` の codepoint hex）。
+- **HEAD_before_this_commit**: `d22d7b5a`（push は人間承認待ち）。

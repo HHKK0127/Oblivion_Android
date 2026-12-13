@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: a00aa1823c9d4f33c9b6e28d6d41fb71efe13090 -->
+<!-- hash: f64d4d20bcfbda0452fcc85716706737ba8d0202 -->
 
 ## todo
 
@@ -132,6 +132,8 @@
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
 - [ ] `      #264` 【作製・中】BSA アーカイブの読み込み（ArchiveFlags / ハッシュ / 優先順位）
   > 【実データ所在（2026-12-13）】`/mnt/d/re/*.bsa` は **0 件**。ただし Steam の Data に本編 BSA が揃っている（read-only で使う）。  パス: `/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/`  ``` ファイル                             サイズ(B)       ver    folders  files   flags   md5 Oblivion - Meshes.bsa                 671,405,897  0x67    524   20,182  0x787  284e8841d500e79b3eb395834c0a32e8 Oblivion - Misc.bsa                     7,229,551  0x67     10      115  0x703  2f5761282fb50ebc22ee3166fe097bf3 Oblivion - Sounds.bsa                 330,432,865  0x67    376    1,533  0x713  67ef4f487a6a1d7a46ccf75ccaf759c3 Oblivion - Textures - Compressed.bsa 1,217,817,848  0x67  1,090   18,040  0x707  e667cccbaeab503548c2b31ae1c856b0 Oblivion - Voices1.bsa                787,373,673  0x67      6   33,198  0x703  bb6e998dcea77954e3e547a56ed11240 Oblivion - Voices2.bsa              1,005,007,382  0x67      6   44,582  0x703  a5a4ac74d56a52d95f3c71bb077256661 ```  DLC も同ディレクトリにある（`DLCShiveringIsles - Meshes/Sounds/Textures/Voices.bsa`、`DLCBattlehornCastle.bsa` 等）。  含意: - 版 0x67 の実データで、フォルダ/ファイルの列挙とハッシュ照合を検証できる（合成のみにしない）。 - `flags` はファイルごとに異なる（0x787 / 0x703 / 0x713 / 0x707）。ArchiveFlags のビット意味のテストに 4 種使える。 - `Oblivion - Misc.bsa` は 7.2 MB で最小。最初の走査検証はこれで行うのが速い。 - 実装は `app/src/main/cpp/assets/` 配下（#264 の占有）。本チケット外では read のみ。
+- [ ] `      #265` 【修正・中】ARMO の DATA/BMDT レイアウトを UESP/xEdit に合わせる
+- [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
 
 ## done
 
