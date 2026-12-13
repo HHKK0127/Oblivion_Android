@@ -363,3 +363,25 @@
 - 0.5 の `0xC7B33` 差（1067/29 vs 1069/31）は **本文の別問題**（raw/strip）。diag log は
   `ui_book_reader.cpp` に未コミットで入っている（`bookraw` / `bookstrip` の codepoint hex）。
 - **HEAD_before_this_commit**: `d22d7b5a`（push は人間承認待ち）。
+
+---
+
+## 2026-12-13 — STOP 2: BOOK DATA bit0 は Scroll、1a の user0 は 1.0/2.0
+
+- UESP `Oblivion Mod:Mod File Format/BOOK`（`sources/uesp-mff-book.md`）と xEdit:
+  `DATA` は 10B = **Flags 1B / Teaches 1B / Value 4B / Weight 4B**。
+  Flags: **0x01 = Scroll**, **0x02 = Can't be taken**。
+- **1a の「bit0=1 は book」は逆**。bit0=1 は **Scroll**。
+- 1a evidence `02_condition1_user4_user0.md` の `0xA379B4` は **2.0**（`00000040`）。
+  同ファイルは「-> 0.0」と誤記。exe は bit0 set → **1.0**、clear → **2.0**。
+- `book_menu.xml` の `user0` は 1.0/2.0。`<onlyifnot>` が 2.0 をどう扱うかで
+  **book の幅が 510 か 770** に分かれる。19 冊のうち bit0=0 は 4 冊:
+  `0x8DCCB 16 Accords` / `0x185934 Ancotar` / `0x8209A Alyssa` / `0xC7631 Handwritten Note`。
+  この 4 冊は 510 で測っており、770 なら行数は減る。**onlyifnot ハンドラを読むまで幅を変えない**。
+- port の BOOK DATA パースは誤り: `Teaches` は **+1 の 1B**（0xFF=none、スキル index）、
+  `Value` +2、`Weight` +6。port は +4 を 4B 読んで `teachesSkillID` にしており、値は Value/Weight の断片。
+- `.fnt` ヘッダ: 全 5 書体で **76..295 は 0**。glyph 数はヘッダに無く、
+  `296 + 256*56 = 14,632` で暗黙に 256。port の 296 固定は正しい（変更不要）。
+  fontSize は先頭 4B（22/28/35/55/57）。
+- `https://cs.uesp.net/wiki/Font` は **404**（外部にヘッダ仕様なし）。
+- **HEAD_before_this_commit**: 次に記録（push は人間承認待ち）。
