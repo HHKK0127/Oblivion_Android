@@ -8471,6 +8471,18 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         return;
     }
 
+    // The book reader is a modal overlay. It was rendered directly but never
+    // received touches, so Prev/Next and the close button did nothing. Route
+    // the gesture to it while visible (it consumes everything, like a menu).
+    if (bookReaderUI && bookReaderUI->isVisible()) {
+        if (action == 0 || action == 5) {          // DOWN
+            bookReaderUI->onTouchDown(x, y, pointerId);
+        } else if (action == 1 || action == 6) {   // UP
+            bookReaderUI->onTouchUp(x, y, pointerId);
+        }
+        return;
+    }
+
     // The title screen owns the full surface while it is active. Route it before
     // the legacy gameplay panels below; several panels are visible by default and
     // would otherwise consume a title-menu tap without rendering any visible UI.

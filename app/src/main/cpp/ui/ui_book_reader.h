@@ -42,33 +42,43 @@ public:
 
     const std::string& getBookTitle() const { return bookTitle; }
     int getPageCount() const { return static_cast<int>(pages.size()); }
-    int getCurrentPage() const { return currentPage; }
+    int getCurrentPage() const { return spread_; }
 
 private:
     TextRenderer* textRenderer = nullptr;
-    // The book body uses BookMenu.user5 (1-based font 1 = Kingthings_Regular).
-    // Save the previous active font so closing the book restores the menu UI font.
-    FontType previousFont_ = FontType::TahomaBoldSmall;
-    bool previousFontSaved_ = false;
     CloseCallback onClose;
 
     std::string bookTitle;
     std::vector<std::string> pages;
-    int currentPage = 0;
+    int spread_ = 0;  // left page index of the spread (0,2,4,...)
 
     int screenWidth  = 1080;
     int screenHeight = 1920;
 
-    static constexpr float LINE_H = 32.0f;        // book_menu.xml:22 <user7>, virtual px
+    // book_menu.xml:105 <wraplimit> = 680 virtual px. The paginator does not
+    // divide lines by a count: it adds each logical line's height and starts a
+    // new page when the sum would exceed this cap (AO, 0x577946).
+    static constexpr float kBookWrapLimitXml = 680.0f;
     static constexpr float kBookFontSize = 28.0f; // kingthings_regular.fnt offset 0
+    // Line height per face, virtual px. 0xB12E08[font] = {35,35,30,60,60} maps to
+    // the five .fnt faces; <user7>32 has no consuming instruction yet (#270), so
+    // it is not used. Daedric/Handwritten are tall (60/66 px ink) and need 60.
+    static constexpr float lineHeightVirtual(FontType f) {
+        switch (f) {
+            case FontType::TahomaBoldSmall: return 30.0f;
+            case FontType::Daedric:         return 60.0f;
+            case FontType::Handwritten:     return 60.0f;
+            case FontType::KingthingsShadowed: return 35.0f;
+            case FontType::KingthingsRegular:  return 35.0f;
+            default:                        return 35.0f;
+        }
+    }
     // Effective TextRenderer fontScale for the body (advance_screen / advance_raw).
     // The original draws the .fnt at its design size and the page is scaled by
     // menuScale; the global readability multiplier (kDefaultFontSizeMultiplier)
     // is applied by the renderer, exactly as for every other UI face. Wrap and
     // draw share this one value, set in paginate().
     float bodyScale_ = 1.0f;
-    float previousMultiplier_ = 1.0f;
-    bool previousMultiplierSaved_ = false;
 
     void paginate(const std::string& body);
     void renderBody();

@@ -50,6 +50,17 @@ constexpr float kBookPageWidthXml = 510.0f;   // <user4> with user0 = true
 constexpr float kBookWindowX = 45.0f;         // book_page_1_window <x>
 constexpr float kBookWindowY = 45.0f;         // book_page_1_window <y>
 constexpr float kBookWindowHeightXml = 600.0f; // book_page_1_window <height>
+constexpr float kBookRightWindowX = 600.0f;    // book_page_2 <x>
+constexpr float kBookSpreadWidthXml = 1065.0f; // x45..1110 (45 + 1065)
+constexpr float kBookFooterYXml = 765.0f;      // num/prev/next <y>
+constexpr float kBookNum1X = 300.0f;           // book_page_1_num <x>
+constexpr float kBookNum2X = 850.0f;           // book_page_2_num <x>
+constexpr float kBookPrevRightXml = 553.0f;    // book_prev right edge = x + width
+constexpr float kBookNextX = 600.0f;           // book_next <x>
+constexpr float kBookButtonW = 90.0f;
+constexpr float kBookButtonH = 30.0f;
+constexpr float kBookBgWidthXml = 1152.0f;     // book_background <width>
+constexpr float kBookBgHeightXml = 856.0f;     // book_background <height>
 
 // Oblivion book bodies carry HTML-like markup (<font>, <DIV>, <br>, <IMG>).
 // The panel renders plain text, so tags are stripped and <br>/<p> become
@@ -100,13 +111,13 @@ std::string stripMarkup(const std::string& in) {
             out.push_back('\n');
             out.push_back('\n');
         } else if (name == "hr") {
-            // 0x5787f5: the book page has a finite wrap width (book_menu.xml
-            // wrapwidth = user4 = 510, wraplimit = 680), so HR clears the pending
-            // break count and raises the rule flag instead of adding two lines.
-            // The port cannot draw the rule; dropping the tag matches the count.
+            // 0x5787f5: on the book page (finite wraplimit) <hr> sets the forced
+            // page-break flag. Pending breaks are discarded, then the page break
+            // is emitted as a sentinel that wrapText turns into a new page.
             while (!out.empty() && out.back() == '\n') {
                 out.pop_back();
             }
+            out.push_back('\x01');
         }
 
         i = close + 1;
@@ -149,6 +160,14 @@ struct WrappedLine {
     size_t startChar = 0;
     size_t endChar = 0;
     float width = 0.0f;
+    // Face in effect at the start of the line (stage 2 fills this from the inline
+    // <font> runs; stage 1 is always the book base face).
+    FontType face = FontType::KingthingsRegular;
+    // True for the first wrapped line of a logical (newline-delimited) line; a
+    // width-wrapped continuation is false and does not add page height (AO).
+    bool logicalStart = true;
+    // True when a preceding <hr> forces this line onto a new page.
+    bool pageBreakBefore = false;
 };
 
 // Greedy wrap measured in pixels with TextRenderer::getTextWidth, so a line that
@@ -156,7 +175,7 @@ struct WrappedLine {
 // stripMarkup's <br>/<p>) stay hard breaks. CJK runs carry no spaces, so when no
 // word boundary fits the line is split between codepoints.
 std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
-                                  TextRenderer* tr, float scale) {
+                                  TextRenderer* tr, float scale, FontType face) {
     std::vector<WrappedLine> lines;
     const std::vector<size_t> offsets = utf8Offsets(text);
     const size_t count = offsets.size();
@@ -169,6 +188,11 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
     auto byteEnd = [&](size_t cp) {
         return (cp + 1 < count) ? offsets[cp + 1] : text.size();
     };
+    // Page-height grouping (AO): a logical (newline-delimited) line adds one
+    // line height; a width-wrapped continuation adds nothing. <hr> is a
+    // \x01 sentinel from stripMarkup and forces the next line onto a new page.
+    bool atLogicalStart = true;
+    bool pendingPageBreak = false;
     auto emit = [&](size_t startCp, size_t endCp) {
         WrappedLine line;
         if (endCp > startCp) {
@@ -177,10 +201,14 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
         }
         line.startChar = startCp;
         line.endChar = endCp;
+        line.logicalStart = atLogicalStart;
+        line.pageBreakBefore = pendingPageBreak;
+        pendingPageBreak = false;
         // Exact width of what will be drawn: a word break shortens the line below
         // the value the scan accumulated, and the oracle compares this number.
+        line.face = face;
         line.width = line.text.empty() ? 0.0f
-                                       : tr->getTextWidth(line.text, scale);
+                                       : tr->getTextWidth(line.text, scale, face);
         lines.push_back(std::move(line));
     };
 
@@ -191,7 +219,7 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
         float x = 0.0f;
         while (i < count) {
             const char ch = text[offsets[i]];
-            if (ch == '\n') {
+            if (ch == '\n' || ch == '\x01') {
                 break;
             }
             // No kerning: the width of a run is the sum of per-codepoint advances,
@@ -199,7 +227,7 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
             // whole prefix on each step.
             const size_t end = byteEnd(i);
             const float advance =
-                tr->getTextWidth(text.substr(offsets[i], end - offsets[i]), scale);
+                tr->getTextWidth(text.substr(offsets[i], end - offsets[i]), scale, face);
             if (x + advance > maxWidth && i > start) {
                 break;
             }
@@ -213,15 +241,23 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
         if (i >= count) {
             emit(start, count);
             start = count;
+        } else if (text[offsets[i]] == '\x01') {
+            if (i > start) emit(start, i);   // text before the rule
+            start = i + 1;
+            atLogicalStart = true;
+            pendingPageBreak = true;         // <hr> forces a page break
         } else if (text[offsets[i]] == '\n') {
             emit(start, i);            // hard break; empty lines stay empty
             start = i + 1;
+            atLogicalStart = true;
         } else if (lastSpace != std::string::npos && lastSpace > start) {
             emit(start, lastSpace);    // break at the word boundary, drop the space
             start = lastSpace + 1;
+            atLogicalStart = false;
         } else {
             emit(start, i);            // no boundary: split before the overflowing cp
             start = i;
+            atLogicalStart = false;
         }
     }
 
@@ -235,15 +271,11 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
 
 UIBookReader::UIBookReader(const std::string& title)
     : UIPanel(title.empty() ? "BookReader" : title) {
-    setBackgroundColor(glm::vec4(
-        PlaceholderAssets::Colors::PARCHMENT_LIGHT.x,
-        PlaceholderAssets::Colors::PARCHMENT_LIGHT.y,
-        PlaceholderAssets::Colors::PARCHMENT_LIGHT.z, 0.98f));
-    setBorderColor(glm::vec4(
-        PlaceholderAssets::Colors::BROWN_ACCENT.x,
-        PlaceholderAssets::Colors::BROWN_ACCENT.y,
-        PlaceholderAssets::Colors::BROWN_ACCENT.z, 1.0f));
-    setBorderWidth(3.0f);
+    // The paper is book_background.dds, one centred image drawn in render();
+    // the panel itself must stay transparent so an empty right slot does not
+    // look like it has its own page.
+    setBackgroundColor(glm::vec4(0.0f, 0.0f, 0.0f, 0.0f));
+    setBorderWidth(0.0f);  // book_menu.xml has no border trait
     setTitleBarColor(glm::vec4(0.0f, 0.0f, 0.0f, 0.0f));  // title drawn in the body
     setCloseButtonVisible(true);
     setDraggable(false);
@@ -261,44 +293,29 @@ bool UIBookReader::initialize(TextRenderer* tr) {
 
 void UIBookReader::openBook(const std::string& title, const std::string& body) {
     bookTitle = title;
-    currentPage = 0;
+    spread_ = 0;
 
     // book_menu.xml:107 sets the body font from BookMenu.user5, which is 1
-    // (1-based: 1 = Kingthings_Regular, menu_ui_builder.cpp:44-63). The port's
-    // active font is whatever the previous UI left behind, so set it here and
-    // restore it in closeBook(). fontSize (28) and space (f12=11) then come
-    // from kingthings_regular.fnt itself.
-    if (textRenderer) {
-        // Save the pre-book font and multiplier once per open session, but always
-        // re-assert the book face: opening from the console leaves the console's
-        // font active, and skipping the set here made later books wrap with Tahoma.
-        if (!previousFontSaved_) {
-            previousFont_ = textRenderer->getActiveFont();
-            previousFontSaved_ = true;
-        }
-        textRenderer->setActiveFont(FontType::KingthingsRegular);
-        // The global readability multiplier is a fixed look (default 1.15, only a
-        // debug console command changes it), not a persisted user setting. Pin it
-        // for the book so the layout is deterministic even if the title screen
-        // left the global value at 1.0.
-        if (!previousMultiplierSaved_) {
-            previousMultiplier_ = textRenderer->getFontSizeMultiplier();
-            previousMultiplierSaved_ = true;
-        }
-        textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
-        // Book body only: a glyph the face lacks advances 0 and draws nothing,
-        // matching the original's byte-indexed table (0x577120).
-        textRenderer->setBookStrictGlyphs(true);
-    }
-
+    // (1-based: 1 = Kingthings_Regular, menu_ui_builder.cpp:44-63). The face is
+    // passed EXPLICITLY to wrapText and set only around renderBody, so a
+    // concurrent render-thread font switch cannot change the book (the old
+    // open-duration setActiveFont raced with the console and made 1 book in 35
+    // wrap with Tahoma).
     // Take the book window's geometry from book_menu.xml instead of leaving the
     // panel at UIPanel's 100x100 default. The window is a plain rect: no title
     // bar, no content margin, so the text content is the window itself.
     const float scale = menuScale();
     setTitleBarHeight(0.0f);
     setContentMargin(0.0f);
-    setPosition(kBookWindowX * scale, kBookWindowY * scale);
-    setSize(kBookPageWidthXml * scale, kBookWindowHeightXml * scale);
+    // book_menu.xml nests every book element (book_page_1_window, book_page_2,
+    // the nums and the buttons) inside image/book_background, so all of their
+    // x/y are paper-relative. The panel IS the paper: 1152x856 centred on the
+    // normalized canvas (1536x960 on 1920x1200), so the left/right windows sit
+    // inside it and there is no overhang.
+    const float paperW = kBookBgWidthXml * scale;
+    const float paperH = kBookBgHeightXml * scale;
+    setPosition((screenWidth - paperW) * 0.5f, (screenHeight - paperH) * 0.5f);
+    setSize(paperW, paperH);
     LOGI("book window: x=%.1f y=%.1f w=%.1f h=%.1f scale=%.4f",
          getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale);
 
@@ -316,17 +333,8 @@ void UIBookReader::closeBook() {
     setVisible(false);
     pages.clear();
     bookTitle.clear();
-    currentPage = 0;
+    spread_ = 0;
     if (textRenderer) textRenderer->setBookStyle(false);
-    if (textRenderer && previousFontSaved_) {
-        textRenderer->setActiveFont(previousFont_);
-        textRenderer->setBookStrictGlyphs(false);
-        previousFontSaved_ = false;
-    }
-    if (textRenderer && previousMultiplierSaved_) {
-        textRenderer->setFontSizeMultiplier(previousMultiplier_);
-        previousMultiplierSaved_ = false;
-    }
     if (onClose) onClose();
 }
 
@@ -358,6 +366,8 @@ void UIBookReader::paginate(const std::string& body) {
         return;
     }
 
+    // The <hr> sentinel counts as one codepoint, mirroring the oracle, which
+    // turns the rule into one hard break.
     const size_t bodyChars = utf8Offsets(body).size();
 
     // openBook() turns book style on right after paginate(), and that selects the
@@ -365,44 +375,68 @@ void UIBookReader::paginate(const std::string& body) {
     // width matches the drawn width.
     textRenderer->setBookStyle(true);
 
+    // Pin the fixed readability multiplier and the book glyph policy only for
+    // this call. Measuring uses an explicit face, so the render thread's font
+    // churn cannot change the wrap.
+    const FontType wrapFace = FontType::KingthingsRegular;
+    const float savedMult = textRenderer->getFontSizeMultiplier();
+    textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
+    textRenderer->setBookStrictGlyphs(true);
     const std::vector<WrappedLine> lines =
-        wrapText(body, bodyWidth, textRenderer, bodyScale_);
+        wrapText(body, bodyWidth, textRenderer, bodyScale_, wrapFace);
+    textRenderer->setBookStrictGlyphs(false);
+    textRenderer->setFontSizeMultiplier(savedMult);
 
     // Wrap and draw must use one scale. The port lays the book out as the
     // original (raw advance vs a 510-unit page) scaled by the global readability
     // multiplier, so the invariant is fontScale / bodyWidth == mult / 510. Use
     // the size of the face actually active and log it, so a wrong face cannot
     // hide behind a healthy-looking scale.
-    const float mult = textRenderer->getFontSizeMultiplier();
-    const float activeSize = textRenderer->getActiveFontSize();
+    const float mult = TextRenderer::kDefaultFontSizeMultiplier;
+    const float activeSize = textRenderer->getFontSize(wrapFace);
     const float effFontScale = bodyScale_ * (activeSize / 22.0f) * mult;
-    const bool bookFont = textRenderer->getActiveFont() == FontType::KingthingsRegular;
+    const bool bookFont = wrapFace == FontType::KingthingsRegular;
     const float expectRatio = mult / kBookPageWidthXml;
     const float actualRatio = bodyWidth > 0.0f ? effFontScale / bodyWidth : 0.0f;
     const bool ratioOk = std::fabs(actualRatio - expectRatio) <= 1e-6f;
+    // Page split (AO, 0x577946): only a logical line adds height; a width-wrapped
+    // continuation adds none. A new page starts when acc + HL would exceed 680
+    // (strict >, before adding) or when a preceding <hr> forced it.
+    pages.clear();
+    float acc = 0.0f;          // virtual px used on the current page
+    bool pageStarted = false;
+    std::string page;
+    for (const WrappedLine& ln : lines) {
+        const float hl = lineHeightVirtual(ln.face);
+        if (ln.logicalStart) {
+            if (pageStarted && (ln.pageBreakBefore || acc + hl > kBookWrapLimitXml)) {
+                pages.push_back(std::move(page));
+                page.clear();
+                acc = 0.0f;
+                pageStarted = false;
+            }
+            acc += hl;
+        }
+        if (pageStarted) page.push_back('\n');
+        page += ln.text;
+        pageStarted = true;
+    }
+    pages.push_back(std::move(page));
+
     LOGI("paginate: bodyChars=%zu bodyWidth=%.2f scale=%.4f fontScale=%.4f font=%s "
          "fontSize=%.1f screen=%dx%d canvasScale=%.4f ratio=%.8f expect=%.8f%s%s "
-         "linesPerPage=unlimited lines=%zu",
+         "wrapLimit=%.0f lines=%zu pages=%zu",
          bodyChars, bodyWidth, bodyScale_, effFontScale,
-         textRenderer->getFontTypeName(textRenderer->getActiveFont()), activeSize,
+         textRenderer->getFontTypeName(wrapFace), activeSize,
          screenWidth, screenHeight, canvasScale, actualRatio, expectRatio,
          ratioOk ? "" : " SCALE_INVARIANT_BROKEN",
-         bookFont ? "" : " WRONG_FONT", lines.size());
+         bookFont ? "" : " WRONG_FONT", kBookWrapLimitXml, lines.size(), pages.size());
 
-    // 1a compares line breaks, not page boundaries, so every line lands on one
-    // page. 1a-2 adds the real vertical cap (book_page_1_window height 600).
     for (size_t i = 0; i < lines.size(); ++i) {
         // Tab separated so the harness can diff this against the oracle row by row.
         LOGI("wrapline\t%zu\t%zu\t%zu\t%.2f", i, lines[i].startChar,
              lines[i].endChar, lines[i].width);
     }
-
-    std::string page;
-    for (size_t i = 0; i < lines.size(); ++i) {
-        if (i > 0) page.push_back('\n');
-        page += lines[i].text;
-    }
-    pages.push_back(std::move(page));
 }
 
 void UIBookReader::update(float deltaTime) {
@@ -419,12 +453,12 @@ bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     }
 
     if (isInsidePrevButton(x, y)) {
-        if (currentPage > 0) currentPage--;
+        spread_ = std::max(0, spread_ - 2);
         return true;
     }
 
     if (isInsideNextButton(x, y)) {
-        if (currentPage + 1 < static_cast<int>(pages.size())) currentPage++;
+        if (spread_ + 2 < static_cast<int>(pages.size())) spread_ += 2;
         return true;
     }
 
@@ -442,10 +476,22 @@ void UIBookReader::render() {
 
     UIPanel::render();
 
-    // book_menu.xml has no title <text>: user2 is the body and
-    // book_page_1_num is the page number. The original therefore starts the
-    // body at the text rect (window y 45 + text y 16), not below a title band.
-    // bookTitle is kept for callers but not drawn.
+    // book_background.dds: one 1152x856 parchment centred on the normalized
+    // screen. UESP (Oblivion XML) says the UI is normalized to height 960 with
+    // a variable width and screen() returns that size, so on 1920x1200 the
+    // paper starts at (1536-1152)/2 = 192 design = 240 device. The window
+    // rects are text areas and are not painted; the empty right slot still
+    // sits on this paper. The left window (x45) intentionally overhangs the
+    // paper's left edge by 147 design, as the original does.
+    const glm::vec2 paper = getContentPosition();
+    const glm::vec2 paperSize = getContentSize();
+    UIDrawHelper::drawColoredQuad(
+        paper.x, paper.y, paperSize.x, paperSize.y,
+        glm::vec4(PlaceholderAssets::Colors::PARCHMENT_LIGHT.x,
+                  PlaceholderAssets::Colors::PARCHMENT_LIGHT.y,
+                  PlaceholderAssets::Colors::PARCHMENT_LIGHT.z, 0.98f),
+        screenWidth, screenHeight);
+
     renderBody();
     renderPageFooter();
 
@@ -455,81 +501,109 @@ void UIBookReader::render() {
 void UIBookReader::renderBody() {
     if (!textRenderer || pages.empty()) return;
 
-    const glm::vec2 cp = getContentPosition();
+    const float canvasScale = menuScale();
     const float top = getBodyTop();
-    const int page = std::clamp(currentPage, 0, static_cast<int>(pages.size()) - 1);
+    const int left = std::clamp(spread_, 0, static_cast<int>(pages.size()) - 1);
 
-    float y = top;
-    std::istringstream stream(pages[page]);
-    std::string line;
-    while (std::getline(stream, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        textRenderer->renderText(line, cp.x, y,
-            glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
-        y += LINE_H * menuScale();
+    // The face is set only here and restored afterwards; the wrap already used
+    // it explicitly, so the render thread's font churn cannot change either.
+    const FontType savedFont = textRenderer->getActiveFont();
+    const float savedMult = textRenderer->getFontSizeMultiplier();
+    textRenderer->setActiveFont(FontType::KingthingsRegular);
+    textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
+    textRenderer->setBookStrictGlyphs(true);
+
+    auto drawPage = [&](const std::string& pageText, float x) {
+        float y = top;
+        std::istringstream stream(pageText);
+        std::string line;
+        while (std::getline(stream, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            textRenderer->renderText(line, x, y,
+                glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
+            y += lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
+        }
+    };
+
+    const float baseX = getContentPosition().x;
+    drawPage(pages[left], baseX + kBookWindowX * canvasScale);
+    if (left + 1 < static_cast<int>(pages.size())) {
+        drawPage(pages[left + 1], baseX + kBookRightWindowX * canvasScale);
     }
+
+    textRenderer->setBookStrictGlyphs(false);
+    textRenderer->setFontSizeMultiplier(savedMult);
+    textRenderer->setActiveFont(savedFont);
 }
 
 void UIBookReader::renderPageFooter() {
     if (!textRenderer) return;
 
-    const glm::vec2 cp = getContentPosition();
-    const glm::vec2 cs = getContentSize();
-    const float footerY = cp.y + cs.y - 34.0f;
+    const float canvasScale = menuScale();
+    const float baseX = getContentPosition().x;
+    const float footerY = getContentPosition().y + kBookFooterYXml * canvasScale;
+    const FontType f = textRenderer->getActiveFont();
+    const glm::vec3 ink(PlaceholderAssets::Colors::BROWN_ACCENT);
 
-    const std::string label = std::to_string(currentPage + 1) + " / " +
-                              std::to_string(std::max<size_t>(1, pages.size()));
-    textRenderer->renderText(label, cp.x + cs.x * 0.5f - 24.0f, footerY,
-        glm::vec3(PlaceholderAssets::Colors::BROWN_ACCENT), 0.8f);
+    auto num = [&](int pageNo, float cx) {
+        const std::string label = std::to_string(pageNo);
+        const float w = textRenderer->getTextWidth(label, 0.8f, f);
+        textRenderer->renderText(label, cx - w * 0.5f, footerY, ink, 0.8f);
+    };
+    // num is <visible>&true</visible>: both slots show, even for a missing page.
+    num(spread_ + 1, baseX + kBookNum1X * canvasScale);
+    num(spread_ + 2, baseX + kBookNum2X * canvasScale);
 
-    const bool hasPrev = currentPage > 0;
-    const bool hasNext = currentPage + 1 < static_cast<int>(pages.size());
-
-    UIDrawHelper::drawColoredQuad(
-        cp.x, footerY - 6.0f, 90.0f, 30.0f,
-        glm::vec4(PlaceholderAssets::Colors::BROWN_ACCENT.x,
-                  PlaceholderAssets::Colors::BROWN_ACCENT.y,
-                  PlaceholderAssets::Colors::BROWN_ACCENT.z,
-                  hasPrev ? 0.85f : 0.25f),
-        screenWidth, screenHeight);
-    textRenderer->renderText("< Prev", cp.x + 12.0f, footerY,
-        glm::vec3(1.0f, 0.96f, 0.88f), 0.8f);
-
-    UIDrawHelper::drawColoredQuad(
-        cp.x + cs.x - 90.0f, footerY - 6.0f, 90.0f, 30.0f,
-        glm::vec4(PlaceholderAssets::Colors::BROWN_ACCENT.x,
-                  PlaceholderAssets::Colors::BROWN_ACCENT.y,
-                  PlaceholderAssets::Colors::BROWN_ACCENT.z,
-                  hasNext ? 0.85f : 0.25f),
-        screenWidth, screenHeight);
-    textRenderer->renderText("Next >", cp.x + cs.x - 78.0f, footerY,
-        glm::vec3(1.0f, 0.96f, 0.88f), 0.8f);
+    auto button = [&](const char* label, float x0, float w) {
+        UIDrawHelper::drawColoredQuad(
+            x0, footerY - 6.0f * canvasScale, w, kBookButtonH * canvasScale,
+            glm::vec4(ink.x, ink.y, ink.z, 0.85f), screenWidth, screenHeight);
+        const float tw = textRenderer->getTextWidth(label, 0.8f, f);
+        textRenderer->renderText(label, x0 + (w - tw) * 0.5f, footerY,
+            glm::vec3(1.0f, 0.96f, 0.88f), 0.8f);
+    };
+    // prev visible when _pagenum > 1; next when _pagenum+2 < pagecount.
+    if (spread_ > 0) {
+        button("< Prev", baseX + (kBookPrevRightXml - kBookButtonW) * canvasScale, kBookButtonW * canvasScale);
+    }
+    if (spread_ + 2 < static_cast<int>(pages.size())) {
+        button("Next >", baseX + kBookNextX * canvasScale, kBookButtonW * canvasScale);
+    }
 }
 
 float UIBookReader::getBodyTop() const {
     // book_page_1_text sits at <y>16</y> inside book_page_1_pane (y=0) inside
     // book_page_1_window (y=45), all in the menu canvas. With no title band the
     // body starts there, matching the original (61 virtual * menuScale).
-    return getContentPosition().y + 16.0f * menuScale();
+    return getContentPosition().y + 61.0f * menuScale();  // window y45 + text y16
 }
 
 float UIBookReader::menuScale() const {
+    // The XML coordinates are normalized canvas coordinates: the UI is scaled
+    // to height 960 with a variable width when the screen is wider than tall
+    // (UESP: Oblivion XML), otherwise to width 1280. This min() is exactly that
+    // normalized scale: on 1920x1200 it is 1200/960 = 1.25 (= H/960), not a
+    // 1.0 default. Every XML length is multiplied by this one value.
     return std::min(static_cast<float>(screenWidth) / kMenuCanvasWidth,
                     static_cast<float>(screenHeight) / kMenuCanvasHeight);
 }
 
 bool UIBookReader::isInsidePrevButton(float x, float y) const {
-    const glm::vec2 cp = getContentPosition();
-    const glm::vec2 cs = getContentSize();
-    const float footerY = cp.y + cs.y - 40.0f;
-    return x >= cp.x && x <= cp.x + 90.0f &&
-           y >= footerY && y <= footerY + 30.0f;
+    if (spread_ <= 0) return false;
+    const float canvasScale = menuScale();
+    const float baseX = getContentPosition().x;
+    const float y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
+    const float x1 = baseX + kBookPrevRightXml * canvasScale;
+    return x >= x1 - kBookButtonW * canvasScale && x <= x1 &&
+           y >= y0 && y <= y0 + kBookButtonH * canvasScale;
 }
 
 bool UIBookReader::isInsideNextButton(float x, float y) const {
-    const glm::vec2 cp = getContentPosition();
-    const glm::vec2 cs = getContentSize();
-    const float footerY = cp.y + cs.y - 40.0f;
-    return x >= cp.x + cs.x - 90.0f && x <= cp.x + cs.x &&
-           y >= footerY && y <= footerY + 30.0f;
+    if (spread_ + 2 >= static_cast<int>(pages.size())) return false;
+    const float canvasScale = menuScale();
+    const float baseX = getContentPosition().x;
+    const float y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
+    const float x0 = baseX + kBookNextX * canvasScale;
+    return x >= x0 && x <= x0 + kBookButtonW * canvasScale &&
+           y >= y0 && y <= y0 + kBookButtonH * canvasScale;
 }

@@ -115,8 +115,12 @@ def strip_markup(b):
             out.append("\n")
             out.append("\n")
         elif name == "hr":
+            # Forced page break: discard pending breaks, then start a new line
+            # (the app uses a \x01 sentinel; here a hard "\n" is equivalent for
+            # the line-break comparison).
             while out and out[-1] == "\n":
                 out.pop()
+            out.append("\n")
         i = close + 1
     return "".join(out).rstrip("\n")
 

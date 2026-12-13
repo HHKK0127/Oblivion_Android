@@ -69,13 +69,11 @@ public:
     // Uploads whatever requestFont deferred into the texture. Render thread only.
     void processPendingFontRequest();
     FontType getActiveFont() const { return activeFont; }
-    // Design size of the active face (the .fnt offset 0 value). Used to log and
-    // assert the book's fontScale, which depends on the face actually in use.
-    float getActiveFontSize() const {
-        return activeFont == FontType::Roboto
-                   ? 22.0f
-                   : oblivionFonts[static_cast<int>(activeFont)].fontSize;
+    // Design size of a face (the .fnt offset 0 value), or of the active face.
+    float getFontSize(FontType f) const {
+        return f == FontType::Roboto ? 22.0f : oblivionFonts[static_cast<int>(f)].fontSize;
     }
+    float getActiveFontSize() const { return getFontSize(activeFont); }
     const char* getFontTypeName(FontType type) const;
 
     // Selects the CJK face used for Japanese text. Off: SAIMOJI (default, all UI).

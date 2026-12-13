@@ -323,3 +323,126 @@ AF の欠け一覧に沿って、`IMG`（`src` 消費とサイズ）、`FONT`（
 - TextPage は 2 箇所で生成（`0x577B8C→0x577A10` 新規/強制、`0x57794B→0x5765B0` 高さ超過）。
   文字範囲フィールドは無い（TextLine/CharData の順序だけ）。
 - 陰性対照: `+0x14` 書き込みは全 16 件、TextPage 用は 5 件、加算は 1 件。`0x5772A0` の範囲は 0 件。
+
+---
+
+## 2026-12-13 — 裁定: 行高は face 表 35 に統一、1a-2 実装
+
+- 裁定 (a): 描画も改ページも **35**（`0xB12E08[font]={35,35,30,60,60}`）。`user7=32` は
+  #270 が解決するまで値を根拠にしない。`LINE_H` 定数を廃止し `lineHeightVirtual(FontType)` に。
+- 改ページ: 論理行（明示改行で始まる行）だけが高さを積む。`acc + 35 > 680`（厳密 >、加算前）
+  または直前の `<hr>` で新ページ。折返し行は積まない（AO）。
+- `<hr>` は `stripMarkup` が `\x01` sentinel を出し、`wrapText` が改ページとして扱う。
+  oracle も `<hr>` を改行 1 本に（line-break 比較のため）。35 冊の strip は一致。
+- 期待ページ数（680/35=19 行上限、hr の強制を除く）:
+  0x1C162 論理19 → 1、0x38B2F 論理1（長い単一段落）→ 1（溢れ）、0x8209A 論理39 → 3、
+  0x8DCCB 論理26 → 2、0x6BD47 論理13 → 1。
+- 次の計測で `pages=` を取り、oracle の理論ページ数と突合する。溢れは 0x38B2F で画素確認。
+
+---
+
+## 2026-12-13 — menu XML の紙と footer（一次資料）
+
+- `book_menu.xml`:
+  - `book_page_1_window` x45 y45 w510 **h600**（下端 645 design）。
+  - `book_page_1_text` x0 y16、wrapwidth 510、**wraplimit 680**（下端 741 design）。
+  - `book_page_2_pane` の height は **`<copy src="child(book_page_2_text)" trait="height"/>`**
+    ＝ pane は固定 600 ではなく**本文高**（最大 680）。page 1 pane は height 無し。
+  - **`book_page_1_num` x300 y765**、`book_page_2_num` x850 y765、`book_next` x600 y765。
+- **port の footer は誤り**: `cp.y + cs.y - 34` = 772 device（=617.6 design）。
+  原作は **765 design = 956 device**。**約 184 device 高い**。
+  19 行ページの本文下端（926）と重なる位置に footer がある。
+- 修正: `renderPageFooter` の y を `765 * menuScale` に。pane 高は XML どおり 600（背景）、
+  本文は 680 まで（pane 高は text 高）。clip の有無は AP レーンで census。
+
+---
+
+## 2026-12-13 — 見開き（2 スロット）の XML 確定
+
+- **page3 は無い**: `book_page_1_*` と `book_page_2_*` の 2 組だけ。3 ページ目以降は
+  同じ 2 スロットに index を流して差し替える（N 矩形を積まない）。
+- `book_page_2`: x600 y45 w510 h600。`book_page_2_text`: x0 y16 wrapwidth510 wraplimit680。
+  page1 と同じ。右ページにも 80 design の超過（600 window vs 680 text）がある。
+- **num は無条件 visible**: `book_page_1_num` / `book_page_2_num` とも `<visible>&true</visible>`。
+  値は `_pagenum+1` / `_pagenum+2`。1 ページの本でも右スロットに「2」が出る。
+- `book_next` visible = `_pagenum+2 < pagecount`（次の見開きがあるときだけ）。
+  `book_prev` visible = `_pagenum > 1`（最初の見開きでは隠れる）。
+- **`book_prev` にも `<clicksound>` = user8**（line 183）。next だけではない。
+  → user8 の書き手は prev/next 両方。#268 の前提は「両方」に更新。
+- page1 pane は height 無し（既定 600）。page2 pane は text の height を copy（追随）。
+- **port は単ページ表示**。2 スロット化が必要:
+  - display = pages[2k]（左 x45）と pages[2k+1]（右 x600、空なら空ページ）。
+  - num は左 300 / 右 850 に無条件で 2 つ。next は `2k+2 < pages.size()`、prev は `k>0`。
+  - ページ送りは ±2。panel は x45..1110（幅 1065 design）に広げる。
+  - paginate の pages はそのまま（各ページの文字列）。
+
+---
+
+## 2026-12-13 — 外部資料で screen() の実幅を確定（imozuru）
+
+- UESP *Oblivion XML*（`~/research/oblivion-book-menu/sources/uesp-xml.md:215`）:
+  「UI はネイティブ解像度で描かれず、screen が横長なら **height 960・幅可変**に正規化。
+  `screen()` の width/height は正規化後の値を返す」。
+- UESP *Operators*（`uesp-xml-operators.md:253`）: `screen` は正規化後の width/height を持つ。
+- 実機 1920x1200（横長）→ 正規化 **1536x960**。`book_background` x = (1536-1152)/2
+  = **192 design = 240 device**、y = (960-856)/2 = 52 design = 65 device。
+  紙 rect = x240..1680、y65..1135 device。
+- **左 window x45 design（56.25 device）は紙の左端 192 design より 147 design 外**。
+  原作の構図。直さず記録する。
+- port の `kMenuCanvasWidth=1280` は**スケール計算用の設計幅**。背景の中央寄せは
+  **正規化幅 = screenWidth/menuScale = 1536** を使う（device 式 `(screenW - 1152*scale)/2`）。
+- DDS の alpha bbox は未取得（`Textures\Menus\Book\book_background.dds`、BSA 未展開）。
+  XML の 1152x856 を設計寸法として使い、bbox は未確認として残す。
+- `_pagenum` の clamp は `max(0, min(v, upper))` の順（N=0 で upper=-2）。±2、初期 user6=0。
+
+---
+
+## 2026-12-13 — 親構造の確定: book_page_1_window は book_background の子
+
+- 自己閉じタグ対応のパーサで確認: `book_page_1_window` / `book_page_2` / `book_page_1_num` /
+  `book_next` / `book_prev` / `book_exit` はすべて **`image/book_background` の子**
+  （`</image>` は 276 行）。
+- したがって x45/600/300/850/553/600/765 は**紙基準**。左 window は紙の中にあり、
+  **張り出しは 0**。これまでの「147/242 device 外」は root 兄弟と誤読したもの。
+- 最新ログ（31_pages_racefixed_log）は `screen=1920x1200` / `canvasScale=1.2500`。
+  surface 1110 / s=1.15625 ではない（アプリの GL surface は 1200）。
+- 紙基準の device 期待値（s=1.25、paper 240/65 1440x1070）:
+  本文左 296 / 右 990 / 上端 141 / footer 1021、num 615/1302、prev 右 931、next 990。
+  19 行下端 = 141 + 665*1.25 = 972（紙 1135 の内側）。0x38B2F のインクは 1200（画面端）で切れる。
+- port を紙基準に修正: panel=紙（1152x856 中央）、getBodyTop=paperY+61、footer=paperY+765、
+  左右=paperX+45/600。**panel の枠線は 0**（XML に border trait 無し）。
+
+---
+
+## 2026-12-13 — 紙 bbox 実測 240/65/1680/1135、2 スロット、touch 欠落
+
+- **紙 bbox = x[240,1679] y[65,1134]**（実効 240..1680 / 65..1135 device）。
+  `png_paper_edges.py` の最長連続ランで、HUD のベージュ小物を除外。期待値（s=1.25、
+  正規化 1536×960）と一致。**surface は 1920×1200**（ログ・wm size・実測すべて）。
+- `book_page_1_window` は `book_background` の子（`</image>` 276 行）。座標は紙基準、
+  張り出し 0。panel=紙（1152×856 中央）に修正。
+- 2 スロット表示は動作: 左 p1「Second Seed」、右 p2「11th Mid Year」、右 num「2」、
+  Next 表示。sp1/sp2 は Frame カウンタ以外同一＝**next が効かない**。
+- **原因 = renderer が book に touch を配送していない**（`bookReaderUI->onTouch` 0 件）。
+  `Renderer::onTouchEvent` の GameConsole 分岐後に book visible の配送を追加。
+- AP: 原作は book 本文を clip しない（`clips`/`clipwindow` は scroll のみ、
+  600 window から 96 design はみ出す）。port の no-clip は原作準拠。
+  **D3DRS_SCISSORTESTENABLE=174**（178 は MINTESSELLATIONLEVEL）。
+- 証拠: `docs/evidence/pilot_1a/32_paper_2slot.md`。
+
+---
+
+## 2026-12-13 — 可視域とボタン座標
+
+- 実測の紙下端は **1134**（`png_paper_edges.py`）。nav bar に覆われず紙が見えている
+  ＝今回のスクショは **immersive**（1200 まで描画）。上 65 / 左 240 / 右 1679 も一致。
+- したがって下端の実測は有効（1135）。nav bar が出る run では「上端 65 + 1070」で算出し、
+  実測と混在させない。
+- インク終端: 紙が親 image なので、子の描画が親矩形で切られるなら 1135、無ければ
+  1110（nav bar）/1200（immersive）。AP census は scissor 無し（book ページ）。
+  port は no-clip（原作準拠）。紙より下は暗い世界に暗い文字で、画素では判別しにくい。
+- ボタン座標（すべて y765、紙基準）:
+  - `book_take` x50 / `book_prev` x=553-width / `book_next` x600 / `book_exit` x=1110-width。
+  - port の close ボタン（panel 右上）は原作の exit 位置（1110-w, 765）と別の拡張。
+  - 撮影時の「見覚えのない矩形」はこの port close と HUD（D/MAP/MAG/hotbar）。
+- 描画順は paper → body → footer（現行どおり）。
