@@ -585,6 +585,11 @@ void TextRenderer::appendMixedRun(const std::vector<unsigned int>& codepoints, f
 
         // Not in the original Latin atlas (Japanese, or a glyph the face lacks):
         // fall back to the bundled CJK face, sharing the Latin baseline.
+        // Book body keeps the original byte-indexed behaviour: a Latin or
+        // punctuation codepoint with no record advances 0 and draws nothing.
+        if (bookStrictGlyphs_ && !isCjkCodepoint(codepoint)) {
+            continue;
+        }
         if (const CjkGlyph* g = getCjkGlyph(codepoint)) {
             if (g->width > 0.0f && g->height > 0.0f) {
                 CjkBatch* batch = nullptr;
@@ -740,6 +745,11 @@ float TextRenderer::getTextWidth(const std::string& text, float scale, FontType 
             auto it = atlas.glyphs.find(codepoint);
             if (it != atlas.glyphs.end()) {
                 width += it->second.advance * fontScale;
+            } else if (bookStrictGlyphs_ && !isCjkCodepoint(codepoint)) {
+                // Book body: the original's byte-indexed table has an empty record
+                // here, so the advance is 0 (0x577120 returns record+0x24 == 0).
+                // Do not borrow the CJK advance for Latin/punctuation.
+                width += 0.0f;
             } else if (cjkFontReady_) {
                 width += getCjkAdvance(codepoint, cjkScale);
             } else {

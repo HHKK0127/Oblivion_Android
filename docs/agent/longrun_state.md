@@ -387,3 +387,28 @@
   fontSize は先頭 4B（22/28/35/55/57）。
 - `https://cs.uesp.net/wiki/Font` は **404**（外部にヘッダ仕様なし）。
 - **HEAD_before_this_commit**: `73d54510`（push は人間承認待ち）。
+
+---
+
+## 2026-12-13 — STOP 3: 行数差の真因は倍率（canvasScale）、missing glyph 説は否定
+
+- **裁定**: body の実効倍率は `fontSizeMultiplier_ = 1.000`（logcat）で、
+  app の fontScale は `0.85 * (28/22) * 1.0 = 1.0818`。oracle を missing=0/11 で
+  回すと全冊同数、mult=1.0 で **26/27 冊一致**（1.15 は 8/27）。→ missing glyph は
+  行数差の原因ではない（1a の見立てを否定）。
+- **根拠**: `.fnt` advance は設計キャンバス px（Kingthings 'A' ink 27px/em28、
+  Tahoma 18px/em22）。実機 screen=1920x1200、`canvasScale=min(1920/1280,1200/960)=1.25`。
+  原寸の画面再現は **fontScale == canvasScale == 1.25**（画面 em 35px、ページ幅 637.5px）。
+  修正前は 30.3px で 13% 小 → 行が少ない（0x1C162 152 vs 173）。
+- **実装**: `bodyScale = canvasScale*22/28/mult`（wrap/draw 共通の `bodyScale_`）、
+  `LINE_H * menuScale()` = 40 screen px、book のみ `setBookStrictGlyphs` で
+  空 glyph 0 幅・非描画（0x577120、CJK は従来）。
+- **title**: `book_menu.xml` に題名 text 無し（user2=本文、book_page_1_num=頁番号）。
+  port `bookTitle` は拡張。本文上端は原作 76.25 screen px、port 100.25。比較は y<110 除外。
+  詳細: `docs/evidence/pilot_1a/25_title_scale_body_top.md`。
+- **Alyssa 0x8209A**: DESC 2950B は実在（ASCII、Rust CLI で確認）。ARMO commit は BOOK 非接触。
+  `book_reader.cpp::getBookDescription` に一時 diag（edid/full/desc/modl/teaches + 重複列挙）。
+- **user8**: #268 で起票（#263 は既存の別チケット）。
+- **状態**: 未 commit（text_renderer.h/.cpp, ui_book_reader.*, book_reader.cpp,
+  oracle_wrap.py, evidence 25, runbook, この節）。HEAD=`d23c946a`。
+- **次**: ビルド → ESM 完了待ち → 35 冊 + 0xC7B33 2 回読み + bookdesc。oracle(fontScale=1.25) と突合。

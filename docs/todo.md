@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 2b44c392b6c05aca94eca5addb29df433450a459 -->
+<!-- hash: c5a37514eab33c5f0b686f70d4ce80be94cb7d51 -->
 
 ## todo
 
@@ -132,10 +132,12 @@
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
 - [ ] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
+- [ ] `      #269` 【方針・低】未対応 BSA 拡張子（.lip / .lod / .kf）を黙って無視しない
 
 ## in_progress
 
 - [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
+  > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 
 ## done
 

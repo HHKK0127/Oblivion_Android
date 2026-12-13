@@ -5,6 +5,8 @@
 #include <android/log.h>
 #include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <cstdio>
 #include <sstream>
 
 #ifndef LOG_TAG
@@ -15,6 +17,30 @@
 #endif
 
 namespace {
+
+// Temporary stage-0 diagnostic: first n codepoints as %04X, space separated.
+std::string hexCps(const std::string& s, size_t n = 40) {
+    std::string out;
+    char buf[8];
+    size_t k = 0;
+    for (size_t i = 0; i < s.size() && k < n; ) {
+        const unsigned char c = static_cast<unsigned char>(s[i]);
+        unsigned int cp = c;
+        size_t len = 1;
+        if ((c & 0xE0) == 0xC0) { cp = c & 0x1F; len = 2; }
+        else if ((c & 0xF0) == 0xE0) { cp = c & 0x0F; len = 3; }
+        else if ((c & 0xF8) == 0xF0) { cp = c & 0x07; len = 4; }
+        for (size_t j = 1; j < len && i + j < s.size(); ++j) {
+            cp = (cp << 6) | (static_cast<unsigned char>(s[i + j]) & 0x3F);
+        }
+        std::snprintf(buf, sizeof(buf), "%04X", cp);
+        if (!out.empty()) out += ' ';
+        out += buf;
+        ++k;
+        i += len;
+    }
+    return out;
+}
 
 // book_menu.xml geometry. XML lengths live in the 1280x960 menu canvas, so the
 // drawn size is the XML value times min(screenW/1280, screenH/960).
@@ -237,6 +263,34 @@ void UIBookReader::openBook(const std::string& title, const std::string& body) {
     bookTitle = title;
     currentPage = 0;
 
+    // book_menu.xml:107 sets the body font from BookMenu.user5, which is 1
+    // (1-based: 1 = Kingthings_Regular, menu_ui_builder.cpp:44-63). The port's
+    // active font is whatever the previous UI left behind, so set it here and
+    // restore it in closeBook(). fontSize (28) and space (f12=11) then come
+    // from kingthings_regular.fnt itself.
+    if (textRenderer) {
+        // Save the pre-book font and multiplier once per open session, but always
+        // re-assert the book face: opening from the console leaves the console's
+        // font active, and skipping the set here made later books wrap with Tahoma.
+        if (!previousFontSaved_) {
+            previousFont_ = textRenderer->getActiveFont();
+            previousFontSaved_ = true;
+        }
+        textRenderer->setActiveFont(FontType::KingthingsRegular);
+        // The global readability multiplier is a fixed look (default 1.15, only a
+        // debug console command changes it), not a persisted user setting. Pin it
+        // for the book so the layout is deterministic even if the title screen
+        // left the global value at 1.0.
+        if (!previousMultiplierSaved_) {
+            previousMultiplier_ = textRenderer->getFontSizeMultiplier();
+            previousMultiplierSaved_ = true;
+        }
+        textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
+        // Book body only: a glyph the face lacks advances 0 and draws nothing,
+        // matching the original's byte-indexed table (0x577120).
+        textRenderer->setBookStrictGlyphs(true);
+    }
+
     // Take the book window's geometry from book_menu.xml instead of leaving the
     // panel at UIPanel's 100x100 default. The window is a plain rect: no title
     // bar, no content margin, so the text content is the window itself.
@@ -248,7 +302,12 @@ void UIBookReader::openBook(const std::string& title, const std::string& body) {
     LOGI("book window: x=%.1f y=%.1f w=%.1f h=%.1f scale=%.4f",
          getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale);
 
-    paginate(stripMarkup(body));
+    const std::string stripped = stripMarkup(body);
+    LOGI("bookraw: bytes=%zu cps=%zu head=%s",
+         body.size(), utf8Offsets(body).size(), hexCps(body).c_str());
+    LOGI("bookstrip: bytes=%zu cps=%zu head=%s",
+         stripped.size(), utf8Offsets(stripped).size(), hexCps(stripped).c_str());
+    paginate(stripped);
     setVisible(true);
     if (textRenderer) textRenderer->setBookStyle(true);
 }
@@ -259,6 +318,15 @@ void UIBookReader::closeBook() {
     bookTitle.clear();
     currentPage = 0;
     if (textRenderer) textRenderer->setBookStyle(false);
+    if (textRenderer && previousFontSaved_) {
+        textRenderer->setActiveFont(previousFont_);
+        textRenderer->setBookStrictGlyphs(false);
+        previousFontSaved_ = false;
+    }
+    if (textRenderer && previousMultiplierSaved_) {
+        textRenderer->setFontSizeMultiplier(previousMultiplier_);
+        previousMultiplierSaved_ = false;
+    }
     if (onClose) onClose();
 }
 
@@ -273,7 +341,13 @@ void UIBookReader::paginate(const std::string& body) {
     // value supplied by the menu evaluator.
     const float canvasScale = menuScale();
     const float bodyWidth = kBookPageWidthXml * canvasScale;
-    const float bodyScale = 0.85f;  // must match renderBody's renderText scale
+    // The .fnt advances are design-canvas pixels: Kingthings 'A' has a 27 px ink
+    // box at fontSize 28, Tahoma 'A' 18 px at 22. The page width above is
+    // scaled by canvasScale, so the body must draw at exactly that scale too:
+    //   advance_screen = raw_advance * fontScale,  fontScale = canvasScale * mult.
+    // bodyScale_ is that target; the renderer applies the (pinned) global
+    // multiplier, so wrap and draw share the same bodyScale_ and the same mult.
+    bodyScale_ = canvasScale * (22.0f / kBookFontSize);
 
     // A zero width would loop forever in wrapText; say why the page is unbroken so
     // the next run does not have to rediscover it.
@@ -292,13 +366,28 @@ void UIBookReader::paginate(const std::string& body) {
     textRenderer->setBookStyle(true);
 
     const std::vector<WrappedLine> lines =
-        wrapText(body, bodyWidth, textRenderer, bodyScale);
+        wrapText(body, bodyWidth, textRenderer, bodyScale_);
 
-    LOGI("paginate: bodyChars=%zu bodyWidth=%.2f scale=%.2f font=%s "
-         "screen=%dx%d canvasScale=%.4f linesPerPage=unlimited lines=%zu",
-         bodyChars, bodyWidth, bodyScale,
-         textRenderer->getFontTypeName(textRenderer->getActiveFont()),
-         screenWidth, screenHeight, canvasScale, lines.size());
+    // Wrap and draw must use one scale. The port lays the book out as the
+    // original (raw advance vs a 510-unit page) scaled by the global readability
+    // multiplier, so the invariant is fontScale / bodyWidth == mult / 510. Use
+    // the size of the face actually active and log it, so a wrong face cannot
+    // hide behind a healthy-looking scale.
+    const float mult = textRenderer->getFontSizeMultiplier();
+    const float activeSize = textRenderer->getActiveFontSize();
+    const float effFontScale = bodyScale_ * (activeSize / 22.0f) * mult;
+    const bool bookFont = textRenderer->getActiveFont() == FontType::KingthingsRegular;
+    const float expectRatio = mult / kBookPageWidthXml;
+    const float actualRatio = bodyWidth > 0.0f ? effFontScale / bodyWidth : 0.0f;
+    const bool ratioOk = std::fabs(actualRatio - expectRatio) <= 1e-6f;
+    LOGI("paginate: bodyChars=%zu bodyWidth=%.2f scale=%.4f fontScale=%.4f font=%s "
+         "fontSize=%.1f screen=%dx%d canvasScale=%.4f ratio=%.8f expect=%.8f%s%s "
+         "linesPerPage=unlimited lines=%zu",
+         bodyChars, bodyWidth, bodyScale_, effFontScale,
+         textRenderer->getFontTypeName(textRenderer->getActiveFont()), activeSize,
+         screenWidth, screenHeight, canvasScale, actualRatio, expectRatio,
+         ratioOk ? "" : " SCALE_INVARIANT_BROKEN",
+         bookFont ? "" : " WRONG_FONT", lines.size());
 
     // 1a compares line breaks, not page boundaries, so every line lands on one
     // page. 1a-2 adds the real vertical cap (book_page_1_window height 600).
@@ -353,29 +442,15 @@ void UIBookReader::render() {
 
     UIPanel::render();
 
-    renderTitle();
+    // book_menu.xml has no title <text>: user2 is the body and
+    // book_page_1_num is the page number. The original therefore starts the
+    // body at the text rect (window y 45 + text y 16), not below a title band.
+    // bookTitle is kept for callers but not drawn.
     renderBody();
     renderPageFooter();
 
     if (depthTestEnabled) glEnable(GL_DEPTH_TEST);
 }
-
-void UIBookReader::renderTitle() {
-    if (!textRenderer) return;
-
-    const glm::vec2 cp = getContentPosition();
-    const float bodyWidth = getBodyWidth();
-
-    textRenderer->renderText(bookTitle, cp.x, cp.y,
-        glm::vec3(PlaceholderAssets::Colors::BROWN_ACCENT), 1.15f);
-
-    // Rule under the title
-    UIDrawHelper::drawColoredQuad(
-        cp.x, cp.y + 30.0f, bodyWidth, 1.5f,
-        glm::vec4(PlaceholderAssets::Colors::BROWN_ACCENT.x,
-                  PlaceholderAssets::Colors::BROWN_ACCENT.y,
-                  PlaceholderAssets::Colors::BROWN_ACCENT.z, 0.6f),
-        screenWidth, screenHeight);}
 
 void UIBookReader::renderBody() {
     if (!textRenderer || pages.empty()) return;
@@ -390,8 +465,8 @@ void UIBookReader::renderBody() {
     while (std::getline(stream, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
         textRenderer->renderText(line, cp.x, y,
-            glm::vec3(0.12f, 0.09f, 0.06f), 0.85f);
-        y += LINE_H;
+            glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
+        y += LINE_H * menuScale();
     }
 }
 
@@ -432,16 +507,15 @@ void UIBookReader::renderPageFooter() {
 }
 
 float UIBookReader::getBodyTop() const {
-    return getContentPosition().y + 44.0f;
+    // book_page_1_text sits at <y>16</y> inside book_page_1_pane (y=0) inside
+    // book_page_1_window (y=45), all in the menu canvas. With no title band the
+    // body starts there, matching the original (61 virtual * menuScale).
+    return getContentPosition().y + 16.0f * menuScale();
 }
 
 float UIBookReader::menuScale() const {
     return std::min(static_cast<float>(screenWidth) / kMenuCanvasWidth,
                     static_cast<float>(screenHeight) / kMenuCanvasHeight);
-}
-
-float UIBookReader::getBodyWidth() const {
-    return getContentSize().x;
 }
 
 bool UIBookReader::isInsidePrevButton(float x, float y) const {

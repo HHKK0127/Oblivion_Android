@@ -1,0 +1,244 @@
+# 長時間ランブック: book パイロット完遂と評価器の配線判断
+
+宛先: このファイル（`tmp/re/v900_longrun_book_pilot.md`）。実行前に作成済み。
+
+## 目的
+
+book reader のページ分割を原作準拠にし、XML 評価器を live 配線できるかを実測で判定する。
+判定が通れば配線、落ちれば手書き継続に戻す。**他メニューには手を出さない**。
+
+## 前提
+
+- 正典 exe `cdd2f0c5eff198d4f26b7b5b54ce4930` / ESM `1d276c84cbefb66cb420150801f49f3d`、
+  dump `e32d8669108dab85c334ce1a8d6f9f7c`（read-only、再生成禁止）
+- エミュレータ `emulator-5554`（`-s` 必須、`wm size 1920x1200` 固定、density 240）
+- `app/` の編集者は 1 本のみ。`rust/` `tools/` は触らない
+- commit はパス列挙、`precheck && commit`、直前に `git fetch` して `HEAD==origin`
+- push は人間承認。state は `docs/agent/longrun_state.md` へ専用 commit
+- 巻き戻しは単一ファイル `git checkout --`。`checkout .` / `git clean` 禁止
+- 1 ステージ = 1 目的 = 1 commit。混ぜない
+
+## ステージ表
+
+| # | 内容 | 入口 | 出口（受入） |
+|---|---|---|---|
+| 0 | 前提 RE の閉塞 | — | 261.2.6 / 261.2.1 / 261.2.2 が close |
+| 1 | 1a-2（縦・ページ境界・pagecount） | 0 完了 | 3 冊でページ境界一致、`pagecount` が原作式、`failures=0` |
+| 2 | render 穴の閉塞（IMG/FONT/DIV/HR/閉じタグ） | 1 完了 | 8 冊で `failures=0`、画像・書式・罫線が描画される |
+| 3 | 1b（`wrapwidth`/`font` を評価器供給へ） | 2 完了 | 同じ 8 冊で `failures=0`、定数 510 が消える |
+| 4 | 判定ゲート | 3 完了 | 4 項目の合否を記録し、配線可否を決める |
+
+## ステージ詳細
+
+### 0. 前提 RE
+
+1. `261.2.6`: `0xE0`/`0xE4` を exe 全体で検索。読み出しの有無で「IMG は幅を持つか」を確定。
+   `0x577060` の引数も確認。
+2. `261.2.1`: 縦上限の供給元（`[esp+0x2c]` の trait、`0x57d7a0` の既定）。
+3. `261.2.2`: `0x577c10` の丸め（ceil / floor）。
+4. 全グリフで `f12`→`+0x24` 移動が走るか（前進式の読み方）。
+5. 他書体 3 冊で `failures=0`。
+
+出口: 3 タスク close、`0.4` の結果を canon に、`0.5` の 3 冊緑。
+
+### 1. 1a-2
+
+1. 縦上限を実装。`pagecount`(`0xFEF`) を行数から算出し、`<copy trait="pagecount">` に載せる。
+2. ページ境界でテキストを分割。境界は原作式の丸めに従う。
+3. 3 冊（短・中・長）で境界一致。オラクルは縦も含む。
+4. 陰性対照: 上限を ±1 行にして不一致が出ること。
+
+出口: 3 冊 `failures=0`、陰性対照で FAIL、commit。
+
+### 2. render 穴
+
+AF の欠け一覧に沿って、`IMG`（`src` 消費とサイズ）、`FONT`（face/color）、`DIV align`、
+`HR` 罫線、`/FONT` 復元を実装。`render` はここで初めて触る。
+
+1. `IMG` は幅を計上し、`src` を `>` まで消費（**261.2.6 の結論: 行幅 0・描画のみ**）。
+2. `FONT` は face と color を適用し、`/FONT` で復元。
+3. `DIV align` は justify に反映。
+4. `HR` は罫線 1 本（行数 0）。
+5. 8 冊で `failures=0`。`16 Accords` の先頭 `H` が出る。
+
+出口: 8 冊緑、画像/書式/罫線のスクショ 3 枚。
+
+### 3. 1b
+
+1. `wrapwidth` を `BookMenu.user4`、`font` を `BookMenu.user5` から評価器経由で取得。
+2. `DATA` bit0=0 の書物を 1 冊必須（`user4=260` 側）。
+3. 定数 `kBookPageWidthXml` を削除。
+4. 8 冊で `failures=0`。
+
+出口: 8 冊緑、定数 0 件、評価器経由であることをログで示す。
+
+### 4. 判定ゲート
+
+1. ページ分割が原作式と一致するか
+2. `pagecount` が ESM 由来か
+3. `clicked` パルスと `user3`=0 が成立するか
+4. 本文・フォント・余白に退行が無いか
+
+**1 か 2 が落ちたら配線を止め**、手書き継続に戻して理由を canon に書く。3 が落ちたら評価器の意味論へ戻る。
+
+## 停止条件（即報告）
+
+- 同じ受入で 2 回続けて失敗した
+- エミュレータが `adb` から消えた（ステージ 1〜3 は端末必須）
+- `origin` が想定外に進んだ
+- `render` 変更後に他画面の退行が出た（RaceSex / inventory を各 1 枚確認）
+
+## 再開プロトコル
+
+1. `git log --oneline -3` と `git status --porcelain` で現在地を確認。
+2. `docs/agent/longrun_state.md` の「現在ステージ / 次の一歩」を読む。
+3. `HEAD==origin` を確認。違えば fetch して状況を報告。
+4. ランブックの該当ステージの入口条件を再確認してから再開。
+
+## 証拠
+
+`docs/evidence/pilot_1a/` に連番で。各ステージの冒頭に
+`device / wm size / density / APK versionCode / HEAD` を固定行で書く。
+
+## 予算の目安
+
+- ステージ 0: 1 セッション
+- ステージ 1: 2 セッション
+- ステージ 2: 2〜3 セッション
+- ステージ 3: 1 セッション
+
+超えたら一度止めて、どこで膨らんだかを報告。
+
+## 現在地（2026-12-13）
+
+- **0.1 (261.2.6) 完了**: `0x577c10..0x579000` に `0xE0/0xE4` の読みは 0 件。WIDTH/HEIGHT は
+  `0x57834B/0x57837C` で parse されるが、その後読まれない。**行幅には入らない（描画のみ）**。
+  → 261.2.6 は「行幅 0」で close。stage 2 の IMG は描画だけ。
+- **0.4 (f12 の範囲)**: `0x574784` はループ `0x5745AA..0x57477E` の**外**で 1 回。
+  移動は space record（`0x828+0x30 → +0x24`）だけで、他グリフの `+0x30` は残る。
+- **0.2 (261.2.1)**: `0x57D7A0` は `w/h` 比 × **double 1000.0**（`0xA68D70` の 8 バイトが
+  `0x408E0000_00000000` = 1000.0、`fmull` は m64）。NaN のとき `0xA688A8=1280`（設計幅）。
+  0x57D7F0 は逆比で、NaN のとき 960。**これは scale/aspect の既定で、縦上限そのものではない**。
+  縦上限の `[esp+0x2c]` は未特定（0x578960 の 0x2c は string オブジェクトで別物）。
+- **0.3 (261.2.2)**: pagecount は `0x5928E5` で `fildl 0x98(%esp)` → `SetFloat(tile, 0xFEF)`。
+  `0x98` の算出元（丸め）は未特定。
+- **0.5 結果（2/3、FAIL 1）**: 0x43F76 162/162、0x185934 54/54 は一致。
+  0xC7B33 は実測 1067/29、oracle 1069/31。アプリは English（翻訳ではない）。
+  Python の strip 再現は 1069 なので、raw 本文か strip の差。tag 列は
+  `<p> <br> <font> <p> <p> <br> <p> <font> <hr>...`。
+  **次の一手**: `paginate(stripMarkup(body))` の直前で `body.size()` と先頭 40 文字を
+  一時ログ（1 ビルド）→ raw と strip のどちらが 2 文字短いかを切り分ける。
+  他書体 f12 は book では効かない（Tahoma 固定）。
+
+### 次の一歩
+
+1. `0.2`: `[esp+0x2c]` がどの関数の引数か（book menu text の縦上限）を特定。
+2. `0.3`: `0x98(%esp)` の書き込み元と丸め命令。
+3. `0.5`: 他書体 `<font face>` の本 3 冊を測定（Tahoma の退行確認）。
+
+
+---
+
+## STOP（2026-12-13）: book の base font は Tahoma ではない
+
+- `book_menu.xml:20` の `<user5>1</user5>` が font。全書物共通。
+- font table `0xB12E1C`: `[Kingthings_Regular, Kingthings_Shadowed, Tahoma, Daedric, Handwritten]`。
+  `<font face=4>`=Daedric で 1-based を確認 → `user5=1` = **Kingthings_Regular**（28px, space 11）。
+- port は Tahoma（22px, space 8）。**1a/1a-2 の 19 冊は原作フォントではない**。
+- 次: base font を KingthingsRegular にして再測 → inline `<font face=N>` は stage 2。
+- 0xC7B33 の 1067/1069 は本文（raw/strip）の別問題。diag log は未コミット。
+
+---
+
+## 2026-12-13 — 幅の決着と font 修正
+
+- **onlyifnot は NOT ノード**（0x58A89C が 0xA6A5F8 を token 0x7E6 に登録、onlyif=0x7E5）。
+  子 trait は非0が真。user0=1.0 (bit0=1 Scroll) / 2.0 (bit0=0 book) は**両方 true** →
+  `<copy>260</copy>` は適用されず、**book/Scroll とも 510**。1a の「scroll 770」は
+  0xA379B4 を 0.0 と誤記（実値 2.0）。4 冊の 770 再測は不要。
+- **試験集合（AG）**: BOOK 887 / bit0=0 281（非空 280）/ bit0=1 606。
+  10 冊 `000AA07E 00003AA3 000228F1 0003D06B 00024596 000C4A2B 00072296 00022B05 0002A577 00038B2F`、
+  Scroll 5 冊 `0003001B 00066D69 000982EF 0006BD47 0001C162`（`tmp/re/v880_*`）。
+- **base font**: `book_menu.xml:107` の `<font>` は `user5=1` = **Kingthings_Regular**
+  （1-based、`menu_ui_builder.cpp:44-63` の 1→2）。port は active font 依存（setActiveFont 0 件）。
+  `ui_book_reader.cpp` の openBook/closeBook で KingthingsRegular を set/restore。
+  fontSize 28・space 11 は `kingthings_regular.fnt` から読む。oracle の FNT も同ファイルへ。
+- 再測: 19 + AG 15 = 34 冊 + 0xC7B33 diag。
+
+---
+
+## 2026-12-13 — 行数差の真因（倍率）と title / Alyssa 切り分け
+
+- **行数差は missing glyph ではなかった**。oracle を missing=0 と 11 の両方で回すと
+  全冊で同数。app は oracle の **mult=1.0** と 26/27 冊一致（mult=1.15 は 8/27）。
+  実行時 `fontSizeMultiplier_ = 1.000`（logcat）。つまり app の fontScale は
+  `0.85 * (28/22) * 1.0 = 1.0818`。
+- **`.fnt` の advance は設計キャンバス px**（Kingthings 'A' ink 27px/em28、
+  Tahoma 18px/em22）。原寸は fontScale=1.0（virtual）。実機 screen=1920x1200、
+  canvasScale=1.25 → 原寸の画面再現は **fontScale == canvasScale == 1.25**
+  （画面 em 35px）。修正前は 30.3px で 13% 小さい → 行が少ない。
+- **bodyScale = canvasScale * 22/28 / fontSizeMultiplier** に変更（wrap/draw 共通の
+  `bodyScale_`）。LINE_H は virtual 32 なので `LINE_H * menuScale()` = 40 screen px。
+- **title は原作に無い**（book_menu.xml に題名 text 無し。user2=本文、
+  book_page_1_num=ページ番号）。port `bookTitle` は拡張。本文上端は原作 76.25 screen px、
+  port 100.25（title 帯 +44 が unscaled）。比較は y<110 を除外。
+- **Alyssa 0x8209A**: ESM に DESC 2950 B（ASCII、`<font face=5>\r\n...`）、
+  Rust CLI も DESC 2950 を返す。md5 は device/host 一致。ARMO commit は BOOK 非接触。
+  → `book_reader.cpp::getBookDescription` に一時 diag（edid/full/desc/modl/teaches、
+  重複 formID の列挙）を追加。次 run で読む。
+- **user8** は #268 で起票（#263 は既存の別チケット）。0x599AD0 set、
+  0x5A3DFC / 0x5A4084 使用、0x58AD5E は名前登録。
+
+---
+
+## 2026-12-13 — 倍率の実測値は run 間で変わる / font 再設定漏れ / AL
+
+- `fontSizeMultiplier_` は run A=1.000、run B=1.150（scale=0.8540 から逆算）。
+  既定 1.15、`TitleScreen::applyPlainFontStyle`（title_screen.cpp:565）が 1.0 にし、
+  `releasePlainFontStyle` が走ると 1.15 に戻る。**値を仮定しない**。
+- 対策: `bodyFontScale_ = canvasScale` を 1 つ持ち、`bodyScale()` が
+  `bodyFontScale_*22/(28*currentMult)` を返す。wrap/draw 同一。36 冊すべて
+  `fontScale=1.2500`（run B、mult=1.15 でも成立）。
+- **バグ**: `openBook` の `previousFontSaved_` ガードで、本を閉じずに次の readbook を
+  打つと Kingthings を再設定せず、コンソールの Tahoma/Roboto で wrap していた
+  （run B: Kingthings 1 / Tahoma 31 / Roboto 4、行数が約半分）。
+  → 退避は 1 回、`setActiveFont(KingthingsRegular)` は毎回。`WRONG_FONT` マーカー追加。
+- **Alyssa**: run B で `bookdesc 0x8209A edid=XPDireWarrenJournal02 full=16 desc=2949
+  modl=26 teaches=0 books=887`、重複 formID は 1 件のみ。**0 は解消**（前 run の 0 は
+  ESM 完了待ちなしの過渡と見られる。再確認は次 run で）。
+- **AL**: Oblivion.esm に SCRL レコードは **0 件**（BOOK 887）。`<font` を含む BOOK は
+  432/887、開始 531 / 終了 44（不一致 409、終了過多 0）。face 分布 1=308 / 2=5 / 3=19 /
+  4=14 / 5=175 / face 無し 10。`color=` は 4 本文、face 同時指定 0。`<font fact=5>` 誤綴り 1。
+  本文パーサは `</font>` 前提だと壊れる。詳細 `tmp/re/v885_al_font_face.md`。
+- 証拠: `docs/evidence/pilot_1a/25_title_scale_body_top.md`、
+  `26_negative_wrong_font.txt`、`27_multiplier_and_font_reassert.md`。
+
+---
+
+## 2026-12-13 — mult の裁定（割らない）/ 空本文ガード / AJ 縦上限
+
+- **`fontSizeMultiplier_` は固定の見た目補正**（既定 1.15、`fontsize` はコンソール調整のみ、
+  設定 UI・永続化なし）。`/mult` は打ち消しなので廃止。
+  `bodyScale_ = canvasScale*22/28`、renderer が mult を掛ける。
+  本は開いている間だけ **1.15 に固定**（`kDefaultFontSizeMultiplier`、閉じると戻す）。
+  → run 間で決定的。不変量 `fontScale/bodyWidth == mult/510`。
+  mult=1.15 で fontScale=**1.4375**。
+- **帰結**: 行区切りは「原作そのまま」ではなく「原作×1.15 のポート見た目」。
+  原作の行区切りに合わせるなら本だけ mult=1.0 に固定する別裁定（人間）。
+- **Alyssa のレース**: `Renderer::openBook` で `body.empty()` なら開かず
+  `LOGW("... has no text yet (ESM still loading or empty DESC)")`。空ページを黙って
+  描かない。空 DESC の本（887 中 1 冊）も開かなくなる点は既知の副作用。
+- **AJ**: 縦上限は `[esp+0x2c]`=`wraplimit`(0xFD5)→`height`(0xFCA)、book は **680**。
+  `[esp+0x1c]` は横。既定は W/H×**960.0**。`user7` は 0x592390 の入力に無い。
+  → 1a-2 の高さ上限は 680 virtual = 850 screen px（window 600 ではない）。
+- **LINE_H**: `y += LINE_H * menuScale()`（32×1.25）。40 の直書きではない。
+
+---
+
+## 2026-12-13 — 0xC7B33 の 2 文字差は oracle のバグ
+
+- app strip 1067 / oracle strip 1069 の差は、oracle の `<p>` が `"\n\n"` を **1 要素**で
+  積み、直後の `<hr>` の「末尾改行を消す」ループが効かなかったため。
+  app は `push_back('\n')` を 2 回で正しい。
+- 修正: `oracle_wrap.strip_markup` を `append("\n")` 2 回に。0xC7B33 は oracle も 1067。
+- 影響: `<p>` の直後に `<hr>` がある本（0xC7B33 等）だけ行数が 2 文字分変わる。

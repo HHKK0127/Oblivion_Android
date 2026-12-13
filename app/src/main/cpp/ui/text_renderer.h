@@ -69,6 +69,13 @@ public:
     // Uploads whatever requestFont deferred into the texture. Render thread only.
     void processPendingFontRequest();
     FontType getActiveFont() const { return activeFont; }
+    // Design size of the active face (the .fnt offset 0 value). Used to log and
+    // assert the book's fontScale, which depends on the face actually in use.
+    float getActiveFontSize() const {
+        return activeFont == FontType::Roboto
+                   ? 22.0f
+                   : oblivionFonts[static_cast<int>(activeFont)].fontSize;
+    }
     const char* getFontTypeName(FontType type) const;
 
     // Selects the CJK face used for Japanese text. Off: SAIMOJI (default, all UI).
@@ -88,8 +95,19 @@ public:
     float getFontAlphaCurveHi() const { return fontAlphaHi_; }
 
     // Uniform size multiplier for Oblivion fonts (1.0 = atlas design size).
+    // This is a fixed look value, not a persisted user setting: the title screen
+    // temporarily lowers it to 1.0 and a debug `fontsize` console command can
+    // override it. The book pins it to this default so its layout is deterministic.
+    static constexpr float kDefaultFontSizeMultiplier = 1.15f;
     void setFontSizeMultiplier(float mult);
     float getFontSizeMultiplier() const { return fontSizeMultiplier_; }
+
+    // Book body only. The original indexes the .fnt glyph table by byte, and a
+    // missing record advances 0 and draws nothing (0x577120 returns
+    // record+0x24 == 0). With this on, a codepoint the Latin face lacks advances
+    // 0 in both getTextWidth and the draw path instead of borrowing the CJK
+    // advance; CJK codepoints still use the bundled CJK face. Off elsewhere.
+    void setBookStrictGlyphs(bool on) { bookStrictGlyphs_ = on; }
 
     // Dark outline drawn behind Oblivion glyphs. The decorative original faces are
     // thin, soft and light, so over bright terrain they wash out; a dark ring keeps
@@ -248,7 +266,14 @@ private:
     float fontAlphaLo_ = 0.30f;
     float fontAlphaHi_ = 0.72f;
     bool fontAlphaCurveEnabled_ = true;
-    float fontSizeMultiplier_ = 1.15f;
+    // 1.15 is the startup/global value. TitleScreen::applyPlainFontStyle() sets
+    // it to 1.0 when the title screen appears (title_screen.cpp:565) and only
+    // restores it if releasePlainFontStyle() runs; in the measured session the
+    // restore was not logged, so the runtime value is 1.0. Do not assume either
+    // value: the book pins kDefaultFontSizeMultiplier for its duration.
+    float fontSizeMultiplier_ = kDefaultFontSizeMultiplier;
+    // Set only by the book reader; see setBookStrictGlyphs.
+    bool bookStrictGlyphs_ = false;
 
     // Oblivion outline tuning (see setFontOutlineEnabled).
     bool fontOutlineEnabled_ = true;
@@ -289,5 +314,8 @@ private:
                                            std::map<unsigned int, CjkGlyph>& cache);
         // Advance width without rasterizing; safe on the const getTextWidth path.
         float getCjkAdvance(unsigned int codepoint, float scale) const;
+        // CJK/Japanese codepoints keep the bundled CJK fallback; everything below
+        // this range (Latin, punctuation) is "missing" for a byte-indexed face.
+        static bool isCjkCodepoint(unsigned int codepoint) { return codepoint >= 0x2E80u; }
         GLuint createCjkAtlasTexture();
     };

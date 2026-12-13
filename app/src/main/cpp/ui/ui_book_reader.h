@@ -46,6 +46,10 @@ public:
 
 private:
     TextRenderer* textRenderer = nullptr;
+    // The book body uses BookMenu.user5 (1-based font 1 = Kingthings_Regular).
+    // Save the previous active font so closing the book restores the menu UI font.
+    FontType previousFont_ = FontType::TahomaBoldSmall;
+    bool previousFontSaved_ = false;
     CloseCallback onClose;
 
     std::string bookTitle;
@@ -55,15 +59,22 @@ private:
     int screenWidth  = 1080;
     int screenHeight = 1920;
 
-    static constexpr float LINE_H = 26.0f;
+    static constexpr float LINE_H = 32.0f;        // book_menu.xml:22 <user7>, virtual px
+    static constexpr float kBookFontSize = 28.0f; // kingthings_regular.fnt offset 0
+    // Effective TextRenderer fontScale for the body (advance_screen / advance_raw).
+    // The original draws the .fnt at its design size and the page is scaled by
+    // menuScale; the global readability multiplier (kDefaultFontSizeMultiplier)
+    // is applied by the renderer, exactly as for every other UI face. Wrap and
+    // draw share this one value, set in paginate().
+    float bodyScale_ = 1.0f;
+    float previousMultiplier_ = 1.0f;
+    bool previousMultiplierSaved_ = false;
 
     void paginate(const std::string& body);
-    void renderTitle();
     void renderBody();
     void renderPageFooter();
 
     float getBodyTop() const;
-    float getBodyWidth() const;
     float menuScale() const;
 
     bool isInsidePrevButton(float x, float y) const;

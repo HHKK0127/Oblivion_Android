@@ -3,7 +3,7 @@
 
 Inputs (all local, no device access):
   * Oblivion.esm BOOK DESC subrecords for the three fixtures
-  * app/src/main/assets/fonts/tahoma_bold_small.fnt (glyph advances)
+  * app/src/main/assets/fonts/kingthings_regular.fnt (book body font; user5=1)
   * the "paginate:" / "wrapline" log lines captured from the device
 
 It re-derives the greedy wrap from the .fnt advance table and compares it with
@@ -11,12 +11,15 @@ what the device logged. It deliberately does not call any C++ code: the only
 shared artefacts are the raw .fnt and the raw DESC bytes.
 
 Width model (text_renderer.cpp getTextWidth, non-Roboto branch):
-    fontScale = 0.85 * (atlas.fontSize / 22) * fontSizeMultiplier
+    fontScale = bodyScale * (atlas.fontSize / 22) * fontSizeMultiplier
     width     = sum over codepoints of atlas.advance * fontScale
-fontSizeMultiplier is runtime state (TextRenderer::fontSizeMultiplier_), so it is
-FITTED from the logged rows and every row must agree with the same value.
-Codepoints with no glyph record fall through to the CJK face in the C++ path;
-those rows are reported but not width-compared (the oracle has no Noto metrics).
+bodyScale is canvasScale * 22/fontSize and the renderer applies the global
+readability multiplier (kDefaultFontSizeMultiplier = 1.15, pinned by the book),
+so fontScale = canvasScale * 1.15 (1.4375 on the 1920x1200 device, menuScale =
+min(1920/1280, 1200/960)). The .fnt advances are design-canvas pixels. A
+codepoint with no glyph record advances 0 in the book (bookStrictGlyphs_,
+0x577120 returns record+0x24 == 0). CJK codepoints still use the bundled CJK
+face, whose metrics the oracle does not model.
 
 Usage:
   python3 oracle_wrap.py <logcat.txt> [...] [--space PX]
@@ -39,9 +42,9 @@ import struct
 import sys
 
 ESM = "/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion.esm"
-FNT = "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/app/src/main/assets/fonts/tahoma_bold_small.fnt"
+FNT = "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/app/src/main/assets/fonts/kingthings_regular.fnt"
 
-BODY_SCALE = 0.85           # UIBookReader::paginate / renderBody bodyScale
+BODY_SCALE = 1.25 * (22.0 / 28.0)   # cancels (fontSize/22) => fontScale == canvasScale
 WANT = [0x0008DC4A, 0x0006B5C0, 0x0006B5D3]
 
 
@@ -107,7 +110,10 @@ def strip_markup(b):
         if name in ("br", "div"):
             out.append("\n")
         elif name == "p":
-            out.append("\n\n")
+            # Two separate elements: a following <hr> clears trailing "\n"
+            # entries one by one, which only works if they are separate.
+            out.append("\n")
+            out.append("\n")
         elif name == "hr":
             while out and out[-1] == "\n":
                 out.pop()
@@ -160,7 +166,7 @@ def wrap(text, max_width, font_size, adv, mult):
             if ch == "\n":
                 break
             cp = ord(ch)
-            a = adv.get(cp, adv[32]) * fscale
+            a = adv.get(cp, 0) * fscale
             if x + a > max_width and i > start:
                 break
             x += a
@@ -299,7 +305,7 @@ def main():
             if not all(ord(c) in adv for c in seg):
                 continue
             nxt = line_width(seg, font_size, adv, use_mult) + \
-                adv.get(ord(text[de]), adv[32]) * BODY_SCALE * (font_size / 22.0) * use_mult
+                adv.get(ord(text[de]), 0) * BODY_SCALE * (font_size / 22.0) * use_mult
             if nxt <= maxw + 1e-3:
                 print(f"  FAIL maximality line {k}: next cp fits ({nxt:.2f} <= {maxw:.2f})")
                 fails += 1
