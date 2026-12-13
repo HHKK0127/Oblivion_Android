@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: d49f2bc063a7c68337aca364a0035d63bbff10ef -->
+<!-- hash: fcdf7e872d054c567010a81cd998ddc5b0920054 -->
 
 ## todo
 
@@ -127,6 +127,7 @@
 - [ ] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
 - [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `#261.2.007` 【端末待ち】実機 app=1128 で book footer の nav 遮蔽を判定
+  > 端末待ちの手順を docs/evidence/device_queue/2026-12-13_plan.md にまとめた。使う前後に mCurrentFocus を確認し、APK sha と inset を控える。手順と期待ログは同ファイル §3。
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
