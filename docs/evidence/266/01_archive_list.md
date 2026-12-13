@@ -36,6 +36,8 @@
   - 同じ解説の注意: 「the game remembers the last archive that successfully provided a file; the next
     search will check that file first, out of order」→ **例外があり「ほぼ常に」先頭勝ち**。
     port はこの sticky キャッシュを実装していない（決定的に先頭勝ち）ので、そこは原作と差がある。
+    差が出るのは「後方のアーカイブで当たったパスが次回も後方優先になる」場合だけ。
+    redirection の再現には不要（ダミーは常に先頭）。差は #272 として起票。
   - 公式文書の記述ではないため `[確定]` にはしない。- 実装は `assets/archive_list.h` の `ArchivePriority` 1 つ:
   `kFirstListed`（原作・既定）と `kLastListed`（#266 以前の port の末尾勝ち）。
   `pickAsset()` は `archiveSearchOrder()` の返す順で探すため、両方向が同じ経路で効く。

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 19e4404805ac5542f7ecaa894c5b6c487a681e85 -->
+<!-- hash: 87c125935f99d678deb9d3f2678698743b0c05f8 -->
 
 ## todo
 
@@ -133,10 +133,12 @@
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
-- [ ] `      #269` 【方針・低】未対応 BSA 拡張子（.lip / .lod / .kf）を黙って無視しない
+- [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
   > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
 - [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
+- [ ] `      #271` 【作製・中】book 本文の &lt;IMG> を折返しに反映する（現状タグごと破棄）
+- [ ] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
 
 ## in_progress
 
