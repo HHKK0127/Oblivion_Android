@@ -403,6 +403,8 @@
 - **実装**: `bodyScale = canvasScale*22/28/mult`（wrap/draw 共通の `bodyScale_`）、
   `LINE_H * menuScale()` = 40 screen px、book のみ `setBookStrictGlyphs` で
   空 glyph 0 幅・非描画（0x577120、CJK は従来）。
+- **訂正（STOP 4）**: `/mult` は廃止。最終形は `bodyScale_ = canvasScale*22/28`
+  （mult は renderer が掛け、本は 1.15 固定）。本文上端も 76.25（100.25 ではない）。
 - **title**: `book_menu.xml` に題名 text 無し（user2=本文、book_page_1_num=頁番号）。
   port `bookTitle` は拡張。本文上端は原作 76.25 screen px、port 100.25。比較は y<110 除外。
   詳細: `docs/evidence/pilot_1a/25_title_scale_body_top.md`。

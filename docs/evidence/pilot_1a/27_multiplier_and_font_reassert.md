@@ -15,6 +15,8 @@ run B = `26_negative_wrong_font.txt`（今回 build、35 冊・Tahoma 混入の�
 run A  logcat "Font size multiplier: 1.000" が 1 本だけ → 1.0 のまま（戻し未実行）
 run B  logcat は未取得だが、paginate の scale=0.8540 から逆算すると mult=1.150
        （bodyScale = canvasScale*22/28/mult = 1.25*22/28/1.15 = 0.8540）
+       ※ これは旧実装（/mult で打ち消していた頃）。最終形は §2 の
+         bodyScale = canvasScale*22/28（= 0.9821）で、mult は renderer が掛ける。
 ```
 
 → **mult は 1.0 と 1.15 の両方を取り得る**。book 側が値を仮定すると run 間で崩れる。
