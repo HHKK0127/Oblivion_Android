@@ -14,6 +14,7 @@
 #include "tests/interior_cell_tests.h"
 #include "tests/gamestate_report_tests.h"
 #include "tests/asset_path_tests.h"
+#include "tests/asset_priority_bsa_tests.h"
 #include "tests/mesh_builder_tests.h"
 #include "tests/menu_xml_tests.h"
 #include "tests/menu_fade_tests.h"
@@ -47,10 +48,20 @@
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
 
-// Print a suite summary and report whether it passed.
-static void runSuite(const char* name, bool ok, const std::string& summary, int& failed) {
+// Print a suite summary and report whether it passed. A suite that skipped its
+// real-data work still passes, but the skip is counted so "0 run / green" is
+// visible in the final tally.
+static int g_skippedSuites = 0;
+
+static void runSuite(const char* name, bool ok, const std::string& summary, int& failed,
+                     bool suiteSkipped = false) {
     std::printf("\n--- SUITE: %s ---\n", name);
     std::printf("%s\n", summary.c_str());
+    if (suiteSkipped) {
+        g_skippedSuites++;
+        std::printf("--- SUITE RESULT: %s SKIPPED ---\n", name);
+        return;
+    }
     if (!ok) {
         failed++;
         std::printf("--- SUITE RESULT: %s FAILED ---\n", name);
@@ -120,6 +131,11 @@ int main() {
         AssetPathTests t;
         const bool ok = t.runAllTests();
         runSuite("AssetPathTests", ok, t.getSummary(), failed);
+    }
+    {
+        AssetPriorityBsaTests t;
+        const bool ok = t.runAllTests();
+        runSuite("AssetPriorityBsaTests", ok, t.getSummary(), failed, t.wasSkipped());
     }
     {
         MeshBuilderTests t;
@@ -346,6 +362,7 @@ int main() {
             runSuite("RaceSexPanelTests", ok, t.getSummary(), failed);
         }
 
-        std::printf("\n=== HOST RUNNER: %s (%d suite(s) failed) ===\n", failed ? "FAILED" : "ALL GREEN", failed);
+        std::printf("\n=== HOST RUNNER: %s (%d suite(s) failed, %d suite(s) skipped) ===\n",
+                    failed ? "FAILED" : "ALL GREEN", failed, g_skippedSuites);
     return failed != 0 ? 1 : 0;
 }

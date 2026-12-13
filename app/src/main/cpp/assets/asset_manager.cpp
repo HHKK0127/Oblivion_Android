@@ -1,5 +1,6 @@
 #include "asset_manager.h"
 #include "asset_path_resolver.h"
+#include "asset_priority.h"
 #include "mesh_builder.h"
 #include "../game/gmst_defaults.h"
 #include <android/log.h>
@@ -526,31 +527,50 @@ std::vector<uint8_t> AssetManager::loadFileData(const std::string& path) {
     std::replace(searchPath.begin(), searchPath.end(), '\\', '/');
 
     for (const auto& candidate : buildAssetPathCandidates(searchPath)) {
-        // Search BSA archives in reverse order (last loaded = highest priority)
-        for (auto it = m_archives.rbegin(); it != m_archives.rend(); ++it) {
-            const BSAFileEntry* entry = (*it)->findFile(candidate);
-            if (!entry) {
-                continue;
-            }
-            std::vector<uint8_t> data;
-            if ((*it)->extractFileDecompressed(*entry, data)) {
-                LOGD("Loaded file from BSA: %s (%zu bytes)", candidate.c_str(), data.size());
-                return data;
-            }
+        const AssetPick pick = pickAsset(candidate);
+        if (!pick.found) {
+            continue;
         }
 
-        // Fallback to direct file access
-        if (!m_dataPath.empty()) {
-            std::string fullPath = m_dataPath + "/" + candidate;
-            std::ifstream file(fullPath, std::ios::binary);
+        if (pick.useLoose) {
+            std::ifstream file(pick.loosePath, std::ios::binary);
             if (file.is_open()) {
                 file.seekg(0, std::ios::end);
                 size_t size = file.tellg();
                 file.seekg(0, std::ios::beg);
                 std::vector<uint8_t> data(size);
                 file.read(reinterpret_cast<char*>(data.data()), size);
-                LOGD("Loaded file from disk: %s (%zu bytes)", fullPath.c_str(), data.size());
+                if (file.good() || file.eof()) {
+                    LOGD("Loaded file from disk (loose wins): %s (%zu bytes)",
+                         pick.loosePath.c_str(), data.size());
+                    return data;
+                }
+            }
+            // Loose lost or could not be read; fall through to the archive.
+            if (pick.entry == nullptr) {
+                continue;
+            }
+        }
+
+        if (pick.entry != nullptr) {
+            std::vector<uint8_t> data;
+            if (m_archives[pick.archiveIndex]->extractFileDecompressed(*pick.entry, data)) {
+                LOGD("Loaded file from BSA: %s (%zu bytes)", candidate.c_str(), data.size());
                 return data;
+            }
+            // Archive extraction failed: use the loose copy if one exists.
+            if (!pick.loosePath.empty()) {
+                std::ifstream file(pick.loosePath, std::ios::binary);
+                if (file.is_open()) {
+                    file.seekg(0, std::ios::end);
+                    size_t size = file.tellg();
+                    file.seekg(0, std::ios::beg);
+                    std::vector<uint8_t> data(size);
+                    file.read(reinterpret_cast<char*>(data.data()), size);
+                    LOGD("Loaded file from disk (archive extract failed): %s (%zu bytes)",
+                         pick.loosePath.c_str(), data.size());
+                    return data;
+                }
             }
         }
     }
@@ -564,21 +584,87 @@ bool AssetManager::fileExists(const std::string& path) const {
     std::replace(searchPath.begin(), searchPath.end(), '\\', '/');
 
     for (const auto& candidate : buildAssetPathCandidates(searchPath)) {
-        for (const auto& archive : m_archives) {
-            if (archive->findFile(candidate)) {
-                return true;
-            }
-        }
-
-        if (!m_dataPath.empty()) {
-            std::ifstream file(m_dataPath + "/" + candidate);
-            if (file.good()) {
-                return true;
-            }
+        if (pickAsset(candidate).found) {
+            return true;
         }
     }
 
     return false;
+}
+
+bool AssetManager::looseBeatsArchive(const std::string& looseFullPath,
+                                     const BSArchive& archive) const {
+    struct stat looseStat;
+    if (::stat(looseFullPath.c_str(), &looseStat) != 0) {
+        return false;
+    }
+    return looseFileBeatsArchive(m_invalidateOlderFiles,
+                                 static_cast<long long>(looseStat.st_mtime),
+                                 archive.getMtimeSeconds());
+}
+
+std::string AssetManager::describeAsset(const std::string& path) const {
+    std::string searchPath = path;
+    std::replace(searchPath.begin(), searchPath.end(), '\\', '/');
+
+    for (const auto& candidate : buildAssetPathCandidates(searchPath)) {
+        const AssetPick pick = pickAsset(candidate);
+        if (!pick.found) {
+            continue;
+        }
+        if (pick.useLoose) {
+            struct stat looseStat;
+            const long long looseMtime =
+                (::stat(pick.loosePath.c_str(), &looseStat) == 0)
+                    ? static_cast<long long>(looseStat.st_mtime)
+                    : 0;
+            return "loose " + pick.loosePath + " (mtime=" + std::to_string(looseMtime) + ")";
+        }
+        return "bsa " + m_archives[pick.archiveIndex]->getFilePath() +
+               " (" + candidate + ", mtime=" +
+               std::to_string(m_archives[pick.archiveIndex]->getMtimeSeconds()) + ")";
+    }
+    return "missing";
+}
+
+AssetManager::AssetPick AssetManager::pickAsset(const std::string& candidate) const {
+    AssetPick pick;
+
+    // Archives are searched in reverse order: the last loaded archive has the
+    // highest priority (same rule as before this change).
+    const BSAFileEntry* entry = nullptr;
+    size_t archiveIndex = 0;
+    for (size_t i = m_archives.size(); i-- > 0;) {
+        entry = m_archives[i]->findFile(candidate);
+        if (entry != nullptr) {
+            archiveIndex = i;
+            break;
+        }
+    }
+
+    bool looseExists = false;
+    if (!m_dataPath.empty()) {
+        pick.loosePath = m_dataPath + "/" + candidate;
+        struct stat looseStat;
+        looseExists = ::stat(pick.loosePath.c_str(), &looseStat) == 0;
+    }
+
+    if (looseExists && (entry == nullptr || looseBeatsArchive(pick.loosePath, *m_archives[archiveIndex]))) {
+        pick.found = true;
+        pick.useLoose = true;
+        return pick;
+    }
+    if (entry != nullptr) {
+        pick.found = true;
+        pick.archiveIndex = archiveIndex;
+        pick.entry = entry;
+        return pick;
+    }
+    if (looseExists) {
+        pick.found = true;
+        pick.useLoose = true;
+    }
+    return pick;
 }
 
 std::vector<std::string> AssetManager::findFiles(const std::string& prefix) const {
@@ -921,3 +1007,4 @@ void AssetManager::reloadAllAssets() {
     // For now, just clear the cache
     clearCache();
 }
+

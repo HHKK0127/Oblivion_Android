@@ -1111,6 +1111,18 @@ void GameConsole::registerBuiltinCommands() {
     });
 
     // === Asset commands ===
+    registerCommand("resolveasset", "Show the winning source for a path: resolveasset <path>",
+                    [this](const std::vector<std::string>& args) {
+        if (args.size() < 2) {
+            print("Usage: resolveasset <path>");
+            return;
+        }
+        if (gameRefs.resolveAsset) {
+            print(gameRefs.resolveAsset(args[1]));
+        } else {
+            print("Asset resolver not connected");
+        }
+    });
     registerCommand("listtextures", "List all loaded textures", [this](const std::vector<std::string>&) {
         if (gameRefs.listTextures) {
             print(gameRefs.listTextures());

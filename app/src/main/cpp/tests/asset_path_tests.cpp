@@ -3,6 +3,7 @@
 #include "asset_path_tests.h"
 
 #include "../assets/asset_path_resolver.h"
+#include "../assets/asset_priority.h"
 
 #include <algorithm>
 #include <chrono>
@@ -170,6 +171,21 @@ bool AssetPathTests::runAllTests() {
                !c.empty() && c[0] == "/");
         record("separator-only path yields no empty candidate",
                std::find(c.begin(), c.end(), std::string()) == c.end());
+    }
+
+    // 14. Loose vs BSA priority (asset_priority.h, [Archive]
+    //     bInvalidateOlderFiles; #264). Equal or unknown mtimes fall back to the
+    //     archive so the default behaviour does not move.
+    {
+        record("bInvalidate=0 keeps the BSA even when loose is newer",
+               !looseFileBeatsArchive(false, 200, 100));
+        record("bInvalidate=1 loose newer wins", looseFileBeatsArchive(true, 200, 100));
+        record("bInvalidate=1 loose older loses", !looseFileBeatsArchive(true, 100, 200));
+        record("unknown archive mtime falls back to the BSA",
+               !looseFileBeatsArchive(true, 200, 0));
+        record("unknown loose mtime falls back to the BSA",
+               !looseFileBeatsArchive(true, 0, 100));
+        record("equal mtimes go to the BSA", !looseFileBeatsArchive(true, 100, 100));
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

@@ -36,6 +36,11 @@ public:
     std::vector<uint8_t> loadFileData(const std::string& path);
     bool fileExists(const std::string& path) const;
 
+    // Debug aid (#264): the winning source for a path, using the same pick as
+    // loadFileData/fileExists. "loose <path>", "bsa <archive> (<candidate>)", or
+    // "missing". Used by the console's `resolveasset`.
+    std::string describeAsset(const std::string& path) const;
+
     // Search BSA archives
     std::vector<std::string> findFiles(const std::string& prefix) const;
     std::vector<std::string> findFilesByExtension(const std::string& ext) const;
@@ -116,6 +121,12 @@ public:
     void setDataPath(const std::string& dataPath) { m_dataPath = dataPath; }
     const std::string& getDataPath() const { return m_dataPath; }
 
+    // [Archive] bInvalidateOlderFiles (Oblivion.ini, default 1). With 1 a loose
+    // file replaces an archive entry only when its mtime is strictly newer than
+    // the archive's; with 0 the archive always wins. See asset_priority.h.
+    void setInvalidateOlderFiles(bool enabled) { m_invalidateOlderFiles = enabled; }
+    bool isInvalidateOlderFiles() const { return m_invalidateOlderFiles; }
+
     // True when a loose plugin exists but extractEsmFromArchive() did not read it
     // yet (the copy has not settled, or the file was rejected and is unchanged).
     // Callers must retry instead of reporting "no game data" (#186).
@@ -125,6 +136,20 @@ private:
     // Load NIF from raw byte data (from BSA or direct file)
     std::shared_ptr<Mesh> loadNifFromData(const std::string& path,
                                           const uint8_t* data, size_t dataSize);
+
+    // Which source wins for one candidate path. Shared by fileExists() and
+    // loadFileData() so the two cannot disagree about the loose/BSA priority.
+    struct AssetPick {
+        bool found = false;
+        bool useLoose = false;
+        size_t archiveIndex = 0;
+        const BSAFileEntry* entry = nullptr;
+        std::string loosePath;   // set whenever a loose file exists
+    };
+    AssetPick pickAsset(const std::string& candidate) const;
+    bool looseBeatsArchive(const std::string& looseFullPath,
+                           const BSArchive& archive) const;
+    bool m_invalidateOlderFiles = true;
 
     // Parsers
     std::shared_ptr<NIFParser> nifParser;

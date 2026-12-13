@@ -2,6 +2,8 @@
 
 #include <android/log.h>
 
+#include <sys/stat.h>
+
 #include <cstring>
 #include <functional>
 #include <utility>
@@ -84,6 +86,14 @@ bool BSArchive::open(const std::string& filePath) {
 
     m_filePath = filePath;
 
+    // The priority rule compares a loose file against the archive's mtime. A
+    // missing stat (copy/extraction kept no timestamp) leaves 0 and the caller
+    // falls back to the archive.
+    struct stat fileStat;
+    m_mtimeSeconds = (::stat(filePath.c_str(), &fileStat) == 0)
+                         ? static_cast<long long>(fileStat.st_mtime)
+                         : 0;
+
     if (m_handle == nullptr) {
         m_filePath.clear();
         return false;
@@ -132,6 +142,7 @@ void BSArchive::close() {
     m_files.clear();
     m_files.shrink_to_fit();
     std::memset(&m_header, 0, sizeof(m_header));
+    m_mtimeSeconds = 0;
     m_filePath.clear();
 }
 

@@ -13,6 +13,7 @@
 #include "../physics/physics_manager.h"
 #include "../world/game_state_report.h"
 #include "../system/display_modes.h"
+#include "../system/oblivion_ini_defaults.h"
 #include "../world/door.h"
 #include "../game/container.h"
 #include "../game/encumbrance.h"
@@ -1220,6 +1221,9 @@ bool Renderer::initGameSystems() {
         return "Spells available";
     };
     refs.clearSpells = [this]() { if (playerController && playerController->getPlayer()) { auto& p = *playerController->getPlayer(); LOGI("console clearspells: known=%zu equipped=%zu", p.knownSpells.size(), p.equippedSpells.size()); p.knownSpells.clear(); p.equippedSpells.clear(); } };
+    refs.resolveAsset = [this](const std::string& path) -> std::string {
+        return assetManager ? assetManager->describeAsset(path) : std::string("AssetManager not available");
+    };
     refs.createSpell = [this](const std::string& name, float dmg, float cost) {
         if (spellManager) spellManager->createSpell(name, name, MagicSchool::DESTRUCTION, cost, dmg);
     };
@@ -3250,6 +3254,13 @@ void Renderer::loadBSAArchives() {
     // all 22 BSAs every second. `archivesLoaded` means "the scan ran" (true even
     // when it found none); gameDataLoaded_ means "the ESM is in".
     if (!archivesLoaded) {
+        // [Archive] bInvalidateOlderFiles (default 1). With 1 a loose file wins
+        // only when strictly newer than the archive; 0 keeps the archive (#264).
+        if (const auto* entry = oblivion::ini_defaults::find("Archive", "bInvalidateOlderFiles")) {
+            const bool enabled = std::atoi(entry->value) != 0;
+            assetManager->setInvalidateOlderFiles(enabled);
+            LOGI("bInvalidateOlderFiles=%d (loose vs BSA priority)", enabled ? 1 : 0);
+        }
         LOGI("Loading BSA archives (dataPath: %s)...", assetManager->getDataPath().c_str());
         int loadedCount = 0;
         for (const auto& bsa : bsaArchives) {

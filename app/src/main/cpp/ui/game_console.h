@@ -210,6 +210,8 @@ public:
         std::function<std::string()> getCurrentBgmInfo;
 
         // Assets
+        // Debug aid (#264): the winner of the loose-vs-BSA rule for a path.
+        std::function<std::string(const std::string&)> resolveAsset;
         std::function<std::string()> listTextures;
         std::function<std::string()> listModels;
         std::function<std::string()> getTextureInfo;

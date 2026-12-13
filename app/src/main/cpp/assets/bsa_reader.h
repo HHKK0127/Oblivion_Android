@@ -93,6 +93,10 @@ public:
     const BSAHeader& getHeader() const { return m_header; }
     const std::string& getFilePath() const { return m_filePath; }
 
+    // Archive file modification time (seconds since the epoch), 0 when stat
+    // failed. Used by the loose-vs-BSA priority rule.
+    long long getMtimeSeconds() const { return m_mtimeSeconds; }
+
     // Info
     uint32_t getFileCount() const { return m_header.fileCount; }
     bool isCompressed() const { return (m_header.archiveFlags & BSA_FLAG_COMPRESSED) != 0; }
@@ -120,6 +124,9 @@ private:
 
     // Parsed data, refreshed by syncCache()
     std::vector<BSAFileEntry> m_files;
+
+    // Archive file mtime, 0 when unknown (see getMtimeSeconds()).
+    long long m_mtimeSeconds = 0;
 
     // Status
     bool m_isOpen;
