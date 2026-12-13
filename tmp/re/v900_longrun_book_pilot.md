@@ -286,3 +286,18 @@ AF の欠け一覧に沿って、`IMG`（`src` 消費とサイズ）、`FONT`（
   Alyssa は先頭 `<font face=5>` で本文全体が Handwritten になり得る。
 - **注意**: 35 冊の緑は**単一フォント（base Kingthings）**の oracle に対する一致。
   `<font>` を含む 432/887 冊の原作の行区切りは、stage 2（inline face）まで未一致。
+
+---
+
+## 2026-12-13 — AN: inline face は原寸（正規化なし）
+
+- 描画は `0x576C79` で per-run face → `manager->fonts[face]` → `FontData+0x128+char*56`。
+- 送り = `+0x24 + +0x2c + +0x30`（`0x573F10`）。**グリフ寸法に掛かる乗算は 0 個**（scale 無し）。
+- FontData は .fnt を丸ごと read（0x3928 B）。正規化工程なし。5 本とも 14632 B、offset0=28/35/22/55/57。
+- 計測も per-run face（`0x577139`、`0x577170 fadd [ecx+0x24]`）で描画と同じ和。
+- 行高 = `f2i(グリフ[+0x28] - グリフ[+0x34] + FontData[0])`。段落 = 行高×(改行数-1)。
+- **32 へのスケール/クリップは 0 件**。`FontData[0]=28`（Kingthings）なので 32 は本文式から出ない
+  → BookMenu 側の呼び出し値（消費命令は未特定）。
+- 実測: Kingthings 'A' 高 34 / 送り 26、Daedric 'A' 高 61 / 送り 25。32 行に 61 は原寸で重なる
+  （コード上 scale も clip もない。見た目は実機未確認）。
+- stage 2 の水平仕様: 「run ごとにその face の生 advance、scale 無し」。縦は 32（user7）。

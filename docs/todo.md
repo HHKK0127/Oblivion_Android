@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 8231388f7256d46e54b01b544aaeb864c88f1d41 -->
+<!-- hash: d59d4722dc9e5560ddb4770874f8ae94159a6a36 -->
 
 ## todo
 
@@ -130,8 +130,6 @@
 - [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
-- [ ] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
-  > 【実装（2026-12-13, 未 commit）】 - SCRI / ANAM / ICON / ICO2 / MOD2-4 / MOD*B / MOD*T / record flag 0x400 を decodeArmor に追加。 - *B は float（実例 0x41684DFC = 14.52）、*T は用途不明のため生バイト。0.0 の実値があるので存在フラグも保持。 - 実 ESM 全 996 件: SCRI 80 / ICON 987 / MOD2 994 / MO2B 994 / MODT 660 / flag 0x400 = 23。 - ArmoSubrecordTests（実 ESM 条件付き）13/13、HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/armo_diff/02_subrecords.md。
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
 - [ ] `      #269` 【方針・低】未対応 BSA 拡張子（.lip / .lod / .kf）を黙って無視しない
 
@@ -173,6 +171,8 @@
   > 【実データ所在（2026-12-13）】`/mnt/d/re/*.bsa` は **0 件**。ただし Steam の Data に本編 BSA が揃っている（read-only で使う）。  パス: `/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/`  ``` ファイル                             サイズ(B)       ver    folders  files   flags   md5 Oblivion - Meshes.bsa                 671,405,897  0x67    524   20,182  0x787  284e8841d500e79b3eb395834c0a32e8 Oblivion - Misc.bsa                     7,229,551  0x67     10      115  0x703  2f5761282fb50ebc22ee3166fe097bf3 Oblivion - Sounds.bsa                 330,432,865  0x67    376    1,533  0x713  67ef4f487a6a1d7a46ccf75ccaf759c3 Oblivion - Textures - Compressed.bsa 1,217,817,848  0x67  1,090   18,040  0x707  e667cccbaeab503548c2b31ae1c856b0 Oblivion - Voices1.bsa                787,373,673  0x67      6   33,198  0x703  bb6e998dcea77954e3e547a56ed11240 Oblivion - Voices2.bsa              1,005,007,382  0x67      6   44,582  0x703  a5a4ac74d56a52d95f3c71bb077256661 ```  DLC も同ディレクトリにある（`DLCShiveringIsles - Meshes/Sounds/Textures/Voices.bsa`、`DLCBattlehornCastle.bsa` 等）。  含意: - 版 0x67 の実データで、フォルダ/ファイルの列挙とハッシュ照合を検証できる（合成のみにしない）。 - `flags` はファイルごとに異なる（0x787 / 0x703 / 0x713 / 0x707）。ArchiveFlags のビット意味のテストに 4 種使える。 - `Oblivion - Misc.bsa` は 7.2 MB で最小。最初の走査検証はこれで行うのが速い。 - 実装は `app/src/main/cpp/assets/` 配下（#264 の占有）。本チケット外では read のみ。
 - [x] `      #265` 【修正・中】ARMO の DATA/BMDT レイアウトを UESP/xEdit に合わせる
   > 型修正は済（commit e2c24a5c）: - DATA を 14B（u16 armor/100, u32 value+2, u32 health+6, float weight+10）で読む。 - BMDT は生値 `bmdtFlags` を保持し、heavy は general flags bit7（0x80）。bits 4-5 の armorType 判定は削除。 - 実 ESM 先頭 3 件で armor 5.75 / 5.25 / 4.75、heavy=True を確認。  未実装サブレコード（SCRI / ANAM / MOD2 / MOD3 / MOD4 / MODB・MO2B・MO3B・MO4B / MODT 系 / ICON / ICO2 / record flag 0x400）は別増分（#267）。
+- [x] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
+  > 【実装（2026-12-13, 未 commit）】 - SCRI / ANAM / ICON / ICO2 / MOD2-4 / MOD*B / MOD*T / record flag 0x400 を decodeArmor に追加。 - *B は float（実例 0x41684DFC = 14.52）、*T は用途不明のため生バイト。0.0 の実値があるので存在フラグも保持。 - 実 ESM 全 996 件: SCRI 80 / ICON 987 / MOD2 994 / MO2B 994 / MODT 660 / flag 0x400 = 23。 - ArmoSubrecordTests（実 ESM 条件付き）13/13、HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/armo_diff/02_subrecords.md。
 
 ## archived
 
