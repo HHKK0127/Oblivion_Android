@@ -653,6 +653,29 @@ struct ArmorData {
     uint32_t flags = 0;
     uint8_t armorType = 0;             // 1 = heavy (general flag bit7), 0 = light
     std::string modelPath;            // MODL
+    // Remaining ARMO subrecords (UESP Mod File Format/ARMO, #267). Sizes drive
+    // the reads: strings are NUL terminated, the *B words are 4 bytes, and the
+    // *T payloads have no known layout (24/48/72/... bytes), so they stay raw.
+    uint32_t scriptID = 0;                    // SCRI script FormID
+    uint16_t enchantmentPoints = 0;           // ANAM enchantment points
+    bool questItem = false;                   // record flag 0x400
+    std::string iconPath;                     // ICON (male)
+    std::string iconPath2;                    // ICO2 (female)
+    std::string worldModelPath;               // MOD2 (male world model)
+    std::string femaleModelPath;              // MOD3 (female biped model)
+    std::string femaleWorldModelPath;         // MOD4 (female world model)
+    float boundRadius = 0.0f;                 // MODB (UESP: purpose unknown; values are float radii)
+    float worldBoundRadius = 0.0f;            // MO2B
+    float femaleBoundRadius = 0.0f;           // MO3B
+    float femaleWorldBoundRadius = 0.0f;      // MO4B
+    bool hasBoundRadius = false;              // MODB present (41 MO2B values are exactly 0.0)
+    bool hasWorldBoundRadius = false;         // MO2B present
+    bool hasFemaleBoundRadius = false;        // MO3B present
+    bool hasFemaleWorldBoundRadius = false;   // MO4B present
+    std::vector<uint8_t> modelTextures;            // MODT raw
+    std::vector<uint8_t> worldModelTextures;       // MO2T raw
+    std::vector<uint8_t> femaleModelTextures;      // MO3T raw
+    std::vector<uint8_t> femaleWorldModelTextures; // MO4T raw
 };
 
 /// Book (BOOK) record — skill books and regular books

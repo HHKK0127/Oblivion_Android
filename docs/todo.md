@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: c5a37514eab33c5f0b686f70d4ce80be94cb7d51 -->
+<!-- hash: 8231388f7256d46e54b01b544aaeb864c88f1d41 -->
 
 ## todo
 
@@ -131,6 +131,7 @@
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
 - [ ] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
+  > 【実装（2026-12-13, 未 commit）】 - SCRI / ANAM / ICON / ICO2 / MOD2-4 / MOD*B / MOD*T / record flag 0x400 を decodeArmor に追加。 - *B は float（実例 0x41684DFC = 14.52）、*T は用途不明のため生バイト。0.0 の実値があるので存在フラグも保持。 - 実 ESM 全 996 件: SCRI 80 / ICON 987 / MOD2 994 / MO2B 994 / MODT 660 / flag 0x400 = 23。 - ArmoSubrecordTests（実 ESM 条件付き）13/13、HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/armo_diff/02_subrecords.md。
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
 - [ ] `      #269` 【方針・低】未対応 BSA 拡張子（.lip / .lod / .kf）を黙って無視しない
 

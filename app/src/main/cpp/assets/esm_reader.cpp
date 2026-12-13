@@ -1727,6 +1727,48 @@ void ESMFile::decodeArmor(const ESMRecord& rec) {
         armor.enchantmentID = readU32(enam->data.data());
     }
 
+    // SCRI / ANAM: script FormID and enchantment charge points.
+    armor.scriptID = rec.getFormID("SCRI");
+    if (auto* anam = rec.findSubRecord("ANAM"); anam && anam->size() >= 2) {
+        armor.enchantmentPoints = static_cast<uint16_t>(anam->data[0] | (anam->data[1] << 8));
+    }
+
+    // Record flag 0x400 is the CS "Quest Item" checkbox (UESP: Record Flags).
+    armor.questItem = (rec.flags & 0x400) != 0;
+
+    // Icons: male ICON, female ICO2. Both are plain paths.
+    armor.iconPath = rec.getString("ICON");
+    armor.iconPath2 = rec.getString("ICO2");
+
+    // Alternate models: MOD2 male world, MOD3 female biped, MOD4 female world.
+    armor.worldModelPath = rec.getString("MOD2");
+    armor.femaleModelPath = rec.getString("MOD3");
+    armor.femaleWorldModelPath = rec.getString("MOD4");
+
+    // *B: always 4 bytes. UESP calls the purpose unknown, but the stored bits
+    // read as float radii (0x41684DFC = 14.52), so they are taken as floats.
+    auto readFloat4 = [&rec](const char* tag, float& out, bool& present) {
+        if (auto* sub = rec.findSubRecord(tag); sub && sub->size() >= 4) {
+            std::memcpy(&out, sub->data.data(), 4);
+            present = true;
+        }
+    };
+    readFloat4("MODB", armor.boundRadius, armor.hasBoundRadius);
+    readFloat4("MO2B", armor.worldBoundRadius, armor.hasWorldBoundRadius);
+    readFloat4("MO3B", armor.femaleBoundRadius, armor.hasFemaleBoundRadius);
+    readFloat4("MO4B", armor.femaleWorldBoundRadius, armor.hasFemaleWorldBoundRadius);
+
+    // *T: variable size (24/48/72/...), layout unknown - keep the bytes.
+    auto readRawBytes = [&rec](const char* tag, std::vector<uint8_t>& out) {
+        if (auto* sub = rec.findSubRecord(tag); sub && !sub->data.empty()) {
+            out = sub->data;
+        }
+    };
+    readRawBytes("MODT", armor.modelTextures);
+    readRawBytes("MO2T", armor.worldModelTextures);
+    readRawBytes("MO3T", armor.femaleModelTextures);
+    readRawBytes("MO4T", armor.femaleWorldModelTextures);
+
     m_armors.push_back(std::move(armor));
 }
 
