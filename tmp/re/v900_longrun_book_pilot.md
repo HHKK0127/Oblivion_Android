@@ -265,3 +265,24 @@ AF の欠け一覧に沿って、`IMG`（`src` 消費とサイズ）、`FONT`（
 - 訂正: 「`0x5928FE` の fildl」は誤り。fildl は `0x5928E5`、`0x5928FE` は `push $0xfef`。
 - 1a-2 の含意: ページ数は「高さ上限（680 virtual）を超えた回数 + 1」で、
   `ceil(lines/N)` ではない。分割は高さ判定で行う。
+
+---
+
+## 2026-12-13 — AM: <font face> の持続（stage 2 仕様）
+
+- 保存先: style オブジェクト（0x38 B、実効 `F+0xbc`）の **+0x00**。書く命令は
+  `0x578538`（FACE）のみ。値の書き手は 3 個（構築 0x576f9e / FACE 0x578538 / `</font>` 0x5776d3）。
+- **保持範囲**: br/p/div/hr は `F+0x18`（保留改行）だけを触り、face は触らない。
+  → **行・段落をまたいで文字列末まで保持**。
+- **解除**: `</font>` が face を **0（既定）** に戻すだけ。入れ子スタックは無い
+  （前値に戻さない）。行末・文字列末では解除しない。
+- **face 表**（0x576420 が ctor(番号,パス,1)×5）:
+  1=Kingthings_Regular / 2=Kingthings_Shadowed / **3=Tahoma_Bold_Small** /
+  4=Daedric_Font / 5=Handwritten。依頼時の 3=Handwriting は誤り。
+- タグ名比較は **大小無視**（0x98262d、0x982525 が A-Z を +0x20）。
+  既存 doc の「strcmp=大小区別」は訂正。
+- `<font>`（face 無し）は無変化。
+- **含意**: 531 opens / 44 closes の 487 個は閉じないので、face は文字列末まで続く。
+  Alyssa は先頭 `<font face=5>` で本文全体が Handwritten になり得る。
+- **注意**: 35 冊の緑は**単一フォント（base Kingthings）**の oracle に対する一致。
+  `<font>` を含む 432/887 冊の原作の行区切りは、stage 2（inline face）まで未一致。
