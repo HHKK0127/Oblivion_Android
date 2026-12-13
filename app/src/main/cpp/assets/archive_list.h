@@ -94,4 +94,21 @@ inline std::vector<std::size_t> archiveSearchOrder(std::size_t count,
     return order;
 }
 
+/// Rotates a search order so it starts at `startIndex`, wrapping around. Used
+/// for the sticky cache (#272): the archive that answered last time is probed
+/// first. -1, or an index that is not part of the order, leaves it unchanged.
+inline std::vector<std::size_t> rotateSearchOrder(std::vector<std::size_t> order,
+                                                 int startIndex) {
+    if (startIndex < 0 || order.empty()) {
+        return order;
+    }
+    const auto it = std::find(order.begin(), order.end(),
+                              static_cast<std::size_t>(startIndex));
+    if (it == order.end()) {
+        return order;
+    }
+    std::rotate(order.begin(), it, order.end());
+    return order;
+}
+
 }  // namespace oblivion

@@ -180,6 +180,7 @@ void AssetManager::logUnsupportedExtensions() const {
 void AssetManager::closeAllArchives() {
     LOGD("Closing %zu BSA archives", m_archives.size());
     m_archives.clear();
+    m_lastHitArchiveIndex = -1;
 }
 
 // ============================================================================
@@ -652,25 +653,33 @@ std::string AssetManager::describeAsset(const std::string& path) const {
 AssetManager::AssetPick AssetManager::pickAsset(const std::string& candidate) const {
     AssetPick pick;
 
-    // Which end of the list answers is the [Archive] sArchiveList rule (#266):
-    // the first listed archive wins in the retail engine, the last loaded one
-    // in the port's older convention. Both directions run through the same
-    // helper so the two cannot drift apart.
-    const BSAFileEntry* entry = nullptr;
-    size_t archiveIndex = 0;
-    for (size_t i : oblivion::archiveSearchOrder(m_archives.size(), m_archivePriority)) {
-        entry = m_archives[i]->findFile(candidate);
-        if (entry != nullptr) {
-            archiveIndex = i;
-            break;
-        }
-    }
-
+    // The loose probe is decided before the archive walk: the sticky cache
+    // (#272) only reorders how archives are probed, and must not be able to
+    // change which side wins the loose-vs-BSA rule (#264).
     bool looseExists = false;
     if (!m_dataPath.empty()) {
         pick.loosePath = m_dataPath + "/" + candidate;
         struct stat looseStat;
         looseExists = ::stat(pick.loosePath.c_str(), &looseStat) == 0;
+    }
+
+    // Which end of the list answers is the [Archive] sArchiveList rule (#266):
+    // the first listed archive wins in the retail engine, the last loaded one
+    // in the port's older convention. Both directions run through the same
+    // helper so the two cannot drift apart. The last archive that answered a
+    // lookup is probed first on the next one (sticky, #272).
+    const std::vector<size_t> order = oblivion::rotateSearchOrder(
+        oblivion::archiveSearchOrder(m_archives.size(), m_archivePriority),
+        m_lastHitArchiveIndex);
+    const BSAFileEntry* entry = nullptr;
+    size_t archiveIndex = 0;
+    for (size_t i : order) {
+        entry = m_archives[i]->findFile(candidate);
+        if (entry != nullptr) {
+            archiveIndex = i;
+            m_lastHitArchiveIndex = static_cast<int>(i);
+            break;
+        }
     }
 
     if (looseExists && (entry == nullptr || looseBeatsArchive(pick.loosePath, *m_archives[archiveIndex]))) {

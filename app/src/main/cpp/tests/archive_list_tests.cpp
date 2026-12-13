@@ -149,6 +149,17 @@ bool ArchiveListTests::runAllTests() {
                list.names[0] == "A.bsa" && list.names[1] == "B.bsa");
     }
 
+    // 8. Sticky start helper (#272): the archive that answered last time is
+    //    probed first; -1 and a missing index keep the normal order.
+    {
+        const auto rotated = oblivion::rotateSearchOrder({0, 1, 2}, 1);
+        record("sticky rotates to the last hit",
+               rotated.size() == 3 && rotated[0] == 1 && rotated[2] == 0);
+        record("-1 keeps the normal order",
+               oblivion::rotateSearchOrder({0, 1, 2}, -1) == std::vector<std::size_t>{0, 1, 2});
+        record("missing index keeps the normal order",
+               oblivion::rotateSearchOrder({0, 2}, 1) == std::vector<std::size_t>{0, 2});
+    }
     // 6. Load order survives loadArchive, and a missing name between two real
     //    ones only skips itself (the DLC-not-installed case).
     {
@@ -199,6 +210,43 @@ bool ArchiveListTests::runAllTests() {
                    first.size() == 2 && first[0] == "B.bsa" && first[1] == "A.bsa");
             record("last-listed mode puts the plugin BSA last",
                    last.size() == 2 && last[0] == "A.bsa" && last[1] == "B.bsa");
+
+            // 9. Sticky cache (#272): the same file exists in both archives, so
+            //    the answering index alone shows which archive was probed first.
+            {
+                AssetManager sticky;
+                sticky.setDataPath(dir.string());
+                sticky.loadArchive("A.bsa");
+                sticky.loadArchive("B.bsa");
+                const BSArchive* firstArchive = sticky.getArchive(0);
+                record("fixture archive has a file to look up",
+                       firstArchive != nullptr && !firstArchive->getFiles().empty());
+                if (firstArchive != nullptr && !firstArchive->getFiles().empty()) {
+                    const std::string lookup = firstArchive->getFiles().front().fullPath;
+                    sticky.loadFileData(lookup);
+                    record("first lookup hits archive 0", sticky.lastHitArchiveIndex() == 0);
+
+                    sticky.setArchivePriority(oblivion::ArchivePriority::kLastListed);
+                    sticky.loadFileData(lookup);
+                    record("sticky overrides the last-listed start",
+                           sticky.lastHitArchiveIndex() == 0);
+
+                    AssetManager sticky2;
+                    sticky2.setDataPath(dir.string());
+                    sticky2.setArchivePriority(oblivion::ArchivePriority::kLastListed);
+                    sticky2.loadArchive("A.bsa");
+                    sticky2.loadArchive("B.bsa");
+                    sticky2.loadFileData(lookup);
+                    record("last-listed hits archive 1", sticky2.lastHitArchiveIndex() == 1);
+                    sticky2.setArchivePriority(oblivion::ArchivePriority::kFirstListed);
+                    sticky2.loadFileData(lookup);
+                    record("sticky keeps archive 1 after flipping to first-listed",
+                           sticky2.lastHitArchiveIndex() == 1);
+                    sticky2.closeAllArchives();
+                    record("closing archives clears the sticky index",
+                           sticky2.lastHitArchiveIndex() == -1);
+                }
+            }
 
             fs::remove_all(dir, ec);
         }

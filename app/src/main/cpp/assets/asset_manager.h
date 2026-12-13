@@ -41,6 +41,11 @@ public:
     void setArchivePriority(oblivion::ArchivePriority priority) { m_archivePriority = priority; }
     oblivion::ArchivePriority getArchivePriority() const { return m_archivePriority; }
 
+    // Sticky archive cache (#272): the index that answered the last successful
+    // lookup, or -1. The next lookup starts there, mirroring the retail engine's
+    // "remembers the last archive that successfully provided a file".
+    int lastHitArchiveIndex() const { return m_lastHitArchiveIndex; }
+
     // Asset loading from BSA (path is the game path like "meshes\\architecture\\...")
     std::shared_ptr<Mesh> loadNifMesh(const std::string& nifPath);
     std::shared_ptr<Material> loadDDSTexture(const std::string& ddsPath);
@@ -164,6 +169,7 @@ private:
                            const BSArchive& archive) const;
     bool m_invalidateOlderFiles = true;
     oblivion::ArchivePriority m_archivePriority = oblivion::ArchivePriority::kFirstListed;
+    mutable int m_lastHitArchiveIndex = -1;
 
     // Parsers
     std::shared_ptr<NIFParser> nifParser;
