@@ -2,11 +2,11 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 87c125935f99d678deb9d3f2678698743b0c05f8 -->
+<!-- hash: aaf97d5213c57da798c529328a519890927926e3 -->
 
 ## todo
 
-- [ ] `      #003` #236 【作製・中優先】Age の数値表示（原作に無い、touch 前提の代替）。
+- [ ] `      #003` 【作製・中優先】Age の数値表示（原作に無い、touch 前提の代替）。
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `      #004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
@@ -138,12 +138,12 @@
 - [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [ ] `      #271` 【作製・中】book 本文の &lt;IMG> を折返しに反映する（現状タグごと破棄）
-- [ ] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
 
 ## in_progress
 
 - [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
   > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
+- [ ] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
 
 ## done
 
@@ -183,7 +183,7 @@
 
 ## archived
 
-- [ ] `      #001` #239 【作製・中優先】MainActivity を exported="true" にする。
+- [ ] `      #001` 【作製・中優先】MainActivity を exported="true" にする。
   > ai-todo:#239  現状 `android:exported="false"` のため adb からの直起動（`am start -n com.example.oblivion/.MainActivity`）が Android 9 で `Permission Denial: ... not exported from uid` になる（Fire HD 10 `G0011K0602760BPN` で実測）。LAUNCHER（IntroVideoActivity, exported=true）経由でも `mCurrentFocus=StatusBar` で前面を取れない不安定さがある。API 31+ では exported の明示が必須。exported=true にすると adb 直起動ができ、UI 証拠取得が安定する（Fire HD 10 を将来使う前提にもなる）。確認: `adb -s <dev> shell am start -n com.example.oblivion/.MainActivity` が成功し、`mCurrentFocus` が MainActivity になること。
 - [ ] `      #002` 【作製・中優先】chargen パネルの**水平中央寄せ（dx）をやめる**。
   > ai-todo:#237  根拠: `v675`（`tmp/re/v675_scaling_rule.md`）で原版は原点 (0,0) の可変キャンバスで、絶対 x を持つ要素は device x = `ui·s`（左アンカーのまま）。port が加えていた `canvasOriginX = (screenW − 1280·s)/2` は port 独自の divergence（v675 の dx 表: 960x480 で dx=160、1920x1080 で dx=240、Echo surface で dx=199.333）。実装: `RaceSexPanel::canvasOriginX()` を `0.0f` に（コメントに『中央寄せは port 独自。正典は dx』）。**`canvasOriginY()` は動かさない**（v675 は x のみ）。検証: before（dx あり・`docs/evidence/235/after_race.png`）と after（dx 無し）の同条件 1920x1200 差分で『パネル全体が左へ dx=160 動いた』を示す。**4:3（1280x960）では dx=0 で不変**を確認。**別項目**: 他画面（title / launcher / settings）の同種の中央寄せを 0 にするかは別裁定（同じ関数が各画面にあれば同じ修正だが本件に混ぜない）。
@@ -207,7 +207,7 @@
   > ai-todo:#157  【出発点＝既裁定】`tmp/re/v364_stats_credits_supply_ruling.md`（#133 完遂分）で既に [確定]: menu id **0x3EB**／XML 構造＝**5タブ** `stat_p1`(race・birthsign・class・level・health・magicka・fatigue_layout＋stat_faction_item/stat_misc_item)・`stat_p2`(8属性・各 <id> 24=intelligence 等)・`stat_p3`(minor_label＋window)・`stat_p4`/`stat_p5`(up/down/window/pane のスクロール付きリスト)・`stat_tabs`(prev/next＋stat_tabs_p1..p5 の <id> 1..5)／**タブ通知 id 1..5＝slot3 `0x5DCD70`** [確定(XML+命令)]／値供給チェーン **AV getter→trait→XML copy** [確定(命令)]／ルート traits に `user0`=current visible tab、色定義 `_red/_green/_blue_under/_even/_over`（値 vs base の色分岐用）、menufade 0.25。【依頼3件（判定5段階・根拠は EXE 命令または bsa 抽出 XML のみ・推測禁止）】 `#在庫:RE`
 - [ ] `      #034` 【RE レーン依頼・#137 の正典（2026-11-15・マージ後の emu 切り分けで確定した未確定）】port の画面左上に彩色ブロック群（約7〜8行・黒い輪郭付き）が**常時**描画される不具合 #137。
   > ai-todo:#156  【本ラウンドで実測済みの事実】①chargen でも gameplay でも表示（`%TEMP%/opencode/s129_chargen.png` / `s137_now.png` / `p3_after_close.png`）＝#137 の当初スコープ「キャラ作成パネル表示中」は不正確 ②左上の灰色「D」＝Android 側 Debug Control Panel で、そこから Debug Console / NPC Debug / World Debug / Performance Graph を操作 → **ON/OFF 双方でブロック不変** ③`debugpage 1→2`（DebugHUD のページ切替・ログ `Debug HUD: Page 2`）でも**不変**＝DebugHUD のページではない ④`hudRenderer` は配置正常（`onScreenResize` 呼び出し renderer.cpp:226 確認・Level パネル(20,20)=左上／ステータスバー bottom／minimap 右上が観測と一致）＝左上の色ブロック列は Level パネル以外 ⑤**決定的**: BACK で開いた**レトルトのポーズメニュー（羊皮紙）のラベルも同じ色ブロックで描画される**（`r1_debuglog.png`/`s2_closemenu.png`）＝メニューラベルの文字/画像がボックス化する病理が常時側にも共通 ⑥主候補は retail menu pipeline `uiSystem->render()`（renderer.cpp:5470）を切った診断ブランチ `probe137-ui-system` で判定中。 `#在庫:RE`
-- [ ] `      #048` #238 【作製・中優先】StatsMenu の値列（SkillsMenu には値が無い）。
+- [ ] `      #048` 【作製・中優先】StatsMenu の値列（SkillsMenu には値が無い）。
   > ai-todo:#238  RE v687 で判明: Oblivion の skill/attribute の値列は StatsMenu 側にあり、SkillsMenu(0x408) は値スロット user6=0xFB4 を一度も書かない。正典: stat_skill_template の値要素 stat_item_value = <string> parent().user3、justify center、x=555、wrapwidth 250、user3 対 user7 で色 3 態（under/even/over）。値は builder が 0xFB1(user3) に書く（0x5DC85D push 0xFB1）。#224（SkillsMenu = 名前の行と選択のみ、値なし）は本チケットに依存（ウィザードが両方を通る）。根拠: tmp/re/v687_skill_value_column.md。
 - [ ] `      #049` 【作製・中優先】Toggle/Slider 行の矢印を色クワッドから **DDS(テクスチャ)描画**へ（#229 のスコープの続き）。
   > ai-todo:#235  正典: `race_sex_menu.xml` L473/L508 = `shared_arrow_left/right.dds`。**assets に PNG 化済み**（`app/src/main/assets/textures/ui/menus/shared__shared_arrow_left.png` / `_right.png`、128x64）＝BSA 抽出は不要。実装: `UIToggle` に矢印テクスチャの GL id を渡す seam を追加（既定 0 = 未設定）、`renderIndex` で **`UIDrawHelper::drawTexturedQuad`（色 white）** を優先し、未設定なら現行の `drawColoredQuad` へ退避。**幾何は #225 のまま（124/36/35・121/36/35、x は動かさない）**。instantiator が 1 回だけ load してキャッシュ。検証: before `docs/evidence/230/after_race.png` / after 同条件（1920x1200）＋**陰性対照**（PNG を隠して色クワッドへ戻る）。

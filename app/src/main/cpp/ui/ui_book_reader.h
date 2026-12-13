@@ -34,6 +34,7 @@ public:
 
     void update(float deltaTime) override;
     bool onTouchDown(float x, float y, int pointerId) override;
+    bool onTouchUp(float x, float y, int pointerId = 0) override;
     void render() override;
 
     void setScreenSize(int w, int h) { screenWidth = w; screenHeight = h; }
@@ -51,6 +52,9 @@ private:
     std::string bookTitle;
     std::vector<std::string> pages;
     int spread_ = 0;  // left page index of the spread (0,2,4,...)
+    // One gesture = one page turn: DOWN fires, UP clears, close clears. Without
+    // this a second pointer DOWN (or a re-dispatched DOWN) turns two pages.
+    bool touchDown_ = false;
 
     int screenWidth  = 1080;
     int screenHeight = 1920;

@@ -330,6 +330,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body) {
 }
 
 void UIBookReader::closeBook() {
+    touchDown_ = false;
     setVisible(false);
     pages.clear();
     bookTitle.clear();
@@ -446,6 +447,9 @@ void UIBookReader::update(float deltaTime) {
 bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     (void)pointerId;
     if (!isVisible() || !isEnabled()) return false;
+    // DOWN is the only action that turns a page; ignore repeat DOWNs until UP.
+    if (touchDown_) return true;
+    touchDown_ = true;
 
     if (isInsideCloseButton(x, y)) {
         closeBook();
@@ -463,6 +467,12 @@ bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     }
 
     return true;  // consume all touches while open
+}
+
+bool UIBookReader::onTouchUp(float x, float y, int pointerId) {
+    (void)x; (void)y; (void)pointerId;
+    touchDown_ = false;   // release only; page turns happen on DOWN
+    return true;
 }
 
 void UIBookReader::render() {
