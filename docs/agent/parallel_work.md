@@ -22,9 +22,12 @@
   実例: 2026-12-13 に accessor スイープの 6 ファイルが別レーンの `cdf9bbe0`（docs(book)）へ同梱された。
 - コミット前に `git diff --cached --name-only` を**必ず**見て、自分の担当パスだけか確認する。
   他人の staged 変更があれば `git commit -- <自分のパス>` で限定する。
+- コミットは常に `git commit -- <自分のパス>` の形にする。パス指定はインデックスを無視して
+  指定パスだけを確定するため、他セッションの staged も、hook が `git add` した `docs/todo.md` も混ざらない。
 - `docs/todo.md` は **pre-commit hook（`tsumugi export`）が自動で `git add` する**（`.git/hooks/pre-commit`）。
-  自分の変更と無関係な差分なら `git commit --no-verify` で外すか、export 行だけの別コミットに分ける。
+  その回のコミットには入らないので未 staged のまま溜まる。数コミットに 1 回、**単独で**コミットして掃除する。
   手で `git add docs/todo.md` はしない（hook と二重になる）。
+- `--no-verify` は hook が壊れて通せないときの最終手段。hook を飛ばすと precheck など他の検査も飛ぶ。
 - 他セッションの commit に自分のファイルが混ざったら、履歴は書き換えずチケットに「混入」と記録する（`cdf9bbe0` の対応）。
 
 ## 並行してよい
