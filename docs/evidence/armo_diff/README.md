@@ -53,3 +53,16 @@ record flag 0x400 Quest Item                     -                              
 - ENAM/ANAM: formID + enchant points（word）。
 - 未実装のモデル/アイコン系は、消費側が必要になった時点で追加（現状 `modelPath` は MODL のみ）。
 - `ArmorData::flags` は record flags（0x400 Quest Item）に割り当てる（現状未設定）。
+
+## 型修正後（2026-12-13）
+
+`decodeArmor` は DATA を 14B として読み、BMDT の heavy は general flags bit7 で判定する。
+実 ESM の先頭 3 件で期待値:
+
+```text
+0x000972BB armor=5.75 value=400 health=775 weight=9.8 heavy=True
+0x000972B4 armor=5.25 value=190 health=500 weight=8.5 heavy=True
+0x000972AA armor=4.75 value=80  health=325 weight=7.5 heavy=True
+```
+
+未実装（SCRI / ANAM / MOD2-4 / MODB 系 / MODT 系 / ICON / ICO2 / record flag 0x400）は別増分。

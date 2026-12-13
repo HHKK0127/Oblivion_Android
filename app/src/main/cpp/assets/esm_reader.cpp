@@ -1697,22 +1697,28 @@ void ESMFile::decodeArmor(const ESMRecord& rec) {
     armor.fullName = rec.getString("FULL");
     armor.modelPath = rec.getString("MODL");
 
-    // BMDT: body part data (includes armor type)
+    // BMDT: u16 biped object flags + u8 general flags + 1 pad (UESP Mod File
+    // Format/ARMO; xEdit wbDefinitionsTES4 RegisterRecordDef(ARMO)). Heavy
+    // armour is general-flag bit7 (0x80); bits 4-5 of the first word are biped
+    // flags and say nothing about the armour class.
     auto* bmdt = rec.findSubRecord("BMDT");
-    if (bmdt && bmdt->size() >= 4) {
-        uint32_t bmdtVal;
-        std::memcpy(&bmdtVal, bmdt->data.data(), 4);
-        armor.armorType = static_cast<uint8_t>((bmdtVal >> 4) & 0x03);  // bits 4-5: 0=light,1=heavy,2=cloth
+    if (bmdt && bmdt->size() >= 3) {
+        uint32_t bmdtVal = bmdt->data[0] | (static_cast<uint32_t>(bmdt->data[1]) << 8) |
+                           (static_cast<uint32_t>(bmdt->data[2]) << 16);
+        armor.bmdtFlags = bmdtVal;
+        const uint8_t generalFlags = bmdt->data[2];
+        armor.armorType = (generalFlags & 0x80) ? 1 : 0;  // 0x80 = heavy armour
     }
 
-    // DATA: armor data (armor rating 4 bytes, value 4 bytes, weight 4 bytes)
+    // DATA: 14 bytes — u16 armour (x100), u32 value, u32 health, float weight.
     auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 8) {
-        armor.armorRating = readU32(data->data.data());
-        if (data->size() >= 12) {
-            armor.value = readU32(data->data.data() + 4);
-            std::memcpy(&armor.weight, data->data.data() + 8, 4);
-        }
+    if (data && data->size() >= 14) {
+        const uint8_t* d = data->data.data();
+        armor.armorRating = static_cast<float>(d[0] | (d[1] << 8)) / 100.0f;
+        armor.value = d[2] | (d[3] << 8) | (d[4] << 16) | (static_cast<uint32_t>(d[5]) << 24);
+        armor.health = static_cast<int32_t>(
+            d[6] | (d[7] << 8) | (d[8] << 16) | (static_cast<uint32_t>(d[9]) << 24));
+        std::memcpy(&armor.weight, d + 10, 4);
     }
 
     // ENAM: enchantment FormID

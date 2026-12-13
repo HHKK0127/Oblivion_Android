@@ -38,7 +38,7 @@ void ItemFactory::loadArmorsFromESM(const oblivion::ESMManager& esmMgr) {
         Item item;
         item.id          = a.formID;           // use ESM FormID as item ID
         item.name        = a.fullName.empty() ? a.editorID : a.fullName;
-        item.description = "Armor Rating: " + std::to_string(a.armorRating);
+        item.description = "Armor Rating: " + std::to_string(static_cast<int>(a.armorRating));
         item.category    = ItemCategory::Armor;
         item.rarity      = (a.armorType == 1) ? ItemRarity::Uncommon : ItemRarity::Common;
         item.equipSlot   = armorBipedToSlot(a.bipedModelID);
@@ -52,9 +52,9 @@ void ItemFactory::loadArmorsFromESM(const oblivion::ESMManager& esmMgr) {
 
         // Log first 20 armors as sample
         if (loaded <= 20) {
-            LOGI("  Armor[%zu]: 0x%08X '%s' rating=%u val=%u wt=%.1f slot=%d type=%s",
+            LOGI("  Armor[%zu]: 0x%08X '%s' rating=%d val=%u wt=%.1f slot=%d type=%s",
                   loaded, a.formID, item.name.c_str(),
-                  a.armorRating, a.value, a.weight,
+                  static_cast<int>(a.armorRating), a.value, a.weight,
                   static_cast<int>(item.equipSlot),
                   (a.armorType == 0) ? "Light" : (a.armorType == 1) ? "Heavy" : "Cloth");
         }

@@ -643,14 +643,15 @@ struct ArmorData {
     uint32_t formID = 0;
     std::string editorID;
     std::string fullName;
-    uint32_t value = 0;
-    float weight = 0.0f;
-    uint32_t armorRating = 0;
-    int32_t health = 0;                // Condition/durability
+    uint32_t value = 0;                // DATA u32 at +2
+    float weight = 0.0f;               // DATA float at +10
+    float armorRating = 0.0f;          // DATA u16 at +0, divided by 100 (UESP/xEdit)
+    int32_t health = 0;                // DATA u32 at +6
     uint32_t enchantmentID = 0;        // ENAM FormID
     uint32_t bipedModelID = 0;
+    uint32_t bmdtFlags = 0;            // BMDT raw: u16 biped flags, u8 general flags, 1 pad
     uint32_t flags = 0;
-    uint8_t armorType = 0;             // 0=light, 1=heavy, 2=cloth
+    uint8_t armorType = 0;             // 1 = heavy (general flag bit7), 0 = light
     std::string modelPath;            // MODL
 };
 
