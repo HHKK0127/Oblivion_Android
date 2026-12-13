@@ -374,10 +374,12 @@
 - **1a の「bit0=1 は book」は逆**。bit0=1 は **Scroll**。
 - 1a evidence `02_condition1_user4_user0.md` の `0xA379B4` は **2.0**（`00000040`）。
   同ファイルは「-> 0.0」と誤記。exe は bit0 set → **1.0**、clear → **2.0**。
-- `book_menu.xml` の `user0` は 1.0/2.0。`<onlyifnot>` が 2.0 をどう扱うかで
-  **book の幅が 510 か 770** に分かれる。19 冊のうち bit0=0 は 4 冊:
-  `0x8DCCB 16 Accords` / `0x185934 Ancotar` / `0x8209A Alyssa` / `0xC7631 Handwritten Note`。
-  この 4 冊は 510 で測っており、770 なら行数は減る。**onlyifnot ハンドラを読むまで幅を変えない**。
+- **[解決] `onlyifnot` は NOT ノード**: 文字列 `0xA6A5F8` は `0x58A89C` で token **0x7E6**
+  （`onlyif` は 0x7E5）に登録される。子の trait 条件は**非0が真**。exe の user0=1.0 (Scroll) /
+  2.0 (book) は**両方 true** → `book_menu.xml:16` の `<copy>260</copy>` は適用されず、
+  **book も Scroll も 510**。1a の「scroll 770」は `0xA379B4` を 0.0 と誤記したため。
+  **幅 510 は両方で正しい**（4 冊の 510 も正しい。770 の再測は不要）。
+  残る差は **bit0 のラベル**（0x1=Scroll）と **font**（Tahoma vs Kingthings_Regular）。
 - port の BOOK DATA パースは誤り: `Teaches` は **+1 の 1B**（0xFF=none、スキル index）、
   `Value` +2、`Weight` +6。port は +4 を 4B 読んで `teachesSkillID` にしており、値は Value/Weight の断片。
 - `.fnt` ヘッダ: 全 5 書体で **76..295 は 0**。glyph 数はヘッダに無く、
