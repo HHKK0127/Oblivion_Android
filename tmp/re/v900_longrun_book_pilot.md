@@ -251,3 +251,17 @@ AF の欠け一覧に沿って、`IMG`（`src` 消費とサイズ）、`FONT`（
   `fontScale=1.4375`、マーカー 0。wrapline の start/end まで一致。
 - 0x8209A 2743 chars / 134 行（Alyssa）。0xC7B33 は oracle 修正で 1067 一致。
 - 証拠: `docs/evidence/pilot_1a/28_scale_fix_log.txt`。
+
+---
+
+## 2026-12-13 — AK: pagecount は除算ではない
+
+- `0x592390` は TileText の仮想関数。pagecount は **`NiTList<TextPage*>` の m_uiCount**
+  （`0x577BF3 addl $1,0xc(%esi)` でページ追加ごとに +1）。
+- `[esp+0x98]` の書き手は 2 個だけ（`0x5927CF` の 0 初期化と `0x578881` のコピー）。
+- 行数→ページ数の **除算は存在しない**。`fdiv/fidiv` 3 個は COLOR の 255 正規化、
+  `fadd 0.5` は該当帯に 0 件。丸めは ceil/floor/round のどれでもない。
+- **下限クランプ無し**（0 が通る）。空ページ（0 行）は 0。
+- 訂正: 「`0x5928FE` の fildl」は誤り。fildl は `0x5928E5`、`0x5928FE` は `push $0xfef`。
+- 1a-2 の含意: ページ数は「高さ上限（680 virtual）を超えた回数 + 1」で、
+  `ceil(lines/N)` ではない。分割は高さ判定で行う。
