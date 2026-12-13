@@ -1,0 +1,361 @@
+{
+ "checked_at": "2026-12-13T01:56:37",
+ "pages": {
+  "Oblivion:Armor": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-armor.md",
+     "line": 59,
+     "quote": "( 0.35 + 0.0065 * Skill ) * ArmorHealth%",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Exploitable_Glitches": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-exploitable-glitches.md",
+     "line": 117,
+     "quote": "This duplication glitch will still work even after installing the version 1.2 patch",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Fatigue": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-fatigue.md",
+     "line": 41,
+     "quote": "Fatigue = Endurance + Strength + Agility + Willpower",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Increasing_Skills": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-increasing-skills.md",
+     "line": 543,
+     "quote": "Base_experience = 0.25883 * skill_level^1.5",
+     "present": true
+    },
+    {
+     "file": "uesp-increasing-skills.md",
+     "line": 545,
+     "quote": "controlled by construction set parameters ... FSkillUseFactor (default value 0.35), FSkillUseExp (default value 1.5), an",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Leveled_Lists": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-leveled-lists.md",
+     "line": 43,
+     "quote": "the level is set to be a fixed offset relative to the player character's level",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Leveling": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-leveling.md",
+     "line": 179,
+     "quote": "Most generic NPCs ... level up along with the player",
+     "present": true
+    },
+    {
+     "file": "uesp-leveling.md",
+     "line": 33,
+     "quote": "by a total of 10 points",
+     "present": true
+    },
+    {
+     "file": "uesp-leveling.md",
+     "line": 183,
+     "quote": "This issue is sometimes known as the 'Leveling Problem.'",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Magicka": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-magicka.md",
+     "line": 39,
+     "quote": "Magicka = Intelligence + (Intelligence × [fPCBaseMagickaMult: 1.0])",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Patch": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-patch.md",
+     "line": 13,
+     "quote": "1 Version 1.2.0416",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Patch_Notes_12": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-patch-notes-12.md",
+     "line": 293,
+     "quote": "Fixed a crash caused by bad form IDs",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Patched_Glitches": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-patched-glitches.md",
+     "line": 209,
+     "quote": "your game saves will become increasingly corrupt, to the point where the game may no longer be playable",
+     "present": true
+    },
+    {
+     "file": "uesp-patched-glitches.md",
+     "line": 211,
+     "quote": "The [Official Oblivion Patch](...), version 1.2.1, fixes this bug.",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Problematic_Glitches": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-problematic-glitches.md",
+     "line": 34,
+     "quote": "### Lost Quest Items",
+     "present": true
+    },
+    {
+     "file": "uesp-problematic-glitches.md",
+     "line": 44,
+     "quote": "This bug is fixed by the [Unofficial Oblivion Patch](...)",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Spell_Making": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-spell-making.md",
+     "line": 84,
+     "quote": "Total cost = B × M × D × A",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Technical_Details": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-technical-details.md",
+     "line": 13,
+     "quote": "Oblivion uses a heavily modified [Gamebryo](http://www.gamebryo.com) engine, the successor of the NetImmerse Engine used",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:Technical_Support": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-technical-support.md",
+     "line": 237,
+     "quote": "The Abomb bug. This bug affects all versions of Oblivion. Bethesda has acknowledged its existence but has not fixed it.",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion:The_Complete_Damage_Formula": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-complete-damage-formula.md",
+     "line": 27,
+     "quote": "Damage = WeaponRating * ( Fatigue / MaxFatigue + 1 ) / 2 * max( SneakMultiplier, PowerAttackMultiplier ) *",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:BSA_File_Format": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mod-bsa-file-format.md",
+     "line": 47,
+     "quote": "char[4] - Four character code (constant: \\",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Construction_Set": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mod-construction-set.md",
+     "line": 13,
+     "quote": "The Construction Set (CS for short) is a tool that can be used to view and edit the game's data files.",
+     "present": true
+    },
+    {
+     "file": "uesp-mod-construction-set.md",
+     "line": 13,
+     "quote": "The [TESCS Wiki](https://cs.uesp.net/wiki/Main_Page) ... is an entire wiki devoted to documenting the CS",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Hash_Calculation": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-hash-calculation.md",
+     "line": 69,
+     "quote": "hash = (hash * 0x1003f) + *x;",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Mod_File_Format/ARMO": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mff-armo.md",
+     "line": 15,
+     "quote": "EDID (required): Editor ID (variable length string)",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Mod_File_Format/CLAS": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mff-clas.md",
+     "line": 13,
+     "quote": "The DATA subrecord may be either 48 or 52 bytes in length.",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Mod_File_Format/SPEL": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mff-spel.md",
+     "line": 19,
+     "quote": "SPIT (required): Spell data (16 bytes)",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Modding": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mod-modding.md",
+     "line": 127,
+     "quote": "TES4View/TES4Edit ... Primary focus is on revealing reconciling conflicts between active mods. But provides both basic e",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Official_and_Unofficial_Oblivion_Patches": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-official-and-unofficial-patches.md",
+     "line": 13,
+     "quote": "Official Patch v1.2.0416",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Programs_and_Utilities": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mod-programs-utilities.md",
+     "line": 57,
+     "quote": "The Elder Scrolls Construction Set (TESCS) — Modify, edit, and make plugins; cell rendering; view models and icons",
+     "present": true
+    },
+    {
+     "file": "uesp-mod-programs-utilities.md",
+     "line": 43,
+     "quote": "TES4Edit — A tool for editing, browsing and comparing plugins' records",
+     "present": true
+    },
+    {
+     "file": "uesp-mod-programs-utilities.md",
+     "line": 33,
+     "quote": "Better Oblivion Sorting Software (BOSS) — Automatic load ordering tool",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Tes4View": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mod-tes4view.md",
+     "line": 15,
+     "quote": "ElminsterAU/ElminsterEU",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Unofficial_Oblivion_Patch": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-unofficial-oblivion-patch.md",
+     "line": 11,
+     "quote": "fix over 1,800 bugs (and 70,000 object placement errors) left over even after the latest official patch is applied",
+     "present": true
+    }
+   ]
+  },
+  "Oblivion_Mod:Wrye_Bash": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-mod-wrye-bash.md",
+     "line": 37,
+     "quote": "Wrye Bash (by Wrye) is the most complex mod utility available for Oblivion.",
+     "present": true
+    }
+   ]
+  },
+  "Shivering:Reference_Bug": {
+   "error": null,
+   "cites": [
+    {
+     "file": "uesp-shivering-reference-bug.md",
+     "line": 45,
+     "quote": "This bug, first recognized around the beginning of April 2007",
+     "present": true
+    }
+   ]
+  }
+ }
+}
