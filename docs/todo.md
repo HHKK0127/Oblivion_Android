@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 87201921daa9f5a13d8c2d5400a3939f4fc85dca -->
+<!-- hash: b00f3cfce159568fc03b8c034ca3a837e72018c0 -->
 
 ## todo
 
@@ -132,6 +132,8 @@
 - [ ] `  #261.008` 【作製・中】scroll レイアウトの移植（990x740 下端基準、take x50 / exit x845、y=roller.y+72、prev/next 無し）
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
+- [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
+  > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
 - [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
@@ -141,11 +143,8 @@
 
 ## in_progress
 
-- [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
-  > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #271` 【作製・中】book 本文の &lt;IMG> を折返しに反映する（現状タグごと破棄）
   > 【ランディング条件（2026-12-13）】 - 887 冊の実測: 181 冊 / 299 枚に <IMG>（docs/evidence/271/02_img_census.md）。35 冊サンプルは 10 冊 / 20 枚。 - 幅予約はページ数を変え得るため、35 冊のログで IMG / IMG_UNRESOLVED の件数（images/resolved/fallback/pages）を確認するまで landing しない。 - 実装は 1 冊 1 行の件数ログにし、画像ごとの警告は出さない。
-- [ ] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
 
 ## done
 
@@ -182,6 +181,8 @@
   > 型修正は済（commit e2c24a5c）: - DATA を 14B（u16 armor/100, u32 value+2, u32 health+6, float weight+10）で読む。 - BMDT は生値 `bmdtFlags` を保持し、heavy は general flags bit7（0x80）。bits 4-5 の armorType 判定は削除。 - 実 ESM 先頭 3 件で armor 5.75 / 5.25 / 4.75、heavy=True を確認。  未実装サブレコード（SCRI / ANAM / MOD2 / MOD3 / MOD4 / MODB・MO2B・MO3B・MO4B / MODT 系 / ICON / ICO2 / record flag 0x400）は別増分（#267）。
 - [x] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
   > 【実装（2026-12-13, 未 commit）】 - SCRI / ANAM / ICON / ICO2 / MOD2-4 / MOD*B / MOD*T / record flag 0x400 を decodeArmor に追加。 - *B は float（実例 0x41684DFC = 14.52）、*T は用途不明のため生バイト。0.0 の実値があるので存在フラグも保持。 - 実 ESM 全 996 件: SCRI 80 / ICON 987 / MOD2 994 / MO2B 994 / MODT 660 / flag 0x400 = 23。 - ArmoSubrecordTests（実 ESM 条件付き）13/13、HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/armo_diff/02_subrecords.md。
+- [x] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
+  > 【close（2026-12-14）】commit 3e843114 で landing。 - lastHitArchiveIndex + rotateSearchOrder。成功時のみ更新、closeAllArchives で -1。 - loose の stat をアーカイブ走査の前に移し、#264 の判定に影響しないことを明記。 - ArchiveListTests 33/33（回転、A→方向反転でも 0、末尾 1→先頭でも 1、close で -1）。 - 実機確認は不要（探索順の純関数 + ホスト）。証拠: docs/evidence/272/01_sticky.md。
 
 ## archived
 
