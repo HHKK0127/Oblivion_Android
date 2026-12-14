@@ -8,6 +8,7 @@
 
 #include "../assets/dds_header.h"
 #include "../ui/book_image_token.h"
+#include "../ui/book_image_path.h"
 
 #include <chrono>
 #include <cstdint>
@@ -132,6 +133,22 @@ bool BookImageTokenTests::runAllTests() {
                !oblivion::readDdsDimensions(zeroWidth.data(), zeroWidth.size(), dims));
     }
 
+    // 5b. Book src -> archive path mapping (#273).
+    {
+        record("Book/ src maps to textures/menus/book",
+               oblivion::bookImageArchivePath("Book/ElderScroll01.dds") ==
+                   "textures/menus/book/elderscroll01.dds");
+        record("nested fancy_font keeps its folder",
+               oblivion::bookImageArchivePath("Book/fancy_font/a_70x61.dds") ==
+                   "textures/menus/book/fancy_font/a_70x61.dds");
+        record("backslash and case are normalised",
+               oblivion::bookImageArchivePath("bOoK\\MadnessArmor.dds") ==
+                   "textures/menus/book/madnessarmor.dds");
+        record("non-Book src is not remapped",
+               oblivion::bookImageArchivePath("Textures/foo.dds").empty());
+        record("too-short src is not remapped",
+               oblivion::bookImageArchivePath("Bo").empty());
+    }
     // 5. The fallback width is smaller than a book page (510 design px).
     {
         record("fallback width fits inside a page",

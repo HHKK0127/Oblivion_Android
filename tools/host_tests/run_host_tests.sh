@@ -255,6 +255,7 @@ SOURCES=(
   app/src/main/cpp/tests/archive_list_tests.cpp
   app/src/main/cpp/tests/asset_extension_tests.cpp
   app/src/main/cpp/tests/book_image_token_tests.cpp
+  app/src/main/cpp/tests/dds_decode_tests.cpp
   app/src/main/cpp/tests/armo_subrecords_tests.cpp
   app/src/main/cpp/tests/asset_priority_bsa_tests.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
