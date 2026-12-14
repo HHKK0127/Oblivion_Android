@@ -689,24 +689,20 @@ void ESMFile::decodeWeapon(const ESMRecord& rec) {
     wpn.editorID = rec.getString("EDID");
     wpn.fullName = rec.getString("FULL");
 
-    auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 16) {
-            // Byte 0-1: weapon type (0=ShortBlade, 1=LongBlade, 2=Blunt1H, 3=Blunt2H, 4=Blade2H, 5=Bow, 6=Staff)
-            wpn.weaponType = readU16(data->data.data());
-            // Byte 2-3: damage
-            wpn.damage = readU16(data->data.data() + 2);
-            // Byte 12-15: value
-            wpn.value = readU32(data->data.data() + 12);
-        } else {
-        auto* data2 = rec.findSubRecord("DNAM");
-        if (data2 && data2->size() >= 8) {
-            wpn.damage = readU16(data2->data.data());
-            wpn.value = readU32(data2->data.data() + 4);
-        }
+    // DATA is 30 bytes in every record (xEdit wbRecord(WEAP) DATA struct and
+    // UESP MFF/WEAP agree; measured 1319/1319 at 30 B):
+    //   +0 u8 type, +1 3 pad, +4 f32 speed, +8 f32 reach, +12 u32 ignores
+    //   +16 u32 value, +20 u32 health, +24 f32 weight, +28 u16 damage.
+    // The old code read type as u16 and damage at +2 (both wrong) and took the
+    // weight from WNAM, a subrecord WEAP does not have.
+    if (auto* data = rec.findSubRecord("DATA"); data && data->size() >= 30) {
+        const uint8_t* d = data->data.data();
+        wpn.weaponType = d[0];
+        wpn.value = readU32(d + 16);
+        wpn.health = readU32(d + 20);
+        std::memcpy(&wpn.weight, d + 24, 4);
+        wpn.damage = readU16(d + 28);
     }
-
-    wpn.weight = rec.getFloat("WNAM");
-    if (wpn.weight <= 0.0f) wpn.weight = 5.0f;
 
     m_weapons.push_back(std::move(wpn));
 }
@@ -1340,12 +1336,16 @@ void ESMFile::decodeContainer(const ESMRecord& rec) {
     container.fullName = rec.getString("FULL");
     container.modelPath = rec.getString("MODL");
 
-    // CNTO: container data (weight + flags)
-    auto* cnto = rec.findSubRecord("CNTO");
-    if (cnto && cnto->size() >= 8) {
-        std::memcpy(&container.weight, cnto->data.data(), 4);
-        container.flags = readU32(cnto->data.data() + 4);
+    // DATA is 5 bytes: flags u8 at +0, weight f32 at +1 (xEdit wbRecord(CONT)
+    // and UESP MFF/CONT agree; measured 873/873). CNTO is an item + count, not
+    // the container header, so it must not be read as weight/flags.
+    if (auto* data = rec.findSubRecord("DATA"); data && data->size() >= 5) {
+        container.flags = data->data[0];
+        std::memcpy(&container.weight, data->data.data() + 1, 4);
     }
+    container.openSoundID = rec.getUint("SNAM");
+    container.closeSoundID = rec.getUint("QNAM");
+    container.scriptFormID = rec.getUint("SCRI");
 
     // Parse container items: iterate subrecords looking for CNTO + COCT pairs
     for (size_t i = 0; i < rec.subRecords.size(); i++) {

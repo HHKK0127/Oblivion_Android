@@ -294,8 +294,8 @@ struct WeaponData {
     std::string fullName;
     uint32_t damage = 10;
     uint32_t value = 50;
-    uint32_t weight = 5;
-    uint32_t health = 100;
+    float weight = 5.0f;      // DATA f32 at +24 (was WNAM, which does not exist)
+    uint32_t health = 100;    // DATA u32 at +20
     uint32_t enchantID = 0;
     uint16_t weaponType = 0;  // 0=ShortBlade, 1=LongBlade, 2=Blunt1H, 3=Blunt2H, 4=Blade2H, 5=Bow, 6=Staff
 };
@@ -470,8 +470,11 @@ struct ContainerData {
     std::string editorID;
     std::string fullName;
     std::string modelPath;
-    float weight = 0.0f;         // Container weight capacity
-    uint32_t flags = 0;          // 0x0001 = respawns, 0x0002 = show name
+    float weight = 0.0f;         // DATA f32 at +1 (capacity)
+    uint8_t flags = 0;           // DATA u8 at +0 (0x02 = respawns)
+    uint32_t openSoundID = 0;    // SNAM
+    uint32_t closeSoundID = 0;   // QNAM
+    uint32_t scriptFormID = 0;   // SCRI
     // Items in container (CNTO subrecords)
     struct ContainerItem {
         uint32_t itemFormID = 0;
