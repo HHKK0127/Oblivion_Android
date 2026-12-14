@@ -157,6 +157,18 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
         }
     }
 
+    // #003 [推測]: Age row numeric label. The original shows no value text on a
+    // slider (v676/v677), so this is a touch substitute and is NOT pushed into
+    // elements_ (rowOfElement/hitTest must not see it). Drawn after the row
+    // labels, like them, so the arrows cannot cover it.
+    if (!age_value_widget_) {
+        auto age = std::make_shared<oblivion::ui::MenuTextComponent>("AgeValue", text_renderer);
+        age->setFont(FontType::TahomaBoldSmall);
+        age->setJustify("left");
+        age->setTextColor(kLabelColor);
+        age->initialize();
+        age_value_widget_ = age;
+    }
     // The pane-external controls (spec §9.3) have no descriptor; give them plain
     // placeholder widgets so they pass through the same layout transform. Their
     // final art (button_long.xml / vertical_scroll.xml) is a later step.
@@ -269,6 +281,15 @@ void RaceSexPanel::applyLayout() {
         }
         // §10.4: the race toggle shows the selected race name; the description
         // text shows the selected race's description.
+        if (e.id == AGE_SLIDER_ID && age_value_widget_) {
+            age_value_widget_->setPosition(r.x + r.w * 0.72f, r.y);
+            age_value_widget_->setSize(r.w * 0.28f, r.h);
+            age_value_widget_->setVisible(isElementVisible(e.page_slot, row));
+            setWidgetScale(age_value_widget_.get(), s);
+            if (auto* text = dynamic_cast<oblivion::ui::MenuTextComponent*>(age_value_widget_.get())) {
+                text->setText(std::to_string(ageNumber(e.value)));
+            }
+        }
         if (e.id == RACE_TOGGLE_ID) {
             if (auto* toggle = dynamic_cast<UIToggle*>(e.widget.get())) {
                 toggle->setLabel(selectedRaceName());

@@ -391,6 +391,12 @@ public:
     // The Gender toggle's value is carried into the commit (V-631-1b); the other
     // toggles' effects are not measured yet (#199).
     static constexpr int EYES_TOGGLE_ID = 204;
+    // #003 [推測]: the original has NO numeric text on the Age slider (v676/v677:
+    // slider rows have no value-text child). The port shows one as a touch
+    // substitute: age = 15 + round(value * 50), the V-660-A2 range [15, 65].
+    static constexpr int AGE_SLIDER_ID = 205;
+    static constexpr int AGE_MIN = 15;
+    static constexpr int AGE_MAX = 65;
     static constexpr int GENDER_TOGGLE_ID = 210;
     static constexpr int STYLE_TOGGLE_ID = 214;
     static constexpr int HAIR_COLOR_TOGGLE_ID = 215;
@@ -565,6 +571,12 @@ public:
     // page can never be silently skipped.
     void build_page(int page_index);
 
+    // #003: displayed age for the slider value in [0,1] (V-660-A2 range 15..65).
+    static int ageNumber(float value) {
+        const float raw = 15.0f + value * 50.0f;
+        const int age = static_cast<int>(raw >= 0.0f ? raw + 0.5f : raw - 0.5f);
+        return age < AGE_MIN ? AGE_MIN : (age > AGE_MAX ? AGE_MAX : age);
+    }
 private:
     // Runtime id counter (spec §2): start 200.
     int alloc_id() { return ++counter_; }
@@ -606,6 +618,7 @@ private:
     std::shared_ptr<UIComponent> done_widget_;
     std::shared_ptr<UIComponent> scroll_bar_widget_;
     std::shared_ptr<UIComponent> name_widget_;   // §10.1 race_name (id 10)
+    std::shared_ptr<UIComponent> age_value_widget_;  // #003 Age row number (not a child)
 
     // #229 generic-background 9-slice GL ids (see setBackgroundSlices()).
     std::array<unsigned int, 9> bg_slices_{};

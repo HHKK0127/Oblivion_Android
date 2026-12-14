@@ -953,6 +953,10 @@ void RaceSexPanel::render() {
         if (!e.label_widget || !e.label_widget->isVisible()) continue;
         e.label_widget->render();
     }
+    // #003 [推測]: Age numeric label drawn last (same reason as the row labels).
+    if (age_value_widget_ && age_value_widget_->isVisible()) {
+        age_value_widget_->render();
+    }
 }
 
 int RaceSexPanel::toggleDisplayIndex(const Element& e) const {

@@ -571,6 +571,14 @@ bool RaceSexPanelTests::runAllTests() {
         const chargen::CommitResult r = chargen::commit(nullptr, classed, in);
         record("chargen::commit carries classFormID",
                classed.classFormID == 0x00012345 && r.nameApplied);
+    }    {
+        // #003 [推測]: Age slider value [0,1] maps to 15..65 (V-660-A2).
+        // The original draws no number; this is the port touch substitute.
+        record("age value 0 shows 15", RaceSexPanel::ageNumber(0.0f) == 15);
+        record("age value 1 shows 65", RaceSexPanel::ageNumber(1.0f) == 65);
+        record("age value 0.5 shows 40", RaceSexPanel::ageNumber(0.5f) == 40);
+        record("age clamps out-of-range input",
+               RaceSexPanel::ageNumber(-1.0f) == 15 && RaceSexPanel::ageNumber(2.0f) == 65);
     }
     {
         // V-664-2: a gender-only change (race unchanged) must re-apply the race so
