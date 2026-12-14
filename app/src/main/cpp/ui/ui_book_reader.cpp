@@ -74,7 +74,17 @@ struct ImageStats {
     int images = 0;
     int resolved = 0;
     int fallback = 0;
+    // #271 landmarks (v904): a reserved width over the 510 column and a height
+    // at or above 680 - 35 + 1 (646) are the cases where the models could
+    // diverge. They are counted per book, not per line.
+    int overwidth = 0;
+    int tall = 0;
 };
+
+// v904: the 680 page cap minus the 35 line height; 646 is the first height
+// that would exceed the cap if the image height were accumulated (it is not:
+// acc + 0, so this stays a landmark, not a page-break trigger).
+constexpr uint32_t kBookImageTallMinPx = 646;
 
 // Reads attribute `key` from the inside of a tag. [推測] simple quoted/bare form.
 std::string tagAttribute(const std::string& tag, const std::string& key) {
@@ -176,6 +186,12 @@ std::string stripMarkup(const std::string& in,
                 width = oblivion::kBookImageFallbackWidth;
             } else {
                 stats.resolved++;
+                if (width > static_cast<uint32_t>(kBookPageWidthXml)) {
+                    stats.overwidth++;
+                }
+                if (height >= kBookImageTallMinPx) {
+                    stats.tall++;
+                }
             }
             out += oblivion::makeImageToken(width);
         }
@@ -421,9 +437,22 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
          stripped.size(), utf8Offsets(stripped).size(), hexCps(stripped).c_str());
     paginate(stripped);
     if (imgStats.images > 0) {
-        LOGI("IMG: book='%s' images=%d resolved=%d fallback=%d pages=%zu",
+        LOGI("IMG: book='%s' images=%d resolved=%d fallback=%d overwidth=%d tall=%d pages=%zu",
              bookTitle.c_str(), imgStats.images, imgStats.resolved,
-             imgStats.fallback, pages.size());
+             imgStats.fallback, imgStats.overwidth, imgStats.tall,
+             pages.size());
+        if (imgStats.overwidth > 0) {
+            LOGW("IMG_OVERWIDTH: book='%s' %d/%d image(s) wider than %.0f design px "
+                 "- left unbroken and unresized (no clip)",
+                 bookTitle.c_str(), imgStats.overwidth, imgStats.images,
+                 kBookPageWidthXml);
+        }
+        if (imgStats.tall > 0) {
+            LOGW("IMG_TALL: book='%s' %d/%d image(s) at or above %u design px "
+                 "(height is not accumulated: acc + 0)",
+                 bookTitle.c_str(), imgStats.tall, imgStats.images,
+                 kBookImageTallMinPx);
+        }
         if (imgStats.fallback > 0) {
             LOGW("IMG_UNRESOLVED: book='%s' %d/%d image(s) have no DDS - reserved %u px each",
                  bookTitle.c_str(), imgStats.fallback, imgStats.images,
