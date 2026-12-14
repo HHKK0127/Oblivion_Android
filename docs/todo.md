@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 396b905eddd25dc575fe962045dff6c0de5f3861 -->
+<!-- hash: 026a6dcf1c3386fd82b85047275aed5f1a268a1f -->
 
 ## todo
 
@@ -26,8 +26,6 @@
   > ai-todo:#211  [+0x870]（hair mesh 選択、FUN_005c5b00）/ [+0x88C]（HairColor 値、FUN_005cdef0 が user0 をキャッシュ）+ [+0x8F0+idx*4]（16 件の色パレット、FUN_005c5f00 が user0 で添字）。#199 の Eyes [+0x87C] と同じ設計なので相互参照を張る。片方で決めたフィールド形をもう片方が使う。
 - [ ] `      #014` 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
-- [ ] `      #015` host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_ta
-  > ai-todo:#208  il 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
@@ -101,10 +99,6 @@
 - [ ] `      #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
-- [ ] `      #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
-  > [スコープ 2026-12-09] 「MAG パネルが 0 件でも開く」と「開始呪文を与えて 1 件以上にする」は別の症状・別の修正。前者は開閉経路（playerSpells.empty() 早期 return / spellSelectionPanel null）、後者は呪文付与（ゲームデータ初期化）。一次原因を実機ログで特定するまで、どちらの修正にも入らない。
-- [ ] `      #247` .md\` 869）。→ **除外は効いている**。
-  - tmp/re/v766_taskid_manual.md:84
 - [ ] `      #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
 - [ ] `      #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
@@ -144,8 +138,15 @@
 
 ## done
 
+- [x] `      #015` host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_ta
+  > ai-todo:#208  il 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。
 - [x] `      #037` 【人間判断待ち・高優先】キャラクター作成仕様の確定: オリジナルのNAME/RACE/ATTRIBUTES/SKILLS/APPEARANCE各画面について、正式な表示名、入力方式、増減規則、確定条件、キャンセル時の状態復元を解析セッション
   > ai-todo:#101  の証拠で裁定する。推測実装は禁止。未知構造は解析依頼へ送る。完了条件: 解析成果物と採用/保留判断が `STATE.md` と `plan.md` に記録される。    `#在庫:承認待ち`
+- [x] `      #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
+  > [スコープ 2026-12-09] 「MAG パネルが 0 件でも開く」と「開始呪文を与えて 1 件以上にする」は別の症状・別の修正。前者は開閉経路（playerSpells.empty() 早期 return / spellSelectionPanel null）、後者は呪文付与（ゲームデータ初期化）。一次原因を実機ログで特定するまで、どちらの修正にも入らない。
+- [x] `      #247` .md\` 869）。→ **除外は効いている**。
+  - tmp/re/v766_taskid_manual.md:84
+  > 棚卸し（2026-12-14）: タイトル・本文とも壊れた起票（add 時の new_value が途中の文）。内容を復元できないため close。必要なら正しい内容で再起票する。
 - [x] `      #249` 【作製・中】HUD の MAG ボタンが仮想コントローラ右スティック円に覆われ、左半分がタップ不能
   > 【重複候補・2026-12-10】RE レーンが #250「【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる」を起票。  - 関係: 同一の欠陥（VC 右スティックの拡張ヒット円が HUD ボタンを覆う）を、#250 は『VC 矩形を実測に合わせる』側から、本 #249 は『MAG 左 86px がタップ不能』という HUD 側の症状・受入から記述。 - 修正の方向は 2 通り: (a) #250 のとおり VC ヒット矩形を実測（描画）に一致させる、(b) HUD ボタンのタップ優先順を UI 側へ寄せる。 - 提案: #250 が (a) を解けば本 #249 も解ける見込み。統合するか、#249 を『受入（MAG 左 86px が UISystem に届く）を固定する回帰』として残すかは人間判断。find_duplicates は 0.83 未満で同一視していない。
 - [x] `      #250` 【port・RE不要】VC 右スティックのヒット矩形を実測に合わせる
