@@ -72,8 +72,9 @@ constexpr float kBookBgHeightXml = 856.0f;     // book_background <height>
 // read, fallback = the [推測] width was used. Logged once per open.
 struct ImageStats {
     int images = 0;
-    int resolved = 0;
-    int fallback = 0;
+    int resolved = 0;      // DDS header read (rendering only)
+    int unresolved = 0;    // DDS missing/bad: rendering only, layout is unaffected
+    int fallback = 0;      // no usable WIDTH attribute: 200 design px placeholder
     // #271 landmarks (v904): a reserved width over the 510 column and a height
     // at or above 680 - 35 + 1 (646) are the cases where the models could
     // diverge. They are counted per book, not per line.
@@ -116,6 +117,46 @@ std::string tagAttribute(const std::string& tag, const std::string& key) {
         return tag.substr(p, end - p);
     }
     return std::string();
+}
+
+// 0x57834b / 0x57837c parse WIDTH/HEIGHT with "%i": the leading digit run is
+// the number and any trailing non-digit (the 0x00088935 "height=325\"" case)
+// is ignored. Layout must not use the DDS header: the original never reads it.
+bool tagAttributeNumber(const std::string& tag, const std::string& key, uint32_t& out) {
+    std::string lower = tag;
+    std::transform(lower.begin(), lower.end(), lower.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    size_t pos = 0;
+    while ((pos = lower.find(key, pos)) != std::string::npos) {
+        if (pos > 0) {
+            const unsigned char prev = static_cast<unsigned char>(lower[pos - 1]);
+            if (std::isalnum(prev) || lower[pos - 1] == '_') {
+                pos += key.size();
+                continue;
+            }
+        }
+        size_t p = pos + key.size();
+        while (p < tag.size() && std::isspace(static_cast<unsigned char>(tag[p]))) ++p;
+        if (p >= tag.size() || tag[p] != '=') {
+            pos += key.size();
+            continue;
+        }
+        ++p;
+        while (p < tag.size() && std::isspace(static_cast<unsigned char>(tag[p]))) ++p;
+        if (p < tag.size() && (tag[p] == '"' || tag[p] == '\'')) ++p;
+        uint64_t value = 0;
+        bool any = false;
+        while (p < tag.size() && std::isdigit(static_cast<unsigned char>(tag[p]))) {
+            value = value * 10 + static_cast<uint64_t>(tag[p] - '0');
+            if (value > 0xFFFFFFFFull) value = 0xFFFFFFFFull;
+            any = true;
+            ++p;
+        }
+        if (!any) return false;
+        out = static_cast<uint32_t>(value);
+        return true;
+    }
+    return false;
 }
 
 std::string stripMarkup(const std::string& in,
@@ -174,26 +215,39 @@ std::string stripMarkup(const std::string& in,
             }
             out.push_back('\x01');
         } else if (name == "img") {
-            // #271 [推測]: the original draws the texture inline; the port
-            // reserves its width only (rendering is out of scope, #261.002).
-            uint32_t width = 0;
-            uint32_t height = 0;
-            const std::string src = tagAttribute(in.substr(i + 1, close - i - 1), "src");
-            const bool resolved = !src.empty() && resolveImage && resolveImage(src, width, height);
+            // #271: layout uses the tag attributes only (the original parses
+            // WIDTH/HEIGHT with "%i", 0x57834b/0x57837c); the DDS header is
+            // for drawing. IMG_UNRESOLVED therefore means "not drawn", never
+            // "line breaks changed".
+            const std::string tag = in.substr(i + 1, close - i - 1);
+            const std::string src = tagAttribute(tag, "src");
+            uint32_t wEsm = 0;
+            uint32_t hEsm = 0;
+            const bool hasW = tagAttributeNumber(tag, "width", wEsm);
+            const bool hasH = tagAttributeNumber(tag, "height", hEsm);
+            const uint32_t layoutW = (hasW && wEsm > 0) ? wEsm
+                                     : oblivion::kBookImageFallbackWidth;
+            uint32_t wDds = 0;
+            uint32_t hDds = 0;
+            const bool hasDds = !src.empty() && resolveImage && resolveImage(src, wDds, hDds);
             stats.images++;
-            if (!resolved || width == 0) {
+            if (!hasW) {
                 stats.fallback++;
-                width = oblivion::kBookImageFallbackWidth;
-            } else {
-                stats.resolved++;
-                if (width > static_cast<uint32_t>(kBookPageWidthXml)) {
-                    stats.overwidth++;
-                }
-                if (height >= kBookImageTallMinPx) {
-                    stats.tall++;
-                }
             }
-            out += oblivion::makeImageToken(width);
+            if (hasDds) {
+                stats.resolved++;
+            } else {
+                stats.unresolved++;
+            }
+            if (layoutW > static_cast<uint32_t>(kBookPageWidthXml)) {
+                stats.overwidth++;
+            }
+            if (hasH && hEsm >= kBookImageTallMinPx) {
+                stats.tall++;
+            }
+            LOGI("IMG %s: w_esm=%u h_esm=%u w_dds=%u h_dds=%u src=%s",
+                 hasDds ? "ok" : "no-dds", layoutW, hEsm, wDds, hDds, src.c_str());
+            out += oblivion::makeImageToken(layoutW);
         }
 
         i = close + 1;
@@ -437,10 +491,11 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
          stripped.size(), utf8Offsets(stripped).size(), hexCps(stripped).c_str());
     paginate(stripped);
     if (imgStats.images > 0) {
-        LOGI("IMG: book='%s' images=%d resolved=%d fallback=%d overwidth=%d tall=%d pages=%zu",
+        LOGI("IMG: book='%s' images=%d resolved=%d unresolved=%d fallback=%d "
+             "overwidth=%d tall=%d pages=%zu",
              bookTitle.c_str(), imgStats.images, imgStats.resolved,
-             imgStats.fallback, imgStats.overwidth, imgStats.tall,
-             pages.size());
+             imgStats.unresolved, imgStats.fallback, imgStats.overwidth,
+             imgStats.tall, pages.size());
         if (imgStats.overwidth > 0) {
             LOGW("IMG_OVERWIDTH: book='%s' %d/%d image(s) wider than %.0f design px "
                  "- left unbroken and unresized (no clip)",
@@ -453,10 +508,10 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
                  bookTitle.c_str(), imgStats.tall, imgStats.images,
                  kBookImageTallMinPx);
         }
-        if (imgStats.fallback > 0) {
-            LOGW("IMG_UNRESOLVED: book='%s' %d/%d image(s) have no DDS - reserved %u px each",
-                 bookTitle.c_str(), imgStats.fallback, imgStats.images,
-                 oblivion::kBookImageFallbackWidth);
+        if (imgStats.unresolved > 0) {
+            LOGW("IMG_UNRESOLVED: book='%s' %d/%d image(s) have no DDS - not drawn "
+                 "(layout still uses the ESM attributes)",
+                 bookTitle.c_str(), imgStats.unresolved, imgStats.images);
         }
     }
     setVisible(true);
