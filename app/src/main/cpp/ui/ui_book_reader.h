@@ -4,6 +4,7 @@
 #include "text_renderer.h"
 #include <string>
 #include <vector>
+#include <cstdint>
 #include <functional>
 
 /**
@@ -17,6 +18,12 @@
 class UIBookReader : public UIPanel {
 public:
     using CloseCallback = std::function<void()>;
+
+    // Resolves an <IMG src> to the texture size from the DDS header (#271).
+    // False when the file cannot be read; the panel reserves the fallback
+    // width and reports the per-book count. Rendering the image is out of scope.
+    using ImageSizeResolver =
+        std::function<bool(const std::string& src, uint32_t& width, uint32_t& height)>;
 
     explicit UIBookReader(const std::string& title = "");
     ~UIBookReader() override = default;
@@ -32,6 +39,10 @@ public:
      */
     void openBook(const std::string& title, const std::string& body,
                   uint8_t flags = 0);
+    void setImageSizeResolver(ImageSizeResolver resolver) {
+        imageSizeResolver_ = std::move(resolver);
+    }
+
     void closeBook();
 
     void update(float deltaTime) override;
@@ -49,6 +60,7 @@ public:
 
 private:
     TextRenderer* textRenderer = nullptr;
+    ImageSizeResolver imageSizeResolver_;
     CloseCallback onClose;
 
     std::string bookTitle;

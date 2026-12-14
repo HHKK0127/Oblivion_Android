@@ -15,6 +15,7 @@
 #include "../system/display_modes.h"
 #include "../system/oblivion_ini_defaults.h"
 #include "../system/oblivion_ini.h"
+#include "../assets/dds_header.h"
 #include "../world/door.h"
 #include "../game/container.h"
 #include "../game/encumbrance.h"
@@ -828,6 +829,21 @@ bool Renderer::initGameSystems() {
         LOGE("Failed to initialize UIBookReader");
     } else {
         bookReaderUI->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
+        // <IMG> width from the DDS header only, no decode (#271). The resolver
+        // runs when a book opens; a missing texture falls back to the token
+        // placeholder width and reports the per-book count inside UIBookReader.
+        bookReaderUI->setImageSizeResolver(
+            [this](const std::string& src, uint32_t& width, uint32_t& height) {
+                if (!assetManager) return false;
+                const auto data = assetManager->loadFileData(src);
+                oblivion::DdsDimensions dims;
+                if (!oblivion::readDdsDimensions(data.data(), data.size(), dims)) {
+                    return false;
+                }
+                width = dims.width;
+                height = dims.height;
+                return true;
+            });
         LOGI("UIBookReader initialized successfully");
     }
 
