@@ -1,0 +1,25 @@
+== after ==
+Physical size: 1920x1200
+Physical density: 240
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+--- 0x00003AA3 -> 10_after_3AA3.png (445853 bytes)
+12-14 10:01:31.577 13908 13908 I UIComponent: IMG: book='Tome of Unlife' images=2 resolved=2 unresolved=0 fallback=0 overwidth=0 tall=2 pages=2
+--- 0x00022DB0 -> 20_after_22DB0.png (1021487 bytes)
+12-14 10:01:38.180 13908 13950 I UIComponent: book IMG: Book/MS02Page02.dds -> texture 212 (512x1024, 2097152 bytes)
+12-14 10:01:42.738 13908 13908 I UIComponent: IMG: book='Elder Scroll' images=1 resolved=1 unresolved=0 fallback=0 overwidth=1 tall=1 pages=1
+12-14 10:01:42.825 13908 13950 I UIComponent: book IMG: Book/ElderScroll01.dds -> texture 213 (512x1024, 2097152 bytes)
+--- 0x0008DCCB -> 30_after_8DCCB.png (809689 bytes)
+12-14 10:01:42.825 13908 13950 I UIComponent: book IMG: Book/ElderScroll01.dds -> texture 213 (512x1024, 2097152 bytes)
+12-14 10:01:54.665 13908 13908 I UIComponent: IMG: book='16 Accords of Madness, v. VI' images=1 resolved=1 unresolved=0 fallback=0 overwidth=0 tall=0 pages=2
+12-14 10:01:54.681 13908 13950 I UIComponent: book IMG: Book/fancy_font/h_62x62.dds -> texture 214 (64x64, 16384 bytes)
+
+--- extra: 0x000982EF Wanted Poster (0x54596a とは別。画像 512x690 + 本文を同ページに持つ検体)
+10:11:08 Book opened: 0x000982EF 'Wanted Poster' (643 chars)
+10:11:09 book IMG: Book/WantedPoster.dds -> texture 217 (512x1024, 2097152 bytes)
+保存: 40_after_wantedposter.png（画像の上に本文が重なる）
+--- extra: 0x00003AA3 の撮り直し（Pause メニューを避けて手順を分けた）
+10:08:12 Book opened: 0x00003AA3 'Tome of Unlife' (121 chars)
+保存: 10_after_3AA3.png（左右ページに MS02Page01 / MS02Page02）

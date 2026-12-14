@@ -1,19 +1,22 @@
 #pragma once
 
-// Placeholder token for a book body <IMG> (#271).
+// Inline token for a book body <IMG> (#271, #273).
 //
-// The original draws the texture; the port only reserves its width for now, so
-// the stripped body carries an inline token instead of losing the image:
+// The original draws the texture inline; the port keeps the image in the byte
+// stream as a token so wrapText can treat it as one indivisible run and the
+// draw pass can paint it:
 //
-//   \x02 + 4 hex digits (width in design px, 0-FFFF) + \x03
+//   \x02 + 4 hex width + 4 hex height + 4 hex src index + \x03   (14 bytes)
 //
-// The wrapper treats the token as one indivisible run whose advance is
-// width * bodyScale. Drawing strips the token (no image yet), so no control
-// bytes reach the glyph atlas.
+// width / height are the tag attributes in design px (the original parses them
+// with "%i", 0x57834b / 0x57837c) and drive both the wrap advance and the quad
+// size; the DDS is only the texture and is stretched onto that quad (UV 0..1).
+// The src index points into the per-book table of <IMG src> strings, so the
+// draw pass does not need to re-parse markup.
 //
-// [推測] The original's exact IMG layout (inline? own line? scaled?) is not
-// ruled yet; see #261.002 / #271. The token and the fallback width are
-// placeholders to be replaced once the canon is known.
+// All 299 vanilla <IMG> tags carry both WIDTH and HEIGHT (measured 2026-12-14),
+// so height 0 is only reachable from malformed or modded data; the caller then
+// skips drawing but keeps the reserved width.
 
 #include <cstddef>
 #include <cstdint>
@@ -23,37 +26,41 @@ namespace oblivion {
 
 inline constexpr char kImageTokenStart = '\x02';
 inline constexpr char kImageTokenEnd = '\x03';
-inline constexpr std::size_t kImageTokenLength = 6;  // start + 4 hex + end
+inline constexpr std::size_t kImageTokenLength = 14;  // start + 3 fields + end
 
-/// [推測] Width used when the DDS cannot be resolved (design px, ~1/7 page).
+/// [推測] Width used when the tag has no WIDTH attribute (~1/7 page).
 inline constexpr uint32_t kBookImageFallbackWidth = 200;
 
-inline std::string makeImageToken(uint32_t widthPx) {
-    if (widthPx > 0xFFFFu) {
-        widthPx = 0xFFFFu;
+struct BookImageToken {
+    uint32_t width = 0;
+    uint32_t height = 0;
+    uint32_t sourceIndex = 0;
+};
+
+inline void appendHex4(std::string& out, uint32_t value) {
+    if (value > 0xFFFFu) {
+        value = 0xFFFFu;
     }
     const char hex[] = "0123456789abcdef";
+    for (int shift = 12; shift >= 0; shift -= 4) {
+        out.push_back(hex[(value >> shift) & 0xF]);
+    }
+}
+
+inline std::string makeImageToken(uint32_t widthPx, uint32_t heightPx, uint32_t sourceIndex) {
     std::string token;
     token.reserve(kImageTokenLength);
     token.push_back(kImageTokenStart);
-    for (int shift = 12; shift >= 0; shift -= 4) {
-        token.push_back(hex[(widthPx >> shift) & 0xF]);
-    }
+    appendHex4(token, widthPx);
+    appendHex4(token, heightPx);
+    appendHex4(token, sourceIndex);
     token.push_back(kImageTokenEnd);
     return token;
 }
 
-/// Reads the token that starts at `pos`. False when the bytes do not form one
-/// (so a stray 0x02 in malformed text is treated as ordinary text).
-inline bool readImageTokenAt(const std::string& text, std::size_t pos, uint32_t& widthPx) {
-    if (pos + kImageTokenLength > text.size()) {
-        return false;
-    }
-    if (text[pos] != kImageTokenStart || text[pos + 5] != kImageTokenEnd) {
-        return false;
-    }
-    uint32_t value = 0;
-    for (std::size_t i = 1; i < 5; ++i) {
+inline bool readHex4(const std::string& text, std::size_t pos, uint32_t& value) {
+    uint32_t parsed = 0;
+    for (std::size_t i = 0; i < 4; ++i) {
         const char c = text[pos + i];
         uint32_t digit = 0;
         if (c >= '0' && c <= '9') {
@@ -65,20 +72,37 @@ inline bool readImageTokenAt(const std::string& text, std::size_t pos, uint32_t&
         } else {
             return false;
         }
-        value = (value << 4) | digit;
+        parsed = (parsed << 4) | digit;
     }
-    widthPx = value;
+    value = parsed;
     return true;
 }
 
-/// Removes every token, leaving the rest of the text byte-identical. Used at
-/// draw time until images are rendered.
+/// Reads the token that starts at `pos`. False when the bytes do not form one
+/// (so a stray 0x02 in malformed text is treated as ordinary text).
+inline bool readImageTokenAt(const std::string& text, std::size_t pos, BookImageToken& out) {
+    if (pos + kImageTokenLength > text.size()) {
+        return false;
+    }
+    if (text[pos] != kImageTokenStart || text[pos + kImageTokenLength - 1] != kImageTokenEnd) {
+        return false;
+    }
+    BookImageToken token;
+    if (!readHex4(text, pos + 1, token.width) || !readHex4(text, pos + 5, token.height) ||
+        !readHex4(text, pos + 9, token.sourceIndex)) {
+        return false;
+    }
+    out = token;
+    return true;
+}
+
+/// Removes every token, leaving the rest of the text byte-identical.
 inline std::string stripImageTokens(const std::string& text) {
     std::string out;
     out.reserve(text.size());
     for (std::size_t i = 0; i < text.size();) {
-        uint32_t width = 0;
-        if (readImageTokenAt(text, i, width)) {
+        BookImageToken token;
+        if (readImageTokenAt(text, i, token)) {
             i += kImageTokenLength;
             continue;
         }

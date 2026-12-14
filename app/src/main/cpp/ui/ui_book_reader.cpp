@@ -161,7 +161,7 @@ bool tagAttributeNumber(const std::string& tag, const std::string& key, uint32_t
 
 std::string stripMarkup(const std::string& in,
                         const std::function<bool(const std::string&, uint32_t&, uint32_t&)>& resolveImage,
-                        ImageStats& stats) {
+                        ImageStats& stats, std::vector<std::string>& srcs) {
     std::string out;
     out.reserve(in.size());
 
@@ -247,7 +247,21 @@ std::string stripMarkup(const std::string& in,
             }
             LOGI("IMG %s: w_esm=%u h_esm=%u w_dds=%u h_dds=%u src=%s",
                  hasDds ? "ok" : "no-dds", layoutW, hEsm, wDds, hDds, src.c_str());
-            out += oblivion::makeImageToken(layoutW);
+            // #273: the quad is the tag size; the DDS only supplies the texture.
+            // Every vanilla tag carries both attributes, so height 0 means
+            // malformed/modded data and the draw pass skips it.
+            const uint32_t drawH = hasH ? hEsm : 0;
+            uint32_t srcIndex = 0;
+            if (!src.empty()) {
+                const auto found = std::find(srcs.begin(), srcs.end(), src);
+                if (found == srcs.end()) {
+                    srcIndex = static_cast<uint32_t>(srcs.size());
+                    srcs.push_back(src);
+                } else {
+                    srcIndex = static_cast<uint32_t>(found - srcs.begin());
+                }
+            }
+            out += oblivion::makeImageToken(layoutW, drawH, srcIndex);
         }
 
         i = close + 1;
@@ -342,9 +356,9 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
         // design-px width scaled like the page, not by glyph advances [推測].
         line.width = 0.0f;
         for (size_t cp = startCp; cp < endCp;) {
-            uint32_t imgWidth = 0;
-            if (oblivion::readImageTokenAt(text, offsets[cp], imgWidth)) {
-                line.width += static_cast<float>(imgWidth) * imageScale;
+            oblivion::BookImageToken imgToken;
+            if (oblivion::readImageTokenAt(text, offsets[cp], imgToken)) {
+                line.width += static_cast<float>(imgToken.width) * imageScale;
                 const size_t endByte = offsets[cp] + oblivion::kImageTokenLength;
                 size_t j = cp;
                 while (j < endCp && offsets[j] < endByte) ++j;
@@ -367,9 +381,9 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
         while (i < count) {
             // #271: an image token is one indivisible run. Break before it when
             // it would overflow (unless it starts the line), never inside it.
-            uint32_t tokenWidth = 0;
-            if (oblivion::readImageTokenAt(text, offsets[i], tokenWidth)) {
-                const float advance = static_cast<float>(tokenWidth) * imageScale;
+            oblivion::BookImageToken token;
+            if (oblivion::readImageTokenAt(text, offsets[i], token)) {
+                const float advance = static_cast<float>(token.width) * imageScale;
                 if (x + advance > maxWidth && i > start) {
                     break;
                 }
@@ -484,7 +498,11 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
          getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale);
 
     ImageStats imgStats;
-    const std::string stripped = stripMarkup(body, imageSizeResolver_, imgStats);
+    std::vector<std::string> srcs;
+    const std::string stripped = stripMarkup(body, imageSizeResolver_, imgStats, srcs);
+    // The src table follows the pages: the draw pass indexes it from the tokens.
+    releaseImageTextures();
+    imageSrcs_ = std::move(srcs);
     LOGI("bookraw: bytes=%zu cps=%zu head=%s",
          body.size(), utf8Offsets(body).size(), hexCps(body).c_str());
     LOGI("bookstrip: bytes=%zu cps=%zu head=%s",
@@ -522,6 +540,8 @@ void UIBookReader::closeBook() {
     touchDown_ = false;
     setVisible(false);
     pages.clear();
+    releaseImageTextures();
+    imageSrcs_.clear();
     bookTitle.clear();
     spread_ = 0;
     if (textRenderer) textRenderer->setBookStyle(false);
@@ -716,6 +736,72 @@ void UIBookReader::render() {
     if (depthTestEnabled) glEnable(GL_DEPTH_TEST);
 }
 
+GLuint UIBookReader::acquireImageTexture(const std::string& src) {
+    if (src.empty() || !imageTextureResolver_) {
+        return 0;
+    }
+    const auto cached = imageTextures_.find(src);
+    if (cached != imageTextures_.end()) {
+        imageCache_.touch(src);
+        return cached->second;
+    }
+    oblivion::RgbaImage img;
+    if (!imageTextureResolver_(src, img) || img.pixels.empty()) {
+        return 0;
+    }
+    GLuint texture = 0;
+    glGenTextures(1, &texture);
+    if (texture == 0) {
+        LOGE("book IMG: glGenTextures failed for %s", src.c_str());
+        return 0;
+    }
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(img.width),
+                 static_cast<GLsizei>(img.height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 img.pixels.data());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    imageTextures_[src] = texture;
+    // The DDS is straight alpha RGBA8888; the caller's blend (SRC_ALPHA,
+    // ONE_MINUS_SRC_ALPHA) is already set by render().
+    for (const std::string& victim : imageCache_.insert(src, img.pixels.size())) {
+        const auto it = imageTextures_.find(victim);
+        if (it != imageTextures_.end()) {
+            glDeleteTextures(1, &it->second);
+            imageTextures_.erase(it);
+        }
+    }
+    LOGI("book IMG: %s -> texture %u (%ux%u, %zu bytes)", src.c_str(), texture,
+         img.width, img.height, img.pixels.size());
+    return texture;
+}
+
+void UIBookReader::releaseImageTextures() {
+    for (auto& entry : imageTextures_) {
+        glDeleteTextures(1, &entry.second);
+    }
+    imageTextures_.clear();
+    imageCache_.clear();
+}
+
+void UIBookReader::drawBookImage(uint32_t sourceIndex, float x, float y, float w, float h) {
+    if (w <= 0.0f || h <= 0.0f || sourceIndex >= imageSrcs_.size()) {
+        return;
+    }
+    const GLuint texture = acquireImageTexture(imageSrcs_[sourceIndex]);
+    if (texture == 0) {
+        return;
+    }
+    // Stretch the whole texture onto the tag-sized quad (UV 0..1): the shipped
+    // DDS is padded to a power of two (62x62 tag -> 64x64 texture), so the
+    // padded edge shrinks with the rest instead of being cropped.
+    UIDrawHelper::drawTexturedQuad(x, y, w, h, texture, glm::vec4(1.0f),
+                                   screenWidth, screenHeight);
+}
+
 void UIBookReader::renderBody() {
     if (!textRenderer || pages.empty()) return;
 
@@ -731,17 +817,40 @@ void UIBookReader::renderBody() {
     textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
     textRenderer->setBookStrictGlyphs(true);
 
-    auto drawPage = [&](const std::string& pageText, float x) {
+    auto drawPage = [&](const std::string& pageText, float x0) {
         float y = top;
         std::istringstream stream(pageText);
         std::string line;
         while (std::getline(stream, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
-            // No image drawing yet (#271): drop the reserved-width tokens so
-            // no control bytes reach the glyph atlas.
-            const std::string drawable = oblivion::stripImageTokens(line);
-            textRenderer->renderText(drawable, x, y,
-                glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
+            // #273: a line is a sequence of text runs and image quads. The
+            // image advance equals the wrap advance (token width * canvasScale),
+            // so the text after a quad starts where the wrapper put it.
+            float x = x0;
+            std::string run;
+            for (std::size_t i = 0; i < line.size();) {
+                oblivion::BookImageToken token;
+                if (oblivion::readImageTokenAt(line, i, token)) {
+                    if (!run.empty()) {
+                        textRenderer->renderText(run, x, y,
+                            glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
+                        x += textRenderer->getTextWidth(
+                            run, bodyScale_, FontType::KingthingsRegular);
+                        run.clear();
+                    }
+                    const float imageW = static_cast<float>(token.width) * canvasScale;
+                    const float imageH = static_cast<float>(token.height) * canvasScale;
+                    drawBookImage(token.sourceIndex, x, y, imageW, imageH);
+                    x += imageW;
+                    i += oblivion::kImageTokenLength;
+                    continue;
+                }
+                run.push_back(line[i++]);
+            }
+            if (!run.empty()) {
+                textRenderer->renderText(run, x, y,
+                    glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
+            }
             y += lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
         }
     };

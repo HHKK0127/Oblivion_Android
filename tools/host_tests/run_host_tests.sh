@@ -256,6 +256,7 @@ SOURCES=(
   app/src/main/cpp/tests/asset_extension_tests.cpp
   app/src/main/cpp/tests/book_image_token_tests.cpp
   app/src/main/cpp/tests/dds_decode_tests.cpp
+  app/src/main/cpp/tests/book_image_cache_tests.cpp
   app/src/main/cpp/tests/armo_subrecords_tests.cpp
   app/src/main/cpp/tests/asset_priority_bsa_tests.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
@@ -300,6 +301,7 @@ SOURCES=(
   app/src/main/cpp/tests/player_character_state_tests.cpp
   app/src/main/cpp/tests/dds_upload_tests.cpp
   app/src/main/cpp/tests/esm_integrity_tests.cpp
+  app/src/main/cpp/tests/esm_layout_tests.cpp
   app/src/main/cpp/tests/ui_button_tests.cpp
   app/src/main/cpp/tests/ui_component_tests.cpp
   app/src/main/cpp/tests/ui_widget_tests.cpp

@@ -1,0 +1,18 @@
+== before ==
+Physical size: 1920x1200
+Physical density: 240
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+--- 0x00003AA3 -> 10_before_3AA3.png (122405 bytes)
+12-14 08:19:08.315  9058  9058 I UIComponent: IMG: book='Tome of Unlife' images=2 resolved=0 unresolved=2 fallback=0 overwidth=0 tall=2 pages=2
+12-14 08:19:08.315  9058  9058 W UIComponent: IMG_UNRESOLVED: book='Tome of Unlife' 2/2 image(s) have no DDS - not drawn (layout still uses the ESM attributes)
+--- 0x00022DB0 -> 20_before_22DB0.png (124461 bytes)
+12-14 08:19:08.315  9058  9058 W UIComponent: IMG_UNRESOLVED: book='Tome of Unlife' 2/2 image(s) have no DDS - not drawn (layout still uses the ESM attributes)
+12-14 08:19:32.955  9058  9058 I UIComponent: IMG: book='Elder Scroll' images=1 resolved=0 unresolved=1 fallback=0 overwidth=1 tall=1 pages=1
+12-14 08:19:32.955  9058  9058 W UIComponent: IMG_UNRESOLVED: book='Elder Scroll' 1/1 image(s) have no DDS - not drawn (layout still uses the ESM attributes)
+--- 0x0008DCCB -> 30_before_8DCCB.png (804732 bytes)
+12-14 08:19:32.955  9058  9058 W UIComponent: IMG_UNRESOLVED: book='Elder Scroll' 1/1 image(s) have no DDS - not drawn (layout still uses the ESM attributes)
+12-14 08:19:59.076  9058  9058 I UIComponent: IMG: book='16 Accords of Madness, v. VI' images=1 resolved=0 unresolved=1 fallback=0 overwidth=0 tall=0 pages=2
+12-14 08:19:59.076  9058  9058 W UIComponent: IMG_UNRESOLVED: book='16 Accords of Madness, v. VI' 1/1 image(s) have no DDS - not drawn (layout still uses the ESM attributes)

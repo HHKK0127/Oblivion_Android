@@ -2,7 +2,10 @@
 
 #include "ui_panel.h"
 #include "text_renderer.h"
+#include "../assets/dds_decode.h"
+#include "book_image_cache.h"
 #include <string>
+#include <unordered_map>
 #include <vector>
 #include <cstdint>
 #include <functional>
@@ -24,6 +27,10 @@ public:
     // width and reports the per-book count. Rendering the image is out of scope.
     using ImageSizeResolver =
         std::function<bool(const std::string& src, uint32_t& width, uint32_t& height)>;
+    // Resolves an <IMG src> to decoded RGBA for drawing (#273). The texture is
+    // stretched onto the tag-sized quad, so this only supplies pixels.
+    using ImageTextureResolver =
+        std::function<bool(const std::string& src, oblivion::RgbaImage& out)>;
 
     explicit UIBookReader(const std::string& title = "");
     ~UIBookReader() override = default;
@@ -41,6 +48,9 @@ public:
                   uint8_t flags = 0);
     void setImageSizeResolver(ImageSizeResolver resolver) {
         imageSizeResolver_ = std::move(resolver);
+    }
+    void setImageTextureResolver(ImageTextureResolver resolver) {
+        imageTextureResolver_ = std::move(resolver);
     }
 
     void closeBook();
@@ -61,7 +71,18 @@ public:
 private:
     TextRenderer* textRenderer = nullptr;
     ImageSizeResolver imageSizeResolver_;
+    ImageTextureResolver imageTextureResolver_;
     CloseCallback onClose;
+
+    // Book <IMG> textures (#273): the src table is built by stripMarkup, the
+    // textures are uploaded lazily on the render thread and evicted by a
+    // byte-budgeted LRU (book_image_cache.h).
+    std::vector<std::string> imageSrcs_;
+    std::unordered_map<std::string, GLuint> imageTextures_;
+    oblivion::BookImageCache imageCache_;
+    GLuint acquireImageTexture(const std::string& src);
+    void releaseImageTextures();
+    void drawBookImage(uint32_t sourceIndex, float x, float y, float w, float h);
 
     std::string bookTitle;
     std::vector<std::string> pages;

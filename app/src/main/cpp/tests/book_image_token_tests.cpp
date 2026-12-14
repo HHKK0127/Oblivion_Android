@@ -65,45 +65,63 @@ bool BookImageTokenTests::runAllTests() {
     results.clear();
     const auto t0 = std::chrono::high_resolution_clock::now();
 
-    // 1. Token wire form: start + 4 hex + end, 6 bytes, width recovered.
+    // 1. Token wire form: start + width + height + src index + end, 14 bytes.
     {
-        const std::string token = oblivion::makeImageToken(512);
-        record("token is six bytes", token.size() == oblivion::kImageTokenLength);
-        uint32_t width = 0;
-        record("token decodes back to its width",
-               oblivion::readImageTokenAt(token, 0, width) && width == 512);
-        record("token width is hex", token == std::string("\x02" "0200" "\x03"));
+        const std::string token = oblivion::makeImageToken(512, 650, 7);
+        record("token is fourteen bytes", token.size() == oblivion::kImageTokenLength);
+        oblivion::BookImageToken read;
+        record("token decodes back to its fields",
+               oblivion::readImageTokenAt(token, 0, read) && read.width == 512 &&
+                   read.height == 650 && read.sourceIndex == 7);
+        record("token fields are hex",
+               token == std::string("\x02" "0200" "028a" "0007" "\x03"));
 
-        const std::string zero = oblivion::makeImageToken(0);
-        record("zero-width token still parses",
-               oblivion::readImageTokenAt(zero, 0, width) && width == 0);
+        const std::string zero = oblivion::makeImageToken(0, 0, 0);
+        record("zero token still parses",
+               oblivion::readImageTokenAt(zero, 0, read) && read.width == 0 &&
+                   read.height == 0 && read.sourceIndex == 0);
 
-        const std::string clamped = oblivion::makeImageToken(70000);
-        record("width clamps at FFFF",
-               oblivion::readImageTokenAt(clamped, 0, width) && width == 0xFFFF);
+        const std::string clamped = oblivion::makeImageToken(70000, 70000, 70000);
+        record("fields clamp at FFFF",
+               oblivion::readImageTokenAt(clamped, 0, read) && read.width == 0xFFFF &&
+                   read.height == 0xFFFF && read.sourceIndex == 0xFFFF);
+
+        const std::string text = std::string("ab") + oblivion::makeImageToken(78, 61, 3);
+        record("token is found at a non-zero offset",
+               oblivion::readImageTokenAt(text, 2, read) && read.width == 78 &&
+                   read.height == 61 && read.sourceIndex == 3);
     }
 
     // 2. Malformed tokens are ordinary text, not silent drops.
     {
-        uint32_t width = 0;
+        oblivion::BookImageToken read;
         record("missing end byte is rejected",
-               !oblivion::readImageTokenAt(std::string("\x02" "0200" "x"), 0, width));
+               !oblivion::readImageTokenAt(
+                   std::string("\x02" "0200" "028a" "0007" "x"), 0, read));
         record("bad hex digit is rejected",
-               !oblivion::readImageTokenAt(std::string("\x02" "02g0" "\x03"), 0, width));
+               !oblivion::readImageTokenAt(
+                   std::string("\x02" "02g0" "028a" "0007" "\x03"), 0, read));
         record("short buffer is rejected",
-               !oblivion::readImageTokenAt(std::string("\x02" "02"), 0, width));
+               !oblivion::readImageTokenAt(std::string("\x02" "02"), 0, read));
         record("wrong start byte is rejected",
-               !oblivion::readImageTokenAt(std::string("x" "0200" "\x03"), 0, width));
+               !oblivion::readImageTokenAt(
+                   std::string("x" "0200" "028a" "0007" "\x03"), 0, read));
+        record("truncated tail is rejected",
+               !oblivion::readImageTokenAt(
+                   std::string("\x02" "0200" "028a" "0007"), 0, read));
     }
 
     // 3. Draw-time strip removes every token and nothing else.
     {
-        const std::string text = std::string("a") + oblivion::makeImageToken(512) +
-                                 "b" + oblivion::makeImageToken(64) + "c";
+        const std::string text = std::string("a") + oblivion::makeImageToken(512, 650, 0) +
+                                 "b" + oblivion::makeImageToken(64, 61, 1) + "c";
         record("tokens are stripped, text kept",
                oblivion::stripImageTokens(text) == "abc");
         record("plain text is unchanged",
                oblivion::stripImageTokens("hello") == "hello");
+        record("adjacent tokens both strip",
+               oblivion::stripImageTokens(oblivion::makeImageToken(1, 2, 3) +
+                                          oblivion::makeImageToken(4, 5, 6)) == "");
     }
 
     // 4. DDS header read: width from offset 16, height from 12.

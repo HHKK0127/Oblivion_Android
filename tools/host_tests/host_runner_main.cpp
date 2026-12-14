@@ -18,6 +18,7 @@
 #include "tests/asset_extension_tests.h"
 #include "tests/book_image_token_tests.h"
 #include "tests/dds_decode_tests.h"
+#include "tests/book_image_cache_tests.h"
 #include "tests/armo_subrecords_tests.h"
 #include "tests/asset_priority_bsa_tests.h"
 #include "tests/mesh_builder_tests.h"
@@ -46,6 +47,7 @@
 #include "tests/player_character_state_tests.h"
 #include "tests/dds_upload_tests.h"
 #include "tests/esm_integrity_tests.h"
+#include "tests/esm_layout_tests.h"
 #include "tests/ui_button_tests.h"
 #include "tests/ui_component_tests.h"
 #include "tests/ui_widget_tests.h"
@@ -154,6 +156,11 @@ int main() {
         DdsDecodeTests t;
         const bool ok = t.runAllTests();
         runSuite("DdsDecodeTests", ok, t.getSummary(), failed);
+    }
+    {
+        BookImageCacheTests t;
+        const bool ok = t.runAllTests();
+        runSuite("BookImageCacheTests", ok, t.getSummary(), failed);
     }
     {
         ArmoSubrecordTests t;
@@ -349,6 +356,12 @@ int main() {
             EsmIntegrityTests t;
             const bool ok = t.runAllTests();
             runSuite("EsmIntegrityTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            EsmLayoutTests t;
+            const bool ok = t.runAllTests();
+            runSuite("EsmLayoutTests", ok, t.getSummary(), failed, t.wasSkipped());
         }
 
         {
