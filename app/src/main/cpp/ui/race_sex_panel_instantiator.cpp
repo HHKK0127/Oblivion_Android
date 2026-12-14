@@ -164,7 +164,7 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
     if (!age_value_widget_) {
         auto age = std::make_shared<oblivion::ui::MenuTextComponent>("AgeValue", text_renderer);
         age->setFont(FontType::TahomaBoldSmall);
-        age->setJustify("left");
+        age->setJustify("right");
         age->setTextColor(kLabelColor);
         age->initialize();
         age_value_widget_ = age;
@@ -282,7 +282,9 @@ void RaceSexPanel::applyLayout() {
         // §10.4: the race toggle shows the selected race name; the description
         // text shows the selected race's description.
         if (e.id == AGE_SLIDER_ID && age_value_widget_) {
-            age_value_widget_->setPosition(r.x + r.w * 0.72f, r.y);
+            // Right-justified at the row edge: a two-digit value must not clip at
+            // the right end (the label anchor is the rect right edge, minus margin).
+            age_value_widget_->setPosition(r.x + r.w - 10.0f * s, r.y);
             age_value_widget_->setSize(r.w * 0.28f, r.h);
             age_value_widget_->setVisible(isElementVisible(e.page_slot, row));
             setWidgetScale(age_value_widget_.get(), s);
