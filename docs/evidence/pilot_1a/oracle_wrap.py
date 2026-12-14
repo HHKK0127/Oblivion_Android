@@ -187,7 +187,10 @@ def wrap(text, max_width, font_size, adv, mult):
                 # (0x5772cd..0x5772d7 compares before adding); small images
                 # share the line. `i > start` keeps an over-wide image on an
                 # empty line from breaking forever.
-                a = int("".join(cps[i + 1:i + 5]), 16) * fscale
+                # The reserved width is design px scaled by canvasScale (the
+                # page scale), not by the text multiplier: canvasScale =
+                # fscale / mult (1.25 on 1920x1200).
+                a = int("".join(cps[i + 1:i + 5]), 16) * (fscale / mult)
                 if x + a > max_width and i > start:
                     break
                 x += a
