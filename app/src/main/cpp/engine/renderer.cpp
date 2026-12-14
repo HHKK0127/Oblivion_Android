@@ -16,6 +16,7 @@
 #include "../system/oblivion_ini_defaults.h"
 #include "../system/oblivion_ini.h"
 #include "../assets/dds_header.h"
+#include "../ui/book_image_texture.h"
 #include "../world/door.h"
 #include "../game/container.h"
 #include "../game/encumbrance.h"
@@ -844,6 +845,8 @@ bool Renderer::initGameSystems() {
                 height = dims.height;
                 return true;
             });
+        bookReaderUI->setImageTextureResolver(oblivion::makeBookImageTextureResolver(
+            [this] { return assetManager.get(); }));
         LOGI("UIBookReader initialized successfully");
     }
 
