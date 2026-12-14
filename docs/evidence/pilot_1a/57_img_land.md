@@ -54,3 +54,27 @@ TOTAL                                  19   6    8      -
 - 画像の後に本文がある本の重なり/押し出しの画素（描画後）。
 - 白紙ページの有無の外部証拠（原作 PC）。
 - Lane 2（DDS 実寸と属性の乖離率）: 行区切りは属性なので land を止めない。描画側の資料。
+
+## 5. 追記（push ゲート・2026-12-14）
+
+```text
+gate1  host tests（HEAD、OBLIVION_ALLOW_WSL=1）: ALL GREEN（0 failed / 0 skipped）
+gate2  新ビルド（40171811）で strict 25 冊を再測:
+       compare_wraplines.py → books=25 failures=0
+       pages= は 31 ログの冊別値と compared=25 mismatched=0（旧合計 29）
+```
+
+- `stripMarkup` は 887 冊共通の経路なので、旧ログの failures=0 では足りない。
+  新ビルドで strict 25 の行区切りと `pages=` が全冊一致したことをここに固定する。
+- 初回 open が落ちる現象（chargen 直後の数回）があり、ウォームアップ 2 回の後に
+  25 冊を取得した。冊数が足りない run は `books=` と `compared=` で検出できる。
+
+### 描画の接続率
+
+- `IMG_UNRESOLVED` は **10/10 冊（全画像）**。ログは `AssetManager: File not found:
+  Book/ElderScroll01.dds` で、**DDS 解決率 0%**。`Book/` 始まりのパスに `Textures\`
+  前置と BSA 選択が入っていないためと思われるが、**推測で直さない**（描画の別項目）。
+- したがって `w_esm = w_dds` の一致率はまだ測れない（w_dds は常に 0）。
+  描画接続後に、乖離した冊と src を列挙する。
+- `40171811`（app）と `97d45535`（oracle ×1.25）は**対で使う**。片方だけを
+  bisect すると app 側が赤になる。
