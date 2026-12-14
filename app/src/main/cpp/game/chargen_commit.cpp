@@ -42,6 +42,12 @@ CommitResult commit(NpcManager* npcMgr, Player& player, const CommitInput& in) {
             r.raceApplied = true;
         }
     }
+    // #016 stage 1: carry the class byte without gating anything yet. The
+    // original skips the race re-apply when class == 0x230E6 because race was
+    // already applied live; the port has no live apply until stage 2, so the
+    // guard stays out (stage 3).
+    player.classFormID = in.classFormID;
+
     if (!in.name.empty()) {
         player.name = in.name;
         r.nameApplied = true;
@@ -49,8 +55,8 @@ CommitResult commit(NpcManager* npcMgr, Player& player, const CommitInput& in) {
     // #161 device evidence: log the race id plus HP/attributes here to show what
     // the commit actually applied. Health is not wired yet (V-664-3), so hp is
     // unchanged; str/end now reflect the race ATTR (V-664-2).
-    LOGI("chargen commit applied: race=0x%08X hp=%.0f/%.0f str=%d end=%d gender=%u",
-         player.raceFormID, player.health, player.maxHealth,
+    LOGI("chargen commit applied: race=0x%08X class=0x%08X hp=%.0f/%.0f str=%d end=%d gender=%u",
+         player.raceFormID, player.classFormID, player.health, player.maxHealth,
          player.attributes.Strength, player.attributes.Endurance,
          static_cast<unsigned>(player.gender));
     return r;

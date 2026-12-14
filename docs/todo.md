@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 026a6dcf1c3386fd82b85047275aed5f1a268a1f -->
+<!-- hash: cc476de4ba9fbfb975609730dcb09ec76e102c5b -->
 
 ## todo
 
@@ -28,8 +28,6 @@
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
-- [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
-  > ai-todo:#178  【証拠】emulator-5554 で `docs/smoke-tests/newgame.sh` を実行。タイトルの `Menu hit rect [1] 'New'` 中央 (485,682) をタップ → `Menu selection: New Game` 確認 → 約 13 秒後に `Process com.example.oblivion (pid 7948) has died: fg TOP`。【tombstone_24（15:30:20）】`signal 6 (SIGABRT)` / `Abort message: terminating due to uncaught exception of type std::__ndk1::bad_weak_ptr`。backtrace: `Renderer::render` → `Renderer::setChargenUi(ChargenUi::Panel)` → `RaceSexPanel::instantiate(TextRenderer*)+953` → `UIComponent::addChild(std::shared_ptr<UIComponent>)+242` → `__cxa_throw` → `abort`。tombstone_23（15:23）も同一。【原因】`UIComponent : public std::enable_shared_from_this<UIComponent>`（ui_component.h:80）で、`addChild` が `child->setParent(shared_from_this())` を呼ぶが、`RaceSexPanel` は `std::unique_ptr<RaceSexPanel> raceSexPanel;`（renderer.h:143）＋`std::make_unique<RaceSexPanel>()`（renderer.cpp:8943）で所有されているため `shared_from_this()` が `std::bad_weak_ptr` を投げ、未捕捉で abort。【修正案】(a) 直ちに解消: `raceSexPanel` を `std::shared_ptr` にし `std::make_shared<RaceSexPanel>()` で作る（2 行）。(b) 本質: `UIComponent` の親を非所有ポインタ（`UIComponent* parent_`）へ変え、`enable_shared_from_this` 依存を外す（renderer.h は 17 個の UI を unique_ptr で持つため同型の罠が残る）。【影響】chargen が描画されないため golden 採取は不能（`--update` を実行していたら Android ランチャー画面を golden に焼いていた）。
 - [ ] `      #023` 【RE レーン依頼・中優先】Race ページの説明文本体（選択種族の DESC）の供給元と流し込み先 trait。
   > ai-todo:#177  #96 で「見出しのみ描画」とした箇所の解消。既知: Race ページの Text 行の string は sRaceDescription="Race Description"（見出し）。実際の種族説明は選択種族の DESC をコードが流し込む（v610 §1.2 注記）。v283 は sRaceDescription GMST の読者 → chargen 変数 `0xFB4` と記録。未確定: (1)選択種族の説明文（RACE レコードの DESC サブレコード等）を EXE がどの tile のどの trait へ書くか（書手アドレスと trait id）。`0xFB4`（user6 相当）が sRaceDescription の**見出し**用か本文明用か、実際の用途 (2)見出し GMST と本文明の関係、XML の該当 tile（`race_name` 等）との対応 (3)本文明が更新されるタイミング（種族トグル変更時か、ページ表示時か）。根拠: tmp/re/v610_racesexmenu_page_rows_ruling.md §1.2、v283_v62_residuals4.md §項目1、v296 §6-1。対象 md5 cdd2f0c5eff198d4f26b7b5b54ce4930。     `#在庫:RE`
 - [ ] `      #024` 【RE レーン依頼・中優先】RaceSexMenu の Random/Reset 実行本体の全容（確認ダイアログ \`FUN_00579C10\` 経由）。
@@ -92,14 +90,11 @@
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
 - [ ] `      #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
   > 2026-12-08 BSXFlags 増分 landed（commit 88bde3e3）。実装: nif-core の WalkState.bsx_flags（BSXFlags 腕で u32 を保持）、nif-ffi の nif_bsxflags_count / nif_bsxflags_value（追加のみ）、app NIFParser の bsxFlagsCount/bsxFlagValue、dump.cpp の bsxflags 行（10進+16進）、orig_src（ローカル専用）にも同じ収集。検証: fixture で BSXFlags を含む 75 本のうち 75 本すべて dump_orig=dump_rust（値は 0x2 の非ゼロ）、nif_oracle_check 104 same / 0 diff、assembleDebug BUILD SUCCESSFUL 37m55s。罠: scripts/nif_oracle_check.py --update の find_exe は path+'.exe' を先に見るため、古い Windows 版 dump_orig.exe があると 104 本が parse=0 で焼き直される。今回は .exe を退避して ELF 版で再生成し、amend した。次は bhkCollisionObject の 1 参照で序数規約（ordinal.h）を入れる。
-- [ ] `      #237` 【作製・低】disablefade のフェード除外と _mouseover_any の供給を port に反映する（v690）
-  > 【zword で FUN_0057EA20 を確認（2026-12-08）】instructions_at で命令単位は完全一致（0x57ea7c `push 0FA9h` → 0x57ea83 call 0x588BD0(GetTraitF) → 0x57ea88 `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h` → `jp 0x57EAE5` → 0x57ea99 `fld [esp+1Ch]`(=param_2) → `fabs` → `fld1`/`fcom` → `test ah,41h` → `jne`）。decompile の疑似コードは 32-bit x86 の operand が未モデル（__opaque 多発）で低忠実度 → 32-bit では instructions_at を使う。実装は凍結解除後。
 - [ ] `      #241` 【作製・中優先】9-slice の UV を crop 副矩形へ（v723/v755, #240 裁定）＋ filewidth/fileheight 保持
   > port は現在テクスチャ全体 0..1。原作は u0=cropx/filewidth, du=width/filewidth（crop 副矩形を filewidth(0xFE7)/fileheight(0xFE8) で正規化、0x58F1AC, v755）。port を crop 副矩形 UV へ直し filewidth/fileheight を保持。bottom/right span=52/51、center に zoom-1/depth2、clamp 無し。根拠 tmp/re/v723_9slice_consumer.md / tmp/re/v755_9slice_uv.md。実装は Part B（L2）。
 - [ ] `      #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
-- [ ] `      #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
 - [ ] `      #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [ ] `      #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
@@ -114,27 +109,28 @@
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
   > 現状（2026-12-12）: 1a は commit 02eea8c9 / c132377a、evidence は docs/evidence/pilot_1a/（00_provenance, 02_condition1, 03_1a_wrap, 04_device_log, 05_crlf_ruling, oracle_wrap.py）。幅の根拠は book_menu.xml:15-19 の user4=510（user0=true）＋ exe 0x596067。canvasScale は 1.25（screen=1920x1200）。残: LF/<br> のモデル（t#261.4/261.5）、端末復帰待ち（t#261.6/261.7）。
-- [ ] `  #261.002` 1a-2 縦・ページ境界・pagecount（0xFEF）
-  > blocker は外した（tsumugi は親が blocked だと子も blocked にするため、子 5 件を blocker にすると『261.2 が子を待ち、子が親に止められる』デッドロックになる）。着手条件は description に残す: 261.2.1〜261.2.5 が閉じてから。261.2.3 は 2026-12-12 に done。
-- [ ] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
-- [ ] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
 - [ ] `#261.2.007` 【端末待ち】実機 app=1128 で book footer の nav 遮蔽を判定
   > 端末待ちの手順を docs/evidence/device_queue/2026-12-13_plan.md にまとめた。使う前後に mCurrentFocus を確認し、APK sha と inset を控える。手順と期待ログは同ファイル §3。
-- [ ] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
-- [ ] `  #261.008` 【作製・中】scroll レイアウトの移植（990x740 下端基準、take x50 / exit x845、y=roller.y+72、prev/next 無し）
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
-- [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
-  > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
-- [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
-  > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
 - [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
+
+## blocked
+
+- [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
+  > ai-todo:#178  【証拠】emulator-5554 で `docs/smoke-tests/newgame.sh` を実行。タイトルの `Menu hit rect [1] 'New'` 中央 (485,682) をタップ → `Menu selection: New Game` 確認 → 約 13 秒後に `Process com.example.oblivion (pid 7948) has died: fg TOP`。【tombstone_24（15:30:20）】`signal 6 (SIGABRT)` / `Abort message: terminating due to uncaught exception of type std::__ndk1::bad_weak_ptr`。backtrace: `Renderer::render` → `Renderer::setChargenUi(ChargenUi::Panel)` → `RaceSexPanel::instantiate(TextRenderer*)+953` → `UIComponent::addChild(std::shared_ptr<UIComponent>)+242` → `__cxa_throw` → `abort`。tombstone_23（15:23）も同一。【原因】`UIComponent : public std::enable_shared_from_this<UIComponent>`（ui_component.h:80）で、`addChild` が `child->setParent(shared_from_this())` を呼ぶが、`RaceSexPanel` は `std::unique_ptr<RaceSexPanel> raceSexPanel;`（renderer.h:143）＋`std::make_unique<RaceSexPanel>()`（renderer.cpp:8943）で所有されているため `shared_from_this()` が `std::bad_weak_ptr` を投げ、未捕捉で abort。【修正案】(a) 直ちに解消: `raceSexPanel` を `std::shared_ptr` にし `std::make_shared<RaceSexPanel>()` で作る（2 行）。(b) 本質: `UIComponent` の親を非所有ポインタ（`UIComponent* parent_`）へ変え、`enable_shared_from_this` 依存を外す（renderer.h は 17 個の UI を unique_ptr で持つため同型の罠が残る）。【影響】chargen が描画されないため golden 採取は不能（`--update` を実行していたら Android ランチャー画面を golden に焼いていた）。
+- [ ] `      #237` 【作製・低】disablefade のフェード除外と _mouseover_any の供給を port に反映する（v690）
+  > 【zword で FUN_0057EA20 を確認（2026-12-08）】instructions_at で命令単位は完全一致（0x57ea7c `push 0FA9h` → 0x57ea83 call 0x588BD0(GetTraitF) → 0x57ea88 `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h` → `jp 0x57EAE5` → 0x57ea99 `fld [esp+1Ch]`(=param_2) → `fabs` → `fld1`/`fcom` → `test ah,41h` → `jne`）。decompile の疑似コードは 32-bit x86 の operand が未モデル（__opaque 多発）で低忠実度 → 32-bit では instructions_at を使う。実装は凍結解除後。
+- [ ] `      #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
+- [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
+  > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
+- [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
+  > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
 - [ ] `      #273` 【作製・中】book の &lt;IMG> 描画（DDS 解決 Book/ パスと実寸）×画像の重なり/押し出しの画素
   > 【未解決の内訳（2026-12-14）】docs/evidence/271/05_unresolved_breakdown.md - 10 冊 19 枚: resolved 0 / unresolved 19。すべて `AssetManager: File not found: Book/*.dds`。 - width/height/src の欠落は 0（バニラ全 299 枚でも 0）。未解決の理由は属性ではなくパス解決。 - 行区切りは ESM 属性由来なので failures=0 と両立。属性欠落時の既定幅は #274（低）。
-- [ ] `      #274` 【作製・低】book &lt;IMG> の width/height 属性が無い場合の既定幅
 
 ## done
 
@@ -158,6 +154,12 @@
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
   > landed: commit 8b710ec3（push 済み、HEAD=origin/master=8b710ec3）。  実装: `ui/game_console.h`（GameSystemRefs::clearSpells ＋ cmdClearSpells 宣言）、`ui/game_console.cpp`（registerCommand("clearspells") ＋ cmdClearSpells）、`engine/renderer.cpp` ref 1 行。  実機確認（G0011K0602760BPN、実 ESM、before/after 両ビルド）: - after: `console clearspells: known=3 equipped=0` → MAG で `Opened spell selection panel with 0 spells`（空パネルが開く）。 - before（早期 return を一時的に戻したビルド）: MAG で `No spells available for player`（パネル開かず）。 - 3 件ケース（回帰）: `Opened spell selection panel with 3 spells`。 証拠: docs/evidence/246/{01,02,03}_*、README。
 - [x] `  #261.001` 1a 横折り返し（510×canvasScale・oracle 突合）
+- [x] `  #261.002` 1a-2 縦・ページ境界・pagecount（0xFEF）
+  > blocker は外した（tsumugi は親が blocked だと子も blocked にするため、子 5 件を blocker にすると『261.2 が子を待ち、子が親に止められる』デッドロックになる）。着手条件は description に残す: 261.2.1〜261.2.5 が閉じてから。261.2.3 は 2026-12-12 に done。
+- [x] `#261.2.001` 【RE】縦上限の供給元（[esp+0x2c] の trait と 0x57d7a0 の既定）
+  > 2026-12-14 棚卸し: #261 の本文チェックリストへ畳んだ（子としては close）。
+- [x] `#261.2.002` 【RE】pagecount の丸め（0x577c10 が ceil か floor か）
+  > 2026-12-14 棚卸し: #261 の本文チェックリストへ畳んだ（子としては close）。
 - [x] `#261.2.003` 【RE】前進幅 +0x24+0x2c+0x30 の意味（0,-1 の既定・例外 1 件）
   > 確定（commit aabfbc6e）: 前進 = record+0x24 + 0x2c + 0x30（0x57715C..0x577173、+0x24==0 の record は 0）。record は 296+cp*56 で全 5 フォントが 14,632B。tahoma は 141 中 140 が (+0x2c,+0x30)=(0,-1)、例外は cp=236 'ì' の (8,-1,-1)→6。handwritten 'A' は (34,-4,-2)、daedric 'A' は (25,0,0) でフォントごとに実値。旧ローダの f[0]=-1 は 8B ずらしで前 record の右ベアリングを読んでいたため。実装は base 296・codepoint 索引・advance=w+a+b。8 冊再測 4/6/3/5/71/5/55/73、oracle failures=0。旧モデル (adv=w) は長い 4 冊だけ不一致（陰性対照 4 件）。
 - [x] `#261.2.004` 【RE】空白幅の供給元（.fnt の space record が空）
@@ -166,6 +168,8 @@
   > 確定: 0x5787CF の BR 分岐は add dword [esp+18h],1 と jmp 0x577DF8 だけで、バッファ長や空フラグをリセットしない。0x577B40 の範囲にも cmp 0x20 は 0 件。よって <br> 直後の空白は run として残る。port の「先頭空白を保持」は原作と一致（16 Accords の ' Volume VI' はそのまま）。887 冊の <br> + space は 35 件。commit 3b7e72cc + trim の次コミット、docs/evidence/pilot_1a/16_advance_minus_one.md §10。
 - [x] `#261.2.006` 【RE】IMG の幅占有（SRC の後続とサイズの置き場）
   > 部分確定: IMG 分岐 0x578144 は SRC の後、0x57834B で WIDTH（0xA68AE8）→ 0xE0、0x57837C で HEIGHT（0xA68AE0）→ 0xE4 に数値を格納する（0x98629E で parse）。ただし 0x578000..0x578960 に 0xE0/0xE4 の読み出しが見当たらず、画像 run の幅が行幅に加算されるかはまだ未確定。run 作成は 0x5783B1 の 0x577060/0x577B40 経由で、現在の char 状態 [esi] を使う。次は 0x5783B1 で [esi+0x24] に 0xE0 が入るか、またはタグ情報の出力先を読む。16 Accords の 1 行目は 'ircine's Tale' が短いため、62px の有無で行数は変わらない見込み。
+- [x] `  #261.003` 1b wrapwidth/font をメニュー評価器（BookMenu.user4/user5）から供給
+  > 2026-12-14 棚卸し: #261 の本文チェックリストへ畳んだ（子としては close）。
 - [x] `  #261.004` 【RE】区切りラン 0x1E/0x14/0x23/0x19 の幅を確定
   > CS 1.2.404 の傍証（docs/evidence/pilot_1a/09_construction_set.md）: TESConstructionSet.exe 0x1178e4 が CRLF(0D 0A) を dword '<br>' へ置換する。BookExport は <div align="left"> を付け、逆変換（<br>→CRLF）は 0 件。作者は改行を CRLF で保存し、CS の整形は <br>。よってゲームは両方を改行として扱う必要があり、0x58dd8f の畳み込みが必須。残: 種別 0x1E/0x14/0x23/0x19 の幅、<br><br> の畳み込み範囲。
 - [x] `  #261.005` 【RE】&lt;div>/&lt;p> と &lt;br> の扱い（タグ名判別の所在）
@@ -174,6 +178,8 @@
   > エミュレータ（Pixel_API34、1920x1200/240dpi）で部分実測: dumpsys は app=1920x1110（90px バー）だが Renderer は screen=1920x1200 を取り canvasScale=1.25。つまり『実サーフェスより大きい高さで scale を取る』コード事実はエミュレータでも再現。ただし bookReaderUI が既定 100x100 のままで footer が画面下端に無いため、nav に隠れるかは判定不能。パネル全画面化後に実測。CR 除去後の 3 冊は oracle failures=0、21.51px 行 0。
 - [x] `  #261.007` 【端末待ち】mcpproxy android upstream の ADB_PATH 実動作確認
   > 結論: ADB_PATH は未対応。android-mcp-server の discoverPath()（dist/adb.js:9-24）は ANDROID_HOME → macOS SDK → PATH の順でしか探さず、ADB_PATH を読まない。Windows adb.exe を指しても Linux SDK の adb が使われる。エミュレータを立てても android:list_devices は No devices のまま（restart 後も同じ）。android upstream は quarantine に戻した。エミュレータ操作は adb.exe -s emulator-5554 を直接使う。
+- [x] `  #261.008` 【作製・中】scroll レイアウトの移植（990x740 下端基準、take x50 / exit x845、y=roller.y+72、prev/next 無し）
+  > 2026-12-14 棚卸し: #261 の本文チェックリストへ畳んだ（子としては close）。
 - [x] `      #264` 【作製・中】BSA アーカイブの読み込み（ArchiveFlags / ハッシュ / 優先順位）
   > 【実データ所在（2026-12-13）】`/mnt/d/re/*.bsa` は **0 件**。ただし Steam の Data に本編 BSA が揃っている（read-only で使う）。  パス: `/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/`  ``` ファイル                             サイズ(B)       ver    folders  files   flags   md5 Oblivion - Meshes.bsa                 671,405,897  0x67    524   20,182  0x787  284e8841d500e79b3eb395834c0a32e8 Oblivion - Misc.bsa                     7,229,551  0x67     10      115  0x703  2f5761282fb50ebc22ee3166fe097bf3 Oblivion - Sounds.bsa                 330,432,865  0x67    376    1,533  0x713  67ef4f487a6a1d7a46ccf75ccaf759c3 Oblivion - Textures - Compressed.bsa 1,217,817,848  0x67  1,090   18,040  0x707  e667cccbaeab503548c2b31ae1c856b0 Oblivion - Voices1.bsa                787,373,673  0x67      6   33,198  0x703  bb6e998dcea77954e3e547a56ed11240 Oblivion - Voices2.bsa              1,005,007,382  0x67      6   44,582  0x703  a5a4ac74d56a52d95f3c71bb077256661 ```  DLC も同ディレクトリにある（`DLCShiveringIsles - Meshes/Sounds/Textures/Voices.bsa`、`DLCBattlehornCastle.bsa` 等）。  含意: - 版 0x67 の実データで、フォルダ/ファイルの列挙とハッシュ照合を検証できる（合成のみにしない）。 - `flags` はファイルごとに異なる（0x787 / 0x703 / 0x713 / 0x707）。ArchiveFlags のビット意味のテストに 4 種使える。 - `Oblivion - Misc.bsa` は 7.2 MB で最小。最初の走査検証はこれで行うのが速い。 - 実装は `app/src/main/cpp/assets/` 配下（#264 の占有）。本チケット外では read のみ。
 - [x] `      #265` 【修正・中】ARMO の DATA/BMDT レイアウトを UESP/xEdit に合わせる
@@ -184,6 +190,8 @@
   > 【ランディング条件（2026-12-13）】 - 887 冊の実測: 181 冊 / 299 枚に <IMG>（docs/evidence/271/02_img_census.md）。35 冊サンプルは 10 冊 / 20 枚。 - 幅予約はページ数を変え得るため、35 冊のログで IMG / IMG_UNRESOLVED の件数（images/resolved/fallback/pages）を確認するまで landing しない。 - 実装は 1 冊 1 行の件数ログにし、画像ごとの警告は出さない。
 - [x] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
   > 【close（2026-12-14）】commit 3e843114 で landing。 - lastHitArchiveIndex + rotateSearchOrder。成功時のみ更新、closeAllArchives で -1。 - loose の stat をアーカイブ走査の前に移し、#264 の判定に影響しないことを明記。 - ArchiveListTests 33/33（回転、A→方向反転でも 0、末尾 1→先頭でも 1、close で -1）。 - 実機確認は不要（探索順の純関数 + ホスト）。証拠: docs/evidence/272/01_sticky.md。
+- [x] `      #274` 【作製・低】book &lt;IMG> の width/height 属性が無い場合の既定幅
+  > 2026-12-14: #273 に吸収して close。既定幅 200px [推測]、IMG_NO_ATTR ログ、高さは acc+0 を #273 側で扱う。
 
 ## archived
 

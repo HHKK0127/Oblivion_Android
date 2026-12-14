@@ -28,6 +28,11 @@ struct CommitInput {
     // OFF/ON meaning is the port's choice (the original's is not measured, #199):
     // OFF = Male (0), ON = Female (1), which matches the Player default.
     uint8_t gender = 0;
+    // #016 stage 1: the actor class the commit should carry. Default is the
+    // chargen base class (iClassCharactergenClass = 0x230E6, v752). Stage 3
+    // will gate the race re-apply on class != this value; stage 1 only carries
+    // it so the field and its tests exist before behavior changes.
+    uint32_t classFormID = 0x230E6;
 };
 
 struct CommitResult {

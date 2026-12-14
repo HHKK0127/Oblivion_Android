@@ -26,6 +26,10 @@ struct Player {
     // TESRace reference and applies through it (RE v365 (b)). Look the
     // record up through ESMManager::findRace when a name or bonus is needed.
     uint32_t raceFormID = 0;
+    // Class FormID. The original compares the actor class against
+    // iClassCharactergenClass (0x230E6) at commit (v752); the port has no class
+    // menu yet, so the default stays. #016 stage 1: field only, no gating.
+    uint32_t classFormID = 0x230E6;
 
     // Position & Rotation
     glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f);

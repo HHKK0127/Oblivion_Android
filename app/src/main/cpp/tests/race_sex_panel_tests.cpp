@@ -560,6 +560,19 @@ bool RaceSexPanelTests::runAllTests() {
         record("chargen::commit leaves gender alone when unchanged", !r2.genderApplied);
     }
     {
+        // #016 stage 1: class field scaffold. Default is iClassCharactergenClass
+        // (0x230E6, v752); commit carries the input value. No behavior change yet.
+        Player classed;
+        record("Player defaults to CharactergenClass 0x230E6",
+               classed.classFormID == 0x230E6);
+        chargen::CommitInput in;
+        in.classFormID = 0x00012345;
+        in.name = "Classed";
+        const chargen::CommitResult r = chargen::commit(nullptr, classed, in);
+        record("chargen::commit carries classFormID",
+               classed.classFormID == 0x00012345 && r.nameApplied);
+    }
+    {
         // V-664-2: a gender-only change (race unchanged) must re-apply the race so
         // the ATTR row follows the sex. Before the fix, commit ran
         // applyRaceToPlayer() only when raceChanged, so flipping Gender left the
