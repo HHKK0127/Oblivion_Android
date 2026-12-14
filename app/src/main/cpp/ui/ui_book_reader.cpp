@@ -519,8 +519,14 @@ void UIBookReader::render() {
                   PlaceholderAssets::Colors::PARCHMENT_LIGHT.z, 0.98f),
         screenWidth, screenHeight);
 
-    renderBody();
+    // The footer is drawn before the body: book_menu.xml appends book_take /
+    // book_prev / nums / book_next / book_exit (150..276) AFTER the page windows
+    // (75..148), and the engine attaches tiles in document order (v738: NiNode
+    // AttachChild append, no sort key), so the later children are in front. The
+    // body text therefore paints over the buttons and page numbers; long pages
+    // cover them (the original does not clip).
     renderPageFooter();
+    renderBody();
 
     if (depthTestEnabled) glEnable(GL_DEPTH_TEST);
 }
