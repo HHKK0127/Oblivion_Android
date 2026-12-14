@@ -44,6 +44,10 @@ def main():
     # canvasScale * 1.15 = 1.4375 on 1920x1200. Fitting it per book from a
     # logged width introduces a ~1e-4 error that drifts over a long line.
     ap.add_argument("--mult", type=float, default=1.15)
+    # Books whose DESC contains <IMG> use the #271 model (token width, own
+    # line, acc + 0). A log captured before that model cannot be compared:
+    # count them as provisional and skip unless --include-provisional.
+    ap.add_argument("--include-provisional", action="store_true")
     args = ap.parse_args()
 
     ow = load_oracle(os.path.join(HERE, "oracle_wrap.py"))
@@ -59,12 +63,12 @@ def main():
     descs = ow.read_books(ow.ESM, set(logs.keys()))
 
     books = 0
+    provisional = 0
     failures = 0
     body_bad = line_bad = row_bad = width_bad = 0
     report = []
 
     for fid in sorted(logs):
-        books += 1
         got = logs[fid]
         raw = descs.get(fid)
         if raw is None:
@@ -73,6 +77,13 @@ def main():
             continue
         text = ow.strip_markup(raw)
         maxw = got["bodyWidth"]
+
+        if "\x02" in text:
+            provisional += 1
+            if not args.include_provisional:
+                continue
+
+        books += 1
 
         if len(text) != got["bodyChars"]:
             body_bad += 1
@@ -113,7 +124,8 @@ def main():
 
     for line in report:
         print(line)
-    print(f"books={books} failures={failures} bodyChars_mismatch={body_bad} "
+    print(f"books={books} failures={failures} provisional={provisional} "
+          f"bodyChars_mismatch={body_bad} "
           f"linecount_mismatch={line_bad} row_mismatch={row_bad} width_mismatch={width_bad}")
     return 1 if failures else 0
 

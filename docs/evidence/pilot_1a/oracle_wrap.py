@@ -38,6 +38,7 @@ Reproduction notes:
 """
 
 import argparse
+import re
 import struct
 import sys
 
@@ -121,6 +122,17 @@ def strip_markup(b):
             while out and out[-1] == "\n":
                 out.pop()
             out.append("\n")
+        elif name == "img":
+            # #271: the image is an indivisible run. The token matches
+            # book_image_token.h (\x02 + 4 lowercase hex width + \x03); the
+            # width comes from the tag attributes (vanilla has width/height on
+            # every IMG). Height is not modelled: v904 rules acc + 0, so the
+            # image never advances the page height.
+            m = re.search(r'width\s*=\s*"?(\d+)', body, re.I)
+            w = int(m.group(1)) if m else 200
+            if w > 0xFFFF:
+                w = 0xFFFF
+            out.append("\x02" + "%04x" % w + "\x03")
         i = close + 1
     return "".join(out).rstrip("\n")
 
@@ -165,9 +177,20 @@ def wrap(text, max_width, font_size, adv, mult):
         i = start
         last_space = -1
         x = 0.0
+        token_break = False
         while i < count:
             ch = cps[i]
             if ch == "\n":
+                break
+            if ch == "\x02" and i + 5 < count and cps[i + 5] == "\x03":
+                # #271: the image starts its own line and ends it. A line with
+                # content breaks before the image (never wraps inside it).
+                if i > start:
+                    token_break = True
+                    break
+                lines.append((i, i + 6))
+                start = i + 6
+                token_break = True
                 break
             cp = ord(ch)
             a = adv.get(cp, 0) * fscale
@@ -177,6 +200,11 @@ def wrap(text, max_width, font_size, adv, mult):
             if ch == " ":
                 last_space = i
             i += 1
+        if token_break:
+            if i > start:
+                lines.append((start, i))
+                start = i
+            continue
         if i >= count:
             lines.append((start, count))
             start = count
