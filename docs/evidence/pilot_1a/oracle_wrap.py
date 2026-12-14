@@ -177,21 +177,22 @@ def wrap(text, max_width, font_size, adv, mult):
         i = start
         last_space = -1
         x = 0.0
-        token_break = False
         while i < count:
             ch = cps[i]
             if ch == "\n":
                 break
             if ch == "\x02" and i + 5 < count and cps[i + 5] == "\x03":
-                # #271: the image starts its own line and ends it. A line with
-                # content breaks before the image (never wraps inside it).
-                if i > start:
-                    token_break = True
+                # #271: an image is one indivisible "word" of its reserved
+                # width. Like any word it breaks only when it does not fit
+                # (0x5772cd..0x5772d7 compares before adding); small images
+                # share the line. `i > start` keeps an over-wide image on an
+                # empty line from breaking forever.
+                a = int("".join(cps[i + 1:i + 5]), 16) * fscale
+                if x + a > max_width and i > start:
                     break
-                lines.append((i, i + 6))
-                start = i + 6
-                token_break = True
-                break
+                x += a
+                i += 6
+                continue
             cp = ord(ch)
             a = adv.get(cp, 0) * fscale
             if x + a > max_width and i > start:
@@ -200,11 +201,6 @@ def wrap(text, max_width, font_size, adv, mult):
             if ch == " ":
                 last_space = i
             i += 1
-        if token_break:
-            if i > start:
-                lines.append((start, i))
-                start = i
-            continue
         if i >= count:
             lines.append((start, count))
             start = count
