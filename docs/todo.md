@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: b00f3cfce159568fc03b8c034ca3a837e72018c0 -->
+<!-- hash: 26fd7f6deed4ad37531aa5b024066a85b269790a -->
 
 ## todo
 
@@ -140,11 +140,7 @@
   > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
 - [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
-
-## in_progress
-
-- [ ] `      #271` 【作製・中】book 本文の &lt;IMG> を折返しに反映する（現状タグごと破棄）
-  > 【ランディング条件（2026-12-13）】 - 887 冊の実測: 181 冊 / 299 枚に <IMG>（docs/evidence/271/02_img_census.md）。35 冊サンプルは 10 冊 / 20 枚。 - 幅予約はページ数を変え得るため、35 冊のログで IMG / IMG_UNRESOLVED の件数（images/resolved/fallback/pages）を確認するまで landing しない。 - 実装は 1 冊 1 行の件数ログにし、画像ごとの警告は出さない。
+- [ ] `      #273` 【作製・中】book の &lt;IMG> 描画（DDS 解決 Book/ パスと実寸）×画像の重なり/押し出しの画素
 
 ## done
 
@@ -181,6 +177,8 @@
   > 型修正は済（commit e2c24a5c）: - DATA を 14B（u16 armor/100, u32 value+2, u32 health+6, float weight+10）で読む。 - BMDT は生値 `bmdtFlags` を保持し、heavy は general flags bit7（0x80）。bits 4-5 の armorType 判定は削除。 - 実 ESM 先頭 3 件で armor 5.75 / 5.25 / 4.75、heavy=True を確認。  未実装サブレコード（SCRI / ANAM / MOD2 / MOD3 / MOD4 / MODB・MO2B・MO3B・MO4B / MODT 系 / ICON / ICO2 / record flag 0x400）は別増分（#267）。
 - [x] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
   > 【実装（2026-12-13, 未 commit）】 - SCRI / ANAM / ICON / ICO2 / MOD2-4 / MOD*B / MOD*T / record flag 0x400 を decodeArmor に追加。 - *B は float（実例 0x41684DFC = 14.52）、*T は用途不明のため生バイト。0.0 の実値があるので存在フラグも保持。 - 実 ESM 全 996 件: SCRI 80 / ICON 987 / MOD2 994 / MO2B 994 / MODT 660 / flag 0x400 = 23。 - ArmoSubrecordTests（実 ESM 条件付き）13/13、HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/armo_diff/02_subrecords.md。
+- [x] `      #271` 【作製・中】book 本文の &lt;IMG> を折返しに反映する（現状タグごと破棄）
+  > 【ランディング条件（2026-12-13）】 - 887 冊の実測: 181 冊 / 299 枚に <IMG>（docs/evidence/271/02_img_census.md）。35 冊サンプルは 10 冊 / 20 枚。 - 幅予約はページ数を変え得るため、35 冊のログで IMG / IMG_UNRESOLVED の件数（images/resolved/fallback/pages）を確認するまで landing しない。 - 実装は 1 冊 1 行の件数ログにし、画像ごとの警告は出さない。
 - [x] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
   > 【close（2026-12-14）】commit 3e843114 で landing。 - lastHitArchiveIndex + rotateSearchOrder。成功時のみ更新、closeAllArchives で -1。 - loose の stat をアーカイブ走査の前に移し、#264 の判定に影響しないことを明記。 - ArchiveListTests 33/33（回転、A→方向反転でも 0、末尾 1→先頭でも 1、close で -1）。 - 実機確認は不要（探索順の純関数 + ホスト）。証拠: docs/evidence/272/01_sticky.md。
 

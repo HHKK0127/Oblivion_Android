@@ -1,0 +1,268 @@
+diff --git a/app/src/main/cpp/engine/renderer.cpp b/app/src/main/cpp/engine/renderer.cpp
+index cb5a0fdf..a5a7089e 100644
+--- a/app/src/main/cpp/engine/renderer.cpp
++++ b/app/src/main/cpp/engine/renderer.cpp
+@@ -15,6 +15,7 @@
+ #include "../system/display_modes.h"
+ #include "../system/oblivion_ini_defaults.h"
+ #include "../system/oblivion_ini.h"
++#include "../assets/dds_header.h"
+ #include "../world/door.h"
+ #include "../game/container.h"
+ #include "../game/encumbrance.h"
+@@ -828,6 +829,21 @@ bool Renderer::initGameSystems() {
+         LOGE("Failed to initialize UIBookReader");
+     } else {
+         bookReaderUI->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
++        // <IMG> width from the DDS header only, no decode (#271). The resolver
++        // runs when a book opens; a missing texture falls back to the token
++        // placeholder width and reports the per-book count inside UIBookReader.
++        bookReaderUI->setImageSizeResolver(
++            [this](const std::string& src, uint32_t& width, uint32_t& height) {
++                if (!assetManager) return false;
++                const auto data = assetManager->loadFileData(src);
++                oblivion::DdsDimensions dims;
++                if (!oblivion::readDdsDimensions(data.data(), data.size(), dims)) {
++                    return false;
++                }
++                width = dims.width;
++                height = dims.height;
++                return true;
++            });
+         LOGI("UIBookReader initialized successfully");
+     }
+ 
+diff --git a/app/src/main/cpp/ui/ui_book_reader.cpp b/app/src/main/cpp/ui/ui_book_reader.cpp
+index 62b1752b..9898d89d 100644
+--- a/app/src/main/cpp/ui/ui_book_reader.cpp
++++ b/app/src/main/cpp/ui/ui_book_reader.cpp
+@@ -1,6 +1,7 @@
+ #include "ui_book_reader.h"
+ #include "placeholder_assets.h"
+ #include "ui_draw_helper.h"
++#include "book_image_token.h"
+ #include <GLES3/gl3.h>
+ #include <android/log.h>
+ #include <algorithm>
+@@ -67,7 +68,49 @@ constexpr float kBookBgHeightXml = 856.0f;     // book_background <height>
+ // Oblivion book bodies carry HTML-like markup (<font>, <DIV>, <br>, <IMG>).
+ // The panel renders plain text, so tags are stripped and <br>/<p> become
+ // line breaks.
+-std::string stripMarkup(const std::string& in) {
++// Per-book <IMG> census (#271). images = tags found, resolved = DDS header
++// read, fallback = the [推測] width was used. Logged once per open.
++struct ImageStats {
++    int images = 0;
++    int resolved = 0;
++    int fallback = 0;
++};
++
++// Reads attribute `key` from the inside of a tag. [推測] simple quoted/bare form.
++std::string tagAttribute(const std::string& tag, const std::string& key) {
++    size_t pos = 0;
++    while ((pos = tag.find(key, pos)) != std::string::npos) {
++        if (pos > 0) {
++            const unsigned char prev = static_cast<unsigned char>(tag[pos - 1]);
++            if (std::isalnum(prev) || tag[pos - 1] == '_') {
++                pos += key.size();
++                continue;
++            }
++        }
++        size_t p = pos + key.size();
++        while (p < tag.size() && std::isspace(static_cast<unsigned char>(tag[p]))) ++p;
++        if (p >= tag.size() || tag[p] != '=') {
++            pos += key.size();
++            continue;
++        }
++        ++p;
++        while (p < tag.size() && std::isspace(static_cast<unsigned char>(tag[p]))) ++p;
++        if (p < tag.size() && (tag[p] == '"' || tag[p] == '\'')) {
++            const char quote = tag[p++];
++            const size_t end = tag.find(quote, p);
++            if (end == std::string::npos) return std::string();
++            return tag.substr(p, end - p);
++        }
++        size_t end = p;
++        while (end < tag.size() && !std::isspace(static_cast<unsigned char>(tag[end]))) ++end;
++        return tag.substr(p, end - p);
++    }
++    return std::string();
++}
++
++std::string stripMarkup(const std::string& in,
++                        const std::function<bool(const std::string&, uint32_t&, uint32_t&)>& resolveImage,
++                        ImageStats& stats) {
+     std::string out;
+     out.reserve(in.size());
+ 
+@@ -120,6 +163,21 @@ std::string stripMarkup(const std::string& in) {
+                 out.pop_back();
+             }
+             out.push_back('\x01');
++        } else if (name == "img") {
++            // #271 [推測]: the original draws the texture inline; the port
++            // reserves its width only (rendering is out of scope, #261.002).
++            uint32_t width = 0;
++            uint32_t height = 0;
++            const std::string src = tagAttribute(in.substr(i + 1, close - i - 1), "src");
++            const bool resolved = !src.empty() && resolveImage && resolveImage(src, width, height);
++            stats.images++;
++            if (!resolved || width == 0) {
++                stats.fallback++;
++                width = oblivion::kBookImageFallbackWidth;
++            } else {
++                stats.resolved++;
++            }
++            out += oblivion::makeImageToken(width);
+         }
+ 
+         i = close + 1;
+@@ -177,7 +235,8 @@ struct WrappedLine {
+ // stripMarkup's <br>/<p>) stay hard breaks. CJK runs carry no spaces, so when no
+ // word boundary fits the line is split between codepoints.
+ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
+-                                  TextRenderer* tr, float scale, FontType face) {
++                                  TextRenderer* tr, float scale, float imageScale,
++                                  FontType face) {
+     std::vector<WrappedLine> lines;
+     const std::vector<size_t> offsets = utf8Offsets(text);
+     const size_t count = offsets.size();
+@@ -209,8 +268,24 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
+         // Exact width of what will be drawn: a word break shortens the line below
+         // the value the scan accumulated, and the oracle compares this number.
+         line.face = face;
+-        line.width = line.text.empty() ? 0.0f
+-                                       : tr->getTextWidth(line.text, scale, face);
++        // Width including image tokens: a token advances by its reserved
++        // design-px width scaled like the page, not by glyph advances [推測].
++        line.width = 0.0f;
++        for (size_t cp = startCp; cp < endCp;) {
++            uint32_t imgWidth = 0;
++            if (oblivion::readImageTokenAt(text, offsets[cp], imgWidth)) {
++                line.width += static_cast<float>(imgWidth) * imageScale;
++                const size_t endByte = offsets[cp] + oblivion::kImageTokenLength;
++                size_t j = cp;
++                while (j < endCp && offsets[j] < endByte) ++j;
++                cp = (j > cp) ? j : cp + 1;
++                continue;
++            }
++            const size_t endByte = (cp + 1 < count) ? offsets[cp + 1] : text.size();
++            line.width += tr->getTextWidth(
++                text.substr(offsets[cp], endByte - offsets[cp]), scale, face);
++            ++cp;
++        }
+         lines.push_back(std::move(line));
+     };
+ 
+@@ -220,6 +295,21 @@ std::vector<WrappedLine> wrapText(const std::string& text, float maxWidth,
+         size_t lastSpace = std::string::npos;
+         float x = 0.0f;
+         while (i < count) {
++            // #271: an image token is one indivisible run. Break before it when
++            // it would overflow (unless it starts the line), never inside it.
++            uint32_t tokenWidth = 0;
++            if (oblivion::readImageTokenAt(text, offsets[i], tokenWidth)) {
++                const float advance = static_cast<float>(tokenWidth) * imageScale;
++                if (x + advance > maxWidth && i > start) {
++                    break;
++                }
++                x += advance;
++                const size_t endByte = offsets[i] + oblivion::kImageTokenLength;
++                size_t j = i;
++                while (j < count && offsets[j] < endByte) ++j;
++                i = (j > i) ? j : i + 1;
++                continue;
++            }
+             const char ch = text[offsets[i]];
+             if (ch == '\n' || ch == '\x01') {
+                 break;
+@@ -323,12 +413,23 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
+     LOGI("book window: x=%.1f y=%.1f w=%.1f h=%.1f scale=%.4f",
+          getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale);
+ 
+-    const std::string stripped = stripMarkup(body);
++    ImageStats imgStats;
++    const std::string stripped = stripMarkup(body, imageSizeResolver_, imgStats);
+     LOGI("bookraw: bytes=%zu cps=%zu head=%s",
+          body.size(), utf8Offsets(body).size(), hexCps(body).c_str());
+     LOGI("bookstrip: bytes=%zu cps=%zu head=%s",
+          stripped.size(), utf8Offsets(stripped).size(), hexCps(stripped).c_str());
+     paginate(stripped);
++    if (imgStats.images > 0) {
++        LOGI("IMG: book='%s' images=%d resolved=%d fallback=%d pages=%zu",
++             bookTitle.c_str(), imgStats.images, imgStats.resolved,
++             imgStats.fallback, pages.size());
++        if (imgStats.fallback > 0) {
++            LOGW("IMG_UNRESOLVED: book='%s' %d/%d image(s) have no DDS - reserved %u px each",
++                 bookTitle.c_str(), imgStats.fallback, imgStats.images,
++                 oblivion::kBookImageFallbackWidth);
++        }
++    }
+     setVisible(true);
+     if (textRenderer) textRenderer->setBookStyle(true);
+ }
+@@ -388,7 +489,7 @@ void UIBookReader::paginate(const std::string& body) {
+     textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
+     textRenderer->setBookStrictGlyphs(true);
+     const std::vector<WrappedLine> lines =
+-        wrapText(body, bodyWidth, textRenderer, bodyScale_, wrapFace);
++        wrapText(body, bodyWidth, textRenderer, bodyScale_, canvasScale, wrapFace);
+     textRenderer->setBookStrictGlyphs(false);
+     textRenderer->setFontSizeMultiplier(savedMult);
+ 
+@@ -552,7 +653,10 @@ void UIBookReader::renderBody() {
+         std::string line;
+         while (std::getline(stream, line)) {
+             if (!line.empty() && line.back() == '\r') line.pop_back();
+-            textRenderer->renderText(line, x, y,
++            // No image drawing yet (#271): drop the reserved-width tokens so
++            // no control bytes reach the glyph atlas.
++            const std::string drawable = oblivion::stripImageTokens(line);
++            textRenderer->renderText(drawable, x, y,
+                 glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
+             y += lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
+         }
+diff --git a/app/src/main/cpp/ui/ui_book_reader.h b/app/src/main/cpp/ui/ui_book_reader.h
+index 86f4a946..50cfff30 100644
+--- a/app/src/main/cpp/ui/ui_book_reader.h
++++ b/app/src/main/cpp/ui/ui_book_reader.h
+@@ -4,6 +4,7 @@
+ #include "text_renderer.h"
+ #include <string>
+ #include <vector>
++#include <cstdint>
+ #include <functional>
+ 
+ /**
+@@ -18,6 +19,12 @@ class UIBookReader : public UIPanel {
+ public:
+     using CloseCallback = std::function<void()>;
+ 
++    // Resolves an <IMG src> to the texture size from the DDS header (#271).
++    // False when the file cannot be read; the panel reserves the fallback
++    // width and reports the per-book count. Rendering the image is out of scope.
++    using ImageSizeResolver =
++        std::function<bool(const std::string& src, uint32_t& width, uint32_t& height)>;
++
+     explicit UIBookReader(const std::string& title = "");
+     ~UIBookReader() override = default;
+ 
+@@ -32,6 +39,10 @@ public:
+      */
+     void openBook(const std::string& title, const std::string& body,
+                   uint8_t flags = 0);
++    void setImageSizeResolver(ImageSizeResolver resolver) {
++        imageSizeResolver_ = std::move(resolver);
++    }
++
+     void closeBook();
+ 
+     void update(float deltaTime) override;
+@@ -49,6 +60,7 @@ public:
+ 
+ private:
+     TextRenderer* textRenderer = nullptr;
++    ImageSizeResolver imageSizeResolver_;
+     CloseCallback onClose;
+ 
+     std::string bookTitle;
