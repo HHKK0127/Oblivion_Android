@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: cc476de4ba9fbfb975609730dcb09ec76e102c5b -->
+<!-- hash: fbb43534362bba1afd6edf67b2b290ccdd5cac92 -->
 
 ## todo
 
@@ -117,6 +117,10 @@
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
 - [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
+- [ ] `      #275` 【作製・中】chargen 再表示で init()/状態を初期化する（current_page_/scroll_rows_ 持ち越し）
+- [ ] `      #276` 【作製・低】Done ラベルを user5 で Return に切り替え、scale を統一する
+- [ ] `      #277` の lane 軸
+  - AGENTS.md:5
 
 ## blocked
 

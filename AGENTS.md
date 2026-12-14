@@ -2,6 +2,13 @@
 
 These rules are loaded by opencode before loop work.
 
+## TODO の lane 軸
+
+- tsumugi のタスクは **assignee（owner）** に `lane:<name>` を 1 つ持つ
+  （chargen / book / menu / hud / assets / re / infra / any）。tag は付けられない（0.2.6 で無視される）。
+- 既定の一覧は自分の lane で絞る。`tsumugi list` の snapshot は assignee を返さないため、DB を直接引く:
+  `python3 -c "import sqlite3;print(sqlite3.connect('~/.local/share/tsumugi/todo.db').execute(\"select id,status,title from tasks where assignee='lane:chargen' and status='todo'\").fetchall())"`
+- 1 件の全文は `tsumugi show <id>`。保留は `tsumugi list --status blocked`。
 ## Loop Mode
 
 - Start in L1 report-only mode.
