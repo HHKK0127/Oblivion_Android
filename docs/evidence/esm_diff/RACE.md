@@ -72,7 +72,8 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
 - MNAM/FNAM モデルパス扱い: 実体は 0B マーカーで、現行は先頭 2 個の MODL へ fallback している。
   `npc_manager.cpp:284` が NPC メッシュ解決に使うため、変更は実機確認（#003 とまとめる）まで保留。
   本ファイルでは「実データでは MNAM/FNAM は空マーカー」と記録のみ。
-- startingHealth: 引き続き 0（V-664-3 の caller 側）。
+- startingHealth: 引き続き 0（V-664-3 の caller 側）。`#016` 段 2 に「体格 4 floats の
+  applyRaceToPlayer 適用」と「startingHealth caller 側」をまとめて紐付け済み（2026-12-15）。
 - 未実装のまま記録のみ（消費側未接続）: XNAM faction relations (34 件, 8B)、FaceGen blobs
   FGGS/FGGA/FGTS (15 件)、body/face part の INDX+MODL+MODB+ICON 構造、SNAM 2B。
 

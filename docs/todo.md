@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: b8e48042c2afae2ae3083ea66f65771c35f10d4f -->
+<!-- hash: e1e6e5440ed6be1b40a75827d2332f7e4c9b48be -->
 
 ## todo
 
@@ -125,11 +125,6 @@
   > 起票の経緯（2026-12-15）: #273 の y 上向き land（be9fbb17）の際、行 z の store を命令で確認。0x576c4b..0x576c66 は描画前に z -= ([line+0x20]+[line+0x18]) = 35 で、acc + 35 の枝。よって本文・画像の位置は現状維持。詳細は tmp/re/v908_row_z_store.md と docs/evidence/273/05_img_y_anchor.md §6。既存 #274（IMG 属性欠落の既定幅）は #273 に吸収済みのため tsumugi id は 278。
 - [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
 
-## in_progress
-
-- [ ] `      #283` 【修正・中】RACE/NPC_ のレイアウトを xEdit/実 ESM に合わせる（RACE は 1 フィールドずつ・NPC_ class 検証込み）
-  > 【2026-12-15 RACE フィールド追加 + NPC_ class 検証】 - 先に docs/evidence/esm_diff/RACE.md へ現行 RACE デコードの全フィールド一覧・消費箇所 grep・実 ESM 15 件の実測を記録。 - RACE は 1 フィールドずつ追加（既存フィールドの意味は不変・消費箇所なし）: VNAM 4ee6e490, DNAM 7bceac77, CNAM 6b6e1b12, PNAM 90a7e383, UNAM b686913d, maleHeight 4806e9d3, femaleHeight 457baadf, maleWeight 877e2244, femaleWeight ec323cc3。 - MNAM/FNAM は実体 0B マーカーで現行は先頭 MODL 2 個へ fallback。npc_manager の NPC メッシュ解決に影響するため変更保留（実機 #003 とまとめる）。XNAM/FaceGen blobs/body part 構造/SNAM は未実装として記録。 - NPC_ class 検証: docs/evidence/esm_diff/NPC_class.md。実 ESM NPC_ 2482 件（全件圧縮 0x40000）、CNAM 全件 4B FormID、unique 106 種すべて CLAS に存在、resolveClassReferences 2482/2482 解決。0x00096765 -> 0x00081E0B / className='Knight of Order' を pin（07ca35cb）。 - 検証: EsmLayoutTests 229/229、RaceDecodeTests 35/35、HOST RUNNER ALL GREEN。push 済み。
-
 ## blocked
 
 - [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
@@ -210,6 +205,8 @@
   > 起票の経緯（2026-12-15）: #278 の縦位置変更（d3cb7391）で基準が baseline に揃い、非大文字の縦差が相対的に目立つようになったため分離。実測値は /tmp/opencode/kingthings_regular.fnt（Misc BSA 抽出）と tmp/re/v908_row_z_store.md §2。
 - [x] `      #281` 【修正・中】AMMO/KEYM/SLGM/SGST/ENCH/MGEF のレイアウトを xEdit/UESP/実 ESM に合わせる
   > 【2026-12-15 6 レコード実 ESM 実測・実装 完了】 - 証拠: docs/evidence/esm_diff/{AMMO,KEYM,SLGM,SGST,ENCH,MGEF}.md と probe_batch2.py。EsmLayoutTests 206/206、HOST RUNNER ALL GREEN。 - 1 レコード 1 コミット: 0394d931(AMMO), e55d19d1(KEYM), 6b65ac3f(SLGM), dab661a7(SGST), 7057c23c(ENCH), 918ccc00(MGEF), f4e5d315(probe)。push 済み。 - 実バグ: SGST DATA は Uses u8@0 / Value u32@1 / Weight f32@5（旧コードは Value を @0 から読み Uses が混入）。MGEF DATA は Flags u32@0 が正で、旧コードは @16 (Resist) を Flags として読んでいた。ENCH ENIT flags は u8@12（@13..15 は 0xCD 等のゴミで旧 u32 読みが汚染）。 - 追加実装: AMMO flag u8 読み + ANAM u16、KEYM SCRI、SLGM readU32 統一、SGST uses、ENCH SCIT 40 件 (4/12/16B) と flags u8、MGEF 36/64B 全必須・任意フィールド + ESCE counterEffects。 - 実データ判別不能/記録のみ: KEYM Value の符号 (s32 vs dword、全件 0)、SGST の SCIT/SCRI は実コーパス 0 件、ENCH FULL は 40/40 が SCIT 直後（トップレベル FULL は 0 件、fullName は現行維持）、MGEF assoc@8 の actorValue/FormID 判別は av<=200 の既存規則維持（wbMGEFFAssocItemDecider 境界は未検証）。
+- [x] `      #283` 【修正・中】RACE/NPC_ のレイアウトを xEdit/実 ESM に合わせる（RACE は 1 フィールドずつ・NPC_ class 検証込み）
+  > 【2026-12-15 RACE フィールド追加 + NPC_ class 検証】 - 先に docs/evidence/esm_diff/RACE.md へ現行 RACE デコードの全フィールド一覧・消費箇所 grep・実 ESM 15 件の実測を記録。 - RACE は 1 フィールドずつ追加（既存フィールドの意味は不変・消費箇所なし）: VNAM 4ee6e490, DNAM 7bceac77, CNAM 6b6e1b12, PNAM 90a7e383, UNAM b686913d, maleHeight 4806e9d3, femaleHeight 457baadf, maleWeight 877e2244, femaleWeight ec323cc3。 - MNAM/FNAM は実体 0B マーカーで現行は先頭 MODL 2 個へ fallback。npc_manager の NPC メッシュ解決に影響するため変更保留（実機 #003 とまとめる）。XNAM/FaceGen blobs/body part 構造/SNAM は未実装として記録。 - NPC_ class 検証: docs/evidence/esm_diff/NPC_class.md。実 ESM NPC_ 2482 件（全件圧縮 0x40000）、CNAM 全件 4B FormID、unique 106 種すべて CLAS に存在、resolveClassReferences 2482/2482 解決。0x00096765 -> 0x00081E0B / className='Knight of Order' を pin（07ca35cb）。 - 検証: EsmLayoutTests 229/229、RaceDecodeTests 35/35、HOST RUNNER ALL GREEN。push 済み。
 
 ## archived
 
