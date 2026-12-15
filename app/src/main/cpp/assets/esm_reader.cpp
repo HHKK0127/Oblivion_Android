@@ -2774,11 +2774,14 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
             }
         }
 
-        // DATA is 9 bytes: value (int32), 1 unused byte, weight (float)
+        // DATA is 9 bytes: Uses u8 @0, Value u32 @1 (unaligned), Weight f32 @5.
+        // The old reader took Value from @0 and included the Uses byte.
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 9) {
-            stone.value = readI32(data->data.data());
-            stone.weight = readF32(data->data.data() + 5);
+            const uint8_t* d = data->data.data();
+            stone.uses = d[0];
+            stone.value = readU32(d + 1);
+            stone.weight = readF32(d + 5);
         }
 
         m_sigilStones.push_back(std::move(stone));

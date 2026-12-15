@@ -777,6 +777,37 @@ bool EsmLayoutTests::runAllTests() {
         }
     }
 
+    // SGST: DATA 9 B = Uses u8 @0, Value u32 @1 (unaligned), Weight f32 @5;
+    // old reader took Value from @0 and folded Uses into the low byte.
+    {
+        record("SGST count 150", esm.getSigilStones().size() == 150,
+               "got " + std::to_string(esm.getSigilStones().size()));
+        const SigilStoneData* turn = nullptr;
+        const SigilStoneData* trap = nullptr;
+        for (const auto& cand : esm.getSigilStones()) {
+            if (cand.formID == 0x0004209F) turn = &cand;
+            if (cand.formID == 0x00042096) trap = &cand;
+        }
+        record("SGST 0x0004209F found", turn != nullptr);
+        if (turn) {
+            record("SGST DATA uses@0 value@1 weight@5",
+                   turn->uses == 60 && turn->value == 0 &&
+                   turn->weight > 0.99f && turn->weight < 1.01f,
+                   std::to_string(turn->value));
+            record("SGST EFID/EFIT",
+                   turn->effectCodes.size() == 2 &&
+                   turn->effectCodes[0] == "TURN" &&
+                   turn->effectMagnitudes.size() == 2,
+                   std::to_string(turn->effectCodes.size()));
+        }
+        record("SGST 0x00042096 found", trap != nullptr);
+        if (trap) {
+            record("SGST second uses=80 value=0",
+                   trap->uses == 80 && trap->value == 0,
+                   std::to_string(trap->uses));
+        }
+    }
+
     const auto t1 = std::chrono::high_resolution_clock::now();
     std::printf("[EsmLayoutTests] finished in %.1f ms\n",
                 std::chrono::duration<float, std::milli>(t1 - t0).count());

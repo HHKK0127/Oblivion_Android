@@ -1166,7 +1166,12 @@ struct SigilStoneData {
     std::string modelPath;
     std::string iconPath;
     uint32_t scriptFormID = 0;
-    uint32_t value = 0;      // DATA offset 0
+    // 2026-12-15 probe (SGST 150 records): DATA 9 B (150/150) =
+    // Uses u8 @0, Value u32 @1 (unaligned), Weight f32 @5.
+    // All 150 have Uses 15..80, Value 0, Weight 1.0. EFID/EFIT 300 pairs;
+    // SCIT/SCRI do not occur in the corpus.
+    uint8_t uses = 0;        // DATA offset 0
+    uint32_t value = 0;      // DATA offset 1
     float weight = 0.0f;     // DATA offset 5
     std::vector<uint32_t> effectFormIDs;    // Resolved from EFID codes
     std::vector<std::string> effectCodes;
