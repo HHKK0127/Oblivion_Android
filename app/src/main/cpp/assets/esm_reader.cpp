@@ -821,9 +821,12 @@ void ESMFile::decodeWeapon(const ESMRecord& rec) {
     if (auto* data = rec.findSubRecord("DATA"); data && data->size() >= 30) {
         const uint8_t* d = data->data.data();
         wpn.weaponType = d[0];
+        wpn.speed = readF32(d + 4);
+        wpn.reach = readF32(d + 8);
+        wpn.ignoresResistance = readU32(d + 12);
         wpn.value = readU32(d + 16);
         wpn.health = readU32(d + 20);
-        std::memcpy(&wpn.weight, d + 24, 4);
+        wpn.weight = readF32(d + 24);
         wpn.damage = readU16(d + 28);
     }
 

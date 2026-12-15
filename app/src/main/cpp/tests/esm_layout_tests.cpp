@@ -169,6 +169,11 @@ bool EsmLayoutTests::runAllTests() {
             record("WEAP weight at +24", w->weight > 34.9f && w->weight < 35.1f,
                    std::to_string(w->weight));
             record("WEAP damage at +28", w->damage == 14, std::to_string(w->damage));
+            record("WEAP speed@4/reach@8/ignores@12",
+                   w->speed > 0.79f && w->speed < 0.81f &&
+                   w->reach > 1.29f && w->reach < 1.31f &&
+                   w->ignoresResistance == 1,
+                   std::to_string(w->ignoresResistance));
         }
     }
 

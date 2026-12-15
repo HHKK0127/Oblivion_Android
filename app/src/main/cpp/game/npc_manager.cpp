@@ -202,7 +202,17 @@ void NpcManager::logNpcStatus() const {
 // ESM Data Integration
 // ============================================================
 
-std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::vec3& position) {
+static uint32_t resolveNpcLevel(int16_t level, uint32_t playerLevel) {
+    if (level < 0) {
+        if (playerLevel == 0) return 1;  // unknown player level: conservative clamp
+        const int32_t resolved = static_cast<int32_t>(playerLevel) + level;
+        return static_cast<uint32_t>(resolved < 1 ? 1 : resolved);
+    }
+    return static_cast<uint32_t>(level < 1 ? 1 : level);
+}
+
+std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::vec3& position,
+                                                   uint32_t playerLevel) {
     if (!m_esm) {
         LOGW("createNPCFromESM: ESMManager not set, falling back to createNPC");
         return createNPC("Unknown", position);
@@ -226,10 +236,10 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         }
         npc->race = raceName.empty() ? "Imperial" : raceName;
 
-        // ACBS level is s16 and negative values are PC-level offsets; without
-        // player-level context clamp to 1 (offset resolution stays open).
-        const uint32_t statusLevel =
-            npcData->level > 1 ? static_cast<uint32_t>(npcData->level) : 1u;
+        // ACBS level is s16; negative values are PC-level offsets. When the
+        // caller passes playerLevel (leveled-list path) resolve
+        // max(1, playerLevel + level); otherwise clamp to 1.
+        const uint32_t statusLevel = resolveNpcLevel(npcData->level, playerLevel);
         npc->status.initialize(
             static_cast<float>(npcData->health),
             static_cast<float>(npcData->magicka),
@@ -264,7 +274,7 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         npc->status.currentMana = 0.0f;
         npc->status.maxStamina = static_cast<float>(creature->fatigue);
         npc->status.stamina = npc->status.maxStamina;
-        npc->status.level = creature->level > 1 ? static_cast<uint32_t>(creature->level) : 1u;
+        npc->status.level = resolveNpcLevel(creature->level, playerLevel);
         npc->status.weaponDamage = static_cast<float>(creature->attackDamage);
 
         // Set mesh path from ESM model
@@ -394,8 +404,9 @@ std::shared_ptr<NPC> NpcManager::spawnFromLeveledList(uint32_t leveledListFormID
         return spawnFromLeveledList(chosen->referencedFormID, playerLevel, position, recursionDepth + 1);
     }
 
-    // Otherwise spawn as creature
-    auto npc = createNPCFromESM(chosen->referencedFormID, position);
+    // Otherwise spawn as creature (pass playerLevel so negative ACBS offsets
+    // resolve to max(1, playerLevel + level)).
+    auto npc = createNPCFromESM(chosen->referencedFormID, position, playerLevel);
     if (npc) {
         LOGI("spawnFromLeveledList: Spawned %s from list 0x%08X (level %u, entry level %u)",
              npc->name.c_str(), leveledListFormID, playerLevel, chosen->level);

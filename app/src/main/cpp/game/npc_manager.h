@@ -53,7 +53,11 @@ public:
 
     // NPC Management
     std::shared_ptr<NPC> createNPC(const std::string& name, const glm::vec3& position);
-    std::shared_ptr<NPC> createNPCFromESM(uint32_t formID, const glm::vec3& position);
+    // playerLevel <= 0 means unknown: negative ACBS level offsets clamp to 1.
+    // The leveled-list path passes the real player level so level = max(1,
+    // playerLevel + level) per UESP (minimum NPC level is 1).
+    std::shared_ptr<NPC> createNPCFromESM(uint32_t formID, const glm::vec3& position,
+                                          uint32_t playerLevel = 0);
     std::shared_ptr<NPC> spawnFromLeveledList(uint32_t leveledListFormID,
                                                uint32_t playerLevel,
                                                const glm::vec3& position,

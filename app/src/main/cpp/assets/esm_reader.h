@@ -392,6 +392,11 @@ struct WeaponData {
     uint32_t health = 100;    // DATA u32 at +20
     uint32_t enchantID = 0;
     uint16_t weaponType = 0;  // 0=ShortBlade, 1=LongBlade, 2=Blunt1H, 3=Blunt2H, 4=Blade2H, 5=Bow, 6=Staff
+    // 2026-12-16 (#284 phase 5): fields already present in DATA 30 B and
+    // consumed later by #236/#245 (combat formula verification).
+    float speed = 1.0f;         // DATA f32@4
+    float reach = 1.0f;         // DATA f32@8
+    uint32_t ignoresResistance = 0;  // DATA u32@12 (Ignores Normal Weapon Resistance)
 };
 
 struct QuestData {

@@ -47,7 +47,7 @@ CSCR=0x00097A36, SNAM first=0x00019F10, SPLO=[0x0002B53D, 0x00181D0F]
 
 - NIFZ/NIFT/MOD*/KFFZ のモデル列挙、CSDT/CSDC/CSDI の Sound Types、
   NAM0/NAM1 blood strings、複数 SNAM（先頭のみ保持）。
-- PC level offset 負値の実解決（NpcManager は clamp 1）。
+- PC level offset 負値の実解決は 2026-12-16 に部分実装（NPC_.md と同じ: leveled spawn は playerLevel+offset、直接配置は clamp 1）。
 
 ## テスト pin
 

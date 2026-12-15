@@ -52,7 +52,10 @@ ZNAM=0x00078C35, FNAM=0x358E, SPLO=[0x00041F3E]
 
 - FaceGen 生バイト FGGS/FGGA/FGTS、KFFZ、複数 SNAM（先頭のみ保持）、
   各 NPC の装備/顔アクセサリ等の追加処理（消費側未接続）。
-- PC level offset 負値の実解決（NpcManager は clamp 1）。
+- PC level offset 負値の実解決は 2026-12-16 に部分実装: レベルドリスト経由の spawn では
+  playerLevel を渡して `max(1, playerLevel + level)`（UESP 準拠、最小 1）を適用。
+  直接配置（renderer の createNPCFromESM 呼び出し）は playerLevel 未渡しのため従来どおり clamp 1。
+  Calc Min/Calc Max の適用は未検証のため未実装。
 
 ## テスト pin
 

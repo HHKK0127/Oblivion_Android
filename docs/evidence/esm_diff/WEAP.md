@@ -31,7 +31,9 @@ WEAP 1319 件、DATA 30 B が全件
 ```
 
 - @0 は u8 で 1 バイトのみ。@1..@3 は常に 0 の埋め草で、読むフィールドは無い（xEdit は `wbUnused(3)`、UESP も type を 1 バイト＋同様の並び）。後で別フィールドを足すときもこの 3 バイトを再利用しない。
-- @12 の ignores は現在未実装（struct にフィールドなし）。speed/reach も描画・戦闘で未使用のため struct に持たせていない（#236/#245 側の担当）。
+- 2026-12-16 (#284 phase 5): @4 speed (f32) / @8 reach (f32) / @12 ignores (u32) を
+  `WeaponData::speed` / `reach` / `ignoresResistance` に保持するよう追加（値の意味・適用は
+  #236/#245 の戦闘式検証側。テスト pin: 0x000966A9 speed=0.80 reach=1.30 ignores=1）。
 
 ## 修正前 → 修正後
 
