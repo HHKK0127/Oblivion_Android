@@ -23,4 +23,5 @@
 | ICON (zstring) | 884/887、実装済み |
 | SCRI (4 B FormID) | 112/887、実装済み |
 | ENAM (4 B FormID) | 307/887、実装済み |
-| ANAM (2 B u16) / MODT | ANAM は 17 件で観測（未実装・記録のみ）。詳細は `02_probe_verdicts.md` |
+| ANAM (2 B u16) | 17/887、実装済み（全 17 件が 1） |
+| MODT | 未実装（消費側未接続）。詳細は `02_probe_verdicts.md` |

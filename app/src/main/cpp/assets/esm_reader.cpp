@@ -1829,6 +1829,10 @@ void ESMFile::decodeBook(const ESMRecord& rec) {
     if (bookEnam && bookEnam->size() >= 4) {
         std::memcpy(&book.enchantmentFormID, bookEnam->data.data(), 4);
     }
+    auto* bookAnam = rec.findSubRecord("ANAM");
+    if (bookAnam && bookAnam->size() >= 2) {
+        std::memcpy(&book.enchantmentPoints, bookAnam->data.data(), 2);
+    }
 
     // DATA (10 bytes): Flags u8 @0, Teaches s8 @1 (0xFF = none), Value u32 @2,
     // Weight f32 @6. The old code read 4 bytes at +0 as flags and 4 bytes at +4

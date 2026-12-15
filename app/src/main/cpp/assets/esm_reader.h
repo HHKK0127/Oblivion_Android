@@ -714,6 +714,7 @@ struct BookData {
     std::string iconPath;              // ICON (884/887, NUL-terminated string)
     uint32_t scriptFormID = 0;         // SCRI (112/887, 4 B FormID)
     uint32_t enchantmentFormID = 0;    // ENAM (307/887, 4 B ENCH FormID)
+    uint16_t enchantmentPoints = 0;    // ANAM (17/887, u16; all 17 are 1)
 };
 
 /// Faction (FACT) record

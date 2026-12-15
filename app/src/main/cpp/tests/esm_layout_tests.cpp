@@ -258,16 +258,20 @@ bool EsmLayoutTests::runAllTests() {
         const BookData* note = nullptr;
         const BookData* scroll = nullptr;
         int icons = 0, scripts = 0, enchants = 0;
+        int enchantPointsCount = 0;
         for (const auto& cand : esm.getBooks()) {
             if (!cand.iconPath.empty()) icons++;
             if (cand.scriptFormID != 0) scripts++;
             if (cand.enchantmentFormID != 0) enchants++;
+            if (cand.enchantmentPoints != 0) enchantPointsCount++;
             if (cand.formID == 0x0008D2FE) note = &cand;
             if (cand.formID == 0x0009190F) scroll = &cand;
         }
         record("BOOK ICON on 884 records", icons == 884, std::to_string(icons));
         record("BOOK SCRI on 112 records", scripts == 112, std::to_string(scripts));
         record("BOOK ENAM on 307 records", enchants == 307, std::to_string(enchants));
+        record("BOOK ANAM on 17 records", enchantPointsCount == 17,
+               std::to_string(enchantPointsCount));
         record("BOOK 0x0008D2FE found", note != nullptr);
         if (note) {
             record("BOOK ICON string",
@@ -283,6 +287,8 @@ bool EsmLayoutTests::runAllTests() {
                    scroll->iconPath == "Clutter\\IconScroll1.dds", scroll->iconPath);
             record("BOOK ENAM FormID", scroll->enchantmentFormID == 0x00091910,
                    std::to_string(scroll->enchantmentFormID));
+            record("BOOK ANAM u16", scroll->enchantmentPoints == 1,
+                   std::to_string(scroll->enchantmentPoints));
             record("BOOK no SCRI", scroll->scriptFormID == 0,
                    std::to_string(scroll->scriptFormID));
         }

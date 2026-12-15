@@ -66,7 +66,8 @@ combos: ICON only 465 / ENAM+ICON 290 / ICON+SCRI 112 / ANAM+ENAM+ICON 17 / none
 - ICON は zstring、SCRI は 4 B FormID、ENAM は 4 B FormID で確定 → 実装。
   代表: `0x0008D2FE` ICON=`Clutter\IconNote.dds` SCRI=0x0008D301 ENAM=0。
   `0x0009190F` ICON=`Clutter\IconScroll1.dds` ENAM=0x00091910 SCRI=0。
-- ANAM (17 件, 2 B) も u16 と観測したが今回は未実装（記録のみ）。
+- ANAM (17 件, 2 B, 全 17 件が値 1) も u16 で確定 → 実装（`enchantmentPoints`）。
+- MODT は未実装のまま（消費側未接続）。
 
 ## ACTI
 
