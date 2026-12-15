@@ -948,6 +948,10 @@ bool EsmLayoutTests::runAllTests() {
                    imperial->skillBonuses.size() == 6 &&
                    imperial->spellFormIDs.size() == 2,
                    std::to_string(imperial->skillBonuses.size()));
+            record("RACE Imperial DNAM default hair",
+                   imperial->defaultHairMaleFormID == 0x00090475 &&
+                   imperial->defaultHairFemaleFormID == 0x0001DA83,
+                   std::to_string(imperial->defaultHairMaleFormID));
         }
         record("RACE 0x000224FC Breton found", breton != nullptr);
         if (breton) {

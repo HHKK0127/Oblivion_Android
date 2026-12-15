@@ -2040,6 +2040,12 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
         race.femaleVoiceFormID = readU32(vnam->data.data() + 4);
     }
 
+    // DNAM (8 B): Default Hair Male/Female HAIR FormIDs (12/15 records).
+    if (auto* dnam = rec.findSubRecord("DNAM"); dnam && dnam->size() >= 8) {
+        race.defaultHairMaleFormID = readU32(dnam->data.data());
+        race.defaultHairFemaleFormID = readU32(dnam->data.data() + 4);
+    }
+
     // DATA subrecord (36 bytes): byte0..13 = 7 x (int8 skill AV index, int8
     // bonus) with AV 0x0C..0x20 (Armorer..Speechcraft) and 0xFF = unused slot;
     // byte14..15 reserved; byte16..31 = 4 floats (male/female height/weight);

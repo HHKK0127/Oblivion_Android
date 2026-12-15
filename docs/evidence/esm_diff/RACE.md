@@ -58,6 +58,7 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
 - VNAM: 未読だった → maleVoiceFormID/femaleVoiceFormID に実装（消費なし・低リスク）。
   実装済み（実 ESM pin: Breton female=0x00000907、WoodElf male/female=0x00019204、5 件）。
 - DNAM: 未実装 → defaultHairMaleFormID/FemaleFormID を追加（消費なし）。
+  実装済み（実 ESM pin: Imperial male=0x00090475 female=0x0001DA83）。
 - CNAM: 未実装 → defaultHairColor (u8) を追加（消費なし）。
 - PNAM/UNAM: 未実装 → facegenMainClamp / facegenFaceClamp (f32) を追加。xEdit の required と実データ 7/15 の食い違いは記録のみ。
 - DATA +16..31: 未実装 → maleHeight/femaleHeight/maleWeight/femaleWeight を追加（消費なし）。

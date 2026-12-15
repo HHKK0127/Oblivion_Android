@@ -837,8 +837,11 @@ struct RaceData {
         if (i >= kAttrCount) return 0;
         return female ? attrFemale[i] : attrMale[i];
     }
-    uint32_t maleVoiceFormID = 0;
+    uint32_t maleVoiceFormID = 0;   // VNAM 8 B (5/15; 0 = none)
     uint32_t femaleVoiceFormID = 0;
+    // DNAM (8 B): Default Hair Male/Female HAIR FormIDs (12/15 records).
+    uint32_t defaultHairMaleFormID = 0;
+    uint32_t defaultHairFemaleFormID = 0;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;
