@@ -56,3 +56,22 @@ baseline(画面 y) = 行 y + TextRenderer::getTextCapHeight(bodyScale_)
 ## 5. 未確認
 
 - 実機の画素確認は本変更のビルド後（0x3AA3 と 0x185377）。
+
+## 6. 行 z の store（acc か acc + 35 か）の決着
+
+`tmp/re/v908_row_z_store.md` の実命令:
+
+```text
+576bdc  [esp+0x28] = ds:0xb3f9b0 (0)
+576c4b  eax = [line+0x20] (本文 0)
+576c52  add eax,[line+0x18] (行高 35。0x577373 が全行に設定、行 0 も含む)
+576c62  fisub [esp+0x1c]       ; z -= 35（描画の前）
+576c66  fstp [esp+0x28]        ; 行 k の z = -35(k+1) = -(acc_before + 35)
+```
+
+- **acc + 35 の枝**。z 面は行 k で 35(k+1)（要素原点から）。画像の下端 = z 面 = port の
+  `baseline = 行 y + capHeight(35 design)` と一致 → 画像・本文の位置は**変更しない**。
+- 実 .fnt（Misc BSA の `fonts/kingthings_regular.fnt`、fontSize 28.0）: 'A' は
+  ink w=27 / h(+0x28)=27 / vert(+0x34)=21。よって原作のインク上端は `35k + 14`（原点基準）。
+  port は `35k`（bodyTop 基準）なので、要素原点と bodyTop の対応（14 design の差）が残る未決。
+  これは新規タスク「テキスト縦メトリクス」で詰める。

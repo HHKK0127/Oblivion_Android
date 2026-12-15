@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: fbb43534362bba1afd6edf67b2b290ccdd5cac92 -->
+<!-- hash: 23bf64ce75ed397383c395ae2e33cc1178dc42fe -->
 
 ## todo
 
@@ -121,6 +121,8 @@
 - [ ] `      #276` 【作製・低】Done ラベルを user5 で Return に切り替え、scale を統一する
 - [ ] `      #277` の lane 軸
   - AGENTS.md:5
+- [ ] `      #278` 【作製・中】テキスト縦メトリクス: g34/g28 と行 z の関係、画像下端の基準（#274 仮）
+  > 起票の経緯（2026-12-15）: #273 の y 上向き land（be9fbb17）の際、行 z の store を命令で確認。0x576c4b..0x576c66 は描画前に z -= ([line+0x20]+[line+0x18]) = 35 で、acc + 35 の枝。よって本文・画像の位置は現状維持。詳細は tmp/re/v908_row_z_store.md と docs/evidence/273/05_img_y_anchor.md §6。既存 #274（IMG 属性欠落の既定幅）は #273 に吸収済みのため tsumugi id は 278。
 
 ## blocked
 
@@ -133,8 +135,6 @@
   > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
   > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
-- [ ] `      #273` 【作製・中】book の &lt;IMG> 描画（DDS 解決 Book/ パスと実寸）×画像の重なり/押し出しの画素
-  > 【未解決の内訳（2026-12-14）】docs/evidence/271/05_unresolved_breakdown.md - 10 冊 19 枚: resolved 0 / unresolved 19。すべて `AssetManager: File not found: Book/*.dds`。 - width/height/src の欠落は 0（バニラ全 299 枚でも 0）。未解決の理由は属性ではなくパス解決。 - 行区切りは ESM 属性由来なので failures=0 と両立。属性欠落時の既定幅は #274（低）。
 
 ## done
 
@@ -194,6 +194,8 @@
   > 【ランディング条件（2026-12-13）】 - 887 冊の実測: 181 冊 / 299 枚に <IMG>（docs/evidence/271/02_img_census.md）。35 冊サンプルは 10 冊 / 20 枚。 - 幅予約はページ数を変え得るため、35 冊のログで IMG / IMG_UNRESOLVED の件数（images/resolved/fallback/pages）を確認するまで landing しない。 - 実装は 1 冊 1 行の件数ログにし、画像ごとの警告は出さない。
 - [x] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
   > 【close（2026-12-14）】commit 3e843114 で landing。 - lastHitArchiveIndex + rotateSearchOrder。成功時のみ更新、closeAllArchives で -1。 - loose の stat をアーカイブ走査の前に移し、#264 の判定に影響しないことを明記。 - ArchiveListTests 33/33（回転、A→方向反転でも 0、末尾 1→先頭でも 1、close で -1）。 - 実機確認は不要（探索順の純関数 + ホスト）。証拠: docs/evidence/272/01_sticky.md。
+- [x] `      #273` 【作製・中】book の &lt;IMG> 描画（DDS 解決 Book/ パスと実寸）×画像の重なり/押し出しの画素
+  > 【未解決の内訳（2026-12-14）】docs/evidence/271/05_unresolved_breakdown.md - 10 冊 19 枚: resolved 0 / unresolved 19。すべて `AssetManager: File not found: Book/*.dds`。 - width/height/src の欠落は 0（バニラ全 299 枚でも 0）。未解決の理由は属性ではなくパス解決。 - 行区切りは ESM 属性由来なので failures=0 と両立。属性欠落時の既定幅は #274（低）。
 - [x] `      #274` 【作製・低】book &lt;IMG> の width/height 属性が無い場合の既定幅
   > 2026-12-14: #273 に吸収して close。既定幅 200px [推測]、IMG_NO_ATTR ログ、高さは acc+0 を #273 側で扱う。
 
