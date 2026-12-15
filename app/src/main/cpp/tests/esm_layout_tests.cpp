@@ -994,6 +994,33 @@ bool EsmLayoutTests::runAllTests() {
         }
     }
 
+    // NPC_ class field (for #016): CNAM is a 4-byte CLAS FormID on all 2482
+    // NPC_ records (all records are compressed with 0x40000); 106 unique
+    // targets all exist in CLAS and resolve to a className.
+    {
+        const auto& npcs = esm.getNPCs();
+        record("NPC_ count 2482", npcs.size() == 2482,
+               "got " + std::to_string(npcs.size()));
+        const oblivion::NPCData* knight = nullptr;
+        int withForm = 0, resolved = 0;
+        for (const auto& npc : npcs) {
+            if (npc.classFormID != 0) withForm++;
+            if (!npc.className.empty()) resolved++;
+            if (npc.formID == 0x00096765) knight = &npc;
+        }
+        record("NPC_ CNAM formID on 2482", withForm == 2482,
+               std::to_string(withForm));
+        record("NPC_ className resolved on 2482", resolved == 2482,
+               std::to_string(resolved));
+        record("NPC_ 0x00096765 found", knight != nullptr);
+        if (knight) {
+            record("NPC_ classFormID/className",
+                   knight->classFormID == 0x00081E0B &&
+                   knight->className == "Knight of Order",
+                   knight->className);
+        }
+    }
+
     const auto t1 = std::chrono::high_resolution_clock::now();
     std::printf("[EsmLayoutTests] finished in %.1f ms\n",
                 std::chrono::duration<float, std::milli>(t1 - t0).count());

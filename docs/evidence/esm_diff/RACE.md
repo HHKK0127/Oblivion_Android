@@ -73,3 +73,11 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
   `npc_manager.cpp:284` が NPC メッシュ解決に使うため、変更は実機確認（#003 とまとめる）まで保留。
   本ファイルでは「実データでは MNAM/FNAM は空マーカー」と記録のみ。
 - startingHealth: 引き続き 0（V-664-3 の caller 側）。
+- 未実装のまま記録のみ（消費側未接続）: XNAM faction relations (34 件, 8B)、FaceGen blobs
+  FGGS/FGGA/FGTS (15 件)、body/face part の INDX+MODL+MODB+ICON 構造、SNAM 2B。
+
+## 4. 変更コミット（1 フィールドずつ）
+
+- VNAM / DNAM / CNAM / PNAM / UNAM / maleHeight / femaleHeight / maleWeight / femaleWeight を
+  それぞれ単独コミットで追加。既存フィールドの読み・意味は変更なし。
+- NPC_ class 確認は `NPC_class.md`。
