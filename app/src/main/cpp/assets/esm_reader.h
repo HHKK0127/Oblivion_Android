@@ -692,10 +692,26 @@ struct SoundData {
     uint32_t formID = 0;
     std::string editorID;
     std::string soundPath;       // FNAM - sound file path
-    uint8_t minDistance = 0;
-    uint8_t maxDistance = 0;
-    uint8_t freqAdjust = 0;
-    uint8_t flags = 0;
+    // 2026-12-16 probe (SOUN 1140 records): SNDX 12 B on 1138 records, SNDD
+    // 8 B on 2 records (same leading 8 bytes as SNDX). Layout per xEdit/UESP:
+    //   +0 Minimum attenuation distance u8 (x5 game units)
+    //   +1 Maximum attenuation distance u8 (x100)
+    //   +2 Frequency adjustment % s8
+    //   +3 Unknown u8
+    //   +4 Flags u16 (0x01 random freq .. 0x80 360 LFE)
+    //   +6 Unknown u16
+    //   +8 Static attenuation u16 (/100 dB)
+    //   +10 Stop time u8, +11 Start time u8
+    // The old code looked for a non-existent "SOUN" subrecord and left all
+    // fields at zero.
+    uint8_t minAttenuation = 0;
+    uint8_t maxAttenuation = 0;
+    int8_t frequencyAdjust = 0;
+    uint16_t flags = 0;
+    uint16_t staticAttenuation = 0;
+    uint8_t stopTime = 0;
+    uint8_t startTime = 0;
+    bool hasSoundData = false;
 };
 
 /// Tree (TREE) data
@@ -704,8 +720,23 @@ struct TreeData {
     std::string editorID;
     std::string modelPath;
     std::string iconPath;
-    uint32_t ingredientFormID = 0;  // INGR - harvested ingredient
-    float harvestChance = 0;
+    // 2026-12-16 probe (TREE 142 records): TREE has no INGR/CNTO. The old
+    // decoder looked for those and left ingredientFormID/harvestChance at 0.
+    // Actual subrecords: SNAM = SpeedTree seeds (u32 array, 4..28 B),
+    // CNAM 32 B (leaf curvature, min/max leaf angle, branch/leaf dimming,
+    // shadow radius s32, rock speed, rustle speed), BNAM 8 B (billboard
+    // width/height).
+    std::vector<uint32_t> seeds;
+    float leafCurvature = 0.0f;
+    float minLeafAngle = 0.0f;
+    float maxLeafAngle = 0.0f;
+    float branchDimming = 0.0f;
+    float leafDimming = 0.0f;
+    int32_t shadowRadius = 0;
+    float rockSpeed = 0.0f;
+    float rustleSpeed = 0.0f;
+    float billboardWidth = 0.0f;
+    float billboardHeight = 0.0f;
 };
 
 /// Flora (FLOR) data
@@ -858,9 +889,18 @@ struct LeveledListEntry {
 struct LeveledListData {
     uint32_t formID = 0;
     std::string editorID;
-    uint8_t chanceNone = 0;          // Chance that nothing is selected (0-100)
-    uint8_t flags = 0;               // Bit 0: calc from all levels <= PC, Bit 1: calc for each item in count
+    // 2026-12-16 probe (LVLC 682 / LVLI 1398 / LVSP 306):
+    //   LVLD is 1 B chance none; LVLF is a separate 1 B flags subrecord
+    //   (missing on 37 LVLC / 22 LVLI records -> default 0).
+    //   LVLO is 12 B { level u16@0, unused u16@2, formID u32@4,
+    //   count u16@8, unused u16@10 } or 8 B without the count (default 1).
+    //   The old decoder expected LVLD >= 2 B and read LVLO formID@0, so no
+    //   chance/flags and garbage referencedFormIDs were produced.
+    uint8_t chanceNone = 0;          // LVLD (0-100)
+    uint8_t flags = 0;               // LVLF bits 0/1 per type
     std::vector<LeveledListEntry> entries;
+    uint32_t templateFormID = 0;     // TNAM (LVLC creature template, 176)
+    uint32_t scriptFormID = 0;       // SCRI (LVLC, 27)
 };
 
 /// NavMesh triangle (3 vertex indices + adjacency flags)
@@ -1278,8 +1318,11 @@ struct MiscItemData {
 struct RoadData {
         uint32_t formID = 0;                  // Cell formID this road belongs to
         uint32_t cellFormID = 0;
-        std::vector<glm::vec3> nodes;         // Path grid nodes
-        std::vector<std::pair<uint16_t, uint16_t>> edges;  // Node index pairs
+        std::vector<glm::vec3> nodes;         // PGRP 16 B stride (xyz + conn u8)
+        // 2026-12-16 probe (ROAD 2 records): PGRR is an array of 12 B vec3
+        // connection points (count == sum of PGRP connection bytes: 4478 and
+        // 746), NOT PGRD's 4 B u16 index pairs. Old code read 4 B pairs.
+        std::vector<glm::vec3> connectionPoints;
 };
 
 /// Game setting (GMST) record.
@@ -1439,8 +1482,16 @@ struct LandscapeTextureData {
     uint32_t formID = 0;
     std::string editorID;
     std::string iconPath;
-    uint8_t hnam[3] = {0, 0, 0};  // HNAM raw (specular / hardness bytes)
-    uint8_t materialType = 0;     // SNAM
+    // 2026-12-16 probe (LTEX 229 records): HNAM 3 B = Material Type u8,
+    // Friction u8, Restitution u8; SNAM 1 B = Texture Specular Exponent;
+    // GNAM 4 B (166 records) = Grass FormID (GRAS array).
+    // Old code kept HNAM raw and read materialType from SNAM (swapped).
+    uint8_t hnam[3] = {0, 0, 0};
+    uint8_t materialType = 0;       // HNAM byte 0
+    uint8_t friction = 0;           // HNAM byte 1
+    uint8_t restitution = 0;        // HNAM byte 2
+    uint8_t specularExponent = 0;   // SNAM
+    std::vector<uint32_t> grassFormIDs;  // GNAM
 };
 
 /// Grass (GRAS) record.
@@ -1448,14 +1499,20 @@ struct GrassData {
     uint32_t formID = 0;
     std::string editorID;
     std::string modelPath;
+    // 2026-12-16 probe (GRAS 108 records, DATA 32 B all):
+    // density@0, minSlope@1, maxSlope@2, unitFromWaterAmount u16@4,
+    // unitFromWaterType u32@8, position/height/color range f32@12/16/20,
+    // wavePeriod f32@24, flags u8@28 (+ 3 unused bytes, often 0xCD garbage).
     uint8_t density = 0;             // DATA offset 0
     uint8_t minSlope = 0;            // DATA offset 1
     uint8_t maxSlope = 0;            // DATA offset 2
+    uint16_t unitFromWaterAmount = 0; // DATA offset 4
+    uint32_t unitFromWaterType = 0;  // DATA offset 8
     float positionRange = 0.0f;      // DATA offset 12
     float heightRange = 0.0f;        // DATA offset 16
     float colorRange = 0.0f;         // DATA offset 20
     float wavePeriod = 0.0f;         // DATA offset 24
-    uint32_t flags = 0;              // DATA offset 28
+    uint32_t flags = 0;              // DATA byte 28 (u8)
 };
 
 /// Water (WATR) record.
@@ -1465,11 +1522,15 @@ struct WaterData {
     std::string texturePath;   // TNAM
     uint8_t opacity = 0;       // ANAM
     uint8_t flags = 0;         // FNAM
-    uint8_t materialType = 0;  // MNAM
+    std::string materialID;    // MNAM zstring (e.g. "lava"); old read byte 0
     uint32_t soundFormID = 0;  // SNAM
     std::vector<float> shaderFloats;  // DATA (102 bytes) interpreted as floats
     std::vector<uint8_t> shaderData;  // DATA raw
-    float damage[3] = {0.0f, 0.0f, 0.0f};  // GNAM (3 floats)
+    // 2026-12-16 probe (WATR 23 records): GNAM 12 B = 3 related-water FormIDs
+    // (Daytime, Nighttime, Underwater), not 3 floats. DATA bytes 100..101 =
+    // Damage u16 when the DATA is 102 B.
+    uint32_t relatedWaterFormIDs[3] = {0, 0, 0};  // GNAM
+    uint16_t dataDamage = 0;   // DATA offset 100 u16
     // DATA colour block: three RGBA (u8) entries at byte offsets 44/48/52.
     // These are NOT floats; reading them as floats yields garbage. Normalised
     // to 0..1 here so the renderer can use them directly.
@@ -1527,9 +1588,22 @@ struct WeatherData {
     float fogNightNear = 0.0f;      // FNAM offset 8
     float fogNightFar = 0.0f;       // FNAM offset 12
     std::vector<float> hnamFloats;  // HNAM (14 floats)
+    // 2026-12-16 probe (WTHR 37 records, DATA 15 B all): xEdit layout is
+    // 11 u8 fields @0..10, flags u8@11, lightning color 3 B @12..14.
     std::vector<uint8_t> rawData;   // DATA (15 bytes)
     uint8_t windSpeed = 0;          // DATA offset 0
-    uint8_t weatherClassification = 0;  // DATA offset 12
+    uint8_t cloudSpeedLower = 0;    // DATA offset 1
+    uint8_t cloudSpeedUpper = 0;    // DATA offset 2
+    uint8_t transDelta = 0;         // DATA offset 3
+    uint8_t sunGlare = 0;           // DATA offset 4
+    uint8_t sunDamage = 0;          // DATA offset 5
+    uint8_t precipBeginFadeIn = 0;  // DATA offset 6
+    uint8_t precipEndFadeOut = 0;   // DATA offset 7
+    uint8_t thunderBeginFadeIn = 0; // DATA offset 8
+    uint8_t thunderEndFadeOut = 0;  // DATA offset 9
+    uint8_t thunderFrequency = 0;   // DATA offset 10
+    uint8_t flags = 0;              // DATA offset 11 (bit0..3 weather type)
+    uint8_t lightningColor[3] = {0, 0, 0};  // DATA offset 12..14
     std::vector<WeatherSound> sounds;   // SNAM
 };
 
@@ -1537,8 +1611,16 @@ struct WeatherData {
 struct CombatStyleData {
     uint32_t formID = 0;
     std::string editorID;
-    uint16_t weaponFlags = 0;  // CSTD offset 0
-    std::vector<uint8_t> data;  // CSTD raw (124 bytes)
+    // 2026-12-16 probe (CSTY 126 records): CSTD is 84..124 B (97x124, 14x120,
+    // 7x92, 6x112, 1x104, 1x84); CSAD 84 B on 68 records. CSTD starts with
+    // Dodge % Chance u8@0, Left/Right % Chance u8@1 (old weaponFlags read
+    // these two bytes as u16). Raw payloads are retained.
+    uint8_t dodgeChance = 0;      // CSTD offset 0
+    uint8_t lrChance = 0;         // CSTD offset 1
+    uint8_t styleFlags = 0;       // CSTD offset 80 when size >= 81
+    uint32_t doNotAcquire = 0;    // CSTD offset 120 when size >= 124
+    std::vector<uint8_t> data;      // CSTD raw
+    std::vector<uint8_t> advancedData;  // CSAD raw (84 bytes)
     float rawFloat(size_t index) const {
         const size_t off = 4 + index * 4;
         if (off + 4 > data.size()) return 0.0f;

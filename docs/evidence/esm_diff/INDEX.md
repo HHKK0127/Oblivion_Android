@@ -51,6 +51,19 @@ HAIR    | EDID/FULL/MODL/ICON, DATA u8 flags (57件, RACE HNAM 197解決) | MODB
 IDLE    | EDID/MODL, ANAM, DATA Parent@0/Previous@4修正, CTDA 1627 | CTDT 3件 (旧条件形式)                              | -                                | -          | IDLE.md
 ANIO    | EDID/MODL, DATA IDLE FormID (34件, 全解决)       | -                                                        | -                                | -          | ANIO.md
 LSCR    | EDID/ICON/DESC, LNAM 12B 配列 457件 (cell/world+grid) | -                                                   | -                                | -          | LSCR.md
+LVLC    | LVLD 1B chance, LVLF 1B flags, LVLO 12B/8B (level@0 formID@4 count@8), TNAM/SCRI に修正 (682) | - | - | - | LVLC.md
+LVLI    | 同上 LVLO (1398, 16181×12B+93×8B)             | DATA 1B unused (22件)                                     | -                                | -          | LVLI.md
+LVSP    | 同上 LVLO (306, 全件12B)                          | -                                                        | -                                | -          | LVSP.md
+SOUN    | SNDX 12B/SNDD 8B (atten/freq s8/flags u16/static/time) に修正 (1140) | SNDD 2件は8Bのみ (後半0)         | -                                | -          | SOUN.md
+STAT    | EDID/MODL (6014件, 一致)                          | MODB/MODT 未保持                                          | -                                | -          | STAT.md
+TREE    | SNAM seeds/ CNAM 32B/ BNAM 8B に修正 (142件, seeds 369; 旧INGR/CNTOは存在せず) | MODB/MODT 未保持     | -                                | -          | TREE.md
+GRAS    | DATA 32B: flags u8@28修正, waterAmount/Type追加 (108件) | -                                                    | -                                | -          | GRAS.md
+LTEX    | materialType=HNAM[0], friction/restitution/specular/GNAM GRAS 追加 (229件) | -                            | -                                | -          | LTEX.md
+WATR    | GNAM 3 FormID (関連水面), MNAM materialID 文字列, DATA damage u16 に修正 (23件) | DATA シェーダー各値は raw のみ             | -                                | -          | WATR.md
+WTHR    | DATA 15B の全フィールド/flags/lightningColor に修正 (37件) | MODL/MODB 未保持                                  | -                                | -          | WTHR.md
+ROAD    | PGRP 16B/点, PGRR 12B vec3 接続点に修正 (2件)     | PGRP connection バイト未保持                              | -                                | -          | ROAD.md
+SBSP    | DNAM 12B (x,y,z) (33件, 一致)                     | -                                                        | -                                | -          | SBSP.md
+CSTY    | CSTD dodge/lr/flags/doNotAcquire + CSAD raw に修正 (126件) | CSTD/CSAD 残りは raw のみ                        | -                                | -          | CSTY.md
 CLMT    | EDID, WLST 8B 配列 (weatherFormID+chance, 32件), TNAM 6B | FNAM/GNAM sun path, MODL/MODB model (未接続)          | -                                | -          | CLMT.md
 REFR    | NAME 4B, DATA 24B (pos xyz + rot xyz), XSCL, XTEL 28B, cell/refType | 残り約 20 サブレコード (XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL) | - | DATA 座標照合 (§7) | REFR.md
 ACHR    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XMRC/XHRS 等 (記録のみ)                          | -                                | (REFR と同様) | REFR.md

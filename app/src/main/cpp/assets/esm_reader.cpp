@@ -1643,13 +1643,21 @@ void ESMFile::decodeSound(const ESMRecord& rec) {
     sound.editorID = rec.getString("EDID");
     sound.soundPath = rec.getString("FNAM");
 
-    // SOUN subrecord: sound properties
-    auto* soun = rec.findSubRecord("SOUN");
-    if (soun && soun->size() >= 4) {
-        sound.minDistance = soun->data[0];
-        sound.maxDistance = soun->data[1];
-        sound.freqAdjust = soun->data[2];
-        sound.flags = soun->data[3];
+    // SNDX (12 B, 1138 records) or SNDD (8 B, 2 records; same leading layout).
+    auto* sndx = rec.findSubRecord("SNDX");
+    if (!sndx) sndx = rec.findSubRecord("SNDD");
+    if (sndx && sndx->size() >= 8) {
+        const uint8_t* d = sndx->data.data();
+        sound.hasSoundData = true;
+        sound.minAttenuation = d[0];
+        sound.maxAttenuation = d[1];
+        sound.frequencyAdjust = static_cast<int8_t>(d[2]);
+        sound.flags = readU16(d + 4);
+        if (sndx->size() >= 12) {
+            sound.staticAttenuation = readU16(d + 8);
+            sound.stopTime = d[10];
+            sound.startTime = d[11];
+        }
     }
 
     m_sounds.push_back(std::move(sound));
@@ -1662,16 +1670,30 @@ void ESMFile::decodeTree(const ESMRecord& rec) {
     tree.modelPath = rec.getString("MODL");
     tree.iconPath = rec.getString("ICON");
 
-    // INGR subrecord: ingredient formID
-    auto* ingr = rec.findSubRecord("INGR");
-    if (ingr && ingr->size() >= 4) {
-        std::memcpy(&tree.ingredientFormID, ingr->data.data(), 4);
+    // SNAM: SpeedTree seeds array (u32 per seed).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SNAM", 4) == 0) {
+            for (size_t o = 0; o + 4 <= sub.size(); o += 4) {
+                tree.seeds.push_back(readU32(sub.data.data() + o));
+            }
+        }
     }
-
-    // CNTO subrecord: harvest chance (float)
-    auto* cnto = rec.findSubRecord("CNTO");
-    if (cnto && cnto->size() >= 4) {
-        std::memcpy(&tree.harvestChance, cnto->data.data(), 4);
+    // CNAM 32 B tree parameters.
+    if (auto* cnam = rec.findSubRecord("CNAM"); cnam && cnam->size() >= 32) {
+        const uint8_t* d = cnam->data.data();
+        tree.leafCurvature = readF32(d);
+        tree.minLeafAngle = readF32(d + 4);
+        tree.maxLeafAngle = readF32(d + 8);
+        tree.branchDimming = readF32(d + 12);
+        tree.leafDimming = readF32(d + 16);
+        tree.shadowRadius = readI32(d + 20);
+        tree.rockSpeed = readF32(d + 24);
+        tree.rustleSpeed = readF32(d + 28);
+    }
+    // BNAM 8 B billboard dimensions.
+    if (auto* bnam = rec.findSubRecord("BNAM"); bnam && bnam->size() >= 8) {
+        tree.billboardWidth = readF32(bnam->data.data());
+        tree.billboardHeight = readF32(bnam->data.data() + 4);
     }
 
     m_trees.push_back(std::move(tree));
@@ -1880,30 +1902,27 @@ void ESMFile::decodeLeveledList(const ESMRecord& rec) {
     list.formID = rec.formID;
     list.editorID = rec.getString("EDID");
 
-    // LVLD: flags + chance none (4 bytes)
-    // struct { uint8_t chanceNone; uint8_t flags; uint8_t padding[2]; }
-    auto* lvld = rec.findSubRecord("LVLD");
-    if (lvld && lvld->size() >= 2) {
+    // LVLD: 1 B chance none; LVLF: 1 B flags.
+    if (auto* lvld = rec.findSubRecord("LVLD"); lvld && lvld->size() >= 1) {
         list.chanceNone = lvld->data[0];
-        list.flags = lvld->data[1];
+    }
+    if (auto* lvlf = rec.findSubRecord("LVLF"); lvlf && lvlf->size() >= 1) {
+        list.flags = lvlf->data[0];
     }
 
-    // LVLO: list entries (each 8 bytes)
-    // struct { uint32_t formID; uint16_t level; uint16_t count; }
-    for (size_t i = 0; i < rec.subRecords.size(); i++) {
-        const auto& sub = rec.subRecords[i];
+    // LVLO: 12 B { level u16@0, unused u16@2, formID u32@4, count u16@8,
+    // unused u16@10 } or 8 B without count (default 1).
+    for (const auto& sub : rec.subRecords) {
         if (std::memcmp(sub.tag, "LVLO", 4) == 0 && sub.size() >= 8) {
             LeveledListEntry entry;
-            std::memcpy(&entry.referencedFormID, sub.data.data(), 4);
-            entry.level = readU16(sub.data.data() + 4);
-            if (sub.size() >= 10) {
-                entry.count = readU16(sub.data.data() + 8);
-            } else {
-                entry.count = 1;
-            }
+            entry.level = readU16(sub.data.data());
+            entry.referencedFormID = readU32(sub.data.data() + 4);
+            entry.count = (sub.size() >= 12) ? readU16(sub.data.data() + 8) : 1;
             list.entries.push_back(entry);
         }
     }
+    list.templateFormID = rec.getFormID("TNAM");
+    list.scriptFormID = rec.getFormID("SCRI");
 
     m_leveledLists.push_back(std::move(list));
 }
@@ -2623,18 +2642,18 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
             }
         }
 
-        // PGRR: PathGrid Edges (4 bytes per edge: 2 uint16_t indices)
+        // PGRR (ROAD): array of 12 B vec3 connection points, not u16 index
+        // pairs (that is PGRD's PGRR).
         auto* pgrr = rec.findSubRecord("PGRR");
-        if (pgrr && pgrr->size() >= 4) {
-            int numEdges = static_cast<int>(pgrr->size() / 4);
-            road.edges.reserve(numEdges);
-            for (int i = 0; i < numEdges; i++) {
-                uint16_t a = readU16(pgrr->data.data() + i * 4);
-                uint16_t b = readU16(pgrr->data.data() + i * 4 + 2);
-                road.edges.push_back({a, b});
+        if (pgrr && pgrr->size() >= 12) {
+            const size_t numPoints = pgrr->size() / 12;
+            road.connectionPoints.reserve(numPoints);
+            for (size_t i = 0; i < numPoints; i++) {
+                glm::vec3 pt;
+                std::memcpy(&pt, pgrr->data.data() + i * 12, 12);
+                road.connectionPoints.push_back(pt);
             }
         }
-
         m_roads.push_back(std::move(road));
     }
 
@@ -3133,10 +3152,21 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
             ltex.hnam[0] = hnam->data[0];
             ltex.hnam[1] = hnam->data[1];
             ltex.hnam[2] = hnam->data[2];
+            ltex.materialType = hnam->data[0];
+            ltex.friction = hnam->data[1];
+            ltex.restitution = hnam->data[2];
         }
 
         auto* snam = rec.findSubRecord("SNAM");
-        if (snam && snam->size() >= 1) ltex.materialType = snam->data[0];
+        if (snam && snam->size() >= 1) ltex.specularExponent = snam->data[0];
+
+        for (const auto& sub : rec.subRecords) {
+            if (std::memcmp(sub.tag, "GNAM", 4) == 0) {
+                for (size_t o = 0; o + 4 <= sub.size(); o += 4) {
+                    ltex.grassFormIDs.push_back(readU32(sub.data.data() + o));
+                }
+            }
+        }
 
         m_landscapeTextures.push_back(std::move(ltex));
     }
@@ -3152,11 +3182,13 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
             grass.density = data->data[0];
             grass.minSlope = data->data[1];
             grass.maxSlope = data->data[2];
+            grass.unitFromWaterAmount = readU16(data->data.data() + 4);
+            grass.unitFromWaterType = readU32(data->data.data() + 8);
             grass.positionRange = readF32(data->data.data() + 12);
             grass.heightRange = readF32(data->data.data() + 16);
             grass.colorRange = readF32(data->data.data() + 20);
             grass.wavePeriod = readF32(data->data.data() + 24);
-            grass.flags = readI32(data->data.data() + 28);
+            grass.flags = data->data[28];
         }
 
         m_grass.push_back(std::move(grass));
@@ -3175,7 +3207,11 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         if (fnam && fnam->size() >= 1) water.flags = fnam->data[0];
 
         auto* mnam = rec.findSubRecord("MNAM");
-        if (mnam && mnam->size() >= 1) water.materialType = mnam->data[0];
+        if (mnam && mnam->size() >= 1) {
+            size_t len = mnam->size();
+            while (len > 0 && mnam->data[len - 1] == 0) len--;
+            water.materialID.assign(reinterpret_cast<const char*>(mnam->data.data()), len);
+        }
 
         water.soundFormID = rec.getFormID("SNAM");
 
@@ -3205,13 +3241,16 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
             readColor(48, water.deepColor);
             readColor(52, water.reflectionColor);
             water.hasColorBlock = data->size() >= 55;
+            if (data->size() >= 102) {
+                water.dataDamage = readU16(data->data.data() + 100);
+            }
         }
 
         auto* gnam = rec.findSubRecord("GNAM");
         if (gnam && gnam->size() >= 12) {
-            water.damage[0] = readF32(gnam->data.data());
-            water.damage[1] = readF32(gnam->data.data() + 4);
-            water.damage[2] = readF32(gnam->data.data() + 8);
+            water.relatedWaterFormIDs[0] = readU32(gnam->data.data());
+            water.relatedWaterFormIDs[1] = readU32(gnam->data.data() + 4);
+            water.relatedWaterFormIDs[2] = readU32(gnam->data.data() + 8);
         }
 
         m_waters.push_back(std::move(water));
@@ -3296,8 +3335,25 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         auto* data = rec.findSubRecord("DATA");
         if (data) {
             weather.rawData = data->data;
-            if (data->size() >= 1) weather.windSpeed = data->data[0];
-            if (data->size() >= 13) weather.weatherClassification = data->data[12];
+            const uint8_t* d = data->data.data();
+            const size_t n = data->size();
+            if (n >= 1) weather.windSpeed = d[0];
+            if (n >= 2) weather.cloudSpeedLower = d[1];
+            if (n >= 3) weather.cloudSpeedUpper = d[2];
+            if (n >= 4) weather.transDelta = d[3];
+            if (n >= 5) weather.sunGlare = d[4];
+            if (n >= 6) weather.sunDamage = d[5];
+            if (n >= 7) weather.precipBeginFadeIn = d[6];
+            if (n >= 8) weather.precipEndFadeOut = d[7];
+            if (n >= 9) weather.thunderBeginFadeIn = d[8];
+            if (n >= 10) weather.thunderEndFadeOut = d[9];
+            if (n >= 11) weather.thunderFrequency = d[10];
+            if (n >= 12) weather.flags = d[11];
+            if (n >= 15) {
+                weather.lightningColor[0] = d[12];
+                weather.lightningColor[1] = d[13];
+                weather.lightningColor[2] = d[14];
+            }
         }
 
         for (const auto& sub : rec.subRecords) {
@@ -3320,7 +3376,15 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         auto* cstd = rec.findSubRecord("CSTD");
         if (cstd) {
             style.data = cstd->data;
-            if (cstd->size() >= 2) style.weaponFlags = readU16(cstd->data.data());
+            const uint8_t* d = cstd->data.data();
+            const size_t n = cstd->size();
+            if (n >= 1) style.dodgeChance = d[0];
+            if (n >= 2) style.lrChance = d[1];
+            if (n >= 81) style.styleFlags = d[80];
+            if (n >= 124) style.doNotAcquire = readU32(d + 120);
+        }
+        if (auto* csad = rec.findSubRecord("CSAD")) {
+            style.advancedData = csad->data;
         }
 
         m_combatStyles.push_back(std::move(style));

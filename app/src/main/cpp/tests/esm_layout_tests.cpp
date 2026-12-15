@@ -26,6 +26,7 @@ using oblivion::CellData;
 using oblivion::ClassData;
 using oblivion::ClimateData;
 using oblivion::ClothingData;
+using oblivion::CombatStyleData;
 using oblivion::ContainerData;
 using oblivion::CreatureData;
 using oblivion::DoorData;
@@ -36,24 +37,33 @@ using oblivion::FactionData;
 using oblivion::FloraData;
 using oblivion::GameSettingData;
 using oblivion::GlobalVariableData;
+using oblivion::GrassData;
 using oblivion::HairData;
 using oblivion::IdleAnimationData;
 using oblivion::IngredientData;
 using oblivion::KeyData;
 using oblivion::LoadScreenData;
+using oblivion::LandscapeTextureData;
+using oblivion::LeveledListData;
 using oblivion::LightData;
 using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
 using oblivion::RaceData;
 using oblivion::ReferenceData;
 using oblivion::RegionData;
+using oblivion::RoadData;
 using oblivion::SigilStoneData;
+using oblivion::SoundData;
 using oblivion::SkillData;
 using oblivion::SoulGemData;
 using oblivion::SpellData;
 using oblivion::AnimationObjectData;
 using oblivion::EyesData;
+using oblivion::StaticData;
 using oblivion::TerrainData;
+using oblivion::TreeData;
+using oblivion::WaterData;
+using oblivion::WeatherData;
 using oblivion::WeaponData;
 using oblivion::WorldData;
 using oblivion::script::ScriptData;
@@ -1717,6 +1727,216 @@ bool EsmLayoutTests::runAllTests() {
                gate->variables.size() == 7 && gate->references.size() == 1 &&
                gate->source.rfind("scn SE09RootGateMania02SCRIPT", 0) == 0,
                gate ? std::to_string(gate->bytecode.size()) : "missing");
+    }
+
+    // Phase 3: world/data records (LVL*, SOUN, STAT, TREE, GRAS, LTEX, WATR,
+    // WTHR, ROAD, SBSP, CSTY).
+    {
+        const auto& lists = esm.getLeveledLists();
+        record("LVL* total 2386", lists.size() == 2386,
+               "got " + std::to_string(lists.size()));
+        size_t entries = 0;
+        const LeveledListData* robe = nullptr;
+        const LeveledListData* ciirota = nullptr;
+        const LeveledListData* spell = nullptr;
+        for (const auto& l : lists) {
+            entries += l.entries.size();
+            if (l.formID == 0x0008FAB5) robe = &l;
+            if (l.formID == 0x00097607) ciirota = &l;
+            if (l.formID == 0x0007FDC7) spell = &l;
+        }
+        record("LVL* entries total 21705", entries == 21705,
+               std::to_string(entries));
+        record("LVLC 0x0008FAB5 LVLD/LVLF/LVLO/TNAM",
+               robe && robe->chanceNone == 0 && robe->flags == 3 &&
+               robe->entries.size() == 1 &&
+               robe->entries[0].level == 1 &&
+               robe->entries[0].referencedFormID == 0x0003407B &&
+               robe->entries[0].count == 1 &&
+               robe->templateFormID == 0x0004682E,
+               robe ? std::to_string(robe->entries.size()) : "missing");
+        record("LVLI 0x00097607 / LVSP 0x0007FDC7 LVLO",
+               ciirota && ciirota->entries.size() == 7 &&
+               ciirota->flags == 0 &&
+               ciirota->entries[0].level == 1 &&
+               ciirota->entries[0].referencedFormID == 0x00097604 &&
+               ciirota->entries[0].count == 1 &&
+               spell && spell->entries.size() == 4 &&
+               spell->flags == 1 &&
+               spell->entries[0].level == 25 &&
+               spell->entries[0].referencedFormID == 0x0007FDBE,
+               spell ? std::to_string(spell->entries[0].level) : "missing");
+
+        const auto& sounds = esm.getSounds();
+        record("SOUN count 1140", sounds.size() == 1140,
+               "got " + std::to_string(sounds.size()));
+        const SoundData* amb = nullptr;
+        const SoundData* bottle = nullptr;
+        const SoundData* sndd = nullptr;
+        for (const auto& s : sounds) {
+            if (s.formID == 0x00095246) amb = &s;
+            if (s.formID == 0x00094C30) bottle = &s;
+            if (s.formID == 0x00025411) sndd = &s;
+        }
+        record("SOUN SNDX atten/flags/static",
+               amb && amb->hasSoundData && amb->minAttenuation == 0x3C &&
+               amb->maxAttenuation == 0x19 && amb->flags == 0x0080 &&
+               bottle && bottle->minAttenuation == 0x46 &&
+               bottle->maxAttenuation == 0x1C && bottle->flags == 0 &&
+               bottle->staticAttenuation == 881 &&
+               !bottle->soundPath.empty(),
+               bottle ? std::to_string(bottle->staticAttenuation) : "missing");
+        record("SOUN SNDD 8B fallback",
+               sndd && sndd->hasSoundData && sndd->minAttenuation == 0 &&
+               sndd->maxAttenuation == 0x8C,
+               sndd ? std::to_string(sndd->maxAttenuation) : "missing");
+
+        const auto& statics = esm.getStatics();
+        record("STAT count 6014", statics.size() == 6014,
+               "got " + std::to_string(statics.size()));
+        const StaticData* trophy = nullptr;
+        for (const auto& st : statics) {
+            if (st.formID == 0x0009493C) trophy = &st;
+        }
+        record("STAT 0x0009493C model",
+               trophy && trophy->editorID == "SE13TrophySword" &&
+               trophy->modelPath == "Weapons\\Jyygylag\\Claymore.NIF",
+               trophy ? trophy->modelPath : "missing");
+
+        const auto& trees = esm.getTrees();
+        record("TREE count 142", trees.size() == 142,
+               "got " + std::to_string(trees.size()));
+        size_t seedTotal = 0;
+        const TreeData* tree = nullptr;
+        for (const auto& tr : trees) {
+            seedTotal += tr.seeds.size();
+            if (tr.formID == 0x0001F392) tree = &tr;
+        }
+        record("TREE seeds total 369", seedTotal == 369,
+               std::to_string(seedTotal));
+        record("TREE 0x0001F392 SNAM/CNAM/BNAM",
+               tree && tree->seeds.size() == 1 &&
+               tree->seeds[0] == 0x000F0B46 &&
+               tree->leafCurvature > 2.49f && tree->leafCurvature < 2.51f &&
+               tree->minLeafAngle > 4.99f && tree->minLeafAngle < 5.01f &&
+               tree->maxLeafAngle > 84.9f && tree->maxLeafAngle < 85.1f &&
+               tree->shadowRadius == -842150464 &&
+               tree->billboardWidth > 269.9f && tree->billboardWidth < 270.1f &&
+               tree->billboardHeight > 269.9f && tree->billboardHeight < 270.1f,
+               tree ? std::to_string(tree->seeds.size()) : "missing");
+
+        const auto& grasses = esm.getGrass();
+        record("GRAS count 108", grasses.size() == 108,
+               "got " + std::to_string(grasses.size()));
+        const GrassData* g1 = nullptr;
+        const GrassData* g2 = nullptr;
+        for (const auto& g : grasses) {
+            if (g.formID == 0x00050AA0) g1 = &g;
+            if (g.formID == 0x00043DE4) g2 = &g;
+        }
+        record("GRAS DATA flags u8 / water fields",
+               g1 && g1->density == 40 && g1->maxSlope == 45 &&
+               g1->flags == 6 && g1->positionRange > 39.9f &&
+               g1->wavePeriod > 9.9f &&
+               g2 && g2->density == 70 && g2->maxSlope == 90 &&
+               g2->unitFromWaterAmount == 40 &&
+               g2->unitFromWaterType == 2 && g2->flags == 6 &&
+               g2->wavePeriod > 16.9f,
+               g2 ? std::to_string(g2->flags) : "missing");
+
+        const auto& ltexs = esm.getLandscapeTextures();
+        record("LTEX count 229", ltexs.size() == 229,
+               "got " + std::to_string(ltexs.size()));
+        const LandscapeTextureData* moss = nullptr;
+        size_t grassRefs = 0;
+        for (const auto& lx : ltexs) {
+            grassRefs += lx.grassFormIDs.size();
+            if (lx.formID == 0x00045981) moss = &lx;
+        }
+        record("LTEX 0x00045981 material/friction/restitution/spec / GNAM 166",
+               moss && moss->materialType == 4 && moss->friction == 30 &&
+               moss->restitution == 30 && moss->specularExponent == 10 &&
+               grassRefs == 166,
+               moss ? std::to_string(moss->materialType) : "missing");
+
+        const auto& waters = esm.getWaters();
+        record("WATR count 23", waters.size() == 23,
+               "got " + std::to_string(waters.size()));
+        const WaterData* defWater = nullptr;
+        const WaterData* lava = nullptr;
+        for (const auto& w : waters) {
+            if (w.formID == 0x00000018) defWater = &w;
+            if (w.formID == 0x000CD4EA) lava = &w;
+        }
+        record("WATR 0x18 GNAM 3 FormIDs / lava materialID",
+               defWater && defWater->relatedWaterFormIDs[0] == 0x00000018 &&
+               defWater->relatedWaterFormIDs[1] == 0x000084D0 &&
+               defWater->relatedWaterFormIDs[2] == 0x000084D1 &&
+               defWater->dataDamage == 0 &&
+               lava && lava->materialID == "lava",
+               defWater ? std::to_string(defWater->relatedWaterFormIDs[1]) : "missing");
+
+        const auto& weathers = esm.getWeathers();
+        record("WTHR count 37", weathers.size() == 37,
+               "got " + std::to_string(weathers.size()));
+        const WeatherData* clear = nullptr;
+        for (const auto& w : weathers) {
+            if (w.formID == 0x0008EF42) clear = &w;
+        }
+        record("WTHR 0x0008EF42 DATA fields/SNAM",
+               clear && clear->windSpeed == 25 &&
+               clear->cloudSpeedLower == 42 && clear->cloudSpeedUpper == 19 &&
+               clear->sunGlare == 0xFF && clear->sunDamage == 0xFF &&
+               clear->flags == 0x01 &&
+               clear->lightningColor[0] == 0xFF &&
+               clear->lightningColor[1] == 0xFF &&
+               clear->lightningColor[2] == 0xFF &&
+               clear->sounds.size() == 2 &&
+               clear->sounds[0].formID == 0x00067748 &&
+               clear->sounds[0].type == 2,
+               clear ? std::to_string(clear->flags) : "missing");
+
+        const auto& roads = esm.getRoads();
+        record("ROAD count 2", roads.size() == 2,
+               "got " + std::to_string(roads.size()));
+        const RoadData* road = nullptr;
+        for (const auto& r : roads) {
+            if (r.formID == 0x00068BC3) road = &r;
+        }
+        record("ROAD 0x00068BC3 PGRP/PGRR",
+               road && road->nodes.size() == 1751 &&
+               road->connectionPoints.size() == 4478,
+               road ? std::to_string(road->connectionPoints.size()) : "missing");
+
+        const auto& subspaces = esm.getSubspaces();
+        record("SBSP count 33", subspaces.size() == 33,
+               "got " + std::to_string(subspaces.size()));
+        const oblivion::SubspaceData* sbsp = nullptr;
+        for (const auto& sb : subspaces) {
+            if (sb.formID == 0x0008E83F) sbsp = &sb;
+        }
+        record("SBSP 0x0008E83F DNAM bounds",
+               sbsp && sbsp->x > 799.9f && sbsp->x < 800.1f &&
+               sbsp->y > 449.9f && sbsp->y < 450.1f &&
+               sbsp->z > 199.9f && sbsp->z < 200.1f,
+               sbsp ? std::to_string(sbsp->x) : "missing");
+
+        const auto& styles = esm.getCombatStyles();
+        record("CSTY count 126", styles.size() == 126,
+               "got " + std::to_string(styles.size()));
+        size_t csty124 = 0, csadSize = 0;
+        const CombatStyleData* style = nullptr;
+        for (const auto& cs : styles) {
+            if (cs.data.size() == 124) csty124++;
+            if (cs.advancedData.size() == 84) csadSize++;
+            if (cs.formID == 0x00097608) style = &cs;
+        }
+        record("CSTY CSTD 124x97 / CSAD 84x68",
+               csty124 == 97 && csadSize == 68,
+               std::to_string(csty124) + "/" + std::to_string(csadSize));
+        record("CSTY 0x00097608 dodge/lr",
+               style && style->dodgeChance == 75 && style->lrChance == 50,
+               style ? std::to_string(style->dodgeChance) : "missing");
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();
