@@ -23,6 +23,7 @@ using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ClothingData;
 using oblivion::ContainerData;
+using oblivion::CreatureData;
 using oblivion::DoorData;
 using oblivion::EnchantmentData;
 using oblivion::ESMFile;
@@ -1068,6 +1069,83 @@ bool EsmLayoutTests::runAllTests() {
                    knight->combatStyleFormID == 0x00078C35 &&
                    knight->faceRace == 0x358E,
                    std::to_string(knight->factionID));
+        }
+    }
+
+    // CREA (914 records, uncompressed): ACBS 16 B / DATA 20 B / AIDT 12 B
+    // shared with NPC_; RNAM is 1-byte attack reach, not a race FormID.
+    {
+        const auto& creatures = esm.getCreatures();
+        record("CREA count 914", creatures.size() == 914,
+               "got " + std::to_string(creatures.size()));
+        const CreatureData* leo = nullptr;
+        const CreatureData* atro = nullptr;
+        int scripts = 0, styles = 0, factions = 0, deathItems = 0;
+        int spellTotal = 0;
+        for (const auto& cand : creatures) {
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.combatStyleFormID != 0) styles++;
+            if (cand.factionID != 0) factions++;
+            if (cand.deathItemFormID != 0) deathItems++;
+            spellTotal += static_cast<int>(cand.spellFormIDs.size());
+            if (cand.formID == 0x0009661A) leo = &cand;
+            if (cand.formID == 0x00094C2B) atro = &cand;
+        }
+        record("CREA SCRI/ZNAM/SNAM/INAM counts",
+               scripts == 256 && styles == 883 && factions == 805 &&
+               deathItems == 9,
+               std::to_string(scripts));
+        record("CREA SPLO total 1380", spellTotal == 1380,
+               std::to_string(spellTotal));
+        record("CREA 0x0009661A found", leo != nullptr);
+        if (leo) {
+            record("CREA ACBS 16 B fields",
+                   leo->acbsFlags == 0x10248 && leo->baseSpellPoints == 0 &&
+                   leo->fatigue == 165 && leo->barterGold == 0 &&
+                   leo->level == 2 && leo->calcMin == 1 && leo->calcMax == 0,
+                   std::to_string(leo->level));
+            record("CREA AIDT 12 B fields",
+                   leo->aggression == 5 && leo->confidence == 30 &&
+                   leo->energy == 80 && leo->responsibility == 0 &&
+                   leo->servicesFlags == 0,
+                   std::to_string(leo->aggression));
+            record("CREA DATA 20 B fields",
+                   leo->creatureType == 2 && leo->combat == 40 &&
+                   leo->magic == 5 && leo->stealth == 5 &&
+                   leo->soulLevel == 2 && leo->health == 80 &&
+                   leo->attackDamage == 10 &&
+                   leo->attributes[0] == 50 && leo->attributes[1] == 30 &&
+                   leo->attributes[5] == 60 && leo->attributes[7] == 25,
+                   std::to_string(leo->health));
+            record("CREA refs/movement",
+                   leo->attackReach == 0x3C &&
+                   leo->combatStyleFormID == 0x00086E39 &&
+                   leo->inheritsSoundsFrom == 0x00097A36 &&
+                   leo->turningSpeed == 0.0f &&
+                   leo->baseScale > 0.99f && leo->baseScale < 1.01f &&
+                   leo->footWeight > 8.99f && leo->footWeight < 9.01f &&
+                   leo->factionID == 0x00019F10 &&
+                   leo->spellFormIDs.size() == 2 &&
+                   leo->spellFormIDs[0] == 0x0002B53D &&
+                   leo->spellFormIDs[1] == 0x00181D0F,
+                   std::to_string(leo->attackReach));
+        }
+        record("CREA 0x00094C2B found", atro != nullptr);
+        if (atro) {
+            record("CREA Atronach ACBS/DATA",
+                   atro->acbsFlags == 0x2C8 && atro->baseSpellPoints == 1 &&
+                   atro->fatigue == 50 && atro->level == 0 &&
+                   atro->calcMin == 21 && atro->calcMax == 0 &&
+                   atro->creatureType == 1 && atro->combat == 33 &&
+                   atro->magic == 28 && atro->stealth == 1 &&
+                   atro->soulLevel == 5 && atro->health == 10 &&
+                   atro->attackDamage == 26 && atro->attackReach == 0x78 &&
+                   atro->scriptFormID == 0x00043CA8 &&
+                   atro->inheritsSoundsFrom == 0x000411AF &&
+                   atro->combatStyleFormID == 0x00043CBC &&
+                   atro->baseScale > 1.29f && atro->baseScale < 1.31f &&
+                   atro->footWeight > 19.9f && atro->footWeight < 20.1f,
+                   std::to_string(atro->health));
         }
     }
 

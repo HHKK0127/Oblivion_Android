@@ -693,31 +693,69 @@ void ESMFile::decodeCreature(const ESMRecord& rec) {
     creature.fullName = rec.getString("FULL");
     creature.modelPath = rec.getString("MODL");
 
+    // ACBS (16 B): same layout as NPC_.
     auto* acbs = rec.findSubRecord("ACBS");
     if (acbs && acbs->size() >= 16) {
-        creature.level = acbs->data[4];  // Level is byte 4
+        const uint8_t* d = acbs->data.data();
+        creature.acbsFlags = readU32(d);
+        creature.baseSpellPoints = readU16(d + 4);
+        creature.fatigue = readU16(d + 6);
+        creature.barterGold = readU16(d + 8);
+        std::memcpy(&creature.level, d + 10, 2);
+        creature.calcMin = readU16(d + 12);
+        creature.calcMax = readU16(d + 14);
     }
 
-    // Calculate stats based on level
-    creature.health = static_cast<uint32_t>(10 * creature.level + 50);
-    creature.attackDamage = static_cast<uint32_t>(5 + creature.level * 2);
-
-    // Get combat/magic/stealth from DATA subrecord if present
+    // DATA (20 B): Type@0, Combat@1, Magic@2, Stealth@3, Soul@4, unused@5,
+    // Health u16@6, unused 2B, Attack Damage u16@10, attributes[8]@12.
     auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 12) {
-        creature.combat = readU16(data->data.data());
-        creature.magic = readU16(data->data.data() + 2);
-        creature.stealth = readU16(data->data.data() + 4);
+    if (data && data->size() >= 20) {
+        const uint8_t* d = data->data.data();
+        creature.creatureType = d[0];
+        creature.combat = d[1];
+        creature.magic = d[2];
+        creature.stealth = d[3];
+        creature.soulLevel = d[4];
+        creature.health = readU16(d + 6);
+        creature.attackDamage = readU16(d + 10);
+        std::memcpy(creature.attributes, d + 12, 8);
     }
 
-    // Soul level from SOUL subrecord
-    creature.soulLevel = rec.getFormID("SOUL");
+    // AIDT (12 B): same layout as NPC_.
+    auto* aidt = rec.findSubRecord("AIDT");
+    if (aidt && aidt->size() >= 12) {
+        creature.aggression = aidt->data[0];
+        creature.confidence = aidt->data[1];
+        creature.energy = aidt->data[2];
+        creature.responsibility = aidt->data[3];
+        creature.servicesFlags = readU32(aidt->data.data() + 4);
+        creature.teaches = static_cast<int8_t>(aidt->data[8]);
+        creature.maxTrainingLevel = aidt->data[9];
+    }
 
-    // Faction from SNAM
+    // RNAM is a 1-byte attack reach (not a race FormID as in NPC_).
+    if (auto* rnam = rec.findSubRecord("RNAM"); rnam && rnam->size() >= 1) {
+        creature.attackReach = rnam->data[0];
+    }
+    creature.combatStyleFormID = rec.getFormID("ZNAM");
+    if (auto* tnam = rec.findSubRecord("TNAM"); tnam && tnam->size() >= 4) {
+        creature.turningSpeed = readF32(tnam->data.data());
+    }
+    if (auto* bnam = rec.findSubRecord("BNAM"); bnam && bnam->size() >= 4) {
+        creature.baseScale = readF32(bnam->data.data());
+    }
+    if (auto* wnam = rec.findSubRecord("WNAM"); wnam && wnam->size() >= 4) {
+        creature.footWeight = readF32(wnam->data.data());
+    }
+    creature.inheritsSoundsFrom = rec.getFormID("CSCR");
     creature.factionID = rec.getFormID("SNAM");
-
-    // Template from TNAM
-    creature.templateFormID = rec.getFormID("TNAM");
+    creature.scriptFormID = rec.getFormID("SCRI");
+    creature.deathItemFormID = rec.getFormID("INAM");
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SPLO", 4) == 0 && sub.size() >= 4) {
+            creature.spellFormIDs.push_back(readU32(sub.data.data()));
+        }
+    }
 
     // AI packages referenced by PKID (one u32 FormID per entry); resolved by
     // resolveAIPackageReferences() after parsing.

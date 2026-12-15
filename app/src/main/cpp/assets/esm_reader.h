@@ -302,15 +302,52 @@ struct CreatureData {
     std::string editorID;
     std::string fullName;
     std::string modelPath;
-    uint8_t level = 1;
-    uint32_t health = 50;
-    uint32_t combat = 0;      // Combat skill
-    uint32_t magic = 0;       // Magic skill
-    uint32_t stealth = 0;     // Stealth skill
-    uint32_t attackDamage = 5;
-    uint32_t soulLevel = 0;   // Soul gem level
-    uint32_t factionID = 0;
-    uint32_t templateFormID = 0;  // Template creature
+    // 2026-12-15 probe (CREA 914 records, uncompressed; same shape as NPC_):
+    //   ACBS 16 B: Flags u32 @0, Base spell points u16 @4, Fatigue u16 @6,
+    //   Barter gold u16 @8, Level s16 @10, Calc min/max u16 @12/@14.
+    //   DATA 20 B: Type u8 @0 (0 creature,1 daedra,2 undead,3 humanoid,
+    //   4 horse,5 giant), Combat@1, Magic@2, Stealth@3, Soul@4, unused@5,
+    //   Health u16 @6, unused 2 B @8..9, Attack Damage u16 @10,
+    //   attributes[8] @12..19.
+    //   RNAM 1 B Attack reach (914/914), ZNAM Combat style FormID (883),
+    //   TNAM Turning Speed f32, BNAM Base Scale f32, WNAM Foot Weight f32,
+    //   CSCR Inherits Sounds from FormID (817), SNAM 8 B factions (1360,
+    //   first FormID stored), SCRI 256, INAM 9, SPLO 1380 (600 records),
+    //   AIDT 12 B same layout as NPC_.
+    uint32_t acbsFlags = 0;
+    int16_t level = 1;        // ACBS +10 s16 (negative = PC level offset)
+    uint16_t baseSpellPoints = 0;
+    uint16_t fatigue = 50;
+    uint16_t barterGold = 0;
+    uint16_t calcMin = 0;
+    uint16_t calcMax = 0;
+    uint8_t creatureType = 0; // DATA +0
+    uint32_t health = 50;     // DATA +6 u16
+    uint32_t combat = 0;      // DATA +1
+    uint32_t magic = 0;       // DATA +2
+    uint32_t stealth = 0;     // DATA +3
+    uint32_t attackDamage = 5;  // DATA +10 u16
+    uint32_t soulLevel = 0;   // DATA +4 (0-5)
+    uint8_t attributes[8] = {0};  // DATA +12 (Strength..Luck)
+    // AIDT 12 B (914/914)
+    uint8_t aggression = 0;
+    uint8_t confidence = 50;
+    uint8_t energy = 50;
+    uint8_t responsibility = 50;
+    uint32_t servicesFlags = 0;
+    int8_t teaches = 0;
+    uint8_t maxTrainingLevel = 0;
+    // References / movement scalars.
+    uint32_t factionID = 0;      // first SNAM FACT FormID
+    uint32_t scriptFormID = 0;   // SCRI
+    uint32_t deathItemFormID = 0;  // INAM
+    std::vector<uint32_t> spellFormIDs;  // SPLO
+    uint8_t attackReach = 0;     // RNAM (u8)
+    uint32_t combatStyleFormID = 0;  // ZNAM
+    float turningSpeed = 0.0f;   // TNAM
+    float baseScale = 1.0f;      // BNAM
+    float footWeight = 3.0f;     // WNAM
+    uint32_t inheritsSoundsFrom = 0;  // CSCR
 
     // AI Packages referenced by the PKID subrecords (one u32 FormID per entry).
     std::vector<AIPackageData> aiPackages;

@@ -262,9 +262,9 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         npc->status.currentHealth = npc->status.maxHealth;
         npc->status.maxMana = 0.0f;
         npc->status.currentMana = 0.0f;
-        npc->status.maxStamina = static_cast<float>(creature->combat + creature->stealth);
+        npc->status.maxStamina = static_cast<float>(creature->fatigue);
         npc->status.stamina = npc->status.maxStamina;
-        npc->status.level = creature->level;
+        npc->status.level = creature->level > 1 ? static_cast<uint32_t>(creature->level) : 1u;
         npc->status.weaponDamage = static_cast<float>(creature->attackDamage);
 
         // Set mesh path from ESM model
