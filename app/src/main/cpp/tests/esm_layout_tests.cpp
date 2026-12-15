@@ -24,6 +24,7 @@ using oblivion::ClassData;
 using oblivion::ClothingData;
 using oblivion::ContainerData;
 using oblivion::DoorData;
+using oblivion::EnchantmentData;
 using oblivion::ESMFile;
 using oblivion::FloraData;
 using oblivion::IngredientData;
@@ -805,6 +806,56 @@ bool EsmLayoutTests::runAllTests() {
             record("SGST second uses=80 value=0",
                    trap->uses == 80 && trap->value == 0,
                    std::to_string(trap->uses));
+        }
+    }
+
+    // ENCH: ENIT 16 B (Type/Charge/Cost u32, Flags u8 @12, +13..+15 garbage);
+    // SCIT 40/1542 (4/12/16 B) followed by FULL.
+    {
+        record("ENCH count 1542", esm.getEnchantments().size() == 1542,
+               "got " + std::to_string(esm.getEnchantments().size()));
+        const EnchantmentData* staff = nullptr;
+        const EnchantmentData* robe = nullptr;
+        const EnchantmentData* duskfang = nullptr;
+        int scriptCount = 0;
+        for (const auto& cand : esm.getEnchantments()) {
+            if (cand.hasScriptEffect) scriptCount++;
+            if (cand.formID == 0x0004FD0B) staff = &cand;
+            if (cand.formID == 0x000975FE) robe = &cand;
+            if (cand.formID == 0x0007D45E) duskfang = &cand;
+        }
+        record("ENCH SCIT on 40 records", scriptCount == 40,
+               std::to_string(scriptCount));
+        record("ENCH 0x0004FD0B found", staff != nullptr);
+        if (staff) {
+            record("ENCH ENIT type/charge/cost/flags u8",
+                   staff->enchantType == 1 && staff->chargeAmount == 1000 &&
+                   staff->enchantCost == 1000 && staff->flags == 1,
+                   std::to_string(staff->flags));
+            record("ENCH SCIT script/school/code/hostile",
+                   staff->hasScriptEffect &&
+                   staff->scriptEffectFormID == 0x00046837 &&
+                   staff->scriptEffectSchool == 4 &&
+                   staff->scriptEffectCode == "STRP" &&
+                   staff->scriptEffectHostile == 0,
+                   std::to_string(staff->scriptEffectFormID));
+        }
+        record("ENCH 0x000975FE found", robe != nullptr);
+        if (robe) {
+            // ENIT ends 00cdcdcd: u32 read at +12 would be 0xCDCDCD00.
+            record("ENCH flags u8 ignores garbage high bytes", robe->flags == 0,
+                   std::to_string(robe->flags));
+        }
+        record("ENCH 0x0007D45E found", duskfang != nullptr);
+        if (duskfang) {
+            // ENIT ends 01534530: flags=0x01 with garbage "0ES".
+            record("ENCH flags u8 = 1", duskfang->flags == 1,
+                   std::to_string(duskfang->flags));
+            record("ENCH SCIT hostile=1",
+                   duskfang->hasScriptEffect &&
+                   duskfang->scriptEffectFormID == 0x0007D444 &&
+                   duskfang->scriptEffectHostile == 1,
+                   std::to_string(duskfang->scriptEffectHostile));
         }
     }
 

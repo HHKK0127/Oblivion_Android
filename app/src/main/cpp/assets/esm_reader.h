@@ -423,7 +423,10 @@ struct EnchantmentData {
     uint32_t enchantType = 0;    // 0=scroll, 1=staff, 2=weapon, 3=apparel
     uint32_t chargeAmount = 0;
     uint32_t enchantCost = 0;
-    uint32_t flags = 0;
+    // 2026-12-15 probe (ENCH 1542 records): ENIT is always 16 B:
+    //   Type u32 @0, Charge u32 @4, Cost u32 @8, No-autocalc Flags u8 @12,
+    //   bytes @13..@15 are uninitialized garbage (0xCD etc.) in most records.
+    uint32_t flags = 0;          // ENIT +12 u8 (0x01 = No Autocalc Cost)
     // Effects (EFID + EFIT pairs)
     std::vector<uint32_t> effectFormIDs;
     std::vector<float> effectMagnitudes;
@@ -435,6 +438,14 @@ struct EnchantmentData {
     // Codes such as FOAT (Fortify Attribute) and FOSK (Fortify Skill) select
     // the concrete attribute/skill through this value.
     std::vector<uint32_t> effectActorValues;
+    // SCIT (script effect): 40/1542 records, max 1 per record, 37x16B + 2x12B
+    // + 1x4B; every SCIT is immediately followed by a FULL script-effect name
+    // (FULL never occurs without SCIT in the corpus).
+    bool hasScriptEffect = false;
+    uint32_t scriptEffectFormID = 0;
+    uint32_t scriptEffectSchool = 0;
+    std::string scriptEffectCode;
+    uint8_t scriptEffectHostile = 0;
 };
 
 /// Magic Effect (MGEF) record

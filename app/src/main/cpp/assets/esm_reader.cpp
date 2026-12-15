@@ -1236,13 +1236,30 @@ void ESMFile::decodeEnchantment(const ESMRecord& rec) {
     enchant.editorID = rec.getString("EDID");
     enchant.fullName = rec.getString("FULL");
 
-    // ENIT subrecord: enchantment data
+    // ENIT subrecord: enchantment data (16 bytes). Flags is u8 at +12; the
+    // trailing 3 bytes are uninitialized in shipped data (0xCD etc.).
     auto* enit = rec.findSubRecord("ENIT");
     if (enit && enit->size() >= 16) {
         enchant.enchantType = readU32(enit->data.data());
         enchant.chargeAmount = readU32(enit->data.data() + 4);
         enchant.enchantCost = readU32(enit->data.data() + 8);
-        enchant.flags = readU32(enit->data.data() + 12);
+        enchant.flags = enit->data[12];
+    }
+
+    // SCIT (script effect), same layout as SPEL: 4/12/16 B, at most one per
+    // record (40/1542).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SCIT", 4) == 0) {
+            enchant.hasScriptEffect = true;
+            if (sub.size() >= 4) std::memcpy(&enchant.scriptEffectFormID, sub.data.data(), 4);
+            if (sub.size() >= 8) enchant.scriptEffectSchool = readU32(sub.data.data() + 4);
+            if (sub.size() >= 12) {
+                enchant.scriptEffectCode =
+                    std::string(reinterpret_cast<const char*>(sub.data.data() + 8), 4);
+            }
+            if (sub.size() >= 13) enchant.scriptEffectHostile = sub.data[12];
+            break;
+        }
     }
 
     // Parse effects: iterate subrecords looking for EFID + EFIT pairs.
