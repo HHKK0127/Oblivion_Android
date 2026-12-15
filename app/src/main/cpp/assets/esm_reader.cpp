@@ -1300,16 +1300,21 @@ void ESMFile::decodeMagicEffect(const ESMRecord& rec) {
     effect.fullName = rec.getString("FULL");
     effect.description = rec.getString("DESC");
 
-    // DATA subrecord: magic effect data (36 or 64 bytes)
-    // struct { uint32_t unknown0; float baseCost; uint32_t actorValue/link;
-    //          uint32_t school; uint32_t flags; ... }
+    // DATA subrecord: magic effect data (36 B required or 64 B full).
+    // Layout (xEdit + UESP): +0 Flags u32, +4 Base cost f32, +8 Assoc item
+    // u32, +12 Magic school u32, +16 Resist value s32, +20 Counter Effect
+    // Count u16, +22 2 unused bytes, +24 Light, +28 Projectile speed,
+    // +32 Effect shader, then +36..+63 optional (enchant effect, 4 sounds,
+    // CE enchant/barter factors).
     // MEDT does not exist in TES4 records (measured 0 occurrences out of
     // 1,167,017 records in Oblivion.esm); the magic effect data subrecord is
     // always DATA.
-    auto* medt = rec.findSubRecord("DATA");
-    if (medt && medt->size() >= 20) {
-        effect.baseCost = readFloatOrInt(medt->data.data() + 4);
-        uint32_t av = readU32(medt->data.data() + 8);
+    auto* data = rec.findSubRecord("DATA");
+    if (data && data->size() >= 36) {
+        const uint8_t* d = data->data.data();
+        effect.flags = readU32(d);
+        effect.baseCost = readFloatOrInt(d + 4);
+        uint32_t av = readU32(d + 8);
         // Conjuration/restoration effects store a formID (summoned creature,
         // bound item) in this slot instead of an actor value.
         if (av <= 200) {
@@ -1317,8 +1322,29 @@ void ESMFile::decodeMagicEffect(const ESMRecord& rec) {
         } else {
             effect.linkedFormID = av;
         }
-        effect.school = readU32(medt->data.data() + 12);
-        effect.flags = readU32(medt->data.data() + 16);
+        effect.school = readU32(d + 12);
+        effect.resistValue = readI32(d + 16);
+        effect.counterEffectCount = readU16(d + 20);
+        effect.lightFormID = readU32(d + 24);
+        effect.projectileSpeed = readF32(d + 28);
+        effect.effectShaderFormID = readU32(d + 32);
+        if (data->size() >= 64) {
+            effect.enchantEffectFormID = readU32(d + 36);
+            effect.castingSoundFormID = readU32(d + 40);
+            effect.boltSoundFormID = readU32(d + 44);
+            effect.hitSoundFormID = readU32(d + 48);
+            effect.areaSoundFormID = readU32(d + 52);
+            effect.ceEnchantFactor = readF32(d + 56);
+            effect.ceBarterFactor = readF32(d + 60);
+        }
+    }
+
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "ESCE", 4) == 0 && sub.size() >= 4) {
+            for (size_t off = 0; off + 4 <= sub.size(); off += 4) {
+                effect.counterEffects.push_back(efidCode(sub.data.data() + off));
+            }
+        }
     }
 
     m_magicEffects.push_back(std::move(effect));

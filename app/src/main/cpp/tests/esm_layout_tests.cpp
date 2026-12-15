@@ -30,6 +30,7 @@ using oblivion::FloraData;
 using oblivion::IngredientData;
 using oblivion::KeyData;
 using oblivion::LightData;
+using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
 using oblivion::SigilStoneData;
 using oblivion::SoulGemData;
@@ -856,6 +857,65 @@ bool EsmLayoutTests::runAllTests() {
                    duskfang->scriptEffectFormID == 0x0007D444 &&
                    duskfang->scriptEffectHostile == 1,
                    std::to_string(duskfang->scriptEffectHostile));
+        }
+    }
+
+    // MGEF: DATA 36/64 B; Flags u32 @0 (old code read Resist @16); ESCE
+    // counter-effect 4-char codes.
+    {
+        record("MGEF count 145", esm.getMagicEffects().size() == 145,
+               "got " + std::to_string(esm.getMagicEffects().size()));
+        const MagicEffectData* reHe = nullptr;
+        const MagicEffectData* fiDg = nullptr;
+        const MagicEffectData* dark = nullptr;
+        for (const auto& cand : esm.getMagicEffects()) {
+            if (cand.formID == 0x0000188C) reHe = &cand;
+            if (cand.formID == 0x00001872) fiDg = &cand;
+            if (cand.formID == 0x0003ABF5) dark = &cand;
+        }
+        record("MGEF REHE found", reHe != nullptr);
+        if (reHe) {
+            record("MGEF flags u32 at DATA+0", reHe->flags == 0x01000870,
+                   std::to_string(reHe->flags));
+            record("MGEF REHE cost/school/resist",
+                   reHe->baseCost == 10.0f && reHe->school == 5 &&
+                   reHe->resistValue == -1,
+                   std::to_string(reHe->baseCost));
+            record("MGEF REHE light/proj/shader/optional",
+                   reHe->lightFormID == 0x0003AB82 &&
+                   reHe->projectileSpeed == 1.0f &&
+                   reHe->effectShaderFormID == 0x000562C3 &&
+                   reHe->enchantEffectFormID == 0x0018B577 &&
+                   reHe->castingSoundFormID == 0x00146831 &&
+                   reHe->boltSoundFormID == 0x00146833 &&
+                   reHe->areaSoundFormID == 0x00146832,
+                   std::to_string(reHe->lightFormID));
+        }
+        record("MGEF FIDG found", fiDg != nullptr);
+        if (fiDg) {
+            record("MGEF FIDG flags/resist/count",
+                   fiDg->flags == 0x21001C75 && fiDg->school == 2 &&
+                   fiDg->resistValue == 61 && fiDg->counterEffectCount == 3,
+                   std::to_string(fiDg->flags));
+            record("MGEF FIDG actorValue from assoc@8",
+                   fiDg->actorValue == 8 && fiDg->linkedFormID == 0,
+                   std::to_string(fiDg->actorValue));
+            record("MGEF FIDG ESCE counter effects",
+                   fiDg->counterEffects.size() == 3 &&
+                   fiDg->counterEffects[0] == "DSPL" &&
+                   fiDg->counterEffects[1] == "RSFI" &&
+                   fiDg->counterEffects[2] == "FISH",
+                   std::to_string(fiDg->counterEffects.size()));
+        }
+        record("MGEF DARK 36B found", dark != nullptr);
+        if (dark) {
+            record("MGEF 36 B DATA fields",
+                   dark->flags == 0x01000072 && dark->baseCost == 0.0f &&
+                   dark->school == 3 && dark->resistValue == -1 &&
+                   dark->effectShaderFormID == 0 &&
+                   dark->ceEnchantFactor == 0.0f &&
+                   dark->ceBarterFactor == 0.0f,
+                   std::to_string(dark->flags));
         }
     }
 

@@ -456,7 +456,30 @@ struct MagicEffectData {
     std::string description;
     uint32_t school = 0;         // 0=alteration, 1=conjuration, 2=destruction, 3=illusion, 4=mysticism, 5=restoration
     float baseCost = 0.0f;
+    // 2026-12-15 probe (MGEF 145 records, xEdit + UESP agree):
+    //   DATA 36 B required + 28 B optional (64 B total; 144x64, 1x36):
+    //   +0 Flags u32, +4 Base cost f32, +8 Assoc item u32 (actor value or
+    //   FormID), +12 Magic school u32, +16 Resist value s32 (-1 or 61..68),
+    //   +20 Counter Effect Count u16, +22 unused 2 B (0xCD garbage),
+    //   +24 Light FormID, +28 Projectile speed f32, +32 Effect shader FormID,
+    //   +36 Enchant effect FormID, +40 Casting sound, +44 Bolt sound,
+    //   +48 Hit sound, +52 Area sound, +56/+60 CE enchant/barter factors f32.
+    // ESCE holds Counter Effect Count 4-char codes (41 records, 4..20 B).
+    // The old reader took Flags from +16 (Resist value) instead of +0.
     uint32_t flags = 0;
+    int32_t resistValue = -1;    // DATA +16 (s32; -1 = none)
+    uint16_t counterEffectCount = 0;
+    std::vector<std::string> counterEffects;  // ESCE 4-char codes
+    uint32_t lightFormID = 0;    // DATA +24
+    float projectileSpeed = 0.0f;  // DATA +28
+    uint32_t effectShaderFormID = 0;  // DATA +32
+    uint32_t enchantEffectFormID = 0; // DATA +36 (64 B only)
+    uint32_t castingSoundFormID = 0;  // DATA +40
+    uint32_t boltSoundFormID = 0;     // DATA +44
+    uint32_t hitSoundFormID = 0;      // DATA +48
+    uint32_t areaSoundFormID = 0;     // DATA +52
+    float ceEnchantFactor = 0.0f;     // DATA +56
+    float ceBarterFactor = 0.0f;      // DATA +60
     float baseMagnitude = 0.0f;
     float baseDuration = 0.0f;
     float range = 0.0f;
