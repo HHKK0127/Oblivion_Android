@@ -15,6 +15,24 @@ WEAP 1319 件、DATA 30 B が全件
 0x000966A7 value=550 health=400 weight=35.00 damage=16
 ```
 
+## DATA 30 B の全バイト
+
+```text
+オフセット  型      内容
+@0          u8      type（0=Blade1H, 1=Blade2H, 2=Blunt1H, 3=Blunt2H, 4=Staff, 5=Bow）
+@1..@3      u8×3   padding（実測 1319 件すべて 00 00 00。u32 type の上位 3 バイトではない）
+@4..@7      f32     speed（実測 0.80 / 1.30 など）
+@8..@11     f32     reach
+@12..@15    u32     ignores normal weapon resistance（bool 0/1）
+@16..@19    u32     value
+@20..@23    u32     health
+@24..@27    f32     weight
+@28..@29    u16     damage（30 B の終端）
+```
+
+- @0 は u8 で 1 バイトのみ。@1..@3 は常に 0 の埋め草で、読むフィールドは無い（xEdit は `wbUnused(3)`、UESP も type を 1 バイト＋同様の並び）。後で別フィールドを足すときもこの 3 バイトを再利用しない。
+- @12 の ignores は現在未実装（struct にフィールドなし）。speed/reach も描画・戦闘で未使用のため struct に持たせていない（#236/#245 側の担当）。
+
 ## 修正前 → 修正後
 
 | 読取 | 修正前 | 修正後 |
