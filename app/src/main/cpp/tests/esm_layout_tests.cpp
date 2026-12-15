@@ -21,6 +21,7 @@ using oblivion::AmmoData;
 using oblivion::ApparatusData;
 using oblivion::AIPackageData;
 using oblivion::BookData;
+using oblivion::CellData;
 using oblivion::ClassData;
 using oblivion::ClothingData;
 using oblivion::ContainerData;
@@ -1188,6 +1189,53 @@ bool EsmLayoutTests::runAllTests() {
                    p4->targetKind == 0 && p4->targetFormID == 0x00000014 &&
                    p4->targetCount == 0,
                    std::to_string(p4->packageType));
+        }
+    }
+
+    // CELL (35494 records, uncompressed): DATA 1B flags (bit0 interior),
+    // XCLL 36B, XCLC (ext grid), XCLW/XCWT/XCMT/XCCM/XOWN/XGLB/XRNK/XCLR.
+    {
+        const auto& cells = esm.getCells();
+        record("CELL count 35494", cells.size() == 35494,
+               "got " + std::to_string(cells.size()));
+        const CellData* interior = nullptr;
+        const CellData* exterior = nullptr;
+        int interiorFlags = 0, lighting = 0, waterLevels = 0;
+        for (const auto& cand : cells) {
+            if (cand.flags & 0x01u) interiorFlags++;
+            if (cand.hasLighting) lighting++;
+            if (cand.hasWaterLevel) waterLevels++;
+            if (cand.formID == 0x00010360) interior = &cand;
+            if (cand.formID == 0x00005FC6) exterior = &cand;
+        }
+        record("CELL DATA bit0 interior 1855", interiorFlags == 1855,
+               std::to_string(interiorFlags));
+        record("CELL XCLL 1770", lighting == 1770, std::to_string(lighting));
+        record("CELL XCLW 751", waterLevels == 751, std::to_string(waterLevels));
+        record("CELL 0x00010360 found", interior != nullptr);
+        if (interior) {
+            record("CELL interior DATA/XCLL/XCMT/XCWT",
+                   interior->flags == 0x43 && interior->hasLighting &&
+                   interior->ambientColor == 0x00191716 &&
+                   interior->directionalColor == 0 &&
+                   interior->fogColor == 0x00161B1D &&
+                   interior->fogNear == 0.0f &&
+                   interior->fogFar > 2999.0f && interior->fogFar < 3001.0f &&
+                   interior->directionalFade == 1.0f &&
+                   interior->fogClip > 2999.0f && interior->fogClip < 3001.0f &&
+                   interior->music == 2 &&
+                   interior->waterTypeFormID == 0x0008F516,
+                   std::to_string(interior->flags));
+        }
+        record("CELL 0x00005FC6 found", exterior != nullptr);
+        if (exterior) {
+            record("CELL exterior XCLC/XCLR",
+                   exterior->flags == 0x02 && exterior->gridX == 1 &&
+                   exterior->gridY == 7 &&
+                   exterior->regionFormIDs.size() == 5 &&
+                   exterior->regionFormIDs[0] == 0x0001C40D &&
+                   exterior->regionFormIDs[4] == 0x0006EF2F,
+                   std::to_string(exterior->gridX));
         }
     }
 

@@ -512,6 +512,7 @@ void ESMFile::decodeCell(const ESMRecord& rec) {
         // Oblivion CELL DATA is 1 byte of flags; bit 0 set means interior.
         // There are no grid coordinates here, so this is only used as a
         // cross-check against the GRUP-derived classification below.
+        cell.flags = dataSub->data[0];
         const bool dataSaysInterior = (dataSub->data[0] & 0x01) != 0;
         if (dataSaysInterior && rec.worldspaceFormID != 0) {
             LOGD("decodeCell: 0x%08X flagged interior but inside worldspace 0x%08X",
@@ -558,6 +559,40 @@ void ESMFile::decodeCell(const ESMRecord& rec) {
     auto* xcwt = rec.findSubRecord("XCWT");
     if (xcwt && xcwt->size() >= 4) {
         cell.waterTypeFormID = readU32(xcwt->data.data());
+    }
+
+    // XCLL lighting (36 B): Ambient/Directional/Fog colors, Fog Near/Far,
+    // Dir Rotation XY/Z, Dir Fade, Fog Clip.
+    auto* xcll = rec.findSubRecord("XCLL");
+    if (xcll && xcll->size() >= 36) {
+        const uint8_t* d = xcll->data.data();
+        cell.hasLighting = true;
+        cell.ambientColor = readU32(d);
+        cell.directionalColor = readU32(d + 4);
+        cell.fogColor = readU32(d + 8);
+        cell.fogNear = readF32(d + 12);
+        cell.fogFar = readF32(d + 16);
+        cell.directionalRotXY = readI32(d + 20);
+        cell.directionalRotZ = readI32(d + 24);
+        cell.directionalFade = readF32(d + 28);
+        cell.fogClip = readF32(d + 32);
+    }
+
+    if (auto* xcmt = rec.findSubRecord("XCMT"); xcmt && xcmt->size() >= 1) {
+        cell.music = xcmt->data[0];
+    }
+    cell.climateFormID = rec.getFormID("XCCM");
+    cell.ownerFormID = rec.getFormID("XOWN");
+    cell.ownerGlobalFormID = rec.getFormID("XGLB");
+    if (auto* xrnk = rec.findSubRecord("XRNK"); xrnk && xrnk->size() >= 4) {
+        cell.ownerRank = readI32(xrnk->data.data());
+    }
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "XCLR", 4) == 0) {
+            for (size_t off = 0; off + 4 <= sub.size(); off += 4) {
+                cell.regionFormIDs.push_back(readU32(sub.data.data() + off));
+            }
+        }
     }
 
     m_cells.push_back(std::move(cell));

@@ -117,6 +117,10 @@ struct CellData {
     uint32_t worldspaceID = 0;  // 0 = interior
     int32_t gridX = 0;
     int32_t gridY = 0;
+    // 2026-12-15 probe (CELL 35494 records, uncompressed):
+    // DATA is 1 byte on all 35494; bit0 = Is Interior Cell (xEdit; verified:
+    // 1855 interiors no XCLC have bit0=1, all 33560 XCLC exteriors bit0=0).
+    uint8_t flags = 0;
     // True when the cell sits inside a WorldChildren GRUP, i.e. it is an
     // exterior cell that owns a grid coordinate. Interior cells have no grid
     // position and must never claim one.
@@ -131,7 +135,27 @@ struct CellData {
     // XCWT subrecord: the WATR FormID that defines this cell's water colour,
     // opacity and texture. 0 when the cell carries no explicit water type.
     uint32_t waterTypeFormID = 0;
-        // Lighting / climate data omitted for simplicity
+    // XCLL (36 B, 1770 interiors): Ambient/Directional/Fog colors 4B each,
+    // Fog Near/Far f32, Dir Rotation XY/Z s32, Dir Fade f32, Fog Clip f32.
+    bool hasLighting = false;
+    uint32_t ambientColor = 0;
+    uint32_t directionalColor = 0;
+    uint32_t fogColor = 0;
+    float fogNear = 0.0f;
+    float fogFar = 0.0f;
+    int32_t directionalRotXY = 0;
+    int32_t directionalRotZ = 0;
+    float directionalFade = 1.0f;
+    float fogClip = 0.0f;
+    // Other CELL subrecords (2026-12-15 probe): XCMT music u8 (1871),
+    // XCCM climate FormID (55), XOWN owner (820), XGLB owner global (1),
+    // XRNK faction rank i32 (32), XCLR region FormIDs (25685 records).
+    uint8_t music = 0;
+    uint32_t climateFormID = 0;
+    uint32_t ownerFormID = 0;
+    uint32_t ownerGlobalFormID = 0;
+    int32_t ownerRank = 0;
+    std::vector<uint32_t> regionFormIDs;
 };
 
 /// AI Package types stored in the PKDT subrecord: byte 2 for the 4-byte PKDT
