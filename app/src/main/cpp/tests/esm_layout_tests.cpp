@@ -1013,11 +1013,61 @@ bool EsmLayoutTests::runAllTests() {
         record("NPC_ className resolved on 2482", resolved == 2482,
                std::to_string(resolved));
         record("NPC_ 0x00096765 found", knight != nullptr);
+        int scripts = 0, hair = 0, eyes = 0, styles = 0, deathItems = 0;
+        int factions = 0, spellTotal = 0;
+        for (const auto& npc : npcs) {
+            if (npc.scriptFormID != 0) scripts++;
+            if (npc.hairFormID != 0) hair++;
+            if (npc.eyeFormID != 0) eyes++;
+            if (npc.combatStyleFormID != 0) styles++;
+            if (npc.deathItemFormID != 0) deathItems++;
+            if (npc.factionID != 0) factions++;
+            spellTotal += static_cast<int>(npc.spellFormIDs.size());
+        }
+        record("NPC_ SCRI/HNAM/ENAM/ZNAM/INAM counts",
+               scripts == 1089 && hair == 2373 && eyes == 1866 &&
+               styles == 451 && deathItems == 200,
+               std::to_string(scripts));
+        record("NPC_ SNAM first-faction count 2255", factions == 2255,
+               std::to_string(factions));
+        record("NPC_ SPLO total 3687", spellTotal == 3687,
+               std::to_string(spellTotal));
         if (knight) {
             record("NPC_ classFormID/className",
                    knight->classFormID == 0x00081E0B &&
                    knight->className == "Knight of Order",
                    knight->className);
+            record("NPC_ ACBS 16 B fields",
+                   knight->acbsFlags == 0x100098 &&
+                   knight->baseSpellPoints == 102 && knight->fatigue == 162 &&
+                   knight->barterGold == 5 && knight->level == -5 &&
+                   knight->calcMin == 3 && knight->calcMax == 0,
+                   std::to_string(knight->level));
+            record("NPC_ AIDT 12 B fields",
+                   knight->aggression == 90 && knight->confidence == 100 &&
+                   knight->energy == 50 && knight->responsibility == 0 &&
+                   knight->servicesFlags == 0 && knight->teaches == 0 &&
+                   knight->maxTrainingLevel == 0,
+                   std::to_string(knight->aggression));
+            record("NPC_ DATA 33 B skills/health/attributes",
+                   knight->skills[0] == 11 && knight->skills[1] == 33 &&
+                   knight->skills[2] == 38 && knight->health == 42 &&
+                   knight->attributes[0] == 49 && knight->attributes[1] == 41 &&
+                   knight->attributes[7] == 50,
+                   std::to_string(knight->health));
+            record("NPC_ scalar subrecords",
+                   knight->factionID == 0x000134D4 &&
+                   knight->deathItemFormID == 0x000134E0 &&
+                   knight->scriptFormID == 0 &&
+                   knight->spellFormIDs.size() == 1 &&
+                   knight->spellFormIDs[0] == 0x00041F3E &&
+                   knight->hairFormID == 0x0018A891 &&
+                   knight->hairLength > 0.57f && knight->hairLength < 0.59f &&
+                   knight->eyeFormID == 0x00027306 &&
+                   knight->hairColor == 0x00464B4F &&
+                   knight->combatStyleFormID == 0x00078C35 &&
+                   knight->faceRace == 0x358E,
+                   std::to_string(knight->factionID));
         }
     }
 

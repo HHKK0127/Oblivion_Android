@@ -233,25 +233,53 @@ struct NPCData {
     // subrecord bytes.
     uint32_t classFormID = 0;
     std::string className;
-    uint8_t level = 1;
-        bool isFemale = false;  // ACBS flags bit 0 (0x00000001)
-    // ACBS+0x08 word: barter gold. The engine raw-copies the 0x10-byte ACBS
-    // block into TESNPC and GetBarterGold reads the word at NPC+0x30 (v261,
-    // FUN_00527E40@0x52836D / FUN_005FAA70). Non-zero marks a trade-capable
-    // NPC (Construction Set "Barter Gold" field).
+    // 2026-12-15 probe (NPC_ 2482 records, all compressed 0x40000):
+    // ACBS 16 B = Flags u32 @0, Base spell points u16 @4, Fatigue u16 @6,
+    // Barter gold u16 @8, Level (offset) s16 @10, Calc min u16 @12,
+    // Calc max u16 @14. Level was wrongly read from byte @4 (base spell pts).
+    uint32_t acbsFlags = 0;
+    int16_t level = 1;      // ACBS +10 s16 (negative = PC level offset)
+    bool isFemale = false;  // ACBS flags bit 0 (0x00000001)
+    uint16_t baseSpellPoints = 0;
+    uint16_t fatigue = 50;
     uint16_t barterGold = 0;
-    uint32_t factionID = 0;
+    uint16_t calcMin = 0;
+    uint16_t calcMax = 0;
+    uint32_t factionID = 0;  // first SNAM FACT FormID (multiple SNAM not stored)
     uint32_t health = 50;
     uint32_t stamina = 50;
     uint32_t magicka = 50;
 
-    // AIDT (AI Data) fields
+    // DATA (33 B, 2482/2482): 21 skill bytes (Armorer..Speechcraft),
+    // Health u16 @21, 2 unused, 8 attribute bytes @25 (Strength..Luck).
+    uint8_t skills[21] = {0};
+    uint8_t attributes[8] = {0};
+
+    // AIDT (12 B, 2482/2482): Aggression/Confidence/Energy/Responsibility
+    // u8 @0..3, Buys/Sells and Services u32 @4, Teaches s8 @8,
+    // Maximum training level u8 @9, 2 unused. The old reader took mood@4
+    // and aiFlags@5, which are service-flag bytes, not fields.
     uint8_t aggression = 0;         // 0-100: aggression level
     uint8_t confidence = 50;        // 0-100: confidence level
     uint8_t energy = 50;            // 0-100: energy level
     uint8_t responsibility = 50;    // 0-100: responsibility
-    uint8_t mood = 0;               // 0-8: mood (0=neutral, 1=afraid, etc.)
-    uint8_t aiFlags = 0;            // AI flags (auto-calc, etc.)
+    uint32_t servicesFlags = 0;     // AIDT +4 (buys/sells and services)
+    int8_t teaches = 0;             // AIDT +8 (training skill)
+    uint8_t maxTrainingLevel = 0;   // AIDT +9
+
+    // Remaining scalar subrecords (2026-12-15 probe):
+    //   INAM 200, SCRI 1089, SPLO 3687 (1182 records), HNAM 2373, LNAM 2373,
+    //   ENAM 1866 (single per record in corpus), HCLR 2482, ZNAM 451,
+    //   FNAM 2482 (u16).
+    uint32_t deathItemFormID = 0;   // INAM
+    uint32_t scriptFormID = 0;      // SCRI
+    std::vector<uint32_t> spellFormIDs;  // SPLO
+    uint32_t hairFormID = 0;        // HNAM
+    float hairLength = 0.0f;        // LNAM
+    uint32_t eyeFormID = 0;         // ENAM
+    uint32_t hairColor = 0;         // HCLR (4 bytes)
+    uint32_t combatStyleFormID = 0; // ZNAM
+    uint16_t faceRace = 0;          // FNAM (2 bytes)
 
     // AI Packages referenced by the PKID subrecords. Oblivion stores one u32
     // package FormID per entry; the largest NPC_ record in the retail master

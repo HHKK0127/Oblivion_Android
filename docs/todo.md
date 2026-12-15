@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 6591e0a5534d16594dd5c13f05ab3d0faf9b949f -->
+<!-- hash: b8e48042c2afae2ae3083ea66f65771c35f10d4f -->
 
 ## todo
 
@@ -128,6 +128,7 @@
 ## in_progress
 
 - [ ] `      #283` 【修正・中】RACE/NPC_ のレイアウトを xEdit/実 ESM に合わせる（RACE は 1 フィールドずつ・NPC_ class 検証込み）
+  > 【2026-12-15 RACE フィールド追加 + NPC_ class 検証】 - 先に docs/evidence/esm_diff/RACE.md へ現行 RACE デコードの全フィールド一覧・消費箇所 grep・実 ESM 15 件の実測を記録。 - RACE は 1 フィールドずつ追加（既存フィールドの意味は不変・消費箇所なし）: VNAM 4ee6e490, DNAM 7bceac77, CNAM 6b6e1b12, PNAM 90a7e383, UNAM b686913d, maleHeight 4806e9d3, femaleHeight 457baadf, maleWeight 877e2244, femaleWeight ec323cc3。 - MNAM/FNAM は実体 0B マーカーで現行は先頭 MODL 2 個へ fallback。npc_manager の NPC メッシュ解決に影響するため変更保留（実機 #003 とまとめる）。XNAM/FaceGen blobs/body part 構造/SNAM は未実装として記録。 - NPC_ class 検証: docs/evidence/esm_diff/NPC_class.md。実 ESM NPC_ 2482 件（全件圧縮 0x40000）、CNAM 全件 4B FormID、unique 106 種すべて CLAS に存在、resolveClassReferences 2482/2482 解決。0x00096765 -> 0x00081E0B / className='Knight of Order' を pin（07ca35cb）。 - 検証: EsmLayoutTests 229/229、RaceDecodeTests 35/35、HOST RUNNER ALL GREEN。push 済み。
 
 ## blocked
 

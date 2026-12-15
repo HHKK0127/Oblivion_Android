@@ -568,8 +568,15 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
     npc.formID = rec.formID;
     npc.editorID = rec.getString("EDID");
     npc.fullName = rec.getString("FULL");
-    npc.race = rec.getString("RNAM");  // Race name from string table
-    npc.raceID = rec.getFormID("RNAM");
+
+    // RNAM is the race FormID in retail (all 2482 records are 4 B); only
+    // fall back to a string for non-4-byte legacy/third-party records.
+    auto* rnam = rec.findSubRecord("RNAM");
+    if (rnam && rnam->size() == 4) {
+        npc.raceID = readU32(rnam->data.data());
+    } else if (rnam) {
+        npc.race = rec.getString("RNAM");
+    }
 
     // CNAM is the actor's class. The retail master file stores it as a 4-byte
     // CLAS formID, so reading it as a string yields non-printable bytes; only
@@ -582,28 +589,71 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
         npc.className = rec.getString("CNAM");
     }
 
+    // ACBS (16 B): Flags u32 @0, Base spell points u16 @4, Fatigue u16 @6,
+    // Barter gold u16 @8, Level (offset) s16 @10, Calc min/max u16 @12/@14.
     auto* acbs = rec.findSubRecord("ACBS");
     if (acbs && acbs->size() >= 16) {
-            npc.isFemale = (acbs->data[0] & 0x01) != 0;  // ACBS flags bit 0 = Female
-            npc.level = acbs->data[4];  // Level is byte 4 (0-indexed)
-            // ACBS+0x08 word = barter gold (v261); non-zero marks a
-            // trade-capable NPC used by merchant determination.
-            npc.barterGold = readU16(acbs->data.data() + 8);
-        }
+        const uint8_t* d = acbs->data.data();
+        npc.acbsFlags = readU32(d);
+        npc.isFemale = (d[0] & 0x01) != 0;  // ACBS flags bit 0 = Female
+        npc.baseSpellPoints = readU16(d + 4);
+        npc.fatigue = readU16(d + 6);
+        npc.barterGold = readU16(d + 8);
+        std::memcpy(&npc.level, d + 10, 2);
+        npc.calcMin = readU16(d + 12);
+        npc.calcMax = readU16(d + 14);
+        npc.magicka = npc.baseSpellPoints;
+        npc.stamina = npc.fatigue;
+    }
 
-    npc.health = static_cast<uint32_t>(10 * npc.level + 50);
-    npc.stamina = static_cast<uint32_t>(10 * npc.level + 50);
-    npc.magicka = static_cast<uint32_t>(10 * npc.level + 50);
+    // DATA (33 B): 21 skills, Health u16 @21, 2 unused, 8 attributes @25.
+    auto* data = rec.findSubRecord("DATA");
+    if (data && data->size() >= 33) {
+        std::memcpy(npc.skills, data->data.data(), 21);
+        npc.health = readU16(data->data.data() + 21);
+        std::memcpy(npc.attributes, data->data.data() + 25, 8);
+    }
 
-    // Parse AIDT (AI Data) subrecord
+    // AIDT (12 B): 4 u8 stats, services u32 @4, teaches s8 @8, max level u8 @9.
     auto* aidt = rec.findSubRecord("AIDT");
-    if (aidt && aidt->size() >= 8) {
-        npc.aggression = aidt->data[0];      // Aggression (0-100)
-        npc.confidence = aidt->data[1];      // Confidence (0-100)
-        npc.energy = aidt->data[2];          // Energy (0-100)
-        npc.responsibility = aidt->data[3];  // Responsibility (0-100)
-        npc.mood = aidt->data[4];            // Mood (0-8)
-        npc.aiFlags = aidt->data[5];         // AI flags
+    if (aidt && aidt->size() >= 12) {
+        npc.aggression = aidt->data[0];
+        npc.confidence = aidt->data[1];
+        npc.energy = aidt->data[2];
+        npc.responsibility = aidt->data[3];
+        npc.servicesFlags = readU32(aidt->data.data() + 4);
+        npc.teaches = static_cast<int8_t>(aidt->data[8]);
+        npc.maxTrainingLevel = aidt->data[9];
+    }
+
+    // SNAM (8 B each): faction FormID + rank + 3 flag bytes; store the first
+    // faction FormID (same convention as CREA's previous getFormID("SNAM")).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 4) {
+            npc.factionID = readU32(sub.data.data());
+            break;
+        }
+    }
+
+    // Remaining scalar subrecords and spell list.
+    npc.deathItemFormID = rec.getFormID("INAM");
+    npc.scriptFormID = rec.getFormID("SCRI");
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SPLO", 4) == 0 && sub.size() >= 4) {
+            npc.spellFormIDs.push_back(readU32(sub.data.data()));
+        }
+    }
+    npc.hairFormID = rec.getFormID("HNAM");
+    if (auto* lnam = rec.findSubRecord("LNAM"); lnam && lnam->size() >= 4) {
+        npc.hairLength = readF32(lnam->data.data());
+    }
+    npc.eyeFormID = rec.getFormID("ENAM");
+    if (auto* hclr = rec.findSubRecord("HCLR"); hclr && hclr->size() >= 4) {
+        npc.hairColor = readU32(hclr->data.data());
+    }
+    npc.combatStyleFormID = rec.getFormID("ZNAM");
+    if (auto* fnam2 = rec.findSubRecord("FNAM"); fnam2 && fnam2->size() >= 2) {
+        npc.faceRace = readU16(fnam2->data.data());
     }
 
     // The retail data does not use the legacy AI_A/AI_E/AI_F/AI_T/AI_W/AI_PK

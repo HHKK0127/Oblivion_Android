@@ -216,12 +216,24 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
             npcId, npcData->fullName.empty() ? npcData->editorID : npcData->fullName);
         npc->position = position;
         npc->class_ = npcData->className.empty() ? npcData->editorID : npcData->className;
-        npc->race = npcData->race.empty() ? "Imperial" : npcData->race;
+        // RNAM is a race FormID; resolve its editorID for the race-name string
+        // (retail records carry no string). Falls back to "Imperial" if unknown.
+        std::string raceName = npcData->race;
+        if (raceName.empty() && npcData->raceID != 0) {
+            if (const oblivion::RaceData* race = m_esm->findRace(npcData->raceID)) {
+                raceName = race->editorID.empty() ? race->fullName : race->editorID;
+            }
+        }
+        npc->race = raceName.empty() ? "Imperial" : raceName;
 
+        // ACBS level is s16 and negative values are PC-level offsets; without
+        // player-level context clamp to 1 (offset resolution stays open).
+        const uint32_t statusLevel =
+            npcData->level > 1 ? static_cast<uint32_t>(npcData->level) : 1u;
         npc->status.initialize(
             static_cast<float>(npcData->health),
             static_cast<float>(npcData->magicka),
-            npcData->level);
+            statusLevel);
         npc->status.maxStamina = static_cast<float>(npcData->stamina);
         npc->status.stamina = npc->status.maxStamina;
 
