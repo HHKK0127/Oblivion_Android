@@ -844,6 +844,9 @@ struct RaceData {
     uint32_t defaultHairFemaleFormID = 0;
     // CNAM (1 B): Default Hair Color (15/15 records; e.g. Imperial 13).
     uint8_t defaultHairColor = 0;
+    // PNAM/UNAM (4 B float each): FaceGen main/face clamp (each 7/15 records;
+    // xEdit marks them required but 8/15 shipped races lack them).
+    float facegenMainClamp = 0.0f;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;

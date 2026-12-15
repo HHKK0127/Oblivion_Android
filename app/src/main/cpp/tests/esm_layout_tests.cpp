@@ -961,6 +961,9 @@ bool EsmLayoutTests::runAllTests() {
             record("RACE Breton VNAM", breton->maleVoiceFormID == 0 &&
                    breton->femaleVoiceFormID == 0x00000907,
                    std::to_string(breton->femaleVoiceFormID));
+            record("RACE Breton PNAM clamp",
+                   breton->facegenMainClamp > 4.99f && breton->facegenMainClamp < 5.01f,
+                   std::to_string(breton->facegenMainClamp));
         }
         record("RACE 0x000223C8 WoodElf found", woodElf != nullptr);
         if (woodElf) {
