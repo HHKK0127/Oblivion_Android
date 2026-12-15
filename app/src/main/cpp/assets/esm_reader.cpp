@@ -2250,8 +2250,10 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         misc.editorID = rec.getString("EDID");
         misc.fullName = rec.getString("FULL");
         misc.modelPath = rec.getString("MODL");
+        misc.iconPath = rec.getString("ICON");
+        misc.scriptFormID = rec.getFormID("SCRI");
 
-        // DATA: value + weight
+        // DATA: value (u32 @0) + weight (f32 @4) in all 407 records.
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 8) {
             std::memcpy(&misc.value, data->data.data(), 4);

@@ -22,6 +22,7 @@ using oblivion::ClassData;
 using oblivion::ContainerData;
 using oblivion::ESMFile;
 using oblivion::IngredientData;
+using oblivion::MiscItemData;
 using oblivion::SpellData;
 using oblivion::WeaponData;
 
@@ -401,6 +402,33 @@ bool EsmLayoutTests::runAllTests() {
                    poison->scriptEffectCode == "STRP" &&
                    poison->scriptEffectHostile == 1,
                    poison->scriptEffectCode);
+        }
+    }
+
+    // MISC: DATA 8 B = value u32 @0 + weight f32 @4 (matches UESP; no
+    // wbMISCActorValueDecider union case in 407 records); ICON / SCRI.
+    {
+        record("MISC count 407", esm.getMiscItems().size() == 407,
+               "got " + std::to_string(esm.getMiscItems().size()));
+        const MiscItemData* ashes = nullptr;
+        int icons = 0, scripts = 0;
+        for (const auto& cand : esm.getMiscItems()) {
+            if (!cand.iconPath.empty()) icons++;
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.formID == 0x00081E61) ashes = &cand;
+        }
+        record("MISC ICON on 400 records", icons == 400, std::to_string(icons));
+        record("MISC SCRI on 96 records", scripts == 96, std::to_string(scripts));
+        record("MISC 0x00081E61 found", ashes != nullptr);
+        if (ashes) {
+            record("MISC value at DATA+0", ashes->value == 25,
+                   std::to_string(ashes->value));
+            record("MISC weight at DATA+4", ashes->weight > 2.99f && ashes->weight < 3.01f,
+                   std::to_string(ashes->weight));
+            record("MISC ICON", ashes->iconPath == "Clutter\\IconBonemeal.dds",
+                   ashes->iconPath);
+            record("MISC SCRI", ashes->scriptFormID == 0x0004340F,
+                   std::to_string(ashes->scriptFormID));
         }
     }
 

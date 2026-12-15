@@ -986,6 +986,11 @@ struct MiscItemData {
         uint32_t value = 0;
         float weight = 0.0f;
         std::string modelPath;
+        // 2026-12-15 probe (MISC 407 records): DATA = 8 B (value u32 @0,
+        // weight f32 @4 in all 407; no wbMISCActorValueDecider union case seen),
+        // ICON 400 (zstring), SCRI 96 (4 B FormID).
+        std::string iconPath;
+        uint32_t scriptFormID = 0;
 };
 
 /// Road/PathGrid (ROAD) record
