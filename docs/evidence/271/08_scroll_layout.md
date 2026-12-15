@@ -216,3 +216,20 @@ scroll_background.dds 1024x1024 DXT5、alpha>0 bbox 992x780 @ (0,0)
   記録であり UV には使わない。scroll_roll の bbox @(20,0) もタグ寸法 UV なら透明 20px 込みで配置される。
 - 35 冊集合の `<hr>` は Lane I v917 により 4 冊 / 4 個と訂正
   （0xC7B33、0x8209A、0x3AA3、0x228F1。すべて flags=0x00 の book）。
+
+## 8. 0x6987F プローブ（連続 `<hr><hr>`）と 0x58dd8f の範囲
+
+- `0x6987F`（flags=0x00 book、`<hr>` 6 個、隣接 `<hr><hr>` 1 箇所）を端末で
+  `readbook 0x0006987F` して確認:
+  - dev: bodyChars=5815 lines=283 pages=6（book window x=240 y=65 w=1440 h=1070）
+  - oracle: strip_markup(book) の行数 283（linecount 一致）。pages は Lane I v917 の
+    5 改ページ / 6 ページと一致。
+  - bodyChars の 5806 vs 5815 は IMG トークン長の既知差（oracle 6 B / app 14 B）で、
+    行数・ページ数ではない。
+- `0x58dd8f` は `0x58dbd0`（メニュー XML トークナイザ）内の**タグ名バッファの空白畳み込み**で、
+  `0x58ddc8` がクリアするのはバッファ書き込み位置 `esi`。book 本文の区切りカウンタ
+  `[esp+0x18]` / ページフラグ `[esp+0x34]` ではない。
+- book `<br><br>` / `<p><p>` / 混在は `0x577c10` の加算カウンタで、連続分がそのまま
+  次の可視文字に適用される。`<hr><hr>` は one-shot フラグ（`0x57881d` → `0x577f29`）で
+  1 改ページに畳まれる。したがって oracle/app への追加の畳み込みは不要で、0x6987F の
+  6→5 は現行実装で再現する。詳細: `tmp/re/v922_hr_consecutive_collapse.md`。
