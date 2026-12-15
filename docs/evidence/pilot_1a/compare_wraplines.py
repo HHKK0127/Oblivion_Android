@@ -84,7 +84,8 @@ def main():
             failures += 1
             report.append(f"0x{fid:08X} missing DESC")
             continue
-        text = ow.strip_markup(raw)
+        is_scroll = (flags.get(fid, 0) & 0x01) != 0
+        text = ow.strip_markup(raw, scroll=is_scroll)
         maxw = got["bodyWidth"]
 
         if "\x02" in text:
@@ -94,7 +95,6 @@ def main():
 
         books += 1
 
-        is_scroll = (flags.get(fid, 0) & 0x01) != 0
         canvas = got.get("canvasScale")
         # Scroll wraps at 490 design px and has no page break (#261.008).
         if is_scroll and canvas:

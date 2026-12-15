@@ -44,3 +44,21 @@
 
 - 旧ログの bodyChars 差（0x8DC4A 119 vs 124）はログ取得時期の違い（スクリプト変更前）で、
   scroll 判定とは別。現行ビルドのログでは別途確認する。
+
+## 4. oracle の `<hr>` 分岐（scroll は改行 2 本）
+
+`oracle_wrap.strip_markup(raw, scroll=False)` を flags & 0x01 で分岐するようにした。
+
+```text
+book   (scroll=False): 既存どおり sentinel（末尾の改行を捨てて改行 1 本 = 改ページ）
+scroll (scroll=True) : 改行 2 本を別要素で積む（<p> と同じ、0x578813 の +2）
+compare_wraplines.py : is_scroll を strip_markup より前に判定し、scroll=is_scroll を渡す
+```
+
+- 合成入力 `<hr>` の自己検証（`Line A<hr>Line B<P>Line C<HR>Line D`）:
+  - book: `Line A\nLine B\n\nLine C\nLine D`（5 行。`<hr>` は改行 1、`<p>` は空行 1）
+  - scroll: `Line A\n\nLine B\n\nLine C\n\nLine D`（7 行。`<hr>` も `<p>` も空行 1）
+- `Oblivion.esm` の全 BOOK レコードを走査して `<hr` を含むものは **0 冊**。
+  したがって既存 35 冊の oracle 行数はこの分岐で変わらない（既存 3 冊ログでも
+  `--scroll-pending` あり failures=0 / なし failures=11 のまま）。
+- 分岐は将来 `<hr>` を含む scroll で book 側の sentinel を当てて行数が 1〜2 行ずつずれるのを防ぐ。

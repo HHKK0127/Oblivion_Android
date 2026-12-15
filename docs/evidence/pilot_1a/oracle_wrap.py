@@ -110,13 +110,18 @@ def read_book_flags(path, want):
     return out
 
 
-def strip_markup(b):
+def strip_markup(b, scroll=False):
     """Mirror of stripMarkup(): drop raw CR/LF, drop <...>, expand book tags.
 
     Raw CR/LF are dropped because the glyph record for 0x0A/0x0D has +0x24 == 0
     (0x57715c takes the zero branch), so they are invisible, not breaks.
-    0x577c10 compares tag names: BR +1, P +2, DIV +1, HR clears the pending
-    breaks when the wrap width is finite (the book page always is).
+    0x577c10 compares tag names: BR +1, P +2, DIV +1.
+
+    HR depends on BOOK DATA flags & 0x01 (scroll):
+      book   (finite wraplimit): 0x57881d sets the forced page break flag and
+             clears pending breaks -> discard trailing breaks, emit one break.
+      scroll (wraplimit INT_MAX): 0x578813 adds 2 to the pending break count
+             (same as <p>, 0x5787eb) and no page break is set.
     """
     s = b.split(b"\0")[0].decode("cp1252")
     out = []
@@ -147,12 +152,19 @@ def strip_markup(b):
             out.append("\n")
             out.append("\n")
         elif name == "hr":
-            # Forced page break: discard pending breaks, then start a new line
-            # (the app uses a \x01 sentinel; here a hard "\n" is equivalent for
-            # the line-break comparison).
-            while out and out[-1] == "\n":
-                out.pop()
-            out.append("\n")
+            if scroll:
+                # 0x578807..0x578818: wraplimit == INT_MAX -> add 2 breaks,
+                # identical to <p> (0x5787eb). Keeping them as separate entries
+                # preserves the rule that a following <hr> pops trailing "\n".
+                out.append("\n")
+                out.append("\n")
+            else:
+                # 0x57881d..0x578826: forced page break; discard pending breaks,
+                # then start a new line (the app uses a \x01 sentinel; here a
+                # hard "\n" is equivalent for the line-break comparison).
+                while out and out[-1] == "\n":
+                    out.pop()
+                out.append("\n")
         elif name == "img":
             # #271: the image is an indivisible run. The token matches
             # book_image_token.h (\x02 + 4 lowercase hex width + \x03); the
