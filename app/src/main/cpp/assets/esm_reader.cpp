@@ -1397,18 +1397,30 @@ void ESMFile::decodeLight(const ESMRecord& rec) {
     light.fullName = rec.getString("FULL");
     light.modelPath = rec.getString("MODL");
     light.iconPath = rec.getString("ICON");
+    light.soundFormID = rec.getFormID("SNAM");
+    light.scriptFormID = rec.getFormID("SCRI");
+    auto* fnam = rec.findSubRecord("FNAM");
+    if (fnam && fnam->size() >= 4) {
+        std::memcpy(&light.fadeValue, fnam->data.data(), 4);
+    }
 
-    // DATA subrecord: contains light properties
+    // DATA subrecord: 32 B or 24 B (see LightData comment).
+    //   +0 s32 Time (-1 = infinite), +4 u32 Radius, +8 u32 Color,
+    //   +12 u32 Flags; 16-byte header is shared by both sizes.
+    //   32 B adds +16 f32 Falloff, +20 f32 FOV, +24 u32 Value, +28 f32 Weight.
     auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 32) {
-        std::memcpy(&light.duration, data->data.data(), 4);
-        std::memcpy(&light.radius, data->data.data() + 4, 4);
-        std::memcpy(&light.color, data->data.data() + 8, 4);
-        std::memcpy(&light.flags, data->data.data() + 12, 4);
-        std::memcpy(&light.falloff, data->data.data() + 16, 4);
-        std::memcpy(&light.fov, data->data.data() + 20, 4);
-        std::memcpy(&light.weight, data->data.data() + 24, 4);
-        std::memcpy(&light.value, data->data.data() + 28, 4);
+    if (data && data->size() >= 16) {
+        const uint8_t* d = data->data.data();
+        light.duration = readI32(d);
+        light.radius = readU32(d + 4);
+        light.color = readU32(d + 8);
+        light.flags = readU32(d + 12);
+        if (data->size() >= 32) {
+            std::memcpy(&light.falloff, d + 16, 4);
+            std::memcpy(&light.fov, d + 20, 4);
+            light.value = readU32(d + 24);
+            std::memcpy(&light.weight, d + 28, 4);
+        }
     }
 
     m_lights.push_back(std::move(light));

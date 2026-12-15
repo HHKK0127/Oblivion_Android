@@ -24,6 +24,7 @@ using oblivion::ClothingData;
 using oblivion::ContainerData;
 using oblivion::ESMFile;
 using oblivion::IngredientData;
+using oblivion::LightData;
 using oblivion::MiscItemData;
 using oblivion::SpellData;
 using oblivion::WeaponData;
@@ -527,6 +528,66 @@ bool EsmLayoutTests::runAllTests() {
                    std::to_string(museum->scriptFormID));
             record("APPA ICON", museum->iconPath == "Clutter\\IconLowerPot01.dds",
                    museum->iconPath);
+        }
+    }
+
+    // LIGH: DATA 32 B (1064) or 24 B (561); Time s32, Radius u32;
+    // Falloff/FOV/Value/Weight at 16/20/24/28 for 32 B; FNAM/SNAM/SCRI.
+    {
+        record("LIGH count 1625", esm.getLights().size() == 1625,
+               "got " + std::to_string(esm.getLights().size()));
+        const LightData* green = nullptr;
+        const LightData* twentyFour = nullptr;
+        const LightData* agnon = nullptr;
+        int sounds = 0, scripts = 0;
+        for (const auto& cand : esm.getLights()) {
+            if (cand.soundFormID != 0) sounds++;
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.formID == 0x000948E5) green = &cand;
+            if (cand.formID == 0x000CA213) twentyFour = &cand;
+            if (cand.formID == 0x0007FF56) agnon = &cand;
+        }
+        record("LIGH SNAM on 75 records", sounds == 75, std::to_string(sounds));
+        record("LIGH SCRI on 42 records", scripts == 42, std::to_string(scripts));
+        record("LIGH 0x000948E5 found", green != nullptr);
+        if (green) {
+            record("LIGH Time s32 at DATA+0", green->duration == -1,
+                   std::to_string(green->duration));
+            record("LIGH Radius u32 at DATA+4", green->radius == 650,
+                   std::to_string(green->radius));
+            record("LIGH Color at DATA+8", green->color == 0x00667436,
+                   std::to_string(green->color));
+            record("LIGH Flags at DATA+12", green->flags == 0x400,
+                   std::to_string(green->flags));
+            record("LIGH Falloff at DATA+16",
+                   green->falloff > 0.59f && green->falloff < 0.61f,
+                   std::to_string(green->falloff));
+            record("LIGH FOV at DATA+20",
+                   green->fov > 99.9f && green->fov < 100.1f,
+                   std::to_string(green->fov));
+            record("LIGH Value at DATA+24", green->value == 0,
+                   std::to_string(green->value));
+            record("LIGH Weight at DATA+28", green->weight == 0.0f,
+                   std::to_string(green->weight));
+            record("LIGH FNAM fade", green->fadeValue == 1.0f,
+                   std::to_string(green->fadeValue));
+        }
+        record("LIGH 0x000CA213 found", twentyFour != nullptr);
+        if (twentyFour) {
+            record("LIGH 24B Time/Radius/Color/Flags",
+                   twentyFour->duration == -1 && twentyFour->radius == 420 &&
+                   twentyFour->color == 0x00C1BB9B && twentyFour->flags == 0,
+                   std::to_string(twentyFour->radius));
+        }
+        record("LIGH 0x0007FF56 found", agnon != nullptr);
+        if (agnon) {
+            record("LIGH SNAM/SCRI/FNAM",
+                   agnon->soundFormID == 0x00097CD8 &&
+                   agnon->scriptFormID == 0x00013206 &&
+                   agnon->fadeValue == 1.0f &&
+                   agnon->radius == 384 && agnon->flags == 0x19 &&
+                   agnon->fov > 89.9f && agnon->fov < 90.1f,
+                   std::to_string(agnon->radius));
         }
     }
 

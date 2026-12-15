@@ -504,14 +504,28 @@ struct LightData {
     std::string fullName;
     std::string modelPath;
     std::string iconPath;
-    float duration = 0;          // Time in seconds (0 = infinite)
-    float radius = 0;
-    uint32_t color = 0;          // RGBA color
+    // 2026-12-15 probe (LIGH 1625 records): DATA is 32 B (1064) or 24 B (561).
+    //   32 B (xEdit + UESP agree): Time s32 @0 (usually -1 = infinite),
+    //   Radius u32 @4 (not float), Color u32 @8, Flags u32 @12,
+    //   Falloff f32 @16, FOV f32 @20, Value u32 @24, Weight f32 @28.
+    //   24 B: header (Time/Radius/Color/Flags) at @0..15 matches both docs;
+    //   the last 8 bytes are all zero in all 561 records and xEdit
+    //   (SetOptionalFrom(6): Falloff/FOV present, Value/Weight absent) vs UESP
+    //   (Value/Weight present, Falloff/FOV skipped) disagree. Not settled by
+    //   data, so the 24 B tail is left untouched.
+    //   FNAM: fade value f32 (1559 records; 66 missing, xEdit default 1.0).
+    //   SNAM 75 (4 B SOUN), SCRI 42 (4 B FormID).
+    int32_t duration = 0;        // Time in seconds (-1 = infinite)
+    uint32_t radius = 0;
+    uint32_t color = 0;          // RGBA color bytes
     uint32_t flags = 0;          // 0x0001 = dynamic, 0x0002 = can carry, 0x0004 = negative, 0x0008 = flicker, etc.
     float falloff = 0;
     float fov = 0;
     float weight = 0;
-    int32_t value = 0;
+    uint32_t value = 0;
+    float fadeValue = 1.0f;      // FNAM
+    uint32_t soundFormID = 0;    // SNAM
+    uint32_t scriptFormID = 0;   // SCRI
 };
 
 /// Sound (SOUN) data
