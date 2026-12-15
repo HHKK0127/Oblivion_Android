@@ -24,6 +24,7 @@ using oblivion::ClothingData;
 using oblivion::ContainerData;
 using oblivion::DoorData;
 using oblivion::ESMFile;
+using oblivion::FloraData;
 using oblivion::IngredientData;
 using oblivion::LightData;
 using oblivion::MiscItemData;
@@ -621,6 +622,49 @@ bool EsmLayoutTests::runAllTests() {
                    gate->teleportDestinations[0] == 0x0003E50A,
                    std::to_string(gate->teleportDestinations.empty()
                                       ? 0 : gate->teleportDestinations[0]));
+        }
+    }
+
+    // FLOR: PFIG (INGR FormID, 153) and PFPC (4 season bytes, 155);
+    // the old reader used nonexistent INGR/CNTO tags. SCRI 5.
+    {
+        record("FLOR count 155", esm.getFloras().size() == 155,
+               "got " + std::to_string(esm.getFloras().size()));
+        const FloraData* poddim = nullptr;
+        const FloraData* harrada = nullptr;
+        int pfigCount = 0, scriCount = 0;
+        for (const auto& cand : esm.getFloras()) {
+            if (cand.ingredientFormID != 0) pfigCount++;
+            if (cand.scriptFormID != 0) scriCount++;
+            if (cand.formID == 0x00081EAE) poddim = &cand;
+            if (cand.formID == 0x0007B7CD) harrada = &cand;
+        }
+        record("FLOR PFIG on 153 records", pfigCount == 153,
+               std::to_string(pfigCount));
+        record("FLOR SCRI on 5 records", scriCount == 5, std::to_string(scriCount));
+        record("FLOR 0x00081EAE found", poddim != nullptr);
+        if (poddim) {
+            record("FLOR PFIG FormID", poddim->ingredientFormID == 0x00081E9A,
+                   std::to_string(poddim->ingredientFormID));
+            record("FLOR PFPC season bytes",
+                   poddim->seasonProduction[0] == 100 &&
+                   poddim->seasonProduction[1] == 100 &&
+                   poddim->seasonProduction[2] == 100 &&
+                   poddim->seasonProduction[3] == 100,
+                   std::to_string(poddim->seasonProduction[0]));
+            record("FLOR no SCRI", poddim->scriptFormID == 0,
+                   std::to_string(poddim->scriptFormID));
+        }
+        record("FLOR 0x0007B7CD found", harrada != nullptr);
+        if (harrada) {
+            record("FLOR PFIG/PFPC/SCRI sample",
+                   harrada->ingredientFormID == 0x0003367D &&
+                   harrada->seasonProduction[0] == 50 &&
+                   harrada->seasonProduction[1] == 50 &&
+                   harrada->seasonProduction[2] == 50 &&
+                   harrada->seasonProduction[3] == 50 &&
+                   harrada->scriptFormID == 0x00066707,
+                   std::to_string(harrada->ingredientFormID));
         }
     }
 

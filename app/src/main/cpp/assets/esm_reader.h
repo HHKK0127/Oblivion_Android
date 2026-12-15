@@ -555,8 +555,15 @@ struct FloraData {
     std::string editorID;
     std::string fullName;
     std::string modelPath;
-    uint32_t ingredientFormID = 0;  // INGR - harvested ingredient
-    float harvestChance = 0;
+    // 2026-12-15 probe (FLOR 155 records): the ingredient subrecord is PFIG
+    // (4 B INGR FormID, 153/153 resolve to an INGR record) and seasonal
+    // production is PFPC (4 u8 bytes: Spring, Summer, Fall, Winter, 155/155;
+    // values like 0x64646464 = 100 per season). FLORA has no INGR/CNTO tags;
+    // the old reader used those names and always left these fields 0.
+    // SCRI 5 records (4 B FormID).
+    uint32_t ingredientFormID = 0;  // PFIG - harvested ingredient
+    uint8_t seasonProduction[4] = {0, 0, 0, 0};  // PFPC Spring/Summer/Fall/Winter
+    uint32_t scriptFormID = 0;      // SCRI
 };
 
 /// Activator (ACTI) data

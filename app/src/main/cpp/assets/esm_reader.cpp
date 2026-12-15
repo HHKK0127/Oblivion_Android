@@ -1480,17 +1480,19 @@ void ESMFile::decodeFlora(const ESMRecord& rec) {
     flora.editorID = rec.getString("EDID");
     flora.fullName = rec.getString("FULL");
     flora.modelPath = rec.getString("MODL");
+    flora.scriptFormID = rec.getFormID("SCRI");
 
-    // INGR subrecord: ingredient formID
-    auto* ingr = rec.findSubRecord("INGR");
-    if (ingr && ingr->size() >= 4) {
-        std::memcpy(&flora.ingredientFormID, ingr->data.data(), 4);
+    // PFIG: ingredient formID (the old code looked for a nonexistent INGR tag).
+    auto* pfig = rec.findSubRecord("PFIG");
+    if (pfig && pfig->size() >= 4) {
+        std::memcpy(&flora.ingredientFormID, pfig->data.data(), 4);
     }
 
-    // CNTO subrecord: harvest chance (float)
-    auto* cnto = rec.findSubRecord("CNTO");
-    if (cnto && cnto->size() >= 4) {
-        std::memcpy(&flora.harvestChance, cnto->data.data(), 4);
+    // PFPC: 4 season production bytes (Spring/Summer/Fall/Winter). The old
+    // code looked for CNTO and read a float harvestChance.
+    auto* pfpc = rec.findSubRecord("PFPC");
+    if (pfpc && pfpc->size() >= 4) {
+        std::memcpy(flora.seasonProduction, pfpc->data.data(), 4);
     }
 
     m_floras.push_back(std::move(flora));
