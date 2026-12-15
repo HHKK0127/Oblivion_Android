@@ -562,9 +562,16 @@ struct ApparatusData {
     std::string fullName;
     std::string modelPath;
     std::string iconPath;
-    uint32_t quality = 0;       // 0-3 (rough, average, fine, excellent)
+    // 2026-12-15 probe (APPA 23 records) / xEdit + UESP agree:
+    //   DATA 13 B = Type u8 @0 (0 mortar & pestle, 1 alembic, 2 calcinator,
+    //   3 retort), Value u32 @1 (unaligned), Weight f32 @5, Quality f32 @9.
+    // The old code read a nonexistent "APPA" subrecord for quality and had
+    // weight/value at +0/+4. SCRI 3 records (4 B FormID).
+    uint8_t type = 0;
+    uint32_t value = 0;
     float weight = 0;
-    int32_t value = 0;
+    float quality = 0;
+    uint32_t scriptFormID = 0;
 };
 
 /// Eyes (EYES) data

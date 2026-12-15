@@ -17,6 +17,7 @@
 
 using oblivion::ActivatorData;
 using oblivion::AlchemyData;
+using oblivion::ApparatusData;
 using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ClothingData;
@@ -480,6 +481,52 @@ bool EsmLayoutTests::runAllTests() {
                    std::to_string(boots->boundRadius));
             record("CLOT MODT 24 B", boots->modelTextures.size() == 24,
                    std::to_string(boots->modelTextures.size()));
+        }
+    }
+
+    // APPA: DATA 13 B = Type u8 @0, Value u32 @1, Weight f32 @5,
+    // Quality f32 @9 (xEdit + UESP); no "APPA" subrecord exists.
+    {
+        record("APPA count 23", esm.getApparatuses().size() == 23,
+               "got " + std::to_string(esm.getApparatuses().size()));
+        const ApparatusData* retort = nullptr;
+        const ApparatusData* mortar = nullptr;
+        const ApparatusData* museum = nullptr;
+        int scripts = 0;
+        for (const auto& cand : esm.getApparatuses()) {
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.formID == 0x0006EE6A) retort = &cand;
+            if (cand.formID == 0x000C7968) mortar = &cand;
+            if (cand.formID == 0x00081E6F) museum = &cand;
+        }
+        record("APPA SCRI on 3 records", scripts == 3, std::to_string(scripts));
+        record("APPA 0x0006EE6A found", retort != nullptr);
+        if (retort) {
+            record("APPA type at DATA+0", retort->type == 3,
+                   std::to_string(retort->type));
+            record("APPA value at DATA+1", retort->value == 1000,
+                   std::to_string(retort->value));
+            record("APPA weight at DATA+5",
+                   retort->weight > 3.99f && retort->weight < 4.01f,
+                   std::to_string(retort->weight));
+            record("APPA quality at DATA+9",
+                   retort->quality > 99.9f && retort->quality < 100.1f,
+                   std::to_string(retort->quality));
+        }
+        record("APPA 0x000C7968 found", mortar != nullptr);
+        if (mortar) {
+            record("APPA mortar type/value/weight/quality",
+                   mortar->type == 0 && mortar->value == 25 &&
+                   mortar->weight > 0.99f && mortar->weight < 1.01f &&
+                   mortar->quality > 9.99f && mortar->quality < 10.01f,
+                   std::to_string(mortar->quality));
+        }
+        record("APPA 0x00081E6F found", museum != nullptr);
+        if (museum) {
+            record("APPA SCRI", museum->scriptFormID == 0x00043431,
+                   std::to_string(museum->scriptFormID));
+            record("APPA ICON", museum->iconPath == "Clutter\\IconLowerPot01.dds",
+                   museum->iconPath);
         }
     }
 

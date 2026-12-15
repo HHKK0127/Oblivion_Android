@@ -1513,18 +1513,17 @@ void ESMFile::decodeApparatus(const ESMRecord& rec) {
     appa.fullName = rec.getString("FULL");
     appa.modelPath = rec.getString("MODL");
     appa.iconPath = rec.getString("ICON");
+    appa.scriptFormID = rec.getFormID("SCRI");
 
-    // APPA subrecord: quality (4 bytes)
-    auto* appaSub = rec.findSubRecord("APPA");
-    if (appaSub && appaSub->size() >= 4) {
-        std::memcpy(&appa.quality, appaSub->data.data(), 4);
-    }
-
-    // DATA subrecord: weight + value
+    // DATA: 13 bytes — Type u8 @0, Value u32 @1, Weight f32 @5, Quality f32 @9.
+    // There is no "APPA" subrecord in the corpus (the old reader looked for one).
     auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 8) {
-        std::memcpy(&appa.weight, data->data.data(), 4);
-        std::memcpy(&appa.value, data->data.data() + 4, 4);
+    if (data && data->size() >= 13) {
+        const uint8_t* d = data->data.data();
+        appa.type = d[0];
+        appa.value = readU32(d + 1);
+        std::memcpy(&appa.weight, d + 5, 4);
+        std::memcpy(&appa.quality, d + 9, 4);
     }
 
     m_apparatuses.push_back(std::move(appa));
