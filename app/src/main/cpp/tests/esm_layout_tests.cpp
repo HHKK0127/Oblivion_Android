@@ -19,6 +19,7 @@ using oblivion::ActivatorData;
 using oblivion::AlchemyData;
 using oblivion::AmmoData;
 using oblivion::ApparatusData;
+using oblivion::AIPackageData;
 using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ClothingData;
@@ -1146,6 +1147,47 @@ bool EsmLayoutTests::runAllTests() {
                    atro->baseScale > 1.29f && atro->baseScale < 1.31f &&
                    atro->footWeight > 19.9f && atro->footWeight < 20.1f,
                    std::to_string(atro->health));
+        }
+    }
+
+    // PACK (7209 records): PKDT 8 B (6648; flags u32@0, type u8@4, 3 garbage
+    // pad) or 4 B (561; flags u16@0, type u8@2); PLDT/PTDT 12 B; PSDT 8 B
+    // (Month/DayOfWeek/Date/Time u8 + Duration u32); CTDA/CTDT conditions.
+    {
+        const auto& packs = esm.getPackages();
+        record("PACK count 7209", packs.size() == 7209,
+               "got " + std::to_string(packs.size()));
+        const AIPackageData* p8 = nullptr;
+        const AIPackageData* p4 = nullptr;
+        int conditions = 0;
+        for (const auto& cand : packs) {
+            conditions += static_cast<int>(cand.conditionCount);
+            if (cand.formID == 0x00097641) p8 = &cand;
+            if (cand.formID == 0x00097640) p4 = &cand;
+        }
+        record("PACK CTDA conditions total 6172", conditions == 6172,
+               std::to_string(conditions));
+        record("PACK 0x00097641 found", p8 != nullptr);
+        if (p8) {
+            record("PACK PKDT8/PSDT/PLDT fields",
+                   p8->packageFlags == 0 && p8->packageType == 6 &&
+                   p8->scheduleMonth == 0xFF &&
+                   p8->scheduleDayOfWeek == 0xFF &&
+                   p8->scheduleDate == 0 && p8->startHour == 19 &&
+                   p8->scheduleDuration == 2 &&
+                   p8->locationType == 0 &&
+                   p8->locationFormID == 0x00066D13 &&
+                   p8->locationRadius == 0,
+                   std::to_string(p8->startHour));
+        }
+        record("PACK 0x00097640 found", p4 != nullptr);
+        if (p4) {
+            record("PACK PKDT4/PTDT fields",
+                   p4->packageType == 0 && p4->startHour == 0xFF &&
+                   p4->scheduleDuration == 0 &&
+                   p4->targetKind == 0 && p4->targetFormID == 0x00000014 &&
+                   p4->targetCount == 0,
+                   std::to_string(p4->packageType));
         }
     }
 

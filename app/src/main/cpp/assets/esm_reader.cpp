@@ -2787,8 +2787,11 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                 pack.targetFormID = readU32(sub.data.data() + 4);
                 pack.targetCount = readI32(sub.data.data() + 8);
             } else if (std::memcmp(sub.tag, "PSDT", 4) == 0 && sub.size() >= 8) {
-                // byte 3 is the start hour (0xFF = unconstrained), offset 4 is
-                // the duration in hours (0 = unconstrained).
+                // xEdit PSDT: Month@0, DayOfWeek@1, Date@2, Time@3 (0xFF = any),
+                // Duration u32@4 (hours, 0 = unconstrained).
+                pack.scheduleMonth = sub.data[0];
+                pack.scheduleDayOfWeek = sub.data[1];
+                pack.scheduleDate = sub.data[2];
                 pack.startHour = sub.data[3];
                 pack.scheduleDuration = readU32(sub.data.data() + 4);
             } else if (std::memcmp(sub.tag, "CTDA", 4) == 0) {

@@ -177,7 +177,12 @@ struct AIPackageData {
     uint32_t packageFlags = 0;       // PKDT offset 0 (u16 when PKDT is 4 bytes)
     uint8_t packageType = 0;         // PKDT byte 2 (short form) / byte 4 (long form)
 
-    // PSDT - schedule. A start hour of 0xFF means "no time constraint".
+    // PSDT - schedule (8 B, xEdit order): Month u8 @0 (0xFF = any),
+    // Day of week u8 @1 (0xFF = any), Date u8 @2 (0 = any), Time u8 @3
+    // (0xFF = any), Duration u32 @4 (hours, 0 = unconstrained).
+    uint8_t scheduleMonth = 0xFF;
+    uint8_t scheduleDayOfWeek = 0xFF;
+    uint8_t scheduleDate = 0;
     uint32_t startHour = 0xFF;
     uint32_t scheduleDuration = 0;   // Duration in hours; 0 = unconstrained
 
