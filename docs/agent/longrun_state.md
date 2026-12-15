@@ -260,7 +260,7 @@
 - **検体**: bhkTransformShape 4 本（handscythe01×8 / oar01×2 / artrapspikepit01 / trigzone02）、bhkMultiSphereShape 1 本（apparatusalembicnovice）。いずれも collision object の shape にはならないため 104 dumps は不変（`nif_oracle_check` 104 same / 0 diff、期待どおり）。
 - **bhkCylinderShape は実装しない**: 検体 0 かつ `walk.rs` に skip 表が無い（リーダーが到達不能・未検証）。合成バイトで walk を通せず実ファイルの陰性対照が取れないため。理由を `#236` に note 済み。
 - **検証**: `cargo test --offline --workspace` 204 passed / 31 suites（`transform_shape_*` 3 経路 + `multi_sphere_*` を追加）、`c_abi_check` all assertions passed、`nif_oracle_check` 104 same / 0 diff、precheck OK。
-- **未確認**: 10.0.2.0 / 10.1.0.x の bhkTransformShape 実ファイル（fixture 0 本）＝合成テストのみ。Android 実機ビルドは未実施。
+- **未確認**: 10.2.0.0 / 10.1.0.x の bhkTransformShape 実ファイル（fixture 0 本）＝合成テストのみ。0x0A000200（10.0.2.0）は 9470 NIF 中 0 件。Android 実機ビルドは未実施。
 - **次**: Phase 3（`bhkPackedNiTriStripsShape` / `bhkMeshShape` 現代レイアウト / `NiTriStripsData` 閾値 64/65 を合成バイトで読ませる）→ Phase 4（legacy 15 本の分類）→ Phase 5（`#246` MAG 実機ログ）。
 
 ## 追記（2026-12-10）— #236 Phase 3（合成バイトの単体テスト）

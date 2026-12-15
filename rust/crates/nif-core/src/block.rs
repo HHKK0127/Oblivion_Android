@@ -1285,7 +1285,7 @@ impl<'a> BlockReader<'a> {
     /// walker prefixes every block through 10.1.0.106 and the corpus needs the
     /// extra word on `bhkRigidBody` there too, so the whole prefix family keeps
     /// the 8-byte material and the body measures 88 bytes: oar01 (10.0.1.0) is
-    /// 88, trigzone02 (10.0.2.0) and artrapspikepit01 (20.0.0.4) are 84.
+    /// 88, trigzone02 (10.2.0.0) and artrapspikepit01 (20.0.0.4) are 84.
     fn read_transform_shape(&mut self) -> CollisionShape {
         let prefix =
             block_body_prefix(self.header.version, self.walk.block_prefix, "bhkTransformShape");

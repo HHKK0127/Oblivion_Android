@@ -233,3 +233,22 @@ scroll_background.dds 1024x1024 DXT5、alpha>0 bbox 992x780 @ (0,0)
   次の可視文字に適用される。`<hr><hr>` は one-shot フラグ（`0x57881d` → `0x577f29`）で
   1 改ページに畳まれる。したがって oracle/app への追加の畳み込みは不要で、0x6987F の
   6→5 は現行実装で再現する。詳細: `tmp/re/v922_hr_consecutive_collapse.md`。
+
+
+## 9. 空 DESC の開本と 650 画像の acc 実測（2026-12-15）
+
+- `Renderer::openBook` の `body.empty()` 拒否を外し、空 DESC は警告を出して
+  `UIBookReader::openBook(title, "", flags)` に渡すようにした。
+- 実機 `readbook 0x00001101`（`Fingers of the Mountain`、887 冊中 1 冊の空 DESC）:
+  - `openBook: 0x00001101 has empty DESC; opening a blank book`
+  - `book window: x=240.0 y=65.0 w=1440.0 h=1070.0 scale=1.2500`
+  - `paginate: bodyChars=0 ... lines=1 pages=1` → 1 スプレッド・num 1/2・prev/next 無し
+    （book_take/book_exit は book の可視条件どおり）
+- `paginate` に画像行の `accBefore` / `pageBreakBefore` ログを追加。実測:
+```text
+0x00003AA3 (book, 650x2): image accBefore=0.0 pB=0; image accBefore=35.0 pB=1; lines=3 pages=2
+0x000228F1 (book, 650x2): image accBefore=0.0 pB=0; image accBefore=35.0 pB=0; lines=4 pages=2
+0x00022DB0 (scroll, 1024): lines=6 pages=1
+```
+  - 650 の 2 冊は pages=2（旧記録 1 ではない）。改ページは `<hr>` 由来で、
+    画像高さは acc に加算されない（v904 追記5）。白紙ページ 0 件の裁定は維持。

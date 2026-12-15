@@ -4811,13 +4811,14 @@ bool Renderer::openBook(uint32_t bookFormID) {
         ? localizationManager->getFullText("BOOK", bookFormID, book->fullName)
         : book->fullName;
     const std::string body = bookReader->getBookDescription(bookFormID);
+    // An empty DESC is legal: 0x00001101 (MG05FingersBook) is the one empty
+    // book in the retail master, and the original opens it with pagecount 0.
+    // The port's page model already yields pages=1 (one empty spread, num 1/2),
+    // so pass it through instead of refusing to open. This also covers a
+    // start-up readbook before the worker publishes DESC; the caller still
+    // logs "Book opened ... (0 chars)".
     if (body.empty()) {
-        // The ESM decodes on a worker thread. Opening before the book's DESC is
-        // published used to show a blank page with no explanation; refuse and say
-        // why so a start-up `readbook` cannot silently render nothing.
-        LOGW("openBook: 0x%08X has no text yet (ESM still loading or empty DESC)",
-             bookFormID);
-        return false;
+        LOGW("openBook: 0x%08X has empty DESC; opening a blank book", bookFormID);
     }
 
     bookReaderUI->openBook(title, body, book->flags);

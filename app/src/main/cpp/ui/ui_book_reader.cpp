@@ -709,14 +709,25 @@ void UIBookReader::paginate(const std::string& body) {
         std::string page;
         for (const WrappedLine& ln : lines) {
             const float hl = lineHeightVirtual(ln.face);
+            const float accBefore = acc;
+            const bool breakBefore = pageStarted && ln.logicalStart &&
+                (ln.pageBreakBefore || acc + hl > kBookWrapLimitXml);
             if (ln.logicalStart) {
-                if (pageStarted && (ln.pageBreakBefore || acc + hl > kBookWrapLimitXml)) {
+                if (breakBefore) {
                     pages.push_back(std::move(page));
                     page.clear();
                     acc = 0.0f;
                     pageStarted = false;
                 }
                 acc += hl;
+            }
+            if (ln.text.find('\x02') != std::string::npos) {
+                // Diagnostic for tall/wide IMG lines: acc before the line and
+                // whether this image starts a new page (the image height is NOT
+                // accumulated; see tmp/re/v904_img_rules.md 追記5).
+                LOGI("paginate: image line accBefore=%.1f pageBreakBefore=%d "
+                     "logicalStart=%d", accBefore, ln.pageBreakBefore ? 1 : 0,
+                     ln.logicalStart ? 1 : 0);
             }
             if (pageStarted) page.push_back('\n');
             page += ln.text;
