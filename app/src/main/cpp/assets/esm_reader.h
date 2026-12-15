@@ -851,6 +851,7 @@ struct RaceData {
     // DATA +16..+31: 4 floats (Male Height, Female Height, Male Weight,
     // Female Weight). All 15 records carry DATA 36 B. xEdit defaults them to 1.
     float maleHeight = 1.0f;
+    float femaleHeight = 1.0f;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;

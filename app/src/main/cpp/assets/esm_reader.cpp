@@ -2076,6 +2076,7 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
             race.skillBonuses.emplace_back(skillAV, bonus);
         }
         race.maleHeight = readF32(data->data.data() + 16);
+        race.femaleHeight = readF32(data->data.data() + 20);
         std::memcpy(&race.flags, data->data.data() + 32, 4);
     }
 
