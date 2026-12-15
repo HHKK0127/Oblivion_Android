@@ -1,0 +1,4 @@
+date_epoch=1797332816
+wm_size=Physical size: 1920x1200
+  mCurrentFocus=Window{ed55af2 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+device_age=0s
