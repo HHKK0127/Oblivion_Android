@@ -2968,7 +2968,8 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
 
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 8) {
-            idle.parentFormID = readI32(data->data.data() + 4);
+            idle.parentFormID = readU32(data->data.data());
+            idle.previousFormID = readU32(data->data.data() + 4);
         }
 
         for (const auto& sub : rec.subRecords) {
@@ -3323,10 +3324,15 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         screen.iconPath = rec.getString("ICON");
         screen.description = rec.getString("DESC");
 
-        auto* lnam = rec.findSubRecord("LNAM");
-        if (lnam) {
-            screen.lnam = lnam->data;
-            if (lnam->size() >= 4) screen.lnamFormID = static_cast<uint32_t>(readI32(lnam->data.data()));
+        for (const auto& sub : rec.subRecords) {
+            if (std::memcmp(sub.tag, "LNAM", 4) == 0 && sub.size() >= 12) {
+                LoadScreenData::Location loc;
+                loc.cellFormID = readU32(sub.data.data());
+                loc.worldspaceFormID = readU32(sub.data.data() + 4);
+                loc.gridX = static_cast<int16_t>(readU16(sub.data.data() + 8));
+                loc.gridY = static_cast<int16_t>(readU16(sub.data.data() + 10));
+                screen.locations.push_back(loc);
+            }
         }
 
         m_loadScreens.push_back(std::move(screen));
@@ -3340,7 +3346,10 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         shader.particleTexture = rec.getString("ICO2");
 
         auto* data = rec.findSubRecord("DATA");
-        if (data) shader.data = data->data;
+        if (data) {
+            shader.data = data->data;
+            if (data->size() >= 1) shader.flags = data->data[0];
+        }
 
         m_effectShaders.push_back(std::move(shader));
     }

@@ -39,6 +39,12 @@ NPC_    | ACBS (level s16@10含む), AIDT, DATA 33B, CNAM/RNAM/SNAM先頭, INAM/
 CREA    | ACBS, AIDT, DATA 20B, RNAM/Attack reach, ZNAM/TNAM/BNAM/WNAM/CSCR/SCRI/INAM/SPLO | NIFZ/NIFT/MOD*, CSDT/CSDC/CSDI sound types, KFFZ, 複数 SNAM, NAM0/NAM1, PC level offset 負値 | -                                | 体力/level clamp/商人 gold (§6) | CREA.md
 PACK    | PKDT 8B/4B, PLDT/PTDT 12B, PSDT (month/dayOfWeek/date/time/duration), CTDA 6172 | CTDT 20B (18件, 旧条件形式)                              | -                                | AI 移動 (§7) | PACK.md
 CELL    | DATA flags 1B (bit0 interior), XCLC, XCLL 36B, XCLW/XCWT, XCMT/XCCM/XOWN/XGLB/XRNK/XCLR | - (色のバイト順正規化は未実施)                          | DATA bit0 は xEdit 採用 (UESP食い違い記録) | 屋外セル配置 (§7) | CELL.md
+EFSH    | EDID, ICON/ICO2, DATA 224B/96B raw, flags u8 | DATA のシェーダー各フィールド（raw保持のみ）              | -                                | -          | EFSH.md
+EYES    | EDID/FULL/ICON, DATA u8 playable (13件, RACE ENAM 30解決) | -                                                 | -                                | -          | EYES.md
+HAIR    | EDID/FULL/MODL/ICON, DATA u8 flags (57件, RACE HNAM 197解決) | MODB (未使用)                                    | -                                | -          | HAIR.md
+IDLE    | EDID/MODL, ANAM, DATA Parent@0/Previous@4修正, CTDA 1627 | CTDT 3件 (旧条件形式)                              | -                                | -          | IDLE.md
+ANIO    | EDID/MODL, DATA IDLE FormID (34件, 全解决)       | -                                                        | -                                | -          | ANIO.md
+LSCR    | EDID/ICON/DESC, LNAM 12B 配列 457件 (cell/world+grid) | -                                                   | -                                | -          | LSCR.md
 CLMT    | EDID, WLST 8B 配列 (weatherFormID+chance, 32件), TNAM 6B | FNAM/GNAM sun path, MODL/MODB model (未接続)          | -                                | -          | CLMT.md
 REFR    | NAME 4B, DATA 24B (pos xyz + rot xyz), XSCL, XTEL 28B, cell/refType | 残り約 20 サブレコード (XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL) | - | DATA 座標照合 (§7) | REFR.md
 ACHR    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XMRC/XHRS 等 (記録のみ)                          | -                                | (REFR と同様) | REFR.md

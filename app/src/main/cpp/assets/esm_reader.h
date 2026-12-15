@@ -759,7 +759,7 @@ struct HairData {
     std::string fullName;
     std::string modelPath;
     std::string iconPath;
-    uint32_t flags = 0;         // 0x01 = playable, 0x02 = not male, 0x04 = not female
+    uint32_t flags = 0;         // 0x01 playable, 0x02 not male, 0x04 not female, 0x08 fixed
 };
 
 /// Climate (CLMT) data
@@ -1327,8 +1327,11 @@ struct IdleAnimationData {
     std::string editorID;
     std::string modelPath;
     uint8_t animationGroup = 0;   // ANAM
-    uint32_t parentFormID = 0;    // DATA offset 4
-    uint32_t conditionCount = 0;
+    // 2026-12-16 probe (IDLE 650 records): DATA 8 B = Parent u32@0,
+    // Previous u32@4 (xEdit). The old decoder stored offset 4 as parent.
+    uint32_t parentFormID = 0;    // DATA offset 0
+    uint32_t previousFormID = 0;  // DATA offset 4
+    uint32_t conditionCount = 0;  // CTDA count (1627 total; CTDT 3 records)
 };
 
 /// Key (KEYM) record.
@@ -1531,8 +1534,18 @@ struct LoadScreenData {
     std::string editorID;
     std::string iconPath;
     std::string description;
-    uint32_t lnamFormID = 0;      // LNAM offset 0
-    std::vector<uint8_t> lnam;    // LNAM raw (12 bytes)
+    // 2026-12-16 probe (LSCR 337 records): LNAM is 12 B and can repeat
+    // (191 records have none, up to 14 per record; 457 total). Layout per
+    // UESP: if cellFormID != 0 the first u32 is a CELL FormID; otherwise
+    // worldspaceFormID @4 is a WRLD FormID and gridX/gridY are two s16 at
+    // +8/+10.
+    struct Location {
+        uint32_t cellFormID = 0;
+        uint32_t worldspaceFormID = 0;
+        int16_t gridX = 0;
+        int16_t gridY = 0;
+    };
+    std::vector<Location> locations;
 };
 
 /// Effect shader (EFSH) record.
@@ -1541,7 +1554,10 @@ struct EffectShaderData {
     std::string editorID;
     std::string fillTexture;      // ICON
     std::string particleTexture;  // ICO2
-    std::vector<uint8_t> data;    // DATA (224 bytes)
+    // 2026-12-16 probe (EFSH 102 records): DATA is 224 B (100) or 96 B (2).
+    // Raw payload retained; flags byte @0 is exposed (xEdit bit flags).
+    uint8_t flags = 0;
+    std::vector<uint8_t> data;
 };
 
 /// Animated object (ANIO) record.

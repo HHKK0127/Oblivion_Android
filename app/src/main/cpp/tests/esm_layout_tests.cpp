@@ -28,11 +28,15 @@ using oblivion::ClothingData;
 using oblivion::ContainerData;
 using oblivion::CreatureData;
 using oblivion::DoorData;
+using oblivion::EffectShaderData;
 using oblivion::EnchantmentData;
 using oblivion::ESMFile;
 using oblivion::FloraData;
+using oblivion::HairData;
+using oblivion::IdleAnimationData;
 using oblivion::IngredientData;
 using oblivion::KeyData;
+using oblivion::LoadScreenData;
 using oblivion::LightData;
 using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
@@ -42,6 +46,8 @@ using oblivion::RegionData;
 using oblivion::SigilStoneData;
 using oblivion::SoulGemData;
 using oblivion::SpellData;
+using oblivion::AnimationObjectData;
+using oblivion::EyesData;
 using oblivion::TerrainData;
 using oblivion::WeaponData;
 using oblivion::WorldData;
@@ -1428,6 +1434,133 @@ bool EsmLayoutTests::runAllTests() {
                    sew->volatility == 0 && sew->moons == 3,
                    std::to_string(sew->weathers.size()));
         }
+    }
+
+    // EYES (13) / HAIR (57): DATA 1 B flags; RACE HNAM/ENAM resolve fully.
+    {
+        const auto& eyes = esm.getEyes();
+        const auto& hairs = esm.getHairs();
+        record("EYES count 13", eyes.size() == 13,
+               "got " + std::to_string(eyes.size()));
+        record("HAIR count 57", hairs.size() == 57,
+               "got " + std::to_string(hairs.size()));
+        int playableEyes = 0, fixedHairs = 0, femaleHairs = 0;
+        for (const auto& e : eyes) if (e.flags & 0x01u) playableEyes++;
+        const HairData* fixedHair = nullptr;
+        const HairData* plainHair = nullptr;
+        for (const auto& h : hairs) {
+            if (h.flags & 0x08u) fixedHairs++;
+            if ((h.flags & 0x04u) == 0) femaleHairs++;
+            if (h.formID == 0x000C4821) fixedHair = &h;
+            if (h.formID == 0x000C4820) plainHair = &h;
+        }
+        record("EYES playable 7", playableEyes == 7, std::to_string(playableEyes));
+        record("HAIR fixed 12 / female-allowed 40",
+               fixedHairs == 12 && femaleHairs == 40,
+               std::to_string(femaleHairs));
+        record("HAIR 0xC4821 fixed / 0xC4820 plain",
+               fixedHair && fixedHair->flags == 0x08 &&
+               plainHair && plainHair->flags == 0x00,
+               fixedHair ? std::to_string(fixedHair->flags) : "missing");
+        int hairRefs = 0, eyeRefs = 0, hairMissing = 0, eyeMissing = 0;
+        auto hasHair = [&](uint32_t id) {
+            for (const auto& h : hairs) if (h.formID == id) return true;
+            return false;
+        };
+        auto hasEye = [&](uint32_t id) {
+            for (const auto& e : eyes) if (e.formID == id) return true;
+            return false;
+        };
+        for (const auto& race : esm.getRaces()) {
+            for (uint32_t id : race.hairFormIDs) {
+                hairRefs++;
+                if (!hasHair(id)) hairMissing++;
+            }
+            for (uint32_t id : race.eyeFormIDs) {
+                eyeRefs++;
+                if (!hasEye(id)) eyeMissing++;
+            }
+        }
+        record("RACE HNAM 197/ENAM 30 resolve to HAIR/EYES",
+               hairRefs == 197 && eyeRefs == 30 &&
+               hairMissing == 0 && eyeMissing == 0,
+               std::to_string(hairMissing) + "/" + std::to_string(eyeMissing));
+    }
+
+    // IDLE (650) / ANIO (34) / LSCR (337) / EFSH (102).
+    {
+        const auto& idles = esm.getIdleAnimations();
+        record("IDLE count 650", idles.size() == 650,
+               "got " + std::to_string(idles.size()));
+        const IdleAnimationData* child = nullptr;
+        const IdleAnimationData* root = nullptr;
+        size_t conditions = 0;
+        for (const auto& idle : idles) {
+            conditions += idle.conditionCount;
+            if (idle.formID == 0x000274C9) child = &idle;
+            if (idle.formID == 0x000477FF) root = &idle;
+        }
+        record("IDLE CTDA count 1627", conditions == 1627,
+               std::to_string(conditions));
+        record("IDLE 0x274C9 parent@0/previous@4",
+               child && child->parentFormID == 0 &&
+               child->previousFormID == 0x000477FF &&
+               child->animationGroup == 4 &&
+               root && root->parentFormID == 0 &&
+               root->previousFormID == 0 && root->animationGroup == 5,
+               child ? std::to_string(child->previousFormID) : "missing");
+
+        const auto& anios = esm.getAnimationObjects();
+        record("ANIO count 34", anios.size() == 34,
+               "got " + std::to_string(anios.size()));
+        const AnimationObjectData* anioA = nullptr;
+        const AnimationObjectData* anioB = nullptr;
+        for (const auto& a : anios) {
+            if (a.formID == 0x00096231) anioA = &a;
+            if (a.formID == 0x00093842) anioB = &a;
+        }
+        record("ANIO DATA idle FormIDs",
+               anioA && anioA->animationGroupFormID == 0x0006079D &&
+               anioB && anioB->animationGroupFormID == 0x000935CD,
+               anioA ? std::to_string(anioA->animationGroupFormID) : "missing");
+
+        const auto& screens = esm.getLoadScreens();
+        record("LSCR count 337", screens.size() == 337,
+               "got " + std::to_string(screens.size()));
+        size_t locCount = 0;
+        const LoadScreenData* cellLoc = nullptr;
+        const LoadScreenData* gridLoc = nullptr;
+        for (const auto& s : screens) {
+            locCount += s.locations.size();
+            if (s.formID == 0x000552C8) cellLoc = &s;
+            if (s.formID == 0x000525A1) gridLoc = &s;
+        }
+        record("LSCR LNAM locations total 457", locCount == 457,
+               std::to_string(locCount));
+        record("LSCR 0x552C8 cell / 0x525A1 grid+cell",
+               cellLoc && cellLoc->locations.size() == 1 &&
+               cellLoc->locations[0].cellFormID == 0x00010349 &&
+               cellLoc->locations[0].worldspaceFormID == 0 &&
+               gridLoc && gridLoc->locations.size() == 2 &&
+               gridLoc->locations[0].cellFormID == 0 &&
+               gridLoc->locations[0].worldspaceFormID == 0x00009F18 &&
+               gridLoc->locations[0].gridX == -16 &&
+               gridLoc->locations[0].gridY == -1 &&
+               gridLoc->locations[1].cellFormID == 0x00010336 &&
+               gridLoc->locations[1].worldspaceFormID == 0,
+               cellLoc ? std::to_string(cellLoc->locations.size()) : "missing");
+
+        const auto& shaders = esm.getEffectShaders();
+        record("EFSH count 102", shaders.size() == 102,
+               "got " + std::to_string(shaders.size()));
+        int size224 = 0, size96 = 0;
+        for (const auto& s : shaders) {
+            if (s.data.size() == 224) size224++;
+            if (s.data.size() == 96) size96++;
+        }
+        record("EFSH DATA sizes 224x100 / 96x2",
+               size224 == 100 && size96 == 2,
+               std::to_string(size224) + "/" + std::to_string(size96));
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();
