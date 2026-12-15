@@ -37,10 +37,13 @@ using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
 using oblivion::RaceData;
 using oblivion::ReferenceData;
+using oblivion::RegionData;
 using oblivion::SigilStoneData;
 using oblivion::SoulGemData;
 using oblivion::SpellData;
+using oblivion::TerrainData;
 using oblivion::WeaponData;
+using oblivion::WorldData;
 
 namespace {
 
@@ -1283,6 +1286,112 @@ bool EsmLayoutTests::runAllTests() {
                creaRef != nullptr && creaRef->baseFormID == 0x0001E798 &&
                creaRef->refType == 2,
                npcRef ? std::to_string(npcRef->baseFormID) : "missing");
+    }
+
+    // WRLD (84 records, uncompressed): DATA 1B flags, NAM0/NAM9 2x f32 bounds,
+    // CNAM/NAM2/SNAM/ICON, MNAM 16B map data, WNAM parent.
+    {
+        const auto& worlds = esm.getWorlds();
+        record("WRLD count 84", worlds.size() == 84,
+               "got " + std::to_string(worlds.size()));
+        const WorldData* tamriel = nullptr;
+        const WorldData* sew = nullptr;
+        for (const auto& w : worlds) {
+            if (w.formID == 0x0000003C) tamriel = &w;
+            if (w.formID == 0x00009F18) sew = &w;
+        }
+        record("WRLD 0x3C Tamriel found", tamriel != nullptr);
+        if (tamriel) {
+            record("WRLD Tamriel DATA/NAM0/NAM9/NAM2/ICON/MNAM",
+                   tamriel->flags == 0x00 &&
+                   tamriel->minX == -262144 && tamriel->minY == -282624 &&
+                   tamriel->maxX == 286720 && tamriel->maxY == 245760 &&
+                   tamriel->waterFormID == 0x00000018 &&
+                   tamriel->climateFormID == 0 &&
+                   tamriel->parentWorldspaceFormID == 0 &&
+                   tamriel->mapImagePath == "Menus\\Map\\world\\Cyrodiil_Resized.dds" &&
+                   tamriel->hasMapData &&
+                   tamriel->mapWidth == 2055 && tamriel->mapHeight == 1830 &&
+                   tamriel->mapNorthwestX == -59 && tamriel->mapNorthwestY == 47 &&
+                   tamriel->mapSoutheastX == 59 && tamriel->mapSoutheastY == -58,
+                   std::to_string(tamriel->mapWidth));
+        }
+        record("WRLD 0x9F18 SEWorld found", sew != nullptr);
+        if (sew) {
+            record("WRLD SEWorld MNAM",
+                   sew->flags == 0x00 && sew->hasMapData &&
+                   sew->mapWidth == 1024 && sew->mapHeight == 1024 &&
+                   sew->mapNorthwestX == -32 && sew->mapNorthwestY == 33 &&
+                   sew->mapSoutheastX == 31 && sew->mapSoutheastY == -29,
+                   std::to_string(sew->mapWidth));
+        }
+    }
+
+    // REGN (211 records, uncompressed): RCLR 4B scalar map color, RDAT entries
+    // with RDWT/RDOT/RDGS arrays packed in single subrecords.
+    {
+        const auto& regions = esm.getRegions();
+        record("REGN count 211", regions.size() == 211,
+               "got " + std::to_string(regions.size()));
+        size_t weatherCount = 0, entryCount = 0, objectCount = 0, grassCount = 0;
+        const RegionData* south = nullptr;
+        for (const auto& r : regions) {
+            weatherCount += r.weathers.size();
+            entryCount += r.entries.size();
+            for (const auto& e : r.entries) {
+                objectCount += e.objectFormIDs.size();
+                grassCount += e.grassFormIDs.size();
+            }
+            if (r.formID == 0x00078FD6) south = &r;
+        }
+        record("REGN arrays: RDAT 372 / RDWT 262 / RDOT 3506 / RDGS 4",
+               entryCount == 372 && weatherCount == 262 &&
+               objectCount == 3506 && grassCount == 4,
+               std::to_string(weatherCount));
+        record("REGN 0x00078FD6 found", south != nullptr);
+        if (south) {
+            record("REGN 0x00078FD6 RCLR/WNAM/RDAT/RDWT",
+                   south->mapColor == 0x00008000 &&
+                   south->worldSpaceFormID == 0x00009F18 &&
+                   south->entries.size() == 1 &&
+                   south->entries[0].type == 3 &&
+                   south->entries[0].overrideFlag == 1 &&
+                   south->entries[0].priority == 70 &&
+                   south->weathers.size() == 4 &&
+                   south->weathers[0].weatherFormID == 0x00044F5A &&
+                   south->weathers[0].chance == 40 &&
+                   south->weathers[1].weatherFormID == 0x00077B28 &&
+                   south->weathers[1].chance == 20 &&
+                   south->weathers[2].weatherFormID == 0x00044F5C &&
+                   south->weathers[2].chance == 10 &&
+                   south->weathers[3].weatherFormID == 0x00044F5D &&
+                   south->weathers[3].chance == 10,
+                   std::to_string(south->weathers.size()));
+        }
+    }
+
+    // LAND (31823 records, 31083 compressed): DATA 4B flags, VHGT 1096B
+    // (float heightOffset + 33x33 s8 deltas + 3 pad).
+    {
+        const auto& terrains = esm.getTerrains();
+        record("LAND count 31823", terrains.size() == 31823,
+               "got " + std::to_string(terrains.size()));
+        size_t withHeights = 0;
+        const TerrainData* sample = nullptr;
+        for (const auto& t : terrains) {
+            if (t.hasHeights()) withHeights++;
+            if (t.formID == 0x00005FC6) sample = &t;
+        }
+        record("LAND VHGT 30789", withHeights == 30789,
+               std::to_string(withHeights));
+        record("LAND 0x00005FC6 (cell) found", sample != nullptr);
+        if (sample) {
+            record("LAND sample DATA/VHGT baseline",
+                   sample->dataFlags == 0x1f &&
+                   sample->heightOffset > 62.99f && sample->heightOffset < 63.01f &&
+                   sample->heightDeltas.size() == TerrainData::GRID * TerrainData::GRID,
+                   std::to_string(sample->dataFlags));
+        }
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

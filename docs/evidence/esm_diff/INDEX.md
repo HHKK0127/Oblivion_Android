@@ -42,9 +42,9 @@ CELL    | DATA flags 1B (bit0 interior), XCLC, XCLL 36B, XCLW/XCWT, XCMT/XCCM/XO
 REFR    | NAME 4B, DATA 24B (pos xyz + rot xyz), XSCL, XTEL 28B, cell/refType | 残り約 20 サブレコード (XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL) | - | DATA 座標照合 (§7) | REFR.md
 ACHR    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XMRC/XHRS 等 (記録のみ)                          | -                                | (REFR と同様) | REFR.md
 ACRE    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XOWN/XSCL 等 (記録のみ)                         | -                                | (REFR と同様) | REFR.md
-WRLD    | (未着手)                                          | -                                                        | -                                | -          | WRLD.md
-REGN    | (未着手)                                          | -                                                        | -                                | -          | REGN.md
-LAND    | (未着手)                                          | -                                                        | -                                | -          | LAND.md
+WRLD    | DATA flags 1B, NAM0/NAM9 bounds f32, WNAM/CNAM/NAM2/SNAM, ICON map path, MNAM 16B | OFST (可変長オフセット表; 保持しない)                     | -                                | -          | WRLD.md
+REGN    | RCLR mapColor, WNAM, ICON, RDAT entries, RDWT/RDOT/RDGS 配列展開 | RPLI/RPLD 点列, RDSD サウンド, RDOT 残り48B              | -                                | -          | REGN.md
+LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/VCLR は保持しない(既存方針)                        | -                                | -          | LAND.md
 ```
 
 ## 未実装バックログ（tsumugi #284）
@@ -74,5 +74,4 @@ LAND    | (未着手)                                          | -              
 
 ## 未着手レコード
 
-- 周辺: `WRLD` → `REGN` → `LAND`（LAND は VHGT 33×33 を全保持せずオフセットと基準高さのみ）。
 - 後半: `QUST` / `DIAL` / `INFO`。

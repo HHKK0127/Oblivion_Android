@@ -452,14 +452,34 @@ struct WorldData {
     uint32_t formID = 0;
     std::string editorID;
     std::string fullName;
-    glm::vec2 worldOffset{0.0f, 0.0f};   // Cell grid offset (from DATA)
-    int32_t minX = 0, minY = 0;           // Bounds
-    int32_t maxX = 0, maxY = 0;
+    // 2026-12-16 probe (WRLD 84 records, uncompressed):
+    //   DATA 1 B flags (bit0 small world, bit1 can't fast travel, bit2
+    //     Oblivion worldspace, bit4 no LOD water; all 84 are 1 B).
+    //   NAM0/NAM9 8 B each = two f32 bounds (min/max), NOT i32 (all coords
+    //     in the corpus are integral, so they are stored as int32_t below).
+    //   CNAM climate FormID (27), NAM2 water FormID (54), SNAM music u32 (39),
+    //     ICON map image path (5), MNAM 16 B map data (54).
+    //   OFST (world offset data, variable size up to 70200 B on Tamriel) is
+    //     recorded in WRLD.md but not retained (no consumer, large payload).
+    uint8_t flags = 0;
+    int32_t minX = 0, minY = 0;           // NAM0 (two f32 in the file)
+    int32_t maxX = 0, maxY = 0;           // NAM9 (two f32 in the file)
     // Parent worldspace FormID (classic Oblivion uses WNAM as the parent
     // worldspace reference, e.g. Bruma -> WNAM=0x3C Tamriel). It is NOT a
     // WATR water color reference and carries no water height, so the engine
     // does not derive default-water surfaces from it.
     uint32_t parentWorldspaceFormID = 0;
+    uint32_t climateFormID = 0;
+    uint32_t waterFormID = 0;
+    uint32_t music = 0;
+    std::string mapImagePath;
+    bool hasMapData = false;
+    uint32_t mapWidth = 0;
+    uint32_t mapHeight = 0;
+    int16_t mapNorthwestX = 0;
+    int16_t mapNorthwestY = 0;
+    int16_t mapSoutheastX = 0;
+    int16_t mapSoutheastY = 0;
     // Reserved: Oblivion WRLD records carry no WHGT/water height subrecord,
     // so no default-water plane is derived. Kept at zero intentionally.
 };
@@ -761,14 +781,41 @@ struct RegionData {
     uint32_t formID = 0;
     std::string editorID;
     std::string fullName;
+    // 2026-12-16 probe (REGN 211 records, uncompressed): RCLR is a 4 B map
+    // color on all 211 records (not a FormID array). ICON canopy shadow path
+    // appears once. WNAM containing worldspace (210). RPLI 4 B + RPLD
+    // variable point list (379 records) are recorded but not decoded.
     uint32_t mapColor = 0;
     uint32_t worldSpaceFormID = 0;
-    // Weather types for this region
+    std::string iconPath;
+    // Weather types for this region (flattened across all type-3 RDAT entries).
+    // RDWT is an array of 8 B (weatherFormID u32, chance u32) entries inside a
+    // single subrecord; 57 subrecords expand to 262 weather entries.
     struct RegionWeather {
         uint32_t weatherFormID = 0;
         uint32_t chance = 0;
     };
     std::vector<RegionWeather> weathers;
+    // Each RDAT (8 B: type u32, override u8, priority u8, unused 2) opens a
+    // typed entry that owns the following subrecords until the next RDAT:
+    //   2 Objects: RDOT array of 52 B object structs (71 subrecords,
+    //              3506 entries; only Object FormID is kept)
+    //   3 Weather: RDWT array of 8 B pairs (262 entries)
+    //   4 Map:     RDMP map name zstring
+    //   5 Land:    ICON path (1 record)
+    //   6 Grass:   RDGS array of 8 B (grassFormID u32 + unused 4; 4 entries)
+    //   7 Sound:   RDMD music type u32 + RDSD sound data (not decoded)
+    struct RegionDataEntry {
+        uint32_t type = 0;
+        uint8_t overrideFlag = 0;
+        uint8_t priority = 0;
+        uint32_t musicType = 0;
+        std::string mapName;
+        std::vector<uint32_t> objectFormIDs;
+        std::vector<RegionWeather> weathers;
+        std::vector<uint32_t> grassFormIDs;
+    };
+    std::vector<RegionDataEntry> entries;
 };
 
 /// Static (STAT) data
@@ -1033,6 +1080,11 @@ struct TerrainData {
         // by their own FormID, so this comes from the enclosing cell-children
         // GRUP label.
         uint32_t formID = 0;
+        // LAND DATA (4 B u32 flags; probe 2026-12-16: 31823/31823 are 4 B,
+        // bit0 height/normals, bit1 vertex colours, bit2 layers, bit3 unknown,
+        // bit4 auto-calc normals; bit10 'Ignored'). Shipped values are e.g.
+        // 0x1F (13111), 0x1D (7974), 0x19 (8568).
+        uint32_t dataFlags = 0;
         // VHGT is retained in its raw form: 33x33 signed byte gradients plus the
         // cell's float base height. An absolute height is the cumulative sum of
         // the gradients, so the raw payload is lossless and four times smaller

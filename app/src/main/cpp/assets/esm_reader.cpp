@@ -1160,6 +1160,11 @@ void ESMFile::decodeTerrain(const ESMRecord& rec) {
     // reachable through the enclosing cell-children GRUP label.
     terrain.formID = rec.parentFormID != 0 ? rec.parentFormID : rec.formID;
 
+    // DATA: 4 B flags (2026-12-16 probe: 31823/31823 are 4 B).
+    if (const auto* data = rec.findSubRecord("DATA"); data && data->size() >= 4) {
+        terrain.dataFlags = readU32(data->data.data());
+    }
+
     const auto* vhgt = rec.findSubRecord("VHGT");
     if (vhgt && vhgt->size() >= 4 + 1089) {
         const uint8_t* ptr = vhgt->data.data();
@@ -1241,20 +1246,24 @@ void ESMFile::decodeWorld(const ESMRecord& rec) {
     world.editorID = rec.getString("EDID");
     world.fullName = rec.getString("FULL");
 
-    // DATA subrecord: 2 floats (offsetX, offsetY) + 4 bytes (minX, minY, maxX, maxY)
+    // DATA subrecord: 1 byte flags (probe: all 84 WRLD in Oblivion.esm).
     auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 16) {
-        world.worldOffset.x = readF32(data->data.data());
-        world.worldOffset.y = readF32(data->data.data() + 4);
-        world.minX = readI32(data->data.data() + 8);
-        world.minY = readI32(data->data.data() + 12);
+    if (data && data->size() >= 1) {
+        world.flags = data->data[0];
     }
 
-    // NAM0 subrecord: max bounds (maxX, maxY)
+    // NAM0 / NAM9: 8 bytes each = two f32 bounds (south-west / north-east).
+    // The shipped corpus stores integral game-unit values, so they are
+    // converted to int32_t for WorldData/world_data_loader.
     auto* nam0 = rec.findSubRecord("NAM0");
     if (nam0 && nam0->size() >= 8) {
-        world.maxX = readI32(nam0->data.data());
-        world.maxY = readI32(nam0->data.data() + 4);
+        world.minX = static_cast<int32_t>(readF32(nam0->data.data()));
+        world.minY = static_cast<int32_t>(readF32(nam0->data.data() + 4));
+    }
+    auto* nam9 = rec.findSubRecord("NAM9");
+    if (nam9 && nam9->size() >= 8) {
+        world.maxX = static_cast<int32_t>(readF32(nam9->data.data()));
+        world.maxY = static_cast<int32_t>(readF32(nam9->data.data() + 4));
     }
 
     // WNAM subrecord: parent worldspace FormID, NOT a WATR water reference.
@@ -1267,6 +1276,30 @@ void ESMFile::decodeWorld(const ESMRecord& rec) {
         world.parentWorldspaceFormID = readU32(wnam->data.data());
     }
 
+    world.climateFormID = rec.getFormID("CNAM");
+    world.waterFormID = rec.getFormID("NAM2");
+    if (auto* snam = rec.findSubRecord("SNAM"); snam && snam->size() >= 4) {
+        world.music = readU32(snam->data.data());
+    }
+    world.mapImagePath = rec.getString("ICON");
+
+    // MNAM (16 B, 54 records): map data. Observed layout: width u32,
+    // height u32, then NW/SE cell coordinates as four i16 (Tamriel:
+    // 2055 x 1830, NW(-59,47), SE(59,-58); SEWorld: 1024 x 1024, NW(-32,33),
+    // SE(31,-29)). Stored without semantic use; no consumer yet.
+    auto* mnam = rec.findSubRecord("MNAM");
+    if (mnam && mnam->size() >= 16) {
+        const uint8_t* p = mnam->data.data();
+        world.hasMapData = true;
+        world.mapWidth = readU32(p);
+        world.mapHeight = readU32(p + 4);
+        world.mapNorthwestX = static_cast<int16_t>(readU16(p + 8));
+        world.mapNorthwestY = static_cast<int16_t>(readU16(p + 10));
+        world.mapSoutheastX = static_cast<int16_t>(readU16(p + 12));
+        world.mapSoutheastY = static_cast<int16_t>(readU16(p + 14));
+    }
+
+    // OFST (world offset data; variable size, Tamriel 70200 B) is not read.
     m_worlds.push_back(std::move(world));
 }
 
@@ -1775,27 +1808,60 @@ void ESMFile::decodeRegion(const ESMRecord& rec) {
     regn.editorID = rec.getString("EDID");
     regn.fullName = rec.getString("FULL");
 
-    // RCLR subrecord: map color (4 bytes)
+    // RCLR subrecord: map color (4 bytes; scalar on all 211 records).
     auto* rclr = rec.findSubRecord("RCLR");
     if (rclr && rclr->size() >= 4) {
-        std::memcpy(&regn.mapColor, rclr->data.data(), 4);
+        regn.mapColor = readU32(rclr->data.data());
     }
 
     // WNAM subrecord: world space formID
     auto* wnam = rec.findSubRecord("WNAM");
     if (wnam && wnam->size() >= 4) {
-        std::memcpy(&regn.worldSpaceFormID, wnam->data.data(), 4);
+        regn.worldSpaceFormID = readU32(wnam->data.data());
     }
+    regn.iconPath = rec.getString("ICON");
 
-    // Weather entries (RDWT subrecords)
-    for (size_t i = 0; i < rec.subRecords.size(); i++) {
-        const auto& sub = rec.subRecords[i];
-        if (std::memcmp(sub.tag, "RDWT", 4) == 0 && sub.size() >= 8) {
-            RegionData::RegionWeather weather;
-            std::memcpy(&weather.weatherFormID, sub.data.data(), 4);
-            std::memcpy(&weather.chance, sub.data.data() + 4, 4);
-            regn.weathers.push_back(weather);
+    // RDAT opens a typed region data entry that owns the following subrecords
+    // until the next RDAT. RDWT/RDOT/RDGS are arrays packed inside a single
+    // subrecord, so every stride-sized element is decoded.
+    RegionData::RegionDataEntry* current = nullptr;
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "RDAT", 4) == 0 && sub.size() >= 8) {
+            RegionData::RegionDataEntry entry;
+            entry.type = readU32(sub.data.data());
+            entry.overrideFlag = sub.data[4];
+            entry.priority = sub.data[5];
+            regn.entries.push_back(std::move(entry));
+            current = &regn.entries.back();
+        } else if (current == nullptr) {
+            continue;
+        } else if (std::memcmp(sub.tag, "RDWT", 4) == 0) {
+            for (size_t o = 0; o + 8 <= sub.size(); o += 8) {
+                RegionData::RegionWeather weather;
+                weather.weatherFormID = readU32(sub.data.data() + o);
+                weather.chance = readU32(sub.data.data() + o + 4);
+                current->weathers.push_back(weather);
+                regn.weathers.push_back(weather);
+            }
+        } else if (std::memcmp(sub.tag, "RDOT", 4) == 0) {
+            // RDOT: array of 52 B object structs; first u32 is the object
+            // FormID (FLOR/LTEX/STAT/TREE).
+            for (size_t o = 0; o + 52 <= sub.size(); o += 52) {
+                current->objectFormIDs.push_back(readU32(sub.data.data() + o));
+            }
+        } else if (std::memcmp(sub.tag, "RDGS", 4) == 0) {
+            // RDGS: array of 8 B (grass FormID u32 + unused 4).
+            for (size_t o = 0; o + 8 <= sub.size(); o += 8) {
+                current->grassFormIDs.push_back(readU32(sub.data.data() + o));
+            }
+        } else if (std::memcmp(sub.tag, "RDMD", 4) == 0 && sub.size() >= 4) {
+            current->musicType = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "RDMP", 4) == 0) {
+            size_t len = sub.size();
+            while (len > 0 && sub.data[len - 1] == 0) len--;
+            current->mapName.assign(reinterpret_cast<const char*>(sub.data.data()), len);
         }
+        // RDSD (sound data) and the RPLI/RPLD point list are recorded only.
     }
 
     m_regions.push_back(std::move(regn));
