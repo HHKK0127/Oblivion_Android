@@ -2187,6 +2187,8 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         alch.editorID = rec.getString("EDID");
         alch.fullName = rec.getString("FULL");
         alch.modelPath = rec.getString("MODL");
+        alch.iconPath = rec.getString("ICON");
+        alch.scriptFormID = rec.getFormID("SCRI");
 
         // DATA: weight only (4 bytes float). Value lives in ENIT.
         auto* data = rec.findSubRecord("DATA");
@@ -2196,6 +2198,24 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         auto* enit = rec.findSubRecord("ENIT");
         if (enit && enit->size() >= 4) {
             alch.value = readU32(enit->data.data());
+        }
+        if (enit && enit->size() >= 5) {
+            alch.enitFlags = enit->data[4];
+        }
+
+        // SCIT (script effect): at most one per record (9/253).
+        for (const auto& sub : rec.subRecords) {
+            if (std::memcmp(sub.tag, "SCIT", 4) == 0) {
+                alch.hasScriptEffect = true;
+                if (sub.size() >= 4) std::memcpy(&alch.scriptEffectFormID, sub.data.data(), 4);
+                if (sub.size() >= 8) alch.scriptEffectSchool = readU32(sub.data.data() + 4);
+                if (sub.size() >= 12) {
+                    alch.scriptEffectCode =
+                        std::string(reinterpret_cast<const char*>(sub.data.data() + 8), 4);
+                }
+                if (sub.size() >= 13) alch.scriptEffectHostile = sub.data[12];
+                break;
+            }
         }
 
         // Effects use EFID + EFIT pairs (same as SPEL). EFID holds the
@@ -2212,6 +2232,7 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                     alch.effectMagnitudes.push_back(readFloatOrInt(efit.data.data() + 4));
                     alch.effectAreas.push_back(readU32(efit.data.data() + 8));
                     alch.effectDurations.push_back(readU32(efit.data.data() + 12));
+                    alch.effectActorValues.push_back(readU32(efit.data.data() + 20));
                 }
             }
         }

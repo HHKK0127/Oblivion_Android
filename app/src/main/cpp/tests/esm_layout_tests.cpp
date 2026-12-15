@@ -16,6 +16,7 @@
 #include <iterator>
 
 using oblivion::ActivatorData;
+using oblivion::AlchemyData;
 using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ContainerData;
@@ -358,6 +359,48 @@ bool EsmLayoutTests::runAllTests() {
                    scripted->scriptEffectCode == "COHU" &&
                    scripted->scriptEffectHostile == 1,
                    scripted->scriptEffectCode);
+        }
+    }
+
+    // ALCH: DATA 4 B float weight; ENIT 8 B; ICON/SCRI/SCIT; EFIT actorValue.
+    {
+        record("ALCH count 253", esm.getAlchemy().size() == 253,
+               "got " + std::to_string(esm.getAlchemy().size()));
+        const AlchemyData* mead = nullptr;
+        const AlchemyData* poison = nullptr;
+        for (const auto& cand : esm.getAlchemy()) {
+            if (cand.formID == 0x0007FC0F) mead = &cand;
+            if (cand.formID == 0x00013205) poison = &cand;
+        }
+        record("ALCH 0x0007FC0F found", mead != nullptr);
+        if (mead) {
+            record("ALCH weight at DATA+0", mead->weight > 0.99f && mead->weight < 1.01f,
+                   std::to_string(mead->weight));
+            record("ALCH ENIT value at +0", mead->value == 2,
+                   std::to_string(mead->value));
+            record("ALCH ENIT flags u8 at +4", mead->enitFlags == 3,
+                   std::to_string(mead->enitFlags));
+            record("ALCH ICON", mead->iconPath == "Clutter\\IconBeer.dds",
+                   mead->iconPath);
+            record("ALCH SCRI", mead->scriptFormID == 0x00042BF5,
+                   std::to_string(mead->scriptFormID));
+            record("ALCH 3 effects + actorValue", mead->effectCodes.size() == 3 &&
+                   mead->effectActorValues.size() == 3 &&
+                   mead->effectCodes[0] == "DRAT" &&
+                   mead->effectActorValues[0] == 1,
+                   std::to_string(mead->effectActorValues.empty()
+                                      ? 0 : mead->effectActorValues[0]));
+        }
+        record("ALCH 0x00013205 found", poison != nullptr);
+        if (poison) {
+            record("ALCH SCIT script FormID",
+                   poison->hasScriptEffect && poison->scriptEffectFormID == 0x0001337A,
+                   std::to_string(poison->scriptEffectFormID));
+            record("ALCH SCIT school/code/hostile",
+                   poison->scriptEffectSchool == 2 &&
+                   poison->scriptEffectCode == "STRP" &&
+                   poison->scriptEffectHostile == 1,
+                   poison->scriptEffectCode);
         }
     }
 
