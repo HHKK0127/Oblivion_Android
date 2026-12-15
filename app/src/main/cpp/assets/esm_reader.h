@@ -847,6 +847,7 @@ struct RaceData {
     // PNAM/UNAM (4 B float each): FaceGen main/face clamp (each 7/15 records;
     // xEdit marks them required but 8/15 shipped races lack them).
     float facegenMainClamp = 0.0f;
+    float facegenFaceClamp = 0.0f;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;

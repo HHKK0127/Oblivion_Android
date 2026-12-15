@@ -964,6 +964,9 @@ bool EsmLayoutTests::runAllTests() {
             record("RACE Breton PNAM clamp",
                    breton->facegenMainClamp > 4.99f && breton->facegenMainClamp < 5.01f,
                    std::to_string(breton->facegenMainClamp));
+            record("RACE Breton UNAM clamp",
+                   breton->facegenFaceClamp > 2.99f && breton->facegenFaceClamp < 3.01f,
+                   std::to_string(breton->facegenFaceClamp));
         }
         record("RACE 0x000223C8 WoodElf found", woodElf != nullptr);
         if (woodElf) {

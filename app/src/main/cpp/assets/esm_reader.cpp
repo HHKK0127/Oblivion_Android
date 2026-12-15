@@ -2056,6 +2056,11 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
         race.facegenMainClamp = readF32(pnam->data.data());
     }
 
+    // UNAM (4 B float): FaceGen face clamp (7/15 records).
+    if (auto* unam = rec.findSubRecord("UNAM"); unam && unam->size() >= 4) {
+        race.facegenFaceClamp = readF32(unam->data.data());
+    }
+
     // DATA subrecord (36 bytes): byte0..13 = 7 x (int8 skill AV index, int8
     // bonus) with AV 0x0C..0x20 (Armorer..Speechcraft) and 0xFF = unused slot;
     // byte14..15 reserved; byte16..31 = 4 floats (male/female height/weight);

@@ -63,6 +63,7 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
   実装済み（実 ESM pin: Imperial=13）。
 - PNAM/UNAM: 未実装 → facegenMainClamp / facegenFaceClamp (f32) を追加。xEdit の required と実データ 7/15 の食い違いは記録のみ。
   PNAM 実装済み（実 ESM pin: Breton=5.0）。
+  UNAM 実装済み（実 ESM pin: Breton=3.0）。
 - DATA +16..31: 未実装 → maleHeight/femaleHeight/maleWeight/femaleWeight を追加（消費なし）。
 - MNAM/FNAM モデルパス扱い: 実体は 0B マーカーで、現行は先頭 2 個の MODL へ fallback している。
   `npc_manager.cpp:284` が NPC メッシュ解決に使うため、変更は実機確認（#003 とまとめる）まで保留。
