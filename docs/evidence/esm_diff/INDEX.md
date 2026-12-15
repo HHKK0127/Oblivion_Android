@@ -1,0 +1,78 @@
+# ESM レコード差分 棚卸し INDEX（2026-12-16 作成）
+
+各 `<TAG>.md` の「実装済み / 未実装 / 判別不能 / 実機未確認」を 1 行に集約する。
+新しいレコードを掃討したら、同じ表の末尾へ追記する。
+未実装の一覧と優先度は tsumugi **#284**（ESM バックログ）を参照。
+
+判定語彙:
+- 実装済み: 実 ESM + xEdit/UESP で型・オフセットを確認し、`esm_reader` に反映済み。
+- 未実装: フィールド自体を読んでいない（または struct に持っていない）。
+- 判別不能: xEdit と UESP が食い違い、実 ESM でも決め手が無い（原則 `#279` に記録）。
+- 実機未確認: 実装したが実機で挙動を確認していない（device queue 待ち）。
+
+```text
+TAG     | 実装済み (主要)                                  | 未実装 (残)                                              | 判別不能                         | 実機未確認 | 証拠
+--------+--------------------------------------------------+----------------------------------------------------------+----------------------------------+------------+------------------
+WEAP    | DATA 30B (type/speed/reach/ignores/value/health/ | SCRI/ENAM/ANAM/ICON/MODT (未接続)、speed/reach/ignores を  | -                                | -          | WEAP.md
+        | weight/damage)                                   | struct に保持しない (#236/#245 側)                       |                                  |            |
+CONT    | DATA/CNTO/FULL/EDID/MODL/MODB/MODT               | -                                                        | -                                | -          | CONT.md
+CLAS    | attrs/skills/flags/services/teaches/max, DATA48/52| -                                                        | flags u8 vs u32 (全0パディング)   | -          | CLAS.md / 02_probe_verdicts.md
+SPEL    | SPIT type/cost/level/flags, EFIT 24B, SCIT 4/12/16| -                                                        | SPIT cost 高バイト異常 2 件       | -          | SPEL.md / 02_probe_verdicts.md
+BOOK    | DATA 10B, ICON/SCRI/ENAM/ANAM                    | MODT (消費側未接続)                                       | -                                | -          | BOOK.md
+ACTI    | EDID/FULL/MODL/SCRI/SNAM (50/1252)               | MODB/MODT (記録のみ)                                     | -                                | -          | ACTI.md
+INGR    | DATA 4B weight, EFIT (actorValue@20), ICON/SCRI/SCIT | EFIT type@16                                            | ENIT Value 符号 (全非負)          | -          | INGR.md
+ALCH    | DATA 4B weight, ENIT flags u8/Value, EFIT (actorValue), ICON/SCRI/SCIT | EFIT type@16                                            | ENIT Value 符号 (全非負)          | -          | ALCH.md
+MISC    | DATA 8B (value/weight), ICON/SCRI                | -                                                        | DATA ActorValue/Group union 分岐  | -          | MISC.md / 02_probe_verdicts.md
+CLOT    | DATA 8B, BMDT 3B, ENAM/ANAM/SCRI                 | MODL/MODB/MODT/ICON (既存未接続)                         | -                                | -          | CLOT.md
+APPA    | DATA 13B (type/value/weight/quality), ICON/SCRI  | -                                                        | -                                | -          | APPA.md
+LIGH    | DATA 共通16B + 32B (falloff/fov/value/weight), FNAM/SNAM/SCRI | 24B 末尾 8B は読まない (確定まで)                        | 24B 末尾 8B (xEdit vs UESP)      | -          | LIGH.md
+DOOR    | DATA/NAME/MODL/FULL/BNAM/TNAM/SCRI/SNAM/ANAM/FNAM| MODB/MODT                                                | -                                | -          | DOOR.md
+FLOR    | EDID/FULL/MODL/PFIG/PFPC/INGR/CNTO               | -                                                        | -                                | -          | FLOR.md
+AMMO    | DATA 18B (speed/flags u8/value/weight/damage), ENAM/ANAM/ICON | SCRI (実コーパス 0 件)                                  | -                                | -          | AMMO.md
+KEYM    | DATA 8B, SCRI                                    | -                                                        | Value 符号 (全件 0)               | -          | KEYM.md
+SLGM    | DATA 8B, SOUL, SLCP, SCRI, ICON                  | -                                                        | -                                | -          | SLGM.md
+SGST    | DATA 9B (uses/value/weight), EFID/EFIT, ICON     | SCIT/SCRI (実コーパス 0 件)                              | -                                | -          | SGST.md
+ENCH    | ENIT flags u8/type/value, SCIT 40 件             | -                                                        | -                                | -          | ENCH.md
+MGEF    | DATA 36B/64B (flags@0 修正), ESCE, 任意 7 フィールド | -                                                        | assoc@8 の av<=200 境界 (RE #282) | -          | MGEF.md
+RACE    | DATA boosts/flags/体格4floats, ATTR, SPLO/HNAM/ENAM, VNAM/DNAM/CNAM/PNAM/UNAM | XNAM faction (34件 8B), FaceGen blobs FGGS/FGGA/FGTS, INDX+MODL+MODB+ICON body/face part, SNAM 2B, MNAM/FNAM fallback 保留, startingHealth (#016 段2) | PNAM/UNAM required 欠落 8件      | MNAM/FNAM (#003) | RACE.md
+NPC_    | ACBS (level s16@10含む), AIDT, DATA 33B, CNAM/RNAM/SNAM先頭, INAM/SCRI/SPLO/HNAM/LNAM/ENAM/HCLR/ZNAM/FNAM | FaceGen FGGS/FGGA/FGTS, KFFZ, 複数 SNAM (先頭のみ), PC level offset 負値の実解決, NAM0/NAM1 | -                                | 体力/level clamp/商人 gold (§6) | NPC_.md / NPC_class.md
+CREA    | ACBS, AIDT, DATA 20B, RNAM/Attack reach, ZNAM/TNAM/BNAM/WNAM/CSCR/SCRI/INAM/SPLO | NIFZ/NIFT/MOD*, CSDT/CSDC/CSDI sound types, KFFZ, 複数 SNAM, NAM0/NAM1, PC level offset 負値 | -                                | 体力/level clamp/商人 gold (§6) | CREA.md
+PACK    | PKDT 8B/4B, PLDT/PTDT 12B, PSDT (month/dayOfWeek/date/time/duration), CTDA 6172 | CTDT 20B (18件, 旧条件形式)                              | -                                | AI 移動 (§7) | PACK.md
+CELL    | DATA flags 1B (bit0 interior), XCLC, XCLL 36B, XCLW/XCWT, XCMT/XCCM/XOWN/XGLB/XRNK/XCLR | - (色のバイト順正規化は未実施)                          | DATA bit0 は xEdit 採用 (UESP食い違い記録) | 屋外セル配置 (§7) | CELL.md
+REFR    | NAME 4B, DATA 24B (pos xyz + rot xyz), XSCL, XTEL 28B, cell/refType | 残り約 20 サブレコード (XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL) | - | DATA 座標照合 (§7) | REFR.md
+ACHR    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XMRC/XHRS 等 (記録のみ)                          | -                                | (REFR と同様) | REFR.md
+ACRE    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XOWN/XSCL 等 (記録のみ)                         | -                                | (REFR と同様) | REFR.md
+WRLD    | (未着手)                                          | -                                                        | -                                | -          | WRLD.md
+REGN    | (未着手)                                          | -                                                        | -                                | -          | REGN.md
+LAND    | (未着手)                                          | -                                                        | -                                | -          | LAND.md
+```
+
+## 未実装バックログ（tsumugi #284）
+
+高優先（挙動に効く / 消費側が近い）:
+1. NPC_/CREA の PC level offset 負値の実解決（現状 `NpcManager` は `max(1, level)` clamp）。
+2. CREA のモデル/サウンド列挙（NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI）と NPC_/CREA の複数 SNAM・FaceGen/KFFZ。
+3. RACE の MNAM/FNAM fallback 見直し（`npc_manager.cpp` のメッシュ解決、`#003` 実機確認と同時）と `startingHealth` caller（`#016` 段 2）。
+4. REFR/ACHR/ACRE の残り約 20 サブレコード（1M 件メモリと 45 分上限で保留したもの）。
+5. PACK CTDT 20B（18 件）と WEAP の ignores/speed/reach struct 保持。
+
+低優先・記録のみ:
+- RACE XNAM / INDX body part / SNAM 2B、ALCH/INGR EFIT type@16、SGST SCIT/SCRI（0 件）、
+  BOOK/DOOR/WEAP の MODT・DOOR MODB（消費側未接続）。
+
+## 判別不能（#279）
+
+- CLAS flags u8 vs u32（`+1..+3` 全 0）、MISC DATA union 分岐（0 件）、
+  INGR/ALCH/KEYM Value 符号（全非負 / 0）、LIGH 24B 末尾 8B（全 561 件 0）。
+- MGEF assoc@8 の `av <= 200` 境界は `#282`（lane:re）で RE 依頼中。
+
+## 実機未確認（device queue `2026-12-13_plan.md`）
+
+- §6: NPC_/CREA の体力（DATA health）、ACBS level の clamp、商人 gold。
+- §7: 屋外セル配置（原点固まり・地面埋没）、REFR `DATA` x/y/z とゲーム内位置の照合、PACK AI 移動。
+- 既存: `#003`（RACE MNAM/FNAM 変更とまとめる）、`#266`、`#264`、`#261.2.7`、`#259`、`#249`、`#269`、`#029`。
+
+## 未着手レコード
+
+- 周辺: `WRLD` → `REGN` → `LAND`（LAND は VHGT 33×33 を全保持せずオフセットと基準高さのみ）。
+- 後半: `QUST` / `DIAL` / `INFO`。
