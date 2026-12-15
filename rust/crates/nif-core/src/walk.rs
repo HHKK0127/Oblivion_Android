@@ -1968,6 +1968,11 @@ impl<'a> Walker<'a> {
             "bhkCapsuleShape" => {
                 self.skip(4 + 4 + 8 + 12 + 4 + 12 + 4);
             }
+            "bhkCylinderShape" => {
+                // nif.xml: byte[8] + Vector4 A + Vector4 B + float + byte[12]
+                // plus the bhkConvexShape Material (4) and Radius (4): 64 B.
+                self.skip(64);
+            }
             "bhkConvexVerticesShape" => {
                 self.skip(4 + 4 + 12 + 12); // Material, Radius, two properties
                 let num_vertices = self.u32();

@@ -146,6 +146,10 @@ pub enum ShapeType {
     /// bhkMultiSphereShape: the NiBound centers go to `vertices` and the
     /// largest NiBound radius to `radius`.
     MultiSphere = 9,
+    /// bhkCylinderShape (nif.xml): Vertex A/B go to `vertices[0..2]` and the
+    /// Cylinder Radius to `radius`. Synthetic-test only (#236): the corpus has
+    /// no bhkCylinderShape sample.
+    Cylinder = 10,
 }
 
 /// A decoded Havok shape. Which fields are populated depends on `shape_type`;
@@ -872,6 +876,7 @@ impl<'a> BlockReader<'a> {
             "bhkSphereShape",
             "bhkBoxShape",
             "bhkCapsuleShape",
+            "bhkCylinderShape",
             "bhkConvexVerticesShape",
             "bhkNiTriStripsShape",
             "bhkMoppBvTreeShape",
@@ -894,6 +899,7 @@ impl<'a> BlockReader<'a> {
             "bhkSphereShape" => self.read_sphere_shape(),
             "bhkBoxShape" => self.read_box_shape(),
             "bhkCapsuleShape" => self.read_capsule_shape(),
+            "bhkCylinderShape" => self.read_cylinder_shape(),
             "bhkConvexVerticesShape" => self.read_convex_vertices_shape(),
             "bhkNiTriStripsShape" => self.read_ni_tri_strips_shape(),
             "bhkMoppBvTreeShape" => self.read_mopp_bv_tree_shape(),
@@ -972,6 +978,39 @@ impl<'a> BlockReader<'a> {
             },
             radius,
             height: (dx * dx + dy * dy + dz * dz).sqrt(),
+            ..CollisionShape::default()
+        }
+    }
+
+    /// bhkCylinderShape (nif.xml, 64 B): Material | Radius (convex shell) |
+    /// Unused01[8] | Vertex A (hkVector4) | Vertex B (hkVector4) |
+    /// Cylinder Radius | Unused02[12]. Vertex A/B are kept in `vertices`, the
+    /// cylinder radius in `radius`, and the A-B distance in `height` (same
+    /// convention as the capsule). Synthetic-test only (#236).
+    fn read_cylinder_shape(&mut self) -> CollisionShape {
+        self.r.skip(4); // Material
+        self.r.f32(); // Radius (convex shell)
+        self.r.skip(8); // Unused 01
+        let vertex_a = self.hk_vector3();
+        let vertex_b = self.hk_vector3();
+        let cylinder_radius = self.r.f32();
+        self.r.skip(12); // Unused 02
+        if self.r.has_error() {
+            return CollisionShape::default();
+        }
+        let dx = vertex_b.x - vertex_a.x;
+        let dy = vertex_b.y - vertex_a.y;
+        let dz = vertex_b.z - vertex_a.z;
+        CollisionShape {
+            shape_type: ShapeType::Cylinder,
+            center: Vector3 {
+                x: (vertex_a.x + vertex_b.x) * 0.5,
+                y: (vertex_a.y + vertex_b.y) * 0.5,
+                z: (vertex_a.z + vertex_b.z) * 0.5,
+            },
+            radius: cylinder_radius,
+            height: (dx * dx + dy * dy + dz * dz).sqrt(),
+            vertices: vec![vertex_a, vertex_b],
             ..CollisionShape::default()
         }
     }

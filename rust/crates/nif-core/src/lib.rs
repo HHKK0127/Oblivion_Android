@@ -3673,4 +3673,53 @@ mod tests {
         );
         eprintln!("retail animation readers exercised {exercised} file(s)");
     }
+
+    /// bhkCylinderShape body (nif.xml, 64 B): Material | Radius | Unused01[8] |
+    /// Vertex A | Vertex B | Cylinder Radius | Unused02[12].
+    fn bhk_cylinder() -> Vec<u8> {
+        let mut body = Vec::new();
+        body.extend_from_slice(&0u32.to_le_bytes()); // Material
+        body.extend_from_slice(&0.05f32.to_le_bytes()); // Radius (shell)
+        body.extend_from_slice(&[0u8; 8]); // Unused 01
+        for value in [0.0f32, 0.0, 0.0, 1.0] {
+            body.extend_from_slice(&value.to_le_bytes()); // Vertex A
+        }
+        for value in [0.0f32, 0.0, 2.0, 1.0] {
+            body.extend_from_slice(&value.to_le_bytes()); // Vertex B
+        }
+        body.extend_from_slice(&0.5f32.to_le_bytes()); // Cylinder Radius
+        body.extend_from_slice(&[0u8; 12]); // Unused 02
+        body
+    }
+
+    #[test]
+    fn cylinder_shape_reads_the_nifxml_layout() {
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.5",
+            0x1400_0005,
+            11,
+            11,
+            &["NiNode", "bhkCylinderShape"],
+            &[0, 1],
+        );
+        let mut built = Built::with_header(header);
+        built.block(ninode_table("Scene"));
+        built.block(bhk_cylinder());
+        let (bytes, blocks) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(parser.block_body_offset(1), blocks[1].0);
+        assert_eq!(parser.block_body_end(1), blocks[1].1);
+        assert_eq!(blocks[1].1 - blocks[1].0, 64);
+
+        let (shape, complete) = parser.parse_shape().expect("the file carries a cylinder");
+        assert!(complete);
+        assert_eq!(shape.shape_type, ShapeType::Cylinder);
+        assert_eq!(shape.radius, 0.5);
+        assert_eq!(shape.height, 2.0);
+        assert_eq!(shape.center.z, 1.0);
+        assert_eq!(shape.vertices.len(), 2);
+        assert_eq!(shape.vertices[1].z, 2.0);
+    }
 }
