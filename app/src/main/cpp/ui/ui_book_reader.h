@@ -57,7 +57,14 @@ public:
 
     void update(float deltaTime) override;
     bool onTouchDown(float x, float y, int pointerId) override;
+    bool onTouchMove(float x, float y, float dx, float dy,
+                     int pointerId = 0) override;
     bool onTouchUp(float x, float y, int pointerId = 0) override;
+    // Original BookMenu tick 0x595da0: wheel steps = -trunc(input/120) written
+    // to vertical_scroll_marker.user9 (step 35 design px). Positive delta is
+    // Android AXIS_VSCROLL (wheel up), which scrolls toward the top.
+    void onScrollWheel(float delta);
+    void scrollByWheelSteps(int steps);
     void render() override;
 
     void setScreenSize(int w, int h) { screenWidth = w; screenHeight = h; }
@@ -67,6 +74,9 @@ public:
     const std::string& getBookTitle() const { return bookTitle; }
     int getPageCount() const { return static_cast<int>(pages.size()); }
     int getCurrentPage() const { return spread_; }
+    bool isScrollBook() const { return isScroll_; }
+    float getScrollValue() const { return scrollValue_; }
+    float getScrollMax() const { return scrollMax_; }
 
 private:
     TextRenderer* textRenderer = nullptr;
@@ -97,6 +107,15 @@ private:
     // BookMenu::Open sets from bit 1 (0x5960a5). While the parse is unavailable
     // the button is hidden, never shown for a book that cannot be taken.
     uint8_t bookFlags_ = 0;
+    // Scroll layout (BOOK DATA flags & 0x01, #261.008). The scroll background
+    // is 990x740 at ((960-740-148)/2)-25 = 11; text sits in book_scroll_window
+    // (x115 y156 w530 h623) at text x10, y = -bar.user7.
+    bool isScroll_ = false;
+    float scrollValue_ = 0.0f;   // book_scroll_bar.user7 (design px)
+    float scrollMax_ = 0.0f;     // max(0, text.height - 623 + 30)
+    bool scrollDragging_ = false;
+    float scrollDragStartY_ = 0.0f;
+    float scrollDragStartValue_ = 0.0f;
     // One gesture = one page turn: DOWN fires, UP clears, close clears. Without
     // this a second pointer DOWN (or a re-dispatched DOWN) turns two pages.
     bool touchDown_ = false;
@@ -142,6 +161,8 @@ private:
     void paginate(const std::string& body);
     void renderBody();
     void renderPageFooter();
+    void setScrollValue(float value, const char* source);
+    bool scrollBarHit(float x, float y, bool& onMarker) const;
 
     float getBodyTop() const;
     float menuScale() const;

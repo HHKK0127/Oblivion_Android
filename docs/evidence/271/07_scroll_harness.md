@@ -58,7 +58,48 @@ compare_wraplines.py : is_scroll を strip_markup より前に判定し、scroll
 - 合成入力 `<hr>` の自己検証（`Line A<hr>Line B<P>Line C<HR>Line D`）:
   - book: `Line A\nLine B\n\nLine C\nLine D`（5 行。`<hr>` は改行 1、`<p>` は空行 1）
   - scroll: `Line A\n\nLine B\n\nLine C\n\nLine D`（7 行。`<hr>` も `<p>` も空行 1）
-- `Oblivion.esm` の全 BOOK レコードを走査して `<hr` を含むものは **0 冊**。
-  したがって既存 35 冊の oracle 行数はこの分岐で変わらない（既存 3 冊ログでも
-  `--scroll-pending` あり failures=0 / なし failures=11 のまま）。
-- 分岐は将来 `<hr>` を含む scroll で book 側の sentinel を当てて行数が 1〜2 行ずつずれるのを防ぐ。
+- **訂正（2026-12-15）**: 初版は「ESM 全 BOOK に `<hr` は 0 冊」と書いたが、走査スクリプトが
+  DESC を `BOOK` タグで探すバグ（正しくは `DESC`）で 887 冊すべて未取得だった。さらに
+  大小無視で再走査すると:
+  - 23 冊 / 87 個（`<hr>` 51 + `<HR>` 36）。既存 `10_book_tag_parser.md` の 87 と一致。
+  - 内訳: `flags & 1 = 0`（book）22 冊 / 87 個 − 1 = 86 個、`flags & 1 = 1`（scroll）
+    1 冊 `0x00088936` に `<HR>` 1 個。35 冊のテスト集合には `<hr>` を含む本は無い。
+    `0x000C7B33` は `flags=0x00`（book）で `<hr>` 1 個（次節）。
+  - したがって scroll `<hr>` 分岐は vanilla では 1 冊で踏む（合成入力だけではない）。
+    合成入力 7 行は分岐の自己検証、実データは `0x00088936` で book 19 行 / scroll 20 行。
+
+## 5. `0x000C7B33` の 58 行 / pages=2（book）
+
+```text
+flags = 0x00 (book), tags: <p> 4 / <br> 9 / <hr> 1 / <font> 3 / </font> 1
+lines = 58 display rows = 15 logical lines (empty 8) + 43 wrap continuations
+  (oracle wrap at 510*1.25, mult 1.15; bodyChars 1068 一致)
+<hr> は 0x57881d で強制改ページ + 保留改行クリア（直前の <p> の改行 2 本も破棄）
+pages=2:
+  page1 = 16 display rows / 9 logical lines（空行 0,1,2,10,13,16 を含む）末尾 "3E 345"
+  page2 = 42 display rows / 6 logical lines（先頭は空行 25）
+15 logical * 35 = 525 <= 680 なので高さでは改ページしない。pages=2 は <hr> の
+強制改ページ 1 回だけ。58 は表示行（wrapline）の数で、19 行/頁の判定に使う
+論理行は 15。したがって「58 行で 2 ページは 19 行/頁と合わない」は、58 が表示行で
+あることで説明がつく（論理行 15 + <hr> の強制改ページ = 2 ページ）。
+
+wrapline 先頭 5 行（29_pages_log.txt）:
+  0  0   0    0.00
+  1  1   1    0.00
+  2  2   2    0.00
+  3  3  27  583.62   ("Given to me by the Chief")
+  4 28  48  475.81   ("of the Deep Ones. He")
+```
+
+## 6. scroll 14 冊の現行ログ（#261.008 実装前、apk_win9）
+
+`compare_wraplines.py /tmp/opencode/scroll14_log.txt --scroll-pending`:
+
+```text
+books=14 failures=0 provisional=0 bodyChars_mismatch=0 linecount_mismatch=0
+row_mismatch=0 width_mismatch=0 scroll=14 scroll_pending=on scroll_mismatch=12
+```
+
+- 14 冊すべて pages=1。scroll_mismatch=12 は 490 折りとの行数・行範囲のずれ
+  （12 冊で oracle490 が dev より 1〜8 行多い）。ずれなしは `0x0006B5D3` と `0x0003001B`。
+- `--scroll-pending` なしでは 12 冊のずれが failures に入る（実装後に外して 0 を確認する）。

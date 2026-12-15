@@ -355,6 +355,18 @@ Java_com_example_oblivion_GameRenderer_nativeOnTouchEvent(
     }
 }
 
+extern "C" JNIEXPORT void JNICALL
+Java_com_example_oblivion_GameRenderer_nativeOnScrollWheel(
+        [[maybe_unused]] JNIEnv* env,
+        [[maybe_unused]] jobject obj,
+        jlong handle,
+        jfloat delta) {
+    Renderer* renderer = reinterpret_cast<Renderer*>(handle);
+    if (renderer) {
+        renderer->onScrollWheel(delta);
+    }
+}
+
 // Set BSA data path from Java (e.g., external storage path)
 extern "C" JNIEXPORT void JNICALL
 Java_com_example_oblivion_GameRenderer_nativeSetDataPath(

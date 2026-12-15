@@ -65,6 +65,35 @@ constexpr float kBookButtonH = 44.0f;          // button_short <height>
 constexpr float kBookButtonTextScale = 0.8f;   // label scale used for draw+measure
 constexpr float kBookBgWidthXml = 1152.0f;     // book_background <width>
 constexpr float kBookBgHeightXml = 856.0f;     // book_background <height>
+// book_menu.xml 285..475 book_background_scroll (#261.008). All values are in
+// the same 1280x960 menu canvas as the book geometry.
+constexpr float kScrollPaperWidthXml = 990.0f;       // book_background_scroll <width>
+constexpr float kScrollPaperHeightXml = 740.0f;      // <height>
+constexpr float kScrollRollerHeightXml = 148.0f;     // book_scroll_roller <height> (:313)
+constexpr float kScrollRollerYXml = 739.0f;          // parent.height - 1
+constexpr float kScrollWindowX = 115.0f;             // book_scroll_window <x>
+constexpr float kScrollWindowY = 156.0f;             // book_scroll_window <y>
+constexpr float kScrollWindowWidthXml = 530.0f;      // BookMenu.user4 + 20
+constexpr float kScrollWindowHeightXml = 623.0f;     // roller.y - 116
+constexpr float kScrollTextX = 10.0f;                // book_scroll_text <x>
+constexpr float kScrollWrapWidthXml = 490.0f;        // BookMenu.user4 - 20
+constexpr float kScrollBarX = 562.0f;                // window.width + 32, inside window
+constexpr float kScrollBarY = 32.0f;                 // inside window
+constexpr float kScrollBarWidthXml = 20.0f;          // vertical_scroll.xml:7
+constexpr float kScrollBarHeightXml = 543.0f;        // window.height - 80
+constexpr float kScrollMarkerHeightXml = 42.0f;      // vertical_scroll.xml:115
+constexpr float kScrollMarkerTrackXml = 501.0f;      // bar.height - marker.height = 543 - 42
+constexpr float kScrollStepXml = 35.0f;              // bar.user3
+constexpr float kScrollJumpXml = 588.0f;             // bar.user4 = window.height - 35
+constexpr float kScrollTakeX = 50.0f;                // book_scroll_take <x>
+constexpr float kScrollExitX = 845.0f;               // book_scroll_exit <x>
+constexpr float kScrollButtonYXml = 811.0f;          // roller.y + 72
+constexpr float kScrollMaxPadXml = 30.0f;            // user2 = text.height - window.height + 30
+// scroll_background.dds is 1024x1024 DXT5 (menus bucket); the menu image uses
+// the top-left 1:1 crop of the tag size (990x740), like book_background.
+constexpr float kScrollPaperCanvasPx = 1024.0f;
+constexpr float kScrollPaperUvMaxU = kScrollPaperWidthXml / kScrollPaperCanvasPx;
+constexpr float kScrollPaperUvMaxV = kScrollPaperHeightXml / kScrollPaperCanvasPx;
 
 // Oblivion book bodies carry HTML-like markup (<font>, <DIV>, <br>, <IMG>).
 // The panel renders plain text, so tags are stripped and <br>/<p> become
@@ -162,7 +191,8 @@ bool tagAttributeNumber(const std::string& tag, const std::string& key, uint32_t
 
 std::string stripMarkup(const std::string& in,
                         const std::function<bool(const std::string&, uint32_t&, uint32_t&)>& resolveImage,
-                        ImageStats& stats, std::vector<std::string>& srcs) {
+                        ImageStats& stats, std::vector<std::string>& srcs,
+                        bool scroll) {
     std::string out;
     out.reserve(in.size());
 
@@ -208,13 +238,21 @@ std::string stripMarkup(const std::string& in,
             out.push_back('\n');
             out.push_back('\n');
         } else if (name == "hr") {
-            // 0x5787f5: on the book page (finite wraplimit) <hr> sets the forced
-            // page-break flag. Pending breaks are discarded, then the page break
-            // is emitted as a sentinel that wrapText turns into a new page.
-            while (!out.empty() && out.back() == '\n') {
-                out.pop_back();
+            if (scroll) {
+                // 0x578807..0x578818: scroll text has wraplimit INT_MAX, so <hr>
+                // adds 2 pending breaks (same as <p>, 0x5787eb) and never sets
+                // the forced page-break flag.
+                out.push_back('\n');
+                out.push_back('\n');
+            } else {
+                // 0x57881d..0x578826: finite wraplimit (book) discards pending
+                // breaks and sets the one-shot page-break flag, emitted here as
+                // the \x01 sentinel wrapText turns into a new page.
+                while (!out.empty() && out.back() == '\n') {
+                    out.pop_back();
+                }
+                out.push_back('\x01');
             }
-            out.push_back('\x01');
         } else if (name == "img") {
             // #271: layout uses the tag attributes only (the original parses
             // WIDTH/HEIGHT with "%i", 0x57834b/0x57837c); the DDS header is
@@ -473,6 +511,11 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
     bookTitle = title;
     bookFlags_ = flags;
     spread_ = 0;
+    isScroll_ = (flags & 0x01) != 0;
+    scrollValue_ = 0.0f;
+    scrollMax_ = 0.0f;
+    scrollDragging_ = false;
+    touchDown_ = false;
 
     // book_menu.xml:107 sets the body font from BookMenu.user5, which is 1
     // (1-based: 1 = Kingthings_Regular, menu_ui_builder.cpp:44-63). The face is
@@ -486,21 +529,37 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
     const float scale = menuScale();
     setTitleBarHeight(0.0f);
     setContentMargin(0.0f);
-    // book_menu.xml nests every book element (book_page_1_window, book_page_2,
-    // the nums and the buttons) inside image/book_background, so all of their
-    // x/y are paper-relative. The panel IS the paper: 1152x856 centred on the
-    // normalized canvas (1536x960 on 1920x1200), so the left/right windows sit
-    // inside it and there is no overhang.
-    const float paperW = kBookBgWidthXml * scale;
-    const float paperH = kBookBgHeightXml * scale;
-    setPosition((screenWidth - paperW) * 0.5f, (screenHeight - paperH) * 0.5f);
+    // book_menu.xml nests every element inside image/book_background (book) or
+    // image/book_background_scroll (scroll), so all x/y are paper-relative.
+    // The panel IS the paper:
+    //   book   1152x856, x=(screen.w-1152)/2, y=(screen.h-856)/2
+    //   scroll  990x740, x=(screen.w-990)/2,
+    //           y=((screen.h-740-roller.h)/2)-25 with roller.h=148 (:313)
+    // On 1920x1200 canvasScale=1.25 -> screen design 1536x960 -> scroll y=11.
+    float paperW = 0.0f;
+    float paperH = 0.0f;
+    if (isScroll_) {
+        paperW = kScrollPaperWidthXml * scale;
+        paperH = kScrollPaperHeightXml * scale;
+        const float screenHDesign = static_cast<float>(screenHeight) / scale;
+        const float yXml = ((screenHDesign - kScrollPaperHeightXml -
+                             kScrollRollerHeightXml) * 0.5f) - 25.0f;
+        setPosition((screenWidth - paperW) * 0.5f, yXml * scale);
+    } else {
+        paperW = kBookBgWidthXml * scale;
+        paperH = kBookBgHeightXml * scale;
+        setPosition((screenWidth - paperW) * 0.5f, (screenHeight - paperH) * 0.5f);
+    }
     setSize(paperW, paperH);
-    LOGI("book window: x=%.1f y=%.1f w=%.1f h=%.1f scale=%.4f",
-         getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale);
+    releasePaperTexture();  // book_background vs scroll_background
+    LOGI("book window: x=%.1f y=%.1f w=%.1f h=%.1f scale=%.4f%s",
+         getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale,
+         isScroll_ ? " scroll=1" : "");
 
     ImageStats imgStats;
     std::vector<std::string> srcs;
-    const std::string stripped = stripMarkup(body, imageSizeResolver_, imgStats, srcs);
+    const std::string stripped = stripMarkup(body, imageSizeResolver_, imgStats, srcs,
+                                             isScroll_);
     // The src table follows the pages: the draw pass indexes it from the tokens.
     releaseImageTextures();
     imageSrcs_ = std::move(srcs);
@@ -539,6 +598,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
 
 void UIBookReader::closeBook() {
     touchDown_ = false;
+    scrollDragging_ = false;
     setVisible(false);
     pages.clear();
     releaseImageTextures();
@@ -546,6 +606,9 @@ void UIBookReader::closeBook() {
     imageSrcs_.clear();
     bookTitle.clear();
     spread_ = 0;
+    isScroll_ = false;
+    scrollValue_ = 0.0f;
+    scrollMax_ = 0.0f;
     if (textRenderer) textRenderer->setBookStyle(false);
     if (onClose) onClose();
 }
@@ -560,7 +623,10 @@ void UIBookReader::paginate(const std::string& body) {
     // <onlyifnot ... trait="user0"/>. 1b replaces kBookPageWidthXml with the
     // value supplied by the menu evaluator.
     const float canvasScale = menuScale();
-    const float bodyWidth = kBookPageWidthXml * canvasScale;
+    // #261.008: scroll wraps at BookMenu.user4 - 20 = 490 (book_menu.xml:420-423),
+    // has no wraplimit (INT_MAX) and never paginates.
+    const float wrapWidthXml = isScroll_ ? kScrollWrapWidthXml : kBookPageWidthXml;
+    const float bodyWidth = wrapWidthXml * canvasScale;
     // The .fnt advances are design-canvas pixels: Kingthings 'A' has a 27 px ink
     // box at fontSize 28, Tahoma 'A' 18 px at 22. The page width above is
     // scaled by canvasScale, so the body must draw at exactly that scale too:
@@ -608,32 +674,56 @@ void UIBookReader::paginate(const std::string& body) {
     const float activeSize = textRenderer->getFontSize(wrapFace);
     const float effFontScale = bodyScale_ * (activeSize / 22.0f) * mult;
     const bool bookFont = wrapFace == FontType::KingthingsRegular;
-    const float expectRatio = mult / kBookPageWidthXml;
+    const float expectRatio = mult / wrapWidthXml;
     const float actualRatio = bodyWidth > 0.0f ? effFontScale / bodyWidth : 0.0f;
     const bool ratioOk = std::fabs(actualRatio - expectRatio) <= 1e-6f;
-    // Page split (AO, 0x577946): only a logical line adds height; a width-wrapped
-    // continuation adds none. A new page starts when acc + HL would exceed 680
-    // (strict >, before adding) or when a preceding <hr> forced it.
     pages.clear();
-    float acc = 0.0f;          // virtual px used on the current page
-    bool pageStarted = false;
-    std::string page;
-    for (const WrappedLine& ln : lines) {
-        const float hl = lineHeightVirtual(ln.face);
-        if (ln.logicalStart) {
-            if (pageStarted && (ln.pageBreakBefore || acc + hl > kBookWrapLimitXml)) {
-                pages.push_back(std::move(page));
-                page.clear();
-                acc = 0.0f;
-                pageStarted = false;
-            }
-            acc += hl;
+    float contentHeightXml = 0.0f;
+    if (isScroll_) {
+        // scroll: one continuous column, pages=1. text.height in the XML
+        // expression (bar.user2 = text.height - window.height + 30) is the
+        // column height: every wrapped display row advances by the line pitch
+        // (35 design px, the same pitch renderBody advances per drawn row).
+        std::string page;
+        for (size_t i = 0; i < lines.size(); ++i) {
+            if (i > 0) page.push_back('\n');
+            page += lines[i].text;
+            contentHeightXml += lineHeightVirtual(lines[i].face);
         }
-        if (pageStarted) page.push_back('\n');
-        page += ln.text;
-        pageStarted = true;
+        pages.push_back(std::move(page));
+        scrollMax_ = std::max(0.0f, contentHeightXml - kScrollWindowHeightXml +
+                                      kScrollMaxPadXml);
+        scrollValue_ = 0.0f;
+        scrollDragging_ = false;
+        LOGI("scroll: wrap=%.0f rows=%zu contentH=%.1f windowH=%.0f max=%.1f "
+             "step=%.0f jump=%.0f take=%d",
+             kScrollWrapWidthXml, lines.size(), contentHeightXml,
+             kScrollWindowHeightXml, scrollMax_, kScrollStepXml, kScrollJumpXml,
+             isTakeVisible() ? 1 : 0);
+    } else {
+        // Page split (AO, 0x577946): only a logical line adds height; a width-wrapped
+        // continuation adds none. A new page starts when acc + HL would exceed 680
+        // (strict >, before adding) or when a preceding <hr> forced it.
+        float acc = 0.0f;          // virtual px used on the current page
+        bool pageStarted = false;
+        std::string page;
+        for (const WrappedLine& ln : lines) {
+            const float hl = lineHeightVirtual(ln.face);
+            if (ln.logicalStart) {
+                if (pageStarted && (ln.pageBreakBefore || acc + hl > kBookWrapLimitXml)) {
+                    pages.push_back(std::move(page));
+                    page.clear();
+                    acc = 0.0f;
+                    pageStarted = false;
+                }
+                acc += hl;
+            }
+            if (pageStarted) page.push_back('\n');
+            page += ln.text;
+            pageStarted = true;
+        }
+        pages.push_back(std::move(page));
     }
-    pages.push_back(std::move(page));
 
     LOGI("paginate: bodyChars=%zu bodyWidth=%.2f scale=%.4f fontScale=%.4f font=%s "
          "fontSize=%.1f screen=%dx%d canvasScale=%.4f ratio=%.8f expect=%.8f%s%s "
@@ -642,7 +732,8 @@ void UIBookReader::paginate(const std::string& body) {
          textRenderer->getFontTypeName(wrapFace), activeSize,
          screenWidth, screenHeight, canvasScale, actualRatio, expectRatio,
          ratioOk ? "" : " SCALE_INVARIANT_BROKEN",
-         bookFont ? "" : " WRONG_FONT", kBookWrapLimitXml, lines.size(), pages.size());
+         bookFont ? "" : " WRONG_FONT",
+         isScroll_ ? 2147483647.0f : kBookWrapLimitXml, lines.size(), pages.size());
 
     for (size_t i = 0; i < lines.size(); ++i) {
         // Tab separated so the harness can diff this against the oracle row by row.
@@ -661,6 +752,48 @@ bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     // DOWN is the only action that turns a page; ignore repeat DOWNs until UP.
     if (touchDown_) return true;
     touchDown_ = true;
+
+    if (isScroll_) {
+        // scroll footer: only book_scroll_take (x50) and book_scroll_exit
+        // (x845), both at y = roller.y + 72 = 811; no num / prev / next.
+        if (isTakeVisible() &&
+            isInsideFooterButton("Take", kScrollTakeX, false, x, y)) {
+            LOGI("Book take: inventory not implemented, closing");
+            closeBook();
+            return true;
+        }
+        if (isInsideFooterButton("Exit", kScrollExitX, false, x, y)) {
+            closeBook();
+            return true;
+        }
+        bool onMarker = false;
+        if (scrollBarHit(x, y, onMarker)) {
+            if (onMarker) {
+                scrollDragging_ = true;
+                scrollDragStartY_ = y;
+                scrollDragStartValue_ = scrollValue_;
+                LOGI("scroll drag start: y=%.1f user7=%.3f max=%.3f",
+                     y, scrollValue_, scrollMax_);
+            } else {
+                // Clicking the track above/below the thumb jumps by bar.user4
+                // (parent.height - 35 = 588): vertical_scroll_topside/bottomside
+                // clicked x user4 in _value_scrolled_to (:133-137).
+                const float scale = menuScale();
+                const float barY0 = getContentPosition().y +
+                    (kScrollWindowY + kScrollBarY) * scale;
+                const float trackH = kScrollMarkerTrackXml * scale;
+                const float markerH = kScrollMarkerHeightXml * scale;
+                const float markerTop = barY0 + (scrollMax_ > 0.0f ?
+                    trackH * (scrollValue_ / scrollMax_) : 0.0f);
+                if (y < markerTop) {
+                    setScrollValue(scrollValue_ - kScrollJumpXml, "jump-up");
+                } else if (y > markerTop + markerH) {
+                    setScrollValue(scrollValue_ + kScrollJumpXml, "jump-down");
+                }
+            }
+        }
+        return true;  // consume all touches while open
+    }
 
     // Footer: four button_short children at y765. A hidden button never hits;
     // Take follows BOOK DATA bit 1, Prev/Next follow their page conditions.
@@ -693,9 +826,68 @@ bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     return true;  // consume all touches while open
 }
 
+bool UIBookReader::onTouchMove(float x, float y, float dx, float dy,
+                               int pointerId) {
+    (void)x; (void)dx; (void)dy; (void)pointerId;
+    if (!isVisible() || !isEnabled()) return false;
+    if (isScroll_ && scrollDragging_) {
+        // 0x595c70 -> 0x595cd0: drag offset is tracked in pixels; marker.user8
+        // = (bar.height - marker.height) / _scrollable_range = 501 / range, so
+        // Δvalue = Δpx * range / 501.
+        const float scale = menuScale();
+        const float dyDevice = y - scrollDragStartY_;
+        const float deltaDesign = dyDevice / scale;
+        const float next = scrollDragStartValue_ +
+            deltaDesign * (scrollMax_ / kScrollMarkerTrackXml);
+        LOGI("scroll: drag dyDevice=%.2f dyDesign=%.2f user7=%.3f max=%.3f",
+             dyDevice, deltaDesign, std::clamp(next, 0.0f, scrollMax_), scrollMax_);
+        setScrollValue(next, "drag");
+        return true;
+    }
+    return true;
+}
+
 bool UIBookReader::onTouchUp(float x, float y, int pointerId) {
     (void)x; (void)y; (void)pointerId;
     touchDown_ = false;   // release only; page turns happen on DOWN
+    scrollDragging_ = false;
+    return true;
+}
+
+void UIBookReader::setScrollValue(float value, const char* source) {
+    const float clamped = std::clamp(value, 0.0f, scrollMax_);
+    scrollValue_ = clamped;
+    LOGI("scroll: %s user7=%.3f max=%.3f", source, scrollValue_, scrollMax_);
+}
+
+void UIBookReader::scrollByWheelSteps(int steps) {
+    if (!isVisible() || !isScroll_ || steps == 0) return;
+    // 0x595da0: wheel writes marker.user9 = -trunc(input/120), pulse consumed by
+    // _value_scrolled_to as (user9 + user10) * bar.user3 = steps * 35.
+    setScrollValue(scrollValue_ + static_cast<float>(steps) * kScrollStepXml,
+                   "wheel");
+}
+
+void UIBookReader::onScrollWheel(float delta) {
+    if (!isVisible() || !isScroll_ || delta == 0.0f) return;
+    // Android AXIS_VSCROLL is positive when the wheel scrolls up.
+    scrollByWheelSteps(delta > 0.0f ? -1 : 1);
+}
+
+bool UIBookReader::scrollBarHit(float x, float y, bool& onMarker) const {
+    onMarker = false;
+    const float scale = menuScale();
+    const glm::vec2 paper = getContentPosition();
+    const float barX0 = paper.x + (kScrollWindowX + kScrollBarX) * scale;
+    const float barX1 = barX0 + kScrollBarWidthXml * scale;
+    const float barY0 = paper.y + (kScrollWindowY + kScrollBarY) * scale;
+    const float barH = kScrollBarHeightXml * scale;
+    if (x < barX0 || x > barX1 || y < barY0 || y > barY0 + barH) return false;
+    const float markerH = kScrollMarkerHeightXml * scale;
+    const float trackH = kScrollMarkerTrackXml * scale;
+    const float markerTop = barY0 + (scrollMax_ > 0.0f ?
+        trackH * (scrollValue_ / scrollMax_) : 0.0f);
+    onMarker = (y >= markerTop && y <= markerTop + markerH);
     return true;
 }
 
@@ -721,10 +913,15 @@ void UIBookReader::render() {
     const glm::vec2 paperSize = getContentSize();
     const GLuint paperTex = acquirePaperTexture();
     if (paperTex != 0) {
+        // book_background: bbox crop (1,0)..(1151,854) of the 2048x1024 canvas.
+        // scroll_background: 1:1 top-left crop 990x740 of the 1024x1024 DXT5.
+        const float uMin = isScroll_ ? 0.0f : kPaperUvMinU;
+        const float vMin = isScroll_ ? 0.0f : kPaperUvMinV;
+        const float uMax = isScroll_ ? kScrollPaperUvMaxU : kPaperUvMaxU;
+        const float vMax = isScroll_ ? kScrollPaperUvMaxV : kPaperUvMaxV;
         UIDrawHelper::drawTexturedQuad(
             paper.x, paper.y, paperSize.x, paperSize.y, paperTex, glm::vec4(1.0f),
-            screenWidth, screenHeight, kPaperUvMinU, kPaperUvMinV, kPaperUvMaxU,
-            kPaperUvMaxV);
+            screenWidth, screenHeight, uMin, vMin, uMax, vMax);
     } else {
         // Fallback when the DDS is not on the device: the old flat parchment.
         UIDrawHelper::drawColoredQuad(
@@ -807,10 +1004,13 @@ GLuint UIBookReader::acquirePaperTexture() {
     if (!imageTextureResolver_) {
         return 0;
     }
-    // book_background.dds is A4R4G4B4; the resolver tries the DXT decoder first
-    // and falls back to the 16-bit one (book_image_texture.h).
+    // book_background.dds is A4R4G4B4; scroll_background.dds is DXT5. The
+    // resolver tries the DXT decoder first and falls back to the 16-bit one
+    // (book_image_texture.h).
+    const char* paperSrc = isScroll_ ? "Book/scroll_background.dds"
+                                     : "Book/book_background.dds";
     oblivion::RgbaImage img;
-    if (!imageTextureResolver_("Book/book_background.dds", img) || img.pixels.empty()) {
+    if (!imageTextureResolver_(paperSrc, img) || img.pixels.empty()) {
         return 0;
     }
     GLuint texture = 0;
@@ -831,8 +1031,8 @@ GLuint UIBookReader::acquirePaperTexture() {
     paperTexture_ = texture;
     // 8 MB decoded for a 1150x854 art area; the transparent right/bottom of the
     // 2048x1024 canvas is uploaded as-is (the UV crop never samples it).
-    LOGI("book paper: Book/book_background.dds -> texture %u (%ux%u, %zu bytes)",
-         texture, img.width, img.height, img.pixels.size());
+    LOGI("book paper: %s -> texture %u (%ux%u, %zu bytes)",
+         paperSrc, texture, img.width, img.height, img.pixels.size());
     return texture;
 }
 
@@ -877,7 +1077,7 @@ void UIBookReader::renderBody() {
     if (!textRenderer || pages.empty()) return;
 
     const float canvasScale = menuScale();
-    const float top = getBodyTop();
+    float top = getBodyTop();
     const int left = std::clamp(spread_, 0, static_cast<int>(pages.size()) - 1);
 
     // The face is set only here and restored afterwards; the wrap already used
@@ -938,9 +1138,18 @@ void UIBookReader::renderBody() {
     };
 
     const float baseX = getContentPosition().x;
-    drawPage(pages[left], baseX + kBookWindowX * canvasScale);
-    if (left + 1 < static_cast<int>(pages.size())) {
-        drawPage(pages[left + 1], baseX + kBookRightWindowX * canvasScale);
+    if (isScroll_) {
+        // book_scroll_window (x115 y156) -> book_scroll_pane (x0 y0) ->
+        // book_scroll_text (x10, y = -bar.user7). Text column is clipped by the
+        // 990x740 paper/window; the top of the first row is at window y - user7.
+        top = getContentPosition().y +
+              (kScrollWindowY - scrollValue_) * canvasScale;
+        drawPage(pages[0], baseX + (kScrollWindowX + kScrollTextX) * canvasScale);
+    } else {
+        drawPage(pages[left], baseX + kBookWindowX * canvasScale);
+        if (left + 1 < static_cast<int>(pages.size())) {
+            drawPage(pages[left + 1], baseX + kBookRightWindowX * canvasScale);
+        }
     }
 
     textRenderer->setBookStrictGlyphs(false);
@@ -966,9 +1175,13 @@ void UIBookReader::renderPageFooter() {
         const float w = textRenderer->getTextWidth(label, 0.8f, FontType::KingthingsRegular);
         textRenderer->renderText(label, cx - w * 0.5f, footerY, ink, 0.8f);
     };
-    // num is <visible>&true</visible>: both slots show, even for a missing page.
-    num(spread_ + 1, baseX + kBookNum1X * canvasScale);
-    num(spread_ + 2, baseX + kBookNum2X * canvasScale);
+    // num is <visible>&true</visible> for books: both slots show, even for a
+    // missing page. Scroll has no num element (book_background_scroll children
+    // are only take and exit), so neither is drawn (#261.008).
+    if (!isScroll_) {
+        num(spread_ + 1, baseX + kBookNum1X * canvasScale);
+        num(spread_ + 2, baseX + kBookNum2X * canvasScale);
+    }
 
     // Labels are strings.xml _take/_prev/_next/_exit ("Take"/"Prev"/"Next"/"Exit").
     // The port used "< Prev"/"Next >"; those arrows are not in the XML.
@@ -982,6 +1195,14 @@ void UIBookReader::renderPageFooter() {
         textRenderer->renderText(label, r.x0 + (r.width - tw) * 0.5f, r.y0,
             glm::vec3(1.0f, 0.96f, 0.88f), kBookButtonTextScale);
     };
+    if (isScroll_) {
+        // scroll has no num / prev / next (book_background_scroll children are
+        // only take and exit); both anchors are left edges at x50 / x845.
+        if (isTakeVisible()) button("Take", kScrollTakeX, false);
+        button("Exit", kScrollExitX, false);
+        textRenderer->setActiveFont(savedFont);
+        return;
+    }
     if (isTakeVisible()) button("Take", kBookTakeX, false);
     // prev visible when _pagenum > 1; next when _pagenum+2 < pagecount.
     if (spread_ > 0) button("Prev", kBookPrevRightXml, true);
@@ -1021,7 +1242,11 @@ UIBookReader::FooterButtonRect UIBookReader::footerButtonRect(
                                                FontType::KingthingsRegular);
     r.width = w;
     r.height = kBookButtonH * canvasScale;
-    r.y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
+    if (isScroll_) {
+        r.y0 = getContentPosition().y + kScrollButtonYXml * canvasScale;
+    } else {
+        r.y0 = getContentPosition().y + kBookFooterYXml * canvasScale;
+    }
     r.x0 = getContentPosition().x + anchorXml * canvasScale +
            (growLeft ? -w : 0.0f);
     return r;

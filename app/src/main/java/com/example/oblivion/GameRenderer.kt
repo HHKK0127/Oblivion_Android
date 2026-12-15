@@ -577,12 +577,19 @@ class GameRenderer : GLSurfaceView.Renderer {
         }
     }
 
+    fun onScrollWheel(delta: Float) {
+        if (nativeEngineHandle != 0L) {
+            nativeOnScrollWheel(nativeEngineHandle, delta)
+        }
+    }
+
     private external fun nativeInitEngine(): Long
     private external fun nativeSetViewport(handle: Long, width: Int, height: Int)
     private external fun nativeSetViewSize(handle: Long, width: Float, height: Float)
     private external fun nativeSetDisplayModes(handle: Long, widths: IntArray, heights: IntArray)
     private external fun nativeRenderFrame(handle: Long)
     private external fun nativeOnTouchEvent(handle: Long, pointerId: Int, x: Float, y: Float, action: Int)
+    private external fun nativeOnScrollWheel(handle: Long, delta: Float)
 
     // Phase 30 Step 13: Integration test
     external fun nativeRunPhase30Test(assetPath: String): String

@@ -367,6 +367,21 @@ class MainActivity : Activity() {
                     true
                 }
 
+                // Mouse wheel / trackpad scroll (book scroll books, #261.008).
+                glSurfaceView.setOnGenericMotionListener { _, event ->
+                    if (event.action == android.view.MotionEvent.ACTION_SCROLL) {
+                        val delta = event.getAxisValue(android.view.MotionEvent.AXIS_VSCROLL)
+                        if (delta != 0f) {
+                            gameRenderer?.onScrollWheel(delta)
+                            true
+                        } else {
+                            false
+                        }
+                    } else {
+                        false
+                    }
+                }
+
                 Log.i(TAG, "GLSurfaceView setup complete")
             } else {
                 Log.e(TAG, "GLSurfaceView not found in layout")

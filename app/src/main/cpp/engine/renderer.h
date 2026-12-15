@@ -624,6 +624,7 @@ public:
 
     // Input Handling
     void onTouchEvent(int pointerId, float x, float y, int action);
+    void onScrollWheel(float delta);
 
     // Touch state tracking
     struct TouchState {

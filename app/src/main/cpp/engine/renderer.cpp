@@ -8418,6 +8418,14 @@ static int chargenPressedId = -1;
 enum class TitleChargenOwner { None, Title, ChargenPanel };
 static TitleChargenOwner titleChargenOwner = TitleChargenOwner::None;
 
+void Renderer::onScrollWheel(float delta) {
+    // Wheel events only reach the book reader (scroll books, #261.008). Other
+    // panels have no wheel handling yet.
+    if (bookReaderUI && bookReaderUI->isVisible()) {
+        bookReaderUI->onScrollWheel(delta);
+    }
+}
+
 void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
     LOGI("=== Touch event detected === ID: %d, Action: %d, Coords: (%.1f, %.1f)", pointerId, action, x, y);
 
@@ -8498,6 +8506,8 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
             bookReaderUI->onTouchDown(x, y, pointerId);
         } else if (action == 1 || action == 6) {   // UP
             bookReaderUI->onTouchUp(x, y, pointerId);
+        } else if (action == 2) {                  // MOVE: scrollbar drag (#261.008)
+            bookReaderUI->onTouchMove(x, y, dx, dy, pointerId);
         }
         return;
     }
