@@ -20,6 +20,7 @@ using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ContainerData;
 using oblivion::ESMFile;
+using oblivion::IngredientData;
 using oblivion::SpellData;
 using oblivion::WeaponData;
 
@@ -309,6 +310,54 @@ bool EsmLayoutTests::runAllTests() {
         if (torch) {
             record("ACTI SNAM FormID", torch->soundFormID == 0x00097FC9,
                    std::to_string(torch->soundFormID));
+        }
+    }
+
+    // INGR: DATA 4 B float weight; ENIT 8 B (value @0, flags u8 @4, pad);
+    // ICON/SCRI; EFIT actorValue @20; SCIT 16 B.
+    {
+        record("INGR count 173", esm.getIngredients().size() == 173,
+               "got " + std::to_string(esm.getIngredients().size()));
+        const IngredientData* ingr = nullptr;
+        const IngredientData* scripted = nullptr;
+        for (const auto& cand : esm.getIngredients()) {
+            if (cand.formID == 0x00097613) ingr = &cand;
+            if (cand.formID == 0x0005589A) scripted = &cand;
+        }
+        record("INGR 0x00097613 found", ingr != nullptr);
+        if (ingr) {
+            record("INGR weight at DATA+0", ingr->weight > 0.09f && ingr->weight < 0.11f,
+                   std::to_string(ingr->weight));
+            record("INGR ENIT value at +0", ingr->value == 1,
+                   std::to_string(ingr->value));
+            record("INGR ENIT flags u8 at +4", ingr->enitFlags == 1,
+                   std::to_string(ingr->enitFlags));
+            record("INGR ICON", ingr->iconPath == "Clutter\\FlameStalk.dds",
+                   ingr->iconPath);
+            record("INGR SCRI", ingr->scriptFormID == 0x00040CBD,
+                   std::to_string(ingr->scriptFormID));
+            record("INGR 4 effects", ingr->effectCodes.size() == 4 &&
+                   ingr->effectActorValues.size() == 4,
+                   std::to_string(ingr->effectCodes.size()));
+            record("INGR EFID code", !ingr->effectCodes.empty() &&
+                   ingr->effectCodes[0] == "REHE",
+                   ingr->effectCodes.empty() ? "" : ingr->effectCodes[0]);
+            record("INGR EFIT actorValue at +20", !ingr->effectActorValues.empty() &&
+                   ingr->effectActorValues[0] == 8,
+                   std::to_string(ingr->effectActorValues.empty()
+                                      ? 0 : ingr->effectActorValues[0]));
+        }
+        record("INGR 0x0005589A found", scripted != nullptr);
+        if (scripted) {
+            record("INGR SCIT script FormID",
+                   scripted->hasScriptEffect &&
+                   scripted->scriptEffectFormID == 0x000558C8,
+                   std::to_string(scripted->scriptEffectFormID));
+            record("INGR SCIT school/code/hostile",
+                   scripted->scriptEffectSchool == 4 &&
+                   scripted->scriptEffectCode == "COHU" &&
+                   scripted->scriptEffectHostile == 1,
+                   scripted->scriptEffectCode);
         }
     }
 

@@ -2108,6 +2108,8 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         ingr.editorID = rec.getString("EDID");
         ingr.fullName = rec.getString("FULL");
         ingr.modelPath = rec.getString("MODL");
+        ingr.iconPath = rec.getString("ICON");
+        ingr.scriptFormID = rec.getFormID("SCRI");
 
         // DATA: weight only (4 bytes float). Value lives in ENIT.
         auto* data = rec.findSubRecord("DATA");
@@ -2118,6 +2120,24 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         if (enit && enit->size() >= 4) {
             ingr.value = readU32(enit->data.data());
         }
+        if (enit && enit->size() >= 5) {
+            ingr.enitFlags = enit->data[4];
+        }
+
+        // SCIT (script effect): at most one per record (5/173).
+        for (const auto& sub : rec.subRecords) {
+            if (std::memcmp(sub.tag, "SCIT", 4) == 0) {
+                ingr.hasScriptEffect = true;
+                if (sub.size() >= 4) std::memcpy(&ingr.scriptEffectFormID, sub.data.data(), 4);
+                if (sub.size() >= 8) ingr.scriptEffectSchool = readU32(sub.data.data() + 4);
+                if (sub.size() >= 12) {
+                    ingr.scriptEffectCode =
+                        std::string(reinterpret_cast<const char*>(sub.data.data() + 8), 4);
+                }
+                if (sub.size() >= 13) ingr.scriptEffectHostile = sub.data[12];
+                break;
+            }
+        }
 
         // Effects: EFID (4-char MGEF editorID code) + EFIT pairs.
         // IRQD/IRQF are kept as a fallback for plugin variants.
@@ -2127,17 +2147,19 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                 ingr.effectCodes.push_back(efidCode(sub.data.data()));
                 ingr.effectFormIDs.push_back(0);  // resolved later
                 float mag = 0;
-                uint32_t area = 0, dur = 0;
+                uint32_t area = 0, dur = 0, actorValue = 0;
                 if (i + 1 < rec.subRecords.size() &&
                     std::memcmp(rec.subRecords[i + 1].tag, "EFIT", 4) == 0 &&
                     rec.subRecords[i + 1].size() >= 24) {
                     mag = readFloatOrInt(rec.subRecords[i + 1].data.data() + 4);
                     area = readU32(rec.subRecords[i + 1].data.data() + 8);
                     dur = readU32(rec.subRecords[i + 1].data.data() + 12);
+                    actorValue = readU32(rec.subRecords[i + 1].data.data() + 20);
                 }
                 ingr.effectMagnitudes.push_back(mag);
                 ingr.effectAreas.push_back(area);
                 ingr.effectDurations.push_back(dur);
+                ingr.effectActorValues.push_back(actorValue);
             } else if (std::memcmp(sub.tag, "IRQD", 4) == 0 && sub.size() >= 4) {
                 ingr.effectFormIDs.push_back(readU32(sub.data.data()));
                 ingr.effectCodes.push_back(std::string());
@@ -2148,6 +2170,7 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                 ingr.effectMagnitudes.push_back(mag);
                 ingr.effectAreas.push_back(0);
                 ingr.effectDurations.push_back(0);
+                ingr.effectActorValues.push_back(0);
             }
         }
 

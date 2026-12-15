@@ -922,13 +922,30 @@ struct IngredientData {
         uint32_t value = 0;
         float weight = 0.0f;
         std::string modelPath;
+        // 2026-12-15 probe (INGR 173 records):
+        //   DATA = 4 B float weight (173/173)
+        //   ENIT = 8 B: Value s32 @0, Flags u8 @4 (0x01 No Auto-Calculate,
+        //          0x02 Food Item), bytes @5..@7 are uninitialized padding
+        //          (0xCDCDCD etc. in shipped data)
+        //   ICON zstring 173, SCRI 4 B FormID 15, SCIT 16 B 5 (one per record)
+        std::string iconPath;
+        uint32_t scriptFormID = 0;
+        uint8_t enitFlags = 0;
         // Up to 4 magic effects
         std::vector<uint32_t> effectFormIDs;    // IRQD subrecords
         std::vector<float> effectMagnitudes;    // IRQF
         std::vector<uint32_t> effectAreas;      // IRQA
         std::vector<uint32_t> effectDurations;  // IRQT
+        // EFIT @16 type and @20 actorValue, aligned with the other vectors.
+        std::vector<uint32_t> effectActorValues;
         // Oblivion stores EFID as the 4-character MGEF editorID code, not a formID.
         std::vector<std::string> effectCodes;
+        // SCIT (script effect), same layout as SPEL (4/12/16 B).
+        bool hasScriptEffect = false;
+        uint32_t scriptEffectFormID = 0;
+        uint32_t scriptEffectSchool = 0;
+        std::string scriptEffectCode;
+        uint8_t scriptEffectHostile = 0;
 };
 
 /// Potion/Alchemy (ALCH) record
