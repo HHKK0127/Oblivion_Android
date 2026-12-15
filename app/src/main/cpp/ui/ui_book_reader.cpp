@@ -897,6 +897,11 @@ void UIBookReader::renderBody() {
             // #273: a line is a sequence of text runs and image quads. The
             // image advance equals the wrap advance (token width * canvasScale),
             // so the text after a quad starts where the wrapper put it.
+            // The original grows the BookIMG quad upward from the row's baseline
+            // (0x575000: v0=(x,0,z+H) with UV v=0, v1=(x,0,z); +z is screen-up,
+            // TileText 0x5923e4 fchs). Port y is the cap top, so the baseline is
+            // y + cap height and the quad's top is baseline - H.
+            const float baseline = y + textRenderer->getTextCapHeight(bodyScale_);
             float x = x0;
             std::string run;
             for (std::size_t i = 0; i < line.size();) {
@@ -909,8 +914,10 @@ void UIBookReader::renderBody() {
                             run, bodyScale_, FontType::KingthingsRegular);
                         run.clear();
                     }
-                    drawBookImage(token.sourceIndex, x, y, token.width, token.height,
-                                  canvasScale);
+                    const float imageTop =
+                        baseline - static_cast<float>(token.height) * canvasScale;
+                    drawBookImage(token.sourceIndex, x, imageTop, token.width,
+                                  token.height, canvasScale);
                     x += static_cast<float>(token.width) * canvasScale;
                     i += oblivion::kImageTokenLength;
                     continue;
