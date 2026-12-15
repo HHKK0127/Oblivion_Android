@@ -1144,8 +1144,12 @@ struct AmmoData {
     std::string modelPath;
     std::string iconPath;
     uint32_t enchantmentFormID = 0;  // ENAM
+    // 2026-12-15 probe (AMMO 128 records): DATA 18 B (128/128) =
+    // Speed f32 @0, Ignores resistance u8 @4 (+3 zero pad; never nonzero),
+    // Value u32 @8, Weight f32 @12, Damage u16 @16. ENAM 65 / ANAM 65 (u16).
+    uint16_t enchantmentPoints = 0;  // ANAM
     float speed = 0.0f;              // DATA offset 0
-    uint32_t flags = 0;              // DATA offset 4
+    uint32_t flags = 0;              // DATA offset 4 (u8, flags)
     uint32_t value = 0;              // DATA offset 8
     float weight = 0.0f;             // DATA offset 12
     uint16_t damage = 0;             // DATA offset 16

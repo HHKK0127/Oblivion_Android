@@ -17,6 +17,7 @@
 
 using oblivion::ActivatorData;
 using oblivion::AlchemyData;
+using oblivion::AmmoData;
 using oblivion::ApparatusData;
 using oblivion::BookData;
 using oblivion::ClassData;
@@ -665,6 +666,45 @@ bool EsmLayoutTests::runAllTests() {
                    harrada->seasonProduction[3] == 50 &&
                    harrada->scriptFormID == 0x00066707,
                    std::to_string(harrada->ingredientFormID));
+        }
+    }
+
+    // AMMO: DATA 18 B = Speed f32@0, flag u8@4 (+3 zero pad), Value u32@8,
+    // Weight f32@12, Damage u16@16; ENAM/ANAM (u16).
+    {
+        record("AMMO count 128", esm.getAmmo().size() == 128,
+               "got " + std::to_string(esm.getAmmo().size()));
+        const AmmoData* arrow = nullptr;
+        const AmmoData* enchanted = nullptr;
+        int enam = 0, anam = 0;
+        for (const auto& cand : esm.getAmmo()) {
+            if (cand.enchantmentFormID != 0) enam++;
+            if (cand.enchantmentPoints != 0) anam++;
+            if (cand.formID == 0x00092784) arrow = &cand;
+            if (cand.formID == 0x0000BAD9) enchanted = &cand;
+        }
+        record("AMMO ENAM on 65 records", enam == 65, std::to_string(enam));
+        record("AMMO ANAM on 65 records", anam == 65, std::to_string(anam));
+        record("AMMO 0x00092784 found", arrow != nullptr);
+        if (arrow) {
+            record("AMMO DATA speed/value/weight/damage",
+                   arrow->speed == 1.0f && arrow->flags == 0 &&
+                   arrow->value == 4 &&
+                   arrow->weight > 0.09f && arrow->weight < 0.11f &&
+                   arrow->damage == 11,
+                   std::to_string(arrow->damage));
+            record("AMMO ENAM FormID", arrow->enchantmentFormID == 0x00092768,
+                   std::to_string(arrow->enchantmentFormID));
+        }
+        record("AMMO 0x0000BAD9 found", enchanted != nullptr);
+        if (enchanted) {
+            record("AMMO ANAM u16", enchanted->enchantmentPoints == 30,
+                   std::to_string(enchanted->enchantmentPoints));
+            record("AMMO ENAM 0x00008A4A", enchanted->enchantmentFormID == 0x00008A4A,
+                   std::to_string(enchanted->enchantmentFormID));
+            record("AMMO DATA value 12 damage 13",
+                   enchanted->value == 12 && enchanted->damage == 13,
+                   std::to_string(enchanted->value));
         }
     }
 

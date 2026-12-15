@@ -2732,14 +2732,21 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         ammo.modelPath = rec.getString("MODL");
         ammo.iconPath = rec.getString("ICON");
         ammo.enchantmentFormID = rec.getFormID("ENAM");
+        if (auto* anam = rec.findSubRecord("ANAM"); anam && anam->size() >= 2) {
+            ammo.enchantmentPoints =
+                static_cast<uint16_t>(anam->data[0] | (anam->data[1] << 8));
+        }
 
+        // DATA 18 B: Speed f32 @0, flag u8 @4 (+3 zero pad), Value u32 @8,
+        // Weight f32 @12, Damage u16 @16.
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 18) {
-            ammo.speed = readF32(data->data.data());
-            ammo.flags = readI32(data->data.data() + 4);
-            ammo.value = readI32(data->data.data() + 8);
-            ammo.weight = readF32(data->data.data() + 12);
-            ammo.damage = readU16(data->data.data() + 16);
+            const uint8_t* d = data->data.data();
+            ammo.speed = readF32(d);
+            ammo.flags = d[4];
+            ammo.value = readU32(d + 8);
+            ammo.weight = readF32(d + 12);
+            ammo.damage = readU16(d + 16);
         }
 
         m_ammo.push_back(std::move(ammo));
