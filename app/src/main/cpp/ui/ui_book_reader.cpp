@@ -897,18 +897,23 @@ void UIBookReader::renderBody() {
             // #273: a line is a sequence of text runs and image quads. The
             // image advance equals the wrap advance (token width * canvasScale),
             // so the text after a quad starts where the wrapper put it.
-            // The original grows the BookIMG quad upward from the row's baseline
-            // (0x575000: v0=(x,0,z+H) with UV v=0, v1=(x,0,z); +z is screen-up,
-            // TileText 0x5923e4 fchs). Port y is the cap top, so the baseline is
-            // y + cap height and the quad's top is baseline - H.
-            const float baseline = y + textRenderer->getTextCapHeight(bodyScale_);
+            // #278: the original's row z cursor is decremented by the row
+            // height before the row is drawn (0x576c4b..0x576c66: z -= 35), so
+            // this row's z face is acc + 35 and the baseline is that face (no
+            // extra cap height). Glyph ink spans z + g34 .. z + g34 - g28
+            // (0x573f10; see kKingthingsGlyphTopXml). The BookIMG quad grows up
+            // from the z face (0x575000: v0=(x,0,z+H) has UV v=0, v1=(x,0,z)).
+            const float linePitch =
+                lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
+            const float baseline = y + linePitch;
+            const float glyphTop = baseline - kKingthingsGlyphTopXml * canvasScale;
             float x = x0;
             std::string run;
             for (std::size_t i = 0; i < line.size();) {
                 oblivion::BookImageToken token;
                 if (oblivion::readImageTokenAt(line, i, token)) {
                     if (!run.empty()) {
-                        textRenderer->renderText(run, x, y,
+                        textRenderer->renderText(run, x, glyphTop,
                             glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
                         x += textRenderer->getTextWidth(
                             run, bodyScale_, FontType::KingthingsRegular);
@@ -925,10 +930,10 @@ void UIBookReader::renderBody() {
                 run.push_back(line[i++]);
             }
             if (!run.empty()) {
-                textRenderer->renderText(run, x, y,
+                textRenderer->renderText(run, x, glyphTop,
                     glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
             }
-            y += lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
+            y += linePitch;
         }
     };
 

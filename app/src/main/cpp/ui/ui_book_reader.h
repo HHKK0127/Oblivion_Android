@@ -117,6 +117,11 @@ private:
     static constexpr float kPaperUvMaxU = 1151.0f / 2048.0f;
     static constexpr float kPaperUvMaxV = 854.0f / 1024.0f;
 
+    // #278: the original places glyph ink from z + g34 to z + g34 - g28
+    // (0x573f10). kingthings_regular.fnt (Misc BSA): 'A'/'T'/'I' g34 = 21,
+    // g28 = 27. TextRenderer anchors a run at the capital's ink top, so the run
+    // is drawn at baseline - g34.
+    static constexpr float kKingthingsGlyphTopXml = 21.0f;
     static constexpr float kBookWrapLimitXml = 680.0f;
     static constexpr float kBookFontSize = 28.0f; // kingthings_regular.fnt offset 0
     // Line height per face, virtual px. 0xB12E08[font] = {35,35,30,60,60} maps to
