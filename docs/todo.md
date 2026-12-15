@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 114f6b13c6b37a7e38fe39ebec1b437784fae3f5 -->
+<!-- hash: eb461915941dbd84188b7c06286b98a0c778cb14 -->
 
 ## todo
 
@@ -126,10 +126,6 @@
 - [ ] `      #280` 【作製・中】グリフごとの縦メトリクス（g34/g28）で本文の縦位置を合わせる（book）
   > 起票の経緯（2026-12-15）: #278 の縦位置変更（d3cb7391）で基準が baseline に揃い、非大文字の縦差が相対的に目立つようになったため分離。実測値は /tmp/opencode/kingthings_regular.fnt（Misc BSA 抽出）と tmp/re/v908_row_z_store.md §2。
 
-## in_progress
-
-- [ ] `      #281` 【修正・中】AMMO/KEYM/SLGM/SGST/ENCH/MGEF のレイアウトを xEdit/UESP/実 ESM に合わせる
-
 ## blocked
 
 - [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
@@ -206,6 +202,8 @@
   > 2026-12-14: #273 に吸収して close。既定幅 200px [推測]、IMG_NO_ATTR ログ、高さは acc+0 を #273 側で扱う。
 - [x] `      #279` 【修正・中】INGR/ALCH/MISC/CLOT/APPA/LIGH/DOOR/FLOR のレイアウトを xEdit/UESP/実 ESM に合わせる
   > 【2026-12-15 8 レコード実 ESM 実測・実装 完了】 - 証拠: docs/evidence/esm_diff/{INGR,ALCH,MISC,CLOT,APPA,LIGH,DOOR,FLOR}.md と probe_8records.py。EsmLayoutTests 153/153、HOST RUNNER ALL GREEN。 - 1 レコード 1 コミット: 6cddac12(INGR), e7a5d717(ALCH), eef3d9d2(MISC), 3cc21706(CLOT), 0da0d013(APPA), ced2471e(LIGH), d1fa9f12(DOOR), 63a420a4(FLOR), 675bdb18(probe)。 - 型ずれ/タグ誤り: APPA DATA 13B (Type u8@0, Value u32@1, Weight f32@5, Quality f32@9; 旧コードは存在しない APPA サブレコード参照で全ずれ)、LIGH DATA 32/24B (Time s32, Radius u32, Value@24/Weight@28 逆順、24B 未読)、FLOR INGR/CNTO→PFIG/PFPC。 - 追加実装: INGR/ALCH の ENIT flags u8@4/ICON/SCRI/EFIT actorValue/SCIT、MISC の ICON/SCRI、CLOT の BMDT/ANAM/SCRI/ICON/ICO2/MOD*(ARMO と同型)、DOOR の BNAM/TNAM(DOOR に DATA は無い)、LIGH の FNAM/SNAM/SCRI。 - DATA 一致で変更なし: INGR/ALCH weight 4B、MISC value/weight 8B、CLOT value/weight 8B、DOOR DATA 不在。 - 実データでも判別不能として記録: LIGH 24B 末尾 8B は全 561 件 0 で xEdit(Falloff/FOV) と UESP(Value/Weight, 既定 1/90) が食い違い→読まない。MISC の wbMISCActorValueDecider union 分岐は 0 件。ENIT Value の符号 (s32 vs dword) は全非負で不能。
+- [x] `      #281` 【修正・中】AMMO/KEYM/SLGM/SGST/ENCH/MGEF のレイアウトを xEdit/UESP/実 ESM に合わせる
+  > 【2026-12-15 6 レコード実 ESM 実測・実装 完了】 - 証拠: docs/evidence/esm_diff/{AMMO,KEYM,SLGM,SGST,ENCH,MGEF}.md と probe_batch2.py。EsmLayoutTests 206/206、HOST RUNNER ALL GREEN。 - 1 レコード 1 コミット: 0394d931(AMMO), e55d19d1(KEYM), 6b65ac3f(SLGM), dab661a7(SGST), 7057c23c(ENCH), 918ccc00(MGEF), f4e5d315(probe)。push 済み。 - 実バグ: SGST DATA は Uses u8@0 / Value u32@1 / Weight f32@5（旧コードは Value を @0 から読み Uses が混入）。MGEF DATA は Flags u32@0 が正で、旧コードは @16 (Resist) を Flags として読んでいた。ENCH ENIT flags は u8@12（@13..15 は 0xCD 等のゴミで旧 u32 読みが汚染）。 - 追加実装: AMMO flag u8 読み + ANAM u16、KEYM SCRI、SLGM readU32 統一、SGST uses、ENCH SCIT 40 件 (4/12/16B) と flags u8、MGEF 36/64B 全必須・任意フィールド + ESCE counterEffects。 - 実データ判別不能/記録のみ: KEYM Value の符号 (s32 vs dword、全件 0)、SGST の SCIT/SCRI は実コーパス 0 件、ENCH FULL は 40/40 が SCIT 直後（トップレベル FULL は 0 件、fullName は現行維持）、MGEF assoc@8 の actorValue/FormID 判別は av<=200 の既存規則維持（wbMGEFFAssocItemDecider 境界は未検証）。
 
 ## archived
 

@@ -567,7 +567,15 @@ void TextRenderer::appendMixedRun(const std::vector<unsigned int>& codepoints, f
             float posX = currentX + g.bearing_x * fontScale;
             // y is the top of a capital cell. Cells are tight boxes around their own ink,
             // so shift each glyph down until its ink bottom reaches the shared baseline.
-            float posY = currentY + (atlas.capBaseline - g.baseline_rel) * fontScale;
+            // Book body (#280): the original draws each glyph from z + g34 to
+            // z + g34 - g28 (0x573f10), with y = the row's z face / baseline, so the
+            // per-glyph .fnt +0x34 decides the top and +0x28 (g.height) the height.
+            float posY;
+            if (bookStrictGlyphs_) {
+                posY = currentY - g.vertical_offset * fontScale;
+            } else {
+                posY = currentY + (atlas.capBaseline - g.baseline_rel) * fontScale;
+            }
 
             const float vertices[24] = {
                 posX,        posY,        g.u0, g.v0,
@@ -607,7 +615,10 @@ void TextRenderer::appendMixedRun(const std::vector<unsigned int>& codepoints, f
                 float posX = currentX + g->bearingX * cjkScale;
                 // baseline sits capBaseline rows below the cell top; bearingY is the
                 // distance (negative) from that baseline up to the ink top.
-                float posY = currentY + (atlas.capBaseline + g->bearingY) * cjkScale;
+                // Book body passes the baseline as y, so drop the capBaseline term.
+                float posY = bookStrictGlyphs_
+                                 ? currentY + g->bearingY * cjkScale
+                                 : currentY + (atlas.capBaseline + g->bearingY) * cjkScale;
 
                 const float vertices[24] = {
                     posX,           posY,           g->u0, g->v0,
@@ -979,6 +990,7 @@ bool TextRenderer::loadOblivionFnt(const char* fntPath, const char* pngPath, Fon
         g.width     = f[9];
         g.height    = f[10];
         g.baseline_rel = 0.0f;  // measured from the atlas below
+        g.vertical_offset = f[13];  // .fnt +0x34 (g34)
         oblivionFonts[idx].glyphs[cp] = g;
         parsedCount++;
     }
@@ -991,6 +1003,7 @@ bool TextRenderer::loadOblivionFnt(const char* fntPath, const char* pngPath, Fon
         space.u0 = space.v0 = space.u1 = space.v1 = 0.0f;
         space.width = space.height = 0.0f;
         space.baseline_rel = 0.0f;
+        space.vertical_offset = 0.0f;
         oblivionFonts[idx].glyphs[32] = space;
     }
     LOGI("  Parsed %d glyph records (offset %d, stride %d)",

@@ -900,20 +900,20 @@ void UIBookReader::renderBody() {
             // #278: the original's row z cursor is decremented by the row
             // height before the row is drawn (0x576c4b..0x576c66: z -= 35), so
             // this row's z face is acc + 35 and the baseline is that face (no
-            // extra cap height). Glyph ink spans z + g34 .. z + g34 - g28
-            // (0x573f10; see kKingthingsGlyphTopXml). The BookIMG quad grows up
+            // extra cap height). #280: in book mode TextRenderer draws each
+            // glyph from baseline - g34 to baseline - g34 + g28 using the .fnt
+            // +0x34 / +0x28 of that glyph (0x573f10). The BookIMG quad grows up
             // from the z face (0x575000: v0=(x,0,z+H) has UV v=0, v1=(x,0,z)).
             const float linePitch =
                 lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
             const float baseline = y + linePitch;
-            const float glyphTop = baseline - kKingthingsGlyphTopXml * canvasScale;
             float x = x0;
             std::string run;
             for (std::size_t i = 0; i < line.size();) {
                 oblivion::BookImageToken token;
                 if (oblivion::readImageTokenAt(line, i, token)) {
                     if (!run.empty()) {
-                        textRenderer->renderText(run, x, glyphTop,
+                        textRenderer->renderText(run, x, baseline,
                             glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
                         x += textRenderer->getTextWidth(
                             run, bodyScale_, FontType::KingthingsRegular);
@@ -930,7 +930,7 @@ void UIBookReader::renderBody() {
                 run.push_back(line[i++]);
             }
             if (!run.empty()) {
-                textRenderer->renderText(run, x, glyphTop,
+                textRenderer->renderText(run, x, baseline,
                     glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
             }
             y += linePitch;

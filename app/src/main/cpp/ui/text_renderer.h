@@ -141,6 +141,10 @@ private:
         // sit lower inside their cell than capitals; aligning cell tops would push
         // "o"/"n"/"s" about 8px above the capitals at UI sizes.
         float baseline_rel;
+        // .fnt record +0x34 (f[13]): the original draws a glyph from z + g34 to
+        // z + g34 - g28 (0x573f10). Used when bookStrictGlyphs_ is set (book body);
+        // the UI path keeps the atlas baseline alignment above.
+        float vertical_offset;
     };
 
     // Oblivion font atlas (loaded from .fnt + .png)
