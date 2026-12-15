@@ -127,8 +127,9 @@ struct QuestObjectiveEntry {
 // ============================================================================
 struct QuestTarget {
     uint32_t targetFormID = 0;
-    uint32_t objectiveIndex = 0;
-    uint8_t flags = 0;
+    uint32_t objectiveIndex = 0;  // legacy: QSTA has no objective index on disk
+    uint8_t flags = 0;            // QSTA byte 4: Compass Marker Ignores Locks
+    std::vector<QuestCondition> conditions;  // CTDA following QSTA
     std::string targetName;
 };
 

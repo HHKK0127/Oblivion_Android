@@ -400,6 +400,10 @@ struct QuestData {
     std::string fullName;
     uint8_t flags = 0;
     uint8_t priority = 0;
+    // 2026-12-16 probe (QUST 390 records): SCRI 255 (4 B script FormID),
+    // ICON 283 (string). DATA is 2 B flags/priority on all 390.
+    uint32_t scriptFormID = 0;
+    std::string iconPath;
     QuestRecord questRecord;
 };
 
@@ -413,16 +417,23 @@ struct InfoData {
     // text: 19,316 of 23,877 are empty and the non-empty ones read like
     // "Lucien Lachance -- sinister" or "compulsive lying". Never show it.
     std::string actingNotes;         // NAM2 — acting direction (not player text)
-    // DATA is 3 bytes on 19,276 of 19,278 records. Byte 0 is the owning topic's
-    // category (GREETING 0, HELLO/INFOGENERAL/GOODBYE/Question 1, Attack/Hit 2,
-    // Idle 6), byte 1 is a per-INFO flag byte, byte 2 carries no field.
+    // 2026-12-16 probe (INFO 19278 records): DATA is 3 B on 19276 and 2 B on
+    // 2 records. xEdit: Type u8@0, NextSpeaker u8@1, Flags u8@2. Measured:
+    // byte1 only takes 0/1/2 (NextSpeaker), byte2 carries the bit flags
+    // (0/2/10/1/4/16/8/34...). The old reader took byte1 as infoFlags.
     uint8_t responseType = 0;        // DATA[0] — owning topic category
-    uint8_t infoFlags = 0;           // DATA[1] — per-INFO flags
-    // TRDT is 16 bytes and holds no speaker FormID: bytes 8..11 are always
-    // zero. The speaker is the DIAL/INFO owner, not a TRDT field.
-    uint8_t emotionType = 0;         // TRDT[0] — 0..6
-    uint8_t emotionValue = 0;        // TRDT[4] — 0..100
+    uint8_t nextSpeaker = 0;         // DATA[1] — next speaker enum (0..2)
+    uint8_t infoFlags = 0;           // DATA[2] — per-INFO flags
+    // TRDT is 16 bytes: Emotion Type u32@0, Emotion Value s32@4, unused@8,
+    // Response Number u8@12, unused 3B.
+    uint32_t emotionType = 0;        // TRDT[0] u32 — 0..6
+    int32_t emotionValue = 0;        // TRDT[4] s32
     uint8_t responseNumber = 0;      // TRDT[12] — 1-based response ordinal
+    // 2026-12-16 probe: NAME 1342 (Add Topics), TCLT 9698 (Choices),
+    // TCLF 4141 (Link From) are 4 B DIAL FormIDs.
+    std::vector<uint32_t> addTopicFormIDs;   // NAME
+    std::vector<uint32_t> choiceFormIDs;     // TCLT
+    std::vector<uint32_t> linkFromFormIDs;   // TCLF
     // ANAM, CNAM and QSTN do not occur in INFO records, so faction and quest
     // requirements are read from CTDA conditions instead.
     uint32_t factionFormID = 0;      // Faction condition (from CTDA)
@@ -438,8 +449,11 @@ struct DialogData {
     std::string editorID;
     std::string fullName;
     std::string questName;
-    uint8_t flags = 0;
-    uint8_t dialogType = 0;          // 0=Topic, 1=Conversation, 2=Combat, 3=Persuasion, 4=Detection, 5=Service, 6=Misc
+    uint8_t flags = 0;               // DIAL has no flags subrecord (DATA is 1B type); kept for API compatibility
+    uint8_t dialogType = 0;          // DATA[0] 0=Topic, 1=Conversation, 2=Combat, 3=Persuasion, 4=Detection, 5=Service, 6=Misc
+    // 2026-12-16 probe (DIAL 3817 records): QSTI subrecords are 4 B QUST
+    // FormIDs and repeat (4372 total, all resolve to existing QUST).
+    std::vector<uint32_t> questFormIDs;
     std::vector<InfoData> infos;     // Child INFO records
 };
 

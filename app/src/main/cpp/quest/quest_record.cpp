@@ -212,8 +212,11 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
             if (recSize >= 4) {
                 std::memcpy(&target.targetFormID, recData, 4);
             }
-            if (recSize >= 8) {
-                std::memcpy(&target.objectiveIndex, recData + 4, 4);
+            if (recSize >= 5) {
+                // QSTA 8 B: Target FormID u32@0, Compass Marker Ignores
+                // Locks u8@4, unused 3 B (xEdit). Old code copied @4..7 as
+                // objectiveIndex.
+                target.flags = recData[4];
             }
             outRecord.targets.push_back(std::move(target));
             currentTarget = &outRecord.targets.back();
@@ -223,6 +226,7 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
             if (parseCondition(recData, recSize, cond)) {
                 if (currentTarget) {
                     // QSTA-owned conditions gate the target, not the stage.
+                    currentTarget->conditions.push_back(cond);
                 } else if (currentBlock) {
                     currentBlock->conditions.push_back(cond);
                 } else if (currentStage) {

@@ -835,9 +835,12 @@ void ESMFile::decodeQuest(const ESMRecord& rec) {
     qst.formID = rec.formID;
     qst.editorID = rec.getString("EDID");
     qst.fullName = rec.getString("FULL");
+    qst.iconPath = rec.getString("ICON");
+    qst.scriptFormID = rec.getFormID("SCRI");
     qst.questRecord.formID = qst.formID;
     qst.questRecord.editorID = qst.editorID;
     qst.questRecord.fullName = qst.fullName;
+    qst.questRecord.iconPath = qst.iconPath;
 
     auto* data = rec.findSubRecord("DATA");
     if (data && data->size() >= 1) {
@@ -851,15 +854,17 @@ void ESMFile::decodeQuest(const ESMRecord& rec) {
 
     QuestStageEntry* currentStage = nullptr;
     QuestStageBlock* currentBlock = nullptr;
+    QuestTarget* currentTarget = nullptr;
     uint16_t blockIndex = 0;
 
     for (const auto& sub : rec.subRecords) {
         if (std::memcmp(sub.tag, "INDX", 4) == 0 && sub.size() >= 2) {
             QuestStageEntry stage;
-            stage.stageIndex = static_cast<int32_t>(readU16(sub.data.data()));
+            stage.stageIndex = static_cast<int16_t>(readU16(sub.data.data()));
             qst.questRecord.stages.push_back(std::move(stage));
             currentStage = &qst.questRecord.stages.back();
             currentBlock = nullptr;
+            currentTarget = nullptr;
             blockIndex = 0;
         } else if (std::memcmp(sub.tag, "QSDT", 4) == 0 &&
                    currentStage && sub.size() >= 1) {
@@ -871,23 +876,40 @@ void ESMFile::decodeQuest(const ESMRecord& rec) {
             block.script.scriptType = script::ScriptType::Quest;
             currentStage->blocks.push_back(std::move(block));
             currentBlock = &currentStage->blocks.back();
-        } else if (std::memcmp(sub.tag, "CTDA", 4) == 0 && currentBlock) {
+            currentTarget = nullptr;
+        } else if (std::memcmp(sub.tag, "QSTA", 4) == 0 && sub.size() >= 8) {
+            QuestTarget target;
+            target.targetFormID = readU32(sub.data.data());
+            target.flags = sub.data[4];  // Compass Marker Ignores Locks
+            qst.questRecord.targets.push_back(std::move(target));
+            currentTarget = &qst.questRecord.targets.back();
+            currentBlock = nullptr;
+            currentStage = nullptr;
+        } else if (std::memcmp(sub.tag, "CTDA", 4) == 0) {
             QuestCondition condition;
             if (QuestRecordParser::parseCondition(
                     sub.data.data(), sub.size(), condition)) {
-                currentBlock->conditions.push_back(condition);
+                if (currentTarget) {
+                    currentTarget->conditions.push_back(condition);
+                } else if (currentBlock) {
+                    currentBlock->conditions.push_back(condition);
+                } else if (currentStage) {
+                    currentStage->conditions.push_back(condition);
+                } else {
+                    // Quest-level conditions (719 in Oblivion.esm).
+                    qst.questRecord.conditions.push_back(condition);
+                }
             }
         } else if (std::memcmp(sub.tag, "CNAM", 4) == 0 && currentBlock) {
+            size_t len = sub.size();
+            while (len > 0 && sub.data[len - 1] == 0) len--;
             currentBlock->logText.assign(
-                reinterpret_cast<const char*>(sub.data.data()), sub.size());
-            if (!currentBlock->logText.empty() &&
-                currentBlock->logText.back() == '\0') {
-                currentBlock->logText.pop_back();
-            }
+                reinterpret_cast<const char*>(sub.data.data()), len);
             if (currentStage->logText.empty()) {
                 currentStage->logText = currentBlock->logText;
             }
-        } else if (std::memcmp(sub.tag, "SCHR", 4) == 0 && currentBlock) {
+        } else if ((std::memcmp(sub.tag, "SCHR", 4) == 0 ||
+                    std::memcmp(sub.tag, "SCHD", 4) == 0) && currentBlock) {
             decodeInlineScriptHeader(sub, currentBlock->script);
         } else if (std::memcmp(sub.tag, "SCDA", 4) == 0 && currentBlock) {
             // SCDA is split across multiple subrecords when the compiled script
@@ -901,9 +923,6 @@ void ESMFile::decodeQuest(const ESMRecord& rec) {
         } else if (std::memcmp(sub.tag, "SCRO", 4) == 0 &&
                    currentBlock && sub.size() >= 4) {
             currentBlock->script.references.push_back(readU32(sub.data.data()));
-        } else if (std::memcmp(sub.tag, "QSTA", 4) == 0) {
-            currentStage = nullptr;
-            currentBlock = nullptr;
         }
     }
 
@@ -919,8 +938,12 @@ void ESMFile::decodeDialog(const ESMRecord& rec) {
     auto* data = rec.findSubRecord("DATA");
     if (data && data->size() >= 1) {
         dia.dialogType = data->data[0];
-        if (data->size() >= 2) {
-            dia.flags = data->data[1];
+    }
+
+    // QSTI: 4 B QUST FormIDs (repeat; 4372 total in Oblivion.esm).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "QSTI", 4) == 0 && sub.size() >= 4) {
+            dia.questFormIDs.push_back(readU32(sub.data.data()));
         }
     }
 
@@ -940,23 +963,38 @@ void decodeInfoRecord(const ESMRecord& rec, InfoData& info) {
     // NAM2 = acting direction for the performer, not player-facing text.
     info.actingNotes = rec.getString("NAM2");
 
-    // DATA is 3 bytes on 19,276 of 19,278 records, so the old >= 4 guard never
-    // ran and left responseType and flags at zero for every INFO.
+    // DATA: Type u8@0, NextSpeaker u8@1, Flags u8@2 (xEdit; 3 B on 19276,
+    // 2 B on 2 records).
     auto* data = rec.findSubRecord("DATA");
     if (data && data->size() >= 1) {
         info.responseType = data->data[0];
         if (data->size() >= 2) {
-            info.infoFlags = data->data[1];
+            info.nextSpeaker = data->data[1];
+        }
+        if (data->size() >= 3) {
+            info.infoFlags = data->data[2];
         }
     }
 
-    // TRDT is 16 bytes: emotion type, emotion value and a 1-based response
-    // ordinal. Bytes 8..11 are always zero, so there is no speaker FormID here.
+    // TRDT (16 B): Emotion Type u32@0, Emotion Value s32@4, unused@8,
+    // Response Number u8@12, unused 3 B.
     auto* trdt = rec.findSubRecord("TRDT");
     if (trdt && trdt->size() >= 13) {
-        info.emotionType = trdt->data[0];
-        info.emotionValue = trdt->data[4];
+        info.emotionType = readU32(trdt->data.data());
+        info.emotionValue = readI32(trdt->data.data() + 4);
         info.responseNumber = trdt->data[12];
+    }
+
+    // NAME (Add Topics), TCLT (Choices), TCLF (Link From): 4 B DIAL FormIDs.
+    for (const auto& sub : rec.subRecords) {
+        if (sub.size() < 4) continue;
+        if (std::memcmp(sub.tag, "NAME", 4) == 0) {
+            info.addTopicFormIDs.push_back(readU32(sub.data.data()));
+        } else if (std::memcmp(sub.tag, "TCLT", 4) == 0) {
+            info.choiceFormIDs.push_back(readU32(sub.data.data()));
+        } else if (std::memcmp(sub.tag, "TCLF", 4) == 0) {
+            info.linkFromFormIDs.push_back(readU32(sub.data.data()));
+        }
     }
 
     // QSTI = linked quest FormID
@@ -987,7 +1025,10 @@ void decodeInfoRecord(const ESMRecord& rec, InfoData& info) {
     }
 
     for (const auto& sub : rec.subRecords) {
-        if (std::memcmp(sub.tag, "SCHR", 4) == 0) {
+        if (std::memcmp(sub.tag, "SCHR", 4) == 0 ||
+            std::memcmp(sub.tag, "SCHD", 4) == 0) {
+            // SCHD (47 INFO records) is the old header form; the first 20 B
+            // carry the same fields as SCHR.
             decodeInlineScriptHeader(sub, info.resultScript);
         } else if (std::memcmp(sub.tag, "SCDA", 4) == 0) {
             // Concatenate every chunk: long scripts are split across subrecords.

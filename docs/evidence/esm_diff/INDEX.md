@@ -64,6 +64,9 @@ WTHR    | DATA 15B の全フィールド/flags/lightningColor に修正 (37件) 
 ROAD    | PGRP 16B/点, PGRR 12B vec3 接続点に修正 (2件)     | PGRP connection バイト未保持                              | -                                | -          | ROAD.md
 SBSP    | DNAM 12B (x,y,z) (33件, 一致)                     | -                                                        | -                                | -          | SBSP.md
 CSTY    | CSTD dodge/lr/flags/doNotAcquire + CSAD raw に修正 (126件) | CSTD/CSAD 残りは raw のみ                        | -                                | -          | CSTY.md
+QUST    | DATA flags/prio, INDX s16, QSDT/SCHR/SCDA/SCTX/SCRO/CNAM, 直下CTDA 719, QSTA targets 1154+CTDA 2115, SCRI/ICON に修正 (390) | CTDT 0件 | - | - | QUST.md
+DIAL    | EDID/FULL/DATA type, QSTI 4372 FormID 配列 (3817)      | flags は xEdit に無し(常に0)                             | -                                | -          | DIAL.md
+INFO    | DATA Type/NextSpeaker/Flags に修正, TRDT u32/s32, QSTI/NAM1/NAM2, NAME/TCLT/TCLF 配列, SCHD 47件, scripts (19278) | CTDT 72件 (旧条件) | - | - | INFO.md
 CLMT    | EDID, WLST 8B 配列 (weatherFormID+chance, 32件), TNAM 6B | FNAM/GNAM sun path, MODL/MODB model (未接続)          | -                                | -          | CLMT.md
 REFR    | NAME 4B, DATA 24B (pos xyz + rot xyz), XSCL, XTEL 28B, cell/refType | 残り約 20 サブレコード (XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL) | - | DATA 座標照合 (§7) | REFR.md
 ACHR    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XMRC/XHRS 等 (記録のみ)                          | -                                | (REFR と同様) | REFR.md

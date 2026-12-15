@@ -29,6 +29,7 @@ using oblivion::ClothingData;
 using oblivion::CombatStyleData;
 using oblivion::ContainerData;
 using oblivion::CreatureData;
+using oblivion::DialogData;
 using oblivion::DoorData;
 using oblivion::EffectShaderData;
 using oblivion::EnchantmentData;
@@ -39,6 +40,7 @@ using oblivion::GameSettingData;
 using oblivion::GlobalVariableData;
 using oblivion::GrassData;
 using oblivion::HairData;
+using oblivion::InfoData;
 using oblivion::IdleAnimationData;
 using oblivion::IngredientData;
 using oblivion::KeyData;
@@ -48,6 +50,7 @@ using oblivion::LeveledListData;
 using oblivion::LightData;
 using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
+using oblivion::QuestData;
 using oblivion::RaceData;
 using oblivion::ReferenceData;
 using oblivion::RegionData;
@@ -1937,6 +1940,124 @@ bool EsmLayoutTests::runAllTests() {
         record("CSTY 0x00097608 dodge/lr",
                style && style->dodgeChance == 75 && style->lrChance == 50,
                style ? std::to_string(style->dodgeChance) : "missing");
+    }
+
+    // Phase 4: QUST / DIAL / INFO.
+    {
+        const auto& quests = esm.getQuests();
+        record("QUST count 390", quests.size() == 390,
+               "got " + std::to_string(quests.size()));
+        size_t stages = 0, blocks = 0, targets = 0;
+        size_t questConds = 0, stageConds = 0, blockConds = 0, targetConds = 0;
+        size_t bytecode = 0, sourceBytes = 0, refs = 0, scri = 0, icons = 0;
+        const QuestData* divide = nullptr;
+        for (const auto& q : quests) {
+            questConds += q.questRecord.conditions.size();
+            stages += q.questRecord.stages.size();
+            targets += q.questRecord.targets.size();
+            if (q.scriptFormID != 0) scri++;
+            if (!q.iconPath.empty()) icons++;
+            for (const auto& st : q.questRecord.stages) {
+                stageConds += st.conditions.size();
+                for (const auto& bl : st.blocks) {
+                    blocks++;
+                    blockConds += bl.conditions.size();
+                    bytecode += bl.script.bytecode.size();
+                    sourceBytes += bl.script.source.size();
+                    refs += bl.script.references.size();
+                }
+            }
+            for (const auto& tg : q.questRecord.targets) {
+                targetConds += tg.conditions.size();
+            }
+            if (q.formID == 0x00081DD5) divide = &q;
+        }
+        record("QUST aggregate stages/blocks/targets",
+               stages == 2516 && blocks == 2978 && targets == 1154,
+               std::to_string(stages) + "/" + std::to_string(blocks) + "/" +
+                   std::to_string(targets));
+        record("QUST conditions 719+950+2115=3784",
+               questConds == 719 && blockConds == 950 &&
+               targetConds == 2115 &&
+               questConds + stageConds + blockConds + targetConds == 3784,
+               std::to_string(questConds) + "/" + std::to_string(blockConds) +
+                   "/" + std::to_string(targetConds));
+        record("QUST scripts/icon/scri totals",
+               bytecode == 88212 && sourceBytes == 246996 && refs == 6119 &&
+               scri == 255 && icons == 283,
+               std::to_string(bytecode) + "/" + std::to_string(sourceBytes));
+        record("QUST 0x00081DD5 SE46 data/targets",
+               divide && divide->editorID == "SE46" &&
+               divide->fullName == "The Great Divide" &&
+               divide->flags == 1 && divide->priority == 40 &&
+               divide->scriptFormID == 0x00081F5B &&
+               divide->iconPath == "Quests\\iconSEMisc.dds" &&
+               !divide->questRecord.stages.empty() &&
+               divide->questRecord.stages[0].stageIndex == 10 &&
+               !divide->questRecord.stages[0].blocks.empty() &&
+               divide->questRecord.stages[0].blocks[0].logText.rfind("A resident of Split", 0) == 0 &&
+               divide->questRecord.targets.size() >= 2 &&
+               divide->questRecord.targets[0].targetFormID == 0x0001656A &&
+               divide->questRecord.targets[0].flags == 0 &&
+               divide->questRecord.targets[0].conditions.size() == 2 &&
+               divide->questRecord.targets[1].targetFormID == 0x00017646,
+               divide ? std::to_string(divide->questRecord.targets.size()) : "missing");
+    }
+
+    {
+        const auto& dialogs = esm.getDialogs();
+        record("DIAL count 3817", dialogs.size() == 3817,
+               "got " + std::to_string(dialogs.size()));
+        size_t qstiTotal = 0, infoTotal = 0;
+        size_t addTopics = 0, choices = 0, linkFrom = 0;
+        size_t infoBytecode = 0, infoSource = 0, infoRefs = 0;
+        const DialogData* admire = nullptr;
+        for (const auto& d : dialogs) {
+            qstiTotal += d.questFormIDs.size();
+            infoTotal += d.infos.size();
+            for (const auto& i : d.infos) {
+                addTopics += i.addTopicFormIDs.size();
+                choices += i.choiceFormIDs.size();
+                linkFrom += i.linkFromFormIDs.size();
+                infoBytecode += i.resultScript.bytecode.size();
+                infoSource += i.resultScript.source.size();
+                infoRefs += i.resultScript.references.size();
+            }
+            if (d.formID == 0x000000AA) admire = &d;
+        }
+        record("DIAL QSTI total 4372 / INFO total 19278",
+               qstiTotal == 4372 && infoTotal == 19278,
+               std::to_string(qstiTotal) + "/" + std::to_string(infoTotal));
+        record("DIAL 0xAA type/QSTI",
+               admire && admire->dialogType == 3 &&
+               admire->questFormIDs.size() == 2 &&
+               admire->questFormIDs[0] == 0x0001E722 &&
+               admire->questFormIDs[1] == 0x00010602,
+               admire ? std::to_string(admire->questFormIDs.size()) : "missing");
+        record("INFO links NAME/TCLT/TCLF 1342/9698/4141",
+               addTopics == 1342 && choices == 9698 && linkFrom == 4141,
+               std::to_string(addTopics) + "/" + std::to_string(choices) + "/" +
+                   std::to_string(linkFrom));
+        record("INFO scripts bytecode 132859 / source 284370 / refs 8405",
+               infoBytecode == 132859 && infoSource == 284370 &&
+               infoRefs == 8405,
+               std::to_string(infoBytecode) + "/" + std::to_string(infoSource));
+
+        const InfoData* sample = nullptr;
+        for (const auto& d : dialogs) {
+            for (const auto& i : d.infos) {
+                if (i.formID == 0x0018B2A8) sample = &i;
+            }
+        }
+        record("INFO 0x0018B2A8 DATA/TRDT/NAM1",
+               sample && sample->responseType == 3 &&
+               sample->nextSpeaker == 0 && sample->infoFlags == 2 &&
+               sample->emotionType == 0 && sample->emotionValue == 50 &&
+               sample->responseNumber == 1 &&
+               sample->questFormID == 0x00010602 &&
+               sample->responseText == "Don't talk such rot." &&
+               sample->actingNotes == "REC - Nord male, Orc male",
+               sample ? std::to_string(sample->infoFlags) : "missing");
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

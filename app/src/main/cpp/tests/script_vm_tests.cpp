@@ -1496,7 +1496,8 @@ void ScriptVMTests::testScriptManager() {
 
         addSub("NAM1", ascii("Greetings, traveler."));
         addSub("NAM2", ascii("Lucien Lachance -- sinister"));
-        addSub("DATA", {0x01, 0x0A, 0x00});
+        // DATA: type=1, nextSpeaker=1, flags=0x0A (xEdit Type/NextSpeaker/Flags).
+        addSub("DATA", {0x01, 0x01, 0x0A});
         // TRDT: emotion type 3, emotion value 50, ordinal 2, filler 0xCD.
         std::vector<uint8_t> trdt(16, 0x00);
         trdt[0] = 0x03;
@@ -1526,7 +1527,8 @@ void ScriptVMTests::testScriptManager() {
         const bool ok = info.formID == 0x00012345 &&
                         info.responseText == "Greetings, traveler." &&
                         info.actingNotes == "Lucien Lachance -- sinister" &&
-                        info.responseType == 0x01 && info.infoFlags == 0x0A &&
+                        info.responseType == 0x01 && info.nextSpeaker == 0x01 &&
+                        info.infoFlags == 0x0A &&
                         info.emotionType == 3 && info.emotionValue == 50 &&
                         info.responseNumber == 2 &&
                         info.questFormID == 0x0000ABCD &&
