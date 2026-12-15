@@ -1513,23 +1513,27 @@ void ESMFile::decodeSkill(const ESMRecord& rec) {
     skill.fullName = rec.getString("FULL");
     skill.description = rec.getString("DESC");
 
-    // SKDT subrecord: skill data (16 bytes)
-    // struct { uint32_t skillID; uint32_t specialization; float useMult; float offsetMult; }
-    auto* skdt = rec.findSubRecord("SKDT");
-    if (skdt && skdt->size() >= 16) {
-        skill.skillID = readU32(skdt->data.data());
-        skill.specialization = readU32(skdt->data.data() + 4);
-        std::memcpy(&skill.useMult, skdt->data.data() + 8, 4);
-        std::memcpy(&skill.offsetMult, skdt->data.data() + 12, 4);
+    // INDX: skill enum s32.
+    if (auto* indx = rec.findSubRecord("INDX"); indx && indx->size() >= 4) {
+        skill.skillID = static_cast<uint32_t>(readI32(indx->data.data()));
     }
 
-    // ANAM: governing attribute
-    auto* anam = rec.findSubRecord("ANAM");
-    if (anam && anam->size() >= 4) {
-        uint32_t attr;
-        std::memcpy(&attr, anam->data.data(), 4);
-        skill.governingAttribute.push_back(attr);
+    // DATA (20 B): Action s32@0, Attribute u32@4, Specialization u32@8,
+    // Use Values f32@12/f32@16.
+    if (auto* data = rec.findSubRecord("DATA"); data && data->size() >= 20) {
+        const uint8_t* d = data->data.data();
+        skill.skillID = static_cast<uint32_t>(readI32(d));
+        skill.governingAttribute.push_back(readU32(d + 4));
+        skill.specialization = readU32(d + 8);
+        skill.useMult = readF32(d + 12);
+        skill.offsetMult = readF32(d + 16);
     }
+
+    skill.iconPath = rec.getString("ICON");
+    skill.apprenticeText = rec.getString("ANAM");
+    skill.journeymanText = rec.getString("JNAM");
+    skill.expertText = rec.getString("ENAM");
+    skill.masterText = rec.getString("MNAM");
 
     m_skills.push_back(std::move(skill));
 }
@@ -2113,39 +2117,44 @@ void ESMFile::decodeFaction(const ESMRecord& rec) {
     faction.editorID = rec.getString("EDID");
     faction.fullName = rec.getString("FULL");
 
-    // CRIM: crime gold multiplier
-    auto* crim = rec.findSubRecord("CRIM");
-    if (crim && crim->size() >= 4) {
-        faction.crimeGoldMultiplier = readI32(crim->data.data());
+    // DATA: 1 B flags.
+    if (auto* data = rec.findSubRecord("DATA"); data && data->size() >= 1) {
+        faction.flags = data->data[0];
     }
 
-    // RNAM: rank name; MNAM: male rank data (position, perks)
-    // These come in alternating pairs
-    for (size_t i = 0; i < rec.subRecords.size(); i++) {
-        const auto& sub = rec.subRecords[i];
+    // CNAM: 4 B float crime gold multiplier.
+    if (auto* cnam = rec.findSubRecord("CNAM"); cnam && cnam->size() >= 4) {
+        faction.crimeGoldMultiplier = readF32(cnam->data.data());
+    }
+
+    // Ranks: RNAM(s32 rank#) then optional MNAM/FNAM/INAM strings.
+    auto subString = [](const SubRecord& s) {
+        size_t len = 0;
+        while (len < s.data.size() && s.data[len] != 0) len++;
+        return std::string(reinterpret_cast<const char*>(s.data.data()), len);
+    };
+    for (const auto& sub : rec.subRecords) {
         if (std::memcmp(sub.tag, "RNAM", 4) == 0) {
             FactionRank rank;
-            rank.rankName = std::string(reinterpret_cast<const char*>(sub.data.data()), sub.data.size());
-            // Next subrecord should be MNAM
-            if (i + 1 < rec.subRecords.size() &&
-                std::memcmp(rec.subRecords[i + 1].tag, "MNAM", 4) == 0) {
-                const auto& mnam = rec.subRecords[i + 1];
-                if (mnam.size() >= 4) {
-                    rank.rankData = readU32(mnam.data.data());
-                }
-            }
+            if (sub.size() >= 4) rank.rankNumber = readI32(sub.data.data());
             faction.ranks.push_back(rank);
+        } else if (faction.ranks.empty()) {
+            continue;
+        } else if (std::memcmp(sub.tag, "MNAM", 4) == 0) {
+            faction.ranks.back().maleName = subString(sub);
+        } else if (std::memcmp(sub.tag, "FNAM", 4) == 0) {
+            faction.ranks.back().femaleName = subString(sub);
+        } else if (std::memcmp(sub.tag, "INAM", 4) == 0) {
+            faction.ranks.back().insignia = subString(sub);
         }
     }
 
-    // XNAM: faction relations
-    for (size_t i = 0; i < rec.subRecords.size(); i++) {
-        const auto& sub = rec.subRecords[i];
-        if (std::memcmp(sub.tag, "XNAM", 4) == 0 && sub.size() >= 12) {
+    // XNAM: 8 B faction relations (target FormID + modifier s32).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "XNAM", 4) == 0 && sub.size() >= 8) {
             FactionRelation rel;
-            std::memcpy(&rel.factionFormID, sub.data.data(), 4);
-            std::memcpy(&rel.modifier, sub.data.data() + 4, 4);
-            std::memcpy(&rel.groupFlags, sub.data.data() + 8, 4);
+            rel.factionFormID = readU32(sub.data.data());
+            rel.modifier = readI32(sub.data.data() + 4);
             faction.relations.push_back(rel);
         }
     }

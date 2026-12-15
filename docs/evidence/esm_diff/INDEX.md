@@ -39,6 +39,12 @@ NPC_    | ACBS (level s16@10含む), AIDT, DATA 33B, CNAM/RNAM/SNAM先頭, INAM/
 CREA    | ACBS, AIDT, DATA 20B, RNAM/Attack reach, ZNAM/TNAM/BNAM/WNAM/CSCR/SCRI/INAM/SPLO | NIFZ/NIFT/MOD*, CSDT/CSDC/CSDI sound types, KFFZ, 複数 SNAM, NAM0/NAM1, PC level offset 負値 | -                                | 体力/level clamp/商人 gold (§6) | CREA.md
 PACK    | PKDT 8B/4B, PLDT/PTDT 12B, PSDT (month/dayOfWeek/date/time/duration), CTDA 6172 | CTDT 20B (18件, 旧条件形式)                              | -                                | AI 移動 (§7) | PACK.md
 CELL    | DATA flags 1B (bit0 interior), XCLC, XCLL 36B, XCLW/XCWT, XCMT/XCCM/XOWN/XGLB/XRNK/XCLR | - (色のバイト順正規化は未実施)                          | DATA bit0 は xEdit 採用 (UESP食い違い記録) | 屋外セル配置 (§7) | CELL.md
+GLOB    | EDID, FNAM type u8, FLTV f32 (94件, 一致)       | -                                                        | -                                | -          | GLOB.md
+GMST    | EDID, DATA (EDID 先頭 s/f/i で型分け, 382件)     | -                                                        | -                                | -          | GMST.md
+SKIL    | INDX + DATA 20B (action/attr/spec/use2) に修正, DESC/ICON/ランクテキスト | -                                | -                                | -          | SKIL.md
+BSGN    | EDID/FULL/ICON/DESC, SPLO 配列 (16件)            | -                                                        | -                                | -          | BSGN.md
+FACT    | DATA flags, CNAM f32, RNAM rank#+MNAM/FNAM/INAM, XNAM 8B (660) に修正 | -                         | -                                | -          | FACT.md
+SCPT    | EDID, SCHR 20B, SCDA 非圧縮, SCTX, SLSD/SCVR/SCRV/SCRO (2393件) | SCDA zlib 圧縮は実コーパス0件 (将来未対応) | -                                | -          | SCPT.md
 EFSH    | EDID, ICON/ICO2, DATA 224B/96B raw, flags u8 | DATA のシェーダー各フィールド（raw保持のみ）              | -                                | -          | EFSH.md
 EYES    | EDID/FULL/ICON, DATA u8 playable (13件, RACE ENAM 30解決) | -                                                 | -                                | -          | EYES.md
 HAIR    | EDID/FULL/MODL/ICON, DATA u8 flags (57件, RACE HNAM 197解決) | MODB (未使用)                                    | -                                | -          | HAIR.md

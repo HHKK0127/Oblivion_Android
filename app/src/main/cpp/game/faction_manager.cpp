@@ -110,7 +110,8 @@ std::string FactionManager::getFactionRankName(uint32_t factionFormID, int32_t r
     if (!faction) return "Unknown";
 
     if (rank >= 0 && rank < static_cast<int32_t>(faction->ranks.size())) {
-        return faction->ranks[rank].rankName;
+        const auto& f = faction->ranks[rank];
+        return !f.maleName.empty() ? f.maleName : f.femaleName;
     }
 
     return "Member";

@@ -20,6 +20,7 @@ using oblivion::AlchemyData;
 using oblivion::AmmoData;
 using oblivion::ApparatusData;
 using oblivion::AIPackageData;
+using oblivion::BirthsignData;
 using oblivion::BookData;
 using oblivion::CellData;
 using oblivion::ClassData;
@@ -31,7 +32,10 @@ using oblivion::DoorData;
 using oblivion::EffectShaderData;
 using oblivion::EnchantmentData;
 using oblivion::ESMFile;
+using oblivion::FactionData;
 using oblivion::FloraData;
+using oblivion::GameSettingData;
+using oblivion::GlobalVariableData;
 using oblivion::HairData;
 using oblivion::IdleAnimationData;
 using oblivion::IngredientData;
@@ -44,6 +48,7 @@ using oblivion::RaceData;
 using oblivion::ReferenceData;
 using oblivion::RegionData;
 using oblivion::SigilStoneData;
+using oblivion::SkillData;
 using oblivion::SoulGemData;
 using oblivion::SpellData;
 using oblivion::AnimationObjectData;
@@ -51,6 +56,8 @@ using oblivion::EyesData;
 using oblivion::TerrainData;
 using oblivion::WeaponData;
 using oblivion::WorldData;
+using oblivion::script::ScriptData;
+using oblivion::script::ScriptType;
 
 namespace {
 
@@ -1561,6 +1568,155 @@ bool EsmLayoutTests::runAllTests() {
         record("EFSH DATA sizes 224x100 / 96x2",
                size224 == 100 && size96 == 2,
                std::to_string(size224) + "/" + std::to_string(size96));
+    }
+
+    // GLOB (94) / GMST (382): FNAM type + FLTV float; EDID-prefix union type.
+    {
+        const auto& globals = esm.getGlobalVariables();
+        record("GLOB count 94", globals.size() == 94,
+               "got " + std::to_string(globals.size()));
+        const GlobalVariableData* spawn = nullptr;
+        for (const auto& g : globals) {
+            if (g.formID == 0x0008D9DA) spawn = &g;
+        }
+        record("GLOB 0x0008D9DA type/value",
+               spawn && spawn->editorID == "SEKnightSpawnTime" &&
+               spawn->valueType == 's' &&
+               spawn->value > 3.99f && spawn->value < 4.01f,
+               spawn ? std::to_string(spawn->value) : "missing");
+
+        const auto& settings = esm.getGameSettings();
+        record("GMST count 382", settings.size() == 382,
+               "got " + std::to_string(settings.size()));
+        const GameSettingData* fdelay = nullptr;
+        const GameSettingData* imax = nullptr;
+        const GameSettingData* sstr = nullptr;
+        for (const auto& s : settings) {
+            if (s.formID == 0x000181A5) fdelay = &s;
+            if (s.formID == 0x0000CBD9) imax = &s;
+            if (s.formID == 0x00045D2F) sstr = &s;
+        }
+        record("GMST f/i/s values",
+               fdelay && fdelay->valueType == 'f' &&
+               fdelay->numericValue > 0.149f && fdelay->numericValue < 0.151f &&
+               imax && imax->valueType == 'i' &&
+               imax->numericValue == 4.0f &&
+               sstr && sstr->valueType == 's' &&
+               sstr->stringValue == "Shivering Isles Bounty:",
+               fdelay ? std::to_string(fdelay->numericValue) : "missing");
+    }
+
+    // SKIL (21): INDX + DATA 20 B; rank texts ANAM/JNAM/ENAM/MNAM.
+    {
+        const auto& skills = esm.getSkills();
+        record("SKIL count 21", skills.size() == 21,
+               "got " + std::to_string(skills.size()));
+        const SkillData* alchemy = nullptr;
+        for (const auto& s : skills) {
+            if (s.formID == 0x00000044) alchemy = &s;
+        }
+        record("SKIL 0x00000044 Alchemy DATA",
+               alchemy && alchemy->skillID == 19 &&
+               alchemy->governingAttribute.size() == 1 &&
+               alchemy->governingAttribute[0] == 1 &&
+               alchemy->specialization == 1 &&
+               alchemy->useMult > 4.99f && alchemy->useMult < 5.01f &&
+               alchemy->offsetMult > 0.49f && alchemy->offsetMult < 0.51f &&
+               !alchemy->description.empty() &&
+               !alchemy->iconPath.empty() &&
+               !alchemy->apprenticeText.empty() &&
+               !alchemy->masterText.empty(),
+               alchemy ? std::to_string(alchemy->skillID) : "missing");
+    }
+
+    // BSGN (13): EDID/FULL/ICON/DESC + SPLO array (16 total).
+    {
+        const auto& signs = esm.getBirthsigns();
+        record("BSGN count 13", signs.size() == 13,
+               "got " + std::to_string(signs.size()));
+        size_t sploTotal = 0;
+        const BirthsignData* tower = nullptr;
+        for (const auto& s : signs) {
+            sploTotal += s.spellFormIDs.size();
+            if (s.formID == 0x0001FD9C) tower = &s;
+        }
+        record("BSGN SPLO total 16", sploTotal == 16,
+               std::to_string(sploTotal));
+        record("BSGN 0x0001FD9C Tower spells",
+               tower && tower->fullName == "The Tower" &&
+               tower->spellFormIDs.size() == 2 &&
+               tower->spellFormIDs[0] == 0x00022A6C &&
+               tower->spellFormIDs[1] == 0x000CB623,
+               tower ? std::to_string(tower->spellFormIDs.size()) : "missing");
+    }
+
+    // FACT (476): DATA u8 flags, CNAM f32 crime gold, RNAM rank# +
+    // MNAM/FNAM/INAM strings, XNAM 8 B relations (660 total).
+    {
+        const auto& factions = esm.getFactions();
+        record("FACT count 476", factions.size() == 476,
+               "got " + std::to_string(factions.size()));
+        size_t relTotal = 0, rankTotal = 0, insigniaTotal = 0;
+        const FactionData* club = nullptr;
+        const FactionData* keepers = nullptr;
+        for (const auto& f : factions) {
+            relTotal += f.relations.size();
+            rankTotal += f.ranks.size();
+            for (const auto& r : f.ranks) if (!r.insignia.empty()) insigniaTotal++;
+            if (f.formID == 0x00080D18) club = &f;
+            if (f.formID == 0x0008FAB6) keepers = &f;
+        }
+        record("FACT totals relations 660 / ranks 193 / insignia 69",
+               relTotal == 660 && rankTotal == 193 && insigniaTotal == 69,
+               std::to_string(relTotal) + "/" + std::to_string(rankTotal) + "/" +
+                   std::to_string(insigniaTotal));
+        record("FACT 0x00080D18 flags/CNAM/rank/XNAM",
+               club && club->flags == 1 &&
+               club->crimeGoldMultiplier > 0.99f &&
+               club->crimeGoldMultiplier < 1.01f &&
+               club->ranks.size() == 1 &&
+               club->ranks[0].rankNumber == 0 &&
+               club->ranks[0].maleName == "Fighter" &&
+               club->ranks[0].femaleName == "Fighter" &&
+               club->relations.size() == 1 &&
+               club->relations[0].factionFormID == 0x00080D18 &&
+               club->relations[0].modifier == 15,
+               club ? std::to_string(club->ranks.size()) : "missing");
+        record("FACT 0x0008FAB6 XNAM -100",
+               keepers && keepers->relations.size() == 1 &&
+               keepers->relations[0].factionFormID == 0x00019D51 &&
+               keepers->relations[0].modifier == -100,
+               keepers ? std::to_string(keepers->relations[0].modifier) : "missing");
+    }
+
+    // SCPT (2393): SCHR 20 B, SCDA uncompressed (compiledLength == SCDA
+    // length on all records, single chunk), SCTX source, SLSD/SCVR vars,
+    // SCRO refs.
+    {
+        const auto& scripts = esm.getScripts();
+        record("SCPT count 2393", scripts.size() == 2393,
+               "got " + std::to_string(scripts.size()));
+        size_t bytecodeTotal = 0, varTotal = 0, refTotal = 0;
+        const ScriptData* gate = nullptr;
+        for (const auto& s : scripts) {
+            bytecodeTotal += s.bytecode.size();
+            varTotal += s.variables.size();
+            refTotal += s.references.size();
+            if (s.formID == 0x0009764C) gate = &s;
+        }
+        record("SCPT totals bytecode 807893 / vars 7266 / refs 10848",
+               bytecodeTotal == 807893 && varTotal == 7266 &&
+               refTotal == 10848,
+               std::to_string(bytecodeTotal) + "/" + std::to_string(varTotal) +
+                   "/" + std::to_string(refTotal));
+        record("SCPT 0x0009764C header/bytecode/source",
+               gate && gate->editorID == "SE09RootGateMania02SCRIPT" &&
+               gate->scriptType == ScriptType::Object &&
+               gate->refCount == 3 && gate->compiledLength == 520 &&
+               gate->lastVarIndex == 7 && gate->bytecode.size() == 520 &&
+               gate->variables.size() == 7 && gate->references.size() == 1 &&
+               gate->source.rfind("scn SE09RootGateMania02SCRIPT", 0) == 0,
+               gate ? std::to_string(gate->bytecode.size()) : "missing");
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

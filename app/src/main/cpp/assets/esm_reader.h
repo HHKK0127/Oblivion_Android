@@ -608,12 +608,23 @@ struct SkillData {
     std::string editorID;
     std::string fullName;
     std::string description;
-    uint32_t skillID = 0;        // Skill enum value (0-21)
+    std::string iconPath;
+    // 2026-12-16 probe (SKIL 21 records): INDX s32 = skill ID (12..32),
+    // DATA 20 B = Action s32@0, Attribute u32@4, Specialization u32@8,
+    // Use Values f32×2 @12/@16. The old decoder looked for a non-existent
+    // SKDT subrecord and read ANAM (a text string) as a 4 B attribute, so
+    // every DATA field stayed at its default.
+    uint32_t skillID = 0;        // INDX / Action enum (12..32)
     uint32_t specialization = 0; // 0=Combat, 1=Magic, 2=Stealth
-    float useMult = 0.0f;        // Experience multiplier
-    float offsetMult = 0.0f;     // Offset multiplier
-    uint32_t improveMult = 0;    // Improvement multiplier
-    std::vector<uint32_t> governingAttribute; // Which attribute governs this skill
+    float useMult = 0.0f;        // Use Value 0 (@12)
+    float offsetMult = 0.0f;     // Use Value 1 (@16)
+    uint32_t improveMult = 0;    // unused legacy field
+    std::vector<uint32_t> governingAttribute; // Attribute (@4)
+    // ANAM/JNAM/ENAM/MNAM rank descriptions.
+    std::string apprenticeText;
+    std::string journeymanText;
+    std::string expertText;
+    std::string masterText;
 };
 
 /// Birthsign (BSGN) record
@@ -933,24 +944,33 @@ struct BookData {
 
 /// Faction (FACT) record
 struct FactionRank {
-    std::string rankName;
-    uint32_t rankData = 0;  // rank int, perks, etc.
+    // 2026-12-16 probe (FACT 476 records): each rank is RNAM(s32 rank#),
+    // MNAM(male zstring), FNAM(female zstring), INAM(insignia zstring).
+    int32_t rankNumber = 0;
+    std::string maleName;
+    std::string femaleName;
+    std::string insignia;
 };
 
 struct FactionRelation {
     uint32_t factionFormID = 0;
     int32_t modifier = 0;
-    uint32_t groupFlags = 0;
 };
 
 struct FactionData {
     uint32_t formID = 0;
     std::string editorID;
     std::string fullName;              // FULL name
-    uint32_t flags = 0;
-    int32_t crimeGoldMultiplier = 0;   // CRIM subrecord
-    std::vector<FactionRank> ranks;    // RNAM + MNAM pairs
-    std::vector<FactionRelation> relations;  // XNAM subrecords
+    uint8_t flags = 0;                 // DATA 1 B flags
+    // CNAM 4 B float crime gold multiplier (347/476; default 1.0 when absent;
+    // 346 values 1.0, 1 value 1.5). Old code looked for non-existent CRIM
+    // and read it as an int, so the value was always 0.
+    float crimeGoldMultiplier = 1.0f;
+    std::vector<FactionRank> ranks;
+    // XNAM 8 B = target faction FormID u32 + modifier s32 (660 records, all
+    // targets exist; range -200..100). Old code required >=12 B so relations
+    // were never parsed.
+    std::vector<FactionRelation> relations;
 };
 
 /// Race (RACE) record
