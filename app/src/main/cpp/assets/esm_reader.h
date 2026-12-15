@@ -1134,6 +1134,9 @@ struct KeyData {
     std::string iconPath;
     uint32_t value = 0;
     float weight = 0.0f;
+    // 2026-12-15 probe (KEYM 464 records): DATA 8 B (464/464) = Value @0,
+    // Weight f32 @4 (all values 0, weights 0..1.0); ICON 463; SCRI 11 (4 B).
+    uint32_t scriptFormID = 0;  // SCRI
 };
 
 /// Ammunition (AMMO) record.

@@ -27,6 +27,7 @@ using oblivion::DoorData;
 using oblivion::ESMFile;
 using oblivion::FloraData;
 using oblivion::IngredientData;
+using oblivion::KeyData;
 using oblivion::LightData;
 using oblivion::MiscItemData;
 using oblivion::SpellData;
@@ -705,6 +706,38 @@ bool EsmLayoutTests::runAllTests() {
             record("AMMO DATA value 12 damage 13",
                    enchanted->value == 12 && enchanted->damage == 13,
                    std::to_string(enchanted->value));
+        }
+    }
+
+    // KEYM: DATA 8 B (value @0, weight f32 @4; all values 0 in corpus);
+    // ICON 463, SCRI 11 (4 B FormID) was missing.
+    {
+        record("KEYM count 464", esm.getKeys().size() == 464,
+               "got " + std::to_string(esm.getKeys().size()));
+        const KeyData* museum = nullptr;
+        const KeyData* order = nullptr;
+        int icons = 0, scripts = 0;
+        for (const auto& cand : esm.getKeys()) {
+            if (!cand.iconPath.empty()) icons++;
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.formID == 0x00081E64) museum = &cand;
+            if (cand.formID == 0x00019DA7) order = &cand;
+        }
+        record("KEYM ICON on 463 records", icons == 463, std::to_string(icons));
+        record("KEYM SCRI on 11 records", scripts == 11, std::to_string(scripts));
+        record("KEYM 0x00081E64 found", museum != nullptr);
+        if (museum) {
+            record("KEYM SCRI", museum->scriptFormID == 0x00043431,
+                   std::to_string(museum->scriptFormID));
+            record("KEYM ICON", museum->iconPath == "Clutter\\HoundTooth.dds",
+                   museum->iconPath);
+            record("KEYM DATA value/weight", museum->value == 0 && museum->weight == 0.0f,
+                   std::to_string(museum->weight));
+        }
+        record("KEYM 0x00019DA7 found", order != nullptr);
+        if (order) {
+            record("KEYM weight 1.0", order->weight > 0.99f && order->weight < 1.01f,
+                   std::to_string(order->weight));
         }
     }
 

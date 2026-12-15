@@ -2714,6 +2714,7 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         key.fullName = rec.getString("FULL");
         key.modelPath = rec.getString("MODL");
         key.iconPath = rec.getString("ICON");
+        key.scriptFormID = rec.getFormID("SCRI");
 
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 8) {
