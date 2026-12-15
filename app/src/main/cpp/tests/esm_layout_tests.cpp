@@ -928,6 +928,7 @@ bool EsmLayoutTests::runAllTests() {
         const RaceData* imperial = nullptr;
         const RaceData* breton = nullptr;
         const RaceData* woodElf = nullptr;
+        const RaceData* argonian = nullptr;
         int playable = 0, voiced = 0;
         for (const auto& cand : esm.getRaces()) {
             if (cand.flags & 1u) playable++;
@@ -935,6 +936,7 @@ bool EsmLayoutTests::runAllTests() {
             if (cand.formID == 0x00000907) imperial = &cand;
             if (cand.formID == 0x000224FC) breton = &cand;
             if (cand.formID == 0x000223C8) woodElf = &cand;
+            if (cand.formID == 0x00023FE9) argonian = &cand;
         }
         record("RACE playable 10", playable == 10, std::to_string(playable));
         record("RACE VNAM on 5 records", voiced == 5, std::to_string(voiced));
@@ -974,6 +976,12 @@ bool EsmLayoutTests::runAllTests() {
                    woodElf->maleVoiceFormID == 0x00019204 &&
                    woodElf->femaleVoiceFormID == 0x00019204,
                    std::to_string(woodElf->maleVoiceFormID));
+        }
+        record("RACE 0x00023FE9 Argonian found", argonian != nullptr);
+        if (argonian) {
+            record("RACE Argonian maleHeight",
+                   argonian->maleHeight > 1.029f && argonian->maleHeight < 1.031f,
+                   std::to_string(argonian->maleHeight));
         }
     }
 

@@ -848,6 +848,9 @@ struct RaceData {
     // xEdit marks them required but 8/15 shipped races lack them).
     float facegenMainClamp = 0.0f;
     float facegenFaceClamp = 0.0f;
+    // DATA +16..+31: 4 floats (Male Height, Female Height, Male Weight,
+    // Female Weight). All 15 records carry DATA 36 B. xEdit defaults them to 1.
+    float maleHeight = 1.0f;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;
