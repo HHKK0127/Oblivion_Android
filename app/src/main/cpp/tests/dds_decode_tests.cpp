@@ -11,6 +11,7 @@
 #include "dds_decode_tests.h"
 
 #include "../assets/dds_decode.h"
+#include "../assets/dds_decode_a4r4g4b4.h"
 
 #include <chrono>
 #include <cstdint>
@@ -211,6 +212,73 @@ bool DdsDecodeTests::runAllTests() {
             }
         }
         record("64x64 block traversal and pitch", same);
+    }
+
+    // 10. A4R4G4B4 (paper/bookmark): 16-bit nibbles expand by *17, straight alpha.
+    {
+        std::vector<uint8_t> d(128, 0);
+        std::memcpy(d.data(), "DDS ", 4);
+        putU32(d, 4, 124);
+        putU32(d, 12, 2);  // height
+        putU32(d, 16, 2);  // width
+        putU32(d, 88, 16);
+        putU32(d, 92, 0x0F00);
+        putU32(d, 96, 0x00F0);
+        putU32(d, 100, 0x000F);
+        putU32(d, 104, 0xF000);
+        const uint16_t px[4] = {
+            static_cast<uint16_t>(0xF000 | (0xF << 8) | (0 << 4) | 0),  // (255,0,0,255)
+            static_cast<uint16_t>((1 << 8) | (8 << 4) | 2),             // (17,136,34,0)
+            static_cast<uint16_t>(0x8000 | 0x000F),                     // (0,0,255,136)
+            static_cast<uint16_t>(0x7000 | (7 << 8) | (4 << 4) | 9),    // (119,68,153,119)
+        };
+        for (int i = 0; i < 4; ++i) {
+            d.push_back(static_cast<uint8_t>(px[i] & 0xFF));
+            d.push_back(static_cast<uint8_t>(px[i] >> 8));
+        }
+        RgbaImage img;
+        const bool ok = decodeDdsA4R4G4B4(d.data(), d.size(), img);
+        bool same = ok && img.width == 2 && img.height == 2 &&
+                    img.pixels.size() == 16u;
+        const uint8_t expected[4][4] = {
+            {255, 0, 0, 255}, {17, 136, 34, 0}, {0, 0, 255, 136}, {119, 68, 153, 119}};
+        for (int i = 0; i < 4 && same; ++i) {
+            for (int c = 0; c < 4 && same; ++c) {
+                same = img.pixels[i * 4 + c] == expected[i][c];
+            }
+        }
+        record("A4R4G4B4 nibbles decode to straight RGBA", same);
+    }
+
+    // 11. A4R4G4B4 refuses other formats and truncated data.
+    {
+        std::vector<uint8_t> d(128, 0);
+        std::memcpy(d.data(), "DDS ", 4);
+        putU32(d, 4, 124);
+        putU32(d, 12, 2);
+        putU32(d, 16, 2);
+        putU32(d, 88, 16);
+        putU32(d, 92, 0x0F00);
+        putU32(d, 96, 0x00F0);
+        putU32(d, 100, 0x000F);
+        putU32(d, 104, 0xF000);
+        d.resize(128 + 8, 0);
+        RgbaImage img;
+        record("A4R4G4B4 accepts the shipping masks", decodeDdsA4R4G4B4(d.data(), d.size(), img));
+
+        auto badMask = d;
+        putU32(badMask, 92, 0x7C00);  // A1R5G5B5
+        record("A4R4G4B4 rejects other masks", !decodeDdsA4R4G4B4(badMask.data(), badMask.size(), img));
+
+        auto dxt = d;
+        std::memcpy(dxt.data() + 84, "DXT5", 4);
+        record("A4R4G4B4 rejects DXT5 (dds_decode.h owns it)",
+               !decodeDdsA4R4G4B4(dxt.data(), dxt.size(), img));
+
+        auto shortBuf = d;
+        shortBuf.resize(128 + 6);
+        record("A4R4G4B4 rejects a truncated payload",
+               !decodeDdsA4R4G4B4(shortBuf.data(), shortBuf.size(), img));
     }
 
     const auto end = std::chrono::high_resolution_clock::now();

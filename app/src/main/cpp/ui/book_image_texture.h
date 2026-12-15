@@ -14,6 +14,7 @@
 
 #include "../assets/asset_manager.h"
 #include "../assets/dds_decode.h"
+#include "../assets/dds_decode_a4r4g4b4.h"
 #include "book_image_path.h"
 
 namespace oblivion {
@@ -39,7 +40,15 @@ inline BookImageTextureResolver makeBookImageTextureResolver(BookImageAssetProvi
         if (data.empty() && mapped != src) {
             data = assets->loadFileData(src);
         }
-        return !data.empty() && decodeDds(data.data(), data.size(), out);
+        if (data.empty()) {
+            return false;
+        }
+        // IMG textures are DXT3/DXT5; the paper and bookmark are A4R4G4B4.
+        // The two decoders share only the result type.
+        if (decodeDds(data.data(), data.size(), out)) {
+            return true;
+        }
+        return decodeDdsA4R4G4B4(data.data(), data.size(), out);
     };
 }
 

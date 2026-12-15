@@ -541,6 +541,7 @@ void UIBookReader::closeBook() {
     setVisible(false);
     pages.clear();
     releaseImageTextures();
+    releasePaperTexture();
     imageSrcs_.clear();
     bookTitle.clear();
     spread_ = 0;
@@ -717,12 +718,21 @@ void UIBookReader::render() {
     // paper's left edge by 147 design, as the original does.
     const glm::vec2 paper = getContentPosition();
     const glm::vec2 paperSize = getContentSize();
-    UIDrawHelper::drawColoredQuad(
-        paper.x, paper.y, paperSize.x, paperSize.y,
-        glm::vec4(PlaceholderAssets::Colors::PARCHMENT_LIGHT.x,
-                  PlaceholderAssets::Colors::PARCHMENT_LIGHT.y,
-                  PlaceholderAssets::Colors::PARCHMENT_LIGHT.z, 0.98f),
-        screenWidth, screenHeight);
+    const GLuint paperTex = acquirePaperTexture();
+    if (paperTex != 0) {
+        UIDrawHelper::drawTexturedQuad(
+            paper.x, paper.y, paperSize.x, paperSize.y, paperTex, glm::vec4(1.0f),
+            screenWidth, screenHeight, kPaperUvMinU, kPaperUvMinV, kPaperUvMaxU,
+            kPaperUvMaxV);
+    } else {
+        // Fallback when the DDS is not on the device: the old flat parchment.
+        UIDrawHelper::drawColoredQuad(
+            paper.x, paper.y, paperSize.x, paperSize.y,
+            glm::vec4(PlaceholderAssets::Colors::PARCHMENT_LIGHT.x,
+                      PlaceholderAssets::Colors::PARCHMENT_LIGHT.y,
+                      PlaceholderAssets::Colors::PARCHMENT_LIGHT.z, 0.98f),
+            screenWidth, screenHeight);
+    }
 
     // The footer is drawn before the body: book_menu.xml appends book_take /
     // book_prev / nums / book_next / book_exit (150..276) AFTER the page windows
@@ -787,6 +797,49 @@ void UIBookReader::releaseImageTextures() {
     imageCache_.clear();
 }
 
+GLuint UIBookReader::acquirePaperTexture() {
+    if (paperTexture_ != 0) {
+        return paperTexture_;
+    }
+    if (!imageTextureResolver_) {
+        return 0;
+    }
+    // book_background.dds is A4R4G4B4; the resolver tries the DXT decoder first
+    // and falls back to the 16-bit one (book_image_texture.h).
+    oblivion::RgbaImage img;
+    if (!imageTextureResolver_("Book/book_background.dds", img) || img.pixels.empty()) {
+        return 0;
+    }
+    GLuint texture = 0;
+    glGenTextures(1, &texture);
+    if (texture == 0) {
+        LOGE("book paper: glGenTextures failed");
+        return 0;
+    }
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(img.width),
+                 static_cast<GLsizei>(img.height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 img.pixels.data());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    paperTexture_ = texture;
+    // 8 MB decoded for a 1150x854 art area; the transparent right/bottom of the
+    // 2048x1024 canvas is uploaded as-is (the UV crop never samples it).
+    LOGI("book paper: Book/book_background.dds -> texture %u (%ux%u, %zu bytes)",
+         texture, img.width, img.height, img.pixels.size());
+    return texture;
+}
+
+void UIBookReader::releasePaperTexture() {
+    if (paperTexture_ != 0) {
+        glDeleteTextures(1, &paperTexture_);
+        paperTexture_ = 0;
+    }
+}
+
 void UIBookReader::drawBookImage(uint32_t sourceIndex, float x, float y, float w, float h) {
     if (w <= 0.0f || h <= 0.0f || sourceIndex >= imageSrcs_.size()) {
         return;
@@ -795,9 +848,7 @@ void UIBookReader::drawBookImage(uint32_t sourceIndex, float x, float y, float w
     if (texture == 0) {
         return;
     }
-    // Stretch the whole texture onto the tag-sized quad (UV 0..1): the shipped
-    // DDS is padded to a power of two (62x62 tag -> 64x64 texture), so the
-    // padded edge shrinks with the rest instead of being cropped.
+    // Stretch the whole texture onto the tag-sized quad (UV 0..1).
     UIDrawHelper::drawTexturedQuad(x, y, w, h, texture, glm::vec4(1.0f),
                                    screenWidth, screenHeight);
 }
