@@ -79,10 +79,12 @@ private:
     // byte-budgeted LRU (book_image_cache.h).
     std::vector<std::string> imageSrcs_;
     std::unordered_map<std::string, GLuint> imageTextures_;
+    std::unordered_map<std::string, std::pair<uint32_t, uint32_t>> imageTextureDims_;
     oblivion::BookImageCache imageCache_;
     GLuint acquireImageTexture(const std::string& src);
     void releaseImageTextures();
-    void drawBookImage(uint32_t sourceIndex, float x, float y, float w, float h);
+    void drawBookImage(uint32_t sourceIndex, float x, float y, uint32_t tagWidth,
+                       uint32_t tagHeight, float scale);
     // Paper texture (book_background.dds, A4R4G4B4) kept outside the LRU cache.
     GLuint paperTexture_ = 0;
     GLuint acquirePaperTexture();

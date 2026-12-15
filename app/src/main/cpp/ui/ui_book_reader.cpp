@@ -2,6 +2,7 @@
 #include "placeholder_assets.h"
 #include "ui_draw_helper.h"
 #include "book_image_token.h"
+#include "book_image_uv.h"
 #include <GLES3/gl3.h>
 #include <android/log.h>
 #include <algorithm>
@@ -775,6 +776,7 @@ GLuint UIBookReader::acquireImageTexture(const std::string& src) {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glBindTexture(GL_TEXTURE_2D, 0);
     imageTextures_[src] = texture;
+    imageTextureDims_[src] = {img.width, img.height};
     // The DDS is straight alpha RGBA8888; the caller's blend (SRC_ALPHA,
     // ONE_MINUS_SRC_ALPHA) is already set by render().
     for (const std::string& victim : imageCache_.insert(src, img.pixels.size())) {
@@ -794,6 +796,7 @@ void UIBookReader::releaseImageTextures() {
         glDeleteTextures(1, &entry.second);
     }
     imageTextures_.clear();
+    imageTextureDims_.clear();
     imageCache_.clear();
 }
 
@@ -840,17 +843,34 @@ void UIBookReader::releasePaperTexture() {
     }
 }
 
-void UIBookReader::drawBookImage(uint32_t sourceIndex, float x, float y, float w, float h) {
-    if (w <= 0.0f || h <= 0.0f || sourceIndex >= imageSrcs_.size()) {
+void UIBookReader::drawBookImage(uint32_t sourceIndex, float x, float y, uint32_t tagWidth,
+                                 uint32_t tagHeight, float scale) {
+    if (tagWidth == 0 || tagHeight == 0 || sourceIndex >= imageSrcs_.size()) {
         return;
     }
-    const GLuint texture = acquireImageTexture(imageSrcs_[sourceIndex]);
+    const std::string& src = imageSrcs_[sourceIndex];
+    const GLuint texture = acquireImageTexture(src);
     if (texture == 0) {
         return;
     }
-    // Stretch the whole texture onto the tag-sized quad (UV 0..1).
-    UIDrawHelper::drawTexturedQuad(x, y, w, h, texture, glm::vec4(1.0f),
-                                   screenWidth, screenHeight);
+    // The original maps the quad size over the texture size (0x575358..0x5753ce:
+    // size / getWidth, size / getHeight), so the texture is a top-left 1:1 crop,
+    // not a 0..1 stretch. Tags wider than the texture clamp to 1.0
+    // (book_image_uv.h).
+    uint32_t texWidth = 0;
+    uint32_t texHeight = 0;
+    const auto dims = imageTextureDims_.find(src);
+    if (dims != imageTextureDims_.end()) {
+        texWidth = dims->second.first;
+        texHeight = dims->second.second;
+    }
+    float uMax = 1.0f;
+    float vMax = 1.0f;
+    oblivion::bookImageUvMax(tagWidth, tagHeight, texWidth, texHeight, uMax, vMax);
+    UIDrawHelper::drawTexturedQuad(x, y, static_cast<float>(tagWidth) * scale,
+                                   static_cast<float>(tagHeight) * scale, texture,
+                                   glm::vec4(1.0f), screenWidth, screenHeight, 0.0f, 0.0f,
+                                   uMax, vMax);
 }
 
 void UIBookReader::renderBody() {
@@ -889,10 +909,9 @@ void UIBookReader::renderBody() {
                             run, bodyScale_, FontType::KingthingsRegular);
                         run.clear();
                     }
-                    const float imageW = static_cast<float>(token.width) * canvasScale;
-                    const float imageH = static_cast<float>(token.height) * canvasScale;
-                    drawBookImage(token.sourceIndex, x, y, imageW, imageH);
-                    x += imageW;
+                    drawBookImage(token.sourceIndex, x, y, token.width, token.height,
+                                  canvasScale);
+                    x += static_cast<float>(token.width) * canvasScale;
                     i += oblivion::kImageTokenLength;
                     continue;
                 }

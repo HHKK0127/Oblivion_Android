@@ -9,8 +9,10 @@
 #include "../assets/dds_header.h"
 #include "../ui/book_image_token.h"
 #include "../ui/book_image_path.h"
+#include "../ui/book_image_uv.h"
 
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -175,6 +177,25 @@ bool BookImageTokenTests::runAllTests() {
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();
+    // 6. IMG UV: top-left crop (size / texture size), clamped at 1.0 (#273).
+    {
+        float u = 0.0f, v = 0.0f;
+        oblivion::bookImageUvMax(62, 62, 64, 64, u, v);
+        record("62x62 tag on 64x64 texture crops at 62/64",
+               std::fabs(u - 62.0f / 64.0f) < 1e-6f && std::fabs(v - 62.0f / 64.0f) < 1e-6f);
+        oblivion::bookImageUvMax(490, 650, 512, 1024, u, v);
+        record("490x650 tag on 512x1024 texture crops to 490/512 x 650/1024",
+               std::fabs(u - 490.0f / 512.0f) < 1e-6f &&
+                   std::fabs(v - 650.0f / 1024.0f) < 1e-6f);
+        oblivion::bookImageUvMax(78, 61, 64, 64, u, v);
+        record("78x61 tag on 64x64 texture clamps to 1.0",
+               u == 1.0f && std::fabs(v - 61.0f / 64.0f) < 1e-6f);
+        oblivion::bookImageUvMax(100, 100, 0, 0, u, v);
+        record("unknown texture size falls back to full UV", u == 1.0f && v == 1.0f);
+        oblivion::bookImageUvMax(512, 1024, 512, 1024, u, v);
+        record("matching tag and texture is exactly 1.0", u == 1.0f && v == 1.0f);
+    }
+
     record("suite completed", true, "",
            std::chrono::duration<float, std::milli>(t1 - t0).count());
     return getFailCount() == 0;
