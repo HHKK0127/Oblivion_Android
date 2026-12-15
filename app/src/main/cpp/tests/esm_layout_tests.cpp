@@ -36,6 +36,7 @@ using oblivion::LightData;
 using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
 using oblivion::RaceData;
+using oblivion::ReferenceData;
 using oblivion::SigilStoneData;
 using oblivion::SoulGemData;
 using oblivion::SpellData;
@@ -1237,6 +1238,51 @@ bool EsmLayoutTests::runAllTests() {
                    exterior->regionFormIDs[4] == 0x0006EF2F,
                    std::to_string(exterior->gridX));
         }
+    }
+
+    // REFR/ACHR/ACRE core layout: 1,025,617 REFR + 2,190 ACHR + 1,473 ACRE,
+    // all uncompressed; NAME 4B and DATA 24B on 100% of records; XSCL 4B,
+    // XTEL 28B (4397). The remaining ~20 optional subrecords are recorded in
+    // REFR.md as unimplemented (45-min cap / 1M-record memory cost).
+    {
+        const auto& refs = esm.getReferences();
+        record("REFR+ACHR+ACRE count 1029280", refs.size() == 1029280,
+               "got " + std::to_string(refs.size()));
+        record("ACHR count 2190 / ACRE count 1473",
+               esm.getNpcReferenceCount() == 2190 &&
+               esm.getCreatureReferenceCount() == 1473,
+               std::to_string(esm.getNpcReferenceCount()));
+        const ReferenceData* door = nullptr;
+        const ReferenceData* scaled = nullptr;
+        const ReferenceData* npcRef = nullptr;
+        const ReferenceData* creaRef = nullptr;
+        for (const auto& ref : refs) {
+            if (ref.formID == 0x00089611) door = &ref;
+            if (ref.formID == 0x0005E5AB) scaled = &ref;
+            if (ref.formID == 0x0006F38D) npcRef = &ref;
+            if (ref.formID == 0x00070F51) creaRef = &ref;
+        }
+        record("REFR 0x00089611 found", door != nullptr);
+        if (door) {
+            record("REFR NAME/DATA/XTEL",
+                   door->baseFormID == 0x00000004 && door->hasXtel &&
+                   door->doorTargetFormID == 0x000459CA &&
+                   door->position.z > 927.9f && door->position.z < 928.1f &&
+                   door->rotation.x == 0.0f && door->rotation.y == 0.0f &&
+                   door->rotation.z == 0.0f,
+                   std::to_string(door->doorTargetFormID));
+        }
+        record("REFR 0x0005E5AB found", scaled != nullptr);
+        if (scaled) {
+            record("REFR XSCL scale", scaled->scale > 7.0f && scaled->scale < 7.2f,
+                   std::to_string(scaled->scale));
+        }
+        record("ACHR/ACRE sample refs",
+               npcRef != nullptr && npcRef->baseFormID == 0x000651A7 &&
+               npcRef->refType == 1 &&
+               creaRef != nullptr && creaRef->baseFormID == 0x0001E798 &&
+               creaRef->refType == 2,
+               npcRef ? std::to_string(npcRef->baseFormID) : "missing");
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();
