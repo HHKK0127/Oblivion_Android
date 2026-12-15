@@ -2033,6 +2033,13 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
         }
     }
 
+    // VNAM (8 B): Voice Male/Female FormIDs (5/15 real records; 0 = none).
+    // The fields existed on RaceData but were never filled.
+    if (auto* vnam = rec.findSubRecord("VNAM"); vnam && vnam->size() >= 8) {
+        race.maleVoiceFormID = readU32(vnam->data.data());
+        race.femaleVoiceFormID = readU32(vnam->data.data() + 4);
+    }
+
     // DATA subrecord (36 bytes): byte0..13 = 7 x (int8 skill AV index, int8
     // bonus) with AV 0x0C..0x20 (Armorer..Speechcraft) and 0xFF = unused slot;
     // byte14..15 reserved; byte16..31 = 4 floats (male/female height/weight);

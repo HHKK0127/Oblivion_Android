@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: b3e3eb1b97d240a7a6650f2e8126aec025869e0b -->
+<!-- hash: 6591e0a5534d16594dd5c13f05ab3d0faf9b949f -->
 
 ## todo
 
@@ -124,6 +124,10 @@
 - [ ] `      #278` 【作製・中】テキスト縦メトリクス: g34/g28 と行 z の関係、画像下端の基準（#274 仮）
   > 起票の経緯（2026-12-15）: #273 の y 上向き land（be9fbb17）の際、行 z の store を命令で確認。0x576c4b..0x576c66 は描画前に z -= ([line+0x20]+[line+0x18]) = 35 で、acc + 35 の枝。よって本文・画像の位置は現状維持。詳細は tmp/re/v908_row_z_store.md と docs/evidence/273/05_img_y_anchor.md §6。既存 #274（IMG 属性欠落の既定幅）は #273 に吸収済みのため tsumugi id は 278。
 - [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
+
+## in_progress
+
+- [ ] `      #283` 【修正・中】RACE/NPC_ のレイアウトを xEdit/実 ESM に合わせる（RACE は 1 フィールドずつ・NPC_ class 検証込み）
 
 ## blocked
 

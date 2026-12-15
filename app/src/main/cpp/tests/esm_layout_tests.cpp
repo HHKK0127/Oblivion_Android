@@ -32,6 +32,7 @@ using oblivion::KeyData;
 using oblivion::LightData;
 using oblivion::MagicEffectData;
 using oblivion::MiscItemData;
+using oblivion::RaceData;
 using oblivion::SigilStoneData;
 using oblivion::SoulGemData;
 using oblivion::SpellData;
@@ -916,6 +917,50 @@ bool EsmLayoutTests::runAllTests() {
                    dark->ceEnchantFactor == 0.0f &&
                    dark->ceBarterFactor == 0.0f,
                    std::to_string(dark->flags));
+        }
+    }
+
+    // RACE: 15 records (uncompressed); DATA 36 B, ATTR 16 B, VNAM 8 B,
+    // DNAM 8 B, CNAM 1 B, PNAM/UNAM 4 B, HNAM/ENAM/SPLO arrays.
+    {
+        record("RACE count 15", esm.getRaces().size() == 15,
+               "got " + std::to_string(esm.getRaces().size()));
+        const RaceData* imperial = nullptr;
+        const RaceData* breton = nullptr;
+        const RaceData* woodElf = nullptr;
+        int playable = 0, voiced = 0;
+        for (const auto& cand : esm.getRaces()) {
+            if (cand.flags & 1u) playable++;
+            if (cand.maleVoiceFormID != 0 || cand.femaleVoiceFormID != 0) voiced++;
+            if (cand.formID == 0x00000907) imperial = &cand;
+            if (cand.formID == 0x000224FC) breton = &cand;
+            if (cand.formID == 0x000223C8) woodElf = &cand;
+        }
+        record("RACE playable 10", playable == 10, std::to_string(playable));
+        record("RACE VNAM on 5 records", voiced == 5, std::to_string(voiced));
+        record("RACE 0x00000907 Imperial found", imperial != nullptr);
+        if (imperial) {
+            record("RACE Imperial flags/ATTR/skills/spells",
+                   imperial->flags == 1u && imperial->hasAttr &&
+                   imperial->attr(RaceData::kStrength, false) == 40 &&
+                   imperial->attr(RaceData::kEndurance, false) == 40 &&
+                   imperial->attr(RaceData::kStrength, true) == 40 &&
+                   imperial->skillBonuses.size() == 6 &&
+                   imperial->spellFormIDs.size() == 2,
+                   std::to_string(imperial->skillBonuses.size()));
+        }
+        record("RACE 0x000224FC Breton found", breton != nullptr);
+        if (breton) {
+            record("RACE Breton VNAM", breton->maleVoiceFormID == 0 &&
+                   breton->femaleVoiceFormID == 0x00000907,
+                   std::to_string(breton->femaleVoiceFormID));
+        }
+        record("RACE 0x000223C8 WoodElf found", woodElf != nullptr);
+        if (woodElf) {
+            record("RACE WoodElf VNAM",
+                   woodElf->maleVoiceFormID == 0x00019204 &&
+                   woodElf->femaleVoiceFormID == 0x00019204,
+                   std::to_string(woodElf->maleVoiceFormID));
         }
     }
 
