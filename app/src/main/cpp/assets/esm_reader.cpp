@@ -2082,18 +2082,65 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         cloth.fullName = rec.getString("FULL");
         cloth.modelPath = rec.getString("MODL");
 
-        // DATA: value (4 bytes) + weight (4 bytes)
+        // DATA: value (u32 @0) + weight (f32 @4)
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 8) {
             std::memcpy(&cloth.value, data->data.data(), 4);
             std::memcpy(&cloth.weight, data->data.data() + 4, 4);
         }
 
-        // ENAM: enchantment
+        // BMDT: u16 biped flags + u8 general flags + 1 pad; byte 3 is
+        // uninitialized in shipped data (e.g. 0xCD), so only 3 bytes are kept.
+        auto* bmdt = rec.findSubRecord("BMDT");
+        if (bmdt && bmdt->size() >= 3) {
+            cloth.bmdtFlags = bmdt->data[0] |
+                              (static_cast<uint32_t>(bmdt->data[1]) << 8) |
+                              (static_cast<uint32_t>(bmdt->data[2]) << 16);
+        }
+
+        // ENAM: enchantment; ANAM: enchantment points (8 records, u16).
         auto* enam = rec.findSubRecord("ENAM");
         if (enam && enam->size() >= 4) {
             std::memcpy(&cloth.enchantmentID, enam->data.data(), 4);
         }
+        if (auto* anam = rec.findSubRecord("ANAM"); anam && anam->size() >= 2) {
+            cloth.enchantmentPoints =
+                static_cast<uint16_t>(anam->data[0] | (anam->data[1] << 8));
+        }
+
+        cloth.scriptID = rec.getFormID("SCRI");
+
+        // Icons: male ICON, female ICO2.
+        cloth.iconPath = rec.getString("ICON");
+        cloth.iconPath2 = rec.getString("ICO2");
+
+        // Alternate models: MOD2 male world, MOD3 female biped, MOD4 female world.
+        cloth.worldModelPath = rec.getString("MOD2");
+        cloth.femaleModelPath = rec.getString("MOD3");
+        cloth.femaleWorldModelPath = rec.getString("MOD4");
+
+        // *B: 4-byte float bound radii (same convention as ARMO).
+        auto readFloat4 = [&rec](const char* tag, float& out, bool& present) {
+            if (auto* sub = rec.findSubRecord(tag); sub && sub->size() >= 4) {
+                std::memcpy(&out, sub->data.data(), 4);
+                present = true;
+            }
+        };
+        readFloat4("MODB", cloth.boundRadius, cloth.hasBoundRadius);
+        readFloat4("MO2B", cloth.worldBoundRadius, cloth.hasWorldBoundRadius);
+        readFloat4("MO3B", cloth.femaleBoundRadius, cloth.hasFemaleBoundRadius);
+        readFloat4("MO4B", cloth.femaleWorldBoundRadius, cloth.hasFemaleWorldBoundRadius);
+
+        // *T: variable-size texture hashes; layout unknown, keep raw bytes.
+        auto readRawBytes = [&rec](const char* tag, std::vector<uint8_t>& out) {
+            if (auto* sub = rec.findSubRecord(tag); sub && !sub->data.empty()) {
+                out = sub->data;
+            }
+        };
+        readRawBytes("MODT", cloth.modelTextures);
+        readRawBytes("MO2T", cloth.worldModelTextures);
+        readRawBytes("MO3T", cloth.femaleModelTextures);
+        readRawBytes("MO4T", cloth.femaleWorldModelTextures);
 
         m_clothing.push_back(std::move(cloth));
     }

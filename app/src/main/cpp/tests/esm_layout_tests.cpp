@@ -19,6 +19,7 @@ using oblivion::ActivatorData;
 using oblivion::AlchemyData;
 using oblivion::BookData;
 using oblivion::ClassData;
+using oblivion::ClothingData;
 using oblivion::ContainerData;
 using oblivion::ESMFile;
 using oblivion::IngredientData;
@@ -429,6 +430,56 @@ bool EsmLayoutTests::runAllTests() {
                    ashes->iconPath);
             record("MISC SCRI", ashes->scriptFormID == 0x0004340F,
                    std::to_string(ashes->scriptFormID));
+        }
+    }
+
+    // CLOT: DATA 8 B (value/weight), BMDT 4 B, ENAM/ANAM/SCRI/ICON/ICO2/MOD*
+    // mirroring ARMO; 2026-12-15 probe.
+    {
+        record("CLOT count 604", esm.getClothing().size() == 604,
+               "got " + std::to_string(esm.getClothing().size()));
+        const ClothingData* boots = nullptr;
+        int bmdtCount = 0, anamCount = 0, scriCount = 0, ico2Count = 0;
+        for (const auto& cand : esm.getClothing()) {
+            if (cand.bmdtFlags != 0) bmdtCount++;
+            if (cand.enchantmentPoints != 0) anamCount++;
+            if (cand.scriptID != 0) scriCount++;
+            if (!cand.iconPath2.empty()) ico2Count++;
+            if (cand.formID == 0x000148D4) boots = &cand;
+        }
+        record("CLOT BMDT present on 604 records", bmdtCount == 604,
+               std::to_string(bmdtCount));
+        record("CLOT ANAM on 8 records", anamCount == 8, std::to_string(anamCount));
+        record("CLOT SCRI on 26 records", scriCount == 26, std::to_string(scriCount));
+        record("CLOT ICO2 on 124 records", ico2Count == 124, std::to_string(ico2Count));
+        record("CLOT 0x000148D4 found", boots != nullptr);
+        if (boots) {
+            record("CLOT DATA value at +0", boots->value == 400,
+                   std::to_string(boots->value));
+            record("CLOT DATA weight at +4",
+                   boots->weight > 1.49f && boots->weight < 1.51f,
+                   std::to_string(boots->weight));
+            record("CLOT BMDT raw (3 B)", boots->bmdtFlags == 0x000020,
+                   std::to_string(boots->bmdtFlags));
+            record("CLOT SCRI", boots->scriptID == 0x000152F9,
+                   std::to_string(boots->scriptID));
+            record("CLOT ENAM", boots->enchantmentID == 0x000055AD,
+                   std::to_string(boots->enchantmentID));
+            record("CLOT ANAM u16", boots->enchantmentPoints == 100,
+                   std::to_string(boots->enchantmentPoints));
+            record("CLOT ICON", boots->iconPath == "Clothes\\MiddleClass\\05\\M\\Shoes.dds",
+                   boots->iconPath);
+            record("CLOT ICO2", boots->iconPath2 == "Clothes\\MiddleClass\\05\\F\\Shoes.dds",
+                   boots->iconPath2);
+            record("CLOT MOD2 world model",
+                   boots->worldModelPath == "Clothes\\MiddleClass\\05\\M\\Shoes_gnd.NIF",
+                   boots->worldModelPath);
+            record("CLOT MODB float radius",
+                   boots->hasBoundRadius && boots->boundRadius > 13.0f &&
+                   boots->boundRadius < 14.0f,
+                   std::to_string(boots->boundRadius));
+            record("CLOT MODT 24 B", boots->modelTextures.size() == 24,
+                   std::to_string(boots->modelTextures.size()));
         }
     }
 

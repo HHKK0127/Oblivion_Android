@@ -912,6 +912,33 @@ struct ClothingData {
         float weight = 0.0f;
         uint32_t enchantmentID = 0;
         std::string modelPath;
+        // 2026-12-15 probe (CLOT 604 records, mirrors ArmorData / ARMO #267):
+        //   DATA 8 B = value u32 @0 + weight f32 @4 (604/604, current fields)
+        //   BMDT 4 B = u16 biped flags + u8 general flags (0x01 hide rings,
+        //     0x02 hide amulets, 0x40 non-playable) + 1 pad (byte 3 garbage)
+        //   ENAM 404 (4 B FormID), ANAM 8 (u16 enchantment points),
+        //   SCRI 26 (4 B FormID), ICON 599, ICO2 124, MOD2/3/4 world models,
+        //   MODB/MO2B/MO3B/MO4B 4 B float bound radii, *T raw payloads.
+        uint32_t bmdtFlags = 0;
+        uint32_t scriptID = 0;
+        uint16_t enchantmentPoints = 0;
+        std::string iconPath;
+        std::string iconPath2;
+        std::string worldModelPath;
+        std::string femaleModelPath;
+        std::string femaleWorldModelPath;
+        float boundRadius = 0.0f;
+        float worldBoundRadius = 0.0f;
+        float femaleBoundRadius = 0.0f;
+        float femaleWorldBoundRadius = 0.0f;
+        bool hasBoundRadius = false;
+        bool hasWorldBoundRadius = false;
+        bool hasFemaleBoundRadius = false;
+        bool hasFemaleWorldBoundRadius = false;
+        std::vector<uint8_t> modelTextures;
+        std::vector<uint8_t> worldModelTextures;
+        std::vector<uint8_t> femaleModelTextures;
+        std::vector<uint8_t> femaleWorldModelTextures;
 };
 
 /// Ingredient (INGR) record — alchemy reagent
