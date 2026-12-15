@@ -79,6 +79,37 @@ def read_books(path, want):
     return out
 
 
+def read_book_flags(path, want):
+    """BOOK DATA byte 0 of the wanted BOOK records -> {formid: flags}."""
+    raw = open(path, "rb").read()
+    out = {}
+    i, n = 0, len(raw)
+    while i + 20 <= n:
+        tag = raw[i:i + 4]
+        size = struct.unpack_from("<I", raw, i + 4)[0]
+        if tag == b"GRUP" and raw[i + 8:i + 12] == b"BOOK":
+            sub = raw[i + 20:i + size]
+            j = 0
+            while j + 20 <= len(sub):
+                tt = sub[j:j + 4]
+                ss = struct.unpack_from("<I", sub, j + 4)[0]
+                fid = struct.unpack_from("<I", sub, j + 12)[0]
+                if tt == b"BOOK" and fid in want:
+                    d = sub[j + 20:j + 20 + ss]
+                    k = 0
+                    while k + 6 <= len(d):
+                        st = d[k:k + 4]
+                        sz = struct.unpack_from("<H", d, k + 4)[0]
+                        if st == b"DATA" and sz >= 1:
+                            out[fid] = d[k + 6]
+                            break
+                        k += 6 + sz
+                j += 20 + ss
+            break
+        i += 20 + size
+    return out
+
+
 def strip_markup(b):
     """Mirror of stripMarkup(): drop raw CR/LF, drop <...>, expand book tags.
 
@@ -232,6 +263,18 @@ def parse_log(paths):
                     "bodyWidth": float(body.split("bodyWidth=")[1].split()[0]),
                     "rows": [],
                 }
+                # Optional fields (older logs lack them): canvas scale and pages.
+                if "canvasScale=" in body:
+                    try:
+                        cur["canvasScale"] = float(
+                            body.split("canvasScale=")[1].split()[0])
+                    except (ValueError, IndexError):
+                        pass
+                if "pages=" in body:
+                    try:
+                        cur["pages"] = int(body.split("pages=")[1].split()[0])
+                    except (ValueError, IndexError):
+                        pass
             elif "wrapline\t" in line and cur is not None:
                 idx, s, e, w = line.split("wrapline\t")[1].split("\t")
                 cur["rows"].append((int(idx), int(s), int(e), float(w)))

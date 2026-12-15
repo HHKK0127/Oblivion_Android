@@ -48,6 +48,11 @@ def main():
     # line, acc + 0). A log captured before that model cannot be compared:
     # count them as provisional and skip unless --include-provisional.
     ap.add_argument("--include-provisional", action="store_true")
+    # #261.008: scroll books (BOOK DATA flags & 0x01) wrap at 490 (BookMenu.user4
+    # - 20), have no wraplimit and stay on one page. The app still lays them out
+    # as books (510 / paginate 680), so their mismatches are expected until the
+    # scroll layout lands: --scroll-pending reports them without failing.
+    ap.add_argument("--scroll-pending", action="store_true")
     args = ap.parse_args()
 
     ow = load_oracle(os.path.join(HERE, "oracle_wrap.py"))
@@ -61,12 +66,16 @@ def main():
         return 1
 
     descs = ow.read_books(ow.ESM, set(logs.keys()))
+    flags = ow.read_book_flags(ow.ESM, set(logs.keys()))
 
     books = 0
     provisional = 0
     failures = 0
+    scroll_books = 0
+    scroll_mismatch = 0
     body_bad = line_bad = row_bad = width_bad = 0
     report = []
+    scroll_report = []
 
     for fid in sorted(logs):
         got = logs[fid]
@@ -85,19 +94,17 @@ def main():
 
         books += 1
 
-        if len(text) != got["bodyChars"]:
-            body_bad += 1
-            failures += 1
-            report.append(f"0x{fid:08X} bodyChars oracle={len(text)} dev={got['bodyChars']}")
+        is_scroll = (flags.get(fid, 0) & 0x01) != 0
+        canvas = got.get("canvasScale")
+        # Scroll wraps at 490 design px and has no page break (#261.008).
+        if is_scroll and canvas:
+            maxw = 490.0 * canvas
 
+        book_body_bad = len(text) != got["bodyChars"]
         use_mult = args.mult
 
         exp = ow.wrap(text, maxw, font_size, adv, use_mult)
-        if len(exp) != len(got["rows"]):
-            line_bad += 1
-            failures += 1
-            report.append(f"0x{fid:08X} line count oracle={len(exp)} dev={len(got['rows'])}")
-
+        book_line_bad = len(exp) != len(got["rows"])
         bad_rows = 0
         bad_width = 0
         for k, (_, ds, de, dw) in enumerate(got["rows"]):
@@ -106,27 +113,53 @@ def main():
             os_, oe = exp[k]
             if (ds, de) != (os_, oe):
                 bad_rows += 1
-                if len(report) < args.max_report:
-                    report.append(f"0x{fid:08X} line {k} oracle[{os_},{oe}) dev[{ds},{de})")
             seg = text[ds:de]
             if all(ord(c) in adv for c in seg):
                 ow_w = ow.line_width(seg, font_size, adv, use_mult)
                 if abs(ow_w - dw) >= 0.02:
                     bad_width += 1
-                    if len(report) < args.max_report:
-                        report.append(f"0x{fid:08X} line {k} width oracle={ow_w:.2f} dev={dw:.2f}")
+
+        if is_scroll and args.scroll_pending:
+            scroll_books += 1
+            page_bad = got.get("pages") is not None and got["pages"] != 1
+            if book_body_bad or book_line_bad or bad_rows or bad_width or page_bad:
+                scroll_mismatch += 1
+                scroll_report.append(
+                    f"0x{fid:08X} scroll: oracle490={len(exp)} dev={len(got['rows'])} "
+                    f"rows_bad={bad_rows} width_bad={bad_width} "
+                    f"bodyChars_bad={int(book_body_bad)} pages={got.get('pages')}")
+            continue
+
+        if book_body_bad:
+            body_bad += 1
+            failures += 1
+            report.append(f"0x{fid:08X} bodyChars oracle={len(text)} dev={got['bodyChars']}")
+        if book_line_bad:
+            line_bad += 1
+            failures += 1
+            report.append(f"0x{fid:08X} line count oracle={len(exp)} dev={len(got['rows'])}")
         if bad_rows:
             row_bad += 1
             failures += 1
+            if len(report) < args.max_report:
+                for k, (_, ds, de, _dw) in enumerate(got["rows"][:args.max_report]):
+                    if k < len(exp) and (ds, de) != exp[k]:
+                        report.append(
+                            f"0x{fid:08X} line {k} oracle[{exp[k][0]},{exp[k][1]}) dev[{ds},{de})")
         if bad_width:
             width_bad += 1
             failures += 1
 
     for line in report:
         print(line)
+    for line in scroll_report:
+        print(line)
+    suffix = f" scroll={scroll_books} scroll_pending={'on' if args.scroll_pending else 'off'}" \
+             f" scroll_mismatch={scroll_mismatch}"
     print(f"books={books} failures={failures} provisional={provisional} "
           f"bodyChars_mismatch={body_bad} "
-          f"linecount_mismatch={line_bad} row_mismatch={row_bad} width_mismatch={width_bad}")
+          f"linecount_mismatch={line_bad} row_mismatch={row_bad} width_mismatch={width_bad}"
+          + suffix)
     return 1 if failures else 0
 
 
