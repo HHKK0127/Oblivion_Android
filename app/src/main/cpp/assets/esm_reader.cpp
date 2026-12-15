@@ -2795,7 +2795,10 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
 
         auto* data = rec.findSubRecord("DATA");
         if (data && data->size() >= 8) {
-            gem.value = readI32(data->data.data());
+            // 2026-12-15 probe (SLGM 29 records): DATA 8 B = Value u32 @0
+            // (0..2500), Weight f32 @4 (0.0..0.7); SOUL/SLCP u8 (29/29);
+            // SCRI 3 (4 B). Matches xEdit + UESP.
+            gem.value = readU32(data->data.data());
             gem.weight = readF32(data->data.data() + 4);
         }
 

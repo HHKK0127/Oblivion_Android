@@ -30,6 +30,8 @@ using oblivion::IngredientData;
 using oblivion::KeyData;
 using oblivion::LightData;
 using oblivion::MiscItemData;
+using oblivion::SigilStoneData;
+using oblivion::SoulGemData;
 using oblivion::SpellData;
 using oblivion::WeaponData;
 
@@ -738,6 +740,40 @@ bool EsmLayoutTests::runAllTests() {
         if (order) {
             record("KEYM weight 1.0", order->weight > 0.99f && order->weight < 1.01f,
                    std::to_string(order->weight));
+        }
+    }
+
+    // SLGM: DATA 8 B (Value u32 @0, Weight f32 @4), SOUL/SLCP u8, SCRI 3.
+    {
+        record("SLGM count 29", esm.getSoulGems().size() == 29,
+               "got " + std::to_string(esm.getSoulGems().size()));
+        const SoulGemData* black = nullptr;
+        const SoulGemData* shrunk = nullptr;
+        int scripts = 0;
+        for (const auto& cand : esm.getSoulGems()) {
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.formID == 0x000382E0) black = &cand;
+            if (cand.formID == 0x00081E62) shrunk = &cand;
+        }
+        record("SLGM SCRI on 3 records", scripts == 3, std::to_string(scripts));
+        record("SLGM 0x000382E0 found", black != nullptr);
+        if (black) {
+            record("SLGM DATA value/weight",
+                   black->value == 1200 &&
+                   black->weight > 0.49f && black->weight < 0.51f,
+                   std::to_string(black->value));
+            record("SLGM SOUL/SLCP",
+                   black->currentSoul == 5 && black->soulCapacity == 5,
+                   std::to_string(black->currentSoul));
+        }
+        record("SLGM 0x00081E62 found", shrunk != nullptr);
+        if (shrunk) {
+            record("SLGM museum value/SOUL/SLCP/SCRI",
+                   shrunk->value == 250 &&
+                   shrunk->weight > 0.49f && shrunk->weight < 0.51f &&
+                   shrunk->currentSoul == 0 && shrunk->soulCapacity == 5 &&
+                   shrunk->scriptFormID == 0x00043431,
+                   std::to_string(shrunk->value));
         }
     }
 
