@@ -1158,7 +1158,8 @@ void ESMFile::decodeSpell(const ESMRecord& rec) {
     spell.fullName = rec.getString("FULL");
 
     // SPIT subrecord: magic data (16 bytes)
-    // struct { uint32_t type; uint32_t cost; uint32_t level; uint32_t unused; }
+    // struct { uint8_t type (+3 zero pad); uint32_t cost;
+    //          uint8_t level (+3 uninit pad); uint8_t flags (+3 uninit pad); }
     auto* spit = rec.findSubRecord("SPIT");
     if (spit && spit->size() >= 8) {
         spell.spellType = static_cast<uint8_t>(spit->data[0]);       // 0=spell, 1=disease, ...
@@ -1166,7 +1167,35 @@ void ESMFile::decodeSpell(const ESMRecord& rec) {
         if (spit->size() >= 9) {
             spell.level = spit->data[8];  // 0=novice .. 4=master
         }
-        // SPIT+12 is not initialized by the Construction Set; leave flags at 0.
+        // SPIT+12 is the flags byte (0x01..0x80). The trailing 3 bytes are
+        // uninitialized padding in shipped data (0xCD patterns etc.), so the
+        // value is only the low byte.
+        if (spit->size() >= 13) {
+            spell.flags = spit->data[12];
+        }
+    }
+
+    // SCIT (script effect) optional sub-record: at most one per spell in
+    // Oblivion.esm (89/1137). 4 B holds the script FormID only, 12 B adds the
+    // school and visual effect code, 16 B adds the hostile flag (+3 unused).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SCIT", 4) == 0) {
+            spell.hasScriptEffect = true;
+            if (sub.size() >= 4) {
+                std::memcpy(&spell.scriptEffectFormID, sub.data.data(), 4);
+            }
+            if (sub.size() >= 8) {
+                spell.scriptEffectSchool = readU32(sub.data.data() + 4);
+            }
+            if (sub.size() >= 12) {
+                spell.scriptEffectCode =
+                    std::string(reinterpret_cast<const char*>(sub.data.data() + 8), 4);
+            }
+            if (sub.size() >= 13) {
+                spell.scriptEffectHostile = sub.data[12];
+            }
+            break;
+        }
     }
 
     // Parse effects: iterate subrecords looking for EFID + EFIT pairs.
@@ -1466,6 +1495,12 @@ void ESMFile::decodeActivator(const ESMRecord& rec) {
     auto* scri = rec.findSubRecord("SCRI");
     if (scri && scri->size() >= 4) {
         std::memcpy(&acti.scriptFormID, scri->data.data(), 4);
+    }
+
+    // SNAM subrecord: sound (SOUN) formID; always 4 bytes in the corpus.
+    auto* snam = rec.findSubRecord("SNAM");
+    if (snam && snam->size() >= 4) {
+        std::memcpy(&acti.soundFormID, snam->data.data(), 4);
     }
 
     m_activators.push_back(std::move(acti));
@@ -1783,6 +1818,17 @@ void ESMFile::decodeBook(const ESMRecord& rec) {
     book.fullName = rec.getString("FULL");
     book.modelPath = rec.getString("MODL");
     book.description = rec.getString("DESC");
+    // ICON (zstring), SCRI (4 B script FormID) and ENAM (4 B enchantment
+    // FormID) are optional on BOOK; 884 / 112 / 307 of 887 records carry them.
+    book.iconPath = rec.getString("ICON");
+    auto* bookScri = rec.findSubRecord("SCRI");
+    if (bookScri && bookScri->size() >= 4) {
+        std::memcpy(&book.scriptFormID, bookScri->data.data(), 4);
+    }
+    auto* bookEnam = rec.findSubRecord("ENAM");
+    if (bookEnam && bookEnam->size() >= 4) {
+        std::memcpy(&book.enchantmentFormID, bookEnam->data.data(), 4);
+    }
 
     // DATA (10 bytes): Flags u8 @0, Teaches s8 @1 (0xFF = none), Value u32 @2,
     // Weight f32 @6. The old code read 4 bytes at +0 as flags and 4 bytes at +4
@@ -1977,14 +2023,16 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
     clas.description = rec.getString("DESC");
 
     // DATA is 0x34 bytes (v261_clas_service_flags.md field table; the 48-byte
-    // variants in the wild only drop the trailing trainer skill byte):
+    // variants in the wild only drop the trailing trainer/max bytes):
     //   +0x00 u32 primary attribute 1 (attribute enum 0..7)
     //   +0x04 u32 primary attribute 2 (0..7, must differ from attribute 1)
     //   +0x08 u32 unread by the original engine
     //   +0x0C 7 x u32 class skills, stored as skill ids 0x0C..0x20
-    //   +0x28 u8  flags: bit0 autocalcs, bit1 guard
-    //   +0x2C u32 unread by the original engine
-    //   +0x30 u8  trainer skill index (skill id = value + 0x0C)
+    //   +0x28 u8  flags: bit0 autocalcs, bit1 guard (the 4-byte slot has only
+    //              values 0/1/2 and bytes +0x29..+0x2B are 0 in all 111 records)
+    //   +0x2C u32 buys/sells and services mask (0x3D9F, 0x20483, ...)
+    //   +0x30 s8  trainer skill index (skill id = value + 0x0C)
+    //   +0x31 u8  maximum training level
     // CLAS carries no PRAT subrecord - its subrecords are EDID/FULL/DESC/ICON/
     // DATA only - so the primary attributes have to come from here.
     // The original copies min(DATA size, 0x34) bytes into the zero-initialised
@@ -2012,6 +2060,9 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         }
     }
     if (dataSize >= 0x29) clas.flags = data->data[0x28];
+    if (dataSize >= 0x30) clas.services = readU32(0x2C);
+    if (dataSize >= 0x31) clas.teaches = static_cast<int8_t>(data->data[0x30]);
+    if (dataSize >= 0x32) clas.maxTrainingLevel = data->data[0x31];
 
     m_classes.push_back(std::move(clas));
 }

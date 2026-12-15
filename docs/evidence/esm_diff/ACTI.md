@@ -16,4 +16,4 @@
 | 項目 | 判定 |
 |---|---|
 | EDID/FULL/MODL/SCRI | 一致 |
-| SNAM (sound) | 未実装（型の誤りではない） |
+| SNAM (sound) | 4 B SOUN FormID、50/1252 で実装済み（2026-12-15 実測、詳細 `02_probe_verdicts.md`） |

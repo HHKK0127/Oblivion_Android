@@ -15,9 +15,12 @@
 #include <fstream>
 #include <iterator>
 
+using oblivion::ActivatorData;
+using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ContainerData;
 using oblivion::ESMFile;
+using oblivion::SpellData;
 using oblivion::WeaponData;
 
 namespace {
@@ -160,6 +163,146 @@ bool EsmLayoutTests::runAllTests() {
                    std::to_string(k->majorSkills[0]));
             record("CLAS sixth skill at +0x20", k->majorSkills[5] == 29,
                    std::to_string(k->majorSkills[5]));
+        }
+        // 2026-12-15 probe: services +0x2C, teaches +0x30, max +0x31.
+        const ClassData* trainer = nullptr;
+        const ClassData* merchant = nullptr;
+        const ClassData* playable = nullptr;
+        for (const auto& cand : esm.getClasses()) {
+            if (cand.formID == 0x0000CF06) trainer = &cand;
+            if (cand.formID == 0x00082DD2) merchant = &cand;
+            if (cand.formID == 0x00023C08) playable = &cand;
+        }
+        record("CLAS 0x0000CF06 SorcererTrainer found", trainer != nullptr);
+        if (trainer) {
+            record("CLAS services at +0x2C", trainer->services == 0x4000,
+                   std::to_string(trainer->services));
+            record("CLAS teaches at +0x30", trainer->teaches == 9,
+                   std::to_string(static_cast<int>(trainer->teaches)));
+            record("CLAS max training level at +0x31",
+                   trainer->maxTrainingLevel == 40,
+                   std::to_string(trainer->maxTrainingLevel));
+        }
+        record("CLAS 0x00082DD2 DarkMage found", merchant != nullptr);
+        if (merchant) {
+            record("CLAS services 0x3D9F at +0x2C", merchant->services == 0x3D9F,
+                   std::to_string(merchant->services));
+        }
+        record("CLAS 0x00023C08 Nightblade found", playable != nullptr);
+        if (playable) {
+            record("CLAS flags u8 at +0x28", playable->flags == 1,
+                   std::to_string(playable->flags));
+        }
+    }
+
+    // SPEL: SPIT 16 B; flags is u8 at +12 (bytes +13..+15 are garbage padding),
+    // level is u8 at +8 (+9..+11 garbage in two records); SCIT 4/12/16 B.
+    {
+        record("SPEL count 1137", esm.getSpells().size() == 1137,
+               "got " + std::to_string(esm.getSpells().size()));
+        const SpellData* invis = nullptr;
+        const SpellData* trappable = nullptr;
+        const SpellData* hostileScript = nullptr;
+        const SpellData* paraScript = nullptr;
+        int scriptCount = 0;
+        for (const auto& cand : esm.getSpells()) {
+            if (cand.hasScriptEffect) scriptCount++;
+            if (cand.formID == 0x00096FF6) invis = &cand;
+            if (cand.formID == 0x000018D2) trappable = &cand;
+            if (cand.formID == 0x00081A56) paraScript = &cand;
+            if (cand.formID == 0x00083EA6) hostileScript = &cand;
+        }
+        record("SPEL SCIT present on 89 spells", scriptCount == 89,
+               "got " + std::to_string(scriptCount));
+        record("SPEL 0x00096FF6 found", invis != nullptr);
+        if (invis) {
+            // SPIT = 03000000 0a000000 00000000 0bcdcdcd: u32 read at +12 would
+            // be 0xCDCDCD0B, so 0x0B pins the u8 flags byte.
+            record("SPEL flags u8 at SPIT+12", invis->flags == 0x0B,
+                   std::to_string(invis->flags));
+        }
+        record("SPEL 0x000018D2 TrappableSpell found", trappable != nullptr);
+        if (trappable) {
+            // SPIT = ... 00 a2 23 2f ... : bytes +9..+11 are garbage; u32 level
+            // would read 0x2F23A200, so 0 pins the u8 level at +8.
+            record("SPEL level u8 at SPIT+8", trappable->level == 0,
+                   std::to_string(trappable->level));
+        }
+        record("SPEL 0x00081A56 found", paraScript != nullptr);
+        if (paraScript) {
+            record("SPEL SCIT script FormID at +0",
+                   paraScript->hasScriptEffect &&
+                   paraScript->scriptEffectFormID == 0x00081A57,
+                   std::to_string(paraScript->scriptEffectFormID));
+            record("SPEL SCIT school at +4", paraScript->scriptEffectSchool == 0,
+                   std::to_string(paraScript->scriptEffectSchool));
+            record("SPEL SCIT visual code at +8", paraScript->scriptEffectCode == "PARA",
+                   paraScript->scriptEffectCode);
+            record("SPEL SCIT hostile at +12", paraScript->scriptEffectHostile == 0,
+                   std::to_string(paraScript->scriptEffectHostile));
+        }
+        record("SPEL 0x00083EA6 found", hostileScript != nullptr);
+        if (hostileScript) {
+            record("SPEL SCIT hostile=1", hostileScript->hasScriptEffect &&
+                   hostileScript->scriptEffectHostile == 1 &&
+                   hostileScript->scriptEffectSchool == 2 &&
+                   hostileScript->scriptEffectFormID == 0x000948DF,
+                   std::to_string(hostileScript->scriptEffectHostile));
+        }
+    }
+
+    // BOOK: ICON (zstring), SCRI (4 B FormID), ENAM (4 B FormID).
+    {
+        record("BOOK count 887", esm.getBooks().size() == 887,
+               "got " + std::to_string(esm.getBooks().size()));
+        const BookData* note = nullptr;
+        const BookData* scroll = nullptr;
+        int icons = 0, scripts = 0, enchants = 0;
+        for (const auto& cand : esm.getBooks()) {
+            if (!cand.iconPath.empty()) icons++;
+            if (cand.scriptFormID != 0) scripts++;
+            if (cand.enchantmentFormID != 0) enchants++;
+            if (cand.formID == 0x0008D2FE) note = &cand;
+            if (cand.formID == 0x0009190F) scroll = &cand;
+        }
+        record("BOOK ICON on 884 records", icons == 884, std::to_string(icons));
+        record("BOOK SCRI on 112 records", scripts == 112, std::to_string(scripts));
+        record("BOOK ENAM on 307 records", enchants == 307, std::to_string(enchants));
+        record("BOOK 0x0008D2FE found", note != nullptr);
+        if (note) {
+            record("BOOK ICON string",
+                   note->iconPath == "Clutter\\IconNote.dds", note->iconPath);
+            record("BOOK SCRI FormID", note->scriptFormID == 0x0008D301,
+                   std::to_string(note->scriptFormID));
+            record("BOOK no ENAM", note->enchantmentFormID == 0,
+                   std::to_string(note->enchantmentFormID));
+        }
+        record("BOOK 0x0009190F found", scroll != nullptr);
+        if (scroll) {
+            record("BOOK ICON scroll string",
+                   scroll->iconPath == "Clutter\\IconScroll1.dds", scroll->iconPath);
+            record("BOOK ENAM FormID", scroll->enchantmentFormID == 0x00091910,
+                   std::to_string(scroll->enchantmentFormID));
+            record("BOOK no SCRI", scroll->scriptFormID == 0,
+                   std::to_string(scroll->scriptFormID));
+        }
+    }
+
+    // ACTI: SNAM is a 4-byte SOUN FormID.
+    {
+        record("ACTI count 1252", esm.getActivators().size() == 1252,
+               "got " + std::to_string(esm.getActivators().size()));
+        const ActivatorData* torch = nullptr;
+        int sounds = 0;
+        for (const auto& cand : esm.getActivators()) {
+            if (cand.soundFormID != 0) sounds++;
+            if (cand.formID == 0x00079AA5) torch = &cand;
+        }
+        record("ACTI SNAM on 50 records", sounds == 50, std::to_string(sounds));
+        record("ACTI 0x00079AA5 found", torch != nullptr);
+        if (torch) {
+            record("ACTI SNAM FormID", torch->soundFormID == 0x00097FC9,
+                   std::to_string(torch->soundFormID));
         }
     }
 

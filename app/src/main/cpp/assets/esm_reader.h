@@ -379,10 +379,24 @@ struct SpellData {
     // 5=poison. Parsed and stored but intentionally unconsumed until typed
     // Ability/Disease/Power behavior is implemented (RE v230 2-3) - the
     // connection point for that work.
+    // SPIT (16 B, all 1137 SPEL in Oblivion.esm):
+    //   +0 u8 type (+3 zero pad), +4 u32 cost, +8 u8 level (+3 uninit pad),
+    //   +12 u8 flags (+3 uninit pad; bytes 13..15 carry 0xCD garbage in shipped
+    //   data, so only +12 is the value). 2026-12-15 probe.
     uint8_t spellType = 0;
     uint32_t cost = 0;
     uint8_t level = 0;           // 0=novice .. 4=master
-    uint32_t flags = 0;
+    uint32_t flags = 0;          // SPIT +12 u8 (0x01..0x80)
+    // SCIT (script effect, at most one per spell in Oblivion.esm: 89/1137):
+    //   +0 u32 script FormID, +4 u32 magic school, +8 char4 visual effect code,
+    //   +12 u8 hostile. Shipped variants are 4 B (FormID only, 5 records),
+    //   12 B (+school+code, 4 records) and 16 B (all, 80 records); bytes 13..15
+    //   are unused/uninitialized.
+    bool hasScriptEffect = false;
+    uint32_t scriptEffectFormID = 0;
+    uint32_t scriptEffectSchool = 0;
+    std::string scriptEffectCode;
+    uint8_t scriptEffectHostile = 0;
     // Effects (EFID + EFIT pairs)
     std::vector<uint32_t> effectFormIDs;    // Reference to MGEF records
     std::vector<float> effectMagnitudes;
@@ -538,6 +552,7 @@ struct ActivatorData {
     std::string fullName;
     std::string modelPath;
     uint32_t scriptFormID = 0;
+    uint32_t soundFormID = 0;   // SNAM: SOUN FormID (50/1252 ACTI, all 4 B)
 };
 
 /// Apparatus (APPA) data
@@ -696,6 +711,9 @@ struct BookData {
     uint32_t value = 0;
     float weight = 0.0f;
     std::string modelPath;
+    std::string iconPath;              // ICON (884/887, NUL-terminated string)
+    uint32_t scriptFormID = 0;         // SCRI (112/887, 4 B FormID)
+    uint32_t enchantmentFormID = 0;    // ENAM (307/887, 4 B ENCH FormID)
 };
 
 /// Faction (FACT) record
@@ -796,6 +814,15 @@ struct ClassData {
     // stays 0.
     uint8_t majorSkills[7] = {0};
     uint8_t flags = 0;                  // DATA +0x28: bit0 autocalcs, bit1 guard (v261)
+    // DATA +0x2C: buys/sells and services mask (u32; only 4-byte values
+    // 0x3D9F / 0x20483 etc. occur, so the width is settled by real data).
+    uint32_t services = 0;
+    // DATA +0x30 s8 trainer skill index (skill id = value + 0x0C) and
+    // +0x31 u8 maximum training level. Both live only in the 52-byte DATA
+    // variant (80/111); the 48-byte variant leaves them at the zero-init
+    // defaults, matching the original's min(DATA size, 0x34) copy.
+    int8_t teaches = 0;
+    uint8_t maxTrainingLevel = 0;
 };
 
 /// Placed object/NPC reference in the world

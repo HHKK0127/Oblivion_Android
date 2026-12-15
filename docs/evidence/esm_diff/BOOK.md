@@ -20,4 +20,7 @@
 | 項目 | 判定 |
 |---|---|
 | DATA 10 B の型/オフセット | 一致 |
-| ICON/SCRI/ENAM/ANAM/MODT | 未実装（消費側未接続） |
+| ICON (zstring) | 884/887、実装済み |
+| SCRI (4 B FormID) | 112/887、実装済み |
+| ENAM (4 B FormID) | 307/887、実装済み |
+| ANAM (2 B u16) / MODT | ANAM は 17 件で観測（未実装・記録のみ）。詳細は `02_probe_verdicts.md` |
