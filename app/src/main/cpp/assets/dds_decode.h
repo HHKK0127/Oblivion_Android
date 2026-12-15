@@ -2,13 +2,13 @@
 
 // DXT3 / DXT5 decoding for book <IMG> textures (#273).
 //
-// The Book DDS in Oblivion - Textures - Compressed.bsa are DXT5 (menus) or
-// DXT3 (menus80); menus50 is the half-size DXT3 copy. The archive ships three
-// quality tiers (menus = DXT5 full, menus80 = DXT3 full, menus50 = DXT3 half),
-// not three resolution buckets. DXT1 is absent (measured 2026-12-14,
-// docs/evidence/pilot_1a/58_img_dds.md), so only these two are implemented;
-// anything else returns false and the caller leaves the image undrawn
-// (IMG_UNRESOLVED).
+// The Book DDS in Oblivion - Textures - Compressed.bsa are DXT5 (100 files) or
+// DXT3 (72); the format is per file, not per folder. The three folders are
+// menus (content 1:1), menus80 (same canvas, content at 0.8) and menus50 (half
+// resolution). DXT1 is absent and the two 16-bit uncompressed files are the
+// paper/bookmark, not IMG (measured 2026-12-14, tmp/re/v905_img_pixels.md), so
+// only these two are implemented; anything else returns false and the caller
+// leaves the image undrawn (IMG_UNRESOLVED).
 
 #include <cstddef>
 #include <cstdint>

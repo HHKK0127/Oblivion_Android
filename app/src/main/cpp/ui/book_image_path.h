@@ -4,12 +4,13 @@
 //
 // Vanilla srcs are relative to "Book\\" (e.g. "Book\\ElderScroll01.dds",
 // "Book/fancy_font/a_70x61.dds"), but the shipped archives store them under
-// "textures/menus/book/". The archive ships three quality tiers, not resolution
-// buckets: menus (DXT5, full size) and menus80 (DXT3, same size) differ only in
-// compression quality, and menus50 is half size. The base tier is the default:
-// it is the superset (paper/mark exist only there), the full-size one, and
-// matches the "Menus%s" format string with an empty suffix. Measured against
-// Oblivion - Textures - Compressed.bsa:
+// "textures/menus/book/". The archive ships three variants of the same files:
+// menus (content at 1:1), menus80 (same canvas but the content scaled to 0.8,
+// measured 0.805/0.803 over 56 pairs) and menus50 (half resolution). The base
+// variant is the default: it is the superset (paper/mark exist only there), the
+// only 1:1 one, and matches the "Menus%s" format string with an empty suffix.
+// The DDS format is per file, not per variant (menus has 2 DXT3, menus80 and
+// menus50 have 23 DXT5 each). Measured against Oblivion - Textures - Compressed.bsa:
 // 296 of 299 srcs resolve with this mapping; two more (MadnessArmor, AmberArmor)
 // are in DLCShiveringIsles - Textures.bsa; one (Vehk_201x325.dds) is absent from
 // this install entirely.
