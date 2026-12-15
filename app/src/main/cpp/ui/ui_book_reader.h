@@ -126,15 +126,15 @@ private:
     // book_menu.xml:105 <wraplimit> = 680 virtual px. The paginator does not
     // divide lines by a count: it adds each logical line's height and starts a
     // new page when the sum would exceed this cap (AO, 0x577946).
-    // Paper geometry: the drawn rect is 1152x856 design px. The DDS canvas is
-    // 2048x1024 but the art occupies x 1..1150, y 0..853 (bbox 1150x854 at
-    // (1,0); the rest is transparent, measured in tmp/re/v905_img_pixels.md).
-    // UV must be the bbox edges, not the rect/canvas ratio, or the right and
-    // bottom 2 px would sample transparent padding. Scale 1150->1152 = 1.0017.
-    static constexpr float kPaperUvMinU = 1.0f / 2048.0f;
+    // Paper geometry: the drawn rect is 1152x856 design px. TileImage's UV is
+    // the tag-size sub-rectangle (0x58f1ac / v755): u = 0 + width/texW,
+    // v = 0 + height/texH, NOT the content bbox (book_background bbox is
+    // 1150x854 @ (1,0), measured in tmp/re/v905_img_pixels.md). So the quad
+    // uses 1152/2048 x 856/1024 from (0,0).
+    static constexpr float kPaperUvMinU = 0.0f;
     static constexpr float kPaperUvMinV = 0.0f;
-    static constexpr float kPaperUvMaxU = 1151.0f / 2048.0f;
-    static constexpr float kPaperUvMaxV = 854.0f / 1024.0f;
+    static constexpr float kPaperUvMaxU = 1152.0f / 2048.0f;
+    static constexpr float kPaperUvMaxV = 856.0f / 1024.0f;
 
     static constexpr float kBookWrapLimitXml = 680.0f;
     static constexpr float kBookFontSize = 28.0f; // kingthings_regular.fnt offset 0

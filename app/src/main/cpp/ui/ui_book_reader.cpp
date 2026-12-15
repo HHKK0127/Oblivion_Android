@@ -913,8 +913,9 @@ void UIBookReader::render() {
     const glm::vec2 paperSize = getContentSize();
     const GLuint paperTex = acquirePaperTexture();
     if (paperTex != 0) {
-        // book_background: bbox crop (1,0)..(1151,854) of the 2048x1024 canvas.
-        // scroll_background: 1:1 top-left crop 990x740 of the 1024x1024 DXT5.
+        // TileImage UV is the tag-size sub-rectangle (0x58f1ac / v755), not the
+        // content bbox. book_background: 1152/2048 x 856/1024 from (0,0).
+        // scroll_background: 990/1024 x 740/1024 from (0,0) (already tag size).
         const float uMin = isScroll_ ? 0.0f : kPaperUvMinU;
         const float vMin = isScroll_ ? 0.0f : kPaperUvMinV;
         const float uMax = isScroll_ ? kScrollPaperUvMaxU : kPaperUvMaxU;

@@ -18,9 +18,10 @@ BOOK 総数 887、DESC あり 887
 
 - 87 の出所はメニュー XML ではなく BOOK DESC のタグ出現（`10_book_tag_parser.md` の
   `HR 87` / `v880_ag_book_select_set.md` の `<hr` 51 + `<HR` 36 = 87 と一致）。
-- 35 冊のテスト集合に `<hr>` を含む本は 0 冊。scroll 分岐は vanilla では
-  `0x00088936` 1 冊で踏む（合成入力だけではない）。oracle 490 で book 扱い 19 行 /
-  scroll 扱い 20 行（`<hr>` で +1 行）。
+- **訂正（Lane I v917）**: 35 冊テスト集合（`03_35_books.txt`）にも `<hr>` が
+  4 冊 / 4 個ある（`0x000C7B33`、`0x0008209A`、`0x00003AA3`、`0x000228F1`、いずれも
+  flags=0x00 の book）。scroll 分岐は vanilla では `0x00088936` 1 冊で踏む
+  （合成入力だけではない）。oracle 490 で book 扱い 19 行 / scroll 扱い 20 行。
 - `0x000C7B33` は flags 0x00（book）で `<hr>` 1 個。
 
 ## 2. `0x000C7B33` の 58 行 / pages=2
@@ -201,3 +202,17 @@ scroll_background.dds 1024x1024 DXT5、alpha>0 bbox 992x780 @ (0,0)
   現行実装は menu image の 1:1 top-left crop（UV 0..990/1024, 0..740/1024）。
   bbox 端 UV にするかは UV 規則の裁定待ち（未変更）。
 ```
+
+## 7. menu 画像の UV 規則と book 紙の UV 修正（2026-12-15 追記）
+
+- TileImage の UV は `tmp/re/v921_scrollbar_9slice.md`（v755 の既読）と objdump の
+  `0x58f1ac` / `0x58f1be` / `0x58f1c6` のとおり、`u0=cropx/filewidth, du=width/filewidth`、
+  `v0=cropy/fileheight, dv=height/fileheight`（filewidth/fileheight は texW/texH × zoom/100）。
+  `[確定(命令)]`
+- crop なし・zoom=100 では **UV = タグ寸法 / テクスチャ実寸**（bbox ではない）。
+  - book_background: `0..1152/2048, 0..856/1024`（旧 bbox UV `1/2048..1151/2048, 0..854/1024` を修正）
+  - scroll_background: `0..990/1024, 0..740/1024`（実装済み・タグ寸法）
+- bbox（scroll_background 992x780@(0,0)、book_background 1150x854@(1,0)）は内容実範囲の
+  記録であり UV には使わない。scroll_roll の bbox @(20,0) もタグ寸法 UV なら透明 20px 込みで配置される。
+- 35 冊集合の `<hr>` は Lane I v917 により 4 冊 / 4 個と訂正
+  （0xC7B33、0x8209A、0x3AA3、0x228F1。すべて flags=0x00 の book）。
