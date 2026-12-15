@@ -163,6 +163,8 @@ private:
 
     static constexpr float INTRO_DURATION = 4.0f;
     static constexpr float LOGO_FADE_DURATION = 2.0f;
+    // #029: auto-advance to the menu after the logo (v598(e)); lower bound 3 s.
+    static constexpr float LOGO_MIN_DISPLAY = 3.0f;
 
     static constexpr int MENU_CONTINUE = 0;
     static constexpr int MENU_NEW      = 1;
@@ -309,13 +311,6 @@ private:
     static constexpr float LOGO_BINK_OFFSET_Y      = 5.0f / 159.0f;
     static constexpr float LOGO_BINK_FADE_DURATION = 1.2f;
 
-    // The lockup's "Special Edition" line was removed at the user's request, so the logo box
-    // (which ends at LOGO_TOP_RATIO + LOGO_HEIGHT_RATIO = 0.436 of the frame) runs straight into
-    // the item row. The prompt hangs from this ratio instead of being measured down from the
-    // removed line's baseline; 0.513 is the measured height it had while that line was drawn
-    // (521.7 px on the 1017 px content frame), so the prompt does not move either.
-    static constexpr float PRESS_KEY_TOP_RATIO = 0.513f;
-
     const glm::vec3 COLOR_PARCHMENT = glm::vec3(0.72f, 0.64f, 0.49f);
     const glm::vec3 COLOR_GOLD      = glm::vec3(0.85f, 0.72f, 0.35f);
     const glm::vec3 COLOR_WHITE     = glm::vec3(1.0f, 1.0f, 1.0f);
@@ -425,7 +420,6 @@ private:
     void renderSepiaOverlay();
     void renderVignette();
     void renderOblivionLogo(float alpha, bool large);
-    void renderPressAnyKey(float alpha);
     void renderVersionText();
     void renderParticles();
     void renderRipples();

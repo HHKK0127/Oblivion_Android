@@ -453,7 +453,13 @@ void TitleScreen::update(float deltaTime) {
             float t = displayTimer / LOGO_FADE_DURATION;
             if (t > 1.0f) t = 1.0f;
             logoFadeAlpha = easeInQuad(t);
-            // Stay in LOGO_DISPLAY until user taps (handled in onTouchEvent)
+            // #029 (v598(e)): the original plays the logo then goes straight to the
+            // main menu (no press-any-key wait). Auto-advance after a minimum hold
+            // (3 s lower bound when no movie length is available); a tap or key
+            // still skips earlier (onTouchEvent / onKeyPress).
+            if (displayTimer >= LOGO_MIN_DISPLAY) {
+                transitionToMenu();
+            }
             break;
         }
         case TitleScreenState::MENU: {
@@ -640,15 +646,7 @@ void TitleScreen::renderLogoDisplay() {
     renderVignette();
     renderParticles();
     renderOblivionLogo(logoFadeAlpha, true);
-
-    // Show "PRESS ANY KEY" once logo fade is complete
-    if (logoFadeAlpha >= 0.9f) {
-        float msgT = displayTimer - LOGO_FADE_DURATION;
-        if (msgT < 0.0f) msgT = 0.0f;
-        float msgAlpha = std::min(msgT * 3.0f, 1.0f);
-        msgAlpha *= 0.5f + 0.5f * sin(displayTimer * 2.5f);
-        renderPressAnyKey(msgAlpha);
-    }
+    // #029: no PRESS ANY KEY prompt; the logo advances on its own.
 }
 
 void TitleScreen::renderMenu() {
@@ -961,29 +959,6 @@ void TitleScreen::renderOblivionLogo(float alpha, bool large) {
         float w2 = textRenderer->getTextWidth(line2, mainScale);
         textRenderer->renderText(line2, cx - w2 * 0.5f, y2, mainColor, mainScale);
     }
-}
-
-void TitleScreen::renderPressAnyKey(float alpha) {
-    if (!textRenderer) return;
-
-    float minDim = static_cast<float>(std::min(screenWidth, screenHeight));
-    float scale = minDim / 1080.0f;
-    if (scale < 0.5f) scale = 0.5f;
-    if (scale > 2.0f) scale = 2.0f;
-
-    const char* hint = "Press any key to continue";
-    float fontScale = 0.7f * scale;
-    float textWidth = textRenderer->getTextWidth(hint, fontScale);
-    float textX = (static_cast<float>(screenWidth) - textWidth) * 0.5f;
-
-    // Hang the prompt below the logo box. It used to be measured down from the lockup's own
-    // "Special Edition" line; that line is gone, so the height it left for the prompt is kept
-    // as a fixed ratio and the lockup itself does not move.
-    float textY = static_cast<float>(screenHeight) * PRESS_KEY_TOP_RATIO;
-
-    glm::vec3 hintColor(0.165f, 0.118f, 0.086f);
-    textRenderer->renderText(hint, textX, textY,
-                             glm::vec4(hintColor.x, hintColor.y, hintColor.z, alpha), fontScale);
 }
 
 void TitleScreen::renderVersionText() {
