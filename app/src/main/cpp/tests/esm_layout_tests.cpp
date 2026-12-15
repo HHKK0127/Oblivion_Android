@@ -985,6 +985,9 @@ bool EsmLayoutTests::runAllTests() {
             record("RACE Argonian maleHeight",
                    argonian->maleHeight > 1.029f && argonian->maleHeight < 1.031f,
                    std::to_string(argonian->maleHeight));
+            record("RACE Argonian maleWeight",
+                   argonian->maleWeight > 1.049f && argonian->maleWeight < 1.051f,
+                   std::to_string(argonian->maleWeight));
         }
     }
 
