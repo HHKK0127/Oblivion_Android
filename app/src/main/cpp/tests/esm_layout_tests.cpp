@@ -972,6 +972,9 @@ bool EsmLayoutTests::runAllTests() {
             record("RACE Breton femaleHeight",
                    breton->femaleHeight > 0.949f && breton->femaleHeight < 0.951f,
                    std::to_string(breton->femaleHeight));
+            record("RACE Breton femaleWeight",
+                   breton->femaleWeight > 0.899f && breton->femaleWeight < 0.901f,
+                   std::to_string(breton->femaleWeight));
         }
         record("RACE 0x000223C8 WoodElf found", woodElf != nullptr);
         if (woodElf) {

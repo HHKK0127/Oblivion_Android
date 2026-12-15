@@ -68,6 +68,7 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
   maleHeight 実装済み（実 ESM pin: Argonian≈1.03）。
   femaleHeight 実装済み（実 ESM pin: Breton≈0.95）。
   maleWeight 実装済み（実 ESM pin: Argonian≈1.05）。
+  femaleWeight 実装済み（実 ESM pin: Breton≈0.90）。
 - MNAM/FNAM モデルパス扱い: 実体は 0B マーカーで、現行は先頭 2 個の MODL へ fallback している。
   `npc_manager.cpp:284` が NPC メッシュ解決に使うため、変更は実機確認（#003 とまとめる）まで保留。
   本ファイルでは「実データでは MNAM/FNAM は空マーカー」と記録のみ。

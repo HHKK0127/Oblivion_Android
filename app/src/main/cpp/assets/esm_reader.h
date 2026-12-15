@@ -853,6 +853,7 @@ struct RaceData {
     float maleHeight = 1.0f;
     float femaleHeight = 1.0f;
     float maleWeight = 1.0f;
+    float femaleWeight = 1.0f;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;
