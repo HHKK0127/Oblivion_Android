@@ -23,6 +23,7 @@ using oblivion::AIPackageData;
 using oblivion::BookData;
 using oblivion::CellData;
 using oblivion::ClassData;
+using oblivion::ClimateData;
 using oblivion::ClothingData;
 using oblivion::ContainerData;
 using oblivion::CreatureData;
@@ -1391,6 +1392,41 @@ bool EsmLayoutTests::runAllTests() {
                    sample->heightOffset > 62.99f && sample->heightOffset < 63.01f &&
                    sample->heightDeltas.size() == TerrainData::GRID * TerrainData::GRID,
                    std::to_string(sample->dataFlags));
+        }
+    }
+
+    // CLMT (19 records, uncompressed): WLST is an 8 B array (weatherFormID +
+    // chance s32), TNAM 6 B timing.
+    {
+        const auto& climates = esm.getClimates();
+        record("CLMT count 19", climates.size() == 19,
+               "got " + std::to_string(climates.size()));
+        size_t weatherEntries = 0;
+        const ClimateData* sew = nullptr;
+        for (const auto& c : climates) {
+            weatherEntries += c.weathers.size();
+            if (c.formID == 0x00044F57) sew = &c;
+        }
+        record("CLMT WLST entries total 32", weatherEntries == 32,
+               std::to_string(weatherEntries));
+        record("CLMT 0x00044F57 SEWorldClimate found", sew != nullptr);
+        if (sew) {
+            record("CLMT SEWorldClimate WLST/TNAM",
+                   sew->weathers.size() == 5 &&
+                   sew->weathers[0].weatherFormID == 0x00044F5A &&
+                   sew->weathers[0].chance == 30 &&
+                   sew->weathers[1].weatherFormID == 0x00078801 &&
+                   sew->weathers[1].chance == 10 &&
+                   sew->weathers[2].weatherFormID == 0x00044F59 &&
+                   sew->weathers[2].chance == 10 &&
+                   sew->weathers[3].weatherFormID == 0x00044F5D &&
+                   sew->weathers[3].chance == 10 &&
+                   sew->weathers[4].weatherFormID == 0x00044F5C &&
+                   sew->weathers[4].chance == 10 &&
+                   sew->sunriseBegin == 0x24 && sew->sunriseEnd == 0x3c &&
+                   sew->sunsetBegin == 0x60 && sew->sunsetEnd == 0x78 &&
+                   sew->volatility == 0 && sew->moons == 3,
+                   std::to_string(sew->weathers.size()));
         }
     }
 

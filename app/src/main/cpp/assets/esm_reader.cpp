@@ -1780,11 +1780,15 @@ void ESMFile::decodeClimate(const ESMRecord& rec) {
     clmt.formID = rec.formID;
     clmt.editorID = rec.getString("EDID");
 
-    // WLST subrecord: weather types (64 bytes = 16 x uint32_t)
-    auto* wlst = rec.findSubRecord("WLST");
-    if (wlst && wlst->size() >= 64) {
-        for (int i = 0; i < 16; i++) {
-            std::memcpy(&clmt.weatherTypes[i], wlst->data.data() + i * 4, 4);
+    // WLST subrecord: array of 8 B {weatherFormID u32, chance s32} entries.
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "WLST", 4) == 0) {
+            for (size_t o = 0; o + 8 <= sub.size(); o += 8) {
+                ClimateData::WeatherEntry w;
+                w.weatherFormID = readU32(sub.data.data() + o);
+                w.chance = readI32(sub.data.data() + o + 4);
+                clmt.weathers.push_back(w);
+            }
         }
     }
 

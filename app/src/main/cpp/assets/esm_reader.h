@@ -766,14 +766,25 @@ struct HairData {
 struct ClimateData {
     uint32_t formID = 0;
     std::string editorID;
-    // Weather types (4 sunrises, 4 day, 4 sunset, 4 night)
-    uint32_t weatherTypes[16] = {};
-    uint8_t sunriseBegin = 0;   // Hour (0-23)
+    // 2026-12-16 probe (CLMT 19 records, uncompressed): WLST is an array of
+    // 8 B {WTHR FormID u32, chance s32} entries inside one subrecord, 1..7
+    // entries (sizes 8/24/40/56; all multiples of 8). The old code required a
+    // 64 B subrecord and read 16 FormIDs, so it never matched any record.
+    struct WeatherEntry {
+        uint32_t weatherFormID = 0;
+        int32_t chance = 0;
+    };
+    std::vector<WeatherEntry> weathers;
+    // TNAM 6 B (19/19): sunrise begin/end, sunset begin/end (10-minute units),
+    // volatility u8, moons bit flags (0x01 Masser, 0x02 Secunda).
+    uint8_t sunriseBegin = 0;
     uint8_t sunriseEnd = 0;
     uint8_t sunsetBegin = 0;
     uint8_t sunsetEnd = 0;
     uint8_t volatility = 0;    // 0-100
     uint8_t moons = 0;         // Bit flags: 0x01 = masser, 0x02 = secunda
+    // FNAM/GNAM sun & glare texture paths and MODL/MODB model data are not
+    // decoded yet (recorded in CLMT.md).
 };
 
 /// Region (REGN) data
