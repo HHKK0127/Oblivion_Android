@@ -2581,9 +2581,16 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         door.scriptFormID = rec.getFormID("SCRI");
         door.openSoundFormID = rec.getFormID("SNAM");
         door.closeSoundFormID = rec.getFormID("ANAM");
+        door.loopSoundFormID = rec.getFormID("BNAM");
 
         auto* fnam = rec.findSubRecord("FNAM");
         if (fnam && fnam->size() >= 1) door.flags = fnam->data[0];
+
+        for (const auto& sub : rec.subRecords) {
+            if (std::memcmp(sub.tag, "TNAM", 4) == 0 && sub.size() >= 4) {
+                door.teleportDestinations.push_back(readU32(sub.data.data()));
+            }
+        }
 
         m_doors.push_back(std::move(door));
     }

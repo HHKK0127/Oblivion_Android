@@ -1079,6 +1079,12 @@ struct DoorData {
     uint32_t scriptFormID = 0;
     uint32_t openSoundFormID = 0;   // SNAM
     uint32_t closeSoundFormID = 0;  // ANAM
+    // 2026-12-15 probe (DOOR 501 records): DOOR has no DATA subrecord.
+    // BNAM (loop sound SOUN FormID, 20 records) and TNAM (random teleport
+    // destination CELL/WRLD FormIDs, 98 total; every target exists) were
+    // missing. FNAM is a 1-byte flag field (501/501).
+    uint32_t loopSoundFormID = 0;              // BNAM
+    std::vector<uint32_t> teleportDestinations; // TNAM (in subrecord order)
     uint8_t flags = 0;              // FNAM
 };
 

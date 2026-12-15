@@ -22,6 +22,7 @@ using oblivion::BookData;
 using oblivion::ClassData;
 using oblivion::ClothingData;
 using oblivion::ContainerData;
+using oblivion::DoorData;
 using oblivion::ESMFile;
 using oblivion::IngredientData;
 using oblivion::LightData;
@@ -588,6 +589,38 @@ bool EsmLayoutTests::runAllTests() {
                    agnon->radius == 384 && agnon->flags == 0x19 &&
                    agnon->fov > 89.9f && agnon->fov < 90.1f,
                    std::to_string(agnon->radius));
+        }
+    }
+
+    // DOOR: no DATA subrecord; FNAM u8 flags; BNAM loop sound; TNAM
+    // destinations (CELL/WRLD FormIDs, 98 total across 501 records).
+    {
+        record("DOOR count 501", esm.getDoors().size() == 501,
+               "got " + std::to_string(esm.getDoors().size()));
+        const DoorData* gate = nullptr;
+        int loopSounds = 0, tnamTotal = 0;
+        for (const auto& cand : esm.getDoors()) {
+            if (cand.loopSoundFormID != 0) loopSounds++;
+            tnamTotal += static_cast<int>(cand.teleportDestinations.size());
+            if (cand.formID == 0x000CD33B) gate = &cand;
+        }
+        record("DOOR BNAM on 20 records", loopSounds == 20,
+               std::to_string(loopSounds));
+        record("DOOR TNAM total 98", tnamTotal == 98, std::to_string(tnamTotal));
+        record("DOOR 0x000CD33B found", gate != nullptr);
+        if (gate) {
+            record("DOOR SNAM/ANAM/BNAM",
+                   gate->openSoundFormID == 0x00014EB5 &&
+                   gate->closeSoundFormID == 0x00014EB6 &&
+                   gate->loopSoundFormID == 0x000912BB,
+                   std::to_string(gate->loopSoundFormID));
+            record("DOOR FNAM u8 flags", gate->flags == 0x01,
+                   std::to_string(gate->flags));
+            record("DOOR TNAM destination",
+                   gate->teleportDestinations.size() == 1 &&
+                   gate->teleportDestinations[0] == 0x0003E50A,
+                   std::to_string(gate->teleportDestinations.empty()
+                                      ? 0 : gate->teleportDestinations[0]));
         }
     }
 
