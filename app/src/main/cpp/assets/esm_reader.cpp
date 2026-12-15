@@ -2046,6 +2046,11 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
         race.defaultHairFemaleFormID = readU32(dnam->data.data() + 4);
     }
 
+    // CNAM (1 B): Default Hair Color (15/15 records).
+    if (auto* cnam = rec.findSubRecord("CNAM"); cnam && cnam->size() >= 1) {
+        race.defaultHairColor = cnam->data[0];
+    }
+
     // DATA subrecord (36 bytes): byte0..13 = 7 x (int8 skill AV index, int8
     // bonus) with AV 0x0C..0x20 (Armorer..Speechcraft) and 0xFF = unused slot;
     // byte14..15 reserved; byte16..31 = 4 floats (male/female height/weight);

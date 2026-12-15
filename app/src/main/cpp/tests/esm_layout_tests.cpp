@@ -952,6 +952,9 @@ bool EsmLayoutTests::runAllTests() {
                    imperial->defaultHairMaleFormID == 0x00090475 &&
                    imperial->defaultHairFemaleFormID == 0x0001DA83,
                    std::to_string(imperial->defaultHairMaleFormID));
+            record("RACE Imperial CNAM hair color",
+                   imperial->defaultHairColor == 13,
+                   std::to_string(imperial->defaultHairColor));
         }
         record("RACE 0x000224FC Breton found", breton != nullptr);
         if (breton) {

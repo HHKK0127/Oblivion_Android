@@ -842,6 +842,8 @@ struct RaceData {
     // DNAM (8 B): Default Hair Male/Female HAIR FormIDs (12/15 records).
     uint32_t defaultHairMaleFormID = 0;
     uint32_t defaultHairFemaleFormID = 0;
+    // CNAM (1 B): Default Hair Color (15/15 records; e.g. Imperial 13).
+    uint8_t defaultHairColor = 0;
     // Body data
     std::string maleModelPath;
     std::string femaleModelPath;

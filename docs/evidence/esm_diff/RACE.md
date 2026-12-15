@@ -60,6 +60,7 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
 - DNAM: 未実装 → defaultHairMaleFormID/FemaleFormID を追加（消費なし）。
   実装済み（実 ESM pin: Imperial male=0x00090475 female=0x0001DA83）。
 - CNAM: 未実装 → defaultHairColor (u8) を追加（消費なし）。
+  実装済み（実 ESM pin: Imperial=13）。
 - PNAM/UNAM: 未実装 → facegenMainClamp / facegenFaceClamp (f32) を追加。xEdit の required と実データ 7/15 の食い違いは記録のみ。
 - DATA +16..31: 未実装 → maleHeight/femaleHeight/maleWeight/femaleWeight を追加（消費なし）。
 - MNAM/FNAM モデルパス扱い: 実体は 0B マーカーで、現行は先頭 2 個の MODL へ fallback している。
