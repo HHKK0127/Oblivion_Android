@@ -302,6 +302,7 @@ SOURCES=(
   app/src/main/cpp/tests/dds_upload_tests.cpp
   app/src/main/cpp/tests/esm_integrity_tests.cpp
   app/src/main/cpp/tests/esm_layout_tests.cpp
+  app/src/main/cpp/tests/esm_behavior_tests.cpp
   app/src/main/cpp/tests/ui_button_tests.cpp
   app/src/main/cpp/tests/ui_component_tests.cpp
   app/src/main/cpp/tests/ui_widget_tests.cpp
@@ -319,6 +320,7 @@ SOURCES=(
   app/src/main/cpp/quest/quest_record.cpp
   app/src/main/cpp/game/npc.cpp
   app/src/main/cpp/game/npc_manager.cpp
+  app/src/main/cpp/game/faction_manager.cpp
   app/src/main/cpp/game/player.cpp
   app/src/main/cpp/game/chargen_commit.cpp
   app/src/main/cpp/game/player_controller.cpp

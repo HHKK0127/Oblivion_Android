@@ -48,6 +48,7 @@
 #include "tests/dds_upload_tests.h"
 #include "tests/esm_integrity_tests.h"
 #include "tests/esm_layout_tests.h"
+#include "tests/esm_behavior_tests.h"
 #include "tests/ui_button_tests.h"
 #include "tests/ui_component_tests.h"
 #include "tests/ui_widget_tests.h"
@@ -362,6 +363,14 @@ int main() {
             EsmLayoutTests t;
             const bool ok = t.runAllTests();
             runSuite("EsmLayoutTests", ok, t.getSummary(), failed, t.wasSkipped());
+        }
+
+        {
+            // Real-ESM behavior checks: LVLO resolution/draw, FactionManager
+            // rank/relations, QUST conditions, INFO DATA/TRDT split, CLMT sums.
+            EsmBehaviorTests t;
+            const bool ok = t.runAllTests();
+            runSuite("EsmBehaviorTests", ok, t.getSummary(), failed, t.wasSkipped());
         }
 
         {

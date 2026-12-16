@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 308e828ded80b4d44420b506c793c3088fa4b814 -->
+<!-- hash: aacf4d517df21a5bec8b18d23c6d88939ee59996 -->
 
 ## todo
 
@@ -126,6 +126,8 @@
 - [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
 - [ ] `      #284` 【ESM・バックログ】レコード未実装フィールドの棚卸し（docs/evidence/esm_diff/INDEX.md 参照）
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
+- [ ] `      #285` 【作製・中】ESM の QUST / INFO パーサの二重実装を一本化する
+  > 2026-12-16 時点の状況: - QUST: app/src/main/cpp/quest/quest_record.cpp の QuestRecordParser::parse と app/src/main/cpp/assets/esm_reader.cpp の ESMFile::decodeQuest の二重実装。今回の修正で QSTA flags/conditions と quest-level CTDA は揃えたが、今後またドリフトする。 - INFO: app/src/main/cpp/assets/esm_reader.cpp の decodeInfoRecord と app/src/main/cpp/dialogue/dialogue_record.cpp の別パーサ。今回 InfoData の DATA Type/NextSpeaker/Flags と TRDT u32/s32 を修正したが、dialogue_record.cpp 側は未確認。 受入: 一本化、または実 ESM 条件付きで両実装が同一レコードで同値（stage/conditions/targets/INFO DATA/TRDT）を返す pin テストを入れる。
 
 ## blocked
 
