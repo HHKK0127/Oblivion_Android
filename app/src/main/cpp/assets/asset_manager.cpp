@@ -2,6 +2,7 @@
 #include "asset_path_resolver.h"
 #include "asset_priority.h"
 #include "asset_extensions.h"
+#include "nif_bind_pose.h"
 #include "mesh_builder.h"
 #include "../game/gmst_defaults.h"
 #include <android/log.h>
@@ -792,6 +793,61 @@ std::shared_ptr<Mesh> AssetManager::loadNifMesh(const std::string& nifPath) {
     meshCache[nifPath] = entry;
     currentCacheSize += entry.sizeBytes;
 
+    return mesh;
+}
+
+std::shared_ptr<Mesh> AssetManager::loadNifBindPoseMesh(const std::string& nifPath) {
+    const std::string cacheKey = "bindpose:" + nifPath;
+    if (missingMeshPaths.find(cacheKey) != missingMeshPaths.end()) {
+        return nullptr;
+    }
+    if (meshCache.find(cacheKey) != meshCache.end()) {
+        meshCache[cacheKey].lastAccessTime = 0.0f;
+        return std::static_pointer_cast<Mesh>(meshCache[cacheKey].asset);
+    }
+
+    std::vector<uint8_t> fileData = loadFileData(nifPath);
+    bool parsed = false;
+    if (!fileData.empty()) {
+        parsed = nifParser && nifParser->parseFromData(fileData);
+    } else {
+        std::string normalized = nifPath;
+        std::replace(normalized.begin(), normalized.end(), '\\', '/');
+        parsed = nifParser && nifParser->parseFile(normalized);
+        if (!parsed) {
+            markMeshMissing(cacheKey);
+            return nullptr;
+        }
+    }
+    if (!parsed) {
+        markMeshMissing(cacheKey);
+        return nullptr;
+    }
+
+    std::vector<NIFGeometry> geometries = nifParser->extractAllGeometry();
+    NIFSkinData skinData;
+    const bool hasSkin = nifParser->parseNiSkinData(skinData);
+    oblivion::applyBindPoseToGeometry(geometries, skinData, hasSkin);
+
+    const oblivion::MergedMeshData merged = oblivion::mergeGeometry(geometries);
+    if (merged.vertices.empty() || merged.indices.empty()) {
+        markMeshMissing(cacheKey);
+        return nullptr;
+    }
+
+    auto mesh = std::make_shared<Mesh>();
+    mesh->setVertices(merged.vertices);
+    mesh->setIndices(merged.indices);
+    mesh->uploadToGPU();
+
+    CacheEntry entry;
+    entry.asset = mesh;
+    entry.sizeBytes = sizeof(Mesh) + (mesh->getIndexCount() * sizeof(unsigned int));
+    entry.lastAccessTime = 0.0f;
+    meshCache[cacheKey] = entry;
+    currentCacheSize += entry.sizeBytes;
+    LOGD("Bind-pose mesh loaded: %s (skin=%d, verts=%zu, indices=%zu)",
+         nifPath.c_str(), hasSkin ? 1 : 0, merged.vertices.size(), merged.indices.size());
     return mesh;
 }
 

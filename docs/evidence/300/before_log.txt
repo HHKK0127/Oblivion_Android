@@ -1,0 +1,10 @@
+12-16 15:46:47.222  8837  8837 I ConsoleInputBridge: Console command: show1stperson
+12-16 15:46:50.239  8837  8837 I ConsoleInputBridge: Console command: teleportinterior BorderWatchInn
+12-16 15:46:50.240  8837  8837 I WorldManager: Entered interior cell 14687 (0x00093CE0) 'Border Watch Inn'
+12-16 15:46:50.558  8837  8972 D AssetManager: Bind-pose mesh loaded: meshes/characters/_male/femaleupperbody.nif (skin=1, verts=1316, indices=6780)
+12-16 15:46:50.570  8837  8972 D AssetManager: Bind-pose mesh loaded: meshes/characters/_male/femalelowerbody.nif (skin=1, verts=693, indices=3522)
+12-16 15:46:50.573  8837  8972 D AssetManager: Bind-pose mesh loaded: meshes/characters/_male/femalehand.nif (skin=1, verts=1708, indices=8418)
+12-16 15:46:50.575  8837  8972 D AssetManager: Bind-pose mesh loaded: meshes/characters/_male/femalefoot.nif (skin=1, verts=440, indices=1878)
+12-16 15:46:50.577  8837  8972 D AssetManager: Bind-pose mesh loaded: meshes/characters/khajiit/khajiittail.nif (skin=1, verts=145, indices=744)
+12-16 15:46:50.577  8837  8972 I Renderer: NPC 1490 bind-pose parts: 5/5 loaded from 5 paths
+12-16 15:46:55.069  8837  8837 I ConsoleInputBridge: Console command: moverel 267 586

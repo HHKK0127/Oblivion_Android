@@ -10,6 +10,7 @@
 namespace oblivion {
     class NavMeshManager;  // Forward declaration
 }
+class Mesh;
 
 enum class AIState {
     IDLE,           // Standing/waiting
@@ -106,6 +107,11 @@ struct NPC {
     // Graphics System (Mesh Binding)
     std::shared_ptr<class Mesh> mesh;           // 3D mesh for rendering
     std::string meshAssetPath;                  // Asset path: e.g., "meshes/creatures/imp.nif"
+    // RACE/GMST body + tail parts converted to skeleton-space bind pose (v940).
+    // Paths are loaded lazily into bodyMeshes; empty for creatures/procedural.
+    std::vector<std::string> bodyMeshPaths;
+    std::vector<std::shared_ptr<Mesh>> bodyMeshes;
+    bool bodyMeshesLoaded = false;
     glm::mat4 modelMatrix;                      // Model matrix (computed from position/rotation)
 
     // AI & Behavior

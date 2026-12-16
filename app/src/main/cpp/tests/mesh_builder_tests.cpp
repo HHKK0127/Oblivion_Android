@@ -3,6 +3,7 @@
 #include "mesh_builder_tests.h"
 
 #include "../assets/mesh_builder.h"
+#include "../assets/nif_bind_pose.h"
 
 #include <chrono>
 
@@ -224,6 +225,30 @@ bool MeshBuilderTests::runAllTests() {
         record("an empty scene yields no indices", merged.indices.empty());
         record("an empty scene counts nothing", merged.geometryCount == 0 &&
                merged.skippedGeometryCount == 0);
+    }
+
+    // 8. Bind-pose body/tail transform (v940 §6): axis fix maps NIF Z-up to
+    //    engine Y-up; NiSkinData root S is inverted (T, uniform scale).
+    {
+        NIFGeometry geometry = makeGeometry("bind", {{0.0f, 1.0f, 0.0f}}, {{0, 0, 0}});
+        NIFSkinData identity;
+        std::vector<NIFGeometry> geoms = {geometry};
+        oblivion::applyBindPoseToGeometry(geoms, identity, false);
+        record("bind pose axis fix maps Z-up to Y-up",
+               geoms[0].vertices[0].x == 0.0f &&
+                   std::fabs(geoms[0].vertices[0].y) < 1e-6f &&
+                   geoms[0].vertices[0].z == -1.0f);
+
+        NIFSkinData skin;
+        skin.rootScale = 2.0f;
+        skin.rootTranslation = NIFVector3(0.0f, 1.0f, 0.0f);
+        NIFGeometry geometry2 = makeGeometry("bind2", {{0.0f, 3.0f, 0.0f}}, {{0, 0, 0}});
+        geoms = {geometry2};
+        oblivion::applyBindPoseToGeometry(geoms, skin, true);
+        record("bind pose applies inverse root skin transform",
+               std::fabs(geoms[0].vertices[0].x) < 1e-6f &&
+                   std::fabs(geoms[0].vertices[0].y) < 1e-6f &&
+                   std::fabs(geoms[0].vertices[0].z + 1.0f) < 1e-6f);
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

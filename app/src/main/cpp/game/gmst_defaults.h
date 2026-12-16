@@ -212,6 +212,17 @@ inline constexpr StringEntry kStringEntries[] = {
     // Skeleton model paths: exe slot 0x00B38B68 / 0x00B38B70 (v780/v925).
     {"sNPCModelBeast", "Characters\\_Male\\SkeletonBeast.NIF"},
     {"sNPCModel", "Characters\\_Male\\Skeleton.NIF"},
+    // Humanoid body parts: GMST slots 0x00B36310..0x00B36348 (v780). The
+    // RACE body MODL supplies only the beast tail; these four per sex give
+    // UpperBody/LowerBody/Hand/Foot for every humanoid actor (#300).
+    {"sRaceMaleUpperBodyModel", "Characters\\_Male\\UpperBody.NIF"},
+    {"sRaceMaleLowerBodyModel", "Characters\\_Male\\LowerBody.NIF"},
+    {"sRaceMaleHandModel", "Characters\\_Male\\Hand.NIF"},
+    {"sRaceMaleFootModel", "Characters\\_Male\\Foot.NIF"},
+    {"sRaceFemaleUpperBodyModel", "Characters\\_Male\\FemaleUpperBody.NIF"},
+    {"sRaceFemaleLowerBodyModel", "Characters\\_Male\\FemaleLowerBody.NIF"},
+    {"sRaceFemaleHandModel", "Characters\\_Male\\FemaleHand.NIF"},
+    {"sRaceFemaleFootModel", "Characters\\_Male\\FemaleFoot.NIF"},
 };
 
 inline constexpr std::size_t kStringEntryCount =

@@ -48,6 +48,9 @@ public:
 
     // Asset loading from BSA (path is the game path like "meshes\\architecture\\...")
     std::shared_ptr<Mesh> loadNifMesh(const std::string& nifPath);
+    // Skinned body/tail NIFs converted to skeleton-space bind pose (v940 §6):
+    // apply inverse(NiSkinData root skin transform) then the Y-up axis fix.
+    std::shared_ptr<Mesh> loadNifBindPoseMesh(const std::string& nifPath);
     std::shared_ptr<Material> loadDDSTexture(const std::string& ddsPath);
 
     // Load raw file data from BSA archives

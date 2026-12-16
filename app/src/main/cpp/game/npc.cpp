@@ -483,19 +483,17 @@ bool NPC::canCastSpell(uint32_t spellId) const {
 }
 
 void NPC::updateModelMatrix() {
-    // Create identity matrix
-    modelMatrix = glm::mat4();
-
-    // Translate to position
-    modelMatrix = glm::translate(modelMatrix, position);
-
-    // Apply rotations (X-Z-Y euler angle convention: pitch, yaw, roll)
-    // Pitch (X-axis rotation)
-    modelMatrix = glm::rotate(modelMatrix, glm::radians(rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
-
-    // Yaw (Y-axis rotation)
-    modelMatrix = glm::rotate(modelMatrix, glm::radians(rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
-
-    // Roll (Z-axis rotation)
-    modelMatrix = glm::rotate(modelMatrix, glm::radians(rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+    // The project's minimal glm::rotate returns the rotation alone (it ignores
+    // its matrix argument), so chain explicit matrices: T * Rx * Ry * Rz.
+    // Assigning each rotate() result directly dropped the translation, which
+    // drew every NPC at the world origin once the bind-pose render pass landed
+    // (#300).
+    const glm::mat4 translate = glm::translate(glm::mat4(), position);
+    const glm::mat4 pitch =
+        glm::rotate(glm::mat4(), glm::radians(rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+    const glm::mat4 yaw =
+        glm::rotate(glm::mat4(), glm::radians(rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+    const glm::mat4 roll =
+        glm::rotate(glm::mat4(), glm::radians(rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+    modelMatrix = translate * pitch * yaw * roll;
 }

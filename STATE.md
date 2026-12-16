@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-16 — #300 NPC RACE 体部・尾部 bind pose 描画（#293 再検証の前提）
+
+- **裁定**: 頭 9 パーツは FaceGen 待ちで空のまま（#293 §1.1 基準）。体部 5 パーツ（胴・脚・手・足・尾）の bind pose 表示を #300 の受入とする。GMST `sRace{Male,Female}{UpperBody,LowerBody,Hand,Foot}Model` 8 キーと RACE body MODL から部位パスを解決。
+- **反映**: `docs/evidence/300/README.md`（before/after・変更画素 20902・bbox `(797,784)-(1123,1143)`・5/5 ロード・ログ・device）。
+- **実装**: `assets/nif_bind_pose.h` 新規（`NiSkinData` root S の inverse × axisFix(-90°X)）、`AssetManager::loadNifBindPoseMesh`、`NpcManager::resolveNpcBodyPartPaths`、`NPC::bodyMeshPaths/bodyMeshes`、`Renderer::renderNpcMeshes`、placeholder から体部あり NPC を除外、`NPC::updateModelMatrix` の `T*Rx*Ry*Rz` 合成（自前 glm の `rotate` が m を無視するため）、`MeshBuilder` の色を 4 f32 に修正（Rust ABI `[[f32;4]]` の OOB 読みによる `merge_geometry+903` SIGSEGV 解消）。
+- **検証**: 実機 Border Watch Inn（cell 14687 / `0x00093CE0`）の Khajiit Publican NPC 1490。`bind-pose parts: 5/5 loaded`（femaleupperbody 1316v/6780i・femalelowerbody 693v/3522i・femalehand 1708v/8418i・femalefoot 440v/1878i・khajiittail 145v/744i）、`renderNpcMeshes: actors=1 parts=5`、T-pose で胴+腕・手・脚・足・尾を目視。before は同一 APK で `renderNpcMeshes()` 呼び出しのみ無効化。host ALL GREEN（MeshBuilderTests 29/29、EsmLayoutTests 396/396、ArmorBipedTests 62/62、FaceGenSidecarTests 39/39、EXIT=0）。tsumugi #300 done。
+- **未確認**: 屋外 Tamriel (14,7) の Khajiit NPC 1006 は 5/5 ロード・draw 5 parts だが画面不現（NPC y=1606.8 に対し接地 y=400、地形高さ/遮蔽は #300 外の調査）。Argonian の実機可視は未実施。tsumugi #293 に旧検証座標の誤り（M'desi 0x823B6 は SEWorld / CELL 0x9f19 で Tamriel 主世界に不在）を記録し、worldspace 再確認後に再検証。
+
 ## 2026-12-13 (3) — STOP 5 承認・push、BOOK DATA 10B、take/exit の分離
 
 - **裁定**: `761bcef7`/`2f3faeae` は verifier APPROVE（紙 240/1679/65/1134 を `png_paper_edges.py` で再現、`compare_scale` は books=35 failures=0 scale_invariance_mismatch=0、touch 配送は修正前 0 件→修正後 2 行）。push 承認に従い `24113913` まで origin/master と一致。`WRONG_FONT`/`SCALE_INVARIANT_BROKEN` は explicit face 化で構造的に発火不能なので、端末再発火はせずホストテスト化へ回す（ユーザー裁定）。

@@ -73,11 +73,16 @@ GeometryBuffers flattenGeometry(const NIFGeometry& geometry) {
     }
 
     buffers.colorCount = geometry.colors.size();
-    buffers.colors.reserve(buffers.colorCount * 3);
+    // The Rust ABI reads colours as [[f32; 4]] (one Color4 per vertex), so the
+    // flattened run must keep all four components. Pushing only xyz made every
+    // vertex-colour mesh read 4 bytes past the buffer on the last colour and
+    // crash inside merge_geometry (#300/AH v941).
+    buffers.colors.reserve(buffers.colorCount * 4);
     for (const NIFVector4& color : geometry.colors) {
         buffers.colors.push_back(color.x);
         buffers.colors.push_back(color.y);
         buffers.colors.push_back(color.z);
+        buffers.colors.push_back(color.w);
     }
 
     buffers.triangleCount = geometry.triangles.size();

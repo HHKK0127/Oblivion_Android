@@ -1,0 +1,6 @@
+serial: emulator-5554
+wm size: Physical size: 1920x1200 
+wm density: Physical density: 240 
+android: 14
+model: sdk_gphone64_x86_64
+date: 2026-12-16T15:56:00Z

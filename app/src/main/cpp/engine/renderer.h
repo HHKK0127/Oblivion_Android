@@ -686,6 +686,9 @@ private:
     // Both render() paths call this as their last draw.
     void drawModalOverlays();
 
+    // NPC bind-pose body/tail meshes (RACE + GMST parts; v940 §6)
+    void renderNpcMeshes();
+
     // Placeholder rendering for entities without meshes
     void renderPlaceholderEntities();
     void renderSphere(glm::vec3 position, float radius, glm::vec4 color);

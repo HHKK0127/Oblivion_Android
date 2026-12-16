@@ -251,6 +251,8 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         npc->status.stamina = npc->status.maxStamina;
 
         npc->meshAssetPath = resolveNpcMeshPath(*npcData);
+        npc->isFemale = npcData->isFemale;
+        npc->bodyMeshPaths = resolveNpcBodyPartPaths(*npcData);
 
         npc->formID = formID;
         if (npcData->factionID != 0) {
@@ -356,6 +358,52 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         // No RACE or empty path: use a mesh that is actually present on device.
         return "meshes/characters/imperial/headhuman.nif";
     }
+
+std::vector<std::string> NpcManager::resolveNpcBodyPartPaths(
+    const oblivion::NPCData& npcData) const {
+    std::vector<std::string> result;
+    auto normalize = [](const std::string& src) {
+        std::string norm = src;
+        for (char& c : norm) {
+            c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        }
+        std::replace(norm.begin(), norm.end(), '\\', '/');
+        if (norm.rfind("meshes/", 0) != 0) norm = "meshes/" + norm;
+        return norm;
+    };
+    auto addPath = [&](const char* key, const char* raw) {
+        if (!raw || raw[0] == '\0') return;
+        const std::string path = normalize(raw);
+        for (const auto& existing : result) {
+            if (existing == path) return;
+        }
+        if (m_assetMgr && !m_assetMgr->fileExists(path)) {
+            LOGW("resolveNpcBodyPartPaths: %s not found: %s", key, path.c_str());
+            return;
+        }
+        result.push_back(path);
+        LOGD("resolveNpcBodyPartPaths: %s -> %s", key, path.c_str());
+    };
+
+    const bool female = npcData.isFemale;
+    const char* keys[4] = {
+        female ? "sRaceFemaleUpperBodyModel" : "sRaceMaleUpperBodyModel",
+        female ? "sRaceFemaleLowerBodyModel" : "sRaceMaleLowerBodyModel",
+        female ? "sRaceFemaleHandModel" : "sRaceMaleHandModel",
+        female ? "sRaceFemaleFootModel" : "sRaceMaleFootModel",
+    };
+    for (const char* key : keys) {
+        addPath(key, oblivion::gmst::getStringLive(key));
+    }
+
+    if (m_esm && npcData.raceID != 0) {
+        if (const oblivion::RaceData* race = m_esm->findRace(npcData.raceID)) {
+            const std::string& tail = female ? race->femaleModelPath : race->maleModelPath;
+            if (!tail.empty()) addPath("RACE body MODL", tail.c_str());
+        }
+    }
+    return result;
+}
 
 std::shared_ptr<NPC> NpcManager::spawnFromLeveledList(uint32_t leveledListFormID,
                                                        uint32_t playerLevel,

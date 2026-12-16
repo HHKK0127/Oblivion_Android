@@ -5575,7 +5575,25 @@ void Renderer::render(float deltaTime) {
                 // A failed NIF lookup re-scans the BSA archives, so remember paths that
                 // already failed instead of retrying them on every frame.
                 static std::unordered_set<std::string> unresolvedNpcMeshes;
-                if (!npc->mesh && !npc->meshAssetPath.empty() &&
+                if (!npc->bodyMeshPaths.empty()) {
+                    if (!npc->bodyMeshesLoaded) {
+                        npc->bodyMeshesLoaded = true;
+                        npc->bodyMeshes.clear();
+                        for (const std::string& partPath : npc->bodyMeshPaths) {
+                            if (auto part = assetManager->loadNifBindPoseMesh(partPath)) {
+                                npc->bodyMeshes.push_back(part);
+                                loadedCount++;
+                            } else {
+                                failedCount++;
+                            }
+                        }
+                        if (!npc->bodyMeshes.empty()) {
+                            LOGI("NPC %u bind-pose parts: %zu/%zu loaded from %zu paths",
+                                 npc->npcId, npc->bodyMeshes.size(),
+                                 npc->bodyMeshPaths.size(), npc->bodyMeshPaths.size());
+                        }
+                    }
+                } else if (!npc->mesh && !npc->meshAssetPath.empty() &&
                     unresolvedNpcMeshes.find(npc->meshAssetPath) == unresolvedNpcMeshes.end()) {
                     npc->mesh = assetManager->loadNifMesh(npc->meshAssetPath);
                     if (npc->mesh) {
@@ -5632,6 +5650,9 @@ void Renderer::render(float deltaTime) {
         // the placeholder entities so real geometry can stand in before they are
         // removed, and before terrain so objects ground themselves on the heightmap.
         renderStaticObjects();
+
+        // NPC bind-pose body/tail parts (RACE/GMST) for #293/#300.
+        renderNpcMeshes();
 
         // Phase 65: Render exterior terrain from LAND heightmaps
         renderTerrainMeshes();
@@ -7585,6 +7606,117 @@ void Renderer::renderStaticObjects() {
     }
 }
 
+void Renderer::renderNpcMeshes() {
+    if (!worldManager) return;
+    NpcManager* npcMgr = worldManager->getNpcManager();
+    if (!npcMgr) return;
+
+    static GLuint npcShader = 0;
+    static bool npcShaderInit = false;
+    if (!npcShaderInit) {
+        npcShaderInit = true;
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("NPC vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("NPC fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        npcShader = glCreateProgram();
+        glAttachShader(npcShader, vs);
+        glAttachShader(npcShader, fs);
+        glLinkProgram(npcShader);
+        glGetProgramiv(npcShader, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(npcShader, sizeof(buf), nullptr, buf);
+            LOGE("NPC shader link error: %s", buf);
+            glDeleteProgram(npcShader);
+            npcShader = 0;
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        LOGI("NPC bind-pose shader compiled successfully");
+    }
+    if (!npcShader) return;
+
+    glm::mat4 viewMatrix = glm::mat4();
+    glm::mat4 projMatrix = glm::mat4();
+    const float aspect = static_cast<float>(screenWidth) /
+                         static_cast<float>(screenHeight > 0 ? screenHeight : 1);
+    glm::vec3 playerPos(0.0f, 0.0f, 0.0f);
+    if (playerController) {
+        playerPos = playerController->getPlayerPosition();
+        viewMatrix = playerCameraView(playerPos, playerController->getPlayerRotation());
+        projMatrix = glm::perspective(glm::radians(60.0f), aspect, 10.0f, 20000.0f);
+    } else if (camera) {
+        viewMatrix = camera->getViewMatrix();
+        projMatrix = camera->getProjectionMatrix(aspect);
+    } else {
+        return;
+    }
+    const glm::mat4 viewProj = projMatrix * viewMatrix;
+
+    float sunX = 0.5f, sunY = 1.0f, sunZ = 0.3f;
+    if (skyWeatherSystem) skyWeatherSystem->getSunDirection(sunX, sunY, sunZ);
+
+    glUseProgram(npcShader);
+    const GLint locMVP = glGetUniformLocation(npcShader, "uMVP");
+    const GLint locModel = glGetUniformLocation(npcShader, "uModel");
+    const GLint locColor = glGetUniformLocation(npcShader, "uColor");
+    const GLint locLight = glGetUniformLocation(npcShader, "uLightDir");
+    glUniform3f(locLight, sunX, sunY, sunZ);
+    glUniform1f(glGetUniformLocation(npcShader, "uFogEnabled"), 0.0f);
+
+    size_t drawnActors = 0;
+    size_t drawnParts = 0;
+    for (const auto& npc : npcMgr->getAllNPCs()) {
+        if (!npc || npc->bodyMeshes.empty()) continue;
+        const glm::vec3 delta = npc->position - playerPos;
+        if (glm::length(delta) > NPC_MESH_STREAM_RADIUS) continue;
+        npc->updateModelMatrix();
+        const glm::mat4 model = npc->modelMatrix;
+        const glm::mat4 mvp = viewProj * model;
+        glUniformMatrix4fv(locMVP, 1, GL_FALSE, mvp.value_ptr());
+        glUniformMatrix4fv(locModel, 1, GL_FALSE, model.value_ptr());
+        glUniform4f(locColor, 0.62f, 0.58f, 0.52f, 1.0f);
+        for (const auto& part : npc->bodyMeshes) {
+            if (!part || !part->isReady() || part->getVAO() == 0) continue;
+            glBindVertexArray(part->getVAO());
+            glDrawElements(GL_TRIANGLES, part->getIndexCount(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+            ++drawnParts;
+        }
+        ++drawnActors;
+    }
+    glUseProgram(0);
+
+    static int npcLogCounter = 0;
+    if ((npcLogCounter++ % 300) == 0 && (drawnActors > 0 || drawnParts > 0)) {
+        LOGI("renderNpcMeshes: actors=%zu parts=%zu", drawnActors, drawnParts);
+    }
+}
+
 // Phase 65: draw pass for the object-LOD provider's replicated statics.
 // Mirrors renderStaticObjects(), but the instances come from
 // OriginalObjectLodProvider (.lod cells) and carry raw Z-up world-absolute
@@ -8260,6 +8392,7 @@ void Renderer::renderPlaceholderEntities() {
     for (const auto& npc : allNpcs) {
         if (!npc) continue;
         if (npc->mesh) continue;  // has real mesh, skip
+        if (!npc->bodyMeshPaths.empty() || !npc->bodyMeshes.empty()) continue;
         if (npc->meshAssetPath.empty()) continue;  // no path assigned, skip
         const glm::vec3 npcDelta = npc->position - playerPos;
         if (glm::length(npcDelta) > NPC_MESH_STREAM_RADIUS) continue;

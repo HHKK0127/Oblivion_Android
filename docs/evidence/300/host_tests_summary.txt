@@ -1,0 +1,25 @@
+DdsUploadTests: 3 passed, 0 failed
+--- SUITE RESULT: DdsUploadTests PASSED ---
+Total: 19 | Pass: 19 | Fail: 0
+--- SUITE RESULT: EsmIntegrityTests PASSED ---
+Total: 396 | Pass: 396 | Fail: 0
+--- SUITE RESULT: EsmLayoutTests PASSED ---
+Total: 21 | Pass: 21 | Fail: 0
+--- SUITE RESULT: EsmBehaviorTests PASSED ---
+UIButtonTests: Total: 7 | Pass: 7 | Fail: 0
+--- SUITE RESULT: UIButtonTests PASSED ---
+UIComponentTests: Total: 4 | Pass: 4 | Fail: 0
+--- SUITE RESULT: UIComponentTests PASSED ---
+Total: 39 | Pass: 39 | Fail: 0
+--- SUITE RESULT: FaceGenSidecarTests PASSED ---
+[ArmorBipedTests] 62/62 passed
+Total: 62 | Pass: 62 | Fail: 0
+--- SUITE RESULT: ArmorBipedTests PASSED ---
+UISliderTests: Total: 5 | Pass: 5 | Fail: 0
+--- SUITE RESULT: UISliderTests PASSED ---
+UIToggleTests: Total: 2 | Pass: 2 | Fail: 0
+--- SUITE RESULT: UIToggleTests PASSED ---
+Total: 164 | Pass: 164 | Fail: 0
+--- SUITE RESULT: RaceSexPanelTests PASSED ---
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) skipped) ===
+EXIT=0
