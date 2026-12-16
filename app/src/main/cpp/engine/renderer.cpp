@@ -3647,6 +3647,20 @@ void Renderer::ensureScenarioBuilt() {
         return priority;
     }
 
+    // Map placed actor reference FormID -> base NPC_/CREA FormID for PTDT
+    // type 0 (Specific reference). Only ACHR/ACRE refs (3,663) are needed.
+    std::unordered_map<uint32_t, uint32_t> BuildActorReferenceBaseMap(
+        const oblivion::ESMManager& esmMgr) {
+        std::unordered_map<uint32_t, uint32_t> map;
+        const auto& refs = esmMgr.getAllReferences();
+        for (const auto& ref : refs) {
+            if (ref.refType != 0 && ref.formID != 0) {
+                map.emplace(ref.formID, ref.baseFormID);
+            }
+        }
+        return map;
+    }
+
     // Resolve a PLDT location to engine world space. Type 1 targets a CELL (grid
     // origin becomes a world coordinate), type 0 a REFR which is only usable when
     // its FormID is present in the exterior reference position map (absolute world
@@ -3682,6 +3696,7 @@ void Renderer::ensureScenarioBuilt() {
         const oblivion::ESMManager& esmMgr,
         uint32_t baseFormID,
         const std::unordered_map<uint32_t, glm::vec3>& refPositions,
+        const std::unordered_map<uint32_t, uint32_t>& actorRefBases,
         const NpcManager& npcMgr) {
         std::vector<ai::AIPackage> result;
 
@@ -3704,6 +3719,9 @@ void Renderer::ensureScenarioBuilt() {
             if (!entry.resolved) continue;  // bare PKID placeholder, no PACK record
 
             const bool timeConstrained = (entry.startHour != 0xFF);
+            const bool scheduleConstrained =
+                timeConstrained || entry.scheduleDayOfWeek != 0xFF ||
+                entry.scheduleMonth != 0xFF || entry.scheduleDate != 0;
             const ai::PackageType type = ToRuntimePackageType(entry.packageType);
             const uint8_t priority = RuntimePriorityFor(type, timeConstrained);
 
@@ -3711,47 +3729,82 @@ void Renderer::ensureScenarioBuilt() {
             pkg.packageId = nextId++;
             pkg.type = type;
             pkg.priority = priority;
+            pkg.flags = entry.packageFlags;
 
-            // Schedule window: start + duration in hours, wrapped past midnight.
-            // A zero duration means "all day from the start hour".
-            if (timeConstrained) {
-                const uint32_t endHour =
-                    entry.scheduleDuration == 0
-                        ? 24
-                        : (entry.startHour + entry.scheduleDuration) % 24;
-                pkg.conditions.time.enabled = true;
-                pkg.conditions.time.startHour = static_cast<uint8_t>(entry.startHour);
-                pkg.conditions.time.startMinute = 0;
-                pkg.conditions.time.endHour = static_cast<uint8_t>(endHour);
-                pkg.conditions.time.endMinute = 0;
+            // PSDT: month / dow pattern / date / time window (v932/v944).
+            // 0x568EB0 runs only when PSDT time != 0xFF; a raw duration 0 is a
+            // point window at that hour, not all-day. An any-time schedule is
+            // encoded as [0, 24) so the calendar checks still apply.
+            if (scheduleConstrained) {
+                pkg.schedule.enabled = true;
+                pkg.schedule.startHour =
+                    timeConstrained ? static_cast<float>(entry.startHour) : 0.0f;
+                pkg.schedule.durationHours =
+                    timeConstrained ? static_cast<float>(entry.scheduleDuration) : 24.0f;
+                pkg.schedule.dayMask = 0x7F;
+                pkg.schedule.month = entry.scheduleMonth;
+                pkg.schedule.dayOfWeekPattern = entry.scheduleDayOfWeek;
+                pkg.schedule.date = entry.scheduleDate;
             }
 
+            // PLDT location type/radius (v932): type 2/3 are actor-relative and
+            // resolved at execution time from the NPC's current/editor location.
+            pkg.data.locationType = entry.locationType;
+            pkg.data.locationRadius =
+                entry.locationRadius > 0 ? static_cast<float>(entry.locationRadius)
+                                         : kPackageRadiusFallback;
             glm::vec3 place;
             const bool hasPlace = TryResolvePackageLocation(esmMgr, entry, refPositions, place);
+            const bool runtimeAnchor =
+                entry.locationType == 2 || entry.locationType == 3;
+            if (hasPlace || runtimeAnchor) pkg.data.hasLocationAnchor = true;
 
-            // Follow family: resolve the target to a placed NPC; unresolved or the
-            // player FormID falls back to npcId 0 (the player).
+            // PTDT target kind (0 Specific reference, 1 Object ID, 2 Object type).
+            pkg.data.targetKind = entry.targetKind;
+            pkg.data.targetCount = entry.targetCount;
             uint32_t targetId = 0;
-            if ((type == ai::PackageType::FOLLOW ||
-                 type == ai::PackageType::ESCORT ||
-                 type == ai::PackageType::ACCOMPANY) &&
-                entry.targetFormID != 0 && entry.targetFormID != kPlayerFormID) {
-                if (auto target = npcMgr.getNpcByFormID(entry.targetFormID)) {
-                    targetId = target->npcId;
+            if (entry.targetKind == 0 && entry.targetFormID != 0) {
+                pkg.data.targetRefFormID = entry.targetFormID;
+                auto it = actorRefBases.find(entry.targetFormID);
+                if (it != actorRefBases.end()) {
+                    pkg.data.targetBaseFormID = it->second;
+                    if (it->second != kPlayerFormID) {
+                        if (auto target = npcMgr.getNpcByFormID(it->second)) {
+                            targetId = target->npcId;
+                        }
+                    }
                 }
+                pkg.conditionTargetFormID = entry.targetFormID;
+            } else if (entry.targetKind == 1 && entry.targetFormID != 0) {
+                pkg.data.targetBaseFormID = entry.targetFormID;
+                if (entry.targetFormID != kPlayerFormID) {
+                    if (auto target = npcMgr.getNpcByFormID(entry.targetFormID)) {
+                        targetId = target->npcId;
+                    }
+                }
+                // 0x569E60 returns a target FormID only for PTDT type 0.
+            } else if (entry.targetKind == 2) {
+                pkg.data.targetBaseFormID = 0;  // numeric object type, not a FormID
             }
 
             switch (type) {
                 case ai::PackageType::TRAVEL:
-                    if (!hasPlace) continue;  // never march toward the world origin
-                    pkg.data.destination = place;
+                    if (!hasPlace && !runtimeAnchor) continue;
+                    if (hasPlace) pkg.data.destination = place;
                     break;
                 case ai::PackageType::EAT:
                 case ai::PackageType::SLEEP: {
-                    // Only gate on proximity when the exact spot is known; an
-                    // unresolvable table/bed reference is not worth a city-wide trip.
-                    if (!hasPlace) continue;
-                    pkg.data.bedPosition = place;
+                    if (!hasPlace && !runtimeAnchor) continue;
+                    if (hasPlace) {
+                        if (type == ai::PackageType::SLEEP) {
+                            pkg.data.bedPosition = place;
+                        } else {
+                            pkg.data.destination = place;
+                        }
+                        pkg.conditions.location.enabled = true;
+                        pkg.conditions.location.position = place;
+                        pkg.conditions.location.radius = pkg.data.locationRadius;
+                    }
                     if (type == ai::PackageType::SLEEP) {
                         pkg.data.sleepDuration =
                             entry.scheduleDuration > 0 ? static_cast<float>(entry.scheduleDuration) : 8.0f;
@@ -3759,28 +3812,20 @@ void Renderer::ensureScenarioBuilt() {
                         pkg.data.eatDuration =
                             entry.scheduleDuration > 0 ? static_cast<float>(entry.scheduleDuration) : 1.0f;
                     }
-                    pkg.conditions.location.enabled = true;
-                    pkg.conditions.location.position = place;
-                    pkg.conditions.location.radius =
-                        entry.locationRadius > 0
-                            ? static_cast<float>(entry.locationRadius)
-                            : kPackageRadiusFallback;
                     break;
                 }
                 case ai::PackageType::FOLLOW:
                 case ai::PackageType::ESCORT:
                 case ai::PackageType::ACCOMPANY:
-                    if (type == ai::PackageType::ESCORT && !hasPlace) continue;
+                    if (type == ai::PackageType::ESCORT && !hasPlace && !runtimeAnchor) continue;
                     pkg.data.targetId = targetId;  // 0 resolves to the player
                     if (type == ai::PackageType::ESCORT && hasPlace) {
                         pkg.data.destination = place;
                     }
                     break;
                 case ai::PackageType::WANDER:
-                    pkg.data.wanderRadius =
-                        entry.locationRadius > 0
-                            ? static_cast<float>(entry.locationRadius)
-                            : kPackageRadiusFallback;
+                    pkg.data.wanderRadius = pkg.data.locationRadius;
+                    if (hasPlace) pkg.data.destination = place;
                     break;
                 case ai::PackageType::USE_ITEM:
                 case ai::PackageType::SAND_BOX:
@@ -3960,6 +4005,7 @@ void Renderer::ensureScenarioBuilt() {
                 // (PLDT type 0) can be resolved without repeated linear scans.
                 const auto& refs = esmMgr.getAllReferences();
                 std::unordered_map<uint32_t, glm::vec3> exteriorRefPositions;
+                const auto actorRefBases = BuildActorReferenceBaseMap(esmMgr);
                 {
                     exteriorRefPositions.reserve(refs.size());
                     for (const auto& ref : refs) {
@@ -4016,7 +4062,7 @@ void Renderer::ensureScenarioBuilt() {
                     if (aiScheduler) {
                                         // Phase 65 wires the authored PACK schedule where present.
                                         auto pkgs = BuildPackagesFromESM(esmMgr, ref.baseFormID,
-                                                                         exteriorRefPositions, *npcMgr);
+                                                                         exteriorRefPositions, actorRefBases, *npcMgr);
                                         if (pkgs.empty()) {
                                             aiScheduler->registerNPC(npcPtr->npcId);
                                         } else {
@@ -4053,7 +4099,7 @@ void Renderer::ensureScenarioBuilt() {
                                         // Phase 65 supplies the authored PACK schedule where one exists.
                                         if (aiScheduler) {
                                             auto pkgs = BuildPackagesFromESM(esmMgr, ref.baseFormID,
-                                                                             exteriorRefPositions, *npcMgr);
+                                                                             exteriorRefPositions, actorRefBases, *npcMgr);
                                             if (pkgs.empty()) {
                                                 aiScheduler->registerNPC(npcPtr->npcId);
                                             } else {
@@ -4223,7 +4269,7 @@ void Renderer::ensureScenarioBuilt() {
                                                                 // wires the creature base record's authored schedule.
                                                                 if (aiScheduler) {
                                                                     auto pkgs = BuildPackagesFromESM(esmMgr, refFormID,
-                                                                                                     exteriorRefPositions, *npcMgr);
+                                                                                                     exteriorRefPositions, actorRefBases, *npcMgr);
                                                                     if (pkgs.empty()) {
                                                                         aiScheduler->registerNPC(npc->npcId);
                                                                     } else {
@@ -7130,7 +7176,17 @@ size_t Renderer::ensureInteriorActorsPlaced() {
     const auto& refs = esmMgr.getAllReferences();
 
     size_t placed = 0;
-    std::unordered_map<uint32_t, glm::vec3> exteriorRefPositions;
+    // Interior reference positions are cell-relative; pre-index every placed
+    // object/actor so PLDT type0 resolves regardless of REFR order.
+    std::unordered_map<uint32_t, glm::vec3> interiorRefPositions;
+    for (const auto& ref : refs) {
+        if (ref.cellFormID == cell->tesFormID) {
+            interiorRefPositions.emplace(
+                ref.formID,
+                glm::vec3(ref.position.x, ref.position.z, ref.position.y));
+        }
+    }
+    const auto actorRefBases = BuildActorReferenceBaseMap(esmMgr);
     for (const auto& ref : refs) {
         if (ref.cellFormID != cell->tesFormID) continue;
         if (ref.refType == 0) continue;  // skip object REFRs
@@ -7148,7 +7204,7 @@ size_t Renderer::ensureInteriorActorsPlaced() {
 
         if (aiScheduler) {
             auto pkgs = BuildPackagesFromESM(esmMgr, ref.baseFormID,
-                                             exteriorRefPositions, *npcMgr);
+                                             interiorRefPositions, actorRefBases, *npcMgr);
             if (pkgs.empty()) {
                 aiScheduler->registerNPC(npcPtr->npcId);
             } else {

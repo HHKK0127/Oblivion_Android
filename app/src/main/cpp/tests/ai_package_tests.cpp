@@ -116,8 +116,13 @@ bool AiPackageTests::runAllTests() {
     test_no_eligible_package_returns_nullptr();
     test_schedule_window_midnight_wrap();
     test_schedule_day_mask();
-    test_schedule_zero_duration_never_matches();
+    test_schedule_zero_duration_point_window();
     test_disabled_schedule_always_matches();
+    test_schedule_calendar_direct_and_wrap();
+    test_schedule_dow_patterns();
+    test_flag_predicates();
+    test_ctda_target_formid();
+    test_process_state_gate();
     test_ctda_and_pass_and_fail();
     test_ctda_skip_is_accepted();
     test_ctda_empty_list_passes();
@@ -249,8 +254,9 @@ void AiPackageTests::test_schedule_day_mask() {
            static_cast<float>(nowMs() - t0));
 }
 
-// durationHours <= 0 never matches; >= 24 always matches (after day check).
-void AiPackageTests::test_schedule_zero_duration_never_matches() {
+// 0x568EB0: h == time passes even with duration 0; the window is then a
+// one-hour point (int truncation). Duration 24 covers the whole day.
+void AiPackageTests::test_schedule_zero_duration_point_window() {
     const double t0 = nowMs();
     PackageSchedule sched;
     sched.enabled = true;
@@ -258,12 +264,15 @@ void AiPackageTests::test_schedule_zero_duration_never_matches() {
     sched.durationHours = 0.0f;
     sched.dayMask = 0x7F;
 
-    bool ok = !sched.matches(8.0f, 0) && !sched.matches(0.0f, 0);
+    bool ok = sched.matches(8.0f, 0) && sched.matches(8.9f, 0) &&
+              !sched.matches(7.9f, 0) && !sched.matches(9.0f, 0) &&
+              !sched.matches(0.0f, 0);
 
     sched.durationHours = 24.0f;
-    ok = ok && sched.matches(8.0f, 0) && sched.matches(23.9f, 6);
-    record("schedule_zero_duration_never_matches", ok,
-           ok ? "" : "zero duration never matches, 24h always matches",
+    ok = ok && sched.matches(8.0f, 0) && sched.matches(23.9f, 6) &&
+         sched.matches(0.0f, 0);
+    record("schedule_zero_duration_point_window", ok,
+           ok ? "" : "duration 0 must match only int(hour)==time, 24h all day",
            static_cast<float>(nowMs() - t0));
 }
 
@@ -426,5 +435,175 @@ void AiPackageTests::test_chain_blocks_downstream_stage() {
 
     record("chain_blocks_downstream_stage", ok,
            ok ? "" : "schedule and CTDA stages must both gate eligibility",
+           static_cast<float>(nowMs() - t0));
+}
+
+// v944 §2.3: PSDT month/date compare GameMonth/GameDay directly (1-based);
+// a window with time+duration > 24 also accepts yesterday's month/date.
+void AiPackageTests::test_schedule_calendar_direct_and_wrap() {
+    const double t0 = nowMs();
+    PackageSchedule sched;
+    sched.enabled = true;
+    sched.startHour = 22.0f;
+    sched.durationHours = 5.0f;  // end 27 -> wraps past midnight
+    sched.month = 2;
+    sched.date = 15;
+    sched.dayOfWeekPattern = 0xFF;
+    sched.dayMask = 0x7F;
+
+    bool ok = sched.matchesCalendar(22.0f, 3, 2, 15);
+    ok = ok && !sched.matchesCalendar(22.0f, 3, 1, 15);  // month mismatch
+    ok = ok && !sched.matchesCalendar(22.0f, 3, 2, 14);  // date mismatch
+    // At 01:00 the day is 16 but the wrapping window belongs to day 15.
+    ok = ok && sched.matchesCalendar(1.0f, 4, 2, 16);
+    ok = ok && !sched.matchesCalendar(4.0f, 4, 2, 16);   // outside window
+    // Year-style rollover: date 30 / month 12 -> previous day is 30 / 12.
+    PackageSchedule sched2;
+    sched2.enabled = true;
+    sched2.startHour = 22.0f;
+    sched2.durationHours = 5.0f;
+    sched2.month = 12;
+    sched2.date = 30;
+    sched2.dayOfWeekPattern = 0xFF;
+    ok = ok && sched2.matchesCalendar(1.0f, 4, 1, 1);
+    ok = ok && !sched2.matchesCalendar(1.0f, 4, 1, 2);
+    // Non-wrapping window must not borrow yesterday.
+    PackageSchedule sched3;
+    sched3.enabled = true;
+    sched3.startHour = 10.0f;
+    sched3.durationHours = 2.0f;
+    sched3.month = 2;
+    sched3.date = 15;
+    sched3.dayOfWeekPattern = 0xFF;
+    ok = ok && !sched3.matchesCalendar(11.0f, 4, 2, 16);
+    record("schedule_calendar_direct_and_wrap", ok,
+           ok ? "" : "PSDT calendar direct 1-based compare and yesterday wrap",
+           static_cast<float>(nowMs() - t0));
+}
+
+// 0x567C00: weekday patterns 0..6 exact, 7 Mon-Fri, 8 weekend, 9 Mon/Wed/Fri,
+// 10 Tue/Thu, >10 false; dayOfWeek >= 7 is out of range.
+void AiPackageTests::test_schedule_dow_patterns() {
+    const double t0 = nowMs();
+    PackageSchedule sched;
+    sched.enabled = true;
+    sched.startHour = 0.0f;
+    sched.durationHours = 24.0f;
+    sched.dayMask = 0x7F;
+
+    sched.dayOfWeekPattern = 9;
+    bool ok = sched.matchesCalendar(12.0f, 1, 1, 1) &&
+              sched.matchesCalendar(12.0f, 3, 1, 1) &&
+              sched.matchesCalendar(12.0f, 5, 1, 1) &&
+              !sched.matchesCalendar(12.0f, 0, 1, 1) &&
+              !sched.matchesCalendar(12.0f, 2, 1, 1) &&
+              !sched.matchesCalendar(12.0f, 6, 1, 1);
+    sched.dayOfWeekPattern = 8;
+    ok = ok && sched.matchesCalendar(12.0f, 0, 1, 1) &&
+         sched.matchesCalendar(12.0f, 6, 1, 1) &&
+         !sched.matchesCalendar(12.0f, 1, 1, 1);
+    sched.dayOfWeekPattern = 7;
+    ok = ok && sched.matchesCalendar(12.0f, 1, 1, 1) &&
+         sched.matchesCalendar(12.0f, 5, 1, 1) &&
+         !sched.matchesCalendar(12.0f, 0, 1, 1) &&
+         !sched.matchesCalendar(12.0f, 6, 1, 1);
+    sched.dayOfWeekPattern = 10;
+    ok = ok && sched.matchesCalendar(12.0f, 2, 1, 1) &&
+         sched.matchesCalendar(12.0f, 4, 1, 1) &&
+         !sched.matchesCalendar(12.0f, 1, 1, 1);
+    sched.dayOfWeekPattern = 11;
+    ok = ok && !sched.matchesCalendar(12.0f, 0, 1, 1) &&
+         !sched.matchesCalendar(12.0f, 1, 1, 1);
+    sched.dayOfWeekPattern = 0xFF;
+    ok = ok && !sched.matchesCalendar(12.0f, 7, 1, 1);
+    record("schedule_dow_patterns", ok,
+           ok ? "" : "weekday pattern table must match 0x567C00",
+           static_cast<float>(nowMs() - t0));
+}
+
+// 0x569020 flag predicates: bit15 without bit10 rejects; bit10 consults the
+// per-day done list; bit2 rejects the current package once it has finished.
+void AiPackageTests::test_flag_predicates() {
+    const double t0 = nowMs();
+    PackageStack stack;
+    PackageEvalContext ctx;
+    bool ok = true;
+
+    AIPackage pkg = make_plain_package(200, 50);
+    pkg.flags = 0x00008000u;
+    stack.pushPackage(pkg);
+    stack.evaluate(ctx);
+    ok = ok && stack.getActivePackage() == nullptr;
+
+    // bit15 + bit10: allowed when not in the done list.
+    pkg.flags = 0x00008400u;
+    stack.clear();
+    stack.pushPackage(pkg);
+    stack.evaluate(ctx);
+    ok = ok && stack.getActivePackage() != nullptr;
+
+    std::vector<uint32_t> done{200};
+    ctx.perDayDonePackages = &done;
+    stack.evaluate(ctx);
+    ok = ok && stack.getActivePackage() == nullptr;
+
+    ctx.perDayDonePackages = nullptr;
+    AIPackage must = make_plain_package(201, 50);
+    must.flags = 0x00000004u;
+    stack.clear();
+    stack.pushPackage(must);
+    ctx.currentPackageId = 201;
+    ctx.currentPackageFinished = false;
+    stack.evaluate(ctx);
+    ok = ok && stack.getActivePackage() != nullptr;
+    ctx.currentPackageFinished = true;
+    stack.evaluate(ctx);
+    ok = ok && stack.getActivePackage() == nullptr;
+    ctx.currentPackageId = 999;  // another current package is not excluded
+    stack.evaluate(ctx);
+    ok = ok && stack.getActivePackage() != nullptr;
+
+    record("flag_predicates", ok,
+           ok ? "" : "bit15/bit10/bit2 predicates must gate selection",
+           static_cast<float>(nowMs() - t0));
+}
+
+// 0x569020 passes PTDT type0 FormID (0x569E60) as the CTDA compare target.
+void AiPackageTests::test_ctda_target_formid() {
+    const double t0 = nowMs();
+    PackageTestRuntime rt;
+    rt.query_results[kFnStage] = 3.0f;
+
+    AIPackage pkg = make_plain_package(202, 50);
+    pkg.conditionTargetFormID = 0x00001234u;
+    pkg.ctdaConditions.push_back(
+        make_item(make_flag(false, false, false, 0), float_bits(3.0f),
+                  kFnStage, 0 /* param1 filled from target */));
+    PackageStack stack;
+    stack.pushPackage(pkg);
+    PackageEvalContext ctx;
+    ctx.runtime = &rt;
+    ctx.compareTarget = 0x0000DEADu;  // package PTDT target must win
+
+    stack.evaluate(ctx);
+    const AIPackage* active = stack.getActivePackage();
+    const bool ok = active != nullptr && rt.last_param1 == 0x00001234u;
+    record("ctda_target_formid", ok,
+           ok ? "" : "PTDT type0 FormID must be the CTDA target",
+           static_cast<float>(nowMs() - t0));
+}
+
+// 0x629B70 / 0x64CB10 state gate: only process states 0, 4, and 9 update.
+void AiPackageTests::test_process_state_gate() {
+    const double t0 = nowMs();
+    bool ok = ai::processStateAllowsPackageUpdate(0) &&
+              ai::processStateAllowsPackageUpdate(4) &&
+              ai::processStateAllowsPackageUpdate(9);
+    for (uint8_t s = 0; s <= 10; ++s) {
+        if (s == 0 || s == 4 || s == 9) continue;
+        ok = ok && !ai::processStateAllowsPackageUpdate(s);
+    }
+    record("process_state_gate", ok,
+           ok ? "" : "only states 0/4/9 may enter package update",
            static_cast<float>(nowMs() - t0));
 }

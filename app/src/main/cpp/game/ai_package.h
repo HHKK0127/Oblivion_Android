@@ -137,34 +137,102 @@ struct PackageConditions {
     }
 };
 
+// Canonical package-update gate: the process state byte +0x11D only feeds
+// 0x649340 (via 0x629B70 / 0x64CB10) when it is 0, 4, or 9 (v944 §2.2).
+inline bool processStateAllowsPackageUpdate(uint8_t state) {
+    return state == 0 || state == 4 || state == 9;
+}
+
 // ============================================================================
 // Package Schedule — canonical day-of-week + time window (0x567C00 / 0x568EB0)
 // ============================================================================
-// The original package schedule matches the day of week with a bit mask, then
-// tests the game hour against the half-open window [start, start + duration)
-// modulo 24.0 (constant 24.0 at 0xA675E4), wrapping past midnight.
+// 0x568EB0 takes int(GameHour) and the raw PSDT time byte / duration:
+//   h == time                    -> true
+//   time + duration <= 23        -> time < h < time + duration
+//   time + duration > 23         -> h > time || h < (time + duration - 24)
+// PSDT month (1..12) and date (GameDay 1..31) compare directly; when
+// time + duration > 24, 0x569020 also accepts yesterday's month/date/weekday
+// (the same rule for windows that wrap past midnight).
 struct PackageSchedule {
     bool enabled = false;
-    float startHour = 0.0f;       // 0-24
-    float durationHours = 0.0f;   // window length; may wrap midnight
-    uint8_t dayMask = 0x7F;       // bit n set = package valid on day n (0-6)
+    float startHour = 0.0f;       // 0-23 (slot carries integer time)
+    float durationHours = 0.0f;   // hours; 0 is a one-hour-point window
+    uint8_t dayMask = 0x7F;       // legacy bitmask (0-6); PSDT uses pattern
+    // PSDT (v932/v944): month, day-of-week pattern (0xFF any, 0..10 table),
+    // date (0 any). Full calendar form used by ESM packages.
+    uint8_t month = 0xFF;
+    uint8_t dayOfWeekPattern = 0xFF;
+    uint8_t date = 0;
+
+    static bool dayOfWeekPatternMatches(uint8_t pattern, uint8_t dayOfWeek) {
+        if (pattern == 0xFF) return dayOfWeek <= 6;
+        switch (pattern) {
+            case 0: case 1: case 2: case 3: case 4: case 5: case 6:
+                return dayOfWeek == pattern;
+            case 7: return dayOfWeek != 0 && dayOfWeek != 6;
+            case 8: return dayOfWeek == 0 || dayOfWeek == 6;
+            case 9: return dayOfWeek == 1 || dayOfWeek == 3 || dayOfWeek == 5;
+            case 10: return dayOfWeek == 2 || dayOfWeek == 4;
+            default: return false;
+        }
+    }
+
+    bool timeWindowMatches(float hourOfDay) const {
+        const int time = static_cast<int>(startHour);
+        const int duration = static_cast<int>(durationHours);
+        const int h = static_cast<int>(hourOfDay);  // 0x9828C0 truncates
+        if (h == time) return true;
+        const int end = time + duration;
+        if (end <= 23) return h > time && h < end;
+        if (h > time) return true;
+        return h < end - 24;
+    }
 
     bool matches(float hourOfDay, uint8_t dayOfWeek) const {
         if (!enabled) return true;
         if (dayOfWeek > 6) return false;
         if ((dayMask & (1u << dayOfWeek)) == 0) return false;
-        if (durationHours <= 0.0f) return false;
-        if (durationHours >= 24.0f) return true;
-        float start = std::fmod(startHour, 24.0f);
-        if (start < 0.0f) start += 24.0f;
-        float end = std::fmod(start + durationHours, 24.0f);
-        float h = std::fmod(hourOfDay, 24.0f);
-        if (h < 0.0f) h += 24.0f;
-        if (start < end) {
-            return h >= start && h < end;
+        return timeWindowMatches(hourOfDay);
+    }
+
+    // PSDT calendar evaluation (v944 §2.3). month is 1..12 and dayOfMonth is
+    // 1..31, matching GameMonth/GameDay directly.
+    bool matchesCalendar(float hourOfDay, uint8_t dayOfWeek,
+                         uint8_t monthOneBased, uint8_t dayOfMonth) const {
+        if (!enabled) return true;
+        if (dayOfWeek > 6) return false;
+        const int time = static_cast<int>(startHour);
+        const int duration = static_cast<int>(durationHours);
+        const bool wrapsMidnight = (time + duration) > 24;
+        const uint8_t prevDow = (dayOfWeek == 0) ? 6 : static_cast<uint8_t>(dayOfWeek - 1);
+        const uint8_t prevMonth = (monthOneBased <= 1)
+                                      ? 12
+                                      : static_cast<uint8_t>(monthOneBased - 1);
+        const uint8_t prevDay = (dayOfMonth <= 1)
+                                    ? 30
+                                    : static_cast<uint8_t>(dayOfMonth - 1);
+        if (month != 0xFF) {
+            if (month != monthOneBased &&
+                !(wrapsMidnight && month == prevMonth)) {
+                return false;
+            }
         }
-        // Window wraps midnight (e.g. start 22h, duration 4h).
-        return h >= start || h < end;
+        if (date != 0) {
+            if (date != dayOfMonth && !(wrapsMidnight && date == prevDay)) {
+                return false;
+            }
+        }
+        if (dayOfWeekPattern != 0xFF) {
+            const bool today =
+                dayOfWeekPatternMatches(dayOfWeekPattern, dayOfWeek);
+            const bool yesterday =
+                wrapsMidnight &&
+                dayOfWeekPatternMatches(dayOfWeekPattern, prevDow);
+            if (!today && !yesterday) return false;
+        } else if ((dayMask & (1u << dayOfWeek)) == 0) {
+            return false;
+        }
+        return timeWindowMatches(hourOfDay);
     }
 };
 
@@ -212,6 +280,18 @@ struct PackageData {
     // SandBox
     float sandboxRadius = 15.0f;
     std::vector<uint32_t> furnitureIds; // Furniture to use
+
+    // PACK type-specific inputs (v932/v944/v946):
+    // PLDT locationType: 0 Near reference, 1 Near cell, 2 Near current
+    // location, 3 Near editor location, 4 Object ID, 5 Object type.
+    int locationType = 0;
+    float locationRadius = 0.0f;
+    bool hasLocationAnchor = false;
+    // PTDT targetKind: 0 Specific reference, 1 Object ID, 2 Object type.
+    int targetKind = -1;
+    uint32_t targetRefFormID = 0;
+    uint32_t targetBaseFormID = 0;
+    int32_t targetCount = 0;
 };
 
 // ============================================================================
@@ -221,11 +301,14 @@ struct AIPackage {
     uint32_t packageId = 0;       // Unique ID
     PackageType type = PackageType::NONE;
     uint8_t priority = 50;        // Port-only: orders the scanned list
+    uint32_t flags = 0;           // PKDT raw flags (0x569020 predicates)
     PackageConditions conditions;
     PackageSchedule schedule;     // Canonical day/time window
     PackageData data;
     // Canonical CTDA condition list attached to the package.
     std::vector<game::ConditionItem> ctdaConditions;
+    // PTDT type0 FormID (0x569E60) passed as the CTDA compare target.
+    uint32_t conditionTargetFormID = 0;
 
     // State tracking
     bool active = false;
@@ -248,6 +331,8 @@ struct AIPackage {
 struct PackageEvalContext {
     float hourOfDay = 12.0f;
     uint8_t dayOfWeek = 0;        // 0-6
+    uint8_t month = 1;            // 1..12 (PSDT month compared directly)
+    uint8_t dayOfMonth = 1;       // 1..31 (PSDT date compared directly)
     glm::vec3 npcPosition{};
     uint32_t npcCellID = 0;
     float healthPercent = 1.0f;
@@ -255,6 +340,12 @@ struct PackageEvalContext {
     float staminaPercent = 0.0f;
     uint32_t runAs = 0;           // FormID the package runs as (CTDA subject)
     uint32_t compareTarget = 0;   // CTDA comparison target (0 = none)
+    // Canonical flag predicates: bit10 Once per day consults packages done
+    // today (0x4200C0); bit2 Must complete consults whether the current
+    // package finished (0x567280). AIScheduler fills these as it tracks them.
+    const std::vector<uint32_t>* perDayDonePackages = nullptr;
+    uint32_t currentPackageId = 0;
+    bool currentPackageFinished = false;
     game::ConditionRuntime* runtime = nullptr;  // CTDA bridge (null = pending)
 };
 
@@ -277,6 +368,10 @@ public:
     // Get the first package whose conditions are met (canonical scan)
     AIPackage* getActivePackage();
     const AIPackage* getActivePackage() const;
+
+    // Look up a package by runtime id (0 returns nullptr).
+    AIPackage* findPackage(uint32_t packageId);
+    const AIPackage* findPackage(uint32_t packageId) const;
 
     // Evaluate the canonical selection chain: flag predicates -> schedule
     // -> CTDA condition list (0x569020 first-match scan).

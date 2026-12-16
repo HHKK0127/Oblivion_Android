@@ -128,6 +128,12 @@ private:
         bool movingToTarget = false;
         glm::vec3 moveTarget = glm::vec3(0.0f, 0.0f, 0.0f);
         uint32_t nextPackageId = 1;
+        // Canonical process fields (v944): state byte +0x11D gates the
+        // 0x649340 package update (only 0/4/9), and survives package
+        // switches. currentPackageId mirrors [process+8].
+        uint8_t processState = 0;
+        uint32_t currentPackageId = 0;
+        bool currentPackageFinished = false;
                 // Cooldown (seconds) after a follow/escort target is lost outside
                 // range. While active, the NPC stays idle instead of resetting and
                 // re-selecting the same package every frame.

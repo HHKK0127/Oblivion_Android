@@ -193,28 +193,59 @@ void AIScheduler::updateNPC(uint32_t npcId, NPC* npc, float deltaTime) {
     float magickaPct = npc->status.currentMana / std::max(npc->status.maxMana, 1.0f);
     float staminaPct = npc->status.stamina / std::max(npc->status.maxStamina, 1.0f);
 
-    // Evaluate the canonical selection chain (flags -> schedule -> CTDA).
-    PackageEvalContext ctx;
-    ctx.hourOfDay = gameHour;
-    ctx.dayOfWeek = static_cast<uint8_t>(daysElapsed % 7);
-    ctx.npcPosition = npc->position;
-    ctx.npcCellID = 0;
-    ctx.healthPercent = healthPct;
-    ctx.magickaPercent = magickaPct;
-    ctx.staminaPercent = staminaPct;
-    ctx.runAs = npcId;
-    ctx.compareTarget = 0;
-    // CTDA runtime bridge pending: a nullptr runtime passes packages that
-    // carry condition lists (see PackageStack::evaluate).
-    ctx.runtime = nullptr;
-    stack.evaluate(ctx);
+    // 0x629B70 / 0x64CB10: the state gate only runs 0x649340 (and therefore
+    // package selection 0x569020) for process states 0, 4, or 9. Other states
+    // keep executing the current package without re-selecting.
+    AIPackage* activePkg = nullptr;
+    if (ai::processStateAllowsPackageUpdate(state.processState)) {
+        // Evaluate the canonical selection chain (flags -> schedule -> CTDA).
+        PackageEvalContext ctx;
+        ctx.hourOfDay = gameHour;
+        ctx.dayOfWeek = static_cast<uint8_t>(daysElapsed % 7);
+        // Port calendar approximation: ESM PSDT month is uniformly 0xFF (any) and
+        // only 75 records carry a date; derive month/day from 30-day months.
+        ctx.month = static_cast<uint8_t>((daysElapsed / 30u) % 12u + 1u);
+        ctx.dayOfMonth = static_cast<uint8_t>((daysElapsed % 30u) + 1u);
+        ctx.npcPosition = npc->position;
+        ctx.npcCellID = 0;
+        ctx.healthPercent = healthPct;
+        ctx.magickaPercent = magickaPct;
+        ctx.staminaPercent = staminaPct;
+        ctx.runAs = npcId;
+        ctx.compareTarget = 0;
+        ctx.currentPackageId = state.currentPackageId;
+        ctx.currentPackageFinished = state.currentPackageFinished;
+        // CTDA runtime bridge pending: a nullptr runtime passes packages that
+        // carry condition lists (see PackageStack::evaluate).
+        ctx.runtime = nullptr;
+        stack.evaluate(ctx);
 
-    // Get active package
-    AIPackage* activePkg = stack.getActivePackage();
+        activePkg = stack.getActivePackage();
+        // 0x569020 returns the current package when no candidate matches.
+        if (!activePkg) {
+            activePkg = stack.findPackage(state.currentPackageId);
+        }
+    } else {
+        activePkg = stack.findPackage(state.currentPackageId);
+    }
+
     if (!activePkg) {
         // No eligible package — idle
         npc->setAIState(AIState::IDLE);
         return;
+    }
+
+    // Package switch (0x649340): deactivate the old package and restart the
+    // action index, but keep processState (+0x11D) across switches (v944).
+    if (state.currentPackageId != activePkg->packageId) {
+        if (AIPackage* oldPkg = stack.findPackage(state.currentPackageId)) {
+            oldPkg->active = false;
+            oldPkg->elapsed = 0.0f;
+            oldPkg->currentPatrolIndex = 0;
+        }
+        state.currentPackageId = activePkg->packageId;
+        state.currentPackageFinished = false;
+        activePkg->active = false;
     }
 
     // Check if package changed
@@ -223,7 +254,7 @@ void AIScheduler::updateNPC(uint32_t npcId, NPC* npc, float deltaTime) {
         activePkg->elapsed = 0.0f;
         state.stuckTimer = 0.0f;
         state.movingToTarget = false;
-            }
+    }
 
     // Update elapsed time
     activePkg->elapsed += deltaTime;
@@ -233,6 +264,7 @@ void AIScheduler::updateNPC(uint32_t npcId, NPC* npc, float deltaTime) {
     if (activePkg->data.duration > 0.0f && activePkg->elapsed >= activePkg->data.duration) {
         LOGD("NPC %u package %u duration expired", npcId, activePkg->packageId);
         activePkg->reset();
+        state.currentPackageFinished = true;
         return;
     }
 
@@ -273,8 +305,14 @@ void AIScheduler::executeWander(uint32_t npcId, NPC* npc, AIPackage& pkg, float 
 
     // If not moving or reached target, pick a new random position
     if (!state.movingToTarget || hasReached(npc, state.moveTarget)) {
-        // Pick new wander target
-        glm::vec3 origin = npc->position;  // Could use package origin instead
+        // Pick new wander target. PLDT type 2 = near current location,
+        // type 3 = near editor location (v932); resolved anchors otherwise.
+        glm::vec3 origin = npc->position;
+        if (pkg.data.locationType == 3) {
+            origin = npc->editorLocation;
+        } else if (pkg.data.locationType != 2 && pkg.data.hasLocationAnchor) {
+            origin = pkg.data.destination;
+        }
         state.moveTarget = getRandomPosition(origin, pkg.data.wanderRadius);
         state.movingToTarget = true;
         state.stuckTimer = 0.0f;
@@ -320,7 +358,16 @@ void AIScheduler::executeTravel(uint32_t npcId, NPC* npc, AIPackage& pkg, float 
 
     npc->setAIState(AIState::WANDER);  // Use WANDER state for movement
 
-    if (hasReached(npc, pkg.data.destination)) {
+    // PLDT type 3 (Near editor location) / type 2 (Near current location):
+    // resolve at runtime from the actor's editor/current position.
+    glm::vec3 destination = pkg.data.destination;
+    if (pkg.data.locationType == 3) {
+        destination = npc->editorLocation;
+    } else if (pkg.data.locationType == 2) {
+        destination = npc->position;
+    }
+
+    if (hasReached(npc, destination)) {
         // Reached destination
         pkg.reset();
         npc->setAIState(AIState::IDLE);
@@ -330,12 +377,12 @@ void AIScheduler::executeTravel(uint32_t npcId, NPC* npc, AIPackage& pkg, float 
 
     // Initialize path if needed
     if (!state.movingToTarget) {
-        state.moveTarget = pkg.data.destination;
+        state.moveTarget = destination;
         state.movingToTarget = true;
 
         if (navMeshManager) {
             std::vector<glm::vec3> path;
-            if (navMeshManager->findPath(npc->position, pkg.data.destination, path)) {
+            if (navMeshManager->findPath(npc->position, destination, path)) {
                 npc->currentPath = path;
                 npc->currentPathIndex = 0;
             }
@@ -350,7 +397,7 @@ void AIScheduler::executeTravel(uint32_t npcId, NPC* npc, AIPackage& pkg, float 
             npc->currentPathIndex++;
         }
     } else {
-        moveToward(npc, pkg.data.destination, deltaTime);
+        moveToward(npc, destination, deltaTime);
     }
 }
 
@@ -540,10 +587,16 @@ void AIScheduler::executeGuard(uint32_t /*npcId*/, NPC* npc, AIPackage& pkg, flo
 }
 
 void AIScheduler::executeSleep(uint32_t /*npcId*/, NPC* npc, AIPackage& pkg, float deltaTime) {
-    // Move to bed if not there
-    if (!hasReached(npc, pkg.data.bedPosition, 2.0f)) {
+    // Move to bed if not there. PLDT type 2/3 resolve from current/editor pos.
+    glm::vec3 bed = pkg.data.bedPosition;
+    if (pkg.data.locationType == 3) {
+        bed = npc->editorLocation;
+    } else if (pkg.data.locationType == 2) {
+        bed = npc->position;
+    }
+    if (!hasReached(npc, bed, 2.0f)) {
         npc->setAIState(AIState::WANDER);
-        moveToward(npc, pkg.data.bedPosition, deltaTime);
+        moveToward(npc, bed, deltaTime);
     } else {
         // Sleeping — regenerate health/magicka
         npc->setAIState(AIState::IDLE);
@@ -555,10 +608,16 @@ void AIScheduler::executeSleep(uint32_t /*npcId*/, NPC* npc, AIPackage& pkg, flo
 }
 
 void AIScheduler::executeEat(uint32_t /*npcId*/, NPC* npc, AIPackage& pkg, float deltaTime) {
-    // Move to food location
-    if (!hasReached(npc, pkg.data.destination, 2.0f)) {
+    // Move to food location. PLDT type 2/3 resolve at runtime.
+    glm::vec3 destination = pkg.data.destination;
+    if (pkg.data.locationType == 3) {
+        destination = npc->editorLocation;
+    } else if (pkg.data.locationType == 2) {
+        destination = npc->position;
+    }
+    if (!hasReached(npc, destination, 2.0f)) {
         npc->setAIState(AIState::WANDER);
-        moveToward(npc, pkg.data.destination, deltaTime);
+        moveToward(npc, destination, deltaTime);
     } else {
         // Eating — regenerate health
         npc->setAIState(AIState::IDLE);

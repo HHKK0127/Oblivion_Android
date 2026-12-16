@@ -61,6 +61,7 @@ std::shared_ptr<NPC> NpcManager::createNPC(const std::string& name, const glm::v
     uint32_t npcId = nextNpcId++;
     auto npc = std::make_shared<NPC>(npcId, name);
     npc->position = position;
+    npc->editorLocation = position;
     npcs[npcId] = npc;
 
     LOGD("NPC created: ID=%u, Name=%s, Pos=(%.1f, %.1f, %.1f)",
@@ -226,6 +227,7 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         auto npc = std::make_shared<NPC>(
             npcId, npcData->fullName.empty() ? npcData->editorID : npcData->fullName);
         npc->position = position;
+        npc->editorLocation = position;
         npc->class_ = npcData->className.empty() ? npcData->editorID : npcData->className;
         // RNAM is a race FormID; resolve its editorID for the race-name string
         // (retail records carry no string). Falls back to "Imperial" if unknown.
@@ -265,6 +267,7 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         uint32_t npcId = nextNpcId++;
         auto npc = std::make_shared<NPC>(npcId, creature->fullName.empty() ? creature->editorID : creature->fullName);
         npc->position = position;
+        npc->editorLocation = position;
         npc->race = "Creature";
         npc->class_ = "Creature";
 

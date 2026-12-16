@@ -3245,7 +3245,9 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                     pack.conditions.push_back(cond);
                 }
             } else if (std::memcmp(sub.tag, "CTDT", 4) == 0) {
-                // Old 20 B condition form: same first-20-B layout as CTDA.
+                // Old 20 B condition form: same first-20-B layout as CTDA and
+                // appended to the same condition list (0x56A7B0 accepts both).
+                pack.conditionCount++;
                 pack.ctdtCount++;
                 QuestCondition cond;
                 if (QuestRecordParser::parseCondition(sub.data.data(), sub.size(), cond)) {

@@ -36,8 +36,13 @@ private:
     void test_no_eligible_package_returns_nullptr();
     void test_schedule_window_midnight_wrap();
     void test_schedule_day_mask();
-    void test_schedule_zero_duration_never_matches();
+    void test_schedule_zero_duration_point_window();
     void test_disabled_schedule_always_matches();
+    void test_schedule_calendar_direct_and_wrap();
+    void test_schedule_dow_patterns();
+    void test_flag_predicates();
+    void test_ctda_target_formid();
+    void test_process_state_gate();
     void test_ctda_and_pass_and_fail();
     void test_ctda_skip_is_accepted();
     void test_ctda_empty_list_passes();

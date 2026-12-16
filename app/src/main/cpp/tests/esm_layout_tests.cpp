@@ -1279,7 +1279,7 @@ bool EsmLayoutTests::runAllTests() {
             if (cand.formID == 0x00097641) p8 = &cand;
             if (cand.formID == 0x00097640) p4 = &cand;
         }
-        record("PACK CTDA conditions total 6172", conditions == 6172,
+        record("PACK condition subrecords total 6190", conditions == 6190,
                std::to_string(conditions));
         record("PACK 0x00097641 found", p8 != nullptr);
         if (p8) {
@@ -2300,7 +2300,7 @@ bool EsmLayoutTests::runAllTests() {
         size_t ctda = 0, ctdt = 0, parsedConds = 0;
         const AIPackageData* ctdtPack = nullptr;
         for (const auto& p : packs) {
-            ctda += p.conditionCount;
+            ctda += p.conditionCount - p.ctdtCount;
             ctdt += p.ctdtCount;
             parsedConds += p.conditions.size();
             if (p.formID == 0x0002930D) ctdtPack = &p;

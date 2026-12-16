@@ -220,10 +220,10 @@ struct AIPackageData {
     uint32_t targetFormID = 0;       // PTDT offset 4
     int32_t targetCount = 0;         // PTDT offset 8
 
-    uint32_t conditionCount = 0;     // Number of CTDA subrecords (6172 in ESM)
-    // 2026-12-16 probe: PACK also carries CTDT 20 B on 18 records (old
-    // condition form, identical first-20-B layout to CTDA). Both are parsed
-    // into `conditions`; conditionCount stays CTDA-only for compatibility.
+    // Condition list size in the exe is both CTDA (24 B, 6172) and CTDT
+    // (20 B old form, 18) appended through 0x56A7B0: total 6190. conditionCount
+    // counts every parsed condition subrecord; ctdtCount is the CTDT subset.
+    uint32_t conditionCount = 0;
     uint32_t ctdtCount = 0;
     std::vector<QuestCondition> conditions;
 

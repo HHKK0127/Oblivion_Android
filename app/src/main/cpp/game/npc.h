@@ -99,6 +99,7 @@ struct NPC {
 
     // Position & Movement
     glm::vec3 position;
+    glm::vec3 editorLocation{0.0f, 0.0f, 0.0f};  // placed position (PLDT type3)
     glm::vec3 rotation;
     float moveSpeed;
 
