@@ -303,6 +303,18 @@ struct NPCData {
     FaceGenBlob faceGenGeometrySymmetric;   // FGGS
     FaceGenBlob faceGenGeometryAsymmetric;  // FGGA
     FaceGenBlob faceGenTextureSymmetric;    // FGTS
+    // Fixed-length FaceGen coefficient arrays (#288, v928/v937/v940):
+    // FGGS = f32[50] geometry symmetric, FGGA = f32[30] geometry asymmetric,
+    // FGTS = f32[50] texture symmetric. FNAM is faceRace (u16) below.
+    static constexpr size_t kFaceGenFggsCount = 50;
+    static constexpr size_t kFaceGenFggaCount = 30;
+    static constexpr size_t kFaceGenFgtsCount = 50;
+    std::array<float, kFaceGenFggsCount> fggs{};
+    std::array<float, kFaceGenFggaCount> fgga{};
+    std::array<float, kFaceGenFgtsCount> fgts{};
+    bool hasFggs = false;
+    bool hasFgga = false;
+    bool hasFgts = false;
     uint32_t health = 50;
     uint32_t stamina = 50;
     uint32_t magicka = 50;

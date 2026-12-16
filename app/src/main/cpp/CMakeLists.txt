@@ -602,6 +602,7 @@ add_library(native-lib SHARED
     game/player_character_state.cpp
 
     # Phase 52: FaceGen System
+    character/facegen_sidecar.cpp
     character/face_gen_morpher.cpp
     character/face_gen_cache.cpp
 

@@ -88,6 +88,18 @@ static FaceGenBlob makeFaceGenBlob(const std::vector<uint8_t>& data) {
     return blob;
 }
 
+// Fixed-length FaceGen coefficient arrays (#288): FGGS f32[50], FGGA f32[30],
+// FGTS f32[50] in little-endian ESM payloads.
+template <size_t N>
+static bool copyFaceGenFloats(const std::vector<uint8_t>& data,
+                              std::array<float, N>& out) {
+    if (data.size() != N * sizeof(float)) return false;
+    for (size_t i = 0; i < N; ++i) {
+        out[i] = readF32(data.data() + i * sizeof(float));
+    }
+    return true;
+}
+
 static void appendZStrings(const std::vector<uint8_t>& data,
                            std::vector<std::string>& out);
 
@@ -678,10 +690,13 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
             npc.factions.push_back(fm);
         } else if (std::memcmp(sub.tag, "FGGS", 4) == 0) {
             npc.faceGenGeometrySymmetric = makeFaceGenBlob(sub.data);
+            npc.hasFggs = copyFaceGenFloats(sub.data, npc.fggs);
         } else if (std::memcmp(sub.tag, "FGGA", 4) == 0) {
             npc.faceGenGeometryAsymmetric = makeFaceGenBlob(sub.data);
+            npc.hasFgga = copyFaceGenFloats(sub.data, npc.fgga);
         } else if (std::memcmp(sub.tag, "FGTS", 4) == 0) {
             npc.faceGenTextureSymmetric = makeFaceGenBlob(sub.data);
+            npc.hasFgts = copyFaceGenFloats(sub.data, npc.fgts);
         }
     }
     if (!npc.factions.empty()) npc.factionID = npc.factions.front().factionFormID;

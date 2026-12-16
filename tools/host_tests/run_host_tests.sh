@@ -286,6 +286,8 @@ SOURCES=(
   app/src/main/cpp/tests/armor_biped_tests.cpp
   app/src/main/cpp/tests/armo_subrecords_tests.cpp
   app/src/main/cpp/tests/asset_priority_bsa_tests.cpp
+  app/src/main/cpp/tests/facegen_sidecar_tests.cpp
+  app/src/main/cpp/character/facegen_sidecar.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
   app/src/main/cpp/tests/menu_xml_tests.cpp
   app/src/main/cpp/tests/menu_fade_tests.cpp
