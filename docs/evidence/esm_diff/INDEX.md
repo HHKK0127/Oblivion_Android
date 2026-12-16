@@ -103,4 +103,5 @@ LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/V
 
 ## 未着手レコード
 
-- 後半: `QUST` / `DIAL` / `INFO`。
+- なし（`QUST` / `DIAL` / `INFO` は実装済み: `esm_reader.cpp` の `decodeQuest` /
+  `decodeDialog` / `decodeInfo`、Lane N v923 指摘。旧「後半: QUST/DIAL/INFO」は削除）。

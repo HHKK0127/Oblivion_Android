@@ -27,7 +27,7 @@
   | 版 | ファイル数 |
   |---|---:|
   | `0x14000004`（20.0.0.4） | 7282 |
-  | `0xA020000`（10.0.2.0） | 490 |
+  | `0xA020000`（10.2.0.0） | 490 |
   | `0x14000005`（20.0.0.5） | 100 |
   | `0xA01006A`（10.1.0.106） | 82 |
   | `0xA000100`（10.0.1.0） | 41 |
@@ -100,7 +100,7 @@
 ## 未確認
 
 - `bhkPackedNiTriStripsShape` ブロックの**生バイト範囲（開始/終了オフセット）は未取得**。Oblivion NiHeader にブロックサイズ表が無く、当該型はリーダーが意図的に非解釈（`#236` Phase 3）のため、前段ブロックを歩かないと境界が出ない。→ HavokMaterial 前後の hex 提示（タスク2）は `bhkTransformShape` 不在のため対象外、packed 側も未実施。
-- `10.0.2.0` の実検体: base に 3 本実在（`arswingblade01.nif` / `artraplongspikes01.nif` / `trigzone02.nif`、`bhkTransformShape` 含む）。`docs/agent/longrun_state.md` の「10.0.2.0 … fixture 0 本」と**矛盾**（`trigzone02.nif` は同節が挙げる 4 検体の 1 つ）。両論併記・未裁定（`docs/` は本レーン非接触）。
+- `10.2.0.0` の実検体: base に 3 本実在（`arswingblade01.nif` / `artraplongspikes01.nif` / `trigzone02.nif`、`bhkTransformShape` 含む）。`0x0A000200`（10.0.2.0）は 9470 NIF 中 0 件（実在 0）。旧 `docs/agent/longrun_state.md` の「10.0.2.0 … fixture 0 本」は、実測により解消（3 本は 10.2.0.0、10.0.2.0 は 0 件）。
 - 方針の矛盾（人間裁定待ち）: `.gitignore:22` の `*.nif` により `docs/evidence/havok/*.nif` は既定で無視される（例外は `docs/evidence/fixtures/**` のみ）。本 commit は `git add -f` で強制追跡した（`.gitignore` は**非改変**）。持続化するなら `!docs/evidence/havok/**/*.nif` の追加が必要だが、これは config 変更のため人間判断。
 - AGENTS.md「`docs/evidence/fixtures/` 以外にバイナリ（BSA/ESM/DDS/NIF）を置かない」と、本タスクの配置先指示（`docs/evidence/havok/`）が食い違う。本レーンはタスク指示を採用（両論併記・未裁定）。
 - `git fetch` は WSL で失敗（`cannot exec 'C:/WINDOWS/System32/OpenSSH/ssh.exe'`）。commit 時点は `HEAD==origin==61c46918`（ローカル ref の比較のみ）。

@@ -9623,7 +9623,7 @@ onlyifnot 側も `0058C7B6 fstp st(0)` で残値を捨ててから `fld1` を積
 
 ### §54.8 DistantLOD — オブジェクト LOD（.lod / .cmp）
 
-解析対象: Oblivion.exe v1.2.0416 (Steam) / 実素材 `distantlod` コーパス 921 件 + 1 件。
+解析対象: Oblivion.exe v1.2.0416 (Steam) / 実素材 `distantlod` コーパス 10,866 件（.lod 10,810 + .cmp 56）。
 詳細証拠・全数走査: `tmp/re/v255_object_lod_structure.md`（関数表・命令 VA 全記録）、
 `tmp/re/v255_lod_records.csv`（レコード 3,202 行台帳）、`tmp/re/v255_field_census.txt`、
 `tmp/re/v258_object_lod_residuals.md`（残点訂正。本節は v258 の訂正 4 件を反映済み）。
@@ -9651,7 +9651,7 @@ onlyifnot 側も `0058C7B6 fstp st(0)` で残値を捨ててから `fld1` を積
   なお v255 §1.4 の ×0.5→fistp 量子化は pos の方（セルグリッド 0.5 単位）で、rot/scale は無変換 float [確定]。
 - 1 ファイル = **1 セル**（`DistantLOD\<worldspace>_<cellX>_<cellY>.lod`、str 0xA45B58 /
   タスク名 0xA45A98）。ブロック(32×32)単位の入れ子は存在しない [確定]。
-- ジオメトリ（頂点/インデックス/NIF 断片）は含まない。fourcc 0/921 件。
+- ジオメトリ（頂点/インデックス/NIF 断片）は含まない。fourcc 0/10,866 件。
   参照は FormID のみで、NIF は TESObjectSTAT 側のモデル（ESM の MODL 経路）[確定]。
 - コーパス整合: 89% は count で EOF に到達。11%（101 件）は count 後もレコード形式の末尾バイト列が残る
   （エンジン読取範囲外・`0x4D177A` の上限命令で確定）。移植実装は EOF 歩行採用を推奨（下記移植実装仕様 2）。
@@ -9667,7 +9667,7 @@ onlyifnot 側も `0058C7B6 fstp st(0)` で残値を捨ててから `fld1` を積
   x/y スワップ誤り [確定]。正規約では v255 の「40/41・(6,11) 孤児」残点は消え、
   **41/41 キーが既存 `seworld_<x>_<y>.lod` に一致**。
 - key 集合の実体意味（訂正）: **.cmp = ランドマーク（稀少 STAT）セルのホワイトリスト** [確定]。
-  「存在索引」説は不成立（.lod 921 本中 41 本のみ）。key セルには exclusive formId 26・rot 非ゼロが偏在し、
+  「存在索引」説は不成立（SI .lod 921 本中 41 本のみ。BSA 全数は .lod 10,810 + .cmp 56 = 10,866、Lane N v923）。key セルには exclusive formId 26・rot 非ゼロが偏在し、
   分布は 2 ブロブ: {X∈9..12, Y∈2..6} 15 件 / {X∈-14..-8, Y∈-6..0} 26 件。
 - trailer マスクの意味: **bit0 = kind1（近窓）許可・bit1 = kind2（遠方帯）許可・bit2 = Landscape LOD 有効**。
   seworld.cmp の末尾値 = 7（全有効）。ws-mgr ctor `0x4F2A10` が既定で `+0xDC = 7` を書くため、
@@ -12603,9 +12603,9 @@ A 節 214 件は E8 呼出しという能動証拠を持つため確定として
 
 証跡（Git 管理外）: `tmp/re/v95b_recall_fix.py` / `tmp/re/v95_recall_gap.txt` / `tmp/re/v96_e8_candidates.py` / `tmp/re/v96_e8_candidates.txt`。
 
-#### (4c) 無名 gap 新实例 10 件の台帳突合（V96・2026-10-25 / V136 補正 2026-10-27）[検証済]
+#### (4c) 無名 gap 新事例 10 件の台帳突合（V96・2026-10-25 / V136 補正 2026-10-27）[検証済]
 
-V81 §7-7 の残点 7 に挙がった無名 gap 関数の新实例 10 件（I1–I10）を probe_harness（capstone 5.0.7）で実測し、dec_index 20,465 / Ghidra 台帳 21,597 / V86 UNLABELED 10,175 / V85 18,947 / V92 214 / V96 565 と突合した（出典 `tmp/re/v96_gap_instances_crosscheck.md` (b)(c)(d)。V136 で V127/V140 の知見を反映して補正）。
+V81 §7-7 の残点 7 に挙がった無名 gap 関数の新事例 10 件（I1–I10）を probe_harness（capstone 5.0.7）で実測し、dec_index 20,465 / Ghidra 台帳 21,597 / V86 UNLABELED 10,175 / V85 18,947 / V92 214 / V96 565 と突合した（出典 `tmp/re/v96_gap_instances_crosscheck.md` (b)(c)(d)。V136 で V127/V140 の知見を反映して補正）。
 
 - **L1 Ghidra 台帳 21,597: 0/10 収録**（全件が無名 gap）。**L2 dec_index 20,465: 0/10**。header-bisect はいずれも前の関数へ誤帰属する（例: `0x437600` → `FUN_00437590`、`0xA10EB0` → `FUN_00a10e50`、`0x40DF80` → `FUN_0040d4d0`）。※dec_index は `// FUN_* @ 0x` ヘッダのみの口径。名前付きヘッダ（V127 実測 767 / v90 記載 684 の乖離は V143 の対象）は含まず、全ヘッダ 21,232 = 20,465 + 767。
 - **L3 Copilot 全数列挙 V86: 10/10 収録**（A 節 1 = `0x40DF80` / B 節 9 = imm32 参照のみ）。したがって本節 (3) の「B 節は確定リストに含めない」方針のままでは、この 9 件は**確定扱いにならない**。
@@ -12626,7 +12626,7 @@ V81 §7-7 の残点 7 に挙がった無名 gap 関数の新实例 10 件（I1�
   | I10 | 0x6A6A9B.. 系の第 2 読手（v81 本文 0x6A6D39） | `0x006A6D10` | 8×CC | ret imm16 (c2 iw) @`0x006A6D05` | ok | B |
 
 - **gap 内ブロックの独立性（V127 §3・v96 残点 2 の解消）**: **I1 = 140 個の独立スタブ**（.rdata `0xA2EFF0`–`0xA2F22C` の連続ポインタテーブル 1:1 登録。v81/v96 の「gap = 1 関数」仮定は I1 のみ不成立）/ **I3・I5・I6 = 単一独立関数**（各 1 ブロック）/ **I2・I4・I7・I8・I9・I10 = 同一関数の multi-block・multi-exit**（到達性 BFS で全ブロック到達または死コードと判定）。外部 E8/E9 が gap 中間・末尾ブロックを参照する例は **0/10**（唯一の外部 E8 は I2 の WinMain entry への CRT 呼出し `0x98780E` のみ）。
-- **規則検証**: 成果物に `ret+4×CC` 規則は存在しない（実装は terminator + 1..31×CC）。`ret + 1..3×int3` の細境界で取り逃す实例は **0 件**（pad 1..3 は規則の範囲内）。実際の可視性損失は witness ブロックが adjacent / pad=0 である 3 件（**I2・I4・I8**）= v95b の `adjacent` クラスと同型。
+- **規則検証**: 成果物に `ret+4×CC` 規則は存在しない（実装は terminator + 1..31×CC）。`ret + 1..3×int3` の細境界で取り逃す事例は **0 件**（pad 1..3 は規則の範囲内）。実際の可視性損失は witness ブロックが adjacent / pad=0 である 3 件（**I2・I4・I8**）= v95b の `adjacent` クラスと同型。
 - **台帳追記の単位（V96 (d)-1 からの補正）**: 後続ブロックを別関数として併記すべきは **I1 のみ**（残り 139 スタブの扱いは V148 の対象）。**I2–I10 の 9 件は gap 先頭 entry の登録のみで足りる**（後続ブロックは同一関数の内部ブロックであり、独立追記は誤登録になる）。func_list 相当の追記行は別紙（`tmp/re/v136_doc_append.md` §3）を参照。
 - **V140（本節 (5)-4）との突合**: 新規 66 件は確定 60 / 保留 6 / 除外 0、A 節 214 件は site 検証 pass 150 / fail 64（うち A=41 / B=15 / C=8 はサイト検証の厳しさ起因でデータ由来 E8 は 0）。**I1–I10 は 66 件と重複 0/10**（`0x40DF80` は A 節 214 の pass 150 側）。V140 は「(2)(4b) の記述は独立再検証と一致・報告書改訂不要」と結論しており本節と矛盾しない。
 
@@ -12668,7 +12668,7 @@ opencode「ReverseEngineering」セッションへの依頼バンドル（`tmp/r
 ### (3) v266 件2 の移植側影響（スレッド補遺）
 
 - §50 の「XOR 規則なし」/ §67・v258 の「25bit マスク」記述は、v266 の disasm 実測で**XOR 規則あり・30bit マスク**に訂正済み（本節 (2) が最新正典）。
-- 移植側の BSA 読み取りは Rust バックエンド（bsa-core / bsa-ffi）に委譲済みで、FFI 経由の `compressed` / `real_size` が正典規則と一致。`Oscars.bsa` 等の bit30 反転例（ヘッダ 0x703 で一部ファイルのみ zlib）も Rust 側 XOR 実装で自動的に正确处理される。
+- 移植側の BSA 読み取りは Rust バックエンド（bsa-core / bsa-ffi）に委譲済みで、FFI 経由の `compressed` / `real_size` が正典規則と一致。`Oscars.bsa` 等の bit30 反転例（ヘッダ 0x703 で一部ファイルのみ zlib）も Rust 側 XOR 実装で自動的に正しく処理される。
 - 残る低優先点: Rust 展開パスが `offset+4` から deflate ストリームを読む前提（v266 の「u32 展開後サイズ + deflate」と整合）— 実データで展開成功しているため動作上問題なし。将来 BSA 展開を触るときに sanity check 程度で確認。
 
 証跡（Git 管理外）: `tmp/re/v260_*` / `v261_clas_service_flags.md` / `v262_barter_pricing.md` / `v263_video_settings_labels.md` / `v264_bundle_residuals.md` / `v264_port_saveslot_residuals6.md` / `v265_opcode_gt_names14.md` / `v266_object_lod_residuals2.md` / `v267_process_havok_residuals14.md` / `v268_opcode_gt_names15.md` / `v269_lod_havok_bundle.md`。Rust 側は `oblivion-re-tools`（読み取りのみ、変更なし）。
