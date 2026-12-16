@@ -626,6 +626,11 @@ bool EsmLayoutTests::runAllTests() {
                    twentyFour->duration == -1 && twentyFour->radius == 420 &&
                    twentyFour->color == 0x00C1BB9B && twentyFour->flags == 0,
                    std::to_string(twentyFour->radius));
+            record("LIGH 24B Value/Weight + default Falloff/FOV",
+                   twentyFour->value == 0 && twentyFour->weight == 0.0f &&
+                   twentyFour->falloff == 1.0f && twentyFour->fov == 90.0f,
+                   std::to_string(twentyFour->falloff) + "/" +
+                       std::to_string(twentyFour->fov));
         }
         record("LIGH 0x0007FF56 found", agnon != nullptr);
         if (agnon) {

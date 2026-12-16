@@ -29,3 +29,6 @@ FULL 178（複数 FULL はスクリプト効果名）
 - 0x00097613 SEMFlameStalkBruscusDannus: weight=0.1, value=1, enitFlags=1,
   ICON=`Clutter\FlameStalk.dds`, SCRI=0x00040CBD, 4 effects, EFID[0]=REHE, actorValue[0]=8。
 - 0x0005589A SE07Greenmote: SCIT script=0x000558C8 school=4 code=COHU hostile=1。
+- 2026-12-16 #279 再確認: xEdit は `itS32`（`tmp/wbDefinitionsTES4.pas:3630`）、UESP は dword。
+  実 ESM の ENIT Value は INGR 全 173 件で 0..300（負値・2^31 超なし）。
+  s32 と u32 は全件で同一値になり、実データからは判別不能のまま（現行 u32 維持）。

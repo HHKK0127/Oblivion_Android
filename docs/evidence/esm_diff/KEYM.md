@@ -26,3 +26,4 @@ ICON 463 (zstring), SCRI 11 (4B FormID), MODL/MODB 464, MODT 396
 - 0x00081E64: SCRI=0x00043431 ICON=`Clutter\HoundTooth.dds` value=0 weight=0.0。
 - 0x00019DA7: weight=1.0。
 - ICON 463 / SCRI 11 件。
+- 2026-12-16 #279 再確認: KEYM DATA Value は全 464 件で 0（xEdit itS32 / UESP dword の差は全件同一）。判別不能のまま u32 維持。

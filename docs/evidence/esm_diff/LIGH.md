@@ -34,7 +34,7 @@ MODL 297 / MODB 297 / MODT 288
   → time=-1, radius=650, color=0x00667436, flags=0x400, falloff=0.6, fov=100,
   value=0, weight=0。
 - 24 B は全 561 件で @16..@23 が 0（value=0/weight=0 とも falloff=0/fov=0 とも読める）。
-  加えて全 LIGH で value/weight は 0。**24 B 末尾のレイアウトは実データでも判別不能**。
+  加えて全 LIGH で value/weight は 0。**24 B 末尾のレイアウトは実データでも判別不能**（2026-12-15 時点）。
 - FNAM の値は 1.0 / 0.75 / 0.7 / 0.5 等の float。66 件は FNAM 欠落（xEdit 既定 1.0）。
 
 ## 現行コードとの差（型ずれ）
@@ -49,6 +49,18 @@ MODL 297 / MODB 297 / MODT 288
 - 共通 16 B ヘッダ: Time s32@0 / Radius u32@4 / Color u32@8 / Flags u32@12 を実装。
 - 32 B のみ Falloff@16 / FOV@20 / Value@24 / Weight@28 を実装。
 - 24 B は末尾 8 B が実データで判別不能（xEdit/UESP 食い違い）なので読まない（記録）。
+- 2026-12-16 #279 再確認: 別切り口で UESP 寄りに確定。
+  - UESP ページ（2026-12-16 取得）: 24 B は「Falloff Exponent と FOV をスキップ
+    （既定 1 / 90）」で、@16/@20 は Value/Weight。
+  - 相関: 32 B 1064 件は Value/Weight が全件 0、Falloff は全件非 0（1.4e-45..4.0）、
+    FOV も全件非 0（1.0..100.0、90 が 1015 件）。24 B 561 件の末尾 8 B は全件 0 で、
+    Value/Weight=0 の分布と一致し、Falloff/FOV=0 は 32 B に 1 件も無い。
+  - 24 B に Spot Light/Spot Shadow フラグ（0x200/0x400）は 0 件。
+  - xEdit の `wbStruct(..., cpNormal, True, nil, 6)`（`tmp/wbDefinitionsTES4.pas:3778`）は
+    24 B で Value/Weight を省略する読みだが、上記分布と矛盾するため採用しない。
+  - 実装: 24 B の @16 を value u32、@20 を weight f32 として読み、Falloff=1.0f /
+    FOV=90.0f を既定値にした。pin: 0x000CA213 は value=0 / weight=0 /
+    falloff=1.0 / fov=90.0（テスト追加）。
 - FNAM fade（欠落時は xEdit 既定 1.0）・SNAM・SCRI を追加。
 - LightData の duration を int32_t、radius を uint32_t、value を uint32_t に修正。
 

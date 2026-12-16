@@ -1789,6 +1789,7 @@ void ESMFile::decodeLight(const ESMRecord& rec) {
     //   +0 s32 Time (-1 = infinite), +4 u32 Radius, +8 u32 Color,
     //   +12 u32 Flags; 16-byte header is shared by both sizes.
     //   32 B adds +16 f32 Falloff, +20 f32 FOV, +24 u32 Value, +28 f32 Weight.
+    //   24 B (#279): Value u32 @16, Weight f32 @20 (Falloff/FOV default 1/90).
     auto* data = rec.findSubRecord("DATA");
     if (data && data->size() >= 16) {
         const uint8_t* d = data->data.data();
@@ -1801,6 +1802,9 @@ void ESMFile::decodeLight(const ESMRecord& rec) {
             std::memcpy(&light.fov, d + 20, 4);
             light.value = readU32(d + 24);
             std::memcpy(&light.weight, d + 28, 4);
+        } else if (data->size() >= 24) {
+            light.value = readU32(d + 16);
+            std::memcpy(&light.weight, d + 20, 4);
         }
     }
 

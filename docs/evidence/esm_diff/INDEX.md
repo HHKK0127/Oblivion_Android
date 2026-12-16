@@ -22,12 +22,12 @@ CLAS    | attrs/skills/flags/services/teaches/max, DATA48/52| -                 
 SPEL    | SPIT type/cost/level/flags, EFIT 24B, SCIT 4/12/16| -                                                        | SPIT cost 高バイト異常 2 件       | -          | SPEL.md / 02_probe_verdicts.md
 BOOK    | DATA 10B, ICON/SCRI/ENAM/ANAM                    | MODT (消費側未接続)                                       | -                                | -          | BOOK.md
 ACTI    | EDID/FULL/MODL/SCRI/SNAM (50/1252)               | MODB/MODT (記録のみ)                                     | -                                | -          | ACTI.md
-INGR    | DATA 4B weight, EFIT (actorValue@20), ICON/SCRI/SCIT | EFIT type@16                                            | ENIT Value 符号 (全非負)          | -          | INGR.md
-ALCH    | DATA 4B weight, ENIT flags u8/Value, EFIT (actorValue), ICON/SCRI/SCIT | EFIT type@16                                            | ENIT Value 符号 (全非負)          | -          | ALCH.md
-MISC    | DATA 8B (value/weight), ICON/SCRI                | -                                                        | DATA ActorValue/Group union 分岐  | -          | MISC.md / 02_probe_verdicts.md
+INGR    | DATA 4B weight, EFIT (actorValue@20), ICON/SCRI/SCIT | EFIT type@16                                            | ENIT Value 符号 (0..300, 全非負)  | -          | INGR.md
+ALCH    | DATA 4B weight, ENIT flags u8/Value, EFIT (actorValue), ICON/SCRI/SCIT | EFIT type@16                                            | ENIT Value 符号 (0..1055, 全非負) | -          | ALCH.md
+MISC    | DATA 8B (value s32/weight f32; decider flags 0xC0 は vanilla 0 件で確定), ICON/SCRI | -                                      | -                                | -          | MISC.md / 02_probe_verdicts.md
 CLOT    | DATA 8B, BMDT 3B, ENAM/ANAM/SCRI                 | MODL/MODB/MODT/ICON (既存未接続)                         | -                                | -          | CLOT.md
 APPA    | DATA 13B (type/value/weight/quality), ICON/SCRI  | -                                                        | -                                | -          | APPA.md
-LIGH    | DATA 共通16B + 32B (falloff/fov/value/weight), FNAM/SNAM/SCRI | 24B 末尾 8B は読まない (確定まで)                        | 24B 末尾 8B (xEdit vs UESP)      | -          | LIGH.md
+LIGH    | DATA 共通16B + 32B (falloff/fov/value/weight), 24B (@16 value/@20 weight, falloff/fov 既定1/90), FNAM/SNAM/SCRI | - | - | - | LIGH.md
 DOOR    | DATA/NAME/MODL/FULL/BNAM/TNAM/SCRI/SNAM/ANAM/FNAM| MODB/MODT                                                | -                                | -          | DOOR.md
 FLOR    | EDID/FULL/MODL/PFIG/PFPC/INGR/CNTO               | -                                                        | -                                | -          | FLOR.md
 AMMO    | DATA 18B (speed/flags u8/value/weight/damage), ENAM/ANAM/ICON | SCRI (実コーパス 0 件)                                  | -                                | -          | AMMO.md
@@ -91,8 +91,11 @@ LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/V
 
 ## 判別不能（#279）
 
-- CLAS flags u8 vs u32（`+1..+3` 全 0）、MISC DATA union 分岐（0 件）、
-  INGR/ALCH/KEYM Value 符号（全非負 / 0）、LIGH 24B 末尾 8B（全 561 件 0）。
+- CLAS flags u8 vs u32（`+1..+3` 全 0）、
+  INGR/ALCH/KEYM Value 符号（全非負 / 0; 2026-12-16 再確認でデータ差なし）。
+- 2026-12-16 #279 再確認: MISC DATA union 分岐は xEdit decider (record flags 0xC0) が
+  vanilla 407 件で 0 件のため通常経路に確定。LIGH 24B 末尾 8B は UESP + 分布相関で
+  Value/Weight に確定（Falloff/FOV は既定 1/90）。
 - MGEF assoc@8 の `av <= 200` 境界は `#282`（lane:re）で RE 依頼中。
 
 ## 実機未確認（device queue `2026-12-13_plan.md`）

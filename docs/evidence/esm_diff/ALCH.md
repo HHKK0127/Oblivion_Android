@@ -26,3 +26,6 @@ ICON 246 (zstring), SCRI 3 (4 B FormID), SCIT 16B 9 件（1 レコード最大 1
 - 0x0007FC0F SE39DrinkMead: weight=1.0, value=2, enitFlags=3,
   ICON=`Clutter\IconBeer.dds`, SCRI=0x00042BF5, 3 effects, EFID[0]=DRAT, actorValue[0]=1。
 - 0x00013205 SE02MaidensTearsPoison: SCIT script=0x0001337A school=2 code=STRP hostile=1。
+- 2026-12-16 #279 再確認: xEdit は `itS32`（`tmp/wbDefinitionsTES4.pas:3630`）、UESP は dword。
+  実 ESM の ENIT Value は ALCH 全 253 件で 0..1055（負値・2^31 超なし）。
+  s32 と u32 は全件で同一値になり、実データからは判別不能のまま（現行 u32 維持）。

@@ -19,6 +19,12 @@ MODL/MODB/MODT は既存どおり
 - 実 ESM 407 件はすべて UESP の value (0..5000) / weight (0.0..1000.0) として整合し、
   Actor Value / Group 分岐に見える値は 0 件。分岐条件は実データ判別不能だが、
   通常経路は一致しているため DATA は変更なし。
+- 2026-12-16 #279 再確認: xEdit `wbMISCActorValueDecider`（`tmp/wbDefinitionsTES4.pas:664-679`）は
+  `(MainRecord.Flags._Flags and $000000C0) = $000000C0` のときだけ union case 1
+  （Actor Value FormID / Group u32）を選ぶ。実 ESM の MISC 407 件の record flags は
+  0x0 が 332 件・0x400 が 75 件のみで、bits 6+7 (0xC0) を両方持つレコードは 0 件。
+  したがって vanilla では常に case 0 = Value s32 / Weight f32（= UESP の dword/float と
+  同値域）で確定。DATA は変更なし（0x00C0 フラグ付きプラグインのみ別レイアウト）。
 
 ## 判定
 
