@@ -9,7 +9,7 @@ namespace inventory {
 
 class EquipmentManager {
 public:
-    static constexpr uint32_t SLOT_COUNT = 8; // matches EquipSlot values
+    static constexpr uint32_t SLOT_COUNT = 16; // EquipSlot values 0..15 (global biped table)
 
     EquipmentManager() = default;
     ~EquipmentManager() = default;

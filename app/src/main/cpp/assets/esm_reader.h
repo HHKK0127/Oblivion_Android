@@ -220,7 +220,12 @@ struct AIPackageData {
     uint32_t targetFormID = 0;       // PTDT offset 4
     int32_t targetCount = 0;         // PTDT offset 8
 
-    uint32_t conditionCount = 0;     // Number of CTDA subrecords
+    uint32_t conditionCount = 0;     // Number of CTDA subrecords (6172 in ESM)
+    // 2026-12-16 probe: PACK also carries CTDT 20 B on 18 records (old
+    // condition form, identical first-20-B layout to CTDA). Both are parsed
+    // into `conditions`; conditionCount stays CTDA-only for compatibility.
+    uint32_t ctdtCount = 0;
+    std::vector<QuestCondition> conditions;
 
     // False while this is still a bare PKID placeholder captured from an
     // actor record; true once the PACK record has been merged in.
@@ -309,6 +314,11 @@ struct NPCData {
     uint32_t hairColor = 0;         // HCLR (4 bytes)
     uint32_t combatStyleFormID = 0; // ZNAM
     uint16_t faceRace = 0;          // FNAM (2 bytes)
+    // 2026-12-16 probe: NPC_ has MODL 2482, MODB 2482, KFFZ 3 records
+    // (multiple NUL-separated animation names inside one subrecord). NPC_ has
+    // no NIFZ / NIFT / CSDT / CSDI / MOD2..4 (CREA-only).
+    std::string modelPath;                 // MODL
+    std::vector<std::string> animationFiles;  // KFFZ
 
     // AI Packages referenced by the PKID subrecords. Oblivion stores one u32
     // package FormID per entry; the largest NPC_ record in the retail master
@@ -331,6 +341,23 @@ struct CreatureData {
     std::string editorID;
     std::string fullName;
     std::string modelPath;
+    // 2026-12-16 probe (CREA 914 records): model/sound enumeration.
+    //   NIFZ 903 subrecords (NUL-separated model names inside one subrecord),
+    //   NIFT 338 (4 B, all zero in shipped data), KFFZ 114 (animations),
+    //   CSDT/CSDI/CSDC 669 sets (type u32, sound FormID, chance u8),
+    //   NAM0 69 blood spray zstring, NAM1 10 blood decal zstring.
+    std::vector<std::string> modelList;       // NIFZ
+    uint32_t modelListTextureInfo = 0;        // NIFT
+    bool hasModelListTextureInfo = false;
+    std::vector<std::string> animationFiles;  // KFFZ
+    struct SoundType {
+        uint32_t type = 0;        // CSDT: 0 LeftFoot .. 9 Weapon
+        uint32_t soundFormID = 0; // CSDI: SOUN FormID
+        uint8_t chance = 0;       // CSDC: 0..100
+    };
+    std::vector<SoundType> soundTypes;
+    std::string bloodSprayPath;  // NAM0
+    std::string bloodDecalPath;  // NAM1
     // 2026-12-15 probe (CREA 914 records, uncompressed; same shape as NPC_):
     //   ACBS 16 B: Flags u32 @0, Base spell points u16 @4, Fatigue u16 @6,
     //   Barter gold u16 @8, Level s16 @10, Calc min/max u16 @12/@14.
@@ -951,7 +978,7 @@ struct ArmorData {
     float armorRating = 0.0f;          // DATA u16 at +0, divided by 100 (UESP/xEdit)
     int32_t health = 0;                // DATA u32 at +6
     uint32_t enchantmentID = 0;        // ENAM FormID
-    uint32_t bipedModelID = 0;
+    uint32_t bipedModelID = 0;         // BMDT low16 biped flags (bit index == EquipSlot)
     uint32_t bmdtFlags = 0;            // BMDT raw: u16 biped flags, u8 general flags, 1 pad
     uint32_t flags = 0;
     uint8_t armorType = 0;             // 1 = heavy (general flag bit7), 0 = light
@@ -1194,6 +1221,43 @@ struct ReferenceData {
                 uint32_t doorTargetFormID = 0;
                 glm::vec3 doorTargetPos{0.0f, 0.0f, 0.0f};
                 glm::vec3 doorTargetRot{0.0f, 0.0f, 0.0f};
+        // 2026-12-16 #284: rare REFR/ACHR/ACRE subrecords kept in a heap-allocated
+        // Extra so the 1,029,280-reference array stays ~8 bytes/ref heavier
+        // instead of carrying ~100 bytes per reference. Only ~15k references
+        // allocate an Extra.
+        struct Extra {
+            // XESP 8 B: Enable parent reference + opposite-enable flag.
+            bool hasEnableParent = false;
+            uint32_t enableParentFormID = 0;
+            uint8_t enableParentFlags = 0;
+            // XLOC 12 B: Lock Level u8@0, Key FormID u32@4, Flags u8@8 (bit2
+            // = leveled lock; bytes 9..11 uninitialized garbage).
+            bool hasLock = false;
+            uint8_t lockLevel = 0;
+            uint32_t lockKeyFormID = 0;
+            uint8_t lockFlags = 0;
+            // XOWN / XRNK / XGLB ownership.
+            uint32_t ownerFormID = 0;
+            int32_t ownerRank = 0;
+            uint32_t ownerGlobalFormID = 0;
+            // XMRK / FNAM / TNAM / FULL map marker data.
+            bool isMapMarker = false;
+            uint8_t mapFlags = 0;
+            uint8_t mapMarkerType = 0;
+            std::string fullName;
+            // XESP-adjacent / miscellaneous scalars.
+            uint32_t targetFormID = 0;          // XTRG
+            uint32_t teleportMarkerFormID = 0;  // XRTM
+            int32_t levelModifier = 0;          // XLCM
+            uint32_t itemCount = 1;             // XCNT
+            bool openByDefault = false;         // ONAM (0 B)
+            bool hasSpeedTreeSeed = false;      // XSED
+            uint8_t speedTreeSeed = 0;
+            // XRGD ragdoll data (ACHR/ACRE, variable length, kept raw).
+            bool hasRagdoll = false;
+            std::vector<uint8_t> ragdollData;
+        };
+        std::unique_ptr<Extra> extra;
         };
 
 /// Terrain data from a LAND record. Oblivion (TES4) LAND is a 33x33 grid, not

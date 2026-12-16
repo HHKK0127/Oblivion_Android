@@ -17,21 +17,25 @@ cd "$(dirname "$0")/../.."   # repo root
 # or the compiled host_tests binary. Pass --shared to reuse artifacts/ across
 # runs (faster when it is known no other run is active).
 USE_SHARED_ARTIFACTS=0
+KEEP_ARTIFACTS=0
 for _arg in "$@"; do
   case "$_arg" in
     --shared) USE_SHARED_ARTIFACTS=1 ;;
+    --keep) KEEP_ARTIFACTS=1 ;;
     *)
       echo "run_host_tests.sh: unknown argument: $_arg" >&2
-      echo "usage: run_host_tests.sh [--shared]" >&2
+      echo "usage: run_host_tests.sh [--shared] [--keep]" >&2
       exit 2
       ;;
   esac
 done
+AUTO_ARTIFACTS_DIR=0
 if [ -z "${HOST_ARTIFACTS_DIR:-}" ]; then
   if [ "$USE_SHARED_ARTIFACTS" = "1" ]; then
     HOST_ARTIFACTS_DIR="$PWD/artifacts"
   else
     HOST_ARTIFACTS_DIR="$PWD/artifacts/run_$(date +%Y%m%d-%H%M%S)_$$"
+    AUTO_ARTIFACTS_DIR=1
   fi
 fi
 : "${TMPDIR:=$HOST_ARTIFACTS_DIR/tmp}"
@@ -279,6 +283,7 @@ SOURCES=(
   app/src/main/cpp/tests/book_image_token_tests.cpp
   app/src/main/cpp/tests/dds_decode_tests.cpp
   app/src/main/cpp/tests/book_image_cache_tests.cpp
+  app/src/main/cpp/tests/armor_biped_tests.cpp
   app/src/main/cpp/tests/armo_subrecords_tests.cpp
   app/src/main/cpp/tests/asset_priority_bsa_tests.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
@@ -531,5 +536,26 @@ g++ -O0 -o "$BIN" "${OBJ_LIST[@]}" \
 echo "::endgroup::" >&2
 
 echo "::group::Run host tests" >&2
+set +e
 "$BIN"
+BIN_STATUS=$?
+set -e
 echo "::endgroup::" >&2
+
+# Automatic per-run directories (the default) are cleaned on success: keep
+# only summary.txt so the evidence of a green run survives without 100+ MB of
+# objects/TUs. Failed runs and --keep keep everything; explicit
+# HOST_ARTIFACTS_DIR and --shared are never cleaned.
+if [ "$AUTO_ARTIFACTS_DIR" = "1" ] && [ "$KEEP_ARTIFACTS" = "0" ] && [ "$BIN_STATUS" = "0" ]; then
+  {
+    echo "result: ALL GREEN (exit 0)"
+    echo "run_dir: $HOST_ARTIFACTS_DIR"
+    echo "log: $HOST_LOG"
+    echo "finished: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+    echo "--- suite results ---"
+    grep -E 'SUITE RESULT|HOST RUNNER' "$HOST_LOG" 2>/dev/null || true
+  } > "$HOST_ARTIFACTS_DIR/summary.txt"
+  find "$HOST_ARTIFACTS_DIR" -mindepth 1 -maxdepth 1 ! -name summary.txt \
+    -exec rm -rf -- {} + 2>/dev/null || true
+fi
+exit "$BIN_STATUS"

@@ -28,6 +28,9 @@ static inline int32_t  readI32(const uint8_t* p) { int32_t  v; std::memcpy(&v, p
 static inline float    readF32(const uint8_t* p) { float    v; std::memcpy(&v, p, 4); return v; }
 static inline uint16_t readU16(const uint8_t* p) { uint16_t v; std::memcpy(&v, p, 2); return v; }
 
+static void appendZStrings(const std::vector<uint8_t>& data,
+                           std::vector<std::string>& out);
+
 static void decodeInlineScriptHeader(const SubRecord& sub, script::ScriptData& script) {
     if (sub.size() < 20) {
         return;
@@ -603,6 +606,12 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
     npc.formID = rec.formID;
     npc.editorID = rec.getString("EDID");
     npc.fullName = rec.getString("FULL");
+    npc.modelPath = rec.getString("MODL");
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "KFFZ", 4) == 0) {
+            appendZStrings(sub.data, npc.animationFiles);
+        }
+    }
 
     // RNAM is the race FormID in retail (all 2482 records are 4 B); only
     // fall back to a string for non-4-byte legacy/third-party records.
@@ -727,6 +736,28 @@ void ESMFile::decodeCreature(const ESMRecord& rec) {
     creature.editorID = rec.getString("EDID");
     creature.fullName = rec.getString("FULL");
     creature.modelPath = rec.getString("MODL");
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "NIFZ", 4) == 0) {
+            appendZStrings(sub.data, creature.modelList);
+        } else if (std::memcmp(sub.tag, "KFFZ", 4) == 0) {
+            appendZStrings(sub.data, creature.animationFiles);
+        } else if (std::memcmp(sub.tag, "NIFT", 4) == 0 && sub.size() >= 4) {
+            creature.hasModelListTextureInfo = true;
+            creature.modelListTextureInfo = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "CSDT", 4) == 0 && sub.size() >= 4) {
+            CreatureData::SoundType st;
+            st.type = readU32(sub.data.data());
+            creature.soundTypes.push_back(st);
+        } else if (std::memcmp(sub.tag, "CSDI", 4) == 0 && sub.size() >= 4 &&
+                   !creature.soundTypes.empty()) {
+            creature.soundTypes.back().soundFormID = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "CSDC", 4) == 0 && sub.size() >= 1 &&
+                   !creature.soundTypes.empty()) {
+            creature.soundTypes.back().chance = sub.data[0];
+        }
+    }
+    creature.bloodSprayPath = rec.getString("NAM0");
+    creature.bloodDecalPath = rec.getString("NAM1");
 
     // ACBS (16 B): same layout as NPC_.
     auto* acbs = rec.findSubRecord("ACBS");
@@ -999,6 +1030,81 @@ void ESMFile::decodeInfo(const ESMRecord& rec) {
 // Reference (REFR) decoding — placed objects/NPCs in cells
 // ============================================================================
 
+// Split a subrecord payload into NUL-separated strings. CREA/NPC_ NIFZ/KFFZ
+// store several names inside one subrecord in shipped data (2026-12-16 probe:
+// e.g. "Collar.NIF\0FleshAtronach.NIF\0LoinCloth.NIF\0\0").
+static void appendZStrings(const std::vector<uint8_t>& data,
+                           std::vector<std::string>& out) {
+    size_t start = 0;
+    for (size_t i = 0; i <= data.size(); ++i) {
+        if (i == data.size() || data[i] == 0) {
+            if (i > start) {
+                out.emplace_back(reinterpret_cast<const char*>(data.data() + start),
+                                 i - start);
+            }
+            start = i + 1;
+        }
+    }
+}
+
+// Parse the rare REFR/ACHR/ACRE subrecords into ReferenceData::Extra (allocated
+// lazily). Layouts per xEdit wbDefinitionsTES4.wbREFRAfterLoad / UESP REFR.
+static void decodeReferenceExtras(const ESMRecord& rec, ReferenceData& ref) {
+    auto ensureExtra = [&ref]() -> ReferenceData::Extra& {
+        if (!ref.extra) ref.extra = std::make_unique<ReferenceData::Extra>();
+        return *ref.extra;
+    };
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "XESP", 4) == 0 && sub.size() >= 8) {
+            auto& ex = ensureExtra();
+            ex.hasEnableParent = true;
+            ex.enableParentFormID = readU32(sub.data.data());
+            ex.enableParentFlags = sub.data[4];
+        } else if (std::memcmp(sub.tag, "XLOC", 4) == 0 && sub.size() >= 9) {
+            auto& ex = ensureExtra();
+            ex.hasLock = true;
+            ex.lockLevel = sub.data[0];
+            ex.lockKeyFormID = readU32(sub.data.data() + 4);
+            ex.lockFlags = sub.data[8];
+        } else if (std::memcmp(sub.tag, "XOWN", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().ownerFormID = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XRNK", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().ownerRank = readI32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XGLB", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().ownerGlobalFormID = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XMRK", 4) == 0) {
+            ensureExtra().isMapMarker = true;
+        } else if (std::memcmp(sub.tag, "FNAM", 4) == 0 && sub.size() >= 1) {
+            ensureExtra().mapFlags = sub.data[0];
+        } else if (std::memcmp(sub.tag, "TNAM", 4) == 0 && sub.size() >= 2) {
+            ensureExtra().mapMarkerType = sub.data[0];
+        } else if (std::memcmp(sub.tag, "FULL", 4) == 0 && !sub.data.empty()) {
+            size_t len = sub.data.size();
+            while (len > 0 && sub.data[len - 1] == 0) --len;
+            ensureExtra().fullName.assign(
+                reinterpret_cast<const char*>(sub.data.data()), len);
+        } else if (std::memcmp(sub.tag, "XTRG", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().targetFormID = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XRTM", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().teleportMarkerFormID = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XLCM", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().levelModifier = readI32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XCNT", 4) == 0 && sub.size() >= 4) {
+            ensureExtra().itemCount = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "ONAM", 4) == 0) {
+            ensureExtra().openByDefault = true;
+        } else if (std::memcmp(sub.tag, "XSED", 4) == 0 && sub.size() >= 1) {
+            auto& ex = ensureExtra();
+            ex.hasSpeedTreeSeed = true;
+            ex.speedTreeSeed = sub.data[0];
+        } else if (std::memcmp(sub.tag, "XRGD", 4) == 0 && !sub.data.empty()) {
+            auto& ex = ensureExtra();
+            ex.hasRagdoll = true;
+            ex.ragdollData = sub.data;
+        }
+    }
+}
+
 void ESMFile::decodeReference(const ESMRecord& rec) {
     ReferenceData ref;
     ref.formID = rec.formID;
@@ -1021,10 +1127,6 @@ void ESMFile::decodeReference(const ESMRecord& rec) {
         ref.scale = readF32(xsca->data.data());
     }
 
-    // Cell formID from XRGD (or infer from surrounding context)
-    auto* xrgd = rec.findSubRecord("XRGD");
-    // Also XRGB, XRDS etc. — not critical for basic placement
-
     // Owning cell formID from the enclosing cell-children GRUP label. Needed to
     // tell exterior references (absolute world position) from interior ones
     // (position relative to the cell origin).
@@ -1046,6 +1148,7 @@ void ESMFile::decodeReference(const ESMRecord& rec) {
             ref.doorTargetRot.z = readF32(xtel->data.data() + 24);
         }
 
+        decodeReferenceExtras(rec, ref);
         m_references.push_back(std::move(ref));
     }
 
@@ -1083,6 +1186,7 @@ void ESMFile::decodeActorReference(const ESMRecord& rec, uint8_t refType) {
     // Owning cell formID (see decodeReference): distinguishes exterior references
     // from interior ones.
     ref.cellFormID = rec.parentFormID;
+    decodeReferenceExtras(rec, ref);
 
     m_references.push_back(std::move(ref));
 }
@@ -1989,6 +2093,7 @@ void ESMFile::decodeArmor(const ESMRecord& rec) {
         uint32_t bmdtVal = bmdt->data[0] | (static_cast<uint32_t>(bmdt->data[1]) << 8) |
                            (static_cast<uint32_t>(bmdt->data[2]) << 16);
         armor.bmdtFlags = bmdtVal;
+        armor.bipedModelID = bmdtVal & 0xffffu;
         const uint8_t generalFlags = bmdt->data[2];
         armor.armorType = (generalFlags & 0x80) ? 1 : 0;  // 0x80 = heavy armour
     }
@@ -2959,6 +3064,17 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                 pack.scheduleDuration = readU32(sub.data.data() + 4);
             } else if (std::memcmp(sub.tag, "CTDA", 4) == 0) {
                 pack.conditionCount++;
+                QuestCondition cond;
+                if (QuestRecordParser::parseCondition(sub.data.data(), sub.size(), cond)) {
+                    pack.conditions.push_back(cond);
+                }
+            } else if (std::memcmp(sub.tag, "CTDT", 4) == 0) {
+                // Old 20 B condition form: same first-20-B layout as CTDA.
+                pack.ctdtCount++;
+                QuestCondition cond;
+                if (QuestRecordParser::parseCondition(sub.data.data(), sub.size(), cond)) {
+                    pack.conditions.push_back(cond);
+                }
             }
         }
 

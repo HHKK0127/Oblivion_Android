@@ -101,39 +101,40 @@ inventory::EquipSlot ClothingConverter::determineEquipSlot(const ClothingData& c
 
     // BUG FIX #73: Check for accessory slot BEFORE hands to prevent ring conflict
     // Rings should be Accessory, not Hands
+    // Rings and amulets occupy separate global biped slots (RightRing/Amulet).
     if (lowerEditorID.find("amulet") != std::string::npos ||
         lowerEditorID.find("necklace") != std::string::npos ||
-        lowerEditorID.find("pendant") != std::string::npos ||
-        lowerEditorID.find("ring") != std::string::npos) {
-        return inventory::EquipSlot::Accessory;
+        lowerEditorID.find("pendant") != std::string::npos) {
+        return inventory::EquipSlot::Amulet;
+    }
+    if (lowerEditorID.find("ring") != std::string::npos) {
+        return inventory::EquipSlot::RightRing;
     }
 
     // Check for hand slot indicators (gloves/gauntlets only, NOT rings)
     if (lowerEditorID.find("glove") != std::string::npos ||
         lowerEditorID.find("gauntlet") != std::string::npos ||
         lowerModelPath.find("glove") != std::string::npos) {
-        return inventory::EquipSlot::Hands;
+        return inventory::EquipSlot::Hand;
     }
 
     // Check for feet slot indicators
     if (lowerEditorID.find("boot") != std::string::npos ||
         lowerEditorID.find("shoe") != std::string::npos ||
         lowerModelPath.find("boot") != std::string::npos) {
-        return inventory::EquipSlot::Feet;
+        return inventory::EquipSlot::Foot;
     }
 
-    // BUG FIX #74: Detect pants/greaves/skirts - map to Body since no Legs slot exists
-    // In original Oblivion these have a separate Legs slot, but this implementation
-    // uses Body for all torso/lower body clothing
+    // Global biped slot 3 = LowerBody (the original has separate legs armor).
     if (lowerEditorID.find("pant") != std::string::npos ||
         lowerEditorID.find("greave") != std::string::npos ||
         lowerEditorID.find("skirt") != std::string::npos ||
         lowerEditorID.find("trouser") != std::string::npos) {
-        return inventory::EquipSlot::Body;
+        return inventory::EquipSlot::LowerBody;
     }
 
-    // Default to body slot for robes, shirts, etc.
-    return inventory::EquipSlot::Body;
+    // Default to upper body slot for robes, shirts, etc.
+    return inventory::EquipSlot::UpperBody;
 }
 
 } // namespace oblivion

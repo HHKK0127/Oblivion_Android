@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: a223a1b2b3a08cc4ce9f6c43ca5c0b218c81da0a -->
+<!-- hash: 2714eed7f7c8bc14f0d5421c759ffb555cba2d0f -->
 
 ## todo
 
@@ -128,8 +128,6 @@
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
 - [ ] `      #288` 【作製・中】FaceGen 頭部メッシュ（FGGS/FGGA/FGTS/FNAM + EGM/EGT/TRI）の保持とスライダ適用
   > 根拠: tmp/re/v928_facegen_struct.md（2026-12-16）。 - 全 2482 NPC_ で FGGS=f32[50]/200B、FGGA=f32[30]/120B、FGTS=f32[50]/200B、FNAM=u16/2B。FCLR は ESM 全走査 0 件。 - EXE 読み手 FUN_00527e40（FGGS→NPC+0x108, FGGA→+0x120, FGTS→+0x138, FNAM→+0x1e0）、FUN_005528f0 で NPC+0x168 へ複製。 - Oblivion - Meshes.bsa に EGM 141 / EGT 20 / TRI 85（SI は EGM 13 / TRI 1）。Imperial EGM V=1736 S=50 A=30、EGT 256x256 S=50 A=0、TRI V=1275 T=2402 Md=36 Ms=6 K=461。Khajiit/Argonian も S=50 A=30。 - スライダ: ラベルは GMST、selector は FUN_005ca010 の 90 呼出即値、重み/control 数は FaceGen\si.ctl（FUN_00553140→global DAT_00b39b80）。UI スライダ 90 本（Shape 55 + Tone 29 + 非モーフ 6）。 - 変位段: FUN_005cdef0→FUN_005c9ba0/FUN_005c9ab0→FUN_005c6390→FUN_005539e0→FUN_00558840。TRI は FUN_00559330、EGT は FUN_00557e60。 - 残 RE は別チケット（v928 の「次」1-3）。
-- [ ] `      #289` 【修正・高】item_factory.cpp の BMDT ビット→スロット対応を global biped 16 要素表へ合わせる（v929）
-  > 根拠: tmp/re/v929_bmdt_audit.md（2026-12-16）。 - item_factory.cpp:18-20 コメント: 13 ビット中 一致 2 / 不一致 11 / 欠落 3。正典表に無い名 knee(0x400)/finger(0x800) が 2 件。 - item_factory.cpp:22-26 switch: 正しいのは 0x01→Head のみ。0x08→Body（正: LowerBody）、0x20→Hands（正: Foot）、0x40→Feet（正: RightRing）が誤り。1 値 switch のため 0x04/0x10/0x80/0x100/0x2000/0x8000 等は default に落ちる。 - 正典: 0xb06588 の 16 名（bit0..15 = Head, Hair, UpperBody, LowerBody, Hand, Foot, RightRing, LeftRing, Amulet, Weapon, BackWeapon, SideWeapon, Quiver, Shield, Torch, Tail）、0xb06574=[2,3,4,5,15]、BMDT bit 0x04/0x08/0x10/0x20/0x8000 は v926 と一致。 - 実害: ArmorData::bipedModelID（esm_reader.h:954）は未代入。ARMO 996 件すべて armorBipedToSlot(0)→default Body。設定後は ARMO+CLOT 517 件が誤対応（0x08:151 / 0x20:149 / 0x40:217）。 - exe 側も同じ BMDT 語と 16 表を使用（0x468ff0/0x469020/0x469050/0x4691b0、ARMO+0x64/CLOT+0x5c）。
 - [ ] `      #290` 【作製・中】CREA の未読サブレコード（CNTO と CREA 固有 12 タグ）を decodeCreature に追加する（v933）
   > 根拠: tmp/re/v933_crea_matrix.md（2026-12-16）。 - CREA 914/914 件（全件非圧縮、展開失敗 0）、28 タグ / サブレコード 22,189。未知 0 種。現行 decodeCreature: 既読 16 / 部分 1（SNAM）/ 捨てる 11。 - CREA のみ 12 タグ: BNAM, CSCR, CSDC, CSDI, CSDT, MODT, NAM0, NAM1, NIFT, NIFZ, TNAM, WNAM。NPC_ のみ 9 タグ: CNAM, ENAM, FGGA, FGGS, FGTS, FNAM, HCLR, HNAM, LNAM。 - CNTO: CREA 678 レコード / 1,826 件が decodeCreature 未読（exe 0x51dd00 は 0x4f544e43 分岐で FUN_00469500/FUN_00469750 を呼ぶ）。 - 骨格: CREA に RACE 参照なし（RNAM は 1B 攻撃リーチ）。MODL 909/914 が Creatures\\...\\Skeleton*.nif、exe 0x51dd00→0x46db00/0x46dfe0。KFFZ 114 件 / 879 名、NPC_ と同じ 0x4688d0 ローダ・43 グループ表 0xB102E0・IDLE 経路。攻撃は専用タグ 0 件、DATA 20B + RNAM + ZNAM→CSTY 883/883 + AIDT + KFFZ。 - 文書差: UESP SNAM 10B vs 実データ 8B、DATA byte0/Soul、UESP に NIFT なし、docs/evidence/esm_diff/CREA.md:48 の MOD* 未実装記述。
 - [ ] `      #291` 【作製・中】ACHR/ACRE の XESP/XRGD/XMRC/XHRS を保持し消費先へ接続する（v931）
@@ -144,6 +142,13 @@
   > 根拠: tmp/re/v928_facegen_struct.md「次」（2026-12-16）。 1. FNAM/RACE SNAM u16 の意味を FUN_00525a70 / FUN_0052cd50 / FUN_00523220 の呼び出し文脈から確定する。 2. si.ctl 末尾 314,160 B の構造と TRI の Md/Ms（表情・視線）の実行時適用経路（BSFaceGenMorphDataHead/Hair 系）を追う。 3. FUN_005c7800 の Tone 変更時呼び出しの描画上の理由と、FUN_00558840 の param_4/param_5 の各呼び出し元（FUN_005c6390 / FUN_005c7070 / FUN_00527860）での重み・アルファ値を確定する。
 - [ ] `      #296` 【RE・低】PACK の残不明点（PKDT bit24/bit11/14/15・状態値5・CTDA index 0x35）を確定する（v932）
   > 根拠: tmp/re/v932_pack_struct.md「次」（2026-12-16）。 - bit24 は UESP 名のみで exe xref 未検出。bit11/14/15 の意味名未確定。0x5660a0 呼出元 47 件の実オブジェクト型（パッケージ以外の +0x1c 流用が混ざっていないか）を照合する。 - 状態機械の完全化: 0x654e7e 呼出元、0x656e84 呼出元（0x650... の HighProcess 更新系列）を追い、状態 0/1/4/6/9 に名前を付ける。 - 状態値 5 の生成条件、CTDA 関数 index 0x35 の意味を確定する。
+- [ ] `      #297` 【低】DialogueRecordParser::parseDialRecord の親 DIAL 判定を実 ESM レイアウトへ修正する
+  > #285 の一本化で parseInfoRecord は decodeInfoRecord 共有になったが、parseDialRecord の親判定だけが旧ヒューリスティックのまま残っている（2026-12-16 記録）。使用箇所 grep 0 件。
+
+## in_progress
+
+- [ ] `      #289` 【修正・高】item_factory.cpp の BMDT ビット→スロット対応を global biped 16 要素表へ合わせる（v929）
+  > 根拠: tmp/re/v929_bmdt_audit.md（2026-12-16）。 - item_factory.cpp:18-20 コメント: 13 ビット中 一致 2 / 不一致 11 / 欠落 3。正典表に無い名 knee(0x400)/finger(0x800) が 2 件。 - item_factory.cpp:22-26 switch: 正しいのは 0x01→Head のみ。0x08→Body（正: LowerBody）、0x20→Hands（正: Foot）、0x40→Feet（正: RightRing）が誤り。1 値 switch のため 0x04/0x10/0x80/0x100/0x2000/0x8000 等は default に落ちる。 - 正典: 0xb06588 の 16 名（bit0..15 = Head, Hair, UpperBody, LowerBody, Hand, Foot, RightRing, LeftRing, Amulet, Weapon, BackWeapon, SideWeapon, Quiver, Shield, Torch, Tail）、0xb06574=[2,3,4,5,15]、BMDT bit 0x04/0x08/0x10/0x20/0x8000 は v926 と一致。 - 実害: ArmorData::bipedModelID（esm_reader.h:954）は未代入。ARMO 996 件すべて armorBipedToSlot(0)→default Body。設定後は ARMO+CLOT 517 件が誤対応（0x08:151 / 0x20:149 / 0x40:217）。 - exe 側も同じ BMDT 語と 16 表を使用（0x468ff0/0x469020/0x469050/0x4691b0、ARMO+0x64/CLOT+0x5c）。
 
 ## blocked
 

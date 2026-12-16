@@ -19,6 +19,7 @@
 #include "tests/book_image_token_tests.h"
 #include "tests/dds_decode_tests.h"
 #include "tests/book_image_cache_tests.h"
+#include "tests/armor_biped_tests.h"
 #include "tests/armo_subrecords_tests.h"
 #include "tests/asset_priority_bsa_tests.h"
 #include "tests/mesh_builder_tests.h"
@@ -387,6 +388,13 @@ int main() {
             UIComponentTests t;
             const bool ok = t.runAllTests();
             runSuite("UIComponentTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // BMDT biped bits -> EquipSlot: table index == bit index (#289).
+            ArmorBipedTests t;
+            const bool ok = t.runAllTests();
+            runSuite("ArmorBipedTests", ok, t.getSummary(), failed);
         }
 
         {

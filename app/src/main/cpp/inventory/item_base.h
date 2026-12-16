@@ -52,15 +52,27 @@ enum class ItemRarity : uint32_t {
     Legendary = 4
 };
 
+// Global biped slots in EXE table 0xb06588 order (v926/v929). The enum values
+// equal both the table index and the BMDT bit position, so a set bit maps by
+// its bit index with no lookup/switch. None sits outside the 16 slots.
 enum class EquipSlot : uint32_t {
-    None     = 0,
-    Head     = 1,
-    Body     = 2,
-    Hands    = 3,
-    Feet     = 4,
-    Weapon   = 5,
-    Offhand  = 6,
-    Accessory= 7
+    Head       = 0,
+    Hair       = 1,
+    UpperBody  = 2,
+    LowerBody  = 3,
+    Hand       = 4,
+    Foot       = 5,
+    RightRing  = 6,
+    LeftRing   = 7,
+    Amulet     = 8,
+    Weapon     = 9,
+    BackWeapon = 10,
+    SideWeapon = 11,
+    Quiver     = 12,
+    Shield     = 13,
+    Torch      = 14,
+    Tail       = 15,
+    None       = 16
 };
 
 struct ItemStats {

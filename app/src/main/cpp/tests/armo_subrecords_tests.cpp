@@ -9,6 +9,7 @@
 #include "armo_subrecords_tests.h"
 
 #include "../assets/esm_reader.h"
+#include "../inventory/armor_biped.h"
 
 using oblivion::ArmorData;
 using oblivion::ESMFile;
@@ -108,7 +109,12 @@ bool ArmoSubrecordTests::runAllTests() {
         int mod2 = 0;
         int mod2b = 0;
         int modt = 0;
+        int bipedMatches = 0;
         const ArmorData* helmet = nullptr;
+        const ArmorData* headArmor = nullptr;
+        const ArmorData* bodyArmor = nullptr;
+        const ArmorData* feetArmor = nullptr;
+        const ArmorData* tailArmor = nullptr;
         for (const auto& armor : armors) {
             if (armor.questItem) questItems++;
             if (armor.scriptID != 0) scri++;
@@ -116,7 +122,12 @@ bool ArmoSubrecordTests::runAllTests() {
             if (!armor.worldModelPath.empty()) mod2++;
             if (armor.hasWorldBoundRadius) mod2b++;
             if (!armor.modelTextures.empty()) modt++;
+            if (armor.bipedModelID == (armor.bmdtFlags & 0xffffu)) bipedMatches++;
             if (armor.formID == 0x000972BB) helmet = &armor;
+            if (armor.formID == 0x000135CC) headArmor = &armor;
+            if (armor.formID == 0x00008A76) bodyArmor = &armor;
+            if (armor.formID == 0x00008A78) feetArmor = &armor;
+            if (armor.formID == 0x0004967B) tailArmor = &armor;
         }
         record("23 records carry record flag 0x400", questItems == 23,
                "got " + std::to_string(questItems));
@@ -125,6 +136,23 @@ bool ArmoSubrecordTests::runAllTests() {
         record("994 records carry MOD2", mod2 == 994, "got " + std::to_string(mod2));
         record("994 records carry MO2B", mod2b == 994, "got " + std::to_string(mod2b));
         record("660 records carry MODT", modt == 660, "got " + std::to_string(modt));
+        record("ARMO bipedModelID is BMDT low16 for all 996",
+               bipedMatches == 996, "got " + std::to_string(bipedMatches));
+        record("head armor 0x000135CC bipedModelID 0x0003 -> Head",
+               headArmor != nullptr && headArmor->bipedModelID == 0x0003u &&
+                   inventory::armorBipedToSlot(headArmor->bipedModelID) ==
+                       inventory::EquipSlot::Head);
+        record("body armor 0x00008A76 bipedModelID 0x0004 -> UpperBody",
+               bodyArmor != nullptr && bodyArmor->bipedModelID == 0x0004u &&
+                   inventory::armorBipedToSlot(bodyArmor->bipedModelID) ==
+                       inventory::EquipSlot::UpperBody);
+        record("feet armor 0x00008A78 bipedModelID 0x0020 -> Foot",
+               feetArmor != nullptr && feetArmor->bipedModelID == 0x0020u &&
+                   inventory::armorBipedToSlot(feetArmor->bipedModelID) ==
+                       inventory::EquipSlot::Foot);
+        record("tail-bit armor 0x0004967B keeps 0x8000 in bipedModelID",
+               tailArmor != nullptr && tailArmor->bipedModelID == 0x8004u &&
+                   (tailArmor->bipedModelID & 0x8000u) != 0);
         record("known record 0x000972BB was decoded", helmet != nullptr);
         if (helmet != nullptr) {
             record("ICON is the male helmet texture",
