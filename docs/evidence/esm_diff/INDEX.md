@@ -27,7 +27,7 @@ ALCH    | DATA 4B weight, ENIT flags u8/Value, EFIT (actorValue), ICON/SCRI/SCIT
 MISC    | DATA 8B (value s32/weight f32; decider flags 0xC0 は vanilla 0 件で確定), ICON/SCRI | -                                      | -                                | -          | MISC.md / 02_probe_verdicts.md
 CLOT    | DATA 8B, BMDT 3B, ENAM/ANAM/SCRI                 | MODL/MODB/MODT/ICON (既存未接続)                         | -                                | -          | CLOT.md
 APPA    | DATA 13B (type/value/weight/quality), ICON/SCRI  | -                                                        | -                                | -          | APPA.md
-LIGH    | DATA 共通16B + 32B (falloff/fov/value/weight), 24B (@16 value/@20 weight, falloff/fov 既定1/90), FNAM/SNAM/SCRI | - | - | - | LIGH.md
+LIGH    | DATA 共通16B + 32B (falloff/fov/value/weight), 24B (@16 value/@20 weight, falloff/fov 既定1/90 [推測]), FNAM/SNAM/SCRI | - | - | - | LIGH.md
 DOOR    | DATA/NAME/MODL/FULL/BNAM/TNAM/SCRI/SNAM/ANAM/FNAM| MODB/MODT                                                | -                                | -          | DOOR.md
 FLOR    | EDID/FULL/MODL/PFIG/PFPC/INGR/CNTO               | -                                                        | -                                | -          | FLOR.md
 AMMO    | DATA 18B (speed/flags u8/value/weight/damage), ENAM/ANAM/ICON | SCRI (実コーパス 0 件)                                  | -                                | -          | AMMO.md
@@ -94,8 +94,8 @@ LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/V
 - CLAS flags u8 vs u32（`+1..+3` 全 0）、
   INGR/ALCH/KEYM Value 符号（全非負 / 0; 2026-12-16 再確認でデータ差なし）。
 - 2026-12-16 #279 再確認: MISC DATA union 分岐は xEdit decider (record flags 0xC0) が
-  vanilla 407 件で 0 件のため通常経路に確定。LIGH 24B 末尾 8B は UESP + 分布相関で
-  Value/Weight に確定（Falloff/FOV は既定 1/90）。
+  vanilla 407 件で 0 件のため通常経路に確定。LIGH 24B 末尾 8B は UESP + 分布相関を根拠に
+  Value/Weight を採用し [推測]（Falloff/FOV 既定 1/90 も UESP 既定の [推測]）。
 - MGEF assoc@8 の `av <= 200` 境界は `#282`（lane:re）で RE 依頼中。
 
 ## 実機未確認（device queue `2026-12-13_plan.md`）

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 80aee8e383e814cdd841f7835a612dc54824ce6a -->
+<!-- hash: 67226044967551b4a9c952abac44b4824bfac413 -->
 
 ## todo
 
@@ -132,6 +132,7 @@
   > 根拠: tmp/re/v935_si_bsa_order.md（2026-12-16）。 - 候補順: base 6 本 → DLCShiveringIsles - Meshes.bsa (6) → Textures.bsa (7) → Sounds/Voices (8/9) → 他 DLC（renderer.cpp:3263-3323）。 - 既定 kFirstListed（asset_manager.h:171）、候補先頭から最初のヒット（asset_manager.cpp:548-556, 671-683）。base index 0/1 が SI 6/7 より先。 - #272 sticky（archive_list.h:97-112）で直前ヒットが SI 側だと同じパスが SI 勝ちに回転し得る。 - 重複キー 146（Meshes 141 = kf 130 / nif 11、Textures 5）。skeleton.nif / skeletonbeast.nif は base と SI の両方に実在（Y が offset/size 実測）。 - 未確認: 原作エンジンの sticky 有無と回転契機。
 - [ ] `      #299` 【作製・中】複数 BMDT ビットの装備を複数スロットへ同時装着できるようにする（#289 の最下位ビット暫定の解消）
   > 根拠: tmp/re/v929_bmdt_audit.md / tmp/re/v934_bmdt_census.md（2026-12-16）。 - ESM: ARMO 996 / CLOT 604、BMDT 全件 4B。low16 0 ビット 0 件、表外ビット 0 件。 - 複数ビット: ARMO 94 件、CLOT 101 件。代表例: 0x8004（Weaponbane Cuirass 0x0004967B, UpperBody+Tail）、0xa000（Mountaineer's Shield 0x00049673, Shield+Tail）、0x003c（UpperBody+LowerBody+Hand+Foot）等。 - #289 実装: EquipSlot 16 値を bit index に一致（Head=0..Tail=15, None=16）、armorBipedToSlot(mask) は最下位ビットを返す。 - 受入候補: 複数ビット装備で全ビット分のスロット装着・解除・stats 集計、既存単一ビットは不変。
+- [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 
 ## blocked
 

@@ -2,6 +2,12 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 — #284 消費側接続・LIGH 補正
+
+- **記録**: `tools/host_tests/run_host_tests.sh` の既定 `OBLIVION_HOST_JOBS`（nproc/2 を 2..6 に clamp）は、前回フル実走が明示 22 のバイパスだったため**既定は未検証**。環境が静かな時間帯に既定パスで 1 回通し、`artifacts/run_*` に `summary.txt` だけ残ることを確認するまで未検証扱い。
+- **記録**: LIGH 24B の falloff=1.0 / fov=90.0 は相関からの推定であり `[推測]`（`docs/evidence/esm_diff/LIGH.md`、`esm_reader.h` コメント）。UESP と xEdit の食い違いのうち実測相関を根拠に UESP を採用。
+- **起票**: tsumugi `#301`（assets/ と game/ の重複ドメイン型を一本化、低、lane:assets）。
+
 ## 2026-12-16 — #300 NPC RACE 体部・尾部 bind pose 描画（#293 再検証の前提）
 
 - **裁定**: 頭 9 パーツは FaceGen 待ちで空のまま（#293 §1.1 基準）。体部 5 パーツ（胴・脚・手・足・尾）の bind pose 表示を #300 の受入とする。GMST `sRace{Male,Female}{UpperBody,LowerBody,Hand,Foot}Model` 8 キーと RACE body MODL から部位パスを解決。
