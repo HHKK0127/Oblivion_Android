@@ -1,0 +1,228 @@
+Physical size: 1920x1200
+Physical density: 240
+0
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,1164][1920,1200] last=[0,0][1920,1200] insetsChanged=false
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,36] last=[0,0][1920,1200] insetsChanged=false
+    mAttrs={(0,0)(fillx154) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT receive insets ignoring z-order
+      providedInsets:
+        InsetsFrameProvider: {id=#712f0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=90}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=72}}]}
+        InsetsFrameProvider: {id=#712f0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=90}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=72}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
+        InsetsFrameProvider: {id=#712f0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=90}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=72}}]}
+        InsetsFrameProvider: {id=#712f0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=45, top=0, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#712f0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=45, bottom=0}} insetsRoundedCornerFrame=true}
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,1046][1920,1200] last=[0,1046][1920,1200] insetsChanged=false
+      mLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x2638e66 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@2aae5a7
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x2638e66
+      pfl=SHOW_FOR_ALL_USERS EXCLUDE_FROM_SCREEN_MAGNIFICATION USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[881,399][1039,801] last=[881,399][1039,801] insetsChanged=false
+      pfl=OPTIMIZE_MEASURE COLOR_SPACE_AGNOSTIC USE_BLAST BEHAVIOR_CONTROLLED FIT_INSETS_CONTROLLED
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,1200] last=[0,0][1920,1200] insetsChanged=false
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED
+      providedInsets:
+        InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}}
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,36] last=[0,0][1920,36] insetsChanged=false
+      mLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0xae6da54 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@bc8bdfd
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0xae6da54
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION USE_BLAST FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,1200] last=[0,0][1920,1200] insetsChanged=false
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION OPTIMIZE_MEASURE FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST APPEARANCE_CONTROLLED FIT_INSETS_CONTROLLED
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,1200] last=[0,0][1920,1200] insetsChanged=false
+    mAttrs={(0,0)(fillxfill) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} ty=INPUT_METHOD fmt=TRANSPARENT wanim=0x1030056 receive insets ignoring z-order
+      pfl=USE_BLAST FIT_INSETS_CONTROLLED
+    mGivenContentInsets=[0,1128][0,0] mGivenVisibleInsets=[0,1128][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,1200] last=[0,0][1920,1200] insetsChanged=false
+      mLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@92ac092
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION OPTIMIZE_MEASURE FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST FIT_INSETS_CONTROLLED
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[0,0][1920,1200] frame=[0,0][1920,1200] last=[0,0][1920,1200] insetsChanged=false
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    Frames: parent=[0,0][1920,1200] display=[-100000,-100000][100000,100000] frame=[0,0][1920,2133] last=[0,0][1920,2133] insetsChanged=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+      ROTATION_180={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_270={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+  WindowInsetsStateController
+    InsetsState
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+        InsetsSource id=bd5d0000 type=statusBars frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=bd5d0005 type=mandatorySystemGestures frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=bd5d0006 type=tappableElement frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1128][1920,1200] visible=false flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0001 type=navigationBars frame=[0,1110][1920,1200] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=true
+        InsetsSource id=712f0004 type=systemGestures frame=[0,0][45,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0005 type=mandatorySystemGestures frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0006 type=tappableElement frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0024 type=systemGestures frame=[1875,0][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSourceControl: {bd5d0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=36, right=0, bottom=0}}
+        InsetsSourceControl: {712f0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 1046) mInsetsHint=Insets{left=0, top=0, right=0, bottom=90}}
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=627}}
+    InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0024 type=systemGestures frame=[1875,0][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0006 type=tappableElement frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0005 type=mandatorySystemGestures frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0004 type=systemGestures frame=[0,0][45,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0001 type=navigationBars frame=[0,1110][1920,1200] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=true
+        mControl=InsetsSourceControl mId=712f0001 mType=navigationBars mLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x2638e66 mInitiallyVisible=true mSurfacePosition=Point(0, 1046) mInsetsHint=Insets{left=0, top=0, right=0, bottom=90} mSkipAnimationOnce=false
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x2638e66
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1128][1920,1200] visible=false flags= insetsRoundedCornerFrame=false
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=627} mSkipAnimationOnce=false
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d
+      InsetsSourceProvider
+        mSource=InsetsSource id=bd5d0006 type=tappableElement frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=bd5d0005 type=mandatorySystemGestures frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=bd5d0000 type=statusBars frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        mControl=InsetsSourceControl mId=bd5d0000 mType=statusBars mLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0xae6da54 mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=36, right=0, bottom=0} mSkipAnimationOnce=false
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0xae6da54
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+      ROTATION_180={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_270={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+  WindowInsetsStateController
+    InsetsState
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+        InsetsSource id=bd5d0000 type=statusBars frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=bd5d0005 type=mandatorySystemGestures frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=bd5d0006 type=tappableElement frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1128][1920,1200] visible=false flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0001 type=navigationBars frame=[0,1110][1920,1200] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=true
+        InsetsSource id=712f0004 type=systemGestures frame=[0,0][45,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0005 type=mandatorySystemGestures frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0006 type=tappableElement frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=712f0024 type=systemGestures frame=[1875,0][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSourceControl: {bd5d0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=36, right=0, bottom=0}}
+        InsetsSourceControl: {712f0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 1046) mInsetsHint=Insets{left=0, top=0, right=0, bottom=90}}
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=627}}
+    InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0024 type=systemGestures frame=[1875,0][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0006 type=tappableElement frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0005 type=mandatorySystemGestures frame=[0,1110][1920,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0004 type=systemGestures frame=[0,0][45,1200] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=712f0001 type=navigationBars frame=[0,1110][1920,1200] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=true
+        mControl=InsetsSourceControl mId=712f0001 mType=navigationBars mLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x47c5439 mInitiallyVisible=true mSurfacePosition=Point(0, 1046) mInsetsHint=Insets{left=0, top=0, right=0, bottom=90} mSkipAnimationOnce=false
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x47c5439
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1128][1920,1200] visible=false flags= insetsRoundedCornerFrame=false
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=627} mSkipAnimationOnce=false
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d
+      InsetsSourceProvider
+        mSource=InsetsSource id=bd5d0006 type=tappableElement frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=bd5d0005 type=mandatorySystemGestures frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=bd5d0000 type=statusBars frame=[0,0][1920,36] visible=true flags= insetsRoundedCornerFrame=false
+        mControl=InsetsSourceControl mId=bd5d0000 mType=statusBars mLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0x7af6a7e mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=36, right=0, bottom=0} mSkipAnimationOnce=false
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0x7af6a7e
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+    mAttrs={(0,0)(fillx154) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT receive insets ignoring z-order
+      providedInsets:
+        InsetsFrameProvider: {id=#712f0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=90}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=72}}]}
+        InsetsFrameProvider: {id=#712f0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=90}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=72}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
+        InsetsFrameProvider: {id=#712f0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=90}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=72}}]}
+        InsetsFrameProvider: {id=#712f0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=45, top=0, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#712f0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=45, bottom=0}} insetsRoundedCornerFrame=true}
+      mLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x47c5439 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@396ebdf
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=b031cf9 Taskbar)/@0xe9749a1 - animation-leash of insets_animation)/@0x47c5439
+      pfl=SHOW_FOR_ALL_USERS EXCLUDE_FROM_SCREEN_MAGNIFICATION USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+      pfl=OPTIMIZE_MEASURE COLOR_SPACE_AGNOSTIC USE_BLAST BEHAVIOR_CONTROLLED FIT_INSETS_CONTROLLED
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED
+      providedInsets:
+        InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          providedInsets:
+            InsetsFrameProvider: {id=#bd5d0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#bd5d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=36, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=18, right=0, bottom=0}}}}
+      mLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0x7af6a7e mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@9a902c
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=c7d4033 StatusBar)/@0xbd89e87 - animation-leash of insets_animation)/@0x7af6a7e
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION USE_BLAST FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION OPTIMIZE_MEASURE FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST APPEARANCE_CONTROLLED FIT_INSETS_CONTROLLED
+    mAttrs={(0,0)(fillxfill) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} ty=INPUT_METHOD fmt=TRANSPARENT wanim=0x1030056 receive insets ignoring z-order
+      pfl=USE_BLAST FIT_INSETS_CONTROLLED
+      mLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@92ac092
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=8cdd694 InputMethod)/@0x3ee9bd7 - animation-leash of insets_animation)/@0xe9da61d
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION OPTIMIZE_MEASURE FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST FIT_INSETS_CONTROLLED
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+  Proto: TEST_GROUP WM_DEBUG_ADD_REMOVE WM_DEBUG_ANIM WM_DEBUG_APP_TRANSITIONS WM_DEBUG_APP_TRANSITIONS_ANIM WM_DEBUG_BACK_PREVIEW WM_DEBUG_BOOT WM_DEBUG_CONFIGURATION WM_DEBUG_CONTAINERS WM_DEBUG_CONTENT_RECORDING WM_DEBUG_DRAW WM_DEBUG_DREAM WM_DEBUG_FOCUS WM_DEBUG_FOCUS_LIGHT WM_DEBUG_IME WM_DEBUG_IMMERSIVE WM_DEBUG_KEEP_SCREEN_ON WM_DEBUG_LOCKTASK WM_DEBUG_ORIENTATION WM_DEBUG_RECENTS_ANIMATIONS WM_DEBUG_REMOTE_ANIMATIONS WM_DEBUG_RESIZE WM_DEBUG_SCREEN_ON WM_DEBUG_STARTING_WINDOW WM_DEBUG_STATES WM_DEBUG_SWITCH WM_DEBUG_SYNC_ENGINE WM_DEBUG_TASKS WM_DEBUG_WALLPAPER WM_DEBUG_WINDOW_INSETS WM_DEBUG_WINDOW_MOVEMENT WM_DEBUG_WINDOW_ORGANIZER WM_DEBUG_WINDOW_TRANSITIONS WM_DEBUG_WINDOW_TRANSITIONS_MIN WM_ERROR WM_SHOW_SURFACE_ALLOC WM_SHOW_TRANSACTIONS

@@ -1,0 +1,987 @@
+--------- beginning of main
+12-16 11:19:28.633 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:28.768 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(4)
+12-16 11:19:28.861 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(6)
+12-16 11:19:28.987 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209551591103687
+12-16 11:19:29.023 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(33)
+12-16 11:19:29.124 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:29.128 D/TaplEvents( 1125): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=42.0, y[0]=42.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209551663, downTime=209551663, deviceId=-1, source=0x1002, displayId=0, eventId=-528892575 }
+12-16 11:19:29.260 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(1)
+12-16 11:19:29.289 D/TaplEvents( 1125): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=42.0, y[0]=42.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209551663, downTime=209551663, deviceId=-1, source=0x1002, displayId=0, eventId=-625663522 }
+12-16 11:19:29.370 D/MainActivity(22671): Debug panel shown
+12-16 11:19:29.415 D/EGL_emulation(22671): app_time_stats: avg=892.21ms min=275.69ms max=1508.72ms count=2
+12-16 11:19:29.485 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:29.504 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:29.504 D/audioserver(  418): -129
+12-16 11:19:29.551 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209552155756857
+12-16 11:19:29.663 D/EGL_emulation(22671): app_time_stats: avg=154651.00ms min=70584.95ms max=238717.06ms count=2
+12-16 11:19:29.691 I/xample.oblivion(22671): NativeAlloc concurrent copying GC freed 4471(356KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3157KB/6314KB, paused 19us,12us total 139.361ms
+12-16 11:19:29.810 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:29.886 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209552490047761
+12-16 11:19:29.888 W/System  (22671): A resource failed to call Surface.release. 
+12-16 11:19:29.972 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(6)
+12-16 11:19:30.154 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:30.154 D/audioserver(  418): -129
+12-16 11:19:30.382 I/OpenGLRenderer(22671): Davey! duration=854ms; Flags=0, FrameTimelineVsyncId=2099385, IntendedVsync=209552097943106, Vsync=209552097943106, InputEventId=-625663522, HandleInputStart=209552105391778, AnimationStart=209552105395310, PerformTraversalsStart=209552105425920, DrawStart=209552577296201, FrameDeadline=209552314609764, FrameInterval=209552105347506, FrameStartTime=16666666, SyncQueued=209552664107705, SyncStart=209552684368750, IssueDrawCommandsStart=209552689194901, SwapBuffers=209552910302641, FrameCompleted=209552972764538, DequeueBufferDuration=4112, QueueBufferDuration=22462483, GpuCompleted=209552972659329, SwapBuffersCompleted=209552972764538, DisplayPresentTime=0, CommandSubmissionCompleted=209552910302641, 
+12-16 11:19:30.465 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:30.565 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209553169058206
+12-16 11:19:30.742 D/EGL_emulation(22671): app_time_stats: avg=1322.46ms min=1322.46ms max=1322.46ms count=1
+12-16 11:19:30.776 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(89)
+12-16 11:19:30.925 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(26)
+12-16 11:19:31.096 D/EGL_emulation(22671): app_time_stats: avg=356.66ms min=68.16ms max=699.11ms count=4
+12-16 11:19:31.157 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:31.326 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:31.443 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(30)
+12-16 11:19:31.559 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(31)
+12-16 11:19:31.711 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee920088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3612/3620 (recycle/alloc) - 58/7236 (fetch/transfer)
+12-16 11:19:31.778 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(32)
+12-16 11:19:31.917 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:32.046 D/TaplEvents( 1125): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=210.0, y[0]=169.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209554637, downTime=209554637, deviceId=-1, source=0x1002, displayId=0, eventId=-99585771 }
+12-16 11:19:32.087 D/TaplEvents( 1125): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=210.0, y[0]=169.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209554637, downTime=209554637, deviceId=-1, source=0x1002, displayId=0, eventId=-1045646295 }
+12-16 11:19:32.138 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(42)
+12-16 11:19:32.184 I/JNI_Bridge(22671): nativeToggleDebugConsole called
+12-16 11:19:32.184 I/GameConsole(22671): Console opened
+12-16 11:19:32.184 I/Renderer(22671): Game Console opened
+12-16 11:19:32.184 I/ConsoleInputBridge(22671): Debug console opened
+12-16 11:19:32.185 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209554789359885
+12-16 11:19:32.201 D/EGL_emulation(22671): app_time_stats: avg=183.94ms min=33.99ms max=824.72ms count=6
+12-16 11:19:32.226 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:32.226 D/audioserver(  418): -129
+12-16 11:19:32.246 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(12)
+12-16 11:19:32.283 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:32.347 I/ImeTracker(22671): com.example.oblivion:dfa066a6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-16 11:19:32.396 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd164348d8 : 4(18432 size) total buffers - 2(9216 size) used buffers - 3626/3636 (recycle/alloc) - 46/3636 (fetch/transfer)
+12-16 11:19:32.433 D/CompatibilityChangeReporter(22671): Compat change id reported: 163400105; UID 10192; state: ENABLED
+12-16 11:19:32.434 D/InputMethodManager(22671): showSoftInput() view=android.widget.EditText{104da6a VFED..CL. .F....ID 0,0-0,0 #7f080093 app:id/console_input_sink aid=1073741824} flags=1 reason=SHOW_SOFT_INPUT
+12-16 11:19:32.435 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onFinishInput():3227 
+--------- beginning of system
+12-16 11:19:32.482 W/ProcessStats(  549): Tracking association SourceState{3a3bfb6 system/1000 BFgs #56986} whose proc state 4 is better than process ProcessState{c364c4c com.google.android.inputmethod.latin/10147 pkg=com.google.android.inputmethod.latin} proc state 6 (1 skipped)
+12-16 11:19:32.484 D/MainActivity(22671): Toggled debug console
+12-16 11:19:32.531 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(44)
+12-16 11:19:32.536 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-16 11:19:32.536 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x80091(VisiblePassword) imeOptions=0x2000006 privateImeOptions=nm actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.oblivion fieldId=2131230867 fieldName=null extras=null}, false)
+12-16 11:19:32.565 I/GoogleInputMethodService( 1487): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-16 11:19:32.565 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:32.566 D/audioserver(  418): -129
+12-16 11:19:32.643 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-16 11:19:32.684 I/HardKeyTracker( 1487): HardKeyTracker.unregisterKeySequence():88 Unregister key sequence hox{callback=bxi@ca7f848, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-16 11:19:32.689 I/HardKeyTracker( 1487): HardKeyTracker.unregisterKeySequence():88 Unregister key sequence hox{callback=bxi@ca7f848, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-16 11:19:32.718 I/ImeTracker(22671): com.example.oblivion:652d174d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-16 11:19:32.730 D/InputMethodManager(22671): showSoftInput() view=android.widget.EditText{104da6a VFED..CL. .F...... 0,0-2,2 #7f080093 app:id/console_input_sink aid=1073741824} flags=1 reason=SHOW_SOFT_INPUT
+12-16 11:19:32.811 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x80091(VisiblePassword) imeOptions=0x2000006 privateImeOptions=nm actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.oblivion fieldId=2131230867 fieldName=null extras=null}, false)
+12-16 11:19:32.886 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209555490120663
+12-16 11:19:32.887 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-16 11:19:32.888 W/ModuleManager( 1487): ModuleManager.loadModule():450 Module erj is not available
+12-16 11:19:32.915 I/KeyboardViewUtil( 1487): KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-16 11:19:32.963 I/DeviceModeUtil( 1487): DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
+12-16 11:19:32.964 I/AndroidIME( 1487): AbstractIme.onActivate():86 PasswordIme.onActivate() : EditorInfo = inputType=0x80091(VisiblePassword) imeOptions=0x2000006 privateImeOptions=nm actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.oblivion fieldId=2131230867 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-16 11:19:33.117 I/ImeTracker(22671): com.example.oblivion:d5b6e53b: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-16 11:19:33.134 D/InputMethodManager(22671): showSoftInput() view=android.widget.EditText{104da6a VFED..CL. .F...... 0,0-2,2 #7f080093 app:id/console_input_sink aid=1073741824} flags=1 reason=SHOW_SOFT_INPUT
+12-16 11:19:33.268 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209555872016861
+12-16 11:19:33.270 I/KeyboardViewUtil( 1487): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 203 height for app when screen height:1128, header height:75 and isFullscreenMode:false, so the max keyboard body height is:850
+12-16 11:19:33.319 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY
+12-16 11:19:33.319 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-16 11:19:33.319 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-16 11:19:33.319 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-16 11:19:33.319 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-16 11:19:33.319 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-16 11:19:33.320 I/KeyboardViewUtil( 1487): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 203 height for app when screen height:1128, header height:75 and isFullscreenMode:false, so the max keyboard body height is:850
+12-16 11:19:33.381 I/DeviceModeUtil( 1487): DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
+12-16 11:19:33.429 I/DeviceModeUtil( 1487): DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
+12-16 11:19:33.430 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(21)
+12-16 11:19:33.456 I/KeyboardModeManager( 1487): KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=false
+12-16 11:19:33.457 I/NormalModeController( 1487): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-16 11:19:33.457 I/AndroidIME( 1487): KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 72
+12-16 11:19:33.457 I/NormalModeController( 1487): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-16 11:19:33.459 I/AndroidIME( 1487): KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 72
+12-16 11:19:33.459 I/KeyboardModeManager( 1487): KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=tablet_device_size=large_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=landscape_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-16 11:19:33.507 I/CurrentMicStatusHolder( 1487): CurrentMicStatusHolder.onStartInputView():79 Current Mic status = {MicIconHidden-SettingOff,MicIconHidden-PasswordOrNumberOrDateInputType,}
+12-16 11:19:33.507 I/VoiceImeExtension( 1487): VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-16 11:19:33.536 I/Choreographer( 1487): Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-16 11:19:33.592 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:33.649 W/Looper  (  767): Drained
+12-16 11:19:33.668 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209556272809542
+12-16 11:19:33.673 I/ImeTracker(  549): com.example.oblivion:dfa066a6: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-16 11:19:33.674 D/CoreBackPreview(  549): Window{8afeead u0 com.example.oblivion/com.example.oblivion.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d1e7891, mPriority=0, mIsAnimationCallback=false}
+12-16 11:19:33.703 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:33.824 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:33.868 D/EGL_emulation( 1125): app_time_stats: avg=163424.56ms min=650.33ms max=326198.78ms count=2
+12-16 11:19:34.056 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(33)
+12-16 11:19:34.096 I/OpenGLRenderer( 1487): Davey! duration=1163ms; Flags=1, FrameTimelineVsyncId=2099536, IntendedVsync=209555497942970, Vsync=209556131276278, InputEventId=0, HandleInputStart=209556184665294, AnimationStart=209556184668374, PerformTraversalsStart=209556184668747, DrawStart=209556399103969, FrameDeadline=209555514609636, FrameInterval=209556140022598, FrameStartTime=16666666, SyncQueued=209556514900399, SyncStart=209556536423904, IssueDrawCommandsStart=209556561651540, SwapBuffers=209556607049057, FrameCompleted=209556682807814, DequeueBufferDuration=21844373, QueueBufferDuration=11720710, GpuCompleted=209556660851433, SwapBuffersCompleted=209556682807814, DisplayPresentTime=0, CommandSubmissionCompleted=209556607049057, 
+12-16 11:19:34.142 V/BackupManagerConstants(  549): getKeyValueBackupIntervalMilliseconds(...) returns 14400000
+12-16 11:19:34.168 V/BackupManagerConstants(  549): getKeyValueBackupFuzzMilliseconds(...) returns 600000
+12-16 11:19:34.197 D/InsetsController(22671): show(ime(), fromIme=true)
+12-16 11:19:34.202 V/BackupManagerConstants(  549): getKeyValueBackupRequiredNetworkType(...) returns 1
+12-16 11:19:34.204 V/BackupManagerConstants(  549): getKeyValueBackupRequireCharging(...) returns true
+12-16 11:19:34.204 V/KeyValueBackupJob(  549): Scheduling k/v pass in 240 minutes
+12-16 11:19:34.266 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209556869894397
+12-16 11:19:34.366 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(41)
+12-16 11:19:34.531 D/ActivityManager(  549): sync unfroze 20456 com.google.android.gms for 4
+12-16 11:19:34.536 W/system_server(  549): Long monitor contention with owner binder:549_2 (564) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:13404) waiters=0 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 171ms
+12-16 11:19:34.607 D/InsetsController(22671): show(ime(), fromIme=true)
+12-16 11:19:34.608 I/ImeTracker(22671): com.example.oblivion:d5b6e53b: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-16 11:19:34.776 D/EGL_emulation(22671): app_time_stats: avg=2016.99ms min=963.18ms max=3070.80ms count=2
+12-16 11:19:34.833 W/Looper  (  767): Slow delivery took 142ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda5@3253775 m=0
+12-16 11:19:35.109 D/BoundBrokerSvc(20456): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:35.121 D/BoundBrokerSvc(20456): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:35.122 D/StatusBarIconController(  767): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-16 11:19:35.122 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(33)
+12-16 11:19:35.173 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:35.240 W/system_server(  549): Long monitor contention with owner binder:549_D (1537) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:13404) waiters=2 in void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int) for 130ms
+12-16 11:19:35.286 I/ImeTracker(22671): com.example.oblivion:652d174d: onShown
+12-16 11:19:35.301 D/EGL_emulation(22671): app_time_stats: avg=982.66ms min=45.58ms max=2445.73ms count=3
+12-16 11:19:35.305 W/InputConnectionWrapper( 1487): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 113 ms
+12-16 11:19:35.387 I/wpa_supplicant(  754): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-16 11:19:35.400 D/BoundBrokerSvc(20456): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:35.590 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:35.649 D/BoundBrokerSvc(20456): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:35.649 D/BoundBrokerSvc(20456): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:35.708 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209558312154426
+12-16 11:19:35.835 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:35.974 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(33)
+12-16 11:19:36.049 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(7)
+12-16 11:19:36.085 D/BoundBrokerSvc(20456): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:36.203 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(4)
+12-16 11:19:36.390 W/InputConnectionWrapper( 1487): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 268 ms
+12-16 11:19:36.457 W/NuPlayerRenderer(  489): getPendingAudioPlayoutDurationUs: pendingUs -33365 < 0, clamping to zero, potential resume after pause writtenAudioDurationUs: 96379841, audioSinkPlayedUs: 96413206
+12-16 11:19:36.483 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(2)
+12-16 11:19:36.561 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209559165674301
+12-16 11:19:36.797 W/InputConnectionWrapper( 1487): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 134 ms
+12-16 11:19:36.809 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:36.880 D/EGL_emulation(22671): app_time_stats: avg=2046.64ms min=2046.64ms max=2046.64ms count=1
+12-16 11:19:36.914 D/EGL_emulation(22671): app_time_stats: avg=403.36ms min=204.93ms max=621.86ms count=4
+12-16 11:19:37.078 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee920088 : 8(65536 size) total buffers - 5(40960 size) used buffers - 3701/3709 (recycle/alloc) - 59/7413 (fetch/transfer)
+12-16 11:19:37.204 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(41)
+12-16 11:19:37.303 W/InputConnectionWrapper( 1487): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 161 ms
+12-16 11:19:37.352 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209559956041007
+12-16 11:19:37.480 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd164348d8 : 4(18432 size) total buffers - 3(13824 size) used buffers - 3700/3710 (recycle/alloc) - 48/3709 (fetch/transfer)
+12-16 11:19:37.481 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209560084909979
+12-16 11:19:37.638 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(21)
+12-16 11:19:37.795 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(7)
+12-16 11:19:37.932 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209560536794747
+12-16 11:19:37.975 D/EGL_emulation(22671): app_time_stats: avg=176.73ms min=101.47ms max=279.66ms count=6
+12-16 11:19:38.009 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:38.149 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(1)
+12-16 11:19:38.494 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(130)
+12-16 11:19:38.541 W/InputConnectionWrapper( 1487): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 160 ms
+12-16 11:19:38.784 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(71)
+12-16 11:19:38.869 D/EGL_emulation(22671): app_time_stats: avg=1988.75ms min=1988.75ms max=1988.75ms count=1
+12-16 11:19:38.901 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209561505303689
+12-16 11:19:39.040 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209561644787508
+12-16 11:19:39.065 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:39.138 D/EGL_emulation(22671): app_time_stats: avg=232.60ms min=160.94ms max=381.70ms count=5
+12-16 11:19:39.203 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(24)
+12-16 11:19:39.309 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(8)
+12-16 11:19:39.374 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209561978245373
+12-16 11:19:39.409 W/InputConnectionWrapper( 1487): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 104 ms
+12-16 11:19:39.504 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(33)
+12-16 11:19:39.771 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(74)
+12-16 11:19:39.955 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:40.022 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:40.090 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:40.152 I/ConsoleInputBridge(22671): Console command: moverel -2752 6871
+12-16 11:19:40.153 I/JNI_Bridge(22671): nativeExecuteConsoleCommand: moverel -2752 6871
+12-16 11:19:40.185 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:40.235 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:40.297 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x80091(VisiblePassword) imeOptions=0x2000006 privateImeOptions=nm actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=null label=null packageName=com.example.oblivion fieldId=2131230867 fieldName=null extras=null}, true)
+12-16 11:19:40.297 I/GoogleInputMethodService( 1487): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-16 11:19:40.300 D/EGL_emulation(22671): app_time_stats: avg=387.44ms min=252.29ms max=619.65ms count=3
+12-16 11:19:40.300 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-16 11:19:40.301 W/SessionManager( 1487): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-16 11:19:40.301 W/SessionManager( 1487): SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{INPUT_SESSION=1797419972667, INPUT_VIEW_SESSION=1797419972811, IME_SESSION=1797419972963}], ending it now.
+12-16 11:19:40.301 W/SessionManager( 1487): SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{INPUT_SESSION=1797419972667, INPUT_VIEW_SESSION=1797419972811, IME_SESSION=1797419972963}], ending it now.
+12-16 11:19:40.302 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x80091(VisiblePassword) imeOptions=0x2000006 privateImeOptions=nm actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=null label=null packageName=com.example.oblivion fieldId=2131230867 fieldName=null extras=null}, true)
+12-16 11:19:40.321 I/DeviceModeUtil( 1487): DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
+12-16 11:19:40.361 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-16 11:19:40.368 W/ModuleManager( 1487): ModuleManager.loadModule():450 Module erj is not available
+12-16 11:19:40.487 I/KeyboardViewUtil( 1487): KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-16 11:19:40.489 I/AndroidIME( 1487): AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+12-16 11:19:40.490 W/SessionManager( 1487): SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+12-16 11:19:40.502 I/AndroidIME( 1487): AbstractIme.onActivate():86 PasswordIme.onActivate() : EditorInfo = inputType=0x80091(VisiblePassword) imeOptions=0x2000006 privateImeOptions=nm actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=null label=null packageName=com.example.oblivion fieldId=2131230867 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-16 11:19:40.552 I/KeyboardViewUtil( 1487): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 203 height for app when screen height:1128, header height:75 and isFullscreenMode:false, so the max keyboard body height is:850
+12-16 11:19:40.553 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY
+12-16 11:19:40.553 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-16 11:19:40.553 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-16 11:19:40.553 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-16 11:19:40.553 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-16 11:19:40.553 I/GoogleInputMethodService( 1487): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-16 11:19:40.554 I/KeyboardViewUtil( 1487): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 203 height for app when screen height:1128, header height:75 and isFullscreenMode:false, so the max keyboard body height is:850
+12-16 11:19:40.554 I/DeviceModeUtil( 1487): DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
+12-16 11:19:40.554 I/DeviceModeUtil( 1487): DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:800
+12-16 11:19:40.554 I/KeyboardModeManager( 1487): KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=false
+12-16 11:19:40.554 I/NormalModeController( 1487): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-16 11:19:40.567 I/AndroidIME( 1487): KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 72
+12-16 11:19:40.586 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209563190306994
+12-16 11:19:40.594 I/NormalModeController( 1487): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-16 11:19:40.594 I/AndroidIME( 1487): KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 72
+12-16 11:19:40.595 I/KeyboardModeManager( 1487): KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=tablet_device_size=large_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=landscape_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-16 11:19:40.623 I/CurrentMicStatusHolder( 1487): CurrentMicStatusHolder.onStartInputView():79 Current Mic status = {MicIconHidden-SettingOff,MicIconHidden-PasswordOrNumberOrDateInputType,}
+12-16 11:19:40.632 I/VoiceImeExtension( 1487): VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-16 11:19:40.748 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(55)
+12-16 11:19:40.834 D/AudioTrack(  489): getTimestamp_l(99): device stall time corrected using current time 209563437836053
+12-16 11:19:40.876 D/BoundBrokerSvc(20456): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:40.900 D/BoundBrokerSvc(20456): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:40.901 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(42)
+12-16 11:19:41.076 D/EGL_emulation(22671): app_time_stats: avg=2175.57ms min=2175.57ms max=2175.57ms count=1
+12-16 11:19:41.077 D/PlayerController(22671): Player transitioning cell: (0,0) -> (-1,2)
+12-16 11:19:41.078 D/WorldManager(22671): Player entered cell: Cell_-1_2
+12-16 11:19:41.078 D/BoundBrokerSvc(20456): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:41.082 D/BoundBrokerSvc(20456): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:41.082 D/BoundBrokerSvc(20456): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:41.105 D/AssetManager(22671): Loading NIF mesh: \TreeSilverBirchYoungSU.spt
+12-16 11:19:41.146 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(47)
+12-16 11:19:41.150 D/BoundBrokerSvc(20456): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-16 11:19:41.159 D/AssetManager(22671): Loaded file from BSA: trees/TreeSilverBirchYoungSU.spt (6982 bytes)
+12-16 11:19:41.159 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_7213048862073840647.nif ===
+12-16 11:19:41.159 D/NIFParser(22671): === Starting NIF parse from buffer (6982 bytes) ===
+12-16 11:19:41.159 D/NIFParser(22671): NIF cache synced: version=0x00000000, userVersion=0, numBlocks=0, blockTypes=0
+12-16 11:19:41.159 E/NIFParser(22671): Rust NIF parse failed: -4 ()
+12-16 11:19:41.159 E/AssetManager(22671): Failed to parse NIF from temp file: \TreeSilverBirchYoungSU.spt
+12-16 11:19:41.159 D/NIFParser(22671): === Starting NIF parse: /TreeSilverBirchYoungSU.spt ===
+12-16 11:19:41.159 E/NIFParser(22671): Failed to open NIF file: /TreeSilverBirchYoungSU.spt
+12-16 11:19:41.159 E/AssetManager(22671): Failed to parse NIF file: \TreeSilverBirchYoungSU.spt
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\WestWeald\RockWestWealdMoss11.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\WestWeald\RockWestWealdMoss12.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest105Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest105Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest105Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest105Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.159 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest1500GMMoss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.160 D/AssetManager(22671): Loading NIF mesh: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:41.180 D/AssetManager(22671): Loaded file from BSA: meshes/Plants/MshmGreenStainCup01.NIF (36992 bytes)
+12-16 11:19:41.180 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_9246859839920735174.nif ===
+12-16 11:19:41.180 D/NIFParser(22671): === Starting NIF parse from buffer (36992 bytes) ===
+12-16 11:19:41.180 D/NIFParser(22671): NIF cache synced: version=0x14000004, userVersion=10, numBlocks=15, blockTypes=14
+12-16 11:19:41.180 D/Mesh    (22671): Uploading mesh to GPU: 450 vertices, 3354 indices
+12-16 11:19:41.234 D/Mesh    (22671): Mesh uploaded successfully: VAO=78, VBO=153, EBO=154
+12-16 11:19:41.234 D/AssetManager(22671): Mesh merged from BSA: 1 of 1 geometries, 450 vertices, 3354 indices
+12-16 11:19:41.235 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:41.235 D/AssetManager(22671): Mesh loaded from BSA: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:41.235 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:41.235 D/AssetManager(22671): Loading NIF mesh: Landscape\MiscFirefly04.NIF
+12-16 11:19:41.303 D/AssetManager(22671): Loaded file from BSA: meshes/Landscape/MiscFirefly04.NIF (10012 bytes)
+12-16 11:19:41.304 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_12821582835860537287.nif ===
+12-16 11:19:41.304 D/NIFParser(22671): === Starting NIF parse from buffer (10012 bytes) ===
+12-16 11:19:41.304 D/NIFParser(22671): NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=32, blockTypes=27
+12-16 11:19:41.304 D/Mesh    (22671): Uploading mesh to GPU: 48 vertices, 336 indices
+12-16 11:19:41.339 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:41.342 D/Mesh    (22671): Mesh uploaded successfully: VAO=79, VBO=155, EBO=156
+12-16 11:19:41.342 D/AssetManager(22671): Mesh merged from BSA: 1 of 1 geometries, 48 vertices, 336 indices
+12-16 11:19:41.342 D/AssetManager(22671): Mesh loaded from BSA: Landscape\MiscFirefly04.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest320Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:41.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-1_6.lod (596 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell -1,6 registered (0 instances, 4 records skipped): distantlod\tamriel_-1_6.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_0_6.lod (324 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell 0,6 registered (0 instances, 5 records skipped): distantlod\tamriel_0_6.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-2_6.lod (648 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell -2,6 registered (0 instances, 7 records skipped): distantlod\tamriel_-2_6.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_1_6.lod (132 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell 1,6 registered (0 instances, 2 records skipped): distantlod\tamriel_1_6.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-3_6.lod (364 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell -3,6 registered (0 instances, 3 records skipped): distantlod\tamriel_-3_6.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_2_6.lod (188 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell 2,6 registered (0 instances, 2 records skipped): distantlod\tamriel_2_6.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-1_7.lod (316 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell -1,7 registered (0 instances, 4 records skipped): distantlod\tamriel_-1_7.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_2.lod (232 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell -6,2 registered (0 instances, 4 records skipped): distantlod\tamriel_-6_2.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_0_7.lod (280 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell 0,7 registered (0 instances, 3 records skipped): distantlod\tamriel_0_7.lod
+12-16 11:19:41.404 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_1.lod (368 bytes)
+12-16 11:19:41.404 I/DistantLodManager(22671): Object LOD cell -6,1 registered (0 instances, 7 records skipped): distantlod\tamriel_-6_1.lod
+12-16 11:19:41.405 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-4_6.lod (272 bytes)
+12-16 11:19:41.405 I/DistantLodManager(22671): Object LOD cell -4,6 registered (0 instances, 2 records skipped): distantlod\tamriel_-4_6.lod
+12-16 11:19:41.405 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-2_7.lod (232 bytes)
+12-16 11:19:41.405 I/DistantLodManager(22671): Object LOD cell -2,7 registered (0 instances, 4 records skipped): distantlod\tamriel_-2_7.lod
+12-16 11:19:41.405 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_3.lod (568 bytes)
+12-16 11:19:41.405 I/DistantLodManager(22671): Object LOD cell -6,3 registered (0 instances, 4 records skipped): distantlod\tamriel_-6_3.lod
+12-16 11:19:41.405 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_1_7.lod (152 bytes)
+12-16 11:19:41.405 I/DistantLodManager(22671): Object LOD cell 1,7 registered (0 instances, 1 records skipped): distantlod\tamriel_1_7.lod
+12-16 11:19:41.405 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_0.lod (168 bytes)
+12-16 11:19:41.405 I/DistantLodManager(22671): Object LOD cell -6,0 registered (0 instances, 3 records skipped): distantlod\tamriel_-6_0.lod
+12-16 11:19:41.405 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_3_6.lod (196 bytes)
+12-16 11:19:41.405 I/DistantLodManager(22671): Object LOD cell 3,6 registered (0 instances, 3 records skipped): distantlod\tamriel_3_6.lod
+12-16 11:19:41.434 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(31)
+12-16 11:19:41.672 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(84)
+12-16 11:19:41.753 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:41.970 D/Audio3D (22671): Listener position set: (-704.00, 3144.00, 8919.00)
+12-16 11:19:41.970 I/Renderer(22671): BGM switch: category=explore key=music/explore_04 (combatChanged=0 cellChanged=1)
+12-16 11:19:41.970 D/AudioManager(22671): Playing BGM: clipId=47, fadeIn=0.00
+12-16 11:19:41.971 D/AudioJNI(22671): stopBGM called
+12-16 11:19:41.971 D/AudioManager(22671): BGM stopped
+12-16 11:19:41.971 I/AudioManager(22671): Playing BGM via Java MediaPlayer: Explore/atmosphere_04.mp3
+12-16 11:19:41.971 D/AudioManager(22671): playBGMViaJava: Explore/atmosphere_04.mp3
+12-16 11:19:41.971 D/AudioJNI(22671): playBGM called: Explore/atmosphere_04.mp3
+12-16 11:19:41.972 D/NuPlayerDriver(  489): stop(0x71956e925010)
+12-16 11:19:42.044 I/MainActivity(22671): BGM stopped
+12-16 11:19:42.057 D/NuPlayerDriver(  489): reset(0x71956e925010) at state 8
+12-16 11:19:42.058 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-3_7.lod (252 bytes)
+12-16 11:19:42.058 I/DistantLodManager(22671): Object LOD cell -3,7 registered (0 instances, 3 records skipped): distantlod\tamriel_-3_7.lod
+12-16 11:19:42.058 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_4.lod (512 bytes)
+12-16 11:19:42.058 I/DistantLodManager(22671): Object LOD cell -6,4 registered (0 instances, 4 records skipped): distantlod\tamriel_-6_4.lod
+12-16 11:19:42.058 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_2_7.lod (104 bytes)
+12-16 11:19:42.058 I/DistantLodManager(22671): Object LOD cell 2,7 registered (0 instances, 2 records skipped): distantlod\tamriel_2_7.lod
+12-16 11:19:42.089 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_-1.lod (308 bytes)
+12-16 11:19:42.089 I/DistantLodManager(22671): Object LOD cell -6,-1 registered (0 instances, 3 records skipped): distantlod\tamriel_-6_-1.lod
+12-16 11:19:42.089 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-5_6.lod (308 bytes)
+12-16 11:19:42.089 I/DistantLodManager(22671): Object LOD cell -5,6 registered (0 instances, 3 records skipped): distantlod\tamriel_-5_6.lod
+12-16 11:19:42.089 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-4_7.lod (160 bytes)
+12-16 11:19:42.098 D/CCodecBuffers(  489): [c2.android.mp3.decoder#343:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+12-16 11:19:42.098 D/CCodecBuffers(  489): [c2.android.mp3.decoder#343:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+12-16 11:19:42.110 I/DistantLodManager(22671): Object LOD cell -4,7 registered (0 instances, 2 records skipped): distantlod\tamriel_-4_7.lod
+12-16 11:19:42.110 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_5.lod (744 bytes)
+12-16 11:19:42.110 I/DistantLodManager(22671): Object LOD cell -6,5 registered (0 instances, 5 records skipped): distantlod\tamriel_-6_5.lod
+12-16 11:19:42.123 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_4_6.lod (280 bytes)
+12-16 11:19:42.145 I/DistantLodManager(22671): Object LOD cell 4,6 registered (0 instances, 3 records skipped): distantlod\tamriel_4_6.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_3_7.lod (40 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell 3,7 registered (0 instances, 1 records skipped): distantlod\tamriel_3_7.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_-2.lod (188 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell -6,-2 registered (0 instances, 2 records skipped): distantlod\tamriel_-6_-2.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-5_7.lod (224 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell -5,7 registered (0 instances, 3 records skipped): distantlod\tamriel_-5_7.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_6.lod (568 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell -6,6 registered (0 instances, 4 records skipped): distantlod\tamriel_-6_6.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_4_7.lod (104 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell 4,7 registered (0 instances, 2 records skipped): distantlod\tamriel_4_7.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_-3.lod (324 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell -6,-3 registered (0 instances, 5 records skipped): distantlod\tamriel_-6_-3.lod
+12-16 11:19:42.147 D/AssetManager(22671): Loaded file from BSA: distantlod/tamriel_-6_7.lod (400 bytes)
+12-16 11:19:42.147 I/DistantLodManager(22671): Object LOD cell -6,7 registered (0 instances, 4 records skipped): distantlod\tamriel_-6_7.lod
+12-16 11:19:42.174 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:42.186 D/audioserver(  418): -129
+12-16 11:19:42.209 I/hw-BpHwBinder(  489): onLastStrongRef automatically unlinking death recipients
+12-16 11:19:42.209 I/hw-BpHwBinder(  503): onLastStrongRef automatically unlinking death recipients
+12-16 11:19:42.226 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee920088 : 0(0 size) total buffers - 0(0 size) used buffers - 3845/3853 (recycle/alloc) - 59/7704 (fetch/transfer)
+12-16 11:19:42.232 I/hw-BpHwBinder(  503): onLastStrongRef automatically unlinking death recipients
+12-16 11:19:42.245 D/MediaCodec(  489): flushMediametrics
+12-16 11:19:42.291 D/NuPlayerDriver(  489): notifyResetComplete(0x71956e925010)
+12-16 11:19:42.291 D/NuPlayerDriver(  489): reset(0x71956e925010) at state 0
+12-16 11:19:42.291 W/AMessage(  489): failed to post message as target looper for handler 0 is gone.
+12-16 11:19:42.318 V/MediaPlayer(22671): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-16 11:19:42.318 V/MediaPlayer(22671): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-16 11:19:42.319 I/MainActivity(22671): Loading BGM: audio/music/Explore/atmosphere_04.mp3
+12-16 11:19:42.367 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:42.385 D/audioserver(  418): -129
+12-16 11:19:42.436 D/NuPlayerDriver(  489): NuPlayerDriver(0x71956e91bb50) created, clientPid(22671)
+12-16 11:19:42.490 I/hwservicemanager(  160): getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-16 11:19:42.490 D/MediaPlayerService(  489): OMX service is not available
+12-16 11:19:42.570 D/GenericSource(  489): FileSource remote
+12-16 11:19:42.709 I/GenericSource(  489): start
+12-16 11:19:42.710 I/MainActivity(22671): BGM playing: Explore/atmosphere_04.mp3
+12-16 11:19:42.779 D/CCodec  (  489): allocate(c2.android.mp3.decoder)
+12-16 11:19:42.795 I/CCodec  (  489): setting up 'default' as default (vendor) store
+12-16 11:19:42.818 I/CCodec  (  489): Created component [c2.android.mp3.decoder]
+12-16 11:19:42.820 D/CCodecConfig(  489): read media type: audio/mpeg
+12-16 11:19:42.822 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: algo.buffers.max-count.values
+12-16 11:19:42.840 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: output.subscribed-indices.values
+12-16 11:19:42.840 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-16 11:19:42.840 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-16 11:19:42.840 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-16 11:19:42.840 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-16 11:19:42.840 D/ReflectedParamUpdater(  489): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-16 11:19:42.851 I/CCodecConfig(  489): query failed after returning 7 values (BAD_INDEX)
+12-16 11:19:42.851 D/CCodecConfig(  489): c2 config diff is Dict {
+12-16 11:19:42.851 D/CCodecConfig(  489):   c2::u32 coded.bitrate.value = 64000
+12-16 11:19:42.851 D/CCodecConfig(  489):   c2::u32 input.buffers.max-size.value = 8192
+12-16 11:19:42.851 D/CCodecConfig(  489):   c2::u32 input.delay.value = 0
+12-16 11:19:42.851 D/CCodecConfig(  489):   string input.media-type.value = "audio/mpeg"
+12-16 11:19:42.851 D/CCodecConfig(  489):   string output.media-type.value = "audio/raw"
+12-16 11:19:42.851 D/CCodecConfig(  489):   c2::u32 raw.channel-count.value = 2
+12-16 11:19:42.851 D/CCodecConfig(  489):   c2::u32 raw.sample-rate.value = 44100
+12-16 11:19:42.851 D/CCodecConfig(  489): }
+12-16 11:19:42.901 D/MediaCodec(  489): flushMediametrics
+12-16 11:19:42.901 D/CCodec  (  489): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-16 11:19:42.901 D/CCodecConfig(  489): no c2 equivalents for durationUs
+12-16 11:19:42.901 D/CCodecConfig(  489): no c2 equivalents for flags
+12-16 11:19:42.902 D/CCodecConfig(  489): c2 config diff is   c2::u32 coded.bitrate.value = 192000
+12-16 11:19:42.902 W/Codec2Client(  489): query -- param skipped: index = 1107298332.
+12-16 11:19:42.902 D/CCodec  (  489): encoding statistics level = 0
+12-16 11:19:42.902 D/CCodec  (  489): setup formats input: AMessage(what = 0x00000000) = {
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t bitrate = 192000
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t channel-count = 2
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t max-input-size = 8192
+12-16 11:19:42.902 D/CCodec  (  489):   string mime = "audio/mpeg"
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t sample-rate = 44100
+12-16 11:19:42.902 D/CCodec  (  489): }
+12-16 11:19:42.902 D/CCodec  (  489): setup formats output: AMessage(what = 0x00000000) = {
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t channel-count = 2
+12-16 11:19:42.902 D/CCodec  (  489):   string mime = "audio/raw"
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t sample-rate = 44100
+12-16 11:19:42.902 D/CCodec  (  489):   int32_t android._config-pcm-encoding = 2
+12-16 11:19:42.902 D/CCodec  (  489): }
+12-16 11:19:42.902 I/CCodecConfig(  489): query failed after returning 7 values (BAD_INDEX)
+12-16 11:19:42.903 I/MediaCodec(  489): MediaCodec will operate in async mode
+12-16 11:19:42.920 D/MediaCodec(  489): keep callback message for reclaim
+12-16 11:19:42.920 I/ConsoleInputBridge(22671): Debug console closed
+12-16 11:19:42.921 I/ImeTracker(22671): com.example.oblivion:a07be06f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-16 11:19:42.966 W/Codec2Client(  489): query -- param skipped: index = 1342179345.
+12-16 11:19:42.966 W/Codec2Client(  489): query -- param skipped: index = 2415921170.
+12-16 11:19:42.967 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd16437718 : 0(0 size) total buffers - 0(0 size) used buffers - 61/68 (recycle/alloc) - 10/68 (fetch/transfer)
+12-16 11:19:42.967 D/BufferPoolAccessor2.0(  503): Destruction - bufferpool2 0x7fbd16437718 cached: 0/0M, 0/0% in use; allocs: 68, 90% recycled; transfers: 68, 85% unfetched
+12-16 11:19:42.967 D/CCodecBufferChannel(  489): [c2.android.mp3.decoder#121] Created input block pool with allocatorID 16 => poolID 100 - OK (0)
+12-16 11:19:42.979 I/CCodecBufferChannel(  489): [c2.android.mp3.decoder#121] Created output block pool with allocatorID 16 => poolID 111 - OK
+12-16 11:19:42.994 D/CCodecBufferChannel(  489): [c2.android.mp3.decoder#121] Configured output block pool ids 111 => OK
+12-16 11:19:42.995 D/SimpleC2Component(  503): Using output block pool with poolID 111 => got 111 - 0
+12-16 11:19:43.029 D/EGL_emulation(22671): app_time_stats: avg=935.24ms min=893.32ms max=977.15ms count=2
+12-16 11:19:43.030 D/BufferPoolAccessor2.0(22671): bufferpool2 0x76edd0df88b8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
+12-16 11:19:43.030 D/BufferPoolAccessor2.0(22671): Destruction - bufferpool2 0x76edd0df88b8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 34, 88% unfetched
+12-16 11:19:43.044 I/C2SoftMp3Dec(  503): Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-16 11:19:43.067 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onFinishInputView():2241 
+12-16 11:19:43.067 W/TooltipLifecycleManager( 1487): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-16 11:19:43.074 W/ProcessStats(  549): Tracking association SourceState{d51b65b com.google.android.inputmethod.latin/10147 ImpBg #57014} whose proc state 6 is better than process ProcessState{ccb81c6 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (24 skipped)
+12-16 11:19:43.101 I/AndroidIME( 1487): AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+12-16 11:19:43.120 W/Looper  (  767): Drained
+12-16 11:19:43.178 I/BpBinder(  425): onLastStrongRef automatically unlinking death recipients: 
+12-16 11:19:43.224 W/Looper  (  549): Slow dispatch took 149ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@b07a60 m=0
+12-16 11:19:43.254 D/EGL_emulation( 1487): app_time_stats: avg=4570.71ms min=2177.01ms max=6964.40ms count=2
+12-16 11:19:43.339 I/wpa_supplicant(  754): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-16 11:19:43.366 W/ndroid.systemui(  767): Long monitor contention with owner binder:767_4 (1081) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 147ms
+12-16 11:19:43.366 W/Looper  (  767): Slow delivery took 186ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.DisplayController$DisplayWindowListenerImpl$$ExternalSyntheticLambda1@73c730a m=0
+12-16 11:19:43.370 W/AudioFlinger(  418): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-16 11:19:43.370 D/AudioFlinger(  418): Client defaulted notificationFrames to 11488 for frameCount 22977
+12-16 11:19:43.402 D/AF::TrackHandle(  418): OpPlayAudio: track:142 usage:1 not muted
+12-16 11:19:43.414 W/Looper  (  767): Drained
+12-16 11:19:43.469 D/EGL_emulation( 1125): app_time_stats: avg=4800.30ms min=127.35ms max=9473.25ms count=2
+12-16 11:19:43.530 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:43.530 D/audioserver(  418): -129
+12-16 11:19:43.531 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onFinishInput():3227 
+12-16 11:19:43.565 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-16 11:19:43.565 I/GoogleInputMethodService( 1487): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.oblivion fieldId=0 fieldName=null extras=null}, false)
+12-16 11:19:43.565 I/GoogleInputMethodService( 1487): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-16 11:19:43.566 W/WindowOnBackDispatcher(22671): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@107928611 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@a003293
+12-16 11:19:43.619 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209566223727808
+12-16 11:19:43.691 D/InteractionJankMonitor(22671): begin failed due to timeout, CUJ=IME_INSETS_ANIMATION
+12-16 11:19:43.705 W/Looper  (  767): Slow delivery took 175ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.DisplayInsetsController$PerDisplay$DisplayWindowInsetsControllerImpl$$ExternalSyntheticLambda1@386377b m=0
+12-16 11:19:43.742 D/EGL_emulation(22671): app_time_stats: avg=3441.48ms min=3441.48ms max=3441.48ms count=1
+12-16 11:19:43.745 W/system_server(  549): Long monitor contention with owner binder:549_3 (610) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 237ms
+12-16 11:19:43.761 W/system_server(  549): Long monitor contention with owner binder:549_3 (610) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=1 in void com.android.server.wm.WindowManagerService$LocalService.updateInputMethodTargetWindow(android.os.IBinder, android.os.IBinder) for 230ms
+12-16 11:19:43.775 W/system_server(  549): Long monitor contention with owner binder:549_3 (610) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=2 in int com.android.server.wm.WindowManagerService.relayoutWindow(com.android.server.wm.Session, android.view.IWindow, android.view.WindowManager$LayoutParams, int, int, int, int, int, int, android.window.ClientWindowFrames, android.util.MergedConfiguration, android.view.SurfaceControl, android.view.InsetsState, android.view.InsetsSourceControl$Array, android.os.Bundle) for 234ms
+12-16 11:19:43.808 I/GoogleInputMethodService( 1487): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-16 11:19:43.809 I/HardKeyTracker( 1487): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@b0e902c, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-16 11:19:43.841 I/HardKeyTracker( 1487): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@fac66fb, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-16 11:19:43.842 D/CoreBackPreview(  549): Window{8afeead u0 com.example.oblivion/com.example.oblivion.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3e0a559, mPriority=0, mIsAnimationCallback=false}
+12-16 11:19:44.078 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(53)
+12-16 11:19:44.116 I/ImeTracker(22671): com.example.oblivion:abb84150: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-16 11:19:44.133 I/ImeTracker(  549): com.example.oblivion:abb84150: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-16 11:19:44.190 I/ImeTracker(22671): com.example.oblivion:a07be06f: onHidden
+12-16 11:19:44.199 W/FrameTracker(22671): Missed SF frame:UNKNOWN: 80, 2099715, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.199 W/FrameTracker(22671): Missed App frame:UNKNOWN: 10, 2099723, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.199 W/FrameTracker(22671): Missed SF frame:UNKNOWN: 10, 2099723, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.199 W/FrameTracker(22671): Missed SF frame:UNKNOWN: 66, 2099738, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.199 W/FrameTracker(22671): Missed App frame:UNKNOWN: 74, 2099746, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.199 W/FrameTracker(22671): Missed SF frame:UNKNOWN: 74, 2099746, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.199 W/FrameTracker(22671): Missed SF frame:UNKNOWN: 66, 2099792, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.example.oblivion>
+12-16 11:19:44.226 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(55)
+12-16 11:19:44.252 V/PerfettoTrigger(22671): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-69
+12-16 11:19:44.273 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:44.432 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(20)
+12-16 11:19:44.534 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209567138608629
+12-16 11:19:44.612 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(46)
+12-16 11:19:44.785 D/AudioAnalytics(  487): gc(1700, 2000): log size:1700 item map size:6, item map items:1700
+12-16 11:19:44.856 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209567460715413
+12-16 11:19:44.921 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(76)
+12-16 11:19:45.016 D/StatusBarIconController(  767): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-16 11:19:45.025 D/EGL_emulation(22671): app_time_stats: avg=1995.74ms min=1995.74ms max=1995.74ms count=1
+12-16 11:19:45.025 D/NpcManager(22671): getNpcsForCell: Cell=57 returned 0 NPCs
+12-16 11:19:45.025 D/WorldManager(22671): Cell 57 unloading: 0 NPCs unregistered
+12-16 11:19:45.025 I/Cell    (22671): Unloading cell: Cell_-1_-1 (ID: 57)
+12-16 11:19:45.050 D/Cell    (22671): Cell unloaded: Cell_-1_-1
+12-16 11:19:45.051 D/NpcManager(22671): getNpcsForCell: Cell=12904 returned 0 NPCs
+12-16 11:19:45.051 D/WorldManager(22671): Cell 12904 unloading: 0 NPCs unregistered
+12-16 11:19:45.051 I/Cell    (22671): Unloading cell: Cell_0_-1 (ID: 12904)
+12-16 11:19:45.051 D/Cell    (22671): Cell unloaded: Cell_0_-1
+12-16 11:19:45.051 D/NpcManager(22671): getNpcsForCell: Cell=12840 returned 0 NPCs
+12-16 11:19:45.051 D/WorldManager(22671): Cell 12840 unloading: 0 NPCs unregistered
+12-16 11:19:45.051 I/Cell    (22671): Unloading cell: Cell_1_-1 (ID: 12840)
+12-16 11:19:45.051 D/Cell    (22671): Cell unloaded: Cell_1_-1
+12-16 11:19:45.051 D/NpcManager(22671): getNpcsForCell: Cell=12941 returned 0 NPCs
+12-16 11:19:45.051 D/WorldManager(22671): Cell 12941 unloading: 0 NPCs unregistered
+12-16 11:19:45.051 I/Cell    (22671): Unloading cell: Cell_1_0 (ID: 12941)
+12-16 11:19:45.051 D/Cell    (22671): Cell unloaded: Cell_1_0
+12-16 11:19:45.051 I/Cell    (22671): Loading cell: Cell_-2_1 (ID: 6020, Coord: -2,1)
+12-16 11:19:45.051 D/Cell    (22671): Terrain heightmap deferred for cell 6020 (LAND record available)
+12-16 11:19:45.051 I/Cell    (22671): Cell loaded successfully: Cell_-2_1 (Memory: 1.00 MB)
+12-16 11:19:45.051 D/NpcManager(22671): getNpcsForCell: Cell=6020 returned 0 NPCs
+12-16 11:19:45.051 D/WorldManager(22671): Cell 6020 (-2, 1) loaded with 0 NPCs
+12-16 11:19:45.051 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(36)
+12-16 11:19:45.052 I/Cell    (22671): Loading cell: Cell_-2_2 (ID: 6039, Coord: -2,2)
+12-16 11:19:45.052 D/Cell    (22671): Terrain heightmap deferred for cell 6039 (LAND record available)
+12-16 11:19:45.052 I/Cell    (22671): Cell loaded successfully: Cell_-2_2 (Memory: 1.00 MB)
+12-16 11:19:45.052 D/NpcManager(22671): getNpcsForCell: Cell=6039 returned 0 NPCs
+12-16 11:19:45.052 D/WorldManager(22671): Cell 6039 (-2, 2) loaded with 0 NPCs
+12-16 11:19:45.052 I/Cell    (22671): Loading cell: Cell_-1_2 (ID: 6036, Coord: -1,2)
+12-16 11:19:45.052 D/Cell    (22671): Terrain heightmap preserved for cell 6036 (1089 samples)
+12-16 11:19:45.052 I/Cell    (22671): Cell loaded successfully: Cell_-1_2 (Memory: 1.01 MB)
+12-16 11:19:45.052 D/NpcManager(22671): getNpcsForCell: Cell=6036 returned 0 NPCs
+12-16 11:19:45.052 D/WorldManager(22671): Cell 6036 (-1, 2) loaded with 0 NPCs
+12-16 11:19:45.052 I/Cell    (22671): Loading cell: Cell_-1_3 (ID: 6055, Coord: -1,3)
+12-16 11:19:45.052 D/Cell    (22671): Terrain heightmap deferred for cell 6055 (LAND record available)
+12-16 11:19:45.052 I/Cell    (22671): Cell loaded successfully: Cell_-1_3 (Memory: 1.00 MB)
+12-16 11:19:45.052 D/NpcManager(22671): getNpcsForCell: Cell=6055 returned 0 NPCs
+12-16 11:19:45.052 D/WorldManager(22671): Cell 6055 (-1, 3) loaded with 0 NPCs
+12-16 11:19:45.052 I/Cell    (22671): Loading cell: Cell_0_2 (ID: 4110, Coord: 0,2)
+12-16 11:19:45.052 D/Cell    (22671): Terrain heightmap deferred for cell 4110 (LAND record available)
+12-16 11:19:45.052 I/Cell    (22671): Cell loaded successfully: Cell_0_2 (Memory: 1.00 MB)
+12-16 11:19:45.052 D/NpcManager(22671): getNpcsForCell: Cell=4110 returned 0 NPCs
+12-16 11:19:45.052 D/WorldManager(22671): Cell 4110 (0, 2) loaded with 0 NPCs
+12-16 11:19:45.052 I/Cell    (22671): Loading cell: Cell_0_3 (ID: 4138, Coord: 0,3)
+12-16 11:19:45.052 D/Cell    (22671): Terrain heightmap deferred for cell 4138 (LAND record available)
+12-16 11:19:45.052 I/Cell    (22671): Cell loaded successfully: Cell_0_3 (Memory: 1.00 MB)
+12-16 11:19:45.052 D/NpcManager(22671): getNpcsForCell: Cell=4138 returned 0 NPCs
+12-16 11:19:45.052 D/WorldManager(22671): Cell 4138 (0, 3) loaded with 0 NPCs
+12-16 11:19:45.125 D/AssetManager(22671): Mesh found in cache: Rocks\WestWeald\RockWestWealdMoss11.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\WestWeald\RockWestWealdMoss11.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\WestWeald\RockWestWealdMoss11.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.126 D/AssetManager(22671): Loading NIF mesh: Rocks\GreatForest\Moss\RockGreatForest165Moss.NIF
+12-16 11:19:45.162 D/AssetManager(22671): Loaded file from BSA: meshes/Rocks/GreatForest/Moss/RockGreatForest165Moss.NIF (11715 bytes)
+12-16 11:19:45.162 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_15146428633488688517.nif ===
+12-16 11:19:45.162 D/NIFParser(22671): === Starting NIF parse from buffer (11715 bytes) ===
+12-16 11:19:45.191 D/NIFParser(22671): NIF cache synced: version=0x14000004, userVersion=11, numBlocks=17, blockTypes=14
+12-16 11:19:45.193 D/Mesh    (22671): Uploading mesh to GPU: 102 vertices, 765 indices
+12-16 11:19:45.237 D/Mesh    (22671): Mesh uploaded successfully: VAO=80, VBO=157, EBO=158
+12-16 11:19:45.243 D/AssetManager(22671): Mesh merged from BSA: 1 of 1 geometries, 102 vertices, 765 indices
+12-16 11:19:45.243 D/AssetManager(22671): Mesh loaded from BSA: Rocks\GreatForest\Moss\RockGreatForest165Moss.NIF
+12-16 11:19:45.243 D/AssetManager(22671): Loading NIF mesh: Rocks\GreatForest\Moss\RockGreatForest050Moss.NIF
+12-16 11:19:45.317 D/AssetManager(22671): Loaded file from BSA: meshes/Rocks/GreatForest/Moss/RockGreatForest050Moss.NIF (6916 bytes)
+12-16 11:19:45.318 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_3245981681601319115.nif ===
+12-16 11:19:45.318 D/NIFParser(22671): === Starting NIF parse from buffer (6916 bytes) ===
+12-16 11:19:45.319 D/NIFParser(22671): NIF cache synced: version=0x14000004, userVersion=11, numBlocks=17, blockTypes=14
+12-16 11:19:45.319 D/Mesh    (22671): Uploading mesh to GPU: 52 vertices, 309 indices
+12-16 11:19:45.342 D/Mesh    (22671): Mesh uploaded successfully: VAO=81, VBO=159, EBO=160
+12-16 11:19:45.342 D/AssetManager(22671): Mesh merged from BSA: 1 of 1 geometries, 52 vertices, 309 indices
+12-16 11:19:45.343 D/AssetManager(22671): Mesh loaded from BSA: Rocks\GreatForest\Moss\RockGreatForest050Moss.NIF
+12-16 11:19:45.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest050Moss.NIF
+12-16 11:19:45.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest165Moss.NIF
+12-16 11:19:45.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest050Moss.NIF
+12-16 11:19:45.343 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest105Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest050Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest560Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest220Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.344 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest320Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.345 D/AssetManager(22671): Loading NIF mesh: Plants\FloraMonkshood01.NIF
+12-16 11:19:45.380 D/AssetManager(22671): Loaded file from BSA: meshes/Plants/FloraMonkshood01.NIF (33465 bytes)
+12-16 11:19:45.381 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_15671048466349530614.nif ===
+12-16 11:19:45.381 D/NIFParser(22671): === Starting NIF parse from buffer (33465 bytes) ===
+12-16 11:19:45.381 D/NIFParser(22671): NIF cache synced: version=0x14000004, userVersion=11, numBlocks=17, blockTypes=16
+12-16 11:19:45.381 D/Mesh    (22671): Uploading mesh to GPU: 404 vertices, 2865 indices
+12-16 11:19:45.389 D/TaplEvents( 1125): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1878.0, y[0]=35.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209567987, downTime=209567987, deviceId=-1, source=0x1002, displayId=0, eventId=-333638311 }
+12-16 11:19:45.405 D/Mesh    (22671): Mesh uploaded successfully: VAO=82, VBO=161, EBO=162
+12-16 11:19:45.405 D/AssetManager(22671): Mesh merged from BSA: 1 of 1 geometries, 404 vertices, 2865 indices
+12-16 11:19:45.425 D/AssetManager(22671): Mesh loaded from BSA: Plants\FloraMonkshood01.NIF
+12-16 11:19:45.425 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(3)
+12-16 11:19:45.434 D/AssetManager(22671): Mesh found in cache: Plants\FloraMonkshood01.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest320Moss.NIF
+12-16 11:19:45.437 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.438 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.438 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.438 D/AssetManager(22671): Mesh found in cache: Plants\FloraMonkshood01.NIF
+12-16 11:19:45.438 D/AssetManager(22671): Mesh found in cache: Plants\FloraMonkshood01.NIF
+12-16 11:19:45.438 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.444 D/TaplEvents( 1125): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1878.0, y[0]=35.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=209567987, downTime=209567987, deviceId=-1, source=0x1002, displayId=0, eventId=-825729895 }
+12-16 11:19:45.456 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.458 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.458 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.458 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.458 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.458 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.458 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.460 D/AssetManager(22671): Loading NIF mesh: Landscape\LandscapeLogOakMoss02.NIF
+12-16 11:19:45.479 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:45.487 D/MainActivity(22671): Debug panel closed
+12-16 11:19:45.530 D/AssetManager(22671): Loaded file from BSA: meshes/Landscape/LandscapeLogOakMoss02.NIF (124863 bytes)
+12-16 11:19:45.535 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_15807370207489113798.nif ===
+12-16 11:19:45.535 D/NIFParser(22671): === Starting NIF parse from buffer (124863 bytes) ===
+12-16 11:19:45.535 D/NIFParser(22671): NIF cache synced: version=0x14000004, userVersion=11, numBlocks=36, blockTypes=16
+12-16 11:19:45.544 D/EGL_emulation( 1125): app_time_stats: avg=408.17ms min=39.53ms max=1354.49ms count=5
+12-16 11:19:45.544 D/EGL_emulation(22671): app_time_stats: avg=599.31ms min=235.79ms max=1307.12ms count=3
+12-16 11:19:45.584 D/Mesh    (22671): Uploading mesh to GPU: 1509 vertices, 8544 indices
+12-16 11:19:45.630 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:45.630 D/audioserver(  418): -129
+12-16 11:19:45.630 D/Mesh    (22671): Mesh uploaded successfully: VAO=83, VBO=163, EBO=164
+12-16 11:19:45.630 D/AssetManager(22671): Mesh merged from BSA: 4 of 4 geometries, 1509 vertices, 8544 indices
+12-16 11:19:45.631 D/AssetManager(22671): Mesh loaded from BSA: Landscape\LandscapeLogOakMoss02.NIF
+12-16 11:19:45.631 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.631 D/AssetManager(22671): Loading NIF mesh: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.663 D/AssetManager(22671): Loaded file from BSA: meshes/Plants/MshmSummerBolete01.NIF (16083 bytes)
+12-16 11:19:45.664 D/NIFParser(22671): === Starting NIF parse: /data/data/com.example.oblivion/cache/bsa_nif_13199652584343568115.nif ===
+12-16 11:19:45.664 D/NIFParser(22671): === Starting NIF parse from buffer (16083 bytes) ===
+12-16 11:19:45.664 D/NIFParser(22671): NIF cache synced: version=0x14000004, userVersion=10, numBlocks=15, blockTypes=14
+12-16 11:19:45.664 D/Mesh    (22671): Uploading mesh to GPU: 179 vertices, 1248 indices
+12-16 11:19:45.665 D/Mesh    (22671): Mesh uploaded successfully: VAO=84, VBO=165, EBO=166
+12-16 11:19:45.665 D/AssetManager(22671): Mesh merged from BSA: 1 of 1 geometries, 179 vertices, 1248 indices
+12-16 11:19:45.665 D/AssetManager(22671): Mesh loaded from BSA: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest830Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.665 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest830Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest830Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest320Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Plants\FloraMonkshood01.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest195Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest095Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.666 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest045Moss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Landscape\LandscapeLogOakMoss02.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Landscape\LandscapeLogOakMoss02.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmSummerBolete01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Plants\MshmGreenStainCup01.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest255Moss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest1500GMMoss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest1500GMMoss.NIF
+12-16 11:19:45.667 D/AssetManager(22671): Mesh found in cache: Rocks\GreatForest\Moss\RockGreatForest1500GMMoss.NIF
+12-16 11:19:45.698 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:45.698 I/Renderer(22671): Terrain mesh built for cell 6020 grid=(-2,1) heights 2144.0..4064.0
+12-16 11:19:45.736 I/Renderer(22671): Terrain mesh built for cell 6039 grid=(-2,2) heights 1776.0..3576.0
+12-16 11:19:45.770 I/Renderer(22671): Terrain mesh built for cell 6036 grid=(-1,2) heights 984.0..2488.0
+12-16 11:19:45.791 I/Renderer(22671): Terrain mesh built for cell 6055 grid=(-1,3) heights 960.0..2464.0
+12-16 11:19:45.882 D/audioserver(  418): FGS Logger Transaction failed
+12-16 11:19:45.882 D/audioserver(  418): -129
+12-16 11:19:45.901 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(15)
+12-16 11:19:46.001 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(21)
+12-16 11:19:46.066 D/EGL_emulation(22671): app_time_stats: avg=1040.95ms min=1040.95ms max=1040.95ms count=1
+12-16 11:19:46.271 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(12)
+12-16 11:19:46.679 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(1)
+12-16 11:19:46.826 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:47.127 D/EGL_emulation(22671): app_time_stats: avg=265.16ms min=210.81ms max=328.19ms count=4
+12-16 11:19:47.220 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd164348d8 : 0(0 size) total buffers - 0(0 size) used buffers - 3842/3852 (recycle/alloc) - 50/3852 (fetch/transfer)
+12-16 11:19:47.220 D/BufferPoolAccessor2.0(  503): evictor expired: 1, evicted: 1
+12-16 11:19:47.311 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:47.356 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(16)
+12-16 11:19:47.498 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(4)
+12-16 11:19:47.558 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee920088 : 0(0 size) total buffers - 0(0 size) used buffers - 3845/3853 (recycle/alloc) - 59/7704 (fetch/transfer)
+12-16 11:19:47.559 D/BufferPoolAccessor2.0(  489): evictor expired: 1, evicted: 1
+12-16 11:19:48.085 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee9286a8 : 8(65536 size) total buffers - 5(40960 size) used buffers - 147/155 (recycle/alloc) - 8/306 (fetch/transfer)
+12-16 11:19:48.101 D/BufferPoolAccessor2.0(22671): evictor expired: 1, evicted: 0
+12-16 11:19:48.115 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd16437718 : 4(18432 size) total buffers - 1(4608 size) used buffers - 150/154 (recycle/alloc) - 4/153 (fetch/transfer)
+12-16 11:19:48.224 D/BufferPoolAccessor2.0(  503): evictor expired: 1, evicted: 0
+12-16 11:19:48.306 D/EGL_emulation(22671): app_time_stats: avg=294.71ms min=176.79ms max=431.93ms count=4
+12-16 11:19:48.807 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(25)
+12-16 11:19:49.042 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(24)
+12-16 11:19:49.413 D/EGL_emulation(22671): app_time_stats: avg=221.49ms min=139.48ms max=270.05ms count=5
+12-16 11:19:49.579 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:49.760 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(20)
+12-16 11:19:50.127 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(35)
+12-16 11:19:50.378 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(54)
+12-16 11:19:50.465 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(9)
+12-16 11:19:50.513 D/EGL_emulation(22671): app_time_stats: avg=274.26ms min=231.26ms max=318.20ms count=4
+12-16 11:19:50.612 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:50.701 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(9)
+12-16 11:19:50.762 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(2)
+12-16 11:19:50.838 D/StatusBarIconController(  767): ignoring old pipeline callback because the new wifi icon is enabled
+12-16 11:19:50.924 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(2)
+12-16 11:19:51.067 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(36)
+12-16 11:19:51.105 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(1)
+12-16 11:19:51.272 I/wpa_supplicant(  754): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-16 11:19:51.326 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(2)
+12-16 11:19:51.487 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(18)
+12-16 11:19:51.862 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209574466231229
+12-16 11:19:52.512 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209575116227370
+12-16 11:19:52.747 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(32)
+12-16 11:19:53.035 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:53.152 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd16437718 : 4(18432 size) total buffers - 1(4608 size) used buffers - 304/308 (recycle/alloc) - 5/307 (fetch/transfer)
+12-16 11:19:53.186 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209575790414630
+12-16 11:19:53.631 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(144)
+12-16 11:19:53.654 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee9286a8 : 8(65536 size) total buffers - 5(40960 size) used buffers - 308/316 (recycle/alloc) - 8/628 (fetch/transfer)
+12-16 11:19:53.919 D/StatusBarIconController(  767): ignoring old pipeline callback because the new wifi icon is enabled
+12-16 11:19:53.994 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209576598450585
+12-16 11:19:54.134 D/EGL_emulation(22671): app_time_stats: avg=1207.07ms min=411.55ms max=2750.56ms count=3
+12-16 11:19:54.400 W/Looper  (  549): Slow delivery took 284ms main h=android.os.Handler c=com.android.server.inputmethod.ImeTrackerService$$ExternalSyntheticLambda1@8ac052a m=0
+12-16 11:19:54.429 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(21)
+12-16 11:19:54.550 E/FrameTracker(22671): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.example.oblivion>
+12-16 11:19:54.582 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(39)
+12-16 11:19:54.649 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(20)
+12-16 11:19:54.750 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:54.890 D/StatusBarIconController(  767): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-16 11:19:54.912 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(21)
+12-16 11:19:55.214 D/EGL_emulation(22671): app_time_stats: avg=1079.94ms min=1079.94ms max=1079.94ms count=1
+12-16 11:19:55.235 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:55.393 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(37)
+12-16 11:19:55.472 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(4)
+12-16 11:19:55.655 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209578259100197
+12-16 11:19:55.689 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(40)
+12-16 11:19:55.819 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:56.043 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(38)
+12-16 11:19:56.085 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209578689159119
+12-16 11:19:56.183 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:56.479 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209579083567114
+12-16 11:19:56.951 D/EGL_emulation(22671): app_time_stats: avg=868.48ms min=762.62ms max=974.33ms count=2
+12-16 11:19:57.093 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209579697380464
+12-16 11:19:57.127 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(381)
+12-16 11:19:57.203 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:57.387 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(22)
+12-16 11:19:57.450 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(14)
+12-16 11:19:57.679 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(10)
+12-16 11:19:57.950 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(4)
+12-16 11:19:58.061 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(11)
+12-16 11:19:58.437 D/AudioTrack(  489): getTimestamp_l(102): device stall time corrected using current time 209581041732838
+12-16 11:19:58.499 W/BpBinder(22911): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-16 11:19:58.500 W/ProcessState(22911): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-16 11:19:58.568 D/BufferPoolAccessor2.0(  503): bufferpool2 0x7fbd16437718 : 4(18432 size) total buffers - 1(4608 size) used buffers - 440/444 (recycle/alloc) - 7/443 (fetch/transfer)
+--------- beginning of kernel
+12-16 11:19:58.564 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-16 11:19:58.613 I/hwservicemanager(  160): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-16 11:19:58.624 I/Gralloc4(22911): mapper 4.x is not supported
+12-16 11:19:58.683 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(230)
+12-16 11:19:58.830 D/EGL_emulation(22671): app_time_stats: avg=626.09ms min=267.77ms max=977.52ms count=3
+12-16 11:19:58.925 W/Looper  (  549): Drained
+12-16 11:19:59.010 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(154)
+12-16 11:19:59.158 D/BufferPoolAccessor2.0(  489): bufferpool2 0x7194ee9286a8 : 8(65536 size) total buffers - 5(40960 size) used buffers - 475/483 (recycle/alloc) - 8/962 (fetch/transfer)
+12-16 11:19:59.467 I/wpa_supplicant(  754): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-16 11:19:59.750 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(14)
+12-16 11:19:59.937 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(28)
+12-16 11:20:00.016 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(24)
+12-16 11:20:00.076 D/AudioFlinger(  418): mixer(0x71b37c8c3930) throttle end: throttle time(1)
+12-16 11:20:00.027 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22913 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-16 11:20:00.115 I/AiAiEcho( 1549): Predicting[0]: 
+12-16 11:20:00.160 I/AiAiEcho( 1549): EchoTargets: 
+12-16 11:20:00.160 I/AiAiEcho( 1549): Filtered by AiAi flag check: 
+12-16 11:20:00.161 I/AiAiEcho( 1549): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-16 11:20:00.162 I/AiAiEcho( 1549): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
