@@ -1285,9 +1285,15 @@ struct ReferenceData {
         // allocate an Extra.
         struct Extra {
             // XESP 8 B: Enable parent reference + opposite-enable flag.
+            // v943: only the low byte of dword1 (bit0 = oppositeState) is read
+            // by the EXE (0x420380 / 0x420340); bits 1..31 are discarded.
+            // Effective disabled state = parent record-flag bit11 (0x800) XOR
+            // (enableParentFlags & 1), resolved by resolveReferenceEnableStates.
             bool hasEnableParent = false;
             uint32_t enableParentFormID = 0;
             uint8_t enableParentFlags = 0;
+            bool enableStateResolved = false;
+            bool enableStateDisabled = false;
             // XLOC 12 B: Lock Level u8@0, Key FormID u32@4, Flags u8@8 (bit2
             // = leveled lock; bytes 9..11 uninitialized garbage).
             bool hasLock = false;
@@ -1311,9 +1317,17 @@ struct ReferenceData {
             bool openByDefault = false;         // ONAM (0 B)
             bool hasSpeedTreeSeed = false;      // XSED
             uint8_t speedTreeSeed = 0;
-            // XRGD ragdoll data (ACHR/ACRE, variable length, kept raw).
+            // XRGD ragdoll data (ACHR/ACRE, variable length, 28 B elements;
+            // kept raw and also decoded into 28 B element structs, v943).
             bool hasRagdoll = false;
             std::vector<uint8_t> ragdollData;
+            struct RagdollElement {
+                uint8_t partIndex = 0;      // +0x00 (part/node index 0..18)
+                std::array<uint8_t, 3> pad{};  // +0x01..+0x03 unused padding
+                glm::vec3 position{0.0f, 0.0f, 0.0f};  // +0x04..+0x0f
+                glm::vec3 rotation{0.0f, 0.0f, 0.0f};  // +0x10..+0x1b (Euler rad)
+            };
+            std::vector<RagdollElement> ragdollElements;
             // XLOD 12 B: three f32 (42,981 REFR + 1 ACHR).
             bool hasLod = false;
             glm::vec3 lod{0.0f, 0.0f, 0.0f};
@@ -1324,14 +1338,24 @@ struct ReferenceData {
             // CELL records.
             bool hasXpci = false;
             uint32_t xpciFormID = 0;
-            // XMRC / XHRS 4 B (ACHR only, 101 / 35). Values do not resolve to
-            // any record FormID in Oblivion.esm; kept raw.
+            // XMRC / XHRS 4 B (ACHR only, 101 / 35). v931: stored as FormID in
+            // ExtraData 0x44 / 0x58; kept in raw fields for now.
             bool hasXmrc = false;
             uint32_t xmrcValue = 0;
             bool hasXhrs = false;
             uint32_t xhrsValue = 0;
         };
         std::unique_ptr<Extra> extra;
+
+        // Effective disabled state (record header flag bit 0x800 after
+        // applying the XESP parent chain; v943). Refs without XESP use their
+        // own record flag.
+        bool isEffectivelyDisabled() const {
+            if (extra && extra->enableStateResolved)
+                return extra->enableStateDisabled;
+            return (flags & 0x800u) != 0;
+        }
+        bool isEnabled() const { return !isEffectivelyDisabled(); }
         };
 
 /// Terrain data from a LAND record. Oblivion (TES4) LAND is a 33x33 grid, not
@@ -2004,6 +2028,12 @@ public:
         // formID->name lookups owned by other files.
         size_t resolveClassReferences(
             const std::unordered_map<uint32_t, std::string>* external = nullptr);
+
+        // #291 (v943): resolve XESP enable-parent chains over all references.
+        // Effective disabled state = parent record flag bit 11 (0x800) XOR
+        // (XESP flags byte bit0 oppositeState). Runs automatically at the end
+        // of parseFromMemory();
+        void resolveReferenceEnableStates();
 
         // #210: post-load pass. Fills maleHairCount / femaleHairCount /
         // eyeCount on every RACE from its HNAM / ENAM lists, keeping only the

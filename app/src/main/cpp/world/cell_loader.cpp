@@ -90,6 +90,7 @@ void CellLoader::populateCellFromESM(std::shared_ptr<Cell> cell,
     for (const auto& ref : refs) {
         // Only process references belonging to this cell
         if (ref.cellFormID != cell->cellId) continue;
+        if (!ref.isEnabled()) continue;  // XESP / initially disabled (v943)
 
         // Resolve the base object type from baseFormID
         bool isStatic = true;

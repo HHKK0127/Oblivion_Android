@@ -3999,6 +3999,8 @@ void Renderer::ensureScenarioBuilt() {
                 else { ++skippedForeignRefs; }
                 continue;
             }
+            // XESP / initially-disabled refs are not placed while disabled (v943).
+            if (!ref.isEnabled()) continue;
 
             // The ESM stores positions Z-up (X = east, Y = north, Z = height);
             // the engine renders Y-up, so the height axis is swapped here.
@@ -6973,6 +6975,7 @@ size_t Renderer::registerEsmDoors() {
     size_t unresolvedCell = 0;
     for (const auto& ref : refs) {
         if (ref.refType != 0) continue;
+        if (!ref.isEnabled()) continue;  // XESP / initially disabled (v943)
         if (!esmMgr.findDoor(ref.baseFormID)) continue;
         ++doorRefs;
 
@@ -7131,6 +7134,7 @@ size_t Renderer::ensureInteriorActorsPlaced() {
     for (const auto& ref : refs) {
         if (ref.cellFormID != cell->tesFormID) continue;
         if (ref.refType == 0) continue;  // skip object REFRs
+        if (!ref.isEnabled()) continue;  // XESP / initially disabled (v943)
 
         // Interior positions are Z-up cell-relative. Swap Y/Z for engine Y-up.
         const glm::vec3 pos(ref.position.x, ref.position.z, ref.position.y);

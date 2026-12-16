@@ -63,6 +63,11 @@ bool ObjectPlacer::placeReference(std::shared_ptr<Cell> cell,
                                    const oblivion::ReferenceData& ref,
                                    const oblivion::ESMManager& esmMgr) {
     if (!cell) return false;
+    // XESP / initially-disabled refs are not placed while disabled (v943).
+    if (!ref.isEnabled()) {
+        stats.skipped++;
+        return false;
+    }
 
     // Resolve object type
     ObjectType type = resolveObjectType(ref.baseFormID, esmMgr);

@@ -9,6 +9,7 @@
 #include "../assets/esm_reader.h"
 
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -2239,6 +2240,61 @@ bool EsmLayoutTests::runAllTests() {
                ragdollCrea->extra->hasRagdoll &&
                ragdollCrea->extra->ragdollData.size() == 476,
                ragdoll ? std::to_string(ragdoll->extra->ragdollData.size()) : "missing");
+        record("XRGD 28B elements decoded (18 / 17)",
+               ragdoll && ragdoll->extra &&
+               ragdoll->extra->ragdollElements.size() == 18 &&
+               ragdollCrea && ragdollCrea->extra &&
+               ragdollCrea->extra->ragdollElements.size() == 17,
+               ragdoll ? std::to_string(ragdoll->extra->ragdollElements.size()) : "missing");
+        if (ragdoll && ragdoll->extra &&
+            !ragdoll->extra->ragdollElements.empty()) {
+            const auto& e = ragdoll->extra->ragdollElements.front();
+            record("XRGD element0 partIndex 0..18 and finite vec3",
+                   e.partIndex <= 18 && std::isfinite(e.position.x) &&
+                       std::isfinite(e.rotation.x));
+        }
+        // XESP v943: 9661 refs; bit0 (oppositeState) count 1625; the parent
+        // chain resolves every child; representative opposite-flag child
+        // 0x0009FD74 (REFR) must equal parent 0x000981D0 disabled XOR 1.
+        {
+            size_t xespCount = 0, opposite = 0, resolved = 0, unresolved = 0;
+            const ReferenceData* eulerChild = nullptr;
+            const ReferenceData* eulerParent = nullptr;
+            const ReferenceData* plainChild = nullptr;
+            const ReferenceData* plainParent = nullptr;
+            for (const auto& r : refs) {
+                if (r.extra && r.extra->hasEnableParent) {
+                    ++xespCount;
+                    if (r.extra->enableParentFlags & 1u) ++opposite;
+                    if (r.extra->enableStateResolved) ++resolved;
+                    else ++unresolved;
+                }
+                if (r.formID == 0x0009FD74) eulerChild = &r;
+                if (r.formID == 0x0005E496) plainChild = &r;
+            }
+            for (const auto& r : refs) {
+                if (r.formID == 0x000981D0) eulerParent = &r;
+                if (r.formID == 0x0005E49C) plainParent = &r;
+            }
+            record("XESP 9661 refs / opposite 1625 / all resolved",
+                   xespCount == 9661 && opposite == 1625 &&
+                       resolved == 9661 && unresolved == 0,
+                   std::to_string(xespCount) + "/" + std::to_string(opposite) +
+                       "/" + std::to_string(resolved));
+            if (eulerChild && eulerParent) {
+                const bool parentDisabled =
+                    (eulerParent->flags & 0x800u) != 0;
+                record("XESP 0x9FD74 = parent 0x981D0 bit11 XOR opposite(1)",
+                       eulerChild->isEffectivelyDisabled() ==
+                           (parentDisabled ^ true));
+            }
+            if (plainChild && plainParent) {
+                const bool parentDisabled =
+                    (plainParent->flags & 0x800u) != 0;
+                record("XESP 0x5E496 = parent 0x5E49C bit11 XOR opposite(0)",
+                       plainChild->isEffectivelyDisabled() == parentDisabled);
+            }
+        }
 
         const auto& packs = esm.getPackages();
         size_t ctda = 0, ctdt = 0, parsedConds = 0;

@@ -4,6 +4,7 @@
 #include <cctype>
 #include <fstream>
 #include <sstream>
+#include <unordered_set>
 #include <cstring>
 #include <cmath>
 #include <limits>
@@ -1211,6 +1212,21 @@ static void decodeReferenceExtras(const ESMRecord& rec, ReferenceData& ref) {
             auto& ex = ensureExtra();
             ex.hasRagdoll = true;
             ex.ragdollData = sub.data;
+            ex.ragdollElements.clear();
+            if (sub.size() % 28 == 0) {
+                ex.ragdollElements.reserve(sub.size() / 28);
+                for (size_t off = 0; off + 28 <= sub.size(); off += 28) {
+                    const uint8_t* d = sub.data.data() + off;
+                    ReferenceData::Extra::RagdollElement e;
+                    e.partIndex = d[0];
+                    e.pad = {d[1], d[2], d[3]};
+                    e.position = {readF32(d + 4), readF32(d + 8),
+                                  readF32(d + 12)};
+                    e.rotation = {readF32(d + 16), readF32(d + 20),
+                                  readF32(d + 24)};
+                    ex.ragdollElements.push_back(e);
+                }
+            }
         } else if (std::memcmp(sub.tag, "XLOD", 4) == 0 && sub.size() >= 12) {
             auto& ex = ensureExtra();
             ex.hasLod = true;
@@ -1257,6 +1273,10 @@ void ESMFile::decodeReference(const ESMRecord& rec) {
     if (xsca && xsca->size() >= 4) {
         ref.scale = readF32(xsca->data.data());
     }
+
+    // Record header flags: bit 11 (0x800) is the initially-disabled flag used
+    // by the XESP enable-parent chain (v943).
+    ref.flags = static_cast<uint16_t>(rec.flags & 0xffffu);
 
     // Owning cell formID from the enclosing cell-children GRUP label. Needed to
     // tell exterior references (absolute world position) from interior ones
@@ -1313,6 +1333,8 @@ void ESMFile::decodeActorReference(const ESMRecord& rec, uint8_t refType) {
     } else {
         m_creatureReferenceCount++;
     }
+
+    ref.flags = static_cast<uint16_t>(rec.flags & 0xffffu);
 
     // Owning cell formID (see decodeReference): distinguishes exterior references
     // from interior ones.
@@ -3871,8 +3893,64 @@ bool ESMFile::parseFromMemory(const std::string& name, const uint8_t* data, size
     resolveMagicReferences();
     resolveAIPackageReferences();
     resolveClassReferences();
+    resolveReferenceEnableStates();
 
     return true;
+}
+
+void ESMFile::resolveReferenceEnableStates() {
+    // Collect only XESP parent targets so the lookup map stays tiny (~10k)
+    // instead of indexing all ~1M references.
+    std::unordered_set<uint32_t> parentIDs;
+    for (const auto& ref : m_references) {
+        if (ref.extra && ref.extra->hasEnableParent &&
+            ref.extra->enableParentFormID != 0) {
+            parentIDs.insert(ref.extra->enableParentFormID);
+        }
+    }
+    if (parentIDs.empty()) return;
+
+    std::unordered_map<uint32_t, ReferenceData*> byForm;
+    byForm.reserve(parentIDs.size() * 2);
+    for (auto& ref : m_references) {
+        if (ref.formID != 0 && parentIDs.count(ref.formID)) {
+            byForm.emplace(ref.formID, &ref);
+        }
+    }
+
+    std::unordered_map<uint32_t, bool> memo;
+    memo.reserve(parentIDs.size() * 2);
+    std::unordered_set<uint32_t> visiting;
+    std::function<bool(ReferenceData*)> calc = [&](ReferenceData* ref) -> bool {
+        if (!ref) return false;
+        auto memoIt = memo.find(ref->formID);
+        if (memoIt != memo.end()) return memoIt->second;
+        bool disabled = (ref->flags & 0x800u) != 0;
+        if (ref->extra && ref->extra->hasEnableParent &&
+            ref->extra->enableParentFormID != 0 &&
+            visiting.find(ref->formID) == visiting.end()) {
+            auto pit = byForm.find(ref->extra->enableParentFormID);
+            if (pit != byForm.end()) {
+                visiting.insert(ref->formID);
+                const bool parentDisabled = calc(pit->second);
+                visiting.erase(ref->formID);
+                disabled = parentDisabled ^
+                           ((ref->extra->enableParentFlags & 1u) != 0);
+            }
+        }
+        if (ref->extra) {
+            ref->extra->enableStateResolved = true;
+            ref->extra->enableStateDisabled = disabled;
+        }
+        memo.emplace(ref->formID, disabled);
+        return disabled;
+    };
+
+    for (auto& ref : m_references) {
+        if (ref.extra && ref.extra->hasEnableParent) {
+            calc(&ref);
+        }
+    }
 }
 
 ESMFile::VerificationResult ESMFile::verify() const {
