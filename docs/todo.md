@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 8df62548380b8d3e5f3cf8e966bddeba0ca671c6 -->
+<!-- hash: 19fc104ca2070644813daa3ac6ffe7388aa618f4 -->
 
 ## todo
 
@@ -126,11 +126,10 @@
 - [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
 - [ ] `      #284` 【ESM・バックログ】レコード未実装フィールドの棚卸し（docs/evidence/esm_diff/INDEX.md 参照）
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
-- [ ] `      #285` 【作製・中】ESM の QUST / INFO パーサの二重実装を一本化する
-  > 2026-12-16 時点の状況: - QUST: app/src/main/cpp/quest/quest_record.cpp の QuestRecordParser::parse と app/src/main/cpp/assets/esm_reader.cpp の ESMFile::decodeQuest の二重実装。今回の修正で QSTA flags/conditions と quest-level CTDA は揃えたが、今後またドリフトする。 - INFO: app/src/main/cpp/assets/esm_reader.cpp の decodeInfoRecord と app/src/main/cpp/dialogue/dialogue_record.cpp の別パーサ。今回 InfoData の DATA Type/NextSpeaker/Flags と TRDT u32/s32 を修正したが、dialogue_record.cpp 側は未確認。 受入: 一本化、または実 ESM 条件付きで両実装が同一レコードで同値（stage/conditions/targets/INFO DATA/TRDT）を返す pin テストを入れる。
 - [ ] `      #286` 【作製】RACE 体部 INDX 285 件の保持と biped スロット対応
   > 2026-12-16 起票根拠 Lane Q v925 / Lane N v923: - RACE 15 件 × INDX 19 = 285（各 4B、値は 0..8 head 9 個 + male body 0..4 5 個 + female body 0..4 5 個）。全 15 件無圧縮、INDX 値の重複なし。 - head INDX 0..8 のファイル名帰属 [部分確定]: 0 Head, 1/2 Ears, 3 Mouth, 4/5 TeethLower/Upper, 6 Tongue, 7/8 EyeLeft/Right。 - body INDX 0..4 の ICON 帰属 [部分確定]: 0 UpperBody, 1 Leg, 2 Hand, 3 Foot, 4 Tail（Khajiit/Argonian のみ body MODL 非空、MODL は KhajiitTail.NIF / Tail.NIF）。 - 現行 decodeRace は INDX を保持せず、MNAM/FNAM を male/female モデルパスとして読む既知差あり（実データ MNAM/FNAM は 0B マーカー）。RACE body MODL 非空判定で beast/GMST 骨格を選ぶ前提で、285 件を race/gender/slot 付きで保持し、biped スロット（head/body と装備 BMDT の対応）へ写像する。biped の global slot 番号対応は実装時に UESP/EXE で確定。
 - [ ] `      #287` 【修正】SettingsManagerTests のスクラッチを毎回作り直す（tmp/host_tests 非依存）
+  > 2026-12-16: scratchRoot() を OS temp の per-run 一意ディレクトリに変更し終了時に削除（commit 71f70781）。host_hermetic2 で SettingsManagerTests PASS、別レーン完了後の host_hermetic3 で ALL GREEN。
 
 ## blocked
 
@@ -214,6 +213,8 @@
   > 【2026-12-15 6 レコード実 ESM 実測・実装 完了】 - 証拠: docs/evidence/esm_diff/{AMMO,KEYM,SLGM,SGST,ENCH,MGEF}.md と probe_batch2.py。EsmLayoutTests 206/206、HOST RUNNER ALL GREEN。 - 1 レコード 1 コミット: 0394d931(AMMO), e55d19d1(KEYM), 6b65ac3f(SLGM), dab661a7(SGST), 7057c23c(ENCH), 918ccc00(MGEF), f4e5d315(probe)。push 済み。 - 実バグ: SGST DATA は Uses u8@0 / Value u32@1 / Weight f32@5（旧コードは Value を @0 から読み Uses が混入）。MGEF DATA は Flags u32@0 が正で、旧コードは @16 (Resist) を Flags として読んでいた。ENCH ENIT flags は u8@12（@13..15 は 0xCD 等のゴミで旧 u32 読みが汚染）。 - 追加実装: AMMO flag u8 読み + ANAM u16、KEYM SCRI、SLGM readU32 統一、SGST uses、ENCH SCIT 40 件 (4/12/16B) と flags u8、MGEF 36/64B 全必須・任意フィールド + ESCE counterEffects。 - 実データ判別不能/記録のみ: KEYM Value の符号 (s32 vs dword、全件 0)、SGST の SCIT/SCRI は実コーパス 0 件、ENCH FULL は 40/40 が SCIT 直後（トップレベル FULL は 0 件、fullName は現行維持）、MGEF assoc@8 の actorValue/FormID 判別は av<=200 の既存規則維持（wbMGEFFAssocItemDecider 境界は未検証）。
 - [x] `      #283` 【修正・中】RACE/NPC_ のレイアウトを xEdit/実 ESM に合わせる（RACE は 1 フィールドずつ・NPC_ class 検証込み）
   > 【2026-12-15 RACE フィールド追加 + NPC_ class 検証】 - 先に docs/evidence/esm_diff/RACE.md へ現行 RACE デコードの全フィールド一覧・消費箇所 grep・実 ESM 15 件の実測を記録。 - RACE は 1 フィールドずつ追加（既存フィールドの意味は不変・消費箇所なし）: VNAM 4ee6e490, DNAM 7bceac77, CNAM 6b6e1b12, PNAM 90a7e383, UNAM b686913d, maleHeight 4806e9d3, femaleHeight 457baadf, maleWeight 877e2244, femaleWeight ec323cc3。 - MNAM/FNAM は実体 0B マーカーで現行は先頭 MODL 2 個へ fallback。npc_manager の NPC メッシュ解決に影響するため変更保留（実機 #003 とまとめる）。XNAM/FaceGen blobs/body part 構造/SNAM は未実装として記録。 - NPC_ class 検証: docs/evidence/esm_diff/NPC_class.md。実 ESM NPC_ 2482 件（全件圧縮 0x40000）、CNAM 全件 4B FormID、unique 106 種すべて CLAS に存在、resolveClassReferences 2482/2482 解決。0x00096765 -> 0x00081E0B / className='Knight of Order' を pin（07ca35cb）。 - 検証: EsmLayoutTests 229/229、RaceDecodeTests 35/35、HOST RUNNER ALL GREEN。push 済み。
+- [x] `      #285` 【作製・中】ESM の QUST / INFO パーサの二重実装を一本化する
+  > 2026-12-16 時点の状況: - QUST: app/src/main/cpp/quest/quest_record.cpp の QuestRecordParser::parse と app/src/main/cpp/assets/esm_reader.cpp の ESMFile::decodeQuest の二重実装。今回の修正で QSTA flags/conditions と quest-level CTDA は揃えたが、今後またドリフトする。 - INFO: app/src/main/cpp/assets/esm_reader.cpp の decodeInfoRecord と app/src/main/cpp/dialogue/dialogue_record.cpp の別パーサ。今回 InfoData の DATA Type/NextSpeaker/Flags と TRDT u32/s32 を修正したが、dialogue_record.cpp 側は未確認。 受入: 一本化、または実 ESM 条件付きで両実装が同一レコードで同値（stage/conditions/targets/INFO DATA/TRDT）を返す pin テストを入れる。
 
 ## archived
 

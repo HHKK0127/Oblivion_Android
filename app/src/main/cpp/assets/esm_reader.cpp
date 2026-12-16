@@ -2168,35 +2168,89 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
     race.fullName = rec.getString("FULL");
     race.description = rec.getString("DESC");
 
-    // RACE records do NOT carry a single body mesh. The MNAM/FNAM subrecords
-    // always exist but have len=0 in the real Oblivion ESM, so they never
-    // resolve to a file. The body/face parts are stored as INDX+MODL+MODB+ICON
-    // groups; the first MODL (the head mesh, e.g. "Characters\Imperial\
-    // HeadHuman.nif") is the most useful model path for a fallback mesh.
-    // Fall back to the first MODL when MNAM/FNAM are empty.
-    race.maleModelPath = rec.getString("MNAM");
-    auto* fnam = rec.findSubRecord("FNAM");
-    if (fnam) {
-        race.femaleModelPath = std::string(reinterpret_cast<const char*>(fnam->data.data()), fnam->data.size());
-    }
-    if (race.maleModelPath.empty() || race.femaleModelPath.empty()) {
-        for (const auto& sub : rec.subRecords) {
-            if (std::memcmp(sub.tag, "MODL", 4) != 0 || sub.data.empty()) {
-                continue;
-            }
-            // MODL data is a null-terminated string
+    // RACE face/body parts: NAM0 head[9] -> NAM1 -> MNAM male body[5] ->
+    // FNAM female body[5]. MNAM/FNAM are 0-byte section markers (never model
+    // paths). Each part is INDX + MODL + MODB + ICON (head and body MODL may
+    // appear once before the INDX list in a body section). Head INDX 0..8
+    // index FaceGen parts; body INDX 0..4 index global biped slots
+    // {2,3,4,5,15}. The body MODL is the only one stored per sex; its
+    // non-emptiness is the original's beast test (FUN_0052bdb0).
+    {
+        auto subZString = [](const SubRecord& sub) {
             size_t len = 0;
-            while (len < sub.data.size() && sub.data[len] != 0) {
-                ++len;
-            }
-            if (len == 0) {
-                continue;
-            }
-            const std::string part(reinterpret_cast<const char*>(sub.data.data()), len);
-            if (race.maleModelPath.empty()) {
-                race.maleModelPath = part;
-            } else if (race.femaleModelPath.empty()) {
-                race.femaleModelPath = part;
+            while (len < sub.data.size() && sub.data[len] != 0) ++len;
+            return std::string(reinterpret_cast<const char*>(sub.data.data()), len);
+        };
+        enum class Section { None, Head, MaleBody, FemaleBody };
+        Section section = Section::None;
+        int currentSlot = -1;
+        for (const auto& sub : rec.subRecords) {
+            if (std::memcmp(sub.tag, "NAM0", 4) == 0) {
+                section = Section::Head;
+                currentSlot = -1;
+            } else if (std::memcmp(sub.tag, "NAM1", 4) == 0) {
+                section = Section::None;
+                currentSlot = -1;
+            } else if (std::memcmp(sub.tag, "MNAM", 4) == 0) {
+                section = Section::MaleBody;
+                currentSlot = -1;
+            } else if (std::memcmp(sub.tag, "FNAM", 4) == 0) {
+                section = Section::FemaleBody;
+                currentSlot = -1;
+            } else if (std::memcmp(sub.tag, "INDX", 4) == 0 && sub.size() >= 4 &&
+                       section != Section::None) {
+                const uint32_t idx = readU32(sub.data.data());
+                currentSlot = -1;
+                if (section == Section::Head && idx < RaceData::kHeadPartCount) {
+                    currentSlot = static_cast<int>(idx);
+                    auto& part = race.headParts[idx];
+                    part.indx = idx;
+                    part.present = true;
+                } else if (section == Section::MaleBody && idx < RaceData::kBodyPartCount) {
+                    currentSlot = static_cast<int>(idx);
+                    auto& part = race.maleBodyParts[idx];
+                    part.indx = idx;
+                    part.present = true;
+                } else if (section == Section::FemaleBody && idx < RaceData::kBodyPartCount) {
+                    currentSlot = static_cast<int>(idx);
+                    auto& part = race.femaleBodyParts[idx];
+                    part.indx = idx;
+                    part.present = true;
+                }
+            } else if (std::memcmp(sub.tag, "MODL", 4) == 0 &&
+                       section != Section::None) {
+                const std::string path = subZString(sub);
+                if (path.empty()) continue;
+                if (section == Section::Head) {
+                    if (currentSlot >= 0) race.headParts[currentSlot].modelPath = path;
+                } else if (section == Section::MaleBody) {
+                    if (currentSlot >= 0) race.maleBodyParts[currentSlot].modelPath = path;
+                    else race.maleModelPath = path;
+                } else if (section == Section::FemaleBody) {
+                    if (currentSlot >= 0) race.femaleBodyParts[currentSlot].modelPath = path;
+                    else race.femaleModelPath = path;
+                }
+            } else if (std::memcmp(sub.tag, "ICON", 4) == 0 &&
+                       section != Section::None && currentSlot >= 0) {
+                const std::string path = subZString(sub);
+                if (path.empty()) continue;
+                if (section == Section::Head) {
+                    race.headParts[currentSlot].iconPath = path;
+                } else if (section == Section::MaleBody) {
+                    race.maleBodyParts[currentSlot].iconPath = path;
+                } else if (section == Section::FemaleBody) {
+                    race.femaleBodyParts[currentSlot].iconPath = path;
+                }
+            } else if (std::memcmp(sub.tag, "MODB", 4) == 0 &&
+                       section != Section::None && currentSlot >= 0 && sub.size() >= 4) {
+                const float radius = readF32(sub.data.data());
+                if (section == Section::Head) {
+                    race.headParts[currentSlot].boundRadius = radius;
+                } else if (section == Section::MaleBody) {
+                    race.maleBodyParts[currentSlot].boundRadius = radius;
+                } else if (section == Section::FemaleBody) {
+                    race.femaleBodyParts[currentSlot].boundRadius = radius;
+                }
             }
         }
     }

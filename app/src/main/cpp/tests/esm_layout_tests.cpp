@@ -968,6 +968,7 @@ bool EsmLayoutTests::runAllTests() {
         const RaceData* breton = nullptr;
         const RaceData* woodElf = nullptr;
         const RaceData* argonian = nullptr;
+        const RaceData* khajiit = nullptr;
         int playable = 0, voiced = 0;
         for (const auto& cand : esm.getRaces()) {
             if (cand.flags & 1u) playable++;
@@ -976,6 +977,7 @@ bool EsmLayoutTests::runAllTests() {
             if (cand.formID == 0x000224FC) breton = &cand;
             if (cand.formID == 0x000223C8) woodElf = &cand;
             if (cand.formID == 0x00023FE9) argonian = &cand;
+            if (cand.formID == 0x000223C7) khajiit = &cand;
         }
         record("RACE playable 10", playable == 10, std::to_string(playable));
         record("RACE VNAM on 5 records", voiced == 5, std::to_string(voiced));
@@ -1030,6 +1032,63 @@ bool EsmLayoutTests::runAllTests() {
             record("RACE Argonian maleWeight",
                    argonian->maleWeight > 1.049f && argonian->maleWeight < 1.051f,
                    std::to_string(argonian->maleWeight));
+        }
+
+        // #286: 19 INDX parts (9 head + 5 male body + 5 female body), MNAM/FNAM
+        // are 0-byte markers, beast = body MODL nonempty (Khajiit/Argonian).
+        auto countParts = [](const RaceData& r) {
+            int n = 0;
+            for (const auto& p : r.headParts) if (p.present) ++n;
+            for (const auto& p : r.maleBodyParts) if (p.present) ++n;
+            for (const auto& p : r.femaleBodyParts) if (p.present) ++n;
+            return n;
+        };
+        auto bodyTailFilled = [](const RaceData& r) {
+            return r.maleBodyParts[4].present && r.femaleBodyParts[4].present &&
+                   r.maleBodyParts[4].indx == 4 && r.femaleBodyParts[4].indx == 4 &&
+                   !r.maleBodyParts[4].iconPath.empty() &&
+                   !r.femaleBodyParts[4].iconPath.empty();
+        };
+        record("RACE 0x000223C7 Khajiit found", khajiit != nullptr);
+        if (khajiit) {
+            record("RACE Khajiit 19 INDX parts",
+                   countParts(*khajiit) == 19 &&
+                       khajiit->headParts[0].indx == 0 &&
+                       khajiit->headParts[8].indx == 8 &&
+                       khajiit->maleBodyParts[0].indx == 0 &&
+                       khajiit->maleBodyParts[4].indx == 4,
+                   std::to_string(countParts(*khajiit)));
+            record("RACE Khajiit tail slot",
+                   bodyTailFilled(*khajiit) &&
+                       khajiit->maleBodyParts[4].iconPath ==
+                           "Characters\\Khajiit\\Female\\tail.dds" &&
+                       khajiit->femaleBodyParts[4].iconPath ==
+                           "Characters\\Khajiit\\Female\\tail.dds",
+                   khajiit->maleBodyParts[4].iconPath);
+            record("RACE Khajiit head/beast body MODL",
+                   khajiit->headParts[0].modelPath ==
+                       "Characters\\Khajiit\\HeadKhajiit.NIF" &&
+                       khajiit->isBeast() &&
+                       khajiit->maleModelPath == "Characters\\Khajiit\\KhajiitTail.NIF" &&
+                       khajiit->femaleModelPath == "Characters\\Khajiit\\KhajiitTail.NIF",
+                   khajiit->maleModelPath);
+        }
+        if (argonian) {
+            record("RACE Argonian 19 INDX parts + tail",
+                   countParts(*argonian) == 19 && bodyTailFilled(*argonian) &&
+                       argonian->isBeast() &&
+                       argonian->maleModelPath == "Characters\\Argonian\\Tail.NIF" &&
+                       argonian->femaleModelPath == "Characters\\Argonian\\Tail.NIF",
+                   argonian->maleModelPath);
+        }
+        if (imperial) {
+            record("RACE Imperial 19 INDX parts no beast body",
+                   countParts(*imperial) == 19 && !imperial->isBeast() &&
+                       imperial->maleModelPath.empty() &&
+                       imperial->femaleModelPath.empty() &&
+                       imperial->headParts[0].modelPath ==
+                           "Characters\\Imperial\\HeadHuman.nif",
+                   imperial->headParts[0].modelPath);
         }
     }
 

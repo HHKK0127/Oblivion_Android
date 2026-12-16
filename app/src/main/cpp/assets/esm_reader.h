@@ -1086,9 +1086,41 @@ struct RaceData {
     float femaleHeight = 1.0f;
     float maleWeight = 1.0f;
     float femaleWeight = 1.0f;
-    // Body data
+    // Body / face part arrays (RACE INDX+MODL+MODB+ICON). The EXE keeps them
+    // as head[9] plus body[2][5], indexed directly by the INDX value (v926);
+    // there is no 19-entry name table. Head names are the FaceGen node names
+    // FaceGenFace/Ears/Ears/Mouth/TeethLower/TeethUpper/Tongue/EyeLeft/Right
+    // (0xb10ca8); body local 0..4 map to global biped slots {2,3,4,5,15}
+    // (UpperBody, LowerBody, Hand, Foot, Tail; BMDT bits 0x04,0x08,0x10,0x20,0x8000).
+    struct BodyPart {
+        uint32_t indx = 0;          // raw INDX value (head 0..8, body 0..4)
+        bool present = false;       // an INDX subrecord claimed this slot
+        float boundRadius = 0.0f;   // MODB (4 B float)
+        std::string modelPath;      // MODL zstring
+        std::string iconPath;       // ICON zstring
+    };
+    static constexpr size_t kHeadPartCount = 9;
+    static constexpr size_t kBodyPartCount = 5;
+    inline static constexpr const char* kHeadPartNames[kHeadPartCount] = {
+        "FaceGenFace", "FaceGenEars", "FaceGenEars", "FaceGenMouth",
+        "FaceGenTeethLower", "FaceGenTeethUpper", "FaceGenTongue",
+        "FaceGenEyeLeft", "FaceGenEyeRight"};
+    inline static constexpr const char* kBodyPartNames[kBodyPartCount] = {
+        "UpperBody", "LowerBody", "Hand", "Foot", "Tail"};
+    inline static constexpr uint8_t kBodyGlobalBipedSlot[kBodyPartCount] = {2, 3, 4, 5, 15};
+    inline static constexpr uint16_t kBodyBipedBit[kBodyPartCount] = {
+        0x0004, 0x0008, 0x0010, 0x0020, 0x8000};
+    std::array<BodyPart, kHeadPartCount> headParts{};
+    std::array<BodyPart, kBodyPartCount> maleBodyParts{};
+    std::array<BodyPart, kBodyPartCount> femaleBodyParts{};
+    // Body data: MODL of the male/female body section (after MNAM/FNAM).
+    // MNAM/FNAM themselves are 0-byte section markers, not model paths.
+    // Vanilla only Khajiit (KhajiitTail.NIF) and Argonian (Tail.NIF) are
+    // nonempty, so the original's FUN_0052bdb0 derives "beast" from these
+    // body MODL strings (no DATA flag bit).
     std::string maleModelPath;
     std::string femaleModelPath;
+    bool isBeast() const { return !maleModelPath.empty() || !femaleModelPath.empty(); }
     std::vector<uint32_t> spellFormIDs;  // Racial spells (SPLO references)
     uint32_t startingHealth = 0;
     // HNAM / ENAM (RE v638): the race's hair and eye form IDs, each a 4-byte

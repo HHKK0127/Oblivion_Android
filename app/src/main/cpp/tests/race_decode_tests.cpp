@@ -121,7 +121,20 @@ std::vector<uint8_t> buildEsm() {
         putSub(payload, "ATTR", attrPayload(kImperialM, kImperialF));
         putSub(payload, "FULL", stringPayload("Imperial"));
         putSub(payload, "DESC", stringPayload("desc-imperial"));
-        putSub(payload, "MNAM", stringPayload("Characters\\Imperial\\HeadHuman.nif"));
+        // Real MNAM/FNAM are 0-byte section markers, not model paths; the
+        // parts are INDX+MODL+MODB+ICON between NAM0/NAM1 and MNAM/FNAM.
+        putSub(payload, "NAM0", {});
+        putSub(payload, "INDX", u32Payload(0));
+        putSub(payload, "MODL", stringPayload("Characters\\Imperial\\HeadHuman.nif"));
+        putSub(payload, "MODB", u32Payload(0));
+        putSub(payload, "ICON", stringPayload("Characters\\Imperial\\HeadHuman.dds"));
+        putSub(payload, "NAM1", {});
+        putSub(payload, "MNAM", {});
+        putSub(payload, "INDX", u32Payload(0));
+        putSub(payload, "ICON", stringPayload("Characters\\Imperial\\Male\\UpperBodyMale.dds"));
+        putSub(payload, "FNAM", {});
+        putSub(payload, "INDX", u32Payload(0));
+        putSub(payload, "ICON", stringPayload("Characters\\Imperial\\Female\\UpperBodyFemale.dds"));
         putSub(payload, "SPLO", u32Payload(0x00012345));
         putSub(payload, "SPLO", u32Payload(0x00067890));
         putSub(payload, "DATA", dataPayload());
@@ -373,9 +386,24 @@ bool RaceDecodeTests::runAllTests() {
         record("ImperialFullNameAfterAttr", imperial->fullName == "Imperial", imperial->fullName);
         record("ImperialDescAfterAttr", imperial->description == "desc-imperial",
                imperial->description);
-        record("ImperialMnamAfterAttr",
-               imperial->maleModelPath == "Characters\\Imperial\\HeadHuman.nif",
+        record("ImperialMnamEmptyNotModel",
+               imperial->maleModelPath.empty() && !imperial->isBeast(),
                imperial->maleModelPath);
+        record("ImperialHeadPartAfterAttr",
+               imperial->headParts[0].present && imperial->headParts[0].indx == 0 &&
+                   imperial->headParts[0].modelPath ==
+                       "Characters\\Imperial\\HeadHuman.nif" &&
+                   imperial->headParts[0].iconPath ==
+                       "Characters\\Imperial\\HeadHuman.dds",
+               imperial->headParts[0].modelPath);
+        record("ImperialBodyPartsAfterAttr",
+               imperial->maleBodyParts[0].present &&
+                   imperial->maleBodyParts[0].iconPath ==
+                       "Characters\\Imperial\\Male\\UpperBodyMale.dds" &&
+                   imperial->femaleBodyParts[0].present &&
+                   imperial->femaleBodyParts[0].iconPath ==
+                       "Characters\\Imperial\\Female\\UpperBodyFemale.dds",
+               imperial->maleBodyParts[0].iconPath);
         record("ImperialSploAfterAttr",
                imperial->spellFormIDs.size() == 2 &&
                    imperial->spellFormIDs[0] == 0x00012345 &&

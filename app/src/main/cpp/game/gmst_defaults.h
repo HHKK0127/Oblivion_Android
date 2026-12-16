@@ -209,6 +209,9 @@ inline constexpr StringEntry kStringEntries[] = {
     // EXE 0xA63AD0 (v370 §2.2: registrar thunk 0x9F7B1A)
     {"sEnterName", "Enter character name."},
     // EXE 0xA63B00 (v370 §2.2: registrar thunk 0x9F7B30)
+    // Skeleton model paths: exe slot 0x00B38B68 / 0x00B38B70 (v780/v925).
+    {"sNPCModelBeast", "Characters\\_Male\\SkeletonBeast.NIF"},
+    {"sNPCModel", "Characters\\_Male\\Skeleton.NIF"},
 };
 
 inline constexpr std::size_t kStringEntryCount =

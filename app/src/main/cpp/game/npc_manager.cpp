@@ -1,4 +1,5 @@
 #include "npc_manager.h"
+#include "gmst_defaults.h"
 #include "player.h"
 #include "../assets/asset_manager.h"
 #include <algorithm>
@@ -302,16 +303,20 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         if (npcData.raceID != 0 && m_esm) {
             const oblivion::RaceData* race = m_esm->findRace(npcData.raceID);
             if (race) {
-                const std::string& modelPath =
-                    npcData.isFemale ? race->femaleModelPath : race->maleModelPath;
-                if (!modelPath.empty()) {
-                    LOGD("NPC mesh resolved from race 0x%08X (%s): %s",
-                         npcData.raceID, npcData.isFemale ? "female" : "male",
-                         modelPath.c_str());
-                    resolved = modelPath;
+                // Original FUN_0052bdb0: beast = either sex's RACE body MODL
+                // (tail mesh) is nonempty; select GMST sNPCModelBeast /
+                // sNPCModel (0xB38B68/0xB38B70) for the skeleton path. There
+                // is no DATA beast bit (v925/v926).
+                const bool beast = race->isBeast();
+                const char* key = beast ? "sNPCModelBeast" : "sNPCModel";
+                const char* skeleton = oblivion::gmst::getStringLive(key);
+                if (skeleton && skeleton[0] != '\0') {
+                    resolved = skeleton;
+                    LOGD("NPC skeleton resolved from race 0x%08X beast=%d (%s): %s",
+                         npcData.raceID, beast ? 1 : 0, key, skeleton);
                 } else {
-                    LOGW("resolveNpcMeshPath: race 0x%08X found but model path empty (male='%s', female='%s')",
-                         npcData.raceID, race->maleModelPath.c_str(), race->femaleModelPath.c_str());
+                    LOGW("resolveNpcMeshPath: race 0x%08X beast=%d but GMST %s is empty",
+                         npcData.raceID, beast ? 1 : 0, key);
                 }
             } else {
                 LOGW("resolveNpcMeshPath: race 0x%08X not found in race index", npcData.raceID);
