@@ -74,8 +74,12 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
   本ファイルでは「実データでは MNAM/FNAM は空マーカー」と記録のみ。
 - startingHealth: 引き続き 0（V-664-3 の caller 側）。`#016` 段 2 に「体格 4 floats の
   applyRaceToPlayer 適用」と「startingHealth caller 側」をまとめて紐付け済み（2026-12-15）。
-- 未実装のまま記録のみ（消費側未接続）: XNAM faction relations (34 件, 8B)、FaceGen blobs
-  FGGS/FGGA/FGTS (15 件)、body/face part の INDX+MODL+MODB+ICON 構造、SNAM 2B。
+- 2026-12-16 #284: XNAM（34 件 / 9 レース、8B = 対象レース FormID u32 + 関係値 s32;
+  例 Khajiit 0x223C7 自己 +5、DarkElf 0x191C1 に 8 件）を `RaceData::relations` に保持。
+  SNAM 2B（15/15、例 Imperial 0x358E / Khajiit 0x5B54）を `RaceData::snam` に raw 保持
+  （意味は未確立）。FGGS/FGGA/FGTS（200/120/200 B、15/15）は長さ + SHA-1 + 先頭 32 B
+  のみ `FaceGenBlob` に保持（例 Khajiit FGGS sha1 3642a2e2…）。
+- body/face part の INDX+MODL+MODB+ICON 構造は #286 で実装済み（19 部品）。
 
 ## 4. 変更コミット（1 フィールドずつ）
 

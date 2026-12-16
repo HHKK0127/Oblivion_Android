@@ -2247,6 +2247,198 @@ bool EsmLayoutTests::runAllTests() {
                ctdtPack ? std::to_string(ctdtPack->conditions.size()) : "missing");
     }
 
+    // #284 phase 1: FaceGen blobs (hash+prefix), RACE XNAM/SNAM, multi SNAM,
+    // REFR/ACHR extra subrecords (XLOD/XACT/XPCI/XMRC/XHRS).
+    {
+        auto blobHex = [](const oblivion::FaceGenBlob& b) {
+            static const char* kHex = "0123456789abcdef";
+            std::string s;
+            s.reserve(40);
+            for (uint8_t byte : b.sha1) {
+                s.push_back(kHex[byte >> 4]);
+                s.push_back(kHex[byte & 0x0F]);
+            }
+            return s;
+        };
+        const auto& races = esm.getRaces();
+        size_t raceXnamEntries = 0, raceXnamRecords = 0, raceSnam = 0;
+        size_t raceFggs = 0, raceFgga = 0, raceFgts = 0;
+        const RaceData* khajiitR = nullptr;
+        const RaceData* imperialR = nullptr;
+        for (const auto& r : races) {
+            if (!r.relations.empty()) raceXnamRecords++;
+            raceXnamEntries += r.relations.size();
+            if (r.snam != 0) raceSnam++;
+            if (r.faceGenGeometrySymmetric.present) raceFggs++;
+            if (r.faceGenGeometryAsymmetric.present) raceFgga++;
+            if (r.faceGenTextureSymmetric.present) raceFgts++;
+            if (r.formID == 0x000223C7) khajiitR = &r;
+            if (r.formID == 0x00000907) imperialR = &r;
+        }
+        record("RACE XNAM 34 entries on 9 races / SNAM 15",
+               raceXnamEntries == 34 && raceXnamRecords == 9 && raceSnam == 15,
+               std::to_string(raceXnamEntries) + "/" + std::to_string(raceXnamRecords) +
+                   "/" + std::to_string(raceSnam));
+        record("RACE FGGS/FGGA/FGTS on 15 records",
+               raceFggs == 15 && raceFgga == 15 && raceFgts == 15,
+               std::to_string(raceFggs) + "/" + std::to_string(raceFgga) + "/" +
+                   std::to_string(raceFgts));
+        record("RACE 0x000223C7 Khajiit XNAM/SNAM/FaceGen",
+               khajiitR && khajiitR->relations.size() == 1 &&
+                   khajiitR->relations[0].factionFormID == 0x000223C7 &&
+                   khajiitR->relations[0].modifier == 5 &&
+                   khajiitR->snam == 0x5B54 &&
+                   khajiitR->faceGenGeometrySymmetric.length == 200 &&
+                   khajiitR->faceGenGeometryAsymmetric.length == 120 &&
+                   khajiitR->faceGenTextureSymmetric.length == 200 &&
+                   blobHex(khajiitR->faceGenGeometrySymmetric) ==
+                       "3642a2e2821602dc4f7201a3a2da1e0aeb3887f2" &&
+                   khajiitR->faceGenGeometrySymmetric.prefix[0] == 0x79 &&
+                   khajiitR->faceGenGeometrySymmetric.prefix[1] == 0xEB &&
+                   khajiitR->faceGenGeometrySymmetric.prefix[2] == 0x91 &&
+                   khajiitR->faceGenGeometrySymmetric.prefix[3] == 0xBE &&
+                   blobHex(khajiitR->faceGenGeometryAsymmetric) ==
+                       "b110a88a11436b215220486c1081dec2fb0f389a" &&
+                   blobHex(khajiitR->faceGenTextureSymmetric) ==
+                       "c45d01b195decd87a0bf097784fba6734005b8ea",
+               khajiitR ? blobHex(khajiitR->faceGenGeometrySymmetric) : "missing");
+        record("RACE 0x00000907 Imperial SNAM/FGTS",
+               imperialR && imperialR->snam == 0x358E &&
+                   blobHex(imperialR->faceGenTextureSymmetric) ==
+                       "1b6db15106a420b3e274f8de2019d089bc78dbe9" &&
+                   imperialR->faceGenTextureSymmetric.prefix[0] == 0xDE &&
+                   imperialR->faceGenTextureSymmetric.prefix[1] == 0x17 &&
+                   imperialR->faceGenTextureSymmetric.prefix[2] == 0x8B &&
+                   imperialR->faceGenTextureSymmetric.prefix[3] == 0xBF,
+               imperialR ? blobHex(imperialR->faceGenTextureSymmetric) : "missing");
+
+        const auto& npcs = esm.getNPCs();
+        size_t npcSnamEntries = 0, npcSnamRecords = 0;
+        size_t npcFggs = 0, npcFgga = 0, npcFgts = 0;
+        const oblivion::NPCData* knightNpc = nullptr;
+        for (const auto& n : npcs) {
+            npcSnamEntries += n.factions.size();
+            if (!n.factions.empty()) npcSnamRecords++;
+            if (n.faceGenGeometrySymmetric.present) npcFggs++;
+            if (n.faceGenGeometryAsymmetric.present) npcFgga++;
+            if (n.faceGenTextureSymmetric.present) npcFgts++;
+            if (n.formID == 0x00096765) knightNpc = &n;
+        }
+        record("NPC_ SNAM 4594 entries on 2255 records",
+               npcSnamEntries == 4594 && npcSnamRecords == 2255,
+               std::to_string(npcSnamEntries) + "/" + std::to_string(npcSnamRecords));
+        record("NPC_ FGGS/FGGA/FGTS on 2482 records",
+               npcFggs == 2482 && npcFgga == 2482 && npcFgts == 2482,
+               std::to_string(npcFggs) + "/" + std::to_string(npcFgga) + "/" +
+                   std::to_string(npcFgts));
+        record("NPC_ 0x00096765 SNAM list + FaceGen blobs",
+               knightNpc && knightNpc->factions.size() == 2 &&
+                   knightNpc->factionID == 0x000134D4 &&
+                   knightNpc->factions[0].factionFormID == 0x000134D4 &&
+                   knightNpc->factions[0].rank == 0 &&
+                   knightNpc->factions[0].unused[0] == 0x4F &&
+                   knightNpc->factions[0].unused[1] == 0x44 &&
+                   knightNpc->factions[0].unused[2] == 0x42 &&
+                   knightNpc->factions[1].factionFormID == 0x0000AA3C &&
+                   knightNpc->factions[1].rank == 0 &&
+                   knightNpc->faceGenGeometrySymmetric.length == 200 &&
+                   knightNpc->faceGenGeometryAsymmetric.length == 120 &&
+                   knightNpc->faceGenTextureSymmetric.length == 200 &&
+                   blobHex(knightNpc->faceGenGeometrySymmetric) ==
+                       "5da2f59b0a3d275eebc3ebb89013d1614b3c98ef" &&
+                   blobHex(knightNpc->faceGenGeometryAsymmetric) ==
+                       "0d058a6679291b6bcdc6790ad67713dfd119a850" &&
+                   blobHex(knightNpc->faceGenTextureSymmetric) ==
+                       "f490ab3c277b37251b46bbbdb4b5ff2dfc08adf8" &&
+                   knightNpc->faceGenGeometrySymmetric.prefix[0] == 0x3E &&
+                   knightNpc->faceGenGeometrySymmetric.prefix[1] == 0xE0 &&
+                   knightNpc->faceGenTextureSymmetric.prefix[0] == 0x7C &&
+                   knightNpc->faceGenTextureSymmetric.prefix[1] == 0xB1,
+               knightNpc ? std::to_string(knightNpc->factions.size()) : "missing");
+
+        const auto& creatures = esm.getCreatures();
+        size_t creaSnamEntries = 0, creaSnamRecords = 0;
+        const oblivion::CreatureData* uncle = nullptr;
+        for (const auto& c : creatures) {
+            creaSnamEntries += c.factions.size();
+            if (!c.factions.empty()) creaSnamRecords++;
+            if (c.formID == 0x0009661A) uncle = &c;
+        }
+        record("CREA SNAM 1360 entries on 805 records",
+               creaSnamEntries == 1360 && creaSnamRecords == 805,
+               std::to_string(creaSnamEntries) + "/" + std::to_string(creaSnamRecords));
+        record("CREA 0x0009661A SNAM entry",
+               uncle && uncle->factionID == 0x00019F10 &&
+                   uncle->factions.size() == 1 &&
+                   uncle->factions[0].factionFormID == 0x00019F10 &&
+                   uncle->factions[0].rank == 0 &&
+                   uncle->factions[0].unused[0] == 0x49 &&
+                   uncle->factions[0].unused[1] == 0x46 &&
+                   uncle->factions[0].unused[2] == 0x5A,
+               uncle ? std::to_string(uncle->factions.size()) : "missing");
+
+        const auto& refs = esm.getReferences();
+        size_t refrXlod = 0, refrXact = 0, refrXpci = 0;
+        size_t achrXlod = 0, achrXmrc = 0, achrXhrs = 0, achrXpci = 0;
+        const ReferenceData* lodRef = nullptr;
+        const ReferenceData* actRef = nullptr;
+        const ReferenceData* xpciRef = nullptr;
+        const ReferenceData* achrLodRef = nullptr;
+        const ReferenceData* xmrcRef = nullptr;
+        const ReferenceData* xhrsRef = nullptr;
+        for (const auto& r : refs) {
+            if (!r.extra) continue;
+            if (r.refType == 0) {
+                if (r.extra->hasLod) refrXlod++;
+                if (r.extra->hasXact) refrXact++;
+                if (r.extra->hasXpci) refrXpci++;
+            } else if (r.refType == 1) {
+                if (r.extra->hasLod) achrXlod++;
+                if (r.extra->hasXpci) achrXpci++;
+                if (r.extra->hasXmrc) achrXmrc++;
+                if (r.extra->hasXhrs) achrXhrs++;
+            }
+            if (r.formID == 0x000E03B6) lodRef = &r;
+            if (r.formID == 0x000A75E8) actRef = &r;
+            if (r.formID == 0x000281B4) xpciRef = &r;
+            if (r.formID == 0x00017442) achrLodRef = &r;
+            if (r.formID == 0x0002C8D9) xmrcRef = &r;
+            if (r.formID == 0x0000A12C) xhrsRef = &r;
+        }
+        record("REFR XLOD 42981 / XACT 107 / XPCI 17",
+               refrXlod == 42981 && refrXact == 107 && refrXpci == 17,
+               std::to_string(refrXlod) + "/" + std::to_string(refrXact) + "/" +
+                   std::to_string(refrXpci));
+        record("ACHR XLOD 1 / XPCI 7 / XMRC 101 / XHRS 35",
+               achrXlod == 1 && achrXpci == 7 && achrXmrc == 101 && achrXhrs == 35,
+               std::to_string(achrXlod) + "/" + std::to_string(achrXpci) + "/" +
+                   std::to_string(achrXmrc) + "/" + std::to_string(achrXhrs));
+        record("REFR 0x000E03B6 XLOD 3 floats",
+               lodRef && lodRef->extra && lodRef->extra->hasLod &&
+                   lodRef->extra->lod.x > -0.119f && lodRef->extra->lod.x < -0.117f &&
+                   lodRef->extra->lod.y > -0.361f && lodRef->extra->lod.y < -0.358f &&
+                   lodRef->extra->lod.z > 0.925f && lodRef->extra->lod.z < 0.927f,
+               lodRef ? std::to_string(lodRef->extra->lod.z) : "missing");
+        record("ACHR 0x00017442 XLOD 3 floats",
+               achrLodRef && achrLodRef->extra && achrLodRef->extra->hasLod &&
+                   achrLodRef->extra->lod.x > 0.055f && achrLodRef->extra->lod.x < 0.057f &&
+                   achrLodRef->extra->lod.y == 0.0f &&
+                   achrLodRef->extra->lod.z > 0.998f && achrLodRef->extra->lod.z < 1.0f,
+               achrLodRef ? "found" : "missing");
+        record("REFR 0x000A75E8 XACT=13 / 0x000281B4 XPCI=0x894",
+               actRef && actRef->extra && actRef->extra->hasXact &&
+                   actRef->extra->xactValue == 13 &&
+                   xpciRef && xpciRef->extra && xpciRef->extra->hasXpci &&
+                   xpciRef->extra->xpciFormID == 0x00000894,
+               xpciRef && xpciRef->extra ? std::to_string(xpciRef->extra->xpciFormID) : "missing");
+        record("ACHR 0x0002C8D9 XMRC=0x37C30 / 0x0000A12C XHRS=0x3291A",
+               xmrcRef && xmrcRef->extra && xmrcRef->extra->hasXmrc &&
+                   xmrcRef->extra->xmrcValue == 0x00037C30 &&
+                   xhrsRef && xhrsRef->extra && xhrsRef->extra->hasXhrs &&
+                   xhrsRef->extra->xhrsValue == 0x0003291A,
+               xhrsRef && xhrsRef->extra ? std::to_string(xhrsRef->extra->xhrsValue) : "missing");
+    }
+
     const auto t1 = std::chrono::high_resolution_clock::now();
     std::printf("[EsmLayoutTests] finished in %.1f ms\n",
                 std::chrono::duration<float, std::milli>(t1 - t0).count());

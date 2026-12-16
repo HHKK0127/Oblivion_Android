@@ -253,6 +253,24 @@ inline const char* getAIPackageTypeName(uint8_t type) {
     }
 }
 
+// One 8-byte SNAM entry: faction FormID + rank + 3 unassigned bytes. Kept for
+// all entries in order; factionID on NPCData/CreatureData remains the first
+// entry's FormID for existing consumers.
+struct FactionMembership {
+    uint32_t factionFormID = 0;
+    uint8_t rank = 0;
+    std::array<uint8_t, 3> unused{};
+};
+
+// Large FaceGen payloads (FGGS/FGGA/FGTS) are kept as length + SHA-1 + first
+// 32 bytes only; the raw bytes are not interpreted here.
+struct FaceGenBlob {
+    bool present = false;
+    uint32_t length = 0;
+    std::array<uint8_t, 20> sha1{};
+    std::array<uint8_t, 32> prefix{};
+};
+
 struct NPCData {
     uint32_t formID = 0;
     std::string editorID;
@@ -279,7 +297,12 @@ struct NPCData {
     uint16_t barterGold = 0;
     uint16_t calcMin = 0;
     uint16_t calcMax = 0;
-    uint32_t factionID = 0;  // first SNAM FACT FormID (multiple SNAM not stored)
+    uint32_t factionID = 0;  // first SNAM FACT FormID (full list in factions)
+    std::vector<FactionMembership> factions;  // all SNAM entries in record order
+    // FGGS/FGGA/FGTS: 200/120/200 B on all 2482 records; stored hashed.
+    FaceGenBlob faceGenGeometrySymmetric;   // FGGS
+    FaceGenBlob faceGenGeometryAsymmetric;  // FGGA
+    FaceGenBlob faceGenTextureSymmetric;    // FGTS
     uint32_t health = 50;
     uint32_t stamina = 50;
     uint32_t magicka = 50;
@@ -394,7 +417,8 @@ struct CreatureData {
     int8_t teaches = 0;
     uint8_t maxTrainingLevel = 0;
     // References / movement scalars.
-    uint32_t factionID = 0;      // first SNAM FACT FormID
+    uint32_t factionID = 0;      // first SNAM FACT FormID (full list in factions)
+    std::vector<FactionMembership> factions;  // all SNAM entries in record order
     uint32_t scriptFormID = 0;   // SCRI
     uint32_t deathItemFormID = 0;  // INAM
     std::vector<uint32_t> spellFormIDs;  // SPLO
@@ -1149,6 +1173,16 @@ struct RaceData {
     std::string femaleModelPath;
     bool isBeast() const { return !maleModelPath.empty() || !femaleModelPath.empty(); }
     std::vector<uint32_t> spellFormIDs;  // Racial spells (SPLO references)
+    // XNAM (8 B, 34 entries on 9 races): target race FormID + relation
+    // modifier s32 (same shape as FACT relations; seen -10, -5, 0, +5).
+    std::vector<FactionRelation> relations;
+    // SNAM (2 B, 15/15): raw value (e.g. Imperial 0x358E, Khajiit 0x5B54).
+    // No established meaning; kept verbatim.
+    uint16_t snam = 0;
+    // FGGS/FGGA/FGTS (200/120/200 B, 15/15): FaceGen payloads as hash+prefix.
+    FaceGenBlob faceGenGeometrySymmetric;   // FGGS
+    FaceGenBlob faceGenGeometryAsymmetric;  // FGGA
+    FaceGenBlob faceGenTextureSymmetric;    // FGTS
     uint32_t startingHealth = 0;
     // HNAM / ENAM (RE v638): the race's hair and eye form IDs, each a 4-byte
     // array. Kept for #211, which applies the selected hair/eye to the actor.
@@ -1256,6 +1290,22 @@ struct ReferenceData {
             // XRGD ragdoll data (ACHR/ACRE, variable length, kept raw).
             bool hasRagdoll = false;
             std::vector<uint8_t> ragdollData;
+            // XLOD 12 B: three f32 (42,981 REFR + 1 ACHR).
+            bool hasLod = false;
+            glm::vec3 lod{0.0f, 0.0f, 0.0f};
+            // XACT 4 B: raw value; shipped data is 13 (106x) or 5 (1x).
+            bool hasXact = false;
+            uint32_t xactValue = 0;
+            // XPCI 4 B: FormID; all 24 occurrences (17 REFR + 7 ACHR) point to
+            // CELL records.
+            bool hasXpci = false;
+            uint32_t xpciFormID = 0;
+            // XMRC / XHRS 4 B (ACHR only, 101 / 35). Values do not resolve to
+            // any record FormID in Oblivion.esm; kept raw.
+            bool hasXmrc = false;
+            uint32_t xmrcValue = 0;
+            bool hasXhrs = false;
+            uint32_t xhrsValue = 0;
         };
         std::unique_ptr<Extra> extra;
         };

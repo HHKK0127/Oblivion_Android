@@ -34,9 +34,9 @@ SLGM    | DATA 8B, SOUL, SLCP, SCRI, ICON                  | -                  
 SGST    | DATA 9B (uses/value/weight), EFID/EFIT, ICON     | SCIT/SCRI (実コーパス 0 件)                              | -                                | -          | SGST.md
 ENCH    | ENIT flags u8/type/value, SCIT 40 件             | -                                                        | -                                | -          | ENCH.md
 MGEF    | DATA 36B/64B (flags@0 修正), ESCE, 任意 7 フィールド | -                                                        | assoc@8 の av<=200 境界 (RE #282) | -          | MGEF.md
-RACE    | DATA boosts/flags/体格4floats, ATTR, SPLO/HNAM/ENAM, VNAM/DNAM/CNAM/PNAM/UNAM | XNAM faction (34件 8B), FaceGen blobs FGGS/FGGA/FGTS, INDX+MODL+MODB+ICON body/face part, SNAM 2B, MNAM/FNAM fallback 保留, startingHealth (#016 段2) | PNAM/UNAM required 欠落 8件      | MNAM/FNAM (#003) | RACE.md
-NPC_    | ACBS (level s16@10含む), AIDT, DATA 33B, CNAM/RNAM/SNAM先頭, INAM/SCRI/SPLO/HNAM/LNAM/ENAM/HCLR/ZNAM/FNAM | FaceGen FGGS/FGGA/FGTS, KFFZ, 複数 SNAM (先頭のみ), PC level offset 負値の実解決, NAM0/NAM1 | -                                | 体力/level clamp/商人 gold (§6) | NPC_.md / NPC_class.md
-CREA    | ACBS, AIDT, DATA 20B, RNAM/Attack reach, ZNAM/TNAM/BNAM/WNAM/CSCR/SCRI/INAM/SPLO | NIFZ/NIFT/MOD*, CSDT/CSDC/CSDI sound types, KFFZ, 複数 SNAM, NAM0/NAM1, PC level offset 負値 | -                                | 体力/level clamp/商人 gold (§6) | CREA.md
+RACE    | DATA boosts/flags/体格4floats, ATTR, SPLO/HNAM/ENAM, VNAM/DNAM/CNAM/PNAM/UNAM, INDX+MODL+MODB+ICON 19部品, XNAM 34件, SNAM 2B, FaceGen FGGS/FGGA/FGTS (hash+prefix) | MNAM/FNAM fallback 保留, startingHealth (#016 段2) | PNAM/UNAM required 欠落 8件 | MNAM/FNAM (#003) | RACE.md
+NPC_    | ACBS (level s16@10含む), AIDT, DATA 33B, CNAM/RNAM/SNAM全4594件配列, INAM/SCRI/SPLO/HNAM/LNAM/ENAM/HCLR/ZNAM/FNAM, MODL/KFFZ, FaceGen FGGS/FGGA/FGTS (hash+prefix) | 直接配置の offset 解決, Calc Min/Max | - | 体力/level clamp/商人 gold (§6) | NPC_.md / NPC_class.md
+CREA    | ACBS, AIDT, DATA 20B, RNAM/Attack reach, ZNAM/TNAM/BNAM/WNAM/CSCR/SCRI/INAM/SPLO, NIFZ/NIFT/KFFZ, CSDT/CSDC/CSDI sound types, SNAM全1360件配列, NAM0/NAM1 | MODB/MODT 型付き保持, 直接配置の offset 解決, Calc Min/Max | - | 体力/level clamp/商人 gold (§6) | CREA.md
 PACK    | PKDT 8B/4B, PLDT/PTDT 12B, PSDT (month/dayOfWeek/date/time/duration), CTDA 6172 + CTDT 18 (conditions 6190) | -                              | -                                | AI 移動 (§7) | PACK.md
 CELL    | DATA flags 1B (bit0 interior), XCLC, XCLL 36B, XCLW/XCWT, XCMT/XCCM/XOWN/XGLB/XRNK/XCLR | - (色のバイト順正規化は未実施)                          | DATA bit0 は xEdit 採用 (UESP食い違い記録) | 屋外セル配置 (§7) | CELL.md
 GLOB    | EDID, FNAM type u8, FLTV f32 (94件, 一致)       | -                                                        | -                                | -          | GLOB.md
@@ -68,9 +68,9 @@ QUST    | DATA flags/prio, INDX s16, QSDT/SCHR/SCDA/SCTX/SCRO/CNAM, 直下CTDA 7
 DIAL    | EDID/FULL/DATA type, QSTI 4372 FormID 配列 (3817)      | flags は xEdit に無し(常に0)                             | -                                | -          | DIAL.md
 INFO    | DATA Type/NextSpeaker/Flags に修正, TRDT u32/s32, QSTI/NAM1/NAM2, NAME/TCLT/TCLF 配列, SCHD 47件, scripts (19278) | CTDT 72件 (旧条件) | - | - | INFO.md
 CLMT    | EDID, WLST 8B 配列 (weatherFormID+chance, 32件), TNAM 6B | FNAM/GNAM sun path, MODL/MODB model (未接続)          | -                                | -          | CLMT.md
-REFR    | NAME 4B, DATA 24B, XSCL, XTEL 28B, cell/refType, Extra (XESP/XLOC/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/FULL/XTRG/XRTM/XLCM/XCNT/ONAM/XSED/XRGD) | XLOD/XACT/XPCI/XCHG/XHLT/XSOL (記録のみ) | - | DATA 座標照合 (§7) | REFR.md
-ACHR    | NAME/DATA 24B/cell/refType + Extra (XESP/XRGD/XOWN/XRNK/XGLB/XTRG 等 REFR 共通) | XMRC/XHRS 等 (記録のみ)                    | -                                | (REFR と同様) | REFR.md
-ACRE    | NAME/DATA 24B/cell/refType + Extra (XESP/XRGD/XOWN/XRNK/XGLB/XTRG 等 REFR 共通) | XMRC/XHRS 等 (記録のみ)                    | -                                | (REFR と同様) | REFR.md
+REFR    | NAME 4B, DATA 24B, XSCL, XTEL 28B, cell/refType, Extra (XESP/XLOC/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/FULL/XTRG/XRTM/XLCM/XCNT/ONAM/XSED/XRGD/XLOD/XACT/XPCI/XMRC/XHRS) | XCHG/XHLT/XSOL (実コーパス0件), XLOC 16B variant 先頭9Bのみ | - | DATA 座標照合 (§7) | REFR.md
+ACHR    | NAME/DATA 24B/cell/refType + Extra (REFR 共通 + XLOD/XPCI/XMRC/XHRS) | その他 rare フィールド | - | (REFR と同様) | REFR.md
+ACRE    | NAME/DATA 24B/cell/refType + Extra (XESP/XRGD/XOWN/XRNK/XGLB/XTRG 等 REFR 共通) | XMRC/XHRS は実コーパス0件 | - | (REFR と同様) | REFR.md
 WRLD    | DATA flags 1B, NAM0/NAM9 bounds f32, WNAM/CNAM/NAM2/SNAM, ICON map path, MNAM 16B | OFST (可変長オフセット表; 保持しない)                     | -                                | -          | WRLD.md
 REGN    | RCLR mapColor, WNAM, ICON, RDAT entries, RDWT/RDOT/RDGS 配列展開 | RPLI/RPLD 点列, RDSD サウンド, RDOT 残り48B              | -                                | -          | REGN.md
 LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/VCLR は保持しない(既存方針)                        | -                                | -          | LAND.md
@@ -79,15 +79,13 @@ LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/V
 ## 未実装バックログ（tsumugi #284）
 
 高優先（挙動に効く / 消費側が近い）:
-1. NPC_/CREA の PC level offset 負値の実解決（現状 `NpcManager` は `max(1, level)` clamp）。
-2. CREA のモデル/サウンド列挙（NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI）と NPC_/CREA の複数 SNAM・FaceGen/KFFZ。
-3. RACE の MNAM/FNAM fallback 見直し（`npc_manager.cpp` のメッシュ解決、`#003` 実機確認と同時）と `startingHealth` caller（`#016` 段 2）。
-4. REFR/ACHR/ACRE の残り約 20 サブレコード（1M 件メモリと 45 分上限で保留したもの）。
-5. PACK CTDT 20B（18 件）と WEAP の ignores/speed/reach struct 保持。
+1. RACE の MNAM/FNAM fallback 見直し（`npc_manager.cpp` のメッシュ解決、`#003` 実機確認と同時）と `startingHealth` caller（`#016` 段 2）。
+2. Calc Min/Max と直接配置の PC level offset 解決（NPC_/CREA）。
+3. 消費側の接続（`CONSUMERS.md` 参照）。
+（複数 SNAM・FaceGen/KFFZ・モデル/サウンド列挙・REFR Extra・PACK CTDT・WEAP 保持は 2026-12-16 に実装済み）
 
 低優先・記録のみ:
-- RACE XNAM / INDX body part / SNAM 2B、ALCH/INGR EFIT type@16、SGST SCIT/SCRI（0 件）、
-  BOOK/DOOR/WEAP の MODT・DOOR MODB（消費側未接続）。
+- ALCH/INGR EFIT type@16、SGST SCIT/SCRI（0 件）、BOOK/DOOR/WEAP の MODT・DOOR MODB（消費側未接続）。
 
 ## 判別不能（#279）
 

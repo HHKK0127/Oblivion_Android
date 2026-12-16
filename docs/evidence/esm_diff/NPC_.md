@@ -50,8 +50,12 @@ ZNAM=0x00078C35, FNAM=0x358E, SPLO=[0x00041F3E]
 
 ## 未実装・記録のみ
 
-- FaceGen 生バイト FGGS/FGGA/FGTS、複数 SNAM（先頭のみ保持）、
-  各 NPC の装備/顔アクセサリ等の追加処理（消費側未接続）。
+- 各 NPC の装備/顔アクセサリ等の追加処理（消費側未接続）。
+- 2026-12-16 #284: FaceGen 3 種（FGGS 200B / FGGA 120B / FGTS 200B、各 2482 件）を
+  `FaceGenBlob`（長さ + SHA-1 20B + 先頭 32B）に保持。SNAM は全 4594 件（2255 レコード、
+  8B = FACT FormID + rank u8 + 3B raw）を `factions` ベクタに配列化（`factionID` は先頭互換）。
+  代表 0x00096765: SNAM [0x134D4, 0xAA3C]、FGGS sha1 5da2f59b… / FGGA 0d058a66… /
+  FGTS f490ab3c…。CREA には FGGS/FGGA/FGTS が 0 件。
 - 2026-12-16 #284: `MODL`（2482件）を `modelPath`、`KFFZ`（3件、1 サブレコード内に
   複数の NUL 区切りアニメーション名）を `animationFiles` に保持。NPC_ に NIFZ/NIFT/
   CSDT/CSDI/MOD2..4 は 0 件（CREA 側のみ）。

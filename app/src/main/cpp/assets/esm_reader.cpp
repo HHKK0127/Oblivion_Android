@@ -28,6 +28,66 @@ static inline int32_t  readI32(const uint8_t* p) { int32_t  v; std::memcpy(&v, p
 static inline float    readF32(const uint8_t* p) { float    v; std::memcpy(&v, p, 4); return v; }
 static inline uint16_t readU16(const uint8_t* p) { uint16_t v; std::memcpy(&v, p, 2); return v; }
 
+// Minimal SHA-1 for FaceGen blob fingerprints (FIPS 180-4).
+static std::array<uint8_t, 20> sha1Digest(const std::vector<uint8_t>& data) {
+    uint32_t h0 = 0x67452301u, h1 = 0xEFCDAB89u, h2 = 0x98BADCFEu,
+             h3 = 0x10325476u, h4 = 0xC3D2E1F0u;
+    auto process = [&](const uint8_t* block) {
+        uint32_t w[80];
+        for (int i = 0; i < 16; ++i) {
+            w[i] = (static_cast<uint32_t>(block[i * 4]) << 24) |
+                   (static_cast<uint32_t>(block[i * 4 + 1]) << 16) |
+                   (static_cast<uint32_t>(block[i * 4 + 2]) << 8) |
+                   static_cast<uint32_t>(block[i * 4 + 3]);
+        }
+        for (int i = 16; i < 80; ++i) {
+            const uint32_t x = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+            w[i] = (x << 1) | (x >> 31);
+        }
+        uint32_t a = h0, b = h1, c = h2, d = h3, e = h4;
+        for (int i = 0; i < 80; ++i) {
+            uint32_t f, k;
+            if (i < 20)      { f = (b & c) | ((~b) & d); k = 0x5A827999u; }
+            else if (i < 40) { f = b ^ c ^ d;           k = 0x6ED9EBA1u; }
+            else if (i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDCu; }
+            else             { f = b ^ c ^ d;           k = 0xCA62C1D6u; }
+            const uint32_t t = ((a << 5) | (a >> 27)) + f + e + k + w[i];
+            e = d; d = c; c = (b << 30) | (b >> 2); b = a; a = t;
+        }
+        h0 += a; h1 += b; h2 += c; h3 += d; h4 += e;
+    };
+    const size_t full = data.size() / 64;
+    for (size_t i = 0; i < full; ++i) process(data.data() + i * 64);
+    uint8_t tail[128] = {0};
+    const size_t rem = data.size() % 64;
+    if (rem) std::memcpy(tail, data.data() + full * 64, rem);
+    tail[rem] = 0x80;
+    const size_t total = (rem + 1 + 8 <= 64) ? 64 : 128;
+    const uint64_t bits = static_cast<uint64_t>(data.size()) * 8;
+    for (int i = 0; i < 8; ++i) tail[total - 1 - i] = static_cast<uint8_t>(bits >> (8 * i));
+    process(tail);
+    if (total == 128) process(tail + 64);
+    std::array<uint8_t, 20> out{};
+    const uint32_t hs[5] = {h0, h1, h2, h3, h4};
+    for (int i = 0; i < 5; ++i) {
+        out[i * 4] = static_cast<uint8_t>(hs[i] >> 24);
+        out[i * 4 + 1] = static_cast<uint8_t>(hs[i] >> 16);
+        out[i * 4 + 2] = static_cast<uint8_t>(hs[i] >> 8);
+        out[i * 4 + 3] = static_cast<uint8_t>(hs[i]);
+    }
+    return out;
+}
+
+static FaceGenBlob makeFaceGenBlob(const std::vector<uint8_t>& data) {
+    FaceGenBlob blob;
+    blob.present = true;
+    blob.length = static_cast<uint32_t>(data.size());
+    blob.sha1 = sha1Digest(data);
+    const size_t n = std::min<size_t>(data.size(), blob.prefix.size());
+    if (n > 0) std::memcpy(blob.prefix.data(), data.data(), n);
+    return blob;
+}
+
 static void appendZStrings(const std::vector<uint8_t>& data,
                            std::vector<std::string>& out);
 
@@ -610,8 +670,21 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
     for (const auto& sub : rec.subRecords) {
         if (std::memcmp(sub.tag, "KFFZ", 4) == 0) {
             appendZStrings(sub.data, npc.animationFiles);
+        } else if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 8) {
+            FactionMembership fm;
+            fm.factionFormID = readU32(sub.data.data());
+            fm.rank = sub.data[4];
+            fm.unused = {sub.data[5], sub.data[6], sub.data[7]};
+            npc.factions.push_back(fm);
+        } else if (std::memcmp(sub.tag, "FGGS", 4) == 0) {
+            npc.faceGenGeometrySymmetric = makeFaceGenBlob(sub.data);
+        } else if (std::memcmp(sub.tag, "FGGA", 4) == 0) {
+            npc.faceGenGeometryAsymmetric = makeFaceGenBlob(sub.data);
+        } else if (std::memcmp(sub.tag, "FGTS", 4) == 0) {
+            npc.faceGenTextureSymmetric = makeFaceGenBlob(sub.data);
         }
     }
+    if (!npc.factions.empty()) npc.factionID = npc.factions.front().factionFormID;
 
     // RNAM is the race FormID in retail (all 2482 records are 4 B); only
     // fall back to a string for non-4-byte legacy/third-party records.
@@ -668,15 +741,6 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
         npc.servicesFlags = readU32(aidt->data.data() + 4);
         npc.teaches = static_cast<int8_t>(aidt->data[8]);
         npc.maxTrainingLevel = aidt->data[9];
-    }
-
-    // SNAM (8 B each): faction FormID + rank + 3 flag bytes; store the first
-    // faction FormID (same convention as CREA's previous getFormID("SNAM")).
-    for (const auto& sub : rec.subRecords) {
-        if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 4) {
-            npc.factionID = readU32(sub.data.data());
-            break;
-        }
     }
 
     // Remaining scalar subrecords and spell list.
@@ -814,7 +878,20 @@ void ESMFile::decodeCreature(const ESMRecord& rec) {
         creature.footWeight = readF32(wnam->data.data());
     }
     creature.inheritsSoundsFrom = rec.getFormID("CSCR");
-    creature.factionID = rec.getFormID("SNAM");
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 8) {
+            FactionMembership fm;
+            fm.factionFormID = readU32(sub.data.data());
+            fm.rank = sub.data[4];
+            fm.unused = {sub.data[5], sub.data[6], sub.data[7]};
+            creature.factions.push_back(fm);
+        }
+    }
+    if (!creature.factions.empty()) {
+        creature.factionID = creature.factions.front().factionFormID;
+    } else {
+        creature.factionID = rec.getFormID("SNAM");
+    }
     creature.scriptFormID = rec.getFormID("SCRI");
     creature.deathItemFormID = rec.getFormID("INAM");
     for (const auto& sub : rec.subRecords) {
@@ -1101,6 +1178,27 @@ static void decodeReferenceExtras(const ESMRecord& rec, ReferenceData& ref) {
             auto& ex = ensureExtra();
             ex.hasRagdoll = true;
             ex.ragdollData = sub.data;
+        } else if (std::memcmp(sub.tag, "XLOD", 4) == 0 && sub.size() >= 12) {
+            auto& ex = ensureExtra();
+            ex.hasLod = true;
+            ex.lod = {readF32(sub.data.data()), readF32(sub.data.data() + 4),
+                      readF32(sub.data.data() + 8)};
+        } else if (std::memcmp(sub.tag, "XACT", 4) == 0 && sub.size() >= 4) {
+            auto& ex = ensureExtra();
+            ex.hasXact = true;
+            ex.xactValue = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XPCI", 4) == 0 && sub.size() >= 4) {
+            auto& ex = ensureExtra();
+            ex.hasXpci = true;
+            ex.xpciFormID = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XMRC", 4) == 0 && sub.size() >= 4) {
+            auto& ex = ensureExtra();
+            ex.hasXmrc = true;
+            ex.xmrcValue = readU32(sub.data.data());
+        } else if (std::memcmp(sub.tag, "XHRS", 4) == 0 && sub.size() >= 4) {
+            auto& ex = ensureExtra();
+            ex.hasXhrs = true;
+            ex.xhrsValue = readU32(sub.data.data());
         }
     }
 }
@@ -2415,6 +2513,25 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
     // UNAM (4 B float): FaceGen face clamp (7/15 records).
     if (auto* unam = rec.findSubRecord("UNAM"); unam && unam->size() >= 4) {
         race.facegenFaceClamp = readF32(unam->data.data());
+    }
+
+    // XNAM (8 B): target race FormID + modifier s32. SNAM (2 B): raw value.
+    // FGGS/FGGA/FGTS: FaceGen payloads stored as hash+prefix.
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "XNAM", 4) == 0 && sub.size() >= 8) {
+            FactionRelation rel;
+            rel.factionFormID = readU32(sub.data.data());
+            rel.modifier = readI32(sub.data.data() + 4);
+            race.relations.push_back(rel);
+        } else if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 2) {
+            race.snam = readU16(sub.data.data());
+        } else if (std::memcmp(sub.tag, "FGGS", 4) == 0) {
+            race.faceGenGeometrySymmetric = makeFaceGenBlob(sub.data);
+        } else if (std::memcmp(sub.tag, "FGGA", 4) == 0) {
+            race.faceGenGeometryAsymmetric = makeFaceGenBlob(sub.data);
+        } else if (std::memcmp(sub.tag, "FGTS", 4) == 0) {
+            race.faceGenTextureSymmetric = makeFaceGenBlob(sub.data);
+        }
     }
 
     // DATA subrecord (36 bytes): byte0..13 = 7 x (int8 skill AV index, int8

@@ -40,5 +40,14 @@ ACRE count=1,473 (compressed 0)
   代表 pin: 0x5E496 XESP=0x5E49C、0x87FA6 XLOC(7,0,0x04)、0x18D896 XMRK FNAM=3/TNAM=3、
   0x65420 XOWN=0x1CF76 + XLOC(30,0,0x04)、0x91D67 XTRG=0x8E21A、
   0x6F38D ACHR XRGD 504B、0x70F51 ACRE XRGD 476B。
-- 未実装・記録のみ: XLOD 12B、XACT、XPCI、XCHG/XHLT/XSOL、XMRC/XHRS（ACHR/ACRE）、
-  ACHR/ACRE のその他 rare フィールド。モジュールのメモリ節約のため Extra に入れていない。
+- 2026-12-16 #284 phase 1: `Extra` に追加:
+  - `XLOD` 12B = 3 floats（REFR 42,981 / ACHR 1。例 0xE03B6 (-0.1183,-0.3597,0.9257)）。
+  - `XACT` 4B u32（107 件、値は 13 が 106・5 が 1）。
+  - `XPCI` 4B FormID（24 件 = REFR 17 + ACHR 7、全件 CELL レコードを指す。例 0x281B4=0x894）。
+  - `XMRC` 4B u32（ACHR 101 件、例 0x2C8D9=0x37C30）と `XHRS` 4B u32
+    （ACHR 35 件、例 0xA12C=0x3291A）。値は Oblivion.esm のどのレコード FormID にも
+    解決しないため raw 保持。
+  - XLOC は 12B 2841 件 + 16B 25 件（現行は先頭 9B の同一レイアウトのみ読む）。
+  - XCHG/XHLT/XSOL は REFR/ACHR/ACRE の実コーパスで 0 件のため未実装・記録のみ。
+  - ACRE の XMRC/XHRS も 0 件。
+- 未実装・記録のみ: ACHR/ACRE のその他 rare フィールド。
