@@ -478,15 +478,20 @@ OBJ_DIR="${TMPDIR:-/tmp}/host_tests/obj"
 rm -rf "$OBJ_DIR"
 mkdir -p "$OBJ_DIR"
 
+# The default stays modest (nproc/2 clamped to 2..6): spawning one g++ per
+# TU on every core competes with other sessions and the final ld can sit in D
+# state for 20+ minutes. Pass OBLIVION_HOST_JOBS explicitly to widen it.
 JOBS="${OBLIVION_HOST_JOBS:-}"
 if [ -z "$JOBS" ]; then
   if command -v nproc >/dev/null 2>&1; then
     JOBS=$(( $(nproc) / 2 ))
   elif command -v sysctl >/dev/null 2>&1; then
-    JOBS=$(( $(sysctl -n hw.ncpu 2>/dev/null || echo 2) / 2 ))
+    JOBS=$(( $(sysctl -n hw.ncpu 2>/dev/null || echo 4) / 2 ))
   else
     JOBS=2
   fi
+  [ "$JOBS" -ge 2 ] || JOBS=2
+  [ "$JOBS" -le 6 ] || JOBS=6
 fi
 case "$JOBS" in
   ''|*[!0-9]*) JOBS=2 ;;
