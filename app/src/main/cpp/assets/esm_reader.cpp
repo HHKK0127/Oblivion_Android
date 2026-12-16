@@ -915,6 +915,24 @@ void ESMFile::decodeCreature(const ESMRecord& rec) {
         }
     }
 
+    // #290: CNTO inventory entries (8 B each) and MODT raw model-texture
+    // blocks (24 B each; exe 0x46d750 checks length % 0x18 == 0).
+    for (const auto& sub : rec.subRecords) {
+        if (std::memcmp(sub.tag, "CNTO", 4) == 0 && sub.size() >= 8) {
+            CreatureData::CreatureItem entry;
+            entry.itemFormID = readU32(sub.data.data());
+            std::memcpy(&entry.count, sub.data.data() + 4, 4);
+            if (entry.itemFormID != 0 && entry.count != 0) {
+                creature.items.push_back(entry);
+            }
+        } else if (std::memcmp(sub.tag, "MODT", 4) == 0 && !sub.data.empty()) {
+            if (sub.size() % 24 == 0) {
+                creature.modelTextures.insert(creature.modelTextures.end(),
+                                              sub.data.begin(), sub.data.end());
+            }
+        }
+    }
+
     // AI packages referenced by PKID (one u32 FormID per entry); resolved by
     // resolveAIPackageReferences() after parsing.
     for (const auto& sub : rec.subRecords) {

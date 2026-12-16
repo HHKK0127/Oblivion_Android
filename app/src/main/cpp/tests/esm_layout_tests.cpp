@@ -1184,12 +1184,18 @@ bool EsmLayoutTests::runAllTests() {
         const CreatureData* atro = nullptr;
         int scripts = 0, styles = 0, factions = 0, deathItems = 0;
         int spellTotal = 0;
+        int itemRecords = 0, itemTotal = 0;
+        int modtRecords = 0, modtBlocks = 0;
         for (const auto& cand : creatures) {
             if (cand.scriptFormID != 0) scripts++;
             if (cand.combatStyleFormID != 0) styles++;
             if (cand.factionID != 0) factions++;
             if (cand.deathItemFormID != 0) deathItems++;
             spellTotal += static_cast<int>(cand.spellFormIDs.size());
+            if (!cand.items.empty()) ++itemRecords;
+            itemTotal += static_cast<int>(cand.items.size());
+            if (!cand.modelTextures.empty()) ++modtRecords;
+            modtBlocks += static_cast<int>(cand.modelTextures.size() / 24);
             if (cand.formID == 0x0009661A) leo = &cand;
             if (cand.formID == 0x00094C2B) atro = &cand;
         }
@@ -1199,6 +1205,12 @@ bool EsmLayoutTests::runAllTests() {
                std::to_string(scripts));
         record("CREA SPLO total 1380", spellTotal == 1380,
                std::to_string(spellTotal));
+        record("CREA CNTO 678 records / 1826 entries",
+               itemRecords == 678 && itemTotal == 1826,
+               std::to_string(itemRecords) + "/" + std::to_string(itemTotal));
+        record("CREA MODT 545 records / 1251 blocks",
+               modtRecords == 545 && modtBlocks == 1251,
+               std::to_string(modtRecords) + "/" + std::to_string(modtBlocks));
         record("CREA 0x0009661A found", leo != nullptr);
         if (leo) {
             record("CREA ACBS 16 B fields",

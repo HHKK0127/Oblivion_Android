@@ -443,6 +443,18 @@ struct CreatureData {
 
     // AI Packages referenced by the PKID subrecords (one u32 FormID per entry).
     std::vector<AIPackageData> aiPackages;
+
+    // #290 (v939): CNTO inventory entries (8 B: item FormID u32 + count i32;
+    // 678 CREA records / 1,826 entries in the shipped ESM).
+    struct CreatureItem {
+        uint32_t itemFormID = 0;
+        int32_t count = 0;
+    };
+    std::vector<CreatureItem> items;
+    // MODT model texture/material blocks, kept raw (24 B per block; 545 CREA
+    // records / 1,251 blocks in the shipped ESM). Read by exe 0x51e03b ->
+    // 0x46db00 -> 0x46d750 (len % 24 == 0) but no port consumer yet.
+    std::vector<uint8_t> modelTextures;
 };
 
 struct WeaponData {
