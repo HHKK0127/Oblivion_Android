@@ -171,9 +171,26 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
             }
         } else if (std::memcmp(recType, "SCHR", 4) == 0) {
             // Script header, always 20 bytes and 1:1 with QSDT.
+            // Layout: unused u32@0, refCount@4, compiledLength@8,
+            // lastVarIndex@12, type@16 (0=Object, 1=Quest, 256=Magic).
             if (currentBlock && recSize >= 20) {
                 currentBlock->script.formID = outRecord.formID;
                 currentBlock->script.editorID = outRecord.editorID;
+                uint32_t refCount = 0, compiledLength = 0, lastVarIndex = 0;
+                uint32_t typeRaw = 0;
+                std::memcpy(&refCount, recData + 4, 4);
+                std::memcpy(&compiledLength, recData + 8, 4);
+                std::memcpy(&lastVarIndex, recData + 12, 4);
+                std::memcpy(&typeRaw, recData + 16, 4);
+                currentBlock->script.refCount = refCount;
+                currentBlock->script.compiledLength = compiledLength;
+                currentBlock->script.lastVarIndex = lastVarIndex;
+                currentBlock->script.scriptType = oblivion::script::ScriptType::Object;
+                if (typeRaw == 1) {
+                    currentBlock->script.scriptType = oblivion::script::ScriptType::Quest;
+                } else if (typeRaw == 256) {
+                    currentBlock->script.scriptType = oblivion::script::ScriptType::Magic;
+                }
             }
         } else if (std::memcmp(recType, "SCDA", 4) == 0) {
             // Compiled bytecode. Long scripts are split across several SCDA
@@ -237,7 +254,10 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
                     outRecord.conditions.push_back(cond);
                 }
             }
-        } else if (std::memcmp(recType, "SCRN", 4) == 0) {
+        } else if (std::memcmp(recType, "ICON", 4) == 0 ||
+                   std::memcmp(recType, "SCRN", 4) == 0) {
+            // QUST ICON is the quest icon path (283 records in Oblivion.esm);
+            // SCRN is kept as a legacy fallback.
             if (recSize > 0) {
                 size_t len = recSize;
                 while (len > 0 && recData[len - 1] == '\0') --len;
@@ -292,7 +312,7 @@ bool QuestRecordParser::parseStageEntry(const uint8_t* data, size_t size,
     // INDX is always 2 bytes on real data; the old size < 4 guard made this
     // return false for every stage in the file.
     if (!data || size < 2) return false;
-    uint16_t stageIndex = 0;
+    int16_t stageIndex = 0;
     std::memcpy(&stageIndex, data, sizeof(stageIndex));
     outStage.stageIndex = static_cast<int32_t>(stageIndex);
     return true;

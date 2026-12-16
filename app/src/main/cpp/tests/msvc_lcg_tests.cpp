@@ -225,6 +225,22 @@ bool MsvcLcgTests::runAllTests() {
         (void)a;
     }
 
+    // --- 10.5 save_state/restore_state round-trips the global stream ---
+    {
+        const auto outer = oblivion::rng::save_state();
+        oblivion::rng::srand(123);
+        (void)oblivion::rng::rand();
+        const auto mid = oblivion::rng::save_state();
+        const int b = oblivion::rng::rand();
+        const int c = oblivion::rng::rand();
+        oblivion::rng::restore_state(mid);
+        const int b2 = oblivion::rng::rand();
+        const int c2 = oblivion::rng::rand();
+        oblivion::rng::restore_state(outer);
+        record("save_state_restore_state_round_trips", b == b2 && c == c2,
+               (b == b2 && c == c2) ? "same next two draws" : "stream not restored");
+    }
+
     // --- 11. round_half_up basics (util/numeric.h) ---
     {
         bool ok = oblivion::round_half_up(2.5f) == 3.0f &&

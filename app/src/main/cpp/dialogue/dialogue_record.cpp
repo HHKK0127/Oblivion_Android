@@ -88,88 +88,65 @@ std::vector<const DialogueInfoRecord*> DialogueDialRecord::getInfosForQuest(uint
 // ============================================================================
 
 DialogueInfoRecord DialogueRecordParser::parseInfoRecord(const ESMRecord& record) {
+    // Single implementation: reuse InfoData decoding from esm_reader.cpp so the
+    // ESM dialog path and this parser cannot drift on DATA/TRDT/NAM1/NAM2,
+    // QSTI, CTDA faction/quest extraction or TCLT/TCLF links.
     DialogueInfoRecord info;
-    info.formID = record.formID;
-    info.editorID = record.getString("EDID");
+    InfoData shared;
+    decodeInfoRecord(record, shared);
 
-    // NAME - parent DIAL FormID
-    info.dialFormID = record.getFormID("NAME");
+    info.formID = shared.formID;
+    info.editorID = shared.editorID;
+    info.dialFormID = shared.dialFormID;
+    info.responseText = shared.responseText;
+    info.actingNotes = shared.actingNotes;
+    info.dialogType = shared.responseType;
+    info.flags = static_cast<uint32_t>(shared.infoFlags);
+    info.questFormID = shared.questFormID;
+    info.questStage = shared.questStage;
+    info.factionFormID = shared.factionFormID;
+    info.factionRank = shared.factionRank;
 
-    // BNAM - player prompt text
-    info.promptText = record.getString("BNAM");
-
-    // GNAM - response text
-    info.responseText = record.getString("GNAM");
-
-    // ANAM - speaking actor FormID
-    info.actorFormID = record.getFormID("ANAM");
-
-    // TIFC - info count
-    {
-        const SubRecord* sub = record.findSubRecord("TIFC");
-        if (sub && sub->data.size() >= 4) {
-            std::memcpy(&info.infoCount, sub->data.data(), 4);
-        }
+    for (const auto& c : shared.conditions) {
+        DialogueCondition dc;
+        dc.runOnType = (c.flags & 0x02) ? 1 : 0;
+        dc.op = static_cast<ConditionOp>(c.comparisonOp);
+        dc.comparisonValue = c.comparisonValue;
+        dc.functionIndex = c.functionIndex;
+        dc.param1 = c.param1;
+        dc.param2 = c.param2;
+        info.conditions.push_back(dc);
     }
 
-    // DATA - flags and dialog type
-    {
-        const SubRecord* sub = record.findSubRecord("DATA");
-        if (sub && sub->data.size() >= 1) {
-            info.dialogType = sub->data[0];
-            if (sub->data.size() >= 5) {
-                std::memcpy(&info.flags, sub->data.data() + 1, 4);
-            }
-        }
+    for (uint32_t id : shared.choiceFormIDs) {
+        TopicLink link;
+        link.topicFormID = id;
+        info.topicLinks.push_back(link);
+    }
+    for (uint32_t id : shared.linkFromFormIDs) {
+        TopicFlag flag;
+        flag.flagFormID = id;
+        info.topicFlags.push_back(flag);
     }
 
-    // QSTI - quest FormID
-    info.questFormID = record.getFormID("QSTI");
-
-    // QSTN - quest stage
-    {
-        const SubRecord* sub = record.findSubRecord("QSTN");
-        if (sub && sub->data.size() >= 4) {
-            std::memcpy(&info.questStage, sub->data.data(), 4);
-        }
-    }
-
-    // Parse CTDA conditions
-    for (const auto& sub : record.subRecords) {
-        if (std::memcmp(sub.tag, "CTDA", 4) == 0) {
-            info.conditions.push_back(parseCTDA(sub));
-        }
-    }
-
-    // Parse TRDT responses
+    // Responses: TRDT + following NAM1/NAM2 pair(s).
+    ResponseData* current = nullptr;
+    auto trimNul = [](const SubRecord& sub) {
+        size_t len = sub.data.size();
+        while (len > 0 && sub.data[len - 1] == 0) --len;
+        return std::string(reinterpret_cast<const char*>(sub.data.data()), len);
+    };
     for (const auto& sub : record.subRecords) {
         if (std::memcmp(sub.tag, "TRDT", 4) == 0) {
             info.responses.push_back(parseTRDT(sub));
+            current = &info.responses.back();
+        } else if (current && std::memcmp(sub.tag, "NAM1", 4) == 0) {
+            current->responseText = trimNul(sub);
+        } else if (current && std::memcmp(sub.tag, "NAM2", 4) == 0) {
+            current->actingNotes = trimNul(sub);
         }
     }
 
-    // Parse SCVR script variable conditions
-    for (const auto& sub : record.subRecords) {
-        if (std::memcmp(sub.tag, "SCVR", 4) == 0) {
-            info.scriptConditions.push_back(parseSCVR(sub));
-        }
-    }
-
-    // Parse TCLT topic links
-    for (const auto& sub : record.subRecords) {
-        if (std::memcmp(sub.tag, "TCLT", 4) == 0) {
-            info.topicLinks.push_back(parseTCLT(sub));
-        }
-    }
-
-    // Parse TCLF topic flags
-    for (const auto& sub : record.subRecords) {
-        if (std::memcmp(sub.tag, "TCLF", 4) == 0) {
-            info.topicFlags.push_back(parseTCLF(sub));
-        }
-    }
-
-    // Decode filter conditions
     decodeFilterConditions(info);
 
     LOGD("Parsed INFO record: formID=0x%08X editorID=%s dialogType=%u responses=%zu conditions=%zu",
@@ -285,8 +262,8 @@ ResponseData DialogueRecordParser::parseTRDT(const SubRecord& sub) {
     //   byte 12    1-based response ordinal within the INFO
     //   bytes 13-15 leftover bytes with no meaning
 
-    resp.emotionType = sub.data[0];
-    resp.emotionValue = sub.data[4];
+    std::memcpy(&resp.emotionType, sub.data.data(), 4);
+    std::memcpy(&resp.emotionValue, sub.data.data() + 4, 4);
     resp.responseNumber = sub.data[12];
 
     return resp;
@@ -387,15 +364,9 @@ void DialogueRecordParser::decodeFilterConditions(DialogueInfoRecord& info) {
                 }
                 break;
 
-            case ConditionFunction::GetStage:
-                info.questStage = static_cast<int32_t>(cond.comparisonValue);
-                break;
-
-            case ConditionFunction::GetQuestRunning:
-                if (cond.comparisonValue > 0) {
-                    info.questFormID = cond.param1;
-                }
-                break;
+            // questStage / questFormID are filled by decodeInfoRecord
+            // (InfoData) from QSTI and GetStage/GetStageDone; do not overwrite
+            // them here or the two parsers diverge.
 
             default:
                 break;

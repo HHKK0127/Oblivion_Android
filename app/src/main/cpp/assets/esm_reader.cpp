@@ -834,101 +834,32 @@ void ESMFile::decodeWeapon(const ESMRecord& rec) {
 }
 
 void ESMFile::decodeQuest(const ESMRecord& rec) {
+    // Single implementation: serialize the parsed subrecord stream back to
+    // wire bytes and run QuestRecordParser::parse (quest_record.cpp). This
+    // removes the duplicate QUST decoder so quest-level CTDA, QSTA targets,
+    // stage blocks and scripts cannot drift between the two paths.
     QuestData qst;
     qst.formID = rec.formID;
-    qst.editorID = rec.getString("EDID");
-    qst.fullName = rec.getString("FULL");
-    qst.iconPath = rec.getString("ICON");
     qst.scriptFormID = rec.getFormID("SCRI");
-    qst.questRecord.formID = qst.formID;
-    qst.questRecord.editorID = qst.editorID;
-    qst.questRecord.fullName = qst.fullName;
-    qst.questRecord.iconPath = qst.iconPath;
+    qst.questRecord.formID = rec.formID;
 
-    auto* data = rec.findSubRecord("DATA");
-    if (data && data->size() >= 1) {
-        qst.flags = data->data[0];
-        qst.questRecord.questFlags = qst.flags;
-        if (data->size() >= 2) {
-            qst.priority = data->data[1];
-            qst.questRecord.priority = qst.priority;
-        }
-    }
-
-    QuestStageEntry* currentStage = nullptr;
-    QuestStageBlock* currentBlock = nullptr;
-    QuestTarget* currentTarget = nullptr;
-    uint16_t blockIndex = 0;
-
+    std::vector<uint8_t> raw;
+    raw.reserve(rec.dataSize);
     for (const auto& sub : rec.subRecords) {
-        if (std::memcmp(sub.tag, "INDX", 4) == 0 && sub.size() >= 2) {
-            QuestStageEntry stage;
-            stage.stageIndex = static_cast<int16_t>(readU16(sub.data.data()));
-            qst.questRecord.stages.push_back(std::move(stage));
-            currentStage = &qst.questRecord.stages.back();
-            currentBlock = nullptr;
-            currentTarget = nullptr;
-            blockIndex = 0;
-        } else if (std::memcmp(sub.tag, "QSDT", 4) == 0 &&
-                   currentStage && sub.size() >= 1) {
-            QuestStageBlock block;
-            block.scriptIndex = blockIndex++;
-            block.qsdtFlags = sub.data[0];
-            block.script.formID = rec.formID;
-            block.script.editorID = qst.editorID;
-            block.script.scriptType = script::ScriptType::Quest;
-            currentStage->blocks.push_back(std::move(block));
-            currentBlock = &currentStage->blocks.back();
-            currentTarget = nullptr;
-        } else if (std::memcmp(sub.tag, "QSTA", 4) == 0 && sub.size() >= 8) {
-            QuestTarget target;
-            target.targetFormID = readU32(sub.data.data());
-            target.flags = sub.data[4];  // Compass Marker Ignores Locks
-            qst.questRecord.targets.push_back(std::move(target));
-            currentTarget = &qst.questRecord.targets.back();
-            currentBlock = nullptr;
-            currentStage = nullptr;
-        } else if (std::memcmp(sub.tag, "CTDA", 4) == 0) {
-            QuestCondition condition;
-            if (QuestRecordParser::parseCondition(
-                    sub.data.data(), sub.size(), condition)) {
-                if (currentTarget) {
-                    currentTarget->conditions.push_back(condition);
-                } else if (currentBlock) {
-                    currentBlock->conditions.push_back(condition);
-                } else if (currentStage) {
-                    currentStage->conditions.push_back(condition);
-                } else {
-                    // Quest-level conditions (719 in Oblivion.esm).
-                    qst.questRecord.conditions.push_back(condition);
-                }
-            }
-        } else if (std::memcmp(sub.tag, "CNAM", 4) == 0 && currentBlock) {
-            size_t len = sub.size();
-            while (len > 0 && sub.data[len - 1] == 0) len--;
-            currentBlock->logText.assign(
-                reinterpret_cast<const char*>(sub.data.data()), len);
-            if (currentStage->logText.empty()) {
-                currentStage->logText = currentBlock->logText;
-            }
-        } else if ((std::memcmp(sub.tag, "SCHR", 4) == 0 ||
-                    std::memcmp(sub.tag, "SCHD", 4) == 0) && currentBlock) {
-            decodeInlineScriptHeader(sub, currentBlock->script);
-        } else if (std::memcmp(sub.tag, "SCDA", 4) == 0 && currentBlock) {
-            // SCDA is split across multiple subrecords when the compiled script
-            // exceeds the u16 subrecord length limit, so every chunk must be
-            // appended rather than replaced.
-            currentBlock->script.bytecode.insert(
-                currentBlock->script.bytecode.end(), sub.data.begin(), sub.data.end());
-        } else if (std::memcmp(sub.tag, "SCTX", 4) == 0 && currentBlock) {
-            currentBlock->script.source.append(
-                reinterpret_cast<const char*>(sub.data.data()), sub.size());
-        } else if (std::memcmp(sub.tag, "SCRO", 4) == 0 &&
-                   currentBlock && sub.size() >= 4) {
-            currentBlock->script.references.push_back(readU32(sub.data.data()));
-        }
+        raw.insert(raw.end(), sub.tag, sub.tag + 4);
+        const size_t n = sub.size();
+        const uint16_t sz = static_cast<uint16_t>(n > 0xFFFF ? 0xFFFF : n);
+        raw.push_back(static_cast<uint8_t>(sz & 0xFF));
+        raw.push_back(static_cast<uint8_t>((sz >> 8) & 0xFF));
+        raw.insert(raw.end(), sub.data.begin(), sub.data.begin() + sz);
     }
+    QuestRecordParser::parse(raw.data(), raw.size(), qst.questRecord);
 
+    qst.editorID = qst.questRecord.editorID;
+    qst.fullName = qst.questRecord.fullName;
+    qst.iconPath = qst.questRecord.iconPath;
+    qst.flags = qst.questRecord.questFlags;
+    qst.priority = qst.questRecord.priority;
     m_quests.push_back(std::move(qst));
 }
 
@@ -1010,6 +941,7 @@ void decodeInfoRecord(const ESMRecord& rec, InfoData& info) {
             QuestCondition condition;
             if (QuestRecordParser::parseCondition(
                     sub.data.data(), sub.size(), condition)) {
+                info.conditions.push_back(condition);
                 const char* functionName =
                     QuestCondition::getFunctionName(condition.functionIndex);
                 if (functionName) {

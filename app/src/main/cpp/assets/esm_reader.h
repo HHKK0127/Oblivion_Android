@@ -446,6 +446,7 @@ struct InfoData {
     uint32_t questFormID = 0;        // Linked quest (QSTI)
     int32_t questStage = -1;         // Required quest stage (from CTDA)
     std::string conditionFunction;   // Condition function name (CTDA)
+    std::vector<QuestCondition> conditions;  // all parsed CTDA conditions
     script::ScriptData resultScript; // Inline INFO script, when SCHR is present
 };
 

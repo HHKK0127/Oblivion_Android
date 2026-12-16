@@ -11,7 +11,29 @@ cd "$(dirname "$0")/../.."   # repo root
 # artifacts/ is gitignored, so the smoke dirty-tree guard cannot trip on them.
 # HOST_ARTIFACTS_DIR / HOST_LOG_DIR / TMPDIR are overridable for a caller that
 # wants them elsewhere.
-HOST_ARTIFACTS_DIR="${HOST_ARTIFACTS_DIR:-$PWD/artifacts}"
+#
+# Default is a per-run directory (artifacts/run_<timestamp>_<pid>) so two
+# concurrent invocations never share save slots 90/91 (Phase69PersistenceTests)
+# or the compiled host_tests binary. Pass --shared to reuse artifacts/ across
+# runs (faster when it is known no other run is active).
+USE_SHARED_ARTIFACTS=0
+for _arg in "$@"; do
+  case "$_arg" in
+    --shared) USE_SHARED_ARTIFACTS=1 ;;
+    *)
+      echo "run_host_tests.sh: unknown argument: $_arg" >&2
+      echo "usage: run_host_tests.sh [--shared]" >&2
+      exit 2
+      ;;
+  esac
+done
+if [ -z "${HOST_ARTIFACTS_DIR:-}" ]; then
+  if [ "$USE_SHARED_ARTIFACTS" = "1" ]; then
+    HOST_ARTIFACTS_DIR="$PWD/artifacts"
+  else
+    HOST_ARTIFACTS_DIR="$PWD/artifacts/run_$(date +%Y%m%d-%H%M%S)_$$"
+  fi
+fi
 : "${TMPDIR:=$HOST_ARTIFACTS_DIR/tmp}"
 HOST_LOG_DIR="${HOST_LOG_DIR:-$HOST_ARTIFACTS_DIR/host_logs}"
 export TMPDIR HOST_ARTIFACTS_DIR HOST_LOG_DIR
@@ -321,6 +343,7 @@ SOURCES=(
   app/src/main/cpp/game/npc.cpp
   app/src/main/cpp/game/npc_manager.cpp
   app/src/main/cpp/game/faction_manager.cpp
+  app/src/main/cpp/dialogue/dialogue_record.cpp
   app/src/main/cpp/game/player.cpp
   app/src/main/cpp/game/chargen_commit.cpp
   app/src/main/cpp/game/player_controller.cpp

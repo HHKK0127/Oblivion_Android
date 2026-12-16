@@ -20,6 +20,19 @@ namespace rng {
 // MSVC RAND_MAX for this LCG.
 inline constexpr int kRandMax = 32767;
 
+// Snapshot of the process-global stream (state + deferred-seed flag).
+// Tests that need a fixed-seed draw must save before srand() and restore
+// afterwards so suite order cannot change other suites' rolls.
+struct State {
+    uint32_t state = 0;
+    bool unseeded = true;
+};
+
+// Save / restore the global stream. restore_state puts back both the LCG
+// state and the unseeded flag exactly as they were.
+State save_state();
+void restore_state(const State& saved);
+
 // Seed the global stream (MSVC srand semantics: seed 0 is treated as 1).
 void srand(uint32_t seed);
 

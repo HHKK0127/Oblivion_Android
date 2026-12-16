@@ -1,13 +1,23 @@
 #include "esm_behavior_tests.h"
 
+// NOTE: the leveled-list draw checks seed the process-global MSVC LCG
+// (oblivion::rng::srand) for fixed-seed rolls. They snapshot the stream with
+// rng::save_state() before seeding and restore_state() afterwards so no other
+// suite's random sequence depends on suite order.
+
 #include "../assets/esm_reader.h"
+#include "../dialogue/dialogue_record.h"
 #include "../game/faction_manager.h"
 #include "../util/msvc_lcg.h"
 
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
+#include <fstream>
+#include <functional>
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -30,6 +40,144 @@ std::string resolveEsmPath() {
     const fs::path dDefault = "/mnt/d/re/Oblivion.esm";
     if (fs::exists(dDefault, ec)) return dDefault.string();
     return {};
+}
+
+
+using oblivion::ESMRecord;
+using oblivion::SubRecord;
+
+struct RawRecord {
+    uint32_t formID = 0;
+    std::vector<uint8_t> body;
+};
+
+void collectRawRecords(const std::string& path, const char type[4],
+                       std::vector<RawRecord>& out) {
+    std::ifstream in(path, std::ios::binary | std::ios::ate);
+    if (!in) return;
+    const std::streamsize fileSize = in.tellg();
+    in.seekg(0, std::ios::beg);
+    std::vector<uint8_t> data(static_cast<size_t>(fileSize));
+    if (!data.empty() && !in.read(reinterpret_cast<char*>(data.data()), fileSize)) {
+        return;
+    }
+    std::function<void(size_t, size_t)> walk = [&](size_t start, size_t end) {
+        size_t pos = start;
+        while (pos + 20 <= end) {
+            const uint8_t* p = data.data() + pos;
+            const uint32_t size = static_cast<uint32_t>(p[4]) |
+                                  (static_cast<uint32_t>(p[5]) << 8) |
+                                  (static_cast<uint32_t>(p[6]) << 16) |
+                                  (static_cast<uint32_t>(p[7]) << 24);
+            if (std::memcmp(p, "GRUP", 4) == 0) {
+                if (size < 20) break;
+                walk(pos + 20, std::min(end, pos + size));
+                pos += size;
+                continue;
+            }
+            if (std::memcmp(p, type, 4) == 0) {
+                const uint32_t flags = static_cast<uint32_t>(p[8]) |
+                                       (static_cast<uint32_t>(p[9]) << 8) |
+                                       (static_cast<uint32_t>(p[10]) << 16) |
+                                       (static_cast<uint32_t>(p[11]) << 24);
+                const uint32_t fid = static_cast<uint32_t>(p[12]) |
+                                     (static_cast<uint32_t>(p[13]) << 8) |
+                                     (static_cast<uint32_t>(p[14]) << 16) |
+                                     (static_cast<uint32_t>(p[15]) << 24);
+                // Shipped QUST/INFO are uncompressed; fail visibly if not.
+                if ((flags & 0x00040000u) == 0 && pos + 20 + size <= end) {
+                    RawRecord r;
+                    r.formID = fid;
+                    r.body.assign(p + 20, p + 20 + size);
+                    out.push_back(std::move(r));
+                }
+            }
+            pos += 20 + size;
+        }
+    };
+    walk(0, data.size());
+}
+
+bool fillRecordFromRaw(uint32_t formID, const char type[4],
+                       const std::vector<uint8_t>& body, ESMRecord& rec) {
+    rec = ESMRecord{};
+    std::memcpy(rec.recType, type, 4);
+    rec.formID = formID;
+    rec.dataSize = static_cast<uint32_t>(body.size());
+    size_t p = 0;
+    while (p + 6 <= body.size()) {
+        SubRecord sub;
+        std::memcpy(sub.tag, body.data() + p, 4);
+        const uint16_t sz = static_cast<uint16_t>(body[p + 4]) |
+                            (static_cast<uint16_t>(body[p + 5]) << 8);
+        if (p + 6 + sz > body.size()) return false;
+        sub.data.assign(body.begin() + p + 6, body.begin() + p + 6 + sz);
+        rec.subRecords.push_back(std::move(sub));
+        p += 6 + sz;
+    }
+    return p == body.size();
+}
+
+bool sameCondition(const QuestCondition& a, const QuestCondition& b) {
+    return a.functionIndex == b.functionIndex &&
+           a.flags == b.flags &&
+           a.comparisonOp == b.comparisonOp &&
+           a.comparisonValue == b.comparisonValue &&
+           a.param1 == b.param1 && a.param2 == b.param2;
+}
+
+bool sameScript(const oblivion::script::ScriptData& a,
+                const oblivion::script::ScriptData& b) {
+    return a.formID == b.formID && a.editorID == b.editorID &&
+           a.scriptType == b.scriptType && a.refCount == b.refCount &&
+           a.compiledLength == b.compiledLength &&
+           a.lastVarIndex == b.lastVarIndex &&
+           a.bytecode == b.bytecode && a.source == b.source &&
+           a.references == b.references;
+}
+
+bool sameQuestRecord(const QuestRecord& a, const QuestRecord& b) {
+    if (a.editorID != b.editorID || a.fullName != b.fullName ||
+        a.iconPath != b.iconPath || a.questFlags != b.questFlags ||
+        a.priority != b.priority) return false;
+    if (a.conditions.size() != b.conditions.size()) return false;
+    for (size_t i = 0; i < a.conditions.size(); ++i) {
+        if (!sameCondition(a.conditions[i], b.conditions[i])) return false;
+    }
+    if (a.stages.size() != b.stages.size()) return false;
+    for (size_t i = 0; i < a.stages.size(); ++i) {
+        const auto& sa = a.stages[i];
+        const auto& sb = b.stages[i];
+        if (sa.stageIndex != sb.stageIndex || sa.logText != sb.logText ||
+            sa.conditions.size() != sb.conditions.size() ||
+            sa.blocks.size() != sb.blocks.size()) return false;
+        for (size_t j = 0; j < sa.conditions.size(); ++j) {
+            if (!sameCondition(sa.conditions[j], sb.conditions[j])) return false;
+        }
+        for (size_t j = 0; j < sa.blocks.size(); ++j) {
+            const auto& ba = sa.blocks[j];
+            const auto& bb = sb.blocks[j];
+            if (ba.scriptIndex != bb.scriptIndex ||
+                ba.qsdtFlags != bb.qsdtFlags ||
+                ba.logText != bb.logText ||
+                ba.conditions.size() != bb.conditions.size() ||
+                !sameScript(ba.script, bb.script)) return false;
+            for (size_t k = 0; k < ba.conditions.size(); ++k) {
+                if (!sameCondition(ba.conditions[k], bb.conditions[k])) return false;
+            }
+        }
+    }
+    if (a.targets.size() != b.targets.size()) return false;
+    for (size_t i = 0; i < a.targets.size(); ++i) {
+        const auto& ta = a.targets[i];
+        const auto& tb = b.targets[i];
+        if (ta.targetFormID != tb.targetFormID || ta.flags != tb.flags ||
+            ta.conditions.size() != tb.conditions.size()) return false;
+        for (size_t j = 0; j < ta.conditions.size(); ++j) {
+            if (!sameCondition(ta.conditions[j], tb.conditions[j])) return false;
+        }
+    }
+    return true;
 }
 
 }  // namespace
@@ -137,10 +285,12 @@ bool EsmBehaviorTests::runAllTests() {
                gate && gate->chanceNone == 50 && gate->flags == 3 &&
                gate->entries.size() == 6,
                gate ? std::to_string(gate->chanceNone) : "missing");
+        const auto savedRng = oblivion::rng::save_state();
         oblivion::rng::srand(1);
         const auto rolledSkip = mgr.resolveLeveledList(0x0008EF0E, 10);
         oblivion::rng::srand(4);
         const auto rolledPass = mgr.resolveLeveledList(0x0008EF0E, 10);
+        oblivion::rng::restore_state(savedRng);
         record("resolveLeveledList seeded chanceNone/level draw",
                rolledSkip.empty() && rolledPass.size() == 2 &&
                rolledPass[0].first == 0x0008EF09 &&
@@ -291,6 +441,98 @@ bool EsmBehaviorTests::runAllTests() {
                seven->weathers[0].chance == 25,
                std::to_string(sum100) + "/" + std::to_string(sum70) + "/" +
                    std::to_string(empty));
+    }
+
+    // ---- #285 parity: QuestRecordParser vs ESMFile::decodeQuest (same QUST) ----
+    {
+        std::vector<RawRecord> rawQuests;
+        collectRawRecords(esmPath, "QUST", rawQuests);
+        size_t matched = 0, mismatched = 0;
+        uint32_t firstMismatch = 0;
+        for (const auto& raw : rawQuests) {
+            const oblivion::QuestData* decoded = mgr.findQuest(raw.formID);
+            QuestRecord parsed;
+            parsed.formID = raw.formID;
+            const bool ok = decoded &&
+                QuestRecordParser::parse(raw.body.data(), raw.body.size(), parsed) &&
+                sameQuestRecord(decoded->questRecord, parsed);
+            if (ok) matched++;
+            else {
+                mismatched++;
+                if (firstMismatch == 0) firstMismatch = raw.formID;
+            }
+        }
+        record("QUST parity QuestRecordParser == ESMFile::decodeQuest (390)",
+               rawQuests.size() == 390 && matched == 390 && mismatched == 0,
+               std::to_string(matched) + "/" + std::to_string(rawQuests.size()) +
+                   " mismatch0x" + std::to_string(firstMismatch));
+    }
+
+    // ---- #285 parity: DialogueRecordParser::parseInfoRecord vs decodeInfoRecord ----
+    {
+        std::vector<RawRecord> rawInfos;
+        collectRawRecords(esmPath, "INFO", rawInfos);
+        size_t matched = 0, mismatched = 0, badRaw = 0;
+        uint32_t firstMismatch = 0;
+        for (const auto& raw : rawInfos) {
+            ESMRecord rec;
+            if (!fillRecordFromRaw(raw.formID, "INFO", raw.body, rec)) {
+                badRaw++;
+                continue;
+            }
+            oblivion::InfoData shared;
+            decodeInfoRecord(rec, shared);
+            oblivion::dialogue::DialogueInfoRecord d =
+                oblivion::dialogue::DialogueRecordParser::parseInfoRecord(rec);
+
+            bool ok = shared.formID == d.formID &&
+                      shared.editorID == d.editorID &&
+                      shared.responseText == d.responseText &&
+                      shared.actingNotes == d.actingNotes &&
+                      shared.responseType == d.dialogType &&
+                      shared.infoFlags == d.flags &&
+                      shared.questFormID == d.questFormID &&
+                      shared.questStage == d.questStage &&
+                      shared.factionFormID == d.factionFormID &&
+                      shared.factionRank == d.factionRank &&
+                      shared.conditions.size() == d.conditions.size() &&
+                      shared.choiceFormIDs.size() == d.topicLinks.size() &&
+                      shared.linkFromFormIDs.size() == d.topicFlags.size();
+            for (size_t i = 0; ok && i < shared.conditions.size(); ++i) {
+                const auto& a = shared.conditions[i];
+                const auto& b = d.conditions[i];
+                ok = a.functionIndex == b.functionIndex &&
+                     a.comparisonValue == b.comparisonValue &&
+                     a.param1 == b.param1 && a.param2 == b.param2;
+            }
+            for (size_t i = 0; ok && i < shared.choiceFormIDs.size(); ++i) {
+                ok = shared.choiceFormIDs[i] == d.topicLinks[i].topicFormID;
+            }
+            for (size_t i = 0; ok && i < shared.linkFromFormIDs.size(); ++i) {
+                ok = shared.linkFromFormIDs[i] == d.topicFlags[i].flagFormID;
+            }
+            size_t trdtCount = 0;
+            for (const auto& sub : rec.subRecords) {
+                if (std::memcmp(sub.tag, "TRDT", 4) == 0) trdtCount++;
+            }
+            if (d.responses.size() != trdtCount) ok = false;
+            if (ok && trdtCount > 0) {
+                ok = d.responses[0].emotionType == shared.emotionType &&
+                     d.responses[0].emotionValue == shared.emotionValue &&
+                     d.responses[0].responseNumber == shared.responseNumber;
+            }
+            if (ok) matched++;
+            else {
+                mismatched++;
+                if (firstMismatch == 0) firstMismatch = raw.formID;
+            }
+        }
+        record("INFO parity DialogueRecordParser == decodeInfoRecord (19278)",
+               rawInfos.size() == 19278 && badRaw == 0 && matched == 19278 &&
+                   mismatched == 0,
+               std::to_string(matched) + "/" + std::to_string(rawInfos.size()) +
+                   " badRaw=" + std::to_string(badRaw) +
+                   " mismatch=0x" + std::to_string(firstMismatch));
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

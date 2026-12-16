@@ -15,6 +15,15 @@ bool g_unseeded = true;
 
 } // namespace
 
+State save_state() {
+    return State{g_state, g_unseeded};
+}
+
+void restore_state(const State& saved) {
+    g_state = saved.state;
+    g_unseeded = saved.unseeded;
+}
+
 void srand(uint32_t seed) {
     // MSVC treats seed 0 as seed 1.
     g_state = (seed == 0) ? 1u : seed;

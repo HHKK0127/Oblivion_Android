@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: a3c15fe6d5c0abe887afc6a786197ed0ba34a89f -->
+<!-- hash: 8df62548380b8d3e5f3cf8e966bddeba0ca671c6 -->
 
 ## todo
 
@@ -130,6 +130,7 @@
   > 2026-12-16 時点の状況: - QUST: app/src/main/cpp/quest/quest_record.cpp の QuestRecordParser::parse と app/src/main/cpp/assets/esm_reader.cpp の ESMFile::decodeQuest の二重実装。今回の修正で QSTA flags/conditions と quest-level CTDA は揃えたが、今後またドリフトする。 - INFO: app/src/main/cpp/assets/esm_reader.cpp の decodeInfoRecord と app/src/main/cpp/dialogue/dialogue_record.cpp の別パーサ。今回 InfoData の DATA Type/NextSpeaker/Flags と TRDT u32/s32 を修正したが、dialogue_record.cpp 側は未確認。 受入: 一本化、または実 ESM 条件付きで両実装が同一レコードで同値（stage/conditions/targets/INFO DATA/TRDT）を返す pin テストを入れる。
 - [ ] `      #286` 【作製】RACE 体部 INDX 285 件の保持と biped スロット対応
   > 2026-12-16 起票根拠 Lane Q v925 / Lane N v923: - RACE 15 件 × INDX 19 = 285（各 4B、値は 0..8 head 9 個 + male body 0..4 5 個 + female body 0..4 5 個）。全 15 件無圧縮、INDX 値の重複なし。 - head INDX 0..8 のファイル名帰属 [部分確定]: 0 Head, 1/2 Ears, 3 Mouth, 4/5 TeethLower/Upper, 6 Tongue, 7/8 EyeLeft/Right。 - body INDX 0..4 の ICON 帰属 [部分確定]: 0 UpperBody, 1 Leg, 2 Hand, 3 Foot, 4 Tail（Khajiit/Argonian のみ body MODL 非空、MODL は KhajiitTail.NIF / Tail.NIF）。 - 現行 decodeRace は INDX を保持せず、MNAM/FNAM を male/female モデルパスとして読む既知差あり（実データ MNAM/FNAM は 0B マーカー）。RACE body MODL 非空判定で beast/GMST 骨格を選ぶ前提で、285 件を race/gender/slot 付きで保持し、biped スロット（head/body と装備 BMDT の対応）へ写像する。biped の global slot 番号対応は実装時に UESP/EXE で確定。
+- [ ] `      #287` 【修正】SettingsManagerTests のスクラッチを毎回作り直す（tmp/host_tests 非依存）
 
 ## blocked
 
