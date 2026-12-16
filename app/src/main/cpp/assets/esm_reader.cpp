@@ -671,7 +671,7 @@ void ESMFile::decodeNPC(const ESMRecord& rec) {
         if (std::memcmp(sub.tag, "KFFZ", 4) == 0) {
             appendZStrings(sub.data, npc.animationFiles);
         } else if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 8) {
-            FactionMembership fm;
+            SnamFactionEntry fm;
             fm.factionFormID = readU32(sub.data.data());
             fm.rank = sub.data[4];
             fm.unused = {sub.data[5], sub.data[6], sub.data[7]};
@@ -880,7 +880,7 @@ void ESMFile::decodeCreature(const ESMRecord& rec) {
     creature.inheritsSoundsFrom = rec.getFormID("CSCR");
     for (const auto& sub : rec.subRecords) {
         if (std::memcmp(sub.tag, "SNAM", 4) == 0 && sub.size() >= 8) {
-            FactionMembership fm;
+            SnamFactionEntry fm;
             fm.factionFormID = readU32(sub.data.data());
             fm.rank = sub.data[4];
             fm.unused = {sub.data[5], sub.data[6], sub.data[7]};

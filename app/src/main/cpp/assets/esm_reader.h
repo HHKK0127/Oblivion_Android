@@ -256,7 +256,7 @@ inline const char* getAIPackageTypeName(uint8_t type) {
 // One 8-byte SNAM entry: faction FormID + rank + 3 unassigned bytes. Kept for
 // all entries in order; factionID on NPCData/CreatureData remains the first
 // entry's FormID for existing consumers.
-struct FactionMembership {
+struct SnamFactionEntry {
     uint32_t factionFormID = 0;
     uint8_t rank = 0;
     std::array<uint8_t, 3> unused{};
@@ -298,7 +298,7 @@ struct NPCData {
     uint16_t calcMin = 0;
     uint16_t calcMax = 0;
     uint32_t factionID = 0;  // first SNAM FACT FormID (full list in factions)
-    std::vector<FactionMembership> factions;  // all SNAM entries in record order
+    std::vector<SnamFactionEntry> factions;  // all SNAM entries in record order
     // FGGS/FGGA/FGTS: 200/120/200 B on all 2482 records; stored hashed.
     FaceGenBlob faceGenGeometrySymmetric;   // FGGS
     FaceGenBlob faceGenGeometryAsymmetric;  // FGGA
@@ -418,7 +418,7 @@ struct CreatureData {
     uint8_t maxTrainingLevel = 0;
     // References / movement scalars.
     uint32_t factionID = 0;      // first SNAM FACT FormID (full list in factions)
-    std::vector<FactionMembership> factions;  // all SNAM entries in record order
+    std::vector<SnamFactionEntry> factions;  // all SNAM entries in record order
     uint32_t scriptFormID = 0;   // SCRI
     uint32_t deathItemFormID = 0;  // INAM
     std::vector<uint32_t> spellFormIDs;  // SPLO

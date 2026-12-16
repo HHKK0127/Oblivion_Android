@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 0a4e1e4572617d1b933fa37d86e4b1ea2d3e1106 -->
+<!-- hash: 04140e671688bb8be2683173a32a102e8323a322 -->
 
 ## todo
 
@@ -140,8 +140,6 @@
   > 根拠: tmp/re/v927_anim_struct.md（2026-12-16）。 - 既に判明: 43 件×0x24 表 0xB102E0（0 Idle..42 JumpLand）、補助 20 名表 0xB10290、state 0..3 表 0xB102B8、weapon 0..5 表 0xB102C8。getter 0x51AC70/0x51AC60/0x51AC50。IDLE ANAM は IDLE+0x38、既定 4、getter 0x520200/0x520210。packed word 生成 FUN_0051B490、再生 API FUN_005107A0。 - 残り: actor 移動アニメ更新関数（速度→group 3..10 / 0x51AC70 呼出以外の選択経路）、KF ControlledBlock Priority → blend unit priority の写像、IDLE ANAM low7（20 名表）と bit7 の実運用（0x84 のディレクトリ MODL が 0x521450 で棄却されない理由）、必要なら 10.2.0.0 / 10.1.0.106 の 9 本の個別解析。
 - [ ] `      #296` 【RE・低】PACK の残不明点（PKDT bit24/bit11/14/15・状態値5・CTDA index 0x35）を確定する（v932）
   > 根拠: tmp/re/v932_pack_struct.md「次」（2026-12-16）。 - bit24 は UESP 名のみで exe xref 未検出。bit11/14/15 の意味名未確定。0x5660a0 呼出元 47 件の実オブジェクト型（パッケージ以外の +0x1c 流用が混ざっていないか）を照合する。 - 状態機械の完全化: 0x654e7e 呼出元、0x656e84 呼出元（0x650... の HighProcess 更新系列）を追い、状態 0/1/4/6/9 に名前を付ける。 - 状態値 5 の生成条件、CTDA 関数 index 0x35 の意味を確定する。
-- [ ] `      #297` 【低】DialogueRecordParser::parseDialRecord の親 DIAL 判定を実 ESM レイアウトへ修正する
-  > #285 の一本化で parseInfoRecord は decodeInfoRecord 共有になったが、parseDialRecord の親判定だけが旧ヒューリスティックのまま残っている（2026-12-16 記録）。使用箇所 grep 0 件。
 - [ ] `      #298` 【RE・中】BSA 重複 146 キーの解決順と sticky 回転が原作エンジンにあるか確定する（v935）
   > 根拠: tmp/re/v935_si_bsa_order.md（2026-12-16）。 - 候補順: base 6 本 → DLCShiveringIsles - Meshes.bsa (6) → Textures.bsa (7) → Sounds/Voices (8/9) → 他 DLC（renderer.cpp:3263-3323）。 - 既定 kFirstListed（asset_manager.h:171）、候補先頭から最初のヒット（asset_manager.cpp:548-556, 671-683）。base index 0/1 が SI 6/7 より先。 - #272 sticky（archive_list.h:97-112）で直前ヒットが SI 側だと同じパスが SI 勝ちに回転し得る。 - 重複キー 146（Meshes 141 = kf 130 / nif 11、Textures 5）。skeleton.nif / skeletonbeast.nif は base と SI の両方に実在（Y が offset/size 実測）。 - 未確認: 原作エンジンの sticky 有無と回転契機。
 - [ ] `      #299` 【作製・中】複数 BMDT ビットの装備を複数スロットへ同時装着できるようにする（#289 の最下位ビット暫定の解消）
@@ -239,6 +237,8 @@
   > 根拠: tmp/re/v929_bmdt_audit.md（2026-12-16）。 - item_factory.cpp:18-20 コメント: 13 ビット中 一致 2 / 不一致 11 / 欠落 3。正典表に無い名 knee(0x400)/finger(0x800) が 2 件。 - item_factory.cpp:22-26 switch: 正しいのは 0x01→Head のみ。0x08→Body（正: LowerBody）、0x20→Hands（正: Foot）、0x40→Feet（正: RightRing）が誤り。1 値 switch のため 0x04/0x10/0x80/0x100/0x2000/0x8000 等は default に落ちる。 - 正典: 0xb06588 の 16 名（bit0..15 = Head, Hair, UpperBody, LowerBody, Hand, Foot, RightRing, LeftRing, Amulet, Weapon, BackWeapon, SideWeapon, Quiver, Shield, Torch, Tail）、0xb06574=[2,3,4,5,15]、BMDT bit 0x04/0x08/0x10/0x20/0x8000 は v926 と一致。 - 実害: ArmorData::bipedModelID（esm_reader.h:954）は未代入。ARMO 996 件すべて armorBipedToSlot(0)→default Body。設定後は ARMO+CLOT 517 件が誤対応（0x08:151 / 0x20:149 / 0x40:217）。 - exe 側も同じ BMDT 語と 16 表を使用（0x468ff0/0x469020/0x469050/0x4691b0、ARMO+0x64/CLOT+0x5c）。
 - [x] `      #295` 【RE・中】FaceGen 配列の意味・si.ctl・FNAM/SNAM・TRI Md/Ms と重み引数を確定する（v928）
   > 根拠: tmp/re/v928_facegen_struct.md「次」（2026-12-16）。 1. FNAM/RACE SNAM u16 の意味を FUN_00525a70 / FUN_0052cd50 / FUN_00523220 の呼び出し文脈から確定する。 2. si.ctl 末尾 314,160 B の構造と TRI の Md/Ms（表情・視線）の実行時適用経路（BSFaceGenMorphDataHead/Hair 系）を追う。 3. FUN_005c7800 の Tone 変更時呼び出しの描画上の理由と、FUN_00558840 の param_4/param_5 の各呼び出し元（FUN_005c6390 / FUN_005c7070 / FUN_00527860）での重み・アルファ値を確定する。
+- [x] `      #297` 【低】DialogueRecordParser::parseDialRecord の親 DIAL 判定を実 ESM レイアウトへ修正する
+  > #285 の一本化で parseInfoRecord は decodeInfoRecord 共有になったが、parseDialRecord の親判定だけが旧ヒューリスティックのまま残っている（2026-12-16 記録）。使用箇所 grep 0 件。
 
 ## archived
 
