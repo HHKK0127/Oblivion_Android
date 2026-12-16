@@ -85,19 +85,17 @@ bool contains(const std::string& haystack, const std::string& needle) {
     return haystack.find(needle) != std::string::npos;
 }
 
-/// Scratch space for the settings files. The repository's ignored tmp/ folder is
-/// preferred so a failure leaves its artifact where a developer looks for it; the
-/// OS temp directory is the fallback when the runner starts somewhere else.
+/// Scratch space for the settings files. Each run gets a fresh directory under
+/// the OS temp directory (unique per run, removed at the end of runAllTests) so
+/// a previous run's settings.txt/INI can never make a later run fail or pass.
 std::string scratchRoot() {
     std::error_code ec;
-    const fs::path root = fs::path("tmp") / "host_tests" / "settings_manager_cases";
+    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+    const fs::path root = fs::temp_directory_path(ec) /
+        ("oblivion_settings_manager_cases_" + std::to_string(stamp));
+    fs::remove_all(root, ec);
     fs::create_directories(root, ec);
-    if (!ec) {
-        return root.string();
-    }
-    const fs::path fallback = fs::temp_directory_path(ec) / "oblivion_settings_manager_cases";
-    fs::create_directories(fallback, ec);
-    return fallback.string();
+    return root.string();
 }
 
 }  // namespace
@@ -446,8 +444,8 @@ bool SettingsManagerTests::runAllTests() {
                   50);
     }
 
-    // A green run leaves no artifacts behind; a failing one keeps them for inspection.
-    if (getFailCount() == 0) {
+    // The scratch directory is per-run and always removed at the end.
+    {
         std::error_code ec;
         fs::remove_all(root, ec);
     }
