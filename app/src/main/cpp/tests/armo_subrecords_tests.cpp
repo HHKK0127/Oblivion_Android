@@ -115,6 +115,7 @@ bool ArmoSubrecordTests::runAllTests() {
         const ArmorData* bodyArmor = nullptr;
         const ArmorData* feetArmor = nullptr;
         const ArmorData* tailArmor = nullptr;
+        const ArmorData* tailShieldArmor = nullptr;
         for (const auto& armor : armors) {
             if (armor.questItem) questItems++;
             if (armor.scriptID != 0) scri++;
@@ -128,6 +129,7 @@ bool ArmoSubrecordTests::runAllTests() {
             if (armor.formID == 0x00008A76) bodyArmor = &armor;
             if (armor.formID == 0x00008A78) feetArmor = &armor;
             if (armor.formID == 0x0004967B) tailArmor = &armor;
+            if (armor.formID == 0x00049673) tailShieldArmor = &armor;
         }
         record("23 records carry record flag 0x400", questItems == 23,
                "got " + std::to_string(questItems));
@@ -153,6 +155,19 @@ bool ArmoSubrecordTests::runAllTests() {
         record("tail-bit armor 0x0004967B keeps 0x8000 in bipedModelID",
                tailArmor != nullptr && tailArmor->bipedModelID == 0x8004u &&
                    (tailArmor->bipedModelID & 0x8000u) != 0);
+        if (tailArmor) {
+            const auto set = inventory::armorBipedToSlots(tailArmor->bipedModelID);
+            record("0x0004967B set includes Tail(15) and UpperBody(2)",
+                   set[static_cast<uint32_t>(inventory::EquipSlot::Tail)] &&
+                       set[static_cast<uint32_t>(inventory::EquipSlot::UpperBody)]);
+        }
+        record("0x00049673 tail+shield keeps 0xa000 and set Tail(15)+Shield(13)",
+               tailShieldArmor != nullptr &&
+                   tailShieldArmor->bipedModelID == 0xa000u &&
+                   inventory::armorBipedToSlots(tailShieldArmor->bipedModelID)
+                       [static_cast<uint32_t>(inventory::EquipSlot::Tail)] &&
+                   inventory::armorBipedToSlots(tailShieldArmor->bipedModelID)
+                       [static_cast<uint32_t>(inventory::EquipSlot::Shield)]);
         record("known record 0x000972BB was decoded", helmet != nullptr);
         if (helmet != nullptr) {
             record("ICON is the male helmet texture",

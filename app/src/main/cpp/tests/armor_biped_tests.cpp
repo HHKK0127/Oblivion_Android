@@ -103,6 +103,32 @@ bool ArmorBipedTests::runAllTests() {
 
     record("0 bits -> None", armorBipedToSlot(0u) == EquipSlot::None);
 
+    // Set API (#289 §1.3): every set bit maps to its same-index slot, so
+    // multi-bit ARMO/CLOT keep all occupying slots (tail included).
+    for (uint32_t bit = 0; bit < inventory::kArmorBipedSlotCount; ++bit) {
+        const auto set = inventory::armorBipedToSlots(1u << bit);
+        bool onlyThis = set[bit];
+        for (uint32_t other = 0; other < set.size(); ++other) {
+            if (other != bit && set[other]) onlyThis = false;
+        }
+        record("set bit " + std::to_string(bit) + " occupies exactly slot",
+               onlyThis);
+    }
+    const auto tailMulti = inventory::armorBipedToSlots(0x8004u);
+    record("0x8004 set has UpperBody(2) and Tail(15)",
+           tailMulti[static_cast<uint32_t>(EquipSlot::UpperBody)] &&
+               tailMulti[static_cast<uint32_t>(EquipSlot::Tail)] &&
+               !tailMulti[static_cast<uint32_t>(EquipSlot::Shield)]);
+    const auto shieldTail = inventory::armorBipedToSlots(0xa000u);
+    record("0xa000 set has Shield(13) and Tail(15)",
+           shieldTail[static_cast<uint32_t>(EquipSlot::Shield)] &&
+               shieldTail[static_cast<uint32_t>(EquipSlot::Tail)] &&
+               !shieldTail[static_cast<uint32_t>(EquipSlot::UpperBody)]);
+    const auto emptySet = inventory::armorBipedToSlots(0u);
+    bool anyEmpty = false;
+    for (bool occupied : emptySet) anyEmpty = anyEmpty || occupied;
+    record("0 bits set -> empty set", !anyEmpty);
+
     std::printf("[ArmorBipedTests] %d/%d passed\n", getPassCount(),
                 static_cast<int>(results.size()));
     return getFailCount() == 0;
