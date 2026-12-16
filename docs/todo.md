@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 2714eed7f7c8bc14f0d5421c759ffb555cba2d0f -->
+<!-- hash: 10832c5bf8ada47a34ebf0c2e8dd8eaa2466a4b2 -->
 
 ## todo
 
@@ -144,11 +144,10 @@
   > 根拠: tmp/re/v932_pack_struct.md「次」（2026-12-16）。 - bit24 は UESP 名のみで exe xref 未検出。bit11/14/15 の意味名未確定。0x5660a0 呼出元 47 件の実オブジェクト型（パッケージ以外の +0x1c 流用が混ざっていないか）を照合する。 - 状態機械の完全化: 0x654e7e 呼出元、0x656e84 呼出元（0x650... の HighProcess 更新系列）を追い、状態 0/1/4/6/9 に名前を付ける。 - 状態値 5 の生成条件、CTDA 関数 index 0x35 の意味を確定する。
 - [ ] `      #297` 【低】DialogueRecordParser::parseDialRecord の親 DIAL 判定を実 ESM レイアウトへ修正する
   > #285 の一本化で parseInfoRecord は decodeInfoRecord 共有になったが、parseDialRecord の親判定だけが旧ヒューリスティックのまま残っている（2026-12-16 記録）。使用箇所 grep 0 件。
-
-## in_progress
-
-- [ ] `      #289` 【修正・高】item_factory.cpp の BMDT ビット→スロット対応を global biped 16 要素表へ合わせる（v929）
-  > 根拠: tmp/re/v929_bmdt_audit.md（2026-12-16）。 - item_factory.cpp:18-20 コメント: 13 ビット中 一致 2 / 不一致 11 / 欠落 3。正典表に無い名 knee(0x400)/finger(0x800) が 2 件。 - item_factory.cpp:22-26 switch: 正しいのは 0x01→Head のみ。0x08→Body（正: LowerBody）、0x20→Hands（正: Foot）、0x40→Feet（正: RightRing）が誤り。1 値 switch のため 0x04/0x10/0x80/0x100/0x2000/0x8000 等は default に落ちる。 - 正典: 0xb06588 の 16 名（bit0..15 = Head, Hair, UpperBody, LowerBody, Hand, Foot, RightRing, LeftRing, Amulet, Weapon, BackWeapon, SideWeapon, Quiver, Shield, Torch, Tail）、0xb06574=[2,3,4,5,15]、BMDT bit 0x04/0x08/0x10/0x20/0x8000 は v926 と一致。 - 実害: ArmorData::bipedModelID（esm_reader.h:954）は未代入。ARMO 996 件すべて armorBipedToSlot(0)→default Body。設定後は ARMO+CLOT 517 件が誤対応（0x08:151 / 0x20:149 / 0x40:217）。 - exe 側も同じ BMDT 語と 16 表を使用（0x468ff0/0x469020/0x469050/0x4691b0、ARMO+0x64/CLOT+0x5c）。
+- [ ] `      #298` 【RE・中】BSA 重複 146 キーの解決順と sticky 回転が原作エンジンにあるか確定する（v935）
+  > 根拠: tmp/re/v935_si_bsa_order.md（2026-12-16）。 - 候補順: base 6 本 → DLCShiveringIsles - Meshes.bsa (6) → Textures.bsa (7) → Sounds/Voices (8/9) → 他 DLC（renderer.cpp:3263-3323）。 - 既定 kFirstListed（asset_manager.h:171）、候補先頭から最初のヒット（asset_manager.cpp:548-556, 671-683）。base index 0/1 が SI 6/7 より先。 - #272 sticky（archive_list.h:97-112）で直前ヒットが SI 側だと同じパスが SI 勝ちに回転し得る。 - 重複キー 146（Meshes 141 = kf 130 / nif 11、Textures 5）。skeleton.nif / skeletonbeast.nif は base と SI の両方に実在（Y が offset/size 実測）。 - 未確認: 原作エンジンの sticky 有無と回転契機。
+- [ ] `      #299` 【作製・中】複数 BMDT ビットの装備を複数スロットへ同時装着できるようにする（#289 の最下位ビット暫定の解消）
+  > 根拠: tmp/re/v929_bmdt_audit.md / tmp/re/v934_bmdt_census.md（2026-12-16）。 - ESM: ARMO 996 / CLOT 604、BMDT 全件 4B。low16 0 ビット 0 件、表外ビット 0 件。 - 複数ビット: ARMO 94 件、CLOT 101 件。代表例: 0x8004（Weaponbane Cuirass 0x0004967B, UpperBody+Tail）、0xa000（Mountaineer's Shield 0x00049673, Shield+Tail）、0x003c（UpperBody+LowerBody+Hand+Foot）等。 - #289 実装: EquipSlot 16 値を bit index に一致（Head=0..Tail=15, None=16）、armorBipedToSlot(mask) は最下位ビットを返す。 - 受入候補: 複数ビット装備で全ビット分のスロット装着・解除・stats 集計、既存単一ビットは不変。
 
 ## blocked
 
@@ -238,6 +237,8 @@
   > 2026-12-16 起票根拠 Lane Q v925 / Lane N v923: - RACE 15 件 × INDX 19 = 285（各 4B、値は 0..8 head 9 個 + male body 0..4 5 個 + female body 0..4 5 個）。全 15 件無圧縮、INDX 値の重複なし。 - head INDX 0..8 のファイル名帰属 [部分確定]: 0 Head, 1/2 Ears, 3 Mouth, 4/5 TeethLower/Upper, 6 Tongue, 7/8 EyeLeft/Right。 - body INDX 0..4 の ICON 帰属 [部分確定]: 0 UpperBody, 1 Leg, 2 Hand, 3 Foot, 4 Tail（Khajiit/Argonian のみ body MODL 非空、MODL は KhajiitTail.NIF / Tail.NIF）。 - 現行 decodeRace は INDX を保持せず、MNAM/FNAM を male/female モデルパスとして読む既知差あり（実データ MNAM/FNAM は 0B マーカー）。RACE body MODL 非空判定で beast/GMST 骨格を選ぶ前提で、285 件を race/gender/slot 付きで保持し、biped スロット（head/body と装備 BMDT の対応）へ写像する。biped の global slot 番号対応は実装時に UESP/EXE で確定。
 - [x] `      #287` 【修正】SettingsManagerTests のスクラッチを毎回作り直す（tmp/host_tests 非依存）
   > 2026-12-16: scratchRoot() を OS temp の per-run 一意ディレクトリに変更し終了時に削除（commit 71f70781）。host_hermetic2 で SettingsManagerTests PASS、別レーン完了後の host_hermetic3 で ALL GREEN。
+- [x] `      #289` 【修正・高】item_factory.cpp の BMDT ビット→スロット対応を global biped 16 要素表へ合わせる（v929）
+  > 根拠: tmp/re/v929_bmdt_audit.md（2026-12-16）。 - item_factory.cpp:18-20 コメント: 13 ビット中 一致 2 / 不一致 11 / 欠落 3。正典表に無い名 knee(0x400)/finger(0x800) が 2 件。 - item_factory.cpp:22-26 switch: 正しいのは 0x01→Head のみ。0x08→Body（正: LowerBody）、0x20→Hands（正: Foot）、0x40→Feet（正: RightRing）が誤り。1 値 switch のため 0x04/0x10/0x80/0x100/0x2000/0x8000 等は default に落ちる。 - 正典: 0xb06588 の 16 名（bit0..15 = Head, Hair, UpperBody, LowerBody, Hand, Foot, RightRing, LeftRing, Amulet, Weapon, BackWeapon, SideWeapon, Quiver, Shield, Torch, Tail）、0xb06574=[2,3,4,5,15]、BMDT bit 0x04/0x08/0x10/0x20/0x8000 は v926 と一致。 - 実害: ArmorData::bipedModelID（esm_reader.h:954）は未代入。ARMO 996 件すべて armorBipedToSlot(0)→default Body。設定後は ARMO+CLOT 517 件が誤対応（0x08:151 / 0x20:149 / 0x40:217）。 - exe 側も同じ BMDT 語と 16 表を使用（0x468ff0/0x469020/0x469050/0x4691b0、ARMO+0x64/CLOT+0x5c）。
 
 ## archived
 

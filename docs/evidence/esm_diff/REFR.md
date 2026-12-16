@@ -29,8 +29,16 @@ ACRE count=1,473 (compressed 0)
 ## 45 分上限での切り分け（記録・未実装）
 
 - 現行のコア（配置・向き・スケール・ドア XTEL・所属セル・種別）に型ずれは無い。
-- 残り約 20 サブレコード（XLOC 施錠、XESP enable parent、XOWN/XRNK/XGLB 所有、
-  XMRK/FNAM/TNAM マップマーカー、XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED、
-  ONAM、FULL など）は 1M 件のメモリ増と時間のため今回は実装せず記録のみ。
-  必要になった時点で個別チケット化する。
-- ACHR/ACRE の XESP/XRGD/XMRC/XHRS 等も同様に記録のみ。
+- 2026-12-16 #284: `ReferenceData::Extra`（unique_ptr、希少サブレコードがある参照のみ
+  ~15k 件が確保）に以下を実装:
+  - `XESP`（8B: enable parent FormID u32@0 / flags u8@4）
+  - `XLOC`（12B: lockLevel u8@0 / lockKey FormID u32@4 / lockFlags u8@8 bit2=Leveled Lock;
+    UESP の bytes5-8 記述は xEdit と 1 バイトずれており xEdit を採用）
+  - `XOWN`/`XRNK`/`XGLB`（所有）、`XMRK`/`FNAM`/`TNAM`/`FULL`（マップマーカー）
+  - `XTRG`/`XRTM`/`XLCM`/`XCNT`/`ONAM`/`XSED`
+  - `XRGD`（ACHR/ACRE、可変長を raw 保持）
+  代表 pin: 0x5E496 XESP=0x5E49C、0x87FA6 XLOC(7,0,0x04)、0x18D896 XMRK FNAM=3/TNAM=3、
+  0x65420 XOWN=0x1CF76 + XLOC(30,0,0x04)、0x91D67 XTRG=0x8E21A、
+  0x6F38D ACHR XRGD 504B、0x70F51 ACRE XRGD 476B。
+- 未実装・記録のみ: XLOD 12B、XACT、XPCI、XCHG/XHLT/XSOL、XMRC/XHRS（ACHR/ACRE）、
+  ACHR/ACRE のその他 rare フィールド。モジュールのメモリ節約のため Extra に入れていない。

@@ -37,7 +37,7 @@ MGEF    | DATA 36B/64B (flags@0 修正), ESCE, 任意 7 フィールド | -     
 RACE    | DATA boosts/flags/体格4floats, ATTR, SPLO/HNAM/ENAM, VNAM/DNAM/CNAM/PNAM/UNAM | XNAM faction (34件 8B), FaceGen blobs FGGS/FGGA/FGTS, INDX+MODL+MODB+ICON body/face part, SNAM 2B, MNAM/FNAM fallback 保留, startingHealth (#016 段2) | PNAM/UNAM required 欠落 8件      | MNAM/FNAM (#003) | RACE.md
 NPC_    | ACBS (level s16@10含む), AIDT, DATA 33B, CNAM/RNAM/SNAM先頭, INAM/SCRI/SPLO/HNAM/LNAM/ENAM/HCLR/ZNAM/FNAM | FaceGen FGGS/FGGA/FGTS, KFFZ, 複数 SNAM (先頭のみ), PC level offset 負値の実解決, NAM0/NAM1 | -                                | 体力/level clamp/商人 gold (§6) | NPC_.md / NPC_class.md
 CREA    | ACBS, AIDT, DATA 20B, RNAM/Attack reach, ZNAM/TNAM/BNAM/WNAM/CSCR/SCRI/INAM/SPLO | NIFZ/NIFT/MOD*, CSDT/CSDC/CSDI sound types, KFFZ, 複数 SNAM, NAM0/NAM1, PC level offset 負値 | -                                | 体力/level clamp/商人 gold (§6) | CREA.md
-PACK    | PKDT 8B/4B, PLDT/PTDT 12B, PSDT (month/dayOfWeek/date/time/duration), CTDA 6172 | CTDT 20B (18件, 旧条件形式)                              | -                                | AI 移動 (§7) | PACK.md
+PACK    | PKDT 8B/4B, PLDT/PTDT 12B, PSDT (month/dayOfWeek/date/time/duration), CTDA 6172 + CTDT 18 (conditions 6190) | -                              | -                                | AI 移動 (§7) | PACK.md
 CELL    | DATA flags 1B (bit0 interior), XCLC, XCLL 36B, XCLW/XCWT, XCMT/XCCM/XOWN/XGLB/XRNK/XCLR | - (色のバイト順正規化は未実施)                          | DATA bit0 は xEdit 採用 (UESP食い違い記録) | 屋外セル配置 (§7) | CELL.md
 GLOB    | EDID, FNAM type u8, FLTV f32 (94件, 一致)       | -                                                        | -                                | -          | GLOB.md
 GMST    | EDID, DATA (EDID 先頭 s/f/i で型分け, 382件)     | -                                                        | -                                | -          | GMST.md
@@ -68,9 +68,9 @@ QUST    | DATA flags/prio, INDX s16, QSDT/SCHR/SCDA/SCTX/SCRO/CNAM, 直下CTDA 7
 DIAL    | EDID/FULL/DATA type, QSTI 4372 FormID 配列 (3817)      | flags は xEdit に無し(常に0)                             | -                                | -          | DIAL.md
 INFO    | DATA Type/NextSpeaker/Flags に修正, TRDT u32/s32, QSTI/NAM1/NAM2, NAME/TCLT/TCLF 配列, SCHD 47件, scripts (19278) | CTDT 72件 (旧条件) | - | - | INFO.md
 CLMT    | EDID, WLST 8B 配列 (weatherFormID+chance, 32件), TNAM 6B | FNAM/GNAM sun path, MODL/MODB model (未接続)          | -                                | -          | CLMT.md
-REFR    | NAME 4B, DATA 24B (pos xyz + rot xyz), XSCL, XTEL 28B, cell/refType | 残り約 20 サブレコード (XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL) | - | DATA 座標照合 (§7) | REFR.md
-ACHR    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XMRC/XHRS 等 (記録のみ)                          | -                                | (REFR と同様) | REFR.md
-ACRE    | NAME/DATA 24B/cell/refType (REFR と共通)          | XESP/XRGD/XOWN/XSCL 等 (記録のみ)                         | -                                | (REFR と同様) | REFR.md
+REFR    | NAME 4B, DATA 24B, XSCL, XTEL 28B, cell/refType, Extra (XESP/XLOC/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/FULL/XTRG/XRTM/XLCM/XCNT/ONAM/XSED/XRGD) | XLOD/XACT/XPCI/XCHG/XHLT/XSOL (記録のみ) | - | DATA 座標照合 (§7) | REFR.md
+ACHR    | NAME/DATA 24B/cell/refType + Extra (XESP/XRGD/XOWN/XRNK/XGLB/XTRG 等 REFR 共通) | XMRC/XHRS 等 (記録のみ)                    | -                                | (REFR と同様) | REFR.md
+ACRE    | NAME/DATA 24B/cell/refType + Extra (XESP/XRGD/XOWN/XRNK/XGLB/XTRG 等 REFR 共通) | XMRC/XHRS 等 (記録のみ)                    | -                                | (REFR と同様) | REFR.md
 WRLD    | DATA flags 1B, NAM0/NAM9 bounds f32, WNAM/CNAM/NAM2/SNAM, ICON map path, MNAM 16B | OFST (可変長オフセット表; 保持しない)                     | -                                | -          | WRLD.md
 REGN    | RCLR mapColor, WNAM, ICON, RDAT entries, RDWT/RDOT/RDGS 配列展開 | RPLI/RPLD 点列, RDSD サウンド, RDOT 残り48B              | -                                | -          | REGN.md
 LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/VCLR は保持しない(既存方針)                        | -                                | -          | LAND.md

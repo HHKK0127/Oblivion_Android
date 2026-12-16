@@ -50,8 +50,11 @@ ZNAM=0x00078C35, FNAM=0x358E, SPLO=[0x00041F3E]
 
 ## 未実装・記録のみ
 
-- FaceGen 生バイト FGGS/FGGA/FGTS、KFFZ、複数 SNAM（先頭のみ保持）、
+- FaceGen 生バイト FGGS/FGGA/FGTS、複数 SNAM（先頭のみ保持）、
   各 NPC の装備/顔アクセサリ等の追加処理（消費側未接続）。
+- 2026-12-16 #284: `MODL`（2482件）を `modelPath`、`KFFZ`（3件、1 サブレコード内に
+  複数の NUL 区切りアニメーション名）を `animationFiles` に保持。NPC_ に NIFZ/NIFT/
+  CSDT/CSDI/MOD2..4 は 0 件（CREA 側のみ）。
 - PC level offset 負値の実解決は 2026-12-16 に部分実装: レベルドリスト経由の spawn では
   playerLevel を渡して `max(1, playerLevel + level)`（UESP 準拠、最小 1）を適用。
   直接配置（renderer の createNPCFromESM 呼び出し）は playerLevel 未渡しのため従来どおり clamp 1。

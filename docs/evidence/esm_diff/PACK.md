@@ -30,7 +30,12 @@ EDID 7202 件（7 件は EDID 欠落）
 - PLDT/PTDT の 12B レイアウトは一致（type/formid/radius or count）。
 - PSDT は Time@3 / Duration@4 のみ読んでいた。Month@0 / DayOfWeek@1 / Date@2 を
   `scheduleMonth` / `scheduleDayOfWeek` / `scheduleDate` として追加（既存 startHour は維持）。
-- CTDA は conditionCount に数えている（6172 件一致）。CTDT 18 件は未実装・記録のみ。
+- CTDA は conditionCount に数えている（6172 件一致）。
+- 2026-12-16 #284: CTDT 18 件を実装（20B 旧条件形式、先頭 20B は CTDA と同一レイアウトで
+  `QuestRecordParser::parseCondition` がそのまま読める）。`AIPackageData` に
+  `ctdtCount` と `conditions`（CTDA+CTDT 合計 6190、subrecord 順）を追加。
+  `conditionCount` は既存互換のため CTDA のみ 6172 のまま。
+  代表 0x0002930D: CTDT 2 件（function 45/value 1.0/param1 20、function 67/param1 0x280AA）。
 
 ## テスト pin
 

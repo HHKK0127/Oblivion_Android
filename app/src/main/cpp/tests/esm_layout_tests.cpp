@@ -2124,6 +2124,129 @@ bool EsmLayoutTests::runAllTests() {
                sample ? std::to_string(sample->infoFlags) : "missing");
     }
 
+    // #284: NPC_/CREA model+sound enumeration, REFR/ACHR/ACRE extra
+    // subrecords, PACK CTDT old-form conditions.
+    {
+        const auto& npcs = esm.getNPCs();
+        const oblivion::NPCData* sheo = nullptr;
+        for (const auto& n : npcs) {
+            if (n.formID == 0x0006371E) sheo = &n;
+        }
+        record("NPC_ 0x0006371E MODL/KFFZ",
+               sheo && sheo->modelPath == "Characters\\_Male\\skeleton.NIF" &&
+               sheo->animationFiles.size() == 3 &&
+               sheo->animationFiles[0] == "Forward_SheogorathWithCane.kf" &&
+               sheo->animationFiles[2] == "TurnRight_SheogorathWithCane.kf",
+               sheo ? std::to_string(sheo->animationFiles.size()) : "missing");
+
+        const auto& creatures = esm.getCreatures();
+        const oblivion::CreatureData* jygg = nullptr;
+        const oblivion::CreatureData* skel = nullptr;
+        size_t creaSoundTypes = 0, creaNifz = 0, creaKffz = 0;
+        for (const auto& c : creatures) {
+            creaSoundTypes += c.soundTypes.size();
+            creaNifz += c.modelList.size();
+            creaKffz += c.animationFiles.size();
+            if (c.formID == 0x000825BF) jygg = &c;
+            if (c.formID == 0x00080D25) skel = &c;
+        }
+        record("CREA 0x000825BF NIFZ/NIFT/CSDT/CSDI/CSDC",
+               jygg && jygg->modelList.size() == 1 &&
+               jygg->modelList[0] == "Jyggylag.NIF" &&
+               jygg->hasModelListTextureInfo &&
+               jygg->modelListTextureInfo == 0 &&
+               jygg->soundTypes.size() == 5 &&
+               jygg->soundTypes[0].type == 0 &&
+               jygg->soundTypes[0].soundFormID == 0x0008F136 &&
+               jygg->soundTypes[0].chance == 100 &&
+               jygg->soundTypes[4].type == 8 &&
+               jygg->soundTypes[4].soundFormID == 0x0008F13A,
+               jygg ? std::to_string(jygg->soundTypes.size()) : "missing");
+        record("CREA 0x00080D25 NIFZ multi-string / NAM0 blood spray",
+               skel && skel->modelList.size() == 2 &&
+               skel->modelList[0] == "Skellie.NIF" &&
+               skel->modelList[1] == "Skull.NIF" &&
+               skel->bloodSprayPath == "Effects\\skeletonBloodSpray.NIF" &&
+               skel->soundTypes.size() == 7 &&
+               skel->soundTypes[2].type == 4 &&
+               skel->soundTypes[2].chance == 0x4B,
+               skel ? std::to_string(skel->soundTypes.size()) : "missing");
+        record("CREA aggregate modelList 4043 / soundTypes 669 / KFFZ 879",
+               creaNifz == 4043 && creaSoundTypes == 669 && creaKffz == 879,
+               std::to_string(creaNifz) + "/" + std::to_string(creaSoundTypes) +
+                   "/" + std::to_string(creaKffz));
+
+        const auto& refs = esm.getReferences();
+        const ReferenceData* xesp = nullptr;
+        const ReferenceData* xloc = nullptr;
+        const ReferenceData* marker = nullptr;
+        const ReferenceData* ownerLock = nullptr;
+        const ReferenceData* xtrg = nullptr;
+        const ReferenceData* ragdoll = nullptr;
+        const ReferenceData* ragdollCrea = nullptr;
+        for (const auto& r : refs) {
+            if (r.formID == 0x0005E496) xesp = &r;
+            if (r.formID == 0x00087FA6) xloc = &r;
+            if (r.formID == 0x0018D896) marker = &r;
+            if (r.formID == 0x00065420) ownerLock = &r;
+            if (r.formID == 0x00091D67) xtrg = &r;
+            if (r.formID == 0x0006F38D) ragdoll = &r;
+            if (r.formID == 0x00070F51) ragdollCrea = &r;
+        }
+        record("REFR 0x5E496 XESP enable parent",
+               xesp && xesp->extra && xesp->extra->hasEnableParent &&
+               xesp->extra->enableParentFormID == 0x0005E49C &&
+               xesp->extra->enableParentFlags == 0);
+        record("REFR 0x87FA6 XLOC lock 7 / key 0 / flags 4",
+               xloc && xloc->extra && xloc->extra->hasLock &&
+               xloc->extra->lockLevel == 7 &&
+               xloc->extra->lockKeyFormID == 0 &&
+               xloc->extra->lockFlags == 0x04);
+        record("REFR 0x18D896 map marker FNAM/TNAM",
+               marker && marker->extra && marker->extra->isMapMarker &&
+               marker->extra->mapFlags == 3 &&
+               marker->extra->mapMarkerType == 3);
+        record("REFR 0x65420 owner + XLOC 30",
+               ownerLock && ownerLock->extra &&
+               ownerLock->extra->ownerFormID == 0x0001CF76 &&
+               ownerLock->extra->hasLock &&
+               ownerLock->extra->lockLevel == 30 &&
+               ownerLock->extra->lockFlags == 0x04);
+        record("REFR 0x91D67 XTRG",
+               xtrg && xtrg->extra &&
+               xtrg->extra->targetFormID == 0x0008E21A);
+        record("ACHR/ACRE XRGD raw retained",
+               ragdoll && ragdoll->extra && ragdoll->extra->hasRagdoll &&
+               ragdoll->extra->ragdollData.size() == 504 &&
+               ragdollCrea && ragdollCrea->extra &&
+               ragdollCrea->extra->hasRagdoll &&
+               ragdollCrea->extra->ragdollData.size() == 476,
+               ragdoll ? std::to_string(ragdoll->extra->ragdollData.size()) : "missing");
+
+        const auto& packs = esm.getPackages();
+        size_t ctda = 0, ctdt = 0, parsedConds = 0;
+        const AIPackageData* ctdtPack = nullptr;
+        for (const auto& p : packs) {
+            ctda += p.conditionCount;
+            ctdt += p.ctdtCount;
+            parsedConds += p.conditions.size();
+            if (p.formID == 0x0002930D) ctdtPack = &p;
+        }
+        record("PACK CTDA 6172 + CTDT 18 -> conditions 6190",
+               ctda == 6172 && ctdt == 18 && parsedConds == 6190,
+               std::to_string(ctda) + "/" + std::to_string(ctdt) + "/" +
+                   std::to_string(parsedConds));
+        record("PACK 0x2930D CTDT parsed conditions",
+               ctdtPack && ctdtPack->ctdtCount == 2 &&
+               ctdtPack->conditions.size() == 2 &&
+               ctdtPack->conditions[0].functionIndex == 45 &&
+               ctdtPack->conditions[0].comparisonValue == 1.0f &&
+               ctdtPack->conditions[0].param1 == 20 &&
+               ctdtPack->conditions[1].functionIndex == 67 &&
+               ctdtPack->conditions[1].param1 == 0x000280AA,
+               ctdtPack ? std::to_string(ctdtPack->conditions.size()) : "missing");
+    }
+
     const auto t1 = std::chrono::high_resolution_clock::now();
     std::printf("[EsmLayoutTests] finished in %.1f ms\n",
                 std::chrono::duration<float, std::milli>(t1 - t0).count());

@@ -45,8 +45,10 @@ CSCR=0x00097A36, SNAM first=0x00019F10, SPLO=[0x0002B53D, 0x00181D0F]
 
 ## 未実装・記録のみ
 
-- NIFZ/NIFT/MOD*/KFFZ のモデル列挙、CSDT/CSDC/CSDI の Sound Types、
-  NAM0/NAM1 blood strings、複数 SNAM（先頭のみ保持）。
+- 複数 SNAM（先頭のみ保持）、MODB/MODT の型付き保持は未実装。
+- 2026-12-16 #284: NIFZ/KFFZ（1 サブレコード内に複数 NUL 区切り、合計 modelList 4043 / animationFiles 879）、
+  NIFT 4B（338件、全件 0）、CSDT/CSDI/CSDC 669 組（type/soundFormID/chance）、
+  NAM0 69 / NAM1 10（blood spray/decal）を実装。
 - PC level offset 負値の実解決は 2026-12-16 に部分実装（NPC_.md と同じ: leveled spawn は playerLevel+offset、直接配置は clamp 1）。
 
 ## テスト pin
