@@ -377,15 +377,6 @@ public:
     // Parse a single INFO record from raw ESM subrecords
     static DialogueInfoRecord parseInfoRecord(const ESMRecord& record);
 
-    // Parse a DIAL record and its child INFO records
-    static DialogueDialRecord parseDialRecord(const ESMRecord& record,
-                                               const std::vector<ESMRecord>& infoRecords);
-
-    // Parse all DIAL/INFO records from ESM
-    static std::vector<DialogueDialRecord> parseAllDialogues(
-        const std::vector<ESMRecord>& dialRecords,
-        const std::vector<ESMRecord>& infoRecords);
-
     // Decode filter conditions from CTDA subrecords
     static void decodeConditions(DialogueInfoRecord& info, const ESMRecord& record);
 

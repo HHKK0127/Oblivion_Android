@@ -156,59 +156,6 @@ DialogueInfoRecord DialogueRecordParser::parseInfoRecord(const ESMRecord& record
     return info;
 }
 
-DialogueDialRecord DialogueRecordParser::parseDialRecord(
-    const ESMRecord& record,
-    const std::vector<ESMRecord>& infoRecords) {
-
-    DialogueDialRecord dial;
-    dial.formID = record.formID;
-    dial.editorID = record.getString("EDID");
-    dial.fullName = record.getString("FULL");
-
-    // DATA - dialog type and flags
-    {
-        const SubRecord* sub = record.findSubRecord("DATA");
-        if (sub && sub->data.size() >= 1) {
-            dial.type = static_cast<DialogueType>(sub->data[0]);
-            if (sub->data.size() >= 2) {
-                dial.flags = sub->data[1];
-            }
-        }
-    }
-
-    // Collect child INFO records
-    for (const auto& infoRec : infoRecords) {
-        // Check if this INFO's NAME points to this DIAL
-        uint32_t parentDialFormID = infoRec.getFormID("NAME");
-        if (parentDialFormID == dial.formID) {
-            dial.infos.push_back(parseInfoRecord(infoRec));
-        }
-    }
-
-    LOGI("Parsed DIAL record: formID=0x%08X editorID=%s type=%d infos=%zu",
-         dial.formID, dial.editorID.c_str(), static_cast<int>(dial.type),
-         dial.infos.size());
-
-    return dial;
-}
-
-std::vector<DialogueDialRecord> DialogueRecordParser::parseAllDialogues(
-    const std::vector<ESMRecord>& dialRecords,
-    const std::vector<ESMRecord>& infoRecords) {
-
-    std::vector<DialogueDialRecord> result;
-    result.reserve(dialRecords.size());
-
-    for (const auto& dialRec : dialRecords) {
-        result.push_back(parseDialRecord(dialRec, infoRecords));
-    }
-
-    LOGI("Parsed %zu DIAL records with %zu total INFO records",
-         result.size(), infoRecords.size());
-
-    return result;
-}
-
 void DialogueRecordParser::decodeConditions(DialogueInfoRecord& info, const ESMRecord& record) {
     // Re-parse conditions from raw record
     info.conditions.clear();
