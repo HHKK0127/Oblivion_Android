@@ -2,6 +2,17 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 — #293 屋外再検証 PASS（旧判定無効化）・軸確認・描画/BSA/配置の3修正
+
+- **裁定**: 2026-12-16 の旧 #293「Khajiit/Argonian 5 部位欠落」は **worldspace 不一致のため無効**（旧 Khajiit 0x823B6 は SEWorld WRLD 0x9f18 grid(-1,2)、旧 Argonian 0x18FEE は SETheFringe WRLD 0x11f7b grid(-9,-1) でカメラの Tamriel ではなかった）。再選定は「カメラと同じ worldspace・同じセル、XESP 親なし/有効、屋外 Khajiit 1 + Argonian 1、撮影前にセル/座標/地面高さ差を確認」。
+- **軸確認（[確定(データ)] ESM raw）**: 配置は ESM DATA の 3 float 目（Z-up）を engine Y に、地面は VHGT を cell-local (x=DATA.x, y=DATA.y) で展開。Tamriel の LAND 付き ACHR 8 体のうち 7 体は |z-land| <= 18（中央値 3.5）、`0xc535f` のみ diff 1303（LAND 304 vs z 1606.8 の ESM 側外れ値）。軸の取り違えではない。
+- **修正**:
+  - `9e0c9114`: main worldspace の world-persistent ACHR（CellChild label 0x00023777、flags 0x400、224 体）が `getCellByFormID(0x23777)==null` で配置スキップされていた問題を修正。`ReferenceData.worldspaceFormID`（保持は e55af92b に含まれる）が mainWorldspace と一致する actor ref を絶対座標で配置。
+  - `e0f93b28`: `RetroFilter` の sceneFBO に depth renderbuffer (`GL_DEPTH_COMPONENT24`, `GL_DEPTH_ATTACHMENT`) が無く GL_DEPTH_TEST が実効せず、屋外で terrain/sky が後に描いて NPC を上書き・地形の丘も消えていた問題を修正。readback 診断: NPC draw 直後 `px=(749,667) rgba=(115,105,90)` → 最終画素 `(24,28,33)`。
+  - `0e70119a`: `bsa-core` の hash_index が hash 1 件しか保持せず、同名別フォルダ（`creatures\horse\tail.nif` と `characters\argonian\tail.nif`）の衝突で Argonian `Tail.NIF` が find_file 不能（4/4）だった問題を `HashMap<u64, Vec<usize>>` + フルパス照合に修正（回帰テスト追加）。
+- **検証**: 実機 `emulator-5554` / Tamriel cell (10,2): Khajiit Vajhira ACHR 0x26b57 = NPC 1147 `bind-pose parts: 5/5`、Argonian Hunting Tail ACHR 0x9823c = NPC 1093 `bind-pose parts: 5/5`、`renderNpcMeshes: actors=4 parts=17`。`docs/evidence/293/outdoor_after_fp.png` / `outdoor_npcinfo_1147_khajiit.png` / `outdoor_npcinfo_1093_argonian.png` / `outdoor_before_depthfix_fp.png`。`cargo test --offline --workspace` EXIT=0、`tools/host_tests/run_host_tests.sh` ALL GREEN（57 suites, EXIT=0）。tsumugi #293 done。
+- **未確認**: 他の Tamriel 屋外 Khajiit/Argonian 候補の個別実機確認、屋外/屋内の他セル回帰、NPC アニメーション/FaceGen（対象外）。深度アタッチメント修正は引擎全体の描画順に影響。
+
 ## 2026-12-17 — #284 消費側接続・LIGH 補正
 
 - **検証**: `tools/host_tests/run_host_tests.sh` の既定 `OBLIVION_HOST_JOBS`（nproc/2 を 2..6 に clamp）を 2026-12-17 11:42 JST に既定パスでフル実走（`OBLIVION_HOST_JOBS` 未設定、run dir `artifacts/run_20261217-111859_52774`）。`HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) skipped)`、`EsmLayoutTests 396/396`、`EsmBehaviorTests 32/32`。成功時掃除で run dir に `summary.txt` のみ残ることを確認 → **既定は検証済み**（前回は明示 22 バイパスで未検証だった記録を更新）。

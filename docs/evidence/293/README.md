@@ -1,3 +1,71 @@
+# #293 Khajiit / Argonian の RACE 19 部品・骨格選択 実機確認
+
+## 2026-12-17 再検証（有効） — 屋外 PASS・旧判定は無効
+
+### 旧判定の無効化
+
+- 2026-12-16 の旧「5 部位欠落」判定（下記「初回計測」）は **worldspace 不一致のため無効**。
+  - 旧 Khajiit 対象 ACHR `0x000823B6` M'desi は WRLD `0x9f18` `SEWorld`（grid `(-1,2)`）の REFR で、カメラの Tamriel 主世界 `(-704.4, 1038.1, 8918.9)` には不在。
+  - 旧 Argonian 対象 ACHR `0x00018FEE` Adventurer は WRLD `0x11f7b` `SETheFringe`（grid `(-9,-1)`）の REFR。
+  - 旧実測座標も (x, z, y) の取り違えを含んでいた。以下は歴史的記録として残す。
+
+### 軸の確認（取り違えなし）
+
+- 配置は `renderer.cpp` の `worldPos(ref.position.x, ref.position.z, ref.position.y)`（ESM Z-up → engine Y-up、鉛直 = ESM DATA 3 float 目）。
+- 地面は `TerrainData::expandHeights()` の VHGT 33x33 を cell-local `(x=DATA.x, y=DATA.y)` で展開し、`worldX=baseX+x*step / worldZ=baseZ+y*step / height` で同じ軸。
+- Tamriel の LAND 付き ACHR 8 体の実測: 7 体は `|z - land(x,y)| <= 18`（中央値 3.5、例: `0x26b57` 0・`0x9823c` 0・`0xc5360` 2・`0xa349a` 3・`0xc5361` 4・`0xc5362` 18）。例外は `0x000C535F` Highwayman のみ `LAND 304 vs z 1606.8`（diff 1303、ESM 側の外れ値）。同一セル (14,7) の REFR 99 体も 71 体が `|diff|<=50`（中央値 -14.7）。
+- 結論: 軸の取り違えではなく、下記 3 件の実装/エンジン欠陥が屋外で NPC を見えなくしていた。
+
+### 修正 1: world-persistent ACHR の配置スキップ
+
+- Tamriel の world-persistent ACHR 224 体（GRUP type 6 label `0x00023777`、record flags `0x400`。Vajhira `0x26b57`・Hunting Tail `0x9823c` 等）は、cell registry が疑似セル `0x23777` を実セル `0x0000808B`（grid 0,0 の LAND 保持）に置換するため `getCellByFormID(0x23777)==null` となり、placement で全スキップされていた。
+- `ReferenceData::worldspaceFormID` を追加し（`esm_reader.cpp` の decodeReference / decodeActorReference で `rec.worldspaceFormID` を保持）、main worldspace の actor ref は所有 cell が未登録でも絶対座標で配置するよう修正。AI package 位置索引も同じ条件へ。
+- 修正後ログ: `Placed NPC: 0x0001A118 'S'fara' at (89032.2, 566.9, -34488.9)` 等、先頭から persistent actors が配置（`Placed 344 actors ...`）。
+
+### 修正 2: RetroFilter sceneFBO の深度アタッチメント欠落（屋外描画の主因）
+
+- `RetroFilter::createFramebuffers()` の sceneFBO は `GL_COLOR_ATTACHMENT0` のテクスチャのみで **depth renderbuffer が無かった**。そのため scene パスの `GL_DEPTH_TEST` は実効せず、描画順の後のパスが常に上書き:
+  - 屋外: 地平線より上は最後の sky dome が上書き、下は terrain が上書き → NPC の全身が消え、地形の丘も空に潰れて地平線が一直線に見えていた。
+  - 屋内: terrain / sky pass が無いため NPC は見えていた（#300 の屋内証拠と整合）。
+- 診断（一時ログ）: NPC draw 直後の `glReadPixels` は `px=(749,667)` で `rgba=(115,105,90,255)`（NPC の色）を返し、`glIsEnabled(GL_DEPTH_TEST)=1 / GL_DEPTH_WRITEMASK=1 / depthFunc=0x203` だが最終画面は地形色 `(24,28,33)`。sceneFBO に深度が無いことと一致。
+- 修正: `sceneDepthRBO` を生成し `GL_DEPTH_COMPONENT24` で `GL_DEPTH_ATTACHMENT` へアタッチ（生成・resolution 変更時の削除・cleanup を追加。`retro_filter.h/.cpp`）。
+- 修正後: 屋外で地形の丘が正しく陰影付きで見え、T-pose の NPC が地形・空に上書きされず表示（`outdoor_after_fp.png`）。修正前の同一条件スクショは `outdoor_before_depthfix_fp.png`（平坦な地平線と NPC 不在）。
+
+### 修正 3: BSA 重複ファイルハッシュ（Argonian Tail.NIF）
+
+- `bsa-core::Archive::parse()` は `HashMap<u64, usize>` に hash→1 entry を上書き登録していた。BSA の 64-bit ファイルハッシュは **フォルダを含まないファイル名のみ**から計算されるため、`meshes\creatures\horse\tail.nif` と `meshes\characters\argonian\tail.nif` が同じ hash を持ち、後勝ちで片方が照合不能になっていた。
+- 実機ログ: `resolveNpcBodyPartPaths: RACE body MODL not found: meshes/characters/argonian/tail.nif`（ファイルは `Oblivion - Meshes.bsa` に size 11300 / off 338562882 で実在。v930 CSV とも一致）。このため Argonian だけ 4/4 ロード（tail 欠落）だった。
+- 修正: `hash_index: HashMap<u64, Vec<usize>>` の bucket にし、`find_file` は同一 hash の全候補から正規化フルパス一致を返す。`bsa-core` に同一ファイル名・別フォルダの回帰テストを追加（`find_file_resolves_same_name_across_folders`）。
+- 修正後: `NPC 1093 bind-pose parts: 5/5 loaded from 5 paths`（Argonian）、`NPC 1147 bind-pose parts: 5/5 loaded from 5 paths`（Khajiit）。
+
+### 再選定条件と結果（2026-12-17 実機 `emulator-5554`、1920x1200 / 240dpi）
+
+- 条件: カメラと同じ worldspace・同じセル（座標の属する Tamriel cell）、XESP 親なし/有効、屋外 Khajiit 1 + Argonian 1、撮影前にセル・座標・地面高さ差を確認。
+- 候補（`tmp/opencode/probe_candidates2.py` 出力、ESM raw）:
+  - Khajiit Vajhira: ACHR `0x00026B57` / base `0x0001EC5D`、Tamriel cell grid `(10,2)`、pos `(43155.5, 10455.9, 4296.0)`、LAND height 4296（diff 0）、XESP なし。
+  - Argonian Hunting Tail: ACHR `0x0009823C` / base `0x00098295`、同 cell `(10,2)`、pos `(43059.2, 10302.8, 4296.0)`、LAND height 4296（diff 0）、XESP なし。
+- 操作: `settime 12` → `show1stperson`（ログ確認）→ `teleportcell 10 2`（listener `(43008,4296,10240)`）→ `moverel 148 616`（listener `(43156,4296,10856)`）。
+- 実機ログ（`outdoor_log_excerpt.txt`）: `NPC 1147 bind-pose parts: 5/5 loaded from 5 paths`、`NPC 1093 bind-pose parts: 5/5 loaded from 5 paths`、`renderNpcMeshes: actors=4 parts=17`。
+- npcinfo（`outdoor_npcinfo_1147_khajiit.png` / `outdoor_npcinfo_1093_argonian.png`）:
+  - NPC 1147: `Race: Khajiit` / `Class: Hunter` / Position `(43107.957031, 4296.0, 10300.340820)`。
+  - NPC 1093: `Race: Argonian` / `Class: Sharpshooter`（Name Hunting Tail）/ Position `(43257.664062, 4296.0, 10197.833008)`。
+- 画面（`outdoor_after_fp.png`）: 緑の丘と空を背景に T-pose の屋外人型 NPC 複数（Khajiit/Argonian を含む）が表示。頭部は FaceGen 待ちで対象外、bind pose のみ。
+
+### 判定（2026-12-17）
+
+- 条件1（Khajiit 屋外 5/5 bind pose 表示）: PASS（`outdoor_after_fp.png`、`NPC 1147 5/5`、npcinfo Khajiit）
+- 条件2（Argonian 屋外 5/5 bind pose 表示）: PASS（`outdoor_after_fp.png`、`NPC 1093 5/5`、npcinfo Argonian）
+- 条件3（旧判定の無効化）: 済み（上記、SEWorld/SETheFringe の worldspace 不一致）
+- 停止条件なし（旧判定は無効）。
+
+### 未確認
+
+- 他の Tamriel 屋外 Khajiit/Argonian 候補（Highwayman 各家、M'aiq、Peejeen 等）の個別実機確認は未実施。
+- 屋外 NPC のアニメーション・ノードアタッチ・FaceGen は本チケット対象外。
+- 深度アタッチメント修正は引擎全体の描画順に影響するため、他セルの屋外/屋内スクリーンの回帰は未取得。
+
+---
+
 # #293 Khajiit / Argonian 5 部位 bind pose 実機確認（v3 §1.1 基準）
 
 計測日: 2026-12-16。端末: `emulator-5554`（`wm size` 1920x1200 / density 240 / rotation 0、`docs/evidence/293/00_device.txt`）。

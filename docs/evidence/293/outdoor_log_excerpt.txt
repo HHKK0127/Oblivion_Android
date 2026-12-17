@@ -1,0 +1,35 @@
+12-17 03:44:50.063  9219  9352 D Audio3D : Listener position set: (0.00, 1.70, 0.00)
+12-17 03:44:51.339  9219  9352 D Audio3D : Listener position set: (64.00, 64.00, 0.00)
+12-17 03:44:51.779  9219  9352 D Audio3D : Listener position set: (0.00, 0.00, 0.00)
+12-17 03:45:22.007  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.008  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.021  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.023  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.024  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.025  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.025  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.027  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.027  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.029  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.030  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.032  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.032  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:22.033  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.033  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.037  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/argonian/tail.nif
+12-17 03:45:22.159  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:23.821  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:23.849  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:25.209  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:25.756  9219  9352 D NpcManager: resolveNpcBodyPartPaths: RACE body MODL -> meshes/characters/khajiit/khajiittail.nif
+12-17 03:45:27.373  9219  9352 D Audio3D : Listener position set: (2048.00, 3144.00, 2048.00)
+12-17 03:45:50.698  9219  9219 I ConsoleInputBridge: Console command: show1stperson
+12-17 03:45:53.919  9219  9219 I ConsoleInputBridge: Console command: teleportcell 10 2
+12-17 03:45:54.036  9219  9352 I Renderer: NPC 1147 bind-pose parts: 5/5 loaded from 5 paths
+12-17 03:45:54.036  9219  9352 I Renderer: NPC 1095 bind-pose parts: 4/4 loaded from 4 paths
+12-17 03:45:54.072  9219  9352 I Renderer: NPC 1093 bind-pose parts: 5/5 loaded from 5 paths
+12-17 03:45:54.072  9219  9352 I Renderer: NPC 1047 bind-pose parts: 4/4 loaded from 4 paths
+12-17 03:45:54.137  9219  9352 D Audio3D : Listener position set: (43008.00, 0.00, 10240.00)
+12-17 03:45:54.233  9219  9352 D Audio3D : Listener position set: (43008.00, 4296.00, 10240.00)
+12-17 03:45:59.080  9219  9219 I ConsoleInputBridge: Console command: moverel 148 616
+12-17 03:45:59.209  9219  9352 D Audio3D : Listener position set: (43156.00, 4296.00, 10856.00)
