@@ -3101,6 +3101,43 @@ bool Renderer::initGameSystems() {
     return true;
 }
 
+// GL objects cached in function-local statics survive across EGL context
+// recreation (Activity/display resize). Names from the old context are invalid
+// in the new one, and a cached old id can silently bind a new empty object
+// (black) even without a GL error. Keep them at file scope so cleanup can clear
+// every one (#303).
+static ShaderProgram skinningShader;
+static bool shaderInitialized = false;
+static GLuint waterShader = 0;
+static bool waterShaderInit = false;
+static GLuint skyProgram = 0;
+static GLuint skyVao = 0, skyVbo = 0, skyIbo = 0;
+static GLsizei skyIndexCount = 0;
+static bool skyInit = false;
+static GLuint interiorShader = 0;
+static bool interiorShaderInit = false;
+static GLuint staticShader = 0;
+static bool staticShaderInit = false;
+static GLuint npcShader = 0;
+static bool npcShaderInit = false;
+static GLuint objLodShader = 0;
+static bool objLodShaderInit = false;
+static std::unordered_map<std::string, std::shared_ptr<Mesh>> meshCache;
+static std::unordered_set<std::string> unresolvedObjLodMeshes;
+static GLuint terrainShader = 0;
+static bool terrainShaderInit = false;
+static std::unordered_map<uint32_t, GLuint> landscapeTextureCache;
+static std::unordered_map<uint32_t, uint64_t> landscapeTextureUse;
+static std::unordered_set<uint32_t> landscapeTextureFailures;
+static uint64_t landscapeTextureFrame = 0;
+static size_t landscapeTexturesLoaded = 0;
+static GLuint phShader = 0;
+static bool phShaderInit = false;
+static GLuint phVAO = 0, phVBO = 0, phIBO = 0;
+static int phIndexCount = 0;
+static std::unordered_set<std::string> unresolvedNpcMeshes;
+static std::unordered_set<std::string> unresolvedStaticMeshes;
+
         // ============================================================
         // Phase 65: Terrain rendering from TES4 LAND heightmaps
         // ============================================================
@@ -5590,7 +5627,6 @@ void Renderer::render(float deltaTime) {
                 // Load mesh if not already loaded and asset path is set.
                 // A failed NIF lookup re-scans the BSA archives, so remember paths that
                 // already failed instead of retrying them on every frame.
-                static std::unordered_set<std::string> unresolvedNpcMeshes;
                 if (!npc->bodyMeshPaths.empty()) {
                     if (!npc->bodyMeshesLoaded) {
                         npc->bodyMeshesLoaded = true;
@@ -5690,8 +5726,6 @@ void Renderer::render(float deltaTime) {
     // Phase 31: Render WorldEntities (skinned meshes with bone matrices)
     if (!worldEntities.empty()) {
         // Create skinning shader if not exists (static for reuse)
-        static ShaderProgram skinningShader;
-        static bool shaderInitialized = false;
         if (!shaderInitialized) {
             skinningShader.compile(SkinningShader::vertexSource, SkinningShader::fragmentSource);
             shaderInitialized = true;
@@ -6384,8 +6418,6 @@ void Renderer::renderWater() {
     if (cells.empty()) return;
 
     // Compile the water shader once (flat translucent surface).
-    static GLuint waterShader = 0;
-    static bool waterShaderInit = false;
     if (!waterShaderInit) {
         waterShaderInit = true;
 
@@ -6822,10 +6854,6 @@ void Renderer::renderSkyDome() {
         }
     }
 
-    static GLuint skyProgram = 0;
-    static GLuint skyVao = 0, skyVbo = 0, skyIbo = 0;
-    static GLsizei skyIndexCount = 0;
-    static bool skyInit = false;
     if (!skyInit) {
         skyInit = true;
 
@@ -7271,8 +7299,6 @@ void Renderer::renderInteriorObjects() {
     if (cell->staticObjects.empty() && cell->dynamicObjects.empty()) return;
 
     // Compile the interior shader once.
-    static GLuint interiorShader = 0;
-    static bool interiorShaderInit = false;
     if (!interiorShaderInit) {
         interiorShaderInit = true;
 
@@ -7445,8 +7471,6 @@ void Renderer::renderStaticObjects() {
     if (cells.empty()) return;
 
     // Compile once, mirroring renderInteriorObjects.
-    static GLuint staticShader = 0;
-    static bool staticShaderInit = false;
     if (!staticShaderInit) {
         staticShaderInit = true;
         GLuint vs = glCreateShader(GL_VERTEX_SHADER);
@@ -7547,7 +7571,6 @@ void Renderer::renderStaticObjects() {
         glUniform3f(glGetUniformLocation(staticShader, "uCameraPos"),
                     staticCamEye.x, staticCamEye.y, staticCamEye.z);
 
-    static std::unordered_set<std::string> unresolvedStaticMeshes;
 
     for (const auto& cell : cells) {
         if (!cell) continue;
@@ -7627,8 +7650,6 @@ void Renderer::renderNpcMeshes() {
     NpcManager* npcMgr = worldManager->getNpcManager();
     if (!npcMgr) return;
 
-    static GLuint npcShader = 0;
-    static bool npcShaderInit = false;
     if (!npcShaderInit) {
         npcShaderInit = true;
         GLuint vs = glCreateShader(GL_VERTEX_SHADER);
@@ -7761,8 +7782,6 @@ void Renderer::renderDistantObjectLod(const glm::mat4& viewProj) {
         return;
     }
 
-    static GLuint objLodShader = 0;
-    static bool objLodShaderInit = false;
     if (!objLodShaderInit) {
         objLodShaderInit = true;
         GLuint vs = glCreateShader(GL_VERTEX_SHADER);
@@ -7850,8 +7869,6 @@ void Renderer::renderDistantObjectLod(const glm::mat4& viewProj) {
     // The provider exposes model paths only, so resolve and cache the meshes
     // here. Paths that cannot be loaded are memoised to avoid hammering the
     // BSA lookup every frame.
-    static std::unordered_map<std::string, std::shared_ptr<Mesh>> meshCache;
-    static std::unordered_set<std::string> unresolvedObjLodMeshes;
 
     for (const auto& cellEntry : cells) {
         for (const auto& inst : cellEntry.second) {
@@ -7930,8 +7947,6 @@ void Renderer::renderTerrainMeshes() {
 
     // Compile the terrain shader once. Unlike the placeholder shader it samples the
     // cell's LAND BTXT quadrant textures instead of drawing a flat colour.
-    static GLuint terrainShader = 0;
-    static bool terrainShaderInit = false;
     if (!terrainShaderInit) {
         terrainShaderInit = true;
 
@@ -7989,11 +8004,6 @@ void Renderer::renderTerrainMeshes() {
     // the map entry because the GL texture is owned by AssetManager's texture
     // cache, so deleting it here would leave AssetManager handing out a stale
     // texture name on the next loadDDSTexture() of the same path.
-    static std::unordered_map<uint32_t, GLuint> landscapeTextureCache;
-    static std::unordered_map<uint32_t, uint64_t> landscapeTextureUse;
-    static std::unordered_set<uint32_t> landscapeTextureFailures;
-    static uint64_t landscapeTextureFrame = 0;
-    static size_t landscapeTexturesLoaded = 0;
     ++landscapeTextureFrame;
 
     auto acquireLandscapeTexture = [&](uint32_t ltexFormID) -> GLuint {
@@ -8446,8 +8456,6 @@ void Renderer::renderPlaceholderEntities() {
     if (placeholders.empty()) return;
 
     // Compile placeholder shader once
-    static GLuint phShader = 0;
-    static bool phShaderInit = false;
     if (!phShaderInit) {
         // Compile vertex shader
         GLuint vs = glCreateShader(GL_VERTEX_SHADER);
@@ -8515,8 +8523,6 @@ void Renderer::renderPlaceholderEntities() {
             }
 
     // Create VBO/IBO for icosphere once
-    static GLuint phVAO = 0, phVBO = 0, phIBO = 0;
-    static int phIndexCount = 0;
     if (!phVAO) {
         // Build expanded vertex data: position + normal (same for sphere)
         std::vector<float> verts;
@@ -9104,6 +9110,61 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         }
     }
 }
+static void resetRendererStaticGlCaches() {
+    skinningShader.cleanup();
+    shaderInitialized = false;
+    auto deleteProgram = [](GLuint& id) {
+        if (id != 0 && glIsProgram(id)) glDeleteProgram(id);
+        id = 0;
+    };
+    auto deleteVertexArray = [](GLuint& id) {
+        if (id != 0 && glIsVertexArray(id)) glDeleteVertexArrays(1, &id);
+        id = 0;
+    };
+    auto deleteBuffer = [](GLuint& id) {
+        if (id != 0 && glIsBuffer(id)) glDeleteBuffers(1, &id);
+        id = 0;
+    };
+    deleteProgram(waterShader);
+    waterShaderInit = false;
+    deleteProgram(skyProgram);
+    deleteVertexArray(skyVao);
+    deleteBuffer(skyVbo);
+    deleteBuffer(skyIbo);
+    skyIndexCount = 0;
+    skyInit = false;
+    deleteProgram(interiorShader);
+    interiorShaderInit = false;
+    deleteProgram(staticShader);
+    staticShaderInit = false;
+    deleteProgram(npcShader);
+    npcShaderInit = false;
+    deleteProgram(objLodShader);
+    objLodShaderInit = false;
+    deleteProgram(terrainShader);
+    terrainShaderInit = false;
+    for (const auto& entry : landscapeTextureCache) {
+        GLuint texture = entry.second;
+        if (texture != 0 && glIsTexture(texture)) glDeleteTextures(1, &texture);
+    }
+    landscapeTextureCache.clear();
+    landscapeTextureUse.clear();
+    landscapeTextureFailures.clear();
+    landscapeTextureFrame = 0;
+    landscapeTexturesLoaded = 0;
+    deleteProgram(phShader);
+    phShaderInit = false;
+    deleteVertexArray(phVAO);
+    deleteBuffer(phVBO);
+    deleteBuffer(phIBO);
+    phIndexCount = 0;
+    meshCache.clear();
+    unresolvedObjLodMeshes.clear();
+    unresolvedNpcMeshes.clear();
+    unresolvedStaticMeshes.clear();
+    g_denseTerrainLru.clear();
+}
+
 void Renderer::cleanup() {
     LOGI("Renderer cleaning up");
 
@@ -9115,11 +9176,13 @@ void Renderer::cleanup() {
     }
 
     releaseTerrainMeshes();
+    resetRendererStaticGlCaches();
 
     // Phase 65: release the original landscape LOD blocks and their DDS textures
     // while the GL context is still current.
     OriginalLodProvider::instance().reset();
     OriginalObjectLodProvider::instance().reset();
+    DistantLodManager::instance().cleanup();
 
     // Imperial Weave: shutdown integration layer
     if (imperialWeaveInitialized) {
