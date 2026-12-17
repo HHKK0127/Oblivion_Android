@@ -4009,8 +4009,14 @@ void Renderer::ensureScenarioBuilt() {
                 {
                     exteriorRefPositions.reserve(refs.size());
                     for (const auto& ref : refs) {
-                        // Same exterior-only rule as the placement loop below.
-                        if (!worldManager->getCellByFormID(ref.cellFormID)) continue;
+                        // Same exterior-only rule as the placement loop below:
+                        // registered main-worldspace cells, plus actor refs in the
+                        // main worldspace whose owning cell is the world-persistent
+                        // pseudo-cell that has no LAND and is not registered.
+                        const bool mainWorldActor =
+                            ref.refType != 0 && ref.worldspaceFormID != 0 &&
+                            ref.worldspaceFormID == mainWorldspace;
+                        if (!worldManager->getCellByFormID(ref.cellFormID) && !mainWorldActor) continue;
                         exteriorRefPositions.emplace(
                             ref.formID,
                             glm::vec3(ref.position.x, ref.position.z, ref.position.y));
@@ -4039,11 +4045,21 @@ void Renderer::ensureScenarioBuilt() {
             // its owning cell is one of the registered (main worldspace) cells.
             auto worldCell = worldManager->getCellByFormID(ref.cellFormID);
             if (!worldCell) {
-                // Interior cells are never registered; other worldspaces were
-                // filtered out during cell registration.
-                if (ref.cellFormID != 0) { ++skippedInteriorRefs; }
-                else { ++skippedForeignRefs; }
-                continue;
+                // Main-worldspace actor refs can live under the world-persistent
+                // pseudo-cell 0x00023777 (CellChild group at grid 0,0 with no
+                // LAND): the cell registry drops that cell in favour of the real
+                // (0,0) cell, but their DATA positions are absolute world
+                // coordinates and the refs are placed world-wide. Keep them.
+                const bool mainWorldActor =
+                    ref.refType != 0 && ref.worldspaceFormID != 0 &&
+                    ref.worldspaceFormID == mainWorldspace;
+                if (!mainWorldActor) {
+                    // Interior cells are never registered; other worldspaces were
+                    // filtered out during cell registration.
+                    if (ref.cellFormID != 0) { ++skippedInteriorRefs; }
+                    else { ++skippedForeignRefs; }
+                    continue;
+                }
             }
             // XESP / initially-disabled refs are not placed while disabled (v943).
             if (!ref.isEnabled()) continue;
