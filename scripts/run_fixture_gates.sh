@@ -43,6 +43,33 @@ else
   echo "OK: 生成器の再実行でフィクスチャに差分なし"
 fi
 
+# run_host_tests.sh の引数検証は HOST_TESTS_SOURCE_ONLY の return より後。
+# source する側（run_fixture_parse.sh は陰性対照の fixture パスを位置引数に取る）は
+# 呼出元の "$@" を引き継ぐため、ダミー位置引数付きの source が成功し、直接実行の
+# 不正引数は exit 2 で拒否されることを固定する。
+echo "== run_host_tests.sh source / argument guard =="
+_src_tmp="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/srcguard.$$")"
+mkdir -p "$_src_tmp"
+if HOST_ARTIFACTS_DIR="$_src_tmp" bash -c '
+  set -euo pipefail
+  set -- docs/evidence/fixtures/minimal.dds
+  HOST_TESTS_SOURCE_ONLY=1 source tools/host_tests/run_host_tests.sh
+' tools/host_tests/run_fixture_parse.sh; then
+  echo "OK: source with positional args does not fail"
+else
+  echo "::error::HOST_TESTS_SOURCE_ONLY source が位置引数で失敗した"
+  fail=1
+fi
+_bogus_rc=0
+HOST_ARTIFACTS_DIR="$_src_tmp" bash tools/host_tests/run_host_tests.sh --bogus >/dev/null 2>&1 || _bogus_rc=$?
+if [ "$_bogus_rc" = "2" ]; then
+  echo "OK: direct --bogus exits 2"
+else
+  echo "::error::direct --bogus の終了コードが 2 でない（$_bogus_rc）"
+  fail=1
+fi
+rm -rf "$_src_tmp"
+
 # フィクスチャの存在（欠如は失敗）。
 shopt -s nullglob
 files=("$FIXDIR"/*)

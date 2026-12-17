@@ -18,30 +18,28 @@ cd "$(dirname "$0")/../.."   # repo root
 # runs (faster when it is known no other run is active).
 USE_SHARED_ARTIFACTS=0
 KEEP_ARTIFACTS=0
-for _arg in "$@"; do
-  case "$_arg" in
-    --shared) USE_SHARED_ARTIFACTS=1 ;;
-    --keep) KEEP_ARTIFACTS=1 ;;
-    *)
-      echo "run_host_tests.sh: unknown argument: $_arg" >&2
-      echo "usage: run_host_tests.sh [--shared] [--keep]" >&2
-      exit 2
-      ;;
-  esac
-done
+# Direct-run arguments (--shared/--keep) are parsed after the
+# HOST_TESTS_SOURCE_ONLY return below: when this file is sourced, "$@" belongs
+# to the caller (run_fixture_parse.sh receives fixture paths positionally).
 AUTO_ARTIFACTS_DIR=0
+AUTO_TMPDIR=0
+AUTO_HOST_LOG_DIR=0
 if [ -z "${HOST_ARTIFACTS_DIR:-}" ]; then
-  if [ "$USE_SHARED_ARTIFACTS" = "1" ]; then
-    HOST_ARTIFACTS_DIR="$PWD/artifacts"
-  else
-    HOST_ARTIFACTS_DIR="$PWD/artifacts/run_$(date +%Y%m%d-%H%M%S)_$$"
-    AUTO_ARTIFACTS_DIR=1
-  fi
+  HOST_ARTIFACTS_DIR="$PWD/artifacts/run_$(date +%Y%m%d-%H%M%S)_$$"
+  AUTO_ARTIFACTS_DIR=1
 fi
-: "${TMPDIR:=$HOST_ARTIFACTS_DIR/tmp}"
-HOST_LOG_DIR="${HOST_LOG_DIR:-$HOST_ARTIFACTS_DIR/host_logs}"
+if [ -z "${TMPDIR:-}" ]; then
+  TMPDIR="$HOST_ARTIFACTS_DIR/tmp"
+  AUTO_TMPDIR=1
+fi
+if [ -z "${HOST_LOG_DIR:-}" ]; then
+  HOST_LOG_DIR="$HOST_ARTIFACTS_DIR/host_logs"
+  AUTO_HOST_LOG_DIR=1
+fi
 export TMPDIR HOST_ARTIFACTS_DIR HOST_LOG_DIR
-mkdir -p "$TMPDIR" "$HOST_LOG_DIR"
+if [ "${HOST_TESTS_SOURCE_ONLY:-0}" = "1" ]; then
+  mkdir -p "$TMPDIR" "$HOST_LOG_DIR"
+fi
 
 # Keep the HOST_LOG_KEEP most recent *.log (by mtime) and drop the rest, so an
 # unattended loop cannot grow the directory without bound. Ends with `return 0`:
@@ -67,9 +65,6 @@ host_prune_logs() {
 if GXX_PATH="$(command -v g++ 2>/dev/null)"; then
   export PATH="$(dirname "$GXX_PATH"):$PATH"
 fi
-
-BIN="${TMPDIR:-/tmp}/host_tests/host_tests"
-mkdir -p "$(dirname "$BIN")"
 
 # The pure-logic asset/bsa/plugin/esm/nif/dds layers are Rust behind a C ABI (see
 # CMakeLists.txt: OBLIVION_RUST_DIR). The host runner needs their headers to
@@ -461,6 +456,37 @@ esac
 if [ "${HOST_TESTS_SOURCE_ONLY:-0}" = "1" ]; then
   return 0
 fi
+
+# Direct-run argument validation. It must stay after the SOURCE_ONLY return
+# above: a sourced caller's "$@" is the caller's own positional arguments
+# (run_fixture_parse.sh receives fixture paths, run_smoke.sh an optional ESM).
+for _arg in "$@"; do
+  case "$_arg" in
+    --shared) USE_SHARED_ARTIFACTS=1 ;;
+    --keep) KEEP_ARTIFACTS=1 ;;
+    *)
+      echo "run_host_tests.sh: unknown argument: $_arg" >&2
+      echo "usage: run_host_tests.sh [--shared] [--keep]" >&2
+      exit 2
+      ;;
+  esac
+done
+if [ "$USE_SHARED_ARTIFACTS" = "1" ] && [ "$AUTO_ARTIFACTS_DIR" = "1" ]; then
+  AUTO_ARTIFACTS_DIR=0
+  HOST_ARTIFACTS_DIR="$PWD/artifacts"
+  export HOST_ARTIFACTS_DIR
+  if [ "$AUTO_TMPDIR" = "1" ]; then
+    TMPDIR="$HOST_ARTIFACTS_DIR/tmp"
+    export TMPDIR
+  fi
+  if [ "$AUTO_HOST_LOG_DIR" = "1" ]; then
+    HOST_LOG_DIR="$HOST_ARTIFACTS_DIR/host_logs"
+    export HOST_LOG_DIR
+  fi
+fi
+mkdir -p "$TMPDIR" "$HOST_LOG_DIR"
+BIN="${TMPDIR:-/tmp}/host_tests/host_tests"
+mkdir -p "$(dirname "$BIN")"
 
 # Mirror this run into artifacts/host_logs so a forgotten (or /tmp) caller
 # redirect cannot lose the evidence. stdout/stderr still reach the caller; the
