@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 81aa738aa1da8f83111fed4538549919f18cfcec -->
+<!-- hash: efab18002c89f33e7f8ac7a32eb7fc4fae833b77 -->
 
 ## todo
 
@@ -129,8 +129,8 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
 - [ ] `      #306` 実機 G0011K0602760BPN（実 GPU）で EGL 再生成 3 回と 0x501/GL エラー・描画回帰を確認する
-- [ ] `      #307` 化）。
-  - docs/evidence/303/README.md:94
+- [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
+  > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 
 ## blocked
 
@@ -643,4 +643,6 @@
   > 成果物 tmp/re/v772_research_gmst.md（2260→2267名）。4 FAIL=全て404（fetch.py+curl）。GMST 2267名/既定値612。NewFormula 8名（すべてRemastered; classic 0件）。コーパス 67→78（新規11+更新1）。commit なし。
 - [ ] `      #244` 【RE・中】0x548030 の bool 分岐＝NewFormula 系候補（GMST 0xB37670/78/80, 0xB37D90/98）
   > 2026-12-09（FUN_00548020 の 1 回確認）。FUN_00548020（0x548020-0x54802A）= `fild [esp+8]; fmul [0xB37720]; jmp 0x9828c0` の単一式で NewFormula 分岐なし。一方、直後の別関数 0x548030 は `cmp byte [esp+8],0; je→fld1 else fld [0xB37670]` ＋ `cmp byte [esp+0xc],0; je→fld [0xB37680] else fld [0xB37678]` で bool フラグにより異なる GMST 定数を選ぶ。続いて `fild [esp+4]; fmul [0xB37D98]; fld [0xB37D90]; call 0x985B70; fmul(...)…`。文書側の NewFormulaFatigueMult/NewFormulaAgilityMult/NewFormulaWillpowerMult（UESP Fatigue）と、FSkillUseFactor(0.35)/FSkillUseExp(1.5)/FSkillUseMinor(1.25)（UESP Increasing Skills）が候補。**v772（文書側の NewFormula 名）・v773（ESM 実値）と突合して、どの GMST がどの bool 分岐か（=疲労/マジカの新旧式か）を確定**し、port のフラグ分岐実装要否を決める。根拠: objdump 0x548030-0x548093。
+- [ ] `      #307` 化）。
+  - docs/evidence/303/README.md:94
 

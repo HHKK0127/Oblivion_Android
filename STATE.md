@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 (6) — 指示書 v1 corpus 整備 §1.1 停止（旧 vNNN 無し 4 件・重複 23 組）
+
+- **裁定**: 指示書 v1 §1.1 は着手前調査で停止条件に該当。`tmp/re/v*.md` 789 件（tracked 734 / untracked 55）のうち、ファイル名に vNNN が無い旧ファイル 4 件（`v_data_relmap.md`, `v_data_relmap2.md`, `v_review_batch1_20261027.md`, `v_spell_870.md`）は `id: vNNN` を一致させられない。さらに vNNN 接頭辞の重複が 23 組 50 件（v75a/v75b, v182_* 3 件, v184_* 3 件, v193/v193b 等）。本文は未変更・front-matter 未付与。
+- **TODO**: tsumugi #308（corpus 整備＋解析 AJ/AK/AL）を作成し、停止条件と裁定待ちを note に記録（todo 維持）。誤って tsumugi sync が docs/evidence/303/README.md の「TODO」語から作った spurious #307 は archived 化し、README 表現を「#306 に起票」に修正。docs/todo.md を `tsumugi export --notes first` で更新（#306 todo, #308 todo）。
+- **CI**: `6ca3836b` の CI は Android CI run 820 success（Native C++ host tests / New game host smoke / Build debug APK 等全 blocking job green）、Real-data gates run 359 success。
+- **出力**: `tmp/re/v952_corpus_prep_blockers.md`（front-matter 付き停止レポート）。実 GPU 実機 #306 は端末切断のため todo のまま。
+- **未確認**: 4 旧ファイルの id/改名/除外方針、重複 vNNN の id 扱い、untracked 55 件の commit 対象可否（ユーザー裁定待ち）。
+
 ## 2026-12-17 (5) — #303 追補: host スタブ回帰修正・コンテキスト喪失後 GL id 監査・画素確認
 
 - **裁定**:
