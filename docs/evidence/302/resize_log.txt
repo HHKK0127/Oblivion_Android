@@ -1,0 +1,67 @@
+=== wm size 1280x720 (pid alive) ===
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter::cleanup() - cleaning up GPU resources
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter cleanup complete
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter destructor called
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter::cleanup() - cleaning up GPU resources
+12-17 06:29:00.730 12955 13182 I RetroFilter: RetroFilter cleanup complete
+12-17 06:29:05.483 12955 13182 I Renderer: Step 3: Initializing RetroFilter
+12-17 06:29:05.483 12955 13182 I RetroFilter: RetroFilter constructor called
+12-17 06:29:05.483 12955 13182 I RetroFilter: ===== RetroFilter::initialize(1280, 720) =====
+12-17 06:29:05.483 12955 13182 I RetroFilter: Resolution: FULL (1280x720)
+12-17 06:29:05.483 12955 13182 I RetroFilter: Screen resolution: 1280x720
+12-17 06:29:05.483 12955 13182 I RetroFilter: Scene resolution: 1280x720 (initial: FULL_RES)
+12-17 06:29:05.483 12955 13182 I RetroFilter: Creating framebuffers...
+12-17 06:29:05.483 12955 13182 I RetroFilter: Creating framebuffers (scene: 1280x720)
+12-17 06:29:05.520 12955 13182 I RetroFilter: Scene FBO created successfully (ID: 1)
+12-17 06:29:05.534 12955 13182 I RetroFilter: Work FBO1 created successfully (ID: 3)
+12-17 06:29:05.541 12955 13182 I RetroFilter: Work FBO2 created successfully (ID: 4)
+12-17 06:29:05.541 12955 13182 E RetroFilter: GL Error in createFramebuffers: INVALID_VALUE (0x501)
+12-17 06:29:05.541 12955 13182 I RetroFilter: Creating shaders...
+12-17 06:29:05.541 12955 13182 I RetroFilter: Creating retro filter shaders
+12-17 06:29:05.577 12955 13182 I RetroFilter: Scanline shader created
+12-17 06:29:05.604 12955 13182 I RetroFilter: Pixelation shader created
+12-17 06:29:05.610 12955 13182 I RetroFilter: Color reduction shader created
+12-17 06:29:05.620 12955 13182 I RetroFilter: Distortion shader created
+12-17 06:29:05.650 12955 13182 I RetroFilter: Grain shader created
+12-17 06:29:05.666 12955 13182 I RetroFilter: Composite shader created
+12-17 06:29:05.666 12955 13182 I RetroFilter: All shaders created successfully
+12-17 06:29:05.666 12955 13182 I RetroFilter: Creating quad mesh...
+12-17 06:29:05.666 12955 13182 I RetroFilter: Creating fullscreen quad mesh
+12-17 06:29:05.666 12955 13182 I RetroFilter: Quad mesh created (VAO: 5, VBO: 7)
+12-17 06:29:05.666 12955 13182 I RetroFilter: ===== RetroFilter initialized successfully =====
+12-17 06:29:05.666 12955 13182 I Renderer: Step 3: RetroFilter initialized
+12-17 06:29:05.702 12955 13182 I Renderer: RetroFilter resolution updated to: 1280x720
+
+=== wm size reset (pid alive) ===
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter::cleanup() - cleaning up GPU resources
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter cleanup complete
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter destructor called
+12-17 06:29:00.729 12955 13182 I RetroFilter: RetroFilter::cleanup() - cleaning up GPU resources
+12-17 06:29:00.730 12955 13182 I RetroFilter: RetroFilter cleanup complete
+12-17 06:29:05.483 12955 13182 I Renderer: Step 3: Initializing RetroFilter
+12-17 06:29:05.483 12955 13182 I RetroFilter: RetroFilter constructor called
+12-17 06:29:05.483 12955 13182 I RetroFilter: ===== RetroFilter::initialize(1280, 720) =====
+12-17 06:29:05.483 12955 13182 I RetroFilter: Resolution: FULL (1280x720)
+12-17 06:29:05.483 12955 13182 I RetroFilter: Screen resolution: 1280x720
+12-17 06:29:05.483 12955 13182 I RetroFilter: Scene resolution: 1280x720 (initial: FULL_RES)
+12-17 06:29:05.483 12955 13182 I RetroFilter: Creating framebuffers...
+12-17 06:29:05.483 12955 13182 I RetroFilter: Creating framebuffers (scene: 1280x720)
+12-17 06:29:05.520 12955 13182 I RetroFilter: Scene FBO created successfully (ID: 1)
+12-17 06:29:05.534 12955 13182 I RetroFilter: Work FBO1 created successfully (ID: 3)
+12-17 06:29:05.541 12955 13182 I RetroFilter: Work FBO2 created successfully (ID: 4)
+12-17 06:29:05.541 12955 13182 E RetroFilter: GL Error in createFramebuffers: INVALID_VALUE (0x501)
+12-17 06:29:05.541 12955 13182 I RetroFilter: Creating shaders...
+12-17 06:29:05.541 12955 13182 I RetroFilter: Creating retro filter shaders
+12-17 06:29:05.577 12955 13182 I RetroFilter: Scanline shader created
+12-17 06:29:05.604 12955 13182 I RetroFilter: Pixelation shader created
+12-17 06:29:05.610 12955 13182 I RetroFilter: Color reduction shader created
+12-17 06:29:05.620 12955 13182 I RetroFilter: Distortion shader created
+12-17 06:29:05.650 12955 13182 I RetroFilter: Grain shader created
+12-17 06:29:05.666 12955 13182 I RetroFilter: Composite shader created
+12-17 06:29:05.666 12955 13182 I RetroFilter: All shaders created successfully
+12-17 06:29:05.666 12955 13182 I RetroFilter: Creating quad mesh...
+12-17 06:29:05.666 12955 13182 I RetroFilter: Creating fullscreen quad mesh
+12-17 06:29:05.666 12955 13182 I RetroFilter: Quad mesh created (VAO: 5, VBO: 7)
+12-17 06:29:05.666 12955 13182 I RetroFilter: ===== RetroFilter initialized successfully =====
+12-17 06:29:05.666 12955 13182 I Renderer: Step 3: RetroFilter initialized
+12-17 06:29:05.702 12955 13182 I Renderer: RetroFilter resolution updated to: 1280x720

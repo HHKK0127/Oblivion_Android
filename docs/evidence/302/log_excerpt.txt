@@ -1,0 +1,15 @@
+12-17 06:24:30.032 12371 12477 I Renderer: renderInteriorObjects: cell 'Aichan Prison' drew 62 meshes (502 still loading), camera (2287,744,-2491)
+12-17 06:24:41.109 12371 12477 I Renderer: renderInteriorObjects: cell 'Aichan Prison' drew 62 meshes (502 still loading), camera (2287,744,-2491)
+12-17 06:24:55.157 12371 12477 I Renderer: renderInteriorObjects: cell 'Aichan Prison' drew 62 meshes (502 still loading), camera (2287,744,-2491)
+12-17 06:25:12.548 12371 12477 I Renderer: renderInteriorObjects: cell 'Aichan Prison' drew 62 meshes (502 still loading), camera (2287,744,-2491)
+12-17 06:25:30.078 12371 12477 I Renderer: renderInteriorObjects: cell 'Aichan Prison' drew 62 meshes (502 still loading), camera (2287,744,-2491)
+12-17 06:25:37.850 12371 12371 I ConsoleInputBridge: Console command: teleportexterior
+12-17 06:25:37.851 12371 12371 I WorldManager: Left interior cell 14687, resumed exterior cell 12904
+12-17 06:25:40.692 12371 12371 I ConsoleInputBridge: Console command: teleportcell 10 2
+12-17 06:25:40.693 12371 12371 I Renderer: Teleported to cell (10, 2)
+12-17 06:25:40.818 12371 12477 D Audio3D : Listener position set: (43008.00, 0.00, 10240.00)
+12-17 06:25:40.934 12371 12477 D Audio3D : Listener position set: (43008.00, 4296.00, 10240.00)
+12-17 06:25:43.191 12371 12371 I ConsoleInputBridge: Console command: moverel 148 616
+12-17 06:25:43.330 12371 12477 D Audio3D : Listener position set: (43156.00, 4296.00, 10856.00)
+12-17 06:26:00.110 12371 12477 I Renderer: renderNpcMeshes: actors=4 parts=18
+12-17 06:26:19.953 12371 12477 I Renderer: renderNpcMeshes: actors=4 parts=18

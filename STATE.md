@@ -2,6 +2,26 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 (3) — CI 復旧と直近修正の副作用確認（#302, 指示書 v1）
+
+- **裁定**:
+  - CI 赤の原因は (a) `run_host_tests.sh` の引数検証が `HOST_TESTS_SOURCE_ONLY` return より前にあり source caller の位置引数で exit 2、(b) `bhkCylinderShape`（#236）が `known_out_of_corpus.txt` 未登録で `nif_coverage` stray 1。データ・テストで確認して修正。
+  - RetroFilter は resolution_scale 変更と setNativeResolution の両経路で FBO/深度 RBO を再作成する。cleanup は冪等（Activity 再生成の二重 cleanup SIGSEGV 防止）。
+  - persistent ACHR は疑似 persistent cell `0x00023777`（XCLC(0,0), groupType 6/8）配下の Tamriel 全域 2370 体（ACHR 224）で、グリッド所属セルではないためセルロード出し分けせず距離カリング（6000）で描画。
+  - `0x000C535F` は Skingrad 橋上の Highwayman（NPC_ 0xC5229 `BanditHighwayman03`）、LAND 304 は橋下であり浮遊ではない。
+- **実装/修正**:
+  - `4eff70d6` fix(host): 引数検証を return 後へ移動、`scripts/run_fixture_gates.sh` に source/--bogus 回帰チェック追加（`docs/todo.md` は hook 生成物として同梱）。
+  - `26752e67` fix(nif): `known_out_of_corpus.txt` に `bhkCylinderShape` 登録（検体 0 件のため FormID なし、RTTI/nif.xml/合成テストを根拠記載）。
+  - `3099ed18` test(bsa): `bsa-core` hash bucket の index 昇順・先頭一致・別フォルダ同名解決を 2 テストで固定。
+  - `cf937d1` fix(render): RetroFilter の resolution_scale FBO 再作成、`destroyFramebuffers()` 共通化、`cleanup()` 冪等化。
+- **検証**:
+  - d19b5ada checkout: `nif_coverage.py` EXIT=2（stray 1）、`run_fixture_gates.sh` EXIT=1（陰性対照 4 件が unknown argument）。
+  - 修正後: `nif_coverage.py` EXIT=0（stray 0、除外 17）、`run_fixture_gates.sh` EXIT=0（陰性対照 4 件 PASS、source/--bogus PASS）、`run_host_tests.sh` ALL GREEN 57 suites EXIT=0、`--bogus` exit 2、`cargo test --offline --workspace` EXIT=0。
+  - CI: `26752e67` Android CI run 49987910822 success / Real-data gates run 49987910832 success（3 ジョブ緑）。`cf937d1` Android CI run 49992569570 success / Real-data gates run 49992569617 success。
+  - 実機 `emulator-5554`（最終 APK）: `wm size 1280x720` で同一 PID 生存・cleanup 2 回完走・1280x720 描画、reset 後も生存（修正前は `RetroFilter::cleanup()+229` SIGSEGV）。cell (10,2) `renderNpcMeshes: actors=4 parts=18`、cell (14,7) `actors=1 parts=5`（地平線あり）、屋内 Aichan Prison 62 meshes 描画。証拠 `docs/evidence/302/`。
+  - tsumugi #293 note に `e55af92b` 依存を明記、#299 note に「UI 経路 未検証」を追記（done 維持）。
+- **未確認**: 再生成直後の `createFramebuffers` で `GL Error INVALID_VALUE (0x501)` が 1 回（描画正常・原因未特定）。屋外/屋内は 3 セルのみ回帰。完全 0 体セルの `actors=0` ログは未取得。console equip 実機装着は未実施（UI 経路 未検証）。レポート `tmp/re/v949_ci_recovery_side_effects.md`。
+
 ## 2026-12-17 (2) — #299 複数 BMDT ビット同時装着・#298 BSA sticky 原作確認
 
 - **裁定**: #299 は 1 アイテムが BMDT low16 の全セットビットのスロットを占有する（単一スロット品は不変）。#298 は原作 Oblivion.exe のファイル検索に sticky キャッシュが存在するか命令で確定する。
