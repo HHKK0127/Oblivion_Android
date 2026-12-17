@@ -33,6 +33,12 @@ void glVertexAttribPointer(GLuint, GLint, GLenum, GLboolean, GLsizei, const void
 
 // Shader / program entry points. ShaderProgram never reaches a GPU context here, so
 // glCreateShader/glCreateProgram return 0 and the object reports "not compiled".
+GLboolean glIsProgram(GLuint) { return GL_TRUE; }
+GLboolean glIsFramebuffer(GLuint) { return GL_TRUE; }
+GLboolean glIsRenderbuffer(GLuint) { return GL_TRUE; }
+GLboolean glIsTexture(GLuint) { return GL_TRUE; }
+GLboolean glIsBuffer(GLuint) { return GL_TRUE; }
+GLboolean glIsVertexArray(GLuint) { return GL_TRUE; }
 GLuint glCreateProgram(void) { return 0; }
 GLuint glCreateShader(GLenum) { return 0; }
 void glAttachShader(GLuint, GLuint) {}

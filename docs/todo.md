@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 60e261671b772639454e21b442d057a21f373916 -->
+<!-- hash: 4f16723ade4956366c47229627a04160f15b4a09 -->
 
 ## todo
 
@@ -129,10 +129,6 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
 
-## in_progress
-
-- [ ] `      #303` CI/GL 残件 5 項目（0x501 特定・cleanup 束縛、candidates/drawn ログ、重複キー解決索引ログ、#299 別チケット、docs CI 確認）
-
 ## blocked
 
 - [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
@@ -249,6 +245,8 @@
   > 根拠: docs/evidence/293/README.md、tmp/re/v936_attach_nodes.md、tmp/re/v940_skin_struct.md、tmp/re/v941_vertex_format.md（2026-12-16）。 - #293 実機: 初期スポーン (2048,3080,2048) から moverel で Khajiit M'desi (-704.4,1038.1,8918.9) と Argonian Adventurer (-35155,1336,-3835) へ移動。両者とも地形のみで 5 部位描画なし。 - ログ: Khajiit 0x223C7 / Argonian 0x23FE9 とも beast=1 -> sNPCModelBeast=Characters\_Male\SkeletonBeast.NIF（6件/5件）。NPC mesh streaming は起動直後 400 loaded 0 unresolved。 - 骨格は 71/80 NiNode で形状なし。RACE 19 部品（head[9]+body[5]）は ESM に保持済みだが描画側未使用。 - AG: NiSkinInstance[7] (data/partition/root/num_bones=9/bones 10..18)、BoneVertData u16 idx + f32 weight (6B)、partition NumWeightsPerVertex=4, f32 非量子化、bind S=inverse(S∘W_i)。ボーン索引は明示 Bones 配列（NiNode 子順ではない）。 - AH: 位置/法線 f32×3、UV f32×2、色 f32×4、index u16、Compress/Keep flags 0（全 1073 ブロック非圧縮）。NiTriStrips は NumStrips=1、L=Tri+2、縮退 222,800 を skip、交互 winding。現行 port は DEFAULT_NORMAL/TEX_COORD/COLOR 補完・色 w 捨て・縮退除去なし。
 - [x] `      #302` CI 復旧と直近修正の副作用確認（指示書 v1: #293/#298/#299 副作用・bsa hash 順序・depth resize・persistent ACHR 距離・0xC535F・#299 受入経路）
   > 2026-12-17 完了（指示書 v1）: - CI 復旧: 4eff70d6（run_host_tests 引数検証を SOURCE_ONLY return 後へ、fixture gates 回帰チェック）、26752e67（known_out_of_corpus に bhkCylinderShape、検体0でFormIDなし・RTTI/nif.xml/合成テスト根拠）。d19b5ada checkout で nif_coverage EXIT=2 / run_fixture_gates EXIT=1 を再現。修正後 HEAD で nif_coverage EXIT=0（stray0,除外17）、gates EXIT=0（陰性4件+source/--bogus）、host ALL GREEN 57 suites EXIT=0、--bogus exit2。push 後 CI: 26752e67 run 815/354 success（3ジョブ含む）、cf937d1 run 816/355 success。 - 2.1: 3099ed18（bsa-core tests: 別フォルダ同名 hash 共有と各パス解決、同一アーカイブ重複パスは先頭 index0 勝ち=Vec昇順固定）。cargo workspace EXIT=0。 - 2.2: cf937d1（resolution_scale FBO 再作成、destroyFramebuffers 共通化で setNativeResolution の depth RBO 再生成、cleanup 冪等化で Activity 再生成の二重解放 SIGSEGV を修正）。実機: wm size 1280x720→reset で同一 PID 生存・cleanup 2回完走・1280x720描画、屋外(10,2) actors=4 parts=18、屋外(14,7) actors=1 parts=5（地平線）、屋内 Aichan Prison 62 meshes。証拠 docs/evidence/302/。未確認: 再生成直後 createFramebuffers で INVALID_VALUE 1回（描画正常）。 - 2.3: renderNpcMeshes 6000 距離カリング確認。0x23777 は XCLC(0,0) の疑似 persistent cell で 2370 refs（ACHR 224）が Tamriel 全域に分散、グリッドセルでないためセルロード出し分け不要。 - 2.4: 0xC535F は NPC_ 0xC5229 BanditHighwayman03/Highwayman、pos (59228.746,29906.080,1606.834)、Skingrad 橋の torch z1594.8 / edge z1626.8 間の橋上配置。LAND304 は橋下 → 原作どおり。 - 2.5: #299 note に「UI 経路 未検証」追記（version 6）。#293 note に e55af92b 依存追記（version 13）。 - 記録: docs commit 09414877（STATE.md 2026-12-17 (3) 節 + docs/evidence/302/）、tmp/re/v949_ci_recovery_side_effects.md。
+- [x] `      #303` CI/GL 残件 5 項目（0x501 特定・cleanup 束縛、candidates/drawn ログ、重複キー解決索引ログ、#299 別チケット、docs CI 確認）
+  > 2026-12-17 完了（残件 5 項目）: - 0x501: 原因を特定。nativeInitEngine が新 EGL コンテキスト上で旧 Renderer::cleanup を呼ぶため、旧 program 名の glDeleteProgram が goldfish encoder で 0x501 を記録し pending → 次回 RetroFilter::createFramebuffers に漏れていた（glIsProgram=0 を実機ログ確認）。a0aaa208 で全 glDeleteProgram を glIsProgram guard、RetroFilter FBO/RBO/tex 削除を glIs* guard、cleanup 末尾で全バインド 0、createFramebuffers 各呼出し直後に RETRO_CHECK_GL 追加。実機で wm size 再生成 3 回連続（initialize 計 4）→ 0x501=0 / GL error=0 / Fatal=0 / ANR=0。 - candidates/drawn: f58916ca で renderNpcMeshes を変化時 candidates=%zu drawn=%zu parts=%zu に変更。実機 cell (10,2) candidates=163 drawn=4 parts=18、cell (0,40) candidates=163 drawn=0 parts=0。 - 重複キー実機: f58916ca で describeAsset に hit archive=<i>/<n> stickyBefore=<k> を追加。端末へ SI Meshes BSA 一時配置で 3 archives。meshes/characters/_male/skeleton.nif は archive=0/3 stickyBefore=0、SI 専用 trees/maniabush01.spt で sticky=2 後は archive=2/3 stickyBefore=2。検証後 SI BSA 削除・元の 2 archives 復元。 - #299 別チケット: #304 を起票（lane:assets, medium; console equip/unequip stub、UIInventoryPanel equip 呼出し、2スロットARMOを console+UI 実機受入、#299 note「UI 経路 未検証」維持）。 - 09414877 CI: run 817 Android CI success / run 356 Real-data success を確認。f58916ca は run 357 success / 818 は確認時点 in_progress。docs commit 196e8e2 を push。 - 4eff70d6 の docs/todo 同梱は以後 message に (#NNN) 必須運用（a0aaa208/f58916ca で (#303) 記載済み）。 - 証拠 docs/evidence/303/、レポート tmp/re/v950_followup_303.md、STATE.md 2026-12-17 (4) 節。
 
 ## archived
 

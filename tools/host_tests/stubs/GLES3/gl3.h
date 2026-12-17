@@ -119,6 +119,15 @@ void glVertexAttribIPointer(GLuint index, GLint size, GLenum type, GLsizei strid
 void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized,
                            GLsizei stride, const void* pointer);
 
+// Object-name validity queries used by cleanup guards (engine/shader.cpp,
+// ui/ui_draw_helper.cpp). Host stubs return TRUE so cleanup still walks deletes.
+GLboolean glIsProgram(GLuint program);
+GLboolean glIsFramebuffer(GLuint framebuffer);
+GLboolean glIsRenderbuffer(GLuint renderbuffer);
+GLboolean glIsTexture(GLuint texture);
+GLboolean glIsBuffer(GLuint buffer);
+GLboolean glIsVertexArray(GLuint array);
+
 // Shader / program entry points (engine/shader.cpp).
 GLuint glCreateProgram(void);
 GLuint glCreateShader(GLenum type);
