@@ -2,6 +2,19 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 (4) — #303 0x501 解消・観測ログ・#299 別チケット
+
+- **裁定**: 再生成直後の `INVALID_VALUE (0x501)` は `nativeInitEngine` が新 EGL コンテキスト上で旧 `Renderer::cleanup()` を呼ぶため、旧コンテキストの program 名への `glDeleteProgram` が goldfish encoder で 0x501 を出し pending になっていたもの（`glIsProgram=0` を実機ログで確認）。glDeleteProgram 全箇所を `glIsProgram` guard にし、RetroFilter cleanup は全バインドを 0 にする。`#299` の受入経路は別チケット `#304`（lane:assets）に起票。
+- **修正 (`a0aaa208`)**: `glDeleteProgram` を `glIsProgram` guard に統一（ShaderProgram / UIDrawHelper / DebugDraw / TextRenderer / TitleScreen / Cube / Renderer 各シェーダ / video_renderer / distant_lod_manager / gl_raii）。RetroFilter の FBO/RBO/texture 削除も `glIs*` guard。cleanup 末尾でバインドを 0 に落とす。`createFramebuffers` 各呼び出し直後に `RETRO_CHECK_GL` を追加。
+- **観測ログ (`f58916ca`)**: `renderNpcMeshes` を変化時 `candidates=N drawn=M parts=P` に変更（`bodyMeshes` または `bodyMeshPaths` を持つ NPC が候補）。`AssetManager::describeAsset` に `AssetManager: hit archive=<index>/<count> stickyBefore=<n> path=...` を追加（console `resolveasset` のみ）。
+- **検証**:
+  - 実機 `emulator-5554`（Pixel_API34, 1920x1200/240dpi）最終 APK: `wm size 1280x720 -> 1920x1200 -> 1280x720` の再生成 3 回（`RetroFilter::initialize` 計 4 回）で `0x501=0 / GL error=0 / Fatal signal=0 / ANR=0`、同一 PID 7287 生存。
+  - 描画カリング: cell (10,2) listener (43156,4296,10856) `candidates=163 drawn=4 parts=18`、遠方 cell (0,40) listener (2048,35616,165888) `candidates=163 drawn=0 parts=0`。
+  - 重複キー実機観測: `DLCShiveringIsles - Meshes.bsa`（122,339,871 B）を端末へ一時配置（3 archives: 0=Meshes, 1=Misc, 2=SI Meshes）。`resolveasset meshes/characters/_male/skeleton.nif` → `hit archive=0/3 stickyBefore=0`、`resolveasset trees/maniabush01.spt`（SI 専用）→ `hit archive=2/3 stickyBefore=0`、同一重複キー再 lookup → `hit archive=2/3 stickyBefore=2`。検証後 SI BSA と一時ファイルは端末から削除し元の 2 archives に復元。
+  - `android :app:assembleDebug`（x86_64 injected）BUILD SUCCESSFUL。docs evidence `docs/evidence/303/`。
+  - CI: `09414877` Android CI run 817 success / Real-data gates run 356 success。`f58916ca` Real-data gates run 357 success、Android CI run 818 は 17:14 時点で in_progress。
+- **記録**: `4eff70d6` は push 済みのため履歴は触らず、以後の commit message に `(#NNN)` を必須として `a0aaa208` / `f58916ca` で #303 を記載済み。tsumugi `#304` 起票（console equip/unequip callback 実装、UIInventoryPanel equip 呼出し、2 スロット ARMO の実機受入、#299 note 「UI 経路 未検証」維持）。レポート `tmp/re/v950_followup_303.md`。
+
 ## 2026-12-17 (3) — CI 復旧と直近修正の副作用確認（#302, 指示書 v1）
 
 - **裁定**:

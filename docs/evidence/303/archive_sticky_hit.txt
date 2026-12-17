@@ -1,0 +1,6 @@
+12-17 08:06:09.091  7794  7794 I ConsoleInputBridge: Console command: resolveasset meshes/characters/_male/skeleton.nif
+12-17 08:06:09.092  7794  7794 I AssetManager: AssetManager: hit archive=0/3 stickyBefore=0 path=meshes/characters/_male/skeleton.nif
+12-17 08:06:15.050  7794  7794 I ConsoleInputBridge: Console command: resolveasset trees/maniabush01.spt
+12-17 08:06:15.050  7794  7794 I AssetManager: AssetManager: hit archive=2/3 stickyBefore=0 path=trees/maniabush01.spt
+12-17 08:06:23.192  7794  7794 I ConsoleInputBridge: Console command: resolveasset meshes/characters/_male/skeleton.nif
+12-17 08:06:23.193  7794  7794 I AssetManager: AssetManager: hit archive=2/3 stickyBefore=2 path=meshes/characters/_male/skeleton.nif

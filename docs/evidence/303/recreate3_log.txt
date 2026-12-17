@@ -1,0 +1,18 @@
+summary: RetroFilter::initialize=4 0x501=0 GLerror=0 FatalSignal=0 ANR=0
+
+12-17 08:01:57.808  7287  7502 I RetroFilter: RetroFilter cleanup complete
+12-17 08:01:57.808  7287  7502 I RetroFilter: RetroFilter cleanup complete
+12-17 08:02:02.433  7287  7502 I RetroFilter: ===== RetroFilter::initialize(1280, 720) =====
+12-17 08:02:02.568  7287  7502 I Renderer: RetroFilter resolution updated to: 1280x720
+12-17 08:02:26.025  7287  7556 I RetroFilter: RetroFilter cleanup complete
+12-17 08:02:26.025  7287  7556 I RetroFilter: RetroFilter cleanup complete
+12-17 08:02:28.936  7287  7556 I RetroFilter: ===== RetroFilter::initialize(1920, 1200) =====
+12-17 08:02:29.095  7287  7556 I Renderer: RetroFilter resolution updated to: 1920x1200
+12-17 08:02:37.720  7287  7584 I RetroFilter: RetroFilter cleanup complete
+12-17 08:02:37.720  7287  7584 I RetroFilter: RetroFilter cleanup complete
+12-17 08:02:40.313  7287  7584 I RetroFilter: ===== RetroFilter::initialize(1920, 1200) =====
+12-17 08:02:40.385  7287  7584 I Renderer: RetroFilter resolution updated to: 1920x1200
+12-17 08:03:04.814  7287  7627 I RetroFilter: RetroFilter cleanup complete
+12-17 08:03:04.815  7287  7627 I RetroFilter: RetroFilter cleanup complete
+12-17 08:03:12.729  7287  7627 I RetroFilter: ===== RetroFilter::initialize(1280, 720) =====
+12-17 08:03:13.038  7287  7627 I Renderer: RetroFilter resolution updated to: 1280x720

@@ -1,0 +1,13 @@
+# 0x501 原因特定時の実機ログ抜粋（emulator-5554）
+
+# 診断 1: createFramebuffers の最初の glGenFramebuffers 直後に既存の pending 0x501 を検出
+12-17 07:35:45.674  4524  4788 E RetroFilter: RetroFilter: GL error after gen sceneFBO (line 100): 0x501
+12-17 07:35:41.892  4524  4788 E emuglGLESv2_enc: device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+
+# 診断 2: cleanup 時に全 program が新コンテキストで glIsProgram=0（旧コンテキストの名前）
+12-17 07:18:35.068 15487 15676 I UIDrawHelper: UIDrawHelper::cleanup: color id=6 isProgram=0 pre=0x0 err=0x501
+12-17 07:18:35.068 15487 15676 I UIDrawHelper: UIDrawHelper::cleanup: texture id=9 isProgram=0 pre=0x0 err=0x501
+12-17 07:18:35.069 15487 15676 I UIDrawHelper: UIDrawHelper::cleanup: gradient id=12 isProgram=0 pre=0x0 err=0x501
+12-17 07:18:35.069 15487 15676 I UIDrawHelper: UIDrawHelper::cleanup: radial id=15 isProgram=0 pre=0x0 err=0x501
+12-17 07:18:35.069 15487 15676 I UIDrawHelper: UIDrawHelper::cleanup: 3dTexture id=18 isProgram=0 pre=0x0 err=0x501
+12-17 07:18:35.083 15487 15676 E ShaderProgram: ShaderProgram::cleanup id=30 isProgram=0 preErr=0x0 err=0x501

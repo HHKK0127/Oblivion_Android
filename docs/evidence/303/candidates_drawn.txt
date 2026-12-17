@@ -1,0 +1,9 @@
+12-17 08:05:54.045  7794  7929 D Audio3D : Listener position set: (2048.00, 3144.00, 2048.00)
+12-17 08:07:41.728  7794  7929 I Renderer: renderNpcMeshes: candidates=163 drawn=0 parts=0
+12-17 08:07:57.731  7794  7794 I ConsoleInputBridge: Console command: teleportcell 10 2
+12-17 08:07:58.116  7794  7929 I Renderer: renderNpcMeshes: candidates=163 drawn=4 parts=18
+12-17 08:08:01.394  7794  7929 D Audio3D : Listener position set: (43156.00, 4296.00, 10856.00)
+12-17 08:08:10.273  7794  7794 I ConsoleInputBridge: Console command: teleportcell 0 40
+12-17 08:08:10.286  7794  7929 I Renderer: renderNpcMeshes: candidates=163 drawn=0 parts=0
+12-17 08:08:10.511  7794  7929 D Audio3D : Listener position set: (2048.00, 0.00, 165888.00)
+12-17 08:08:10.730  7794  7929 D Audio3D : Listener position set: (2048.00, 35616.00, 165888.00)
