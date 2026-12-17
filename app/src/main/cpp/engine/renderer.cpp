@@ -7706,8 +7706,13 @@ void Renderer::renderNpcMeshes() {
 
     size_t drawnActors = 0;
     size_t drawnParts = 0;
+    size_t candidates = 0;
     for (const auto& npc : npcMgr->getAllNPCs()) {
-        if (!npc || npc->bodyMeshes.empty()) continue;
+        if (!npc) continue;
+        const bool hasBody = !npc->bodyMeshes.empty();
+        if (!hasBody && npc->bodyMeshPaths.empty()) continue;
+        ++candidates;
+        if (!hasBody) continue;
         const glm::vec3 delta = npc->position - playerPos;
         if (glm::length(delta) > NPC_MESH_STREAM_RADIUS) continue;
         npc->updateModelMatrix();
@@ -7727,9 +7732,18 @@ void Renderer::renderNpcMeshes() {
     }
     glUseProgram(0);
 
-    static int npcLogCounter = 0;
-    if ((npcLogCounter++ % 300) == 0 && (drawnActors > 0 || drawnParts > 0)) {
-        LOGI("renderNpcMeshes: actors=%zu parts=%zu", drawnActors, drawnParts);
+    // Log on change instead of only every 300 frames so distance culling is
+    // observable: a far cell reports candidates=N drawn=0 (#303).
+    static size_t lastCandidates = static_cast<size_t>(-1);
+    static size_t lastDrawnActors = static_cast<size_t>(-1);
+    static size_t lastDrawnParts = static_cast<size_t>(-1);
+    if (candidates != lastCandidates || drawnActors != lastDrawnActors ||
+        drawnParts != lastDrawnParts) {
+        LOGI("renderNpcMeshes: candidates=%zu drawn=%zu parts=%zu",
+             candidates, drawnActors, drawnParts);
+        lastCandidates = candidates;
+        lastDrawnActors = drawnActors;
+        lastDrawnParts = drawnParts;
     }
 }
 

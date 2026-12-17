@@ -638,6 +638,7 @@ std::string AssetManager::describeAsset(const std::string& path) const {
     std::replace(searchPath.begin(), searchPath.end(), '\\', '/');
 
     for (const auto& candidate : buildAssetPathCandidates(searchPath)) {
+        const int stickyBefore = m_lastHitArchiveIndex;
         const AssetPick pick = pickAsset(candidate);
         if (!pick.found) {
             continue;
@@ -650,6 +651,11 @@ std::string AssetManager::describeAsset(const std::string& path) const {
                     : 0;
             return "loose " + pick.loosePath + " (mtime=" + std::to_string(looseMtime) + ")";
         }
+        // One line per console resolveasset hit (#303): the archive index that
+        // actually answered and the sticky index before the lookup, so a
+        // duplicate key can be checked with and without sticky on device.
+        LOGI("AssetManager: hit archive=%zu/%zu stickyBefore=%d path=%s",
+             pick.archiveIndex, m_archives.size(), stickyBefore, candidate.c_str());
         return "bsa " + m_archives[pick.archiveIndex]->getFilePath() +
                " (" + candidate + ", mtime=" +
                std::to_string(m_archives[pick.archiveIndex]->getMtimeSeconds()) + ")";
