@@ -61,6 +61,37 @@ bool RetroFilter::initialize(unsigned int width, unsigned int height) {
 
 // ========== Framebuffer Management ==========
 
+void RetroFilter::destroyFramebuffers() {
+    if (sceneFBO) {
+        glDeleteFramebuffers(1, &sceneFBO);
+        sceneFBO = 0;
+    }
+    if (workFBO1) {
+        glDeleteFramebuffers(1, &workFBO1);
+        workFBO1 = 0;
+    }
+    if (workFBO2) {
+        glDeleteFramebuffers(1, &workFBO2);
+        workFBO2 = 0;
+    }
+    if (sceneDepthRBO) {
+        glDeleteRenderbuffers(1, &sceneDepthRBO);
+        sceneDepthRBO = 0;
+    }
+    if (sceneTex) {
+        glDeleteTextures(1, &sceneTex);
+        sceneTex = 0;
+    }
+    if (workTex1) {
+        glDeleteTextures(1, &workTex1);
+        workTex1 = 0;
+    }
+    if (workTex2) {
+        glDeleteTextures(1, &workTex2);
+        workTex2 = 0;
+    }
+}
+
 void RetroFilter::createFramebuffers() {
     LOGI("Creating framebuffers (scene: %ux%u)", sceneWidth, sceneHeight);
 
@@ -402,6 +433,10 @@ void RetroFilter::apply(const Settings& settings) {
         computeSceneResolution(settings.resolution_scale);
         lastScale = settings.resolution_scale;
         sceneResolutionChanged = true;  // Mark that resolution changed
+        // Attachments (color textures and the scene depth RBO) are sized at
+        // creation, so recreate them with the new scene dimensions.
+        destroyFramebuffers();
+        createFramebuffers();
     }
 
     // OPTIMIZATION: Pre-compute sceneResolution once (instead of per-effect)
@@ -638,39 +673,9 @@ void RetroFilter::setNativeResolution(unsigned int width, unsigned int height) {
         computeSceneResolution(lastScale);
         sceneResolutionChanged = true;
 
-        // Recreate framebuffers
+        // Recreate framebuffers (including the scene depth renderbuffer)
         LOGI("Recreating framebuffers due to native resolution change...");
-        
-        // Delete old framebuffers and textures
-        if (sceneFBO) {
-            glDeleteFramebuffers(1, &sceneFBO);
-            sceneFBO = 0;
-        }
-        if (workFBO1) {
-            glDeleteFramebuffers(1, &workFBO1);
-            workFBO1 = 0;
-        }
-        if (workFBO2) {
-            glDeleteFramebuffers(1, &workFBO2);
-            workFBO2 = 0;
-        }
-        if (sceneDepthRBO) {
-            glDeleteRenderbuffers(1, &sceneDepthRBO);
-            sceneDepthRBO = 0;
-        }
-        if (sceneTex) {
-            glDeleteTextures(1, &sceneTex);
-            sceneTex = 0;
-        }
-        if (workTex1) {
-            glDeleteTextures(1, &workTex1);
-            workTex1 = 0;
-        }
-        if (workTex2) {
-            glDeleteTextures(1, &workTex2);
-            workTex2 = 0;
-        }
-        
+        destroyFramebuffers();
         createFramebuffers();
         LOGI("Framebuffers recreated successfully");
     }
@@ -695,30 +700,48 @@ void RetroFilter::checkGLError(const char* operation) {
 void RetroFilter::cleanup() {
     LOGI("RetroFilter::cleanup() - cleaning up GPU resources");
 
-    // Delete framebuffers
-    if (sceneFBO) glDeleteFramebuffers(1, &sceneFBO);
-    if (workFBO1) glDeleteFramebuffers(1, &workFBO1);
-    if (workFBO2) glDeleteFramebuffers(1, &workFBO2);
-
-    // Delete scene depth renderbuffer
-    if (sceneDepthRBO) glDeleteRenderbuffers(1, &sceneDepthRBO);
-
-    // Delete textures
-    if (sceneTex) glDeleteTextures(1, &sceneTex);
-    if (workTex1) glDeleteTextures(1, &workTex1);
-    if (workTex2) glDeleteTextures(1, &workTex2);
+    // Renderer::cleanup() calls this before resetting the unique_ptr, whose
+    // destructor calls cleanup() again. Zero every handle so the second call
+    // is a no-op instead of deleting the same GL objects and shaders twice
+    // (SIGSEGV when the activity is recreated, e.g. on a surface/display size
+    // change).
+    destroyFramebuffers();
 
     // Delete quad mesh
-    if (quadVAO) glDeleteVertexArrays(1, &quadVAO);
-    if (quadVBO) glDeleteBuffers(1, &quadVBO);
+    if (quadVAO) {
+        glDeleteVertexArrays(1, &quadVAO);
+        quadVAO = 0;
+    }
+    if (quadVBO) {
+        glDeleteBuffers(1, &quadVBO);
+        quadVBO = 0;
+    }
 
     // Delete shaders
-    if (scanlineShader) delete scanlineShader;
-    if (pixelationShader) delete pixelationShader;
-    if (colorReductionShader) delete colorReductionShader;
-    if (distortionShader) delete distortionShader;
-    if (grainShader) delete grainShader;
-    if (compositeShader) delete compositeShader;
+    if (scanlineShader) {
+        delete scanlineShader;
+        scanlineShader = nullptr;
+    }
+    if (pixelationShader) {
+        delete pixelationShader;
+        pixelationShader = nullptr;
+    }
+    if (colorReductionShader) {
+        delete colorReductionShader;
+        colorReductionShader = nullptr;
+    }
+    if (distortionShader) {
+        delete distortionShader;
+        distortionShader = nullptr;
+    }
+    if (grainShader) {
+        delete grainShader;
+        grainShader = nullptr;
+    }
+    if (compositeShader) {
+        delete compositeShader;
+        compositeShader = nullptr;
+    }
 
     LOGI("RetroFilter cleanup complete");
 }

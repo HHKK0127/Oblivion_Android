@@ -199,6 +199,11 @@ private:
     void createFramebuffers();
 
     /**
+     * Delete the scene/work framebuffers, depth renderbuffer and their textures
+     */
+    void destroyFramebuffers();
+
+    /**
      * Create fullscreen quad mesh for effect rendering
      * Quad spans from -1 to 1 in NDC space
      */
