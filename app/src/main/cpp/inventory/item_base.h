@@ -93,6 +93,11 @@ struct Item {
     ItemSubcategory subcategory = ItemSubcategory::None;   // None -> defaultSubcategory(category)
     ItemRarity  rarity = ItemRarity::Common;
     EquipSlot   equipSlot = EquipSlot::None;
+    // BMDT low 16-bit biped slot set (#289/v934; ARMO 94 / CLOT 101 carry more
+    // than one bit). 0 means a hand-built single-slot item uses equipSlot.
+    // Multi-bit items keep every occupied slot while equipSlot holds the
+    // lowest set bit for single-slot display callers.
+    uint32_t    bipedSlotMask = 0;
 
     float   weight = 0.0f;
     uint32_t value = 0;
@@ -119,7 +124,16 @@ struct Item {
     uint8_t enchantmentType = 0;
     
     bool isStackable() const { return maxStack > 1; }
-    bool isEquippable() const { return equipSlot != EquipSlot::None; }
+    uint32_t occupiedSlotMask() const {
+        if (bipedSlotMask != 0u) return bipedSlotMask & 0xffffu;
+        const uint32_t idx = static_cast<uint32_t>(equipSlot);
+        return idx < 16u ? (1u << idx) : 0u;
+    }
+    bool occupiesSlot(EquipSlot slot) const {
+        const uint32_t idx = static_cast<uint32_t>(slot);
+        return idx < 16u && (occupiedSlotMask() & (1u << idx)) != 0u;
+    }
+    bool isEquippable() const { return occupiedSlotMask() != 0u; }
     bool isConsumable() const { return category == ItemCategory::Consumable; }
 };
 

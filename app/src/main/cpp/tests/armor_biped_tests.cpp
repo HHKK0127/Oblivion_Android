@@ -7,6 +7,7 @@
 #include "armor_biped_tests.h"
 
 #include "../inventory/armor_biped.h"
+#include "../inventory/equipment_manager.h"
 #include "../inventory/item_base.h"
 
 #include <cstdint>
@@ -128,6 +129,70 @@ bool ArmorBipedTests::runAllTests() {
     bool anyEmpty = false;
     for (bool occupied : emptySet) anyEmpty = anyEmpty || occupied;
     record("0 bits set -> empty set", !anyEmpty);
+
+    // #299: multi-bit BMDT items occupy all set slots; item/equipment APIs
+    // treat the item as a single object across those slots.
+    {
+        inventory::EquipmentManager eq;
+        inventory::Item cuirass;
+        cuirass.id = 0x0004967Bu;  // Weaponbane Cuirass (UpperBody + Tail)
+        cuirass.name = "Weaponbane Cuirass";
+        cuirass.bipedSlotMask = 0x8004u;
+        cuirass.equipSlot = armorBipedToSlot(0x8004u);
+        cuirass.stats.defense = 12;
+        record("multi-bit armor occupies every set slot",
+               eq.equip(cuirass) &&
+                   eq.isSlotOccupied(EquipSlot::UpperBody) &&
+                   eq.isSlotOccupied(EquipSlot::Tail) &&
+                   !eq.isSlotOccupied(EquipSlot::LowerBody) &&
+                   !eq.isSlotOccupied(EquipSlot::Shield));
+        const inventory::Item* upper = eq.getEquipped(EquipSlot::UpperBody);
+        const inventory::Item* tail = eq.getEquipped(EquipSlot::Tail);
+        record("getEquipped returns the item in each occupied slot",
+               upper != nullptr && tail != nullptr && upper->id == cuirass.id &&
+                   tail->id == cuirass.id);
+        record("multi-bit item listed once in getAllEquipped",
+               eq.getAllEquipped().size() == 1);
+        record("multi-bit item stats counted once",
+               eq.getTotalStats().defense == 12);
+        record("isEquipped recognizes a multi-bit item",
+               eq.isEquipped(cuirass));
+        record("unequip one occupied slot clears every slot of the item",
+               eq.unequip(EquipSlot::Tail) &&
+                   !eq.isSlotOccupied(EquipSlot::UpperBody) &&
+                   !eq.isSlotOccupied(EquipSlot::Tail) &&
+                   eq.getAllEquipped().empty());
+
+        inventory::Item shield;
+        shield.id = 0x00049673u;  // Mountaineer's Shield (Shield + Tail, 0xa000)
+        shield.name = "Mountaineer's Shield";
+        shield.bipedSlotMask = 0xa000u;
+        shield.equipSlot = armorBipedToSlot(0xa000u);
+        shield.stats.defense = 15;
+        const bool equippedBoth = eq.equip(cuirass) && eq.equip(shield);
+        record("second multi-bit item replaces the overlapped item in all slots",
+               equippedBoth && !eq.isSlotOccupied(EquipSlot::UpperBody) &&
+                   eq.isSlotOccupied(EquipSlot::Shield) &&
+                   eq.isSlotOccupied(EquipSlot::Tail));
+        record("replacement stats count only the new item",
+               eq.getTotalStats().defense == 15 &&
+                   eq.getAllEquipped().size() == 1);
+    }
+    {
+        inventory::EquipmentManager eq;
+        inventory::Item sword;
+        sword.id = 0x00000064u;
+        sword.name = "Single Slot Sword";
+        sword.equipSlot = EquipSlot::Weapon;
+        sword.stats.damage = 8;
+        record("single-slot item keeps one slot",
+               sword.occupiedSlotMask() == (1u << 9) &&
+                   eq.equip(sword) &&
+                   eq.isSlotOccupied(EquipSlot::Weapon) &&
+                   !eq.isSlotOccupied(EquipSlot::UpperBody) &&
+                   eq.unequip(EquipSlot::Weapon) &&
+                   eq.getAllEquipped().empty());
+    }
 
     std::printf("[ArmorBipedTests] %d/%d passed\n", getPassCount(),
                 static_cast<int>(results.size()));

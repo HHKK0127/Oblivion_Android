@@ -1,4 +1,5 @@
 #include "clothing_converter.h"
+#include "../inventory/armor_biped.h"
 #include <android/log.h>
 
 #define LOG_TAG "ClothingConverter"
@@ -32,7 +33,13 @@ inventory::Item ClothingConverter::convertToItem(const ClothingData& clothing) c
     item.description = "";  // ClothingData doesn't have description
     item.category = inventory::ItemCategory::Armor;  // Use Armor category for clothing
     item.rarity = inventory::ItemRarity::Common;  // Default rarity
-    item.equipSlot = determineEquipSlot(clothing);
+    const uint32_t bipedBits = clothing.bmdtFlags & 0xffffu;
+    if (bipedBits != 0u) {
+        item.bipedSlotMask = bipedBits;
+        item.equipSlot = inventory::armorBipedToSlot(bipedBits);
+    } else {
+        item.equipSlot = determineEquipSlot(clothing);
+    }
     item.weight = clothing.weight;
     item.value = clothing.value;
     item.maxStack = 1;  // Clothing is not stackable

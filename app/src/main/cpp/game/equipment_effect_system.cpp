@@ -33,7 +33,7 @@ void EquipmentEffectSystem::applyEquippedBonuses() {
 
     // Apply specific weapon/armor effects
     for (const auto& item : equippedItems) {
-        if (item.equipSlot == inventory::EquipSlot::Weapon) {
+        if (item.occupiesSlot(inventory::EquipSlot::Weapon)) {
             applyWeaponStats(item);
         }
         // BUG FIX #66: Don't apply armor stats separately here -

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 67226044967551b4a9c952abac44b4824bfac413 -->
+<!-- hash: 00d7c24c22ca25ff2585fb67ebdcfd82130d2dff -->
 
 ## todo
 
@@ -126,13 +126,12 @@
 - [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
 - [ ] `      #284` 【ESM・バックログ】レコード未実装フィールドの棚卸し（docs/evidence/esm_diff/INDEX.md 参照）
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
-- [ ] `      #293` 【端末・中】Khajiit/Argonian の RACE 19 部品・骨格選択（#286）を実機描画確認する
-  > 根拠: #286 / tmp/re/v925_race_beast.md / v926_biped_slots.md / v930_asset_refs.md（2026-12-16）。 - 状態: 最新 APK は未インストール。host は ALL GREEN、assembleDebug は BUILD SUCCESSFUL（44484307）。 - 参照メッシュ/テクスチャは全 17 BSA で不在 0（RACE 体部 0/128、頭部 0/236）。25 件は DLCShiveringIsles の BSA のみで解決（base のみでは 25/2846 未解決）。 - 期待: Khajiit/Argonian は body MODL 非空 → isBeast()=true → GMST sNPCModelBeast = Characters\\_Male\\SkeletonBeast.NIF。他種族は sNPCModel = Skeleton.NIF。 - 確認対象: 19 部品のうち tail 表示、骨格パス、頭部が空（FaceGen 未実装）であること。
-- [ ] `      #298` 【RE・中】BSA 重複 146 キーの解決順と sticky 回転が原作エンジンにあるか確定する（v935）
-  > 根拠: tmp/re/v935_si_bsa_order.md（2026-12-16）。 - 候補順: base 6 本 → DLCShiveringIsles - Meshes.bsa (6) → Textures.bsa (7) → Sounds/Voices (8/9) → 他 DLC（renderer.cpp:3263-3323）。 - 既定 kFirstListed（asset_manager.h:171）、候補先頭から最初のヒット（asset_manager.cpp:548-556, 671-683）。base index 0/1 が SI 6/7 より先。 - #272 sticky（archive_list.h:97-112）で直前ヒットが SI 側だと同じパスが SI 勝ちに回転し得る。 - 重複キー 146（Meshes 141 = kf 130 / nif 11、Textures 5）。skeleton.nif / skeletonbeast.nif は base と SI の両方に実在（Y が offset/size 実測）。 - 未確認: 原作エンジンの sticky 有無と回転契機。
+- [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
+
+## in_progress
+
 - [ ] `      #299` 【作製・中】複数 BMDT ビットの装備を複数スロットへ同時装着できるようにする（#289 の最下位ビット暫定の解消）
   > 根拠: tmp/re/v929_bmdt_audit.md / tmp/re/v934_bmdt_census.md（2026-12-16）。 - ESM: ARMO 996 / CLOT 604、BMDT 全件 4B。low16 0 ビット 0 件、表外ビット 0 件。 - 複数ビット: ARMO 94 件、CLOT 101 件。代表例: 0x8004（Weaponbane Cuirass 0x0004967B, UpperBody+Tail）、0xa000（Mountaineer's Shield 0x00049673, Shield+Tail）、0x003c（UpperBody+LowerBody+Hand+Foot）等。 - #289 実装: EquipSlot 16 値を bit index に一致（Head=0..Tail=15, None=16）、armorBipedToSlot(mask) は最下位ビットを返す。 - 受入候補: 複数ビット装備で全ビット分のスロット装着・解除・stats 集計、既存単一ビットは不変。
-- [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 
 ## blocked
 
@@ -232,6 +231,8 @@
   > 根拠: tmp/re/v931_achr_unread.md（2026-12-16）。 - XESP: 8B。ExtraData 0x3f に parent FormID(+0xc) と flags 最下位 byte(+0x10, oppositeState bit 0x1)。実測 parent 型 REFR 199 / ACHR 152 / ACRE 7。 - XRGD: 476/504/616B = 28B × 17/18/22。size/28 を ExtraData 0x19 に格納（0x497470）。 - XMRC: 4B FormID、ExtraData 0x44（1mrc）。101/101 REFR。 - XHRS: 4B FormID、ExtraData 0x58（1hrs）。35/35 ACRE。 - XPCI: 4B、実データ 7/7 は CELL FormID だが exe は 0x425d62 で payload を読まず参照もしない（消費 0）。直後 FULL も二重前進でスキップ。 - FULL: ACHR 7 件は 1B 0x00 で XPCI 直後、ACHR 経路で消費 0。 - XLOD: 12B=3 float、ExtraData 0x18（ExtraDistantData、既定 (0,0,0.97)）に保存されるが exe 内参照 0。実データは ACHR 0x17442 の 1 件のみ (0.05547,0,0.99846)。 - 既読 NAME/DATA/XSCL は配置成立に必要で現状維持。
 - [x] `      #292` 【作製・中】PACK 評価 0x569020 と PLDT/PTDT 種別別の目的地・時間・対象を AI へ接続する（v932）
   > 根拠: tmp/re/v932_pack_struct.md（2026-12-16）。 - PACK 7209 件（全件非圧縮）。実タグ: PKDT 7209 / PSDT 7209 / EDID 7202 / PLDT 6576 / CTDA 6172（3874 レコード）/ PTDT 1776 / CTDT 18（17 レコード）。PKPT/PKCU 0。 - PKDT 型: Travel 1924 / Wander 1820 / Eat 829 / UseItemAt 751 / Find 741 / Sleep 725 / Follow 208 / Ambush 80 / Escort 75 / Accompany 40 / FleeNotCombat 11 / CastMagic 5。 - 入口: パッケージ評価 0x569020（呼出鎖 0x5e0330→0x468670→0x569020、0x648e40→0x648e4b）、プロセス更新 0x6588c0/0x649340、状態ゲート 0x629b70、状態 getter 0x64b090（[process+0x11D]、進行条件 0/4/9）。 - M'aiq: 0xAA5C/0xAA5D は Travel で PLDT type0 の REFR マーカー 0x0BE559/0x181C67 を指す。0xAA5A は Find（EDID MaiqWander）、PLDT type3 + PTDT 0x1C66C Callipers01。 - 陰性対照: Wander 0x9761C（PLDT type3・FormID なし・radius512）と Travel 0x970E2（PLDT type0・0x97100 SE32GuardBossMarker）。PLDT なしの Accompany 0x97C99 も実在。
+- [x] `      #293` 【端末・中】Khajiit/Argonian の RACE 19 部品・骨格選択（#286）を実機描画確認する
+  > 根拠: #286 / tmp/re/v925_race_beast.md / v926_biped_slots.md / v930_asset_refs.md（2026-12-16）。 - 状態: 最新 APK は未インストール。host は ALL GREEN、assembleDebug は BUILD SUCCESSFUL（44484307）。 - 参照メッシュ/テクスチャは全 17 BSA で不在 0（RACE 体部 0/128、頭部 0/236）。25 件は DLCShiveringIsles の BSA のみで解決（base のみでは 25/2846 未解決）。 - 期待: Khajiit/Argonian は body MODL 非空 → isBeast()=true → GMST sNPCModelBeast = Characters\\_Male\\SkeletonBeast.NIF。他種族は sNPCModel = Skeleton.NIF。 - 確認対象: 19 部品のうち tail 表示、骨格パス、頭部が空（FaceGen 未実装）であること。
 - [x] `      #294` 【RE・中】アニメーション残: 43 グループ表の全要素・速度選択経路・IDLE ANAM low7 を確定する（v927）
   > 根拠: tmp/re/v927_anim_struct.md（2026-12-16）。 - 既に判明: 43 件×0x24 表 0xB102E0（0 Idle..42 JumpLand）、補助 20 名表 0xB10290、state 0..3 表 0xB102B8、weapon 0..5 表 0xB102C8。getter 0x51AC70/0x51AC60/0x51AC50。IDLE ANAM は IDLE+0x38、既定 4、getter 0x520200/0x520210。packed word 生成 FUN_0051B490、再生 API FUN_005107A0。 - 残り: actor 移動アニメ更新関数（速度→group 3..10 / 0x51AC70 呼出以外の選択経路）、KF ControlledBlock Priority → blend unit priority の写像、IDLE ANAM low7（20 名表）と bit7 の実運用（0x84 のディレクトリ MODL が 0x521450 で棄却されない理由）、必要なら 10.2.0.0 / 10.1.0.106 の 9 本の個別解析。
 - [x] `      #295` 【RE・中】FaceGen 配列の意味・si.ctl・FNAM/SNAM・TRI Md/Ms と重み引数を確定する（v928）
@@ -240,6 +241,8 @@
   > 根拠: tmp/re/v932_pack_struct.md「次」（2026-12-16）。 - bit24 は UESP 名のみで exe xref 未検出。bit11/14/15 の意味名未確定。0x5660a0 呼出元 47 件の実オブジェクト型（パッケージ以外の +0x1c 流用が混ざっていないか）を照合する。 - 状態機械の完全化: 0x654e7e 呼出元、0x656e84 呼出元（0x650... の HighProcess 更新系列）を追い、状態 0/1/4/6/9 に名前を付ける。 - 状態値 5 の生成条件、CTDA 関数 index 0x35 の意味を確定する。
 - [x] `      #297` 【低】DialogueRecordParser::parseDialRecord の親 DIAL 判定を実 ESM レイアウトへ修正する
   > #285 の一本化で parseInfoRecord は decodeInfoRecord 共有になったが、parseDialRecord の親判定だけが旧ヒューリスティックのまま残っている（2026-12-16 記録）。使用箇所 grep 0 件。
+- [x] `      #298` 【RE・中】BSA 重複 146 キーの解決順と sticky 回転が原作エンジンにあるか確定する（v935）
+  > 根拠: tmp/re/v935_si_bsa_order.md（2026-12-16）。 - 候補順: base 6 本 → DLCShiveringIsles - Meshes.bsa (6) → Textures.bsa (7) → Sounds/Voices (8/9) → 他 DLC（renderer.cpp:3263-3323）。 - 既定 kFirstListed（asset_manager.h:171）、候補先頭から最初のヒット（asset_manager.cpp:548-556, 671-683）。base index 0/1 が SI 6/7 より先。 - #272 sticky（archive_list.h:97-112）で直前ヒットが SI 側だと同じパスが SI 勝ちに回転し得る。 - 重複キー 146（Meshes 141 = kf 130 / nif 11、Textures 5）。skeleton.nif / skeletonbeast.nif は base と SI の両方に実在（Y が offset/size 実測）。 - 未確認: 原作エンジンの sticky 有無と回転契機。
 - [x] `      #300` 【作製・中】NPC の RACE 体部・尾部メッシュをスキンして描画し #293 の 5 部位 bind pose を成立させる
   > 根拠: docs/evidence/293/README.md、tmp/re/v936_attach_nodes.md、tmp/re/v940_skin_struct.md、tmp/re/v941_vertex_format.md（2026-12-16）。 - #293 実機: 初期スポーン (2048,3080,2048) から moverel で Khajiit M'desi (-704.4,1038.1,8918.9) と Argonian Adventurer (-35155,1336,-3835) へ移動。両者とも地形のみで 5 部位描画なし。 - ログ: Khajiit 0x223C7 / Argonian 0x23FE9 とも beast=1 -> sNPCModelBeast=Characters\_Male\SkeletonBeast.NIF（6件/5件）。NPC mesh streaming は起動直後 400 loaded 0 unresolved。 - 骨格は 71/80 NiNode で形状なし。RACE 19 部品（head[9]+body[5]）は ESM に保持済みだが描画側未使用。 - AG: NiSkinInstance[7] (data/partition/root/num_bones=9/bones 10..18)、BoneVertData u16 idx + f32 weight (6B)、partition NumWeightsPerVertex=4, f32 非量子化、bind S=inverse(S∘W_i)。ボーン索引は明示 Bones 配列（NiNode 子順ではない）。 - AH: 位置/法線 f32×3、UV f32×2、色 f32×4、index u16、Compress/Keep flags 0（全 1073 ブロック非圧縮）。NiTriStrips は NumStrips=1、L=Tri+2、縮退 222,800 を skip、交互 winding。現行 port は DEFAULT_NORMAL/TEX_COORD/COLOR 補完・色 w 捨て・縮退除去なし。
 

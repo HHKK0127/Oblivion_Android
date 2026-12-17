@@ -21,6 +21,7 @@ public:
     // Queries
     const Item* getEquipped(EquipSlot slot) const;
     bool isSlotOccupied(EquipSlot slot) const;
+    bool isEquipped(const Item& item) const;
     std::vector<Item> getAllEquipped() const;
 
     // Stat bonuses from all equipped items

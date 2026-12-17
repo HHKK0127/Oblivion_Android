@@ -388,6 +388,7 @@ SOURCES=(
   app/src/main/cpp/game/quest_manager.cpp
   app/src/main/cpp/game/inventory_manager.cpp
   app/src/main/cpp/game/inventory.cpp
+  app/src/main/cpp/inventory/equipment_manager.cpp
   app/src/main/cpp/audio/audio_manager.cpp
   app/src/main/cpp/audio/audio_3d.cpp
   app/src/main/cpp/animation/skeleton.cpp

@@ -586,14 +586,7 @@ void UIInventoryPanel::setScrollFromMarkerY(float screenY) {
 
 bool UIInventoryPanel::isEquipped(const inventory::Item& item) const {
     if (equipment == nullptr) return false;
-
-    const inventory::Item* equipped = equipment->getEquipped(item.equipSlot);
-    if (equipped == nullptr) return false;
-
-    if (equipped->id != 0 && item.id != 0) {
-        return equipped->id == item.id;
-    }
-    return equipped->name == item.name;
+    return equipment->isEquipped(item);
 }
 
 float UIInventoryPanel::extraDataX() const {

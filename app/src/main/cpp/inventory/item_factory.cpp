@@ -28,6 +28,7 @@ void ItemFactory::loadArmorsFromESM(const oblivion::ESMManager& esmMgr) {
         item.category    = ItemCategory::Armor;
         item.rarity      = (a.armorType == 1) ? ItemRarity::Uncommon : ItemRarity::Common;
         item.equipSlot   = armorBipedToSlot(a.bipedModelID);
+        item.bipedSlotMask = a.bipedModelID & 0xffffu;
         item.weight      = a.weight;
         item.value       = a.value;
         item.maxStack    = 1;
