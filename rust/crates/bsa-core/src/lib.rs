@@ -121,7 +121,11 @@ pub struct Archive {
     path: String,
     header: Header,
     entries: Vec<Entry>,
-    hash_index: HashMap<u64, usize>,
+    // One bucket per stored 64-bit hash: several folders can hold the same
+    // file name (for example characters\argonian\tail.nif and
+    // creatures\horse\tail.nif), and the 64-bit hash is computed from the
+    // file name alone, so the full path disambiguates entries in the bucket.
+    hash_index: HashMap<u64, Vec<usize>>,
     name_block_offset: u64,
     file_len: u64,
     open: bool,
@@ -237,18 +241,17 @@ impl Archive {
 
     /// Finds an entry by exact path, accepting either separator and any case.
     ///
-    /// Returns `None` when the hash is not indexed or the indexed entry's path
-    /// differs, which is how a hash collision is rejected.
+    /// Returns `None` when the hash is not indexed or no entry in its bucket
+    /// carries this full path, which is how a hash collision is rejected.
     pub fn find_file(&self, path: &[u8]) -> Option<usize> {
         let normalized = normalize_lookup_path(path);
         let hash = compute_file_hash(&normalized);
-        let index = *self.hash_index.get(&hash)?;
-        let entry = &self.entries[index];
-        if entry.lookup_path == normalized {
-            Some(index)
-        } else {
-            None
+        for &index in self.hash_index.get(&hash)? {
+            if self.entries[index].lookup_path == normalized {
+                return Some(index);
+            }
         }
+        None
     }
 
     /// Finds every entry whose lookup path starts with `prefix`.
@@ -359,9 +362,9 @@ impl Archive {
         self.parse_folders()?;
         self.read_name_table()?;
 
-        let mut index = HashMap::with_capacity(self.entries.len());
+        let mut index: HashMap<u64, Vec<usize>> = HashMap::with_capacity(self.entries.len());
         for (position, entry) in self.entries.iter().enumerate() {
-            index.insert(entry.hash, position);
+            index.entry(entry.hash).or_default().push(position);
         }
         self.hash_index = index;
         self.parsed = true;
@@ -567,6 +570,33 @@ fn inflate(input: &[u8], expected_size: usize, output: &mut Vec<u8>) -> Result<(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn find_file_resolves_same_name_across_folders() {
+        let make = |path: &[u8]| Entry {
+            full_path: path.to_vec(),
+            lookup_path: normalize_lookup_path(path),
+            file_name: b"tail.nif".to_vec(),
+            extension: b"nif".to_vec(),
+            folder_path: b"meshes".to_vec(),
+            hash: compute_file_hash(path),
+            offset: 0,
+            size: 0,
+            real_size: 0,
+            compressed: false,
+        };
+        let mut archive = Archive::new();
+        archive.entries.push(make(b"meshes\\creatures\\horse\\tail.nif"));
+        archive.entries.push(make(b"meshes\\characters\\argonian\\tail.nif"));
+        let mut index: HashMap<u64, Vec<usize>> = HashMap::new();
+        for (position, entry) in archive.entries.iter().enumerate() {
+            index.entry(entry.hash).or_default().push(position);
+        }
+        archive.hash_index = index;
+        assert_eq!(archive.find_file(b"meshes/characters/argonian/tail.nif"), Some(1));
+        assert_eq!(archive.find_file(b"meshes/creatures/horse/tail.nif"), Some(0));
+        assert_eq!(archive.find_file(b"meshes/characters/argonian/missing.nif"), None);
+    }
 
     #[test]
     fn closed_archive_reports_no_state() {
