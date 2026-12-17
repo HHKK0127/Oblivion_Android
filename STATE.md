@@ -4,7 +4,8 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 
 ## 2026-12-17 — #284 消費側接続・LIGH 補正
 
-- **記録**: `tools/host_tests/run_host_tests.sh` の既定 `OBLIVION_HOST_JOBS`（nproc/2 を 2..6 に clamp）は、前回フル実走が明示 22 のバイパスだったため**既定は未検証**。環境が静かな時間帯に既定パスで 1 回通し、`artifacts/run_*` に `summary.txt` だけ残ることを確認するまで未検証扱い。
+- **検証**: `tools/host_tests/run_host_tests.sh` の既定 `OBLIVION_HOST_JOBS`（nproc/2 を 2..6 に clamp）を 2026-12-17 11:42 JST に既定パスでフル実走（`OBLIVION_HOST_JOBS` 未設定、run dir `artifacts/run_20261217-111859_52774`）。`HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) skipped)`、`EsmLayoutTests 396/396`、`EsmBehaviorTests 32/32`。成功時掃除で run dir に `summary.txt` のみ残ることを確認 → **既定は検証済み**（前回は明示 22 バイパスで未検証だった記録を更新）。
+- **実装・検証**: #284 消費側接続 4 項目（`QuestData.questRecord`→QuestFlowController、`InfoData.conditions`→DialogueRecordParser/DialogueIntegration、REFR XLOC/XOWN/XRNK→ObjectPlacer/Container/Door/LockpickSystem/CrimeReputationSystem、`AIPackageData.conditions`→ai::applyEsmConditions/AIScheduler）を実装し、実 ESM pin を `EsmBehaviorTests` に追加（32/32 PASS、既定パスフルホスト ALL GREEN）。
 - **記録**: LIGH 24B の falloff=1.0 / fov=90.0 は相関からの推定であり `[推測]`（`docs/evidence/esm_diff/LIGH.md`、`esm_reader.h` コメント）。UESP と xEdit の食い違いのうち実測相関を根拠に UESP を採用。
 - **起票**: tsumugi `#301`（assets/ と game/ の重複ドメイン型を一本化、低、lane:assets）。
 

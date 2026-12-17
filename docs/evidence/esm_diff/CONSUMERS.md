@@ -16,6 +16,23 @@
   本番読み手なし: 341（うちテスト pin のみ 252 / 完全未参照 89）
 ```
 
+## 2026-12-17 接続済み（#284 消費側）
+
+上記サマリは 2026-12-16 時点のスナップショット。2026-12-17 に以下を本番コードへ接続した。
+
+- `QuestData.questRecord` → `quest/quest_flow_controller.cpp` の `registerQuest` が
+  最小 `QuestRecord` を `activeESMManager()` の `QuestData.questRecord`（stages/objectives/targets/conditions）で補完。
+  `AssetManager` が ESM の active pointer を登録/解除。`QuestStageManager` は空 conditions の stage を自動前進しない。
+- `InfoData.conditions` → `dialogue/dialogue_record.cpp` の `DialogueRecordParser::fromInfoData` が
+  CTDA を `DialogueCondition` へ変換し `decodeFilterConditions` で filter 項目を復元。
+  `dialogue/dialogue_integration.cpp::loadFromESM` も同関数を通す。
+- REFR `Extra` の `XLOC`/`XOWN`/`XRNK`（`hasLock/lockLevel/lockKeyFormID/lockFlags/ownerFormID/ownerRank/hasOwnerRank`）→
+  `world/object_placer.cpp`、`game/container.cpp`、`game/door.cpp`、`game/lockpick_system.cpp`、
+  `game/crime_reputation_system.cpp`（鍵開け difficulty/鍵開放、窃盗判定）。
+- `AIPackageData.conditions` → `game/ai_package.cpp::applyEsmConditions` と
+  `game/ai_scheduler.cpp::applyEsmPackageConditions` が runtime `AIPackage.ctdaConditions` へ遅延反映し
+  `PackageStack::evaluate` の選択条件に使用。
+
 ## 読み手 0 件のうちゲーム挙動に効く候補（#284 用）
 
 | 分類 | 構造体.フィールド | 追加 | メモ |
