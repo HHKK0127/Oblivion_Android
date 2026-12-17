@@ -140,6 +140,7 @@ private:
     unsigned int sceneHeight = 0;
     GLuint sceneFBO = 0;
     GLuint sceneTex = 0;
+    GLuint sceneDepthRBO = 0;
 
     // Work framebuffers for effect ping-ponging
     GLuint workFBO1 = 0;

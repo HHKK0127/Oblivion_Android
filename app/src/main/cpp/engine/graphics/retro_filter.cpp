@@ -81,6 +81,16 @@ void RetroFilter::createFramebuffers() {
     glBindFramebuffer(GL_FRAMEBUFFER, sceneFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, sceneTex, 0);
 
+    // Depth attachment: the scene passes (terrain, statics, NPCs, sky) enable
+    // GL_DEPTH_TEST, so the scene FBO needs depth storage. Without it every
+    // draw overwrites earlier ones regardless of depth: exterior NPC bodies
+    // were painted over by terrain/sky and disappeared (#293).
+    glGenRenderbuffers(1, &sceneDepthRBO);
+    glBindRenderbuffer(GL_RENDERBUFFER, sceneDepthRBO);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, sceneWidth, sceneHeight);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, sceneDepthRBO);
+    glBindRenderbuffer(GL_RENDERBUFFER, 0);
+
     // Check FBO completeness
     GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
     if (status != GL_FRAMEBUFFER_COMPLETE) {
@@ -644,6 +654,10 @@ void RetroFilter::setNativeResolution(unsigned int width, unsigned int height) {
             glDeleteFramebuffers(1, &workFBO2);
             workFBO2 = 0;
         }
+        if (sceneDepthRBO) {
+            glDeleteRenderbuffers(1, &sceneDepthRBO);
+            sceneDepthRBO = 0;
+        }
         if (sceneTex) {
             glDeleteTextures(1, &sceneTex);
             sceneTex = 0;
@@ -685,6 +699,9 @@ void RetroFilter::cleanup() {
     if (sceneFBO) glDeleteFramebuffers(1, &sceneFBO);
     if (workFBO1) glDeleteFramebuffers(1, &workFBO1);
     if (workFBO2) glDeleteFramebuffers(1, &workFBO2);
+
+    // Delete scene depth renderbuffer
+    if (sceneDepthRBO) glDeleteRenderbuffers(1, &sceneDepthRBO);
 
     // Delete textures
     if (sceneTex) glDeleteTextures(1, &sceneTex);
