@@ -2,6 +2,21 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 (5) — #303 追補: host スタブ回帰修正・コンテキスト喪失後 GL id 監査・画素確認
+
+- **裁定**:
+  - 0x501 の guard は GL 仕様どおり `glDeleteProgram` のみに限定（未知の名前の削除がエラーになるのは program のみ。textures/buffers/vertex arrays は未知を黙って無視）。全削除へ広げない。
+  - EGL 再生成後の旧 id 再利用は「guard で error を消す」だけでは不十分。renderer.cpp の関数内 static GL キャッシュと DistantLodManager シングルトンを cleanup で重置する必要がある（放置すると新コンテキストで空オブジェクトを bind しエラーなしで黒くなる）。
+  - `candidates=163` は bodyMeshes または bodyMeshPaths を持つ NPC（beast 等）の母集団。224 は CellChild persistent ACHR 総数で別物。
+- **CI 回帰修正**: `a0aaa208` の glIs* guard で host スタブに宣言/定義がなく CI run 818/819 の Native C++ host tests・New game host smoke がビルド失敗。`5c45daf1` で `tools/host_tests/stubs/GLES3/gl3.h` に 6 関数宣言、`tools/host_tests/host_gl_stubs.cpp` に定義（GL_TRUE 返し）を追加。ローカル host `HOST RUNNER: ALL GREEN (57 suites, EXIT=0)`（`/tmp/opencode/host_305.log`）。
+- **監査・実装 (`c126d60c`)**: renderer.cpp の関数内 static GL キャッシュをファイルスコープへ移し `resetRendererStaticGlCaches()` で全クリア（skinningShader, waterShader, sky*, interiorShader, staticShader, npcShader, objLodShader, meshCache, terrainShader, landscapeTextureCache/Use/Failures/Frame/Loaded, ph*, unresolved*、g_denseTerrainLru）。`Renderer::cleanup()` から呼び、`OriginalLod/OriginalObjectLod reset` 後に `DistantLodManager::instance().cleanup()` を追加。UIDrawHelper/TitleScreen/TextRenderer/DebugDraw/TextureLoader は既存 cleanup を確認。
+- **検証 (emulator-5554)**:
+  - 3 回連続再生成（640x360↔1920x1200）で `0x501=0 / GL error=0 / Fatal=0 / ANR=0`、同一 PID 11803 生存。
+  - 再生成後に再入場し `readbook 0x00002DAB` の紙面と cell (10,2) の NPC 体を撮影し、再生成前の同一画面と画素比較: 本の紙領域 mean_abs_diff=0.000 / diff>10=0.000%、NPC 領域 mean_abs_diff=0.005 / diff>10=0.000%。全フレーム差は HUD 可変テキストのみ（本 0.218、NPC 0.027）。
+  - 証拠 `docs/evidence/303/pixel_report.txt`、`baseline_npc_10_2.png`、`after3_npc_10_2.png`、`baseline_book.png`、`after3_book.png`、補足 `README.md` / `candidates_drawn.txt`。
+- **実機**: G0011K0602760BPN が adb に一瞬出現したが、BSAs 未配置のまま検証前に切断。実 GPU での再生成 3 回は未実施で tsumugi `#306` に起票。tsumugi `#305`（監査・画素確認）は done。docs/todo.md を `tsumugi export --notes first` で更新（#306 todo、#305/#303 done）。
+- **レポート**: `tmp/re/v951_context_id_and_pixel.md`。
+
 ## 2026-12-17 (4) — #303 0x501 解消・観測ログ・#299 別チケット
 
 - **裁定**: 再生成直後の `INVALID_VALUE (0x501)` は `nativeInitEngine` が新 EGL コンテキスト上で旧 `Renderer::cleanup()` を呼ぶため、旧コンテキストの program 名への `glDeleteProgram` が goldfish encoder で 0x501 を出し pending になっていたもの（`glIsProgram=0` を実機ログで確認）。glDeleteProgram 全箇所を `glIsProgram` guard にし、RetroFilter cleanup は全バインドを 0 にする。`#299` の受入経路は別チケット `#304`（lane:assets）に起票。

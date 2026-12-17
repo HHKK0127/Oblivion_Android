@@ -1,3 +1,4 @@
+# 母集団の定義: candidates=163 は bodyMeshes または bodyMeshPaths を持つ NPC（beast 等）。224 は CellChild persistent ACHR 総数で別の母集団。
 12-17 08:05:54.045  7794  7929 D Audio3D : Listener position set: (2048.00, 3144.00, 2048.00)
 12-17 08:07:41.728  7794  7929 I Renderer: renderNpcMeshes: candidates=163 drawn=0 parts=0
 12-17 08:07:57.731  7794  7794 I ConsoleInputBridge: Console command: teleportcell 10 2

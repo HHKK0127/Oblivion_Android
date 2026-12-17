@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 4f16723ade4956366c47229627a04160f15b4a09 -->
+<!-- hash: 81aa738aa1da8f83111fed4538549919f18cfcec -->
 
 ## todo
 
@@ -128,6 +128,9 @@
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
+- [ ] `      #306` 実機 G0011K0602760BPN（実 GPU）で EGL 再生成 3 回と 0x501/GL エラー・描画回帰を確認する
+- [ ] `      #307` 化）。
+  - docs/evidence/303/README.md:94
 
 ## blocked
 
@@ -247,6 +250,8 @@
   > 2026-12-17 完了（指示書 v1）: - CI 復旧: 4eff70d6（run_host_tests 引数検証を SOURCE_ONLY return 後へ、fixture gates 回帰チェック）、26752e67（known_out_of_corpus に bhkCylinderShape、検体0でFormIDなし・RTTI/nif.xml/合成テスト根拠）。d19b5ada checkout で nif_coverage EXIT=2 / run_fixture_gates EXIT=1 を再現。修正後 HEAD で nif_coverage EXIT=0（stray0,除外17）、gates EXIT=0（陰性4件+source/--bogus）、host ALL GREEN 57 suites EXIT=0、--bogus exit2。push 後 CI: 26752e67 run 815/354 success（3ジョブ含む）、cf937d1 run 816/355 success。 - 2.1: 3099ed18（bsa-core tests: 別フォルダ同名 hash 共有と各パス解決、同一アーカイブ重複パスは先頭 index0 勝ち=Vec昇順固定）。cargo workspace EXIT=0。 - 2.2: cf937d1（resolution_scale FBO 再作成、destroyFramebuffers 共通化で setNativeResolution の depth RBO 再生成、cleanup 冪等化で Activity 再生成の二重解放 SIGSEGV を修正）。実機: wm size 1280x720→reset で同一 PID 生存・cleanup 2回完走・1280x720描画、屋外(10,2) actors=4 parts=18、屋外(14,7) actors=1 parts=5（地平線）、屋内 Aichan Prison 62 meshes。証拠 docs/evidence/302/。未確認: 再生成直後 createFramebuffers で INVALID_VALUE 1回（描画正常）。 - 2.3: renderNpcMeshes 6000 距離カリング確認。0x23777 は XCLC(0,0) の疑似 persistent cell で 2370 refs（ACHR 224）が Tamriel 全域に分散、グリッドセルでないためセルロード出し分け不要。 - 2.4: 0xC535F は NPC_ 0xC5229 BanditHighwayman03/Highwayman、pos (59228.746,29906.080,1606.834)、Skingrad 橋の torch z1594.8 / edge z1626.8 間の橋上配置。LAND304 は橋下 → 原作どおり。 - 2.5: #299 note に「UI 経路 未検証」追記（version 6）。#293 note に e55af92b 依存追記（version 13）。 - 記録: docs commit 09414877（STATE.md 2026-12-17 (3) 節 + docs/evidence/302/）、tmp/re/v949_ci_recovery_side_effects.md。
 - [x] `      #303` CI/GL 残件 5 項目（0x501 特定・cleanup 束縛、candidates/drawn ログ、重複キー解決索引ログ、#299 別チケット、docs CI 確認）
   > 2026-12-17 完了（残件 5 項目）: - 0x501: 原因を特定。nativeInitEngine が新 EGL コンテキスト上で旧 Renderer::cleanup を呼ぶため、旧 program 名の glDeleteProgram が goldfish encoder で 0x501 を記録し pending → 次回 RetroFilter::createFramebuffers に漏れていた（glIsProgram=0 を実機ログ確認）。a0aaa208 で全 glDeleteProgram を glIsProgram guard、RetroFilter FBO/RBO/tex 削除を glIs* guard、cleanup 末尾で全バインド 0、createFramebuffers 各呼出し直後に RETRO_CHECK_GL 追加。実機で wm size 再生成 3 回連続（initialize 計 4）→ 0x501=0 / GL error=0 / Fatal=0 / ANR=0。 - candidates/drawn: f58916ca で renderNpcMeshes を変化時 candidates=%zu drawn=%zu parts=%zu に変更。実機 cell (10,2) candidates=163 drawn=4 parts=18、cell (0,40) candidates=163 drawn=0 parts=0。 - 重複キー実機: f58916ca で describeAsset に hit archive=<i>/<n> stickyBefore=<k> を追加。端末へ SI Meshes BSA 一時配置で 3 archives。meshes/characters/_male/skeleton.nif は archive=0/3 stickyBefore=0、SI 専用 trees/maniabush01.spt で sticky=2 後は archive=2/3 stickyBefore=2。検証後 SI BSA 削除・元の 2 archives 復元。 - #299 別チケット: #304 を起票（lane:assets, medium; console equip/unequip stub、UIInventoryPanel equip 呼出し、2スロットARMOを console+UI 実機受入、#299 note「UI 経路 未検証」維持）。 - 09414877 CI: run 817 Android CI success / run 356 Real-data success を確認。f58916ca は run 357 success / 818 は確認時点 in_progress。docs commit 196e8e2 を push。 - 4eff70d6 の docs/todo 同梱は以後 message に (#NNN) 必須運用（a0aaa208/f58916ca で (#303) 記載済み）。 - 証拠 docs/evidence/303/、レポート tmp/re/v950_followup_303.md、STATE.md 2026-12-17 (4) 節。
+- [x] `      #305` コンテキスト喪失後の GL キャッシュ id 再生成監査・再生成3回後の本/NPC画素確認
+  > 2026-12-17 完了: c126d60c で renderer.cpp の static GL キャッシュ（skinning/water/sky/interior/static/npc/objLod/terrain/placeholder の shader, VAO/VBO/IBO, meshCache, landscapeTextureCache, g_denseTerrainLru 等）を resetRendererStaticGlCaches() で全クリアし DistantLodManager::instance().cleanup() を追加。UIDrawHelper/TitleScreen/TextRenderer/DebugDraw/TextureLoader は既存 cleanup 確認。emulator-5554 で 3 回再生成（640x360<->1920x1200）0x501=0/GL error=0/Fatal=0/ANR=0、再生成後 readbook 0x00002DAB 紙面 mean_abs_diff=0.000、cell(10,2) NPC 体 mean_abs_diff=0.005（diff>10 0%）。証拠 docs/evidence/303/pixel_report.txt・baseline/after3 PNG。実 GPU は #306。
 
 ## archived
 
