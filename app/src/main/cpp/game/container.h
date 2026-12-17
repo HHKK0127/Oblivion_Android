@@ -49,6 +49,17 @@ public:
     // ESM Integration
     void populateFromESM(const oblivion::ESMManager& esm, uint32_t containerFormID);
 
+    // REFR XLOC/XOWN/XRNK security and ownership.
+    void applyReferenceData(const oblivion::ReferenceData& ref);
+    uint8_t getLockLevel() const { return lockLevel; }
+    uint32_t getLockKeyFormID() const { return lockKeyFormID; }
+    uint8_t getLockFlags() const { return lockFlags; }
+    uint32_t getOwnerFormID() const { return ownerFormID; }
+    int32_t getOwnerRank() const { return ownerRank; }
+    bool hasOwnerRank() const { return ownerRankPresent; }
+    uint32_t getOwnerGlobalFormID() const { return ownerGlobalFormID; }
+    bool unlockWithKey(uint32_t keyFormID);
+
     // Stable identifier for save/load (ESM FormID, 0 = runtime-only)
     uint32_t getFormID() const { return formID; }
     void setFormID(uint32_t id) { formID = id; }
@@ -65,6 +76,13 @@ public:
 private:
     ContainerState containerState;
     bool locked;
+    uint8_t lockLevel = 0;
+    uint32_t lockKeyFormID = 0;
+    uint8_t lockFlags = 0;
+    uint32_t ownerFormID = 0;
+    int32_t ownerRank = 0;
+    bool ownerRankPresent = false;
+    uint32_t ownerGlobalFormID = 0;
     uint32_t formID;  // ESM FormID for save/load identity
     std::vector<InventoryItem> items;
     float totalWeight;

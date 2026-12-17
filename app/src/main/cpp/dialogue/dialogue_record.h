@@ -377,6 +377,12 @@ public:
     // Parse a single INFO record from raw ESM subrecords
     static DialogueInfoRecord parseInfoRecord(const ESMRecord& record);
 
+    // Convert the shared InfoData decoded by ESMFile into the runtime dialogue
+    // record (conditions, filter fields, links, priority). Used by both
+    // parseInfoRecord and DialogueIntegration::loadFromESM so the ESM path and
+    // the parser path cannot drift.
+    static DialogueInfoRecord fromInfoData(const InfoData& data);
+
     // Decode filter conditions from CTDA subrecords
     static void decodeConditions(DialogueInfoRecord& info, const ESMRecord& record);
 

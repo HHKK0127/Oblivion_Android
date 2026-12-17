@@ -101,6 +101,32 @@ void CrimeReputationSystem::update(float deltaTime) {
     }
 }
 
+bool CrimeReputationSystem::isReferenceTheft(const oblivion::ReferenceData& ref,
+                                              uint32_t actorFormID,
+                                              int32_t actorRankInOwnerFaction,
+                                              bool hasActorRank) const {
+    if (!ref.extra) return false;
+    const auto& ex = *ref.extra;
+    if (ex.ownerFormID == 0 || ex.ownerFormID == actorFormID) return false;
+    if (ex.hasOwnerRank && hasActorRank && actorRankInOwnerFaction >= ex.ownerRank) {
+        return false;
+    }
+    return true;
+}
+
+bool CrimeReputationSystem::reportReferenceTheft(const oblivion::ReferenceData& ref,
+                                                  uint32_t witnessCount,
+                                                  uint32_t actorFormID,
+                                                  int32_t actorRankInOwnerFaction,
+                                                  bool hasActorRank) {
+    if (!isReferenceTheft(ref, actorFormID, actorRankInOwnerFaction, hasActorRank)) {
+        return false;
+    }
+    const uint32_t owner = ref.extra ? ref.extra->ownerFormID : 0;
+    reportCrime(CrimeType::THEFT, owner, witnessCount);
+    return true;
+}
+
 void CrimeReputationSystem::reportCrime(CrimeType type, uint32_t victimId, uint32_t witnessCount) {
     int32_t bounty = calculateBounty(type);
     reportCrimeWithBounty(type, victimId, bounty, witnessCount);

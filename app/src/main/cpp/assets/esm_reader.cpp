@@ -1180,7 +1180,9 @@ static void decodeReferenceExtras(const ESMRecord& rec, ReferenceData& ref) {
         } else if (std::memcmp(sub.tag, "XOWN", 4) == 0 && sub.size() >= 4) {
             ensureExtra().ownerFormID = readU32(sub.data.data());
         } else if (std::memcmp(sub.tag, "XRNK", 4) == 0 && sub.size() >= 4) {
-            ensureExtra().ownerRank = readI32(sub.data.data());
+            auto& ex = ensureExtra();
+            ex.hasOwnerRank = true;
+            ex.ownerRank = readI32(sub.data.data());
         } else if (std::memcmp(sub.tag, "XGLB", 4) == 0 && sub.size() >= 4) {
             ensureExtra().ownerGlobalFormID = readU32(sub.data.data());
         } else if (std::memcmp(sub.tag, "XMRK", 4) == 0) {
@@ -1280,8 +1282,10 @@ void ESMFile::decodeReference(const ESMRecord& rec) {
 
     // Owning cell formID from the enclosing cell-children GRUP label. Needed to
     // tell exterior references (absolute world position) from interior ones
-    // (position relative to the cell origin).
+    // (position relative to the cell origin). The worldspace label distinguishes
+    // main-worldspace persistent refs (pseudo-cell 0x00023777) from interiors.
     ref.cellFormID = rec.parentFormID;
+    ref.worldspaceFormID = rec.worldspaceFormID;
 
         // Door intercept target (XTEL). Only door-base references carry XTEL, and
         // the leading u32 is the target door reference's FormID, not the
@@ -1339,6 +1343,7 @@ void ESMFile::decodeActorReference(const ESMRecord& rec, uint8_t refType) {
     // Owning cell formID (see decodeReference): distinguishes exterior references
     // from interior ones.
     ref.cellFormID = rec.parentFormID;
+    ref.worldspaceFormID = rec.worldspaceFormID;
     decodeReferenceExtras(rec, ref);
 
     m_references.push_back(std::move(ref));
@@ -5787,6 +5792,29 @@ const std::vector<script::ScriptData>& ESMManager::getAllScripts() const {
         return empty;
     }
     return m_files.back()->getScripts();
+}
+
+const ReferenceData* ESMManager::findReference(uint32_t formID) const {
+    if (formID == 0) return nullptr;
+    for (auto it = m_files.rbegin(); it != m_files.rend(); ++it) {
+        if (!*it) continue;
+        for (const auto& ref : (*it)->getReferences()) {
+            if (ref.formID == formID) return &ref;
+        }
+    }
+    return nullptr;
+}
+
+namespace {
+const ESMManager* g_activeEsmManager = nullptr;
+}  // namespace
+
+void setActiveESMManager(const ESMManager* manager) {
+    g_activeEsmManager = manager;
+}
+
+const ESMManager* activeESMManager() {
+    return g_activeEsmManager;
 }
 
 } // namespace oblivion

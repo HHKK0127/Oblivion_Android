@@ -128,6 +128,7 @@ private:
         bool movingToTarget = false;
         glm::vec3 moveTarget = glm::vec3(0.0f, 0.0f, 0.0f);
         uint32_t nextPackageId = 1;
+        bool esmPackageConditionsChecked = false;
         // Canonical process fields (v944): state byte +0x11D gates the
         // 0x649340 package update (only 0/4/9), and survives package
         // switches. currentPackageId mirrors [process+8].
@@ -143,6 +144,9 @@ private:
 
     // Update a single NPC's AI
     void updateNPC(uint32_t npcId, NPC* npc, float deltaTime);
+
+    // Lazy ESM PACK CTDA/CTDT bridge for packages built from ESM base records.
+    void applyEsmPackageConditions(uint32_t npcId, NPC* npc, PackageStack& stack);
 
     // Execute a package (move NPC, play animations, etc.)
     void executePackage(uint32_t npcId, NPC* npc, AIPackage& pkg, float deltaTime);

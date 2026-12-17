@@ -62,35 +62,10 @@ void DialogueIntegration::loadFromESM(const oblivion::ESMManager& esmMgr) {
         dial.type = static_cast<DialogueType>(esmDialog.dialogType);
         dial.flags = esmDialog.flags;
 
-        // Convert INFO records
+        // Convert INFO records through the single InfoData -> DialogueInfoRecord
+        // conversion so CTDA conditions and filter fields are populated here too.
         for (const auto& esmInfo : esmDialog.infos) {
-            DialogueInfoRecord info;
-            info.formID = esmInfo.formID;
-            info.editorID = esmInfo.editorID;
-            info.dialFormID = esmInfo.dialFormID;
-            info.responseText = esmInfo.responseText;
-            info.actingNotes = esmInfo.actingNotes;
-            info.dialogType = esmInfo.responseType;
-            info.flags = esmInfo.infoFlags;
-            info.factionFormID = esmInfo.factionFormID;
-            info.factionRank = esmInfo.factionRank;
-            info.questFormID = esmInfo.questFormID;
-            info.questStage = esmInfo.questStage;
-
-            // Create a basic response from the info data
-            ResponseData resp;
-            resp.type = static_cast<ResponseType>(esmInfo.responseType);
-            resp.responseText = esmInfo.responseText;
-            resp.actingNotes = esmInfo.actingNotes;
-            info.responses.push_back(resp);
-
-            // Set priority based on specificity
-            info.priority = 0;
-            if (info.factionFormID != 0) info.priority += 20;
-            if (info.questFormID != 0) info.priority += 50;
-            if (info.questStage >= 0) info.priority += 30;
-
-            dial.infos.push_back(std::move(info));
+            dial.infos.push_back(DialogueRecordParser::fromInfoData(esmInfo));
         }
 
         dialRecords.push_back(std::move(dial));

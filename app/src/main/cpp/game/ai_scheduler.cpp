@@ -3,6 +3,7 @@
 // ============================================================================
 
 #include "ai_scheduler.h"
+#include "../assets/esm_reader.h"
 #include "npc.h"
 #include "npc_manager.h"
 #include "../world/world_manager.h"
@@ -52,6 +53,7 @@ void AIScheduler::registerNPC(uint32_t npcId, const std::vector<AIPackage>& pack
 
     NPCAIState& state = npcStates[npcId];
         state.nextPackageId = packages.size() + 1;
+        state.esmPackageConditionsChecked = false;
     }
 
 void AIScheduler::unregisterNPC(uint32_t npcId) {
@@ -179,6 +181,38 @@ void AIScheduler::update(float deltaTime) {
     }
 }
 
+void AIScheduler::applyEsmPackageConditions(uint32_t /*npcId*/, NPC* npc,
+                                             PackageStack& stack) {
+    const oblivion::ESMManager* esm = oblivion::activeESMManager();
+    if (!esm || !npc || npc->formID == 0) return;
+
+    const std::vector<oblivion::AIPackageData>* src = nullptr;
+    if (const oblivion::NPCData* data = esm->findNPC(npc->formID)) {
+        if (!data->aiPackages.empty()) src = &data->aiPackages;
+    }
+    if (!src) {
+        if (const oblivion::CreatureData* data = esm->findCreature(npc->formID)) {
+            if (!data->aiPackages.empty()) src = &data->aiPackages;
+        }
+    }
+    if (!src) return;
+
+    // Renderer assigns runtime packageId = 1..N in resolved ESM package order.
+    uint32_t resolvedIndex = 0;
+    size_t applied = 0;
+    for (const auto& entry : *src) {
+        if (!entry.resolved) continue;
+        ++resolvedIndex;
+        AIPackage* pkg = stack.findPackage(resolvedIndex);
+        if (!pkg || !pkg->ctdaConditions.empty()) continue;
+        applied += static_cast<size_t>(applyEsmConditions(entry, *pkg));
+    }
+    if (applied > 0) {
+        LOGD("Applied ESM package conditions: %zu conditions on NPC base 0x%08X",
+             applied, npc->formID);
+    }
+}
+
 void AIScheduler::updateNPC(uint32_t npcId, NPC* npc, float deltaTime) {
     auto stateIt = npcStates.find(npcId);
     if (stateIt == npcStates.end()) return;
@@ -187,6 +221,11 @@ void AIScheduler::updateNPC(uint32_t npcId, NPC* npc, float deltaTime) {
     auto stackIt = npcPackages.find(npcId);
     if (stackIt == npcPackages.end()) return;
     PackageStack& stack = stackIt->second;
+
+    if (!state.esmPackageConditionsChecked) {
+        applyEsmPackageConditions(npcId, npc, stack);
+        state.esmPackageConditionsChecked = true;
+    }
 
     // Calculate NPC stats for condition evaluation
     float healthPct = npc->status.currentHealth / std::max(npc->status.maxHealth, 1.0f);

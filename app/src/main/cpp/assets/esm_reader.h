@@ -1258,6 +1258,8 @@ struct ReferenceData {
         uint32_t formID = 0;           // This reference's formID
         uint32_t baseFormID = 0;       // FormID of the base object (NPC_, WEAP, etc.)
         uint32_t cellFormID = 0;       // Parent cell formID
+        // Enclosing WorldChildren GRUP label (WRLD FormID); 0 for interior refs.
+        uint32_t worldspaceFormID = 0;
         // Raw ESM position, which is Z-up: X = east, Y = north, Z = height.
         // Exterior references store absolute world coordinates; interior
         // references store coordinates relative to the cell origin. Consumers
@@ -1304,6 +1306,7 @@ struct ReferenceData {
             // XOWN / XRNK / XGLB ownership.
             uint32_t ownerFormID = 0;
             int32_t ownerRank = 0;
+            bool hasOwnerRank = false;
             uint32_t ownerGlobalFormID = 0;
             // XMRK / FNAM / TNAM / FULL map marker data.
             bool isMapMarker = false;
@@ -2318,6 +2321,9 @@ public:
     const ClimateData* findClimate(uint32_t formID) const;
     const RegionData* findRegion(uint32_t formID) const;
     const QuestData* findQuest(uint32_t formID) const;
+    // Linear lookup over loaded reference lists (last plugin wins). Used by
+    // runtime systems that only keep a REFR FormID (e.g. container lock/owner).
+    const ReferenceData* findReference(uint32_t formID) const;
     const DialogData* findDialog(uint32_t formID) const;
     const LeveledListData* findLeveledList(uint32_t formID) const;
     const NavMeshData* findNavMesh(uint32_t formID) const;
@@ -2508,5 +2514,12 @@ public:
         std::vector<uint32_t> buildFormIDIndexMapFor(const std::string& pluginName,
                                                      const std::vector<std::string>& masters) const;
 };
+
+/// Process-wide active ESMManager. AssetManager registers its member on
+/// construction and clears it on destruction so subsystems that are not handed
+/// the ESMManager by Renderer (QuestFlowController, AIScheduler, dialogue)
+/// can resolve ESM data without changing renderer.cpp.
+void setActiveESMManager(const ESMManager* manager);
+const ESMManager* activeESMManager();
 
 } // namespace oblivion

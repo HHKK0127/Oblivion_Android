@@ -87,14 +87,8 @@ std::vector<const DialogueInfoRecord*> DialogueDialRecord::getInfosForQuest(uint
 // DialogueRecordParser
 // ============================================================================
 
-DialogueInfoRecord DialogueRecordParser::parseInfoRecord(const ESMRecord& record) {
-    // Single implementation: reuse InfoData decoding from esm_reader.cpp so the
-    // ESM dialog path and this parser cannot drift on DATA/TRDT/NAM1/NAM2,
-    // QSTI, CTDA faction/quest extraction or TCLT/TCLF links.
+DialogueInfoRecord DialogueRecordParser::fromInfoData(const InfoData& shared) {
     DialogueInfoRecord info;
-    InfoData shared;
-    decodeInfoRecord(record, shared);
-
     info.formID = shared.formID;
     info.editorID = shared.editorID;
     info.dialFormID = shared.dialFormID;
@@ -128,6 +122,28 @@ DialogueInfoRecord DialogueRecordParser::parseInfoRecord(const ESMRecord& record
         flag.flagFormID = id;
         info.topicFlags.push_back(flag);
     }
+
+    ResponseData resp;
+    resp.type = static_cast<ResponseType>(shared.responseType);
+    resp.emotionType = shared.emotionType;
+    resp.emotionValue = shared.emotionValue;
+    resp.responseNumber = shared.responseNumber;
+    resp.responseText = shared.responseText;
+    resp.actingNotes = shared.actingNotes;
+    info.responses.push_back(std::move(resp));
+
+    decodeFilterConditions(info);
+    return info;
+}
+
+DialogueInfoRecord DialogueRecordParser::parseInfoRecord(const ESMRecord& record) {
+    // Single implementation: reuse InfoData decoding from esm_reader.cpp so the
+    // ESM dialog path and this parser cannot drift on DATA/TRDT/NAM1/NAM2,
+    // QSTI, CTDA faction/quest extraction or TCLT/TCLF links.
+    InfoData shared;
+    decodeInfoRecord(record, shared);
+    DialogueInfoRecord info = fromInfoData(shared);
+    info.responses.clear();
 
     // Responses: TRDT + following NAM1/NAM2 pair(s).
     ResponseData* current = nullptr;

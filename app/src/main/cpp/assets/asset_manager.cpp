@@ -66,9 +66,15 @@ AssetManager::AssetManager()
       currentCacheSize(0),
       cacheCheckInterval(30.0f),
       timeSinceLastCheck(0.0f) {
+    // Publish the stable ESMManager member address for subsystems that do not
+    // receive it from Renderer (quest flow, AI scheduler, dialogue/lock systems).
+    oblivion::setActiveESMManager(&m_esmManager);
 }
 
 AssetManager::~AssetManager() {
+    if (oblivion::activeESMManager() == &m_esmManager) {
+        oblivion::setActiveESMManager(nullptr);
+    }
     cleanup();
 }
 

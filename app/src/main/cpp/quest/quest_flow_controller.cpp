@@ -1,4 +1,5 @@
 #include "quest_flow_controller.h"
+#include "../assets/esm_reader.h"
 #include "../game/player_controller.h"
 #include "../game/inventory_manager.h"
 #include "../game/npc_manager.h"
@@ -126,23 +127,50 @@ void QuestFlowController::update(float deltaTime) {
 // ============================================================================
 
 void QuestFlowController::registerQuest(const QuestRecord& record) {
+    // Renderer builds minimal QuestRecords (id/name/flags/priority) from
+    // QuestData; pull the decoded QUST stages/objectives/targets/conditions
+    // from QuestData::questRecord so progression and stage scripts see them.
+    QuestRecord effective = record;
+    const bool bare = effective.stages.empty() && effective.objectives.empty() &&
+                      effective.targets.empty() && effective.conditions.empty();
+    if (bare) {
+        if (const oblivion::ESMManager* esm = oblivion::activeESMManager()) {
+            for (const auto& q : esm->getAllQuests()) {
+                if (q.formID != effective.formID) continue;
+                QuestRecord full = q.questRecord;
+                if (!effective.fullName.empty()) full.fullName = effective.fullName;
+                if (!effective.editorID.empty()) full.editorID = effective.editorID;
+                if (effective.questFlags != 0 || full.questFlags == 0) {
+                    full.questFlags = effective.questFlags;
+                }
+                if (effective.priority != 0) full.priority = effective.priority;
+                effective = std::move(full);
+                break;
+            }
+        }
+    }
+
     QuestFlowEntry entry;
-    entry.questFormID = record.formID;
-    entry.record = record;
+    entry.questFormID = effective.formID;
+    entry.record = effective;
     entry.state = QuestFlowState::REGISTERED;
     entry.currentStage = 0;
 
-    quests_[record.formID] = entry;
+    quests_[effective.formID] = entry;
 
     // Register with sub-systems
-    stageManager_.registerQuest(record);
-    objectiveTracker_.registerQuestObjectives(record);
+    stageManager_.registerQuest(effective);
+    objectiveTracker_.registerQuestObjectives(effective);
 
     // Create default rewards if none specified
-    if (!rewardManager_.hasRewards(record.formID)) {
-            auto rewards = createDefaultRewards(record);
-            rewardManager_.registerReward(record.formID, rewards);
+    if (!rewardManager_.hasRewards(effective.formID)) {
+            auto rewards = createDefaultRewards(effective);
+            rewardManager_.registerReward(effective.formID, rewards);
         }
+
+    LOGD("Registered quest 0x%08X: stages=%zu conditions=%zu objectives=%zu",
+         effective.formID, effective.stages.size(), effective.conditions.size(),
+         effective.objectives.size());
     }
 
 void QuestFlowController::registerQuests(const std::vector<QuestRecord>& records) {

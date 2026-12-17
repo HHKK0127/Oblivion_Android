@@ -284,9 +284,13 @@ bool QuestStageManager::evaluateStageConditions(uint32_t questFormID) {
     const auto& record = recordIt->second;
     int32_t currentStage = currentStages_[questFormID];
 
-    // Check all stages that are ahead of current stage
+    // Check all stages that are ahead of current stage. A stage with no CTDA
+    // list is advanced by scripts/SetStage, not by the automatic condition
+    // scan: evaluateAll(empty) is vacuously true, so without this guard an
+    // active quest would jump straight to its final stage.
     for (const auto& stage : record.stages) {
         if (stage.stageIndex <= currentStage) continue;
+        if (stage.conditions.empty()) continue;
 
         // Evaluate conditions for this stage
         if (StageConditionEvaluator::evaluateAll(

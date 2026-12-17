@@ -3,6 +3,8 @@
 // ============================================================================
 
 #include "ai_package.h"
+#include "../assets/esm_reader.h"
+#include <cstring>
 #include <algorithm>
 
 namespace ai {
@@ -128,6 +130,24 @@ void PackageStack::evaluate(const PackageEvalContext& ctx) {
         }
         pkg.conditionsMet = met;
     }
+}
+
+int applyEsmConditions(const oblivion::AIPackageData& source, AIPackage& package) {
+    package.ctdaConditions.clear();
+    package.ctdaConditions.reserve(source.conditions.size());
+    for (const auto& qc : source.conditions) {
+        game::ConditionItem item;
+        item.flag = qc.flags;
+        std::memcpy(&item.comparison_value, &qc.comparisonValue, sizeof(float));
+        item.function_index = qc.functionIndex;
+        item.param1 = qc.param1;
+        item.param2 = qc.param2;
+        package.ctdaConditions.push_back(item);
+    }
+    if (package.conditionTargetFormID == 0 && source.targetKind == 0) {
+        package.conditionTargetFormID = source.targetFormID;
+    }
+    return static_cast<int>(package.ctdaConditions.size());
 }
 
 } // namespace ai

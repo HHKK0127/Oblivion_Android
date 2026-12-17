@@ -357,6 +357,7 @@ SOURCES=(
   app/src/main/cpp/game/spell_manager.cpp
   app/src/main/cpp/game/navmesh_manager.cpp
   app/src/main/cpp/game/crime_reputation_system.cpp
+  app/src/main/cpp/game/lockpick_system.cpp
   app/src/main/cpp/game/enchanting_system.cpp
   app/src/main/cpp/assets/esm_reader.cpp
   app/src/main/cpp/assets/asset_manager.cpp

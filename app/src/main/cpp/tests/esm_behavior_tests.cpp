@@ -7,7 +7,12 @@
 
 #include "../assets/esm_reader.h"
 #include "../dialogue/dialogue_record.h"
+#include "../game/ai_package.h"
+#include "../game/container.h"
+#include "../game/crime_reputation_system.h"
 #include "../game/faction_manager.h"
+#include "../game/lockpick_system.h"
+#include "../quest/quest_flow_controller.h"
 #include "../util/msvc_lcg.h"
 
 #include <chrono>
@@ -533,6 +538,221 @@ bool EsmBehaviorTests::runAllTests() {
                std::to_string(matched) + "/" + std::to_string(rawInfos.size()) +
                    " badRaw=" + std::to_string(badRaw) +
                    " mismatch=0x" + std::to_string(firstMismatch));
+    }
+
+    // ---- Consumer wiring: QuestData.questRecord -> QuestFlowController ----
+    {
+        const auto* previousEsm = oblivion::activeESMManager();
+        oblivion::setActiveESMManager(&mgr);
+        const oblivion::QuestData* divide = mgr.findQuest(0x00081DD5);
+        const oblivion::QuestData* withConditions = nullptr;
+        for (const auto& q : mgr.getAllQuests()) {
+            if (!q.questRecord.conditions.empty() && !q.questRecord.stages.empty()) {
+                withConditions = &q;
+                break;
+            }
+        }
+        record("QUST 0x00081DD5 present for flow bridge", divide != nullptr);
+        if (divide) {
+            QuestFlowController flow;
+            QuestRecord minimal;
+            minimal.formID = divide->formID;
+            minimal.fullName = "Localized Name";
+            minimal.editorID = divide->editorID;
+            minimal.questFlags = divide->flags;
+            minimal.priority = divide->priority;
+            flow.registerQuest(minimal);
+            const QuestFlowEntry* entry = flow.getQuestFlow(divide->formID);
+            const QuestRecord* stageRec =
+                flow.getStageManager()->getQuestRecord(divide->formID);
+            const size_t wantStages = divide->questRecord.stages.size();
+            const size_t wantConds = divide->questRecord.conditions.size();
+            const size_t wantTargets = divide->questRecord.targets.size();
+            bool condOk = withConditions != nullptr;
+            if (withConditions) {
+                QuestRecord cminimal;
+                cminimal.formID = withConditions->formID;
+                cminimal.editorID = withConditions->editorID;
+                cminimal.questFlags = withConditions->flags;
+                cminimal.priority = withConditions->priority;
+                flow.registerQuest(cminimal);
+                const QuestFlowEntry* centry = flow.getQuestFlow(withConditions->formID);
+                const QuestRecord* crec =
+                    flow.getStageManager()->getQuestRecord(withConditions->formID);
+                condOk = centry && crec &&
+                    centry->record.conditions.size() ==
+                        withConditions->questRecord.conditions.size() &&
+                    !centry->record.conditions.empty() &&
+                    crec->conditions.size() ==
+                        withConditions->questRecord.conditions.size();
+            }
+            const bool ok = entry && stageRec && condOk &&
+                entry->record.fullName == "Localized Name" &&
+                entry->record.stages.size() == wantStages &&
+                entry->record.conditions.size() == wantConds &&
+                entry->record.targets.size() == wantTargets &&
+                stageRec->stages.size() == wantStages &&
+                stageRec->conditions.size() == wantConds &&
+                wantStages > 0 && wantTargets > 0;
+            record("QuestFlowController pulls QuestData.questRecord stages/conditions",
+                   ok,
+                   entry ? std::to_string(entry->record.stages.size()) + "/" +
+                               std::to_string(entry->record.conditions.size()) + "/" +
+                               std::to_string(entry->record.targets.size()) +
+                               "/condQuest=" + (withConditions ? "yes" : "no")
+                         : "missing");
+
+            // Guard: empty stage conditions must not auto-jump to the last stage.
+            QuestStageManager stages;
+            QuestRecord rec;
+            rec.formID = 0x12345678;
+            QuestStageEntry s10;
+            s10.stageIndex = 10;
+            rec.stages.push_back(s10);
+            QuestStageEntry s20;
+            s20.stageIndex = 20;
+            rec.stages.push_back(s20);
+            stages.registerQuest(rec);
+            stages.setStage(rec.formID, 10);
+            const bool advanced = stages.evaluateStageConditions(rec.formID);
+            record("QuestStageManager skips empty-condition stages",
+                   !advanced && stages.getCurrentStage(rec.formID) == 10,
+                   std::to_string(stages.getCurrentStage(rec.formID)));
+        }
+        oblivion::setActiveESMManager(previousEsm);
+    }
+
+    // ---- Consumer wiring: InfoData.conditions -> DialogueRecordParser/DialogueIntegration ----
+    {
+        size_t infos = 0, conds = 0, mismatched = 0, filterDecoded = 0;
+        for (const auto& dialog : mgr.getAllDialogs()) {
+            for (const auto& esmInfo : dialog.infos) {
+                ++infos;
+                const oblivion::dialogue::DialogueInfoRecord conv =
+                    oblivion::dialogue::DialogueRecordParser::fromInfoData(esmInfo);
+                conds += conv.conditions.size();
+                if (conv.conditions.size() != esmInfo.conditions.size()) mismatched++;
+                bool same = conv.conditions.size() == esmInfo.conditions.size();
+                for (size_t i = 0; same && i < conv.conditions.size(); ++i) {
+                    const auto& a = esmInfo.conditions[i];
+                    const auto& b = conv.conditions[i];
+                    same = a.functionIndex == b.functionIndex &&
+                           a.comparisonValue == b.comparisonValue &&
+                           a.param1 == b.param1 && a.param2 == b.param2;
+                }
+                if (!same) mismatched++;
+                if (conv.filterNPCFormID != 0 || conv.filterGender != 0xFF ||
+                    conv.filterRaceFormID != 0 || conv.filterClassFormID != 0 ||
+                    conv.filterFactionFormID != 0 || conv.filterFactionRankMin != -1 ||
+                    conv.filterLevelMin >= 0.0f || conv.filterLevelMax >= 0.0f ||
+                    conv.filterSkillID != 0xFFFF) {
+                    filterDecoded++;
+                }
+            }
+        }
+        record("Dialogue fromInfoData condition parity + filter fields (19278)",
+               infos == 19278 && mismatched == 0 && conds > 0 && filterDecoded > 0,
+               std::to_string(infos) + "/mismatch=" + std::to_string(mismatched) +
+                   "/conds=" + std::to_string(conds) +
+                   "/filter=" + std::to_string(filterDecoded));
+    }
+
+    // ---- Consumer wiring: REFR XLOC/XOWN/XRNK -> lockpick / crime / container ----
+    {
+        const auto& refs = mgr.getAllReferences();
+        size_t lockedRefs = 0, rankedRefs = 0;
+        const oblivion::ReferenceData* ownerLock = nullptr;
+        for (const auto& ref : refs) {
+            if (!ref.extra) continue;
+            if (ref.extra->hasLock) lockedRefs++;
+            if (ref.extra->hasOwnerRank) rankedRefs++;
+            if (ref.formID == 0x00065420) ownerLock = &ref;
+        }
+        record("REFR XLOC 2866 / XRNK 111 corpus counts",
+               lockedRefs == 2866 && rankedRefs == 111,
+               std::to_string(lockedRefs) + "/" + std::to_string(rankedRefs));
+        record("REFR 0x00065420 owner+lock pin",
+               ownerLock && ownerLock->extra && ownerLock->extra->hasLock &&
+               ownerLock->extra->lockLevel == 30 &&
+               ownerLock->extra->lockFlags == 0x04 &&
+               ownerLock->extra->ownerFormID == 0x0001CF76,
+               ownerLock ? std::to_string(ownerLock->extra->ownerFormID) : "missing");
+
+        auto& lp = game::LockpickSystem::getInstance();
+        lp.initialize();
+        const bool mapOk =
+            game::LockpickSystem::difficultyForLockLevel(7) ==
+                game::LockDifficulty::VERY_EASY &&
+            game::LockpickSystem::difficultyForLockLevel(30) ==
+                game::LockDifficulty::MEDIUM &&
+            game::LockpickSystem::difficultyForLockLevel(100) ==
+                game::LockDifficulty::VERY_HARD &&
+            game::LockpickSystem::difficultyForLockLevel(101) ==
+                game::LockDifficulty::IMPOSSIBLE;
+        bool started = false;
+        if (ownerLock) {
+            started = lp.startLockpickFromReference(*ownerLock, 0) &&
+                      lp.getLockState().lockId == 0x00065420 &&
+                      lp.getLockState().lockLevel == 30 &&
+                      lp.getLockState().ownerFormID == 0x0001CF76;
+            lp.cancelLockpick();
+        }
+        record("LockpickSystem XLOC lock level/owner bridge",
+               mapOk && started, std::to_string(started));
+
+        oblivion::ReferenceData keyRef;
+        keyRef.formID = 0x12345679;
+        keyRef.extra = std::make_unique<oblivion::ReferenceData::Extra>();
+        keyRef.extra->hasLock = true;
+        keyRef.extra->lockLevel = 7;
+        keyRef.extra->lockKeyFormID = 0x0000ABCD;
+        const bool keyOpened = lp.startLockpickFromReference(keyRef, 0x0000ABCD) &&
+                               lp.isLockOpen();
+        record("LockpickSystem matching XLOC key opens lock", keyOpened);
+
+        Container container(std::make_shared<WorldObject>());
+        if (ownerLock) container.applyReferenceData(*ownerLock);
+        const bool containerOk =
+            container.isLocked() && container.getLockLevel() == 30 &&
+            container.getOwnerFormID() == 0x0001CF76;
+        if (ownerLock) {
+            container.unlockWithKey(0x0000ABCD);
+            record("Container XLOC/XOWN bridge",
+                   containerOk && container.isLocked(),
+                   std::to_string(container.getOwnerFormID()));
+        } else {
+            record("Container XLOC/XOWN bridge", false, "missing ref");
+        }
+
+        auto& crime = game::CrimeReputationSystem::getInstance();
+        const bool theft = ownerLock && crime.isReferenceTheft(*ownerLock, 0x14) &&
+                           !crime.isReferenceTheft(*ownerLock, 0x0001CF76);
+        oblivion::ReferenceData rankedRef;
+        rankedRef.extra = std::make_unique<oblivion::ReferenceData::Extra>();
+        rankedRef.extra->ownerFormID = 0x0001CF76;
+        rankedRef.extra->hasOwnerRank = true;
+        rankedRef.extra->ownerRank = 2;
+        const bool rankExempt =
+            !crime.isReferenceTheft(rankedRef, 0x14, 2, true) &&
+            crime.isReferenceTheft(rankedRef, 0x14, 1, true);
+        record("CrimeReputationSystem XOWN/XRNK theft decision",
+               theft && rankExempt, std::to_string(theft));
+    }
+
+    // ---- Consumer wiring: PACK conditions -> runtime CTDA ----
+    {
+        const oblivion::AIPackageData* pack = mgr.findPackage(0x0002930D);
+        ai::AIPackage runtime;
+        const int copied = pack ? ai::applyEsmConditions(*pack, runtime) : -1;
+        const bool ok = pack && pack->conditions.size() == 2 && copied == 2 &&
+                        runtime.ctdaConditions.size() == 2 &&
+                        runtime.ctdaConditions[0].function_index == 45 &&
+                        runtime.ctdaConditions[0].param1 == 20 &&
+                        runtime.ctdaConditions[0].compare_float() == 1.0f &&
+                        runtime.ctdaConditions[1].function_index == 67 &&
+                        runtime.ctdaConditions[1].param1 == 0x000280AA;
+        record("applyEsmConditions 0x2930D CTDT/CTDA -> runtime", ok,
+               std::to_string(copied));
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

@@ -1,4 +1,5 @@
 #include "lockpick_system.h"
+#include "../assets/esm_reader.h"
 #include <algorithm>
 #include "../util/msvc_lcg.h"
 
@@ -29,6 +30,51 @@ void LockpickSystem::update(float deltaTime) {
     
     // Update tumbler animation
     updateTumblerAnimation(deltaTime);
+}
+
+game::LockDifficulty LockpickSystem::difficultyForLockLevel(uint8_t lockLevel) {
+    if (lockLevel <= 9) return LockDifficulty::VERY_EASY;
+    if (lockLevel <= 24) return LockDifficulty::EASY;
+    if (lockLevel <= 49) return LockDifficulty::MEDIUM;
+    if (lockLevel <= 74) return LockDifficulty::HARD;
+    if (lockLevel <= 100) return LockDifficulty::VERY_HARD;
+    return LockDifficulty::IMPOSSIBLE;
+}
+
+bool LockpickSystem::startLockpickFromReference(const oblivion::ReferenceData& ref,
+                                                 uint32_t playerKeyFormID) {
+    if (!initialized) return false;
+    const oblivion::ReferenceData::Extra* ex = ref.extra.get();
+    if (!ex || !ex->hasLock || ex->lockLevel == 0) return false;
+
+    const uint8_t level = ex->lockLevel;
+    const uint32_t lockKey = ex->lockKeyFormID;
+    const uint8_t lockFlags = ex->lockFlags;
+
+    // A matching key opens the lock without the minigame.
+    if (playerKeyFormID != 0 && lockKey != 0 && playerKeyFormID == lockKey) {
+        currentLock = LockState();
+        currentLock.lockId = ref.formID;
+        currentLock.lockLevel = level;
+        currentLock.keyFormID = lockKey;
+        currentLock.lockFlags = lockFlags;
+        currentLock.isOpen = true;
+        lockpickActive = false;
+        if (onLockpickResult) onLockpickResult(true, ref.formID);
+        LOGI("Lock 0x%08X opened with key 0x%08X", ref.formID, playerKeyFormID);
+        return true;
+    }
+
+    const bool ok = startLockpick(ref.formID, difficultyForLockLevel(level));
+    if (ok) {
+        currentLock.lockLevel = level;
+        currentLock.keyFormID = lockKey;
+        currentLock.lockFlags = lockFlags;
+        currentLock.ownerFormID = ex->ownerFormID;
+        currentLock.ownerRank = ex->ownerRank;
+        currentLock.hasOwnerRank = ex->hasOwnerRank;
+    }
+    return ok;
 }
 
 bool LockpickSystem::startLockpick(uint32_t lockId, LockDifficulty difficulty) {

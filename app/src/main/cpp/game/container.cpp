@@ -27,9 +27,43 @@ Container::Container(std::shared_ptr<WorldObject> worldObj)
 
     if (worldObject) {
         interactionRadius = 1.0f;
+        locked = worldObject->isLocked;
+        lockLevel = worldObject->lockLevel;
+        lockKeyFormID = worldObject->lockKeyFormID;
+        lockFlags = worldObject->lockFlags;
+        ownerFormID = worldObject->ownerFormID;
+        ownerRank = worldObject->ownerRank;
+        ownerRankPresent = worldObject->hasOwnerRank;
+        ownerGlobalFormID = worldObject->ownerGlobalFormID;
     }
     updateInteractionText();
     LOGD("Container created (objectId: %u)", worldObject ? worldObject->objectId : 0);
+}
+
+void Container::applyReferenceData(const oblivion::ReferenceData& ref) {
+    if (!ref.extra) return;
+    const auto& ex = *ref.extra;
+    if (ex.hasLock) {
+        lockLevel = ex.lockLevel;
+        lockKeyFormID = ex.lockKeyFormID;
+        lockFlags = ex.lockFlags;
+        locked = ex.lockLevel > 0;
+    }
+    ownerFormID = ex.ownerFormID;
+    ownerRank = ex.ownerRank;
+    ownerRankPresent = ex.hasOwnerRank;
+    ownerGlobalFormID = ex.ownerGlobalFormID;
+    updateInteractionText();
+}
+
+bool Container::unlockWithKey(uint32_t keyFormID) {
+    if (!locked) return true;
+    if (keyFormID == 0 || lockKeyFormID == 0 || keyFormID != lockKeyFormID) return false;
+    locked = false;
+    updateInteractionText();
+    LOGI("Container 0x%08X unlocked with key 0x%08X",
+         worldObject ? worldObject->objectId : 0, keyFormID);
+    return true;
 }
 
 void Container::addItem(const InventoryItem& item) {
@@ -165,6 +199,13 @@ void Container::recalculateWeight() {
 }
 
 void Container::populateFromESM(const oblivion::ESMManager& esm, uint32_t containerFormID) {
+    // Runtime identity may be the REFR FormID (set by Renderer before this
+    // call); pull XLOC/XOWN/XRNK security data from its ReferenceData.
+    if (uint32_t refFormID = formID; refFormID != 0) {
+        if (const oblivion::ReferenceData* ref = esm.findReference(refFormID)) {
+            applyReferenceData(*ref);
+        }
+    }
     const oblivion::ContainerData* contData = esm.findContainer(containerFormID);
     if (!contData) {
         LOGW("populateFromESM: Container 0x%08X not found", containerFormID);

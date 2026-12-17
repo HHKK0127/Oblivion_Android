@@ -17,6 +17,8 @@
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
+namespace oblivion { struct ReferenceData; }
+
 namespace game {
 
 // Lock difficulty levels (matching Oblivion)
@@ -61,6 +63,13 @@ struct LockState {
     bool isOpen = false;
     bool isBroken = false;          // Lockpick broke
     uint32_t attempts = 0;
+    // REFR XLOC/XOWN/XRNK metadata for the lock being picked.
+    uint8_t lockLevel = 0;
+    uint32_t keyFormID = 0;
+    uint8_t lockFlags = 0;
+    uint32_t ownerFormID = 0;
+    int32_t ownerRank = 0;
+    bool hasOwnerRank = false;
     
     LockState() = default;
 };
@@ -89,6 +98,11 @@ public:
     
     // Lock interaction
     bool startLockpick(uint32_t lockId, LockDifficulty difficulty);
+    // Start a lockpick from a REFR XLOC record (level/key mapping; a matching
+    // key opens the lock immediately). Returns false when the ref has no lock.
+    bool startLockpickFromReference(const oblivion::ReferenceData& ref,
+                                    uint32_t playerKeyFormID = 0);
+    static LockDifficulty difficultyForLockLevel(uint8_t lockLevel);
     void cancelLockpick();
     bool isLockpicking() const { return lockpickActive; }
     

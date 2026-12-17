@@ -85,6 +85,16 @@ struct WorldObject {
     bool isStatic;                  // Static vs dynamic objects
     bool isInteractable;            // Can player interact
 
+    // REFR XLOC/XOWN/XRNK security/ownership copied from ESM by ObjectPlacer.
+    bool isLocked = false;
+    uint8_t lockLevel = 0;
+    uint32_t lockKeyFormID = 0;
+    uint8_t lockFlags = 0;
+    uint32_t ownerFormID = 0;
+    int32_t ownerRank = 0;
+    bool hasOwnerRank = false;
+    uint32_t ownerGlobalFormID = 0;
+
     // Constructor
     WorldObject()
         : objectId(0), position(0.0f, 0.0f, 0.0f), rotation(0.0f, 0.0f, 0.0f), scale(1.0f),

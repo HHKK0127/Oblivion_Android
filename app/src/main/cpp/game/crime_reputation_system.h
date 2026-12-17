@@ -117,6 +117,18 @@ public:
     // Crime reporting
     void reportCrime(CrimeType type, uint32_t victimId, uint32_t witnessCount = 1);
     void reportCrimeWithBounty(CrimeType type, uint32_t victimId, int32_t bounty, uint32_t witnessCount = 1);
+
+    // REFR XOWN/XRNK ownership: a reference owned by another actor is theft
+    // unless the actor has at least the required XRNK rank in the owner faction.
+    bool isReferenceTheft(const oblivion::ReferenceData& ref,
+                          uint32_t actorFormID = 0x14,
+                          int32_t actorRankInOwnerFaction = -1,
+                          bool hasActorRank = false) const;
+    bool reportReferenceTheft(const oblivion::ReferenceData& ref,
+                              uint32_t witnessCount = 1,
+                              uint32_t actorFormID = 0x14,
+                              int32_t actorRankInOwnerFaction = -1,
+                              bool hasActorRank = false);
     
     // Bounty management
     int32_t getBounty() const { return currentBounty; }

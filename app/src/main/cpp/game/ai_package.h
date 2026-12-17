@@ -33,6 +33,7 @@
 
 // Forward declarations
 struct NPC;
+namespace oblivion { struct AIPackageData; }
 
 namespace ai {
 
@@ -390,6 +391,11 @@ public:
 private:
     std::vector<AIPackage> packages;  // Sorted by priority (highest first)
 };
+
+// Convert one decoded ESM PACK record's CTDA/CTDT list into the runtime CTDA
+// condition list used by PackageStack::evaluate. Returns the number of
+// conditions copied into `package.ctdaConditions`.
+int applyEsmConditions(const oblivion::AIPackageData& source, AIPackage& package);
 
 // ============================================================================
 // Package Factory — create common package configurations

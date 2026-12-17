@@ -1,5 +1,6 @@
 #include "door.h"
 #include "cell.h"
+#include "../assets/esm_reader.h"
 #include "../world/world_data.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <android/log.h>
@@ -28,9 +29,41 @@ Door::Door(std::shared_ptr<WorldObject> worldObj)
         originalRotation = worldObject->rotation;
         currentRotation = originalRotation;
         interactionRadius = 1.5f;
+        locked = worldObject->isLocked;
+        lockLevel = worldObject->lockLevel;
+        lockKeyFormID = worldObject->lockKeyFormID;
+        lockFlags = worldObject->lockFlags;
+        ownerFormID = worldObject->ownerFormID;
+        ownerRank = worldObject->ownerRank;
+        ownerRankPresent = worldObject->hasOwnerRank;
     }
     updateInteractionText();
     LOGD("Door created (objectId: %u)", worldObject ? worldObject->objectId : 0);
+}
+
+void Door::applyReferenceData(const oblivion::ReferenceData& ref) {
+    if (!ref.extra) return;
+    const auto& ex = *ref.extra;
+    if (ex.hasLock) {
+        lockLevel = ex.lockLevel;
+        lockKeyFormID = ex.lockKeyFormID;
+        lockFlags = ex.lockFlags;
+        locked = ex.lockLevel > 0;
+    }
+    ownerFormID = ex.ownerFormID;
+    ownerRank = ex.ownerRank;
+    ownerRankPresent = ex.hasOwnerRank;
+    updateInteractionText();
+}
+
+bool Door::unlockWithKey(uint32_t keyFormID) {
+    if (!locked) return true;
+    if (keyFormID == 0 || lockKeyFormID == 0 || keyFormID != lockKeyFormID) return false;
+    locked = false;
+    updateInteractionText();
+    LOGI("Door 0x%08X unlocked with key 0x%08X",
+         worldObject ? worldObject->objectId : 0, keyFormID);
+    return true;
 }
 
 bool Door::onInteract(const glm::vec3& playerPos) {

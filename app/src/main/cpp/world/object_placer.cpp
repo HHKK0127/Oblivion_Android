@@ -297,6 +297,21 @@ std::shared_ptr<WorldObject> ObjectPlacer::createWorldObject(
     obj->isStatic = isStaticType(type);
     obj->isInteractable = isInteractableType(type);
 
+    // REFR Extra (XLOC/XOWN/XRNK): propagate security/ownership to runtime objects.
+    if (ref.extra) {
+        const auto& ex = *ref.extra;
+        if (ex.hasLock) {
+            obj->lockLevel = ex.lockLevel;
+            obj->lockKeyFormID = ex.lockKeyFormID;
+            obj->lockFlags = ex.lockFlags;
+            obj->isLocked = ex.lockLevel > 0;
+        }
+        obj->ownerFormID = ex.ownerFormID;
+        obj->ownerRank = ex.ownerRank;
+        obj->hasOwnerRank = ex.hasOwnerRank;
+        obj->ownerGlobalFormID = ex.ownerGlobalFormID;
+    }
+
     return obj;
 }
 
