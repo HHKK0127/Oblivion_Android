@@ -58,7 +58,7 @@ bool ShaderProgram::compile(const std::string& vertexSource,
     if (!success) {
         std::string log = getProgramLog();
         LOGE("Shader program linking failed: %s", log.c_str());
-        glDeleteProgram(programId);
+        if (programId != 0 && glIsProgram(programId)) glDeleteProgram(programId);
         programId = 0;
         glDeleteShader(vertexShader);
         glDeleteShader(fragmentShader);
@@ -185,7 +185,13 @@ int ShaderProgram::getUniformLocation(const std::string& name) const {
 
 void ShaderProgram::cleanup() {
     if (programId != 0) {
-        glDeleteProgram(programId);
+        // Renderer::cleanup can run on a fresh EGL context (nativeInitEngine
+        // deletes the old renderer after onSurfaceCreated). Program names from
+        // the old context are then not program objects; deleting them makes
+        // the emulator GL encoder raise GL_INVALID_VALUE (0x501).
+        if (glIsProgram(programId)) {
+            if (programId != 0 && glIsProgram(programId)) glDeleteProgram(programId);
+        }
         programId = 0;
     }
     uniformLocationCache.clear();

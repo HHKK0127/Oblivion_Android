@@ -329,7 +329,7 @@ void Cube::compileShaders() {
         LOGE("Shader program linking FAILED: %s", infoLog);
         glDeleteShader(vertexShader);
         glDeleteShader(fragmentShader);
-        glDeleteProgram(shaderProgram);
+        if (shaderProgram != 0 && glIsProgram(shaderProgram)) glDeleteProgram(shaderProgram);
         shaderProgram = 0;
         return;
     }

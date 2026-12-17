@@ -1,6 +1,16 @@
 #include "retro_filter.h"
 #include <glm/gtc/type_ptr.hpp>
 
+#define RETRO_CHECK_GL(label)                                                  \
+    do {                                                                      \
+        GLenum _retro_err = glGetError();                                     \
+        if (_retro_err != GL_NO_ERROR) {                                      \
+            LOGE("RetroFilter: GL error after %s (line %d): 0x%x",           \
+                 label, __LINE__, _retro_err);                                \
+        }                                                                     \
+    } while (0)
+
+
 /**
  * RetroFilter Implementation
  * Manages post-processing pipeline for retro CRT monitor effects
@@ -62,68 +72,59 @@ bool RetroFilter::initialize(unsigned int width, unsigned int height) {
 // ========== Framebuffer Management ==========
 
 void RetroFilter::destroyFramebuffers() {
-    if (sceneFBO) {
-        glDeleteFramebuffers(1, &sceneFBO);
-        sceneFBO = 0;
-    }
-    if (workFBO1) {
-        glDeleteFramebuffers(1, &workFBO1);
-        workFBO1 = 0;
-    }
-    if (workFBO2) {
-        glDeleteFramebuffers(1, &workFBO2);
-        workFBO2 = 0;
-    }
-    if (sceneDepthRBO) {
-        glDeleteRenderbuffers(1, &sceneDepthRBO);
-        sceneDepthRBO = 0;
-    }
-    if (sceneTex) {
-        glDeleteTextures(1, &sceneTex);
-        sceneTex = 0;
-    }
-    if (workTex1) {
-        glDeleteTextures(1, &workTex1);
-        workTex1 = 0;
-    }
-    if (workTex2) {
-        glDeleteTextures(1, &workTex2);
-        workTex2 = 0;
-    }
+    auto deleteFramebuffer = [](GLuint& id) {
+        if (id != 0 && glIsFramebuffer(id)) glDeleteFramebuffers(1, &id);
+        id = 0;
+    };
+    auto deleteRenderbuffer = [](GLuint& id) {
+        if (id != 0 && glIsRenderbuffer(id)) glDeleteRenderbuffers(1, &id);
+        id = 0;
+    };
+    auto deleteTexture = [](GLuint& id) {
+        if (id != 0 && glIsTexture(id)) glDeleteTextures(1, &id);
+        id = 0;
+    };
+    deleteFramebuffer(sceneFBO);
+    deleteFramebuffer(workFBO1);
+    deleteFramebuffer(workFBO2);
+    deleteRenderbuffer(sceneDepthRBO);
+    deleteTexture(sceneTex);
+    deleteTexture(workTex1);
+    deleteTexture(workTex2);
 }
 
 void RetroFilter::createFramebuffers() {
     LOGI("Creating framebuffers (scene: %ux%u)", sceneWidth, sceneHeight);
 
     // ===== Scene Framebuffer =====
-    glGenFramebuffers(1, &sceneFBO);
-    glGenTextures(1, &sceneTex);
+    glGenFramebuffers(1, &sceneFBO); RETRO_CHECK_GL("gen sceneFBO");
+    glGenTextures(1, &sceneTex); RETRO_CHECK_GL("gen sceneTex");
 
     // Configure scene texture
     // OPTIMIZATION: Use RGB565 instead of RGBA8 to save 50% VRAM (10.8 MB -> 5.4 MB)
-    glBindTexture(GL_TEXTURE_2D, sceneTex);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, sceneWidth, sceneHeight, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, nullptr);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glBindTexture(GL_TEXTURE_2D, sceneTex); RETRO_CHECK_GL("bind sceneTex");
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, sceneWidth, sceneHeight, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, nullptr); RETRO_CHECK_GL("sceneTex image");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); RETRO_CHECK_GL("sceneTex min filter");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); RETRO_CHECK_GL("sceneTex mag filter");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); RETRO_CHECK_GL("sceneTex wrap s");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); RETRO_CHECK_GL("sceneTex wrap t");
 
     // Attach texture to scene FBO
-    glBindFramebuffer(GL_FRAMEBUFFER, sceneFBO);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, sceneTex, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, sceneFBO); RETRO_CHECK_GL("bind sceneFBO");
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, sceneTex, 0); RETRO_CHECK_GL("attach scene color");
 
     // Depth attachment: the scene passes (terrain, statics, NPCs, sky) enable
     // GL_DEPTH_TEST, so the scene FBO needs depth storage. Without it every
     // draw overwrites earlier ones regardless of depth: exterior NPC bodies
     // were painted over by terrain/sky and disappeared (#293).
-    glGenRenderbuffers(1, &sceneDepthRBO);
-    glBindRenderbuffer(GL_RENDERBUFFER, sceneDepthRBO);
-    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, sceneWidth, sceneHeight);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, sceneDepthRBO);
-    glBindRenderbuffer(GL_RENDERBUFFER, 0);
+    glGenRenderbuffers(1, &sceneDepthRBO); RETRO_CHECK_GL("gen depth RBO");
+    glBindRenderbuffer(GL_RENDERBUFFER, sceneDepthRBO); RETRO_CHECK_GL("bind depth RBO");
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, sceneWidth, sceneHeight); RETRO_CHECK_GL("depth RBO storage");
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, sceneDepthRBO); RETRO_CHECK_GL("attach depth RBO");
+    glBindRenderbuffer(GL_RENDERBUFFER, 0); RETRO_CHECK_GL("unbind depth RBO");
 
     // Check FBO completeness
-    GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+    GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER); RETRO_CHECK_GL("scene status");
     if (status != GL_FRAMEBUFFER_COMPLETE) {
         LOGE("Scene FBO incomplete! Status: 0x%x", status);
         throw std::runtime_error("Scene framebuffer is not complete");
@@ -131,20 +132,20 @@ void RetroFilter::createFramebuffers() {
     LOGI("Scene FBO created successfully (ID: %u)", sceneFBO);
 
     // ===== Work Framebuffer 1 =====
-    glGenFramebuffers(1, &workFBO1);
-    glGenTextures(1, &workTex1);
+    glGenFramebuffers(1, &workFBO1); RETRO_CHECK_GL("gen workFBO1");
+    glGenTextures(1, &workTex1); RETRO_CHECK_GL("gen workTex1");
 
-    glBindTexture(GL_TEXTURE_2D, workTex1);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, sceneWidth, sceneHeight, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, nullptr);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glBindTexture(GL_TEXTURE_2D, workTex1); RETRO_CHECK_GL("bind workTex1");
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, sceneWidth, sceneHeight, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, nullptr); RETRO_CHECK_GL("workTex1 image");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); RETRO_CHECK_GL("workTex1 min filter");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); RETRO_CHECK_GL("workTex1 mag filter");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); RETRO_CHECK_GL("workTex1 wrap s");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); RETRO_CHECK_GL("workTex1 wrap t");
 
-    glBindFramebuffer(GL_FRAMEBUFFER, workFBO1);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, workTex1, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, workFBO1); RETRO_CHECK_GL("bind workFBO1");
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, workTex1, 0); RETRO_CHECK_GL("attach work1 color");
 
-    status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+    status = glCheckFramebufferStatus(GL_FRAMEBUFFER); RETRO_CHECK_GL("workFBO1 status");
     if (status != GL_FRAMEBUFFER_COMPLETE) {
         LOGE("Work FBO1 incomplete! Status: 0x%x", status);
         throw std::runtime_error("Work framebuffer 1 is not complete");
@@ -152,20 +153,20 @@ void RetroFilter::createFramebuffers() {
     LOGI("Work FBO1 created successfully (ID: %u)", workFBO1);
 
     // ===== Work Framebuffer 2 =====
-    glGenFramebuffers(1, &workFBO2);
-    glGenTextures(1, &workTex2);
+    glGenFramebuffers(1, &workFBO2); RETRO_CHECK_GL("gen workFBO2");
+    glGenTextures(1, &workTex2); RETRO_CHECK_GL("gen workTex2");
 
-    glBindTexture(GL_TEXTURE_2D, workTex2);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, sceneWidth, sceneHeight, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, nullptr);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glBindTexture(GL_TEXTURE_2D, workTex2); RETRO_CHECK_GL("bind workTex2");
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, sceneWidth, sceneHeight, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, nullptr); RETRO_CHECK_GL("workTex2 image");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); RETRO_CHECK_GL("workTex2 min filter");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); RETRO_CHECK_GL("workTex2 mag filter");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); RETRO_CHECK_GL("workTex2 wrap s");
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); RETRO_CHECK_GL("workTex2 wrap t");
 
-    glBindFramebuffer(GL_FRAMEBUFFER, workFBO2);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, workTex2, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, workFBO2); RETRO_CHECK_GL("bind workFBO2");
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, workTex2, 0); RETRO_CHECK_GL("attach work2 color");
 
-    status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+    status = glCheckFramebufferStatus(GL_FRAMEBUFFER); RETRO_CHECK_GL("workFBO2 status");
     if (status != GL_FRAMEBUFFER_COMPLETE) {
         LOGE("Work FBO2 incomplete! Status: 0x%x", status);
         throw std::runtime_error("Work framebuffer 2 is not complete");
@@ -173,7 +174,7 @@ void RetroFilter::createFramebuffers() {
     LOGI("Work FBO2 created successfully (ID: %u)", workFBO2);
 
     // Reset to screen framebuffer
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0); RETRO_CHECK_GL("unbind framebuffer");
     checkGLError("createFramebuffers");
 }
 
@@ -709,11 +710,11 @@ void RetroFilter::cleanup() {
 
     // Delete quad mesh
     if (quadVAO) {
-        glDeleteVertexArrays(1, &quadVAO);
+        if (glIsVertexArray(quadVAO)) glDeleteVertexArrays(1, &quadVAO);
         quadVAO = 0;
     }
     if (quadVBO) {
-        glDeleteBuffers(1, &quadVBO);
+        if (glIsBuffer(quadVBO)) glDeleteBuffers(1, &quadVBO);
         quadVBO = 0;
     }
 
@@ -742,6 +743,16 @@ void RetroFilter::cleanup() {
         delete compositeShader;
         compositeShader = nullptr;
     }
+
+    // Drop every binding so a following initialize() cannot inherit a stale
+    // framebuffer/renderbuffer/texture/program name from the old generation.
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glBindRenderbuffer(GL_RENDERBUFFER, 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glUseProgram(0);
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     LOGI("RetroFilter cleanup complete");
 }

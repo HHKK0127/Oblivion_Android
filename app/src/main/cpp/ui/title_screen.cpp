@@ -91,7 +91,7 @@ TitleScreen::~TitleScreen() {
     }
     // Clean up OES shader resources
     if (s_oesProgram != 0) {
-        glDeleteProgram(s_oesProgram);
+        if (s_oesProgram != 0 && glIsProgram(s_oesProgram)) glDeleteProgram(s_oesProgram);
         s_oesProgram = 0;
     }
     if (s_oesVAO != 0) {

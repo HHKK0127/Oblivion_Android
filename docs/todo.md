@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 145a356b6608ce0acaafd01fcad1b9b83ec85d63 -->
+<!-- hash: 60e261671b772639454e21b442d057a21f373916 -->
 
 ## todo
 
@@ -127,10 +127,11 @@
 - [ ] `      #284` 【ESM・バックログ】レコード未実装フィールドの棚卸し（docs/evidence/esm_diff/INDEX.md 参照）
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
+- [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
 
 ## in_progress
 
-- [ ] `      #302` CI 復旧と直近修正の副作用確認（指示書 v1: #293/#298/#299 副作用・bsa hash 順序・depth resize・persistent ACHR 距離・0xC535F・#299 受入経路）
+- [ ] `      #303` CI/GL 残件 5 項目（0x501 特定・cleanup 束縛、candidates/drawn ログ、重複キー解決索引ログ、#299 別チケット、docs CI 確認）
 
 ## blocked
 
@@ -246,6 +247,8 @@
   > 根拠: tmp/re/v929_bmdt_audit.md / tmp/re/v934_bmdt_census.md（2026-12-16）。 - ESM: ARMO 996 / CLOT 604、BMDT 全件 4B。low16 0 ビット 0 件、表外ビット 0 件。 - 複数ビット: ARMO 94 件、CLOT 101 件。代表例: 0x8004（Weaponbane Cuirass 0x0004967B, UpperBody+Tail）、0xa000（Mountaineer's Shield 0x00049673, Shield+Tail）、0x003c（UpperBody+LowerBody+Hand+Foot）等。 - #289 実装: EquipSlot 16 値を bit index に一致（Head=0..Tail=15, None=16）、armorBipedToSlot(mask) は最下位ビットを返す。 - 受入候補: 複数ビット装備で全ビット分のスロット装着・解除・stats 集計、既存単一ビットは不変。
 - [x] `      #300` 【作製・中】NPC の RACE 体部・尾部メッシュをスキンして描画し #293 の 5 部位 bind pose を成立させる
   > 根拠: docs/evidence/293/README.md、tmp/re/v936_attach_nodes.md、tmp/re/v940_skin_struct.md、tmp/re/v941_vertex_format.md（2026-12-16）。 - #293 実機: 初期スポーン (2048,3080,2048) から moverel で Khajiit M'desi (-704.4,1038.1,8918.9) と Argonian Adventurer (-35155,1336,-3835) へ移動。両者とも地形のみで 5 部位描画なし。 - ログ: Khajiit 0x223C7 / Argonian 0x23FE9 とも beast=1 -> sNPCModelBeast=Characters\_Male\SkeletonBeast.NIF（6件/5件）。NPC mesh streaming は起動直後 400 loaded 0 unresolved。 - 骨格は 71/80 NiNode で形状なし。RACE 19 部品（head[9]+body[5]）は ESM に保持済みだが描画側未使用。 - AG: NiSkinInstance[7] (data/partition/root/num_bones=9/bones 10..18)、BoneVertData u16 idx + f32 weight (6B)、partition NumWeightsPerVertex=4, f32 非量子化、bind S=inverse(S∘W_i)。ボーン索引は明示 Bones 配列（NiNode 子順ではない）。 - AH: 位置/法線 f32×3、UV f32×2、色 f32×4、index u16、Compress/Keep flags 0（全 1073 ブロック非圧縮）。NiTriStrips は NumStrips=1、L=Tri+2、縮退 222,800 を skip、交互 winding。現行 port は DEFAULT_NORMAL/TEX_COORD/COLOR 補完・色 w 捨て・縮退除去なし。
+- [x] `      #302` CI 復旧と直近修正の副作用確認（指示書 v1: #293/#298/#299 副作用・bsa hash 順序・depth resize・persistent ACHR 距離・0xC535F・#299 受入経路）
+  > 2026-12-17 完了（指示書 v1）: - CI 復旧: 4eff70d6（run_host_tests 引数検証を SOURCE_ONLY return 後へ、fixture gates 回帰チェック）、26752e67（known_out_of_corpus に bhkCylinderShape、検体0でFormIDなし・RTTI/nif.xml/合成テスト根拠）。d19b5ada checkout で nif_coverage EXIT=2 / run_fixture_gates EXIT=1 を再現。修正後 HEAD で nif_coverage EXIT=0（stray0,除外17）、gates EXIT=0（陰性4件+source/--bogus）、host ALL GREEN 57 suites EXIT=0、--bogus exit2。push 後 CI: 26752e67 run 815/354 success（3ジョブ含む）、cf937d1 run 816/355 success。 - 2.1: 3099ed18（bsa-core tests: 別フォルダ同名 hash 共有と各パス解決、同一アーカイブ重複パスは先頭 index0 勝ち=Vec昇順固定）。cargo workspace EXIT=0。 - 2.2: cf937d1（resolution_scale FBO 再作成、destroyFramebuffers 共通化で setNativeResolution の depth RBO 再生成、cleanup 冪等化で Activity 再生成の二重解放 SIGSEGV を修正）。実機: wm size 1280x720→reset で同一 PID 生存・cleanup 2回完走・1280x720描画、屋外(10,2) actors=4 parts=18、屋外(14,7) actors=1 parts=5（地平線）、屋内 Aichan Prison 62 meshes。証拠 docs/evidence/302/。未確認: 再生成直後 createFramebuffers で INVALID_VALUE 1回（描画正常）。 - 2.3: renderNpcMeshes 6000 距離カリング確認。0x23777 は XCLC(0,0) の疑似 persistent cell で 2370 refs（ACHR 224）が Tamriel 全域に分散、グリッドセルでないためセルロード出し分け不要。 - 2.4: 0xC535F は NPC_ 0xC5229 BanditHighwayman03/Highwayman、pos (59228.746,29906.080,1606.834)、Skingrad 橋の torch z1594.8 / edge z1626.8 間の橋上配置。LAND304 は橋下 → 原作どおり。 - 2.5: #299 note に「UI 経路 未検証」追記（version 6）。#293 note に e55af92b 依存追記（version 13）。 - 記録: docs commit 09414877（STATE.md 2026-12-17 (3) 節 + docs/evidence/302/）、tmp/re/v949_ci_recovery_side_effects.md。
 
 ## archived
 

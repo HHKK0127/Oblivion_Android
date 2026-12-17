@@ -810,7 +810,7 @@ bool DistantLodManager::compileShader() {
         LOGE_DLOD("Shader link error: %s", log);
         glDeleteShader(vertShader);
         glDeleteShader(fragShader);
-        glDeleteProgram(shaderProgram_);
+        if (shaderProgram_ != 0 && glIsProgram(shaderProgram_)) glDeleteProgram(shaderProgram_);
         shaderProgram_ = 0;
         return false;
     }
@@ -837,7 +837,7 @@ bool DistantLodManager::compileShader() {
 
 void DistantLodManager::deleteShader() {
     if (shaderProgram_) {
-        glDeleteProgram(shaderProgram_);
+        if (shaderProgram_ != 0 && glIsProgram(shaderProgram_)) glDeleteProgram(shaderProgram_);
         shaderProgram_ = 0;
     }
     shaderCompiled_ = false;

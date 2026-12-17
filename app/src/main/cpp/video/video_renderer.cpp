@@ -113,7 +113,7 @@ bool VideoRenderer::initialize() {
 
 void VideoRenderer::shutdown() {
     if (shaderProgram_ != 0) {
-        glDeleteProgram(shaderProgram_);
+        if (shaderProgram_ != 0 && glIsProgram(shaderProgram_)) glDeleteProgram(shaderProgram_);
         shaderProgram_ = 0;
     }
 
@@ -329,7 +329,7 @@ bool VideoRenderer::createShader() {
         LOGE("Shader program link error: %s", logBuffer);
         glDeleteShader(vertexShader);
         glDeleteShader(fragmentShader);
-        glDeleteProgram(shaderProgram_);
+        if (shaderProgram_ != 0 && glIsProgram(shaderProgram_)) glDeleteProgram(shaderProgram_);
         shaderProgram_ = 0;
         return false;
     }

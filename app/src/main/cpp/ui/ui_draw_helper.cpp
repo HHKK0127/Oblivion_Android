@@ -341,24 +341,24 @@ void UIDrawHelper::initialize() {
 
 void UIDrawHelper::cleanup() {
     if (!s_initialized) return;
-    glDeleteProgram(s_colorProgram);
-    glDeleteProgram(s_textureProgram);
-    glDeleteProgram(s_gradientProgram);
-    glDeleteProgram(s_radialProgram);
-    glDeleteProgram(s_3dTextureProgram);
-    glDeleteBuffers(1, &s_vbo);
-    glDeleteBuffers(1, &s_ebo);
-    glDeleteBuffers(1, &s_3dVbo);
-    glDeleteVertexArrays(1, &s_vao);
-    s_colorProgram = 0;
-    s_textureProgram = 0;
-    s_gradientProgram = 0;
-    s_radialProgram = 0;
-    s_3dTextureProgram = 0;
+    auto deleteProgram = [](GLuint& id) {
+        if (id != 0 && glIsProgram(id)) glDeleteProgram(id);
+        id = 0;
+    };
+    auto deleteBuffer = [](GLuint& id) {
+        if (id != 0 && glIsBuffer(id)) glDeleteBuffers(1, &id);
+        id = 0;
+    };
+    deleteProgram(s_colorProgram);
+    deleteProgram(s_textureProgram);
+    deleteProgram(s_gradientProgram);
+    deleteProgram(s_radialProgram);
+    deleteProgram(s_3dTextureProgram);
+    deleteBuffer(s_vbo);
+    deleteBuffer(s_ebo);
+    deleteBuffer(s_3dVbo);
+    if (s_vao != 0 && glIsVertexArray(s_vao)) glDeleteVertexArrays(1, &s_vao);
     s_vao = 0;
-    s_vbo = 0;
-    s_ebo = 0;
-    s_3dVbo = 0;
     s_initialized = false;
 
     clearUniformLocationCache();

@@ -898,7 +898,7 @@ void TextRenderer::compileShaders() {
         char infoLog[512];
         glGetProgramInfoLog(shaderProgram, sizeof(infoLog), nullptr, infoLog);
         LOGE("Shader program linking failed: %s", infoLog);
-        glDeleteProgram(shaderProgram);
+        if (shaderProgram != 0 && glIsProgram(shaderProgram)) glDeleteProgram(shaderProgram);
         shaderProgram = 0;
     }
 
@@ -1233,7 +1233,7 @@ void TextRenderer::renderTextOblivion(const std::string& text, float x, float y,
 
 void TextRenderer::cleanup() {
     if (shaderProgram != 0) {
-        glDeleteProgram(shaderProgram);
+        if (shaderProgram != 0 && glIsProgram(shaderProgram)) glDeleteProgram(shaderProgram);
         shaderProgram = 0;
     }
 

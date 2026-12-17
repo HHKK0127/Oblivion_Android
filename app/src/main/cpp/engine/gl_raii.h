@@ -132,13 +132,13 @@ struct RBO {
 struct Prog {
     GLuint id = 0;
     Prog() = default;
-    ~Prog() { if (id) glDeleteProgram(id); }
+    ~Prog() { if (id) if (id != 0 && glIsProgram(id)) glDeleteProgram(id); }
     Prog(const Prog&) = delete;
     Prog& operator=(const Prog&) = delete;
     Prog(Prog&& o) noexcept : id(std::exchange(o.id, 0)) {}
     Prog& operator=(Prog&& o) noexcept {
         if (this != &o) {
-            if (id) glDeleteProgram(id);
+            if (id) if (id != 0 && glIsProgram(id)) glDeleteProgram(id);
             id = std::exchange(o.id, 0);
         }
         return *this;
@@ -186,7 +186,7 @@ struct Prog {
             glGetProgramInfoLog(id, sizeof(log), nullptr, log);
             __android_log_print(ANDROID_LOG_ERROR, LOG_TAG_GLRAII,
                 "Shader program '%s' link error: %s", debugName.c_str(), log);
-            glDeleteProgram(id);
+            if (id != 0 && glIsProgram(id)) glDeleteProgram(id);
             id = 0;
         }
         glDeleteShader(vs);

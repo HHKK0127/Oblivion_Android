@@ -92,7 +92,7 @@ static GLuint linkProgram(GLuint vs, GLuint fs) {
         char buf[512];
         glGetProgramInfoLog(prog, sizeof(buf), nullptr, buf);
         LOGE("DebugDraw program link error: %s", buf);
-        glDeleteProgram(prog);
+        if (prog != 0 && glIsProgram(prog)) glDeleteProgram(prog);
         return 0;
     }
     return prog;
@@ -192,8 +192,8 @@ void DebugDraw::shutdown() {
     if (vbo_)  { glDeleteBuffers(1, &vbo_);        vbo_ = 0; }
     if (vao2D_) { glDeleteVertexArrays(1, &vao2D_); vao2D_ = 0; }
     if (vbo2D_) { glDeleteBuffers(1, &vbo2D_);       vbo2D_ = 0; }
-    if (shaderProgram_) { glDeleteProgram(shaderProgram_); shaderProgram_ = 0; }
-    if (shader2D_)      { glDeleteProgram(shader2D_);      shader2D_ = 0; }
+    if (shaderProgram_) { if (shaderProgram_ != 0 && glIsProgram(shaderProgram_)) glDeleteProgram(shaderProgram_); shaderProgram_ = 0; }
+    if (shader2D_)      { if (shader2D_ != 0 && glIsProgram(shader2D_)) glDeleteProgram(shader2D_);      shader2D_ = 0; }
     lines3D_.clear();
     lines2D_.clear();
     quads2D_.clear();

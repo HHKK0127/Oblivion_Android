@@ -6426,7 +6426,7 @@ void Renderer::renderWater() {
             char buf[512];
             glGetProgramInfoLog(waterShader, sizeof(buf), nullptr, buf);
             LOGE("Water shader link error: %s", buf);
-            glDeleteProgram(waterShader);
+            if (waterShader != 0 && glIsProgram(waterShader)) glDeleteProgram(waterShader);
             waterShader = 0;
             return;
         }
@@ -6870,7 +6870,7 @@ void Renderer::renderSkyDome() {
             char buf[512];
             glGetProgramInfoLog(skyProgram, sizeof(buf), nullptr, buf);
             LOGE("Sky shader link error: %s", buf);
-            glDeleteProgram(skyProgram);
+            if (skyProgram != 0 && glIsProgram(skyProgram)) glDeleteProgram(skyProgram);
             skyProgram = 0;
             return;
         }
@@ -7311,7 +7311,7 @@ void Renderer::renderInteriorObjects() {
             char buf[512];
             glGetProgramInfoLog(interiorShader, sizeof(buf), nullptr, buf);
             LOGE("Interior shader link error: %s", buf);
-            glDeleteProgram(interiorShader);
+            if (interiorShader != 0 && glIsProgram(interiorShader)) glDeleteProgram(interiorShader);
             interiorShader = 0;
             glDeleteShader(vs);
             glDeleteShader(fs);
@@ -7482,7 +7482,7 @@ void Renderer::renderStaticObjects() {
             char buf[512];
             glGetProgramInfoLog(staticShader, sizeof(buf), nullptr, buf);
             LOGE("Static shader link error: %s", buf);
-            glDeleteProgram(staticShader);
+            if (staticShader != 0 && glIsProgram(staticShader)) glDeleteProgram(staticShader);
             staticShader = 0;
             glDeleteShader(vs);
             glDeleteShader(fs);
@@ -7664,7 +7664,7 @@ void Renderer::renderNpcMeshes() {
             char buf[512];
             glGetProgramInfoLog(npcShader, sizeof(buf), nullptr, buf);
             LOGE("NPC shader link error: %s", buf);
-            glDeleteProgram(npcShader);
+            if (npcShader != 0 && glIsProgram(npcShader)) glDeleteProgram(npcShader);
             npcShader = 0;
             glDeleteShader(vs);
             glDeleteShader(fs);
@@ -7784,7 +7784,7 @@ void Renderer::renderDistantObjectLod(const glm::mat4& viewProj) {
             char buf[512];
             glGetProgramInfoLog(objLodShader, sizeof(buf), nullptr, buf);
             LOGE("ObjLod shader link error: %s", buf);
-            glDeleteProgram(objLodShader);
+            if (objLodShader != 0 && glIsProgram(objLodShader)) glDeleteProgram(objLodShader);
             objLodShader = 0;
             glDeleteShader(vs);
             glDeleteShader(fs);
@@ -7958,7 +7958,7 @@ void Renderer::renderTerrainMeshes() {
             char buf[512];
             glGetProgramInfoLog(terrainShader, sizeof(buf), nullptr, buf);
             LOGE("Terrain shader link error: %s", buf);
-            glDeleteProgram(terrainShader);
+            if (terrainShader != 0 && glIsProgram(terrainShader)) glDeleteProgram(terrainShader);
             terrainShader = 0;
             return;
         }
@@ -8472,7 +8472,7 @@ void Renderer::renderPlaceholderEntities() {
             char buf[512];
             glGetProgramInfoLog(phShader, sizeof(buf), nullptr, buf);
             LOGE("Placeholder shader link error: %s", buf);
-            glDeleteProgram(phShader);
+            if (phShader != 0 && glIsProgram(phShader)) glDeleteProgram(phShader);
             phShader = 0;
             glDeleteShader(vs);
             glDeleteShader(fs);
