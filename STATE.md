@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-17 (2) — #299 複数 BMDT ビット同時装着・#298 BSA sticky 原作確認
+
+- **裁定**: #299 は 1 アイテムが BMDT low16 の全セットビットのスロットを占有する（単一スロット品は不変）。#298 は原作 Oblivion.exe のファイル検索に sticky キャッシュが存在するか命令で確定する。
+- **実装 (#299, d113770a)**: `Item::bipedSlotMask` / `occupiedSlotMask()` / `occupiesSlot()`、ItemFactory(ARMO)・ClothingConverter(CLOT) の BMDT 集合保持（CLOT は mask 0 時のみ従来ヒューリスティック）、`EquipmentManager` の複数スロット equip/unequip（重複時は旧アイテムを全スロット解除、getAllEquipped/getTotalStats は 1 回計上、isEquipped(Item) 追加）、EquipmentEffectSystem の Weapon 判定を occupiesSlot、UIInventoryPanel::isEquipped を委譲。ArmorBipedTests 62→71 件、run_host_tests.sh に equipment_manager.cpp 追加。
+- **解析 (#298, tmp/re/v947_bsa_sticky_exe.md)**: sticky グローバル `0xB338E4` を確認。検索 `0x42e8e0` は `0x42e96b` で sticky を読み種別マスク (`archive+0x174`) 一致なら先に試し、ミス時は `0x42e9d4` で一覧 `0xB338E0` 先頭から走査（`0x42e9e6` で既試 sticky スキップ）、フォールバック成功で `0x42ea4d: mov ds:0xB338E4, esi` 更新。並列 `0x42ea60` (`0x42eaeb`/`0x42eb8f`)、`0x42de系` (`0x42de89`/`0x42df29`) も同規則。非 sticky 経路 `0x42e800` は 2 呼出のみ。リセット `0x42be27`/`0x42be58`。一覧は `0x67b1e0` 末尾 append、静的先頭勝ち。app の `m_lastHitArchiveIndex` 実装は原作と実効一致（コード修正不要）。tsumugi #298 done。
+- **検証**: host tests ALL GREEN（57 suites、ArmorBipedTests 71/71、EXIT=0、`/tmp/opencode/host_299b.log`）、Android `:app:assembleDebug` (x86_64 injected) BUILD SUCCESSFUL、`precheck: OK`。cargo workspace EXIT=0。tsumugi #299 done。
+- **未確認**: console equip/unequip callback は stub のため実機 UI 装着操作は未確認（host 論理のみ）。#298 のマスク +0x174 ビット定義・上位呼出サブシステム・DLC 複数 BSA 名の exe 解決・実機 sticky 観測は未実施。
+
 ## 2026-12-17 — #293 屋外再検証 PASS（旧判定無効化）・軸確認・描画/BSA/配置の3修正
 
 - **裁定**: 2026-12-16 の旧 #293「Khajiit/Argonian 5 部位欠落」は **worldspace 不一致のため無効**（旧 Khajiit 0x823B6 は SEWorld WRLD 0x9f18 grid(-1,2)、旧 Argonian 0x18FEE は SETheFringe WRLD 0x11f7b grid(-9,-1) でカメラの Tamriel ではなかった）。再選定は「カメラと同じ worldspace・同じセル、XESP 親なし/有効、屋外 Khajiit 1 + Argonian 1、撮影前にセル/座標/地面高さ差を確認」。
