@@ -26,5 +26,10 @@ NiBlendQuaternionInterpolator
 NiKeyframeController
 NiPointLight
 NiSpotLight
+# 2026-12-16 #236: meshes コーパス（8032 files / 119 types）に検体 0 件（FormID なし）。
+#   実在根拠は Oblivion.exe の型名テーブル / RTTI `.?AVbhkCylinderShape@@`
+#   （tmp/re/v779_bhk_residuals.md:34,39）と nif.xml 64 B レイアウト
+#   （tmp/re/v771_bhk_table.md:119,236）。合成テストは docs/evidence/236/01_cylinder_synthetic.md。
+bhkCylinderShape
 bhkPackedNiTriStripsShape
 hkPackedNiTriStripsData
