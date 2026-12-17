@@ -389,3 +389,87 @@ fn reports_truncated_tables() {
     assert!(bsa.is_open());
     assert!(!bsa.is_parsed());
 }
+
+#[test]
+fn same_file_name_in_two_folders_shares_a_hash_but_resolves_both_paths() {
+    // The 64-bit hash covers the file name only, so tail.nif in two folders
+    // lands in one bucket. The bucket keeps entry order (ascending index) and
+    // find_file disambiguates by full path.
+    let flags = FLAG_HAS_FOLDER_NAMES | FLAG_HAS_FILE_NAMES;
+    let folders = vec![
+        FolderSpec {
+            name: b"meshes\\creatures\\horse",
+            files: vec![FileSpec {
+                name: b"tail.nif",
+                data: b"horse",
+                toggle: false,
+            }],
+        },
+        FolderSpec {
+            name: b"meshes\\characters\\argonian",
+            files: vec![FileSpec {
+                name: b"tail.nif",
+                data: b"argonian",
+                toggle: false,
+            }],
+        },
+    ];
+    assert_eq!(
+        bsa_core::compute_file_hash(b"meshes\\creatures\\horse\\tail.nif"),
+        bsa_core::compute_file_hash(b"meshes\\characters\\argonian\\tail.nif")
+    );
+    let archive = TempArchive::new("tail_hash", &build(&folders, flags, 0));
+    let mut bsa = Archive::new();
+    bsa.open(archive.path()).expect("open");
+
+    let entries = bsa.entries();
+    assert_eq!(entries.len(), 2);
+    assert_eq!(entries[0].full_path, b"meshes\\creatures\\horse\\tail.nif");
+    assert_eq!(
+        entries[1].full_path,
+        b"meshes\\characters\\argonian\\tail.nif"
+    );
+    assert_eq!(entries[0].hash, entries[1].hash);
+
+    assert_eq!(
+        bsa.find_file(b"meshes/characters/argonian/tail.nif"),
+        Some(1)
+    );
+    assert_eq!(bsa.find_file(b"meshes/creatures/horse/tail.nif"), Some(0));
+    assert_eq!(
+        bsa.find_file(b"meshes/characters/argonian/missing.nif"),
+        None
+    );
+    assert_eq!(bsa.extract_raw(0).expect("horse"), b"horse");
+    assert_eq!(bsa.extract_raw(1).expect("argonian"), b"argonian");
+}
+
+#[test]
+fn duplicate_path_in_one_archive_returns_the_first_entry_in_the_bucket() {
+    // Same path twice means same hash and same full path. Stacking indices in
+    // parse() order makes the first record (index 0) the winner; a reversed or
+    // unordered bucket would return Some(1) here.
+    let flags = FLAG_HAS_FOLDER_NAMES | FLAG_HAS_FILE_NAMES;
+    let folders = vec![FolderSpec {
+        name: b"meshes",
+        files: vec![
+            FileSpec {
+                name: b"a.nif",
+                data: b"first",
+                toggle: false,
+            },
+            FileSpec {
+                name: b"a.nif",
+                data: b"second",
+                toggle: false,
+            },
+        ],
+    }];
+    let archive = TempArchive::new("dup_path", &build(&folders, flags, 0));
+    let mut bsa = Archive::new();
+    bsa.open(archive.path()).expect("open");
+    assert_eq!(bsa.entries().len(), 2);
+    assert_eq!(bsa.find_file(b"meshes/a.nif"), Some(0));
+    assert_eq!(bsa.extract_raw(0).expect("first"), b"first");
+    assert_eq!(bsa.extract_raw(1).expect("second"), b"second");
+}
