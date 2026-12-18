@@ -16,6 +16,7 @@
 #include "../system/oblivion_ini_defaults.h"
 #include "../system/oblivion_ini.h"
 #include "../assets/dds_header.h"
+#include "../ui/book_image_path.h"
 #include "../ui/book_image_texture.h"
 #include "../world/door.h"
 #include "../game/container.h"
@@ -836,7 +837,17 @@ bool Renderer::initGameSystems() {
         bookReaderUI->setImageSizeResolver(
             [this](const std::string& src, uint32_t& width, uint32_t& height) {
                 if (!assetManager) return false;
-                const auto data = assetManager->loadFileData(src);
+                // Vanilla srcs are Book/-relative; the archives store them under
+                // textures/menus80/book/ (#273). Try the mapping first, then the
+                // raw spelling for mods that already use a full path.
+                std::vector<uint8_t> data;
+                const std::string mapped = oblivion::bookImageArchivePath(src);
+                if (!mapped.empty()) {
+                    data = assetManager->loadFileData(mapped);
+                }
+                if (data.empty() && mapped != src) {
+                    data = assetManager->loadFileData(src);
+                }
                 oblivion::DdsDimensions dims;
                 if (!oblivion::readDdsDimensions(data.data(), data.size(), dims)) {
                     return false;
