@@ -507,6 +507,7 @@ python3 scripts/gen_value_tables.py --check
 python3 scripts/test_data_tsv.py
 python3 scripts/test_precheck_v2.py
 python3 scripts/test_precheck_frontmatter.py
+python3 scripts/test_code_ref_audit.py
 echo "::endgroup::" >&2
 
 # #215: compile each translation unit in its own process, then link the objects.

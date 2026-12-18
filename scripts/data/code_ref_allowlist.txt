@@ -1,0 +1,3 @@
+# E code_ref_audit allowlist: <target><TAB><reason>  (reason required)
+# 裁定21: refuted 一致 1 件はコメント行のみで実装依存なし。
+0x56AD60	コメントのみ・実装依存なし

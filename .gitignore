@@ -88,6 +88,8 @@ app/src/main/assets/textures/ui/stat_skill_level_ribbon_slider.png
 !/tmp/re/v1000_claim_backfill.tsv
 !/tmp/re/v1001_code_targets.tsv
 !/tmp/re/s50_gmst_rows3.json
+!/tmp/re/v1003_code_ref_audit.tsv
+!/tmp/re/v1003_unmatched_sample.tsv
 !/tmp/re/_ids/
 !/tmp/re/_ids/**
 

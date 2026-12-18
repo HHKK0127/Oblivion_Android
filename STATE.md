@@ -2,6 +2,18 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (13) — 裁定21 E §2b 突合完了（gate unmatched 53.02%・refuted 1 allowlist）・P2 並行中
+
+- **E 改訂（裁定21）**: `tmp/re/v1001_code_targets.tsv` 31,894 行を `docs/data/claims.tsv` 50,757 行へ突合し、`tmp/re/v1003_code_ref_audit.tsv`（path/line/target/status/claim_uid/scope）を生成。正規化は小文字化・比較時 `0x` 除去・hex 8 桁ゼロ埋め、出力は原文。
+  - スコープ: `gate = addr:code` かつ path category `main`。`addr:comment` / `formid:*` / localization / third_party / tests は `info`。**path 規則適用で gate は 298 行**（third_party 867・tests 607 の addr:code は info）。指示の「addr:code 1,772 行」は path 除外前の値で、全 addr:code は 1,772 行・unmatched 730（41.20%）、gate 298 行・unmatched 158（53.02%）。いずれも停止閾値 60% 未満で通過。
+  - 内訳: gate hypothesis 111 / confirmed 29 / unmatched 158。info unmatched 30,055 / hypothesis 1,240 / confirmed 300 / refuted 1。全 31,894 行。
+  - `tmp/re/v1003_unmatched_sample.tsv`: gate unmatched 158 から seed 20261218 で 20 件抽出。**抽出ノイズ 13 / コーパス未収載 7 / 住所が実在しない 0**（コーパス未収載 7 件は `/mnt/d/re/Oblivion.exe` .text の実命令を確認、13 件は FOURCC/色/float bits/SHA1/FormID 等）。
+  - **refuted 一致 1 件**: `app/src/main/cpp/game/condition_system.h:7` `0x56AD60` `addr:comment` → `v444-005`（`0056ad60`）。P1 `v954-024773` の反証命令 `0x56A3B4 cmp eax,0x5` / `0x56A3B9 jmp [eax*4+0x56a438]`（6 cases）と照合し、実装 `condition_system.cpp:1-3,33-66` は 6 cases の switch で反証側（linear chain ではなく jump table 6 cases）と整合、当該コード行は説明コメントのみで実装依存なし。`scripts/data/code_ref_allowlist.txt` に target `0x56AD60`・理由「コメントのみ・実装依存なし」で登録。他 refuted 7 件はコード一致 0。
+  - unverifiable（hypothesis かつ target != `-`）: **1,351 行**（gate 111 / info 1,240、unique target 461 / unique claim_uid 430）件数のみ集計。
+  - `scripts/test_code_ref_audit.py`: 常設テスト。既定で audit 再生成バイト一致・31,894 行・gate unmatched <=60%・sample 20 行/3 分類・refuted allowlist を検証。allowlist から 1 行削除で exit=1、claims 複製の `v177-063` を hypothesis→refuted に変更で exit=1 を実測。`tools/host_tests/run_host_tests.sh` に追加（`bash -n` OK）。証跡 `docs/evidence/308/e_ref_audit.log`。
+- **P2**: read-only 解析を並行実行中（`tmp/re/v1002_facegen_remaining.md`、完了待ち）。
+- **未 push**: `08702106` と本 E commit（指示によりまとめて push 予定）。
+
 ## 2026-12-18 (12) — D2 push/CI 緑・E 停止（unmatched 94.73%）・P2 指示待ち
 
 - **push / sync / CI**: `bf59e4ac`・`cdceb3c7`・`61edae09` を push。`origin==HEAD==61edae09`、`tsumugi sync --apply` は `added=0`。**Android CI run 834 success（Native C++ host tests 含む全 job green）/ Real-data gates run 373 success**。

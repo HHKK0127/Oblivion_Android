@@ -1,0 +1,21 @@
+path	line	target	kind	surrounding	category	note
+app/src/main/cpp/system/scene_time_throttle.h	39	0x40DBCB	addr:code	* then clears the one-frame latch (EXE 0x40DBB9-0x40DBCB).	コーパス未収載	0x40DBCB は .text 実命令（mov byte ptr [0xB333B8], bl）だが claims target 未収載
+app/src/main/cpp/assets/dds_loader.h	22	0x35545844	addr:code	#define FOURCC_DXT5 0x35545844  // "DXT5"	抽出ノイズ	FOURCC_DXT5 の 4 文字リテラル定数
+rust/crates/vm-handlers/src/lib.rs	98	0x52AF40	addr:code	(0x52AF40, "QuestTarget_UpdateUI"),	コーパス未収載	0x52AF40 は .text 関数 prologue（push ebp; mov ebp,esp）だが claims target 未収載
+app/src/main/cpp/save_system/save_manager.cpp	634	0x51535453	addr:code	if (qstsMarker != 0x51535453) {	抽出ノイズ	save marker 4CC 定数 (0x51535453)
+app/src/main/cpp/save_system/save_manager.cpp	784	0x434E5452	addr:code	if (cntrMarker != 0x434E5452) {	抽出ノイズ	save marker 4CC 定数 (0x434E5452)
+app/src/main/cpp/assets/esm_reader.cpp	35	0x10325476	addr:code	h3 = 0x10325476u, h4 = 0xC3D2E1F0u;	抽出ノイズ	SHA-1 初期値定数 0x10325476
+app/src/main/cpp/system/blend_settings.cpp	56	0x3E800000	addr:code	f("HIT", "fKnockDownTime", 0x3E800000u),  // 0.25	抽出ノイズ	float 0.25 のビット表現 0x3E800000
+app/src/main/cpp/ui/ui_map_panel.cpp	207	0xFF888888	addr:code	uint32_t color = info ? info->terrainColor : 0xFF888888;	抽出ノイズ	ARGB 色定数 0xFF888888
+rust/crates/vm-handlers/src/lib.rs	55	0x5016D0	addr:code	(0x5016D0, "Script_SetActorValue"),	コーパス未収載	0x5016D0 は .text 実命令（sub esp,8）だが claims target 未収載
+app/src/main/cpp/engine/renderer.cpp	5497	0xFF7A7A7A	addr:code	info.terrainColor = 0xFF7A7A7A; // Mountains gray	抽出ノイズ	ARGB 色定数 0xFF7A7A7A
+app/src/main/cpp/save_system/save_manager.cpp	448	0x504C5952	addr:code	if (plyrMarker != 0x504C5952) {	抽出ノイズ	save marker 4CC 定数 (0x504C5952)
+app/src/main/cpp/system/scene_time_throttle.h	59	0x50E9D0	addr:code	* (EXE writes the "arg1 != 0" result at 0x50E9D0).	コーパス未収載	0x50E9D0 は .text 実命令（push ecx）だが claims target 未収載
+rust/crates/vm-handlers/src/lib.rs	63	0x507320	addr:code	(0x507320, "Script_AddItem"),	コーパス未収載	0x507320 は .text 関数入口（push -1; SEH）だが claims target 未収載
+app/src/main/cpp/system/settings_manager.h	41	0x62AE3C	addr:code	* distance times 1 (0x4D92BB / 0x5F72A8) or times 2 (0x62A247 / 0x62AE3C),	コーパス未収載	0x62AE3C は .text 実命令（cmp byte ptr [0xB13208],0）だが claims target 未収載
+app/src/main/cpp/include/stb_image.h	6137	0x38425053	addr:code	if (stbi__get32be(s) != 0x38425053)   // "8BPS"	抽出ノイズ	PSD magic 4CC "8BPS" 定数
+rust/crates/vm-handlers/src/lib.rs	82	0x511720	addr:code	(0x511720, "SetCameraFOV_Console"),	コーパス未収載	0x511720 は .text 実命令（sub esp,8）だが claims target 未収載
+app/src/main/cpp/assets/dds_loader.h	23	0x42475852	addr:code	#define FOURCC_RXGB 0x42475852  // "RXGB" (ATI)	抽出ノイズ	FOURCC_RXGB の 4 文字リテラル定数
+app/src/main/cpp/character/face_gen_data.h	38	0x52494148	addr:code	static constexpr uint32_t TAG_HAIR = 0x52494148;  // 'HAIR' - hair model	抽出ノイズ	TAG_HAIR の 4 文字タグ定数
+app/src/main/cpp/system/blend_settings.cpp	116	0x3D8F5C29	addr:code	f("DEFAULT", "fHighTrans", 0x3D8F5C29u),   // 0.07	抽出ノイズ	float 0.07 のビット表現 0x3D8F5C29
+app/src/main/cpp/game/crime_reputation_system.cpp	47	0x0001BD70	addr:code	{FACTION_EDITORID_DARK_BROTHERHOOD, 0x0001BD70},  // DarkBrotherhood	抽出ノイズ	FormID 0x0001BD70 を addr 抽出したノイズ（DarkBrotherhood）

@@ -1,0 +1,100 @@
+# e_ref_audit.log — E §2b code target 突合・裁定21（2026-12-18）
+
+## 1. 入力と正規化・スコープ
+inputs: tmp/re/v1001_code_targets.tsv (31895 lines), docs/data/claims.tsv (50758 lines)
+0508c759a331f33c4437a26e2a2ec105240956e2ac4df580b4b31a3225d3d83b  tmp/re/v1001_code_targets.tsv
+ebb9c9cdac4f8c868f2af223158497e642c2436442bb169610eb264d896f675a  docs/data/claims.tsv
+normalization: lowercase / comparison-only strip 0x / hex <=8 digits zero-pad to 8 digits / output original target
+scope: gate = kind addr:code and path category main; info = addr:comment / formid:* / localization / third_party / tests
+NOTE: third_party(867 addr:code) + tests(607 addr:code) are info per 裁定21 path rule, so gate=298; all addr:code=1772 is also logged.
+
+## 2. test_code_ref_audit.py 実行結果
+$ python3 scripts/test_code_ref_audit.py
+audit rows=31894 gate_total=298 gate_unmatched=158 (53.02%) addr_code_total=1772 addr_code_unmatched=730 (41.20%)
+status_by_scope={'info': {'unmatched': 30055, 'hypothesis': 1240, 'confirmed': 300, 'refuted': 1}, 'gate': {'hypothesis': 111, 'confirmed': 29, 'unmatched': 158}} unverifiable_rows=1351 refuted_rows=1 refuted_unallowed=0
+refuted: app/src/main/cpp/game/condition_system.h:7 target=0x56AD60 claim_uid=v444-005 scope=info
+CODE REF AUDIT: ALL PASS
+
+## 3. gate unmatched 20 件無作為抽出（seed=20261218, frame=gate scope unmatched 158）・3 分類
+sample_rows= 20 categories= {'コーパス未収載': 7, '抽出ノイズ': 13}
+app/src/main/cpp/system/scene_time_throttle.h:39	0x40DBCB	コーパス未収載	0x40DBCB は .text 実命令（mov byte ptr [0xB333B8], bl）だが claims target 未収載
+app/src/main/cpp/assets/dds_loader.h:22	0x35545844	抽出ノイズ	FOURCC_DXT5 の 4 文字リテラル定数
+rust/crates/vm-handlers/src/lib.rs:98	0x52AF40	コーパス未収載	0x52AF40 は .text 関数 prologue（push ebp; mov ebp,esp）だが claims target 未収載
+app/src/main/cpp/save_system/save_manager.cpp:634	0x51535453	抽出ノイズ	save marker 4CC 定数 (0x51535453)
+app/src/main/cpp/save_system/save_manager.cpp:784	0x434E5452	抽出ノイズ	save marker 4CC 定数 (0x434E5452)
+app/src/main/cpp/assets/esm_reader.cpp:35	0x10325476	抽出ノイズ	SHA-1 初期値定数 0x10325476
+app/src/main/cpp/system/blend_settings.cpp:56	0x3E800000	抽出ノイズ	float 0.25 のビット表現 0x3E800000
+app/src/main/cpp/ui/ui_map_panel.cpp:207	0xFF888888	抽出ノイズ	ARGB 色定数 0xFF888888
+rust/crates/vm-handlers/src/lib.rs:55	0x5016D0	コーパス未収載	0x5016D0 は .text 実命令（sub esp,8）だが claims target 未収載
+app/src/main/cpp/engine/renderer.cpp:5497	0xFF7A7A7A	抽出ノイズ	ARGB 色定数 0xFF7A7A7A
+app/src/main/cpp/save_system/save_manager.cpp:448	0x504C5952	抽出ノイズ	save marker 4CC 定数 (0x504C5952)
+app/src/main/cpp/system/scene_time_throttle.h:59	0x50E9D0	コーパス未収載	0x50E9D0 は .text 実命令（push ecx）だが claims target 未収載
+rust/crates/vm-handlers/src/lib.rs:63	0x507320	コーパス未収載	0x507320 は .text 関数入口（push -1; SEH）だが claims target 未収載
+app/src/main/cpp/system/settings_manager.h:41	0x62AE3C	コーパス未収載	0x62AE3C は .text 実命令（cmp byte ptr [0xB13208],0）だが claims target 未収載
+app/src/main/cpp/include/stb_image.h:6137	0x38425053	抽出ノイズ	PSD magic 4CC "8BPS" 定数
+rust/crates/vm-handlers/src/lib.rs:82	0x511720	コーパス未収載	0x511720 は .text 実命令（sub esp,8）だが claims target 未収載
+app/src/main/cpp/assets/dds_loader.h:23	0x42475852	抽出ノイズ	FOURCC_RXGB の 4 文字リテラル定数
+app/src/main/cpp/character/face_gen_data.h:38	0x52494148	抽出ノイズ	TAG_HAIR の 4 文字タグ定数
+app/src/main/cpp/system/blend_settings.cpp:116	0x3D8F5C29	抽出ノイズ	float 0.07 のビット表現 0x3D8F5C29
+app/src/main/cpp/game/crime_reputation_system.cpp:47	0x0001BD70	抽出ノイズ	FormID 0x0001BD70 を addr 抽出したノイズ（DarkBrotherhood）
+
+## 4. refuted 一致 1 件の 1:1 対照（v1001_refuted_detail.md）
+v423-004	v423	target=0xC	code_rows=0
+v435-014	v435	target=00407AE0	code_rows=0
+v444-005	v444	target=0056ad60	code_rows=1
+  CODE app/src/main/cpp/game/condition_system.h:7 target=0x56AD60 scope=info
+v891-009	v891	target=0x578144	code_rows=0
+v972-003	v972	target=0x57815a	code_rows=0
+v980-009	v980	target=0x108	code_rows=0
+v984-005	v984	target=0x11d	code_rows=0
+v984-006	v984	target=0x655009	code_rows=0
+P1 detail (v1001_refuted_detail.md v954-024773):
+## v954-024773（`v444_case_index_ruling.md:18`・分類: 矛盾）
+
+- 主張: `FUN_0056a3b0` に `FF/4` jump table は無く switch は cmp/jcc linear chain 形式である。`0x56A464` への direct branch は 0 件で fall-through、case index は未確定。
+- 対象命令: `FUN_0056a3b0` に `FF/4` jump table が無いこと、および `0x56A464` への direct branch 0 件。
+- 反証命令: `0x56A3B4 cmp eax,0x5`、`0x56A3B9 ff 24 85 38 a4 56 00`（`jmp DWORD PTR [eax*4+0x56a438]`、6 cases）。
+- 差分: switch 実装形式の記載が誤り（linear chain ではなく `FF/4` jump table が実在、6 cases）。v445 の撤回が正しい。
+- 現行実装の該当有無: 実装あり・アドレス依存なし。`app/src/main/cpp/game/condition_system.cpp:1-3,33-66` が `FUN_0056a3b0 @ 0x56A3B0` の literal port で、`switch (op)` に case 0..5 を持つ（`app/src/main/cpp/game/condition_system.h:6,64`、`app/src/main/cpp/tests/condition_tests.h:5` も参照）。一方 `grep -rn -i -E "56A464|56A3B4|56A3B9|56A438" ...` はヒット 0 で、`0x56A3B0` は上記コメントのみ。実装は 6 cases の振る舞いを満たし、jump table アドレスには依存しない。
+code row:
+     1	// Condition (CTDA) system — faithful port of the shipping engine's condition evaluator.
+     2	//
+     3	// RE basis (docs/RE_EXE_REPORT.md section 58.1, evidence docs/Oblivion_decompiled.c):
+     4	//   FUN_0056a510 @ 0x56A510  condition-list evaluator (AND/OR grouping, skip semantics)
+     5	//   FUN_0056ac50 @ 0x56AC50  single-condition evaluator (swap, needs-ref, global compare)
+     6	//   FUN_0056a3b0 @ 0x56A3B0  float comparison switch
+     7	//   FUN_0056ad60 @ 0x56AD60  serialization (in-memory 0x18 item; on-disk CTDA record 0x14)
+     8	//   Function table base 0x00B0C8C0, stride 0x28; cond-capable rows extracted to
+     9	//   tmp/re/s58_condfunctions_compact.txt and embedded below as kCondFunctions.
+    10	//
+    11	// The same evaluator chain is shared by AI packages and DIAL/INFO topic selection.
+    12	#ifndef OBLIVION_GAME_CONDITION_SYSTEM_H
+判定: 実装は 6 cases の switch（condition_system.cpp:1-3,33-66）で refuted 側の『linear chain ではない』証拠（jump table 6 cases）と整合し、condition_system.h:7 は FUN_0056ad60 を説明するコメントのみ。アドレス依存なし・コメントのみ（allowlist 対象、実装依存なし）。
+
+## 5. unverifiable（hypothesis かつ target != '-'）件数
+unverifiable_rows= 1351 by_scope= {'info': 1240, 'gate': 111} unique_targets= 461 unique_claim_uids= 430
+
+## 6. allowlist（scripts/data/code_ref_allowlist.txt）
+# E code_ref_audit allowlist: <target><TAB><reason>  (reason required)
+# 裁定21: refuted 一致 1 件はコメント行のみで実装依存なし。
+0x56AD60	コメントのみ・実装依存なし
+
+## 7. 陰性対照（実測）
+$ (allowlist から 0x56AD60 行を削除した複製で実行)
+exit=1
+CODE REF AUDIT: FAIL
+audit rows=31894 gate_total=298 gate_unmatched=158 (53.02%) addr_code_total=1772 addr_code_unmatched=730 (41.20%)
+status_by_scope={'info': {'unmatched': 30055, 'hypothesis': 1240, 'confirmed': 300, 'refuted': 1}, 'gate': {'hypothesis': 111, 'confirmed': 29, 'unmatched': 158}} unverifiable_rows=1351 refuted_rows=1 refuted_unallowed=1
+refuted: app/src/main/cpp/game/condition_system.h:7 target=0x56AD60 claim_uid=v444-005 scope=info
+$ (claims.tsv の v177-063 status を hypothesis -> refuted に変えた複製で実行; --skip-file-checks)
+exit=1
+refuted: app/src/main/cpp/engine/bsx_flags.h:23 target=0x00000001 claim_uid=v177-063 scope=gate
+refuted: app/src/main/cpp/game/condition_system.h:7 target=0x56AD60 claim_uid=v444-005 scope=info
+refuted: app/src/main/cpp/game/crime_reputation_system.cpp:36 target=0x00001 claim_uid=v177-063 scope=info
+refuted: app/src/main/cpp/tests/esm_integrity_tests.cpp:130 target=0x00000001 claim_uid=v177-063 scope=info
+
+## 8. 常設テスト組み込み（tools/host_tests/run_host_tests.sh）
+505:python3 scripts/gen_data_tsv.py --check
+506:python3 scripts/gen_value_tables.py --check
+510:python3 scripts/test_code_ref_audit.py
+bash -n: OK
