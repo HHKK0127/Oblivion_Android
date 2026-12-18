@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Positive and negative controls for scripts/gen_data_tsv.py."""
+"""Positive and negative controls for scripts/gen_value_tables.py."""
 from __future__ import annotations
 import importlib.util, os, shutil, tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location("gen_data_tsv", ROOT / "scripts/gen_data_tsv.py")
+spec = importlib.util.spec_from_file_location("gen_value_tables", ROOT / "scripts/gen_value_tables.py")
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 

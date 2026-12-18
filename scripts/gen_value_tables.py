@@ -249,7 +249,7 @@ def main(argv=None) -> int:
     try:
         out = generate()
     except DataError as e:
-        print(f"gen_data_tsv: ERROR: {e}", file=sys.stderr)
+        print(f"gen_value_tables: ERROR: {e}", file=sys.stderr)
         return 2
     if args.out is not None:
         dest = args.out
@@ -264,9 +264,9 @@ def main(argv=None) -> int:
             if not p.is_file() or p.read_bytes() != data:
                 bad.append(name)
         if bad:
-            print("gen_data_tsv: CHECK FAILED: " + ", ".join(bad), file=sys.stderr)
+            print("gen_value_tables: CHECK FAILED: " + ", ".join(bad), file=sys.stderr)
             return 2
-        print(f"gen_data_tsv: CHECK OK ({dest}, {len(out)} files, {sum(len(v) for v in out.values())} bytes)")
+        print(f"gen_value_tables: CHECK OK ({dest}, {len(out)} files, {sum(len(v) for v in out.values())} bytes)")
         return 0
     dest.mkdir(parents=True, exist_ok=True)
     for name, data in out.items():
