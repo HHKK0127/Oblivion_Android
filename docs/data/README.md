@@ -68,7 +68,7 @@
 
 ### nif_blocks.tsv の扱い
 
-- `tmp/re/v969_nif_block_census.tsv` と完全同一バイト（9 列 121 行）。元ファイルは corpus の `v969` front-matter evidence 参照を壊さないため残す。
+- `tmp/re/v969_nif_block_census.tsv` と完全同一バイト（9 列 121 行）。**`v969` の正本は `tmp/re/v969_nif_block_census.tsv`、`docs/data/nif_blocks.tsv` は写し（コピー）**。二重管理だが、前者は corpus の証跡（v969 front-matter evidence 参照）、後者は `docs/data/` の供給表という役割の違いがあり、元ファイルは消さない。
 
 ### formids.tsv の補足
 
