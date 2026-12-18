@@ -1,0 +1,17 @@
+Deleted 0 rows
+wm=Physical size: 1200x1920
+hide=null
+rot=0
+timeout=60000
+stayon=15
+lmkd         19341     1   10839860   4148 do_epoll_wait       0 S lmkd
+app_stopped
+com.google.android.gms=enabled
+com.android.vending=enabled
+com.google.android.googlequicksearchbox=enabled
+com.google.android.apps.wellbeing=enabled
+com.google.android.setupwizard=enabled
+jp.snowlife01.android.rotationcontrolpro=enabled
+com.android.launcher3=enabled
+com.android.inputmethod.latin=enabled
+bitpit.launcher=enabled

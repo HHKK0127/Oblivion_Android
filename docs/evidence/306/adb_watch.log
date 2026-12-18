@@ -24,3 +24,6 @@ retry14 (ruling 14): STOP at startup ANR PID 9285 14:38:40.657 am_anr FocusEvent
 
 === update 2026-12-18T15:48:35+09:00 ===
 retry17 (ruling 17): round1 native->640x360->native completed (PID 10644 same; ANR=0; 0x501=0; GLerror=0; Fatal=0; readbook/closebook at both). Round2 wm size 640x360: allowed-window ANR 15:42:45.826 FocusEvent 5000ms; main stack captured (GLThread.onWindowResize wait); am_kill user request after error 15:42:48.987; PID 10644 died 15:42:52.152 -> STOP (PID change). Device restored (wm reset, hide_error_dialogs deleted, timeout 60000, user_rotation 0, 9 packages enabled, lmkd running, app stopped).
+
+=== update 2026-12-18T16:26:11+09:00 ===
+retry18 (ruling 18): rounds 2-3 completed in new process PID 14626 with hide_error_dialogs unset. No ANR/0x501/GL error/Fatal/PID change across all logs. Activity recreations: round2=4, round3=5 (wm size reset/rotation/recovery). after3_native.png/after3_book_native.png captured 1920x1200; same-process baseline book paper diff=0.000%/0.000%, native NPC region diff=6.196/13.998% (NPC walk). Device restored.

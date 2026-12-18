@@ -1,0 +1,97 @@
+### round3_up.log
+12-18 16:14:44.106 I/WindowManager( 1206): Override config changes=20000d80 {1.0 ?mcc0mnc [ja] ldltr sw800dp w800dp h1280dp 240dpi xlrg compactNeeded port night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1200, 1920) mAppBounds=Rect(0, 0 - 1200, 1920) mMaxBounds=Rect(0, 0 - 1200, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.502 fontWeightAdjustment=0} for displayId=0
+12-18 16:14:44.344 I/MainActivity(14626): onDestroy - cleaning up audio
+12-18 16:14:44.627 I/MainActivity(14626): === onCreate called ===
+12-18 16:14:44.951 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:14:44.951 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:14:51.676 D/Audio3D (14626): Listener position set: (0.00, 1.70, 0.00)
+12-18 16:14:51.712 D/Renderer(14626): LauncherScreen created (Oblivion Authentic Launcher)
+12-18 16:14:51.712 I/Renderer(14626): LauncherScreen initialized
+12-18 16:14:51.712 I/Renderer(14626): LauncherScreen initialized
+12-18 16:14:51.763 I/RetroFilter(14626): ===== RetroFilter::initialize(1200, 750) =====
+12-18 16:14:52.451 I/GameRenderer(14626): === onSurfaceChanged: 1200x750 ===
+12-18 16:14:56.520 D/LoadingScreen(14626): LoadingScreen shown: Loading game data...
+12-18 16:15:23.672 D/LoadingScreen(14626): LoadingScreen hidden
+12-18 16:15:24.349 I/WindowManager( 1206): Display id=0 rotation changed to 1 from 0, lastOrientation=-1 userRotationMode=1 userRotation=1 lastSensorRotation=1
+12-18 16:15:24.431 I/WindowManager( 1206): Override config changes=20000480 {1.0 ?mcc0mnc [ja] ldltr sw800dp w1280dp h800dp 240dpi xlrg compactNeeded land night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1200) mAppBounds=Rect(0, 0 - 1920, 1200) mMaxBounds=Rect(0, 0 - 1920, 1200) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.519 fontWeightAdjustment=0} for displayId=0
+12-18 16:15:24.726 I/MainActivity(14626): onDestroy - cleaning up audio
+12-18 16:15:24.911 I/MainActivity(14626): === onCreate called ===
+12-18 16:15:25.295 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:15:25.295 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:15:26.629 I/WindowManager( 1206): Display id=0 rotation changed to 0 from 1, lastOrientation=-1 userRotationMode=1 userRotation=0 lastSensorRotation=1
+12-18 16:15:26.649 I/WindowManager( 1206): Override config changes=20000480 {1.0 ?mcc0mnc [ja] ldltr sw800dp w800dp h1280dp 240dpi xlrg compactNeeded port night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1200, 1920) mAppBounds=Rect(0, 0 - 1200, 1920) mMaxBounds=Rect(0, 0 - 1200, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.536 fontWeightAdjustment=0} for displayId=0
+12-18 16:15:31.783 D/Audio3D (14626): Listener position set: (0.00, 1.70, 0.00)
+12-18 16:15:31.816 D/Renderer(14626): LauncherScreen created (Oblivion Authentic Launcher)
+12-18 16:15:31.816 I/Renderer(14626): LauncherScreen initialized
+12-18 16:15:31.816 I/Renderer(14626): LauncherScreen initialized
+12-18 16:15:31.857 I/RetroFilter(14626): ===== RetroFilter::initialize(1920, 1200) =====
+12-18 16:15:32.589 I/GameRenderer(14626): === onSurfaceChanged: 1920x1200 ===
+12-18 16:15:32.607 I/MainActivity(14626): onDestroy - cleaning up audio
+12-18 16:15:32.661 I/MainActivity(14626): === onCreate called ===
+12-18 16:15:32.773 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:15:32.773 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:15:35.561 D/Audio3D (14626): Listener position set: (0.00, 1.70, 0.00)
+12-18 16:15:35.569 D/Renderer(14626): LauncherScreen created (Oblivion Authentic Launcher)
+12-18 16:15:35.569 I/Renderer(14626): LauncherScreen initialized
+12-18 16:15:35.569 I/Renderer(14626): LauncherScreen initialized
+12-18 16:15:35.628 I/RetroFilter(14626): ===== RetroFilter::initialize(1200, 750) =====
+12-18 16:15:36.692 I/GameRenderer(14626): === onSurfaceChanged: 1200x750 ===
+12-18 16:15:40.611 D/LoadingScreen(14626): LoadingScreen shown: Loading game data...
+12-18 16:16:07.742 D/LoadingScreen(14626): LoadingScreen hidden
+12-18 16:16:38.191 I/ConsoleInputBridge(14626): Debug console opened
+12-18 16:16:41.377 I/ConsoleInputBridge(14626): Console command: settime 12
+12-18 16:16:41.377 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: settime 12
+12-18 16:16:42.509 I/ConsoleInputBridge(14626): Console command: show1stperson
+12-18 16:16:42.509 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: show1stperson
+12-18 16:16:43.779 I/ConsoleInputBridge(14626): Console command: teleportcell 10 2
+12-18 16:16:43.779 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: teleportcell 10 2
+12-18 16:16:43.785 I/Renderer(14626): Teleported to cell (10, 2)
+12-18 16:16:45.046 I/ConsoleInputBridge(14626): Console command: moverel 148 616
+12-18 16:16:45.046 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: moverel 148 616
+12-18 16:16:46.262 I/ConsoleInputBridge(14626): Console command: readbook 0x00002DAB
+12-18 16:16:46.262 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: readbook 0x00002DAB
+12-18 16:16:46.272 I/Renderer(14626): Book opened: 0x00002DAB 'Draconis Gift List' (3327 chars)
+12-18 16:16:49.448 I/ConsoleInputBridge(14626): Debug console closed
+### finalize.log
+12-18 16:20:52.854 I/WindowManager( 1206): Display id=0 rotation changed to 1 from 0, lastOrientation=-1 userRotationMode=1 userRotation=1 lastSensorRotation=1
+12-18 16:20:52.913 I/WindowManager( 1206): Override config changes=20000480 {1.0 ?mcc0mnc [ja] ldltr sw800dp w1280dp h800dp 240dpi xlrg compactNeeded land night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1200) mAppBounds=Rect(0, 0 - 1920, 1200) mMaxBounds=Rect(0, 0 - 1920, 1200) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.553 fontWeightAdjustment=0} for displayId=0
+12-18 16:20:53.121 I/MainActivity(14626): onDestroy - cleaning up audio
+12-18 16:20:53.212 I/MainActivity(14626): === onCreate called ===
+12-18 16:20:53.422 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:20:53.422 I/RetroFilter(14626): RetroFilter cleanup complete
+12-18 16:21:00.064 D/Audio3D (14626): Listener position set: (0.00, 1.70, 0.00)
+12-18 16:21:00.097 D/Renderer(14626): LauncherScreen created (Oblivion Authentic Launcher)
+12-18 16:21:00.097 I/Renderer(14626): LauncherScreen initialized
+12-18 16:21:00.097 I/Renderer(14626): LauncherScreen initialized
+12-18 16:21:00.139 I/RetroFilter(14626): ===== RetroFilter::initialize(1920, 1200) =====
+12-18 16:21:00.862 I/GameRenderer(14626): === onSurfaceChanged: 1920x1200 ===
+12-18 16:21:04.891 D/LoadingScreen(14626): LoadingScreen shown: Loading game data...
+12-18 16:21:31.998 D/LoadingScreen(14626): LoadingScreen hidden
+12-18 16:21:34.052 I/Renderer(14626): Launcher: Play selected
+12-18 16:21:34.066 D/Audio3D (14626): Listener position set: (2048.00, 3144.00, 2048.00)
+12-18 16:21:35.861 I/Renderer(14626): Title screen active (frame 600), titleStarted=0
+12-18 16:21:36.236 I/TitleScreen(14626): Menu selection: New Game
+12-18 16:21:41.678 I/Renderer(14626): startGame() called - skipping launcher and title screen
+12-18 16:21:41.711 I/Renderer(14626): MessageMenu: option 0 selected
+12-18 16:21:43.826 I/Renderer(14626): MessageMenu: option 0 selected
+12-18 16:21:50.269 I/ConsoleInputBridge(14626): Debug console opened
+12-18 16:21:53.504 I/ConsoleInputBridge(14626): Console command: settime 12
+12-18 16:21:53.504 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: settime 12
+12-18 16:21:54.666 I/ConsoleInputBridge(14626): Console command: show1stperson
+12-18 16:21:54.666 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: show1stperson
+12-18 16:21:55.969 I/ConsoleInputBridge(14626): Console command: teleportcell 10 2
+12-18 16:21:55.969 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: teleportcell 10 2
+12-18 16:21:55.972 I/Renderer(14626): Teleported to cell (10, 2)
+12-18 16:21:56.119 D/Audio3D (14626): Listener position set: (43008.00, 0.00, 10240.00)
+12-18 16:21:56.141 D/Audio3D (14626): Listener position set: (43008.00, 4296.00, 10240.00)
+12-18 16:21:57.424 I/ConsoleInputBridge(14626): Console command: moverel 148 616
+12-18 16:21:57.424 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: moverel 148 616
+12-18 16:21:57.464 D/Audio3D (14626): Listener position set: (43156.00, 4296.00, 10856.00)
+12-18 16:21:58.708 I/ConsoleInputBridge(14626): Console command: readbook 0x00002DAB
+12-18 16:21:58.708 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: readbook 0x00002DAB
+12-18 16:21:58.717 I/Renderer(14626): Book opened: 0x00002DAB 'Draconis Gift List' (3327 chars)
+12-18 16:22:01.930 I/ConsoleInputBridge(14626): Debug console closed
+12-18 16:22:10.292 I/ConsoleInputBridge(14626): Debug console opened
+12-18 16:22:13.546 I/ConsoleInputBridge(14626): Console command: closebook
+12-18 16:22:13.547 I/JNI_Bridge(14626): nativeExecuteConsoleCommand: closebook
+12-18 16:22:14.803 I/ConsoleInputBridge(14626): Debug console closed

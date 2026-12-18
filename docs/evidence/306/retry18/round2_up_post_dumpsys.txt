@@ -1,0 +1,5 @@
+      topResumedActivity=ActivityRecord{93610774 u0 com.android.settings/.FallbackHome t55}
+      * Hist  #0: ActivityRecord{93610774 u0 com.android.settings/.FallbackHome t55}
+        source=ActivityRecord{88312580 u0 com.example.oblivion/.MainActivity t52} SCREEN_ORIENTATION_LANDSCAPE
+        source=ActivityRecord{88312580 u0 com.example.oblivion/.MainActivity t52} SCREEN_ORIENTATION_LANDSCAPE
+        source=ActivityRecord{232461947 u0 com.example.oblivion/.MainActivity t56} SCREEN_ORIENTATION_LANDSCAPE

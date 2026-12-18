@@ -80,3 +80,23 @@
 - **復元（15:46）**: `am force-stop`、`wm size reset`、`settings delete global hide_error_dialogs`（null）、`screen_off_timeout=60000`、`user_rotation=0`、`stay_on_while_plugged_in=15`、9 パッケージ enabled、`lmkd` start、アプリ停止を確認（`retry17/cleanup.txt`）。BSAs は残留。
 - 証跡: `docs/evidence/306/retry17/`（`baseline_native.png`、`baseline_book_native.png`、`round1_*_relevant.log`、`round1_640_npc.png`、`round1_640_book.png`、`round1_up_npc.png`、`round1_up_book.png`、`round2_down_relevant.log`、`round2_down_kill3.txt`、`round2_down_main_stack.txt`、ANR trace、`round2_down_summary.txt`、`cleanup.txt`、dumpsys 各回）。
 - 未実施: 往復 2 の復帰 / 往復 3 / after3_native.png / 画素比較。裁定 17 の 3 往復は未完了。
+
+## 追記 2026-12-18 15:58–16:25 — 裁定 18 再試行（往復 1 は既受入のまま、往復 2〜3 を再実行）
+
+- 既受入の往復 1（retry17、PID 10644）は受入に残した。本再試行は新プロセス **PID 14626**、native 1920x1200、`hide_error_dialogs` 不使用（`settings get global hide_error_dialogs` = null）。
+- 起動〜HUD: PID 14626、ANR=0。native で `baseline_run2_native.png` / `baseline_run2_book.png` を保存（既受入 baseline は `retry17/baseline_native.png` / `baseline_book_native.png`）。
+- **往復 2**:
+  - `wm size 640x360`（16:02:28）: Activity 再生成 1 回（16:02:28.590 onDestroy → 16:02:29.043 onCreate、`RetroFilter::initialize(360, 640)` 16:02:35.660）、PID 14626 同一、ANR=0 / 0x501=0 / GL error=0 / Fatal=0。640x360 で HUD 再入場・5 コマンド・readbook/closebook 実施。
+  - `wm size reset`（16:03:59）: 1200x750 で再生成（`initialize(1200, 750)` 16:04:06.825）→ 縦画面のため `user_rotation 1`（16:04:42）: 1920x1200 で再生成（`initialize(1920, 1200)` 16:04:49.176）。16:04:51.963 に予期せぬ `Exit requested`（直前 16:04:51.746 の `GLSurfaceView touch DOWN at (846.5596, 1001.166)` が Launcher の Exit に該当）。PID 14626 は生存のまま `am start` で再起動し（16:10:14.782 onCreate、`initialize(1920, 1200)` 16:10:34.459）、同一 PID で native HUD 再入場・5 コマンド・readbook/closebook を完了。ANR=0 / 0x501=0 / GL error=0 / Fatal=0。
+- **往復 3**:
+  - `wm size 640x360`（16:13:18）: 再生成 1 回（`initialize(640, 360)` 16:13:26.153）、PID 14626 同一、ANR=0 / 0x501=0 / GL error=0 / Fatal=0。640x360 で HUD 再入場・5 コマンド・readbook/closebook 実施。
+  - `wm size reset`（16:14:44）: 1200x750 再生成 → `user_rotation 1`（16:15:24）で 1920x1200 再生成 → 回転が 0 に戻り 1200x750 再生成（16:15:32）→ 最終 `user_rotation 1`（16:20:53）で 1920x1200 再生成（`initialize(1920, 1200)` 16:21:00.139）。PID 14626 同一、ANR=0 / 0x501=0 / GL error=0 / Fatal=0。
+  - native HUD 再入場・5 コマンド・`readbook`（`Book opened: 0x00002DAB 'Draconis Gift List'`）・`closebook` を実施し、`after3_book_native.png` と `after3_native.png`（いずれも 1920x1200）を撮影。
+- **往復 2〜3 合計**: Activity 再生成 9 回（起動時を除く: 往復2=4回、往復3=5回。`wm size` による 4 回のほか `user_rotation` と復帰再起動を含む）、PID 14626 同一。全生ログ集計で `0x501=0 / GL error=0 / Fatal signal=0 / FATAL EXCEPTION=0 / ANR=0 / am_kill=0 / am_proc_died=0`。ANR 0 件のため Wait ダイアログ・タップ・スタックは発生しなかった。
+- **画素比較**（`retry18/pixel_report.txt`、1920x1200）:
+  - 同プロセス基準 `run2_baseline_book.png` vs `after3_book_native.png`: full `mean_abs_diff=0.105` / `diff>10=0.095%`、paper region `0.000` / `0.000%`（630,000 px 中 0）。
+  - 同プロセス基準 `run2_baseline_native.png` vs `after3_native.png`: full `1.729` / `3.461%`、NPC region `6.196` / `13.998%`（屋外 NPC の NavMesh 歩行による位置差を含む）。
+  - 既受入 `retry17/baseline_book_native.png` vs `after3_book_native.png`: full `20.332` / `43.220%`、paper region `0.490` / `0.623%`。
+  - 既受入 `retry17/baseline_native.png` vs `after3_native.png`: full `2.056` / `3.575%`、NPC region `8.067` / `17.038%`。
+- **証跡**: `docs/evidence/306/retry18/`（`phase0_startup_relevant.log`、`round2_down_relevant.log`、`round2_up_relevant.log`、`round3_down_relevant.log`、`round3_up_finalize_relevant.log`、`baseline_run2_*.png`、`after3_native.png`、`after3_book_native.png`、`pixel_report.txt`、`summary.md`、`finalize_state.txt`、`cleanup.txt`、各 phase summary/dumpsys）。
+- **復元（16:24）**: `am force-stop`、`wm size reset`、`hide_error_dialogs` null、`user_rotation 0`、`screen_off_timeout 60000`、`stay_on_while_plugged_in 15`、9 パッケージ enabled、`lmkd` 起動、アプリ停止を確認。

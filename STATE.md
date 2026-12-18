@@ -2,6 +2,22 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (9) — #306 裁定 18 往復 2〜3 完走・after3 画素比較／C dry-run 6 TSV 生成
+
+- **push / CI**: `453d7995` を push（`origin==HEAD==453d7995`）、`tsumugi sync --apply` は `added=0`（max 313 / count 487）。**Android CI run 831 success / Real-data gates run 370 success**。
+- **#306 裁定 18（往復 1 は retry17 PID 10644 を既受入のまま保持、往復 2〜3 は新プロセス PID 14626）**:
+  - `hide_error_dialogs` は不設定（null）。native 1920x1200 で `run2_baseline_native.png` / `run2_baseline_book.png` を取得。
+  - 往復 2: `wm size 640x360` → Activity 再生成 1（`initialize(360,640)`）、HUD 再入場・5 コマンド・readbook/closebook。`wm size reset` は 1200x750 再生成→`user_rotation 1` で 1920x1200 再生成、途中 16:04:51 に予期せぬ `Exit requested`（画面端の `GLSurfaceView touch` が Launcher Exit に該当）で Activity 終了したが PID 14626 生存・`am start` で同一 PID 再起動し再ナビゲート・コマンド・readbook/closebook 完了。往復 2 の再生成 4 回（down 1 / reset 1 / rotation 1 / recovery 1）。
+  - 往復 3: `wm size 640x360` 再生成 1、`wm size reset` 1200x750 再生成 1 → `user_rotation 1` 1920x1200 再生成 1 → 回転 0 戻り 1200x750 再生成 1 → 最終 `user_rotation 1` 1920x1200 再生成 1（計 5）。native 再ナビゲート・5 コマンド・readbook/closebook 後、`after3_book_native.png` / `after3_native.png`（1920x1200）取得。
+  - 往復 2〜3 合計: Activity 再生成 9 回、PID 14626 同一。全生ログ集計で **0x501=0 / GL error=0 / Fatal signal=0 / FATAL EXCEPTION=0 / ANR=0 / am_kill=0 / am_proc_died=0**。ANR 0 のため Wait ダイアログ/タップ/スタックなし。
+  - 画素比較（`retry18/pixel_report.txt`）: 同プロセス baseline vs after3 は book paper `mean_abs_diff=0.000 / diff>10=0.000%`（630,000 px 中 0）、book full `0.105 / 0.095%`、native full `1.729 / 3.461%`、NPC region `6.196 / 13.998%`（屋外 NPC の NavMesh 歩行による位置差）。既受入 retry17 baseline 比較は book paper `0.490 / 0.623%`、native full `2.056 / 3.575%`。
+  - 端末復元: `am force-stop`、`wm size reset`、`hide_error_dialogs` null、`user_rotation 0`、`screen_off_timeout 60000`、`stay_on_while_plugged_in 15`、9 パッケージ enabled、`lmkd` 起動、アプリ停止。証跡 `docs/evidence/306/retry18/`、`real_gpu_report.txt` 追記。
+- **C dry-run（§2a 生成器、`--dry-run` まで）**:
+  - `scripts/gen_data_tsv.py` を追加（`--out` / `--dry-run` / `--check`、出力 6 TSV、LF/UTF-8、20MB 上限）。`tmp/re/_data_dry/` に dry-run 出力（`docs/data` 未作成、正典未変更）。
+  - 行数: `biped_slots.tsv` 16 / `attach_slots.tsv` 16 / `anim_groups.tsv` 43 / `facegen_sliders.tsv` 90（shape 55 + tone 29 + non_morph 6）/ `user_traits.tsv` 10 / `gmst_names.tsv` 2304、合計 **2,479 データ行、251,024 bytes**（上限 20,971,520 bytes）。
+  - `scripts/test_gen_data_tsv.py`: 正例（決定性・行数・上限）PASS、陰性対照 3 種（欠落ソース / 行数不一致 / 20MB 上限超過）ALL PASS。`--check --out tmp/re/_data_dry` OK、再実行同一 sha256。証跡 `docs/evidence/308/c_data_dry.log`。
+  - **未 commit / 未 push**: C の scripts・証跡、#306 retry18 証跡・STATE は本節記録後に commit（push 承認待ち）。
+
 ## 2026-12-18 (8) — 裁定 15 push / CI 緑・#306 裁定 17 再試行 STOP（往復 2 で ANR→PID 消滅）
 
 - **push / CI**: `fd0d156a`（B 第3パス）と `d650f85b`（STATE・#306 証跡）を push。`origin==HEAD==d650f85b`、`tsumugi sync --apply` は `added=0`（max 313 / count 486）。**Android CI run 830 success / Real-data gates run 369 success**。B 第3パスの追加 2 変換（比較キーの直線引用符除去、v306 の埋め込み TSV 継続行切り離し）は裁定どおり保存 text 不変・残差同一ファイル限定で追認済み。

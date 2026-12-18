@@ -1,0 +1,7 @@
+pre_pid=14626
+post_pid=14626
+disp=    init=1200x1920 240dpi mMinSizeOfResizeableTaskDp=220 cur=1920x1200 app=1920x1200 rng=1200x1200-1920x1920
+
+rot=1
+
+time=2026-12-18 16:22:20

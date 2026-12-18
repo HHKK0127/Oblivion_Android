@@ -1,0 +1,9 @@
+{
+ "phase": "round2_down",
+ "label": "round2_down",
+ "pid_pre": "14626",
+ "anr_events": [],
+ "kills": [],
+ "stop_reasons": [],
+ "stop": false
+}

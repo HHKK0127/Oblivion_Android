@@ -1,0 +1,19 @@
+# 再生成 3 往復前後の画素比較（実機 G0011K0602760BPN、1920x1200 native、debug APK 14626）
+# 比較方法: PNG を自前デコードし RGB の絶対差を集計（mean_abs_diff は 1 チャネル平均、diff>10 は RGB 合計差>10 の画素数）
+
+baseline_native.png (retry17) vs after3_native.png
+  full: mean_abs_diff=2.056 pixels_diff>10=3.575% (82367/2304000)
+  NPC region (220,350)-(760,820): mean_abs_diff=8.067 pixels_diff>10=17.038% (43242/253800)
+
+baseline_book_native.png (retry17) vs after3_book_native.png
+  full: mean_abs_diff=20.332 pixels_diff>10=43.220% (995786/2304000)
+  paper region (500,150)-(1400,850): mean_abs_diff=0.490 pixels_diff>10=0.623% (3923/630000)
+
+run2_baseline_native.png (retry18) vs after3_native.png
+  full: mean_abs_diff=1.729 pixels_diff>10=3.461% (79751/2304000)
+  NPC region (220,350)-(760,820): mean_abs_diff=6.196 pixels_diff>10=13.998% (35528/253800)
+
+run2_baseline_book.png (retry18) vs after3_book_native.png
+  full: mean_abs_diff=0.105 pixels_diff>10=0.095% (2187/2304000)
+  paper region (500,150)-(1400,850): mean_abs_diff=0.000 pixels_diff>10=0.000% (0/630000)
+

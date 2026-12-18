@@ -1,0 +1,5 @@
+Physical size: 1200x1920
+null
+1
+2147483647
+lmkd_stopped

@@ -17,3 +17,5 @@
 
 
 2026-12-18 追記（裁定 17）: 改訂版の再試行は往復 1（native 1920x1200 → 640x360 → native、PID 10644 同一、ANR=0、0x501=0）を完了後、往復 2 の `wm size 640x360` で入力ディスパッチ ANR（15:42:45.826、`Waited 5000ms for FocusEvent`）→ `am_kill ... user request after error`（15:42:48.987）→ PID 10644 終了（15:42:52.152）。停止条件「PID 変化」で停止。端末設定は復元済み。証跡は `retry17/` と `real_gpu_report.txt` 追記。
+
+2026-12-18 追記（裁定 18）: 往復 2〜3 を新プロセス PID 14626 で完了（往復 1 既受入は保持）。`hide_error_dialogs` 不使用、全期間 ANR=0 / 0x501=0 / GL error=0 / Fatal=0、PID 14626 同一、Activity 再生成 9 回（`wm size`・`user_rotation`・復帰再起動を含む）。`after3_native.png` / `after3_book_native.png` と画素比較 `retry18/pixel_report.txt` を保存し、端末復元済み。詳細 `retry18/summary.md`。

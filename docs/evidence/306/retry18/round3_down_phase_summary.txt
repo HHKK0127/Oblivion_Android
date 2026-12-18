@@ -1,0 +1,30 @@
+{
+ "label": "round3_down",
+ "cmd": "wm size 640x360",
+ "W": 640,
+ "H": 360,
+ "pre_pid": "14626",
+ "post_pid": "14626",
+ "pid_same": true,
+ "anr_events": [],
+ "kills": [],
+ "stop_reasons": [],
+ "counts": {
+  "0x501": 0,
+  "GL error": 0,
+  "GL Error": 0,
+  "Fatal signal": 0,
+  "FATAL EXCEPTION": 0,
+  "am_anr": 0,
+  "ANR in Window": 0,
+  "ANR in com.example.oblivion": 0,
+  "am_kill": 0,
+  "RetroFilter::initialize": 1,
+  "onDestroy": 1,
+  "onCreate called": 1,
+  "LoadingScreen hidden": 1,
+  "Console command": 6,
+  "Book opened": 1
+ },
+ "time": "2026-12-18 16:14:35"
+}

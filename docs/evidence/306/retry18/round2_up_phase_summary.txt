@@ -1,0 +1,30 @@
+{
+ "label": "round2_up",
+ "cmd": "wm size reset",
+ "W": 1920,
+ "H": 1200,
+ "pre_pid": "14626",
+ "post_pid": "14626",
+ "pid_same": true,
+ "anr_events": [],
+ "kills": [],
+ "stop_reasons": [],
+ "counts": {
+  "0x501": 0,
+  "GL error": 0,
+  "GL Error": 0,
+  "Fatal signal": 0,
+  "FATAL EXCEPTION": 0,
+  "am_anr": 0,
+  "ANR in Window": 0,
+  "ANR in com.example.oblivion": 0,
+  "am_kill": 0,
+  "RetroFilter::initialize": 2,
+  "onDestroy": 3,
+  "onCreate called": 2,
+  "LoadingScreen hidden": 1,
+  "Console command": 0,
+  "Book opened": 0
+ },
+ "time": "2026-12-18 16:06:46"
+}
