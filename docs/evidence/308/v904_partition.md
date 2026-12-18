@@ -55,3 +55,7 @@ target    child  reason
 - 無作為抽出 2 子（seed=20261218）: `v978`（追記5+6、targets 9 件・evidence `v954_claim_audit.tsv`）と `v972`（R1、targets 11 件・evidence `部分確定, v954_claim_audit.tsv`）を目視。いずれも単体で target と根拠が成立し、分割位置の作り直しは不要。
 - `docs/evidence/308/v904_precheck.log`: `python3 scripts/precheck.py` → `precheck: OK (1 warning(s))` EXIT=0（WARN は他レーン `renderer.cpp` のみ）。
 - 停止条件: 子 12 件超なし（8 件）、targets/evidence 空なし、H2 1 つ以下ではない、refuted 索引行数一致、precheck 0。
+
+## 追記（裁定 9 併合 2026-12-18）
+
+- 8 子 → 7 子。8 主張未満の `v973`(4) を直前の兄弟 `v972` に併合（`v973` は台帳 state: void / alias_of: v972、ファイル削除）。`v972` は 15 主張。子 12 上限内。詳細は `ruling9_merge_partition.md`。

@@ -6,7 +6,7 @@ kind: hub
 targets: 0x6D42D0, 0xA7A624, 0x21C, 0x6D4300, 0x712A90, 0x21818285, 0x220, 0x589B70, 0x5A3460, 0x5A3520, 0x5A3540, 0x6CB990
 evidence: 確定
 split: done
-children: [v998, v999]
+children: [v998]
 claims: []
 created: 2026-11-10
 
@@ -14,8 +14,7 @@ created: 2026-11-10
 
 ## children
 
-- `v998` — 1. クローズ裁定表（5 件） / 2. main（#45 N5b）への実装向け要約（8 主張 / 19 行）
-- `v999` — 3. 状態（0 主張 / 3 行）
+- `v998` — 1. クローズ裁定表（5 件） / 2. main（#45 N5b）への実装向け要約 / 3. 状態（8 主張 / 22 行）
 
 ## refuted 索引
 

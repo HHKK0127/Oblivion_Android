@@ -1,6 +1,6 @@
 id: v996
-title: 1. 裁定表 / 2. probe 一覧（再現） / 3. 帯遵守の自己宣言
-claim: 1. 裁定表 / 2. probe 一覧（再現） / 3. 帯遵守の自己宣言
+title: 1. 裁定表 / 2. probe 一覧（再現） / 3. 帯遵守の自己宣言 / 4. クロージング
+claim: 1. 裁定表 / 2. probe 一覧（再現） / 3. 帯遵守の自己宣言 / 4. クロージング
 status: hypothesis
 kind: 裁定
 targets: 0x400000, 0x6B6B90, 0x65C620, 0x4FBB60, 0x66BFA0, 0x4FBDB0, 0x531290, 0xB05434, 0x66BB80
@@ -48,3 +48,6 @@ claims:
 
 深: 0x66BB80/0x6ABxxx/0x6AED70 命令窓（head 判定＋12 命令）・0x449xxx cluster 窓・0x4129A0 head・0x9832E6 は呼び形のみ（本体未読）。機械: 全 .text E8/E9/imm32 参照 census・全セクション アラインド dword 参照走査・RTTI COL/TD。未踏宣言: 0x5E06C0 本体・Ni 帯 0x66xxxx 内部・CRT 0x9832E6 本体（低価値）。#121（stop 済・サンプルゲート）/BG 帯（0x57xxxx/0x586-0x5DD/0x676xxx）と非交差。ESM/git/docs 無接触。
 
+## 4. クロージング
+
+ai-todo: #120 note→complete（新規残件なし→**起票要らず**・#82 へ run-time 待記 1 note 統合）。台帳 row325（V325）・bak175・round_verify。STATE (be)。memory 登録。supermemory 滞留分（v345/v346/v348/本件）は復帰時一括追登録。

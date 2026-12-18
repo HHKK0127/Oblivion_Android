@@ -67,3 +67,7 @@ v349    0                   0                      True
 - `docs/evidence/308/split_remaining7_precheck.log`: `python3 scripts/precheck.py` → `precheck: OK (1 warning(s))` EXIT=0（WARN は他レーン `renderer.cpp` のみ）。
 - corpus ファイル数: 794 + v904 子 8 + 残り 7 件の子 20 = **822**（frontmatter failures 0）。次番号 v1000。
 - 停止条件: 子 12 件超なし（最大 5）、targets/evidence 空なし、H2 無しの hub 化なし、refuted 行数不一致なし、precheck 非ゼロなし。
+
+## 追記（裁定 9 併合 2026-12-18）
+
+- 20 子 → 13 子（v944 5→4: v988→v987、v521 2→1: v990→v989、v779 2→1: v992→v991、v284 3→1: v993/v995→v994、v347 2→1: v997→v996、v349 2→1: v999→v998。v928 4 のまま）。void 7 件は台帳 state: void / alias_of、ファイル削除。全 active 子 claims >= 8。詳細は `ruling9_merge_partition.md`。

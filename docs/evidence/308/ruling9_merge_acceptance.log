@@ -1,0 +1,15 @@
+=== ruling 9 merge acceptance ===
+hub v904_img_rules.md before 8 -> after 7 void ['v973'] void_absent True body_eq True 9542 children_claims [('v972', 15), ('v974', 17), ('v975', 14), ('v976', 13), ('v977', 21), ('v978', 13), ('v979', 11)]
+hub v928_facegen_struct.md before 4 -> after 4 void [] void_absent True body_eq True 30227 children_claims [('v980', 84), ('v981', 10), ('v982', 8), ('v983', 11)]
+hub v944_pack_states.md before 5 -> after 4 void ['v988'] void_absent True body_eq True 53004 children_claims [('v984', 377), ('v985', 23), ('v986', 10), ('v987', 15)]
+hub v521_registry_map_ruling.md before 2 -> after 1 void ['v990'] void_absent True body_eq True 6745 children_claims [('v989', 17)]
+hub v779_bhk_residuals.md before 2 -> after 1 void ['v992'] void_absent True body_eq True 8364 children_claims [('v991', 10)]
+hub v284_v61_headless_relabel.md before 3 -> after 1 void ['v993', 'v995'] void_absent True body_eq True 7874 children_claims [('v994', 9)]
+hub v347_bundle_BB_ruling.md before 2 -> after 1 void ['v997'] void_absent True body_eq True 3811 children_claims [('v996', 9)]
+hub v349_n5b_final_ruling.md before 2 -> after 1 void ['v999'] void_absent True body_eq True 3644 children_claims [('v998', 8)]
+ledger_header ['id', 'filename', 'kind', 'state', 'owner', 'alias_of', 'created'] rows 824
+ledger_void_rows 8 [('v973', 'v972'), ('v988', 'v987'), ('v990', 'v989'), ('v992', 'v991'), ('v993', 'v994'), ('v995', 'v994'), ('v997', 'v996'), ('v999', 'v998')]
+ledger_missing_created 0
+corpus_files 814 fm_failures 0
+next_txt v1000 / x006
+all_ok True

@@ -1,6 +1,6 @@
 id: v998
-title: 1. クローズ裁定表（5 件） / 2. main（#45 N5b）への実装向け要約
-claim: 1. クローズ裁定表（5 件） / 2. main（#45 N5b）への実装向け要約
+title: 1. クローズ裁定表（5 件） / 2. main（#45 N5b）への実装向け要約 / 3. 状態
+claim: 1. クローズ裁定表（5 件） / 2. main（#45 N5b）への実装向け要約 / 3. 状態
 status: hypothesis
 kind: 裁定
 targets: 0xA79634, 0x1C, 0x5A3520, 0x6D4300, 0x18, 0xA7A624, 0xC, 0xB3DCF0
@@ -43,3 +43,6 @@ claims:
 - コントローラ attach フラグ: data+0xC bit0=flag・bit1-2=kind（property flag [ctx+0x3C]&1,>>1&3 から packed・0x6D3B40 で双方向変換）
 - 型名文字列は**静的に無い**（実行時 std::string）。名前言語表が必要な場合、#63 系ダンプに `.data 0xB3DCF0/…` の char* を追加すること（本レーンの #82 note 参照）
 
+## 3. 状態
+
+ai-todo: #121 note→complete・#82 note 追記。台帳 row326（V326）・bak176・round_verify。STATE (bg)。ハンドオフ索引 §7 に要約反映。supermemory 滞留（v345..v349 分）は復帰時一括。
