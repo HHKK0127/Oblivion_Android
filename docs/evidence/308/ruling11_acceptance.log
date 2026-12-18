@@ -1,0 +1,17 @@
+=== ruling 11 collapse acceptance ===
+collapsed v521 hub_kind True children_removed True split none claims 17 child_gone True hub_refuted_rows_before 0 ref_index_removed True body_eq_original True body_bytes 8582
+collapsed v779 hub_kind True children_removed True split none claims 10 child_gone True hub_refuted_rows_before 0 ref_index_removed True body_eq_original True body_bytes 12296
+collapsed v284 hub_kind True children_removed True split none claims 9 child_gone True hub_refuted_rows_before 0 ref_index_removed True body_eq_original True body_bytes 12579
+collapsed v347 hub_kind True children_removed True split none claims 9 child_gone True hub_refuted_rows_before 0 ref_index_removed True body_eq_original True body_bytes 6033
+collapsed v349 hub_kind True children_removed True split none claims 8 child_gone True hub_refuted_rows_before 0 ref_index_removed True body_eq_original True body_bytes 5426
+remaining hub v904_img_rules.md children 7 parent_reverse_ok 7
+remaining hub v928_facegen_struct.md children 4 parent_reverse_ok 4
+remaining hub v944_pack_states.md children 4 parent_reverse_ok 4
+ledger_header ['id', 'filename', 'kind', 'state', 'owner', 'alias_of', 'created'] rows 824 void 13
+ledger void v989 void v521
+ledger void v991 void v779
+ledger void v994 void v284
+ledger void v996 void v347
+ledger void v998 void v349
+corpus_files 809 fm_failures 0
+all_ok True
