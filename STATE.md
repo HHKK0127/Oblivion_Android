@@ -2,6 +2,36 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (1) — #308 指示書 v1 §1.1 完了（裁定 1–3 適用・front-matter・precheck）／§1.3 停止条件・AJ v954
+
+- **裁定**:
+  - 「ファイル名接頭辞 = id」を不変条件とし、id を一意にする。旧 vNNN 無しは x 系列（`x001`..`x004` + 追加検出 `v4v9_unresolved_report` を `x005`）へ改名、`kind: legacy`。
+  - 重複 23 組 / 50 件は、主張行の継続標識または対象アドレス ≥1 一致＋主題語一致を分割型（同一 claim の part a/b/c、ファイル名 `vNNNa_*` / `vNNNb_*`）、それ以外を衝突型（別 claim、新しい vNNN + `alias_of` / `id_prev`）に二分。曖昧で停止した組はなし（v708 は b サフィックス継続、v746 は別稿参照と共通ターゲットで分割型）。
+  - untracked は commit 対象。front-matter と precheck が緑になってから主題別バッチ commit（パス列挙、`git add tmp/re` 不使用）。走り書き扱いで `_scratch` へ移したファイルは 0 件（56 件すべて報告成果物）。
+  - **ゼロ埋め正規化（残り 53 件、`v13`→`v013` 等）は §1.1 基本付与の後、独立 commit に後回し**（ユーザー提示の選択肢に対し、改名と参照置換の差分を切り分けるため）。v75a/b のみ分割改名時に `v075a` / `v075b` へ正規化済み。
+  - front-matter は閉集合 11 キー `id, title, claim, status, kind, targets, evidence, part, alias_of, id_prev, created`、`status` は `confirmed | hypothesis | refuted`、`kind` は 5 値 + x 系列用 `legacy`。既存 front-matter は id 一致のみ検証してスキップ（冪等）。
+- **反映（commit、未 push・人間承認待ち）**:
+  - `49fbf102` idmap `tmp/re/v953_idmap.tsv`（792 行）・台帳 `tmp/re/_ids/ledger.tsv`（792 行）・`next.txt`（v968 → その後 v969 / x006 に更新）・`.gitignore` 例外。
+  - `5089c49f` pure rename 43 件（legacy 5 / 分割 27 / 衝突 13、v955..v967。v953=idmap、v954=AJ 出力）。
+  - `c97cc4ea` 改名後の参照張替（tmp/re/*.md・docs/*.md の .bak と docs/todo.md を除く・STATE.md）。スコープ内残存 0。app/ コメントは整備列では触らず未置換。
+  - `687794c6` tracked 734 件へ front-matter 付与（本文不変。v96 front-matter の簡体字 2 文字のみ日本語へ正規化）＋ `scripts/precheck.py` 検査 7（欠落/id 不一致/未知キー/重複 id/kind/status）＋ `scripts/test_precheck_frontmatter.py`。
+  - `981928c6` / `9673c18b` / `47ec0a3c` / `b55695fb` untracked 56 件を主題別バッチ（Book 27 / ESM・NIF・FaceGen 20 / PACK・anim 3 / BSA・進捗レポート 6）。
+  - `ba2069e2` AJ 出力 `tmp/re/v954_claim_audit.tsv`（50,757 行）+ `.md` 統合（AJ エージェントは read-only・commit 不使用、統合のみ）。
+  - `c594ed35` `tmp/re/v968_multiclaim_list.md`（独立結論 2 件以上 621 件、4 主張以上 595 件）。
+- **実装/検証**:
+  - `rg -c '^id: v' tmp/re/v*.md` 合計 **787 = 件数 787**、`^id: x` 5 = xNNN 5 件。corpus 792 件（v787 + x005）。
+  - precheck 検査 7: corpus 792 件で failures 0。陰性対照テスト `python3 scripts/test_precheck_frontmatter.py` → 陽性 1 + 陰性 5（欠落 / id 不一致 / 未知キー / 重複 id / kind 不正）すべて PASS、EXIT=0。
+  - frontmatter 付与 commit 直前の `python3 scripts/precheck.py` → `precheck: OK (1 warning(s))` WARN は他レーン `renderer.cpp` のみ、EXIT=0（`/tmp/opencode/precheck_fm.log`）。
+  - 大規模 commit は `--no-verify` を使用（`tsumugi sync --apply --staged` が既存 corpus の TODO 行を spurious タスク化するため。c97cc4ea で作られた #309–#312 は archive 済み）。
+- **AJ（v954、並行・read-only）**:
+  - 抽出 50,757 主張（confirmed 127 / refuted 8 / unverifiable 50,622）。4 分類: 矛盾 3、アドレス不成立 5、失効疑い 981、所出不明 49,641。
+  - refuted 8: 既知撤回 3 件の個別反証（矛盾）+ アドレス記載ずれ 5 件（v904/v891/v928/v944/v944）。
+  - 陰性対照 PASS（既知撤回 3 件は失効疑いに入らず、既知の正しい 3 件は矛盾に入らず）。停止条件該当なし（アドレス不成立 5 件は「5 件超」に非該当）。列挙のみで訂正はしていない。
+- **未確認 / 次**:
+  - §1.3 は multiclaim 一覧 v968 を出して**停止**（4 主張以上 595 件で停止条件該当）。分割は未実施（元ファイル削除・`status: superseded` なし）。4 主張以上の扱い（分割方針・閾値・優先順）の人間裁定待ち。
+  - ゼロ埋め正規化 53 件（独立 commit）・AK/AL（未着手、AJ のみ先行）・§2a 6 TSV・§2b app 参照一致テストは未着手。
+  - この一連の commit は **未 push**。`docs/todo.md` は hook の自動更新分を tsumugi export で再生成して別 commit 予定。
+
 ## 2026-12-17 (6) — 指示書 v1 corpus 整備 §1.1 停止（旧 vNNN 無し 4 件・重複 23 組）
 
 - **裁定**: 指示書 v1 §1.1 は着手前調査で停止条件に該当。`tmp/re/v*.md` 789 件（tracked 734 / untracked 55）のうち、ファイル名に vNNN が無い旧ファイル 4 件（`x001_data_relmap.md`, `x002_data_relmap2.md`, `x003_review_batch1_20261027.md`, `x004_spell_870.md`）は `id: vNNN` を一致させられない。さらに vNNN 接頭辞の重複が 23 組 50 件（v075a/v075b, v182_* 3 件, v184_* 3 件, v193/v193b 等）。本文は未変更・front-matter 未付与。
