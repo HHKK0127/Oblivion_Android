@@ -1,0 +1,17 @@
+=== v904 split acceptance ===
+children count 8
+child v972 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v973 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v974 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v975 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v976 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v977 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v978 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+child v979 exists True parent v904 reverse True targets_nonempty True evidence_nonempty True status hypothesis
+all_children_ok True
+refuted_claims_in_children 1 hub_refuted_table_rows 1 child_ids ['v972'] match True
+body_partition_identical True 9542 9542
+random_sample_seed=20261218 [('v978', 'tmp/re/v978_img_rules_addendum5_6.md'), ('v972', 'tmp/re/v972_img_rules_r1.md')]
+SAMPLE v978 | title: 追記5（式の最終裁定: `acc + 0`）— 追記4の `acc + 35 + H` を撤回 / 追記6（Lane 1: 折る側の空行ガードは「有り（実質）」 | targets: 0x20, 0x18, 0x3AA3, 0x5772d7, 0x5772da, 0x577301, 0x577373, 0x57737b, 0x5773c4 | evidence: v954_claim_audit.tsv
+SAMPLE v972 | title: R1 — IMG は 1 行として高さを積む | targets: 0x57834b, 0x57837c, 0x57815a, 0x5783b1, 0x5783d3, 0x5783dd, 0x577943, 0x577946, 0x577840, 0x20, 0x577060 | evidence: 部分確定, v954_claim_audit.tsv
+frontmatter_corpus_files 802 failures 0

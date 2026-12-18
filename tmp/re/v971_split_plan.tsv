@@ -1,7 +1,7 @@
 layer	file	claims	unique_targets	duplicate_targets	planned_children	confirmed	refuted	action	stop
 1	v944_pack_states.md	425	248	177	425	3	2	split_planned	layer1_children_gt10
 1	v928_facegen_struct.md	113	80	33	113	4	1	split_planned	layer1_children_gt10
-1	v904_img_rules.md	104	52	52	104	9	1	split_planned	layer1_children_gt10
+1	v904_img_rules.md	104	52	52	8	9	1	split_done	
 2	v521_registry_map_ruling.md	17	17	0	17	0	0	split_planned	
 2	v779_bhk_residuals.md	10	10	0	10	0	0	split_planned	
 2	v284_v61_headless_relabel.md	9	9	0	9	0	0	split_planned	

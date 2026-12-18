@@ -795,3 +795,11 @@ v97	v097	tmp/re/v97_forwarder_family_map.md	tmp/re/v097_forwarder_family_map.md	
 -	v969	-	tmp/re/v969_nif_block_census.md	reserved				AK NIF ブロック型棚卸し出力（並行レーン）	no
 -	v970	-	tmp/re/v970_sound_paths.md	reserved				AL サウンド系解析出力（並行レーン）	no
 -	v971	-	tmp/re/v971_split_plan.tsv	reserved				§1.3 split_plan (第1/2/3層判定)	no
+-	v972	-	tmp/re/v972_img_rules_r1.md	split_child				裁定8 v904 H2 分割の子	no
+-	v973	-	tmp/re/v973_img_rules_r2_markers_oracle_set.md	split_child				裁定8 v904 H2 分割の子	no
+-	v974	-	tmp/re/v974_img_rules_addendum1.md	split_child				裁定8 v904 H2 分割の子	no
+-	v975	-	tmp/re/v975_img_rules_addendum2.md	split_child				裁定8 v904 H2 分割の子	no
+-	v976	-	tmp/re/v976_img_rules_addendum3.md	split_child				裁定8 v904 H2 分割の子	no
+-	v977	-	tmp/re/v977_img_rules_addendum4.md	split_child				裁定8 v904 H2 分割の子	no
+-	v978	-	tmp/re/v978_img_rules_addendum5_6.md	split_child				裁定8 v904 H2 分割の子	no
+-	v979	-	tmp/re/v979_img_rules_addendum7.md	split_child				裁定8 v904 H2 分割の子	no

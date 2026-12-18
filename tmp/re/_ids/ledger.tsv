@@ -715,7 +715,7 @@ v900	tmp/re/v900_longrun_book_pilot.md	確定	active	corpus
 v901	tmp/re/v901_img_census.md	記録	active	corpus
 v902	tmp/re/v902_depth_census.md	裁定	active	corpus
 v903	tmp/re/v903_pages_baseline_split.md	記録	active	corpus
-v904	tmp/re/v904_img_rules.md	裁定	active	corpus
+v904	tmp/re/v904_img_rules.md	hub	active	corpus
 v905	tmp/re/v905_img_pixels.md	推測	active	corpus
 v906	tmp/re/v906_img_run_y.md	裁定	active	corpus
 v907	tmp/re/v907_img_y_axis.md	推測	active	corpus
@@ -795,3 +795,11 @@ v968	tmp/re/v968_multiclaim_list.md	記録	active	corpus
 v969	tmp/re/v969_nif_block_census.md	記録	active	ak
 v970	tmp/re/v970_sound_paths.md	記録	active	al
 v971	tmp/re/v971_split_plan.tsv	記録	active	infra
+v972	tmp/re/v972_img_rules_r1.md	裁定	active	corpus
+v973	tmp/re/v973_img_rules_r2_markers_oracle_set.md	裁定	active	corpus
+v974	tmp/re/v974_img_rules_addendum1.md	裁定	active	corpus
+v975	tmp/re/v975_img_rules_addendum2.md	裁定	active	corpus
+v976	tmp/re/v976_img_rules_addendum3.md	裁定	active	corpus
+v977	tmp/re/v977_img_rules_addendum4.md	裁定	active	corpus
+v978	tmp/re/v978_img_rules_addendum5_6.md	裁定	active	corpus
+v979	tmp/re/v979_img_rules_addendum7.md	裁定	active	corpus

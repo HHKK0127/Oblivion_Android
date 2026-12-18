@@ -1,0 +1,19 @@
+== test_precheck_frontmatter.py ==
+PASS positive_valid         failures=0 none
+PASS neg_missing            failures=1 ../../../../../tmp/fm_test_7a6p7hh7/neg_missing/v902_nofm.md:1: front-matter 欠落（先頭が id: でない）
+PASS neg_id_mismatch        failures=1 ../../../../../tmp/fm_test_7a6p7hh7/neg_id_mismatch/v903_wrong.md:1: id とファイル名が不一致: id=v999 file=v903_wrong.md
+PASS neg_unknown_key        failures=1 ../../../../../tmp/fm_test_7a6p7hh7/neg_unknown_key/v904_unknown.md:8: 未知キー: foo
+PASS neg_duplicate_id       failures=1 重複 id: v905 (../../../../../tmp/fm_test_7a6p7hh7/neg_duplicate_id/v905_a.md, ../../../../../tmp/fm_test_7a6p7hh7/neg_duplicate_id/v905_b.md)
+PASS neg_kind_invalid       failures=1 ../../../../../tmp/fm_test_7a6p7hh7/neg_kind_invalid/v906_badkind.md:1: kind が既知 7 値以外: unknown
+FRONTMATTER NEGATIVE CONTROLS: ALL PASS
+EXIT=0
+== test_precheck_v2.py ==
+PASS positive_valid           failures=0 none
+PASS positive_hub_child       failures=0 none
+PASS neg_claims_target_missing failures=2 ../../../../../tmp/fm_v2_test_xka4pa7k/neg_claims_target_missing/v903_bad.md:11: claims 要素に target 欠落
+PASS neg_hub_child_missing    failures=1 ../../../../../tmp/fm_v2_test_xka4pa7k/neg_hub_child_missing/v904_hub.md: hub の children が実在しない: v905
+PASS neg_parent_reverse       failures=1 ../../../../../tmp/fm_v2_test_xka4pa7k/neg_parent_reverse/v906_orphan.md: parent 逆参照不一致（parent=v905 の children に v906 なし）
+PASS neg_split_done_nonhub    failures=1 ../../../../../tmp/fm_v2_test_xka4pa7k/neg_split_done_nonhub/v908_bad.md: split と実体の不一致（split=done だが kind=確定）
+PASS neg_hub_split_none       failures=1 ../../../../../tmp/fm_v2_test_xka4pa7k/neg_hub_split_none/v909_hub.md: split と実体の不一致（kind=hub だが split=none）
+V2 NEGATIVE CONTROLS: ALL PASS
+EXIT=0
