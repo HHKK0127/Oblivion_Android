@@ -1,0 +1,114 @@
+# b_reconciliation.log — 指示書 B: v954 claims reconciliation + backfill 計画（read-only）
+# date: 2026-12-18
+# inputs: tmp/re/v954_claim_audit.tsv / tmp/re/v954_claim_audit.md / tmp/re/_ids/ledger.tsv / tmp/re/v953_idmap.tsv / tmp/re/v*.md / tmp/re/x*.md
+# outputs: tmp/re/v1000_claim_reconciliation.tsv / tmp/re/v1000_claim_backfill.tsv / tmp/re/v1000_claim_reconciliation.md
+
+## 1. 実測入力と解決
+v954_claim_audit.tsv: 物理行 50758 = ヘッダ 1 + データ 50757。タブ分割で全データ行 5 列、id v954-000001..v954-050757 の連番（欠落 0）。
+unique file 列: 777 ファイル。777 ファイルすべて tmp/re/ に現存し、direct 解決 50,757 行。
+idmap 解決 0 行 / x 改名解決 0 行 / file_unresolved 0 行。
+ledger state=void: 13 行。v954 解決先・展開先への void ヒット: 0（void_hit=0）。
+hub 展開: 3 件（v904 104 行 -> 7 子、v928 113 行 -> 4 子、v944 425 行 -> 4 子）。展開対象計 642 行。
+collapse 済み 5 件（v521/v779/v284/v347/v349）: 親ファイルを使用（展開なし）。
+target ファイル 789 件（777 - hub 3 + 子 15）。claims 保持ファイル 627 件、claims 総数 36,684 件。
+
+## 2. 照合設定
+text 正規化: claims の YAML/JSON エスケープ解除 + 連続空白の 1 個化 + 前後 trim。
+対応順: 完全一致 -> 先頭 40 文字の前方一致。同一 text は未使用 seq を昇順消費。ファイルをまたぐ同一 text は duplicate にしない。
+一致実測: 完全一致 36672 / 前方一致 0。
+status: v954 md の refuted 8 / confirmed 127、残り hypothesis（unverifiable は hypothesis）。
+
+## 3. 検算
+reason            count
+mapped            36672
+target_missing    14085
+duplicate             0
+malformed             0
+file_unresolved       0
+----------------------
+合計              50757
+未説明                0
+mapped + backfill(target_missing) + duplicate + malformed = 36672 + 14085 + 0 + 0 = 50757 = 実測行数。
+mapped status 内訳: confirmed 125 / refuted 8 / hypothesis 36539（v954 md と不一致 0）。
+duplicate 0: v954 内の同一正規化 text 重複は 20 ファイル 97 行あるが、claims 側にも同数あり未使用 seq 消費で mapped。
+malformed 0: text 空 0 行。
+
+## 4. backfill 計画
+tmp/re/v1000_claim_backfill.tsv: 14,085 行（target_missing 全件）、168 file_id。
+status: confirmed 2 / refuted 0 / hypothesis 14083。
+seq: file_id ごとの既存 claims 最大 seq + 1 から連番（claims なし 162 ファイルは 1 開始）。全 168 file_id で既存 seq と重複 0。
+既存 claims ありファイルへの backfill: 6 ファイル 14 行（v126=1, v192=1, v306=3, v402=7, v504=1, v555=1）。
+claims なしファイル: 162 ファイル 14,071 行。
+target 想定: '-' / target_kind: other（corpus 未変更）。
+
+backfill 上位:
+v005 472 / v773 383 / v242 287 / v050 273 / v157 253 / v133 252 / v017 242 / v888 241 / v051 234 / v038 231
+
+## 5. confirmed 欠落 2 件
+v954-034079  v664_label_color_and_scale.md:40  backfill (v664 seq=9)
+  00582029  d9059800a400   fld dword ptr [0xa40098]   ; = 255.0f
+v954-034089  v664_label_color_and_scale.md:52  backfill (v664 seq=19)
+  - `0xA40098` = `00007f43` = **255.0f**。→ 既定は `red=green=blue=alpha=255.0`（不透明の白）。
+根本原因: v664_label_color_and_scale.md に claims 要素が無い（target_missing）。
+confirmed 127 の解決: mapped 125 + backfill 2。
+
+## 6. corpus 側の未消費 claims 12 件（corpus 未変更）
+v192#18 target=0x38 text 先頭引用符欠落
+v306#106 target=0x4943A0 3 行結合（row 240-242 相当）
+v402#12 target=006c6140 引用符欠落
+v402#13 target=0070fb40 引用符欠落
+v402#14 target=0070fb90 引用符欠落
+v402#15 target=00715910 引用符欠落
+v402#16 target=0xA51C18 引用符欠落
+v402#17 target=0xA51C18 引用符欠落
+v402#18 target=0x38 引用符欠落
+v504#8 target=0xa4 バックスラッシュのエスケープ差
+v555#70 target=0xFA2 引用符のエスケープ差
+v126#79 target=0x434 先頭引用符欠落
+対応する v954 行は target_missing -> backfill に計上済み。
+
+## 7. 陰性対照（実測）
+a) 正規化（YAML エスケープ解除 + 連続空白 1 個化 + trim）を外し、生 YAML text と生 v954 行で照合:
+   mapped 36672 -> 35806（-866）、target_missing 14085 -> 14951（+866）。
+   参考: エスケープ解除は行い空白正規化のみ外した場合: mapped 36672 / target_missing 14085（差 0）。
+   現 corpus の claims は v954 行の空白をそのまま保持しており、差はエスケープ解除に由来する。
+b) 残存 short id: 0 行（v954 file 列に zero_pad 旧名なし）。
+   代用: 1 行 v954-002686 の file を v13_saveinifiles_basetype.md へ書き換えた複製で実測。
+   idmap 使用: file_unresolved 0（v013_saveinifiles_basetype.md へ解決）。
+   idmap 不使用: file_unresolved 1（差 +1）。
+   元の v954 での idmap 不使用: file_unresolved 0。
+c) hub 展開を外す: mapped 36672 -> 36030（-642）、target_missing 14085 -> 14727（+642）。
+   内訳: v904 104 行 / v928 113 行 / v944 425 行がすべて target_missing。
+
+## 8. precheck 緩和とテスト
+scripts/precheck.py: claims 要素 target 欠落検査で target: - を有効化（空文字・欠落は FAIL）。
+scripts/test_precheck_v2.py: positive_dash_target + neg_claims_target_dash_empty を追加。
+$ python3 scripts/test_precheck_v2.py
+PASS positive_valid           failures=0 none
+PASS positive_hub_child       failures=0 none
+PASS positive_dash_target     failures=0 none
+PASS neg_claims_target_missing failures=2 .../v903_bad.md:11: claims 要素に target 欠落
+PASS neg_claims_target_dash_empty failures=2 .../v912_bad.md:11: claims 要素に target 欠落
+PASS neg_hub_child_missing    failures=1 .../v904_hub.md: hub の children が実在しない: v905
+PASS neg_parent_reverse       failures=1 .../v906_orphan.md: parent 逆参照不一致（parent=v905 の children に v906 なし）
+PASS neg_split_done_nonhub    failures=1 .../v908_bad.md: split と実体の不一致（split=done だが kind=確定）
+PASS neg_hub_split_none       failures=1 .../v909_hub.md: split と実体の不一致（kind=hub だが split=none）
+V2 NEGATIVE CONTROLS: ALL PASS
+EXIT=0
+
+$ python3 scripts/test_precheck_frontmatter.py
+FRONTMATTER NEGATIVE CONTROLS: ALL PASS
+EXIT=0
+
+$ python3 scripts/precheck.py tmp/re/v1000_claim_reconciliation.md
+precheck: OK
+EXIT=0
+frontmatter_failures(corpus) = 0（v1000_claim_reconciliation.md を含む）
+
+## 9. 出力と検算
+tmp/re/v1000_claim_reconciliation.tsv: 50758 行（ヘッダ 1 + 50757）、UTF-8 LF、sha256 0e68d68196b8d1ff63ceb913a719da38221a10d4c86172e4bce61141eeeee2de
+tmp/re/v1000_claim_backfill.tsv: 14086 行（ヘッダ 1 + 14085）、UTF-8 LF、sha256 f15e76034a333ed88c4de6a430f6ca6bfa3c393ff6b1dd8414304a98a76c1eaf
+tmp/re/v1000_claim_reconciliation.md: 144 行、sha256 8a3b8f35c1ea6da886296d4c92806e5aea5e461d20eac3b6f6d58c8917768a34
+TSV ヘッダ: row_id,file_raw,file_resolved,line,text_norm,claim_uid_or_reason / file_id,seq,text,status
+reason 集計: mapped=36672, target_missing=14085, duplicate=0, malformed=0, file_unresolved=0、合計=50757、未説明=0。
+seq 連番検証: 全 168 file_id で既存最大 seq+1 から連続、重複 0。

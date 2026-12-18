@@ -14,7 +14,8 @@
   6. レーン    : Panel 所有ファイルと共用 renderer.cpp の変更を WARN（--strict で FAIL）
   7. front-matter: tmp/re/v*.md と旧 x 系列 (xNNN_*) の先頭に閉集合キーの
      front-matter があるか（欠落・id/ファイル名不一致・未知キー・重複 id・
-     kind/status 値）。陰性対照は scripts/test_precheck_frontmatter.py。
+     kind/status 値・claims target。target: - は backfill 用プレースホルダとして有効）。
+     陰性対照は scripts/test_precheck_frontmatter.py。
 
 使い方:
   python scripts/precheck.py                 # 変更ファイルの「追加行」＋構造検査（コミット対象）
@@ -247,7 +248,8 @@ def parse_frontmatter_file(path):
             inner = m.group(1)
             tm = re.search(r"(?:^|,\s*)target:\s*([^,}]*)", inner)
             target = tm.group(1).strip().strip("\"'") if tm else ""
-            if not target:
+            # target: - は v1000 backfill のプレースホルダとして有効（空文字・欠落は FAIL）
+            if target != "-" and not target:
                 fails.append((ln, "claims 要素に target 欠落"))
             sm = re.search(r"(?:^|,\s*)status:\s*([^,}]*)", inner)
             cst = sm.group(1).strip().strip("\"'") if sm else ""

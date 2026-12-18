@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""precheck front-matter v2 検査の陰性対照テスト（5 種 + 陽性対照）。
+"""precheck front-matter v2 検査の陰性対照テスト（6 種 + 陽性対照）。
 
-陰性対照: claims target 欠落 / hub children 不在 / parent 逆参照不一致 /
+陰性対照: claims target 欠落 / claims target が `-` を空文字にした行 /
+hub children 不在 / parent 逆参照不一致 /
 split と実体の不一致 (2 種: 非 hub の split=done, hub の split=none)。
 """
 import os
@@ -64,8 +65,14 @@ def main():
             "v901_hub.md": fm("v901", kind="hub", extra="split: done\nchildren: [v902]\nclaims: []\n"),
             "v902_child.md": fm("v902", extra="split: none\nparent: v901\nclaims: []\n"),
         }, "", expect_fail=False)
+        ok &= run_case(tmp, "positive_dash_target", {
+            "v911_ok.md": fm("v911", extra="split: none\nclaims:\n  - {target: -, status: hypothesis, text: \"backfill\"}\n"),
+        }, "", expect_fail=False)
         ok &= run_case(tmp, "neg_claims_target_missing", {
             "v903_bad.md": fm("v903", extra="split: none\nclaims:\n  - {status: hypothesis, text: \"x\"}\n"),
+        }, "target")
+        ok &= run_case(tmp, "neg_claims_target_dash_empty", {
+            "v912_bad.md": fm("v912", extra="split: none\nclaims:\n  - {target: , status: hypothesis, text: \"backfill\"}\n"),
         }, "target")
         ok &= run_case(tmp, "neg_hub_child_missing", {
             "v904_hub.md": fm("v904", kind="hub", extra="split: done\nchildren: [v905]\nclaims: []\n"),
