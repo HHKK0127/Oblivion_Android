@@ -2,6 +2,22 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (16) — push/CI 837 緑・R1/R2 commit・v1002 追記訂正・tsumugi #298/#295 note
+
+- **push / CI**: `a8265e69`・`e523e26c` を push。`origin/master == e523e26c`、`tsumugi sync --apply` は `added=0`。**Android CI run 837 success（10m 4s）/ Real-data gates run 376 success**。
+- **R1 commit（`a73c482c`、local・未 push）**: `tmp/re/v1004_facegen_residual_ab.md` 単独 commit（159 行、precheck OK）。
+- **R2 commit（`8fe7d738`、local・未 push）**: `tmp/re/v1005_sticky_bits.md` 単独 commit（279 行、precheck OK）。
+- **v1002 追記訂正（`d0836d83`、local・未 push）**: `tmp/re/v1002_facegen_remaining.md` の「複製（`FUN_0052bf20` 末尾）」直下に「`0x52c849..0x52c853` は関数 `0x52c460` 内（slot `+0xb4` 複製）、`0x52bf20` は `0x52c457` で ret するセーブ関数」を追記（本文削除なし）。
+- **tsumugi**: #298（done 維持、version 5）に v1005 確定 note（`archive+0x174`=BSA file_flags 下位 WORD、bit0..8 拡張子表 `0xB04368`、sticky 更新/クリア、DLC BSA の FindFirstFileA 列挙、残差 2 点は未確認）。#295（todo 維持、version 6）に v1004 確定 note（SNAM 再生成 `0x52c870` 静的到達不能、重み配列 per-frame `0x54c090` 経路、部分確定/未確定を明記）。
+- **#304 設計メモ完了（`tmp/re/v1006_304_design.md`、225 行、precheck OK、未 commit・untracked）**:
+  - console コマンド表 131 件に equip/unequip なし。実体は script 関数 `EquipItem` `0x10EE`（handler `0x5162B0`）/ `UnequipItem` `0x10EF`（`0x5164C0`）。
+  - ARMO/CLOT は `0x4691B0` が TESBipedModelForm*（ARMO `+0x64` / CLOT `+0x5c`）を返し、`+4` の BMDT low16 を `0x468FF0` で global biped slot（`0xB06588`、0..15）として読む。装備は `0x5F3140` が slot 0..15 昇順＋process slot 表 `[process+0x4c]` 16 件走査で衝突旧 item を `0x5F2E70` で解除→`0x489C30` で装着。ring bit6/7 は専用枝。RACE type 0x09 は除外。
+  - 装備時に BMDT は書き換えない（書き手 `0x469020` の call は起動時 JailShirt/JailPants/JailShoes の 7 箇所のみ）。描画/付属側 `0x47AA00`/`0x486790` は low16 全 16 ビットを参照し、既知 5 ビット {0x04,0x08,0x10,0x20,0x8000} 以外に 11 ビット（0x0001/0x0002/0x0040/0x0080/0x0100/0x0200/0x0400/0x0800/0x1000/0x2000/0x4000）を列挙。app 描画側は BMDT 非参照。
+  - `renderer.cpp:1203-1210` の stub は equip/unequip とも no-op（id 消費のみ）、`addItem` は旧 `InventoryManager` 宛、`listInventory` は固定文字列。`UIInventoryPanel` は `InventoryGrid` test 4 件のみ・装備操作呼出なし（読み取り専用）、`ItemFactory` の ESM ARMO 996 件は `inventoryGrid` 未移送、`rowsDirty` 更新は `setInventory`/`setPage`/`toggleSort` のみ。
+  - 実機受入提案: ESM 実データ `0x0004967B`（BMDT low16 `0x8004` = slot {2,15}）と `0x00049673`（`0xa000` = {13,15}）を Tail bit15 共有で console/UI 両経路から装備し、`getAllEquipped().size()==1`・旧 item 全 slot 解除・片 slot unequip で両方解除を logcat と UI 行マーカー/armorRating の差分で確認（1280x960/240dpi/rotation1、`pm clear` 3 run）。
+  - 未確認: ring 専用枝の高水準意図、`0x41DF40`（item+0x10 bit7）語義、#304 実装後の実機挙動、ARMO 防御値（受入時 log 正）。停止条件非該当。E allowlist（`0x56AD60` コメントのみ）尊重、app/・rust/ 未編集。
+- **app/ 保持**: `renderer.cpp` の他レーン hunk 残存のまま。
+
 ## 2026-12-18 (15) — F push/CI 緑・README 正本注記・R1/R2 read-only RE 完了
 
 - **push / CI**: `5ea330f8`・`e88f7bc6` を push。`origin/master == e88f7bc6`、`tsumugi sync --apply` は `added=0`。**Android CI run 836 success（Native C++ host tests 含む全 job green）/ Real-data gates run 375 success**。
