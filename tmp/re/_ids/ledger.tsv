@@ -1,825 +1,825 @@
-id	filename	kind	state	owner	alias_of	created
-v075a	tmp/re/v075a_findings.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v075b	tmp/re/v075b_findings.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v121	tmp/re/v121_gt_corrections.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v126	tmp/re/v126_bind_crt_bootstrap.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v127	tmp/re/v127_labelless_cat3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v128	tmp/re/v128_winmain_tail.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v129	tmp/re/v129_shader_slot_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v013	tmp/re/v013_saveinifiles_basetype.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v130	tmp/re/v130_ini_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v131	tmp/re/v131_impl18_arrival.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v132	tmp/re/v132_exception_dispatcher.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v133	tmp/re/v133_full_dup_scan.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v134	tmp/re/v134_forwarder_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v135	tmp/re/v135_tree_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v136	tmp/re/v136_doc_append.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v137	tmp/re/v137_v80_global_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v138	tmp/re/v138_b16_alarm_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v139	tmp/re/v139_b17_table2_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v140	tmp/re/v140_e8_66_finalization.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v141	tmp/re/v141_b19_quest_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v142	tmp/re/v142_s7010_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v015	tmp/re/v015_v20_v22_ledger_audit.md	推測	active	corpus		2026-12-18T09:55:20+09:00
-v155	tmp/re/v155_label_ledger_union.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v156	tmp/re/v156_tail_band_identity.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v157	tmp/re/v157_runtime_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v158	tmp/re/v158_slot_opcode_map.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v159	tmp/re/v159_renderer_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v160	tmp/re/v160_ini_log_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v161	tmp/re/v161_quest_extra_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v162	tmp/re/v162_gap_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v163	tmp/re/v163_gt_slot_semantics.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v164	tmp/re/v164_esm_gate_spec.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v165	tmp/re/v165_v140_recompute.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v166	tmp/re/v166_eh_funclet_ledger.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v167	tmp/re/v167_v144_apply_log.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v168	tmp/re/v168_v143_apply_log.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v169	tmp/re/v169_v140_correction_log.md	記録	active	corpus		2026-11-12T11:32:48+09:00
-v017	tmp/re/v017_scripteffect_noop_report.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v170	tmp/re/v170_ledger_granularity.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v171	tmp/re/v171_gt_candidates.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v172	tmp/re/v172_runtime_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v173	tmp/re/v173_small_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v174	tmp/re/v174_gap_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v175	tmp/re/v175_v144_skips.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v176	tmp/re/v176_esm_gate_spec2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v177	tmp/re/v177_gt_slot_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v178	tmp/re/v178_runtime_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v179	tmp/re/v179_csv_crosscheck.md	記録	active	corpus		2026-11-12T11:32:48+09:00
-v018	tmp/re/v018_indirect_report.md	記録	active	corpus		2026-12-18T09:55:20+09:00
-v180	tmp/re/v180_letter_rows_audit.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v181	tmp/re/v181_esm_integration.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v182a	tmp/re/v182a_asset_integration.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v182b	tmp/re/v182b_asset_integration_completed_0748.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v183	tmp/re/v183_renderer_stream_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v184a	tmp/re/v184a_engine_small_residuals.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v184b	tmp/re/v184b_engine_small_residuals_completed_1200.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v185	tmp/re/v185_gameplay_residuals56.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v186	tmp/re/v186_havok_ray_pathing.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v187	tmp/re/v187_anim_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v188	tmp/re/v188_magic_wave3_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v189	tmp/re/v189_esm_ledger_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v190	tmp/re/v190_graphics_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v191	tmp/re/v191_engine_gameplay_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v192	tmp/re/v192_havok_magic_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v193a	tmp/re/v193a_opcode_gt_residuals.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v193b	tmp/re/v193b_opid29_supplement.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v195	tmp/re/v195_pick_pathing_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v196	tmp/re/v196_avoidance_ini_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v197	tmp/re/v197_magic_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v198	tmp/re/v198_opcode_gt_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v199	tmp/re/v199_esm_alarm_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v200	tmp/re/v200_process_list_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v201	tmp/re/v201_opcode_gt_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v202	tmp/re/v202_magic_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v203	tmp/re/v203_esm_alarm_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v204	tmp/re/v204_process_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v205	tmp/re/v205_havok_ini_naming.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v206	tmp/re/v206_ci_host_tests_gap.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v207	tmp/re/v207_ledger_re_backfill.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v208	tmp/re/v208_gmst_mixed_names.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v209	tmp/re/v209_rdebugtextcolor.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v210	tmp/re/v210_84keys_origin.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v211	tmp/re/v211_graphify_policy.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v212	tmp/re/v212_orphan_integration_policy.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v213	tmp/re/v213_pseudo_link_format.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v214	tmp/re/v214_ledger_corrections.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v215	tmp/re/v215_supermemory_cleanup.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v216	tmp/re/v216_opcode_gt_names7.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v217	tmp/re/v217_process_havok_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v218	tmp/re/v218_ini_docs_bundle3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v219	tmp/re/v219_color_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v220	tmp/re/v220_orphan_integrate_draft.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v221	tmp/re/v221_opcode_gt_names8.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v222	tmp/re/v222_process_havok_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v223	tmp/re/v223_ini_docs_bundle4.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v224	tmp/re/v224_orphan_integrate_draft2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v226	tmp/re/v226_esm_count_caliber_draft.md	推測	active	corpus		2026-11-12T11:32:48+09:00
-v227	tmp/re/v227_opcode_gt_names9.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v228	tmp/re/v228_process_havok_residuals4.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v229	tmp/re/v229_data_relationship_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v230	tmp/re/v230_relationship_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v231	tmp/re/v231_opcode_gt_names10.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v232	tmp/re/v232_color_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v233	tmp/re/v233_relationship_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v234	tmp/re/v234_process_havok_residuals5.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v235	tmp/re/v235_port_alchemy_settings_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v236	tmp/re/v236_port_mgef_settings_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v237	tmp/re/v237_port_mgef_settings_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v238	tmp/re/v238_port_mgef_residuals4.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v239	tmp/re/v239_port_mgef_residuals5.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v024	tmp/re/v024_mgef_codes.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v240	tmp/re/v240_process_havok_residuals6.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v241	tmp/re/v241_port_mgef_residuals6.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v242	tmp/re/v242_opcode_gt_names11.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v243	tmp/re/v243_process_havok_residuals7.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v244	tmp/re/v244_port_saveslot_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v245	tmp/re/v245_process_havok_residuals8.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v246	tmp/re/v246_port_saveslot_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v247	tmp/re/v247_process_havok_residuals9.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v248	tmp/re/v248_port_saveslot_residuals3.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v249	tmp/re/v249_process_havok_residuals10.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v025	tmp/re/v025_shutdown_report.md	記録	active	corpus		2026-12-18T09:55:20+09:00
-v250	tmp/re/v250_port_saveslot_residuals4.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v251	tmp/re/v251_process_havok_residuals11.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v253	tmp/re/v253_port_saveslot_residuals5.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v254	tmp/re/v254_process_havok_residuals12.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v255a	tmp/re/v255a_object_lod_structure.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v255b	tmp/re/v255b_docs_re_exe_report_draft.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v256	tmp/re/v256_opcode_gt_names12.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v257	tmp/re/v257_opcode_gt_names13.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v258a	tmp/re/v258a_object_lod_residuals.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v258b	tmp/re/v258b_docs_re_exe_report_draft2.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v259	tmp/re/v259_process_havok_residuals13.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v260	tmp/re/v260_lod_matrix_consumer.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v261	tmp/re/v261_clas_service_flags.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v262	tmp/re/v262_barter_pricing.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v263	tmp/re/v263_video_settings_labels.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v264	tmp/re/v264_bundle_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v265	tmp/re/v265_opcode_gt_names14.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v266	tmp/re/v266_object_lod_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v267	tmp/re/v267_process_havok_residuals14.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v268	tmp/re/v268_opcode_gt_names15.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v269	tmp/re/v269_lod_havok_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v270	tmp/re/v270_menu_params_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v271	tmp/re/v271_misc_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v272	tmp/re/v272_opcode_gt_names16.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v273	tmp/re/v273_ui_misc_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v274	tmp/re/v274_opcode_gt_names17.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v275	tmp/re/v275_ui_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v276	tmp/re/v276_ui_ini_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v277	tmp/re/v277_re_port_bridge_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v278	tmp/re/v278_slg_residuals_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v279	tmp/re/v279_barter_formula_ledger_corrections.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v280	tmp/re/v280_slg_attr_mask_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v281	tmp/re/v281_slg_cleanup_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v282	tmp/re/v282_slg_tail_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v283	tmp/re/v283_slg_model_tail_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v284	tmp/re/v284_v61_headless_relabel.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v285	tmp/re/v285_v72_b333c4_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v286	tmp/re/v286_v75_annotation_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v287	tmp/re/v287_v76_data_map_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v288	tmp/re/v288_misc_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v289	tmp/re/v289_extra_space_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v029	tmp/re/v029_iat_report.md	推測	active	corpus		2026-12-18T09:55:20+09:00
-v290	tmp/re/v290_copilot_bundle_v2_proposal.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v291	tmp/re/v291_getter_thunk_scope.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v292	tmp/re/v292_v220_residual_check.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v293	tmp/re/v293_v219_residual_check.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v296	tmp/re/v296_v283_v288_approval_materials.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v297	tmp/re/v297_changeflags_ledger_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v298	tmp/re/v298_ini_registration_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v299	tmp/re/v299_pending_mask_setter.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v003	tmp/re/v003_audit_report.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v300	tmp/re/v300_ini_three_layer_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v301	tmp/re/v301_micro_residuals_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v302	tmp/re/v302_array_index_domain.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v303	tmp/re/v303_ref_change_state_assessment.md	記録	active	corpus		2026-11-12T11:32:48+09:00
-v304	tmp/re/v304_ref_change_state_evidence.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v305	tmp/re/v305_ess_record_evidence.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v306	tmp/re/v306_warnings_path_evidence.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v307	tmp/re/v307_saveheader_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v308	tmp/re/v308_warnings_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v309	tmp/re/v309_saveheader_followup.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v031	tmp/re/v031_medt_deadcode.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v310	tmp/re/v310_warnings_flush_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v311	tmp/re/v311_label_dispatch_crosscheck.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v312	tmp/re/v312_phase2_gate_verification.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v313	tmp/re/v313_save_ess_boundary_followup.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v314	tmp/re/v314_v310_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v315	tmp/re/v315_v312_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v316	tmp/re/v316_v313_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v317	tmp/re/v317_v315_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v318	tmp/re/v318_v314_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v319	tmp/re/v319_v317_static_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v032	tmp/re/v032_esm_efid_report.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v320	tmp/re/v320_ess_dynamic_phaseA.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v321	tmp/re/v321_v318_next_bundle_H.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v322	tmp/re/v322_v316_v320_next_bundle_I.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v323	tmp/re/v323_v319_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v324	tmp/re/v324_crash_rootcause.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v325	tmp/re/v325_v318_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v326	tmp/re/v326_v322_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v327	tmp/re/v327_v324_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v328	tmp/re/v328_ess_phaseB_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v329	tmp/re/v329_v323_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v330	tmp/re/v330_v325_next_bundle_Q_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v331	tmp/re/v331_v327_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v334	tmp/re/v334_ess_next_bundle_T_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v335	tmp/re/v335_v317_stage2_static.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v336	tmp/re/v336_next_bundle_U_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v337	tmp/re/v337_v326_next_bundle_S_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v338	tmp/re/v338_plus_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v339	tmp/re/v339_ess_next_bundle_V_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v340	tmp/re/v340_v329_next_bundle_P2_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v341	tmp/re/v341_v337_v339_next_bundle_W_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v342	tmp/re/v342_bundle_Q2R2_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v343	tmp/re/v343_bundle_X_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v344	tmp/re/v344_bundle_Y_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v345	tmp/re/v345_bundle_Z_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v346	tmp/re/v346_bundle_AA_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v347	tmp/re/v347_bundle_BB_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v348	tmp/re/v348_n5b_recheck_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v349	tmp/re/v349_n5b_final_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v035	tmp/re/v035_mgef_code_report.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v350	tmp/re/v350_n5b_load_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v351	tmp/re/v351_chargen_structure_survey.md	確定	active	corpus		2026-11-12T11:32:48+09:00
-v352a	tmp/re/v352a_chargen_name_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v352b	tmp/re/v352b_race_sex_name_flow.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v353a	tmp/re/v353a_chargen_page_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v353b	tmp/re/v353b_racsex_page_slider.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v354	tmp/re/v354_v350_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00
-v355	tmp/re/v355_r4_null_slot_ruling.md	裁定	active	corpus		2026-11-13T12:27:20+09:00
-v356	tmp/re/v356_pass2_tail0_loadside_ruling.md	裁定	active	corpus		2026-11-13T12:27:20+09:00
-v357	tmp/re/v357_named5_ruling.md	裁定	active	corpus		2026-11-13T18:27:14+09:00
-v358	tmp/re/v358_bundle5_bss_nidx9_ruling.md	裁定	active	corpus		2026-11-13T18:27:14+09:00
-v359	tmp/re/v359_gridcellarray_ruling.md	裁定	active	corpus		2026-11-13T18:27:14+09:00
-v360	tmp/re/v360_writer_flags_tail_ruling.md	裁定	active	corpus		2026-11-13T18:50:15+09:00
-v361	tmp/re/v361_nidx9_deviceflag_ruling.md	裁定	active	corpus		2026-11-14T13:37:25+09:00
-v362	tmp/re/v362_lowresiduals_bundle_ruling.md	裁定	active	corpus		2026-11-14T13:37:25+09:00
-v363	tmp/re/v363_racesex_cancel_exit_ruling.md	裁定	active	corpus		2026-11-14T16:56:53+09:00
-v364	tmp/re/v364_stats_credits_supply_ruling.md	裁定	active	corpus		2026-11-14T19:43:40+09:00
-v365	tmp/re/v365_racesex_save_side_ruling.md	裁定	active	corpus		2026-11-14T21:49:21+09:00
-v366	tmp/re/v366_credits_unlock_esc_ruling.md	裁定	active	corpus		2026-11-14T22:33:15+09:00
-v367	tmp/re/v367_racesex_layout_dimensions_ruling.md	裁定	active	corpus		2026-11-15T00:00:15+09:00
-v368	tmp/re/v368_font_vertical_ruling.md	裁定	active	corpus		2026-11-15T00:00:15+09:00
-v369	tmp/re/v369_race_playable_flag_ruling.md	裁定	active	corpus		2026-11-15T09:09:35+09:00
-v370	tmp/re/v370_name_validation_ruling.md	裁定	active	corpus		2026-11-15T09:09:35+09:00
-v371	tmp/re/v371_nif_resolve_ruling.md	裁定	active	corpus		2026-11-15T09:09:35+09:00
-v372	tmp/re/v372_nif_resolve_residuals_ruling.md	裁定	active	corpus		2026-11-15T10:08:52+09:00
-v373	tmp/re/v373_registry_identity_ruling.md	裁定	active	corpus		2026-11-15T10:23:43+09:00
-v374	tmp/re/v374_interpolator_array_build_ruling.md	裁定	active	corpus		2026-11-15T10:33:05+09:00
-v375	tmp/re/v375_singleton_vs_global_ruling.md	裁定	active	corpus		2026-11-15T10:41:45+09:00
-v376	tmp/re/v376_storetargets_residuals_ruling.md	裁定	active	corpus		2026-11-15T10:57:16+09:00
-v377	tmp/re/v377_deactivate_state_ruling.md	裁定	active	corpus		2026-11-15T11:06:00+09:00
-v378	tmp/re/v378_state25_activate_ruling.md	裁定	active	corpus		2026-11-15T11:18:30+09:00
-v379	tmp/re/v379_activate_flag_ruling.md	裁定	active	corpus		2026-11-15T11:30:57+09:00
-v038	tmp/re/v038_413a90_branches.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v380	tmp/re/v380_activate_s1s2_ruling.md	裁定	active	corpus		2026-11-15T11:42:18+09:00
-v381	tmp/re/v381_s1_priority_ruling.md	裁定	active	corpus		2026-11-15T11:51:35+09:00
-v382	tmp/re/v382_s3s4_weight_path_ruling.md	裁定	active	corpus		2026-11-15T12:28:31+09:00
-v383	tmp/re/v383_activate_flag_trigger_ruling.md	裁定	active	corpus		2026-11-15T12:41:16+09:00
-v384	tmp/re/v384_manager_notify_ruling.md	裁定	active	corpus		2026-11-15T12:48:32+09:00
-v385	tmp/re/v385_clone_load_paths_ruling.md	裁定	active	corpus		2026-11-15T12:59:52+09:00
-v386	tmp/re/v386_blockflag_priority_ruling.md	裁定	active	corpus		2026-11-15T13:09:55+09:00
-v387	tmp/re/v387_offset_field_ruling.md	裁定	active	corpus		2026-11-15T13:29:24+09:00
-v388	tmp/re/v388_seq_fields_ruling.md	裁定	active	corpus		2026-11-15T13:38:28+09:00
-v389	tmp/re/v389_setadd_ruling.md	裁定	active	corpus		2026-11-15T13:52:48+09:00
-v039	tmp/re/v039_exe_only_codes.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v390	tmp/re/v390_timeremap_ruling.md	裁定	active	corpus		2026-11-15T14:45:54+09:00
-v391	tmp/re/v391_morph_flag_ruling.md	裁定	active	corpus		2026-11-15T15:03:55+09:00
-v392	tmp/re/v392_blend_bridge_ruling.md	裁定	active	corpus		2026-11-15T15:17:09+09:00
-v393	tmp/re/v393_state34_ruling.md	裁定	active	corpus		2026-11-15T16:57:07+09:00
-v394	tmp/re/v394_element_copy_ruling.md	裁定	active	corpus		2026-11-15T17:29:40+09:00
-v395	tmp/re/v395_manager_update_ruling.md	裁定	active	corpus		2026-11-15T18:40:57+09:00
-v396	tmp/re/v396_playgroup_ruling.md	裁定	active	corpus		2026-11-15T18:54:31+09:00
-v397	tmp/re/v397_sweep_this_ruling.md	裁定	active	corpus		2026-11-15T19:12:56+09:00
-v398	tmp/re/v398_slot6_clone_ruling.md	裁定	active	corpus		2026-11-15T19:29:45+09:00
-v399	tmp/re/v399_base_copy_ruling.md	裁定	active	corpus		2026-11-15T19:39:54+09:00
-v040	tmp/re/v040_shader_level.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v400	tmp/re/v400_blockflag_supply_ruling.md	裁定	active	corpus		2026-11-15T20:01:24+09:00
-v401	tmp/re/v401_block_ctor_ruling.md	裁定	active	corpus		2026-11-15T20:17:50+09:00
-v402	tmp/re/v402_sequence_dump_ruling.md	裁定	active	corpus		2026-11-15T20:44:29+09:00
-v403	tmp/re/v403_offset_formula_ruling.md	裁定	active	corpus		2026-11-16T13:49:19+09:00
-v404	tmp/re/v404_seq54_ruling.md	裁定	active	corpus		2026-11-16T15:36:25+09:00
-v405	tmp/re/v405_storetargets_resolve_ruling.md	裁定	active	corpus		2026-11-16T17:14:35+09:00
-v406	tmp/re/v406_clas_specialization_ruling.md	裁定	active	corpus		2026-11-16T18:52:49+09:00
-v407	tmp/re/v407_st1_origin_ruling.md	裁定	active	corpus		2026-11-16T18:58:03+09:00
-v408	tmp/re/v408_lockdepth_ruling.md	裁定	active	corpus		2026-11-16T19:02:46+09:00
-v409	tmp/re/v409_increment_api_ruling.md	裁定	active	corpus		2026-11-16T19:14:05+09:00
-v041	tmp/re/v041_effect_display_name_spec.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v410	tmp/re/v410_skill_writers_ruling.md	裁定	active	corpus		2026-11-16T19:23:21+09:00
-v411	tmp/re/v411_attr_bonus_ruling.md	裁定	active	corpus		2026-11-16T19:31:08+09:00
-v412	tmp/re/v412_iVar10_source_ruling.md	裁定	active	corpus		2026-11-16T19:36:07+09:00
-v413	tmp/re/v413_av_dispatch_ruling.md	裁定	active	corpus		2026-11-16T19:46:31+09:00
-v414	tmp/re/v414_actorbasedata_ruling.md	裁定	active	corpus		2026-11-16T19:53:36+09:00
-v415	tmp/re/v415_epilogue_args_ruling.md	裁定	active	corpus		2026-11-16T20:00:37+09:00
-v416	tmp/re/v416_map_lookup_ruling.md	裁定	active	corpus		2026-11-16T20:05:32+09:00
-v417	tmp/re/v417_b3cd7c_ruling.md	裁定	active	corpus		2026-11-16T20:11:46+09:00
-v418	tmp/re/v418_b3cd7c_type_ruling.md	裁定	active	corpus		2026-11-16T20:21:38+09:00
-v419	tmp/re/v419_b3cd7c_descriptor_ruling.md	裁定	active	corpus		2026-11-16T20:33:28+09:00
-v042	tmp/re/v042_register_thresholds.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v420	tmp/re/v420_palette_stream_ruling.md	裁定	active	corpus		2026-11-16T20:53:17+09:00
-v421	tmp/re/v421_type_identity_ruling.md	裁定	active	corpus		2026-11-16T22:42:41+09:00
-v422	tmp/re/v422_property_reader_ruling.md	裁定	active	corpus		2026-11-16T22:51:10+09:00
-v423	tmp/re/v423_node_layout_ruling.md	裁定	active	corpus		2026-11-16T23:21:00+09:00
-v424	tmp/re/v424_ptr1c_setter_ruling.md	裁定	active	corpus		2026-11-16T23:37:17+09:00
-v425	tmp/re/v425_attach_virtual_ruling.md	裁定	active	corpus		2026-11-16T23:59:31+09:00
-v426	tmp/re/v426_wrapper_ctor_ruling.md	裁定	active	corpus		2026-11-17T00:14:40+09:00
-v427	tmp/re/v427_av_table_ruling.md	裁定	active	corpus		2026-11-17T00:39:39+09:00
-v428	tmp/re/v428_av_table_ext_ruling.md	裁定	active	corpus		2026-11-17T00:47:54+09:00
-v429	tmp/re/v429_av_table_end_ruling.md	裁定	active	corpus		2026-11-17T00:55:17+09:00
-v430	tmp/re/v430_keyword_table_ruling.md	裁定	active	corpus		2026-11-17T01:04:07+09:00
-v431	tmp/re/v431_keyword_consumer_ruling.md	裁定	active	corpus		2026-11-17T01:17:44+09:00
-v432	tmp/re/v432_keyword_lookup_ruling.md	裁定	active	corpus		2026-11-17T01:31:44+09:00
-v433	tmp/re/v433_table_records_ruling.md	裁定	active	corpus		2026-11-17T01:46:16+09:00
-v434	tmp/re/v434_event_table_ruling.md	裁定	active	corpus		2026-11-17T03:09:37+09:00
-v435	tmp/re/v435_record_layout_ruling.md	裁定	active	corpus		2026-11-17T03:53:28+09:00
-v436	tmp/re/v436_flag_consumer_ruling.md	裁定	active	corpus		2026-11-17T04:47:27+09:00
-v437	tmp/re/v437_type_table_ruling.md	裁定	active	corpus		2026-11-17T05:14:33+09:00
-v438	tmp/re/v438_type_consumer_ruling.md	裁定	active	corpus		2026-11-17T05:45:45+09:00
-v439	tmp/re/v439_handler_diff_ruling.md	裁定	active	corpus		2026-11-17T06:02:38+09:00
-v044	tmp/re/v044_4028d0_memory_api.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v440	tmp/re/v440_type_byte_ruling.md	裁定	active	corpus		2026-11-17T06:13:46+09:00
-v441	tmp/re/v441_formtype_ruling.md	裁定	active	corpus		2026-11-17T06:19:27+09:00
-v442	tmp/re/v442_allowlist_ruling.md	裁定	active	corpus		2026-11-17T06:25:18+09:00
-v443	tmp/re/v443_formtype14_ruling.md	裁定	active	corpus		2026-11-17T06:29:46+09:00
-v444	tmp/re/v444_case_index_ruling.md	裁定	active	corpus		2026-11-17T06:35:16+09:00
-v445	tmp/re/v445_ad60_owner_ruling.md	裁定	active	corpus		2026-11-17T06:40:16+09:00
-v446	tmp/re/v446_ffsplit_ruling.md	裁定	active	corpus		2026-11-17T06:45:42+09:00
-v447	tmp/re/v447_av_level_ruling.md	裁定	active	corpus		2026-11-17T06:53:05+09:00
-v448	tmp/re/v448_level_bonus_ruling.md	裁定	active	corpus		2026-11-17T06:58:57+09:00
-v449	tmp/re/v449_player_writer_ruling.md	裁定	active	corpus		2026-11-17T07:05:03+09:00
-v450	tmp/re/v450_loadgame_av_ruling.md	裁定	active	corpus		2026-11-17T07:09:23+09:00
-v451	tmp/re/v451_disp_census_ruling.md	裁定	active	corpus		2026-11-17T07:15:29+09:00
-v452	tmp/re/v452_gap_census_ruling.md	裁定	active	corpus		2026-11-17T07:20:26+09:00
-v453	tmp/re/v453_reader_script_ruling.md	裁定	active	corpus		2026-11-17T07:26:36+09:00
-v454	tmp/re/v454_constellation_ruling.md	裁定	active	corpus		2026-11-17T07:30:43+09:00
-v455	tmp/re/v455_subobject_race_ruling.md	裁定	active	corpus		2026-11-17T07:34:46+09:00
-v456	tmp/re/v456_store_targets_ruling.md	裁定	active	corpus		2026-11-17T07:45:57+09:00
-v457	tmp/re/v457_controller_vtable_ruling.md	裁定	active	corpus		2026-11-17T07:57:50+09:00
-v458	tmp/re/v458_sequence_ptr_ruling.md	裁定	active	corpus		2026-11-17T08:05:28+09:00
-v459	tmp/re/v459_singleton_spell_ruling.md	裁定	active	corpus		2026-11-17T08:17:34+09:00
-v046	tmp/re/v046_god_calls_only.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v460	tmp/re/v460_stringmap_ruling.md	裁定	active	corpus		2026-11-17T08:27:44+09:00
-v461	tmp/re/v461_palette_unreg_ruling.md	裁定	active	corpus		2026-11-17T08:39:34+09:00
-v462	tmp/re/v462_derived_av_ruling.md	裁定	active	corpus		2026-11-17T08:52:47+09:00
-v463	tmp/re/v463_predicate_ruling.md	裁定	active	corpus		2026-11-17T09:01:19+09:00
-v464	tmp/re/v464_clas_recv_ruling.md	裁定	active	corpus		2026-11-17T09:12:54+09:00
-v465	tmp/re/v465_idlookup_ruling.md	裁定	active	corpus		2026-11-17T09:23:08+09:00
-v466	tmp/re/v466_id4c_float_ruling.md	裁定	active	corpus		2026-11-17T09:33:41+09:00
-v467	tmp/re/v467_id4c_consumer_ruling.md	裁定	active	corpus		2026-11-17T09:44:26+09:00
-v468	tmp/re/v468_id4c_set_ruling.md	裁定	active	corpus		2026-11-17T09:58:23+09:00
-v469	tmp/re/v469_coeff_singleton_ruling.md	裁定	active	corpus		2026-11-17T10:11:37+09:00
-v047	tmp/re/v047_string_type_spec.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v470	tmp/re/v470_stat_singleton_ruling.md	裁定	active	corpus		2026-11-17T10:25:35+09:00
-v471	tmp/re/v471_singletons_setter_ruling.md	裁定	active	corpus		2026-11-17T10:38:39+09:00
-v472	tmp/re/v472_bit11_flag_ruling.md	裁定	active	corpus		2026-11-17T10:48:06+09:00
-v473	tmp/re/v473_gate_byte69_ruling.md	裁定	active	corpus		2026-11-17T10:57:15+09:00
-v474	tmp/re/v474_elem_machine_ruling.md	裁定	active	corpus		2026-11-17T11:07:57+09:00
-v475	tmp/re/v475_elem_class_byte69_ruling.md	裁定	active	corpus		2026-11-17T11:13:56+09:00
-v476	tmp/re/v476_getter_predicate_ruling.md	裁定	active	corpus		2026-11-17T11:20:24+09:00
-v477	tmp/re/v477_form64_lineage_ruling.md	裁定	active	corpus		2026-11-17T11:25:08+09:00
-v478	tmp/re/v478_northmarker_ruling.md	裁定	active	corpus		2026-11-17T11:29:56+09:00
-v479	tmp/re/v479_cell_list_ruling.md	裁定	active	corpus		2026-11-17T11:34:51+09:00
-v048	tmp/re/v048_av_names_initializer.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v480	tmp/re/v480_slot170_getter_ruling.md	裁定	active	corpus		2026-11-17T11:39:05+09:00
-v481	tmp/re/v481_linked104_ruling.md	裁定	active	corpus		2026-11-17T11:43:14+09:00
-v482	tmp/re/v482_validate_donor_ruling.md	裁定	active	corpus		2026-11-17T11:47:38+09:00
-v483	tmp/re/v483_3float_init_ruling.md	裁定	active	corpus		2026-11-17T11:51:56+09:00
-v484	tmp/re/v484_setting_map_ruling.md	裁定	active	corpus		2026-11-17T11:56:12+09:00
-v485	tmp/re/v485_data_chunk_map_ruling.md	裁定	active	corpus		2026-11-17T12:00:39+09:00
-v486	tmp/re/v486_record_reader_ruling.md	裁定	active	corpus		2026-11-17T12:05:35+09:00
-v487	tmp/re/v487_gamesetting_refr_ruling.md	裁定	active	corpus		2026-11-17T12:11:38+09:00
-v488	tmp/re/v488_thunk_census_ruling.md	裁定	active	corpus		2026-11-17T12:16:12+09:00
-v489	tmp/re/v489_bit5_iclass_ruling.md	裁定	active	corpus		2026-11-17T12:21:01+09:00
-v049	tmp/re/v049_registry_type.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v490	tmp/re/v490_key_table_ruling.md	裁定	active	corpus		2026-11-17T12:25:10+09:00
-v491	tmp/re/v491_gamesettings_table.md	推測	active	corpus		2026-11-17T12:29:31+09:00
-v492	tmp/re/v492_gated_body_ruling.md	裁定	active	corpus		2026-11-17T12:33:52+09:00
-v493	tmp/re/v493_lazy_bit_node_ruling.md	裁定	active	corpus		2026-11-17T12:38:29+09:00
-v494	tmp/re/v494_map_node_site_ruling.md	裁定	active	corpus		2026-11-17T12:43:01+09:00
-v495	tmp/re/v495_mask_callers_ruling.md	裁定	active	corpus		2026-11-17T12:47:31+09:00
-v496	tmp/re/v496_list_lookup_ruling.md	裁定	active	corpus		2026-11-17T12:51:49+09:00
-v497	tmp/re/v497_player_flags_ruling.md	裁定	active	corpus		2026-11-17T13:05:35+09:00
-v498	tmp/re/v498_bit24_lock_ruling.md	裁定	active	corpus		2026-11-17T13:15:01+09:00
-v499	tmp/re/v499_lock_pair_ruling.md	裁定	active	corpus		2026-11-17T13:25:31+09:00
-v005	tmp/re/v005_ghidra_gaps_report.md	記録	active	corpus		2026-12-18T09:55:20+09:00
-v050	tmp/re/v050_vampire_unregistered.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v500	tmp/re/v500_release_count_ruling.md	裁定	active	corpus		2026-11-17T13:35:59+09:00
-v501	tmp/re/v501_havok_map_ruling.md	裁定	active	corpus		2026-11-17T13:45:27+09:00
-v502	tmp/re/v502_rtti_writer_ruling.md	裁定	active	corpus		2026-11-17T13:57:59+09:00
-v503	tmp/re/v503_player_byte7c_ruling.md	裁定	active	corpus		2026-11-17T14:11:34+09:00
-v504	tmp/re/v504_version_getextradata_ruling.md	裁定	active	corpus		2026-11-17T14:25:01+09:00
-v505	tmp/re/v505_version_gate_ruling.md	裁定	active	corpus		2026-11-17T14:35:14+09:00
-v506	tmp/re/v506_node_layout_ruling.md	裁定	active	corpus		2026-11-17T14:48:37+09:00
-v507	tmp/re/v507_node_bits_ruling.md	裁定	active	corpus		2026-11-17T15:01:00+09:00
-v508	tmp/re/v508_dtor_candidate_ruling.md	裁定	active	corpus		2026-11-17T15:20:37+09:00
-v509	tmp/re/v509_reset_verdict_ruling.md	裁定	active	corpus		2026-11-17T15:32:02+09:00
-v051	tmp/re/v051_inisettings_spec.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v510	tmp/re/v510_iat_math_table_ruling.md	裁定	active	corpus		2026-11-17T15:44:07+09:00
-v511	tmp/re/v511_set_replace_iat_ruling.md	裁定	active	corpus		2026-11-17T15:54:52+09:00
-v512	tmp/re/v512_ffid_bit14_ruling.md	裁定	active	corpus		2026-11-17T16:06:46+09:00
-v513	tmp/re/v513_id_correspondence_ruling.md	裁定	active	corpus		2026-11-17T16:19:04+09:00
-v514	tmp/re/v514_slot_d4_reset_ruling.md	裁定	active	corpus		2026-11-17T16:30:40+09:00
-v515	tmp/re/v515_ctor_revival_ruling.md	裁定	active	corpus		2026-11-17T16:42:58+09:00
-v516	tmp/re/v516_tesform_once_ruling.md	裁定	active	corpus		2026-11-17T16:54:28+09:00
-v517	tmp/re/v517_ctor_complete_ruling.md	裁定	active	corpus		2026-11-17T17:07:43+09:00
-v518	tmp/re/v518_current_id_ruling.md	裁定	active	corpus		2026-11-17T17:22:43+09:00
-v519	tmp/re/v519_allocator_mask_ruling.md	裁定	active	corpus		2026-11-17T17:33:52+09:00
-v520	tmp/re/v520_removeextra_ruling.md	裁定	active	corpus		2026-11-17T17:43:10+09:00
-v521	tmp/re/v521_registry_map_ruling.md	裁定	active	corpus		2026-11-17T17:52:30+09:00
-v522	tmp/re/v522_hash_compare_ruling.md	裁定	active	corpus		2026-11-17T18:02:20+09:00
-v523	tmp/re/v523_effectsetting_dtor_ruling.md	裁定	active	corpus		2026-11-17T18:14:48+09:00
-v524	tmp/re/v524_deleteform_ruling.md	裁定	active	corpus		2026-11-17T18:37:06+09:00
-v525	tmp/re/v525_cell_cast_component_table_ruling.md	裁定	active	corpus		2026-11-17T18:45:17+09:00
-v526	tmp/re/v526_tesform_vtable_ruling.md	裁定	active	corpus		2026-11-17T18:49:57+09:00
-v527	tmp/re/v527_tesform_component_virtuals_ruling.md	裁定	active	corpus		2026-11-17T18:54:46+09:00
-v528	tmp/re/v528_tesform_vtable_residual_ruling.md	裁定	active	corpus		2026-11-17T19:04:03+09:00
-v529	tmp/re/v529_save_pipeline_ruling.md	裁定	active	corpus		2026-11-17T19:15:50+09:00
-v530	tmp/re/v530_group_close_ruling.md	裁定	active	corpus		2026-11-17T19:26:00+09:00
-v531	tmp/re/v531_group_membership_ruling.md	裁定	active	corpus		2026-11-18T09:29:37+09:00
-v532	tmp/re/v532_refr_builder_ruling.md	裁定	active	corpus		2026-11-18T10:50:29+09:00
-v533	tmp/re/v533_nextform_ruling.md	裁定	active	corpus		2026-11-18T11:09:54+09:00
-v534	tmp/re/v534_load_internals_ruling.md	裁定	active	corpus		2026-11-18T11:29:58+09:00
-v535	tmp/re/v535_form_ctor_ruling.md	裁定	active	corpus		2026-11-18T12:10:41+09:00
-v536	tmp/re/v536_formid_pool_ruling.md	裁定	active	corpus		2026-11-18T12:31:03+09:00
-v537	tmp/re/v537_topic_register_ruling.md	裁定	active	corpus		2026-11-18T12:52:15+09:00
-v538	tmp/re/v538_hash_init_ruling.md	裁定	active	corpus		2026-11-18T13:25:49+09:00
-v539	tmp/re/v539_staged_topic_ruling.md	裁定	active	corpus		2026-11-18T13:40:30+09:00
-v540	tmp/re/v540_static_maps_ruling.md	裁定	active	corpus		2026-11-18T14:07:09+09:00
-v541	tmp/re/v541_stat_ctor_namemap_ruling.md	裁定	active	corpus		2026-11-18T14:16:27+09:00
-v542	tmp/re/v542_book_tiles_ruling.md	裁定	active	corpus		2026-11-18T14:35:20+09:00
-v543	tmp/re/v543_menu_factory_ruling.md	裁定	active	corpus		2026-11-18T14:58:29+09:00
-v544	tmp/re/v544_menu_classes_ruling.md	裁定	active	corpus		2026-11-18T15:45:25+09:00
-v545	tmp/re/v545_menu_base_ruling.md	裁定	active	corpus		2026-11-18T15:54:04+09:00
-v546	tmp/re/v546_name_caches_ruling.md	裁定	active	corpus		2026-11-18T15:59:25+09:00
-v547	tmp/re/v547_time_noop_typeenum_ruling.md	裁定	active	corpus		2026-11-18T16:12:36+09:00
-v548	tmp/re/v548_ui_attr_table_ruling.md	裁定	active	corpus		2026-11-18T16:29:48+09:00
-v549	tmp/re/v549_console_offset_ruling.md	裁定	active	corpus		2026-11-18T16:40:57+09:00
-v055	tmp/re/v055_gmst_override_path.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v550	tmp/re/v550_safezone_tilemenu_ruling.md	裁定	active	corpus		2026-11-18T16:48:26+09:00
-v551	tmp/re/v551_attr_buckets_ruling.md	裁定	active	corpus		2026-11-18T17:01:44+09:00
-v552	tmp/re/v552_bucket_map_ruling.md	裁定	active	corpus		2026-11-18T17:11:30+09:00
-v553	tmp/re/v553_bst_typeid_ruling.md	裁定	active	corpus		2026-11-18T17:36:59+09:00
-v554	tmp/re/v554_tile_value_list_ruling.md	裁定	active	corpus		2026-11-18T17:50:12+09:00
-v555	tmp/re/v555_ninode_property_ruling.md	裁定	active	corpus		2026-11-19T14:30:31+09:00
-v556	tmp/re/v556_stringclass_niarray_ruling.md	裁定	active	corpus		2026-11-19T15:21:53+09:00
-v557	tmp/re/v557_title_video_ruling.md	裁定	active	corpus		2026-11-19T15:21:53+09:00
-v558	tmp/re/v558_racesexmenu_pages_ruling.md	裁定	active	corpus		2026-11-19T15:30:56+09:00
-v559	tmp/re/v559_statsmenu_tabs_ruling.md	裁定	active	corpus		2026-11-19T15:35:37+09:00
-v560	tmp/re/v560_u1_residuals_ruling.md	裁定	active	corpus		2026-11-19T15:37:19+09:00
-v561	tmp/re/v561_u5_done_button_ruling.md	裁定	active	corpus		2026-11-19T15:39:39+09:00
-v562	tmp/re/v562_u6_u4_assets_topleft_ruling.md	裁定	active	corpus		2026-11-19T15:42:36+09:00
-v563	tmp/re/v563_u2_page_switch_ruling.md	裁定	active	corpus		2026-11-19T17:01:03+09:00
-v565	tmp/re/v565_u8_name_validation_adjudication.md	裁定	active	corpus		2026-11-19T18:27:33+09:00
-v566	tmp/re/v566_u9_left_top_blocks_ruling.md	裁定	active	corpus		2026-11-19T18:27:33+09:00
-v567	tmp/re/v567_u2_page_order_ruling.md	裁定	active	corpus		2026-11-19T19:13:24+09:00
-v568	tmp/re/v568_bink_residuals_ruling.md	裁定	active	corpus		2026-11-19T19:48:30+09:00
-v569	tmp/re/v569_p3_p5_rows_ruling.md	裁定	active	corpus		2026-11-19T20:29:18+09:00
-v057	tmp/re/v057_settings_unified_spec.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v570	tmp/re/v570_racenotify_dispatch_ruling.md	裁定	active	corpus		2026-11-19T20:50:28+09:00
-v571	tmp/re/v571_race_id_allocation_ruling.md	裁定	active	corpus		2026-11-19T21:08:49+09:00
-v572	tmp/re/v572_skill_grouping_predicate_ruling.md	裁定	active	corpus		2026-11-19T21:15:07+09:00
-v573	tmp/re/v573_id98_source_survey_ruling.md	裁定	active	corpus		2026-11-19T21:23:05+09:00
-v574	tmp/re/v574_hud_open_path_ruling.md	裁定	active	corpus		2026-11-19T21:33:41+09:00
-v575	tmp/re/v575_common_open_noop_ruling.md	裁定	active	corpus		2026-11-19T21:42:30+09:00
-v576	tmp/re/v576_entity_mechanism_and_open_contradiction_ruling.md	裁定	active	corpus		2026-11-20T08:48:33+09:00
-v577	tmp/re/v577_fa2_jmp_and_ff2_complete_ruling.md	裁定	active	corpus		2026-11-20T08:58:01+09:00
-v578	tmp/re/v578_open_negative_seven_systems_ruling.md	裁定	active	corpus		2026-11-20T09:04:33+09:00
-v579	tmp/re/v579_587b20_floatid_ruling.md	裁定	active	corpus		2026-11-20T09:08:16+09:00
-v058	tmp/re/v058_ledger_generator_recovery.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v580	tmp/re/v580_open_eighth_system_ruling.md	裁定	active	corpus		2026-11-20T09:11:43+09:00
-v581	tmp/re/v581_third_path_ruling.md	裁定	active	corpus		2026-11-20T09:15:58+09:00
-v582	tmp/re/v582_command_chain_ruling.md	裁定	active	corpus		2026-11-20T09:20:34+09:00
-v583	tmp/re/v583_third_path_firing_ruling.md	裁定	active	corpus		2026-11-20T09:39:30+09:00
-v584	tmp/re/v584_chargen_gate_ruling.md	裁定	active	corpus		2026-11-20T09:59:33+09:00
-v585	tmp/re/v585_racename_constants_ruling.md	裁定	active	corpus		2026-11-20T10:09:50+09:00
-v586	tmp/re/v586_laneC_reconcile_ruling.md	裁定	active	corpus		2026-11-20T10:09:50+09:00
-v587	tmp/re/v587_dialog_response_writer_ruling.md	裁定	active	corpus		2026-11-20T10:14:51+09:00
-v588	tmp/re/v588_messagemenu_notify_ruling.md	裁定	active	corpus		2026-11-20T10:20:15+09:00
-v589	tmp/re/v589_laneB_notify_dispatch_ruling.md	裁定	active	corpus		2026-11-20T10:20:15+09:00
-v059	tmp/re/v059_key_count_diff.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v590	tmp/re/v590_id98_loop_survey_ruling.md	裁定	active	corpus		2026-11-20T10:26:54+09:00
-v591	tmp/re/v591_notify_heuristic_negative_ruling.md	裁定	active	corpus		2026-11-20T10:30:34+09:00
-v592	tmp/re/v592_dialog_flag_origin_ruling.md	裁定	active	corpus		2026-11-20T10:35:37+09:00
-v593	tmp/re/v593_dialog_notify_earlyreturn_ruling.md	裁定	active	corpus		2026-11-20T10:39:27+09:00
-v594	tmp/re/v594_residual_low_priority_ruling.md	裁定	active	corpus		2026-11-20T10:43:17+09:00
-v595	tmp/re/v595_messagemenu_init_idtrait_callers_ruling.md	裁定	active	corpus		2026-11-20T10:47:38+09:00
-v596	tmp/re/v596_u10_screen_virtual_resolution_ruling.md	裁定	active	corpus		2026-11-20T12:16:22+09:00
-v597	tmp/re/v597_u11_loadingmenu_trait_suppliers_ruling.md	裁定	active	corpus		2026-11-20T12:16:22+09:00
-v598	tmp/re/v598_u12_intro_movie_playback_ruling.md	裁定	active	corpus		2026-11-20T12:52:16+09:00
-v599	tmp/re/v599_u10_u11_u12_residuals_ruling.md	裁定	active	corpus		2026-11-20T13:51:25+09:00
-v060	tmp/re/v060_esm_only_keys.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v600	tmp/re/v600_input_state_mouse_renderbuf_ruling.md	裁定	active	corpus		2026-11-20T14:02:30+09:00
-v601	tmp/re/v601_dinput_device_kinds_ruling.md	裁定	active	corpus		2026-11-20T14:13:03+09:00
-v602	tmp/re/v602_mid_residuals_bundle_ruling.md	裁定	active	corpus		2026-11-20T16:13:47+09:00
-v603	tmp/re/v603_low_priority_residuals_bundle_ruling.md	裁定	active	corpus		2026-11-20T16:21:41+09:00
-v604	tmp/re/v604_low_priority_residuals_bundle2_ruling.md	裁定	active	corpus		2026-11-20T16:27:45+09:00
-v605	tmp/re/v605_low_priority_residuals_bundle3_ruling.md	裁定	active	corpus		2026-11-20T16:34:48+09:00
-v606	tmp/re/v606_menu_open_notify_residuals_ruling.md	裁定	active	corpus		2026-11-20T16:42:15+09:00
-v607	tmp/re/v607_u_handoffA_movie_fit_geometry_ruling.md	裁定	active	corpus		2026-11-20T22:47:02+09:00
-v608	tmp/re/v608_u_handoffB_loadingmenu_loader_ruling.md	裁定	active	corpus		2026-11-20T22:47:02+09:00
-v609	tmp/re/v609_u_handoffC_racesexmenu_input_ruling.md	裁定	active	corpus		2026-11-20T22:47:02+09:00
-v061	tmp/re/v061_headless_relabel.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v610	tmp/re/v610_racesexmenu_page_rows_ruling.md	裁定	active	corpus		2026-11-21T12:56:32+09:00
-v611	tmp/re/v611_obng_crosscheck_ruling.md	裁定	active	corpus		2026-11-21T20:06:22+09:00
-v612	tmp/re/v612_obvr_compendium_crosscheck_ruling.md	裁定	active	corpus		2026-11-21T20:25:50+09:00
-v613	tmp/re/v613_v612_review_corrections_ruling.md	裁定	active	corpus		2026-11-21T20:38:03+09:00
-v614	tmp/re/v614_v613_review_range_slot11_ruling.md	裁定	active	corpus		2026-11-21T20:52:24+09:00
-v615	tmp/re/v615_builder_slot11_recount_projects_ruling.md	裁定	active	corpus		2026-11-21T21:02:58+09:00
-v616	tmp/re/v616_v615_self_correction_user0_read_ruling.md	裁定	active	corpus		2026-11-21T21:27:03+09:00
-v617	tmp/re/v617_v616_1_user0_writers_ruling.md	裁定	active	corpus		2026-11-21T22:19:15+09:00
-v618	tmp/re/v618_review_8points_fcomp_setter_names_ruling.md	裁定	active	corpus		2026-11-21T22:35:02+09:00
-v619	tmp/re/v619_user0_writers_155_and_2p0_sites_ruling.md	裁定	active	corpus		2026-11-21T22:42:40+09:00
-v062	tmp/re/v062_v59_residuals.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v620	tmp/re/v620_user0_155_confirmed_fld_form_ruling.md	裁定	active	corpus		2026-11-21T22:55:52+09:00
-v621	tmp/re/v621_589980_delete_and_5c3440_gettile_ruling.md	裁定	active	corpus		2026-11-21T23:03:17+09:00
-v622	tmp/re/v622_v621_1_to_5_and_v619_1_ruling.md	裁定	active	corpus		2026-11-22T14:26:30+09:00
-v623	tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md	裁定	active	corpus		2026-11-21T23:35:14+09:00
-v624	tmp/re/v624_trait_ids_haircolor_array_pane_creator_ruling.md	裁定	active	corpus		2026-11-22T06:27:58+09:00
-v625	tmp/re/v625_range_depth_21panes_templates_ruling.md	裁定	active	corpus		2026-11-22T06:46:42+09:00
-v626	tmp/re/v626_139_dynamic_depth_gate_counter200_ruling.md	裁定	active	corpus		2026-11-22T06:54:56+09:00
-v627	tmp/re/v627_pane_index_names_items_ruling.md	裁定	active	corpus		2026-11-22T07:17:33+09:00
-v628	tmp/re/v628_v625_1_arg_mapping_ruling.md	裁定	active	corpus		2026-11-22T14:33:11+09:00
-v629	tmp/re/v629_v628_1_pane_id_ruling.md	裁定	active	corpus		2026-11-22T14:45:21+09:00
-v063	tmp/re/v063_settings_vtable_attribution.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v630	tmp/re/v630_generator_increments_90_94_sweep_ruling.md	裁定	active	corpus		2026-11-22T14:59:22+09:00
-v631	tmp/re/v631_v630_1_index_sources_94_readers_ruling.md	裁定	active	corpus		2026-11-22T18:06:51+09:00
-v632	tmp/re/v632_pane_attribution_arg1_94_readers_ruling.md	裁定	active	corpus		2026-11-22T18:13:02+09:00
-v633	tmp/re/v633_pane_slots_attribution_init_clear_ruling.md	裁定	active	corpus		2026-11-22T18:19:18+09:00
-v634	tmp/re/v634_pane_names_global_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v635	tmp/re/v635_style_haircolor_ruling.md	裁定	active	corpus		2026-11-28T21:46:21+09:00
-v636	tmp/re/v636_health_formula_ruling.md	裁定	active	corpus		2026-11-28T23:19:30+09:00
-v637	tmp/re/v637_name_input_ruling.md	裁定	active	corpus		2026-11-29T23:19:32+09:00
-v638a	tmp/re/v638a_hair_eye_source_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v638b	tmp/re/v638b_hair_eye_esm_counts_supplement.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v639	tmp/re/v639_id_semantics_text_labels_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v064	tmp/re/v064_section7_remaining.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v640a	tmp/re/v640a_item_labels.md	記録	active	corpus		2026-12-18T09:10:46+09:00
-v640b	tmp/re/v640b_registry_labels_text_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v641	tmp/re/v641_handleclick_sites_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v642	tmp/re/v642_handleclick_arg1_trait_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v643	tmp/re/v643_esp1c_id98_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v644	tmp/re/v644_rizin_migration_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v645	tmp/re/v645_esp1c_alias_resolution_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v646	tmp/re/v646_page_switch_commit_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v647	tmp/re/v647_commit_panex_group_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v648	tmp/re/v648_individual_handlers_family_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v649	tmp/re/v649_family_sites_constants_chain_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00
-v651	tmp/re/v651_precheck_all_baseline_ruling.md	裁定	active	corpus		2026-11-23T13:43:47+09:00
-v066	tmp/re/v066_v68_findings.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v660	tmp/re/v660_random_reset_eyes_race_ruling.md	裁定	active	corpus		2026-11-23T20:50:25+09:00
-v661	tmp/re/v661_attribute_skill_rows.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v662	tmp/re/v662_toggle_slider_label_rect.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v663	tmp/re/v663_random_reset_impl_ruling.md	裁定	active	corpus		2026-11-23T23:18:22+09:00
-v664	tmp/re/v664_label_color_and_scale.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v665	tmp/re/v665_bsa_ui_data_locations.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v666	tmp/re/v666_hair_eye_apply_path.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v667	tmp/re/v667_wrap_break_rule.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v668	tmp/re/v668_skillsmenu_scope.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v669	tmp/re/v669_race_dnam.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v067	tmp/re/v067_v74_memory_api_findings.md	記録	active	corpus		2026-12-18T09:55:20+09:00
-v670	tmp/re/v670_hair_list_build.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v671	tmp/re/v671_eye_default.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v672	tmp/re/v672_scale_0439.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v673	tmp/re/v673_label_zorder_dds.md	推測	active	corpus		2026-12-04T15:09:27+09:00
-v674	tmp/re/v674_background_occlusion.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v675	tmp/re/v675_scaling_rule.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v676	tmp/re/v676_toggle_parts.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v677	tmp/re/v677_toggle_value_text.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v678	tmp/re/v678_skillsmenu_rows.md	確定	active	corpus		2026-12-04T15:09:27+09:00
-v679	tmp/re/v679_wrap_rules.md	裁定	active	corpus		2026-12-04T15:09:27+09:00
-v681	tmp/re/v681_rect_alpha_border.md	確定	active	corpus		2026-12-07T19:00:27+09:00
-v683	tmp/re/v683_mouseover_any.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v684	tmp/re/v684_slider_drag.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v685	tmp/re/v685_description_block.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v686	tmp/re/v686_button_feedback.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v687	tmp/re/v687_skill_value_column.md	確定	active	corpus		2026-12-05T08:43:04+09:00
-v688	tmp/re/v688_scroll_marker.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v689	tmp/re/v689_esm_special_chars.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v069	tmp/re/v069_show1stperson_link.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v690	tmp/re/v690_disablefade_mouseover.md	裁定	active	corpus		2026-12-05T08:43:04+09:00
-v691	tmp/re/v691_appearance_apply.md	確定	active	corpus		2026-12-05T08:43:04+09:00
-v692	tmp/re/v692_classmenu_rows.md	確定	active	corpus		2026-12-05T08:43:04+09:00
-v693	tmp/re/v693_preview_face_shape.md	確定	active	corpus		2026-12-05T08:43:04+09:00
-v694	tmp/re/v694_hud_buttons.md	確定	active	corpus		2026-12-07T15:24:31+09:00
-v696	tmp/re/v696_commit_path.md	確定	active	corpus		2026-12-07T15:24:31+09:00
-v697	tmp/re/v697_appearance_live_cancel.md	確定	active	corpus		2026-12-07T19:33:37+09:00
-v698	tmp/re/v698_user13_writer.md	確定	active	corpus		2026-12-07T19:00:27+09:00
-v070	tmp/re/v070_force_create.md	記録	active	corpus		2026-12-18T09:55:20+09:00
-v701	tmp/re/v701_click_timing.md	確定	active	corpus		2026-12-07T15:24:31+09:00
-v702	tmp/re/v702_done_rect_marker_clip.md	確定	active	corpus		2026-12-07T19:00:27+09:00
-v704	tmp/re/v704_duplicate_triage.md	裁定	active	corpus		2026-12-07T15:24:31+09:00
-v705	tmp/re/v705_button_template_hover.md	確定	active	corpus		2026-12-07T19:00:27+09:00
-v706	tmp/re/v706_button_long_on_crop.md	確定	active	corpus		2026-12-07T19:00:27+09:00
-v708a	tmp/re/v708a_tail_frames.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v708b	tmp/re/v708b_marker_hold_check.md	確定	active	corpus		2026-12-08T08:52:18+09:00
-v709	tmp/re/v709_save_name_and_race0_guard.md	確定	active	corpus		2026-12-07T20:49:09+09:00
-v710	tmp/re/v710_marker_vs_rowheight.md	確定	active	corpus		2026-12-07T20:49:09+09:00
-v711	tmp/re/v711_walk_time_x86.md	確定	active	corpus		2026-12-07T20:49:09+09:00
-v712	tmp/re/v712_scroll_input.md	確定	active	corpus		2026-12-07T20:49:09+09:00
-v713	tmp/re/v713_scroll_consume.md	確定	active	corpus		2026-12-07T20:49:09+09:00
-v714	tmp/re/v714_attr_layout.md	確定	active	corpus		2026-12-07T20:54:02+09:00
-v715	tmp/re/v715_statsmenu_values.md	確定	active	corpus		2026-12-08T09:55:50+09:00
-v716	tmp/re/v716_clas_bsgn.md	確定	active	corpus		2026-12-08T10:04:05+09:00
-v717	tmp/re/v717_name_field.md	確定	active	corpus		2026-12-08T10:11:26+09:00
-v718	tmp/re/v718_label_indent.md	確定	active	corpus		2026-12-08T11:23:46+09:00
-v719	tmp/re/v719_b37d00.md	確定	active	corpus		2026-12-08T11:29:20+09:00
-v072	tmp/re/v072_global_b333c4_map.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v720	tmp/re/v720_player_fields.md	確定	active	corpus		2026-12-08T13:09:44+09:00
-v721	tmp/re/v721_text_draw_canon.md	確定	active	corpus		2026-12-08T13:12:21+09:00
-v722	tmp/re/v722_showmessage.md	確定	active	corpus		2026-12-08T18:16:47+09:00
-v723	tmp/re/v723_9slice_consumer.md	確定	active	corpus		2026-12-08T20:30:46+09:00
-v724	tmp/re/v724_font_table.md	確定	active	corpus		2026-12-08T18:16:47+09:00
-v725	tmp/re/v725_clas_hair_eyes.md	確定	active	corpus		2026-12-08T18:16:47+09:00
-v726	tmp/re/v726_race_strings.md	確定	active	corpus		2026-12-08T19:03:59+09:00
-v727	tmp/re/v727_loadingmenu.md	確定	active	corpus		2026-12-08T19:03:59+09:00
-v729	tmp/re/v729_random_reset.md	確定	active	corpus		2026-12-08T19:03:59+09:00
-v073	tmp/re/v073_func_list_diff.md	記録	active	corpus		2026-12-18T09:55:20+09:00
-v731	tmp/re/v731_changecheck_guard.md	確定	active	corpus		2026-12-08T18:56:59+09:00
-v733	tmp/re/v733_disasm_index.md	確定	active	corpus		2026-12-08T15:53:57+09:00
-v734	tmp/re/v734_wraplimit_enforce.md	確定	active	corpus		2026-12-08T15:53:57+09:00
-v735	tmp/re/v735_depth_and_fields.md	確定	active	corpus		2026-12-08T16:51:26+09:00
-v736	tmp/re/v736_wrap_split.md	確定	active	corpus		2026-12-08T17:08:15+09:00
-v737	tmp/re/v737_wrap_stop_trim.md	確定	active	corpus		2026-12-08T17:20:46+09:00
-v738	tmp/re/v738_depth_apply.md	確定	active	corpus		2026-12-08T19:09:25+09:00
-v739	tmp/re/v739_render_reads.md	確定	active	corpus		2026-12-08T18:16:47+09:00
-v740	tmp/re/v740_fca_fcb.md	確定	active	corpus		2026-12-08T18:31:17+09:00
-v741	tmp/re/v741_branch_closure.md	確定	active	corpus		2026-12-08T18:38:33+09:00
-v742	tmp/re/v742_residuals.md	確定	active	corpus		2026-12-08T18:45:38+09:00
-v743	tmp/re/v743_fontflag_mod1a.md	確定	active	corpus		2026-12-08T19:03:59+09:00
-v744	tmp/re/v744_e7c0_fidiv.md	確定	active	corpus		2026-12-08T19:18:41+09:00
-v745a	tmp/re/v745a_d10_9slice_uv.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v745b	tmp/re/v745b_partb_scope.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v746a	tmp/re/v746a_depth_order.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v746b	tmp/re/v746b_xobse_ref.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v746c	tmp/re/v746c_zword_calib.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v747	tmp/re/v747_z_cumulative.md	確定	active	corpus		2026-12-08T19:59:17+09:00
-v748	tmp/re/v748_input_fields.md	確定	active	corpus		2026-12-08T20:04:06+09:00
-v749	tmp/re/v749_input_names.md	確定	active	corpus		2026-12-08T20:46:15+09:00
-v750	tmp/re/v750_bhk_legacy.md	確定	active	corpus		2026-12-08T21:06:15+09:00
-v751	tmp/re/v751_pressed_order.md	確定	active	corpus		2026-12-08T20:33:48+09:00
-v752	tmp/re/v752_class_cmp.md	確定	active	corpus		2026-12-08T20:54:22+09:00
-v753	tmp/re/v753_b39440_cmp.md	確定	active	corpus		2026-12-08T20:50:02+09:00
-v754	tmp/re/v754_derived_recalc.md	確定	active	corpus		2026-12-08T20:58:19+09:00
-v755	tmp/re/v755_9slice_uv.md	確定	active	corpus		2026-12-08T21:10:01+09:00
-v756	tmp/re/v756_pagenum.md	確定	active	corpus		2026-12-08T21:12:44+09:00
-v757	tmp/re/v757_fc_fca_readback.md	確定	active	corpus		2026-12-08T21:09:26+09:00
-v758	tmp/re/v758_pagecount.md	確定	active	corpus		2026-12-08T21:13:29+09:00
-v759	tmp/re/v759_frame_loop.md	確定	active	corpus		2026-12-08T21:19:33+09:00
-v076	tmp/re/v076_data_relationship_map.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v762	tmp/re/v762_clamp_bounds.md	確定	active	corpus		2026-12-08T21:14:43+09:00
-v763	tmp/re/v763_update_order.md	確定	active	corpus		2026-12-09T08:50:13+09:00
-v764	tmp/re/v764_t235_patch.md	確定	active	corpus		2026-12-09T09:02:47+09:00
-v765	tmp/re/v765_bhk_cinfo_tail.md	確定	active	corpus		2026-12-09T09:19:17+09:00
-v766	tmp/re/v766_taskid_manual.md	確定	active	corpus		2026-12-09T08:56:29+09:00
-v767	tmp/re/v767_canvas_scale_impl.md	確定	active	corpus		2026-12-09T09:51:34+09:00
-v768	tmp/re/v768_lastwriter_cond.md	確定	active	corpus		2026-12-09T10:10:39+09:00
-v769	tmp/re/v769_name_unchanged.md	確定	active	corpus		2026-12-09T13:04:35+09:00
-v770	tmp/re/v770_mag_null.md	確定	active	corpus		2026-12-09T13:05:11+09:00
-v771	tmp/re/v771_bhk_table.md	確定	active	corpus		2026-12-09T11:39:20+09:00
-v772	tmp/re/v772_research_gmst.md	確定	active	corpus		2026-12-09T11:29:34+09:00
-v773	tmp/re/v773_esm_gmst.md	推測	active	corpus		2026-12-09T11:07:59+09:00
-v774	tmp/re/v774_derived_family.md	確定	active	corpus		2026-12-09T11:45:02+09:00
-v775	tmp/re/v775_crop_consumer.md	確定	active	corpus		2026-12-09T12:38:15+09:00
-v776	tmp/re/v776_bsstreamheader.md	確定	active	corpus		2026-12-09T13:03:53+09:00
-v777	tmp/re/v777_xml_traits.md	確定	active	corpus		2026-12-09T12:20:31+09:00
-v778	tmp/re/v778_doc_code_divergence.md	確定	active	corpus		2026-12-09T17:53:14+09:00
-v779	tmp/re/v779_bhk_residuals.md	確定	active	corpus		2026-12-09T14:39:19+09:00
-v780	tmp/re/v780_gmst_cache.md	確定	active	corpus		2026-12-09T14:55:26+09:00
-v781	tmp/re/v781_text_residuals.md	確定	active	corpus		2026-12-09T15:10:24+09:00
-v782	tmp/re/v782_nif_scan_gap.md	確定	active	corpus		2026-12-09T14:50:45+09:00
-v783	tmp/re/v783_class_flag.md	確定	active	corpus		2026-12-09T14:55:26+09:00
-v784	tmp/re/v784_l2_runbook.md	確定	active	corpus		2026-12-09T14:46:42+09:00
-v785	tmp/re/v785_y_value.md	確定	active	corpus		2026-12-09T15:19:03+09:00
-v786	tmp/re/v786_tree_class.md	確定	active	corpus		2026-12-09T15:10:24+09:00
-v787	tmp/re/v787_gmst_mismatch.md	確定	active	corpus		2026-12-09T15:15:43+09:00
-v788	tmp/re/v788_depth_parent.md	確定	active	corpus		2026-12-09T15:59:15+09:00
-v789	tmp/re/v789_canon_consistency.md	確定	active	corpus		2026-12-09T16:38:12+09:00
-v079	tmp/re/v079_absorbed_tracking.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v790	tmp/re/v790_trait_consumer_paths.md	確定	active	corpus		2026-12-09T18:21:12+09:00
-v791	tmp/re/v791_click_line_repeat.md	推測	active	corpus		2026-12-09T18:30:57+09:00
-v792	tmp/re/v792_menu_cmd_clicked.md	確定	active	corpus		2026-12-09T18:48:55+09:00
-v793	tmp/re/v793_racesex_click.md	確定	active	corpus		2026-12-09T19:00:39+09:00
-v794	tmp/re/v794_menu_click_ids.md	確定	active	corpus		2026-12-09T19:04:09+09:00
-v795	tmp/re/v795_class_factory.md	確定	active	corpus		2026-12-09T19:16:08+09:00
-v796	tmp/re/v796_selectors.md	確定	active	corpus		2026-12-09T19:16:08+09:00
-v797	tmp/re/v797_user_traits.md	確定	active	corpus		2026-12-09T19:10:21+09:00
-v798	tmp/re/v798_xdefault.md	確定	active	corpus		2026-12-09T19:17:24+09:00
-v799	tmp/re/v799_clicked_writers.md	確定	active	corpus		2026-12-09T19:07:27+09:00
-v080	tmp/re/v080_partB_globals.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v800	tmp/re/v800_user3_persistence.md	確定	active	corpus		2026-12-10T14:26:38+09:00
-v081	tmp/re/v081_shader_ini_residual.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v083	tmp/re/v083_col14_meaning.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v084	tmp/re/v084_sync_idempotency.md	推測	active	corpus		2026-12-18T09:55:20+09:00
-v862	tmp/re/v862_aa_book_wrap.md	確定	active	corpus		2026-12-11T16:51:09+09:00
-v863	tmp/re/v863_ab_misc.md	確定	active	corpus		2026-12-11T16:51:09+09:00
-v864	tmp/re/v864_ac_ps3.md	裁定	active	corpus		2026-12-11T17:09:00+09:00
-v871	tmp/re/v871_ad_hud_magic.md	確定	active	corpus		2026-12-12T23:42:40+09:00
-v872	tmp/re/v872_ae_scroll.md	確定	active	corpus		2026-12-12T23:42:40+09:00
-v880	tmp/re/v880_ag_book_select_set.md	推測	active	corpus		2026-12-18T09:25:31+09:00
-v881	tmp/re/v881_ah_book_flags_book_data_bits.md	推測	active	corpus		2026-12-18T09:25:31+09:00
-v882	tmp/re/v882_ai_font_assets_report.md	推測	active	corpus		2026-12-18T09:25:31+09:00
-v883	tmp/re/v883_aj_vertical_cap.md	確定	active	corpus		2026-12-13T16:43:46+09:00
-v884	tmp/re/v884_ak_pagecount_rounding.md	確定	active	corpus		2026-12-13T16:43:46+09:00
-v885	tmp/re/v885_al_font_face.md	推測	active	corpus		2026-12-13T16:43:46+09:00
-v886	tmp/re/v886_am_font_face_persist.md	確定	active	corpus		2026-12-13T16:51:31+09:00
-v887	tmp/re/v887_an_face_draw_scale.md	確定	active	corpus		2026-12-13T18:17:16+09:00
-v888	tmp/re/v888_ao_page_split.md	確定	active	corpus		2026-12-13T18:20:18+09:00
-v889	tmp/re/v889_ap_scissor_clip.md	裁定	active	corpus		2026-12-18T09:25:31+09:00
-v891	tmp/re/v891_af_book_tags_port.md	確定	active	corpus		2026-12-12T23:42:40+09:00
-v090	tmp/re/v090_b350d8_triangle.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v900	tmp/re/v900_longrun_book_pilot.md	確定	active	corpus		2026-12-13T16:39:53+09:00
-v901	tmp/re/v901_img_census.md	記録	active	corpus		2026-12-18T09:25:31+09:00
-v902	tmp/re/v902_depth_census.md	裁定	active	corpus		2026-12-18T09:25:31+09:00
-v903	tmp/re/v903_pages_baseline_split.md	記録	active	corpus		2026-12-18T09:25:31+09:00
-v904	tmp/re/v904_img_rules.md	hub	active	corpus		2026-12-18T09:25:31+09:00
-v905	tmp/re/v905_img_pixels.md	推測	active	corpus		2026-12-18T09:25:31+09:00
-v906	tmp/re/v906_img_run_y.md	裁定	active	corpus		2026-12-18T09:25:31+09:00
-v907	tmp/re/v907_img_y_axis.md	推測	active	corpus		2026-12-18T09:25:31+09:00
-v908	tmp/re/v908_row_z_store.md	記録	active	corpus		2026-12-18T09:25:31+09:00
-v909	tmp/re/v909_elem_origin.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v091	tmp/re/v091_ini_defaults.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v910	tmp/re/v910_scroll_layout.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v911	tmp/re/v911_scroll_slider.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v912	tmp/re/v912_glyph_h_metrics.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v913	tmp/re/v913_scroll_textures.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v914	tmp/re/v914_scroll_traits.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v915	tmp/re/v915_book_mark.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v916	tmp/re/v916_dlc_img3.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v917	tmp/re/v917_hr_coverage.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v918	tmp/re/v918_pageturn_sound.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v919	tmp/re/v919_page_round.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v092	tmp/re/v092_shader_renderer_bundle.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v920	tmp/re/v920_book_outer_backlog.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v921	tmp/re/v921_scrollbar_9slice.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v922	tmp/re/v922_hr_consecutive_collapse.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v923	tmp/re/v923_analysis_gap.md	確定	active	corpus		2026-12-18T09:25:31+09:00
-v924	tmp/re/v924_npc_record_matrix.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v925	tmp/re/v925_race_beast.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v926	tmp/re/v926_biped_slots.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v927	tmp/re/v927_anim_struct.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v928	tmp/re/v928_facegen_struct.md	hub	active	corpus		2026-12-18T09:25:39+09:00
-v929	tmp/re/v929_bmdt_audit.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v093	tmp/re/v093_gmst_gt_residuals.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v930	tmp/re/v930_asset_refs.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v931	tmp/re/v931_achr_unread.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v932	tmp/re/v932_pack_struct.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v933	tmp/re/v933_crea_matrix.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v934	tmp/re/v934_bmdt_census.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v935	tmp/re/v935_si_bsa_order.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v936	tmp/re/v936_attach_nodes.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v937	tmp/re/v937_si_ctl.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v938	tmp/re/v938_egm_targets.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v939	tmp/re/v939_crea_tag_triage.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v094	tmp/re/v094_boundary_dups.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v940	tmp/re/v940_skin_struct.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v941	tmp/re/v941_vertex_format.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v942	tmp/re/v942_facegen_apply.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v943	tmp/re/v943_xesp_xrgd.md	確定	active	corpus		2026-12-18T09:25:39+09:00
-v944	tmp/re/v944_pack_states.md	hub	active	corpus		2026-12-18T09:25:46+09:00
-v945	tmp/re/v945_anim_groups.md	確定	active	corpus		2026-12-18T09:25:46+09:00
-v946	tmp/re/v946_pack_residual.md	確定	active	corpus		2026-12-18T09:25:46+09:00
-v947	tmp/re/v947_bsa_sticky_exe.md	確定	active	corpus		2026-12-18T09:25:51+09:00
-v948	tmp/re/v948_status_report.md	確定	active	corpus		2026-12-18T09:25:51+09:00
-v949	tmp/re/v949_ci_recovery_side_effects.md	確定	active	corpus		2026-12-18T09:25:51+09:00
-v095	tmp/re/v095_tree_map_owner.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v950	tmp/re/v950_followup_303.md	確定	active	corpus		2026-12-18T09:25:51+09:00
-v951	tmp/re/v951_context_id_and_pixel.md	確定	active	corpus		2026-12-18T09:25:51+09:00
-v952	tmp/re/v952_corpus_prep_blockers.md	確定	active	corpus		2026-12-18T09:25:51+09:00
-v955	tmp/re/v955_duplicate_override_note.md	記録	active	corpus		2026-12-18T09:10:46+09:00
-v956	tmp/re/v956_dup_verification.md	記録	active	corpus		2026-12-18T09:10:46+09:00
-v957	tmp/re/v957_port_saveslot_residuals6.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v958	tmp/re/v958_sSpecialization_gmst_count.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v959	tmp/re/v959_gap_caller_winmain.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v096	tmp/re/v096_gap_instances_crosscheck.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-v960	tmp/re/v960_crt_init_table_walker.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v961	tmp/re/v961_v62_residuals4.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v962	tmp/re/v962_tail_payload_bundle.md	確定	active	corpus		2026-12-18T09:10:46+09:00
-v963	tmp/re/v963_wrapper_ledger_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v964	tmp/re/v964_menu_field_slots_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v965	tmp/re/v965_94_owner_main_setfield_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v966	tmp/re/v966_generic_entity_idx21_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v967	tmp/re/v967_menu_slot_usage_order_ruling.md	裁定	active	corpus		2026-12-18T09:10:46+09:00
-v097	tmp/re/v097_forwarder_family_map.md	確定	active	corpus		2026-12-18T09:55:20+09:00
-x001	tmp/re/x001_data_relmap.md	legacy	active	corpus		2026-12-18T09:10:46+09:00
-x002	tmp/re/x002_data_relmap2.md	legacy	active	corpus		2026-12-18T09:10:46+09:00
-x003	tmp/re/x003_review_batch1_20261027.md	legacy	active	corpus		2026-12-18T09:10:46+09:00
-x004	tmp/re/x004_spell_870.md	legacy	active	corpus		2026-12-18T09:10:46+09:00
-x005	tmp/re/x005_v4v9_unresolved_report.md	legacy	active	corpus		2026-12-18T09:10:46+09:00
-v953	tmp/re/v953_idmap.tsv	記録	active	infra		2026-12-18T09:08:41+09:00
-v954	tmp/re/v954_claim_audit.md	記録	active	aj		2026-12-18T09:27:28+09:00
-v968	tmp/re/v968_multiclaim_list.md	記録	active	corpus		2026-12-18T09:28:24+09:00
-v969	tmp/re/v969_nif_block_census.md	記録	active	ak		2026-12-18T10:08:46+09:00
-v970	tmp/re/v970_sound_paths.md	記録	active	al		2026-12-18T10:08:46+09:00
-v971	tmp/re/v971_split_plan.tsv	記録	active	infra		2026-12-18T10:16:12+09:00
-v972	tmp/re/v972_img_rules_r1.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v973	tmp/re/v973_img_rules_r2_markers_oracle_set.md	裁定	void	corpus	v972	2026-12-18T10:47:40+09:00
-v974	tmp/re/v974_img_rules_addendum1.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v975	tmp/re/v975_img_rules_addendum2.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v976	tmp/re/v976_img_rules_addendum3.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v977	tmp/re/v977_img_rules_addendum4.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v978	tmp/re/v978_img_rules_addendum5_6.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v979	tmp/re/v979_img_rules_addendum7.md	裁定	active	corpus		2026-12-18T10:47:40+09:00
-v980	tmp/re/v980_facegen_struct_s1.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v981	tmp/re/v981_facegen_struct_s2.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v982	tmp/re/v982_facegen_struct_s3.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v983	tmp/re/v983_facegen_struct_s4.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v984	tmp/re/v984_pack_states_s1.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v985	tmp/re/v985_pack_states_s2.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v986	tmp/re/v986_pack_states_s3.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v987	tmp/re/v987_pack_states_s4.md	裁定	active	corpus		2026-12-18T10:52:08+09:00
-v988	tmp/re/v988_pack_states_s5.md	裁定	void	corpus	v987	2026-12-18T10:52:08+09:00
-v989	tmp/re/v989_registry_map_ruling_s1.md	裁定	void	corpus	v521	2026-12-18T10:52:08+09:00
-v990	tmp/re/v990_registry_map_ruling_s2.md	裁定	void	corpus	v989	2026-12-18T10:52:08+09:00
-v991	tmp/re/v991_bhk_residuals_s1.md	裁定	void	corpus	v779	2026-12-18T10:52:08+09:00
-v992	tmp/re/v992_bhk_residuals_s2.md	裁定	void	corpus	v991	2026-12-18T10:52:08+09:00
-v993	tmp/re/v993_v61_headless_relabel_s1.md	裁定	void	corpus	v994	2026-12-18T10:52:08+09:00
-v994	tmp/re/v994_v61_headless_relabel_s2.md	裁定	void	corpus	v284	2026-12-18T10:52:08+09:00
-v995	tmp/re/v995_v61_headless_relabel_s3.md	裁定	void	corpus	v994	2026-12-18T10:52:08+09:00
-v996	tmp/re/v996_bundle_bb_ruling_s1.md	裁定	void	corpus	v347	2026-12-18T10:52:08+09:00
-v997	tmp/re/v997_bundle_bb_ruling_s2.md	裁定	void	corpus	v996	2026-12-18T10:52:08+09:00
-v998	tmp/re/v998_n5b_final_ruling_s1.md	裁定	void	corpus	v349	2026-12-18T10:52:08+09:00
-v999	tmp/re/v999_n5b_final_ruling_s2.md	裁定	void	corpus	v998	2026-12-18T10:52:08+09:00
+id	filename	kind	state	owner	alias_of	created	created_src
+v075a	tmp/re/v075a_findings.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v075b	tmp/re/v075b_findings.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v121	tmp/re/v121_gt_corrections.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v126	tmp/re/v126_bind_crt_bootstrap.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v127	tmp/re/v127_labelless_cat3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v128	tmp/re/v128_winmain_tail.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v129	tmp/re/v129_shader_slot_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v013	tmp/re/v013_saveinifiles_basetype.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v130	tmp/re/v130_ini_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v131	tmp/re/v131_impl18_arrival.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v132	tmp/re/v132_exception_dispatcher.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v133	tmp/re/v133_full_dup_scan.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v134	tmp/re/v134_forwarder_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v135	tmp/re/v135_tree_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v136	tmp/re/v136_doc_append.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v137	tmp/re/v137_v80_global_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v138	tmp/re/v138_b16_alarm_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v139	tmp/re/v139_b17_table2_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v140	tmp/re/v140_e8_66_finalization.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v141	tmp/re/v141_b19_quest_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v142	tmp/re/v142_s7010_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v015	tmp/re/v015_v20_v22_ledger_audit.md	推測	active	corpus		2026-11-12T11:32:48+09:00	follow
+v155	tmp/re/v155_label_ledger_union.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v156	tmp/re/v156_tail_band_identity.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v157	tmp/re/v157_runtime_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v158	tmp/re/v158_slot_opcode_map.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v159	tmp/re/v159_renderer_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v160	tmp/re/v160_ini_log_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v161	tmp/re/v161_quest_extra_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v162	tmp/re/v162_gap_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v163	tmp/re/v163_gt_slot_semantics.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v164	tmp/re/v164_esm_gate_spec.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v165	tmp/re/v165_v140_recompute.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v166	tmp/re/v166_eh_funclet_ledger.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v167	tmp/re/v167_v144_apply_log.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v168	tmp/re/v168_v143_apply_log.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v169	tmp/re/v169_v140_correction_log.md	記録	active	corpus		2026-11-12T11:32:48+09:00	direct
+v017	tmp/re/v017_scripteffect_noop_report.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v170	tmp/re/v170_ledger_granularity.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v171	tmp/re/v171_gt_candidates.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v172	tmp/re/v172_runtime_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v173	tmp/re/v173_small_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v174	tmp/re/v174_gap_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v175	tmp/re/v175_v144_skips.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v176	tmp/re/v176_esm_gate_spec2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v177	tmp/re/v177_gt_slot_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v178	tmp/re/v178_runtime_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v179	tmp/re/v179_csv_crosscheck.md	記録	active	corpus		2026-11-12T11:32:48+09:00	direct
+v018	tmp/re/v018_indirect_report.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v180	tmp/re/v180_letter_rows_audit.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v181	tmp/re/v181_esm_integration.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v182a	tmp/re/v182a_asset_integration.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v182b	tmp/re/v182b_asset_integration_completed_0748.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v183	tmp/re/v183_renderer_stream_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v184a	tmp/re/v184a_engine_small_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v184b	tmp/re/v184b_engine_small_residuals_completed_1200.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v185	tmp/re/v185_gameplay_residuals56.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v186	tmp/re/v186_havok_ray_pathing.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v187	tmp/re/v187_anim_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v188	tmp/re/v188_magic_wave3_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v189	tmp/re/v189_esm_ledger_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v190	tmp/re/v190_graphics_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v191	tmp/re/v191_engine_gameplay_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v192	tmp/re/v192_havok_magic_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v193a	tmp/re/v193a_opcode_gt_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v193b	tmp/re/v193b_opid29_supplement.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v195	tmp/re/v195_pick_pathing_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v196	tmp/re/v196_avoidance_ini_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v197	tmp/re/v197_magic_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v198	tmp/re/v198_opcode_gt_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v199	tmp/re/v199_esm_alarm_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v200	tmp/re/v200_process_list_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v201	tmp/re/v201_opcode_gt_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v202	tmp/re/v202_magic_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v203	tmp/re/v203_esm_alarm_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v204	tmp/re/v204_process_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v205	tmp/re/v205_havok_ini_naming.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v206	tmp/re/v206_ci_host_tests_gap.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v207	tmp/re/v207_ledger_re_backfill.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v208	tmp/re/v208_gmst_mixed_names.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v209	tmp/re/v209_rdebugtextcolor.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v210	tmp/re/v210_84keys_origin.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v211	tmp/re/v211_graphify_policy.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v212	tmp/re/v212_orphan_integration_policy.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v213	tmp/re/v213_pseudo_link_format.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v214	tmp/re/v214_ledger_corrections.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v215	tmp/re/v215_supermemory_cleanup.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v216	tmp/re/v216_opcode_gt_names7.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v217	tmp/re/v217_process_havok_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v218	tmp/re/v218_ini_docs_bundle3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v219	tmp/re/v219_color_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v220	tmp/re/v220_orphan_integrate_draft.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v221	tmp/re/v221_opcode_gt_names8.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v222	tmp/re/v222_process_havok_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v223	tmp/re/v223_ini_docs_bundle4.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v224	tmp/re/v224_orphan_integrate_draft2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v226	tmp/re/v226_esm_count_caliber_draft.md	推測	active	corpus		2026-11-12T11:32:48+09:00	direct
+v227	tmp/re/v227_opcode_gt_names9.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v228	tmp/re/v228_process_havok_residuals4.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v229	tmp/re/v229_data_relationship_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v230	tmp/re/v230_relationship_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v231	tmp/re/v231_opcode_gt_names10.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v232	tmp/re/v232_color_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v233	tmp/re/v233_relationship_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v234	tmp/re/v234_process_havok_residuals5.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v235	tmp/re/v235_port_alchemy_settings_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v236	tmp/re/v236_port_mgef_settings_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v237	tmp/re/v237_port_mgef_settings_residuals3.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v238	tmp/re/v238_port_mgef_residuals4.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v239	tmp/re/v239_port_mgef_residuals5.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v024	tmp/re/v024_mgef_codes.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v240	tmp/re/v240_process_havok_residuals6.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v241	tmp/re/v241_port_mgef_residuals6.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v242	tmp/re/v242_opcode_gt_names11.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v243	tmp/re/v243_process_havok_residuals7.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v244	tmp/re/v244_port_saveslot_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v245	tmp/re/v245_process_havok_residuals8.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v246	tmp/re/v246_port_saveslot_residuals2.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v247	tmp/re/v247_process_havok_residuals9.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v248	tmp/re/v248_port_saveslot_residuals3.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v249	tmp/re/v249_process_havok_residuals10.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v025	tmp/re/v025_shutdown_report.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v250	tmp/re/v250_port_saveslot_residuals4.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v251	tmp/re/v251_process_havok_residuals11.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v253	tmp/re/v253_port_saveslot_residuals5.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v254	tmp/re/v254_process_havok_residuals12.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v255a	tmp/re/v255a_object_lod_structure.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v255b	tmp/re/v255b_docs_re_exe_report_draft.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v256	tmp/re/v256_opcode_gt_names12.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v257	tmp/re/v257_opcode_gt_names13.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v258a	tmp/re/v258a_object_lod_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v258b	tmp/re/v258b_docs_re_exe_report_draft2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v259	tmp/re/v259_process_havok_residuals13.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v260	tmp/re/v260_lod_matrix_consumer.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v261	tmp/re/v261_clas_service_flags.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v262	tmp/re/v262_barter_pricing.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v263	tmp/re/v263_video_settings_labels.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v264	tmp/re/v264_bundle_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v265	tmp/re/v265_opcode_gt_names14.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v266	tmp/re/v266_object_lod_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v267	tmp/re/v267_process_havok_residuals14.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v268	tmp/re/v268_opcode_gt_names15.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v269	tmp/re/v269_lod_havok_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v270	tmp/re/v270_menu_params_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v271	tmp/re/v271_misc_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v272	tmp/re/v272_opcode_gt_names16.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v273	tmp/re/v273_ui_misc_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v274	tmp/re/v274_opcode_gt_names17.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v275	tmp/re/v275_ui_residuals2.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v276	tmp/re/v276_ui_ini_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v277	tmp/re/v277_re_port_bridge_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v278	tmp/re/v278_slg_residuals_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v279	tmp/re/v279_barter_formula_ledger_corrections.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v280	tmp/re/v280_slg_attr_mask_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v281	tmp/re/v281_slg_cleanup_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v282	tmp/re/v282_slg_tail_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v283	tmp/re/v283_slg_model_tail_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v284	tmp/re/v284_v61_headless_relabel.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v285	tmp/re/v285_v72_b333c4_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v286	tmp/re/v286_v75_annotation_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v287	tmp/re/v287_v76_data_map_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v288	tmp/re/v288_misc_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v289	tmp/re/v289_extra_space_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v029	tmp/re/v029_iat_report.md	推測	active	corpus		2026-11-12T11:32:48+09:00	follow
+v290	tmp/re/v290_copilot_bundle_v2_proposal.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v291	tmp/re/v291_getter_thunk_scope.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v292	tmp/re/v292_v220_residual_check.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v293	tmp/re/v293_v219_residual_check.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v296	tmp/re/v296_v283_v288_approval_materials.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v297	tmp/re/v297_changeflags_ledger_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v298	tmp/re/v298_ini_registration_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v299	tmp/re/v299_pending_mask_setter.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v003	tmp/re/v003_audit_report.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v300	tmp/re/v300_ini_three_layer_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v301	tmp/re/v301_micro_residuals_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v302	tmp/re/v302_array_index_domain.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v303	tmp/re/v303_ref_change_state_assessment.md	記録	active	corpus		2026-11-12T11:32:48+09:00	direct
+v304	tmp/re/v304_ref_change_state_evidence.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v305	tmp/re/v305_ess_record_evidence.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v306	tmp/re/v306_warnings_path_evidence.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v307	tmp/re/v307_saveheader_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v308	tmp/re/v308_warnings_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v309	tmp/re/v309_saveheader_followup.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v031	tmp/re/v031_medt_deadcode.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v310	tmp/re/v310_warnings_flush_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v311	tmp/re/v311_label_dispatch_crosscheck.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v312	tmp/re/v312_phase2_gate_verification.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v313	tmp/re/v313_save_ess_boundary_followup.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v314	tmp/re/v314_v310_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v315	tmp/re/v315_v312_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v316	tmp/re/v316_v313_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v317	tmp/re/v317_v315_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v318	tmp/re/v318_v314_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v319	tmp/re/v319_v317_static_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v032	tmp/re/v032_esm_efid_report.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v320	tmp/re/v320_ess_dynamic_phaseA.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v321	tmp/re/v321_v318_next_bundle_H.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v322	tmp/re/v322_v316_v320_next_bundle_I.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v323	tmp/re/v323_v319_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v324	tmp/re/v324_crash_rootcause.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v325	tmp/re/v325_v318_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v326	tmp/re/v326_v322_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v327	tmp/re/v327_v324_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v328	tmp/re/v328_ess_phaseB_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v329	tmp/re/v329_v323_residuals.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v330	tmp/re/v330_v325_next_bundle_Q_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v331	tmp/re/v331_v327_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v334	tmp/re/v334_ess_next_bundle_T_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v335	tmp/re/v335_v317_stage2_static.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v336	tmp/re/v336_next_bundle_U_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v337	tmp/re/v337_v326_next_bundle_S_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v338	tmp/re/v338_plus_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v339	tmp/re/v339_ess_next_bundle_V_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v340	tmp/re/v340_v329_next_bundle_P2_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v341	tmp/re/v341_v337_v339_next_bundle_W_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v342	tmp/re/v342_bundle_Q2R2_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v343	tmp/re/v343_bundle_X_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v344	tmp/re/v344_bundle_Y_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v345	tmp/re/v345_bundle_Z_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v346	tmp/re/v346_bundle_AA_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v347	tmp/re/v347_bundle_BB_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v348	tmp/re/v348_n5b_recheck_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v349	tmp/re/v349_n5b_final_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v035	tmp/re/v035_mgef_code_report.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v350	tmp/re/v350_n5b_load_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v351	tmp/re/v351_chargen_structure_survey.md	確定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v352a	tmp/re/v352a_chargen_name_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v352b	tmp/re/v352b_race_sex_name_flow.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v353a	tmp/re/v353a_chargen_page_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v353b	tmp/re/v353b_racsex_page_slider.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v354	tmp/re/v354_v350_residuals_ruling.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	direct
+v355	tmp/re/v355_r4_null_slot_ruling.md	裁定	active	corpus		2026-11-13T12:27:20+09:00	direct
+v356	tmp/re/v356_pass2_tail0_loadside_ruling.md	裁定	active	corpus		2026-11-13T12:27:20+09:00	direct
+v357	tmp/re/v357_named5_ruling.md	裁定	active	corpus		2026-11-13T18:27:14+09:00	direct
+v358	tmp/re/v358_bundle5_bss_nidx9_ruling.md	裁定	active	corpus		2026-11-13T18:27:14+09:00	direct
+v359	tmp/re/v359_gridcellarray_ruling.md	裁定	active	corpus		2026-11-13T18:27:14+09:00	direct
+v360	tmp/re/v360_writer_flags_tail_ruling.md	裁定	active	corpus		2026-11-13T18:50:15+09:00	direct
+v361	tmp/re/v361_nidx9_deviceflag_ruling.md	裁定	active	corpus		2026-11-14T13:37:25+09:00	direct
+v362	tmp/re/v362_lowresiduals_bundle_ruling.md	裁定	active	corpus		2026-11-14T13:37:25+09:00	direct
+v363	tmp/re/v363_racesex_cancel_exit_ruling.md	裁定	active	corpus		2026-11-14T16:56:53+09:00	direct
+v364	tmp/re/v364_stats_credits_supply_ruling.md	裁定	active	corpus		2026-11-14T19:43:40+09:00	direct
+v365	tmp/re/v365_racesex_save_side_ruling.md	裁定	active	corpus		2026-11-14T21:49:21+09:00	direct
+v366	tmp/re/v366_credits_unlock_esc_ruling.md	裁定	active	corpus		2026-11-14T22:33:15+09:00	direct
+v367	tmp/re/v367_racesex_layout_dimensions_ruling.md	裁定	active	corpus		2026-11-15T00:00:15+09:00	direct
+v368	tmp/re/v368_font_vertical_ruling.md	裁定	active	corpus		2026-11-15T00:00:15+09:00	direct
+v369	tmp/re/v369_race_playable_flag_ruling.md	裁定	active	corpus		2026-11-15T09:09:35+09:00	direct
+v370	tmp/re/v370_name_validation_ruling.md	裁定	active	corpus		2026-11-15T09:09:35+09:00	direct
+v371	tmp/re/v371_nif_resolve_ruling.md	裁定	active	corpus		2026-11-15T09:09:35+09:00	direct
+v372	tmp/re/v372_nif_resolve_residuals_ruling.md	裁定	active	corpus		2026-11-15T10:08:52+09:00	direct
+v373	tmp/re/v373_registry_identity_ruling.md	裁定	active	corpus		2026-11-15T10:23:43+09:00	direct
+v374	tmp/re/v374_interpolator_array_build_ruling.md	裁定	active	corpus		2026-11-15T10:33:05+09:00	direct
+v375	tmp/re/v375_singleton_vs_global_ruling.md	裁定	active	corpus		2026-11-15T10:41:45+09:00	direct
+v376	tmp/re/v376_storetargets_residuals_ruling.md	裁定	active	corpus		2026-11-15T10:57:16+09:00	direct
+v377	tmp/re/v377_deactivate_state_ruling.md	裁定	active	corpus		2026-11-15T11:06:00+09:00	direct
+v378	tmp/re/v378_state25_activate_ruling.md	裁定	active	corpus		2026-11-15T11:18:30+09:00	direct
+v379	tmp/re/v379_activate_flag_ruling.md	裁定	active	corpus		2026-11-15T11:30:57+09:00	direct
+v038	tmp/re/v038_413a90_branches.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v380	tmp/re/v380_activate_s1s2_ruling.md	裁定	active	corpus		2026-11-15T11:42:18+09:00	direct
+v381	tmp/re/v381_s1_priority_ruling.md	裁定	active	corpus		2026-11-15T11:51:35+09:00	direct
+v382	tmp/re/v382_s3s4_weight_path_ruling.md	裁定	active	corpus		2026-11-15T12:28:31+09:00	direct
+v383	tmp/re/v383_activate_flag_trigger_ruling.md	裁定	active	corpus		2026-11-15T12:41:16+09:00	direct
+v384	tmp/re/v384_manager_notify_ruling.md	裁定	active	corpus		2026-11-15T12:48:32+09:00	direct
+v385	tmp/re/v385_clone_load_paths_ruling.md	裁定	active	corpus		2026-11-15T12:59:52+09:00	direct
+v386	tmp/re/v386_blockflag_priority_ruling.md	裁定	active	corpus		2026-11-15T13:09:55+09:00	direct
+v387	tmp/re/v387_offset_field_ruling.md	裁定	active	corpus		2026-11-15T13:29:24+09:00	direct
+v388	tmp/re/v388_seq_fields_ruling.md	裁定	active	corpus		2026-11-15T13:38:28+09:00	direct
+v389	tmp/re/v389_setadd_ruling.md	裁定	active	corpus		2026-11-15T13:52:48+09:00	direct
+v039	tmp/re/v039_exe_only_codes.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v390	tmp/re/v390_timeremap_ruling.md	裁定	active	corpus		2026-11-15T14:45:54+09:00	direct
+v391	tmp/re/v391_morph_flag_ruling.md	裁定	active	corpus		2026-11-15T15:03:55+09:00	direct
+v392	tmp/re/v392_blend_bridge_ruling.md	裁定	active	corpus		2026-11-15T15:17:09+09:00	direct
+v393	tmp/re/v393_state34_ruling.md	裁定	active	corpus		2026-11-15T16:57:07+09:00	direct
+v394	tmp/re/v394_element_copy_ruling.md	裁定	active	corpus		2026-11-15T17:29:40+09:00	direct
+v395	tmp/re/v395_manager_update_ruling.md	裁定	active	corpus		2026-11-15T18:40:57+09:00	direct
+v396	tmp/re/v396_playgroup_ruling.md	裁定	active	corpus		2026-11-15T18:54:31+09:00	direct
+v397	tmp/re/v397_sweep_this_ruling.md	裁定	active	corpus		2026-11-15T19:12:56+09:00	direct
+v398	tmp/re/v398_slot6_clone_ruling.md	裁定	active	corpus		2026-11-15T19:29:45+09:00	direct
+v399	tmp/re/v399_base_copy_ruling.md	裁定	active	corpus		2026-11-15T19:39:54+09:00	direct
+v040	tmp/re/v040_shader_level.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v400	tmp/re/v400_blockflag_supply_ruling.md	裁定	active	corpus		2026-11-15T20:01:24+09:00	direct
+v401	tmp/re/v401_block_ctor_ruling.md	裁定	active	corpus		2026-11-15T20:17:50+09:00	direct
+v402	tmp/re/v402_sequence_dump_ruling.md	裁定	active	corpus		2026-11-15T20:44:29+09:00	direct
+v403	tmp/re/v403_offset_formula_ruling.md	裁定	active	corpus		2026-11-16T13:49:19+09:00	direct
+v404	tmp/re/v404_seq54_ruling.md	裁定	active	corpus		2026-11-16T15:36:25+09:00	direct
+v405	tmp/re/v405_storetargets_resolve_ruling.md	裁定	active	corpus		2026-11-16T17:14:35+09:00	direct
+v406	tmp/re/v406_clas_specialization_ruling.md	裁定	active	corpus		2026-11-16T18:52:49+09:00	direct
+v407	tmp/re/v407_st1_origin_ruling.md	裁定	active	corpus		2026-11-16T18:58:03+09:00	direct
+v408	tmp/re/v408_lockdepth_ruling.md	裁定	active	corpus		2026-11-16T19:02:46+09:00	direct
+v409	tmp/re/v409_increment_api_ruling.md	裁定	active	corpus		2026-11-16T19:14:05+09:00	direct
+v041	tmp/re/v041_effect_display_name_spec.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v410	tmp/re/v410_skill_writers_ruling.md	裁定	active	corpus		2026-11-16T19:23:21+09:00	direct
+v411	tmp/re/v411_attr_bonus_ruling.md	裁定	active	corpus		2026-11-16T19:31:08+09:00	direct
+v412	tmp/re/v412_iVar10_source_ruling.md	裁定	active	corpus		2026-11-16T19:36:07+09:00	direct
+v413	tmp/re/v413_av_dispatch_ruling.md	裁定	active	corpus		2026-11-16T19:46:31+09:00	direct
+v414	tmp/re/v414_actorbasedata_ruling.md	裁定	active	corpus		2026-11-16T19:53:36+09:00	direct
+v415	tmp/re/v415_epilogue_args_ruling.md	裁定	active	corpus		2026-11-16T20:00:37+09:00	direct
+v416	tmp/re/v416_map_lookup_ruling.md	裁定	active	corpus		2026-11-16T20:05:32+09:00	direct
+v417	tmp/re/v417_b3cd7c_ruling.md	裁定	active	corpus		2026-11-16T20:11:46+09:00	direct
+v418	tmp/re/v418_b3cd7c_type_ruling.md	裁定	active	corpus		2026-11-16T20:21:38+09:00	direct
+v419	tmp/re/v419_b3cd7c_descriptor_ruling.md	裁定	active	corpus		2026-11-16T20:33:28+09:00	direct
+v042	tmp/re/v042_register_thresholds.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v420	tmp/re/v420_palette_stream_ruling.md	裁定	active	corpus		2026-11-16T20:53:17+09:00	direct
+v421	tmp/re/v421_type_identity_ruling.md	裁定	active	corpus		2026-11-16T22:42:41+09:00	direct
+v422	tmp/re/v422_property_reader_ruling.md	裁定	active	corpus		2026-11-16T22:51:10+09:00	direct
+v423	tmp/re/v423_node_layout_ruling.md	裁定	active	corpus		2026-11-16T23:21:00+09:00	direct
+v424	tmp/re/v424_ptr1c_setter_ruling.md	裁定	active	corpus		2026-11-16T23:37:17+09:00	direct
+v425	tmp/re/v425_attach_virtual_ruling.md	裁定	active	corpus		2026-11-16T23:59:31+09:00	direct
+v426	tmp/re/v426_wrapper_ctor_ruling.md	裁定	active	corpus		2026-11-17T00:14:40+09:00	direct
+v427	tmp/re/v427_av_table_ruling.md	裁定	active	corpus		2026-11-17T00:39:39+09:00	direct
+v428	tmp/re/v428_av_table_ext_ruling.md	裁定	active	corpus		2026-11-17T00:47:54+09:00	direct
+v429	tmp/re/v429_av_table_end_ruling.md	裁定	active	corpus		2026-11-17T00:55:17+09:00	direct
+v430	tmp/re/v430_keyword_table_ruling.md	裁定	active	corpus		2026-11-17T01:04:07+09:00	direct
+v431	tmp/re/v431_keyword_consumer_ruling.md	裁定	active	corpus		2026-11-17T01:17:44+09:00	direct
+v432	tmp/re/v432_keyword_lookup_ruling.md	裁定	active	corpus		2026-11-17T01:31:44+09:00	direct
+v433	tmp/re/v433_table_records_ruling.md	裁定	active	corpus		2026-11-17T01:46:16+09:00	direct
+v434	tmp/re/v434_event_table_ruling.md	裁定	active	corpus		2026-11-17T03:09:37+09:00	direct
+v435	tmp/re/v435_record_layout_ruling.md	裁定	active	corpus		2026-11-17T03:53:28+09:00	direct
+v436	tmp/re/v436_flag_consumer_ruling.md	裁定	active	corpus		2026-11-17T04:47:27+09:00	direct
+v437	tmp/re/v437_type_table_ruling.md	裁定	active	corpus		2026-11-17T05:14:33+09:00	direct
+v438	tmp/re/v438_type_consumer_ruling.md	裁定	active	corpus		2026-11-17T05:45:45+09:00	direct
+v439	tmp/re/v439_handler_diff_ruling.md	裁定	active	corpus		2026-11-17T06:02:38+09:00	direct
+v044	tmp/re/v044_4028d0_memory_api.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v440	tmp/re/v440_type_byte_ruling.md	裁定	active	corpus		2026-11-17T06:13:46+09:00	direct
+v441	tmp/re/v441_formtype_ruling.md	裁定	active	corpus		2026-11-17T06:19:27+09:00	direct
+v442	tmp/re/v442_allowlist_ruling.md	裁定	active	corpus		2026-11-17T06:25:18+09:00	direct
+v443	tmp/re/v443_formtype14_ruling.md	裁定	active	corpus		2026-11-17T06:29:46+09:00	direct
+v444	tmp/re/v444_case_index_ruling.md	裁定	active	corpus		2026-11-17T06:35:16+09:00	direct
+v445	tmp/re/v445_ad60_owner_ruling.md	裁定	active	corpus		2026-11-17T06:40:16+09:00	direct
+v446	tmp/re/v446_ffsplit_ruling.md	裁定	active	corpus		2026-11-17T06:45:42+09:00	direct
+v447	tmp/re/v447_av_level_ruling.md	裁定	active	corpus		2026-11-17T06:53:05+09:00	direct
+v448	tmp/re/v448_level_bonus_ruling.md	裁定	active	corpus		2026-11-17T06:58:57+09:00	direct
+v449	tmp/re/v449_player_writer_ruling.md	裁定	active	corpus		2026-11-17T07:05:03+09:00	direct
+v450	tmp/re/v450_loadgame_av_ruling.md	裁定	active	corpus		2026-11-17T07:09:23+09:00	direct
+v451	tmp/re/v451_disp_census_ruling.md	裁定	active	corpus		2026-11-17T07:15:29+09:00	direct
+v452	tmp/re/v452_gap_census_ruling.md	裁定	active	corpus		2026-11-17T07:20:26+09:00	direct
+v453	tmp/re/v453_reader_script_ruling.md	裁定	active	corpus		2026-11-17T07:26:36+09:00	direct
+v454	tmp/re/v454_constellation_ruling.md	裁定	active	corpus		2026-11-17T07:30:43+09:00	direct
+v455	tmp/re/v455_subobject_race_ruling.md	裁定	active	corpus		2026-11-17T07:34:46+09:00	direct
+v456	tmp/re/v456_store_targets_ruling.md	裁定	active	corpus		2026-11-17T07:45:57+09:00	direct
+v457	tmp/re/v457_controller_vtable_ruling.md	裁定	active	corpus		2026-11-17T07:57:50+09:00	direct
+v458	tmp/re/v458_sequence_ptr_ruling.md	裁定	active	corpus		2026-11-17T08:05:28+09:00	direct
+v459	tmp/re/v459_singleton_spell_ruling.md	裁定	active	corpus		2026-11-17T08:17:34+09:00	direct
+v046	tmp/re/v046_god_calls_only.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v460	tmp/re/v460_stringmap_ruling.md	裁定	active	corpus		2026-11-17T08:27:44+09:00	direct
+v461	tmp/re/v461_palette_unreg_ruling.md	裁定	active	corpus		2026-11-17T08:39:34+09:00	direct
+v462	tmp/re/v462_derived_av_ruling.md	裁定	active	corpus		2026-11-17T08:52:47+09:00	direct
+v463	tmp/re/v463_predicate_ruling.md	裁定	active	corpus		2026-11-17T09:01:19+09:00	direct
+v464	tmp/re/v464_clas_recv_ruling.md	裁定	active	corpus		2026-11-17T09:12:54+09:00	direct
+v465	tmp/re/v465_idlookup_ruling.md	裁定	active	corpus		2026-11-17T09:23:08+09:00	direct
+v466	tmp/re/v466_id4c_float_ruling.md	裁定	active	corpus		2026-11-17T09:33:41+09:00	direct
+v467	tmp/re/v467_id4c_consumer_ruling.md	裁定	active	corpus		2026-11-17T09:44:26+09:00	direct
+v468	tmp/re/v468_id4c_set_ruling.md	裁定	active	corpus		2026-11-17T09:58:23+09:00	direct
+v469	tmp/re/v469_coeff_singleton_ruling.md	裁定	active	corpus		2026-11-17T10:11:37+09:00	direct
+v047	tmp/re/v047_string_type_spec.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v470	tmp/re/v470_stat_singleton_ruling.md	裁定	active	corpus		2026-11-17T10:25:35+09:00	direct
+v471	tmp/re/v471_singletons_setter_ruling.md	裁定	active	corpus		2026-11-17T10:38:39+09:00	direct
+v472	tmp/re/v472_bit11_flag_ruling.md	裁定	active	corpus		2026-11-17T10:48:06+09:00	direct
+v473	tmp/re/v473_gate_byte69_ruling.md	裁定	active	corpus		2026-11-17T10:57:15+09:00	direct
+v474	tmp/re/v474_elem_machine_ruling.md	裁定	active	corpus		2026-11-17T11:07:57+09:00	direct
+v475	tmp/re/v475_elem_class_byte69_ruling.md	裁定	active	corpus		2026-11-17T11:13:56+09:00	direct
+v476	tmp/re/v476_getter_predicate_ruling.md	裁定	active	corpus		2026-11-17T11:20:24+09:00	direct
+v477	tmp/re/v477_form64_lineage_ruling.md	裁定	active	corpus		2026-11-17T11:25:08+09:00	direct
+v478	tmp/re/v478_northmarker_ruling.md	裁定	active	corpus		2026-11-17T11:29:56+09:00	direct
+v479	tmp/re/v479_cell_list_ruling.md	裁定	active	corpus		2026-11-17T11:34:51+09:00	direct
+v048	tmp/re/v048_av_names_initializer.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v480	tmp/re/v480_slot170_getter_ruling.md	裁定	active	corpus		2026-11-17T11:39:05+09:00	direct
+v481	tmp/re/v481_linked104_ruling.md	裁定	active	corpus		2026-11-17T11:43:14+09:00	direct
+v482	tmp/re/v482_validate_donor_ruling.md	裁定	active	corpus		2026-11-17T11:47:38+09:00	direct
+v483	tmp/re/v483_3float_init_ruling.md	裁定	active	corpus		2026-11-17T11:51:56+09:00	direct
+v484	tmp/re/v484_setting_map_ruling.md	裁定	active	corpus		2026-11-17T11:56:12+09:00	direct
+v485	tmp/re/v485_data_chunk_map_ruling.md	裁定	active	corpus		2026-11-17T12:00:39+09:00	direct
+v486	tmp/re/v486_record_reader_ruling.md	裁定	active	corpus		2026-11-17T12:05:35+09:00	direct
+v487	tmp/re/v487_gamesetting_refr_ruling.md	裁定	active	corpus		2026-11-17T12:11:38+09:00	direct
+v488	tmp/re/v488_thunk_census_ruling.md	裁定	active	corpus		2026-11-17T12:16:12+09:00	direct
+v489	tmp/re/v489_bit5_iclass_ruling.md	裁定	active	corpus		2026-11-17T12:21:01+09:00	direct
+v049	tmp/re/v049_registry_type.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v490	tmp/re/v490_key_table_ruling.md	裁定	active	corpus		2026-11-17T12:25:10+09:00	direct
+v491	tmp/re/v491_gamesettings_table.md	推測	active	corpus		2026-11-17T12:29:31+09:00	direct
+v492	tmp/re/v492_gated_body_ruling.md	裁定	active	corpus		2026-11-17T12:33:52+09:00	direct
+v493	tmp/re/v493_lazy_bit_node_ruling.md	裁定	active	corpus		2026-11-17T12:38:29+09:00	direct
+v494	tmp/re/v494_map_node_site_ruling.md	裁定	active	corpus		2026-11-17T12:43:01+09:00	direct
+v495	tmp/re/v495_mask_callers_ruling.md	裁定	active	corpus		2026-11-17T12:47:31+09:00	direct
+v496	tmp/re/v496_list_lookup_ruling.md	裁定	active	corpus		2026-11-17T12:51:49+09:00	direct
+v497	tmp/re/v497_player_flags_ruling.md	裁定	active	corpus		2026-11-17T13:05:35+09:00	direct
+v498	tmp/re/v498_bit24_lock_ruling.md	裁定	active	corpus		2026-11-17T13:15:01+09:00	direct
+v499	tmp/re/v499_lock_pair_ruling.md	裁定	active	corpus		2026-11-17T13:25:31+09:00	direct
+v005	tmp/re/v005_ghidra_gaps_report.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v050	tmp/re/v050_vampire_unregistered.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v500	tmp/re/v500_release_count_ruling.md	裁定	active	corpus		2026-11-17T13:35:59+09:00	direct
+v501	tmp/re/v501_havok_map_ruling.md	裁定	active	corpus		2026-11-17T13:45:27+09:00	direct
+v502	tmp/re/v502_rtti_writer_ruling.md	裁定	active	corpus		2026-11-17T13:57:59+09:00	direct
+v503	tmp/re/v503_player_byte7c_ruling.md	裁定	active	corpus		2026-11-17T14:11:34+09:00	direct
+v504	tmp/re/v504_version_getextradata_ruling.md	裁定	active	corpus		2026-11-17T14:25:01+09:00	direct
+v505	tmp/re/v505_version_gate_ruling.md	裁定	active	corpus		2026-11-17T14:35:14+09:00	direct
+v506	tmp/re/v506_node_layout_ruling.md	裁定	active	corpus		2026-11-17T14:48:37+09:00	direct
+v507	tmp/re/v507_node_bits_ruling.md	裁定	active	corpus		2026-11-17T15:01:00+09:00	direct
+v508	tmp/re/v508_dtor_candidate_ruling.md	裁定	active	corpus		2026-11-17T15:20:37+09:00	direct
+v509	tmp/re/v509_reset_verdict_ruling.md	裁定	active	corpus		2026-11-17T15:32:02+09:00	direct
+v051	tmp/re/v051_inisettings_spec.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v510	tmp/re/v510_iat_math_table_ruling.md	裁定	active	corpus		2026-11-17T15:44:07+09:00	direct
+v511	tmp/re/v511_set_replace_iat_ruling.md	裁定	active	corpus		2026-11-17T15:54:52+09:00	direct
+v512	tmp/re/v512_ffid_bit14_ruling.md	裁定	active	corpus		2026-11-17T16:06:46+09:00	direct
+v513	tmp/re/v513_id_correspondence_ruling.md	裁定	active	corpus		2026-11-17T16:19:04+09:00	direct
+v514	tmp/re/v514_slot_d4_reset_ruling.md	裁定	active	corpus		2026-11-17T16:30:40+09:00	direct
+v515	tmp/re/v515_ctor_revival_ruling.md	裁定	active	corpus		2026-11-17T16:42:58+09:00	direct
+v516	tmp/re/v516_tesform_once_ruling.md	裁定	active	corpus		2026-11-17T16:54:28+09:00	direct
+v517	tmp/re/v517_ctor_complete_ruling.md	裁定	active	corpus		2026-11-17T17:07:43+09:00	direct
+v518	tmp/re/v518_current_id_ruling.md	裁定	active	corpus		2026-11-17T17:22:43+09:00	direct
+v519	tmp/re/v519_allocator_mask_ruling.md	裁定	active	corpus		2026-11-17T17:33:52+09:00	direct
+v520	tmp/re/v520_removeextra_ruling.md	裁定	active	corpus		2026-11-17T17:43:10+09:00	direct
+v521	tmp/re/v521_registry_map_ruling.md	裁定	active	corpus		2026-11-17T17:52:30+09:00	direct
+v522	tmp/re/v522_hash_compare_ruling.md	裁定	active	corpus		2026-11-17T18:02:20+09:00	direct
+v523	tmp/re/v523_effectsetting_dtor_ruling.md	裁定	active	corpus		2026-11-17T18:14:48+09:00	direct
+v524	tmp/re/v524_deleteform_ruling.md	裁定	active	corpus		2026-11-17T18:37:06+09:00	direct
+v525	tmp/re/v525_cell_cast_component_table_ruling.md	裁定	active	corpus		2026-11-17T18:45:17+09:00	direct
+v526	tmp/re/v526_tesform_vtable_ruling.md	裁定	active	corpus		2026-11-17T18:49:57+09:00	direct
+v527	tmp/re/v527_tesform_component_virtuals_ruling.md	裁定	active	corpus		2026-11-17T18:54:46+09:00	direct
+v528	tmp/re/v528_tesform_vtable_residual_ruling.md	裁定	active	corpus		2026-11-17T19:04:03+09:00	direct
+v529	tmp/re/v529_save_pipeline_ruling.md	裁定	active	corpus		2026-11-17T19:15:50+09:00	direct
+v530	tmp/re/v530_group_close_ruling.md	裁定	active	corpus		2026-11-17T19:26:00+09:00	direct
+v531	tmp/re/v531_group_membership_ruling.md	裁定	active	corpus		2026-11-18T09:29:37+09:00	direct
+v532	tmp/re/v532_refr_builder_ruling.md	裁定	active	corpus		2026-11-18T10:50:29+09:00	direct
+v533	tmp/re/v533_nextform_ruling.md	裁定	active	corpus		2026-11-18T11:09:54+09:00	direct
+v534	tmp/re/v534_load_internals_ruling.md	裁定	active	corpus		2026-11-18T11:29:58+09:00	direct
+v535	tmp/re/v535_form_ctor_ruling.md	裁定	active	corpus		2026-11-18T12:10:41+09:00	direct
+v536	tmp/re/v536_formid_pool_ruling.md	裁定	active	corpus		2026-11-18T12:31:03+09:00	direct
+v537	tmp/re/v537_topic_register_ruling.md	裁定	active	corpus		2026-11-18T12:52:15+09:00	direct
+v538	tmp/re/v538_hash_init_ruling.md	裁定	active	corpus		2026-11-18T13:25:49+09:00	direct
+v539	tmp/re/v539_staged_topic_ruling.md	裁定	active	corpus		2026-11-18T13:40:30+09:00	direct
+v540	tmp/re/v540_static_maps_ruling.md	裁定	active	corpus		2026-11-18T14:07:09+09:00	direct
+v541	tmp/re/v541_stat_ctor_namemap_ruling.md	裁定	active	corpus		2026-11-18T14:16:27+09:00	direct
+v542	tmp/re/v542_book_tiles_ruling.md	裁定	active	corpus		2026-11-18T14:35:20+09:00	direct
+v543	tmp/re/v543_menu_factory_ruling.md	裁定	active	corpus		2026-11-18T14:58:29+09:00	direct
+v544	tmp/re/v544_menu_classes_ruling.md	裁定	active	corpus		2026-11-18T15:45:25+09:00	direct
+v545	tmp/re/v545_menu_base_ruling.md	裁定	active	corpus		2026-11-18T15:54:04+09:00	direct
+v546	tmp/re/v546_name_caches_ruling.md	裁定	active	corpus		2026-11-18T15:59:25+09:00	direct
+v547	tmp/re/v547_time_noop_typeenum_ruling.md	裁定	active	corpus		2026-11-18T16:12:36+09:00	direct
+v548	tmp/re/v548_ui_attr_table_ruling.md	裁定	active	corpus		2026-11-18T16:29:48+09:00	direct
+v549	tmp/re/v549_console_offset_ruling.md	裁定	active	corpus		2026-11-18T16:40:57+09:00	direct
+v055	tmp/re/v055_gmst_override_path.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v550	tmp/re/v550_safezone_tilemenu_ruling.md	裁定	active	corpus		2026-11-18T16:48:26+09:00	direct
+v551	tmp/re/v551_attr_buckets_ruling.md	裁定	active	corpus		2026-11-18T17:01:44+09:00	direct
+v552	tmp/re/v552_bucket_map_ruling.md	裁定	active	corpus		2026-11-18T17:11:30+09:00	direct
+v553	tmp/re/v553_bst_typeid_ruling.md	裁定	active	corpus		2026-11-18T17:36:59+09:00	direct
+v554	tmp/re/v554_tile_value_list_ruling.md	裁定	active	corpus		2026-11-18T17:50:12+09:00	direct
+v555	tmp/re/v555_ninode_property_ruling.md	裁定	active	corpus		2026-11-19T14:30:31+09:00	direct
+v556	tmp/re/v556_stringclass_niarray_ruling.md	裁定	active	corpus		2026-11-19T15:21:53+09:00	direct
+v557	tmp/re/v557_title_video_ruling.md	裁定	active	corpus		2026-11-19T15:21:53+09:00	direct
+v558	tmp/re/v558_racesexmenu_pages_ruling.md	裁定	active	corpus		2026-11-19T15:30:56+09:00	direct
+v559	tmp/re/v559_statsmenu_tabs_ruling.md	裁定	active	corpus		2026-11-19T15:35:37+09:00	direct
+v560	tmp/re/v560_u1_residuals_ruling.md	裁定	active	corpus		2026-11-19T15:37:19+09:00	direct
+v561	tmp/re/v561_u5_done_button_ruling.md	裁定	active	corpus		2026-11-19T15:39:39+09:00	direct
+v562	tmp/re/v562_u6_u4_assets_topleft_ruling.md	裁定	active	corpus		2026-11-19T15:42:36+09:00	direct
+v563	tmp/re/v563_u2_page_switch_ruling.md	裁定	active	corpus		2026-11-19T17:01:03+09:00	direct
+v565	tmp/re/v565_u8_name_validation_adjudication.md	裁定	active	corpus		2026-11-19T18:27:33+09:00	direct
+v566	tmp/re/v566_u9_left_top_blocks_ruling.md	裁定	active	corpus		2026-11-19T18:27:33+09:00	direct
+v567	tmp/re/v567_u2_page_order_ruling.md	裁定	active	corpus		2026-11-19T19:13:24+09:00	direct
+v568	tmp/re/v568_bink_residuals_ruling.md	裁定	active	corpus		2026-11-19T19:48:30+09:00	direct
+v569	tmp/re/v569_p3_p5_rows_ruling.md	裁定	active	corpus		2026-11-19T20:29:18+09:00	direct
+v057	tmp/re/v057_settings_unified_spec.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v570	tmp/re/v570_racenotify_dispatch_ruling.md	裁定	active	corpus		2026-11-19T20:50:28+09:00	direct
+v571	tmp/re/v571_race_id_allocation_ruling.md	裁定	active	corpus		2026-11-19T21:08:49+09:00	direct
+v572	tmp/re/v572_skill_grouping_predicate_ruling.md	裁定	active	corpus		2026-11-19T21:15:07+09:00	direct
+v573	tmp/re/v573_id98_source_survey_ruling.md	裁定	active	corpus		2026-11-19T21:23:05+09:00	direct
+v574	tmp/re/v574_hud_open_path_ruling.md	裁定	active	corpus		2026-11-19T21:33:41+09:00	direct
+v575	tmp/re/v575_common_open_noop_ruling.md	裁定	active	corpus		2026-11-19T21:42:30+09:00	direct
+v576	tmp/re/v576_entity_mechanism_and_open_contradiction_ruling.md	裁定	active	corpus		2026-11-20T08:48:33+09:00	direct
+v577	tmp/re/v577_fa2_jmp_and_ff2_complete_ruling.md	裁定	active	corpus		2026-11-20T08:58:01+09:00	direct
+v578	tmp/re/v578_open_negative_seven_systems_ruling.md	裁定	active	corpus		2026-11-20T09:04:33+09:00	direct
+v579	tmp/re/v579_587b20_floatid_ruling.md	裁定	active	corpus		2026-11-20T09:08:16+09:00	direct
+v058	tmp/re/v058_ledger_generator_recovery.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v580	tmp/re/v580_open_eighth_system_ruling.md	裁定	active	corpus		2026-11-20T09:11:43+09:00	direct
+v581	tmp/re/v581_third_path_ruling.md	裁定	active	corpus		2026-11-20T09:15:58+09:00	direct
+v582	tmp/re/v582_command_chain_ruling.md	裁定	active	corpus		2026-11-20T09:20:34+09:00	direct
+v583	tmp/re/v583_third_path_firing_ruling.md	裁定	active	corpus		2026-11-20T09:39:30+09:00	direct
+v584	tmp/re/v584_chargen_gate_ruling.md	裁定	active	corpus		2026-11-20T09:59:33+09:00	direct
+v585	tmp/re/v585_racename_constants_ruling.md	裁定	active	corpus		2026-11-20T10:09:50+09:00	direct
+v586	tmp/re/v586_laneC_reconcile_ruling.md	裁定	active	corpus		2026-11-20T10:09:50+09:00	direct
+v587	tmp/re/v587_dialog_response_writer_ruling.md	裁定	active	corpus		2026-11-20T10:14:51+09:00	direct
+v588	tmp/re/v588_messagemenu_notify_ruling.md	裁定	active	corpus		2026-11-20T10:20:15+09:00	direct
+v589	tmp/re/v589_laneB_notify_dispatch_ruling.md	裁定	active	corpus		2026-11-20T10:20:15+09:00	direct
+v059	tmp/re/v059_key_count_diff.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v590	tmp/re/v590_id98_loop_survey_ruling.md	裁定	active	corpus		2026-11-20T10:26:54+09:00	direct
+v591	tmp/re/v591_notify_heuristic_negative_ruling.md	裁定	active	corpus		2026-11-20T10:30:34+09:00	direct
+v592	tmp/re/v592_dialog_flag_origin_ruling.md	裁定	active	corpus		2026-11-20T10:35:37+09:00	direct
+v593	tmp/re/v593_dialog_notify_earlyreturn_ruling.md	裁定	active	corpus		2026-11-20T10:39:27+09:00	direct
+v594	tmp/re/v594_residual_low_priority_ruling.md	裁定	active	corpus		2026-11-20T10:43:17+09:00	direct
+v595	tmp/re/v595_messagemenu_init_idtrait_callers_ruling.md	裁定	active	corpus		2026-11-20T10:47:38+09:00	direct
+v596	tmp/re/v596_u10_screen_virtual_resolution_ruling.md	裁定	active	corpus		2026-11-20T12:16:22+09:00	direct
+v597	tmp/re/v597_u11_loadingmenu_trait_suppliers_ruling.md	裁定	active	corpus		2026-11-20T12:16:22+09:00	direct
+v598	tmp/re/v598_u12_intro_movie_playback_ruling.md	裁定	active	corpus		2026-11-20T12:52:16+09:00	direct
+v599	tmp/re/v599_u10_u11_u12_residuals_ruling.md	裁定	active	corpus		2026-11-20T13:51:25+09:00	direct
+v060	tmp/re/v060_esm_only_keys.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v600	tmp/re/v600_input_state_mouse_renderbuf_ruling.md	裁定	active	corpus		2026-11-20T14:02:30+09:00	direct
+v601	tmp/re/v601_dinput_device_kinds_ruling.md	裁定	active	corpus		2026-11-20T14:13:03+09:00	direct
+v602	tmp/re/v602_mid_residuals_bundle_ruling.md	裁定	active	corpus		2026-11-20T16:13:47+09:00	direct
+v603	tmp/re/v603_low_priority_residuals_bundle_ruling.md	裁定	active	corpus		2026-11-20T16:21:41+09:00	direct
+v604	tmp/re/v604_low_priority_residuals_bundle2_ruling.md	裁定	active	corpus		2026-11-20T16:27:45+09:00	direct
+v605	tmp/re/v605_low_priority_residuals_bundle3_ruling.md	裁定	active	corpus		2026-11-20T16:34:48+09:00	direct
+v606	tmp/re/v606_menu_open_notify_residuals_ruling.md	裁定	active	corpus		2026-11-20T16:42:15+09:00	direct
+v607	tmp/re/v607_u_handoffA_movie_fit_geometry_ruling.md	裁定	active	corpus		2026-11-20T22:47:02+09:00	direct
+v608	tmp/re/v608_u_handoffB_loadingmenu_loader_ruling.md	裁定	active	corpus		2026-11-20T22:47:02+09:00	direct
+v609	tmp/re/v609_u_handoffC_racesexmenu_input_ruling.md	裁定	active	corpus		2026-11-20T22:47:02+09:00	direct
+v061	tmp/re/v061_headless_relabel.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v610	tmp/re/v610_racesexmenu_page_rows_ruling.md	裁定	active	corpus		2026-11-21T12:56:32+09:00	direct
+v611	tmp/re/v611_obng_crosscheck_ruling.md	裁定	active	corpus		2026-11-21T20:06:22+09:00	direct
+v612	tmp/re/v612_obvr_compendium_crosscheck_ruling.md	裁定	active	corpus		2026-11-21T20:25:50+09:00	direct
+v613	tmp/re/v613_v612_review_corrections_ruling.md	裁定	active	corpus		2026-11-21T20:38:03+09:00	direct
+v614	tmp/re/v614_v613_review_range_slot11_ruling.md	裁定	active	corpus		2026-11-21T20:52:24+09:00	direct
+v615	tmp/re/v615_builder_slot11_recount_projects_ruling.md	裁定	active	corpus		2026-11-21T21:02:58+09:00	direct
+v616	tmp/re/v616_v615_self_correction_user0_read_ruling.md	裁定	active	corpus		2026-11-21T21:27:03+09:00	direct
+v617	tmp/re/v617_v616_1_user0_writers_ruling.md	裁定	active	corpus		2026-11-21T22:19:15+09:00	direct
+v618	tmp/re/v618_review_8points_fcomp_setter_names_ruling.md	裁定	active	corpus		2026-11-21T22:35:02+09:00	direct
+v619	tmp/re/v619_user0_writers_155_and_2p0_sites_ruling.md	裁定	active	corpus		2026-11-21T22:42:40+09:00	direct
+v062	tmp/re/v062_v59_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v620	tmp/re/v620_user0_155_confirmed_fld_form_ruling.md	裁定	active	corpus		2026-11-21T22:55:52+09:00	direct
+v621	tmp/re/v621_589980_delete_and_5c3440_gettile_ruling.md	裁定	active	corpus		2026-11-21T23:03:17+09:00	direct
+v622	tmp/re/v622_v621_1_to_5_and_v619_1_ruling.md	裁定	active	corpus		2026-11-22T14:26:30+09:00	direct
+v623	tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md	裁定	active	corpus		2026-11-21T23:35:14+09:00	direct
+v624	tmp/re/v624_trait_ids_haircolor_array_pane_creator_ruling.md	裁定	active	corpus		2026-11-22T06:27:58+09:00	direct
+v625	tmp/re/v625_range_depth_21panes_templates_ruling.md	裁定	active	corpus		2026-11-22T06:46:42+09:00	direct
+v626	tmp/re/v626_139_dynamic_depth_gate_counter200_ruling.md	裁定	active	corpus		2026-11-22T06:54:56+09:00	direct
+v627	tmp/re/v627_pane_index_names_items_ruling.md	裁定	active	corpus		2026-11-22T07:17:33+09:00	direct
+v628	tmp/re/v628_v625_1_arg_mapping_ruling.md	裁定	active	corpus		2026-11-22T14:33:11+09:00	direct
+v629	tmp/re/v629_v628_1_pane_id_ruling.md	裁定	active	corpus		2026-11-22T14:45:21+09:00	direct
+v063	tmp/re/v063_settings_vtable_attribution.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v630	tmp/re/v630_generator_increments_90_94_sweep_ruling.md	裁定	active	corpus		2026-11-22T14:59:22+09:00	direct
+v631	tmp/re/v631_v630_1_index_sources_94_readers_ruling.md	裁定	active	corpus		2026-11-22T18:06:51+09:00	direct
+v632	tmp/re/v632_pane_attribution_arg1_94_readers_ruling.md	裁定	active	corpus		2026-11-22T18:13:02+09:00	direct
+v633	tmp/re/v633_pane_slots_attribution_init_clear_ruling.md	裁定	active	corpus		2026-11-22T18:19:18+09:00	direct
+v634	tmp/re/v634_pane_names_global_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v635	tmp/re/v635_style_haircolor_ruling.md	裁定	active	corpus		2026-11-28T21:46:21+09:00	direct
+v636	tmp/re/v636_health_formula_ruling.md	裁定	active	corpus		2026-11-28T23:19:30+09:00	direct
+v637	tmp/re/v637_name_input_ruling.md	裁定	active	corpus		2026-11-29T23:19:32+09:00	direct
+v638a	tmp/re/v638a_hair_eye_source_ruling.md	裁定	active	corpus		2026-11-30T15:17:19+09:00	follow
+v638b	tmp/re/v638b_hair_eye_esm_counts_supplement.md	裁定	active	corpus		2026-11-30T15:40:57+09:00	follow
+v639	tmp/re/v639_id_semantics_text_labels_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v064	tmp/re/v064_section7_remaining.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v640a	tmp/re/v640a_item_labels.md	記録	active	corpus		2026-11-23T13:23:01+09:00	follow
+v640b	tmp/re/v640b_registry_labels_text_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	follow
+v641	tmp/re/v641_handleclick_sites_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v642	tmp/re/v642_handleclick_arg1_trait_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v643	tmp/re/v643_esp1c_id98_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v644	tmp/re/v644_rizin_migration_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v645	tmp/re/v645_esp1c_alias_resolution_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v646	tmp/re/v646_page_switch_commit_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v647	tmp/re/v647_commit_panex_group_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v648	tmp/re/v648_individual_handlers_family_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v649	tmp/re/v649_family_sites_constants_chain_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	direct
+v651	tmp/re/v651_precheck_all_baseline_ruling.md	裁定	active	corpus		2026-11-23T13:43:47+09:00	direct
+v066	tmp/re/v066_v68_findings.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v660	tmp/re/v660_random_reset_eyes_race_ruling.md	裁定	active	corpus		2026-11-23T20:50:25+09:00	direct
+v661	tmp/re/v661_attribute_skill_rows.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v662	tmp/re/v662_toggle_slider_label_rect.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v663	tmp/re/v663_random_reset_impl_ruling.md	裁定	active	corpus		2026-11-23T23:18:22+09:00	direct
+v664	tmp/re/v664_label_color_and_scale.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v665	tmp/re/v665_bsa_ui_data_locations.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v666	tmp/re/v666_hair_eye_apply_path.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v667	tmp/re/v667_wrap_break_rule.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v668	tmp/re/v668_skillsmenu_scope.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v669	tmp/re/v669_race_dnam.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v067	tmp/re/v067_v74_memory_api_findings.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v670	tmp/re/v670_hair_list_build.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v671	tmp/re/v671_eye_default.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v672	tmp/re/v672_scale_0439.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v673	tmp/re/v673_label_zorder_dds.md	推測	active	corpus		2026-12-04T15:09:27+09:00	direct
+v674	tmp/re/v674_background_occlusion.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v675	tmp/re/v675_scaling_rule.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v676	tmp/re/v676_toggle_parts.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v677	tmp/re/v677_toggle_value_text.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v678	tmp/re/v678_skillsmenu_rows.md	確定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v679	tmp/re/v679_wrap_rules.md	裁定	active	corpus		2026-12-04T15:09:27+09:00	direct
+v681	tmp/re/v681_rect_alpha_border.md	確定	active	corpus		2026-12-07T19:00:27+09:00	direct
+v683	tmp/re/v683_mouseover_any.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v684	tmp/re/v684_slider_drag.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v685	tmp/re/v685_description_block.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v686	tmp/re/v686_button_feedback.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v687	tmp/re/v687_skill_value_column.md	確定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v688	tmp/re/v688_scroll_marker.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v689	tmp/re/v689_esm_special_chars.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v069	tmp/re/v069_show1stperson_link.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v690	tmp/re/v690_disablefade_mouseover.md	裁定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v691	tmp/re/v691_appearance_apply.md	確定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v692	tmp/re/v692_classmenu_rows.md	確定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v693	tmp/re/v693_preview_face_shape.md	確定	active	corpus		2026-12-05T08:43:04+09:00	direct
+v694	tmp/re/v694_hud_buttons.md	確定	active	corpus		2026-12-07T15:24:31+09:00	direct
+v696	tmp/re/v696_commit_path.md	確定	active	corpus		2026-12-07T15:24:31+09:00	direct
+v697	tmp/re/v697_appearance_live_cancel.md	確定	active	corpus		2026-12-07T19:33:37+09:00	direct
+v698	tmp/re/v698_user13_writer.md	確定	active	corpus		2026-12-07T19:00:27+09:00	direct
+v070	tmp/re/v070_force_create.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v701	tmp/re/v701_click_timing.md	確定	active	corpus		2026-12-07T15:24:31+09:00	direct
+v702	tmp/re/v702_done_rect_marker_clip.md	確定	active	corpus		2026-12-07T19:00:27+09:00	direct
+v704	tmp/re/v704_duplicate_triage.md	裁定	active	corpus		2026-12-07T15:24:31+09:00	direct
+v705	tmp/re/v705_button_template_hover.md	確定	active	corpus		2026-12-07T19:00:27+09:00	direct
+v706	tmp/re/v706_button_long_on_crop.md	確定	active	corpus		2026-12-07T19:00:27+09:00	direct
+v708a	tmp/re/v708a_tail_frames.md	確定	active	corpus		2026-12-07T20:49:09+09:00	follow
+v708b	tmp/re/v708b_marker_hold_check.md	確定	active	corpus		2026-12-08T08:52:18+09:00	direct
+v709	tmp/re/v709_save_name_and_race0_guard.md	確定	active	corpus		2026-12-07T20:49:09+09:00	direct
+v710	tmp/re/v710_marker_vs_rowheight.md	確定	active	corpus		2026-12-07T20:49:09+09:00	direct
+v711	tmp/re/v711_walk_time_x86.md	確定	active	corpus		2026-12-07T20:49:09+09:00	direct
+v712	tmp/re/v712_scroll_input.md	確定	active	corpus		2026-12-07T20:49:09+09:00	direct
+v713	tmp/re/v713_scroll_consume.md	確定	active	corpus		2026-12-07T20:49:09+09:00	direct
+v714	tmp/re/v714_attr_layout.md	確定	active	corpus		2026-12-07T20:54:02+09:00	direct
+v715	tmp/re/v715_statsmenu_values.md	確定	active	corpus		2026-12-08T09:55:50+09:00	direct
+v716	tmp/re/v716_clas_bsgn.md	確定	active	corpus		2026-12-08T10:04:05+09:00	direct
+v717	tmp/re/v717_name_field.md	確定	active	corpus		2026-12-08T10:11:26+09:00	direct
+v718	tmp/re/v718_label_indent.md	確定	active	corpus		2026-12-08T11:23:46+09:00	direct
+v719	tmp/re/v719_b37d00.md	確定	active	corpus		2026-12-08T11:29:20+09:00	direct
+v072	tmp/re/v072_global_b333c4_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v720	tmp/re/v720_player_fields.md	確定	active	corpus		2026-12-08T13:09:44+09:00	direct
+v721	tmp/re/v721_text_draw_canon.md	確定	active	corpus		2026-12-08T13:12:21+09:00	direct
+v722	tmp/re/v722_showmessage.md	確定	active	corpus		2026-12-08T18:16:47+09:00	direct
+v723	tmp/re/v723_9slice_consumer.md	確定	active	corpus		2026-12-08T20:30:46+09:00	direct
+v724	tmp/re/v724_font_table.md	確定	active	corpus		2026-12-08T18:16:47+09:00	direct
+v725	tmp/re/v725_clas_hair_eyes.md	確定	active	corpus		2026-12-08T18:16:47+09:00	direct
+v726	tmp/re/v726_race_strings.md	確定	active	corpus		2026-12-08T19:03:59+09:00	direct
+v727	tmp/re/v727_loadingmenu.md	確定	active	corpus		2026-12-08T19:03:59+09:00	direct
+v729	tmp/re/v729_random_reset.md	確定	active	corpus		2026-12-08T19:03:59+09:00	direct
+v073	tmp/re/v073_func_list_diff.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v731	tmp/re/v731_changecheck_guard.md	確定	active	corpus		2026-12-08T18:56:59+09:00	direct
+v733	tmp/re/v733_disasm_index.md	確定	active	corpus		2026-12-08T15:53:57+09:00	direct
+v734	tmp/re/v734_wraplimit_enforce.md	確定	active	corpus		2026-12-08T15:53:57+09:00	direct
+v735	tmp/re/v735_depth_and_fields.md	確定	active	corpus		2026-12-08T16:51:26+09:00	direct
+v736	tmp/re/v736_wrap_split.md	確定	active	corpus		2026-12-08T17:08:15+09:00	direct
+v737	tmp/re/v737_wrap_stop_trim.md	確定	active	corpus		2026-12-08T17:20:46+09:00	direct
+v738	tmp/re/v738_depth_apply.md	確定	active	corpus		2026-12-08T19:09:25+09:00	direct
+v739	tmp/re/v739_render_reads.md	確定	active	corpus		2026-12-08T18:16:47+09:00	direct
+v740	tmp/re/v740_fca_fcb.md	確定	active	corpus		2026-12-08T18:31:17+09:00	direct
+v741	tmp/re/v741_branch_closure.md	確定	active	corpus		2026-12-08T18:38:33+09:00	direct
+v742	tmp/re/v742_residuals.md	確定	active	corpus		2026-12-08T18:45:38+09:00	direct
+v743	tmp/re/v743_fontflag_mod1a.md	確定	active	corpus		2026-12-08T19:03:59+09:00	direct
+v744	tmp/re/v744_e7c0_fidiv.md	確定	active	corpus		2026-12-08T19:18:41+09:00	direct
+v745a	tmp/re/v745a_d10_9slice_uv.md	確定	active	corpus		2026-12-09T09:06:55+09:00	follow
+v745b	tmp/re/v745b_partb_scope.md	確定	active	corpus		2026-12-08T19:21:12+09:00	follow
+v746a	tmp/re/v746a_depth_order.md	確定	active	corpus		2026-12-08T19:35:20+09:00	follow
+v746b	tmp/re/v746b_xobse_ref.md	確定	active	corpus		2026-12-08T19:39:22+09:00	follow
+v746c	tmp/re/v746c_zword_calib.md	確定	active	corpus		2026-12-08T19:35:20+09:00	follow
+v747	tmp/re/v747_z_cumulative.md	確定	active	corpus		2026-12-08T19:59:17+09:00	direct
+v748	tmp/re/v748_input_fields.md	確定	active	corpus		2026-12-08T20:04:06+09:00	direct
+v749	tmp/re/v749_input_names.md	確定	active	corpus		2026-12-08T20:46:15+09:00	direct
+v750	tmp/re/v750_bhk_legacy.md	確定	active	corpus		2026-12-08T21:06:15+09:00	direct
+v751	tmp/re/v751_pressed_order.md	確定	active	corpus		2026-12-08T20:33:48+09:00	direct
+v752	tmp/re/v752_class_cmp.md	確定	active	corpus		2026-12-08T20:54:22+09:00	direct
+v753	tmp/re/v753_b39440_cmp.md	確定	active	corpus		2026-12-08T20:50:02+09:00	direct
+v754	tmp/re/v754_derived_recalc.md	確定	active	corpus		2026-12-08T20:58:19+09:00	direct
+v755	tmp/re/v755_9slice_uv.md	確定	active	corpus		2026-12-08T21:10:01+09:00	direct
+v756	tmp/re/v756_pagenum.md	確定	active	corpus		2026-12-08T21:12:44+09:00	direct
+v757	tmp/re/v757_fc_fca_readback.md	確定	active	corpus		2026-12-08T21:09:26+09:00	direct
+v758	tmp/re/v758_pagecount.md	確定	active	corpus		2026-12-08T21:13:29+09:00	direct
+v759	tmp/re/v759_frame_loop.md	確定	active	corpus		2026-12-08T21:19:33+09:00	direct
+v076	tmp/re/v076_data_relationship_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v762	tmp/re/v762_clamp_bounds.md	確定	active	corpus		2026-12-08T21:14:43+09:00	direct
+v763	tmp/re/v763_update_order.md	確定	active	corpus		2026-12-09T08:50:13+09:00	direct
+v764	tmp/re/v764_t235_patch.md	確定	active	corpus		2026-12-09T09:02:47+09:00	direct
+v765	tmp/re/v765_bhk_cinfo_tail.md	確定	active	corpus		2026-12-09T09:19:17+09:00	direct
+v766	tmp/re/v766_taskid_manual.md	確定	active	corpus		2026-12-09T08:56:29+09:00	direct
+v767	tmp/re/v767_canvas_scale_impl.md	確定	active	corpus		2026-12-09T09:51:34+09:00	direct
+v768	tmp/re/v768_lastwriter_cond.md	確定	active	corpus		2026-12-09T10:10:39+09:00	direct
+v769	tmp/re/v769_name_unchanged.md	確定	active	corpus		2026-12-09T13:04:35+09:00	direct
+v770	tmp/re/v770_mag_null.md	確定	active	corpus		2026-12-09T13:05:11+09:00	direct
+v771	tmp/re/v771_bhk_table.md	確定	active	corpus		2026-12-09T11:39:20+09:00	direct
+v772	tmp/re/v772_research_gmst.md	確定	active	corpus		2026-12-09T11:29:34+09:00	direct
+v773	tmp/re/v773_esm_gmst.md	推測	active	corpus		2026-12-09T11:07:59+09:00	direct
+v774	tmp/re/v774_derived_family.md	確定	active	corpus		2026-12-09T11:45:02+09:00	direct
+v775	tmp/re/v775_crop_consumer.md	確定	active	corpus		2026-12-09T12:38:15+09:00	direct
+v776	tmp/re/v776_bsstreamheader.md	確定	active	corpus		2026-12-09T13:03:53+09:00	direct
+v777	tmp/re/v777_xml_traits.md	確定	active	corpus		2026-12-09T12:20:31+09:00	direct
+v778	tmp/re/v778_doc_code_divergence.md	確定	active	corpus		2026-12-09T17:53:14+09:00	direct
+v779	tmp/re/v779_bhk_residuals.md	確定	active	corpus		2026-12-09T14:39:19+09:00	direct
+v780	tmp/re/v780_gmst_cache.md	確定	active	corpus		2026-12-09T14:55:26+09:00	direct
+v781	tmp/re/v781_text_residuals.md	確定	active	corpus		2026-12-09T15:10:24+09:00	direct
+v782	tmp/re/v782_nif_scan_gap.md	確定	active	corpus		2026-12-09T14:50:45+09:00	direct
+v783	tmp/re/v783_class_flag.md	確定	active	corpus		2026-12-09T14:55:26+09:00	direct
+v784	tmp/re/v784_l2_runbook.md	確定	active	corpus		2026-12-09T14:46:42+09:00	direct
+v785	tmp/re/v785_y_value.md	確定	active	corpus		2026-12-09T15:19:03+09:00	direct
+v786	tmp/re/v786_tree_class.md	確定	active	corpus		2026-12-09T15:10:24+09:00	direct
+v787	tmp/re/v787_gmst_mismatch.md	確定	active	corpus		2026-12-09T15:15:43+09:00	direct
+v788	tmp/re/v788_depth_parent.md	確定	active	corpus		2026-12-09T15:59:15+09:00	direct
+v789	tmp/re/v789_canon_consistency.md	確定	active	corpus		2026-12-09T16:38:12+09:00	direct
+v079	tmp/re/v079_absorbed_tracking.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v790	tmp/re/v790_trait_consumer_paths.md	確定	active	corpus		2026-12-09T18:21:12+09:00	direct
+v791	tmp/re/v791_click_line_repeat.md	推測	active	corpus		2026-12-09T18:30:57+09:00	direct
+v792	tmp/re/v792_menu_cmd_clicked.md	確定	active	corpus		2026-12-09T18:48:55+09:00	direct
+v793	tmp/re/v793_racesex_click.md	確定	active	corpus		2026-12-09T19:00:39+09:00	direct
+v794	tmp/re/v794_menu_click_ids.md	確定	active	corpus		2026-12-09T19:04:09+09:00	direct
+v795	tmp/re/v795_class_factory.md	確定	active	corpus		2026-12-09T19:16:08+09:00	direct
+v796	tmp/re/v796_selectors.md	確定	active	corpus		2026-12-09T19:16:08+09:00	direct
+v797	tmp/re/v797_user_traits.md	確定	active	corpus		2026-12-09T19:10:21+09:00	direct
+v798	tmp/re/v798_xdefault.md	確定	active	corpus		2026-12-09T19:17:24+09:00	direct
+v799	tmp/re/v799_clicked_writers.md	確定	active	corpus		2026-12-09T19:07:27+09:00	direct
+v080	tmp/re/v080_partB_globals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v800	tmp/re/v800_user3_persistence.md	確定	active	corpus		2026-12-10T14:26:38+09:00	direct
+v081	tmp/re/v081_shader_ini_residual.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v083	tmp/re/v083_col14_meaning.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v084	tmp/re/v084_sync_idempotency.md	推測	active	corpus		2026-11-12T11:32:48+09:00	follow
+v862	tmp/re/v862_aa_book_wrap.md	確定	active	corpus		2026-12-11T16:51:09+09:00	direct
+v863	tmp/re/v863_ab_misc.md	確定	active	corpus		2026-12-11T16:51:09+09:00	direct
+v864	tmp/re/v864_ac_ps3.md	裁定	active	corpus		2026-12-11T17:09:00+09:00	direct
+v871	tmp/re/v871_ad_hud_magic.md	確定	active	corpus		2026-12-12T23:42:40+09:00	direct
+v872	tmp/re/v872_ae_scroll.md	確定	active	corpus		2026-12-12T23:42:40+09:00	direct
+v880	tmp/re/v880_ag_book_select_set.md	推測	active	corpus		2026-12-18T09:25:31+09:00	direct
+v881	tmp/re/v881_ah_book_flags_book_data_bits.md	推測	active	corpus		2026-12-18T09:25:31+09:00	direct
+v882	tmp/re/v882_ai_font_assets_report.md	推測	active	corpus		2026-12-18T09:25:31+09:00	direct
+v883	tmp/re/v883_aj_vertical_cap.md	確定	active	corpus		2026-12-13T16:43:46+09:00	direct
+v884	tmp/re/v884_ak_pagecount_rounding.md	確定	active	corpus		2026-12-13T16:43:46+09:00	direct
+v885	tmp/re/v885_al_font_face.md	推測	active	corpus		2026-12-13T16:43:46+09:00	direct
+v886	tmp/re/v886_am_font_face_persist.md	確定	active	corpus		2026-12-13T16:51:31+09:00	direct
+v887	tmp/re/v887_an_face_draw_scale.md	確定	active	corpus		2026-12-13T18:17:16+09:00	direct
+v888	tmp/re/v888_ao_page_split.md	確定	active	corpus		2026-12-13T18:20:18+09:00	direct
+v889	tmp/re/v889_ap_scissor_clip.md	裁定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v891	tmp/re/v891_af_book_tags_port.md	確定	active	corpus		2026-12-12T23:42:40+09:00	direct
+v090	tmp/re/v090_b350d8_triangle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v900	tmp/re/v900_longrun_book_pilot.md	確定	active	corpus		2026-12-13T16:39:53+09:00	direct
+v901	tmp/re/v901_img_census.md	記録	active	corpus		2026-12-18T09:25:31+09:00	direct
+v902	tmp/re/v902_depth_census.md	裁定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v903	tmp/re/v903_pages_baseline_split.md	記録	active	corpus		2026-12-18T09:25:31+09:00	direct
+v904	tmp/re/v904_img_rules.md	hub	active	corpus		2026-12-18T09:25:31+09:00	direct
+v905	tmp/re/v905_img_pixels.md	推測	active	corpus		2026-12-18T09:25:31+09:00	direct
+v906	tmp/re/v906_img_run_y.md	裁定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v907	tmp/re/v907_img_y_axis.md	推測	active	corpus		2026-12-18T09:25:31+09:00	direct
+v908	tmp/re/v908_row_z_store.md	記録	active	corpus		2026-12-18T09:25:31+09:00	direct
+v909	tmp/re/v909_elem_origin.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v091	tmp/re/v091_ini_defaults.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v910	tmp/re/v910_scroll_layout.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v911	tmp/re/v911_scroll_slider.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v912	tmp/re/v912_glyph_h_metrics.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v913	tmp/re/v913_scroll_textures.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v914	tmp/re/v914_scroll_traits.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v915	tmp/re/v915_book_mark.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v916	tmp/re/v916_dlc_img3.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v917	tmp/re/v917_hr_coverage.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v918	tmp/re/v918_pageturn_sound.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v919	tmp/re/v919_page_round.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v092	tmp/re/v092_shader_renderer_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v920	tmp/re/v920_book_outer_backlog.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v921	tmp/re/v921_scrollbar_9slice.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v922	tmp/re/v922_hr_consecutive_collapse.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v923	tmp/re/v923_analysis_gap.md	確定	active	corpus		2026-12-18T09:25:31+09:00	direct
+v924	tmp/re/v924_npc_record_matrix.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v925	tmp/re/v925_race_beast.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v926	tmp/re/v926_biped_slots.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v927	tmp/re/v927_anim_struct.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v928	tmp/re/v928_facegen_struct.md	hub	active	corpus		2026-12-18T09:25:39+09:00	direct
+v929	tmp/re/v929_bmdt_audit.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v093	tmp/re/v093_gmst_gt_residuals.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v930	tmp/re/v930_asset_refs.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v931	tmp/re/v931_achr_unread.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v932	tmp/re/v932_pack_struct.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v933	tmp/re/v933_crea_matrix.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v934	tmp/re/v934_bmdt_census.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v935	tmp/re/v935_si_bsa_order.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v936	tmp/re/v936_attach_nodes.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v937	tmp/re/v937_si_ctl.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v938	tmp/re/v938_egm_targets.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v939	tmp/re/v939_crea_tag_triage.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v094	tmp/re/v094_boundary_dups.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v940	tmp/re/v940_skin_struct.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v941	tmp/re/v941_vertex_format.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v942	tmp/re/v942_facegen_apply.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v943	tmp/re/v943_xesp_xrgd.md	確定	active	corpus		2026-12-18T09:25:39+09:00	direct
+v944	tmp/re/v944_pack_states.md	hub	active	corpus		2026-12-18T09:25:46+09:00	direct
+v945	tmp/re/v945_anim_groups.md	確定	active	corpus		2026-12-18T09:25:46+09:00	direct
+v946	tmp/re/v946_pack_residual.md	確定	active	corpus		2026-12-18T09:25:46+09:00	direct
+v947	tmp/re/v947_bsa_sticky_exe.md	確定	active	corpus		2026-12-18T09:25:51+09:00	direct
+v948	tmp/re/v948_status_report.md	確定	active	corpus		2026-12-18T09:25:51+09:00	direct
+v949	tmp/re/v949_ci_recovery_side_effects.md	確定	active	corpus		2026-12-18T09:25:51+09:00	direct
+v095	tmp/re/v095_tree_map_owner.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v950	tmp/re/v950_followup_303.md	確定	active	corpus		2026-12-18T09:25:51+09:00	direct
+v951	tmp/re/v951_context_id_and_pixel.md	確定	active	corpus		2026-12-18T09:25:51+09:00	direct
+v952	tmp/re/v952_corpus_prep_blockers.md	確定	active	corpus		2026-12-18T09:25:51+09:00	direct
+v955	tmp/re/v955_duplicate_override_note.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v956	tmp/re/v956_dup_verification.md	記録	active	corpus		2026-11-12T11:32:48+09:00	follow
+v957	tmp/re/v957_port_saveslot_residuals6.md	裁定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v958	tmp/re/v958_sSpecialization_gmst_count.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v959	tmp/re/v959_gap_caller_winmain.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v096	tmp/re/v096_gap_instances_crosscheck.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v960	tmp/re/v960_crt_init_table_walker.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v961	tmp/re/v961_v62_residuals4.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v962	tmp/re/v962_tail_payload_bundle.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+v963	tmp/re/v963_wrapper_ledger_ruling.md	裁定	active	corpus		2026-11-17T12:29:31+09:00	follow
+v964	tmp/re/v964_menu_field_slots_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	follow
+v965	tmp/re/v965_94_owner_main_setfield_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	follow
+v966	tmp/re/v966_generic_entity_idx21_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	follow
+v967	tmp/re/v967_menu_slot_usage_order_ruling.md	裁定	active	corpus		2026-11-23T13:23:01+09:00	follow
+v097	tmp/re/v097_forwarder_family_map.md	確定	active	corpus		2026-11-12T11:32:48+09:00	follow
+x001	tmp/re/x001_data_relmap.md	legacy	active	corpus		2026-11-12T11:32:48+09:00	follow
+x002	tmp/re/x002_data_relmap2.md	legacy	active	corpus		2026-11-12T11:32:48+09:00	follow
+x003	tmp/re/x003_review_batch1_20261027.md	legacy	active	corpus		2026-11-12T11:32:48+09:00	follow
+x004	tmp/re/x004_spell_870.md	legacy	active	corpus		2026-12-10T20:17:58+09:00	follow
+x005	tmp/re/x005_v4v9_unresolved_report.md	legacy	active	corpus		2026-11-12T11:32:48+09:00	follow
+v953	tmp/re/v953_idmap.tsv	記録	active	infra		2026-12-18T09:08:41+09:00	direct
+v954	tmp/re/v954_claim_audit.md	記録	active	aj		2026-12-18T09:27:28+09:00	direct
+v968	tmp/re/v968_multiclaim_list.md	記録	active	corpus		2026-12-18T09:28:24+09:00	direct
+v969	tmp/re/v969_nif_block_census.md	記録	active	ak		2026-12-18T10:08:46+09:00	direct
+v970	tmp/re/v970_sound_paths.md	記録	active	al		2026-12-18T10:08:46+09:00	direct
+v971	tmp/re/v971_split_plan.tsv	記録	active	infra		2026-12-18T10:16:12+09:00	direct
+v972	tmp/re/v972_img_rules_r1.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v973	tmp/re/v973_img_rules_r2_markers_oracle_set.md	裁定	void	corpus	v972	2026-12-18T10:47:40+09:00	direct
+v974	tmp/re/v974_img_rules_addendum1.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v975	tmp/re/v975_img_rules_addendum2.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v976	tmp/re/v976_img_rules_addendum3.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v977	tmp/re/v977_img_rules_addendum4.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v978	tmp/re/v978_img_rules_addendum5_6.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v979	tmp/re/v979_img_rules_addendum7.md	裁定	active	corpus		2026-12-18T10:47:40+09:00	direct
+v980	tmp/re/v980_facegen_struct_s1.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v981	tmp/re/v981_facegen_struct_s2.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v982	tmp/re/v982_facegen_struct_s3.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v983	tmp/re/v983_facegen_struct_s4.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v984	tmp/re/v984_pack_states_s1.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v985	tmp/re/v985_pack_states_s2.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v986	tmp/re/v986_pack_states_s3.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v987	tmp/re/v987_pack_states_s4.md	裁定	active	corpus		2026-12-18T10:52:08+09:00	direct
+v988	tmp/re/v988_pack_states_s5.md	裁定	void	corpus	v987	2026-12-18T10:52:08+09:00	direct
+v989	tmp/re/v989_registry_map_ruling_s1.md	裁定	void	corpus	v521	2026-12-18T10:52:08+09:00	direct
+v990	tmp/re/v990_registry_map_ruling_s2.md	裁定	void	corpus	v989	2026-12-18T10:52:08+09:00	direct
+v991	tmp/re/v991_bhk_residuals_s1.md	裁定	void	corpus	v779	2026-12-18T10:52:08+09:00	direct
+v992	tmp/re/v992_bhk_residuals_s2.md	裁定	void	corpus	v991	2026-12-18T10:52:08+09:00	direct
+v993	tmp/re/v993_v61_headless_relabel_s1.md	裁定	void	corpus	v994	2026-12-18T10:52:08+09:00	direct
+v994	tmp/re/v994_v61_headless_relabel_s2.md	裁定	void	corpus	v284	2026-12-18T10:52:08+09:00	direct
+v995	tmp/re/v995_v61_headless_relabel_s3.md	裁定	void	corpus	v994	2026-12-18T10:52:08+09:00	direct
+v996	tmp/re/v996_bundle_bb_ruling_s1.md	裁定	void	corpus	v347	2026-12-18T10:52:08+09:00	direct
+v997	tmp/re/v997_bundle_bb_ruling_s2.md	裁定	void	corpus	v996	2026-12-18T10:52:08+09:00	direct
+v998	tmp/re/v998_n5b_final_ruling_s1.md	裁定	void	corpus	v349	2026-12-18T10:52:08+09:00	direct
+v999	tmp/re/v999_n5b_final_ruling_s2.md	裁定	void	corpus	v998	2026-12-18T10:52:08+09:00	direct
