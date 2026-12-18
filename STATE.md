@@ -23,6 +23,7 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **未確認 / 次**:
   - §1.3 の分割方式（第1層の子が 10 件超の場合の扱い: status 群単位で 2 子にするか、上限引き上げか等）の人間裁定待ち。第2層 5 件も分割未実施。
   - `cceecf26` 等の push 後 CI は未確認。§2a（docs/data 6 TSV）・§2b（app/ 参照一致テスト）は未着手。
+  - **[追記 2026-12-18] 上記「未確認」の訂正**: 最新 push `7acb1d4d` は Android CI run 824 success / Real-data gates run 363 success（全 blocking job green）を確認した。旧記述は記録として残す。
 
 ## 2026-12-18 (1) — #308 指示書 v1 §1.1 完了（裁定 1–3 適用・front-matter・precheck）／§1.3 停止条件・AJ v954
 
