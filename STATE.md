@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (7) — 裁定 15 B 第3パス・P1 push・#313 起票・#306 再試行停止
+
+- **B 初期 push / P1 push**: `8c2b05dc`（B 初期: mapped 36,672 / backfill 14,085）を push し、`tsumugi sync --apply` は `added=0`（max 313 / count 485）。続けて `8a198641`（P1 `v1001_code_targets.tsv` 31,894 行、`v1001_refuted_detail.md`、`p1_extract.log`、`b_breakdown_check.log`）を commit/push。CI は `8a198641` で **Android CI run 829 success / Real-data gates run 368 success**。`docs/evidence/308/b_breakdown_check.log` で初期 B の 4 値（mapped 36,672 + target_missing 14,085 + duplicate 0 + malformed 0 = 50,757）と未消費 corpus claims 12 件を確認。
+- **B 第3パス（裁定 15、`fd0d156a`）**: 残差 `target_missing` 行のみに緩和正規化（曲線引用符→直線、バッククォート除去、エスケープ解除、行継続、全角英数→半角、比較キーで直線引用符除去、v306#106 の埋め込み v954 TSV 継続行を切り離し）を適用。`v1000_claim_reconciliation.tsv` / `.md` / `v1000_claim_backfill.tsv` を更新。
+  - 受入: mapped **36,684** + backfill **14,073** + duplicate 0 + malformed 0 = **50,757**、corpus 36,684 + backfill 14,073 = 50,757、backfill == target_missing。backfill は 163 file_id（v306 の 2 行のみ既存 claims あり、残り 14,071 行は claims なし 162 ファイル）。
+  - 第2→第3パス差分: mapped +12 / target_missing −12 / duplicate・malformed・file_unresolved 0 のまま。TSV 変更は 12 行の最終列のみ。12 件は `v126#79, v192#18, v306#106, v402#12..18, v504#8, v555#70`、status はすべて hypothesis（refuted 8 は mapped 8 + backfill 0 で維持）。
+  - confirmed 欠落 2 件（v664 seq 9 / seq 19、v954-034079 / v954-034089）は backfill のまま。証跡 `docs/evidence/308/b_pass3_relaxed.log`、precheck/test_precheck_v2/frontmatter ALL PASS。
+  - **未 push**: `fd0d156a` は local commit のみ（push 承認待ち、`origin/master == 8a198641`）。C は B 修正後に着手予定。
+- **#313 起票**: 実機 mt8183 で resize 時 main スレッド 5 秒超ブロックによる入力ディスパッチ ANR（0x501 受入とは独立）。候補: 再読み込みの段階分割と yield、クリア遅延、resize 中の入力ガード、初期化の別スレッド化。証跡は #306 `retry14` と最初の ANR。
+- **#306 実機再試行（裁定 14）停止**: 端末 `G0011K0602760BPN` で 9 パッケージ無効化・`lmkd` 停止・タイムアウト延長を再適用して起動。PID 9285 が `14:38:40.657 am_anr`（`Input dispatching timed out ... Waited 5020ms for FocusEvent(hasFocus=true)`）。`wm size` 起点でなく裁定 14 の許容 4 条件を満たさない「他の ANR」のため停止。
+  - 停止判定後に誤って PID 9445 を再起動し `14:43:19 wm size 640x360` を 1 回実施（不採用）。ANR=0 / 0x501=0 / GL error=0 / Fatal=0、PID 同一、MainActivity は同一 PID で onDestroy→onCreate、`14:43:27.021 RetroFilter::initialize(360, 640)`、タイトル画面へ復帰。
+  - 復元済み: `am force-stop`、`wm size reset`（Physical 1200x1920）、`screen_off_timeout=60000`、9 パッケージ `pm enable`、`lmkd` start、アプリ停止。BSAs は `/sdcard/OblivionData` と `files/data` に残留。
+  - 証跡 `docs/evidence/306/real_gpu_report.txt` 追記、`docs/evidence/306/retry14/`（`startup_anr_excerpt.txt`、`retry_stop_full.log`、`retry_stop_events.log`、`round1_*.log`、`round1_now.png`、`cleanup.txt`）、`adb_watch.log`。
+
 ## 2026-12-18 (6) — 裁定 12: ledger created follow 補正（改名 96 件）・created_src 列
 
 - **CI**: `a0922c3b` の Android CI run 826 success / Real-data gates run 365 success を確認後に commit。

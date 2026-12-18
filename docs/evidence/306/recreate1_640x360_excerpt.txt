@@ -1,0 +1,6 @@
+12-18 14:00:58.936 I/RetroFilter( 7662): RetroFilter cleanup complete
+12-18 14:00:58.936 I/RetroFilter( 7662): RetroFilter cleanup complete
+12-18 14:01:04.909 I/WindowManager( 1206): ANR in Window{680aa4a u0 com.example.oblivion/com.example.oblivion.MainActivity}. Reason:Input dispatching timed out (680aa4a com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+12-18 14:01:05.008 I/RetroFilter( 7662): ===== RetroFilter::initialize(360, 640) =====
+12-18 14:01:08.086 E/ActivityManager( 1206): ANR in com.example.oblivion (com.example.oblivion/.MainActivity)
+12-18 14:01:04.939 I/am_anr  ( 1206): [0,7662,com.example.oblivion,814333510,Input dispatching timed out (680aa4a com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).]

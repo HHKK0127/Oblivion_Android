@@ -1,0 +1,29 @@
+=== PRE ===
+Fri Dec 18 14:43:01 JST 2026
+9445
+total 1476
+-rw------- 1 system system 757200 2026-12-18 14:38 anr_2026-12-18-14-38-40-784
+-rw------- 1 system system 752761 2026-12-18 14:01 anr_2026-12-18-14-01-04-978
+  *APP* UID 10168 ProcessRecord{1da22b8 9445:com.example.oblivion/u0a168}
+    dir=/data/app/~~varvBMHPFoGyR9jkE01SDw==/com.example.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/base.apk publicDir=/data/app/~~varvBMHPFoGyR9jkE01SDw==/com.example.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/base.apk data=/data/user/0/com.example.oblivion
+    packageList={com.example.oblivion}
+    pid=9445
+        -> ContentProviderRecord{80bcd96 u0 com.example.oblivion/androidx.startup.InitializationProvider}
+Physical size: 1200x1920
+  mCurrentFocus=Window{e7ccfa9 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+Failed to write while dumping service window: Broken pipe
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1043 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1042 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1041 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1039 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1038 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1026 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1024 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1022 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1021 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1016 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1014 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1011 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1009 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1008 reached travel destination
+12-18 14:43:02.528 D/NavMeshManager( 9445): NPC 1007 reached travel destination

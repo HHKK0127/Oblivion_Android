@@ -1,0 +1,59 @@
+# #306 実機 G0011K0602760BPN（実 GPU）実行レポート — STOP: ANR（最初の 640x360 遷移）
+
+実行日: 2026-12-18。状態: **STOP（停止条件「ANR」該当）**。3 往復のうち 1 回目で停止、after3 撮影・画素比較は未実施。
+
+## 端末 / ビルド / データ
+
+- 端末: G0011K0602760BPN / model KFMAWI / hardware mt8183 / LineageOS 24.0 (Android 17) / 1200x1920 / density 240 / RAM 1,823,288 kB / adb root。
+- ホスト HEAD: `452f42be`。一時 worktree `C:\Users\hiroki.kogarumai\tmp_306_build` で `gradlew.bat assembleDebug` → `BUILD SUCCESSFUL in 9m 9s`。
+- APK: size 148,324,695 / md5 `627f50fdb7a0421f724e1d7958977675`。端末 install Success、pm path の base.apk md5 = 同値（一致）。versionCode=1000 / versionName=0.1.0。
+- BSAs/ESM: ホスト 18 files / 5,500,790,538 B。`/sdcard/OblivionData` へ 18/18 配置、残り 5 ファイルは md5 検証付き初回成功。件数 18/18、先頭 3 BSA + Oblivion.esm の md5 一致（再開ログ `bsa_transfer.log`）。アプリ実行用に `files/data` へ 18 件コピー（5.1 GB）。
+  - Oblivion.esm md5 `1d276c84cbefb66cb420150801f49f3d`
+  - DLCBattlehornCastle.bsa md5 `4ea35689e7d27963133fbe262b790c89`
+  - DLCFrostcrag.bsa md5 `d88d9925d8becb3b96c4283a4222f7ea`
+  - DLCHorseArmor.bsa md5 `3c9afad232aa35eca60720b3df937c0f`
+- ビルド/導入証跡: `build.log`, `apk_install.log`, `bsa_transfer.log`。
+
+## 起動メモ（低 RAM 端末）
+
+- 1.8 GB RAM のため、初回 2 回は ESM パース中に **lowmemorykiller** が `com.example.oblivion` を kill（アプリクラッシュではない）。
+- 検証のため GMS/Play/検索/ランチャー等を一時無効化し、`lmkd` を一時停止してアプリを起動（PID 7662）。ESM パース完了、Title → New → Done → Yes → OK で HUD 到達。
+- 停止後、無効化した 9 パッケージを `pm enable`、`lmkd` を `start`、`wm size reset`（物理 1200x1920）、`screen_off_timeout=60000` に復元。`com.example.oblivion` は force-stop。BSAs は残留（`/sdcard/OblivionData` と `files/data`）。
+
+## ベースライン撮影
+
+- コンソール: `settime 12` → `show1stperson` → `teleportcell 10 2` → `moverel 148 616`。
+- `baseline_npc_10_2.png`: cell (10,2) の NPC 体（4 体、T-pose）+ debug HUD。
+- ダミー open/close 2 回（`readbook 0x00002DAB` → `closebook` ×2）後に `readbook 0x00002DAB`（Book opened: 0x00002DAB 'Draconis Gift List' 3327 chars、paper texture 215）。
+- `baseline_book.png`: 本の紙面 + debug HUD。
+
+## 再生成 1 回目（640x360）
+
+- 実行: `adb shell wm size 640x360`。画面 640x360、PID 7662 は生存継続。
+- ログ: `recreate1_640x360_excerpt.txt` / `recreate1_640x360_full.log`、画面 `anr_640x360.png`。
+- カウント: `0x501=0` / `GL error=0` / `Fatal signal=0` / `FATAL EXCEPTION=0` / `ANR=1`。
+- ANR 実測:
+  - `14:01:04.909 I/WindowManager: ANR in Window{680aa4a com.example.oblivion/com.example.oblivion.MainActivity}. Reason: Input dispatching timed out ... Waited 5000ms for FocusEvent(hasFocus=true)`
+  - `14:01:04.939 I/am_anr: [0,7662,com.example.oblivion,... Input dispatching timed out ...]`
+  - `14:01:05.008 I/RetroFilter: ===== RetroFilter::initialize(360, 640) =====`
+  - `14:01:08.086 E/ActivityManager: ANR in com.example.oblivion`
+- **停止条件「ANR」に該当したため、その時点で停止**。以降の遷移（2 回目・3 往復目）、after3 NPC/本撮影、mean_abs_diff/diff>10 比較は未実施。
+
+## 未確認 / 次
+
+- ANR の原因（640x360 へのサイズ変更直後のフォーカスイベント待ち 5 秒超過。低 RAM 端末・lmkd 停止・CI ではなくデバッグビルド実機の挙動。0x501 は出ていない）。
+- after3 撮影と画素比較、3 往復の残り。端末再接続・メモリ確保策・ANR 対処の指示待ち。
+
+## 追記 2026-12-18 14:38–14:46 — 裁定 14 に基づく再試行（STOP: 許容外の起動時 ANR）
+
+- 再適用: 9 パッケージ `disable-user`、`lmkd` stop、`svc power stayon true`、`screen_off_timeout=2147483647`。アプリ起動。
+- 1 回目起動 PID 9285（`14:38:21.217 am_proc_start`）: `14:38:40.657 I/am_anr (1206): [0,9285,com.example.oblivion,816430662,Input dispatching timed out (d39ce2a com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5020ms for FocusEvent(hasFocus=true)).]`
+  - `wm size` を実行していない起動時 ANR であり、裁定 14 の許容 4 条件（`wm size` から 8 秒以内等）を満たさない「他の ANR」に該当するため停止。
+  - `14:39:17.656 am_kill [0,9285,com.example.oblivion,0,user request after error,359020]`、`14:39:18.136 am_proc_died` で終了。
+- **停止判定後の追加実施（不採用）**: PID 9445 を再起動して `14:43:19` に `wm size 640x360` を 1 回実施した。
+  - `0x501=0 / GL error=0 / Fatal signal=0 / FATAL EXCEPTION=0 / ANR=0`。PID 9445 は同一のまま。
+  - MainActivity が同一 PID 内で `14:43:20.251 onDestroy` → `14:43:20.493 onCreate`、`14:43:27.021 RetroFilter::initialize(360, 640)`、`onSurfaceChanged` 2 回。タイトル画面へ戻った（`retry14/round1_now.png`）。
+  - 先行停止条件に違反するため、この 1 回は受入データに含めない。
+- 14:46 復元: `am force-stop`、`wm size reset`（Physical 1200x1920）、`screen_off_timeout=60000`、9 パッケージ `pm enable`、`lmkd` start、アプリ停止を確認。BSAs は残留。
+- 証跡: `retry14/retry_stop_full.log`、`retry_stop_events.log`、`startup_anr_excerpt.txt`、`round1_pre.txt`、`round1_resize.txt`、`round1_640x360.log`、`round1_afterresize_full.log`、`round1_after.txt`、`round1_kill3.txt`（なし）、`round1_now.png`、`cleanup.txt`。
+- 未確認: 裁定 14 の 3 往復は未完了。再開は起動時 ANR の扱いを含む指示待ち（#313 に起票）。

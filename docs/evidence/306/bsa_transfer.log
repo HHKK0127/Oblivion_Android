@@ -1,0 +1,37 @@
+=== #306 BSA transfer log ===
+[13:03:30] host files=18 total_bytes=5500790538 (5.501 GB)
+[13:03:30] target G0011K0602760BPN:/sdcard/OblivionData
+[13:03:31] pushed 1/18 DLCBattlehornCastle.bsa size=9162178 0.7s total_elapsed=0.7s
+[13:03:32] pushed 2/18 DLCFrostcrag.bsa size=17212790 0.9s total_elapsed=1.7s
+[13:03:32] pushed 3/18 DLCHorseArmor.bsa size=4018605 0.5s total_elapsed=2.2s
+[13:03:33] pushed 4/18 DLCOrrery.bsa size=16545273 0.9s total_elapsed=3.1s
+[13:03:38] pushed 5/18 DLCShiveringIsles - Meshes.bsa size=122339871 4.5s total_elapsed=7.7s
+[13:03:41] pushed 6/18 DLCShiveringIsles - Sounds.bsa size=91690787 2.9s total_elapsed=10.6s
+[13:03:51] pushed 7/18 DLCShiveringIsles - Textures.bsa size=312806750 10.7s total_elapsed=21.3s
+[13:04:06] pushed 8/18 DLCShiveringIsles - Voices.bsa size=452952223 14.6s total_elapsed=36.0s
+[13:04:06] pushed 9/18 DLCThievesDen.bsa size=2126264 0.4s total_elapsed=36.4s
+[13:04:07] pushed 10/18 DLCVileLair.bsa size=4145181 0.5s total_elapsed=37.0s
+[13:04:13] pushed 11/18 Knights.bsa size=171018415 5.9s total_elapsed=42.9s
+[13:04:37] pushed 12/18 Oblivion - Meshes.bsa size=671405897 23.6s total_elapsed=66.5s
+[13:04:37] pushed 13/18 Oblivion - Misc.bsa size=7229551 0.6s total_elapsed=67.2s
+[13:04:39] STOP push failed file=Oblivion - Sounds.bsa rc=1 elapsed=2.0s stderr=adb: error: 21984-byte write failed: No error
+[13:46:30] === RESUME transfer start (build-first plan) ===
+[13:46:32] svc power stayon true rc=0 out=
+[13:46:32] screen_off_timeout_before=60000
+[13:46:32] screen_off_timeout_set rc=0
+[13:46:36] --- Oblivion.esm attempt 1/3 host_md5=1d276c84cbefb66cb420150801f49f3d
+[13:46:44] VERIFY OK Oblivion.esm md5=1d276c84cbefb66cb420150801f49f3d elapsed=6.4s attempt=1
+[13:46:56] --- Oblivion - Textures - Compressed.bsa attempt 1/3 host_md5=e667cccbaeab503548c2b31ae1c856b0
+[13:47:41] VERIFY OK Oblivion - Textures - Compressed.bsa md5=e667cccbaeab503548c2b31ae1c856b0 elapsed=34.6s attempt=1
+[13:47:45] --- Oblivion - Sounds.bsa attempt 1/3 host_md5=67ef4f487a6a1d7a46ccf75ccaf759c3
+[13:47:55] VERIFY OK Oblivion - Sounds.bsa md5=67ef4f487a6a1d7a46ccf75ccaf759c3 elapsed=7.9s attempt=1
+[13:48:04] --- Oblivion - Voices1.bsa attempt 1/3 host_md5=bb6e998dcea77954e3e547a56ed11240
+[13:48:34] VERIFY OK Oblivion - Voices1.bsa md5=bb6e998dcea77954e3e547a56ed11240 elapsed=22.9s attempt=1
+[13:48:45] --- Oblivion - Voices2.bsa attempt 1/3 host_md5=a5a4ac74d56a52d95f3c71bb07725661
+[13:49:22] VERIFY OK Oblivion - Voices2.bsa md5=a5a4ac74d56a52d95f3c71bb07725661 elapsed=28.9s attempt=1
+[13:49:23] device_count=18 host_count=18 missing=[] extra=[]
+[13:49:23] FINAL MD5 DLCBattlehornCastle.bsa host=4ea35689e7d27963133fbe262b790c89 device=4ea35689e7d27963133fbe262b790c89 match=True
+[13:49:23] FINAL MD5 DLCFrostcrag.bsa host=d88d9925d8becb3b96c4283a4222f7ea device=d88d9925d8becb3b96c4283a4222f7ea match=True
+[13:49:24] FINAL MD5 DLCHorseArmor.bsa host=3c9afad232aa35eca60720b3df937c0f device=3c9afad232aa35eca60720b3df937c0f match=True
+[13:49:29] FINAL MD5 Oblivion.esm host=1d276c84cbefb66cb420150801f49f3d device=1d276c84cbefb66cb420150801f49f3d match=True
+[13:49:29] RESULT: RESUME OK required=3 optional_missing=[] device_total=18

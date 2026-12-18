@@ -1,0 +1,10 @@
+=== #306 APK build/install log ===
+start: 2026-12-18T13:46:24+09:00
+worktree HEAD: 452f42be
+build: gradlew.bat assembleDebug -Poblivion.rust.dir=... -> BUILD SUCCESSFUL in 9m 9s
+apk: /mnt/c/Users/hiroki.kogarumai/tmp_306_build/app/build/outputs/apk/debug/app-debug.apk size=148324695 md5=627f50fdb7a0421f724e1d7958977675
+install: adb -s G0011K0602760BPN install -r -t -> Success
+pm_path: /data/app/~~varvBMHPFoGyR9jkE01SDw==/com.example.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/base.apk
+device_apk_md5: 627f50fdb7a0421f724e1d7958977675 (host match)
+versionCode=1000 versionName=0.1.0 lastUpdateTime=2026-12-18 13:49:48
+done: 2026-12-18T13:50:01+09:00

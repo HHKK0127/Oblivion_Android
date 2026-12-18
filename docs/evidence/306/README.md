@@ -1,0 +1,16 @@
+# #306 実機 G0011K0602760BPN 実 GPU 検証（2026-12-18）
+
+状態: **STOP（ANR）**。BSAs 18/18 配置・APK 導入・ベースライン 2 領域は完了。最初の 640x360 遷移で ANR を検出したため 3 往復を中断した。
+
+2026-12-18 追記: 裁定 14 の再試行は起動時 PID 9285 の許容外 ANR（`14:38:40.657 am_anr`）で停止。停止判定後に誤って PID 9445 で `wm size 640x360` を 1 回実施したが不採用（ANR なし・Activity 再生成、`0x501=0`）。端末設定は復元済み。詳細は `real_gpu_report.txt` と `retry14/`。
+
+- 詳細: `real_gpu_report.txt`
+- 事前手順: `runbook.md`
+- APK/ビルド: `apk_install.log` / `build.log`
+- 転送: `bsa_transfer.log`
+- 監視: `adb_watch.log`
+- ベースライン: `baseline_npc_10_2.png` / `baseline_book.png`
+- ANR 証跡: `recreate1_640x360_excerpt.txt` / `recreate1_640x360_full.log` / `anr_640x360.png`
+- 再試行（裁定 14）: `retry14/`（`startup_anr_excerpt.txt`、`retry_stop_full.log`、`round1_now.png`、`cleanup.txt`）
+
+端末設定（一時無効化パッケージ・lmkd・wm size・screen_off_timeout）は停止後に復元済み。BSAs は `/sdcard/OblivionData` とアプリ `files/data` に残留。

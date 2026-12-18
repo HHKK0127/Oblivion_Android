@@ -1,0 +1,5 @@
+=== START 2026-12-18T14:43:19+09:00 ===
+Fri Dec 18 14:43:19 JST 2026
+Fri Dec 18 14:43:19 JST 2026
+Physical size: 1200x1920
+Override size: 640x360

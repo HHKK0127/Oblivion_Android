@@ -1,0 +1,23 @@
+=== P3 adb watch log ===
+start: 2026-12-18T12:56:45+09:00
+serial: G0011K0602760BPN
+List of devices attached
+G0011K0602760BPN	device
+
+model: KFMAWI
+state: device
+data_dir: absent
+result: DEVICE_PRESENT (monitor stop; report only, verification not started)
+=== update 2026-12-18T13:05:21+09:00 ===
+result: DEVICE_DISCONNECTED during BSA transfer; #306 verification NOT started (partial transfer only)
+transferred: 13/18 files (DLCBattlehornCastle.bsa .. Oblivion - Misc.bsa); failed at Oblivion - Sounds.bsa (adb: 21984-byte write failed: No error)
+host_total: 18 files, 5500790538 bytes; device_dir: /sdcard/OblivionData (partial, not verified)
+next_on_reconnect: resume remaining 5 files only (Oblivion - Sounds.bsa, Oblivion - Textures - Compressed.bsa, Oblivion - Voices1.bsa, Oblivion - Voices2.bsa, Oblivion.esm), then count/md5 verify; do not re-transfer the 13 completed files
+adb devices now:
+List of devices attached
+G0011K0602760BPN	device
+=== update 2026-12-18T13:06:47+09:00 ===
+result: reconnect was transient (adb devices briefly showed G0011K0602760BPN then "device not found" again); #306 remains STOPPED at partial transfer (13/18); verification NOT started.
+
+=== update 2026-12-18T15:00:09+09:00 ===
+retry14 (ruling 14): STOP at startup ANR PID 9285 14:38:40.657 am_anr FocusEvent 5020ms (not resize-origin). Erroneous follow-up PID 9445 wm size 640x360 had ANR=0, 0x501=0, Activity recreated (onDestroy/onCreate, PID same), excluded. Device restored: wm size reset 1200x1920, screen_off_timeout 60000, 9 packages enabled, lmkd running, app stopped. BSA data remains.

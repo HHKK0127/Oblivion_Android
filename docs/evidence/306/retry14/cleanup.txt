@@ -1,0 +1,4 @@
+lmkd          9830     1   10860340   3856 do_epoll_wait       0 S lmkd
+Physical size: 1200x1920
+60000
+app_stopped
