@@ -1,3 +1,12 @@
+id: v487
+title: v487 — `DAT_00B37D00`＝GameSetting entry 確定・`FUN_004D9D00`＝REFR slot `+0x1C` method の裁定（V-487-1..3 完遂・旧残点 V-406-3/V-406-4 継続第17弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xa5b4a8, 0x4D65D0, 0xA46C44, 0x230e6, 0x419a70, 0x981fb4, 0x9EDEA0, 0x9EDEBF, 0xA5B494, 0xA5B4C0, 0x23c08, 0x46A9E0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v487 — `DAT_00B37D00`＝GameSetting entry 確定・`FUN_004D9D00`＝REFR slot `+0x1C` method の裁定（V-487-1..3 完遂・旧残点 V-406-3/V-406-4 継続第17弾）
 
 - 採番: **v487**（旧残点群消化・probe prefix **v487_1..v487_2 の2本全 EXIT=0**）

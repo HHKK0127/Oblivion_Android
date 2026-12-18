@@ -1,3 +1,12 @@
+id: v215
+title: V204: Supermemory の古い記述の整理（要ガード解除判断）— 分析レポート
+claim: V204: Supermemory の古い記述の整理（要ガード解除判断）— 分析レポート
+status: confirmed
+kind: 確定
+targets: none
+evidence: 本文参照
+created: 2026-10-31
+
 # V204: Supermemory の古い記述の整理（要ガード解除判断）— 分析レポート
 
 - 作成: 2026-10-31 / 担当: TODO serial 204

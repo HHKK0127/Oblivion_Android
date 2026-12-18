@@ -1,3 +1,12 @@
+id: v555
+title: v555 — **`Value@Tile` の完全レイアウト（0x1C バイト・`+0`=所有 Tile／`+4`=float／`+8`=ポインタ／`+0x18`=word ID／`+0x1A`=byte）＋挿入は `58B220` GetOrCreate**／**`589D60` の `[this+0x24]` は所
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3B350, 0xFB2, 0xB3B354, 0xB3B358, 0xFA8, 0xFB7, 0x100, 0xA6CC9C, 0xA7DF14, 0xA7E38C, 0xFA2, 0xFB1
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-19
+
 # v555 — **`Value@Tile` の完全レイアウト（0x1C バイト・`+0`=所有 Tile／`+4`=float／`+8`=ポインタ／`+0x18`=word ID／`+0x1A`=byte）＋挿入は `58B220` GetOrCreate**／**`589D60` の `[this+0x24]` は所有メニューではなく `NiNode`（v554 を [確定負] に訂正）／`707530` の `[ecx+0x9C]` は NiAVObject のプロパティリスト（`+0x98`=`NiTPointerList<NiPointer<NiProperty>>`）**／**`0xB3B350/354/358` は id=1/2/3 の子へのキャッシュ（v554 の「singleton 3 種」を [部分確定] に訂正）**（V-555-1..3 完遂・旧残点 V-406-3 継続第85弾）
 
 - 採番: **v555**（旧残点群消化・probe prefix **v555_1..16（16本）EXIT=0**）

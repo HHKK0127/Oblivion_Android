@@ -1,3 +1,12 @@
+id: v251
+title: v251_process_havok_residuals11.md — process/Havok 残点第11束（V-249-11）
+claim: 方針: 各件を「解明 / 部分解明 / 未解明」で裁定。**「確認できず（探索したが見つからない／取得失敗）」と「不存在証明（全数走査で 0 件＝構造上あり得ない）」を区別**。一次資料は Havok 5.1.0r1 公開ソース（sigmaco/havok-v5.1.0r1-b2007.09.19）。v249 既定の確
+status: confirmed
+kind: 確定
+targets: 0x68F970, 0x8BBA80, 0xA2F77C, 0x982D85, 0x981CB4, 0xA283D0, 0xB2EB0C, 0xBA8040, 0xBA8788, 0x8BBB5F, 0x90D960, 0x90E88C
+evidence: 本文参照
+created: 2026-11-12
+
 # v251_process_havok_residuals11.md — process/Havok 残点第11束（V-249-11）
 
 - 対象: `Oblivion.exe`（Steam v1.2.0416）／出典: `tmp/re/v249_process_havok_residuals10.md` §6-2 の新規残点 6 件

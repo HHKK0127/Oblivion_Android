@@ -1,3 +1,13 @@
+id: v640b
+title: v640 — registry idx12/13・118 item ラベル表・label=name 副作用・`_text_` 動的マップ
+claim: 判定語彙**: [確定(命令)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C3110, 0xFDE, 0xB38F38, 0x58A12D, 0xBBA, 0x2710, 0x419a70, 0x419b10, 0x42d800, 0x58A020, 0x58A0A0, 0x58B0B4
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+part: b
+created: 2026-11-22
+
 # v640 — registry idx12/13・118 item ラベル表・label=name 副作用・`_text_` 動的マップ
 
 - **日付**: 2026-11-22

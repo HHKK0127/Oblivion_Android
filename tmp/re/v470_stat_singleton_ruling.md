@@ -1,3 +1,12 @@
+id: v470
+title: v470 — `DAT_00B35EB8`＝`TESObjectSTAT` singleton の確定と setter/ptr 配列の裁定（V-470-1..3 完遂・旧残点 V-406-3/V-406-4/V-406-5 消化）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB364E8, 0xA44DC8, 0xA44DEC, 0x4B9AA0, 0xB364F0, 0xB364F8, 0x00000000, 0x170, 0xB10D90
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v470 — `DAT_00B35EB8`＝`TESObjectSTAT` singleton の確定と setter/ptr 配列の裁定（V-470-1..3 完遂・旧残点 V-406-3/V-406-4/V-406-5 消化）
 
 - 採番: **v470**（旧残点群消化・probe prefix **v470_1..v470_2 の2本全 EXIT=0**）

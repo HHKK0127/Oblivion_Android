@@ -1,3 +1,12 @@
+id: v757
+title: v757 — TileText が描画時に書く `0xFCA`(height)/`0xFCB`(width) の後読み消費者
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xFCB, 0xFCA, 0x588BD0, 0x58CEB0, 0x592390, 0xFB7, 0x57D300, 0x58A0A0, 0x58E870, 0xFB3, 0x591DC0, 0x592A70
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v757 — TileText が描画時に書く `0xFCA`(height)/`0xFCB`(width) の後読み消費者
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。冒頭で再確認済み。

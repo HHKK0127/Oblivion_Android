@@ -1,3 +1,12 @@
+id: v646
+title: v646 — ページ切替の実体: 19 サイトの commit ブロックと `0x5CC92B` ガード
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xfa8, 0x5c3440, 0x5CCFB7, 0xFAE, 0x4028d0, 0x5CC92B, 0x5ccbf4, 0x5cd9c5, 0x419b10, 0x579c10, 0x588bd0, 0x5CC8BA
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v646 — ページ切替の実体: 19 サイトの commit ブロックと `0x5CC92B` ガード
 
 - **日付**: 2026-11-23

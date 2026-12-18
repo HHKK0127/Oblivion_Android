@@ -1,3 +1,12 @@
+id: v354
+title: V354: v350 残点6件（V-350-1..6）の裁定 — #128 束①
+claim: Order の格納先 = [NiTransformData+8]（u16）** [確定]。対して type=[+0x10]、data=[+0x20]、flag=[+0x1C]。
+status: confirmed
+kind: 裁定
+targets: 0xB3FA80, 0x60D0A0, 0x0A01006E, 0x6BE490, 0x6D42D0, 0x6E1E90, 0x6F7070, 0xB3D2C8, 0x6CBA80, 0xA7DEB4, 0xB3D2F8, 0x0A010068
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-12
+
 # V354: v350 残点6件（V-350-1..6）の裁定 — #128 束①
 
 - 日付: 2026-11-12 / タスク: ai-todo **#128 束①**（main 起票・静的残件一括委譲） / 作成: RE レーン

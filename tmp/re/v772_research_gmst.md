@@ -1,3 +1,12 @@
+id: v772
+title: v772 コーパス補完: 4 FAIL 再取得 / cs.uesp.net GMST 全一覧 / NewFormula 抽出
+claim: v772 コーパス補完: 4 FAIL 再取得 / cs.uesp.net GMST 全一覧 / NewFormula 抽出
+status: confirmed
+kind: 確定
+targets: 0x104, 0xFD5, 0xFD6
+evidence: 確定(命令)
+created: 2026-12-09
+
 # v772 コーパス補完: 4 FAIL 再取得 / cs.uesp.net GMST 全一覧 / NewFormula 抽出
 
 対象: imozuru コーパス `~/research/oblivion-game-spec/`（既存 `sources/` 67 → 78）。

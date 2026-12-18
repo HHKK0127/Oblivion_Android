@@ -1,3 +1,12 @@
+id: v363
+title: V363: RaceSexMenu Cancel / main menu Exit の原本準拠裁定 — #130
+claim: 0x5790E0(id, flag) = IsMenuOpen 系**: 同シーケンスで push 0x40C; push 0; call 0x5790E0; test al,al 形（メインループ0x40DAxx で 0x414/0x40C 等を4連判定）。
+status: confirmed
+kind: 裁定
+targets: 0x414, 0x40C, 0xB33398, 0x416, 0xFB3, 0x3EB, 0x5C28F0, 0x5C91E0, 0x3FE, 0x5B64C0, 0xFAE, 0x3E9
+evidence: 確定(命令), 確定(XML), 確定, 部分確定, 未確定
+created: 2026-11-14
+
 # V363: RaceSexMenu Cancel / main menu Exit の原本準拠裁定 — #130
 
 - 日付: 2026-11-14 / タスク: ai-todo **#130**【RE レーン依頼】原本の RaceSexMenu Cancel/Back 挙動と main menu Exit の正しい遷移の特定

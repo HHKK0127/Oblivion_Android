@@ -1,3 +1,12 @@
+id: v195
+title: v195_pick_pathing_residuals.md — pick/pathing 統合束（LOS/ViewCaster 種別書手・W/O クラス同定・速度配線）
+claim: 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造判明・一部未 / [推定] = 論理推定 / [残] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0xB3BCF0, 0xA9A710, 0x15C, 0xA95C54, 0xA96D6C, 0xFFFF001A, 0x4F5EA0, 0x89A6E4, 0x89AF0F, 0x8E24A0, 0xB2FC80, 0x2C0
+evidence: 確定
+created: 2026-10-29
+
 # v195_pick_pathing_residuals.md — pick/pathing 統合束（LOS/ViewCaster 種別書手・W/O クラス同定・速度配線）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 182 (V182) の分析専任サブエージェント

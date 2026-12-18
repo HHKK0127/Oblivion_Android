@@ -1,3 +1,12 @@
+id: v504
+title: v504 — Player `+0x7C`＝version byte・`FUN_0041E210`＝GetExtraData 訂正・node-set impl 候補の裁定（V-504-1..3 完遂・旧残点 V-406-3 継続第34弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4b4f4c42, 0x006C4F80, 0x200000, 0xA3BF1C, 0xA40454, 0xA53920, 0x6C4F80
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v504 — Player `+0x7C`＝version byte・`FUN_0041E210`＝GetExtraData 訂正・node-set impl 候補の裁定（V-504-1..3 完遂・旧残点 V-406-3 継続第34弾）
 
 - 採番: **v504**（旧残点群消化・probe prefix **v504_1 の1本 EXIT=0**）

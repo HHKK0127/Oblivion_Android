@@ -1,3 +1,12 @@
+id: v694
+title: v694 — HUD の UIButton 4 箇所の由来（#234 ③）
+claim: 取得手段: **XML 正典の直接読み**（[XML]）＋ **port ソースの読み**（[ソース]、読むだけ）。**バイナリ命令は本裁定では踏まない**（HUD の由来は UI 定義と port 構築コードで決まるため）。**GhidraMCP は起動インスタンス無し**（list_instances → {"in
+status: confirmed
+kind: 確定
+targets: none
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-07
+
 # v694 — HUD の UIButton 4 箇所の由来（#234 ③）
 
 - 対象チケット: **#234 ③**（button 行の塗りを共有既定から消すか／HUD が原作由来かで判断が変わる）。

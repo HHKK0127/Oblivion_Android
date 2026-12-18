@@ -1,3 +1,12 @@
+id: v520
+title: v520 — `FUN_00422E20`＝`BaseExtraList::RemoveExtra`（実文字列）・allocator 回避条件の裁定（V-520-1..3 完遂・旧残点 V-406-3 継続第50弾）
+claim: 依頼経緯: **V-520-1..3（v519 残点）** — 1=FUN_00453450（range/reserved 判定）と FUN_0055E000（old id 判定）identity＋FUN_00422E20 本文残り／2=hash vtable・bucket identity と caller 分離／3
+status: confirmed
+kind: 裁定
+targets: none
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v520 — `FUN_00422E20`＝`BaseExtraList::RemoveExtra`（実文字列）・allocator 回避条件の裁定（V-520-1..3 完遂・旧残点 V-406-3 継続第50弾）
 
 - 採番: **v520**（旧残点群消化・probe prefix **v520_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v186
+title: v186_havok_ray_pathing.md — 束F: Havok RayCast/Pathing 継続束 (N4 / N7)
+claim: 凡例: [確定] = 逆アセンブル直接確認 / [推定] = 論理推定 / [未] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0x8A2650, 0x67EB60, 0x683A60, 0x684000, 0x684780, 0x68CB40, 0x88B850, 0x8BA1B0, 0xA74C80, 0xB15728, 0x68C0F0, 0x42B410
+evidence: 確定
+created: 2026-10-29
+
 # v186_havok_ray_pathing.md — 束F: Havok RayCast/Pathing 継続束 (N4 / N7)
 
 - 作成日: 2026-10-29 / 担当: TODO serial 174 (V174・中) の分析専任サブエージェント

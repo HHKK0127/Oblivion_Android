@@ -1,3 +1,14 @@
+id: v960
+title: v960_crt_init_table_walker.md — 依頼3: CRT 初期化テーブル 0xA2ED04..0xA2F1B0（299 エントリ）の走査側特定（v93-bundle 2026-11-05）
+claim: 判定: [確定] — 走査側 = 無名 gap 関数 0x981C6B（146 B）のインラインループ 0x981CC5..0x981CD4。走査範囲は v81 の run 外周 [0xA283D0, 0xA2F77C) = 7,403 スロット。実行タイミング = WinMainCRTStartup が起動時に 1 
+status: confirmed
+kind: 確定
+targets: 0xA10EB0, 0x981C6B, 0x981CBC, 0xA283D0, 0xA2ED04, 0xA2F1B0, 0xA2F77C, 0x981CB5, 0xA10, 0xA10000, 0xA2F780, 0x7B7250
+evidence: 確定
+alias_of: v282
+id_prev: v282
+created: 2026-11-05
+
 # v960_crt_init_table_walker.md — 依頼3: CRT 初期化テーブル 0xA2ED04..0xA2F1B0（299 エントリ）の走査側特定（v93-bundle 2026-11-05）
 
 - 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼3 [優先度 c]（出典 v81 §7-1）

@@ -1,3 +1,12 @@
+id: v531
+title: v531 — `+0x30` の実 call site 全3箇所（基底委譲は top-level のみ）・`TESObjectCELL` vtable `+0x30`/`+0x34`/`+0xC0` の groupType 判定と生成・groupType 6/7/8/9 の builder 特定・packed 4CC 
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x46B510, 0x4E0099, 0xA469D4, 0xA5568C, 0xB03038, 0x4CDE94, 0x4CDEC0, 0x4CDEE9, 0x4CDFC0, 0x4D7030, 0x4E0078, 0x4E4E3E
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v531 — `+0x30` の実 call site 全3箇所（基底委譲は top-level のみ）・`TESObjectCELL` vtable `+0x30`/`+0x34`/`+0xC0` の groupType 判定と生成・groupType 6/7/8/9 の builder 特定・packed 4CC グローバル 3点・TESForm vtable `+0x78`〜`+0xB8` identity（V-531-1..3 完遂・旧残点 V-406-3 継続第61弾）
 
 - 採番: **v531**（旧残点群消化・probe prefix **v531_1..13 全13本 EXIT=0**）

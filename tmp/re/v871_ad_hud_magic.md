@@ -1,3 +1,12 @@
+id: v871
+title: v871 — #251 HUD magic のクリック / 詠唱キーと 0 件時分岐（レーン AD・read-only）
+claim: 判定語: [確定(命令)] / [確定(アドレス)(negative)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x5A5F60, 0x57C5F0, 0x5A68C0, 0x699190, 0x3FE, 0x5E46C0, 0x60CF60, 0xa6bee4, 0x584390, 0x67291e, 0xFE1, 0x3EA
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-18
+
 # v871 — #251 HUD magic のクリック / 詠唱キーと 0 件時分岐（レーン AD・read-only）
 
 - 対象: `Oblivion.exe` 1.2.0416 md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（read-only）／objdump `D:\re\objdump_text.txt` md5 `e32d8669108dab85c334ce1a8d6f9f7c`（再生成なし）／XML `tools/BSAFileExtractor/extracted/menus/main/hud_main_menu.xml`（889 行）。

@@ -1,3 +1,12 @@
+id: v538
+title: v538 — formID バケット配列の確保元確定（**CRT 静的 init `FUN_009DBF00`＝`alloc(131213*4)`→`[0xB06144]=ptr`＋`[0xB0613C]=0xA3BDD8` vtable 差替え（hash/compare は同一実装維持）**）・**v537 訂正: 
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB06144, 0xB0613C, 0xA3BDD8, 0xB06140, 0x9DBF50, 0x2008D, 0xA28400, 0xB111B8, 0xCDc, 0xb06150, 0x448F40, 0x44963C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v538 — formID バケット配列の確保元確定（**CRT 静的 init `FUN_009DBF00`＝`alloc(131213*4)`→`[0xB06144]=ptr`＋`[0xB0613C]=0xA3BDD8` vtable 差替え（hash/compare は同一実装維持）**）・**v537 訂正: `0x597498` の削除先は `DataHandler+0x54`（topic リストではない＝topic リスト remove site は [確定負]・登録専用）**・ステージング clear/get ヘルパ（`FUN_0052ED10`/`FUN_0052ED50`）確定・**`mov ecx,[b33a98] + add ecx,imm` 包装サイトのリストオフセット表（`+0x6C`=43 push sites＝ファイルリスト最有力／`+0x7C`（topic）はラッパ `0x447530` のみ）**（V-538-1..3 完遂・旧残点 V-406-3 継続第68弾）
 
 - 採番: **v538**（旧残点群消化・probe prefix **v538_1..5 全5本 EXIT=0**）

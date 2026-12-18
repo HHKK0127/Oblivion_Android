@@ -1,3 +1,12 @@
+id: v794
+title: v794 — 残りメニューの `[vtable+0xC]` が扱う id 集合
+claim: 限界（重要）**: arg1（id）のレジスタは **menu ごとに異なる**（prologue の push 数で stack 位置がずれる）。よって下表の imm は **候補**で、id 以外（クラス ID 0x3E9/0x414 等・フラグ・型）も混じる。[部分確定]。確定には各関数の全読が必要（本便は候補抽
+status: confirmed
+kind: 確定
+targets: 0x60CF60, 0x3E9, 0x414, 0x3E8, 0x595FC0, 0x5CC200, 0x5DCD70, 0x1000, 0x41B, 0x5900D0, 0x595080, 0x595790
+evidence: 部分確定
+created: 2026-12-09
+
 # v794 — 残りメニューの `[vtable+0xC]` が扱う id 集合
 
 - 目的: 47 メニューの slot3（`[vtable+0xC]`）実体について、扱う id を列挙（1 メニュー 1 行）。no-op stub（`0x60CF60` = `ret 0x8`）は「stub」。

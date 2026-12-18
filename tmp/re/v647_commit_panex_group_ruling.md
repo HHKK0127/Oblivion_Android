@@ -1,3 +1,12 @@
+id: v647
+title: v647 — commit の `paneX` は group ごとに固定（遷移は hub/leaf 構造）
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5c3110, 0x5c3440, 0xFA8, 0xFAE, 0x589930, 0x5CC97F, 0x5CCA77, 0x5cc869, 0x5CCA09, 0xb38fe8, 0x30C00, 0x419b10
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v647 — commit の `paneX` は group ごとに固定（遷移は hub/leaf 構造）
 
 - **日付**: 2026-11-23

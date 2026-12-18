@@ -1,3 +1,13 @@
+id: v182b
+title: v182a_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
+claim: BSA マネージャ オブジェクト ~0x1B0 B（vtable 0xA35D74、header copy @+0x154、version @+0x158、テクスチャアーカイブ判定 bit3 @+0x194）。texture 系は別パス 0x42F359（memory-map 方式）、通常系は 0x404EE0 mem
+status: confirmed
+kind: 確定
+targets: 0x66EAF0, 0x6AB160, 0x42F567, 0x4D40D0, 0x80000000, 0xB25374, 0x00000000, 0x158, 0x194, 0x3FFFFFFF, 0x4259E0, 0x42EE80
+evidence: 本文参照
+part: b
+created: 2026-10-29
+
 # v182a_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
 
 - **serial**: TODO 170 / V170・中（`v180_letter_rows_audit.md` 束Bの実行）

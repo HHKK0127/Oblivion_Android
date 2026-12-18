@@ -1,3 +1,12 @@
+id: v754
+title: v754 — 派生値再計算の発火位置（起点: `FUN_00548020` HP 式 / 再計算 `FUN_005222D0`）
+claim: 起点裁定: tmp/re/v714_attr_layout.md（HP 式・ATTR 16B）、v636_health_formula_ruling.md（FUN_00548020）、v411_attr_bonus_ruling.md・v412_iVar10_source_ruling.md（FUN_005222D0＝
+status: confirmed
+kind: 確定
+targets: 0x596A00, 0x5222D0, 0x523F40, 0x447300, 0x52263C, 0x5C28F0, 0x44733A, 0x66C551, 0x52268E, 0x5C2A54, 0x66C200, 0x4471A0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v754 — 派生値再計算の発火位置（起点: `FUN_00548020` HP 式 / 再計算 `FUN_005222D0`）
 
 - 対象アーティファクト: `Oblivion.exe` v1.2.0416（Steam）7,898,624 B、md5 **`cdd2f0c5eff198d4f26b7b5b54ce4930`**、ImageBase `0x400000`（先頭で再確認済み）。

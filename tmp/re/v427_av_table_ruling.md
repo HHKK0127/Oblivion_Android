@@ -1,3 +1,12 @@
+id: v427
+title: v427 — AV name table と actor value id/格納先の裁定（V-414-1 完遂・派生残点第19弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB0A1A8, 0x4F45D0, 0x523358, 0x523F40, 0x579B60, 0x5F1910, 0xA487C0, 0xB361AC, 0x467240, 0x467360, 0x4677D0, 0x4677E0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v427 — AV name table と actor value id/格納先の裁定（V-414-1 完遂・派生残点第19弾）
 
 - 採番: **v427**（派生残点群・probe prefix **v427_1..v427_4 の4本全 EXIT=0**）

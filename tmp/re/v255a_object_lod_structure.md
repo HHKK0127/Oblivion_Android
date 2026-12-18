@@ -1,3 +1,13 @@
+id: v255a
+title: V255 — オブジェクト LOD（.lod / .cmp）構造解析（Oblivion.exe v1.2.0416 Steam）
+claim: クリーンルーム: 外部逆コンパイル由来コードは未参照。結論は EXE 命令・実データからのみ導出。
+status: confirmed
+kind: 確定
+targets: 0x4D16D0, 0x4F1990, 0x00019F2C, 0x431690, 0x46B250, 0x4BD430, 0x4D177A, 0x4D8440, 0x4F0DA0, 0x4F28B0, 0x787, 0x000
+evidence: 確定, 未確定
+part: a
+created: 2026-11-02
+
 # V255 — オブジェクト LOD（.lod / .cmp）構造解析（Oblivion.exe v1.2.0416 Steam）
 
 - 起票: `tmp/re/handoff_20261102_object_lod_request.md`（移植側 Phase 65 `object-lod-loader` ブロッカー）

@@ -1,3 +1,12 @@
+id: v206
+title: V206 — CI host tests 残障害調査（msvc_compat.h / OBLIVION_RUST_DIR）
+claim: V206 — CI host tests 残障害調査（msvc_compat.h / OBLIVION_RUST_DIR）
+status: confirmed
+kind: 確定
+targets: none
+evidence: 本文参照
+created: 2026-10-31
+
 # V206 — CI host tests 残障害調査（msvc_compat.h / OBLIVION_RUST_DIR）
 
 - 作成: 2026-10-31 / opencode [RE] 調査専任セッション（TODO serial 193 / V193 承継）

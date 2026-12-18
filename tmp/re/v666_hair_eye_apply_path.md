@@ -1,3 +1,12 @@
+id: v666
+title: v666 裁定書 — chargen Hair/Eyes の適用経路・範囲外処理・0 件時・性別絞り（#211 R4）
+claim: 注: 依頼は v660 を指定していたが、v660 は Random/Reset 裁定が使用中（tmp/re/v660_random_reset_eyes_race_ruling.md）のため、衝突規則に従い次番 **v666** へずらした。
+status: confirmed
+kind: 裁定
+targets: 0x870, 0x519D20, 0x000019, 0x038010, 0x05308E, 0x51ED80, 0x1C8, 0x4DB6B0, 0xffffffff, 0x170, 0x520017, 0x5CE53C
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-18
+
 # v666 裁定書 — chargen Hair/Eyes の適用経路・範囲外処理・0 件時・性別絞り（#211 R4）
 
 - 注: 依頼は `v660` を指定していたが、`v660` は Random/Reset 裁定が使用中（`tmp/re/v660_random_reset_eyes_race_ruling.md`）のため、衝突規則に従い次番 **v666** へずらした。

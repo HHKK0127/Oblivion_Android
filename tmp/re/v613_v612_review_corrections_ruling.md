@@ -1,3 +1,12 @@
+id: v613
+title: v613 — v612 検収と訂正: NiTArray の count フィールド（firstFreeEntry vs numObjs）・vtable 妥当性検算・Tile 値レイアウトの writer 裏取り・名前の出所分類・probe 改訂
+claim: 判定: [確定(命令)] / [確定(外部+実読)] / [参照]
+status: confirmed
+kind: 裁定
+targets: 0x589B70, 0xA6D38C, 0xB1397A, 0x00B1397A, 0x42BB90, 0x584880, 0x5898F0, 0x58B220, 0x58CA00, 0x590420, 0x5CC200, 0xA6C40C
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v613 — v612 検収と訂正: NiTArray の count フィールド（firstFreeEntry vs numObjs）・vtable 妥当性検算・Tile 値レイアウトの writer 裏取り・名前の出所分類・probe 改訂
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`・PE timestamp `0x462392c7`)。

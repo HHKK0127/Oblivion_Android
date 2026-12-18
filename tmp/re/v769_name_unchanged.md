@@ -1,3 +1,12 @@
+id: v769
+title: v769 名前の「変更なし」判定 — chargen 名前確定
+claim: 3. 「変更なし」判定 [確定(5CCAF4)]: **あり**。比較相手 = **[0xB39440] の文字列 = sEnterName「Enter character name.」（プレースホルダ＝既定値）**。入力名（tile 0xFDE の GetString）と strcmp（5CCAF4 call 0x9
+status: confirmed
+kind: 確定
+targets: 0xb39440, 0x5C30C0, 0x98539F, 0x170, 0xFDE, 0x4DA2A0, 0x4028D0, 0x579C10, 0x580120, 0x588C10, 0x5C9CD0, 0x9F7B30
+evidence: 確定
+created: 2026-12-09
+
 # v769 名前の「変更なし」判定 — chargen 名前確定
 
 ## 事実

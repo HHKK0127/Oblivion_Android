@@ -1,3 +1,12 @@
+id: v603
+title: v603 — 低優先残点クローズ（バンドル）: formType 0x23 述語・AV索引変換・AddPane 引数・カウンタ書手・`[item]+0x34`・Main/`0x5CC8BA` 分岐（ai-todo #96/#157/#161/#162 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x4D7F80, 0xB3B4C9, 0xB3B5D4, 0x104, 0x5CC829, 0x170, 0x565BE0, 0x5CC580, 0x5CC8BA, 0x5E3320, 0x51C090, 0x51C0F0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v603 — 低優先残点クローズ（バンドル）: formType 0x23 述語・AV索引変換・AddPane 引数・カウンタ書手・`[item]+0x34`・Main/`0x5CC8BA` 分岐（ai-todo #96/#157/#161/#162 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u16_1〜u16_3**・全 EXIT=0・冒頭 Test-Path）。

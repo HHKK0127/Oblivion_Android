@@ -1,3 +1,12 @@
+id: v235
+title: v235_port_alchemy_settings_residuals.md — 移植設定・alchemy 残点束（3件）
+claim: 結論早見: 項目1 **(a) 代入経路なしを再確認（解明）／(b) MGEF DATA 読出＝FUN_00416100（64B→obj+0x58・flags 位置確定）と、効果分類＝mgefCode(fourcc) 直書き比較（FUN_0041B9A0 等）を実測で解明／(c) 修正ドラフト提示** ／ 項目2 **
+status: confirmed
+kind: 確定
+targets: 0x41B9A0, 0x451210, 0xB06704, 0xB33508, 0x416100, 0x416430, 0x417220, 0x41B950, 0x450C20, 0x00A4A07C, 0x00B06704, 0x00B09E28
+evidence: 本文参照
+created: 2026-11-01
+
 # v235_port_alchemy_settings_residuals.md — 移植設定・alchemy 残点束（3件）
 
 - 作成: 2026-11-01 / 担当: TODO serial 228（V228・中）「移植設定・alchemy 残点束」

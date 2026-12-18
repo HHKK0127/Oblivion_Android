@@ -1,3 +1,12 @@
+id: v524
+title: v524 — `FUN_0045C7A0`＝`DeleteForm()`（実文字列）・`FUN_007C2A40`＝bucket 解放・`FUN_0046ACB0` 構造の裁定（V-524-1..3 完遂・旧残点 V-406-3 継続第54弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB03038
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v524 — `FUN_0045C7A0`＝`DeleteForm()`（実文字列）・`FUN_007C2A40`＝bucket 解放・`FUN_0046ACB0` 構造の裁定（V-524-1..3 完遂・旧残点 V-406-3 継続第54弾）
 
 - 採番: **v524**（旧残点群消化・probe prefix **v524_1 の1本 EXIT=0**）

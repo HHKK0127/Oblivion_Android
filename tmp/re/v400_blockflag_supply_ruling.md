@@ -1,3 +1,12 @@
+id: v400
+title: v400 — `[block+0xD]` の非0xFF供給元の裁定（#153 ⑥-6・V-386-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6CA0FA, 0x104, 0x468, 0x63B278, 0x641D84, 0x641FA8, 0x642104, 0x6C68FB, 0x6CCE9A, 0x6CD411, 0x734142, 0x7343A4
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v400 — `[block+0xD]` の非0xFF供給元の裁定（#153 ⑥-6・V-386-1）
 
 - 採番: **v400**（ai-todo #153 束の第11弾＝低10件の第6弾、probe prefix v400_1..v400_6）

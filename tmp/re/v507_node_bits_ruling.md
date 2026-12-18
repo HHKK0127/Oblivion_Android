@@ -1,3 +1,12 @@
+id: v507
+title: v507 — node `+8` bit 一覧（13bit）・insert callers 83件・string copy wrapper の裁定（V-507-1..3 完遂・旧残点 V-406-3 継続第37弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x98540b, 0x452C20, 0x453028, 0x984b9a, 0x984B6A, 0x984b7f
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v507 — node `+8` bit 一覧（13bit）・insert callers 83件・string copy wrapper の裁定（V-507-1..3 完遂・旧残点 V-406-3 継続第37弾）
 
 - 採番: **v507**（旧残点群消化・probe prefix **v507_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v498
+title: v498 — bit24 mask＝`FUN_00452C20` への固定 mask・lock acquire 本文・bit18 writer 否定側の裁定（V-498-1..3 完遂・旧残点 V-406-3 継続第28弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x1000000, 0x100, 0x40000000, 0xffff0000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v498 — bit24 mask＝`FUN_00452C20` への固定 mask・lock acquire 本文・bit18 writer 否定側の裁定（V-498-1..3 完遂・旧残点 V-406-3 継続第28弾）
 
 - 採番: **v498**（旧残点群消化・probe prefix **v498_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v420
+title: v420 — palette の stream 読込経路の manager 側接続と実行優先関係の裁定（V-405-1 完遂・派生残点第12弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x0A010068, 0x7166B0, 0x1F0, 0x238, 0x23c, 0xA79804, 0x6C4EB2, 0x712A90, 0x712AE0, 0x75FA90, 0xA79828, 0xA798C4
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v420 — palette の stream 読込経路の manager 側接続と実行優先関係の裁定（V-405-1 完遂・派生残点第12弾）
 
 - 採番: **v420**（派生残点群・probe prefix **v420_1..v420_5 の5本全 EXIT=0**）

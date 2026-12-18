@@ -1,3 +1,12 @@
+id: v576
+title: v576 — V-575-1 の探索（[未確定] 継続）: entity 機構の確定と「open 成功呼び出しの全系統未検出」矛盾の記録（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xFA2, 0x42703E, 0x587D20, 0x591C50, 0x2710, 0x58B040, 0x58BEE0, 0x58D2F0, 0xB13BC4, 0x588EF0, 0x589F20, 0x58A0A0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-19
+
 # v576 — V-575-1 の探索（[未確定] 継続）: entity 機構の確定と「open 成功呼び出しの全系統未検出」矛盾の記録（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v576_1〜v576_7**・7本 全 EXIT=0）。

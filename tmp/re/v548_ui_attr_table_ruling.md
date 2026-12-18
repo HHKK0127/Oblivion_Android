@@ -1,3 +1,12 @@
+id: v548
+title: v548 — UI 属性名↔ID 表の全 223 対を確定（**`FUN_0058A1C0`＝`registerAttr(name,id)` を 223 回呼ぶ属性テーブル**・`0xFA2`=`class`／`0xFA5`=`stackingtype`／`0xFAB`=`depth`）・**`0xB1399C`/`0
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB139A4, 0xB3A700, 0xB3A704, 0xB1399C, 0xB13970, 0xFA2, 0xFAB, 0x58A1C0, 0xFA5, 0x58DA00, 0xA69680, 0xB06C4C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v548 — UI 属性名↔ID 表の全 223 対を確定（**`FUN_0058A1C0`＝`registerAttr(name,id)` を 223 回呼ぶ属性テーブル**・`0xFA2`=`class`／`0xFA5`=`stackingtype`／`0xFAB`=`depth`）・**`0xB1399C`/`0xB139A4` は int 定数 30/890（v547 の「元 float」を訂正）**・**`591C50` の arg3 は未使用（実効 2 引数）＋`42BB90`＝`NiTArray::SetAt`（push_back ではない）**（V-548-1..3 完遂・旧残点 V-406-3 継続第78弾）
 
 - 採番: **v548**（旧残点群消化・probe prefix **v548_1..8（8本）EXIT=0**）

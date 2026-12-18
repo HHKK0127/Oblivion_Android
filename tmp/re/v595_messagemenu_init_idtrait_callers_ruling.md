@@ -1,3 +1,12 @@
+id: v595
+title: v595 — V-595-1/2 クローズ: MessageMenu init `0x5BC450`（`[+0x60]=1` 確定）・`0x5894F0`（id trait 検索）の callers は notify を送らない（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [確定(命令)（negative）]
+status: confirmed
+kind: 裁定
+targets: 0x5894F0, 0x5A7CD0, 0x5A8000, 0x57DE50, 0x5BC450, 0xB3B350, 0xB3B358, 0xB3B360, 0x121, 0x57E0C0, 0x584640, 0x65C620
+evidence: 確定(命令), 未確定
+created: 2026-11-20
+
 # v595 — V-595-1/2 クローズ: MessageMenu init `0x5BC450`（`[+0x60]=1` 確定）・`0x5894F0`（id trait 検索）の callers は notify を送らない（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v595_1・v595_2**・2本 全 EXIT=0・冒頭 Test-Path）。

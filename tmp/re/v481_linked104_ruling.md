@@ -1,3 +1,12 @@
+id: v481
+title: v481 — `FUN_005E3320`＝linked `+0x104` getter・REFR `+0x6C` impl・`+0x28` 数値 field の裁定（V-481-1..3 完遂・旧残点 V-406-3/V-406-4 継続第11弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x104, 0x170, 0x4DF820, 0xA46C44, 0xffffffc0, 0x4D9000, 0x4DA500
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v481 — `FUN_005E3320`＝linked `+0x104` getter・REFR `+0x6C` impl・`+0x28` 数値 field の裁定（V-481-1..3 完遂・旧残点 V-406-3/V-406-4 継続第11弾）
 
 - 採番: **v481**（旧残点群消化・probe prefix **v481_1 の1本 EXIT=0**）

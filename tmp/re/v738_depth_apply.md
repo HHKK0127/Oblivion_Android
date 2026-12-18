@@ -1,3 +1,12 @@
+id: v738
+title: v738 — depth 適用点（`+0x84` の実体・`+0x58` の式・描画順への寄与）
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xb06c50, 0xFD4, 0x403190, 0x70AF00, 0x57E7C0, 0xFAB, 0xFD7, 0xb06c4c, 0x576670, 0x57E8C3, 0x718a50, 0x588BD0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v738 — depth 適用点（`+0x84` の実体・`+0x58` の式・描画順への寄与）
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

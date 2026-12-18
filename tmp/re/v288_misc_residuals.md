@@ -1,3 +1,12 @@
+id: v288
+title: v288_misc_residuals.md — v60v76-bundle 依頼6 [P6]: 小物残件まとめ v60/v63/v64/v69（2026-11-04）
+claim: 判定: 9点中 7点 [確定] / 1点 [部分確定] / 1点 [確定（他レポートへ統合）]**
+status: confirmed
+kind: 確定
+targets: 0xA3BF1C, 0xB06164, 0x584D10, 0x9AB578, 0xA53920, 0xA5E194, 0xA64800, 0xB11B94, 0xB35580, 0x4040E0, 0x4A80A0, 0x981C6B
+evidence: 確定, 部分確定
+created: 2026-11-04
+
 # v288_misc_residuals.md — v60v76-bundle 依頼6 [P6]: 小物残件まとめ v60/v63/v64/v69（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼6 [優先度 P6]

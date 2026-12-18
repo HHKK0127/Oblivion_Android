@@ -1,3 +1,12 @@
+id: v569
+title: v569 — V-559-2 クローズ: StatsMenu p3（Skills）と p5（Misc）の行生成全分岐の完全確定（ai-todo #157 フォロー）
+claim: 判定: [確定(命令)] / [確定(XML+命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5DA1A0, 0x565BE0, 0xB333C4, 0x51C090, 0x52A8A0, 0x565CC0, 0x585410, 0x5DA8C0, 0x5DA930, 0x5DC630, 0x5E3320, 0x5F1910
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-19
+
 # v569 — V-559-2 クローズ: StatsMenu p3（Skills）と p5（Misc）の行生成全分岐の完全確定（ai-todo #157 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v569_1〜v569_18**・18本 全 EXIT=0、うち試行・補助分あり）＋ `bsa_menus\stats_menu.xml`（BSA 直抽出）。

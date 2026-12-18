@@ -1,3 +1,12 @@
+id: v556
+title: v556 — 裁定書: 自作文字列クラス `4028D0` と埋め込み `NiTArray`（v555 の 2 主張を [確定負] に訂正）
+claim: 判定: [確定] / [確定(命令)] / [部分確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xFB2, 0x401F00, 0x405790, 0x4B2D30, 0x589640, 0x58ACC5, 0x5B1E20, 0x5B7550, 0x5BB880, 0x6AA320, 0x6D7F60, 0x704100
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-19
+
 # v556 — 裁定書: 自作文字列クラス `4028D0` と埋め込み `NiTArray`（v555 の 2 主張を [確定負] に訂正）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読のみ（probe `v556_1`〜`v556_12`、EXIT=0）。

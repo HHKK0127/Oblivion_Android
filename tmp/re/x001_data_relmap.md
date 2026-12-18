@@ -1,3 +1,12 @@
+id: x001
+title: x001_data_relmap.md — RE 成果物データ関係性マップ（棚卸し）
+claim: ├─ b05 ────────────→ b20 (§9 突合、GT §2 vs §67.9 の裁定)
+status: confirmed
+kind: legacy
+targets: 0x154, 0x2D0, 0x7B14BE, 0x981FB4, 0xB0AF48, 0x190, 0x1BC, 0x36C, 0x4009D0, 0x4B3750, 0x5072B0, 0x100
+evidence: 本文参照
+created: 2026-10-26
+
 # x001_data_relmap.md — RE 成果物データ関係性マップ（棚卸し）
 
 - 作成日: 2026-10-26 / 作成者: データ関係性マップ担当サブエージェント

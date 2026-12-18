@@ -1,3 +1,12 @@
+id: v417
+title: v417 — global `0xB3CD7C` の使用形体系分類と getter thunk の同定（V-416-1 部分解・派生残点第9弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3CD7C, 0x6D0450, 0x473180, 0x47C9B3, 0x47CA50, 0x47CC95, 0x4E3EC6, 0x700010, 0xA79984, 0xA79988, 0x4732E6, 0x4732EA
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v417 — global `0xB3CD7C` の使用形体系分類と getter thunk の同定（V-416-1 部分解・派生残点第9弾）
 
 - 採番: **v417**（派生残点群・probe prefix **v417_1..v417_3 の3本全 EXIT=0**）

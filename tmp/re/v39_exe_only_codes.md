@@ -1,3 +1,12 @@
+id: v39
+title: V39 — EXE リーダ表のみに存在する 16 MGEF コードの正体特定
+claim: V39 — EXE リーダ表のみに存在する 16 MGEF コードの正体特定
+status: confirmed
+kind: 確定
+targets: 0x20112, 0xffffffff, 0x10112, 0x00B33508, 0x31304142, 0x45534944, 0x594D5544, 0x21000075, 0x40112, 0x416870, 0x417220, 0x417420
+evidence: 本文参照
+created: 2026-10-24
+
 # V39 — EXE リーダ表のみに存在する 16 MGEF コードの正体特定
 
 > 作成日: 2026-10-24 / 対象: `Oblivion.exe` (Steam v1.2.0416, ImageBase=0x400000)

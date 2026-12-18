@@ -1,3 +1,12 @@
+id: v509
+title: v509 — `FUN_004492E0`＝reset fn 訂正確定・`0xB30D28`＝`"asin"` data・`FUN_0098C072` docs 未収録の裁定（V-509-1..3 完遂・旧残点 V-406-3 継続第39弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB30D28, 0x6173696E, 0x98C072, 0xB333A0, 0x0000000C, 0xB06150, 0xcd4, 0xB06158, 0xB0615C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v509 — `FUN_004492E0`＝reset fn 訂正確定・`0xB30D28`＝`"asin"` data・`FUN_0098C072` docs 未収録の裁定（V-509-1..3 完遂・旧残点 V-406-3 継続第39弾）
 
 - 採番: **v509**（旧残点群消化・probe prefix **v509_1 の1本 EXIT=0**）

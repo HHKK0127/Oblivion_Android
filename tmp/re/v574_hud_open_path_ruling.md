@@ -1,3 +1,12 @@
+id: v574
+title: v574 — V-562-3 の [部分確定]: chargen 中に HUD(0x3EC) が開かないことの命令的裏付け①＝open 経路の構造と XML 非参照の確定（ai-todo #156 系フォロー）
+claim: 先行: tmp/re/v562_u6_u4_assets_topleft_ruling.md（V-562-3 の起票元・XML レベルの非存在は v562 で [確定] 済）／tmp/re/v550_safezone_tilemenu_ruling.md（TileMenu vtable・close ゲート）／tmp/r
+status: confirmed
+kind: 裁定
+targets: 0x3EC, 0x587D20, 0x591B70, 0xB13970, 0x3E9, 0x5900F0, 0x591C50, 0x591C76, 0x5A6780, 0x3EF, 0x42BB90, 0x587550
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-19
+
 # v574 — V-562-3 の [部分確定]: chargen 中に HUD(0x3EC) が開かないことの命令的裏付け①＝open 経路の構造と XML 非参照の確定（ai-todo #156 系フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v574_1〜v574_5**・5本 全 EXIT=0）。

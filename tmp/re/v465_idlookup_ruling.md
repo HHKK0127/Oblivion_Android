@@ -1,3 +1,12 @@
+id: v465
+title: v465 — `FUN_0041E210` id lookup・`FUN_00420C40` float 取得・flag setter の裁定（V-465-1..3 完遂・旧残点 V-406-3 継続第2弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x440000, 0x460000, 0x530000, 0x4C97E4, 0x4CE041, 0x52FB81, 0x52FF52
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v465 — `FUN_0041E210` id lookup・`FUN_00420C40` float 取得・flag setter の裁定（V-465-1..3 完遂・旧残点 V-406-3 継続第2弾）
 
 - 採番: **v465**（旧残点群消化・probe prefix **v465_1..v465_2 の2本全 EXIT=0**）

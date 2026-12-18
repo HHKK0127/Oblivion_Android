@@ -1,3 +1,12 @@
+id: v219
+title: v219 — 色/描画系 残点4件の EXE 実測解明
+claim: 判定: 解明（推定名を確定。呼び出し元は DebugText 系テキスト描画）**
+status: confirmed
+kind: 確定
+targets: 0x571900, 0x57273E, 0x00FF80, 0x15F0, 0x4A83C0, 0x4A83F0, 0x4A85F0, 0x4A8800, 0x571000, 0x574000, 0xA687A4, 0xFFFBE9FF
+evidence: 本文参照
+created: 2026-11-01
+
 # v219 — 色/描画系 残点4件の EXE 実測解明
 
 - 日付: 2026-11-01

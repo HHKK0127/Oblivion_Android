@@ -1,3 +1,12 @@
+id: v628
+title: v628 — V-625-1: `0x5C4340` の引数対応と 21 サイトの引数出所（id は未確定）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xB3B5D4, 0x5C93F0, 0x5C4340, 0x419B10, 0x585410, 0x5CAE1B, 0x170, 0x5C4369, 0x5C4381, 0x5C4385, 0x5C438A, 0x5C43AD
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-22
+
 # v628 — V-625-1: `0x5C4340` の引数対応と 21 サイトの引数出所（id は未確定）
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

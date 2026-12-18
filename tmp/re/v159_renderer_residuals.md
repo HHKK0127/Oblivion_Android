@@ -1,3 +1,12 @@
+id: v159
+title: V149: renderer/シェーダ/WinMain 残点束の裁定（renderer+0x280・jcc 極性・レンダラ slot0 等）
+claim: 内数の注記: TODO 記載は「v129 残点 V143/V144(7) ＋ v128 残点 1–6(6) = 13 件」だが、v129 §11-1 の実リストは 9 行（V144×4 + 小1）、v128 §8 の実リストは **7 項目**（#7 = 0x982D71 同定。タスク残点10 は 0x404940 戻
+status: confirmed
+kind: 裁定
+targets: 0x4FDE30, 0x982D71, 0x280, 0x4060F0, 0xB34D90, 0x404940, 0xB40124, 0xB33394, 0xB350D8, 0xB42EA5, 0xB43104, 0xB42754
+evidence: 確定
+created: 2026-10-27
+
 # V149: renderer/シェーダ/WinMain 残点束の裁定（renderer+0x280・jcc 極性・レンダラ slot0 等）
 
 - 作成: 2026-10-27 / 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B / SHA256 `A8F313845C1545E9A60E1E995961EEF4C033115DA9443F6D756341DF3C2B7DC6`）

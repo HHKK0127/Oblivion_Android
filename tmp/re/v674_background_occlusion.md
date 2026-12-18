@@ -1,3 +1,12 @@
+id: v674
+title: v674: race_background の上に不透明塗りが載るか — Z 順と塗りの有無
+claim: 注: port の drawGenericBackground() は border を **44 device px 固定**で描く（ui_draw_helper.cpp:444 kGenericBorder=44.0f）。原作は 44 canvas px なので s=0.5 では 22 device px が正寸。
+status: confirmed
+kind: 確定
+targets: 0xfa4, 0xfab, 0x1200, 0x279, 0x100, 0x1000, 0x370, 0x480, 0x558, 0x588d90, 0x58b2f0, 0xfa6
+evidence: 部分確定
+created: 2026-12-04
+
 # v674: race_background の上に不透明塗りが載るか — Z 順と塗りの有無
 
 - チケット: `#230`。v664 追補2 の「原作 `(117,59,33)` × 羊皮紙 = 7.19:1」は**ラベルの直下が羊皮紙**であることが前提。復元してよいかを、描画順と塗りの有無で決める。

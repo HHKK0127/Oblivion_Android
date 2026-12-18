@@ -1,3 +1,12 @@
+id: v61
+title: V61 — analyzeHeadless 再解析とギャップ362件の再ラベル検証（実測レポート）
+claim: 結論: **分析は正常完走**。致命的エラーなし、3点の成功 REPORT すべて取得。
+status: confirmed
+kind: 確定
+targets: 0x5007d0, 0x500890, 0x503e10, 0x503e90, 0x50d020, 0x0004, 0x0005, 0x001C, 0x001D, 0x0151, 0x0155, 0x0169
+evidence: 本文参照
+created: 2026-10-24
+
 # V61 — analyzeHeadless 再解析とギャップ362件の再ラベル検証（実測レポート）
 
 - 作成日: 2026-10-24

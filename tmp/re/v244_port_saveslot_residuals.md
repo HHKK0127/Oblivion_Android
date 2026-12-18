@@ -1,3 +1,12 @@
+id: v244
+title: v244_port_saveslot_residuals.md — 移植セーブ経路残点束（N-24..N-27 裁定）
+claim: 結論早見: 項目1 **【解明】slot19/20 のフォーム型実装は TESForm 系 86 クラス（継承57/独自29）。Ni 系の同スロットは無関係** ／項目2 **【解明】FUN_00518000 は起動期の既定フォーム生成ルーチン。0x519320 サンクは Script/BirthSign の vtab
+status: confirmed
+kind: 裁定
+targets: 0x40F, 0x519320, 0x174, 0x4D1EB0, 0x4CBCED, 0x4B4560, 0x4B95B0, 0x5D3390, 0xB0BF38, 0x3E9, 0x5D3B70, 0xA41B1C
+evidence: 本文参照
+created: 2026-11-02
+
 # v244_port_saveslot_residuals.md — 移植セーブ経路残点束（N-24..N-27 裁定）
 
 - 作成: 2026-11-02 / 担当: TODO serial 237（V237・中）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

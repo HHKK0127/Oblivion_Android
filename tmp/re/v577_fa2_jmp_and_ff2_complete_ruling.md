@@ -1,3 +1,12 @@
+id: v577
+title: v577 — V-576-1 の (a)(b) 解消: `0xFA2` 3件目は `jmp` オペランド・`ff /2` 全エンコードで UI=0件、および probe ハーネス2回目の消失と復元（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]（継続）
+status: confirmed
+kind: 裁定
+targets: 0xFA2, 0x426A90, 0x42703E, 0x42703D, 0x427FE4, 0x58B040, 0x58BEE0, 0x58D2F0, 0x591C50, 0x714240, 0x423720, 0x427038
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v577 — V-576-1 の (a)(b) 解消: `0xFA2` 3件目は `jmp` オペランド・`ff /2` 全エンコードで UI=0件、および probe ハーネス2回目の消失と復元（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v577_1〜v577_3**・3本 全 EXIT=0、加えて `v307_verify.py` 復旧検証）。

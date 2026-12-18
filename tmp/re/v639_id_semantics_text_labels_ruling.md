@@ -1,3 +1,12 @@
+id: v639
+title: v639 — `id` の実体（保存される trait）・`_text_`・race_button_done・`0x5C9650`・Main 6 item ラベル
+claim: 判定語彙**: [確定(命令)] / [確定(命令)(negative)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C9650, 0xFA8, 0x58ca00, 0x419b10, 0x58CEB0, 0x5CC816, 0xB38F78, 0xB38F98, 0xB38FA0, 0xBBA, 0xFB3, 0x579A2E
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+created: 2026-11-22
+
 # v639 — `id` の実体（保存される trait）・`_text_`・race_button_done・`0x5C9650`・Main 6 item ラベル
 
 - **日付**: 2026-11-22

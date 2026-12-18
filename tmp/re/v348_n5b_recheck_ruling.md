@@ -1,3 +1,12 @@
+id: v348
+title: v348 — #121 N5b 裏取り解析束（main 委託・部分クローズ: ①③⑤ 確定／②④=残件）
+claim: 判定語: [確定]/[部分確定]/[推定]/[未確定]/[確定負]
+status: confirmed
+kind: 裁定
+targets: 0xA7A624, 0x3fc, 0x5A3460, 0x5A3520, 0x5A3540, 0x6C3E50, 0x6D39E0, 0x6D3AA0, 0x6D3BD0, 0x6D8E10, 0xA791F9, 0xA79209
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-10
+
 # v348 — #121 N5b 裏取り解析束（main 委託・部分クローズ: ①③⑤ 確定／②④=残件）
 
 - 作成: 2026-11-10 / L1 report-only / ReverseEngineering レーン（分担: main=作製／本レーン=オリジナルデータ解析）

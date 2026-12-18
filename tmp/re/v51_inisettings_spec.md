@@ -1,3 +1,12 @@
+id: v51
+title: V51 — INISettings 設定抽象 移植仕様書
+claim: 結論: リンク済みだが一度も使われないゴースト実体。移植時は削除してよい。
+status: confirmed
+kind: 確定
+targets: 0xB07BF0, 0x10C, 0x108, 0x4040E0, 0x110, 0x4A8560, 0x4A7CB0, 0x4A83B0, 0x4A85A0, 0x4A85F0, 0x513b60, 0xB07D28
+evidence: 本文参照
+created: 2026-10-24
+
 # V51 — INISettings 設定抽象 移植仕様書
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416, Steam)

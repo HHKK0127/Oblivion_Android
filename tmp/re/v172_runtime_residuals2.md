@@ -1,3 +1,12 @@
+id: v172
+title: V172: opcode 実行時残点 第2束（12件）— Begin u32 / +0x24 / FAB20 タグ表 / R1 scratch / RunScript 8引数 / emit wrapper 所有者 / serial キャッシュ / type0x3D / Update 内部順序 / 台帳結合 / +0x5
+claim: V172: opcode 実行時残点 第2束（12件）— Begin u32 / +0x24 / FAB20 タグ表 / R1 scratch / RunScript 8引数 / emit wrapper 所有者 / serial キャッシュ / type0x3D / Update 内部順序 / 台帳結合 / +0x5
+status: confirmed
+kind: 確定
+targets: 0x190, 0x160, 0xB3B7D4, 0x977C50, 0x41FC90, 0x4E3F30, 0x4F8B90, 0x4FA110, 0x49F950, 0x51755E, 0x170, 0x364
+evidence: 本文参照
+created: 2026-10-28
+
 # V172: opcode 実行時残点 第2束（12件）— Begin u32 / +0x24 / FAB20 タグ表 / R1 scratch / RunScript 8引数 / emit wrapper 所有者 / serial キャッシュ / type0x3D / Update 内部順序 / 台帳結合 / +0x58 帰属 / slot+0x190
 
 - 日付: 2026-10-28（opencode サブエージェント・分析専任／docs・TODO 編集なし）

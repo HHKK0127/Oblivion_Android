@@ -1,3 +1,12 @@
+id: v298
+title: v298_ini_registration_bundle.md — serial 281（INI登録/パサ低位ビット束・5件）
+claim: 判定サマリ: **(3)=確定 / (4)=確定 / (1)=部分確定（候補否定3・残2に絞込）/ (2)=部分確定（bit2=v286既存に接続・bit1は静的到達止）/ (5)=ドラフト1件追加（#20/#47 ゲート）**
+status: confirmed
+kind: 確定
+targets: 0xB35574, 0x4055E0, 0x419A70, 0xA1B3A0, 0x4040E0, 0x595190, 0x9AB578, 0x9E21F0, 0x466E80, 0x5C071E, 0x5D335A, 0x981630
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-05
+
 # v298_ini_registration_bundle.md — serial 281（INI登録/パサ低位ビット束・5件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（連続投入なし・inline 継続）

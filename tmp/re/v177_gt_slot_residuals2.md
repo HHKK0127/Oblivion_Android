@@ -1,3 +1,12 @@
+id: v177
+title: V177: GT slot 語義残り（最終束）— V-163a..e ＋ v121 V147 残りの裁定
+claim: V177: GT slot 語義残り（最終束）— V-163a..e ＋ v121 V147 残りの裁定
+status: confirmed
+kind: 裁定
+targets: 0x11D, 0x11C, 0x47E190, 0x2D0, 0x2E4, 0xA35A70, 0x188, 0x370, 0x4DD1A0, 0xA30634, 0xA357DC, 0x136
+evidence: 確定
+created: 2026-10-28
+
 # V177: GT slot 語義残り（最終束）— V-163a..e ＋ v121 V147 残りの裁定
 
 作成: 2026-10-28（opencode サブエージェント V177 / **分析専任**）

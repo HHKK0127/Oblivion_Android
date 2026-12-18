@@ -1,3 +1,12 @@
+id: v796
+title: v796 menu XML `src` セレクタ列挙と返り値
+claim: 各セレクタの返り値（[確定(addr)]＝該当ハンドラの命令で確認、[部分確定]＝命令は確認したが意味の一部が未確定）。
+status: confirmed
+kind: 確定
+targets: 0x138a, 0x1389, 0x138b, 0x138f, 0x389, 0x589390, 0x5898f0, 0x58bab4, 0x6693e8, 0x138c, 0x138d, 0x138e
+evidence: 部分確定
+created: 2026-12-09
+
 # v796 menu XML `src` セレクタ列挙と返り値
 
 [2026-12-09 18:54 JST]

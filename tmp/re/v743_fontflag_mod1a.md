@@ -1,3 +1,12 @@
+id: v743
+title: v743 — 残り 4 点（font +0x14 / +0x1a 読み手 / 0x58BEE0 引数 / 0x57D7A0）
+claim: → **+0x14 を非 0 にする writer は見つからない**。ctor 初期化 0 のままで、**実質常に 0 の可能性が高い**。[部分確定]
+status: confirmed
+kind: 確定
+targets: 0x57D7A0, 0x58BEE0, 0x576a30, 0x588B80, 0xFCB, 0x576420, 0x576A7B, 0x576A92, 0x588BAC, 0xB3A6BC, 0x588bc4, 0x58BECA
+evidence: 確定(命令), 部分確定
+created: 2026-12-08
+
 # v743 — 残り 4 点（font +0x14 / +0x1a 読み手 / 0x58BEE0 引数 / 0x57D7A0）
 
 - 対象: font 表 singleton `0xB3A6BC`、trait slot `+0x1a`、`0x58BEE0`、`0x57D7A0`。

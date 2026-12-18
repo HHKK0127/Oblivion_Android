@@ -1,3 +1,12 @@
+id: v443
+title: v443 — FormType 14/14 確定・compiler chain・write-block 特定の裁定（V-443-1..3 完遂・派生残点第35弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4FB152, 0x4FB183, 0x56B52F, 0x56B5C3, 0x407CB4, 0x407E47, 0x4FB3E8, 0x407CBA, 0x407E4D, 0x407E5B, 0x412C83, 0x419993
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v443 — FormType 14/14 確定・compiler chain・write-block 特定の裁定（V-443-1..3 完遂・派生残点第35弾）
 
 - 採番: **v443**（派生残点群・probe prefix **v443_1..v443_2 の2本全 EXIT=0**）

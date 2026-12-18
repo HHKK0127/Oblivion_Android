@@ -1,3 +1,12 @@
+id: v729
+title: v729/v730 — chargen Random / Reset ボタン（Random=id 227 / Reset=id 228）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定] / [確定(命令)(negative)]。アドレスは 6 桁。
+status: confirmed
+kind: 確定
+targets: 0xFB1, 0xfa8, 0x5C9CD0, 0x5273a0, 0x5C28F0, 0x5c4480, 0x5c9c70, 0x880, 0x884, 0xb3b4c8, 0x47df80, 0x5CC8BA
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-08
+
 # v729/v730 — chargen Random / Reset ボタン（Random=id 227 / Reset=id 228）
 
 - 対象チケット: **v729（Random）／v730（Reset）**。chargen Face ページの Random / Reset ボタンの id・trait・instantiator 配線・handler・発火・本体フィールド・復元元を確定する。

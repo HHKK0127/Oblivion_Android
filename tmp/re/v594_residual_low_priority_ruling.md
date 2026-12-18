@@ -1,3 +1,12 @@
+id: v594
+title: v594 — 低優先残点の一括クローズ: V-594-1（base とボタン id）・V-594-2（`0x5BCCB0`＝入力欄テキスト確定）・V-585-1（chargen 中 `[+8]`）・V-591-2（`0x5894F0`＝id trait 検索）（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5894F0, 0x5BC450, 0x5BCCB0, 0x4028D0, 0x40C, 0x581390, 0xFDE, 0x588BD0, 0x5BC48A, 0x5BCB3F, 0xFA8, 0xFAE
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v594 — 低優先残点の一括クローズ: V-594-1（base とボタン id）・V-594-2（`0x5BCCB0`＝入力欄テキスト確定）・V-585-1（chargen 中 `[+8]`）・V-591-2（`0x5894F0`＝id trait 検索）（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v594_1**・1本 EXIT=0・冒頭 Test-Path）。

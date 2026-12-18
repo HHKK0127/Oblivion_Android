@@ -1,3 +1,12 @@
+id: v418
+title: v418 — `0xB3CD7C` singleton の型（部分確定）と `FUN_0047C930`（NiAVObject bulk 通知）の同定（V-418-1／派生残点第10弾）
+claim: 依頼経緯: v417 の残点 **V-418-1【中】（0xB3CD7C singleton 型）** を追跡（高精度な [部分確定] まで到達）＋**副次大収穫 FUN_0047C930 の identity 確定**。
+status: confirmed
+kind: 裁定
+targets: 0xB3CD7C, 0x6D0450, 0x70F910, 0xA7A160
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v418 — `0xB3CD7C` singleton の型（部分確定）と `FUN_0047C930`（NiAVObject bulk 通知）の同定（V-418-1／派生残点第10弾）
 
 - 採番: **v418**（派生残点群・probe prefix **v418_1 全 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v648
+title: v648 — 個別ハンドラ family（28 サイト）: `GetFloat(named_tile, 0xFA8) == double(arg1)`
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0xFA8, 0x5c3440, 0x5cc8ba, 0x5CC277, 0x5CC8AC, 0x5CCF8B, 0x5CD136, 0x5CD1B6, 0x5cc8a3, 0x5CC2A8, 0x5CC915
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v648 — 個別ハンドラ family（28 サイト）: `GetFloat(named_tile, 0xFA8) == double(arg1)`
 
 - **日付**: 2026-11-23

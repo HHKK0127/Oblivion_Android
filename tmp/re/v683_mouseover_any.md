@@ -1,3 +1,12 @@
+id: v683
+title: v683 裁定書 — `_mouseover_any` の全式・書き手・評価時期（#227）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。各結論の「知り方」を散文で付す。
+status: confirmed
+kind: 裁定
+targets: 0x58C4DD, 0x7d2, 0x7d8, 0xFDD, 0x581390, 0x58CEB0, 0x7d1, 0x58C50B, 0x58c998, 0x7d3, 0x7d9, 0x7dd
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v683 裁定書 — `_mouseover_any` の全式・書き手・評価時期（#227）
 
 - 対象アーティファクト:

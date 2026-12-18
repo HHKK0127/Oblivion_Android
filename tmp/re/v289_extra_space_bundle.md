@@ -1,3 +1,12 @@
+id: v289
+title: v289_extra_space_bundle.md — serial 278（extra 型空間後始末束・3件）
+claim: 判定サマリ: **件1=確定（命名は[確定負]＋機構閉塞）/ 件2=確定（ID 71 件の完全再構築）/ 件3=確定（3 dword 固定・全サンプル網羅）**
+status: confirmed
+kind: 確定
+targets: 0x461CC5, 0x46676B, 0x80000000, 0x99D9, 0x400, 0x42AB76, 0x45C000, 0x463A73, 0x465860, 0x467000, 0x80000008, 0xA3AFA0
+evidence: 確定
+created: 2026-11-05
+
 # v289_extra_space_bundle.md — serial 278（extra 型空間後始末束・3件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（引継ぎ: サブエージェント投入 1 回 upstream error のため v277/v286 先例に従い inline 化。AGENTS.md ループガード準拠）

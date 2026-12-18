@@ -1,3 +1,12 @@
+id: v62
+title: V62 — V59 §7 未解決3点の解消（sHandToHandIcon / s\*Description 12件 / 表B 32件）
+claim: 登録は中央マップ（FUN_00419A70→0xB35574）へ行われるが、読者は map lookup でも icon getter でもなく bss オブジェクト 0xB33D84 の value フィールドを直接読む生参照。用途は HUD 武器アイコンの「初期化・装備解除フォールバック・H2H 判定」の3系統のみ
+status: confirmed
+kind: 確定
+targets: 0xB33D84, 0xFAF, 0xB0A1A8, 0x478890, 0x5A6A57, 0x5A6D55, 0xA3D064, 0xFAE, 0xFB4, 0x104, 0x10c, 0x11c
+evidence: 本文参照
+created: 2026-11-12
+
 # V62 — V59 §7 未解決3点の解消（sHandToHandIcon / s\*Description 12件 / 表B 32件）
 
 対象: `Oblivion.exe` (Steam v1.2.0416, MD5 cdd2f0c5eff198d4f26b7b5b54ce4930)

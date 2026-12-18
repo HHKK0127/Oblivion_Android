@@ -1,3 +1,12 @@
+id: v137
+title: V137: v80/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
+claim: V137: v80/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
+status: confirmed
+kind: 確定
+targets: 0x482080, 0x4D5600, 0x5103EB, 0xB39E08, 0xB430F0, 0x481E00, 0xB430DC, 0x118, 0x482090, 0x4FDE30, 0x7B9637, 0x7B971B
+evidence: 本文参照
+created: 2026-10-26
+
 # V137: v80/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
 
 - 作成日: 2026-10-26 / 分析専任サブエージェント（本ファイル新規作成のみ。docs・既存成果物は無変更）

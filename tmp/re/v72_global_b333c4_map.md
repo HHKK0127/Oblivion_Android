@@ -1,3 +1,12 @@
+id: v72
+title: V72 — `DAT_00b333c4` (0x00B333C4) フィールド地図・一次資料
+claim: 判定 A（subscript 形）: DAT_00b333c4[N] = byte +4N（int 添字 ×4）**
+status: confirmed
+kind: 確定
+targets: 0xB333C4, 0x116, 0x588, 0x804, 0x162, 0x200, 0x56C, 0x110, 0x590, 0x738, 0x7A0, 0x800
+evidence: 本文参照
+created: 2026-10-24
+
 # V72 — `DAT_00b333c4` (0x00B333C4) フィールド地図・一次資料
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (Oblivion.exe v1.2.0416, Steam版, 7,898,624 bytes)

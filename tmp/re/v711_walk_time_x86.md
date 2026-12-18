@@ -1,3 +1,12 @@
+id: v711
+title: v711 — `walkRecordsComplete` の所要（x86）と 50 ms 閾値
+claim: 判定語彙: [確定(実行)] / [確定(コード)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x1200
+evidence: 部分確定, 未確定
+created: 2026-12-07
+
 # v711 — `walkRecordsComplete` の所要（x86）と 50 ms 閾値
 
 - 対象チケット: **#18**（loose ESM の完全性検証・landed）／**#4** の「walk 時間」束。

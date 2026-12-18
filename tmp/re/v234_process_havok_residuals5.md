@@ -1,3 +1,12 @@
+id: v234
+title: v234_process_havok_residuals5.md — process/Havok 残点第5束（V-228-1..3）
+claim: 判定: 解明**（証拠 v234_1_out.txt / v234_1b_out.txt / v234_1c_out.txt / v234_1d_out.txt / v234_1e_out.txt / v234_1f_out.txt / v234_1g_out.txt / v234_1h_out.txt、v228 §1
+status: confirmed
+kind: 確定
+targets: 0x280, 0x104, 0x290, 0xA96B78, 0xA9A2B8, 0x40F86F, 0xA2F77C, 0xA9A2BA, 0xA9A710, 0x14C, 0xA9A274, 0xA9A2A0
+evidence: 本文参照
+created: 2026-11-01
+
 # v234_process_havok_residuals5.md — process/Havok 残点第5束（V-228-1..3）
 
 - 日付: 2026-11-01〜02 / 作成: opencode サブエージェント（TODO serial 227 / V227・低）

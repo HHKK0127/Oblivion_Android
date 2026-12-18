@@ -1,3 +1,14 @@
+id: v965
+title: v636 — `+0x94` の所属・Main 特別扱いの否定・`<id>`→menu 束縛層の確定
+claim: 判定語彙**: [確定(命令)] / [確定(命令)(negative)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xFA8, 0x5C3BE0, 0x5C2790, 0xFB7, 0x58b50a, 0x5C044E, 0x5CBC67, 0x5CBC7A, 0x930, 0x9B0, 0xFB6, 0x24c
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+alias_of: v636
+id_prev: v636
+created: 2026-11-22
+
 # v636 — `+0x94` の所属・Main 特別扱いの否定・`<id>`→menu 束縛層の確定
 
 - **日付**: 2026-11-22

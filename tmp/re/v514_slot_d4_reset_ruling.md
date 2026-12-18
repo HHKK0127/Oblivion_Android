@@ -1,3 +1,12 @@
+id: v514
+title: v514 — `virtual+0xD4` impl・`FUN_0046B2C0`＝reset 系・Player `+0x80` 共通 ptr の裁定（V-514-1..3 完遂・旧残点 V-406-3 継続第44弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4b4f4c42, 0x15f6, 0x1b6f, 0x4CCBC0, 0x4D6DF0, 0xA469D4, 0xA46C44, 0x6150, 0xB06150
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v514 — `virtual+0xD4` impl・`FUN_0046B2C0`＝reset 系・Player `+0x80` 共通 ptr の裁定（V-514-1..3 完遂・旧残点 V-406-3 継続第44弾）
 
 - 採番: **v514**（旧残点群消化・probe prefix **v514_1 の1本 EXIT=0**）

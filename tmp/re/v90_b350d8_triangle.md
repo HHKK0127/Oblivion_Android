@@ -1,3 +1,12 @@
+id: v90
+title: V90: 0xB350D8 ↔ 0xB43104 ↔ 0xB42754 の三角関係復元（Oblivion.exe v1.2.0416 Steam）
+claim: 3. **0xB42754 = Gamebryo レンダラ実体 ptr [確定]**。唯一の setter = FUN_00772060（FUN_00778F60 ← FUN_0076A1C0 ← FUN_0076BD40 ← FUN_00498340 の連鎖）、clear = FUN_0076B5D0 → FUN_0
+status: confirmed
+kind: 確定
+targets: 0xB350D8, 0x497B50, 0x4052F0, 0x40DF80, 0x7B8530, 0xB43104, 0x98769C, 0x280, 0x498550, 0xB00, 0xB42754, 0x406A56
+evidence: 確定
+created: 2026-10-25
+
 # V90: 0xB350D8 ↔ 0xB43104 ↔ 0xB42754 の三角関係復元（Oblivion.exe v1.2.0416 Steam）
 
 - 作成日: 2026-10-25 / 手法: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050=518b4c24188b5424 / bytes@0x4FB580=578b7908 / string@0xA7035C=`.\AI\CombatController.cpp` / opid0x0015 impl=0x504560）。rd() はセクション対応（.text const=0x400C00 / .rdata const=0xA28000 / .data const=0xB02000、bss は None+警告）、dec_index=20,465、enclosing_fun() で VA→ラベル。

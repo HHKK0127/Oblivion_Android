@@ -1,3 +1,13 @@
+id: v193b
+title: v193_subagent_supplement.md — opcode/GT slot 残点 第4束（サブエージェント分析補遺）
+claim: FUN_0045A170 の 0x20..0x5A 判定・L27112 [+0x7C]=[+0x71]・0x45A170 が「セーブ互換レンジゲート」とも整合。⇒ **+0x7C = 現行セーブデータ・バージョン番号** [有力]。
+status: confirmed
+kind: 確定
+targets: 0x11c, 0x11D, 0xB33B00, 0x60FC49, 0x370, 0x4269E0, 0x46B170, 0x80000000, 0xA357A0, 0x1B6F, 0x2000, 0x414C70
+evidence: 本文参照
+part: b
+created: 2026-10-29
+
 # v193_subagent_supplement.md — opcode/GT slot 残点 第4束（サブエージェント分析補遺）
 
 - 日付: 2026-10-29 / 作成: opencode サブエージェント（TODO serial 181 / V181・中）

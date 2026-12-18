@@ -1,3 +1,12 @@
+id: v662
+title: v662 裁定書 — chargen toggle/slider のラベル文字とラベル矩形（#217 A / R1）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 裁定
+targets: 0xFB0, 0xBBA, 0x158, 0xFD1, 0x58CED0, 0xFAD, 0x128, 0x57677D, 0x58A0A0, 0xA6A48C, 0xB12E1C, 0xB12E2C
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-02
+
 # v662 裁定書 — chargen toggle/slider のラベル文字とラベル矩形（#217 A / R1）
 
 - 対象: `D:\re\race_sex_menu.xml`（22,156 B、raw md5 `d367341334fa89101ba4fc077edb52fe`、CRLF、705 行 — 正典一致 `[XML]`）と `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、image base `0x400000`）。

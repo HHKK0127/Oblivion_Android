@@ -1,3 +1,12 @@
+id: v463
+title: v463 — predicate slot35 正式意味・`param_4` 語の裁定（V-463-1..3 完遂・旧残点群消化第7弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6e5, 0x44733A, 0x50AB73, 0x50C77C, 0x50CF9D, 0x523FF4, 0x596AE5, 0x5C29E6, 0x5C2AC0, 0x6FDFF0, 0xA79CD8
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v463 — predicate slot35 正式意味・`param_4` 語の裁定（V-463-1..3 完遂・旧残点群消化第7弾）
 
 - 採番: **v463**（旧残点群消化・probe prefix **v463_1 の1本 EXIT=0**）

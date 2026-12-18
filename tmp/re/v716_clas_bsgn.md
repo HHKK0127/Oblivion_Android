@@ -1,3 +1,12 @@
+id: v716
+title: v716 — CLAS / BSGN の実データ（採番 v716 / 効くチケット: #224 / t#021）
+claim: 判定語彙: [確定(esm)] / [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。範囲は半開区間。算術は python で検算。
+status: confirmed
+kind: 確定
+targets: 0x51BEC0, 0x597373, 0xA6DAFA, 0xB33A98, 0x01FD91, 0x01FD92, 0x01FD93, 0x01FD94, 0x01FD95, 0x01FD96, 0x01FD97, 0x01FD98
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-08
+
 # v716 — CLAS / BSGN の実データ（採番 v716 / 効くチケット: #224 / t#021）
 
 - 対象: `Oblivion.esm`（`D:\re\Oblivion.esm`、277,504,985 B）＋ `Oblivion.exe`（7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

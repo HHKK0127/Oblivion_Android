@@ -1,3 +1,12 @@
+id: v598
+title: v598 — U12 裁定: 導入ムービー `OblivionIntro.bik` の再生仕様（chargen との表示関係・入力・スキップ・音声・起動順）（ai-todo #164 フォロー）
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x410BA0, 0x403520, 0x410310, 0x410390, 0x410A70, 0x57B7E0, 0x6A9B40, 0x6A9C00, 0x40EADB, 0x40FA20, 0x1B7E, 0x4106C0
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v598 — U12 裁定: 導入ムービー `OblivionIntro.bik` の再生仕様（chargen との表示関係・入力・スキップ・音声・起動順）（ai-todo #164 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u12_1〜u12_23**・全 EXIT=0・冒頭 Test-Path）＋実物 XML/INI（`Oblivion - Misc.bsa`・`Oblivion_default.ini`）。

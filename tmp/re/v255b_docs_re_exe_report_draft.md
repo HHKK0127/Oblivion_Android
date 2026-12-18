@@ -1,3 +1,13 @@
+id: v255b
+title: RE_EXE_REPORT.md 追記ドラフト（V255 / オブジェクト LOD）
+claim: タスク名 0xA45A98）。ブロック(32×32)単位の入れ子は存在しない [確定]。
+status: confirmed
+kind: 確定
+targets: 0x4D16D0, 0x4BD58A, 0x4D177A, 0x4EF2D0, 0x4F1990, 0xA45B58, 0xA483EC, 0x431690, 0x452570, 0x483D60, 0x4BCC60, 0x4BD430
+evidence: 確定, 未確定
+part: b
+created: 2026-12-18
+
 # RE_EXE_REPORT.md 追記ドラフト（V255 / オブジェクト LOD）
 # 適用対象セクション案: 「54.8 DistantLOD（オブジェクト LOD .lod/.cmp）」として新設
 # 本ファイルはドラフトのみ。docs/RE_EXE_REPORT.md 本体は未編集（人間承認待ち）。

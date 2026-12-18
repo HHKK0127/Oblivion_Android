@@ -1,3 +1,12 @@
+id: v612
+title: v612 — 追加参考先クロスチェック裁定: OBVR / compendium からの照合、RTTI 機械同定（RaceSexMenu vtable）、`g_TileMenuArray` の特定と tile 木走査 probe
+claim: 判定: [確定(命令)] / [確定(外部+実読)]（外部と我々実読の二源一致）/ [参照(OBVR)] / [参照(compendium)]
+status: confirmed
+kind: 裁定
+targets: 0x3E9, 0x40C, 0x589B70, 0xA69680, 0x00B13970, 0x00B13974, 0x00B1397A, 0x3EF, 0xA6C40C, 0x462392c7, 0x582160, 0xA6D38C
+evidence: 確定(命令)
+created: 2007-04-16
+
 # v612 — 追加参考先クロスチェック裁定: OBVR / compendium からの照合、RTTI 機械同定（RaceSexMenu vtable）、`g_TileMenuArray` の特定と tile 木走査 probe
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。**md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`・PE timestamp `0x462392c7`(2007-04-16)・no base relocations・ImageBase 0x400000** — OBNG/OBVR/compendium の記載と完全一致（同一ビルド）。

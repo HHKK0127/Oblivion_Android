@@ -1,3 +1,12 @@
+id: v485
+title: v485 — `DATA` チャンク6 float 確定・setting map＝bucket hash map・chunk reader の裁定（V-485-1..3 完遂・旧残点 V-406-3/V-406-4 継続第15弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x41544144, 0x434f4c58, 0x424c4758, 0x43524d58, 0x44455358, 0x454d414e, 0x419A70, 0x434f4c59
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v485 — `DATA` チャンク6 float 確定・setting map＝bucket hash map・chunk reader の裁定（V-485-1..3 完遂・旧残点 V-406-3/V-406-4 継続第15弾）
 
 - 採番: **v485**（旧残点群消化・probe prefix **v485_1 の1本 EXIT=0**）

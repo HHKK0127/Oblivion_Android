@@ -1,3 +1,12 @@
+id: v376
+title: v376 — #150 ②③の裁定: 0x6C6A50 他 callers の fn identity と `[esp+0x38]` 設定元（v372 残点）
+claim: 依頼: ai-todo #150（v372 の残点3件。**①は v373 で解決済み**（registry＝NiMultiTargetTransformController singleton／48B＝NiBlendTransformInterpolator）→ 本 v376 は②③を裁定）
+status: confirmed
+kind: 裁定
+targets: 0x6C6A50, 0x6C9CB0, 0x6C9BA0, 0x73A5E0, 0x6C6910, 0x6C9590, 0x6C95CE, 0x6C9B5D, 0x6C9B71, 0x6C9B94, 0x6C9D70, 0x6C9E55
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v376 — #150 ②③の裁定: 0x6C6A50 他 callers の fn identity と `[esp+0x38]` 設定元（v372 残点）
 
 - 採番: **v376**（#150 専用、probe prefix v376_1）

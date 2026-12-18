@@ -1,3 +1,12 @@
+id: v767
+title: v767 — #234⑤ `canvasScale` 実装（report-only, lane #234⑤）
+claim: 判定語: [確定(コード)] / [確定(アドレス)] / [部分確定] / [推測]。
+status: confirmed
+kind: 確定
+targets: 0x1200, 0x960, 0x421, 0x2160, 0x4320
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v767 — #234⑤ `canvasScale` 実装（report-only, lane #234⑤）
 
 - 対象チケット: **#234 ⑤**（`UIDrawHelper::canvasScale` 新設・`s` 乗算）。

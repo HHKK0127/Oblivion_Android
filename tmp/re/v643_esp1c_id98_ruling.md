@@ -1,3 +1,12 @@
+id: v643
+title: v643 — `[esp+0x1c]` の実体（fstp qword は存在しない）と id 98
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x588bd0, 0x5c3110, 0x5cca77, 0xB333C4, 0x1f4, 0x1fa, 0x526F00, 0x5B0000, 0x5C91E0, 0x5CC200, 0x5CC2A8
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v643 — `[esp+0x1c]` の実体（fstp qword は存在しない）と id 98
 
 - **日付**: 2026-11-23

@@ -1,3 +1,12 @@
+id: v398
+title: v398 — slot6（vtable +0x18）の正式名 Clone vs Copy の裁定（#153 ⑥-4・V-385-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x43CC20, 0x43EEB0, 0xA37090, 0xA3CB88, 0x636288, 0x6D02E0, 0xA37088, 0xA79984
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v398 — slot6（vtable +0x18）の正式名 Clone vs Copy の裁定（#153 ⑥-4・V-385-2）
 
 - 採番: **v398**（ai-todo #153 束の第9弾＝低10件の第4弾、probe prefix v398_1..v398_5）

@@ -1,3 +1,12 @@
+id: v357
+title: V357: #93 帯内正式名称5件の再裁定 — #128 束③（FUN_00463700 / 0x44F058 / 0x5BA629 / 0x659BE0 / bit7 SIB）
+claim: callers = 2件**（E8 逆算全走査）: 0x464499 / 0x4646D9 — いずれも頭 **0x464440**（v323 項1: world 再初期化＋LOD land 初期化・'Initializing LOD land…'）。**u32 参照（テキスト/データ）= 0件** → vtable/
+status: confirmed
+kind: 裁定
+targets: 0x44EE00, 0x44F058, 0x44F0B5, 0x464440, 0x4F9DD0, 0x5BA4D0, 0x659BE0, 0x44EDE0, 0x5BA629, 0xB33A98, 0x3F0, 0xB33AC0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-13
+
 # V357: #93 帯内正式名称5件の再裁定 — #128 束③（FUN_00463700 / 0x44F058 / 0x5BA629 / 0x659BE0 / bit7 SIB）
 
 - 日付: 2026-11-13 / タスク: ai-todo **#128 束③**（#93 帯内正式名称5件＝v338 §2.1-2.5・帯外解析制限つきの浅層留保分を帯外解禁の本レーンで再挑戦）

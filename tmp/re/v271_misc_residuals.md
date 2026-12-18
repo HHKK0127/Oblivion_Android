@@ -1,3 +1,12 @@
+id: v271
+title: v271 — 雑多残点束（6件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: imm 参照 0 の原因 [確定]**: v269 が検索した 0xA3A847/0xA3A0A4 は文字列**内部**オフセットで、コードは先頭アドレス（0xA3A82C/0xA3A0A0）のみを参照する。先頭への参照は上表のとおり計 4 .site。
+status: confirmed
+kind: 確定
+targets: 0xB338E8, 0x388, 0xB3A6E0, 0x592D55, 0xA3A0A0, 0xA3A82C, 0xA3D79C, 0x482080, 0x58FF50, 0x59211E, 0xA3A847, 0xb33b80
+evidence: 確定
+created: 2026-11-04
+
 # v271 — 雑多残点束（6件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 264（V264・低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0）**

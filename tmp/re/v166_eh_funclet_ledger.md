@@ -1,3 +1,12 @@
+id: v166
+title: V166: C++例外 funclet 帯 TryBlockMap 一括走査 — 台帳化（665 → 10,742 エントリ）
+claim: V166: C++例外 funclet 帯 TryBlockMap 一括走査 — 台帳化（665 → 10,742 エントリ）
+status: confirmed
+kind: 確定
+targets: 0x980EA4, 0x4027D0, 0x9AACE8, 0x19930522, 0x98BA0C, 0x9A9D50, 0xAFFCF8, 0x402DA0, 0x7016A0, 0x980EA3, 0x9811E2, 0xAF2E8C
+evidence: 本文参照
+created: 2026-10-27
+
 # V166: C++例外 funclet 帯 TryBlockMap 一括走査 — 台帳化（665 → 10,742 エントリ）
 
 - 作成: 2026-10-27 / タスク: TODO serial 156（V156 残点 R2 = v156 §5 の「189KB EH funclet 665 件の一括台帳化」）の実施。

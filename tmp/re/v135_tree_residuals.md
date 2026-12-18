@@ -1,3 +1,12 @@
+id: v135
+title: V135: TESObjectTREE 残点（+0x0C の FormID 判定・slot#71 レシーバの動的証明）(2026-10-27)
+claim: 結論（3 行）**
+status: confirmed
+kind: 確定
+targets: 0x800, 0x11C, 0xA44FB4, 0x8C4, 0x4BAA80, 0x8C0, 0xA45AF8, 0xA45AD0, 0xB0613C, 0x248, 0xA450D0, 0xCE0
+evidence: 確定
+created: 2026-10-27
+
 # V135: TESObjectTREE 残点（+0x0C の FormID 判定・slot#71 レシーバの動的証明）(2026-10-27)
 
 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B / ImageBase 0x400000）

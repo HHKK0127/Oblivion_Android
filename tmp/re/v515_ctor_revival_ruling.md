@@ -1,3 +1,12 @@
+id: v515
+title: v515 — `FUN_0046C460`＝TESForm ctor 候補（vtable store）・`FUN_004CCBC0` default getter・`FUN_004D6DF0` docs gap の裁定（V-515-1..3 完遂・旧残点 V-406-3 継続第45弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: none
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v515 — `FUN_0046C460`＝TESForm ctor 候補（vtable store）・`FUN_004CCBC0` default getter・`FUN_004D6DF0` docs gap の裁定（V-515-1..3 完遂・旧残点 V-406-3 継続第45弾）
 
 - 採番: **v515**（旧残点群消化・probe prefix **v515_1 の1本 EXIT=0**）

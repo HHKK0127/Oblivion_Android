@@ -1,3 +1,12 @@
+id: v421
+title: v421 — edi（新規 data）と stride-48 配列要素の型照合と port `keyframe_data_index` 写像の裁定（V-405-2 完遂・派生残点第13弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3CC5C, 0xFFFF, 0x6C37D0, 0x6CBC60, 0x6CBCB0, 0xA79E54, 0x60CF60, 0x6C3B70, 0x6CE1A0, 0x6CE200, 0x6CE210, 0x6CFB80
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v421 — edi（新規 data）と stride-48 配列要素の型照合と port `keyframe_data_index` 写像の裁定（V-405-2 完遂・派生残点第13弾）
 
 - 採番: **v421**（派生残点群・probe prefix **v421_1..v421_11 の11本全 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v610
+title: v610 — 依頼 U14(A〜E) 裁定: RaceSexMenu 21ページの行表復元・登録バンド全リスト・Done/Back規則・スライダー対象・Race/Hair/Face の Done 挙動
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C9650, 0x5CC8BA, 0xFB3, 0x5C2710, 0x5CC816, 0xFAE, 0x419A70, 0x5C6860, 0x5C93F0, 0x5CA010, 0xA379B4, 0xB38F70
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-11-21
+
 # v610 — 依頼 U14(A〜E) 裁定: RaceSexMenu 21ページの行表復元・登録バンド全リスト・Done/Back規則・スライダー対象・Race/Hair/Face の Done 挙動
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u28_1〜u42_1**・全 EXIT=0・冒頭 Test-Path）＋実物 XML（`Oblivion - Misc.bsa` → `menus\chargen\race_sex_menu.xml` 705行）＋ `docs/Oblivion_decompiled.c`（`FUN_005ca010`/`FUN_005c4340`/`FUN_005c93f0`/`FUN_005cc200`/`FUN_005c9650`/`FUN_005c3440`）。

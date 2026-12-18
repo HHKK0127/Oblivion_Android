@@ -1,3 +1,12 @@
+id: v773
+title: v773 — `Oblivion.esm` の GMST 実値（read-only 全件抽出）
+claim: 既存解析 relcheck_20261029/rel6_gmst3way.md §2.1 の結論（EXE 登録表と ESM は別レジストリで、ESM が持つ 378 件のうち **226 件 (60%) で値が異なる**）と整合する。
+status: hypothesis
+kind: 推測
+targets: 0x00000000, 0x00000001, 0x000008c3, 0x00000f4e, 0x00000f4f, 0x00000f50, 0x00000f51, 0x00000f52, 0x00000f54, 0x000017e0, 0x00002333, 0x000038bc
+evidence: 本文参照
+created: 2026-12-09
+
 # v773 — `Oblivion.esm` の GMST 実値（read-only 全件抽出）
 
 - 対象: `/mnt/d/re/Oblivion.esm`（277,504,985 B / 264.6 MB、md5 `1d276c84cbefb66cb420150801f49f3d`）。**read-only** で開いた（`open(ESM, "rb")`、書き込み・rename なし）。

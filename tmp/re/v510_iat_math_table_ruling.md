@@ -1,3 +1,12 @@
+id: v510
+title: v510 — `FUN_0098C072`＝IAT dynamic lookup・math name table・map ctor 候補 signature の裁定（V-510-1..3 完遂・旧残点 V-406-3 継続第40弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB30D28, 0x214, 0xb310ac, 0xA281, 0xa281ec, 0xb310b0, 0x3FE00000, 0x6E697361, 0x989e22, 0xa28150, 0x00000008, 0x0000000C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v510 — `FUN_0098C072`＝IAT dynamic lookup・math name table・map ctor 候補 signature の裁定（V-510-1..3 完遂・旧残点 V-406-3 継続第40弾）
 
 - 採番: **v510**（旧残点群消化・probe prefix **v510_1 の1本 EXIT=0**）

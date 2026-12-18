@@ -1,3 +1,12 @@
+id: v371
+title: v371 — NIF コントローラ参照解決（resolveControllerReferences 相当）の裁定（#145）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xFFFF, 0x748530, 0x75FA90, 0x473200, 0x6C8220, 0x6C9590, 0x6FFE90, 0xA79B70, 0xA79CD8, 0x47334E, 0x6C63C0, 0x6C63E0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v371 — NIF コントローラ参照解決（resolveControllerReferences 相当）の裁定（#145）
 
 - 採番: **v371**（#145 専用、probe prefix v371_1..v371_10）

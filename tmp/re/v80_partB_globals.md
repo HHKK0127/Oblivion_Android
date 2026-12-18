@@ -1,3 +1,12 @@
+id: v80
+title: V80: Part B 未解析高参照グローバル15件の深掘り（Oblivion.exe v1.2.0416 Steam）
+claim: refs = v76 値（decompiled 出現回数）/ imm32 = .text 直接出現数。判定 [確定] = バイナリ+decompiled+文字列/テーブルの三重証拠、[仮説] = 構造証拠十分でクラス名未同定、[不明] = 到達経路等が未特定。
+status: confirmed
+kind: 確定
+targets: 0x7B8530, 0xB43110, 0xB350D8, 0xB42754, 0xB43104, 0xB02E24, 0xB39E04, 0x405150, 0xB39B80, 0xB42CDD, 0xB42E8C, 0xB42EB8
+evidence: 確定
+created: 2026-10-25
+
 # V80: Part B 未解析高参照グローバル15件の深掘り（Oblivion.exe v1.2.0416 Steam）
 
 - 作成日: 2026-10-25 / 手法: probe_harness.py（selftest **4/4 PASS**: bytes@0x504050=518b4c24188b5424 等、dec_index=20,465、rd() セクション対応済）+ decompiled.c 全文走査 + .text バイナリ imm32 スキャン + capstone 全関数リニア走査（store/read 分類）+ E8 呼出し辺スキャン

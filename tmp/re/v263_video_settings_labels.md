@@ -1,3 +1,12 @@
+id: v263
+title: v263_video_settings_labels.md — 依頼2: ビデオ設定 ID 9/10 の UI ラベル文言（serial 259 / V259・低）
+claim: 判定: **確定**（ただし依頼の前提「名称ポインタ＝UI ラベル文字列」は**否定**。3 ポインタは INI キー文字列で、UI ラベル文言は strings.xml 側で別経路。以下両方を確定した）
+status: confirmed
+kind: 確定
+targets: 0xB14800, 0xA6DD94, 0xA6DDC8, 0xA6DDE0, 0xA6DE68, 0xB1485F, 0x483D60, 0x627200, 0xA28000, 0xA6DDA8, 0xA6DDB8, 0xA6DDF4
+evidence: 確定, 未確定
+created: 2026-11-03
+
 # v263_video_settings_labels.md — 依頼2: ビデオ設定 ID 9/10 の UI ラベル文言（serial 259 / V259・低）
 
 - 作成: 2026-11-03 / 担当: TODO serial 259（Copilot 依頼バンドル `tmp/re/handoff_20261103_re_request_bundle.md` 依頼2・優先4）

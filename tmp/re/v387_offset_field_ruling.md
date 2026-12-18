@@ -1,3 +1,12 @@
+id: v387
+title: v387 — `[seq+0x48]` のフィールド名と `0xA7DEB4` 定数の裁定（#152 ⑥・V-380-2・付随で V-382-1 解決）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xA7DEB4, 0x6CA440, 0xA51C18, 0x6C6550, 0x6C9C99, 0x7F7FFFFF, 0xA35FEC, 0xA527B0, 0xA79DF4, 0x42BB90, 0x6C6140, 0x6C65C0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v387 — `[seq+0x48]` のフィールド名と `0xA7DEB4` 定数の裁定（#152 ⑥・V-380-2・付随で V-382-1 解決）
 
 - 採番: **v387**（ai-todo #152 束の第6弾・低優先帯、probe prefix v387_1..v387_5）

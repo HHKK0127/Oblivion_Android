@@ -1,3 +1,12 @@
+id: v774
+title: v774 — `0x548020`〜`0x548200` 派生値計算関数の一族（`0x548030` の bool 分岐＝何の新式か）
+claim: 関連裁定: tmp/re/v754_derived_recalc.md（FUN_00548020=HP 式）、tmp/re/v773_esm_gmst.md（ESM/EXE の GMST 実値）。
+status: confirmed
+kind: 確定
+targets: 0x548030, 0x41BAE0, 0xB37670, 0x548020, 0x985B70, 0x5481C0, 0x663D1D, 0x9828C0, 0xB35464, 0xB37D90, 0x548037, 0x5480A0
+evidence: 部分確定, 推測
+created: 2026-12-09
+
 # v774 — `0x548020`〜`0x548200` 派生値計算関数の一族（`0x548030` の bool 分岐＝何の新式か）
 
 - 対象アーティファクト: `/mnt/d/re/Oblivion.exe`、md5 **`cdd2f0c5eff198d4f26b7b5b54ce4930`**（先頭で再確認済み）、ImageBase `0x400000`、PE 32-bit（magic `0x10b`）。

@@ -1,3 +1,12 @@
+id: v580
+title: v580 — V-580-1: 第8系統 negative 完了（`0x591C50` 到達は vtable slot5 のみ）と、矛盾解消の本命＝「窓 id 生成 switch `0x587550`」の特定（ai-todo #166 フォロー）
+claim: 判定: [確定(否定側)] / [部分確定] / [未確定]（本命を特定）**
+status: confirmed
+kind: 裁定
+targets: 0x591C50, 0x587550, 0x5A6B00, 0x587D20, 0xFA2, 0x3EC, 0x3ED, 0x3EF, 0x3F2, 0x414, 0x58767F, 0x5A4840
+evidence: 部分確定, 未確定
+created: 2026-11-20
+
 # v580 — V-580-1: 第8系統 negative 完了（`0x591C50` 到達は vtable slot5 のみ）と、矛盾解消の本命＝「窓 id 生成 switch `0x587550`」の特定（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v580_1**・1本 EXIT=0・冒頭 Test-Path）＋ v574 の既出事実。

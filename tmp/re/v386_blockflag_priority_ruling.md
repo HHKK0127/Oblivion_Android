@@ -1,3 +1,12 @@
+id: v386
+title: v386 — `[block+0xD]`（block byte flag）と s1（priority）の優先関係 census の裁定（#152 ⑤・V-381-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C6A50, 0x6C6300, 0x6C62E0, 0x6C6675, 0x6C6870, 0x6C68FB, 0x6C86C3, 0x6C9BEA, 0x6C9D70, 0x6C9E55, 0xA79EFc, 0x6C6000
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v386 — `[block+0xD]`（block byte flag）と s1（priority）の優先関係 census の裁定（#152 ⑤・V-381-1）
 
 - 採番: **v386**（ai-todo #152 束の第5弾・低優先帯、probe prefix v386_1..v386_2）

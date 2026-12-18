@@ -1,3 +1,12 @@
+id: v131
+title: V131: +0x18 ハンドラの band2/band3 実行時到達経路と共有 impl 意味論
+claim: 本命経路の生きた引数: 呼出し元 FUN_00517330（arg8=0, arg9=0）が push 9 個（末尾 push edi=arg1=スクリプトオブジェクト, arg2=opcode, …, arg8=0, arg9=0）。→ b20 §3.4 の裁定（EssentialDeathReload=0x114D
+status: confirmed
+kind: 確定
+targets: 0x50D020, 0x1000, 0x4FCA30, 0x100, 0x500890, 0x1170, 0x517295, 0x5172C6, 0x579B60, 0xF5D, 0xb0b420, 0xb0c8c0
+evidence: 本文参照
+created: 2026-10-26
+
 # V131: +0x18 ハンドラの band2/band3 実行時到達経路と共有 impl 意味論
 
 - 日付: 2026-10-26（opencode サブエージェント・分析専任／実装・docs 編集なし）

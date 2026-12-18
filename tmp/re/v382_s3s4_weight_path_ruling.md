@@ -1,3 +1,12 @@
+id: v382
+title: v382 — Activate の s3/s4 と RegisterInterpolator arg2/arg4 の接続の裁定（#152 ①・V-381-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6CA950, 0x6C6AC0, 0x6C4200, 0x6C6A50, 0x6C6DC0, 0x6CC5C0, 0x6C9D25, 0xA7DEB4, 0x49F4C0, 0x49F6A5, 0x6C4228, 0x6C4250
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v382 — Activate の s3/s4 と RegisterInterpolator arg2/arg4 の接続の裁定（#152 ①・V-381-2）
 
 - 採番: **v382**（ai-todo #152 束の第1弾、probe prefix v382_1..v382_4）

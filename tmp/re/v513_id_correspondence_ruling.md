@@ -1,3 +1,12 @@
+id: v513
+title: v513 — `+0x8C0` 対応確定・Player `+0x80`＝LoadGame form ptr・`+0xC` 異物切り分けの裁定（V-513-1..3 完遂・旧残点 V-406-3 継続第43弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x8C0, 0x46B338, 0x46C33E, 0x46C5E8
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v513 — `+0x8C0` 対応確定・Player `+0x80`＝LoadGame form ptr・`+0xC` 異物切り分けの裁定（V-513-1..3 完遂・旧残点 V-406-3 継続第43弾）
 
 - 採番: **v513**（旧残点群消化・probe prefix **v513_1 の1本 EXIT=0**）

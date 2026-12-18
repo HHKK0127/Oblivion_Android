@@ -1,3 +1,12 @@
+id: v473
+title: v473 — gate `FUN_00446B80` と `form+0x69` setter caller の裁定（V-473-1..3 完遂・旧残点 V-406-3/V-406-4 継続第3弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xfeffffff, 0xFF000000, 0x522741, 0x4CD969, 0x4CD9FA, 0x4CDADB, 0xFFFFFFFF
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v473 — gate `FUN_00446B80` と `form+0x69` setter caller の裁定（V-473-1..3 完遂・旧残点 V-406-3/V-406-4 継続第3弾）
 
 - 採番: **v473**（旧残点群消化・probe prefix **v473_1 の1本 EXIT=0**）

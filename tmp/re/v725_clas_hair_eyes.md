@@ -1,3 +1,12 @@
+id: v725
+title: v725 — CLAS playable bit の読み出し全量 / HAIR bit3 / EYES 残差
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xB33A98, 0x51BEC0, 0xFB4, 0x597651, 0x406, 0x44D16A, 0x44D950, 0x44D9CC, 0x46bbb0, 0x59737A, 0x44D9AA, 0x44d30f
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v725 — CLAS playable bit の読み出し全量 / HAIR bit3 / EYES 残差
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。read-only。

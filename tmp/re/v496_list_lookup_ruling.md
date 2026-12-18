@@ -1,3 +1,12 @@
+id: v496
+title: v496 — `FUN_004CBA80`＝list node lookup（`param_3`＝node bit5 flag）・Player `+0x18` flags の裁定（V-496-1..3 完遂・旧残点 V-406-3/V-406-4 継続第26弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0xffffdfff, 0x1000000, 0xffff7fff, 0xB33B00
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v496 — `FUN_004CBA80`＝list node lookup（`param_3`＝node bit5 flag）・Player `+0x18` flags の裁定（V-496-1..3 完遂・旧残点 V-406-3/V-406-4 継続第26弾）
 
 - 採番: **v496**（旧残点群消化・probe prefix **v496_1 の1本 EXIT=0**）

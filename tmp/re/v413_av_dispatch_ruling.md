@@ -1,3 +1,12 @@
+id: v413
+title: v413 — `FUN_00519F50` dispatcher の確定と V-412-1/3 追跡（派生残点第5弾・中間裁定）
+claim: 依頼経緯: v412 の残点 **V-412-1（FUN_004677F0 の "level" 語）【中→低】／V-412-3（Player[+0x24] RTTI）【低】** を追跡。**主成果は新確定 FUN_00519F50（actor value SET dispatcher）と SET 元4 fn の特定**
+status: confirmed
+kind: 裁定
+targets: 0x4672, 0x523F40, 0x5240CE, 0x105, 0x108, 0x467240, 0x467257, 0x50AAA0, 0x511570, 0x511617, 0x51162C, 0x51A036
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v413 — `FUN_00519F50` dispatcher の確定と V-412-1/3 追跡（派生残点第5弾・中間裁定）
 
 - 採番: **v413**（派生残点群・probe prefix **v413_1..v413_4 の4本全 EXIT=0**）

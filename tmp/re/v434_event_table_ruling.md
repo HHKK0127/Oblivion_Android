@@ -1,3 +1,12 @@
+id: v434
+title: v434 — id 0x00..0x0F 帯の所有者（script event table）と animation name 群の裁定（V-434-1..3 完遂・派生残点第26弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB102E0, 0xB0AF48, 0xB108EC, 0xB0B420, 0xB102B8, 0xB102C8, 0xB10328, 0x100, 0x1000, 0x20001, 0x51A9D0, 0x51A9E0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v434 — id 0x00..0x0F 帯の所有者（script event table）と animation name 群の裁定（V-434-1..3 完遂・派生残点第26弾）
 
 - 採番: **v434**（派生残点群・probe prefix **v434_1..v434_29 の29本全 EXIT=0**）

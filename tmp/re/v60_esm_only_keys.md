@@ -1,3 +1,12 @@
+id: v60
+title: V60: ESM 専用 GMST キー5件の登録/無視経路 確定報告
+claim: 結論 (a): 4キーの文字列は EXE に完全不在。** 部分一致（RegionGen 系・*Match 系）・UTF-16・連結形式いずれもなし。動的キー構築の材料（部分トークン）すら存在しない。
+status: confirmed
+kind: 確定
+targets: 0xA5E194, 0xB35574, 0x9F0D50, 0x419A70, 0x9F0D55, 0xA28000, 0xA28860, 0xA2D184, 0xA5D55D, 0x41BAE0, 0x44E326, 0x4A8040
+evidence: 本文参照
+created: 2026-10-24
+
 # V60: ESM 専用 GMST キー5件の登録/無視経路 確定報告
 
 対象: `Oblivion.exe` v1.2.0416 (Steam版) / 実ESM `Oblivion.esm` (277,504,985 B)

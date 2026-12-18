@@ -1,3 +1,12 @@
+id: v340
+title: v340 — #113 次束P2: v329 §4 新規残件7件の裁定（バックグラウンド静的解析・L1 レポートのみ）
+claim: 判定語彙: [確定]/[部分確定]/[未確定]/[確定負]（[推定]は根拠明記時のみ併記）。v329 からの語彙踏襲
+status: confirmed
+kind: 裁定
+targets: 0x45F2E0, 0xB33398, 0x444340, 0x462280, 0x45EF00, 0xB33B00, 0x430050, 0x430070, 0x45A500, 0x45F0F0, 0x4CD960, 0x579CF0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-09
+
 # v340 — #113 次束P2: v329 §4 新規残件7件の裁定（バックグラウンド静的解析・L1 レポートのみ）
 
 - 検体: EXE（`re_util.EXE`=`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`・読み取り専用・ImageBase 0x400000）

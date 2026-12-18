@@ -1,3 +1,12 @@
+id: v306
+title: v306 — REF 変更状態フォーマッタ呼び出し元帯の「警告生成経路」静的棚卸し（命令証拠付き）
+claim: 結論: CheckFlags = FUN_004535A0（0x4535A0..0x453906、size 0x346 = 838 B）** — [特定]
+status: confirmed
+kind: 確定
+targets: 0x45CC60, 0x45CC5F, 0x4535A0, 0x45CD9F, 0x4a7a60, 0x57B8E0, 0x45ADC0, 0x178, 0x45B029, 0xA3D9BC, 0xB33B00, 0x4943A0
+evidence: 確定, 未確定
+created: 2026-11-12
+
 # v306 — REF 変更状態フォーマッタ呼び出し元帯の「警告生成経路」静的棚卸し（命令証拠付き）
 
 - 対象バイナリ: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam)

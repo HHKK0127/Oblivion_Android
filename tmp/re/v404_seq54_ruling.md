@@ -1,3 +1,12 @@
+id: v404
+title: v404 — `[seq+0x54]` の正名と役割の裁定（#153 ⑥-10・V-388-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C65EA, 0x6C70E9, 0x6C710A, 0x6C8081, 0x6C9DE6, 0x6C9DF0, 0x6CAA4A, 0x6C9D22, 0x6CAB84, 0x6c6ac0, 0xA79E14, 0xA8146C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v404 — `[seq+0x54]` の正名と役割の裁定（#153 ⑥-10・V-388-1）
 
 - 採番: **v404**（ai-todo #153 束の第15弾＝低10件の第10弾、probe prefix v404_1..v404_3）

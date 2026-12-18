@@ -1,3 +1,12 @@
+id: v744
+title: v744 — `0x57E7C0` の fidiv 帰属の決着（v735 vs v738 の矛盾）
+claim: 判定語 [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x57E8E3, 0x57E7C0, 0x57D7F0, 0x57E8C3, 0x57E95B, 0x57E84E, 0x57D7A0, 0x57E853, 0x57E940, 0xb06c50, 0x57E820, 0x57E8B2
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v744 — `0x57E7C0` の fidiv 帰属の決着（v735 vs v738 の矛盾）
 
 - 対象: `0x57E7C0`（`0x57E7C0..0x57EA19`）の `+0x54/58/5c` 三成分の書込みと fidiv 系列。

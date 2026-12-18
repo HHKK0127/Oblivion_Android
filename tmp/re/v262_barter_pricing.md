@@ -1,3 +1,12 @@
+id: v262
+title: V262: 原版 barter 価格式（買取り/販売）— TODO 258・依頼4（`kProvisionalSellRatio` 差し替え根拠）
+claim: Actor::vt+0x224 引数の非対称（実測）**: 買ラッパ 0x5E1200 は push [0xB333C4]（player）を thiscall 引数に（0x5E122C-0x5E1240）、売ラッパ 0x5E11A0 は **self を push**（0x5E11CC-0x5E11DA: push e
+status: confirmed
+kind: 確定
+targets: 0x11C, 0x488E50, 0x548240, 0x547B90, 0x5481C0, 0x56A300, 0xB37594, 0xB375AC, 0xB375BC, 0x224, 0x66666667, 0xA31E2C
+evidence: 部分確定
+created: 2026-11-03
+
 # V262: 原版 barter 価格式（買取り/販売）— TODO 258・依頼4（`kProvisionalSellRatio` 差し替え根拠）
 
 - 日付: 2026-11-03

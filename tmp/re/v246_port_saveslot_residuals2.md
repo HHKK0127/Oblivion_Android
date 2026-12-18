@@ -1,3 +1,12 @@
+id: v246
+title: v246_port_saveslot_residuals2.md — 移植セーブ経路残点第2束（N-28..N-31 裁定）
+claim: 判定: 【実装意味は解明／ソース級の設計動機は未解明】2クラスの特殊性は、TESForm 基底 slot11 が持つ「form flags bit5(0x20) 時はペイロードを書かない削除レコード系の特別経路」を通らず、常に slot8 の通常フォーム書き出しへ委譲する点にある。したがって bit5 が立った Scr
+status: confirmed
+kind: 裁定
+targets: 0xB0613C, 0xA69680, 0xB13970, 0xB13974, 0xB1397A, 0x3E9, 0x147, 0x100, 0x20000, 0x5023D0, 0x519320, 0xB0A678
+evidence: 本文参照
+created: 2026-11-02
+
 # v246_port_saveslot_residuals2.md — 移植セーブ経路残点第2束（N-28..N-31 裁定）
 
 - 作成: 2026-11-02 / 担当: TODO serial 239（V239・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

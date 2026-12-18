@@ -1,3 +1,13 @@
+id: v745a
+title: v745 D10 — 9-slice (generic_background) crop 副矩形 UV パッチ設計
+claim: 関連裁定: tmp/re/v723_9slice_consumer.md（port 要件 2 / 覆し）・tmp/re/v755_9slice_uv.md（crop 副矩形 UV の命令確定）・tmp/re/v745b_partb_scope.md（E11、:296-305）。
+status: confirmed
+kind: 確定
+targets: 0x581882, 0x58f092, 0x58f0bb, 0x58f006, 0x58f1ac, 0x58f1c6, 0xFD2, 0x58efdf, 0xFCB, 0x58f1be, 0x58f1d2, 0x58f1d6
+evidence: 確定(XML), 部分確定, 推測, 未確定
+part: a
+created: 2026-12-09
+
 # v745 D10 — 9-slice (generic_background) crop 副矩形 UV パッチ設計
 
 - **基準 commit: `806ef22eacd6a7e273ebe27750a1359ead7a4fac`（HEAD）**。HEAD が動いたら本書を再生成する。

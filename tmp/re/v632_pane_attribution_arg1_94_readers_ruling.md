@@ -1,3 +1,12 @@
+id: v632
+title: v632 — pane 帰属の修正（1 行ずれ）・item の arg1 源・`+0x94` 読み手の同定・counter 生バイト
+claim: 判定: [確定(命令)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C3BE0, 0x5C93F0, 0x5C0440, 0x5C4630, 0x5C4800, 0x5C4E40, 0x5C6390, 0x5C6860, 0x5C6AF0, 0xB3B5D4, 0x5C044E, 0x5C3BF7
+evidence: 確定(命令), 部分確定
+created: 2026-11-28
+
 # v632 — pane 帰属の修正（1 行ずれ）・item の arg1 源・`+0x94` 読み手の同定・counter 生バイト
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

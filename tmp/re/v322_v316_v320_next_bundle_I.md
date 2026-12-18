@@ -1,3 +1,12 @@
+id: v322
+title: v322 — 次束I（#84）静的・実ファイル照合統合
+claim: 判定: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 確定
+targets: 0x2000, 0x4000, 0xD000, 0x5D8FD0, 0xB38720, 0x11000, 0x13000, 0x200, 0x3F5, 0x40F, 0x45BA00, 0x45F7F0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-12
+
 # v322 — 次束I（#84）静的・実ファイル照合統合
 
 - 対象: Oblivion Steam 1.2.0416 と実 `.ess` 1件

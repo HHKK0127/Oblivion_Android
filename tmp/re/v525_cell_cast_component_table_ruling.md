@@ -1,3 +1,12 @@
+id: v525
+title: v525 — `PTR_PTR_00b03038`＝`TESObjectCELL`（TD 実読）・`FUN_00446CB0`＝list add-node（v524 訂正）・`FUN_00466Exx`＝TESForm component view table family の裁定（V-525-1..3 完遂・旧残点 
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x00AA3E80, 0xB02F9C, 0xB03038, 0xB03534, 0x981E65, 0x982897, 0x98D90E, 0xAA3E80
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v525 — `PTR_PTR_00b03038`＝`TESObjectCELL`（TD 実読）・`FUN_00446CB0`＝list add-node（v524 訂正）・`FUN_00466Exx`＝TESForm component view table family の裁定（V-525-1..3 完遂・旧残点 V-406-3 継続第55弾）
 
 - 採番: **v525**（旧残点群消化・probe prefix **v525_1..7 全7本 EXIT=0**）

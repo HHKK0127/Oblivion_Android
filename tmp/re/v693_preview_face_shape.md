@@ -1,3 +1,12 @@
+id: v693
+title: v693 — プレビュー矩形と Face / Shape の行構成（#227 / #217）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。各結論に知り方（命令で確認／データで確認／実行で観測／推測）を散文で添える。
+status: confirmed
+kind: 確定
+targets: 0xB38FF0, 0xB38FF8, 0xB39008, 0xFAE, 0xFB8, 0x5CA010, 0x5CC9C4, 0x5C9ba0, 0x5CA85B, 0x5CC3C7, 0x5CC580, 0xB38FE0
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-05
+
 # v693 — プレビュー矩形と Face / Shape の行構成（#227 / #217）
 
 - 対象アーティファクト:

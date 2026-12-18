@@ -1,3 +1,12 @@
+id: v489
+title: v489 — `+0x8C` impl＝bit5 flag setter・`iClass*` 21種リスト・key capture ずれの裁定（V-489-1..3 完遂・旧残点 V-406-3 継続第19弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB37D00, 0xB37BC0, 0xB37C48, 0xB37C88, 0xffffffdf, 0x0046a9fe, 0x4055E0, 0x9EDEAA, 0xA20120, 0xB37150, 0xB37628, 0xB37668
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v489 — `+0x8C` impl＝bit5 flag setter・`iClass*` 21種リスト・key capture ずれの裁定（V-489-1..3 完遂・旧残点 V-406-3 継続第19弾）
 
 - 採番: **v489**（旧残点群消化・probe prefix **v489_1 の1本 EXIT=0**）

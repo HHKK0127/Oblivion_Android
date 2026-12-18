@@ -1,3 +1,12 @@
+id: v269
+title: v269 — LOD/Havok 統合残点束（7件）（Oblivion.exe v1.2.0416 Steam）
+claim: 方針: 各件「[確定]/[推定]/[未確定]＋VA・証拠」。「確認できず」と「不存在証明」を区別
+status: confirmed
+kind: 確定
+targets: 0x194, 0xAA2B5C, 0xAA2B58, 0x9266A0, 0x4D52D0, 0x9184F0, 0x4D4C27, 0x918000, 0x4D4DDD, 0x948D00, 0xB33A34, 0x42EF6B
+evidence: 確定, 未確定
+created: 2018-08-11
+
 # v269 — LOD/Havok 統合残点束（7件）（Oblivion.exe v1.2.0416 Steam）
 
 - 出典: `tmp/re/v266_object_lod_residuals2.md` 新規残点 V-266-1a / V-266-2a ＋ `tmp/re/v267_process_havok_residuals14.md` §7-2 残点 1〜5（serial 262/V262・低）

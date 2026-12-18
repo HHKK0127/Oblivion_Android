@@ -1,3 +1,12 @@
+id: v722
+title: v722 — メッセージ表示経路（MessageBox → MessageMenu）（採番 v722）
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。アドレスは 6 桁。
+status: confirmed
+kind: 確定
+targets: 0x579C10, 0x5BC8B0, 0x5BCC00, 0xB39438, 0xFDE, 0x5CCA77, 0x5CCBC8, 0xFAE, 0xb38cf0, 0x52EAB0, 0x588c10, 0x5BCAFC
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v722 — メッセージ表示経路（MessageBox → MessageMenu）（採番 v722）
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。読み取りのみ。

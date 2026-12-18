@@ -1,3 +1,12 @@
+id: v884
+title: v884 AK — Book pagecount の丸め（task 261.2.2）
+claim: v884 AK — Book pagecount の丸め（task 261.2.2）
+status: confirmed
+kind: 確定
+targets: 0xFEF, 0x577C10, 0x578C10, 0x578960, 0x578881, 0x592390, 0x5928E5, 0xa68a70, 0x577B40, 0x578867, 0x58ceb0, 0x5928FE
+evidence: 本文参照
+created: 2026-12-13
+
 # v884 AK — Book pagecount の丸め（task 261.2.2）
 
 Read-only RE レーン AK。対象: `/home/hirokikogarumai/zword/samples/Oblivion.exe`（1.2.0.416 相当の 32-bit PE、ImageBase 0x400000、以降のアドレスは VA）。

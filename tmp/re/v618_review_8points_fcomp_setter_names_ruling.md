@@ -1,3 +1,12 @@
+id: v618
+title: v618 — 8 点の実測回答: `fcomp`→`jp` の実バイト・setter 引数順（trait は最後）・`0xA379B4` xref・名前グローバル 31 件・「153」の v615 訂正・precheck 改良と STATE 修正
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xA379B4, 0xFAE, 0x58CEB0, 0x58CED0, 0xB38F70, 0x58B220, 0xB39068, 0x57902F, 0x5790AF, 0x5790E0, 0x579138, 0x57B83B
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v618 — 8 点の実測回答: `fcomp`→`jp` の実バイト・setter 引数順（trait は最後）・`0xA379B4` xref・名前グローバル 31 件・「153」の v615 訂正・precheck 改良と STATE 修正
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

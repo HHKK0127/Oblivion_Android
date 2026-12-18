@@ -1,3 +1,12 @@
+id: v785
+title: v785 — `+0x58`（m_localTranslate.y）の供給元と `57e3f0`/`57e390`（±virtH/2）ヘルパの意味
+claim: 判定語: [確定(アドレス)] / [部分確定] / [推測] / [未確定]。アドレスは 6 桁小文字。
+status: confirmed
+kind: 確定
+targets: 0xFAB, 0xFAC, 0xa68fd0, 0xb3f9ac, 0x588bd0, 0x400000, 0x570000, 0x595000, 0xa30634, 0xa5a5f8, 0xa7e38c, 0xb06c4c
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-18
+
 # v785 — `+0x58`（m_localTranslate.y）の供給元と `57e3f0`/`57e390`（±virtH/2）ヘルパの意味
 
 - 対象: `/mnt/d/re/Oblivion.exe` md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（本便頭で Windows 側 `Get-FileHash -Algorithm MD5` により再確認）。ImageBase `0x400000`。

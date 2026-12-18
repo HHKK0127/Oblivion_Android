@@ -1,3 +1,12 @@
+id: v198
+title: v198_opcode_gt_residuals2.md — opcode/GT 残点 第5束（V185）
+claim: 1. %変数レコード +0x10（'f'/'s' 判定 byte）の初回書手（型宣言側）
+status: confirmed
+kind: 確定
+targets: 0xB33B00, 0xA6E024, 0x1C0, 0x45B300, 0x5168DF, 0x70000, 0x4059C0, 0x419750, 0x4D9B40, 0x4F0000, 0x516830, 0x7AFE90
+evidence: 確定
+created: 2026-10-29
+
 # v198_opcode_gt_residuals2.md — opcode/GT 残点 第5束（V185）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 185 (V185)

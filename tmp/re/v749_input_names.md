@@ -1,3 +1,12 @@
+id: v749
+title: v749 — 入力軸 5 成分の名称・poll のデバイス読み・previous の delta・AttachChild
+claim: 判定語 [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x1b20, 0x1b2c, 0x70AF00, 0x1b40, 0x1b24, 0x403190, 0x1b28, 0x4031E0, 0x100, 0x1b30, 0x404150, 0x18f4
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v749 — 入力軸 5 成分の名称・poll のデバイス読み・previous の delta・AttachChild
 
 - 対象: poll `0x4046A0`（input manager `[0xB33398]+0x20`）、ctor `0x404150`、getter `0x403190`、ボタン判定 `0x4031E0`、`0x70AF00`（NiNode vtable `+0x84`）。

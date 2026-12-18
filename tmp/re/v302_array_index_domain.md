@@ -1,3 +1,12 @@
+id: v302
+title: v302_array_index_domain.md — serial 285（配列 index 域と 0xB39000 所有名束・3件）
+claim: 判定サマリ: **件1=部分確定（構造閉じる・runtime 不変条件は B13 ゲート待ち）/ 件2=確定（GMST node 帯と確定）/ 件3=確定（gitignore ブロック記録・code 更新のみ実行）**
+status: confirmed
+kind: 確定
+targets: 0x419a70, 0xB39554, 0xB39000, 0x1B7E, 0x4055E0, 0xB33398, 0xB35574, 0xB39578, 0x1B9B, 0x981fb4, 0xB38000, 0xB39930
+evidence: 確定, 部分確定
+created: 2026-11-06
+
 # v302_array_index_domain.md — serial 285（配列 index 域と 0xB39000 所有名束・3件）
 
 - 作成日: 2026-11-06 / 担当: 本セッション内実施

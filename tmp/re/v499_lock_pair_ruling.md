@@ -1,3 +1,12 @@
+id: v499
+title: v499 — lock release/lookup/set sub 完結・`+0x18` machine writer 122件候補の裁定（V-499-1..3 完遂・旧残点 V-406-3 継続第29弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xffffffff, 0xB33B00, 0xB33B018, 0x411F77, 0x42126C, 0x424FED, 0x4277D6, 0x42A8E3, 0xfffffff4, 0x426FD6, 0x42B9C2, 0x441102
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v499 — lock release/lookup/set sub 完結・`+0x18` machine writer 122件候補の裁定（V-499-1..3 完遂・旧残点 V-406-3 継続第29弾）
 
 - 採番: **v499**（旧残点群消化・probe prefix **v499_1 の1本 EXIT=0**）

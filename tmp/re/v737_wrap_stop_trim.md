@@ -1,3 +1,12 @@
+id: v737
+title: v737 — 停止と trim（B-3）＋ `0xFD5` escape の 2 点
+claim: 0x576670 は戻り前に 0x576743 mov [esi],eax（esi=arg3）で **ctor+0xc を E−140 へ書き戻す**。[確定(命令)]
+status: confirmed
+kind: 確定
+targets: 0xFD5, 0x5763CA, 0x5762C4, 0x57628a, 0x4C8, 0x575C10, 0x57625E, 0x576273, 0x5762a0, 0x576670, 0x576743, 0x575B40
+evidence: 確定(命令), 部分確定
+created: 2026-12-08
+
 # v737 — 停止と trim（B-3）＋ `0xFD5` escape の 2 点
 
 - 対象: `FUN_00575B40` の停止経路 `0x57625E`〜`0x5762C4`、および `0xFD5`（ctor+0xc）。

@@ -1,3 +1,12 @@
+id: v429
+title: v429 — AV name table の終端と dispatcher case 範囲の裁定（V-429-1 完遂・派生残点第21弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xA2F7EC, 0x00A2F7EC, 0xB0A2C0, 0xB0A2C4, 0xB0A2C8, 0xB0A2CC
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v429 — AV name table の終端と dispatcher case 範囲の裁定（V-429-1 完遂・派生残点第21弾）
 
 - 採番: **v429**（派生残点群・probe prefix **v429_1 全 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v534
+title: v534 — ロード系の内部確定（`FUN_00450080`＝**ヘッダ読込＋formID mod byte 補正**・`FUN_00450F10`＝**sub-record ヘッダ読込（'XXXX' 分割対応）**・`FUN_00451A60`＝**TESFile Open/Rewind（`+0x258`＝file
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x23c, 0x260, 0x254, 0x258, 0x24b, 0x250, 0x414, 0x24c, 0x3dc, 0x400, 0x25c, 0x40000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v534 — ロード系の内部確定（`FUN_00450080`＝**ヘッダ読込＋formID mod byte 補正**・`FUN_00450F10`＝**sub-record ヘッダ読込（'XXXX' 分割対応）**・`FUN_00451A60`＝**TESFile Open/Rewind（`+0x258`＝fileSize・先頭 'TES4' 検証）**）・`FUN_004DB4A0` else 分岐は **flags bit10 のみ**（v533 の「& 0xFFFFFF01 マスク」は decompiler 副産物→訂正）・`FUN_0044FAA0` の ecx は**リスト先頭 item**・`FUN_0067B1E0`＝末尾追加 append（V-534-1..3 部分完遂・旧残点 V-406-3 継続第64弾）
 
 - 採番: **v534**（旧残点群消化・probe prefix **v534_1..3 全3本 EXIT=0**）

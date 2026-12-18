@@ -1,3 +1,12 @@
+id: v710
+title: v710 — 押下 marker の寸法 vs 行高 93 / Done 44（t#228）
+claim: 判定語彙: [確定(コード)] / [確定(XML)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: none
+evidence: 確定(XML), 確定, 部分確定, 未確定
+created: 2026-12-07
+
 # v710 — 押下 marker の寸法 vs 行高 93 / Done 44（t#228）
 
 - 対象チケット: **t#228**（Done marker）・**#234 ③**。前バッチ 3-2。

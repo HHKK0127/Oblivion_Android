@@ -1,3 +1,12 @@
+id: v540
+title: v540 — 静的 map インスタンス群の一覧化（**`FUN_0055E000`＝汎用ハッシュ map find の本体確定**（hash=vt[+4]／bucket=this[2]／node{next,key,val}／val 取出し）・**第 2 静的 map `0xB06164`（count `0xB0614
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB06164, 0x3E9, 0x44C5A2, 0xFA1, 0x9DBF50, 0x9DBF80, 0xB06150, 0xB0616C, 0x44F6CB, 0xA3BF1C, 0xB0613C, 0xB06144
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v540 — 静的 map インスタンス群の一覧化（**`FUN_0055E000`＝汎用ハッシュ map find の本体確定**（hash=vt[+4]／bucket=this[2]／node{next,key,val}／val 取出し）・**第 2 静的 map `0xB06164`（count `0xB06148+0x20=0xFA1`=4001、buckets `0xB0616C` の store は CRT init `0x9DBF80` のみ、vtable→`0xA3BF1C`）＝コンソール key 検索（447160 が thiscall）**）・`0xB06150`＝32 dword 配列（CRT init `0x9DBF50` が確保、read: 449301/46B2E7/46C669/46C6A9/thunk A18500）（V-540-1 完遂）・**`FUN_00589B70`＝ブック本文 ptr 配列アクセサ（ID 0x3E9..0x41B・`DAT_00b13974` 基点・count `DAT_00b1397A`）**／`FUN_005898F0`＝type 0x389 一致の `param[0x11]` 取出し／`FUN_00578D70`＝**`582160(0,1)+0xB0` バイト read＋0xFF リセット（pending 消費フラグ）**（V-540-2 完遂）・**FE90 の呼び元確定＝`FUN_0044AC20`（docs L58249 に実call・呼び元は `FUN_0044F3D0` 内 `0x44F6CB`＝プラグイン起動ドライバ）で init 順序は「44F3D0→AC20（20スロット実体化ループ→FE90→バケット 0x35=WRLD 再ハッシュ）」と閉じた**（V-539-3 併せて完遂・旧残点 V-406-3 継続第70弾）
 
 - 採番: **v540**（旧残点群消化・probe prefix **v540_1..4 全4本 EXIT=0**）

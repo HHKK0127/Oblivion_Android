@@ -1,3 +1,12 @@
+id: v605
+title: v605 — 低優先残点クローズ（バンドル3）: `0x66xxxx` 使用量系・`0x5DC8F3` 初期化・Textures BSA 正式名・title `version` 文字列・credits 描画元（ai-todo #96/#156/#157/#166 フォロー）
+claim: 判定: [確定(命令)] / [確定(XML)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5DC6F0, 0x51C090, 0x5DC8F3, 0x5E3320, 0x663C50, 0x666BB0, 0x668070, 0xA6DB10, 0x130, 0x446AF0, 0x548030, 0x565C50
+evidence: 確定(命令), 確定(XML), 部分確定
+created: 2026-11-20
+
 # v605 — 低優先残点クローズ（バンドル3）: `0x66xxxx` 使用量系・`0x5DC8F3` 初期化・Textures BSA 正式名・title `version` 文字列・credits 描画元（ai-todo #96/#156/#157/#166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u18_1〜u18_2**・全 EXIT=0・冒頭 Test-Path）＋実物 XML/BSA。

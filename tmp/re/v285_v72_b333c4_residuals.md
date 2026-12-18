@@ -1,3 +1,12 @@
+id: v285
+title: v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v72 グローバル 0xB333C4 マップ残件5点（2026-11-04）
+claim: 判定: 5点中 3点 [確定] / 2点 [部分確定]**
+status: confirmed
+kind: 確定
+targets: 0xB333C4, 0x7A4, 0x204, 0x7f8, 0x130, 0x7fc, 0x800, 0xB33B80, 0x324, 0x444, 0x7FA, 0x7FB
+evidence: 確定, 部分確定
+created: 2026-11-04
+
 # v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v72 グローバル 0xB333C4 マップ残件5点（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼3 [優先度 P3]（出典 `tmp/re/v72_global_b333c4_map.md` §7 残点番号 #2〜#6）

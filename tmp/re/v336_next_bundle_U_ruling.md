@@ -1,3 +1,12 @@
+id: v336
+title: v336+ — v335由来 次束U（6残件）判定
+claim: 判定語は [確定] / [部分確定] / [未確定] / [確定負] を分離する。
+status: confirmed
+kind: 裁定
+targets: 0x452DF0, 0x4CBE50, 0x459BE1, 0x45ADC0, 0x459AF0, 0x459F30, 0x459990, 0xB03038, 0x459AF7, 0x461CD7, 0x4F2270, 0x100
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-08
+
 # v336+ — v335由来 次束U（6残件）判定
 
 ## 1. 範囲・制約

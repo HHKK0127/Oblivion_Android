@@ -1,3 +1,12 @@
+id: v415
+title: v415 — StoreTargets epilogue `FUN_006c6910` 呼び出しの引数構造の裁定（V-405-3 部分解・派生残点第7弾）
+claim: 依頼経緯: v405 の残点 **V-405-3【中】（Get("Bip01")[+0x1C] の identity と「FUN_006c6910 が sequence layout を this として読むのに Bip01 node+0x1C から来る」矛盾・L498845 slot23 呼び出し）** を消化（矛盾
+status: confirmed
+kind: 裁定
+targets: 0xB3CD7C, 0x700010, 0x6C9590, 0x6C95A6, 0x6C9B54, 0x6C9B71, 0x6C9B8A, 0x6C9B8E, 0x6C9B8F, 0x6C9B9B, 0x6c6910, 0x6c69106C
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v415 — StoreTargets epilogue `FUN_006c6910` 呼び出しの引数構造の裁定（V-405-3 部分解・派生残点第7弾）
 
 - 採番: **v415**（派生残点群・probe prefix **v415_1・v415_2 の2本全 EXIT=0**）

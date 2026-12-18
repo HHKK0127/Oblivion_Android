@@ -1,3 +1,12 @@
+id: v636
+title: v636 — #200 health 定数の確定: PC base health = Endurance × fPCBaseHealthMult(2.0)
+claim: v636 — #200 health 定数の確定: PC base health = Endurance × fPCBaseHealthMult(2.0)
+status: confirmed
+kind: 裁定
+targets: 0xA3D65C, 0xB37BE8, 0x00400000, 0x00548020, 0x009828c0, 0x00b37720, 0x522624, 0x52262f, 0x52263C, 0x547F92, 0xA2FAAC, 0xA379B4
+evidence: 本文参照
+created: 2026-11-28
+
 # v636 — #200 health 定数の確定: PC base health = Endurance × fPCBaseHealthMult(2.0)
 
 対象: `Oblivion.exe` v1.2.0416 (Steam) 7,898,624B / sha256 `A8F313845C1545E9A60E1E995961EEF4C033115DA9443F6D756341DF3C2B7DC6`。Ghidra 12.1.4 + GhidraMCP、program `/OblivionStandalone.exe`、base `0x00400000`。

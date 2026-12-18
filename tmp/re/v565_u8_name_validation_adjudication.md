@@ -1,3 +1,12 @@
+id: v565
+title: v565 — U8 裁定書: v370 と v561 の矛盾解消（`race_button_done`(id=90) の空名時挙動）（ai-todo #161）
+claim: 判定: [確定(命令)] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x5CCBB7, 0xB39440, 0x579C10, 0xB39438, 0x5CD9C5, 0xFDE, 0x419A70, 0x5C2BA0, 0x9F7B1A, 0xB38660, 0xB38668, 0xB38CF0
+evidence: 確定(命令), 部分確定
+created: 2026-11-19
+
 # v565 — U8 裁定書: v370 と v561 の矛盾解消（`race_button_done`(id=90) の空名時挙動）（ai-todo #161）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v565_1 / v565_3 / v565_4**、全 EXIT=0）。

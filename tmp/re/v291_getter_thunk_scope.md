@@ -1,3 +1,12 @@
+id: v291
+title: v291_getter_thunk_scope.md — serial 280（getter thunk 0xA1B480 帯 対象範囲束・V219残点3）
+claim: 判定サマリ: **件(1)レイアウト=確定 / 件(2)帯全数=確定 / 件(3)二次登録経路=確定 / 件(4)bLightAttenuation 以外=確定負。帯の呼称は誤りでした（getter ではなく atexit 登録解除スタブ）**
+status: confirmed
+kind: 確定
+targets: 0xA1B480, 0x981FB4, 0x9E22, 0xB07BF0, 0x4040E0, 0x4B1160, 0xA1B3C0, 0xA1B5D0, 0xB08158, 0xB08160, 0x3F800000, 0x4055E0
+evidence: 確定
+created: 2026-11-05
+
 # v291_getter_thunk_scope.md — serial 280（getter thunk 0xA1B480 帯 対象範囲束・V219残点3）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（SA-A 投入 1 回 upstream error → v277/v286/v289 先例で inline、AGENTS.md ループガード準拠）

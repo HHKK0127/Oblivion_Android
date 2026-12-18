@@ -1,3 +1,12 @@
+id: v248
+title: v248_port_saveslot_residuals3.md — 移植セーブ経路残点第3束（N-32..N-36 裁定）
+claim: 判定: 【解明】異常ではない。0x700E56 / 0x700E62 は「.text を指す VA」ではなく、PE 仕様どおりの **RVA**（= VA - IMAGE_BASE）であり、指す先は .rdata の IMAGE_IMPORT_BY_NAME（hint+名前）構造体 0xB00E56 / 0xB00E6
+status: confirmed
+kind: 裁定
+targets: 0xA69680, 0xB13970, 0x700E56, 0x401F00, 0xB00E56, 0x400000, 0x982D85, 0xA28160, 0xA69688, 0xB00E62, 0x03BD, 0x03C6
+evidence: 本文参照
+created: 2026-11-02
+
 # v248_port_saveslot_residuals3.md — 移植セーブ経路残点第3束（N-32..N-36 裁定）
 
 - 作成: 2026-11-02 / TODO serial 241（V241・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

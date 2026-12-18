@@ -1,3 +1,12 @@
+id: v559
+title: v559 — U3 裁定書: StatsMenu(0x3EB) の 5 タブ表示仕様（ai-todo #157）
+claim: 判定: [確定] / [確定(命令)] / [確定(XML+命令)] / [部分確定] / [推定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xFAF, 0x5DC950, 0xFB0, 0x268, 0x5DA930, 0x5DC630, 0xFB2, 0xFB3, 0xFB7, 0x51F350, 0x5DBB00, 0x5DCD70
+evidence: 確定(命令), 確定(XML), 確定, 部分確定
+created: 2026-11-19
+
 # v559 — U3 裁定書: StatsMenu(0x3EB) の 5 タブ表示仕様（ai-todo #157）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe v559_1〜v559_7）＋ BSA 実物 `menus\main\stats_menu.xml`（102,783 B / 3,478 行）。

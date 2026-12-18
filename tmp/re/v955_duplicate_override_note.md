@@ -1,3 +1,14 @@
+id: v955
+title: v955_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
+claim: v955_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
+status: confirmed
+kind: 記録
+targets: 0x0015, 0x4FB580, 0x504050, 0xA7035C, 0xB25380
+evidence: 本文参照
+alias_of: v182
+id_prev: v182
+created: 2026-10-29
+
 # v955_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
 
 タスク: V170（serial 170 / 束B アセット形式統合）**重複起動として打ち切り**

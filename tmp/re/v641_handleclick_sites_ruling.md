@@ -1,3 +1,12 @@
+id: v641
+title: v641 — HandleClick `0x5C3110` 24 サイトの pane 対応と command dispatch 構造
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C3110, 0xB38F70, 0xB38FE0, 0x5CC2FC, 0x5CC99A, 0x5CC277, 0x5CC2A8, 0xB39008, 0x57d2f0, 0x58ceb0, 0x5CC200, 0x5CC22E
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-22
+
 # v641 — HandleClick `0x5C3110` 24 サイトの pane 対応と command dispatch 構造
 
 - **日付**: 2026-11-22

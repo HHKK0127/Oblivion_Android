@@ -1,3 +1,12 @@
+id: v358
+title: V358: 未同定 BSS 53本と NiDX9Renderer vtable 98スロットの同定 — #128 束⑤（最終束）
+claim: V358: 未同定 BSS 53本と NiDX9Renderer vtable 98スロットの同定 — #128 束⑤（最終束）
+status: confirmed
+kind: 裁定
+targets: 0x419A70, 0x6F0, 0xB335BC, 0xB33684, 0xB33800, 0x180, 0x4055E0, 0x5D8, 0x5DC, 0x981FB4, 0xB33980, 0xB33A35
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-13
+
 # V358: 未同定 BSS 53本と NiDX9Renderer vtable 98スロットの同定 — #128 束⑤（最終束）
 
 - 日付: 2026-11-13 / タスク: ai-todo **#128 束⑤**（v283-v288 成果物精査で保留指定の「未同定 BSS」「NiDX9Renderer 個別スロット名」・最低優先）

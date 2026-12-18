@@ -1,3 +1,12 @@
+id: v562
+title: v562 — U6 / U4 裁定書: 起動時の素材配置の正典・タイトル／キャラ作成の左上要素（ai-todo #166 / #156）
+claim: 判定: [確定] / [確定(XML)] / [確定負] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x3EC, 0x558
+evidence: 確定(XML), 確定, 部分確定
+created: 2026-11-19
+
 # v562 — U6 / U4 裁定書: 起動時の素材配置の正典・タイトル／キャラ作成の左上要素（ai-todo #166 / #156）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)＋実データ配置。根拠は BSA 実読（`bethesda_structs`）＋ loose ファイル実測 ＋ 実物 XML。

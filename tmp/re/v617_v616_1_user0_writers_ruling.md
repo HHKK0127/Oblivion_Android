@@ -1,3 +1,12 @@
+id: v617
+title: v617 — V-616-1 遂行（2-1〜2-3）: builder caller は `user0==2.0` 判定・**user0 の書き手は 116 箇所以上（「builder 4 のみ」を否定）**・**「153」撤回**・12 サイト表
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0x57B8DF, 0x57B7E0, 0x588BD0, 0x5C3440, 0x5CA010, 0x4028D0, 0x5790E0, 0x57B824, 0x57B8D9, 0x5CDEF0, 0xA379B4
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v617 — V-616-1 遂行（2-1〜2-3）: builder caller は `user0==2.0` 判定・**user0 の書き手は 116 箇所以上（「builder 4 のみ」を否定）**・**「153」撤回**・12 サイト表
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

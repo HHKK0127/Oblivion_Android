@@ -1,3 +1,12 @@
+id: v275
+title: v275 — UI 残点第2束（3件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: 中間物: %TEMP%\opencode\v275_w1.py/_out（ゲート近傍全 abs 参照＋rep 併走走査・要修正判定あり）、v275_w1b（3 受点全文字＋ヘルパ）、v275_w1c（表の名前文字列）、v275_w1d/_out（**再開型全 .text 線形走査**＝v273 の単発線形走査が最初のu
+status: confirmed
+kind: 確定
+targets: 0xB06C74, 0x590330, 0xB07BF0, 0x4A88DF, 0x4A8AB3, 0xA6ACC0, 0x58D336, 0x589FDF, 0x58D35F, 0x58D3A3, 0x65C620, 0x9828C0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-04
+
 # v275 — UI 残点第2束（3件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 268（V268・低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル）**

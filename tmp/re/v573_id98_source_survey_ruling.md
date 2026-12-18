@@ -1,3 +1,12 @@
+id: v573
+title: v573 — V-571-1 の絞込み（id98 の発生源探索）: 即値送信は不存在・3候補すべて無関係・vtable 全スロット同定（ai-todo #161 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5B87D0, 0x5BA4D0, 0x7E2370, 0x3FF, 0x5BB1B0, 0x5C2790, 0x60CF60, 0x772630, 0xA6D38C, 0x174, 0x401F00, 0x4CCE20
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-19
+
 # v573 — V-571-1 の絞込み（id98 の発生源探索）: 即値送信は不存在・3候補すべて無関係・vtable 全スロット同定（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v573_1〜v573_5**・5本 全 EXIT=0）。

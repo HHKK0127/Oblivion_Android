@@ -1,3 +1,12 @@
+id: v361
+title: V361: NiDX9Renderer `[this+0x6F0]` ゲートの実体 — #140（V-358-4）
+claim: PC 系1**: 0x6AEF1C cmp dword [eax+0x6F0],0（eax=[0xB333C4]=PlayerCharacter・[PC+0x6EC] と対で時間条件 [0xB33EA0]-[esi+0xC8]>0x1F4(500ms) の後の分岐）→ **dword 形・別クラス・NiDX9 ゲートと
+status: confirmed
+kind: 裁定
+targets: 0x6F0, 0x76B3F0, 0x66A740, 0x130, 0x6AEF1C, 0x7641A0, 0x60D0A0, 0x769BE0, 0x76A970, 0x76BE00, 0x88760868, 0x88760869
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-13
+
 # V361: NiDX9Renderer `[this+0x6F0]` ゲートの実体 — #140（V-358-4）
 
 - 日付: 2026-11-13 / タスク: ai-todo **#140**【v358 残点】NiDX9Renderer vtable の `[this+0x6F0]` ゲート大群15スロットの実用途特定

@@ -1,3 +1,12 @@
+id: v379
+title: v379 — `0x6C9BA0`（ActivateSequence）の flag 引数（s6）の実体の裁定（#150 残点・V-378-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C9BA0, 0x6C4890, 0x6C9D30, 0x6C4BD0, 0x6C9E00, 0x47603A, 0x47491C, 0x6C4049, 0x4DAB0B, 0x4E3087, 0x6CAC60, 0x7C2A40
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v379 — `0x6C9BA0`（ActivateSequence）の flag 引数（s6）の実体の裁定（#150 残点・V-378-1）
 
 - 採番: **v379**（#150 残点 V-378-1 消化、probe prefix v379_1..v379_2）

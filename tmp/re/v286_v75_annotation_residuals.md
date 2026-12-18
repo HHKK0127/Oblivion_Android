@@ -1,3 +1,12 @@
+id: v286
+title: v286_v75_annotation_residuals.md — v60v76-bundle 依頼4 [P4]: v075a/v075b アノテーション・来歴残件（2026-11-04）
+claim: 判定: 7点中 5点 [確定] / 2点 [部分確定]**
+status: confirmed
+kind: 確定
+targets: 0x1037, 0x50A120, 0x009A, 0x009F, 0x1039, 0x284, 0x288, 0x1036, 0x446CB0, 0x4526E0, 0x530020, 0xB0B240
+evidence: 確定, 部分確定
+created: 2026-11-04
+
 # v286_v75_annotation_residuals.md — v60v76-bundle 依頼4 [P4]: v075a/v075b アノテーション・来歴残件（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼4 [優先度 P4]（出典 `v075a_findings.md` / `v075b_findings.md`）

@@ -1,3 +1,12 @@
+id: v677
+title: v677 裁定書 — chargen 値テキスト（user6）の供給元（#227）
+claim: 判定語彙: [確定(命令)] / [確定(ESM)] / [確定(XML)] / [部分確定] / [未確定]。知り方は各結論の散文に付す。
+status: confirmed
+kind: 裁定
+targets: 0xFB4, 0xFB0, 0xB38B80, 0x930, 0xA2F7EC, 0x58CED0, 0xB38F88, 0xB38F78, 0x5C86E7, 0x5C94EE, 0x5C953E, 0xA6D30C
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v677 裁定書 — chargen 値テキスト（user6）の供給元（#227）
 
 - チケット: **#227**（toggle/slider 行の「マーカー／値テキスト／トラック」を正典 XML に合わせる）。

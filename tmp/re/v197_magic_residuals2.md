@@ -1,3 +1,12 @@
+id: v197
+title: v197_magic_residuals2.md — magic 残点束 V184（毒0xE読手 / 0x484DF0・0x484E50命名 / SEFF Finish条件 / 0x413470 / charge式）
+claim: 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造は判明・一部未 / [推定] = 論理推定 / [残] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0x413470, 0xB333B00, 0x484E50, 0x00B33B00, 0x484DF0, 0x69D9F0, 0xFAE, 0x0015, 0x38B, 0x400000, 0x41347b, 0x41E8E0
+evidence: 確定
+created: 2026-10-29
+
 # v197_magic_residuals2.md — magic 残点束 V184（毒0xE読手 / 0x484DF0・0x484E50命名 / SEFF Finish条件 / 0x413470 / charge式）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 184 (V184) — 分析専任サブエージェント

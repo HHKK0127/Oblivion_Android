@@ -1,3 +1,12 @@
+id: v786
+title: v786 `0x588c10`（tile trait getter）の `this` クラス — RTTI 解決
+claim: v786 `0x588c10`（tile trait getter）の `this` クラス — RTTI 解決
+status: confirmed
+kind: 確定
+targets: 0x588c10, 0xa69110, 0xa69138, 0xa6909c, 0xa690ac, 0xa2f7ec, 0xa6aec4, 0x385, 0x386, 0x38b, 0x581810, 0x58fd90
+evidence: 確定(XML), 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v786 `0x588c10`（tile trait getter）の `this` クラス — RTTI 解決
 
 - 目的: `0x588c10`（tile から trait/文字列を引く getter。v769 で `GetString(tile,0xfde)` として使用）の `this`（木の母体）クラス名を RTTI から解決する。

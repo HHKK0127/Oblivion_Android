@@ -1,3 +1,12 @@
+id: v121
+title: V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）
+claim: → 結論: GT_CHEATSHEET は「訂正行の追加」、RE_EXE_REPORT は「§17.2 / §41.3 の現行行の訂正＋追記」が適用形態。
+status: confirmed
+kind: 確定
+targets: 0x36C, 0x2D0, 0x11D, 0x46B800, 0x5E4440, 0x190, 0x170, 0x20000, 0x2C0, 0x977C50, 0x6F7070, 0x188
+evidence: 確定
+created: 2026-10-26
+
 # V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）
 
 作成: 2026-10-26（opencode サブエージェント V121 / **分析専任**）

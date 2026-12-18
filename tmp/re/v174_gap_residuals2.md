@@ -1,3 +1,12 @@
+id: v174
+title: V174 — gap/E8 残点と read_ptr 防御修正束の裁定（tmp/re/v174_gap_residuals2.md）
+claim: 裁定: OblivionRe プロジェクトは当該 Ghidra インスタンスに不在 → R-f の Function.getBody() 突合は本タスクでは使用不可**。
+status: confirmed
+kind: 裁定
+targets: 0x700A9A, 0x980EA4, 0x984bcf, 0xA2F77C, 0x4672D0, 0x700A6E, 0x700A84, 0x700E6E, 0x700F06, 0x981C6B, 0x981FB4, 0xA941AC
+evidence: 本文参照
+created: 2026-10-28
+
 # V174 — gap/E8 残点と read_ptr 防御修正束の裁定（tmp/re/v174_gap_residuals2.md）
 
 タスク: TODO_re49.md serial **161（V161・中）** / 分析専任サブエージェント / 作成日 2026-10-28

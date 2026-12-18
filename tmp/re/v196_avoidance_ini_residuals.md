@@ -1,3 +1,12 @@
+id: v196
+title: v196_avoidance_ini_residuals.md — 回避/INI消費束（status 1/2 書手・速度最終 store・bDisableAvoidance 読手）
+claim: 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造は判明・一部未 / [推定] = 論理推定 / [残] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0xB15748, 0xB3C08A, 0xA75044, 0xB15750, 0x681050, 0x681DF0, 0x680DEC, 0x682FE5, 0xA25DD0, 0xA747BC, 0xA74B78, 0x0015
+evidence: 確定
+created: 2026-10-29
+
 # v196_avoidance_ini_residuals.md — 回避/INI消費束（status 1/2 書手・速度最終 store・bDisableAvoidance 読手）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 183 (V183)

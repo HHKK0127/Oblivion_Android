@@ -1,3 +1,12 @@
+id: v778
+title: v778 — 文書⇔コードの乖離一覧（wraplimit / depth / pagecount / HAIR bit3）
+claim: 判定語: [確定(アドレス)] / [確定(文書)] / [部分確定] / [推測] / [未確定]。**文書一致はコード側の [確定(アドレス)] に上げない（補強止まり）**。
+status: confirmed
+kind: 確定
+targets: 0xFEF, 0xFD5, 0xFAB, 0xFD6, 0x58B2F0, 0x51FE90, 0x5928FE, 0xFD7, 0x578960, 0x57E8C3, 0x58ABC6, 0x58b317
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v778 — 文書⇔コードの乖離一覧（wraplimit / depth / pagecount / HAIR bit3）
 
 - 方針: **この一覧の項目は、文書と食い違ったら実装を正とする**。

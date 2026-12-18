@@ -1,3 +1,13 @@
+id: v746c
+title: v746 — zword 校正（C1〜C3 + callers）
+claim: value_uses/value_origin のスタック slot 対応（v746-3 の dead 判定は objdump で確定済み）。
+status: confirmed
+kind: 確定
+targets: 0x576A30, 0x588BAC, 0x5926E5, 0x5926ef, 0x576AA6, 0x576AB0, 0x576f30, 0x57d7a0, 0x588B80, 0x588BC4, 0x58ca00
+evidence: 本文参照
+part: c
+created: 2026-12-08
+
 # v746 — zword 校正（C1〜C3 + callers）
 
 - 目的: 既知の objdump 事実 3 本で zword を校正し、一致した局面だけ zword に切り替える。不一致は objdump 維持。

@@ -1,3 +1,12 @@
+id: v430
+title: v430 — AV table 直後の隣接構造（script キーワード/型レジストリ）の裁定（V-430-1 完遂・派生残点第22弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB0A2C8, 0x6CA5C2, 0xA2F7EC, 0xB0A1A8, 0xA51C1C, 0xB0A2C0, 0xB0A2C4, 0x4FCA1A, 0xB0A2CC, 0xB0A2D0, 0xB0A2D4, 0xB0A2EC
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v430 — AV table 直後の隣接構造（script キーワード/型レジストリ）の裁定（V-430-1 完遂・派生残点第22弾）
 
 - 採番: **v430**（派生残点群・probe prefix **v430_1 全 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v321
+title: v321 — 次束H（#83）静的解析報告
+claim: 判定: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 確定
+targets: 0x44DCF0, 0x502500, 0x44E672, 0x44E69B, 0xB33E9C, 0x44DEA6, 0x44DF1A, 0x44E2ED, 0x44E4EF, 0x4FDE30, 0x732A9C, 0xB0AF50
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v321 — 次束H（#83）静的解析報告
 
 - 対象: Oblivion Steam 1.2.0416、ImageBase `0x400000`

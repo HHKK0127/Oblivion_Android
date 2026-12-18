@@ -1,3 +1,12 @@
+id: v435
+title: v435 — stride-0x28 テーブル共通レコード layout（flags/arg pool/handler）の裁定（V-435-1..3 完遂・派生残点第27弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB108EC, 0x00010000, 0xB0A768, 0xB10290, 0xB102B8, 0xB102C8, 0xB102E0, 0x4FDE30, 0x00010001, 0x00020001, 0x4ff950, 0x502210
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v435 — stride-0x28 テーブル共通レコード layout（flags/arg pool/handler）の裁定（V-435-1..3 完遂・派生残点第27弾）
 
 - 採番: **v435**（派生残点群・probe prefix **v435_1..v435_8 の8本全 EXIT=0**）

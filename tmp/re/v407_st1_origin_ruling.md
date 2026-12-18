@@ -1,3 +1,12 @@
+id: v407
+title: v407 — `0x6CAA4A` の `Offset=[+0x54]−st1` の st1 出所の裁定（#153 ⑥-11・V-388-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6CAA4A, 0x6CA9FB, 0x6CAA36, 0x6CAA5D, 0xa7deb4, 0x6CA970, 0x6CA979, 0x6CA980, 0x6CA994, 0x6CA99A, 0x6CAA4D, 0x6CAA4F
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v407 — `0x6CAA4A` の `Offset=[+0x54]−st1` の st1 出所の裁定（#153 ⑥-11・V-388-2）
 
 - 採番: **v407**（ai-todo #153 束・probe prefix **v407_1・v407_2 の2本全 EXIT=0**）

@@ -1,3 +1,13 @@
+id: v258b
+title: RE_EXE_REPORT.md 追記ドラフト2（V258 / オブジェクト LOD 残点束）
+claim: 2. **「実体意味 [未確定]」→ [確定] に昇格**（v255 ドラフト 42 行目）: key 集合は
+status: confirmed
+kind: 確定
+targets: 0x483D60, 0x4F0DA0, 0x5BDCD0, 0x7B3BE0, 0x483590, 0x4838F0, 0x4EA160, 0x4EB0E0, 0x810F90, 0xB3B744, 0x0003FFE6, 0x154
+evidence: 確定, 未確定
+part: b
+created: 2026-12-18
+
 # RE_EXE_REPORT.md 追記ドラフト2（V258 / オブジェクト LOD 残点束）
 # 適用対象: docs/RE_EXE_REPORT.md の「54.8 DistantLOD」節への反映 + v255 ドラフトの訂正。
 # 本ファイルはドラフトのみ。docs 本体・v255b_docs_re_exe_report_draft.md は未編集（人間承認待ち）。

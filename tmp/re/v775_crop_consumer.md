@@ -1,3 +1,12 @@
+id: v775
+title: v775 — `0x58F1AC`（crop → UV 正規化）の消費者と 9 区画対応
+claim: 判定語 [確定(命令)] / [確定(データ)] / [部分確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x58F1AC, 0xFD9, 0xFDA, 0x58e870, 0x58CEB0, 0xFCA, 0xFCB, 0xFE7, 0xFE8, 0x58CED0, 0x588BD0, 0x58A0A0
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定
+created: 2026-12-09
+
 # v775 — `0x58F1AC`（crop → UV 正規化）の消費者と 9 区画対応
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。先頭で md5 再確認済み。

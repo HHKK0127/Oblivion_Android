@@ -1,3 +1,12 @@
+id: v593
+title: v593 — V-593-1 クローズ: `0x5BCDD0` も early-return 型で本体を完全同定（`id==2`→`0x5BCCB0`／`id>=4`→応答バイト算出→`0x5BC6B0`）＝v587/v588 の接続を回復（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [確定負（v592 訂正）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5BC6B0, 0x5BCDD0, 0x5BCCB0, 0x5BCE27, 0x587550, 0x5BCDE7, 0x5BCE2D, 0x5BCE2F, 0x57DE50, 0x582160, 0x5BCC00, 0x5BCE16
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v593 — V-593-1 クローズ: `0x5BCDD0` も early-return 型で本体を完全同定（`id==2`→`0x5BCCB0`／`id>=4`→応答バイト算出→`0x5BC6B0`）＝v587/v588 の接続を回復（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v593_1・v593_2**・2本 全 EXIT=0・冒頭 Test-Path）。

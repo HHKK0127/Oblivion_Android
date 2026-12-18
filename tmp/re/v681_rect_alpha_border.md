@@ -1,3 +1,12 @@
+id: v681
+title: v681 — rect の alpha 未指定と枠厚 44 の単位（#234 ④⑤ の前提）
+claim: 判定語彙: [確定(XML)] / [確定(命令)] / [確定(コード)] / [部分確定]。
+status: confirmed
+kind: 確定
+targets: 0x57EA20, 0x588BF6, 0xfa7
+evidence: 確定(命令), 確定(XML), 部分確定
+created: 2026-12-07
+
 # v681 — rect の alpha 未指定と枠厚 44 の単位（#234 ④⑤ の前提）
 
 - 対象チケット: **#234 ④⑤**。①`<alpha>` 未指定 rect を原作が描くか ②枠厚 44 が canvas か device か。

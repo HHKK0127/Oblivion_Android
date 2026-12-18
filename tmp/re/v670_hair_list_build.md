@@ -1,3 +1,12 @@
+id: v670
+title: v670 裁定書 — chargen hair リストの構築（適格フィルタ・並び順・0 件縮退・range 供給）
+claim: 依頼元: #211（判定表 行1「生添字」／行3「常時描画・0/−1 縮退」の実装に必要な、リストの作り方と UI に渡る max の出所）
+status: confirmed
+kind: 裁定
+targets: 0x52DA89, 0x519d20, 0x51fe80, 0x51ffd0, 0x52DB56, 0x67b1e0, 0xFB2, 0xFB3, 0x401f00, 0x520017, 0x52b550, 0x52b610
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-02
+
 # v670 裁定書 — chargen hair リストの構築（適格フィルタ・並び順・0 件縮退・range 供給）
 
 - 対象: `Oblivion.exe` v1.2.0416（7,898,624 B, image base `0x400000`）／`Oblivion.esm`（277,504,985 B, read-only）

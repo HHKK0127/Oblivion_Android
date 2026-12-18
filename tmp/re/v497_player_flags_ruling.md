@@ -1,3 +1,12 @@
+id: v497
+title: v497 — Player `+0x18` bit 一覧（16件 writes）・bit24 caller 部分・lock pair 型の裁定（V-497-1..3 完遂・旧残点 V-406-3 継続第27弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x1000000, 0xffff7fff, 0xffffdfff, 0xfffffbff, 0xfffffeff, 0xffffff7f, 0xfffffffd, 0x100, 0x10000, 0x400, 0x8000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v497 — Player `+0x18` bit 一覧（16件 writes）・bit24 caller 部分・lock pair 型の裁定（V-497-1..3 完遂・旧残点 V-406-3 継続第27弾）
 
 - 採番: **v497**（旧残点群消化・probe prefix **v497_1 の1本 EXIT=0**）

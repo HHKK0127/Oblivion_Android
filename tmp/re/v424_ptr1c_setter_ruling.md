@@ -1,3 +1,12 @@
+id: v424
+title: v424 — `[+0x1C]` の refcounted setter と attach 経路の裁定（V-424-1 部分解・派生残点第16弾）
+claim: 依頼経緯: v423 の残点 **V-424-1【低】（FUN_007074B0（[+0x1C] setter）の E8 callers → Bip01[+0x1C] に格納される対象 → node [+0xC] との同一性）** を消化（v423 §1 の「single-line setter」表記は本裁定で**訂正
+status: confirmed
+kind: 裁定
+targets: 0x70AF00, 0x6A1B6A, 0x7074b0, 0x5641B7, 0x56424F, 0x56430B, 0x6A0BB3, 0x6A1674, 0x7074F0, 0x70750A, 0x70750F, 0x707517
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v424 — `[+0x1C]` の refcounted setter と attach 経路の裁定（V-424-1 部分解・派生残点第16弾）
 
 - 採番: **v424**（派生残点群・probe prefix **v424_1..v424_3 の3本全 EXIT=0**）

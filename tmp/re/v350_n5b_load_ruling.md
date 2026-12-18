@@ -1,3 +1,12 @@
+id: v350
+title: V350: NiKeyframeData::Load 同定再裁定 — walk.rs 正典昇格と v349 §2 訂正（#122 反証依頼への回答）
+claim: 0xA7B0D4 の RTTI TD も存在しないが、ファクトリ鎖（1.1/1.2）で **NiLookAtInterpolator** と同定 [確定]
+status: confirmed
+kind: 裁定
+targets: 0x6DFDE0, 0x6E1C00, 0x6E2180, 0xA7B474, 0x6D3BD0, 0xA7B0D4, 0x6DFD70, 0x6D42D0, 0x6D4300, 0x6DFB70, 0x712A90, 0x713620
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-10
+
 # V350: NiKeyframeData::Load 同定再裁定 — walk.rs 正典昇格と v349 §2 訂正（#122 反証依頼への回答）
 
 - 日付: 2026-11-10 / タスク: ai-todo **#122**（V350 反証依頼・main 起票） / 作成: RE レーン（opencode 直接解析）

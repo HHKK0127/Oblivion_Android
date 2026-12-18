@@ -1,3 +1,12 @@
+id: v668
+title: v668 SkillsMenu スコープ確定（R2 の前提 / #217 C）
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x413, 0x5D6390, 0xA6D71C, 0x408, 0x57A9B0, 0x5D5E50, 0xA6D7C4, 0xB333C4, 0xB33A98, 0x5976B0, 0x59FF60, 0xA6B92C
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-02
+
 # v668 SkillsMenu スコープ確定（R2 の前提 / #217 C）
 
 - 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

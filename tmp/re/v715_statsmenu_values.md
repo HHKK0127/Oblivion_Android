@@ -1,3 +1,12 @@
+id: v715
+title: v715 — StatsMenu の値列（`0xFB1`）（採番 v715 / 効くチケット: #224 / t#021）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。各結論に「知り方」を散文で添える。範囲は半開区間。算術は python で検算。
+status: confirmed
+kind: 確定
+targets: 0xFDE, 0x58CEB0, 0xFB1, 0x588c10, 0x58CED0, 0xFB5, 0xa6b1a4, 0x284, 0x402e30, 0x5F1910, 0xA6AEC4, 0xB333C4
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-08
+
 # v715 — StatsMenu の値列（`0xFB1`）（採番 v715 / 効くチケット: #224 / t#021）
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`）＋ `menus\main\stats_menu.xml`（md5 `d93099459ed60a01c3ed555931fe0c71`、100.4 KB / 3478 行）。

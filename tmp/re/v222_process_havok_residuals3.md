@@ -1,3 +1,12 @@
+id: v222
+title: v222_process_havok_residuals3.md — process/Havok 残点第3束（V-217-1..7 ＋ v204 継続1件）
+claim: 判定: 解明**（証拠 v222_1_out.txt / v222_1b_out.txt / v222_1c_out.txt / v222_1d_out.txt）。
+status: confirmed
+kind: 確定
+targets: 0x2E8, 0xA96B78, 0x68F970, 0x8993A0, 0x154, 0xB33E9C, 0x284, 0xA96B64, 0x588, 0x5C8, 0x629440, 0x8993D0
+evidence: 本文参照
+created: 2026-11-01
+
 # v222_process_havok_residuals3.md — process/Havok 残点第3束（V-217-1..7 ＋ v204 継続1件）
 
 - 日付: 2026-11-01 / 作成: opencode サブエージェント（TODO serial 216 / V216・中）

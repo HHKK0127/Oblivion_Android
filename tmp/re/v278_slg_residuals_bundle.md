@@ -1,3 +1,12 @@
+id: v278
+title: v278 — SLG 残点束（2件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: 確定済み足場（本束で再検証しない）: SLG=**vptr 非設置の非ポリモーフィック単例**（[0xB33B00]・0x1C4B）・メソッド集合=直接呼出不動点 **150**（work **571**＝針関数 445 ∪ methods）・**+0x44 = write-only 台帳**（書込 2 点 FUN_0
+status: confirmed
+kind: 確定
+targets: 0x1FFFF000, 0x60000000, 0xB33B00, 0x7FFFF000, 0x441C6B, 0x45F2B6, 0x7FFFFFFF, 0x1FFFF080, 0x45F1EA, 0x425825, 0x452195, 0x4521E9
+evidence: 確定, 未確定
+created: 2026-11-04
+
 # v278 — SLG 残点束（2件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 271（低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル）**

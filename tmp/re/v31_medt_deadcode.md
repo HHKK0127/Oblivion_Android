@@ -1,3 +1,12 @@
+id: v31
+title: V31: esm_reader.cpp MEDT フィルタ重複読取（デッドコード）解析
+claim: V31: esm_reader.cpp MEDT フィルタ重複読取（デッドコード）解析
+status: confirmed
+kind: 確定
+targets: 0x3A505, 0x40000, 0xE2CD56A
+evidence: 本文参照
+created: 2026-10-24
+
 # V31: esm_reader.cpp MEDT フィルタ重複読取（デッドコード）解析
 
 日付: 2026-10-24

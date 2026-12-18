@@ -1,3 +1,12 @@
+id: v476
+title: v476 — `FUN_004A9700` getter 確定・`FUN_004B2A00` predicate 実読・v475 elem 推定撤回の裁定（V-476-1..3 完遂・旧残点 V-406-3/V-406-4 継続第6弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0xB35EB8, 0x104, 0xB35EA4, 0xB35EBC, 0x4A9700, 0x4B2A00, 0xA33EE0, 0xFF000000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v476 — `FUN_004A9700` getter 確定・`FUN_004B2A00` predicate 実読・v475 elem 推定撤回の裁定（V-476-1..3 完遂・旧残点 V-406-3/V-406-4 継続第6弾）
 
 - 採番: **v476**（旧残点群消化・probe prefix **v476_1..v476_2 の2本全 EXIT=0**）

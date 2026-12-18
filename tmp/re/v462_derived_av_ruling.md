@@ -1,3 +1,12 @@
+id: v462
+title: v462 — derived AV 初期適用・global singleton・`+0x7A4` float 配列の裁定（V-462-1..3 完遂・旧残点 V-406-2/V-406-6 消化）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x7A4, 0xB362E4, 0xB362EC, 0x41BAE0, 0x4055E0, 0x5223AC, 0x981FB4, 0xA1C1E0, 0x5223C4, 0x5B0, 0x788, 0x9E3C30
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v462 — derived AV 初期適用・global singleton・`+0x7A4` float 配列の裁定（V-462-1..3 完遂・旧残点 V-406-2/V-406-6 消化）
 
 - 採番: **v462**（旧残点群消化・probe prefix **v462_1 の1本 EXIT=0**）

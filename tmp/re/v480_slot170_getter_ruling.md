@@ -1,3 +1,12 @@
+id: v480
+title: v480 — `+0x170` slot＝`*(this+0x1C)` getter の確定・elem＝Reference 系推定・`FUN_005E3320` の裁定（V-480-1..3 完遂・旧残点 V-406-3/V-406-4 継続第10弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x268, 0x2e0, 0x2dc, 0x1772, 0x40c, 0xA46C44, 0xA6E074, 0xA6F08C, 0xA6FC9C, 0xA710F4, 0xA732FC
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v480 — `+0x170` slot＝`*(this+0x1C)` getter の確定・elem＝Reference 系推定・`FUN_005E3320` の裁定（V-480-1..3 完遂・旧残点 V-406-3/V-406-4 継続第10弾）
 
 - 採番: **v480**（旧残点群消化・probe prefix **v480_1 の1本 EXIT=0**）

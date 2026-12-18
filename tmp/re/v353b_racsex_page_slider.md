@@ -1,3 +1,13 @@
+id: v353b
+title: V353: RaceSexMenu の page（user0）対応表とレース別/性別スライダー集合の裁定（#124）
+claim: n=120/121 は v352 §5 の name 検証バンド（0x5CC200）が参照するメッセージと同一** [確定]（両タスクの接続点）。
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0x5C34D0, 0x51FE90, 0x5CA010, 0x170, 0x1C8, 0xFBB, 0xFB5, 0x5C3440, 0x5C4340, 0x5C93F0, 0xB38FC0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+part: b
+created: 2026-11-12
+
 # V353: RaceSexMenu の page（user0）対応表とレース別/性別スライダー集合の裁定（#124）
 
 - 日付: 2026-11-12 / タスク: ai-todo **#124**（v351 §1.3 の残件・main 起票） / 作成: RE レーン（opencode 直接解析）

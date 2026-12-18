@@ -1,3 +1,12 @@
+id: v456
+title: v456 — `NiControllerSequence::StoreTargets` 同定と `Bip01[+0x1C]` lookup 系統の裁定（V-456-1..3 完遂・旧残点 V-415-1..2 消化）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C9590
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v456 — `NiControllerSequence::StoreTargets` 同定と `Bip01[+0x1C]` lookup 系統の裁定（V-456-1..3 完遂・旧残点 V-415-1..2 消化）
 
 - 採番: **v456**（旧残点群へ軸戻し第1弾・probe prefix **v456_1..v456_2 の2本全 EXIT=0**）

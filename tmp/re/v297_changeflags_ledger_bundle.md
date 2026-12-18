@@ -1,3 +1,12 @@
+id: v297
+title: v297_changeflags_ledger_bundle.md — serial 279（ChangeFlags 台帳後片付け束・4件）
+claim: 判定サマリ: **件1=部分確定（機構+帰属[推定]・書手は次束）/ 件2=確定（確定負）・件3=確定・件4=確定（前提が幽霊と判明）**
+status: confirmed
+kind: 確定
+targets: 0x463913, 0x465860, 0x461CC5, 0x461CF4, 0x461dec, 0x4662C9, 0x99D, 0x99D9, 0x00000008, 0x1BC, 0x400, 0x41DAF0
+evidence: 確定, 部分確定
+created: 2026-11-05
+
 # v297_changeflags_ledger_bundle.md — serial 279（ChangeFlags 台帳後片付け束・4件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施

@@ -1,3 +1,14 @@
+id: v956
+title: v956_dup_verification — V172 重複実行セッションの検証記録（新規保存ファイル）
+claim: 2. 末尾へ §7 結論（3行） / §8 残留不明点 / §9 自己検証 / §10 Android 移植への示唆（いずれも契約 §6 の必須 section）を追加。
+status: confirmed
+kind: 記録
+targets: 0x1BD5, 0x403520, 0xA785E8, 0x0015, 0x1BCA, 0x1BD1, 0x401F20, 0x403B00, 0x403B02, 0x446CB0, 0x450550, 0x4FB580
+evidence: 本文参照
+alias_of: v184
+id_prev: v184
+created: 2026-10-29
+
 # v956_dup_verification — V172 重複実行セッションの検証記録（新規保存ファイル）
 
 - 日付: 2026-10-29 / 発行: V172 再実行サブセッション（重複と判明した側）

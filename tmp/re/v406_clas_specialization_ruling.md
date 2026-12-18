@@ -1,3 +1,12 @@
+id: v406
+title: v406 — CLAS DATA+0x08（specialization enum）と原版 chargen 適用経路の裁定（#151）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x104, 0x52E7E0, 0x5B0, 0xA3F3F0, 0xFB1, 0x184, 0x522662, 0x522726, 0x6ecc80, 0x7A4, 0xA73DA8, 0xB362E4
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v406 — CLAS DATA+0x08（specialization enum）と原版 chargen 適用経路の裁定（#151）
 
 - 採番: **v406**（ai-todo #151 専用予約・probe prefix **v406_1..v406_24 の24本全 EXIT=0**（v406_19 は実行がサーバ再起動で中断も **.out 3086B 完全生成**））

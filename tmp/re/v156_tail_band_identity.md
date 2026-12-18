@@ -1,3 +1,12 @@
+id: v156
+title: V156: tail 帯域（0x980000+）Cat-3 の正体と Ghidra 欠落理由
+claim: v127 R5（V147）は本タスクで解消**（帯域の正体同定 + Ghidra 欠落理由の判定）。R6（V148、I1 140 スタブ）も §1-5 で大幅進展。
+status: confirmed
+kind: 確定
+targets: 0x980000, 0x980EA4, 0x98769C, 0x9A9D44, 0x40D800, 0xA2EFF0, 0xB02008, 0x19930522, 0x98787C, 0x990D10, 0x9A1B00, 0xB01A08
+evidence: 確定
+created: 2026-10-27
+
 # V156: tail 帯域（0x980000+）Cat-3 の正体と Ghidra 欠落理由
 
 - 作成: 2026-10-27 / タスク: V156（中）/ 出典: `tmp/re/x001_data_relmap.md` F3 ＋ `tmp/re/v127_labelless_cat3.md` 残点 R5（V147）。

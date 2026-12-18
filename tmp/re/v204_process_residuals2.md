@@ -1,3 +1,12 @@
+id: v204
+title: v204_process_residuals2.md — V187 process 細部束 残留7件（V204 サブ分析）
+claim: 判定: 解明**（証拠 v204_1_out.txt §A/§B/§C/§D）。
+status: confirmed
+kind: 確定
+targets: 0x11c, 0x104, 0x134, 0x110, 0x150, 0x100, 0x10c, 0x118, 0xB3A6E0, 0x198, 0x2E4, 0x12C
+evidence: 本文参照
+created: 2026-10-30
+
 # v204_process_residuals2.md — V187 process 細部束 残留7件（V204 サブ分析）
 
 - 日付: 2026-10-30 / 作成: opencode サブエージェント（TODO serial 191 / V191・低）

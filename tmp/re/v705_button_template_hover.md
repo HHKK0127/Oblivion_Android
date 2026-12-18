@@ -1,3 +1,12 @@
+id: v705
+title: v705 — button 系テンプレの hover 機構の全列挙（#234 ③ / #225）
+claim: 判定語彙: [確定(XML)] / [部分確定] / [未確定]。根拠は ファイル:行 [XML]。
+status: confirmed
+kind: 確定
+targets: none
+evidence: 確定(XML), 部分確定, 未確定
+created: 2026-12-07
+
 # v705 — button 系テンプレの hover 機構の全列挙（#234 ③ / #225）
 
 - 対象チケット: **#234 ③**。marker を使うテンプレと、専用 include でテクスチャ hover を持つテンプレが混在しているかを確定し、port が「marker を付けるべき要素」を切り分ける。

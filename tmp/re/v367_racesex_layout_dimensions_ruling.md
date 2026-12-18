@@ -1,3 +1,12 @@
+id: v367
+title: v367 — RaceSexMenu レイアウト寸法の裁定（#142）
+claim: 依頼: ai-todo #142（#96 の仕様裁定材料。①Create/Cancel ボタン寸法・②タブ列幅・③パネル高さと下部空白・④コンテンツ開始位置と行ピッチ）
+status: confirmed
+kind: 裁定
+targets: 0x5C4340, 0x40C, 0x5C4480, 0x5C4630, 0x5C4800, 0x5CA010, 0xFAE, 0x5C93F0, 0x8F4, 0x92C, 0xA6D2DC, 0xA6D2F4
+evidence: 確定(命令), 確定(XML), 確定, 部分確定, 未確定
+created: 2026-11-14
+
 # v367 — RaceSexMenu レイアウト寸法の裁定（#142）
 
 - 採番: **v367**（#142 専用、probe prefix v367_1）

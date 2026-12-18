@@ -1,3 +1,12 @@
+id: v486
+title: v486 — record 読み込み fn（EDID/NAME/DATA）・owning 誤り訂正・log 証拠なしの裁定（V-486-1..3 完遂・旧残点 V-406-3/V-406-4 継続第16弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x9EDEAA, 0x981fb4, 0x200, 0x9E62B0, 0x9E6304, 0xb07bf0, 0xb37d00, 0x4040e0, 0x41544144, 0x419a70, 0x41bae0, 0x44494445
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v486 — record 読み込み fn（EDID/NAME/DATA）・owning 誤り訂正・log 証拠なしの裁定（V-486-1..3 完遂・旧残点 V-406-3/V-406-4 継続第16弾）
 
 - 採番: **v486**（旧残点群消化・probe prefix **v486_1 の1本 EXIT=0**）

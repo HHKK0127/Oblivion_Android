@@ -1,3 +1,12 @@
+id: v581
+title: v581 — V-581-1（矛盾解消の第3経路ほぼ確定）: **`FUN_00586000`（コマンドパーサ）→ `FUN_00587550`（窓 id switch）→ 生成ヘルパ**（`0x5A6B00`＝HUD の XML ロード再構築）（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]（残り）**
+status: confirmed
+kind: 裁定
+targets: 0x5A6B00, 0x3F0, 0x587b20, 0x589B70, 0x3EC, 0x402, 0x588ef0, 0x582160, 0x599EE0, 0x5B6040, 0x1F70, 0x3ED
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v581 — V-581-1（矛盾解消の第3経路ほぼ確定）: **`FUN_00586000`（コマンドパーサ）→ `FUN_00587550`（窓 id switch）→ 生成ヘルパ**（`0x5A6B00`＝HUD の XML ロード再構築）（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v581_1〜v581_2**・2本 全 EXIT=0・冒頭 Test-Path）。

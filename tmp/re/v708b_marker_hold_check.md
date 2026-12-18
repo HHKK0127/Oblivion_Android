@@ -1,3 +1,13 @@
+id: v708b
+title: v708b — 押下中 tab marker が現行 emulator で画素差 0（切り分け `[未確定]`）
+claim: 判定語彙: [確定(実行)] / [確定(コード)] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x1200
+evidence: 確定, 部分確定, 未確定
+part: b
+created: 2026-12-08
+
 # v708b — 押下中 tab marker が現行 emulator で画素差 0（切り分け `[未確定]`）
 
 - 対象: **#234 ③**・**t#228**。`v708` の追補（tail とは別の「押下中 marker」検証）。

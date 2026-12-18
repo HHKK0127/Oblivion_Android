@@ -1,3 +1,12 @@
+id: v392
+title: v392 — `0x6C5C70`（lookup→blend wrapper ブリッジ）の identity の裁定（#153 ③・V-383-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C5C70, 0x6C5860, 0x6C9D30, 0x474A2F, 0x474530, 0x5109E7, 0x6C4A10, 0xB102EC, 0x510A06, 0x6C5C7B, 0xB102E8, 0x4749AA
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v392 — `0x6C5C70`（lookup→blend wrapper ブリッジ）の identity の裁定（#153 ③・V-383-2）
 
 - 採番: **v392**（ai-todo #153 束の第3弾、probe prefix v392_1）

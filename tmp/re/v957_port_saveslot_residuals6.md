@@ -1,3 +1,14 @@
+id: v957
+title: v957_port_saveslot_residuals6.md — 移植セーブ経路残点第6束（R-4・R-5 裁定）
+claim: 判定: 【解明】4 件とも EXE 内の trait 名⇔コード登録表（FUN_0058A0A0 による名前→u16 コード辞書、
+status: confirmed
+kind: 裁定
+targets: 0x400, 0xFAB, 0x3F2, 0x589B70, 0x58A500, 0x584AAB, 0x584B0E, 0x58A9A6, 0x58B034, 0x58a0a0, 0xA6A040, 0xFA5
+evidence: 確定
+alias_of: v264
+id_prev: v264
+created: 2026-11-03
+
 # v957_port_saveslot_residuals6.md — 移植セーブ経路残点第6束（R-4・R-5 裁定）
 
 - 作成: 2026-11-03 / TODO serial 252（V252・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

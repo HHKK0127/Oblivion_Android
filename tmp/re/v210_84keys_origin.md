@@ -1,3 +1,12 @@
+id: v210
+title: V210: 移植のみ84キーの出所特定（rel1 §5-2 の追跡）
+claim: 手法: EXE バイト走査 + capstone 5.0.7 (skipdata) 逆アセンブル + 既存成果物との機械突合。**ESM 本体は不使用**（GMST 判定はすべて EXE 内 GameSetting 登録表 s50_gmst_full.txt を使用）。
+status: confirmed
+kind: 確定
+targets: 0x419A70, 0xA3F43C, 0xA5C4E0, 0xB02BB8, 0x1B9B, 0x404400, 0xA280B0, 0xA280B4, 0xA5C5E8, 0xA62820, 0xA6283C, 0x009E39F2
+evidence: 本文参照
+created: 2026-10-30
+
 # V210: 移植のみ84キーの出所特定（rel1 §5-2 の追跡）
 
 - 日付: 2026-10-30 / 対象: `Oblivion.exe` v1.2.0416 Steam（7,898,624 B, `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`）

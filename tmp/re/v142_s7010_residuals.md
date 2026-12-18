@@ -1,3 +1,12 @@
+id: v142
+title: V142: §70.10 残 2 件の確定報告（s\*Description の ESM 置換 / FUN_00478780 の型）
+claim: 6. **Actor 使い分けコード**（FUN_004dc5b0 / FUN_004dc8f0 / FUN_004dcf10 / FUN_004dcf90 / FUN_004dd000、いずれも param_1 == DAT_00b333c4 判定＋param_1[0xf]（=+0x3C NiNode）＋param_
+status: confirmed
+kind: 確定
+targets: 0x150, 0x104, 0x154, 0x5C8, 0x168, 0x16C, 0x588, 0x401F00, 0x4A7980, 0xB35574, 0x10C, 0x154B
+evidence: 本文参照
+created: 2026-10-27
+
 # V142: §70.10 残 2 件の確定報告（s\*Description の ESM 置換 / FUN_00478780 の型）
 
 - タスク: TODO_re49 #142 — `docs/RE_EXE_REPORT.md` §70.10 未解決点のうち 2 件を分析専任で確定する

@@ -1,3 +1,12 @@
+id: v326
+title: v326 — v322 §4 残件 6 件の裁定（次束M / ai-todo #90）
+claim: 判定: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x200, 0x5439CE, 0x3E9, 0x5D8FD0, 0xB38720, 0x5439E7, 0x589B70, 0x3F5, 0x40F, 0xB33B00, 0xB3B734, 0xB13974
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-08
+
 # v326 — v322 §4 残件 6 件の裁定（次束M / ai-todo #90）
 
 - 出典: `tmp/re/v322_v316_v320_next_bundle_I.md` §4（残件 6 項）＋ §9 親訂正（seek 項消滅・thumb 確定は前提）

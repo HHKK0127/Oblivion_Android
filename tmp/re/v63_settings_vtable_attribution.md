@@ -1,3 +1,12 @@
+id: v63
+title: V63: 設定マップ `0xB35574` の真の vtable 帰属確定（string hash/compare 実証）
+claim: V63: 設定マップ `0xB35574` の真の vtable 帰属確定（string hash/compare 実証）
+status: confirmed
+kind: 確定
+targets: 0xA40454, 0xB35574, 0xA403A8, 0xA403F0, 0x584D10, 0xB35468, 0xA40474, 0xA4049C, 0x10C, 0x4A7E60, 0x4A80A0, 0x4A8330
+evidence: 本文参照
+created: 2026-10-24
+
 # V63: 設定マップ `0xB35574` の真の vtable 帰属確定（string hash/compare 実証）
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416, Steam)

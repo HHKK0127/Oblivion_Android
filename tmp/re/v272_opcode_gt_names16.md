@@ -1,3 +1,12 @@
+id: v272
+title: v272_opcode_gt_names16.md — opcode/GT 殘点 第16束（7件）
+claim: TileMenu** 0xA6AF14+04=0x590110: **id ルータではない**（[確定]）。逐語=mov [ecx+0x44],0; mov [esp+0xC],0; jmp 0x58DA00（ret 0xC・3 引数）。FUN_0058DA00 は SEH 付き再初期化（push 0xA2F7EC は
+status: confirmed
+kind: 確定
+targets: 0xB0613C, 0xA3BDD8, 0xB06144, 0xB33B00, 0x0002008D, 0xA357C4, 0xA3BC94, 0xA6424C, 0x3E9, 0x4D7D56, 0xA64F5C, 0x01000000
+evidence: 確定, 未確定
+created: 2026-11-04
+
 # v272_opcode_gt_names16.md — opcode/GT 殘点 第16束（7件）
 
 - 作成日: 2026-11-04 / 担当: サブエージェント（v268 §9 新規残点 1..7 の逐次解消）

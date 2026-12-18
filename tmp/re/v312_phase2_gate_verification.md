@@ -1,3 +1,12 @@
+id: v312
+title: v312_phase2_gate_verification.md — B-1 Phase2: v311 §6 リスト 12 件の EXE 静的検証（L1・日本語報告）
+claim: 判定: 5 段階 [確定] / [部分確定] / [推定] / [未確定] / [確定負]。旧結論（v311）は削除せず、矛盾時は両論併記＋裁定理由を「裁定更新案」として併記。
+status: confirmed
+kind: 確定
+targets: 0x465130, 0x174, 0x453A90, 0x1c0, 0x4557AA, 0x10000, 0x2000000, 0x455C82, 0x465860, 0x170, 0x8000000, 0x10000000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v312_phase2_gate_verification.md — B-1 Phase2: v311 §6 リスト 12 件の EXE 静的検証（L1・日本語報告）
 
 - 作成: 2026-11-07（ai-todo #77 / B-1 Phase2）

@@ -1,3 +1,12 @@
+id: v296
+title: v296_v283_v288_approval_materials.md — ai-todo #47 承認材料（v283〜v288 正典・台帳追記候補 before→after ドラフト）
+claim: → **[2026-11-05 v283–v288 で解消]**：s*Description ESM置換=あり（12件中10件・sSpeed/sRace は ESM 無し）[v283-1] / FUN_00478780 の this = ref+0x104 の非多形 0x154 B 装備アタッチ管理オブジェクト [v2
+status: confirmed
+kind: 確定
+targets: 0x66C580, 0x104, 0x154, 0xB42754, 0xB0A1A8, 0x446CB0, 0x7A4, 0xA88EA4, 0xB333C4, 0xB3CAC0, 0x054, 0x1039
+evidence: 確定, 部分確定
+created: 2026-11-05
+
 # v296_v283_v288_approval_materials.md — ai-todo #47 承認材料（v283〜v288 正典・台帳追記候補 before→after ドラフト）
 
 - 作成: 2026-11-05（L1 ドラフト専用サブエージェント・**本ファイルは適用しない**）

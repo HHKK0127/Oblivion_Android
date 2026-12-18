@@ -1,3 +1,12 @@
+id: v739
+title: v739 — FUN_00592390（TileText render）の `[esp+X]` read 表と 0xFD5 消費判定
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xFD5, 0xFD1, 0x576670, 0x592A5F, 0x592947, 0xFAC, 0xFAD, 0x592390, 0x5926F6, 0x592822, 0x592909, 0x592A46
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v739 — FUN_00592390（TileText render）の `[esp+X]` read 表と 0xFD5 消費判定
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

@@ -1,3 +1,12 @@
+id: v535
+title: v535 — `FUN_0046C460`＝**`TESForm` ctor（vtable 0xA3BE3C ストア＋`0xB05E04` 表 f1 packed 4CC の実行時充填場所＋"TESForm.cpp" 自己申告文字列）**・form `+0x10` リスト＝**TESFile（出自プラグインファイル）チ
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb33a98, 0x1000, 0x248, 0x414, 0x46b6c0, 0x3dc, 0x800, 0x28c, 0x418, 0x451289, 0x46C5A7, 0x8c4
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v535 — `FUN_0046C460`＝**`TESForm` ctor（vtable 0xA3BE3C ストア＋`0xB05E04` 表 f1 packed 4CC の実行時充填場所＋"TESForm.cpp" 自己申告文字列）**・form `+0x10` リスト＝**TESFile（出自プラグインファイル）チェーンと確定**（`FUN_0046B6C0` の 2 call site で arg=ファイルオブジェクト）・`FUN_004518B0`/`FUN_00451920`（bit12 スキップ／type+formID による form 探索ウォーカ）確定・`FUN_0052F010`＝会話候補生成（push 先は `DAT_00b36510` で topic リストではないと判明）（V-535-1..3 完遂・旧残点 V-406-3 継続第65弾）
 
 - 採番: **v535**（旧残点群消化・probe prefix **v535_1..5 全5本 EXIT=0**）

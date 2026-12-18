@@ -1,3 +1,12 @@
+id: v240
+title: v240_process_havok_residuals6.md — process/Havok 残点第6束（V-234-1/2）
+claim: 判定: 解明**（証拠 v240_1_out.txt〜v240_1j_out.txt、v234 §1 継続）。
+status: confirmed
+kind: 確定
+targets: 0xBA94BC, 0x8DA210, 0xA97614, 0xA95CF4, 0xB35C24, 0x943210, 0x943227, 0xBA8188, 0xAA2768, 0xB2FC3C, 0xB30598, 0x406360
+evidence: 本文参照
+created: 2026-11-02
+
 # v240_process_havok_residuals6.md — process/Havok 残点第6束（V-234-1/2）
 
 - 日付: 2026-11-02 / 作成: opencode サブエージェント（TODO serial 233 / V233・低）

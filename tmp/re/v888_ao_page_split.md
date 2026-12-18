@@ -1,3 +1,12 @@
+id: v888
+title: v888 AO — ページ分割の契機と高さの積算（book pilot / TileText HTML ページング）
+claim: 00577b85 e8 b6 fc ff ff call 0x577840 ; ★ 最終ページへ行追加（ここで高さ判定）
+status: confirmed
+kind: 確定
+targets: 0xb12e08, 0x577B40, 0x5765B0, 0x577840, 0x577A10, 0x577C10, 0x7fffffff, 0x98262d, 0x5772A0, 0x577946, 0x57799c, 0x577b8c
+evidence: 本文参照
+created: 2026-12-13
+
 # v888 AO — ページ分割の契機と高さの積算（book pilot / TileText HTML ページング）
 
 Read-only RE レーン AO。対象 exe: `/home/hirokikogarumai/zword/samples/Oblivion.exe`

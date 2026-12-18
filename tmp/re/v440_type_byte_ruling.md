@@ -1,3 +1,12 @@
+id: v440
+title: v440 — byte[obj+4] の type-blob 検証・flag consumer 拡張・docs 欠落下限の裁定（V-440-1..3 完遂・派生残点第32弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB0A54D, 0xB0A54C, 0x4FAED6, 0x4fb1a1, 0xA3580C, 0x200, 0x40A29D, 0x429DE0, 0x429EBA, 0x4B5AD9, 0x4FCAB1, 0x4fca80
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v440 — byte[obj+4] の type-blob 検証・flag consumer 拡張・docs 欠落下限の裁定（V-440-1..3 完遂・派生残点第32弾）
 
 - 採番: **v440**（派生残点群・probe prefix **v440_1..v440_5 の5本全 EXIT=0**）

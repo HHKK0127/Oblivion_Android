@@ -1,3 +1,12 @@
+id: v597
+title: v597 — U11 裁定: LoadingMenu の trait 供給元（user0〜user5）と 3 メニューの使い分け（ai-todo #96 フォロー）
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5AD780, 0xFAE, 0x5ADCF0, 0x3EF, 0x5AD440, 0x5AD980, 0x58CED0, 0x590420, 0x5ADEC0, 0x58CEB0, 0xFB0, 0xFB1
+evidence: 確定(命令), 確定(XML), 部分確定
+created: 2026-11-20
+
 # v597 — U11 裁定: LoadingMenu の trait 供給元（user0〜user5）と 3 メニューの使い分け（ai-todo #96 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u11_1〜u11_14**・全 EXIT=0・冒頭 Test-Path）＋実物 XML（`Oblivion - Misc.bsa` から抽出）。

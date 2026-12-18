@@ -1,3 +1,12 @@
+id: v189
+title: v189_esm_ledger_residuals.md — ESM/台帳/CSV 接続残点の束（分析専任・編集なし）
+claim: ステータス: **裁定済み・未適用**（優先: 中 — 反映バッチ時）。
+status: confirmed
+kind: 確定
+targets: 0x1133, 0x1114, 0x0016, 0x0015, 0x001E, 0x000, 0x1039, 0x0011, 0x10D9, 0x10DA, 0x10DB, 0x001C
+evidence: 本文参照
+created: 2026-10-29
+
 # v189_esm_ledger_residuals.md — ESM/台帳/CSV 接続残点の束（分析専任・編集なし）
 
 - **serial**: TODO 177 / V177・中（`v179_csv_crosscheck.md` R1–R5 ＋ `v181_esm_integration.md` §9.2 R-b/R-g ＋ `v176_esm_gate_spec2.md` §10 の分析可能分）

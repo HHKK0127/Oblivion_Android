@@ -1,3 +1,12 @@
+id: v471
+title: v471 — 3 singleton registration・dword setter callers・`+0x48` sentinel の裁定（V-471-1..3 完遂・旧残点 V-406-3/V-406-4 継続）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x7fffffff, 0xB364E8, 0x419A70, 0x981FB4, 0x4055E0, 0x566830, 0x9E4189, 0xA1C4A0, 0x52271B, 0x522753, 0x5F526F, 0x5F823C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v471 — 3 singleton registration・dword setter callers・`+0x48` sentinel の裁定（V-471-1..3 完遂・旧残点 V-406-3/V-406-4 継続）
 
 - 採番: **v471**（旧残点群消化・probe prefix **v471_1 の1本 EXIT=0**）

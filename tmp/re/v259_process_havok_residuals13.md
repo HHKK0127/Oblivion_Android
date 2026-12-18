@@ -1,3 +1,12 @@
+id: v259
+title: v259_process_havok_residuals13.md — process/Havok 残点第13束（V-251-13）
+claim: 方針: 各件「[確定]/[推定]/[未確定]＋VA・証拠」。**「確認できず」と「不存在証明」を区別**。
+status: confirmed
+kind: 確定
+targets: 0xBA840C, 0x4CA2A0, 0x68F970, 0x958590, 0xAA3718, 0x9187A0, 0xAA2B10, 0xA46684, 0xA9DD5C, 0xAA2984, 0xBA9508, 0x94A6A4
+evidence: 確定, 未確定
+created: 2026-11-12
+
 # v259_process_havok_residuals13.md — process/Havok 残点第13束（V-251-13）
 
 - 対象: `Oblivion.exe`（Steam v1.2.0416）／出典: `tmp/re/v254_process_havok_residuals12.md` §7-2 の新規残点 5 件

@@ -1,3 +1,12 @@
+id: v47
+title: v47: Oblivion.exe String 型 移植仕様書（Oblivion.exe Steam v1.2.0416）
+claim: 結論**: この型のメソッド集合は上記6つに尽きる。**Append / Compare / operator[] は存在しない**
+status: confirmed
+kind: 確定
+targets: 0x4028D0, 0x402DA0, 0x402E30, 0x402D00, 0x401F20, 0x402D60, 0x401F00, 0xB3B370, 0xFFFF, 0x402D70, 0x4028B0, 0x404000
+evidence: 本文参照
+created: 2026-10-24
+
 # v47: Oblivion.exe String 型 移植仕様書（Oblivion.exe Steam v1.2.0416）
 
 作成日: 2026-10-24 / 解析対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`

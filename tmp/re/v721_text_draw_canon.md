@@ -1,3 +1,12 @@
+id: v721
+title: v721 — メニュー文字描画の正典（TileText 経路）（採番 v721 / 効くチケット: **t#227**・#217/#234）
+claim: [Ghidra:不可] = instances 0。全根拠 capstone＋先行裁定。
+status: confirmed
+kind: 確定
+targets: 0xFD5, 0xFAB, 0xFD4, 0xFD6, 0x576670, 0xFD1, 0x575B40, 0x588BD0, 0xFCA, 0x4028D0, 0xFA6, 0x575610
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-18
+
 # v721 — メニュー文字描画の正典（TileText 経路）（採番 v721 / 効くチケット: **t#227**・#217/#234）
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

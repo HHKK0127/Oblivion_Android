@@ -1,3 +1,12 @@
+id: v493
+title: v493 — gated body＝lazy bit 設定・`StolenGoods` marker・thread-affinity 判定の裁定（V-493-1..3 完遂・旧残点 V-406-3/V-406-4 継続第23弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4D0E74, 0xA38094, 0xA38154, 0x40000, 0xFEFFFFFF
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v493 — gated body＝lazy bit 設定・`StolenGoods` marker・thread-affinity 判定の裁定（V-493-1..3 完遂・旧残点 V-406-3/V-406-4 継続第23弾）
 
 - 採番: **v493**（旧残点群消化・probe prefix **v493_1 の1本 EXIT=0**（初回構文エラー→修正再実行））

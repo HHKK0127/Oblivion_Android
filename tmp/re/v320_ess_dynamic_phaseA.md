@@ -1,3 +1,12 @@
+id: v320
+title: v320_ess_dynamic_phaseA.md — 動的照合 Phase A: 実 .ess サンプルのファイル側解析（L1・日本語報告）
+claim: 判定: **[確定] / [部分確定] / [推定] / [未確定] / [確定負]**。旧結論（v307/v309/v312/v313/v315/v317/v316）は削除せず、矛盾は両論併記＋裁定理由を §6 に記録。仕様と実データの差は**仕様側を直さず「実測差」として記録**。
+status: confirmed
+kind: 確定
+targets: 0xD000, 0x4000, 0x2000, 0x11000, 0x13000, 0x13E, 0x45C4A0, 0x460710, 0x464DEC, 0x464FCF, 0x465044, 0x0001FBB9
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v320_ess_dynamic_phaseA.md — 動的照合 Phase A: 実 .ess サンプルのファイル側解析（L1・日本語報告）
 
 - 作成: 2026-11-07（ai-todo #86 / 動的照合 Phase A・サブエージェント lane）

@@ -1,3 +1,12 @@
+id: v592
+title: v592 — V-588-1/2 + V-587b-1 クローズ: ダイアログ flag の保存元と `0x5BCCB0` の実体（v587 の `0x5BC6B0` 経路の訂正を含む）（ai-todo #166 フォロー）
+claim: 先行: tmp/re/v587_dialog_response_writer_ruling.md／tmp/re/v588_messagemenu_notify_ruling.md（本裁定で一部訂正）
+status: confirmed
+kind: 裁定
+targets: 0x5BCCB0, 0x5BC6B0, 0x5BC8B0, 0x5BCDD0, 0x579C10, 0x4028D0, 0x579CF0, 0x5C9FC0, 0x401F20, 0x441920, 0x578D70, 0x582160
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v592 — V-588-1/2 + V-587b-1 クローズ: ダイアログ flag の保存元と `0x5BCCB0` の実体（v587 の `0x5BC6B0` 経路の訂正を含む）（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v592_1〜v592_3**・3本 全 EXIT=0・冒頭 Test-Path）。

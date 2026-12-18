@@ -1,3 +1,12 @@
+id: v35
+title: V35 — MGEF コード → EXE ハンドラ/ctor 対応表 (Oblivion.exe v1.2.0416 / Oblivion.esm)
+claim: 逆方向の差分 (EXE 側にのみ存在する code = **16 件**): BA01, BA02, BA03, BA04, BA05, BA06, BA07, BA08, BA09, BA10, BW09, BW10, DISE, DUMY, RSWD, Z020 **【確定 (V39, 2026-10-24)】正体
+status: confirmed
+kind: 確定
+targets: 0x413A90, 0x413B72, 0x417551, 0x0015, 0x00413ABE, 0x00413AEF, 0x00413B72, 0x40000, 0x413ABE, 0x413AEF, 0x413AFA, 0x413B39
+evidence: 確定
+created: 2026-10-24
+
 # V35 — MGEF コード → EXE ハンドラ/ctor 対応表 (Oblivion.exe v1.2.0416 / Oblivion.esm)
 
 > 作成日: 2026-10-24 / 手法: struct 自前 PE 解析 + Capstone 5.0.7 + ESM レベル走査 (zlib 展開)

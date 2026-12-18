@@ -1,3 +1,12 @@
+id: v467
+title: v467 — id `0x4C` float consumer（class form 系）と top-band signature の裁定（V-467-1..3 完遂・旧残点 V-406-3 継続第4弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x400, 0x6ECC80, 0x420c60, 0x627000, 0x634000, 0x635000, 0x636000, 0x63A000, 0x649000, 0x460000, 0x460BC0, 0x4B7000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v467 — id `0x4C` float consumer（class form 系）と top-band signature の裁定（V-467-1..3 完遂・旧残点 V-406-3 継続第4弾）
 
 - 採番: **v467**（旧残点群消化・probe prefix **v467_1 の1本 EXIT=0**）

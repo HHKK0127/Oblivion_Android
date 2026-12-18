@@ -1,3 +1,12 @@
+id: v790
+title: v790 — trait 消費の 2 経路（C++ 即値読み vs XML 名前解決）総ざらい
+claim: 参考（文書が dead と明記、本 repo の裁定は無し）: clickedfunc/linecount/repeathorizontal/repeatvertical/returnvalue（UESP :591-603 "never actually used"）。
+status: confirmed
+kind: 確定
+targets: 0xFEF, 0x58A0A0, 0x58B220, 0x58C381, 0x58ABC6, 0x58BEE0, 0x58C595, 0xFD5, 0x588BD0, 0x589EB0, 0x58B262, 0x58C33E
+evidence: 部分確定
+created: 2026-12-09
+
 # v790 — trait 消費の 2 経路（C++ 即値読み vs XML 名前解決）総ざらい
 
 - 目的: 「即値 census で reader 0」と判定した trait を列挙し、**XML の名前解決経路**（`trait="name"`）での消費を実測する。即値 census の 0 は (a) C++ 即値読みの否定にすぎず、(b) XML 名前解決 consumer を見落とす（v789 パターン 9 の一般化）。

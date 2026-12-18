@@ -1,3 +1,12 @@
+id: v900
+title: 長時間ランブック: book パイロット完遂と評価器の配線判断
+claim: book reader のページ分割を原作準拠にし、XML 評価器を live 配線できるかを実測で判定する。
+status: confirmed
+kind: 確定
+targets: 0xC7B33, 0x1200, 0x8209A, 0x38B2F, 0xFEF, 0x5772A0, 0x577c10, 0x578538, 0x57d7a0, 0x592390, 0x5928E5, 0x5928FE
+evidence: 本文参照
+created: 2026-12-13
+
 # 長時間ランブック: book パイロット完遂と評価器の配線判断
 
 宛先: このファイル（`tmp/re/v900_longrun_book_pilot.md`）。実行前に作成済み。

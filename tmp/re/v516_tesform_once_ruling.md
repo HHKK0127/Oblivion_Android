@@ -1,3 +1,12 @@
+id: v516
+title: v516 — `FUN_0041FA30`＝extra type10 getter・`TESForm` vtable 確定・`FUN_004D6DF0`＝once 委譲 wrapper の裁定（V-516-1..3 完遂・旧残点 V-406-3 継続第46弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb333f4, 0x0060D0A0, 0xA3BE3C, 0x0046B800, 0x0046B870, 0x0046C2E0, 0x0046C620
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v516 — `FUN_0041FA30`＝extra type10 getter・`TESForm` vtable 確定・`FUN_004D6DF0`＝once 委譲 wrapper の裁定（V-516-1..3 完遂・旧残点 V-406-3 継続第46弾）
 
 - 採番: **v516**（旧残点群消化・probe prefix **v516_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v709
+title: v709 — 保存名 `[0xB39440]`（#20）と race=0 ガード（#16）
+claim: 判定語彙: [確定(命令)] / [確定(コード)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0xB39440, 0xFDE, 0x5222D0, 0x5CCAE2, 0x4055E0, 0x419A70, 0x5C29E6, 0x5C2AC0, 0x5C91E0, 0x5CBC60, 0x9F7B3B, 0x5C30FD
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-12-07
+
 # v709 — 保存名 `[0xB39440]`（#20）と race=0 ガード（#16）
 
 - 対象チケット: **#20**（V-653-1 本体・Panel chargen の「変更なし」判定）・**#16**（chargen::commit の race 適用ガード）。

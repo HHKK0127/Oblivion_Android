@@ -1,3 +1,12 @@
+id: v126
+title: V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定
+claim: V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定
+status: confirmed
+kind: 確定
+targets: 0x98787C, 0x981C6B, 0x98769C, 0xC03168, 0x1000, 0xAA3E84, 0xBABC18, 0x318, 0xBAF2ED, 0x815CFDB0, 0x981FB4, 0x982897
+evidence: 確定
+created: 2026-10-26
+
 # V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定
 
 - 作成日: 2026-10-26 / 手法: capstone 5.0.7（skipdata=True / md.detail=True）による線形逆アス + 自作 CFG（BFS 到達性）+ chain-XOR / XTEA の手動複号

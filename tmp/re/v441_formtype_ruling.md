@@ -1,3 +1,12 @@
+id: v441
+title: v441 — FormType の直接証拠・flag B consumer chain・docs 欠落下限確定の裁定（V-441-1..3 完遂・派生残点第33弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4fb357, 0x4fafdb, 0x200, 0x4FB160, 0x4FB1A1, 0x56A464, 0x56ADAC, 0xb0a54d, 0x40A29D
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v441 — FormType の直接証拠・flag B consumer chain・docs 欠落下限確定の裁定（V-441-1..3 完遂・派生残点第33弾）
 
 - 採番: **v441**（派生残点群・probe prefix **v441_1..v441_3 の3本全 EXIT=0**）

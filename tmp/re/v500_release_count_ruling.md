@@ -1,3 +1,12 @@
+id: v500
+title: v500 — release の count デクリメント・key stack 引数確定・RTDynamicCast 経路・writer 絞り込み否定側の裁定（V-500-1..3 完遂・旧残点 V-406-3 継続第30弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x401020, 0x496df0, 0x1000000, 0xB33B00, 0xa2f830, 0x496faa, 0x401040, 0x496EA0, 0x496EDC, 0x496F50, 0x496F95, 0x496d50
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v500 — release の count デクリメント・key stack 引数確定・RTDynamicCast 経路・writer 絞り込み否定側の裁定（V-500-1..3 完遂・旧残点 V-406-3 継続第30弾）
 
 - 採番: **v500**（旧残点群消化・probe prefix **v500_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v249
+title: v249_process_havok_residuals10.md — process/Havok 残点第10束（V-247-10）
+claim: 方針: 各件を独立に「解明 / 部分解明 / 未解明」で裁定し、**「確認できず（探索したが見つからない）」と「不存在証明（全数走査で 0 件＝構造上あり得ない）」を区別**して書く。外部資料は Havok 5.1.0r1 SDK 公開ソース（sigmaco/havok-v5.1.0r1-b2007.09.19）を一次
+status: confirmed
+kind: 確定
+targets: 0x943070, 0x943210, 0xB30598, 0x68F970, 0xBA94BC, 0x94A5F0, 0xAA2BD0, 0xAA2BD8, 0xAA2BE0, 0x10c0c010, 0x57e0e057, 0x70616E73
+evidence: 本文参照
+created: 2026-11-12
+
 # v249_process_havok_residuals10.md — process/Havok 残点第10束（V-247-10）
 
 - 対象: `tmp/re/v247_process_havok_residuals9.md` §6-2 の新規残点 5 件

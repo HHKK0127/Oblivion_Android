@@ -1,3 +1,12 @@
+id: v522
+title: v522 — registry hash＝modulo・compare＝equality・`FUN_00416000`＝TESForm cast の裁定（V-522-1..3 完遂・旧残点 V-406-3 継続第52弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB03534, 0xB02F9C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v522 — registry hash＝modulo・compare＝equality・`FUN_00416000`＝TESForm cast の裁定（V-522-1..3 完遂・旧残点 V-406-3 継続第52弾）
 
 - 採番: **v522**（旧残点群消化・probe prefix **v522_1 の1本 EXIT=0**）

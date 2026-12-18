@@ -1,3 +1,12 @@
+id: v679
+title: v679 裁定書 — 折返しの分割規則（wrapwidth 0xFD4 / #218）
+claim: 依頼: R6b（採番 v679）。前裁定 tmp/re/v667_wrap_break_rule.md（幅 425 の確定、折返し境界 = params+8）。
+status: confirmed
+kind: 裁定
+targets: 0x575B84, 0x7fffffff, 0xFD4, 0xFD6, 0x57613f, 0xFD5, 0x575B89, 0x57625E, 0x57628a, 0x576019, 0x576176, 0x57617a
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-04
+
 # v679 裁定書 — 折返しの分割規則（wrapwidth 0xFD4 / #218）
 
 - 依頼: R6b（採番 v679）。前裁定 `tmp/re/v667_wrap_break_rule.md`（幅 425 の確定、折返し境界 = `params+8`）。

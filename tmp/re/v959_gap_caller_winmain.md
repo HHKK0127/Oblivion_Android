@@ -1,3 +1,14 @@
+id: v959
+title: v959_gap_caller_winmain.md — 依頼2: FUN_0040c350 唯一呼出し元 0x40F580（無名 gap）の特定（v93-bundle 2026-11-05）
+claim: 判定: [確定] — gap 関数 = WinMain（0x40DF80..0x40F640）。直接 caller = WinMainCRTStartup@0x98769C（0x98780E）。到達時期 = プロセス終了時（メッセージループ退出後の shutdown 経路）に 1 回。**
+status: confirmed
+kind: 確定
+targets: 0x40DF80, 0x98769C, 0x40C350, 0x40F580, 0x40F640, 0x98780E, 0x40DF74, 0x40F488, 0x40F61D, 0x40F637, 0x6a8, 0x981C6B
+evidence: 確定
+alias_of: v281
+id_prev: v281
+created: 2026-11-05
+
 # v959_gap_caller_winmain.md — 依頼2: FUN_0040c350 唯一呼出し元 0x40F580（無名 gap）の特定（v93-bundle 2026-11-05）
 
 - 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼2 [優先度 b]（出典 v81 §7-4）

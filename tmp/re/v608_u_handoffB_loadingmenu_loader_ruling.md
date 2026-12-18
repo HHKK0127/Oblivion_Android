@@ -1,3 +1,12 @@
+id: v608
+title: v608 — 依頼 B 裁定: LoadingMenu のロード対象リスト構築元（V-597-2）と時間単位（V-597-1）＝**ロード対象＝`[0xB33A98]+0x9C` のレコード連結リストから formType フィルタ＋乱択／時間単位は ms／user1 接頭辞は `Textures\Menus\Load
+claim: 判定: [確定(命令)] / [確定負] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xB33A98, 0x4F96F0, 0xA2FC70, 0xA498F8, 0xB14160, 0xFAE, 0x5AD86E, 0x43534544, 0x5AD780, 0x5AD980, 0x5ADA1E, 0x65C620
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v608 — 依頼 B 裁定: LoadingMenu のロード対象リスト構築元（V-597-2）と時間単位（V-597-1）＝**ロード対象＝`[0xB33A98]+0x9C` のレコード連結リストから formType フィルタ＋乱択／時間単位は ms／user1 接頭辞は `Textures\Menus\Loading\`（v597 記述の [確定負] 訂正）**
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u22_1/u23_1/u23_2**・全 EXIT=0・冒頭 Test-Path）＋ `docs/Oblivion_decompiled.c`（`FUN_005ad440` @L…/`FUN_005ad780`/`FUN_005adcf0`/`FUN_0065c620`/`FUN_004f96f0`）。

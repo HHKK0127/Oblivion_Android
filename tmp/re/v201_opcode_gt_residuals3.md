@@ -1,3 +1,12 @@
+id: v201
+title: v201_opcode_gt_residuals3.md — opcode/GT 残点 第6束（V188）
+claim: 1. %変数レコード +0x10（'f'/'s' 判定 byte）の初回書手（登録帯 GetPrivateProfileString L134586 帯に縮小済み）
+status: confirmed
+kind: 確定
+targets: 0x104, 0x4FFB0C, 0x400000, 0x4028d0, 0x416854, 0x41D46D, 0x4FFB0F, 0xFFDFFFFF, 0x0015, 0x10E3, 0x410, 0x4133C0
+evidence: 確定
+created: 2026-10-29
+
 # v201_opcode_gt_residuals3.md — opcode/GT 残点 第6束（V188）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 188 (V188・再試行)

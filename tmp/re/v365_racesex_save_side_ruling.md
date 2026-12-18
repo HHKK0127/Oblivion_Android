@@ -1,3 +1,12 @@
+id: v365
+title: v365 — RaceSexMenu で選択した種族/性別のエンジン側保存先の裁定（#134）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x602A70, 0x66A400, 0xB333C4, 0xB33D80, 0xa73a0c, 0x104, 0x318, 0x5C2F20, 0x5F5320, 0x134, 0x5F94B0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-14
+
 # v365 — RaceSexMenu で選択した種族/性別のエンジン側保存先の裁定（#134）
 
 - 採番: **v365**（#134 専用、probe prefix v365_1..v365_10）

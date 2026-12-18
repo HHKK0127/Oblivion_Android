@@ -1,3 +1,12 @@
+id: v452
+title: v452 — docs 欠落 fn 機械化 census と subobject 名の裁定（V-452-1..3 完遂・旧残点群移行第6弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x200, 0x40DF80, 0x523F40, 0x407AE0, 0x40C180, 0x40D4D0, 0x66AD40, 0xAB0, 0x220, 0x260, 0x280, 0x2B0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v452 — docs 欠落 fn 機械化 census と subobject 名の裁定（V-452-1..3 完遂・旧残点群移行第6弾）
 
 - 採番: **v452**（旧残点群移行・probe prefix **v452_1..v452_2 の2本全 EXIT=0**）

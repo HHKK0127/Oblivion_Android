@@ -1,3 +1,14 @@
+id: v961
+title: v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v62 残件4点（2026-11-04）
+claim: 判定: 4点とも [確定]**
+status: confirmed
+kind: 確定
+targets: 0x588, 0x154, 0x58A, 0xB333C4, 0x150, 0x4FDE30, 0x589, 0x104, 0x162, 0x16C, 0x66C580, 0xB0A1A8
+evidence: 確定
+alias_of: v283
+id_prev: v283
+created: 2026-11-04
+
 # v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v62 残件4点（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼1 [優先度 P1]（出典 `tmp/re/v62_v59_residuals.md` §6 残点）

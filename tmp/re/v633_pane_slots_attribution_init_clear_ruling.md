@@ -1,3 +1,12 @@
+id: v633
+title: v633 — pane slot 配列・item 帰属の確定（入れ子なし）・Init の `+0x94` クリア・名前→id 固定
+claim: 判定: [確定(命令)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x864, 0x5C4E40, 0x5C93F0, 0x5CBB21, 0x5CBB2F, 0x5CBB47, 0x5CBB70, 0x8F0, 0x1F4, 0x58847A, 0x5C0440, 0x5C3BE0
+evidence: 確定(命令), 部分確定
+created: 2026-11-22
+
 # v633 — pane slot 配列・item 帰属の確定（入れ子なし）・Init の `+0x94` クリア・名前→id 固定
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

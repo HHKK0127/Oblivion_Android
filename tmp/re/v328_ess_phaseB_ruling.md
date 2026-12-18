@@ -1,3 +1,12 @@
+id: v328
+title: v328_ess_phaseB_ruling.md — v320 Phase B 12 件（P1-P12）EXE 静的裁定（L1・日本語報告）
+claim: 判定: **[確定] / [部分確定] / [推定] / [未確定] / [確定負]**。旧結論は削除せず訂正節（§5）で併記。
+status: confirmed
+kind: 裁定
+targets: 0xB333A0, 0x461680, 0x8000000, 0x45DE08, 0x461CBC, 0x4662F0, 0x8C0, 0xB33A98, 0xFF000800, 0x2000000, 0x400, 0x4000000
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-08
+
 # v328_ess_phaseB_ruling.md — v320 Phase B 12 件（P1-P12）EXE 静的裁定（L1・日本語報告）
 
 - 作成: 2026-11-08（ai-todo #92 / 次束P・サブエージェント lane。親が統合）

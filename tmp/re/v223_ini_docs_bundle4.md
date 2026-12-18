@@ -1,3 +1,12 @@
+id: v223
+title: V223: INI/文書整備束第4 — wrapper 経由ノード全数化・GECK 消費者不在裁定・Controls 判断材料・crosscheck2 正規化方針・0xB08164 name* 注記
+claim: 解明（環境内不在裁定）**。「エンジン以外の消費者なし」を現環境の全バイナリについて確定。GECK 入手時の追加検証のみ残点（項6）。
+status: confirmed
+kind: 裁定
+targets: 0xB08164, 0xB07BF0, 0xB08138, 0xB0815C, 0xB07CFC, 0xB08160, 0xB08190, 0x4040E0, 0xB08158, 0x00000000, 0x3F000000, 0x65C620
+evidence: 本文参照
+created: 2026-11-01
+
 # V223: INI/文書整備束第4 — wrapper 経由ノード全数化・GECK 消費者不在裁定・Controls 判断材料・crosscheck2 正規化方針・0xB08164 name* 注記
 
 - 日付: 2026-11-01 / 対象: `Oblivion.exe` v1.2.0416 Steam（7,898,624 B, `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`）

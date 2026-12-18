@@ -1,3 +1,12 @@
+id: v411
+title: v411 — V-410-1【高】: `FUN_005222D0` の identity と attr/skill ボーナス計算の完全裁定（派生残点第3弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xA31E2C, 0xB362E4, 0x200, 0x41BAE0, 0xA2FAA0, 0xA2FC80, 0xA492B0, 0xB362EC, 0x170, 0x9E3C20, 0x9E3C50, 0xA1C1E0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v411 — V-410-1【高】: `FUN_005222D0` の identity と attr/skill ボーナス計算の完全裁定（派生残点第3弾）
 
 - 採番: **v411**（派生残点群・probe prefix **v411_1..v411_3 の3本全 EXIT=0**）

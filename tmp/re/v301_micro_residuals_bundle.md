@@ -1,3 +1,12 @@
+id: v301
+title: v301_micro_residuals_bundle.md — serial 284（残留微細束・3件）
+claim: 判定サマリ: **件1=確定（書手実証＋slot0 負確定）/ 件2=確定（文言＋sink）/ 件3=確定（fstart 誤検出の訂正）**
+status: confirmed
+kind: 確定
+targets: 0x4941A0, 0xB39578, 0x463700, 0x463913, 0x4A7A60, 0xB39554, 0x3b8, 0x419A70, 0x463922, 0x4944BC, 0x4944F0, 0x9811E2
+evidence: 確定
+created: 2026-11-05
+
 # v301_micro_residuals_bundle.md — serial 284（残留微細束・3件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施

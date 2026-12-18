@@ -1,3 +1,12 @@
+id: v735
+title: v735 — A-8 訂正（`0xFAB`=depth）・`+0x54/+0x58/+0x5c` 三欄・locus 鎖・B-1d base
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xFAB, 0xFD5, 0x589390, 0xa68fd0, 0x4028d0, 0x5763CA, 0x576670, 0x57E7C0, 0x588D90, 0x588bd0, 0xFA6, 0xb06c4c
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-09
+
 # v735 — A-8 訂正（`0xFAB`=depth）・`+0x54/+0x58/+0x5c` 三欄・locus 鎖・B-1d base
 
 - 対象: `FUN_00592390`（TileText render/update）、`0x576670`（layout）、`0x575B40`（分割/窓）、`0x588D90`（depth 累積）、`0x589390`（祖先鎖末端）。

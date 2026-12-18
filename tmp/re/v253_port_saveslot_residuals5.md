@@ -1,3 +1,12 @@
+id: v253
+title: v253_port_saveslot_residuals5.md — 移植セーブ経路残点第5束（R-1..R-3 裁定＋v248 訂正ドラフト2件）
+claim: 判定: 【解明】slot5 = 「マップノード割当フック（AllocateNode）」、slot6 = 「マップノード回収フック（DeallocateNode）」。
+status: confirmed
+kind: 裁定
+targets: 0x310, 0x30C, 0xFA5, 0xFAB, 0x5024A4, 0x4F0F60, 0x502435, 0xA69768, 0xA69778, 0xfa2, 0x44D810, 0x44D880
+evidence: 確定, 未確定
+created: 2026-11-03
+
 # v253_port_saveslot_residuals5.md — 移植セーブ経路残点第5束（R-1..R-3 裁定＋v248 訂正ドラフト2件）
 
 - 作成: 2026-11-03 / TODO serial 246（V246・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

@@ -1,3 +1,12 @@
+id: v378
+title: v378 — `[this+0x44]` state 2/5 の意味と `0x6C9BA0`（Activate 系）の裁定（#150 残点・V-377-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C9C2A, 0x6C9BA0, 0x6C9C64, 0x471A7B, 0x6C4480, 0x6C9C23, 0x6C9CB0, 0xA7DEB4, 0x6C6110, 0x6C6ED0, 0x6C9BA3, 0x6C9C08
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v378 — `[this+0x44]` state 2/5 の意味と `0x6C9BA0`（Activate 系）の裁定（#150 残点・V-377-1）
 
 - 採番: **v378**（#150 残点 V-377-1 消化、probe prefix v378_1）

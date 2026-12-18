@@ -1,3 +1,12 @@
+id: v303
+title: REF change state `.ess` assessment
+claim: REF change state `.ess` assessment
+status: confirmed
+kind: 記録
+targets: none
+evidence: 本文参照
+created: 2026-11-06
+
 # REF change state `.ess` assessment
 
 Date: 2026-11-06

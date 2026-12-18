@@ -1,3 +1,12 @@
+id: v3
+title: V3 報告 — 0x400-low 残存監査 (Oblivion.exe v1.2.0416)
+claim: 実命令を読んだ結果 **すべて誤検出（ドキュメント側が正しい）** と判定された。
+status: confirmed
+kind: 確定
+targets: 0x400, 0x693FE0, 0x401B00, 0x354, 0x401B20, 0x4AE900, 0x597540, 0x695000, 0x697280, 0x8B9500, 0x8B97A0, 0x1000
+evidence: 部分確定
+created: 2026-10-23
+
 # V3 報告 — 0x400-low 残存監査 (Oblivion.exe v1.2.0416)
 
 > 作成日: 2026-10-23

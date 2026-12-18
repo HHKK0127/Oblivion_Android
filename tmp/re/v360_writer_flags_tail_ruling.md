@@ -1,3 +1,12 @@
+id: v360
+title: V360: save ライタの flags ゲート不在と entry tail ワードの同定 — #139（V-356-1 / V-356-2 / V-356-4）
+claim: → **[0xB33B00] = 現行 SaveGame/stream オブジェクトのグローバルポインタ** [確定]（route A の store→deref 連鎖はこの同一性で成立）。
+status: confirmed
+kind: 裁定
+targets: 0xB33B00, 0x46667E, 0x465130, 0x465303, 0x46570C, 0xB333C4, 0x452C90, 0x4535A0, 0x460BC0, 0x465C94, 0xA3AAD4, 0x453500
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-13
+
 # V360: save ライタの flags ゲート不在と entry tail ワードの同定 — #139（V-356-1 / V-356-2 / V-356-4）
 
 - 日付: 2026-11-13 / タスク: ai-todo **#139**【v356 残点束】①探索失敗 entry の最終ファイル残存（ライタ flags ゲート照合）②45BB00 の7件目 caller 0x46667E の可変長読取のデータ意味 ③`[entry+4]` ワードの正式名

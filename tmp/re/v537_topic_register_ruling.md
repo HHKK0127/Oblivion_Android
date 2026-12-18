@@ -1,3 +1,12 @@
+id: v537
+title: v537 — topic リスト登録/削除の call site 決着（**`FUN_00447530`＝「DataHandler+0x7c への push ラッパ」で唯一の登録元＝`FUN_0052FE90`（TESTopic 組立最終段）**・削除は `FUN_00597340` の 1 箇所）・formID ハッ
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB0613C, 0xB06140, 0xB111B8, 0xb33a98, 0x2008D, 0xA3BC94, 0xB110F4, 0x447530, 0x44C4D0, 0x44CCC0, 0x52ED10, 0x52ED50
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v537 — topic リスト登録/削除の call site 決着（**`FUN_00447530`＝「DataHandler+0x7c への push ラッパ」で唯一の登録元＝`FUN_0052FE90`（TESTopic 組立最終段）**・削除は `FUN_00597340` の 1 箇所）・formID ハッシュのポリシー object 確定（**静的 `0xB0613C`＝vtable `0xA3BC94`、hash=`id % [0xB06140](=0x2008D)`、compare=`==`**）・TESTopic `+0x28` の {arr,count} 操作関数確定（`FUN_00446C50` 要素設定/`FUN_00452910` リサイズ）（V-537-1..3 完遂・旧残点 V-406-3 継続第67弾）
 
 - 採番: **v537**（旧残点群消化・probe prefix **v537_1..4 全4本 EXIT=0**）

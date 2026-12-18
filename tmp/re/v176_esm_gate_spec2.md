@@ -1,3 +1,12 @@
+id: v176
+title: V176: ESM 解禁時仕様の残点確定 N1–N9（v164 §7 の精緻化・分析専任）
+claim: ロードハンドラ FUN_0056A7B0（decompiled:270214）: tag 判定（"CTDA"=0x41445443 / "CTDT"=0x54445443）→ malloc(0x18)（FUN_00401f00）→ **FUN_0056AE00 で 0x18 ゼロ + 既定条件（+8=0x4C=GetD
+status: confirmed
+kind: 確定
+targets: 0x0011, 0x001D, 0x110C, 0x1114, 0x1133, 0x254, 0x450E0A, 0x001C, 0x10BF, 0x10DE, 0x1127, 0x0015
+evidence: 確定
+created: 2026-10-28
+
 # V176: ESM 解禁時仕様の残点確定 N1–N9（v164 §7 の精緻化・分析専任）
 
 作成: 2026-10-28（opencode / 分析専任サブエージェント、TODO serial 163 / V163・低）

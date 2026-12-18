@@ -1,3 +1,12 @@
+id: v279
+title: V279: barter 数式台帳訂正ドラフト＋独立追試（serial 272・中）
+claim: 手法: 前走中間物再利用（v279_disasm_out.txt/v279_disasm2_out.txt）＋本セッション新規再実測（%TEMP%\opencode\v279_probe5.py→v279_probe5_out.txt、v279_probe6.py→v279_probe6_out.txt）。第二訳者とし
+status: confirmed
+kind: 確定
+targets: 0x484370, 0x547B90, 0x224, 0xB37388, 0xB37390, 0x4842F0, 0x5481C0, 0x548240, 0x5E1500, 0x9828C0, 0xB37590, 0xB375A8
+evidence: 部分確定
+created: 2026-11-04
+
 # V279: barter 数式台帳訂正ドラフト＋独立追試（serial 272・中）
 
 - 日付: 2026-11-04

@@ -1,3 +1,12 @@
+id: v502
+title: v502 — bit24 対象＝TESObjectREFR cast 確定・`FUN_004211E0` write 否定側・set path の裁定（V-502-1..3 完遂・旧残点 V-406-3 継続第32弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB03054, 0xB02F9C, 0x00AA3E80, 0x42129e, 0xa35010, 0xb33b00, 0xb34d90, 0x421240, 0x421245, 0x42124A, 0x421250, 0x421268
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v502 — bit24 対象＝TESObjectREFR cast 確定・`FUN_004211E0` write 否定側・set path の裁定（V-502-1..3 完遂・旧残点 V-406-3 継続第32弾）
 
 - 採番: **v502**（旧残点群消化・probe prefix **v502_1 の1本 EXIT=0**）

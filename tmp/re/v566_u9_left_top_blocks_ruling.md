@@ -1,3 +1,12 @@
+id: v566
+title: v566 — U9 裁定書: 左上ブロック群の描画源特定（ai-todo #156）
+claim: → **矩形＋輪郭を描くのは必ず ui/ の ->render() 経由** [確定]。
+status: confirmed
+kind: 裁定
+targets: none
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-19
+
 # v566 — U9 裁定書: 左上ブロック群の描画源特定（ai-todo #156）
 
 > 本ファイルは v566 の 2 種の下書きを統合した正本（`row542`・`note542` は本ファイルを参照）。

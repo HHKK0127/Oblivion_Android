@@ -1,3 +1,12 @@
+id: v616
+title: v616 — v615 の自己訂正: `0x5CDEF0` は user0 を「読む」（書かない）・`0x5790E0` の引数順訂正・V-615-1 は float で決着
+claim: 判定: [確定(命令)] / [確定(命令)（negative）]
+status: confirmed
+kind: 裁定
+targets: 0x5790E0, 0x5CDEF0, 0xFAE, 0x3E9, 0x4028D0, 0x588BD0, 0x5C3440, 0x579172, 0x5C3110, 0x42BB90, 0x578F60, 0x579145
+evidence: 確定(命令)
+created: 2026-11-21
+
 # v616 — v615 の自己訂正: `0x5CDEF0` は user0 を「読む」（書かない）・`0x5790E0` の引数順訂正・V-615-1 は float で決着
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

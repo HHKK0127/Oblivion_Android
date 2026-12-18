@@ -1,3 +1,12 @@
+id: v696
+title: v696 — コミット経路 `FUN_005C28F0` の書き込み全列挙（#211 / #234）
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定]。全アドレスは 0xXXXXXX [capstone]。
+status: confirmed
+kind: 確定
+targets: 0x184, 0x1DC, 0x5C28F0, 0x170, 0xB37D00, 0x104, 0x5C2ABC, 0xB3B5D8, 0x5C29F1, 0x5C2A01, 0xb333c4, 0x5C2959
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-07
+
 # v696 — コミット経路 `FUN_005C28F0` の書き込み全列挙（#211 / #234）
 
 - 対象チケット: **#211**（外見適用）・**#234**（Done 経路）。`Done` で player に何が書かれるか。

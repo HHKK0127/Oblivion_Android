@@ -1,3 +1,12 @@
+id: v307
+title: v307 — .ess ヘッダ経路 残点10件の静的解析棚卸し（V287 / ai-todo #68 帯）
+claim: 方法注（先頭規則の実測調整）**: 契約の「直前≥4 バイト CC ラン」は実バイナリで 1 件破れを確認 — **FUN_00464AB0 の CC ランは 3**（v305 が "CCラン3" と記録済み）。本束では minrun=3 で統一し、CC ラン 2 の 0x45F2E0 は規則外のため**直接 disa
+status: confirmed
+kind: 確定
+targets: 0xD000, 0xA853D0, 0xA3636C, 0x45DD83, 0x9832E6, 0xB02F9C, 0x148, 0x20000, 0x40000, 0x45D919, 0xA2F920, 0xA853D8
+evidence: 確定
+created: 2026-11-06
+
 # v307 — .ess ヘッダ経路 残点10件の静的解析棚卸し（V287 / ai-todo #68 帯）
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000、7,898,624 B）

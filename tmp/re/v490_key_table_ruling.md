@@ -1,3 +1,12 @@
+id: v490
+title: v490 — key 台帳 122/122 完成（v489 訂正）・notify 先 `FUN_0046ABF0`・bit5 grep 部分の裁定（V-490-1..3 完遂・旧残点 V-406-3 継続第20弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x200000, 0x4E20, 0xB370C8, 0x46ABF0, 0xA46C44, 0xB37300, 0xB37668, 0xB37BC8, 0xB37C88, 0xB37160, 0xB37620, 0xB37C48
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v490 — key 台帳 122/122 完成（v489 訂正）・notify 先 `FUN_0046ABF0`・bit5 grep 部分の裁定（V-490-1..3 完遂・旧残点 V-406-3 継続第20弾）
 
 - 採番: **v490**（旧残点群消化・probe prefix **v490_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v644
+title: v644 — radare2(rizin) 移行と V-643-1 / id 98 の byte レベル再走
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xfa8, 0x5CC200, 0x5CCB0E, 0x5CC2C7, 0x5CC807, 0x5CC92B, 0x5CCA77, 0x5CD986, 0x5CDEF0, 0x5c4480, 0x5c4630, 0x5c4800
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v644 — radare2(rizin) 移行と V-643-1 / id 98 の byte レベル再走
 
 - **日付**: 2026-11-23

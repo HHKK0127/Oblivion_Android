@@ -1,3 +1,12 @@
+id: v511
+title: v511 — `FUN_0046C300`＝set/replace fn・IAT＝KERNEL32（`GetLastError`/`TlsGetValue`）・globals＝`-1` の裁定（V-511-1..3 完遂・旧残点 V-406-3 継続第41弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xFFFFFFFF, 0xB310AC, 0xB310B0, 0xA28150, 0xA281EC, 0x12C, 0x700304, 0xA281
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v511 — `FUN_0046C300`＝set/replace fn・IAT＝KERNEL32（`GetLastError`/`TlsGetValue`）・globals＝`-1` の裁定（V-511-1..3 完遂・旧残点 V-406-3 継続第41弾）
 
 - 採番: **v511**（旧残点群消化・probe prefix **v511_1 の1本 EXIT=0**）

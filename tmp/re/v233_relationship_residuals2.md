@@ -1,3 +1,12 @@
+id: v233
+title: v233_relationship_residuals2.md — 設定・関係性残点第2束（7件）の照合結果
+claim: 結論早見: 項目1 **材料本体として解明（2,304 全数抽出・kEntries 40/41 同名同型一致）** / 項目2 **解明（41/41 fourcc 正式名一致・語義差3群を確定）** / 項目3 **解明（3 乖離で機構不整合を実証）** / 項目4 **解明（grep 全数で非接続実証）** / 項目
+status: confirmed
+kind: 確定
+targets: 0x108, 0x4A8CF0, 0x4A8D20, 0x419A70, 0x4A8E40, 0x4A8E50, 0xA28010, 0xA4059C, 0xB06704, 0x158, 0x164, 0x400000
+evidence: 本文参照
+created: 2026-11-01
+
 # v233_relationship_residuals2.md — 設定・関係性残点第2束（7件）の照合結果
 
 - 作成: 2026-11-01 / 担当: TODO serial 226（V226・中）「設定・関係性残点第2束」

@@ -1,3 +1,13 @@
+id: v075a
+title: v075a Findings — Oblivion.exe (v1.2.0416 Steam) RE 台帳
+claim: カテゴリ分類は CS_OP_MEM 判定 + disp32 尾判定 + 基底レジスタ（esp/ebp 有無）で A/B を分離、即時・絶対アドレスを C、call/jmp の演算子種別を D として集計。
+status: confirmed
+kind: 確定
+targets: 0x284, 0x288, 0x6744B0, 0x134, 0x67B300, 0x6744B1, 0x67B320, 0x668440, 0x0099, 0x009F, 0x1026, 0x105E
+evidence: 本文参照
+part: a
+created: 2026-12-18
+
 # v075a Findings — Oblivion.exe (v1.2.0416 Steam) RE 台帳
 
 Harness self-test: **PASS** — `ctx.rd(0x504050,8) = 51 8b 4c 24 18 8b 54 24`（期待値 `518b4c24188b5424` と一致）。

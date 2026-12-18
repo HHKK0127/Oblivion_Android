@@ -1,3 +1,12 @@
+id: v58
+title: V58: Script VM MISS ハンドラ台帳（§67）生成スクリプト／選択規則の復元調査
+claim: 2. **生成スクリプト本体は未復元**（判定 c の要素）。%TEMP%\opencode\ から 10/21〜10/22 分が失われ、.opencode\messages|parts は各セッション最終メッセージのみ残存、Copilot session.db は会話を保持しない DB 構成のため。ただし**選択規則
+status: confirmed
+kind: 確定
+targets: 0x0016, 0xB0AF48, 0x001E, 0x4FAE80, 0x5045E0, 0x977C50, 0x0015, 0x0017, 0x0018, 0x0019, 0x4FAA80, 0x5045A0
+evidence: 本文参照
+created: 2026-10-24
+
 # V58: Script VM MISS ハンドラ台帳（§67）生成スクリプト／選択規則の復元調査
 
 - 作成日: 2026-10-24

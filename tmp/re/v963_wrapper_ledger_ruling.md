@@ -1,3 +1,14 @@
+id: v963
+title: v491 — notify wrapper・GameSetting 台帳ファイル・`FUN_004CBA80` callsites の裁定（V-491-1..3 完遂・旧残点 V-406-3 継続第21弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x46a9e0, 0x4D65D0, 0xB33AAC, 0xB35EB8, 0xFFFF
+evidence: 確定, 部分確定, 未確定
+alias_of: v491
+id_prev: v491
+created: 2026-11-17
+
 # v491 — notify wrapper・GameSetting 台帳ファイル・`FUN_004CBA80` callsites の裁定（V-491-1..3 完遂・旧残点 V-406-3 継続第21弾）
 
 - 採番: **v491**（旧残点群消化・probe prefix **v491_1 の1本 EXIT=0**）

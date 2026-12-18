@@ -1,3 +1,12 @@
+id: v257
+title: v257_opcode_gt_names13.md — opcode/GT 殘点 第13束（7件）
+claim: ⇒ **裁定: case 0x03 の EDID 別経路は「GMST レコードを TESForm として生成せず、static GameSettingCollection（0xB35468・vtable 0xA4049C・RTTI 実デコード済み）の名前マップで既存設定にマージする経路」**。MGEF case の c
+status: confirmed
+kind: 確定
+targets: 0xB35468, 0x164, 0x17C, 0xB05E04, 0x4129C0, 0xB3B33C, 0xB3B350, 0xB3F9A8, 0x3DC, 0xB0614C, 0xFA1, 0xFDE
+evidence: 確定
+created: 2026-11-03
+
 # v257_opcode_gt_names13.md — opcode/GT 殘点 第13束（7件）
 
 - 作成日: 2026-11-03 / 担当: TODO serial 249 (V249・低) spawning / 分析: サブエージェント

@@ -1,3 +1,12 @@
+id: v317
+title: v317_v315_residuals.md — 次束G: v315 §3 新規残点 N1-N9 の EXE 静的検証（L1・日本語報告）
+claim: 突合先（重複調査禁止・既確定踏襲）: tmp/re/v312_phase2_gate_verification.md §1/§2（R1-R9 の既確定と §7 裁定）/ tmp/re/v313_save_ess_boundary_followup.md **§10 追補（v316 統合後の最新状態）** / tmp/r
+status: confirmed
+kind: 確定
+targets: 0x45CC60, 0xb33b00, 0x453A90, 0x461680, 0x459950, 0x45ADC0, 0x461DEC, 0x4DD4B0, 0x185, 0x456FF1, 0x459990, 0x460bc0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v317_v315_residuals.md — 次束G: v315 §3 新規残点 N1-N9 の EXE 静的検証（L1・日本語報告）
 
 - 作成: 2026-11-07（ai-todo #81 / 次束G）

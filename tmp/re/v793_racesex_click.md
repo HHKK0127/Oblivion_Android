@@ -1,3 +1,12 @@
+id: v793
+title: v793 — RaceSexMenu の click id と `me()`
+claim: clicked は**押下中=1 / 非押下=0**（v791/v792: 0x57FC80 SetFloat(0xFE1)=1 / 0x57FC92=0）。→ 押下中は user0 = user3+1、離すと user0 = user3。[確定(XML)]＋[確定(アドレス)]
+status: confirmed
+kind: 確定
+targets: 0x5CC200, 0x5C2730, 0x5C30C0, 0x5C91E0, 0x526F00, 0x5CC8A3, 0x5CC8BA, 0x5CCBF4, 0x60CF60, 0xB38F70, 0x170, 0x400000
+evidence: 確定(XML), 部分確定
+created: 2026-12-09
+
 # v793 — RaceSexMenu の click id と `me()`
 
 - 目的: RaceSexMenu の `[vtable+0xC]`（slot3）の実体を特定し、扱う id を列挙。`me()` の返り値、`race_sex_menu.xml:314` の `user0` 計算の意味（毎フレーム or UP 1 回、`max 0` の役割）、`user3` の意味を断定する。

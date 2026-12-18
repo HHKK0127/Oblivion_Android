@@ -1,3 +1,12 @@
+id: v214
+title: V214 台帳参照訂正レポート（2026-10-31）
+claim: 内容: 旧記載 tools/adb.execurrent は実体なし（誤記）。正 = C:\Users\hiroki.kogarumai\AppData\Local\Android\Sdk\platform-tools\adb(.exe)。元文言「...Sdk\platform-tools\adb.execurrent
+status: confirmed
+kind: 確定
+targets: none
+evidence: 本文参照
+created: 2026-10-31
+
 # V214 台帳参照訂正レポート（2026-10-31）
 
 - **担当**: opencode セッションメモリ台帳管理（TODO serial 205 / V205・低）

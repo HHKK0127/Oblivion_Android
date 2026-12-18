@@ -1,3 +1,12 @@
+id: v886
+title: v886 AM — book `<font face=N>` の保持範囲（read-only RE）
+claim: v886 AM — book `<font face=N>` の保持範囲（read-only RE）
+status: confirmed
+kind: 確定
+targets: 0x577c10, 0x98262d, 0x577120, 0x576f30, 0x577690, 0x576a30, 0x577060, 0xb12e1c, 0x577b40, 0x578c10, 0x983479, 0xb12e3c
+evidence: 本文参照
+created: 2026-12-13
+
 # v886 AM — book `<font face=N>` の保持範囲（read-only RE）
 
 ```text

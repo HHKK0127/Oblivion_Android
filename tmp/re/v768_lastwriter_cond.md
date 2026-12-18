@@ -1,3 +1,12 @@
+id: v768
+title: v768 — `592755`（`+0x54` 書込み）の条件性 と base 同一性（parallax x vs layout x）
+claim: 判定語: [確定(アドレス)] / [部分確定] / [推測]。アドレスは 6 桁。
+status: confirmed
+kind: 確定
+targets: 0x576670, 0x576a30, 0x4a1780, 0x574200, 0xa3fc04, 0xa7e38c, 0x58e870, 0x57E7C0, 0x592784, 0x70AF00, 0x401f00, 0x578c10
+evidence: 部分確定, 推測
+created: 2026-12-09
+
 # v768 — `592755`（`+0x54` 書込み）の条件性 と base 同一性（parallax x vs layout x）
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。先頭で再確認済み。

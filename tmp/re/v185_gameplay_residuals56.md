@@ -1,3 +1,12 @@
+id: v185
+title: v185: 束E §56 ゲームプレイ残件束 — F3/F4/F5 全 19 項目の解析
+claim: 断定度: [確定] = 命令/バイトで直接確認 / [確定-強] = 複数根拠の整合 / [推定] = 既知事実からの推論 / [未解明] = 残点。
+status: confirmed
+kind: 確定
+targets: 0x57ACC0, 0x1DC, 0x4AE8C0, 0xB13228, 0xB14E88, 0x2710, 0x4FAE80, 0x67108F, 0xB13BC4, 0xA41DE8, 0xB383A8, 0x1C0
+evidence: 確定, 未確定
+created: 2026-10-29
+
 # v185: 束E §56 ゲームプレイ残件束 — F3/F4/F5 全 19 項目の解析
 
 対象: Oblivion.exe v1.2.0416 (Steam) / ImageBase 0x400000 / `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`

@@ -1,3 +1,12 @@
+id: v691
+title: v691 — 外見適用の残り（#211）
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定]。各結論に知り方（命令で確認／データで確認／観測／推測）を散文で添える。
+status: confirmed
+kind: 確定
+targets: 0x1C8, 0x88C, 0x87C, 0xB33A98, 0x8F0, 0x5551C0, 0x870, 0x1e8, 0x930, 0xB39338, 0xB393B8, 0x878
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-05
+
 # v691 — 外見適用の残り（#211）
 
 - 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、image base `0x400000`）と `Oblivion.esm`（`D:\re\Oblivion.esm`、277,504,985 B）。

@@ -1,3 +1,12 @@
+id: v449
+title: v449 — `Player[+0x1C]` 書手不在・`+4` byte 書手群・`FUN_00511570` identity の裁定（V-449-1..3 完遂・旧残点群移行第3弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x523F40, 0xB03DE4, 0x5F1910, 0x100, 0x174, 0x190, 0x1c1, 0x1c7, 0x467000, 0x468400, 0x4d6670, 0x51a094
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v449 — `Player[+0x1C]` 書手不在・`+4` byte 書手群・`FUN_00511570` identity の裁定（V-449-1..3 完遂・旧残点群移行第3弾）
 
 - 採番: **v449**（旧残点群移行・probe prefix **v449_1..v449_3 の3本全 EXIT=0**）

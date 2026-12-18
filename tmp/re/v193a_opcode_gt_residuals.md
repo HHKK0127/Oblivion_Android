@@ -1,3 +1,13 @@
+id: v193a
+title: v193a_opcode_gt_residuals.md — opcode/GT slot 残点 第4束（V181）
+claim: → **record[+0x10] の byte フラグが 0 なら 'f'(float)、非 0 なら 's'(string)** [確定]。
+status: confirmed
+kind: 確定
+targets: 0xB33B00, 0x80000000, 0x4FBE00, 0x11C, 0x41F7F0, 0x426A90, 0x45A500, 0x45A530, 0xB09E28, 0x0016, 0x105E, 0x11D
+evidence: 確定, 部分確定
+part: a
+created: 2026-10-29
+
 # v193a_opcode_gt_residuals.md — opcode/GT slot 残点 第4束（V181）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 181 (V181) — **親セッションによる直接解析**（サブエージェントのサーバ再起動による中断を受け、inline 継続。前回子のスケルトン＋selftest を踏襲）

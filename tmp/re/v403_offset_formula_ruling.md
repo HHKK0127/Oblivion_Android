@@ -1,3 +1,12 @@
+id: v403
+title: v403 — `Offset`（`[seq+0x48]`）の数式上の役割の裁定（#153 ⑥-9・V-387-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C5FC0, 0x6c6b30, 0x6CAA4F, 0x6C65C0, 0x6C805A, 0x6C9C99, 0x6C9D0E, 0x6C9ED6, 0x6CA961, 0x6CAABC, 0x6CABC9, 0x6CABED
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v403 — `Offset`（`[seq+0x48]`）の数式上の役割の裁定（#153 ⑥-9・V-387-2）
 
 - 採番: **v403**（ai-todo #153 束の第14弾＝低10件の第9弾、probe prefix v403_1）

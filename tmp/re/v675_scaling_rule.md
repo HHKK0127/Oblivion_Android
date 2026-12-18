@@ -1,3 +1,12 @@
+id: v675
+title: v675 — キャンバス→端末のスケーリング規則（letterbox / stretch）
+claim: 判定: [確定(命令)]（(b)(c)(d)）。知り方: 命令で確認。
+status: confirmed
+kind: 確定
+targets: 0xB06C4C, 0xB06C50, 0xa2faa0, 0xfca, 0xfcb, 0x57d7a0, 0x58F4F4, 0x57E9BC, 0x960, 0xa688a0, 0xa688a8, 0xa68d70
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-04
+
 # v675 — キャンバス→端末のスケーリング規則（letterbox / stretch）
 
 チケット: **#217 / #230 の座標全般**（chargen メニュー・レース/性別パネルの device 座標）。

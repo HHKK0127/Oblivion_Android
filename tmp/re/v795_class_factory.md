@@ -1,3 +1,12 @@
+id: v795
+title: v795 — メニュー class ファクトリ `0x587D20` の全 51 件と `0x587B20` の探索範囲
+claim: 規約: 断定 [確定(アドレス)] / 意味未確定 [部分確定] / 推定 [推測]。
+status: confirmed
+kind: 確定
+targets: 0x587B20, 0x587D20, 0xb13970, 0x588794, 0x3E9, 0x42bb90, 0x5878B0, 0x5887B8, 0x582160, 0x401F00, 0xb3a708, 0x5877D0
+evidence: 確定, 部分確定, 推測
+created: 2026-12-09
+
 # v795 — メニュー class ファクトリ `0x587D20` の全 51 件と `0x587B20` の探索範囲
 
 - 目的: `0x587D20`（メニュー class ファクトリ）の jump table `0x5887B8` の全 51 件を class id → 生成関数（target）/ size / ctor / Menu クラス（RTTI）で列挙し、v792 の未確定「`0x587B20`(find by class id) の探索範囲」を断定する。

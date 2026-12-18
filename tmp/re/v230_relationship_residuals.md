@@ -1,3 +1,12 @@
+id: v230
+title: v230_relationship_residuals.md — データ関係性マップ残点4件の照合結果
+claim: 結論早見: 項目1 **解明（同型の後勝ち層・keyspace は部分集合）** / 項目2 **解明（対応表確定・ただし「9種」は誤りで8種）** / 項目3 **解明（gmst 外・ハードコード30.0×2＋コンソール）** / 項目4 **不一致確定（移植3件/エンジン4件・sBasePath 欠落）**
+status: confirmed
+kind: 確定
+targets: 0x4510E0, 0x4A78D0, 0x4A7D60, 0x4A8040, 0x55E000, 0x450C20, 0x47D170, 0x4A8080, 0x4A808D, 0xB06704, 0xB332E0, 0x009DAC82
+evidence: 本文参照
+created: 2026-11-01
+
 # v230_relationship_residuals.md — データ関係性マップ残点4件の照合結果
 
 - 作成: 2026-11-01 / 担当: TODO serial 223（V223・低）「関係性マップ残点4件」

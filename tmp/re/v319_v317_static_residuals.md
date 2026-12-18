@@ -1,3 +1,12 @@
+id: v319
+title: v319_v317_static_residuals.md — 次束J 段階1（静的部分）: v317 §6 残件の静的解析（L1・日本語報告）
+claim: 必読踏襲（重複調査せず）: tmp/re/v317_v315_residuals.md **§6 新規残件＋§4 各項の [部分確定]/副次 [未確定]**（N1-N9 の確定済み結論は踏襲）/ tmp/re/SAVE_LOAD_RE_FOLLOWUP_v313.md（解析制約・5 段階判定・ess 不在前提）
+status: confirmed
+kind: 確定
+targets: 0x464440, 0x44EE00, 0x4637C0, 0x463700, 0x4DD4B0, 0x4D8A30, 0x5E7D00, 0xB05E04, 0x185, 0x446B80, 0x4646D9, 0x4D8A10
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v319_v317_static_residuals.md — 次束J 段階1（静的部分）: v317 §6 残件の静的解析（L1・日本語報告）
 
 - 作成: 2026-11-07（ai-todo **#85 段階1 = 静的部分**／動的部分は次束以降・本文では扱わない）

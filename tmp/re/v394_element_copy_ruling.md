@@ -1,3 +1,12 @@
+id: v394
+title: v394 — `0x6CC480`（`jmp 0x6CD3D0` thunk）の要素コピーの方向と内容の裁定（#153 ⑤・V-385-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6CC480, 0x6CD3D0, 0x6D0170, 0x6D01B5, 0x700770, 0x733850, 0x6D0010, 0xA79E54, 0x6CC462, 0x6CC4E0, 0x6CCCC0, 0x6CF4C0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v394 — `0x6CC480`（`jmp 0x6CD3D0` thunk）の要素コピーの方向と内容の裁定（#153 ⑤・V-385-1）
 
 - 採番: **v394**（ai-todo #153 束の第5弾、probe prefix v394_1..v394_5）

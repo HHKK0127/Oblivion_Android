@@ -1,3 +1,12 @@
+id: v518
+title: v518 — `FUN_00448D40`＝current id（FF+2048）・type10 extra create-if-missing・`0x800` 3義の裁定（V-518-1..3 完遂・旧残点 V-406-3 継続第48弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x800, 0xff000000, 0x1000, 0x230, 0xfffff000, 0xffffffff
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v518 — `FUN_00448D40`＝current id（FF+2048）・type10 extra create-if-missing・`0x800` 3義の裁定（V-518-1..3 完遂・旧残点 V-406-3 継続第48弾）
 
 - 採番: **v518**（旧残点群消化・probe prefix **v518_1 の1本 EXIT=0**）

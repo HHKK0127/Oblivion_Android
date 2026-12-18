@@ -1,3 +1,12 @@
+id: v567
+title: v567 — V-563-1 クローズ: RaceSexMenu のページ順序の完全対応表（ai-todo #162 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x5CC9C4, 0x5CC97F, 0x5CC3C1, 0x5CC8BA, 0x5CCA09, 0x9F6000, 0x9F8000, 0xB38F90, 0xB39008, 0x419A70, 0x5CC200, 0x5CC2D0
+evidence: 確定(命令), 部分確定
+created: 2026-11-19
+
 # v567 — V-563-1 クローズ: RaceSexMenu のページ順序の完全対応表（ai-todo #162 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v564_5 / v564_9 / v564_10 / v564_11**・全 EXIT=0）。

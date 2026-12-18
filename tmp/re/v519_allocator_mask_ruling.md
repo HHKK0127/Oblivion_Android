@@ -1,3 +1,12 @@
+id: v519
+title: v519 — `FUN_00448D40`＝form id allocator（`+0x8C0` increment）・gated mask 源＝`FUN_0045B670` arg3 の裁定（V-519-1..3 完遂・旧残点 V-406-3 継続第49弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x8C0, 0xffffff, 0x800, 0xcd4, 0xff000000, 0x184, 0x185, 0x00422e8d
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v519 — `FUN_00448D40`＝form id allocator（`+0x8C0` increment）・gated mask 源＝`FUN_0045B670` arg3 の裁定（V-519-1..3 完遂・旧残点 V-406-3 継続第49弾）
 
 - 採番: **v519**（旧残点群消化・probe prefix **v519_1 の1本 EXIT=0**）

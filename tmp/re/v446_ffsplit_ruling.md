@@ -1,3 +1,12 @@
+id: v446
+title: v446 — FF 分離の実装成功・predicate・global counter の裁定（V-446-1..3 完遂・派生残点第38弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x407CAE, 0x407CB4, 0xB3340C, 0xB33EA0, 0x174, 0x200, 0x407E44, 0x407CAC, 0x407E47, 0x1b4c, 0x407C9D, 0x407CA2
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v446 — FF 分離の実装成功・predicate・global counter の裁定（V-446-1..3 完遂・派生残点第38弾）
 
 - 採番: **v446**（派生残点群・probe prefix **v446_1..v446_2 の2本全 EXIT=0**）

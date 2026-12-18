@@ -1,3 +1,12 @@
+id: v188
+title: v188_magic_wave3_residuals.md — 束H 魔法 Wave3 残束（W3-1 / W3-2 / W3-3 / W3-5）
+claim: FUN_00517330 = ScriptRunner::Run [確定]**（L208256、証拠: 内部文字列 "Nested call to ScriptRunner::Run. Script \'%s\' attempting to execute script \'%s\'."）:
+status: confirmed
+kind: 確定
+targets: 0x410, 0x412, 0x6A83D0, 0x5E46C0, 0x60CF60, 0x68E670, 0x69BA90, 0x6A1F70, 0x6A83A0, 0xA6B1B4, 0xA76AAC, 0x4F9F00
+evidence: 確定
+created: 2026-10-29
+
 # v188_magic_wave3_residuals.md — 束H 魔法 Wave3 残束（W3-1 / W3-2 / W3-3 / W3-5）
 
 - 作成日: 2026-10-29 / 担当: 束H サブエージェント（TODO serial 176 / V176・中、分析専任）

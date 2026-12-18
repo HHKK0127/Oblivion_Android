@@ -1,3 +1,12 @@
+id: v390
+title: v390 — `0x6C5FC0`（time remap helper）の identity の裁定（#153 ①・V-382-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C5FC0, 0x49F4A0, 0x982BFA, 0x6C60D0, 0x49F6A5, 0x9908C0, 0xB30AF0, 0x49F490, 0x49F4C0, 0x49F4C8, 0x6C60B7, 0x6C6B30
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v390 — `0x6C5FC0`（time remap helper）の identity の裁定（#153 ①・V-382-2）
 
 - 採番: **v390**（ai-todo #153 束の第1弾、probe prefix v390_1..v390_2）

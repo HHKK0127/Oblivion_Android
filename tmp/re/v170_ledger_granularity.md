@@ -1,3 +1,12 @@
+id: v170
+title: V170: 台帳追記粒度の統合裁定（EH funclet / Cat-3 三層 / 共有 FI / 追記候補 CSV）
+claim: 2. **Cat-3 三層は L3 published 10,261 entry が住所集合としての正**。L1 raw 16,660 / L2 accepted 11,463 は region 単位の中間産物で、統合表では「L1/L2 = region 数・L3 = entry 数」と明記すれば食い違いは再発しない（
+status: confirmed
+kind: 裁定
+targets: 0x9A9D50, 0x9D8020, 0x980EA4, 0x9AACE8, 0xAF2E8C, 0x00AF2E8C, 0x9A9D44, 0x9CA7EB, 0xAFF75C, 0xAFFCF8
+evidence: 本文参照
+created: 2026-10-28
+
 # V170: 台帳追記粒度の統合裁定（EH funclet / Cat-3 三層 / 共有 FI / 追記候補 CSV）
 
 - 作成: 2026-10-28 / タスク: TODO serial 157（V170・高）/ 分析専任サブエージェント（docs / TODO / session-memory / plan / `func_list_new.txt` 本体・既存 CSV の編集禁止）。

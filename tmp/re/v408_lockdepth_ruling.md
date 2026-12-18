@@ -1,3 +1,12 @@
+id: v408
+title: v408 — `0x73A5E0` の他システム側 callers3本の `sub [global],1` の意味の裁定（#153 ⑥-12・V-389-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB12B9C, 0xB3A67C, 0x73A5E0, 0x56BB1F, 0xB24FE8, 0xB28C5C, 0xB3A600, 0xB3A678, 0xB3EC80, 0xB3ECFC, 0xB41D80, 0xB41DFC
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v408 — `0x73A5E0` の他システム側 callers3本の `sub [global],1` の意味の裁定（#153 ⑥-12・V-389-1）
 
 - 採番: **v408**（ai-todo #153 束の最終指定件・probe prefix **v408_1 全 EXIT=0**）

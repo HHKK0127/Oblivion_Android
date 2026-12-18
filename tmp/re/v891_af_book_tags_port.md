@@ -1,3 +1,12 @@
+id: v891
+title: v870 AF — port の book reader タグ処理 全数調査（read-only）
+claim: find('>') は引用符を考慮しない。属性値に > を含むタグ（例 <IMG SRC="a>b">）ではタグが途中で切れ、残り（b">）が本文に混入する（読解。未実行。[未確定]）。
+status: confirmed
+kind: 確定
+targets: 0xa68aa0, 0x577c10, 0x577f25, 0x5787eb, 0xa61eb4, 0xa68a94, 0xa68a9c, 0xa68aa4, 0xa68ad4, 0xa68adc, 0xa68ae0, 0xa68ae8
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-12
+
 # v870 AF — port の book reader タグ処理 全数調査（read-only）
 
 ```text

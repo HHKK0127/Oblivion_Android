@@ -1,3 +1,12 @@
+id: v660
+title: v660 裁定書 — chargen Random/Reset 本体・Main "Eyes" トグル・Race 説明文
+claim: 実行本体**: Random = **0x5C9CD0**、Reset = **0x5C9C70** [確定(命令)]。
+status: confirmed
+kind: 裁定
+targets: 0x5C9CD0, 0xB3B4C8, 0xFB4, 0x5C3440, 0x5C7BA0, 0x5C9C70, 0x5C9FC0, 0x5CCBE5, 0xB38FA0, 0xFA8, 0x521E40, 0x522230
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v660 裁定書 — chargen Random/Reset 本体・Main "Eyes" トグル・Race 説明文
 
 - 対象: `Oblivion.exe` v1.2.0416（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`）

@@ -1,3 +1,12 @@
+id: v76
+title: V76: DATA RELATIONSHIP MAP (Oblivion.exe v1.2.0416 Steam)
+claim: 判定**: 直接呼び出しは存在せず、テーブル dispatch 経由でのみ実行される「全オペコード共通デフォルト実装」。
+status: confirmed
+kind: 確定
+targets: 0x513e90, 0xB0AF48, 0xB0B7D0, 0xb35574, 0xA40454, 0x100, 0x4FDE30, 0xA403F0, 0x51404b, 0x514183, 0x55e000, 0x584d10
+evidence: 本文参照
+created: 2026-10-24
+
 # V76: DATA RELATIONSHIP MAP (Oblivion.exe v1.2.0416 Steam)
 
 - 作成日: 2026-10-24 / 手法: probe_harness.py (self-test **PASS**: bytes@0x504050 = `518b4c24188b5424`) + decompiled.c ライン走査 + バイナリ imm32 スキャン

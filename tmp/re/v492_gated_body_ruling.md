@@ -1,3 +1,12 @@
+id: v492
+title: v492 — notify 本体 gated 実行・`FUN_004CBA80` arg3＝`1`・第2 marker singleton の裁定（V-492-1..3 完遂・旧残点 V-406-3 継続第22弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb33aac, 0xa38094, 0x4D0E74, 0xcd4, 0x184, 0x185, 0x46c300, 0x401f00, 0x4CBA80, 0x4b2b80, 0x65FEC4, 0x65FECF
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v492 — notify 本体 gated 実行・`FUN_004CBA80` arg3＝`1`・第2 marker singleton の裁定（V-492-1..3 完遂・旧残点 V-406-3 継続第22弾）
 
 - 採番: **v492**（旧残点群消化・probe prefix **v492_1 の1本 EXIT=0**）

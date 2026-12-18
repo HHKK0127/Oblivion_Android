@@ -1,3 +1,12 @@
+id: v742
+title: v742 — 残り 3 穴と modified の読み手
+claim: +0x14 の ctor 初期化は 0x576556 c6 46 14 00 mov BYTE PTR [esi+0x14],0（v724 D-3）。[未確定]（writer 特定に到らず）
+status: confirmed
+kind: 確定
+targets: 0xB3A6BC, 0x57D7A0, 0x58BEE0, 0x588930, 0xb06c4c, 0xb06c50, 0xa688a8, 0xa68d70, 0x576A30, 0x58CA00, 0x58CA06, 0x58CA88
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v742 — 残り 3 穴と modified の読み手
 
 - 対象: font 表 singleton `0xB3A6BC`、`0x57D7A0`、`0x588930`、`0x58BEE0`、trait slot `+0x1a`。

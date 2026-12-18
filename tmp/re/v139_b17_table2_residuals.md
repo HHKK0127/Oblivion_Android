@@ -1,3 +1,12 @@
+id: v139
+title: V139: b17 §4 第2テーブル残点束 7 件の裁定
+claim: +0x20/+0x24 = グリッド座標、+0x34 = 「セル内/トランジション中」判定用ポインタ（FUN_0043FD20 の「適用対象セル数」= +0x34!=0 → 1、v128 実測）、+0x74 = 現在空間/セル ptr（FUN_004431f0 切替、v128）、+0x80 = 参照登録リスト — **
+status: confirmed
+kind: 裁定
+targets: 0xB333A0, 0xB361AC, 0x00010001, 0x00000001, 0xB361CC, 0x9C3C13, 0x4FA560, 0x46B590, 0xB361, 0xB06150, 0xB0D6E0, 0x4000
+evidence: 本文参照
+created: 2026-10-27
+
 # V139: b17 §4 第2テーブル残点束 7 件の裁定
 
 - 対象 EXE: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000、7,898,624 B）

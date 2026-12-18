@@ -1,3 +1,12 @@
+id: v451
+title: v451 — `[reg+0x1C]` 形式別 census 完了・AV special path・sub-call identity の裁定（V-451-1..3 完遂・旧残点群移行第5弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x284, 0x288, 0x523F40, 0x104, 0x160, 0x437F16, 0x437FF6, 0x4676B0, 0x468590, 0x469E90, 0x46E4F0, 0x46F020
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v451 — `[reg+0x1C]` 形式別 census 完了・AV special path・sub-call identity の裁定（V-451-1..3 完遂・旧残点群移行第5弾）
 
 - 採番: **v451**（旧残点群移行・probe prefix **v451_1..v451_3 の3本全 EXIT=0**）

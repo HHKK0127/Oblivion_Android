@@ -1,3 +1,12 @@
+id: v521
+title: v521 — allocator hash map＝`NiTMapBase<…, TESForm*>`（RTTI）・`FUN_0041E2D0`＝`GetPrevExtraData`・allocator 呼び出し3fn の裁定（V-521-1..3 完遂・旧残点 V-406-3 継続第51弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x00A3BC94, 0x4160E8, 0x45C854, 0x46C58F, 0xA3BC94, 0xB0613C, 0x00000000, 0x0046B030, 0x0067F130, 0x0068F970, 0x006A9060, 0x00763E80
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v521 — allocator hash map＝`NiTMapBase<…, TESForm*>`（RTTI）・`FUN_0041E2D0`＝`GetPrevExtraData`・allocator 呼び出し3fn の裁定（V-521-1..3 完遂・旧残点 V-406-3 継続第51弾）
 
 - 採番: **v521**（旧残点群消化・probe prefix **v521_1 の1本 EXIT=0**）

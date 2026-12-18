@@ -1,3 +1,12 @@
+id: v788
+title: v788 — `57e958` の対象 C（`[tile+0x24]`）の実体断定と、9 `<image>` の親
+claim: 判定語: [確定(アドレス)] / [部分確定] / [推測] / [未確定]。アドレスは 6 桁小文字。
+status: confirmed
+kind: 確定
+targets: 0xFAB, 0xa69138, 0xa7e38c, 0xb3fcd4, 0x581810, 0xa69110, 0xb3a6e0, 0xfe6, 0x70b780, 0xa342a0, 0xa69194, 0xa691ac
+evidence: 確定(XML), 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v788 — `57e958` の対象 C（`[tile+0x24]`）の実体断定と、9 `<image>` の親
 
 - 目的: v785 の残り。`57e958`（`-0.008×depth(0xFAB)` → `+0x58`）の対象 **C = `[tile+0x24]`** の実体を断定し、C が **9 `<image>`（`TileImage`）の親ノード**か、そうでなければ depth→y がどこで 9 枚に波及するかを特定する。

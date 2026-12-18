@@ -1,3 +1,12 @@
+id: v781
+title: v781 — テキスト描画の残差 4 点（`0x72A0F0` raster / vtable `0xA68A70` / `P+0x0C` / `0x5B0E70`・`0x5BACB0`）
+claim: 判定語 [確定(アドレス)] / [部分確定] / [推測] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x72A0F0, 0xFCA, 0x5BACB0, 0x5B0E70, 0xA68A70, 0xFCB, 0x58f1ac, 0xFEF, 0xa2faa0, 0x592553, 0x592613, 0x592813
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-18
+
 # v781 — テキスト描画の残差 4 点（`0x72A0F0` raster / vtable `0xA68A70` / `P+0x0C` / `0x5B0E70`・`0x5BACB0`）
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。先頭で再確認済み。

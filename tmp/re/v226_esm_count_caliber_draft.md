@@ -1,3 +1,12 @@
+id: v226
+title: v226_esm_count_caliber_draft.md — 正本 L917「ESM 総数口径」注記訂正ドラフト（V214 連託処理・要承認・未適用）
+claim: 4. 監査第12軸の裁定: 「正本 L917 へ口径注記追記 or GT 数字への更新（docs 編集＝要承認範囲）」— 本ドラフトは**注記追記案**を採用（GT 数値への全面更新は Rust 側口径との整合を壊さないため非推奨）
+status: hypothesis
+kind: 推測
+targets: none
+evidence: 本文参照
+created: 2026-11-01
+
 # v226_esm_count_caliber_draft.md — 正本 L917「ESM 総数口径」注記訂正ドラフト（V214 連託処理・要承認・未適用）
 
 - 作成: 2026-11-01 / 担当: TODO serial 214（矛盾監査 第12軸 連託）

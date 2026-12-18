@@ -1,3 +1,12 @@
+id: v264
+title: V264 — 依頼バンドル残点集約束（10件）（Oblivion.exe v1.2.0416 Steam）
+claim: 2. **0x59A3BD**（PersuasionMenu 側・v262 既出）— 0x59A3A0: cmp byte [edi+0x61],0 / jne 実行 のゲート下で ecx=[edi+0x44]+0x44 → call 0x422DC0 → call 0x9828C0(ftol) → mov [ecx+
+status: confirmed
+kind: 確定
+targets: 0x11C, 0xB3B410, 0x405070, 0xB33A1C, 0x170, 0x4B9CB0, 0x5D9730, 0x75FA90, 0x7B4010, 0xA3B150, 0xB14800, 0xB34424
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-03
+
 # V264 — 依頼バンドル残点集約束（10件）（Oblivion.exe v1.2.0416 Steam）
 
 - 出典: `tmp/re/v260_lod_matrix_consumer.md` §6（V-260-1..5）・`tmp/re/v262_barter_pricing.md` §未達（3件）・`tmp/re/v263_video_settings_labels.md` §6（R-263-1/2）

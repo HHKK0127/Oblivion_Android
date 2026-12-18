@@ -1,3 +1,12 @@
+id: v454
+title: v454 — `FUN_004E82E0` purpose 突合・docs 欠落 census 最終レンジの裁定（V-454-1..3 完遂・旧残点群移行第8弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x401080, 0x401F00, 0x405680, 0x446CB0, 0x4526E0, 0x4D9B40, 0x4E4E90, 0x4E8190, 0x4E82E0, 0x4E8740, 0x523F40, 0x560920
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v454 — `FUN_004E82E0` purpose 突合・docs 欠落 census 最終レンジの裁定（V-454-1..3 完遂・旧残点群移行第8弾）
 
 - 採番: **v454**（旧残点群移行・probe prefix **v454_1 の1本 EXIT=0**）

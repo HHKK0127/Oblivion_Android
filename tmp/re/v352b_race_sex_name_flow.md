@@ -1,3 +1,13 @@
+id: v352b
+title: V352: RaceSexMenu 名前入力（race_name / id=10）のエンジン側保存先裁定（#123）
+claim: 0x9832E6 = **dynamic_cast 相当（cdecl 5引数: obj, 0, pTDBase, pTDDerived, 0 → 返り = cast 結果 or 0）** [確定]（TD は .data 側 TypeDescriptor、b07 §3.1 と整合）
+status: confirmed
+kind: 裁定
+targets: 0x5C30C0, 0x170, 0x4028D0, 0x4DA2A0, 0xB39440, 0xFDE, 0x9832E6, 0x8EC, 0x5DCF20, 0x5C26D0, 0x5CC277, 0x5CC200
+evidence: 確定(命令), 確定, 部分確定, 未確定
+part: b
+created: 2026-11-11
+
 # V352: RaceSexMenu 名前入力（race_name / id=10）のエンジン側保存先裁定（#123）
 
 - 日付: 2026-11-11 / タスク: ai-todo **#123**（#97 §4.2 の未確定1件・main 起票） / 作成: RE レーン（opencode 直接解析）

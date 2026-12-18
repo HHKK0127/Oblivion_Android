@@ -1,3 +1,12 @@
+id: v872
+title: v872_ae_scroll — スクロールの供給元（#256、`0x5B6CC4` 反証後 / レーン AE、read-only）
+claim: 判定語: [確定(命令)] / [確定(アドレス)(negative)] / [部分確定] / [未確定]
+status: confirmed
+kind: 確定
+targets: 0xFE1, 0x588bd0, 0x58ceb0, 0x58BEE0, 0x5934F0, 0xfa8, 0x5B6CC4, 0x57FC27, 0x58CA00, 0x58CA40, 0x5935C0, 0x9828c0
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-12
+
 # v872_ae_scroll — スクロールの供給元（#256、`0x5B6CC4` 反証後 / レーン AE、read-only）
 
 - 対象 exe: `/home/hirokikogarumai/zword/samples/Oblivion.exe`

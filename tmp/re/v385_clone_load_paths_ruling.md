@@ -1,3 +1,12 @@
+id: v385
+title: v385 — interpolator 配列の第2/第3構築経路（`0x6D018C`/`0x6D03AA`）の所属の裁定（#152 ④・V-375-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6D0170, 0x21C, 0x6D0010, 0xA79984, 0x6D018C, 0x6D02E0, 0x6D0370, 0x6D03AA, 0x712A90, 0x6CC480, 0x6D034B, 0x6D0530
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v385 — interpolator 配列の第2/第3構築経路（`0x6D018C`/`0x6D03AA`）の所属の裁定（#152 ④・V-375-1）
 
 - 採番: **v385**（ai-todo #152 束の第4弾、probe prefix v385_1..v385_2）

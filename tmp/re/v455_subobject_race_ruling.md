@@ -1,3 +1,12 @@
+id: v455
+title: v455 — `FUN_004E82E0` purpose 深化・subobject `+0xE4`=Race の裁定（V-455-1..3 完遂・旧残点群移行第9弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x523F40, 0xB0532C, 0x1C0, 0x477EF0, 0xB02F9C, 0x46E525, 0x46E52A, 0xB03358
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v455 — `FUN_004E82E0` purpose 深化・subobject `+0xE4`=Race の裁定（V-455-1..3 完遂・旧残点群移行第9弾）
 
 - 採番: **v455**（旧残点群移行・probe prefix **v455_1 の1本 EXIT=0**）

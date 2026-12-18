@@ -1,3 +1,12 @@
+id: v604
+title: v604 — 低優先残点クローズ（バンドル2）: `0x582160` 戻り値・Done 非帰還ページ・`0x579C10` modality・母音文字列・コールバック `0x5C2BA0`・`0x983754`・visible 1.0/2.0（ai-todo #96/#161 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C2BA0, 0x983754, 0xB3A6E0, 0xFA1, 0x579C10, 0x582160, 0x5C28F0, 0x5B5CE4, 0x5CC8BA, 0x5CCBF4, 0x134, 0x401F00
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v604 — 低優先残点クローズ（バンドル2）: `0x582160` 戻り値・Done 非帰還ページ・`0x579C10` modality・母音文字列・コールバック `0x5C2BA0`・`0x983754`・visible 1.0/2.0（ai-todo #96/#161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u17_1**・EXIT=0・冒頭 Test-Path）。

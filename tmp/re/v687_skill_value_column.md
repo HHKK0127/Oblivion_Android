@@ -1,3 +1,12 @@
+id: v687
+title: v687 SkillsMenu（`0x408`）の行の「値要素」（採番 v687 / 効くチケット: **#224**）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。各結論に「知り方」を散文で添える。範囲は半開区間。算術は python で検算（§検算）。
+status: confirmed
+kind: 確定
+targets: 0xFB4, 0x408, 0xfb0, 0xfb1, 0xfae, 0xfaf, 0x58ced0, 0x58ceb0, 0x5D6270, 0xA6D758, 0x565cc0, 0x5D5E50
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v687 SkillsMenu（`0x408`）の行の「値要素」（採番 v687 / 効くチケット: **#224**）
 
 - 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

@@ -1,3 +1,12 @@
+id: v651
+title: v651 — precheck `--all` の正体と baseline 化（過去「CN=0」の範囲訂正）
+claim: 判定**: [確定(データ)] / [確定(命令)(negative)] / [未確定]
+status: confirmed
+kind: 裁定
+targets: none
+evidence: 確定(命令), 確定(データ), 未確定
+created: 2026-11-23
+
 # v651 — precheck `--all` の正体と baseline 化（過去「CN=0」の範囲訂正）
 
 - **日付**: 2026-11-23

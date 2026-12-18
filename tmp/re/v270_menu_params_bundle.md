@@ -1,3 +1,12 @@
+id: v270
+title: v270_menu_params_bundle.md — メニュー参数束（X-1 / X-2 / X-3）
+claim: 判定 [確定]:** 1031/1033/1050（1029 も同様）は **EXE 内にメニュー実装も名前登録も持たない予約ギャップ** である。
+status: confirmed
+kind: 確定
+targets: 0x584980, 0x588794, 0xfab, 0x400, 0x584640, 0x584AE0, 0x584AE3, 0x5887B8, 0x5898F0, 0x58A200, 0x58B040, 0x58B623
+evidence: 確定
+created: 2026-11-03
+
 # v270_menu_params_bundle.md — メニュー参数束（X-1 / X-2 / X-3）
 
 - 作成: 2026-11-03 / TODO serial 263（V263・低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ）**

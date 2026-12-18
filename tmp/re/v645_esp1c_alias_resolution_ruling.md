@@ -1,3 +1,12 @@
+id: v645
+title: v645 — V-643-1 解決: `[esp+0x1c]` は `[esp+0x20]` と同一スロット（esp +4 シフト）
+claim: 判定語彙**: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5CC200, 0xFA8, 0xFAE, 0x588BD0, 0x5CC92B, 0x5CCB0E, 0x5CC2C2, 0x5CC2C7, 0x5CCC83, 0x5CDEF0, 0x4028d0, 0x57d2f0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-23
+
 # v645 — V-643-1 解決: `[esp+0x1c]` は `[esp+0x20]` と同一スロット（esp +4 シフト）
 
 - **日付**: 2026-11-23

@@ -1,3 +1,12 @@
+id: v314
+title: v314 — v310 由来残点 5 件の裁定（次束D / ai-todo #78）
+claim: 手法（v310 と同一 roots・除外）**: BFS roots = {0x5723E0, 0x57B8E0}、CRT 帯 0x980000-0x9F0000 は展開除外、禁止帯は cut 記録。fn-start 判定は2種:
+status: confirmed
+kind: 裁定
+targets: 0x44F0C0, 0x502500, 0xB34D90, 0x44dcf0, 0xA3DA08, 0xB33E9C, 0x5AE190, 0x5B5D60, 0x404EC0, 0x44F3D0, 0x4941a0, 0x494390
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v314 — v310 由来残点 5 件の裁定（次束D / ai-todo #78）
 
 - 対象バイナリ: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam)

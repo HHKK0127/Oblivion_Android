@@ -1,3 +1,12 @@
+id: v529
+title: v529 — 保存系の縦の並び（`+0x20`/`+0x2C`＝`TESFile` レコード書き込み・`TESForm` 変更フラグ map）・`DAT_00B33B00`＝`TESSaveLoadGame` と `TESFile` の分離・`DAT_00b05e20`＝packed `'GRUP'` の確定（V-52
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x268, 0xB05E20, 0x26C, 0x280, 0x3D4, 0xB05E04, 0x27C, 0x41C, 0xB05E14, 0x148, 0x284, 0x30EE0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v529 — 保存系の縦の並び（`+0x20`/`+0x2C`＝`TESFile` レコード書き込み・`TESForm` 変更フラグ map）・`DAT_00B33B00`＝`TESSaveLoadGame` と `TESFile` の分離・`DAT_00b05e20`＝packed `'GRUP'` の確定（V-529-1..3 完遂・旧残点 V-406-3 継続第59弾）
 
 - 採番: **v529**（旧残点群消化・probe prefix **v529_1..11 全11本 EXIT=0**）

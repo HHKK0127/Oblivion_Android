@@ -1,3 +1,12 @@
+id: v602
+title: v602 — 中優先残点クローズ: `0x589930` シグネチャ・RaceSexMenu act 本体（`0x5C7070`/`0x5C5C30`）・AddPane id 採番・id98 特別 act・得点応答バイト・StatsMenu 派生残点（ai-todo #96/#161/#162/#157 フォロー）
+claim: 判定: [確定(命令)] / [確定(XML)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x589930, 0x5CC8BA, 0x5C3440, 0x5C5C30, 0x5C7070, 0x5C4340, 0x5CCA77, 0x5CCBF4, 0xB3B5D4, 0xFD3, 0xFD4, 0x579C10
+evidence: 確定(命令), 確定(XML), 部分確定
+created: 2026-11-20
+
 # v602 — 中優先残点クローズ: `0x589930` シグネチャ・RaceSexMenu act 本体（`0x5C7070`/`0x5C5C30`）・AddPane id 採番・id98 特別 act・得点応答バイト・StatsMenu 派生残点（ai-todo #96/#161/#162/#157 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u15_1〜u15_3**・全 EXIT=0・冒頭 Test-Path）＋実物 XML（`Oblivion - Misc.bsa` 抽出）。

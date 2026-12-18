@@ -1,3 +1,12 @@
+id: v720
+title: v720 — `[player+0x184]` / `[player+0x1DC]`（採番 v720 / 効くチケット: #224・#211 / t#021）
+claim: [Ghidra:不可] = list_instances = instances 0。全根拠 capstone＋先行裁定。
+status: confirmed
+kind: 確定
+targets: 0x184, 0x1DC, 0xB333C4, 0x50D2B1, 0x5C2A01, 0x50D1BA, 0x5C29F1, 0x50D201, 0x50D1C0, 0x50D2BD, 0x51C090, 0x5222D0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v720 — `[player+0x184]` / `[player+0x1DC]`（採番 v720 / 効くチケット: #224・#211 / t#021）
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

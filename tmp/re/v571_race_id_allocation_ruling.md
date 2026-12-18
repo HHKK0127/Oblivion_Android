@@ -1,3 +1,12 @@
+id: v571
+title: v571 — V-570-3 クローズ: RaceSexMenu の要素 id 採番系の完全確定（200系カウンタ）と 28 ブロック照合の帰結（ai-todo #161 フォロー）
+claim: 判定: [確定(命令)] / [確定(XML+命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C3440, 0xB3B5D4, 0x5C4340, 0x5C4E40, 0x589930, 0x5C4F3C, 0x5C93F0, 0xFA8, 0x5C4480, 0x5C4630, 0x5C4800, 0x5CA010
+evidence: 確定(命令), 確定(XML), 確定, 部分確定, 未確定
+created: 2026-11-19
+
 # v571 — V-570-3 クローズ: RaceSexMenu の要素 id 採番系の完全確定（200系カウンタ）と 28 ブロック照合の帰結（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v571_1〜v571_8**・8本 全 EXIT=0）＋ `race_sex_menu.xml`。

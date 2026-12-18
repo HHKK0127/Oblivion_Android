@@ -1,3 +1,12 @@
+id: v458
+title: v458 — `Bip01[+0x1C]`＝sequence ptr の確定・manager ctor・`+0x44` list fn の裁定（V-458-1..3 完遂・旧残点群消化第3弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C5120, 0x6C5230, 0xA79804
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v458 — `Bip01[+0x1C]`＝sequence ptr の確定・manager ctor・`+0x44` list fn の裁定（V-458-1..3 完遂・旧残点群消化第3弾）
 
 - 採番: **v458**（旧残点群消化・probe prefix **v458_1 の1本 EXIT=0**）

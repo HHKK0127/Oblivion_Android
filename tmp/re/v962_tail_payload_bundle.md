@@ -1,3 +1,14 @@
+id: v962
+title: v962_tail_payload_bundle.md — serial 277（tail ペイロード末尾束・2件）
+claim: 判定サマリ: **件1=確定（境界の意味）、件2=確定（メカニズム）＋bit 命名のみ推定**
+status: confirmed
+kind: 確定
+targets: 0x80000008, 0x2000000, 0x4000000, 0x401F20, 0x42AB50, 0x42AB70, 0x452D60, 0x452DE9, 0x4535A0, 0x459BFA, 0x459C03, 0x459C4B
+evidence: 確定, 未確定
+alias_of: v286
+id_prev: v286
+created: 2026-11-05
+
 # v962_tail_payload_bundle.md — serial 277（tail ペイロード末尾束・2件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（subagent 起動が 4 連続 upstream error のため手段変更。AGENTS.md ループガード「3回同じ結果なら手段を変える」準拠）

@@ -1,3 +1,12 @@
+id: v383
+title: v383 — Activate の flag（s6）設定元とブレンド要求の発火条件の裁定（#152 ②・V-379-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x474530, 0x6C4000, 0x6C5C70, 0x6C4060, 0x474A2F, 0x5109E7, 0x6C9E00, 0x474999, 0x6C4049, 0x6C9D30, 0x47496D, 0x474A34
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v383 — Activate の flag（s6）設定元とブレンド要求の発火条件の裁定（#152 ②・V-379-2）
 
 - 採番: **v383**（ai-todo #152 束の第2弾、probe prefix v383_1..v383_3）

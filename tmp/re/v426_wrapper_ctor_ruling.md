@@ -1,3 +1,12 @@
+id: v426
+title: v426 — `0x724700` wrapper・`FUN_0070B780` NiNode ctor・「virtual `[+0xC]` setter」誤認の裁定（V-426-1/V-426-2 完遂・派生残点第18弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C0B80, 0x70B780, 0x724700, 0x6C1FC0, 0x70B6A0, 0x6C0BF0, 0xA7E38C, 0x70B7C1, 0x70B7C3, 0xA7E378, 0xA7F97C, 0xA7FA3C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v426 — `0x724700` wrapper・`FUN_0070B780` NiNode ctor・「virtual `[+0xC]` setter」誤認の裁定（V-426-1/V-426-2 完遂・派生残点第18弾）
 
 - 採番: **v426**（派生残点群・probe prefix **v426_1・v426_2 の2本全 EXIT=0**）

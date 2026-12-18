@@ -1,3 +1,12 @@
+id: v799
+title: v799 — `clicked` の書き手と加算式（全件）
+claim: 全 site が **scroll/index の +1/−1 ステップ**（add=前進 / sub=後退）。trait="clicked" を mul で読む式は **0 件**。[確定(XML)]
+status: confirmed
+kind: 確定
+targets: 0x58CEB0, 0xFE1, 0x57FC80, 0x57FC92, 0x5825E4, 0x5825FA, 0x580, 0x580EC1, 0x580ED3, 0x580FB5, 0x580FC7, 0x58110B
+evidence: 確定(XML), 部分確定
+created: 2026-12-09
+
 # v799 — `clicked` の書き手と加算式（全件）
 
 - 目的: `clicked`(0xFE1) を書く全サイト（`0x57FC80`/`0x57FC92` 以外にあるか）と、`add`/`sub`/`mul` で `clicked` を読む式の全件。

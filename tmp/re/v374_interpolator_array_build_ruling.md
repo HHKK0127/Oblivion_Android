@@ -1,3 +1,12 @@
+id: v374
+title: v374 — interpolator 実配列の構築元と `0xB3CBA4`（base グローバル）の裁定（#45 N5b・V-373-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3CBA4, 0x6D0010, 0x6CBCA0, 0x6CBCB0, 0xA7A16C, 0xA79E54, 0xB3CD7C, 0x401F00, 0x6C5EE0, 0x6C6910, 0x6D00F4, 0x6D04E0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v374 — interpolator 実配列の構築元と `0xB3CBA4`（base グローバル）の裁定（#45 N5b・V-373-1）
 
 - 採番: **v374**（#45 N5b の残点 V-373-1 消化、probe prefix v374_1）

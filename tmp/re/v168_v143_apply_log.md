@@ -1,3 +1,12 @@
+id: v168
+title: v168_v143_apply_log.md — V143【要承認】GT 反映バッチ（GT_CHEATSHEET + RE_EXE_REPORT）適用ログ
+claim: 1. **初回実行（バグ）**: 適用スクリプトの insert_after がアンカー行判定を欠いており、payload を**全行の直後**へ挿入していた（＋ G5 アンカー末尾の 。 欠落）。結果 docs が 25,883,366 B / 98,792 行、GT が 5,880,550 B / 8,262 行へ
+status: confirmed
+kind: 確定
+targets: 0x36C, 0x5072B0, 0x11D, 0x190, 0x20000, 0x2D0, 0x5071D0, 0x0015, 0x101F, 0x164, 0x170, 0x174
+evidence: 本文参照
+created: 2026-10-28
+
 # v168_v143_apply_log.md — V143【要承認】GT 反映バッチ（GT_CHEATSHEET + RE_EXE_REPORT）適用ログ
 
 - 適用日: 2026-10-28 / 担当: GT 反映担当サブエージェント（承認済み: TODO serial 143 / V143、ユーザー承認 2026-10-28 得済）。

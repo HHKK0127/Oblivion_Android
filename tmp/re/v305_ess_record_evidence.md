@@ -1,3 +1,12 @@
+id: v305
+title: v305 — REF change state RE 静的解析束（件A: CHANGE_* 棚卸し / 件B: .ess ヘッダ経路 TES4SAVEGAME）
+claim: 呼び出し元（E8 直接）: 0x45B029（FUN_0045ADC0 のうち 0x45B029）、0x45CD9F（FUN_0045C9C0）。→ 変更レダump/ログ出力経路から呼ばれる。[確定]
+status: confirmed
+kind: 確定
+targets: 0xA38FA0, 0x400, 0x98208B, 0x45DCC1, 0xA3914C, 0x10000, 0x458E38, 0x45DBB6, 0x464AB0, 0xA39E6C, 0xA3A8E8, 0xA853D0
+evidence: 確定
+created: 2026-11-06
+
 # v305 — REF change state RE 静的解析束（件A: CHANGE_* 棚卸し / 件B: .ess ヘッダ経路 TES4SAVEGAME）
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000）

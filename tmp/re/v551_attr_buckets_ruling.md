@@ -1,3 +1,12 @@
+id: v551
+title: v551 — 属性表の実体＝**28 個の `NiTList<StringListElement@Tile*>` バケット配列（`0xB3B0B0` 起点・各 16 バイト）**と確定・**`0xB3B0CC`＝`0xB3B0B0+0x1C`（bucket[1] の count）＝BSS で読み 1・書き 0、`58D
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3B0B0, 0xB3B0CC, 0xA6A1BC, 0x386, 0x389, 0xA6AF30, 0x589880, 0xA6AF14, 0xB02000, 0xB3FD44, 0x30C00, 0x589860
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v551 — 属性表の実体＝**28 個の `NiTList<StringListElement@Tile*>` バケット配列（`0xB3B0B0` 起点・各 16 バイト）**と確定・**`0xB3B0CC`＝`0xB3B0B0+0x1C`（bucket[1] の count）＝BSS で読み 1・書き 0、`58DA55` は一度きり初期化ガード**・**`TileMenu` の他 slot（`+0x0C`/`+0x10`）は窓 ID `0x389`(905 "menu") と `0xA6AF30` を返す定数仮想**・**ハーネス `find_off` の BSS バグを修正**（V-551-1..3 完遂・旧残点 V-406-3 継続第81弾）
 
 - 採番: **v551**（旧残点群消化・probe prefix **v551_1..4（4本）EXIT=0**）

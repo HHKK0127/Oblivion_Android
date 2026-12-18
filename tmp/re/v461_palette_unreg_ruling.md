@@ -1,3 +1,12 @@
+id: v461
+title: v461 — palette insert/unregister・interpolator idx35 全数の裁定（V-461-1..3 完遂・旧残点 V-405-4..5 消化）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4524C0, 0x6C5478, 0x6FDFF0, 0xA73DA8, 0xA798C4, 0xA7B0D4, 0x6C5460, 0x6DF060, 0x6F7070, 0x7166B0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v461 — palette insert/unregister・interpolator idx35 全数の裁定（V-461-1..3 完遂・旧残点 V-405-4..5 消化）
 
 - 採番: **v461**（旧残点群消化・probe prefix **v461_1..v461_2 の2本全 EXIT=0**（v461_1 初回は `fn` に文字列が入る TypeError → `isinstance` 判定で修正再実行））

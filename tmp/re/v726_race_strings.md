@@ -1,3 +1,12 @@
+id: v726
+title: v726 — レーン F: RACE の FULL / DESC（件数・formID・consumer）
+claim: 範囲は半開区間。raw objdump 行は表示された文字列をそのまま貼る。判定語は [確定(ESM)] / [確定(命令)] / [部分確定] / [未確定] / [確定(ESM)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xfb4, 0x000019, 0x0D0A, 0xA36430, 0x5c7ba0, 0x43534544, 0x46c7a0, 0x5CA010, 0xb38fb0, 0x01208E, 0x01208F, 0x0191C1
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v726 — レーン F: RACE の FULL / DESC（件数・formID・consumer）
 
 - 日付: 2026-12-08

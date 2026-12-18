@@ -1,3 +1,12 @@
+id: v84
+title: v84: sync_memory_to_supermemory 冪等キー破損の調査・ガード適用・復旧プラン
+claim: そのまま実行すれば **台帳 669 件すべてが「未同期」と判定され、全件が重複 push される**。ツールは metadata.entryId を冪等キーとして existing_memories() で既存照合するが、Supermemory（SM）側で台帳由来の entryId が 1 件も残っていない。
+status: hypothesis
+kind: 推測
+targets: 0x40d
+evidence: 本文参照
+created: 2026-10-25
+
 # v84: sync_memory_to_supermemory 冪等キー破損の調査・ガード適用・復旧プラン
 
 - 日付: 2026-10-25

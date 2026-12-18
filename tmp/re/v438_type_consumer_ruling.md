@@ -1,3 +1,12 @@
+id: v438
+title: v438 — type consumer（`FUN_004fde30` dispatch）と docs 完全性 census の裁定（V-438-1..3 完遂・派生残点第30弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4FEF38, 0x4FEEAC, 0x4FEF5C, 0xB0A54D, 0xB0A54C, 0x4FDFA7, 0x4FE5CC, 0x402da0, 0x404fd0, 0x4fed7e, 0x4fee86, 0xB108EC
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v438 — type consumer（`FUN_004fde30` dispatch）と docs 完全性 census の裁定（V-438-1..3 完遂・派生残点第30弾）
 
 - 採番: **v438**（派生残点群・probe prefix **v438_1..v438_9 の9本全 EXIT=0**）

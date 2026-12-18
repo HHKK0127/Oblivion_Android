@@ -1,3 +1,12 @@
+id: v464
+title: v464 — `FUN_006ECC80`（CLAS getter）受け手特定と band signature の裁定（V-464-1..3 完遂・旧残点 V-406-3 部分消化）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6ECC80, 0xB333C4, 0x460000, 0x4B7000, 0x603000, 0x638000, 0x641000, 0x4CCE00, 0x4CCE20, 0x52e7e0, 0x580000, 0x5F0000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v464 — `FUN_006ECC80`（CLAS getter）受け手特定と band signature の裁定（V-464-1..3 完遂・旧残点 V-406-3 部分消化）
 
 - 採番: **v464**（旧残点群消化・probe prefix **v464_1..v464_2 の2本全 EXIT=0**）

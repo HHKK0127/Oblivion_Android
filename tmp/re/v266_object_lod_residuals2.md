@@ -1,3 +1,12 @@
+id: v266
+title: V266 — オブジェクト LOD 残点第2束（2件）（Oblivion.exe v1.2.0416 Steam）
+claim: クリーンルーム: 外部逆コンパイル由来コード未参照。結論は EXE 命令・実データからのみ導出。
+status: confirmed
+kind: 確定
+targets: 0x484019, 0x484129, 0x484105, 0x0001, 0x194, 0x703, 0x787, 0x3FFFFFFF, 0x42E0F3, 0x42E0FB, 0x483EDE, 0x483F26
+evidence: 確定, 未確定
+created: 2026-12-18
+
 # V266 — オブジェクト LOD 残点第2束（2件）（Oblivion.exe v1.2.0416 Steam）
 
 - 出典: `tmp/re/v258a_object_lod_residuals.md` 新規残点 V-258-3a / V-258-5a（serial 254/V254 低）

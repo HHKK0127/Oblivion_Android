@@ -1,3 +1,12 @@
+id: v287
+title: v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v76 データ関係マップ残件6点（2026-11-04）
+claim: 判定: 6点中 4点 [確定] / 2点 [部分確定]**
+status: confirmed
+kind: 確定
+targets: 0x68F970, 0x6F7070, 0xB3CAC0, 0x1000, 0xA88EA4, 0xa27150, 0x188, 0x604, 0xA2EFF0, 0xA88A3C, 0xB00, 0xB42754
+evidence: 確定, 部分確定
+created: 2026-11-04
+
 # v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v76 データ関係マップ残件6点（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼5 [優先度 P5]（出典 `tmp/re/v76_data_relationship_map.md` Part C）

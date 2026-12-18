@@ -1,3 +1,12 @@
+id: v688
+title: v688 裁定書 — chargen `vertical_scroll_marker`（束縛スロット 21 / #227・#217）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [確定(データ)] / [部分確定] / [未確定]。各結論の「知り方」は散文で添える。
+status: confirmed
+kind: 裁定
+targets: 0xFA1, 0x7DE, 0xFB0, 0xFB6, 0xFD9, 0x1389, 0x138C, 0x138D, 0x7D1, 0x7D2, 0x7DD, 0xFAF
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v688 裁定書 — chargen `vertical_scroll_marker`（束縛スロット 21 / #227・#217）
 
 - 対象: `Oblivion.exe`（`D:\re\Oblivion.exe`、**7,898,624 B**、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）と

@@ -1,3 +1,12 @@
+id: v280
+title: v280 — SLG 属性マスク束（4件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: [台帳==A||==A|B] 条件付き**: extra 0x4B ゲッタ(push 0x4B の FUN_004211C0 系)と type 0x18 コンテナ ops（0x4E0731-0x4E0757）、台帳==B||==A|B 条件で type {0x12,0xa,0x18}×formID bit{5,11,1
+status: confirmed
+kind: 確定
+targets: 0x5E10F0, 0x5E1500, 0x7FFFF000, 0x190, 0x2000000, 0x422E20, 0x548130, 0x5E1187, 0x5E1194, 0x5E11A0, 0x5E1200, 0xB33398
+evidence: 確定, 未確定
+created: 2026-11-04
+
 # v280 — SLG 属性マスク束（4件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 273（低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル・既存 tmp/re 上書き禁止）**

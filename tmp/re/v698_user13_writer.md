@@ -1,3 +1,12 @@
+id: v698
+title: v698 — `user13`(0xFBB "enabled") の書き手・消費者（#234 ③ / V-616-3）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。範囲は半開区間。
+status: confirmed
+kind: 確定
+targets: 0xFBB, 0x51FE90, 0x1C8, 0x419B10, 0x578ED0, 0x5C3440, 0xB38FC0, 0x588BD0, 0x58CEB0, 0x58CED0, 0x5AA958, 0x5C34D0
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-18
+
 # v698 — `user13`(0xFBB "enabled") の書き手・消費者（#234 ③ / V-616-3）
 
 - 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。read-only。

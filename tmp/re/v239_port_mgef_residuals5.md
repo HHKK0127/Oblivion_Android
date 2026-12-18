@@ -1,3 +1,12 @@
+id: v239
+title: v239_port_mgef_residuals5.md — 移植 MGEF 残点第5束（N-18 対象外記録・N-19/N-20 裁定）
+claim: 結論早見: 項1 **【対象外・未実施】**（ESM 本体再スキャン禁止により許可待ち。許可時に MGEF DATA+0x18..+0x34 を列挙）／項2 **【大部分解明】slot9(+0x24)=クラス別 payload writer で、汎用セーブ枠は slot8(+0x20)。SaveEditedForm 群
+status: confirmed
+kind: 裁定
+targets: 0xB3C0BC, 0x70E220, 0x749280, 0xB3A680, 0x4000, 0x4D3460, 0x9FEC80, 0xA469D4, 0xB33A35, 0xB3C0BB, 0x412960, 0x46B340
+evidence: 本文参照
+created: 2026-11-02
+
 # v239_port_mgef_residuals5.md — 移植 MGEF 残点第5束（N-18 対象外記録・N-19/N-20 裁定）
 
 - 作成: 2026-11-02 / 担当: TODO serial 232（V232・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

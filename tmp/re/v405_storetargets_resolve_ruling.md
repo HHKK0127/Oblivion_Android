@@ -1,3 +1,12 @@
+id: v405
+title: v405 — StoreTargets 解決系4件の裁定（#154・V-371-1/4/5 貫通）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C9B12, 0x6FDFF0, 0x0A010068, 0x6C5430, 0x7166B0, 0xA798C4, 0xA79EFC, 0xB3CD7C, 0xFFFF, 0x0A01006F, 0x55e000, 0x6C62E0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v405 — StoreTargets 解決系4件の裁定（#154・V-371-1/4/5 貫通）
 
 - 採番: **v405**（ai-todo #154 専用予約・probe prefix **v405_1..v405_18 の18本全 EXIT=0**）

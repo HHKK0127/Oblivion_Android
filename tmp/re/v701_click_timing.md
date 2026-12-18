@@ -1,3 +1,12 @@
+id: v701
+title: v701 — クリックの発火タイミング（DOWN / UP）（#234 ③）
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定]。根拠は 0xXXXXXX [capstone]。
+status: confirmed
+kind: 確定
+targets: 0x1B2C, 0x1B40, 0x4031e0, 0x58263f, 0xfa8, 0xfe1, 0x58251B, 0x4047AC, 0x4047C7, 0x5825E4, 0x58262E, 0x58ceb0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-18
+
 # v701 — クリックの発火タイミング（DOWN / UP）（#234 ③）
 
 - 対象チケット: **#234 ③**。port はタブを DOWN で遷移するため marker が見えない。原作が DOWN か UP かで遷移タイミングと hover の前後関係が決まる。

@@ -1,3 +1,12 @@
+id: v370
+title: v370 — RaceSexMenu 名前入力の検証ルールと入力制約の裁定（#144）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x5CCBB7, 0xB39440, 0x419A70, 0x579C10, 0x57DE00, 0x5CCADF, 0x5CD9C5, 0x408, 0xB38668, 0xB39438, 0xFDE, 0x154
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-12-18
+
 # v370 — RaceSexMenu 名前入力の検証ルールと入力制約の裁定（#144）
 
 - 採番: **v370**（#144 専用、probe prefix v370_1..v370_9）

@@ -1,3 +1,12 @@
+id: v241
+title: v241_port_mgef_residuals6.md — 移植 MGEF 残点第6束（N-21..N-23 裁定）
+claim: 結論早見: 項1 **【解明・前提訂正】セーブゲーム最上流の単一関数は FUN_00465130（TESSaveLoadGame::Save 相当）**。quicksave(FUN_00466AD0/0x466B00)/autosave(FUN_00466B70)/名前付き(FUN_00466BE0)/コンソール(FU
+status: confirmed
+kind: 裁定
+targets: 0xB33A34, 0xB33A35, 0x749280, 0x174, 0x400000, 0x40f, 0x4CBCED, 0x519320, 0x70E220, 0x9DAE90, 0x46AC50, 0x46B340
+evidence: 本文参照
+created: 2026-11-02
+
 # v241_port_mgef_residuals6.md — 移植 MGEF 残点第6束（N-21..N-23 裁定）
 
 - 作成: 2026-11-02 / 担当: TODO serial 234（V234・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

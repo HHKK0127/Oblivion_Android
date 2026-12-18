@@ -1,3 +1,12 @@
+id: v494
+title: v494 — lazy node 登録先＝hash map・4push site 完遂・`+0x18` usage 否定側の裁定（V-494-1..3 完遂・旧残点 V-406-3/V-406-4 継続第24弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb35eb8, 0x4D0E74, 0x4CBA80, 0x4d0ee6, 0x4D0E40, 0x4D0E5B, 0x4D0E7D, 0x65FECF
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v494 — lazy node 登録先＝hash map・4push site 完遂・`+0x18` usage 否定側の裁定（V-494-1..3 完遂・旧残点 V-406-3/V-406-4 継続第24弾）
 
 - 採番: **v494**（旧残点群消化・probe prefix **v494_1 の1本 EXIT=0**）

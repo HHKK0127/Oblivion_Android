@@ -1,3 +1,12 @@
+id: v327
+title: v327: v324 クラッシュ解析の新規残件 7 件の裁定（ai-todo #91 / 次束N）
+claim: 判定5段階: [確定]/[部分確定]/[推定]/[未確定]/[確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4C9A80, 0x49A7B8, 0x49A8A3, 0xB45DCC, 0x49A84E, 0xB45EEC, 0x49A8B0, 0x1AF6F8, 0x49A77F, 0x49A78B, 0x4C9A92, 0x1000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v327: v324 クラッシュ解析の新規残件 7 件の裁定（ai-todo #91 / 次束N）
 
 - 作成: 2026-11-07 / L1 report-only・クリーンルーム / 成果物は本ファイルのみ新規（probe は `%TEMP%\opencode\v327_*` prefix）

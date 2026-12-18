@@ -1,3 +1,12 @@
+id: v236
+title: v236_port_mgef_settings_residuals2.md — 移植 MGEF/設定 残点第2束（5件）
+claim: 結論早見: 項目1 **(a) flags 消費者の port 側経路＝現時点でゼロ（将来経路の想定を整理）／(b) 訂正ドラフト提示（実装は [PORT]）** ／ 項目2 **残り28関数を capstone で個別同定（INVI/VAMP/CUDI/SUDG/DIAR 等＝全 56 ヒットを用途特定、N-5 解消
+status: confirmed
+kind: 確定
+targets: 0x5E91E0, 0xB33704, 0x284, 0x613810, 0x68DA10, 0xB15A0C, 0xB3370C, 0x00B09E28, 0x4133E0, 0x6A24B0, 0x414EB0, 0x415D40
+evidence: 本文参照
+created: 2026-11-01
+
 # v236_port_mgef_settings_residuals2.md — 移植 MGEF/設定 残点第2束（5件）
 
 - 作成: 2026-11-01 / 担当: TODO serial 229（V229・中）「移植 MGEF/設定 残点第2束」

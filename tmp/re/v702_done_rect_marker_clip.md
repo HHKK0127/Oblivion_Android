@@ -1,3 +1,12 @@
+id: v702
+title: v702 — Done 要素の定義と marker のクリップ（#234 ③）
+claim: 判定語彙: [確定(XML)] / [部分確定] / [未確定]。根拠は ファイル:行 [XML]。
+status: confirmed
+kind: 確定
+targets: 0x1200
+evidence: 確定(XML), 部分確定, 未確定
+created: 2026-12-07
+
 # v702 — Done 要素の定義と marker のクリップ（#234 ③）
 
 - 対象チケット: **#234 ③**。Done の rect は 44 canvas だが marker 仕様は h=64 / y=15。はみ出しが正典か確認する。

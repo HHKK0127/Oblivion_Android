@@ -1,3 +1,12 @@
+id: v763
+title: v763 — `+0x54`（local translate x）2 系統の書込み順: `0x57E7C0`（入力）と tile render（`0x592755`）の前後確定
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x57E7C0, 0x58E870, 0x58FBA0, 0x57F170, 0x5821F0, 0x592390, 0x592755, 0x579ec4, 0x579f39, 0x582360, 0x40fda0, 0x579CF0
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-09
+
 # v763 — `+0x54`（local translate x）2 系統の書込み順: `0x57E7C0`（入力）と tile render（`0x592755`）の前後確定
 
 - 対象: `0x57E7C0`（入力 x/z 更新、`+0x54`/`+0x58`/`+0x5c` 書込み）、`FUN_00592390`（TileText vt slot[2]）、`0x579CF0`（menu-mode do-while）、`0x5821F0`、`0x57F170`、`0x58FBA0`（tile 木描画 R）、`0x58E870`。

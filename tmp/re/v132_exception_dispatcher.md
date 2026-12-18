@@ -1,3 +1,12 @@
+id: v132
+title: V132: オペコード表 +0x1C 例外 dispatcher 4 件の切り分け
+claim: V132: オペコード表 +0x1C 例外 dispatcher 4 件の切り分け
+status: confirmed
+kind: 確定
+targets: 0x1000, 0x500130, 0x183, 0x4FDE30, 0x1171, 0x1059, 0x500150, 0x4FEF80, 0xB0A11C, 0x114D, 0x1170, 0x513280
+evidence: 本文参照
+created: 2026-10-27
+
 # V132: オペコード表 +0x1C 例外 dispatcher 4 件の切り分け
 
 - 日付: 2026-10-27（opencode サブエージェント・分析専任／docs 編集なし）

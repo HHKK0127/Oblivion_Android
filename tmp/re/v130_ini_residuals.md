@@ -1,3 +1,12 @@
+id: v130
+title: V130: INI 設定系の残点束（type c/h/a・lpDefault・動的ノード・0xB07AD8・path 衝突・s60 照合）
+claim: V130: INI 設定系の残点束（type c/h/a・lpDefault・動的ノード・0xB07AD8・path 衝突・s60 照合）
+status: confirmed
+kind: 確定
+targets: 0xB07AD8, 0x108, 0x4A7980, 0xB07BF0, 0x104, 0x4A83C0, 0x4A83F0, 0x10C, 0x4040E0, 0xB07BF4, 0x110, 0x114
+evidence: 本文参照
+created: 2026-10-26
+
 # V130: INI 設定系の残点束（type c/h/a・lpDefault・動的ノード・0xB07AD8・path 衝突・s60 照合）
 
 - 作成日: 2026-10-26 / タスク: V130（優先度: 中） / 出典: `tmp/re/v91_ini_defaults.md` §8 残点 1〜5, 7（6 = `.data` スキャンの原理的限界は本タスク対象外）

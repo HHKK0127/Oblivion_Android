@@ -1,3 +1,12 @@
+id: v373
+title: v373 — registry `0xB3CD7C` の正体と 48B stride オブジェクトの種別の裁定（#45 N5b ④の最終確定・V-372-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3CD7C, 0x6C8220, 0x6C6910, 0x700010, 0xA79984, 0xA79E54, 0xB3CBA4, 0x6C5EE0, 0x6C5F50, 0x6CC4E0, 0x6CFC05, 0x6CFDE5
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v373 — registry `0xB3CD7C` の正体と 48B stride オブジェクトの種別の裁定（#45 N5b ④の最終確定・V-372-1）
 
 - 採番: **v373**（#45 N5b の残点 V-372-1 消化、probe prefix v373_1..v373_4）

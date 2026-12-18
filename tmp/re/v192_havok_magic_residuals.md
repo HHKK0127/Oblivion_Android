@@ -1,3 +1,12 @@
+id: v192
+title: v192_havok_magic_residuals.md — havok/magic/pathing 残点束（v186 R1-R10 / v188 R-1..R-7）
+claim: 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造は判明・一部未 / [推定] = 論理推定 / [残] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0x8D95A0, 0xB15748, 0x898ED0, 0x5FAAE0, 0x413470, 0x484DF0, 0x484E50, 0x686265, 0x6862AA, 0x68C0F0, 0x400000, 0x447DF0
+evidence: 確定
+created: 2026-10-29
+
 # v192_havok_magic_residuals.md — havok/magic/pathing 残点束（v186 R1-R10 / v188 R-1..R-7）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 180 (V180) — **親セッションによる直接解析**（サブエージェントのサーバ再起動による中断を受け、inline 継続）

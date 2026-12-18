@@ -1,3 +1,12 @@
+id: v517
+title: v517 — `FUN_0046C460` ctor 完遂（current id 初期化）・`FUN_0060D0A0`＝empty stub・type10 extra の裁定（V-517-1..3 完遂・旧残点 V-406-3 継続第47弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x800
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v517 — `FUN_0046C460` ctor 完遂（current id 初期化）・`FUN_0060D0A0`＝empty stub・type10 extra の裁定（V-517-1..3 完遂・旧残点 V-406-3 継続第47弾）
 
 - 採番: **v517**（旧残点群消化・probe prefix **v517_1 の1本 EXIT=0**（初回構文エラー→修正再実行））

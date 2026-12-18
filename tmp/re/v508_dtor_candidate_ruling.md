@@ -1,3 +1,12 @@
+id: v508
+title: v508 — `FUN_004492E0`＝list free（ctor 訂正候補）・未観測 bit 0件・string copy wrapper 本体の裁定（V-508-1..3 完遂・旧残点 V-406-3 継続第38弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb30d28, 0x401f20, 0x98c072, 0x442630, 0x447d00, 0x52eaf0, 0x98541a, 0xcd4, 0x401F00, 0x4492E0, 0x449560
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v508 — `FUN_004492E0`＝list free（ctor 訂正候補）・未観測 bit 0件・string copy wrapper 本体の裁定（V-508-1..3 完遂・旧残点 V-406-3 継続第38弾）
 
 - 採番: **v508**（旧残点群消化・probe prefix **v508_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v180
+title: v180_letter_rows_audit.md — 旧 letter-row 55 件の棚卸しと V 系束化起票案
+claim: 入力（読取専用）: tmp/re/TODO_re49.md（581 行 / 155,612 B 全文読解） / tmp/re/x002_data_relmap2.md（§3-①・§4-4・§5） / docs/RE_ANALYSIS_ROADMAP.md（272 行 / 38,799 B） / tmp/re/ の v・
+status: confirmed
+kind: 確定
+targets: 0x410, 0x8A2650, 0x4FDE30, 0xA71814, 0xAA3E80, 0xB0AF48, 0x5F2820, 0x670CA0, 0x69AC50, 0x69BA90, 0x6A83D0, 0xB13228
+evidence: 確定
+created: 2026-10-29
+
 # v180_letter_rows_audit.md — 旧 letter-row 55 件の棚卸しと V 系束化起票案
 
 - 作成日: 2026-10-29 / 担当: TODO 棚卸しサブエージェント（TODO serial 167 / V167・低の分析専任）

@@ -1,3 +1,12 @@
+id: v414
+title: v414 — `[TESActorBaseData+0xE]`＝**level [確定(命令)]** と `Player[+0x24]` クラス同定（V-413-1／V-412-1／V-412-3 一挙解決・派生残点第6弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x467270, 0x4677F0, 0xA3B654, 0x104, 0x50AAA0, 0x50CE09, 0x66C47B, 0x170, 0x4672, 0x50AB5E, 0x50AB6A, 0x50AB73
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v414 — `[TESActorBaseData+0xE]`＝**level [確定(命令)]** と `Player[+0x24]` クラス同定（V-413-1／V-412-1／V-412-3 一挙解決・派生残点第6弾）
 
 - 採番: **v414**（派生残点群・probe prefix **v414_1..v414_3 の3本全 EXIT=0**）

@@ -1,3 +1,13 @@
+id: v184b
+title: v184 — 束D 音響・入力・CRT・I/O 少数残件束（F2 + O4 + s81 残9 の当該分）
+claim: 結論**: AM+0xA6 = bAudioActive。FUN_6ACAB0（発音予約）0x6ACB14 cmp byte [edi+0xa6],0 / je 0x6acb59 で分岐:
+status: confirmed
+kind: 確定
+targets: 0x1BD5, 0x42F610, 0x9860F0, 0x403520, 0x986300, 0x42F4C0, 0x9862C0, 0x986680, 0xA785E8, 0x1BD8, 0x42C798, 0x6AB4B6
+evidence: 確定, 未確定
+part: b
+created: 2026-10-29
+
 # v184 — 束D 音響・入力・CRT・I/O 少数残件束（F2 + O4 + s81 残9 の当該分）
 # =====================================================================================
 # 対象: Oblivion.exe v1.2.0416 (Steam, ImageBase 0x400000)

@@ -1,3 +1,12 @@
+id: v561
+title: v561 — U5 裁定書: `race_button_done`(id=90) の未入力・未選択時の原版挙動（ai-todo #161）
+claim: 判定: [確定] / [確定(命令)] / [確定(XML+命令)] / [確定負] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5CCA09, 0xFAE, 0x5CC200, 0x5CC8BA, 0x5CCA77, 0x5CCBB7, 0xB39438, 0xB39440, 0x57D2F0, 0x57DD90, 0x5C30C0, 0x5C3110
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-19
+
 # v561 — U5 裁定書: `race_button_done`(id=90) の未入力・未選択時の原版挙動（ai-todo #161）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe v561_1 ほか）＋ BSA 実物 `menus\chargen\race_sex_menu.xml`（21,451 B）。

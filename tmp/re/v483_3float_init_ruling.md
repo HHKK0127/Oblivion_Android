@@ -1,3 +1,12 @@
+id: v483
+title: v483 — 3float 群＝対で処理・NaN 修正 log・`DAT_00B37D00` init fn の裁定（V-483-1..3 完遂・旧残点 V-406-3/V-406-4 継続第13弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb37d00, 0x419A70, 0xB11E2C, 0xB11E34, 0x00000008, 0x981FB4, 0x9EDEAA, 0xA20120, 0x4D9000, 0x4E2000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v483 — 3float 群＝対で処理・NaN 修正 log・`DAT_00B37D00` init fn の裁定（V-483-1..3 完遂・旧残点 V-406-3/V-406-4 継続第13弾）
 
 - 採番: **v483**（旧残点群消化・probe prefix **v483_1 の1本 EXIT=0**）

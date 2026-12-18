@@ -1,3 +1,12 @@
+id: v642
+title: v642 — HandleClick arg1 の意味・`[esp+0x1c]`・比較 trait の確定
+claim: 判定語彙**: [確定(命令)] / [確定(データ)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0x5CC277, 0x5CC8A3, 0x5CCBF4, 0x170, 0x526f00, 0x5C3110, 0x5CC25A, 0x5CC2A8, 0x5CC2FC, 0x5CC358, 0x5CC8AC
+evidence: 確定(命令), 確定(データ), 部分確定, 未確定
+created: 2026-11-23
+
 # v642 — HandleClick arg1 の意味・`[esp+0x1c]`・比較 trait の確定
 
 - **日付**: 2026-11-23

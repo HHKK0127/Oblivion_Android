@@ -1,3 +1,12 @@
+id: v665
+title: v665 BSA と UI データの所在（#217/#218/#224 の前提）
+claim: v668 の結論（tmp/re/v668_skillsmenu_scope.md:90-93）と一致: EXE は chargen_skill_template（0xA6D758、参照は 0x5D6296 の 1 件）を引くが、データ側は skills_template。
+status: confirmed
+kind: 確定
+targets: 0x70C, 0xA6D758, 0xF6B, 0xFC0, 0x150BB8, 0x28C, 0x2F6A7, 0x4028, 0x5D6296, 0x8E0, 0x9B2, 0xA4B
+evidence: 本文参照
+created: 2026-12-02
+
 # v665 BSA と UI データの所在（#217/#218/#224 の前提）
 
 - 目的: UI データ（chargen XML・フォント・ローディングテクスチャ）がどのアーカイブにあり、なぜアプリで読めていないかを確定する。

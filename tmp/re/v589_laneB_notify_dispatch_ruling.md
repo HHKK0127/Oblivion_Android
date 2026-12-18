@@ -1,3 +1,12 @@
+id: v589
+title: v589 — Lane B 統合: id98 送信元は静的定数として不存在（v573 の「`call [reg+0x0c]` 247件＝通知入口」を [確定負] に訂正）・真の通知ディスパッチ形式の確定（ai-todo #161 フォロー）
+claim: 先行: tmp/re/v573_id98_source_survey_ruling.md（本裁定で一部訂正）／tmp/re/v570_racenotify_dispatch_ruling.md（id98 act）
+status: confirmed
+kind: 裁定
+targets: 0x5CC200, 0x3EA, 0x40C, 0x5821F0, 0x3EB, 0x3FE, 0x3FF, 0x40E, 0x579970, 0x57CDE0, 0x589B70, 0x5A5E00
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v589 — Lane B 統合: id98 送信元は静的定数として不存在（v573 の「`call [reg+0x0c]` 247件＝通知入口」を [確定負] に訂正）・真の通知ディスパッチ形式の確定（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（Lane B probe **v600_1〜v600_21**・全 EXIT=0・冒頭 Test-Path、`.text` 全域 linear 逆アセンブル 2,258,077 命令）。

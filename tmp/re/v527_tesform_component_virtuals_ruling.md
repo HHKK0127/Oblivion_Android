@@ -1,3 +1,12 @@
+id: v527
+title: v527 — `TESForm` vtable slot `+0x08`＝component 複写／`+0x0C`＝component 比較（cast 先 TD＝`BaseFormComponent`）・`+0x10`＝dtor（`FUN_0046C280` で manager 解除）・`0x60D0A0`＝裸 `re
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x60D0A0, 0xB031EC, 0x46B800, 0x46B870, 0x46C280, 0x68F970, 0xA3BE3C, 0x4000, 0x46ABF0, 0x46AC10, 0x46AC30, 0x46AC50
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v527 — `TESForm` vtable slot `+0x08`＝component 複写／`+0x0C`＝component 比較（cast 先 TD＝`BaseFormComponent`）・`+0x10`＝dtor（`FUN_0046C280` で manager 解除）・`0x60D0A0`＝裸 `ret` stub の裁定（V-527-1..3 完遂・旧残点 V-406-3 継続第57弾）
 
 - 採番: **v527**（旧残点群消化・probe prefix **v527_1..3 全3本 EXIT=0**）

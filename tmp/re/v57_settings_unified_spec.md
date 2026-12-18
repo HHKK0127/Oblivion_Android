@@ -1,3 +1,12 @@
+id: v57
+title: V57 — 設定・キー・表示名 統合移植仕様書
+claim: ・型判定 0x4A78D0 — INI 型表(b/c/f/i/r/a/s/u/h) と ESM GMST 型判別('f'→5/'i'→3/'s'→6) が**同一関数**
+status: confirmed
+kind: 確定
+targets: 0xB35574, 0x419A70, 0x10C, 0xB33508, 0x514100, 0xB07BF0, 0xB35468, 0x41BAE0, 0x108, 0x4A7980, 0x55E000, 0xB37B88
+evidence: 本文参照
+created: 2026-10-24
+
 # V57 — 設定・キー・表示名 統合移植仕様書
 
 - 作成日: 2026-10-24 / 作業dir: `C:\Users\hiroki.kogarumai\Oblivion_Android`

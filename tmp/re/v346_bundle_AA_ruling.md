@@ -1,3 +1,12 @@
+id: v346
+title: v346 — 次束AA（#119）: v344 §6＋v345 §4 静的残件 5 件の裁定＋レビュー（自己 probe 欠陥 2 の顕在化）
+claim: 判定語: 5 段階・旧結論は削除せず §5 訂正節で併記
+status: confirmed
+kind: 裁定
+targets: 0x6BB260, 0x468A40, 0x4D7C50, 0x446CB0, 0x5239C0, 0x4040E0, 0x6AB570, 0x6AE720, 0x4129A0, 0x449, 0x4FBDB0, 0x66BFA0
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-09
+
 # v346 — 次束AA（#119）: v344 §6＋v345 §4 静的残件 5 件の裁定＋レビュー（自己 probe 欠陥 2 の顕在化）
 
 - 作成: 2026-11-09 / L1 report-only / 静的のみ（ReverseEngineering レーン＝オリジナルデータ解析／main=ゲーム作製 の分担 2026-11-09 承認）

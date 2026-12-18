@@ -1,3 +1,12 @@
+id: v267
+title: v267_process_havok_residuals14.md — process/Havok 残点第14束（V-255-14）
+claim: 方針: 各件「[確定]/[推定]/[未確定]＋VA・証拠」。「確認できず」と「不存在証明」を区別
+status: confirmed
+kind: 確定
+targets: 0x9187A0, 0x9484E0, 0x947FA0, 0xA98240, 0xAA2B4C, 0xAA2B54, 0x68F970, 0x8B0E10, 0x947EE0, 0xAA2B10, 0x9266A0, 0xAA2B44
+evidence: 確定, 未確定
+created: 2026-11-03
+
 # v267_process_havok_residuals14.md — process/Havok 残点第14束（V-255-14）
 
 - 対象: `Oblivion.exe`（Steam v1.2.0416）／出典: `tmp/re/v259_process_havok_residuals13.md` §6-2 の新規残点 6 件

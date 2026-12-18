@@ -1,3 +1,12 @@
+id: v260
+title: V260 — .lod エントリ→描画行列の合成消費者（Oblivion.exe v1.2.0416 Steam）
+claim: クリーンルーム: 外部逆コンパイル由来コード未参照。結論は EXE 命令・実データからのみ導出
+status: confirmed
+kind: 確定
+targets: 0x7B4010, 0x4BAA80, 0x812510, 0x11C, 0xA7E38C, 0x4BA2D0, 0x4BCEF0, 0x70ACF0, 0x802AE0, 0xB2C33C, 0x4BA780, 0x813490
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-03
+
 # V260 — .lod エントリ→描画行列の合成消費者（Oblivion.exe v1.2.0416 Steam）
 
 - 依頼: 実装セッションからの依頼1（`p65-objlod-render` ブロッカー）—「.lod エントリ（formId+pos+rot yaw+scale）から描画ノードの行列を最終的に組み立てる関数」の特定

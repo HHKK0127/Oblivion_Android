@@ -1,3 +1,13 @@
+id: v353a
+title: v353 — #124 裁定: RaceSexMenu の page（user0）対応表とスライダー集合
+claim: ページ可視化（XML [確定]）: pane の <visible> me().user0 == RaceSexMenu.user0。pane 側 user0 は spawn 時 [esp+0x14]（＝id と同一値）＝**ページ鍵は pane の clone id**。初期 user0=0 の pane（Main）
+status: confirmed
+kind: 裁定
+targets: 0xB38F70, 0xFAE, 0x5C3110, 0xB38F78, 0x416, 0x5C3574, 0xB38F88, 0xB38F90, 0xB38FA8, 0xB38FE0, 0xB39000, 0xB39040
+evidence: 確定, 部分確定, 未確定
+part: a
+created: 2026-11-11
+
 # v353 — #124 裁定: RaceSexMenu の page（user0）対応表とスライダー集合
 
 日期: 2026-11-11（ReverseEngineering レーン・ses_e55f5e1e1ffe 継続）

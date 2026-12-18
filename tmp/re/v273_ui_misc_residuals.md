@@ -1,3 +1,12 @@
+id: v273
+title: v273 — UI/杂多残点束（3件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: 判定: 解明 [確定]**（証拠: v273_1_out.txt S1/S2、v273_1b_out.txt S5/S6/S7、v273_1c_out.txt S10/S11/S12/S14、v273_1d_out.txt S15/S16/S17、v273_1e_out.txt A/B/C。機械語アンカー: 68 86
+status: confirmed
+kind: 確定
+targets: 0x3F6, 0x5926F3, 0x592784, 0x5927AD, 0xB06C74, 0x386, 0x590310, 0x388, 0x581873, 0x5902D1, 0x5926BC, 0x5AF440
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-04
+
 # v273 — UI/杂多残点束（3件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 266（V266・低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル）**

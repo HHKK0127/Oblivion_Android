@@ -1,3 +1,12 @@
+id: v311
+title: v311_label_dispatch_crosscheck.md — B-1: 80 ラベル ↔ 保存側 dispatch ↔ CHANGE_* 67 件 双方向突合表（Phase1）
+claim: 判定の軸は「**ラベル ↔ 保存側 dispatch**」の突合。CHANGE_* 対応は専用列で示し、CHANGE 欠如それ自体は減点しない（対応外の明示が本表の役割のため）。
+status: confirmed
+kind: 確定
+targets: 0x465860, 0x800, 0x10000000, 0x2000000, 0x20000, 0x10000, 0x400, 0x465130, 0x8000000, 0x100000, 0x1000000, 0x200000
+evidence: 確定, 部分確定
+created: 2026-11-07
+
 # v311_label_dispatch_crosscheck.md — B-1: 80 ラベル ↔ 保存側 dispatch ↔ CHANGE_* 67 件 双方向突合表（Phase1）
 
 - 作成日: 2026-11-07 / 担当: 静的解析サブエージェント（ai-todo #72 B-1・親セッション成果）

@@ -1,3 +1,12 @@
+id: v402
+title: v402 — fn `0x6CA440` の正式名（テキスト Save か Debug dump か）の裁定（#153 ⑥-8・V-387-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x1100, 0x6CA440, 0x6C87A0, 0x495120, 0x4964f0, 0x49FF20, 0x49FF2A, 0x63E9D4, 0x63EA20, 0x678C34, 0x678C80, 0x68F970
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v402 — fn `0x6CA440` の正式名（テキスト Save か Debug dump か）の裁定（#153 ⑥-8・V-387-1）
 
 - 採番: **v402**（ai-todo #153 束の第13弾＝低10件の第8弾、probe prefix v402_1..v402_7）

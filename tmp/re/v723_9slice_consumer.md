@@ -1,3 +1,12 @@
+id: v723
+title: v723 — 9-slice (generic_background) の consumer と分割規則
+claim: 判定語 [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xFD9, 0xFDA, 0x58F1AC, 0xA69110, 0xFE7, 0xFE8, 0x588BD0, 0x591600, 0x58EEEC, 0x58EF7D, 0xFD2, 0xFD4
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-09
+
 # v723 — 9-slice (generic_background) の consumer と分割規則
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

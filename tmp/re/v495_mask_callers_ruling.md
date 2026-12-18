@@ -1,3 +1,12 @@
+id: v495
+title: v495 — mask 値 census・`FUN_0045A500` callers・return carrier の裁定（V-495-1..3 完遂・旧残点 V-406-3/V-406-4 継続第25弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x1000000, 0x45B6D5, 0x45CF88, 0x45D0DC, 0x45B6E7, 0x45B745, 0x45B757, 0x45B769
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v495 — mask 値 census・`FUN_0045A500` callers・return carrier の裁定（V-495-1..3 完遂・旧残点 V-406-3/V-406-4 継続第25弾）
 
 - 採番: **v495**（旧残点群消化・probe prefix **v495_1 の1本 EXIT=0**）

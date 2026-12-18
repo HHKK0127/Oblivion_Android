@@ -1,3 +1,12 @@
+id: v741
+title: v741 — 分岐条件の構成要素を閉じる
+claim: → **[esp+0x17] = (GetFloat(ishtml) > 0.0)**。ishtml == 0（未設定）と負は 0。[確定(命令)]
+status: confirmed
+kind: 確定
+targets: 0xFD4, 0x578C10, 0x58CA00, 0xA2FAA8, 0xFCB, 0xFD8, 0x57D7A0, 0x592680, 0x576A30, 0x58CEB0, 0xFCA, 0x578CA8
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v741 — 分岐条件の構成要素を閉じる
 
 - 対象: `FUN_00592390` の分岐（`0x592680`〜`0x5926B6`）と `0x58CEB0`/`0x58CA00`/`0x578C10`/`0x57D7A0`。

@@ -1,3 +1,12 @@
+id: v442
+title: v442 — 許可リスト・flag-B chain root・`[esp+0x5c]` 経路確定の裁定（V-442-1..3 完遂・派生残点第34弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x40A29D, 0x409E80, 0x40A262, 0x4FB160, 0x56A464, 0xffff, 0x200, 0x4FB1A1, 0x56ADAC
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v442 — 許可リスト・flag-B chain root・`[esp+0x5c]` 経路確定の裁定（V-442-1..3 完遂・派生残点第34弾）
 
 - 採番: **v442**（派生残点群・probe prefix **v442_1..v442_3 の3本全 EXIT=0**）

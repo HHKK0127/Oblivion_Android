@@ -1,3 +1,12 @@
+id: v432
+title: v432 — keyword registry lookup と id→record lookup の裁定（V-432-1 完遂・派生残点第24弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x100, 0x1000, 0xB0A2C8, 0xB0B420, 0x182, 0xB0A2CC, 0xB0C8C0, 0x1170, 0x4FCA70, 0x4FCB2B, 0x4FCA30, 0x4FCA6F
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v432 — keyword registry lookup と id→record lookup の裁定（V-432-1 完遂・派生残点第24弾）
 
 - 採番: **v432**（派生残点群・probe prefix **v432_1 全 EXIT=0**）

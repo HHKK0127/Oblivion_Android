@@ -1,3 +1,12 @@
+id: v310
+title: v310 — Warnings 経路残点の最終裁定（0x5723E0 flush 審査・0xA37B78/0xA52A98 全文確定）
+claim: 役割裁定: 「unique debug text」200 エントリ×0x1C テーブルの lookup/upsert — flush ではない。[確定]**
+status: confirmed
+kind: 裁定
+targets: 0x4A7A60, 0x5723E0, 0xA37B78, 0xA52A98, 0x466D50, 0x4941A0, 0x4943A0, 0x44F3D0, 0x533D30, 0x494480, 0x57B8E0, 0x465860
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v310 — Warnings 経路残点の最終裁定（0x5723E0 flush 審査・0xA37B78/0xA52A98 全文確定）
 
 - 対象バイナリ: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam)

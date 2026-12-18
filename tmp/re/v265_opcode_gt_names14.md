@@ -1,3 +1,12 @@
+id: v265
+title: v265_opcode_gt_names14.md — opcode/GT 殘点 第14束（7件）
+claim: ⇒ **裁定: PlayerCharacter は Actor と同じ「no-arg・返り値 0xDC ptr」契約のオーバーライドで、PC 固有 2 代を優先して Actor 実装に委譲するラッパー。署名衝突は存在しない（v257 の誤読訂正）。**
+status: confirmed
+kind: 確定
+targets: 0x164, 0x17C, 0x5DC, 0xB0614C, 0xB33A98, 0x46C2F0, 0x4A8F90, 0x5CC, 0x608, 0xB3BAD0, 0x588, 0x650017
+evidence: 確定, 未確定
+created: 2026-11-03
+
 # v265_opcode_gt_names14.md — opcode/GT 殘点 第14束（7件）
 
 - 作成日: 2026-11-03 / 担当: TODO serial 253 (V253・低) spawning / 分析: サブエージェント

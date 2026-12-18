@@ -1,3 +1,12 @@
+id: v24
+title: V24 — MGEF fourcc コード空間の確定と名空間区分 (Oblivion.exe v1.2.0416)
+claim: ## ⚠️ 訂正（2026-10-23、V32/V35 により本ファイルの結論を上書き）
+status: confirmed
+kind: 確定
+targets: 0x00000000, 0x417551, 0x418651, 0x68DA10, 0x9FEA90, 0x413A90, 0x417AF0, 0x4180C9, 0x4FB580, 0x504050, 0x6126B0, 0x613880
+evidence: 本文参照
+created: 2026-10-23
+
 # V24 — MGEF fourcc コード空間の確定と名空間区分 (Oblivion.exe v1.2.0416)
 
 > 作成日: 2026-10-23 / 手法: `push imm32`(opcode `0x68`) のバイト走査（int3 パディングを跨いで可）

@@ -1,3 +1,12 @@
+id: v304
+title: v304_ref_change_state_evidence.md — serial 286 前半（REF change state 証拠棚卸し・本体側）
+claim: 判定サマリ: **(1)=確定: 変更状態フォーマッタ FUN_00453A90 の全構造 / (2)=確定: 66 種の列挙=エンジンが認識する REF 変更の完全カタログ / (3)=確定（負）: 変更レコードに 4cc サブレコード名なし / (4)=確定: 圧縮=zlib 静的リンク / (5)=手順書: サン
+status: confirmed
+kind: 確定
+targets: 0x170, 0x457A8C, 0x458E38, 0x458E50, 0x800, 0xA36430, 0x174, 0x453A90, 0x45AE65, 0x45CD9F, 0x5E4080, 0x100
+evidence: 確定, 未確定
+created: 2026-11-06
+
 # v304_ref_change_state_evidence.md — serial 286 前半（REF change state 証拠棚卸し・本体側）
 
 - 作成日: 2026-11-06 / 担当: 本セッション inline（#65 の本体部分。サブエージェント側=CHANGE_*/TES4SAVEGAME 棚卸しは v305 に統合予定）

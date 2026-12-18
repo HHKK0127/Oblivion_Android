@@ -1,3 +1,12 @@
+id: v777
+title: v777 — XML trait の文書定義とコードの乖離（wraplimit / ishtml / wrapwidth / wraplines）
+claim: ラベル: 文書由来は [確定(文書)]。**文書一致はコードの [確定(命令)] に上げない（補強止まり）**。乖離は**コードを正**とする。
+status: confirmed
+kind: 確定
+targets: 0xFD5, 0xFD6, 0xFD8, 0xFCA, 0xFD4, 0x0FD4, 0x0FD5, 0x0FD6, 0x0FD8, 0x57625E, 0x576670, 0x57D7A0
+evidence: 確定(命令)
+created: 2026-12-09
+
 # v777 — XML trait の文書定義とコードの乖離（wraplimit / ishtml / wrapwidth / wraplines）
 
 - 依頼: A4。XML trait の**文書定義**を取り、コードとの**乖離**を記録する。特に `wraplimit`（0xFD5）と `ishtml`（0xFD8）。

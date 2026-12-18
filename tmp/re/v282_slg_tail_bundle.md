@@ -1,3 +1,12 @@
+id: v282
+title: v282 — SLG tail 束（serial 275・3件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: set!=0（立上げ）: 0x4D9342 bit11 立→全スキップ退出。type==0x12(ACTR): extra 先頭 6B73A0 で音 active 判定→非 active 時 41E160([refr+0x44],0x5B)＝**RemoveExtra(ExtraSound)**＋base+0x54 キ
+status: confirmed
+kind: 確定
+targets: 0xB33A1C, 0x150, 0xA46C44, 0xB33A10, 0xB33398, 0xB33A98, 0x244, 0x4E0F80, 0xB33B00, 0x40F511, 0x446892, 0x4468B4
+evidence: 確定
+created: 2026-11-04
+
 # v282 — SLG tail 束（serial 275・3件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 275（低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル・既存 tmp/re 上書き禁止）**

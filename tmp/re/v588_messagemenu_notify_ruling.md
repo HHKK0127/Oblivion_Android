@@ -1,3 +1,12 @@
+id: v588
+title: v588 — V-587-2 クローズ: `0x5BCDD0` は MessageMenu の通知ハンドラ（vtable slot3）で `id==2` のとき応答バイトを確定（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)]
+status: confirmed
+kind: 裁定
+targets: 0x5BCDD0, 0x5BC6B0, 0x5BCCB0, 0xA6CE5C, 0x5BCDE7, 0xA6CE68, 0x60CF60, 0x5BC4A0, 0x5BC510, 0x5BC690, 0x5BC770, 0x890B90
+evidence: 確定(命令)
+created: 2026-11-20
+
 # v588 — V-587-2 クローズ: `0x5BCDD0` は MessageMenu の通知ハンドラ（vtable slot3）で `id==2` のとき応答バイトを確定（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v588_1**・1本 EXIT=0・冒頭 Test-Path）。

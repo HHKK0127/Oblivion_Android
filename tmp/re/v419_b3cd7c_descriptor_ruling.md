@@ -1,3 +1,12 @@
+id: v419
+title: v419 — `0xB3CD7C` singleton の中身・初期化経路・設計意図の裁定と `0x6D0450`（dump virtual）の同定（V-419-1／V-419-2・派生残点第11弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3CD7C, 0xB3CDF8, 0x6D0450, 0x70E220, 0xA02E80, 0xA7913C, 0xB3FC98, 0xA02E00, 0xA09D9A, 0xA2BC5C, 0xB3F684, 0x30C00
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v419 — `0xB3CD7C` singleton の中身・初期化経路・設計意図の裁定と `0x6D0450`（dump virtual）の同定（V-419-1／V-419-2・派生残点第11弾）
 
 - 採番: **v419**（派生残点群・probe prefix **v419_1..v419_7 の7本全 EXIT=0**）

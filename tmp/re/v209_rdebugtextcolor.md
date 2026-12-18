@@ -1,3 +1,12 @@
+id: v209
+title: V209: `rDebugTextColor` packed 色バイト順の RE 裏取り（2026-10-31）
+claim: （RE 登録値 / 移植実装 / コード内コメント / テスト期待値）を、**EXE 一次証拠で裁定**する。
+status: confirmed
+kind: 確定
+targets: 0xFFFBE9FF, 0xB12DAC, 0x00FF0000, 0xAABB, 0x571900, 0xA4052C, 0x005719F0, 0x0057273E, 0x00B12DAC, 0x400, 0x400000, 0x401000
+evidence: 本文参照
+created: 2026-10-31
+
 # V209: `rDebugTextColor` packed 色バイト順の RE 裏取り（2026-10-31）
 
 - 目的: rel1（`tmp/re/relcheck_20261029/rel1_ini_type_agreement.md` §3）で提起された 4 者不整合

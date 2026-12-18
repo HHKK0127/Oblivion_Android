@@ -1,3 +1,12 @@
+id: v731
+title: v731 / v732 — 変更検出（FUN_005C28F0 のガード）と `[0xB37D00]` ガード読取
+claim: 先行（再開しない）: v696（0x5C28F0 の書き込み全列挙・commit 結論）／v697／v719（[0xB37D00] の同定 = iClassCharactergenClass = formID 0x230E6）／v709（race=0 ガード）／v720（[player+0x184]/[player+0
+status: confirmed
+kind: 確定
+targets: 0xB37D00, 0x104, 0x5C2ABC, 0x184, 0x1DC, 0x170, 0x230E6, 0x5222D0, 0x5C28F0, 0x5C2983, 0x51c090, 0x650
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v731 / v732 — 変更検出（FUN_005C28F0 のガード）と `[0xB37D00]` ガード読取
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。探索は `/mnt/d/re/objdump_text.txt` + `addr_index.tsv` の grep のみ（raw 行を引用）。

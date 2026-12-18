@@ -1,3 +1,14 @@
+id: v958
+title: v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v93-bundle 2026-11-05）
+claim: 判定: [確定] — 378 が正。377 は反証。**
+status: confirmed
+kind: 確定
+targets: 0xa5e194, 0x9F0D56, 0xA5D55D, 0x4009D0, 0x400E00, 0x009F0D50, 0x009F0D55, 0x009F0D5A, 0x009F0D5F, 0x009F0D64, 0x009F0D69, 0x009F0D6E
+evidence: 確定
+alias_of: v280
+id_prev: v280
+created: 2026-11-05
+
 # v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v93-bundle 2026-11-05）
 
 - 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼1 [優先度 a]（出典 v81 §7-3）

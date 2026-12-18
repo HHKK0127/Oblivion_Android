@@ -1,3 +1,12 @@
+id: v791
+title: v791 — 残る census 盲点の分類（click / repeat / line / returnvalue）
+claim: v791 — 残る census 盲点の分類（click / repeat / line / returnvalue）
+status: hypothesis
+kind: 推測
+targets: 0xFE1, 0x58B220, 0xFA8, 0xFEE, 0x588BD0, 0x7D1, 0xFE2, 0xFE3, 0xFE5, 0x57FBF1, 0x57FC27, 0x5898f0
+evidence: 本文参照
+created: 2026-12-09
+
 # v791 — 残る census 盲点の分類（click / repeat / line / returnvalue）
 
 - 目的: v790 の 3 値分類を、即値 census で 0 だった残りの trait（click/repeat/line/returnvalue 系）へ拡張する。特に **`clickedfunc` のボタン発火経路**を実際に確認する。

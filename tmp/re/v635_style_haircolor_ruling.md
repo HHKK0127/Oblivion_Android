@@ -1,3 +1,12 @@
+id: v635
+title: v635 — 214 Style / 215 Hair Color の裁定: bool 反転ではなく index 巡回（wrap）（ai-todo #201）
+claim: 先行: tmp/re/v570_racenotify_dispatch_ruling.md（0x5CC200 の 28 ブロック dispatch 表）／tmp/re/v634_pane_names_global_ruling.md（pane id の裁定）
+status: confirmed
+kind: 裁定
+targets: 0x8f0, 0x870, 0x5CC200, 0x88C, 0xB39330, 0xFAE, 0xFB2, 0x005C4630, 0x009F76F0, 0x588BD0, 0x5C3440, 0x5CDF29
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+created: 2026-11-28
+
 # v635 — 214 Style / 215 Hair Color の裁定: bool 反転ではなく index 巡回（wrap）（ai-todo #201）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam) 7,898,624B / sha256 `A8F313845C1545E9A60E1E995961EEF4C033115DA9443F6D756341DF3C2B7DC6`。

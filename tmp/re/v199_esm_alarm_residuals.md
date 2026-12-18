@@ -1,3 +1,12 @@
+id: v199
+title: v199_esm_alarm_residuals.md — ESM/警報束（V186: PathGrid ローダ確定・馬警報条件・Extra 残点）
+claim: 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造判明・一部未 / [推定] = 論理推定 / [残] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0x254, 0x41F7F0, 0x426A90, 0x41E210, 0x4F8C20, 0x5E3290, 0xA357A0, 0x41F6F0, 0x41F730, 0x429950, 0xA350F8, 0xA3592C
+evidence: 確定
+created: 2026-10-29
+
 # v199_esm_alarm_residuals.md — ESM/警報束（V186: PathGrid ローダ確定・馬警報条件・Extra 残点）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 186 (V186) — 分析専任サブエージェント（移植実装なし）

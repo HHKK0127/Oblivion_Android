@@ -1,3 +1,12 @@
+id: v667
+title: v667 裁定書 — chargen テキストの折り返し規則（wrapwidth 0xFD4 / #218）
+claim: 注: 依頼は v663 を指定していたが、v663 は既存の Random/Reset 裁定（tmp/re/v663_random_reset_impl_ruling.md）が使用中のため、衝突規則に従い次番 **v667** へずらした。
+status: confirmed
+kind: 裁定
+targets: 0xFD4, 0x576019, 0x583DD0, 0x9828C0, 0x576226, 0x8ec, 0xFD6, 0x401aa0, 0x401e20, 0x583DD7, 0x588BD0, 0x592714
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v667 裁定書 — chargen テキストの折り返し規則（wrapwidth 0xFD4 / #218）
 
 - 注: 依頼は `v663` を指定していたが、`v663` は既存の Random/Reset 裁定（`tmp/re/v663_random_reset_impl_ruling.md`）が使用中のため、衝突規則に従い次番 **v667** へずらした。

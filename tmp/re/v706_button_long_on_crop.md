@@ -1,3 +1,12 @@
+id: v706
+title: v706 — `button_long_on` の crop と `button_floating_2/3` の hover 機構（#234 ③）
+claim: 判定語彙: [確定(XML)] / [確定(命令)] / [確定(観測)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: none
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-07
+
 # v706 — `button_long_on` の crop と `button_floating_2/3` の hover 機構（#234 ③）
 
 - 対象チケット: **#234 ③**。Done の hover を `button_long_on`（`shared_button_long_on.dds`）へ変える前提として、crop（source rect）を確定する。

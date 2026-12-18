@@ -1,3 +1,12 @@
+id: v66
+title: V66 / V68 照合結果（2026-10-24）
+claim: 対象: Supermemory 矛盾候補3点の EXE/decompiled/リポジトリ実測による裁定。
+status: confirmed
+kind: 確定
+targets: 0x4FAA80, 0x588, 0x4FAE80, 0x66C580, 0x4FAA90, 0x198, 0x400, 0x4FAA8A, 0x5D0, 0x664F70, 0x66B710, 0x66C588
+evidence: 本文参照
+created: 2026-10-24
+
 # V66 / V68 照合結果（2026-10-24）
 
 対象: Supermemory 矛盾候補3点の EXE/decompiled/リポジトリ実測による裁定。

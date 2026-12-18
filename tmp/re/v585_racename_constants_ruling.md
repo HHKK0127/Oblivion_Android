@@ -1,3 +1,12 @@
+id: v585
+title: v585 — V-561-2 クローズ: RaceSexMenu の既定名 `[0xB39440]` と確認文 `[0xB39438]` の実体（ai-todo #161 フォロー）
+claim: 判定: [確定(命令)]
+status: confirmed
+kind: 裁定
+targets: 0xB39440, 0xB39438, 0x5CC200, 0x5CCBBE, 0xFDE, 0x588C10, 0x5CA010, 0x5CBC62, 0x5CCAE2, 0x98539F, 0x9F7B1B, 0x9F7B3B
+evidence: 確定(命令)
+created: 2026-11-20
+
 # v585 — V-561-2 クローズ: RaceSexMenu の既定名 `[0xB39440]` と確認文 `[0xB39438]` の実体（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v561b_1〜v561b_3**・3本 全 EXIT=0・冒頭 Test-Path）。

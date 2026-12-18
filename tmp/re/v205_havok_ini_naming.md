@@ -1,3 +1,12 @@
+id: v205
+title: v205_havok_ini_naming.md — V192: havok/INI 命名束（v195/v196 残留5課題の追跡）
+claim: → **0xB1581C = bDebugSmoothing:Pathfinding** [確定]。v196 §6 残留1 を解消。0xB15814 = bSnapToAngle:Pathfinding も同時確定。
+status: confirmed
+kind: 確定
+targets: 0xB3BCF0, 0xB1581C, 0xA96B78, 0xB15814, 0x400, 0x45b9a0, 0x89A831, 0x8DA23C, 0xA12BD3, 0xA9A710, 0xB15818, 0xB15820
+evidence: 確定
+created: 2026-10-31
+
 # v205_havok_ini_naming.md — V192: havok/INI 命名束（v195/v196 残留5課題の追跡）
 
 対象タスク: ai-todo #5 / TODO_re49 V192

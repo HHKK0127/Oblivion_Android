@@ -1,3 +1,12 @@
+id: v532
+title: v532 — REFR/Actor builder `FUN_004E0000` の jump table 実読（groupType 6/8/9/10 選択規則確定）・groupType 7 の label＝TESTopic formID（`FUN_005307D0` builder）・Road/LAND/PathGr
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x23c, 0x240, 0x4E00CC, 0xA5568C, 0x8000, 0xA541EC, 0xA5555C, 0xFFFFFF, 0x184, 0x244, 0x4478B0, 0x44F0C0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v532 — REFR/Actor builder `FUN_004E0000` の jump table 実読（groupType 6/8/9/10 選択規則確定）・groupType 7 の label＝TESTopic formID（`FUN_005307D0` builder）・Road/LAND/PathGrid の builder・`FUN_0046AF50`＝formID 下24bit 一致判定・CELL `+0xBC` の分岐意味（V-532-1..3 完遂・旧残点 V-406-3 継続第62弾）
 
 - 採番: **v532**（旧残点群消化・probe prefix **v532_1..5 全5本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v611
+title: v611 — OBNG（Naragorn/OBNG）クロスチェック裁定: 同一 EXE の姉妹 RE プロジェクトとの照合と LoadingMenu レーン（v608）の確定補強
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [参照(OBNG)]（OBNG 記述のみ・我々未読）/ [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xB14158, 0xB14160, 0xB14168, 0xB14170, 0x5AD780, 0x5AD980, 0xA2FC70, 0x5AD0D0, 0x5ADCF0, 0x5ADEC0, 0x47D150, 0x47D170
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v611 — OBNG（Naragorn/OBNG）クロスチェック裁定: 同一 EXE の姉妹 RE プロジェクトとの照合と LoadingMenu レーン（v608）の確定補強
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。**md5 `cdd2f0c5eff198d4f26b7b5b54ce4930` ＝ OBNG の対象バイナリと完全一致**（ImageBase 0x00400000）。

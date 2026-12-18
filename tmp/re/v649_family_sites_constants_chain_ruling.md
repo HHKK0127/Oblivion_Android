@@ -1,3 +1,12 @@
+id: v649
+title: v649 — family 28 サイト / 定数 / chain（最小記録）
+claim: [確定(命令)]** 28 サイトの全アドレスと pane/tile 対。欠けていた 1 組 = **(Reset, Face) @ 0x5CCC87**（0x5CCC1C mov eax,[0xb38ff8]=Reset / 0x5CCC42 mov eax,[0xb38f80]=Face）。
+status: confirmed
+kind: 裁定
+targets: 0x5cd9c5, 0x5CCC87, 0x5CCFCC, 0x5c9650, 0x154, 0x40C, 0x5CC92F, 0x5CCC1C, 0x5CCC42, 0x5CCD26, 0x5CCD96, 0x5CCDF7
+evidence: 確定(命令), 未確定
+created: 2026-11-23
+
 # v649 — family 28 サイト / 定数 / chain（最小記録）
 
 - **日付**: 2026-11-23

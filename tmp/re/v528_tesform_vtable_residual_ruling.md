@@ -1,3 +1,12 @@
+id: v528
+title: v528 — `TESForm` vtable 残り 16 slot の identity・`DAT_00B33B00`＝form 管理 singleton（`DeleteForm` の `this` を確定）・form type→FourCC 表の全解読（V-528-1..3 完遂・旧残点 V-406-3 継続第58
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb33b00, 0xB05E04, 0x60CF60, 0x60D0A0, 0xA3C014, 0x46B4C0, 0x46C700, 0x68F970, 0xA2F7EC, 0x112860, 0x1C4, 0x268
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v528 — `TESForm` vtable 残り 16 slot の identity・`DAT_00B33B00`＝form 管理 singleton（`DeleteForm` の `this` を確定）・form type→FourCC 表の全解読（V-528-1..3 完遂・旧残点 V-406-3 継続第58弾）
 
 - 採番: **v528**（旧残点群消化・probe prefix **v528_1..9 全9本 EXIT=0**）

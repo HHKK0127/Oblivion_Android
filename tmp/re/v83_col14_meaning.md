@@ -1,3 +1,12 @@
+id: v83
+title: V83: オペコード表 0xB0AF48 列 +0x14 の実体 — 引数記述子テーブル（arg descriptor table）
+claim: 結論（verdict）**: +0x14 は **引数記述子（arg-spec）配列の先頭ポインタ**。.data 内 0xB0A11C–0xB0AF3C の記述子プール（表基底 0xB0AF48 の直下）を指し、12 バイトレコード {u32 名前文字列 ptr(.rdata), u32 型コード 0x00–0x25
+status: confirmed
+kind: 確定
+targets: 0xB0A11C, 0x4FDE30, 0xA2F7EC, 0xB0AF48, 0x00010000, 0xB0A7EC, 0xB0ABAC, 0xB0AF3C, 0x100, 0x1000, 0x500130, 0x400000
+evidence: 本文参照
+created: 2026-10-24
+
 # V83: オペコード表 0xB0AF48 列 +0x14 の実体 — 引数記述子テーブル（arg descriptor table）
 
 日付: 2026-10-24 / 手法: probe_harness（selftest 4/4 PASS）による raw PE 読み取り（セクション aware rd()、.data const = VA − 0x401400）。スクリプト: `%TEMP%\opencode\v83_col14.py` / `v83_col14b.py` / `v83_col14c.py`。対象: Oblivion.exe (Steam v1.2.0416)、テーブル基底 0xB0AF48、stride 0x28、532 エントリ。

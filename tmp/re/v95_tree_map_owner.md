@@ -1,3 +1,12 @@
+id: v95
+title: V95: TESObjectTREE +0x0C のクラス/用途と slot#71 レシーバの同定（2026-10-25）
+claim: 前提資料: tmp\re\v81_shader_ini_residual.md §4 / §6 判定表④ / §7-5、tmp\re\v76_data_relationship_map.md N2。
+status: confirmed
+kind: 確定
+targets: 0xB2C33C, 0x11C, 0x800, 0x4BAA80, 0xA44FB4, 0x30B, 0x55e000, 0xA450D0, 0xB0613C, 0x452600, 0x6A9030, 0xB35788
+evidence: 確定
+created: 2026-10-25
+
 # V95: TESObjectTREE +0x0C のクラス/用途と slot#71 レシーバの同定（2026-10-25）
 
 ハーネス: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl`）。

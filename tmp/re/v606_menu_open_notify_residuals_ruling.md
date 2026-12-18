@@ -1,3 +1,12 @@
+id: v606
+title: v606 — メニュー open/生成/notify 系 低優先残点クローズ（バンドル）: `0x587B20`・begin/end・名前/式解決・slot5 open・`0x42BB90`（ai-todo #156/#161/#166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xB13970, 0x587B20, 0x588EF0, 0xFA1, 0x42BB90, 0x4E4A10, 0x578D70, 0x579C10, 0x583E60, 0x583F40, 0x5898F0, 0x58BEE0
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v606 — メニュー open/生成/notify 系 低優先残点クローズ（バンドル）: `0x587B20`・begin/end・名前/式解決・slot5 open・`0x42BB90`（ai-todo #156/#161/#166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u19_1**・EXIT=0・冒頭 Test-Path）。

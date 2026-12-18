@@ -1,3 +1,12 @@
+id: v178
+title: V178: opcode 実行時残点 第3束（7件）— FireEvent 本文実行主体 / %変数タグ 'X'・'n'・'z' emit と 0x4FCA30 / 0x45A500 述語 / type0x3D の共有理由 / Process slot+0x190 / Begin u32 上位 consumer / '
+claim: GameMode band1（0x5022D0）も同型: call 0x578f60（[0xB3A6E0] シングルトンの [obj+8]==1 判定＝ゲームモード中）→ neg al/sbb/add で **游戏中→0.0 / 外→1.0** となるよう整合（游戏中で本文実行）。**v157 §3.3 の「結果 0.
+status: confirmed
+kind: 確定
+targets: 0x190, 0x4FCA30, 0xB33B00, 0x45A500, 0x4FA110, 0x4FBE00, 0x4269E0, 0x47D550, 0x5172d3, 0x517810, 0xA2FAA8, 0x188
+evidence: 本文参照
+created: 2026-10-28
+
 # V178: opcode 実行時残点 第3束（7件）— FireEvent 本文実行主体 / %変数タグ 'X'・'n'・'z' emit と 0x4FCA30 / 0x45A500 述語 / type0x3D の共有理由 / Process slot+0x190 / Begin u32 上位 consumer / 's' consume 詳細
 
 - 日付: 2026-10-28（opencode サブエージェント・分析専任／docs・TODO 編集なし）

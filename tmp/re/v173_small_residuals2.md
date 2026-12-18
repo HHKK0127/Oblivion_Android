@@ -1,3 +1,12 @@
+id: v173
+title: V173: renderer/INI/quest 小残点 第2束（13件）の裁定 — Oblivion.exe v1.2.0416 Steam
+claim: 判定表記: **[確定]** = バイナリ実測で一意 / **[確定(機序)]** = 実測+機構論証 / **[観測]** / **[仮説(高)]** / **[未特定]**
+status: confirmed
+kind: 裁定
+targets: 0x53AC60, 0xB42EB8, 0x4060F0, 0x4062F2, 0x406360, 0x7385F0, 0x4A7980, 0x53AD60, 0xB3F280, 0x59C5E0, 0xA80D8C, 0x108
+evidence: 確定
+created: 2026-10-28
+
 # V173: renderer/INI/quest 小残点 第2束（13件）の裁定 — Oblivion.exe v1.2.0416 Steam
 
 - 作成: 2026-10-28（分析専任サブエージェント。本ファイル新規作成のみ。docs/TODO/session-memory/plan/cache/既存 tmp/re は無変更、git なし、ESM 本体未アクセス）

@@ -1,3 +1,12 @@
+id: v55
+title: V55: GMST 上書き/解決経路の特定 — Oblivion.exe v1.2.0416 (Steam)
+claim: 結論**: GMST 読取は「EDID をキーに中央マップ lookup → 命中した設定変数へ DATA を直接書込む」。**ESM ロード時にマップへ insert は一切しない**。
+status: confirmed
+kind: 確定
+targets: 0xB35574, 0xB35468, 0xB37B88, 0x10C, 0x4A8040, 0x450C20, 0x4A7D60, 0x55E000, 0x412D30, 0x41BAE0, 0x44E326, 0x4510E0
+evidence: 本文参照
+created: 2026-10-24
+
 # V55: GMST 上書き/解決経路の特定 — Oblivion.exe v1.2.0416 (Steam)
 
 作成日: 2026-10-24 / 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`

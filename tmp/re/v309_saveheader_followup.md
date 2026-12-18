@@ -1,3 +1,12 @@
+id: v309
+title: v309 — .ess ヘッダ I/O 続編（v307 残点11件の静的解析）/ ai-todo #70 次束B
+claim: 判定タグ: **[確定] / [部分確定] / [推定] / [未確定] / [確定負]**（5段階）
+status: confirmed
+kind: 確定
+targets: 0xB33B00, 0x154, 0xD000, 0x148, 0x160, 0x747E80, 0xA39094, 0x401000, 0x4E0F80, 0x4E11A2, 0x981FB4, 0x9832E6
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v309 — .ess ヘッダ I/O 続編（v307 残点11件の静的解析）/ ai-todo #70 次束B
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000、7,898,624 B）

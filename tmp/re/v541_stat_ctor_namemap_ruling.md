@@ -1,3 +1,12 @@
+id: v541
+title: v541 — AC20 の 19 周ループの実体クラス＝**`TESObjectSTAT`（静的 activator）と確定**（`FUN_004B9AA0` ctor が primary vtable `0xA44DEC`＋`+0x24` に TESFullName 補助 vtable `0xA44DC8`・type
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB13970, 0xB06164, 0xA44DC8, 0xA44DEC, 0xB13974, 0xA69680, 0xA18530, 0xB054D4, 0xB1397A, 0x448101, 0x44C544, 0xA1853A
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v541 — AC20 の 19 周ループの実体クラス＝**`TESObjectSTAT`（静的 activator）と確定**（`FUN_004B9AA0` ctor が primary vtable `0xA44DEC`＋`+0x24` に TESFullName 補助 vtable `0xA44DC8`・type byte `0x1C`（28='STAT'）をストア、両 vtable の COL→TD が同一 `.?AVTESObjectSTAT@@`）・**第 2 静的 map `0xB06164` の挿入 API＝`FUN_00412D30`（name→form レジストリ thiscall add）と全 call site（約34箇所）確定**（FE90 の topic 名登録・`0x517FE0` TESRace ctor 群・AC20/`44F0C0` 等）・ブック本文配列 `DAT_00b13974` は**マネージャ singleton `0xB13970`（vtable `0xA69680`・CRT 静的）のメンバ**と確定（`0xA24910`＝dtor: free(member)＋vtable 書戻、owner メソッド `5852A0/587B00/591B40/591C50` が `mov ecx,0xb13970` で thiscall／`FUN_00582160`＝`DAT_00b3a6e0` インタフェース singleton getter）（V-541-1..3 完遂・旧残点 V-406-3 継続第71弾）
 
 - 採番: **v541**（旧残点群消化・probe prefix **v541_1..6 全6本 EXIT=0**）

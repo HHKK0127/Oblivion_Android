@@ -1,3 +1,12 @@
+id: v582
+title: v582 — V-582-1（第3経路の callers chain 4本まで確定）: `reload` コマンド→`&name` 解決の構造と `0x582160` の identity（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]（上流4段）
+status: confirmed
+kind: 裁定
+targets: 0x582160, 0x587B20, 0xFA1, 0x134, 0x57CFE0, 0x583E60, 0x588EF0, 0xB3A6E0, 0x5802B0, 0x583550, 0x586610, 0x5866BF
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v582 — V-582-1（第3経路の callers chain 4本まで確定）: `reload` コマンド→`&name` 解決の構造と `0x582160` の identity（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v582_1〜v582_3**・3本 全 EXIT=0・冒頭 Test-Path）。

@@ -1,3 +1,12 @@
+id: v536
+title: v536 — formID プール機構の確定（`FUN_00448D40`＝DataHandler `+0x8c0` カウンタ＋ハッシュ衝突検査＋グローバル map 二重チェックの採番器・`FUN_00446B40`＝先頭 release のカウンタ巻き戻し・`FUN_00453450`＝「formID 使用中」判定＝
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x8c0, 0x800, 0xFFFFFF, 0x7FF, 0xFF000000, 0xB33A98, 0xb36570, 0x000, 0x412970, 0x416000, 0x4430F0, 0x52F690
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v536 — formID プール機構の確定（`FUN_00448D40`＝DataHandler `+0x8c0` カウンタ＋ハッシュ衝突検査＋グローバル map 二重チェックの採番器・`FUN_00446B40`＝先頭 release のカウンタ巻き戻し・`FUN_00453450`＝「formID 使用中」判定＝`FUN_0055E000` 検索）・TESForm vtable `+0x68`＝false 固定 / `+0x70`＝GetFormType [確定]・topic リスト（`DAT_00b33a98+0x7c`）head への disp32 ベース書込みは 237 関数走査でも不在（登録は head ポインタ引数経由に限定）＋v535 の「append 先=topic リスト」候補 3 箇所を別 head に訂正（V-536-1..3 完遂・旧残点 V-406-3 継続第66弾）
 
 - 採番: **v536**（旧残点群消化・probe prefix **v536_1..2 全2本 EXIT=0**）

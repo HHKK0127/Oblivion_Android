@@ -1,3 +1,14 @@
+id: v964
+title: v635 — RaceSexMenu `+0x28` フィールドスロットの正体（chargen pane の親）
+claim: 判定語彙**: [確定(命令)] / [確定(命令)(negative)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C26D0, 0x5CA14B, 0x5CA15D, 0x5cc1db, 0x40C, 0x5CA010, 0x5CA133, 0x9B0, 0xA6A49C, 0xA6A5D0, 0xA6D0CC, 0xA6D15C
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+alias_of: v635
+id_prev: v635
+created: 2026-11-22
+
 # v635 — RaceSexMenu `+0x28` フィールドスロットの正体（chargen pane の親）
 
 - **日付**: 2026-11-22

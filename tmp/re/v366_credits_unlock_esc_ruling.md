@@ -1,3 +1,12 @@
+id: v366
+title: v366 — Credits 解除入力とタイトルでの ESC 挙動の裁定（#135）
+claim: 依頼: ai-todo #135（#132 の仕様裁定材料。①原本 CreditsMenu の解除トリガー ②タイトルメニューでの ESC の原本挙動）
+status: confirmed
+kind: 裁定
+targets: 0x414, 0x403520, 0x4031E0, 0x40C, 0x57ACC0, 0x59C9F0, 0xFA5, 0x589B70, 0x59CAAB, 0x6DA150, 0x3F2, 0x408
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-14
+
 # v366 — Credits 解除入力とタイトルでの ESC 挙動の裁定（#135）
 
 - 採番: **v366**（#135 専用、probe prefix v366_1..v366_10 ＋1行 shell 読取2回）

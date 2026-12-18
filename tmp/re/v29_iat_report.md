@@ -1,3 +1,12 @@
+id: v29
+title: V29: 台帳ハンドラから呼ばれる IAT エントリの解決（Oblivion.exe v1.2.0416 Steam版）
+claim: V29: 台帳ハンドラから呼ばれる IAT エントリの解決（Oblivion.exe v1.2.0416 Steam版）
+status: hypothesis
+kind: 推測
+targets: 0x00A2807C, 0x00515330, 0x013A, 0x0050A400, 0x0050E6A0, 0x012D, 0x0179, 0x0050EF90, 0x00A28078, 0x014E, 0x005023D0, 0x00502500
+evidence: 本文参照
+created: 2026-10-23
+
 # V29: 台帳ハンドラから呼ばれる IAT エントリの解決（Oblivion.exe v1.2.0416 Steam版）
 
 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` / 入力: `tmp\re\v18_indirect_calls.csv`（間接呼出 406 件）

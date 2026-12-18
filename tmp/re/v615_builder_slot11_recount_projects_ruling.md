@@ -1,3 +1,12 @@
+id: v615
+title: v615 — 3 点の実測回答: builder は chargen 専用（0x40C 直値）・slot 11 の実体は `0x5CDEF0`（user0 を書く）・139 は再計数でも 139（偽陽性 0）＋ xOBSE 一次資料による確定と内部整合の指摘
+claim: 【訂正 2026-11-21 (v618)】** 本裁定の「0x5CDEF0 が user0 を書く」は **v616 で訂正済み**（実際は 0x588BD0 GetFloat で**読む**）。また §5 の **「153 件の user0 set サイト」は出所不明の誤記**であり、**v617 の実測（0xFA
+status: confirmed
+kind: 裁定
+targets: 0x5CDEF0, 0xFAE, 0x40C, 0x5790E0, 0x3E9, 0x585190, 0x588BD0, 0x5CA010, 0xFA1, 0x589B70, 0x58CEB0, 0x5CA037
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v615 — 3 点の実測回答: builder は chargen 専用（0x40C 直値）・slot 11 の実体は `0x5CDEF0`（user0 を書く）・139 は再計数でも 139（偽陽性 0）＋ xOBSE 一次資料による確定と内部整合の指摘
 
 > **【訂正 2026-11-21 (v618)】** 本裁定の「`0x5CDEF0` が user0 を書く」は **v616 で訂正済み**（実際は `0x588BD0 GetFloat` で**読む**）。また §5 の **「153 件の user0 set サイト」は出所不明の誤記**であり、**v617 の実測（`0xFAE` 即値 322／trait 直後 setter 116／getter 22）に置換**する。

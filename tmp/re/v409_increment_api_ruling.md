@@ -1,3 +1,12 @@
+id: v409
+title: v409 — V-406-1 部分解: skill 増分 API の登録構造と opcode 特定の裁定（派生残点）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x3BC, 0xA73A0C, 0xA73DA8, 0x20000, 0xB0A900, 0x10D4, 0x10D5, 0x110F, 0x1110, 0x50D020, 0x130, 0x40c
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v409 — V-406-1 部分解: skill 増分 API の登録構造と opcode 特定の裁定（派生残点）
 
 - 採番: **v409**（派生残点群の第1弾・probe prefix **v409_1..v409_6 の6本全 EXIT=0**）

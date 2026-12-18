@@ -1,3 +1,12 @@
+id: v501
+title: v501 — `param_1+0x60` list＝Havok data map・sink `+0x18` log call・`FUN_00496D50` 引数対応の裁定（V-501-1..3 完遂・旧残点 V-406-3 継続第31弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x496dc1, 0xB03054, 0x1000000, 0x42126C, 0xB02F9C, 0x496D50, 0x496D8A, 0x496d70, 0x496d88
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v501 — `param_1+0x60` list＝Havok data map・sink `+0x18` log call・`FUN_00496D50` 引数対応の裁定（V-501-1..3 完遂・旧残点 V-406-3 継続第31弾）
 
 - 採番: **v501**（旧残点群消化・probe prefix **v501_1 の1本 EXIT=0**）

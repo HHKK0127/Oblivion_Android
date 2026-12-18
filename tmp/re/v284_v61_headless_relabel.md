@@ -1,3 +1,12 @@
+id: v284
+title: v284_v61_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v61 headless relabel 残件6点（2026-11-04）
+claim: 判定: 6点中 5点 [確定]、1点 [部分確定]（項目6 = 適用判断）**
+status: confirmed
+kind: 確定
+targets: 0x005087A0, 0x0004, 0x0005, 0x001C, 0x001D, 0x005007D0, 0x00500820, 0x00500890, 0x00500E40, 0x00501A60, 0x00503E10, 0x00503E90
+evidence: 確定, 部分確定
+created: 2026-11-04
+
 # v284_v61_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v61 headless relabel 残件6点（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼2 [優先度 P2]（出典 `tmp/re/v61_headless_relabel.md` §7 未解決点）

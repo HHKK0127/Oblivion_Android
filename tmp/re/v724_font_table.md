@@ -1,3 +1,12 @@
+id: v724
+title: v724 レーンC — 0x576A30 フォント表
+claim: v724 レーンC — 0x576A30 フォント表
+status: confirmed
+kind: 確定
+targets: 0x850, 0x9828c0, 0x576A30, 0xFD3, 0x128, 0xb12db4, 0x57D2D0, 0xB24, 0xB30, 0x588bd0, 0x3928, 0xb3a6bc
+evidence: 部分確定, 未確定
+created: 2026-12-08
+
 # v724 レーンC — 0x576A30 フォント表
 
 対象: `/mnt/d/re/Oblivion.exe` md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（確認済み・再確認不要）。

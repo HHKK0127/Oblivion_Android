@@ -1,3 +1,12 @@
+id: v32
+title: V32 — 実 ESM から抽出した MGEF 効果コード（EFID fourcc）全一覧と EXE 側集合との突合
+claim: 結論: サブレコードヘッダ = tag(4) + size(u16) = 6 bytes。**
+status: confirmed
+kind: 確定
+targets: 0x2FC, 0x2388169, 0x2E8, 0x00040000, 0x0014, 0x0018, 0x001A, 0x0026, 0x0324, 0x0328, 0x032A, 0x0338
+evidence: 確定
+created: 2026-10-23
+
 # V32 — 実 ESM から抽出した MGEF 効果コード（EFID fourcc）全一覧と EXE 側集合との突合
 
 > 作成日: 2026-10-23 / 対象: `Oblivion.esm` (Steam GOTY・SI統合、277,504,985 bytes)

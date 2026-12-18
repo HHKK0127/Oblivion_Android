@@ -1,3 +1,12 @@
+id: v228
+title: v228_process_havok_residuals4.md — process/Havok 残点第4束（V-222-1..4）
+claim: Havok 4.x の hkp3AxisSweep::querySingleAabb(hkpBroadPhaseHandle* entity, hkpBroadPhaseCastCollector* collector) は「指定ハンドルの AABB と重複する全ハンドルを列挙する」メソッドとして実在する。ビットフィー
+status: confirmed
+kind: 確定
+targets: 0xA96B78, 0xB33E90, 0x659F30, 0xB33E9C, 0xBA7904, 0x40F86F, 0x4E4080, 0x629280, 0xA280D0, 0xA95C60, 0xB06704, 0x14C
+evidence: 本文参照
+created: 2026-11-01
+
 # v228_process_havok_residuals4.md — process/Havok 残点第4束（V-222-1..4）
 
 - 日付: 2026-11-01 / 作成: opencode サブエージェント（TODO serial 221 / V221・低）

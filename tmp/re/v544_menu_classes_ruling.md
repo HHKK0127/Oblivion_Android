@@ -1,3 +1,12 @@
+id: v544
+title: v544 — **メニューファクトリの窓 ID↔クラス対応表を RTTI で全47件確定**（1001=`MessageMenu`／1002=`InventoryMenu`／1003=`StatsMenu`／1004=`HUDMainMenu`／1007=`LoadingMenu`／1026=`BookMenu`／10
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xffffff00, 0xB0613C, 0xB3A708, 0x55e000, 0xB0541C, 0xFA2, 0xFFFF
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v544 — **メニューファクトリの窓 ID↔クラス対応表を RTTI で全47件確定**（1001=`MessageMenu`／1002=`InventoryMenu`／1003=`StatsMenu`／1004=`HUDMainMenu`／1007=`LoadingMenu`／1026=`BookMenu`／1030=`ClassMenu`／1036=`RaceSexMenu`／1044=`MainMenu`／1051=`TextEditMenu` ほか・全 ctor が基底 `584640` 共有で vtable 即値→COL→TD が一発）＝**v542 の close ゲート 1004/1007 ＝ `HUDMainMenu`/`LoadingMenu`、591C50 の open 先 4002 ＝ メニュータイプ enum [部分確定]**）・**`FUN_0055E000` の生バイト確定＝2 引数 thiscall `ret 8`（miss 時 `xor al,al`＝0 返却で docs の `hash&0xffffff00` 記述は誤り→訂正。AC20 の `push 0x1A; push &arr` は第2引数=&arr・第1引数 0x1A は呼び捨てスタック残骸＝55E000 は [esp+0x14] を読むため docs 3 引数表記と整合、v543 の [未確定] を解消し「&arr を keyslot として 1 件検索」に再確定**）・**`FUN_004E4A10`＝thiscall(0x33 singleton) の動的配列 grow/set ヘルパ（+8=現在値 word・+0xa=count・+0xc=cap 系）[部分確定]**（V-544-1..3 完遂・旧残点 V-406-3 継続第74弾）
 
 - 採番: **v544**（旧残点群消化・probe prefix **v544_1..4（4本・4は v544_2/3 修正を含む再走査）EXIT=0**）

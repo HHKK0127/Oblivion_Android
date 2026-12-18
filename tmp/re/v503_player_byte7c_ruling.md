@@ -1,3 +1,12 @@
+id: v503
+title: v503 — Player `+0x7C` byte 閾値比較（410件）・node-set caller群・`FUN_0041E210` byte 判定の裁定（V-503-1..3 完遂・旧残点 V-406-3 継続第33弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB33B7C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v503 — Player `+0x7C` byte 閾値比較（410件）・node-set caller群・`FUN_0041E210` byte 判定の裁定（V-503-1..3 完遂・旧残点 V-406-3 継続第33弾）
 
 - 採番: **v503**（旧残点群消化・probe prefix **v503_1 の1本 EXIT=0**（初回構文エラー→修正再実行））

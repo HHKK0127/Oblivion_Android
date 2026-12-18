@@ -1,3 +1,12 @@
+id: v250
+title: v250_port_saveslot_residuals4.md — 移植セーブ経路残点第4束（N-37..N-40 裁定）
+claim: 判定: 【解明】要素型名と格納実体は矛盾しない。配列に格納されるのは TileMenu（RTTI .?AVTileMenu@@、
+status: confirmed
+kind: 裁定
+targets: 0x982D85, 0xA696DC, 0xBAA5EC, 0x3E9, 0xA6AF14, 0xB0A678, 0xA3AA98, 0xA69688, 0xB13970, 0x5887B8, 0xA3904C, 0xA69768
+evidence: 本文参照
+created: 2026-11-02
+
 # v250_port_saveslot_residuals4.md — 移植セーブ経路残点第4束（N-37..N-40 裁定）
 
 - 作成: 2026-11-02 / TODO serial 243（V243・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

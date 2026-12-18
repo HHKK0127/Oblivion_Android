@@ -1,3 +1,12 @@
+id: v750
+title: #236 legacy `bhkRigidBody` の on-disk レイアウトと新旧判別子 (v750)
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x04921000, 0x0007000f, 0x0A000100, 0x80000000, 0xffff
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # #236 legacy `bhkRigidBody` の on-disk レイアウトと新旧判別子 (v750)
 
 判定語彙: `[確定(命令)]` / `[部分確定]` / `[未確定]` / `[確定(命令)(negative)]`。

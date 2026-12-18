@@ -1,3 +1,12 @@
+id: v439
+title: v439 — type handler 差（0x03 vs 0x15）・flag A/B semantic・docs 欠落 census の裁定（V-439-1..3 完遂・派生残点第31弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x228, 0x22c, 0x40A29D, 0x419a70, 0x4FECDD, 0x9E62B0, 0xB02F9C, 0xB03268, 0xB0A54C, 0x00A51B8C, 0x469520, 0x4fe85b
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v439 — type handler 差（0x03 vs 0x15）・flag A/B semantic・docs 欠落 census の裁定（V-439-1..3 完遂・派生残点第31弾）
 
 - 採番: **v439**（派生残点群・probe prefix **v439_1..v439_8 の8本全 EXIT=0**（v439_8 初回は section 境界 annotation の .text 外越界で IndexError → range guard 追加で再実行 EXIT=0））

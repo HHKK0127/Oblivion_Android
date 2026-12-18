@@ -1,3 +1,12 @@
+id: v97
+title: V97: フォワーダ族の呼出先マップ
+claim: 6. **独立性判定**: 未登録 helper の直前 1 バイト（0xCC / 0xC3 / 0x00）と、直前のラベル済み関数の終端位置を確認。
+status: confirmed
+kind: 確定
+targets: 0xb361ac, 0x190, 0x4FDE30, 0xb333c4, 0x004fae80, 0x004fb5f0, 0x004f65b0, 0x00505ac0, 0x004f4640, 0x004f57d0, 0x004f57f0, 0x004f85e0
+evidence: 確定
+created: 2026-10-25
+
 # V97: フォワーダ族の呼出先マップ
 
 - 日付: 2026-10-25

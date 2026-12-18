@@ -1,3 +1,12 @@
+id: v575
+title: v575 — V-574-1 の絞込み②（[部分確定]）: **HUD/RaceSex の open slot＝共通 no-op** と `TileMenu::open` 実体の確定（v574 訂正を含む）（ai-todo #166 フォロー）
+claim: 先行: tmp/re/v574_hud_open_path_ruling.md（open 総入口の記述＝本裁定で訂正）／v550（TileMenu vtable）／v544（4002 メッセージタイプ）
+status: confirmed
+kind: 裁定
+targets: 0x591C50, 0xFA2, 0x60CF60, 0x58A0A0, 0x587D20, 0x3EC, 0x587B20, 0x890B90, 0xA6AF14, 0xA6BEE4, 0x4B2C00, 0x53B0E0
+evidence: 確定(命令), 部分確定
+created: 2026-11-19
+
 # v575 — V-574-1 の絞込み②（[部分確定]）: **HUD/RaceSex の open slot＝共通 no-op** と `TileMenu::open` 実体の確定（v574 訂正を含む）（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v575_1〜v575_6**・6本 全 EXIT=0）。

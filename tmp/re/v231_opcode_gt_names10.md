@@ -1,3 +1,12 @@
+id: v231
+title: v231_opcode_gt_names10.md — opcode/GT 殘点 第10束（V-227-1..7）
+claim: 副次効果: FUN_006505D0/FUN_00678750（ゲート無し callers）は候補 ref の GetBaseForm() に対して述語を呼ぶため、**基底が TESFurniture のときだけ sit/sleep 意味**になり、それ以外の基底クラスでは [+0x58] の中身次第（クラス依存・未裁
+status: confirmed
+kind: 確定
+targets: 0x370, 0x17C, 0x88CE30, 0xB33560, 0x11D, 0x46ae40, 0xB33574, 0xB3B33C, 0xFA1, 0x20000, 0x228, 0x380
+evidence: 本文参照
+created: 2026-11-01
+
 # v231_opcode_gt_names10.md — opcode/GT 殘点 第10束（V-227-1..7）
 
 - 作成日: 2026-11-01 / 担当: TODO serial 224 (V224・中) spawning / 分析: サブエージェント

@@ -1,3 +1,14 @@
+id: v966
+title: v637 — `&generic;` の値と idx 21（`+0x38` = vertical_scroll_marker）の確定
+claim: 判定語彙**: [確定(命令)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x58a0a0, 0x58A1C0, 0xA6AAC8, 0xA6AAD0, 0xA6AAD8, 0xA6AAE0, 0x58A1C4, 0x58A1CF, 0x58A1DD, 0x58A1EB, 0x58A1F9, 0x58A207
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+alias_of: v637
+id_prev: v637
+created: 2026-11-22
+
 # v637 — `&generic;` の値と idx 21（`+0x38` = vertical_scroll_marker）の確定
 
 - **日付**: 2026-11-22

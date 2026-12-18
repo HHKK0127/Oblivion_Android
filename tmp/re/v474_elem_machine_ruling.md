@@ -1,3 +1,12 @@
+id: v474
+title: v474 — `elem[10]` の機械確定・`form+0x69` caller 検証・`virtual+0x170` semantic の裁定（V-474-1..3 完遂・旧残点 V-406-3/V-406-4 継続第4弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0xff000000, 0x522741, 0x420C60, 0xA3D360, 0xB35EB8, 0x468270, 0x522730, 0xB33B00, 0x248, 0x400, 0x4637c0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v474 — `elem[10]` の機械確定・`form+0x69` caller 検証・`virtual+0x170` semantic の裁定（V-474-1..3 完遂・旧残点 V-406-3/V-406-4 継続第4弾）
 
 - 採番: **v474**（旧残点群消化・probe prefix **v474_1..v474_2 の2本全 EXIT=0**）

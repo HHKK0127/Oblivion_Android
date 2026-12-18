@@ -1,3 +1,12 @@
+id: v560
+title: v560 — U1 残点 3 点の裁定: 第6引数の意味 / 再生中の入力 / 動画と RaceSexMenu の順序（ai-todo #164）
+claim: 判定: [確定(命令)] / [部分確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x3E9, 0xB030A4, 0xB33426, 0x360, 0x410BA0, 0x57B7E0, 0x66F2D1, 0x103, 0x280, 0x40C, 0x410390, 0x410A90
+evidence: 確定(命令), 部分確定
+created: 2026-11-19
+
 # v560 — U1 残点 3 点の裁定: 第6引数の意味 / 再生中の入力 / 動画と RaceSexMenu の順序（ai-todo #164）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。骨格（NEW→導入ムービー→RaceSexMenu）は `docs/RE_EXE_REPORT.md` §21.3〜§21.7 で確定済みのため**再解析せず**、残点 3 点のみを埋める。

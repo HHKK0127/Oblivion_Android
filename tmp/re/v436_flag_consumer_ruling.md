@@ -1,3 +1,12 @@
+id: v436
+title: v436 — record flag consumer・name 配列の分離・dump fn 帰属の裁定（V-436-1..3 完遂・派生残点第28弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB108EC, 0xB10900, 0x40D4D0, 0x40F640, 0xB3B72A, 0x40DEFC, 0x40D7FF, 0x40D800, 0xB10290, 0x40D7BD, 0x40D7D9, 0x40DF74
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v436 — record flag consumer・name 配列の分離・dump fn 帰属の裁定（V-436-1..3 完遂・派生残点第28弾）
 
 - 採番: **v436**（派生残点群・probe prefix **v436_1..v436_14 の14本全 EXIT=0**）

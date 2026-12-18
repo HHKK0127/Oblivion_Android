@@ -1,3 +1,12 @@
+id: v563
+title: v563 — V-558-1 クローズ: RaceSexMenu のページ切替は **Done ボタン(id=90) のみ**
+claim: 判定: [確定(命令)] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0x5CC200, 0x5CC8BA, 0x5CCA09, 0x5CC857, 0x5CC9AD, 0x5CC9F2, 0x5CCA42, 0x5C0000, 0x5C2730, 0x5CCA77, 0x5CCBF4
+evidence: 確定(命令)
+created: 2026-11-19
+
 # v563 — V-558-1 クローズ: RaceSexMenu のページ切替は **Done ボタン(id=90) のみ**
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。probe v563_1/v563_2 ＋ `0x5CC200` の実読。

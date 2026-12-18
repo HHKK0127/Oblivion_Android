@@ -1,3 +1,12 @@
+id: v238
+title: v238_port_mgef_residuals4.md — 移植 MGEF/設定 残点第4束（3件）
+claim: 結論早見: 項目1 **【解明】slot9 = EffectSetting のレコード Save（プラグイン直列化）＝レコードヘッダ(0x46B990)＋サブレコード追記(0x46AE40: DESC/ICON/MODL/MODB/MODT/DATA(64B)/ESCE)＋サイズ修正(0x46B9F0) の一連。ポイン
+status: confirmed
+kind: 確定
+targets: 0xB3C0BB, 0x749280, 0x9FEC70, 0xB40818, 0x748D20, 0x749060, 0xB3C0BC, 0x446CB0, 0xB3BE00, 0xB40338, 0xB40378, 0xB403B8
+evidence: 本文参照
+created: 2026-11-02
+
 # v238_port_mgef_residuals4.md — 移植 MGEF/設定 残点第4束（3件）
 
 - 作成: 2026-11-02 / 担当: TODO serial 231（V231・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**

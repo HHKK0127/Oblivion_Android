@@ -1,3 +1,12 @@
+id: v237
+title: v237_port_mgef_settings_residuals3.md — 移植 MGEF/設定 残点第3束（6件）
+claim: 結論早見: 項目1 **【解明】誤記は TODO.md（根/.ai-todo ミラー）2箇所×2本＋plan.md 2箇所＋supermemory 1件の計 7 ポイント＝実 3 ファイル 6 行＋記憶 1 件。STATE.md と session-memory.json は該当なし（別案件の正 date／#26・#2
+status: confirmed
+kind: 確定
+targets: 0xB15A0C, 0xA283D0, 0xA2F77C, 0x401000, 0xB3C0, 0x416286, 0x68DA10, 0x749280, 0xB3C000, 0xB3C0A5, 0xB3C0EB, 0x447DF0
+evidence: 本文参照
+created: 2026-11-02
+
 # v237_port_mgef_settings_residuals3.md — 移植 MGEF/設定 残点第3束（6件）
 
 - 作成: 2026-11-02 / 担当: TODO serial 230（V230・低）

@@ -1,3 +1,12 @@
+id: v663
+title: v663 裁定書 — chargen Random/Reset 実装仕様・説明文の受け先（#175/#176/#177 の実装詰め）
+claim: Face 4 ボタン** [確定(命令)]（builder 0x5CA726..0x5CA85B、Face pane id 224）: **225 Shape0x5CA76D / 226 Tone0x5CA7B1 / 227 Random0x5CA7F5 / 228 Reset0x5CA839**。
+status: confirmed
+kind: 裁定
+targets: 0x521E40, 0x552880, 0x5528F0, 0x5C7BA0, 0xb38f78, 0xb38fb0, 0x128, 0x5273A0, 0x5C3440, 0x5C9C70, 0xFB1, 0xFB4
+evidence: 確定(命令)
+created: 2026-11-23
+
 # v663 裁定書 — chargen Random/Reset 実装仕様・説明文の受け先（#175/#176/#177 の実装詰め）
 
 - 対象: `Oblivion.exe` v1.2.0416（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`）

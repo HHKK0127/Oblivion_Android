@@ -1,3 +1,12 @@
+id: v614
+title: v614 — v613 検収とレンジ再計数: slot 11 の同定・レンジを vtable union に張替え（結果 0 件）・`0x58CEB0` ヘッド確定・trait id⇔文字列・Value 完全レイアウト
+claim: 判定: [確定(命令)] / [確定(命令)（negative）]
+status: confirmed
+kind: 裁定
+targets: 0x5CA010, 0x5CE570, 0x5CC200, 0x58CEB0, 0x5CDEF0, 0x57B7E0, 0x57B8D9, 0x5CBC00, 0x588EF0, 0x589080, 0x58CEA0, 0x5C2790
+evidence: 確定(命令)
+created: 2026-11-21
+
 # v614 — v613 検収とレンジ再計数: slot 11 の同定・レンジを vtable union に張替え（結果 0 件）・`0x58CEB0` ヘッド確定・trait id⇔文字列・Value 完全レイアウト
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

@@ -1,3 +1,12 @@
+id: v422
+title: v422 — `FUN_006c63a0`（+6 property_type reader）と first-walk payload の裁定（V-422-1 完遂・派生残点第14弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xffff, 0x6C9767, 0x6C96EE, 0x6C972D, 0x6c63a0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v422 — `FUN_006c63a0`（+6 property_type reader）と first-walk payload の裁定（V-422-1 完遂・派生残点第14弾）
 
 - 採番: **v422**（派生残点群・probe prefix **v422_1 全 EXIT=0**）

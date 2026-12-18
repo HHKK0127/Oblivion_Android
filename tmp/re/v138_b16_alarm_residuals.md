@@ -1,3 +1,12 @@
+id: v138
+title: V138: b16 §4 OnAlarm 残点束 6 件の裁定（local 語彙・emit key・種別 0x12・mask 突合・+0x44 裁定・22/77 対応表）
+claim: したがって b16 §2-5 の「push 0x100 ← **vcall の第2引数**」は **帰属誤り**（push 2 個はすべて 0x4FBF90 の arg2/arg3 を vcall より先に積んだもの）。結論「mask = 即値 0x100」自体は正しい。→ **訂正要点**。
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x400000, 0x41e210, 0x4d8260, 0x4d82e0, 0x10000, 0x100, 0x41e920, 0x4FBF90, 0x41F830, 0x4D9B40, 0x60F250
+evidence: 本文参照
+created: 2026-10-26
+
 # V138: b16 §4 OnAlarm 残点束 6 件の裁定（local 語彙・emit key・種別 0x12・mask 突合・+0x44 裁定・22/77 対応表）
 
 - 日付: 2026-10-26

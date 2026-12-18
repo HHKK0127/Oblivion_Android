@@ -1,3 +1,12 @@
+id: v590
+title: v590 — V-589-1 追加調査: `0xFA8`（id trait）読取×notify の4 head と `push 0x40C`×notify の false positive 確定（ai-todo #161 フォロー）
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0xFA8, 0x40C, 0x579970, 0x474070, 0x5821F0, 0x474530, 0x579A3F, 0x581390, 0x5827D0, 0x5894F0, 0x474326, 0x474180
+evidence: 確定(命令), 未確定
+created: 2026-11-20
+
 # v590 — V-589-1 追加調査: `0xFA8`（id trait）読取×notify の4 head と `push 0x40C`×notify の false positive 確定（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v590_1〜v590_4**・4本 全 EXIT=0・冒頭 Test-Path）。

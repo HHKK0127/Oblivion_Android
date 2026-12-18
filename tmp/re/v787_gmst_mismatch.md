@@ -1,3 +1,12 @@
+id: v787
+title: v787 — GMST 不一致 226 件の名指し一覧（port 必須集合）
+claim: 一致判定は v780 §3 と同一: abs(ESM値 − EXE既定値) <= 1e-6 × max(1, |ESM値|)。s 型（文字列）は数値比較の対象外。
+status: confirmed
+kind: 確定
+targets: 0x10b, 0x400000
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v787 — GMST 不一致 226 件の名指し一覧（port 必須集合）
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 **`cdd2f0c5eff198d4f26b7b5b54ce4930`**、ImageBase `0x400000`、PE 32-bit magic `0x10b`）。先頭で再確認済み（サンプル `/home/hirokikogarumai/zword/samples/Oblivion.exe` と同一 md5、Windows 側 `Get-FileHash` でも `CDD2F0C5EFF198D4F26B7B5B54CE4930`）。

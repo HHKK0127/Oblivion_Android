@@ -1,3 +1,12 @@
+id: v313
+title: v313 — Save/Load RE Follow-up（実 .ess 境界・残点9件の静的解析）/ ai-todo #76
+claim: 正式契約**: tmp/re/SAVE_LOAD_RE_FOLLOWUP_v313.md（2026-11-07 ユーザー提供・旧プロンプトより優先）。帯分離・5段階判定・クリーンルーム等は旧プロンプトを踏襲。
+status: confirmed
+kind: 確定
+targets: 0x154, 0x401000, 0x981FB4, 0x4677F0, 0xB333C4, 0x459450, 0xD000, 0x160, 0x45B300, 0x5E1FD0, 0x4DE8D0, 0x416650
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v313 — Save/Load RE Follow-up（実 .ess 境界・残点9件の静的解析）/ ai-todo #76
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000、7,898,624 B）

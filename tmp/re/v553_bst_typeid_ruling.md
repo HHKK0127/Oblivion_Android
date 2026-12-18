@@ -1,3 +1,12 @@
+id: v553
+title: v553 — `588BD0`/`588C10` は**属性バケットとは別の BST（`[ecx+0x18]`）の getter**・**`0x386`="image" は `5818D0`（`mov eax,0x386; ret`＝型 ID 定数仮想）が返す**・**`4057B0`＝`NiTexturingProp
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x386, 0xB3B0B0, 0xA7DBB4, 0xA2F7EC, 0x389, 0xFA1, 0xFA5, 0xFAB
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v553 — `588BD0`/`588C10` は**属性バケットとは別の BST（`[ecx+0x18]`）の getter**・**`0x386`="image" は `5818D0`（`mov eax,0x386; ret`＝型 ID 定数仮想）が返す**・**`4057B0`＝`NiTexturingProperty::Map` 系の確保（`[esi+0x20]` リスト＋`704100` ctor＋`42BB90` SetAt）**（V-553-1..3 完遂・旧残点 V-406-3 継続第83弾）
 
 - 採番: **v553**（旧残点群消化・probe prefix **v553_1..3（3本）EXIT=0**）

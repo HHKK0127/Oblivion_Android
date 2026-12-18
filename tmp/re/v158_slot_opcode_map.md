@@ -1,3 +1,12 @@
+id: v158
+title: V158: CC/slot ⇔ opcode 書手の双方向マップ＋残点束 8 件の裁定
+claim: 4. capstone の op_str は dword ptr [eax + 0x254] 形（空白・末尾オペランド付き）→ 単純 prefix 判定でストア/リードを取りこぼす（これも operand ベースで是正）。
+status: confirmed
+kind: 裁定
+targets: 0x4D82E0, 0xB34D8C, 0x4FBDC0, 0x60d950, 0xB2EB3C, 0x250, 0x4D8270, 0x607B60, 0x190, 0xB3B7D4, 0x160, 0x254
+evidence: 本文参照
+created: 2026-10-27
+
 # V158: CC/slot ⇔ opcode 書手の双方向マップ＋残点束 8 件の裁定
 
 - 日付: 2026-10-27（opencode サブエージェント / **分析専任・docs/TODO 編集なし**）

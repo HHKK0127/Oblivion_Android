@@ -1,3 +1,12 @@
+id: v425
+title: v425 — `FUN_0070AF00`（NiNode 系 slot33 attach virtual）の identity と `[+0x1C]` 賦流経路の裁定（V-425-1 部分解・派生残点第17弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x70AF00, 0x724700, 0x411601, 0x4A1470, 0x6F43694E, 0x724710, 0xA7E38C, 0x6C0B80, 0x70AF59, 0x70AF7E, 0x70AFD0, 0x70b780
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v425 — `FUN_0070AF00`（NiNode 系 slot33 attach virtual）の identity と `[+0x1C]` 賦流経路の裁定（V-425-1 部分解・派生残点第17弾）
 
 - 採番: **v425**（派生残点群・probe prefix **v425_1..v425_4 の4本全 EXIT=0**）

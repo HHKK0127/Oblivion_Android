@@ -1,3 +1,12 @@
+id: v254
+title: v254_process_havok_residuals12.md — process/Havok 残点第12束（V-251-12）
+claim: 方針: 各件「[確定]/[推定]/[未確定]＋VA・証拠」。**「確認できず」と「不存在証明」を区別**。一次資料= Havok 5.1.0r1 公開ソース（sigmaco/havok-v5.1.0r1-b2007.09.19。ヘッダ実体あり・.cpp は 168 B スタブ）
+status: confirmed
+kind: 確定
+targets: 0x8BBB90, 0xA9D1C0, 0x918000, 0x4CA2A0, 0x8BB990, 0x8BBB9D, 0x918CD0, 0x9491F0, 0x534020, 0x8BBA80, 0x9266A0, 0xA9D1D8
+evidence: 確定, 未確定
+created: 2026-11-03
+
 # v254_process_havok_residuals12.md — process/Havok 残点第12束（V-251-12）
 
 - 対象: `Oblivion.exe`（Steam v1.2.0416）／出典: `tmp/re/v251_process_havok_residuals11.md` §7-2 の新規残点（BSA 項＝残点1 は serial 248 へ移管・LOD 束で解読済のため本束では扱わない）

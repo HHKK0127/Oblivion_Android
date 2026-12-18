@@ -1,3 +1,12 @@
+id: v863
+title: ab_misc_130 — RE レーン AB（低優先）5 件
+claim: 判定語彙: [確定(命令)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]。推測は 推定:。範囲は半開区間。
+status: confirmed
+kind: 確定
+targets: 0x58E870, 0x58bd50, 0xfca, 0x592390, 0x5CA010, 0x583E30, 0x58bee0, 0xfae, 0xfef, 0x585410, 0xb3b0b0, 0x577c10
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+created: 2026-12-11
+
 # ab_misc_130 — RE レーン AB（低優先）5 件
 
 - 対象: `Oblivion.exe` md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（read-only）

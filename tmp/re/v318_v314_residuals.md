@@ -1,3 +1,12 @@
+id: v318
+title: v318 — v314 由来残点 5 件の裁定（次束H / ai-todo #83）
+claim: クリーンルーム維持（OpenTES4 / xOBSE / COEF 不使用）。ESM 禁止・git 禁止・re_util.py 変更なし・既存成果物の上書きなし。実 .ess 不在（動的要項目は [未確定] 明記）。
+status: confirmed
+kind: 裁定
+targets: 0x44DCF0, 0xB33E90, 0xB33E9C, 0xB0AF50, 0x447050, 0x502500, 0x44e672, 0x9DC2A0, 0x44E674, 0xB0C8A0, 0x44E69E, 0x4A7A60
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v318 — v314 由来残点 5 件の裁定（次束H / ai-todo #83）
 
 - 対象バイナリ: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam、ImageBase 0x400000)

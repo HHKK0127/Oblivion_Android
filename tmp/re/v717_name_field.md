@@ -1,3 +1,12 @@
+id: v717
+title: v717 — 名前欄（race_name / id=10）の入力と検証（採番 v717 / 効くチケット: #224 / t#021）
+claim: [Ghidra:不可] = list_instances = instances 0。全根拠 capstone ＋ 既存裁定 ＋ XML。
+status: confirmed
+kind: 確定
+targets: 0x5CCA77, 0xB39440, 0xFDE, 0xB38660, 0xB38668, 0xB39438, 0x579c10, 0x57DE00, 0x5ccbb7, 0x170, 0x57D2D0, 0x5801CA
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-18
+
 # v717 — 名前欄（race_name / id=10）の入力と検証（採番 v717 / 効くチケット: #224 / t#021）
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）＋ `docs/chargen_ui_spec.md`（#181）。

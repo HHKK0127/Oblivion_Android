@@ -1,3 +1,12 @@
+id: v752
+title: v752 — `iClassCharactergenClass`（`0xB37D00`）の比較相手 5 件と書き込み元
+claim: 判定語: [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。xOBSE は仮説供給元（~/xobse）。
+status: confirmed
+kind: 確定
+targets: 0xB37D00, 0x104, 0x5E3320, 0x230E6, 0x419AA3, 0x419a70, 0x170, 0x51c097, 0x522321, 0x5C2986, 0x5c297f, 0x66275d
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v752 — `iClassCharactergenClass`（`0xB37D00`）の比較相手 5 件と書き込み元
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`、file offset = VA − `0x400C00`）。先頭で md5 再確認済み。

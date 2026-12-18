@@ -1,3 +1,12 @@
+id: v690
+title: v690 裁定書 — `disablefade`(0xfa9) の既定・適用と `_mouseover_any` の供給（#234 ③ / #227）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。各結論に「知り方」を散文で付す。
+status: confirmed
+kind: 裁定
+targets: 0xfdd, 0x58ceb0, 0xfa9, 0xfe1, 0x57eb38, 0x57eba5, 0x582434, 0x588bd0, 0xfa1, 0x57eabc, 0x581390, 0x588bf6
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v690 裁定書 — `disablefade`(0xfa9) の既定・適用と `_mouseover_any` の供給（#234 ③ / #227）
 
 - 対象チケット: **#234 ③**（button 行の無効を「色」から「alpha」へ。`disablefade` の既定とテキスト側 128 の関係）／**#227**（toggle/slider マーカーを `_mouseover_any` で駆動）。

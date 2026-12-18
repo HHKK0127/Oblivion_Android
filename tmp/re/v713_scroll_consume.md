@@ -1,3 +1,12 @@
+id: v713
+title: v713 — スクロール量の消費（`xscroll`/`listindex` → 行カウント、`0x5C3BE0`）
+claim: 判定語彙: [確定(XML)] / [確定(命令)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x5C3BE0, 0x5C3C39, 0x5C3D39, 0xA6B1F0, 0x582160, 0x588C50, 0x588CF0, 0x5C3BEC, 0x5C3BF7, 0x5C3C30, 0x5C3C61, 0x5C3C73
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-07
+
 # v713 — スクロール量の消費（`xscroll`/`listindex` → 行カウント、`0x5C3BE0`）
 
 - 対象チケット: chargen/汎用メニューの scroll（t#227 系）。`v712` の続き。コード不接触。

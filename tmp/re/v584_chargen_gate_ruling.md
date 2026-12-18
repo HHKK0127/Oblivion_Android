@@ -1,3 +1,12 @@
+id: v584
+title: v584 — V-584-1 クローズ: chargen ゲートの positively な特定＝**InterfaceManager singleton のメニュースタック状態バイト `[+8]`**（HUD 生成は `[+8]==1` のみ）（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x57D640, 0x583E60, 0x5A6B00, 0x57D480, 0x5821F0, 0x57E510, 0x582160, 0x583F40, 0x3EC, 0x584880, 0x587550, 0x5A6040
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v584 — V-584-1 クローズ: chargen ゲートの positively な特定＝**InterfaceManager singleton のメニュースタック状態バイト `[+8]`**（HUD 生成は `[+8]==1` のみ）（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v584_1〜v584_12**・12本 全 EXIT=0・冒頭 Test-Path）。

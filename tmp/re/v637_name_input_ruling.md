@@ -1,3 +1,12 @@
+id: v637
+title: v637 — 名前入力（`race_name`）の RE 裁定: SetString の出所・幅上限・`xdefault`・`[menu+0x8ec]` の型
+claim: v637 — 名前入力（`race_name`）の RE 裁定: SetString の出所・幅上限・`xdefault`・`[menu+0x8ec]` の型
+status: confirmed
+kind: 裁定
+targets: 0x8ec, 0xFF0, 0x57ff50, 0x28B, 0xB39440, 0xFFFF, 0x0057dd90, 0x005c30c0, 0x005c3dd0, 0x009828c0, 0x00a6d38c, 0x580120
+evidence: 確定(命令), 部分確定
+created: 2026-11-29
+
 # v637 — 名前入力（`race_name`）の RE 裁定: SetString の出所・幅上限・`xdefault`・`[menu+0x8ec]` の型
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。Ghidra 12.1.4 + GhidraMCP、program `/OblivionStandalone.exe`、image base `0x00400000`。再解析なし。以下の命令列は `disassemble_bytes` / `disassemble_function` の実読、XML は `D:\re\race_sex_menu.xml` の実読。

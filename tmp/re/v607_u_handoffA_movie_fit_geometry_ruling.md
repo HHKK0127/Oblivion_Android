@@ -1,3 +1,12 @@
+id: v607
+title: v607 — 依頼 A 裁定: 前景ムービーの fit basis の画面上の幾何（`FUN_004104C0` の a6 実効）＝**アスペクト保存フィット（基準軸ぴったり＋非基準軸は余り=黒帯／超過=クロップ）**
+claim: 判定: [確定(命令)] / [確定負] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xB06C4C, 0xB06C50, 0xB06C5C, 0xA2FAA0, 0xB06C64, 0xB350CC, 0xB350D0, 0x40FA20, 0x4104C0, 0x41052F, 0x497C18, 0x497EDF
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v607 — 依頼 A 裁定: 前景ムービーの fit basis の画面上の幾何（`FUN_004104C0` の a6 実効）＝**アスペクト保存フィット（基準軸ぴったり＋非基準軸は余り=黒帯／超過=クロップ）**
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u20_1〜u20_6**・全 EXIT=0・冒頭 Test-Path）＋ `docs/Oblivion_decompiled.c`（`FUN_004104c0` @L9293 / `FUN_004105f0` @L9368 / `FUN_0040fa20` @L8834 / `FUN_00410810` @L9466 / `FUN_00410a70` @L9483 / `FUN_00410ba0` @L9560 / `FUN_00497e70`）。

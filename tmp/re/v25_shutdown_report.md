@@ -1,3 +1,12 @@
+id: v25
+title: V25 Shutdown Chain Report - Oblivion.exe (Steam v1.2.0416)
+claim: V25 Shutdown Chain Report - Oblivion.exe (Steam v1.2.0416)
+status: confirmed
+kind: 記録
+targets: 0x00772630, 0xB42F48, 0x00A94024, 0x00A950D8, 0x00A95138, 0x00760010, 0x00772560, 0x00801110, 0x00772DF0, 0x68c, 0x00772CD0, 0x800
+evidence: 本文参照
+created: 2026-11-12
+
 # V25 Shutdown Chain Report - Oblivion.exe (Steam v1.2.0416)
 
 Target: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`

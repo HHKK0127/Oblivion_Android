@@ -1,3 +1,12 @@
+id: v356
+title: V356: pass2 tail==0 分岐後の entry 処理と Δ=0x1C ロード側対応の裁定 — #128 束②（#109 v334 item7/item10）
+claim: 461A96: je 0x461bcc ; ★ [entry+4]==0 → tail==0 経路（v328 P2 の tail 判定と同物）
+status: confirmed
+kind: 裁定
+targets: 0x461BCC, 0x461E8C, 0x464800, 0x4660EA, 0x461CAF, 0x4662F0, 0x461680, 0x461BB3, 0x465EB1, 0x467000, 0x461A9C, 0x461BC3
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-13
+
 # V356: pass2 tail==0 分岐後の entry 処理と Δ=0x1C ロード側対応の裁定 — #128 束②（#109 v334 item7/item10）
 
 - 日付: 2026-11-13 / タスク: ai-todo **#128 束②**（#109 静的残束②: pass2 の tail==0 分岐後の entry 処理／Δ=0x1C ロード側直接対応） / 作成: RE レーン

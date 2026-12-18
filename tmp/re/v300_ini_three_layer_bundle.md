@@ -1,3 +1,12 @@
+id: v300
+title: v300_ini_three_layer_bundle.md — serial 283（INI 3層構造確定束・4件）
+claim: 判定サマリ: **件1=確定（3層構造・算術一致）/ 件2=確定（teardown drain＋新 companion 発見）/ 件3=恒久保留（v299 判定踏襲）/ 件4=参照のみ**
+status: confirmed
+kind: 確定
+targets: 0xB35574, 0x10C, 0xB07CFC, 0xB07BF0, 0x4040E0, 0xB39578, 0x412D30, 0x446CB0, 0x4A7A60, 0xA2FAB0, 0x110, 0x4055E0
+evidence: 確定
+created: 2026-11-05
+
 # v300_ini_three_layer_bundle.md — serial 283（INI 3層構造確定束・4件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施

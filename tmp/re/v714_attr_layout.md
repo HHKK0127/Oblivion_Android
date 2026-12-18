@@ -1,3 +1,12 @@
+id: v714
+title: v714 — RACE `ATTR` 16B のレイアウトと HP 導出（t#021 / ai-todo #179 = V-664-2/V-664-3）
+claim: 判定語彙: [確定(命令)] / [確定(prior)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x468C80, 0x52545441, 0x52DC59, 0x46BA70, 0x52C03D, 0x52C065, 0x52D800, 0x52D868, 0x52DC30, 0x983FB6, 0xA65B78
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-12-07
+
 # v714 — RACE `ATTR` 16B のレイアウトと HP 導出（t#021 / ai-todo #179 = V-664-2/V-664-3）
 
 - 対象チケット: **ai-todo #179（V-664-2 ATTR レイアウト / V-664-3 health 導出元・真の base）**。`#200`（HP）・`#197`。

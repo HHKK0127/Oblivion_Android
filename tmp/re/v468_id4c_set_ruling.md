@@ -1,3 +1,12 @@
+id: v468
+title: v468 — id `0x4C` float の SET 経路と `FUN_00627680` needle 訂正の裁定（V-468-1..3 完遂・旧残点 V-406-3 継続第5弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x400, 0x627680, 0x627000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v468 — id `0x4C` float の SET 経路と `FUN_00627680` needle 訂正の裁定（V-468-1..3 完遂・旧残点 V-406-3 継続第5弾）
 
 - 採番: **v468**（旧残点群消化・probe prefix **v468_1 の1本 EXIT=0**）

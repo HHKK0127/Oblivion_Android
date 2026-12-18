@@ -1,3 +1,12 @@
+id: v620
+title: v620 — 155 の確定（esp 追跡）・2.0 の積み方（`fld` 形）・29 の条件明記・tile 層別の残点
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0xA379B4, 0x589980, 0x4028D0, 0x57D518, 0x58CEB0, 0x419B10, 0x58A0A0, 0x596064, 0x57D50B, 0x57D511, 0x57D512
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v620 — 155 の確定（esp 追跡）・2.0 の積み方（`fld` 形）・29 の条件明記・tile 層別の残点
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

@@ -1,3 +1,12 @@
+id: v634
+title: v634 — pane 名は EXE に焼かれている（XML は参照しない）／Main の id=0／Init クリア範囲／`0x58A020`
+claim: 判定: [確定(命令)] / [確定(XML)]（negative） / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x58A020, 0x5C3110, 0xbba, 0xfa7, 0xfa8, 0xfae, 0x5C93F0, 0x5c4397, 0xB38F38, 0xFAF, 0xFB5, 0x30C00
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定
+created: 2026-11-22
+
 # v634 — pane 名は EXE に焼かれている（XML は参照しない）／Main の id=0／Init クリア範囲／`0x58A020`
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

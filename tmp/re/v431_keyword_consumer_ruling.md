@@ -1,3 +1,12 @@
+id: v431
+title: v431 — キーワード/型レジストリの消費者と dump family 第3弾の裁定（V-431-1 部分解・派生残点第23弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x4FCA7A, 0x100, 0x182, 0x4FCA30, 0x6CA440, 0x70FB90, 0x4FCA2B, 0x6CA5C2, 0x6CA700, 0xA51C0C, 0xA51C1C, 0xB0A31C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v431 — キーワード/型レジストリの消費者と dump family 第3弾の裁定（V-431-1 部分解・派生残点第23弾）
 
 - 採番: **v431**（派生残点群・probe prefix **v431_1・v431_2 の2本全 EXIT=0**）

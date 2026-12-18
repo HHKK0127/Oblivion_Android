@@ -1,3 +1,12 @@
+id: v92
+title: V92: シェーダ/レンダラ束3点（RefreshShaders 経路 / B42754 vtable 全スロット / b42ec0 実行時再初期化）
+claim: 判定表記: **[確定]** = バイナリ実測で一意 / **[仮説]** = 構造証拠十分で名칭・意味論が推定 / **[未特定]** = 残点。
+status: confirmed
+kind: 確定
+targets: 0xA00, 0x104, 0x6F7070, 0x8ac, 0xB42EC0, 0x68F970, 0xb42e8c, 0x7b81a0, 0x140, 0x144, 0x108, 0x5e0
+evidence: 確定
+created: 2026-10-25
+
 # V92: シェーダ/レンダラ束3点（RefreshShaders 経路 / B42754 vtable 全スロット / b42ec0 実行時再初期化）
 
 - 作成日: 2026-10-25 / 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam, 手動 PE パース・pefile なし)

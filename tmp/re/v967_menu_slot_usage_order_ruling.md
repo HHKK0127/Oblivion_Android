@@ -1,3 +1,14 @@
+id: v967
+title: v638 — `+0x94` の所属・Main 特別扱い否定・`<id>`→SetField dispatch・6 スロット使途・entity 表・初期化順
+claim: 判定語彙**: [確定(命令)] / [確定(命令)(negative)] / [確定(データ)] / [確定(XML)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x57B8DF, 0xFA8, 0xFF0, 0xFB3, 0x57b8d7, 0x5898f0, 0x5BF170, 0x5C9650, 0x5C9AB0, 0x5CA010, 0x9828c0, 0xB0A018
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+alias_of: v638
+id_prev: v638
+created: 2026-11-22
+
 # v638 — `+0x94` の所属・Main 特別扱い否定・`<id>`→SetField dispatch・6 スロット使途・entity 表・初期化順
 
 - **日付**: 2026-11-22

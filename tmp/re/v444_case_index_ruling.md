@@ -1,3 +1,12 @@
+id: v444
+title: v444 — 許可リスト case index 特定・write 供給・census 分離の裁定（V-444-1..3 完遂・派生残点第36弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3340C, 0x407CB4, 0x104c, 0x407E47, 0x4FB152, 0x56A464, 0x174, 0x407CBA, 0x407E5B, 0x4FABC3, 0x4FACE9, 0x4FAD06
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v444 — 許可リスト case index 特定・write 供給・census 分離の裁定（V-444-1..3 完遂・派生残点第36弾）
 
 - 採番: **v444**（派生残点群・probe prefix **v444_1..v444_2 の2本全 EXIT=0**）

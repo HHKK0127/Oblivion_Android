@@ -1,3 +1,12 @@
+id: v393
+title: v393 — state 3 と 4 の意味の差の裁定（#153 ④・V-384-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C4480, 0x6C9D30, 0x6C4496, 0x6CAC40, 0x6C0000, 0x6CAA69, 0x6CAB23, 0x710000, 0x47106D, 0x6C4000, 0x6C6AC0, 0x6C6B30
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v393 — state 3 と 4 の意味の差の裁定（#153 ④・V-384-1）
 
 - 採番: **v393**（ai-todo #153 束の第4弾、probe prefix v393_1..v393_2）

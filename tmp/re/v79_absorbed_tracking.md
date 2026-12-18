@@ -1,3 +1,12 @@
+id: v79
+title: V79: `absorbed_suspect`（cc前置≥2 / 319件）の V70 デコンパイル追跡
+claim: tmp\re\v5_ghidra_gaps_report.md §3.1 全ギャップリスト（cc前置バケット / 判定 列）
+status: confirmed
+kind: 確定
+targets: 0x00500820, 0x00501a60, 0x005087a0, 0x00500770, 0x0050d8c0, 0x005022D0, 0x00502370, 0x005062B0, 0x005062D0, 0x005007d0, 0x00500890, 0x005013E0
+evidence: 本文参照
+created: 2026-10-25
+
 # V79: `absorbed_suspect`（cc前置≥2 / 319件）の V70 デコンパイル追跡
 
 - 日付: 2026-10-25

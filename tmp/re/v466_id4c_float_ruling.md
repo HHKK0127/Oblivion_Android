@@ -1,3 +1,12 @@
+id: v466
+title: v466 — id `0x4C` float get/set ペア・`TESFullName` init・flag writers caller の裁定（V-466-1..3 完遂・旧残点 V-406-3 継続第3弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xA322A0, 0xAB407C, 0xB03298
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v466 — id `0x4C` float get/set ペア・`TESFullName` init・flag writers caller の裁定（V-466-1..3 完遂・旧残点 V-406-3 継続第3弾）
 
 - 採番: **v466**（旧残点群消化・probe prefix **v466_1..v466_2 の2本全 EXIT=0**）

@@ -1,3 +1,13 @@
+id: v638b
+title: v638 — #210 の hair / eyes リストと hair color パレットの出所裁定
+claim: 手法の開示**: Ghidra MCP（127.0.0.1:8089）は本裁定の時点で**不在**（Get-NetTCPConnection -LocalPort 8089 で listen 無し、
+status: confirmed
+kind: 裁定
+targets: 0xfb3, 0x51FFD0, 0x1208F, 0x519D20, 0x51ED80, 0x51FE80, 0x5C89D1, 0xa468fc, 0x000F436A, 0x001E1F40, 0x001F1F21, 0x00222C31
+evidence: 確定(命令), 部分確定
+part: b
+created: 2026-11-30
+
 # v638 — #210 の hair / eyes リストと hair color パレットの出所裁定
 
 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、image base `0x400000`）と

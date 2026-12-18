@@ -1,3 +1,12 @@
+id: v380
+title: v380 — `0x6C9BA0`（ActivateSequence）の s1/s2 引数の意味の裁定（#150 残点・V-379-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C6A50, 0x6C9BA0, 0x47484E, 0xA3AA50, 0xA7DEB4, 0x474530, 0x47491C, 0x475D80, 0x47603A, 0x6C9BE3, 0x6C9C8A, 0x6C9C9C
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v380 — `0x6C9BA0`（ActivateSequence）の s1/s2 引数の意味の裁定（#150 残点・V-379-1）
 
 - 採番: **v380**（#150 残点 V-379-1 消化、probe prefix v380_1）

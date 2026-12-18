@@ -1,3 +1,12 @@
+id: v533
+title: v533 — ロード側レコード状態機械の全确定（`FUN_00451310`＝`TESFile::NextForm`（実文字列で自己同定）・`FUN_004511C0`/`FUN_00451210`/`FUN_004512A0`/`FUN_00451460`/`FUN_00451580` の役割と `TESFile+0
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x23c, 0x25c, 0x240, 0x244, 0x24c, 0x258, 0x3dc, 0x4000, 0x248, 0x254, 0x250, 0x260
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v533 — ロード側レコード状態機械の全确定（`FUN_00451310`＝`TESFile::NextForm`（実文字列で自己同定）・`FUN_004511C0`/`FUN_00451210`/`FUN_004512A0`/`FUN_00451460`/`FUN_00451580` の役割と `TESFile+0x23c..+0x25c` フィールド表）・`FUN_004DB4A0` ゲート trio の identity（`FUN_0046B680`＝リスト先頭取得・`FUN_0044FAA0`＝`+0x3dc` bit0・`FUN_0045A500`＝v529 既出）・`FUN_0052FBA0`（TESTopic `+0x34`）の型文字分岐（V-533-1..3 完遂・旧残点 V-406-3 継続第63弾）
 
 - 採番: **v533**（旧残点群消化・probe prefix **v533_1..5 全5本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v685
+title: v685 裁定書 — 説明文ブロック（template 104）の描画定義（#218）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。知り方は各結論の散文に付す（判定列には使わない）。
+status: confirmed
+kind: 裁定
+targets: 0xA6D330, 0xfaa, 0xFCB, 0x585410, 0x5C4800, 0xFB4, 0xFD4, 0xfa8, 0x5CA60B, 0xA36430, 0xFD0, 0x5C4630
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v685 裁定書 — 説明文ブロック（template 104）の描画定義（#218）
 
 - 対象チケット: **`#218`**（MenuTextComponent の折り返し実装。race 説明文が右端で切れる）。

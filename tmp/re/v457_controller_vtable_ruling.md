@@ -1,3 +1,12 @@
+id: v457
+title: v457 — `FUN_006C6910` identity・Controller vtable 特定・subobject 残の裁定（V-457-1..3 完遂・旧残点群消化第2弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x416E6F4E, 0x69D990, 0x6F7070, 0xA79804, 0xA79A34, 0xffff, 0x44d810, 0x4F0F60, 0x6C5230, 0x6C55F0, 0x6C5CC0, 0x6C6600
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v457 — `FUN_006C6910` identity・Controller vtable 特定・subobject 残の裁定（V-457-1..3 完遂・旧残点群消化第2弾）
 
 - 採番: **v457**（旧残点群消化・probe prefix **v457_1..v457_3 の3本全 EXIT=0**）

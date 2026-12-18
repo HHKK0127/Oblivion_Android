@@ -1,3 +1,12 @@
+id: v578
+title: v578 — V-577-1 (c) の negative 完全化: 「open 成功呼び出し」が全7系統で不存在（矛盾の完全記録）（ai-todo #166 フォロー）
+claim: 判定: [確定(否定側)] / [未確定]（矛盾残存・次の一手を特定）**
+status: confirmed
+kind: 裁定
+targets: 0xFA2, 0x587D20, 0x587B20, 0x53F4C0, 0x5A3160, 0x104, 0x1109, 0x58BEE0, 0x591C50, 0x591C6C, 0x591C76, 0x59ED30
+evidence: 確定, 未確定
+created: 2026-11-20
+
 # v578 — V-577-1 (c) の negative 完全化: 「open 成功呼び出し」が全7系統で不存在（矛盾の完全記録）（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v578_1〜v578_4**・4本 全 EXIT=0・冒頭 Test-Path を習慣化）。

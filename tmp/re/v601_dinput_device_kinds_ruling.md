@@ -1,3 +1,12 @@
+id: v601
+title: v601 — V-600-1 クローズ: DirectInput デバイス種別（GUID と EnumDevices コールバックの devtype）の同定（ai-todo #96/#164 フォロー）
+claim: 判定: [確定(命令)]
+status: confirmed
+kind: 裁定
+targets: 0x403DD0, 0x404150, 0xA78EA4, 0xA78EB4, 0xA78F54, 0x403DED, 0x800, 0x100, 0x6bb260, 0xA78A4C, 0xA78E5C
+evidence: 確定(命令)
+created: 2026-11-20
+
 # v601 — V-600-1 クローズ: DirectInput デバイス種別（GUID と EnumDevices コールバックの devtype）の同定（ai-todo #96/#164 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u14_1〜u14_2**・全 EXIT=0・冒頭 Test-Path）。

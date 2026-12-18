@@ -1,3 +1,12 @@
+id: v477
+title: v477 — `form+0x64` 系譜完結・TESObjectSTAT vtable 短縮と elem 否定側・`FUN_004D0C20` 消費の裁定（V-477-1..3 完遂・旧残点 V-406-3/V-406-4 継続第7弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x104, 0x170, 0x6472616F, 0xA44DEC, 0x00000073, 0x425C7365, 0x626C6C69, 0xB35EB8
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v477 — `form+0x64` 系譜完結・TESObjectSTAT vtable 短縮と elem 否定側・`FUN_004D0C20` 消費の裁定（V-477-1..3 完遂・旧残点 V-406-3/V-406-4 継続第7弾）
 
 - 採番: **v477**（旧残点群消化・probe prefix **v477_1 の1本 EXIT=0**（初回は `fn` 範囲外 ValueError→範囲チェック追加で再実行））

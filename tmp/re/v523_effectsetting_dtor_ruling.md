@@ -1,3 +1,12 @@
+id: v523
+title: v523 — cast 先＝`EffectSetting`（RTTI）・`FUN_0046B030`＝`NiTMapBase` dtor・`FUN_0046ACB0` signature の裁定（V-523-1..3 完遂・旧残点 V-406-3 継続第53弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x00AA3E80, 0xB03534, 0xffffff20
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v523 — cast 先＝`EffectSetting`（RTTI）・`FUN_0046B030`＝`NiTMapBase` dtor・`FUN_0046ACB0` signature の裁定（V-523-1..3 完遂・旧残点 V-406-3 継続第53弾）
 
 - 採番: **v523**（旧残点群消化・probe prefix **v523_1 の1本 EXIT=0**）

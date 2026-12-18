@@ -1,3 +1,12 @@
+id: v661
+title: v661 裁定書 — chargen の属性行・技能行の所有者（#217 C / R2）
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 裁定
+targets: 0x408, 0x40C, 0x5D6390, 0x565BE0, 0x565CC0, 0xA69718, 0x3EB, 0x406, 0x5D6270, 0x5DC630, 0xA6973C, 0xA6D758
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-02
+
 # v661 裁定書 — chargen の属性行・技能行の所有者（#217 C / R2）
 
 - 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、image base `0x400000`）。

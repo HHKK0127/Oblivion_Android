@@ -1,3 +1,12 @@
+id: v187
+title: V175 / 束G: アニメーション残件束 — s75_anim 残点 C1–C4 解析 (v187)
+claim: V175 / 束G: アニメーション残件束 — s75_anim 残点 C1–C4 解析 (v187)
+status: confirmed
+kind: 確定
+targets: 0x716140, 0x6CA950, 0x6C4200, 0x6C87A0, 0x51AC70, 0x6C6550, 0x6CBDF0, 0x6CBEE0, 0x6CD0F0, 0x6C4DA0, 0x6C5760, 0x6C6DC0
+evidence: 本文参照
+created: 2026-10-29
+
 # V175 / 束G: アニメーション残件束 — s75_anim 残点 C1–C4 解析 (v187)
 
 作成: 2026-10-29 (v187, TODO serial 175)

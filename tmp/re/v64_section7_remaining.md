@@ -1,3 +1,12 @@
+id: v64
+title: V64 — V57§7 残4点の確定報告（Oblivion.exe v1.2.0416 Steam版）
+claim: V64 — V57§7 残4点の確定報告（Oblivion.exe v1.2.0416 Steam版）
+status: confirmed
+kind: 確定
+targets: 0xA56770, 0xB35468, 0x4040E0, 0x404850, 0x444060, 0x4A7FB0, 0x00000000, 0x180B, 0x412E20, 0x4A8040, 0x4A8B10, 0xA40474
+evidence: 確定
+created: 2026-10-24
+
 # V64 — V57§7 残4点の確定報告（Oblivion.exe v1.2.0416 Steam版）
 
 作成: 2026-10-24 / 手法: プローブハーネス（%TEMP%\opencode\v64_p*.py, capstone 5.0.7 + struct自前PE + decompiled.c索引）

@@ -1,3 +1,12 @@
+id: v161
+title: V161: quest/Script/extra 残点束 16 点の裁定（SysWindow 機能名・bit14 名称・装備ブロック・SCHR 初回書手）
+claim: 結論**: 0xB3A6E0 単一トン = **SysWindow（コンソール／システムウィンドウ。クラス名は RTTI ではなくコンパイラモード名 SysWindowCompileAndRun とコマンド面から確定）**。vtable は**元から持たない非多相オブジェクト**（size 0x134）。+0xbc =
+status: confirmed
+kind: 裁定
+targets: 0xB3FAB0, 0x14C, 0xB33C80, 0x4A7980, 0xB35ACC, 0x5D0, 0x100, 0x9C3C10, 0xB33D10, 0x12C, 0x150, 0x154
+evidence: 確定
+created: 2026-10-27
+
 # V161: quest/Script/extra 残点束 16 点の裁定（SysWindow 機能名・bit14 名称・装備ブロック・SCHR 初回書手）
 
 - タスク: TODO_re49 serial 151（V151）/ 成果物本ファイル

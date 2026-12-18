@@ -1,3 +1,12 @@
+id: v388
+title: v388 — `[seq+0x54]`/`[seq+0x58]` の裁定（#152 ⑦・V-377-2 の残り＝v387 で +0x4C/+0x50 は解決済み）
+claim: 依頼経緯: v377 の残点 **V-377-2（[+0x4C]/[+0x50]/[+0x54]/[+0x58] のフィールド名）**。**前半2件（+0x4C='Start'/+0x50='End'）は v387 で解決済み** → 本 v388 は残る **+0x54/+0x58** を裁定
+status: confirmed
+kind: 裁定
+targets: 0x6CAA4A, 0x6C6B30, 0x6C9BB6, 0x6C9BE0, 0x6C9D30, 0x6CAAC0, 0x6CAAD8, 0x6CAB84, 0x6CAB9F, 0x6CABC6, 0x6C6110, 0x6C65EA
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v388 — `[seq+0x54]`/`[seq+0x58]` の裁定（#152 ⑦・V-377-2 の残り＝v387 で +0x4C/+0x50 は解決済み）
 
 - 採番: **v388**（ai-todo #152 束の第7弾・低優先帯、probe prefix v388_1）

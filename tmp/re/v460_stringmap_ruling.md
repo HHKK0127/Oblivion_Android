@@ -1,3 +1,12 @@
+id: v460
+title: v460 — `*(manager+0x30)`＝NiTStringTemplateMap 候補・singleton image 不定・hash fn の裁定（V-460-1..3 完遂・旧残点群消化第4弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xC3FD4D24, 0xA7975C, 0xA797A4, 0xA797E4, 0xB3CD7C, 0x44d810, 0x4F0F60, 0x68F970, 0x715820, 0x868DF2C9, 0xA28000, 0xA7977C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v460 — `*(manager+0x30)`＝NiTStringTemplateMap 候補・singleton image 不定・hash fn の裁定（V-460-1..3 完遂・旧残点群消化第4弾）
 
 - 採番: **v460**（旧残点群消化・probe prefix **v460_1 の1本 EXIT=0**）

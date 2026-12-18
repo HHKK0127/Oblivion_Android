@@ -1,3 +1,12 @@
+id: v369
+title: v369 — RACE playable フラグのレコード内位置と EXE 供給経路の裁定（#147）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x00000001, 0x00000000, 0x519D20, 0x4511C0, 0x46BDA0, 0x52D800, 0x52C870, 0x52CDC4, 0x52D8AC, 0x1DAC7, 0x41544144, 0x522230
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v369 — RACE playable フラグのレコード内位置と EXE 供給経路の裁定（#147）
 
 - 採番: **v369**（#147 専用、probe prefix v369_1..v369_17）

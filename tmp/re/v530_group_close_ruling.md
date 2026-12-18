@@ -1,3 +1,12 @@
+id: v530
+title: v530 — グループの close とサイズ確定（`FUN_00450250`／`FUN_00450430`）・グループノード `+0x14`＝ヘッダ書込み位置・`FUN_00446CB0` はリスト push・`TESForm` vtable `+0x30` の厳密な不等号と `+0xBC`/`+0xC0` の t
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x280, 0x284, 0x3D4, 0x46B510, 0x46B910, 0x46B950, 0x184, 0x288, 0x46B552, 0x46B558, 0x60D0A0, 0x26C
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v530 — グループの close とサイズ確定（`FUN_00450250`／`FUN_00450430`）・グループノード `+0x14`＝ヘッダ書込み位置・`FUN_00446CB0` はリスト push・`TESForm` vtable `+0x30` の厳密な不等号と `+0xBC`/`+0xC0` の top-level group（V-530-1..3 完遂・旧残点 V-406-3 継続第60弾）
 
 - 採番: **v530**（旧残点群消化・probe prefix **v530_1..7 全7本 EXIT=0**）

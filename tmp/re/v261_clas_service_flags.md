@@ -1,3 +1,12 @@
+id: v261
+title: V261: CLAS（TESClass）サービスフラグ表と原版商人判定経路（TODO 257・依頼3）
+claim: 依頼: 「商人判定の原版準拠」— ①CLAS のサービスフラグビットのオフセット/意味 ②原版の商人判定経路（ビット vs 文字列）③既存 RE レポート番号 ④ポート側 CNTO-Gold ヒューリスティックとの差分
+status: confirmed
+kind: 確定
+targets: 0x51BE70, 0x51C680, 0x104, 0x51BEF0, 0x254, 0x41544144, 0x41E980, 0x44E578, 0x50CC61, 0x51C1D0, 0x51C1EE, 0x51C1F2
+evidence: 部分確定, 未確定
+created: 2026-11-03
+
 # V261: CLAS（TESClass）サービスフラグ表と原版商人判定経路（TODO 257・依頼3）
 
 - 日付: 2026-11-03

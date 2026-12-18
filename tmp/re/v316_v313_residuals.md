@@ -1,3 +1,12 @@
+id: v316
+title: v316 — v313 新規残件11項の静的解析 / ai-todo #80（次束F）
+claim: 正式契約: tmp/re/SAVE_LOAD_RE_FOLLOWUP_v313.md（新指示書＝判定5段階・様式）＋ 本件固有の帯指定
+status: confirmed
+kind: 確定
+targets: 0xB333C4, 0x452330, 0x2000, 0x4000, 0xD000, 0x200, 0x4651A5, 0xB33B00, 0x416650, 0x4DE8D0, 0xB38720, 0x40F
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v316 — v313 新規残件11項の静的解析 / ai-todo #80（次束F）
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000、7,898,624 B）

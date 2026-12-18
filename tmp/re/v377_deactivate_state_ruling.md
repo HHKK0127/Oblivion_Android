@@ -1,3 +1,12 @@
+id: v377
+title: v377 — head `0x6C9CB0` の正式名と `[this+0x44]` state enum の裁定（#150 残点・V-376-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C9CB0, 0x6C9CD9, 0x471A70, 0x6C9C0E, 0x6C9C2E, 0x6C9D70, 0x6C9E55, 0x6C9E72, 0x6C9EDD, 0xA7DEB4, 0x49F950, 0x4D90D0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v377 — head `0x6C9CB0` の正式名と `[this+0x44]` state enum の裁定（#150 残点・V-376-1）
 
 - 採番: **v377**（#150 残点 V-376-1 消化、probe prefix v377_1）

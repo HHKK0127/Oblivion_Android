@@ -1,3 +1,12 @@
+id: v764
+title: v764 — t#235 修正パッチ（title 上の chargen パネルがタッチを受け取らない）
+claim: 判定語: [確定(アドレス)] / [部分確定] / [推測]。取得は現行ファイルのソース読み。
+status: confirmed
+kind: 確定
+targets: 0x1200, 0x960, 0x1017, 0x1920, 0x421
+evidence: 部分確定, 推測
+created: 2026-12-09
+
 # v764 — t#235 修正パッチ（title 上の chargen パネルがタッチを受け取らない）
 
 - 目的: `t#235` の欠陥（title 枝の早期 return が chargen パネルの touch を飲む）を、title 枝の手前でパネル実矩形判定＋ DOWN での gesture owner ラッチで直す。

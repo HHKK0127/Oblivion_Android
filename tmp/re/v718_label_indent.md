@@ -1,3 +1,12 @@
+id: v718
+title: v718 — 行ラベルの x インデント（採番 v718 / 効くチケット: #217・#224 / t#021）
+claim: 判定語彙: [確定(XML)] / [確定(コード)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x5CA010
+evidence: 確定(XML), 部分確定, 未確定
+created: 2026-12-08
+
 # v718 — 行ラベルの x インデント（採番 v718 / 効くチケット: #217・#224 / t#021）
 
 - 対象: `race_sex_menu.xml`（BSA 抽出）＋ port `race_sex_panel*.cpp` / `ui_button.cpp` / `menu_text_component.cpp`。

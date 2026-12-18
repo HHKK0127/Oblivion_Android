@@ -1,3 +1,12 @@
+id: v482
+title: v482 — `FUN_004DF820` validate fn・`+0x28` 3float 群・`cell+0x104` donor＝`+0x7C` の裁定（V-482-1..3 完遂・旧残点 V-406-3/V-406-4 継続第12弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x104, 0x4A0000, 0x4AD630, 0x4C8000
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v482 — `FUN_004DF820` validate fn・`+0x28` 3float 群・`cell+0x104` donor＝`+0x7C` の裁定（V-482-1..3 完遂・旧残点 V-406-3/V-406-4 継続第12弾）
 
 - 採番: **v482**（旧残点群消化・probe prefix **v482_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v69
+title: V69: Show1stPerson 文字列表 → フラグ → setter の接続確定（矛盾⑩決着）
+claim: V69: Show1stPerson 文字列表 → フラグ → setter の接続確定（矛盾⑩決着）
+status: confirmed
+kind: 確定
+targets: 0x50A050, 0x588, 0xb0c8c0, 0x113, 0x50a0fb, 0x100, 0x1000, 0x183, 0x50a075, 0xb0b718, 0x1170, 0x4fca30
+evidence: 本文参照
+created: 2026-10-24
+
 # V69: Show1stPerson 文字列表 → フラグ → setter の接続確定（矛盾⑩決着）
 
 - 対象: `Oblivion.exe` (v1.2.0416, Steam版) `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`

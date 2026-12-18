@@ -1,3 +1,12 @@
+id: v391
+title: v391 — fn `0x474530` の `byte [esp+0x38]`（blend/crossfade 選択 byte）の元の裁定（#153 ②・V-383-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x47482F, 0x474530, 0x51AAD0, 0xA3C9C8, 0xA3CA28, 0x4745BA, 0x4747D9, 0x47480B, 0x47482A, 0x474926, 0x474977, 0x4A7A60
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v391 — fn `0x474530` の `byte [esp+0x38]`（blend/crossfade 選択 byte）の元の裁定（#153 ②・V-383-1）
 
 - 採番: **v391**（ai-todo #153 束の第2弾、probe prefix v391_1..v391_3）

@@ -1,3 +1,12 @@
+id: v93
+title: V93: GMST / GT 残点束3点（2026-10-25）
+claim: 0xA213A0 = b9 4086b300 (mov ecx, 0xb38640) / e9 ... (jmp FUN_004055e0) = **デストラクタ・シンクロン**（FUN_004055e0 = v81 §3.1 の erase(name)+'S' 判定 free）。つまり登録ブロックは **atexit
+status: confirmed
+kind: 確定
+targets: 0x981C6B, 0x98769C, 0x40DF80, 0x98780E, 0xA2F77C, 0xA5E194, 0x40F61D, 0x40f640, 0xA10000, 0x40C350, 0x981FB4, 0x987390
+evidence: 確定
+created: 2026-10-25
+
 # V93: GMST / GT 残点束3点（2026-10-25）
 
 ハーネス: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。

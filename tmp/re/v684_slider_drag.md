@@ -1,3 +1,12 @@
+id: v684
+title: v684 裁定書 — chargen slider の「ドラッグ→値」対応（#227）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 裁定
+targets: 0x58ceb0, 0xA6D38C, 0xFB7, 0x588bd0, 0x588c50, 0x58BEE0, 0x58C45A, 0x58CA00, 0x5C3BE0, 0xFC9, 0x58C998, 0x5934F0
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v684 裁定書 — chargen slider の「ドラッグ→値」対応（#227）
 
 - 対象アーティファクト:

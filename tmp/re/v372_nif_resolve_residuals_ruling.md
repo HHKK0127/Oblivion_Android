@@ -1,3 +1,12 @@
+id: v372
+title: v372 — NIF 参照解決の残点2件（V-371-2 clip 構築元 / V-371-3 骨解決経路）の裁定（#45 N5b ブロッカー）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C6910, 0xB3CD7C, 0xFFFF, 0x6C6A50, 0x6C9B94, 0x6C6A21, 0x6C6A3F, 0x6C9B12, 0x6C9D70, 0x6C9E55, 0x6F94A0, 0x6FFE90
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v372 — NIF 参照解決の残点2件（V-371-2 clip 構築元 / V-371-3 骨解決経路）の裁定（#45 N5b ブロッカー）
 
 - 採番: **v372**（#45 N5b の #145 残点消化、probe prefix v372_1..v372_5）

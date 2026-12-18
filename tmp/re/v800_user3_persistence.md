@@ -1,3 +1,12 @@
+id: v800
+title: v800 — `user3` の書き手（永続化）と RaceSexMenu commit 経路
+claim: → **XML は user3 を静的に 0/定数で置くだけ**。[確定(XML)]
+status: confirmed
+kind: 確定
+targets: 0xFB1, 0x5C4630, 0x5C472D, 0x5CA010, 0xfae, 0x5C28F0, 0x5CC107, 0x5C6EA0, 0xA6D2D8, 0x57B7E0, 0x5C2B50, 0x5C30C0
+evidence: 確定(命令), 確定(XML), 確定, 部分確定, 推測, 未確定
+created: 2026-12-10
+
 # v800 — `user3` の書き手（永続化）と RaceSexMenu commit 経路
 
 - 目的: `user0 = clicked + user3`（level 再計算）の永続化機構＝**`user3` の書き手**を XML/C++ 両面で特定する。あわせて id `0x62`(98) の commit 経路、id `0xA`(10) の `0x5C2730`/`0x5C30C0` を確定する。

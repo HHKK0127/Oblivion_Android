@@ -1,3 +1,12 @@
+id: v669
+title: v669 裁定書 — RACE.DNAM のサブレコード処理（形式と解決手順）
+claim: 依頼元: #211（判定表 行2「race 変更時は新 race の既定 hair（RACE.DNAM[gender]）に再設定し index を再導出」）
+status: confirmed
+kind: 裁定
+targets: 0x1C8, 0x870, 0x4d414e44, 0x52DA2D, 0x46B250, 0x46B680, 0x46BB20, 0x52B490, 0x52BBA2, 0x52BFEF, 0x55E000, 0x5C84B0
+evidence: 確定(命令), 部分確定
+created: 2026-12-03
+
 # v669 裁定書 — RACE.DNAM のサブレコード処理（形式と解決手順）
 
 - 対象: `Oblivion.exe` v1.2.0416（`7898624 B`, md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`）、image base `0x400000`

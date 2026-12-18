@@ -1,3 +1,12 @@
+id: v755
+title: v755 — 9-slice (generic_background) の crop → 描画矩形: 1:1 px か UV 伸縮か
+claim: 判定語 [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x581882, 0x58ED26, 0x58F191, 0xFCA, 0xFCB, 0xFD2, 0xFD9, 0xFDA, 0x58F072, 0x58F166, 0x58F1D6, 0xFE7
+evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
+created: 2026-12-09
+
 # v755 — 9-slice (generic_background) の crop → 描画矩形: 1:1 px か UV 伸縮か
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。先頭で `md5sum` 再確認済み。

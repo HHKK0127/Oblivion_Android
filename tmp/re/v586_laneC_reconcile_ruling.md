@@ -1,3 +1,12 @@
+id: v586
+title: v586 — Lane C 統合＋矛盾の解消: `0x587550` は多分岐 switch（Lane C の negative を [確定負] に訂正）・`0x416`=QuickKeysMenu・`0x578D70`/`0x579C10` の契約（ai-todo #166 フォロー）
+claim: 先行: tmp/re/v584_chargen_gate_ruling.md（V-584-2/3/4 の起票元）／tmp/re/v574_hud_open_path_ruling.md（本裁定で訂正される記述を含む）
+status: confirmed
+kind: 裁定
+targets: 0x587550, 0x416, 0x579C10, 0x3F0, 0x578D70, 0x5875B3, 0x589B70, 0x3ED, 0x3FE, 0x3FF, 0xB3B3D9, 0x3EA
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v586 — Lane C 統合＋矛盾の解消: `0x587550` は多分岐 switch（Lane C の negative を [確定負] に訂正）・`0x416`=QuickKeysMenu・`0x578D70`/`0x579C10` の契約（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（Lane C probe **v601_1〜v601_10**＋本レーン検証 **v586_1〜v586_3**、全 EXIT=0・冒頭 Test-Path）。

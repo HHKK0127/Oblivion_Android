@@ -1,3 +1,12 @@
+id: v484
+title: v484 — `DAT_00B37D00`＝setting map singleton・log core・FourCC 読み込み fn の裁定（V-484-1..3 完遂・旧残点 V-406-3/V-406-4 継続第14弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb37d00, 0x419a70, 0x454d414e, 0x200, 0x44475258, 0x44494445, 0x444f4c58, 0x45535558, 0x4c4f5358, 0x4c4f5359
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v484 — `DAT_00B37D00`＝setting map singleton・log core・FourCC 読み込み fn の裁定（V-484-1..3 完遂・旧残点 V-406-3/V-406-4 継続第14弾）
 
 - 採番: **v484**（旧残点群消化・probe prefix **v484_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v437
+title: v437 — arg type コード体系・docs 欠落の裁定（V-437-1..3 完遂・派生残点第29弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x40D4D0, 0x40DF74, 0x40D7BD, 0x40D7FF, 0x40D800, 0xB102B8, 0x407ae0, 0x40F640, 0x470720, 0x51aa00, 0x800, 0x9A9A00
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v437 — arg type コード体系・docs 欠落の裁定（V-437-1..3 完遂・派生残点第29弾）
 
 - 採番: **v437**（派生残点群・probe prefix **v437_1..v437_7 の7本全 EXIT=0**）

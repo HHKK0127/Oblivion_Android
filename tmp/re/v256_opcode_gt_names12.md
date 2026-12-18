@@ -1,3 +1,12 @@
+id: v256
+title: v256_opcode_gt_names12.md — opcode/GT 殘点 第12束（V-242-1..11）
+claim: formType 0x0C = MGEF の裁定根拠**: case 0x0C の生成先は new(0xA8)+FUN_00416430（EffectSetting ctor・vtable 0xA32B14 store 実測は v242 §7.5）。**MGEF formType=0x0C は本タスク実測の新規確定**
+status: confirmed
+kind: 確定
+targets: 0x420, 0x150, 0xFB3, 0x370, 0x41C, 0xB33508, 0xFB2, 0x42C, 0xA72684, 0x124, 0xB38D18, 0x136
+evidence: 確定
+created: 2026-11-02
+
 # v256_opcode_gt_names12.md — opcode/GT 殘点 第12束（V-242-1..11）
 
 - 作成日: 2026-11-02 / 担当: TODO serial 245 (V245・中) spawning / 分析: サブエージェント

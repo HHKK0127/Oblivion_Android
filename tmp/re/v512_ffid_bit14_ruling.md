@@ -1,3 +1,12 @@
+id: v512
+title: v512 — `FUN_00446B40`＝`0xFF` id set・bit14 gate family 12fn・Player `+0x80` の裁定（V-512-1..3 完遂・旧残点 V-406-3 継続第42弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x8c0, 0xff000000, 0x7ff, 0xffffff
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v512 — `FUN_00446B40`＝`0xFF` id set・bit14 gate family 12fn・Player `+0x80` の裁定（V-512-1..3 完遂・旧残点 V-406-3 継続第42弾）
 
 - 採番: **v512**（旧残点群消化・probe prefix **v512_1 の1本 EXIT=0**（初回構文エラー→修正再実行））

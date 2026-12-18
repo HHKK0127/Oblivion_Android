@@ -1,3 +1,12 @@
+id: v299
+title: v299_pending_mask_setter.md — serial 282（pending マスク最終決着束・4件）
+claim: 判定サマリ: **件1=確定（非ゼロ書手否定＋再解釈）/ 件2=部分確定（bit2 確定・bit1 狭域化）/ 件3=部分確定 / 件4=ドラフトは v298 に記載済（本束は参照のみ）**
+status: confirmed
+kind: 確定
+targets: 0xB35574, 0x419A70, 0xB07CFC, 0x4662C9, 0x5D335A, 0xB07BF0, 0x4040E0, 0x4055E0, 0x40C3FB, 0x46675A, 0x595190, 0xA6B29C
+evidence: 確定, 部分確定
+created: 2026-11-05
+
 # v299_pending_mask_setter.md — serial 282（pending マスク最終決着束・4件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施

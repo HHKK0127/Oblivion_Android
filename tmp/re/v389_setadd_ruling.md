@@ -1,3 +1,12 @@
+id: v389
+title: v389 — `0x73A5E0` の identity の裁定（#152 ⑧・V-376-2・束の最後の1件）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x73A5E0, 0x6C4200, 0x6C4480, 0x56BB1F, 0x6E8CA0, 0x6EBFDF, 0x75E39F, 0x6C9C4B, 0x6C9C85, 0x6C9D9D, 0x6C9E8F, 0x6C9EC9
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v389 — `0x73A5E0` の identity の裁定（#152 ⑧・V-376-2・束の最後の1件）
 
 - 採番: **v389**（ai-todo #152 束の第8弾・低優先帯の最終、probe prefix v389_1..v389_2）

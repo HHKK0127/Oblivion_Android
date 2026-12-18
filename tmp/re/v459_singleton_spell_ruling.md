@@ -1,3 +1,12 @@
+id: v459
+title: v459 — `DAT_00b3cd7c` singleton・`[manager+0x30]`＝StoreTargets param2・spell prune の裁定（V-459-1..3 完遂・旧残点 V-416-1..2 消化）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb3cd7c, 0xB03800, 0xB06318, 0x6C4C20, 0x700010, 0xA79804, 0xA7983C, 0x473181, 0x4732EB, 0x47C9B4, 0x47CA51, 0x47CC96
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v459 — `DAT_00b3cd7c` singleton・`[manager+0x30]`＝StoreTargets param2・spell prune の裁定（V-459-1..3 完遂・旧残点 V-416-1..2 消化）
 
 - 採番: **v459**（旧残点群へ軸移行・probe prefix **v459_1..v459_2 の2本全 EXIT=0**）

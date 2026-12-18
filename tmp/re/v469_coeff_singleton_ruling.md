@@ -1,3 +1,12 @@
+id: v469
+title: v469 — 係数 `-1.0` 確定と `DAT_00B35EB8` singleton の裁定（V-469-1..3 完遂・旧残点 V-406-3 継続第6弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB35EB8, 0x170, 0x401F00, 0x44B9E4, 0xA38154, 0xB35EBC, 0x44B999, 0xb35ec0, 0xb35ec4, 0x449CC4, 0x44AC75, 0x44B9E9
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v469 — 係数 `-1.0` 確定と `DAT_00B35EB8` singleton の裁定（V-469-1..3 完遂・旧残点 V-406-3 継続第6弾）
 
 - 採番: **v469**（旧残点群消化・probe prefix **v469_1 の1本 EXIT=0**）

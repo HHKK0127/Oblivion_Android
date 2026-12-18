@@ -1,3 +1,12 @@
+id: v293
+title: v293 — V219 残点6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
+claim: 判定: 未解消。GECK 到着時のみの追加検証（優先度 低）＝再調査不要。**
+status: confirmed
+kind: 確定
+targets: 0xA1B480, 0xB07CFC, 0x65C620, 0xA1B4B0, 0x00000000, 0x0015, 0x20c, 0x3F000000, 0x3FD, 0x401F20, 0x4FB580, 0x504050
+evidence: 本文参照
+created: 2026-11-05
+
 # v293 — V219 残点6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
 
 - 対象: `tmp/re/v223_ini_docs_bundle4.md` §6 新規残点 6 件（台帳 `TODO_re49.md` row219 = V219、成果物予定 `v225_ini_docs_bundle5.md` は**未作成**）

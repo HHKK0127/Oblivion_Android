@@ -1,3 +1,13 @@
+id: v746a
+title: v746 — `+0x5c` の供給元・描画順への depth 寄与・第 1 fidiv の生存・text_wrap 呼び出し元
+claim: 判定語 [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0xFAB, 0x57E834, 0x57E8C3, 0x57E8DA, 0x57E7C0, 0x57E95B, 0x592390, 0x403190, 0x576670, 0x57E820, 0x57E853, 0x57E861
+evidence: 確定(命令), 部分確定, 未確定
+part: a
+created: 2026-12-18
+
 # v746 — `+0x5c` の供給元・描画順への depth 寄与・第 1 fidiv の生存・text_wrap 呼び出し元
 
 - 対象: `0x57E7C0`（`+0x5c` 供給）、`0x592390`（render の `+0x5c`）、第 1 `fidiv`、`text_wrap` 使用箇所。

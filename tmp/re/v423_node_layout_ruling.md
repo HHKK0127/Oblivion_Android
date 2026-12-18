@@ -1,3 +1,12 @@
+id: v423
+title: v423 — resolved node `[+0xC]` / `[+0x1C]` の layout 追跡の裁定（V-423-1 部分解・派生残点第15弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x713000, 0x6C0B80, 0x6C0BF0, 0x6C1FC0, 0x708450, 0x6C2A06, 0x6c2980, 0x707000, 0x70750F, 0x70751B, 0x707C80, 0x708330
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v423 — resolved node `[+0xC]` / `[+0x1C]` の layout 追跡の裁定（V-423-1 部分解・派生残点第15弾）
 
 - 採番: **v423**（派生残点群・probe prefix **v423_1..v423_7 の7本全 EXIT=0**）

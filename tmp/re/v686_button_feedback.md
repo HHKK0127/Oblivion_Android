@@ -1,3 +1,12 @@
+id: v686
+title: v686 裁定書 — chargen button 行の選択・押下フィードバック（#234 ③）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 裁定
+targets: 0xfe1, 0xfdd, 0x582434, 0x5825e4, 0x5825fa, 0x5826f9, 0xfa1, 0xfa9, 0xfe2, 0xfe3, 0xffc, 0x400000
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v686 裁定書 — chargen button 行の選択・押下フィードバック（#234 ③）
 
 - 対象チケット: **#234 ③**（button 行の塗りを消すと押せる手掛かりが消える／原作は何で代替しているか）。

@@ -1,3 +1,12 @@
+id: v671
+title: v671 — ENAM 空時の EyeDefault フォールバック（出所と条件）
+claim: 実体: **EYES レコード eyeDefault（formid 0x00027308, FULL Blue, ICON Characters\Eyes\EyeDefault.dds, DATA 0x01）**。GameSetting ではない（sEyeDefault 等は EXE/ESM に不在）。判定: 確定（デ
+status: confirmed
+kind: 確定
+targets: 0x870, 0xb33a98, 0x1c8, 0x27308, 0xA549D8, 0x5c5200, 0x5c522e, 0x87c, 0x5C3E90, 0x5c3ebd, 0x5c5239, 0x5C86E7
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-03
+
 # v671 — ENAM 空時の EyeDefault フォールバック（出所と条件）
 
 チケット: #211。v670 で EYES に `EyeDefault` フォールバックがあると出た。port に無いので出所と条件が要る。

@@ -1,3 +1,12 @@
+id: v364
+title: V364: StatsMenu/CreditsMenu のコンテンツ供給元と構造 — #133
+claim: options\main_menu.xml のボタン定義から **#130 V-363-3 を解消**: **id2=main_continue(_continue)→cmd2=Continue [確定(XML)]**（EXE の 0x465860 ロード系実装と完全整合）／id3=main_new／id4=main_
+status: confirmed
+kind: 裁定
+targets: 0xFAF, 0x3EB, 0x5DA1A0, 0xFB0, 0x59C9F0, 0x59CC00, 0x59D07C, 0x284, 0x59CA70, 0x59CB70, 0x5DA930, 0x5DC950
+evidence: 確定(命令), 確定(XML), 確定, 部分確定, 未確定
+created: 2026-11-14
+
 # V364: StatsMenu/CreditsMenu のコンテンツ供給元と構造 — #133
 
 - 日付: 2026-11-14 / タスク: ai-todo **#133**【RE レーン依頼】原本オーバーレイ画面のコンテンツ供給元と構造の特定（①StatsMenu ②Credits）

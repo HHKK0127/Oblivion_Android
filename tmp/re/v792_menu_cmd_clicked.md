@@ -1,3 +1,12 @@
+id: v792
+title: v792 — メニュー cmd テーブルと `clicked` ゲート（v791 の続き）
+claim: 1. **BookMenu** 0x595FC0(this, id): if(id==0x1F) call 0x595F30; else if(id==0x20){…; call 0x595F30}; else ret。→ **id で分岐**（ページ送り等）。[確定(命令)]
+status: confirmed
+kind: 確定
+targets: 0x60CF60, 0x5898F0, 0x3E9, 0x587d20, 0x588794, 0x41B, 0x591C50, 0x587b20, 0x5900D0, 0xA6AF14, 0xFA8, 0xFE1
+evidence: 確定(命令), 確定(XML)
+created: 2026-12-09
+
 # v792 — メニュー cmd テーブルと `clicked` ゲート（v791 の続き）
 
 - 目的: v791 で「ボタン発火 = `id`(0xFA8) → メニュー cmd テーブル（vtable `+0xC`/`+0x10`）」と分かった経路の実体（`0x5898F0` の戻り・テーブル中身・`+0x10` の別経路）を確定し、XML の `clicked` ゲートの向きを断定する。

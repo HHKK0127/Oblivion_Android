@@ -1,3 +1,12 @@
+id: v570
+title: v570 — V-561-1 クローズ: RaceSexMenu 通知ハンドラ `0x5CC200` の全分岐（90 以外の通知・Random/Reset の役割）（ai-todo #161 フォロー）
+claim: 判定: [確定(XML+命令)] / [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5CCFB7, 0xB3B4C8, 0xB3B4C9, 0x578D70, 0x5C30C0, 0x5C9C70, 0x5C9CD0, 0x5CD9D3, 0x170, 0x57D2F0, 0x5C2730, 0x5C3440
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-11-19
+
 # v570 — V-561-1 クローズ: RaceSexMenu 通知ハンドラ `0x5CC200` の全分岐（90 以外の通知・Random/Reset の役割）（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v570_1〜v570_8**・8本 全 EXIT=0）＋ `bsa_menus\race_sex_menu.xml`（BSA 直抽出）。

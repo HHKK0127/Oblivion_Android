@@ -1,3 +1,12 @@
+id: v475
+title: v475 — elem class 候補・`form+0x69` byte 系譜・`+0xC` field 性格の裁定（V-475-1..3 完遂・旧残点 V-406-3/V-406-4 継続第5弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x104, 0xB35EB8, 0x170, 0x522746, 0x468230, 0x468270, 0x4684C0, 0x4A9700, 0x4D0E6A, 0x51BEB0, 0x5226F0, 0xA33EE0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v475 — elem class 候補・`form+0x69` byte 系譜・`+0xC` field 性格の裁定（V-475-1..3 完遂・旧残点 V-406-3/V-406-4 継続第5弾）
 
 - 採番: **v475**（旧残点群消化・probe prefix **v475_1..v475_2 の2本全 EXIT=0**）

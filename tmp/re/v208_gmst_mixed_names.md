@@ -1,3 +1,12 @@
+id: v208
+title: V208: s50 GMST dump 網羅性の再走査 — 「`<設定名>:<セクション名>` 混在名」全数抽出と登録経路判定
+claim: GameSetting Get/Set（0x514068/0x5141A0）の型解決 FUN_004A78D0 は**先頭文字**（f/i/s/b/S…）の jump table で型を判定するのみで、**':' の分割処理は存在しない**。
+status: confirmed
+kind: 確定
+targets: 0xB35574, 0xB07BF0, 0xB06704, 0x4040E0, 0xA3D150, 0x4000E0, 0x9DC302, 0xB07CFC, 0xB08138, 0xB08190, 0x004000E0, 0x004040E0
+evidence: 本文参照
+created: 2026-10-30
+
 # V208: s50 GMST dump 網羅性の再走査 — 「`<設定名>:<セクション名>` 混在名」全数抽出と登録経路判定
 
 - 日付: 2026-10-30 / 対象: `Oblivion.exe` v1.2.0416 Steam（7,898,624 B, D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe）

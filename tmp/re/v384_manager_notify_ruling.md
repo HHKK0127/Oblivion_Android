@@ -1,3 +1,12 @@
+id: v384
+title: v384 — `0x6C4480`（state5 のときの Manager 通知）の identity の裁定（#152 ③・V-378-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6C4480, 0x6C4200, 0x471A8D, 0x47328F, 0x47106D, 0x473200, 0x473B22, 0x4746E3, 0x6C9CB0, 0x6C9D30, 0x6C9E00, 0x6C9BA0
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v384 — `0x6C4480`（state5 のときの Manager 通知）の identity の裁定（#152 ③・V-378-2）
 
 - 採番: **v384**（ai-todo #152 束の第3弾、probe prefix v384_1）

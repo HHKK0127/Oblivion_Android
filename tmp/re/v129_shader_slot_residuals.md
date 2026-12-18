@@ -1,3 +1,12 @@
+id: v129
+title: V129: シェーダ/レンダラ束の未特定 slot 束（child 28クラス・+0x5E0 flags・[state+0xFF8]）
+claim: 判定表記: **[確定]** = バイナリ実測で一意 / **[仮説]** = 構造証拠十分で名칭・意味論が推定 / **[未特定]** = 残点。
+status: confirmed
+kind: 確定
+targets: 0x144, 0xFF8, 0x140, 0xB4257C, 0x20c, 0x280, 0x5E0, 0xB42884, 0x200, 0x204, 0xB42F48, 0xB34D90
+evidence: 確定
+created: 2026-10-26
+
 # V129: シェーダ/レンダラ束の未特定 slot 束（child 28クラス・+0x5E0 flags・[state+0xFF8]）
 
 - 作成日: 2026-10-26 / 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam / 7,898,624 B / SHA256 `A8F313845C1545E9A60E1E995961EEF4C033115DA9443F6D756341DF3C2B7DC6`)

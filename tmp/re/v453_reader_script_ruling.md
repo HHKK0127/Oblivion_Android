@@ -1,3 +1,12 @@
+id: v453
+title: v453 — mid-layer 分類・`Player[+0x1C]` reader 確定・Script TD の裁定（V-453-1..3 完遂・旧残点群移行第7弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x100, 0x200, 0xB03358, 0x4D9B40, 0x401730, 0x412950, 0xB02F9C, 0xB03054, 0xB036FC, 0xB03778, 0x412960, 0x412970
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v453 — mid-layer 分類・`Player[+0x1C]` reader 確定・Script TD の裁定（V-453-1..3 完遂・旧残点群移行第7弾）
 
 - 採番: **v453**（旧残点群移行・probe prefix **v453_1..v453_3 の3本全 EXIT=0**）

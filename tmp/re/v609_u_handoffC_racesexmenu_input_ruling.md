@@ -1,3 +1,12 @@
+id: v609
+title: v609 — 依頼 C 裁定: RaceSexMenu のページ送り入力経路と Main ページ（V-558-1/2/3）＝**既裁定の確認＋`0x5C1B80` は QuickKeysMenu(0x416) であり RaceSexMenu と無関係という訂正**
+claim: 判定: [確定(命令)] / [確定負] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x416, 0x5C1B80, 0xB3B5D4, 0xFAE, 0x589B70, 0xFA8, 0xFAA, 0xFB3, 0x40C, 0x5C4340, 0x5C4F3C, 0x5CC200
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-20
+
 # v609 — 依頼 C 裁定: RaceSexMenu のページ送り入力経路と Main ページ（V-558-1/2/3）＝**既裁定の確認＋`0x5C1B80` は QuickKeysMenu(0x416) であり RaceSexMenu と無関係という訂正**
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u21_1〜u27_1**・全 EXIT=0・冒頭 Test-Path）＋実物 XML（`Oblivion - Misc.bsa` → `menus\chargen\race_sex_menu.xml` 22156B・705行）＋ `docs/Oblivion_decompiled.c`（`FUN_005c4340` @L330405 / `FUN_005ca010` @L333024）。

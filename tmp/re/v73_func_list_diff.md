@@ -1,3 +1,12 @@
+id: v73
+title: V73: 新旧関数リスト突合（2026-10-24）
+claim: V73: 新旧関数リスト突合（2026-10-24）
+status: confirmed
+kind: 記録
+targets: none
+evidence: 本文参照
+created: 2026-10-24
+
 # V73: 新旧関数リスト突合（2026-10-24）
 
 ## 比較対象

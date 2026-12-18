@@ -1,3 +1,12 @@
+id: v200
+title: v200_process_list_residuals.md — V187: process/list 束（KnockedState 値名・+0xE4..F0 元素型）
+claim: 2. **HighProcess +0xE4..+0xF0 リスト族の元素型**: 兄弟ゲッタ呼び出し元の deref / HighProcess ctor（FUN_0064B400 帯）全読 / alloc サイズ・vptr による裁定。
+status: confirmed
+kind: 確定
+targets: 0x11C, 0x80000000, 0x110, 0x18C, 0x104, 0x18f4, 0x1A0, 0x2F0, 0x108, 0x10C, 0x114, 0x120
+evidence: 確定
+created: 2026-12-18
+
 # v200_process_list_residuals.md — V187: process/list 束（KnockedState 値名・+0xE4..F0 元素型）
 
 対象: `Oblivion.exe`（Steam v1.2.0416 / 7,898,624 B / SHA256 A8F3…DC6）。

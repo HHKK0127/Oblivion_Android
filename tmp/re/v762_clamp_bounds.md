@@ -1,3 +1,12 @@
+id: v762
+title: v762 — `0x57E7C0` のクランプ上下限の由来（`0x57E330` の意味・`0xA3D0C0` の実値・3 スロットの役割割当）
+claim: 判定語 [確定(命令)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x57E330, 0xA3D0C0, 0xA2FAA0, 0xA2F928, 0x1b20, 0x57E2D0, 0x57E390, 0x57E3F0, 0x57E7C0, 0x1b24, 0x57E911, 0x57E93D
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-08
+
 # v762 — `0x57E7C0` のクランプ上下限の由来（`0x57E330` の意味・`0xA3D0C0` の実値・3 スロットの役割割当）
 
 対象: `Oblivion.exe` v1.2.0416（`/mnt/d/re/Oblivion.exe`、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、7,898,624 B、ImageBase `0x400000`）。

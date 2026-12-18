@@ -1,3 +1,12 @@
+id: v543
+title: v543 — メニューシステム確定（**`FUN_00587B20`＝singleton `DAT_00b3a708` の lazy getter（alloc(1)+4E4A10(0x33)）**／**`FUN_00587D20`＝窓 ID 1001..1051 の巨大 switch メニューファクトリ（47 case
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x134, 0x100, 0xB0613C, 0x3E9, 0x406, 0x41B, 0x55e000, 0xB13970, 0xB3A6E0, 0xFA8
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v543 — メニューシステム確定（**`FUN_00587B20`＝singleton `DAT_00b3a708` の lazy getter（alloc(1)+4E4A10(0x33)）**／**`FUN_00587D20`＝窓 ID 1001..1051 の巨大 switch メニューファクトリ（47 case・case ごと `alloc(size)`→専属 ctor 呼び＝登録テーブルは存在せず switch そのもの）**／**`DAT_00b3a6e0`（582160 singleton）＝`FUN_005802B0` が `alloc(0x134)` 後に ctor 実行する UI マネージャ lazy 生成**）・**v542 注記: AC20 の `call 55E000` は引数順 (0x1A, &arr) が見えており docs 2 引数仕様の bulk 解釈は [未確定] に格下げ（26 エントリ・受けた配列は [確定]）**（V-543-1..2 完遂・V-543-3 追跡継続・旧残点 V-406-3 継続第73弾）
 
 - 採番: **v543**（旧残点群消化・probe prefix **v543_1..2 全2本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v203
+title: v203_esm_alarm_residuals2.md — ESM/警報命名束 第2弾（V190: v199 残留6件の裁定）
+claim: スコープ: tmp/re/TODO_re49.md serial 190（V190）行 — tmp/re/v199_esm_alarm_residuals.md §4 残留不明点 6 件の裁定
+status: confirmed
+kind: 裁定
+targets: 0xB376B0, 0x104, 0x419A70, 0x5E3290, 0x67ED00, 0x41F7F0, 0x4BEF40, 0x4E4FE0, 0x4055E0, 0x41F690, 0x423D30, 0x49014A
+evidence: 確定, 部分確定
+created: 2026-10-30
+
 # v203_esm_alarm_residuals2.md — ESM/警報命名束 第2弾（V190: v199 残留6件の裁定）
 
 - 作成日: 2026-10-30 / 担当: TODO serial 190 (V190) — 分析専任サブエージェント（移植実装なし）

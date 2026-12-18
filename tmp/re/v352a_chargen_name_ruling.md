@@ -1,3 +1,13 @@
+id: v352a
+title: v352 — #123 裁定: RaceSexMenu 名前入力（race_name / id=10）のエンジン側保存先
+claim: → **名前のエンジン側保存先 = g_thePlayer → vtbl+0x170 → [obj+0xA4]（長さ u16[+0xA4+4]、容量 u16[+0xA4+6]、buf [+0xA4+0] の BSString）**。[確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C30C0, 0x4028D0, 0x5C2730, 0x170, 0x5C3110, 0x5CC8A3, 0x4DA2A0, 0x5C3DD0, 0x5CC200, 0x5CC25D, 0xB38F70, 0x401F00
+evidence: 確定
+part: a
+created: 2026-11-11
+
 # v352 — #123 裁定: RaceSexMenu 名前入力（race_name / id=10）のエンジン側保存先
 
 日期: 2026-11-11（ReverseEngineering レーン・セッション ses_e55f5e1e1ffe の継続）

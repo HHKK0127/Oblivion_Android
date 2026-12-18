@@ -1,3 +1,12 @@
+id: v324
+title: v324: スタンドアロン起動クラッシュ根因特定（ai-todo #88 / c0000005 @ RVA 0xC9A80）
+claim: 判定5段階: [確定]/[部分確定]/[推定]/[未確定]/[確定負]
+status: confirmed
+kind: 確定
+targets: 0x4C9A80, 0x98780E, 0x49A200, 0x49A783, 0x40DF80, 0x40F25B, 0x1AF6F8, 0x400000, 0x40F637, 0x1AFEE0, 0x30009990, 0x30009A20
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-07
+
 # v324: スタンドアロン起動クラッシュ根因特定（ai-todo #88 / c0000005 @ RVA 0xC9A80）
 
 - 作成: 2026-11-07 / L1 report-only・クリーンルーム / 成果物は本ファイルのみ新規（probe は `%TEMP%\opencode\v322_*` prefix で据え置き）

@@ -1,3 +1,12 @@
+id: v568
+title: v568 — V-557-1..3 クローズ: ループ継ぎ目 / `BinkOpen` フラグ名 / `CreditsMenu.bik` の再生箇所（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [確定負] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x2000, 0x08000000, 0x983754, 0xA31AD4, 0xA31AE4, 0xB03084, 0xB0309C, 0x405577, 0x40EAE2, 0x40F0B1, 0x57F170, 0x5B5D00
+evidence: 確定(命令), 確定, 未確定
+created: 2026-11-19
+
 # v568 — V-557-1..3 クローズ: ループ継ぎ目 / `BinkOpen` フラグ名 / `CreditsMenu.bik` の再生箇所（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v568_1〜v568_4**・全 EXIT=0）＋ `docs/Oblivion_decompiled.c`。

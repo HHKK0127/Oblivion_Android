@@ -1,3 +1,12 @@
+id: v13
+title: V13 — SaveIniFiles (opid 0x0165) 間接呼出の基底型特定
+claim: 結論: SaveIniFiles は **オペコード/コンソールコマンド実行系がテーブル entry +0x18 を間接呼出しする経由のみ**で実行される（= K2 分類の「間接呼出が残った唯一の実装」opid 0x0165 の位置づけと整合）。実行時の entry への到達はインデックス解決後であり、ファイル画像上は
+status: confirmed
+kind: 確定
+targets: 0xb07bf0, 0x10C, 0x0165, 0x108, 0x4A7CB0, 0x4A83B0, 0x4A8560, 0x513B60, 0xA404F8, 0x0015, 0x504560, 0x513BB0
+evidence: 本文参照
+created: 2026-10-24
+
 # V13 — SaveIniFiles (opid 0x0165) 間接呼出の基底型特定
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416, Steam)

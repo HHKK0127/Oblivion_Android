@@ -1,3 +1,12 @@
+id: v190
+title: V190: renderer/graphics/anim 残点束 — V-171a–f / V-173a–c / v187 N1–N4 / v183 §11-4 訂正ドラフト — Oblivion.exe v1.2.0416 Steam
+claim: 表記: [確定] / [確定(観測)] / [確定(機序)] / [推定] / [未解明]。
+status: confirmed
+kind: 確定
+targets: 0xB3FD54, 0x148, 0x280, 0x6C4E50, 0x144, 0xB42160, 0x14C, 0x220B, 0x763DE0, 0x85AE20, 0xB42154, 0x104
+evidence: 確定
+created: 2026-10-29
+
 # V190: renderer/graphics/anim 残点束 — V-171a–f / V-173a–c / v187 N1–N4 / v183 §11-4 訂正ドラフト — Oblivion.exe v1.2.0416 Steam
 
 - 作成日: 2026-10-29 / 担当: graphics/anim 残点分析サブエージェント（TODO serial 178 / V178・中）

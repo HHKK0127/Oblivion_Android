@@ -1,3 +1,12 @@
+id: v355
+title: V355: R4「NULL スロット直接経路」の裁定 — #128 束④（#106 R4）
+claim: 両関数とも末尾が this の vtable+0x1C(x,y) 呼び出し**＝**これが v327 の「vtable+0x1C クリア経路」の正体** [確定]。
+status: confirmed
+kind: 裁定
+targets: 0xA3D7B4, 0xA3D7E0, 0x444244, 0x444275, 0x48392B, 0x483ACB, 0x49A000, 0xA3D780, 0x443159, 0x444211, 0x44421A, 0xA3D7FC
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-12
+
 # V355: R4「NULL スロット直接経路」の裁定 — #128 束④（#106 R4）
 
 - 日付: 2026-11-12 / タスク: ai-todo **#128 束④**（#106 R4: indirect vtable clear 経路＝NULL スロット直接経路） / 作成: RE レーン

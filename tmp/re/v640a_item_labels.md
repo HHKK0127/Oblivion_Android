@@ -1,3 +1,13 @@
+id: v640a
+title: v640 — RaceSexMenu 全 118 item ラベル表
+claim: v640 — RaceSexMenu 全 118 item ラベル表
+status: confirmed
+kind: 記録
+targets: 0x58A020, 0x5CA491, 0x5CA4D5, 0x5CA518, 0x5CA53A, 0x5CA55E, 0x5CA582, 0x5CA5C9, 0x5CA5EB, 0x5CA60B, 0x5CA652, 0x5CA674
+evidence: 本文参照
+part: a
+created: 2026-11-22
+
 # v640 — RaceSexMenu 全 118 item ラベル表
 
 凡例: registry = `0xB38F38 + idx*8`（name object {+0=display, +4=editorid}）。label trait = name(0xBBA, `SetName` 0x58A020)。

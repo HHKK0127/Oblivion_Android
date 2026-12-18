@@ -1,3 +1,12 @@
+id: v268
+title: v268_opcode_gt_names15.md — opcode/GT 殘点 第15束（7件）
+claim: 1. FUN_00425040 2 窓の no-arg call 形と MagicItem slot+0xE8 ret 4 契約の不整合 — レシーバ実クラス（[esi+0xC] の型）特定と v257 裁定「ALCH 経路」の再検証
+status: confirmed
+kind: 確定
+targets: 0xB33B00, 0xB33A98, 0x154, 0xB0613C, 0x15C, 0x5D0, 0x1DB, 0x4129C0, 0x5BE, 0xA3BC94, 0xB06144, 0x01000000
+evidence: 確定, 未確定
+created: 2026-11-03
+
 # v268_opcode_gt_names15.md — opcode/GT 殘点 第15束（7件）
 
 - 作成日: 2026-11-03 / 担当: サブエージェント（v265 §9 新規残点1..7 の逐次解消）

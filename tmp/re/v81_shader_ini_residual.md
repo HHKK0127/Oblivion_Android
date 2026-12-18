@@ -1,3 +1,12 @@
+id: v81
+title: V81: シェーダ / INI / GMST 残課題5件の閉鎖（2026-10-25）
+claim: → **b43070 = byte bool「HDR(bDoHighDynamicRange) かつ 画像空間効果(bDoImageSpaceEffects) が INI で有効 かつ D3D9 の追加フォーマット照合(Usage 0x80000) に合格」**。V40 §2.4 の「追加シェーダーフォーマット対応フラ
+status: confirmed
+kind: 確定
+targets: 0x66C580, 0xA10EB0, 0xb35574, 0x437600, 0xB43070, 0xa27150, 0xA2EFF0, 0xA450D0, 0x105E, 0x11c, 0x40DF74, 0x40F640
+evidence: 確定
+created: 2026-10-25
+
 # V81: シェーダ / INI / GMST 残課題5件の閉鎖（2026-10-25）
 
 対象: `tmp\re\TODO_re49.md` 行81 `| 81 | V81:`（V76 Part C の残り4本 + V66 残件2本）。

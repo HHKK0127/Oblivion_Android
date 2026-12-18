@@ -1,3 +1,12 @@
+id: v164
+title: V164: ESM 接点の事前整備 — 解禁時走査仕様（TODO serial 154 / V154・低）
+claim: 結論 [確定]**: 0x1035/0x104F の「命令としての出現」は 2 ソースで 0 件（= b22 の記載を再現）、
+status: confirmed
+kind: 確定
+targets: 0x1035, 0x104F, 0x110C, 0x0011, 0x001D, 0x1000, 0x170, 0x171, 0x4F6710, 0x56A3B0, 0x0015, 0xB0C8C0
+evidence: 確定
+created: 2026-10-27
+
 # V164: ESM 接点の事前整備 — 解禁時走査仕様（TODO serial 154 / V154・低）
 
 作成: 2026-10-27（opencode / 分析専任サブエージェント）

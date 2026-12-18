@@ -1,3 +1,12 @@
+id: v727
+title: v727 — LoadingMenu エンジン（採番 v727 / レーン G）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定] / [確定(命令)(negative)]。
+status: confirmed
+kind: 確定
+targets: 0x5ad980, 0x440af0, 0x5adec0, 0x5ad780, 0x578e10, 0x58ceb0, 0x58ced0, 0x5adcf0, 0xb3b72a, 0x3ef, 0x57b97f, 0x590420
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-08
+
 # v727 — LoadingMenu エンジン（採番 v727 / レーン G）
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`、確認済み）。

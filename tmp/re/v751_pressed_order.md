@@ -1,3 +1,12 @@
+id: v751
+title: v751 — chargen タブ行タップのページ遷移と `onTouchDown` の実行順（#225）
+claim: 判定式: race_sex_panel.cpp:737 return slot == current_page_ && isRowVisible(row);
+status: confirmed
+kind: 確定
+targets: none
+evidence: 未確定
+created: 2026-12-08
+
 # v751 — chargen タブ行タップのページ遷移と `onTouchDown` の実行順（#225）
 
 - 目的: タブ行タップで「ページ遷移」と「`onTouchDown`（press marker を立てる）」のどちらが先かを確定し、`#225`（遷移を UP へ寄せる）が受入に足るかを裁定する。

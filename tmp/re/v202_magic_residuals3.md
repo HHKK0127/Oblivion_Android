@@ -1,3 +1,12 @@
+id: v202
+title: v202_magic_residuals3.md — magic 細部束 V189（毒0xE bit3 読手 / 0x69E410・0x6A0800 クラス名 / apparatus 倍率掛込み / SEFF bit11・bit1 書き手）
+claim: 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造は判明・一部未 / [推定] = 論理推定 / [残] = 未解明。
+status: confirmed
+kind: 確定
+targets: 0x800, 0xb33b00, 0x00B33B00, 0x6A0800, 0x465AF3, 0x5025F7, 0x5AE1E6, 0x69E410, 0xA761C4, 0xA764B4, 0x0015, 0x1270
+evidence: 確定
+created: 2026-10-29
+
 # v202_magic_residuals3.md — magic 細部束 V189（毒0xE bit3 読手 / 0x69E410・0x6A0800 クラス名 / apparatus 倍率掛込み / SEFF bit11・bit1 書き手）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 189 (V189) — 分析専任サブエージェント

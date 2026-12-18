@@ -1,3 +1,13 @@
+id: v745b
+title: v745 — Part B 棚卸し（wrap/justify の port 実装スコープ）
+claim: 明示改行は幅判定より先（port は \n 先行で一致）。
+status: confirmed
+kind: 確定
+targets: 0xFCA, 0xFCB, 0x7fffffff, 0xFD6, 0x1b20, 0x57D7A0, 0xFD8, 0x1b24, 0xFD4, 0x592680, 0x576226, 0x576a30
+evidence: 本文参照
+part: b
+created: 2026-12-09
+
 # v745 — Part B 棚卸し（wrap/justify の port 実装スコープ）
 
 - 種別: **棚卸しのみ（読むだけ。`app/` は未編集・非ビルド、L1）**。書換は v744 と canon 転記の閉止後（本便で閉止済み）。

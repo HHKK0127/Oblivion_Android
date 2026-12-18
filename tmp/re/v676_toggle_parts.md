@@ -1,3 +1,12 @@
+id: v676
+title: v676 裁定書 — chargen toggle/slider のトラック・マーカー・checkbox 正典定義（R8 / #227）
+claim: 判定語彙: [確定(命令)] / [確定(XML)] / [部分確定] / [未確定]。
+status: confirmed
+kind: 裁定
+targets: 0xFDD, 0x58C4DD, 0x58C998, 0x7D2, 0x7D3, 0x7D8, 0xB3B5D4, 0x7D4, 0xFA7, 0xFA8, 0x58A1C0, 0x58C411
+evidence: 確定(命令), 確定(XML), 部分確定, 未確定
+created: 2026-12-04
+
 # v676 裁定書 — chargen toggle/slider のトラック・マーカー・checkbox 正典定義（R8 / #227）
 
 - 対象アーティファクト:

@@ -1,3 +1,12 @@
+id: v447
+title: v447 — AV 名確定・level getter 同定・dispatcher case0x0B+ の裁定（V-414-1..3 完遂＝旧残点群移行第1弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x523F40, 0xB0A1A8, 0x190, 0x284, 0x588, 0xB0A2C8, 0x162, 0x1cc, 0x380, 0x447df0, 0x5e02e0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v447 — AV 名確定・level getter 同定・dispatcher case0x0B+ の裁定（V-414-1..3 完遂＝旧残点群移行第1弾）
 
 - 採番: **v447**（旧残点群移行・probe prefix **v447_1..v447_2 の2本全 EXIT=0**）

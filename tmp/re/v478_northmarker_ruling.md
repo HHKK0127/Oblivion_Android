@@ -1,3 +1,12 @@
+id: v478
+title: v478 — `DAT_00B35EB8`＝NorthMarker singleton の確定・`DAT_00B37D00` singleton 定型・donor ptr 72件の裁定（V-478-1..3 完遂・旧残点 V-406-3/V-406-4 継続第8弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xb37d00, 0x104, 0x170, 0x4055E0, 0x419A70, 0x981FB4, 0xA38154, 0x9EDEAA, 0xA20120, 0x51C095, 0x522320, 0x522325
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v478 — `DAT_00B35EB8`＝NorthMarker singleton の確定・`DAT_00B37D00` singleton 定型・donor ptr 72件の裁定（V-478-1..3 完遂・旧残点 V-406-3/V-406-4 継続第8弾）
 
 - 採番: **v478**（旧残点群消化・probe prefix **v478_1 の1本 EXIT=0**）

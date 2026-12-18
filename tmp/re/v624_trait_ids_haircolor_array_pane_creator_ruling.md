@@ -1,3 +1,12 @@
+id: v624
+title: v624 — trait ID 同定（`0xFA5`=stackingtype / `0xFAB`=depth）・`+0x8F0` hair color 配列・`0x5C4340` = pane 生成器
+claim: 判定: [確定(命令)] / [確定(実物XML)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5C4340, 0x8F0, 0x930, 0xFA5, 0x92C, 0xFAB, 0xFAE, 0x585410, 0x8F4, 0xB3B5D4, 0xFA8, 0x58CEB0
+evidence: 確定(命令), 部分確定
+created: 2026-11-22
+
 # v624 — trait ID 同定（`0xFA5`=stackingtype / `0xFAB`=depth）・`+0x8F0` hair color 配列・`0x5C4340` = pane 生成器
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

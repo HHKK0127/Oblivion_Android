@@ -1,3 +1,12 @@
+id: v558
+title: v558 — U2 裁定書: RaceSexMenu(0x40C) のページ構成・枚数・並び順・切替経路（ai-todo #162）
+claim: 判定: [確定] / [確定(命令)] / [確定(XML+命令)] / [部分確定] / [推定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0x5C1B80, 0x40C, 0x558, 0x5AA3A0, 0x5B1A40, 0x9F67FA, 0x9F76FA, 0xB3B5D4, 0xFA8, 0xFAA, 0xFD0
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-19
+
 # v558 — U2 裁定書: RaceSexMenu(0x40C) のページ構成・枚数・並び順・切替経路（ai-todo #162）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe v558_1〜v558_6）＋ BSA 実物 `menus\chargen\race_sex_menu.xml`(21451 B)。

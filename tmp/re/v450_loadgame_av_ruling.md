@@ -1,3 +1,12 @@
+id: v450
+title: v450 — LoadGame/AV fetch/init-chain の裁定（V-450-1..3 完遂・旧残点群移行第4弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x523F40, 0x104, 0x4676B0, 0x46F020, 0x4B4F4C42, 0x678, 0x468590, 0x469E90, 0x46E4F0, 0x46FC10, 0x523fe0, 0x5240f1
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v450 — LoadGame/AV fetch/init-chain の裁定（V-450-1..3 完遂・旧残点群移行第4弾）
 
 - 採番: **v450**（旧残点群移行・probe prefix **v450_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v96
+title: V96: 無名 gap 新実例と Copilot 全数列挙台帳の突合
+claim: 判定: 台帳は特定できた。** 本突合では ground truth 21,597 + V86 10,175 + V85 18,947 + V87 + V92 214 + V96 565 を独立ロードし、各実例を 6 重で照合した。
+status: confirmed
+kind: 確定
+targets: 0xb43070, 0x0040DF80, 0x00437600, 0x006710B0, 0x006A6AA0, 0x006A6D10, 0x007B14C0, 0x007C53B0, 0x00A10EB0, 0x6A6A9B, 0x00405440, 0x00656C90
+evidence: 本文参照
+created: 2026-10-25
+
 # V96: 無名 gap 新实例と Copilot 全数列挙台帳の突合
 
 - 作成: 2026-10-25 / タスク: V96 照合（優先度: 低）/ 前提: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**。

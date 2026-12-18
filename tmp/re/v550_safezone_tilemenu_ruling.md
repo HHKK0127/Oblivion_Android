@@ -1,3 +1,12 @@
+id: v550
+title: v550 — クロップ設定＝**`iSafeZoneX/Y/XWide/YWide:Interface`（既定 20）**と確定・**`591C50` は `.?AVTileMenu@@`（vtable `0xA6AF14`）の slot +0x14＝open 仮想**・**属性表の実体＝`0xB3B0B0` 起点の 
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB13BC4, 0xB3B0B0, 0xB135F8, 0xB13608, 0xA6AF14, 0xB3B0CC, 0x591C20, 0xB13600, 0xB13610, 0x3EC, 0x3EF, 0x58A0A0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v550 — クロップ設定＝**`iSafeZoneX/Y/XWide/YWide:Interface`（既定 20）**と確定・**`591C50` は `.?AVTileMenu@@`（vtable `0xA6AF14`）の slot +0x14＝open 仮想**・**属性表の実体＝`0xB3B0B0` 起点の 16 バイト stride スロット配列＋`NiTArray<StringListElement@Tile*>`（`0xB13BC4`）**（V-550-1..3 完遂・旧残点 V-406-3 継続第80弾）
 
 - 採番: **v550**（旧残点群消化・probe prefix **v550_1..4（4本）EXIT=0**）

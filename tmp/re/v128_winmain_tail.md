@@ -1,3 +1,12 @@
+id: v128
+title: V128: WinMain 後半 0x40EB00-0x40F3EA の初期化順序・早期 return 3 本・B43104 再 mirror 欠落の検証
+claim: 3. B43104 / フラグ 0xB42F31 の全参照を全セクション走査し、再 mirror 書込の有無と FUN_007BA2F0 経路の使用回数を判定。
+status: confirmed
+kind: 確定
+targets: 0x405D60, 0x40F61D, 0xB42F31, 0x40F3EA, 0xB43104, 0xB34FA7, 0x404940, 0x405CE0, 0x40D800, 0x6632A0, 0x7B84E0, 0x7B8530
+evidence: 確定
+created: 2026-10-26
+
 # V128: WinMain 後半 0x40EB00-0x40F3EA の初期化順序・早期 return 3 本・B43104 再 mirror 欠落の検証
 
 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B / SHA256 A8F31384…B7DC6）。

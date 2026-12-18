@@ -1,3 +1,12 @@
+id: v127
+title: V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定
+claim: Seed A（既存規則の再現）**: terminator（ret / ret imm16 / jmp / jmp[abs] / jmp reg / iret / hlt / ud2）+ 直後に **1..63×0xCC** → 境界候補 **33,098**。※V86 の「terminator + 1..31×CC」
+status: confirmed
+kind: 確定
+targets: 0x40D800, 0x98769C, 0x98787C, 0x40DF80, 0x497B50, 0x980000, 0xA2EFF0, 0x401000, 0x405150, 0x40F640, 0x600000, 0x65731C
+evidence: 本文参照
+created: 2026-10-26
+
 # V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定
 
 - 作成: 2026-10-26 / タスク: V127（優先度: 高）/ 出典: `tmp/re/v90_b350d8_triangle.md` §5-3 + `tmp/re/v96_gap_instances_crosscheck.md` 残点 2。

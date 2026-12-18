@@ -1,3 +1,12 @@
+id: v375
+title: v375 — singleton interpolator 配列と `0xB3CBA4` 系統の切り分け（#45 N5b・V-374-2）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6D0010, 0xB3CBA4, 0xB3CD7C, 0x6D018C, 0x6D03AA, 0x6C5EE0, 0x6C5F2A, 0x712A90, 0x6D01C3, 0x6D03CE
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v375 — singleton interpolator 配列と `0xB3CBA4` 系統の切り分け（#45 N5b・V-374-2）
 
 - 採番: **v375**（#45 N5b の残点 V-374-2 消化、probe prefix v375_1）

@@ -1,3 +1,13 @@
+id: v258a
+title: V258 — オブジェクト LOD 残点束（5件）（Oblivion.exe v1.2.0416 Steam）
+claim: クリーンルーム: 外部逆コンパイル由来コード未参照。結論は EXE 命令・実データからのみ導出。
+status: confirmed
+kind: 確定
+targets: 0x483D60, 0x4F0DA0, 0x4EB0E0, 0x4EBAE0, 0x4EF2D0, 0xB2C35C, 0x40000000, 0x444C70, 0x4BD430, 0x4D16D0, 0x4F1990, 0x5BDCD0
+evidence: 確定, 未確定
+part: a
+created: 2026-12-18
+
 # V258 — オブジェクト LOD 残点束（5件）（Oblivion.exe v1.2.0416 Steam）
 
 - 出典: `tmp/re/v255a_object_lod_structure.md`（残点 V-255-1..5 に対応・serial 250/V250 中）

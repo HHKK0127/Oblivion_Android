@@ -1,3 +1,12 @@
+id: v274
+title: v274 — opcode/GT 残点 第17束（6件・すべて低）
+claim: 受け皿経路**（sink・v274_1n_out.txt）: FUN_006B73E0=ゲート [0xB33A98] 非 NULL && byte[[0xB33A98]+0xCD4]==0 → FUN_0057B050（条件チェック）／FUN_0057AF10／FUN_0057B0F0。3 者とも共通形 call FU
+status: confirmed
+kind: 確定
+targets: 0xA2808C, 0xB0614C, 0xB06150, 0x3E9, 0x3ED, 0xB06144, 0xB06158, 0xB0615C, 0xB33398, 0x121, 0x1BC, 0x1C4
+evidence: 確定
+created: 2026-11-04
+
 # v274 — opcode/GT 残点 第17束（6件・すべて低）
 
 - 作成日: 2026-11-04 / 担当: サブエージェント（v272 §9 新規残点 1..6 の逐次解消）

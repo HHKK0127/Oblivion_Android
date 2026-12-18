@@ -1,3 +1,12 @@
+id: v160
+title: V160: INI/Setting/Log 残点束の解明（Oblivion.exe v1.2.0416 Steam）
+claim: 語源**: バイナリからの判定は**不能**。候補 hex / hword(16bit) はいずれも実挙動（ReadOne で 4 B 書込・WriteOne で %u = type 4 と完全同一、Dump は type 1 共有）と不整合。証拠を持たないため推定を記さない。
+status: confirmed
+kind: 確定
+targets: 0x114, 0xB35574, 0xB33398, 0xB27E60, 0x40E710, 0x60D0A0, 0x7485D0, 0xB34D8C, 0xB40608, 0x4A7980, 0x494768, 0x55E000
+evidence: 本文参照
+created: 2026-10-26
+
 # V160: INI/Setting/Log 残点束の解明（Oblivion.exe v1.2.0416 Steam）
 
 - 作成: 2026-10-26 着手 / 2026-10-27 完成（分析専任サブエージェント。本ファイル新規作成のみ。docs・TODO・既存 tmp/re・session-memory・plan・cache は無変更、git なし）

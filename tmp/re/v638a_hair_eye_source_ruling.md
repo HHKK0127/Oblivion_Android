@@ -1,3 +1,13 @@
+id: v638a
+title: v638 — Hair / Eyes のリストと髪色パレットの出所（#210 の RE 裁定）
+claim: 判定語彙**: [確定(命令)]（命令列で確認）/ [部分確定]（命令は確認、意味は推定）/ [不確定]。
+status: confirmed
+kind: 裁定
+targets: 0x8F0, 0xB33A98, 0xB393B8, 0x7e7e7e, 0x930, 0x254, 0x4d414e48, 0xA638E4, 0xB39338, 0xa639bc, 0xfb3, 0x00b393b8
+evidence: 確定(命令), 部分確定
+part: a
+created: 2026-11-30
+
 # v638 — Hair / Eyes のリストと髪色パレットの出所（#210 の RE 裁定）
 
 - **対象**: `OblivionStandalone.exe`（Ghidra 12.1.4 PUBLIC / プロジェクト `OblivionRe` / program `/OblivionStandalone.exe`、language `x86:LE:32:default`、base `0x400000`、21824 関数）

@@ -1,3 +1,12 @@
+id: v59
+title: V59 — 登録キー件数の差分3組（Desc 45/33・AV名 36/40・Icon 17/33）の実名列挙と原因分類
+claim: V59 — 登録キー件数の差分3組（Desc 45/33・AV名 36/40・Icon 17/33）の実名列挙と原因分類
+status: confirmed
+kind: 確定
+targets: 0xB12880, 0x419A70, 0x41BAE0, 0xB12758, 0xB127F8, 0xB3A2BC, 0x565D30, 0x565D78, 0x9F0A90, 0x9F0C10, 0x9F68F0, 0xB12908
+evidence: 本文参照
+created: 2026-10-24
+
 # V59 — 登録キー件数の差分3組（Desc 45/33・AV名 36/40・Icon 17/33）の実名列挙と原因分類
 
 - 作成日: 2026-10-24 / 作業dir: `C:\Users\hiroki.kogarumai\Oblivion_Android`

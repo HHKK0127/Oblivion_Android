@@ -12,6 +12,9 @@
   4. 中間ファイル: .bak / .orig / .rej / *~（追跡下と未追跡の両方）
   5. versionCode: 変更された build.gradle で単調増加（比較相手は常に HEAD）
   6. レーン    : Panel 所有ファイルと共用 renderer.cpp の変更を WARN（--strict で FAIL）
+  7. front-matter: tmp/re/v*.md と旧 x 系列 (xNNN_*) の先頭に閉集合キーの
+     front-matter があるか（欠落・id/ファイル名不一致・未知キー・重複 id・
+     kind/status 値）。陰性対照は scripts/test_precheck_frontmatter.py。
 
 使い方:
   python scripts/precheck.py                 # 変更ファイルの「追加行」＋構造検査（コミット対象）
@@ -24,6 +27,7 @@
 --all の baseline 増加）。失敗の種類は 2 に統一し、出力の FAIL: / WARN: で区別する。
 """
 import fnmatch
+import glob
 import os
 import re
 import subprocess
@@ -188,6 +192,101 @@ def lane_warnings():
     return warns
 
 
+# 検査 7: corpus front-matter（裁定 2026-12-18）。キーは閉集合、id は一意。
+FM_KEYS = (
+    "id", "title", "claim", "status", "kind", "targets", "evidence",
+    "part", "alias_of", "id_prev", "created",
+)
+FM_REQUIRED = {
+    "id", "title", "claim", "status", "kind", "targets", "evidence", "created",
+}
+FM_KINDS = {"確定", "部分確定", "推測", "裁定", "記録", "legacy"}
+FM_STATUS = {"confirmed", "hypothesis", "refuted"}
+FM_ID_RE = re.compile(r"^(?:v\d+[a-c]?|x\d{3})$")
+
+
+def frontmatter_corpus_files():
+    """検査 7 の対象: tmp/re/v*.md と旧 v 系列から改名した xNNN_*。"""
+    found = []
+    for pat in ("v*.md", "x[0-9][0-9][0-9]_*.md"):
+        for p in glob.glob(os.path.join(REPO, "tmp", "re", pat)):
+            found.append(p)
+    return sorted(set(found))
+
+
+def check_frontmatter_file(path):
+    """1 ファイルの front-matter 検査。戻り値は (行番号, メッセージ) のリスト。"""
+    fails = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return [(1, "front-matter を読めません")]
+    if not lines or not lines[0].startswith("id: "):
+        return [(1, "front-matter 欠落（先頭が id: でない）")]
+    header = []
+    for i, line in enumerate(lines, 1):
+        if not line.strip():
+            break
+        header.append((i, line))
+    kv = {}
+    for ln, line in header:
+        m = re.match(r"^([a-z_]+): (.*)$", line)
+        if not m:
+            fails.append((ln, "front-matter 形式不正: %r" % line[:40]))
+            continue
+        k, v = m.group(1), m.group(2).strip()
+        if k not in FM_KEYS:
+            fails.append((ln, "未知キー: %s" % k))
+        if k in kv:
+            fails.append((ln, "キー重複: %s" % k))
+        kv[k] = v
+    missing = sorted(FM_REQUIRED - set(kv))
+    if missing:
+        fails.append((1, "必須キー欠落: %s" % ", ".join(missing)))
+    idv = kv.get("id", "")
+    if idv and not FM_ID_RE.match(idv):
+        fails.append((1, "id 形式不正: %s" % idv))
+    base = os.path.basename(path)
+    if idv and base != idv + ".md" and not base.startswith(idv + "_"):
+        fails.append((1, "id とファイル名が不一致: id=%s file=%s" % (idv, base)))
+    kind = kv.get("kind", "")
+    if kind and kind not in FM_KINDS:
+        fails.append((1, "kind が既知 6 値以外: %s" % kind))
+    if idv.startswith("x") and kind and kind != "legacy":
+        fails.append((1, "x 系列の kind は legacy が必要: %s" % kind))
+    status = kv.get("status", "")
+    if status and status not in FM_STATUS:
+        fails.append((1, "status が 3 値以外: %s" % status))
+    return fails
+
+
+def frontmatter_failures(paths):
+    """検査 7: 指定ファイル群の front-matter 検証（重複 id を含む）。"""
+    msgs = []
+    seen = {}
+    for path in paths:
+        rel = path
+        try:
+            rel = os.path.relpath(path, REPO)
+        except ValueError:
+            pass
+        for ln, msg in check_frontmatter_file(path):
+            msgs.append("%s:%s: %s" % (rel, ln, msg))
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                first = f.readline().strip()
+        except OSError:
+            continue
+        if first.startswith("id: "):
+            idv = first[4:].strip()
+            seen.setdefault(idv, []).append(rel)
+    for idv, files in sorted(seen.items()):
+        if len(files) > 1:
+            msgs.append("重複 id: %s (%s)" % (idv, ", ".join(files)))
+    return msgs
+
+
 def all_tracked_files():
     return [os.path.join(REPO, p) for p in git_out(["ls-files"]).splitlines() if p.strip()]
 
@@ -270,6 +369,10 @@ def main(argv):
 
     structural = 0
     warns = 0
+    # 検査 7 (front-matter) は全モードで corpus 全体を検証する。
+    for msg in frontmatter_failures(frontmatter_corpus_files()):
+        print("FAIL: front-matter: %s" % msg)
+        structural += 1
     if not all_mode and files is None:  # 既定モード（コミット前）だけ構造検査を走らせる
         for p in intermediate_files():
             print("FAIL: 中間ファイルが残っています: %s（削除するか .gitignore へ）" % p)

@@ -1,3 +1,12 @@
+id: v165
+title: V165 — read_ptr() セクション定数バグの波及全調査と v140 派生数値の全体再計算
+claim: 3. **R-k 自身の範囲裁定**（v162 R-k）: 「step2–step6 / v140b–v140f 系すべてにバグ」「coverage 78.13%・P0–P3 全体が影響下」→ 実測では **バグは v140b/c/d/e/f2 の 5 本のみ**、coverage 公表値 78.10% は正、影響は 
+status: confirmed
+kind: 確定
+targets: 0x9E27, 0x700A9A, 0x400C00, 0x700F06, 0x400E00, 0x401400, 0x9E27B0, 0x9E4200, 0xa28090, 0x0015, 0x1400, 0x400
+evidence: 本文参照
+created: 2026-10-28
+
 # V165 — read_ptr() セクション定数バグの波及全調査と v140 派生数値の全体再計算
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B）

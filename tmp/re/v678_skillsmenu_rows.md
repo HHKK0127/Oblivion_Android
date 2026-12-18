@@ -1,3 +1,12 @@
+id: v678
+title: v678 SkillsMenu（`0x408`）の行定義（R9 / 採番 v678 / 効くチケット: **#224**）
+claim: 判定語彙: [確定(命令)] / [部分確定] / [未確定]。各結論に「知り方」を散文で添える。範囲は半開区間。算術は python で検算（§事実 8）。
+status: confirmed
+kind: 確定
+targets: 0xB0A1A8, 0xFB3, 0x565be0, 0xB38640, 0xfb0, 0xfb1, 0x565c30, 0x585410, 0x5D6270, 0x5D6590, 0x98262d, 0xA6D758
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-12-04
+
 # v678 SkillsMenu（`0x408`）の行定義（R9 / 採番 v678 / 効くチケット: **#224**）
 
 - 対象: `Oblivion.exe`（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。

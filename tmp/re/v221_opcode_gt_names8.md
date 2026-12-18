@@ -1,3 +1,12 @@
+id: v221
+title: v221_opcode_gt_names8.md — opcode/GT 残点 第8束（V216 継続）
+claim: formType 実測対応（ctor の mov byte [esi+4], imm 走査・v221_5_out.txt）: **0x12 = FUN_004B40A0（基底＝TESForm）**、**0x20 = FUN_004AE660**（call 0x4B40A0 で TESForm 派生・sub-vtable
+status: confirmed
+kind: 確定
+targets: 0x800000, 0x450C20, 0x419730, 0x419750, 0xB3BA80, 0xB3BA9C, 0x200, 0x414, 0x419000, 0x419740, 0x41B2D0, 0x41B5B0
+evidence: 確定
+created: 2026-11-01
+
 # v221_opcode_gt_names8.md — opcode/GT 残点 第8束（V216 継続）
 
 - 作成日: 2026-11-01 / 担当: TODO serial 215 (V215・中)  spawning / 分析: サブエージェント

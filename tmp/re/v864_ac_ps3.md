@@ -1,3 +1,12 @@
+id: v864
+title: v864_ac_ps3 — BLJS10034（OBLIVION GOTY 日本版）の復号ダンプ取得と版・鍵の裁定
+claim: MediaType=DVD Writer は書込能力の表記。BD 読取は 6,257,833,984 B の媒体内容を実際に読めていることで判定（ls /mnt/e/PS3_GAME/USRDIR/ → DATA EBOOT.BIN OBLIVION.INI）。
+status: confirmed
+kind: 裁定
+targets: 0x707, 0x703, 0x00011114, 0x73b, 0x73f, 0x713, 0x2e8, 0x787, 0xff09764d
+evidence: 確定(データ)
+created: 2026-12-11
+
 # v864_ac_ps3 — BLJS10034（OBLIVION GOTY 日本版）の復号ダンプ取得と版・鍵の裁定
 
 [2026-12-11 16:12 JST 開始] レーン AC（PS3・優先度低）。repo 非接触。成果物は本ファイルのみ。

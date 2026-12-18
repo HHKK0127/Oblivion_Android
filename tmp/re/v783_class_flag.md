@@ -1,3 +1,12 @@
+id: v783
+title: v783 — `0x522303 cmp [edi+0xc],0x7` と `0x5e3320` vfunc_0x170 の同定
+claim: 先行（**再走しない・引用のみ**）: v752（5 site = [[npcBase+0x104]+0xC]、書き込み元 0x419aa3）、v719（0xB37D00 = iClassCharactergenClass = 0x230e6）、s58（0x780f70/0x422de0 = クラス属性判定）、#16。
+status: confirmed
+kind: 確定
+targets: 0x104, 0x522303, 0x5e3320, 0x170, 0x4d9b40, 0x00000007, 0xB37D00, 0xa73a0c, 0x200, 0xa73b7c, 0x1e4, 0x4067f2
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v783 — `0x522303 cmp [edi+0xc],0x7` と `0x5e3320` vfunc_0x170 の同定
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。先頭で md5 を再確認済み。

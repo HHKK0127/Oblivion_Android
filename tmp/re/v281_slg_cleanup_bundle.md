@@ -1,3 +1,12 @@
+id: v281
+title: v281 — SLG クリーンアップ束（serial 274・4件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: 上位 2 点（0x46ABF0/0x46AC30）は TESForm 基底 band：0x46AC30＝v280 確定の **vtbl+0x48（ClearFlags 側）共通実装**、0x46ABF0＝その SetFlags 相方（FUN_0046AA00 は v280 §1-2 bit16 の鏡設定 helper・
+status: confirmed
+kind: 確定
+targets: 0xB33398, 0xB333A0, 0xB33A1C, 0x10000, 0x2000, 0x8000, 0x1000000, 0x400, 0x800, 0xEFFFFFFF, 0x150, 0x244
+evidence: 確定, 未確定
+created: 2026-11-04
+
 # v281 — SLG クリーンアップ束（serial 274・4件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 274（低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル・既存 tmp/re 上書き禁止）**

@@ -1,3 +1,12 @@
+id: v18
+title: V18: 台帳480 opid 間接呼出抽出と vtable スロット解決
+claim: 判定: **一致** — 既知情報（call edx ×3, off +0x14/+0x18/+0x1C, trace mov edx,[eax+off]）と照合。
+status: confirmed
+kind: 記録
+targets: 0x00504560, 0x400, 0x0015, 0x00513B60, 0x00513B7F, 0x00513B92, 0x00513BA1, 0x0165, 0x100, 0x154, 0x164, 0x170
+evidence: 本文参照
+created: 2026-11-12
+
 # V18: 台帳480 opid 間接呼出抽出と vtable スロット解決
 
 対象: Oblivion.exe v1.2.0416 (Steam) / 台帳: tmp\re\svm_495_miss_addrs.md (480 opid) / vtable: tmp\re\vtable_map.txt (2,172クラス)

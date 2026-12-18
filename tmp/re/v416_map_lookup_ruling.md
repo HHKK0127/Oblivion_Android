@@ -1,3 +1,12 @@
+id: v416
+title: v416 — `FUN_00700010`（map lookup）と `Bip01[+0x1C]` の identity の裁定（V-415-1 完遂・派生残点第8弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3CD7C, 0x47C9B4, 0x6C5F51, 0x473181, 0x4732EB, 0x47CA51, 0x47CC96, 0x47F763, 0x4969E1, 0x4E3EC7, 0x6C693E, 0x6C8252
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-16
+
 # v416 — `FUN_00700010`（map lookup）と `Bip01[+0x1C]` の identity の裁定（V-415-1 完遂・派生残点第8弾）
 
 - 採番: **v416**（派生残点群・probe prefix **v416_1 全 EXIT=0**）

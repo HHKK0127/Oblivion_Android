@@ -1,3 +1,12 @@
+id: v579
+title: v579 — V-579-1 前半: `0x587B20`＝open 前処理のみ（独自生成なし）・float-id 固定定数も不在で矛盾が完全固定（ai-todo #166 フォロー）
+claim: 判定: [確定(否定側)] / [部分確定] / [未確定]（残る第8系統を特定）**
+status: confirmed
+kind: 裁定
+targets: 0xB3A708, 0x4E4A10, 0x587B20, 0xB13970, 0x591C50, 0x3E9, 0x42BB90, 0x587B9C, 0x587D20
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v579 — V-579-1 前半: `0x587B20`＝open 前処理のみ（独自生成なし）・float-id 固定定数も不在で矛盾が完全固定（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v579_1**・1本 EXIT=0・冒頭 Test-Path）。

@@ -1,3 +1,12 @@
+id: v542
+title: v542 — ブック系マネージャ singleton `0xB13970` の正体＝**`NiTArray<Tile*>` 継承クラス（vtable 0xA69680 RTTI 実測）＋要素追加ヘルパ `FUN_0042BB90`（word cap/count・array@+4 への `[ecx+4+idx*4]=pt
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB13970, 0xA3C24C, 0xA4385C, 0xB0541C, 0xB0613C, 0xA69680, 0x3EC, 0x3EF, 0x3e9, 0xA6AF14, 0xB13974, 0xFA2
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v542 — ブック系マネージャ singleton `0xB13970` の正体＝**`NiTArray<Tile*>` 継承クラス（vtable 0xA69680 RTTI 実測）＋要素追加ヘルパ `FUN_0042BB90`（word cap/count・array@+4 への `[ecx+4+idx*4]=ptr`）確定**・**`FUN_00591C50`＝`TileMenu`（vtable `0xA6AF14`・RTTI 実測）生成＋window ID 4002/4005/4011 管理（"ERROR: Cant find menu class!"）＝message book／Tile メニューシステムと確定**・**AC20 冒頭＝formID map `0xB0613C` から 26 エントリ（0x1A）静的検索＋`TESEyes`（TD `0xB0541C`）singleton 検索**（スロット窓 `[esp+0x6c]` の供給元＝静的 formID 配列と決着）・**V-541 訂正: `FUN_004B2FF0`＝`TESBoundObject` ctor（vtable `0xA4385C` RTTI 実測）＝TESObjectSTAT 基底チェーン確定／`FUN_0046D7E0` の `+0x24` ストアは `TESModel`（vtable `0xA3C24C` RTTI 実測）で「TESFullName 補助」は誤り**（V-542-1..3 完遂・旧残点 V-406-3 継続第72弾）
 
 - 採番: **v542**（旧残点群消化・probe prefix **v542_1 全1本 EXIT=0**（RTTI/窓走査は probe 内蔵））

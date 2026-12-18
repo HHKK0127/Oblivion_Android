@@ -1,3 +1,12 @@
+id: v227
+title: v227_opcode_gt_names9.md — opcode/GT 殘点 第9束（V-221-1..8）
+claim: → **正式機能名は未解明（残）**。暫称 **GetFormDisplayCategory（フォーム表示/処理カテゴリ判定 0..11）**。enum の語義は上表のとおり各 formType 帯に対応し、{3,5} は「基底が formType 0x20 で +0x58 の bit30/bit31 が立つ」種別コー
+status: confirmed
+kind: 確定
+targets: 0xB3BA80, 0x370, 0x41B820, 0xB3BA9C, 0x4AE5A0, 0x198, 0x446CB0, 0xB333C4, 0xB33508, 0xB33560, 0x17C, 0x190
+evidence: 確定
+created: 2026-11-01
+
 # v227_opcode_gt_names9.md — opcode/GT 殘点 第9束（V-221-1..8）
 
 - 作成日: 2026-11-01 / 担当: TODO serial 220 (V220・中) spawning / 分析: サブエージェント

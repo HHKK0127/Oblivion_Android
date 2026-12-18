@@ -1,3 +1,12 @@
+id: v797
+title: v797 — `user0`..`user9`（0xFAE..0xFB7）の全 XML site と index 分類
+claim: user0 はこの scroll 束に含まれない**（scroll prefab は user1..user10 を使い、user0 を定義しない）。これが user0 だけ「汎用」になる構造的な理由 [確定(XML)]。
+status: confirmed
+kind: 確定
+targets: 0xFAE, 0xFB7, 0x5C2B50, 0x5C4630, 0x5C6EA0, 0x5C8AF9, 0xFAF, 0xFB0, 0xFB1, 0xFB2, 0xFB3, 0xFB4
+evidence: 確定(命令), 確定(XML), 部分確定
+created: 2026-12-10
+
 # v797 — `user0`..`user9`（0xFAE..0xFB7）の全 XML site と index 分類
 
 - 目的: menu XML の prefab/汎用 trait `user0`..`user9` が、どのメニュー / どのノードで何の意味に使われているかを列挙・分類する。

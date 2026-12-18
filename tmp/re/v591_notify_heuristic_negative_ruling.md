@@ -1,3 +1,12 @@
+id: v591
+title: v591 — V-591-1 の negative: `0x5821F0` 内 `0x5827D0` も notify ディスパッチではなく（vtable[3] 値の受け渡し）・`0xFA8` 読取は layout 用途（ai-todo #161 フォロー）
+claim: 判定: [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xFA8, 0x588BD0, 0x5821F0, 0x5827D0, 0x441920, 0x579970, 0xB333A0, 0x588B50, 0x5CC200
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-20
+
 # v591 — V-591-1 の negative: `0x5821F0` 内 `0x5827D0` も notify ディスパッチではなく（vtable[3] 値の受け渡し）・`0xFA8` 読取は layout 用途（ai-todo #161 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v591_1**・1本 EXIT=0・冒頭 Test-Path）。

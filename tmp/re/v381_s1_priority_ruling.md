@@ -1,3 +1,12 @@
+id: v381
+title: v381 — `0x6C9BA0`（ActivateSequence）の s1 の厳密な型の裁定（#150 残点・V-380-1）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x6CC5C0, 0x6C6A50, 0x47603A, 0x6C9BA0, 0x6C6A7D, 0x6C6A91, 0x6CC60C, 0x6CC63C, 0x6CC651, 0x6CC655, 0x6CC65F, 0xA79E54
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-15
+
 # v381 — `0x6C9BA0`（ActivateSequence）の s1 の厳密な型の裁定（#150 残点・V-380-1）
 
 - 採番: **v381**（#150 残点 V-380-1 消化、probe prefix v381_1）

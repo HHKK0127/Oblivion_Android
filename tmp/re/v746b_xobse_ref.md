@@ -1,3 +1,13 @@
+id: v746b
+title: v746 — xOBSE 参照（xOBSE 仮説の供給 → バイト裏取り）
+claim: 方針**: xOBSE は仮説の供給元。単独根拠にせず、objdump_text.txt / trait_names.tsv で裏取りできたものだけ [確定(命令)]、できなければ [部分確定]。
+status: confirmed
+kind: 確定
+targets: 0x57E82A, 0x588B80, 0x70AF00, 0x00000FA1, 0x00000FA6, 0x00000FA7, 0x00000FA8, 0x00000FAB, 0x00000FAC, 0x00000FAD, 0x00000FCA, 0x00000FCB
+evidence: 確定(命令), 部分確定
+part: b
+created: 2026-12-18
+
 # v746 — xOBSE 参照（xOBSE 仮説の供給 → バイト裏取り）
 
 - 対象: `https://github.com/llde/xOBSE`（clone 先 `~/xobse`、`/mnt/d` は chmod 不可のため Linux 側。read-only、改変なし）。

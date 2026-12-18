@@ -1,3 +1,12 @@
+id: v798
+title: v798 — `xdefault`(0xFF0) の全 XML site・`0x57FB8C` 帯の分岐・slot4 の意味
+claim: 規約: 断定 [確定(アドレス)]／[部分確定]／[推測]。命令は「アドレス / 生バイト / ニーモニック」。
+status: confirmed
+kind: 確定
+targets: 0xFF0, 0xFA8, 0xFDD, 0xA2FAA8, 0x57FB8C, 0x57de50, 0x57fbc9, 0x588bd0, 0x58A0A0, 0x58ceb0, 0x57FBF1, 0x57d300
+evidence: 確定(命令), 確定, 部分確定, 推測
+created: 2026-12-09
+
 # v798 — `xdefault`(0xFF0) の全 XML site・`0x57FB8C` 帯の分岐・slot4 の意味
 
 - 目的: v792 §3 の続き。クリックハンドラ `0x57F9F0` の **`0x57FB8C` 帯（`xdefault` 経路）** を全文読み、(1) `xdefault`(0xFF0) の全 XML site、(2) 同帯の分岐条件、(3) slot4（`[Menu vtable+0x10]`）の意味 を確定する。

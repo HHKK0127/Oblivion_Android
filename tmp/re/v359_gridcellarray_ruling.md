@@ -1,3 +1,12 @@
+id: v359
+title: V359: GridCellArray 同定と間接経路の確定 — #138（V-355-1 / V-355-3 / V-357-1）
+claim: 個別候補 [部分確定]**: 0x906BBE / 0x9073FE（mov ecx,[edi+8]; mov edx,[ecx]; call [edx+0x18] ＝ owner 経由型）。残り72件は他クラスの +0x18 dispatch を含み多義（残点 V-359-1）。
+status: confirmed
+kind: 裁定
+targets: 0x44EE00, 0xB333A0, 0xA3D7E0, 0xA3D79C, 0x441970, 0x483350, 0xB33AC4, 0x406360, 0x482200, 0x483460, 0x483570, 0x906BBE
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-13
+
 # V359: GridCellArray 同定と間接経路の確定 — #138（V-355-1 / V-355-3 / V-357-1）
 
 - 日付: 2026-11-13 / タスク: ai-todo **#138**【v355/v357 残点束】①FUN_00482200 の実行時呼び出し元 ②vtable+0x1C メソッド本体 ③0x44EE00 の正式名と自再入目的

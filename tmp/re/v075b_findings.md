@@ -1,3 +1,13 @@
+id: v075b
+title: V75B 調査 findings — SetStage 頻度の単位突合 / 0x52F010 本体 / 0x50A050 サニティ
+claim: 単位判定の中核証拠:
+status: confirmed
+kind: 確定
+targets: 0x50A050, 0x52F010, 0x1039, 0x52F330, 0x588, 0x113, 0x401F00, 0x446CB0, 0x4526E0, 0x46CB60, 0x52F0EE, 0x52F32D
+evidence: 本文参照
+part: b
+created: 2026-10-24
+
 # V75B 調査 findings — SetStage 頻度の単位突合 / 0x52F010 本体 / 0x50A050 サニティ
 
 - 調査日: 2026-10-24

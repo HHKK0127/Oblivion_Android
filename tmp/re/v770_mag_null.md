@@ -1,3 +1,12 @@
+id: v770
+title: v770 — MAG（CastSpellButton）onClick が false になる原因（#4）
+claim: 判定語彙: [確定(アドレス)] / [確定(ソース)] / [確定(命令)] / [確定(負)] / [部分確定] / [推測]。exe アドレスは 6 桁。
+status: confirmed
+kind: 確定
+targets: 0x5A6B00, 0x57D480, 0x5A6780, 0xA6BEE4, 0x3EC, 0x400000, 0x57B950, 0x582160, 0x589B70, 0x590420, 0x5A6040, 0x5A67AD
+evidence: 確定(命令), 部分確定, 推測
+created: 2026-12-09
+
 # v770 — MAG（CastSpellButton）onClick が false になる原因（#4）
 
 - 対象チケット: **#4**（MAG の onClick が false になる原因）。`tsumugi resolve 4` = `NOT_FOUND: ai-todo id "4"`（内部キュー番号。`tmp/re/00_longrun_state.md` の v770 行）。

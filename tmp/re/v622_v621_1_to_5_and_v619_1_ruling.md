@@ -1,3 +1,12 @@
+id: v622
+title: v622 — V-621-1〜5 と V-619-1 の決着: 12 サイトの (要素, ページ)・読み手 160 の層別・`0x589980` の owner・31 名の用途
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0xFAE, 0x5C3440, 0x589980, 0x5CE24B, 0x4028D0, 0x588BD0, 0x58A0A0, 0x5CDF29, 0xFA1, 0x5898F0, 0x589B70, 0x58AC81
+evidence: 確定(命令), 部分確定
+created: 2026-11-21
+
 # v622 — V-621-1〜5 と V-619-1 の決着: 12 サイトの (要素, ページ)・読み手 160 の層別・`0x589980` の owner・31 名の用途
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

@@ -1,3 +1,12 @@
+id: v488
+title: v488 — slot `+0x8C` 共通 thunk・GameSetting entry 122件 census・docs 文言 0件の裁定（V-488-1..3 完遂・旧残点 V-406-3 継続第18弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x46a9e0, 0xB37, 0x170, 0x419A70, 0xB370C0, 0x4D65D0, 0xB37018, 0xB370C8, 0xB370D0, 0xB37150, 0xB371A8, 0xB371B0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v488 — slot `+0x8C` 共通 thunk・GameSetting entry 122件 census・docs 文言 0件の裁定（V-488-1..3 完遂・旧残点 V-406-3 継続第18弾）
 
 - 採番: **v488**（旧残点群消化・probe prefix **v488_1 の1本 EXIT=0**（初回構文エラー→修正再実行））

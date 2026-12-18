@@ -1,3 +1,12 @@
+id: v506
+title: v506 — node field layout（key→`+4`/value→`+8`）・map fn は direct call・Player `+0x80/+0x14` の裁定（V-506-1..3 完遂・旧残点 V-406-3 継続第36弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x984b6a, 0x6C4FA6, 0x170, 0x412d30, 0x4524c0, 0x452570, 0x6C4FC5, 0x6C5018
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v506 — node field layout（key→`+4`/value→`+8`）・map fn は direct call・Player `+0x80/+0x14` の裁定（V-506-1..3 完遂・旧残点 V-406-3 継続第36弾）
 
 - 採番: **v506**（旧残点群消化・probe prefix **v506_1 の1本 EXIT=0**（初回構文エラー2箇所→修正再実行））

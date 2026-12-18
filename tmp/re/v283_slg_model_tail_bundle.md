@@ -1,3 +1,12 @@
+id: v283
+title: v283 — SLG/モデル読了束（serial 276・3件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: 消費窓（NULL チェック帯）[確定]**:
+status: confirmed
+kind: 確定
+targets: 0x244, 0xB33A10, 0x4D44E0, 0x455D59, 0xA36554, 0xA365AC, 0x441B2B, 0x4468C7, 0x45125F, 0x466829, 0x800, 0xAB6768
+evidence: 確定, 未確定
+created: 2026-11-05
+
 # v283 — SLG/モデル読了束（serial 276・3件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-05 / TODO serial 276（低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル・既存 tmp/re 上書き禁止）**

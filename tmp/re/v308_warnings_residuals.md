@@ -1,3 +1,12 @@
+id: v308
+title: v308 — v306 Warnings 経路残点の裁定
+claim: FUN_0045ADC0 はこの引数をパス文字列として lstrcpyA で作業バッファへコピーし、.txt (0xA3A4D4) を lstrcatA で付加する。したがって caller1 の直接出力名は (<object+0x3C>) + ".txt" である。[確定]
+status: confirmed
+kind: 裁定
+targets: 0x4944BC, 0x178, 0x45adc0, 0x494480, 0x45B016, 0x45B300, 0x45B35F, 0x45CD8F, 0x45D52C, 0x45D53E, 0x45F335, 0x45F3A7
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-12
+
 # v308 — v306 Warnings 経路残点の裁定
 
 - 対象: Oblivion Steam 1.2.0416

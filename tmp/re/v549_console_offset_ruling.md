@@ -1,3 +1,12 @@
+id: v549
+title: v549 — `0xB3A700`/`0xB3A704` は**時刻ではなくアスペクト比クロップオフセット＋コンソール設定の合成値**（v548 の「時刻キャッシュ」を [確定負] に訂正）・**`0xB1399C`=`iConsoleFont`=30／`0xB139A4`=`iConsoleTextXPos`=890
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB1399C, 0xB139A4, 0xB3A700, 0xB3A704, 0x58DA00, 0xB3B0CC, 0xFA2, 0x58A0A0, 0xB13988, 0xB139AC, 0xFFFFFC17, 0x5887B8
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v549 — `0xB3A700`/`0xB3A704` は**時刻ではなくアスペクト比クロップオフセット＋コンソール設定の合成値**（v548 の「時刻キャッシュ」を [確定負] に訂正）・**`0xB1399C`=`iConsoleFont`=30／`0xB139A4`=`iConsoleTextXPos`=890（コンソール設定 (name,value) 表）**・**`591C50` は属性 `0xFA2`="class" 専用ハンドラで arg2＝メニュー ID（1001–1051）**・**`0x58DA00`＝UI 要素 ctor（初回生成時に `0xB3B0CC` ガードで属性表 `58A1C0` を登録）**（V-549-1..3 完遂・旧残点 V-406-3 継続第79弾）
 
 - 採番: **v549**（旧残点群消化・probe prefix **v549_1..4（4本）EXIT=0**）

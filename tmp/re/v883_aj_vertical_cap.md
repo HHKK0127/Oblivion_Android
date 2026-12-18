@@ -1,3 +1,12 @@
+id: v883
+title: v883 AJ — `0x592390` の per-page line cap 入力（`[esp+0x2c]` / `[esp+0x1c]`）
+claim: v883 AJ — `0x592390` の per-page line cap 入力（`[esp+0x2c]` / `[esp+0x1c]`）
+status: confirmed
+kind: 確定
+targets: 0x592390, 0xFCB, 0xFCA, 0xFD6, 0xfd4, 0x588BD0, 0x9828C0, 0xFD5, 0x7fffffff, 0x576670, 0x57d7a0, 0x592A5F
+evidence: 本文参照
+created: 2026-12-13
+
 # v883 AJ — `0x592390` の per-page line cap 入力（`[esp+0x2c]` / `[esp+0x1c]`）
 
 - 対象 exe: `/home/hirokikogarumai/zword/samples/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、7,898,624 B、PE32 i386、image base `0x400000`）。v739 記録の md5 と一致。

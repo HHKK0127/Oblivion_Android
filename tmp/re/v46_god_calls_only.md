@@ -1,3 +1,12 @@
+id: v46
+title: V46: God Nodes の `calls` 辺のみ度数再計算と型ノード汚染ポリシー
+claim: V46: God Nodes の `calls` 辺のみ度数再計算と型ノード汚染ポリシー
+status: confirmed
+kind: 確定
+targets: none
+evidence: 本文参照
+created: 2026-10-24
+
 # V46: God Nodes の `calls` 辺のみ度数再計算と型ノード汚染ポリシー
 
 作成日: 2026-10-24 / 対象グラフ: `graphify-out/graph.json` (46,648 nodes / 120,608 edges / undirected / node-link, edges='links')

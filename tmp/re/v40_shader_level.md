@@ -1,3 +1,12 @@
+id: v40
+title: V40: シェーダレベル enum (DAT_00b42f48, 0..7) の完全語義と Android/GLES 移植方針
+claim: ; === 入口: シェーダーバージョン判定 ===
+status: confirmed
+kind: 確定
+targets: 0xB42F48, 0xB42D74, 0xB42F40, 0x7B468E, 0x7FAA90, 0xA8D0BC, 0x7B4682, 0x7B4687, 0xB42E88, 0x114, 0x11C, 0x7B46AD
+evidence: 本文参照
+created: 2026-10-24
+
 # V40: シェーダレベル enum (DAT_00b42f48, 0..7) の完全語義と Android/GLES 移植方針
 
 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416, Steam)

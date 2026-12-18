@@ -1,3 +1,12 @@
+id: v776
+title: v776 `BSStreamHeader`（`#BSSTREAMHEADER#`）の検出・読み飛ばしと通過数の実測
+claim: 判定語彙: [確定(アドレス)] / [部分確定] / [推測] / [未確定]。
+status: confirmed
+kind: 確定
+targets: 0x0A000102, 0x0A01
+evidence: 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v776 `BSStreamHeader`（`#BSSTREAMHEADER#`）の検出・読み飛ばしと通過数の実測
 
 判定語彙: `[確定(アドレス)]` / `[部分確定]` / `[推測]` / `[未確定]`。

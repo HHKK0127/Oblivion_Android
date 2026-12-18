@@ -1,3 +1,12 @@
+id: v276
+title: v276 — UI/INI・opcode 細部束（6件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
+claim: 判定: 解明 [確定]**（証拠: v276_a_out.txt A/B/C/D・v276_a2_out.txt W/V/S。機械語アンカー: 8db70c010000@0x4A85B3（lea esi,[edi+0x10c]）・8b4210@0x4A85C9＋ffd0@0x4A85CE（★slot+0x10 仮想呼出
+status: confirmed
+kind: 確定
+targets: 0x108, 0xB06148, 0x10c, 0xB06144, 0x1BC, 0xB0613C, 0xB06140, 0xB33B00, 0x1C0, 0x40E747, 0x4A85CE, 0x4A85A0
+evidence: 確定, 未確定
+created: 2026-11-04
+
 # v276 — UI/INI・opcode 細部束（6件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 
 - 作成: 2026-11-04 / TODO serial 269（V269・低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ・git 不使用・ESM 再スキャン 0・成果物=this 1 ファイル）**

@@ -1,3 +1,12 @@
+id: v780
+title: v780 — GMST グローバルキャッシュの全件対応表（global → editorID → 値）
+claim: 関連裁定: tmp/re/v774_derived_recalc.md（0x41BAE0 系 GMST キャッシュと 0xB37670/78/80/90/98 の 5 スロット）、tmp/re/v769_name_unchanged.md（ctor 0x419A70）。
+status: confirmed
+kind: 確定
+targets: 0x419A70, 0x41BAE0, 0x981fb4, 0xB37670, 0x9ebaa0, 0xa2f7ec, 0x10b, 0x400000, 0x401000, 0x401f00, 0x4055e0, 0x419AA3
+evidence: 確定, 部分確定, 推測, 未確定
+created: 2026-12-09
+
 # v780 — GMST グローバルキャッシュの全件対応表（global → editorID → 値）
 
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 **`cdd2f0c5eff198d4f26b7b5b54ce4930`**、ImageBase `0x400000`、PE 32-bit magic `0x10b`、7898624 B）。先頭で md5 再確認済み（下記 §検証）。

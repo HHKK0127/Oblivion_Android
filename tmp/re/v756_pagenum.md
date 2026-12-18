@@ -1,3 +1,12 @@
+id: v756
+title: v756 `0xFD7`(pagenum, id 4055) の consumer
+claim: 0xFD3(font)/0xFD4(wrapwidth)/0xFD5(wraplimit)/0xFD6(wraplines)/0xFD7(pagenum)/0xFD8(ishtml) を**まとめて同一分岐**（[edi+0x2C] |= 2）する型判定。pagenum 固有の処理は無い。
+status: confirmed
+kind: 確定
+targets: 0xFD7, 0x578960, 0xfd8, 0x58B363, 0x592482, 0xFEF, 0xfd5, 0x578C10, 0x58ABD7, 0xA6A434, 0xfd3, 0xfd4
+evidence: 確定(命令), 部分確定
+created: 2026-12-09
+
 # v756 `0xFD7`(pagenum, id 4055) の consumer
 
 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。

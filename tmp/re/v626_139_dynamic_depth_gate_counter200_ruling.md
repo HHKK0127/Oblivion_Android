@@ -1,3 +1,12 @@
+id: v626
+title: v626 — 139 の位置づけ訂正・depth 演算の確定・21 サイトの引数・counter 初期値 200
+claim: 判定: [確定(命令)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x584980, 0x588890, 0xfa5, 0x588BD0, 0x590420, 0x5C4340, 0x5CA15D, 0x5CA18F, 0xA69770, 0xA69778, 0xB3B5D4, 0xfab
+evidence: 確定(命令), 部分確定
+created: 2026-11-22
+
 # v626 — 139 の位置づけ訂正・depth 演算の確定・21 サイトの引数・counter 初期値 200
 
 対象: `Oblivion.exe` v1.2.0416 (md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`)。

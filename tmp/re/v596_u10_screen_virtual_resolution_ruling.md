@@ -1,3 +1,12 @@
+id: v596
+title: v596 — U10 裁定: `screen()` の実体＝**仮想解像度（設計箱 1280×960 基準）**と cropx/cropy の供給元（ai-todo #96 フォロー）
+claim: 判定: [確定(命令)] / [確定(命令)（negative）] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x58CEB0, 0xB06C4C, 0x581CC0, 0xFD9, 0xFDA, 0xB06C50, 0xFCB, 0x57D840, 0xFCA, 0x498340, 0x579370, 0x57D330
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v596 — U10 裁定: `screen()` の実体＝**仮想解像度（設計箱 1280×960 基準）**と cropx/cropy の供給元（ai-todo #96 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。根拠は命令実読（probe **u10_1〜u10_26**・全 EXIT=0・冒頭 Test-Path）。

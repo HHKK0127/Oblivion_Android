@@ -1,3 +1,12 @@
+id: v546
+title: v546 — メニュー名の 2 map の用途確定（**`0xB13948`＝`NiTMapBase<NiTPointerAllocator<I>, const char*, XMLStorage*>`／`0xB1395C`＝`NiTMapBase<..., const char*, BuildStorage<Tile
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x60CF60, 0xB13948, 0x890B90, 0xB1395C, 0xA696DC, 0xB3A708, 0x5853F0, 0x60D0A0, 0x6F7070, 0x6FE080, 0xA69688, 0xA696A8
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v546 — メニュー名の 2 map の用途確定（**`0xB13948`＝`NiTMapBase<NiTPointerAllocator<I>, const char*, XMLStorage*>`／`0xB1395C`＝`NiTMapBase<..., const char*, BuildStorage<Tile>*>`（RTTI 実測）**）・**`FUN_004E4A10`＝1043 callers の汎用 NiTArray grow/set ヘルパ（v545 の「0x33 singleton 専用」を訂正）**・**`Menu` vtable `0xA696DC` の slot 実測**（V-546-1..3 完遂・旧残点 V-406-3 継続第76弾）
 
 - 採番: **v546**（旧残点群消化・probe prefix **v546_1（1本）EXIT=0**）

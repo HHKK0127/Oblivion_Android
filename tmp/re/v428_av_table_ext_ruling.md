@@ -1,3 +1,12 @@
+id: v428
+title: v428 — AV name table の拡張実読と skills 区 id 順の裁定（V-428-1 完遂・派生残点第20弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB0A1A8, 0x4F4610, 0x4F60BC, 0x4FEA26, 0x523358, 0xB0A1F0, 0xB0A2C0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v428 — AV name table の拡張実読と skills 区 id 順の裁定（V-428-1 完遂・派生残点第20弾）
 
 - 採番: **v428**（派生残点群・probe prefix **v428_1 全 EXIT=0**）

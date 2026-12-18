@@ -1,3 +1,12 @@
+id: v572
+title: v572 — V-569-1 クローズ: Skills タブのグルーピング判定 `0x51C090` の実体（管輪スキル7個判定＋charactergen 既定クラス除外）（ai-todo #157 フォロー）
+claim: 判定: [確定(命令)] / [部分確定] / [未確定]
+status: confirmed
+kind: 裁定
+targets: 0x5E3320, 0x230E6, 0x51C090, 0xB37D00, 0x5DA1A0, 0x5DC630, 0x170, 0x4D7F80, 0x663C50, 0x666BB0, 0x668070, 0x104
+evidence: 確定(命令), 部分確定, 未確定
+created: 2026-11-19
+
 # v572 — V-569-1 クローズ: Skills タブのグルーピング判定 `0x51C090` の実体（管輪スキル7個判定＋charactergen 既定クラス除外）（ai-todo #157 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v572_1〜v572_3**・3本 全 EXIT=0）。

@@ -1,3 +1,12 @@
+id: v171
+title: v171_gt_candidates.md — GT 裁定待ち A–D 4 件の vtable 実測裁定（TODO serial 158 / V158・中）
+claim: L365614-786（同関数）: iVar7 = (*piVar26 + 0x170)() 従 0x24 判定、L42487 == '\x1a'
+status: confirmed
+kind: 裁定
+targets: 0x2C0, 0x108, 0x170, 0x4D7260, 0x4D8370, 0x164, 0x4B3750, 0x4D9B40, 0x2C4, 0x64B240, 0x60CF50, 0x100
+evidence: 確定
+created: 2026-10-28
+
 # v171_gt_candidates.md — GT 裁定待ち A–D 4 件の vtable 実測裁定（TODO serial 158 / V158・中）
 
 - 作成: 2026-10-28（opencode サブエージェント / **分析専任**。`docs/`・`GT_CHEATSHEET.md` は**バイト 1 つも変更していない**）

@@ -1,3 +1,12 @@
+id: v505
+title: v505 — version 閾値＝feature gate・`FUN_006C4F80` string set・`FUN_004524C0`＝remove の裁定（V-505-1..3 完遂・旧残点 V-406-3 継続第35弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x401f00, 0x4b4f4c42, 0x6c4fc5
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v505 — version 閾値＝feature gate・`FUN_006C4F80` string set・`FUN_004524C0`＝remove の裁定（V-505-1..3 完遂・旧残点 V-406-3 継続第35弾）
 
 - 採番: **v505**（旧残点群消化・probe prefix **v505_1 の1本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v526
+title: v526 — `FUN_0046B090`/`FUN_0046B170`＝`TESForm` の vtable slot `+0x14`/`+0x18`（仮想関数）・`FUN_00466D80`/`DA0`/`DD0`/`E10`＝component view の vtable slot `+0`/`+4`/`+8`/
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x60D0A0, 0x46C2E0, 0x46C2F0, 0xA3BE3C, 0x463EF8, 0x46B800, 0x46B870, 0x46C620, 0x46C9C0, 0x46b090, 0x46b170, 0x6FDFF0
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v526 — `FUN_0046B090`/`FUN_0046B170`＝`TESForm` の vtable slot `+0x14`/`+0x18`（仮想関数）・`FUN_00466D80`/`DA0`/`DD0`/`E10`＝component view の vtable slot `+0`/`+4`/`+8`/`+0xC` 呼び出し・`DeleteForm` caller 経路の裁定（V-526-1..3 完遂・旧残点 V-406-3 継続第56弾）
 
 - 採番: **v526**（旧残点群消化・probe prefix **v526_1..2 全2本 EXIT=0**）

@@ -1,3 +1,12 @@
+id: v554
+title: v554 — `588BD0` は **BST ではなくソート済み `NiTList<Value@Tile*>` の線形走査**（v553 の「BST」を [確定負] に訂正）・**`TileImage`（vtable `0xA69110`）の `+0x14`＝`NiTList<Value@Tile*>`（プロパティ値
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xA690AC, 0xA69110, 0xA6909C, 0xB3B0B0, 0x386, 0xB3B350, 0xB3B354, 0xB3B358
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v554 — `588BD0` は **BST ではなくソート済み `NiTList<Value@Tile*>` の線形走査**（v553 の「BST」を [確定負] に訂正）・**`TileImage`（vtable `0xA69110`）の `+0x14`＝`NiTList<Value@Tile*>`（プロパティ値・key=word）／`+0x30`＝`NiTList<Tile*>`（子要素）**・**`707530(this,typeId)` の `[ecx+0x9C]` は所有メニューの子要素リスト**（V-554-1..3 完遂・旧残点 V-406-3 継続第84弾）
 
 - 採番: **v554**（旧残点群消化・probe prefix **v554_1..2（2本）EXIT=0**）

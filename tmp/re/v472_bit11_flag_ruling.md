@@ -1,3 +1,12 @@
+id: v472
+title: v472 — `FUN_00566830`（bit11 flag setter）と `form+0x64` 連動の裁定（V-472-1..3 完遂・旧残点 V-406-3/V-406-4 継続第2弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x800, 0xfffff7ff, 0x10D4, 0x10D5, 0x110F, 0x566830
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v472 — `FUN_00566830`（bit11 flag setter）と `form+0x64` 連動の裁定（V-472-1..3 完遂・旧残点 V-406-3/V-406-4 継続第2弾）
 
 - 採番: **v472**（旧残点群消化・probe prefix **v472_1 の1本 EXIT=0**）

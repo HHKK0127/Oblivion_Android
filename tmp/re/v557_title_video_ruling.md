@@ -1,3 +1,12 @@
+id: v557
+title: v557 — U7 裁定書: タイトル画面の映像演出（ai-todo #166）
+claim: 判定: [確定] / [確定(命令)] / [確定(XML+命令)] / [部分確定] / [推定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x720, 0xFB1, 0xFB2, 0x2000, 0x57F170, 0xB03084, 0xB0309C, 0xB030AC, 0xB030B4, 0xB33426, 0xFA1, 0x169
+evidence: 確定(命令), 確定, 部分確定
+created: 2026-11-19
+
 # v557 — U7 裁定書: タイトル画面の映像演出（ai-todo #166）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam) `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`

@@ -1,3 +1,12 @@
+id: v587
+title: v587 — V-587-1 クローズ: ダイアログ応答 `[+0xB0]` の書き手＝`0x5BC6B0`（登録 flag `[entry+0x60]` をコピー）＝`al` の 1/2 は登録 flag 由来（ai-todo #166 フォロー）
+claim: 判定: [確定(命令)] / [部分確定]
+status: confirmed
+kind: 裁定
+targets: 0x5BCDD0, 0x5BC6B0, 0x578D70, 0x3E9, 0x579C10, 0x582160, 0x3F3, 0x5802B0, 0x5898F0, 0x589B70, 0x5BC8B0, 0x5BCCB0
+evidence: 確定(命令), 部分確定
+created: 2026-11-20
+
 # v587 — V-587-1 クローズ: ダイアログ応答 `[+0xB0]` の書き手＝`0x5BC6B0`（登録 flag `[entry+0x60]` をコピー）＝`al` の 1/2 は登録 flag 由来（ai-todo #166 フォロー）
 
 対象: `Oblivion.exe` v1.2.0416 (Steam)。根拠は命令実読（probe **v587_1・v587_2**・2本 全 EXIT=0・冒頭 Test-Path）。

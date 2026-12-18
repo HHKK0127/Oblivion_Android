@@ -1,3 +1,12 @@
+id: v758
+title: v758 — trait `0xFEF`（`pagecount`, id 4079）の producer / consumer 確定
+claim: v758 — trait `0xFEF`（`pagecount`, id 4079）の producer / consumer 確定
+status: confirmed
+kind: 確定
+targets: 0xFEF, 0x578960, 0x5927CF, 0x5928FE, 0x578c10, 0xFD7, 0x58ABC6, 0x58a0a0, 0x592784, 0x592613, 0x59280F, 0x5928e5
+evidence: 確定(命令), 部分確定
+created: 2026-12-09
+
 # v758 — trait `0xFEF`（`pagecount`, id 4079）の producer / consumer 確定
 
 - 対象: `/mnt/d/re/Oblivion.exe`、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（本便頭で `md5sum` 再確認）、ImageBase `0x400000`。

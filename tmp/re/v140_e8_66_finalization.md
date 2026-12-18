@@ -1,3 +1,12 @@
+id: v140
+title: V140 — §70.16 (5)-4: 新規 66 件の確定絞り込みと A 節 64 件の切り分け
+claim: read_ptr バグ訂正 (2026-10-28, v165 により)**: v140f2_cascade.py の read_ptr() にセクション定数欠落バグ（.rdata +0xE00 等。raw[va − ImageBase]）があり、§3-2/§3-3/§4 R3/§5 の cascade 系数値は**バ
+status: confirmed
+kind: 確定
+targets: 0x400000, 0x4672D0, 0x4F65B0, 0x4F78B0, 0x4F7EF0, 0x4F7750, 0x4F7800, 0xE06D7363, 0x4F5010, 0x4F5730, 0x700A9A, 0x98c5a0
+evidence: 確定
+created: 2026-10-27
+
 # V140 — §70.16 (5)-4: 新規 66 件の確定絞り込みと A 節 64 件の切り分け
 
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B / SHA-256 先頭 `a8f313845c1545e9…`。`OblivionStandalone.exe` と**同一バイナリ**であることをハッシュ照合で確認。ImageBase 0x400000 / `.text` VA 0x401000–0xA27C39 / raw 0x400 / size 6,450,233）

@@ -1,3 +1,12 @@
+id: v479
+title: v479 — list owning class＝`TESObjectCELL` の確定・`DAT_00B37D00` trigger・`FUN_004CBA80` signature の裁定（V-479-1..3 完遂・旧残点 V-406-3/V-406-4 継続第9弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x104, 0xA469D4, 0xA46A40, 0x00000000, 0x4CD960, 0x4CBA80
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v479 — list owning class＝`TESObjectCELL` の確定・`DAT_00B37D00` trigger・`FUN_004CBA80` signature の裁定（V-479-1..3 完遂・旧残点 V-406-3/V-406-4 継続第9弾）
 
 - 採番: **v479**（旧残点群消化・probe prefix **v479_1..v479_2 の2本全 EXIT=0**）

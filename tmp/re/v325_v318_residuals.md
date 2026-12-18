@@ -1,3 +1,12 @@
+id: v325
+title: v325 — v318 由来新規残件 6 件の裁定（次束L / ai-todo #89）
+claim: 出典（裁定対象）**: tmp/re/v318_v314_residuals.md **§6 新規残件 1..6**（ai-todo #89 の指示文中 tmp/re/v318_v318_residuals.md は存在しないファイル名の誤記であり、本束は §6 の 6 項を唯一の出典とする）
+status: confirmed
+kind: 裁定
+targets: 0x5169A0, 0x447050, 0x44DCF0, 0x4511C0, 0xB33E9C, 0x517330, 0xA280D0, 0x448B26, 0x44E6DC, 0x47D170, 0x800, 0xB0AF60
+evidence: 確定(命令), 確定, 部分確定, 未確定
+created: 2026-11-08
+
 # v325 — v318 由来新規残件 6 件の裁定（次束L / ai-todo #89）
 
 - 作成: 2026-11-08（L1 ドラフト・人間承認前）

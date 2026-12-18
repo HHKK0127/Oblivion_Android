@@ -1,3 +1,12 @@
+id: v448
+title: v448 — level bonus 連鎖・AV setter family・docs 欠落 fn の裁定（V-448-1..3 完遂・旧残点群移行第2弾）
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0x170, 0x511570, 0xA73A0C, 0x4D9B40, 0x523F40, 0x10000000, 0xB0A1A8, 0x190, 0x447df0, 0x468180, 0x4681B0, 0x46FC7E
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-17
+
 # v448 — level bonus 連鎖・AV setter family・docs 欠落 fn の裁定（V-448-1..3 完遂・旧残点群移行第2弾）
 
 - 採番: **v448**（旧残点群移行・probe prefix **v448_1..v448_3 の3本全 EXIT=0**）

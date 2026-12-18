@@ -1,3 +1,12 @@
+id: v547
+title: v547 — メニュー時刻計算の確定（**`0xB3A700`/`0xB3A704`＝キャッシュ済み float（ms）で、CRT init 関数 `0x9FBBF0`（ctor テーブル `0xB139A4`→`FUN_00A24A10`）から `0x9FBC50`/`0x9FBC70` が `57D330`/`57
+claim: 判定段階: [確定] / [部分確定] / [推定] / [未確定] / [確定負]
+status: confirmed
+kind: 裁定
+targets: 0xB3A700, 0xB3A704, 0xB139A4, 0x890B90, 0xB3A708, 0xFA2, 0x9FBBF0, 0xB1399C, 0x4040E0, 0x981FB4, 0x9828C0, 0x9FBC70
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-18
+
 # v547 — メニュー時刻計算の確定（**`0xB3A700`/`0xB3A704`＝キャッシュ済み float（ms）で、CRT init 関数 `0x9FBBF0`（ctor テーブル `0xB139A4`→`FUN_00A24A10`）から `0x9FBC50`/`0x9FBC70` が `57D330`/`57D390`（時間 API）＋`9828C0`（float→int）で算出**）・**`0x890B90`＝`ret 0xC` の純 no-op（Menu `+0x18`/`+0x1C`・callers 2＝vtable のみ）で「no-op 8 slot の理由」も確定**・**type 4002（`0xFA2`）の実供給 site は 3 箇所（`426A90`/`58A1C0`/`591B70`）＝UI XML type の値域は散在 enum [部分確定]**（V-547-1..3 完遂・旧残点 V-406-3 継続第77弾）
 
 - 採番: **v547**（旧残点群消化・probe prefix **v547_1（1本）EXIT=0**／**ハーネス `v307_common.py` は TEMP 掃除で消失したため 2026-11-18 に再構築（EXE=`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`・`named_funcs.txt` 21,597 heads 参照の正確 `find_head`）**）

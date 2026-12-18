@@ -1,3 +1,12 @@
+id: v343
+title: RE_ADJUDICATION — v343 次束X（#116）: v340 §4 残件6 ＋ v341 §6 待記2 の静的裁定
+claim: 検体: re_util.EXE = D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe（ImageBase 0x400000・読み取り専用）。親指示の docs/Oblivion.exe は現正本に**実在せず**（docs に .exe なし・grep/ls 確認）→ 
+status: confirmed
+kind: 裁定
+targets: 0xB33398, 0x0044F3D0, 0x465860, 0xA469D4, 0x4441A0, 0x9FC350, 0xA69, 0x4CD960, 0x579CF0, 0xB13970, 0x444340, 0x45A190
+evidence: 確定, 部分確定, 未確定
+created: 2026-11-09
+
 # RE_ADJUDICATION — v343 次束X（#116）: v340 §4 残件6 ＋ v341 §6 待記2 の静的裁定
 - 作成: 2026-11-09（BG 自走解析レーン・L1 レポートのみ・バックグラウンド静的解析）
 - 正本: `C:\Users\hiroki.kogarumai\Oblivion_Android`（読み取り専用遵守: docs/Oblivion.exe 系・docs/*.md・ESM/.ess・既存 tmp/re/*.md すべて無編集。**本文件のみ新規作成**）

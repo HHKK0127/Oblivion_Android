@@ -1,3 +1,12 @@
+id: v789
+title: v789 — canon 整合監査（訂正の積み重ねで残った古い記述の一掃）
+claim: v789 — canon 整合監査（訂正の積み重ねで残った古い記述の一掃）
+status: confirmed
+kind: 確定
+targets: 0xFD5, 0xFCA, 0xFAB, 0xFEF, 0x576743, 0x58F1AC, 0xA3FC04, 0xFD9, 0xFDA, 0xFE7, 0xFE8
+evidence: 確定(命令), 確定(XML)
+created: 2026-12-09
+
 # v789 — canon 整合監査（訂正の積み重ねで残った古い記述の一掃）
 
 - 目的: 静的フェーズ締めの前の canon 矛盾チェック。**10 種**の「古い記述」パターンを `tmp/re/*.md` ＋ `docs/*.md` で grep し、残骸に **`[確定(命令)(negative)]` 注記をその場に足す（消さない）**。

@@ -1,3 +1,12 @@
+id: v733
+title: v733 `.text` 線形索引と trait 名登録表の全ダンプ
+claim: 0x58A0A0 は ret 8（0x58A184）。引数は [esp+4]=name_ptr、[esp+8]=id。名前→id をハッシュ表へ入れる**登録器**であり、trait 専用の表そのものではない。[確定(命令)]
+status: confirmed
+kind: 確定
+targets: 0x58A0A0, 0xFAB, 0xfd5, 0xFA6, 0xFD7, 0xa6a2e4, 0x58A184, 0x58A1C0, 0x58AE5D, 0x58AE62, 0x58AE7F, 0x58B03A
+evidence: 確定(命令)
+created: 2026-12-08
+
 # v733 `.text` 線形索引と trait 名登録表の全ダンプ
 
 ## 事実

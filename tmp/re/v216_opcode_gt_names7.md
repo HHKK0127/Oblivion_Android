@@ -1,3 +1,12 @@
+id: v216
+title: v216_opcode_gt_names7.md — opcode/GT 名前 第7束（V207）
+claim: v201 §2.2 の判定値 **{0x14 Float, 0x1F Reference} → 0（'f'）/ {0x12 Short, 0x13 Long} → 1（'s'）** は、本表で「'f'=**float 系宣言**（Float/Reference）、's'=**整数系宣言**（Short/Long）」と*
+status: confirmed
+kind: 確定
+targets: 0xB33508, 0x100, 0x1000, 0x41D250, 0x204, 0x419000, 0x450C20, 0x8C4830, 0x208, 0x410, 0x4133E0, 0x419B30
+evidence: 確定
+created: 2026-11-01
+
 # v216_opcode_gt_names7.md — opcode/GT 名前 第7束（V207）
 
 - 作成日: 2026-11-01 / 担当: TODO serial 207 (V207・中)

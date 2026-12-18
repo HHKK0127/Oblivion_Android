@@ -1,3 +1,12 @@
+id: v862
+title: AA レーン: BOOK テキスト折り返し / ishtml / height / font の RE（#120 系）
+claim: 判定: **マークアップ有り**。<=> が同数（2391）で対応タグ。<br が最多、<img は 0。実例 3 件（先頭 120 字、cp1252 デコード原文）:
+status: confirmed
+kind: 確定
+targets: 0x58E870, 0x578c10, 0xFCA, 0x588bd0, 0x58ceb0, 0xFD8, 0x576a30, 0xFEF, 0xfd6, 0x57a5, 0x576670, 0x584fe1
+evidence: 確定(命令), 部分確定
+created: 2026-12-11
+
 # AA レーン: BOOK テキスト折り返し / ishtml / height / font の RE（#120 系）
 
 対象 exe: `/home/hirokikogarumai/zword/samples/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`）
