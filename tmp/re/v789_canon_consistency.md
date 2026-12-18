@@ -6,6 +6,21 @@ kind: 確定
 targets: 0xFD5, 0xFCA, 0xFAB, 0xFEF, 0x576743, 0x58F1AC, 0xA3FC04, 0xFD9, 0xFDA, 0xFE7, 0xFE8
 evidence: 確定(命令), 確定(XML)
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0xFDA, status: hypothesis, text: "| 2 | `0xFDA`/`0xFD9` = `filewidth`/`fileheight` | `cropx`/`cropy`（分母は `0xFE7`/`0xFE8`） | **0** | 一致なし（全て正、または negative 注記） |"}
+  - {target: 0x54, status: hypothesis, text: "| 3 | `+0x54`/`+0x5c` を「同一欄・layout 勝ち」 | 別スロット・条件付き | **1**（台帳 v763 行） | **残骸 → 訂正**（v768） |"}
+  - {target: 0xFAB, status: hypothesis, text: "| 4 | `0xFAB` を x 加算点 | 深度 | **0** | v721 C-0 は既に「`0xFAB`(depth) の適用点」へ訂正済（v735） |"}
+  - {target: 0xFD5, status: hypothesis, text: "| 8 | `wraplimit`(`0xFD5`) を「高さとして効く」と断定（分岐言及なし） | **分岐 B（`ishtml>0` または `fontflag!=0`）のときだけ** `0xFCA` | **4**（台帳 2・`v721:685`・`v735:123`） | **残骸 → 訂正**（v740/v741） |"}
+  - {target: 0xFEF, status: hypothesis, text: "| 9 | `pagecount`(`0xFEF`) を「consumer あり」 | **即値 id reader 0**（データ駆動は未確認） | **0**（`tmp/re`） | 一致なし。**ただし前提に穴**（§2.5） |"}
+  - {target: 0xA3FC04, status: hypothesis, text: "1. `00_numbering_ledger.md` v763 行（`:400`）: 「同一欄・layout 勝ち」に `[確定(命令)(negative)]`（v768 訂正 = **別オブジェクト**（parallax=NiNode C / render=layout 子 `edi` vt `0xA3FC04`）＋**条件付き** store `[esp+0x17]==0 && [font+0x14]==0`。D6 は `parallax_x_` を残す）。"}
+  - {target: 0xFD5, status: hypothesis, text: "- `00_numbering_ledger.md:126`（「`0xFD5` は高さ」＝用途ラベルのみ）"}
+  - {target: 0xFCA, status: hypothesis, text: "- `00_numbering_ledger.md:141`（「`0xFCA←0xFD5`（高さ）を実装する」＝無条件）"}
+  - {target: 0xFD5, status: hypothesis, text: "- `tmp/re/v721_text_draw_canon.md:685`（「`0xFD5` スロットが `0xFCA` へ消費」＝分岐言及なし）"}
+  - {target: 0x8C, status: hypothesis, text: "- `tmp/re/v735_depth_and_fields.md:123`（「render も `E−0x8C` を読まない（実質 dead output）」＋「`0xFD5`=高さ」）"}
+  - {target: 0xFCA, status: hypothesis, text: "- 正: `wraplimit` が `0xFCA` に入るのは **分岐 B（`ishtml>0` または `fontflag!=0`）のときだけ**。通常経路の `0xFCA` は layout 高さ（`0x576743` writeback）。`0xFD5` は行数上限としては完全不活性（v737）。"}
+  - {target: 0xFEF, status: hypothesis, text: "6. **パターン 9** — `tmp/re/` に「consumer あり」の残骸は **0**。**ただし前提に穴**: `menus/book_menu.xml:60/65`（`<copy ... trait=\"pagecount\"/>`）と `:241`（`<lt ... trait=\"pagecount\"/>`）が `pagecount` を**消費している**。v758 の「reader 0」は **`push 0xFEF` 即値 census に限る**（v758 自身が computed-id 経路を未確認と明記）。→ 「consumer 0」は「**即値 id で読む site が 0**」の意味に限定。データ駆動 read の有無は未確認。`tmp/re/v758_pagecount.md` に追記、`tmp/re/v778_doc_code_divergence.md` の pagecount 行にも注記。`docs/MENU_XML_INTERPRETER_DESIGN.md:125` の例示は実データ（`book_menu.xml`）と整合するため**誤りではない**。"}
+  - {target: 0x58F1AC, status: hypothesis, text: "7. **パターン 10** — `tmp/re/v723_9slice_consumer.md:76`（「反証候補: engine が length 軸に UV `0..1` を張るなら…」）に `[確定(命令)(negative)]`。v755/v775 で engine の UV は **crop 副矩形**（`0x58F1AC`: `u0=cropx/filewidth`, `du=width/filewidth`）と確定。`0..1` は `filewidth==width` のときだけ＝ **Center（`zoom=-1`）のみ**。"}
 
 # v789 — canon 整合監査（訂正の積み重ねで残った古い記述の一掃）
 

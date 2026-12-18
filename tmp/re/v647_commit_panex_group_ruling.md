@@ -6,6 +6,61 @@ kind: 裁定
 targets: 0x5c3110, 0x5c3440, 0xFA8, 0xFAE, 0x589930, 0x5CC97F, 0x5CCA77, 0x5cc869, 0x5CCA09, 0xb38fe8, 0x30C00, 0x419b10
 evidence: 確定(命令), 部分確定, 未確定
 created: 2026-11-23
+split: none
+claims:
+  - {target: 005cc200, status: hypothesis, text: "- **帯域**: HandleClick `FUN_005cc200`（menu id 0x40C RaceSexMenu）"}
+  - {target: 0x401000, status: hypothesis, text: "- rizin `iS`: `.text` vaddr `0x401000` / `.rdata` `0xA28000` / **`.data` vaddr `0xB02000`（RVA `0x702000`）vsize `0xAA000` / paddr `0x700C00` size `0x30C00`**。"}
+  - {target: 0xB38F38, status: hypothesis, text: "- **名前レジストリ `0xB38F38+i*8` は `.data` 内だが、`.data` の file 実体は `0x30C00` バイトのみ**。`0xB38F38` は raw 範囲外＝**BSS（実行時充填）**。→ **静的ファイルから名前は読めない**（v646 の registry 読みが garbage だった原因）。"}
+  - {target: 0x9F6710, status: hypothesis, text: "- 名前は **thunk `0x9F6710+i*0x20`** が供給する（`push <display>; push <editorid>; call 0x419A70`）。thunk の即値文字列から回収した（`u148_4.py`）:"}
+  - {target: 0x5c3110, status: hypothesis, text: "各ブロックは同型: `paneX = 0x5c3110(name)` → `SetFloat(this->tile, 0xFAE, GetFloat(paneX, 0xFA8))` → 共有 tail へ `jmp`。"}
+  - {target: 0x5CC97F, status: hypothesis, text: "| `0x5CC97F` | `[0xb38fe8]` = **Tone**(22) | Tone | `jmp 0x5cc869` |"}
+  - {target: 0x5CC9C4, status: hypothesis, text: "| `0x5CC9C4` | `[0xb38fe0]` = **Shape**(21) | Shape | `jmp 0x5cc869` |"}
+  - {target: 0x5CCA09, status: hypothesis, text: "| `0x5CCA09` | `[0xb38f80]` = **Face**(9) | Face | `jmp 0x5cc87d` |"}
+  - {target: 0x5CCA77, status: hypothesis, text: "| `0x5CCA77` | — | — | 名前検証（`GetString(race_name,0xFDE)` 空白チェック）→ Done |"}
+  - {target: 0x5CC97F, status: hypothesis, text: "- 代表（`0x5CC97F`）:"}
+  - {target: 0x5CC97F, status: hypothesis, text: "0x5CC97F mov eax,[0xb38fe8]        ; Tone"}
+  - {target: 0x5CC984, status: hypothesis, text: "0x5CC984 push 0xfa8"}
+  - {target: 0x5CC989, status: hypothesis, text: "0x5CC989 sub esp,8; ... push eax; call 0x419b10   ; BSFixedString(Tone)"}
+  - {target: 0x5CC998, status: hypothesis, text: "0x5CC998 mov ecx,esi; call 0x5c3110               ; paneX = pane(Tone)"}
+  - {target: 0x5CC99F, status: hypothesis, text: "0x5CC99F mov edi,[esi+4]                           ; edi = this->tile"}
+  - {target: 0x5CC9A2, status: hypothesis, text: "0x5CC9A2 mov ecx,eax; call GetFloat                ; GetFloat(paneX,0xFA8)"}
+  - {target: 0x5CC9A9, status: hypothesis, text: "0x5CC9A9 push ecx; fstp dword [esp]                ; 値"}
+  - {target: 0x5CC9AD, status: hypothesis, text: "0x5CC9AD push 0xfae"}
+  - {target: 0x5CC9B2, status: hypothesis, text: "0x5CC9B2 mov ecx,edi; call SetFloat                ; SetFloat(this->tile,0xFAE, paneX.id)"}
+  - {target: 0x5CC9B9, status: hypothesis, text: "0x5CC9B9 mov edx,[0xb38fe8]; jmp 0x5cc869          ; tail（user1 0xFAF 設定）"}
+  - {target: 0x5c3110, status: hypothesis, text: "- **paneX の出所 = 各ブロック固有の `0x5c3110(name)` 呼び出し**（`0x5c3440` の戻りではない）。**ブロックごとに固定**。"}
+  - {target: 0x5CC869, status: hypothesis, text: "- 共有 tail `0x5CC869`: `0x5c3110(name)` → `SetFloat(this->tile, 0xFAF=user1, GetFloat(pane,?))` → `jmp 0x5cd9c5`。"}
+  - {target: 0x5CC2A8, status: hypothesis, text: "0x5CC2A8 call 0x5c3110          ; paneN = pane(Main)"}
+  - {target: 0x5CC2AD, status: hypothesis, text: "0x5CC2AD mov ecx,[esi+4]        ; this->tile"}
+  - {target: 0x5CC2B0, status: hypothesis, text: "0x5CC2B0 push 0xfae"}
+  - {target: 0x5CC2B7, status: hypothesis, text: "0x5CC2B7 call GetFloat          ; GetFloat(this->tile,0xFAE)"}
+  - {target: 0x5CC2BC, status: hypothesis, text: "0x5CC2BC fstp qword [esp+0x20]"}
+  - {target: 0x5CC2C0, status: hypothesis, text: "0x5CC2C0 mov ecx,edi; call GetFloat   ; GetFloat(paneN,0xFA8)"}
+  - {target: 0x5CC2C7, status: hypothesis, text: "0x5CC2C7 fcomp qword [esp+0x1c]"}
+  - {target: 0x5CC2CB, status: hypothesis, text: "0x5CC2CB fnstsw ax; test ah,0x44"}
+  - {target: 0x5CC2D0, status: hypothesis, text: "0x5CC2D0 jnp 0x5cca77           ; 一致(=現在ページが Main) → 名前検証(Done)"}
+  - {target: 0x5CC2D6, status: hypothesis, text: "0x5CC2D6 mov eax,[0xb38fe0]     ; ← 不一致なら site2 のセットアップへ落ちる"}
+  - {target: 0x5cca77, status: hypothesis, text: "- site1（Main）だけ commit を持たないのは、**Main の「確定」が名前検証（`0x5cca77`）＝Done 処理**であり、ページ切替 commit ではないため。"}
+  - {target: 0x5C3440, status: hypothesis, text: "## §3 — #3: `0x5C3440` の 4 引数と戻り `[確定(命令)]`"}
+  - {target: 0x2c, status: hypothesis, text: "- prologue: SEH 8 push → `esi=ecx`(this) / `edi=[esp+0x2c]`(arg3) / `ebx=[esp+0x24]`(arg1)。**`ret 0x10`（4 引数）**（`0x5C34C6`）。"}
+  - {target: 0x5C346E, status: hypothesis, text: "0x5C346E push edi; sub esp,8; ... push ebx; call 0x4028d0   ; BSFixedString(arg1)"}
+  - {target: 0x5C3493, status: hypothesis, text: "0x5C3493 mov ecx,esi; call 0x5c3110                          ; pane = pane(arg1)"}
+  - {target: 0x5C349A, status: hypothesis, text: "0x5C349A mov ecx,eax; call 0x589930                          ; tile = 0x589930(pane, arg3)"}
+  - {target: 0x5C34A2, status: hypothesis, text: "0x5C34A2 mov esi,eax; ... free; mov eax,esi; ret 0x10        ; return tile"}
+  - {target: 0x5C3440, status: hypothesis, text: "- **`0x5C3440(this, str1, str2)` = `str1` で pane を引き（`0x5c3110`）、`0x589930` で pane 内の tile を `str2` で検索して返す**（`0x589930` = v602 V-571-2「page の子ツリーから name 完全一致 tile を返す探索関数」）。"}
+  - {target: 0x5CC910, status: hypothesis, text: "- 呼び出し site（`0x5CC910`）は 2 つの BSFixedString（`[0xb38ff0]`=idx23=Random、`[0xb38f80]`=idx9=Face）を積む（4 dword = 4 引数）。"}
+  - {target: 0x5CC92B, status: hypothesis, text: "- → `0x5CC92B` ガード = **`GetFloat(0x5C3440(this,\"Random\",\"Face\") の戻り tile, 0xFA8) == double(クリックid)`**。"}
+  - {target: 0x5c3110, status: hypothesis, text: "site の `paneN`（`0x5c3110` 名）と jnp 先 commit の `paneX`:"}
+  - {target: 0x5cca77, status: hypothesis, text: "| 1 | Main(7) | `0x5cca77` | （名前検証/Done） |"}
+  - {target: 0x5cca09, status: hypothesis, text: "| 2 | Shape(21) | `0x5cca09` | **Face(9)** |"}
+  - {target: 0x5cca09, status: hypothesis, text: "| 3 | Tone(22) | `0x5cca09` | **Face(9)** |"}
+  - {target: 0x5cc9c4, status: hypothesis, text: "| 4-13 | General(Face)(25), Brow, Cheeks(27), Chin, Eyes(11), Forehead, Jaw(30), Brow, Mouth(31), Nose | `0x5cc9c4` | **Shape(21)** |"}
+  - {target: 0x5cc97f, status: hypothesis, text: "| 14-19 | General(Skin)(33), Beard, Eye shades(125), Eyebrows, Mouth(Lips)(37), Nose shades | `0x5cc97f` | **Tone(22)** |"}
+  - {target: 0x5C3440, status: hypothesis, text: "| V-647-1 | `0x5C3440` の str1/str2 が pane 名/tile 名のどちらに割り当たるか（\"Random\"/\"Face\" の役割） | `[部分確定]` |"}
+  - {target: 0xb, status: hypothesis, text: "| V-646-3 | fld 反復の増分定数（0xb..）の用途 | `[未確定]` |"}
+  - {target: 0x5C3440, status: hypothesis, text: "python D:\\re\\u148_1.py   # commit 4 ブロック / site1 / 0x5C3440"}
+  - {target: 0x419b10, status: hypothesis, text: "python D:\\re\\u148_2.py   # sections / tail / 0x419b10 / registry raw"}
+  - {target: 0x5C3440, status: hypothesis, text: "python D:\\re\\u148_5.py   # 0x5C3440 全命令 + 4 引数"}
 
 # v647 — commit の `paneX` は group ごとに固定（遷移は hub/leaf 構造）
 

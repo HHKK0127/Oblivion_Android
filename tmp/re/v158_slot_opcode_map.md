@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x4D82E0, 0xB34D8C, 0x4FBDC0, 0x60d950, 0xB2EB3C, 0x250, 0x4D8270, 0x607B60, 0x190, 0xB3B7D4, 0x160, 0x254
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V158: CC/slot ⇔ opcode 書手の双方向マップ＋残点束 8 件の裁定
 

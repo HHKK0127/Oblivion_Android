@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0xB0613C, 0xA69680, 0xB13970, 0xB13974, 0xB1397A, 0x3E9, 0x147, 0x100, 0x20000, 0x5023D0, 0x519320, 0xB0A678
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v246_port_saveslot_residuals2.md — 移植セーブ経路残点第2束（N-28..N-31 裁定）
 

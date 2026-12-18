@@ -6,6 +6,42 @@ kind: 確定
 targets: 0xB14800, 0xA6DD94, 0xA6DDC8, 0xA6DDE0, 0xA6DE68, 0xB1485F, 0x483D60, 0x627200, 0xA28000, 0xA6DDA8, 0xA6DDB8, 0xA6DDF4
 evidence: 確定, 未確定
 created: 2026-11-03
+split: none
+claims:
+  - {target: 0xA6DD94, status: hypothesis, text: "1. `0xA6DD94` / `0xA6DDC8` / `0xA6DDE0` の指す文字列は **UI ラベルではなく INI キー（GMST 名形式）** である:"}
+  - {target: 0xA6DD94, status: hypothesis, text: "- `0xA6DD94` = `fTreeLODDefault:LOD`"}
+  - {target: 0xA6DDC8, status: hypothesis, text: "- `0xA6DDC8` = `fActorLODDefault:LOD`"}
+  - {target: 0xA6DDE0, status: hypothesis, text: "- `0xA6DDE0` = `fActorLODMin:LOD`"}
+  - {target: 0xB14800, status: hypothesis, text: "2. これらは `.data 0xB14800` の**12 エントリ×8B テーブル**（`{u32 名前 ptr, float}`）の要素で、Tree/Actor/Item/Object の LOD × Default/Min/Max の組。[確定]"}
+  - {target: 0xB09AE8, status: hypothesis, text: "4. **v258 件3 との接続（重要）**: v258 が「video settings ID 9/10 の反転トグル」と裁定したゲート `0xB09AE8`/`0xB09AF0` は、docs RE_EXE_REPORT L2615/L2620 の対応表どおりなら **ID 9 = `_distantlod`（Distant Land ボタン）・ID 10 = `_self_shadows`（Self Shadows ボタン）** であり、**Object Fade（スライダー）は ID 18/19**（L2612）。したがって「`_objectlod` 系ゲート」という表現は緩く、**移植側が ID 9/10 を \"Object Fade\" と命名すると誤り**。ID 9 のゲートが要求級ゲート（`0x483D60`）に接続する意味は「Distant Land 全体 OFF でオブジェクト LOD ロードも停止」と解釈するのが整合的。[確定]（対応表出典: docs L2604-2623 ＋ v258 §件3 の VA 群）"}
+  - {target: 0x627200, status: hypothesis, text: "読み出し: `.rdata`（VA=off-0x627200+0xA28000）C 文字列として cp1252 実読。"}
+  - {target: 0xA6DD94, status: hypothesis, text: "| 0xA6DD94 | `fTreeLODDefault:LOD` | `[LOD] fTreeLODDefault` |"}
+  - {target: 0xA6DDA8, status: hypothesis, text: "| 0xA6DDA8 | `fTreeLODMin:LOD` | 隣接（同一テーブル） |"}
+  - {target: 0xA6DDB8, status: hypothesis, text: "| 0xA6DDB8 | `fTreeLODMax:LOD` | 同上 |"}
+  - {target: 0xA6DDC8, status: hypothesis, text: "| 0xA6DDC8 | `fActorLODDefault:LOD` | 依頼の2点目 |"}
+  - {target: 0xA6DDE0, status: hypothesis, text: "| 0xA6DDE0 | `fActorLODMin:LOD` | 依頼の3点目 |"}
+  - {target: 0xA6DDF4, status: hypothesis, text: "| 0xA6DDF4 | `fActorLODMax:LOD` | 隣接 |"}
+  - {target: 0xA6DE08, status: hypothesis, text: "| 0xA6DE08 | `fItemLODDefault:LOD` | |"}
+  - {target: 0xA6DE1C, status: hypothesis, text: "| 0xA6DE1C | `fItemLODMin:LOD` | |"}
+  - {target: 0xA6DE2C, status: hypothesis, text: "| 0xA6DE2C | `fItemLODMax:LOD` | |"}
+  - {target: 0xA6DE3C, status: hypothesis, text: "| 0xA6DE3C | `fObjectLODDefault:LOD` | Object LOD の INI キー |"}
+  - {target: 0xA6DE54, status: hypothesis, text: "| 0xA6DE54 | `fObjectLODMin:LOD` | |"}
+  - {target: 0xA6DE68, status: hypothesis, text: "| 0xA6DE68 | `fObjectLODMax:LOD` | |"}
+  - {target: 0xB14800, status: hypothesis, text: "## §2 テーブル .data 0xB14800（stride 8）"}
+  - {target: 0xB14800, status: hypothesis, text: "エントリ = `{u32 名前 ptr, u32/float 値}`。12 連続（0xB14800..0xB1485F）。後方 0xB14860 以降は fGamma/iActorShadow シリーズが同型で連なる（同一機構の別群）。"}
+  - {target: 0xB14800, status: hypothesis, text: "| 0xB14800 | fTreeLODDefault:LOD | 0.02 |"}
+  - {target: 0xB14808, status: hypothesis, text: "| 0xB14808 | fTreeLODMin:LOD | 2.0 |"}
+  - {target: 0xB14810, status: hypothesis, text: "| 0xB14810 | fTreeLODMax:LOD | 5.0 |"}
+  - {target: 0xB14818, status: hypothesis, text: "| 0xB14818 | fActorLODDefault:LOD | 2.0 |"}
+  - {target: 0xB14820, status: hypothesis, text: "| 0xB14820 | fActorLODMin:LOD | 15.0 |"}
+  - {target: 0xB14828, status: hypothesis, text: "| 0xB14828 | fActorLODMax:LOD | 2.0 |"}
+  - {target: 0xB14830, status: hypothesis, text: "| 0xB14830 | fItemLODDefault:LOD | 1.0 |"}
+  - {target: 0xB14838, status: hypothesis, text: "| 0xB14838 | fItemLODMin:LOD | 15.0 |"}
+  - {target: 0xB14840, status: hypothesis, text: "| 0xB14840 | fItemLODMax:LOD | 5.0 |"}
+  - {target: 0xB14848, status: hypothesis, text: "| 0xB14848 | fObjectLODDefault:LOD | 1.0 |"}
+  - {target: 0xB14850, status: hypothesis, text: "| 0xB14850 | fObjectLODMin:LOD | 15.0 |"}
+  - {target: 0xB14858, status: hypothesis, text: "| 0xB14858 | fObjectLODMax:LOD | 1.4 |"}
+  - {target: 0xA6DD94, status: hypothesis, text: "- EXE: `.rdata` 文字列 band `0xA6DD94..0xA6DE68`、`.data` テーブル `0xB14800..0xB1485F`"}
 
 # v263_video_settings_labels.md — 依頼2: ビデオ設定 ID 9/10 の UI ラベル文言（serial 259 / V259・低）
 

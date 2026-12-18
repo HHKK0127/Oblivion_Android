@@ -7,6 +7,7 @@ targets: 0x66EAF0, 0x6AB160, 0x42F567, 0x4D40D0, 0x80000000, 0xB25374, 0x0000000
 evidence: 本文参照
 part: b
 created: 2026-10-29
+split: none
 
 # v182a_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
 

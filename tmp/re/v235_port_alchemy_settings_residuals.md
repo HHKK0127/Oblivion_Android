@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x41B9A0, 0x451210, 0xB06704, 0xB33508, 0x416100, 0x416430, 0x417220, 0x41B950, 0x450C20, 0x00A4A07C, 0x00B06704, 0x00B09E28
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v235_port_alchemy_settings_residuals.md — 移植設定・alchemy 残点束（3件）
 

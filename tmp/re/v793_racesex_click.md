@@ -6,6 +6,22 @@ kind: 確定
 targets: 0x5CC200, 0x5C2730, 0x5C30C0, 0x5C91E0, 0x526F00, 0x5CC8A3, 0x5CC8BA, 0x5CCBF4, 0x60CF60, 0xB38F70, 0x170, 0x400000
 evidence: 確定(XML), 部分確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0xC, status: hypothesis, text: "- 目的: RaceSexMenu の `[vtable+0xC]`（slot3）の実体を特定し、扱う id を列挙。`me()` の返り値、`race_sex_menu.xml:314` の `user0` 計算の意味（毎フレーム or UP 1 回、`max 0` の役割）、`user3` の意味を断定する。"}
+  - {target: 0x400000, status: hypothesis, text: "- 手段: objdump 複製 `/tmp/opencode/objdump_text.txt`（VA、ImageBase 0x400000）＋ exe `zword/samples/Oblivion.exe`（.rdata/vtable）。XML = `tools/BSAFileExtractor/extracted/menus/`。`app/` 非接触。"}
+  - {target: 0xC, status: hypothesis, text: "## 1. RaceSexMenu `[vtable+0xC]` の実体と id"}
+  - {target: 0xA6D38C, status: hypothesis, text: "- RaceSexMenu vtable `0xA6D38C`、**slot3（`+0xC`）= `0x5CC200`**（slot4 `+0x10`=`0x60CF60` no-op）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- `0x5CC200` は大きな関数（`0x5CC200`〜`0x5CDA23`、**1762 命令**、末尾 `ret 0x8`）。slot3 は `(this=ecx, id=[ebp+8])` を取る。"}
+  - {target: 0xA, status: hypothesis, text: "| `0xA`(10) | `0x5CC8A3 cmp ebx,0xa` | `0x5CC8AC` → `0x5C2730`・`0x5C30C0` → 共通 `0x5CC8BA` | 選択系の更新（`0x5C2730`=UI 同期 / `0x5C30C0`=`[tile+0x30]` へ `0xFD8`/半径系を書く）。`[部分確定]` |"}
+  - {target: 0x5A, status: hypothesis, text: "| `0x5A`(90) | `0x5CC277 cmp ebx,0x5a` | `0x5CC280`（global tile `0xB38F70` の id を `GetFloat(0xFA8)`） | race/sex 確定系。`0xB38F70` の選択 tile を読み user0(`0xFAE`)と比較。`[部分確定]` |"}
+  - {target: 0x62, status: hypothesis, text: "| `0x62`(98) | `0x5CCBF4 cmp ebx,0x62` | `0x5CCBF9` → `Player vtable+0x170`(=`0x526F00`)・`0x5C91E0` → exit | プレイヤー確定（`0x5C91E0`=commit）。`[部分確定]` |"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "| その他 | — | `0x5CC8BA`（共通フォールスルー） | id 非該当時の汎用更新。`[部分確定]` |"}
+  - {target: 0x0A, status: hypothesis, text: "- **id の全件 = `0x0A`(10) / `0x5A`(90) / `0x62`(98) （＋汎用フォールスルー）**。XML の `<id>` は `2/10/20/90/100/101/102/103/104` だが、**100..104（race/class ボタン）は slot3 で分岐されない**（§3 の XML 式が処理）。`[確定(アドレス)]`"}
+  - {target: 0x57FC80, status: hypothesis, text: "- `clicked` は**押下中=1 / 非押下=0**（v791/v792: `0x57FC80` SetFloat(0xFE1)=1 / `0x57FC92`=0）。→ 押下中は `user0 = user3+1`、離すと `user0 = user3`。`[確定(XML)]`＋`[確定(アドレス)]`"}
+  - {target: 0x5C2790, status: hypothesis, text: "- 走査器は生存: slot3 を `cmp ebx,imm` で走査し **3 本**を検出。同時に slot2/slot5 等（`0x5C2790`/`0x60CF60`）を非該当として観測。vtable 直読で slot3=`0x5CC200` を確認。"}
+  - {target: 0x5C2730, status: hypothesis, text: "- id 10/90/98 各分岐の**詳細効果**（`0x5C2730`/`0x526F00`/`0x5C91E0` の本体は未読。`[部分確定]`）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- ユーザー指示 2026-12-09（v793 キュー先頭）。C++ = objdump 実読（`0x5CC200`/`0x5CC8A3`/`0x5CCBF4`/`0x5C30C0`/`0x5C3110`）＋ exe vtable。XML = `menus/chargen/race_sex_menu.xml`。`app/` 非接触・読み取り専用。"}
 
 # v793 — RaceSexMenu の click id と `me()`
 

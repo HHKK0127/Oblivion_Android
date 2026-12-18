@@ -76,7 +76,7 @@ def main():
         }, "重複 id")
         ok &= run_case(tmp, "neg_kind_invalid", {
             "v906_badkind.md": fm("v906", kind="unknown"),
-        }, "kind が既知 6 値以外")
+        }, "kind が既知")
     print("FRONTMATTER NEGATIVE CONTROLS: %s" % ("ALL PASS" if ok else "FAILED"))
     return 0 if ok else 1
 

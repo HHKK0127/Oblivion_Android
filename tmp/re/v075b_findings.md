@@ -7,6 +7,7 @@ targets: 0x50A050, 0x52F010, 0x1039, 0x52F330, 0x588, 0x113, 0x401F00, 0x446CB0,
 evidence: 本文参照
 part: b
 created: 2026-10-24
+split: none
 
 # V75B 調査 findings — SetStage 頻度の単位突合 / 0x52F010 本体 / 0x50A050 サニティ
 

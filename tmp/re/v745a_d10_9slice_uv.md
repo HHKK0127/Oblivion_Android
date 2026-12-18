@@ -7,6 +7,49 @@ targets: 0x581882, 0x58f092, 0x58f0bb, 0x58f006, 0x58f1ac, 0x58f1c6, 0xFD2, 0x58
 evidence: 確定(XML), 部分確定, 推測, 未確定
 part: a
 created: 2026-12-09
+split: none
+claims:
+  - {target: 3ad04c6e, status: hypothesis, text: "- **最終検証（2026-12-09, HEAD `3ad04c6e`）: 陳腐化なし**。`git log --oneline 806ef22e..HEAD -- app/src/main/cpp/ui/ui_draw_helper.cpp` は**空**（`065f1f4e` 以前/以降とも変更 0 件）。前提行が現行と一致: `kGenericBorder`=`444` / `drawGenericBackground`=`452` / `cleanup`=`336`（`clearUniformLocationCache`）/ 匿名名前空間=`9-35`。※D10 は統一 diff でなく C++ 断片のため `git apply` 対象ではなく、行一致で検証。"}
+  - {target: 0058e870, status: hypothesis, text: "- 本設計の対象関数 `FUN_0058e870`（entry `0x58e870`、行 577926）内。UV 正規化は `0x58f191`〜`0x58f1d6`（行 578637-578658）。`[確定(アドレス)]`"}
+  - {target: 0x58f1ac, status: hypothesis, text: "- 式（`v755` を objdump で再確認。`u0`=`0x58f1ac`、`du`=`0x58f1c6`、`v0`=`0x58f1be`、`dv`=`0x58f1d2`）:"}
+  - {target: 0x58f1a2, status: hypothesis, text: "| u0 | `0x58f1a2`/`0x58f1ac`/`0x58f1b0` | `fld [esp+0x2c]` / `fdivp st(2),st` / `fstp [esp+0x34]` | `cropx / filewidth` |"}
+  - {target: 0x58f1b4, status: hypothesis, text: "| v0 | `0x58f1b4`/`0x58f1be`/`0x58f1c2` | `fld [esp+0x38]` / `fdivp st(2),st` / `fstp [esp+0x38]` | `cropy / fileheight` |"}
+  - {target: 0x58f1c6, status: hypothesis, text: "| du | `0x58f1c6`/`0x58f1ca`/`0x58f1ce` | `fld [esp+0x20]` / `fdivrp st(2),st` / `fstp [esp+0x20]` | `width / filewidth` |"}
+  - {target: 0x58f1d2, status: hypothesis, text: "| dv | `0x58f1d2`/`0x58f1d6` | `fdivr DWORD [esp+0x24]` / `fstp [esp+0x2c]` | `height / fileheight` |"}
+  - {target: 0x58f1da, status: hypothesis, text: "- texcoord 4 組は `0x58f1da`〜`0x58f25a`（行 578659-578696）で `(u0,v0) (u0,v0+dv) (u0+du,v0) (u0+du,v0+dv)` として格納（`fadd st,st(2)` `0x58f205`、`faddp` `0x58f221` 等）。`[確定(アドレス)]`"}
+  - {target: 0xFDA, status: hypothesis, text: "- `cropx`=`0xFDA`（`0x58ee9b` で取得、`[esp+0x2c]`=行 578418）、`cropy`=`0xFD9`（`0x58eeab`、`[esp+0x38]`）、`width`=`0xFCB`（`0x58ee79` 付近、`[esp+0x20]`）、`height`=`0xFCA`（`0x58ee8b`、`[esp+0x24]`）。`[確定(アドレス)]`"}
+  - {target: 0x58f092, status: hypothesis, text: "- **`filewidth` の実行時計算**（`0x58f092`/`0x58f0bb`、行 578556/578568）: `filewidth = texW × (zoom/100) ÷ [esi+0x40]`。`zoom`(0xFD2) 既定は `0x58f018 fld [0xa2fe7c]`=100.0、`[esi+0x40]` は ctor `0x581880`/`0x581882` で `1.0f`。"}
+  - {target: 0x4c, status: hypothesis, text: "- → **既定 `filewidth = texW`**（`texW` は texture vtable `[edx+0x4c]` の int）。`fileheight` も同様（`0x58f0cc`〜`0x58f166`）。`[確定(アドレス)]`"}
+  - {target: 0x58efdf, status: hypothesis, text: "- `0x58efdf`：`tile`(0xFCF) == `-1.0`（`0xa30634`）→ `0x58f181 fld [esp+0x20]` / `fstp [esp+0x18]`（`filewidth := width`）。`[確定(アドレス)]`"}
+  - {target: 0x58f006, status: hypothesis, text: "- `0x58f006`：`zoom < 0` → `0x58f17d` 経由で同着地（`[esp+0x20]`→filewidth）。`[確定(アドレス)]`"}
+  - {target: 0x58eeec, status: hypothesis, text: "- 行列側（`0x58eeec`〜`0x58ef7d`、crop→dest の 12 float）には `fdiv`/`fmul` が 1 命令も無く、crop→dest は pixel 空間（1:1）。UV の crop 正規化（↑）と合わせ、**source px = dest px**（`width == width`）。`[確定(アドレス)]`"}
+  - {target: 0xFCB, status: hypothesis, text: "- `width`(0xFCB)/`height`(0xFCA) は各 `<image>` の宣言値: 辺（top/bottom）は `width=_rounded_width`(=W)・`height=44`、辺（left/right）は `width=44`・`height=_rounded_height`(=H)、隅は 44×44、center は W×H。"}
+  - {target: 0xFD2, status: hypothesis, text: "| 区画 | idx | cropx | cropy | width | height | zoom(0xFD2) | depth(0xFAB) |"}
+  - {target: 0x58EFDF, status: hypothesis, text: "- **`zoom=-1` は center 分岐の条件そのもの** `[確定(XML)]`＋`[確定(アドレス)]`: **Center のみ `<zoom>-1</zoom>`** → 事実 2 の `0x58EFDF`（`tile==-1.0`）/`0x58F006`（`zoom<0`）分岐に入り **`filewidth := width`** → **UV が `0..1`**。他 8 枚（`<zoom>` 未設定＝既定 `100`）は `filewidth=texW` で **crop 副矩形**。XML 実値とコード分岐が一致する（v775）。"}
+  - {target: 0x5c, status: hypothesis, text: "- **depth→y と z は per-image**: 9 枚の `<depth>` は一致しない（**Center=`2`、他 8 枚=`0`**、親 rect も未設定）。depth→y（`-0.008×depth`）は `v788` により**各 `<image>` の自ジオメトリ子ノード**へ書かれる。→ **Center のみ `-0.016` canvas**、他 8 枚は `0`。z(`+0x5c`, 画面縦) も per-tile 累積（`v748`）。**「係数が小さい（sub-pixel）から省略可」とはしない**。Center だけ値が違うのでまとめると差が出る。**D10 は per-image で実装する**。`[確定(XML)]`＋`[部分確定]`"}
+  - {target: 0x40, status: hypothesis, text: "### 6. `filewidth`/`fileheight` の保持設計（`zoom`・`[esi+0x40]` を含む）"}
+  - {target: 0x40, status: hypothesis, text: "- **分母の全項を保持する**: 原作 `filewidth = texW × (zoom/100) ÷ [esi+0x40]` の 3 項（`texW` / `zoom` / `[esi+0x40]`）を port も持つ。素のテクスチャ幅を分母にはしない。"}
+  - {target: 0xFD2, status: hypothesis, text: "- `zoom` = 原作 trait **`0xFD2`**（既定 `100.0`）。port は named constant **`kGenericTextureZoom = 100.0f`** として保持（辺は `<zoom>` 未設定＝既定 100）。"}
+  - {target: 0x40, status: hypothesis, text: "- `[esi+0x40]` = 原作 TileImage ctor フィールド（`0x581882`、既定 `1.0f`）。port は named constant **`kGenericTileScale = 1.0f`** として保持。"}
+  - {target: 0x58EFDF, status: hypothesis, text: "- **center は branch で `0..1`**: 原作 center の `zoom=-1`（`<zoom>-1</zoom>`）は `0x58EFDF`/`0x58F006` の分岐で `filewidth := width` に落ちる（事実 2）。port は center を 4 引数オーバーロード（`0..1`）で描くため同値。`fileScale` は 4 辺にのみ適用する。"}
+  - {target: 0x40, status: hypothesis, text: "| 2 `filewidth`/`fileheight` は実行時計算か | **是**。`filewidth=texW×(zoom/100)÷[esi+0x40]`、既定 `texW`（`0x58f092`/`0x58f0bb`） | `[確定(アドレス)]` |"}
+  - {target: 0x58f1ac, status: hypothesis, text: "| 3 crop 副矩形 UV の式 | `u0=cropx/filewidth`, `du=width/filewidth`（`0x58f1ac`/`0x58f1c6`）, v も同様 | `[確定(アドレス)]` |"}
+  - {target: 0x40, status: hypothesis, text: "// UV denominator, faithful to the original filewidth = texW * (zoom/100) / [esi+0x40]:"}
+  - {target: 0xFD2, status: hypothesis, text: "// zoom is trait 0xFD2 (default 100.0f; edges leave <zoom> unset), and [esi+0x40] is the"}
+  - {target: 0x581882, status: hypothesis, text: "// TileImage ctor field (0x581882, default 1.0f). Kept as named constants so the full"}
+  - {target: 0x40, status: hypothesis, text: "// filewidth/fileheight at draw time (filewidth = texW * zoom/100 / [esi+0x40];"}
+  - {target: 0x58F092, status: hypothesis, text: "// 0x58F092 / 0x58F0BB), and with its defaults (zoom 100, [esi+0x40] 1.0f)"}
+  - {target: 0x58F1AC, status: hypothesis, text: "// 0x58F1AC / 0x58F1C6). Each slice in the port is a pre-split tile, so its own"}
+  - {target: 0x40, status: hypothesis, text: "// original divides by filewidth = texW * (zoom/100) / [esi+0x40] (0x58F092 / 0x58F0BB;"}
+  - {target: 0xFD2, status: hypothesis, text: "// zoom = trait 0xFD2, [esi+0x40] = TileImage ctor field 0x581882); the port keeps those"}
+  - {target: 0xFDA, status: hypothesis, text: "- cropx = trait **`0xFDA`**（cropy = `0xFD9`。`width`=`0xFCB` / `height`=`0xFCA`）。"}
+  - {target: 0xFCB, status: hypothesis, text: "- `width` = trait **`0xFCB`**（=800）、`filewidth` = trait **`0xFE7`**（=`edge_horizontal` の 1024）。`0xFDA`/`0xFD9` は crop offset であり filewidth/fileheight ではない。"}
+  - {target: 0x58EFDF, status: hypothesis, text: "- Center は `<zoom>-1</zoom>`（実値表 §3'）→ 事実 2 の `0x58EFDF`/`0x58F006` 分岐で **`filewidth := width`** → **UV `[0,1]`**（辺の crop 副矩形とは**別分岐**）。`depth=2` → y に `-0.008×2 = -0.016` canvas（辺 8 枚は `0`。v788）。"}
+  - {target: 0xFCF, status: hypothesis, text: "- **`tile`(0xFCF) == -1 の分岐**（事実 2）: `filewidth := width` で UV `0..1` になる経路。`generic_background.xml` は `<tile>` を設定しないため既定値に依存する。既定値と、既定が本分岐を踏むかは未確定（`0..1` を採るなら D10 の前提が崩れる）。`[推測]`"}
+  - {target: 0x58f191, status: hypothesis, text: "- 手順: `drawGenericBackground`（`ui_draw_helper.cpp:437-500`）実読 → `kGenericBorder`/`0..1` を行番号で固定（事実1）。`generic_background.xml` 実読で crop 表（事実3）。objdump `0x58f191`〜`0x58f1d6` を実読して UV 式を再確認（事実2）。`0x58f092`/`0x58f0bb` の filewidth 計算と `0x581882` の `[esi+0x40]=1.0f` を確認。port asset 9 枚の PNG 寸法を実測（事実4）。"}
+  - {target: 0x58f1ac, status: hypothesis, text: "- 主要アドレス: `0x58f1ac`（u0）`0x58f1c6`（du）`0x58f1be`（v0）`0x58f1d2`（dv）`0x58f092`/`0x58f0bb`（filewidth）`0x58eff6`/`0x58f006`（filewidth=width の分岐）`0x58ee9b`/`0x58eeab`/`0x58ee79`/`0x58ee8b`（cropx/cropy/width/height 取得）`0x581880`/`0x581882`（`[esi+0x40]=1.0f`）。"}
+  - {target: 891bbe8b, status: hypothesis, text: "- **実装 commit**: `891bbe8b`（初版）。"}
+  - {target: 0x40, status: hypothesis, text: "- **条件 3（`kGenericTileScale` = `[esi+0x40]` の妥当性）**: `[esi+0x40]` は TileImage ctor フィールド（`0x581882`、既定 `1.0f`、`v745` 事実 2）。`generic_background.xml` は `_tile_size=1`（別物＝border 反復長）以外にスケール設定を持たず、`[esi+0x40]` を上書きしない。→ `drawGenericBackground` の全 caller は `generic_background` スライスを使うため、**定数 `1.0f` で現行全 caller に一致**。将来 `[esi+0x40]` を変える caller が出たら引数化が要る（`[部分確定]`）。"}
 
 # v745 D10 — 9-slice (generic_background) crop 副矩形 UV パッチ設計
 

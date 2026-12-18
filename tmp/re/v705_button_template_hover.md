@@ -6,6 +6,8 @@ kind: 確定
 targets: none
 evidence: 確定(XML), 部分確定, 未確定
 created: 2026-12-07
+split: none
+claims: []
 
 # v705 — button 系テンプレの hover 機構の全列挙（#234 ③ / #225）
 

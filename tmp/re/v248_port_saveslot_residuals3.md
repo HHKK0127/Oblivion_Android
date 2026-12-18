@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0xA69680, 0xB13970, 0x700E56, 0x401F00, 0xB00E56, 0x400000, 0x982D85, 0xA28160, 0xA69688, 0xB00E62, 0x03BD, 0x03C6
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v248_port_saveslot_residuals3.md — 移植セーブ経路残点第3束（N-32..N-36 裁定）
 

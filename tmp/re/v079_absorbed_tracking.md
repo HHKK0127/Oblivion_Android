@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x00500820, 0x00501a60, 0x005087a0, 0x00500770, 0x0050d8c0, 0x005022D0, 0x00502370, 0x005062B0, 0x005062D0, 0x005007d0, 0x00500890, 0x005013E0
 evidence: 本文参照
 created: 2026-10-25
+split: none
 
 # V79: `absorbed_suspect`（cc前置≥2 / 319件）の V70 デコンパイル追跡
 

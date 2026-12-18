@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 未確定
 created: 2026-12-08
+split: none
 
 # v751 — chargen タブ行タップのページ遷移と `onTouchDown` の実行順（#225）
 

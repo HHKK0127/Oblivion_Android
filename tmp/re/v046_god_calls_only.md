@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V46: God Nodes の `calls` 辺のみ度数再計算と型ノード汚染ポリシー
 

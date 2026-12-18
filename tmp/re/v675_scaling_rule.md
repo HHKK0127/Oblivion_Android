@@ -6,6 +6,112 @@ kind: 確定
 targets: 0xB06C4C, 0xB06C50, 0xa2faa0, 0xfca, 0xfcb, 0x57d7a0, 0x58F4F4, 0x57E9BC, 0x960, 0xa688a0, 0xa688a8, 0xa68d70
 evidence: 確定(命令), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x960, status: hypothesis, text: "対象: 1280x960 キャンバスから実画面（render surface）への変換。倍率の式・丸め・端数・非 4:3 画面の扱い。"}
+  - {target: 0x400000, status: hypothesis, text: "実行ファイルは `D:\\re\\Oblivion.exe`（`/mnt/d/re/Oblivion.exe`、7.5M、PE32 imagebase `0x400000`）。"}
+  - {target: 0x628000, status: hypothesis, text: "`.rdata` RVA `0x628000` / rawptr `0x627200`、`.data` RVA `0x603000`（→ `0xb02000`）… 正確な値は下記の raw バイトで示す。"}
+  - {target: 00a688a8, status: hypothesis, text: "| `_DAT_00a688a8` | `0x00a688a8` | `00 00 a0 44` | f32 | **1280.0** | ルート width の既定（縦長時） |"}
+  - {target: 00a688a0, status: hypothesis, text: "| `_DAT_00a688a0` | `0x00a688a0` | `00 00 00 00 00 00 94 40` | f64 | **1280.0** | 縦長時 height=`(H/W)*1280` |"}
+  - {target: 00a68d78, status: hypothesis, text: "| `_DAT_00a68d78` | `0x00a68d78` | `00 00 70 44` | f32 | **960.0** | ルート height の既定（横長時） |"}
+  - {target: 00a68d70, status: hypothesis, text: "| `_DAT_00a68d70` | `0x00a68d70` | `00 00 00 00 00 00 8e 40` | f64 | **960.0** | 横長時 width=`(W/H)*960` |"}
+  - {target: 00a31c70, status: hypothesis, text: "| `_DAT_00a31c70` | `0x00a31c70` | `00 00 00 00 00 00 e8 3f` | f64 | **0.75** | 4:3 判定（`H/W` と比較） |"}
+  - {target: 00a2faa0, status: hypothesis, text: "| `_DAT_00a2faa0` | `0x00a2faa0` | `00 00 00 00 00 00 e0 3f` | f64 | **0.5** | 中央寄せ係数 |"}
+  - {target: 00a6b808, status: hypothesis, text: "| `_DAT_00a6b808` | `0x00a6b808` | `00 00 00 00 00 c0 6a 40` | f64 | **214.0** | ワイド画面の x 補正（Credits/Save 等） |"}
+  - {target: 00a6cba0, status: hypothesis, text: "| `_DAT_00a6cba0` | `0x00a6cba0` | `00 00 00 00 00 00 64 40` | f64 | **160.0** | ワイド補正の高さ（SaveLoad） |"}
+  - {target: 00b06c4c, status: hypothesis, text: "| `DAT_00b06c4c` | `0x00b06c4c` | `80 02 00 00` | i32 | 起動時 640 | **実行時＝描画バッファ幅 `W`** |"}
+  - {target: 00b06c50, status: hypothesis, text: "| `DAT_00b06c50` | `0x00b06c50` | `e0 01 00 00` | i32 | 起動時 480 | **実行時＝描画バッファ高 `H`** |"}
+  - {target: 0xB06C4C, status: hypothesis, text: "- `0xB06C4C`/`0xB06C50` は静的初期値 640/480（v607 と同じ）。実行時は `FUN_00498340`（`0x4983FA`）が"}
+  - {target: 0xB350CC, status: hypothesis, text: "描画バッファ `0xB350CC`/`0xB350D0` から上書きする（`docs/Oblivion_decompiled.c:121945-946`）。＝**DPI ではなく surface 画素**。"}
+  - {target: 00582160, status: hypothesis, text: "`FUN_00582160` が返す「スクリーンルート」（`0x138e screen()` の実体、`DAT_00b3a6e0`）を"}
+  - {target: 00581cc0, status: hypothesis, text: "`FUN_00581cc0`（`0x581cc0`、名前 \"InterfaceManager: Menus Root\"）が初期化する。"}
+  - {target: 0xfcb, status: hypothesis, text: "この関数でルートの **width trait（`0xfcb`）と height trait（`0xfca`）** が次で決まる（逆アセンブル原文）:"}
+  - {target: 0x581d9f, status: hypothesis, text: "0x581d9f: db054c6cb000   fild dword ptr [0xb06c4c]   ; W"}
+  - {target: 0x581da9, status: hypothesis, text: "0x581da9: db05506cb000   fild dword ptr [0xb06c50]   ; H"}
+  - {target: 0x581dc6, status: hypothesis, text: "0x581dc6: dc0d708da600   fmul qword ptr [0xa68d70]   ; * 960.0"}
+  - {target: 0x581dd2, status: hypothesis, text: "0x581dd2: d905a888a600   fld  dword ptr [0xa688a8]   ; 1280.0（既定）"}
+  - {target: 0x581e18, status: hypothesis, text: "0x581e18: dc0da088a600   fmul qword ptr [0xa688a0]   ; * 1280.0"}
+  - {target: 0x581e24, status: hypothesis, text: "0x581e24: d905788da600   fld  dword ptr [0xa68d78]   ; 960.0（既定）"}
+  - {target: 0xfcb, status: hypothesis, text: "// width (0xfcb)"}
+  - {target: 0058ceb0, status: hypothesis, text: "FUN_0058ceb0(0xfcb, fVar3);"}
+  - {target: 0xfca, status: hypothesis, text: "// height (0xfca)"}
+  - {target: 0058ceb0, status: hypothesis, text: "FUN_0058ceb0(0xfca, fVar3);"}
+  - {target: 0x57d7c8, status: hypothesis, text: "（`docs/Oblivion_decompiled.c:285311-285333`。逆アセンブル `0x57d7c8 fmul qword [0xa68d70]` /"}
+  - {target: 0x57d7de, status: hypothesis, text: "`0x57d7de fld dword [0xa688a8]`、`0x57d818 fmul qword [0xa688a0]` / `0x57d82e fld dword [0xa68d78]`。）"}
+  - {target: 0x57e853, status: hypothesis, text: "逆アセンブルに `0x57e853 fidiv dword ptr [0xb06c4c]`（仮想幅 ÷ 実幅）がある。"}
+  - {target: 0x960, status: hypothesis, text: "`layoutScale = min(sw/1280, sh/960)`、`canvasOriginX/Y = (screen − 1280x960·s)/2`、`panelOrigin = canvasOrigin + 100/195·s`。"}
+  - {target: 0x960, status: hypothesis, text: "1280x960: scale=1.00000 virtual=(1280.0000,960.0000)"}
+  - {target: 0x480, status: hypothesis, text: "960x480: scale=0.50000 virtual=(1920.0000,960.0000)"}
+  - {target: 0x1080, status: hypothesis, text: "1920x1080: scale=1.12500 virtual=(1706.6667,960.0000)"}
+  - {target: 0x421, status: hypothesis, text: "960x421: scale=0.43854 virtual=(2189.0736,960.0000)"}
+  - {target: 00411160, status: hypothesis, text: "`FUN_00411160`（`0x411160`）等は `_DAT_00a31c70` を使う別系統（3D カメラ aspect）で、UI とは別レイヤ。判定: [未確定]。"}
+  - {target: 0x627200, status: hypothesis, text: "- 定数: `D:\\re\\Oblivion.exe` の PE セクションを自前 python で写像し raw バイト読取（`.rdata` rawptr `0x627200`、`.data` rawptr `0x700c00`）。"}
+  - {target: 0x581cc0, status: hypothesis, text: "`0x581cc0`（`FUN_00581cc0`）、`0x57d7a0`（`FUN_0057d7a0/f0`）、`0x57e7c0`（`FUN_0057e7c0`）。"}
+  - {target: 0xB06C4C, status: hypothesis, text: "- ソース: `docs/Oblivion_decompiled.c`（`288576-288585` ルート trait、`286159` マウス変換、`285311-285333` 仮想寸法、`121945-946` 描画バッファ→`0xB06C4C/50`）。"}
+  - {target: 0xB06C4C, status: hypothesis, text: "- 先行: `v607_u_handoffA_movie_fit_geometry_ruling.md`（movie fit の scale/offset、`0xB06C4C/50`=640/480 初期値）、"}
+  - {target: 0xb06c4c, status: hypothesis, text: "`0xb06c4c`(W) / `0xb06c50`(H) を読む命令は 2 つだけで、いずれも **width(`0xfcb`)/height(`0xfca`) trait の値**になる（x オフセットには使われない）:"}
+  - {target: 0x581d9f, status: hypothesis, text: "0x581d9f: db054c6cb000   fild dword ptr [0xb06c4c]   ; W"}
+  - {target: 0x581da9, status: hypothesis, text: "0x581da9: db05506cb000   fild dword ptr [0xb06c50]   ; H"}
+  - {target: 0x581dc6, status: hypothesis, text: "0x581dc6: dc0d708da600   fmul qword ptr [0xa68d70]   ; * 960.0 (横長)"}
+  - {target: 0x581dd2, status: hypothesis, text: "0x581dd2: d905a888a600   fld  dword ptr [0xa688a8]   ; 1280.0 (既定)"}
+  - {target: 0x581de7, status: hypothesis, text: "0x581de7: push 0xfcb                                 ; width trait"}
+  - {target: 0x581e18, status: hypothesis, text: "0x581e18: dc0da088a600   fmul qword ptr [0xa688a0]   ; * 1280.0 (縦長)"}
+  - {target: 0x581e24, status: hypothesis, text: "0x581e24: d905788da600   fld  dword ptr [0xa68d78]   ; 960.0 (既定)"}
+  - {target: 0x581e39, status: hypothesis, text: "0x581e39: push 0xfca                                 ; height trait"}
+  - {target: 0x581de7, status: hypothesis, text: "この関数に **`0x581de7`(width) / `0x581e39`(height) 以外に座標を設定する trait push は無い**。"}
+  - {target: 0xfad, status: hypothesis, text: "メニュー要素の x/y trait（`0xfad`=**x** / `0xfac`=**y** / `0xfab`=depth）を NiNode の translation"}
+  - {target: 0x54, status: hypothesis, text: "`+0x54`(x) / `+0x58`(z) / `+0x5c`(y) へ書く関数が `FUN_0058e870`。"}
+  - {target: 00582160, status: hypothesis, text: "**親が Menus Root（`FUN_00582160` の `+0x68`）のときだけ**、x から `virtualW*0.5`、y から `virtualH*0.5` を引く:"}
+  - {target: 0x58F4D7, status: hypothesis, text: "0x58F4D7: call 0x582160                              ; screen() ルート取得"}
+  - {target: 0x58F4E2, status: hypothesis, text: "0x58F4E2: mov ecx,[esi+0x10] / cmp ecx,[eax+0x68]     ; 要素の親 == Menus Root ?"}
+  - {target: 0x58F4E5, status: hypothesis, text: "0x58F4E5: jne 0x58f522"}
+  - {target: 0x58F4E7, status: hypothesis, text: "0x58F4E7: fld dword ptr [esp+0x3c]                    ; x (trait 0xfad)"}
+  - {target: 0x58F4EF, status: hypothesis, text: "0x58F4EF: call 0x57d7a0                               ; virtualW"}
+  - {target: 0x58F4F4, status: hypothesis, text: "0x58F4F4: fmul qword ptr [0xa2faa0]                   ; virtualW * 0.5"}
+  - {target: 0x58F4FA, status: hypothesis, text: "0x58F4FA: fsubr qword ptr [esp+0x4c]                  ; x := x − virtualW*0.5"}
+  - {target: 0x58F4FE, status: hypothesis, text: "0x58F4FE: fstp dword ptr [esp+0x3c]"}
+  - {target: 0x58F502, status: hypothesis, text: "0x58F502: call 0x57d7f0                               ; virtualH"}
+  - {target: 0x58F507, status: hypothesis, text: "0x58F507: fadd dword ptr [esp+0x44]                   ; virtualH + y"}
+  - {target: 0x58F50F, status: hypothesis, text: "0x58F50F: call 0x57d7f0"}
+  - {target: 0x58F514, status: hypothesis, text: "0x58F514: fmul qword ptr [0xa2faa0]                   ; virtualH * 0.5"}
+  - {target: 0x58F51A, status: hypothesis, text: "0x58F51A: fsubr qword ptr [esp+0x4c]                  ; y := (virtualH+y) − virtualH*0.5"}
+  - {target: 0x58F51E, status: hypothesis, text: "0x58F51E: fstp dword ptr [esp+0x44]"}
+  - {target: 0x58F522, status: hypothesis, text: "0x58F522: mov eax,[esi+0x24]"}
+  - {target: 0x58F52D, status: hypothesis, text: "0x58F52D: add eax, 0x54"}
+  - {target: 0x58F530, status: hypothesis, text: "0x58F530: mov dword ptr [eax], edx                    ; node.x = x"}
+  - {target: 0x58F539, status: hypothesis, text: "0x58F539: mov dword ptr [eax+8], edx                  ; node.y = y"}
+  - {target: 0xA6A220, status: hypothesis, text: "trait 名は EXE 内文字列で確認: `0xA6A220:s=\"x\"` / `0xA6A21C:s=\"y\"` / `0xA6A214:s=\"zoom\"`（`v675b_names_out.txt`）。"}
+  - {target: 0x57E84E, status: hypothesis, text: "0x57E84E: call 0x57d7a0                          ; virtualW"}
+  - {target: 0x57E853, status: hypothesis, text: "0x57E853: fidiv dword ptr [0xb06c4c]            ; virtualW / W"}
+  - {target: 0x57E859, status: hypothesis, text: "0x57E859: fimul dword ptr [esp+8]               ; × マウス x"}
+  - {target: 0x57E85D, status: hypothesis, text: "0x57E85D: fadd dword ptr [esp+0x2c]             ; + 直前 ui x"}
+  - {target: 0x57E992, status: hypothesis, text: "0x57E992: fild dword ptr [0xb06c4c]             ; W"}
+  - {target: 0x57E9A4, status: hypothesis, text: "0x57E9A4: call 0x57d7a0                          ; virtualW"}
+  - {target: 0x57E9A9, status: hypothesis, text: "0x57E9A9: fdivr qword ptr [esp+0x20]            ; s = W / virtualW"}
+  - {target: 0x57E9B5, status: hypothesis, text: "0x57E9B5: fmul dword ptr [esi+0x20]             ; s * node.x"}
+  - {target: 0x57E9BC, status: hypothesis, text: "0x57E9BC: fmul qword ptr [0xa2faa0]             ; W * 0.5"}
+  - {target: 0x57E9C2, status: hypothesis, text: "0x57E9C2: faddp st(1)                            ; device_x = s*node.x + W*0.5"}
+  - {target: 0x57E9D5, status: hypothesis, text: "; y は 0x57E9D5 fild [0xb06c50] … 0x57EA03 fstp [esi+0x34]"}
+  - {target: 0xa2faa0, status: hypothesis, text: "`0xa2faa0` = f64 **0.5**。ui の可動域は `FUN_0057e330`=**+virtualW*0.5** / `FUN_0057e2d0`=**−virtualW*0.5**、"}
+  - {target: 0x410544, status: hypothesis, text: "0x410544: fild dword ptr [0xb06c4c]   ; W"}
+  - {target: 0x41054C, status: hypothesis, text: "0x41054C: fild dword ptr [eax]        ; contentW (bik 幅)"}
+  - {target: 0x410556, status: hypothesis, text: "0x410556: fmul st(4)                  ; contentW * scale"}
+  - {target: 0x410558, status: hypothesis, text: "0x410558: fsubp st(1)                 ; W − contentW*scale"}
+  - {target: 0x41055A, status: hypothesis, text: "0x41055A: fmul st(2)                  ; × 0.5"}
+  - {target: 0x410654, status: hypothesis, text: "0x410654: fild dword ptr [0xb06c4c]"}
+  - {target: 0x41065C, status: hypothesis, text: "0x41065C: fild dword ptr [eax]"}
+  - {target: 0x410668, status: hypothesis, text: "0x410668: fmulp st(2)"}
+  - {target: 0x410673, status: hypothesis, text: "0x410673: fsubrp st(1)"}
+  - {target: 0x410675, status: hypothesis, text: "0x410675: fmul qword ptr [0xa2faa0]   ; × 0.5"}
+  - {target: 0x54, status: hypothesis, text: "ワイド画面で x(`+0x54`) を動かすのは `_DAT_00a6b808`=**214.0**（v675 (a)）の加減算で、"}
+  - {target: 0x307961, status: hypothesis, text: "**Credits スクロール**（`0x307961`: `+0x54 = +0x54 + 214.0`）と **SaveLoad**（`0x322299`: `−214.0`）の 2 箇所のみ。"}
+  - {target: 0x58F4F4, status: hypothesis, text: "| 1280×960 | 1.000000 | 1280.0000 | 100.0000 | 100.0000 | **0.0000** | 0x58F4F4 で −640 / 0x57E9BC で +640 |"}
+  - {target: 0x58F4F4, status: hypothesis, text: "| 960×480 | 0.500000 | 1920.0000 | 50.0000 | 210.0000 | **160.0000** | 0x58F4F4 で −960 / 0x57E9BC で +480 |"}
+  - {target: 0x58F4F4, status: hypothesis, text: "- **960×480 で原版 x=50** = `100·(960/1920)`。命令レベルでは `node.x = 100 − 1920/2 = −860`（0x58F4F4）、"}
+  - {target: 0x57E9C2, status: hypothesis, text: "`device = 480 + 0.5·(−860) = 50`（0x57E9C2）。port=210 はこれに `(960 − 1280·0.5)/2 = 160` を加えた値。"}
+  - {target: 0057e7c0, status: hypothesis, text: "- 逆アセンブル: capstone 5.0.7（`uv run --with capstone python`）で `FUN_0057e7c0`(0x57e7c0)、"}
+  - {target: 0058e870, status: hypothesis, text: "`FUN_0058e870` の centre 部(0x58f490–0x58f540)、`FUN_004104c0`(0x4104c0)、`FUN_004105f0`(0x4105f0)。"}
+  - {target: 0xA6A220, status: hypothesis, text: "- trait 名: `v675b_names.py` → `/mnt/d/re/v675b_names_out.txt`（`0xA6A220`=\"x\"、`0xA6A21C`=\"y\"）。"}
 
 # v675 — キャンバス→端末のスケーリング規則（letterbox / stretch）
 

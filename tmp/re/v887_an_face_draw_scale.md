@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x128, 0x573f10, 0x3928, 0x576a30, 0x9828c0, 0x577120, 0x850, 0x575ba6, 0x576C79, 0x576F30, 0x577840, 0xb3a6bc
 evidence: 本文参照
 created: 2026-12-13
+split: none
 
 # v887 AN — inline `<font face=N>` の寸法・送り（read-only RE）
 

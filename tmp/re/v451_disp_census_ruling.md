@@ -6,6 +6,30 @@ kind: 裁定
 targets: 0x284, 0x288, 0x523F40, 0x104, 0x160, 0x437F16, 0x437FF6, 0x4676B0, 0x468590, 0x469E90, 0x46E4F0, 0x46F020
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0x1C, status: hypothesis, text: "# v451 — `[reg+0x1C]` 形式別 census 完了・AV special path・sub-call identity の裁定（V-451-1..3 完遂・旧残点群移行第5弾）"}
+  - {target: 0x1C, status: hypothesis, text: "- 依頼経緯: **V-451-1..3（v450 の残点）** — 1=`Player[+0x1C]` reg-src/pointer 経由書手と `+0x32 s16` の語／2=`FUN_005E2210`（Player AV special path 実体）と `DAT_00b33b00`（LoadGame context）identity／3=`0x523F40` の各 sub-call identity 一覧を消化。"}
+  - {target: 0x1C, status: hypothesis, text: "| **V-451-1: `[reg+0x1C]` 形式別 census** | **[確定]（形式完了）＋[未確定]（書手特定）** | **(i) disp32（imm/reg/lea）＝0 hits（v450/v451a）**／**(ii) disp8 dword store（`89 4X/4C.. 1C`＋SIB 8形式）＝239件（no-SIB）＋SIB 追加で合計1602件 [確定]**／**(iii) disp8 byte store（`88/C6`）＝32件**／**(iv) disp8 lea（`8D 4X 1C`）＝42件** → **`+0x1C` は全 .text で頻出 field（313〜1602件規模）＝多数 class が持つ ptr field [確定]**。**class 選別（owning fn の vtable RTTI が record/actor class 系）＝2件のみ: `FUN_00437F00`（`.?AVQueuedCharacter@@`）／`FUN_00437FE0`（`.?AVQueuedCreature@@`）[確定（この手法）]** → **`Player[+0x1C]` の書手 fn は特定未達 [未確定]＝残点**（vtable store が window 外の可能性／SIB base+index 書手／sub-object 経由の3候補） |"}
+  - {target: 0x32, status: hypothesis, text: "| **V-451-1: `+0x32 s16` の書手 census** | **[確定]（否定側）＋[未確定]（語）** | **`mov word [reg+0x32], imm16`（`66 C7 4X 32`）＝全 .text 1件のみ（`FUN_006D5B20`）[確定]** → **imm 書手はほぼ無し＝reg-src が主 [確定]**。`+0x32` の語義（level bonus 供給元のフィールド）は別アプローチが要 [未確定] |"}
+  - {target: 005E2210, status: hypothesis, text: "| **V-451-2: `FUN_005E2210`（Player AV special path 実体）** | **[確定(decompiled)]** | L347307: **`void __thiscall FUN_005e2210(int *self, int index, float *out0, float *out1)`: `*out0=0.0; *out1=1.0` → `switch(index)`: `case 8: virtual[self]+0x284(5) → virtual+0x284(0,…) → FUN_00548020(…) → *out0=(float)int`（Health 系 float 取得）／`case 9: virtual+0x288(0x28)` 続行 [確定]** → **AV index 8..11 を Player の virtual call 連鎖（`+0x284/+0x288`）で float 値化する fn [確定]**（v450 の `FUN_005EAD00` 内 Player 分岐の実体） |"}
+  - {target: 00b33b00, status: hypothesis, text: "| **V-451-2: `DAT_00b33b00` identity** | **[推定高]** | **docs mentions 1018件 [確定]**: `[+0x14]`（ptr・short 群も読む）／`[+0x18]`（flags u32・**bit15/bit31 mask 操作** `&0xffffdfff`/`&0xffff7fff`）／`[+0x80]/[+0x84]`（ptr 群）→ **大型 file/load コンテキスト（`FUN_00467CA0`＝LoadGame 内でも `[+0x14]` を読む＝同物）[推定高]** |"}
+  - {target: 0x523F40, status: hypothesis, text: "| **V-451-3: `0x523F40` sub-call identity 一覧** | **[確定]（signature）** | **6件とも annotation 実在**: **`FUN_0046F020`（L88345）`void __thiscall(int, int*)`／`FUN_00469E90`（L83673）`void __thiscall(int, undefined4)`／`FUN_00468590`（L82050）`void(void)`／`FUN_0046E4F0`（L87849）`void __thiscall(int, int*)`／`FUN_004676B0`（L81252）`void __thiscall(int, int*)`／`FUN_0046FC10`（L88964）`void __thiscall(int, int*)` [確定(decompiled signature)]** → **sub-obj 単位の reset/load fn 群（`int*`＝stream/param 引数）**。各 subobject の正式名（`+0xC4/+0x44/+0x68/+0xE4/+0x24/+0x54` の対応）は**本裁定で未同定＝残点**（`+0x24`＝TESActorBaseData のみ v448/450 確定） |"}
+  - {target: 0x1c, status: hypothesis, text: "disp32: mov dword [reg+0x1c], imm = 0 / ,reg = 0 / lea = 0"}
+  - {target: 0x160, status: hypothesis, text: "for each of 1602 hits: owning fn -> vtable store in first 0x160 -> RTTI"}
+  - {target: 0x437F16, status: hypothesis, text: "writer @0x437F16 owning FUN_00437f00 vt 0xA36DDC .?AVQueuedCharacter@@"}
+  - {target: 0x437FF6, status: hypothesis, text: "writer @0x437FF6 owning FUN_00437fe0 vt 0xA36E1C .?AVQueuedCreature@@"}
+  - {target: 0x32, status: hypothesis, text: "mov word [reg+0x32], imm16 census: 1 hit (FUN_006d5b20)"}
+  - {target: 0x284, status: hypothesis, text: "switch(param_2) { case 8: v+0x284(5); v+0x284(0,..); FUN_00548020; *p3=(float);"}
+  - {target: 0x288, status: hypothesis, text: "case 9: v+0x288(0x28); ... }"}
+  - {target: 00b33b00, status: hypothesis, text: "DAT_00b33b00 docs 1018 hits: +0x14 ptr / +0x18 flags(bit15,bit31 masks) / +0x80,+0x84 ptrs"}
+  - {target: 0x46F020, status: hypothesis, text: "0x46F020 L88345 void __thiscall(int, int*)   0x469E90 L83673 void __thiscall(int, undefined4)"}
+  - {target: 0x468590, status: hypothesis, text: "0x468590 L82050 void(void)                   0x46E4F0 L87849 void __thiscall(int, int*)"}
+  - {target: 0x4676B0, status: hypothesis, text: "0x4676B0 L81252 void __thiscall(int, int*)    0x46FC10 L88964 void __thiscall(int, int*)"}
+  - {target: 0x1C, status: hypothesis, text: "1. 【低】**`Player[+0x1C]` 書手の別ルート** — (i) vtable store が fn window 外の **大きな ctor の linear decode 走査**、(ii) **SIB base+index 形式（`[reg+reg+disp8]`）census**、(iii) **`Player[+0x1C]` の読手側（`mov reg,[Player+0x1c]`）から逆引き**。＋ `+0x32 s16` の語（reg-src 書手の context decode）。"}
+  - {target: 0x523F40, status: hypothesis, text: "3. 【低】**`0x523F40` の各 subobject（`+0xC4/+0x44/+0x68/+0xE4/+0x54`）の正式名**（RTTI/field 検査）＋ `flag bit3`/`[+0x104]` の意味。"}
+  - {target: 0x1C, status: hypothesis, text: "- 妥当性チェック: ①disp32=0⇔disp8=1602（`+0x1C < 0x80` は disp8 常時可用＝encoding 論理）— ②`case 8..11`⇔`FUN_005EAD00` の `index-8<4`（v450）— ③`+0x284/+0x288` virtual⇔`DAT_00b333C4` 側の `+0x284` docs 呼出（v447/v448）と整合 — ④sub-call 6件 signature⇔`int*` stream 引数（LoadGame 文脈）— **四方向矛盾なし**。"}
+  - {target: 0x284, status: hypothesis, text: "5. **既知の virtual slot（`+0x284/+0x288`）は docs mentions と machine 呼出の2系統で整合確認**（v447 の Player virtual 群と接続）。"}
 
 # v451 — `[reg+0x1C]` 形式別 census 完了・AV special path・sub-call identity の裁定（V-451-1..3 完遂・旧残点群移行第5弾）
 

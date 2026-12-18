@@ -6,6 +6,49 @@ kind: 裁定
 targets: 0x5C9650, 0x5CC8BA, 0xFB3, 0x5C2710, 0x5CC816, 0xFAE, 0x419A70, 0x5C6860, 0x5C93F0, 0x5CA010, 0xA379B4, 0xB38F70
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-11-21
+split: none
+claims:
+  - {target: 0x5CA010, status: hypothesis, text: "## 1. 依頼 A — `0x5CA010` の 139 要素「ページ別 行表」 [確定(命令)]"}
+  - {target: 0x5CA010, status: hypothesis, text: "`0x5CA010`..`0x5CBC00` を capstone で線形 decode し、**generator 5 関数の E8 呼出 139 件**（Pane `0x5C4340`／Button `0x5C4480`／Toggle `0x5C4630`／Text `0x5C4800`／Slider `0x5C93F0`）を生成順に列挙。各行の**ラベル＝呼出直前の `mov reg,[0xB38Fxx]`（登録バンドの GMST グローバル）**、**index＝直前 `call 0x419B10` の手前 `mov [esp+0x4C],N`**。ページ境界＝Pane 呼出の直後 `mov [esi+0x40/0x44/…],eax`。"}
+  - {target: 0x5C4F3C, status: hypothesis, text: "`AddPane` の a4 引数を読むと **Main のみ明示 `0`（`push 0`）、他 20 ページは `-1`（`push edi`, edi=-1）→ counter++ 採番**。counter は ctor `0x5C4F3C` で `200` にリセット。**子要素は Button/Toggle/Text が +1、Slider が +2 消費**。"}
+  - {target: 0x9F6000, status: hypothesis, text: "## 2. 依頼 B — 静的登録バンド `0x9F6000..0x9F8000` の全リスト [確定(命令)]"}
+  - {target: 0x419A70, status: hypothesis, text: "登録は **`push <value文字列>; push <name文字列>; mov ecx,<.data グローバル>; call 0x419A70`** の形（`0x419A70`＝登録関数）。**第2引数（先に push される方）＝ GMST 名（`s…`/`i…`/`f…`）**、**第1引数＝ 表示実値**。`sCheekboneslow` 等は **GMST キー名**で、画面に出るのは**実値側**（\"Cheekbones low/high\"）。バンド内の登録は **218 件**（`call 0x419A70` 全数）。"}
+  - {target: 0x7e7e7e, status: hypothesis, text: "`sHairColor0..15` / `iHairColor00..15` は **Hair ページの髪色 16 段**。`iHairColorNN` の**実値は RGB パック整数**（例 `iHairColor00`→ `0x7e7e7e`、`iHairColor01`→`0x373739`、…`iHairColor15`→`0x52667c`）。`sHairColorNN` は**名前**（実値＝同名、ラベル用）。→ **スライダーラベル（`sCheekboneslow` 等）とは別系統**（前者は髪色 16 の選択肢、後者は顔モーフ軸）。"}
+  - {target: 0x3C, status: hypothesis, text: "### 3.1 `[RaceSexMenu+0x3C]` が Done/Back フラグ [確定(命令)]"}
+  - {target: 0x5C4E40, status: hypothesis, text: "- ctor `0x5C4E40`: `0x5C4EA2 mov [esi+0x3C], ebx(=0)`＝初期 0。"}
+  - {target: 0x5C2700, status: hypothesis, text: "- **setter `0x5C2700` 系（`0x5C2710` 内）**: `if (id==0x5A) [ecx+0x3C] = value`（id=90=Done の値スロット）。同型: `id==2 → [+0x2C]`／`id==0x14 → [+0x34]`／`id==0x15 → [+0x38]`／`id==0xA → [+0x30]`。"}
+  - {target: 0xFB3, status: hypothesis, text: "- **Done ボタン tile の user5（`0xFB3`）への書込は 2 箇所**:"}
+  - {target: 0x5CC816, status: hypothesis, text: "1. `0x5CC816`（Done 連鎖フォールスルー）: `SetFloat(doneTile, 0xFB3, [esi+0x3C])`（そのまま）"}
+  - {target: 0x5C9650, status: hypothesis, text: "2. `0x5C9650`（ページ遷移 act・`0x5C96B3`）: **`SetFloat(doneTile, 0xFB3, 2.0)`**（`fld [0xA379B4]=2.0` を push 値に上書き）"}
+  - {target: 0xA379B4, status: hypothesis, text: "- `0xA379B4` 実測＝**`2.0f`**。"}
+  - {target: 0x5C9650, status: hypothesis, text: "- **サブページへ遷移した直後は Done が Back 表示**（`0x5C9650` が `user5=2.0` を書く＝XML の \"2=true for Back\"）。"}
+  - {target: 0x3C, status: hypothesis, text: "- **Main / 遷移なしの文脈では `user5=[esi+0x3C]`（ctor 0 → XML 既定の Done 側）**。"}
+  - {target: 0x3C, status: hypothesis, text: "- → **「詳細ページに入ったら Back、Main では Done」**が実効規則。`[esi+0x3C]` を 1/2 へ書き換える明示命令は本探索では見つからず（`0x5C2710` の dword 参照も 0 件＝vtable 経由）、**`0x5C9650` の固定 2.0 書込が Back 化の実体**。ページ index との対応式は残点（下記 V-610-C1）。"}
+  - {target: 0x5C93F0, status: hypothesis, text: "### 4.2 スライダー生成関数 `0x5C93F0`（ret 0x18＝6引数）の実体 [確定(命令)]"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "- `[RaceSexMenu+0xB3B5D4]` を読んで `c+1`／`c+2` を採番（**Slider は 2 id 消費**＝marker/bar の2要素・v571 と一致）。"}
+  - {target: 0xFA8, status: hypothesis, text: "- 生成直後: `SetFloat(pane, 0xFA8, id=c+1)`／`SetFloat(pane, 0xFAA, childcount-1)`／`SetFloat(pane, 0xFAF, 0.0)`／`SetString(pane, 0xFB0, label)`／`SetFloat(pane, 0xFB1, 2.0)`（`[0xA6D2D8]`）／…／**`SetFloat(pane, 0xFBB(=0xFB4?), …)`** 系で「現在値」枠を初期化。"}
+  - {target: 0x5C6860, status: hypothesis, text: "- **`0x5C6860`（スライダーの値→editor id 解決）**: `player → vfunc+0x170 → [+0xE8]+0x29C → 0x521A10(年齢/顔) → 0x552990`（**顔フォーム／アクター値再計算系**）。→ **スライダーは顔モーフ（プレイヤー顔フォーム）のパラメータ軸を操作**。"}
+  - {target: 0x5C6860, status: hypothesis, text: "- 各スライダー行は **`user7`（顔モーフ軸 ID）と `user8`（geometry/texture フラグ）＋現在値(float)** の 3 つを保持すれば UI を原版どおりに出せる。値の真の書込先は**プレイヤー顔フォーム配列**（`0x5C6860` 経由）だが、port に顔モーフが無いなら**「UI 表示用の float 状態」のみ保持**で正典の画面再現は可能（値の実効果は別途）。"}
+  - {target: 0x5C95, status: hypothesis, text: "- min/max/step は **XML 既定（0/1/0.01/0.1）で、コード上書きは確認できず**（`0x5C95xx` の SetFloat は user1..user8 の初期化のみ）→ ページ別差は**無し**（残点 V-610-D1 で最終確認）。"}
+  - {target: 005cc200, status: hypothesis, text: "`FUN_005cc200` の Done 連鎖（`0x5CC280`..`0x5CC810`）は以下 **19 ページのみ**を比較し、一致で行き先へ jnp:"}
+  - {target: 0x5CCA77, status: hypothesis, text: "| Main | `0x5CCA77` | 名前検証→確認ダイアログ（v565） |"}
+  - {target: 0x5CCA09, status: hypothesis, text: "| Shape・Tone | `0x5CCA09` | **Face へ**（`SetFloat(menuRoot,0xFAE, Face.user0)`） |"}
+  - {target: 0x5CC9C4, status: hypothesis, text: "| General(Face)・Brow・Cheeks・Chin・Eyes・Forehead・Jaw・Mouth・Nose | `0x5CC9C4` | **Shape へ** |"}
+  - {target: 0x5CC97F, status: hypothesis, text: "| General(Skin)・Beard・Eye shades・Eyebrows・Mouth(Lips)・Nose shades | `0x5CC97F` | **Tone へ** |"}
+  - {target: 0x5CC816, status: hypothesis, text: "連鎖の**フォールスルー先 `0x5CC816`〜`0x5CC89E`** は:"}
+  - {target: 0x3C, status: hypothesis, text: "5CC816 mov ecx,[esi+0x3C] ; fld1 ; push ; fstp[esp] ; push 0xFB3 ; SetFloat  ; user5 書戻し"}
+  - {target: 0xB38F70, status: hypothesis, text: "5CC829 mov eax,[0xB38F70] ; sMain → GetFloat(Main,0xFAE) → push 0xFAE ; SetFloat(menuRoot,0xFAE, Main.user0=0)"}
+  - {target: 0xB38F70, status: hypothesis, text: "5CC863 mov edx,[0xB38F70] ; sMain → GetFloat(Main,0xFD0) → push 0xFAF ; SetFloat(…)"}
+  - {target: 0x5CD9C5, status: hypothesis, text: "5CC89E jmp 0x5CD9C5        ; epilogue"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "**v561 §2.2「それ以外 → 0x5CC8BA → no-op」／v567 §2「Race/Hair/Face は 0x5CC8BA へフォールスルー」は誤り**（連鎖のフォールスルーは `0x5CC816` の「Main 復帰」であり `0x5CC8BA` ではない。`0x5CC8BA` は**要素通知（id 201-428）専用の入口**で、Done(90) は到達しない）。"}
+  - {target: 0x5C3440, status: hypothesis, text: "`0x5C3440(this, strB=親ページ名, strA=要素名, flag)`（ret 0x10＝4引数）は **`GetPage(strB)` 配下から `0x589930(page, strA)` で要素 tile を取得**（v602 §2.1 の `0x589930`＝名前完全一致探索）。dispatch `0x5CC8BA` の block9 は **`strA=sFace`／`strB=sMain`（`0x5CCF94 mov edx,[0xB38F80]`=sFace を先に構築し `0x5CCFB2 mov eax,[0xB38F70]`=sMain を後）**。→ **tile = `GetPage(\"Main\")` 配下の `\"Face\"` 要素＝Main ページの Face 行**。block9 の act（`0x5CCFCC call 0x5C9650`）は **`0x5C9650(sFace, …)` を実行＝Face ページへ遷移（入る方向）**。"}
+  - {target: 0x5C9650, status: hypothesis, text: "3. **Done/Back**: 詳細ページ遷移後は Back（`0x5C9650` が `user5=2.0`）、Main では Done。"}
+  - {target: 0x3C, status: hypothesis, text: "- **V-610-C1【中】**: `[RaceSexMenu+0x3C]` を 1/2 に書き換える明示命令（`0x5C2710` setter の呼出元＝vtable 経由）の同定。Done/Back のページ index 対応式。"}
+  - {target: 0x5C6860, status: hypothesis, text: "- **V-610-D2【中】**: スライダー `user7`（顔モーフ editor id）の**軸 ID ↔ 顔パーツ**対応表（`0x5C6860` の戻りと各行の対応）。"}
+  - {target: 0x5C9770, status: hypothesis, text: "- **V-610-E1【低】**: `0x5C9770`／`0x5C62D0`（Height/色系 act）の完全 decode。"}
+  - {target: 0x4E4A10, status: hypothesis, text: "- probe: **u28_1〜u42_1（15本）全 EXIT=0**（冒頭 Test-Path・`callers_of(0x4E4A10)=1043`／`find_head(0x42703E)=0x426A90` で harness 復旧確認）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- 主要生バイト: `0x5CA010`（139 generator 呼出・生成順）／`0x5C4340`（`cmp eax,-1`→counter++）／`0x5C4480`/`0x5C4630`/`0x5C4800`（+1）／`0x5C93F0`（+2・`race_template_slider`）／`0x5C4F3C`（`[0xB3B5D4]=0xC8`）／`0x5C4EA2`（`[esi+0x3C]=0`）／`0x5C2710`（id=0x5A→`[+0x3C]`）／`0x5C9650`（`SetFloat(0xFB3, 2.0)`・`[0xA379B4]=2.0`）／`0x5CC816`（フォールスルー→Main 復帰）／`0x5CC280`〜（19 ページ比較連鎖）／`0x5CC8BA`（要素通知 dispatch 入口）／`0x5CCF94`（block9: sFace∈Main）。"}
+  - {target: 0x9F6000, status: hypothesis, text: "- 文字列実測: 登録バンド `0x9F6000..0x9F8000`（218 登録・GMST 名／実値ペア）。"}
 
 # v610 — 依頼 U14(A〜E) 裁定: RaceSexMenu 21ページの行表復元・登録バンド全リスト・Done/Back規則・スライダー対象・Race/Hair/Face の Done 挙動
 

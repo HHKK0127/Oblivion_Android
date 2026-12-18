@@ -6,6 +6,58 @@ kind: 確定
 targets: 0x57de50, 0xfbb, 0x6ade50, 0x57e0c0, 0x6ab540, 0x599AD0, 0x6b7190, 0xFE5, 0x57e0bf, 0x5992c0, 0xa68ee0, 0x57fc27
 evidence: 確定(命令), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0xFE5, status: hypothesis, text: "- したがって prev / next の `clicksound`（trait `0xFE5`）は **5.0**。`[確定(命令)]`"}
+  - {target: 0x57fc27, status: hypothesis, text: "### 1-b. クリックハンドラ（`0x57fc27`〜`0x57fc4d`）"}
+  - {target: 0xfe1, status: hypothesis, text: "57fc27: cmp eax,0xfe1                 ; clicked ?"}
+  - {target: 0xfe5, status: hypothesis, text: "57fc32: push 0xfe5"}
+  - {target: 0x588bd0, status: hypothesis, text: "57fc39: call 0x588bd0                 ; GetFloat(clicksound)"}
+  - {target: 0x9828c0, status: hypothesis, text: "57fc3e: call 0x9828c0                 ; float -> int (f2i)"}
+  - {target: 0x57fc50, status: hypothesis, text: "57fc45: je 0x57fc50                   ; 0 なら音を鳴らさずスキップ"}
+  - {target: 0x57de50, status: hypothesis, text: "57fc48: call 0x57de50                 ; sound id 再生ディスパッチャ"}
+  - {target: 0x4, status: hypothesis, text: "57fc4d: add esp,0x4"}
+  - {target: 0x57de50, status: hypothesis, text: "- `clicksound` が 0/未設定なら `0x57de50` は呼ばれない。`[確定(命令)]`"}
+  - {target: 0x57de50, status: hypothesis, text: "### 1-c. 再生ディスパッチャ `0x57de50`"}
+  - {target: 0xb33398, status: hypothesis, text: "57de50: mov eax,ds:0xb33398"}
+  - {target: 0x24, status: hypothesis, text: "57de55: mov ecx,[eax+0x24]            ; SoundManager 存在チェック"}
+  - {target: 0x57e0bf, status: hypothesis, text: "57de5a: je 0x57e0bf                   ; 無ければ即 ret"}
+  - {target: 0x4, status: hypothesis, text: "57de60: mov eax,[esp+0x4]             ; 引数 = sound id"}
+  - {target: 0x23, status: hypothesis, text: "57de67: cmp eax,0x23                  ; 1..36 (0x24 個)"}
+  - {target: 0x57e0bf, status: hypothesis, text: "57de6a: ja 0x57e0bf"}
+  - {target: 0x57e0c0, status: hypothesis, text: "57de71: jmp DWORD PTR [eax*4+0x57e0c0] ; jump table"}
+  - {target: 0x57e0c0, status: hypothesis, text: "- jump table `0x57e0c0`、36 entry、index = `id - 1`。`[確定(命令)]`"}
+  - {target: 0x57df44, status: hypothesis, text: "- **id 5** → table[4] = `0x57df44`:"}
+  - {target: 0x1, status: hypothesis, text: "57df44: push 0x1"}
+  - {target: 0x121, status: hypothesis, text: "57df46: push 0x121"}
+  - {target: 0xa68ee0, status: hypothesis, text: "57df4b: push 0xa68ee0                 ; \"UIMenuTabs\""}
+  - {target: 0x57e09a, status: hypothesis, text: "57df50: jmp 0x57e09a"}
+  - {target: 0x6ade50, status: hypothesis, text: "57e09a: call 0x6ade50                 ; 名前解決（SOUN record lookup）"}
+  - {target: 0x57e0be, status: hypothesis, text: "57e0a3: je 0x57e0be"}
+  - {target: 0x0, status: hypothesis, text: "57e0a5: push 0x0"}
+  - {target: 0x6b7190, status: hypothesis, text: "57e0a9: call 0x6b7190                 ; 再生（内部で 0x6ab540）"}
+  - {target: 0x6b73e0, status: hypothesis, text: "57e0b0: call 0x6b73e0                 ; 解放系"}
+  - {target: 0x401f20, status: hypothesis, text: "57e0b6: call 0x401f20                 ; delete"}
+  - {target: 0x4, status: hypothesis, text: "57e0bb: add esp,0x4"}
+  - {target: 0x57de50, status: hypothesis, text: "- 再生関数チェーン: `0x57de50` → `0x6ade50` → `0x6b7190` → `0x6ab540`。`[確定(命令)]`"}
+  - {target: 0x6ade50, status: hypothesis, text: "- `0x6ade50` は文字列引数で `0x447490`（`[0xb06164]` の lookup → type byte `+0x4 == 0xa`）を引き、SOUN オブジェクトを得る。`[確定(命令)]`"}
+  - {target: 0x57de50, status: hypothesis, text: "### 1-d. sound id 表全 36（`0x57de50` の jump table `0x57e0c0`）"}
+  - {target: 0xa68ee0, status: hypothesis, text: "- したがって **BookMenu.user8 = 5 → `UIMenuTabs`（`0xa68ee0`）**。`ITMBookPageTurn` は id 6（`0xa68f60`）であり、5 とは別。`[確定(命令)]`"}
+  - {target: 0x38b34, status: hypothesis, text: "- `Oblivion.esm` の `SOUN` record（offset `0x38b34` 付近）:"}
+  - {target: 0x3c07d, status: hypothesis, text: "- 参考（id 6 `ITMBookPageTurn`）: ESM `SOUN`（offset `0x3c07d` 付近）`FNAM` = `fx\\itm\\book\\pageturn\\`。`[確定(命令)]`"}
+  - {target: 0x595ef9, status: hypothesis, text: "- `0x595ef9`〜`0x595f18`（BookMenu 内）: `GetFloat(menuRoot, 0xB6=user8)` → `0x9828c0` f2i → 非0 なら `0x582160(0,1)`（InterfaceManager）経由で `0x57de50(id)`。`[確定(命令)]`"}
+  - {target: 0x599AD0, status: hypothesis, text: "### 1-g. `0x599AD0` について（既存記述の訂正）"}
+  - {target: 0x599ad0, status: hypothesis, text: "- `0x599ad0` は `0x57de50` ではなく、関数 `0x5992c0`（直前 `0x5992bf int3`）内部の `push 0xfbb` 命令アドレス。直後は `mov ecx,esi; call 0x58ced0`（SetString, trait `0xFBB` = user13 系の文字列更新）。`0x599ac7` で `0x48f6a0` の結果を渡している。**音再生関数ではない**。`[確定(命令)]`"}
+  - {target: 0x599AD0, status: hypothesis, text: "- 既存 `v900_longrun_book_pilot.md:189` の「0x599AD0 set / 0x5A3DFC・0x5A4084 使用 / 0x58AD5E は名前登録」は、いずれも `0xFBB` 定数（`push 0xfbb`、`mov [esp..],0xfb6` ではなく `0xa...` 配列内の `0xfbb`、`push 0xfbb; push 0xa6a358; call 0x58a0a0`）を指しており、クリック音再生の本命 `0x57de50` / `0x57fc32` ではない。`[確定(命令)]`"}
+  - {target: 0x57fc39, status: hypothesis, text: "- 実際の clicksound 受け側: `0x57fc39`（GetFloat 0xFE5）→ `0x57fc48 call 0x57de50`。`[確定(命令)]`"}
+  - {target: 0xFE5, status: hypothesis, text: "- クリック時は `GetFloat(0xFE5)` が未登録で 0.0 になり、`0x57fc43 cmp eax,0; je 0x57fc50` で `0x57de50` を飛ばすので無音。`[確定(命令)]`"}
+  - {target: 0x57fc32, status: hypothesis, text: "1. **同一値 5 の別 UI**: `container_menu.xml` の `cont_tabs_prev`（`:202-209`, `<clicksound>5</clicksound>` at 209）と `cont_tabs_next`（`:212-219`, 219 行）。同じハンドラ `0x57fc32`→`0x57de50(5)`→`UIMenuTabs` を指す。値 5 は「タブ音」であり、book 専用音ではない。`[確定(命令)]`"}
+  - {target: 0x57de50, status: hypothesis, text: "- sound id 表（`0x57de50` の 36 entry jump table `0x57e0c0` + 文字列 36 本、および ESM の `SOUN` record `UIMenuTabs`）を特定できた。"}
+  - {target: 0x57fc27, status: hypothesis, text: "- **停止条件には該当しない**（探索は `0x57fc27`〜`0x57fc4d`、`0x57de50`〜`0x57e0bf`、jump table `0x57e0c0`、`0x6ade50`、`0x6b7190`、`0x6ab540`、ESM `SOUN`、抽出 wav まで到達）。"}
+  - {target: 0xa68ee0, status: hypothesis, text: "- prev/next の clicksound = BookMenu.user8 = 5 → `UIMenuTabs`（`0xa68ee0`）→ `0x6ade50` → `0x6b7190` → `0x6ab540`。`[確定(命令)]`"}
+  - {target: 0x599AD0, status: hypothesis, text: "- `0x599AD0` は音再生関数ではなく、関数 `0x5992c0` 内の `push 0xfbb`（user13 系 SetString の直前）で、既存 canon の `0x57de50` とは別物。`[確定(命令)]`"}
+  - {target: 0x5992c0, status: hypothesis, text: "- `0x5992c0` 関数の正式な役割名（BookMenu のどの更新処理か。呼び出し元 `0x59a3c3` / `0x59a4b1` / `0x59a4c4` / `0x59aee0` / `0x59b2fd` / `0x59b441` / `0x5bd4ed` までは確認、名前未同定）。"}
+  - {target: 0x6ade50, status: hypothesis, text: "- SNDX と wav 選択規則を確定するなら、SoundManager の SOUN 読み込み・再生側（`0x6ade50` から `0x6ab540` の先）を追加調査する。"}
 
 # v918 — BookMenu page-turn クリック音（#268）
 

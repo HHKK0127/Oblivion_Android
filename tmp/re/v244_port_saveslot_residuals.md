@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x40F, 0x519320, 0x174, 0x4D1EB0, 0x4CBCED, 0x4B4560, 0x4B95B0, 0x5D3390, 0xB0BF38, 0x3E9, 0x5D3B70, 0xA41B1C
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v244_port_saveslot_residuals.md — 移植セーブ経路残点束（N-24..N-27 裁定）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xA96B78, 0xB33E90, 0x659F30, 0xB33E9C, 0xBA7904, 0x40F86F, 0x4E4080, 0x629280, 0xA280D0, 0xA95C60, 0xB06704, 0x14C
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v228_process_havok_residuals4.md — process/Havok 残点第4束（V-222-1..4）
 

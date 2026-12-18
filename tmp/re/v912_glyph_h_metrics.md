@@ -6,6 +6,57 @@ kind: 確定
 targets: 0x573f10, 0x576c97, 0x1200, 0x128, 0x576972, 0x577120, 0x9828c0
 evidence: 確定(命令), 確定(データ), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x573f10, status: hypothesis, text: "1. グリフ描画 `0x573f10` と呼び出し元 `0x576c97` 付近で、クワッドの幅はどのフィールドから来るか"}
+  - {target: 0x24, status: hypothesis, text: "（インク幅 `+0x24 = f[9]` か、前進か）。UV の u 範囲（u0..u1）の作り方。"}
+  - {target: 0x573f10, status: hypothesis, text: "### 1. 原作 `0x573f10` のクワッド幅と UV [確定(命令)]"}
+  - {target: 0x576c97, status: hypothesis, text: "レコードポインタは `0x576c97` 経路では `576cd1..576ce2`、"}
+  - {target: 0x576972, status: hypothesis, text: "`0x576972` 経路では `57694d..576961` が同じ式で作る:"}
+  - {target: 0x0, status: hypothesis, text: "576cd6  lea   edx,[eax*8+0x0]"}
+  - {target: 0x38, status: hypothesis, text: "576cdf  mov   eax,DWORD PTR [ecx+0x38]  ; フォントデータ基底"}
+  - {target: 0x128, status: hypothesis, text: "576ce2  lea   edx,[eax+edx*8+0x128]     ; base + 296 + 56*cp = レコード先頭（f[0]）"}
+  - {target: 0x573f10, status: hypothesis, text: "576cee  call  0x573f10"}
+  - {target: 0x573f10, status: hypothesis, text: "`0x573f10` の引数1（`ecx`）はそのレコード先頭。幅・高さの読み取り:"}
+  - {target: 0x2c, status: hypothesis, text: "573f14  fld   DWORD PTR [ecx+0x2c]      ; f[11] = lsb"}
+  - {target: 0x34, status: hypothesis, text: "573f6a  fld   DWORD PTR [ecx+0x34]      ; f[13] = vertical offset"}
+  - {target: 0x8, status: hypothesis, text: "573f6e  fadd  DWORD PTR [edx+0x8]       ; z + f[13]"}
+  - {target: 0x34, status: hypothesis, text: "573fb0  fld   DWORD PTR [ecx+0x34]"}
+  - {target: 0x8, status: hypothesis, text: "573fb3  fadd  DWORD PTR [edx+0x8]"}
+  - {target: 0x28, status: hypothesis, text: "573fb6  fsub  DWORD PTR [ecx+0x28]      ; - f[10] = ink height"}
+  - {target: 0x24, status: hypothesis, text: "573fce  fld   DWORD PTR [ecx+0x24]      ; f[9] = ink width"}
+  - {target: 0x28, status: hypothesis, text: "574017  fsub  DWORD PTR [ecx+0x28]      ; - f[10]"}
+  - {target: 0x24, status: hypothesis, text: "- **クワッド幅 = `[ecx+0x24] = f[9]`（インク幅）**。前進幅ではない [確定(命令)]。"}
+  - {target: 0x24, status: hypothesis, text: "（`5741ca fcom [ecx+0x24]`、`f9>0` のとき `5741da fld [ecx+0x30]=f[12]`）。"}
+  - {target: 0x577120, status: hypothesis, text: "- `0x577120`（行幅・カーソルの前進）も同じ [確定(命令)]:"}
+  - {target: 0x24, status: hypothesis, text: "`57715c fcomp [ecx+0x24]`、`f[9]!=0` なら `fld [ecx+0x30]` + `fadd [ecx+0x2c]`、"}
+  - {target: 0x24, status: hypothesis, text: "その後に `fadd [ecx+0x24]`、`577173 call 0x9828c0`（整数化）で"}
+  - {target: 0x28, status: hypothesis, text: "UV の書き込みは `573f14` ではなく `574120..574194`（配列 `[render+0x28]`、4 頂点 × 2 float）:"}
+  - {target: 0x04, status: hypothesis, text: "574120  fld [ecx+0x04] -> +0x00   (v0.u = f[1])"}
+  - {target: 0x08, status: hypothesis, text: "57412a  fld [ecx+0x08] -> +0x04   (v0.v = f[2])"}
+  - {target: 0x14, status: hypothesis, text: "574140  fld [ecx+0x14] -> +0x08   (v1.u = f[5])"}
+  - {target: 0x18, status: hypothesis, text: "57414a  fld [ecx+0x18] -> +0x0c   (v1.v = f[6])"}
+  - {target: 0x0c, status: hypothesis, text: "57415f  fld [ecx+0x0c] -> +0x10   (v2.u = f[3])"}
+  - {target: 0x10, status: hypothesis, text: "574166  fld [ecx+0x10] -> +0x14   (v2.v = f[4])"}
+  - {target: 0x1c, status: hypothesis, text: "57417b  fld [ecx+0x1c] -> +0x18   (v3.u = f[7])"}
+  - {target: 0x20, status: hypothesis, text: "574186  fld [ecx+0x20] -> +0x1c   (v3.v = f[8])"}
+  - {target: 0x04, status: hypothesis, text: "ヘッダ 296 B、レコード `296 + cp*56`（14 float）。`+0x04..+0x34` の対応:"}
+  - {target: 0x00, status: hypothesis, text: "+0x00     f[0]   0（全件）"}
+  - {target: 0x04, status: hypothesis, text: "+0x04     f[1]   u0"}
+  - {target: 0x08, status: hypothesis, text: "+0x08     f[2]   v0"}
+  - {target: 0x0c, status: hypothesis, text: "+0x0c     f[3]   u1"}
+  - {target: 0x10, status: hypothesis, text: "+0x10     f[4]   v0（= f[2]）"}
+  - {target: 0x14, status: hypothesis, text: "+0x14     f[5]   u0（= f[1]）"}
+  - {target: 0x18, status: hypothesis, text: "+0x18     f[6]   v1"}
+  - {target: 0x1c, status: hypothesis, text: "+0x1c     f[7]   u1（= f[3]）"}
+  - {target: 0x20, status: hypothesis, text: "+0x20     f[8]   v1（= f[6]）"}
+  - {target: 0x24, status: hypothesis, text: "+0x24     f[9]   ink width   （6..38、27 種）"}
+  - {target: 0x28, status: hypothesis, text: "+0x28     f[10]  ink height  （6..38、25 種）"}
+  - {target: 0x2c, status: hypothesis, text: "+0x2c     f[11]  lsb         （全件 0）"}
+  - {target: 0x30, status: hypothesis, text: "+0x30     f[12]  rsb         （全件 -1。space cp=32 のみ 11）"}
+  - {target: 0x34, status: hypothesis, text: "+0x34     f[13]  vertical offset（1..26、15 種）"}
+  - {target: 0x1200, status: hypothesis, text: "1920x1200、fontScale 1.4375、左ページ行 4 \"Sixteen Accords of\"（baseline 360）。"}
+  - {target: 0x573f10, status: hypothesis, text: "- 原作の `0x573f10` 内 `5741ca` の分岐は `f[9] == 0` / `f[9] < 0` を含む形だが、"}
 
 # v912 — グリフ水平メトリクス（クワッド幅・前進・.fnt 14 float）
 

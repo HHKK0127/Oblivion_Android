@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xA5E194, 0xB35574, 0x9F0D50, 0x419A70, 0x9F0D55, 0xA28000, 0xA28860, 0xA2D184, 0xA5D55D, 0x41BAE0, 0x44E326, 0x4A8040
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V60: ESM 専用 GMST キー5件の登録/無視経路 確定報告
 

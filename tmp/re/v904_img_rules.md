@@ -6,6 +6,112 @@ kind: 裁定
 targets: 0x577840, 0x577060, 0x577946, 0x000982EF, 0x3AA3, 0x577373, 0x577710, 0x577933, 0x650, 0x00003AA3, 0x000228F1, 0x00022DB0
 evidence: 確定(命令), 部分確定
 created: 2026-12-14
+split: none
+claims:
+  - {target: 0x57834b, status: confirmed, text: "0x57834b  \"WIDTH\"  → 0x98629e((\"%i\"), 値, &[esp+0xe0])   画像幅を数値化"}
+  - {target: 0x57837c, status: confirmed, text: "0x57837c  \"HEIGHT\" → 0x98629e((\"%i\"), 値, &[esp+0xe4])   画像高を数値化"}
+  - {target: 0x57815a, status: refuted, text: "0x57815a  mov BYTE [esp+0x13],1                          IMG フラグ"}
+  - {target: 0x5783b1, status: confirmed, text: "0x5783b1  cmp BYTE [esp+0x13],bl / je                    フラグ時のみ画像ランを生成"}
+  - {target: 0x5783d3, status: confirmed, text: "0x5783d3  call 0x577060                                 画像ラン生成"}
+  - {target: 0x5783dd, status: confirmed, text: "0x5783dd  call 0x577b40                                 ランをページへ追加"}
+  - {target: 0x577943, status: confirmed, text: "0x577943  add eax,[ebx+0x20]                             ★ ランの高さを加算"}
+  - {target: 0x577946, status: confirmed, text: "0x577946  cmp eax,[edi+0x1c] (680) / jle                 ★ 同じ 680 判定"}
+  - {target: 0x577840, status: hypothesis, text: "- 画像ランも本文行と同じ `0x577840` → `0x577946` の高さ判定を通る（`[ebx+0x18] + [edi+0x14] + [ebx+0x20]`）。"}
+  - {target: 0x20, status: hypothesis, text: "- `[ebx+0x20]` に画像高が入ることは、`0x577060` が WIDTH/HEIGHT の数値を受けることから **[部分確定]**。"}
+  - {target: 0x577060, status: hypothesis, text: "0x577060 本体の store は未読（次の RE 項目）。"}
+  - {target: 0x576670, status: hypothesis, text: "- 折返し器 `0x576670` は空白/`~`/文字分割だけで、画像を分割する経路を持たない。"}
+  - {target: 0x982EF, status: hypothesis, text: "- 超過は 53 / 299。0x982EF（512x690）は幅も高さも超える代表。"}
+  - {target: 0x00088935, status: hypothesis, text: "IMG_UNRESOLVED  寸法の解釈失敗（0x00088935 の height=325\" 型）または DDS 不在のときだけ +1"}
+  - {target: 0x000982EF, status: hypothesis, text: "代表: 0x000982EF（512x690、幅も高さも超過）"}
+  - {target: 0x577373, status: hypothesis, text: "0x577373  mov [ebp+0x18],eax   ; eax = [0xb12e08][face] = フォント別行高（35 等）"}
+  - {target: 0x577943, status: confirmed, text: "0x577943  add eax,[ebx+0x20]   ; ページ判定は +0x18 と +0x20 の両方を加算"}
+  - {target: 0x577946, status: confirmed, text: "0x577946  cmp eax,[edi+0x1c]   ; 680"}
+  - {target: 0x18, status: hypothesis, text: "- 本文行は **+0x18 = 行高（face 表）**、**+0x20 = ctor の引数（本文では 0 が渡る）**。"}
+  - {target: 0x577060, status: hypothesis, text: "- 画像ランは `0x577060` が `[esi+0x8..0x14]` の 4 dword（= 画像の寸法を含む info）を `0x576f30` へ渡し、"}
+  - {target: 0x24, status: hypothesis, text: "`+0x24/+0x28/+0x2c/+0x34` をコピーする。したがって画像高は **同じ和に入る**"}
+  - {target: 0x18, status: hypothesis, text: "（どのフィールドに載るかは +0x18 か +0x20 のいずれか。本文側が +0x18=35 / +0x20=0 なので、"}
+  - {target: 0x20, status: hypothesis, text: "画像が +0x20=H なら合計は acc + 35 + H ではなく **acc + H**（画像行の +0x18 は ctor 初期値 0 のまま））。"}
+  - {target: 0x20, status: hypothesis, text: "- **R1 は「同じ 680 判定に高さが入る」まで [確定(命令)]**。35 を足すかは [部分確定]（+0x20 の arg 対応）。"}
+  - {target: 0x577933, status: hypothesis, text: "- `0x577933` は `test ebx,ebx`（行オブジェクトの NULL ガード）だけで、**`acc==0`（空ページ）の判定は"}
+  - {target: 0x577933, status: hypothesis, text: "`0x577933..0x577949` に無い**。"}
+  - {target: 0x577840, status: hypothesis, text: "- `[部分確定]`（0x577840 の引数対応を最後まで読んでいない）。provisional の `pages=` で記録し、差が出たらここを疑う。"}
+  - {target: 0x5772cd, status: hypothesis, text: "0x5772cd  ecx = [esi+0x10]     ; 現在行幅"}
+  - {target: 0x5772d0, status: hypothesis, text: "0x5772d0  eax = [edi+0x24]     ; 語の幅"}
+  - {target: 0x5772d3, status: hypothesis, text: "0x5772d3  add eax,ecx          ; 和"}
+  - {target: 0x5772d7, status: hypothesis, text: "0x5772d7  cmp eax,[esi+0x28]   ; limit"}
+  - {target: 0x5772da, status: hypothesis, text: "0x5772da  jle 0x577556         ; 収まるなら折らない"}
+  - {target: 0x577710, status: hypothesis, text: "0x577710 (line ctor) は +0x14/+0x18/+0x1c を 0 でゼロ埋めする（0x577773 mov [esi+0x18],eax。eax=0 は 0x577738）。"}
+  - {target: 0x576f30, status: hypothesis, text: "0x576f30 (run ctor, 0x38B) は 4 dword を run の +8/+0xc/+0x10/+0x14 にコピー（0x576fa4..0x576fbc）、"}
+  - {target: 0x18, status: hypothesis, text: "5 番目の引数を +0x18（0x576fbf）、+0x1c/+0x20 は 0 で初期化（0x576f6b/0x576f6e）。"}
+  - {target: 0x577946, status: hypothesis, text: "- `0x577946` の `[ebx+0x20]` が高さかどうかを、引数対応からは確定できない。"}
+  - {target: 0x577710, status: hypothesis, text: "`0x577710` のオフセット対応では +0x20 ← arg3 で、`0x577840` の呼び出しでは arg3 が"}
+  - {target: 0x577840, status: hypothesis, text: "1. `0x577840` 入口の `ebx`（0x5778d7）が line か run か。0x577933 の `test ebx` と 0x577946 の"}
+  - {target: 0x18, status: hypothesis, text: "`[ebx+0x18]`/`[ebx+0x20]` が同じ ebx を指すことの確認。"}
+  - {target: 0x577060, status: hypothesis, text: "2. 画像 info 構造体（`0x577060` の `esi`）がどこで作られ、+8..+0x18 に何が入るか（x/y/w/h の順序）。"}
+  - {target: 0x00022DB0, status: hypothesis, text: "0x00022DB0  512x1024  IMG at 35  前置は <BR><P><DIV> のみ（実文なし）"}
+  - {target: 0x00094085, status: hypothesis, text: "0x00094085  512x1024  IMG at 33  同上"}
+  - {target: 0x000CD31E, status: hypothesis, text: "0x000CD31E  512x1024  IMG at 35  同上"}
+  - {target: 0x000982EF, status: hypothesis, text: "0x000982EF  512x690   IMG at 33  同上・幅も 510 超（代表）"}
+  - {target: 0x000228F1, status: hypothesis, text: "0x000228F1  490x650   IMG at 0   650 < 680（白紙の対象外）"}
+  - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3  490x650   IMG at 0   同上"}
+  - {target: 0x577710, status: hypothesis, text: "- `0x577710`: +0x1c/+0x20 を 0 初期化（0x577776 `mov [esi+0x1c],eax`）。+0x18 も 0 初期化。"}
+  - {target: 0x577373, status: hypothesis, text: "- 本文は `0x577373` が +0x18 に face 行高（35）を書く。"}
+  - {target: 0x576f30, status: hypothesis, text: "- 画像ランは `0x576f30` が +0x1c/+0x20 を 0 初期化し（0x576f6b/0x576f6e）、**+0x18 に arg5**（0x576fbf）。"}
+  - {target: 0x18, status: hypothesis, text: "- どちらの経路も +0x18 に高さを書き、+0x20 は 0 のまま → 判定 `acc + [ebx+0x18] + [ebx+0x20]` は"}
+  - {target: 0x14, status: hypothesis, text: "- 残る確認は arg5 が H であること（4 dword が x/y/w/h なら H は +0x14 側）。arg5 ≠ H なら"}
+  - {target: 0x18, status: hypothesis, text: "`+0x18` に高さ以外が入り layout が破綻するので、式は `acc + H` で置く。`[部分確定]`"}
+  - {target: 0x577840, status: hypothesis, text: "0x577840 の呼び出し元は 2 つ:"}
+  - {target: 0x577a83, status: hypothesis, text: "0x577a83  (page ctor 0x577a10 の内側)"}
+  - {target: 0x577b85, status: hypothesis, text: "0x577b85  (run appender 0x577b40 の内側)"}
+  - {target: 0x577b40, status: hypothesis, text: "0x577b40: mov eax,[esi+0xc] / test / je 0x577b8c"}
+  - {target: 0x577a10, status: hypothesis, text: "→ ページの run 数 0 → 新しいページを確保して 0x577a10 へ（改ページを飛ばすガードではない）"}
+  - {target: 0x577840, status: hypothesis, text: "0x577840: 0x577933 test ebx,ebx（NULL のみ）→ 0x57793b..0x577949 に acc==0 の判定は無い"}
+  - {target: 0x577a10, status: hypothesis, text: "空ページ分岐はページを**作る**側で、0x577a10 経由で同じ 0x577840 に入る。"}
+  - {target: 0x18, status: hypothesis, text: "680 の和が読むのは `+0x18` と `+0x20` の 2 つ。本文の `+0x18` = 35（`acc + 35 > 680` が本文の既知規則）。"}
+  - {target: 0x57709f, status: hypothesis, text: "画像行も同じ経路で作られ、`0x57709f` が `[esi+0x18]`（= 35）を run ctor に push する。したがって"}
+  - {target: 0x20, status: hypothesis, text: "### store の実測（`+0x20` の 1 本は出なかった）"}
+  - {target: 0x5770ed, status: hypothesis, text: "0x5770ed  mov [edi+0x24],eax   ; +0x24"}
+  - {target: 0x5770f6, status: hypothesis, text: "0x5770f6  mov [edi+0x28],ecx   ; +0x28  ← HEIGHT（追記3の読み）"}
+  - {target: 0x5770fc, status: hypothesis, text: "0x5770fc  mov [edi+0x2c],edx   ; +0x2c"}
+  - {target: 0x577102, status: hypothesis, text: "0x577102  mov [edi+0x30],0     ; +0x30 = 0"}
+  - {target: 0x5770ff, status: hypothesis, text: "0x5770ff..0x577102             ; +0x34"}
+  - {target: 0x576f6b, status: hypothesis, text: "0x576f6b/0x576f6e              ; run ctor が +0x1c と WORD +0x20..0x23 を 0 初期化"}
+  - {target: 0x577060, status: hypothesis, text: "- **`0x577060` に `mov [reg+0x20], src` は 1 本も無い**。`+0x20` は ctor のゼロ初期化のまま。"}
+  - {target: 0x20, status: hypothesis, text: "- したがって「`+0x20` への store が 1 本出れば確定」という確認は**成立しない**。式の根拠は"}
+  - {target: 0x18, status: hypothesis, text: "「和が +0x18/+0x20 のみを読み、本文の +0x18 が 35」という加算の読みに置く。外れたら 1 行差し替え。"}
+  - {target: 0x18, status: hypothesis, text: "- run の `+0x18` の出所（`0x57709f` の `[esi+0x18]`）が ALIGN か 35 かは未決のまま。land は止めない。"}
+  - {target: 0x00022DB0, status: hypothesis, text: "0x00022DB0  512x1024  IMG at 35   白紙ページ"}
+  - {target: 0x00094085, status: hypothesis, text: "0x00094085  512x1024  IMG at 33   白紙ページ"}
+  - {target: 0x000CD31E, status: hypothesis, text: "0x000CD31E  512x1024  IMG at 35   白紙ページ"}
+  - {target: 0x000982EF, status: hypothesis, text: "0x000982EF  512x690   IMG at 33   白紙ページ（幅も 510 超）"}
+  - {target: 0x000228F1, status: hypothesis, text: "0x000228F1  490x650   IMG at 0    650 >= 646 → 白紙ページ"}
+  - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3  490x650   IMG at 0    650 >= 646 → 白紙ページ"}
+  - {target: 0x3AA3, status: hypothesis, text: "- 0x3AA3 は strict 側の「無地 1 行」検体でもあるため、**strict 24 冊（0x3AA3 を除く）**で"}
+  - {target: 0x3AA3, status: hypothesis, text: "- IMG land 後の期待: 0x3AA3 は「1 行 + 650 画像」で 2 ページ + 白紙ページ。"}
+  - {target: 0x20, status: hypothesis, text: "- `+0x20 = arg3 = [edi+0x20] × (arg−1)` は **AO で確定した「n−1 本の残り改行」**。"}
+  - {target: 0x20, status: hypothesis, text: "`[edi+0x20]` の既定 35、`arg` は連続改行数。画像 line は n=1 なので +0x20 = 0。"}
+  - {target: 0x20, status: hypothesis, text: "`<BR><P><DIV>` が先行する 4 冊は n=4 で +0x20 = 105（画像は上端から 105 下）。"}
+  - {target: 0x18, status: hypothesis, text: "- `+0x18` は画像経路で書かれない（0x577373 は 0x5772a0 内のみ）。画像 line は 0。"}
+  - {target: 0x3AA3, status: hypothesis, text: "しきい値不要。0x3AA3 は画像 1 枚 + 1 行でも同じ判定。"}
+  - {target: 0x5772d7, status: hypothesis, text: "0x5772d7 cmp eax,[esi+0x28]   ; lineW + wordW"}
+  - {target: 0x5772da, status: hypothesis, text: "0x5772da jle 0x577556         ; 収まる → 通常"}
+  - {target: 0x577301, status: hypothesis, text: "0x577301..0x57732d  新しい line を 0x577710 で作る"}
+  - {target: 0x577373, status: hypothesis, text: "0x577373            [new+0x18] = font 行高"}
+  - {target: 0x57737b, status: hypothesis, text: "0x57737b cmp [esi+0xc],0 / je 0x5773c4"}
+  - {target: 0x5773c4, status: hypothesis, text: "0x5773c4..0x5773e5  ランを置けない場合の後始末（0x401f20 で解放）→ 新 line を返す"}
+  - {target: 0x5772d7, status: hypothesis, text: "- 陰性対照: ガードが無ければ、幅 > limit の語を空行に置くと 0x5772d7 が再成立し続ける"}
+  - {target: 0x57737b, status: hypothesis, text: "（0x57737b のラン数条件がその停止点）。実命令で停止点があることを確認した。"}
+  - {target: 0x0008DCCB, status: hypothesis, text: "0x0008DCCB     1      0      0"}
+  - {target: 0x000CD31E, status: hypothesis, text: "0x000CD31E     1      1      1"}
+  - {target: 0x00094085, status: hypothesis, text: "0x00094085     1      1      1"}
+  - {target: 0x0006BD47, status: hypothesis, text: "0x0006BD47     4      1      0"}
+  - {target: 0x00066D69, status: hypothesis, text: "0x00066D69     1      1      0"}
+  - {target: 0x000982EF, status: hypothesis, text: "0x000982EF     1      1      1"}
+  - {target: 0x000228F1, status: hypothesis, text: "0x000228F1     2      0      2"}
+  - {target: 0x00022DB0, status: hypothesis, text: "0x00022DB0     1      1      1"}
+  - {target: 0x00022B05, status: hypothesis, text: "0x00022B05     8      0      0"}
+  - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3     2      0      2"}
+  - {target: 0x6BD47, status: hypothesis, text: "- overwidth は 6（512 幅の 6 枚。0x6BD47 は 4 枚中 1 枚、0x66D69 は 1 枚）。"}
 
 # v904 — IMG の改ページ規則（land 前の裁定）
 

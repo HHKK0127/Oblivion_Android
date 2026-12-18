@@ -6,6 +6,112 @@ kind: 確定
 targets: 0xFE1, 0x588bd0, 0x58ceb0, 0x58BEE0, 0x5934F0, 0xfa8, 0x5B6CC4, 0x57FC27, 0x58CA00, 0x58CA40, 0x5935C0, 0x9828c0
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-12
+split: none
+claims:
+  - {target: 0x5B6CC4, status: hypothesis, text: "# v872_ae_scroll — スクロールの供給元（#256、`0x5B6CC4` 反証後 / レーン AE、read-only）"}
+  - {target: 0xffffffff, status: hypothesis, text: "58a1c1: push   0xffffffff"}
+  - {target: 0xa6aae0, status: hypothesis, text: "58a1c3: push   0xa6aae0        ; \"&generic;\""}
+  - {target: 0x58a0a0, status: hypothesis, text: "58a1ca: call   0x58a0a0        ; (name, value) 登録"}
+  - {target: 0x58A1C0, status: hypothesis, text: "同関数 `0x58A1C0` 内の他エントリ: `&false;`=1（`0x58a1cf`）、`&true;`=2（`0x58a1dd`）、`&left;`=1、`&scale;`=4。"}
+  - {target: 0x57FC27, status: hypothesis, text: "#### 2-b. `clicked` の dispatch（`0x57FC27` は「クリックコマンドの分岐」であって、id 表ではない）"}
+  - {target: 0x57FC13, status: hypothesis, text: "関数 head `0x57FC13`（直前 `0x57FC10 c2 0c 00 ret 0xc` / `int3`）。`eax` = コマンド id を `0xFDD` → `0xFE1` の順に比較する直列チェーン。`0x57FC27` は **`cmp eax,0xfe1; jne 0x57fd57`** の 1 命令。"}
+  - {target: 0xFE1, status: hypothesis, text: "`0xFE1`(=clicked) 側 `0x57FC32-0x57FCC4` 全 16 命令:"}
+  - {target: 0xfe5, status: hypothesis, text: "57fc32: push   0xfe5                 ; clicksound"}
+  - {target: 0x588bd0, status: hypothesis, text: "57fc39: call   0x588bd0            ; GetFloat(tile, 0xfe5)"}
+  - {target: 0x9828c0, status: hypothesis, text: "57fc3e: call   0x9828c0            ; ftol"}
+  - {target: 0x57fc50, status: hypothesis, text: "57fc45: je     0x57fc50"}
+  - {target: 0x57de50, status: hypothesis, text: "57fc48: call   0x57de50            ; クリック音"}
+  - {target: 0xfe2, status: hypothesis, text: "57fc50: push   0xfe2                 ; clickcountbefore"}
+  - {target: 0x588bd0, status: hypothesis, text: "57fc57: call   0x588bd0"}
+  - {target: 0xa2f928, status: hypothesis, text: "57fc5c: fadd   QWORD PTR ds:0xa2f928 ; +1.0"}
+  - {target: 0xfe3, status: hypothesis, text: "57fc70: push   0xfe3                 ; clickcountafter"}
+  - {target: 0x58ceb0, status: hypothesis, text: "57fc75: call   0x58ceb0            ; SetFloat(tile, 0xfe3, before+1)"}
+  - {target: 0xfe1, status: hypothesis, text: "57fc80: push   0xfe1                 ; clicked"}
+  - {target: 0x58ceb0, status: hypothesis, text: "57fc87: call   0x58ceb0            ; SetFloat(tile, 0xfe1, 1.0)"}
+  - {target: 0xfe1, status: hypothesis, text: "57fc92: push   0xfe1"}
+  - {target: 0x58ceb0, status: hypothesis, text: "57fc99: call   0x58ceb0            ; SetFloat(tile, 0xfe1, 0.0)"}
+  - {target: 0x5898f0, status: hypothesis, text: "57fca0: call   0x5898f0            ; tile → menu コンテナ"}
+  - {target: 0xfa8, status: hypothesis, text: "57fcab: push   0xfa8                 ; id"}
+  - {target: 0xc, status: hypothesis, text: "57fcb2: add    ebx,0xc                 ; slot3"}
+  - {target: 0x588bd0, status: hypothesis, text: "57fcb5: call   0x588bd0            ; GetFloat(tile, 0xfa8) = クリックされた tile の id"}
+  - {target: 0x9828c0, status: hypothesis, text: "57fcba: call   0x9828c0            ; ftol"}
+  - {target: 0xFA8, status: hypothesis, text: "→ `[確定(命令)]` slot3 に渡るのは **クリックされた tile の id（`0xFA8`）を ftol した整数**。アローは id=-1 なので、この dispatch でアロー専用ハンドラに到達しない。"}
+  - {target: 0x595FC0, status: hypothesis, text: "**slot3 側は id を自分の XML の id と比較する**ことの実例（BookMenu slot3 = `0x595FC0`）:"}
+  - {target: 0x4, status: hypothesis, text: "595fc0: mov    eax,[esp+0x4]"}
+  - {target: 0x1f, status: hypothesis, text: "595fc4: cmp    eax,0x1f          ; 31"}
+  - {target: 0x595fd5, status: hypothesis, text: "595fca: jne    0x595fd5"}
+  - {target: 0x595f30, status: hypothesis, text: "595fcc: call   0x595f30"}
+  - {target: 0x20, status: hypothesis, text: "595fd5: cmp    eax,0x20          ; 32"}
+  - {target: 0x30, status: hypothesis, text: "595fda: mov    ecx,[esi+0x30]"}
+  - {target: 0xfe1, status: hypothesis, text: "`push 0xfe1` は exe 全体で **11 件**、内訳は **5 対（10 件）が SetFloat の 1.0/0.0 ペア**、残り 1 件が trait 名登録（`0x58a9d9`）。"}
+  - {target: 0xFE1, status: hypothesis, text: "**`GetFloat(tile, 0xFE1)` は 0 件** `[確定(アドレス)(negative)]`（＝ `clicked` を C++ が読む経路は無い。読むのは XML 評価器だけ）。"}
+  - {target: 0x57fc80, status: hypothesis, text: "ペアの位置: `0x57fc80/0x57fc92`、`0x580ec1/0x580ed3`、`0x580fb5/0x580fc7`、`0x58110b/0x58111d`、`0x5825e4/0x5825fa`。すべて「1.0 を書く →（clicksound/clickcount の数命令）→ 0.0 を書く」。"}
+  - {target: 0x588BD0, status: hypothesis, text: "- `GetFloat` = `0x588BD0`（`[tile+0x18]` のソート済み連結リストを線形探索、見つからなければ `fldz`。**`0x58BEE0` を call しない**＝読むだけでは評価しない）"}
+  - {target: 0x58CEB0, status: hypothesis, text: "- `SetFloat` = `0x58CEB0` → `0x58B220`（値レコード検索）→ `0x58CA00`。`0x58CA00` は値が変われば `[value+4]` を書き、`0x58CA40 call 0x58BEE0`（評価器）を呼ぶ。同値なら何も書かずに戻る（`0x58ca0e-0x58ca1d`）。"}
+  - {target: 0x58BEE0, status: hypothesis, text: "- `0x58BEE0`（評価器）の caller は **8 件のみ**（`0x58beca`/`0x58ca40`/`0x58cb48`/`0x58cbcf`/`0x58cc35`/`0x58cc4a`/`0x58cd15`/`0x58cfc2`）＝すべて値レイヤ内。フレーム毎の全走査 call は見当たらない。"}
+  - {target: 0x58BEE0, status: hypothesis, text: "- 依存はタイル横断（`0x58BEE0` 系が吐く文字列: `0xA6AB42 \"Loop Involves Tiles:\"` / `0xA6AB5E \"ERROR: Loop Detected\"` / `0xA6AAFD \"All references targeting %s have been nullified.\"`）→ 参照グラフ + 循環検出を持つ。"}
+  - {target: 0x57F9F0, status: hypothesis, text: "`0x57F9F0`（別関数。head 確認済み）`:0x57FA00`〜:"}
+  - {target: 0xff6, status: hypothesis, text: "57fa00: push   0xff6            ; xlist"}
+  - {target: 0x588bd0, status: hypothesis, text: "57fa07: call   0x588bd0         ; GetFloat(menu, xlist)"}
+  - {target: 0xa69070, status: hypothesis, text: "57fa0c: fcomp  QWORD PTR ds:0xa69070"}
+  - {target: 0x57fa79, status: hypothesis, text: "57fa17: jp     0x57fa79         ; 0 なら skip"}
+  - {target: 0xff5, status: hypothesis, text: "57fa21: push   0xff5            ; xscroll"}
+  - {target: 0x58e3b0, status: hypothesis, text: "57fa2a: call   0x58e3b0         ; ref 解決 → 対象 tile (ebx)"}
+  - {target: 0xa6906c, status: hypothesis, text: "57fa35: fld    DWORD PTR ds:0xa6906c"}
+  - {target: 0xfb3, status: hypothesis, text: "57fa3f: push   0xfb3            ; user5"}
+  - {target: 0x58ceb0, status: hypothesis, text: "57fa46: call   0x58ceb0         ; SetFloat(target, user5, const)"}
+  - {target: 0xff5, status: hypothesis, text: "57fa4b: push   0xff5"}
+  - {target: 0x588bd0, status: hypothesis, text: "57fa57: call   0x588bd0         ; GetFloat(menu, xscroll)"}
+  - {target: 0xfb3, status: hypothesis, text: "57fa5b: push   0xfb3"}
+  - {target: 0x58ceb0, status: hypothesis, text: "57fa62: call   0x58ceb0         ; SetFloat(target, user5, xscroll値)"}
+  - {target: 0xfb3, status: hypothesis, text: "57fa6d: push   0xfb3"}
+  - {target: 0x58ceb0, status: hypothesis, text: "57fa74: call   0x58ceb0         ; SetFloat(target, user5, 0.0)"}
+  - {target: 0x5934F0, status: hypothesis, text: "**ドラッグ有り。** エンジン側の共通ハンドラ `0x5934F0`（メッセージ `0xC` のときだけ動く: `0x5934f3 cmp DWORD PTR [esp+0xc],0xc; jne 0x5935b4`）。"}
+  - {target: 0x8, status: hypothesis, text: "5934f0: sub    esp,0x8"}
+  - {target: 0xc, status: hypothesis, text: "5934f3: cmp    DWORD PTR [esp+0xc],0xc"}
+  - {target: 0x1, status: hypothesis, text: "593501: push   0x1 / push 0x0 / call 0x582160   ; manager"}
+  - {target: 0x57d7f0, status: hypothesis, text: "593510: call   0x57d7f0        ; float を返す移動量ヘルパ（役割は推定）"}
+  - {target: 0x8, status: hypothesis, text: "593515: fstp   QWORD PTR [esp+0x8]"}
+  - {target: 0x57d7f0, status: hypothesis, text: "593519: call   0x57d7f0"}
+  - {target: 0xa2faa0, status: hypothesis, text: "59351e: fmul   QWORD PTR ds:0xa2faa0   ; 感度"}
+  - {target: 0x28, status: hypothesis, text: "593524: fadd   DWORD PTR [edi+0x28]"}
+  - {target: 0x8, status: hypothesis, text: "593527: fsubr  QWORD PTR [esp+0x8]"}
+  - {target: 0x9828c0, status: hypothesis, text: "59352b: call   0x9828c0        ; ftol → px"}
+  - {target: 0x8c, status: hypothesis, text: "593530: fld    DWORD PTR [esi+0x8c]   ; 累積 [this+0x8C]"}
+  - {target: 0x14, status: hypothesis, text: "59353d: fiadd  DWORD PTR [esp+0x14]   ; + px"}
+  - {target: 0x8, status: hypothesis, text: "593541: fstp   QWORD PTR [esp+0x8]"}
+  - {target: 0x588cf0, status: hypothesis, text: "593545: call   0x588cf0        ; 絶対 y（[esi+0x64] = marker tile）"}
+  - {target: 0x8, status: hypothesis, text: "59354a: fsubr  QWORD PTR [esp+0x8]     ; 累積 − absY"}
+  - {target: 0xfb6, status: hypothesis, text: "593551: push   0xfb6           ; user8 = 1 行あたり px"}
+  - {target: 0x588bd0, status: hypothesis, text: "59355a: call   0x588bd0        ; GetFloat(marker, user8)"}
+  - {target: 0x8, status: hypothesis, text: "59355f: fdivr  QWORD PTR [esp+0x8]     ; (累積 − absY) / user8 = 行数"}
+  - {target: 0xfb7, status: hypothesis, text: "593574: push   0xfb7           ; user9"}
+  - {target: 0x58ceb0, status: hypothesis, text: "593579: call   0x58ceb0        ; SetFloat(marker, user9, 番兵 -1e9)"}
+  - {target: 0x59359b, status: hypothesis, text: "59358b..0x59359b: 行数を int 化 → SetFloat(marker, user9, 行数)"}
+  - {target: 0x5935ae, status: hypothesis, text: "5935a0..0x5935ae: fldz    → SetFloat(marker, user9, 0.0)"}
+  - {target: 0x60, status: hypothesis, text: "- `[this+0x60]` = バー tile、`[this+0x64]` = マーカー tile、`[this+0x8C]` = ドラッグ累積 px（`[部分確定]`。フィールド名は未確定、役割は命令列から）。"}
+  - {target: 0x5934F0, status: hypothesis, text: "- `0x5934F0` と `0x5935C0` は関数ポインタ表 `0xA6B1C0` の **+0x14（slot5）/ +0x1C（slot7）** に格納（`0xA6B1D4` / `0xA6B1DC`）。同表は `vtable[-1]=0x60CF60` を持つが **0xA6B1C0 を指す dword は 0 件**（vtable ストアが無い）→ クラス名は未確定。"}
+  - {target: 0x5935C0, status: hypothesis, text: "- `0x5935C0`（slot7）は逆方向: `GetFloat(bar=[+0x60], user7)` → int 化（`imul 0x77777777` + `sar 6` の除算）→ `SetFloat(marker, user9, n)` → `0` → `user7` と比較し差があれば vtable+0x14 を call。"}
+  - {target: 0x5934F0, status: hypothesis, text: "**`user4` は jump（トラッククリック）でありドラッグではない**（`0x5934F0` は `0xFB2`(user4) を 1 度も push しない）。jump は XML 側 `(bottomside.clicked − topside.clicked) × user4`（§1-a `:133-137`）でのみ実装される。"}
+  - {target: 0x58A1C3, status: hypothesis, text: "- 条件2（アローの `<id>` と slot3 ハンドラ、clicked の経路）: **PASS** — `&generic;`=-1（`0x58A1C3`）、`0x57FC27` は `0xFE1`(clicked) 分岐、`ftol(id)` を slot3 に渡す、slot3 は id 比較（BookMenu `0x595FC0` vs `0x1F/0x20`）。"}
+  - {target: 0x5934F0, status: hypothesis, text: "- 条件3（ドラッグ有無の 1 行）: **PASS** — **ドラッグ有り**（`0x5934F0`、msg `0xC`、`user8`→行数→`user9`）。`user4` はドラッグでなく jump。"}
+  - {target: 0x5B6CC4, status: hypothesis, text: "2. **`0x5B6CC4` が MapMenu slot4 であることの再確認（LE 絶対検索 + dump）**"}
+  - {target: 0x5B6C90, status: hypothesis, text: "python3 (struct.pack('<I', 0x5B6C90)) -> 出現 1 件: file offset 0x66BEAC = VA 0xA6CCAC"}
+  - {target: 0xA6CC9C, status: hypothesis, text: "vtable base 0xA6CC9C（0xA6CCAC − 0x10）= slot4"}
+  - {target: 0xAC27B0, status: hypothesis, text: "vtable[-1] = 0xAC27B0 (COL) -> TypeDescriptor 0xB14398 -> \".?AVMapMenu@@\""}
+  - {target: 0x5B6CC4, status: hypothesis, text: "python3 (struct.pack('<I', 0x5B6CC4)) -> 出現 0 件（関数内部アドレスなのでデータ出現は無い）"}
+  - {target: 0x5B6CC4, status: hypothesis, text: "→ `0x5B6CC4` = `0x5B6C90`（MapMenu slot4）内の `push 0xfb5`。**スクロールではない**（前レーンの反証を dump/LE の両方で裏取り）。"}
+  - {target: 0xfe1, status: hypothesis, text: "grep -c \"push   0xfe1\" objdump_text.txt -> 11"}
+  - {target: 0x57fc80, status: hypothesis, text: "内訳: 5 対（0x57fc80/0x57fc92, 0x580ec1/0x580ed3, 0x580fb5/0x580fc7,"}
+  - {target: 0x58110b, status: hypothesis, text: "0x58110b/0x58111d, 0x5825e4/0x5825fa）+ 1 件 0x58a9d9（trait 名登録）"}
+  - {target: 0x588BD0, status: hypothesis, text: "→ GetFloat(0x588BD0) に渡す 0xfe1 は 0 件"}
+  - {target: 0x588BD0, status: hypothesis, text: "- `SetFloat(clicked, 1.0)` が**どの時点で**バー `user7`／マーカー `_value_scrolled_to` の再評価を起動するか（依存グラフの走査順）。`GetFloat(0x588BD0)` は評価を起こさず、`SetFloat` 経由の `0x58CA40 call 0x58BEE0` だけが評価器を呼ぶ、までは確定。1 click = 1 回の加算になるかは未実測。"}
+  - {target: 0x5934F0, status: hypothesis, text: "- `0x5934F0` の `user9` 3 連続書込み（番兵 ≈ -1e9 → 行数 → 0.0）が累積器とどう整合するか。番兵の意味（`0xA6B1F0` を float で読む値）は未確定。"}
+  - {target: 0x5934F0, status: hypothesis, text: "- `0x5934F0` / `0x5935C0` を所有するクラス名。`0xA6B1C0` は関数ポインタ表で、当該アドレスを指す dword が 0 件（vtable ストアなし）。"}
+  - {target: 0x58BEE0, status: hypothesis, text: "- フレーム毎に全タイルを評価するパスがあるか（`0x58BEE0` の caller 8 件は全て値レイヤ内で、フレーム走査 call は見つからない）。"}
+  - {target: 0x58BEE0, status: hypothesis, text: "1. `0x58BEE0`（評価器）の参照走査を実測し、「`clicked` 1.0 書き込み → `_value_scrolled_to` 再評価」の到達を確認する（本レーン最大の残点）。"}
+  - {target: 0xFA8, status: hypothesis, text: "2. `&generic;`(-1) のタイル生成時に id を採番するコードがあるか（`SetFloat(0xFA8)` の writer を `0xFA8` 直後が `0xFFFFFFFF` 比較の site で洗う）。"}
+  - {target: 0x5934F0, status: hypothesis, text: "3. `0x5934F0` の番兵値 `0xA6B1F0` と `_value_scrolled_to` の `<add me().user9>` の相互作用を、`0x58CA00` の同値 skip 条件と合わせて机上検算する。"}
 
 # v872_ae_scroll — スクロールの供給元（#256、`0x5B6CC4` 反証後 / レーン AE、read-only）
 

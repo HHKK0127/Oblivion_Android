@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x104, 0x5C8, 0xB332E0, 0x154, 0xB3BCF0, 0x284, 0xA96B78, 0x198, 0x1A0, 0xBA7FB0, 0x18C, 0xA96B58
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v217_process_havok_residuals2.md — process/Havok 残点第2束（V-204-1..5 ＋ v205 残点5件）
 

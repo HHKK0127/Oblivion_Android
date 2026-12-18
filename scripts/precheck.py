@@ -192,16 +192,18 @@ def lane_warnings():
     return warns
 
 
-# 検査 7: corpus front-matter（裁定 2026-12-18）。キーは閉集合、id は一意。
+# 検査 7: corpus front-matter v2（裁定 4 で v2 キーを追加）。キーは閉集合、id は一意。
 FM_KEYS = (
     "id", "title", "claim", "status", "kind", "targets", "evidence",
     "part", "alias_of", "id_prev", "created",
+    "claims", "children", "parent", "split", "superseded_by",
 )
 FM_REQUIRED = {
     "id", "title", "claim", "status", "kind", "targets", "evidence", "created",
 }
-FM_KINDS = {"確定", "部分確定", "推測", "裁定", "記録", "legacy"}
+FM_KINDS = {"確定", "部分確定", "推測", "裁定", "記録", "legacy", "hub"}
 FM_STATUS = {"confirmed", "hypothesis", "refuted"}
+FM_SPLIT = {"none", "done"}
 FM_ID_RE = re.compile(r"^(?:v\d+[a-c]?|x\d{3})$")
 
 
@@ -214,24 +216,53 @@ def frontmatter_corpus_files():
     return sorted(set(found))
 
 
-def check_frontmatter_file(path):
-    """1 ファイルの front-matter 検査。戻り値は (行番号, メッセージ) のリスト。"""
+def parse_frontmatter_file(path):
+    """1 ファイルを解析し (fails, meta) を返す。"""
     fails = []
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
             lines = f.read().splitlines()
     except OSError:
-        return [(1, "front-matter を読めません")]
+        return [(1, "front-matter を読めません")], None
     if not lines or not lines[0].startswith("id: "):
-        return [(1, "front-matter 欠落（先頭が id: でない）")]
+        return [(1, "front-matter 欠落（先頭が id: でない）")], None
     header = []
     for i, line in enumerate(lines, 1):
         if not line.strip():
             break
         header.append((i, line))
     kv = {}
+    claims = []
+    claims_open = False
+    claims_block_empty = False
     for ln, line in header:
-        m = re.match(r"^([a-z_]+): (.*)$", line)
+        if line.startswith("  - "):
+            if not claims_open:
+                fails.append((ln, "front-matter 形式不正（claims 外のインデント）"))
+                continue
+            m = re.match(r"^  - \{(.*)\}(?:\s+#.*)?$", line)
+            if not m:
+                fails.append((ln, "claims 要素形式不正: %r" % line[:50]))
+                continue
+            inner = m.group(1)
+            tm = re.search(r"(?:^|,\s*)target:\s*([^,}]*)", inner)
+            target = tm.group(1).strip().strip("\"'") if tm else ""
+            if not target:
+                fails.append((ln, "claims 要素に target 欠落"))
+            sm = re.search(r"(?:^|,\s*)status:\s*([^,}]*)", inner)
+            cst = sm.group(1).strip().strip("\"'") if sm else ""
+            if cst and cst not in FM_STATUS:
+                fails.append((ln, "claims status が 3 値以外: %s" % cst))
+            if not re.search(r"(?:^|,\s*)text:\s*", inner):
+                fails.append((ln, "claims 要素に text 欠落"))
+            if target:
+                claims.append(target)
+            continue
+        if line.startswith(" ") or line.startswith("\t"):
+            fails.append((ln, "front-matter 形式不正: %r" % line[:40]))
+            continue
+        claims_open = False
+        m = re.match(r"^([a-z_]+):\s?(.*)$", line)
         if not m:
             fails.append((ln, "front-matter 形式不正: %r" % line[:40]))
             continue
@@ -241,6 +272,15 @@ def check_frontmatter_file(path):
         if k in kv:
             fails.append((ln, "キー重複: %s" % k))
         kv[k] = v
+        if k == "claims":
+            if v == "[]":
+                claims_block_empty = True
+            elif v == "":
+                claims_open = True
+            else:
+                fails.append((ln, "claims は YAML リストのみ（[] またはブロック）"))
+    if claims_open and not claims and not claims_block_empty:
+        fails.append((1, "claims 要素が空（要素なし）"))
     missing = sorted(FM_REQUIRED - set(kv))
     if missing:
         fails.append((1, "必須キー欠落: %s" % ", ".join(missing)))
@@ -252,18 +292,40 @@ def check_frontmatter_file(path):
         fails.append((1, "id とファイル名が不一致: id=%s file=%s" % (idv, base)))
     kind = kv.get("kind", "")
     if kind and kind not in FM_KINDS:
-        fails.append((1, "kind が既知 6 値以外: %s" % kind))
+        fails.append((1, "kind が既知 7 値以外: %s" % kind))
     if idv.startswith("x") and kind and kind != "legacy":
         fails.append((1, "x 系列の kind は legacy が必要: %s" % kind))
     status = kv.get("status", "")
     if status and status not in FM_STATUS:
         fails.append((1, "status が 3 値以外: %s" % status))
+    split = kv.get("split", "")
+    if split and split not in FM_SPLIT:
+        fails.append((1, "split が none|done 以外: %s" % split))
+    children = []
+    if kv.get("children"):
+        raw = kv["children"].strip()
+        if not (raw.startswith("[") and raw.endswith("]")):
+            fails.append((1, "children 形式不正: %s" % raw[:40]))
+        else:
+            children = [x.strip().strip("\"'") for x in raw[1:-1].split(",") if x.strip()]
+    meta = {
+        "id": idv, "kind": kind, "split": split, "children": children,
+        "parent": kv.get("parent", "").strip().strip("\"'"),
+        "claims": claims, "rel": path,
+    }
+    return fails, meta
+
+
+def check_frontmatter_file(path):
+    """1 ファイルの front-matter 検査（後方互換ラッパ）。"""
+    fails, _ = parse_frontmatter_file(path)
     return fails
 
 
 def frontmatter_failures(paths):
-    """検査 7: 指定ファイル群の front-matter 検証（重複 id を含む）。"""
+    """検査 7: 指定ファイル群の front-matter v2 検証（cross-ref を含む）。"""
     msgs = []
+    metas = []
     seen = {}
     for path in paths:
         rel = path
@@ -271,19 +333,50 @@ def frontmatter_failures(paths):
             rel = os.path.relpath(path, REPO)
         except ValueError:
             pass
-        for ln, msg in check_frontmatter_file(path):
+        fails, meta = parse_frontmatter_file(path)
+        for ln, msg in fails:
             msgs.append("%s:%s: %s" % (rel, ln, msg))
-        try:
-            with open(path, encoding="utf-8", errors="replace") as f:
-                first = f.readline().strip()
-        except OSError:
+        if meta is None:
             continue
-        if first.startswith("id: "):
-            idv = first[4:].strip()
+        meta["rel"] = rel
+        metas.append(meta)
+        idv = meta["id"]
+        if idv:
             seen.setdefault(idv, []).append(rel)
     for idv, files in sorted(seen.items()):
         if len(files) > 1:
             msgs.append("重複 id: %s (%s)" % (idv, ", ".join(files)))
+    by_id = {}
+    for m in metas:
+        if m["id"] and m["id"] not in by_id:
+            by_id[m["id"]] = m
+    for m in metas:
+        rel = m["rel"]
+        kind = m["kind"]
+        split = m["split"]
+        children = m["children"]
+        parent = m["parent"]
+        if kind == "hub":
+            if split != "done":
+                msgs.append("%s: split と実体の不一致（kind=hub だが split=%s）" % (rel, split or "-"))
+            if not children:
+                msgs.append("%s: hub の children が空" % rel)
+            for cid in children:
+                cm = by_id.get(cid)
+                if cm is None:
+                    msgs.append("%s: hub の children が実在しない: %s" % (rel, cid))
+                elif cm["parent"] != m["id"]:
+                    msgs.append("%s: parent 逆参照不一致（child %s の parent=%s）" % (rel, cid, cm["parent"] or "-"))
+        elif split == "done":
+            msgs.append("%s: split と実体の不一致（split=done だが kind=%s）" % (rel, kind or "-"))
+        if kind != "hub" and children:
+            msgs.append("%s: children があるが kind=hub ではない" % rel)
+        if parent:
+            pm = by_id.get(parent)
+            if pm is None:
+                msgs.append("%s: parent が実在しない: %s" % (rel, parent))
+            elif pm["kind"] != "hub" or m["id"] not in pm["children"]:
+                msgs.append("%s: parent 逆参照不一致（parent=%s の children に %s なし）" % (rel, parent, m["id"]))
     return msgs
 
 

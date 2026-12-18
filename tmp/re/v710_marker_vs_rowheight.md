@@ -6,6 +6,10 @@ kind: 確定
 targets: none
 evidence: 確定(XML), 確定, 部分確定, 未確定
 created: 2026-12-07
+split: none
+claims:
+  - {target: 725b5f20, status: hypothesis, text: "- **含意（t#228）**: marker は 93 行用（h=64,y=15）。Done は 44 行で**高さが足りず clamp（実効 29 canvas）**になるのが port の stopgap（`ui_button.cpp:155`）。Done は原作では `button_long`（marker 対象外）＝`v705`。→ **Done から marker を外す（`725b5f20` 済）**が正しく、clamp 節は他短ボタン用の保険。"}
+  - {target: 72653076, status: hypothesis, text: "- 効くチケット: **t#228**・**#234 ③**。証拠 `docs/evidence/234/09-14`（保全済 `72653076`）。"}
 
 # v710 — 押下 marker の寸法 vs 行高 93 / Done 44（t#228）
 

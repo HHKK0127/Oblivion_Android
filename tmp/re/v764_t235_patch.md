@@ -6,6 +6,19 @@ kind: 確定
 targets: 0x1200, 0x960, 0x1017, 0x1920, 0x421
 evidence: 部分確定, 推測
 created: 2026-12-09
+split: none
+claims:
+  - {target: 806ef22e, status: hypothesis, text: "- 基準 commit: **`806ef22e`**（HEAD。`806ef22eacd6a7e273ebe27750a1359ead7a4fac`）。基準が動いたら本パッチを再生成する。"}
+  - {target: 3ad04c6e, status: hypothesis, text: "- **最終検証（2026-12-09, HEAD `3ad04c6e`）: `git apply --check` = OK**。`git log --oneline 806ef22e..HEAD -- app/src/main/cpp/engine/renderer.cpp` は**空**（`065f1f4e` 以前/以降とも変更 0 件）。→ **陳腐化なし**（再生成不要）。"}
+  - {target: 0x960, status: hypothesis, text: "| 1280x960（既定エミュ） | 1.0 | `[100, 600)` | `[130, 830)` |"}
+  - {target: 0x1200, status: hypothesis, text: "| 1920x1200（repro_t235） | 1.25 | `[125, 750)` | `[162.5, 1037.5)` |"}
+  - {target: 0x421, status: hypothesis, text: "| 960x421（Echo Show 5 相当） | 0.4385 | `[43.85, 263.12)` | `[57.01, 363.99)` |"}
+  - {target: 0x1200, status: hypothesis, text: "- repro 実測の面板 `x=127..748`（`docs/evidence/235/repro_t235.md:49`）と整合（導出 `[125,750)` が内包）。`[部分確定]`（repro は 1920x1200。矩形値はその画面のもの）"}
+  - {target: 806ef22e, status: hypothesis, text: "### 4. 差分（基準 commit `806ef22e`）`[確定(アドレス)]`"}
+  - {target: 0x1920, status: hypothesis, text: "// Physical screen (e.g., 1080x1920) differs from GL viewport (e.g., 1920x1017)."}
+  - {target: 0x1200, status: hypothesis, text: "- 既存 repro のパネル外タップ `(1750,200)`（`docs/evidence/235/repro_t235.md:104-109`、title が反応）を導出矩形で判定すると `1920x1200` で x=1750 ≥ 750＝**外**、y=200 ∈ `[162.5,1037.5)` → `inside=False` → `Title` ラッチ → title 枝。修正後も維持される。`[確定(実行)]`"}
+  - {target: 0x960, status: hypothesis, text: "- パネル行 `(360,407)`（repro Face 行）は同画面で `inside=True`（x∈[125,750), y∈[162.5,1037.5)）。既定 `1280x960` の bug 証拠座標 `(424,283)`・`(250,302)` も `inside=True`。→ 矩形が陽性側を捕れている。`[確定(実行)]`"}
+  - {target: 806ef22e, status: hypothesis, text: "- 2026-12-09 作成（v764）。基準 `HEAD = 806ef22e`。手段 = ソース読み（現行 `renderer.cpp`／`race_sex_panel.cpp/.h`）＋ python 検算＋ `git apply --check`＋ `precheck`。"}
 
 # v764 — t#235 修正パッチ（title 上の chargen パネルがタッチを受け取らない）
 

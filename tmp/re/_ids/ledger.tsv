@@ -792,5 +792,6 @@ x005	tmp/re/x005_v4v9_unresolved_report.md	legacy	active	corpus
 v953	tmp/re/v953_idmap.tsv	記録	active	infra
 v954	tmp/re/v954_claim_audit.md	記録	active	aj
 v968	tmp/re/v968_multiclaim_list.md	記録	active	corpus
-v969	tmp/re/v969_nif_block_census.md	記録	reserved	ak
-v970	tmp/re/v970_sound_paths.md	記録	reserved	al
+v969	tmp/re/v969_nif_block_census.md	記録	active	ak
+v970	tmp/re/v970_sound_paths.md	記録	active	al
+v971	tmp/re/v971_split_plan.tsv	記録	active	infra

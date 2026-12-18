@@ -6,6 +6,108 @@ kind: 確定
 targets: 0xFB1, 0x5C4630, 0x5C472D, 0x5CA010, 0xfae, 0x5C28F0, 0x5CC107, 0x5C6EA0, 0xA6D2D8, 0x57B7E0, 0x5C2B50, 0x5C30C0
 evidence: 確定(命令), 確定(XML), 確定, 部分確定, 推測, 未確定
 created: 2026-12-10
+split: none
+claims:
+  - {target: 0x62, status: hypothesis, text: "- 目的: `user0 = clicked + user3`（level 再計算）の永続化機構＝**`user3` の書き手**を XML/C++ 両面で特定する。あわせて id `0x62`(98) の commit 経路、id `0xA`(10) の `0x5C2730`/`0x5C30C0` を確定する。"}
+  - {target: 0xFB1, status: hypothesis, text: "- `push 0xFB1` の全 site = **189**。直後 call で分類: **`SetFloat(0x58CEB0)` = 131（writer）** / `SetString(0x58CED0)` = 27 / `GetFloat(0x588BD0)` = 22（reader）/ 登録 `0x58A0A0` = 1。"}
+  - {target: 0x5C472D, status: hypothesis, text: "| `0x5C472D` | `5c472d: 68 ae 0f 00 00 push 0xfae` → `call 0x588bd0`(GetFloat user0) → `5c4739: d9 e0 fchs` → `5c473f: push 0xfb1` → `call 0x58ceb0` | **`user3 := -user0`** |"}
+  - {target: 0x5C4751, status: hypothesis, text: "| `0x5C4751` | `5c474b: d9 ee fldz` → `push 0xfb1` → `call 0x58ceb0` | 続けて **`user3 := 0`**（net = reset） |"}
+  - {target: 0x5C6F74, status: hypothesis, text: "| `0x5C6F74` | `push 0xfae`→GetFloat→`fchs`→`push 0xfb1`→SetFloat（`0x5C3440` の item tile） | `user3 := -user0` |"}
+  - {target: 0x5C2B50, status: hypothesis, text: "| `0x5C2B50` | `GetFloat(0xFAE)`→`fchs`→`SetFloat(0xFB1)`; `fld [esp+0xc]`→`SetFloat(0xFB1)`; `fldz`→`SetFloat(0xFB1)` | `user3 := -user0`; `:= arg`; `:= 0`（**reset**。caller 8: `0x5C4BB9`/`0x5C5C0C`/`0x5C80B3`/`0x5C847A`/`0x5C890C`/`0x5C8F8A`/`0x5C9A8A`/`0x5CC10F`） |"}
+  - {target: 0x5C8AF9, status: hypothesis, text: "| `0x5C8AF9`/`0x5C8BA9`/`0x5C9E25` | `call 0x5C3440`（item tile）→ `fld [0xA6D2D8]` → `push 0xfb1` → SetFloat | `user3 := [0xA6D2D8]`（**= `0xCF000000` = -2147483648.0、sentinel**） |"}
+  - {target: 0x5CC107, status: hypothesis, text: "| `0x5CC107` | `call 0x5C3440` → `push eax; call 0x5C2B50`（`add eax,1; add ebx,4; cmp eax,0x10`） | **16 item ループ**で各 item の user3 を reset |"}
+  - {target: 0x5C4000, status: hypothesis, text: "- **`user3 := user0`（正の retain）は RaceSex 帯（0x5C4000-0x5D0000）に 0 件**（`GetFloat(0xFAE)`→`SetFloat(0xFB1)` の連続を機械走査。`fchs` 付きのみ検出）。`[確定(アドレス)]`"}
+  - {target: 0xFB1, status: hypothesis, text: "- **書き手 = C++**（`SetFloat(0xFB1)`、131 site）。XML は静的置値と読みのみ。"}
+  - {target: 0x5CC107, status: hypothesis, text: "- **トリガ = item 構築/更新**（`0x5CC107` の 16-item ループが `0x5C3440`（item tile 取得）→ `0x5C2B50`（user3 reset））。**click の DOWN/UP ではない**。"}
+  - {target: 0x62, status: hypothesis, text: "## 3. id `0x62`(98) の commit 経路（`0x5C91E0`）"}
+  - {target: 0x5C91E0, status: hypothesis, text: "- `0x5C91E0` 本体の call 列（実読）:"}
+  - {target: 0xb333c4, status: hypothesis, text: "5c920d: mov ecx,ds:0xb333c4      ; Player singleton"}
+  - {target: 0x170, status: hypothesis, text: "5c9215: mov edx,[eax+0x170]      ; Player vtable+0x170 (=0x526F00)"}
+  - {target: 0x65d750, status: hypothesis, text: "5c9228/38/4c: call 0x65d750      ; Player 状態取得（3 回、[+0x98] 検査）"}
+  - {target: 0x716620, status: hypothesis, text: "5c9280/92dd: call 0x716620       ; TESForm/ref 系"}
+  - {target: 0x405ce0, status: hypothesis, text: "5c932b: call 0x405ce0"}
+  - {target: 0x525a70, status: hypothesis, text: "5c934a: call 0x525a70"}
+  - {target: 0x527c90, status: hypothesis, text: "5c9353: call 0x527c90"}
+  - {target: 0x52cd50, status: hypothesis, text: "5c936f: call 0x52cd50"}
+  - {target: 0x5551c0, status: hypothesis, text: "5c938c/93ac: call 0x5551c0"}
+  - {target: 0x5c2f20, status: hypothesis, text: "5c93b4: call 0x5c2f20            ; ★ sex toggle（v365 既知）"}
+  - {target: 0x526ce0, status: hypothesis, text: "5c93c8: call 0x526ce0"}
+  - {target: 0x62, status: hypothesis, text: "- → id `0x62` = **「確定/Done」**で、Player の race/sex を確定適用（`0x5C2F20` = sex toggle を含む）。`[部分確定]`"}
+  - {target: 0x5C28F0, status: hypothesis, text: "- **`0x5C28F0`（`0x589B70(0x40C=1036)`=GetMenuByID(RaceSexMenu) → `0x5898F0`(Menu) → `SetFloat(0x1772, 2.0)` + `0x584740` + `0x5FAEA0`）の直接 caller は 0 件**（`call 0x5C28F0` 全走査 0）。→ vtable/間接経由 or 未使用。**`0x5C91E0` は `0x5C28F0` を直接呼ばない**。`[確定(アドレス)(negative)]`"}
+  - {target: 0xA, status: hypothesis, text: "## 4. id `0xA`(10) の `0x5C2730` / `0x5C30C0`"}
+  - {target: 0x5C2730, status: hypothesis, text: "- `0x5C2730`（id 0xA の分岐先）: `0x580120` 相当の UI 同期の後、**`0xFD3`(font) と `0xFD4`(wrapwidth) を GetFloat→f2i→`0x57D2D0`/`0x57D2D0` へ反映**（`5c2746 push 0xfd3` / `5c2764 push 0xfd4`）。"}
+  - {target: 0x5C30C0, status: hypothesis, text: "- `0x5C30C0`: **`0xFDE`(string) を `SetString(0x58CED0)`**（`5c30d3 push 0xfde`）＋ `0x580120`。"}
+  - {target: 0x5C30C0, status: hypothesis, text: "- **訂正**: 指示文の「`0x5C30C0` が `0xFD8` を書く」は**誤り**。`0xFD8`=ishtml であり、`0x5C2730`/`0x5C30C0` は `0xFD3`/`0xFD4`（font/wrapwidth）と `0xFDE`（string）を扱う。`[確定(アドレス)(negative)]`"}
+  - {target: 0x5CC2AD, status: hypothesis, text: "- **`user0` の再計算順**: `user0` を先に再計算（`clicked`/`user3` を読む）→ その値で選択を判定（`0x5CC2AD` の `GetFloat(user0)` 比較）。**`user0` を書いてから `user3` を書く逆順にしない**（`user3` は基準、`user0` は導出）。"}
+  - {target: 0xFE1, status: hypothesis, text: "- → **「評価器の要否」の新規起票は不要**。実装規模の論点は「評価器の存在」ではなく、**`clicked`(0xFE1)/`user3`/menu cmd をこの評価器のランタイムに配線する**部分。"}
+  - {target: 0x58B84B, status: hypothesis, text: "- **乖離 1 件**: port の `last()` = 「直前に宣言された tile」（`menu_xml_interpreter.cpp:368` コメント「the tile declared just before the current one」）だが、原作 `last()` は `0x58B84B: mov ecx,esi; call 0x5898F0; mov eax,[eax+0x10]`（= Menu の `+0x10`）で**意味が異なる**（v796 `[部分確定]`）。→ L2 後の走査対象。`[確定(ソース)]`"}
+  - {target: 0xFB1, status: hypothesis, text: "- `push 0xFB1` の 189 件を call で分類（writer 131 / reader 22 / string 27 / 登録 1）。同時に `GetFloat(0xFAE)`→`SetFloat(0xFB1)` を RaceSex 帯で走査し、`fchs` 付き（`-user0`）のみ検出（正の retain 0 件）。"}
+  - {target: 0x5C28F0, status: hypothesis, text: "- `call 0x5C28F0` 全走査 0 件（直接 caller なし）＝「`0x5C91E0` は `0x5C28F0` を呼ばない」の裏取り。"}
+  - {target: 0x5C91E0, status: hypothesis, text: "- `0x5C91E0` の id `0x62` が「確定」か「キャンセル」か（Player 適用先の詳細）。"}
+  - {target: 0x5C28F0, status: hypothesis, text: "- `0x5C28F0` の呼出経路（vtable/間接）。"}
+  - {target: 7203bb9c, status: hypothesis, text: "- `git merge-base --is-ancestor 7203bb9c b887d2ff` = **YES**（`7203bb9c` は `b887d2ff` の**祖先**）。`git branch --contains 7203bb9c`/`b887d2ff` とも `* master`、`git worktree list` の master worktree は `b887d2ff`。"}
+  - {target: 7203bb9c, status: hypothesis, text: "- → **矛盾なし**。`7203bb9c`（実装セッションの #236 ゲート）は **`b887d2ff` の landing 時点で既に履歴内**（=祖先）にあった。新規事象ではない。`HEAD==origin==b887d2ff` は我々の worktree（master）の等式として正しい。`[確定]`"}
+  - {target: 0x5CC107, status: hypothesis, text: "### B. `0x5CC107` の発火頻度（本件の核心）"}
+  - {target: 0x5CC107, status: hypothesis, text: "- `0x5CC107` を含む関数 = **`0x5CA010`**。その先頭は `push 0x40C; call 0x589B70`（=GetMenuByID(1036=RaceSexMenu)）→ 存在すれば `0x5CC1DD` へ、無ければ `0x582160(0,1)` で生成。→ **`0x5CA010` は RaceSexMenu の「open/生成」関数**。`[確定(アドレス)]`"}
+  - {target: 0x5CC107, status: hypothesis, text: "- `0x5CC107` ← `0x5CA010` ← **`0x57B7E0`**（`0x582160` で menu manager 取得 → `[+0x1c]`/`[+0x68]` 検査 → `[+0x68].user0(0xFAE)==2.0`(0xA379B4) ゲート → `0x9832E6` cast → `0x5CA010(1)`）。"}
+  - {target: 0x57B7E0, status: hypothesis, text: "- `0x57B7E0` ← **`0x505850`**（`if [0xB333C4](Player)!=0 call 0x57B7E0; return 1`。LE 参照 `0x70D6E8` に 1 件＝vtable/関数表スロット）／ **`0x66EAF0`**（engine、direct caller 15）。"}
+  - {target: 0x5C472D, status: hypothesis, text: "- `0x5C472D` ← `0x5C4630` ← `0x5CA53A`/`0x5CA5C9`/`0x5CA5EB`/`0x5CA652`/`0x5CA674`（0x5CAxxx）。"}
+  - {target: 0x5C6F74, status: hypothesis, text: "- `0x5C6F74` ← `0x5C6EA0` ← `0x5CBC9F`/`0x5CDBDD`。"}
+  - {target: 0x5CC107, status: hypothesis, text: "- → **item build（`0x5CC107`）は「メニュー open/生成時」**（`0x5CA010` が `GetMenuByID(0x40C)` で存在チェックし、無い時のみ構築）。(b)/(c) ではない。`[部分確定]`（`0x66EAF0`/`0x505850` の完全な呼出周期は未確定）"}
+  - {target: 0xA6D2D8, status: hypothesis, text: "- `0xA6D2D8` の全参照 = **19 件、すべて `fld DWORD PTR ds:0xa6d2d8`**（`0x5C4590`/`0x5C5FFF`/…/`0x802B3A`/`0x88DE94`/`0x88DF51`）。**`cmp`/`comisd` で `0xA6D2D8` を比較する site は 0 件**。"}
+  - {target: 0xFB1, status: hypothesis, text: "- `0xFB1` を `INT_MIN`(0x80000000)/`0xCF000000` と比較する命令も **0 件**。"}
+  - {target: 0xFAE, status: hypothesis, text: "- 全 exe で **`push 0xFAE` + `GetFloat(0x588BD0)` → 8 命令以内に `push 0xFB1` + `SetFloat(0x58CEB0)`** を機械走査 → **3 件、すべて `fchs` 付き（= `-user0`）**:"}
+  - {target: 0x5C2B55, status: hypothesis, text: "- `0x5C2B55→0x5C2B67`（**帯外**、`0x5C2B50` 内）"}
+  - {target: 0x5C472D, status: hypothesis, text: "- `0x5C472D→0x5C473F`（帯内）/ `0x5C6F74→0x5C6F86`（帯内）"}
+  - {target: 0xFB1, status: hypothesis, text: "- `push 0xFB1` + `SetFloat` の writer = **131**。うち **帯内(0x5C4000-0x5D0000) = 51 / 帯外 = 80**（0x59=11 / 0x5A=24 / 0x5B=16 / 0x5C=4 / 0x5D=25）。"}
+  - {target: 0x5C28F0, status: hypothesis, text: "### F. `0x5C28F0` の直接 caller 0（間接も確認）"}
+  - {target: 0x5C28F0, status: hypothesis, text: "- exe 全体で LE 絶対 `F0 28 5C 00` を検索 → **0 件**（`0x5C28F0` を指す dword が vtable/関数ポインタ表にも無い）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- 参考: `0x5CA010`/`0x5C4630`/`0x5C6EA0`/`0x57B7E0`/`0x66EAF0` も LE 出現 **0**（direct 呼出のみ）。"}
+  - {target: 0x5C4630, status: hypothesis, text: "- `0x5C4630`（func `0x5C4630`-`0x5C47F3`）の caller = `0x5CA53A`/`0x5CA5C9`/`0x5CA5EB`/`0x5CA652`/`0x5CA674` — **すべて `0x5CA010`（0x5CA010-0x5CC1CA）内**。"}
+  - {target: 0x5C6EA0, status: hypothesis, text: "- `0x5C6EA0`（func `0x5C6EA0`-`0x5C7061`）の caller = `0x5CBC9F`（**`0x5CA010` 内**）/ `0x5CDBDD`（func `0x5CDA30`-`0x5CDEEA`）。"}
+  - {target: 0x5CDA30, status: hypothesis, text: "- `0x5CDA30` ← `0x5CE2B4`（func `0x5CDEF0`-`0x5CE561`）← `0x5CE613`（**`0x5CE570` = RaceSexMenu vtable slot11 内**）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- **click dispatch（slot3 = `0x5CC200`-`0x5CDA23`）は `0x5C4630`/`0x5C6EA0` を call しない**（dispatch 範囲からの直接 caller = **0**）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- → **`user3 := -user0` は click dispatch 配下にない**。到達元 = `0x5CA010`（open/build）と **RaceSexMenu slot11（`0x5CE570`）**。→ B の結論（**open/refresh 時**）を維持。`[部分確定]`（slot11 の呼出周期は未確定）"}
+  - {target: 0x57B7E0, status: hypothesis, text: "**2. `0x57B7E0` の `[+0x68].user0 == 2.0`**"}
+  - {target: 0x57B7E0, status: hypothesis, text: "- `0x57B7E0` の `0x582160(0,1)` = **manager singleton**（`0xB3A6E0`、`0x582160` 先頭 `mov eax,ds:0xb3a6e0`）。その `[+0x68]` = **MenuRoot**（v796: `screen()` = `[manager+0x68]`、名前 `MenuRoot`）。"}
+  - {target: 0xA6D2D8, status: hypothesis, text: "- INT_MIN（`[0xA6D2D8]`）を積む 3 サイト（`0x5C8AF9`/`0x5C8BA9`/`0x5C9E25`）はいずれも **`user3 := INT_MIN` → `user3 := [esp+X]` → `user3 := 0.0`**（`fldz`）の 3 連続 SetFloat。**間に clamp 命令なし**。"}
+  - {target: 0xFAE, status: hypothesis, text: "- `GetFloat(0xFAE)` と `SetFloat(0xFB1)` が**同一関数に共存**する関数 = **44**。うち **`user0` 読 → 8 命令以内に `user3` 書 の直接ペア = 3（すべて `fchs`）**（`0x5C2B55→0x5C2B67` / `0x5C472D→0x5C473F` / `0x5C6F74→0x5C6F86`）。"}
+  - {target: 0xFAE, status: hypothesis, text: "- **帯外 writer 80 のうち `GetFloat(0xFAE)` 由来は 0**（直接ペア 3 = 帯内 2 ＋ 帯外 1=`0x5C2B67`。これは `fchs` で retain でない）。→ 帯外 80 は `user0` 以外の源から書いており、D と両立する。"}
+  - {target: 7203bb9c, status: hypothesis, text: "**6. A の文言**（上で訂正済）: `7203bb9c` は `b887d2ff` の **landing 時点で既に履歴内**（祖先）。新規事象ではない。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- LE 絶対検索の陽性対照: **`0x5CC200` → 1 件**（`0x66C598` = RaceSexMenu vtable slot3 の格納）、**`0x595FC0` → 1 件**（`0x66A540` = BookMenu vtable slot3）。→ **検索器は vtable スロット値を検出できる**（陽性成立）。"}
+  - {target: 0x5C28F0, status: hypothesis, text: "- `0x5C28F0` → **0 件**（`0x5CA010`/`0x5C4630`/`0x5C6EA0`/`0x5CDA30`/`0x5CDEF0` も 0）。"}
+  - {target: 0x2C, status: hypothesis, text: "- slot11（`[menu+0x2C]`）の caller = **23 site（すべて間接）**、所属関数は engine 帯（`0x899B6A`/`0x89B3CC`/`0x89D0C4`/`0x8D33E0`/`0x8F59E0`/`0x92A350` …）。基底 `Menu` slot11 = `0x60D0A0: ret`（no-op）、RaceSexMenu slot11 = `0x5CE570`。"}
+  - {target: 0x5C472D, status: hypothesis, text: "- **`0x5C472D`/`0x5C4751` は同一基本ブロック**（`0x5C472D`〜`0x5C476A` に `jcc` なし）: `user3 := -user0`（`0x5C4746`）→ `:= 0`（`0x5C4758`）→ `:= 0`（`0x5C476A`）。"}
+  - {target: 0x5C4630, status: hypothesis, text: "- `0x5C4630`: `0x585410(0xA6D318, arg)`（`0xA6D318` = **`\"race_template_toggle\"`**）で**名前からタイルを取得** → `esi` = その tile → `esi` に user3 を書く（`ecx=esi`）。**`this`(edi) ではない**。"}
+  - {target: 0x5C6EA0, status: hypothesis, text: "- `0x5C6EA0`/`0x5C8AF9`: `call 0x5C3440`（item tile 取得）の戻り（`eax`→`esi`/`ebp`）に user3 を書く。"}
+  - {target: 0x5C2B50, status: hypothesis, text: "- `0x5C2B50`: 引数（`[esp+8]`）= `0x5CC107` ループが `0x5C3440` の戻り（item tile）を渡す → item tile に書く。"}
+  - {target: 0x5C8AF9, status: hypothesis, text: "- `0x5C8AF9`〜`0x5C8B26` は**同一基本ブロック**（`jcc` なし）: `user3 := INT_MIN`（`0x5C8B00`）→ `:= [esp+0x1c]`（`0x5C8B14`）→ `:= 0.0`（`0x5C8B26`）。"}
+  - {target: 0x1c, status: hypothesis, text: "- → INT_MIN と `[esp+0x1c]` は**死書込み**、実効 = **`0.0`**。→ 「clamp 用の負値」に戻さず、**「INT_MIN は書くが即上書き、実効なし」**で確定。`[確定(アドレス)]`"}
+  - {target: 0x5C4630, status: hypothesis, text: "**C. `0x5C4630` の write は無条件（指摘 C）**"}
+  - {target: 0x5C4630, status: hypothesis, text: "- `0x5C4630`（`0x5C4630`-`0x5C47F3`）内の `jcc` は **1 件のみ**、write 列（`0x5C472D`-`0x5C476A`）の直前は**直線**（SetFloat 連続）。→ **`user3 := 0` は引数非依存・無条件**。5 caller の引数（`[esi+0x40]`/`[esi+0x44]`/`[esi+0x48]`）は `0x585410(name, arg)` の lookup 用で、書込み条件には使われない。→ 「open で無条件 0」維持。`[確定(アドレス)]`"}
+  - {target: 0x57F9F0, status: hypothesis, text: "- slot3（click）= **input 経路**（`0x57F9F0` = Tile::HandleClick）。slot11 = **engine 帯（`0x89`-`0x92`、23 site）**。両者は**別経路**。"}
+  - {target: 0xA6D318, status: hypothesis, text: "**4. `0xA6D318` の型**"}
+  - {target: 0xA6D318, status: hypothesis, text: "- `0xA6D318` = **`const char*`**（`.rdata` の文字列 `\"race_template_toggle\"` の先頭 VA）。**trait id ではない**（trait id は `0xFA8` 級の小整数）。"}
+  - {target: 0x585410, status: hypothesis, text: "- `0x585410(name_ptr, ...)` = **名前でタイルを引く**経路 → **v790 の一般則「消費は (a) 即値 id と (b) 名前解決の 2 経路」の (b) の実例**。`[確定(アドレス)]`"}
+  - {target: 0x5C8AF9, status: hypothesis, text: "- `0x5C8AF9`/`0x5C8BA9`/`0x5C9E25` の `SetFloat(user3, INT_MIN)` は **`[確定(命令)(negative)]`**: 同一基本ブロック内で直後に `[esp+X]`→`0.0` と上書きされ、**実効なし**。「sentinel」に戻さない。"}
+  - {target: 0x5C4630, status: hypothesis, text: "**3. `0x5C4630` の唯一の jcc は write 列の後方 → 無条件**"}
+  - {target: 0x5C4630, status: hypothesis, text: "- `0x5C4630` 内の jcc = **`0x5C47A8: je 0x5C47C0`**（1 件のみ）。**write 列（`0x5C472D`-`0x5C476A`）より後方**。→ write は skip され得ない = **無条件**。C 維持。`[確定(アドレス)]`"}
+  - {target: 0x5C4630, status: hypothesis, text: "**A. `0x5C4630`-`0x5C472D` に分岐・早期 return は 0 件 → C 完全に閉じる**"}
+  - {target: 0x5C472D, status: hypothesis, text: "- → write 列（`0x5C472D`-`0x5C476A`）へ飛び込む分岐・早期 return は無い（唯一の jcc `0x5C47A8` も write 列の後方）。`user3 := 0` は**無条件**、C は skip 不能。**`[確定(命令)(negative)]`**（条件付きと読む余地なし）。"}
+  - {target: 0x5C472D, status: hypothesis, text: "- ユーザー指示 2026-12-10（v800）。C++ = objdump 実読（`0x5C472D`/`0x5C6F74`/`0x5C2B50`/`0x5C91E0`/`0x5C2730`/`0x5C30C0`/`0x5CC107`）＋ exe `.rdata`（`[0xA6D2D8]`）。XML = `race_sex_menu.xml`。port = `app/src/main/cpp/ui/menu_xml_interpreter.{cpp,h}`（読み取りのみ）。`app/` 非編集。"}
+  - {target: 0x5B6CC4, status: hypothesis, text: "## 追補6（lane S/X の確定、2026-12-10）— `user0` は `+=`、`0x5B6CC4` は MapMenu"}
+  - {target: 0x04, status: hypothesis, text: "- 評価器 acc は `Tile::Value::number(+0x04)`。`0x58BEE0` 冒頭 `0x58BF74 fld [esi+4]`（現在値）を基数に畳み、`0x58CA34 fstp [esi+4]` で書戻す → **`user0_new = max(user0_old + clicked + user3, 0)`**。"}
+  - {target: 0x5B6CC4, status: hypothesis, text: "**2. `0x5B6CC4` は scroll ではない — MapMenu slot4（マップアイコン click）**"}
+  - {target: 0x5B6C90, status: hypothesis, text: "- `0x5B6C90` = 関数 head、vtable `0xA6CC9C` slot4、RTTI `.?AVMapMenu@@`。caller = `0x57FC0A call [vtable+0x10]`、id = `ftol(GetFloat(menu,0xFA8))`。"}
+  - {target: 0x2B, status: hypothesis, text: "- `0x2B`(43) = `map_menu.xml` の `map_world_icon` の `<id>43</id>`（**入力イベントコードではなくタイル id**）。"}
+  - {target: 0x5c, status: hypothesis, text: "- 効果: `user7=100.0`、`this.[+0x5c]` に絶対 depth/x/y 複写、`string←user4`、`visible=2.0`。`push 0xFE1`(clicked)=0・`push 0xFB7`(user9)=0。"}
+  - {target: 0x5B6040, status: hypothesis, text: "- → **R の「scroll タイル／関数 `0x5B6040`」は誤帰属**（`0x5B6040` dword=0 件）。スクロールは別途。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- pane `:275` は `<user0> 0 </user0>`（literal）。builder `0x5C4340` が `pane.id := index`（`0x5C43F5`）と `pane.user0 := index`（`0x5C4435`）を**両方**書く。"}
+  - {target: 0x5C6483, status: hypothesis, text: "- `<visible>`（`:250-253`）= `me.user0 == RaceSexMenu.user0`。C++ `0x5C6483-8A` は `GetFloat(menu.[+4],0xFAE) vs GetFloat(pane,0xFA8)` = **`menu.user0 == pane.id`**（builder が両方 index にするので等価）。周期 = `menu.user0 != user10(0xFB8)` の**変化時のみ**（`0x5C9B0C`）。"}
+  - {target: 0x57EA20, status: hypothesis, text: "- falsy は fade `0x57EA20` と hit-test `0x581390` の**両方**が消費（描画スキップ＋ヒット除外。極性の厳密値は未確認）。"}
+  - {target: 0x5C3110, status: hypothesis, text: "- `0x5C3110` = `__thiscall ret 8`、名前(BSString)→`0x98539F`(strcmp) で section tile を返す（`sMain→[this+0x40]`）。`.id(0xFA8)`=section の `<id>`。"}
+  - {target: 0x5CBBAE, status: hypothesis, text: "- `0x5CBBAE` = `SetFloat(menu root, user0, GetSectionTile(\"sMain\").id)`。"}
+  - {target: 0xFB1, status: hypothesis, text: "- census: user0..user13 すべてに SetFloat writer（user3=127 / user7=24 / user9=139）。`0xFB1..0xFBB` = user3..user13（従来の「user1..9」前提を訂正）。"}
 
 # v800 — `user3` の書き手（永続化）と RaceSexMenu commit 経路
 

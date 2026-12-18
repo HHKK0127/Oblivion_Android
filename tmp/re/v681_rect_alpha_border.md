@@ -6,6 +6,13 @@ kind: 確定
 targets: 0x57EA20, 0x588BF6, 0xfa7
 evidence: 確定(命令), 確定(XML), 部分確定
 created: 2026-12-07
+split: none
+claims:
+  - {target: 00588BD0, status: hypothesis, text: "- エンジンの trait getter `FUN_00588BD0` は**未宣言 trait を `fldz`(0.0) で返す** `[確定(命令)]`（v690 §(a) `0x588BF6 fldz`）。"}
+  - {target: 0057EA20, status: hypothesis, text: "- 描画 reader `FUN_0057EA20` は `<alpha>`(`0xfa7`) を読み `mult = alpha/255`、`applied = clamp(mult×fade, 0, mult)`（v690 §(b)）`[確定(命令)]`。"}
+  - {target: 0x588BF6, status: hypothesis, text: "| ① 未指定 `<alpha>` の rect を原作は描くか | **描かない**（未宣言→`fldz`=0→不可視）。port は 1.0 で描く＝逆 | getter `0x588BF6`＋reader `0x57EA20`＋port `:104` | `[確定(命令)+コード]` |"}
+  - {target: 0x57EA20, status: hypothesis, text: "- ① の「未宣言→0」が**全 rect 共通の reader**（`0x57EA20`）で成立することは v690 で確認済みだが、背景 9 スライス（`drawGenericBackground` 相当）が `<alpha>` を別経路で読む可能性は本裁定で踏んでいない `[部分確定]`。"}
+  - {target: 0x588BF6, status: hypothesis, text: "- 引用: `generic_background.xml`（`_border_thickness 44`、`edge_corners.dds`）／`menu_ui_builder.cpp:39-42,103-104`／`menu_ui_instantiator.cpp:16-58,89`／`menu_xml_tests.cpp:1170-1172`／`ui_draw_helper.cpp:439-444`／`hud_main_menu.xml:25,118`／`v690`（`0x588BF6`/`0x57EA20`）／`v674`。"}
 
 # v681 — rect の alpha 未指定と枠厚 44 の単位（#234 ④⑤ の前提）
 

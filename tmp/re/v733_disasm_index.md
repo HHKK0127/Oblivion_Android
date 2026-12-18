@@ -6,6 +6,36 @@ kind: 確定
 targets: 0x58A0A0, 0xFAB, 0xfd5, 0xFA6, 0xFD7, 0xa6a2e4, 0x58A184, 0x58A1C0, 0x58AE5D, 0x58AE62, 0x58AE7F, 0x58B03A
 evidence: 確定(命令)
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x401000, status: hypothesis, text: "- セクション: `.text` VA `0x401000` / fileoff `0x400` / size `0x626c39`、`.rdata` VA `0xA28000` / fileoff `0x627200` / size `0xD98D2`（`objdump -h` → `D:\\re\\sections.txt`）。"}
+  - {target: 0x5923fb, status: hypothesis, text: "L=$(grep -m1 -P \"^0x5923fb\\t\" addr_index.tsv | cut -f2)"}
+  - {target: 0x58A0A0, status: hypothesis, text: "### 登録器 `0x58A0A0` の実体"}
+  - {target: 0x58A0A0, status: hypothesis, text: "- `0x58A0A0` は `ret 8`（`0x58A184`）。引数は `[esp+4]=name_ptr`、`[esp+8]=id`。名前→id をハッシュ表へ入れる**登録器**であり、trait 専用の表そのものではない。`[確定(命令)]`"}
+  - {target: 0x58A080, status: hypothesis, text: "- `0x58A080..0x58A09B` は別関数（`ret 4`、`0x58A098` で `eax=esi` を返す）。`0x58A0A0` の次は `0x58A184` で終わる関数、`0x58A1BB`（`ret 8`）で終わる関数、int3 `0x58A1BE-0x58A1BF`。"}
+  - {target: 0x58A1C0, status: hypothesis, text: "- 登録列の本体は **`0x58A1C0` から `0x58B03A` の 1 関数**。`ret` は `0x58B03A` の 1 つだけ、途中に int3 パディングは無い（`0x58A1C0..0x58B03B` の線形走査、895 命令）。`[確定(命令)]`"}
+  - {target: 0x58A0A0, status: hypothesis, text: "- 登録の形は一様に `push <id>; push <name_ptr>; mov ecx,esi; call 0x58A0A0`。"}
+  - {target: 0xfd5, status: hypothesis, text: "58ae5d push 0xfd5"}
+  - {target: 0xa6a2e4, status: hypothesis, text: "58ae62 push 0xa6a2e4        ; \"wraplimit\""}
+  - {target: 0x58a0a0, status: hypothesis, text: "58ae69 call 0x58a0a0"}
+  - {target: 0x58A0A0, status: hypothesis, text: "- 各 `call 0x58A0A0`（223 個、`0x58A1CA..0x58B034`）の直前 2 push を（1 個目=name_ptr、2 個目=id）として読む。**223 件 / 異常 0 / 名前解決不能 0**。"}
+  - {target: 0xFFFFFFFF, status: hypothesis, text: "- id 範囲: `0xFFFFFFFF`（-1、`&generic;` / `&scale;`）〜 `0x1778`（6008、`&does_not_stack;`）。"}
+  - {target: 0xFD4, status: hypothesis, text: "| `0xFD4` | `wrapwidth` | `0xA6A2CC` | `0x58AE7F` | `0x58AE84` | `0x58AE8B` |"}
+  - {target: 0xFD5, status: hypothesis, text: "| `0xFD5` | `wraplimit` | `0xA6A2E4` | `0x58AE5D` | `0x58AE62` | `0x58AE69` |"}
+  - {target: 0xFD6, status: hypothesis, text: "| `0xFD6` | `wraplines` | `0xA6A2D8` | `0x58AE6E` | `0x58AE73` | `0x58AE7A` |"}
+  - {target: 0xFAB, status: hypothesis, text: "| `0xFAB` | `depth` | `0xA69D74` | `0x58AA83` | `0x58AA88` | `0x58AA8F` |"}
+  - {target: 0xFA6, status: hypothesis, text: "| `0xFA6` | `locus` | `0xA6A460` | `0x58AB93` | `0x58AB98` | `0x58AB9F` |"}
+  - {target: 0xFD7, status: hypothesis, text: "| `0xFD7` | `pagenum` | `0xA6A434` | `0x58ABD7` | `0x58ABDC` | `0x58ABE3` |"}
+  - {target: 0xFA1, status: hypothesis, text: "`0xFA1`=visible / `0xFA7`=alpha / `0xFAC`=y / `0xFAD`=x / `0xFCA`=height / `0xFCB`=width / `0xFCC`=red / `0xFCD`=green / `0xFCE`=blue / `0xFD1`=justify / `0xFD2`=zoom / `0xFD3`=font / `0xFD8`=ishtml / `0xFDE`=string（`trait_names.tsv` の同一抽出結果）。"}
+  - {target: 0xA6A2E4, status: hypothesis, text: "- 6 名の `push <name_ptr>` は `.text` 内で各 1 回だけ（例 `push 0xA6A2E4` は `0x58AE62` のみ）。名前文字列の参照は登録器に限られる。`[確定(命令)]`"}
+  - {target: 0x58AE5D, status: hypothesis, text: "- 条件2（索引生成）: PASS（2,277,975 行、`0x58AE5D` を `addr_index.tsv` から引いて `objdump_text.txt` の `58ae5d: push 0xfd5` に到達）"}
+  - {target: 0x58A0A0, status: hypothesis, text: "- 条件3（`0x58A0A0` の登録方式断定）: PASS（`push id; push name_ptr; mov ecx,esi; call 0x58A0A0`、`ret 8`）"}
+  - {target: 0xFAB, status: hypothesis, text: "- **旧ラベルの訂正**: `0xFAB` は「水平オフセット」ではなく登録名 **`depth`**、`0xFA6` は「内部マーカー」ではなく **`locus`**、`0xFD7` は **`pagenum`**。v721 A-8 の「0xFAB=水平オフセット」は幾何からの推定であって名前の根拠ではなかった。名前はバイナリ文字列のみを根拠とする（decompile 単独・wiki 単独は使わない）。`[確定(命令)]`"}
+  - {target: 0xFD4, status: hypothesis, text: "- 同じバイト走査で `push 0xFD4` は 8 site（`0x58AE7F` / `0x5923E6` / `0x592FEF` / `0x5A1646` / `0x5C2764` / `0x5D40FD` / `0x5D75CD` / `0x5DD04E`）、`push 0xFDE` は 163 site。索引と走査が空振りしていないことを確認。"}
+  - {target: 0x58A0A0, status: hypothesis, text: "- `0x58A0A0` を「trait 登録」と決め打ちすると id=-1/1/2 のエンティティ名 18 行（`&generic;` / `&scale;` / `&false;` / `&left;` / `&center;` / `&true;` / `&xbox;` 系など）を trait と誤認する。id を伴うことが trait 判定の必要条件。"}
+  - {target: 0xFD5, status: hypothesis, text: "- `trait_names.tsv` 内で `0xFD5` は 1 行のみ（同名の重複登録なし）。"}
+  - {target: 0xFC8, status: hypothesis, text: "- `0xFC8` / `0xFEF` など、今回の 6 件検査の外にある text 属性の名前は未確認（`trait_names.tsv` には載っているが個別照合していない）。"}
+  - {target: 0xFAB, status: hypothesis, text: "- `0xFAB`(depth) / `0xFA6`(locus) / `0xFD7`(pagenum) の**意味**（幾何のどこに効くか）は v721 側の追補で扱う。v733 は名前の確定まで。"}
 
 # v733 `.text` 線形索引と trait 名登録表の全ダンプ
 

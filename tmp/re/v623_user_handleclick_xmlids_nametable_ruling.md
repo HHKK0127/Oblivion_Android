@@ -6,6 +6,76 @@ kind: 裁定
 targets: 0xFAE, 0x5CC200, 0x5CE570, 0x419A70, 0x5790E0, 0x5CDA30, 0xB38F70, 0x3e9, 0x5CC280, 0x5CC8BA, 0xB38FF0, 0xB39500
 evidence: 確定(命令), 部分確定
 created: 2026-11-21
+split: none
+claims:
+  - {target: 0x5CE570, status: hypothesis, text: "# v623 — RaceSexMenu slot 3 = HandleClick の実体・`race_sex_menu.xml` の `<id>` 全抽出・名前表・`0x5CE570` の mask"}
+  - {target: 0xFFFFFFFF, status: hypothesis, text: "- `&generic;` は実体 `0xFFFFFFFF`（`FUN_0058a0a0(\"&generic;\",0xffffffff)` @ `0x58A0A0` の登録で確定）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "## 2. vtable 検証: slot 3 = `0x5CC200` [確定(命令)]"}
+  - {target: 0xA6D38C, status: hypothesis, text: "`0xA6D38C`（COL `0xAC2AF4` → `.?AVRaceSexMenu@@`）の 16 slot 実読:"}
+  - {target: 0x5C4E20, status: hypothesis, text: "| 0 | `0x5C4E20` | Destructor |"}
+  - {target: 0x5C26D0, status: hypothesis, text: "| 1 | `0x5C26D0` | SetField |"}
+  - {target: 0x5C2790, status: hypothesis, text: "| 2 | `0x5C2790` | Unk_02 |"}
+  - {target: 0x5CC200, status: hypothesis, text: "| **3** | **`0x5CC200`** | **HandleClick** |"}
+  - {target: 0x60CF60, status: hypothesis, text: "| 4 | `0x60CF60` | HandleMouseover |"}
+  - {target: 0x5C3BE0, status: hypothesis, text: "| 8 | `0x5C3BE0` | Unk_08 |"}
+  - {target: 0x5C2870, status: hypothesis, text: "| 10 | `0x5C2870` | Unk_0A |"}
+  - {target: 0x5CE570, status: hypothesis, text: "| 11 | `0x5CE570` | Unk_0B（Update 相当） |"}
+  - {target: 0x5C3DD0, status: hypothesis, text: "| 12 | `0x5C3DD0` | HandleKeyboardInput |"}
+  - {target: 0x5C4E10, status: hypothesis, text: "| 13 | `0x5C4E10` | GetID |"}
+  - {target: 0x725DA0, status: hypothesis, text: "| 14 | `0x725DA0` | Unk_0E |"}
+  - {target: 0x5CC200, status: hypothesis, text: "`0x5CC200..0x5CDA30`（次の head `0x5CDA30` まで、1723 命令、`ret 8` ×2）。"}
+  - {target: 0xa, status: hypothesis, text: "- **即値比較は 3 つのみ**: `cmp ebx,0xa`(10) @`0x5CC8A3`／`cmp ebx,0x5a`(90) @`0x5CC277`／`cmp ebx,0x62`(98) @`0x5CCBF4`。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- → **[確定(命令)（negative）] `0x5CC200` は XML `<id>` の switch ではない。**"}
+  - {target: 0xFAE, status: hypothesis, text: "**`if (buttonID == GetFloat(GetTile(要素名, ページ名), 0xFAE)) { ハンドラ }` の巨大チェーン**"}
+  - {target: 0xFAE, status: hypothesis, text: "（`0xFAE` = user0）。すなわち **buttonID を「名前で引いた tile の user0」と比較**して分岐する。"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "- 例（`0x5CC8BA` 起点）: `GetTile(sRandom, sFace).user0 == buttonID` → `FUN_00579c10(sRandomizeFace)`"}
+  - {target: 0x62, status: hypothesis, text: "- `0x62`(98): `(**(code**)(*[0xB333C4]+0x170))(); FUN_00526f00(); FUN_005c91e0();`。"}
+  - {target: 0xB38F70, status: hypothesis, text: "## 4. 名前表（`0xB38F70..0xB39500`）[確定(命令)]"}
+  - {target: 0x9D9D6F, status: hypothesis, text: "登録バンド `0x9D9D6F` 付近で `mov ecx,<global>; push <name>; call 0x419A70` が **1312 回**、"}
+  - {target: 0xB38F70, status: hypothesis, text: "うち `0xB38F70..0xB39500` に **173 件**（`callers_of(0x419A70)=0` は走査範囲の都合＝直接 call は `.text` 外の初期化域にある）。"}
+  - {target: 0xB38F70, status: hypothesis, text: "**ページ名（5）**: `Main`(0xB38F70) / `Race`(0xB38F78) / `Face`(0xB38F80) / `Hair`(0xB38F88) / `Eyes`(0xB38F90)。"}
+  - {target: 0xB38F98, status: hypothesis, text: "| 0xB38F98 | Age | 0xB39000 | GeneralFace |"}
+  - {target: 0xB38FA0, status: hypothesis, text: "| 0xB38FA0 | Complexion | 0xB39008 | Brow |"}
+  - {target: 0xB38FA8, status: hypothesis, text: "| 0xB38FA8 | Gender | 0xB39010 | Cheeks |"}
+  - {target: 0xB38FB0, status: hypothesis, text: "| 0xB38FB0 | RaceDescription | 0xB39018 | Chin |"}
+  - {target: 0xB38FB8, status: hypothesis, text: "| 0xB38FB8 | Style | 0xB39020 | Forehead |"}
+  - {target: 0xB38FC0, status: hypothesis, text: "| 0xB38FC0 | Red | 0xB39028 | Jaw |"}
+  - {target: 0xB38FC8, status: hypothesis, text: "| 0xB38FC8 | Green | 0xB39030 | Mouth |"}
+  - {target: 0xB38FD0, status: hypothesis, text: "| 0xB38FD0 | Blue | 0xB39038 | Nose |"}
+  - {target: 0xB38FD8, status: hypothesis, text: "| 0xB38FD8 | Length | 0xB39040 | GeneralSkin |"}
+  - {target: 0xB38FE0, status: hypothesis, text: "| 0xB38FE0 | Shape | 0xB39048 | Skin |"}
+  - {target: 0xB38FE8, status: hypothesis, text: "| 0xB38FE8 | Tone | 0xB39050 | Beard |"}
+  - {target: 0xB38FF0, status: hypothesis, text: "| 0xB38FF0 | Random | 0xB39058 | Eyebrows |"}
+  - {target: 0xB38FF8, status: hypothesis, text: "| 0xB38FF8 | Reset | 0xB39060 | MouthLips |"}
+  - {target: 0xB39438, status: hypothesis, text: "| 0xB39438 | NoNameCharacter | 0xB39068 | Lips |"}
+  - {target: 0xB39440, status: hypothesis, text: "| 0xB39440 | EnterName | 0xB39320 | EyesTex |"}
+  - {target: 0xB39448, status: hypothesis, text: "| 0xB39448 | ResetFace | 0xB39328 | NoseTex |"}
+  - {target: 0xB39450, status: hypothesis, text: "| 0xB39450 | RandomizeFace | 0xB39330 | Color |"}
+  - {target: 0xB39070, status: hypothesis, text: "- `0xB39070..0xB39318` = 顔詳細スライダ名（Facebrow / BrowRidge / Cheekbones… / Nasolabiallines / Nares 等）。"}
+  - {target: 0xB39338, status: hypothesis, text: "- `0xB39338..0xB393B0` = `HairColor0..15`、`0xB393B8..0xB39430` = `iHairColor00..15`。"}
+  - {target: 0x5CE570, status: hypothesis, text: "## 5. `0x5CE570`（slot 11）の mask = 0 [確定(命令)]"}
+  - {target: 0x5790E0, status: hypothesis, text: "`0x5790E0(arg1=menuId, arg2=mask)`（逆コンパイル line 281245 と一致）:"}
+  - {target: 0x1c, status: hypothesis, text: "if (singleton && singleton+0x1c && menuRoot) {"}
+  - {target: 0xFAE, status: hypothesis, text: "if (GetFloat(menuRoot,0xFAE) == 2.0) {"}
+  - {target: 0x5898F0, status: hypothesis, text: "m = GetContainingMenu();                 // 0x5898F0"}
+  - {target: 0x24, status: hypothesis, text: "if ((*(uint*)(m+0x24) & mask) == 0) return 0;   // ★ +0x24 のビットテスト"}
+  - {target: 0xFA1, status: hypothesis, text: "if (GetFloat(menu,0xFA1) != 0xA2F948) return 1;   // visible"}
+  - {target: 0x24, status: hypothesis, text: "- **`test [menu+0x24], mask` は mask≠0 のときだけ**効く（`+0x24` は xOBSE の `unk24` = 4=作成済み/8=有効 の語）。"}
+  - {target: 0x5CE570, status: hypothesis, text: "- `0x5CE570` は `push 0; push 0x3e9` → **`0x5790E0(0x3E9, 0)`**。**mask = 0**。"}
+  - {target: 0x24, status: hypothesis, text: "→ **slot 11 のこの呼び出しでは `+0x24` のビットテストは行われない**（MessageMenu の存在チェックのみ）。"}
+  - {target: 0x5790E0, status: hypothesis, text: "- 逆に `0x5790E0` の他の呼出は mask を使う（例: `FUN_005790e0(0x3eb, -(x!=0) & 0xb)`）。"}
+  - {target: 0x5CC280, status: hypothesis, text: "- `buttonID == 90` の分岐は `0x5CC280` 起点で、**ページ反復**: 各ページ名で `GetPage(name)` →"}
+  - {target: 0xFAE, status: hypothesis, text: "`GetFloat(page,0xFAE)` と `GetFloat(menuRoot,0xFAE)` を比較 → 一致したページのハンドラへ"}
+  - {target: 0x5cca77, status: hypothesis, text: "（`0x5cca77` / `0x5cca09` / `0x5cc9c4` / `0x5cc97f`）。"}
+  - {target: 0x5CC280, status: hypothesis, text: "ページ候補（`0x5CC280..0x5CC863`）: `Main` / `Shape` / `Tone` / `GeneralFace` / `Brow` / `Cheeks` /"}
+  - {target: 0xFAE, status: hypothesis, text: "- 各ページハンドラは `GetFloat(page,0xFAE)` を読み、`UpdateFloat(menu->tile, 0xFAE, 値)` で"}
+  - {target: 0x62, status: hypothesis, text: "- **V-623-2【低】**: `0x62`(98) の実行時 id の出所。"}
+  - {target: 0x589980, status: hypothesis, text: "- **V-623-5【低】**: `0x589980`（削除系）5 件と未同定 2 件（item 5 の後）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- probe **u70_1**（vtable 16 slot／`0x5CC200` 先頭／`0x5CE570`／`0x5790E0`）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- probe **u71_1 / u74_1**（`0x5CC200..0x5CDA30` 全走査: 即値比較 3 件・jump table 0・ページ名分岐 52）。"}
+  - {target: 0x419A70, status: hypothesis, text: "- probe **u72_1**（dispatch 本体／登録関数 `0x419A70`）。"}
+  - {target: 0x419A70, status: hypothesis, text: "- probe **u77_1**（登録バンド `call 0x419A70` 1312 件 → **173 名の global→name 全表**）。"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "- probe **u78_1**（アドレス検算: `0x5CC8BA` = `a1 f0 8f b3 00` = `[0xB38FF0]=sRandom`）。"}
 
 # v623 — RaceSexMenu slot 3 = HandleClick の実体・`race_sex_menu.xml` の `<id>` 全抽出・名前表・`0x5CE570` の mask
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x990D10, 0x983DC3, 0x983DDB, 0x98347E, 0x988837, 0x99C8B1, 0x9A9D50, 0x0015, 0x00A10EB0, 0x401000, 0x4672D0, 0x4F65B0
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V155: ラベル/台帳の 6 層統合住所テーブル（VA キー 1 本）
 

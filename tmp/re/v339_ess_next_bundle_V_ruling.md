@@ -6,6 +6,94 @@ kind: 裁定
 targets: 0xB333A0, 0x8C0, 0x148, 0x747E80, 0x4302B0, 0x430347, 0x462290, 0x4622D2, 0x679480, 0xB33A98, 0x43030D, 0x430320
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-09
+split: none
+claims:
+  - {target: 0xB333A0, status: hypothesis, text: "- 対象: v334/#109 の継続残件。`679480/679630`、dir[0] writer、index/change列のslot分離、`[0xB333A0]` 身元、`FUN_004302B0` read functor。"}
+  - {target: 0x400000, status: hypothesis, text: "- 対象 EXE: Oblivion Steam v1.2.0416 相当、ImageBase `0x400000`。"}
+  - {target: 0x4C0000, status: hypothesis, text: "- 制約: オリジナル EXE/ESM/.ess、解析原本、移植側ソースを変更しない。`0x4C0000-0x4E0000`、`679xxx`、`0x70E560` は深追いせず、既存の浅層または保存済み解析結果だけを使用する。実機・追加 `.ess`・#82 動的ゲートは実施しない。"}
+  - {target: 0x679480, status: hypothesis, text: "| 1 | `0x679480/0x679630` の count/buffer 契約 | **[確定]**（帯外は浅層） | `679480` は linked list 2本の文字列長+1を合計する byte-size getter、空時 `2`。`679630` は要素を処理して u16件数を書き、空時 `0`。検体の `02 00 00 00 00 00` は `[u32 size=2][u16 count=0]`。2Bはbufferではなく count。 |"}
+  - {target: 0x462290, status: hypothesis, text: "| 2 | `dir[0]=822982` の writer | **[確定]** | `0x462290` の `[[0xB33A98]+0x8C0]` read が dir[0]として4B出力する。822,982は45E220の開始位置と一致するが、`+0x8C0`へ値を生成・保存する上流writer本体は未閉合。 |"}
+  - {target: 0x74, status: hypothesis, text: "| 3 | index 3437 / change列5527のslot | **[部分確定]** | index 3437は `45E220` が `[SaveGame+0x74]` として出す第1配列（Numeric ID Array）。5527は `0x4622D2` が `TES+0x74` getter結果の `+0xC` をdir[1]へ出す値で、readerはu32をbyte3再マップしてGetFormへ渡す。数値一致はslot同一性を意味しない。 |"}
+  - {target: 0xB333A0, status: hypothesis, text: "| 4 | `[0xB333A0]` 身元とGLOB/GMST命名 | **[部分確定]** | RTTI/vtableから `[0xB333A0]` は `TES` singleton。GLOB/GMST二表の正式な個体名・どちらがどの表かは、許可帯外のgetter/chainを浅層留保しているため未確定。 |"}
+  - {target: 0x94, status: hypothesis, text: "| 5 | save#2・複数セル・RGB・#82依存 | **[未確定]（待記録）** | save#2の`+0x94`凍結、複数検体で5527の正体とdir[0]上流、tail==0/Δ0x1C、RGB/BGR、dry bit9/bit10の実行時発火は追加証拠待ち。 |"}
+  - {target: 0x430000, status: hypothesis, text: "| 6 | 帯内`0x430000`の`FUN_004302B0` read functor | **[確定]** | `0x4302B0..0x430347`はSEH/once-init、必要時open、`0x747E80`へのread委譲、`[this+0x148] += eax`、`ret 8`。ReadFile直接経路・out/flag到達はない。意味はCRT stdio＋自前buffer層を使う2引数read実装。 |"}
+  - {target: 0x679480, status: hypothesis, text: "### 2.1 `0x679480`（浅層留保帯）"}
+  - {target: 00679480, status: hypothesis, text: "00679480  sub esp,0x14"}
+  - {target: 00679483, status: hypothesis, text: "00679483  push ebx"}
+  - {target: 00679484, status: hypothesis, text: "00679484  push ebp"}
+  - {target: 00679485, status: hypothesis, text: "00679485  push esi"}
+  - {target: 00679486, status: hypothesis, text: "00679486  lea esi,[ecx+0x40]"}
+  - {target: 00679489, status: hypothesis, text: "00679489  test esi,esi"}
+  - {target: 0067948B, status: hypothesis, text: "0067948B  push edi"}
+  - {target: 0067948C, status: hypothesis, text: "0067948C  mov [esp+0x20],ecx"}
+  - {target: 00679490, status: hypothesis, text: "00679490  mov dword [esp+0x14],0"}
+  - {target: 00679498, status: hypothesis, text: "00679498  mov dword [esp+0x18],2"}
+  - {target: 006794A0, status: hypothesis, text: "006794A0  je 0x67955d"}
+  - {target: 006794A6, status: hypothesis, text: "006794A6  mov ebx,[esp+0x20]"}
+  - {target: 0x679480, status: hypothesis, text: "1. `0x679480` は `this+0x40` 側のlinked listと、対応する第2 list（`+0x48`系）を走査する。"}
+  - {target: 0x45FB50, status: hypothesis, text: "4. `0x45FB50` はこの返値をsize=4でwriter callbackへ渡す。"}
+  - {target: 0x679630, status: hypothesis, text: "### 2.2 `0x679630`（浅層留保帯）"}
+  - {target: 00679630, status: hypothesis, text: "00679630  sub esp,0x18"}
+  - {target: 00679633, status: hypothesis, text: "00679633  push ebx"}
+  - {target: 00679634, status: hypothesis, text: "00679634  push ebp"}
+  - {target: 00679635, status: hypothesis, text: "00679635  push esi"}
+  - {target: 00679636, status: hypothesis, text: "00679636  push edi"}
+  - {target: 00679637, status: hypothesis, text: "00679637  mov edi,ecx"}
+  - {target: 00679639, status: hypothesis, text: "00679639  mov ecx,[0xB33B00]"}
+  - {target: 0067963F, status: hypothesis, text: "0067963F  xor esi,esi"}
+  - {target: 00679641, status: hypothesis, text: "00679641  mov [esp+0x18],esi"}
+  - {target: 00679645, status: hypothesis, text: "00679645  mov eax,[ecx+0x14]"}
+  - {target: 00679648, status: hypothesis, text: "00679648  push 2"}
+  - {target: 0067964A, status: hypothesis, text: "0067964A  lea edx,[esp+0x1c]"}
+  - {target: 0x462280, status: hypothesis, text: "`0x462280`のdir書出列（v328保存証拠）は次のとおり。"}
+  - {target: 0x462290, status: hypothesis, text: "0x462290: ecx = [[0xB33A98] + 0x8C0]"}
+  - {target: 0x4622D2, status: hypothesis, text: "0x4622D2: ecx = [0xB333A0]"}
+  - {target: 0x43F270, status: hypothesis, text: "call 0x43F270       ; eax = [ecx+0x74]"}
+  - {target: 0x0C, status: hypothesis, text: "eax = [eax+0x0C]"}
+  - {target: 0x462290, status: hypothesis, text: "- `[確定]`: `0x462290`が`[[0xB33A98]+0x8C0]`をdir[0]として書く。"}
+  - {target: 0x8C0, status: hypothesis, text: "- `[未確定]`: `+0x8C0`へ822,982を作成・保存する上流writer（45F0F0生成リスト等）の因果。ここは指定帯・既存成果物の範囲を越えて追わない。"}
+  - {target: 0x74, status: hypothesis, text: "### 4.1 index 3437は`[SaveGame+0x74]`の第1配列"}
+  - {target: 0x45E220, status: hypothesis, text: "`0x45E220`の出力順は、既存v334/v338の訂正を採用する。"}
+  - {target: 0x74, status: hypothesis, text: "u32 count([SaveGame+0x74]+0x0C) = 3437"}
+  - {target: 0x74, status: hypothesis, text: "u32 entries([SaveGame+0x74])  = 3437件"}
+  - {target: 0x78, status: hypothesis, text: "u32 count([SaveGame+0x78]+0x0C) = 1"}
+  - {target: 0x78, status: hypothesis, text: "u32 entries([SaveGame+0x78])  = 1件（検体値0）"}
+  - {target: 0x74, status: hypothesis, text: "従って、`index3437=[SaveGame+0x74]`は**SaveGame内のindex writer slot**として確定する。過去v328の「index=[SaveGame+0x78]」は、v334の45E220全文とEOF/dir fitにより訂正済みであり、本報告では採用しない。"}
+  - {target: 0x4622D2, status: hypothesis, text: "`0x4622D2`は、`[0xB333A0]`（TES）の`+0x74` getter結果の`+0xC`をdir[1]へ書く。reader `0x462B20`はこの4B値をbyte3再マップし、`GetForm`相当の`0x46B250`へ流す。"}
+  - {target: 0xB333A0, status: hypothesis, text: "- writerの供給slot: `TES`経路の`([0xB333A0]+0x74)+0x0C`。"}
+  - {target: 0xB333A0, status: hypothesis, text: "## 5. item4 — `[0xB333A0]`正式身元とGLOB/GMST命名"}
+  - {target: 0xB333A0, status: hypothesis, text: "### 5.1 `[0xB333A0]`の身元"}
+  - {target: 0x44199E, status: hypothesis, text: "- `0x44199E`: `mov [esi],0xA37470`。"}
+  - {target: 0xA37470, status: hypothesis, text: "- vtable `0xA37470`のRTTI: `.?AVTES@@`。"}
+  - {target: 0x40663F, status: hypothesis, text: "- 起動生成列: `0x40663F: mov [0xB333A0],eax`。`0x441970`のTES ctor結果を格納する。"}
+  - {target: 0xB333C4, status: hypothesis, text: "したがって正式身元は **`TES` global instance** であり、「NavMesh管理オブジェクト」や「playerRef」という旧ラベルは棄却する。player singletonは`0xB333C4`である。"}
+  - {target: 0x462456, status: hypothesis, text: "- 表①: `0x462456` → `0x441000`（u16 count=95）→ `0x4410D0` buffer（760B）→終端148,555。"}
+  - {target: 0xB333A0, status: hypothesis, text: "- `[0xB333A0]`は表①の供給側に現れ、dir[1]も同じTES経路から供給される。"}
+  - {target: 0x441000, status: hypothesis, text: "しかし、`0x441000/4410D0`および後段の`542EA0/5406F0/540720/5A8250/57BE10/4A2FF0/677010`の正式な個体同定と、表①/表②がGLOB/GMSTのどちらに当たるかは、`0x4C0000-0x4E0000`等の指定留保帯に依存する。したがって、**GLOB/GMSTの正式命名は本束では未確定**とする。表のログ名・count・offsetをGLOB/GMST名へ読み替えることはしない。"}
+  - {target: 0x94, status: hypothesis, text: "| save#2 `+0x94` | 2回目保存の実ファイル/実行時比較 | `[未確定]`。`+0xA4==0`時のGetSystemTime書込ゲートだけ確定 |"}
+  - {target: 0x8C0, status: hypothesis, text: "| dir[0]上流 | `+0x8C0`への実writer追跡 | `[未確定]`。462290のsinkのみ確定 |"}
+  - {target: 0x1C, status: hypothesis, text: "| tail==0 / Δ0x1C | 該当entryを含む動的・追加検体 | `[未確定]` |"}
+  - {target: 0x70E560, status: hypothesis, text: "| thumb RGB/BGR | 実機画素比較またはD3D format証拠 | `[未確定]`。`0x70E560`深解析は禁止帯 |"}
+  - {target: 0x4302B0, status: hypothesis, text: "`tmp/re/v309_saveheader_followup.md`の境界検証済み全文（`0x4302B0..0x430347`）を採用する。"}
+  - {target: 0x4302B0, status: hypothesis, text: "0x4302B0: SEH prologue、GS cookie（[0xB30AAC]）"}
+  - {target: 0x4302D8, status: hypothesis, text: "0x4302D8: test byte [0xB33A00],1 / jne 0x43030D"}
+  - {target: 0x4302E0, status: hypothesis, text: "0x4302E0: or [0xB33A00],1"}
+  - {target: 0x4302E2, status: hypothesis, text: "0x4302E2: mov ecx,0xB33980 / call 0x401000"}
+  - {target: 0x4302F8, status: hypothesis, text: "0x4302F8: push 0xA17B60 / call 0x981FB4 / add esp,4"}
+  - {target: 0x43030D, status: hypothesis, text: "0x43030D: cmp dword [esi+0x1C],0 / jne 0x430320"}
+  - {target: 0x430313, status: hypothesis, text: "0x430313: mov eax,[esi] / mov edx,[eax+0x18]"}
+  - {target: 0x18, status: hypothesis, text: "; vtable+0x18 = open(this,0,0)"}
+  - {target: 0x430320, status: hypothesis, text: "0x430320: mov eax,[esp+0x1C] ; arg2=n"}
+  - {target: 0x18, status: hypothesis, text: "mov ecx,[esp+0x18] ; arg1=dst"}
+  - {target: 0x747E80, status: hypothesis, text: "push eax / push ecx / mov ecx,esi / call 0x747E80"}
+  - {target: 0x430331, status: hypothesis, text: "0x430331: add dword [esi+0x148],eax"}
+  - {target: 0x430347, status: hypothesis, text: "0x430347: ret 8"}
+  - {target: 0x18, status: hypothesis, text: "- **[確定]** 一度だけの初期化ガード後、FILE*未開ならvtable+0x18のopenを呼ぶ。"}
+  - {target: 0x747E80, status: hypothesis, text: "- **[確定]** 実読取は`0x747E80`へ委譲し、戻りバイト数を`[this+0x148]`へ加算する。`+0x148`はseek側の絶対設定と対になる現在位置バイト数。"}
+  - {target: 0x747E80, status: hypothesis, text: "- **[確定]** `0x747E80`は残量分を自前bufferから`memcpy`し、超過分を静的リンクCRTの`fread(dst,1,n,FILE*)`で読み、必要ならbufferを充填する。`[this+0x24]==0`時は0返却。"}
+  - {target: 0x78, status: hypothesis, text: "2. v328のfit探索`@822,978`および「index=[SaveGame+0x78]」は、v334 K2/K3の全文・EOF・dir[0]一致により旧記載化する。本束は`index 3437=[SaveGame+0x74]`を採用する。"}
+  - {target: 0xB333A0, status: hypothesis, text: "3. v139の`[0xB333A0]=TES`訂正を採用し、NavMesh専用/Player説は採用しない。"}
+  - {target: 004302B0, status: hypothesis, text: "- 従属する`[確定負]`: `FUN_004302B0`のReadFile直叩き説、zlib gz*説、Win32直叩き説。旧v328のfit@822,978およびindex=[+0x78]は訂正対象。"}
 
 # v339 — #112 次束V（v334/#109継続6件）静的裁定
 

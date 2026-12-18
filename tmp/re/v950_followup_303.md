@@ -6,6 +6,32 @@ kind: 確定
 targets: 0x501, 0x720, 0x1200
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-17
+split: none
+claims:
+  - {target: 0x501, status: hypothesis, text: "### 1. INVALID_VALUE (0x501) の発生源特定と解消"}
+  - {target: 0x501, status: hypothesis, text: "`glGenFramebuffers` で既に pending 0x501 を検出した（`RetroFilter: GL error after gen sceneFBO (line 100): 0x501`）。"}
+  - {target: 0x501, status: hypothesis, text: "`emuglGLESv2_enc: ... GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]`。"}
+  - {target: 0x0, status: hypothesis, text: "診断時の `glIsProgram` は全て 0（例: `UIDrawHelper::cleanup: color id=6 isProgram=0 pre=0x0 err=0x501`、"}
+  - {target: 0x0, status: hypothesis, text: "`ShaderProgram::cleanup id=30 isProgram=0 preErr=0x0 err=0x501`）。"}
+  - {target: 0x501, status: hypothesis, text: "`glDeleteProgram` が 0x501 を記録して pending になり、次回の `RetroFilter::createFramebuffers` の"}
+  - {target: a0aaa208, status: hypothesis, text: "- [確定(命令)] 修正 commit `a0aaa208`:"}
+  - {target: 0x720, status: hypothesis, text: "- [確定(命令)] 検証: 最終 APK を `emulator-5554` に導入し `wm size 1280x720 -> 1920x1200 -> 1280x720` で"}
+  - {target: 0x501, status: hypothesis, text: "`summary: RetroFilter::initialize=4 0x501=0 GLerror=0 FatalSignal=0 ANR=0`、同一 PID 7287 生存。"}
+  - {target: 0x501, status: hypothesis, text: "修正前は再生成ごとに 0x501 が記録され、初回 init に pending が漏れていた。"}
+  - {target: f58916ca, status: hypothesis, text: "- [確定(命令)] commit `f58916ca`: `renderNpcMeshes` の候補数を `bodyMeshes` または `bodyMeshPaths` を持つ NPC とし、"}
+  - {target: f58916ca, status: hypothesis, text: "- [確定(命令)] commit `f58916ca`: `AssetManager::describeAsset`（console `resolveasset` 経由のみ）にヒット時 1 行"}
+  - {target: 09414877, status: hypothesis, text: "- [確定(命令)] `09414877`（docs commit）: Android CI run 817 success（全 blocking job）、Real-data gates run 356 success。"}
+  - {target: f58916ca, status: hypothesis, text: "- [確定(命令)] `f58916ca`（本フォローアップのコード commit）: Real-data gates run 357 success、"}
+  - {target: f58916ca, status: hypothesis, text: "Android CI run 818 は 17:14 時点で in_progress（`git rev-parse origin/master` = `f58916ca`）。"}
+  - {target: 4eff70d6, status: hypothesis, text: "### 6. `4eff70d6` の件"}
+  - {target: 4eff70d6, status: hypothesis, text: "- [確定(命令)] `4eff70d6` は push 済みのため履歴書き換えはせず、`docs/todo.md` を同梱する commit message に"}
+  - {target: a0aaa208, status: hypothesis, text: "`(#NNN)` を必須とする運用を採用。今回の `a0aaa208` / `f58916ca` は message に `(#303)` を記載済み。"}
+  - {target: 0x501, status: hypothesis, text: "- 条件1（0x501 の発生源を 1 行特定 → 順序/guard 修正 → 3 回連続 0）: PASS（`s_glDeleteProgram` の 0x501 と `glIsProgram=0` を特定、`a0aaa208`、再生成 3 回で 0x501=0 / GL error=0）"}
+  - {target: 09414877, status: hypothesis, text: "- 条件5（09414877 の CI 完了確認）: PASS（run 817 / 356 success）"}
+  - {target: f58916ca, status: hypothesis, text: "- `f58916ca` の Android CI run 818 は 17:14 時点で in_progress（Real-data gates 357 は success）。"}
+  - {target: 0x501, status: hypothesis, text: "- 実機観測は `emulator-5554`（SwiftShader/goldfish encoder）のみ。実 GPU/他デバイスでの 0x501 再現性は未確認（今回の guard は GL 仕様上安全な `glIs*` 判定）。"}
+  - {target: 0x501, status: hypothesis, text: "- 0x501 以外の stale 名削除（`glDeleteVertexArrays`/`glDeleteBuffers`/`glDeleteTextures` の未 guard 箇所）はエラーログを出さないため今回は触っていない（一部は guard 済み）。"}
+  - {target: f58916ca, status: hypothesis, text: "- `f58916ca` の Android CI run 818 の完了確認（成功見込み）。"}
 
 # #303 残件フォローアップレポート（2026-12-17）
 

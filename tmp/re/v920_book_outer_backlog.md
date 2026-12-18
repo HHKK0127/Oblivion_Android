@@ -6,6 +6,30 @@ kind: 確定
 targets: 0x0A020000, 0x14000005, 0x0A000200, 0x703, 0x0303000D, 0x04000002, 0x04020100, 0x0A00, 0x0A000100, 0x0A000102, 0x0A01, 0x0A010065
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x0A00, status: hypothesis, text: "- 現行 walker は `block_body_prefix` で prefix を付ける版域を `0x0A00_0100..=0x0A01_006A`（`10.0.1.0`〜`10.1.0.106`）とし、`10.2.0.0` と `20.x` は prefix 0。`bhkTransformShape` の値リーダは prefix > 0 のとき material を 8 B、prefix 0 のとき 4 B スキップする（`rust/crates/nif-core/src/walk.rs:154-158`、`rust/crates/nif-core/src/block.rs:1289-1303`）。`[確定(命令)]`"}
+  - {target: 0x14000004, status: hypothesis, text: "0x14000004    7282        20.0.0.4"}
+  - {target: 0x0A020000, status: hypothesis, text: "0x0A020000     490        10.2.0.0"}
+  - {target: 0x14000005, status: hypothesis, text: "0x14000005     100        20.0.0.5（base）"}
+  - {target: 0x0A01006A, status: hypothesis, text: "0x0A01006A      82        10.1.0.106"}
+  - {target: 0x0A000100, status: hypothesis, text: "0x0A000100      41        10.0.1.0"}
+  - {target: 0x0A000102, status: hypothesis, text: "0x0A000102      23        10.0.1.2"}
+  - {target: 0x0A010065, status: hypothesis, text: "0x0A010065       8        10.1.0.101"}
+  - {target: 0x04000002, status: hypothesis, text: "0x04000002       4        4.0.0.2"}
+  - {target: 0x04020100, status: hypothesis, text: "0x04020100       1        4.2.1.0"}
+  - {target: 0x0303000D, status: hypothesis, text: "0x0303000D       1        3.3.0.13"}
+  - {target: 0x67, status: hypothesis, text: "- SI `DLCShiveringIsles - Meshes.bsa` を Python で直接走査した結果：ヘッダ `BSA\\0` / version `0x67`（103）/ archiveFlags `0x703` / folders `138` / files `3017`、全 3017 エントリを解析できた。NIF 1438 件を zlib 展開しヘッダ版を読取ってエラー 0、全件 `0x14000005`（20.0.0.5）。非 NIF は `lod:921, kf:614, spt:26, egm:13, obj:3, tri:1, cmp:1`（合計 1579）。`[確定(命令)]`"}
+  - {target: 0x0A020000, status: hypothesis, text: "- 3 本とも存在するが、実体の版は **10.0.2.0 ではなく 10.2.0.0**（ヘッダ文字列 `Gamebryo File Format, Version 10.2.0.0`、u32 `0x0A020000`）。`[確定(命令)]`"}
+  - {target: 0x0A020000, status: hypothesis, text: "- `scripts/nif_coverage.py` の `block_types()` で 3 本とも版 `167903232`（`0x0A020000`）かつ `bhkTransformShape` を含むことを再確認（`arswingblade01`: `bhkBoxShape` + `bhkTransformShape` + `bhkSimpleShapePhantom` + `bhkSPCollisionObject`、`artraplongspikes01`: 同、`trigzone02`: `bhkBoxShape` + `bhkTransformShape` + `bhkSimpleShapePhantom` + `bhkSPCollisionObject`）。`[確定(命令)]`"}
+  - {target: 0x0A020000, status: hypothesis, text: "- `docs/evidence/corpus_sweep/all.tsv` の該当 3 行も `version=0x0A020000` を示す（`:4406`, `:4495`, `:6156`）。`[確定(命令)]`"}
+  - {target: 0x0A000200, status: hypothesis, text: "- `0x0A000200`（10.0.2.0）は base 8032 件・SI 1438 件のいずれの版集計にも存在しない（9470 件中 0）。`[確定(命令)]`"}
+  - {target: 0xA020000, status: hypothesis, text: "- 元資料の誤記箇所: `tmp/re/w_havok_fixture_1070.md:30` は `0xA020000（10.0.2.0）`、`:103` は `10.0.2.0 の実検体: base に 3 本実在` と書くが、`0x0A020000` の正しい展開は `10.2.0.0`（ヘッダ文字列も `Version 10.2.0.0`）。`[確定(命令)]`"}
+  - {target: 0x14000005, status: hypothesis, text: "- 計測器の陰性（M-1 SI 走査）: SI BSA の 3017 エントリ中 NIF 1438 件を全件 zlib 展開し、エラー 0・全件版取得（`0x14000005`）。非 NIF 1579 件を別集計して除外。`[確定(命令)]`（自作 Python 走査のコマンド出力）"}
+  - {target: 0x0A020000, status: hypothesis, text: "- 版の取り違えの裏取り（M-2）: 3 本のヘッダ先頭文字列を直接読み、`Gamebryo File Format, Version 10.2.0.0` と `0x0A020000` を両方確認。`corpus_sweep/all.tsv` と `block_types()` の両計測で同版。`[確定(命令)]`"}
+  - {target: 0x0A000200, status: hypothesis, text: "- canon の不在確認: base 8032 + SI 1438 の版カウンタに `0x0A000200` は 0 件。`[確定(命令)]`"}
+  - {target: 0x67, status: hypothesis, text: "SI Meshes.bsa はヘッダ BSA\\0 / ver 0x67 / flags 0x703 / folders 138 / files 3017 を読み、"}
+  - {target: 0x0A020000, status: hypothesis, text: "- #258 / #253 の canon 修正を人間裁定へ: `10.0.2.0` は `0x0A020000` の展開ミスで正しくは `10.2.0.0`。3 本は 10.2.0.0 の実検体（bhkTransformShape 含む）として扱い、`10.1.0.x` は全コーパス 9470 件で真に 0（bhkTransformShape 付きは 0）を確定する方向。修正対象: `docs/todo.md:101,109`、`docs/agent/longrun_state.md:257,263`、`rust/crates/nif-core/src/block.rs:1288`、`tmp/re/w_havok_fixture_1070.md:30,103`（本レーンは正典 read-only のため未編集）。"}
 
 # v920 — book 外バックログ（Lane M: #253 / #258）
 

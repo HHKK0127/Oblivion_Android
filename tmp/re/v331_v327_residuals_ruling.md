@@ -6,6 +6,34 @@ kind: 裁定
 targets: 0x49A77A, 0x18900A80, 0x4C0000, 0x4C9A80, 0x4E0000, 0xB45EE4, 0x30009960, 0xB33A98, 0xB45EEC, 0x10000007, 0x1894FC4C, 0x30009990
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-09
+split: none
+claims:
+  - {target: 0x4C0000, status: hypothesis, text: "- 深解析境界: `0x4C0000-0x4E0000` は #106 専有帯として必要範囲のみ確認。帯外は既存成果物・docs・既存 census の照合、および新規のアドレス列挙に限定。"}
+  - {target: 00482150, status: hypothesis, text: "| R1 slot(1,1) 読みの全数走査 | **[部分確定]** | 既存の `FUN_00482150` 経由 census は完了し、定数 `(1,1)` は `0x49A77A` の1件のみ。新規の `0x4C0000-0x4E0000` 全文命令確認では `[reg+0x30]` 形を検出しなかった。ただし全帯域のインライン式を意味単位で完全閉包した証拠ではなく、残余ゼロは未確定。 |"}
+  - {target: 007dc9a0, status: hypothesis, text: "| R2 FUN_007dc9a0系 / INI `DepthOffset` | **[部分確定]** | `DepthOffset` は `+0x30` constant table の slot 10、4要素バッファ `&DAT_00B45EE4` への登録まで確定。`FUN_007dc9a0` は同バッファ4要素を0初期化し `DAT_00B45DCC=this` を設定する ctor。map中心座標の書込系と同一バッファを共有するが、DepthOffset の実行時上書き値・優先順位は未確定。 |"}
+  - {target: 0xB33A98, status: hypothesis, text: "| R3 実行時ゲート遷移 | **[未確定・#82委任]** | `[0xB33A98]`、`World+0x74`、cell state `{3,6}` の実発火順序は静的だけでは決着しない。#82 の動的経路・実行時観測へ委任し、本束では判定を更新しない。 |"}
+  - {target: 00482170, status: hypothesis, text: "| R4 NULLスロット直接経路 | **[未確定]** | 新規配列のNULL充填は既存証拠と整合。`FUN_00482170(obj=0)` は caller 側で `iVar2+0xC` を先に読むため通常の直接到達は困難という [推定] が得られる一方、vtable `+0x1C` の間接クリア caller と寄与率は未同定。 |"}
+  - {target: 0x4C9A80, status: hypothesis, text: "| R6 Design C callee側 `jecxz` 前提3件 | **[未確定・適用なし]** | ①`0x4C9A80`本体窓への外部分岐ターゲット全数、②`0x4C9AA0`双子への同型適用可否、③92/94 caller の戻り0安全性、の3件をL2前提として残す。実装・パッチ適用はしていない。 |"}
+  - {target: 00482150, status: hypothesis, text: "- `FUN_00482150` 経由は X/Y とも3 site。X の定数 `(1,1)` は **`0x49A77A` の1 siteのみ**。直後は `0x49A77F mov esi,eax; 0x49A780 mov ecx,[esi]; 0x49A782 call 0x4C9A80` で、NULL guard はない（`v327_2c.out` 29, 43–50行相当）。Y は `0x49A79B` の同一 tail。"}
+  - {target: 0x49A77A, status: hypothesis, text: "- `0x49A77A` の `FUN_00482150(1,1)` は `World+8` の5×5配列における offset `(5*1+1)*8 = 0x30` と一致し、既存 v327 §5 の `base=0x30009960 / ESI=0x30009990` 検算も成立。"}
+  - {target: 0x4C0000, status: hypothesis, text: "- 原本 EXE `.text` の `0x4C0000-0x4E0000` を capstone で全文線形走査した。"}
+  - {target: 0x30, status: hypothesis, text: "- 同帯では `mov/lea/cmp` 等の一般的な `[reg+0x30]` 形は検出されず、少なくともこの形の slot(1,1) 直読み候補は **[確定負]**。ただし、`base + index*8 + 0x30` の算術合成、間接ポインタ、別命令分割を同じ意味へ正規化する全 `.text` data-flow 証明は今回の境界外であり、R1全体の残余ゼロとは言わない。"}
+  - {target: 0x49A77A, status: hypothesis, text: "**[部分確定]**。クラッシュと同じ定数 `(1,1)` の window-indexer 経路は全数走査済みで、無ガード site は `0x49A77A` tail に閉じる。一方、v327 §9 が残した「FUN_00482150 非経由の直接アドレスコード」については、#106帯での bounded negative までであり、全 `.text` の意味正規化を完了したとは扱わない。"}
+  - {target: 007db4b0, status: hypothesis, text: "- `docs/Oblivion_decompiled.c:697792-697811` の `FUN_007db4b0` は `param_1+0x30` の constant table を初期化し、`\"DepthOffset\"` を **constant slot 10**、型 `0x10000007`、4要素、出力先 `&DAT_00B45EE4` に登録する。"}
+  - {target: 0x30, status: hypothesis, text: "- 同じ `+0x30` table には `WorldViewProjTranspose`、`WorldTranspose`、`QPosAdjust` も登録される。したがって `DepthOffset` は単独のスカラーではなく、4 dword の shader constant（ベクトル相当）として扱われることが [確定]。"}
+  - {target: 007dc9a0, status: hypothesis, text: "- `docs/Oblivion_decompiled.c:698716-698798` の `FUN_007dc9a0` は object ctor。`0xB45EE4/0xB45EE8/0xB45EEC/0xB45EF0` を順に0へ戻し、`DAT_00B45DCC = param_1` を設定する。これは v327 §4 の BSS初期値・書手 census と整合する。"}
+  - {target: 007dc9a0, status: hypothesis, text: "- v327 §4 の EXE側 shallow evidence は、`FUN_007dc9a0` による `0xB45EE4..EF0` への dword write、`FUN_007dcbd0` の float write、`FUN_0049A200` tail の `0xB45EEC/EF0` write を区別している。従って「DepthOffset登録先」と「map中心座標の実行時書込」が同じ4 dword bufferを共有することは [部分確定] だが、用途が完全に同一だとは言えない。"}
+  - {target: 007dc9a0, status: hypothesis, text: "- `FUN_007dc9a0` の ctor reset 後、どの call が `0xB45EE4..EF0` を最終値へ設定するか、`FUN_007dcbd0` の dispatch 条件、shader側で slot 10 がどの register 名へ対応するかは、現静的資料だけでは閉じない。"}
+  - {target: 0xB33A98, status: hypothesis, text: "- しかし `[0xB33A98]==0` の early-exit、`[World+0x74]`、cell state `{3,6}` skip が実行時にどの順序・頻度で発火するかは heap と runtime state に依存する。"}
+  - {target: 004441A0, status: hypothesis, text: "- `FUN_004441A0` の slot投入が `0x4443EC` の1 E8 callerに閉じること、`FUN_00482200` の直接E8 callerが0件であることは v327 §3 の既存 [確定]。"}
+  - {target: 004441A0, status: hypothesis, text: "- v327 §3-2 の `FUN_004441A0` は投入前に cell object の `iVar2+0xC` を読むため、`obj=0` を通常の直接引数として通ることは困難であり、これは [推定]。ただし vtable `+0x1C` の dispatch は間接で、全 caller が静的に列挙できたわけではない。"}
+  - {target: 0x4C9A80, status: hypothesis, text: "1. **外部分岐**: `[0x4C9A80,0x4C9A95)` 内部の命令境界へ入る外部 branch target がないこと。既存 v327 は未実施。"}
+  - {target: 0x18900A80, status: hypothesis, text: "| 28964 | 792 | 0 / 0 | `0x18900A80` |"}
+  - {target: 0x18900A80, status: hypothesis, text: "| 9936 | 814 | 0 / 0 | `0x18900A80` |"}
+  - {target: 0x18900A80, status: hypothesis, text: "| 39788 | 813 | 0 / 0 | `0x18900A80` |"}
+  - {target: 0x1894FC4C, status: hypothesis, text: "| 32488 | 952 | 0 / 0 | `0x1894FC4C` |"}
+  - {target: 0x30009960, status: hypothesis, text: "- これは **数え上げ基準の差**であり、`0x30009960` ページが4 dumpすべて未採取という不在判定を覆さない。R7の材料は確定、旧値の由来のみ未確定とする。"}
+  - {target: 0x30, status: hypothesis, text: "- 新規補助 probe: `%TEMP%\\opencode\\v331_r1_scan.py` / `.out`。`.text` 全体の `[reg+0x30]` 形を列挙し、#106帯を別途確認した。#106帯の該当形は0件。解析成果物は本 Markdown のみ。"}
 
 # v331 — #106 v327由来次束R（6残件）裁定
 

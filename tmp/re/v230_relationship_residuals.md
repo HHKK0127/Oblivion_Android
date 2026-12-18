@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x4510E0, 0x4A78D0, 0x4A7D60, 0x4A8040, 0x55E000, 0x450C20, 0x47D170, 0x4A8080, 0x4A808D, 0xB06704, 0xB332E0, 0x009DAC82
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v230_relationship_residuals.md — データ関係性マップ残点4件の照合結果
 

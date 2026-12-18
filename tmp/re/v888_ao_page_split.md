@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xb12e08, 0x577B40, 0x5765B0, 0x577840, 0x577A10, 0x577C10, 0x7fffffff, 0x98262d, 0x5772A0, 0x577946, 0x57799c, 0x577b8c
 evidence: 本文参照
 created: 2026-12-13
+split: none
 
 # v888 AO — ページ分割の契機と高さの積算（book pilot / TileText HTML ページング）
 

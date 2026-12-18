@@ -6,6 +6,31 @@ kind: 裁定
 targets: 0x3BC, 0xA73A0C, 0xA73DA8, 0x20000, 0xB0A900, 0x10D4, 0x10D5, 0x110F, 0x1110, 0x50D020, 0x130, 0x40c
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-16
+split: none
+claims:
+  - {target: 0xA73DA8, status: hypothesis, text: "- 依頼経緯: v406 の残点 **V-406-1【高】（「+10 初期適用 fn 未特定・間接登録テーブル `.rdata 0xA73DA8` の同定と opcode id・`FUN_0050D020` の opcode 特定）」** を消化（部分解: opcode 特定と登録構造を確定、「+10 適用 fn 本体」は残点として再定義＝V-409-1）。"}
+  - {target: 0050D020, status: hypothesis, text: "| **`FUN_0050D020` の opcode 特定** | **[確定(実文字列)]** | **script opcode 3本の共通 impl**: **`AdvancePCSkill`（完全名）/`AdvSkill`（alias）＝opid `0x10D4`**・**`AdvancePCLevel`/`AdvLevel`＝`0x10D5`**・**`ModPCSkill`/`ModPCS`＝`0x110F`（help `'Modify the Players Skill. [modpcs Blunt, 10]'`）** — impl は3本とも `FUN_0050D020`、第2 fn は3本とも `FUN_004FDE30`（flags `0x20000`・container `0xB0A900`・stride **0x28** レコード）。隣接 `ModPCAttribute`/`ModPCA`＝`0x1110`（help `'Modify an actor value. [modpca luck, 10]'`・impl `FUN_005056F0`＝別） |"}
+  - {target: 0xA73DA8, status: hypothesis, text: "| **間接登録テーブル `.rdata 0xA73DA8` の正体** | **[確定(RTTI)]** | **PlayerCharacter の vtable（head `0xA73A0C`・RTTI `.?AVPlayerCharacter@@`・232 slots）の index 231（+0x3BC）エントリ** — head は ctor `FUN_0066A740`/`FUN_0066B150` の `mov [esi],0xA73A0C` と一致。**`FUN_00668C30` = PlayerCharacter virtual slot231**（E8=0 の理由＝virtual dispatch） |"}
+  - {target: 00668C30, status: hypothesis, text: "| **slot231（`FUN_00668C30`）の実行時呼出し** | **[確定(否定側)]** | **呼出し経路0件（6系統）**: ①E8 直接=0（v406_21）②生 dword data refs=vtable 格納部1件のみ（v406_22）③decompiled `+ 0x3bc))`=0件＋broader `+ 0x3bc)` は別クラスの field write 1件のみ（v409_4）④machine `call [reg+0x3BC]`（mod=10 disp32）=0件（v409_5・他7件は lea/mov の別クラス field アクセス）⑤SIB 形式は hit1件も decode 棄却（`lea ebx,[esi+0x3bc]`＝Havok 帯・FF は `xor edi,edi` の modrm 偽陽性）⑥**FF15/FF25 で vtable 範囲(0xA73A0C..0xA73DC8) を指す indirect=0 件（sealed）**（v409_6）→ **`FUN_00668C30`（skill record `[+0x38+idx*4]` テーブル×倍率→保留増分 API）は dead slot** |"}
+  - {target: 00668B30, status: hypothesis, text: "| **帰結: 保留増分システムの実行有無** | **[部分確定]** | `FUN_00668B30`（`[Player+0x5B0][idx] +=` の唯一加算者）の E8=1 は **`FUN_00668C30` のみ**（v406_20）→ **slot231 が dead なら当該加算の直接経路も実質到達不能**。ただし `FUN_00668B30`/`FUN_0066C200` 自身の vtable 登録/間接呼出しは本 probe で未走査 → 「保留増分システム全体が dead」の断定は [未確定]（残点 V-409-2） |"}
+  - {target: 0xB0E9E0, status: hypothesis, text: "record @0xB0E9E0 (stride 0x28):"}
+  - {target: 0x00, status: hypothesis, text: "+0x00 'AdvancePCSkill'   +0x04 'AdvSkill'   +0x08 opid 0x10D4"}
+  - {target: 0x0C, status: hypothesis, text: "+0x0C ''(0xA2F7EC)       +0x10 0x20000      +0x14 0xB0A900"}
+  - {target: 0x18, status: hypothesis, text: "+0x18 impl 0x50D020      +0x1C fn2 0x4FDE30 +0x20/24 0"}
+  - {target: 0x28, status: hypothesis, text: "+0x28 'AdvancePCLevel'   +0x30 'AdvLevel'   +0x38 opid 0x10D5  …"}
+  - {target: 0xB0F318, status: hypothesis, text: "record @0xB0F318: 'ModPCSkill'/'ModPCS'/0x110F/'Modify the Players Skill. [modpcs Blunt, 10]'/…/impl 0x50D020"}
+  - {target: 0x1110, status: hypothesis, text: "next:            'ModPCAttribute'/'ModPCA'/0x1110/'Modify an actor value. [modpca luck, 10]'/…/impl 0x5056F0"}
+  - {target: 004FDE30, status: hypothesis, text: "- decompiled `FUN_004FDE30`（第2 fn）: 512B ローカルバッファ＋`param_3+0x40c` アクセス＝**opcode の別ハンドラ（コンテキスト/文字列処理系）** [部分確定・詳細は残点]。"}
+  - {target: 0xA73DA8, status: hypothesis, text: "- `0xA73DA8` 前方 walk: **232 連続 code ptr → head `0xA73A0C`**（境界は 0xAC3D80）。`FUN_00668C30` の index = **231（0xE7）**。"}
+  - {target: 0066A740, status: hypothesis, text: "- head refs = **`FUN_0066A740`（PlayerCharacter ctor）と `FUN_0066B150` の `mov [esi],0xA73A0C`** ✓（v406_20(b) の RTTI `.?AVPlayerCharacter@@` と整合）。"}
+  - {target: 0xA73DB0, status: hypothesis, text: "- `0xA73DB0..` の float 定数（0.89/−1.97/2.85/96/0.16）は vtable 直後の別データ（vtable 末尾境界）。"}
+  - {target: 0xA73DA8, status: hypothesis, text: "| 生 dword data refs | vtable 格納部 `0xA73DA8` のみ（実行時参照なし） |"}
+  - {target: 0x3bc, status: hypothesis, text: "| decompiled virtual 表現 `+ 0x3bc))` | **0 件** |"}
+  - {target: 0x3BC, status: hypothesis, text: "| machine `FF /2 + disp32 0x3BC`（mod=10） | **0 件**（他の7件は lea/mov/cmp の field アクセス） |"}
+  - {target: 0x3bc, status: hypothesis, text: "| SIB 形式 | hit 1件も decode で `lea ebx,[esi+0x3bc]`（0x896D25・Havok 帯）＝偽陽性棄却 |"}
+  - {target: 0065FA40, status: hypothesis, text: "1. **【高】「+10 初期適用 fn」本体（＝V-406-1 再定義）** — v406 の否定群（major getter 書手0件・setter E8=2）と本 probe の「保留増分 dead」を統合し、**残る書手系（`FUN_0065FA40` の2 callers 以外の間接・`PlayerCharacter` 他 vtable スロットの skill 値書込経路）**を再走査。特に `[Player+0x130+idx*4]` の **間接（virtual）書手**と chargen finish 系 fn（`FUN_00597540`/`FUN_0059FF60` machine 帯の未解析部分）。"}
+  - {target: 004FDE30, status: hypothesis, text: "3. 【低】`FUN_004FDE30`（opcode 第2 fn）の identity と `0x20000` flags/`0xB0A900` container の意味。"}
+  - {target: 0x28, status: hypothesis, text: "- 妥当性チェック: ①opcode レコード2種の stride 一致（0x28）⇔隣接 name 実読 — ②table head⇔ctor 設定⇔RTTI — ③index 231⇔`+0x3BC`⇔disp32 census — **三方向矛盾なし**。"}
 
 # v409 — V-406-1 部分解: skill 増分 API の登録構造と opcode 特定の裁定（派生残点）
 

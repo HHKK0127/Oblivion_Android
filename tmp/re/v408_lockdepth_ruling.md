@@ -6,6 +6,25 @@ kind: 裁定
 targets: 0xB12B9C, 0xB3A67C, 0x73A5E0, 0x56BB1F, 0xB24FE8, 0xB28C5C, 0xB3A600, 0xB3A678, 0xB3EC80, 0xB3ECFC, 0xB41D80, 0xB41DFC
 evidence: 確定(命令), 確定, 部分確定, 未確定
 created: 2026-11-16
+split: none
+claims:
+  - {target: 0x73A5E0, status: hypothesis, text: "# v408 — `0x73A5E0` の他システム側 callers3本の `sub [global],1` の意味の裁定（#153 ⑥-12・V-389-1）"}
+  - {target: 0x73A5E0, status: hypothesis, text: "- 依頼経緯: v389 の残点 **V-389-1（`0x73A5E0`＝NiTSet::Add の callers のうち `sub [global],1` が直後にある3本＝`0x56BB1F`/`0x6EBFDF`/`0x75E39F`（各 0xB3A67C/0xB3ECFC/0xB41DFC をデクリメンタ）の意味）【低】** を消化。"}
+  - {target: 0073A5E0, status: hypothesis, text: "| **3本の fn の共通構造** | **[確定(命令)]** | 追加先 set（`FUN_0073A5E0` の this＝ecx）は **`0xB12B9C`（0x56BB1F）/ `0xB24FE8`（0x6EBFDF）/ `0xB28C5C`（0x75E39F）** のグローバル NiTSet（{array,cap,count}・v389 layout 一致）。関連グローバルは各 set で **CS(`0xB3A600`/`0xB3EC80`/`0xB41D80`)・owner(`0xB3A678`/`0xB3ECF8`/`0xB41DF8`)・depth(`0xB3A67C`/`0xB3ECFC`/`0xB41DFC`) の3点セット** |"}
+  - {target: 0056BAF0, status: hypothesis, text: "| **depth カウンタの共有（副次）** | **[確定(命令)]** | 各 depth は **2つの fn で共有**される（census: 各4 refs＝同一 fn 内 +1/-1 が2組）— `FUN_0056BAF0`（Add ラッパ）と **lazy-init 兄弟 fn**（`0x56BBA1` 帯: `cmp [0xB12BA4],0 → mov eax,[0xB12BA8]; mov ecx,0xB12B9C` ＝セットの遅延初期化＋同じ depth 追跡） |"}
+  - {target: 00B3A600, status: hypothesis, text: "EnterCriticalSection((LPCRITICAL_SECTION)&DAT_00B3A600);   // (CS は set ごとに別: 0xB3EC80 / 0xB41D80)"}
+  - {target: 0x56BAF0, status: hypothesis, text: "0x56BAF0: push 0xB3A600; call [0xA2806C](EnterCS); call [0xA2808C](GetThreadId)"}
+  - {target: 0xB3A67C, status: hypothesis, text: "add [0xB3A67C],1; mov [0xB3A678],eax"}
+  - {target: 0xB12B9C, status: hypothesis, text: "lea ecx,[esp+4]; mov eax,[esp+4]; push ecx; mov ecx,0xB12B9C; mov [esp+8],eax"}
+  - {target: 0x56BB1F, status: hypothesis, text: "0x56BB1F: call 0x73A5E0            ← this=0xB12B9C（グローバル set）"}
+  - {target: 0x56BB24, status: hypothesis, text: "0x56BB24: sub [0xB3A67C],1; jne; mov [0xB3A678],0"}
+  - {target: 0x56BB37, status: hypothesis, text: "0x56BB37: push 0xB3A600; call [0xA28074](LeaveCS); ret"}
+  - {target: 0x6EBFB0, status: hypothesis, text: "（0x6EBFB0→CS 0xB3EC80/set 0xB24FE8・0x75E370→CS 0xB41D80/set 0xB28C5C も同一並び）"}
+  - {target: 0xB3A67C, status: hypothesis, text: "- `0xB3A67C`: `0x56BB01(+1)`/`0x56BB26(-1)`＝FUN_0056BAF0 ＋ `0x56BBA1(+1)`/`0x56BBF3(-1)`＝**lazy-init 兄弟**（`cmp dword [0xB12BA4],0; jne; mov eax,[0xB12BA8]; mov ecx,0xB12B9C` = set 未初期化なら作るパターン）。"}
+  - {target: 0xB3ECFC, status: hypothesis, text: "- `0xB3ECFC`（0x6EBF31/0x6EBF83＋0x6EBFC3/0x6EBFE6・兄弟の set 参照 0xB24FF0/0xB24FF4）、`0xB41DFC`（0x75E2F1/0x75E343＋0x75E381/0x75E3A6・0xB28C64/0xB28C68）も同一構造。"}
+  - {target: 0056BAF0, status: hypothesis, text: "1. 【低】3 fn（`FUN_0056BAF0`/`FUN_006EBFB0`/`FUN_0075E370`）の identity — `param_1`（登録値）の意味と呼び出し元（E8 callers）、および set 本体 `0xB12B9C`/`0xB24FE8`/`0xB28C5C` がどのシステムの登録簿か（CS の初期化元・lazy-init 兄弟の callers から逆算可）。"}
+  - {target: 0x56BB90, status: hypothesis, text: "2. 【低】lazy-init 兄弟 fn（`0x56BB90` 帯/`0x6EBF20` 帯/`0x75E2E0` 帯・Ghidra 注記の有無未確認）の本体と `cmp [set+8]` フィールドの意味。"}
+  - {target: 0x73A5E0, status: hypothesis, text: "- 妥当性チェック: ①machine(+1/-1/Leave)⇔decompiled(Enter/owner/+1/Add/-1/if0 owner=0/Leave) — ②3 site テンプレ一致（CS/owner/depth/set の4グローバルが set ごとに一貫）— ③`ret 4`（0x73A5E0）⇔1引数 push 形式 — **三方向矛盾なし**。"}
 
 # v408 — `0x73A5E0` の他システム側 callers3本の `sub [global],1` の意味の裁定（#153 ⑥-12・V-389-1）
 

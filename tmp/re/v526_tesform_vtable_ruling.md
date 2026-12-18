@@ -6,6 +6,38 @@ kind: 裁定
 targets: 0x60D0A0, 0x46C2E0, 0x46C2F0, 0xA3BE3C, 0x463EF8, 0x46B800, 0x46B870, 0x46C620, 0x46C9C0, 0x46b090, 0x46b170, 0x6FDFF0
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0046B090, status: hypothesis, text: "# v526 — `FUN_0046B090`/`FUN_0046B170`＝`TESForm` の vtable slot `+0x14`/`+0x18`（仮想関数）・`FUN_00466D80`/`DA0`/`DD0`/`E10`＝component view の vtable slot `+0`/`+4`/`+8`/`+0xC` 呼び出し・`DeleteForm` caller 経路の裁定（V-526-1..3 完遂・旧残点 V-406-3 継続第56弾）"}
+  - {target: 0046C2E0, status: hypothesis, text: "| **V-526-1: `FUN_0046C2E0`/`FUN_0046C2F0` thunk の接続** | **[確定]（生バイト）** | `0x46C2E0: jmp 0x46b090`／`0x46C2F0: jmp 0x46b170`（各 2 バイト＋`int3` 埋め）→ **`thunk_FUN_0046B090`/`thunk_FUN_0046B170` は裸の jmp thunk [確定]**。 |"}
+  - {target: 0xA3BE3C, status: hypothesis, text: "| **V-526-1: 両 thunk の vtable 所属** | **[確定]（RTTI: COL→TD 実読）** | `.rdata` の dword 出現を全走査し、直前に有効な COL（signature 0＋TD 実読）を持つ列を vtable 起点として逆引き → **`0xA3BE3C`（class `.?AVTESForm@@`）の `+0x14`＝`0x46C2E0`／`+0x18`＝`0x46C2F0` [確定]**。同 dword は派生 vtable にも同 slot で出現（`.?AVMagicItemObject@@` `0xA32364`／`.?AVEffectSetting@@` `0xA32B14`／`.?AVMagicItemForm@@` `0xA33DBC`／`.?AVTESRegion@@` `0xA3FEE4`／`.?AVTESKey@@` `0xA42A4C`／`.?AVTESAmmo@@` `0xA4068C` 等）→ **両 fn は `TESForm` の仮想関数（slot 5／6）で階層全体に継承される [確定]**。 |"}
+  - {target: 0xA3BE3C, status: hypothesis, text: "| **V-526-1: `TESForm` vtable slot map** | **[確定]（.rdata 実読）** | **`0xA3BE3C`（TESForm）: `+0x00`＝`0x60D0A0`（共通 stub）／`+0x04`＝`0x60D0A0`／`+0x08`＝`0x46B800`／`+0x0C`＝`0x46B870`／`+0x10`＝`0x46C620`／`+0x14`＝`0x46C2E0`（→`FUN_0046B090`）／`+0x18`＝`0x46C2F0`（→`FUN_0046B170`）／`+0x1C`＝`0x6FDFF0` [確定]**。 |"}
+  - {target: 00466D80, status: hypothesis, text: "| **V-526-1: `FUN_00466D80` / `FUN_00466DA0` identity** | **[確定]（本文）** | **`FUN_00466D80`: `for i in 0..0x19 { if (table[i] != 0) (**(code**)**(undefined4**)(table + i*4))(); }`＝component view の `vtable[+0x00]` を 26 回呼ぶ [確定]**。**`FUN_00466DA0`: 同ループで `(**(code**)(*(int**)(table + i*4) + 4))()`＝`vtable[+0x04]` を 26 回呼ぶ [確定]**。既裁定の `FUN_00466DD0`＝`vtable[+0x08]`、`FUN_00466E10`＝`vtable[+0x0C]`（比較）と合わせ、**component view の vtable slot `+0`/`+4`/`+8`/`+0xC` を巡回する4種のヘルパが揃った [確定]**。 |"}
+  - {target: 0xA322A0, status: hypothesis, text: "| **V-526-1: component view 側 vtable の実読** | **[部分確定]** | **`.?AVTESFullName@@` `0xA322A0`: `+0x00`＝`0x5A6A20`／`+0x04`＝`0x60D0A0`／`+0x08`＝`0x46C840`／`+0x0C`＝`0x46C880`／`+0x10`＝`0xAB40A4`**、**`.?AVTESHealthForm@@` `0xA3C02C`: `+0x00`＝`0x46C9C0`／`+0x04`＝`0x60D0A0`／`+0x08`＝`0x46CA60`／`+0x0C`＝`0x46C9D0`**、**`.?AVTESValueForm@@` `0xA3C680`: `+0x00`＝`0x46C9C0`／`+0x08`＝`0x470480`／`+0x0C`＝`0x4704E0`／`+0x10`＝`0x470400`** → **`+0x04` に共通 stub `0x60D0A0` を持つ型が多く、`FUN_00466DA0`（`+4` 巡回）は多くの型で no-op 相当になる [部分確定]**（型ごとの差は slot 内容で説明可能）。 |"}
+  - {target: 00463EC0, status: hypothesis, text: "| **V-526-2: `DeleteForm` の引数経路（caller 分離）** | **[確定相当]** | **`FUN_00463EC0`（20 caller の1つ・site `0x463EF8`）: `iVar2 = FUN_0046b250(param_1, uVar1); if (iVar2 == 0) { FUN_00452df0(param_1, 1); } else { FUN_0045c7a0(iVar2); … }` → `DeleteForm` は「**id（refID）を渡して `FUN_0046B250` で form を引き当て、その結果を渡す**」経路から呼ばれる [確定相当]**（`FUN_0046B250` は `FUN_0055e000(param_1, &local_4)` の wrapper＝v520 の registry lookup）。 |"}
+  - {target: 0x46C2E0, status: hypothesis, text: "0x46C2E0: E9 AB ED FF FF   -> jmp 0x46B090   (thunk_FUN_0046b090)"}
+  - {target: 0x46C2E5, status: hypothesis, text: "0x46C2E5..: CC CC CC"}
+  - {target: 0x46C2F0, status: hypothesis, text: "0x46C2F0: E9 7B EE FF FF   -> jmp 0x46B170   (thunk_FUN_0046b170)"}
+  - {target: 0x46C2F5, status: hypothesis, text: "0x46C2F5..: CC CC CC"}
+  - {target: 0x46C2E0, status: hypothesis, text: "dword 0x46C2E0 hits -> vtable 0xA32364 .?AVMagicItemObject@@  +0x14"}
+  - {target: 0xA32B14, status: hypothesis, text: "vtable 0xA32B14 .?AVEffectSetting@@    +0x14"}
+  - {target: 0xA33DBC, status: hypothesis, text: "vtable 0xA33DBC .?AVMagicItemForm@@    +0x14"}
+  - {target: 0xA3BE3C, status: hypothesis, text: "vtable 0xA3BE3C .?AVTESForm@@          +0x14   <== base class"}
+  - {target: 0xA3FEE4, status: hypothesis, text: "vtable 0xA3FEE4 .?AVTESRegion@@        +0x14"}
+  - {target: 0xA42A4C, status: hypothesis, text: "vtable 0xA42A4C .?AVTESKey@@           +0x14"}
+  - {target: 0x46C2F0, status: hypothesis, text: "dword 0x46C2F0 hits -> same classes, +0x18"}
+  - {target: 0xA3BE3C, status: hypothesis, text: "### §2.3 TESForm vtable `0xA3BE3C`（v526_2）"}
+  - {target: 0x00, status: hypothesis, text: "+0x00 0x60D0A0   +0x04 0x60D0A0   +0x08 0x46B800   +0x0C 0x46B870"}
+  - {target: 0x10, status: hypothesis, text: "+0x10 0x46C620   +0x14 0x46C2E0 (->FUN_0046B090)    +0x18 0x46C2F0 (->FUN_0046B170)"}
+  - {target: 0x1C, status: hypothesis, text: "+0x1C 0x6FDFF0"}
+  - {target: 00466D80, status: hypothesis, text: "FUN_00466D80 : for i in 0..0x19 -> vtable[+0x00]   (this probe)"}
+  - {target: 00466DA0, status: hypothesis, text: "FUN_00466DA0 : for i in 0..0x19 -> vtable[+0x04]   (this probe)"}
+  - {target: 00466DD0, status: hypothesis, text: "FUN_00466DD0 : for i in 0..0x19 -> vtable[+0x08]   (v525)"}
+  - {target: 00466E10, status: hypothesis, text: "FUN_00466E10 : compare loop     -> vtable[+0x0C]   (v525, 0 = equal)"}
+  - {target: 0x14, status: hypothesis, text: "- **V-526-1 完遂**: thunk 接続 [確定]、vtable 所属＝`TESForm` slot `+0x14`/`+0x18` [確定]、`FUN_00466D80`/`DA0` 本文 [確定]、component view vtable の実読 [部分確定]。"}
+  - {target: 0046B800, status: hypothesis, text: "1. `FUN_0046B800`／`FUN_0046B870`／`FUN_0046C620`（`TESForm` vtable slot `+0x08`/`+0x0C`/`+0x10`）の identity＋`0x60D0A0`（共通 stub）の実体確認【中】"}
+  - {target: 0x463EF8, status: hypothesis, text: "2. `DeleteForm` の `this` identity（TESDataHandler 候補）＋20 caller の ECX 供給元の静的追跡（`0x463EF8` 以外の経路）【低】"}
+  - {target: 0x14, status: hypothesis, text: "- **`TESForm` の vtable slot 表**を確保（`+0x14`/`+0x18` が component 表系仮想関数）。今後 `FUN_0046B090`/`FUN_0046B170` は「TESForm の virtual」として docs 側でも扱える。"}
 
 # v526 — `FUN_0046B090`/`FUN_0046B170`＝`TESForm` の vtable slot `+0x14`/`+0x18`（仮想関数）・`FUN_00466D80`/`DA0`/`DD0`/`E10`＝component view の vtable slot `+0`/`+4`/`+8`/`+0xC` 呼び出し・`DeleteForm` caller 経路の裁定（V-526-1..3 完遂・旧残点 V-406-3 継続第56弾）
 

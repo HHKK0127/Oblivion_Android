@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB02BB8, 0x104, 0x10F1, 0x154, 0x18C, 0x4040E0, 0x444060, 0x588, 0x5C8, 0x629440, 0x800000, 0xB09EF8
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v229_data_relationship_map.md — データ関係性マップ（graphify 実証 × RE 確定分の統合）
 

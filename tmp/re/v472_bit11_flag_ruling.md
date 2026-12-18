@@ -6,6 +6,26 @@ kind: 裁定
 targets: 0x800, 0xfffff7ff, 0x10D4, 0x10D5, 0x110F, 0x566830
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 00566830, status: hypothesis, text: "# v472 — `FUN_00566830`（bit11 flag setter）と `form+0x64` 連動の裁定（V-472-1..3 完遂・旧残点 V-406-3/V-406-4 継続第2弾）"}
+  - {target: 00566830, status: hypothesis, text: "- 依頼経緯: **V-472-1..3（v471 残点）** — 1=旧残点 V-406-3 継続（`elem[10]` の語＋`FUN_00566830` identity）／2=旧残点 V-406-4 残り（`form+0x64`/`+0x69` semantic）／3=V-471-3 引継ぎを消化。"}
+  - {target: 00566830, status: hypothesis, text: "| **V-472-1: `FUN_00566830`（`form+0x64` 転送先）identity** | **[確定相当]** | L266287: **`void __thiscall FUN_00566830(int param_1, char param_2)`: `cVar1 = FUN_00446B80(*(param_1 + 0xc)); if (cVar1 != '\\0') { if (param_2 != '\\0') *(param_1+0x1c) |= 0x800; else *(param_1+0x1c) &= 0xfffff7ff; }` [確定(構造)]** → **`FUN_00566830(self, flag)`＝「`FUN_00446B80(self[+0xC])` gate が通れば `self+0x1C` u32 の bit11（`0x800`）を set/clear する fn [確定相当]`**（`param_2`＝set/clear 選択・`push 1`＝set）→ **`form+0x64` の dword 設定は `FUN_00566830` の bit11 set と連動する [確定相当]**（`FUN_005F9EB0` が `FUN_00468230` の直後に `FUN_00566830(esi,1)` を呼ぶ構造）。**`FUN_00446B80(self[+0xC])` gate の identity は [未確定]＝残点** |"}
+  - {target: 004CD960, status: hypothesis, text: "| **V-472-1: `elem[10]`（byte +40 float）の語** | **[未確定]（残点継続）** | `FUN_004CD960` docs body の `+0x48`/`+0x10` context 提及は0件（`param_1[0x14]`＝`+0x50` の2件のみ）→ **docs body から elem class/field の context 未特定＝残点**（v470 `TESObjectSTAT` singleton 比較との接続は維持） |"}
+  - {target: 0x69, status: hypothesis, text: "| **V-472-2: 旧 V-406-4 残り（`form+0x69` byte semantic）** | **[未確定]（残点継続）** | `FUN_00468270`（byte setter `*(u8*)(self+0xD)=v`）の callers context は本 probe 未着手 |"}
+  - {target: 00446b80, status: hypothesis, text: "cVar1 = FUN_00446b80(*(undefined4 *)(param_1 + 0xc));   // gate on self+0xC"}
+  - {target: 0x1c, status: hypothesis, text: "if (param_2 != '\\0') *(param_1 + 0x1c) |= 0x800;      // set bit11"}
+  - {target: 0x1c, status: hypothesis, text: "else *(param_1 + 0x1c) &= 0xfffff7ff;                 // clear bit11"}
+  - {target: 005F9EB0, status: hypothesis, text: "caller (FUN_005F9EB0, v471): FUN_00468230(v) ; push 1 / mov ecx,esi / call 0x566830"}
+  - {target: 0x48, status: hypothesis, text: "docs body mentions of +0x48 / +0x10 / param_1[0x12]: 0"}
+  - {target: 0x14, status: hypothesis, text: "(only param_1[0x14] = +0x50 at L161505 / L161545)"}
+  - {target: 0x10D4, status: hypothesis, text: "v409 tie: AdvancePCSkill/AdvSkill (opid 0x10D4) / AdvancePCLevel (0x10D5) /"}
+  - {target: 0x110F, status: hypothesis, text: "ModPCSkill (0x110F) common impl = FUN_0050D020"}
+  - {target: 0x69, status: hypothesis, text: "2. 【低】**旧残点 V-406-4 残り** — `form+0x69` byte（`FUN_00468270` callers context）の semantic。"}
+  - {target: 00566830, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_00566830` の decompiled が `FUN_00446B80(self[+0xC])` gate＋`|= 0x800 / &= ~0x800` の2分岐で bit11 flag setter と即決** → (ii) **`FUN_005F9EB0` の `FUN_00468230` 直後呼び出し（v471）で連動を確認** → (iii) `elem[10]` は **docs body context 提及0件の否定側**で残点化 → (iv) opcode fns は **annotation absent 再確認（v409 整合）**。"}
+  - {target: 0x800, status: hypothesis, text: "- 妥当性チェック: ①`|= 0x800 / &= 0xfffff7ff`⇔bit11 set/clear（`0x800`=bit11 ✓）— ②`FUN_00446B80(self[+0xC])`⇔gate（`+0xC` field 判定）— ③`FUN_005F9EB0` callers⇔v471 6件の1件 — ④`FUN_0050D020` absent⇔v409 docs 欠落記載 — ⑤`FUN_0050CD30` 5引数⇔v409 opcode 帯 — **五方向矛盾なし**。"}
+  - {target: 0x800, status: hypothesis, text: "1. **flag set/clear の2分岐（`|= mask / &= ~mask`）は bit 単位 flag setter の定番** — mask 値（`0x800`）から bit 位置（11）が即決できる。"}
+  - {target: 00446B80, status: hypothesis, text: "2. **gate（`FUN_00446B80(self[+0xC])`）付き flag setter は「条件付き flag」** — gate fn identity が次の手。"}
 
 # v472 — `FUN_00566830`（bit11 flag setter）と `form+0x64` 連動の裁定（V-472-1..3 完遂・旧残点 V-406-3/V-406-4 継続第2弾）
 

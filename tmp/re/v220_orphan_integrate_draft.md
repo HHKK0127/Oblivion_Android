@@ -6,6 +6,47 @@ kind: 確定
 targets: 0x981C6B, 0x98769C, 0x0098787C, 0x134, 0x26c, 0x318, 0x4F4760, 0x4F47AA, 0x4F5730, 0x4FAB20, 0x50D020, 0x51717F
 evidence: 確定
 created: 2026-11-01
+split: none
+claims:
+  - {target: 0x12, status: hypothesis, text: "| 12 | `v138_b16_alarm_residuals.md` (45KB) | §59.3 残余 | **§59.3 末尾に追記ブロック**（新小節番号なし・箇条書き追加） | OK。§59.3 の最終行 L10131「残 4 (中 2: R5・R8 / 低 2: R9・R10)」の後に追記。§59.4（L10133）の前。OnActivate 訂正 2 件は V144 で適用済み（L10125 に反映済みを実測確認）→ 残余（mask 突合・22/77 対応表・0x12 衝突解消）のみ追記 |"}
+  - {target: 005febf0, status: hypothesis, text: "| 4 | `v121_gt_corrections.md` (62KB) | §41.3 残余 + GT §4.1.1 | **据え置き（V168）**。補足検証: §41.3（L7463）は「近接経路 FUN_005febf0 の適用順序」章で、表中に `(vtable+0x26c)()` 等の slot 呼出しを含む（L7469–7474 実測）→ v121 §0 の「slot を直接示す行は §17.2 / §41.3 のみ」という記述と整合。GT 側（`GT_CHEATSHEET.md` §4.1）への追記は V168 の (B) に含まれる |"}
+  - {target: 0x24, status: hypothesis, text: "7 スロットは文字列データの誤検出〔log/gte・tan/cos/sin・pow/exp、書込は [ebp-0x24)]）。142 件は"}
+  - {target: 0x1, status: hypothesis, text: "（collision filter 4 + hkCharacterProxy + visual debugger viewer 3）。CHD bit0x1 = 「階層が単純"}
+  - {target: 0xB3A6E0, status: hypothesis, text: "- **SysWindow** = `0xB3A6E0` 単一トン（size 0x134・非多相）。ctor に vtable ストアが無いのは"}
+  - {target: 0xB06150, status: hypothesis, text: "- **bit14 名称の最終確定**: save 除外判定では**ない**（[0xB06150] 参照 6 件に save 系 0、読手 62 件に"}
+  - {target: 004dc270, status: hypothesis, text: "- `FUN_004dc270`（選択→フォーム解決）: 鎖(+0x1C) を後ろから走査 → スロット1列に `0xB35ACC` を含む"}
+  - {target: 0xC, status: hypothesis, text: "要素 1 つ → +0xC を GetBaseForm 検証、formType `0x22`(AMMO) のときだけ再帰。"}
+  - {target: 0x5D0, status: hypothesis, text: "`x == [player+0x5D0]` なら player を返す。"}
+  - {target: 0x2C, status: hypothesis, text: "- Script 残フィールド: `+0x2C` = ソース文字列 / `+0x30` = バイト列（長さ +0x20）/ `+0x34..+0x3C` ="}
+  - {target: 0x40, status: hypothesis, text: "quest delay 浮動小数（`fQuestDelayTime`）/ `+0x40`・`+0x44` = 参照オブジェクトリスト"}
+  - {target: 0x44, status: hypothesis, text: "（**+0x44 は BaseExtraList でない**）。"}
+  - {target: 0x12, status: hypothesis, text: "- extra 0x12 の `+0xC` 初回書手 = `FUN_0041f090`（19 呼出し）+ ctor `FUN_00429f20`、値は"}
+  - {target: 0x4, status: hypothesis, text: "`TESScriptableForm+0x4`（Script*）。RTTI TD 名解決不能 57 件は**台帳欠落 0 件**（100B キャップ由来の誤認）。"}
+  - {target: 0x34, status: hypothesis, text: "`Script+0x34..+0x3C` = quest delay 浮動小数（slot5 リセット / slot27 使用）と `+0x44` の非 BaseExtraList"}
+  - {target: 0x7AF2ED, status: hypothesis, text: "AddressOfEntryPoint（RVA 0x7AF2ED → VA 0xBAF2ED、`.bind` セクション内）は暗号化ブートストラップ"}
+  - {target: 0xBB097D, status: hypothesis, text: "（`0xBB097D: jmp eax`）で CRT startup へ接続する [確定]。"}
+  - {target: 0xC03168, status: hypothesis, text: "`0xC03168+0x318` に格納された `0x0098787C`（= エントリスタブ。`call __security_init_cookie"}
+  - {target: 0x997BE3, status: hypothesis, text: "(0x997BE3); jmp 0x98769C`）。全探索で 0 件だった理由はこの経路の形式にある。"}
+  - {target: 0x98769C, status: hypothesis, text: "- **WinMainCRTStartup 本体 = `0x98769C`**。prologue は `6A 60 / 68 D8 FA AF 00 / E8 … call 0x98C5A0`"}
+  - {target: 0x60, status: hypothesis, text: "（= `__SEH_prolog(0x60, 0xAFFAD8)`）形で `55 8B EC` が無い理由を解消（§44.1 の CRT ヘルパ帯と同系統）。"}
+  - {target: 0xA28860, status: hypothesis, text: "- §70.10 の初期化配列 `0xA28860..0xA2D184`（4,681 スロット全数 .text）を走査するのは"}
+  - {target: 0x981C6B, status: hypothesis, text: "`0x981C6B` のインラインループ（`0x981CC5..0x981CD4`、範囲 `[0xA283D0, 0xA2F77C)`）。"}
+  - {target: 0x981F78, status: hypothesis, text: "`0x981F78` = `_onexit`（登録本体・SEH prolog）、`0x981FB4` = `atexit` ラッパ（成功 0 / 失敗 -1）。"}
+  - {target: 0x981C6B, status: hypothesis, text: "- 一部残点: `0x981C6B` 第1引数 = `ebx = 1`（`0x987769: xor ebx,ebx; inc ebx`）→ `[0xAA3E84] ="}
+  - {target: 0x982897, status: hypothesis, text: "0x982897`（FP 精度初期化フック）へ転送。`[0xBABC18]` は全セクションで書手 0 件・初期値 0（起動時"}
+  - {target: 0x51717F, status: hypothesis, text: "- executor の **arg8≠0 tail 経路（0x51717F–0x517293）は v1.2.0416 で完全到達不能（デッドコード）**。"}
+  - {target: 0x517330, status: hypothesis, text: "- **arg9 = 0 / 1 の意味論**: 0（caller1 `0x517330`）= 全文実行パス（Begin ブロック＋通常文）。"}
+  - {target: 0x517640, status: hypothesis, text: "1（caller2 `0x517640`）= イベントディスパッチパス（opcode≠0x10 は即 return、Begin ブロックのみ）。"}
+  - {target: 0x517810, status: hypothesis, text: "上位 caller は `0x517810`（8 引数「RunScript」→ caller1）と `0x517950`（3 引数「FireEvent」→ caller2）。"}
+  - {target: 004FEF80, status: hypothesis, text: "- **%変数バイト列は emit ⇔ consume がバイトレベルで対**: emit（FUN_004FEF80）`'G' → [0x47][u16 id]`"}
+  - {target: 0x72, status: hypothesis, text: "（3B）/ 非 'G' → `[0x72][u16 id][type-char][u16 val]`（6B）、consume（0x4FAB20）は同形式を逆順読取。"}
+  - {target: 0x10, status: hypothesis, text: "- **flagA(+0x10 下位) = \"requires reference\" の執行時裏付け**: ebx = arg3 = ref 解決結果。"}
+  - {target: 0x24, status: hypothesis, text: "- entry+0x24 列は実行時・コンパイル時の消費者皆無 = **デッドカラム**（v094 アンカー 0x60D90F/0x7BF16A は"}
+  - {target: 0x50D020, status: hypothesis, text: "両方バイト重なり偽陽性）。0x50D020 のループカウンタ = argdesc \"Amount\"（FAE80 出力スロット A）。"}
+  - {target: 0x20, status: hypothesis, text: "**cond(+0x20) != 0 = 169 行（166 ユニーク VA）**の `size` 列は、Ghidra 台帳の関数境界"}
+  - {target: 0x4F5730, status: hypothesis, text: "- **修正 165/166 VA**（方向: 過大 165 / 過小 0）。**最大誤差 1,799 B**（IsSpellTarget 0x4F5730:"}
+  - {target: 0x4F4760, status: hypothesis, text: "- **GetLocked（0x4F4760）正しい size = 75 B**（ret@0x4F47AA、CC×5）。b06 の 400 B は GetLockLevel 〜"}
+  - {target: 0x980EA4, status: hypothesis, text: "| (B) v166 R4（0x980EA4 訂正） | GT/docs 該当行 | 本ドラフト 14件に該当節なし | 排他 ✓ |"}
 
 # v220 — 孤児統合(a)件の正本反映ドラフト（上位20件の節マッピング検証＋追記文面＋適用計画）
 

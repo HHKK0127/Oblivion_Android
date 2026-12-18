@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x0015, 0x101F, 0x0016, 0x00504560, 0x0141, 0x0173, 0x1000, 0x108C, 0x10DC, 0x110C, 0x114A, 0x115F
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V15 / V20 / V22 台帳監査 — Oblivion.exe v1.2.0416 (Steam版)
 

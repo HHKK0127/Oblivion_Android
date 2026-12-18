@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x5F1910, 0x10F8, 0x1108, 0x4F5A80, 0x56A300, 0xB375E8, 0x0015, 0x10F9, 0x10FB, 0x10FC, 0x10FD, 0x10FF
 evidence: 本文参照
 created: 2026-11-05
+split: none
 
 # RE 依頼バンドル v2（提案）— 会話テーマ→商人判定の具象表 / GetBarterGold 詳細 — 2026-11-05
 

@@ -6,6 +6,23 @@ kind: 裁定
 targets: 0xB03038
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0045C7A0, status: hypothesis, text: "| **V-524-2: `FUN_0045C7A0`（DWORD locals・allocator caller 2）本文** | **[確定]（実文字列）→ `DeleteForm()`** | L73052-73084 実読 [確定(decompiled)＋実文字列]: **`DVar2 = *(DAT_00b33398 + 0x10)`（owner thread）→ `DVar4 = GetCurrentThreadId()` → 同 thread なら `bVar3 = *(byte*)(param_1 + 0x18)`／異 thread なら `bVar3 = (*(uint*)(param_1 + 0x18) >> 0x12)`（**thread 依存 read（byte bit0 ⇔ u32 bit18）**）→ `if ((bVar3 & 1) == 0) { FUN_004a7a60(\"DeleteForm() was called, but the game is not being loaded.\"); }`（**gate: game-not-loaded flag＝実文字列で fn 名を確定**）→ `FUN_00452df0(param_2[3], 1)` → **`iVar5 = FUN_009832e6(param_2, 0, &PTR_PTR_00b02f9c, &PTR_PTR_00b03038, 0)`（**RTDynamicCast: TESForm→`0xB03038` type**）**→ `if ((((uint)param_2[2] >> 0xe & 1) == 0) && (iVar5 == 0))`（**bit14 gate（v512 family）AND cast 失敗**）→ **`FUN_0046c300(0, 1)`（set/replace=0・v511）→ `FUN_0046b2c0()`（reset・v514）→ `virtual[*param_2 + 0xd8](&DAT_00a2f7ec)`（**slot `+0xD8`＝SetName family・v474/v478**）→ `param_1+0x30` list 走査で `param_2` を探して `FUN_00446cb0(param_2)`（delete/free 候補 [推定]）** else **`uVar6 = FUN_00448d40(1)`（**allocator・v519**）→ `FUN_0046c300(uVar6, 1)`（**新 id で set/replace**）** → **`FUN_0045C7A0`＝`DeleteForm()`（form 削除 fn: game gate→cast 判定→unlink/`FUN_00446CB0` 呼び出し or 新 id 再割当）[確定]** → **allocator（v519）／set/replace（v511）／reset（v514）／bit14 gate（v512）／RTDynamicCast（v522/v523）／slot `+0xD8`（v474/v478）が1つの fn に集結＝横断接続が完成**。**副次: `param_1+0x18` の thread 依存 read（同 thread＝byte bit0／異 thread＝u32 bit18）が `>> 0x12`（bit18）で確認 [確定] → v497 bit18 residual に部分回答** |"}
+  - {target: 00b33398, status: hypothesis, text: "L73052: DVar2 = *(DAT_00b33398 + 0x10);              // owner thread"}
+  - {target: 0x18, status: hypothesis, text: "L73054: if (DVar4 == DVar2) { bVar3 = *(byte *)(param_1 + 0x18); }        // same thread: byte bit0"}
+  - {target: 0x18, status: hypothesis, text: "L73057: else { bVar3 = (byte)(*(uint *)(param_1 + 0x18) >> 0x12); }       // other: u32 bit18"}
+  - {target: 0xB03038, status: hypothesis, text: "// RTDynamicCast: TESForm -> 0xB03038 type  (RTTI = residual)"}
+  - {target: 0xe, status: hypothesis, text: "L73065: if ((((uint)param_2[2] >> 0xe & 1) == 0) && (iVar5 == 0)) {   // bit14 gate AND cast fail"}
+  - {target: 0xd8, status: hypothesis, text: "L73068:   virtual[*param_2 + 0xd8](&DAT_00a2f7ec);   // slot +0xD8 SetName family (v474/v478)"}
+  - {target: 0x30, status: hypothesis, text: "L73069:   puVar1 = param_1 + 0x30;                   // list walk"}
+  - {target: 0xD8, status: hypothesis, text: "allocator + set/replace + reset + bit14 gate + cast + slot+0xD8 all converge here"}
+  - {target: 0x18, status: hypothesis, text: "param_1+0x18 thread-dependent read: byte bit0 (same) vs u32 bit18 (other)  [確定]"}
+  - {target: 0x18, status: hypothesis, text: "2. 【低】**`param_1+0x18` thread 依存 read の owner object**（`DAT_00b33398+0x10`＝owner thread・`param_1` が何の object か）＋ caller 分離（経路分離＝残点）。"}
+  - {target: 0045C7A0, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_0045C7A0` docs body 34行** → **`\"DeleteForm() was called…\"` 実文字列**で fn 名を即決 → body の `FUN_00448D40`/`FUN_0046C300`/`FUN_0046B2C0`/bit14/cast/`+0xD8` が全て揃い **横断接続が完成** → (ii) **`FUN_007C2A40` head** → bucket walk で dtor 解放と確定 → (iii) **`FUN_0046ACB0` 続き** → `FUN_00466Exx` family と `FUN_0060D0A0` stub を獲得。"}
+  - {target: 00448d40, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00448d40(1)`⇔v519 allocator（同 fn）— ②`FUN_0046c300(uVar6, 1)`⇔v511 set/replace（同 fn）— ③`FUN_0046b2c0()`⇔v514 reset（同 fn）— ④`param_2[2] >> 0xe & 1`⇔v512 bit14 gate family — ⑤`virtual[*param_2 + 0xd8]`⇔v474/v478 `+0xD8` SetName slot — ⑥`>> 0x12`＝bit18⇔v497 bit18 residual（**thread 依存 read で bit18 を観測**）— **六方向矛盾なし**。"}
+  - {target: 0x12, status: hypothesis, text: "3. **thread 依存 read（同 thread＝byte／異 thread＝`>>0x12`）が bit18 を可視化**（**v497 bit18 residual に部分回答＝`param_1+0x18` bit18 は「異 thread 観測時の flag」[推定相当]**）。"}
+  - {target: 00b33398, status: hypothesis, text: "4. **`GetCurrentThreadId()` 比較＋owner thread field（`DAT_00b33398+0x10`）が thread-gate pattern**（v493/v498/v499 に続く thread 系の反復）。"}
 
 # v524 — `FUN_0045C7A0`＝`DeleteForm()`（実文字列）・`FUN_007C2A40`＝bucket 解放・`FUN_0046ACB0` 構造の裁定（V-524-1..3 完遂・旧残点 V-406-3 継続第54弾）
 

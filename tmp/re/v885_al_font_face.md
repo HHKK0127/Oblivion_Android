@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x1db36, 0x22b05, 0x88936, 0x3968, 0x624dc, 0xc810e, 0x624d2, 0x820aa, 0x8dccb, 0x93f39, 0xc5252, 0xc7b33
 evidence: 本文参照
 created: 2026-12-13
+split: none
 
 # v885 — 書籍本文の `<font face=N>` 使用量（Oblivion.esm 実測）
 

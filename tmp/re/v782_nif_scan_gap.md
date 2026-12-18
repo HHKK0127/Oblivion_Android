@@ -6,6 +6,40 @@ kind: 確定
 targets: 0x694E0000, 0x04000002, 0x621, 0x0303000D, 0x04020100, 0x05000001, 0x0A000108, 0x14000003, 0x0A000102, 0x1b7, 0x629
 evidence: 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0x694E0000, status: hypothesis, text: "- 失敗理由は 6 件すべて同一: `Num Block Types`（`u16`、v776_negctl.py:52）を読んだ直後、先頭型名の長さ `u32`（v776_negctl.py:57）が `> 200` になり `None`（v776_negctl.py:59）。読んだ値は 6 件とも `1766719488` = `0x694E0000`（LE バイト `00 00 4E 69` = `\\x00\\x00Ni`）。"}
+  - {target: 0x04000002, status: hypothesis, text: "| `meshes/marker_arrow.nif` | `0x04000002` (4.0.0.2) | 0 | `0x32` | `typlen-too-big[0]` | `0x694E0000` |"}
+  - {target: 0x04000002, status: hypothesis, text: "| `meshes/marker_divine.nif` | `0x04000002` (4.0.0.2) | 0 | `0x32` | `typlen-too-big[0]` | `0x694E0000` |"}
+  - {target: 0x04020100, status: hypothesis, text: "| `meshes/marker_map.nif` | `0x04020100` (4.2.1.0) | 0 | `0x32` | `typlen-too-big[0]` | `0x694E0000` |"}
+  - {target: 0x0303000D, status: hypothesis, text: "| `meshes/marker_radius.nif` | `0x0303000D` (3.3.0.13) | 0 | `0x33` | `typlen-too-big[0]` | `0x694E0000` |"}
+  - {target: 0x04000002, status: hypothesis, text: "| `meshes/marker_temple.nif` | `0x04000002` (4.0.0.2) | 0 | `0x32` | `typlen-too-big[0]` | `0x694E0000` |"}
+  - {target: 0x04000002, status: hypothesis, text: "| `meshes/marker_travel.nif` | `0x04000002` (4.0.0.2) | 0 | `0x32` | `typlen-too-big[0]` | `0x694E0000` |"}
+  - {target: 00000020, status: hypothesis, text: "00000020: 342e 302e 302e 320a 0200 0004 0500 0000  4.0.0.2........."}
+  - {target: 00000030, status: hypothesis, text: "00000030: 0600 0000 4e69 4e6f 6465 0c00 0000 6d61  ....NiNode....ma"}
+  - {target: 00000040, status: hypothesis, text: "00000040: 726b 6572 5f61 7272 6f77 ffff ffff ffff  rker_arrow......"}
+  - {target: 0x27, status: hypothesis, text: "| `0x27` | `0a` | magic 行の終端 |"}
+  - {target: 0x28, status: hypothesis, text: "| `0x28-0x2b` | `02 00 00 04` | version `0x04000002` |"}
+  - {target: 0x2c, status: hypothesis, text: "| `0x2c-0x2f` | `05 00 00 00` | Num Blocks = 5 |"}
+  - {target: 0x30, status: hypothesis, text: "| `0x30-0x33` | `06 00 00 00` | ブロック 0 のインライン型名長 = 6 |"}
+  - {target: 0x34, status: hypothesis, text: "| `0x34-0x39` | `4e 69 4e 6f 64 65` | `NiNode` |"}
+  - {target: 0x3a, status: hypothesis, text: "| `0x3a-0x3d` | `0c 00 00 00` | ブロック 0 のオブジェクト名長 = 12 |"}
+  - {target: 0x3e, status: hypothesis, text: "| `0x3e-...` | `6d 61 72 6b 65 72 5f 61 72 72 6f 77` | `marker_arrow` |"}
+  - {target: 0x30, status: hypothesis, text: "- scan は `off += 4`（v776_negctl.py:40、`Num Blocks` ちょうど）の後、`off=0x30` で `u16` を読む（v776_negctl.py:52）。`0x30` は本来「ブロック 0 のインライン型名長 `u32`」の先頭で、その下位 2 バイト `06 00` を `Num Block Types = 6` と誤読する。続いて `0x32` で型名長 `u32` を読むと `00 00 4E 69`（= `0x694E0000`、本来の型名長の残り 2 バイト + `Ni`）を読み、`> 200` で `None`（v776_negctl.py:59）。"}
+  - {target: 0x31, status: hypothesis, text: "- `marker_radius.nif`（3.3.0.13）は magic が 1 バイト長く（`3.3.0.13` = 8 文字）、`u16` を `0x31`・`u32` を `0x33` で読む（型名 `NiTriShape` 長 10 = `0a 00`）。u32 値 `0x694E0000` が 6 件で同一なのは、ブロック 0 の型名が `NiNode` / `NiTriShape` と `Ni` で始まるため（下位 2 バイトが `4E 69` で共通）。"}
+  - {target: 0x14000003, status: hypothesis, text: "| 5.0.0.1 以上の分岐 | `header.rs:138-163`（`legacy_net_immerse` で 10.0.1.x と Gamebryo を分岐。10.0.1.2 のみ BS Header、Gamebryo は endian/user/BS Header/文字列） | v776_negctl.py:35-51（数値しきい値 `>= 0x14000003` endian、`>= 0x0A000108` user、`has_bs_header` で BS Header を近似） |"}
+  - {target: 0x14000003, status: hypothesis, text: "- 質問の `header.rs:138-163` について: これは 5.0.0.1 以上の分岐であり、5.0.0.1 未満はその手前の `header.rs:128-136` で早期 return する。scan はその `header.rs:128-136` 相当を持つか? → **持たない**。scan の `if ver >= 0x14000003` / `if ver >= 0x0A000108` は `header.rs:138-163` の 5.0.0.1 以上側の一部を近似しているだけで、pre-5.0.0.1 経路（`has_block_type_table=false`）が無い。よって scan は型名表前提であり、6 件はここで落ちる。"}
+  - {target: 0x0303000D, status: hypothesis, text: "- すべて `meshes/marker_*.nif`（配置マーカー）で、**版が 5.0.0.1 未満**（`0x0303000D` / `0x04000002` / `0x04020100`。すべて `< 0x05000001`）。"}
+  - {target: 0x0A000102, status: hypothesis, text: "- **BS ストリームヘッダを持たない**（`has_bs_header(ver,user)` は 6 件とも偽。版が `0x0A000102` 未満）。"}
+  - {target: 0x04000002, status: hypothesis, text: "version         = 0x04000002"}
+  - {target: 0x30, status: hypothesis, text: "block 0: [0x30, 0xac) len=124"}
+  - {target: 0x1b7, status: hypothesis, text: "block 4: [0x1b7, 0x621) len=1130"}
+  - {target: 0x621, status: hypothesis, text: "- trailer 着地の算術: 最終ブロック end `0x621` + trailer（`value_count u32` + 値 1×4 = 8 B）= `0x629` = 1577 = `marker_arrow.nif` の実サイズ `1577`（`stat -c%s`）。`walk.rs:270`（`pos == len`）で `walked=true`。"}
+  - {target: 0x32, status: hypothesis, text: "- `[確定(アドレス)]` **1 のファイル名と位置**: `meshes/marker_arrow.nif` `0x32` / `marker_divine.nif` `0x32` / `marker_map.nif` `0x32` / `marker_radius.nif` `0x33` / `marker_temple.nif` `0x32` / `marker_travel.nif` `0x32`。すべて先頭型名長 `u32` の誤読（`0x694E0000`）。v776 の「pre-5.0.0.1 marker」を実測で確定。"}
+  - {target: 0x621, status: hypothesis, text: "- `[確定(アドレス)]` **4 の切り分け**: **scan 固有の制約**。walk は 6/6 で `walked=true` かつ trailer がちょうど EOF に着地（`marker_arrow` で `0x621`+8 = 1577 = 実サイズ）。`lib.rs:324-334` の best-effort は失敗時の話で、6 件は成功している。**walk は壊れていない → 深刻度は上げない。**"}
+  - {target: 0x28, status: hypothesis, text: "- **計器が生きた計器であること** `[確定(アドレス)]`: 計装 scan（`/tmp/opencode/v782_scan_gap.py`）は `None` に至る最初のステップを返す。壊れた入力を能動的に検出する（例: `marker_arrow.nif` を `0x28` B に切詰 = `short-buffer`、`0x20` B = `magic`）ため、`0/6` は「緑固定の計器」ではない。"}
+  - {target: 0x05000001, status: hypothesis, text: "- **6 件は破損でなく形式差** `[確定(アドレス)]`: 同じ scan に pre-5.0.0.1 分岐（`version < 0x05000001` で `num_objects` のみ読む、`header.rs:128-136` 相当）を足した走査（`/tmp/opencode/v782_negctl.py`）→"}
+  - {target: 0x28, status: hypothesis, text: "- **分岐は無条件受理ではない** `[確定(アドレス)]`: 同分岐で `marker_arrow.nif` を `0x28` B / `0x20` B に切詰 → どちらも失敗、`notnif`（magic 後に `num_objects=0`）→ 失敗、無改変 `marker_arrow.nif` → `ver=0x04000002 num=5` で成功。壊れた入力で落ちる。"}
 
 # v782 NIF scan の残差 6 件（walk 8032 / scan 8026）の原因特定
 

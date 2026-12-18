@@ -6,6 +6,21 @@ kind: 裁定
 targets: 0x401080, 0x401F00, 0x405680, 0x446CB0, 0x4526E0, 0x4D9B40, 0x4E4E90, 0x4E8190, 0x4E82E0, 0x4E8740, 0x523F40, 0x560920
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0x1C, status: hypothesis, text: "- 依頼経緯: **V-454-1..3（v453 の残点）** — 1=`Player[+0x1C]` オブジェクト class と `FUN_004E82E0` purpose／2=subobject 名 RTTI TD 継続／3=docs 欠落 census 総まとめを消化。"}
+  - {target: 004D9B40, status: hypothesis, text: "| **V-454-1: `FUN_004D9B40` の docs 完全同定** | **[確定(decompiled)]** | **L171232: `undefined4 __fastcall FUN_004d9b40(int param_1) { return *(undefined4 *)(param_1 + 0x1c); }` ＝ docs にも1行 getter として存在 ✓**（machine `mov eax,[ecx+0x1c]; ret` と一致）→ **`Player[+0x1C]` reader chain（v453）の docs 側裏付け完了** |"}
+  - {target: 0x1C, status: hypothesis, text: "| **V-454-1: `Player[+0x1C]` オブジェクト class** | **[未確定]（残点）** | reader は virtual `+0x84` を call するのみで class 名は runtime vtable 由来。**書手 fn が未特定（v451/v452）のため class 同定は書手依存 [未確定]** |"}
+  - {target: 0x523F40, status: hypothesis, text: "| **V-454-2: subobject 名** | **[未確定]（残点継続）** | 本 probe では未着手（budget）— `0x523F40` の `+0x44/+0x68/+0xE4/+0x54` は v453 の `+0xC4`（Script-related）に続く残4 field |"}
+  - {target: 004E82E0, status: hypothesis, text: "FUN_004E82E0 (0x4E82E0..0x4E8740) distinct E8 targets: 14"}
+  - {target: 0x401080, status: hypothesis, text: "0x401080(x1) 0x401F00(x6) 0x405680(x1) 0x446CB0(x1) 0x4526E0(x1)"}
+  - {target: 0x4D9B40, status: hypothesis, text: "0x4D9B40(x2 = getter) 0x4E4E90(x2) 0x4E8190(x1) 0x560920(x1)"}
+  - {target: 0x67ED70, status: hypothesis, text: "0x67ED70(x1) 0x6FFD30(x1) 0x700900(x1) 0x70B780(x1 <- NiNode in-place ctor, v423)"}
+  - {target: 0x7177E0, status: hypothesis, text: "0x7177E0(x1)"}
+  - {target: 004d9b40, status: hypothesis, text: "L171232: undefined4 __fastcall FUN_004d9b40(int param_1) { return *(undefined4*)(param_1 + 0x1c); }"}
+  - {target: 004E82E0, status: hypothesis, text: "1. 【低】**`FUN_004E82E0` の purpose 語**（call 先 `FUN_004E4E90/FUN_004E8190`（近接帯）の identity 突合で特定）＋ **`Player[+0x1C]` オブジェクト class**（書手 fn 検出の並行）。"}
+  - {target: 0x44, status: hypothesis, text: "2. 【低】**subobject 名（`+0x44/+0x68/+0xE4/+0x54`）** — v453 の `0xB03358=Script` 法を各 field に適用（sub-call 内 lookup の TD 突合）。"}
+  - {target: 0x1c, status: hypothesis, text: "- 妥当性チェック: ①docs `return *(param_1+0x1c)`⇔machine `mov eax,[ecx+0x1c]; ret` — ②docs usage 2件⇔machine caller 2件 — ③`FUN_0070B780`⇔v423 確定の NiNode in-place ctor — ④layer table 合計 480+2505+4160=7145⇔v452 の annotation 無し総数 7145（完全一致）— **四方向矛盾なし**。"}
 
 # v454 — `FUN_004E82E0` purpose 突合・docs 欠落 census 最終レンジの裁定（V-454-1..3 完遂・旧残点群移行第8弾）
 

@@ -6,6 +6,51 @@ kind: 確定
 targets: 0xFDE, 0x58CEB0, 0xFB1, 0x588c10, 0x58CED0, 0xFB5, 0xa6b1a4, 0x284, 0x402e30, 0x5F1910, 0xA6AEC4, 0xB333C4
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0xFB1, status: hypothesis, text: "# v715 — StatsMenu の値列（`0xFB1`）（採番 v715 / 効くチケット: #224 / t#021）"}
+  - {target: 0xFB1, status: hypothesis, text: "Skills タブ（p3）の行 `stat_item`（`<id> 34</id>`、`stat_skill_template`）の値列は **`<text name=\"stat_item_value\">`**。**`<id>` を持たない**（値要素に `<id>` 子なし。行 rect の id 34 のみ）。`<string>` = **`<copy src=\"parent()\" trait=\"user3\"/>`**（= trait `0xFB1` = skill current、整数値 float）。位置 **x=555 / y=20**、**`<justify> center`**、**wrapwidth 250**、alpha 255、depth 1、clips true。色は **user3 と user7（= skill base）の比較**で under/even/over の 3 態。**表示は `sprintf(\"%0.f\", 値)` = 整数（小数なし）**。知り方: XML の該当要素を全文読取（L3099-3294）＋ render `FUN_00592390` の 0xFDE 分岐を線形逆アセンブル。"}
+  - {target: 0x5DC83E, status: hypothesis, text: "| `0x5DC83E mov ecx,[0xB333C4]` → `0x5DC846 mov edx,[eax+0x284]` → `0x5DC84D call edx` → `0x5DC853 fild dword` → `0x5DC85D push 0xFB1` → `0x5DC862 call 0x58CEB0` | `68b10f0000` | `0xFB1` user3 | **skill current**（player の vtable+0x284 戻り int を float 化, SetFloat） |"}
+  - {target: 0x5DC8A2, status: hypothesis, text: "| `0x5DC8A2 mov ecx,[0xB333C4]` → `0x5DC8A9 call 0x5F1910`（AV base getter, arg=edi） → `0x5DC8B2 fild dword` → `0x5DC8BC push 0xFB5` → `0x5DC8C1 call 0x58CEB0` | `68b50f0000` | `0xFB5` user7 | **skill base**（`0x5F1910` の戻り int を float 化, SetFloat） |"}
+  - {target: 0x5DC871, status: hypothesis, text: "| `0x5DC871 push 0xFB2` → `0x5DC878 call 0x58CED0` | `68b20f0000` | `0xFB2` user4 | AV 名（SetString, `0x565CC0`） |"}
+  - {target: 0x5DC882, status: hypothesis, text: "| `0x5DC882 push 0xFB3` → `0x5DC889 call 0x58CED0` | `68b30f0000` | `0xFB3` user5 | icon（SetString） |"}
+  - {target: 0x5DC898, status: hypothesis, text: "| `0x5DC898 push 0xFB4` → `0x5DC89D call 0x58CEB0` | `68b40f0000` | `0xFB4` user6 | internal（SetFloat） |"}
+  - {target: 0x5DC834, status: hypothesis, text: "| `0x5DC834 push 0xFAA` → `0x5DC839 call 0x58CEB0` | `68aa0f0000` | `0xFAA` listindex | 行 index |"}
+  - {target: 0x58CEB0, status: hypothesis, text: "- `0x58CEB0` = SetFloat（`0x58B220`(trait 検索) → `0x58CA00`）、`0x58CED0` = SetString（→ `0x58CA50`）。知り方: `FUN_005dc630` を線形逆アセンブルし `push` 即値と `call` を全列挙（probe4 / probe11）。"}
+  - {target: 00592390, status: hypothesis, text: "TileText render **`FUN_00592390`**（TileText vtable `0xA6AEC4` slot+08、`0xA6AEC4+8 = 0x00592390`）の `<string>`（trait `0xFDE`）処理:"}
+  - {target: 0059261c, status: hypothesis, text: "0059261c  push 0xfde"}
+  - {target: 0059262a, status: hypothesis, text: "0059262a  call 0x588c10          ; GetString(0xFDE)"}
+  - {target: 0059262f, status: hypothesis, text: "0059262f  test eax,eax"}
+  - {target: 00592631, status: hypothesis, text: "00592631  je   0x59265c          ; (null -> float path)"}
+  - {target: 00592633, status: hypothesis, text: "00592633  push 0xfde"}
+  - {target: 0059263a, status: hypothesis, text: "0059263a  call 0x588c10          ; GetString(0xFDE)"}
+  - {target: 0059263f, status: hypothesis, text: "0059263f  cmp  byte ptr [eax],bl ; *str == 0 ?"}
+  - {target: 00592641, status: hypothesis, text: "00592641  je   0x59265c          ; 空 -> float path"}
+  - {target: 00592643, status: hypothesis, text: "00592643  push 0xfde"}
+  - {target: 0059264a, status: hypothesis, text: "0059264a  call 0x588c10"}
+  - {target: 0059264f, status: hypothesis, text: "0059264f  push ebx               ; 0"}
+  - {target: 00592650, status: hypothesis, text: "00592650  push eax               ; 文字列"}
+  - {target: 00592651, status: hypothesis, text: "00592651  lea  ecx,[esp+0x28]"}
+  - {target: 00592655, status: hypothesis, text: "00592655  call 0x4028d0          ; BSStringT 代入（文字列採用）"}
+  - {target: 0059265a, status: hypothesis, text: "0059265a  jmp  0x592680"}
+  - {target: 0059265c, status: hypothesis, text: "0059265c  push 0xfde"}
+  - {target: 00592663, status: hypothesis, text: "00592663  call 0x588bd0          ; GetFloat(0xFDE)"}
+  - {target: 00592668, status: hypothesis, text: "00592668  sub  esp,8"}
+  - {target: 0059266b, status: hypothesis, text: "0059266b  fstp qword ptr [esp]   ; double 化"}
+  - {target: 0059266e, status: hypothesis, text: "0059266e  lea  eax,[esp+0x28]"}
+  - {target: 00592672, status: hypothesis, text: "00592672  push 0xa6b1a4          ; format リテラル"}
+  - {target: 00592677, status: hypothesis, text: "00592677  push eax"}
+  - {target: 00592678, status: hypothesis, text: "00592678  call 0x402e30          ; sprintf"}
+  - {target: 0xA6B1A4, status: hypothesis, text: "- format リテラル **`0xA6B1A4` = `\"%0.f\"`**（probe8 実読、近傍に `\"ant find menu class!\"` と float 定数 3 個）。`%`＋flag `0`＋精度 `.`（数字なし＝精度 0）＋`f`、**幅なし**（flag `0` は幅が無いため無効）。→ **整数へ丸め・小数なし・ゼロ詰めなし・正値は符号なし（負のみ `-`）**。"}
+  - {target: 00592390, status: hypothesis, text: "- **per-tile の format 上書きは無い**: `FUN_00592390` 内の trait push は `0xFA1`(visible)/`0xFAC`(y)/`0xFAD`(x)/`0xFD1`/`0xFD3`/`0xFD4`(wrapwidth)/`0xFD5`/`0xFD6`/`0xFD7`/`0xFD8`/`0xFDE`(string)/`0xFA7`(alpha)/`0xFAB`/`0xFCA`(height)/`0xFCB`(width)/`0xFC8`/`0xFCC`(red)/`0xFCD`(green)/`0xFCE`(blue)/`0xFEF` のみ。**format を読む trait は 0 件**。`stats_menu.xml` に `<format>` 要素も **0 件**。→ format は**グローバル既定 `%0.f`**。知り方: `FUN_00592390` を線形逆アセンブル（probe6/7/9）。"}
+  - {target: 0xFB1, status: hypothesis, text: "| 値の供給元 | user3(`0xFB1`) = skill current（`fild dword`＝整数値 float）。base は user7(`0xFB5`) | `[確定(命令)]` §3 |"}
+  - {target: 00592390, status: hypothesis, text: "- **N2（format は値要素固有でない＝グローバル）**: 同一 `FUN_00592390` が全 text tile の `0xFDE` を扱い、format は 1 箇所の即値 `\"%0.f\"` のみ。値要素だけ別 format という分岐は存在しない `[確定(命令)]` §4。"}
+  - {target: 0xFDE, status: hypothesis, text: "- **N3（string と float の 2 経路）**: `stat_item_value` の `<string>` は float trait の `<copy>`。GetString(`0xFDE`) が非空なら文字列採用、空なら GetFloat → `%0.f`。→ 「文字列で入っていればそのまま、数値なら `%0.f`」の 2 経路 `[確定(命令)]` §4。"}
+  - {target: 0xA6B1A4, status: hypothesis, text: "- **N4（format 文字列は実在する固有値）**: `0xA6B1A4` は `%0.f`（近傍は `\"ant find menu class!\"` と float 定数）。`%.0f`/`%.1f`/`%.2f` は別 VA（`0xA30940`/`0xA30647`/`0xA30515`）に存在し、`FUN_00592390` はそれらを参照しない `[確定(命令)]` §4。"}
+  - {target: 0058cf40, status: hypothesis, text: "- **U-1（loader の型）**: loader（`FUN_0058cf40`、caller = menu loader `0x590420` / template 実体化 `0x585410`）が、数値 `<string>` を **float のまま 0xFDE に入れる**か、**文字列化して入れる**か。`FUN_0058cf40` 内に sprintf（`0x402E30`）は 0 件で float→string 整形は無いため「float のまま（render が `%0.f` で整形）」が有力だが、同関数は trait `0xFDE`/`0xFE6` を string 経路へ振る分岐（`0x58D017`/`0x58D083`）を持つ。**最終確認は実機（ゲーム内 StatsMenu p3 の値表示）で要** `[部分確定]`。"}
+  - {target: 0xFB1, status: hypothesis, text: "0xFB1 - 0xFAE = 3  -> user3 ; 0xFB5 - 0xFAE = 5 -> user7            # python 検算"}
+  - {target: 005dc630, status: hypothesis, text: "- 関数: 行 builder `FUN_005dc630`（`0x5DC630`）、TileText render `FUN_00592390`（`0x592390`）、TileText vtable `0xA6AEC4`（slot+04 `0x592250`／slot+08 `0x592390`）、SetFloat `0x58CEB0`→impl `0x58CA00`、SetString `0x58CED0`→impl `0x58CA50`、trait 検索 `0x58B220`、GetString `0x588C10`、GetFloat `0x588BD0`、BSStringT 代入 `0x4028D0`、sprintf thunk `0x402E30`、AV base getter `0x5F1910`、player `0xB333C4`、vtable AV getter slot `+0x284`、trait 適用 `FUN_0058cf40`（`0x58CF40`）、menu loader `0x590420`、template 実体化 `0x585410`。"}
+  - {target: 0xA6B1A4, status: hypothesis, text: "- データ: `0xA6B1A4` = `\"%0.f\"`（format）、`0xA379B4`（float 2.0）、`0xA3DDD8`（double）、`0xA2F7EC`（空文字列）、`0xA6A3D8`（trait 名 `\"string\"`）。"}
 
 # v715 — StatsMenu の値列（`0xFB1`）（採番 v715 / 効くチケット: #224 / t#021）
 

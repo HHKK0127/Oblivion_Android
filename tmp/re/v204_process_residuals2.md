@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x11c, 0x104, 0x134, 0x110, 0x150, 0x100, 0x10c, 0x118, 0xB3A6E0, 0x198, 0x2E4, 0x12C
 evidence: 本文参照
 created: 2026-10-30
+split: none
 
 # v204_process_residuals2.md — V187 process 細部束 残留7件（V204 サブ分析）
 

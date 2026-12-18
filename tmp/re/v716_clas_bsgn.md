@@ -6,6 +6,39 @@ kind: 確定
 targets: 0x51BEC0, 0x597373, 0xA6DAFA, 0xB33A98, 0x01FD91, 0x01FD92, 0x01FD93, 0x01FD94, 0x01FD95, 0x01FD96, 0x01FD97, 0x01FD98
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `Oblivion.esm`（`D:\\re\\Oblivion.esm`、277,504,985 B）＋ `Oblivion.exe`（7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。"}
+  - {target: 0xB33A98, status: hypothesis, text: "- 先行: `v692`（ClassMenu 行 = `[0xB33A98]+0x54` の bit0 フィルタ）、`v261`（`CLAS+0x60` = DATA+0x28 bit0/bit1）、`v148`（CLAS DATA 48/52 B）、`v559`（StatsMenu タブ）。"}
+  - {target: 0x0, status: hypothesis, text: "- `Oblivion.esm` の **CLAS レコード = 111 件**（`v692` と一致）。record-header flags = `0x0`（全件）。DATA サブレコード長 = **48 / 52 B**（v148 と一致）。"}
+  - {target: 0x28, status: hypothesis, text: "- **選択可否フラグ = DATA byte `0x28` の bit0**。根拠: DATA は `form+0x38` へ生コピー（v261 §3）→ DATA+0x28 = **`form+0x60`**。`FUN_0051BEC0` = `mov al,[ecx+0x60]; and al,1; ret`（= `[class+0x60] & 1`）。ClassMenu の一覧再構築 `FUN_00597340` は `0x597373 call 0x51BEC0` が真のノードだけを行にする（v692 §2）。"}
+  - {target: 0051BEF0, status: hypothesis, text: "- **bit1**（`FUN_0051BEF0` = `movzx eax,[ecx+0x60]; shr eax,1; and al,1; ret`）が立つのは **6 件**（`+0x60` = `0x02`）: `Dark Seducer`(SEDarkSeducerClassGuard) / `Dark04 Prison Guard`(Dark04Guard) / `Golden Saint`(SEGoldenSaintClassGuard) / `Guard` / `Guard Archer` / `Guard Battlemage`。→ bit1 の意味は `[部分確定]`（guard 系クラス。名称未確定）。"}
+  - {target: 0x51BED0, status: hypothesis, text: "> **v261 の訂正**: v261 §部分確定は bit0 を「Autocalcs（推定）」としたが、ESM 実測で bit0 = **21 標準クラス（＝chargen 選択可 / playable）** と相関。→ **bit0 = 「(chargen) 選択可」** が実データ上自然（Autocalcs より playable）。`0x51BED0` = `if (arg) [ecx+0x60] |= 1`（bit0 セッタ）も存在。"}
+  - {target: 0x0, status: hypothesis, text: "- `Oblivion.esm` の **BSGN レコード = 13 件**。record-header flags = `0x0`。**DATA サブレコード長 = 0 B**（空）。"}
+  - {target: 0x01FD91, status: hypothesis, text: "| `0x01FD91` | BirthSignApprentice | The Apprentice | 116 B |"}
+  - {target: 0x01FD95, status: hypothesis, text: "| `0x01FD95` | BirthSignAtronach | The Atronach | 181 B |"}
+  - {target: 0x01FD92, status: hypothesis, text: "| `0x01FD92` | BirthSignLady | The Lady | 93 B |"}
+  - {target: 0x01FD96, status: hypothesis, text: "| `0x01FD96` | BirthSignLord | The Lord | 192 B |"}
+  - {target: 0x01FD97, status: hypothesis, text: "| `0x01FD97` | BirthSignLover | The Lover | 115 B |"}
+  - {target: 0x01FD93, status: hypothesis, text: "| `0x01FD93` | BirthSignMage | The Mage | 73 B |"}
+  - {target: 0x01FD98, status: hypothesis, text: "| `0x01FD98` | BirthSignRitual | The Ritual | 139 B |"}
+  - {target: 0x01FD99, status: hypothesis, text: "| `0x01FD99` | BirthSignSerpent | The Serpent | 186 B |"}
+  - {target: 0x01FD9A, status: hypothesis, text: "| `0x01FD9A` | BirthSignShadow | The Shadow | 73 B |"}
+  - {target: 0x01FD9B, status: hypothesis, text: "| `0x01FD9B` | BirthSignSteed | The Steed | 65 B |"}
+  - {target: 0x01FD94, status: hypothesis, text: "| `0x01FD94` | BirthSignThief | The Thief | 88 B |"}
+  - {target: 0x01FD9C, status: hypothesis, text: "| `0x01FD9C` | BirthSignTower | The Tower | 169 B |"}
+  - {target: 0x01FD9D, status: hypothesis, text: "| `0x01FD9D` | BirthSignWarrior | The Warrior | 92 B |"}
+  - {target: 0x700, status: hypothesis, text: "- `BirthSign_Picture`（id2, `Menus\\Menus\\BirthSign\\load_image_apprentice.dds`, 600x700）"}
+  - {target: 0xA6DAFA, status: hypothesis, text: "- **13 件の一覧 UI（list template / row）はこの XML に無い**。`BirthSign\\Birthsign_`（`0xA6DAFA`）という **アイコン接頭辞**が .rdata に存在 → サイン別アイコンを出す設計と読めるが、一覧生成関数は未同定（U-1）。"}
+  - {target: 0x28, status: hypothesis, text: "| CLAS 選択可否フラグ | **DATA+0x28 bit0**（= `form+0x60` bit0 = `0x51BEC0`） | `[確定(esm)+命令]` §1 |"}
+  - {target: 0xB33A98, status: hypothesis, text: "- **N3（クラスリストと BSGN リストは別）**: ClassMenu の行は `[0xB33A98]+0x54`（CLAS リスト）。BSGN とは別コンテナ。`[確定(命令)]`（v692 §2）。"}
+  - {target: 0xA6DAFA, status: hypothesis, text: "- **U-1（BirthSignMenu の選択 UI）**: 13 件をどう選ばせるか（一覧生成関数・リスト元オフセット）。XML に一覧が無く、`BirthSign\\Birthsign_`（`0xA6DAFA`）・`BirthSignMenu`（`0xA4ED18`）への `push` 参照は **0 件**（`lea`/テーブル経由の可能性）。→ 実機 or 追加 probe で要確認。**RE チケット化候補**。"}
+  - {target: 0x60, status: hypothesis, text: "- **U-2（`+0x60` bit1 の意味）**: guard 系 6 件で観測（`0x02`）。名称未確定 `[部分確定]`。"}
+  - {target: 0x28, status: hypothesis, text: "CLAS total = 111 ; DATA+0x28 bit0 == 1 -> 21 ; bit0 == 0 -> 90   # v716_esm.py"}
+  - {target: 0x60, status: hypothesis, text: "CLAS +0x60 == 0x02 (bit1) -> 6 件 (Guard/DarkSeducerGuard/GoldenSaintGuard 等)"}
+  - {target: 0xFAE, status: hypothesis, text: "0xFAE+... (trait) と無関係。CLAS DATA = form+0x38..+0x6B, DATA+0x28 = form+0x60"}
+  - {target: 0051BEC0, status: hypothesis, text: "- 命令: `FUN_0051BEC0`（`[+0x60]&1`）/ `FUN_0051BEF0`（`[+0x60]>>1&1`）/ `FUN_0051BED0`（`[+0x60]|=1` セッタ）、`FUN_00597340`（ClassMenu 一覧再構築, `0x597373 call 0x51BEC0`）、`0x51BEC0` caller 7 サイト。"}
+  - {target: 0x60, status: hypothesis, text: "- クラス選択は **bit0（`form+0x60` / DATA+0x28）の 21 件**を名前昇順で出す（v692 の移植指針どおり）。フラグは EXE の `0x51BEC0` 相当。"}
 
 # v716 — CLAS / BSGN の実データ（採番 v716 / 効くチケット: #224 / t#021）
 

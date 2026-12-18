@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x00000000, 0x00000001, 0x000008c3, 0x00000f4e, 0x00000f4f, 0x00000f50, 0x00000f51, 0x00000f52, 0x00000f54, 0x000017e0, 0x00002333, 0x000038bc
 evidence: 本文参照
 created: 2026-12-09
+split: none
 
 # v773 — `Oblivion.esm` の GMST 実値（read-only 全件抽出）
 

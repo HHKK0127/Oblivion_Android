@@ -6,6 +6,10 @@ kind: 確定
 targets: none
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-07
+split: none
+claims:
+  - {target: 0x63, status: hypothesis, text: "| 描画先/寸法 | **176x51 canvas**（s=1.25 → 220x63.75 device）、Done の原点に重ね、**clip しない**（Done 44 を 7 canvas 超える） | §2/§3 | `[確定(XML)]` |"}
+  - {target: 0x63, status: hypothesis, text: "- Done の hover は **`shared_button_long_on.png`（256x64）を crop (0,0,176,51)・UV uMax=0.6875/vMax=0.796875 で、Done 原点に 176x51 canvas（=220x63.75 device）で描く。clip しない**。"}
 
 # v706 — `button_long_on` の crop と `button_floating_2/3` の hover 機構（#234 ③）
 

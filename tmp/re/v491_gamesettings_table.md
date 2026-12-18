@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x3E8, 0x419A70, 0x4E20, 0x832, 0x836, 0x910, 0xB37, 0xB37018, 0xB370C0, 0xB370C8, 0xB370D0, 0xB37150
 evidence: 本文参照
 created: 2026-11-17
+split: none
 
 # v491 — GameSetting static entry table（122件・nearest-push 正確版）
 

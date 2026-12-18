@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x413b72, 0xa32564, 0x413abe, 0x413aef, 0x413b39, 0x98208b, 0x565cc0, 0x413afa, 0x413b7a, 0x413A90, 0x413b24, 0x4139f0
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V38: `0x413A90` 分岐先完全解読 — 効果名表示メソッド `MagicEffectItem::GetName`
 

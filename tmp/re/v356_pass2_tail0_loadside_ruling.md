@@ -6,6 +6,70 @@ kind: 裁定
 targets: 0x461BCC, 0x461E8C, 0x464800, 0x4660EA, 0x461CAF, 0x4662F0, 0x461680, 0x461BB3, 0x465EB1, 0x467000, 0x461A9C, 0x461BC3
 evidence: 確定(命令), 確定, 部分確定, 未確定
 created: 2026-11-13
+split: none
+claims:
+  - {target: 0x1C, status: hypothesis, text: "# V356: pass2 tail==0 分岐後の entry 処理と Δ=0x1C ロード側対応の裁定 — #128 束②（#109 v334 item7/item10）"}
+  - {target: 0x1C, status: hypothesis, text: "- 日付: 2026-11-13 / タスク: ai-todo **#128 束②**（#109 静的残束②: pass2 の tail==0 分岐後の entry 処理／Δ=0x1C ロード側直接対応） / 作成: RE レーン"}
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（v1.2.0416 / ImageBase 0x400000）"}
+  - {target: 0x461E8C, status: hypothesis, text: "| item7: `tail==0` 分岐の探索失敗後に entry をどう扱うか | **[確定]** 失敗全点は **0x461E8C（次 entry へ）に合流＝削除・無効化・flags 変更・tail 書換のいずれも行われない**。成功時のみ bit3 処理/cleanup（452DF0 削除・tail 再発行）へ進む |"}
+  - {target: 0x14, status: hypothesis, text: "| item7（従属）: `[ebx+0x14]=0` 後の entry 成否 | **[確定]（v334 前提を訂正）** `[ebx+0x14]=0` は **tail==0 経路（0x461BCC+）には1件も存在しない**。存在は tail≠0 経路の3か所で、いずれも**削除トリガではない**（0x461BB3 は ebp=0 で即 0x461E8C=生存） |"}
+  - {target: 0x464800, status: hypothesis, text: "| item7: ファイル帰結 | **[部分確定]** 保存ライタ帯 0x464800-0x465800 に `[reg+0x14]` 参照 **0件**＝+0x14 は書出しゲートではない。fail entry は無加工でライタへ到達するまで静的に確認。最終残存の動的裏付けは #82 系 |"}
+  - {target: 0x1C, status: hypothesis, text: "| item10: Δ=0x1C（28B）の load 側直接対応 | **[確定(静的)] load 側に 28B 固定読取は存在しない**。45BB00 読取ファンクタの**全7 caller** のサイズ = {4, 6, 0xC, 0x24, 0x2C, 可変u16, 4}、範囲走査 0x464800-0x467000 でも `push 0x1C`=**0件**・`mov ecx,7`=**0件** |"}
+  - {target: 0x465EB1, status: hypothesis, text: "| item10: 28B が 36B 読取帯（0x465EB1）に包含されるか | **[確定負]** 36B 読取は **bit1=1 ∧ bit2=0** のみ到達（0x465D60-0x465D6A）。created 系（bit1=0）は 0x4660EA 経路へ分岐し **36B に到達不能** |"}
+  - {target: 0x4660EA, status: hypothesis, text: "| item10: created flags/type 組合せで別経路か | **[確定]** 別経路＝`¬bit1` 経路（0x4660EA）。bit31 立→0x2C=44B 読取、bit31 消→0x4662F0（GetForm→台帳 entry の bit31 立時のみ `rep movsd ecx,0xB`=44B 再構成）。**28B 専用経路は存在しない** |"}
+  - {target: 0x461680, status: hypothesis, text: "整列デコード（頭 0x461680 起点・635 insn・0x461680-0x461EDC）:"}
+  - {target: 0x18, status: hypothesis, text: "461A51: ebx = [esp+0x18]（台帳 cursor）"}
+  - {target: 0x452600, status: hypothesis, text: "call 0x452600 (stdcall) → 現 entry を [esp+0x14] へ"}
+  - {target: 0x461CAF, status: hypothesis, text: "461A79: edx = [entry+0]        ; ★ flags（後段 0x461CAF `mov ebx,[esp+0x24]; test bl,8` で確認）"}
+  - {target: 0x7fffffff, status: hypothesis, text: "461A80: cmp eax, 0 / mov esi,0x7fffffff / mov [esp+0x24],edx / mov [esp+0x1c],0"}
+  - {target: 0x461bcc, status: hypothesis, text: "461A96: je 0x461bcc            ; ★ [entry+4]==0 → tail==0 経路（v328 P2 の tail 判定と同物）"}
+  - {target: 0x461A9C, status: hypothesis, text: "; --- tail≠0: 0x461A9C+ ---"}
+  - {target: 0x4617C8, status: hypothesis, text: "- **外周ゲート bit27（0x4617C8）・bit3 処理（0x461CB3-）は v328 P4 の記載どおり**で本裁定の改訂なし。"}
+  - {target: 0x461BCC, status: hypothesis, text: "## §2 item7: tail==0 経路（0x461BCC-）の全帰結 [確定]"}
+  - {target: 0x461E8C, status: hypothesis, text: "### 2.1 失敗点の全列挙（すべて 0x461E8C へ）"}
+  - {target: 0x461BDB, status: hypothesis, text: "| 1 | 0x461BDB | `call 0x46b250`（GetForm）→ `test eax,eax; je` | entry 不変で次へ |"}
+  - {target: 0x461BF6, status: hypothesis, text: "| 2 | 0x461BF6 | formType ∉ {0x31,0x32,0x33}（`cmp ecx,0x31/32/33; jne`） | 同上 |"}
+  - {target: 0x461C0B, status: hypothesis, text: "| 3 | 0x461C0B | `call 0x6ecc80`（parent/worldspace）→ NULL | 同上 |"}
+  - {target: 0x461C43, status: hypothesis, text: "| 4 | 0x461C43 | `test ebp,ebp; je`（グリッド解決 0） | 同上 |"}
+  - {target: 0x461C4F, status: hypothesis, text: "| 5 | 0x461C4F / 0x461C5B | `cmp esi/edi, 0x7fffffff; je`（GetCellX/Y 未解決） | 同上 |"}
+  - {target: 0x461C7A, status: hypothesis, text: "| 6 | 0x461C7A | `call 0x55e000`（map find）→ `test al,al; je` | 同上 |"}
+  - {target: 0x461CA8, status: hypothesis, text: "| 7 | 0x461CA8/0x461CAA | (x,y) 一致走査の尽き（linked-list 到達） | 同上 |"}
+  - {target: 0x38, status: hypothesis, text: "461E8C: cmp dword [esp+0x38], 0"}
+  - {target: 0x461a51, status: hypothesis, text: "jne 0x461a51        ; ★ 次 entry へ（ループ継続）"}
+  - {target: 0x461CAF, status: hypothesis, text: "- **成功時のみ** 0x461CAF へ: bit3 単独→`call 0x452df0`@0x461CD7（削除）／bit3 複合→tail 再発行（0x461D22 `sub ax,di`（di=0x1C or 0x2C）・bit23 で +4・`lea eax,[edi+esi+4]`＝old+4+Δ を再 append @0x461D94・`mov [edi+0x14],0`@0x461DB1）／通過→cleanup（{32,33} created 述語 446B80・4DB4A0・vfunc+0x78・4D9040 全滅で 452DF0@0x461E42＋dtor@0x461E54、0x31∧bit17(0x20000) で 452DF0@0x461E78＋dtor@0x461E8A = v317 L158 と一致）。"}
+  - {target: 0x14, status: hypothesis, text: "### 2.2 `[ebx+0x14]=0` の実在位置 — v334 の前提を訂正 [確定]"}
+  - {target: 0x461A9C, status: hypothesis, text: "| 0x461A9C `mov [ebx+0x14],eax` | tail≠0 初期 | 初期 store（非0） |"}
+  - {target: 0x461BB3, status: hypothesis, text: "| 0x461BB3 `xor ebp,ebp; mov [ebx+0x14],ebp` | tail≠0 | `[ebx+0x74]` 配列の count 超過 → ebp=0 |"}
+  - {target: 0x461BC3, status: hypothesis, text: "| 0x461BC3 `mov dword [ebx+0x14],0` | tail≠0 | `0x446b80` created 判定 true |"}
+  - {target: 0x461DB1, status: hypothesis, text: "| 0x461DB1 `mov [edi+0x14],0` | tail≠0 再発行完了 | 再発行後のクリア |"}
+  - {target: 0x461BCC, status: hypothesis, text: "- **tail==0 経路（0x461BCC-0x461CAF）に `[reg+0x14]` 書き込みは0件** → **v334 item7 の「0x461BCC 付近に探索失敗時の [ebx+0x14]=0 経路」は記述誤り（実際は tail≠0 側）** [確定]。"}
+  - {target: 0x14, status: hypothesis, text: "- **+0x14=0 後の成否**: 0x461BB3 は `jmp 0x461c41` → `test ebp,ebp; je 0x461e8c` で**即生存**。0x461BC3 は ebp 有効のまま探索継続（0x461CAF 到達可）。→ **+0x14=0 は削除トリガではない** [確定]。"}
+  - {target: 0x14, status: hypothesis, text: "### 2.3 保存ライタと +0x14 の独立性 [確定]"}
+  - {target: 0x464800, status: hypothesis, text: "- **0x464800-0x465800（保存/ライタ帯）の `[reg+0x14]` 参照 = 0件**（v356_4 c2）→ **+0x14 はファイル書出しのゲートにならない**。"}
+  - {target: 0xb33b00, status: hypothesis, text: "- 452DF0（entry 削除）の本体: `55E000` map で formID 探索 → `4524c0` unlink → `401e40/401f20` で解放。**ガード**: `[0xb33b00]+0x18 >>0xC & 1` 立なら**削除せず return 0**（v317 の14 caller と本件14件一致）。"}
+  - {target: 0x465D97, status: hypothesis, text: "| 0x465D97 | `push 4`@0x465D8F | **4B** | bit1∧bit2 ∧ ver≥0x5B ∧ bit26(0x4000000) |"}
+  - {target: 0x465DC0, status: hypothesis, text: "| 0x465DC0 | `push 6`@0x465DB8 | **6B** | bit1∧bit2 ∧ ver≥0x5B ∧ ¬bit26 ∧ bit25(0x2000000) |"}
+  - {target: 0x465DFF, status: hypothesis, text: "| 0x465DFF | `push 0xc`@0x465DF4 | **12B** | bit1∧bit2 ∧ ver<0x5B（`cmp [ecx+0x7c],0x5b; jb`） |"}
+  - {target: 0x465ED6, status: hypothesis, text: "| 0x465ED6 | `push 0x24`@0x465EB1 | **36B** | **bit1=1 ∧ bit2=0**（0x465D60 `test al,2` set → 0x465D68 `test al,4` je） |"}
+  - {target: 0x466113, status: hypothesis, text: "| 0x466113 | `push 0x2c`@0x466108 | **44B** | **¬bit1 ∧ bit31**（0x4660EA `test eax,eax; jns 0x4662f0` の ns 解除＝負＝bit31 立のみ fall-through） |"}
+  - {target: 0x46667E, status: hypothesis, text: "| 0x46667E | `push eax`（u16 可変）@0x466679 | **可変** | 汎用ブロック（`movzx eax,word [esp+0x26]`）＝固定 28B ではない |"}
+  - {target: 0x466816, status: hypothesis, text: "| 0x466816 | `push 4`@0x4667D7 | **4B** | （帯下部の別経路） |"}
+  - {target: 0x464800, status: hypothesis, text: "- **範囲走査 0x464800-0x467000**: `push 0x1C`=**0件** / `mov ecx,7`（28B memcpy）=**0件** / `push 0x24`=1件(0x465EB1) / `push 0x2C`=1件(0x466108) / `mov ecx,0xB`=1件(0x466327)。"}
+  - {target: 0xC, status: hypothesis, text: "1. **[確定(静的)] load 側に 28B 固定読取は存在しない**（固定サイズ集合 = {4,6,0xC,0x24,0x2C}＋可変1経路）。"}
+  - {target: 0x4660EA, status: hypothesis, text: "2. **[確定負] 「28B が 36B 帯に包含」は不成立**: 36B 読取は bit1 ゲート（`test al,2`）の set 側のみ到達で、created 系（bit1=0）は 0x4660EA へ分岐し物理的に到達不能。"}
+  - {target: 0x4662F0, status: hypothesis, text: "3. **[確定] created 系の load 側は `¬bit1` 別経路**: bit31 立→44B 読取、bit31 消→0x4662F0 → `call 0x452d30`(GetForm) → 台帳 entry の `test dword [eax],0x80000000`@0x46630D 立時のみ `mov ecx,0xb; rep movsd`@0x466327 で **44B を tail+4 から再構成**（v328 P1 の記載を命令で確認）。"}
+  - {target: 0x8000000, status: hypothesis, text: "1. **entry レイアウト（pass2 視点）**: `[entry+0]`=flags（bit27=0x8000000 外周ゲート・bit3/bit1/bit2/bit17/bit23/bit31 使用）、`[entry+4]`=tail ワード（0 なら tail==0）[確定(命令)]。"}
+  - {target: 0xb33b00, status: hypothesis, text: "2. **452DF0 = 台帳 entry 削除**（55E000 探索→4524C0 unlink→解放）＋**`[0xb33b00]+0x18>>0xC & 1` 立なら抑止** [確定]。"}
+  - {target: 0xC, status: hypothesis, text: "3. **load 側 gate 表の完全形**（4/6/0xC/0x24/0x2C/可変、bit1/bit2/bit25/bit26/bit31/ver0x5B）[確定]。"}
+  - {target: 0x461680, status: hypothesis, text: "| 2 | 整列デコード | 頭 0x461680／0x465860 起点のリニアデコードで分岐先へ線形到達（v328 L142 CCラン回避ルール遵守） |"}
+  - {target: 0x464800, status: hypothesis, text: "| 3 | 28B 不存在の二重根拠 | 45BB00 全7 caller の push 列挙＋0x464800-0x467000 の `6A 1C` バイト走査の**両方で0件** |"}
+  - {target: 0x4660ea, status: hypothesis, text: "| 4 | 36B 到達不能 | `test al,2`→je 0x4660ea の分岐構造を命令で直接確認（ゲート表 v328 §2-1 と整合） |"}
+  - {target: 0x14, status: hypothesis, text: "| 5 | v334/v328 との整合 | item7 の +0x14 位置は v334 記述を**訂正**（本文 §2.2）。item10 の 44B 再構成は v328 P1 と一致。v328 残件7/10 の [未確定] は本裁定で更新 |"}
+  - {target: 0x46667E, status: hypothesis, text: "| V-356-2 | [未確定] 7件目 caller 0x46667E の可変長読取（u16 サイズ）のデータ意味 | 低 |"}
+  - {target: 0x461E8C, status: hypothesis, text: "1. **v334 item7 は [確定] で解消（前提訂正付き）**: tail==0 探索失敗は全点 **0x461E8C＝生存（削除/無効化なし）**、`[ebx+0x14]=0` は **tail==0 経路に存在せず tail≠0 経路の3か所**（いずれも削除トリガではない）。"}
+  - {target: 0x14, status: hypothesis, text: "- v356_2（452DF0 本体・全14 caller・+0x14 書き込み列挙）"}
+  - {target: 0x14, status: hypothesis, text: "- v356_4（ループ頭・**45BB00 全7 caller＋push サイズ**・load ゲート全文・ライタ帯 +0x14=0件）"}
+  - {target: 0x4662f0, status: hypothesis, text: "- v356_5（7件目 caller の可変 push・bit31 ゲート `jns 0x4662f0` の確認）"}
 
 # V356: pass2 tail==0 分岐後の entry 処理と Δ=0x1C ロード側対応の裁定 — #128 束②（#109 v334 item7/item10）
 

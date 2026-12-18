@@ -6,6 +6,19 @@ kind: 確定
 targets: 0x0A000102, 0x0A01
 evidence: 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 065f1f4e, status: hypothesis, text: "目的: `065f1f4e`（legacy `bhkRigidBody` 168 B CInfo 修正）の見直し。v771（`tmp/re/v771_bhk_table.md` §1/§4.4/§陰性）が「Bethesda ストリームは `Num Blocks` と `Num Block Types` の間に `BS Header`（nif.xml `#BSSTREAMHEADER#`）が入り、無視すると 10.0.1.0 の 41 件しか解析できない」とした件を、**現行 port**（`rust/crates/nif-core/`）で確認し、通過数を実測する。"}
+  - {target: 0x0A000102, status: hypothesis, text: "- `header.rs:138-151`（`NetImmerse File Format` 系）: `num_objects` の後、`version == VERSION_10_0_1_2`（`0x0A000102`）のときだけ `unknown_field = reader.u32()` ＋ `read_header_strings()` を読む。"}
+  - {target: 0x29, status: hypothesis, text: "| `0x29-0x2c` | `02 01 00 0a` | version `0x0A000102` |"}
+  - {target: 0x2d, status: hypothesis, text: "| `0x2d-0x30` | `5b 00 00 00` | `Num Blocks` = 91 |"}
+  - {target: 0x31, status: hypothesis, text: "| `0x31-0x34` | `01 00 00 00` | `BS Version` = 1 |"}
+  - {target: 0x35, status: hypothesis, text: "| `0x35` | `0b` | Author 長 11 → `gstruthers\\0`（`0x36-0x40`） |"}
+  - {target: 0x41, status: hypothesis, text: "| `0x41` | `18` | Process Script 長 24 → `TriStrip Process Script\\0`（`0x42-0x59`） |"}
+  - {target: 0x5a, status: hypothesis, text: "| `0x5a` | `16` | Export Script 長 22 → `Default Export Script\\0` |"}
+  - {target: 065f1f4e, status: hypothesis, text: "- `[確定(アドレス)]` **差し戻し可否: BSStreamHeader については差し戻し不要**。実装済み（`header.rs`）かつ実測緑（8032/8032）。`065f1f4e` の CInfo 168 B（`block.rs:764`、`walk.rs:1927-1931`、`version >= 0x0A01_0000` で 196/未満 168）も walk 緑（10.0.1.0 の `bhkRigidBodyT` を含む 41 件が着地）で有効。`#236` の解析側に残る実装ギャップは本測定では見つからない。"}
+  - {target: 0A000100, status: hypothesis, text: "`skip_bs=False` で `0A000100`（10.0.1.0）の 41 件のみ＝v771 §陰性の「41 件しか解析できない」を独立再現。`skip_bs=True` 側の 6 未解析は pre-5.0.0.1 marker（型名表を持たない）。"}
+  - {target: 970a6238, status: hypothesis, text: "- nifxml: `niftools/nifxml` @`970a6238`（`/tmp/opencode/nifxml/nif.xml`、md5 `47a04c9699d6003961b1703c32907329`）。参照箇所: `condexpr #BSSTREAMHEADER#` 38、`ExportString` 1889、`BSStreamHeader` 1952-1960、`Header` 1963-1972。"}
 
 # v776 `BSStreamHeader`（`#BSSTREAMHEADER#`）の検出・読み飛ばしと通過数の実測
 

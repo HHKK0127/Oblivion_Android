@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x68F970, 0x8BBA80, 0xA2F77C, 0x982D85, 0x981CB4, 0xA283D0, 0xB2EB0C, 0xBA8040, 0xBA8788, 0x8BBB5F, 0x90D960, 0x90E88C
 evidence: 本文参照
 created: 2026-11-12
+split: none
 
 # v251_process_havok_residuals11.md — process/Havok 残点第11束（V-249-11）
 

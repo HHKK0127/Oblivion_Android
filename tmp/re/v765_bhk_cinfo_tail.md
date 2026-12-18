@@ -6,6 +6,18 @@ kind: 確定
 targets: 0x0A01
 evidence: 確定(命令), 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 970a6238, status: hypothesis, text: "source: `/mnt/d/re/nifxml/nif.xml`（`niftools/nifxml` @`970a6238`）、`<struct name=\"bhkRigidBodyCInfo550_660\">` の最終 5 フィールド（`nif.xml:2837-2841`）:"}
+  - {target: 0x04, status: hypothesis, text: "| `handscythe01` | 10.0.1.0 | 168 | `0x04` BOX_INERTIA | `0x02` SPATIAL | **`0x70`=112 範囲外** | **`0x3f`=63 範囲外** | `de f2 af 3e 13 9f 8a bb 00 00 00 00` |"}
+  - {target: 0x04, status: hypothesis, text: "| `oar01` | 10.0.1.0 | 168 | `0x04` BOX_INERTIA | `0x02` SPATIAL | **`0x70`=112 範囲外** | **`0x3f`=63 範囲外** | 上と同一 |"}
+  - {target: 0x07, status: hypothesis, text: "| `floorplane01` | 10.0.1.0 | 168 | `0x07` MO_SYS_FIXED | `0x01` NEVER | `0x00` | `0x00` | 全 0 |"}
+  - {target: 0x06, status: hypothesis, text: "| `ungrdltraphingedoor` | 10.0.1.0 | 168 | `0x06` KEYFRAMED | `0x02` SPATIAL | `0x00` | `0x00` | 全 0 |"}
+  - {target: 0x04, status: hypothesis, text: "| `scythe01` | 20.0.0.4 | 196 | `0x04` BOX_INERTIA | `0x02` SPATIAL | `0x02` LOW | `0x04` MO_QUAL_MOVING | `00 f0 9a 04 2c 00 00 00 03 00 00 00` |"}
+  - {target: 0x0A01, status: hypothesis, text: "移植 walker の実装は 1/2 のみ相当（`rust/crates/nif-core/src/walk.rs:1927` `if self.version() >= 0x0A01_0000 { 196 } else { 168 }`、oracle `tmp/nif_oracle/orig_src/nif_parser.cpp:2123` も同一の version 分岐）。3 は未実装。"}
+  - {target: 0x70, status: hypothesis, text: "- CInfo 相対 **+154 = `Solver Deactivation`、+155 = `Quality Type`、+156..+167 = `Unused 05`（12 B）** `[部分確定]`。196 変種（`scythe01`）は nif.xml 通り妥当（Solver=2/LOW、Quality=4/MO_QUAL_MOVING）。168 変種 4 標本のうち `floorplane01`=0/0、`ungrdltraphingedoor`=0/0 が nif.xml 通り、`handscythe01`/`oar01` は `0x70`/`0x3f` で範囲外かつ `Unused 05` 非ゼロ。16 B の**サイズと最初の 2 フィールドは確定**、残り 14 B のフィールド境界は 4 標本中 2 標本で矛盾するため部分確定に留める。"}
+  - {target: 0x07, status: hypothesis, text: "- 陰性（多重性）: CInfo+152/+153 を入れ替える解釈（Deactivator 先）は、`floorplane01` が Motion=0x07/Deact=0x01 に割れる一方 0x01 単独では非整合となり不成立。"}
+  - {target: 970a6238, status: hypothesis, text: "- nifxml: `/mnt/d/re/nifxml/nif.xml`（`niftools/nifxml` @`970a6238`）。"}
 
 # v765 bhk CInfo 末尾 16B と 2010/2014 変種（v750 の続き）
 

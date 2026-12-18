@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB3A034, 0x9F9660, 0xB0A1A8, 0x419A70, 0x981FB4, 0x9F9B60, 0xA238A0, 0xA2AA78, 0xB12758, 0xB12868, 0xB35574, 0xB3A174
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V48: FUN_00565CC0 AV 名 idx 0..39 の初期化元と actorValue 名一覧の完成
 

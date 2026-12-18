@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0xB3C0BC, 0x70E220, 0x749280, 0xB3A680, 0x4000, 0x4D3460, 0x9FEC80, 0xA469D4, 0xB33A35, 0xB3C0BB, 0x412960, 0x46B340
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v239_port_mgef_residuals5.md — 移植 MGEF 残点第5束（N-18 対象外記録・N-19/N-20 裁定）
 

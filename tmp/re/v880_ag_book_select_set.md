@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x00040000, 0x4B27DE
 evidence: 本文参照
 created: 2026-12-13
+split: none
 
 # v880 AG — BOOK(DESC) 試験集合の選定（read-only）
 

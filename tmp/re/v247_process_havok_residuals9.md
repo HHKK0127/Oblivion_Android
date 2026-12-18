@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x98787C, 0xBAF2ED, 0x318, 0x94A630, 0x98769C, 0x57E0E057, 0x943410, 0x94B7E0, 0x94CC50, 0x10C0C010, 0x40DF80, 0x94BE00
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v247_process_havok_residuals9.md — process/Havok 残点第9束（V-245-9）
 

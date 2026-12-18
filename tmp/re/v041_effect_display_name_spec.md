@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB35574, 0xB334C0, 0xB3A034, 0x419A70, 0xB12758, 0xB32C00, 0x413A90, 0x4A7A60, 0x565cd7, 0x981FB4, 0x9D9EE0, 0xB127F8
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V41: MGEF 効果表示名生成の実データ仕様（移植向け）
 

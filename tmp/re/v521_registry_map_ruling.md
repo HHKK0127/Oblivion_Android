@@ -6,6 +6,25 @@ kind: 裁定
 targets: 0x00A3BC94, 0x4160E8, 0x45C854, 0x46C58F, 0xA3BC94, 0xB0613C, 0x00000000, 0x0046B030, 0x0067F130, 0x0068F970, 0x006A9060, 0x00763E80
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 00b0613c, status: hypothesis, text: "| **V-521-2: allocator の hash vtable（`PTR_PTR_00b0613c`）identity** | **[確定]（RTTI）→ `NiTMapBase<NiTPointerAllocator<uint>, TESForm*>`** | `.rdata` 実読＋RTTI 実読 [確定(実RTTI)]: **dword `@0xB0613C`＝`0x00A3BC94` → `rtti_name(0xA3BC94) = .?AV?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVTESForm@@@@` → `NiTMapBase<NiTPointerAllocator<unsigned int>, TESForm*>` [確定]** → **allocator（`FUN_00448D40`）の hash map＝`TESForm*` を保持する `NiTMapBase`＝TESForm レジストリ map [確定]**。vtable slots [確定(機械)]: **`[+0x0]`＝`FUN_0046B030`（ctor/dtor [推定]）／`[+0x4]`＝`FUN_006A9060`（**hash fn**・allocator の `virtual[*v+4]` 実体）／`[+0x8]`＝`FUN_00763E80`（**compare fn**・`virtual[+8]` 実体）／`[+0xC]`＝`FUN_0067F130`／`[+0x10]`＝`FUN_0068F970`／`[+0x14]`＝`FUN_00982D85`** → **allocator の hash（`FUN_006A9060`）と compare（`FUN_00763E80`）を特定 [確定相当]**。`DAT_00b06144`（bucket）は runtime init（dword=0）[確定相当] |"}
+  - {target: 0041E2D0, status: hypothesis, text: "| **V-521-1: `FUN_0041E2D0`（type で extra 検索）identity** | **[確定]（実文字列）→ `BaseExtraList::GetPrevExtraData`** | L20109 実読 [確定(decompiled)＋実文字列]: **`int __thiscall FUN_0041e2d0(int param_1, byte param_2)`: `if ((param_2 >> 3 < 0xc) && ((*(byte *)((param_2 >> 3) + 8 + param_1) & (1 << (param_2 & 7))) != 0))`（**96-type bit mask 検査＝v504/v520 と同一型**）→ **`FUN_00401020(\"BaseExtraList::GetPrevExtraData\")`（critical section 名＝実文字列）**→ `iVar3 = *(param_1 + 4)`（list head）→ walk [構造]** → **`FUN_0041E2D0`＝`BaseExtraList::GetPrevExtraData`（type byte 指定で extra data を検索する fn）[確定]** → **`BaseExtraList` family が「`FUN_0041E210`＝GetExtraData（v504）／`FUN_0041E2D0`＝GetPrevExtraData（本裁定）／`FUN_00422E20`＝RemoveExtra（v520）」の3種で揃う [確定相当]**（**3 fn とも同一の bit mask＋TLS cache 構造**） |"}
+  - {target: 0055E000, status: hypothesis, text: "| **V-521-1: allocator の map object（`FUN_0055E000` の this）** | **[確定相当]（TESForm registry の `NiTMapBase`）** | **`FUN_00448D40` E8 callers＝3件 [確定(機械)]: `0x4160E8`（`FUN_00416000`・`void __thiscall(int, undefined4)`）／`0x45C854`（`FUN_0045C7A0`・`void __thiscall(int, int*)`）／**`0x46C58F`（`FUN_0046C460`・TESForm ctor・v515/v517）** → allocator は TESForm ctor 他3fn から呼ばれ、hash map が `NiTMapBase<…, TESForm*>`（RTTI 確定）→ **`FUN_0055E000` の map object＝TESForm レジストリ [確定相当]**（v520 残点「reserved map が何の map か」への回答） |"}
+  - {target: 0xc, status: hypothesis, text: "L20116:   if ((param_2 >> 3 < 0xc) &&"}
+  - {target: 0xB0613C, status: hypothesis, text: "dword @0xB0613C = 0x00A3BC94"}
+  - {target: 0xA3BC94, status: hypothesis, text: "rtti_name(0xA3BC94) = .?AV?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVTESForm@@@@"}
+  - {target: 0x0, status: hypothesis, text: "[+0x0] = 0x0046B030  owning=FUN_0046b030      (ctor/dtor [推定])"}
+  - {target: 0x4, status: hypothesis, text: "[+0x4] = 0x006A9060  owning=FUN_006a9060      (HASH fn - allocator's virtual[+4])"}
+  - {target: 0x8, status: hypothesis, text: "[+0x8] = 0x00763E80  owning=FUN_00763e80      (COMPARE fn - allocator's virtual[+8])"}
+  - {target: 0xC, status: hypothesis, text: "[+0xC] = 0x0067F130  owning=FUN_0067f100"}
+  - {target: 0x10, status: hypothesis, text: "[+0x10] = 0x0068F970 owning=FUN_0068f970"}
+  - {target: 0x14, status: hypothesis, text: "[+0x14] = 0x00982D85 owning=FUN_00982c4d"}
+  - {target: 00b06144, status: hypothesis, text: "DAT_00b06144 dword = 0x00000000 (bucket array, runtime-init)  [確定相当]"}
+  - {target: 0x4160E8, status: hypothesis, text: "0x4160E8 owning=FUN_00416000  void __thiscall(int, undefined4)"}
+  - {target: 0x45C854, status: hypothesis, text: "0x45C854 owning=FUN_0045c7a0  void __thiscall(int, int*)"}
+  - {target: 0x46C58F, status: hypothesis, text: "0x46C58F owning=FUN_0046c460  undefined4 * __fastcall(undefined4 *)  (TESForm ctor, v515/v517)"}
+  - {target: 006A9060, status: hypothesis, text: "- 妥当性チェック: ①`NiTMapBase<…, TESForm*>`⇔allocator が form id を key に TESForm* を管理（v519 allocator 構造と整合）— ②`virtual[+4]`（hash）⇔`FUN_006A9060`／`virtual[+8]`（compare）⇔`FUN_00763E80`（v519/v520 の slot 呼び出しと一致）— ③`\"BaseExtraList::GetPrevExtraData\"`⇔`\"BaseExtraList::GetExtraData\"`（v504）／`\"BaseExtraList::RemoveExtra\"`（v520）＝**同一 critical section 群** — ④`param_2 >> 3 < 0xc`⇔v504/v520 と同一 mask 形 — ⑤`FUN_0046C460`（TESForm ctor）が allocator caller⇔v517 ctor が `param_1+0xC`（current id）を初期化する構造と整合 — **五方向矛盾なし**。"}
 
 # v521 — allocator hash map＝`NiTMapBase<…, TESForm*>`（RTTI）・`FUN_0041E2D0`＝`GetPrevExtraData`・allocator 呼び出し3fn の裁定（V-521-1..3 完遂・旧残点 V-406-3 継続第51弾）
 

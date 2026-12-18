@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB33D84, 0xFAF, 0xB0A1A8, 0x478890, 0x5A6A57, 0x5A6D55, 0xA3D064, 0xFAE, 0xFB4, 0x104, 0x10c, 0x11c
 evidence: 本文参照
 created: 2026-11-12
+split: none
 
 # V62 — V59 §7 未解決3点の解消（sHandToHandIcon / s\*Description 12件 / 表B 32件）
 

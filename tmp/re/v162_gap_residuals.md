@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x9E27, 0xa2f77c, 0xE00, 0x4672D0, 0xA283D4, 0xa28090, 0x700A9A, 0xA28000, 0x981CCB, 0xa28168, 0xa282b0, 0xa283d0
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V152 / 成果物: E8・台帳ギャップ残点束の裁定（tmp/re/v162_gap_residuals.md）
 

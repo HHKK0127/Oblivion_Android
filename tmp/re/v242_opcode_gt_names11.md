@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x17C, 0x370, 0xB3BD00, 0x420, 0x36c, 0x384, 0x88CE30, 0x11D, 0x198, 0x380, 0xB034C4, 0xFB3
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v242_opcode_gt_names11.md — opcode/GT 殘点 第11束（V-231-1..8）
 

@@ -6,6 +6,7 @@ kind: legacy
 targets: 0x400, 0x977C50, 0x24cd158d, 0x0011, 0x0141, 0x1160, 0x24CD198D, 0x4d8a30, 0x509030, 0x65a2c0, 0x88d370, 0x9832e6
 evidence: 本文参照
 created: 2026-10-23
+split: none
 
 # V4 + V9 報告 — 抽出ノイズ行と間接呼出専用行の分類 (Oblivion.exe v1.2.0416)
 

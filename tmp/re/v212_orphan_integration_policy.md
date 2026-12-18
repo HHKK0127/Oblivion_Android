@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 本文参照
 created: 2026-10-31
+split: none
 
 # v212 — 正本未参照の孤児成果物 統合方針と handover アーカイブ明示（TODO V203 の答申ドラフト）
 

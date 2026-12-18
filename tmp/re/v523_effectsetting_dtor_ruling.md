@@ -6,6 +6,11 @@ kind: 裁定
 targets: 0x00AA3E80, 0xB03534, 0xffffff20
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 00b03534, status: hypothesis, text: "| **V-523-1: `PTR_PTR_00b03534` RTTI type（`FUN_00416000` の cast 先）** | **[確定]（RTTI）→ `.?AVEffectSetting@@`** | `.rdata` TD 実読 [確定(実RTTI)]: **dword `@0xB03534`＝`0x00AA3E80`、direct TD name＝**`.?AVEffectSetting@@`**（ctx hex `2E 3F 41 56 45 66 66 65 63 74 53 65 74 74 69 6E 67 40 40`）→ **cast 先 type＝`EffectSetting` [確定]** → **`FUN_00416000`＝「`param_2` を `TESForm`→`EffectSetting` に `__RTDynamicCast` し、成功したら `FUN_0046ACB0(param_2)` を呼ぶ fn [確定相当]」**（v522 部分確定を確定へ引き上げ）。**`EffectSetting` は v504（`EffectSettingCollection.cpp` LoadGame）の同 family ＝接続点が判明 [確定相当]** |"}
+  - {target: 0xB03534, status: hypothesis, text: "dword @0xB03534 = 0x00AA3E80"}
+  - {target: 00b30aac, status: hypothesis, text: "L84422:   uVar1 = DAT_00b30aac ^ (uint)&stack0xffffff20;   // stack cookie"}
 
 # v523 — cast 先＝`EffectSetting`（RTTI）・`FUN_0046B030`＝`NiTMapBase` dtor・`FUN_0046ACB0` signature の裁定（V-523-1..3 完遂・旧残点 V-406-3 継続第53弾）
 

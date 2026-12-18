@@ -6,6 +6,89 @@ kind: 裁定
 targets: 0xfdd, 0x58ceb0, 0xfa9, 0xfe1, 0x57eb38, 0x57eba5, 0x582434, 0x588bd0, 0xfa1, 0x57eabc, 0x581390, 0x588bf6
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0xfa9, status: hypothesis, text: "# v690 裁定書 — `disablefade`(0xfa9) の既定・適用と `_mouseover_any` の供給（#234 ③ / #227）"}
+  - {target: 0xfa9, status: hypothesis, text: "- 対象: `disablefade`(`0xfa9`) の唯一の読者 `FUN_0057EA20`、`mouseover`(`0xfdd`) の書き手、`_mouseover_any` の供給源（XML 動的 trait）。"}
+  - {target: 0x400000, status: hypothesis, text: "- 原作 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。`D:\\re\\Oblivion.exe` は同一 md5。"}
+  - {target: 0xfa7, status: hypothesis, text: "- **適用される alpha の式**（`disablefade` 無効時）: `mult = alpha(0xfa7) / 255.0`、要素の描画バッチ alpha に `clamp(mult * fade, 0, mult)`（`|fade| < 1e-4` なら 0）を書く。`fade = param_2`（メニュー開閉の進行度。呼び元は `fld1`/`fldz` と可変値を渡す。`disablefade` 判定の `|param_2| < 1.0` から 0..1 想定） `[確定(命令)]`＋`[python]`。"}
+  - {target: 0xfdd, status: hypothesis, text: "- **`_mouseover_any` に直接代入する命令は無い**（文字列 `_mouseover_any` は EXE に 0 件、v683 §1）。入力は engine が毎フレーム書く `mouseover`(`0xfdd`) のみで、`_mouseover_any` は XML の `<add>…<gt>0</gt><sub>1</sub>` 式として評価される `[確定(命令)+確定(XML)]`。"}
+  - {target: 0xfe1, status: hypothesis, text: "- **押下は `clicked`(`0xfe1`) の一時パルス**（同関数内で 1 → 0）。`mouseover` とは別概念 `[部分確定]`。"}
+  - {target: 0xfa9, status: hypothesis, text: "`push 0xfa9` の `.text` 全走査（probe `v690_1`）＝ 2 サイトのみ: `0x57EA7C`（reader）と `0x58AA0C`（trait registry `FUN_0058A1C0`）。読者は `FUN_0057EA20` **1 関数のみ** `[確定(命令)]`。"}
+  - {target: 0057ea7c, status: hypothesis, text: "0057ea7c  68a90f0000             push     0xfa9"}
+  - {target: 0057ea81, status: hypothesis, text: "0057ea81  8bcd                   mov      ecx, ebp"}
+  - {target: 0057ea83, status: hypothesis, text: "0057ea83  e848a10000             call     0x588bd0            ; GetTraitF(tile, 0xfa9)"}
+  - {target: 0057ea88, status: hypothesis, text: "0057ea88  d905b479a300           fld      dword ptr [0xa379b4] ; = 2.0"}
+  - {target: 0057ea8e, status: hypothesis, text: "0057ea8e  dde1                   fucom    st(1)"}
+  - {target: 0057ea90, status: hypothesis, text: "0057ea90  dfe0                   fnstsw   ax"}
+  - {target: 0057ea92, status: hypothesis, text: "0057ea92  ddd9                   fstp     st(1)"}
+  - {target: 0057ea94, status: hypothesis, text: "0057ea94  f6c444                 test     ah, 0x44"}
+  - {target: 0057ea97, status: hypothesis, text: "0057ea97  7a4c                   jp       0x57eae5            ; != 2.0 -> fade 適用パス"}
+  - {target: 0xfa1, status: hypothesis, text: "- 等しい（`disablefade == 2.0`）側は `visible`(`0xfa1`) を強制して即 return:"}
+  - {target: 0x57eabc, status: hypothesis, text: "- `0x57eabc  68a10f0000  push 0xfa1` → `0x57eac1  call 0x58ceb0`（SetFloat）。値は `|param_2| < 1.0` で **1.0**（`0x57eab7` 側）、そうでなければ **2.0**（`_DAT_00a379b4`、`0x57eace` 側）。"}
+  - {target: 0x57eae5, status: hypothesis, text: "- `0x57eae5  68a70f0000  push 0xfa7`（alpha）→ `0x57eaee  call 0x588bd0`（GetTraitF）→ `0x57eaf3  dc35d8dda300  fdiv qword ptr [0xa3ddd8]`（÷255.0）→ `0x57eaf9  fstp [esp+0x18]`（= `mult`）`[確定(命令)]`。"}
+  - {target: 00a379b4, status: hypothesis, text: "| `_DAT_00a379b4` | `0xA379B4` | f32 `2.0`（`0x40000000`） | `disablefade`/`visible`/`target` の真値 |"}
+  - {target: 00a3ddd8, status: hypothesis, text: "| `_DAT_00a3ddd8` | `0xA3DDD8` | f64 `255.0` | alpha 正規化の除数 |"}
+  - {target: 00a68fe0, status: hypothesis, text: "| `_DAT_00a68fe0` | `0xA68FE0` | f64 `9.999999747378752e-05` | fade の 0 判定 epsilon |"}
+  - {target: 00a68fd8, status: hypothesis, text: "| `_DAT_00a68fd8` | `0xA68FD8` | f32 `9000.0` | 再帰スキップ判定（id `0xfa8` と比較） |"}
+  - {target: 0x57eb36, status: hypothesis, text: "`disablefade != 2.0` のときの書き込み（`D:\\re\\v690_1_out.txt` 原文、`0x57eb36`〜`0x57eba5`）は、`mult` と `fade`(`param_2`) から"}
+  - {target: 0x57eb38, status: hypothesis, text: "(( 0x57eb38 add ecx,0xc ; 0x57eb3b fabs ; ... )"}
+  - {target: 0x10, status: hypothesis, text: "*pfVar14 = out ; pfVar14 += 4   ; stride 0x10 (=4 floats) -> alpha スロット"}
+  - {target: 00560920, status: hypothesis, text: "- `iVar11 = FUN_00560920(&DAT_00b3fcd4, tile)`（タイルがある管理体 `0xB3FCD4` に属せば）:"}
+  - {target: 0xb4, status: hypothesis, text: "- `iVar2 = *(*(iVar11+0xb4)+0x24)`（描画バッチのデータ先頭）、`uVar12 = *(*(iVar11+0xb4)+8)`（個数）。"}
+  - {target: 0xc, status: hypothesis, text: "- `pfVar14 = (float*)(iVar2+0xc)`、`*pfVar14 = applied; pfVar14 += 4`（stride `0x10` = 4 float の alpha スロット）を `uVar12` 回。`(*puVar1) |= 4` で dirty フラグ。"}
+  - {target: 00707530, status: hypothesis, text: "- 属さないときは `iVar9 = FUN_00707530(tile, 2)`（タイルの描画ノード種別 2）の `*(iVar9+0x50)` に単一 alpha を書く。"}
+  - {target: 0x57ec12, status: hypothesis, text: "→ フェードは **タイルの描画バッチ alpha**（その要素が描く quad/グリフ）を直接スケールする。**テキスト専用でも背景専用でもない**。さらに `0x57ec12` 以降で子タイル（`[edi+0xb0]` 配列・`[edi+0xb6]` 個数）へ再帰する（id `0xfa8` が `9000.0` のときはスキップ）`[確定(命令)]`。"}
+  - {target: 00588bd0, status: hypothesis, text: "- `GetTraitF`（`FUN_00588bd0`, `0x588BD0`）は **未宣言 trait に `fldz`(0.0) を返す**（`0x588bf6 fldz`、v686 §f）。したがって `disablefade` 未指定の既定は **0.0**。読者は厳密一致 `== 2.0` のみを真とするので、未指定（0.0）と `<disablefade>0</disablefade>`（0.0）は **同一挙動** `[確定(命令)]`。"}
+  - {target: 0xfdd, status: hypothesis, text: "### (e) `mouseover`(`0xfdd`) の書き手すべて（33 サイト）"}
+  - {target: 0xfdd, status: hypothesis, text: "`push 0xfdd` の `.text` 全走査（probe `v690_2`）で 33 サイト。head 関数別:"}
+  - {target: 0x0058A1C0, status: hypothesis, text: "`0x0058A1C0` は trait registry（`push 0xfdd; push \"mouseover\"` の登録）なので書込ではない。**33 サイトすべてが定数 0.0 または 1.0 の書き込み**（v683 §5）`[確定(命令)]`。"}
+  - {target: 0058242e, status: hypothesis, text: "0058242e  d9ee                   fldz"}
+  - {target: 00582430, status: hypothesis, text: "00582430  51                     push     ecx                  ; 旧 hover タイル [esi+0x88]"}
+  - {target: 00582431, status: hypothesis, text: "00582431  d91c24                 fstp     dword ptr [esp]"}
+  - {target: 00582434, status: hypothesis, text: "00582434  68dd0f0000             push     0xfdd"}
+  - {target: 00582439, status: hypothesis, text: "00582439  e872aa0000             call     0x58ceb0             ; SetFloat(旧,0x fdd, 0.0)"}
+  - {target: 005826f3, status: hypothesis, text: "005826f3  d9e8                   fld1"}
+  - {target: 005826f5, status: hypothesis, text: "005826f5  51                     push     ecx                  ; 新 hover タイル [esi+0x98]"}
+  - {target: 005826f6, status: hypothesis, text: "005826f6  d91c24                 fstp     dword ptr [esp]"}
+  - {target: 005826f9, status: hypothesis, text: "005826f9  68dd0f0000             push     0xfdd"}
+  - {target: 005826fe, status: hypothesis, text: "005826fe  898e88000000           mov      dword ptr [esi + 0x88], ecx"}
+  - {target: 00582704, status: hypothesis, text: "00582704  e8a7a70000             call     0x58ceb0             ; SetFloat(新,0xfdd, 1.0)"}
+  - {target: 0x582406, status: hypothesis, text: "- 新 hover タイルは `0x582406  call 0x581390`（カーソル hit-test、`ecx=menu, arg=0`）で取得。`0x581390` の呼び元は `FUN_00579970` と `FUN_005821F0` の 2 箇所のみ（v683 §5）`[部分確定]`。"}
+  - {target: 0xfe1, status: hypothesis, text: "### (f) 押下は `clicked`(`0xfe1`) の一時パルス（`mouseover` と別）"}
+  - {target: 005825ac, status: hypothesis, text: "005825ac  68e20f0000             push     0xfe2                ; clickcountbefore"}
+  - {target: 005825b1, status: hypothesis, text: "005825b1  e81a660000             call     0x588bd0"}
+  - {target: 005825b6, status: hypothesis, text: "005825b6  dc0528f9a200           fadd     qword ptr [0xa2f928]"}
+  - {target: 005825ce, status: hypothesis, text: "005825ce  68e30f0000             push     0xfe3                ; clickcountafter"}
+  - {target: 005825d3, status: hypothesis, text: "005825d3  e8d8a80000             call     0x58ceb0             ; +1"}
+  - {target: 005825d8, status: hypothesis, text: "005825d8  d9e8                   fld1"}
+  - {target: 005825e4, status: hypothesis, text: "005825e4  68e10f0000             push     0xfe1                ; clicked"}
+  - {target: 005825e9, status: hypothesis, text: "005825e9  e8c2a80000             call     0x58ceb0             ; SetFloat(clicked,1.0)"}
+  - {target: 005825ee, status: hypothesis, text: "005825ee  d9ee                   fldz"}
+  - {target: 005825fa, status: hypothesis, text: "005825fa  68e10f0000             push     0xfe1"}
+  - {target: 005825ff, status: hypothesis, text: "005825ff  e8aca80000             call     0x58ceb0             ; SetFloat(clicked,0.0)"}
+  - {target: 00582604, status: hypothesis, text: "00582604  ...                                          ; id(0xfa8)取得 -> vtable+0xc 呼出（コマンド送出）"}
+  - {target: 0x582434, status: hypothesis, text: "- **押下中にポインタが行外へ出た場合**: カーソルが外れた時点で `mouseover=0`（`0x582434` の旧 hover クリア経路）→ `_mouseover_any=0` → マーカー消灯。**離上を待たない** `[確定(命令)]`。"}
+  - {target: 0x588bf6, status: hypothesis, text: "| 1 | `disablefade` の既定値 | **0.0**（GetTraitF 未宣言=`fldz`）。`<disablefade>0</disablefade>` も 0.0 で同一 | `0x588bf6 fldz`＋`0x57ea88` | [確定(命令)] |"}
+  - {target: 0xfa7, status: hypothesis, text: "| 2 | 適用される alpha の式 | `mult=alpha(0xfa7)/255`。`applied=clamp(mult×fade,0,mult)`（`\\|fade\\|<1e-4`→0） | `0x57eae5`-`0x57eba5`＋python | [確定(命令)] |"}
+  - {target: 0x57eb38, status: hypothesis, text: "| 4 | フェードする対象 | 要素の**描画バッチ vertex alpha**（要素全体）。子へ再帰 | `0x57eb38`-`0x57eba5`／`0x57ec12` | [確定(命令)] |"}
+  - {target: 0xfa1, status: hypothesis, text: "| 5 | `disablefade=2.0` の効果 | `visible(0xfa1)` を 1.0（`\\|fade\\|<1`）/2.0 に強制して return。alpha は触らない | `0x57eabc`/`0x57eace` | [確定(命令)] |"}
+  - {target: 005821F0, status: hypothesis, text: "| 7 | 入力（`mouseover`）の書き手 | 33 サイト、定数 0.0/1.0。代表 `FUN_005821F0` が cursor hit-test で旧0/新1 | `0x582434`/`0x5826f9` | [確定(命令)] |"}
+  - {target: 0x582406, status: hypothesis, text: "| 10 | touch の写像 | 原作はカーソル。touch は「指がタイル上にある間」= hover 相当。押下/離上とは別 | `0x582406`/`0x582434` | [確定(命令)] |"}
+  - {target: 0x58242e, status: hypothesis, text: "| 11 | 押下中に行外 | 外れた時点で `mouseover=0`→`_mouseover_any=0`→消灯（離上を待たない） | `0x58242e`-`0x582434` | [確定(命令)] |"}
+  - {target: 0xfe1, status: hypothesis, text: "| 12 | 押下と hover は別か | 別。押下=`clicked`(`0xfe1`)、hover=`mouseover`(`0xfdd`) | `0x5825e4` vs `0x5826f9` | [確定(命令)] |"}
+  - {target: 005821F0, status: hypothesis, text: "- **NC-1（ポインタの無い行で `_mouseover_any` は立たない）** `[確定(命令)]`: `_mouseover_any` の全項が `mouseover`。`FUN_005821F0` は hover から外れたタイルに `0x582434 push 0xfdd`（直前 `0x58242e fldz`）で **0.0** を書く。したがってカーソルが無い行は全項 0 → 和 0 → `gt 0` 不成立（handler `0x58C4DD` が 1.0）→ `sub 1` → **0.0**（marker alpha 0）。→ 「立たない」が式と書込の両方で示せる。"}
+  - {target: 0x5826f9, status: hypothesis, text: "- **NC-2（`mouseover` は立つが押下していない要素がある）** `[確定(命令)]`: `mouseover`（`0x5826f9`）と `clicked`（`0x5825e4`/`0x5825fa`）は別 trait で別サイト。hover-only の要素は `mouseover=1, clicked=0`。両者を混同しないことの対照。"}
+  - {target: 0x588bf6, status: hypothesis, text: "- **NC-3（`disablefade` 0 と既定で disabled 要素の alpha は変わらない ＝ 前提の反証）** `[確定(命令)]`: 未宣言は `0x588bf6 fldz`=0.0、`<disablefade>0</disablefade>` も 0.0。読者は `== 2.0` のみ真（`0x57ea88`/`0x57ea94`）なので両者は同一パス（alpha 適用）に入る。→ 「disablefade を 0 と既定で同じ disabled 要素の alpha が変わる」は **起きない**。128 の源は `user13`（別 trait）であり、`disablefade` は disabled の alpha を決めていない。"}
+  - {target: 0xfa1, status: hypothesis, text: "- **NC-4（`disablefade` 2.0 と 0 では挙動が違う ＝ 実効果の対照）** `[確定(命令)]`: `== 2.0`（`&true;`）は `visible`(`0xfa1`) を強制して return（`0x57eabc`、値 1.0/2.0）、`!= 2.0` は alpha に `clamp(mult×fade,0,mult)` を書く（`0x57eb38`-`0x57eba5`）。→ `disablefade` は「フェードで消えない」ためのフラグであって「無効色を alpha に置換」のトークンではないことの対照。"}
+  - {target: 0x581390, status: hypothesis, text: "- **`0x581390`（hit-test）が読むカーソル座標のグローバル**。`FUN_009828c0`/`FUN_0070d300`/`FUN_00959d60` を経る点まで確認、座標源の特定は未了（v683 §5 の [部分確定] を継承）。`[未確定]`"}
+  - {target: 0xB3FCD4, status: hypothesis, text: "- **`0xB3FCD4` 管理体と `FUN_00707530(tile,2)` の描画ノードの別**（2 つのフェード対象の役割分担）。フェードが要素の描画 alpha にかかることは確定。`[未確定]`"}
+  - {target: 0xc, status: hypothesis, text: "- **書込先 float スロット `+0xc`（stride `0x10`）が alpha であること**。RGBA 配列なら `+0xc` が A になる想定だが、バッファ要素の先頭レイアウト（先頭 3 dword の正体）は未確認。`0x57eb38 add ecx,0xc` が「4 float 中の 4 番目を書く」ことは確定。`[部分確定]`"}
+  - {target: 0xA379B4, status: hypothesis, text: "| `D:\\re\\v690_1.py` | `v690_1_out.txt` | 定数（`0xA379B4`=2.0 ほか）、`FUN_0057EA20` 全 disasm、`push 0xfa9` サイト、callers、helper heads |"}
+  - {target: 0xfdd, status: hypothesis, text: "| `D:\\re\\v690_2.py` | `v690_2_out.txt` | `push 0xfdd`(33)/`push 0xfe1`(11) サイト、`FUN_005821F0` の hover/click 領域、呼び元 ctx |"}
+  - {target: 0x40000000, status: hypothesis, text: "| `D:\\re\\v690_5.py` | `v690_5_out.txt` | 2.0f(`0x40000000`) push の 0x57xxxx-0x58xxxx 走査（0 件） |"}
+  - {target: 0057EA20, status: hypothesis, text: "- 主要アドレス: reader `FUN_0057EA20`(`0x57EA20`)、disablefade 判定 `0x57EA88`/`0x57EA94`、alpha 正規化 `0x57EAF3`、visible 強制 `0x57EABC`/`0x57EACE`、alpha 書込 `0x57EB38`-`0x57EBA5`、子再帰 `0x57EC12`-`0x57EC9B`、hover 更新 `FUN_005821F0`(`0x5821F0`)、hit-test `FUN_00581390`(`0x581390`)、GetTraitF `0x588BD0`(`0x588BF6 fldz`)、SetFloat `0x58CEB0`、registry `FUN_0058A1C0`(`0x58AA0C`)。"}
+  - {target: 0xfa9, status: hypothesis, text: "- データ: `disablefade`=`0xfa9`、`visible`=`0xfa1`、`alpha`=`0xfa7`、`id`=`0xfa8`、`mouseover`=`0xfdd`、`clicked`=`0xfe1`、`clickcountbefore/after`=`0xfe2`/`0xfe3`、`clicksound`=`0xfe5`、`target`=`0xfc9`、`locus`=`0xfc8`。定数 `0xA379B4`=2.0f / `0xA3DDD8`=255.0(f64) / `0xA68FE0`=9.99999e-05(f64) / `0xA68FD8`=9000.0f。"}
 
 # v690 裁定書 — `disablefade`(0xfa9) の既定・適用と `_mouseover_any` の供給（#234 ③ / #227）
 

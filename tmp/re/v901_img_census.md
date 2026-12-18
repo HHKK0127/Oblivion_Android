@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x0008B60A, 0x00003AA3, 0x00005599, 0x0001C16C, 0x0001DB36, 0x0001F4C2, 0x000228F1, 0x00022B04, 0x00022B05, 0x00022B06, 0x00022B07, 0x000243FE
 evidence: 本文参照
 created: 2026-12-14
+split: none
 
 # v901 — BOOK 887 冊の `<IMG` 全数調査（#271 前段・read-only）
 

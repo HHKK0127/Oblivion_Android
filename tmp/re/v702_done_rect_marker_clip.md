@@ -6,6 +6,9 @@ kind: 確定
 targets: 0x1200
 evidence: 確定(XML), 部分確定, 未確定
 created: 2026-12-07
+split: none
+claims:
+  - {target: 7bb09f4d, status: hypothesis, text: "- 証拠（実測は `docs/evidence/234/`、APK `7bb09f4d`、1920x1200 / s=1.25）: `README_234_nostick.md`（Done marker = 106x37 device）。"}
 
 # v702 — Done 要素の定義と marker のクリップ（#234 ③）
 

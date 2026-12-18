@@ -6,6 +6,16 @@ kind: 裁定
 targets: none
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 00422E20, status: hypothesis, text: "| **V-520-1: `FUN_00422E20`（type10 extra set/call 候補）本文残り** | **[確定]（実文字列）→ `BaseExtraList::RemoveExtra`（v519 訂正）** | L25127-25153 実読 [確定(decompiled)＋実文字列]: **`FUN_00401020(\"BaseExtraList::RemoveExtra\")`（**critical section 名＝実文字列**）→ `bVar2 = *(param_2 + 1)`（**type byte**）→ `iVar3 = FUN_0041e2d0(uVar4)`（**type で extra 検索**）→ `if (iVar3 == 0) { *(param_1 + 4) = param_2[2]; }` else `*(iVar3 + 8) = param_2[2];`（**link 修正（unlink）**）→ `if ((char)param_2 == 0) { param_2[2] = 0; }` else `virtual[*param_2](1);`（**release**）→ **`if (bVar2 >> 3 < 0xc) { pbVar1 = (bVar2 >> 3) + 8 + param_1; *pbVar1 = *pbVar1 & ~('\\x01' << (bVar2 & 7)); }`（**96-type bit mask クリア＝v504 `FUN_0041E210` GetExtraData の mask 検査と同一型！**）→ `iVar3 = *( *(unaff_FS_OFFSET + 0x2c) + _tls_index*4 )`（TLS）→ `if ((param_1 == *(iVar3 + 8)) && (uVar4 < 0x5d)) { *(iVar3 + 0x10 + uVar4*4) = 0; }`（**TLS cache クリア（`+0x10+type*4`・`< 0x5d`＝93）＝v504 と同一**）→ `FUN_00401040()`（leave）** → **`FUN_00422E20`＝`BaseExtraList::RemoveExtra`（type byte 指定で extra data を remove する fn）[確定] → v519「set/call fn 候補 [部分確定]」を本裁定で訂正（set でなく remove）**。**`FUN_0041E210`（GetExtraData・v504）⇔`FUN_00422E20`（RemoveExtra）が同じ `BaseExtraList` の bit mask＋TLS cache を扱う対 [確定相当]** |"}
+  - {target: 0xc, status: hypothesis, text: "L25143: if (bVar2 >> 3 < 0xc) {                            // 96-type bit mask"}
+  - {target: 0x2c, status: hypothesis, text: "L25147: iVar3 = *(*(unaff_FS_OFFSET + 0x2c) + _tls_index * 4);   // TLS"}
+  - {target: 0x5d, status: hypothesis, text: "L25148: if ((param_1 == *(iVar3 + 8)) && (uVar4 < 0x5d)) {"}
+  - {target: 0x10, status: hypothesis, text: "L25149:   *(iVar3 + 0x10 + uVar4 * 4) = 0; }                // TLS cache clear (v504 same)"}
+  - {target: 00422E20, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_00422E20` の docs body 続き（L25127-25153）を読む** → **`\"BaseExtraList::RemoveExtra\"` 実文字列**を獲得 → remove と即決（v519 set 候補を訂正）、**mask clear（`>>3 < 0xc`＋`~(1 << (type&7))`）と TLS cache clear（`+0x10+type*4`・`< 0x5d`）が v504 `FUN_0041E210` と同一** → Get/Remove の対が完成 → (ii) **`FUN_00453450` docs 8行**で boolean wrapper と判明 → (iii) **`FUN_0055E000` head** で hash→bucket walk を獲得。"}
+  - {target: 00401020, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00401020(\"BaseExtraList::RemoveExtra\")`⇔v504 `FUN_00401020(\"BaseExtraList::GetExtraData\")`（**同一 critical section 群・名前法の再現**）— ②`bVar2 >> 3 < 0xc`⇔v504 `param_2 >> 3 < 0xc`（同一 mask 形）— ③`uVar4 < 0x5d`⇔v504 `param_2 < 0x5d`（同一値域）— ④`virtual[*param_1+4]`⇔v494/v501 hash fn — ⑤`FUN_00453450`⇔`FUN_0055E000`（wrapper⇔本体）— **五方向矛盾なし**。"}
+  - {target: 0x10, status: hypothesis, text: "2. **bit mask clear（`*p &= ~(1 << (type&7))`）＋TLS cache clear（`+0x10+type*4`）が extra data remove の定番**（**v504 Get（mask 検査）⇔本裁定 Remove（mask クリア）で同一 `BaseExtraList` 構造が確定**）。"}
 
 # v520 — `FUN_00422E20`＝`BaseExtraList::RemoveExtra`（実文字列）・allocator 回避条件の裁定（V-520-1..3 完遂・旧残点 V-406-3 継続第50弾）
 

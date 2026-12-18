@@ -6,6 +6,15 @@ kind: 確定
 targets: 0x04921000, 0x0007000f, 0x0A000100, 0x80000000, 0xffff
 evidence: 確定(命令), 部分確定, 未確定
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x29, status: hypothesis, text: "- 文字列直後の u32 `@0x29` = `0x0A000100` (両ファイル)。endian byte なし・user version なし (`nif.xml` は User Version を 10.0.1.8 以降にゲート)。続いて `u32 numObjects @0x2D = 47`、`u16 numBlockTypes @0x31 = 14`、型名表は `NiNode,BSXFlags,bhkBoxShape,bhkConvexSweepShape,bhkTransformShape,bhkListShape,bhkRigidBodyT,bhkCollisionObject,NiTriStrips,NiBinaryExtraData,NiMaterialProperty,NiTexturingProperty,NiSourceTexture,NiTriStripsData`。"}
+  - {target: 970a6238, status: hypothesis, text: "source: `niftools/nifxml` commit `970a6238`, `<niftoolsxml version=\"0.10.0.0\">`。`niobject name=\"bhkRigidBody\"` は **1 件のみ** (別バージョン定義は無い)。先頭と分岐:"}
+  - {target: 0x04921000, status: hypothesis, text: "| +12 `@1862` | `World Object Info` (20) | Unused01=`0x04921000`, BroadPhase=0, Property=`0/0/0x80000000` |"}
+  - {target: 0x6f, status: hypothesis, text: "| +32 `@1882` | `Entity Info` (4) | resp=1, unused=`0x6f`, delay=`0xffff` |"}
+  - {target: 00000000, status: hypothesis, text: "- **`bhkCollisionObject` 側フィールドではない** `[確定(命令)]`。`bhkCollisionObject` と親 `bhkNiCollisionObject` に vercond 付きフィールドは無く、実測も Target(4)+Flags(2)+Body(4)=10 B で不変 (block 28 `@2062` = `00000000 0100 1b000000`、Body=27)。"}
+  - {target: 0x04921000, status: hypothesis, text: "- `bhkWorldObject` の `Unknown Int` と `World Object Info Unused 01` はバイトがページ毎に変わる (`handscythe01`=0 / `0x04921000`、`scythe01`=0x0007000f) が、意味 (フラグか) は未確定。"}
+  - {target: 970a6238, status: hypothesis, text: "- nifxml: `/mnt/d/re/nifxml/nif.xml` (`niftools/nifxml` @`970a6238`, 2023-06-18)。"}
 
 # #236 legacy `bhkRigidBody` の on-disk レイアウトと新旧判別子 (v750)
 

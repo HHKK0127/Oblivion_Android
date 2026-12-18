@@ -6,6 +6,25 @@ kind: 裁定
 targets: 0x6e5, 0x44733A, 0x50AB73, 0x50C77C, 0x50CF9D, 0x523FF4, 0x596AE5, 0x5C29E6, 0x5C2AC0, 0x6FDFF0, 0xA79CD8
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 006DF060, status: hypothesis, text: "| **V-463-1: `FUN_006DF060`（`NiLookAtInterpolator` idx35 override）identity** | **[確定相当]** | L515290: **`undefined4 __thiscall FUN_006df060(int self, int *palette)`: `if (*(int*)(self+0x10)==0)`（cache 未解決）` { iVar1 = virtual[palette]+0x4C(*(self+0x14))`（**name を palette で resolve**）` if (iVar1==0) return 0;`（**resolve 失敗→false**）` *(self+0x10)=iVar1;`（**cache 格納**）` } return 1;`（resolve 済み→true）[確定(構造)]** → **`FUN_006DF060`＝「interpolator の依存（`self+0x14`＝name）を palette で lazy resolve し、未解決なら0・解決済みなら1を返す predicate [確定相当]`** |"}
+  - {target: 0x8C, status: hypothesis, text: "| **V-463-1: predicate slot35（`+0x8C`）の正式名** | **[確定相当]** | **「interpolator の依存解決（dependencies resolve）完了 predicate」[確定相当]** — 根拠: (i) 恒真 impl `0x6FDFF0`（27/28 クラス）＝**resolve 不要 interpolator**、(ii) `NiLookAtInterpolator`（look-at ターゲット名に依存）のみ override で name resolve を実行、(iii) **v405 の `\"failed to resolve dependencies\"` ログ（`0xA79CD8`）経路と完全整合**（predicate が false のときに出るログ）→ **slot35＝`NiInterpolator::CanResolveDependencies` 系 [確定相当]**（正確な英名は RTTI 由来で docs 無し＝名前自体は [未確定]） |"}
+  - {target: 00668B30, status: hypothesis, text: "| **V-463-2: `FUN_00668B30` 第4引数 `param_4`（呼び出しでは0）の語** | **[確定相当]** | L429202-429218: **`if (param_4==0) { param_4 = FUN_00446af0(uVar5); if (param_4==0) goto LAB_00668c15; }`（0 なら `FUN_00446AF0` で解決・失敗で早期 return）` fVar6 = FUN_0065fad0(param_4); FUN_00668070(param_4, 0, param_5=='\\0'); if (*(char*)(self+0x6e5) && param_5=='\\0') …` [確定(構造)]** → **`param_4`＝「class/form ptr（0＝未解決 → `FUN_00446AF0` で lookup 解決）[確定相当]`**、`param_5`＝char flag（`FUN_00668070` 第3引数へ転送＝usage 更新の種別 [推定]） |"}
+  - {target: 005222D0, status: hypothesis, text: "| **V-463-2: `FUN_005222D0` の一語名** | **[未確定]（残点）** | **string pushes 0件（error 文言なし）・docs に annotation はあるが名前は `FUN_` のまま [確定(否定側)]**。caller 8件は v406 の記載と完全一致（record load `FUN_00447300`／script opcode 系3（`FUN_0050A8A0/0050C430/0050CD30`）／skill band `FUN_00523EB0`／chargen `FUN_00596980`／menu `FUN_005C28F0`×2）→ **機能（class 属性→derived AV 初期適用＋class 適用）は v462 で確定相当、一語名は docs 由来で付けられない＝残点** |"}
+  - {target: 006ECC80, status: hypothesis, text: "| **V-463-3: 旧残点（V-406-3..5）への移行** | **[確定]（方針）** | **V-464 から旧残点（V-406-3 `FUN_006ECC80` 残り typed【中】／V-406-4 `DATA+0x2C` 意味／V-406-5 `PTR_DAT_00B10D90` 所有 fn）へ軸を移す [確定（作業方針）]** |"}
+  - {target: 0x10, status: hypothesis, text: "if (*(int*)(param_1 + 0x10) == 0) {                    // cache unresolved"}
+  - {target: 0x4c, status: hypothesis, text: "iVar1 = (**(code**)(*param_2 + 0x4c))(*(param_1 + 0x14));   // palette->Get(name)"}
+  - {target: 0x10, status: hypothesis, text: "*(int*)(param_1 + 0x10) = iVar1;                     // cache resolved"}
+  - {target: 0x6e5, status: hypothesis, text: "L429218:   if ((*(char*)(self + 0x6e5) != 0) && (param_5 == 0)) { ..."}
+  - {target: 0x44733A, status: hypothesis, text: "0x44733A FUN_00447300 (record load) / 0x50AB73 FUN_0050a8a0 /"}
+  - {target: 0x50C77C, status: hypothesis, text: "0x50C77C FUN_0050c430 / 0x50CF9D FUN_0050cd30 (script opcodes) /"}
+  - {target: 0x523FF4, status: hypothesis, text: "0x523FF4 FUN_00523eb0 (skill band) / 0x596AE5 FUN_00596980 (chargen) /"}
+  - {target: 0x5C29E6, status: hypothesis, text: "0x5C29E6 + 0x5C2AC0 FUN_005c28f0 (menu x2)"}
+  - {target: 006ECC80, status: hypothesis, text: "1. 【中】**旧残点 V-406-3**: `FUN_006ECC80`（CLAS getter・ICF 共用）の残り E8=500+ の CLAS 型再 typed（特に actor/chargen/menu 帯 `0x5Exxxxx/0x5Bxxxxx/0x58xxxxx`）。"}
+  - {target: 0x2C, status: hypothesis, text: "2. 【低】**旧残点 V-406-4／V-406-5**: `DATA+0x2C`（form+0x64）と `DATA+0x31`（form+0x69）の意味（UESP 48/52byte 差分・裏取り待ち）／`PTR_DAT_00B10D90` の所有 fn と spec 名前テーブルの書手。"}
+  - {target: 0x4C, status: hypothesis, text: "- **決定打の作り**: (i) **override fn の decompiled を読むだけ**で「cache 未解決→palette lookup→失敗で0／格納して1」の lazy-resolve 構造が露出（**`virtual+0x4C`＝palette lookup は v405/v456 と同型**）→ (ii) **恒真 impl（27/28）と override（1/28）の対比＋v405 の \"failed to resolve dependencies\" ログ**で slot35 の意味を確定 → (iii) **`param_4==0` 分岐の `FUN_00446AF0`（解決 fn）**で「class/form ptr（0＝未解決）」と即決 → (iv) `FUN_005222D0` は **string push 0件の否定側**で docs 名前なしを確定。"}
+  - {target: 0x4C, status: hypothesis, text: "- 妥当性チェック: ①`virtual+0x4C(name)`⇔v405 slot19＝palette lookup（`NiTMapBase::Lookup`）— ②`self+0x10` cache⇔`self+0x14` name の対（resolve 結果と key）— ③27/28 恒真⇔LookAt のみ name 依存（look-at ターゲット名）— ④`FUN_00446AF0`＝解決 fn⇔`param_4==0` の fallback— ⑤caller 8件⇔v406 listing 完全一致 — **五方向矛盾なし**。"}
 
 # v463 — predicate slot35 正式意味・`param_4` 語の裁定（V-463-1..3 完遂・旧残点群消化第7弾）
 

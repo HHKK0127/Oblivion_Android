@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x114, 0xB35574, 0xB33398, 0xB27E60, 0x40E710, 0x60D0A0, 0x7485D0, 0xB34D8C, 0xB40608, 0x4A7980, 0x494768, 0x55E000
 evidence: 本文参照
 created: 2026-10-26
+split: none
 
 # V160: INI/Setting/Log 残点束の解明（Oblivion.exe v1.2.0416 Steam）
 

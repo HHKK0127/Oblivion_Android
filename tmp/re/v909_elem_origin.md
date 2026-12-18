@@ -6,6 +6,153 @@ kind: 確定
 targets: 0x588BD0, 0x709F40, 0x58E870, 0x576ab0, 0xFAC, 0x578c10, 0x5894D0, 0x5923e4, 0x7100a0, 0x7101f0, 0x710490, 0xFA6
 evidence: 確定(命令), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x54, status: hypothesis, text: "- UI 平面は x-z、`+0x54`=x / `+0x58`=y（depth） / `+0x5c`=z（画面縦）。`+z` が画面の上（v738 §1、"}
+  - {target: 0xFAD, status: hypothesis, text: "- trait: `x`=`0xFAD` / `y`=`0xFAC` / `locus`=`0xFA6` / `depth`=`0xFAB`。`&true;`=2.0"}
+  - {target: 0x58A1DD, status: hypothesis, text: "（`0x58A1DD: push 2`、v798）。`GetFloat`（`0x588BD0`）は trait が無ければ `fldz`=0.0"}
+  - {target: 0x588BF6, status: hypothesis, text: "（`0x588BF6`、v798）。"}
+  - {target: 0x1200, status: hypothesis, text: "- 画面設計座標: 実機 1920x1200、`canvasScale = min(1920/1280, 1200/960) = 1.25`、"}
+  - {target: 0xa7e38c, status: hypothesis, text: "各 tile は render 時に自前の `NiNode`（vtable `0xa7e38c`、`.?AVNiNode@@`、ctor `0x70B780`）を"}
+  - {target: 0x24, status: hypothesis, text: "`[tile+0x24]` に作り、`0x5894D0` で探した祖先 tile の node に `AttachChild`（vtable `+0x84` ="}
+  - {target: 0x70AF00, status: hypothesis, text: "`0x70AF00`）でぶら下げる。"}
+  - {target: 0x24, status: hypothesis, text: "5894d0: cmp DWORD PTR [ecx+0x24],0 / jne 5894e4   ; 自分（または祖先）の node"}
+  - {target: 0x10, status: hypothesis, text: "5894da: mov ecx,[ecx+0x10] / jne 5894d4            ; [tile+0x10] を親方向へ辿る"}
+  - {target: 0x24, status: hypothesis, text: "5894e4: mov eax,[ecx+0x24]                         ; 最近の祖先 node を返す"}
+  - {target: 0x10, status: hypothesis, text: "- 親リンク `[tile+0x10]` は祖先鎖（v786 / v662 §A、`[部分確定]`）。"}
+  - {target: 0x591600, status: hypothesis, text: "- TileImage（`0x591600`）: `59193e call 0x70b780` → `591947 mov [ebp+0x24],eax`（C）。"}
+  - {target: 0x591dc0, status: hypothesis, text: "- TileRect（`0x591dc0`）: `59211e mov [esi+0x24],eax`（C）、`592121..592135` で"}
+  - {target: 0x592390, status: hypothesis, text: "- TileText（`0x592390`）: Path B（HTML）は `5927ad mov [esi+0x24],eax`（C_text）。"}
+  - {target: 0x24, status: hypothesis, text: "共通末尾 `5929a0 mov eax,[esi+0x24]` → `5929a9 push 1` / `5929aa push eax` /"}
+  - {target: 0x5894d0, status: hypothesis, text: "`5929ab call edx`（祖先 node の `AttachChild(C_text,1)`、祖先は `5923bf call 0x5894d0` の戻り"}
+  - {target: 0x38, status: hypothesis, text: "`[esp+0x38]`。null なら `59298b..592998` で `[manager+0x54]` に差し替え）。"}
+  - {target: 0x58E870, status: hypothesis, text: "- 各 tile の C node の local translate は `0x58E870`（rendered tile ごとの配置）が書く。"}
+  - {target: 0x709F40, status: hypothesis, text: "親子の world transform 合成は `0x709F40`（NiNode vtable `+0x54`）で行う（§4）。"}
+  - {target: 0x58E870, status: hypothesis, text: "`0x58E870` は slot2 render（`58e93a..58e941`）を呼んだ後、配置ブロックを実行する。"}
+  - {target: 0xFA6, status: hypothesis, text: "`58f302` で `GetFloat(tile, 0xFA6 locus)` を 2.0 と比較し、"}
+  - {target: 0x44, status: hypothesis, text: "`58f316 test ah,0x44`, `58f319 jnp 0x58f452`）。"}
+  - {target: 0x58E870, status: hypothesis, text: "#### 段 0: メニュー根（最上位 tile）の原点合わせ — `0x58E870` `58f4d3..58f51e`"}
+  - {target: 0x10, status: hypothesis, text: "`parent([tile+0x10]) == manager[0x68]`（MenuRoot `\"InterfaceManager: Menus Root\"`、`581d30`）の"}
+  - {target: 0x582160, status: hypothesis, text: "tile だけに効く（`58f4d3 push 1; push 0; call 0x582160` → `58f4e2 cmp ecx,[eax+0x68]`）。"}
+  - {target: 0x57d7a0, status: hypothesis, text: "58f4ef call 0x57d7a0          ; virtW = 1536"}
+  - {target: 0xa2faa0, status: hypothesis, text: "58f4f4 fmul qword [0xa2faa0]  ; ×0.5 = 768"}
+  - {target: 0x4c, status: hypothesis, text: "58f4fa fsubr qword [esp+0x4c] ; x' = x - 768      (58f4fe fstp [esp+0x3c])"}
+  - {target: 0x57d7f0, status: hypothesis, text: "58f502 call 0x57d7f0          ; virtH = 960"}
+  - {target: 0x44, status: hypothesis, text: "58f507 fadd [esp+0x44]        ; virtH + (-y) = 960 - y"}
+  - {target: 0x57d7f0, status: hypothesis, text: "58f50f call 0x57d7f0 / 58f514 fmul 0.5 ; virtH/2 = 480"}
+  - {target: 0x4c, status: hypothesis, text: "58f51a fsubr qword [esp+0x4c] ; z' = (960 - y) - 480 = 480 - y"}
+  - {target: 0x44, status: hypothesis, text: "58f51e fstp [esp+0x44]"}
+  - {target: 0x588bd0, status: hypothesis, text: "58f46c..58f476: call 0x588bd0(0xFAD) ; x"}
+  - {target: 0x3c, status: hypothesis, text: "58f47b: fstp [esp+0x3c]              ; x"}
+  - {target: 0xfac, status: hypothesis, text: "58f47f push 0xfac / 58f486 call 0x588bd0 ; y"}
+  - {target: 0xfab, status: hypothesis, text: "58f48d push 0xfab / 58f498 call 0x588bd0 ; depth"}
+  - {target: 0x48, status: hypothesis, text: "58f492: fstp [esp+0x48]              ; push中(esp=-4) → 実体 [esp0+0x44] = -y"}
+  - {target: 0xa68fd0, status: hypothesis, text: "58f49d: fmul qword [0xa68fd0]        ; depth × -0.008"}
+  - {target: 0x40, status: hypothesis, text: "58f4aa: fstp [esp+0x40]              ; y軸(depth)"}
+  - {target: 0x24, status: hypothesis, text: "58f522: mov eax,[esi+0x24]           ; C_bg"}
+  - {target: 0x3c, status: hypothesis, text: "58f525: mov edx,[esp+0x3c]           ; x"}
+  - {target: 0x40, status: hypothesis, text: "58f529: mov ecx,[esp+0x40]           ; depth×-0.008"}
+  - {target: 0x54, status: hypothesis, text: "58f52d: add eax,0x54"}
+  - {target: 0x44, status: hypothesis, text: "58f532: mov edx,[esp+0x44]           ; -y = -52"}
+  - {target: 0x58, status: hypothesis, text: "(58f58f/58f598: [child+0x58]/[child+0x5c] ← ds:0xb3f9ac/b0)"}
+  - {target: 0x588BD0, status: hypothesis, text: "`[確定(命令)]`（`0x588BD0(0xFAC)` → `58f48b fchs` → `58f539`）。"}
+  - {target: 0x5894D0, status: hypothesis, text: "`book_page_1_window` は `book_background` の子なので、C_window は `0x5894D0(parent)` で"}
+  - {target: 0x5923d8, status: hypothesis, text: "1. `0x5923d8..0x5923eb` で trait y を読んで `fchs` する:"}
+  - {target: 0xfac, status: hypothesis, text: "5923d8 push 0xfac / 5923df call 0x588bd0 ; y = 16"}
+  - {target: 0xfd4, status: hypothesis, text: "5923e6 push 0xfd4"}
+  - {target: 0x4c, status: hypothesis, text: "5923eb fstp DWORD PTR [esp+0x4c]         ; push中(esp=-4) → 実体 [esp0+0x48] = -16"}
+  - {target: 0xFD8, status: hypothesis, text: "2. しかし book_menu.xml L99 は `<ishtml> &true; </ishtml>`（0xFD8=2.0）。"}
+  - {target: 0x17, status: hypothesis, text: "`5924a3..5924b7` の ishtml 判定で `[esp+0x17] != 0` となり、"}
+  - {target: 0x17, status: hypothesis, text: "`5926a4 cmp BYTE [esp+0x17],bl` / `5926a8 jne 0x592784` で **Path B（HTML）** に入る。"}
+  - {target: 0x401f00, status: hypothesis, text: "Path B 冒頭 `592789 call 0x401f00`（malloc 0xdc）、`592791 mov [esp+0x48],eax`"}
+  - {target: 0x48, status: hypothesis, text: "が **上と同じ [esp0+0x48] を malloc 結果（C_text ポインタ）で上書きする**。"}
+  - {target: 0x5923e4, status: hypothesis, text: "→ **Path B では `0x5923e4 fchs` の -y はノード配置に使われない**（`[確定(命令)]`）。"}
+  - {target: 0x24, status: hypothesis, text: "3. Path B は `5927ad mov [esi+0x24],eax`（C_text = NiNode）、"}
+  - {target: 0x578c10, status: hypothesis, text: "`5928a4 call 0x578c10`（ecx=font manager、スタックから C_text を渡す。"}
+  - {target: 0x578960, status: hypothesis, text: "`578c6d call 0x578960` → `578c80 call 0x576ab0`、`576ab0` の arg1 は `578c78/578c7c` で"}
+  - {target: 0x576AB0, status: hypothesis, text: "渡された C_text）。`0x576AB0` は 5 フォントのページ node を作り、`576e1a..576e27`:"}
+  - {target: 0x84, status: hypothesis, text: "`mov eax,[edi]` / `mov edx,[eax+0x84]` / `push 1` / `push esi` / `mov ecx,edi` /"}
+  - {target: 0x54, status: hypothesis, text: "このとき `576de3..576dfa` で font page node の `+0x54/+0x58/+0x5c` に"}
+  - {target: 0xb3f9a8, status: hypothesis, text: "shared transform `ds:0xb3f9a8/ac/b0`（=0）を書く。"}
+  - {target: 0x58E870, status: hypothesis, text: "4. render から戻った後の `0x58E870` が配置を行う。`book_page_1_text` は `<locus>` 無し →"}
+  - {target: 0xFA6, status: hypothesis, text: "`GetFloat(0xFA6)=0.0` ≠ 2.0 → **`58f337` 枝**:"}
+  - {target: 0xfab, status: hypothesis, text: "58f337 push 0xfab / 58f33e call 0x588bd0      ; depth = 2"}
+  - {target: 0x38, status: hypothesis, text: "58f343 fstp [esp+0x38]                        ; depth"}
+  - {target: 0x24, status: hypothesis, text: "58f347 mov eax,[esi+0x24]                     ; C_text"}
+  - {target: 0xb3f9a8, status: hypothesis, text: "58f34a..58f356: ds:0xb3f9a8/ac/b0             ; shared = (0,0,0)"}
+  - {target: 0x54, status: hypothesis, text: "58f35c add eax,0x54"}
+  - {target: 0x588bd0, status: hypothesis, text: "58f37a call 0x588bd0(0xFAD) / 58f37f fadd [esp+0x3c] ; x' = x + shared_x = 0"}
+  - {target: 0x588bd0, status: hypothesis, text: "58f396 call 0x588bd0(0xFAC) / 58f39b fsubr qword [esp+0x4c] ; z' = shared_z - y = -16"}
+  - {target: 0x44, status: hypothesis, text: "58f3a6 fstp [esp+0x44]                        ; z' = -16"}
+  - {target: 0x40, status: hypothesis, text: "58f3ae fmul -0.008 / 58f3b4 fadd [esp+0x40]   ; y' = shared_y + depth×-0.008"}
+  - {target: 0x24, status: hypothesis, text: "58f3e1 mov ebp,[esi+0x24]                     ; C_text の子リスト"}
+  - {target: 0x3c, status: hypothesis, text: "58f42a: mov ecx,[esp+0x3c]                    ; x' = 0"}
+  - {target: 0x40, status: hypothesis, text: "58f42e: mov edx,[esp+0x40]                    ; y' = -0.016"}
+  - {target: 0x54, status: hypothesis, text: "58f432: mov [eax+0x54],ecx"}
+  - {target: 0x58, status: hypothesis, text: "58f435: mov [eax+0x58],edx"}
+  - {target: 0x5c, status: hypothesis, text: "58f438: mov [eax+0x5c],ebx                    ; ebx = [esp+0x44] = z' = -16"}
+  - {target: 0x578c10, status: hypothesis, text: "`0x578c10 → 0x578960 → 0x577c10 → 0x577b40 → 0x577840 → 0x576ab0`"}
+  - {target: 0x576ab0, status: hypothesis, text: "（v906 §H/I）。`0x576ab0` は行カーソル z を `ds:0xb3f9b0`=0 から始め、"}
+  - {target: 0x20, status: hypothesis, text: "各行描画前に `line+0x20`(0) + `line+0x18`(35) を `fisub` で引く:"}
+  - {target: 0xb3f9b0, status: hypothesis, text: "576bc9 mov edx,ds:0xb3f9b0"}
+  - {target: 0x28, status: hypothesis, text: "576bdc mov [esp+0x28],edx        ; 行カーソル z = 0"}
+  - {target: 0x20, status: hypothesis, text: "576c4b mov eax,[ecx+0x20]        ; 行の +0x20 = 0（本文）"}
+  - {target: 0x18, status: hypothesis, text: "576c52 add eax,[ecx+0x18]        ; + 行高 35"}
+  - {target: 0x1c, status: hypothesis, text: "576c5e mov [esp+0x1c],eax"}
+  - {target: 0x1c, status: hypothesis, text: "576c62 fisub [esp+0x1c]          ; z -= 35"}
+  - {target: 0x28, status: hypothesis, text: "576c66 fstp [esp+0x28]           ; 行 0 の z = -35"}
+  - {target: 0x28, status: hypothesis, text: "576c70 mov ebx,[esp+0x28]"}
+  - {target: 0x573f10, status: hypothesis, text: "グリフ `0x573f10` は `v0.z = z + g34` / `v1.z = z + g34 - g28`"}
+  - {target: 0x34, status: hypothesis, text: "（`573f6a fld [ecx+0x34]` / `573f6e fadd [edx+8]` / `573fb0..573fb6`）。"}
+  - {target: 0x709F40, status: hypothesis, text: "**`0x709F40`（NiNode vtable `+0x54`）**。`0x70A040..0x70A05E` が子の vtable `+0x54` を呼び、"}
+  - {target: 0xa0, status: hypothesis, text: "709f5a mov ebp,[esp+0xa0]        ; arg1 = 親の worldRotate(3x3)*"}
+  - {target: 0x30, status: hypothesis, text: "709f61 lea ebx,[esi+0x30]        ; &この node の localRotate"}
+  - {target: 0x7100a0, status: hypothesis, text: "709f6a mov ecx,ebp / 709f6c call 0x7100a0 ; 回転合成"}
+  - {target: 0x710490, status: hypothesis, text: "709f77 mov ecx,ebx / 709f79 call 0x710490 ; 回転合成(正規化/scale)"}
+  - {target: 0x54, status: hypothesis, text: "709f7e lea edi,[esi+0x54]        ; &この node の localTranslate"}
+  - {target: 0x7101f0, status: hypothesis, text: "709f81 push edi / 709f82..89 call 0x7101f0 ; 親回転 × localTranslate"}
+  - {target: 0xa4, status: hypothesis, text: "709f90 mov ecx,[esp+0xa4]        ; arg2 = 親の worldTranslate(3 float)*"}
+  - {target: 0x54, status: hypothesis, text: "70a040..70a05e: 子 node ごとに vtable+0x54(arg1=&worldRot, arg2=&worldTrans, 1) を呼ぶ"}
+  - {target: 0x7100A0, status: hypothesis, text: "`0x7100A0` / `0x710490` は 3x3 行列積、`0x7101F0` は行列×ベクトル"}
+  - {target: 0x718A50, status: hypothesis, text: "`0x718A50` で identity、localScale=1（`718a58 fld1` / `718a71 fstp [esi+0x30]`）、"}
+  - {target: 0xb3f9a8, status: hypothesis, text: "shared translate は `ds:0xb3f9a8/ac/b0`=0（v738 §1）。したがって翻訳成分の合成は"}
+  - {target: 0x709F40, status: hypothesis, text: "identity の UI では `[部分確定]`、`0x709F40` の加算命令自体は `[確定(命令)]`）。"}
+  - {target: 0x722C60, status: hypothesis, text: "幾何 node 側の transform 更新も同型（`0x722C60`、BSScissorTriShape vtable `+0x54`）:"}
+  - {target: 0x7100a0, status: hypothesis, text: "`722cb4 call 0x7100a0` / `722cc1 call 0x710490` / `722cd1 call 0x7101f0` /"}
+  - {target: 0x588C50, status: hypothesis, text: "補足: tile 木には trait を祖先合算する絶対座標 getter `0x588C50`（x）/ `0x588CF0`（y）"}
+  - {target: 0x10, status: hypothesis, text: "もある（v662 §A: `588D04/588D73` で `[tile+0x10]` を遡り、`588D6B fadd [esp+0x8]`、locus ゲート付き）。"}
+  - {target: 0x592390, status: hypothesis, text: "ただし render/配置（`0x592390` の `5923c4/5923d8`、`0x58E870` の `58f368/58f383/58f467/58f484`）は"}
+  - {target: 0x588BD0, status: hypothesis, text: "生の `0x588BD0`（GetFloat）を使うので、**描画位置の加算は scene graph の `0x709F40` の 1 回だけ**"}
+  - {target: 0x5c, status: hypothesis, text: "`58f42a..438`（`child+0x5c = -16`）で加算される。"}
+  - {target: 0x5923e4, status: hypothesis, text: "- **`book_page_1_text` の `0x5923e4 fchs`**: Path B（ishtml=1）では `5923eb` の -16 は"}
+  - {target: 0x48, status: hypothesis, text: "`592791 mov [esp+0x48],eax`（C_text ポインタ）で上書きされ、配置に使われない（段 4-2）。"}
+  - {target: 0x50, status: hypothesis, text: "Path A（プレーンテキスト）だけが `592760 fld [esp+0x50]` → `59276f mov [edi+0x5c],eax`"}
+  - {target: 0x591600, status: hypothesis, text: "は TileImage (`0x591600`) 経路で、book IMG の `0x575000` とは別関数（v906）。"}
+  - {target: 0x709F40, status: hypothesis, text: "- **UI の world 変換呼び出し元（毎フレームの起点）**: `0x709F40` は vtable `+0x54` の"}
+  - {target: 0x709f40, status: hypothesis, text: "scene graph 合成 `0x709f40`（`709f97/709fa1/709faf fadd [ecx+8]`）が親 z + 子 z を加算し、"}
+  - {target: 0xb3f9b0, status: hypothesis, text: "`576bdc` の z=ds:0xb3f9b0=0 から `576c62 fisub` で 35 を引き、行 0 は -35。"}
+  - {target: 0x1200, status: hypothesis, text: "実機条件: 1920x1200 device、`canvasScale = 1.25`、design screen = 1536x960。"}
+  - {target: 0x1070, status: hypothesis, text: "device `(240,65)`、大きさ 1152x856 design → 1440x1070 device。"}
+  - {target: 0x386, status: hypothesis, text: "`book_next` は `book_background` の子で `<image>`（`TileImage`、typecode `0x386`）だが、"}
+  - {target: 0x58E870, status: hypothesis, text: "配置経路は同じ `0x58E870` の `58f337` 枝（locus 無し=0.0）で、C_next の local z は shared=0、"}
+  - {target: 0x709f40, status: hypothesis, text: "（`58f39b fsubr` / `58f438`）。x は `58f432` に 600。世界合成 `0x709f40` で親 C_bg の"}
+  - {target: 0x576670, status: hypothesis, text: "`book_page_1_num` は `<text>`（TileText、ishtml なし → Path A の `0x576670` レイアウト）。"}
+  - {target: 0x576763, status: hypothesis, text: "x=300（`58f432`）。`<justify> &center; </justify>`（L198）は `0x576763 cmp eax,2` で"}
+  - {target: 0x68, status: hypothesis, text: "`parent == manager[0x68]` の条件で `virtW/2, virtH/2` を適用することは命令で確認したが、"}
+  - {target: 0x68, status: hypothesis, text: "590420 が作る book_menu ルート tile が実際に `[manager+0x68]`（MenuRoot）の子として"}
+  - {target: 0x10, status: hypothesis, text: "親リンク `[tile+0x10]` を張られる site は本便で個別に再読していない（`[部分確定]`）。"}
+  - {target: 0x709F40, status: hypothesis, text: "- **`0x709F40` を menu の node 木のルートから毎フレーム呼ぶ site**: `0x709F40` 自体が"}
+  - {target: 0x54, status: hypothesis, text: "vtable `+0x54` の再帰合成関数（親 translate 加算 `709f97/709fa1/709faf`、子への"}
+  - {target: 0x54, status: hypothesis, text: "`70a05e call [eax+0x54]`）であることは命令で確認したが、その入口 call が menu 描画ループの"}
+  - {target: 0x722C60, status: hypothesis, text: "どこか（scene graph 更新 or D3D 描画側）は未読。幾何 node 側の同型関数 `0x722C60` も確認。"}
+  - {target: 0x5923E4, status: hypothesis, text: "- **`0x5923E4 fchs` の Path B での不使用**: `592791 mov [esp+0x48],eax` が同じ stack slot を"}
+  - {target: 0x48, status: hypothesis, text: "上書きすることを命令で示した。Path B が別の場所で同じ -y を読む grep は 0 件（`[esp+0x48]`"}
+  - {target: 0x50, status: hypothesis, text: "の読みは `592760 fld [esp+0x50]` ← Path A のみ、Path B は `592791` で上書き）。"}
+  - {target: 0x578C10, status: hypothesis, text: "- **`0x578C10` の引数構造の完全マップ**: C_text が arg4 として渡り `0x576AB0` の arg1 に届く"}
+  - {target: 0x58E870, status: hypothesis, text: "- **`0x58E870` の `58f337` 枝で `560920` が font page node を選ぶこと**: `560920` は"}
+  - {target: 0x58, status: hypothesis, text: "- **`7 -> 8` の depth 軸の意味**: `+0x58` は depth×-0.008（画面縦ではない）。本稿の z には"}
+  - {target: 0x709F40, status: hypothesis, text: "2. 必要なら menu node 木の world transform 更新の入口（`0x709F40` 呼び出し site）を 1 点読む。"}
+  - {target: 0xb3fcd4, status: hypothesis, text: "vtable と `0xb3fcd4` リスト）。"}
 
 # v909 — book 本文要素の z=0 原点（紙上端 + 45 + 16 = 紙 + 61 design の検証）
 

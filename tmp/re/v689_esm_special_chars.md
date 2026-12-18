@@ -6,6 +6,49 @@ kind: 裁定
 targets: 0x000019, 0x0191C1, 0x023FE9, 0x20409, 0x000D43, 0x0223C8, 0x21FCF, 0x2334F, 0x01208E, 0x01208F, 0x0224FC, 0x0224FD
 evidence: 確定(命令), 確定(データ), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x000019, status: hypothesis, text: "- `RACE.FULL subrecords=14`（**15 レコード中 1 件だけ FULL を持たない**。該当 = `0x000019` VampireRace。`v689_02.stdout.txt` の tags に `FULL` が無い）。"}
+  - {target: 0x7E, status: hypothesis, text: "### 2. `~`（0x7E）は DESC / FULL に **0 件**"}
+  - {target: 0x7E, status: hypothesis, text: "containing '~' (0x7E)=0"}
+  - {target: 0x0A, status: hypothesis, text: "containing LF (0x0A)=2"}
+  - {target: 0x0D, status: hypothesis, text: "containing CR (0x0D)=2"}
+  - {target: 0x01208F, status: hypothesis, text: "0x01208F b'FGGS' suboff=0x653 ...  0x01208E b'FGGS' suboff=0x669 ..."}
+  - {target: 0x038010, status: hypothesis, text: "0x038010 b'FGTS' suboff=0x730 ...  0x0224FD b'FGGS' suboff=0x709 ..."}
+  - {target: 0x0224FC, status: hypothesis, text: "0x0224FC b'FGTS' suboff=0x88C ...  0x0191C1 b'FGGS' suboff=0x7CA ..."}
+  - {target: 0x000D43, status: hypothesis, text: "0x000D43 b'FGGS' suboff=0x74D ...  0x000D43 b'FGGA' suboff=0x81B ..."}
+  - {target: 0x0A, status: hypothesis, text: "### 3. 改行（0x0A / 0x0D）は DESC の **2 件**、いずれも**末尾 CRLF**"}
+  - {target: 0x023FE9, status: hypothesis, text: "DESC race=Argonian  form=0x023FE9 recoff=0x20409 suboff=0x24 nlidx=190 ctx=b're good at picking locks.\\r\\n'"}
+  - {target: 0x0191C1, status: hypothesis, text: "DESC race=DarkElf   form=0x0191C1 recoff=0x2334F suboff=0x23 nlidx=237 ctx=b' ancestral ghost for aid.\\r\\n'"}
+  - {target: 0x20409, status: hypothesis, text: "Argonian recoff=0x20409 payload=b'...good at picking locks.\\r\\n\\x00'"}
+  - {target: 0x2334F, status: hypothesis, text: "DarkElf recoff=0x2334F payload=b'...summon an ancestral ghost for aid.\\r\\n\\x00'"}
+  - {target: 0x0223C8, status: hypothesis, text: "len=  247 raw=  248 DESC race=WoodElf  form=0x0223C8 recoff=0x21FCF suboff=0x23"}
+  - {target: 0x0191C1, status: hypothesis, text: "len=  239 raw=  240 DESC race=DarkElf  form=0x0191C1 recoff=0x2334F suboff=0x23"}
+  - {target: 0x0191C0, status: hypothesis, text: "len=  220 raw=  221 DESC race=Orc      form=0x0191C0 recoff=0x23D49 suboff=0x1A"}
+  - {target: 0x000907, status: hypothesis, text: "len=  212 raw=  213 DESC race=Imperial form=0x000907 recoff=0x259BF suboff=0x24"}
+  - {target: 0x019204, status: hypothesis, text: "len=  210 raw=  211 DESC race=HighElf  form=0x019204 recoff=0x24674 suboff=0x23"}
+  - {target: 0x000D43, status: hypothesis, text: "len=  208 raw=  209 DESC race=Redguard form=0x000D43 recoff=0x25042 suboff=0x24"}
+  - {target: 0x0223C7, status: hypothesis, text: "len=  200 raw=  201 DESC race=Khajiit  form=0x0223C7 recoff=0x2297C suboff=0x22"}
+  - {target: 0x0224FC, status: hypothesis, text: "len=  197 raw=  198 DESC race=Breton   form=0x0224FC recoff=0x2165F suboff=0x20"}
+  - {target: 0x023FE9, status: hypothesis, text: "len=  192 raw=  193 DESC race=Argonian form=0x023FE9 recoff=0x20409 suboff=0x24"}
+  - {target: 0x0224FD, status: hypothesis, text: "len=  160 raw=  161 DESC race=Nord     form=0x0224FD recoff=0x20D26 suboff=0x1C"}
+  - {target: 0x0223C8, status: hypothesis, text: "- **最長 = WoodElf DESC の 247 文字**（raw 248 = 末尾 NUL 含む）。`WoodElf form=0x0223C8 recoff=0x21FCF suboff=0x23`。"}
+  - {target: 0x000019, status: hypothesis, text: "| 0x000019 | VampireRace | 0x1F402 | 0x18 |"}
+  - {target: 0x01208E, status: hypothesis, text: "| 0x01208E | DarkSeducer | 0x1EB69 | 0x2B |"}
+  - {target: 0x01208F, status: hypothesis, text: "| 0x01208F | GoldenSaint | 0x1E2E6 | 0x2B |"}
+  - {target: 0x038010, status: hypothesis, text: "| 0x038010 | Dremora | 0x1FBF5 | 0x22 |"}
+  - {target: 0x05308E, status: hypothesis, text: "| 0x05308E | Sheogorath | 0x1DADB | 0x28 |"}
+  - {target: 0x000019, status: hypothesis, text: "- FULL を持たないのは `0x000019` VampireRace の 1 件（この RACE は DESC も空）。"}
+  - {target: 0x000019, status: hypothesis, text: "| FULL サブレコード数 | **14**（`0x000019` VampireRace が欠落） | `RACE.FULL subrecords=14`、`v689_02` tags | [確定(データ)] |"}
+  - {target: 0x023FE9, status: hypothesis, text: "| DESC/FULL に改行はあるか | **DESC の 2 件のみ**（Argonian `0x023FE9`、DarkElf `0x0191C1`）。**いずれも末尾 CRLF**（`len-2`,`len-1`）。**内部改行なし**。FULL は 0 件 | §3 | [確定(データ)] |"}
+  - {target: 0x0223C8, status: hypothesis, text: "| 最長文字列 | **WoodElf DESC 247 文字**（`0x0223C8` recoff=`0x21FCF` suboff=`0x23`） | §4 | [確定(データ)] |"}
+  - {target: 0x05308E, status: hypothesis, text: "- `FULL race=Sheogorath form=0x05308E recoff=0x1DADB suboff=0x17 len=10 head=b'Sheogorath'`"}
+  - {target: 0x023FE9, status: hypothesis, text: "- `DESC race=Argonian form=0x023FE9 recoff=0x20409 suboff=0x24 len=192 head=b'This reptilian race, well-suited for the treacherous swamps '`"}
+  - {target: 0x0C810E, status: hypothesis, text: "~ 0x0C810E b'<FONT face=1>\\r\\n~!@#$%^&*()_+\\r\\n`1234567890-=\\r\\n[]{}\\\\|:;\"\\'<>,.?/\\r\\n ...'"}
+  - {target: 0x093F39, status: hypothesis, text: "nl 0x093F39 b'<font face=5>\\r\\nExperiment Setup and Hypothesis<br>\\r\\nReptilia'"}
+  - {target: 0x0C810E, status: hypothesis, text: "- BOOK.DESC 887 件のうち **`~` = 1 件**（`0x0C810E` = キーボード配列の見本ページ。`~!@#$%^&*()_+` を文字通り列挙）、**改行 = 505 件**（`<br>` や `\\r\\n` を含む長文）。"}
+  - {target: 0x0a, status: hypothesis, text: "- **U-2. 末尾 CRLF の描画効果**: 2 件の DESC が末尾 `\\r\\n` を持つ。v679 の折返し本体は改行文字 `0x0a` を `params+0x1c` で判定する（`0x575eef`）が、`0x0d`（CR）の扱い（スキップ/描画/折返し）は本走査では未確認。`\\r\\n` が「1 行送り」になるか「CR がそのまま描画されるか」は未確定。`[未確定]`"}
+  - {target: 0xFD4, status: hypothesis, text: "- **U-3. DESC の font / wrapwidth**: RACE DESC が表示される tile の `wrapwidth`（0xFD4）・font（0xFD3）の実行値は、RACE 用 menu XML 側で確認していない（本裁定は race_name の 425 を流用した px 概算）。`[未確定]`"}
 
 # v689 裁定書 — ESM RACE 説明文字列の `~` と改行（#218）
 

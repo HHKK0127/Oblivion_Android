@@ -7,6 +7,33 @@ targets: 0x57E82A, 0x588B80, 0x70AF00, 0x00000FA1, 0x00000FA6, 0x00000FA7, 0x000
 evidence: 確定(命令), 部分確定
 part: b
 created: 2026-12-18
+split: none
+claims:
+  - {target: 0x00000FA6, status: hypothesis, text: "- `GameTiles.cpp:117` `case 0x00000FA6: return \"locus\";`"}
+  - {target: 0x00000FAB, status: hypothesis, text: "- `GameTiles.cpp:126` `0x00000FAB: return \"depth\";` / `:127` `0x00000FAC: return \"y\";` / `:128` `0x00000FAD: return \"x\";`"}
+  - {target: 0x00000FD4, status: hypothesis, text: "- `GameTiles.cpp:163` `0x00000FD4: return \"wrapwidth\";` / `:164` `0x00000FD5: return \"wraplimit\";` / `:165` `0x00000FD6: return \"wraplines\";` / `:166` `0x00000FD7: return \"pagenum\";` / `:167` `0x00000FD8: return \"ishtml\";`"}
+  - {target: 0x00000FEF, status: hypothesis, text: "- `GameTiles.cpp:190` `0x00000FEF: return \"pagecount\";`"}
+  - {target: 0x00000FA1, status: hypothesis, text: "- 併せて: `0x00000FA1 visible` / `0x00000FA7 alpha` / `0x00000FA8 id` / `0x00000FCA height` / `0x00000FCB width` / `0x00000FD1 justify` / `0x00000FD3 font` / `0x00000FDE string`。"}
+  - {target: 0x58A1C0, status: hypothesis, text: "**裏取り**: 自前 `trait_names.tsv`（v733、`0x58A1C0` の登録表＋`push 0xFDx` site）と**全一致**。→ `[確定(命令)]`（名前）"}
+  - {target: 0x24, status: hypothesis, text: "- **`Tile::unk24` = `NiNode *`**。**裏取り**: v738 が `[esi+0x24]` = NiNode（RTTI `.?AVNiNode@@`）と確定済み。**一致**。`[確定(命令)]`"}
+  - {target: 0x04, status: hypothesis, text: "- → **trait slot の `+0x04`=値(float) / `+0x18`=id / `+0x1A`=`bIsNum`**。"}
+  - {target: 0x54, status: hypothesis, text: "**裏取り**: v738/v744 が `+0x54/58/5c` = translate x/y/z と確定（`0x57E82A/2D/834` が `[eax+0x54/58/5c]` を x/y/z として読み、`0x57E956/958/95B` が書く）。**一致**。`[確定(命令)]`"}
+  - {target: 0x84, status: hypothesis, text: "- → v738 の「`vtable+0x84` = `0x70AF00` = `NiNode::AttachChild`」は **xOBSE で裏取り不能**。RTTI/挙動由来（v738）のまま。`[部分確定]`"}
+  - {target: 0x54, status: hypothesis, text: "| `+0x54/58/5c` = `m_localTranslate` x/y/z | NiObjects.h:97 | v738/v744 | **一致** | `[確定(命令)]` |"}
+  - {target: 0x1A, status: hypothesis, text: "| `Value::+0x1A` = `bIsNum`（0=string,1=number） | GameTiles.h | v743「modified」 | **不一致** | **訂正**（下記） |"}
+  - {target: 0x04, status: hypothesis, text: "| `Value::+0x04` = `num`(float) / `+0x18` = `id` | GameTiles.h | v742/v743 | 一致 | `[確定(命令)]` |"}
+  - {target: 0x84, status: hypothesis, text: "| `vtable+0x84` = `AttachChild` | 名前なし | v738 RTTI/挙動 | 裏取り不能 | `[部分確定]` |"}
+  - {target: 0x1A, status: hypothesis, text: "### 訂正（`+0x1A`）"}
+  - {target: 0x1a, status: hypothesis, text: "- v743 は trait slot の `+0x1a` を「明示設定（modified）フラグ」と読んだ。**xOBSE は `bIsNum`（0=string / 1=number の型フラグ）**と定義（`GameTiles.h:395`）。"}
+  - {target: 0x58CA06, status: hypothesis, text: "- バイト整合: `0x58CA06 c6 46 1a 01`（`SetFloat` が **1** を書く）/ `0x58CA88 c6 46 1a 00`（`SetString` 側が **0** を書く）。→ **「number 型に設定」＝1、「string 型」＝0**。**xOBSE が正しく、v743 の「modified」は誤り**。`[確定(命令)]`（訂正）"}
+  - {target: 0x58CA00, status: hypothesis, text: "- 変更検出（差分時のみ更新）は `0x58CA00` の `fucompp` 比較側の話であり、`+0x1a` とは別。Tile レベルの変化フラグは `Tile::unk05`（xOBSE: \"possibly bModified\"）。`[部分確定]`"}
+  - {target: 0x588B80, status: hypothesis, text: "- → canon の「`0x588B80` は明示設定 or 非0」を「**`0x588B80` は `bIsNum(!=0) または値!=0` を返す（number 型 or 非ゼロ値）**」に訂正する。"}
+  - {target: 0x57E82A, status: hypothesis, text: "- `m_localTranslate // 054` は、v738/v744 が `0x57E82A` で `[eax+0x54]` を `x`、`[eax+0x58]` を `y`、`[eax+0x5c]` を `z` として読み書きした事実と整合（連続 3 float）。"}
+  - {target: 0x84, status: hypothesis, text: "- v738 の `vtable+0x84` = `0x70AF00` = AttachChild の**名前**（xOBSE に無し。RTTI 名は NiNode の型記述子のみ）。"}
+  - {target: 0x10, status: hypothesis, text: "- `Tile::Value::exprList`(10) と v743 の `+0x10`（行ウィンドウ開始）の関係（別構造体の可能性）。"}
+  - {target: 0x24, status: hypothesis, text: "- xOBSE の `NiVector3`/`NiMatrix33` の正確なバイト長（`m_localRotate` 030 → `m_localTranslate` 054 = 0x24 = 3x3 float。整合）。"}
+  - {target: 0x54, status: hypothesis, text: "- 本便: xOBSE clone（`~/xobse`）、`GameTiles.{h,cpp}` / `NiObjects.h` / `NiNodes.h` の読取り。trait 名・`+0x54/58/5c`・`Tile::unk24` を裏取り、`+0x1A` を訂正。"}
+  - {target: 0x1A, status: hypothesis, text: "- **xOBSE は「名前」と「フィールドオフセット」の供給に有効。`AttachChild` の名前は供給せず。`+0x1A` は自前の誤りを訂正（= bIsNum）。**"}
 
 # v746 — xOBSE 参照（xOBSE 仮説の供給 → バイト裏取り）
 

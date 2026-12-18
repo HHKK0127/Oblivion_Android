@@ -6,6 +6,31 @@ kind: 確定
 targets: 0x2000, 0x4000, 0xD000, 0x5D8FD0, 0xB38720, 0x11000, 0x13000, 0x200, 0x3F5, 0x40F, 0x45BA00, 0x45F7F0
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-12
+split: none
+claims:
+  - {target: 0x18, status: hypothesis, text: "| 1 | dry 発火経路 / dry→real 2パス | [部分確定] | SaveGame+0x18 bit9を操作する命令は静的未検出。動的2パスは未確定 |"}
+  - {target: 0x44, status: hypothesis, text: "| 2 | `+0x44/+0x48` | [確定] / [未確定] | ctorでは未初期化。用途は未確定 |"}
+  - {target: 0xB38720, status: hypothesis, text: "| 3 | `[0xB38720]` | [未確定] | BSS動的初期化のため静的値・実検体から確定不能 |"}
+  - {target: 0x5D8FD0, status: hypothesis, text: "| 6 | compare `0x5D8FD0` | [部分確定] | compare候補として列挙済み。対象フィールドの正式意味は未確定 |"}
+  - {target: 0xD000, status: hypothesis, text: "| 7 | seekレイアウト | **[確定(本サンプル)]**（→§9 訂正） | 静的 SET `0xD000` / CUR `0x4000,0x2000` ＋ **実検体で該当定数は全て thumb pixels（~103..147,559）内部・構造切替なし ＝ PC .ess は CON seek 非該当**（最終版 v320 §4-3 の委任分が確定。旧「実検体位置は未一致」は探索前提＝レコード/画像マーカーの誤り） |"}
+  - {target: 0x3F5, status: hypothesis, text: "| 8 | menu ID `{0,3,0x3F5,0x40F}` | [部分確定] | 集合・判定契約は静的確認。表示名は未確定 |"}
+  - {target: 0x74, status: hypothesis, text: "| 9 | `[+0x74]` formID解決テーブル投入元 | [確定] | `FUN_0045DE30`内のfind-or-add経路 |"}
+  - {target: 0x45BA00, status: hypothesis, text: "| 11 | `0x45BA00/0x45F7F0` 所属 | [部分確定] | 保存一覧/保存処理周辺への所属は確認。正式責務は未確定 |"}
+  - {target: 0x26, status: hypothesis, text: "- `u32@0x26 = 1`"}
+  - {target: 0x2B, status: hypothesis, text: "- printable候補 `None` at `0x2B`"}
+  - {target: 0x33, status: hypothesis, text: "- printable候補 `Imperial Prison` at `0x33`"}
+  - {target: 0x26, status: hypothesis, text: "- literal `38 + u32@0x26 == file_length` は不成立"}
+  - {target: 0xD000, status: hypothesis, text: "- `0xD000`/`0x4000`/`0x2000`位置に共通レコード・画像signatureなし"}
+  - {target: 0x18, status: hypothesis, text: "v316の完全カタログでは、`[reg+0x18]`への`or/and/xor/bts/add/sub`で`0x200`/`0xFFFFFDFF`を扱う命令が0件。SaveGame+0x18のsetter系は複数あるが、bit9の直接操作はない。"}
+  - {target: 0x6FF9C0, status: hypothesis, text: "- `BSX`は`0x6FF9C0`の名前キー検索に渡され、対象extra探索へ進む。"}
+  - {target: 0x6FFAC0, status: hypothesis, text: "- `REF`は`0x6FFAC0`を介した参照解放/refcount処理へ進む。"}
+  - {target: 0xD000, status: hypothesis, text: "初回: SEEK_SET 0xD000"}
+  - {target: 0x4000, status: hypothesis, text: "後続: SEEK_CUR 0x4000 または 0x2000"}
+  - {target: 0xB38720, status: hypothesis, text: "2. `[0xB38720]`の初期化元。"}
+  - {target: 0x5D8FD0, status: hypothesis, text: "5. `0x5D8FD0`の比較対象フィールド。"}
+  - {target: 0xD000, status: hypothesis, text: "1. **項目7 seek＝[部分確定]→[確定(本サンプル)]**: v320 §4-3 の委任分が `0xD000/0x4000/0x2000（+0x11000/0x13000）を全て thumb pixels（~103..147,559）内部・構造切替なし` を確定。旧「実検体位置は未一致」は探索前提（レコード/画像マーカー）の誤り。帰結: **PC .ess は CON seek 帯非該当**（CON 分岐と無関係）。"}
+  - {target: 0xB38720, status: hypothesis, text: "- 項目3 [0xB38720]: 現状[未確定]で正しいが「初期化元の静的特定」は未着手の救済余地（残件2 保持）。"}
+  - {target: 0x5D8FD0, status: hypothesis, text: "- 項目6 0x5D8FD0: [部分確定] はやや甘い（候補列挙のみ＝[未確定]寄り）。害は小さく現状維持。"}
 
 # v322 — 次束I（#84）静的・実ファイル照合統合
 

@@ -6,6 +6,30 @@ kind: 確定
 targets: 0x1037, 0x50A120, 0x009A, 0x009F, 0x1039, 0x284, 0x288, 0x1036, 0x446CB0, 0x4526E0, 0x530020, 0xB0B240
 evidence: 確定, 部分確定
 created: 2026-11-04
+split: none
+claims:
+  - {target: 0x58, status: hypothesis, text: "| **132 / 39** | **Supermemory 旧エントリ `bUP3gq7DeSyw53Mdw49kmY`**（「REFR+0x58 統合」エントリ）に記録された計測値 **`vt+0x284=132回` / `vt+0x288=39回`**。出典は `tmp/re/memory_contradictions_20261024.md:34` の引用行（「統合エントリで保持: …旧 bUP3 の計測値…」）。**当該エントリは同調査で forget 処理済み**（同 L36「処置: …bUP3gq7DeSyw53Mdw49kmY（統合で吸収）を forget」）→ **計測手順の一次記録は失われ、引用経路のみ残存**。 |"}
+  - {target: 0x284, status: hypothesis, text: "- **数字の意味（基準）**: 対象は **`vt+0x284` / `vt+0x288`（vtable/オブジェクト displacement）の使用回数**。いずれの方式でも .text 全体では再現不可の**過小計**（v75a が全 .text capstone 2,257,987 命令で実測: 妥当値 **A_object = 344（0x284）/ 126（0x288）**、B_stack = 38/25、`call [mem+…]` = 0）。**両数値は使用不可**。"}
+  - {target: 0x009A, status: hypothesis, text: "> 「新規 FunctionID は **0x009A〜0x009F の 6 件**を割り当てる。`native_scda_decoder.cpp` は**全 7 opcode** の名前を返却済み、`native_scda_bridge.cpp:33` に `{0x1037, FunctionID::StopQuest}` が既存。」"}
+  - {target: 0x1037, status: hypothesis, text: "- **total-7 = Phase-68 の新規 opcode 7 件**（StopQuest 0x1037 / Evp 0x105E / PlaySound 0x1026 / ModCrimeGold 0x1076 / SetCrimeGold 0x1075 / KillActor 0x108B / ResurrectActor 0x108C）。"}
+  - {target: 0x009A, status: hypothesis, text: "- **band-6 = うち新規に割り当てた FunctionID 6 件 = 0x009A〜0x009F**（7 つ目の StopQuest は **既存 FunctionID** を使うため帯域外）。"}
+  - {target: 0x1037, status: hypothesis, text: "- 整合の旁証: `RE_ANALYSIS_ROADMAP.md` L256「§68 …追加仕様 **7 件** (StopQuest 0x1037 / … / 新規 enum 0x009A〜0x009F)」＝同じ 7 件/6 帯の構造。実装ログ `STATE.md` L87（2026-11-04）「**six** Phase-68 handlers … FunctionID 0x9A-0x9F, **V75a band canon**」＝実装側も6件で整合。"}
+  - {target: 0x7A, status: hypothesis, text: "- → 「7」と「6」は**どちらも正**（新規 opcode 数 vs 新規 enum 数）。v75a の「帯域内6件・7つ目 StopQuest=0x7A が帯域外」は原典と一致。"}
+  - {target: 0x40000, status: hypothesis, text: "- 手法: レコードヘッダ20B / GRUP 20B（`dataSize==0` の1件を数える）/ 圧縮レコード（`flags&0x40000`）はサブレコード走査スキップ（QUST/INFO/SCPT は非圧縮 = plan.md の保証どおり）/ SCDA 内は `[u16 op][u16 argLen][args]`、**Marker 0x001C は固定4B**（`s57_svm_5_bytecode.py` の規則を踏襲）。"}
+  - {target: 0x0008050C, status: hypothesis, text: "| zero-size records | 1 | 1（STAT 0x0008050C） | **OK** |"}
+  - {target: 0x1039, status: hypothesis, text: "| **50** | **SetStage で「最終命令」になる SCPT の本数**（STOP 欠落系） | `tmp/re/copilot_archive/scda_opcode_table_out.txt:158` の \"last instruction of each script\" セクション `0x1039 50` |"}
+  - {target: 0x1036, status: hypothesis, text: "| **220** | **opcode テーブルのエントリ通し番号（0-based index）** — 出現数ではない | `tmp/re/s57_svm_8_opcode_table.txt:39` の列（`0x1036→217` / `0x1037→218` / **`0x1039→220`** / `0x1052→245` / `0x1053→246`）と `s69_scda_b.md:157` の2列目 `| 0x1039 \\| 220 \\| SetStage \\|` に出現。連番式 **`(opid & 0xFF) + 163`** が 5 行すべてで一致（0x1036→54+163=217 ✓）→ **表の行番号** |"}
+  - {target: 0x4526E0, status: hypothesis, text: "| **0x4526E0** | **リストクリア（命名案 `List_Clear`）** — head を辿って `FUN_00401F20`（free）で全解放し `*list=0`。**callers 240**、本文18行 | decompiled: `while (param_1[1]) { iVar1 = param_1[1]->next; FUN_00401f20(param_1[1]); … } *param_1 = 0;`。正典名なし（§69 の Cleanup 0x4FA020 は別関数） |"}
+  - {target: 0x446CB0, status: hypothesis, text: "| **0x446CB0** | **`Push`（汎用リスト挿入）— 正典で既に同定済み** | `docs/RE_EXE_REPORT.md` **L11840**「\\| Push \\| 0x446CB0 \\| +0x00 / +0x04 \\| **347** \\| 汎用リスト挿入 \\|」・L11880「347 callers の汎用リスト挿入」。本文: `malloc(8)`→ノード生成→head/tail 保守。**annotate_db 欠落だが正典に記載あり** |"}
+  - {target: 0x46CB60, status: hypothesis, text: "| **0x46CB60** | **リスト空判定（命名案 `List_IsEmpty`）** — head/tail とも 0 なら 1 を返す。**callers 96**、本文12行 | `if ((param_1[1]==0) && (*param_1==0)) return 1; return 0;`。Topic_Resolve からも 0x52F1DD で呼ばれる |"}
+  - {target: 0x530020, status: hypothesis, text: "| **0x530020** | **Topic_Resolve の薄いラッパ**（結果マスク付き） | disasm 全文: `push ecx`(out 用ローカル) → `push 0,0,0 / push arg2 / push arg1 / lea out` → `mov byte[out],0` → **`call 0x52F010`** → `neg/sbb/not` で **out フラグ立時のみ結果を 0 マスク** → `ret 8`（**2 スタック引数**）。caller **1 件 = `FUN_006B8E00`**（結果構築系: `*(param_3+0xC)==0xD7` 判定を含む78行関数） |"}
+  - {target: 0x50A120, status: hypothesis, text: "| **0x50A120** | **`ScriptEffectUpdate` の実装** — **.data のオペコードテーブルが正式名を保持** | abs32 参照 = `.data` 1 件（VMA **0xB0B240** の fn フィールド、fn2=0x4FDE30）。レコード内容 `{\"ScriptEffectUpdate\", \"\", id=0x13, …, fn=0x50A120}`。本文 [0x50A120,0x50A147) 48B: `fldz`→出力 double に 0.0 を書込み、引数 obj が非null かつ `byte[obj+0x29]!=0` なら **1.0**、常時 `al=1` を返す **predicate**（`ret` は 0x50A143/0x50A146、以降 int3×9 → 0x50A150=Script_Enable） |"}
+  - {target: 006B8E00, status: hypothesis, text: "- caller は `FUN_006B8E00` の1件のみ（会話/トピック結果の構築系）。**arg1/arg2 の正式な意味名は Topic_Resolve 側の未確定フィールド名（`[this+0x24]` 型値・`[cand+0x25]` bit 等）に依存** → そこまでは特定せず。"}
+  - {target: 0052F010, status: hypothesis, text: "| **`FUN_0052F010`（Topic_Resolve）** | **6**（0x52F03A/061/067/253/2A1/2FB） | 8B 保持子 `{dword, head}` の遅延確保（`malloc(8)`）・クリア（`call 0x4526E0`）・保留候補リストの走査/抽選（v75b §2 で確定済み） |"}
+  - {target: 00530050, status: hypothesis, text: "| **`FUN_00530050`** | **3**（0x530142/16B/17A） | **保持子の解放者**: L69-83 `piVar6 = DAT_00b36510; … FUN_00401f20(DAT_00b36510); DAT_00b36510 = …`（先頭を free して全体解放）。関数は vtable 2本設定（`PTR_FUN_00A5555C` / `param_1[6]=PTR_FUN_00A55548`）→ 要素走査・カウンタ減算（`*(iVar2+0x14) -= 1`）→ 保持子解放 → `param_1[7]` free → u16 フィールド群更新 → `FUN_0046C280` → ret（101行）。**caller 1 件 = `FUN_00530340`** |"}
+  - {target: 0x530020, status: hypothesis, text: "3. `0x530020` の arg1/arg2 の意味名（Topic_Resolve 側フィールド名の確定に依存）。"}
+  - {target: 0x29, status: hypothesis, text: "4. `ScriptEffectUpdate` の `byte[obj+0x29]` フィールドの正式名（ActiveEffect 系か）。"}
+  - {target: 0x50A120, status: hypothesis, text: "| `v286_p4b.py` + `_out.txt` | 0x50A120 disasm＋.data abs32（→VMA 0xB0B240 テーブル解決）/ FUN_00530050 の保持子解放行・caller |"}
 
 # v286_v75_annotation_residuals.md — v60v76-bundle 依頼4 [P4]: v075a/v075b アノテーション・来歴残件（2026-11-04）
 

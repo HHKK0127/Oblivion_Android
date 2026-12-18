@@ -6,6 +6,24 @@ kind: 裁定
 targets: 0x2000, 0x08000000, 0x983754, 0xA31AD4, 0xA31AE4, 0xB03084, 0xB0309C, 0x405577, 0x40EAE2, 0x40F0B1, 0x57F170, 0x5B5D00
 evidence: 確定(命令), 確定, 未確定
 created: 2026-11-19
+split: none
+claims:
+  - {target: 0x2000, status: hypothesis, text: "| **V-557-2** `BinkOpen` フラグ `0x2000` / `0x08000000` の SDK 名 | **[未確定]**（EXE に名称の手掛かりが無い） | 名称は bink.h が必要。ただし**設定条件は [確定(命令)]** で §2.3 のとおり（サイズ閾値／スレッド不一致）。 |"}
+  - {target: 0xA31AD4, status: hypothesis, text: "`CreditsMenu.bik`（リテラル `0xA31AD4`）とその GMST 名 `sCreditsMenuMovie:General`（`0xA31AE4`）について、**`.text` の dword 参照を全走査**:"}
+  - {target: 0xA31AD4, status: hypothesis, text: "| `CreditsMenu.bik`（値 `0xA31AD4`） | **0** | `.data` の GMST テーブルのみ |"}
+  - {target: 0xA31AE4, status: hypothesis, text: "| `sCreditsMenuMovie:General`（名 `0xA31AE4`） | **0** | ランタイムの名前検索も無い |"}
+  - {target: 0xB0309C, status: hypothesis, text: "| スロット `[0xB0309C]` | **1** | `0x9AAB71`（head `0x9A9D44`）＝**静的登録 thunk**（他の4スロット `0xB03084/8C/94/A4` も同型の thunk のみ） |"}
+  - {target: 0xB03084, status: hypothesis, text: "| `[0xB03084]` sIntroSequence | 2 | `0x40EAE2`（スレッド起動）＋ thunk |"}
+  - {target: 0xB0308C, status: hypothesis, text: "| `[0xB0308C]` sMainMenuMovieIntro | 2 | `0x40F0B1`（iv ロゴ同期再生）＋ thunk |"}
+  - {target: 0xB03094, status: hypothesis, text: "| `[0xB03094]` sMainMenuMovie | 4 | `0x405577` / `0x5B5D00` / `0x5B5F99` ＋ thunk |"}
+  - {target: 0xB030A4, status: hypothesis, text: "| `[0xB030A4]` sOblivionIntro | 2 | `0x66F2C0`（New Game 導入）＋ thunk |"}
+  - {target: 0xB0309C, status: hypothesis, text: "| **`[0xB0309C]` sCreditsMenuMovie** | **1（thunk のみ）** | **再生呼び出しなし** |"}
+  - {target: 0x57F170, status: hypothesis, text: "* 背景ムービーは描画ループ `0x57F170` が毎フレーム `FUN_00410810(0,1)` を呼び、引数1（＝継続フラグ）で到達後も回し続ける（v557 §2.5）"}
+  - {target: 0x2000, status: hypothesis, text: "| **`0x2000`** | ファイルサイズが **`[0xB030BC]` = 26,214,400 B（＝GMST `iPreloadSizeLimit` = 25 MiB）を超える**とき（＋別の条件の AND） |"}
+  - {target: 0x08000000, status: hypothesis, text: "| **`0x08000000`** | **スレッド不一致時**（`0x983754` で判定）に追加。`SuspendThread`/`ResumeThread`（`ResumeThread` IAT `0xA280F0`）でガード |"}
+  - {target: 0xA279, status: hypothesis, text: "| 失敗時 | `\"Could not open %s for playback.\"`（`0xA279xx`） |"}
+  - {target: 0x2000, status: hypothesis, text: "| V-568-1 | `BinkOpen` フラグ `0x2000`/`0x08000000` の SDK 名（bink.h があれば即決） | 低 |"}
+  - {target: 00410160, status: hypothesis, text: "| V-568-2 | `FUN_00410160` の `0x2000` 成立時のもう1つの AND 条件（`0x983754` の返り値の意味） | 低 |"}
 
 # v568 — V-557-1..3 クローズ: ループ継ぎ目 / `BinkOpen` フラグ名 / `CreditsMenu.bik` の再生箇所（ai-todo #166 フォロー）
 

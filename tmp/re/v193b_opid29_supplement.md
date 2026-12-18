@@ -7,6 +7,7 @@ targets: 0x11c, 0x11D, 0xB33B00, 0x60FC49, 0x370, 0x4269E0, 0x46B170, 0x80000000
 evidence: 本文参照
 part: b
 created: 2026-10-29
+split: none
 
 # v193_subagent_supplement.md — opcode/GT slot 残点 第4束（サブエージェント分析補遺）
 

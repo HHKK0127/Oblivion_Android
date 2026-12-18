@@ -6,6 +6,36 @@ kind: 裁定
 targets: 0x584980, 0x588890, 0xfa5, 0x588BD0, 0x590420, 0x5C4340, 0x5CA15D, 0x5CA18F, 0xA69770, 0xA69778, 0xB3B5D4, 0xfab
 evidence: 確定(命令), 部分確定
 created: 2026-11-22
+split: none
+claims:
+  - {target: 0x590420, status: hypothesis, text: "- **XML スケルトン** = `0x590420`（**ReadXML**・汎用・callers **49**）。パスはハードコード。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- **chargen の動的コンテンツ** = `0x5CA010` 内の **139 generator**（**Pane 21** / Slider 90 / Button 22 / Toggle 5 / Text 1）。"}
+  - {target: 0xA6973C, status: hypothesis, text: "- **移植時の対応**: `0xA6973C` = `\"Data\\Menus\\CharGen\\race_sex_menu.xml\"`（ハードコード）。"}
+  - {target: 0x5CA15D, status: hypothesis, text: "`0x5CA15D..0x5CA19E`（`ebx` = `0x590420` が返した root tile）:"}
+  - {target: 0x5CA15D, status: hypothesis, text: "0x5CA15D push 0xfa5 ; mov ecx,ebx ; call 0x588BD0   ; GetFloat(root, 0xFA5 = stackingtype)"}
+  - {target: 0x5CA169, status: hypothesis, text: "0x5CA169 fcomp dword [0xA69770]                      ; ★ 6006.0"}
+  - {target: 0x5CA171, status: hypothesis, text: "0x5CA171 test ah,0x44 ; jnp 0x5CA18F                 ; == 6006.0 なら depth を書く"}
+  - {target: 0x5CA176, status: hypothesis, text: "0x5CA176 push 0xfa5 ; mov ecx,ebx ; call 0x588BD0   ; GetFloat(root, stackingtype) 再読"}
+  - {target: 0x5CA182, status: hypothesis, text: "0x5CA182 fcomp qword [0xA69778]                      ; ★ 102.0"}
+  - {target: 0x5CA18A, status: hypothesis, text: "0x5CA18A test ah,0x44 ; jp 0x5CA1A3                  ; != 102.0 なら skip"}
+  - {target: 0x5CA18F, status: hypothesis, text: "0x5CA18F fld dword [esp+0x14]                        ; = 0x588890()（0x5CA05E で fstp）"}
+  - {target: 0x5CA197, status: hypothesis, text: "0x5CA197 push 0xfab ; mov ecx,ebx ; call 0x58CEB0   ; ★ SetFloat(root, 0xFAB = depth, GetDepth())"}
+  - {target: 0xA69770, status: hypothesis, text: "- 定数: **`0xA69770` = 6006.0（float）**、**`0xA69778` = 102.0（double）**。"}
+  - {target: 0x66, status: hypothesis, text: "**102.0 = `0x66` = `&no_click_past;`**（XML の `<stackingtype> &no_click_past; </stackingtype>` と一致）。"}
+  - {target: 0x588890, status: hypothesis, text: "- `0x588890` は **thunk（`jmp 0x584980`）**。depth の値は `0x584980` の戻り。"}
+  - {target: 0x28, status: hypothesis, text: "各 pane 生成の直前に `push edi; push edi; push edx(名前グローバル); push eax([esi+0x28]=親)`。"}
+  - {target: 0x5C4340, status: hypothesis, text: "`0x5C4340` が読む引数は **arg1 = parent（`[esp+0x34]`）** と **arg4 = id（`[esp+0x40]`）**（`ret 0x14` = 5 引数）。"}
+  - {target: 0x5C4385, status: hypothesis, text: "- **id は `-1` のとき counter で採番**（`0x5C4385 cmp eax,-1`）。"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "- **counter `0xB3B5D4` の初期値は 200（`0xC8`）**: `0x5C4F3C mov dword [0xB3B5D4], 0xC8`。"}
+  - {target: 0xe, status: hypothesis, text: "観測値 = **-1 / 0 / 2 / 3 / 5 / 6 / 7 / 9 / 0xe / 0xf / 0x12 / 0x13 / 0x16 / 0x18 / 0x19 / 0x1a / 0x1b / 0x1c / 0x1e / 0x1f / 0x28 / 0x29 / 0x36**。"}
+  - {target: 0x40, status: hypothesis, text: "- **pane 配列は `menu+0x40 + i*4`**（`puVar3[0x10..]` に格納）。`menu+0x94 + id*4` = id→tile 表。"}
+  - {target: 0x5CDEF0, status: hypothesis, text: "- `0x5CDEF0` の 12 サイトは **Hair(7) / Race(2) / Main(3)** の要素のみを読む（v622）。"}
+  - {target: 0x94, status: hypothesis, text: "- **V-626-2【中】**: `menu+0x94`（id→tile 表）の読み手 ＝ pane 選択の実装（V-625-3）。"}
+  - {target: 0x5C93F0, status: hypothesis, text: "- **V-626-3【中】**: `0x5C93F0`/`0x5C4800`/`0x5C4480`（pane 項目ビルダ）と `<template>` の対応（V-625-4）。"}
+  - {target: 0x584980, status: hypothesis, text: "- **V-626-4【低】**: `0x584980`（GetDepth 実体）の同定。"}
+  - {target: 0x17, status: hypothesis, text: "- probe **u85_1**（depth 演算／21 サイトの push 列＝即値 0x17,2,7,0x12,0x1a,0x1e,0x28,0x36,6,5,0x13,0xf,0x18／counter 200／`0x588890`=thunk）。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- probe **u86_1**（`0x5C4340` 全 body＝arg1=parent, arg4=id／`0x419B10`=BSStringT ctor `ret 4`／定数 6006.0・102.0）。"}
+  - {target: 005ca010, status: hypothesis, text: "- probe **u87_1**（逆コンパイル `FUN_005ca010` の `FUN_005c4340()` 戻り → `puVar3[0x10..]`＝`menu+0x40`／id 列）。"}
 
 # v626 — 139 の位置づけ訂正・depth 演算の確定・21 サイトの引数・counter 初期値 200
 

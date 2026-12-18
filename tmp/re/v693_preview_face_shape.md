@@ -6,6 +6,45 @@ kind: 確定
 targets: 0xB38FF0, 0xB38FF8, 0xB39008, 0xFAE, 0xFB8, 0x5CA010, 0x5CC9C4, 0x5C9ba0, 0x5CA85B, 0x5CC3C7, 0x5CC580, 0xB38FE0
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-05
+split: none
+claims:
+  - {target: 0x5CA010, status: hypothesis, text: "- probe（すべて EXIT=0、`D:\\re\\`、出力 `_out.txt` 同名）: `v693_probe1.py`（builder `0x5CA010` の 21 pane / 139 item をページ別列挙）／`v693_probe2b.py`（chain Brow 2 サイトの同一性）／`v693_probe3.py`・`v693_probe3b.py`（name global `0xB38FF0`/`0xB38FF8` の GMST 同定）。"}
+  - {target: 0x960, status: hypothesis, text: "- 親 `race_background`（`:19-32`）`[確定(XML)]`: x=**70**（絶対）、y=**`(screen().height − me().height)/2`**（`me().height=740`）、user0=560（幅）/ user1=740（高）、depth 1。→ 1280x960 キャンバスで canvas **X[70,630) Y[110,850)**。"}
+  - {target: 005c4e40, status: hypothesis, text: "- **行 rect との位置関係**: 行はすべて `race_window`（canvas **X[100,600) Y[195,753)**）の内側。`race_player_grab` は **X[720,1520)** で X 区間が重ならない → **重ならない**（x 重なり幅 0）。`FUN_005c4e40`（ctor）はこの rect を `+0x2c` に保持するが、builder では **guard（非 NULL 前提）のみ**で、実際の回転ドラッグ消費は未同定 `[未確定]`（V-636-4 継続）`[確定(命令)]`（知り方: 命令で確認）。"}
+  - {target: 0x5CE547, status: hypothesis, text: "- tick 末尾 `0x5CE547 call 0x5C9ba0`（v691 §6）。`FUN_005c9ba0(menu)` は pane `+0x40,+0x58,+0x5c,…,+0x90` の各 item を `FUN_005c9ab0` で走査する（capstone 出力 `0x5C9BA0`、16 呼出）。"}
+  - {target: 005c9ab0, status: hypothesis, text: "- `FUN_005c9ab0`（decompile、逐語の制御構造）: pane の子リスト（`+0x34`）を歩き、各 item で"}
+  - {target: 0xFC2, status: hypothesis, text: "`if (GetFloat(item,0xFC2) == _DAT_00a2f948) {` の内側で `GetFloat(0xFAE)` と `GetFloat(0xFB8)` を比較し、**不一致のときだけ**「変更あり」。"}
+  - {target: 0xFB4, status: hypothesis, text: "- 変更あり → `GetFloat(0xFB4)` を `FUN_009828c0`（丸め）→ `FUN_005c6390`（値テキスト更新）＋ `bVar3=true`。さらに `GetFloat(0xFB6) == _DAT_00a2f948` なら `bVar2=true`。"}
+  - {target: 005c7800, status: hypothesis, text: "- `FUN_005c7800`（decompile）は `0x40C`（RaceSexMenu）を取り、player NPC の skeleton を再構築して `FUN_005551c0` へ渡す（＝メッシュ解決。本裁定では深追いしない）。"}
+  - {target: 0xFAE, status: hypothesis, text: "- **無効化**は明示フラグでなく、`0xFAE`（user0＝現在値）対 `0xFB8`（user10＝XML `user10`＝\"flag for if this slider has been changed\"、`:584`）の毎 tick 差分比較 `[確定(命令)]`。→ 「毎フレーム再適用」でも「明示 invalidate」でもなく、**差分検出**。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- 生成順は probe1（builder `0x5CA010` の `call` 列と直前の name global）で復元。表示名は GMST 登録 thunk（probe3）と v634 §1・v610 の対応で確定 `[確定(命令)]`（知り方: 命令で確認）。"}
+  - {target: 0x4c, status: hypothesis, text: "- **Face ページ**（slot `+0x4c`、page_id **224**、生成帯 `0x5CA726..0x5CA85B`）= **Button×4**:"}
+  - {target: 0xB38FE0, status: hypothesis, text: "| 1 | Button | `0xB38FE0` | `sShape` | Shape |"}
+  - {target: 0xB38FE8, status: hypothesis, text: "| 2 | Button | `0xB38FE8` | `sTone` | Tone |"}
+  - {target: 0xB38FF0, status: hypothesis, text: "| 3 | Button | `0xB38FF0` | `sRandom` | Random |"}
+  - {target: 0xB38FF8, status: hypothesis, text: "| 4 | Button | `0xB38FF8` | `sReset` | Reset |"}
+  - {target: 0x50, status: hypothesis, text: "- **Shape ページ**（slot `+0x50`、page_id **229**、生成帯 `0x5CA85B..0x5CAAE4`）= **Button×9**:"}
+  - {target: 0xB39000, status: hypothesis, text: "| 1 | `0xB39000` | `sGeneralFace` | General(Face) |"}
+  - {target: 0xB39008, status: hypothesis, text: "| 2 | `0xB39008` | `sBrow` | Brow |"}
+  - {target: 0xB39010, status: hypothesis, text: "| 3 | `0xB39010` | `sCheeks` | Cheeks |"}
+  - {target: 0xB39018, status: hypothesis, text: "| 4 | `0xB39018` | `sChin` | Chin |"}
+  - {target: 0xB38F90, status: hypothesis, text: "| 5 | `0xB38F90` | `sEyes` | Eyes |"}
+  - {target: 0xB39020, status: hypothesis, text: "| 6 | `0xB39020` | `sForehead` | Forehead |"}
+  - {target: 0xB39028, status: hypothesis, text: "| 7 | `0xB39028` | `sJaw` | Jaw |"}
+  - {target: 0xB39030, status: hypothesis, text: "| 8 | `0xB39030` | `sMouth` | Mouth |"}
+  - {target: 0xB39038, status: hypothesis, text: "| 9 | `0xB39038` | `sNose` | Nose |"}
+  - {target: 0x5CC3C7, status: hypothesis, text: "- chain の Brow サイトは 2 つ（name-load `0x5CC3C7` と `0x5CC580`）。**両者は同一** `[確定(命令)]`（知り方: 命令で確認）:"}
+  - {target: 0xB39008, status: hypothesis, text: "- どちらも `mov edx, dword ptr [0xB39008]`（Brow pane name）を引く（probe2b）。"}
+  - {target: 0x5CC9C4, status: hypothesis, text: "- どちらも `jnp 0x5CC9C4`（Shape の commit）へ飛ぶ（probe2b）。"}
+  - {target: 005c4e40, status: hypothesis, text: "| プレビュー領域の rect | `race_player_grab`（id 2）800×1000, 親相対 (650,0) → canvas **X[720,1520) Y[110,1110)**（`s=1`）。無地・depth 1 | §A（XML L36-44, L19-32; `FUN_005c4e40` ctor `+0x2c`） | `[確定(XML)]`＋`[部分確定]`（絶対配置） |"}
+  - {target: 0xB39008, status: hypothesis, text: "| Brow 重複 2 サイト | **同一の重複**（pane 名 `0xB39008`・`jnp 0x5CC9C4`・20 命令一致） | §D probe2b | `[確定(命令)]` |"}
+  - {target: 0xB39008, status: hypothesis, text: "- **NC-3（Brow 2 サイトは「2 つの別コントロール」ではない）** `[確定(命令)]`: probe2b で 2 ブロックの mnemonic+op が完全一致（`jXX` 変位のみ差）、同一 pane 名 `0xB39008`・同一 `jnp 0x5CC9C4`。→ port コメント「two distinct controls」を **否定**。判定: **PASS**（negative）。"}
+  - {target: 0x2c, status: hypothesis, text: "- **U-1**: `race_player_grab`（menu `+0x2c`）の EXE 実消費経路（3D 回転ドラッグ）。ctor は保持、builder は guard のみ。consumer 命令は本裁定でも未同定 `[未確定]`（V-636-4 / V-637-2 / V-638-2 / V-639-3 から継続）。"}
+  - {target: 0xFAE, status: hypothesis, text: "- **U-4**: dirty check の trait 対応の厳密性（`0xFAE`=user0 / `0xFB8`=user10 / `0xFB4`=user6 / `0xFB6`=user8 の書き手）。decompile の比較は `0xFAE` vs `0xFB8`。XML の user0=current / user10=changed フラグとは整合するが、書き手の完全同定は v691 §6 の再掲に留める `[部分確定]`。"}
+  - {target: 005c7800, status: hypothesis, text: "- **メッシュ（NIF）解決は別依頼に切る**。本裁定は矩形と行構成で閉じる。提案番号: **v694**（`FUN_005c7800`→`0x5551C0`→skeleton/hair NIF の消費、`TESHair` MODL の最終ロード）。`#217` の「次」に起票。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- `v693_probe1.py`（builder `0x5CA010` の `call` 列＋name global → 21 pane / 139 item のページ別表）。出力 `v693_probe1_out.txt`。"}
+  - {target: 0x5CC3C7, status: hypothesis, text: "- `v693_probe2b.py`（chain の Brow name-load 2 サイト `0x5CC3C7`/`0x5CC580` を同定し、20 命令を比較 → `identical = True`）。出力 `v693_probe2b_out.txt`。"}
+  - {target: 0xB38FF0, status: hypothesis, text: "- `v693_probe3.py` / `v693_probe3b.py`（`mov ecx,0xB38FF0/0xB38FF8/0xB38FE0/0xB39000` の登録 thunk から GMST key/表示名を確認 → `0xB38FF0=sRandom/Random`, `0xB38FF8=sReset/Reset`）。出力 `v693_probe3_out.txt` / `v693_probe3b_out.txt`。"}
 
 # v693 — プレビュー矩形と Face / Shape の行構成（#227 / #217）
 

@@ -6,6 +6,83 @@ kind: 裁定
 targets: 0xFB0, 0xBBA, 0x158, 0xFD1, 0x58CED0, 0xFAD, 0x128, 0x57677D, 0x58A0A0, 0xA6A48C, 0xB12E1C, 0xB12E2C
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-02
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `D:\\re\\race_sex_menu.xml`（22,156 B、raw md5 `d367341334fa89101ba4fc077edb52fe`、CRLF、705 行 — 正典一致 `[XML]`）と `Oblivion.exe`（`D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`、7,898,624 B、image base `0x400000`）。"}
+  - {target: 0xFB0, status: hypothesis, text: "- **ラベル文字列は EXE 側**。EXE が `SetString(tile, 0xFB0=user2, label)` で書き、XML の `<text>` は `<copy src=\"parent()\" trait=\"user2\"/>` で参照するだけ。XML にラベル実文字列（\"Style\"/\"Eyes\"/…）は無い `[確定(命令)+XML]`。"}
+  - {target: 0xFD1, status: hypothesis, text: "- **整列 trait = `<justify>` → trait id `0xFD1`**、値域 `{left=1, center=2, right=4}`、既定 `0`（ラベルは `<justify>` 無指定）`[確定(命令)]`。"}
+  - {target: 0xFB0, status: hypothesis, text: "**(b) EXE が user2(0xFB0) に書く。** 行 builder が `SetString(tile, 0xFB0, label)` を呼ぶ:"}
+  - {target: 005c4630, status: hypothesis, text: "| toggle `FUN_005c4630` | `0x5C4720 push ebp; 0x5C4721 push 0xFB0; 0x5C4728 call 0x58CED0` |"}
+  - {target: 005c93f0, status: hypothesis, text: "| slider `FUN_005c93f0` | `0x5C94ED push ecx; 0x5C94EE push 0xFB0; 0x5C94F5 call 0x58CED0` |"}
+  - {target: 005c4480, status: hypothesis, text: "| button `FUN_005c4480` | `0x5C4586 push 0xFB0; 0x5C458B call 0x58CED0` |"}
+  - {target: 005ca010, status: hypothesis, text: "- label 引数は builder 呼出元（chargen builder `FUN_005ca010`）が渡す **GameSetting の表示値**（例 \"Eyes\" = `sEyes` `0xB38F90`、`tmp/re/v635` §4.2 / `v610` §2.2）。→ **文字列の実体は EXE の GameSetting**。"}
+  - {target: 0xBBA, status: hypothesis, text: "- 参考: `Tile::name`（trait `0xBBA`、`this+8`、`SetName 0x58A020`）は tile の editor id で、ラベル `<text>` が読む `user2`(0xFB0) とは別系統（`docs/chargen_ui_spec.md:103`）。"}
+  - {target: 0058a1c0, status: hypothesis, text: "trait 名レジストリ `FUN_0058a1c0`（`0x58A1C0`）は `push <id>; push <name>; mov ecx,esi; call 0x58A0A0` の形で tag→id を登録する:"}
+  - {target: 0xA6A48C, status: hypothesis, text: "- **`justify`（`0xA6A48C`）→ id `0xFD1`**: `0x58AB4F push 0xFD1; 0x58AB54 push 0xA6A48C; 0x58AB5B call 0x58A0A0`。"}
+  - {target: 0xFD4, status: hypothesis, text: "- 同レジストリの近傍: `wrapwidth`→`0xFD4`（`0x58AE7F`）、`wraplines`→`0xFD6`（`0x58AE6E`）、`font`→`0xFD3`（`0x58AAFA`）、`string`→`0xFDE`（`0x58AC4E`）、`id`→`0xFA8`（`0x58AB2D`）、`height`→`0xFCA`（`0x58AB1C`）、`listindex`→`0xFAA`（`0x58AB82`）。"}
+  - {target: 0x58A1EB, status: hypothesis, text: "| `&left;` | **1** | `0x58A1EB push 1; 0x58A1ED push 0xA6AAC8` |"}
+  - {target: 0x58A1F9, status: hypothesis, text: "| `&center;` | **2** | `0x58A1F9 push 2; 0x58A1FB push 0xA6AABC` |"}
+  - {target: 0x58A207, status: hypothesis, text: "| `&right;` | **4** | `0x58A207 push 4; 0x58A209 push 0xA6AAB4` |"}
+  - {target: 0x58A1DD, status: hypothesis, text: "| `&true;` / `&false;` | 2 / 1 | `0x58A1DD` / `0x58A1CF` |"}
+  - {target: 0xFB0, status: hypothesis, text: "| ラベル文字列は XML `<text>` 由来か EXE 由来か | **EXE 由来**。EXE が `SetString(tile, 0xFB0=user2, label)` で書き、XML `<text>` は `<copy src=\"parent()\" trait=\"user2\"/>` で参照するだけ | [確定(命令)+XML] |"}
+  - {target: 0xB38F90, status: hypothesis, text: "| ラベル文字列の id と配置元 | 文字列 = EXE の GameSetting 表示値（例 `sEyes=0xB38F90`）。配置 = XML `<text>`（行 rect の子、offset (0,0)、font 3） | [確定(命令)+XML] |"}
+  - {target: 0xFD1, status: hypothesis, text: "| 整列 trait の id・値域・既定 | id **`0xFD1`**、値域 **{left=1, center=2, right=4}**、既定 **0**（ラベルは無指定） | [確定(命令)] |"}
+  - {target: 0xBBA, status: hypothesis, text: "- **U-3**: `docs/chargen_ui_spec.md:103` の「label は `Tile::name`（`0xBBA`）」と、XML/EXE の `user2`(`0xFB0`) の関係。両者は別用途（`name` = editor id、`user2` = 表示文字列）と推定されるが、spec の記述との整合は未確認。"}
+  - {target: 0xA6AAAC, status: hypothesis, text: "- **U-4**: `&scale;`（値 -1、`0xA6AAAC`）の用途と、ラベル矩形の scale への関与。port 側の `layoutScale()`（`docs/chargen_ui_spec.md:378`）との対応は未確認。"}
+  - {target: 0xA6A48C, status: hypothesis, text: "- データ/文字列: `0xA6A48C`(\"justify\")→`0xFD1`, `0xA6A4B0`(\"font\")→`0xFD3`, `0xA6A2CC`(\"wrapwidth\")→`0xFD4`, `0xA6A3D8`(\"string\")→`0xFDE`, `0xA6AAC8`(\"&left;\")=1, `0xA6AABC`(\"&center;\")=2, `0xA6AAB4`(\"&right;\")=4。"}
+  - {target: 0x3928, status: hypothesis, text: "- 補足: `D:\\re\\fnt\\*.fnt` は 5 個とも **0 byte**（プレースホルダ）。フォント実体は `C:\\Users\\hiroki.kogarumai\\Oblivion_Android\\tmp\\oblivion_fonts\\*.fnt`（各 **14632 B = 0x3928**、v368 と一致）を使用。"}
+  - {target: 0xFAD, status: hypothesis, text: "- x / y の trait id は **`x = 0xFAD`**（登録 `0x58AFA0`）/ **`y = 0xFAC`**（登録 `0x58AFB1`）。読み出しは `FUN_00588BD0(this,key)`（float getter）。"}
+  - {target: 0x588C54, status: hypothesis, text: "- `0x588C54 push 0xFAD; call 0x588BD0` → 自分の x。"}
+  - {target: 0x588C64, status: hypothesis, text: "- `0x588C64 mov esi,[esi+0x10]` → **祖先リンク**。0 なら自分の x を返す（`0x588CDD`）。"}
+  - {target: 0x18, status: hypothesis, text: "- 親がある間、`[parent+0x18]`（プロパティ木）を key **`0xFA6`(=locus)** でゲートしつつ親の x を **加算**（`0x588CCB fadd [esp+8]`）→ 次の祖先へ（`0x588CD3 mov esi,[esi+0x10]`）。y 版も同型（`0x588D6B fadd [esp+8]`、key `0xFAC`）。"}
+  - {target: 0x10, status: hypothesis, text: "- → **子 tile の x/y は局所（親相対）で保持され、絶対座標は `[obj+0x10]` の祖先連鎖を合算して得る**（offset 伝播）。"}
+  - {target: 00593370, status: hypothesis, text: "- 呼出例 `FUN_00593370`（layout）: `0x593436 mov ecx,edi; 0x59343C call 0x588C50`（edi = tile。直前 `0x5933FD`/`0x59341A` が edi の `0xFCB`=width / `0xFCA`=height を読む）→ **`this` は tile**。"}
+  - {target: 0x5C4000, status: hypothesis, text: "- 座標は builder が書かない: builder 領域 `[0x5C4000,0x5CA000)` に `push 0xFAD`(x)/`0xFCA`(height)/`0xFCB`(width) は **0 件**。座標は XML template のみが与える。"}
+  - {target: 0x576745, status: hypothesis, text: "- `0x576745 mov eax,[esp+0x88]`（justify 値）、`0x57669F xor ebx,ebx`〜`0x576751 mov [esp+0x74],ebx`（既定 offset = ebx = **0**）。"}
+  - {target: 0x57674E, status: hypothesis, text: "- `0x57674E cmp eax,4` → 等なら `0x576757 mov ecx,[esp+0x5c]; neg ecx; mov [esp+0x74],ecx`（**right = −幅**）。"}
+  - {target: 0x576763, status: hypothesis, text: "- `0x576763 cmp eax,2` → 等なら `call 0x573D20`（幅測定）→ `sar 1; neg` → `mov [esp+0x74],eax`（**center = −幅/2**）。"}
+  - {target: 0x57677D, status: hypothesis, text: "- それ以外（**0, 1, 3, 5, …**）は **`0x57677D` へフォールスルーで offset = 0**。"}
+  - {target: 0x57677D, status: hypothesis, text: "- → **justify 0 = offset 0 = 左寄せ**（= 1 と同じ）。**分岐先は `0x57677D`**（0x576783 `fild [esp+0x74]`）。"}
+  - {target: 0x59243A, status: hypothesis, text: "- `0x59243A push 0xFD3; call 0x588BD0`（font 値, float）→ `0x59246D fsub qword [0xA2F928]`（**= double 1.0**、実測 bytes `00 00 00 00 00 00 F0 3F`）→ `0x592473 call 0x9828C0`（cvttsd2si）→ `edi` → `0x59247A call 0x576A30`（font table）→ **`0x59247F mov ebp,[eax+edi*4]`**。"}
+  - {target: 00576420, status: hypothesis, text: "- **5 フォント配置**（`FUN_00576420`、`[capstone]`）: `[esi+0]=[0xB12E1C]=sFontFile_1`（id=1 push `0x576468`）、`[esi+4]=[0xB12E24]=sFontFile_2`（id=2）、`[esi+8]=[0xB12E2C]=sFontFile_3`（id=3, `0x5764D8`）、`[esi+0xC]=[0xB12E34]=sFontFile_4`（id=4）、`[esi+0x10]=[0xB12E3C]=sFontFile_5`（各 FontEntry ctor `0x5757A0`）。"}
+  - {target: 0xB12E1C, status: hypothesis, text: "| `0xB12E1C` | sFontFile_1 | `Data\\Fonts\\Kingthings_Regular.fnt` |"}
+  - {target: 0xB12E24, status: hypothesis, text: "| `0xB12E24` | sFontFile_2 | `Data\\Fonts\\Kingthings_Shadowed.fnt` |"}
+  - {target: 0xB12E2C, status: hypothesis, text: "| `0xB12E2C` | sFontFile_3 | **`Data\\Fonts\\Tahoma_Bold_Small.fnt`** |"}
+  - {target: 0xB12E34, status: hypothesis, text: "| `0xB12E34` | sFontFile_4 | `Data\\Fonts\\Daedric_Font.fnt` |"}
+  - {target: 0xB12E3C, status: hypothesis, text: "| `0xB12E3C` | sFontFile_5 | `Data\\Fonts\\Handwritten.fnt` |"}
+  - {target: 0x000, status: hypothesis, text: "- ヘッダ `+0x000` size float = **22.0**（em サイズ。テクスチャ名 `Tahoma_Bold_Small_0_Lod_A`）。"}
+  - {target: 00576670, status: hypothesis, text: "- 縦計算での使用（`FUN_00576670`、`[capstone]`）: `0x576799 fld [edi+0x2C]`（fontObj+0x2C）／`0x57679C mov edx,[edi+0x38]`（glyph バッファ）／**`0x57679F fsub dword [edx]`（− `[glyphbase+0]` = −size(22.0)）**。→ `[font_table+0]`（glyph バッファ +0）= size float が行高計算に参加。"}
+  - {target: 0x38, status: hypothesis, text: "- **glyph メトリクスの出所 = `[fontObj+0x38]`**（glyph レコード表の基点）。EXE のアドレシングは `[fontObj+0x38] + code*56 + 0x128`（v368 §2.1 の 3 サイト `0x576CDF`/`0x576961`/`0x575A91` と同一、既存 V-368-1）。"}
+  - {target: 0x158, status: hypothesis, text: "- ファイル実測: レコードは file offset **`0x158`(344) から 56 B × 255**（`0x158..0x3920`）。レコード1個 = `<14f>`: `f[0]`=bearing, `f[1]`=?, `f[2]`=0, `f[3..10]`=UV4隅（`u0=f3=f7, v0=f4=f6, u1=f5=f9, v1=f8=f10`）, **`f[11]`=幅px=advance**, `f[12]`=高px, `f[13]`=0。"}
+  - {target: 0xA62800, status: hypothesis, text: "- ラベル文字列の出所（`[capstone]`+`[rdata]`）: chargen のラベル文字列テーブルは `.rdata` `0xA62800..0xA64000`（GMST の `sXxx` + 表示値の対）。例: `sCheekbonesshallow`(0xA62CB0)+`Cheekbones shallow/pronounced`(0xA62CC0)、`sComplexion`(0xA62998)+`Complexion`(0xA629A4)、`sHairColor`(0xA638D0)+`Hair Color`(0xA638D8)、`sStyle`(0xA629E8)+`Style`(0xA629F0)、`sEyes`(0xA62984)。"}
+  - {target: 0xBBA, status: hypothesis, text: "#### C. 0xBBA vs user2（gap 3）"}
+  - {target: 0058A1C0, status: hypothesis, text: "trait 名↔id 表（`FUN_0058A1C0`、`[capstone]`。`push id; push nameptr; mov ecx,esi; call 0x58A0A0` を全走査、**203 件**検出）:"}
+  - {target: 0x0BBA, status: hypothesis, text: "| **`name`** | 0x0BBA (3002) | `0x58A90D` | `0xA6A5D0` → `\"name\"` |"}
+  - {target: 0x0FB0, status: hypothesis, text: "| **`user2`** | 0x0FB0 (4016) | `0x58ACA3` | `0xA6A3B0` → `\"user2\"` |"}
+  - {target: 0x0FAD, status: hypothesis, text: "| `x` | 0x0FAD (4013) | `0x58AFA0` | `\"x\"` |"}
+  - {target: 0x0FAC, status: hypothesis, text: "| `y` | 0x0FAC (4012) | `0x58AFB1` | `\"y\"` |"}
+  - {target: 0xFB0, status: hypothesis, text: "- `0xFB0` = `0xFAE + 2`（`userN = 0xFAE + N`、既存 s56 と一致）。"}
+  - {target: 0xBBA, status: hypothesis, text: "- `name`(0xBBA): `FUN_0058A020`（SetName）が **`this+8`** に文字列を書く（`0x58A047 add ecx,8` → `0x58A053 call 0x4028D0`）。tile の editor id。"}
+  - {target: 0xFB0, status: hypothesis, text: "- `user2`(0xFB0): `FUN_0058CED0`（SetString(id, value)）が `FUN_0058B220(id)`（プロパティ木探索）→ `FUN_0058CA50`（文字列書き込み）で別ストレージに書く。"}
+  - {target: 005C4630, status: hypothesis, text: "- **builder が書くのは user2 のみ**: toggle `FUN_005C4630` = `0x5C4720 push ebp(label); 0x5C4721 push 0xFB0; 0x5C4728 call 0x58CED0`（SetString(tile, user2, label)）。slider `FUN_005C93F0` = `0x5C94EE push 0xFB0`。button `FUN_005C4480` = `0x5C4586 push 0xFB0`。**`push 0xBBA` は EXE 全域で 1 件（= 登録 site のみ）**、builder 領域 0 件。"}
+  - {target: 0xBBA, status: hypothesis, text: "- XML のラベル `<text>` は `<string><copy src=\"parent()\" trait=\"user2\"/></string>`（L465 等）で **user2 を読む**。`name`(0xBBA) 側は `<template name>`/`<rect name>` の属性として XML interpreter が `FUN_0058A020` 経由で設定（name→slot 表 `0x5C3110` の callers 31 が使用）。"}
+  - {target: 0x58A020, status: hypothesis, text: "- → `docs/chargen_ui_spec.md:103` の「label は SetName(`0x58A020`) → `Tile::name`(trait `0xBBA`)、`user2` ではない」は**誤り**（実行証跡と矛盾）。"}
+  - {target: 00588C50, status: hypothesis, text: "| 兄弟 tile の x/y は相対か絶対か | **相対（親相対）**。XML の子 x/y は `parent()` 参照式、行 rect y=`listindex*93`。EXE は局所値を保持し、絶対座標 getter（`FUN_00588C50`/`FUN_00588CF0`）が `[obj+0x10]` 祖先連鎖を合算。builder は座標を書かない | [確定(XML)+部分確定(命令)] |"}
+  - {target: 0x10, status: hypothesis, text: "| addChild 時の offset 伝播 | 子 tile は祖先リンク `[obj+0x10]` を持ち、x/y(`0xFAD`/`0xFAC`) は親原点基準。絶対 = 祖先の和（`0x588CCB`/`0x588D6B fadd`） | [部分確定(命令)] |"}
+  - {target: 0x57677D, status: hypothesis, text: "| justify 0 の意味 | **offset 0 = 左寄せ**（1 と同じ）。分岐先 `0x57677D`。0 と 1 の区別なし（4=right のみ negate、2=center のみ −幅/2） | [確定(命令)] |"}
+  - {target: 0x38, status: hypothesis, text: "| font3 実寸 | **22.0**（`Tahoma_Bold_Small.fnt` の em size float）。行高計算は `[fontObj+0x38]+0` の size を使用 | [確定(命令)+確定(fnt)] |"}
+  - {target: 0x38, status: hypothesis, text: "| font3 の glyph メトリクス出所 | `[fontObj+0x38]`（glyph 表基点）+ `code*56 + 0x128`。ファイルは file offset `0x158 + (ASCII−1)*56`、`f[11]`=advance、`f[12]`=高 | [確定(fnt)+部分確定(命令)] |"}
+  - {target: 0xBBA, status: hypothesis, text: "| `0xBBA` の登録名 | **`\"name\"`**（id 3002） | [確定(命令)] |"}
+  - {target: 0xFB0, status: hypothesis, text: "| `0xFB0` の登録名 | **`\"user2\"`**（id 4016） | [確定(命令)] |"}
+  - {target: 0xBBA, status: hypothesis, text: "| `0xBBA` と `0xFB0` は同じ矩形/文字位置か | **別レイヤー**（name=editor id=this+8、user2=表示文字列=プロパティ木 node）。ラベル `<text>` は user2 を描画 | [確定(命令)+確定(XML)] |"}
+  - {target: 0xB12E2C, status: hypothesis, text: "- **font index**: `sFontFile_3` を Daedric（`s76_strings.md`）とすると config global `[0xB12E2C]` の実測 `Data\\Fonts\\Tahoma_Bold_Small.fnt` と矛盾。global 実測が正。"}
+  - {target: 0xBBA, status: hypothesis, text: "- **0xBBA vs 0xFB0**: `push 0xBBA`/`push 0xFB0` の即値 site を確認 → 0xBBA の nameptr は `\"name\"`、0xFB0 は `\"user2\"`（別々の文字列）。両者が同一 storage なら登録は 1 つで足りるはず。"}
+  - {target: 00588C50, status: hypothesis, text: "- **絶対/相対**: もし x が絶対なら `FUN_00588C50` が祖先連鎖 `[obj+0x10]` を辿る必要がない。getter が祖先を合算すること自体が相対の証拠。"}
+  - {target: 0x10, status: hypothesis, text: "- **U-5**: `[obj+0x10]` が厳密に「親 tile」か（struct フィールド名）。`[obj+0x18]` をプロパティ木として読む（`FUN_0058B220`）が、`name` も `this+8` に書かれ（v635）、+8 の型（char* か std::string か）が未確定のためレイアウトの完全確定は未。"}
+  - {target: 0x128, status: hypothesis, text: "- **U-7**: glyph レコードの `+0x128`（EXE）と `0x158`（ファイル）の `0x30` 差（v368 V-368-1）。`[fontObj+0x38]` の実ポインタ（buf or buf+0x30）未確認。"}
+  - {target: 0xFA6, status: hypothesis, text: "- **U-8**: `locus`(`0xFA6`) ゲートの意味（親の x をどの条件で加算するか）。`FUN_00588C50` の `fcom`/`jnp` ゲートの正確な意味を未 decode。"}
+  - {target: 0xA2F928, status: hypothesis, text: "- データ/即値: `0xA2F928`=double 1.0, `0xB12E1C..0xB12E3C`（sFontFile_1..5）, `0xA6A5D0`=\"name\", `0xA6A3B0`=\"user2\", `0xA6A220`=\"x\", `0xA6A21C`=\"y\", `.rdata` `0xA62800..0xA64000`（chargen ラベル文字列表）。"}
+  - {target: 0x158, status: hypothesis, text: "- ファイル: `tmp\\oblivion_fonts\\tahoma_bold_small.fnt`（14632 B、records @0x158, stride 56, ASCII−1）。"}
 
 # v662 裁定書 — chargen toggle/slider のラベル文字とラベル矩形（#217 A / R1）
 

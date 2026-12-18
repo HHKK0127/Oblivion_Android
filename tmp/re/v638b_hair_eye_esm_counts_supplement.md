@@ -7,6 +7,76 @@ targets: 0xfb3, 0x51FFD0, 0x1208F, 0x519D20, 0x51ED80, 0x51FE80, 0x5C89D1, 0xa46
 evidence: 確定(命令), 部分確定
 part: b
 created: 2026-11-30
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "対象: `Oblivion.exe`（`D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`、7,898,624 B、image base `0x400000`）と"}
+  - {target: 0x5308E, status: hypothesis, text: "| 0x5308E | 0 | 0 |"}
+  - {target: 0x1208F, status: hypothesis, text: "| 0x1208F | 14 | 1 |"}
+  - {target: 0x1208E, status: hypothesis, text: "| 0x1208E | 15 | 1 |"}
+  - {target: 0x19, status: hypothesis, text: "| 0x19 | 0 | 1 |"}
+  - {target: 0x38010, status: hypothesis, text: "| 0x38010 | 3 | 1 |"}
+  - {target: 0x23FE9, status: hypothesis, text: "| 0x23FE9 (Argonian) | 6 | 1 |"}
+  - {target: 0x224FD, status: hypothesis, text: "| 0x224FD | 18 | 4 |"}
+  - {target: 0x224FC, status: hypothesis, text: "| 0x224FC | 18 | 4 |"}
+  - {target: 0x223C8, status: hypothesis, text: "| 0x223C8 | 22 | 4 |"}
+  - {target: 0x223C7, status: hypothesis, text: "| 0x223C7 | 9 | 1 |"}
+  - {target: 0x191C1, status: hypothesis, text: "| 0x191C1 | 22 | 2 |"}
+  - {target: 0x191C0, status: hypothesis, text: "| 0x191C0 | 10 | 1 |"}
+  - {target: 0x19204, status: hypothesis, text: "| 0x19204 | 22 | 3 |"}
+  - {target: 0xD43, status: hypothesis, text: "| 0xD43 | 20 | 3 |"}
+  - {target: 0x907, status: hypothesis, text: "| 0x907 | 18 | 3 |"}
+  - {target: 0x1208F, status: hypothesis, text: "- HNAM の中身は FormID 連続（例 0x1208F: `0x18A891, 0x690C2, 0x690BB, 0x1DA83, 0x1DA82, 0x690C1, …`）。**全件が `HAIR` レコードに解決**（15 レコード・全 204 エントリ）。"}
+  - {target: 0xB33A98, status: hypothesis, text: "上表のとおり。#199 の「`[0xB33A98]+0x3C` の TESEyes フォーム」は実行時ポインタで、**ESM 側の出所は `RACE.ENAM`**。"}
+  - {target: 0xA639BC, status: hypothesis, text: "- 名前テーブル: `.rdata` VA `0xA639BC`(iHairColor00) … `0xA63AAC`(iHairColor15)（各 16 B で連続）。ファイル offset 6,695,868。"}
+  - {target: 0x00, status: hypothesis, text: "PUSH 0x00??R G B   ; 既定値"}
+  - {target: 0x007E7E7E, status: hypothesis, text: "| 00 | iHairColor00 | 0x007E7E7E | (126,126,126) | Bright Grey |"}
+  - {target: 0x00373739, status: hypothesis, text: "| 01 | iHairColor01 | 0x00373739 | (57,55,55) | Charcoal |"}
+  - {target: 0x001F1F21, status: hypothesis, text: "| 02 | iHairColor02 | 0x001F1F21 | (33,31,31) | Black |"}
+  - {target: 0x0041727A, status: hypothesis, text: "| 03 | iHairColor03 | 0x0041727A | (122,114,65) | Bright Blonde |"}
+  - {target: 0x00476C85, status: hypothesis, text: "| 04 | iHairColor04 | 0x00476C85 | (133,108,71) | Rose Blonde |"}
+  - {target: 0x0036495C, status: hypothesis, text: "| 05 | iHairColor05 | 0x0036495C | (92,73,54) | Light Brown |"}
+  - {target: 0x0033474D, status: hypothesis, text: "| 06 | iHairColor06 | 0x0033474D | (77,71,51) | Cool Brown |"}
+  - {target: 0x002B2F4D, status: hypothesis, text: "| 07 | iHairColor07 | 0x002B2F4D | (77,47,43) | Auburn |"}
+  - {target: 0x002D3E66, status: hypothesis, text: "| 08 | iHairColor08 | 0x002D3E66 | (102,62,45) | Copper |"}
+  - {target: 0x00416A81, status: hypothesis, text: "| 09 | iHairColor09 | 0x00416A81 | (129,106,65) | Golden Blonde |"}
+  - {target: 0x000F436A, status: hypothesis, text: "| 10 | iHairColor10 | 0x000F436A | (106,67,15) | Bright Copper |"}
+  - {target: 0x001E1F40, status: hypothesis, text: "| 11 | iHairColor11 | 0x001E1F40 | (64,31,30) | Mahogany |"}
+  - {target: 0x002D2322, status: hypothesis, text: "| 12 | iHairColor12 | 0x002D2322 | (34,35,45) | Blue Black |"}
+  - {target: 0x00222C31, status: hypothesis, text: "| 13 | iHairColor13 | 0x00222C31 | (49,44,34) | Dark Brown |"}
+  - {target: 0x006E6E6E, status: hypothesis, text: "| 14 | iHairColor14 | 0x006E6E6E | (110,110,110) | Grey |"}
+  - {target: 0x0052667C, status: hypothesis, text: "| 15 | iHairColor15 | 0x0052667C | (124,102,82) | Satin Blonde |"}
+  - {target: 0x00, status: hypothesis, text: "- **符号順の裁定**: 生 u32 を `0x00RRGGBB` と読むと「Bright Blonde = (65,114,122)（青緑）」「Satin Blonde = (82,102,124)（青）」となり色名と矛盾する。"}
+  - {target: 0x00BB, status: hypothesis, text: "`0x00BBGGR R`（＝Windows COLORREF 順、下位バイトが R）で読むと上表のとおり全件が色名と整合する → **パック順は `R | G<<8 | B<<16`** `[部分確定]`（色名との整合で。実際の適用時の分解順は未確認）。"}
+  - {target: 005c7ba0, status: hypothesis, text: "- 215 Hair Color の max は `FUN_005c7ba0` の `0x5C89D1: fld dword [0xa468fc]` → `0x5C89DB: push 0xfb3`（＝15.0f、#206 の記載と一致）`[確定(命令)]`。"}
+  - {target: 0051fe80, status: hypothesis, text: "| `FUN_0051fe80` @0x51FE80 | `mov al,[ecx+0x48] / and al,1 / ret` | `[+0x48]` bit0 |"}
+  - {target: 0x51FE90, status: hypothesis, text: "| 隣 @0x51FE90 | `movzx eax,[ecx+0x48] / shr eax,3 / and al,1 / ret` | `[+0x48]` bit3 |"}
+  - {target: 00519d20, status: hypothesis, text: "| `FUN_00519d20` @0x519D20 | `cmp byte [ecx+4],0x23 / jne → or eax,-1`；`movzx eax,[ecx+0x28] / and eax,1 / ret` | **`[form+4]==0x23` のとき `[+0x28]` bit0、それ以外は -1(0xFFFFFFFF)** |"}
+  - {target: 0051ed80, status: hypothesis, text: "| `FUN_0051ed80` @0x51ED80 | `mov al,[ecx+0x30] / and al,1 / ret` | `[+0x30]` bit0 |"}
+  - {target: 0051ffd0, status: hypothesis, text: "### `FUN_0051ffd0(hair, arg)`（hair の適格判定）@0x51FFD0"}
+  - {target: 0xc, status: hypothesis, text: "mov ecx, [esp+0xc]          ; arg  （リスト所有者）"}
+  - {target: 0xe8, status: hypothesis, text: "mov eax,[ecx+0xe8] / add eax,0x8c        ; リスト先頭 = (arg+0xE8) + 0x8C"}
+  - {target: 0x519d20, status: hypothesis, text: "call 0x519d20               ; ecx は arg のまま（ループで不変）→ FUN_00519d20(arg)"}
+  - {target: 0x48, status: hypothesis, text: "sub eax,0 / je  → r==0 → test byte [esi+0x48], 2"}
+  - {target: 0x48, status: hypothesis, text: "→ r==1 → test byte [esi+0x48], 4"}
+  - {target: 00519d20, status: hypothesis, text: "要約: **リスト所属 && `FUN_00519d20(arg)` の 0/1 で `[hair+0x48]` の bit1/bit2 を選び、"}
+  - {target: 00519d20, status: hypothesis, text: "立っていれば除外・下がっていれば適格。`FUN_00519d20(arg)==-1`（`[arg+4]!=0x23`）なら必ず除外。**"}
+  - {target: 005c7ba0, status: hypothesis, text: "### カウントと min/max の書き込み `FUN_005c7ba0`（0x5C7FA0 起点の関数内）"}
+  - {target: 0x5C7F53, status: hypothesis, text: "- **Eyes**: `0x5C7F53 fldz` → `push 0xfb2`（min=0）／`0x5C7FBC add ebp,-1` → `fild` → `push 0xfb3`（max=件数−1）`[確定(命令)]`"}
+  - {target: 0x5C8316, status: hypothesis, text: "- **min=0 と max=count−1 の対**: `0x5C8316 fldz` + `0x5C8383 mov ecx,[esp+0x14] / add ecx,-1 / fild / push 0xfb3`、"}
+  - {target: 0x5C87A8, status: hypothesis, text: "`0x5C87A8` + `0x5C8815 add edx,-1`、`0x5C8968` + `0x5C89D1 fld [0xa468fc]`(=15.0)、`0x5C8E25` + `0x5C8E8E fld1`"}
+  - {target: 0x5C82A5, status: hypothesis, text: "- **カウントループの一例**: `0x5C82A5: test byte [ebp+0x70],1 / je / add dword [esp+0x14],1`（**この行の述語は `[+0x70]` bit0**）"}
+  - {target: 0x5C84CC, status: hypothesis, text: "- **別ループ**: `0x5C84CC call 0x51fe80` → `0x5C84E0 call 0x51ffd0`（`mov ecx,[esp+0x18]; push ecx; mov ecx,ebp`＝"}
+  - {target: 0051ffd0, status: hypothesis, text: "`FUN_0051ffd0(hair, arg)`）→ 1 のとき `0x5C84ED cmp [esp+0x14],0` が 0 なら user6(0xFB4) に hair 名を書き、"}
+  - {target: 0x5C85AD, status: hypothesis, text: "**`0x5C85AD mov [esi+0x870],ebx`（Style index を 0 にリセット）**"}
+  - {target: 0x5C8483, status: hypothesis, text: "- `0x5C8483 mov eax,[edx+0xe8] / add eax,0x8c` で**リストの構造（`(arg+0xE8)+0x8C`）が呼び出し側でも一致** `[確定(命令)]`"}
+  - {target: 00519d20, status: hypothesis, text: "- 条件3 性別ごとの件数を出す根拠: **部分確定** — 述語とカウント式は命令で出た（§4）。ただし **「性別」の入力元が未同定**（`FUN_00519d20(arg)` の arg が race か player か、`[arg+4]==0x23` が何の型判定かが未確定）。"}
+  - {target: 0xFB3, status: hypothesis, text: "- 条件5 Style max の式: **PASS** — `件数 − 1`（`add ecx,-1 / fild / UpdateFloat(0xFB3)`、min は `fldz`＝0）。"}
+  - {target: 0x23, status: hypothesis, text: "1. **`[arg+4] == 0x23` が何の型判定か**（0x23 が RACE の formType か、arg が race か player か）。-1 経路が「リスト所有者が期待型でない＝除外」なら、性別判定の入力元もここで決まる `[不確定]`。"}
+  - {target: 0x48, status: hypothesis, text: "2. **`[hair+0x48]` bit0/1/2/3、`[+0x70]` bit0、`[eye+0x30]` bit0、`[eye+0x1d0]` の意味**（male/female・playable のどれかとみられるが命令だけでは決まらない）`[不確定]`。"}
+  - {target: 0xb38f70, status: hypothesis, text: "3. **どの min/max 対がどの行（Main/Race/Face/Shape/Tone/…）に対応するか**。pane グローバル（`0xb38f70/78/88/90/b8/a8`、`0xb39330`）と行の対応が未マップ `[不確定]`。"}
+  - {target: 0x5F6D16, status: hypothesis, text: "4. **`iHairColor00..15` の値が実際にどこへ使われるか**（`0x5F6D16` 帯の init 以外の読み手）`[不確定]`。"}
+  - {target: 0x51FFD0, status: hypothesis, text: "python tmp/disasm.py 0x51FFD0 0x51ED80   # 述語の逆アセンブル"}
+  - {target: 0x5C7BA0, status: hypothesis, text: "python tmp/scan_traits.py 0x5C7BA0 6000  # min/max(user4/user5) の書き込み列挙"}
 
 # v638 — #210 の hair / eyes リストと hair color パレットの出所裁定
 

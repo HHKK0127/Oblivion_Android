@@ -6,6 +6,32 @@ kind: 確定
 targets: 0x720, 0x501, 0x00023777, 0x000C535F, 0x000C5229, 0x1200, 0x400
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-17
+split: none
+claims:
+  - {target: d19b5ada, status: hypothesis, text: "- [確定(命令)] `origin/master` = `d19b5ada` の CI（失敗ステップ名は jobs API、本文ログは 403 のためローカル再現で代替）:"}
+  - {target: d19b5ada, status: hypothesis, text: "- [確定(命令)] d19b5ada checkout（`/tmp/opencode/wt_d19`）で 2 コマンドを実行:"}
+  - {target: 4eff70d6, status: hypothesis, text: "- 1.1 `tools/host_tests/run_host_tests.sh`: 引数検証ループが `HOST_TESTS_SOURCE_ONLY` の return（旧 461 行付近）より前にあり、source 時に呼出元の `\"$@\"` を検査して exit 2。検証ループを return 後に移動し、`--shared` の直接実行時再ターゲット・source 時の TMPDIR/HOST_LOG_DIR 既定は維持。commit `4eff70d6`（パス: `tools/host_tests/run_host_tests.sh`, `scripts/run_fixture_gates.sh`）。回帰チェック（ダミー位置引数付き source 成功、直接実行 `--bogus` exit 2）を `run_fixture_gates.sh` に追加。"}
+  - {target: 26752e67, status: hypothesis, text: "- 1.2 `scripts/data/known_out_of_corpus.txt`: `bhkCylinderShape` を登録。commit `26752e67`。コメント規則に従い根拠を 1 行（4 行コメント）記載。**検体は実コーパス 0 件（FormID なし）**のため、指示の「検体 FormID」は存在せず、Oblivion.exe 型名テーブル/RTTI `.?AVbhkCylinderShape@@`（`tmp/re/v779_bhk_residuals.md:34,39`）、nif.xml 64 B レイアウト（`tmp/re/v771_bhk_table.md:119,236`）、合成テスト `docs/evidence/236/01_cylinder_synthetic.md` を根拠として記載した。"}
+  - {target: d19b5ada, status: hypothesis, text: "- [確定(命令)] push: `d19b5ada..26752e67` の 8 commit（既存 6 + CI 修正 2）を `git push origin master`。CI on `26752e67`: Android CI run 49987910822 success（NIF block-type coverage / NIF oracle / Native C++ host tests / Build debug APK / New game host smoke / WIP limit すべて success、Default path smoke skipped）、Real-data gates run 49987910832 success（Synthetic fixture gates success）。"}
+  - {target: 3099ed18, status: hypothesis, text: "- [確定(命令)] 追加 push（`3099ed18`, `cf937d1`）: CI on `cf937d1`: Android CI run 49992569570 success（全 6 blocking job success）、Real-data gates run 49992569617 success。"}
+  - {target: 3099ed18, status: hypothesis, text: "- 回帰テストを `rust/crates/bsa-core/tests/parse.rs` に追加、commit `3099ed18`:"}
+  - {target: 0x720, status: hypothesis, text: "- [確定(命令)] Activity 再生成時クラッシュを発見・修正: `wm size 1280x720` で `Renderer::cleanup()` の `retroFilter->cleanup()` と `unique_ptr` reset の `~RetroFilter()` が二重 cleanup し、`RetroFilter::cleanup()+229` で SIGSEGV（Fatal signal 11, tid GLThread, pid 10957）。`cleanup()` を冪等化（destroyFramebuffers 再利用・ハンドル/シェーダポインタの 0/null 化）し `cf937d1`。"}
+  - {target: 0x720, status: hypothesis, text: "- `wm size 1280x720` → 同一 PID 12955 生存、`RetroFilter::cleanup()` 2 回とも `cleanup complete`、`RetroFilter::initialize(1280, 720)` 成功、1280x720 タイトル描画（`docs/evidence/302/resize_1280x720_title.png`）、Fatal signal/ANR なし。reset 後も PID 12955 生存、Physical size 1920x1200 に復帰（`docs/evidence/302/resize_log.txt`）。"}
+  - {target: 0x501, status: hypothesis, text: "- [部分確定] 再生成直後の新規 `createFramebuffers()` で `RetroFilter: GL Error in createFramebuffers: INVALID_VALUE (0x501)` が 1 回記録される（初回起動時は 0、再生成時のみ。描画結果は正常）。発生元の GL コールは未特定（既存 cleanup 由来の可能性）。"}
+  - {target: 0x00023777, status: hypothesis, text: "- ESM raw 実測: CellChild GRUP label `0x00023777`（groupType 6/8）配下は REFR 1977 + ACHR 224 + ACRE 169 = 2370 体、座標範囲 x -223623..203310 / y -182407..172320 で Tamriel 全域。CELL `0x00023777` は flags 0x400, DATA 0x02, XCLC (0,0) の疑似 persistent cell であり特定グリッド用セルではない。→ グリッド別のセルロード状態で出し分けるのではなく world-persistent として常時配置、描画は距離カリングが妥当。"}
+  - {target: 0x000C535F, status: hypothesis, text: "- **2.4 0x000C535F の外れ値** [確定(命令)]（ESM raw 実測）:"}
+  - {target: 0x000C535F, status: hypothesis, text: "- ESM raw: ACHR `0x000C535F` flags 0x0, NAME `NPC_ 0x000C5229`（EDID `BanditHighwayman03` / FULL `Highwayman`）, DATA pos `(59228.746, 29906.080, 1606.834)`, rotation 0。"}
+  - {target: 00188699, status: hypothesis, text: "- 周辺 2500 の Skingrad 橋 REFR: `00188699` SkingradBridgeSup01 z=730.8 (dist 123)、`00188659` SkingradBridgeTorch01 z=1594.8 (188)、`0018866F` SkingradBridgeEdge01 z=1626.8 (320)、`001886C9` SkingradBridgeTop01 z=1530.8 (469)。"}
+  - {target: 9e0c9114, status: hypothesis, text: "- tsumugi #293 note（version 13）に `9e0c9114` が `ReferenceData::worldspaceFormID` 保持（`e55af92b` 同梱）に依存する旨を明記。"}
+  - {target: 4eff70d6, status: hypothesis, text: "- 条件 1.1（引数検証を return 後へ・source caller 全数確認・--bogus exit 2・回帰 1 ケース）: PASS（`4eff70d6`、source 2 箇所、`--bogus` EXIT=2、gate 回帰 PASS）。"}
+  - {target: 26752e67, status: hypothesis, text: "- 条件 1.2（known_out_of_corpus 登録・根拠 1 行）: PASS（`26752e67`。検体 0 件のため FormID なしを明記し RTTI/nif.xml/合成テストを記載）。"}
+  - {target: d19b5ada, status: hypothesis, text: "- 条件 1.3（nif_coverage EXIT=0/stray 0、fixture gates EXIT=0 陰性 4 件、host 緑、--bogus exit 2、d19b5ada checkout で 2 コマンド）: PASS（全 5 項目を実測。d19b5ada は nif EXIT=2 / gates EXIT=1）。"}
+  - {target: 3099ed18, status: hypothesis, text: "- 条件 2.1（Vec 昇順・先頭勝ち・sticky 先頭・フルパス選別の回帰テスト）: PASS（`3099ed18`、rust 2 テスト + 既存 ArchiveListTests sticky/order テスト）。"}
+  - {target: e55af92b, status: hypothesis, text: "- 条件 3（e55af92b 依存の明記・CI 403 手順）: PASS（#293 note 追記）。"}
+  - {target: 0x501, status: hypothesis, text: "- 2.2: 再生成直後の `createFramebuffers` で `INVALID_VALUE (0x501)` が 1 回記録される原因（初回起動では出ない）。実描画は正常。"}
+  - {target: 09414877, status: hypothesis, text: "- 最終 docs commit `09414877` を push（`docs/evidence/302/` と `STATE.md`）。`origin/master` = `09414877`。CI: Real-data gates run 356 success、Android CI run 817 success（全 job green を確認済み）。"}
+  - {target: 4eff70d6, status: hypothesis, text: "- commit `4eff70d6` は tsumugi hook が生成/更新した `docs/todo.md` を同梱しているが、message に対応 ID（#302）が無い（履歴書き換え禁止のため記録のみ）。"}
+  - {target: 0x501, status: hypothesis, text: "- `INVALID_VALUE (0x501)` の発生元調査（既存 cleanup 系の GL 呼び出しの drain 確認）。"}
 
 # 指示書 v1 レポート — CI 復旧と直近修正の副作用確認（2026-12-17）
 

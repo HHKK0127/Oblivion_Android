@@ -7,6 +7,9 @@ targets: 0x1200
 evidence: 部分確定, 未確定
 part: a
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x1200, status: hypothesis, text: "- 実機: `emulator-5554`（1920x1200）。chargen Main を表示（タブ Race/Face/Hair ＋ Eyes/Age/Complexion/Done）。"}
 
 # v708 — 押下マーカー tail のフレーム実測（#234 ③ / t#228 の直前検証）
 

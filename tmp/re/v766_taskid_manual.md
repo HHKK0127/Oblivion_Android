@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 本文参照
 created: 2026-12-08
+split: none
 
 # v766 — task-id 一括書換の手作業リスト（読むだけ・置換しない）
 

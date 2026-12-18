@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x9E27, 0x700A9A, 0x400C00, 0x700F06, 0x400E00, 0x401400, 0x9E27B0, 0x9E4200, 0xa28090, 0x0015, 0x1400, 0x400
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # V165 — read_ptr() セクション定数バグの波及全調査と v140 派生数値の全体再計算
 

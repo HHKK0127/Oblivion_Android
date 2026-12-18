@@ -8,6 +8,7 @@ evidence: 確定
 alias_of: v282
 id_prev: v282
 created: 2026-11-05
+split: none
 
 # v960_crt_init_table_walker.md — 依頼3: CRT 初期化テーブル 0xA2ED04..0xA2F1B0（299 エントリ）の走査側特定（v093-bundle 2026-11-05）
 

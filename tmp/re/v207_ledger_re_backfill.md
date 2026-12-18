@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 本文参照
 created: 2026-10-26
+split: none
 
 # V207: 台帳 session-memory.json への RE 側成果バックフィル（2026-10-26〜10-30 分）
 

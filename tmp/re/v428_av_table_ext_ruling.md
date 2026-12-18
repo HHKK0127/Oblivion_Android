@@ -6,6 +6,13 @@ kind: 裁定
 targets: 0xB0A1A8, 0x4F4610, 0x4F60BC, 0x4FEA26, 0x523358, 0xB0A1F0, 0xB0A2C0
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0xB0A1A8, status: hypothesis, text: "| **skills 区（id12..）の table 順序** | **[確定]（表実読）** | **EXE 表の id 順（`0xB0A1A8` 基点）**: `[12]Armorer/[13]Athletics/[14]Blade/[15]Block/[16]Blunt/[17]HandToHand/[18]HeavyArmor` → **`[19]Alchemy/[20]Alteration/[21]Conjuration/[22]Destruction/[23]Illusion/[24]Mysticism/[25]Restoration`** → **`[26]Acrobatics/[27]LightArmor/[28]Marksman/[29]Mercantile/[30]Security/[31]Sneak/[32]Speechcraft`** — **LightArmor/Marksman/Mercantile は `[27]/[28]/[29]` に所在 [確定]**（v427 の「[19]Alchemy で外部知識と差異」は**表の skill 区が physical(12-18)→magic(19-25)→stealth(26-32) の順**であることが拡張実読で判明し解消） |"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "| **table の使用形式** | **[確定(否定側)]** | 個別 cell（+19/+24/+25/+26/+27）への dword xref＝**0件** → **使用は base（`0xB0A1A8`）+offset の index access のみ**（v427 の `[edi*4+base]` 形と整合・`0x4F4610`/`0x4F60BC`/`0x4FEA26` の3 base refs） |"}
+  - {target: 0xB0A1F0, status: hypothesis, text: "### §2.1 拡張 window 実読（`0xB0A1F0..0xB0A2C0`）"}
+  - {target: 0x1A, status: hypothesis, text: "1. 【低】**table 終端（`[70]Darkness` 以降）の特定** — window を延長して run の終わり（非 string ptr）を確認＋最大 AV id（dispatcher case の上限 `0x1A+` との対応）。"}
+  - {target: 004F45D0, status: hypothesis, text: "2. 【低】V-428-2 引き継ぎ: `FUN_004F45D0`/`FUN_00501A00` 文脈と dispatcher direct caller `0x523358` の opcode identity。"}
 
 # v428 — AV name table の拡張実読と skills 区 id 順の裁定（V-428-1 完遂・派生残点第20弾）
 

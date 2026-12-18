@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x4a78d0, 0x514366, 0x514460, 0x5144a4, 0x4A8D85, 0x5141a0, 0x5142c9, 0x571000, 0x574000, 0x579b60, 0x4A83C0, 0x4A83F0
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v232 — 色/描画残点 第2束（v219 N-1 / N-2）の EXE 実測解明
 

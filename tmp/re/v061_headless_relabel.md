@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x5007d0, 0x500890, 0x503e10, 0x503e90, 0x50d020, 0x0004, 0x0005, 0x001C, 0x001D, 0x0151, 0x0155, 0x0169
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V61 — analyzeHeadless 再解析とギャップ362件の再ラベル検証（実測レポート）
 

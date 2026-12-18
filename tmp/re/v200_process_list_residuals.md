@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x11C, 0x80000000, 0x110, 0x18C, 0x104, 0x18f4, 0x1A0, 0x2F0, 0x108, 0x10C, 0x114, 0x120
 evidence: 確定
 created: 2026-12-18
+split: none
 
 # v200_process_list_residuals.md — V187: process/list 束（KnockedState 値名・+0xE4..F0 元素型）
 

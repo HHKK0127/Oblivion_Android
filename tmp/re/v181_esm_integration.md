@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x0011, 0x001D, 0x001C, 0x00040000, 0x23880D9, 0x789C, 0xB333A0, 0x0000003C, 0x00009F18, 0x0010, 0x0015, 0x0016
 evidence: 本文参照
 created: 2026-10-29
+split: none
 
 # v181_esm_integration.md — 束A: ESM 統合ドキュメント化（Q1–Q6 統合 + Q7/Q8 仕様）
 

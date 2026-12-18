@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x596067, 0xb084f0, 0x565be0, 0x5e9832, 0x46bda0, 0x596020, 0x5e4440, 0x5e9830, 0x646600, 0xFAE, 0xFB1, 0xa6e344
 evidence: 本文参照
 created: 2026-12-13
+split: none
 
 # v881 レーン AH — BOOK DATA フラグ全ビット調査（read-only）
 

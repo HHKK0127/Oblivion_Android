@@ -6,6 +6,39 @@ kind: 裁定
 targets: 0xFDD, 0x58C4DD, 0x58C998, 0x7D2, 0x7D3, 0x7D8, 0xB3B5D4, 0x7D4, 0xFA7, 0xFA8, 0x58A1C0, 0x58C411
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 原作 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B 相当、image base `0x400000`）。"}
+  - {target: 005c4630, status: hypothesis, text: "- **builder 側にも無い**: toggle builder `FUN_005c4630`（`0x5C4630`、`v676_2` 出力）は **tile を 1 個だけ生成**して trait を書く（子 tile を生成する loop 無し）。生成直後は `0x585410`（tile ctor）→ `0x58A020`（SetName）→ trait `0xFA8`(id) にグローバル counter `0xB3B5D4`、`0xFAE`(user0)/`0xFB0`(user2)… を格納するのみ。checkbox を作る命令は無い `[確定(命令)]`。"}
+  - {target: 0058a1c0, status: hypothesis, text: "trait id（trait/entity registry `FUN_0058a1c0`, `0x58A1C0`）:"}
+  - {target: 0xFA7, status: hypothesis, text: "| `alpha` | `0xFA7` | `0x58A951` | `push 0xfa7; push 0xa6a5b4; call 0x58a0a0` |"}
+  - {target: 0xFDD, status: hypothesis, text: "| `mouseover` | `0xFDD` | `0x58ABB5` | `push 0xfdd; push 0xa6a448; call 0x58a0a0` |"}
+  - {target: 0x7D1, status: hypothesis, text: "| `copy` | `0x7D1` | `0x58A764` | `push 0x7d1; push 0xa6a654` |"}
+  - {target: 0x7D2, status: hypothesis, text: "| `add` | `0x7D2` | `0x58A731` | `push 0x7d2; push 0xa6a668` |"}
+  - {target: 0x7D3, status: hypothesis, text: "| `sub` | `0x7D3` | `0x58A8DA` | `push 0x7d3; push 0xa6a5e8` |"}
+  - {target: 0x7D4, status: hypothesis, text: "| `mul` | `0x7D4` | `0x58A841` | `push 0x7d4; push 0xa6a61c` |"}
+  - {target: 0x7D8, status: hypothesis, text: "| `gt` | `0x7D8` | `0x58A7A8` | `push 0x7d8; push 0xa6a640` |"}
+  - {target: 0x58C411, status: hypothesis, text: "- **演算子評価器** `[capstone]`: dispatcher `0x58C411 lea eax,[ecx−0x7d2]; 0x58C417 cmp eax,0x19; 0x58C41A ja 0x58C813; 0x58C420 jmp dword [eax*4+0x58C998]`。**ジャンプテーブル = `0x58C998`（26 エントリ）**。"}
+  - {target: 0x7d8, status: hypothesis, text: "- `gt`(0x7d8) = idx6 → handler **`0x58C4DD`**: `mov [esp+0x14],2`（既定）→ `fld [ebx]; fld [esp+0x1c]; fcompp; test ah,5; jnp 0x58C500`（条件成立で 2 のまま）→ 不成立で `mov [esp+0x14],1`。"}
+  - {target: 0x7d3, status: hypothesis, text: "- `sub`(0x7d3) = idx1 → handler **`0x58C438`**: `fld [ebx]; fsub [esp+0x1c]; fstp [ebx]`（acc = acc−operand）。"}
+  - {target: 0x7d2, status: hypothesis, text: "- `add`(0x7d2) = idx0 → `0x58C427`（acc = acc+operand）、`mul`(0x7d4) = idx2 → `0x58C449`。"}
+  - {target: 0xFDD, status: hypothesis, text: "- → **`alpha = 255 × _mouseover_any = 255（hover）/ 0（非 hover）`**。`mouseover`(0xFDD) は engine が per-frame に cursor 位置から `SetFloat(tile,0xfdd, 0.0|1.0)`（`call 0x58CEB0`）で設定する（`push 0xfdd` 33 sites、代表 `0x5826F9` は `fld1` で 1.0、多数は `fldz` で 0.0）。`[確定(命令)]`"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "- **XML に `<id>` 指定が無い**（`race_template_toggle_value` は id 無し。report `RE_EXE_REPORT.md:4528` の id 列も空）。tile id は builder と共通のグローバル counter `0xB3B5D4` から parse 時に払い出される（builder の `0xFA8` 格納が同 counter、`0x5C4659/0x5C4664`）。実値は静的には決まらない `[未確定]`（V-676-2）。"}
+  - {target: 0xFB4, status: hypothesis, text: "- **内容 trait = `user6` = `0xFB4`**（`userN = 0xFAE + N`、`race_template_toggle` の `<user6> Value </user6>` L436）。"}
+  - {target: 005c4630, status: hypothesis, text: "- toggle builder `FUN_005c4630`（`0x5C4630`）: `0x5C4659 mov eax,[0xB3B5D4]; add eax,1`（id counter）→ `0x5C46CE..` で `push 0xfa8`(id)／`push 0xfaa`(listindex=`0xFD0`−1.0)／`push 0xfaf`(user1=0)／`push 0xfb0`(user2=label, `call 0x58CED0`)／`push 0xfb1`(user3=−user0)。**子 tile を生成しない**。"}
+  - {target: 005c93f0, status: hypothesis, text: "- slider builder `FUN_005c93f0`（`0x5C93F0`）: counter を **2 回**進め（`0x5C9419 add eax,1` → `0x5C9425 add eax,1`。slider は id を 2 消費）、同様に `0xfa8/0xfaa/0xfaf/0xfb0` を書く。**値テキスト tile を作らない**。"}
+  - {target: 0x58C4DD, status: hypothesis, text: "| 比較演算子 `gt` の戻り値 | **真=2.0 / 偽=1.0**（`0x58C4DD`：既定 2、条件不成立で 1）。`sub 1` で {1,0} に正規化 | [確定(命令)] |"}
+  - {target: 0x58C4DD, status: hypothesis, text: "- **NC-4（比較は 2/1、1/0 ではない）** `[確定(命令)]`: `gt` handler `0x58C4DD` は `mov [esp+0x14],2` を既定にし条件不成立でのみ 1 を書く。もし 1/0 なら `<sub> 1 </sub>` が真で 0 を作り「hover 時に alpha 0」となり、既知の hover ハイライト挙動と矛盾する。2/1 なら真→1。"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "- **V-676-2**: 値テキスト `race_template_toggle_value` の tile id 実値。XML に `<id>` が無く、parse 時 counter（`0xB3B5D4`）依存で静的確定不可。"}
+  - {target: 0x58C998, status: hypothesis, text: "- **V-676-4**: `0x58C998` テーブルの idx5（`0x58C813`）と idx14 以降（trait 0x7e0..0x7eb）の名前対応。`and`(0x7df)=idx13 までは確定だが、0x7e0.. の登録名は本裁定で未列挙。"}
+  - {target: 0x58A1C0, status: hypothesis, text: "| `v676_2.py` | `v676_2_out.txt` | trait registry `0x58A1C0` 線形 dump + toggle/slider builder head |"}
+  - {target: 0xFDD, status: hypothesis, text: "| `v676_4.py` | `v676_4_out.txt` | registry 拡張 dump（`mouseover`=0xFDD 登録 `0x58ABB5` を捕捉） |"}
+  - {target: 0xfdd, status: hypothesis, text: "| `v676_6.py` | `v676_6_out.txt` | `push 0xfdd`/`0xfa7` 生バイト走査＋ windowed context（SetFloat 0.0/1.0） |"}
+  - {target: 0x7d8, status: hypothesis, text: "| `v676_7.py` | `v676_7_out.txt` | 演算子/trait 名テーブル 203 件（`gt`=0x7d8, `sub`=0x7d3, `copy`=0x7d1, `add`=0x7d2, `mul`=0x7d4） |"}
+  - {target: 0x58C998, status: hypothesis, text: "| `v676_11.py` | `v676_11_out.txt` | UI 範囲ポインタ連続列 → テーブル `0x58C998`（26 entries）を同定 |"}
+  - {target: 0x58C411, status: hypothesis, text: "| `v676_12.py` | `v676_12_out.txt` | dispatcher `0x58C411` + handlers（`gt`=`0x58C4DD`, `sub`=`0x58C438`） |"}
+  - {target: 0058a1c0, status: hypothesis, text: "- 主要アドレス: `FUN_0058a1c0`(trait/entity registry, `0x58A1C0`), dispatcher `0x58C411`, table `0x58C998`, `gt` handler `0x58C4DD`, `sub` handler `0x58C438`, `SetFloat` `0x58CEB0`, `SetString` `0x58CED0`, toggle builder `FUN_005c4630`(`0x5C4630`), slider builder `FUN_005c93f0`(`0x5C93F0`), id counter `0xB3B5D4`。"}
+  - {target: 0xFA7, status: hypothesis, text: "- データ: `alpha`→`0xFA7`(`0xA6A5B4`), `mouseover`→`0xFDD`(`0xA6A448`), `gt`→`0x7D8`(`0xA6A640`), `sub`→`0x7D3`(`0xA6A5E8`)。"}
 
 # v676 裁定書 — chargen toggle/slider のトラック・マーカー・checkbox 正典定義（R8 / #227）
 

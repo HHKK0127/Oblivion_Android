@@ -6,6 +6,70 @@ kind: 確定
 targets: 0x0011, 0x001D, 0x110C, 0x1114, 0x1133, 0x254, 0x450E0A, 0x001C, 0x10BF, 0x10DE, 0x1127, 0x0015
 evidence: 確定
 created: 2026-10-28
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "| 中間スクリプト | `%TEMP%\\opencode\\v176_probe1..10.py`（新規。probe2/3/4 は VA/RVA 混同の失敗版。probe7 で VA=0x400000+RVA 補正） |"}
+  - {target: 0x10BF, status: hypothesis, text: "| N2 | SCPT 外 15 種 | **既存キャッシュで 5 種を特定済み**（0x10BF/0x10DE/0x1127/0x1133/0x1114、いずれも QUST 側）。残 10 種は walk 時確定（§2） |"}
+  - {target: 0x18, status: hypothesis, text: "| N3 | CTDT 20B × 0x18 生読み | **超過読みなし・size 判定あり（EXE 実測で確定）**。20B は 20B まま読み、+0x14 は type フラグ、+0x15..17 は init 残骸（§3） |"}
+  - {target: 0x3C, status: hypothesis, text: "| N4 | CTDA 保有レコード種 | **EXE 側で 4 種に限定（実測確定）**: IDLE(TESIdleForm, formType 0x3C) / QUST / INFO / PACK。既知 3 種 + **IDLE 追加**が推定上限（§4） |"}
+  - {target: 0xB0A110, status: hypothesis, text: "| N7 | scriptType 分布 | EXE は scriptType **verbatim 保存のみ・3 値分岐表は無い**（compiler コンテキスト表 0xB0A110 = 3 名称エントリ、quest gate は context==1 固定）。「0/1/256 以外」は記録値扱い（§7） |"}
+  - {target: 0x0011, status: hypothesis, text: "| N9 | tail 4B 0x0011 の一般性 | **「tail 恒 0x0011」は SCPT 専用不変条件であることを算術証明**（全体表 0x0011=4,344 = SCPT tail-incl と一致 → QUST/INFO の 0x0011 は 0 件）。QUST/INFO の検証式は framing 完走 + 先頭/末尾ヒストグラムに置換（§9） |"}
+  - {target: 0x0011, status: hypothesis, text: "## §1 N1: 台帳 Freq 列の定義裁定 — **tail 含む（incl）を GT に採用。差分は 0x0011 / 0x001D の 2 行のみ**"}
+  - {target: 0x0011, status: hypothesis, text: "- `RE_EXE_REPORT.md:10933`（rank6）`0x0011` Freq **2,023** → incl では **4,344**（+2,321 tail）"}
+  - {target: 0x001D, status: hypothesis, text: "- `RE_EXE_REPORT.md:10932`（rank5）`0x001D` Freq **2,321** → incl では **2,393**（+72 prologue-only）"}
+  - {target: 0x0011, status: hypothesis, text: "- 残る 110 行は tail が 0x0011 固定のため**両慣例で同一**（更新不要）。"}
+  - {target: 0x0011, status: hypothesis, text: "> **台帳 Freq 列は tail を含む（incl）慣例を GT とする。** 既存 112 のうち **110 行は不変、2 行（0x0011 → 4,344 / 0x001D → 2,393）のみ更新**する。owner 別内訳（esm_scpt / esm_qust / esm_info / dlc_total）は v164 §3.4 の出力スキーマ側で保持するため、**台帳に 3 列化は不要**（最小変更。列名に慣例を明示する注記 1 行を F1 バッチで追加）。"}
+  - {target: 0x0011, status: hypothesis, text: "| N1-b | `incl` 列 vs 既存 112 | 差分は **ちょうど 2 行**（0x0011=4,344 / 0x001D=2,393）。3 行目が出たら walker 異常 |"}
+  - {target: 0x10BF, status: hypothesis, text: "| `0x10BF` | ModAmountSoldStolen | 10（TG10Boots = QUST ステージ script） | QUST |"}
+  - {target: 0x10DE, status: hypothesis, text: "| `0x10DE` | CloseOblivionGate | 3（MQ13Gate1/2/3 連続 3 本） | QUST |"}
+  - {target: 0x1127, status: hypothesis, text: "| `0x1127` | ResetInterior | 8（record 2407、addTopic 9 本と setStage 4 本の間） | QUST |"}
+  - {target: 0x1133, status: hypothesis, text: "| `0x1133` | SetLevel | 2（AudensAvidiusRef / BaurusRef 行） | QUST（推定、INFO 除外は未証） |"}
+  - {target: 0x1114, status: hypothesis, text: "| `0x1114` | PlayBink | ≥1（`playbink \"OblivionOutro.bik\"`、unanimous vote） | non-SCPT（owner 未特定） |"}
+  - {target: 0x10BF, status: hypothesis, text: "| N2-c | 既知 5 種の再確認 | 0x10BF / 0x10DE / 0x1127 / 0x1133 / 0x1114 が ESM の QUST/INFO 側に在ること（頻度は 10/3/8/2/≥1 で照合） |"}
+  - {target: 0x18, status: hypothesis, text: "## §3 N3: CTDT 20 B と b20 の 0x18 生読みの整合 — **超過読みなし・size 判定あり（EXE 実測で確定）**"}
+  - {target: 00450C20, status: hypothesis, text: "読込ヘルパ `FUN_00450C20`（GetChunkData、`docs/Oblivion_decompiled.c:61751` + capstone `0x450C20`）の分岐を asm で確定:"}
+  - {target: 0x254, status: hypothesis, text: "cmp dword [esi+0x254], 0            ; payload size == 0 ?"}
+  - {target: 0x30, status: hypothesis, text: "mov edi, [esp+0x30]                 ; edi = maxSize (param_3 = 0x18)"}
+  - {target: 0x450E0A, status: hypothesis, text: "test edi, edi / je 0x450E0A         ; maxSize==0 → 全読み"}
+  - {target: 0x254, status: hypothesis, text: "cmp dword [esi+0x254], edi / jbe 0x450E0A   ; size <= maxSize → 全読み"}
+  - {target: 0x450E0A, status: hypothesis, text: "; --- 全読みパス 0x450E0A: ---"}
+  - {target: 0x254, status: hypothesis, text: "mov ecx, [esi+0x254]                ; ReadFile/memcpy 長 = size のまま"}
+  - {target: 0056A7B0, status: hypothesis, text: "ロードハンドラ `FUN_0056A7B0`（`decompiled:270214`）: tag 判定（\"CTDA\"=0x41445443 / \"CTDT\"=0x54445443）→ `malloc(0x18)`（`FUN_00401f00`）→ **`FUN_0056AE00` で 0x18 ゼロ + 既定条件（+8=0x4C=GetDisposition X）初期化** → `FUN_0056A970` → `FUN_00450C20(record, dest, 0x18)` → `*(byte*)(dest+0x14) = (tag==\"CTDT\")`（`decompiled:270350`、type フラグ上書きは +0x14 下位バイトのみ）→ リスト挿入。"}
+  - {target: 0x18, status: hypothesis, text: "| 読み込み | 20 ≤ 0x18 → **全読みパス**: `dest[+0x00..+0x13]` = ファイル 20 B、**バッファ超過なし** |"}
+  - {target: 0x14, status: hypothesis, text: "| `dest[+0x14]` | type フラグ = **1（CTDT）**（ファイル由来でない） |"}
+  - {target: 0x15, status: hypothesis, text: "| `dest[+0x15..+0x17]` | **初期化残骸 = 0**（FUN_0056AE00 のゼロ埋め。ファイル由来でない） |"}
+  - {target: 0056AD60, status: hypothesis, text: "| 保存（round-trip） | `FUN_0056AD60` は **tag 固定 \"CTDA\" + 0x18 verbatim**（caller 1 件、probe9）。→ **20 B CTDT をロード→保存すると 24 B CTDA に変わる**非対称。vanilla は condition を再保存しないため ESM には現れないが、移植側は「CTDT は 20 B のまま保持し、保存時も CTDT+20 B を対称に書く」か「EXE 同様に潰す」かを明示すること |"}
+  - {target: 0x18, status: hypothesis, text: "`payload[8:10]`（i = u16）は 20 B の中身（+8..+9）なので **CTDT でも安全に読める**（超過読みは発生しない）。CTDT の `i` は別集計せよ（v164 C6 の指示を維持）。**b20 §6-3 の「0x18 生読みとの整合は未確認」は本裁定で解消。**"}
+  - {target: 00520970, status: hypothesis, text: "| 1 | `FUN_00520970` @0x520CAB 呼出 | `…dleForm@@` = **TESIdleForm** | ctor `mov byte [esi+4], 0x3C`（=60） | **IDLE** |"}
+  - {target: 0052A570, status: hypothesis, text: "| 2 | `FUN_0052A570` @0x52A84F 呼出 | `…uest@@` = **Quest** | （QUST = formType 59、v141 §4.2 の表） | **QUST** |"}
+  - {target: 00530FB0, status: hypothesis, text: "| 3 | `FUN_00530FB0` @0x53115E 呼出 | `…opicInfo@@` = **DialogInfo** | （INFO = 58） | **INFO** |"}
+  - {target: 00566530, status: hypothesis, text: "| 4 | `FUN_00566530` @0x566767 呼出 | `…ackage@@` = **Pack** | （PACK） | **PACK** |"}
+  - {target: 0x110C, status: hypothesis, text: "n_scda = レコードの全 SCDA ブロック中 0x110C の出現数（block 単位 walk、v164 §2.2）"}
+  - {target: 0x10, status: hypothesis, text: "| scriptType の格納 | SCHR(+0x10) → `Script+0x28` へ **20 B 直書き verbatim**（v141 §4.2 の 3 経路。変換なし） |"}
+  - {target: 004FBF00, status: hypothesis, text: "| scriptType の読取り経路（分岐） | in-game compile 入口 `FUN_004FBF00` の呼出し = **2 件のみ**（0x586EAB / 0x586FB6、いずれも FUN_00586000 内）。両サイトとも param_3（compile context）= **`push 1` 固定** → `if (param_3 == 1) DAT_00b361ac = 1`（quest モードフラグ）。**context は scriptType から導出されず固定** |"}
+  - {target: 0xB0A110, status: hypothesis, text: "| compiler コンテキスト表 | `PTR_s_DefaultCompiler @ 0xB0A110` = **3 名称エントリ**: `[0] \"DefaultCompiler\"` / `[1] \"SysWindowCompileAndRun\"` / `[2] \"DialogueCompileAndRun\"`（参照 1 箇所 = 0x50038F、`FUN_00500280` 内 `(&PTR_s_DefaultCompiler_00b0a110)[local_5c]`）。scriptType 256 をそのままインデックスすると表外 = **scriptType がコンテキストに転用されることはない** |"}
+  - {target: 0x001C, status: hypothesis, text: "| 11 | `tmp/re/s57_script_vm.md:273` | 65,628（incl、0x001C 固定 4B 完走） | 注記追加 |"}
+  - {target: 0x001D, status: hypothesis, text: "| 16 | `docs/RE_EXE_REPORT.md` §67.6 `:10932/:10933` | 0x001D=2,321 / 0x0011=2,023（excl） | **incl GT への更新 2 行**（N1 裁定） |"}
+  - {target: 0x0011, status: hypothesis, text: "2. **更新**: #16 の 2 行（0x0011 → 4,344 / 0x001D → 2,393、incl 採用時）。"}
+  - {target: 0x0011, status: hypothesis, text: "## §9 N9: 「tail は必ず 4 B 0x0011」の QUST/INFO/DLC への検証式 — **SCPT 専用不変条件であることを算術証明。QUST/INFO は framing 完走で検証**"}
+  - {target: 0x0011, status: hypothesis, text: "- plan.md L512–523 の**全体頻度表（9,646 ブロック / 86,916 命令、SCPT は incl 慣例）**で `0x0011` = **4,344**。"}
+  - {target: 0x0011, status: hypothesis, text: "- SCPT の incl 0x0011 = 表 2,023 + tail 2,321 = **4,344**（v164 §3-2）。"}
+  - {target: 0x0011, status: hypothesis, text: "- → **QUST（10,326 命令）+ INFO（10,962 命令）の 0x0011 出現は 0 件**（差がゼロ）。"}
+  - {target: 0x001D, status: hypothesis, text: "- さらに plan.md L541: QUST/INFO ブロックは先頭が 0x001D でない（QUST 先頭 = 0x001C 671 / 0x0015 365 / 0x1037 155 / 0x1039 130 / 0x1058 68…、INFO 先頭 = 0x0015 3,427 / 0x1039 1,255 / 0x001C 516 / 0x1053 129 / 0x0016 46…）。**result script は begin/end ラッパを持たない裸の命令列**であり、tail STOP も持たない。ブロック境界は **SCDA サブレコード長**そのもの（plan.md L503: 全 9,646 ブロック zero misalignment = Σ命令長が全ブロックでサブレコードサイズに一致済み）。"}
+  - {target: 0x0011, status: hypothesis, text: "> **「末尾 4 B = 0x0011」は SCPT ブロック（+DLC SCPT は要検証）専用の不変条件。QUST/INFO ブロックには tail が存在しない。**"}
+  - {target: 0x001C, status: hypothesis, text: "| QUST/INFO | **tail 条件なし**。代替: (a) framing 完走 Σ(4+arglen) == subrecord size（0x001C のみ固定 4B 例外）、(b) **ブロック内 0x0011 出現 = 0**（§9.1 の算術を walk で再確認）、(c) 先頭命令ヒストグラム = plan.md L541 の上位5種と一致、(d) 末尾命令ヒストグラムは新規計測値（0x0011 混入 0 を確認） | 9,646/9,646 zero misalignment の再現 |"}
+  - {target: 0x110C, status: hypothesis, text: "### 9.4 0x110C 頻度への影響（T6 の再確認）"}
+  - {target: 0x0011, status: hypothesis, text: "tail 慣例の差（excl/incl）が及ぶのは **SCPT の tail（0x0011 固定 4 B）のみ**。0x110C は arglen 0 の 4 B 命令だが **tail は 0x0011 固定なので tail 位置に 0x110C は来得ない** → T6「0x110C は両慣例で同一値（=22）」は QUST/INFO でも vacuous に成立（QUST/INFO に tail 概念自体がないため）。"}
+  - {target: 0x1133, status: hypothesis, text: "| V176-e | `0x1133 SetLevel` / `0x1114 PlayBink` の owner（QUST or INFO）が既存記述から一意に決まらない（2.1）— walk 時確定 | 低 |"}
+  - {target: 0x0016, status: hypothesis, text: "| V176-f | 台帳 §67.9 の理由未特定 15 opid と「SCPT 外 15 種」の集合交差が未照合（別空間の 15 件だが、0x0016/0x001E 等が重なり得る）。P3 の台帳 join 副産物で確認可 | 低 |"}
+  - {target: 0x504050, status: hypothesis, text: "| 1 | `probe_harness.py selftest` | 着手時 **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560） |"}
+  - {target: 0x450C20, status: hypothesis, text: "| 3 | N3 根拠 | capstone `0x450C20` size 分岐（`cmp [esi+0x254],edi / jbe 0x450E0A` + 超過パス `mov byte[edi+ebp-1],0`）+ decompiled L61788–61857 の **2 系統一致**。full-read パス 0x450E0A で読み長 = `[esi+0x254]` を実測 |"}
+  - {target: 0056A7B0, status: hypothesis, text: "| 4 | N4 根拠 | E8 raw 走査で FUN_0056A7B0 = **4 calls**（0x520CAB/0x52A84F/0x53115E/0x566767）、vtable slot7（delta 28）4 件、RTTI 名 TESIdleForm/Quest/DialogInfo/Pack、formType 0x3C 実測 |"}
+  - {target: 0xB0A110, status: hypothesis, text: "| 5 | N7 根拠 | `PTR_s_DefaultCompiler @ 0xB0A110` = 3 エントリ（\"DefaultCompiler\"/\"SysWindowCompileAndRun\"/\"DialogueCompileAndRun\"）、参照 1 箇所（0x50038F）、compile 入口 2 site とも `push 1` 固定を capstone で実測 |"}
+  - {target: 0x0011, status: hypothesis, text: "| 6 | N9 根拠 | plan.md L521 全体表 0x0011=4,344 と SCPT incl 4,344 の一致（QUST/INFO=0 件の算術証明）+ L541 先頭命令分布 |"}
+  - {target: 0x10BF, status: hypothesis, text: "| 8 | N2 根拠 | v176_probe1.py: plan.md 内 141 表外 opcode 抽出（0x10BF/0x10DE/0x1127/0x1133/0x1114/0x10FA/0x111B 等）→ L813–823 の出現文脈と突合し 5 種に絞込み |"}
+  - {target: 0x400000, status: hypothesis, text: "| 9 | 失敗記録 | v176_probe1.py 初版（括弧位置誤り）/ probe2–5（VA/RVA 混同: RTTI 探索不能）→ probe7 で VA=0x400000+RVA に補正、probe9 で E8 target を RVA 空間比較に補正。**誤りは補正済みで、本稿の数値はすべて補正版の実測** |"}
+  - {target: 0x0011, status: hypothesis, text: "> **N1 は「incl GT・2 行更新」、N3 は「超過読みなし（size 判定あり）」、N4 は「EXE 上は IDLE/QUST/INFO/PACK の 4 種限定」、N7 は「scriptType は verbatim 保存のみ・3 値分岐表なし」、N9 は「tail 0x0011 は SCPT 専用」と**既存キャッシュ + EXE 実測で**裁定し**、N2 は 15 種中 5 種を既存記述で特定、N6 は差分判定式を仕様化、N8 は 12 ファイル 16 箇所の反映先を F1 バッチ入力として列挙、N5 は P5 維持——v164 の P0–P5 walker は **owner 分岐（tail 規則・CTDA owner 4 種・scriptType 測定）を加味した 1 pass** で実行すればよい。"}
 
 # V176: ESM 解禁時仕様の残点確定 N1–N9（v164 §7 の精緻化・分析専任）
 

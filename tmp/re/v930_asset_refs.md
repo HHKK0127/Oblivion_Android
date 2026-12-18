@@ -6,6 +6,67 @@ kind: 確定
 targets: 0x703, 0x707, 0x000223C7, 0x00023FE9, 0x00000907, 0x00013640, 0x0005308E, 0x40000000, 0x0000129C, 0x00002B0A, 0x00002C24, 0x00009275
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x000223C7, status: hypothesis, text: "4. Khajiit `0x000223C7` / Argonian `0x00023FE9` の 19 部品と全 15 RACE の合計について MODL / ICON を個別一覧化する。"}
+  - {target: 0x0, status: hypothesis, text: "- RACE 15 件は無圧縮（flags `0x0`）、NPC_ 2482 件は全件圧縮（flags bit `0x40000`、先頭 u32 非圧縮長＋zlib）。展開長不一致・サブレコード切り出し異常は 0 件。 [確定(命令)]"}
+  - {target: 0x67, status: hypothesis, text: "- 17 BSA すべてをヘッダ＋フォルダブロック＋ファイル名表で走査。全アーカイブ version `0x67`、エントリ総数 147,629、ヘッダの folder/file 数と一致。既存 `/tmp/opencode/v923/bsa_files.tsv` の 147,629 件とキー集合・サイズ・圧縮フラグが全一致（`keys equal True values equal True`）。 [確定(命令)]"}
+  - {target: 0x14, status: hypothesis, text: "6. `MODL`/`ICON` の生文字列は NUL 終端を除いた ASCII。CSV の `body_off_hex` は展開後レコード body 先頭からの相対オフセット（RACE は無圧縮なので実ファイル位置 = `rec_off + 0x14 + body_off`、NPC_ は圧縮レコードのため展開後 body 内オフセット）。"}
+  - {target: 0x67, status: hypothesis, text: "DLCBattlehornCastle.bsa                 0x67   0x703   15      388     0"}
+  - {target: 0x67, status: hypothesis, text: "DLCFrostcrag.bsa                         0x67   0x707   4       49      0"}
+  - {target: 0x67, status: hypothesis, text: "DLCHorseArmor.bsa                        0x67   0x703   4       46      0"}
+  - {target: 0x67, status: hypothesis, text: "DLCOrrery.bsa                            0x67   0x707   4       90      0"}
+  - {target: 0x67, status: hypothesis, text: "DLCShiveringIsles - Meshes.bsa           0x67   0x703   138     3017    2483"}
+  - {target: 0x67, status: hypothesis, text: "DLCShiveringIsles - Sounds.bsa           0x67   0x703   116     499     0"}
+  - {target: 0x67, status: hypothesis, text: "DLCShiveringIsles - Textures.bsa         0x67   0x703   178     1869    23"}
+  - {target: 0x67, status: hypothesis, text: "DLCShiveringIsles - Voices.bsa           0x67   0x703   15      19089   0"}
+  - {target: 0x67, status: hypothesis, text: "DLCThievesDen.bsa                        0x67   0x703   7       65      0"}
+  - {target: 0x67, status: hypothesis, text: "DLCVileLair.bsa                          0x67   0x707   8       57      0"}
+  - {target: 0x67, status: hypothesis, text: "Knights.bsa                              0x67   0x703   66      4810    0"}
+  - {target: 0x67, status: hypothesis, text: "Oblivion - Meshes.bsa                    0x67   0x787   524     20182   2617"}
+  - {target: 0x67, status: hypothesis, text: "Oblivion - Misc.bsa                      0x67   0x703   10      115     0"}
+  - {target: 0x67, status: hypothesis, text: "Oblivion - Sounds.bsa                    0x67   0x713   376     1533    0"}
+  - {target: 0x67, status: hypothesis, text: "Oblivion - Textures - Compressed.bsa     0x67   0x707   1090    18040   204"}
+  - {target: 0x67, status: hypothesis, text: "Oblivion - Voices1.bsa                   0x67   0x703   6       33198   0"}
+  - {target: 0x67, status: hypothesis, text: "Oblivion - Voices2.bsa                   0x67   0x703   6       44582   0"}
+  - {target: 0x00013640, status: hypothesis, text: "- ベース BSA 未解決 25 件の内訳（参照元×種別）: RACE 頭部 8（DarkSeducer 3 + GoldenSaint 3 + Sheogorath 2）、RACE 体部 16（DarkSeducer 8 + GoldenSaint 8）、NPC_ その他 1（SESheogorath `0x00013640` の MODL）、装備 0。 [確定(命令)]"}
+  - {target: 0x000223C7, status: hypothesis, text: "#### Khajiit `0x000223C7`（off `0x2297C`、MODL 11 / ICON 17 / 合計 28 サブレコード参照）"}
+  - {target: 0x00023FE9, status: hypothesis, text: "#### Argonian `0x00023FE9`（off `0x20409`、MODL 9 / ICON 15 / 合計 24 サブレコード参照）"}
+  - {target: 00000019, status: hypothesis, text: "VampireRace   00000019  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 00000907, status: hypothesis, text: "Imperial      00000907  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 00000D43, status: hypothesis, text: "Redguard      00000D43  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 0001208E, status: hypothesis, text: "DarkSeducer   0001208E  24    9     15    9          7          0                    8          13    11        0"}
+  - {target: 0001208F, status: hypothesis, text: "GoldenSaint   0001208F  24    9     15    9          7          0                    8          13    11        0"}
+  - {target: 000191C0, status: hypothesis, text: "Orc           000191C0  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 000191C1, status: hypothesis, text: "DarkElf       000191C1  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 00019204, status: hypothesis, text: "HighElf       00019204  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 000223C7, status: hypothesis, text: "Khajiit       000223C7  28    11    17    9          7          2                    10         28    0         0"}
+  - {target: 000223C8, status: hypothesis, text: "WoodElf       000223C8  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 000224FC, status: hypothesis, text: "Breton        000224FC  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 000224FD, status: hypothesis, text: "Nord          000224FD  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 00023FE9, status: hypothesis, text: "Argonian      00023FE9  24    9     15    7          5          2                    10         24    0         0"}
+  - {target: 00038010, status: hypothesis, text: "Dremora       00038010  24    9     15    9          7          0                    8          24    0         0"}
+  - {target: 0005308E, status: hypothesis, text: "Sheogorath    0005308E  24    9     15    9          7          0                    8          22    2         0"}
+  - {target: 0x40000000, status: hypothesis, text: "- `entry_size_raw_hex` は BSA ファイルレコードの生 u32 サイズフィールド（圧縮ビット `0x40000000` を含む）、`entry_size_masked` は `& 0x3FFFFFFF` の格納バイト数、`entry_compressed` はアーカイブ flags と `0x40000000` の XOR 規則（v916/v928 と同一）で判定した値。"}
+  - {target: 0x00000907, status: hypothesis, text: "CTRL_POS 1: RACE Imperial 0x00000907 head MODL"}
+  - {target: 0x0000D39E, status: hypothesis, text: "off=372949095 size_field=0x0000D39E stored=54174 compressed=True usize/body=106495"}
+  - {target: 0x00000907, status: hypothesis, text: "CTRL_POS 2: RACE Imperial 0x00000907 head ICON"}
+  - {target: 0x0000129C, status: hypothesis, text: "off=508844523 size_field=0x0000129C stored=4764 compressed=True usize/body=22000"}
+  - {target: 0x000223C7, status: hypothesis, text: "CTRL_POS 3: RACE Khajiit 0x000223C7 male_body ICON"}
+  - {target: 0x00009275, status: hypothesis, text: "off=809898989 size_field=0x00009275 stored=37493 compressed=True usize/body=43832"}
+  - {target: 0x00023FE9, status: hypothesis, text: "CTRL_POS 4: RACE Argonian 0x00023FE9 body MODL"}
+  - {target: 0x00002C24, status: hypothesis, text: "off=338562882 size_field=0x00002C24 stored=11300 compressed=True usize/body=17823"}
+  - {target: 0x00002B0A, status: hypothesis, text: "off=408180762 size_field=0x00002B0A stored=11018 compressed=True usize/body=34404"}
+  - {target: 0x0005308E, status: hypothesis, text: "CTRL_BASE_ABSENT 1: RACE Sheogorath 0x0005308E head MODL"}
+  - {target: 18650654, status: hypothesis, text: "off=18650654 size_field=0x40004776 stored=18294 compressed=True usize/body=23740"}
+  - {target: 0x00013640, status: hypothesis, text: "CTRL_BASE_ABSENT 2: NPC_ SESheogorath 0x00013640 MODL"}
+  - {target: 0x40002565, status: hypothesis, text: "off=122107009 size_field=0x40002565 stored=9573 compressed=True usize/body=28956"}
+  - {target: 0x0001208E, status: hypothesis, text: "CTRL_BASE_ABSENT 3: RACE DarkSeducer 0x0001208E head ICON"}
+  - {target: 20407608, status: hypothesis, text: "off=20407608 size_field=0x40009690 stored=38544 compressed=True usize/body=174904"}
+  - {target: 0x0001208F, status: hypothesis, text: "CTRL_BASE_ABSENT 4: RACE GoldenSaint 0x0001208F male_body ICON"}
+  - {target: 0x4002B407, status: hypothesis, text: "off=113008605 size_field=0x4002B407 stored=177159 compressed=True usize/body=349664"}
+  - {target: 0x0005308E, status: hypothesis, text: "CTRL_BASE_ABSENT 5: RACE Sheogorath 0x0005308E head ICON"}
+  - {target: 0x40056DC4, status: hypothesis, text: "off=214089585 size_field=0x40056DC4 stored=355780 compressed=True usize/body=1398256"}
 
 # v930 — RACE 15 / NPC_ 2482 の MODL・ICON 参照と BSA 解決（Lane X）
 

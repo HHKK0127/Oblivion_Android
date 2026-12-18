@@ -8,6 +8,7 @@ evidence: 確定
 alias_of: v280
 id_prev: v280
 created: 2026-11-05
+split: none
 
 # v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v093-bundle 2026-11-05）
 

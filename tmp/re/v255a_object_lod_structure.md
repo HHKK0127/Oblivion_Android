@@ -7,6 +7,96 @@ targets: 0x4D16D0, 0x4F1990, 0x00019F2C, 0x431690, 0x46B250, 0x4BD430, 0x4D177A,
 evidence: 確定, 未確定
 part: a
 created: 2026-11-02
+split: none
+claims:
+  - {target: 0x4BD430, status: hypothesis, text: "| `0x4BD430` | `DistantLODLoaderTask` コンストラクタ（セル単位のロード要求投入） | `0xA45B58`=`DistantLOD\\%s_%i_%i.lod` site `0x4BD580`; `ret 0x1c`（7引数+this） | [確定] |"}
+  - {target: 0x4BCA90, status: hypothesis, text: "| `0x4BCA90`/`0x4BCAC0` | タスク object ctor（0x30B, vptr `0xA45A68`）。release 版は `0x436FA0(0)`（file=NULL） | site `0x4BCAA5`/`0x4BCB0C` | [確定] |"}
+  - {target: 0x4BCC60, status: hypothesis, text: "| `0x4BCC60` | タスク `Run`（vtable `0xA45A68`+4）: ファイル open → `0x4F1990` 呼出し | `0x4BCC70 mov eax,[esi+0x20]`→`0x431690(path,0,0x800)`; `0x4BCC9D call 0x4f1990` | [確定] |"}
+  - {target: 0x4F1990, status: hypothesis, text: "| `0x4F1990` | .lod ローダディスパッチャ（this=worldspace mgr, bx, by, map, mode, file） | `0x4F19A2 cmp byte [0xb09db0],0` で 2 経路分岐 | [確定] |"}
+  - {target: 0x4D16D0, status: hypothesis, text: "| `0x4D16D0` | **`.lod` ファイル本体パーサ**（ファイル読取りは唯一ここ）| `0x4F19BF call 0x4d16d0`; 読取り順は §2 | [確定] |"}
+  - {target: 0x4F0DA0, status: hypothesis, text: "| `0x4F0DA0` | **`.cmp` ブロック存在クエリ**（NiTMap find） | `0x4F0DBB key=(int16)ebx<<16 or (uint16)ebp`; `0x4BD4D5` が mode==2 時のみ呼出し | [確定] |"}
+  - {target: 0x4F28B0, status: hypothesis, text: "| `0x4F28B0` | **`.cmp` ローダ**（u32 配列→NiTMap +0xC8・末尾 u32→+0xDC・フラグ +0xD8） | `0xA483EC`=`Data\\DistantLOD\\%s.cmp` site `0x4F2904` | [確定] |"}
+  - {target: 0x483D60, status: hypothesis, text: "| `0x483D60` | ロード要求生成側（セルグリッド走査→タスク ctor、0xB35B8C mgr 経由） | `ret 4`; callers `0x444396`/`0x4EB15A`/`0x4EBB1D` | [確定] |"}
+  - {target: 0x4D43F0, status: hypothesis, text: "| `0x4D43F0`/`0x4D8440` | **ESM 内 DistantRefLOD レコード**（subrecord NAME/DATA/XLOD/XSLC）読取 — `.lod` とは無関係 | 4cc 比較 `0x4D84D0` 群; `cmp eax,0x30/0x31`; 実 .lod 921 件に fourcc 0 件（v255_9） | [確定] |"}
+  - {target: 0x407AE0, status: hypothesis, text: "| `0x407AE0` | `DistantLOD : %i g, %i i` デバッグ集計 | site `0x40AF3C` | [確定] |"}
+  - {target: 0x7B2AA0, status: hypothesis, text: "| `0x7B2AA0` | NIF 読込失敗経路 `DISTANT LOD ERROR : could not load DistantLOD nif %s` | site `0x7B37B5` | [確定] |"}
+  - {target: 0x4D171F, status: hypothesis, text: "0x4D171F  call [file.vft+0x18](0,0)      ; BSFile::Seek(0, Begin) — 先頭から読む"}
+  - {target: 0x4D1721, status: hypothesis, text: "0x4D1721  mov al,[file+0x24]             ; open/eof フラグ検査"}
+  - {target: 0x4D1747, status: hypothesis, text: "0x4D1747  call [file+4](file,&dst,4,?,1) ; 4B 読取り = count（Ghidra: uStack_24、ループ上限）"}
+  - {target: 0x4D177A, status: hypothesis, text: "0x4D177A  cmp i, count / jae end         ; for i in 0..count-1"}
+  - {target: 0x4D179B, status: hypothesis, text: "0x4D179B    call ...(4) → formId         ; [iStack_20]"}
+  - {target: 0x4D17BF, status: hypothesis, text: "0x4D17BF    call 0x46B250(formId,0,&0xB02F9C,&0xB03248,0) → 0x9832E6 → form*"}
+  - {target: 0x4D17FC, status: hypothesis, text: "0x4D17FC    cmp byte [form+4],0x1E       ; ★ formType==30 (STAT) 限定"}
+  - {target: 0x4D1800, status: hypothesis, text: "0x4D1800      (モード切替 [esp+0x48] ∈ {1,2,4})"}
+  - {target: 0x4D17EE, status: hypothesis, text: "0x4D17EE    call ...(4) → n              ; インスタンス数（[esp+0x18]、entry+0x30 に保存）"}
+  - {target: 0x4D183A, status: hypothesis, text: "0x4D183A    entry = new 0x34; ctor 0x4CC7C0"}
+  - {target: 0x4D1860, status: hypothesis, text: "0x4D1860      NiTArray resize ×3: [entry+0x10]+3n, [entry+0x00]+3n, [entry+0x20]+n（float数）"}
+  - {target: 0x4D189A, status: hypothesis, text: "0x4D189A      map.insert(form→entry) via 0x452570（格納先 map = タスク引数 &arr、37バケット）"}
+  - {target: 0x4D18B9, status: hypothesis, text: "0x4D18B9      read 12n → [entry+0x14]    ; 配列1（12n バイト）"}
+  - {target: 0x4D18E4, status: hypothesis, text: "0x4D18E4      read 12n → [entry+0x04]    ; 配列2"}
+  - {target: 0x4D190C, status: hypothesis, text: "0x4D190C      read  4n → [entry+0x24]    ; 配列3"}
+  - {target: 0x4D1948, status: hypothesis, text: "0x4D1948    i++ → ループ先頭; 終了時 [file.vft+0](1) = Release"}
+  - {target: 0x00019F2C, status: hypothesis, text: "→ レコード列自体は同一モデルで歩行可能。**ヘッダ count ≤ 実レコード数** の不一致ファイルが存在する（例: `seworld_-11_1.lod` count=1・実 2 レコード〔同一 formId `0x00019F2C` の n=1/n=2〕、末尾残バイトなし = 2 レコード EOF 一致）。"}
+  - {target: 0x000, status: hypothesis, text: "- n レンジ = 1..11（最頻 1:1441、2:858、3:302…）、formId は全て `0x000xxxxx`（プラグイン 0=ESM ローカル）2804/2804 件 [確定・v255_10]"}
+  - {target: 0xA45A98, status: hypothesis, text: "- ファイル名 `seworld_<x>_<y>.lod` の x,y は **-16..21 / -19..22** の整数 = **セル座標**（タスク名 `DistantLODLoaderTask for cell ( %i, %i )` 0xA45A98 と一致）。1 ファイル = 1 セル。"}
+  - {target: 0x00, status: hypothesis, text: "| 0x00 | u32 | FormID（Oblivion.esm 内、プラグイン 0 假定で解決） | `0x4D179B` 読取→`0x46B250`→formType 検査 `[form+4]==0x1E` | [確定] |"}
+  - {target: 0x04, status: hypothesis, text: "| 0x04 | u32 | n = インスタンス数（位置/回転/スレッド同一レコード内の個数） | `0x4D17EE` 読取→3 配列サイズ→`entry+0x30` | [確定] |"}
+  - {target: 0x08, status: hypothesis, text: "| 0x08 | float3 × n | **配列1**（実データで x≈-4e4、y≈±7e4、z≈0..3e3 のワールド座標） | `0x4D18B9` read 12n→`[entry+0x14]` | [確定] |"}
+  - {target: 0x08, status: hypothesis, text: "| 0x08+12n | float3 × n | **配列2**（回転と推定: 0 のみ/±0.785(rad)/-2.357 等、1 件単位で rad 範囲値） | `0x4D18E4` read 12n→`[entry+0x04]` | [確定]読み取り・意味[推定] |"}
+  - {target: 0x08, status: hypothesis, text: "| 0x08+24n | float × n | **配列3**（`0x42C9F0A4`=50.246/`0x42xxxxxx`=75..116 等、正の実数=スケール/半径候補） | `0x4D190C` read 4n→`[entry+0x24]` | [確定]読み取り・意味[推定] |"}
+  - {target: 0x4D8440, status: hypothesis, text: "`0x4D8440`（ESM 側 chunk 読取）と `0x4D45F2..0x4D467D` に `×0.5`→`±0.97 clamped`→`fistp`（int 丸め）の浮動→整数量子化列がある。**これは ESM DistantRefLOD 経路**であり `.lod` ファイル経路（0x4D16D0）はfloat 直读（量子化なし）[確定]。"} # precheck: allow-cn
+  - {target: 0x00019F2C, status: hypothesis, text: "（例 `seworld_-11_1.lod` count=1・実 2 レコードで同一 formId `0x00019F2C`〔n=1〕+〔n=2〕、2 レコードで EOF 厳密一致）。"}
+  - {target: 0x4D177A, status: hypothesis, text: "- **[裁定] 読取り契約**: エンジンは「先頭 u32 個のレコード」だけを読む（`0x4D177A cmp i,count` の命令証拠）。"}
+  - {target: 0x0001B00E, status: hypothesis, text: "- レコード 3202 件・**distinct formId 45** のみ（上位: 0x0001B00E×424, 0x0001B035×388, 0x00019F2C×343, 0x0001AFE, 0x0001AFF8…）"}
+  - {target: 0x4D171F, status: hypothesis, text: "根拠: ローダはファイル内で seek せず seek(0)→count 回 straight read（`0x4D171F/0x4D177A`）[確定]"}
+  - {target: 0xA8D308, status: hypothesis, text: "- `iDistantLODGroupWidth:DistantLOD`（str `0xA8D308`、.text imm32 参照 0 件・.data `0xB2C360` の INI レコード経由）は"}
+  - {target: 0x4BD430, status: hypothesis, text: "**.lod/.cmp パーサのどこからも参照されない**（本解析範囲の関数 0x4BD430/0x4F1990/0x4D16D0/0x4F28B0 に該当命令なし）。"}
+  - {target: 0xB2C35C, status: hypothesis, text: "値 8 が `0xB2C35C=0x00000008` に既定として在る。使われ方（ストリーミング窓のグループ化候補）は **[未確定]**。"}
+  - {target: 0x4F28F8, status: hypothesis, text: "0x4F28F8  call [vft+0xd4]           ; worldspace 名 (char*)"}
+  - {target: 0x4F2909, status: hypothesis, text: "0x4F2909  \"Data\\DistantLOD\\%s.cmp\" → path       ; site 0x4F2904 (str 0xA483EC)"}
+  - {target: 0x4F2919, status: hypothesis, text: "0x4F2919  call 0x431690(path, 0, 0x800)         ; raw open（0x431690→0x430EF0 CreateFile 系・成功時オブジェクト/失敗時 0）"}
+  - {target: 0x4F2943, status: hypothesis, text: "0x4F2943  call [vft+0x18](0,0)                  ; Seek(0, Begin)"}
+  - {target: 0x4F294C, status: hypothesis, text: "0x4F294C  call [vft+0x1c]  → eax = file size"}
+  - {target: 0x4F294E, status: hypothesis, text: "n = size/4 - 1                         ; 0x4F294E shr 2 / 0x4F2951 sub 1"}
+  - {target: 0x4F2954, status: hypothesis, text: "0x4F2954  cmp byte [file+0x24],0 ; ==0 → ループスキップ"}
+  - {target: 0x4F2962, status: hypothesis, text: "loop n 回:                                       ; 0x4F2962..0x4F29A6"}
+  - {target: 0x4F2970, status: hypothesis, text: "0x4F2970  call [vft+0x38](&u32, 4)               ; Read 4B"}
+  - {target: 0x4F2976, status: hypothesis, text: "key = (int16)hi<<16 | (uint16)lo       ; 0x4F2976..0x4F2984（movzx/movsx/shl/or＝ビット同一＝素の u32）"}
+  - {target: 0x4F298E, status: hypothesis, text: "0x4F298E  call 0x4D6760(&map@this+0xC8, key)     ; find"}
+  - {target: 0x4F299C, status: hypothesis, text: "0x4F299C  不在時 call 0x452570(&map, key, 1)     ; insert(key)"}
+  - {target: 0x4F29A8, status: hypothesis, text: "0x4F29A8  mov byte [this+0xD8], 1                ; 「.cmp あり」フラグ"}
+  - {target: 0x4F29BD, status: hypothesis, text: "0x4F29BD  Read 4B → [this+0xDC]                  ; 末尾 u32（seworld.cmp では 7）"}
+  - {target: 0x4F29C9, status: hypothesis, text: "0x4F29C9  call [vft+0](1)                         ; Release"}
+  - {target: 0x4F0DA0, status: hypothesis, text: "（読み手 `0x4F0DA0`: `key=(int16)blockX<<16 | (uint16)blockY` で find・0x4F0DA9-0x4F0DBD）。"}
+  - {target: 0xDC, status: hypothesis, text: "最後の u32 は mgr+0xDC に保存され、`FUN_004EF2D0` が **`[mgr+0xDC] & kind` のビットマスク**として読む（種別有効化ビット）。"}
+  - {target: 0x4F28B0, status: hypothesis, text: "- `.cmp` ローダ `0x4F28B0` の caller = `0x4F326A`（FUN_004F2C10・worldspace 初期化系）→ **セル読込みより前、"}
+  - {target: 0x4F2C10, status: hypothesis, text: "ワールドスペース単位の 1 回読込み** [確定]（`0x4F2C10` の callers: `0x446CB0` 帯・ロード文脈）"}
+  - {target: 0x4BD430, status: hypothesis, text: "- `.lod` ローダ側からの依存: **なし**（0x4BD430/0x4F1990/0x4D16D0 に .cmp key 参照なし）。"}
+  - {target: 0x4BD4C7, status: hypothesis, text: "`0x4BD4C7 cmp [esp+0x154],2 / je skip` → `0x4BD4D5 call 0x4F0DA0(ws, blockX, blockY)`（戻り false でタスク生成中止）"}
+  - {target: 0x483D60, status: hypothesis, text: "及び要求ループ `0x483D60` の `0x48416C..0x484186`（kind==4 かつ .cmp hit で arg6=0 にする分岐）。"}
+  - {target: 0x4EF2D0, status: hypothesis, text: "kind==2 モード（=`0x4EF2D0(mask & 2)` ゲート経由）の要求だけをフィルタする「変更/特別セル集合」の性質。"}
+  - {target: 0xD8, status: hypothesis, text: "実体意味（何で 41 なのか）は **[未確定]**。移植側は「.cmp 不在時は全許可（+0xD8==0 相当）」でエンジン挙動と一致 [確定]。"}
+  - {target: 0x4D17BF, status: hypothesis, text: "- `0x4D17BF call 0x46B250(formId, 0, &0xB02F9C, &0xB03248, 0)` → `0x4D17C8 call 0x9832E6` → form*（プラグイン横断 FormID 解決）。"}
+  - {target: 0x4D1800, status: hypothesis, text: "`0x4D1800 cmp byte ptr [form+4], 0x1E` — **formType 0x1E（30 = static object）以外はその場で打ち切り** [確定]。"}
+  - {target: 0x000, status: hypothesis, text: "→ .lod の FormID は **Oblivion.esm の TESObjectSTAT** を指す（コーパス 45 formId は全て 0x000xxxxx=プラグイン 0）[確定]。"}
+  - {target: 0x4F1AC0, status: hypothesis, text: "LOD 用の差し替え NIF 命名は観測されず、同一 form の通常 NIF を distant 描画に流用する構成 [確定・コード: 0x4F1AC0/0x4D1A90 の form->vft+0xec(Get3D) 系]。"}
+  - {target: 0x4D17CC, status: hypothesis, text: "ただし engine は form 解決失败時 `test edi,edi → 打ち切り`（0x4D17CC）なので、移植側は"} # precheck: allow-cn
+  - {target: 0x4D43F0, status: hypothesis, text: "- NIF 断片説の発生源となった `0x4D43F0/0x4D8440`（XLOD/XSLC/NAME/DATA 列挙）は"}
+  - {target: 0xA3001C, status: hypothesis, text: "※ DistantRefLOD（str `0xA3001C`）は別系統：**CELL に直接置かれた distant 参照 form**（ESM/セーブ由来）。.lod とは別データ。"}
+  - {target: 00483D60, status: hypothesis, text: "- 要求生成側 `FUN_00483D60`（worldspace mgr `0xB35B8C` の vcall、callers `0x444340`/`0x4EB0E0`/`0x4EBAE0`）:"}
+  - {target: 0x20, status: hypothesis, text: "- 走査窓 = `[mgr+0x20]-rad/2 .. +rad` のセルグリッド（`0x44434F shr eax,1`・`rad=[0xB06A2C]` 既定 5）→ **±2 セル程度**＋境界補正 `[B06A90/A98/AA0/AA8]`（既定 25/15/4/4）[確定・座標計算命令]"}
+  - {target: 0xC, status: hypothesis, text: "- 各セルレコード `{byte valid@0, byte pending@1, u16 x@8, u16 y@0xC, ptr@4}`（16B 構造）を走査（`0x483EB3 shl eax,4` stride 16）[確定]"}
+  - {target: 0xDC, status: hypothesis, text: "- kind ∈ {1,2,4} は `[mgr+0xDC]`（**.cmp 末尾マスク**）・`0xB09AE8/0xB09AF0`（有効化フラグ・既定 1）で"}
+  - {target: 0x483F3C, status: hypothesis, text: "変換/抑止される（`0x483F3C..0x484089` の 0x4EF2D0 呼び列）[確定]"}
+  - {target: 0xA3D888, status: hypothesis, text: "- **fFadeDistance:DistantLOD**（str `0xA3D888`・INI レコード `.data:00B06AB4`）: パーサ側参照なし（§2 同様 INI 経由）。"}
+  - {target: 0xB09AE8, status: hypothesis, text: "グラブル `0xB09AE8/0xB09AF0` の対応は video settings 書手側に在る（`FUN_005DF160` 系 0x5DFF36/3D で 1 書込み確認）—"}
+  - {target: 0x787, status: hypothesis, text: "| `Oblivion - Meshes.bsa` | 103 | 0x787 | **9,889** | **55** | `distantlod` |"}
+  - {target: 0x703, status: hypothesis, text: "| `DLCShiveringIsles - Meshes.bsa` | 103 | 0x703 | **921** | **1** | `distantlod` |"}
+  - {target: 0x787, status: hypothesis, text: "- 圧縮状態: `Oblivion - Meshes.bsa` の flags=0x787 は圧縮ビット(0x4)立て、SI 側 0x703 は非圧縮。ただし圧縮は per-file フラグで個別判定される設計であり、本コーパス（展開後素材）は zlib/LZ4 ヘッダなしの生バイト＝無圧縮保存と実証 [確定・ヘッダ実測]。移植側は展開済み/loose 供給なら無圧縮で読める。BSA 直読みを実装する場合は per-file 圧縮ビットの確認が必要 [残点 V-255-5]。"}
+  - {target: 0x4BD59B, status: hypothesis, text: "- 探索順: `assets/distantlod/<ws>_<x>_<y>.lod`（移植バンドル展開想定）→ 欠落時 **サイレント空**（エンジンも open 失敗時タスク中止のみ・クラッシュなし: `0x4BD59B` test）。"}
+  - {target: 0xB2C35C, status: hypothesis, text: "- V-255-1 [低]: `iDistantLODGroupWidth`（既定 8・.data 0xB2C35C）の消費者（ストリーミング窓のグループ化?）未追跡。"}
+  - {target: 0x4D45E2, status: hypothesis, text: "- V-255-2 [低]: fFadeDistance の適用点（shader/fog 側）未追跡。`0x4D45E2..` のフェード計算が ESM 系のみ確認。"}
+  - {target: 0x787, status: hypothesis, text: "- V-255-5 [低]: BSA v103 per-file 圧縮ビット（0x787 flags と .lod レコードの対応）— 展開済み素材では不要だが、BSA 直読み実装時は要確認。"}
 
 # V255 — オブジェクト LOD（.lod / .cmp）構造解析（Oblivion.exe v1.2.0416 Steam）
 

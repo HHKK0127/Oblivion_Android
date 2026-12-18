@@ -6,6 +6,23 @@ kind: 確定
 targets: 0x1200, 0x960, 0x421, 0x2160, 0x4320
 evidence: 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: d46d297f, status: hypothesis, text: "- 基準 commit: **`d46d297f`**（現 HEAD。`git rev-parse HEAD` で確認）。"}
+  - {target: 0x1200, status: hypothesis, text: "1920x1200: sx=1.50000 sy=1.25000 min=1.25000 canvasScale=1.25000"}
+  - {target: 0x960, status: hypothesis, text: "1280x960: sx=1.00000 sy=1.00000 min=1.00000 canvasScale=1.00000"}
+  - {target: 0x421, status: hypothesis, text: "960x421: sx=0.75000 sy=0.43854 min=0.43854 canvasScale=0.43854"}
+  - {target: 0x2160, status: hypothesis, text: "3840x2160: sx=3.00000 sy=2.25000 min=2.25000 canvasScale=2.25000"}
+  - {target: 0x4320, status: hypothesis, text: "7680x4320: sx=6.00000 sy=4.50000 min=4.50000 canvasScale=4.00000"}
+  - {target: 0x0, status: hypothesis, text: "0x0: sx=0.00000 sy=0.00000 min=0.00000 canvasScale=1.00000"}
+  - {target: 0x960, status: hypothesis, text: "* @brief Uniform canvas scale for the 1280x960 reference canvas."}
+  - {target: d46d297f, status: hypothesis, text: "- 2026-12-09 起票（lane `#234⑤`）。基準 `d46d297f`。`app/` 非編集・非ビルド（L1）。"}
+  - {target: 5c4effab, status: hypothesis, text: "- 基準 commit: **`5c4effab`**（`git rev-parse HEAD`。前稿の `d46d297f` から前進、`s` 系の行は不変）。"}
+  - {target: 0x1200, status: hypothesis, text: "1920x1200: sx=1.50000 sy=1.25000 min=1.25000 canvasScale=1.25000 eq=True"}
+  - {target: 0x1200, status: hypothesis, text: "1480x1200: sx=1.15625 sy=1.25000 min=1.15625 canvasScale=1.15625 eq=True"}
+  - {target: 0x960, status: hypothesis, text: "1280x960: sx=1.00000 sy=1.00000 min=1.00000 canvasScale=1.00000 eq=True"}
+  - {target: 0x421, status: hypothesis, text: "960x421: sx=0.75000 sy=0.43854 min=0.43854 canvasScale=0.43854 eq=True"}
+  - {target: 5c4effab, status: hypothesis, text: "- 2026-12-09 追記（lane U / `#234⑤`×`#232` 統合設計）。基準 `5c4effab`。`app/` 非編集・非ビルド（L1）。"}
 
 # v767 — #234⑤ `canvasScale` 実装（report-only, lane #234⑤）
 

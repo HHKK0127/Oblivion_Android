@@ -6,6 +6,7 @@ kind: 記録
 targets: none
 evidence: 本文参照
 created: 2026-12-18
+split: none
 
 # v968 — multiclaim 一覧（§1.1 step 3 / §1.3 入力）
 
@@ -477,7 +478,7 @@ created: 2026-12-18
 | `tmp/re/v951_context_id_and_pixel.md` | v951 | 9 | 1 | YES |
 | `tmp/re/v935_si_bsa_order.md` | v935 | 8 | 7 | YES |
 | `tmp/re/v258b_docs_re_exe_report_draft2.md` | v258b | 8 | 6 | YES |
-| `tmp/re/v284_v061_headless_relabel.md` | v284 | 8 | 6 | YES |
+| `tmp/re/v284_v61_headless_relabel.md` | v284 | 8 | 6 | YES |
 | `tmp/re/v287_v76_data_map_residuals.md` | v287 | 8 | 6 | YES |
 | `tmp/re/v633_pane_slots_attribution_init_clear_ruling.md` | v633 | 8 | 6 | YES |
 | `tmp/re/v651_precheck_all_baseline_ruling.md` | v651 | 8 | 6 | YES |

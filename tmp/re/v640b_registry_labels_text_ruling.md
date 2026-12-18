@@ -7,6 +7,29 @@ targets: 0x5C3110, 0xFDE, 0xB38F38, 0x58A12D, 0xBBA, 0x2710, 0x419a70, 0x419b10,
 evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
 part: b
 created: 2026-11-22
+split: none
+claims:
+  - {target: 0xB38F38, status: hypothesis, text: "- **帯域**: name registry（0xB38F38+i*8）/ RaceSexMenu item ラベル / `_text_` 動的 trait"}
+  - {target: 0xBBA, status: hypothesis, text: "| 3 | label は name(0xBBA) へ SetName。0x5C3110 は pane 名のみ走査 → 誤爆なし | `[確定(命令)]` |"}
+  - {target: 0xFDE, status: hypothesis, text: "| 4 | `_text_` は `_` プレフィックス動的マップ（id≥10000）。`0xFDE+n` ではない | `[部分確定]` |"}
+  - {target: 0xB38F38, status: hypothesis, text: "- name object は `0xB38F38 + i*8`（{+0=display, +4=editorid}）。"}
+  - {target: 0x9F6710, status: hypothesis, text: "- 初期化は **thunk 帯 `0x9F6710 + i*0x20`**。各 thunk:"}
+  - {target: 0xB38F38, status: hypothesis, text: "push <display lit> ; push <editorid lit> ; mov ecx, 0xB38F38+i*8 ; call 0x419a70   ; RegisterName(obj, editorid, display)"}
+  - {target: 0x5CA010, status: hypothesis, text: "- 抽出: builder `0x5CA010..0x5CBC20` を走査し、`call 0x5c4340`（pane）で pane++、`mov <reg>,[0xB38FXX..0xB393XX]` を label として直後の item 生成器（`0x5c4480` button / `0x5c4630` toggle / `0x5c4800` text / `0x5c93f0` slider）に紐付け。"}
+  - {target: 0x5C3110, status: hypothesis, text: "## §3 — label = name の副作用と 0x5C3110 `[確定(命令)]`"}
+  - {target: 0x419b10, status: hypothesis, text: "- item 生成器は `0x419b10`（name object → BSStringT）→ **`0x58A020`(SetName)** で tile の **name(0xBBA)** に書く（button 生成器 `0x5C451D` で実測）。**user2(0xFB0) ではない**。"}
+  - {target: 0x5C3110, status: hypothesis, text: "- **`0x5C3110`（name→pane slot）**: `edi`（引数名）を **21 pane 名グローバル**（`0xB38F70` Main → `0xB38F78` Race → `0xB38F88` Hair → `0xB38F80` Face → `0xB38FE0` Shape → …）と **unrolled `strcmp`（0x98539f）** で順に比較し、一致した pane slot `[esi+0x40+i*4]` を返す。"}
+  - {target: 0x5C3110, status: hypothesis, text: "- → **0x5C3110 は tile 名でなく pane 名グローバルを走査**するため、item 名（SetName）は関与しない。**誤爆なし**。呼び出し元 HandleClick は pane 名を渡す（v634 §16）。"}
+  - {target: 0x5C3110, status: hypothesis, text: "- 重複 idx（Race/Eyes）は**表示文字列の再利用**であり、pane 解決（0x5C3110）には影響しない。ただし同名 tile が 2 つ存在するため、tile 名で引く汎用 API を使う場合は注意（本メニューでは 0x5C3110 はグローバル比較）。"}
+  - {target: 0058a0a0, status: hypothesis, text: "- trait 名→id 変換 `FUN_0058a0a0`（0x58A0A0）:"}
+  - {target: 0xB3B0B4, status: hypothesis, text: "- 先頭 `&` → entity マップ（`0xB3B0B4`）から解決。"}
+  - {target: 0x58A12D, status: hypothesis, text: "- 先頭 `_` → **別パス `0x58A12D`**。"}
+  - {target: 0x40, status: hypothesis, text: "- それ以外 → 文字コードから id を算出（`al-0x40`、>0x20 で -0x20）。"}
+  - {target: 0x58A12D, status: hypothesis, text: "- `0x58A12D` は **動的 trait マップ `0xB13BC4`** に `{name, id}` を挿入（`0x42d800`）。id は呼び出し元から渡る。"}
+  - {target: 0058b040, status: hypothesis, text: "- 動的 id の採番は parser `FUN_0058b040` の `0x58B0B4`: `movzx ebp, word [0xB13BCE]; add ebp, 0x2710`（**counter + 10000**）。"}
+  - {target: 0xFDE, status: hypothesis, text: "- → **`_text_1`/`_text_2` は `0xFDE + n` ではなく、`_` プレフィックス動的マップ（id ≥ 10000）の trait**。`0xFDE`(string) の加算ではない。"}
+  - {target: 0x58CA00, status: hypothesis, text: "- `0x58CA00` は**新旧値が等しければ格納しない**（`fucompp` + `cmp word [esi+0x18],0xfde`）。"}
+  - {target: 0x2c, status: hypothesis, text: "| V-639-3 | `+0x2c`（race_player_grab）の実使用経路 | `[未確定]` |"}
 
 # v640 — registry idx12/13・118 item ラベル表・label=name 副作用・`_text_` 動的マップ
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x400000, 0x7B14BE, 0x7B14C0, 0x40543A, 0x60F2, 0x60F250, 0x60F346, 0x6A6A9B, 0xba9de4, 0x0015, 0x005022d0, 0x00503e10
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # v175_v144_skips.md — V144 スキップ残の最終処理（TODO serial 162 / V162・低）
 

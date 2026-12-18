@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB3B3C8, 0x402DA0, 0x4028d0, 0x9C0450, 0xA24B60, 0xb3b370, 0xb3b3c0, 0xb3b378, 0x9C04B4, 0xa6c048, 0xb3b380, 0xb3b388
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V50: `vampire` 未登録の理由と影響の解明（Oblivion.exe v1.2.0416 / Steam）
 

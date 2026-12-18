@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB36530, 0x41E900, 0xB36548, 0x41e210, 0x450C20, 0x500319, 0xA49DA4, 0x422DE0, 0x4D9B40, 0x4fbdc0, 0x5828EF, 0xB05E00
 evidence: 本文参照
 created: 2026-10-26
+split: none
 
 # V141: b19 §5 quest バイト残点束 5 件の確定（シード local_18[10] / SysWindow+0xbc / ESM 供給源 / ラベル欠落 / 派生クラス）
 

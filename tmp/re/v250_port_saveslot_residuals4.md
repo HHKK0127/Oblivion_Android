@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x982D85, 0xA696DC, 0xBAA5EC, 0x3E9, 0xA6AF14, 0xB0A678, 0xA3AA98, 0xA69688, 0xB13970, 0x5887B8, 0xA3904C, 0xA69768
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v250_port_saveslot_residuals4.md — 移植セーブ経路残点第4束（N-37..N-40 裁定）
 

@@ -6,6 +6,22 @@ kind: 確定
 targets: 0x54feb0, 0x54ff60, 0x550010, 0x5500c0, 0xa64764, 0xa6476c, 0xa64774, 0xa6477c, 0xa64838, 0x40000000, 0x478b1a, 0x54ff20
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x40000000, status: hypothesis, text: "- 抽出 offset/size_field は全文を `v938_headers.json` に保存。SI 側エントリは BSA のサイズフィールドに `0x40000000`（圧縮フラグ）が立つため、表のサイズは生の size_field（実 stored bytes は下位 30 bit）。base 側は生値そのまま。"}
+  - {target: 0054feb0, status: confirmed, text: "- `FUN_0054feb0 @ 0x54feb0`（`.egm`）: 入力パスをコピーし `strrchr(path, '.')` で最後の `.` を切り、`sprintf(\"%s.egm\")`。命令: `0x54ff20 push 0xa64764`（`\"%s.egm\"` @ `0xa64764`）、`0x54ff29 call 0x98208b`（sprintf）、戻り値は生成パスの先頭ポインタ。`docs/Oblivion_decompiled.c:249610-249640`。"}
+  - {target: 0054ff60, status: confirmed, text: "- `FUN_0054ff60 @ 0x54ff60`（`.nif`）: 同型で `0x54ffd0 push 0xa6476c`（`\"%s.nif\"` @ `0xa6476c`）。decompiled `:249645-249675`。"}
+  - {target: 00550010, status: confirmed, text: "- `FUN_00550010 @ 0x550010`（`.tri`）: `0x550080 push 0xa64774`（`\"%s.tri\"` @ `0xa64774`）。decompiled `:249680-249710`。"}
+  - {target: 005500c0, status: confirmed, text: "- `FUN_005500c0 @ 0x5500c0`（`.egt`）: `0x550130 push 0xa6477c`（`\"%s.egt\"` @ `0xa6477c`）。decompiled `:249715-249745`。"}
+  - {target: 0xa386ac, status: hypothesis, text: "2. パスの先頭は `\"Meshes\\\\%s\"`（文字列 `0xa386ac`）。decompiled の実呼び出し `FUN_00402e30(...,\"Meshes\\\\%s\", <model path>)` が `FUN_005547f0`（`:253709`）と `FUN_00555a80`（`:254414`）にあり、その直後に上記 `.egm/.egt/.tri` 生成関数を呼ぶ。`FUN_00553bb0 @ 0x553bb0` は `0x553d66 call 0x54ff60`（.nif）→ `0x553de2 call 0x5500c0`（.egt）→ `0x553df1 call 0x550010`（.tri）→ `0x553e01 call 0x54feb0`（.egm）の順で、FaceGenFace モデルのパスから 4 拡張子を生成する。`%s.egm` 生成命令は他に `0x554337/0x5548cf/0x554d21/0x555ca8/0x555cd5/0x5c549e/0x478b1a` にもある。 [確定(命令)]"}
+  - {target: 00551b40, status: hypothesis, text: "3. LOD 用 `_50` 規則: `FUN_00551b40 @ 0x551b40` が、名前（パス）に `_` が無いとき最後の `.` 以降を切って `sprintf(\"%s_50.NIF\")`（`0x551c1a push 0xa64838` = `\"%s_50.NIF\"` @ `0xa64838`、`docs/Oblivion_decompiled.c:251195-251262`）。これにより `headhuman` → `headhuman_50` 等の `.egm/.egt/.tri` が LOD で参照される。`FUN_00553bb0` の `0x553d82..0x553d9d` は名前に `_` が有る/無いで `FUN_00550170`（`_` で切って `.nif`）と `FUN_00551b40`（`%s_50.NIF`）を使い分ける。 [確定(命令)]"}
+  - {target: 0x653f08, status: hypothesis, text: "4. `characters\\_male\\*.egt` の 3 本だけは NIF の兄弟ファイルではない。`Body.egt` / `UpperBodyHumanMale.egt` / `UpperBodyHumanFemale.egt` のパス文字列が exe 内に直書きされており（例 `Characters\\_Male\\UpperBodyHumanMale.egt` @ file 0x653f08、`...Female.egt` @ 0x653f54、`Body.egt` @ 0x653f98; `docs/Oblivion_decompiled.c` 参照）、三人称体テクスチャの EGT として直接指定される。 [確定(命令)]"}
+  - {target: 18477021, status: hypothesis, text: "meshes\\characters\\sheogorath\\beard.egm                         SI   18477021    1073915457  374   50  30"}
+  - {target: 18668948, status: hypothesis, text: "meshes\\characters\\sheogorath\\beard.tri                         SI   18668948    1073776919  374   1017  29  0   0"}
+  - {target: 0x54feb0, status: hypothesis, text: "対象はファイル名＝NIF ベースパスの .egm/.egt/.tri 置換で決まる。exe VA: 0x54feb0/"}
+  - {target: 0x54ff60, status: hypothesis, text: "0x54ff60/0x550010/0x5500c0、文字列 0xa64764/0xa6476c/0xa64774/0xa6477c、LOD 0xa64838）"}
+  - {target: 0x478b1a, status: hypothesis, text: "- exe の `%s.egm/.egt/.tri` 生成関数の呼び出し元全 8 箇所（`0x478b1a` ほか）の意味分類は未実施（本レーンでは FaceGen 系 `FUN_00553bb0` 等と `RACE` head MODL の接続のみ確認）。"}
+  - {target: 0x40000000, status: hypothesis, text: "- SI の BSA サイズフィールド上位ビット `0x40000000` の取り扱いは v938 抽出では v928 と同じ展開ロジックで展開成功（stored 長 = 下位 30 bit）まで確認。"}
 
 # v938 — EGM / EGT / TRI ヘッダの対象指定（Lane AB）
 

@@ -6,6 +6,50 @@ kind: 確定
 targets: 0x581882, 0x58ED26, 0x58F191, 0xFCA, 0xFCB, 0xFD2, 0xFD9, 0xFDA, 0x58F072, 0x58F166, 0x58F1D6, 0xFE7
 evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。先頭で `md5sum` 再確認済み。"}
+  - {target: 0x58e870, status: hypothesis, text: "- 正典: `/mnt/d/re/objdump_text.txt` ＋ `/mnt/d/re/addr_index.tsv`。行番号は `addr_index`（`0x58e870`→577926 等）。定数・文字列は exe をセクションマップして実読。"}
+  - {target: 0x58EEEC, status: hypothesis, text: "### 1. crop → matrix（`0x58EEEC`〜`0x58EF7D`）に `fdiv`/`fmul` は 1 命令も無い `[確定(命令)]`"}
+  - {target: 0x58EEC3, status: hypothesis, text: "`objdump_text.txt:578425-578477`（`0x58EEC3`〜`0x58EF76`、12 float を `[[ebp+0xb4]+0x1c]` に格納）。命令は `fld` / `fst` / `fchs` / `fxch` / `mov` のみで、**`fdiv`・`fmul`・`fdivp`・`fdivr`・`fmulp` は 0 件**。"}
+  - {target: 0xFCB, status: hypothesis, text: "格納される 12 float（`w`=`0xFCB` width、`h`=`0xFCA` height）:"}
+  - {target: 0x00, status: hypothesis, text: "| M0 | `0x00` | 0 |"}
+  - {target: 0x04, status: hypothesis, text: "| M1 | `0x04` | 0 |"}
+  - {target: 0x08, status: hypothesis, text: "| M2 | `0x08` | 0 |"}
+  - {target: 0x0c, status: hypothesis, text: "| M3 | `0x0c` | 0 |"}
+  - {target: 0x10, status: hypothesis, text: "| M4 | `0x10` | 0 |"}
+  - {target: 0x14, status: hypothesis, text: "| M5 | `0x14` | `-h` |"}
+  - {target: 0x18, status: hypothesis, text: "| M6 | `0x18` | `+w` |"}
+  - {target: 0x1c, status: hypothesis, text: "| M7 | `0x1c` | 0 |"}
+  - {target: 0x20, status: hypothesis, text: "| M8 | `0x20` | 0 |"}
+  - {target: 0x24, status: hypothesis, text: "| M9 | `0x24` | `+w` |"}
+  - {target: 0x28, status: hypothesis, text: "| M10 | `0x28` | 0 |"}
+  - {target: 0x2c, status: hypothesis, text: "| M11 | `0x2c` | `-h` |"}
+  - {target: 0xFDA, status: hypothesis, text: "値は **0 / `+w` / `-h` の 3 種のみ**。`cropx`(`0xFDA`)・`cropy`(`0xFD9`) は入らず、`1.0` も `1/size` 系の正規化因子も入らない。"}
+  - {target: 0x58F191, status: hypothesis, text: "`objdump_text.txt:578637-578658`（`0x58F191`〜`0x58F1D6`）。`crop` 副矩形を `filewidth`/`fileheight` で割る `fdivp`/`fdivr` が 4 本ある。"}
+  - {target: 0x58F1A2, status: hypothesis, text: "| u0 | `0x58F1A2 fld [esp+0x2c]` / `0x58F1AC fdivp st(2),st` / `0x58F1B0 fstp [esp+0x34]` | `cropx / filewidth` |"}
+  - {target: 0x58F1B4, status: hypothesis, text: "| v0 | `0x58F1B4 fld [esp+0x38]` / `0x58F1BE fdivp st(2),st` / `0x58F1C2 fstp [esp+0x38]` | `cropy / fileheight` |"}
+  - {target: 0x58F1C6, status: hypothesis, text: "| du | `0x58F1C6 fld [esp+0x20]` / `0x58F1CA fdivrp st(2),st` / `0x58F1CE fstp [esp+0x20]` | `width / filewidth` |"}
+  - {target: 0x58F1D2, status: hypothesis, text: "| dv | `0x58F1D2 fdivr DWORD [esp+0x24]` / `0x58F1D6 fstp [esp+0x2c]` | `height / fileheight` |"}
+  - {target: 0xb4, status: hypothesis, text: "4 texcoord が `[[ebp+0xb4]+0x28]` に格納される（`0x58F1F0`〜`0x58F25A`）:"}
+  - {target: 0x2c, status: hypothesis, text: "`[esp+0x2c]`=`0xFDA`=cropx、`[esp+0x38]`=`0xFD9`=cropy、`[esp+0x20]`=`0xFCB`=width、`[esp+0x24]`=`0xFCA`=height（`0x58EE79`〜`0x58EEB7` で各 trait を取得）。"}
+  - {target: 0x58F072, status: hypothesis, text: "### 3. `filewidth`/`fileheight` の実行時計算（`0x58F072`〜`0x58F166`、および `0x58ED26`〜`0x58EE16`）`[確定(命令)]`"}
+  - {target: 0x58F08E, status: hypothesis, text: "- `0x58F08E fld [esp+0x18]`（zoom, 既定 100）/ `0x58F092 fdiv QWORD [0xa309f0]`（=100.0）/ `0x58F09C call [edx+0x4c]`（texture width, int）/ `0x58F0B0 fmul` / `0x58F0BB fdiv DWORD [esp+0x34]`（`[esi+0x40]`）/ `0x58F0BF fstp [esp+0x18]`"}
+  - {target: 0x40, status: hypothesis, text: "→ **`filewidth = texW × (zoom/100) ÷ [esi+0x40]`**"}
+  - {target: 0x58F0CC, status: hypothesis, text: "- `0x58F0CC`〜`0x58F166` で `fileheight = texH × (zoom/100) ÷ [esi+0x40]`（`[edx+0x50]`=texture height）"}
+  - {target: 0x58ED26, status: hypothesis, text: "- 同じ式が `0x58ED26`〜`0x58EE16` でも field `0xFE7`/`0xFE8` に計算される（`0x58ED64 push 0xfe7` / `0x58EE0A push 0xfe8`）。"}
+  - {target: 0xFD2, status: hypothesis, text: "- `zoom` = trait `0xFD2`（既定 0 → `0x58ECEE fld [0xa2fe7c]=100.0` で 100 に置換）。"}
+  - {target: 0x40, status: hypothesis, text: "- `[esi+0x40]` は TileImage ctor `0x581810` の `0x581880 fld1` / `0x581882 fstp DWORD PTR [esi+0x40]` で **`1.0f`**。"}
+  - {target: 0x4c, status: hypothesis, text: "- → 既定で **`filewidth = texW`、`fileheight = texH`**（`texW/H` は texture vtable slot `[edx+0x4c]`/`[edx+0x50]` の int）。"}
+  - {target: 0xa309f0, status: hypothesis, text: "実読した定数（exe）: `0xa309f0`=100.0(double)、`0xa2fe7c`=100.0(float)、`0xa30e60`/`0xa2fc78`=4294967296.0（符号付き int→float 補正）、`0xa379b4`=2.0、`0xa2f948`=1.0、`0xa30634`=-1.0。"}
+  - {target: 0xFCB, status: hypothesis, text: "`0xFCB`=**width** / `0xFCA`=**height** / `0xFDA`=**cropx** / `0xFD9`=**cropy** / `0xFE7`=**filewidth** / `0xFE8`=**fileheight** / `0xFD2`=**zoom** / `0xFCF`=**tile** / `0xFE6`=**filename** / `0xFC8`=**clips**。"}
+  - {target: 0xFD2, status: hypothesis, text: "3. center: prefab は `<zoom>-1</zoom>` `<depth>2</depth>`。`zoom`(0xFD2)=-1 → `filewidth = texW×(-1/100) < 0`（UV 符号反転）。center は cropx/cropy 未設定（UV は 0 起点）。"}
+  - {target: 0x40, status: hypothesis, text: "- **`0..1` が成立しない条件**: `filewidth=texW`（既定、`[esi+0x40]=1.0f`・`zoom=100`）なので、`width/filewidth = width/texW < 1`（top edge 例 800/1024=0.781）。`0..1` になるのは `width=texW` のときだけ。"}
+  - {target: 0x40, status: hypothesis, text: "- **UV 分母のスケール**: `[esi+0x40]` を `1.0` 以外へ上書きする経路（scale 系 trait）の有無。既定は ctor `0x581882` の `1.0f`。`filewidth=texW×(zoom/100)÷[esi+0x40]` の分母項であり、`zoom`(`0xFD2`) と組で UV の分母をスケールする（`1.0` 以外の供給経路は未確認）。"}
+  - {target: 0x58F191, status: hypothesis, text: "- `0x58F191` 前後の `[esp+NN]` スロット対応。関数内 `push`/`pop` の net offset が読み切りでなく、`fdivp`/`fdivr` の除数が `filewidth`/`fileheight` であることは `0x58F0BF`/`0x58F166` の格納と式の一致で確認したが、`width`/`height` の完全なスロット対応は objdump 手読み（zword の IR は `partial`）。"}
+  - {target: 0x72A0F0, status: hypothesis, text: "- 最終 raster: `0x72A0F0`（node 構築、`0x58F25D` から呼ぶ）が UV と行列をどう合成するか未読。"}
+  - {target: 0x58EEEC, status: hypothesis, text: "- 手順: `0x58EEEC`〜`0x58EF7D`（crop→matrix）を全読 → `fdiv/fmul` 不在を確認。`0x58F191`〜`0x58F1D6`（UV）で `cropx/filewidth` を確認。`0x58F072`/`0x58ED26`（filewidth/fileheight 計算）と `[esi+0x40]=1.0f`（ctor `0x581882`）を確認。PNG 実寸と alpha を実測。"}
+  - {target: 0x58EE79, status: hypothesis, text: "- 主要アドレス: `0x58EE79` `width`(0xFCB) / `0x58EE8B` `height`(0xFCA) / `0x58EE9B` `cropx`(0xFDA) / `0x58EEAB` `cropy`(0xFD9) / `0x58ED26`・`0x58F072` filewidth/fileheight / `0x58F191` UV 正規化 / `0x58F1DA` texcoord quad / `0x581882` `[esi+0x40]=1.0f` / `0x58AAB6`・`0x58AAD8` trait 登録（`fileheight`/`filewidth`）。"}
 
 # v755 — 9-slice (generic_background) の crop → 描画矩形: 1:1 px か UV 伸縮か
 

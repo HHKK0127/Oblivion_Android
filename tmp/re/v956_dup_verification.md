@@ -8,6 +8,7 @@ evidence: 本文参照
 alias_of: v184
 id_prev: v184
 created: 2026-10-29
+split: none
 
 # v956_dup_verification — V172 重複実行セッションの検証記録（新規保存ファイル）
 

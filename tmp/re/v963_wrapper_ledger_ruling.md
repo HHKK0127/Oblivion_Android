@@ -8,6 +8,14 @@ evidence: 確定, 部分確定, 未確定
 alias_of: v491
 id_prev: v491
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0046ABF0, status: hypothesis, text: "- 依頼経緯: **V-491-1..3（v490 残点）** — 1=`FUN_0046ABF0`（slot `+0x40` notify 先）本文 identity／2=GameSetting key 台帳の row 化／3=V-490-3 引継ぎ（`FUN_004CBA80` `param_3`）を消化。"}
+  - {target: 0046ABF0, status: hypothesis, text: "| **V-491-1: `FUN_0046ABF0`（slot `+0x40` notify 先）本文** | **[確定相当]（wrapper）＋[未確定]（本体）** | L84340 実読 [確定(decompiled)]: **`void __thiscall FUN_0046abf0(undefined4 param_1, undefined4 param_2) { FUN_0045b670(param_1, param_2); return; }`（**1行 wrapper**）[確定]** → **実行体は `FUN_0045B670`（docs annotation 別 fn）[確定]** → **`virtual+0x8C(flag)`（bit5 set/clear・v489）→ `virtual+0x40()`＝`FUN_0046ABF0` → `FUN_0045B670` が bit 変更後の実処理 [確定相当]**、**`FUN_0045B670` の本文 identity（bit5 semantic を含む）は [未確定]＝残点**（wrapper 2段（thunk `0x4D65D0`→`FUN_0046A9E0`→`FUN_0046ABF0`→`FUN_0045B670`）を追跡した結果 [確定]） |"}
+  - {target: 004CBA80, status: hypothesis, text: "| **V-491-3: `FUN_004CBA80` の callsites（`param_3` 手掛かり）** | **[部分確定]** | docs callsites **2件 [確定(decompiled)]**: **L163835 `iVar6 = FUN_004cba80(DAT_00b35eb8, 1);`（NorthMarker singleton・v478 既知）**／**L424183 `DAT_00b3bad4 = FUN_004cba80(DAT_00b33aac, 1);`（**第2の singleton `DAT_00B33AAC` を渡す新経路**）** → **`FUN_004CBA80` は複数 singleton（`0xB35EB8`/`0xB33AAC`）を `+0x48` list 系へ処理する fn [推定相当]**（`param_3`（char）は **docs 表示で省略/未記載＝2引数形式で2件とも書かれており [確定（制約）] → 3rd arg は machine 側（push 回数）で要確認＝残点**）。`DAT_00B33AAC` の identity は [未確定]＝残点 |"}
+  - {target: 004D65D0, status: hypothesis, text: "chain: FUN_004D65D0 (thunk jmp 0x46a9e0) -> FUN_0046A9E0 (bit5 toggle + slot+0x40 call)"}
+  - {target: 0xFFFF, status: hypothesis, text: "value: push imm（0..0xFFFF）／型 prefix i/f/s [推定相当]"}
+  - {target: 0045B670, status: hypothesis, text: "1. 【中】**`FUN_0045B670`（notify 本体）本文 identity** → bit5（`0x20`）semantic と slot `+0x40` 機能が確定する（V-491-1 の残り）。"}
 
 # v491 — notify wrapper・GameSetting 台帳ファイル・`FUN_004CBA80` callsites の裁定（V-491-1..3 完遂・旧残点 V-406-3 継続第21弾）
 

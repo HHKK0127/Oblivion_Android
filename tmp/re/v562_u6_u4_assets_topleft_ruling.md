@@ -6,6 +6,11 @@ kind: 裁定
 targets: 0x3EC, 0x558
 evidence: 確定(XML), 確定, 部分確定
 created: 2026-11-19
+split: none
+claims:
+  - {target: 0x558, status: hypothesis, text: "トップレベルは `race_background`（`generic_background.xml` を include・全画面）と、その中の `race_window`（x=30, y=85, 500x558）、`race_button_done`（右下）のみ。**左上専用の要素は無い**。"}
+  - {target: 0x3EC, status: hypothesis, text: "HUD は別メニュー（`HUDMainMenu`=0x3EC 等）であり、タイトル／キャラ作成の XML には含まれない。したがって「原版がタイトルや chargen 中に左上へ常設要素を出す」根拠は無い。"}
+  - {target: 0x3EC, status: hypothesis, text: "| V-562-3 | chargen 中に HUD メニュー（0x3EC）が開かないことの命令的裏付け（メニュースタックの実測） | 中 |"}
 
 # v562 — U6 / U4 裁定書: 起動時の素材配置の正典・タイトル／キャラ作成の左上要素（ai-todo #166 / #156）
 

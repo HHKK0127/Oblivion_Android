@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x4FAE80, 0x4FDE30, 0x504050, 0x004FDE30, 0x00b45, 0x413A90, 0xB0AF48, 0x00b42f48, 0x50A, 0x50A150, 0x50A240, 0x50AF90
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V67 / V74 Supermemory API 挙動調査結果（2026-10-24）
 

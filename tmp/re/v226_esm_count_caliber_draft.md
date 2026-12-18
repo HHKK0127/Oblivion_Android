@@ -6,6 +6,7 @@ kind: 推測
 targets: none
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v226_esm_count_caliber_draft.md — 正本 L917「ESM 総数口径」注記訂正ドラフト（V214 連託処理・要承認・未適用）
 

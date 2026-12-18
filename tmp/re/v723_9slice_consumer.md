@@ -6,6 +6,34 @@ kind: 確定
 targets: 0xFD9, 0xFDA, 0x58F1AC, 0xA69110, 0xFE7, 0xFE8, 0x588BD0, 0x591600, 0x58EEEC, 0x58EF7D, 0xFD2, 0xFD4
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。"}
+  - {target: 0x5902C3, status: hypothesis, text: "- 画像要素 = **`TileImage`**。factory case `0x5902C3` → `FUN_00590000`（malloc 0x4C）→ ctor `0x581810`、vtable **`0xA69110`**（`0x581873 mov [esi],0xA69110`）。"}
+  - {target: 0xA69110, status: hypothesis, text: "- `TileImage` vtable `0xA69110`（PE `.rdata` 実読）: slot[0]=`0x581980`(dtor) / slot[2]=**`0x591600`**(render) / slot[3]=`0x5818D0`（型 getter = `mov eax,0x386; ret`）。"}
+  - {target: 0x58EE9B, status: hypothesis, text: "- `0x58EE9B push 0xFDA` → `call 0x588BD0`（cropx）"}
+  - {target: 0x58EEAB, status: hypothesis, text: "- `0x58EEAB push 0xFD9` → `call 0x588BD0`（cropy）"}
+  - {target: 0x58ED64, status: hypothesis, text: "- `0x58ED64 push 0xFE7` / `0x58EE0A push 0xFE8` で **`filewidth`/`fileheight` を実行時計算**（texture の `[edx+0x4c]`(幅)/`[edx+0x50]`(高) から。`0x58ED3B`/`0x58ED75`/`0x58EDAF`/`0x58EE0F`）。"}
+  - {target: 0x591600, status: hypothesis, text: "- `TileImage` render **`0x591600`**: 0x30/0x20/0xc バイトを malloc し quad を構築 → `0x590580`（node 構築）→ `0x6ff8a0`（draw）。depth は `push 0xFAB` → `0x58b2f0`、clip は `push 0xFC8`。"}
+  - {target: 0xFD9, status: hypothesis, text: "- **trait id ≠ 構造体 offset**。`+0xFD9`/`+0xFDA` の固定 offset 読み手は 0 件（trait 値は getter `0x588BD0` 経由で読む）。`[確定(命令)(negative)]`"}
+  - {target: 0xFDA, status: hypothesis, text: "- 同 id の別用途: `0xFDA`/`0xFD9` は MenuRoot の `screen().cropx/cropy`（safezone）にも使われる（`0x57D840`: `0x57D86F push 0xFDA` / `0x57D885 push 0xFD9`）。trait id は対象オブジェクトで意味が変わる。`[確定(命令)]`"}
+  - {target: 0x57E7C0, status: hypothesis, text: "- `_border_thickness`=44、`user0/user1`=560/740 等は **canvas 単位**（仮想解像度は設計箱 1280×960、v596）。engine は ortho 投影（`0x57E7C0`）で実画面へ写す。"}
+  - {target: 0058E870, status: hypothesis, text: "- 傍証: `FUN_0058E870` の matrix 組立（`0x58EEEC`〜`0x58EF7D`）は size 正規化の `fdiv` を含まない（pixel 空間）。`filewidth` を計算するのは `cropx/filewidth` を作るため（=正規化 UV）で、これは 1:1 前提。"}
+  - {target: 0x58F1AC, status: hypothesis, text: "- 反証候補: engine が length 軸に UV 0..1 を張るなら、この限りではない（下記 未確認）。 **`[確定(命令)(negative)]`（2026-12-09 監査・v789）**: この反証候補は**棄却済み**。v755/v775 の命令実読で、engine の UV は **crop 副矩形の正規化**（`u0=cropx/filewidth`, `du=width/filewidth`、`0x58F1AC`）で、**engine が length 軸に UV `0..1` 全体を張る経路は無い**（`0x58F1AC`〜`0x58F25A`）。`0..1` になるのは `filewidth==width` のときだけ＝ **Center（`zoom=-1`）のみ**。→ 9-slice の UV は **crop 副矩形**が正（Center だけ `0..1`）。"}
+  - {target: 00590420, status: hypothesis, text: "| 2 consumer | **prefab XML の 9 `<image>`**。engine の consumer は read(`FUN_00590420`) と TileImage render(`0x591600`)・crop 設定(`FUN_0058E870`) | `[確定(命令)]` |"}
+  - {target: 0xFD9, status: hypothesis, text: "- **固定 offset 読み手不在**: `[reg+0xFD9]`/`[reg+0xFDA]` = 0 件。`[reg+0xFD4]` の 4 件は無関係な構造体の書き込み（`0x77B260`/`0x959560`）と stack 参照（`[esp+0xFD4]`）で、trait 値の読みではない。"}
+  - {target: 0058E870, status: hypothesis, text: "- crop → UV が **1:1 か length 軸 stretch か**の最終確定。`FUN_0058E870` の matrix（`0x58EEEC`〜`0x58EF7D`）と draw 側の UV 構築（`0x58F072` 以降の texture repeat 計算）を全読すれば閉じる。"}
+  - {target: 0xFCF, status: hypothesis, text: "- `<tile>`(0xFCF) の既定値（prefab は未設定）。length 軸の repeat/tile の有無に効く。"}
+  - {target: 0xA69110, status: hypothesis, text: "- 先行: v273（XML タグ→typecode 全量表 / `TileImage` vt `0xA69110`）・v596（`cropx`=0xFDA / `cropy`=0xFD9・仮想解像度）・v679（wrap 規則）・v681（枠厚 44 は canvas、port は device 直書き）。"}
+  - {target: 0x58F1AC, status: hypothesis, text: "| 2 | UV は **crop 副矩形の正規化**（`u0=cropx/filewidth`・`du=width/filewidth`、v も同様。`0x58F1AC`）。**テクスチャ全体の `0..1` ではない**。`filewidth`(0xFE7)/`fileheight`(0xFE8) を保持 | 現行は**全体 `0..1`**（crop 無視）→ **要修正: crop 副矩形 UV へ**。port は crop=別位置を引き伸ばしている（v755） |"}
+  - {target: 0x58F1AC, status: hypothesis, text: "- **覆し（要件2 の是正・2026-12-08, v755）**: 当初の「要件2 = 長さ軸 UV `0..1` 伸縮」は**裁定文の書き方の誤り**（依頼者の誤りとして canon に残す）。正典は **UV = crop 副矩形の正規化**（`0x58F1AC`: `u0=cropx/filewidth`, `du=width/filewidth`; `filewidth=texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`）。`width=800`/`filewidth=1024`→`0.781` で `0..1` にならない。→ **当初の v723 事実「差2（横伸縮）」が正**（撤回を再撤回）。争点は「UV 範囲が **crop か全体か**」で、両者とも dest は伸縮する。→ **決定: port を crop 副矩形 UV に直す＋`filewidth`/`fileheight` を保持**（好みの問題ではない）。"}
+  - {target: 0xFDA, status: hypothesis, text: "- **本節の趣旨（補完）**: v723 本文は「crop 設定 = `0xFDA`/`0xFD9`、`filewidth`/`fileheight` は実行時計算」と**正しく**書いており、ラベル混同は無い。欠けていたのは**実行時計算の分母の id が trait `0xFE7`/`0xFE8`** という点。以下で id を補完する。"}
+  - {target: 0xFDA, status: hypothesis, text: "- `0xFDA`/`0xFD9` を `filewidth`/`fileheight` とする読みは**誤り**（`[確定(命令)(negative)]`）。`0xFDA`/`0xFD9` は **crop 4 値の側**（`cropx`/`cropy`）。"}
+  - {target: 0xFDA, status: hypothesis, text: "- crop 4 値: `cropx`=`0xFDA`（別名 `cropoffsetx`）/ `cropy`=`0xFD9`（別名 `cropoffsety`）/ `width`=`0xFCB` / `height`=`0xFCA`。"}
+  - {target: 0xFE7, status: hypothesis, text: "- UV の分母: `filewidth`=**`0xFE7`** / `fileheight`=**`0xFE8`**。"}
+  - {target: 0xFD2, status: hypothesis, text: "- `zoom`=`0xFD2`。"}
+  - {target: 0x58F1AC, status: hypothesis, text: "- **`0x58F1AC` は命令**: `fdivp st(2),st`（= `u0=cropx/filewidth`）。関数入口ではない。実体 = `FUN_0058E870`（`0x58E870`〜`0x58FBA0`）、caller = **12 関数 / 13 箇所**、**1 呼び出し=1 区画**（区画セレクタ・9 回ループは **0 件**）→ **engine に 9-slice ロジックは無い**（v775）。"}
+  - {target: 0x40, status: hypothesis, text: "- **UV の分母は素のテクスチャ幅ではない**: `filewidth = texW × (zoom/100) ÷ [esi+0x40]`（`zoom`=`0xFD2` 既定 `100.0`、`[esi+0x40]` は TileImage ctor `0x581882` で `1.0f`）→ 既定で `filewidth=texW`。`zoom<0`（center の `-1`）で `filewidth := width` になり **center のみ `0..1`**（v745 D10 事実 2 の分岐）。"}
 
 # v723 — 9-slice (generic_background) の consumer と分割規則
 

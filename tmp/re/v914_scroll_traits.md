@@ -6,6 +6,37 @@ kind: 確定
 targets: 0x592390, 0xFCA, 0x7fffffff, 0xFD5, 0x588bd0, 0x58ceb0, 0xfcb, 0x58A89C, 0x58ca00, 0x592933, 0x59293d, 0xFD4
 evidence: 確定(命令), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x592390, status: hypothesis, text: "3. text の `height` の供給元（`0x592390` の ishtml 分岐 B）が実行時に返す値を静的に追う。"}
+  - {target: 0x592390, status: hypothesis, text: "height      （無し）    <height> タグは 412-431 に存在しない（C++ 0x592390 が 0xFCA を書く）"}
+  - {target: 0x58A89C, status: hypothesis, text: "- `BookMenu.user4`（page width）は `book_menu.xml:15-19`: `<copy> 260 </copy>`（:16）＋ `<onlyifnot src=\"me()\" trait=\"user0\"/>`（:17）＋ `<add> 510 </add>`（:18）。`onlyifnot` は NOT ノード（既存裁定: `tmp/re/v900_longrun_book_pilot.md:155-158`、token 登録 `0x58A89C`）。BookMenu.user0 は Scroll=1.0 / book=2.0 で両方非0（真）なので `onlyifnot` は偽 → `260` は不採用、結果 **510**（`:18` の add 510）。`[部分確定]`（XML＋既存裁定）"}
+  - {target: 0x592390, status: hypothesis, text: "- C++ 側 `0x592390` は `wrapwidth`（0xFD4）を読むだけ: `0x5923e6 push 0xfd4` → `0x5923f1 call 0x588bd0`（GetFloat）→ `0x5923f6 call 0x9828c0`（f2i）→ `0x592402 mov [esp+0x20],eax`（E−0x9C に格納。v739 表 #8/#19/#37）。その値は `0x592933 fild [esp+0x1c]`（D=−184、E−0x9C）→ `0x59293d push 0xfcb` → `0x592942 call 0x58ceb0`（SetFloat 0xFCB）で書き戻されるのみで、`0x592390` 内に wrapwidth からの `-20` 減算命令は無い。`[確定(命令)]`（`objdump_text.txt:583041,583044,583430,583434`）"}
+  - {target: 0x592390, status: hypothesis, text: "### 3. text の height 供給元（`0x592390` の ishtml 分岐 B）"}
+  - {target: 0x592390, status: hypothesis, text: "対象: `book_scroll_text` は `ishtml=&true;`（`book_menu.xml:413`、`&true;=2.0`）、`<wraplimit>` タグ無し。`0x592390` = TileText render（writer）。`[確定(命令)]`＋`[部分確定]`"}
+  - {target: 0x59249e, status: hypothesis, text: "- `0x59249e call 0x588bd0`（trait `0xFD8` = ishtml。直前 `0x592493 push 0xfd8`）→ `0x5924a3 fcomp DWORD PTR [0xa2faa8]`（既存裁定で `[0xA2FAA8]=float 0.0`、`v741`/v798）。"}
+  - {target: 0x5924ab, status: hypothesis, text: "- `0x5924ab mov BYTE PTR [esp+0x17],0x1`、等しい場合のみ `0x5924b7 mov BYTE PTR [esp+0x17],bl`（bl=0）。ishtml=2.0>0 なのでフラグ=1。`[確定(命令)]`（`objdump_text.txt:583089-583096`）"}
+  - {target: 0x5926a4, status: hypothesis, text: "- `0x5926a4 cmp BYTE PTR [esp+0x17],bl` → `0x5926a8 jne 0x592784` → **分岐 B へ**（`0x576670` レイアウト呼び出しを飛ばす）。`[確定(命令)]`（`objdump_text.txt:583255-583256`）"}
+  - {target: 0xFD5, status: hypothesis, text: "2. `wraplimit`（0xFD5）が未登録 → 0:"}
+  - {target: 0x5923fb, status: hypothesis, text: "- `0x5923fb push 0xfd5` → `0x592406 call 0x588bd0` → `0x59240b call 0x9828c0`（f2i）→ `0x592417 mov [esp+0x30],eax`（D=−188 → 絶対 E−0x8C）。`[確定(命令)]`（`objdump_text.txt:583046-583053`）"}
+  - {target: 0x588bd0, status: hypothesis, text: "- GetFloat `0x588bd0` は trait 木に無い id で `0x588bf6 fldz`（0.0f）→ `ret 4`（`0x588bf9`）。よって GetFloat(0xFD5)=0.0、f2i=0 が E−0x8C に入る。`[確定(命令)]`（v757 §2、`0x588bd0..0x588c00`）"}
+  - {target: 0x592822, status: hypothesis, text: "- `0x592822 mov ecx,[esp+0x2c]`（D=−184 → E−0x8C = wraplimit 由来の 0）→ `0x592826 cmp ecx,ebx`（ebx=0）→ 0 なので `0x59283d mov DWORD PTR [esp+0x8c],0x7fffffff`（D=−184 → E−0x2C に INT_MAX）。`[確定(命令)]`（`objdump_text.txt:583362-583369`）"}
+  - {target: 0x5928f3, status: hypothesis, text: "- `0x5928f3 mov eax,[esp+0x8c]`（D=−184 → E−0x2C = 0x7fffffff）→ `0x592909 mov [esp+0x34],eax`（D=−192 → E−0x8C に 0x7fffffff を再格納）。`[確定(命令)]`（`objdump_text.txt:583415,583421`）"}
+  - {target: 0x592947, status: hypothesis, text: "- `0x592947 fild DWORD PTR [esp+0x2c]`（D=−184 → E−0x8C）→ `0x592951 push 0xfca` → `0x592956 call 0x58ceb0`（SetFloat(0xFCA=height)）。`[確定(命令)]`（`objdump_text.txt:583436-583441`）"}
+  - {target: 0x7fffffff, status: hypothesis, text: "- height に渡る int は **0x7fffffff（2147483647）**。`fild` で拡張精度へ載り、`0x58ceb0`→`0x58ca00`（SetFloat、v741: 変更検出のみで clamp なし）で float32 に格納される。float32 へ丸めると `2147483647 → 2147483648.0f`（`0x4F000000`、python3 `struct` 実測 `float32(2147483647)= 2147483648.0`）。`[確定(命令)]`（式・経路）＋`[部分確定]`（float32 丸め値）"}
+  - {target: 0x592933, status: hypothesis, text: "- 同経路で width は `0x592933 fild [esp+0x1c]`（E−0x9C = wrapwidth int = 490）→ `0x59293d push 0xfcb` → `0x592942 call 0x58ceb0` で SetFloat(0xFCB=width=490)。`[確定(命令)]`"}
+  - {target: 0x5928a9, status: hypothesis, text: "- 分岐 B の早期 return チェック `0x5928a9 cmp al,bl; jne 0x5928e5` は `0x578c10` が常に AL=1 を返すため早期 return は通らない（v741、TODO_re49 row v741）。`[部分確定]`"}
+  - {target: 0xFCA, status: hypothesis, text: "- BookMenu の C++ 側は `0xFCA`/roller を参照しない（v911 §3: BookMenu コード `0x595BE0..0x5964xx` に `push 0xfca` 0 件、roller への参照 0）。148 の供給元は `book_menu.xml:313` のみ。`[確定(命令)]`（v911 の negative）＋`[部分確定]`"}
+  - {target: 0xFD5, status: hypothesis, text: "wraplimit     680（:105）                            タグ無し → GetFloat(0xFD5)=0            scroll は 0"}
+  - {target: 0x592390, status: hypothesis, text: "height タグ   無し（:98-111 に <height> 無し）        無し（:412-431 にも <height> 無し）      両者とも C++ 0x592390 が 0xFCA を書く"}
+  - {target: 0x7fffffff, status: hypothesis, text: "height 実行値 680（f2i(680)=680 >0 のため 680.0f）   2147483648.0f（wraplimit=0 → 0x7fffffff → f32）  分岐 B の分岐は同じ、入力 0xFD5 の有無で分かれる"}
+  - {target: 0x592390, status: hypothesis, text: "- 同一関数 `0x592390` の同一分岐 B（ishtml=true）を通りつつ、`wraplimit=680` なら height=680、未登録（0）なら INT_MAX 正規化で 2147483648.0f になる。`[確定(命令)]`（分岐・正規化）＋`[部分確定]`（XML 値）"}
+  - {target: 0x592390, status: hypothesis, text: "wrapwidth の -20 が C++ 側だったら停止           非該当  -20 は book_menu.xml:420-423（:422 <sub>20</sub>）。C++ 0x592390 は 0xFD4 を読んで 0xFCB へ書くだけ（0x5923e6/0x5923f1/0x592933/0x59293d）"}
+  - {target: 0x58ceb0, status: hypothesis, text: "- `0x58ceb0`→`0x58ca00` の float 格納形式そのものは v741 の既存裁定に依拠（本レーンで 0x58ca00 の格納命令列を再走していない）。`[部分確定]`（丸め値の前提）"}
+  - {target: 0x58A89C, status: hypothesis, text: "- `BookMenu.user4` の `onlyifnot` 評価は v900 の既存裁定（`0x58A89C`）に依拠。本レーンで `0x58A89C` の命令列を再読していない。`[部分確定]`"}
+  - {target: 0x592390, status: hypothesis, text: "- 実行時（ゲーム内）で `0x592390` が scroll text に対して分岐 B に入る瞬間のトレースは無し（静的読のみ）。`[未確認]`"}
+  - {target: 0x58ca00, status: hypothesis, text: "- `0x58ca00` の格納幅（f32 確定）と `0x58A89C` の NOT ノードを本レーンで再確認するなら短い命令読みで閉じる。"}
+  - {target: 0x592390, status: hypothesis, text: "- 他は完了。台帳追記用: `v914 | scroll residual traits | bar min=user1:351=0 / max=user2:352-356=text.height-parent.h+30 / step=user3:357-359=35 / jump=user4:360-363=parent.h-35=588 | wrapwidth 490=user4(510, :15-19)-20 は XML :420-423（:422 sub20）で C++ 減算なし | scroll text height=0x592390 ishtml 分岐B: 0xFD5無し→GetFloat=0→0x592822/0x59283d で 0x7fffffff→0x592909→0x592947 fild→0x592951 push 0xfca/0x592956 SetFloat=2147483648.0f | book text は同一分岐で wraplimit680→height680 | roller.height148=:313 リテラル、bar.height543=window.h623-80、roller は bar の親の兄弟`"}
 
 # v914 — scroll の残り trait（Lane G）
 

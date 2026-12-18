@@ -6,6 +6,28 @@ kind: 裁定
 targets: 0x6C65EA, 0x6C70E9, 0x6C710A, 0x6C8081, 0x6C9DE6, 0x6C9DF0, 0x6CAA4A, 0x6C9D22, 0x6CAB84, 0x6c6ac0, 0xA79E14, 0xA8146C
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-16
+split: none
+claims:
+  - {target: 0x54, status: hypothesis, text: "# v404 — `[seq+0x54]` の正名と役割の裁定（#153 ⑥-10・V-388-1）"}
+  - {target: 0x54, status: hypothesis, text: "- 依頼経緯: v388 の残点 **V-388-1（`[+0x54]` 正名）** を消化（v403 の残点「`[+0x54]` の名前と供給元」と同一件）"}
+  - {target: 006ca440, status: hypothesis, text: "| **正式名** | **[部分確定]（名前=[確定(否定側)]／役割=[確定(命令＋decompiled)]）** | **名前: バイナリに存在しない** — 3系統の調査で否定: ①**sequence 自身の text dump（`FUN_006ca440`）は13スカラのみ**で +0x54 は不在（State/ArraySize/Weight/CycleType/Freq/Begin/End/Last/Offset/Start/End/WeightLast/LastScaled）②**`.rdata` の `m_f*` 文字列 全31件を在庫調査**（m_fScale/m_fEaseSpinner/m_fWeightThreshold/m_fLastTime/m_fStartTime...）— **該当候補なし**（m_fLastTime 等は他クラスの dump 用＝`FUN_00716140` のキー系 dump 等）③**sequence band（L499000-500000）の `m_` 名 dump＝0件**＋コンソール/ログでの言及なし。MSVC バイナリはフィールド名を持たないため名前は取得不能 |"}
+  - {target: 006c9d30, status: hypothesis, text: "| **役割（代替として確定）** | **[確定(命令＋decompiled)]** | **blend 開始時に両 sequence へ書き込まれる「内部時刻スナップショット（one-shot time override）」**:<br>①**書込**: `FUN_006c9d30`（blend wrapper・v393）成功時 **`this[+0x54] = LastScaled[+0x3c] / Freq[+0x28]`**・**`other[+0x54] = param_4 / other.Freq`**（L498988-89・machine `0x6C9DE6`/`0x6C9DF0`）<br>②**未設定 = −FLT_MAX**（Deactivate fade<=0 L498950・state6 消費 L499588・ctor `0x6C65EA`/`0x6C8081`）<br>③**消費A（評価時の time 上書き）**: `FUN_006ca950` default 経路で **`if (+0x54 ≠ −FLT_MAX) time := [+0x54]`**（L499610/499625）→ 直後 **time remap `FUN_006c5fc0(time, 1)`（v390・flag=1＝clamp 経路）** → **`Weight × fade`** を `FUN_006c6dc0` へ（L499627-628）＝**保存した内部時刻で pose 評価を固定する**<br>④**消費B（Offset への畳み込み）**: state2 出口で **`Offset = [+0x54] − time` して −FLT_MAX へクリア**（L499586-588・machine `0x6CAA4A`）→ v403 の Offset 数式に接続<br>⑤通常時（−FLT_MAX）: `time + Offset` / partner 経路（v403 と整合） |"}
+  - {target: 006c6b30, status: hypothesis, text: "| （補足）`FUN_006c6b30` は非参照 | **[確定(否定側)]** | pose query `FUN_006c6b30`（body L496499-496635・137行）に **0x54 参照0件** ＝上書きは update 側（`FUN_006ca950`）だけで完結 |"}
+  - {target: 006cace0, status: hypothesis, text: "| **（副次・v401 残点1の解消）block 配列の container** | **[確定(命令＋RTTI 由来)]** | **container ＝ NiControllerSequence** — 根拠: ①sequence vtable **idx15 = `FUN_006cace0`**（v402 の vtable dump）が **`[this+0xc]`（count）＋`[this+0x14]`（stride16 配列）** を使っている（L496661-49675・+4 ref release/+8 zero＝block 構造）②dump の **`ArraySize` ＝ `[+0xc]`** ③`FUN_006c70a0`（v401 の構築 fn）が **NiFixedString の name コピー**（strlen/new/copy 経路 L496830 帯 machine `0x6C70E9-0x6C710A`）を伴う＝sequence の name 保有と整合 → **v401 残点1「container＝manager/sequence?」は sequence に確定** |"}
+  - {target: 0x6C9DE6, status: hypothesis, text: "| `0x6C9DE6`/`0x6C9DF0` | `fstp [esi+0x54]`／`fld [esp+0x14]; fdiv [edi+0x28]; fstp [edi+0x54]` | **書込**: this=LastScaled/Freq・other=param_4/Freq（L498988-89） |"}
+  - {target: 0x6C65EA, status: hypothesis, text: "| `0x6C65EA` / `0x6C8081` | `fstp [esi+0x54]`（ctor 系） | 初期化（−FLT 系） |"}
+  - {target: 0x6C9D22, status: hypothesis, text: "| `0x6C9D22` | `fstp [ecx+0x54]`（Deactivate fade<=0 内・`call 0x6c6ac0` 前） | −FLT_MAX リセット（L498950） |"}
+  - {target: 0x6CAA4A, status: hypothesis, text: "| `0x6CAA4A` | `fld [esi+0x54]; fsub st(1); fstp [esi+0x48]` → `[+0x54]=−FLT` | **消費B**: Offset へ畳み込み＋クリア（L499586-588） |"}
+  - {target: 0x6CAB84, status: hypothesis, text: "| `0x6CAB84` | `fld [esi+0x54]; fld −FLT; fucompp; jnp …` | state1 帯の gate（SET/UNSET 分岐） |"}
+  - {target: 0x54, status: hypothesis, text: "| L499610/499625 | `if (−FLT == [+0x54]) {…} else { time = [+0x54]; }` | **消費A**: time 上書き（default 評価経路） |"}
+  - {target: 0xA79E14, status: hypothesis, text: "- `.rdata` `m_f*` 全31件（0xA79E14..0xA8146C）に sequence 用候補なし。"}
+  - {target: 0x54, status: hypothesis, text: "- sequence dump 本体の13名（L499341-499433）に +0x54 なし。"}
+  - {target: 006cace0, status: hypothesis, text: "- `FUN_006cace0`（sequence **vtable idx15**・v402 dump）: `[param_1+0xc]` を count・`[param_1+0x14]` を stride16 配列として走査し、各要素の `+4` ref release＋`+8` zero（L496661-49675）＝**block 構造のクリーンアップ**。"}
+  - {target: 006c70a0, status: hypothesis, text: "- `FUN_006c70a0`（v401 の構築 fn）は **NiFixedString name コピー**を伴う（machine `0x6C70E9-0x6C710A`）→ **sequence が name＋block 配列（count=ArraySize）を持つ**と整合。"}
+  - {target: 006ca440, status: hypothesis, text: "1. **dump ヘッダ文字列の正体** — `FUN_006ca440` 冒頭の `FUN_0070f910(DAT_00b3cb24)` が先頭に append するグローバル（0xB3CB24）の中身と意味【低】"}
+  - {target: 006cddb0, status: hypothesis, text: "2. **`FUN_006cddb0`（m_fWeightThreshold/m_fEaseSpinner dump）の対象クラス同定**（`[+0x1c]`=WeightThreshold の構造＝何の dump か）【低】"}
+  - {target: 0x54, status: hypothesis, text: "- **決定打の作り**: (i) x87 disp=0x54 census（R/W 全数）→ (ii) decompiled の書込/消費式を翻訳 → (iii) **名前の3系統調査（当該 dump のフィールド列挙→m_f 在庫 census→band 内 dump 呼び出し全数）で不在を証明** → (iv) FUN_006c6b30 非参照の否定確認 → (v) 副次で idx15 から container=sequence を接続。"}
+  - {target: 0x54, status: hypothesis, text: "- 妥当性チェック: ①`LastScaled/Freq` ⇔ L499621/499596 の同型 `/Freq` — ②`time := [+0x54]` ⇔ 消費B の `Offset = [+0x54] − time`（両方とも +0x54 を\"基準時刻\"として使う）— ③`+0x54 ≠ −FLT` gate ⇔ 全リセット site — ④idx15⇔dump の ArraySize⇔v401 の block container — **四方向で矛盾なし**。"}
 
 # v404 — `[seq+0x54]` の正名と役割の裁定（#153 ⑥-10・V-388-1）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x1035, 0x104F, 0x110C, 0x0011, 0x001D, 0x1000, 0x170, 0x171, 0x4F6710, 0x56A3B0, 0x0015, 0xB0C8C0
 evidence: 確定
 created: 2026-10-27
+split: none
 
 # V164: ESM 接点の事前整備 — 解禁時走査仕様（TODO serial 154 / V154・低）
 

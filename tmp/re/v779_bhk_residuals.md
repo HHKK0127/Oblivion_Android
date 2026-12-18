@@ -6,6 +6,18 @@ kind: 確定
 targets: 0x401000, 0x400000, 0x627200, 0x69523c, 0x695254, 0x72e4d4, 0x72e548, 0xa27c38, 0x400, 0x6948c0, 0x700c00, 0x72e300
 evidence: 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- PE マッピング `[確定(アドレス)]`: image_base=`0x400000`。`.text` VA=`0x401000` Raw=`0x400` / `.rdata` VA=`0xa28000` Raw=`0x627200` / `.data` VA=`0xb02000` Raw=`0x700c00`。"}
+  - {target: 00401000, status: hypothesis, text: "- 正典の被覆 `[確定(アドレス)]`: `objdump_text.txt` は **`.text` の逆アセンブル**（先頭 `00401000 <.text>`）、`addr_index.tsv` は `0x401000..0xa27c38` のアドレス→行番号索引。NIF 型名/RTTI は **`.rdata`** 側にあり、本ファイルでは file offset → VA 換算（`VA = 0x400000 + RVA_rdata + (fileoff - 0x627200)`）して引用する。"}
+  - {target: 0x6948c0, status: hypothesis, text: "- `.rdata` の **NIF 型名テーブル**（name→factory 用）`[確定(アドレス)]`: file `0x6948c0` 付近に連続（`...bhkSphereShape..bhkPlaneShape...hkPackedNiTriStripsData.bhkPackedNiTriStripsShape...bhkNiTriStripsShape.bhkMeshShape....bhkMultiSphereShape.bhkCylinderShape....`）。"}
+  - {target: 0x695254, status: hypothesis, text: "- `bhkPackedNiTriStripsShape` @file `0x695254` = VA **`0xe96054`**（`FindAll` = 2 箇所: `0x695254`, `0x72e548`）。"}
+  - {target: 0x69523c, status: hypothesis, text: "- `hkPackedNiTriStripsData` @file `0x69523c` = VA **`0xe9603c`**（同 2 箇所: `0x69523c`, `0x72e4d4`）。"}
+  - {target: 0x72e300, status: hypothesis, text: "- `.rdata` の **MSVC RTTI 型記述子**（`?` 保持、`.?AV` 形式）`[確定(アドレス)]`: file `0x72e300` 付近に連続。"}
+  - {target: 0x72e4d4, status: hypothesis, text: "- `.?AVhkPackedNiTriStripsData@@` @file `0x72e4d4`、`.?AVhkPackedNiTriStripsShape@@` @file `0x72e4fc` = VA `0xf2f2fc`、`.?AVbhkPackedNiTriStripsShape@@` @file `0x72e548` = VA **`0xf2f348`**。"}
+  - {target: 0xe96070, status: hypothesis, text: "- **exe 文字列計器が生きた計器であること** `[確定(アドレス)]`: 同 `FindAll`/`findstr` で、存在する語 `NiNode` = FOUND、`bhkNiTriStripsShape` @VA `0xe96070` = FOUND。FO3+/Skyrim 専用 `bhkCompressedMeshShape` = ABSENT。捏造語 `bhkXXXNoSuchTypeZXQZ` = **0 件**（誤ヒットしない）。→ Oblivion 型 FOUND / FO3+ 型 ABSENT / 捏造語 0 の 3 値が揃うので、`bhkPackedNiTriStripsShape` FOUND は「常に FOUND を返す計器の陽性」ではない。"}
+  - {target: 0x401000, status: hypothesis, text: "- exe: `/mnt/d/re/Oblivion.exe` md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（7,898,624 B）。`/mnt/d` の 9p が不安定なため exe 走査は Windows `powershell.exe`（`[System.IO.File]::ReadAllBytes` / `findstr`）。`objdump_text.txt`＝`.text` 逆アセンブル、`addr_index.tsv`＝`0x401000..0xa27c38` のアドレス索引。"}
+  - {target: 970a6238, status: hypothesis, text: "- nifxml: `niftools/nifxml` @`970a6238`（`/tmp/opencode/nifxml/nif.xml`、md5 `47a04c9699d6003961b1703c32907329`）。参照: `verexpr` 5、`condexpr` 35、`#BSSTREAMHEADER#` 38、`verset` 41、`#BETHESDA#` 43、`bhkPackedNiTriStripsShape` 3193-3205、`hkPackedNiTriStripsData` 3958-3971。"}
 
 # v779 v771 残差 3 点の振り分け（対象外 / 要検体 / 実装要）
 

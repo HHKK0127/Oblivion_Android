@@ -6,6 +6,63 @@ kind: 裁定
 targets: 0x5C4340, 0x590420, 0x930, 0xA6973C, 0x588890, 0x5898F0, 0x5C4480, 0x5C4800, 0x5C93F0, 0x5CA197, 0x5CDEF0, 0x8F0
 evidence: 確定(命令), 部分確定
 created: 2026-11-22
+split: none
+claims:
+  - {target: 0x8F0, status: hypothesis, text: "| int | **`+0x8F0 .. +0x930`** | 4 | 16 | hair color 値（`iHairColor00..15`） |"}
+  - {target: 0x930, status: hypothesis, text: "| char | **`+0x930 .. +0x9B0`** | 8 | 16 | hair color 名（`sHairColor0..15`） |"}
+  - {target: 0x9AC, status: hypothesis, text: "- v624 の `0x9AC` は誤り（最終要素は `0x930 + 15*8 = 0x9A8`、**排他端 `0x9B0`**）。"}
+  - {target: 0x8F4, status: hypothesis, text: "- ◪ の `0x8F4` 起点は **[確定(命令)（negative）] 否定**（int 配列は `0x8F0` 起点）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "`0x5CA010` 冒頭の追跡:"}
+  - {target: 0x5CA04F, status: hypothesis, text: "0x5CA04F call 0x582160(0,1)           ; InterfaceManager singleton → esi"}
+  - {target: 0x5CA062, status: hypothesis, text: "0x5CA062 mov ecx, [esi+0x68]          ; = menuRoot"}
+  - {target: 0x5CA065, status: hypothesis, text: "0x5CA065 push 0xA6973C                ; ★ \"Data\\Menus\\CharGen\\race_sex_menu.xml\""}
+  - {target: 0x5CA06A, status: hypothesis, text: "0x5CA06A call 0x590420                ; ★ XML ローダ → eax"}
+  - {target: 0x5CA06F, status: hypothesis, text: "0x5CA06F mov ebx, eax                 ; ★ ebx = 読み込んだ root tile"}
+  - {target: 0x5CA077, status: hypothesis, text: "0x5CA077 call 0x5898F0                ; GetContainingMenu(ebx) → esi（= menu オブジェクト）"}
+  - {target: 0x5CA133, status: hypothesis, text: "0x5CA133..0x5CA149                    ; esi+0x28/0x2c/0x30/0x3c が全て非 0 なら続行"}
+  - {target: 0x5CA15D, status: hypothesis, text: "0x5CA15D push 0xfa5 ; mov ecx,ebx ; call 0x588BD0   ; GetFloat(ebx, stackingtype)"}
+  - {target: 0x5CA18F, status: hypothesis, text: "0x5CA18F fld [esp+0x14]               ; = 0x588890() の戻り（0x5CA059 で fstp）"}
+  - {target: 0x5CA197, status: hypothesis, text: "0x5CA197 push 0xfab ; mov ecx,ebx ; call 0x58CEB0   ; ★ SetFloat(ebx, depth, 値)"}
+  - {target: 0x590420, status: hypothesis, text: "- `0x590420(menuRoot, path)` = **XML ローダ**（`0x58DBD0` 解析 → `0x590330` 構築 → `0x5898F0` GetContainingMenu）。"}
+  - {target: 0xA6973C, status: hypothesis, text: "パスは `\"Data\\Menus\\CharGen\\race_sex_menu.xml\"`（`0xA6973C`）。callers 49。"}
+  - {target: 0x588890, status: hypothesis, text: "- → **depth は root tile に 1 回だけ書かれる**（tile ごとのコピーではない）。値は `0x588890()`。"}
+  - {target: 0x5C4340, status: hypothesis, text: "builder は各 pane の直前に **名前グローバル**を読み、`0x5C4340` で pane を作る。`callers_of(0x5C4340)=21` の順:"}
+  - {target: 0x5CA448, status: hypothesis, text: "| 1 | `0x5CA448` | `0xB38F70` | **Main** |"}
+  - {target: 0x5CA5A4, status: hypothesis, text: "| 2 | `0x5CA5A4` | `0xB38F78` | **Race** |"}
+  - {target: 0x5CA62D, status: hypothesis, text: "| 3 | `0x5CA62D` | `0xB38F88` | **Hair** |"}
+  - {target: 0x5CA726, status: hypothesis, text: "| 4 | `0x5CA726` | `0xB38F80` | **Face** |"}
+  - {target: 0x5CA85B, status: hypothesis, text: "| 5 | `0x5CA85B` | `0xB38FE0` | **Shape** |"}
+  - {target: 0x5CAAE4, status: hypothesis, text: "| 6 | `0x5CAAE4` | `0xB38FE8` | **Tone** |"}
+  - {target: 0x5CACA1, status: hypothesis, text: "| 7 | `0x5CACA1` | `0xB39000` | **GeneralFace** |"}
+  - {target: 0x5CAD84, status: hypothesis, text: "| 8 | `0x5CAD84` | `0xB39008` | **Brow** |"}
+  - {target: 0x5CAE1B, status: hypothesis, text: "| 9 | `0x5CAE1B` | `0xB39010` | **Cheeks** |"}
+  - {target: 0x5CAEFE, status: hypothesis, text: "| 10 | `0x5CAEFE` | `0xB39018` | **Chin** |"}
+  - {target: 0x5CB02D, status: hypothesis, text: "| 11 | `0x5CB02D` | `0xB38F90` | **Eyes** |"}
+  - {target: 0x5CB0EA, status: hypothesis, text: "| 12 | `0x5CB0EA` | `0xB39020` | **Forehead** |"}
+  - {target: 0x5CB181, status: hypothesis, text: "| 13 | `0x5CB181` | `0xB39028` | **Jaw** |"}
+  - {target: 0x5CB23E, status: hypothesis, text: "| 14 | `0x5CB23E` | `0xB39030` | **Mouth** |"}
+  - {target: 0x5CB3DF, status: hypothesis, text: "| 15 | `0x5CB3DF` | `0xB39038` | **Nose** |"}
+  - {target: 0x5CB618, status: hypothesis, text: "| 16 | `0x5CB618` | `0xB39040` | **GeneralSkin** |"}
+  - {target: 0x5CB6FB, status: hypothesis, text: "| 17 | `0x5CB6FB` | `0xB39050` | **Beard** |"}
+  - {target: 0x5CB819, status: hypothesis, text: "| 18 | `0x5CB819` | `0xB39320` | **EyesTex** |"}
+  - {target: 0x5CB937, status: hypothesis, text: "| 19 | `0x5CB937` | `0xB39058` | **Eyebrows** |"}
+  - {target: 0x5CBA7E, status: hypothesis, text: "| 20 | `0x5CBA7E` | `0xB39060` | **MouthLips** |"}
+  - {target: 0x5CBB21, status: hypothesis, text: "| 21 | `0x5CBB21` | `0xB39328` | **NoseTex** |"}
+  - {target: 0x5C93F0, status: hypothesis, text: "- 各 pane の直前に `call 0x5C93F0`（`0x5C4800`/`0x5C4480` も）で **pane の項目を構築**。親は全 pane 共通で `[esi+0x28]`（window）。"}
+  - {target: 0x5CDEF0, status: hypothesis, text: "- **21 pane ≠ 21 ページ**。`0x5CDEF0` が読む 12 サイトは **Hair(7)/Race(2)/Main(3)** の要素のみ（v622）。"}
+  - {target: 0x5C4340, status: hypothesis, text: "| pane / button | **id** | `0x5C4340`（`SetFloat(tile,0xFAE,id)`） |"}
+  - {target: 0x389, status: hypothesis, text: "クラス判定は vtable slot 3（`GetTypeID`）で `0x389`（TileMenu）を見る（査読 §5）。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- `0x5C4340` は `ret 0x14`（5 引数）。呼出側は `push edi; push edi` と `0x419B10` で BSStringT を積み、"}
+  - {target: 0x28, status: hypothesis, text: "`push [esi+0x28]` を追加してから呼ぶ。**明示的な id 即値は見えない** → **全 pane が id==-1 で自動採番**の可能性が高い。"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "- その場合 **pane id は実行時依存**（counter `[0xB3B5D4]`）になり、XML の `<id>` とは一致しない。"}
+  - {target: 0x5C4340, status: hypothesis, text: "→ **どの pane が -1 かを V-625-1 で明示**する（`0x5C4340` の arg 完全同定）。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- **V-625-1【中】**: `0x5C4340` の 5 引数の完全同定と、id が -1 か即値かの確定。"}
+  - {target: 0x5CDEF0, status: hypothesis, text: "- **V-625-2【中】**: `0x5CDEF0` の 12 サイトが指す pane id の特定（21 のうちどれがページか）。"}
+  - {target: 0x94, status: hypothesis, text: "- **V-625-3【中】**: `menu+0x94`（pane id→tile 表）の読み手（`0x5C64E0`/`0x5C655C`/`0x5C6C59`/`0x5C6D57`）＝ pane 選択の実装。"}
+  - {target: 0x5C93F0, status: hypothesis, text: "- **V-625-4【低】**: `0x5C93F0`/`0x5C4800`/`0x5C4480`（pane 項目ビルダ）の同定。"}
+  - {target: 0x5CA197, status: hypothesis, text: "- probe **u82_1**（`0x5CA197` の `ecx`＝`ebx`／21 呼出サイトの名前グローバル／`<template>` 5 個）。"}
+  - {target: 0x590420, status: hypothesis, text: "- probe **u83_1**（builder 冒頭で `ebx = 0x590420(menuRoot, path)`、`0x5C4340` の `ret 0x14`）。"}
+  - {target: 0x590420, status: hypothesis, text: "- probe **u84_1**（`0x590420` = XML ローダ、`0xA6973C = \"Data\\Menus\\CharGen\\race_sex_menu.xml\"`、callers 49）。"}
 
 # v625 — 範囲の排他端訂正・depth 書き込み先の確定・21 pane と名前・`<template>` 全抽出
 

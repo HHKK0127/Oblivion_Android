@@ -6,6 +6,106 @@ kind: 裁定
 targets: 0x310, 0x30C, 0xFA5, 0xFAB, 0x5024A4, 0x4F0F60, 0x502435, 0xA69768, 0xA69778, 0xfa2, 0x44D810, 0x44D880
 evidence: 確定, 未確定
 created: 2026-11-03
+split: none
+claims:
+  - {target: 0x4F0F60, status: hypothesis, text: "削除／デストラクタ走査でノードを返す口（slot6）が純粋仮想化されており、具象側の 0x4F0F60/0x4B2ED0 は"}
+  - {target: 0xB33EAC, status: hypothesis, text: "エンジン共通の **12B ノードプール**（グローバルフリーリスト `[0xB33EAC]`、CS `0xB33F00`、"}
+  - {target: 0xC, status: hypothesis, text: "一括補充 2048 ノード = `new(0xC*0x800)`）への pop / push として実装されている。"}
+  - {target: 0x452730, status: hypothesis, text: "1. slot1 hash（`call [vtable+4]`）→ slot2 keyeq でチェーン走査（`0x452730..0x452747`）。"}
+  - {target: 0x45274B, status: hypothesis, text: "2. 未登録時 **`0x45274B: mov edx,[eax+0x14]` → `0x452750: call edx` ＝ slot5 呼び**（引数ゼロ、ecx=this）。"}
+  - {target: 0x45275B, status: hypothesis, text: "3. **`0x45275B: mov edx,[eax+0xC]` → push 値／ノード／キー → `call edx` ＝ slot3 setter**（`ret 0xC`）で"}
+  - {target: 0xC, status: hypothesis, text: "`node+4=key, node+8=data` を書かせ、`[node]=旧バケット頭; bucket[hash]=node; [this+0xC]++`（要素数）。"}
+  - {target: 007C2A40, status: hypothesis, text: "- **map dtor `FUN_007C2A40`**（vtable_B slot0 の 0x584470 が呼ぶ汎用クリア）:"}
+  - {target: 0x7C2A6F, status: hypothesis, text: "バケット全走査で各ノードに対し **`0x7C2A6F: call [eax+0x10]`＝slot4 cleanup（POD では `ret 4` の no-op）** の後、"}
+  - {target: 0x7C2A79, status: hypothesis, text: "**`0x7C2A79: mov edx,[eax+0x18]` → `0x7C2A7F: call edx` ＝ slot6 呼び**（push ノード）。最後に `[this+0xC]=0`。"}
+  - {target: 0x4F0F60, status: hypothesis, text: "- slot5 thunk `0x4F0F60`: `add ecx,0xC; jmp 0x44D810`（int3 パディング付きのコンパイラ生成 thunk）。"}
+  - {target: 0x4B2ED0, status: hypothesis, text: "- slot6 thunk `0x4B2ED0`: `mov eax,[esp+4]; mov dword[eax+8],0; mov [esp+4],eax; add ecx,0xC; jmp 0x44D880`"}
+  - {target: 0x44D810, status: hypothesis, text: "- プール割当 `0x44D810`: `EnterCriticalSection(0xB33F00)` → `GetCurrentThreadId()` を `[0xB33F78]`、再入計数を"}
+  - {target: 0xB33F7C, status: hypothesis, text: "`[0xB33F7C]` に記録 → フリーリスト頭 `esi=[0xB33EAC]`。空なら **補充 `0x44D770`**（`[0xB0686C]=0x800`=2048 ノード"}
+  - {target: 0x6000, status: hypothesis, text: "× 12B を 1 ブロック `new(0x6000)` で確保し 12B 刻みで next を直結、旧ブロック群は `[0xB33EA8]` 連鎖で保持。"}
+  - {target: 0x44D880, status: hypothesis, text: "- プール回収 `0x44D880`: 引数ノードの `node[1]=0; node[0]=旧頭; [0xB33EAC]=node` ＝ **先頭へ push**。"}
+  - {target: 0xC, status: hypothesis, text: "- 両関数とも**調整後の ecx（this+0xC）は一切読まない**（グローバルプールのみ使用）。`add ecx,0xC` は"}
+  - {target: 0xC, status: hypothesis, text: "テンプレート由来の習慣的 this 調整で動作上 inert（NiTMapBase の +0xC は要素数フィールドであり、"}
+  - {target: 0x7ABDED, status: hypothesis, text: "- プールの直接共有者（E8 走査で各 1 箇所）: `0x7ABDED`（ intrusive な 12B ノード生成側）と"}
+  - {target: 0x7C31C7, status: hypothesis, text: "`0x7C31C7`（`lea ecx,[ebx+0xC]` で同プール回収を直呼び）— 他コンテナも同一 12B ノードプールを使う"}
+  - {target: 0x4F0F60, status: hypothesis, text: "- .rdata 全体で dword `0x4F0F60` を含むスロットは **176 箇所**、`0x4B2ED0` は **132 箇所**"}
+  - {target: 0xA3840C, status: hypothesis, text: "（例 `0xA3840C/0xA38D20/0xA3A280../0xA3AAAC/0xA3BDEC..`）。つまり **NiTMapBase 系 vtable の大半が同一の"}
+  - {target: 0xA3904C, status: hypothesis, text: "- 抽象側（`0xA3904C`/`0xA69688`/`0xA696A8`）の slot5/6 が `_purecall` を置換できないことと、"}
+  - {target: 0xA3AA98, status: hypothesis, text: "具象側（`0xA3AA98` を含む 176 系）が必ずこのペアを持つことは表裏一体。v250 §4 の「呼べば R6025 で abort」は"}
+  - {target: 0xB13948, status: hypothesis, text: "**Insert/dtor が実際にこの2本を呼ぶ**ことを示す本節で補強完了（基底名義の静的オブジェクト 0xB13948/0xB1395C が"}
+  - {target: 0x6A9060, status: hypothesis, text: "- 7 スロットの意味名（機能名・裁定）: `[0]` dtor / `[1]` hash（**ポインタ値そのものの mod**。char* 版 0x6A9060 も"}
+  - {target: 0x763E80, status: hypothesis, text: "文字列比較でなくポインタ同一の keyeq 0x763E80 と対になっており、キーは文字列内容ではなくポインタ値で管理）/"}
+  - {target: 0xA69768, status: hypothesis, text: "**判定: 【解明（名称の実体はデータファイル側のみ残る）】qword `0xA69768`/`0xA69778` は double の **103.0 / 102.0**"}
+  - {target: 0xFA5, status: hypothesis, text: "（実測）であり、`0xFA5(4005)`/`0xFAB(4011)` は「代替 ID」ではなく **TileMenu+0x18 の設定パラメータツリーの u16 キー"}
+  - {target: 0x14, status: hypothesis, text: "**値 ≤ 103.0 のときだけ** ②内部メニューの slot13（ID）を `[inner+0x14]` へミラーし、③`FUN_00584980` が算出した"}
+  - {target: 0xFA5, status: hypothesis, text: "v250 §1-3 の「ID を 0xFA5/0xFAB 系の代替 ID へ補正」は誤りで、**「しきいゲート付きのパラメータ 4011 書込」**"}
+  - {target: 0xA69768, status: hypothesis, text: "- qword 実測: `[0xA69768] = 103.0d`、`[0xA69778] = 102.0d`。近傍に float `6006.0f@0xA69770` / `6007.0f@0xA69764`"}
+  - {target: 0xA69758, status: hypothesis, text: "直前 0xA69758 は文字列 `'menu.xml'`（0xA69748 `'harGen\\race_sex_menu.xml'` の末尾部分）— **この定数群は"}
+  - {target: 00588BD0, status: hypothesis, text: "- ゲッター `FUN_00588BD0(code)`（ecx=this）: `[this+0x18]` を根とする探索木を歩き、ノード `entry+0x18`（u16 code）で"}
+  - {target: 0058B220, status: hypothesis, text: "- 探索/生成 `FUN_0058B220(code)`（呼出し 19 箇所・0x58C2xx〜0x58E7xx のパラメータアクセサ帯に集中）:"}
+  - {target: 0x1C, status: hypothesis, text: "無ければ `new(0x1C)` エントリを木へ挿入。**エントリ = 28B = {+0 子ポインタ, +4 float 値, +8 名前行,"}
+  - {target: 0x18, status: hypothesis, text: "+0x18 u16 code, +0x1A dirty byte}**。"}
+  - {target: 0xFDE, status: hypothesis, text: "（値書込 + dirty 化 + code≠0xFDE のとき変更通知 `0x588930`/再適用 `0x58BEE0`。code 0xFDE=4062 は例外扱い）。"}
+  - {target: 0x591CB6, status: hypothesis, text: "- `0x591CB6..CC5`: `push 0xfa5; call 0x588bd0; fcomp qword[0xa69778]; test ah,0x44; jnp → 0x591CEB`"}
+  - {target: 0x591CD2, status: hypothesis, text: "- `0x591CD2..CE9`: 再取得し `fcomp qword[0xa69768]; jp → 0x591D0F` — **val > 103.0/NaN** で書込スキップ、"}
+  - {target: 0x591CEB, status: hypothesis, text: "- 書込経路 `0x591CEB..`: `[edi+0x20]=ID` の後に続き **`mov [edi+0x14],eax`**（ID ミラー）→"}
+  - {target: 0x584980, status: hypothesis, text: "`call 0x584980` → `push 0xfab; call 0x58ceb0`（パラメータ 4011 へ float 保存）→ 0x591D0F の通常登録へ合流。"}
+  - {target: 0x591D0F, status: hypothesis, text: "- 合流後 `0x591D0F..`: `SetAt(ebx−0x3E9, &esi)` ＝ v250 §1 の登録本体（**ebx はゲートで変化しない**）。"}
+  - {target: 00584980, status: hypothesis, text: "- `FUN_00584980`（レイアウト float 算出、`v253_scan4` D / `v253_scan5` B）: `0x582160(0,1)` の UI ルート子列表を"}
+  - {target: 0x400, status: hypothesis, text: "walk し、スロット 13 の ID が **0x400(1024)** の窓の子範囲を max 採集 → 末尾 `call 0x9828C0`（float→int）→"}
+  - {target: 0xA3F3E8, status: hypothesis, text: "**`fcom double[0xA3F3E8]=10.0` で下限クランプ（未満なら float `[0xA31C80]=10.0f` へ差替え）→"}
+  - {target: 0xA309F0, status: hypothesis, text: "`fadd double[0xA309F0]=100.0`** ＝ 「コンテンツ max 範囲(下限10) + 余白100」の px 値。"}
+  - {target: 0xFA5, status: hypothesis, text: "- **[確定]** 0xFA5/0xFAB はメニュー ID 空間（999..1049）や type code（4001..4014 の `push 0xfa2` 引数）とは別系列の"}
+  - {target: 0xA69740, status: hypothesis, text: "（`Menus\\...\\menu.xml`, `CharGen\\race_sex_menu.xml` — 0xA69740 帯の文字列が同機構の存在を裏付け）に依存。"}
+  - {target: 0xfa2, status: hypothesis, text: "- 補足（副次観測・[確定]）: 2 つ目の `push 0xfa2` 呼出点 0x58A9A6 は TileMenu ctor 系の **メニュー項目テーブル"}
+  - {target: 0xA6A5EC, status: hypothesis, text: "登録関数**（`push 0xA6A5EC 文字列; push 0x7D6(2006) → call 0x58A0A0` を多数並べた後）で、項目 ID 群（2006/2027/3002..）"}
+  - {target: 0x42703E, status: hypothesis, text: "の登録後に type 4002 設定を slot5 経路で適用している。0x42703E の `0xFA2` 出现は `jmp 0x427FE4` の相対オフセット"}
+  - {target: 0xFA2, status: hypothesis, text: "（`E9 A2 0F 00 00`）の誤検出であり、push 形の 0xFA2 使用箇所は **2 箇所のみ**（0x58A9A6 / 0x591C54 の cmp）。"}
+  - {target: 005023D0, status: hypothesis, text: "save ハンドラ `FUN_005023D0` では `esp0−0x310`（`sub esp,0x310` 直後のフレーム先頭スロット、＝ 0x5024A4 の"}
+  - {target: 0x10, status: hypothesis, text: "`cmp dword[esp+0x10],0` の対象）、load ハンドラ `FUN_00502500` では `esp0−0x30C`（0x5025D4 の `cmp [esp+0x14],0` の対象）。"}
+  - {target: 0x4FAEA8, status: hypothesis, text: "`0x4FAEA8: lea esi,[esp+0x48]` ＝ **エントリ SP+0x20（＝ param_8 スロット）**。`&stack0x00000020`（decompiled :194611）の"}
+  - {target: 0x310, status: hypothesis, text: "save は &esp0−0x310、load は &esp0−0x30C を push している（§3-1）。"}
+  - {target: 0x310, status: hypothesis, text: "`sub esp,0x310` 後、プロローグ push 4 個で esp_B = esp0−0x320。以降の参照はすべて同一スロットを向く:"}
+  - {target: 0x50241D, status: hypothesis, text: "1. `0x50241D: lea ebp,[esp_B+0x10]` → **ebp = esp0−0x310**、`0x502421: push ebp` ＝ 第9引数（param_9）。"}
+  - {target: 0x502435, status: hypothesis, text: "2. `0x502435: mov dword[esp_E+0x34],0`（9 push 後 esp_E=esp0−0x334）→ **esp0−0x310 をゼロクリア**。"}
+  - {target: 0x10C, status: hypothesis, text: "3. パーサ: 1 個目 String → `*(&param_8スロット)`＝esp0−…+0x10C の 288B 文字列バッファへ memcpy"}
+  - {target: 0x502422, status: hypothesis, text: "（`0x502422: lea ebp,[esp+0x120]` の push が param_8）。2 個目 Integer → `*(u32*)*puVar12`（:194641）で"}
+  - {target: 0x310, status: hypothesis, text: "**`*(&param_9スロット)` = esp0−0x310 の dword に float→int 値**（`0x9828C0` 経由）。"}
+  - {target: 0x5024A4, status: hypothesis, text: "4. `0x5024A4: cmp dword[esp_B+0x10],0 / 0x5024AD: setne cl` → 同一スロット（esp0−0x310）を param_4 として消費。"}
+  - {target: 0x4FAE90, status: hypothesis, text: "`movzx edx,word[cursor+base]` は 0x4FAE90..0x4FAEA4 で実測）。**トークン 1 個（`save foo`）なら"}
+  - {target: 0x50254D, status: hypothesis, text: "- `0x50254D: lea ebx,[esp+0x14]`（= esp0−0x30C）→ `0x502551: push ebx`（param_9）。"}
+  - {target: 0x502565, status: hypothesis, text: "- `0x502565: mov dword[esp+0x38],0` → 同一スロットをゼロクリア。`call 0x4fae80`。"}
+  - {target: 0x5025D4, status: hypothesis, text: "- `0x5025D4: cmp dword[esp+0x14],0` → 同一スロット。save と違うのはスロット位置が +4 スライドした点のみ"}
+  - {target: 0x30C, status: hypothesis, text: "（esp0−0x30C。esp0−0x310 側には 0x502549 でディスパッチャ引数の写しが置かれ、こちらは parse 配列と無関係）。"}
+  - {target: 0x00000020, status: hypothesis, text: "バッファ群（288B 名前一線）とは別。`&stack0x00000020` の意味論的実体（＝push 引数スロット列を配列として"}
+  - {target: 0x310, status: hypothesis, text: "（同節 :203-204「`esp0-0x310` は引数解析 `FUN_004FAE80` の out 領域。⇒ 正常に引数が 1 個解釈されれば **1**」を含む）"}
+  - {target: 00466BE0, status: hypothesis, text: "> (1) **TestAllCells 定期保存**（`FUN_00466BE0` の `0x466D21` が `push 1` **固定**。50 セルごとに"}
+  - {target: 0x310, status: hypothesis, text: "> 根拠: out 領域 `esp0−0x310` は「解釈成功カウンタ」ではなく **Integer の out スロットそのもの**で、"}
+  - {target: 0x502435, status: hypothesis, text: "> `0x502435` でゼロクリア → パーサ 2 番目の書き込み先 → `0x5024A4 cmp / 0x5024AD setne` が同一 dword を読む"}
+  - {target: 00502500, status: hypothesis, text: "> (3) **console load**（`FUN_00502500` の `0x5025F7`）— 同一条件（out スロット `esp0−0x30C`、v253 §3-2）。」"}
+  - {target: 0x585330, status: hypothesis, text: "> 「要素型名と格納実体（後述 0x585330 が vptr `0xA696DC` = `Menu` を設定する）の対応は本項の範囲外 → 新規残点 N-37」"}
+  - {target: 00585330, status: hypothesis, text: "> （§6-2: 「**登録側** `FUN_00585330` は vptr `0xA696DC`（RTTI `Menu`）のオブジェクトを渡す」）"}
+  - {target: 00585330, status: hypothesis, text: "> 「`FUN_00585330` は**登録側ではなく `Menu::~Menu()`（退会側）**。関数内の `mov dword[esi],0xA696DC`"}
+  - {target: 0x58533D, status: hypothesis, text: "> （@0x58533D `C7 06 DC 96 A6 00`）は要素の vptr 上書きではなく **MSVC デストラクタ定型の vptr"}
+  - {target: 0x20, status: hypothesis, text: "> ダウンキャスト（ダイシング）書換**で、続いて `SetAt(this[+0x20]−999, &NULL)` により自己 ID のスロットを"}
+  - {target: 0x591D20, status: hypothesis, text: "> `SetAt(id−999, &this)` に **TileMenu の this** を格納する（@0x591D20 `89 74 24 18` の stack 算術で格納値=this 確定）。"}
+  - {target: 0x44, status: hypothesis, text: "> 基底なしルートクラスで**配列要素ではない**（`TileMenu+0x44` の所有内部 Menu、ID は内部 +0x20）。"}
+  - {target: 0xFA5, status: hypothesis, text: "1. v250 §1-3 step5／§5-2 R-2「ID を 0xFA5/0xFAB 系の**代替 ID へ補正**」→ **「しきいゲート（param4005≤103.0d）付の"}
+  - {target: 0x14, status: hypothesis, text: "パラメータ 4011 書込＋ID の +0x14 ミラー。登録 ID・index は不変」**に読替え（v253 §2）。"}
+  - {target: 0x44D810, status: hypothesis, text: "| R-1 | **解明** | slot5/6 = マップノード割当／回収フック（12B ノード {next,key,data} のエンジン共通プール pop/push。`0x44D810` は CS 保護下でフリーリスト頭をゼロクリアして返すだけ／`0x44D880` は先頭 push。Insert `0x45274B` が slot5、dtor `0x7C2A40` が slot6 を呼ぶ。thunk 共有 176/132 箇所） | 不要（意味名だけ反映） |"}
+  - {target: 0xFA5, status: hypothesis, text: "| R-2 | **解明** | qword は **103.0/102.0 のしきい double**。0xFA5/0xFAB は代替 ID ではなく **menu.xml 系 float パラメータキー**（`TileMenu+0x18` のツリー、ゲッター 0x588BD0／セッター経路 0x58B220→0x58CA00）。登録 index・格納 this は不変で、`param4005 ≤ 103.0` のときだけ ID を +0x14 にミラーし、窓 1024 のレイアウト寸法（`max(子範囲,10.0)+100.0`）を param4011 へ保存 | 任意（UI 寸法補正。省略可） |"}
+  - {target: 0x310, status: hypothesis, text: "| R-3 | **解明** | out スロットは save のローカル dword **esp0−0x310**（0x5024A4 cmp と同一・0x502435 でゼロクリア・param_9 として push）、load は **esp0−0x30C**。パーサ out 配列＝push 引数スロット列そのもの（base=entry+0x20、`lea esi,[esp+0x48]`@0x4FAEA8 実測）。**非ゼロ性のみ param_4（詳細表ゲート）として消費**される — 「完全 inert」から厳密化 | 要（診断保存フラグの意味確定） |"}
+  - {target: 0xA69740, status: hypothesis, text: "| R-4 | menu.xml 系 float パラメータ（4005/4011/4061/4062..）の**業務名称と値域**。名称文字列は EXE 内に存在せずディスク XML 側（`Menus\\...\\menu.xml`／`CharGen\\race_sex_menu.xml` — 0xA69740 帯が同機構の存在を裏付け）。4005 の値が 102/103/6006/6007 しきいで分岐する意味（コード参照説）は未確定 | 低 |"}
+  - {target: 00584980, status: hypothesis, text: "| R-5 | `FUN_00584980` が辿る「UI 窓 ID **1024**（0x400）」の具象身元（どのダイアログコンテナか）と、返り値（+100 余白付き寸法）の表示系での読み手一覧 | 低 |"}
+  - {target: 0x45274B, status: hypothesis, text: "- §1: `8B 50 14 / 8B CE / FF D2` @0x45274B..（Insert の slot5 呼出）、`8B 50 18 / 57 / 8B CE / FF D2`"}
+  - {target: 0x7C2A79, status: hypothesis, text: "@0x7C2A79..（dtor の slot6 呼出）、`83 C1 0C E9 A8 C8 F5 FF` @0x4F0F60、"}
+  - {target: 0x44D822, status: hypothesis, text: "`8B 35 AC 3E B3 00` @0x44D822（フリーリスト頭）、`BA 0C 00 00 00 / F7 E2` @0x44D777（補充 12B 換算）。"}
+  - {target: 0x591CC5, status: hypothesis, text: "- §2: `DC 1D 78 97 A6 00` @0x591CC5（fcomp 102.0）、`DC 1D 68 97 A6 00` @0x591CDE（fcomp 103.0）、"}
+  - {target: 0x591CB6, status: hypothesis, text: "`68 A5 0F 00 00` @0x591CB6/0x591CD2、`68 AB 0F 00 00` @0x591D03、`0x4059C00000000000`@0xA69768=103.0d、"}
+  - {target: 0x40598000, status: hypothesis, text: "`0x4059800000000000`@0xA69778=102.0d、`DC 1D F0 09 A3 00` 帯（+100.0）@0x584A88 付近。"}
+  - {target: 0x4FAEA8, status: hypothesis, text: "- §3: `8D 74 24 48` @0x4FAEA8（out 配列 base=&entry+0x20）、`8D 6C 24 10 / 55` @0x50241D（&esp0−0x310 push）、"}
+  - {target: 0x502435, status: hypothesis, text: "`C7 44 24 34 00 00 00 00` @0x502435（ゼロクリア）、`83 7C 24 10 00` @0x5024A4（同一スロット cmp）、"}
+  - {target: 0x50254D, status: hypothesis, text: "`8D 5C 24 14` @0x50254D / `C7 44 24 38` @0x502565 / `83 7C 24 14 00` @0x5025D4（load 側 triple）。"}
 
 # v253_port_saveslot_residuals5.md — 移植セーブ経路残点第5束（R-1..R-3 裁定＋v248 訂正ドラフト2件）
 

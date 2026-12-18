@@ -6,6 +6,59 @@ kind: 裁定
 targets: 0xFAE, 0x5C1B80, 0x40C, 0x558, 0x5AA3A0, 0x5B1A40, 0x9F67FA, 0x9F76FA, 0xB3B5D4, 0xFA8, 0xFAA, 0xFD0
 evidence: 確定(命令), 確定, 部分確定
 created: 2026-11-19
+split: none
+claims:
+  - {target: 0x40C, status: hypothesis, text: "# v558 — U2 裁定書: RaceSexMenu(0x40C) のページ構成・枚数・並び順・切替経路（ai-todo #162）"}
+  - {target: 0x5C4340, status: hypothesis, text: "| 2 | 枚数と並び順 | **[確定(命令)]** | **21 ページ**（5 タブではない）。`0x5C4340 AddPane` が 21 回呼ばれ、`this+0x40/+0x44/+0x48/…/+0x90` に順に格納される。ページ名（GMST）と順序は §1.1。 |"}
+  - {target: 0x2c, status: hypothesis, text: "| 3 | タブ切替の入力経路 | **[部分確定]** | **`<tab>` 要素も「タブ」という概念も存在しない**（[確定負]）。切替はコードが `SetTrait([menu+0x2c], user0=0xFAE, index)` を書く方式で、EXE 全域に 5 つの実装型がある（`(cur±1) & mask` の循環 3 箇所 + `arg+1` 2 箇所）。**RaceSexMenu 自身の呼出元の特定が未完**（残点 V-558-1）。 |"}
+  - {target: 0x9F67FA, status: hypothesis, text: "`0x9F67FA`〜`0x9F76FA` で各 String オブジェクトが**英語既定値＋GMST 名**で初期化される（`mov ecx, <String オブジェクト>` の直後に 2 つのリテラル: 表示既定値と `s*` GMST 名）。"}
+  - {target: 0x40, status: hypothesis, text: "| 0 | `+0x40` | `Main` | `sMain` | 0x9F67FA |"}
+  - {target: 0x44, status: hypothesis, text: "| 1 | `+0x44` | `Race` | `sRace` | 0x9F681A |"}
+  - {target: 0x48, status: hypothesis, text: "| 2 | `+0x48` | `Hair` | `sHair` | 0x9F685A |"}
+  - {target: 0x4C, status: hypothesis, text: "| 3 | `+0x4C` | `Face` | `sFace` | 0x9F683A |"}
+  - {target: 0x50, status: hypothesis, text: "| 4 | `+0x50` | `Shape` | `sShape` | 0x9F69BA |"}
+  - {target: 0x54, status: hypothesis, text: "| 5 | `+0x54` | `Tone` | `sTone` | 0x9F69DA |"}
+  - {target: 0x58, status: hypothesis, text: "| 6 | `+0x58` | `General(Face)` | `sGeneralFace` | 0x9F6A3A |"}
+  - {target: 0x5C, status: hypothesis, text: "| 7 | `+0x5C` | `Brow` | `sBrow` | 0x9F6A5A |"}
+  - {target: 0x60, status: hypothesis, text: "| 8 | `+0x60` | `Cheeks` | `sCheeks` | 0x9F6A7A |"}
+  - {target: 0x64, status: hypothesis, text: "| 9 | `+0x64` | `Chin` | `sChin` | 0x9F6A9A |"}
+  - {target: 0x68, status: hypothesis, text: "| 10 | `+0x68` | `Forehead` | `sForehead` | 0x9F6ABA |"}
+  - {target: 0x6C, status: hypothesis, text: "| 11 | `+0x6C` | `Jaw` | `sJaw` | 0x9F6ADA |"}
+  - {target: 0x70, status: hypothesis, text: "| 12 | `+0x70` | `Mouth` | `sMouth` | 0x9F6AFA |"}
+  - {target: 0x74, status: hypothesis, text: "| 13 | `+0x74` | `Nose` | `sNose` | 0x9F6B1A |"}
+  - {target: 0x78, status: hypothesis, text: "| 14 | `+0x78` | `General(Skin)` | `sGeneralSkin` | 0x9F6B3A |"}
+  - {target: 0x7C, status: hypothesis, text: "| 15 | `+0x7C` | `Beard` | `sBeard` | 0x9F6B7A |"}
+  - {target: 0x80, status: hypothesis, text: "| 16 | `+0x80` | `Eye shades` | `sEyesTex` | 0x9F76BA |"}
+  - {target: 0x84, status: hypothesis, text: "| 17 | `+0x84` | `Eyebrows` | `sEyebrows` | 0x9F6B9A |"}
+  - {target: 0x88, status: hypothesis, text: "| 18 | `+0x88` | `Mouth(Lips)` | `sMouthLips` | 0x9F6BBA |"}
+  - {target: 0x8C, status: hypothesis, text: "| 19 | `+0x8C` | `Nose shades` | `sNoseTex` | 0x9F76DA |"}
+  - {target: 0x90, status: hypothesis, text: "| 20 | `+0x90` | `Hair Color` | `sColor` | 0x9F76FA |"}
+  - {target: 0x5C3110, status: hypothesis, text: "* フィールド↔名前の対応は `0x5C3110(this, name)`（名前→ページのフィールドを返す連鎖比較）で機械確定（`0x5C3236`〜`0x5C33F0`）。"}
+  - {target: 0x48, status: hypothesis, text: "* 注意: `Hair`(+0x48) と `Face`(+0x4C) はフィールド順がこの順。String の初期化順（Face→Hair）とは異なるので**並び順はフィールド順で判断**した。"}
+  - {target: 0x558, status: hypothesis, text: "* `race_window`（id 1, 500x558, `clipwindow`）＝ページの親。`xscroll` でスクロールバー（id 20）と連結。"}
+  - {target: 0x28, status: hypothesis, text: "5C4369  eax = arg3                     ; 親（this+0x28 = メニューの tile）"}
+  - {target: 0x585410, status: hypothesis, text: "5C437A  call 0x585410                  ; テンプレートから tile を生成"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "5C4381  eax = arg?  ; cmp eax,-1 → 自動採番 [0xB3B5D4]++ （0xB3B5D4 は ctor で 200 に初期化）"}
+  - {target: 0xFA8, status: hypothesis, text: "5C43F5  SetTrait(pane, 0xFA8 /*id*/,     float(index))"}
+  - {target: 0xFD0, status: hypothesis, text: "5C4403  GetTrait(pane, 0xFD0 /*childcount*/) - 1.0(f64 0xA2F928)"}
+  - {target: 0xFAA, status: hypothesis, text: "5C4421  SetTrait(pane, 0xFAA /*listindex*/, float(childcount-1))"}
+  - {target: 0xFAE, status: hypothesis, text: "5C4435  SetTrait(pane, 0xFAE /*user0*/,     float(index))   ← ページ番号"}
+  - {target: 0x94, status: hypothesis, text: "5C4444  mov [ebx + edx*4 + 0x94], esi                       ← ページ配列 this+0x94"}
+  - {target: 0x5C3BE0, status: hypothesis, text: "`0x5C3BE0`（vtable `+0x20`）が `[esi + arg*4 + 0x94]` でページを引いてスクロール位置（user6/user7）を更新する＝**`this+0x94` はページ配列**であることの裏付け。"}
+  - {target: 0x5CA010, status: hypothesis, text: "すべて head `0x5CA010` 内。呼出順に格納先フィールドが `+0x40, +0x44, +0x48, +0x4C, +0x50, +0x54, +0x58, +0x5C, +0x60, +0x64, +0x68, +0x6C, +0x70, +0x74, +0x78, +0x7C, +0x80, +0x84, +0x88, +0x8C, +0x90` と進む（`mov dword ptr [esi + 0xNN], eax` を各サイトで実読）。"}
+  - {target: 0xFAE, status: hypothesis, text: "EXE 全域の `SetTrait(…, 0xFAE, …)` 322 箇所のうち、**メニュー根 tile（`[this+0x2C]`）**に書くものは 5 箇所:"}
+  - {target: 0x5AA842, status: hypothesis, text: "| `0x5AA842` | `0x5AA3A0` | `(cur - 1) & mask`（循環・前へ） |"}
+  - {target: 0x5AB26A, status: hypothesis, text: "| `0x5AB26A` | `0x5AADC0` | `cur - 1` |"}
+  - {target: 0x5B1C0D, status: hypothesis, text: "| `0x5B1C0D` | `0x5B1A40` | `(cur - 1) & mask`（循環） |"}
+  - {target: 0x5B3653, status: hypothesis, text: "| `0x5B3653` | `0x5B2B70` | `cur - 1` |"}
+  - {target: 0x5C1C23, status: hypothesis, text: "| `0x5C1C23` | `0x5C1B80` | `arg + 1`（`arg < 0` なら書かない） |"}
+  - {target: 0x558, status: hypothesis, text: "* `:147` `<!-- PAGES LAYOUT -->` セクション。`:148` `race_window`（500x558, clipwindow）"}
+  - {target: 0xFAE, status: hypothesis, text: "`user0=0xFAE` / `user1=0xFAF` / `user5=0xFB3` / `user7=0xFB7` / `id=0xFA8` / `listindex=0xFAA` / `childcount=0xFD0` / `font=0xFD3` / `wrapwidth=0xFD4`。メニュー型 `RaceSexMenu=0x40C`。"}
+  - {target: 0x3EB, status: hypothesis, text: "1. **移植の 5 タブ（Name / Race / Attributes / Skills / Appearance）は原版の構造ではない。** 原版は 21 ページの**単一ページ送り**で、`Attributes`/`Skills` は StatsMenu（別メニュー 0x3EB）の担当、名前入力は Main ページ内。"}
+  - {target: 0x5AA3A0, status: hypothesis, text: "| V-558-1 | RaceSexMenu 自身のページ送り呼出元（`0x5AA3A0`/`0x5B1A40`/`0x5C1B80` 等のどれを、どの入力（Done ボタン/左右キー/クリック）で呼ぶか） | 中 |"}
+  - {target: 0x5C1B80, status: hypothesis, text: "| V-558-2 | AddPane の index 引数の実値（0 始まりか 1 始まりか。`0x5C1B80` が `arg+1` を書くため ±1 のずれが有り得る） | 中 |"}
+  - {target: 0x41B, status: hypothesis, text: "| V-558-3 | `Main` ページの内容（名前入力 `TextEditMenu`(0x41B) を開くか、性別トグルか） | 中 |"}
+  - {target: 0xFAE, status: hypothesis, text: "`v558_1`〜`v558_6`（EXIT=0）: XML 構造抽出／`0xFAE` 全参照の文脈／user0 書き手 3 種／AddPane・AddButton 呼出元／ページ名グローバル→リテラル解決（`mov ecx, imm32` + 直後リテラル）／ページ名 String の全出現。"}
 
 # v558 — U2 裁定書: RaceSexMenu(0x40C) のページ構成・枚数・並び順・切替経路（ai-todo #162）
 

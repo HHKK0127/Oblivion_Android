@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x419A70, 0xA3F43C, 0xA5C4E0, 0xB02BB8, 0x1B9B, 0x404400, 0xA280B0, 0xA280B4, 0xA5C5E8, 0xA62820, 0xA6283C, 0x009E39F2
 evidence: 本文参照
 created: 2026-10-30
+split: none
 
 # V210: 移植のみ84キーの出所特定（rel1 §5-2 の追跡）
 

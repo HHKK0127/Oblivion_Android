@@ -6,6 +6,17 @@ kind: 確定
 targets: 0x543, 0x58F1AC, 0x58F1C6, 0x58F1D6
 evidence: 確定(命令), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x58F1AC, status: hypothesis, text: "`du = width / filewidth`、`dv = height / fileheight`（`0x58F1AC` / `0x58F1C6` 系、`/mnt/d/re/objdump_text.txt:578637-578658`）。"}
+  - {target: 0x40, status: hypothesis, text: "既定 `filewidth = texW = 64`、`fileheight = texH = 128`（zoom=100、`[esi+0x40]=1.0`、v755 §3）。`[確定(命令)]`（v755 の実読・本回は objdump 行の存在のみ再確認）"}
+  - {target: 0x32, status: hypothesis, text: "top     x=0, y=-32（親=bar, y=-me.height）                          20 x 32     x[0,20)  y[0,32)            (0.0000,0.0000)-(0.3125,0.2500)             x=0..19 y=0..31（20x32、上矢印）"}
+  - {target: 0x32, status: hypothesis, text: "bottom  x=0, y=543（親=bar, y=parent.height）                       20 x 32     x[0,20)  y[98,130)           (0.0000,0.765625)-(0.3125,1.015625)         y96..127 が本来の下矢印（20x32）。crop 内は y98..127 の 18x30"}
+  - {target: 0x32, status: hypothesis, text: "- 左列 x0..19: y0..31 上矢印（20x32）、y32..73 中央ノブ（14x42）、y74..95 は x7..11 の縦ステム、y96..127 下矢印（20x32）。"}
+  - {target: 0x58F1AC, status: hypothesis, text: "9-slice の「角を固定して辺だけ伸ばす」分割処理はこの経路に無い（`0x58F1AC`..`0x58F1D6`、`tmp/re/v755_9slice_uv.md` §2）。`[確定(命令)]`"}
+  - {target: 0x543, status: hypothesis, text: "- bar は 1 枚の縦線画像を 20x543 の矩形へ割り当てる（伸縮/繰り返しの別問題は §停止条件判定の未確認参照）。`[部分確定]`"}
+  - {target: 0x32, status: hypothesis, text: "- **差 0 のパーツ**: `top` の crop 範囲 x[0,20) y[0,32) 内の alpha>0 bbox は 20x32 @(0,0) で、描画矩形 20x32 と**寸法差 0**（clamp 切れなし）。`marker` も crop 高 42 に対し内容高 42 で高さ方向の差は 0（幅は内容 14 対 矩形 20 で左右 3px ずつ透明余白）。`[部分確定]`（実行で観測）"}
+  - {target: 0x543, status: hypothesis, text: "- **差があるパーツ**: `bar` の crop 範囲 20x543 に対し内容は x39..43 の 5x128 の縦線のみ（幅 -15、高さは 128 行を 543 へ伸縮/繰り返し）。`bottom` は内容が crop 範囲の先頭 2 行外と下端 2 行外にまたがる。`[部分確定]`"}
 
 # v921 — scrollbar アトラス（all_general_scrollbar.dds）の crop 定義と 9-slice 判定
 

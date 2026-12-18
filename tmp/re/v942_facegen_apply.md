@@ -6,6 +6,126 @@ kind: 確定
 targets: 0x5538f0, 0x55a190, 0x55a3b0, 0x55a6f0, 0x55a800, 0xfae, 0xa64c48, 0xa64c58, 0x3f800000, 0x54f6c0, 0x551da0, 0x552310
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x3226, status: hypothesis, text: "group 0 cnt 56 M 50 end_off 0x3226"}
+  - {target: 0x416e, status: hypothesis, text: "group 1 cnt 26 M 30 end_off 0x416e"}
+  - {target: 0x5ec1, status: hypothesis, text: "group 2 cnt 33 M 50 end_off 0x5ec1"}
+  - {target: 0x5ec5, status: hypothesis, text: "group 3 cnt 0 M 0 end_off 0x5ec5"}
+  - {target: 0x18, status: hypothesis, text: "- 係数ブロックは **4 個の行列コンテナ（stride 0x18）を 2×2 に並べた 96 B**。1 コンテナのレイアウトは `+0x00=rows(int32), +0x04=cols(int32), +0x0c=data(float*), +0x10=end(float*)`。 [確定(命令)]"}
+  - {target: 00552880, status: hypothesis, text: "- 次元設定 `FUN_00552880`（0x552880）の命令（`/tmp/opencode/v942_fn_552880.txt`）:"}
+  - {target: 0x32, status: hypothesis, text: "552892 push 0x32"}
+  - {target: 0x32, status: hypothesis, text: "552894 mov DWORD PTR [esi],0x32          ; cell0 rows=50"}
+  - {target: 0x4, status: hypothesis, text: "55289a mov DWORD PTR [esi+0x4],0x1       ; cell0 cols=1"}
+  - {target: 0x18, status: hypothesis, text: "5528b1 mov DWORD PTR [esi+0x18],0x1e     ; cell1 rows=30"}
+  - {target: 0x1c, status: hypothesis, text: "5528b8 mov DWORD PTR [esi+0x1c],0x1      ; cell1 cols=1"}
+  - {target: 0x30, status: hypothesis, text: "5528cf mov DWORD PTR [esi+0x30],0x32     ; cell2 rows=50"}
+  - {target: 0x34, status: hypothesis, text: "5528d6 mov DWORD PTR [esi+0x34],0x1      ; cell2 cols=1"}
+  - {target: 0x48, status: hypothesis, text: "（cell3 offset 0x48 は未設定 = 0 次元）"}
+  - {target: 0x00, status: hypothesis, text: "0        0x00          50×1              FGGS (200 B)     EGM 対称モード 0..49   (slot0)"}
+  - {target: 0x18, status: hypothesis, text: "1        0x18          30×1              FGGA (120 B)     EGM 非対称モード 50..79 (slot1)"}
+  - {target: 0x30, status: hypothesis, text: "2        0x30          50×1              FGTS (200 B)     EGT 対称モード 0..49   (テクスチャ)"}
+  - {target: 0x48, status: hypothesis, text: "3        0x48          0×1 (未使用)       (なし)           テクスチャ非対称 A=0"}
+  - {target: 005ca010, status: hypothesis, text: "`FUN_005ca010`（0x5ca010）は 90 個の `call 0x5c93f0` を持つ（`grep -c 'call   0x5c93f0' /tmp/opencode/v942_fn_5ca010.txt` → `90`）。`FUN_005c93f0` は引数 `param_5`/`param_6` から `user7 (0xfb5)=param_5+1`、`user8 (0xfb6)=param_6` を書き、Shape 55 本（selector=0, control 0..54） / Tone 29 本（selector=1, control `{0..19,22..26,28..31}`） / 非モーフ 6 本（selector=-1）を供給する（v937 の全件表と一致）。 [確定(命令)]"}
+  - {target: 005c6390, status: hypothesis, text: "`FUN_005c6390`（0x5c6390）の UI 値→目標値変換: [確定(命令)]"}
+  - {target: 0xfb6, status: hypothesis, text: "5c64e7 push 0xfb6"}
+  - {target: 0x588bd0, status: hypothesis, text: "5c64ec call 0x588bd0          ; user8 (selector) 取得"}
+  - {target: 0x9828c0, status: hypothesis, text: "5c64f1 call 0x9828c0          ; float→int"}
+  - {target: 0xfae, status: hypothesis, text: "5c64ff push 0xfae             ; user0 (UI 値 0..1)"}
+  - {target: 0x5c6539, status: hypothesis, text: "5c6504 jne 0x5c6539           ; selector != 0 → Tone 分岐"}
+  - {target: 0xfae, status: hypothesis, text: "- 比較対象の 2 個の `0xfae` 値が一致する場合は `S = RACE+0xa4`（>0 のとき）それ以外 `3.0f`（EXE VA `0xa46c30`、実測 `3.0`）、不一致なら `S = RACE+0xa0`（>0 のとき）それ以外 `5.0f`（EXE VA `0xa31e2c`、実測 `5.0`）。 [確定(命令)]（分岐選択の意味は未確認）"}
+  - {target: 0x14, status: hypothesis, text: "5c650f fld  DWORD PTR [esp+0x14]   ; S"}
+  - {target: 0x18, status: hypothesis, text: "5c6517 fstp DWORD PTR [esp+0x18]"}
+  - {target: 0x1c, status: hypothesis, text: "5c651b fld  DWORD PTR [esp+0x1c]   ; u0"}
+  - {target: 0xa46e48, status: hypothesis, text: "5c6550 fmul QWORD PTR ds:0xa46e48   ; 20.0 (double 実測 20.0)"}
+  - {target: 0xa3f3e8, status: hypothesis, text: "5c6556 fsub QWORD PTR ds:0xa3f3e8   ; 10.0 (double 実測 10.0)"}
+  - {target: 0x5539e0, status: hypothesis, text: "- `5c65c0 call 0x5539e0` の引数はスタックから `(arg1=ローカル係数ブロック, arg2=selector, arg3=0, arg4=controlIndex, arg5=t)`（`5c656b` で push したスロットを `fstp [esp]` で t に上書きし、`5c65a1` controlIndex、`5c65a2` 0、`5c65b7` selector、`5c65bf` ブロック、`5c65c5 add esp,0x14`）。 [確定(命令)]"}
+  - {target: 005539e0, status: hypothesis, text: "- `FUN_005539e0` の前に、`FUN_005538f0(block, selector, 0, controlIndex)` が呼ばれる（0x5538f0、`553a79 call 0x5538f0`）。 [確定(命令)]"}
+  - {target: 005538f0, status: hypothesis, text: "- `FUN_005538f0` は `k = arg3 + arg2*2` を取り（`553919..553922 lea ebx,[eax+ecx*2]`）、`DAT_00b39b80+0x88+k*0x10` の control 配列から `FUN_0054f6c0(this, controlIndex)`（0x54f6c0、entry stride `0x34`、`54f6f0 imul eax,eax,0x34`）で entry を得て、`FUN_005523c0(entry, &temp, block+k*0x18)` を呼び、`temp` の先頭 float を返す（`55398b call 0x5523c0; 5539a8 mov edx,[esi+0xc]; 5539af fld DWORD PTR [edx]`）。 [確定(命令)]"}
+  - {target: 005523c0, status: hypothesis, text: "- `FUN_005523c0`（0x5523c0）は通常の行列積: `out = entry(1×M) × blockCell(M×1)`。事前に `entry.cols == blockCell.rows` を検査（`5523d2 cmp eax,[ebp]`）、内部で"}
+  - {target: 005539e0, status: hypothesis, text: "`FUN_005539e0`（0x5539e0）の手順: [確定(命令)]"}
+  - {target: 0x4, status: hypothesis, text: "553a33 shl esi,0x4                  ; esi = k*16"}
+  - {target: 0x8c, status: hypothesis, text: "553a38 mov eax,[esi+ecx+0x8c]       ; group k entry vector begin"}
+  - {target: 0x90, status: hypothesis, text: "553a47 mov ecx,[esi+ecx+0x90]       ; end"}
+  - {target: 0x34, status: hypothesis, text: "553a54..553a65                       ; count = (end-begin)/0x34, controlIndex 範囲チェック"}
+  - {target: 0x5538f0, status: hypothesis, text: "553a79 call 0x5538f0                 ; current = w·x"}
+  - {target: 0x54, status: hypothesis, text: "553a90 fsub DWORD PTR [esp+0x54]     ; delta = target - current"}
+  - {target: 0x54f6c0, status: hypothesis, text: "553ab1 call 0x54f6c0                 ; entry = controlWeights[controlIndex]"}
+  - {target: 0x552730, status: hypothesis, text: "553ab8 call 0x552730                 ; entry(1×M) → 転置 M×1 を temp へ"}
+  - {target: 0x552310, status: hypothesis, text: "553ad2 call 0x552310                 ; out2 = temp * delta"}
+  - {target: 0x551da0, status: hypothesis, text: "553ae4 call 0x551da0                 ; blockCell += out2"}
+  - {target: 00552730, status: hypothesis, text: "- `FUN_00552730`（0x552730）は転置コピー: `5527ac add edi,1; 5527af fld DWORD PTR [ecx+edi*4-4]; 5527b3 fstp DWORD PTR [eax+ebp*4]`（転置先 dims は `[esi+4]×[esi]` で `FUN_00552240` に渡す）。 [確定(命令)]"}
+  - {target: 00552310, status: hypothesis, text: "- `FUN_00552310`（0x552310）は行列×スカラ: `552384 fld DWORD PTR [esi]; 552386 fmul DWORD PTR [esp+0x1c]; 55238a fstp DWORD PTR [ebx]`（`[esp+0x1c]` = 第 2 スタック引数 = delta）。 [確定(命令)]"}
+  - {target: 00551da0, status: hypothesis, text: "- `FUN_00551da0`（0x551da0）は同次元チェック後、`551e44 fld DWORD PTR [ebx]; 551e46 fadd DWORD PTR [esi]; 551e48 fstp DWORD PTR [esi]` で `this += arg`（要素ごと加算）。 [確定(命令)]"}
+  - {target: 005221c0, status: hypothesis, text: "- `FUN_005221c0(npc, outBlock)`（0x5221c0）: `552880(outBlock)` で 50/30/50/0 次元を初期化。NPC に RACE が無い（`[esi+0xe8]==0`）なら `5538d0()`（`5538e3 add eax,0x8`、`DAT_00b39b80+8` を返す）を `FUN_005528f0` で複製。RACE がある場合は `vtable+0x128(0x45)` の戻りで `NPC+0x168` か `NPC+0x108` を選び（`5221fe..522206`）、`FUN_00552990(race+0x29c, npcBlock, outBlock, 0, 0.0)` を呼ぶ（`52220c..522222`）。 [確定(命令)]"}
+  - {target: 00552990, status: hypothesis, text: "- `FUN_00552990`（0x552990）は引数 `(param_1, param_2, param_3=出力, param_4=0, param_5=0.0)`。2×2 の 4 セルについて出力 dims を `param_1` から取って確保し、`param_4==0` 経路では `FUN_00552530(this=param_1セル, temp, param_2セル)` の結果を `param_3` へ `FUN_005520e0` でコピー（`552c9e..552cb7`）。 [確定(命令)]"}
+  - {target: 00552530, status: hypothesis, text: "- `FUN_00552530`（0x552530）は `temp[i] = param_2[i] + param_1[i]`（`5525e9 fld DWORD PTR [ebx]; 5525eb fadd DWORD PTR [esi]; 5525ed fstp DWORD PTR [ebp+0x0]`）。よって **`FUN_00552990` の利用経路（param_4=0, param_5=0）は `out = RACE既定 + NPC係数` の要素ごと和**。片方 null なら他方を `FUN_005528f0` で複製。 [確定(命令)]"}
+  - {target: 0xa2faa8, status: hypothesis, text: "4. selector==0（`0xa2faa8 = 0.0f`、実測）のときだけ、顔モデルの virtual call 後に **`FUN_00558840` を `param_2 = BlockB`（ローカル delta ブロック）, `param_4 = 1.0f`（`5c6728 fld1; 5c6732 fstp [esp]`）, `param_5 = 0`（`5c672f push 0`）で呼ぶ**（`5c672d..5c6741`; 引数スタックは `push 0` / `push 1.0` / `push ebp` / `lea ecx,[esp+0x3c]`=`BlockB`）。つまり即時 EGM 適用は **全ブロックではなく増分 `BlockB` のみ**を加える（現在のメッシュは既に旧形状を保持している前提）。 [確定(命令)]"}
+  - {target: 005c6860, status: hypothesis, text: "- `FUN_005c6860`（0x5c6860）は `FUN_00552990` で `RACE+NPC` のローカルブロックを作り、`FUN_005538f0` で現在値 `c = w·x` を取得する（decompiled 331638-331716 / 実命令 `5c6a03 call 0x5538f0`）。 [確定(命令)]"}
+  - {target: 0xa4, status: hypothesis, text: "- 選択された上限 `S`（`RACE+0xa4` か 3.0 / `RACE+0xa0` か 5.0、5c6860 内 `5c6948..5c697a`）に対し:"}
+  - {target: 0xa6d3c8, status: hypothesis, text: "- selector!=0（Tone）: `u0 = (c - (-10.0)) / 20.0 = (c + 10) / 20`（EXE `0xa6d3c8 = -10.0` double、`0xa46e48 = 20.0` double）。"}
+  - {target: 0x10, status: hypothesis, text: "- Q 内に 2 本のモード配列（stride 0x10）: slot0 の `begin=[Q+8], end=[Q+0xc]`、slot1 の `begin=[Q+0x18], end=[Q+0x1c]`（`5589e4..558a14`, `558ac0..558b2f`）。各要素は **0x14 B のモードレコード**で個数 = `(end-begin)/0x14`（`0x66666667 sar 3` の divide-by-20 マジック）。 [確定(命令)]"}
+  - {target: 0x10, status: hypothesis, text: "- 外側ループ `uStack_74` は 0,0x10 の 2 回（slot=0,1、`558aa8..558ab2`, `559137..559145`）。slot ごとに参照する係数セルは `param_2 + slot*0x18`（`558b53 lea edx,[esi+esi*2]; 558b5d lea esi,[eax+edx*8]`; `558b78..558b94` は `esi+0` を cell0、`slot=1` は `param_2+0x18=cell1`）。 [確定(命令)]"}
+  - {target: 0xa64b60, status: hypothesis, text: "- slot のレコード数は cell.rows 以下でなければエラー: `558a14 cmp [ecx],ebx; 558a16 jb 558ae3` → 文字列 `\"FaceGen - Tried to apply a coordinate that did not match the EGM basis.\"`（0xa64b60）。cell0 rows=50、cell1 rows=30 なので **slot0 の個数 ≤50、slot1 の個数 ≤30**。EGM の S=50/A=30 と一意に対応。 [確定(命令)]"}
+  - {target: 0x14, status: hypothesis, text: "- レコード選択・係数参照は **同一インデックス m**: セル要素アドレス `edi = cell.data + cell.cols * m * 4`（`558b8e..558bce`; cols=1）と EGM レコード `begin + 0x14*m`（`558c37 mov edx,[esi+4]; 558c3a mov eax,[esp+0x2c]; 558c3e mov esi,[edx+eax+8]`）が同じ `m` を使う。モード名テーブル・並び替えは無い。 [確定(命令)]"}
+  - {target: 00557e60, status: hypothesis, text: "- **FGTS（cell2, 50 floats）→ EGT 50 モード（`FUN_00557e60` が `param_2 + 0x30` を指す。EGT 側エラー文字列 `\"FaceGen - Tried to apply a coordinate that did not match the EGT basis.\"`）**"}
+  - {target: 00558840, status: hypothesis, text: "`FUN_00558840`（0x558840、`ret 0x10` = 4 スタック引数）の引数: [確定(命令)]"}
+  - {target: 0x18, status: hypothesis, text: "[E+4]      = param_2 = 係数ブロック（4×0x18 コンテナ）"}
+  - {target: 0xb4, status: hypothesis, text: "[E+8]      = param_3 = オブジェクト（+0xb4 にメッシュ/ロック情報、+8 に頂点数）"}
+  - {target: 0x3f800000, status: hypothesis, text: "[E+12]     = param_4 = float 重み（全呼出で 1.0 = 0x3f800000; 5c6390 は fld1 で push）"}
+  - {target: 0x20, status: hypothesis, text: "558b97 mov ecx,[esp+0x20]       ; this"}
+  - {target: 0x94, status: hypothesis, text: "558bd3 fmul DWORD PTR [esp+0x94]; * param_4"}
+  - {target: 0x14, status: hypothesis, text: "558be9 fstp DWORD PTR [esp+0x14]; fVar4 = x[m] * param_4 * scale[m]"}
+  - {target: 0x14, status: hypothesis, text: "558bef fcomp DWORD PTR [esp+0x14]"}
+  - {target: 0x44, status: hypothesis, text: "558bf5 test ah,0x44"}
+  - {target: 0x559122, status: hypothesis, text: "558bf8 jnp 0x559122             ; fVar4 == 0 ならモード全体を skip"}
+  - {target: 0x14, status: hypothesis, text: "- モードレコード（0x14 B）の消費フィールド: [確定(命令)]"}
+  - {target: 0x00, status: hypothesis, text: "record+0x00  f32   scale（EGM ファイルのモード scale）"}
+  - {target: 0x08, status: hypothesis, text: "record+0x08  s16*  delta_begin（V×3 の s16 配列）"}
+  - {target: 0x0c, status: hypothesis, text: "record+0x0c  s16*  delta_end（末尾ポインタ; 境界チェック用）"}
+  - {target: 0x04, status: hypothesis, text: "record+0x04/+0x10 は 558840 では未参照（ロード側 0x6f0a00 がベクタ領域を初期化）"}
+  - {target: 0xc, status: hypothesis, text: "558c42 cmp esi,[edx+eax+0xc]        ; record+0xc が end"}
+  - {target: 0x6, status: hypothesis, text: "558c/558d.. add esi,0x6; add dst,0xc; 頂点数分ループ"}
+  - {target: 0x54, status: hypothesis, text: "- 書き込み先: `param_5 != 0` なら `base=param_5`、`param_5 == 0` なら `local_64`（virtual `+0x54` の頂点配列）または `local_30`（`FUN_00728b60` が返した頂点バッファ、stride `local_2c`）。`local_64` が非 0 のときは更新後に `local_30 + stride*i` へコピーする二重バッファ経路（`558d14..558d2e`, `558f5e..558f78`）。全経路で式は `v' = base + (float)(int16)delta * fVar4`。 [確定(命令)]"}
+  - {target: 0x15aa8, status: hypothesis, text: "imperial/head  366644  1275  461   36  6  0x15aa8    0x59094    0x59834  True (461)"}
+  - {target: 0x178f8, status: hypothesis, text: "khajiit/head   413625  1501  319   35  6  0x178f8    0x64a51    0x64fb9  True (319)"}
+  - {target: 0x1ccb0, status: hypothesis, text: "argonian/head  525474  1918 1022   35  8  0x1ccb0    0x7f41b    0x804a2  True (1022)"}
+  - {target: 006f4b50, status: hypothesis, text: "- ファイル上の 1 レコード: `Md` = `u32 N + label[N] + f32 scale + V×(s16 dx,dy,dz)`（1 本 `4+N+4+V*6` B）、`Ms` = `u32 N + label[N] + i32 L + i32[L] VtxIdxList`（1 本 `4+N+4+4*L` B）。Ms の全 `L` の合計が `K` に一致し、VtxIdxList は元メッシュ頂点 `0..V-1` を指す。V+K 頂点の後半 K 個は Ms 各エントリの移動先（target）頂点で、パーサ `FUN_006f4b50` が Ms エントリの `+0x1c` に累積開始 index（初期値 `V`、各エントリで `+L`; decompiled 532936 `local_f8=local_50` → 533036 `entry+0x1c=local_f8` → 533066 `local_f8 += L`）を保存する。 [確定(命令)]"}
+  - {target: 00559330, status: hypothesis, text: "- `FUN_00559330`（0x559330）の TRI ロード:"}
+  - {target: 006f4b50, status: hypothesis, text: "- `FUN_006f4b50` で TRI 本体をパース（`5595e3 call 0x6f4b50`）、`FUN_006f1080` の総頂点数からメッシュ頂点数（`word[[this+8]+0x10+0xb4+8]`）を引いた **K を `[this+8]+0x18` に保存**し、`K*0xc` 配列を `[this+8]+0x14` に確保して追加 K 頂点をコピー（`559720..5597ed`、decompiled 257492-257519）。 [確定(命令)]"}
+  - {target: 0x1c, status: hypothesis, text: "- ラベル付きモーフ集合は `[this+8]+0x1c` に格納（`5596c0..5596d3` / `5596f0..55971b` の `FUN_0075fa90` 先 = `+0x1c`）。分岐 `559699 cmp BYTE PTR [esp+0x4f4],0` が非 0 なら `FUN_0055c3f0`（TRI の Md 先頭ラベル `\"HairMorph\"` だけを 12 B 差分オブジェクトへ抜粋）、0 なら `FUN_0055b000`（全ラベル）を構築（decompiled 257487-257534, 259120-259230）。 [確定(命令)]"}
+  - {target: 0055b000, status: hypothesis, text: "- `FUN_0055b000`（0x55b000）のラベル分類 [確定(命令)]:"}
+  - {target: 00b11ff0, status: hypothesis, text: "- 4 テーブル: 表情 13 件 `PTR_s_Anger_00b11ff0`（Anger/Fear/Happy/Sad/Surprise/DispAnger1..4/DispHappy1..4）→ `+0x8`、修飾 17 件 `PTR_s_BlinkLeft_00b12028`（BlinkLeft/Right, BrowDown/In/Up Left/Right, LookDown/Left/Right/Up, SquintLeft/Right, HeadPitch/Roll/Yaw）→ `+0xc`、音素 16 件 `PTR_s_Aah_00b12070`（Aah..W）→ `+0x10`、カスタム 1 件 `PTR_s_VampireMorph_00b12024`（VampireMorph）→ `+0x14`。ポインタ配列の実体は PE VA 0xb11ff0/0xb12028/0xb12070/0xb12024 で参照文字列を全件確認（`/tmp/opencode/v942_dis_extra.txt` + PE .rdata 読み）。"}
+  - {target: 0055a0c0, status: hypothesis, text: "- 各ラベルについて、**Md（分子列）を先に** `FUN_0055a0c0` オブジェクト（vtable `0xa64c48`、`+4`=float3 差分配列、`+8`=個数 = V）へ、**Ms（統計列）を後に** `FUN_0055a010` オブジェクト（vtable `0xa64c58`、`+4`=int VtxIdxList、`+8`=L、`+0xc`=K 追加頂点の開始 index）へ構築し、同じラベルに両方あれば Ms が上書きして `\"Statistical and Differential FaceGen morphs found for ... Only statistical will be used.\"` を出す（decompiled 258414-258587, 258589-258824）。 [確定(命令)]"}
+  - {target: 0xa64c48, status: hypothesis, text: "VA 0xa64c48 (Md 用, FUN_0055a0c0 が設定): slot0=0x55a150, slot+4=0x55a3b0, slot+8=0x55a190"}
+  - {target: 0xa64c58, status: hypothesis, text: "VA 0xa64c58 (Ms 用, FUN_0055a010 が設定): slot0=0x55a6b0, slot+4=0x55a800, slot+8=0x55a6f0"}
+  - {target: 0xa64ccc, status: hypothesis, text: "VA 0xa64ccc (TRI モーフ表 FUN_0055b000 本体): slot+0x18=0x55ae70(表情表), +0x1c=0x55ae90(修飾表), +0x20=0x55aeb0(音素表), +0x24=0x55aed0(VampireMorph 表)"}
+  - {target: 0055a3b0, status: hypothesis, text: "- **Md 適用（`FUN_0055a3b0`, vtable+4）**（`/tmp/opencode/v942_55a150_6b0.txt`）: arg1 = 出力頂点ディスクリプタ `{float* base(+0), int stride(+4), ...}`、arg2 = 頂点数上限（`min(arg2, this.count)` に clamp）、arg4(float) = 重み（arg3 は本関数では未参照）。`weight` は 0..1 のみ受付（`fldz`/`fld1` 比較 `55a3cd..55a3eb`）。`this` の `+4` の float3 差分配列 (V 個) を先頭から順に `weight` 倍し、`base` を `stride` 間隔で走査した対応する頂点の XYZ に **加算**する（`55a45a fmul st(1)` → `55a477 fadd` 等）。`0x55a190`（vtable+8）も同じく float3 差分×weight を頂点バッファへ加算する別引数形。 [確定(命令)]"}
+  - {target: 0055a800, status: hypothesis, text: "- **Ms 適用（`FUN_0055a800`, vtable+4）**（`/tmp/opencode/v942_55a800_b000.txt`、decompiled 258196-258233）: arg1 同じ頂点ディスクリプタ、arg2 は非 0 チェック、arg3 = ソース頂点配列を `vtable+0x54` で返すオブジェクト、arg4(float) = 重み（0..1 を検査）。`this` の VtxIdxList[k] で宛先頂点 idx を取り、`source[idx]` と追加頂点 `source[base+k]` から `dest[idx] += (source[base+k] - source[idx]) * weight` を計算する（`55a883..55a8e9` で差 `fsub` → `fmul st(1)` → `fadd`）。`0x55a6f0`（vtable+8）は同じ式を直接頂点バッファポインタに対して行う変種。 [確定(命令)]"}
+  - {target: 0055d1b0, status: hypothesis, text: "- `FUN_0055d1b0`（0x55d1b0、decompiled 259752-259867）が頭部ノードの顔アニメーション更新で、`FUN_00728b60` によりメッシュ頂点バッファをロックし、`FUN_005508f0`（ベース頂点コピー）後、顔コントローラ `(**(code **)(*param_1 + 0x9c))()` の重みを読んで次を呼ぶ: [確定(命令)]"}
+  - {target: 0055caa0, status: hypothesis, text: "- `FUN_0055caa0`（0x55caa0）: 音素 0..15、重みはコントローラ `vtable+0x68(i)`、モーフ表 `vtable+0x20`（=0x55aeb0）→ 個別モーフ `vtable+4` 呼出（decompiled 259431-259458）。"}
+  - {target: 0055c850, status: hypothesis, text: "- `FUN_0055c850`（0x55c850）: 表情 0..12、重みはコントローラ `vtable+0x54(i)`、表 `vtable+0x18`（=0x55ae70）→ 個別モーフ `vtable+4` 呼出（decompiled 259330-259357）。実呼出 `55c8e5 call edx` は `push weight; push [esi+0x14]; push [esi+0x18]; push &esi+4` → `call [morphVt+4]`（`/tmp/opencode/v942_55c850.txt`）。"}
+  - {target: 0055c900, status: hypothesis, text: "- `FUN_0055c900`（0x55c900）: 修飾 0..16、重みはコントローラ `vtable+0x5c`（8/11・9/10 は相互連動あり）、表 `vtable+0x1c`（=0x55ae90）→ `vtable+4` 呼出（decompiled 259361-259427）。"}
+  - {target: 0055cb50, status: hypothesis, text: "- `FUN_0055cb50`（0x55cb50）: VampireMorph（index 0）、重みはコントローラ `vtable+0x70(0)`、表 `vtable+0x24`（=0x55aed0）→ `vtable+4` 呼出（decompiled 259462-259489）。"}
+  - {target: 005539e0, status: hypothesis, text: "- **EGM スライダ経路 `FUN_005539e0` → `FUN_00558840` は TRI の `[this+8]+0x1c` や追加頂点 `+0x14`・Md/Ms を参照しない**（`FUN_00558840` が読むのは `[this+8]+8` の EGM オブジェクト Q と係数ブロック cell0/1 のみ）。`FUN_0055d1b0` 側も係数ブロックや si.ctl を参照しない。 [確定(命令)]"}
+  - {target: 0x43ede9, status: hypothesis, text: "- `param_4`: 変位全体のスカラ倍率。`fVar4 = x[m] * param_4 * scale[m]` の第 2 因子。直接呼出 7 箇所（`0x43ede9`, `0x47b3d5`, `0x47c18c`, `0x527b95`, `0x5598a0`, `0x5c6741`, `0x5c753b`）すべて `fld1`/`0x3f800000` = `1.0f`。 [確定(命令)]"}
+  - {target: 0x55a3b0, status: hypothesis, text: "- `param_5`: 基準頂点配列の任意ポインタ（非 null ならその頂点座標を base に取り、null なら in-place バッファ）。全 7 呼出で `push 0` = NULL。`param_5` は TRI の 0..1 重みではなく、TRI 側の重みは Md/Ms 適用メソッド（`0x55a3b0`/`0x55a800` 等）の末尾 float 引数。 [確定(命令)]"}
+  - {target: 5960941e, status: hypothesis, text: "mode  0 scale=9.5960941e-06 res sym=319.5 anti=27962.3"}
+  - {target: 5123758e, status: hypothesis, text: "mode 49 scale=5.5123758e-07 res sym=547.9 anti=23278.6"}
+  - {target: 5274489e, status: hypothesis, text: "mode 50 scale=2.5274489e-06 res sym=24546.7 anti=260.9"}
+  - {target: 9132424e, status: hypothesis, text: "mode 51 scale=1.9132424e-06 res sym=29058.9 anti=307.7"}
+  - {target: 5137247e, status: hypothesis, text: "mode 79 scale=4.5137247e-07 res sym=21576.0 anti=560.3"}
+  - {target: 0x14, status: hypothesis, text: "全セル（FGGS/FGGA/FGTS）を 0、`param_4=1.0` とすると、全モードで `fVar4 = 0 * 1.0 * scale[m] = 0`。`558bed fldz; 558bef fcomp [esp+0x14]; 558bf5 test ah,0x44; 558bf8 jnp 559122` により全モードが skip され、80 モード和 = `[0.0, 0.0, 0.0]`（上記 Python 出力）。変位は厳密に 0。 [確定(命令)]"}
+  - {target: 00558840, status: hypothesis, text: "- `FUN_00558840` の slot ループは cell0（offset 0x00）と cell1（offset 0x18）のみを参照し、cell2（FGTS, offset 0x30）は読まない（`558b53..558b5d` の `slot*0x18`）。したがって `FGTS[0]=1.0`, `FGGS=FGGA=0` では EGM 変位は全モード 0 になる（式中 `x[0]`/`x[1]` がすべて 0）。 [確定(命令)]（式・命令列より）"}
+  - {target: 0x14, status: hypothesis, text: "TRI の 559330 は K 頂点を [this+8]+0x14(K)/+0x18 に、Md/Ms モーフ表を [this+8]+0x1c に格納。"}
+  - {target: 0xa64c48, status: hypothesis, text: "Md=differential は vtable 0xa64c48 (0x55a3b0/0x55a190, float3 差分×重み加算)、"}
+  - {target: 0xa64c58, status: hypothesis, text: "Ms=statistical は vtable 0xa64c58 (0x55a800/0x55a6f0, VtxIdxList の頂点を K 頂点 target へ重みで線形補間)。"}
+  - {target: 0xa0, status: hypothesis, text: "- **RACE+0xa0 / RACE+0xa4 のフィールド由来と分岐選択の意味**: 5c6390/5c6860 は `0xfae` 値 2 個の比較で `RACE+0xa4`（既定 3.0）と `RACE+0xa0`（既定 5.0）を切り替えるが、この 2 フィールドを ESM のどの RACE サブレコードから書くか、`0xfae` の 2 比較元（`[objective]` か pane か）の UI 的意味は本レーンで追っていない。値の読み方と式は [確定(命令)]、意味は [部分確定]。"}
+  - {target: 0x14, status: hypothesis, text: "- **EGM ランタイム 0x14 B レコードの `+0x04` / `+0x10`**: `FUN_00558840` は `+0/+8/+0xc` のみ使用。ロード側 `0x6f0a00` は `+0x8/+0xc/+0x10` のベクタ領域を初期化するが、`+0x04` の意味と `+0x10` の容量/終端の区別は未確定（本経路の式には不要）。"}
+  - {target: 0055b000, status: hypothesis, text: "- **TRI Md/Ms の label→頂点インデックス写像の完全展開と重み源**: `FUN_0055b000`/`FUN_0055c3f0` が構築する各ラベルの `+0x4/+0x8/+0xc` 配列の型・キーは確定したが、`FUN_0055d1b0` のどのタイマ/状態がどのラベル重み（コントローラ vtable+0x54/0x5c/0x68/0x70）を立てるか、修飾 8/11・9/10 の連動先（`FUN_0054f5e0`）の詳細は未追跡（独立経路・適用関数の所在は [確定(命令)]）。"}
+  - {target: 00557e60, status: hypothesis, text: "- **EGT 側の変位式全体**: cell2/FGTS が EGT 50 モードへ渡ることは `FUN_00557e60` の `param_2+0x30` 参照と EGT エラー文字列で確認したが、EGT の RGB s8 合成式・`param_4` の詳細は本レーンの依頼範囲外として展開していない [部分確定]。"}
+  - {target: 0x55a3b0, status: hypothesis, text: "- TRI の Md/Ms（表情・瞬き・視線）は形状スライダと別系統（Md は差分加算 0x55a3b0/0x55a190、Ms は K 頂点 target への補間 0x55a800/0x55a6f0）。chargen の 50/30 係数経路へ混ぜない。"}
+  - {target: 0xa0, status: hypothesis, text: "2. 続きの RE が必要なら: (a) `RACE+0xa0/+0xa4` の ESM ローダ側と既定 3.0/5.0 の UI 分岐条件の解読、(b) `FUN_00557e60`/EGT の Tone 変位式、(c) TRI Md/Ms のラベル別頂点表と 55d1b0 の重み更新源（会話・瞬きタイマ）の確定。"}
 
 # v942 — FaceGen 適用経路（UI 値 → 係数コンテナ → EGM 変位・TRI 分離・左右対称）（Lane AI）
 

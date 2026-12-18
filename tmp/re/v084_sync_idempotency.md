@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x40d
 evidence: 本文参照
 created: 2026-10-25
+split: none
 
 # v084: sync_memory_to_supermemory 冪等キー破損の調査・ガード適用・復旧プラン
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x40DF80, 0x98769C, 0x98780E, 0x40EB2C, 0x98787B, 0x98787C, 0x400000, 0x482090, 0x68F970, 0xA3D79C, 0xA9C990, 0x40F637
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v245_process_havok_residuals8.md — process/Havok 残点第8束（V-238-8）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB15A0C, 0xA283D0, 0xA2F77C, 0x401000, 0xB3C0, 0x416286, 0x68DA10, 0x749280, 0xB3C000, 0xB3C0A5, 0xB3C0EB, 0x447DF0
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v237_port_mgef_settings_residuals3.md — 移植 MGEF/設定 残点第3束（6件）
 

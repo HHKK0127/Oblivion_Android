@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB07BF0, 0x00000000, 0x4040E0, 0xB35574, 0x00000001, 0x00B06704, 0x004000E0, 0x3F800000, 0x412D30, 0x00B07BF0, 0x10C, 0x55E000
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # V218: INI/文書整備束第3 — rel6/§43 訂正ドラフト・registries 補遺・未参照リテラル・Controls 表記差・母集団差・文書訂正・GameSetting map 仕様化
 

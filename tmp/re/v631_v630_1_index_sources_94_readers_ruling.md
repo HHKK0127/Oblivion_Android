@@ -6,6 +6,44 @@ kind: 裁定
 targets: 0x5C93F0, 0x5C4480, 0x5C4630, 0x5C4800, 0x5C9584, 0x5C4340, 0x5C64E0, 0x5C6D6F, 0x5C9588, 0x5C958B, 0xffffffff, 0x40123B
 evidence: 確定(命令), 部分確定
 created: 2026-11-28
+split: none
+claims:
+  - {target: 0x94, status: hypothesis, text: "# v631 — V-630-1 確定版: 6 store の index 源・counter read/inc 順・`+0x94` 読み手・pane 別クラス内訳"}
+  - {target: 0x5C9588, status: hypothesis, text: "- 予測: `0x5C9588..0x5C958A` = `83 C2 01`（`add edx,1`）。"}
+  - {target: 0x5C9588, status: hypothesis, text: "- **実バイト @`0x5C9588` = `00 00 00`** → **外れ**（`0x5C9584` の `mov` は 7 バイト `89 B4 87 94 00 00 00` で、"}
+  - {target: 0x5C957B, status: hypothesis, text: "0x5C957B cmp [esp+0x44], -1"}
+  - {target: 0x5C9580, status: hypothesis, text: "0x5C9580 mov eax, [esp+0x14]            ; = counter+1"}
+  - {target: 0x5C9584, status: hypothesis, text: "0x5C9584 mov [edi + eax*4 + 0x94], esi  ; ★ id = counter+1"}
+  - {target: 0x5C958B, status: hypothesis, text: "0x5C958B mov [edi + ebp*4 + 0x94], esi  ; ★ id = counter+2（ebp）"}
+  - {target: 0x5C954C, status: hypothesis, text: "→ **slider の +2 = 2 スロット（id と id+1）への 2 store**で確定。`add edx,1` は `0x5C954C` に実在（別位置）。"}
+  - {target: 0x5C4444, status: hypothesis, text: "| `0x5C4444` | `0x5C4340`(pane) | `edx` | **`[esp+0x40]` = arg4** |"}
+  - {target: 0x5C45EE, status: hypothesis, text: "| `0x5C45EE` | `0x5C4480`(button) | `edx` | `[esp+0x18]`（ローカル） |"}
+  - {target: 0x5C47C9, status: hypothesis, text: "| `0x5C47C9` | `0x5C4630`(toggle) | `ecx`/`eax` | `[esp+0x1c]` / `[esp+0x14]` |"}
+  - {target: 0x5C48E1, status: hypothesis, text: "| `0x5C48E1` | `0x5C4800`(text) | — | （counter 由来ローカル） |"}
+  - {target: 0x5C9584, status: hypothesis, text: "| `0x5C9584` | `0x5C93F0`(slider) | `eax` | `[esp+0x14]` = **counter+1** |"}
+  - {target: 0x5C958B, status: hypothesis, text: "| `0x5C958B` | `0x5C93F0`(slider) | `ebp` | **counter+2** |"}
+  - {target: 0x5C4340, status: hypothesis, text: "0x5C4340: read 0x5C438A -> add 1 0x5C438F -> write 0x5C4392   (+1)"}
+  - {target: 0x5C4480, status: hypothesis, text: "0x5C4480: read 0x5C44A9 -> add 1 0x5C44B5 -> write 0x5C44C6   (+1)"}
+  - {target: 0x5C4630, status: hypothesis, text: "0x5C4630: read 0x5C4659 -> add 1 0x5C465E -> write 0x5C4664   (+1)"}
+  - {target: 0x5C4800, status: hypothesis, text: "0x5C4800: read 0x5C4829 -> add 1 0x5C482E -> write 0x5C4836   (+1)"}
+  - {target: 0x5C93F0, status: hypothesis, text: "0x5C93F0: read 0x5C9419 -> add 1 0x5C941E -> add 1 0x5C9425 -> write 0x5C942D   (+2)"}
+  - {target: 0xE8, status: hypothesis, text: "## 4. `[reg+0xE8]` writer と `-1`（査読 §4-4）[部分確定]"}
+  - {target: 0xE8, status: hypothesis, text: "- `[reg+0xE8]` への store は 13 箇所、**即値は `0` のみ**（`0x5DDC7E mov [ecx+0xe8],0`）。他は全てレジスタ store。"}
+  - {target: 0xffffffff, status: hypothesis, text: "- **`or reg,0xffffffff` / `not reg` は多数実在**（`0x40123B` 他 25+ 件）→ **`-1` は即値以外でも生成可能**。"}
+  - {target: 0x94, status: hypothesis, text: "- **arg4 = 0 の可能性は残る**: その場合 `+0x94[0]` が 21 回上書きされる（「配列は永遠に書かれない」は成り立たない）。"}
+  - {target: 0x94, status: hypothesis, text: "## 5. `+0x94` の読み手（査読 §4-5）[確定(命令)]"}
+  - {target: 0x94, status: hypothesis, text: "- 全 .text の `[reg+idx*4+0x94]` load は 455 件、うち `0x5C0000..0x5D0000` は **15 件**"}
+  - {target: 0x5C044E, status: hypothesis, text: "（`0x5C044E`/`0x5C3BF7`/`0x5C4EA7`/`0x5C64E0`/`0x5C64F8`/`0x5C655C`/`0x5C6638`/`0x5C67B9`/`0x5C698B`/`0x5C69A3`/`0x5C6C59`/`0x5C6C8A`/`0x5C6CA2`/`0x5C6D57`/`0x5C6D6F`）。"}
+  - {target: 0x5CC200, status: hypothesis, text: "- **`0x5CC200`(HandleClick)〜`0x5CE000`(Update) 帯の load は 0 件**。"}
+  - {target: 0x94, status: hypothesis, text: "- → **HandleClick / Update は `+0x94` を読まない**。読み手は `0x5C64E0..0x5C6D6F`（RaceSexMenu の pane/scroll ロジック）。"}
+  - {target: 0xB13970, status: hypothesis, text: "- → 査読 §4-6 適用: **id→pane 解決は HandleClick/Update では `0xB13970`（`g_TileMenuArray`）/GetTileMenu/by-name 経由に一本化**。"}
+  - {target: 0x5C0440, status: hypothesis, text: "> **撤回（v632）**: 上記の「一本化」は **[部分確定] に格下げ**。読み手は `0x5C0440`/`0x5C3BE0`（**vtable slot 8**）/"}
+  - {target: 0x5C4E40, status: hypothesis, text: "> `0x5C4E40`/`0x5C6390`/`0x5C6860`/`0x5C6AF0` に実在し、`+0x94` は **vtable 経由で到達可能**。"}
+  - {target: 0x5C93F0, status: hypothesis, text: "クラス写像（関数→種別）: slider=`0x5C93F0` / button=`0x5C4480` / toggle=`0x5C4630` / text=`0x5C4800`（推定）。"}
+  - {target: 0x94, status: hypothesis, text: "- **V-630-1【中】**: arg4 の値（`-1` / `0` / 他）と pane の `+0x94` store の意味（更新）。"}
+  - {target: 0xE8, status: hypothesis, text: "- **V-629-1【低】**: `player[0xE8] == -1` の実行時裏取り。"}
+  - {target: 0xE8, status: hypothesis, text: "- probe **u96_1**（6 store の index 源／5 関数の counter read-inc 順／`[reg+0xE8]` writer／`or,0xffffffff`／`+0x94` load 全掃引）。"}
+  - {target: 0x5C9570, status: hypothesis, text: "- 生バイト `0x5C9570..0x5C9595`（予測検証）。"}
 
 # v631 — V-630-1 確定版: 6 store の index 源・counter read/inc 順・`+0x94` 読み手・pane 別クラス内訳
 

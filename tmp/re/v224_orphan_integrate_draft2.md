@@ -6,6 +6,72 @@ kind: 確定
 targets: 0x5072B0, 0x154, 0x108, 0x250, 0x254, 0x36C, 0x40D800, 0x40EB00, 0x40F3EA, 0x4B3750, 0x5071D0, 0x5E0
 evidence: 確定
 created: 2026-11-01
+split: none
+claims:
+  - {target: 0x5071D0, status: hypothesis, text: "| 22 | `b20_impl_5071d0.md` | 41,353 | **§67.6.1「台帳 impl とデコンパイル本文の突合可否」（L11409）への追記ブロック** | 検証済。idx496 `0x5071D0` impl 本文解析＋隣接 `0x5072B0`（§67.9 既載 GetButtonPressed）の同ギャップ確認。GT §2 ラベル欠落行への追加（0x5072B0）は **GT 管轄外のため本批には含めない**（別途軽承認） |"}
+  - {target: 0x40EB00, status: hypothesis, text: "| 23 | `v128_winmain_tail.md` | 41,251 | **§64.6 新設**「WinMain 後半（0x40EB00–0x40F3EA）の初期化順序とフレームループ」 | 検証済。§64 は 64.0–64.5（証跡 L10529–10532）。§64.5 証跡節の後に §64.6 を追加（章末追加・v090 の CFG 数値 1,536/1,445 と一致を確認） |"}
+  - {target: 0x36C, status: hypothesis, text: "| 26 | `v163_gt_slot_semantics.md` | 39,341 | **§17.12 新設**「slot メソッド語義の確定群（b14/b22/b27/v163 統合）」 | 検証済。§17.11 の後（L1495–1593 群の末尾・`## 18.` L1595 の前）に挿入。slot +8=CopyFormAttrs 確定・GetFormID 否定・0x36C=状態。**GT §4.1.1 への反映は V168 後の別枠**（本批は docs 分のみ） |"}
+  - {target: 0xB07AD8, status: hypothesis, text: "| 27 | `v130_ini_residuals.md` | 38,766 | **§12.5 新設**「INI ノード機構の残点 6 件（v130）」 | 検証済。v220 の §12.4（v160）の直後。型判定 2 段ディスパッチ復元・lpDefault・動的ノード 2 個（ノード総数 637）・0xB07AD8 死蔵・path +0x108 衝突・s60 差 20 解消 |"}
+  - {target: 0x980000, status: hypothesis, text: "| 30 | `v156_tail_band_identity.md` | 36,297 | **§70.16 に (4g) 新設**「tail 帯域（0x980000+）Cat-3 の正体同定（v156）」 | 検証済。tail 6,874 の 99.1% を 4 系統分類（EH funclet 665 / GameSetting 初期化 832 / XCU スタブ 3,166+1,498）。`v127_labelless_cat3.md`（#52）が土台・`v132_exception_dispatcher.md`（#40）は EH 系で近接 → (4g) 内に小見出しで合筆案 |"}
+  - {target: 0xEC, status: hypothesis, text: "| 31 | `b27_slot_residuals.md` | 34,704 | **§17.12 に統合**（b14/b22/v163 と合同） | 検証済。+0xEC スケール/一時ノード（b14 の +0x154 行誤りを訂正）・0x5E33B0 this+0xB0=死亡状態・+0x250/+0x254 crime getter/setter・castType 0=82.4% |"}
+  - {target: 0x980EA4, status: hypothesis, text: "| 40 | `v132_exception_dispatcher.md` | 30,701 | §70.16 (4g) に小見出しで合筆（EH 帯） | [案] v156 の EH funclet 帯（0x980EA4 周辺）と直結の可能性。要実読で (4g-2) とするか §71 へ振り分け |"}
+  - {target: 0x4000E0, status: hypothesis, text: "| 209 | V209 | INI/文書整備束第3（v218: §43 訂正ドラフト5件・registries 補遺等） | **[x] 完了 (2026-11-01)**。成果物 `v218_ini_docs_bundle3.md`。docs への適用は未実施（承認待ち） | **順序依存（軽）**。§43 訂正（fGlobalTimeMultiplier:General の再分類・CALL 0x4000E0→0x4040E0 誤記）は §12 系（本批 v130/v173 INI 分）と**章が別で行衝突なし**。ただし v218 (3)「未参照17件の INI 読込パス＝v051/v160 系と接続」は v173 の INI 残点と論理的に関連 → **v218 docs 訂正の後に本批バッチE を適用**する推奨順 |"}
+  - {target: 0x5072B0, status: hypothesis, text: "| GT §4.1.1 / §2 | v171 確定4行・v177 ドラフト4点・v166 R4・v164 N8 | v163 の GT 反映部分・b20 の GT §2 追加（0x5072B0） | **本批は GT 非編集**。docs 分のみ適用し、GT 反映分は V168 完了後の別枠（再起票） |"}
+  - {target: 0x51755E, status: hypothesis, text: "caller1 0x51755E が PC へ加算してブロック全体を飛ばす。上位 consumer なし＝v157「行番号」説を否定。"}
+  - {target: 0x24, status: hypothesis, text: "- **+0x24 列デッドカラムの理由**: オペコード表領域（0xB0AF48..0xB0F2E8）は実行時書手 0 件の"}
+  - {target: 0x24, status: hypothesis, text: "PE 静的データで、+0x24 は予約/区分列（+0x25 のみが executor 0x517295 で消費）。"}
+  - {target: 0x517810, status: hypothesis, text: "- **RunScript ラッパー（0x517810）8 引数は caller1 へ恒等写像**（W8=float パラメータ）。"}
+  - {target: 0x14, status: hypothesis, text: "再入管理は [frame+0x14] の非 0 チェックで第 2 フレームを new。"}
+  - {target: 0x3D, status: hypothesis, text: "- **type0x3D の本命用途 = crime gold**（writer 0x4269E0）。IsSneaking/IsRunning は extra 非使用で"}
+  - {target: 0x4F5200, status: hypothesis, text: "v158 の 4 opcode 帰属は誤りと訂正。帯 0x4F5200-0x4F6100 は 34 独立関数だが台帳 5 件＝"}
+  - {target: 0x5071D0, status: hypothesis, text: "**追記（2026-10-25/26, V116/b20）**: idx496 impl `0x5071D0`（EssentialDeathReload）は"}
+  - {target: 0x4FAE80, status: hypothesis, text: "「`0x4FAE80` 8引数デコード → `FUN_00579C10`（message_menu.xml ダイアログ）→ 成功=1」の正当な impl [確定]。"}
+  - {target: 0x65DC00, status: hypothesis, text: "分岐A callback `0x65DC00` = load_menu を開く（=リロード）、分岐B `0x662ED0` = グローバル +1 フラグ設定"}
+  - {target: 0xB33398, status: hypothesis, text: "（`[0xB33398]`）。ボタン結果チャネル（0xB09E24）は経由しない（MessageBox 系との差異）。"}
+  - {target: 0x5072B0, status: hypothesis, text: "隣接 `0x5072B0` = GetButtonPressed impl（§67.9 既載）も同一の decompiled ギャップ"}
+  - {target: 0x5071C6, status: hypothesis, text: "（`0x5071C6..0x50731F`・int3 境界で両側確定）。GT §2 ラベル欠落行への `0x5072B0` 追加は別途（GT 管轄）。"}
+  - {target: 0x40EB00, status: hypothesis, text: "### §64.6 WinMain 後半（0x40EB00–0x40F3EA）の初期化順序とフレームループ（v128・2026-10-26）"}
+  - {target: 0x40EAAC, status: hypothesis, text: "RT 群生成（0x40EAAC）以降の到達可能 call 列 32 項を台帳同定で確定した [確定]。"}
+  - {target: 0x40E2C6, status: hypothesis, text: "- 早期 return 3 本（0x40E2C6 / 0x40E37B / 0x40E3AC）の到達不能レンジ（151B / 187B）と"}
+  - {target: 0x40F270, status: hypothesis, text: "- `0x40F270 call 0x40D800`（= §64.4 PerFrameUpdate）が 1 フレーム処理の唯一経路。"}
+  - {target: 0xB3341C, status: hypothesis, text: "one-shot フラグ `[0xB3341C]` が初回ブロック実行を駆動。終了経路は `0x40F488..0x40F61D`"}
+  - {target: 0x497B50, status: hypothesis, text: "（`0x497B50(1)` → `FUN_00747BE0` → epilog）。"}
+  - {target: 0x40DF80, status: hypothesis, text: "- 台帳 gap 3 箇所: WinMain 本体（`0x40DF80`、5,816B）、`0x40D800`、`0x6632A0`（ret+int3 分離）。"}
+  - {target: 0x40EBB9, status: hypothesis, text: "- 開始セル解決（0x40EBB9–0x40EE78）は INI 由来 4 文字列の長さ判定で、既定は全て共有空文字"}
+  - {target: 0xA2F7EC, status: hypothesis, text: "0xA2F7EC ためエラー系は不発。"}
+  - {target: 0x45D4, status: hypothesis, text: "0x45D4xx / 0x498A84 は head（0x40E710）以降の安全系。追加 cookie abort なし。"}
+  - {target: 0x4A8040, status: hypothesis, text: "- ESM GMST 適用経路: slot9 `0x4A8040` は lookup のみ（未命中 insert なし）→ キー集合 2,304 は"}
+  - {target: 0x5E0, status: hypothesis, text: "### §62.9 シェーダ factory 28 クラス表と +0x5E0 flags（v129・2026-10-26）"}
+  - {target: 007B4290, status: hypothesis, text: "`FUN_007B4290`（27 ケース・ジャンプテーブル 0x7B44A8）の factory→ctor→vtable(RTTI) を"}
+  - {target: 0xB42F48, status: hypothesis, text: "`[0xB42F48] >= 2`（Lighting30 は `[0xB42EA5]`）の gate で系統分岐し、clear path でも NULL 化しない。"}
+  - {target: 0xB43070, status: hypothesis, text: "HDR は `[0xB43070]`。SpeedTreeBranch は arg0=1 を自再帰で先行確保。"}
+  - {target: 0x5E0, status: hypothesis, text: "- レンダラ +0x5E0 フラグ集合・`[state+0xFF8]` の語義も併せて確定（§62.7（v190）の"}
+  - {target: 0x46B800, status: hypothesis, text: "- **slot +8 は GetFormID ではなくフォーム属性同期ヘルパ `CopyFormAttrs`（0x46B800, ret 4）**。"}
+  - {target: 0xB4, status: hypothesis, text: "コピー/比較警告（+0xB4/+0xB8）・`IsDifferent`（+0x0C）と同一ブロック。呼出し 843 は全クラス第 3"}
+  - {target: 0xC, status: hypothesis, text: "- **GetFormID は仮想関数ではない**（formID = TESForm+0xC の直接フィールド）。文字列化は"}
+  - {target: 0x47E190, status: hypothesis, text: "未登録関数 `0x47E190`（FormIDToString 警告の唯一参照先）。"}
+  - {target: 0x36C, status: hypothesis, text: "- `0x36C` は**状態**（ゲート値 {0,4,9} が書込値に実在）で「種別」説を否定。`0x2D0`（Actor 版"}
+  - {target: 0x5E4440, status: hypothesis, text: "`0x5E4440`）はアイテム使用系アクションの起動（TESObjectBOOK 実測・イベントマスク 4 送出）。"}
+  - {target: 0xF8, status: hypothesis, text: "`0xF8` = EDL extra 0x14 保存セッター／`0x188` = REFR 述語 vs Process 時間積算の二重意味／"}
+  - {target: 0x2E4, status: hypothesis, text: "`0x2E4` = process byte +0x11C 状態取得＋Actor float 更新。"}
+  - {target: 004A78D0, status: hypothesis, text: "- 型判定 `FUN_004A78D0`（name[0]−'S' → byte 表 0x4A7954 → jump 表 0x4A792C）の 2 段ディスパッチを"}
+  - {target: 0x404850, status: hypothesis, text: "- 動的ノード 2 個（0x404850 / 0x444060、各 1 回 once-guard）はヒープではなく **.bss 静的**"}
+  - {target: 0x80, status: hypothesis, text: "（`fAlpha:Water`=0.5 / `uSurfaceTextureSize:Water`=0x80）。実行時ノード総数 = 637。"}
+  - {target: 0xB07AD8, status: hypothesis, text: "- `0xB07AD8` = `.?AVLipSynchroSettingCollection@@` 静的インスタンス（登録ノード 0・"}
+  - {target: 0x108, status: hypothesis, text: "- path バッファ +0x108 は**衝突可**（全コピー 8 箇所が境界検査なし。フルパス ≥264B で head(+0x10C) 破壊、トリガーは folder ≥243 文字）。"}
+  - {target: 0x700A9A, status: hypothesis, text: "call-origin 150（known 147 + unknown 3）/ 未知帯 0x700A9A–0x700F06（IAT 3 件）/ 抑制率 −79.9%。"}
+  - {target: 0x980000, status: hypothesis, text: "#### (4g) tail 帯域（0x980000+）Cat-3 の正体同定（V156・2026-10-27）"}
+  - {target: 0x9A9D50, status: hypothesis, text: "- **[0x9A9D50, 0x9D8020) 189KB = MSVC C++ 例外処理 funclet 帯（665/665）**。参照先は全て .rdata の"}
+  - {target: 0x19930522, status: hypothesis, text: "EH 構造体で、参照 site 隣接に magic `0x19930522`。共通 tail-jmp 先 `0x980EA4` ="}
+  - {target: 0x52, status: hypothesis, text: "`_UnwindNestedFrames+0x52`（CRT EH ランタイム内部）。**「D3DX 関数群」説は否定**"}
+  - {target: 0x9E, status: hypothesis, text: "- 0x9E/0x9F 帯 = **GameSetting 初期化関数帯**（832、x87 695）。0xA0–0xA2 帯 ="}
+  - {target: 0xA2EFF0, status: hypothesis, text: "pushcall の文字列 = NiRTTI/Havok クラス名＝起動時登録）。XCU テーブル 0xA2EFF0 267 のうち"}
+  - {target: 0xEC, status: hypothesis, text: "**§17.12 追記（2026-10-26, V124/b27）**: slot `+0xEC`（`0x4B3750`）は「スケール検証/適用＋"}
+  - {target: 0x154, status: hypothesis, text: "<model path>, scale×K)` の key 構築。**b14 §1.2 の「+0x154 も 0x4B3750」は全 vtable 実測で誤り**"}
+  - {target: 0xEC, status: hypothesis, text: "（TESForm 系 30 クラスの登録は +0xEC のみ。唯一 range 内の TESGrass +0x154 = `0x4AED00`）。"}
+  - {target: 0x5E33B0, status: hypothesis, text: "`0x5E33B0` の `this+0xB0` = **死亡状態**（1=死亡中 / 2=死亡済 / 6=擬似死亡、遷移 1→setter(2) を実測）。"}
+  - {target: 0x60FBC0, status: hypothesis, text: "`0x60FBC0` / `0x60FC20` = **crime getter(+0x250, 0 引数 [0,1] clamp) / setter(+0x254, ret 4)**、"}
+  - {target: 0x10000, status: hypothesis, text: "mask 0x10000..0x80000 は隣接 `FUN_0060F250`（4 引数イベント送信）側。cast 表 castType ="}
 
 # v224 — 孤児統合ドラフト第2批（V168非管轄 残り52件の節マッピング検証＋追記文面＋工数再見積）
 

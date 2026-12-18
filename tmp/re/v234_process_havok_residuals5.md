@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x280, 0x104, 0x290, 0xA96B78, 0xA9A2B8, 0x40F86F, 0xA2F77C, 0xA9A2BA, 0xA9A710, 0x14C, 0xA9A274, 0xA9A2A0
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v234_process_havok_residuals5.md — process/Havok 残点第5束（V-228-1..3）
 

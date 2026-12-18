@@ -6,6 +6,80 @@ kind: 確定
 targets: 0x484370, 0x547B90, 0x224, 0xB37388, 0xB37390, 0x4842F0, 0x5481C0, 0x548240, 0x5E1500, 0x9828C0, 0xB37590, 0xB375A8
 evidence: 部分確定
 created: 2026-11-04
+split: none
+claims:
+  - {target: 0x401000, status: hypothesis, text: "- 環境: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（v1.2.0416 Steam）、capstone 5.0.7、selftest **4/4 PASS 着手時**（`%TEMP%\\opencode\\v279_selftest.py`）、VA 規約は `probe_harness.Ctx` の PE セクションテーブル実読で再確認（.text 0x401000/file−0x400、.rdata 0xA28000/−0x627200、.data 0xB02000/−0x700C00、0xB37xxx は .data bss=ファイル未バック＝実行時 ESM 供給域）。"}
+  - {target: 00484370, status: hypothesis, text: "| ③ | 「floor FUN_00484370」表記は誤りで **ceilf** が正しい | **一致（主張どおり）** — 0x484370=ceilf（byte 列＋Ghidra＋0x9828C0=trunc 確認、§4-3）。docs L7953/L7960/L9142/L10347 は既に ceilf で正。tmp/re v262/v264 の floor 表記が誤称 | docs 変更不要。誤称行は §2-1/§2-2 に注記（本体編集禁止→本節が代替） |"}
+  - {target: 0x5481C0, status: hypothesis, text: "- 買値 0x5481C0 = 0.01·(300 − 9.9·sqrt(200 − min(x,100)) − 1.5·trunc((y−50)/10)) [確定 (式形)]。"}
+  - {target: 0x548240, status: hypothesis, text: "- 売値 0x548240 = 0.01·(5·sqrt(200 − min(x,100)) − 10 + 1.5·trunc((y−50)/10)) [確定 (式形)]。"}
+  - {target: 0x5481C0, status: hypothesis, text: "- 買値 0x5481C0 = 0.01·(300 − 9.9·sqrt(200 − max(x,100)) − 1.5·trunc((y−50)/10)) [確定 (式形)]（x=sk は 0x547B90 で 0..100 clamp 済のため sqrt 項は常に √100=10。分岐は `fld 100.0 / fcom st(1) / test ah,5 / jp` の MSVC max idiom・命令 0x5481C7-0x5481DA — V279 §4-1 で独立追試。tmp/re/v262 §3-4 は当初から max で一致）。"}
+  - {target: 0x548240, status: hypothesis, text: "- 売値 0x548240 = 0.01·(5·sqrt(200 − max(x,100)) − 10 + 1.5·trunc((y−50)/10)) [確定 (式形)]（同上・命令 0x54824A-0x548257。誤記 min は §57 当初記述で、L10347/L7953 系訂正時の漏れと推定）。"}
+  - {target: 0x547B90, status: hypothesis, text: "`0x547B90` = 有効スキル (`clamp(skill + 0.4·Luck − 20, 0, 100)`)。"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "- 追試（§4-2）でこの記述は**原版と一致**と確認。GMST 名との和音も意味論的に整合（`fActorLuckSkillMult`=「Luck→スキル換算の乗数」、`iActorLuckSkillBase`=加数定数）。同文は docs 内 L1444（§20 `Actor_CalcSkillWithLuck`）にも一貫して存在し、AV 名表（0xB0A1A8 実読・idx7='Luck'/0x1D='Mercantile'）と命令スロット写像（`fild [esp+8]`×0.4）で裁定完了。"}
+  - {target: 0x5E1500, status: hypothesis, text: "- 派生の付記（人間承認時の任意事項）: L10245 の「ラッパ先頭 … 0x5E1500 = haggle」→ canHaggle ラッパの実測先頭は **0x5E10F0**（0x5E10F0-0x5E1194、v279_disasm F窓/0x548130 呼び）。0x5E1500 の実体は本シリアル未検証（検証注記のみ・本ドラフトでは書換わない）。"}
+  - {target: 0x00484370, status: hypothesis, text: "- L7953: 「`0x00484370` = `ceilf(x)`（trunc 後、x − trunc(x) > 0 のときのみ +1.0）」= 正しい。"}
+  - {target: 0x00484370, status: hypothesis, text: "- L7960: 「`0x00484370` は `ceilf`（当初「trunc + floor 補正」推測は誤り…）」= 正しい。"}
+  - {target: 0x484370, status: hypothesis, text: "- L9142・L10347: `0x484370`(ceil) / `0x404F70=floorf` / `0x4842F0=truncf` の住み分け表記 = 正しい。"}
+  - {target: 0x484370, status: hypothesis, text: "- §59.5 L10245 も「`ceilf(0x484370)`」表記済み。docs 側で 0x484370 を floor と書く行は**残存ゼロ**（grep `floor`×`484370` 全数確認、L7960 の「誤りであった」過去形言及のみ）。誤称は tmp/re 側（§2-1/§2-2）。"}
+  - {target: 00484370, status: hypothesis, text: "| L68 | 「**売**: `price = floor( … )`、**買**: `floor( … )`（floor=`FUN_00484370`、命令列 0x484370-0x4843AC: trunc→frac 補正…）」 | `FUN_00484370 = ceilf`（trunc→`x−t>0` のときのみ +1.0。§4-3）。命令列自体と trunc→+1 の記述は正しいので**関数名の floor だけ置換**で足りる |"}
+  - {target: 0x484370, status: hypothesis, text: "| L230 | 「3. tradeGold の lround → **std::floor**（0x484370）」 | **[PORT] 提案自体が誤り**。正: lround → **std::ceil**（barter.cpp の barterRoundPrice は既に ceil で正しい） |"}
+  - {target: 0x489136, status: hypothesis, text: "| L79 | 「`0x489136: floor(FUN_00484370)`」 | `ceilf(FUN_00484370)` |"}
+  - {target: 0x489136, status: hypothesis, text: "| L80 | 「正: `price = floor( price × floor(v/count×100) × 0.01 )`」 | 外側の floor→**ceilf**（0x489136）。内側 floor(v/count×100) は 0x484850 の F パス（0x4842F0 経由）で、0x4842F0 の実体は docs L10347 確定の **truncf**（非負域なので結果同一・命名注記のみ・低） |"}
+  - {target: 00548240, status: hypothesis, text: "| L7 | 既知確定事項リスト「barter 式 `FUN_00548240/0x005481C0/0x00547B90`」 | 引用元 v262 の②誤りを含む「足場」だった。**再検証禁止方針は本追試で解除**（§4-2 が正） |"}
+  - {target: 00547B90, status: hypothesis, text: "| L60 | 「`FUN_00547B90(Luck, Mercantile)` = **clamp(Luck + Mercantile×fActorLuckSkillMult(0.4) + iActorLuckSkillBase(−20), 0, 100)**」 | 引数対応と式の役割が反転。正: **`FUN_00547B90(Mercantile, Luck) = clamp(Mercantile + Luck×0.4 − 20, 0..100)`**（callee `[esp+4]`=素加算側=後push=GetAV(0x1D)、`[esp+8]`=×0.4 側=先push=GetAV(7)。§4-2）。末尾「slot 0xB3738C/0xB37394」は**name field**（値は 0xB37388/0xB37390、§4-4） |"}
+  - {target: 0x1D, status: hypothesis, text: "| L112-116 | 疑似コード `merchantSkill`: `GetAV(7) + GetAV(0x1D)*kLuckSkillMult + kLuckSkillBase` | `GetAV(0x1D) + GetAV(7)*0.4 − 20` へ差替（コメントの AV 名対応 L59・L111 は正しい） |"}
+  - {target: 0x41BAE0, status: hypothesis, text: "- L13「値は slot+4 を直接 fld/fild で読む」**＝記述反向**。実測: 消費者は**スロット base そのもの**（登録 ecx）を読む。値= slot+0・name= slot+4（登録ヘルパ 0x41BAE0=`fstp [esi]` / 0x419A70=`mov [esi],ecx` + name を `[esi+4]`、§4-4）。"}
+  - {target: 0xB37594, status: hypothesis, text: "- よって L15-28 表の「スロット(値 field)」列 0xB37594/0xB375A4/0xB375AC/0xB375B4/0xB375BC… は全て **+4 ズレの name field**。真の値 field = 消費者読取 VA: **fBarterDispBase 0xB37590=1.5 / fBarterBuyBase 0xB375A0=300 / fBarterSellBase 0xB375A8=−10 / fBarterBuyMult 0xB375B0=9.9 / fBarterSellMult 0xB375B8=5**（既定 float の .rdata 実読は §4-4 で全件一致）。"}
+  - {target: 0xB37394, status: hypothesis, text: "- L97-106（疑似コード定数コメント）の slot 表記も同 +4。L106「fActorLuckSkillMult 0xB37394」→ **0xB37390**（0xB37388=−20 は L107 どおり一致）。"}
+  - {target: 0x548240, status: hypothesis, text: "- 売乗率 = `0.01 × (5·sqrt(200 − max(sk,100)) − 10 + 1.5·((disp−50)/10))`（@0x548240）"}
+  - {target: 0x5481C0, status: hypothesis, text: "- 買乗率 = `0.01 × (300 − 9.9·sqrt(200 − max(sk,100)) − 1.5·((disp−50)/10))`（@0x5481C0）"}
+  - {target: 0x547B90, status: hypothesis, text: "- `sk = trunc(clamp(Mercantile + 0.4·Luck − 20, 0..100))`（@0x547B90 + 0x9828C0、商人側の AV）"}
+  - {target: 0x484370, status: hypothesis, text: "- 単価 = **ceilf**(乗率±0.01·haggleAdj × base)（@0x484370、売は stolen%・0x48911C 前置）、買は base 床/売は base 天井（@0x488F75-/0x489153-）、売は `min(price, GetBarterGold)` サイレントクランプ（@0x48916F、負 purse は実質無制限）"}
+  - {target: 0x4890FC, status: hypothesis, text: "- player Mercantile tier>3 → price=base、tier<1 のときのみ stolen 補正（@0x4890FC）"}
+  - {target: 0x11C, status: hypothesis, text: "| 6 | haggle ±0.01×adj | 買 `coef − kBarterHaggleScale*offset`（merchant.cpp L67-68）/売 `+`（L83-84）、40% ハードクランプ無し | 一致（[player+0x11C] int、エンジン += 無し/v264 件1、HaggleMax=40 は UI 配付のみ） | **実装済** | — |"}
+  - {target: 0x548130, status: hypothesis, text: "| 7 | haggle 可否式 | `barterHaggleAccepts`（L55-69、int 化・pow 省略=curve1.0・≥0） | 0x548130 と一致（ε=5.24e-11 は実務 ≥0） | **実装済** | 低: ε 注記のみ |"}
+  - {target: 0x4890FC, status: hypothesis, text: "| 8 | stolen 補正 | `price*percent*0.01`（L71-76、percent<0 skip） — **tier<1 ゲート無し**（merchant.cpp L86 で無条件） | 売かつ **player Mercantile tier<1 のみ**（0x4890FC） | 暫定 | 中: tier 入力（player Mercantile→0x56A300 相当ティア）導入まで tier<1 前提の明記、または tier<1 相当ゲート追加（#9 と一括） |"}
+  - {target: 0x488F75, status: hypothesis, text: "| 9 | player tier>3 → price=base | 無し | 0x488F75-/0x489153-（call 0x5F23B0 idx 0x1D） | 未実装 | 中: 追加項目（テストは既定域で不変） |"}
+  - {target: 0x48916F, status: hypothesis, text: "| 11 | 商人財布 | `merchant.getGold() < earned → 取引拒否`（barter.cpp L169-172） | `min(price, GetBarterGold)` で**成立**（0x48916F、docs L10249。負 purse 無制限扱い） | **相違** | **高**: before L169-172 拒否 → after `earned = min(tradeGold(unit, count), purse)`。purse 実値（ACBS barterGold 化・既定 5000/CNTTO 撤去）は v277 §2 と同一改动、そちらの承認ゲートと連動 |"} # precheck: allow-cn
+  - {target: 0xB375D8, status: hypothesis, text: "| 12 | GMST 定数 | barter.h L24-31 の値は全一致（300/9.9/−10/5/1.5/0.01/0.55） | §4-4 実読と照合済 | **実装済(値)** | 低: `kBarterDispositionMod=1.5f` の**命名誤り**（1.5=`fBarterDispBase`、`fBarterDispositionMod` は 0.01・別 slot 0xB375D8 の Persuasion 用）→ リネーム or コメント訂正（値不変） |"}
+  - {target: 0x284, status: hypothesis, text: "| 13 | 商人入力 ESM 配線 | merchant.h L105-107 既定 skill_=0/luck_=50/disp_=50、merchant_factory は setBarterSkill 等を読まない | sk/disp は商人 Actor の GetAV/GetDisposition（vt+0x284/0x224） | 未実装(配線) | 中（v277 同一件）。**注記訂正**: 既定値は正式「庶民 Merc0・Luck50 → sk=0」と一致（v277 L42 の sk=30 は②誤記由来。§2-5） |"}
+  - {target: 0x5E11A0, status: hypothesis, text: "| 14 | disp 入力非対称 | disp は merchant 側の単一入力 | 売ラッパ 0x5E11A0 は **self(商人)** を vt+0x224 へ、買ラッパ 0x5E1200 は **player([0xB333C4])** を渡す（B5/B6 実読・v262 L61 [部分確定]） | 要検証 | 低: vt+0x224 の意味（相互 disposition/他者 disposition）確定後に追随。現ポートは「商人 disposition」で統一しており買側が逆可能性 [部分確定] — 単独では修正指示しない |"}
+  - {target: 60710678, status: hypothesis, text: "| sell_coefficient_known_values | L137-150（コメント L135-136） | 0.60710678 / 0.40 / 0.53210678 | **0.40 / 0.40 / 0.325** | 同上 |"}
+  - {target: 0x224, status: hypothesis, text: "4. **低（#3/#5/#12/#14/#7）**: コメント/命名（Barter→Mercantile、fBarterDispositionMod→fBarterDispBase、ε 注記、vt+0x224 非対称の検証注記）と tradeGold の ceil/0 円整合。"}
+  - {target: 005481C0, status: hypothesis, text: "FUN_005481C0（買、0x5481C0-0x5481DA）/ FUN_00548240（売、0x548240-0x548257）同一 idiom（cmov ではなく x87 分岐）:"}
+  - {target: 0xA309F0, status: hypothesis, text: "fld  qword [0xA309F0]     ; st0 = 100.0, st1 = sk"}
+  - {target: 0xA37478, status: hypothesis, text: "fsubr qword [0xA37478]    ; 200.0 − (選択値) → 200 − max(sk,100)"}
+  - {target: 0x982C30, status: hypothesis, text: "call 0x982C30             ; = sqrt（fsqrt 実体 @0x982C6C、H2 で確認）"}
+  - {target: 0xB375B0, status: hypothesis, text: "sk<100 → 100 採用、sk>100 → sk 採用 = **max**。以降 買 `− 9.9×√…`（fmul [0xB375B0]）/ 売 `5×√…−10+1.5×adj`（fmul [0xB375B8]、fadd [0xB375A8]、fild×fmul [0xB37590]、int 除算 imul 0x66666667/sar2）は v262 §3-4・docs L10004-10005 の係数割当と一致（√引数の min 表記のみ docs 側が誤り＝§1-1）。sk は 0x547B90 で 0..100 クランプ済のため **√項は常に 10**（既定乗率 買 2.01 / 売 0.40）。"}
+  - {target: 00547B90, status: hypothesis, text: "FUN_00547B90（0x547B90-0x547BB0）:"}
+  - {target: 0x547B90, status: hypothesis, text: "0x547B90  fild dword [esp+8]   ; ×0.4 される側 = 第1引数 push（callee param_2）"}
+  - {target: 0x547B94, status: hypothesis, text: "0x547B94  fmul dword [0xB37390]; × fActorLuckSkillMult(0.4)"}
+  - {target: 0x547BA2, status: hypothesis, text: "0x547BA2  fiadd dword [0xB37388]; + iActorLuckSkillBase(int −20)"}
+  - {target: 0x547BAC, status: hypothesis, text: "0x547BAC  fild dword [esp+4]   ; 素加算側 = 第2引数 push（param_1）"}
+  - {target: 0x547BB0, status: hypothesis, text: "0x547BB0  fadd dword [esp+8]   ; param_1 + (param_2×0.4 − 20)"}
+  - {target: 0x547BB4, status: hypothesis, text: "（0x547BB4-0x547BF4 で clamp 0..100、Ghidra L243882-243886 同型）"}
+  - {target: 0x284, status: hypothesis, text: "- ラッパ push 順序（B5/B6・probe6 Z2）: `push 7 → call GetAV(vt+0x284) → push eax → push 0x1D → call GetAV → push eax → call 0x547B90`（sell 0x5E11AD-0x5E11C3 / buy 0x5E120D-0x5E1223 で同一順序）。→ **×0.4 側 = GetAV(7)**、素加算側 = GetAV(0x1D)。"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "- AV 名表（.data 0xB0A1A8、**ファイルバック実読**・48 エントリ): idx **0x07='Luck'**(0xA51EA8)、idx **0x1D='Mercantile'**(0xA51E20)。idx3='Agility'/6='Personality'/0x20='Speechcraft'/0x2C='CastingPenalty' と docs L8115・L9770・v262 §8 とも和音 ✓。"}
+  - {target: 0x9828C0, status: hypothesis, text: "- 丸め: 0x9828C0（H1）= SSE 経路 `cvttsd2si`（ゼロ方向 trunc、[0xBAABE0] 有効時）/ x87 経路 _ftol2。sk→int は trunc ✓（v262 L116 の trunc 記述は正しい）。"}
+  - {target: 0x484370, status: hypothesis, text: "0x484370  fld [esp+4] / fld st(0) / call 0x9828C0(=trunc、4-2) ; eax = t"}
+  - {target: 0x48437F, status: hypothesis, text: "0x48437F  fild t → fstp → fld; fld st(0); fsubrp st(2); fxch st(1) ; st0 = x − t"}
+  - {target: 0x484391, status: hypothesis, text: "0x484391  fcomp qword [0xA2FC68](=0.0) → fnstsw → test ah,1(C0=x−t>0)"}
+  - {target: 0x48439C, status: hypothesis, text: "0x48439C  je スキップ / 0x48439E fadd qword [0xA2F928](=1.0)"}
+  - {target: 0x484370, status: hypothesis, text: "t=trunc(x)（ゼロ方向）に対し「x−t>0 のときのみ +1」= **ceilf**（2.5→3 / −2.5→−2 / 3.0→3。floor なら「x−t<0 で −1」型になる）。Ghidra L106001-106013 は同一意味（`t − x < 0.0` で +1）。docs L7953/L7960/L10347（0x484370=ceilf、0x404F70=floorf、0x4842F0=truncf）が正、v262 L68/L74/L144/L190/L230・v264 L79/L80 の「floor」は誤称（§2-1/§2-2）。呼出側 0x488F58(買)/0x489136(売) の単価丸め = ceil。"}
+  - {target: 0x41BAE0, status: hypothesis, text: "- 保存レイアウト（H3/H4 実バイト）: 登録ヘルパ `0x41BAE0(name VA, float 既定)`/`0x419A70(name VA, int 既定)` は **`fstp [esi]`/`mov [esi],ecx` = 値を slot+0、name を slot+4** に格納（ecx=登録時 mov する slot base＝消費者読取 VA）。v262 L13 の「値は slot+4 を読む」は反向誤記（§2-4）。"}
+  - {target: 0xB37590, status: hypothesis, text: "| 'fBarterDispBase' | **0xB37590** | [0xA35AA4] | **1.5** | fmul 0x548219(買)/0x548290(売) ✓ |"}
+  - {target: 0xB375A0, status: hypothesis, text: "| 'fBarterBuyBase' | **0xB375A0** | [0xA34ABC] | **300** | fld 0x5481DC ✓ |"}
+  - {target: 0xB375A8, status: hypothesis, text: "| 'fBarterSellBase' | **0xB375A8** | [0xA418D8] | **−10** | fadd 0x548271 ✓ |"}
+  - {target: 0xB375B0, status: hypothesis, text: "| 'fBarterBuyMult' | **0xB375B0** | [0xA5A1A0] | **9.9** | fmul 0x5481F0 ✓ |"}
+  - {target: 0xB375B8, status: hypothesis, text: "| 'fBarterSellMult' | **0xB375B8** | [0xA31E2C] | **5** | fmul 0x548264 ✓ |"}
+  - {target: 0xB37388, status: hypothesis, text: "| 'iActorLuckSkillBase' | **0xB37388** | push −0x14（0x9EAA60） | **−20**(int) | fiadd 0x547BA2 ✓ |"}
+  - {target: 0xB37390, status: hypothesis, text: "| 'fActorLuckSkillMult' | **0xB37390** | [0xA47E6C] | **0.4** | fmul 0x547B94 ✓ |"}
+  - {target: 0xB375AC, status: hypothesis, text: "- **依頼文の提示5アドレスの裁定**: [0xB375AC]=−10 ✗（AC は SellBase エントリの **name field**。値 −10 は 0xB375A8）/ [0xB375BC]=5 ✗（同、値は 0xB375B8）/ [0xB37594]=1.5 ✗（値は 0xB37590）/ [0xB37388]=−20 **✓**（唯一 base 表記）/ [0xB37394]=0.4 ✗（値は 0xB37390）。**値の和音（−10/5/1.5/−20/0.4）自体は全件確認**だが、アドレスは consumer VA 基準（=登録 ecx スロット）へ読み替えが必要。"}
+  - {target: 0xB37598, status: hypothesis, text: "- 隣接確認: fBarterHaggleDispMult 0xB37598=0.5・HaggleBase 0xB375C0=0.55・HaggleMax 0xB375C8=40・HaggleCurve 0xB375D0=1.0(fld1)・**fBarterDispositionMod 0xB375D8=0.01**（barter 乗率の 1.5 は fBarterDispBase で別物＝v277 §1 命名注記が正しいことの確認）・iBarterDispositionPenalty 0xB375E0=−1・iPerkExtraBarterGoldMaster 0xB375E8=200。スロット 0xB37588=0.2='fActorSwimBreathDamage'（barter 窓の外・v262 表に無い件）。"}
+  - {target: 0xA1EE30, status: hypothesis, text: "- 第2 Cluster（0xA1EE30/0xA1EE40・probe6 L2）は登録でなく `mov ecx, slot; jmp 0x4055E0` 型のアクセッサ thunk（誤混入注意の参考情報）。"}
+  - {target: 0x484370, status: hypothesis, text: "| ③ ceilf（0x484370） | **一致**（docs 訂正済・tmp/re 誤称は §2 注記。port ceil 実装済） |"}
+  - {target: 0x5E1500, status: hypothesis, text: "| H3 | docs L10245「0x5E1500 = haggle」の検証注記（canHaggle ラッパ実測=0x5E10F0。0x5E1500 未検証） | docs（任意・低） | §1-2 派生 |"}
+  - {target: 0x224, status: hypothesis, text: "| P4 | 命名・コメント系: `kBarterDispositionMod`→fBarterDispBase 旨・merchant.h L86 Barter→Mercantile・vt+0x224 非対称注記・ε 注記・tradeGold ceil/0円 裁定 | barter.h L28・merchant.h L85-96・barter.cpp L23-29 | 低 |"}
 
 # V279: barter 数式台帳訂正ドラフト＋独立追試（serial 272・中）
 

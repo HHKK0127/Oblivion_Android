@@ -6,6 +6,21 @@ kind: 確定
 targets: 0xFAE, 0xFB7, 0x5C2B50, 0x5C4630, 0x5C6EA0, 0x5C8AF9, 0xFAF, 0xFB0, 0xFB1, 0xFB2, 0xFB3, 0xFB4
 evidence: 確定(命令), 確定(XML), 部分確定
 created: 2026-12-10
+split: none
+claims:
+  - {target: 0xFAE, status: hypothesis, text: "# v797 — `user0`..`user9`（0xFAE..0xFB7）の全 XML site と index 分類"}
+  - {target: 0xFAE, status: hypothesis, text: "| user0 | 0xFAE | 292 | 385 | 汎用スロット（index / tab / 文字列 / 状態） |"}
+  - {target: 0xFAF, status: hypothesis, text: "| user1 | 0xFAF | 209 | 234 | scroll 最小値（＋ icon pathname / enabled / name） |"}
+  - {target: 0xFB0, status: hypothesis, text: "| user2 | 0xFB0 | 145 | 171 | scroll 最大値（＋ page number / icon zoom / font） |"}
+  - {target: 0xFB1, status: hypothesis, text: "| user3 | 0xFB1 | 113 | 162 | scroll step（＋ 2nd column value） |"}
+  - {target: 0xFB2, status: hypothesis, text: "| user4 | 0xFB2 | 92 | 102 | scroll jump（＋ 3rd column value / flag） |"}
+  - {target: 0xFB3, status: hypothesis, text: "| user5 | 0xFB3 | 81 | 131 | scroll 開始値（＋ last mode） |"}
+  - {target: 0xFB4, status: hypothesis, text: "| user6 | 0xFB4 | 98 | 48 | scroll marker id |"}
+  - {target: 0xFB5, status: hypothesis, text: "| user7 | 0xFB5 | 33 | 158 | scroll 現在値（読み専用・computed） |"}
+  - {target: 0xFB6, status: hypothesis, text: "| user8 | 0xFB6 | 92 | 99 | 可視 item 数 / slider 値の可視性 |"}
+  - {target: 0xFB7, status: hypothesis, text: "| user9 | 0xFB7 | 51 | 48 | manual step value / lines dragged |"}
+  - {target: 0x5C4630, status: hypothesis, text: "- **(B) item/template タイル**（`race_template_button`/`race_template_toggle`）: `user0 = clicked + user3`（`:315`/`:422`）の **\"manual set value\"** だが、**C++ が open/refresh で `user3 := 0` を書く**（`0x5C4630`=`race_template_toggle` タイル / `0x5C6EA0`/`0x5C8AF9`/`0x5C2B50`=item タイル。`user3 := -user0` と `:= INT_MIN` は同一基本ブロックで**死書込み**、実効 `0`）。→ **(B) では `user3` は実効 0 の死スロットで `user0 = clicked + user3` は `user0 = clicked` に縮退**。"}
+  - {target: 0xFAE, status: hypothesis, text: "- trait id（0xFAE..0xFB7）と XML 名の対応は `tmp/re/trait_reg.txt` の RE 記録に依拠（XML 側は名だけを持ち、id はコード側）。XML から id を直接観測したわけではない。"}
 
 # v797 — `user0`..`user9`（0xFAE..0xFB7）の全 XML site と index 分類
 

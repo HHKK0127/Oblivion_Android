@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x1133, 0x1114, 0x0016, 0x0015, 0x001E, 0x000, 0x1039, 0x0011, 0x10D9, 0x10DA, 0x10DB, 0x001C
 evidence: 本文参照
 created: 2026-10-29
+split: none
 
 # v189_esm_ledger_residuals.md — ESM/台帳/CSV 接続残点の束（分析専任・編集なし）
 

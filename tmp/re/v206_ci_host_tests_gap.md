@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 本文参照
 created: 2026-10-31
+split: none
 
 # V206 — CI host tests 残障害調査（msvc_compat.h / OBLIVION_RUST_DIR）
 

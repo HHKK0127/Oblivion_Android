@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x700A9A, 0x980EA4, 0x984bcf, 0xA2F77C, 0x4672D0, 0x700A6E, 0x700A84, 0x700E6E, 0x700F06, 0x981C6B, 0x981FB4, 0xA941AC
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # V174 — gap/E8 残点と read_ptr 防御修正束の裁定（tmp/re/v174_gap_residuals2.md）
 

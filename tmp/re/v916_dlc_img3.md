@@ -6,6 +6,25 @@ kind: 確定
 targets: 0x00088935, 0x40000000, 0x703, 0x0001F3C6, 0x0001F4C2, 0x707, 0x004DB932, 0x004DBDA5, 0x00514A2A, 0x01000ED2, 0x01000ED6, 0x01000EDD
 evidence: 部分確定, 推測
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x0001F4C2, status: hypothesis, text: "- 対象 3 件の実参照は `Oblivion.esm` の BOOK レコード 3 件（DLC `.esp` による同 FormID 上書きは無し。DLC `.esp` 内に FormID `0x0001F4C2`/`0x0001F3C6`/`0x00088935` の LE バイト列は 0 件）: [部分確定]"}
+  - {target: 0x0001F4C2, status: hypothesis, text: "SE30MadnessList   0x0001F4C2   0x004DB932   0x4DB9CF   0x4DB9F6   Book/MadnessArmor.dds          512    720    <IMG src=\"Book/MadnessArmor.dds\" width=512 height=720>"}
+  - {target: 0x0001F3C6, status: hypothesis, text: "SE30AmberList     0x0001F3C6   0x004DBDA5   0x4DBE3A   0x4DBE61   Book/AmberArmor.dds            512    720    <IMG src=\"Book/AmberArmor.dds\" width=512 height=720>"}
+  - {target: 0x00088935, status: hypothesis, text: "testqabook        0x00088935   0x00514A2A   0x514AEC   0x514E08   Book/Vehk_201x325.dds           201    325    <IMG src=\"Book/Vehk_201x325.dds\" width=201 height=325\">"}
+  - {target: 0x67, status: hypothesis, text: "- 全 17 BSA をヘッダ＋ディレクトリ走査した（`/tmp/opencode/v916_fastbsa.py`、dir 読込 8 MB 以内、entries 数はヘッダの file_count と一致）。全 BSA の version は `0x67`（103）で vanilla Textures BSA と同一。 [部分確定]"}
+  - {target: 0x703, status: hypothesis, text: "- `MadnessArmor` / `AmberArmor` の Book エントリは `DLCShiveringIsles - Textures.bsa`（version 103、archive flags `0x703`、folders 178 / files 1869）だけにある。block は 3 つ（各 count=2、テクスチャ実体は同名 2 ファイル）: [部分確定]"}
+  - {target: 0x400156E4, status: hypothesis, text: "textures\\menus\\book\\0                     madnessarmor.dds    0x400156E4          207383177   524416"}
+  - {target: 0x40022201, status: hypothesis, text: "textures\\menus\\book\\0                     amberarmor.dds      0x40022201          207470957   524416"}
+  - {target: 0x40017D85, status: hypothesis, text: "textures\\menus80\\book\\0                   madnessarmor.dds    0x40017D85          10467442    524416"}
+  - {target: 0x40017E1C, status: hypothesis, text: "textures\\menus80\\book\\0                   amberarmor.dds      0x40017E1C          10565111    524416"}
+  - {target: 0x40008117, status: hypothesis, text: "textures\\menus50\\book\\0                   madnessarmor.dds    0x40008117          77086124    65664"}
+  - {target: 0x400081FC, status: hypothesis, text: "textures\\menus50\\book\\0                   amberarmor.dds      0x400081FC          77119171    65664"}
+  - {target: 0x703, status: hypothesis, text: "- SI Textures の圧縮判定: archive flags `0x703` は `files_compressed`（0x4）がクリアなので、file record の `0x40000000` ビットは「圧縮」を意味する（vanilla Textures の `0x707` では反転）。6 件とも `0x40000000` が立っており、`size & 0x3FFFFFFF` 長の先頭 u32 が非圧縮サイズ、続きを zlib 展開すると先頭 u32 と一致した（6/6）。 [部分確定]"}
+  - {target: 0x707, status: hypothesis, text: "- `Oblivion - Textures - Compressed.bsa`（version 103、flags `0x707`、files 18040、Book エントリ 174）に `ms02armor` / `madnessarmor.dds` / `amberarmor.dds` / `vehk` を含むエントリは 0 件（Book 174 件は v905 の 174 件と一致）。 [部分確定]"}
+  - {target: 0x01000ED2, status: hypothesis, text: "2. **ESM 走査の陰性対照** [部分確定]（データ実読）: DLC `.esp` 走査は Knights.esp で Book 参照 3 件（`Book/fancy_font/f_59x61.dds` 59x61、`Book/NDPainting.dds` 485x375、`Book/NDWayshrine.dds` 735x600、BOOK FormID `0x01000ED2`/`0x01000ED6`/`0x01000EDD`）を検出しており、DLC ESM 内の Book 参照を拾えることを確認した。この 3 件も依頼の対象 3 件とは別物。 [部分確定]"}
+  - {target: 0x67, status: hypothesis, text: "- **停止条件1（DLC BSA の版が vanilla と違い既存の抽出器で読めない）: 発火せず。** 全 17 BSA の version は `0x67`（103）で vanilla と同一。SI Textures（flags `0x703`）の 6 Book エントリは XOR 圧縮判定（archive 既定圧縮フラグと `0x40000000` の反転）で 6/6 展開でき、非圧縮サイズと一致した。`bethesda_structs 0.1.4` の `iter_files` の既知反転バグには依存せず自前展開で確認。 [部分確定]"}
+  - {target: 0x00088935, status: hypothesis, text: "- `Vehk_201x325.dds`（`testqabook` FormID `0x00088935`、属性 201x325）は 17 BSA にも loose にも無いため、この資料だけでは `IMG_UNRESOLVED` の完全解消は不可能。人間が「未同梱素材として IMG_UNRESOLVED を維持する」か、別入手先を用意するかを決める必要がある。 [部分確定（不在）／判断待ち]"}
 
 # v916 — DLC の IMG 3 件（IMG_UNRESOLVED の恒久解消）（Lane F）
 

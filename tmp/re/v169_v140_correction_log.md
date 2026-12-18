@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x700A9A, 0x700F06, 0x9E27, 0x9E27B0, 0x0015, 0x4FB580, 0x504050, 0x9E4200, 0xA28090, 0xA28168, 0xA282B0, 0xA7035C
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # V169 — read_ptr バグ由来の訂正を v140/v162 成果物へ適用したログ
 

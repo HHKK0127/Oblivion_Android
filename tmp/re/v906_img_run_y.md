@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x575000, 0x577b40, 0x576ab0, 0x577060, 0x573f10, 0x576c62, 0x576c70, 0x5772a0, 0x577840, 0x578c10, 0x5928a4, 0x3f800000
 evidence: 本文参照
 created: 2026-12-14
+split: none
 
 # v906 — book `<IMG>` の y は上端か、高さを引くか（RE L2 裁定）
 

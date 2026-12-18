@@ -6,6 +6,19 @@ kind: 確定
 targets: 0x840, 0x00006787, 0x000f, 0x00f0, 0x0f00, 0x40000000, 0x668de8, 0x81007, 0xf000
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x40000000, status: hypothesis, text: "- `Oblivion - Textures - Compressed.bsa`（`files_compressed=True`、`size & 0x40000000` クリア＝圧縮として zlib 展開）"}
+  - {target: 0x840, status: hypothesis, text: "3. `book_mark.dds`（70x840、A4R4G4B4）を抽出・デコードし、alpha>0 の外接矩形を出す。"}
+  - {target: 0x668de8, status: hypothesis, text: "- `Oblivion.exe` のバイナリ文字列走査: `book_mark` 0 件、`book_mark.dds` 0 件、`menus\\book\\` 0 件、`book_background` 0 件。`book_menu` は `Data\\Menus\\book_menu.xml`（オフセット `0x668de8`）の 1 件のみ。`[部分確定]`（バイナリ文字列走査。命令アドレスによる参照解析は未実施）"}
+  - {target: 0x00006787, status: hypothesis, text: "textures\\menus\\book\\book_mark.dds  size=0x00006787 raw=26503 comp=True out=262272"}
+  - {target: 0x81007, status: hypothesis, text: "header   124, flags 0x81007, width 128, height 1024, mips 0"}
+  - {target: 0x41, status: hypothesis, text: "pf       flags 0x41, fourCC 0, bits 16"}
+  - {target: 0x0f00, status: hypothesis, text: "masks    R=0x0f00 G=0x00f0 B=0x000f A=0xf000（A4R4G4B4）"}
+  - {target: 0x840, status: hypothesis, text: "alpha>0 bbox  x 0..69, y 0..839 -> 70x840, offset (0,0)"}
+  - {target: 0x840, status: hypothesis, text: "- bbox は **70x840 @ (0,0)**（既知値と一致）。幅 70 との差は 0。原点は (0,0) なので UV オフセット停止条件は不発。`[部分確定]`（実行で観測）"}
+  - {target: 0x840, status: hypothesis, text: "- 注: 画布は 128x1024 で内容は左上 70x840。右 58 列・下 184 行は alpha==0。`[部分確定]`（実行で観測）"}
+  - {target: 0x840, status: hypothesis, text: "- 栞を描画する設計にする場合は、要素が存在しないので位置・サイズ（depth / x / y / width / height / visible）を人間が決める。DDS 側の実測値は bbox 70x840 @ (0,0)、画布 128x1024、alpha>0 16.9792%。"}
 
 # v915 — 栞（book_mark）の位置と描画条件（Lane E）
 

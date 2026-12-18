@@ -8,6 +8,7 @@ evidence: 本文参照
 alias_of: v182
 id_prev: v182
 created: 2026-10-29
+split: none
 
 # v955_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
 

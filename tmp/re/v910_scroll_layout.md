@@ -6,6 +6,120 @@ kind: 確定
 targets: 0xFB7, 0x58CEB0, 0xFCA, 0x595da0, 0xFB0, 0xFB5, 0xFAE, 0xFB4, 0x592947, 0x596020, 0xFB6, 0x58bee0
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x01, status: hypothesis, text: "# v910 — scroll レイアウト（BOOK DATA flags 0x01）の仕様（XML＋命令）"}
+  - {target: 0x596067, status: hypothesis, text: "3. scroll の text 要素の wrapwidth / wraplimit / height の供給元（`user0..user7` のどれが入るか、`0x596067` 等の代入元）を書く。"}
+  - {target: 0xFA1, status: hypothesis, text: "- trait id（既存 canon と objdump の `push` 即値で一致）: `visible=0xFA1` / `clipwindow=0xFA4` / `locus=0xFA6` / `alpha=0xFA7` / `id=0xFA8` / `depth=0xFAB` / `y=0xFAC` / `x=0xFAD` / `user0=0xFAE` / `user1=0xFAF` / `user2=0xFB0` / `user3=0xFB1` / `user4=0xFB2` / `user5=0xFB3` / `user6=0xFB4` / `user7=0xFB5` / `user8=0xFB6` / `user9=0xFB7` / `clips=0xFC8` / `target=0xFC9` / `height=0xFCA` / `width=0xFCB` / `red=0xFCC` / `green=0xFCD` / `blue=0xFCE` / `justify=0xFD1` / `font=0xFD3` / `wrapwidth=0xFD4` / `wraplimit=0xFD5` / `wraplines=0xFD6` / `pagenum=0xFD7` / `ishtml=0xFD8` / `string=0xFDE` / `clicked=0xFE1` / `clicksound=0xFE5` / `filename=0xFE6` / `xdefault=0xFF0`。`[確定(命令)]`（`0x588BD0`=GetFloat、`0x58CEB0`=SetFloat、`0x58CED0`=SetString が使う）"}
+  - {target: 0x596020, status: hypothesis, text: "- 真理値トークン: `&true;=2.0`、`&false;=1.0`、`&generic;=-1`（`docs/RE_EXE_REPORT.md:115`、`tmp/re/v638_*`）。したがって BookMenu.user0 の Scroll=1.0 は `&false;`、book=2.0 は `&true;`。`[部分確定]`（既存 canon と `0x596020` の定数 `0xa379b4=2.0` は一致）"}
+  - {target: 0x58b9a6, status: hypothesis, text: "- `book_scroll_pane.height` の `child(book_page_1_text)` は pane の子孫（子は `book_scroll_text` のみ）に一致しない。`child(NAME)` の実装は self の子孫を深さ優先探索（`0x58b9a6→0x58b9de call 0x589930`、`tmp/re/v796_selectors.md`）。→ 結果 NULL 時の trait 読みが 0 になるかは未確認（§未確認）。`[部分確定]`（命令＋XML）"}
+  - {target: 0x58ba4e, status: hypothesis, text: "- `book_scroll_pane.y` の `src=\"vertical_scroll\"` は裸名でメニュー木全体の名前検索（`0x58ba4e call 0x589b10`、v796）。include は `vertical_scroll` という名前の要素を作らず、`book_scroll_bar` にタグを注入する構造（prefab に root タグ無し、marker の `parent()` は `book_scroll_bar` のはず）なので、`vertical_scroll` は解決先不明。`[部分確定]`（XML＋selector 命令、実 eval 未確認）"}
+  - {target: 0xA6B334, status: hypothesis, text: "- `BookMenu` vtable = `0xA6B334`（ctor `0x595be0` が `[esi]=0xa6b334`、`0x595bf0`）。スロット: slot1 `+0x04=0x595c00`（SetElement）、slot2 `+0x08=0x595c70`、slot3 `+0x0C=0x595fc0`（click）、slot8 `+0x20=0x595cd0`、slot10 `+0x28=0x595da0`（毎フレーム更新）、slot12 `+0x30=0x595fa0`、slot13 `+0x34=0x595c30`（`mov eax,0x402; ret`）。`[確定(命令)]`"}
+  - {target: 0x595c00, status: hypothesis, text: "- `0x595c00`（SetElement）: `arg1==0xB` → `[this+0x28]=arg2`、`arg1==0xC` → `[this+0x2c]=arg2`。`ret 8`。`[確定(命令)]`"}
+  - {target: 0xFA8, status: hypothesis, text: "- この id は XML `<id>`（trait `0xFA8`）で、`0x58B4E1 cmp esi,0xfa8` → `0x5898f0` で Menu を取り `[vtable+4]` を呼ぶ（`0x58B4F6..0x58B508`）。`[確定(命令)]`"}
+  - {target: 0x28, status: hypothesis, text: "- book_menu で `<id> 11 </id>` は `book_scroll_bar`（`:339`）、`<id>` が 12 になるのは prefab marker（`vertical_scroll.xml:109` `<id> <copy src=\"parent()\" trait=\"user6\"/> </id>`、bar の `user6=12` は `book_menu.xml:365`）だけ。→ `[this+0x28]`=bar、`[this+0x2c]`=marker。`[部分確定]`（XML＋命令）"}
+  - {target: 0x5962c0, status: hypothesis, text: "- `0x5962c0`（BookMenu を開く関数。`0x587798` から `call 0x5962c0`、`0x57B7D9` から `jmp 0x5962c0`）は `0x590420` で `Data\\Menus\\book_menu.xml` を読み、`0x596369 cmp DWORD [ebx+0x28],0` / `0x59636f cmp DWORD [ebx+0x2c],0` が **どちらか 0 なら `0x596375` で `0xA6B3B0`「Book Menu Creation Failed...」を出して失敗**。bar と marker は BookMenu 成立の必須要素。`[確定(命令)]`"}
+  - {target: 0x5962c0, status: hypothesis, text: "- 同じ `0x5962c0` の `0x5963d7 call 0x596020`（`0x596020`=Book レコードをメニューへ流し込む関数。`ebp=BOOK form`）。`[確定(命令)]`"}
+  - {target: 0x596020, status: hypothesis, text: "#### 2-b. `0x596020` の user0..user6 代入（`0x596067` 等）"}
+  - {target: 0x88, status: hypothesis, text: "59604d  test BYTE PTR [ebp+0x88],0x1      ; BOOK DATA flags bit0 = Scroll"}
+  - {target: 0xa379b4, status: hypothesis, text: "59605e  fld  DWORD PTR [0xa379b4]          ; bit0=0 -> 2.0 (&true; = book)"}
+  - {target: 0xfae, status: hypothesis, text: "596067  push 0xfae                         ; user0"}
+  - {target: 0x58ceb0, status: hypothesis, text: "59606c  call 0x58ceb0                      ; SetFloat(menuRoot.user0, 1.0/2.0)"}
+  - {target: 0xfb0, status: hypothesis, text: "596071..596095  DESC 文字列取得 -> 596090 push 0xfb0 -> 0x58ced0  ; user2 = BOOK.DESC"}
+  - {target: 0xfb1, status: hypothesis, text: "59609a..5960c4  arg2/bit1 判定 -> 5960bf push 0xfb1 -> 0x58ceb0  ; user3 = (arg2==0 || bit1) ? 1.0 : 2.0"}
+  - {target: 0xfb4, status: hypothesis, text: "5960fe  push 0xfb4 ; SetFloat(user6, -99999.0)  ; 0xa6b328 = -99999.0"}
+  - {target: 0xfb4, status: hypothesis, text: "596115  push 0xfb4 ; SetFloat(user6, 0.0)       ; 直後に 0 へ（強制再調整のパルス）"}
+  - {target: 0x596067, status: hypothesis, text: "- `0x596067` は **BookMenu.user0 (0xFAE)** への代入。text の wrap/height 用ではない。user0=1.0(Scroll)/2.0(book) は `book_background_scroll.visible`（`user0 == &false;`）と `book_background.visible`（copy user0）の分岐を作る。`[確定(命令)]`"}
+  - {target: 0xFB0, status: hypothesis, text: "- `user2`(0xFB0)=BOOK.DESC（`book_scroll_text.string` の供給元、`book_menu.xml:424`）。`user5`(0xFB3) は XML 固定 `1`（font、`:20`）、`user4`(0xFB2) は XML 式で 510（`:15-19`。v900 で book/Scroll とも 510 と裁定）。`user7`(0xFB5) は menu 直下では lineheight 32（`:22`）、bar/marker では別義（§2-c）。`user1`(0xFAF)=総行数コメント（`:12`）だが text render の push 即値には無い。`[部分確定]`（XML＋命令）"}
+  - {target: 0xFAE, status: hypothesis, text: "- `user0` の意味は BookMenu 自身の sees: Scroll 判定に `GetFloat([esi+4],0xFAE) == 1.0` を `0x595db6..0x595dcd`（`0xa2f948 = 1.0`）で比較し、等しければ scroll 分岐、違えば book 分岐。`[確定(命令)]`"}
+  - {target: 0x595da0, status: hypothesis, text: "#### 2-c. BookMenu tick `0x595da0`（slot10）— bar の user7 と marker の user9"}
+  - {target: 0xfae, status: hypothesis, text: "595db6  push 0xfae ; 0x588bd0 GetFloat(menuRoot,user0)"}
+  - {target: 0xa2f948, status: hypothesis, text: "595dc2  fcomp [0xa2f948]=1.0                ; 1.0 = Scroll なら 595dd3 へ"}
+  - {target: 0x28, status: hypothesis, text: "595dd3  mov ecx,[esi+0x28]                  ; bar (id 11)"}
+  - {target: 0xfb5, status: hypothesis, text: "595dd6  push 0xfb5 ; 0x588bd0 GetFloat(bar,user7)"}
+  - {target: 0x9828c0, status: hypothesis, text: "595de0  call 0x9828c0                       ; f2i(current) -> [esp+0xc] に保存"}
+  - {target: 0x38, status: hypothesis, text: "595de5  fld [edi+0x38]                      ; edi=InterfaceManager (582160(0,1))"}
+  - {target: 0x9828c0, status: hypothesis, text: "595dec  call 0x9828c0                       ; f2i(入力値)"}
+  - {target: 0x77777777, status: hypothesis, text: "595df1..595e06  magic 0x77777777 の除算      ; 結果 = -trunc(x/120)"}
+  - {target: 0x2c, status: hypothesis, text: "595e0b  mov ecx,[esi+0x2c]                  ; marker (id 12)"}
+  - {target: 0xc, status: hypothesis, text: "595e0e  fild [esp+0xc]                      ; 直前の magic 結果（esp が 4 下がるため +0xc = 旧 +8）"}
+  - {target: 0xfb7, status: hypothesis, text: "595e15  push 0xfb7 ; 0x58ceb0 SetFloat(marker,user9, -trunc(input/120))"}
+  - {target: 0x2c, status: hypothesis, text: "595e25  mov ecx,[esi+0x2c]"}
+  - {target: 0xfb7, status: hypothesis, text: "595e28  push 0xfb7 ; 0x58ceb0 SetFloat(marker,user9, 0.0)"}
+  - {target: 0x14, status: hypothesis, text: "[vtable+0x14] (BookMenu では 0x60cf60 ret8 の stub) → 0x57d730"}
+  - {target: 0xfb7, status: hypothesis, text: "595e8b  push 0xfb7 ; GetFloat(menuRoot,user9) ; menu.user9 = book_background._pagenum"}
+  - {target: 0x38, status: hypothesis, text: "595e9a  fld [edi+0x38] ; f2i ; >0 なら -2.0(0xa53954) それ以外 2.0(0xa379b4)"}
+  - {target: 0xfb4, status: hypothesis, text: "595ebf  push 0xfb4 ; SetFloat(menuRoot,user6, ±2.0) ; 595ed2 で 0.0 に戻す"}
+  - {target: 0xfb6, status: hypothesis, text: "595ef9  push 0xfb6 ; GetFloat(menuRoot,user8) ; clicksound=5 -> 0x57de50 で再生"}
+  - {target: 0x582160, status: hypothesis, text: "- `edi = 0x582160(0,1)` は `InterfaceManager` シングルトン `[0xB3A6E0]`。`+0x38` は毎フレーム `0x5821f0` 内 `0x5823e4 mov ecx,ebx`（`ebx=[0xB33398]+0x20` の入力マネージャ）→ `0x5823e6 call 0x403190`（引数 3=1 始まり getter → `[ecx+0x1b28]`）→ `0x5823f6 fild` → `0x5823fa fstp [esi+0x38]`。入力軸 3 番目の値で、**名称は未確認（マウスホイール系の入力軸と整合）**。`[確定(命令)]`（経路）＋`[部分確定]`（軸名）"}
+  - {target: 0x595df3, status: hypothesis, text: "- `0x595df3..0x595e06` の `mov eax,0x77777777; imul ecx; sub edx,ecx; sar edx,6; mov eax,edx; shr eax,31; add eax,edx` は、x=±120/±121/350/960 の検算で `-trunc(x/120)` と一致（`0x77777777` は /120 の逆符号マジック）。`[確定(命令)]`（式の検算）"}
+  - {target: 0x58ceb0, status: hypothesis, text: "- `0x58ceb0`（SetFloat）は `0x58b220` で trait node を引き `0x58ca00` へ。`0x58ca00` は同値（かつ string 以外）なら書かず、書くとき `0x58ca37 call 0x588930` → `0x58ca3c/0x58ca40 call 0x58bee0`（依存再評価）を呼ぶ。したがって `SetFloat(marker,user9, steps)` の 1 回目で marker の `_value_scrolled_to` 依存的に bar.user7 → text.y が連鎖更新され、直後の `SetFloat(marker,user9,0)` は step を 0 に戻す。`[確定(命令)]`"}
+  - {target: 0x595c00, status: hypothesis, text: "- **roller（`book_scroll_roller`）は id を持たず、BookMenu の C++ メソッドから参照されない**（`0x595c00`/`0x595da0`/`0x595fc0` 等に roller を引く id や直接参照は 0）。roller は画像ジオメトリ（height=148、y=parent.h-1）だけを持ち、script 値の伝達には関与しない。値の実体は bar（id11）と marker（id12）。`[確定(命令)]`（id 参照 0 の negative は BookMenu メソッド実読に基づく）＋`[部分確定]`"}
+  - {target: 0xFB5, status: hypothesis, text: "| 現在値 trait | `book_scroll_bar.user7` (`0xFB5`) | `vertical_scroll.xml:22-24` `<user7><copy src=\"child(vertical_scroll_marker)\" trait=\"_value_scrolled_to\"/></user7>` |"}
+  - {target: 0xFAF, status: hypothesis, text: "| 最小値 | bar.user1 (`0xFAF`) | `book_menu.xml:351` `user1 = 0` |"}
+  - {target: 0xFB0, status: hypothesis, text: "| 最大値 | bar.user2 (`0xFB0`) | `:352-356` `book_scroll_text.height - parent().height + 30`（parent は `book_scroll_window`、h=623） |"}
+  - {target: 0xFB1, status: hypothesis, text: "| step | bar.user3 (`0xFB1`) | `:357-359` `35`（35 px/step。wheel は steps=±1 → ±35 px） |"}
+  - {target: 0xFB2, status: hypothesis, text: "| jump | bar.user4 (`0xFB2`) | `:360-363` `parent().height - 35`（= 623-35 = 588） |"}
+  - {target: 0xFB3, status: hypothesis, text: "| 開始値 | bar.user5 (`0xFB3`) | `:364` `0` |"}
+  - {target: 0xFB4, status: hypothesis, text: "| marker id | bar.user6 (`0xFB4`) | `:365` `12` → marker `<id>` (`vertical_scroll.xml:109`) = 12 |"}
+  - {target: 0xFB7, status: hypothesis, text: "| 矢印 step | bar.user9 (`0xFB7`) | `:368-372` `parent().user0 + down.clicked - up.clicked`（parent=window に user0 無し→実効 down-up=±1）→ marker.user10 が `:157` で copy |"}
+  - {target: 0xFB7, status: hypothesis, text: "| ホイール step | marker.user9 (`0xFB7`) | exe `0x595e15` が `-trunc(input/120)` を書き、`:126-150` の式で `me.user9 * parent.user3` として加算 |"}
+  - {target: 0xFAC, status: hypothesis, text: "| text の y | `book_scroll_text.y` (`0xFAC`) | `book_menu.xml:416-419` `<copy>0</copy><sub src=\"book_scroll_bar\" trait=\"user7\"/>` = `-bar.user7` |"}
+  - {target: 0xFAC, status: hypothesis, text: "| pane の y | `book_scroll_pane.y` (`0xFAC`) | `:404-408` `<copy>0</copy><sub src=\"vertical_scroll\" trait=\"user7\"/><mult>33</mult>`。`vertical_scroll` という名前の要素は include しないため解決先不明（§未確認） |"}
+  - {target: 0x592390, status: hypothesis, text: "`[確定(命令)]`（`0x592390` の実読）＋`[部分確定]`（XML 値）"}
+  - {target: 0xFD4, status: hypothesis, text: "- **wrapwidth (0xFD4)**: XML から 510 - 20 = **490**。BookMenu.user4 は `book_menu.xml:15-19` の式（`<copy>260</copy><onlyifnot src=\"me()\" trait=\"user0\"/><add>510</add>`）で 510（v900 の裁定: user0=1.0/2.0 ともに非0で `onlyifnot` の子条件が真 → 260 は不採用、510）。`[部分確定]`"}
+  - {target: 0xFD5, status: hypothesis, text: "- **wraplimit (0xFD5)**: `<wraplimit>` が無いので `GetFloat(0xFD5)` は未登録 → `0x588bf6 fldz` で **0.0**。`0x5923fb` で GetFloat、`0x59240b f2i`、`[esp+0x30]` に 0。`[確定(命令)]`"}
+  - {target: 0x592390, status: hypothesis, text: "- **TileText render `0x592390` の分岐**: `0x59249E push 0xFD8`（ishtml）を 0.0 と比較し、`ishtml>0` のとき `[esp+0x17]=1`。`0x5926A4 cmp BYTE [esp+0x17],bl; jne 0x592784` → **分岐 B**（レイアウト `0x576670` を呼ばない）。book_scroll_text は ishtml=true なので分岐 B。`[確定(命令)]`"}
+  - {target: 0x592822, status: hypothesis, text: "- 分岐 B では `0x592822 mov ecx,[esp+0x2c]`（wraplimit 由来の E−0x8C）を `cmp ecx,ebx(0)` し、0 なら `0x59283d mov [esp+0x8c],0x7fffffff`（INT_MAX）に正規化。`0x5928f3 mov eax,[esp+0x8c]` → `0x592909 mov [esp+0x34],eax`。`[確定(命令)]`"}
+  - {target: 0x592933, status: hypothesis, text: "- 末尾 `0x592933 fild [esp+0x1c]` → `0x59293d push 0xFCB` → SetFloat(width=490)、`0x592947 fild [esp+0x2c]` → `0x592951 push 0xFCA` → SetFloat(height = 正規化値)。したがって **height(0xFCA) = INT_MAX を float 化した 2147483648.0**（book 側の `book_page_1_text` は wraplimit=680 なので height=680 になるのと対照的）。`[確定(命令)]`"}
+  - {target: 0x592947, status: hypothesis, text: "- 注: `0x592947..0x592956` の SetFloat(0xFCA) が scroll text の唯一の height producer。**`0x596067` の `push 0xfae` は BookMenu.user0 への代入であり、text の wrapwidth/wraplimit/height には直接入らない**（§2-b）。height を読むのは `book_scroll_bar.user2`（`:353` copy `book_scroll_text.height`）。`[確定(命令)]`"}
+  - {target: 0x740, status: hypothesis, text: "- **footer が paper の内側に収まるか**: **paper を背景画像 990x740 の矩形（絶対 y 11..751）とすると NO**。footer は絶対 y 822..866 で、paper 下端 751 より **71 px 下**にある。**roller 帯（絶対 y 750..898）の内側には収まる**（822 ≥ 750、866 ≤ 898、下に 32 px 余白）。ローカル座標でも footer 811 は背景 height 740 より 71 大きい。したがって「footer が paper の内側」は **背景画像矩形に対しては成立しない**（roller を含めたスクロール全体の内側、かつ画面上には収まる）。`[部分確定]`（XML 式の算術）"}
+  - {target: 0xFB5, status: hypothesis, text: "- **停止するか: しない（経路発見）**。`roller`（`book_scroll_roller`）は値 trait を持たず、値の実体は `book_scroll_bar`（id11）の **`user7` (`0xFB5`)**。exe `0x595da0` は `[esi+0x28]`=bar の `user7` (`0xFB5`) を読み（`0x595dd6`、比較 `0x595e42`）、`[esi+0x2c]`=marker の **`user9` (`0xFB7`)** に `-trunc(input/120)` を書いて 0 に戻す（`0x595e15`/`0x595e28`）。XML は marker の `_value_scrolled_to` が `(me.user9 + me.user10)*parent.user3` を累積し（`vertical_scroll.xml:126-150`）、bar の `user7` がそれを copy し（`:22-24`）、`book_scroll_text.y = 0 - book_scroll_bar.user7`（`book_menu.xml:416-419`）で text の y へ伝わる。`0x58ceb0→0x58ca00→0x58bee0` の依存再評価が連鎖を回す。`[確定(命令)]`＋`[部分確定]`（XML 式）"}
+  - {target: 0xFB5, status: hypothesis, text: "- もし `book_scroll_roller` が想定していた「スクロール量保持 tile」だとしても、それは XML/exe のどちらでもない。roller は `height=148` / `y=parent.height-1=739` の画像アンカーで、値の候補 trait 名は bar の `user7` (`0xFB5`)・marker の `user9` (`0xFB7`)・marker の `_value_scrolled_to`。**推測で「スクロール量」と書いた箇所は無い**。"}
+  - {target: 0x38, status: hypothesis, text: "- `InterfaceManager+0x38` の入力軸（`0x403190(3)` → `[inputMgr+0x1b28]`）の正式名称（ホイール/その他）。工具の `0x595df3` 除算が `/120` 逆符号であることは検算済みだが、軸名と 1 ノッチの実量（複数フレーム蓄積か）は未実測。`[部分確定]`。この軸がマウスホイールであることは `[推測]`（除数 120 と book モードでページ送りに使われる点からの推定）。"}
+  - {target: 0x71D50, status: hypothesis, text: "- 実機での scroll 描画（0x71D50 等）での footer/paper の画素確認。本レーンは端末不使用のため未確認。`[部分確定]`"}
+  - {target: 0x740, status: hypothesis, text: "1. `#261.008` の scroll レイアウト移植用に、§1 の定数（背景 990x740・roller 148/-111/739・window 530x623/115/156・bar 20x543/562/32・text x10/wrap490/色117,59,33・footer y=roller.y+72/x50,845）を design 座標として実装へ渡す。"}
+  - {target: 0xFAF, status: hypothesis, text: "user1 (min, 0xFAF)           book_menu.xml:351  <user1> 0 </user1>"}
+  - {target: 0xFB0, status: hypothesis, text: "user2 (max, 0xFB0)           book_menu.xml:352-356"}
+  - {target: 0xFB1, status: hypothesis, text: "user3 (step, 0xFB1)          book_menu.xml:357-359  <user3> 35 </user3>"}
+  - {target: 0xFB2, status: hypothesis, text: "user4 (jump, 0xFB2)          book_menu.xml:360-363  parent.height - 35 (= 588)"}
+  - {target: 0xFB4, status: hypothesis, text: "user6 (marker id, 0xFB4)     book_menu.xml:365  <user6> 12 </user6>"}
+  - {target: 0xFB6, status: hypothesis, text: "user8 (drag interval, 0xFB6) book_menu.xml:367  &false;(=1) で prefab default 5 を上書き"}
+  - {target: 0xFB7, status: hypothesis, text: "user9 (manual step, 0xFB7)   book_menu.xml:368-372"}
+  - {target: 0x58c427, status: hypothesis, text: "→ `user7 = clamp(old + Δ, 0, user2 - user1)`。`[部分確定]`（v872 の式と一致）＋`[確定(命令)]`（評価器の演算子: `add=0x58c427` / `sub=0x58c438` / `mul=0x58c449` / `div=0x58c45a` / `min=0x58c5c3` / `max=0x58c5eb`、dispatch `0x58c420 jmp [eax*4+0x58c998]`）"}
+  - {target: 0xFB0, status: hypothesis, text: "- **`SetFloat(book_scroll_bar, 0xFB0=user2, ...)` を書く C++ site は 0 件**。BookMenu の関数帯 `0x595be0..0x596500` で `push 0xfb0` は `0x596090` と `0x596225` の 2 件だけだが、どちらも `call 0x58ced0`（SetString）で receiver は `[esi+4]`（menu root tile）の BookMenu.user2（BOOK.DESC）であり、bar の user2 ではない。`[確定(命令)]`"}
+  - {target: 0x596090, status: hypothesis, text: "- 参考: `0x596090`/`0x596225` は `0x596020`（BookMenu::Open）内の DESC 文字列設定（`0x43534544`=\"DESC\"）。"}
+  - {target: 0x595c00, status: hypothesis, text: "- BookMenu の他メソッド（`0x595c00`/`0x595c70`/`0x595cd0`/`0x595da0`/`0x595fc0`）に `0xFB0` の SetFloat は無い。`[確定(命令)]`"}
+  - {target: 0xFCA, status: hypothesis, text: "- `book_scroll_text` の height (`0xFCA`) は TileText::render の `0x592947 fild [esp+0x2c]` → `0x592951 push 0xfca` → `0x592956 call 0x58ceb0`（SetFloat）で書かれる。`0x592956` が text の実高の producer。"}
+  - {target: 0x58ceb0, status: hypothesis, text: "- この SetFloat は `0x58ceb0` → `0x58b220`（trait node 検索）→ `0x58ca00`（store）へ入り、値が変わると `0x58ca37 call 0x588930` → `0x58ca40 call 0x58bee0`（依存再評価）を呼ぶ。`user2` の式ノードは `copy`（`0x58c381` 系）→ `sub`（`0x58c438`）→ `add`（`0x58c427`）で評価される。`[確定(命令)]`（SetFloat 経路）＋`[部分確定]`（式ノードの実 eval 配線は v790/v872 canon と整合）"}
+  - {target: 0xFCA, status: hypothesis, text: "book_scroll_text.height (0xFCA) = 2147483648.0"}
+  - {target: 0xFD5, status: hypothesis, text: "← ishtml=true の branch B。wraplimit 未定義 → GetFloat(0xFD5)=0"}
+  - {target: 0x592822, status: hypothesis, text: "→ 0x592822/0x59283d で 0→0x7fffffff(INT_MAX)"}
+  - {target: 0x592947, status: hypothesis, text: "→ 0x592947 fild → 0x592956 SetFloat(0xFCA)（§3 の再掲）"}
+  - {target: 0xFCA, status: hypothesis, text: "window.height (0xFCA) = book_scroll_roller.y - 116     (book_menu.xml:328-331)"}
+  - {target: 0xFAC, status: hypothesis, text: "roller.y (0xFAC)      = parent.height - 1 = 740 - 1 = 739 (book_menu.xml:315-318)"}
+  - {target: 0x5926a4, status: hypothesis, text: "- 重要: この値は「テキストのレイアウト実測高」ではない。`book_scroll_text` は `ishtml=true`（`book_menu.xml:413`）なので TileText::render は分岐 B（`0x5926a4 jne 0x592784`）へ入り、レイアウト関数 `0x576670` を呼ばず、`wraplimit` 未設定の 0 を INT_MAX に正規化した値（2147483648.0）を高さにする（§3 の `0x592822`/`0x59283d`/`0x592947` と同じ）。`book_page_1_text` は `wraplimit=680`（`book_menu.xml:105`）なので 680 になるのと対照的。`[確定(命令)]`"}
+  - {target: 0x58c5c3, status: hypothesis, text: "- `user7` に対する実効 max は別保存 trait ではなく、`marker._value_scrolled_to` の clamp 演算子 `<min> parent.user2 - parent.user1 </min>`（`vertical_scroll.xml:145-148`、演算子 `0x58c5c3`）が毎回適用する。`user1=0` なので上限は上記 `bar.user2 ≈ 2147483008.0`。`[確定(命令)]`（clamp 演算子）＋`[部分確定]`（値）"}
+  - {target: 0x595da0, status: hypothesis, text: "- `0x595da0` は BookMenu vtable `0xA6B334` の **slot10（+0x28）** の仮想関数で、`.text` に直接 `call/jmp` は 0 件（仮想呼びのみ）。これは毎フレーム側の入口で、スクロールホイール等の **step 入力**（`marker.user9` に `-trunc(input/120)` を書いて 0 に戻す pulse）を担当する。`[確定(命令)]`"}
+  - {target: 0x595c70, status: hypothesis, text: "- **marker ドラッグ本体は BookMenu slot2 `0x595c70`（+0x08）と slot8 `0x595cd0`（+0x20）**。両者は先頭で `cmp DWORD PTR [esp+0xc],0xC`（`0x595c73`/`0x595cd3`）を持ち、**arg1==0xC のときだけ**動く。直接 `call` は 0 件（vtable 経由）。同型の `cmp ...,0xC` は Container slot8 `0x597bd3`・Magic slot8 `0x5b1593`・Alchemy slot8 `0x5934f3` にもある。`[確定(命令)]`"}
+  - {target: 0x595c70, status: hypothesis, text: "- slot2 `0x595c70`（ドラッグ開始側の offset 計算）:"}
+  - {target: 0x57d7f0, status: hypothesis, text: "- `0x57d7f0`（virtualH）を 2 回呼び、`f2i(virtH - (virtH*0.5 + [InterfaceManager+0x28]))` = **カーソル Y（仮想・上端基準）** を作る（`0x595c8c..0x595ca7`）。`0x57f490` が cursor の位置三つ組を InterfaceManager `+0x20/+0x24/+0x28` に格納している（`0x57f4be`/`0x57f5f8`）。`[確定(命令)]`"}
+  - {target: 0x2c, status: hypothesis, text: "- `ecx=[esi+0x2c]`（marker）で `0x588cf0`（absY）を呼び、`[esi+0x38] = absY(marker) - cursorY` を保存（`0x595cac..0x595cbd`）。これが掴んだ位置のオフセット。`[確定(命令)]`"}
+  - {target: 0x595cd0, status: hypothesis, text: "- slot8 `0x595cd0`（ドラッグ更新・値書込）:"}
+  - {target: 0x38, status: hypothesis, text: "- 再度同じ cursorY を計算し、`[esi+0x38]`（slot2 の offset）に足す（`0x595cf0..0x595d1a`）。"}
+  - {target: 0x28, status: hypothesis, text: "- `ecx=[esi+0x28]`（bar）で `0x588cf0` absY を呼び、`desiredMarkerOffset - absY(bar)` を計算（`0x595d13..0x595d27`）。`[確定(命令)]`"}
+  - {target: 0x2c, status: hypothesis, text: "- `ecx=[esi+0x2c]`（marker）で `GetFloat(0xfb6 = user8)`（`0x595d2b..0x595d37`）を呼び、`fdivr`（`0x595d3c`）で **`desiredMarkerOffset / marker.user8`** を求める。`[確定(命令)]`"}
+  - {target: 0x595d5b, status: hypothesis, text: "- `0x595d5b fld [esp+0x14]` → `0x595d5f call 0x9828c0`（float→int, trunc）で整数化し、`ecx=[esi+0x28]`（bar）へ **`0xfb3 = user5`** を 3 回書く: `-1e9`（`0xa6b1f0`, `0x595d48`/`0x595d56`）→ 計算値（`0x595d78`）→ `0.0`（`0x595d8b`）。`[確定(命令)]`"}
+  - {target: 0x597bd0, status: hypothesis, text: "- したがって BookMenu では drag 結果は **`vertical_scroll_marker.user9` ではなく `book_scroll_bar.user5` に書かれる**。他の VerticalScroll メニュー（Container slot8 `0x597bd0` は `marker.user9=0xFB7` に、Magic slot8 `0x5b1590` は `marker.user9=0xFB7` に、Alchemy slot8 `0x5934f0` は `marker.user9=0xFB7` に書く）と receiver trait が異なる。理由は、book の `bar.user3=35` の下で `marker.user9` が `(me.user9+me.user10)*parent.user3` と 35 倍されるのに対し、`bar.user5` は `vertical_scroll.xml:143` の `add parent().user5` で無倍率に加算されるため、という説明が式と整合する（この意図は `[推測]`、receiver の相違は `[確定(命令)]`）。`[確定(命令)]`＋`[推測]`"}
+  - {target: 0x595da0, status: hypothesis, text: "- 停止条件の判定: 換算は読めた（読めなかったわけではない）。ただしタスク文の「marker.user9 単位」は BookMenu では **bar.user5 経由の user7 値単位**に読み替える必要がある（user9 を書くのは `0x595da0` のホイール pulse のみ）。`[確定(命令)]`"}
+  - {target: 0x595d3c, status: hypothesis, text: "`Δcursor_px` は slot8 の `desiredMarkerOffset` 差分（同じ cursor 計算の差）。`[確定(命令)]`（除算 `0x595d3c` と `GetFloat(0xfb6)`）＋`[部分確定]`（式）"}
+  - {target: 3329638e, status: hypothesis, text: "`marker.user8 = 501 / 2147483008 ≈ 2.3329638e-7`（design px per value unit）"}
+  - {target: 3329638e, status: hypothesis, text: "`1 design px drag → Δvalue ≈ 1 / 2.3329638e-7 ≈ 4.286e6`（value units = user7 のユニット）"}
+  - {target: 0xFB7, status: hypothesis, text: "- 単位の対応: BookMenu の `marker.user9 (0xFB7)` は **step 単位**で、`_value_scrolled_to` の中で `parent.user3=35` を掛けられる（`vertical_scroll.xml:138-142`）。ホイール `0x595da0` は `-trunc(input/120)`（≈±1 step = user7 値で ±35）を書く。drag は marker.user8 で **px → user7 値**へ換算し、step 単位を経由せず `bar.user5`（無倍率加算の user7 値）へ書く。marker.user9 相当に直すなら `bar.user5 値 / user3 = value / 35` になるが、実装はその除算を行わずに bar.user5 を使う。`[確定(命令)]`（book 側の書込先・式の倍率）＋`[部分確定]`（数値変換の等価関係）"}
+  - {target: 0x595d5f, status: hypothesis, text: "- 整数化: `0x595d5f call 0x9828c0`（cvttsd2si）で `ftol` してから `fild`（`0x595d68`）して書き戻すので、bar.user5 に入るのは **trunc 済み int**（RaceSex slider の float パス `0x5c3c54` と違う）。`[確定(命令)]`"}
+  - {target: 0xa6b1f0, status: hypothesis, text: "- sentinel `-1e9`（`0xa6b1f0`）→ 実値 → `0` の 3 連続 SetFloat は、`_value_scrolled_to` の clamp（`min`/`max`）を使った **accumulator reset → absolute set** パルス:"}
+  - {target: 0x58bee0, status: hypothesis, text: "- `marker._value_scrolled_to` = 上記 §bar の 1〜7 を実行（`0x58bee0` が式ノードを評価。演算子: add `0x58c427`, sub `0x58c438`, mul `0x58c449`, min `0x58c5c3`, max `0x58c5eb`; copy は `0x58c381` 系）"}
+  - {target: 0x1C162, status: hypothesis, text: "0x1C162: rows 213, contentH 7465? → 213*35 = 7455; max = 7455 - 623 + 30 = 6862"}
 
 # v910 — scroll レイアウト（BOOK DATA flags 0x01）の仕様（XML＋命令）
 

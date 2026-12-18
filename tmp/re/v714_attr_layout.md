@@ -6,6 +6,23 @@ kind: 確定
 targets: 0x468C80, 0x52545441, 0x52DC59, 0x46BA70, 0x52C03D, 0x52C065, 0x52D800, 0x52D868, 0x52DC30, 0x983FB6, 0xA65B78
 evidence: 確定(命令), 確定, 部分確定, 未確定
 created: 2026-12-07
+split: none
+claims:
+  - {target: 0x52D800, status: hypothesis, text: "- 前提（先読）: `v636_health_formula_ruling.md`（HP=Endurance×2.0）・`TODO_re49.md:1621`（V687: `BASE_ATTRIBUTE=40`）・`v369_race_playable_flag_ruling.md`（RACE loader `0x52D800`、DATA 36B→`[+0x50]`）。"}
+  - {target: 0052bf20, status: hypothesis, text: "`FUN_0052bf20`（RACE のサブレコード I/O 側）ATTR case（`0x52C03D`〜）:"}
+  - {target: 0x10, status: hypothesis, text: "52C03D mov eax,0x10            ; 16"}
+  - {target: 0x983FB6, status: hypothesis, text: "52C042 call 0x983FB6           ; 16B をスタック確保"}
+  - {target: 0x74, status: hypothesis, text: "52C049 push ebx ; lea ecx,[esi+0x74] ; call 0x468C80   ; [race+0x74] → ebx   （8B 群1）"}
+  - {target: 0x80, status: hypothesis, text: "52C052 lea edx,[ebx+8] ; push edx ; lea ecx,[esi+0x80] ; call 0x468C80   ; [race+0x80] → ebx+8（8B 群2）"}
+  - {target: 0x10, status: hypothesis, text: "52C061 push 0x10 ; push ebx ; push 0x52545441('ATTR') ; call 0x46BA70   ; 16B を書く"}
+  - {target: 0x74, status: hypothesis, text: "- → **`ATTR` = 16 バイト = 8×int8（群1）＋ 8×int8（群2）**。フィールドは `[race+0x74]`（群1）と `[race+0x80]`（群2）。Oblivion 仕様の **male 8属性デルタ ＋ female 8属性デルタ** に一致。"}
+  - {target: 0x52545441, status: hypothesis, text: "- ATTR FourCC（`0x52545441`）の参照は **2 件のみ**: `0x52C065`（本 I/O 側）と `0x52DC59`（loader `FUN_0052d800` 内）。"}
+  - {target: 0x50, status: hypothesis, text: "- loader 側 DATA（36B→`[race+0x50]`、`0x52D868`）は v369 と一致。"}
+  - {target: 0xA65B78, status: hypothesis, text: "- 属性 index: **Str0/Int1/Wil2/Agi3/Spd4/End5/Per6/Luck7**（`v636`、`0xA65B78` 名前テーブル）。"}
+  - {target: 0x74, status: hypothesis, text: "| `ATTR` 16B のレイアウト | **8×int8（male 8属性デルタ）＋ 8×int8（female 8属性デルタ）= 16B**。`[race+0x74]`/`[race+0x80]` | §1 | `[確定(命令)]` |"}
+  - {target: 0x50, status: hypothesis, text: "- **NC-3（DATA≠ATTR）**: DATA=36B（skill pairs ＋ flags）→`[+0x50]`、ATTR=16B→`[+0x74]/[+0x80]`。別サブレコード `[確定(命令)]`。"}
+  - {target: 0x52DC59, status: hypothesis, text: "- **loader 側 `0x52DC59` の ATTR read 先**（本 probe の disasm が未整列 `0x52DC30` からで take 失敗）。write 側は `[race+0x74]/[+0x80]` で確定。"}
+  - {target: 0x468C80, status: hypothesis, text: "- `0x468C80` のコピー長（8B か 16B か）と `[race+0x74]+8==0x7C` か `0x80` か（配置の 4B ずれ）。"}
 
 # v714 — RACE `ATTR` 16B のレイアウトと HP 導出（t#021 / ai-todo #179 = V-664-2/V-664-3）
 

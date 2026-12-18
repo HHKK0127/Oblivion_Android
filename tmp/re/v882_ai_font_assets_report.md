@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x828, 0x858, 0xB12E1C
 evidence: 本文参照
 created: 2026-12-13
+split: none
 
 # v882 レーンAI: port のフォント資産・fontSize 経路（read-only）
 

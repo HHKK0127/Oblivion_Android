@@ -6,6 +6,31 @@ kind: 確定
 targets: 0x740, 0x854, 0x780, 0x00000C0E, 0x00011585, 0x0004A470, 0x0005ED35, 0x3FFFFFFF, 0x40000000, 0xf00, 0xf000
 evidence: 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x40000000, status: hypothesis, text: "BSA: `Oblivion - Textures - Compressed.bsa`（archive flags `files_compressed=True`、抽出は `size & 0x40000000` クリア＝圧縮として zlib 展開）。"}
+  - {target: 0x740, status: hypothesis, text: "3. 表示矩形（paper 990x740、bar 543x?、marker 42x?）と bbox の差を出し、UV を bbox 端で切る必要があるかを資産ごとに判定する。"}
+  - {target: 0x740, status: hypothesis, text: "4. paper の bbox が 990x740 より小さい場合、その差を明示する。"}
+  - {target: 0x3FFFFFFF, status: hypothesis, text: "抽出スクリプト: `/tmp/opencode/v913_extract.py`（`bethesda_structs 0.1.4` の directory_blocks でエントリ解決、`size & 0x3FFFFFFF` 長を zlib 展開）。"}
+  - {target: 0x0005ED35, status: hypothesis, text: "textures\\menus\\book\\book_background.dds size=0x0005ED35 raw=388405 comp=True out=4194432"}
+  - {target: 0x0004A470, status: hypothesis, text: "textures\\menus\\book\\scroll_background.dds size=0x0004A470 raw=304240 comp=True out=1048704"}
+  - {target: 0x00011585, status: hypothesis, text: "textures\\menus\\book\\scroll_roll.dds size=0x00011585 raw=71045 comp=True out=524416"}
+  - {target: 0x00000C0E, status: hypothesis, text: "textures\\menus\\shared\\all_general_scrollbar.dds size=0x00000C0E raw=3086 comp=True out=8320"}
+  - {target: 0xf00, status: hypothesis, text: "- **book_background だけが 16bit A4R4G4B4**（masks `0xf00/0xf0/0xf/0xf000`）、payload ちょうど `w*h*2 = 4194304`。`[部分確定]`（DDS ヘッダ実読）"}
+  - {target: 0x740, status: hypothesis, text: "- paper(scroll) の表示矩形 990x740（`book_menu.xml:290-291`）に対する bbox 差も未測定。`[未確認]`"}
+  - {target: 0x854, status: hypothesis, text: "bbox x 1..1150 y 0..853 -> 1150x854 @ (1,0) gt0=977060"}
+  - {target: 0x854, status: hypothesis, text: "- 既知 bbox `1150x854@(1,0)` と一致。抽出（BSA 圧縮フラグ反転）と 16bit デコードの手順は通っている。`[部分確定]`（実行で観測）"}
+  - {target: 0x740, status: hypothesis, text: "- scroll の paper bbox が 990x740 より小さいか（差の有無）。"}
+  - {target: 0x42, status: hypothesis, text: "- 続行時は各 DXT の alpha デコード（DXT5 はアルファブロック、DXT3 は明示 4bit alpha）で bbox を出し、bar 543x20・marker 20x42・paper 990x740 との差を測る。"}
+  - {target: 0x780, status: hypothesis, text: "alpha>=8 bbox    x=0..989 y=0..779 -> 990x780 @ (0,0)  (699529 px)"}
+  - {target: 0x780, status: hypothesis, text: "alpha>=128 bbox  x=0..989 y=0..779 -> 990x780 @ (0,0)  (697853 px)"}
+  - {target: 0x740, status: hypothesis, text: "- 表示矩形 990x740（`book_menu.xml:290-291`）との差: bbox 992x780 に対し **幅 +2、高さ +40**（bbox の方が大きい）。原点 (0,0) は一致。`[部分確定]`（算術: 992-990=2、780-740=40）"}
+  - {target: 0x740, status: hypothesis, text: "- **UV を bbox 端で切る必要あり**。理由: キャンバスに右 32px・下 244px の透明余白があり、UV 0..1（全キャンバス）だと art が矩形内で 992/1024×780/1024 ≒ 0.969×0.762 に縮み右/下に透明帯が出る。UV を bbox 端 `u=[0,992/1024]`, `v=[0,780/1024]`（alpha>=8 なら `u=[0,990/1024]`）に切ると 990x740 へほぼ等倍で収まる。`[部分確定]`（画素計測＋UV 式）"}
+  - {target: 0x740, status: hypothesis, text: "- ただし bbox は表示矩形より大きい（幅+2、高さ+40）ため、bbox 端 UV は 992x780→990x740（横 0.998、縦 0.949）のわずかな縮小になる。表示矩形 990x740 でクロップすると y740..779 の 40 行（alpha>0 39141 px、うち alpha==255 39010 px）を失う。どちらを取るかは裁定事項。`[部分確定]`（実行で観測）"}
+  - {target: 0x740, status: hypothesis, text: "- 「paper の bbox が 990x740 より小さい場合は差を明示」の条件は**該当しない**（bbox の方が大きい）。`[部分確定]`"}
+  - {target: 0x854, status: hypothesis, text: "- **book_background 再確認**: 同一手順（`/tmp/opencode/v921_bbox.py` の 16bit 分岐、および `v921_check` は 16bit 非対応のため PIL 側で再確認）で `2048x1024`、alpha>0 bbox `x=1..1150 y=0..853 -> 1150x854 @ (1,0)`、alpha>0 974508 px、alpha==255 0 px。既知 bbox と一致。手順は通る。`[部分確定]`（実行で観測）"}
+  - {target: 0x740, status: hypothesis, text: "- **bbox と矩形の差が 0 の資産**: `scroll_roll.dds` は高さ 148 が表示矩形高 148 と一致（差 0）。さらに alpha>=8 で切ると bbox 1171x148 @(21,0) が表示矩形 1171x148 と寸法完全一致（差 0）。一方 `scroll_background.dds` は bbox 992x780 が表示矩形 990x740 より幅+2・高さ+40 で、差がある資産の代表になる。`[部分確定]`（実行で観測）"}
+  - {target: 0x740, status: hypothesis, text: "- scroll_background の bbox が表示矩形 990x740 より縦 40px 大きい件の扱い（bbox 端 UV で縮小するか、矩形クロップで下 40 行を落とすか）。"}
 
 # v913 — scroll の紙・バー・マーカーのテクスチャ（抽出と形式確認）
 

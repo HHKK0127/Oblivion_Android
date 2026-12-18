@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x9828C0, 0xB3BA80, 0xB3BA9C, 0x41B820, 0x450C20, 0x0015, 0x200, 0x417420, 0x418DAA, 0x446C30, 0x446CB0, 0x44E3B1
 evidence: 本文参照
 created: 2026-11-05
+split: none
 
 # v292 — V220 残点8件＋GTドラフト6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
 

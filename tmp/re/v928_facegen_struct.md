@@ -6,6 +6,121 @@ kind: 確定
 targets: 0x108, 0x168, 0x5c93f0, 0x1e0, 0x358E, 0x52829c, 0x5283e1, 0x5B54, 0x5C6390, 0x5C9AB0, 0x5c9ba0, 0x2fc
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x223C7, status: hypothesis, text: "4. beast 種族（Khajiit `0x223C7` / Argonian `0x23FE9`）と人間種族（Imperial `0x907` 等）でスライダ本数・対象が違うかを対比する。"}
+  - {target: 0x40000, status: hypothesis, text: "走査方法: ESM の GRUP を再帰走査（レコードヘッダ 20 B、GRUP 20 B）。フラグ bit `0x40000` のレコードは先頭 4 B の非圧縮サイズ + zlib で展開。NPC_ 2482 件・全レコード 1,167,017 件を走査した（`/tmp/opencode/v928_esm2.py`、全サブレコード走査は最終スキャン）。"}
+  - {target: 0x0002FB2B, status: hypothesis, text: "AdamusPhillida  0x0002FB2B  Imperial   0x00000907  13710=0x358E 0x00C0C0C0  200/120/200 B"}
+  - {target: 0x000389B8, status: hypothesis, text: "Abhuki          0x000389B8  Khajiit    0x000223C7  23380=0x5B54 0x0019324B  200/120/200 B"}
+  - {target: 0x0003563B, status: hypothesis, text: "Amusei          0x0003563B  Argonian   0x00023FE9  15580=0x3CDC 0x0019324B  200/120/200 B"}
+  - {target: 0x0001FC54, status: hypothesis, text: "Agarmir         0x0001FC54  Nord       0x000224FD  13438=0x347E 0x0041727A  200/120/200 B"}
+  - {target: 0x0002950A, status: hypothesis, text: "AdrienneBerene  0x0002950A  Breton     0x000224FC  32581=0x7F45 0x0036495C  200/120/200 B"}
+  - {target: 00527e40, status: hypothesis, text: "- メモリ配置（`FUN_00527e40`、0x527E40。TESNPC サブレコードローダ）:"}
+  - {target: 0x108, status: refuted, text: "- FGGS → `NPC+0x108`（index 11 × 24 B）。比較 `0x5282dc`、分岐 `0x52838a`/`0x5283da`、サイズ計算 `0x5283f7 shr eax,2`、データコピー `0x52843d..0x52847d`。"}
+  - {target: 0x120, status: confirmed, text: "- FGGA → `NPC+0x120`（index 12 × 24 B）。比較 `0x527f1e`、`ecx=0, edx=1` で `0x5283e1`。"}
+  - {target: 0x138, status: confirmed, text: "- FGTS → `NPC+0x138`（index 13 × 24 B）。比較 `0x52839f` → `0x5283da ecx=1, edx=0` → `0x5283e1`。"}
+  - {target: 0x1e0, status: confirmed, text: "- FNAM → `NPC+0x1e0`（2 B）。`0x52829c cmp [ebx+0x254],2`（payload 長 >=2）→ `0x5282a9 lea ecx,[esi+0x1e0]` → `0x4510f0`（2 B 読取）。"}
+  - {target: 0x528480, status: confirmed, text: "- 3 配列を読み終えた直後 `0x528480 lea eax,[esi+0x168]; push eax; 0x528487 lea ecx,[esi+0x108]; push ecx; call 0x5528f0` で `NPC+0x108` の 4 コンテナを `NPC+0x168` へ複製する。"}
+  - {target: 00552880, status: hypothesis, text: "- ローダは「可変長（サブレコード長/4）」で読む。ただし実データは全 2482 件が固定長で、後段の係数ブロック初期化 `FUN_00552880`（0x552880）が **50 / 30 / 50 / 0**（`0x32` / `0x1e` / `0x32` / `0`）をハードコードしており、実質固定（50/30/50 要素）である。要素数は ESM のサブレコード長、EGM/EGT ヘッダ、`si.ctl` ヘッダの 50/30/50/0 の三か所で一致している。 [確定(命令)]"}
+  - {target: 0x2fc, status: hypothesis, text: "- FNAM の 2 B は LE u16 として読まれる。RACE 側の SNAM（RACE+0x2fc、RACE ローダ `FUN_0052d800` の SNAM 分岐 `0x52da69..0x52da7f`、v925）と同じ型で、**NPC_ の 2482 件中 2103 件が所属 RACE の SNAM 値と一致**（Khajiit 95/95、Argonian 108/111、Imperial 772/812 など）。残り 379 件は RACE 既定と異なる値（例: Breton `32581=0x7F45` 161 件、Nord `13438=0x347E` 62 件、Imperial `0` 30 件、`255` 9 件）。 [確定(命令)]（意味は §未確認）"}
+  - {target: 0x787, status: hypothesis, text: "抽出した実ファイル（`/tmp/opencode/v928_bsa/`。BSA エントリは flags `0x787` で compressed、zlib 展開後のサイズを表示）:"}
+  - {target: 00559330, status: hypothesis, text: "- 末尾の `K` 頂点は stat morph（Blink/Look/Squint）用の追加頂点で、`Ms` の VtxIdxList が指す（`FUN_00559330` が TRI 読込時に `V` を `FUN_00556800` と比較し、差分 `K` を `model+0x18` に保存、`0x559...` のループで stat 頂点をコピー）。 [確定(命令)]"}
+  - {target: 00558840, status: hypothesis, text: "消費関数          FUN_00558840 (0x558840)     FUN_00557e60 (0x557e60)       FUN_00559330 (0x559330) でロード"}
+  - {target: 00527e40, status: hypothesis, text: "- **NPC_ サブレコードローダ `FUN_00527e40`（0x527E40）** が FGGS/FGGA/FGTS/FNAM を読む。"}
+  - {target: 0x527f1e, status: hypothesis, text: "- FGGA: `0x527f1e cmp eax,0x41474746` → `0x527f29 xor ecx,ecx; 0x527f2b mov edx,1; jmp 0x5283e1` → index `= edx + ecx*2 + 0xb = 12` → `NPC+0x120`。"}
+  - {target: 0x5282dc, status: hypothesis, text: "- FGGS: `0x5282dc cmp eax,0x53474746` → `0x52838a xor ecx,ecx; jmp 0x5283df`（`edx=0`）→ index `= 11` → `NPC+0x108`。"}
+  - {target: 0x52839f, status: hypothesis, text: "- FGTS: `0x52839f cmp eax,0x53544746` → `0x5283da mov ecx,1` → index `= 13` → `NPC+0x138`。"}
+  - {target: 0x5283e1, status: hypothesis, text: "- 共通処理 `0x5283e1..0x528498`: `eax = [ebx+0x254]`（サブレコード長）、`eax >>= 2`（要素数）、`FUN_00527160(count, 0)` でスカラ/ベック確保、`FUN_00450c20` で生バイト読込、`0x52843d..0x52847d` で 4 B ずつ f32 として vector にコピー。最後に `0x528480..0x52848e` で `FUN_005528f0(NPC+0x108, NPC+0x168)` を呼び 4 本の vector を複製。"}
+  - {target: 0x52829c, status: hypothesis, text: "- **FNAM: `0x52829c cmp [ebx+0x254],2; jb ...; 0x5282a9 lea ecx,[esi+0x1e0]; push ecx; call 0x4510f0`**（`0x4510f0` は `0x450c20(ptr,2)` の 2 B リード）。"}
+  - {target: 0x52590f, status: hypothesis, text: "- 保存側の対称処理（参考）: `0x52590f` から FGGS/FGGA/FGTS/FNAM を順に書く（`0x525a49 movzx eax,WORD PTR [esi+0x1e0]` → `push 0x4d414e46` FNAM）。 [確定(命令)]"}
+  - {target: 00521a10, status: hypothesis, text: "- TESNPC の現在係数ブロック取得は **`FUN_00521a10`（0x521A10）**: `vt[0x128](0x45)` が 0 なら `NPC+0x108`、非 0 なら `NPC+0x168` を返す（`FUN_005c6390`・`FUN_005c7800`・`FUN_005c6860` 等が使用）。 [確定(命令)]"}
+  - {target: 005221c0, status: hypothesis, text: "- 係数ブロックの生成・合成: `FUN_005221c0`（0x5221C0）が `FUN_00552880` で 50/30/50/0 の初期化後、RACE の係数ブロック `RACE+0x29c` と NPC の係数ブロックを **`FUN_00552990`（0x552990）** で合成する。`FUN_005528f0`（0x5528F0）は 4 ファイル（2×2 コンテナ）を `count*stride` で複製。 [確定(命令)]"}
+  - {target: 005ca010, status: hypothesis, text: "結論: **UI スライダの位置・対象・種類は静的配列でも GMST でもなく、ビルダー `FUN_005ca010` の 90 個の `call 0x5c93f0` 即値引数にハードコードされている。文字列ラベルだけが GMST（GameSetting）由来。実際のモーフ制御カタログ（名前・重み）は `FaceGen\\si.ctl` を実行時ロードしたグローバル `DAT_00b39b80` にある。**"}
+  - {target: 005ca010, status: hypothesis, text: "- **ビルダー `FUN_005ca010`（0x5CA010）** は 21 ページを作り、その中で **90 回** `FUN_005c93f0`（0x5C93F0、スライダ行生成、`ret 0x18` = 6 引数）を呼ぶ（objdump の `call 0x5c93f0` を数えると 90 件）。各呼び出し直前の即値 3 個（先頭 push が param_7、次が param_6、最後が param_5）がそのまま："}
+  - {target: 0xFB4, status: hypothesis, text: "- `user6 (0xFB4)` = 生成時の行 id（先頭カウンタ +1）"}
+  - {target: 0xFB5, status: hypothesis, text: "- `user7 (0xFB5)` = **param_5 + 1**（ハンドラで `-1.0` 後に整数化し、`si.ctl` の control index として使用）"}
+  - {target: 0xFB6, status: hypothesis, text: "- `user8 (0xFB6)` = **param_6**（selector: 0 = geometry symmetric、1 = texture symmetric）"}
+  - {target: 0xFF0, status: hypothesis, text: "- `param_7` が 1 のとき先頭要素に `user0` ではなく trait `xdefault (0xFF0) = 2.0` を書く（各グループ先頭 1 本 = `push 1` 12 件）。"}
+  - {target: 005c93f0, status: hypothesis, text: "- `FUN_005c93f0` 内の実書き込み: `0x5c94a1 push 0xfa8`（id）+ `iVar1`、`0x5c94dd push 0xfaf`（user1=0）、`0x5c94ee push 0xfb0`（user2=label）、`0x5c953e push 0xfb4`（user6=行 id）、`0x5c955d push 0xfb5`（user7 = param_5+1）、`0x5c9571 push 0xfb6`（user8 = param_6）。"}
+  - {target: 0x5c93f0, status: hypothesis, text: "- **配置表（`call 0x5c93f0` の即値 (param_7, param_6, param_5)）**:"}
+  - {target: 0x40, status: hypothesis, text: "Main +0x40     Main            2      -1                -1                Age, Complexion（非モーフ）"}
+  - {target: 0x48, status: hypothesis, text: "Hair +0x48     Hair            4      -1                -1                Red, Green, Blue, Length（非モーフ）"}
+  - {target: 0x58, status: hypothesis, text: "GeneralFace +0x58 General(Face) 5      0                 19..23            Shape"}
+  - {target: 0x5c, status: hypothesis, text: "Brow +0x5c     Brow            3      0                 0..2              Shape"}
+  - {target: 0x60, status: hypothesis, text: "Cheeks +0x60   Cheeks          5      0                 3..7              Shape"}
+  - {target: 0x64, status: hypothesis, text: "Chin +0x64     Chin            7      0                 8..14             Shape"}
+  - {target: 0x68, status: hypothesis, text: "Eyes +0x68     Eyes            4      0                 15..18            Shape"}
+  - {target: 0x6c, status: hypothesis, text: "Forehead +0x6c Forehead        3      0                 24..26            Shape"}
+  - {target: 0x70, status: hypothesis, text: "Jaw +0x70      Jaw             4      0                 27..30            Shape"}
+  - {target: 0x74, status: hypothesis, text: "Mouth +0x74    Mouth          10      0                 31..40            Shape"}
+  - {target: 0x78, status: hypothesis, text: "Nose +0x78     Nose           14      0                 41..54            Shape"}
+  - {target: 0x7c, status: hypothesis, text: "GeneralSkin +0x7c General(Skin) 5     1                 6,28,29,30,31     Tone"}
+  - {target: 0x80, status: hypothesis, text: "Beard +0x80    Beard           6      1                 0..5              Tone"}
+  - {target: 0x84, status: hypothesis, text: "EyShades +0x84 Eye shades      6      1                 7,8,16,17,18,19   Tone"}
+  - {target: 0x88, status: hypothesis, text: "Eyebrows +0x88 Eyebrows        7      1                 9..15             Tone"}
+  - {target: 0x8c, status: hypothesis, text: "MouthLips +0x8c Mouth(Lips)    3      1                 22..24            Tone"}
+  - {target: 0x90, status: hypothesis, text: "NoseShades +0x90 Nose shades   2      1                 25..26            Tone"}
+  - {target: 0xB38F, status: hypothesis, text: "- **ラベル**: 各スライダのラベルは GameSetting の文字列 node。ビルダーは `0xB38Fxx`〜`0xB393xx` のアドレス（実行時初期化される GMST scalar node）から文字列を読み、`FUN_005c93f0` が `user2 (0xFB0)` に格納する（例: `0xB38F98` = sAge、`0xB39000` = sGeneralFace、v634/v640/v693）。**この GMST は表示名だけであり、本数・対象モーフ番号は供給しない**。"}
+  - {target: 00553140, status: hypothesis, text: "- **モーフ control カタログ = `FaceGen\\si.ctl`**: `Oblivion - Misc.bsa` 内 `facegen\\si.ctl`（抽出物 `tools/BSAFileExtractor/extracted/facegen/si.ctl`、338,421 B、sha256 先頭 `4f3f63d3e0dde332`）を `FUN_00553140`（0x553140）が文字列 `\"FaceGen\\\\si.ctl\"` で `FUN_006ed850` に渡して読み、グローバル `DAT_00b39b80`（0xB39B80）へ格納する。`FUN_00553550`（0x553550）が必要時 lazy 初期化。"}
+  - {target: 0x00, status: hypothesis, text: "- `si.ctl` ヘッダ: `magic \"FRCTL001\"`（0x00）、`0x7745C425`（0x08）、`0x51`（0x0c=81）、mode 数 `50,30,50,0`（0x10..0x1c）、group0 control 数 `56`（0x20）。"}
+  - {target: 00b39b80, status: hypothesis, text: "- 実行時構造: global `DAT_00b39b80` の `+0x8c/+0x90` に selector（`param_2*2+param_3`、0/1/2/3）ごとの control 配列先頭/末尾があり、1 entry = **0x34 B**（offset `C*0x34`）。`FUN_0054f6c0`（0x54F6C0）が `C` 番目の entry を返し、`FUN_005523c0`（0x5523C0）が entry の重みベクトルと係数コンテナの積（行列ベクトル積）を計算する。 [確定(命令)]（group の重み数と境界は実ファイルで全件パース一致）"}
+  - {target: 005cdef0, status: hypothesis, text: "- 毎 tick の chargen 処理 `FUN_005cdef0`（0x5CDEF0）は末尾 `0x5ce547 mov ecx,edi; 0x5ce549 call 0x5c9ba0` で `FUN_005c9ba0`（0x5C9BA0）を呼び、16 pane（`menu+0x40..+0x90`）に対し `FUN_005c9ab0`（0x5C9AB0）を実行する。"}
+  - {target: 005c9ab0, status: hypothesis, text: "- `FUN_005c9ab0`（0x5C9AB0）は pane の子リストを走査し、`GetFloat(tile,0xFC2) == 1.0 (0xA2F948)` の行（スライダ）で `user0 (0xFAE)` と `user10 (0xFB8)` を比較。**不一致なら** `user6 (0xFB4)` を丸めて `FUN_005c6390(menu, tileId)` を呼ぶ（`0x5c9b17..0x5c9b2b`）。さらに `user8 (0xFB6) == 1.0` ならフラグを立てて `0x5c9b67 call 0x5c7800` + `0x5c9b6c call 0x5c2f20`、最後に `0x5c9b80 call 0x5c6af0` で連動する他スライダの値を更新する。"}
+  - {target: 005c6390, status: hypothesis, text: "- **`FUN_005c6390`（0x5C6390）**（スライダ変更の適用本体）:"}
+  - {target: 00521a10, status: hypothesis, text: "1. プレイヤ NPC の現在係数ブロックを `FUN_00521a10` で取得し、`FUN_00552990(race+0x29c, ...)` で RACE 既定との合成ブロックをローカルに作る（`0x5c6415..0x5c6442`）。"}
+  - {target: 0x5c64e7, status: hypothesis, text: "2. `user0`（0..1 の UI 値）を制御値へ変換: selector `user8` を読む（`0x5c64e7..0x5c6504`）。`user8 == 0`（Shape）は RACE+0xa0 / RACE+0xa4 の clamp 値を使う分岐（`0x5c64f6 jne` の fallthrough）、`user8 != 0`（Tone）は `((user0-0)/1)*20.0 - 10.0`（定数 `0xA46E48=20.0`, `0xA3F3E8=10.0`）。"}
+  - {target: 0xFB5, status: hypothesis, text: "3. `user7 (0xFB5) - 1.0` を整数化した control index、`user8` を selector、`0` を第3引数として **`FUN_005539e0(localBlock, selector, 0, controlIndex, targetValue)`** を呼ぶ（`0x5c65a1..0x5c65c0`）。"}
+  - {target: 005221c0, status: hypothesis, text: "4. 変更後のローカルブロックを NPC の係数ブロックへ書き戻す（`FUN_005221c0` / `FUN_00552c10` / `FUN_00552990` 経由、`0x5c65e3..0x5c6633`）。続いて `user8 == 0` のとき actor の顔モデルノード（`FaceGenHair` 名を含む 2 モデル）へ `FUN_00558840` を呼んで EGM 頂点変位を即時適用する（`0x5c6390` 内 `0x...` 逆コンパイル行 331600 の `FUN_00558840`）。最後に `user10 (0xFB8)` を更新する（同関数末尾の `GetFloat`/`SetFloat`）。"}
+  - {target: 005539e0, status: hypothesis, text: "- **`FUN_005539e0`（0x5539E0）**（係数ブロックの更新）:"}
+  - {target: 005538f0, status: hypothesis, text: "- 現在値 `FUN_005538f0(block, selector, 0, index)`（0x5538F0）: `FUN_0054f6c0(global+0x88+k*0x10, index)` で `si.ctl` の control entry を取り、`FUN_005523c0(entry, block+k*0x18)` で control の現在値を得る。`si.ctl` の group 数（56/33）で index を範囲チェック。"}
+  - {target: 00552310, status: hypothesis, text: "- 差分 `param_5 - current` を作り、`FUN_00552310`（0x552310、vector × delta）→ `FUN_00551da0`（0x551DA0、加算）で係数コンテナを更新する。 [部分確定(線形代数の細部は逆コンパイル引数の一部を objdump で補完)]"}
+  - {target: 005c3be0, status: hypothesis, text: "0    RaceSexMenu スライダ UI        ドラッグ: FUN_005c3be0 (0x5c3be0) が marker の user9 を書き、"}
+  - {target: 005cdef0, status: hypothesis, text: "1    FUN_005cdef0 (0x5cdef0)        毎 tick 末尾 0x5ce547 で FUN_005c9ba0 を呼ぶ"}
+  - {target: 005c9ba0, status: hypothesis, text: "2    FUN_005c9ba0 (0x5c9ba0)        16 pane を順に FUN_005c9ab0 に渡す"}
+  - {target: 005c9ab0, status: hypothesis, text: "3    FUN_005c9ab0 (0x5c9ab0)        user0 != user10 を検出。user6 を丸めて tile を引き、"}
+  - {target: 005c6390, status: hypothesis, text: "FUN_005c6390(menu, tileId) 呼出。user8==1 で FUN_005c7800/0x5c2f20。"}
+  - {target: 005c6390, status: hypothesis, text: "4    FUN_005c6390 (0x5c6390)        NPC 係数ブロック生成 (FUN_005221c0/FUN_00552990)、"}
+  - {target: 0xa0, status: hypothesis, text: "UI 値→制御値変換（Shape: RACE+0xa0/+0xa4 clamp、Tone: 20x-10）、"}
+  - {target: 005539e0, status: hypothesis, text: "5    FUN_005539e0 (0x5539e0)        si.ctl control entry の現在値 (FUN_005538f0→FUN_0054f6c0"}
+  - {target: 00558840, status: hypothesis, text: "6    FUN_00558840 (0x558840)        EGM 頂点変位適用。EGM の mode 配列を走査し、"}
+  - {target: 00558770, status: hypothesis, text: "EGM 未ロードなら FUN_00558770→FUN_006f0a00 (0x6f0a00) で遅延ロード。"}
+  - {target: 00557e60, status: hypothesis, text: "7    (テクスチャ側) FUN_00557e60 (0x557e60)  EGT の 50 mode × s8 RGB を係数で合成し顔テクスチャ画素へ反映。"}
+  - {target: 00557bb0, status: hypothesis, text: "EGT 遅延ロードは FUN_00557bb0→FUN_006efa20 (0x6efa20)。"}
+  - {target: 00559330, status: hypothesis, text: "(メッシュ側) FUN_00559330 (0x559330)    TRI を FUN_006f4b50 (0x6f4b50) で読み、V/Q/T/Md/Ms/K と"}
+  - {target: 005c7800, status: hypothesis, text: "(プレビュー再構築) FUN_005c7800 (0x5c7800) → FUN_005551c0 (0x5551c0) →"}
+  - {target: 0x3f800000, status: hypothesis, text: "- `fVar4 = coeff_data[idx*stride] * param_4 * EGM_entry_scale`（`0x3f800000=1.0` が `param_4` に渡る経路: `FUN_00559870`/`FUN_005c...`）。"}
+  - {target: 0x10, status: hypothesis, text: "- EGM の mode 配列は `model+8` の先頭構造にあり、`uStack_50=0,1` / `uStack_74=0,0x10` の 2×2 ループで対象スロットを走査する（`local_6c` 個の頂点）。 [確定(命令)]"}
+  - {target: 00558770, status: hypothesis, text: "- EGM ローダ `FUN_00558770`（0x558770、内部 `0x558806 call 0x6f0a00`）は `FUN_00558840`（未ロード時）と `FUN_00559190` から呼ばれる。EGT ローダ `FUN_00557bb0`（0x557bb0、内部 `0x557c46 call 0x6efa20`）は `FUN_00557c80` から。TRI ローダ `FUN_00559330` は `0x5595e3 call 0x6f4b50`。 [確定(命令)]"}
+  - {target: 005c7070, status: hypothesis, text: "- 補助: `FUN_005c7070`（0x5c7070、Age/Complexion 適用）は `FUN_00553b30`/`FUN_00555a00` で係数ブロックの 2×2 セルを更新し、`FUN_005551c0` と `FUN_00558840` で再適用する。`FUN_005c7800` は係数ブロックを RACE+NPC から再構成し `FUN_005551c0` で顔モデルを再構築する経路（呼出元は `FUN_005c9ab0` の `user8==1` 検出）。 [確定(命令)]"}
+  - {target: 0x0002FB2B, status: hypothesis, text: "対象 = AdamusPhillida `0x0002FB2B`（Imperial）の 1 体。 [確定(命令)]"}
+  - {target: 0x10, status: hypothesis, text: "FGGS: EGM S=50, si.ctl header 0x10=50 → 50*4 = 200 B  一致 PASS"}
+  - {target: 0x14, status: hypothesis, text: "FGGA: EGM A=30, si.ctl header 0x14=30 → 30*4 = 120 B  一致 PASS"}
+  - {target: 0x18, status: hypothesis, text: "FGTS: EGT S=50, si.ctl header 0x18=50 → 50*4 = 200 B  一致 PASS"}
+  - {target: 0x000389B8, status: hypothesis, text: "対象: Khajiit Abhuki `0x000389B8` と Imperial AdamusPhillida `0x0002FB2B`。 [確定(命令)]"}
+  - {target: 0x389B8, status: hypothesis, text: "項目            Khajiit Abhuki 0x389B8        Imperial AdamusPhillida 0x2FB2B"}
+  - {target: 0x000223C7, status: hypothesis, text: "RNAM           0x000223C7 (Khajiit)            0x00000907 (Imperial)"}
+  - {target: 0x5B54, status: hypothesis, text: "FNAM           23380 = 0x5B54                  13710 = 0x358E"}
+  - {target: 0x5B54, status: hypothesis, text: "RACE SNAM      0x5B54 (Khajiit 0x223C7)        0x358E (Imperial 0x907)"}
+  - {target: 0x5B54, status: hypothesis, text: "- 判定: FNAM は Khajiit と Imperial で異なり、それぞれの RACE SNAM と一致する（`0x5B54` vs `0x358E`）。FGTS は両者とも 200 B / 50 f32 で長さは同じだが、中身の **50/50 要素がすべて異なる**（差は係数値であり、配列長の差ではない）。陰性対照として「FNAM と FGTS は種族で同一」という仮説は**否定**された。 [確定(命令)(negative)]"}
+  - {target: 00527e40, status: hypothesis, text: "→ PASS。読手 FUN_00527e40 (0x52829c/0x5282dc/0x527f1e/0x52839f/0x528480)。"}
+  - {target: 0x5cdef0, status: hypothesis, text: "→ PASS（段 0..7、0x5cdef0→0x5c9ba0/0x5c9ab0→0x5c6390→0x5539e0→0x558840、"}
+  - {target: 0x5B54, status: hypothesis, text: "→ PASS（FNAM 0x5B54 vs 0x358E、FGTS は 50/50 要素すべて不一致、最大差 4.222020）。"}
+  - {target: 0xB38F, status: hypothesis, text: "- **§3.2 のスライダ表の答案**: 「GMST か静的配列か VA」→ **どれでもない**。ラベル文字列は GMST（実行時 node `0xB38Fxx`〜`0xB393xx`）、スライダの control index/selector はビルダー `FUN_005ca010` の即値、実際の重み行列と control 数 56/26/33 は実行時ロードの `DAT_00b39b80`（`si.ctl`）が供給する。モード数 50/30/50/0 は EGM/EGT と `si.ctl` 両方で一致。 [確定(命令)]"}
+  - {target: 0x1e0, status: hypothesis, text: "- **U-1**: `FNAM`（NPC+0x1e0, u16）の意味。読み書きは `0x52829c` / `0x5282a9`（ロード）、`0x525a49`（セーブ）、`0x5232c0`→`race+0x2fc`、`0x525f59`→`race+0x2fc` コピー、`0x522174` 比較まで確認。RACE SNAM（RACE+0x2fc。値は 15 種のみ、上記の通り）と同じ型で、NPC 2103/2482 が RACE 既定と一致する。ただし head 生成経路で RACE 値に上書きされる版の位置づけと、0x00/0xFF 等の非既定値の意味は未確定。"}
+  - {target: 00553140, status: hypothesis, text: "- **U-3**: `si.ctl` 末尾の 314,160 B（4 group の後）の未解読領域。今回の chargen スライダ経路（FUN_00553140 の `+0x8c/+0x90` テーブル）では参照されないことをコード上確認したが、別機能（統計/相関行列等）の可能性は未検証。"}
+  - {target: 005c6390, status: hypothesis, text: "- **U-4**: `FUN_005c6390` の逆コンパイルで引数が省略された一部呼び出し（`FUN_005221c0` / `FUN_00552c10` / `FUN_00552990` の書戻し順、および `FUN_005539e0` 内の `FUN_0054f6c0`/`FUN_00552730` の完全な引数）は objdump のレジスタ追跡で概ね補完したが、書戻し先が `NPC+0x108` と `NPC+0x168` のどちらを最終更新するかの厳密な分岐（`FUN_00521a10` の `vt[0x128](0x45)` の戻り値に依存）は `[部分確定]`。"}
+  - {target: 0x5c7800, status: hypothesis, text: "- **U-6**: `0x5c7800` が Texture (user8=1 / Tone) の変更でも呼ばれる理由（顔テクスチャ再合成の一部か、顔モデル全体の再構築か）。`FUN_005c9ab0` の `user8==1.0` 条件（`0xA2F948=1.0`）は実測したが、downstream の描画用途は未確認。"}
+  - {target: 00527e40, status: hypothesis, text: "FUN_00527e40 0x527e40 (TESNPC ローダ): 0x527f1e FGGA / 0x5282dc FGGS / 0x52839f FGTS /"}
+  - {target: 0x52829c, status: hypothesis, text: "0x52829c FNAM / 0x5283e1 サイズ>>2 / 0x528480 FUN_005528f0(NPC+0x108→+0x168)"}
+  - {target: 00521a10, status: hypothesis, text: "FUN_00521a10 0x521a10、FUN_005221c0 0x5221c0、FUN_00552990 0x552990"}
+  - {target: 00553140, status: hypothesis, text: "FUN_00553140 0x553140 (si.ctl ロード、global DAT_00b39b80=0xB39B80)、FUN_00553550 0x553550"}
+  - {target: 0054f6c0, status: hypothesis, text: "FUN_0054f6c0 0x54f6c0、FUN_005523c0 0x5523c0、FUN_00552310 0x552310、FUN_00551da0 0x551da0"}
+  - {target: 005538f0, status: hypothesis, text: "FUN_005538f0 0x5538f0、FUN_005539e0 0x5539e0、FUN_00558840 0x558840"}
+  - {target: 00558770, status: hypothesis, text: "FUN_00558770 0x558770 (EGM→0x6f0a00)、FUN_00557bb0 0x557bb0 (EGT→0x6efa20)、"}
+  - {target: 00557e60, status: hypothesis, text: "FUN_00557e60 0x557e60、FUN_00559330 0x559330 (TRI→0x6f4b50)"}
+  - {target: 005ca010, status: hypothesis, text: "FUN_005ca010 0x5ca010 (90 sliders / 90 calls to 0x5c93f0)、FUN_005c93f0 0x5c93f0"}
+  - {target: 005cdef0, status: hypothesis, text: "FUN_005cdef0 0x5cdef0、FUN_005c9ba0 0x5c9ba0、FUN_005c9ab0 0x5c9ab0、FUN_005c6390 0x5c6390"}
+  - {target: 005c6af0, status: hypothesis, text: "FUN_005c6af0 0x5c6af0、FUN_005c7070 0x5c7070、FUN_005c7800 0x5c7800、FUN_005551c0 0x5551c0"}
 
 # v928 — FaceGen 構造（NPC_ FGGS/FGGA/FGTS/FNAM・EGM/EGT/TRI・EXE 消費経路）（Lane R）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xFEF, 0x58A0A0, 0x58B220, 0x58C381, 0x58ABC6, 0x58BEE0, 0x58C595, 0xFD5, 0x588BD0, 0x589EB0, 0x58B262, 0x58C33E
 evidence: 部分確定
 created: 2026-12-09
+split: none
 
 # v790 — trait 消費の 2 経路（C++ 即値読み vs XML 名前解決）総ざらい
 

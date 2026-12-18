@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xffff, 0x4028B0, 0x9FBF20, 0xB02020, 0x400, 0x401F20, 0xA28000, 0xB02000, 0x401F00, 0x402972, 0x40298b, 0x40298f
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # v044: FUN_004028D0 の意味確定（Oblivion.exe Steam v1.2.0416）
 

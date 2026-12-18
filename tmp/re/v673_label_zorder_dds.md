@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x558
 evidence: 本文参照
 created: 2026-12-03
+split: none
 
 # v673 — ラベル下の描画スタック（Z 順）と DDS デコーダ実現性
 

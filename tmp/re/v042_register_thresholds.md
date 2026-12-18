@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xb42f48, 0x406AB8, 0x406B0B, 0x40CC2E, 0x40CD08, 0x504560, 0x510255, 0x5102FB, 0x7C3290, 0x7E8372, 0x7E8399, 0x7E8651
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V42: DAT_00b42f48 レジスタ経由の閾値16件の特定・解読
 

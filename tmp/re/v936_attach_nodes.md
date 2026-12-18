@@ -6,6 +6,89 @@ kind: 確定
 targets: 0xb065c8, 0xb06550, 0xb10ca8, 0x8000, 0xb06574, 0xb06588, 0x468ff0, 0xa53f14, 0x0004, 0x0008, 0x0010, 0x0020
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "入力: `/mnt/d/re/Oblivion.esm`（md5 `1d276c84cbefb66cb420150801f49f3d`、277,504,985 B）、`/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）、`/mnt/d/re/objdump_text.txt`、`/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data` の base Meshes BSA と SI Meshes BSA。"}
+  - {target: 0x8000, status: hypothesis, text: "2. 19 部品（RACE の head[9] + male/female body[5]）の付与先ノードを 16 要素スロット表から導く。Tail は slot15 (`0x8000`) と尾ノード。Khajiit `0x223C7` / Argonian `0x23FE9` / Imperial `0x907` の MODL 名と照合する。"}
+  - {target: 0x000025BB, status: hypothesis, text: "base_skeleton        Oblivion - Meshes.bsa           meshes\\characters\\_male\\skeleton.nif          408171103   0x000025BB   9659    True   28856     43de349062d2f57b1e581353f1907f8f70bcd3c92b4fe3bd049989b93572d435"}
+  - {target: 0x00002B0A, status: hypothesis, text: "base_skeletonbeast   Oblivion - Meshes.bsa           meshes\\characters\\_male\\skeletonbeast.nif     408180762   0x00002B0A   11018   True   34404     f7c889f6a0c42b493c312fbd8dc0e0e84d74a6710647190dae15f9408783d92c"}
+  - {target: 0x40002544, status: hypothesis, text: "si_skeleton          DLCShiveringIsles - Meshes.bsa  meshes\\characters\\_male\\skeleton.nif          122097469   0x40002544   9540    True   28856     b822b6b9ec5959f076bd35b58f83b67f28ea3477d05d6095fe6a6122998a4ad9"}
+  - {target: 0x40002A5E, status: hypothesis, text: "si_skeletonbeast     DLCShiveringIsles - Meshes.bsa  meshes\\characters\\_male\\skeletonbeast.nif     122116582   0x40002A5E   10846   True   34404     b94ace6f72d256f65c91162dfa9d8688bd1e137a9f0d367701d4c5ef36c6078a"}
+  - {target: 0x14000004, status: hypothesis, text: "- **ヘッダ差** [確定(命令)]: base 2 本は `Gamebryo File Format, Version 20.0.0.4`（`ver=0x14000004`）、SI 2 本は `Gamebryo File Format, Version 20.0.0.5`（`ver=0x14000005`）。`bsver=11`・`num_objects` は同一（skeleton 370、skeletonbeast 426）。"}
+  - {target: 0x400000, status: hypothesis, text: "[確定(命令)]（`/mnt/d/re/Oblivion.exe` PE セクションから VA 直読み、ImageBase 0x400000。`/mnt/d/re/objdump_text.txt` の参照命令付き）。"}
+  - {target: 0xb06588, status: hypothesis, text: "- `0xb06588`: 16 要素の global biped slot 名ポインタ配列（`0x524493: mov ecx,DWORD PTR [esi*4+0xb06588]`、`0x47a9a6` 他）。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- `0xb065c8`: 16 要素 int、global slot → 付属インデックス（`-1` は付属ノード無し）。`0x4795eb: mov eax,DWORD PTR [edi*4+0xb065c8]` → `0x4795f2: cmp eax,0xffffffff` → `0x4795f7: mov ecx,DWORD PTR [eax*4+0xb06550]`。兄弟参照 `0x47a8a5` / `0x47bf14` / `0x47abe2`。"}
+  - {target: 0xb06550, status: hypothesis, text: "- `0xb06550`: 9 要素の付属ボーン/ノード名ポインタ配列。"}
+  - {target: 0xb06574, status: hypothesis, text: "- `0xb06574`: 5 要素 int `(2,3,4,5,15)`（RACE body local 0..4 → global slot。`0x47abdb: mov esi,0xb06574`、`0x47ac0b: cmp esi,0xb06588`）。"}
+  - {target: 0xb10ca8, status: hypothesis, text: "- `0xb10ca8`: 9 要素の FaceGen 部品名ポインタ配列（`0x52cf05: mov ebp,DWORD PTR [ebp*4+0xb10ca8]`）。"}
+  - {target: 0x468ff0, status: hypothesis, text: "- BMDT ビット試験: `0x468ff0` の `0x46900c: movzx eax,WORD PTR [eax+0x4]` / `0x469010: mov edx,1` / `0x469015: shl edx,cl` / `0x469017: test edx,eax` / `0x469019: setne al`。**引数 `cl` は global slot 番号（bit 位置）** [確定(命令)]。"}
+  - {target: 0xb06588, status: hypothesis, text: "0xb06588[0..15]:"}
+  - {target: 0xb065c8, status: hypothesis, text: "0xb065c8[0..15]:"}
+  - {target: 0xb06550, status: hypothesis, text: "0xb06550[0..8]:"}
+  - {target: 0xb06574, status: hypothesis, text: "0xb06574[0..4]:"}
+  - {target: 0xb065c8, status: hypothesis, text: "slot  slot名       BMDT bit  0xb065c8  0xb06550 の target     target は骨格 NiNode に実在"}
+  - {target: 0x0001, status: hypothesis, text: "0    Head         0x0001    0         'Bip01 Head'            human True / beast True"}
+  - {target: 0x0002, status: hypothesis, text: "1    Hair         0x0002    0         'Bip01 Head'            human True / beast True"}
+  - {target: 0x0004, status: hypothesis, text: "2    UpperBody    0x0004   -1         (なし)                  -"}
+  - {target: 0x0008, status: hypothesis, text: "3    LowerBody    0x0008   -1         (なし)                  -"}
+  - {target: 0x0010, status: hypothesis, text: "4    Hand         0x0010   -1         (なし)                  -"}
+  - {target: 0x0020, status: hypothesis, text: "5    Foot         0x0020   -1         (なし)                  -"}
+  - {target: 0x0040, status: hypothesis, text: "6    RightRing    0x0040    1         'Bip01 R Finger1'       human True / beast True"}
+  - {target: 0x0080, status: hypothesis, text: "7    LeftRing     0x0080    2         'Bip01 L Finger1'       human True / beast True"}
+  - {target: 0x0100, status: hypothesis, text: "8    Amulet       0x0100   -1         (なし)                  -"}
+  - {target: 0x0200, status: hypothesis, text: "9    Weapon       0x0200    3         'Weapon'                human True / beast True"}
+  - {target: 0x0400, status: hypothesis, text: "10    BackWeapon   0x0400    4         'BackWeapon'            human True / beast True"}
+  - {target: 0x0800, status: hypothesis, text: "11    SideWeapon   0x0800    5         'SideWeapon'            human True / beast True"}
+  - {target: 0x1000, status: hypothesis, text: "12    Quiver       0x1000    6         'Quiver'                human True / beast True"}
+  - {target: 0x2000, status: hypothesis, text: "13    Shield       0x2000    7         'Bip01 L ForearmTwist'  human True / beast True"}
+  - {target: 0x4000, status: hypothesis, text: "14    Torch        0x4000    8         'Torch'                 human True / beast True"}
+  - {target: 0x8000, status: hypothesis, text: "15    Tail         0x8000   -1         (なし)                  -"}
+  - {target: 0xb06550, status: hypothesis, text: "- `0xb06550` の 9 名は両骨格とも 9/9 が verbatim の NiNode 名として実在する [確定(命令)]。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- `0xb065c8 = -1` の 6 slot（`UpperBody`, `LowerBody`, `Hand`, `Foot`, `Amulet`, `Tail`）は 0xb06550 経由のアタッチ先を持たない [確定(命令)]。"}
+  - {target: 0x8000, status: hypothesis, text: "- `Tail` は slot15 `0x8000` / 0xb065c8 `-1`。骨格側に `Tail` という名の NiNode は無いが、獣人 `SkeletonBeast.NIF` のみ `Bip01 TailRoot`→`Bip01 Tail01`..`Tail08` の尾鎖を持つ（`Skeleton.NIF` には無い）[確定(命令)]。"}
+  - {target: 0x0, status: hypothesis, text: "[確定(命令)]（`/tmp/opencode/v936_verify.py`、ESM 無圧縮 RACE レコードを直接パース。3 件とも `flags=0x0`、EDID/FormID/サブレコード数は下記）。"}
+  - {target: 0x2297C, status: hypothesis, text: "Khajiit    0x2297C   0x9BF   0x223C7   'Khajiit'   79"}
+  - {target: 0x20409, status: hypothesis, text: "Argonian   0x20409   0x909   0x23FE9   'Argonian'  73"}
+  - {target: 0x259BF, status: hypothesis, text: "Imperial   0x259BF   0x931   0x907     'Imperial'  71"}
+  - {target: 0xe0, status: hypothesis, text: "- v926 実測のとおり、RACE の 19 INDX は **head 9（`TESRace+0xe0 + idx*0x18` MODL / `+0x1b8 + idx*0xc` ICON、名前は `0xb10ca8` の FaceGen 9 部品）** と **male/female body 各 5（ICON は `+0x224 + (idx+5*sex)*0xc`）** に分かれ、body INDX 4 の global slot は `0xb06574[4]=15`（Tail、`0x8000`）[確定(命令)]。body の MODL は INDX ではなく性別セクションに 1 本（`KhajiitTail.NIF` / `Tail.NIF`）[確定(命令)]。"}
+  - {target: 0xb10ca8, status: hypothesis, text: "- `0xb10ca8` の 9 要素 [確定(命令)]:"}
+  - {target: 0xa5478c, status: hypothesis, text: "0          0xa5478c  FaceGenFace"}
+  - {target: 0xa53f14, status: hypothesis, text: "1          0xa53f14  FaceGenEars"}
+  - {target: 0xa53f14, status: hypothesis, text: "2          0xa53f14  FaceGenEars"}
+  - {target: 0xa5477c, status: hypothesis, text: "3          0xa5477c  FaceGenMouth"}
+  - {target: 0xa54768, status: hypothesis, text: "4          0xa54768  FaceGenTeethLower"}
+  - {target: 0xa54754, status: hypothesis, text: "5          0xa54754  FaceGenTeethUpper"}
+  - {target: 0xa54744, status: hypothesis, text: "6          0xa54744  FaceGenTongue"}
+  - {target: 0xa53c58, status: hypothesis, text: "7          0xa53c58  FaceGenEyeLeft"}
+  - {target: 0xa53c48, status: hypothesis, text: "8          0xa53c48  FaceGenEyeRight"}
+  - {target: 0x0004, status: hypothesis, text: "0           slot2        0x0004    UpperBody   KhajiitTail.NIF / KhajiitTail.NIF     Tail.NIF / Tail.NIF                  なし（ICON のみ）"}
+  - {target: 0x0008, status: hypothesis, text: "1           slot3        0x0008    LowerBody   〃                                     〃                                    なし（ICON のみ）"}
+  - {target: 0x0010, status: hypothesis, text: "2           slot4        0x0010    Hand        〃                                     〃                                    なし（ICON のみ）"}
+  - {target: 0x0020, status: hypothesis, text: "3           slot5        0x0020    Foot        〃                                     〃                                    なし（ICON のみ）"}
+  - {target: 0x8000, status: hypothesis, text: "4           slot15       0x8000    Tail        〃                                     〃                                    なし（ICON も slot4 無し）"}
+  - {target: 0xb065c8, status: hypothesis, text: "- body[0..3]（UpperBody/LowerBody/Hand/Foot）: 16 要素表で `0xb065c8=-1`、骨格に同名 NiNode なし。MODL は body section-level（Tail NIF が代表）で、各スロット固有の MODL は無し。"}
+  - {target: 0x8000, status: hypothesis, text: "- body[4]（Tail, slot15/0x8000）: 尾ノード `Bip01 TailRoot`→`Bip01 Tail01`..`Tail08`（beast のみ）。Tail NIF は `Bip01 Tail01`..`Tail08` + `Bip01 Pelvis` に skin。"}
+  - {target: 0xb10ca8, status: hypothesis, text: "[確定(命令)]（骨格 NiNode 名、23 パーツ NIF の NiNode 名、`0xb10ca8` の 9 文字列を突合）。"}
+  - {target: 0xb10ca8, status: hypothesis, text: "- `0xb10ca8` の 9 名（8 distinct、`FaceGenEars` は index1/2 で同一ポインタ `0xa53f14`）と、両骨格の NiNode 名（human 71 / beast 80）の交差は **0 件**。`FaceGen` を部分文字列に含む NiNode は骨格・パーツ NIF とも **0 件** [確定(命令)]。"}
+  - {target: 0x468ff0, status: hypothesis, text: "[確定(命令)]（`0x468ff0` の `1<<slot` テスト、`0xb06588` / `0xb065c8` / `0xb06550` 実測）。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- ARMO/CLOT の BMDT 16-bit の各 bit は、上記 slot 番号の `0xb065c8`→`0xb06550` 写像をそのまま使う。同じ slot は human/beast で同じアタッチ先（`0xb06550` は race 非依存の静的 9 名、両骨格に 9/9 実在）[確定(命令)]。"}
+  - {target: 0x2000, status: hypothesis, text: "- 装備側の例: Shield=slot13 (`0x2000`) → `0xb065c8[13]=7` → `0xb06550[7]='Bip01 L ForearmTwist'`、Torch=slot14 (`0x4000`) → 8 → `'Torch'`、BackWeapon=slot10 (`0x0400`) → 4 → `'BackWeapon'`、SideWeapon=slot11 (`0x0800`) → 5 → `'SideWeapon'`、Quiver=slot12 (`0x1000`) → 6 → `'Quiver'`、RightRing=slot6 (`0x0040`) → 1 → `'Bip01 R Finger1'`、LeftRing=slot7 (`0x0080`) → 2 → `'Bip01 L Finger1'`、Amulet=slot8 (`0x0100`) → `-1`（付属ノード無し）[確定(命令)]。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- ただし slot 名と同名の NiNode があるのは 5/16 のみで、残りは別名ボーンへ写像される。`0xb065c8=-1` の 6 slot はこの経路ではアタッチ先を持たない（別経路の有無は本レーン未追跡）[確定(命令)] + [部分確定]。"}
+  - {target: 0xb065c8, status: hypothesis, text: "1. **同一 slot の human/beast 並置** [確定(命令)]（§4 の表）: `Head` は両方 `Bip01 Head`、`Hand`/`Foot` は両方該当ノード無し（`0xb065c8=-1`）、`Tail` は human なし / beast `Bip01 TailRoot` + `Bip01 Tail01`..`Tail08`。slot 名が明示ノードになるのは両骨格とも 5/16、Tail 系 9 ノードは beast のみ。"}
+  - {target: 0xb06550, status: hypothesis, text: "- 個数: **11 個 / 16**（両骨格で同数。`Hair`/`RightRing`/`LeftRing`/`Shield` 等は 0xb06550 の別名ボーンへ写像されるが、slot 名そのままの NiNode は無い）。"}
+  - {target: 0xb065c8, status: hypothesis, text: "3. **アタッチ先が全く無い slot（`0xb065c8=-1` かつ同名ノード無し）**: **6 個** = `UpperBody`, `LowerBody`, `Hand`, `Foot`, `Amulet`, `Tail`（`Tail` は beast に尾ノード鎖はあるが 0xb065c8 は -1）。"}
+  - {target: 0xb06550, status: hypothesis, text: "4. **検出器の空振り防止** [確定(命令)]: `0xb06550` の 9 名（`Bip01 Head`, `Bip01 R Finger1`, `Bip01 L Finger1`, `Weapon`, `BackWeapon`, `SideWeapon`, `Quiver`, `Bip01 L ForearmTwist`, `Torch`）は両骨格で 9/9 ヒットを確認、`FaceGen*` は両骨格・23 パーツ NIF とも 0 件を確認。1 件も該当しない検査系ではなく、陽性（9/9）と陰性（0 件）の両方を実測。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- 条件2（19 部品の付与先と 3 RACE の MODL 照合）: **PASS**。slot 表 16 要素・0xb065c8・0xb06550・0xb06574 を VA 命令付きで実測し、Khajiit/Argonian/Imperial の head 9 MODL・body MODL を ESM 実読。Tail は slot15 `0x8000` / `0xb065c8=-1`、beast の `Bip01 TailRoot`→`Tail01..08`、Tail NIF の skin bones と照合。23 パーツ NIF の sha/off/size も再検証済み。"}
+  - {target: 0xb10ca8, status: hypothesis, text: "- 条件3（FaceGen 9 部品の専用アタッチ点）: **PASS**。`0xb10ca8` 9 名は骨格 NiNode・パーツ NiNode のいずれにも 0 件、専用点なし → **Head 直付け**。head[0] は `Bip01 Head` 含む skin bones 5 本。"}
+  - {target: 0x468ff0, status: hypothesis, text: "- 条件5（ARMO BMDT 16-bit とノード対応）: **PASS**。`0x468ff0` の `1<<slot` テストと `0xb065c8`→`0xb06550` の写像を実測し、Shield=slot13→`Bip01 L ForearmTwist`、Torch=slot14→`Torch`、BackWeapon/SideWeapon/Quiver、rings→finger1、Amulet=-1 を表にした。"}
+  - {target: 0xb06550, status: hypothesis, text: "- 陰性対照: **PASS**。同一 slot 並置、骨格に無い slot 名 11/16、アタッチ先なし 6/16、陽性/陰性の検出確認（0xb06550 9/9、FaceGen 0 件）。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- **停止条件: 該当（停止）**。骨格に無い slot 名が **11 個（>3）** で停止条件に当たる（`0xb065c8=-1` の slot も 6 個 >3）。一覧は「陰性対照」§2/§3 に全出しした。FaceGen のアタッチ名は 9 要素（8 distinct、`FaceGenEars` 重複）で専用ノード無しを全名列挙済み。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- `0xb065c8=-1` の 6 slot（UpperBody/LowerBody/Hand/Foot/Amulet/Tail）が別経路（別テーブル・スケルトンボーン直参照等）でアタッチされるかは本レーンで追跡していない。本レポートの「アタッチ先なし」は 0xb065c8/0xb06550 経路に限定 [部分確定]。"}
+  - {target: 0x52ce18, status: hypothesis, text: "- FaceGen 部品の実行時の組付処理（`0x52ce18`〜`0x52d004` の 9 回ループと `0xb10ca8` 参照）の完全な消費経路は追跡していない [部分確定]。"}
+  - {target: 0xb36380, status: hypothesis, text: "- `0xb36380` / `0xb363f8` のランタイム body キャッシュ配列と 19 部品の関係は本レーンで未追跡 [部分確定]。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- **#293 へ進んでよいか（AC ゲート判定）: 不可（停止）**。停止条件「骨格に無い slot が 3 つ超」に該当し、骨格に無い slot 名 11/16（`Head`, `Hair`, `UpperBody`, `LowerBody`, `Hand`, `Foot`, `RightRing`, `LeftRing`, `Amulet`, `Shield`, `Tail`）を一覧化した時点で停止する。`0xb065c8=-1` の 6 slot も同様に >3。"}
+  - {target: 0xb065c8, status: hypothesis, text: "- 次工程に進む場合、まず上記 11 slot の扱い（別名ボーン写像 / -1 / Tail 鎖）を人間が裁定する必要がある。調査を続けるなら `0xb065c8=-1` の 6 slot の別経路を新規 RE チケットで追う。"}
+  - {target: 0xb065c8, status: hypothesis, text: "**該当（停止）**。骨格（両方とも）に NiNode 名として存在しない biped slot 名は **11 個**（`Head`, `Hair`, `UpperBody`, `LowerBody`, `Hand`, `Foot`, `RightRing`, `LeftRing`, `Amulet`, `Shield`, `Tail`）で 3 つ超。加えて 0xb065c8=-1 の slot は 6 個で 3 つ超。全一覧を本節上部の陰性対照に示したため、ここで停止し先へ進まない。"}
 
 # v936 — 骨格 NIF のノード木・RACE 19 部品・ARMO biped slot のアタッチ先（Lane AC）
 

@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0xB08164, 0xB07BF0, 0xB08138, 0xB0815C, 0xB07CFC, 0xB08160, 0xB08190, 0x4040E0, 0xB08158, 0x00000000, 0x3F000000, 0x65C620
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # V223: INI/文書整備束第4 — wrapper 経由ノード全数化・GECK 消費者不在裁定・Controls 判断材料・crosscheck2 正規化方針・0xB08164 name* 注記
 

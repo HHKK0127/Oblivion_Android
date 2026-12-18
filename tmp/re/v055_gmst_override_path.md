@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB35574, 0xB35468, 0xB37B88, 0x10C, 0x4A8040, 0x450C20, 0x4A7D60, 0x55E000, 0x412D30, 0x41BAE0, 0x44E326, 0x4510E0
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V55: GMST 上書き/解決経路の特定 — Oblivion.exe v1.2.0416 (Steam)
 

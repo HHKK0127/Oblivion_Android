@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x504820, 0x500d90, 0x501040, 0x5050b0, 0x500650, 0x505990, 0x504310, 0x50c430, 0x503c60, 0x504150, 0x505dd0, 0x506310
 evidence: 本文参照
 created: 2026-10-23
+split: none
 
 # Ghidra ギャップ対応表 (v005) — Oblivion.exe v1.2.0416 Steam版
 

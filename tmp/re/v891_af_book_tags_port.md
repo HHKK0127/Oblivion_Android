@@ -6,6 +6,64 @@ kind: 確定
 targets: 0xa68aa0, 0x577c10, 0x577f25, 0x5787eb, 0xa61eb4, 0xa68a94, 0xa68a9c, 0xa68aa4, 0xa68ad4, 0xa68adc, 0xa68ae0, 0xa68ae8
 evidence: 確定(命令), 部分確定, 未確定
 created: 2026-12-12
+split: none
+claims:
+  - {target: 0x577120, status: hypothesis, text: "36:         // The default path does accumulate the byte (0x577120 stores it at"}
+  - {target: 0x577b40, status: hypothesis, text: "37:         // run+4 and 0x577b40 appends the run), but the advance is 0: the glyph"}
+  - {target: 0x0A, status: hypothesis, text: "38:         // record for 0x0A/0x0D has +0x24 == 0, which takes the zero branch at"}
+  - {target: 0x57715c, status: hypothesis, text: "39:         // 0x57715c..0x577170. Nothing in the book text band compares 0x0A/0x0D,"}
+  - {target: 0x577c10, status: hypothesis, text: "59:         // 0x577c10 compares tag names with strcmp: \"BR\" (+1), \"P\" (+2),"}
+  - {target: 0x5787f5, status: hypothesis, text: "77:             // 0x5787f5: the book page has a finite wrap width (book_menu.xml"}
+  - {target: 0x577c10, status: hypothesis, text: "### F5 原作 0x577c10 側の実測（照合用）"}
+  - {target: 0x578138, status: hypothesis, text: "`0x578138`〜`0x57884d` の分岐に現れる**名前リテラルは 16 個だけ**（dump の行番号は `grep -n \"push *0xa6\"` の実出力）。"}
+  - {target: 0x578144, status: refuted, text: "546603    0x578144   0xa68af4    \"IMG\"     タグ名。0x57815a で画像フラグ [esp+0x13]=1"}
+  - {target: 0x57816b, status: hypothesis, text: "546613    0x57816b   0xa68af0    \"SRC\"     IMG の属性。値は 0x578181 でパスへ複写"}
+  - {target: 0x57834b, status: hypothesis, text: "546758    0x57834b   0xa68ae8    \"WIDTH\"   IMG の属性。\"%i\" (0xa300d4) で数値化"}
+  - {target: 0x57837c, status: hypothesis, text: "546772    0x57837c   0xa68ae0    \"HEIGHT\"  IMG の属性。同上"}
+  - {target: 0x578408, status: hypothesis, text: "546809    0x578408   0xa68adc    \"DIV\"     タグ名。0x57841e で break 数 +1"}
+  - {target: 0x57842b, status: hypothesis, text: "546818    0x57842b   0xa68ad4    \"ALIGN\"   DIV の属性"}
+  - {target: 0x57844d, status: hypothesis, text: "546827    0x57844d   0xa68acc    \"LEFT\"    ALIGN の値。[esp+0xd4]=1"}
+  - {target: 0x57846f, status: hypothesis, text: "546836    0x57846f   0xa68ac4    \"CENTER\"  ALIGN の値。[esp+0xd4]=2"}
+  - {target: 0x578491, status: hypothesis, text: "546845    0x578491   0xa68abc    \"RIGHT\"   ALIGN の値。[esp+0xd4]=4"}
+  - {target: 0x5784b7, status: hypothesis, text: "546854    0x5784b7   0xa68ab4    \"FONT\"    タグ名"}
+  - {target: 0x5784d5, status: hypothesis, text: "546862    0x5784d5   0xa68aac    \"FACE\"    FONT の属性。0x5784e7 から face 表を走査"}
+  - {target: 0x578548, status: hypothesis, text: "546897    0x578548   0xa68aa4    \"COLOR\"   FONT の属性。値長 6 を要求（0x578582 cmp eax,0x6）"}
+  - {target: 0x5787bd, status: hypothesis, text: "547085    0x5787bd   0xa68aa0    \"BR\"      タグ名。0x5787cf で break 数 +1"}
+  - {target: 0x5787d9, status: hypothesis, text: "547093    0x5787d9   0xa61eb4    \"P\"       タグ名。0x5787eb で break 数 +2"}
+  - {target: 0x5787f5, status: hypothesis, text: "547101    0x5787f5   0xa68a9c    \"HR\"      タグ名。0x578807 で分岐（下記）"}
+  - {target: 0x57882b, status: hypothesis, text: "547115    0x57882b   0xa68a94    \"/FONT\"   閉じタグ。0x578848 で 0x577690 を呼ぶ（状態復元）"}
+  - {target: 0x18, status: hypothesis, text: "- break 数（`[esp+0x18]`）への加算は dump 内で **4 箇所だけ**: `0x57841e`(+1, DIV) / `0x5787cf`(+1, BR) / `0x5787eb`(+2, P) / `0x578813`(+2, HR)。"}
+  - {target: 0x578807, status: hypothesis, text: "- HR の分岐: `0x578807` で `[ebp+0xc]+0x20 == 0x7fffffff` なら +2、そうでなければ `[esp+0x34]=1`（port コメントでは罫線フラグ。描画側は未確認）＋ break 数 0。"}
+  - {target: 0x577f25, status: hypothesis, text: "- break 数は文字を積むときに消費され、`0x577f25` で 0 に戻る（= 保留中の改行は次の可視文字で初めて確定する）。"}
+  - {target: 0x5787eb, status: hypothesis, text: "- **改行 2 本**（`'\\n'` を 2 回 push）[確定(命令)]（`:73-75`）。原作の P は break 数 +2 [確定(アドレス)]（dump 547099 `0x5787eb`）で、本数は一致する。"}
+  - {target: 0x34, status: hypothesis, text: "- 原作も break 数を 0 にし、別フラグ `[esp+0x34]` を立てる [確定(アドレス)]（dump 547107-547114）。このフラグが罫線であることは port の `:78-80` コメント由来で、描画側は追っていない [部分確定]。**罫線を描く処理は port に無い**。"}
+  - {target: 0x577c10, status: hypothesis, text: "#  項目            原作 (0x577c10)                         port の現状                     状態"}
+  - {target: 0x577690, status: hypothesis, text: "6 /FONT の復元    0x577690 で font 状態を戻す              除去のみ                       欠け（2 を実装するまで実害なし）"}
+  - {target: 0x577f25, status: hypothesis, text: "10 末尾の保留改行  可視文字を積むまで保留（0x577f25 で 0）   即時に '\\n' を積む              差分（末尾 <p> 等で空行が残りうる）"}
+  - {target: 0x577f25, status: hypothesis, text: "- #10: 原作は break 数を保留し、可視文字を積む `0x577f25` で 0 に戻す [確定(アドレス)]。port は `out` に即時 push するので、本文末尾の `<p>` は `\"\\n\\n\"` として残る。`wrapText` は末尾 1 個の `'\\n'` は空行にしないが（`:153-192` の読解）、2 個以上は空行 1 本になる [部分確定]（未実行）。"}
+  - {target: 0xa68aa0, status: hypothesis, text: "$ grep -nE \"push +0xa68aa0\" /mnt/d/re/objdump_text.txt"}
+  - {target: 0xa68aa0, status: hypothesis, text: "547085:  5787bd: 68 a0 8a a6 00        push   0xa68aa0        <-- \"BR\""}
+  - {target: 0x667ca0, status: hypothesis, text: "（文字列本体: exe file offset 0x667ca0 = \"/FONT\" 表の 3 番目、bytes 42 52 00 = \"BR\\0\"）"}
+  - {target: 0x667c94, status: hypothesis, text: "d.find(b'/FONT\\0')-> [0x667c94]  (1 件)"}
+  - {target: 0x80578, status: hypothesis, text: "d.find(b'/P\\0')   -> 9 件だが全て命令即値/.data の表（例 0x80578 = コード内の call 即値、"}
+  - {target: 0x70beb1, status: hypothesis, text: "0x70beb1 = .data の表）。\"/P\" という文字列定数は無い"}
+  - {target: 0xa68a94, status: hypothesis, text: "$ grep -nE \"push +(0xa68a94|0xa68a9c|0xa68aa0|0xa68aa4|0xa68aac|0xa68ab4|0xa68abc|0xa68ac4|0xa68acc|0xa68ad4|0xa68adc|0xa68ae0|0xa68ae8|0xa68af0|0xa68af4|0xa61eb4)\" /mnt/d/re/objdump_text.txt"}
+  - {target: 0x400C00, status: hypothesis, text: "[5] LE 絶対バイト検索（struct.pack('<I', va)、.text は file = VA-0x400C00、.rdata は file = VA-0x400E00）"}
+  - {target: 0xa68a94, status: hypothesis, text: "0xa68a94  /FONT    1         0x177c2c -> 0x57882c"}
+  - {target: 0xa68a9c, status: hypothesis, text: "0xa68a9c  HR       1         0x177bf6 -> 0x5787f6"}
+  - {target: 0xa68aa0, status: hypothesis, text: "0xa68aa0  BR       1         0x177bbe -> 0x5787be"}
+  - {target: 0xa61eb4, status: hypothesis, text: "0xa61eb4  P        2         0x177bda -> 0x5787da / 0x5f2d7f -> 0x9f397f（別関数。用途未確認）"}
+  - {target: 0xa68adc, status: hypothesis, text: "0xa68adc  DIV      1         0x177809 -> 0x578409"}
+  - {target: 0xa68af0, status: hypothesis, text: "0xa68af0  SRC      1         0x17756c -> 0x57816c"}
+  - {target: 0xa68af4, status: hypothesis, text: "0xa68af4  IMG      1         0x177545 -> 0x578145"}
+  - {target: 0xa68ad4, status: hypothesis, text: "0xa68ad4  ALIGN    1         0x17782c -> 0x57842c"}
+  - {target: 0xa68aa4, status: hypothesis, text: "0xa68aa4  COLOR    1         0x177949 -> 0x578549"}
+  - {target: 0xa68ae0, status: hypothesis, text: "0xa68ae0  HEIGHT   1         0x17777d -> 0x57837d"}
+  - {target: 0xa68ae8, status: hypothesis, text: "0xa68ae8  WIDTH    1         0x17774c -> 0x57834c"}
+  - {target: 0x5784, status: hypothesis, text: "（LEFT/CENTER/RIGHT/FONT/FACE も各 1 件が 0x5784xx に存在。LEFT/RIGHT は別用途で +4 件ずつ）"}
+  - {target: 0x67ee16, status: hypothesis, text: "- 検査器の限界も確認: `TABLE` (file offset 0x67ee16) と `BODY` (0x69699c) は exe 内に文字列として存在するが、0x578138〜0x57884d の push 一覧に現れない。したがって「push 一覧に無い＝分岐に無い」は成立し、文字列がどこかにあるだけでは緑にならない。"}
+  - {target: 0x412fa0, status: hypothesis, text: "- `<BR/>` 形式の自己閉じタグが実在するか（port は \"br/\" で不一致、原作も \"BR\" としか比較しないため、両者とも改行しないと推定。原作側の前段パーサ 0x412fa0 が末尾 '/' を落とすかは未確認）。"}
+  - {target: 0x578160, status: hypothesis, text: "- 原作の画像配置（0x578160 のフラグ → 0x5783b1 の flush の先）と罫線描画の実体。今回はフラグを立てる箇所までしか見ていない。"}
 
 # v870 AF — port の book reader タグ処理 全数調査（read-only）
 

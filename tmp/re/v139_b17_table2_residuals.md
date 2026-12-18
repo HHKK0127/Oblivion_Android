@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0xB333A0, 0xB361AC, 0x00010001, 0x00000001, 0xB361CC, 0x9C3C13, 0x4FA560, 0x46B590, 0xB361, 0xB06150, 0xB0D6E0, 0x4000
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V139: b17 §4 第2テーブル残点束 7 件の裁定
 

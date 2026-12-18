@@ -6,6 +6,31 @@ kind: 裁定
 targets: 0x130, 0x596B4B, 0x4B585B, 0x5B0, 0x2DC, 0x4B5720, 0x565C50, 0x596A50, 0x596BC0, 0x5C2A54, 0x658, 0x66A3DC
 evidence: 確定(命令), 確定, 部分確定, 未確定
 created: 2026-11-16
+split: none
+claims:
+  - {target: 0x130, status: hypothesis, text: "| **Player skill 値（`[Player+0x130+idx*4]` float×21）の書手と呼出し元の全数** | **[確定]** | **書手4系統は間接（vtable/virtual）不在を含め全数確定**: ①setter `FUN_0065FA40` ← **E8=2: script opcode `FUN_0050D020`（AdvancePCSkill/ModPCSkill）＋ `FUN_00668B30`**（data refs 0 件＝vtable 登録なし）②全リセット `FUN_00668030`(=0) ← Player ctor `FUN_0066A740` ＋ `FUN_0066C200` ③使用更新 `FUN_00668070` ← **E8=4: `FUN_0066C200`／`FUN_00668B30`／`FUN_0066A3D0`@0x66A3DC／head 0x4B5720@0x4B585B** ④保留適用 `FUN_0066C200` ← **E8=2: chargen 帯 `0x596B4B`（head FUN_00596980）＋ menu `FUN_005C28F0`@0x5C2A54**。**4書手とも data refs=0 件（v410_1(a)）＝virtual/vtable 書手なし**・decompiled `+ 0x130)` 直接 form も全件が virtual disp（slot76 等）か別クラスフィールドで **Player skill 配列の追加書手なし（v410_1(b)）**＝**5系統目の否定** |"}
+  - {target: 0x668BB3, status: hypothesis, text: "| **`call@0x668BB3` の所属（v406/v409 訂正）** | **[確定]（v406/v409 表記を訂正）** | 該当 call は **`FUN_00668B30` の本体内**（Ghidra の `find_head` が真 head `0x668B30` を飛び越し `FUN_006684B0` を返した精度誤り）。**v406 ruling「setter caller＝FUN_006684B0」および v409 同様の記述は誤り → `FUN_00668B30` に訂正**。`FUN_006684B0` は **LevelUpData_1.txt への debug ダンプ**（L429140-429174: virtual+0x2C で write・`[Player+0x658..+0x6C7]`（28 dwords）を出力）で **setter 呼び出しなし** |"}
+  - {target: 00668B30, status: hypothesis, text: "| **`FUN_00668B30` の実体** | **[確定(命令＋decompiled)]** | **skill 値の統合加算 fn（thiscall5引数: player, skill, amount, rec, flag）**: `FUN_00565C50(2,skill)`→idx → **`current = [player+0x130+idx*4]` 読み** → `+ amount` → **`FUN_0065FA40(player, skill, new)` で即時 setter** → `FUN_0065FAD0`（しきい値比較）→ 超えたら **`FUN_00668070`（usage 更新）** → **余り分を `[player+0x5B0][idx] +=`（保留増分へ再加算）**（machine 0x668B74-0x668C0F・decompiled L429187 起） |"}
+  - {target: 0x5B0, status: hypothesis, text: "| **保留増分 `[+0x5B0]` の供給状態** | **[推定高: 実質0]` | 供給元は `FUN_00668B30` のみ（v406_19 全 grep）で、その呼出しは **E8=1（`FUN_00668C30` ＝ Player vtable slot231 dead slot・v409 六系統否定）＋ data refs 0（v410_1）** → **保留増分は実行時に供給されず、`FUN_0066C200` の適用も常に0増分**（funnel 断定。残る唯一の供給経路の否定は v409 で済み） |"}
+  - {target: 0x596B45, status: hypothesis, text: "| **chargen の適用呼び出しの実体** | **[確定(命令)]** | `0x596B45: mov ecx,[0xB333C4]（player global）→0x596B4B: call FUN_0066C200` → `call FUN_0057A7D0` → `FUN_005F2530(player, 1.0)`（`fld [0xA379B4]=1.0f`）→ `FUN_005F1910(player, 9)` → `fild` — **virtual+0x2DC の list walk 直後の player 一括処理**（0x596A50..0x596BC0 帯・decompiled 未収録の chargen fn） |"}
+  - {target: 0x130, status: hypothesis, text: "- decompiled `+ 0x130)` 全ヒット: virtual disp（`*X + 0x130)`＝slot76 系）と別クラスの field/ptr のみで **Player skill 配列の直書き増分なし**。"}
+  - {target: 0x565C50, status: hypothesis, text: "668B82: push ebp; push 2; call 0x565C50(2, skill)   ; idx668B90: fld [esi+ecx*4+0x130]            ; current value668B9F: fadd [esp+0x20]（amount 引数）"}
+  - {target: 0x65FA40, status: hypothesis, text: "668BB3: call 0x65FA40（esi=player, ebp=skill, new）; ★ 即時 setter"}
+  - {target: 0x65FAD0, status: hypothesis, text: "668BC3: call 0x65FAD0 / fcomp（しきい値比較）"}
+  - {target: 0x668070, status: hypothesis, text: "668BE2: call 0x668070（超過時の usage 更新）"}
+  - {target: 0x565C50, status: hypothesis, text: "668BF4: push ebp; push 2; call 0x565C50; [esi+0x5b0][idx] += arg  ; ★ 余りを保留増分へ"}
+  - {target: 0066C200, status: hypothesis, text: "- `FUN_0066C200` E8=**2**: `0x596B4B`（head `FUN_00596980`・chargen 帯）／`0x5C2A54`（head `FUN_005C28F0`・menu 帯・FUN_005222D0 の caller と同 fn）。"}
+  - {target: 00668070, status: hypothesis, text: "- `FUN_00668070` E8=**4**: `0x4B585B`（head 0x4B5720・未注記）／`0x668BE2`（FUN_00668B30 内）／`0x66A3DC`（`FUN_0066A3D0`）／`0x66C3A4`（FUN_0066C200 内）。"}
+  - {target: 0x2dc, status: hypothesis, text: "596B36: mov eax,[edx+0x2dc]; call eax      ; virtual+0x239 list要素処理（walk: [esi+4]）"}
+  - {target: 0xb333c4, status: hypothesis, text: "596B45: mov ecx,[0xb333c4]                 ; player global"}
+  - {target: 0x66c200, status: hypothesis, text: "596B4B: call 0x66c200                      ; ★ player へ保留適用596B50: call 0x57a7d0"}
+  - {target: 0xa379b4, status: hypothesis, text: "596B55: fld [0xa379b4](1.0f) → FUN_005f2530(player, 1.0)"}
+  - {target: 0x5f1910, status: hypothesis, text: "596B6A: push 9; call 0x5f1910 → fild        ; FUN_005F1910(player, 9) を float 化"}
+  - {target: 00596980, status: hypothesis, text: "- 注: `FUN_00596980` の decompiled body は L303994-304020（30行・message handler）のみで **machine 0x596B4B を含む帯が Ghidra 切り出し外** — v406 教訓「decompiled 未収録帯は machine 補完」を再適用。"}
+  - {target: 00B362E4, status: hypothesis, text: "1. **【高】属性+10 の書手** — `_DAT_00B362E4`/`_DAT_00B362EC`（.data 実行時グローバル）の**書き元**特定と `FUN_005222D0` attr 計算ブロック（`FUN_005479D0(4 attr)→FUN_004672B0(&actor[+0x24])` 経路）の解釈。＋「skill+10 は本系統に不在 [推定高]」の最終裏取り（残2 update caller `0x4B585B`/`FUN_0066A3D0` の型付け）。"}
+  - {target: 0x596980, status: hypothesis, text: "2. 【低】chargen 帯の未注記 fn（head 0x596980 実体の長い側・0x596A50-0x596BC0）の identity と `FUN_00579C10` callback（`0x5974E0`）の意味。"}
+  - {target: 004FDE30, status: hypothesis, text: "3. 【低】`FUN_004FDE30`（opcode 第2 fn）と opcode flags `0x20000`/container `0xB0A900`（v409 から継続）。"}
+  - {target: 00668B30, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00668B30` machine（setter→threshold→update→再保留）⇔decompiled5引数 — ②供給 funnel（唯一供給元 dead）⇔保留適用 callers=2 — ③`FUN_006684B0`＝file write 系（virtual+0x2C write・`[+0x658..+0x6C7]` ダンプ）⇔setter 呼び出し不在 — **三方向矛盾なし**。"}
 
 # v410 — V-409-1【高】: Player skill 値の書手経路の完全確定と「+10 初期適用」裁定（派生残点第2弾）
 

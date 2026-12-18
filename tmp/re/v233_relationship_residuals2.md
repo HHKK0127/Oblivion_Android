@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x108, 0x4A8CF0, 0x4A8D20, 0x419A70, 0x4A8E40, 0x4A8E50, 0xA28010, 0xA4059C, 0xB06704, 0x158, 0x164, 0x400000
 evidence: 本文参照
 created: 2026-11-01
+split: none
 
 # v233_relationship_residuals2.md — 設定・関係性残点第2束（7件）の照合結果
 

@@ -7,6 +7,12 @@ targets: 0x1200
 evidence: 確定, 部分確定, 未確定
 part: b
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x1200, status: hypothesis, text: "- 根拠: `[実行]`（emulator-5554, 1920x1200）＋ `[コード]`（`ui_button.cpp`）。"}
+  - {target: 725b5f20, status: hypothesis, text: "- `ui_button.cpp:290` `if (markerTexture != 0 || hoverOverlayTexture != 0) { setBackgroundColor(0,0,0,0); return; }` ＝ **marker/overlay 付き行は fill 透明**（#234 ③、`725b5f20` 由来）。"}
+  - {target: 725b5f20, status: hypothesis, text: "| `725b5f20` の回帰か | **未確定**。コード上の透過条件（290）・ラベル金（345）・marker 描画（137）はいずれも存在。描画自体が止まっているなら分岐以前（instantiator が marker を付けない／ヒットしない） | §2 | `[未確定]` |"}
+  - {target: 725b5f20, status: hypothesis, text: "- **原因の切り分け**（座標 / marker 未装着 / `725b5f20` 回帰）。要: `#225` と同一 APK での再取得、または遷移しない marker 行（Face Random）の安定撮影。"}
 
 # v708b — 押下中 tab marker が現行 emulator で画素差 0（切り分け `[未確定]`）
 

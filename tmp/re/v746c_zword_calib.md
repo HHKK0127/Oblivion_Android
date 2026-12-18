@@ -7,6 +7,21 @@ targets: 0x576A30, 0x588BAC, 0x5926E5, 0x5926ef, 0x576AA6, 0x576AB0, 0x576f30, 0
 evidence: 本文参照
 part: c
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x588BAC, status: hypothesis, text: "### C1 `0x588BAC`（`0x588B80` Has/set 判定の `+0x1a` read）"}
+  - {target: 0x588bac, status: hypothesis, text: "- zword: `0x588bac 807a1a00 cmp byte ptr [edx+1Ah],0` → `7512 jne 0x588BC4` → `d9ee fldz` → `d85a04 fcomp dword ptr [edx+4]`。"}
+  - {target: 0x588bac, status: hypothesis, text: "- objdump: `0x588bac 80 7a 1a 00 cmp BYTE PTR [edx+0x1a],0x0`（同一 4 B）。続く 3 命令も同一。"}
+  - {target: 0x5926E5, status: hypothesis, text: "### C2 `0x5926E5`（render の read、絶対 E−0x84）"}
+  - {target: 0x5926e5, status: hypothesis, text: "- zword: `0x5926e5 8b542434 mov edx,[esp+34h]`。続けて `0x5926ef 51 push ecx` を含む全域を正しく列挙。"}
+  - {target: 0x5926e5, status: hypothesis, text: "- objdump: `0x5926e5 8b 54 24 34 mov edx,DWORD PTR [esp+0x34]`（同一）。"}
+  - {target: 0x5926ef, status: hypothesis, text: "- **一致**。**加えて zword は `0x5926ef push ecx`（`51`）を落とさない**（旧 capstone 試作 `v738_probe_readslots.py` が落として ±4 ずれを起こした命令）。`[確定(校正)]`"}
+  - {target: 0x576A30, status: hypothesis, text: "### C3 `0x576A30`（font 表 singleton getter）"}
+  - {target: 0x576a30, status: hypothesis, text: "- zword `function_at {address:\"0x576a30\"}`: `address:\"0x576a30\"`, `confidence:\"speculative\"`, `end:\"0x576f30\"`, `extent:\"next_start\"`, `status:\"partial\"`（`function_index` incomplete: 「control flow enters a previously decoded instruction」「unresolved successors」「indirect calls unresolved target」「instruction overlaps …」「unreachable / truncated」「4471701 bytes unreached_executable_bytes」）。"}
+  - {target: 0x576A30, status: hypothesis, text: "- objdump: 実関数 `0x576A30..`（本体は短く、`0x576AA6` 付近で終端。`0x576AB0` は別関数）。"}
+  - {target: 0x57d7a0, status: hypothesis, text: "- `callers {address:\"0x57d7a0\"}`: `total:19` 関数、call_sites ~36、`status:\"partial\"`（`reference_index` incomplete）。"}
+  - {target: 0x58ca00, status: hypothesis, text: "- `callers {address:\"0x58ca00\"}`: `total:8` 関数、call_sites 13、`status:\"partial\"`。"}
+  - {target: 0x5926ef, status: hypothesis, text: "- C2 で zword が `0x5926ef push ecx` を含むこと自体が「zword のバイト読みが完全」の裏付け（capstone 線形は落とした）。"}
 
 # v746 — zword 校正（C1〜C3 + callers）
 

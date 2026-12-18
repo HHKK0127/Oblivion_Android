@@ -6,6 +6,18 @@ kind: 裁定
 targets: none
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 0xD4, status: hypothesis, text: "- 依頼経緯: **V-515-1..3（v514 残点）** — 1=slot `+0xD4` impl 本文（`FUN_004D6DF0`/`FUN_004CCBC0`）と `FUN_0046C460` 本文／2=gated mask 源と caller 分離／3=引継ぎ残りを消化。"}
+  - {target: 0046C460, status: hypothesis, text: "| **V-515-1: `FUN_0046C460`（FF id set caller 2・large fn）本文** | **[推定相当]（TESForm ctor 候補の復活）** | docs body 実読 [確定(decompiled)]: **`uVar7 = 0; bVar8 = DAT_00b33c10 == 0;` → **`*param_1 = &PTR_FUN_00a3be3c;`（**vtable store！**）→ `param_1[4] = 0; param_1[5] = 0;` → `if (bVar8) { DAT_00b06b18 = 1; ppuVar5 = &PTR_DAT_00b05e04; local_8 = 0x45; do { pcVar1 = *ppuVar5; ppuVar5[1] = (FourCC pack: `pcVar1[3]<<8\\|(pcVar1[2])<<8\\|(pcVar1[1])<<8\\|*pcVar1`); if (`*(ppuVar5 + -1) != uVar7`) { log(\"formEnumString[ %d ].cFormID in TESForm.cpp is out of order.\", uVar7); } ... } }` [確定(構造＋実文字列)]** → **`FUN_0046C460`＝「`PTR_FUN_00A3BE3C`（vtable）を `param_1` に set＋`DAT_00B05E04` の `formEnumString[]` 配列（`0x45`＝69 entries）を FourCC pack して順序検証する init/validate fn [確定相当]」→ TESForm 系 object の ctor/init（vtable store＋form enum 順序検証）[推定相当]**（**`*param_1 = &PTR_FUN_...`＝vtable store が ctor の定番 [確定相当]**＝v505/v510 ctor 訂正連鎖に続く **ctor 候補の復活**）。**`DAT_00B05E04`＝`formEnumString[]`（FormType→FourCC 文字列テーブル）、`0x45`＝69＝FormType 数 [確定相当]** |"}
+  - {target: 004CCBC0, status: hypothesis, text: "| **V-515-1: `FUN_004CCBC0`（CELL slot `+0xD4` impl）** | **[確定相当]（default getter）** | L160653 実読 [確定(decompiled)]: **`undefined1 * __fastcall FUN_004ccbc0(int param_1)`: `iVar1 = FUN_0041fa30(); if (iVar1 != 0) { puVar2 = FUN_0041fa30(); return puVar2; }` → **`puVar2 = DAT_00b35c0c;`（default singleton 返し）** → **`FUN_004CCBC0`＝`FUN_0041FA30()` の結果を返し、null なら `DAT_00B35C0C`（default value singleton）を返す getter [確定相当]**（`FUN_0041FA30` identity は [未確定]＝残点）。**`DAT_00B35C0C`＝default value singleton [推定相当]**（v470/v478/v493 `DAT_00B3xxxx` marker/value singleton 系と同型）→ **CELL の `+0xD4` getter＝「値取得＋default fallback」[推定相当]**（v514 REFR/CELL 別 impl の CELL 側） |"}
+  - {target: 004D6DF0, status: hypothesis, text: "| **V-515-1: `FUN_004D6DF0`（REFR slot `+0xD4` impl）** | **[確定]（docs 未収録）** | **docs annotation **なし（`FUN_004d6df0` の行が存在しない）** [確定(否定側)] → REFR 側 `+0xD4` impl は docs gap＝identity は machine/別法へ＝残点**（v514 推定相当の裏取りは不完全＝**docs gap として記録**） |"}
+  - {target: 00b05e04, status: hypothesis, text: "L85971:     ppuVar5 = &PTR_DAT_00b05e04; local_8 = 0x45;          // 69 entries"}
+  - {target: 00B05E04, status: hypothesis, text: "formEnumString[] at DAT_00B05E04, 0x45=69 FormTypes  [確定相当]"}
+  - {target: 0041FA30, status: hypothesis, text: "1. 【中】**`FUN_0041FA30`（CELL `+0xD4` getter の source fn）identity** ＋ **`PTR_FUN_00A3BE3C`（`FUN_0046C460` の vtable）RTTI class**（TESForm 系 ctor の class 確定）＋ **`FUN_004D6DF0` machine decode**（REFR `+0xD4` impl の docs gap 補完）。"}
+  - {target: 0x45, status: hypothesis, text: "- 妥当性チェック: ①`*param_1 = &PTR_FUN_...`⇔vtable store（ctor 定番）— ②`0x45`＝69⇔FormType 数（`formEnumString[]`＝69 entries [推定]）— ③`DAT_00B05E04`⇔`formEnumString`（docs 実文字列 `\"formEnumString[ %d ].cFormID\"` と整合）— ④`DAT_00B35C0C`⇔`DAT_00B3xxxx` singleton 系（v470/v478/v493）— ⑤`FUN_0041FA30`⇔`FUN_0041FA40`（v495 `FUN_0045A500` caller と同 band）— **五方向矛盾なし**。"}
+  - {target: 004D6DF0, status: hypothesis, text: "- docs との不整合: **①`FUN_004D6DF0`（REFR `+0xD4` impl）は docs annotation 未収録（gap）[確定（否定側）]**（v514 推定の裏取りは machine で別途必要）。docs/GT 反映は #47/#20 一括。"}
+  - {target: 004D6DF0, status: hypothesis, text: "4. **docs gap（annotation 欠落）も [確定（否定側）] として記録**（`FUN_004D6DF0`＝REFR `+0xD4` impl は machine で別途）。"}
 
 # v515 — `FUN_0046C460`＝TESForm ctor 候補（vtable store）・`FUN_004CCBC0` default getter・`FUN_004D6DF0` docs gap の裁定（V-515-1..3 完遂・旧残点 V-406-3 継続第45弾）
 

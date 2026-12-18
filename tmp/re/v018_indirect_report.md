@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x00504560, 0x400, 0x0015, 0x00513B60, 0x00513B7F, 0x00513B92, 0x00513BA1, 0x0165, 0x100, 0x154, 0x164, 0x170
 evidence: 本文参照
 created: 2026-11-12
+split: none
 
 # V18: 台帳480 opid 間接呼出抽出と vtable スロット解決
 

@@ -6,6 +6,43 @@ kind: 裁定
 targets: 0x416, 0x5C1B80, 0xB3B5D4, 0xFAE, 0x589B70, 0xFA8, 0xFAA, 0xFB3, 0x40C, 0x5C4340, 0x5C4F3C, 0x5CC200
 evidence: 確定(命令), 確定, 部分確定
 created: 2026-11-20
+split: none
+claims:
+  - {target: 0x5C1B80, status: hypothesis, text: "# v609 — 依頼 C 裁定: RaceSexMenu のページ送り入力経路と Main ページ（V-558-1/2/3）＝**既裁定の確認＋`0x5C1B80` は QuickKeysMenu(0x416) であり RaceSexMenu と無関係という訂正**"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "| V-558-2 AddPane index の実値 | **a4 が `-1` のときのみ `[0xB3B5D4]`++ 採番（初期 `0xC8`=200）／明示 id は非消費（Main のみ明示 0）** | v602 §2.2 |"}
+  - {target: 0x41B, status: hypothesis, text: "| V-558-3 Main ページの内容 | **`TextEditMenu`(0x41B) ではなく `race_name` tile 内の内部 trait `0xFD3`/`0xFD4` 入力欄**。Done(90) は `0x5CCA77` で名前検証→確認ダイアログ | v602 §2.3 |"}
+  - {target: 0x5C1B80, status: hypothesis, text: "| **C-新規①** v558 §2.2 の「ページ送り実装型5つ」のうち `0x5C1B80` は RaceSexMenu のものか | **[確定負]（v558 訂正）** | **`0x5C1B80` は `QuickKeysMenu`（menu id `0x416`=1046）のハンドラ**であり、**RaceSexMenu のページ送りではない**。`0x5C1B80` は `0x589B70(0x416)` で QuickKeysMenu を取得し、その `[esi+0x24]`（状態）を 2/4 判定して処理する（probe u27_1）。→ v558 §2.2 の「EXE 全域の SetTrait(0xFAE) 5型」は**別メニューの実装型の寄せ集め**であり、**RaceSexMenu 自身のページ送りは `0x5CC200`（Done=id90 経路）の1箇所のみ**（v563 を補強）。 |"}
+  - {target: 0x5CC81F, status: hypothesis, text: "| **C-新規②** Done/Back の区別 | **[確定(XML+命令)]** | `race_button_done`（id=90）は **XML の `<user5>` で Done/Back を切替**。実物 XML: `<user5> &false; </user5>`＋コメント `<!-- 1 (false) for Done and 2 (true) for Back -->`、`<_text_1>`=`strings()._done`／`<_text_2>`=`strings()._return`、`<user0>` に `me().user5` を copy。**Done の通知経路 `0x5CC81F: push 0xFB3`** で `[RaceSexMenu+0x3C]` の値（user5）を書き戻す＝Done/Back のラベル更新。 |"}
+  - {target: 005c4340, status: hypothesis, text: "| **C-新規③** 21 ページの `user0` 実値 | **[確定(命令)]** | `AddPane`（`FUN_005c4340`）は **`SetTrait(pane, 0xFA8 /*id*/, index)`・`SetTrait(pane, 0xFAA /*listindex*/, childcount−1)`・`SetTrait(pane, 0xFAE /*user0*/, index)`** を同一の `index` で書く（`0x5C43EB`-`0x5C443A` 逐語）。`index` は **`param_5`**（`ret 0x14`＝5引数）。→ **page の `user0` ＝ AddPane の index**（Main のみ明示 0、他は `[0xB3B5D4]` 採番 200 系）。可視判定は `me().user0 == RaceSexMenu.user0` の**一致比較**なので採番値の絶対値は不問。 |"}
+  - {target: 0x5C1B80, status: hypothesis, text: "### 2.1 C-新規① `0x5C1B80` は QuickKeysMenu（v558 訂正）"}
+  - {target: 0x5C1B80, status: hypothesis, text: "0x5C1B80:"}
+  - {target: 0x5C1900, status: hypothesis, text: "5C1B94 call 0x5C1900"}
+  - {target: 0x416, status: hypothesis, text: "5C1B99 push 0x416          ; ★ QuickKeysMenu (1046)"}
+  - {target: 0x589B70, status: hypothesis, text: "5C1B9E call 0x589B70       ; FindMenu"}
+  - {target: 0x5C1BC4, status: hypothesis, text: "5C1BA6 test eax,eax ; jne 0x5C1BC4"}
+  - {target: 0x5C1290, status: hypothesis, text: "5C1BAA call 0x5C1290 ; 5C1BAF push 0x416 ; 5C1BB4 call 0x589B70"}
+  - {target: 0x5898F0, status: hypothesis, text: "5C1BC4.. 5C1BCA call 0x5898F0  ; 基底取得"}
+  - {target: 0x24, status: hypothesis, text: "5C1BD5 cmp [esi+0x24],2 ; je 0x5C1BE1"}
+  - {target: 0x24, status: hypothesis, text: "5C1BDB cmp [esi+0x24],4 ; jne 0x5C1BE8"}
+  - {target: 0x584390, status: hypothesis, text: "5C1BE1 call 0x584390"}
+  - {target: 0x416, status: hypothesis, text: "→ `0x416`＝QuickKeysMenu（v586 で `0x587D20` switch の `0x416` case → `0x5886F7` ctor `0x5C0B50`・`quickkeys_menu.xml` [確定]）。**RaceSexMenu(0x40C) ではない**。"}
+  - {target: 0x5CC200, status: hypothesis, text: "0x5CC200 内: 5CC816 mov ecx,[esi+0x3C] ; 5CC819 fld1 ; 5CC81B push ecx ; 5CC81C fstp [esp]"}
+  - {target: 0xFB3, status: hypothesis, text: "5CC81F push 0xFB3        ; ★ user5 ← [RaceSexMenu+0x3C]（Done/Back ラベル）"}
+  - {target: 0x58CEB0, status: hypothesis, text: "5CC824 call 0x58CEB0      ; SetFloat"}
+  - {target: 0x5C4340, status: hypothesis, text: "### 2.3 C-新規③ AddPane の index 三連書込（`0x5C4340`・逐語）"}
+  - {target: 0x40, status: hypothesis, text: "5C43EB fild [esp+0x40]        ; index"}
+  - {target: 0xfa8, status: hypothesis, text: "5C43F5 push 0xfa8 ; call SetFloat   ; id     = index"}
+  - {target: 0xfd0, status: hypothesis, text: "5C4403 push 0xfd0 ; call 0x588BD0   ; childcount"}
+  - {target: 0xA2F928, status: hypothesis, text: "5C440D fsub qword [0xA2F928]=1.0"}
+  - {target: 0xfaa, status: hypothesis, text: "5C4421 push 0xfaa ; call SetFloat   ; listindex = childcount-1"}
+  - {target: 0x14, status: hypothesis, text: "5C442B fild [esp+0x14]        ; index（[esp+0x14] は 5C439B で index を保存）"}
+  - {target: 0xfae, status: hypothesis, text: "5C4435 push 0xfae ; call SetFloat   ; user0  = index"}
+  - {target: 0x5C4397, status: hypothesis, text: "5C4385 cmp eax,-1 ; jne 0x5C4397     ; param_5==-1 のときだけ"}
+  - {target: 0xB3B5D4, status: hypothesis, text: "5C438A mov eax,[0xB3B5D4] ; add eax,1 ; mov [0xB3B5D4],eax   ; 採番（初期 0xC8=200: ctor 0x5C4F3C）"}
+  - {target: 0x5C1B80, status: hypothesis, text: "4. **`0x5C1B80`（QuickKeysMenu）を RaceSexMenu のページ送りと混同しないこと**（v558 §2.2 の誤誘導の訂正）。"}
+  - {target: 005c4480, status: hypothesis, text: "- **V-609-2【低】**: `AddButton`（`FUN_005c4480`）の index 引数（uStack_4 の 0..0x36 系）と各要素の対応（要素一覧は v571 の 28 ブロック表）。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- 主要生バイト: `0x5C4340`（`0xFA8`/`0xFAA`/`0xFAE` 三連書込・`cmp eax,-1`→採番）／`0x5C4F3C`（`[0xB3B5D4]=0xC8`）／`0x5CC81F`（`push 0xFB3`＝Done/Back ラベル）／`0x5C1B80`（`push 0x416`＝QuickKeysMenu）／`0x5CA010`（21 AddPane 呼出・head 確定）。"}
+  - {target: 0x5C1B80, status: hypothesis, text: "- 反証: `0x5C1B80` の `push 0x416` により QuickKeysMenu と同定（RaceSexMenu=0x40C ではない）。"}
 
 # v609 — 依頼 C 裁定: RaceSexMenu のページ送り入力経路と Main ページ（V-558-1/2/3）＝**既裁定の確認＋`0x5C1B80` は QuickKeysMenu(0x416) であり RaceSexMenu と無関係という訂正**
 

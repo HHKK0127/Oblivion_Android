@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB35574, 0xB127F8, 0xb33508, 0x55E000, 0x763E80, 0xA32490, 0xB12868, 0xB12880, 0xB32C00, 0x30C00, 0x418DB0, 0x419A70
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V49 — 中央レジストリ `0xB35574` の型解明 と `FUN_00565CF0`（表C getter）の用途分類
 

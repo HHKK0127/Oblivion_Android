@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x7B8530, 0xB43110, 0xB350D8, 0xB42754, 0xB43104, 0xB02E24, 0xB39E04, 0x405150, 0xB39B80, 0xB42CDD, 0xB42E8C, 0xB42EB8
 evidence: 確定
 created: 2026-10-25
+split: none
 
 # V80: Part B 未解析高参照グローバル15件の深掘り（Oblivion.exe v1.2.0416 Steam）
 

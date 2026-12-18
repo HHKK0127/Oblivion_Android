@@ -8,6 +8,7 @@ evidence: 確定
 alias_of: v281
 id_prev: v281
 created: 2026-11-05
+split: none
 
 # v959_gap_caller_winmain.md — 依頼2: FUN_0040c350 唯一呼出し元 0x40F580（無名 gap）の特定（v093-bundle 2026-11-05）
 

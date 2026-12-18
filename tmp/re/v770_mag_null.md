@@ -6,6 +6,17 @@ kind: 確定
 targets: 0x5A6B00, 0x57D480, 0x5A6780, 0xA6BEE4, 0x3EC, 0x400000, 0x57B950, 0x582160, 0x589B70, 0x590420, 0x5A6040, 0x5A67AD
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 原作 EXE: `/mnt/d/re/Oblivion.exe`（7,898,624 B / md5 `cdd2f0c5eff198d4f26b7b5b54ce4930` / ImageBase `0x400000`）。zword 取込値 `/home/hirokikogarumai/zword/samples/Oblivion.exe` も md5 一致 → `binary_id` = `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`。"}
+  - {target: 0x5A6780, status: hypothesis, text: "- 原作 EXE に `SpellManager` / `CombatManager` / `PlayerController` / `CastSpell` の**文字列は 0 件**（大小無視）。HUD 構築関数 `0x5A6780` / `0x5A6B00` / `0x57D480` は**4 ポインタを代入しない** `[確定(アドレス)(負)]`。→ 4 経路は **port 固有**。"}
+  - {target: 0x5A6780, status: hypothesis, text: "- HUDMainMenu ctor `0x5A6780`: vtable `0xA6BEE4` を `[esi]` にストア（`0x5A67AD`）後は `[esi+28h..90h]` の 0 埋め／即値のみ。**spell/combat/player 系のポインタ代入は 0 件**。"}
+  - {target: 0x5A6B00, status: hypothesis, text: "- HUD 生成ヘルパ `0x5A6B00`: `0x582160(1,0)` ×2 → `[eax+60h]==0` ゲート → `push 0x3EC; call 0x589B70`（既存 HUD 取得）→ vtable[0] 破棄 → `0x590420`（XML ロード）等。**4 ポインタ代入は 0 件**。"}
+  - {target: 0x57D480, status: hypothesis, text: "- HUD push `0x57D480`（既存裁定 v584）: `0x57B950` ×2（フェード）→ `call 0x5A6B00`（HUD 生成）→ `0x5A6040`（`push 0xFA1` 系）。**4 ポインタ代入は 0 件**。"}
+  - {target: 0x5A6780, status: hypothesis, text: "- 条件7（exe に対応する 4 経路があるか）: **無し**。文字列 0 件、HUD 構築 `0x5A6780` / `0x5A6B00` / `0x57D480` に 4 ポインタ代入 0 件 `[確定(アドレス)(負)]`。"}
+  - {target: 0xA6BEE4, status: hypothesis, text: "- **前置裁定**: v694（HUD ボタン 4 箇所の由来＝port 独自。原作 XML に対応物なし）／v574・v575（HUDMainMenu vtable `0xA6BEE4`・`0x5A6B00` の生成構造）／v581（`0x5A6B00`＝生成ヘルパ）／v584（`0x57D480` HUD push・`[+8]==1` ゲート、chargen 外）。"}
+  - {target: 57b31a16, status: hypothesis, text: "- **ガード導入**: commit `57b31a16`（`Phase 32-34: ... spell UI ...`）。以降 `renderer.cpp:394` の 1 箇所のみ（`grep -rn \"spellManager && combatManager\" --include=*.cpp --include=*.h --include=*.md .` = 1 行）。"}
+  - {target: 0x5A6780, status: hypothesis, text: "- **使用ツール**: zword `instructions_at`（`0x5A6780` / `0x5A6B00` / `0x57D480`）・`find_string`（6 語）。`binary_id` = `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`。"}
 
 # v770 — MAG（CastSpellButton）onClick が false になる原因（#4）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB3C0BB, 0x749280, 0x9FEC70, 0xB40818, 0x748D20, 0x749060, 0xB3C0BC, 0x446CB0, 0xB3BE00, 0xB40338, 0xB40378, 0xB403B8
 evidence: 本文参照
 created: 2026-11-02
+split: none
 
 # v238_port_mgef_residuals4.md — 移植 MGEF/設定 残点第4束（3件）
 

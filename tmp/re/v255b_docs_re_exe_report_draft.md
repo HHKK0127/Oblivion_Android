@@ -7,6 +7,37 @@ targets: 0x4D16D0, 0x4BD58A, 0x4D177A, 0x4EF2D0, 0x4F1990, 0xA45B58, 0xA483EC, 0
 evidence: 確定, 未確定
 part: b
 created: 2026-12-18
+split: none
+claims:
+  - {target: 004D16D0, status: hypothesis, text: "- パーサ = `FUN_004D16D0`（VA 0x4D16D0、唯一の .lod ファイル読取り関数。"}
+  - {target: 0x483D60, status: hypothesis, text: "呼出し鎖: `0x483D60`→`0x4BD430`(DistantLODLoaderTask ctor)→`0x4BCC60`(Task::Run)→`0x4F1990`→`0x4D16D0`）。"}
+  - {target: 0x4D1734, status: hypothesis, text: "- 構成（リーダブル/リトルエンディアン、seek なしの逐次読取り `0x4D1734..0x4D1912`）:"}
+  - {target: 0x4D1754, status: hypothesis, text: "| ヘッダ | `u32 count`（読取り件数上限） | `0x4D1754` 4B 読取・`0x4D177A` ループ境界 |"}
+  - {target: 0x4D179B, status: hypothesis, text: "| レコード (count 個、**可変長 = 8+28n**) | `u32 formId`（TESObjectSTAT 限定） | `0x4D179B`、`0x4D1800 cmp [form+4],0x1E` |"}
+  - {target: 0x4D17EE, status: hypothesis, text: "|  | `u32 n`（インスタンス数、実測 1..11） | `0x4D17EE`、配列 resize `0x4D1860..0x4D188F` |"}
+  - {target: 0x4D18B9, status: hypothesis, text: "|  | `float3 pos[n]`（ワールド絶対座標） | `0x4D18B9` read 12n → entry+0x14 |"}
+  - {target: 0x4D18E4, status: hypothesis, text: "|  | `float3 rot[n]`（非ゼロは z のみ実測・ラジアン推定） | `0x4D18E4` read 12n → entry+0x04 |"}
+  - {target: 0x4D190C, status: hypothesis, text: "|  | `float scale[n]`（50.2..136.0 実測） | `0x4D190C` read 4n → entry+0x24 |"}
+  - {target: 0xA45B58, status: hypothesis, text: "- 1 ファイル = **1 セル**（`DistantLOD\\<worldspace>_<cellX>_<cellY>.lod`、str 0xA45B58 /"}
+  - {target: 0xA45A98, status: hypothesis, text: "タスク名 0xA45A98）。ブロック(32×32)単位の入れ子は存在しない [確定]。"}
+  - {target: 0x4D177A, status: hypothesis, text: "（エンジン読取範囲外・`0x4D177A` の上限命令で確定）。移植実装は EOF 歩行採用を推奨（§54.8.3）。"}
+  - {target: 004F28B0, status: hypothesis, text: "- ローダ = `FUN_004F28B0`（`Data\\DistantLOD\\%s.cmp` str 0xA483EC・site 0x4F2904）。"}
+  - {target: 0xC8, status: hypothesis, text: "→ NiTMap `mgr+0xC8`（find `0x4D6760`/insert `0x452570`）+ **末尾 u32 = kind マスク** → `mgr+0xDC`"}
+  - {target: 0x4EF2D0, status: hypothesis, text: "（消費者 `0x4EF2D0`: `return (mgr+0xDC & kind) != 0`）。seworld.cmp の末尾値=7（kind 1/2/4 全有効）。"}
+  - {target: 0x4BD4C7, status: hypothesis, text: "- 用途: `DistantLODLoaderTask` ctor の **mode==2 ゲート**（`0x4BD4C7 cmp 2`→`0x4BD4D5 call 0x4F0DA0`、"}
+  - {target: 0xD8, status: hypothesis, text: "不在ならタスク生成中止）。`.cmp` 未ロード（`mgr+0xD8==0`）時は常に許可 [確定]。"}
+  - {target: 0xB09DB0, status: hypothesis, text: "- `DistantLODLoaderTask` の生成条件: `byte [0xB09DB0] != 0`（.data 既定値 **1**、サイト `0x4BD553`/`0x4F19A4`）。"}
+  - {target: 0x4BD58A, status: hypothesis, text: "有効時にのみファイル open（`0x4BD58A [0xB33A04]→vft+4`）と `.lod` パース（`0x4F19BF call 0x4D16D0`）。"}
+  - {target: 0x4F1990, status: hypothesis, text: "無効時 `0x4F1990` は ESM 内 **DistantRefLOD**（record type 0x30/0x31・subrecord NAME/DATA/XLOD/XSLC を"}
+  - {target: 0x4D43F0, status: hypothesis, text: "`0x4D43F0`/`0x4D8440` が列挙）経路へ分岐 — .lod ファイルとは別系統 [確定]。"}
+  - {target: 0x4EF2D0, status: hypothesis, text: "- kind 有効化: `0x4EF2D0`（上記 .cmp マスク）・`0xB09AE8/0xB09AF0`（既定 1、書手 `FUN_005DF160@0x5DFF36`）。"}
+  - {target: 0xA8D308, status: hypothesis, text: "- `iDistantLODGroupWidth:DistantLOD`（str 0xA8D308・INI レコード .data 0xB2C360・既定 8=0xB2C35C）と"}
+  - {target: 0xA3D888, status: hypothesis, text: "`fFadeDistance:DistantLOD`（str 0xA3D888・.data 0xB06AB4）は LOD パーサ群から imm32 参照ゼロ（適用点は別系統 [未確定]）。"}
+  - {target: 0x787, status: hypothesis, text: "- BSA v103 索引実走査: `Oblivion - Meshes.bsa`(flags 0x787) に `distantlod/` **.lod 9,889 + .cmp 55**、"}
+  - {target: 0x703, status: hypothesis, text: "`DLCShiveringIsles - Meshes.bsa`(0x703) に **.lod 921（seworld 920 + tamriel 1）+ .cmp 1**。他 BSA に該当ゼロ。"}
+  - {target: 0xA45B58, status: hypothesis, text: "- エンジン論理パス: `.lod` = `DistantLOD\\%s_%i_%i.lod`（0xA45B58、アーカイブマネージャ経由 open `0x4BD58A`）、"}
+  - {target: 0xA483EC, status: hypothesis, text: "`.cmp` = `Data\\DistantLOD\\%s.cmp`（0xA483EC、`0x431690` 経由 open）。"}
+  - {target: 0x4BD59B, status: hypothesis, text: "open 失敗時にタスク生成を中止するだけでクラッシュ経路なし（`0x4BD59B`）。"}
 
 # RE_EXE_REPORT.md 追記ドラフト（V255 / オブジェクト LOD）
 # 適用対象セクション案: 「54.8 DistantLOD（オブジェクト LOD .lod/.cmp）」として新設

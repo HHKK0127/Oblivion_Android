@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xA1B480, 0xB07CFC, 0x65C620, 0xA1B4B0, 0x00000000, 0x0015, 0x20c, 0x3F000000, 0x3FD, 0x401F20, 0x4FB580, 0x504050
 evidence: 本文参照
 created: 2026-11-05
+split: none
 
 # v293 — V219 残点6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
 

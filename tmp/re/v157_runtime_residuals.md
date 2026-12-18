@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x780, 0x4FAB20, 0x75C, 0x5172d3, 0x517810, 0x60D90F, 0x77C, 0x20C, 0x4FD7C0, 0x4fae3c, 0x5171AD, 0x517295
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V157: opcode 実行時残点束（executor arg8/arg9・Begin ペイロード・%変数バイト列・+0x24 消費者・flagA・R1 arg 再利用・0x50D020 ループ）
 

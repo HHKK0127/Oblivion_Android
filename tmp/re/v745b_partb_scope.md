@@ -7,6 +7,7 @@ targets: 0xFCA, 0xFCB, 0x7fffffff, 0xFD6, 0x1b20, 0x57D7A0, 0xFD8, 0x1b24, 0xFD4
 evidence: 本文参照
 part: b
 created: 2026-12-09
+split: none
 
 # v745 — Part B 棚卸し（wrap/justify の port 実装スコープ）
 

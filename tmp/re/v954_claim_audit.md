@@ -6,6 +6,8 @@ kind: 記録
 targets: tmp/re/v*.md
 evidence: v954_claim_audit.tsv
 created: 2026-12-18
+split: none
+claims: []
 
 # v954 — AJ 主張監査（refuted / unverifiable 詳細）
 
@@ -410,7 +412,7 @@ v269_lod_havok_bundle.md	112	0	0	105	7
 v275_ui_residuals2.md	75	0	0	70	5
 v281_slg_cleanup_bundle.md	57	0	0	52	5
 v283_slg_model_tail_bundle.md	60	0	0	59	1
-v284_v061_headless_relabel.md	9	0	0	9	0
+v284_v61_headless_relabel.md	9	0	0	9	0
 v285_v72_b333c4_residuals.md	65	0	0	65	0
 v286_v75_annotation_residuals.md	22	0	0	22	0
 v287_v76_data_map_residuals.md	83	0	0	83	0
@@ -865,3 +867,10 @@ v096_gap_instances_crosscheck.md	139	0	0	139	0
 - ESM の一部の親 FormID 解決型・実機ログ・decompiled.c 依存の主張は本監査の入力外。
 - 抽出は行単位で、1 行に複数主張が混在する場合は 1 行として扱った（判定も行単位）。
 
+
+
+## 付記（2026-12-18 整備列）: アドレス不成立 5 件の app/ 依存確認
+
+- 対象 5 件のアドレス群（大小無視）: `0x57815a` / `0x578160`（v904/v891）、`0x5283f7` / `0x5283fa`（v928）、`0x655011` / `0x655e9f` / `0x655eb3` / `0x655009` / `0x655e95` / `0x655ea9`（v944）。
+- 確認コマンド: `rg -i -n '57815a|578160|5283f7|5283fa|655011|655e9f|655eb3|655009|655e95|655ea9' app/ rust/` → ヒット 0。`rg -i -l '0x...' app/` → 0 ファイル。
+- 判定: `app/` のコードは当該アドレスに依存していない。実装バグの起票は不要。監査記録のみで閉じる（[確定(命令)]）。

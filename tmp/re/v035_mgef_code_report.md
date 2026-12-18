@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x413A90, 0x413B72, 0x417551, 0x0015, 0x00413ABE, 0x00413AEF, 0x00413B72, 0x40000, 0x413ABE, 0x413AEF, 0x413AFA, 0x413B39
 evidence: 確定
 created: 2026-10-24
+split: none
 
 # V35 — MGEF コード → EXE ハンドラ/ctor 対応表 (Oblivion.exe v1.2.0416 / Oblivion.esm)
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x150, 0x104, 0x154, 0x5C8, 0x168, 0x16C, 0x588, 0x401F00, 0x4A7980, 0xB35574, 0x10C, 0x154B
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V142: §70.10 残 2 件の確定報告（s\*Description の ESM 置換 / FUN_00478780 の型）
 

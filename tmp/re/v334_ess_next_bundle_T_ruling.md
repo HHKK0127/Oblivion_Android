@@ -6,6 +6,29 @@ kind: 裁定
 targets: 0xB333A0, 0x8C0, 0x45E220, 0xB33A98, 0x45DE08, 0x45FB50, 0x461BCC, 0x462290, 0x4622D2, 0x462B20, 0x464B7F, 0x465717
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-08
+split: none
+claims:
+  - {target: 0x74, status: hypothesis, text: "| 2 | `[部分確定]` | writerは `[+0x74]+0xC` のcountを出力し、readerは同値をformIDとして再マップする。count/formID同値の正体は未確定。 |"}
+  - {target: 0x94, status: hypothesis, text: "| 3 | `[未確定]` | `+0x94` の初回更新ゲートは確定だが、save#2で実際に凍結されるか未観測。 |"}
+  - {target: 0xB333A0, status: hypothesis, text: "| 4 | `[部分確定]` | セクションの境界・呼出列・WorldSpace ID Arrayの供給は確定。`[0xB333A0]`の正式な全体身元とGLOB/GMSTの命名は未確定。 |"}
+  - {target: 0xB33A98, status: hypothesis, text: "| 5 | `[未確定]` | `dir[0]` の値と書出位置は確定。`[0xB33A98]+0x8C0`への値の生成元は未確定。 |"}
+  - {target: 0x1C, status: hypothesis, text: "| 10 | `[未確定]` | `Δ=0x1C`のload側直接対応は追加サンプルまたは動的再発行が必要。 |"}
+  - {target: 0x465717, status: hypothesis, text: "- `0x465717 -> call 0x45E220`: `+0x74`配列と`+0x78`配列を出力するindex writer。"}
+  - {target: 0x46571A, status: hypothesis, text: "- `0x46571A -> call 0x45FB50`: `[0xB3BD00] -> 679480 count -> u32書出＋buffer` のwriter候補。"}
+  - {target: 0x45E220, status: hypothesis, text: "- `0x45E220`のfitは`@822,978`からのみ成立し、先頭countは0、次のcountは3,437。"}
+  - {target: 0x4622D2, status: hypothesis, text: "- `[確定]` writer側は`0x4622D2`で`[0xB333A0]+0x74`配列の`+0xC`を出力。v320実測値は5,527でchange record数と一致。"}
+  - {target: 0x462B20, status: hypothesis, text: "- `[確定]` reader側`0x462B20`は同じu32をmod byte3再マップ→GetFormへ流す。"}
+  - {target: 0x464B7F, status: hypothesis, text: "- `[確定]` `0x464B7F`で`[this+0xA4]==0`のときだけ`GetSystemTime`を呼び、`+0x94`へ書く。"}
+  - {target: 0x94, status: hypothesis, text: "- `[未確定]` 2回目保存で`+0x94`が更新されない（frozen）かは、save#2の実測がないため未決。"}
+  - {target: 0xB333A0, status: hypothesis, text: "### item4 — P8/P9のセクションと`[0xB333A0]`"}
+  - {target: 0xB333A0, status: hypothesis, text: "- `[部分確定]` `441000/4410D0`等を含む呼出列は確定しているが、表①/②の正式なGLOB/GMST分類、および`[0xB333A0]`の正式な全体身元は未決。"}
+  - {target: 0x462290, status: hypothesis, text: "- `[確定]` `0x462290`で`[[0xB33A98]+0x8C0]`をdir[0]として書く。実値は822,982で、index開始位置と一致する。"}
+  - {target: 0xFF000800, status: hypothesis, text: "- `[確定]` reader側のクランプ値`0xFF000800`もv328で確認済み。"}
+  - {target: 0x8C0, status: hypothesis, text: "- `[未確定]` `+0x8C0`へ822,982相当を作る上流（45F0F0生成リスト等）の因果は未追跡。"}
+  - {target: 0xFEFFFFFF, status: hypothesis, text: "- `[未確定]` 残り4要素の正式名と、P1で現れる`0xFEFFFFFF` Player特殊枠の意味は未決。"}
+  - {target: 0x461BCC, status: hypothesis, text: "- `[確定]` `0x461BCC`付近に探索失敗時の`[ebx+0x14]=0`経路がある。"}
+  - {target: 0x14, status: hypothesis, text: "- `[確定]` v328_19は`E0`基準で、size readのdst=`E0+0x14`、`0x45DE08`の返却参照（`[esp+0x10]`、return時esp=`E0+4`）も`E0+0x14`となることを独立追跡している。"}
+  - {target: 0x1C, status: hypothesis, text: "### item10 — Δ=0x1Cのload側直接対応"}
 
 # #109 次束T — v328 ESS残件10件の再判定
 

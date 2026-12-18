@@ -6,6 +6,148 @@ kind: 確定
 targets: 0xB0A1A8, 0xFB3, 0x565be0, 0xB38640, 0xfb0, 0xfb1, 0x565c30, 0x585410, 0x5D6270, 0x5D6590, 0x98262d, 0xA6D758
 evidence: 確定(命令), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x408, status: hypothesis, text: "# v678 SkillsMenu（`0x408`）の行定義（R9 / 採番 v678 / 効くチケット: **#224**）"}
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `Oblivion.exe`（`D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。"}
+  - {target: 005d6390, status: hypothesis, text: "- 行は builder `FUN_005d6390`（`0x5D6390`）が生成し、**mode（第 2 引数 → `[obj+0x3C]`）で行集合を丸ごと切り替える**: mode 0 = 技能 21、mode 1 = 属性 8、mode 2 = 固定 3、mode 3 = 星座リスト。"}
+  - {target: 005d6270, status: hypothesis, text: "- 各モードは**同一の行 builder `FUN_005d6270`（`0x5D6270`）を行数回呼ぶ**。行のラベルは引数で渡り、値は `FUN_00565cc0(avIdx)`（AV 名 getter）が返す AV 名（AV 名テーブル `0xB0A1A8`）。"}
+  - {target: 0x5D653A, status: hypothesis, text: "mode 分岐 `0x5D653A jne 0x5d6646`（mode≠0 で `0x5D6646` へ）。mode 保存は `0x5D652E mov [esi+0x40],arg1`（context）/ `0x5D6537 mov [esi+0x3c],eax`（mode）。"}
+  - {target: 0x5D6590, status: hypothesis, text: "| 0（技能） | 21 | `0x5D6590`〜`0x5D65B0`（`0x5D65AD cmp edi,0x15` / `jl`） | `arg1=` AV 名 / `arg2=` AV 添字 | `0xFB3`(user5) ← `[0xB38630]`(sMajorSkills) |"}
+  - {target: 0x5D6693, status: hypothesis, text: "| 1（属性） | 8 | `0x5D6693`〜`0x5D66C7`（`0x5D66C4 cmp ebp,8` / `jl`） | `arg1=` AV 名 / `arg2=` AV 添字 | `0xFB3`(user5) ← `[0xB38638]`(sFavoredAttributes) |"}
+  - {target: 0x5D6746, status: hypothesis, text: "| 2（特化） | 3 | `0x5D6746`/`0x5D6756`/`0x5D6765`（固定 3 回） | `arg1=` `[0xB385D8]/[0xB385E0]/[0xB385E8]` | `0xFB3`(user5) ← `[0xB38640]` |"}
+  - {target: 0x5D67D0, status: hypothesis, text: "| 3（星座） | n（リスト） | `0x5D67D0`〜`0x5D680A`（`[0xB33A98]+0x8C` の BSSimpleList） | `arg1=[node+0x1c]`（0 なら `0xA2F7EC`）/ `arg2=[node+0xc]` | — |"}
+  - {target: 0x5D6585, status: hypothesis, text: "mode 0（技能）の行構築（`0x5D6585`〜`0x5D65DA`）:"}
+  - {target: 005D658D, status: hypothesis, text: "005D658D  xor edi,edi                  ; i = 0"}
+  - {target: 005D6590, status: hypothesis, text: "005D6590  push 0x5d56c0"}
+  - {target: 005D6595, status: hypothesis, text: "005D6595  push edi"}
+  - {target: 005D6596, status: hypothesis, text: "005D6596  push 2                       ; kind = 2（技能）"}
+  - {target: 005D6598, status: hypothesis, text: "005D6598  call 0x565be0                ; eax = AV 添字（0x0C+i）"}
+  - {target: 005D659D, status: hypothesis, text: "005D659D  add esp,8"}
+  - {target: 005D65A0, status: hypothesis, text: "005D65A0  push eax"}
+  - {target: 005D65A1, status: hypothesis, text: "005D65A1  lea ecx,[esp+0x20]           ; リスト（AV 添字を格納）"}
+  - {target: 005D65A5, status: hypothesis, text: "005D65A5  call 0x416650"}
+  - {target: 005D65AA, status: hypothesis, text: "005D65AA  add edi,1"}
+  - {target: 005D65AD, status: hypothesis, text: "005D65AD  cmp edi,0x15                 ; 0x15 = 21"}
+  - {target: 005D65B0, status: hypothesis, text: "005D65B0  jl 0x5d6590"}
+  - {target: 005D65B2, status: hypothesis, text: "005D65B2  lea ebx,[esp+0x18]           ; リスト先頭"}
+  - {target: 005D65B6, status: hypothesis, text: "005D65B6  mov edi,[ebx]                ; edi = AV 添字（0x0C..0x20）"}
+  - {target: 005D65B8, status: hypothesis, text: "005D65B8  push edi"}
+  - {target: 005D65B9, status: hypothesis, text: "005D65B9  push edi"}
+  - {target: 005D65BA, status: hypothesis, text: "005D65BA  call 0x565cc0                ; eax = AV 名（edi の名前）"}
+  - {target: 005D65BF, status: hypothesis, text: "005D65BF  add esp,4"}
+  - {target: 005D65C2, status: hypothesis, text: "005D65C2  push eax                     ; arg1 = AV 名"}
+  - {target: 005D65C3, status: hypothesis, text: "005D65C3  mov ecx,esi"}
+  - {target: 005D65C5, status: hypothesis, text: "005D65C5  call 0x5d6270                ; arg2 = edi = AV 添字"}
+  - {target: 0x5D6693, status: hypothesis, text: "mode 1（属性）の行構築（`0x5D6693`〜`0x5D66C7`）:"}
+  - {target: 005D6693, status: hypothesis, text: "005D6693  xor ebx,ebx"}
+  - {target: 005D6695, status: hypothesis, text: "005D6695  xor ebp,ebp                  ; i = 0"}
+  - {target: 005D6697, status: hypothesis, text: "005D6697  push ebp"}
+  - {target: 005D6698, status: hypothesis, text: "005D6698  push 0                       ; kind = 0（属性）"}
+  - {target: 005D669A, status: hypothesis, text: "005D669A  call 0x565be0                ; eax = AV 添字（= i、0..7）"}
+  - {target: 005D669F, status: hypothesis, text: "005D669F  mov edi,eax"}
+  - {target: 005D66A1, status: hypothesis, text: "005D66A1  add esp,8"}
+  - {target: 005D66A4, status: hypothesis, text: "005D66A4  push edi"}
+  - {target: 005D66A5, status: hypothesis, text: "005D66A5  push edi"}
+  - {target: 005D66A6, status: hypothesis, text: "005D66A6  call 0x565cc0                ; eax = AV 名"}
+  - {target: 005D66AB, status: hypothesis, text: "005D66AB  add esp,4"}
+  - {target: 005D66AE, status: hypothesis, text: "005D66AE  push eax                     ; arg1 = AV 名"}
+  - {target: 005D66AF, status: hypothesis, text: "005D66AF  mov ecx,esi"}
+  - {target: 005D66B1, status: hypothesis, text: "005D66B1  call 0x5d6270                ; arg2 = edi = AV 添字"}
+  - {target: 005D66C1, status: hypothesis, text: "005D66C1  add ebp,1"}
+  - {target: 005D66C4, status: hypothesis, text: "005D66C4  cmp ebp,8"}
+  - {target: 005D66C7, status: hypothesis, text: "005D66C7  jl 0x5d6697"}
+  - {target: 0x565BE0, status: hypothesis, text: "`0x565BE0 mov eax,[esp+4]; cmp eax,6; ja 0x565c2c; jmp [eax*4+0x565c30]`。jump table `0x565C30` の実読値:"}
+  - {target: 0x565BF0, status: hypothesis, text: "| 0 | `0x565BF0` | `movsx eax,byte[esp+8]` | `index + 0x00` | 0x00–0x07（8 属性） |"}
+  - {target: 0x565BF6, status: hypothesis, text: "| 1 | `0x565BF6` | `add eax,8` | `index + 0x08` | Health/Magicka/Fatigue/Encumbrance |"}
+  - {target: 0x565BFF, status: hypothesis, text: "| **2** | `0x565BFF` | `add eax,0x0c` | `index + 0x0C` | **0x0C–0x20（21 技能）** |"}
+  - {target: 0x565C08, status: hypothesis, text: "| 3 | `0x565C08` | `add eax,0x21` | `index + 0x21` | 特殊値 |"}
+  - {target: 0x565C11, status: hypothesis, text: "| 4 | `0x565C11` | `add eax,0x25` | `index + 0x25` | 特殊値 |"}
+  - {target: 0x565C1A, status: hypothesis, text: "| 5 | `0x565C1A` | `add eax,0x28` | `index + 0x28` | 特殊値 |"}
+  - {target: 0x565C23, status: hypothesis, text: "| 6 | `0x565C23` | `add eax,0x2a` | `index + 0x2A` | 特殊値 |"}
+  - {target: 0x565C2C, status: hypothesis, text: "| >6 | `0x565C2C` | `xor eax,eax` | 0 | 範囲外 |"}
+  - {target: 0x00, status: hypothesis, text: "→ **属性 = AV `0x00`..`0x07`**、**技能 = AV `0x0C`..`0x20`**（`0x20-0x0C+1 = 21`、python 検算 §8）。v661 §4 の jump table offset `{0x00,0x08,0x0C,0x21,0x25,0x28,0x2A}` と一致。"}
+  - {target: 00565CC0, status: hypothesis, text: "00565CC0  mov eax,[esp+4]"}
+  - {target: 00565CC4, status: hypothesis, text: "00565CC4  cmp eax,0x27"}
+  - {target: 00565CC7, status: hypothesis, text: "00565CC7  ja 0x565cd7"}
+  - {target: 00565CC9, status: hypothesis, text: "00565CC9  mov eax,[eax*4+0xb12758]     ; AV info ポインタ配列（statID 0..0x27）"}
+  - {target: 00565CD0, status: hypothesis, text: "00565CD0  test eax,eax / je"}
+  - {target: 00565CD4, status: hypothesis, text: "00565CD4  mov eax,[eax]                ; *(AVinfo) = 名前 char*"}
+  - {target: 00565CD6, status: hypothesis, text: "00565CD6  ret"}
+  - {target: 00565CD7, status: hypothesis, text: "00565CD7  cmp eax,0x48 / jge / mov eax,[eax*4+0xb12868]   ; statID 0x28..0x47"}
+  - {target: 0xB12758, status: hypothesis, text: "- `0xB12758` / `0xB12868` は実読で `0xB3A034..` を指す `.data` スロット列（BSS 相当、実行時充填）→ **名前ポインタは静的には読めない**。名前実体は AV 名テーブル `0xB0A1A8`（下記 §5）を使う。"}
+  - {target: 0x5D62AD, status: hypothesis, text: "| `0x5D62AD push 0xfd0` + `0x5D62D8 push 0xfaa` | `0xFAA` | `listindex` | `menu.child_count − 1`（= 行 index） |"}
+  - {target: 0x5D62EA, status: hypothesis, text: "| `0x5D62EA push 0xfae` | `0xFAE` | `user0` | 行 index（同上） |"}
+  - {target: 0x5D6338, status: hypothesis, text: "| `0x5D6338 push ebx` + `0x5D6339 push 0xfaf` | `0xFAF` | `user1` | **ラベル名（原文字列）** |"}
+  - {target: 0x5D6328, status: hypothesis, text: "| `0x5D6328 lea ecx,[esi+8]` + `0x5D6333 call 0x4028d0` | tile+8 | （tile 名） | ラベル名を**空白→`_` 変換**（`0x5D6307 cmp cl,0x20` / `0x5D630E mov byte,0x5f`） |"}
+  - {target: 0x5D6352, status: hypothesis, text: "| `0x5D6352 push 0xfb0` | `0xFB0` | `user2` | **AV 添字**（arg2） |"}
+  - {target: 0x5D6362, status: hypothesis, text: "| `0x5D6362 push 0xfb1` | `0xFB1` | `user3` | `1.0`（selected） |"}
+  - {target: 0xA2F928, status: hypothesis, text: "- 定数: `0xA2F928` = double `1.0`（`fsub qword` で child_count−1）、`0xA379B4` = float `2.0`、`0xA46C30` = float `3.0`。"}
+  - {target: 0xFB1, status: hypothesis, text: "- **メニュー側 trait**（builder、ecx=menu）: `0xFB1`(user3)=mode（0.0/1.0/2.0/3.0 → XML `<user3>` の \"mode of menu\" と一致）、`0xFB2`(user4)=`1.0`、`0xFB3`(user5)=見出し GMST、`0xFB6`(user8)=`2.0`/`1.0`（from class）。"}
+  - {target: 0xFAF, status: hypothesis, text: "- **v661 §5 の trait↔userN 割当は誤り**: v661 は `0xFAF`=user3 / `0xFB0`=user4 / `0xFB1`=user5 としたが、正しい対応は `[report §3.2]` = `0xFAE..0xFC7` が `user0..user25`、すなわち `0xFAF`=**user1**、`0xFB0`=**user2**、`0xFB1`=**user3**。また `0xFAA` は userN ではなく **listindex**。XML の `skills_template_name` は `parent().user1`、`skills_selected` は `parent().user3`、テンプレート注記は `user0`=list position index / `user2`=ActorValue `[XML]` を満たすのはこの割当のみ（知り方: 命令の `push imm` と §3.2 の trait 名→ID 表の突合）。"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "ラベル名は AV 名テーブル `0xB0A1A8`（`[report §46.1]`、`§3.2`）を probe2 で実読した値。AV 添字 = 行 builder の `user2`（`0xFB0`）。"}
+  - {target: 0x5D6590, status: hypothesis, text: "**mode 0 = 技能（21 行、`0x5D6590` ループ）**"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "| 行 index | 種類 | ラベル id（AV） | ラベル名（`0xB0A1A8[AV]`） |"}
+  - {target: 0x0C, status: hypothesis, text: "| 0 | 技能 | 0x0C | Armorer |"}
+  - {target: 0x0D, status: hypothesis, text: "| 1 | 技能 | 0x0D | Athletics |"}
+  - {target: 0x0E, status: hypothesis, text: "| 2 | 技能 | 0x0E | Blade |"}
+  - {target: 0x0F, status: hypothesis, text: "| 3 | 技能 | 0x0F | Block |"}
+  - {target: 0x10, status: hypothesis, text: "| 4 | 技能 | 0x10 | Blunt |"}
+  - {target: 0x11, status: hypothesis, text: "| 5 | 技能 | 0x11 | HandToHand |"}
+  - {target: 0x12, status: hypothesis, text: "| 6 | 技能 | 0x12 | HeavyArmor |"}
+  - {target: 0x13, status: hypothesis, text: "| 7 | 技能 | 0x13 | Alchemy |"}
+  - {target: 0x14, status: hypothesis, text: "| 8 | 技能 | 0x14 | Alteration |"}
+  - {target: 0x15, status: hypothesis, text: "| 9 | 技能 | 0x15 | Conjuration |"}
+  - {target: 0x16, status: hypothesis, text: "| 10 | 技能 | 0x16 | Destruction |"}
+  - {target: 0x17, status: hypothesis, text: "| 11 | 技能 | 0x17 | Illusion |"}
+  - {target: 0x18, status: hypothesis, text: "| 12 | 技能 | 0x18 | Mysticism |"}
+  - {target: 0x19, status: hypothesis, text: "| 13 | 技能 | 0x19 | Restoration |"}
+  - {target: 0x1A, status: hypothesis, text: "| 14 | 技能 | 0x1A | Acrobatics |"}
+  - {target: 0x1B, status: hypothesis, text: "| 15 | 技能 | 0x1B | LightArmor |"}
+  - {target: 0x1C, status: hypothesis, text: "| 16 | 技能 | 0x1C | Marksman |"}
+  - {target: 0x1D, status: hypothesis, text: "| 17 | 技能 | 0x1D | Mercantile |"}
+  - {target: 0x1E, status: hypothesis, text: "| 18 | 技能 | 0x1E | Security |"}
+  - {target: 0x1F, status: hypothesis, text: "| 19 | 技能 | 0x1F | Sneak |"}
+  - {target: 0x20, status: hypothesis, text: "| 20 | 技能 | 0x20 | Speechcraft |"}
+  - {target: 0x5D6697, status: hypothesis, text: "**mode 1 = 属性（8 行、`0x5D6697` ループ）**"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "| 行 index | 種類 | ラベル id（AV） | ラベル名（`0xB0A1A8[AV]`） |"}
+  - {target: 0x00, status: hypothesis, text: "| 0 | 属性 | 0x00 | Strength |"}
+  - {target: 0x01, status: hypothesis, text: "| 1 | 属性 | 0x01 | Intelligence |"}
+  - {target: 0x02, status: hypothesis, text: "| 2 | 属性 | 0x02 | Willpower |"}
+  - {target: 0x03, status: hypothesis, text: "| 3 | 属性 | 0x03 | Agility |"}
+  - {target: 0x04, status: hypothesis, text: "| 4 | 属性 | 0x04 | Speed |"}
+  - {target: 0x05, status: hypothesis, text: "| 5 | 属性 | 0x05 | Endurance |"}
+  - {target: 0x06, status: hypothesis, text: "| 6 | 属性 | 0x06 | Personality |"}
+  - {target: 0x07, status: hypothesis, text: "| 7 | 属性 | 0x07 | Luck |"}
+  - {target: 0x565BE0, status: hypothesis, text: "- 順序は `0x565BE0(kind,i)` の昇順（技能 = `0x0C+i`、属性 = `i`）。知り方: ループ命令（`edi<0x15` / `ebp<8`）と jump table 実読。"}
+  - {target: 0xC, status: hypothesis, text: "- **注意（port との差）**: エンジン名は空白なし（`HandToHand` / `HeavyArmor` / `LightArmor`）。port `ui_character_creation.h` の `SKILL_NAMES` は表示用に `Hand-to-Hand` / `Heavy Armor` / `Light Armor` と空白入り。AV 添字順（0xC 起点）は一致。"}
+  - {target: 0xFB3, status: hypothesis, text: "- SkillsMenu の見出しは**リスト行ではなくメニュー trait `user5`（`0xFB3`）**に入る。`[XML]` では `skills_information_text` が `SkillsMenu.user5` を表示する。"}
+  - {target: 0x5D655E, status: hypothesis, text: "- builder が mode ごとに設定する文字列（`0x5D655E` / `0x5D666C` / `0x5D6730` の `push 0xfb3; call 0x58ced0`）:"}
+  - {target: 0xB38630, status: hypothesis, text: "| 0（技能） | `0xB38630`（= `sMajorSkills` 登録スロット） | `[未確定]`（実行時充填、§未確定 U-3） |"}
+  - {target: 0xB38638, status: hypothesis, text: "| 1（属性） | `0xB38638`（= `sFavoredAttributes`） | `[未確定]` |"}
+  - {target: 0xB38640, status: hypothesis, text: "| 2（特化） | `0xB38640` | `[未確定]` |"}
+  - {target: 0x3C, status: hypothesis, text: "- **属性と技能の区切り = mode の切替**（`[obj+0x3C]`）。1 ページ内に属性行と技能行は**混在しない**（mode は排他）。リスト内に区切り行・見出し行は持たない（テンプレートは 1 種のみ）。"}
+  - {target: 0x44, status: hypothesis, text: "- `[obj+0x44]` は mode 0 で `7`（`0x5D656A mov [esi+0x44],7`）、mode 1 で `2`（`0x5D6678 mov [esi+0x44],2`）= 選択必須数（major skills 7 / favored attributes 2）。区切りではなくカウント。"}
+  - {target: 005976b0, status: hypothesis, text: "- **ページ = ClassMenu ウィザードの step**（呼出側が mode を切替）。`[capstone]`/`[v661 §6]`: step 1→mode 2、step 2→mode 1、step 3→mode 0（`FUN_005976b0` `0x5976B0`）。SkillsMenu 自身にタブは無い。"}
+  - {target: 0x5D6295, status: hypothesis, text: "- 行 builder は `0x5D6295 push 0xA6D758; call 0x585410`。`0xA6D758` の文字列は実読で **`chargen_skill_template`**。"}
+  - {target: 0x585410, status: hypothesis, text: "- `0x585410` は `[ecx+8]` のテンプレート列を `strcmp`（`0x98262d`）で正引き + 実体化する関数（`0x585462 call 0x98262d` / `0x585490 push 0x14; call 0x401f00` で確保）。"}
+  - {target: 0x3C, status: hypothesis, text: "| 技能行のページ | mode 0（`[obj+0x3C]==0`）。**21 行**。ループ `0x5D6590`〜（`edi<0x15`） | `[capstone]` |"}
+  - {target: 0x3C, status: hypothesis, text: "| 属性行のページ | mode 1（`[obj+0x3C]==1`）。**8 行**。ループ `0x5D6697`〜（`ebp<8`） | `[capstone]` |"}
+  - {target: 0x0C, status: hypothesis, text: "| 行 index → ラベル id | 技能 `i → AV 0x0C+i`、属性 `i → AV i`（`FUN_00565be0` jump table `0x565C30`） | `[capstone]` |"}
+  - {target: 00565cc0, status: hypothesis, text: "| ラベル名 | `FUN_00565cc0(AV)` が返す AV 名。実体は `0xB0A1A8[AV]`（`§46.1`） | `[capstone/report]` |"}
+  - {target: 0xFAA, status: hypothesis, text: "| 行 trait | `user0`=行 index、`user1`=ラベル名、`user2`=AV 添字、`user3`=selected（1.0）、`0xFAA listindex`=行 index | `[capstone/report §3.2]` |"}
+  - {target: 0xFB3, status: hypothesis, text: "| 見出し | メニュー trait `user5`（`0xFB3`）。mode 0 = `sMajorSkills`、mode 1 = `sFavoredAttributes`、mode 2 = `0xB38640` | `[capstone]` |"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "- **N1（Main ページ #217 と重複しない）**: port `race_sex_panel.cpp` の Main ページ行は id 201–208 = `Race`(button 201) / `Face`(202) / `Hair`(203) / `Eyes`(toggle 204) / `Age`(slider 205+206) / `Complexion`(slider 207+208)（`race_sex_panel.cpp:117-139`）。SkillsMenu のラベルは AV 名（`Strength..Luck` / `Armorer..Speechcraft`）で、**集合として重複 0 件**。加えて Main 行のラベルは `race_sex_menu.xml` のリテラル文字列、SkillsMenu のラベルは AV 名テーブル `0xB0A1A8`（コード）で、出所も別。→ Main ページ行集合と SkillsMenu 行集合は別物 `[確定(命令/リポジトリ)]`。"}
+  - {target: 00565be0, status: hypothesis, text: "- **N3（同ページに属性と技能が混在しない）**: mode 0 は 21 回すべて `FUN_00565be0(2,i)`（技能）、mode 1 は 8 回すべて `FUN_00565be0(0,i)`（属性）。行 builder は共通でも、渡る AV 添字の範囲が排他（0x0C–0x20 vs 0x00–0x07）。→ 属性ページに技能行、技能ページに属性行は混ざらない `[確定(命令)]`。"}
+  - {target: 00565be0, status: hypothesis, text: "- **N4（AV 添字の外挿なし）**: `FUN_00565be0` は `cmp eax,6; ja → 0`（戻り 0）、`FUN_00565cc0` は `cmp eax,0x27` / `0x48` の外で 0 を返す。よって mode 0/1 のループ上限（21 / 8）を超える呼びは発生せず、範囲外 AV 添字でラベルが別名に化ける経路は無い `[確定(命令)]`。"}
+  - {target: 0xA6D758, status: hypothesis, text: "- **U-1（最重要・#224 の前提リスク）**: EXE は `chargen_skill_template`（`0xA6D758`）を引くが、出荷 `skills_menu.xml`（md5 `20339e75b1994a0c94ed08d217d65df5`）は `skills_template` しか定義しない。`0x585410` は名前の完全一致（`strcmp 0x98262d`）で探すため、**この EXE + この XML の組合せでは行 tile が実体化されず、属性/技能行が生成されない可能性が高い**（`0x5D62A4 je 0x5d6372` で 0 を返す）。実行時に別名登録があるか、EXE ビルドと XML の版差かは静的には判定できない。実機での SkillsMenu 表示確認、または別版 `Oblivion - Misc.bsa` の照合が必要。`[未確定]`"}
+  - {target: 0xB385D8, status: hypothesis, text: "- **U-2**: mode 2 の 3 行ラベル `[0xB385D8]`/`[0xB385E0]`/`[0xB385E8]` の実値（`.data` 実行時充填。静的読出は非ポインタ値）。`[未確定]`"}
+  - {target: 0xB38630, status: hypothesis, text: "- **U-3**: 見出し `user5` の文字列実値（`sMajorSkills` `0xB38630` / `sFavoredAttributes` `0xB38638` / `0xB38640`）。静的読出は非ポインタ値。`[未確定]`"}
+  - {target: 0x1c, status: hypothesis, text: "- **U-4**: mode 3（星座）の行引数 `[node+0x1c]` / `[node+0xc]` の型と、`0xA2F7EC` の既定文字列。星座リスト `[0xB33A98]+0x8C` は BSS。`[未確定]`"}
+  - {target: 0x416650, status: hypothesis, text: "- **U-5**: `0x416650`（AV 添字リストへの挿入）と `0x565be0` 第 3 引数 `0x5d56c0`（コールバック様）の正確な型。行順序は「挿入順 = AV 昇順」で一致するが、リストがソート挿入かは未確認。`[未確定]`"}
+  - {target: 0x0C, status: hypothesis, text: "skills AV 0x0C..0x20 count = 21 ; attrs AV 0x00..0x07 count = 8"}
+  - {target: 005d6390, status: hypothesis, text: "- 関数: builder `FUN_005d6390`（`0x5D6390`、mode 分岐 `0x5D653A`）、行 builder `FUN_005d6270`（`0x5D6270`）、AV 変換 `FUN_00565be0`（`0x565BE0`）+ jump table `0x565C30`、AV 名 getter `FUN_00565cc0`（`0x565CC0`）、テンプレート正引き `0x585410`（`strcmp 0x98262d`）、リスト挿入 `0x416650`、文字列設定 `0x4028d0`。"}
+  - {target: 0xA6D758, status: hypothesis, text: "- データ/定数: `0xA6D758`（`chargen_skill_template`）、`0xA2F928`（double 1.0）、`0xA379B4`（float 2.0）、`0xA46C30`（float 3.0）、`0xB0A1A8`（AV 名テーブル 73 件）、`0xB12758`/`0xB12868`（AV info ポインタ配列 BSS）、`0xB385D8`/`0xB385E0`/`0xB385E8`/`0xB38630`/`0xB38638`/`0xB38640`（見出し GMST スロット）、`0xB333C4`（player）、`0xB33A98`（データハンドラルート、+0x8C = 星座リスト）。"}
 
 # v678 SkillsMenu（`0x408`）の行定義（R9 / 採番 v678 / 効くチケット: **#224**）
 

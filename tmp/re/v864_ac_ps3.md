@@ -6,6 +6,28 @@ kind: 裁定
 targets: 0x707, 0x703, 0x00011114, 0x73b, 0x73f, 0x713, 0x2e8, 0x787, 0xff09764d
 evidence: 確定(データ)
 created: 2026-12-11
+split: none
+claims:
+  - {target: 0x2e8, status: hypothesis, text: "- 279,290,445 B。先頭 `TES4`、TES4 レコードヘッダは **20B**（`20 + 0x2e8` の位置に `GRUP`）。`HEDR` は LE（float 1.0 = `00 00 80 3f`）で、**big-endian ではない**。"}
+  - {target: 0x00011114, status: hypothesis, text: "- `HEDR`: version 1.0 / numRecords 1,260,530 / nextObjectID `0x00011114`。"}
+  - {target: 0x83, status: hypothesis, text: "- 日本語文字列は CP932（`0x83xx` カナ）で入っている（`0x83 0x30` 等、ESM 全体で 248,307 対）。"}
+  - {target: 0x00011114, status: hypothesis, text: "| HEDR nextObjectID | `0x00011114` | `0xff09764d` |"}
+  - {target: 0x707, status: hypothesis, text: "| OBLIVION - MESHES.BSA | 103 | 0x707 | 534 | 20256 |"}
+  - {target: 0x73f, status: hypothesis, text: "| OBLIVION - MISC.BSA | 103 | 0x73f | 10 | 109 |"}
+  - {target: 0x73b, status: hypothesis, text: "| OBLIVION - SOUNDS.BSA | 103 | 0x73b | 385 | 1572 |"}
+  - {target: 0x707, status: hypothesis, text: "| OBLIVION - STGFILES.BSA | 103 | 0x707 | 1 | 342 |"}
+  - {target: 0x707, status: hypothesis, text: "| OBLIVION - TEXTURES - COMPRESSED.BSA | 103 | 0x707 | 1102 | 18254 |"}
+  - {target: 0x703, status: hypothesis, text: "| OBLIVION - VOICES DIALOGUE.BSA | 103 | 0x703 | 12 | 45700 |"}
+  - {target: 0x703, status: hypothesis, text: "| OBLIVION - VOICES NONDIALOGUE.BSA | 103 | 0x703 | 12 | 43939 |"}
+  - {target: 0x707, status: hypothesis, text: "| SI - MESHES.BSA | 103 | 0x707 | 138 | 3014 |"}
+  - {target: 0x713, status: hypothesis, text: "| SI - SOUNDS.BSA | 103 | 0x713 | 116 | 496 |"}
+  - {target: 0x707, status: hypothesis, text: "| SI - TEXTURES - COMPRESSED.BSA | 103 | 0x707 | 185 | 2900 |"}
+  - {target: 0x703, status: hypothesis, text: "| SI - VOICES.BSA | 103 | 0x703 | 14 | 19088 |"}
+  - {target: 0x703, status: hypothesis, text: "- `Oblivion - Misc.bsa` = v103 flags `0x703` folders 10 files 115（PS3 は `0x73f` files 109）"}
+  - {target: 0x713, status: hypothesis, text: "- `Oblivion - Sounds.bsa` = v103 flags `0x713` folders 376 files 1533（PS3 は `0x73b` folders 385 files 1572）"}
+  - {target: 0x787, status: hypothesis, text: "- `Oblivion - Meshes.bsa` = v103 flags `0x787` folders 524 files 20182（PS3 は `0x707` folders 534 files 20256）"}
+  - {target: 0x00011114, status: hypothesis, text: "- B-4-2 ESM: **LE**（`HEDR` の float 1.0 = `00 00 80 3f`）。親の「big-endian の可能性」は**否定**。版差は numRecords +8,435、nextObjectID が `0x00011114`、グループ外 GMST 942 件。[確定(データ)]"}
+  - {target: 0x73f, status: hypothesis, text: "- B-4-3 BSA: **v103・LE**。flags は PC と差があり、PS3 の MISC/SOUNDS は `0x73f`/`0x73b`（0x04 圧縮＋名前保持ビット）、PC は `0x703`。PS3 のみ `STGFILES.BSA`。[確定(データ)]"}
 
 # v864_ac_ps3 — BLJS10034（OBLIVION GOTY 日本版）の復号ダンプ取得と版・鍵の裁定
 

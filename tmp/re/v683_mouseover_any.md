@@ -6,6 +6,70 @@ kind: 裁定
 targets: 0x58C4DD, 0x7d2, 0x7d8, 0xFDD, 0x581390, 0x58CEB0, 0x7d1, 0x58C50B, 0x58c998, 0x7d3, 0x7d9, 0x7dd
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 原作 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（image base `0x400000`）。"}
+  - {target: 0x7d8, status: hypothesis, text: "- `gt`(0x7d8) の handler **`0x58C4DD`** は「acc > operand なら 2.0、そうでなければ 1.0」を返す（既定 2、条件不成立のときだけ 1）。`[確定(命令)]`＋`[python]` 検算。"}
+  - {target: 0xFDD, status: hypothesis, text: "- **行/ペインの選択状態は式に入らない**。`mouseover`(0xFDD) は 33 箇所すべてで「定数 0.0/1.0 の書き込み」であり、代表 updater `FUN_005821F0` は前フレームの hover tile に 0、今回 hover した tile に 1 を書く（カーソル hit-test `0x581390` 起点）。`[部分確定]`"}
+  - {target: 0x58CEB0, status: hypothesis, text: "- **評価タイミング**: 値の書き込みは `SetFloat`(`0x58CEB0`) → `FUN_0058CA00`（変化検出）→ 評価器 `FUN_0058BEE0`（`0x58CA40`）。`mouseover` は menu update が **毎フレーム書き直す**ので、`_mouseover_any` は hover の変化に追従して更新される。**マウスボタンの押下イベントには結び付かない**。`[部分確定]`"}
+  - {target: 0058A1C0, status: hypothesis, text: "- op 名→id の同定 `[確定(命令)]`（registry `FUN_0058A1C0` 系、`v676_7_out.txt`）: `copy`=`0x7d1`、`add`=`0x7d2`、`sub`=`0x7d3`、`gt`=`0x7d8`。`and`=`0x7df`、`gte`=`0x7d9`、`min`=`0x7dd`、`not`=`0x7ea`、`onlyif`=`0x7e5`、`onlyifnot`=`0x7e6`、`rand`=`0x7d6`。"}
+  - {target: 0x7d1, status: hypothesis, text: "- 5 定義の投げる op id 集合は **{0x7d1, 0x7d2, 0x7d3, 0x7d8}** のみ。`and`/`or`/`not`/`onlyif`/`min` は出現 0。→ **「AND/OR の連鎖」は存在しない**。式は「加算で束ね、1 回の `gt 0` で真偽化」だけ。`[確定(XML)]`"}
+  - {target: 0xfdd, status: hypothesis, text: "- `v683_1_out.txt`: `mouseover count=1` / `_mouseover count=0` / `_mouseover_any count=0` / `_scrollable_range count=0` / `_value_scrolled_to count=0`。EXE に残るのは registry が登録する `mouseover` のみ（`push 0xfdd; push 0xA6A448`＝文字列 `\"mouseover\"`、site `0x58ABB5`）。`[確定(命令)]`"}
+  - {target: 0058BEE0, status: hypothesis, text: "- 式評価器 `FUN_0058BEE0`（head `0x58BEE0`）の内側に演算子 dispatcher `0x58C411` がある。dispatcher 生バイト（`v683_2_out.txt`）:"}
+  - {target: 0058c411, status: hypothesis, text: "0058c411  8d812ef8ffff     lea  eax,[ecx-0x7d2]"}
+  - {target: 0058c417, status: hypothesis, text: "0058c417  83f819           cmp  eax,0x19"}
+  - {target: 0058c41a, status: hypothesis, text: "0058c41a  0f87f3030000     ja   0x58c813"}
+  - {target: 0058c420, status: hypothesis, text: "0058c420  ff248598c95800   jmp  dword ptr [eax*4+0x58c998]"}
+  - {target: 0x58C998, status: hypothesis, text: "- ジャンプテーブル **`0x58C998`（26 entries、idx = op_id − 0x7d2）** `[確定(命令)]`:"}
+  - {target: 0x7d2, status: hypothesis, text: "| 0 | 0x7d2 add | `0x58C427` | 13 | 0x7df and | `0x58C613` |"}
+  - {target: 0x7d3, status: hypothesis, text: "| 1 | 0x7d3 sub | `0x58C438` | 14 | 0x7e0 | `0x58C651` |"}
+  - {target: 0x7d4, status: hypothesis, text: "| 2 | 0x7d4 mul | `0x58C449` | 15 | 0x7e1 | `0x58C68F` |"}
+  - {target: 0x7d5, status: hypothesis, text: "| 3 | 0x7d5 | `0x58C45A` | 16 | 0x7e2 | `0x58C6BD` |"}
+  - {target: 0x7d6, status: hypothesis, text: "| 4 | 0x7d6 rand | `0x58C478` | 17 | 0x7e3 | `0x58C720` |"}
+  - {target: 0x7d7, status: hypothesis, text: "| 5 | 0x7d7 | `0x58C813` | 18 | 0x7e4 | `0x58C76A` |"}
+  - {target: 0x7d8, status: hypothesis, text: "| 6 | **0x7d8 gt** | **`0x58C4DD`** | 19 | 0x7e5 onlyif | `0x58C798` |"}
+  - {target: 0x7d9, status: hypothesis, text: "| 7 | 0x7d9 gte | `0x58C50B` | 20 | 0x7e6 onlyifnot | `0x58C7B6` |"}
+  - {target: 0x7da, status: hypothesis, text: "| 8 | 0x7da | `0x58C539` | 21 | 0x7e7 | `0x58C7D5` |"}
+  - {target: 0x7db, status: hypothesis, text: "| 9 | 0x7db | `0x58C567` | 22 | 0x7e8 | `0x58C7F4` |"}
+  - {target: 0x7dc, status: hypothesis, text: "| 10 | 0x7dc | `0x58C595` | 23 | 0x7e9 | `0x58C745` |"}
+  - {target: 0x7dd, status: hypothesis, text: "| 11 | 0x7dd min | `0x58C5C3` | 24 | 0x7ea not | `0x58C4B5` |"}
+  - {target: 0x7de, status: hypothesis, text: "| 12 | 0x7de | `0x58C5EB` | 25 | 0x7eb | `0x58C827` |"}
+  - {target: 0x7d1, status: hypothesis, text: "- → `_mouseover_any` の 4 op はすべて idx6 以下（`copy`=`0x7d1` は dispatcher のレンジ外＝別経路）。**`and`(idx13)/`or` 相当は式に含まれない**。`[確定(命令)]`"}
+  - {target: 0x58C4DD, status: hypothesis, text: "### 3. `0x58C4DD`（`gt` handler）の全命令と演算"}
+  - {target: 0x58C4DD, status: hypothesis, text: "`v683_2_out.txt`（`0x58C4DD..0x58C540`）:"}
+  - {target: 0058c4dd, status: hypothesis, text: "0058c4dd  ddd9                 fstp  st(1)"}
+  - {target: 0058c4df, status: hypothesis, text: "0058c4df  c744241402000000     mov   dword ptr [esp+0x14],2     ; 既定 = 2"}
+  - {target: 0058c4e7, status: hypothesis, text: "0058c4e7  ddd8                 fstp  st(0)"}
+  - {target: 0058c4e9, status: hypothesis, text: "0058c4e9  d903                 fld   dword ptr [ebx]            ; st0 = acc"}
+  - {target: 0058c4eb, status: hypothesis, text: "0058c4eb  d944241c             fld   dword ptr [esp+0x1c]       ; st0 = operand, st1 = acc"}
+  - {target: 0058c4ef, status: hypothesis, text: "0058c4ef  ded9                 fcompp"}
+  - {target: 0058c4f1, status: hypothesis, text: "0058c4f1  dfe0                 fnstsw ax"}
+  - {target: 0058c4f3, status: hypothesis, text: "0058c4f3  f6c405               test  ah,5                         ; C0|C2"}
+  - {target: 0058c4f6, status: hypothesis, text: "0058c4f6  7b08                 jnp   0x58c500                   ; PF=0 -> 2 のまま"}
+  - {target: 0058c4f8, status: hypothesis, text: "0058c4f8  c744241401000000     mov   dword ptr [esp+0x14],1     ; 不成立 -> 1"}
+  - {target: 0058c500, status: hypothesis, text: "0058c500  db442414             fild  dword ptr [esp+0x14]"}
+  - {target: 0058c504, status: hypothesis, text: "0058c504  d91b                 fstp  dword ptr [ebx]            ; acc = 結果"}
+  - {target: 0x7d8, status: hypothesis, text: "- `gt`（`0x7d8`）の handler は **`acc > operand` のとき 2.0、それ以外は 1.0** を返す。`fcompp` は st0=operand, st1=acc を比較するので「st0 < st1（= operand < acc = acc > operand）」が `test ah,5`→`jnp` を成立させ、既定 2 を保つ。`[確定(命令)]`"}
+  - {target: 0x7d9, status: hypothesis, text: "- 同じ handler 族で `gte`(`0x7d9`, idx7 → `0x58C50B`) は `test ah,0x41`（C0|C3）を使い、等号で 2 を返す（`acc >= operand`）。**マスクを 0x5 と 0x41 で読み分ける必要がある**ことの対照（§陰性対照 NC-D）。`[確定(命令)]`"}
+  - {target: 0x58C438, status: hypothesis, text: "- `gt` の結果（2/1）に `_mouseover_any` の `<sub> 1 </sub>`（handler `0x58C438`: `acc = acc − operand`）を掛けると **{2,1}→{1,0}**。`[確定(命令)]`＋`[python]`:"}
+  - {target: 0xFDD, status: hypothesis, text: "- `mouseover`(0xFDD) の書き込みは 33 箇所（`v683_3_out.txt`）。すべて「定数 0.0 / 1.0 の書き込み」で、head は menu update 系（`FUN_005821F0`, `FUN_0059ED30`, `FUN_0057F9F0`, `FUN_005AB980` …）。`[確定(命令)]`"}
+  - {target: 005821F0, status: hypothesis, text: "- 代表 updater `FUN_005821F0`（head `0x5821F0`）の hover 書込（`v683_2_out.txt`）:"}
+  - {target: 0x582434, status: hypothesis, text: "- `0x582434`: `push 0xfdd; call 0x58CEB0`（直前 `d9ee` = `fldz`）→ 旧 hover tile に **0.0**。"}
+  - {target: 0x5826F3, status: hypothesis, text: "- `0x5826F3`: `d9e8` = `fld1` → `0x5826F9 push 0xfdd; call 0x58CEB0` → 新 hover tile に **1.0**。"}
+  - {target: 0x582406, status: hypothesis, text: "- 新 hover tile は `0x582406 call 0x581390`（ecx=menu, arg=0）で取得。`0x581390` はカーソル hit-test（`or word [eax+0x18],1` / `call 0x959bc0`）。呼び出し元は `FUN_00579970` と `FUN_005821F0` の 2 箇所のみ。`[部分確定]`"}
+  - {target: 0x58CEB0, status: hypothesis, text: "- `SetFloat`(`0x58CEB0`) は trait node を引き（`0x58CEB5 call 0x58B220`）、`FUN_0058CA00` を呼ぶ（`0x58CEC8 call 0x58CA00`）。`[確定(命令)]`"}
+  - {target: 0058CA00, status: hypothesis, text: "- `FUN_0058CA00`（`v683_3_out.txt`）は新値と旧値を `fucompp; test ah,0x44; jp` で比較し、**等しければ書込をスキップ**（str trait `0xFDE` のみ例外、`0x58CA17 cmp word [esi+0x18],0xfde`）。変化時のみ値を格納し `0x58CA40 call 0x58BEE0`（評価器）を呼ぶ。`[確定(命令)]`"}
+  - {target: 005821F0, status: hypothesis, text: "- `mouseover` は menu update（`FUN_005821F0` 等）が前フレーム値のクリアと今回値のセットを **毎回**行う（`0x582434`/`0x5826F9`）。値が変われば `FUN_0058CA00` の変化検出を通過して再評価される。`[部分確定]`（menu update が毎フレーム走ることは caller 連鎖 `FUN_005821F0 ← FUN_00579CF0 ← FUN_0045C9C0` まで確認。最外周の frame loop は未到達）"}
+  - {target: 0x7d8, status: hypothesis, text: "| `gt`(0x7d8) handler `0x58C4DD` | `acc > operand` → 2.0、他 → 1.0（既定 2） | capstone＋python 検算 | [確定(命令)] |"}
+  - {target: 0x7dd, status: hypothesis, text: "- **NC-C（別構成の marker alpha が hover であること）** `[確定(XML)]`: `options/audio_menu.xml:64-77` の `audio_master_slider_marker` alpha = `255 × min(me().mouseover + audio_master_slider._mouseover_any, 1)`。合成に `min`（=`0x7dd`）を使うが、**項はすべて hover**（`mouseover` / `_mouseover_any`）。→ `_mouseover_any` の意味はメニュー間で一貫して「カーソルが widget かその子の上」であることの裏取り。"}
+  - {target: 0x58C4DD, status: hypothesis, text: "- **NC-D（`gt` と `gte` のマスク読み分け）** `[確定(命令)]`＋`[python]`: `gt` handler `0x58C4DD` は `test ah,5`（C0|C2、等号で偽）。`gte` handler `0x58C50B`（同じ既定 2）は `test ah,0x41`（C0|C3、等号で真）。→ 単なる「既定 2/不成立 1」ではなく、**マスクが述語を決めている**ことの対照。読み取りが恣意的でない証拠。"}
+  - {target: 0x58C411, status: hypothesis, text: "- **V-683-4**: dispatcher `0x58C411` の `copy`(`0x7d1`) 経路。`0x7d2` 未満はレンジ外（`ja 0x58C813` の前段で `ecx` に別処理）。`copy` handler のアドレス・命令列は本裁定で未列挙。"}
+  - {target: 005821F0, status: hypothesis, text: "| `v683_1.py` | `v683_1_out.txt` | 文字列走査（`_mouseover_any`=0）、dispatcher+handler、`FUN_005821F0` body、caller、`push 0xfdd` 33 sites |"}
+  - {target: 0x58C998, status: hypothesis, text: "| `v683_2.py` | `v683_2_out.txt` | `gt` handler 全命令＋tail、jump table `0x58C998` 26 entries、評価器 head `FUN_0058BEE0`＋callers、`0x5826F3` 付近 |"}
+  - {target: 0x58CEB0, status: hypothesis, text: "| `v683_4.py` | `v683_4_out.txt` | `SetFloat 0x58CEB0`/`SetString 0x58CED0`/getter `0x588BD0`、`FUN_0058E7D0`、評価器 callers、`FUN_0059ED30` head |"}
+  - {target: 0x581390, status: hypothesis, text: "| `v683_6.py` | `v683_6_out.txt` | hover hit-test `0x581390` head、`0x582160` head、`FUN_005821F0` 端、`0x581390` callers |"}
+  - {target: 0x58C411, status: hypothesis, text: "- 主要アドレス: dispatcher `0x58C411`、jump table `0x58C998`、`gt` handler `0x58C4DD`（既定 2 の即値 `0x58C4DF`、不成立 1 の即値 `0x58C4F8`）、`gte` handler `0x58C50B`、`add` `0x58C427`、`sub` `0x58C438`、`mul` `0x58C449`、評価器 `FUN_0058BEE0`、`SetFloat` `0x58CEB0`、`SetValue` `FUN_0058CA00`（再評価 `0x58CA40`）、getter `0x588BD0`、hover updater `FUN_005821F0`、hover hit-test `0x581390`。"}
+  - {target: 0xFDD, status: hypothesis, text: "- データ: `mouseover`=`0xFDD`（文字列 site `0x58ABB5`）、`copy`=`0x7d1`、`add`=`0x7d2`、`sub`=`0x7d3`、`gt`=`0x7d8`、`gte`=`0x7d9`、`min`=`0x7dd`、`and`=`0x7df`。"}
 
 # v683 裁定書 — `_mouseover_any` の全式・書き手・評価時期（#227）
 

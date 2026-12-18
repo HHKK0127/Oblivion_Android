@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x00003AA3, 0x000228F1, 0x00022B05, 0x00022DB0, 0x00066D69, 0x0006BD47, 0x00088935, 0x0008DCCB, 0x00094085, 0x000982EF, 0x000CD31E, 0x982EF
 evidence: 本文参照
 created: 2026-12-14
+split: none
 
 # v903 — `pages=` 基準の分離（IMG を含む冊を旧基準から外す）
 

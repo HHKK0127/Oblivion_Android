@@ -6,6 +6,48 @@ kind: 確定
 targets: 0x000C47EC, 0x00000FD3, 0x40000, 0x6371E, 0x8002, 0xa092, 0x00000FD8, 0x00000FDC, 0x00001731, 0x00002E9A, 0x000034C2, 0x000034D4
 evidence: 確定(命令), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x000C47EC, status: hypothesis, text: "陰性対照: M'aiq `0x000C47EC` の手列挙と集計の一致、サブレコード 0 件の NPC_ の有無。"}
+  - {target: 0x40000, status: hypothesis, text: "- `NPC_` は 2482/2482 件がレコードフラグ bit `0x40000` を持つ圧縮レコード（全値: `0x40000` 2196、`0x40400` 199、`0xc0000` 53、`0xc0400` 34）。先頭 4 B の非圧縮サイズ + zlib で全 2482 件を展開し、宣言サイズと展開長の不一致は 0 件。`ACHR` は 2190/2190 件が非圧縮（フラグ全値: `0x400` 1688、`0xc00` 329、`0x0` 160、`0x800` 12、`0x8400` 1）。サブレコードの切り出しエラー（truncated / trailing / GRUP 不整合）は 0 件。 [部分確定]"}
+  - {target: 0x2, status: hypothesis, text: "- レベル帯は `ACBS` +10 の s16（`app/src/main/cpp/assets/esm_reader.cpp:629-642`）の値で `neg`(<0) / `zero`(0) / `low`(1..9) / `high`(>=10) に区分。`ACBS` flags bit `0x2` を Essential、bit `0x80` を PC Level Offset として扱った（UESP `Oblivion Mod:Mod File Format/NPC` の ACBS flags 表: 0x1 Female / 0x2 Essential / 0x8 Respawn / 0x10 Auto-calc / 0x80 PC Level Offset / 0x200 No Low Level Processing / 0x2000 No Rumors / 0x4000 Summonable / 0x8000 No Persuasion / 0x100000 Can Corpse Check）。bit `0x2` のデータ側裏取り: UrielSeptim `0x2`、Baurus `0xa002`、Martin `0xa092`、Jauffre `0xa092`。 [部分確定]"}
+  - {target: 0x000C47EC, status: hypothesis, text: "- **NPC_ sample 300 件**: 24 層（3 race 区分 × 4 level 帯 × essential 有無）へ母数比例配分（最大剰余法、同点は層 key 昇順）。各層内で FormID 昇順に並べ `idx = floor((i + 0.5) * N / q)` の等間隔抽出。M'aiq `0x000C47EC` は所属層 `(beast, high, essential)`（母数 10、割当 1）の代表として固定選抜。合計 300 件（重複 0）。内訳: beast 25 / human 167 / other 108、level low 123 / high 83 / neg 62 / zero 32、essential 29。母数 1・1・4 の 3 層（`beast neg essential`、`beast zero essential`、`other neg essential`）は割当 0（全数側で補完）。sample の FormID 範囲 `0x00000FD3`〜`0x0018BA88`、サブレコード総数 9459、出現種別 25/25。 [部分確定]"}
+  - {target: 0x00001731, status: hypothesis, text: "- **ACHR sample 300 件**: 全 2190 件を FormID 昇順に並べ、`idx = floor((i + 0.5) * 2190 / 300)`（i=0..299）で系統抽出。FormID 範囲 `0x00001731`〜`0x0018D1F5`、サブレコード総数 881、出現種別 8/11（sample に 0 件の `FULL` / `XPCI` / `XLOD` は全数側で補完）。 [部分確定]"}
+  - {target: 0x0000A109, status: hypothesis, text: "beast  high   False      38    5      0x0000A109,0x00023E35,0x00030148,0x00034E7F,..."}
+  - {target: 0x000C47EC, status: hypothesis, text: "beast  high   True       10    1      0x000C47EC（M'aiq 固定）"}
+  - {target: 0x00005563, status: hypothesis, text: "beast  low    False      107   13     0x00005563,0x0000556B,0x0000A10C,0x00015592,..."}
+  - {target: 0x0001EC5D, status: hypothesis, text: "beast  low    True       18    2      0x0001EC5D,0x00034E87"}
+  - {target: 0x0003AA83, status: hypothesis, text: "beast  neg    False      15    2      0x0003AA83,0x0008521C"}
+  - {target: 0x0001A116, status: hypothesis, text: "beast  zero   False      16    2      0x0001A116,0x000A2AE2"}
+  - {target: 0x000055C3, status: hypothesis, text: "human  high   False      437   53     0x000055C3,0x000055CB,0x00008B0F,0x00009ADF,..."}
+  - {target: 0x0000A29D, status: hypothesis, text: "human  high   True       50    6      0x0000A29D,0x00015E9B,0x00026D98,0x00031540,..."}
+  - {target: 0x000034C2, status: hypothesis, text: "human  low    False      446   54     0x000034C2,0x000055D5,0x00009C39,0x0000A17D,..."}
+  - {target: 0x0000BD60, status: hypothesis, text: "human  low    True       58    7      0x0000BD60,0x0001362F,0x0001ECA9,0x00025266,..."}
+  - {target: 0x0001445A, status: hypothesis, text: "human  neg    False      249   30     0x0001445A,0x0001719A,0x00019CE0,0x00022C84,..."}
+  - {target: 0x000222B9, status: hypothesis, text: "human  neg    True       8     1      0x000222B9"}
+  - {target: 0x00009ABF, status: hypothesis, text: "human  zero   False      128   15     0x00009ABF,0x00015662,0x0001ECD2,0x00026F20,..."}
+  - {target: 0x00023E86, status: hypothesis, text: "human  zero   True       10    1      0x00023E86"}
+  - {target: 0x00000FD8, status: hypothesis, text: "other  high   False      116   14     0x00000FD8,0x0000A096,0x0000B50D,0x000146B9,..."}
+  - {target: 0x0001207E, status: hypothesis, text: "other  high   True       34    4      0x0001207E,0x000234C0,0x0002D01D,0x00034EB7"}
+  - {target: 0x00000FD3, status: hypothesis, text: "other  low    False      335   41     0x00000FD3,0x00002E9A,0x000034D4,0x000034DD,..."}
+  - {target: 0x0000A090, status: hypothesis, text: "other  low    True       47    6      0x0000A090,0x00012107,0x0001681B,0x0001EC31,..."}
+  - {target: 0x00000FDC, status: hypothesis, text: "other  neg    False      241   29     0x00000FDC,0x00011FD3,0x000146C1,0x00017435,..."}
+  - {target: 0x0000A093, status: hypothesis, text: "other  zero   False      105   13     0x0000A093,0x000146CC,0x0001951C,0x0001D24E,..."}
+  - {target: 0x000234A8, status: hypothesis, text: "other  zero   True       8     1      0x000234A8"}
+  - {target: 0x6371E, status: hypothesis, text: "KFFZ   捨てる  3/2482 (0.12%) / 1/300（0x6371E） 94B。Sheogorath 3 件（0x6371E,0x56028,0x13640）。     描画/外見（個別顔）"}
+  - {target: 0x2, status: hypothesis, text: "母集団       n     essential(0x2)  %       confidence==0  %      PC Level Offset(0x80)  level<0"}
+  - {target: 0x000C47EC, status: hypothesis, text: "### 1. M'aiq `0x000C47EC` の手列挙と集計の一致 [部分確定]"}
+  - {target: 0x8002, status: hypothesis, text: "- M'aiq は sample に含まれている（`(beast, high, essential)` の固定枠）。Khajiit / level=40 / essential=true / `ACBS=0x8002` / confidence=0 / サブレコード 23 個 / 種別 18 種。 [部分確定]"}
+  - {target: 40009142, status: hypothesis, text: "03    MODB  4     40009142"}
+  - {target: 5eaa0000, status: hypothesis, text: "04    SCRI  4     5eaa0000"}
+  - {target: 5aaa0000, status: hypothesis, text: "10    PKID  4     5aaa0000"}
+  - {target: 5caa0000, status: hypothesis, text: "11    PKID  4     5caa0000"}
+  - {target: 5daa0000, status: hypothesis, text: "12    PKID  4     5daa0000"}
+  - {target: c7230200, status: hypothesis, text: "15    RNAM  4     c7230200"}
+  - {target: 6b3e0200, status: hypothesis, text: "16    CNAM  4     6b3e0200"}
+  - {target: 4b321900, status: hypothesis, text: "18    HCLR  4     4b321900"}
+  - {target: 0x8002, status: hypothesis, text: "- 内容の読み: `EDID=Maiqtheliar`、`FULL=M'aiq the Liar`、`MODL` は beast 用 `SkeletonBeast.NIF`、`ACBS` flags `0x8002`（bit0 Female なし / bit1 Essential / bit15）、Level=40（`0x0028`）、BaseSpell=250、Fatigue=333、`AIDT` は agg=5 / confidence=0 / energy=100 / responsibility=50、`RNAM=0x000223C7`（Khajiit）、`FNAM=0x5B54`（23380 = Khajiit の最多値）。 [部分確定]"}
+  - {target: 0x1, status: hypothesis, text: "- ACBS flags のビット意味は UESP ページ（`https://en.m.uesp.net/wiki/Oblivion_Mod:Mod_File_Format/NPC`、取得）に依拠し、bit0=0x1 Female はコード（`esm_reader.h:271`）とも一致。bit1=0x2 Essential はデータ側（UrielSeptim/Baurus/Martin/Jauffre の既知必須 NPC が 0x2 を持つ）で裏取りしたが、EXE 命令での検証は未実施。"}
 
 # v924 — NPC_ / ACHR サブレコード網羅（Lane P）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x104, 0xFD5, 0xFD6
 evidence: 確定(命令)
 created: 2026-12-09
+split: none
 
 # v772 コーパス補完: 4 FAIL 再取得 / cs.uesp.net GMST 全一覧 / NewFormula 抽出
 

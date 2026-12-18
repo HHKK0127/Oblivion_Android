@@ -6,6 +6,16 @@ kind: 裁定
 targets: 0x5C4340, 0x40C, 0x5C4480, 0x5C4630, 0x5C4800, 0x5CA010, 0xFAE, 0x5C93F0, 0x8F4, 0x92C, 0xA6D2DC, 0xA6D2F4
 evidence: 確定(命令), 確定(XML), 確定, 部分確定, 未確定
 created: 2026-11-14
+split: none
+claims:
+  - {target: 0x5CA010, status: hypothesis, text: "- **EXE 側もタブ生成なし [確定(否定側)]**: `0x5CA010`（RaceSexMenu 初期化）のテンプレ生成ラッパは `0x5C4340`('race_template_pane')／`0x5C4480`('race_template_button')／`0x5C4630`／`0x5C93F0`(slider)／`0x5C4800` のみ（v353 のテンプレ名一覧にも tab 系なし）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- **`0x5CA010`（RaceSexMenu 初期化）**: `FindMenu(0x40C)`（→ **0x40C = RaceSexMenu [推定高]**・caller `0x57B8D9`）→ `0x590420('Data\\Menus\\CharGen\\race_sex_menu.xml')` 読込（失敗時 `'Race/Sex Menu Creation Failed... Are your menu and art resources'`）→ `GetFloat(0xFA5)(stackingtype)×2 → SetFloat(0xFAB)`（v366 の stackingtype 分岐系と同一）→ **16× `0x402E30(\"%s\")` を `menu+0x8F4..+0x92C`（stride4）へ格納** → テンプレ生成ラッパ呼び出し（0x5C4340×3→`[esi+0x40/44/48]`／0x5C4480×3（page 引数 0/1/2 相当のローカル）／0x5C4630×4／0x5C93F0×6／0x5C4800×1）**＝タブ生成なし** [確定(命令)]。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- **`0x5C4340`**: `'race_template_pane'`(0xA6D2DC) を `0x585410` で解決（失敗時 -1→`[0xB3B5D4]` 採番）→ `fild(id) → SetFloat(0xFAE)`（**page = pane element id**・v353 再掲）＋ SetFloat(0xFA8/0xFAA/0xFAE…) [確定(命令)]。`0x5C4480`＝`'race_template_button'`(0xA6D2F4) ラッパ。"}
+  - {target: 0xA6973C, status: hypothesis, text: "- 依存文字列: 0xA6973C=`Data\\Menus\\CharGen\\race_sex_menu.xml`／0xA6D2DC=`race_template_pane`／0xA6D2F4=`race_template_button`／0xA2F864=`%s`／0xA6D30C=`'          '`（10 spaces）。"}
+  - {target: 0x5C4340, status: hypothesis, text: "- **v353（#124）と完全整合**: page＝pane id（0x5C4340 の fild→0xFAE）・**21 pane/90 slider を 0x5CA010 が毎回静的 spawn**・テンプレ名一覧・scroll user8=6・ラベルキー 'Main'/'Race'/'Hair'/'Face' — 本稿は v353 が未特定だった**寸法軸**を補完。"}
+  - {target: 0x8F4, status: hypothesis, text: "3. **`menu+0x8F4..0x92C` の16×'%s' スロットの用途**（16＝何の個数か）【低】"}
+  - {target: 0x5C4630, status: hypothesis, text: "4. **`0x5C4630`/`0x5C4800` のテンプレ対応と引数意味**（toggle/text ラッパか）【低】"}
+  - {target: 0x40C, status: hypothesis, text: "- 判定の揺れなし: ②③④は XML 単独で確定可能だった点、EXE 偵が必要だったのは「タブ生成の有無（否定側）」「寸法ハードコードの不在（否定側）」「0x40C 同定」の3点。"}
 
 # v367 — RaceSexMenu レイアウト寸法の裁定（#142）
 

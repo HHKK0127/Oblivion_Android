@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x577373, 0x573f10, 0x576d44, 0x577337, 0x577710, 0xb12e08, 0xb3f9b0
 evidence: 本文参照
 created: 2026-12-15
+split: none
 
 # v908 — 行 z の store（acc か acc + 35 か）と .fnt の縦メトリクス
 

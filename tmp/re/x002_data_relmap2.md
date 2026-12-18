@@ -6,6 +6,7 @@ kind: legacy
 targets: 0x190, 0x36C, 0x108, 0x154, 0x26C, 0x2D0, 0x4009D0, 0x45A500, 0x4B3750, 0x5072B0, 0x53AD60, 0x7688D3
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # x002_data_relmap2.md — RE 成果物データ関係性マップ 第2版（v155–v174 反映）
 

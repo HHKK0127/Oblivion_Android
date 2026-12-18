@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x9A9D50, 0x9D8020, 0x980EA4, 0x9AACE8, 0xAF2E8C, 0x00AF2E8C, 0x9A9D44, 0x9CA7EB, 0xAFF75C, 0xAFFCF8
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # V170: 台帳追記粒度の統合裁定（EH funclet / Cat-3 三層 / 共有 FI / 追記候補 CSV）
 

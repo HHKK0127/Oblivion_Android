@@ -6,6 +6,7 @@ kind: 記録
 targets: 0x0050D020, 0x005007D0, 0x00500820, 0x00500890, 0x00500F60, 0x005013E0, 0x00503E10, 0x00503E90, 0x00509D70
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V70: 362 gap VA への強制 createFunction + デコンパイル結果（2026-10-24）
 

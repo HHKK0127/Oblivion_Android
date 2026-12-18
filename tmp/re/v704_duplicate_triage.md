@@ -6,6 +6,17 @@ kind: 裁定
 targets: 0x3EC, 0x268, 0x3F5, 0x40C, 0x5CA010, 0x5DC950, 0x5DCD70, 0xFAF, 0xFB0, 0xFB2, 0xFB3
 evidence: 確定(命令), 確定(XML), 確定, 部分確定
 created: 2026-11-19
+split: none
+claims:
+  - {target: 0x40C, status: hypothesis, text: "- **#032** = ai-todo:#162『RaceSexMenu(0x40C) の `user0` ページ構成・並び順・各ページの要素一覧』"}
+  - {target: 0x5CA010, status: hypothesis, text: "- **引用（解決済みの根拠）**: `v610:10` 「依頼 A — `0x5CA010` の 139 要素「ページ別 行表」 `[確定(命令)]`」／`v610:49` 「`#### Main（page_id 0）— Button×3 / Toggle×1 / Slider×2`」／`v563:12` 「Done ボタン（tile id = 90）のクリックのみ。タブ・左右キー・スクロールでのページ切替は存在しない」。"}
+  - {target: 0x5DCD70, status: hypothesis, text: "| 5タブの表示行・ラベル（`strings()` キー）・値供給 getter の完全対応表 | `v559:13`（5タブ = General/Attributes/Skills/Factions/Misc、`0x5DCD70` 通知）＋ `v559:14`（属性 8 行 `user1..user8`/`user9..user16`） | **解決済み** |"}
+  - {target: 0x5DC950, status: hypothesis, text: "| V-364-3: 通知 id4（tab p4）`0x5DC950` の `[esi+0x3C]` リストの正体 | `v559:5`（「本裁定は V-364-3 / V-364-4 をクローズ」）＋ `v559:18`（§1.1「V-364-3 → `[確定(命令)]` 所属ファクション一覧」）＋ `v559:77` | **解決済み** |"}
+  - {target: 0xFAF, status: hypothesis, text: "| tab p1 の SetString 3 種が name/class/race のどれか | `v559:16`（**3 種ではない・4 本+数値 1 本と訂正**: `0xFAF`=名前/`0xFB0`=種族/`vfunc+0x268`=星座/`0xFB2`=クラス/`0xFB3`=レベル） | **解決済み** |"}
+  - {target: 0x3C, status: hypothesis, text: "- **引用（解決済みの根拠）**: `v559:5` 「先行: `tmp/re/v364_stats_credits_supply_ruling.md`（本裁定は V-364-3 / V-364-4 をクローズ）」／`v559:18` 「### 1.1 V-364-3（p4 の `[TESNPC+0x3C]` リスト）→ `[確定(命令)]` 所属ファクション一覧」。"}
+  - {target: 0x3EC, status: hypothesis, text: "| 原版が**ゲームプレイ（HUD）**で左上へ描画する要素の内容 | `v562:48`（「HUD は別メニュー（`HUDMainMenu`=0x3EC 等）でタイトル/chargen の XML には含まれない」）＝**所在の指摘のみ**。HUD 構成の具体は無し | **部分的** |"}
+  - {target: 0x3F5, status: hypothesis, text: "| pause menu（id 0x3F5）の正典 | （依頼③で**対象外**と明記。`v562`/`v566` いずれも扱わない） | — |"}
+  - {target: 0x3EC, status: hypothesis, text: "- **#034 → close + 残項目を新規起票（列挙: ①原版メニュー文字描画の正典＝font/size/color/経路、②HUD 0x3EC の左上構成の XML 具体、③現行ビルドで #137 が再現しないことの確認/git bisect）**。"}
 
 # v704 — #032 / #033 / #034 の重複判定（既存裁定との突き合わせ）
 

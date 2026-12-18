@@ -6,6 +6,9 @@ kind: 確定
 targets: none
 evidence: 確定(命令)
 created: 2026-12-17
+split: none
+claims:
+  - {target: 6ca3836b, status: hypothesis, text: "- 参考（既存作業）: `6ca3836b` の CI は Android CI run 820 success / Real-data gates run 359 success（全 blocking job green）。"}
 
 # v952 — corpus 整備（指示書 v1）§1.1 front-matter 着手前の停止条件レポート
 

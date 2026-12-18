@@ -6,6 +6,24 @@ kind: 確定
 targets: 0xfa4, 0xfab, 0x1200, 0x279, 0x100, 0x1000, 0x370, 0x480, 0x558, 0x588d90, 0x58b2f0, 0xfa6
 evidence: 部分確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 966f4146, status: hypothesis, text: "- 前提更新: port は `966f4146`（#229）で `generic_background.xml` 相当の 9 スライスを `RaceSexPanel::render()` 先頭に描き、パネル背景を透明化済み。旧 v673 の「Panel の不透明背景 `(62,62,73)`」はもう無い。"}
+  - {target: 0x1000, status: hypothesis, text: "| `race_player_grab` | rect | L36 | 1 | 800x1000, x=650 | 無地 |"}
+  - {target: 0x3, status: hypothesis, text: "| `race_name_separator` | image | L134 | 3 | `stat_border_horizontal_1.dds` 400x3 | 画像 |"}
+  - {target: 0x558, status: hypothesis, text: "| `race_window` | rect（id 1） | L148 | 8 | `x=30`（bg 相対）, `y=85`, 500x558, `clipwindow=true` | **filename / red-green-blue / alpha 属性なし** |"}
+  - {target: 0x480, status: hypothesis, text: "`#231` の実機 surface 960x480 / `layoutScale = min(960/1280, 480/960) = 0.5`。`race_sex_panel.cpp:590 layoutScale()` / `:598 canvasOriginX/Y` / `:696 backgroundRectDevice()` / `:608 panelOriginX/Y` の規約どおり検算（暗算せず python）。"}
+  - {target: 0x279, status: hypothesis, text: "- `race_window`（250x279）は `race_background` 内側（280x370）に**完全に含まれる**（X 右端 460 < 475、Y 下端 376.5 < 425）。重なりは `race_window` 全面 = 250x279 = **69750 px²**（半開区間 `[210,460) x [97.5,376.5)`）。"}
+  - {target: 0xfe6, status: hypothesis, text: "- XML に `<filename>`（trait `0xfe6`）・`<red>/<green>/<blue>`（`0xfcc/0xfcd/0xfce`）・`<alpha>`（`0xfa7`）が無い。内容は `clipwindow` と子の scroll bar のみ。"}
+  - {target: 0xfa4, status: hypothesis, text: "- `clipwindow` は trait トークン **`0xfa4`**（`docs/RE_EXE_REPORT.md` §3.2 L55、`Oblivion_decompiled.c:295510 FUN_0058a0a0(\"clipwindow\",0xfa4)`）。`FUN_0058b2f0`（0x58b2f0）が `0xfa4` を読み、値が既定値 `_DAT_00a379b4` と等しいときフラグ `0x100` を立てる（`:295796-295799`）。これは**矩形クリップ用のフラグ**で、幾何や色を作らない。→ clipwindow は「クリップ専用」。"}
+  - {target: 0xfab, status: hypothesis, text: "- `depth` = trait `0xfab`（`docs/RE_EXE_REPORT.md` §3.2 L58）。§32.0 L4049「値が大きいほど手前」。"}
+  - {target: 00588d90, status: hypothesis, text: "- 有効 depth は**祖先をさかのぼって加算**する: `FUN_00588d90`（0x588d90）は自身の `0xfab` を初期値に、`+0x10` の子リストを辿り `0xfa6`(locus) を見て `0xfab` を加え、メニュールート（`FUN_00582160(0,1)+0x68`）に到達するまで累積する（`Oblivion_decompiled.c:293922` 付近が `FUN_00588bd0(0xfab)`）。"}
+  - {target: 0x10, status: hypothesis, text: "- 同 depth のタイブレークは**明示的な比較関数を見つけられなかった**。子は XML パース順に `+0x10` リストへ append される（`FUN_0058cb70` / `FUN_0058cc60`）ので、同値は子リスト順＝**宣言順**にフォールバックすると推定（`[部分確定]`）。"}
+  - {target: 0x1200, status: hypothesis, text: "- 実機証拠 `docs/evidence/229/after_race.png`（1920x1200、s=1.25）のピクセル（自作 PNG デコーダで観測）:"}
+  - {target: 966f4146, status: hypothesis, text: "- `966f4146`（#229）のコミット本文は「canon-coloured (117,59,33) text pixels in the name (611), description (74) and row (250) bands」と主張する。"}
+  - {target: 106dd9a5, status: hypothesis, text: "- しかし実ピクセルは name/description = **(255,255,255)**、行ラベル = **(184,163,125)**（`kLabelColor`、`race_sex_panel_instantiator.cpp:28`）で、**(117,59,33) はどこにも無い**。`MenuTextComponent` の既定色は白（`menu_text_component.h:45 color_ = glm::vec4(1.0f)`）、行ラベルのみ `kLabelColor`（#217 A / `106dd9a5` 以降ずっと羊皮紙色）。"}
+  - {target: 00588bd0, status: hypothesis, text: "- EXE: `docs/Oblivion_decompiled.c` `FUN_00588bd0`（trait getter, :293746、未宣言→0）, `FUN_0058b2f0`（0xfa4 処理, :295769）, `FUN_00588d90`（depth 累積, :293908）, `FUN_0058a0a0(\"clipwindow\",0xfa4)`（:295510）。Ghidra 稼働インスタンス無し（`list_instances` 空）のため capstone/既存デコンパイルで代替。"}
+  - {target: 0x1200, status: hypothesis, text: "- 実機証拠: `docs/evidence/229/after_race.png`, `after_main.png`, `negative_race_solid.png`（1920x1200、s=1.25）。ピクセルは自作 PNG デコーダ（`zlib`＋unfilter）で採取。コミット `966f4146`(#229) / `106dd9a5`(#217 A) 本文は `git show` で確認。"}
 
 # v674: race_background の上に不透明塗りが載るか — Z 順と塗りの有無
 

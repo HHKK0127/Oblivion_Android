@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB07BF0, 0x4040E0, 0x10C, 0x108, 0x4A78D0, 0xB02E24, 0xFFFBE9FF, 0x110, 0x114, 0x4A8430, 0x4A8480, 0xA404F8
 evidence: 本文参照
 created: 2026-10-25
+split: none
 
 # V91: 0xB07BF0 INI 設定ノード全走査＝既定値テーブル復元（Oblivion.exe v1.2.0416 Steam）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xB35574, 0xB07BF0, 0xB06704, 0x4040E0, 0xA3D150, 0x4000E0, 0x9DC302, 0xB07CFC, 0xB08138, 0xB08190, 0x004000E0, 0x004040E0
 evidence: 本文参照
 created: 2026-10-30
+split: none
 
 # V208: s50 GMST dump 網羅性の再走査 — 「`<設定名>:<セクション名>` 混在名」全数抽出と登録経路判定
 

@@ -6,6 +6,36 @@ kind: 確定
 targets: 0xFBB, 0x51FE90, 0x1C8, 0x419B10, 0x578ED0, 0x5C3440, 0xB38FC0, 0x588BD0, 0x58CEB0, 0x58CED0, 0x5AA958, 0x5C34D0
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-18
+split: none
+claims:
+  - {target: 0xFBB, status: hypothesis, text: "# v698 — `user13`(0xFBB \"enabled\") の書き手・消費者（#234 ③ / V-616-3）"}
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `Oblivion.exe`（`D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。read-only。"}
+  - {target: 0xFBB, status: hypothesis, text: "- 目的: **#234 ③（chargen 行の無効表現）**の前提。`user13`(=`0xFBB`) の**書き手全量**と、それが効く**消費者（toggle 矢印 / slider バーの alpha）**を EXE 命令と XML で固定する。既存裁定 v353（enabled=user13）・v676 §3（矢印/バー alpha 128/255）・v686 §e（button に user13 無し）を**書き手側から裏取りし直し**、V-616-3（builder `user13`×6 の用途）を閉じる。"}
+  - {target: 0xFBB, status: hypothesis, text: "- `[capstone]` = capstone 5.0.7（`uv run --with capstone python`）PE `.text` 線形逆アセンブル＋生 `68 BB 0F 00 00`（push 0xFBB）走査。probe `D:\\re\\v698_probe1.py`〜`probe4.py`（全 EXIT=0）、出力 `D:\\re\\out\\v698_probe{1,2,3,4}.txt`。本稿のアドレスはすべてこれ。"}
+  - {target: 0xFBB, status: hypothesis, text: "- `[prior]` = `tmp/re/v353_chargen_page_ruling.md`（user13=0xFBB=4011/enabled）・`v353_racsex_page_slider.md`（fn 0x5C34D0）・`v615_builder_slot11_recount_projects_ruling.md`（builder 0x5CA010 の user13×6）・`v616_v615_self_correction_user0_read_ruling.md`（V-616-3）・`v664`（無効=子 image alpha 128）・`v676 §3`・`v686 §e`・`v559`（StatsMenu の user13 再利用）。"}
+  - {target: 0xFBB, status: hypothesis, text: "### 1. `user13` = `0xFBB`、意味は「enabled」`[確定(命令)+XML]`"}
+  - {target: 0xFAE, status: hypothesis, text: "- user 帯 = `0xFAE + N`（v353/s56）。`user13` = **`0xFBB`(4027)**。trait 名登録は `0xFBB` ← \"user13\"（`s56_section.md`）。"}
+  - {target: 0xFBB, status: hypothesis, text: "### 3. 書き手（`push 0xFBB` の全サイト, probe1）`[確定(命令)]`"}
+  - {target: 0058A1C0, status: hypothesis, text: "| `FUN_0058A1C0` | 1 | trait 登録（`user13`→0xFBB、`0x58AD5E`） |"}
+  - {target: 0x5C34F9, status: hypothesis, text: "- 述語: `0x5C34F9 mov ecx,[0xB333C4]`(g_thePlayer) → `0x5C3501 mov edx,[eax+0x170]; call edx` → `0x5C3509 mov ecx,[eax+0x1C8]` → `0x5C350F call 0x51FE90`（predicate）。`0x5C3518 je 0x5C3700`。"}
+  - {target: 0x5C351E, status: hypothesis, text: "- **TRUE 枝**（predicate 真, `0x5C351E`〜）: RGB スライダのキー（`[0xB38F88]` 等）で element を取得（`call 0x5C3440`）し、**`0x5C356E fld1` → `0x5C3574 push 0xFBB` → `0x5C357B call 0x58CEB0`(SetFloat) ＝ `user13 = 1.0`（enabled ON）**。続けて `user6`(0xFB4) に \"sRed\"/\"sGreen\"/\"sBlue\" 系ラベル（`0x5C3585 push 0xA36430`…）を SetStr（`0x58CED0`）。"}
+  - {target: 0x5C3700, status: hypothesis, text: "- **FALSE 枝**（`0x5C3700`〜）: `[0xB38FC0]`(sRed)/`[0xB38FC8]`(sGreen)/`[0xB38FD0]`(sBlue) の element に **`0x5C3713`/`0x5C3798`/`0x5C37F7` で `user0`(page) = 5 / 6 / 7** を設定（RGB スライダをページ 5-7 へ移す）。続けて `call 0x588BD0`(GetFloat) で 3 値（`[esp+0x20/0x1c/0x14]`）を読み、`fmul`×3 → `fistp` → 1 バイトずつ詰めて `ecx = (b0<<16)|(b1<<8)|b2` ＝ **RGB を 1 つの packed 色に合成**。"}
+  - {target: 005C34D0, status: hypothesis, text: "- → `FUN_005C34D0` は「レースが髪色を持つか」で **RGB スライダを enabled(1.0) にする／別ページ(5-7)へ畳んで色読取に回す**、の二択。predicate `0x51FE90` = `[+0x1C8]+0x48` の **bit3**（v353 §2/§4）。"}
+  - {target: 0x5CBD69, status: hypothesis, text: "- 5 サイト（`0x5CBD69` / `0x5CBE00` / `0x5CBE4A` / `0x5CBE94` / `0x5CBEDC`）。各サイトは"}
+  - {target: 0xFBB, status: hypothesis, text: "`push 1; push 0xFBB; sub esp,8; …; push <element key>; call 0x419B10` → `call 0x5C3440`(element 取得) → `call 0x578ED0`(設定) の形で、**`user13 = 1` を RGB 系 element（`[0xB38FC0]` sRed / `[0xB38FC8]` sGreen / `[0xB38FD0]` sBlue ほか）に初期設定**する。"}
+  - {target: 0x17, status: hypothesis, text: "- element index の即値 `0x17,0x18,0x19,0x1a,0x1b,0x1c`（連番 6 個）が並ぶ。→ site は 5（`push` 形）だが **index は 6 連番**。"}
+  - {target: 0x17, status: hypothesis, text: "- **V-616-3 の裁定**: builder の `user13` 書きは「**初期 enabled を RGB 系 element に与える**」ためのもの。v615 の「×6」は index 6 個（0x17..0x1C）を数えたもので、`push 0xFBB` の形は 5 箇所（差 1 は別エンコード/別サイトの可能性）→ **用途は確定・個数は [部分確定]**。"}
+  - {target: 0x419B10, status: hypothesis, text: "- 注: v615 は builder の user13 を「`0x419B10`(文字列代入系) を伴う」と記したが、`0x419B10` はここでは**値スタック構築**（`push 1` 済み）で、実設定は `0x578ED0`。→ v615 の「文字列代入」は誤同定の疑い `[部分確定]`。"}
+  - {target: 0x5AA958, status: hypothesis, text: "- `0x5AA958 push 0xFBB`(GetFloat) → `fcomp [0xA53954]` → 条件で別 trait（`0xFBC`=user14 / `0xFB2`=user4 / `0xFB1`=user1 …）を user13 へ**コピー**する相互依存処理。＝ tick が enabled を他スロットと突き合わせて更新する（読も書も両方この関数に現れる）。"}
+  - {target: 005B3760, status: hypothesis, text: "- `FUN_005B3760`（`0x5B39C5`/`0x5B3B97`）は StatsMenu の AV 行で user13 を数値添字として読む（v559）。**chargen とは別用途**。"}
+  - {target: 0xFBB, status: hypothesis, text: "| `user13` の id / 意味 | `0xFBB` / enabled（true=有効, false=無効）。target も兼ねる | $1, XML L404/L437/L565/L585 | `[確定(命令)+XML]` |"}
+  - {target: 0x51FE90, status: hypothesis, text: "| 動的 enabled の条件 | predicate `0x51FE90`（`[+0x1C8]+0x48` bit3）。真=user13 1.0 / 偽=page 5-7 へ切替 | §4 | `[確定(命令)]` |"}
+  - {target: 0xFBB, status: hypothesis, text: "- **NC-3（chargen 専用でない）** `[確定(命令)]`: `push 0xFBB` 35 サイト中、chargen 帯（0x5C…）は `FUN_005C34D0`/`FUN_005CA010` の 12 のみ。残りは StatsMenu/actor value 等の**別メニューの enabled スロット**（v559）。→ user13 は汎用 user スロットで、chargen 固有の意味は XML 側の規約。"}
+  - {target: 0x5C356E, status: hypothesis, text: "- **NC-4（`fld1`=1.0 が enabled の向き）** `[確定(命令)]`: TRUE 枝の `user13` 設定は `0x5C356E fld1`（=1.0）。偽枝では user13 を 0 にする命令は無く、代わりに **page を 5-7 へ**動かす。→ 「enabled=1.0」の向きは命令で確定。"}
+  - {target: 005CA010, status: hypothesis, text: "- **U-1**: `FUN_005CA010` の `user13` サイト数（`push 0xFBB` 形 5 / v615 は 6 / index 連番 6）。6 個目のエンコード（`mov`/別経路）は未同定 `[部分確定]`。"}
+  - {target: 005AA3A0, status: hypothesis, text: "- **U-2**: `FUN_005AA3A0` tick が user13 を「読んで書く」相互依存の完全な規則（`0xA53954` の比較定数＝0.0 か、`0xFBC`/`0xFB2`/`0xFB1` との写像）。本稿は site の存在まで `[未確定]`。"}
+  - {target: 005C34D0, status: hypothesis, text: "- **U-3**: `FUN_005C34D0` TRUE 枝で enabled にする element の正確な集合（sRed/Gr/Bl の 3 only か、sSkin 等を含むか）。キー `[0xB38F88]`（中間バッファ？）の役割も未確定 `[部分確定]`。"}
+  - {target: 005C34D0, status: hypothesis, text: "- 引用: `race_sex_menu.xml:404,437,484-488,522-526,531-534,565,585,647,652-655,667`／`FUN_005C34D0`（`0x5C34D0`〜`0x5C3BC0`）／`FUN_005CA010`（`0x5CBD69,0x5CBE00,0x5CBE4A,0x5CBE94,0x5CBEDC`）／`FUN_005AA3A0`（`0x5AA958`）／getter `0x588BD0`／SetFloat `0x58CEB0`／SetStr `0x58CED0`／element `0x5C3440`／setter `0x578ED0`／predicate `0x51FE90`／globals `0xB38FC0/FC8/FD0`（sRed/sGreen/sBlue）、`0xB333C4`（g_thePlayer）、`0xB39330`。"}
 
 # v698 — `user13`(0xFBB "enabled") の書き手・消費者（#234 ③ / V-616-3）
 

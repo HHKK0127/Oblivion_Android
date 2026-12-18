@@ -6,6 +6,20 @@ kind: 裁定
 targets: 0xb37d00, 0x419a70, 0x454d414e, 0x200, 0x44475258, 0x44494445, 0x444f4c58, 0x45535558, 0x4c4f5358, 0x4c4f5359
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 00B37D00, status: hypothesis, text: "| **V-484-2: `DAT_00B37D00` 正体** | **[推定相当]（実文字列でほぼ確定）** | **`FUN_00419A70`（`mov ecx,0xb37d00` init 実体・L16472）実読 [確定(decompiled)]: `undefined4 * __thiscall FUN_00419a70(undefined4 *param_1, int param_2, undefined4 param_3)`: `param_1[1]=param_2; *param_1=param_3;` → **`if (param_2 != 0) { cVar1 = FUN_0055e000(param_2, &param_2); if (cVar1) { FUN_004a7a60(\"Setting key '%s' already used in map.\\nSetting keys must be unique.\\n\", param_1[1], uVar2); return param_1; } FUN_00412d30(param_1[1], param_1); }` [確定(実文字列＋構造)]** → **`FUN_00419A70`＝「key 登録 map insert（`FUN_0055E000` で重複検出→重複なら `FUN_004A7A60` で警告ログ→`FUN_00412D30` で登録）[確定相当]`** → **`DAT_00B37D00`（this）＝「**Setting key の登録 map（key→value）singleton**」[推定相当]**（**実文字列 `Setting keys must be unique.` が決定打**）→ `*(class+0xc) == DAT_00B37D00` 比較（v479/v481）は「対象がこの setting map singleton を持つか」の判定 [推定]。**完全な英名（GameSettings/NiTStringTemplateMap 等の正式 class 名）は [未確定]＝残点**（ただし v460 の `NiTStringTemplateMap` 候補と型的に整合 [推定]） |"}
+  - {target: 004D9D00, status: hypothesis, text: "| **V-484-1: `FUN_004D9D00`（6 float コピー元）context** | **[確定相当]（読み込み fn）＋[未確定]（6 float の語）** | L171336 実読 [確定(decompiled)]: **`void __thiscall FUN_004d9d00(int *param_1, undefined4 param_2)`: `FUN_00451210(param_1)` → **FourCC チャンクループ: `iVar2 = FUN_004510b0()`（tag 読み）→ 比較ツリー（`0x454d414e`＝**`\"NAME\"`（LE 表記 EMAN）**／`0x4c4f5358/59`＝`\"LOSX\"/\"LOSY\"`／`0x444f4c58/59`＝`\"DOLX\"/\"DOLY\"`／`0x44475258`＝`\"DGRX\"`／`0x44494445`＝`\"DIDE\"`／`0x45535558`＝`\"ESUX\"` 等 [確定(実定数)]** → **`case \"NAME\"(EMAN): FUN_00450C20(&stack,0x200); virtual[*param_1+0xd8](&stack)`（**`+0xD8`＝v478 `\"NorthMarker\"` と同 slot＝SetName 系 [推定相当]**）／`case` 他: `FUN_004510E0`（値読み）→ `FUN_009832E6`（`__RTDynamicCast`）等** → **`FUN_004D9D00`＝「FourCC チャンクループでオブジェクト/データを読み込み、`virtual+0xD8`（SetName 系）へ反映する読み込み/反映 fn [確定相当]`**（`local_2c..local_18`（6 float）はこのループで読んだ値で、v483 で見た `param_1[8..10]/[0xb..0xd]` への束セットが本 fn 内）→ **6 float の正式語は FourCC 名（`DOL/DGR/LOS` 系＝配列/配列値チャンク [推定]）から「2×3D vector（例: ボーン/変形値）」だが確定は [未確定]＝残点** |"}
+  - {target: 0xB37D00, status: hypothesis, text: "this = 0xB37D00 (machine: mov ecx,0xb37d00 / call 0x419a70)"}
+  - {target: 0x4c4f5359, status: hypothesis, text: "if (iVar2 < 0x4c4f5359) { ... 0x4c4f5358 LOSX / 0x45535558 ESUX ..."}
+  - {target: 0x444f4c58, status: hypothesis, text: "0x444f4c58 DOLX / 0x44475258 DGRX / 0x44494445 DIDE ..."}
+  - {target: 0x454d414e, status: hypothesis, text: "} else { ... 0x454d414e NAME ..."}
+  - {target: 00450c20, status: hypothesis, text: "case NAME: FUN_00450c20(&stack,0x200); virtual[*param_1 + 0xd8](&stack);"}
+  - {target: 0xb, status: hypothesis, text: "// later (v483): param_1[0xb..0xd] and [8..10] <= local_2c..local_1c (6 floats)"}
+  - {target: 004A7A60, status: hypothesis, text: "- 妥当性チェック: ①`FUN_004A7A60` wrapper⇔`FUN_004941A0` core（v483 推定⇔本文一致）— ②`mov ecx,0xb37d00; call 0x419a70`⇔L16472 init body（this＝singleton）— ③`FUN_0055E000`（重複検出）⇔v478 で「donor 比較で使用」の同 fn — ④FourCC `NAME`＋`virtual+0xD8`⇔v478 `\"NorthMarker\"` set name — ⑤6 float 束（v483）⇔本 fn 内 `local_2c..local_18` 宣言 — **五方向矛盾なし**。"}
+  - {target: 0x454d414e, status: hypothesis, text: "3. **FourCC 定数（`0x454d414e`＝`\"NAME\"` 等）を big/little 両視点で読む** — LE 表記（`EMAN`）を字列として解さず**整数をバイト分解して FourCC 名を得る**（`NAME`/`LOSX`/`DOLX`）。"}
+  - {target: 0xD8, status: hypothesis, text: "4. **vtable slot（`+0xD8`）の usage が複数裁定で一致**（v469/v478 `\"NorthMarker\"` ⇔ 本 fn の `NAME` ケース）＝**slot の機能（SetName 系）が cross-verified**。"}
+  - {target: 0x419a70, status: hypothesis, text: "5. **init fn（`call 0x419a70`）の実体を読むことで「this singleton の中身（map）」が分かる** — init 経路の遡及（v483 の経路固定）が効く。"}
 
 # v484 — `DAT_00B37D00`＝setting map singleton・log core・FourCC 読み込み fn の裁定（V-484-1..3 完遂・旧残点 V-406-3/V-406-4 継続第14弾）
 

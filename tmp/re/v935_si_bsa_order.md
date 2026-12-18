@@ -6,6 +6,32 @@ kind: 確定
 targets: 0x703, 0x42f610, 0x40000000, 0x42F567, 0x42F734, 0x707, 0x787, 0x00000907, 0x00000A47, 0x0000129C, 0x000025BB, 0x00002B0A
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x42f610, status: hypothesis, text: "入力: `tmp/re/v930_asset_refs.md` / `tmp/re/v930_asset_refs.csv`（Lane X）、`tmp/re/v916_dlc_img3.md`、`app/src/main/cpp` / `rust/crates` のソース（読むだけ）、`/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data`（17 BSA）、`/mnt/d/re/Oblivion.exe` の既存解析（`tmp/re/s60_io.md` と `objdump_text.txt` 0x42f610 周辺）。"}
+  - {target: 0x42F610, status: hypothesis, text: "- exe 側の記載（既存解析）: `0x42F610`（`FUN_0042f610`）が `sArchiveList` 値 [0xB04458] を `0x42F734` のコピーループで取り込み、`0x42F567` の `call 0x42ee80` で BSArchive を順に構築する（`objdump_text.txt` の 0x42f610 ブロック、`tmp/re/s60_io.md` §3.3 の 196-212 行）。探索順がこのロード順に従い先頭勝ち（+ 最後にヒットしたアーカイブを先に調べる sticky）という点は既存 `docs/evidence/266/01_archive_list.md` と `docs/evidence/272/01_sticky.md` が UESP の逆コンパイル解説を根拠に **[部分確定]**（原典の当該検索命令は今回再逆アセンブルしていない）。app の DLC 追記位置「末尾」は #266 の文書でも port 側補完の仮定と明記されている。"}
+  - {target: 0x3FFFFFFF, status: hypothesis, text: "- X が挙げた重複骨格 2 種の実体 [確定(命令)]（probe 実測。size_field は生 u32、stored は `& 0x3FFFFFFF`、compressed は archive flags bit2 XOR `0x40000000`）:"}
+  - {target: 0x000025BB, status: hypothesis, text: "meshes\\characters\\_male\\skeleton.nif     Oblivion - Meshes.bsa             0     408171103   0x000025BB   9659   True"}
+  - {target: 0x40002544, status: hypothesis, text: "meshes\\characters\\_male\\skeleton.nif     DLCShiveringIsles - Meshes.bsa    6     122097469   0x40002544   9540   True"}
+  - {target: 0x00002B0A, status: hypothesis, text: "meshes\\characters\\_male\\skeletonbeast.nif Oblivion - Meshes.bsa            0     408180762   0x00002B0A  11018   True"}
+  - {target: 0x40002A5E, status: hypothesis, text: "meshes\\characters\\_male\\skeletonbeast.nif DLCShiveringIsles - Meshes.bsa   6     122116582   0x40002A5E  10846   True"}
+  - {target: 0x00000A47, status: hypothesis, text: "textures\\clutter\\metalsmith\\hotmetal.dds  Oblivion - Textures - Compressed 1    272122737   0x00000A47   2631   True"}
+  - {target: 37777503, status: hypothesis, text: "textures\\clutter\\metalsmith\\hotmetal.dds  DLCShiveringIsles - Textures.bsa  7     37777503    0x4000264E   9806   True"}
+  - {target: 00013640, status: hypothesis, text: "1  NPC_ SESheogorath                00013640  sub=2    Characters\\_Male\\skeletonSESheogorath.nif  MODL  その他（骨格）"}
+  - {target: 0001208F, status: hypothesis, text: "2  RACE GoldenSaint                 0001208F  sub=13   Characters\\GoldenSaint\\HeadSaint.dds      ICON  頭部 head INDX=0"}
+  - {target: 0005308E, status: hypothesis, text: "3  RACE Sheogorath                  0005308E  sub=34   Characters\\Sheogorath\\Beard.NIF           MODL  頭部 head INDX=6"}
+  - {target: 0x40002565, status: hypothesis, text: "1  meshes/characters/_male/skeletonsesheogorath.nif                  DLCShiveringIsles - Meshes.bsa (6)    122107009   0x40002565   9573   True"}
+  - {target: 0x40003145, status: hypothesis, text: "2  textures/characters/goldensaint/headsaint.dds                     DLCShiveringIsles - Textures.bsa (7)  256096979   0x40003145  12613   True"}
+  - {target: 18650654, status: hypothesis, text: "3  meshes/characters/sheogorath/beard.nif                            DLCShiveringIsles - Meshes.bsa (6)    18650654    0x40004776  18294   True"}
+  - {target: 0x67, status: hypothesis, text: "- **BSA バージョン/フラグ**: 対象 4 BSA のヘッダは実測 `ver=0x67`（Meshes flags=0x787、Textures-Compressed flags=0x707、SI Meshes flags=0x703、SI Textures flags=0x703。`/tmp/opencode/v935_probe_out.txt`）。app の `BSArchive::open` は 0x67 以外でも `LOGD` 警告のみで拒否しない（`bsa_reader.cpp:121-123`）。圧縮は `header.is_compressed()` に file record の `0x40000000` トグルを XOR（`bsa-core/src/lib.rs:441-444`、定数 `SIZE_COMPRESS_TOGGLE`/`FLAG_COMPRESSED` は `format.rs:26,29`）。SI の flags 0x703 はアーカイブ既定非圧縮（bit2=0）だが、対象レコードはすべて `0x40000000` 付きなので `compressed=True` と判定され、`extractFileDecompressed` 経路で展開される（`asset_manager.cpp:580`、`bsa_reader.cpp:241-267`）。base flags 0x787/0x707 は bit2=1 で、トグル無しレコードは compressed=True（下記陰性対照値で確認）。"}
+  - {target: 0x67, status: hypothesis, text: "- 制約まとめ: ESM 相対パス（`\\` 可）で、ルートは拡張子別優先（.nif → meshes、.dds → textures）。BSA 内パスは大小文字無視・区切り両対応で解決可能。`Data\\` 付きパスは app の経路では解決しない。対象 SI 2 本は version 0x67・app が解釈できる flags/圧縮トグルで、検索経路から引ける。"}
+  - {target: 0x00000907, status: hypothesis, text: "- 対象は RACE Imperial `0x00000907` head MODL の `Characters\\Imperial\\HeadHuman.NIF`（X CSV `resolve_class=base`）と、同 head ICON の `Characters\\Imperial\\HeadHuman.dds`。ESM 相対パスから candidate[0]=`characters/imperial/headhuman.{nif,dds}`、candidate[1]=`meshes|textures/characters/imperial/headhuman.{nif,dds}`。"}
+  - {target: 0x0000D39E, status: hypothesis, text: "meshes\\characters\\imperial\\headhuman.nif       Oblivion - Meshes.bsa (0)                  372949095   0x0000D39E   54174   True"}
+  - {target: 0x0000129C, status: hypothesis, text: "textures\\characters\\imperial\\headhuman.dds     Oblivion - Textures - Compressed.bsa (1)   508844523   0x0000129C    4764   True"}
+  - {target: 0x00013640, status: hypothesis, text: "- 条件3（X 25 件から 3 件の机上解決）: **PASS**（事実 3: NPC_ `0x00013640` MODL / GoldenSaint `0x0001208F` ICON / Sheogorath `0x0005308E` MODL の 3 件を candidate index 1 で SI index 6/7 に実測 offset/size 付きで解決）"}
+  - {target: 0x703, status: hypothesis, text: "- 条件4（検索経路が SI を引けるかと制約確認）: **PASS**（事実 4: 大小文字無視・区切り両対応を `path.rs`/`lib.rs` で確認、`Data\\` prefix は非対応、SI flags 0x703 の XOR 圧縮処理を確認）"}
+  - {target: 0x42f610, status: hypothesis, text: "- exe の「最初にヒットした BSA が勝つ」優先方向と sticky の原典命令は、今回 `0x42f610` 内の `sArchiveList` コピー（0x42f734）・BSArchive 構築呼出（0x42f567）までしか objdump を再確認していない。優先方向は既存 `tmp/re/s60_io.md` / `docs/evidence/266` / `docs/evidence/272` の記述に基づく **[部分確定]**。また app が DLC を `sArchiveList` 末尾へ追記する順序は #266 でも port 側補完の仮定とされている。"}
+  - {target: 0x703, status: hypothesis, text: "- app バイナリを実機または host で動かしての SI Textures（flags 0x703）展開・描画の実行確認は、本レーンが read-only・ビルド/adb 禁止のため未実施（コード経路と BSA ヘッダ/エントリ実測のみ）。`Data\\` prefix が実際に渡された場合の失敗はコードと probe の机上確認で、実機ログは未確認。"}
 
 # v935 — SI BSA の候補順・選択分岐（Lane Y）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x10BA, 0x004FDE30, 0x4FAE80, 0x5169A0, 0x0011, 0x4FAB20, 0xB0AF48, 0x0012, 0x0013, 0x1000, 0x2000, 0x400
 evidence: 本文参照
 created: 2026-10-23
+split: none
 
 # V17 報告書: ScriptEffect 系オペコードは「出荷版で no-op」か
 

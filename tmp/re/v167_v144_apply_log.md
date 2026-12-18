@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x100, 0x4fbf90, 0x981F78, 0x981FB4, 0x154, 0x400000, 0x4B3750, 0x981C6B, 0xA28860, 0xA2D184, 0x0015, 0x00981FB4
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # v167_v144_apply_log.md — V144【要承認】訂正束14件 + V136 (4c) の適用ログ
 

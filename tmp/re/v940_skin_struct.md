@@ -6,6 +6,76 @@ kind: 確定
 targets: 0x74A390, 0x72C420, 0x72D860, 0x74A2D0, 0x74B220, 0x74C770, 0x7124A0, 0x72BD10, 0x72BDB0, 0x72CAA0, 0x72ED50, 0x72F210
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）"}
+  - {target: 0x00010ede, status: hypothesis, text: "upperbody         meshes\\characters\\_male\\upperbody.nif       403563570   0x00010ede  69342   103031    5c199a3edc4804ddf02dca2647f5cdd201092f2b1465a332c076f68775f0bbc0"}
+  - {target: 0x0000bb89, status: hypothesis, text: "lowerbody         meshes\\characters\\_male\\lowerbody.nif       398976175   0x0000bb89  48009    84154     a123cf2c1ce0d6d6547f55de9ce2beb506b26bdd2c95586dbdfedc3496726d45"}
+  - {target: 0x00017d0c, status: hypothesis, text: "hand              meshes\\characters\\_male\\hand.nif            398065144   0x00017d0c  97548   182623    387eeed0193bba3a74f02074d2e050d82d7fcd82b58d3c859b91471ebf478d41"}
+  - {target: 0x00007377, status: hypothesis, text: "foot              meshes\\characters\\_male\\foot.nif            398035585   0x00007377  29559    49123    5182e29c4afe5b1e20f92667cc0a36926ca8160b017ba009f5f1cbe521ecf6cd"}
+  - {target: 0x00017575, status: hypothesis, text: "femaleupperbody   meshes\\characters\\_male\\femaleupperbody.nif 397939980   0x00017575  95605   151391    fb0f331247bfa67bf9996044b7f0c807b69ff1665e8cd5f94cffbe0416bedf13"}
+  - {target: 0x0000ae36, status: hypothesis, text: "femalelowerbody   meshes\\characters\\_male\\femalelowerbody.nif 397895382   0x0000ae36  44598    76848    1a0eddd5f3d9aec4deadd4e8c72131ba23754ac0bf1d67ede79533213d0fcb56"}
+  - {target: 0x0001879f, status: hypothesis, text: "femalehand        meshes\\characters\\_male\\femalehand.nif     397795127   0x0001879f 100255   188651    b2ce46e1ccfdbfa0b80c27ebc11fc7fa13c83e1ca8579f4032a8d6af2d90943a"}
+  - {target: 0x00006db5, status: hypothesis, text: "femalefoot        meshes\\characters\\_male\\femalefoot.nif     397767042   0x00006db5  28085    49061    4dd588fb290aa7d1c83f330ee5255738e6c5b6f6c8cfbaddea161baed2f63151"}
+  - {target: 0x00002a4e, status: hypothesis, text: "khajiittail       meshes\\characters\\khajiit\\khajiittail.nif   382673335   0x00002a4e  10830    17828    e49aa6fabb2c52bb8a5185dd83630581d3d5a7f48a331eb77a5b0207c0e0c05f"}
+  - {target: 0x00002c24, status: hypothesis, text: "argonian_tail     meshes\\characters\\argonian\\tail.nif          338562882   0x00002c24  11300    17823    27eb77de8c01ea49d8fd9f9054dc89a18cb25595a5e471ba25496366ec392702"}
+  - {target: 0x14000004, status: hypothesis, text: "- 全ファイル `Gamebryo File Format, Version 20.0.0.4`（ver `0x14000004`）、`bsver=11`。"}
+  - {target: 0x00, status: hypothesis, text: "0x00     4     Ref (u32)        Data                     abs 10813 = 8 (NiSkinData block)"}
+  - {target: 0x04, status: hypothesis, text: "0x04     4     Ref (u32)        Skin Partition           abs 10817 = 9 (NiSkinPartition block; since 10.1.0.101)"}
+  - {target: 0x08, status: hypothesis, text: "0x08     4     Ptr (u32)        Skeleton Root            abs 10821 = 0 (NiNode 'Scene Root')"}
+  - {target: 0x0c, status: hypothesis, text: "0x0c     4     u32              Num Bones                abs 10825 = 9"}
+  - {target: 0x10, status: hypothesis, text: "0x10     4*N   Ptr[Num Bones]   Bones                    abs 10829..10865 = [10,11,12,13,14,15,16,17,18]（同 NIF の NiNode block index）"}
+  - {target: 0x00, status: hypothesis, text: "0x00     52       NiTransform             Skin Transform（root skin transform）: rotation f32[3][3] 36 B + translation f32[3] 12 B + scale f32 4 B"}
+  - {target: 0x34, status: hypothesis, text: "0x34     4        u32                     Num Bones（KhajiitTail abs 10917 = 9）"}
+  - {target: 0x38, status: hypothesis, text: "0x38     1        bool (u8)               Has Vertex Weights（abs 10921 = 1）"}
+  - {target: 0x39, status: hypothesis, text: "0x39     var      BoneData[Num Bones]     各エントリ:"}
+  - {target: 0x00, status: hypothesis, text: "+0x00  52       NiTransform             Skin Transform（rotation 36 + translation 12 + scale 4）"}
+  - {target: 0x34, status: hypothesis, text: "+0x34  16       NiBound                 Bounding Sphere: center f32[3] + radius f32（絶対 10974..10990）"}
+  - {target: 0x44, status: hypothesis, text: "+0x44  2        u16                     Num Vertices（絶対 10990 = 9）"}
+  - {target: 0x46, status: hypothesis, text: "+0x46  6*N      BoneVertData[NumVertices]  各 { u16 Vertex Index; f32 Weight } = 6 B（10992..11046）"}
+  - {target: 0x00, status: hypothesis, text: "0x00         4           u32                     Num Partitions（abs 13112 = 1）"}
+  - {target: 0x04, status: hypothesis, text: "0x04         var         SkinPartition[NumPartitions]  各エントリ（KhajiitTail entry_off=13116）:"}
+  - {target: 0x00, status: hypothesis, text: "+0x00      2           u16                     Num Vertices（13116 = 145）"}
+  - {target: 0x02, status: hypothesis, text: "+0x02      2           u16                     Num Triangles（13118 = 315）"}
+  - {target: 0x04, status: hypothesis, text: "+0x04      2           u16                     Num Bones（13120 = 9）"}
+  - {target: 0x06, status: hypothesis, text: "+0x06      2           u16                     Num Strips（13122 = 1）"}
+  - {target: 0x08, status: hypothesis, text: "+0x08      2           u16                     Num Weights Per Vertex（13124 = 4）"}
+  - {target: 0x0a, status: hypothesis, text: "+0x0a      2*NumBones  u16[NumBones]           Bones（palette; index into NiSkinData bone index; 13126..13144 = [0..8]）"}
+  - {target: 05000000, status: hypothesis, text: "- **NiSkinData 側**: `BoneVertData { u16 vertex_index; f32 weight }` = 6 B/項目、bone ごとの疎リスト（`BoneData[i].NumVertices` 個）。値は IEEE-754 little-endian f32、範囲は全スキンで最小非ゼロ `0.05000000`（実際の f32 は例 `0.05000000074505806`）〜最大 `1.00000000`、整数への量子化は無い。非ゼロ weight の分布は頂点ごとに 1〜4 本（`nz_per_vertex_dist` は全スキンで最大 4、5 本以上 0）。"}
+  - {target: 9604645e, status: hypothesis, text: "- **正規化**: partition の各頂点行の重み和は 8,173 行すべてで `1.0` に対し最大誤差 `5.960464477539063e-08`（f32 丸め）、min `0.999999940`、max `1.000000037`。NiSkinData 側も頂点和は 1.0（同じ頂点集合）、partition の重みは NiSkinData の同 vertex/bone と比較して最大差 `0`〜`5.9604645e-08`（全 bone-set mismatches = 0）[確定(命令)]。"}
+  - {target: 0x74A4B7, status: hypothesis, text: "- **0 の意味**: 重み `0.0` は「そのスロットは無効（各頂点の影響ボーンは最大 4、非ゼロは 1〜4 本）」を表すパディング。全 17 partition で `weight==0.0` のスロットの bone index は必ず `0`（`zero-w with nonzero bi = 0`、`min nonzero weight = 0.0500`）。頂点に非ゼロ重みが 0 本の行は 0 件 [確定(命令)]。`boneIndices` が無い場合の EXE 側読み手（0x74A4B7 の分岐）は `palette[k]` を直接使うが、今回の全 partition は `Has Bone Indices=1`。"}
+  - {target: 0x74A2D0, status: hypothesis, text: "- EXE のフォールバック生成（`0x74A2D0`）は partition が無い場合 `NiSkinData` から `0x72ED50` で partition を作り、`maxBonesPerVertex=4`、`maxBonesPerPartition=max(4, NiSkinData.NumBones)` を渡している（0x74A30F..0x74A349）[確定(命令)]。"}
+  - {target: 0x72F210, status: hypothesis, text: "- クラス登録/allocator: `NiSkinData` `0x72F210`（size 0x48, vtable `0xA80424`）、`NiSkinInstance` `0x72BD10`（size 0x2c, vtable `0xA684CC`）、`NiSkinPartition` `0x72CAA0`（size 0x10, vtable `0xA80384`）、`NiSkinPartition::Partition` ctor `0x72C420`（size 0x2c, vtable `0xA80378`）。"}
+  - {target: 0x731073, status: hypothesis, text: "- 登録呼び出し: `0x731073 push 0x72f210` / `0x731082 push 0x72bd10` / `0x731091 push 0x72caa0`。"}
+  - {target: 0x72BDB0, status: hypothesis, text: "- `NiSkinInstance` フィールドローダ **`0x72BDB0`**（vtable +0x20）: `0x72BE01 cmp DWORD PTR [ebp+0xd8],0xa010065`、`0x72BE0D..0x72BE18` で 10.1.0.101 以降は Skin Partition Ref (=+0x0c) を `0x7124A0`+`0x75FA90` でリンク、`0x72BDB0..0x72BE01` で Data Ref (=+0x08) を `0x7124A0` で読込（旧版の +0x0c は後述 `0x72BE70` 側で Data の partition から補完）、`0x72BE1D..0x72BE26` Skeleton Root (=+0x10)、`0x72BE29..0x72BE64` Num Bones (`0x7124D0`) と Bones ポインタ配列 (=+0x14) を alloc/fill。"}
+  - {target: 0x72F420, status: hypothesis, text: "- `NiSkinData` フィールドローダ **`0x72F420`**（vtable +0x1c）: `0x72F46E..0x72F472 [ebx+0xc]` に Skin Transform を `0x718B70` でロード、`0x72F47D..0x72F496` Num Bones (=+0x40)、`0x72F498..0x72F4D8` BoneData 配列 (+0x44, stride 0x4c, alloc 0x4c*N, ctor `0x72EF90`)、`0x72F4DF..0x72F536` Has Vertex Weights (version >= 0x0401000d), `0x72F7D5..` 各 BoneData: `0x718BB0` (+0x00 Skin Transform), `0x716EE0` (+0x34 Bounding Sphere), `0x72F7F0..` u16 Num Vertices (+0x48), weights 配列 (+0x44 ptr, 8 B/entry)。"}
+  - {target: 0x72F290, status: hypothesis, text: "- `NiSkinData` 旧版 Skin Partition Ref ローダ **`0x72F290`**（vtable +0x20）: version `0x04000001 <= v < 0x0A010065` のときだけ `0x7124A0`→`0x75FA90` で +0x08 に Ref を読む。"}
+  - {target: 0x72E010, status: hypothesis, text: "- `NiSkinPartition` フィールドローダ **`0x72E010`**（vtable +0x1c）: `0x72E043..0x72E062` stream `[edi+0x21c]` vtable+4 で u32 Num Partitions を `[esi+0x8]` に読む、`0x72E064..0x72E0B6` `0x2c*N` 要素配列を alloc (`0x984BCF`, ctor `0x72C420`/dtor `0x72C450`) して `[esi+0xc]` に格納、`0x72E0C6..0x72E0DD` 各要素を **`0x72D860`** で読む。"}
+  - {target: 0x72D860, status: hypothesis, text: "- `0x72D860`（partition 1 要素の読み手）のファイル→ランタイム対応:"}
+  - {target: 0x1c, status: hypothesis, text: "- 5×u16 → `+0x1c`(NumVertices), `+0x1e`(NumTriangles), `+0x20`(NumBones), `+0x22`(NumStrips), `+0x24`(NumWeightsPerVertex)（`0x72D883..0x72D90A`）。"}
+  - {target: 0x04, status: hypothesis, text: "- `u16[NumBones]` → `+0x04` pointer（`0x72D90C..0x72D94A`）。"}
+  - {target: 0x0c, status: hypothesis, text: "- HasVertexMap + `u16[NumVertices]` → `+0x0c` pointer（`0x72D94F..0x72D9C9`）。"}
+  - {target: 0x08, status: hypothesis, text: "- HasVertexWeights + f32[NumVertices*nwpv] → `+0x08` pointer（`0x72D9CC..0x72DA55`）。"}
+  - {target: 0x18, status: hypothesis, text: "- Strip Lengths → `+0x18` pointer、faces/indices → `+0x14` pointer（`0x72DA58..0x72DB55`）。"}
+  - {target: 0x10, status: hypothesis, text: "- HasBoneIndices + u8[NumVertices*nwpv] → `+0x10` pointer（`0x72DB58..0x72DBA3`）。"}
+  - {target: 0x220, status: hypothesis, text: "- 別ストリーム（`[stream+0x220]`）用の並行 reader として `0x72E100` / `0x72DBC0` がある（役割は NIF load とは別経路。詳細未確認）[部分確定]。"}
+  - {target: 0x74A390, status: hypothesis, text: "- **`0x74A390`**（per-vertex CPU skinning 本体、arg: NiSkinInstance*, partition*, ...）:"}
+  - {target: 0x08, status: hypothesis, text: "- NiSkinInstance +0x08 → NiSkinData (`0x74A39E`)、+0x10 Skeleton Root +0x64 world を `0x718A80` (`0x74A3AC..0x74A3B2`)、NiSkinData +0x0c root skin transform を `0x53D7A0` (`0x74A3C4..0x74A3C7`)、+0x44 bone_data array (`0x74A3E7`)。"}
+  - {target: 0x0c, status: hypothesis, text: "- partition +0x0c の vertex_map から元頂点 index を取得 (`0x74A42D..0x74A434`)、shape data `[+0xb4]` の positions/normals (`+0x1c`/`+0x20`) を読む (`0x74A412..0x74A451`)。"}
+  - {target: 0x24, status: hypothesis, text: "- ループ回数 = partition +0x24 NumWeightsPerVertex (`0x74A487`, `0x74A66E`)。"}
+  - {target: 0x10, status: hypothesis, text: "- bone index: partition +0x10 BoneIndices があれば `[vertexIndex*nwpv + k]` (`0x74A4B7..0x74A4C3`)、無ければ palette[k] (`0x74A4D0..0x74A4D3`) → palette `partition+0x04` (`0x74A4C7..0x74A4CA`) → global bone index。"}
+  - {target: 0x14, status: hypothesis, text: "- bone 行列: `NiSkinInstance+0x14` Bones 配列の node pointer (`0x74A4D7..0x74A4E4`)、node+0x64 world 行列と `boneData + globalBoneIndex*0x4c` の skin transform (`0x74A4E7..0x74A50A`) を合成し、weight は partition +0x08 の float 配列を `vertexIndex*16 + k*4` で読む (`0x74A49D..0x74A4A9`, `0x74A53F..0x74A546`)。"}
+  - {target: 0x74A390, status: hypothesis, text: "- この `0x74A390` を呼ぶ 3 関数: **`0x74B220`**（`0x74B22E` 呼出）、**`0x74B3C0`**（`0x74B523`/`0x74B53C`/`0x74B555` 呼出）、**`0x74B7A0`**（`0x74B91F`/`0x74B938` 呼出）。いずれも partition array を `idx * 0x2c + [partitionObj+0xc]` で参照し（`0x74B2B4`, `0x74B44D`, `0x74B836`）、`+0x1c` NumVertices、`+0x1e` NumTriangles、`+0x22` NumStrips、`+0x14` faces/indices を読む（`0x74B44D..0x74B52C`）[確定(命令)]。"}
+  - {target: 0x74C770, status: hypothesis, text: "- これらは **`0x74C770`** から呼ばれる。`0x74C770` は `[esi+0x5c]` 個の配列から `0x9859DD`（MSVC `rand()`: `(state*0x343fd+0x269ec3)>>16 & 0x7fff`）で index を選び、`[edi+0xb8]` が非 NULL なら `0x74C83D`(→`0x74B3C0`) / `0x74C87A`(→`0x74B7A0`) / `0x74C8B7`(→`0x74B220`) へ分岐、スキン無しなら `0x74C85E`→`0x74BCD0` / `0x74C89B`→`0x74AE30` / `0x74C8D8`→`0x74AD30` へ分岐する（`0x74C7F7..0x74C8EA`）。`0x74A390` は 3 頂点分呼ばれ（`0x74B523/53C/555` 等）、ランダム三角形のサンプリング/位置計算に使われる。**rand を使い 1 回の呼び出しで 1 三角形だけ処理するため、これは全メッシュ描画ではなくスキン付きメッシュのランダムサンプル経路（スキン付きパーティクル等）と見られる** [部分確定]。"}
+  - {target: 0x74C81F, status: hypothesis, text: "- スキン付きコンテキストの partition 未生成時は `0x74C81F`→`0x74A2D0` が `NiSkinData` から partition を生成して `+0x8` に `0x75FA90` で保持する（`0x74A2D0..0x74A36F`、`0x72C980` で size 0x10 / vtable `0xA80384` の NiSkinPartition を初期化、`0x72ED50` で構築）[確定(命令)]。"}
+  - {target: 0x00, status: hypothesis, text: "- `NiSkinData` 先頭の **root Skin Transform S**（52 B、offset 0x00）は `NiSkinData` の `+0x0c` にあり、`NiSkinInstance` の `Bones` 配列が指す各 NiNode の bind world 行列 `W_i` と組み合わせて、`BoneData[i]` の 52 B Skin Transform `B_i` を次の関係で決める:"}
+  - {target: 0x00002a4e, status: hypothesis, text: "BSA offset / size_field       382673335 / 0x00002a4e                     403563570 / 0x00010ede"}
+  - {target: 0x72E010, status: hypothesis, text: "- 条件4（NiSkinPartition の分裂の意味と EXE 読み手/実行時消費 VA）: **PASS**。partition は bone palette 制限付き submesh（hand のみ 2 分割、他は 1）、strip 1 本で `NumTriangles=strip_len-2`（非縮退は shape data と一致）、`vertex_map` はローカル→元頂点。読み手 VA `0x72E010`→`0x72D860`、`NiSkinInstance` `0x72BDB0`、`NiSkinData` `0x72F420`/`0x72F290`、allocator `0x72BD10`/`0x72F210`/`0x72CAA0`/`0x72C420`、実行時 skinning 消費 `0x74A390` と呼出元 `0x74B220`/`0x74B3C0`/`0x74B7A0`/`0x74C770`、フォールバック構築 `0x74A2D0`→`0x72ED50` を VA 付きで記載。"}
+  - {target: 0x00, status: hypothesis, text: "- 条件5（bind pose の決定要素）: **PASS**。`NiSkinData` root Skin Transform S（offset 0x00, 52 B）+ 骨格/同梱 NiNode world W_i から `BoneData[i].Skin Transform B_i = inverse(S∘W_i)`（全 15 スキン最大残差 3.87e-5）、`v_world = S^-1 v_mesh` を bbox/座標で実測、S 無視時の不一致（最大 112.05）も提示。"}
+  - {target: 0x74A390, status: hypothesis, text: "- **GPU キャラクター描画経路の `NiSkinPartition` 消費関数**: 本レーンで特定した実行時消費は `0x74A390`（CPU スキニング頂点計算）と、`rand()` でメッシュ/三角形を選ぶ `0x74C770`→`0x74B220/B3C0/B7A0` 経路（スキン付きメッシュのサンプリング、スキン付きパーティクル等と推定 [推測]）。通常のキャラクター全メッシュ描画が GPU シェーダ `Bones` パレット/頂点属性をどの VA で構築するか（`SkinModelViewProj`/`Bones` 定数、NiGeometry 側の skin ポインタ経路）は確定できていない [未確認]。"}
+  - {target: 0x72E100, status: hypothesis, text: "- `0x72E100` / `0x72DBC0`（stream `+0x220` 経路）および `0x72F750`（同経路の NiSkinData 版）の実行時用途（別ストリームでのロード/複製/セーブのどれか）は未確定 [部分確定]。"}
+  - {target: 0x26, status: hypothesis, text: "- `NiSkinPartition::Partition` の `+0x26` / `+0x28` の実行時フィールドの意味（ctor `0x72C420` が +0x28 を 0 初期化、loader `0x72D860` では未設定）は未追跡 [未確認]。"}
+  - {target: 0x18, status: hypothesis, text: "- `NiSkinInstance` ランタイムの `+0x18`〜`+0x28` フィールド（allocator が `+0x18=-1` その他 0 初期化）の役割は本レーンでは未追跡 [未確認]。"}
 
 # v940 — 体部 NIF の NiSkinInstance / NiSkinData / NiSkinPartition 構造とボーン索引・bind pose（Lane AG）
 

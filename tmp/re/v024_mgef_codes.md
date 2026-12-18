@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x00000000, 0x417551, 0x418651, 0x68DA10, 0x9FEA90, 0x413A90, 0x417AF0, 0x4180C9, 0x4FB580, 0x504050, 0x6126B0, 0x613880
 evidence: 本文参照
 created: 2026-10-23
+split: none
 
 # V24 — MGEF fourcc コード空間の確定と名空間区分 (Oblivion.exe v1.2.0416)
 

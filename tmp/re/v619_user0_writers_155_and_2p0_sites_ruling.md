@@ -6,6 +6,23 @@ kind: 裁定
 targets: 0xFAE, 0xA379B4, 0x578F60, 0x582160, 0x585190, 0x589B70, 0x40C, 0x57D, 0x57D50B, 0x58CEB0, 0x593AB8, 0x595714
 evidence: 確定(命令), 部分確定
 created: 2026-11-21
+split: none
+claims:
+  - {target: 0xFAE, status: hypothesis, text: "# v619 — 数字の是正と V-618-1/2 の決着: `0xFAE` 完全表（322 一致）・真の引数窓で書き手 **155**・user0=2.0 の書き手 **29 箇所**・汎用フラグ仮説の支持"}
+  - {target: 0xFAE, status: hypothesis, text: "### `push 0xFAE`（全 322 が push 形。mov/cmp 形は 0）の dist × callee"}
+  - {target: 0xFAE, status: hypothesis, text: "- **trait が arg1(`[esp+4]`) に残る条件**＝`push 0xFAE` の後、call までに **`push` / `sub esp` が無い**こと（`mov reg,<tile>`＝this 設定は引数ではない）。"}
+  - {target: 0xA379B4, status: hypothesis, text: "**形検索**（境界整合に依存しない）: `fld dword [0xA379B4]`（2.0）の近傍 40 バイトに `push 0xFAE` があり、直後の call が `0x58CEB0 UpdateFloat` のもの:"}
+  - {target: 0xFAE, status: hypothesis, text: "| 探索形 | 総数 | 近傍に push 0xFAE | うち直後 call = UpdateFloat |"}
+  - {target: 0xA379B4, status: hypothesis, text: "| `fld dword [0xA379B4]` | 386 | **30** | **29**（1 は GetFloat） |"}
+  - {target: 0xA379B4, status: hypothesis, text: "| `fcomp dword [0xA379B4]` | 121 | 64 | 0（大半は `0x582160`/`0x589B70`/`0x578F60` へ＝**読み手**） |"}
+  - {target: 0x57D50B, status: hypothesis, text: "- **書き手 29 箇所**（先頭）: `0x57D50B`・`0x59605E`・`0x59C791`・`0x5A0C83`・`0x5A0CDD`・`0x5A10C2`・`0x5A2819`・`0x5A2B6D`・`0x5A7262`・`0x5A7752`・`0x5AC815`・`0x5AC960`・`0x5AE654`・`0x5B0778`・`0x5B5A30`・`0x5B5A4A`・`0x5B5A61`・`0x5B8B8A`・`0x5B9B9A`・`0x5B9CBD`・`0x5BA24A`・`0x5BBF69`・`0x5BE821`・`0x5BF99B`・`0x5C1C2D`・`0x5C3907`・`0x5D6F19`・`0x5DBCE3`・`0x5DBD10`。"}
+  - {target: 0x57D, status: hypothesis, text: "- **多数のメニュー（0x57D..〜0x5DB..）に分散** → **汎用**。"}
+  - {target: 0xA379B4, status: hypothesis, text: "- 読み手: `fcomp [0xA379B4]` 121 箇所（うち 64 が `push 0xFAE` 近傍）。判定先は `0x582160 InterfaceManager_GetSingleton`・`0x589B70 GetTileMenu`・`0x578F60 IsMenuMode` 等。"}
+  - {target: 0x585190, status: hypothesis, text: "- 汎用経路: **`0x585190 Menu::EnableMenu` の callers = 46**（`0x593AB8`/`0x595714`/`0x5963FA`/… 多数のメニュー処理）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- → **v617 の「menuRoot.user0==2.0 が chargen 構築のゲート」は、より正確には「汎用の UI アクティブフラグをゲートに使っている」**。chargen 固有の入口は **builder `0x5CA010` の `0x40C` 直値**の側。"}
+  - {target: 0xB38F70, status: hypothesis, text: "- `0xB38F70..0xB39068` の 31 件は、**ラベル文字列**（`string`(0xFDE) や user\\* の文字列側へ行く）と**ページ識別子**（user0 の比較相手／`onlyif` の `eq` 右辺）が混在。"}
+  - {target: 0x585190, status: hypothesis, text: "- `callers_of(0x585190)` = 46。"}
+  - {target: 0xFAE, status: hypothesis, text: "- 全 322 が `push 0xFAE` 形（mov/cmp 形 0）。"}
 
 # v619 — 数字の是正と V-618-1/2 の決着: `0xFAE` 完全表（322 一致）・真の引数窓で書き手 **155**・user0=2.0 の書き手 **29 箇所**・汎用フラグ仮説の支持
 

@@ -6,6 +6,29 @@ kind: 裁定
 targets: 0x134, 0x100, 0xB0613C, 0x3E9, 0x406, 0x41B, 0x55e000, 0xB13970, 0xB3A6E0, 0xFA8
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-18
+split: none
+claims:
+  - {target: 00587B20, status: hypothesis, text: "# v543 — メニューシステム確定（**`FUN_00587B20`＝singleton `DAT_00b3a708` の lazy getter（alloc(1)+4E4A10(0x33)）**／**`FUN_00587D20`＝窓 ID 1001..1051 の巨大 switch メニューファクトリ（47 case・case ごと `alloc(size)`→専属 ctor 呼び＝登録テーブルは存在せず switch そのもの）**／**`DAT_00b3a6e0`（582160 singleton）＝`FUN_005802B0` が `alloc(0x134)` 後に ctor 実行する UI マネージャ lazy 生成**）・**v542 注記: AC20 の `call 55E000` は引数順 (0x1A, &arr) が見えており docs 2 引数仕様の bulk 解釈は [未確定] に格下げ（26 エントリ・受けた配列は [確定]）**（V-543-1..2 完遂・V-543-3 追跡継続・旧残点 V-406-3 継続第73弾）"}
+  - {target: 00587B20, status: hypothesis, text: "| **V-543-1: `FUN_00587B20`** | **[確定]（命令＋docs L292808）＝singleton `DAT_00b3a708` の lazy getter** | `if (create && DAT_00b3a708==0) { p=FUN_00401F00(1); DAT_00b3a708 = p（alloc 結果そのもの）; FUN_004E4A10(0x33)（型 0x33=51 の生成通知系を後追い） }` ＝**1 バイト object を作り、生成後に `FUN_004E4A10(0x33)` を呼ぶ薄いラッパ**。591C50（v542）の第1引数 1 は「create=true」。クラス名なし（1 バイト singleton）。 |"}
+  - {target: 00587D20, status: hypothesis, text: "| **V-543-1: `FUN_00587D20`（メニュークラス登録）** | **[確定]（命令＋docs L292936）＝窓 ID ごとの巨大 switch ファクトリ。別テーブルは無い [確定負]** | `switch(windowID)` **case 0x3E9(1001)..0x41B(1051)**（47 case・欠番 1029/1031/1033/1050 ほか）: 各 case は **`FUN_00401F00(size)`→成功時 `FUN_005XXXX0()`（窓別専属 ctor・thiscall 化して menu 返却）**。size 例: 1001=0x100→`5BC450`／1004=0x94→`5A6780`／1007=0x74→`5AD0D0`（close ゲート 1004/1007 の実体）／1030=0x406→`596EF0`（v536 の `588BD0(0xFA8)` 近傍クラスタ）／1051→`5879C0`。→ **「menu class registry」はコード内 switch そのもの**（\"Cant find menu class\" は 587B20 側の singleton 不在時に 591C50 が出す）。窓 ID↔ctor 対応表（47 組）を v543_2 (a) に機械抽出済み（台帳 row へ転記）。 |"}
+  - {target: 00b3a6e0, status: hypothesis, text: "| **V-543-2: `DAT_00b3a6e0`（`582160` singleton）の生成元** | **[確定]（命令＋docs L288691..704）** | `582160(create, arg2)` 内: **`if (create && DAT_00b3a6e0==0) { p=FUN_00401F00(0x134); DAT_00b3a6e0 = p ? FUN_005802B0(p) : 0; }` ＋ `FUN_00581CC0(arg2)` 追撃**。`5802B0`＝**size 0x134 の UI マネージャ ctor**（+0x74/+0x78/+0x54..0x70/+0xc8..0xdc 群を 0/fldz 初期化＝窓スタック／hover／ドラッグ状態らしきレイアウト）。vtable store はこの窓に無く基底/後続 call 側 [部分確定]。クラス名は一次証拠なし（[未確定]、生成元・size・初期化フィールドは確定）。 |"}
+  - {target: 0x14, status: hypothesis, text: "| **V-543-3: AC20 の 26 エントリ** | **[部分確定]→注記訂正** | 実バイト: `lea eax,[esp+0x14]; push eax; push 0x1A; mov ecx,0xB0613C; call 55E000`＝**push 順が (0x1A, &arr)** で docs の `55E000(map,&keyslot)` 2 引数と噛み合わない。**v542 の「26 エントリ検索」は「引数 0x1A（=26）と受ける配列 [esp+0x14..] が AC20 に存在」まで [確定]、55E000 のバリアント/ループ機構は [未確定]**。キー値の列挙（[esp+0x14] の事前書込み）も AC20 窓内に対応命令が見つからず（＝0 クリアのみ）→「0 始まり 26 個の formID スロット配列」と解釈するのが整合（base game 低 formID 群）だが [推定]。 |"}
+  - {target: 004e4a10, status: hypothesis, text: "else        FUN_004e4a10(0x33);       // 生成通知（型 0x33=51）"}
+  - {target: 004e4a10, status: hypothesis, text: "FUN_004e4a10(0x33);                   // 設定後にもう一度"}
+  - {target: 0x100, status: hypothesis, text: "1001->5BC450(0x100) 1002->5A9B00(0x58) 1003->5D9AD0(0xB4) 1004->5A6780(0x94) 1005->5A4660(0x5C)"}
+  - {target: 0x28, status: hypothesis, text: "1006->5A7FE0(0x28) 1007->5AD0D0(0x74) 1008->597A90(0x68) 1009->59E4E0(0x98) 1010->5A8DF0(0x44)"}
+  - {target: 0x38, status: hypothesis, text: "1011->5A3BE0(0x38) 1012->5D6870(0x50) 1013->5BD960 1014->5AF310 1015->5BD580 1016->5C04F0"}
+  - {target: 00401f00, status: hypothesis, text: "p = FUN_00401f00(0x134);"}
+  - {target: 0x14, status: hypothesis, text: "44AC51 lea eax,[esp+0x14] / 44AC55 push eax / 44AC56 push 0x1a / 44AC58 mov ecx,0xb0613c"}
+  - {target: 0x1c, status: hypothesis, text: "44ACDF mov [esp+0x1c],ebx(=0) / 44ACDF call 0x55e000"}
+  - {target: 0x1A, status: hypothesis, text: "→ push 順が (0x1A, &arr)。docs の 55E000 は (map,&keyslot) 2 引数で、この窓の呼び出し規約と一致しない"}
+  - {target: 0x33, status: hypothesis, text: "- **V-543-1 完遂**: メニュー登録機構は「switch の中身がそのまま ctor 対応表」（47 窓）。`587B20` は 1 バイト singleton＋型 0x33 manager 取得のラッパと確定。"}
+  - {target: 0xB3A6E0, status: hypothesis, text: "- **V-543-2 完遂（生成元）**: `0xB3A6E0`＝size 0x134 UI マネージャ（`5802B0` ctor、+0x74=0/fldz 等初期化レイアウト確認）。クラス名の一次証拠は無く [未確定] のまま。"}
+  - {target: 0x14, status: hypothesis, text: "- **V-543-3 格下げ**: v542 の [確定] 表現を「件数 26・配列 [esp+0x14..] 受信は確定／機構は未確定」に訂正（推測排除）。"}
+  - {target: 0x14, status: hypothesis, text: "2. AC20 の `call 55E000` 規約の決着（55E000 の複数プロトタイプ有無＝docs を関数先頭から全行読む／あるいはこの call が別関数か）＋キー配列 [esp+0x14] の書込み元【中】"}
+  - {target: 004E4A10, status: hypothesis, text: "3. `FUN_004E4A10(0x33)`＝型 manager 取得 API の本体（type→manager テーブル）【低】"}
+  - {target: 0xB13970, status: hypothesis, text: "- **移植側 UI**: メニュー窓は「ID 1001..1051 の switch ファクトリ＋窓ごとの ctor（サイズ指定 alloc）」で生成。本文（tile）配列は v542 の `NiTArray<Tile*>`（0xB13970）に **id−1001** インデックスで積まれる（両者は同一 ID 空間）。"}
+  - {target: 0xB0, status: hypothesis, text: "- **582160(0,1) の +0xB0 pending バイト（v540）は 0x134 マネージャのフィールド**と判明（5802B0 窓で +0xdc byte 等を初期化しているレイアウトに含む）。"}
 
 # v543 — メニューシステム確定（**`FUN_00587B20`＝singleton `DAT_00b3a708` の lazy getter（alloc(1)+4E4A10(0x33)）**／**`FUN_00587D20`＝窓 ID 1001..1051 の巨大 switch メニューファクトリ（47 case・case ごと `alloc(size)`→専属 ctor 呼び＝登録テーブルは存在せず switch そのもの）**／**`DAT_00b3a6e0`（582160 singleton）＝`FUN_005802B0` が `alloc(0x134)` 後に ctor 実行する UI マネージャ lazy 生成**）・**v542 注記: AC20 の `call 55E000` は引数順 (0x1A, &arr) が見えており docs 2 引数仕様の bulk 解釈は [未確定] に格下げ（26 エントリ・受けた配列は [確定]）**（V-543-1..2 完遂・V-543-3 追跡継続・旧残点 V-406-3 継続第73弾）
 

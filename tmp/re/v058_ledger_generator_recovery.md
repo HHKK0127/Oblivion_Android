@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x0016, 0xB0AF48, 0x001E, 0x4FAE80, 0x5045E0, 0x977C50, 0x0015, 0x0017, 0x0018, 0x0019, 0x4FAA80, 0x5045A0
 evidence: 本文参照
 created: 2026-10-24
+split: none
 
 # V58: Script VM MISS ハンドラ台帳（§67）生成スクリプト／選択規則の復元調査
 

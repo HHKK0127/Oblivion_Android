@@ -6,6 +6,104 @@ kind: 確定
 targets: 0x595c70, 0xFB5, 0xFCA, 0x588bd0, 0x595C00, 0x595cd0, 0x9828c0, 0x578813, 0x595DA0, 0x58C5EB, 0x595BE0, 0x7fffffff
 evidence: 確定(命令), 部分確定
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x595c70, status: hypothesis, text: "2. `0x595c70` と `0x595cd0` のドラッグ経路を読み、px → value の換算、クランプ（min/max）、つまみ外クリックの jump 処理を命令で示す。Lane B の `Δpx × range / 501` と `marker.user8 = 501/range` を検算する（定数 501 の出所、user8 の計算元）。"}
+  - {target: 0x578813, status: hypothesis, text: "5. 追加: scroll の `<hr>` は `0x578813` で改行 +2（`<p>` と同じ、改ページなし）。`max = text.height - window.height + 30` の陰性対照に `<hr>` の行高押し上げ分（2 行 × 行高）が正しく乗ることを数値で含める。"}
+  - {target: 0xA2FAA0, status: hypothesis, text: "0xA2FAA0 = double 0.5              ; cursorY 式の半分"}
+  - {target: 0xA6B1F0, status: hypothesis, text: "0xA6B1F0 = float  -1000000000.0    ; drag の accumulator reset sentinel (-1e9)"}
+  - {target: 0xA2F948, status: hypothesis, text: "0xA2F948 = float  1.0              ; BookMenu.user0 == &false; (Scroll) 判定"}
+  - {target: 0xA53954, status: hypothesis, text: "0xA53954 = float  -2.0             ; book 分岐 solo"}
+  - {target: 0xA379B4, status: hypothesis, text: "0xA379B4 = float  2.0              ; &true;"}
+  - {target: 0xA6B328, status: hypothesis, text: "0xA6B328 = float  -99999.0         ; 596020 の user6 reset pulse"}
+  - {target: 0xA6B324, status: hypothesis, text: "0xA6B324 = float  80.0             ; 別クラスの初期化値（BookMenu 非使用）"}
+  - {target: 0xA6A4A0, status: hypothesis, text: "0xA6A4A0 = \"height\"  (0xFCA の名前登録 0x58AB1C)"}
+  - {target: 0xA6A388, status: hypothesis, text: "0xA6A388 = \"user7\"   (0xFB5 の名前登録 0x58ACF8)"}
+  - {target: 0xA68A94, status: hypothesis, text: "0xA68A94 = \"/FONT\", 0xA68A9C = \"HR\", 0xA61EB4 = \"P\", 0xA68AA0 = \"BR\""}
+  - {target: 0xA6B334, status: hypothesis, text: "- BookMenu vtable `0xA6B334`（ctor `0x595BE0` が `mov [esi],0xA6B334`）:"}
+  - {target: 0x595C40, status: hypothesis, text: "slot0  0x595C40 (scalar deleting dtor)"}
+  - {target: 0x595C00, status: hypothesis, text: "slot1  0x595C00 (id→ptr キャッシュ: 0xB→[esi+0x28]=bar, 0xC→[esi+0x2C]=marker)"}
+  - {target: 0x595C70, status: hypothesis, text: "slot2  0x595C70 (drag start)"}
+  - {target: 0x595FC0, status: hypothesis, text: "slot3  0x595FC0 (event 0x1F/0x20)"}
+  - {target: 0x595CD0, status: hypothesis, text: "slot8  0x595CD0 (drag update)"}
+  - {target: 0x595DA0, status: hypothesis, text: "slot10 0x595DA0 (tick: ホイール pulse / 変化検知)"}
+  - {target: 0x595FA0, status: hypothesis, text: "slot12 0x595FA0 (event 0x20)"}
+  - {target: 0x595C30, status: hypothesis, text: "slot13 0x595C30 (ret 0x402)"}
+  - {target: 0x725DA0, status: hypothesis, text: "slot14 0x725DA0"}
+  - {target: 0x595C00, status: hypothesis, text: "- `<include>` なし。`id` が無いので BookMenu C++ から参照できない（`0x595C00` は id 11/12 のみ）。`[確定(命令)]`＋`[部分確定]`"}
+  - {target: 0x595DA0, status: hypothesis, text: "手動/ホイール     user9        down.clicked-up.clicked（:368-372） marker.user10 が copy（:157）／marker.user9 は wheel pulse 0x595DA0"}
+  - {target: 0xA379B4, status: hypothesis, text: "- `&false;=1.0` / `&true;=2.0`（v910 §0、`0xA379B4=2.0`）。`[部分確定]`"}
+  - {target: 0x595C70, status: hypothesis, text: "### 2. drag 経路（`0x595C70` / `0x595CD0`）"}
+  - {target: 0x595C70, status: hypothesis, text: "#### 2-a. 入口条件と slot2 `0x595C70`（drag start offset）"}
+  - {target: 0xc, status: hypothesis, text: "595c73  cmp DWORD PTR [esp+0xc],0xc    ; 先頭 stack 引数（sub esp,8 後）== 0xC = marker id 12 のときだけ"}
+  - {target: 0x595cc0, status: hypothesis, text: "595c7b  jne 0x595cc0"}
+  - {target: 0x582160, status: hypothesis, text: "595c82  call 0x582160                  ; InterfaceManager 取得 (push 0,1)"}
+  - {target: 0x57d7f0, status: hypothesis, text: "595c8c  call 0x57d7f0                  ; 仮想画面高 H（globals 0xb06c4c/0xb06c50 の比×1280.0、0 時 960.0）"}
+  - {target: 0xa2faa0, status: hypothesis, text: "595c9a  fmul QWORD [0xa2faa0]          ; * 0.5"}
+  - {target: 0x28, status: hypothesis, text: "595ca0  fadd DWORD [edi+0x28]          ; + InterfaceManager.cursorY（0x57f490 が input から複写）"}
+  - {target: 0x8, status: hypothesis, text: "595ca3  fsubr QWORD [esp+0x8]          ; H - (0.5H + cursorY) = 0.5H - cursorY"}
+  - {target: 0x9828c0, status: hypothesis, text: "595ca7  call 0x9828c0                  ; ftol（cvttsd2si、切り捨て）→ cursorY(int)"}
+  - {target: 0x2c, status: hypothesis, text: "595cac  mov ecx,[esi+0x2c]             ; marker（[+0x2c] は 0x595C00 が id 0xC で格納）"}
+  - {target: 0x588cf0, status: hypothesis, text: "595cb3  call 0x588cf0                  ; absY(marker)"}
+  - {target: 0x14, status: hypothesis, text: "595cb8  fisub [esp+0x14]               ; absY(marker) - cursorY"}
+  - {target: 0x38, status: hypothesis, text: "595cbd  fstp DWORD [esi+0x38]          ; drag offset を保存"}
+  - {target: 0xC, status: hypothesis, text: "- 入口条件の 0xC はイベントコードではなく要素 id 12（`0x595C00`: `sub eax,0xB` で `[ecx+0x28]`=arg1、さらに `sub eax,1` で `[ecx+0x2c]`=arg1。bar id=11、marker id=12）。v910 の「arg1==0xC」は stack 引数位置の表記揺れで、実体は先頭 stack 引数。`[確定(命令)]`"}
+  - {target: 0x595CD0, status: hypothesis, text: "#### 2-b. slot8 `0x595CD0`（drag update・px→value・書込）"}
+  - {target: 0xc, status: hypothesis, text: "595cd3  cmp [esp+0xc],0xc ; jne 595d91        ; marker id 12 のときだけ"}
+  - {target: 0x582160, status: hypothesis, text: "595ce6  call 0x582160 ; 595cf0..595d0b        ; 2-a と同じ cursorY(int) を再計算"}
+  - {target: 0x38, status: hypothesis, text: "595d10  fld [esi+0x38] ; 595d1a fiadd [esp+0x14] ; fstp [esp+0x8]"}
+  - {target: 0x28, status: hypothesis, text: "595d13  mov ecx,[esi+0x28]                    ; bar"}
+  - {target: 0x588cf0, status: hypothesis, text: "595d22  call 0x588cf0                         ; absY(bar)"}
+  - {target: 0x8, status: hypothesis, text: "595d27  fsubr [esp+0x8]                       ; desiredMarkerOffset = newOffset - absY(bar)"}
+  - {target: 0x2c, status: hypothesis, text: "595d2b  mov ecx,[esi+0x2c]                    ; marker"}
+  - {target: 0xfb6, status: hypothesis, text: "595d2e  push 0xfb6 ; 595d37 call 0x588bd0     ; GetFloat(marker, user8)"}
+  - {target: 0x8, status: hypothesis, text: "595d3c  fdivr [esp+0x8]                       ; value = desiredMarkerOffset / marker.user8"}
+  - {target: 0x18, status: hypothesis, text: "595d44  fstp DWORD [esp+0x18]                 ; float 保存"}
+  - {target: 0xa6b1f0, status: hypothesis, text: "595d48  fld DWORD [0xa6b1f0]                  ; -1e9"}
+  - {target: 0xfb3, status: hypothesis, text: "595d4e..595d56 SetFloat(bar, 0xfb3=user5, -1e9)"}
+  - {target: 0x14, status: hypothesis, text: "595d5b  fld [esp+0x14] ; 595d5f call 0x9828c0 ; ftol(切り捨て) → int"}
+  - {target: 0x14, status: hypothesis, text: "595d64  mov [esp+0x14],eax ; 595d68 fild      ; int→float"}
+  - {target: 0xfb3, status: hypothesis, text: "595d6c..595d78 SetFloat(bar, 0xfb3=user5, trunc(value))"}
+  - {target: 0xfb3, status: hypothesis, text: "595d7d  fldz ; 595d7f..595d8b SetFloat(bar, 0xfb3=user5, 0.0)"}
+  - {target: 0x588BD0, status: hypothesis, text: "- 換算式: `value = (cursorY + dragOffset - absY(bar)) / user8`。まばたきの増分は `Δvalue = ΔcursorY / user8`。`user8` は `0x588BD0(marker, 0xFB6)` の戻り float。`[確定(命令)]`"}
+  - {target: 0x9828C0, status: hypothesis, text: "- この関数内に clamp の比較/分岐は無い（`[確定(命令)(negative)]`）。`value` は `0x9828C0` で切り捨て整数化した後、bar.user5 に 3 回書くだけ。"}
+  - {target: 0x58C5C3, status: hypothesis, text: "- 上限制限 `min: parent.user2 - parent.user1`（`:145-148`）→ 演算子 `0x58C5C3`"}
+  - {target: 0x58C5EB, status: hypothesis, text: "- 下限制限 `max: 0`（`:149`）→ 演算子 `0x58C5EB`"}
+  - {target: 0x58C5EB, status: hypothesis, text: "- range 自身 `_scrollable_range = max(user2 - user1, 0)`（`:40-44`）も `0x58C5EB`"}
+  - {target: 0x58C427, status: hypothesis, text: "- 加算/減算/乗算は `0x58C427` (add) / `0x58C438` (sub) / `0x58C449` (mul)"}
+  - {target: 0x595C00, status: hypothesis, text: "- つまみ外クリックの jump 処理: 専用 C++ ハンドラなし。`vertical_scroll_topside` / `vertical_scroll_bottomside` は `target=true`・`id=&generic;` の rect（prefab:47-76）で、clicked が立つと `_value_scrolled_to` の第 2 項 `(bottomside.clicked - topside.clicked) * parent().user4`（`:133-137`）が `±1 × 588` を加算する。BookMenu の `0x595C00` は id 0xB/0xC しか受けない。`[確定(命令)]`（C++ 側の受け口が無いこと）＋`[部分確定]`（clicked→式評価の配線は既存 canon）"}
+  - {target: 0x9828C0, status: hypothesis, text: "- 検算上の注意: `bar.user5` に入る値は `0x9828C0` で切り捨てた整数（`0x595D68` で fild して float 化）なので、微小 drag でも 1 px で約 4.286e6 単位飛ぶのは v910 の計算どおり。`[確定(命令)]`"}
+  - {target: 0x58AB1C, status: hypothesis, text: "- XML の `height` 属性名は `0x58AB1C` で trait `0xFCA` に名前登録されている（`push 0xfca; push 0xa6a4a0(\"height\"); call 0x58a0a0`）。したがって 148 は XML 評価で tile の `0xFCA` に入る。`[確定(命令)]`＋`[部分確定]`"}
+  - {target: 0x595BE0, status: hypothesis, text: "- BookMenu の C++ コード（`0x595BE0`〜`0x5964xx`）に `push 0xfca` は 0 件、roller への参照（id や直接ポインタ）も 0 件（`0x5962C0` が必須チェックするのは `[ebx+0x28]`=bar と `[ebx+0x2c]`=marker のみ）。`[確定(命令)(negative)]`"}
+  - {target: 0xfb5, status: hypothesis, text: "- 即値 `push 0xfb5` は exe 全体で **110 件**。うち BookMenu のコード帯（`0x595BE0`〜`0x596500`）は **2 件**で、いずれも `0x595DA0`（tick, slot10）内の `0x588BD0`（GetFloat, read）:"}
+  - {target: 0xfb5, status: hypothesis, text: "595dd6  push 0xfb5 ; call 0x588bd0   ; GetFloat([esi+0x28]=bar, user7) → 0x9828c0 で int 化し [esp+0xc] に保存"}
+  - {target: 0xfb5, status: hypothesis, text: "595e39  push 0xfb5 ; call 0x588bd0   ; 同じく GetFloat(bar, user7)。0x595e32 fild [esp+0xc] と fucompp 比較"}
+  - {target: 0x595f20, status: hypothesis, text: "595e4b  fucompp ; 595e52 jnp 0x595f20 ; 変化が無ければ終了。変化時のみ [vtable+0x14] と 0x57d730 を呼ぶ"}
+  - {target: 0xfb5, status: hypothesis, text: "- BookMenu 以外の `push 0xfb5` の内訳（読者全数確認のため分類）:"}
+  - {target: 0x58ACF8, status: hypothesis, text: "- `0x58ACF8`: `0x58A0A0` による trait 名登録 `\"user7\"(0xA6A388) ↔ 0xFB5`。値 read ではない。`[確定(命令)]`"}
+  - {target: 0x5935D6, status: hypothesis, text: "- `0x5935D6`, `0x593641`: 別クラス `0x5935C0`（vtable は `0x5934F0` と同居する Alchemy 系。BookMenu vtable `0xA6B334` ではない）の tick。`[部分確定]`"}
+  - {target: 0x595A33, status: hypothesis, text: "- `0x595A33`, `0x595A45`, `0x595A5B`, `0x595A71`, `0x595A87`: 別クラス `0x595A20`（vtable `0xA6B2C8` 系。BookMenu ではない）が 5 個の bar オブジェクトの user7 を読む。`[部分確定]`"}
+  - {target: 0x595DA0, status: hypothesis, text: "- 結論: `book_scroll_bar.user7` の読み手は XML の `book_scroll_text.y = -bar.user7`（`book_menu.xml:418`）が唯一の座標消費者で、exe では BookMenu tick `0x595DA0` の変化検知（`0x595DD6`/`0x595E39`）だけが読む。これ以外の使用は無い（`book_scroll_pane.y` の `vertical_scroll` 参照は別名で未解決）。`[部分確定]`"}
+  - {target: 0x98262D, status: hypothesis, text: "5787bd..5787d4  0x98262D(str, \"BR\"=0xa68aa0) 一致 → 5787cf [esp+0x18] += 1   ; <br> は改行 +1"}
+  - {target: 0x98262D, status: hypothesis, text: "5787d9..5787f0  0x98262D(str, \"P\" =0xa61eb4) 一致 → 5787eb [esp+0x18] += 2   ; <p> は改行 +2"}
+  - {target: 0x98262D, status: hypothesis, text: "5787f5..578805  0x98262D(str, \"HR\"=0xa68a9c) 一致 →"}
+  - {target: 0xc, status: hypothesis, text: "578807  mov edx,[ebp+0xc]"}
+  - {target: 0x20, status: hypothesis, text: "57880a  cmp DWORD PTR [edx+0x20],0x7fffffff"}
+  - {target: 0x57881d, status: hypothesis, text: "578811  jne 0x57881d                  ; != INT_MAX のときだけ改ページ"}
+  - {target: 0x18, status: hypothesis, text: "578813  add DWORD PTR [esp+0x18],0x2  ; == INT_MAX のときは改行 +2（<p> と同じ、改ページなし）"}
+  - {target: 0x577df8, status: hypothesis, text: "578818  jmp 0x577df8"}
+  - {target: 0x34, status: hypothesis, text: "57881d  mov BYTE PTR [esp+0x34],1      ; 改ページフラグ"}
+  - {target: 0x18, status: hypothesis, text: "578822  mov DWORD PTR [esp+0x18],ebx   ; 保留改行 0"}
+  - {target: 0x7fffffff, status: hypothesis, text: "- scroll の `book_scroll_text` は `ishtml=true`（`book_menu.xml:413`）で `wraplimit` は未設定→ `0x7fffffff`（INT_MAX）に正規化される経路（v910 §3）。したがって `[edx+0x20]==0x7fffffff` 側に落ち、`0x578813` で改行が **+2** される（`<p>` と同じ）。`[部分確定]`"}
+  - {target: 0xB12E08, status: hypothesis, text: "- 行高は book の実測で 35 design（`0xB12E08[font]` 表 `{35,35,30,60,60}`、v900/v908）。したがって `<hr>` 1 個は論理行を 2 本増やし、`text.height` を **+2×35 = +70 design** 押し上げる（行送りは 35。`user7=32` ではない）。`[確定(命令)]`（分岐）＋`[部分確定]`（+70 の算術）"}
+  - {target: 0x578813, status: hypothesis, text: "<hr> の寄与 = 2 行 × 35 = +70 design（0x578813 の改行 +2、行高 35）"}
+  - {target: 0x1C162, status: hypothesis, text: "- 参考（別例: 短い実測 `0x1C162` は論理 19 行、v900）: `<hr>` 1 個で 19+2=21 行、`height=21×35=735`、`max=735-623+30=142>0`、max 時の最終行下端は同じく `167+593=760`（紙下端 751 に対し +9、window 下端 790 に対し 30 余裕）。`[部分確定]`（v900 の行数は既存 canon、`<hr>` を合成した算術）"}
+  - {target: 0x58c5eb, status: hypothesis, text: "bar.user7 = clamp 下限 0（vertical_scroll.xml:149 の max 0、演算子 0x58c5eb）"}
+  - {target: 0xfca, status: hypothesis, text: "- **条件1（roller.height が 209 でない場合、供給元を書いて止まる）: 該当（停止）**。`book_scroll_roller.height` は `book_menu.xml:313` のリテラル **148**。計算式・上書き・C++ 書き込み（BookMenu 帯に `push 0xfca` 0 件）・テクスチャ寸法（2048×256）のいずれにも 209 は無い。209 の由来は推測せず、供給元 `book_menu.xml:313` を示して停止する。"}
+  - {target: 0x595c70, status: hypothesis, text: "- **条件2（0x595c70 の換算が 501 以外の定数を使う場合、その値と根拠を書いて止まる）: 不発**。`0x595c70` は drag offset の計算のみで、値換算の定数は持たない（ファイル内即値は `0xC` の id 判定と `0.5` の cursorY 換算 `0xA2FAA0`）。値換算は `0x595cd0` の `fdivr`（除数 `marker.user8`、即値定数なし、sentinel `-1e9`=`0xA6B1F0`）。501 は exe の定数ではなく XML 式の `bar.height - marker.height = 543 - 42`（`book_menu.xml:346-349` / `vertical_scroll.xml:115`）から出る幾何値。Lane B の `Δpx × range / 501`、`user8 = 501/range` は一致。"}
+  - {target: 0x578813, status: hypothesis, text: "- `<hr>` の `0x578813` 分岐が scroll text の実行経路に実際に通るか（v910 の ishtml 分岐 B との接続）は、既存 canon と命令の整合のみで、実機観測は未実施。`[部分確定]`"}
+  - {target: 0x57d7f0, status: hypothesis, text: "- `0x57d7f0` が返す「仮想高 H」の実動作値（globals 0xb06c4c/0xb06c50 の実行時値）と、`InterfaceManager+0x28` のカーソル座標系は命令と既存 canon の範囲。`[部分確定]`"}
+  - {target: 0x1C162, status: hypothesis, text: "3. `<hr>` の +2 行（+70 design）と `max` の +70 を、実 BOOK データ（`0x1C162` 等）で実測行数に当てて oracle と突合する。"}
 
 # v911 — scroll slider（bar / marker / roller の trait、drag 換算、height 供給、user7 xref）
 

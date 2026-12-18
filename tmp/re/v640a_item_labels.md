@@ -7,6 +7,7 @@ targets: 0x58A020, 0x5CA491, 0x5CA4D5, 0x5CA518, 0x5CA53A, 0x5CA55E, 0x5CA582, 0
 evidence: 本文参照
 part: a
 created: 2026-11-22
+split: none
 
 # v640 — RaceSexMenu 全 118 item ラベル表
 

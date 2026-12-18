@@ -6,6 +6,7 @@ kind: 確定
 targets: none
 evidence: 本文参照
 created: 2026-10-31
+split: none
 
 # V213: 正本の擬似リンク切れ5件 整形式化ドラフト（分析完了・適用未実施）
 

@@ -6,6 +6,7 @@ kind: 確定
 targets: 0xb43070, 0x0040DF80, 0x00437600, 0x006710B0, 0x006A6AA0, 0x006A6D10, 0x007B14C0, 0x007C53B0, 0x00A10EB0, 0x6A6A9B, 0x00405440, 0x00656C90
 evidence: 本文参照
 created: 2026-10-25
+split: none
 
 # V96: 無名 gap 新实例と Copilot 全数列挙台帳の突合
 

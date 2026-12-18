@@ -6,6 +6,7 @@ kind: 推測
 targets: 0x650, 0x854, 0x840, 0x001F, 0x400, 0xF800
 evidence: 本文参照
 created: 2026-12-14
+split: none
 
 # v905 — Book DDS 174 件を画素で測る（#273「ストレッチか UV クロップか」の前提）
 

@@ -6,6 +6,33 @@ kind: 確定
 targets: 0x2FC, 0x2388169, 0x2E8, 0x00040000, 0x0014, 0x0018, 0x001A, 0x0026, 0x0324, 0x0328, 0x032A, 0x0338
 evidence: 確定
 created: 2026-10-23
+split: none
+claims:
+  - {target: 0x00, status: hypothesis, text: "| レコードヘッダ | 20 bytes | **20 bytes [確定]** | `TES4`@0x00、size=0x2E8 → 0x14+0x2E8=0x2FC に次レコード/`GRUP` 実在。0x14 に `HEDR` 実在 |"}
+  - {target: 0x2FC, status: hypothesis, text: "| GRUP ヘッダ | 24 bytes | **20 bytes（前提を訂正）** | GRUP@0x2FC の +20=0x310 に `GMST` レコードシグ+u32 size=50 が完全整合。+24=0x314 は `32 00 00 00` でシグ不成立 → 24B 説は棄却。20B 前提で全 85,079 GRUP / 1,167,017 レコードを **0 errors** 走査できること自体が最大の証拠 |"}
+  - {target: 0x2FC, status: hypothesis, text: "| GRUP size | 自身を含む | **自身を含む [確定]** | 0x2FC + 0x6B43 = 0x6E3F に次 `GRUP`(GLOB) 実在、groupContent 終端と完全一致 |"}
+  - {target: 0x2388169, status: hypothesis, text: "実測: WRLD レコード内 `0x2388169` = `XXXX 04 00` + u32=70200 → 直後の `OFST` は size フィールド u16=0 だが実体 70200 bytes"}
+  - {target: 0x00040000, status: hypothesis, text: "2. **圧縮レコード 41,789 件**（flag 0x00040000 = LAND 31,083 / PGRD 8,224 / NPC_ 2,482）: ボディ先頭が"}
+  - {target: 0x93A65C, status: hypothesis, text: "例: NPC_@0x93A65C ボディ先頭 `0E 04 00 00 78 9C 3D 92` = size 16398 + zlib ヘッダ `78 9C`"}
+  - {target: 0x434d357, status: hypothesis, text: "| SPIT 出現数 | 1,138 | raw 1138 / サブレコード 1137 | 生バイナリ 1,138 は 1 件が偽陽性（0x434d357 は他データ中の `SPIT` 列、非サブレコード）→ 実体 1,137 は SPEL 1,137 と 1:1 |"}
+  - {target: 0x4743C, status: hypothesis, text: "| MGEF 文字列 | 147 | raw 147 / レコード 145 | 余剰 2 = GRUP ラベル `MGEF`@0x4743C(1) + TES4 内 OFST 表@0xC0(1) → レコード 145 で整合 |"}
+  - {target: 0x48, status: hypothesis, text: "| GRUP 文字列（参考） | - | raw 85080 / ヘッダ 85079 | 余剰 1 = TES4 内 OFST 表@0x48 の名称フィールド |"}
+  - {target: 0x23880c5, status: hypothesis, text: "深い階層（深さ=6 の連鎖、トップレベル=1 起点）: GRUP@0x23880c5(type 0, label 'WRLD') → GRUP@0x23993b1(type 1, label '<\\x00\\x00\\x00') → GRUP@0x23e4261(type 4, label '\\x00\\x00\\x00\\x00') → GRUP@0x23e4275(type 5, label '\\x00\\x00\\x00\\x00') → GRUP@0x23e42cc(type 6, label 'Æ_\\x00\\x00') → GRUP@0x23e42e0(type 10, label 'Æ_\\x00\\x00')"}
+  - {target: 0x0014, status: hypothesis, text: "0x0014: 48 45 44 52   <- tag 'HEDR'"}
+  - {target: 0x0018, status: hypothesis, text: "0x0018: 0C 00          <- size = 12 (u16)"}
+  - {target: 0x001A, status: hypothesis, text: "0x001A: 00 00 80 3F FF 1A 13 00 4D 76 09 FF   <- HEDR data (12B: float 1.0, numRecords, nextObjectID)"}
+  - {target: 0x0026, status: hypothesis, text: "0x0026: 4F 46 53 54   <- 次サブレコード 'OFST' が正確にここに出現"}
+  - {target: 0x1C, status: hypothesis, text: "u32 仮説なら size 読みが `0C 00 00 00`、data は 0x1C からで次タグが 0x28 ="}
+  - {target: 0x338, status: hypothesis, text: "- 根拠 B（最初の GMST レコード内 EDID → DATA 間の境界 0x338）:"}
+  - {target: 0x0324, status: hypothesis, text: "0x0324: 45 44 49 44        <- tag 'EDID'"}
+  - {target: 0x0328, status: hypothesis, text: "0x0328: 0E 00               <- size = 14 (u16)"}
+  - {target: 0x032A, status: hypothesis, text: "0x032A: 73 4D 69 73 63 53 45 42 6F 75 6E 74 79 00 <- data 'sMiscSEBounty\\0' (14B: 0x32A..0x337)"}
+  - {target: 0x0338, status: hypothesis, text: "0x0338: 44 41 54 41            <- 次サブレコード 'DATA' が正確にここに出現"}
+  - {target: 0x2388169, status: hypothesis, text: "- 例外: 唯一の `XXXX`(0x2388169) が次サブの size を u32 で宣言（§1.2-1）。"}
+  - {target: 0x20, status: hypothesis, text: "- 全 150 distinct / 5,553 出現の EFID は size=4 かつ 4 バイト全てが印刷 ASCII（0x20..0x7E）だった。"}
+  - {target: 0x47434, status: hypothesis, text: "実測: トップレベル GRUP `MGEF`@0x47434 の全 145 レコードは **EDID が 4 文字コードそのもの**（全 distinct 145、長さは全て 4）。"}
+  - {target: 0x417551, status: hypothesis, text: "1. **EXE テーブル（0x417551 等）が比較対象とする ESM 側の格納場所**は未判定。EFID（アイテム効果リスト）と MGEF EDID（効果定義）のどちらを読んでいるかは、EXE 側のリーダコード再解析（未実施）が必要。"}
+  - {target: 00417420, status: hypothesis, text: "5. **EFID のうち 8 種は MGEF EDID に無い**（§6.3）の原因は未判定（参照先不明 / 未実装効果 / 別システムの可能性）。コード: BA01 BA02 BA03 BA04 BA05 BA06 DUMY RSWD  **【訂正 (V39, 2026-10-24)】原因は特定済み**: 8件（BA01-06/DUMY/RSWD）は全て EXE 内蔵の組み込み EffectSetting 登録 `FUN_00417420`(0x417420, 全161件) から供給される**フォールバック**。「未実装効果/別システム」は撤回 — 同一 MGEF 空間の2層構造（登録マップ `0xB33508` を共有）。出典 `tmp/re/v039_exe_only_codes.md`"}
 
 # V32 — 実 ESM から抽出した MGEF 効果コード（EFID fourcc）全一覧と EXE 側集合との突合
 

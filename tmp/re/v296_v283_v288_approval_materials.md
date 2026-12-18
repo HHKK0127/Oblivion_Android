@@ -6,11 +6,71 @@ kind: 確定
 targets: 0x66C580, 0x104, 0x154, 0xB42754, 0xB0A1A8, 0x446CB0, 0x7A4, 0xA88EA4, 0xB333C4, 0xB3CAC0, 0x054, 0x1039
 evidence: 確定, 部分確定
 created: 2026-11-05
+split: none
+claims:
+  - {target: 0x1039, status: hypothesis, text: "| `docs/RE_EXE_REPORT.md` | 全 12,564 行。末尾 =「## 73. SetStage 0x1039 頻度カノン」(L12555–12564)。**§74 は未使用**（L12459/L12494/L12555 に 71/72/73 を確認） |"}
+  - {target: 00478780, status: hypothesis, text: "> attribute `s*Description` 8 件が ESM で置換されるか / `FUN_00478780` のオブジェクト型 / AV コード名テーブル `0xB0A1A8` の消費者 / `0x66C580` の caller 数 21 vs 22 / …（全24項の単一行）"}
+  - {target: 00478780, status: hypothesis, text: "→ **[2026-11-05 v283–v288 で解消]**：s*Description ESM置換=あり（12件中10件・sSpeed/sRace は ESM 無し）[v283-1] / FUN_00478780 の this = ref+0x104 の非多形 0x154 B 装備アタッチ管理オブジェクト [v283-2] / 0xB0A1A8 消費者 = 直接3件+境界走査1件（`FUN_004FDE30` は「全AVダンプ」ではなく**コンパイラ引数パーサ**＝v062 訂正・opcode 表 +0x1C の 162/162）[v283-3] / 0x66C580 callers = 22 件確定（21 vs 22 解消）[v283-4] / バイナリのみ 195 関数 = decompiler の this エリジョン（未解析ではない）[v285-2] / フラグ `+0x10`・`+0x11` の意味 = flagA（参照必須）+ `+0x11`=0 未使用 + `+0x12` argn [v288-9] / `B43070=0/1` の意味 = bDoHighDynamicRange∧bDoImageSpaceEffects∧CheckDeviceFormat(SRGBREAD) [v287-3] / `0xB42754` = **NiDX9Renderer**（vtable `0xA88EA4` 98スロット全列挙）[v287-5] / §70.8-2 ハーネス2件 = 解消済（(a) V78・(b) V77）[v287-6] / `DAT_00B36510` の所有経路 = Topic_Resolve `FUN_0052F010`（6 site）+ 解放 `FUN_00530050`（3 site）[v286-7] / `0x446CB0`=Push（既載 L11840）・`0x46CB60`=リスト空判定（96 callers）役割確定 [v286-5]。**継続未決**: `+0x588` の全意味 / 0x804 型付き状態オブジェクトの正式クラス名・配列A/B/C 役割名（構造は確定）/ `0xB3CAC0`(C-7) / `FUN_007B4010` 埋め込みマップの帰属(C-8) / runtime count（静的不可能）/ GMST map teardown 順序 / decompiled L324692 の SSA store / アロケータ `0x401F00` / EVMP 516 外部検証。"}
+  - {target: 0xB42754, status: hypothesis, text: "### A2. §70.15 フォローアップ表 — 0xB42754 全スロット [確定]"}
+  - {target: 0xB42754, status: hypothesis, text: "> `| 中 | `0xB42754` vtable 全スロット同定（+0x54/0xC8/0xD0/0xE0/0x104） | Renderer 節 |`"}
+  - {target: 0xB42754, status: hypothesis, text: "| **済** | `0xB42754` vtable 全スロット同定（+0x54/0xC8/0xD0/0xE0/0x104） | **§74**（v287 §5：RTTI `.?AVNiDX9Renderer@@`・主 vtable `0xA88EA4` 98スロット全列挙・`+0x054`=フラグクエリ bit3/bit2 判定・埋め込み NiTMap vtable `0xA88A3C` 7スロット）|"}
+  - {target: 0x1039, status: hypothesis, text: "- **before**: なし（純粋な追記）。直前行 = L12564「(本節の新規確定): SetStage `0x1039` = 3,479 発生 / 4.00%…」"}
+  - {target: 0x60000020, status: hypothesis, text: "4. **isExecute 362/362 true**（`.text` Characteristics 0x60000020 全数実測）→ data 誤分割説は本集合に適用なし。「実行可能ブロックに関数 seed が無い」が確定（v284 §4）"}
+  - {target: 0x104, status: hypothesis, text: "- §6-2 → **[解決・確定]** this は HighProcess でも TESObjectREFR 本体でもない。参照の `+0x104` に遅延生成される非多形 0x154 B の装備アタッチ/スケルトンボーン管理オブジェクト（vtable なし・`+0x150`=ref 双方向リンク）（v283 項目2）"}
+  - {target: 0x4F4610, status: hypothesis, text: "- §6-3 → **[解決・確定＋本節の誤り訂正]** 消費者=直接3件（`0x4F4610`/`0x4F60BC` のデバッグログ・`0x4FEA26`）＋境界走査1件（`FUN_004FCA70`）。「全AVダンプ」は stricmp 走査（0..71）の誤認で、`FUN_004FDE30` は**スクリプトコンパイラの汎用引数パーサ**（opcode 表 base `0xB0AF48` stride 0x28 の `+0x1C`=162/162）。正式呼び出し元 = `FUN_00501A00`/`FUN_00501670`/テーブル間接（v283 項目3）"}
+  - {target: 0x66C580, status: hypothesis, text: "- （関連）`0x66C580` callers = **22 件全数分類**（A群12+B群10・linked-list 誤認残滓なし）（v283 項目4 / v288 §8）"}
+  - {target: 005FAA70, status: hypothesis, text: "> 3. **財布額**: `FUN_005FAA70`（GetBarterGold 実装本体、@0x4F5A80 経由 opid 0x10F8）: `word[base+0x30] + player 効果分(0x41E980@actor+0x44, 0x5F1910(0x1D)=…"}
+  - {target: 0x1108, status: hypothesis, text: "> `> 訂正注記（v290 §訂正候補1）: GetBarterGold の正 opid は **0x1108**（index 427）。0x10F8 は modpcfame。impl 0x505D10 / cond 0x4F5A80 / 本体 FUN_005FAA70 は正しい`"}
+  - {target: 0x5F1910, status: hypothesis, text: "### E2. v261 L59/L94「fame/infamy 系（0x5F1910@0x1D）」注記 → **保留**"}
+  - {target: 0x1D, status: hypothesis, text: "- v290 §訂正候補 2。v279/v280 の「0x1D = Mercantile AV」確定と要突合で、**v295（番号予約済・未産出）の再検証結果待ち**。現状 L94 の「fame/infamy 系」表記は未修正のまま保留"}
+  - {target: 0x007A, status: hypothesis, text: "| G2 | band-6 vs total-7（§68） | **原典 L11602 が両方正しく変更不要**（7=新規 opcode・6=新規 FunctionID、StopQuest は既存 0x007A）。ROADMAP L256・STATE.md L87 とも整合 | v286 §2 |"}
+  - {target: 0x446CB0, status: hypothesis, text: "| G3 | Push `0x446CB0` の名前欠落 | 正典 §69.1 L11840 に「347 callers 汎用リスト挿入」と記載済み。欠落は annotate_db のみ → §74 で補記、正典表は不変 | v286 §5 |"}
+  - {target: 0x981C6B, status: hypothesis, text: "| G4 | v060(a) startup-init 走査コード | `0x981C6B` は V93 経由で正典化済み。**v060 が探した境界値（0xA28860/0xA2D184）が誤り**だった事実のみ §74 に記録 | v288 §1 |"}
+  - {target: 0x66C580, status: hypothesis, text: "| G5 | v069#2（0x66C580 callers） | v283 項目4 へ統合済み（成果物 v288 §8）。単独追記なし | v288 §8 |"}
+  - {target: 0x200, status: hypothesis, text: "| H1 | 帯 `+0x200..+0x56C` の配列A/B/C 役割名（base/current/modifier 等）・idx8/9/10 リマップ理由。構造（float 72×3＋特殊3・getter/setter）は確定で §74 に載る | 構造[確定]/意味[推定] | v285 #3 |"}
+  - {target: 0x7A4, status: hypothesis, text: "| H2 | `+0x7A4..` 係数表の用途「`+0x130` 配列との正規化」までの意味づけ・`0x7FA/7FB` 未初期化・`+0x7FC/800` float の用途 | [部分] | v285 #6 |"}
+  - {target: 0xB3CAC0, status: hypothesis, text: "| H5 | C-7 `0xB3CAC0` の所属クラス・初期化元（identity 番兵までは支持） | [部分] | v287 §1 |"}
+  - {target: 0x154, status: hypothesis, text: "| H8 | v283 残点4件: owner（0x154 B）クラス正式名 / formType 0x21/0x22/0x1A クラス名 / opcode `+0x1C` 残り366エントリのテーブル境界 / `FUN_0066C580` の vcall `+0x198`・float 群の意味 | [推定/未了] | v283 残点 |"}
+  - {target: 0xB333C4, status: hypothesis, text: "| 3 [P3] | v072 0xB333C4 マップ残件5点 | `v285_v72_b333c4_residuals.md` | 確定×3＋部分×2 |"}
+  - {target: 0xB35574, status: hypothesis, text: "- **v283**: `s*Description` 12件（EXE 中央マップ `0xB35574` 登録）のうち **10件が ESM に実在・文字列型も転送**"}
+  - {target: 00478780, status: hypothesis, text: "`FUN_00478780` の this = ref+0x104 の**非多形 0x154 B 装備アタッチ管理オブジェクト**（`new(0x154)` 3箇所・`+0x150`=ref・"}
+  - {target: 0xB0A1A8, status: hypothesis, text: "Bone テーブル9点・vtable なし）。`0xB0A1A8`（72件）消費者 = 直接3件＋境界走査1件。**訂正**: `FUN_004FDE30` は全AVダンプでなく"}
+  - {target: 0xB0AF48, status: hypothesis, text: "コンパイラ引数パーサ（opcode 表 `0xB0AF48`・stride 0x28・`+0x1C`=162/162＝全体528エントリ）。`0x66C580` callers **22件全数**"}
+  - {target: 0xB333C4, status: hypothesis, text: "（A群12＝ecx `[0xB333C4]` / B群10＝this 引き渡し・呼出パターン5型）。"}
+  - {target: 0x60000020, status: hypothesis, text: "isExecute 362/362（`.text` 0x60000020）。cc2-3 59行（57U）最終分類=**V5「欠落」が正**（独立51/薄片5/ガベージ1）。"}
+  - {target: 006600D0, status: hypothesis, text: "- **v285**: binary-only 195 関数=**100% this エリジョン**（分類 B195/A0/C0）。`FUN_006600D0`(38)/`FUN_00660110`(79) の this=**常に `[0xB333C4]`**"}
+  - {target: 0x200, status: hypothesis, text: "（分岐解析で境界2件解消）。帯 `+0x200..+0x56C` 構造確定 = **float 72×3 配列＋特殊 float 3（+0x444/448/44C）**・getter `FUN_0065D270`/"}
+  - {target: 0065D310, status: hypothesis, text: "setter `FUN_0065D310`（`FUN_0065BC70` 経由）。`+0x7A4..+0x7F4` = **formType 0x0C..0x20（21種）型別係数表**（索引 `FUN_00565C50(2,formType)`・"}
+  - {target: 0x130, status: hypothesis, text: "`+0x130` 配列との比算に使用）。`+0x7F8` byte フラグ write-only（`0x5B5EF1`）。近傍 bss 230本 = 同定177/**未同定53**（完全リスト v285 §#5・"}
+  - {target: 0xFF, status: hypothesis, text: "（`(opid&0xFF)+163`）。annotate_db 名前欠落5件確定: `0x4526E0`=リストクリア（240 callers）/`0x446CB0`=Push（正典 L11840 既載）/"}
+  - {target: 0x46CB60, status: hypothesis, text: "`0x46CB60`=リスト空判定（96）/`0x530020`=Topic_Resolve 薄ラッパ（`ret 8`・caller `FUN_006B8E00`）/`0x50A120`=**ScriptEffectUpdate 実装**"}
+  - {target: 0xB0B240, status: hypothesis, text: "（.data テーブル `0xB0B240`・opid 0x13・predicate 型）。`DAT_00B36510` ユーザー = Topic_Resolve 6 site＋解放 `FUN_00530050` 3 site（正典 NO HIT 解消）。"}
+  - {target: aceEffec, status: hypothesis, text: "- **v287**: `B43070` = **bDoHighDynamicRange:BlurShaderHDR ∧ bDoImageSpaceEffects:Display ∧ CheckDeviceFormat(0x16,0x80000=SRGBREAD,0x71) 成否**"}
+  - {target: 00498340, status: hypothesis, text: "（`FUN_00498340`・鍵は静的 .data Setting `0xB06DE4`/`0xB06CC4` 既定1）。teardown `FUN_007B7250` = E8 caller 1件＝CRT 初期化テーブルスタブ"}
+  - {target: 0xA10EB0, status: hypothesis, text: "`0xA10EB0`（`u32@0xA2EFF0` 実測・起動時1回・atexit 先は空 `ret`）。**`0xB42754` = NiDX9Renderer**（RTTI `.?AVNiDX9Renderer@@`・"}
+  - {target: 0xB00, status: hypothesis, text: "`new(0xB00)`・主 vtable `0xA88EA4` **98スロット全列挙**・`+0x054`=フラグクエリ・埋め込み NiTMap vtable `0xA88A3C` 7スロット）。"}
+  - {target: 0x0000, status: hypothesis, text: "ハーネス: (a) 解消済 V78 / (b) 解消済 V77（dec_index 20,465・lowercased）。entry162 区分確定: idx0..30 イベント（0x0000–0x001E 31件）/"}
+  - {target: 0x0100, status: hypothesis, text: "idx31..162 console（0x0100–0x0183 132件・末尾マーカー）/ idx163..531 スクリプト関数（0x1000–0x1170 369件）＝**帯分離完全**（31+132+369=532）。"}
+  - {target: 0x981C6B, status: hypothesis, text: "- **v288**: v060(a) 走査コード=`0x981C6B` インラインループ（abs32 境界 2/2 実測・v060 の探索アドレス誤り）。v060(c) first-match 機構完全再現"}
+  - {target: 0xA5D55D, status: hypothesis, text: "（0xA5D55D 部分文字列→abs32 0件・独立文字列 **0xA5E194**・push imm32 `0x9F0D56`＝4非整列）。`0x584D10` = stricmp==0 ラッパ"}
+  - {target: 0xA40454, status: hypothesis, text: "（vtable `0xA40454`+0x08・命名案 `MapCompare_StrICase`・decompiled 定義不在が NO HIT 理由）。`0xA3BF1C`/`0xA53920`/`0xA64800` ="}
+  - {target: 0046C430, status: hypothesis, text: "**3つとも vtable**（install: `FUN_0046C430`＋グローバル `0xB06164` 直書 / `FUN_00521450`（14 callers）/ `FUN_00551370` 系）。"}
+  - {target: 0xB11B94, status: hypothesis, text: "`sRHand:DEFAULT`（slot `0xB11B94`）既定 = vanilla タイポ `\"1.0f, 1.0\"`。読手 `FUN_0053A720` の `sscanf(\"%f, %f\")` は第1値まで読めた所で"}
+  - {target: 0x9AB578, status: hypothesis, text: "中断→第2値は既定 1.0（結果偶然正しい。移植時は `\"1.0, 1.0\"` 正規化推奨＝移植側課題）。EH `0x9AB578` ファミリ5件に **string 型 runtime"}
+  - {target: 0x10, status: hypothesis, text: "登録 thunk 不在**（float/dword のみ）。opcode entry+0x10 = {flagA u8=**参照必須**（V99）・+0x11=0・argn u16@+0x12}、サブテーブル"}
+  - {target: 0xB0C8C0, status: hypothesis, text: "（`0xB0C8C0` 369件: flagA 1=235/0=134・argn 0:166/1:139/2:53/3:5/4:3/5:3）。"}
+  - {target: 00478780, status: hypothesis, text: "(本節の新規確定): s*Description ESM 10/12・FUN_00478780 の this・0xB0A1A8 消費者＋FUN_004FDE30 再同定・0x66C580 callers 22・"}
+  - {target: 0x7A4, status: hypothesis, text: "帯構造 3×72 float＋72×3 型別係数表（+0x7A4）・bss 未同定53リスト・QUST 10,326/INFO 10,962（9/9 再検証）・50/987/220 出所・"}
+  - {target: 0x50A120, status: hypothesis, text: "名前欠落5件（ScriptEffectUpdate 0x50A120 含む）・DAT_00B36510 消費者・B43070 判定式・teardown 起動経路・NiDX9Renderer vtable 98・"}
+  - {target: 0x584D10, status: hypothesis, text: "entry162 三分離・first-match 再現・0x584D10／vtable 3件・sRHand タイポ・string thunk 不在・flagA/argn 分布。"}
+  - {target: 0x7FC, status: hypothesis, text: "(未確定): 配列A/B/C 役割名・idx8/9/10 リマップ理由・+0x7FC/800 と 0x7FA/7FB・0xB3CAC0 の帰属（C-7）・FUN_007b4010 の param_4 クラス（C-8）・"}
+  - {target: 0x154B, status: hypothesis, text: "runtime count 厳密値（静的不可能・近似≤2,175〜6）・owner 0x154B と formType 0x21/22/1A の正式名・opcode +0x1C 残り366エントリの境界・"}
+  - {target: 0066C580, status: hypothesis, text: "`FUN_0066C580` vcall+0x198 と時間系 float・fun_00530020 引数意味名・124/37 の来歴（喪失）。"}
 
 # v296_v283_v288_approval_materials.md — ai-todo #47 承認材料（v283〜v288 正典・台帳追記候補 before→after ドラフト）
 
 - 作成: 2026-11-05（L1 ドラフト専用サブエージェント・**本ファイルは適用しない**）
-- 入力: `tmp/re/v961_v62_residuals4.md` / `v284_v061_headless_relabel.md` / `v285_v72_b333c4_residuals.md` / `v286_v75_annotation_residuals.md` / `v287_v76_data_map_residuals.md` / `v288_misc_residuals.md`（+ 参考 `v290_copilot_bundle_v2_proposal.md` §訂正候補）
+- 入力: `tmp/re/v961_v62_residuals4.md` / `v284_v61_headless_relabel.md` / `v285_v72_b333c4_residuals.md` / `v286_v75_annotation_residuals.md` / `v287_v76_data_map_residuals.md` / `v288_misc_residuals.md`（+ 参考 `v290_copilot_bundle_v2_proposal.md` §訂正候補）
 - 台帳: ai-todo **#47**（TODO.md L26-27）。#51 照合済み・#48/#50 は移植側の別タスク
 
 ## 0. 実測基準（陳腐化リスク注記）
@@ -278,7 +338,7 @@ created: 2026-11-05
 | 依頼 | 主題 | レポート | 判定 |
 |---|---|---|---|
 | 1 [P1] | v062 残件4点 | `v961_v62_residuals4.md` | **確定×4**（4/4） |
-| 2 [P2] | v061 headless relabel 残件6点 | `v284_v061_headless_relabel.md` | 確定×5＋部分×1（§5 relabels 適用判断） |
+| 2 [P2] | v061 headless relabel 残件6点 | `v284_v61_headless_relabel.md` | 確定×5＋部分×1（§5 relabels 適用判断） |
 | 3 [P3] | v072 0xB333C4 マップ残件5点 | `v285_v72_b333c4_residuals.md` | 確定×3＋部分×2 |
 | 4 [P4] | v075a/v075b アノテーション・来歴7点 | `v286_v75_annotation_residuals.md` | 確定×5＋部分×2 |
 | 5 [P5] | v076 データ関係マップ残件6点 | `v287_v76_data_map_residuals.md` | 確定×4＋部分×2 |

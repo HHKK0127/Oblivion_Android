@@ -6,6 +6,42 @@ kind: 裁定
 targets: 0xfe1, 0xfdd, 0x582434, 0x5825e4, 0x5825fa, 0x5826f9, 0xfa1, 0xfa9, 0xfe2, 0xfe3, 0xffc, 0x400000
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 原作 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。`D:\\re\\Oblivion.exe` は同一 md5。"}
+  - {target: 0xfa1, status: hypothesis, text: "- **「選択（select）」専用 trait は存在しない**。エンジンの menu trait 語彙（id `0xfa1`〜`0xffc`）に `select`/`selected`/`disabled`/`enabled` は無い `[確定(命令)]`。"}
+  - {target: 0058a0a0, status: hypothesis, text: "- trait 登録は `FUN_0058a0a0(this, strVA, id)` を連続で呼ぶ。全 `push <id>; push <strVA>` ペアを `.text` 全域走査して id↔文字列を全数化した（probe `v686_9.py`、出力 `v686_9_out.txt`）。抽出範囲 `id=0x0fa1`〜`0x0ffc` の完全対応表を得た `[確定(命令)]`:"}
+  - {target: 0xfa7, status: hypothesis, text: "| `alpha` | `0xfa7` | | `mouseover` | `0xfdd` |"}
+  - {target: 0xfa6, status: hypothesis, text: "| `locus` | `0xfa6` | | `clicked` | `0xfe1` |"}
+  - {target: 0xfc9, status: hypothesis, text: "| `target` | `0xfc9` | | `clickcountbefore` | `0xfe2` |"}
+  - {target: 0xfcc, status: hypothesis, text: "| `red/green/blue` | `0xfcc/0xfcd/0xfce` | | `clickcountafter` | `0xfe3` |"}
+  - {target: 0xfe6, status: hypothesis, text: "| `filename` | `0xfe6` | | `clickedfunc` | `0xfe4` |"}
+  - {target: 0xfa9, status: hypothesis, text: "| `disablefade` | `0xfa9` | | `clicksound` | `0xfe5` |"}
+  - {target: 0xfbb, status: hypothesis, text: "| `user13` | `0xfbb` | | `focusinset` | `0xfe0` |"}
+  - {target: 0xfa1, status: hypothesis, text: "- 全数表 `0xfa1`〜`0xffc` の中に **`select` / `selected` / `disabled` / `enabled` という name の token は 1 件も無い** `[確定(命令)]`。文字列 `select`(18 件)/`disabled`(8 件) は EXE 内に存在するが、trait レジストリには登録されていない（別用途の文字列）。**「無効」を表すのは trait ではなく各要素の `user*` 規約**（toggle/slider=`user13`、Done=`user1`、いずれも XML コメントで明示）。"}
+  - {target: 005821f0, status: hypothesis, text: "### (c) hover の書き手は FUN_005821f0（mouseover 0xfdd）"}
+  - {target: 005821f0, status: hypothesis, text: "- menu update `FUN_005821f0`（head `0x5821F0`）が、カーソル hit-test `call 0x581390`（`0x582406`）の結果に対し `mouseover`(0xfdd) を書く `[確定(命令)]`:"}
+  - {target: 0x582434, status: hypothesis, text: "- `0x582434  push 0xfdd` — 直前 hover 要素 `[esi+0x88]` に **0.0**（`fldz`, `0x58242e`）"}
+  - {target: 0x5826f9, status: hypothesis, text: "- `0x5826f9  push 0xfdd` — 今回 hover 要素 `[esi+0x98]` に **1.0**（`fld1`, `0x5826f3`）"}
+  - {target: 005821f0, status: hypothesis, text: "### (d) 押下の書き手も FUN_005821f0（clicked 0xfe1）— 視覚へ未接続"}
+  - {target: 005821f0, status: hypothesis, text: "- 同じ `FUN_005821f0` が `clicked`(0xfe1) を書く `[確定(命令)]`:"}
+  - {target: 0x5825e4, status: hypothesis, text: "- `0x5825e4  push 0xfe1` … 直前に `fld1`(0x5825d8) → `clicked = 1`"}
+  - {target: 0x5825fa, status: hypothesis, text: "- `0x5825fa  push 0xfe1` … 直前に `fldz`(0x5825ee) → `clicked = 0`"}
+  - {target: 0x5825ac, status: hypothesis, text: "- 直前 `0x5825ac  push 0xfe2`(clickcountbefore) 読み、`0x5825ce push 0xfe3`(clickcountafter) 書き（クリック数の前後比較）。"}
+  - {target: 0xfa9, status: hypothesis, text: "- `disablefade`(0xfa9) という trait も engine にはあるが、`race_sex_menu.xml` 内に出現 0 件 `[確定(命令)+XML]`。"}
+  - {target: 00588bd0, status: hypothesis, text: "- **命令**: trait の float getter `FUN_00588bd0`（`0x588BD0`）は、未宣言 trait に対して **`fldz`（0.0）を返して ret**（`0x588bf6 fldz; 0x588bf8 pop esi; 0x588bf9 ret 4`）`[確定(命令)]`。文字列 getter `FUN_00588c10` は未宣言で空文字ポインタ `0xa2f7ec` を返す（`0x588c36`）。→ 未宣言の rgb は `(0,0,0)`、filename は空。"}
+  - {target: 0xfa7, status: hypothesis, text: "- **描画**: 要素の色 quad は `alpha`(0xfa7)/`red`(0xfcc)/`green`(0xfcd)/`blue`(0xfce) を `FUN_00588bd0` で読み、`/255`（除数 `qword [0xa3ddd8]` = f64 `255.0`、`[python]` で確認）して色にする（例 `FUN_0058e870`: `0x58f926 alpha` → `0x58f938 red` → `0x58f94e green` → `0x58f964 blue`）`[確定(命令)]`。template 101 の rect は alpha が明示 0 なので、仮に quad を出しても alpha=0 で不可視 `[確定(命令)]`。"}
+  - {target: 0x5826f9, status: hypothesis, text: "| 1 | hover で変わる trait を列挙 | PASS | §a/§c: `race_template_button_marker` の alpha=`255×parent().mouseover`(L363-366)、書き手 `0x5826f9`/`0x582434` |"}
+  - {target: 0xfe1, status: hypothesis, text: "| 3 | 押下で変わる trait を列挙 | PASS（視覚なし） | §d: `clicked`(0xfe1) の消費者は `user0`(L314) と入力ルーティング(L15) のみ。alpha/色/テクスチャに未接続 |"}
+  - {target: 0xfa1, status: hypothesis, text: "- **NC-3（無効 trait は button に無い）**: §e の通り `user13` は L437/L585 のみ。`disabled`/`enabled` という trait token は registry 全数表（`v686_9_out.txt`, 0xfa1-0xffc）に存在しない。→ button 行で「無効色に変わる」経路は XML にも engine にも無い `[確定(XML)+確定(命令)]`。"}
+  - {target: 0xfe1, status: hypothesis, text: "- `clicked`(0xfe1) の `1`→`0` 隣接書き（`0x5825e4`/`0x5825fa`）が同一要素への実書込順なのか、分岐合流で到達経路が別なのか（capstone 線形逆アセンブルの合流点未特定）。視覚非接続（§d）の結論は変わらない。→ **未確定**。"}
+  - {target: 0x400000, status: hypothesis, text: "EXE:       Oblivion.exe md5 cdd2f0c5eff198d4f26b7b5b54ce4930 (7898624 B, imagebase 0x400000)"}
+  - {target: 0058a0a0, status: hypothesis, text: "token registry FUN_0058a0a0 (id<-str 全数表 v686_9) ; mouseover 0xfdd site 0x58abba"}
+  - {target: 00588bd0, status: hypothesis, text: "getter FUN_00588bd0 @0x588bf6 fldz(未宣言=0) ; string getter FUN_00588c10 @0x588c36"}
+  - {target: 005821f0, status: hypothesis, text: "update FUN_005821f0: hit-test 0x581390@0x582406 ; mouseover=0@0x582434 / =1@0x5826f9"}
+  - {target: 0x5825e4, status: hypothesis, text: "clicked=1@0x5825e4 / =0@0x5825fa ; clickcount 0xfe2/0xfe3 @0x5825ac/0x5825ce"}
+  - {target: 0058e870, status: hypothesis, text: "draw色読み: FUN_0058e870 @0x58f926(alpha)/0x58f938(red)/0x58f94e(green)/0x58f964(blue)"}
+  - {target: 0xfa9, status: hypothesis, text: "## 追補: `disablefade`(0xfa9) → `v690` に移管（2026-12-04）"}
 
 # v686 裁定書 — chargen button 行の選択・押下フィードバック（#234 ③）
 

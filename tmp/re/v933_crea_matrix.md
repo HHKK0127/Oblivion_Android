@@ -6,6 +6,59 @@ kind: 確定
 targets: 0x46db00, 0x51dd00, 0x0009407C, 0x4688d0, 0x46dfe0, 0x4f544e43, 0x5446494e, 0x5a46464b, 0xB102E0, 0x0000CF22, 0x00019F10, 0x0002B53D
 evidence: 確定(命令), 部分確定
 created: 2026-12-16
+split: none
+claims:
+  - {target: 0x40000, status: hypothesis, text: "- **CREA は 914/914 件が非圧縮**（flags bit `0x40000` を持つ件数 0）。flags 全値: `0x0` 806、`0x80400` 36、`0x400` 60、`0x80000` 12（`v933_out.txt:5`）。既存 `docs/evidence/esm_diff/CREA.md:5` の「914 件、無圧縮」と一致。 [部分確定]"}
+  - {target: 0x0009407C, status: hypothesis, text: "- CREA のサブレコード総数 22,189、異なり種別 28。レコードあたりサブレコード数は最小 10（`0x0009407C MS16OgreCreatureTemplate`、種別 10）〜最大 54（`0x00046EC6 TestSkeletalHound`、種別 23）、**サブレコード 0 件のレコードは 0 件**。 [部分確定]"}
+  - {target: 00000000, status: hypothesis, text: "NIFT  捨    338        36.98   338    4B（全件 00000000）"}
+  - {target: 00000000, status: hypothesis, text: "- `NIFT` 338 件は 338/338 が 4 B `00000000` で、NIFZ を伴うレコード 338/338 と一致（空の数値リスト）。 [部分確定]"}
+  - {target: 0x0009407C, status: hypothesis, text: "- サイズ分布の補足（CREA）: `MODL` 45 種の値はすべて `Creatures\\<名前>\\Skeleton*.nif`（44 種が `Skeleton.nif` 大小違い、1 種のみ `Creatures\\Wraith\\Skeleton_Lord.nif`）。MODL 欠落 5 件は `0x0009407C MS16OgreCreatureTemplate` / `0x0007131B MS06UndeadEtheralTemplate` / `0x00068BBD`・`0x00068BBC`・`0x00068BBB`（`MS18TemplateWave01..03`）で、いずれも FULL なし・サブレコード 10〜11 のテンプレート。`NIFZ` 102 種の生値は `hair01.nif`、`Collar.NIF`、`WolfBody.NIF`、`DeerEyes.NIF` 等の追加 NIF 名。 [部分確定]"}
+  - {target: 0051dd00, status: hypothesis, text: "- **既知タグの出典**: UESP `Oblivion Mod:Mod File Format/CREA`（2024-07-30 rev 3089126、取得）に 27 種（EDID/FULL/MODL/MODB/MODT/NIFZ/ACBS/SNAM/INAM/RNAM/SPLO/SCRI/CNTO/AIDT/PKID/DATA/ZNAM/CSCR/CSDT/CSDI/CSDC/BNAM/TNAM/WNAM/NAM0/NAM1/KFFZ）。残り 1 種 `NIFT` は UESP 表に無いが、`docs/evidence/esm_diff/CREA.md:48`・`INDEX.md:39`・`tmp/re/v923_analysis_gap.csv:10` に既知として記載され、exe CREA ローダ `FUN_0051dd00` の `0x5446494e`（\"NIFT\"）分岐（`docs/Oblivion_decompiled.c:213088,213090-213098`）と helper `FUN_0046dfe0`（`decompiled.c:87604-87634`）が実装している。28/28 既知。 [部分確定]"}
+  - {target: 0x00, status: hypothesis, text: "2. UESP CREA は `DATA` の byte@0 を「? has to be 0x00?」とするが、実データは 0..5 の 6 値（595/97/168/2/51/1）で、`CREA.md:12` は `Type u8@0` と記載。また UESP の `Soul` は u16 だが、実測は byte@4 が 0..5・byte@5 は全件 0 で下位バイトに一致。 [部分確定]"}
+  - {target: 0051dd00, status: hypothesis, text: "- **exe 側の参照（CREA ローダ `FUN_0051dd00 @ 0x51dd00`、`decompiled.c:212911-213109`）**:"}
+  - {target: 0x4c444f4d, status: hypothesis, text: "- `MODL`（`0x4c444f4d`）と `MODB`（`0x42444f4d`）と `MODT`（`0x54444f4d`）は `LAB_0051dea5`（`:213042-213048`）→ `FUN_0046db00(param_1+0x2b, param_2)`。helper `FUN_0046db00 @ 0x46db00`（`decompiled.c:87260-87313`）は、MODL ならモデル文字列をモデルオブジェクト vcall `+0x18` へ（`:87287-87299`）、MODB なら 4 B を `param_1[3]` へ（`:87280-87285`）、MODT なら `FUN_0046d940` へ（`:87301-87306`）。 [確定(命令)]"}
+  - {target: 0x5a46494e, status: hypothesis, text: "- `NIFZ`（`0x5a46494e`）と `NIFT`（`0x5446494e`）は `LAB_0051e169`（`:213088-213098`）→ `FUN_0046dfe0 @ 0x46dfe0`（`:87604-87634`）。NIFT は `FUN_0046de60`（`:87492-`、先頭 u32 count を読み count 件ループ。実データは count=0）、NIFZ は NUL 区切り文字列を `FUN_0046dd70` で追加（`:87618-87632`）。 [確定(命令)]"}
+  - {target: 0x668d00, status: hypothesis, text: "- 既定 Idle.KF の検索ディレクトリはモデルパス（MODL）由来で、`0x668d00` / `0x4e3490` がモデルパスから `Data\\Meshes\\<dir>\\Idle.KF` / `Death.KF` を組み立てる（v927 §陰性対照A `v927_anim_struct.md:242-243`）。CREA の MODL も同じ経路のディレクトリを供給する。 [部分確定]"}
+  - {target: 004688d0, status: hypothesis, text: "- 同じローダ `FUN_004688d0 @ 0x4688d0`（`decompiled.c:82264-`、`cmp eax,0x5a46464b` = \"KFFZ\"、v927 §1）。"}
+  - {target: 0051dd00, status: hypothesis, text: "- CREA 側の呼び出しは CREA ローダ `FUN_0051dd00` の `0x5a46464b` 分岐（`decompiled.c:213076-213083`、`FUN_004688d0(param_1+0x25, param_2)` = レコード+0x94）で、NPC_ 側 `FUN_00527e40` の `0x5284ac`（`param_1+0x25`）と同じ呼び出し規約。 [確定(命令)]（v927 §陰性対照B の再確認）"}
+  - {target: 0xB102E0, status: hypothesis, text: "- グループ番号表は静的 `0xB102E0` の 43 件（Idle..JumpLand）でアクター種別に依存せず、TESAnimGroup packed word getter `0x51ac70` / `0x51ac60` / `0x51ac50` も共通。 [確定(命令)]（v927 §3）"}
+  - {target: 0x4d414e52, status: hypothesis, text: "- **RNAM 1 B = Attack reach**（914/914）: 値 0..255（52:200, 64:103, 96:93, 80:55, 60:55, 50:43, 70:43, 36:51, 32:62 等）。exe CREA ローダは `0x4d414e52`（\"RNAM\"）で 1 B を `param_1+0x10a` にコピー（`decompiled.c:212943-212945`）。NPC_ の RNAM（4B RACE FormID）とは別物。 [確定(命令)] + [部分確定]"}
+  - {target: 0x4d414e5a, status: hypothesis, text: "- **ZNAM 4 B = Combat Style FormID**（883/914）→ CSTY 883/883 解決（CSTY 全 126 件既存、`docs/evidence/esm_diff/CSTY.md`）。exe CREA ローダは `0x4d414e5a` で FormID を読み vcall `+0x124` へ（`decompiled.c:213034-213036`）。CSTY 側は dodgeChance / lrChance / styleFlags / advancedData 等（CSTY.md）。 [確定(命令)] + [部分確定]"}
+  - {target: 0x54444941, status: hypothesis, text: "- **AIDT 12 B**（914/914、`decodeCreature` `:759-769`）: Aggression@0 / Confidence@1 / Energy@2 / Responsibility@3 / Services u32@4 / Teaches s8@8 / MaxTraining u8@9 / unused 2B。実測: Aggression 100:371/0:96/5:89/50:68/70:60、Confidence 100:567/70:122/50:65、Energy 50:264/80:190/75:173、Responsibility 0:735/50:161/100:13。exe ローダは `0x54444941`（\"AIDT\"）で `FUN_00468280`（`decompiled.c:213067-213072`、helper `:81935-81954` は byte0-3・u32@4・byte@8・byte@9 を格納）。**NPC_ と同一レイアウト**。 [確定(命令)] + [部分確定]"}
+  - {target: 0x4f544e43, status: hypothesis, text: "- **周辺供給**: PKID 878 レコード / 1652 エントリ→PACK（`decodeCreature` `:797-804`）、SPLO 600 レコード / 1380→SPEL 1196 / LVSP 184、SCRI 256→SCPT 256/256、CNTO 678 レコード / 1826（item FormID + count。`decodeCreature` は未読、exe ローダは `0x4f544e43` \"CNTO\" で 8 B を読み `FUN_00469500`/`FUN_00469750` を呼ぶ: `decompiled.c:213054-213059`）、SNAM 805 レコード / 1360→FACT 1360/1360（8B、先頭のみ現行保持）。 [部分確定]"}
+  - {target: 0x0009661A, status: hypothesis, text: "#### 4.1 `0x0009661A` SEUncleLeo（FULL \"Uncle Leo\"、23 サブレコード / 23 種）"}
+  - {target: 861c8942, status: hypothesis, text: "03 MODB 4   861c8942"}
+  - {target: 3db50200, status: hypothesis, text: "04 SPLO 4   3db50200"}
+  - {target: 0f1d1800, status: hypothesis, text: "05 SPLO 4   0f1d1800"}
+  - {target: 00000000, status: hypothesis, text: "07 NIFT 4   00000000"}
+  - {target: 1da00a00, status: hypothesis, text: "13 PKID 4   1da00a00"}
+  - {target: 1ca00a00, status: hypothesis, text: "14 PKID 4   1ca00a00"}
+  - {target: 396e0800, status: hypothesis, text: "18 ZNAM 4   396e0800"}
+  - {target: 00000000, status: hypothesis, text: "19 TNAM 4   00000000"}
+  - {target: 0000803f, status: hypothesis, text: "20 BNAM 4   0000803f"}
+  - {target: 00001041, status: hypothesis, text: "21 WNAM 4   00001041"}
+  - {target: 367a0900, status: hypothesis, text: "22 CSCR 4   367a0900"}
+  - {target: 0x00094C2B, status: hypothesis, text: "#### 4.2 `0x00094C2B` SECreatureAtronachFlesh5Boss（FULL \"Mended Flesh Atronach\"、28 サブレコード / 19 種）"}
+  - {target: 7111e042, status: hypothesis, text: "MODB 4 7111e042 / NIFT 4 00000000 / NIFZ 44 \"Collar.NIF\""}
+  - {target: ae3c0400, status: hypothesis, text: "SPLO×4 (ae3c0400, ad3c0400, ba3c0400, b33c0400)"}
+  - {target: a83c0400, status: hypothesis, text: "SCRI 4 a83c0400 / CNTO 8 5c4e040001000000"}
+  - {target: 1da00a00, status: hypothesis, text: "PKID×2 (1da00a00, 1ca00a00) / KFFZ 305（12 名）"}
+  - {target: bc3c0400, status: hypothesis, text: "RNAM 1 78 / ZNAM 4 bc3c0400 / TNAM 4 00000000 / BNAM 4 6666a63f / WNAM 4 0000a041"}
+  - {target: af110400, status: hypothesis, text: "CSCR 4 af110400"}
+  - {target: 0x0006E912, status: hypothesis, text: "#### 4.3 `0x0006E912` CreatureWolf（FULL \"Wolf\"、50 サブレコード / 21 種）"}
+  - {target: a21a7e42, status: hypothesis, text: "MODL 27 \"Creatures\\Dog\\Skeleton.NIF\" / MODB 4 a21a7e42 / MODT 24 e6ec047734aadb8d..."}
+  - {target: 54b50200, status: hypothesis, text: "SPLO×2 (54b50200, 141d1800) / NIFZ 40 \"WolfBody.NIF\""}
+  - {target: be470c00, status: hypothesis, text: "AIDT 12 3c4b4b000000000000000000 / PKID×2 (be470c00, bf470c00)"}
+  - {target: 454f0600, status: hypothesis, text: "RNAM 1 32 / ZNAM 4 454f0600 / TNAM 4 00000000 / BNAM 4 0000803f / WNAM 4 00004040"}
+  - {target: 50150600, status: hypothesis, text: "CSDT/CSDI/CSDC×9（Sound Type 0..8、CSDI は 50150600/51150600/4e150600/4d150600/52150600/4f150600、CSDC 64/4b/46）"}
+  - {target: 0x0000CF22, status: hypothesis, text: "0x0000CF22 HorseBayClaudeMaric（FULL \"Bay Horse\"、18 subs / 17 種）"}
+  - {target: 0x000C8BCE, status: hypothesis, text: "0x000C8BCE SummonDaedroth（FULL \"Daedroth\"、20 subs / 18 種）"}
+  - {target: 0x00086E39, status: hypothesis, text: "- `CREA.md:17-20` の全数（ZNAM 883、TNAM/BNAM/WNAM 914、CSCR 817、SCRI 256、INAM 9、SPLO 1380 (600)、SNAM 1360 (805)、PKID 1652、CNTO 1826）と一致。代表 `SEUncleLeo` の値も `CREA.md:23-30`（RNAM=60, ZNAM=0x00086E39, TNAM=0.0, BNAM=1.0, WNAM=9.0, CSCR=0x00097A36, SNAM first=0x00019F10, SPLO=[0x0002B53D, 0x00181D0F]）と一致（`v933_out.txt:135-158` の ACBS `flags=0x10248`, DATA type=2 combat=40 magic=5 stealth=5 soul=2 health=80 attack=10）。 [部分確定]"}
+  - {target: 0x51dd00, status: hypothesis, text: "- 条件3（骨格・アニメ・攻撃の供給元）: PASS（部分未確認あり）。骨格は CREA 自身の MODL/NIFZ（909/914 が MODL 保有、RACE 参照 0、exe ローダ `0x51dd00` → `0x46db00`/`0x46dfe0`）、アニメは同じ KFFZ ローダ `0x4688d0`・同じ 43 表 `0xB102E0`・同じ IDLE 経路（CREA 114 件 vs NPC_ 3 件）、攻撃は DATA 20B + RNAM 1B + ZNAM CSTY + AIDT 12B + KFFZ（ATTR/ATKD 等は 0 件）。NPC_ との差（RNAM の意味、DATA 33B vs 20B、CNAM/技能なし、CNTO 未読）を表にした。 [確定(命令)] + [部分確定]"}
+  - {target: 0051dd00, status: hypothesis, text: "- `CSDC` の CREA ローダ内での格納先（`FUN_0051dd00` の switch に `0x43445343` = \"CSDC\" 分岐が見えず、`CSDT`→`CSDI` は `FUN_00519960` 経由）。サウンド解決関数の内部は本レーンで追っていない。 [部分確定]"}
+  - {target: 0x18, status: hypothesis, text: "- CREA の `MODL` 文字列を受け取るモデルオブジェクト vcall `+0x18`（`FUN_0046db00` 内 `decompiled.c:87294-87297`）から実際の NIF/骨格ロードまでの経路は本レーンでは追っていない（既存 v927 の Idle.KF パス規約までを確認）。 [部分確定]"}
+  - {target: 0x51dd00, status: hypothesis, text: "- CNTO（CREA 在庫 678 レコード / 1826 エントリ）を `decodeCreature` / `CreatureData` に追加するチケットを起票（exe ローダ `0x51dd00` は `0x4f544e43` 分岐で `FUN_00469500`/`FUN_00469750` を呼んでおり、現行は捨てている）。"}
+  - {target: 0x46db00, status: hypothesis, text: "- 必要なら exe の `MODL` 消費経路（`0x46db00` vcall +0x18 以降）と `CSDC`/`CSCR` サウンド連鎖を追加の RE チケットで追う。"}
 
 # v933 — CREA サブレコード網羅・骨格/アニメ/攻撃の供給元（Lane W）
 

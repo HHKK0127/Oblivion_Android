@@ -6,6 +6,8 @@ kind: 確定
 targets: none
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-07
+split: none
+claims: []
 
 # v694 — HUD の UIButton 4 箇所の由来（#234 ③）
 

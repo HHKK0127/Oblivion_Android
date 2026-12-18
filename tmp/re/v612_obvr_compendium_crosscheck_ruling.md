@@ -6,6 +6,65 @@ kind: 裁定
 targets: 0x3E9, 0x40C, 0x589B70, 0xA69680, 0x00B13970, 0x00B13974, 0x00B1397A, 0x3EF, 0xA6C40C, 0x462392c7, 0x582160, 0xA6D38C
 evidence: 確定(命令)
 created: 2007-04-16
+split: none
+claims:
+  - {target: 0x462392c7, status: hypothesis, text: "対象: `Oblivion.exe` v1.2.0416 (Steam, 7,898,624 B)。**md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`・PE timestamp `0x462392c7`(2007-04-16)・no base relocations・ImageBase 0x400000** — OBNG/OBVR/compendium の記載と完全一致（同一ビルド）。"}
+  - {target: 0x462392c7, status: hypothesis, text: "| 参考先は同一バイナリか | **[確定(命令)]** | **同一**。md5・PE timestamp `0x462392c7`・no relocations・7,898,624 B が一致。`pe_info.py` で我々の EXE を直接確認。 |"}
+  - {target: 0xA6D38C, status: hypothesis, text: "| RaceSexMenu の vtable | **[確定(外部+実読)]** | **`0xA6D38C`**（15 slots・base `Menu`）。compendium `rtti_scan.py` で機械同定。 |"}
+  - {target: 0x00B13970, status: hypothesis, text: "| `g_TileMenuArray` の実体 | **[確定(外部+実読)]** | **`NiTArray<TileMenu*>` @ `0x00B13970`**（vtable `0xA69680`）。data ptr `0x00B13974`・count u16 `0x00B1397A`・**index = menuId − 0x3E9**。我々の `0x589B70` 実読と OBVR `GameAddresses.h` が一致。 |"}
+  - {target: 0x08, status: hypothesis, text: "| tile 木の走査 | **[確定(外部+実読)]** | Tile `+0x08` name・`+0x10` parent・`+0x18` 値リスト・`+0x34` 子リスト。ノード `{next+0x00, data+0x08}`。子判定 `data.parent == tile`。**走査 probe `u47_1.py` を具体形で作成**。 |"}
+  - {target: 0x3E9, status: hypothesis, text: "| メニュー id | **[確定(外部+実読)]** | 0x3E9 起点。**RaceSex=`0x40C`・Loading=`0x3EF`・Main=`0x414`**。OBVR `MenuType.h`（xOBSE 由来・static_assert 付き）。 |"}
+  - {target: 0x578F60, status: hypothesis, text: "| `IsMenuMode` | **[確定(外部+実読)]** | `0x578F60`。`mgr = InterfaceManager_GetSingleton(0,1)`；`mgr && [mgr+0x1C]!=0 && [mgr+0x08]!=1`。 |"}
+  - {target: 0xA6D38C, status: hypothesis, text: "| **RaceSexMenu** | **`0xA6D38C`** | 15 | Menu |"}
+  - {target: 0xA6C40C, status: hypothesis, text: "| **LoadingMenu** | **`0xA6C40C`** | 15 | Menu |"}
+  - {target: 0xA696DC, status: hypothesis, text: "| Menu（base） | `0xA696DC` | 15 | — |"}
+  - {target: 0xA6B49C, status: hypothesis, text: "| ClassMenu | `0xA6B49C` | 15 | Menu |"}
+  - {target: 0xA6CB1C, status: hypothesis, text: "| MainMenu | `0xA6CB1C` | 15 | Menu |"}
+  - {target: 0xA690E8, status: hypothesis, text: "| Tile | `0xA690E8` | 7 | — |"}
+  - {target: 0xA69138, status: hypothesis, text: "| TileRect | `0xA69138` | 7 | Tile |"}
+  - {target: 0xA6AF14, status: hypothesis, text: "| TileMenu | `0xA6AF14` | 7 | TileRect,Tile |"}
+  - {target: 0xA6AEC4, status: hypothesis, text: "| TileText / Tile3D / TileImage / TileWindow | `0xA6AEC4` / `0xA6AEEC` / `0xA69110` / `0xA6AF3C` | 7 | Tile |"}
+  - {target: 0xA69680, status: hypothesis, text: "| `NiTArray<PAVTile@@>` | `0xA69680` | 1 | — |"}
+  - {target: 0xA6C40C, status: hypothesis, text: "- **`LoadingMenu` vtable `0xA6C40C` は我々の v611 ctor 実読（`mov [esi],0xa6c40c`）と一致** ＝ RTTI 抽出の正しさを我々の側で独立確認。"}
+  - {target: 0xA69680, status: hypothesis, text: "- **`NiTArray<PAVTile@@>` vtable `0xA69680` = `g_TileMenuArray` の vtable**（後述）。"}
+  - {target: 0x3E9, status: hypothesis, text: "- `kMenuIdFirst = 0x3E9` / `kMenuIdLast = 0x41B`。"}
+  - {target: 0x3E9, status: hypothesis, text: "- 主要: Message `0x3E9`・Inventory `0x3EA`・Stats `0x3EB`・HudMain `0x3EC`・HudInfo `0x3ED`・**Loading `0x3EF`**・Container `0x3F0`・Dialog `0x3F1`・Generic `0x3F3`・SleepWait `0x3F4`・LevelUp `0x403`・Persuasion `0x40A`・**RaceSex `0x40C`**・Load `0x40E`・**Main `0x414`**・QuickKeys `0x416`・Credits `0x417`。"}
+  - {target: 0x3F4, status: hypothesis, text: "- OBVR の static_assert（`kMenuIdSleepWait == first+11`・`kMenuIdMain == first+43` 等）が、この build の実測 `0x3F4`(SleepWait) と一致 ＝ enum と本ビルドが一致。"}
+  - {target: 0x589B70, status: hypothesis, text: "0x589B70 GetTileMenu(menuType):                 ; eax = menuType"}
+  - {target: 0x3E9, status: hypothesis, text: "ecx = eax - 0x3E9 ; cmp ecx, 0x32 ; ja -> return 0"}
+  - {target: 0xB1397A, status: hypothesis, text: "if (word[0xB1397A] <= menuType-0x3E9) -> return 0"}
+  - {target: 0xB13974, status: hypothesis, text: "edx = dword [0xB13974]                        ; 配列データポインタ"}
+  - {target: 0xFA4, status: hypothesis, text: "return dword [edx + eax*4 - 0xFA4]            ; 0xFA4 = 0x3E9*4 → [edx + (menuType-0x3E9)*4]"}
+  - {target: 0x00B13970, status: hypothesis, text: "- **配列オブジェクト `NiTArray<TileMenu*>` @ `0x00B13970`**（+0x00 vtable=`0xA69680`）。"}
+  - {target: 0x00B13974, status: hypothesis, text: "- **data ptr @ `0x00B13974`**（静的値=0 → runtime で埋まる）／**count u16 @ `0x00B1397A`**（静的値=0）。"}
+  - {target: 0x00B13970, status: hypothesis, text: "- OBVR `GameAddresses.h` の `kTileMenuArray=0x00B13970` / `kTileMenuArrayData=0x00B13974` / `kTileMenuArrayCount=0x00B1397A` と**完全一致**（二源）。"}
+  - {target: 0x589B70, status: hypothesis, text: "- 呼出元 321 箇所（`0x589B70`）。`0x5AD980`(Tick) は `0x3EF` で引く。"}
+  - {target: 0x589930, status: hypothesis, text: "我々の実読（`0x589930` tile 名前検索: `esi=[ecx+0x34]`→`edi=[esi+8]`→`eax=[edi+8]`→`esi=[esi]`）と OBVR `HudTiles.cpp`/xOBSE `GameTiles.h` が一致:"}
+  - {target: 0x00, status: hypothesis, text: "| +0x00 | vtable |"}
+  - {target: 0x08, status: hypothesis, text: "| +0x08 | name（BSStringT：**文字列ポインタが先頭**） |"}
+  - {target: 0x10, status: hypothesis, text: "| +0x10 | parent（Tile*） |"}
+  - {target: 0x18, status: hypothesis, text: "| +0x18 | 値リスト node start（NiTListBase の先頭ノード） |"}
+  - {target: 0x24, status: hypothesis, text: "| +0x24 | render node（NiNode*、translation +0x54） |"}
+  - {target: 0x34, status: hypothesis, text: "| +0x34 | 子リスト node start |"}
+  - {target: 0x00, status: hypothesis, text: "- **リストノード**: `+0x00` next・`+0x08` data。"}
+  - {target: 0x04, status: hypothesis, text: "- **値 (Value)**: `+0x04` number(float)・`+0x08` string(BSStringT)・`+0x18` id(u16)・`+0x1A` isNumber(u8)。"}
+  - {target: 0x10, status: hypothesis, text: "- **子判定**: `data.parent(+0x10) == tile`（リストに親以外の項目が混じるため必須）。"}
+  - {target: 0xFA1, status: hypothesis, text: "- **trait id（xOBSE GameTiles.h）**: visible `0xFA1`・locus `0xFA6`・alpha `0xFA7`・**id `0xFA8`**・depth `0xFAB`・y `0xFAC`・x `0xFAD`・height `0xFCA`・width `0xFCB`・string `0xFDE`・filename `0xFE6`。**我々の v610 の `0xFA8`(id)/`0xFAE`(user0)/`0xFAF`(user1)/`0xFB0`(user2)/`0xFB1`(user3)/`0xFB3`(user5) と整合**。"}
+  - {target: 0x578F60, status: hypothesis, text: "0x578F60: push 1; push 0; call 0x582160   ; InterfaceManager_GetSingleton(0,1)"}
+  - {target: 0x582160, status: hypothesis, text: "push 1; push 0; call 0x582160; if ([mgr+0x1C]==0) return 0"}
+  - {target: 0x582160, status: hypothesis, text: "push 1; push 0; call 0x582160; return ([mgr+0x08] != 1)"}
+  - {target: 0x00B3A6E0, status: hypothesis, text: "- `InterfaceManager` ポインタは `[0x00B3A6E0]`（OBVR）。`menuRoot` は `+0x68`、`activeMenu` は `+0x9C`。"}
+  - {target: 0x00B13970, status: hypothesis, text: "array object @ 0x00B13970 : vtable=0x00A69680"}
+  - {target: 0x00B13974, status: hypothesis, text: "data ptr  [0x00B13974] = 0x00000000  (runtime で埋まる)"}
+  - {target: 0x00B1397A, status: hypothesis, text: "count u16 [0x00B1397A] = 0"}
+  - {target: 0x3E9, status: hypothesis, text: "index = menuId - 0x3E9 ; RaceSex(0x40C)=idx 35 ; Loading(0x3EF)=idx 6"}
+  - {target: 0x40C, status: hypothesis, text: "- 使用例: `python u47_1.py --pid <Oblivion.exe の PID> --menu-id 0x40C` → RaceSexMenu の tile 木。"}
+  - {target: 0x40C, status: hypothesis, text: "2. **tile 木の正しさは `u47_1.py` で実機検証できる**（RaceSex=`--menu-id 0x40C`）。"}
+  - {target: 0xFA8, status: hypothesis, text: "3. **trait id** は §6 の表を使う（`0xFA8`=id・`0xFAE`=user0 … `0xFB3`=user5）。"}
+  - {target: 0x589B70, status: hypothesis, text: "- **V-612-4【低】**: `0x589B70` の 321 callers の分類（どの menuType をどこから引くか）。"}
+  - {target: 0x400000, status: hypothesis, text: "- `pe_info.py`: PE32(x86)・7,898,624 B・image base 0x400000・entry 0x7af2ed・**timestamp 0x462392c7 (2007-04-16)**・**no base relocations**・PDB `Oblivion.pdb`・imports に **d3d9 無し／d3dx9_27.dll 有り**（OBVR 記載と一致）・`.bind` 高エントロピー。"}
+  - {target: 0xA6D38C, status: hypothesis, text: "- `rtti_scan.py`: RaceSexMenu `0xA6D38C`・LoadingMenu `0xA6C40C`（我々 v611 ctor と一致）・Menu 系 53 vtables。"}
+  - {target: 0x589B70, status: hypothesis, text: "- 実読生バイト: `0x589B70`（配列アクセス）／`0x589930`（子走査 `[ecx+0x34]`）／`0xB13970`（vtable `0xA69680`）。"}
 
 # v612 — 追加参考先クロスチェック裁定: OBVR / compendium からの照合、RTTI 機械同定（RaceSexMenu vtable）、`g_TileMenuArray` の特定と tile 木走査 probe
 

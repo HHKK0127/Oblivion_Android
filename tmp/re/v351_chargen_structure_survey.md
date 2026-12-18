@@ -6,6 +6,31 @@ kind: 確定
 targets: 0x5D6390, 0x40C, 0x41B, 0x00B0A1A8, 0x406, 0x408, 0x414, 0x464C04, 0x4DA2A0, 0x50C77C, 0x5222D0, 0x579C10
 evidence: 確定, 部分確定
 created: 2026-11-10
+split: none
+claims:
+  - {target: 0x40C, status: hypothesis, text: "### 1.1 原本 UI = RaceSexMenu(0x40C) の中 [確定]"}
+  - {target: 0xA62, status: hypothesis, text: "### 1.2 編集可能モーフパラメータ一覧 [確定 — s77 §1.5（文字列 0xA62xxx-0xA63xxx）]"}
+  - {target: 0xA638E5, status: hypothesis, text: "| 髪色 | 16×2 系統 | HairColor0..15 / HairColor00..15（INI 名・0xA638E5-0xA63AAD） |"}
+  - {target: 005CDA30, status: hypothesis, text: "- **原本のリスト構築 [確定]**: レース選択ハンドラ `FUN_005CDA30` が **TESRace リスト `DAT_00B33A98+0x44` を走査**（v062_v59_residuals.md L101）。選択レースの説明はメニュー変数 `0xFB4`（`sRaceDescription`）、レース固有 DESC は vtable `+0x10`（キー \"DESC\"）で取得。"}
+  - {target: 0x414, status: hypothesis, text: "Title MainMenu(0x414) New"}
+  - {target: 005B5DF0, status: hypothesis, text: "→ FUN_005B5DF0 が player+0x7F8 = 1（新規フラグ）"}
+  - {target: 0x40C, status: hypothesis, text: "→ RaceSexMenu(0x40C) 生成（race_sex_menu.xml）"}
+  - {target: 0x406, status: hypothesis, text: "→ ClassMenu(0x406) ウィザード FUN_005976B0（this[0x16]=step で分岐）"}
+  - {target: 0x5D6390, status: hypothesis, text: "step1 → 0x5D6390(mode 2)  特化 + 得意属性のリスト"}
+  - {target: 0x5D6390, status: hypothesis, text: "step2 → 0x5D6390(mode 1)  得意属性（+0x44 = 2 件）"}
+  - {target: 0x5D6390, status: hypothesis, text: "step3 → 0x5D6390(mode 0)  メジャースキル（+0x44 = 7 件）"}
+  - {target: 0x5DCF20, status: hypothesis, text: "step4 → 0x5DCF20  TextEditMenu(0x41B) でカスタムクラス名入力"}
+  - {target: 0x579C10, status: hypothesis, text: "step5 → 0x579C10(cb=0x5974E0) 確認ダイアログ"}
+  - {target: 0x408, status: hypothesis, text: "- SkillsMenu(0x408) 表示関数 `0x5D6390` の mode 分岐 [確定]: 0=メジャースキル(7) / 1=得意属性(2) / 2=属性・特化リスト / 3=対話的配分画面（ShowBirthSignMenu 経路）。"}
+  - {target: 0x5222D0, status: hypothesis, text: "### 3.2 初期値の計算 [確定 — s58 §1.7、実行体 0x5222D0]"}
+  - {target: 0x5C29E6, status: hypothesis, text: "- **種族 / クラス変更のたびに全再計算**（呼出元 RaceSex 初期化 0x5C29E6/0x5C2AC0、ClassMenu 0x596AE5、SetClass 内 0x50C77C ほか）。"}
+  - {target: 0x50, status: hypothesis, text: "- 属性: 種族ベース（race+0x50.. の (base,bonus) ×7）＋ クラス一次属性ボーナス `fAttributeClassPrimaryBonus`=5.0 ＋ 二次 `fAttributeClassSecondaryBonus`=5.0 ＋ メジャースキル支配属性ボーナス → **clamp 100** → `player+0x88`。"}
+  - {target: 0xEC, status: hypothesis, text: "- スキル: **21 回ループ** — メジャー `base + 25.0`、非メジャー `base × 0.1 + 5.0`、特化一致で加算 → clamp 100 → `byte[player + 0xEC + skillLocal]`。"}
+  - {target: 0x00B0A1A8, status: hypothesis, text: "### 3.3 正典スキル一覧（21 件） [確定 — RE_EXE_REPORT §46.1（0x00B0A1A8・73 要素）]"}
+  - {target: 0x0c, status: hypothesis, text: "`0x0c..0x20` = **Armorer, Athletics, Blade, Block, Blunt, HandToHand, HeavyArmor, Alchemy, Alteration, Conjuration, Destruction, Illusion, Mysticism, Restoration, Acrobatics, LightArmor, Marksman, Mercantile, Security, Sneak, Speechcraft`（s58 の byte[21]・21 回ループと一致）。"}
+  - {target: 0x41B, status: hypothesis, text: "- `TextEditMenu(0x41B)` は**カスタムクラス名専用**（s58 §1.2 step4 [確定]）で、プレイヤー名には使わない。"}
+  - {target: 0x5C0000, status: hypothesis, text: "- プローブ: `0x5C0000-0x5D0000` の `push imm8 (6A 0A)` 走査 → 偽陽性 2 件のみ（0x5CBB5C / 0x5CC575 とも無関係）＝コミット経路未特定。"}
+  - {target: 0x4DA2A0, status: hypothesis, text: "- 保存側の手がかり: セーブはプレイヤー名を**フォーム名 getter `0x4DA2A0`**（汎用・244 呼び出し＝フォーム名系統と判明）経由で `0x464C04` 以降に書出（s58_save.md L107）。`PlayerCharacter` のフィールド直書きは未発見。"}
 
 # v351 — #97 キャラクター作成構造調査 解析メモ（原本素材 / ESM / RE 正典の突合）
 

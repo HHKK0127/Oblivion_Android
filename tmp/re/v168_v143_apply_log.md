@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x36C, 0x5072B0, 0x11D, 0x190, 0x20000, 0x2D0, 0x5071D0, 0x0015, 0x101F, 0x164, 0x170, 0x174
 evidence: 本文参照
 created: 2026-10-28
+split: none
 
 # v168_v143_apply_log.md — V143【要承認】GT 反映バッチ（GT_CHEATSHEET + RE_EXE_REPORT）適用ログ
 

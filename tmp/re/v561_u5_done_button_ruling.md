@@ -6,6 +6,35 @@ kind: 裁定
 targets: 0x5CCA09, 0xFAE, 0x5CC200, 0x5CC8BA, 0x5CCA77, 0x5CCBB7, 0xB39438, 0xB39440, 0x57D2F0, 0x57DD90, 0x5C30C0, 0x5C3110
 evidence: 確定(命令), 確定, 部分確定
 created: 2026-11-19
+split: none
+claims:
+  - {target: 0x5CC200, status: hypothesis, text: "### 2.1 id=90 の通知は `0x5CC200`（RaceSexMenu のスロット 3）で処理される"}
+  - {target: 0xA6D38C, status: hypothesis, text: "`RaceSexMenu` vtable `0xA6D38C` の `[+0x0C]` = `0x5CC200`（v364 が「[3] init」と呼んだ関数）。この関数の先頭で id を分岐する:"}
+  - {target: 0x57D2F0, status: hypothesis, text: "5CC263..5CC272  0x57D2F0 / 0x57DD90 / 0x5C30C0（共通前処理）"}
+  - {target: 0x5A, status: hypothesis, text: "5CC277  cmp ebx, 0x5A        ; 90"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "5CC27A  jne 0x5CC8BA         ; 90 以外 → 別処理"}
+  - {target: 0x5C3110, status: hypothesis, text: "5CC280  pane = GetPage(\"Main\")          ; 0x5C3110(this, \"Main\")"}
+  - {target: 0xFAE, status: hypothesis, text: "5CC2B0  cur  = GetTrait([esi+4], 0xFAE) ; 現在ページ（メニュー根 tile）"}
+  - {target: 0xFAE, status: hypothesis, text: "5CC2C2  if (GetTrait(pane,0xFAE) == cur) → 0x5CCA77"}
+  - {target: 0x5CCA09, status: hypothesis, text: "5CC2D6  pane = GetPage(\"Shape\")  → 一致なら 0x5CCA09"}
+  - {target: 0x5CCA09, status: hypothesis, text: "5CC32A  pane = GetPage(\"Tone\")   → 一致なら 0x5CCA09"}
+  - {target: 0x5CCA09, status: hypothesis, text: "5CC37E  pane = GetPage(\"General(Face)\") → 一致なら 0x5CCA09"}
+  - {target: 0x5CCA09, status: hypothesis, text: "* **0x5CCA09**（Shape / Tone / General(Face) のとき）: `SetTrait([esi+4], 0xFAE, GetTrait(GetPage(\"Face\"), 0xFAE))` → **Face ページへ戻す**。"}
+  - {target: 0x5CCA77, status: hypothesis, text: "* **0x5CCA77**（Main ページのとき）: 名前チェック → 確認（§2.3）。"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "* **0x5CC8BA**（それ以外）: `GetPage(\"Random\")` 系の後処理 → 共通テール `0x5CD9C5`。"}
+  - {target: 0x30, status: hypothesis, text: "5CCA77  name = GetTrait([esi+0x30] /* race_name tile */, 0xFDE /*string*/)"}
+  - {target: 0x5CCADF, status: hypothesis, text: "5CCA8B  長さ 0 なら 0x5CCADF へ"}
+  - {target: 0x20, status: hypothesis, text: "5CCAA0  各文字が ' '(0x20) 以外なら「空白のみではない」フラグを落とす"}
+  - {target: 0xB39440, status: hypothesis, text: "5CCADF  strcmp(name, [0xB39440])        ; 既定名（\"Bendu Olo\" 系の既定値）"}
+  - {target: 0x5CCBB7, status: hypothesis, text: "5CCAFC  if (== 0) → 0x5CCBB7            ; 既定名なら確認へ"}
+  - {target: 0x5CCBB7, status: hypothesis, text: "5CCB04  if (!空白のみ) → 0x5CCBB7       ; 実名が入っていれば確認へ"}
+  - {target: 0x5E32F0, status: hypothesis, text: "5CCB0E  それ以外（空 or 空白のみ）: 0x5E32F0(player) の名前を取り、"}
+  - {target: 00579C10, status: hypothesis, text: "5CCBB7  FUN_00579C10(0xB38CF0, 0xB39438, …, 1, …)   ; 確認メッセージ表示"}
+  - {target: 0x5CCBB7, status: hypothesis, text: "→ **空名でも 0x5CCBB7（確認）に到達する**。つまり拒否ではなく「確認してから進む」。"}
+  - {target: 0x5CC200, status: hypothesis, text: "種族は `0x5CC200` の初期化（同一関数の先頭側）で必ず 1 件選択された状態になり、`0x5CCA77` の Done 経路に**種族の有無を見る分岐が無い**（名前の分岐のみ）。したがって原版には「種族未選択で Done を拒む」状態が存在しない。"}
+  - {target: 0x5CC8BA, status: hypothesis, text: "| V-561-1 | `0x5CC8BA` 以降（90 以外の通知）の全分岐と `GetPage(\"Random\")`/`GetPage(\"Reset\")` の役割 | 中 |"}
+  - {target: 0xB39440, status: hypothesis, text: "| V-561-2 | `[0xB39440]`（既定名）と `[0xB39438]`（確認文テンプレート）の実体 | 低 |"}
+  - {target: 0x5CCA09, status: hypothesis, text: "| V-561-3 | `0x5CCA09` に落ちる 3 ページ（Shape/Tone/General(Face)）以外で Done が「Face へ戻す」か「次ページへ進む」かの切り分け | 中 |"}
 
 # v561 — U5 裁定書: `race_button_done`(id=90) の未入力・未選択時の原版挙動（ai-todo #161）
 

@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0xA3D65C, 0xB37BE8, 0x00400000, 0x00548020, 0x009828c0, 0x00b37720, 0x522624, 0x52262f, 0x52263C, 0x547F92, 0xA2FAAC, 0xA379B4
 evidence: 本文参照
 created: 2026-11-28
+split: none
 
 # v636 — #200 health 定数の確定: PC base health = Endurance × fPCBaseHealthMult(2.0)
 

@@ -1,13 +1,24 @@
 id: v284
-title: v284_v061_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v061 headless relabel 残件6点（2026-11-04）
+title: v284_v61_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v061 headless relabel 残件6点（2026-11-04）
 claim: 判定: 6点中 5点 [確定]、1点 [部分確定]（項目6 = 適用判断）**
 status: confirmed
 kind: 確定
 targets: 0x005087A0, 0x0004, 0x0005, 0x001C, 0x001D, 0x005007D0, 0x00500820, 0x00500890, 0x00500E40, 0x00501A60, 0x00503E10, 0x00503E90
 evidence: 確定, 部分確定
 created: 2026-11-04
+split: none
+claims:
+  - {target: 0x00503E10, status: hypothesis, text: "| `0x00503E10` | `0x0004` **OnEquip** / `0x001C` **OnActorEquip** | ghidra_missing |"}
+  - {target: 0x00503E90, status: hypothesis, text: "| `0x00503E90` | `0x0005` **OnUnequip** / `0x001D` **OnActorUnequip** | ghidra_missing |"}
+  - {target: 0x0050D020, status: hypothesis, text: "| `0x0050D020` | `0x10D4` **AdvancePCSkill** / `0x110F` **ModPCSkill** | ghidra_missing |"}
+  - {target: 0x005007D0, status: hypothesis, text: "| `0x005007D0` | `0x0151` **ShowSubtitle** / `0x1164` **ShowDialogSubtitles** | absorbed_suspect |"}
+  - {target: 0x00500890, status: hypothesis, text: "| `0x00500890** | `0x0155` **OutputMemContexts** / `0x0169` **ResetMemContexts** | absorbed_suspect |"}
+  - {target: 0x500450, status: hypothesis, text: "ギャップ VA 範囲 = `0x500450 .. 0x514500`。全362件は **`.text` セクション（VA 0x401000 / size 0x626C39 / Characteristics `0x60000020` = IMAGE_SCN_CNT_CODE | EXECUTE | READ）** の内側:"}
+  - {target: 0x50, status: hypothesis, text: "- → **「実行可能ブロックに在るのに関数 seed が無い」が確定**。data 誤分割説は本集合には適用されない（= V5 の seed 不在説に有利、V79 の「オペコードハンドラ領域 0x50xxxx への集中」とも整合）。"}
+  - {target: 0x00500E40, status: hypothesis, text: "- **最終分類 = V5 の「欠落（missing）」が正**。57件中51件が本文200字超・分岐/複数呼び出しを備えた完全な独立関数。薄片5件（`0x00500E40`/`0x005064A0` tiny、`0x00508180` 等）とガベージ1件（`0x005087A0`、`DAT_00b42f3c = … != 1` の最小反転）も V70 で create 成功済み＝**自己完結した実在関数**。"}
+  - {target: 0x00500820, status: hypothesis, text: "3. class3 3件（`0x00500820`/`0x00501A60`/`0x005087A0`）のバイナリ決着（V79 §6-2 のまま）。"}
 
-# v284_v061_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v061 headless relabel 残件6点（2026-11-04）
+# v284_v61_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v061 headless relabel 残件6点（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼2 [優先度 P2]（出典 `tmp/re/v061_headless_relabel.md` §7 未解決点）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / Ghidra 12.1.4 プロジェクト `OblivionRe`

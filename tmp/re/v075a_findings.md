@@ -7,6 +7,7 @@ targets: 0x284, 0x288, 0x6744B0, 0x134, 0x67B300, 0x6744B1, 0x67B320, 0x668440, 
 evidence: 本文参照
 part: a
 created: 2026-12-18
+split: none
 
 # v075a Findings — Oblivion.exe (v1.2.0416 Steam) RE 台帳
 

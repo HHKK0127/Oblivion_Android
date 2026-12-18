@@ -6,6 +6,41 @@ kind: 裁定
 targets: 0xFA1, 0x7DE, 0xFB0, 0xFB6, 0xFD9, 0x1389, 0x138C, 0x138D, 0x7D1, 0x7D2, 0x7DD, 0xFAF
 evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `Oblivion.exe`（`D:\\re\\Oblivion.exe`、**7,898,624 B**、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）と"}
+  - {target: 0xEB4, status: hypothesis, text: "- マーカー定義: `vertical_scroll.xml` L108-159（file offset `0xEB4` = `<image name=\"vertical_scroll_marker\">`）:"}
+  - {target: 0xF6E, status: hypothesis, text: "- `<cropy> 32 </cropy>`（L112、file offset `0xF6E`）／`<cropx>` は**無し**"}
+  - {target: 0xFB2, status: hypothesis, text: "- `<depth> 6 </depth>`、`<width> 20 </width>`、`<height> 42 </height>`（L113-115、height は offset `0xFB2`）"}
+  - {target: 0x1619, status: hypothesis, text: "- `<id> <copy src=\"parent()\" trait=\"user6\"/> </id>`（L109）→ 親（バー）の `user6` = **21**（`race_sex_menu.xml` L191、offset `0x1619`）"}
+  - {target: 0x1293, status: hypothesis, text: "- 親（バー）側 `race_sex_menu.xml` L169-196（`<image name=\"race_scroll_bar\">` offset `0x1293`、`<include src=\"vertical_scroll.xml\" />` offset `0x12B4`）:"}
+  - {target: 0x169C, status: hypothesis, text: "- `<user1> 0 </user1>`（L183）／`<user2> RaceSexMenu.user1 − 6 </user2>`（L184-187）／`<user6> 21 </user6>`（L191）／`<user8> 6 </user8>`（L193、offset `0x169C`）"}
+  - {target: 0058A1C0, status: hypothesis, text: "trait 名の実体文字列（`.rdata`）と、trait レジストリ `FUN_0058A1C0` の登録 site（`push <id>; push <nameptr>; mov ecx,esi; call 0x58A0A0`）:"}
+  - {target: 0xA69E80, status: hypothesis, text: "| `visible` | `0xA69E80` | `0x58AE3B` `push 0xFA1` / `0x58AE40` push name | **0xFA1** |"}
+  - {target: 0xA6A3B8, status: hypothesis, text: "| `user1` | `0xA6A3B8` | `0x58AC92` | **0xFAF** |"}
+  - {target: 0xA6A3B0, status: hypothesis, text: "| `user2` | `0xA6A3B0` | `0x58ACA3` | **0xFB0** |"}
+  - {target: 0xA6A3A8, status: hypothesis, text: "| `user3` | `0xA6A3A8` | `0x58ACB4` | **0xFB1** |"}
+  - {target: 0xA6A3A0, status: hypothesis, text: "| `user4` | `0xA6A3A0` | `0x58ACC5` | **0xFB2** |"}
+  - {target: 0xA6A398, status: hypothesis, text: "| `user5` | `0xA6A398` | `0x58ACD6` | **0xFB3** |"}
+  - {target: 0xA6A390, status: hypothesis, text: "| `user6` | `0xA6A390` | `0x58ACE7` | **0xFB4** |"}
+  - {target: 0xA6A388, status: hypothesis, text: "| `user7` | `0xA6A388` | `0x58ACF8` | **0xFB5** |"}
+  - {target: 0xA6A380, status: hypothesis, text: "| `user8` | `0xA6A380` | `0x58AD09` | **0xFB6** |"}
+  - {target: 0xA6A378, status: hypothesis, text: "| `user9` | `0xA6A378` | `0x58AD1A` | **0xFB7** |"}
+  - {target: 0xA6A370, status: hypothesis, text: "| `user10` | `0xA6A370` | `0x58AD2B` | **0xFB8** |"}
+  - {target: 0xA6A4D0, status: hypothesis, text: "| `filename` | `0xA6A4D0` | `0x58AAC7` | **0xFE6** |"}
+  - {target: 0xA6A518, status: hypothesis, text: "| `cropx` | `0xA6A518` | `0x58AA3F` | **0xFDA** |"}
+  - {target: 0xA6A510, status: hypothesis, text: "| `cropy` | `0xA6A510` | `0x58AA50` | **0xFD9** |"}
+  - {target: 0xFAE, status: hypothesis, text: "（`userN = 0xFAE + N`。`v662` 裁定の `user2=0xFB0` と一致。）"}
+  - {target: 0x58A736, status: hypothesis, text: "演算子タグ（同レジストリ `0x58A736..0x58A824`）: `add`=**0x7D2**（`0x58A731`）/ `copy`=**0x7D1**（`0x58A764`）/ `sub`=**0x7D3**（`0x58A8DA`）/ `mul`=**0x7D4**（`0x58A841`）/ `div`=**0x7D5**（`0x58A775`）/ `gt`=**0x7D8**（`0x58A7A8`）/ `min`=**0x7DD**（`0x58A81F`）/ `max`=**0x7DE**（`0x58A80E`）。"}
+  - {target: 0x1389, status: hypothesis, text: "スコープタグ: `parent`=**0x1389**（`0x58AFF5`）/ `sibling`=**0x138C**（`0x58B017`）/ `child`=**0x138D**（`0x58AFD3`）。"}
+  - {target: 0xFD9, status: hypothesis, text: "`vertical_scroll.xml` L117-125（offset `0xFD9`）:"}
+  - {target: 0x7A5, status: hypothesis, text: "`_scrollable_range`（L40-44、offset `0x7A5`）= `max(user2 − user1, 0)`。"}
+  - {target: 0xFA1, status: hypothesis, text: "- **U-1**: `<visible>` が無い子タイルへ親の不可視が伝播する正確な機構。`visible`=trait `0xFA1` は `.text` に `push 0xFA1` が 332 件あり広く使われるが、その中から「親不可視なら子を描かない」カリング箇所を静的に特定できていない。→ 伝播そのものは `[部分確定]`（バーが不可視なら children も出ない、という標準挙動を前提に置く）。"}
+  - {target: 0058A1C0, status: hypothesis, text: "- **U-4**: `_value_scrolled_to` のスタック式（`<add>`×5 の足し込み順と `<min>`/`<max>` の適用順）の厳密な意味論。閉形式（加算→`[0, user2−user1]` クランプ）は XML コメントと式構造から読めるが、式評価器 `FUN_0058A1C0` 系の `add`/`min`/`max` 実装（0x7D2/0x7DD/0x7DE）を逆読して確定してはいない。"}
+  - {target: 005C93F0, status: hypothesis, text: "- **U-5**: `race_scroll_bar.user7`（現在値）を原作がコードからも書くか。`FUN_005C93F0`（一覧行ヘルパ、`0x5C94A1 push 0xFA8`〜`0x5C9576 push 0xFB6`）は**行タイル**の `id/listindex/user1..user8` を書く（`v688_probe4`）が、これはスクロールバーの `user6/user7/user8` ではない。バー側の `user7` がコードで書かれるかは未確認。"}
+  - {target: 0xFA1, status: hypothesis, text: "| `D:\\re\\v688_probe2.py` | `D:\\re\\out\\v688_probe2_out.txt` | 各登録 site の逆アセンブル → trait id 即値（`0xFA1`/`0xFAF..0xFB8`/`0xFE6`/`0xFDA`/`0xFD9`、演算子 `0x7D1..0x7DE`、`0x1389/0x138C/0x138D`） |"}
+  - {target: 0xFA1, status: hypothesis, text: "| `D:\\re\\v688_probe3.py` | `D:\\re\\out\\v688_probe3_out.txt` | `push 0xFA1/0xFB4/0xFB5/0xFB6/…` の site 列挙（`visible` 332 件） |"}
+  - {target: 0xFB0, status: hypothesis, text: "- 既存裁定との整合: `race_sex_panel.cpp:650-660`（バー rect `x=parent.w-20, y=25, w=20, h=parent.h-50`）、`tmp/re/v662_toggle_slider_label_rect.md`（trait `user2=0xFB0`）、`docs/chargen_ui_spec.md` §4（束縛スロット 20/21）・§9.3。"}
 
 # v688 裁定書 — chargen `vertical_scroll_marker`（束縛スロット 21 / #227・#217）
 

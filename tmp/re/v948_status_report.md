@@ -6,6 +6,39 @@ kind: 確定
 targets: 0xB338E4, 0x11f7b, 0x174, 0x42de, 0x42e8e0, 0x42ea60, 0x9f18, 0x00018FEE, 0x00023777, 0x000823B6, 0x000C535F, 0x1200
 evidence: 確定(命令), 確定(データ), 部分確定, 推測
 created: 2026-12-17
+split: none
+claims:
+  - {target: 0x8000, status: hypothesis, text: "- **§1.3（#289 集合 API）**: `armorBipedToSlots(mask)` と Tail(15) 受入（0x8000 付き 2 件）は commit `b49fa901` で実装済み。本ループで残件 #299（Item/EquipmentManager の複数スロット同時装着）を実装。"}
+  - {target: 0c2cc51a, status: hypothesis, text: "- **2026-12-17 追加裁定 1（commit 規則）**: 生成物 `docs/todo.md` はコード commit に同梱してよい（message に対応 ID を書く）。手で入れる `docs/` 文書は従来どおり単独 commit。本ループではコード commit 9 本（メッセージに #ID）と docs commit `0c2cc51a` を分離して適用した。"}
+  - {target: 0x000C535F, status: hypothesis, text: "- Tamriel の LAND 付き ACHR 8 体: 7 体が `|z - land(x,y)| <= 18`（中央値 3.5）、`0x000C535F` のみ diff 1303（LAND 304 vs z 1606.8、ESM 側外れ値）。同一セル (14,7) の REFR 99 体中 71 体が |diff| <= 50（中央値 -14.7）。"}
+  - {target: 0x000823B6, status: hypothesis, text: "- **2026-12-17 追加裁定 3（#293 旧判定の無効化・再選定）**: 旧 2026-12-16 判定は worldspace 不一致のため無効。旧 Khajiit `0x000823B6` M'desi は WRLD `0x9f18` SEWorld grid `(-1,2)`、旧 Argonian `0x00018FEE` Adventurer は WRLD `0x11f7b` SETheFringe grid `(-9,-1)` で Tamriel のカメラ座標ではなかった。tsumugi #293 note（現行 id 4372 以降）に明記し、再選定条件「同 worldspace・同セル、XESP 親なし/有効、屋外 Khajiit 1 + Argonian 1、撮影前にセル/座標/地面高さ差を確認」で再検証して PASS（後述）。"}
+  - {target: 87774483, status: hypothesis, text: "87774483   #288      NPC_ 固定長配列保持と EGM/EGT/TRI サイドカー適用            host ALL GREEN (#288 ゲート)"}
+  - {target: b49fa901, status: hypothesis, text: "b49fa901   #289      armorBipedToSlots 集合 API と Tail(15) 受入                   ArmorBipedTests（当時 62/62）"}
+  - {target: f9bb5cdb, status: hypothesis, text: "f9bb5cdb   #290      CREA CNTO 在庫と MODT raw 24B 保持                           host ALL GREEN"}
+  - {target: 291700bc, status: hypothesis, text: "291700bc   #291      XESP 有効状態解決と XRGD 28B 要素保持・配置可否              host ALL GREEN"}
+  - {target: e039794e, status: hypothesis, text: "e039794e   #292      PACK/PSDT/PLDT/PTDT と状態ゲートを AI へ接続、CTDT 計上     AiPackageTests 16/16 他"}
+  - {target: d901ed7b, status: hypothesis, text: "d901ed7b   #300      NPC の RACE 体部・尾部 bind pose 描画（5 部位）             host ALL GREEN、室内 5/5"}
+  - {target: 0e70119a, status: hypothesis, text: "0e70119a   #293      bsa-core: 同一ファイル名の重複 hash を全件照合（Vec bucket） cargo bsa-core 8/8、屋外 Argonian 5/5"}
+  - {target: e0f93b28, status: hypothesis, text: "e0f93b28   #293      RetroFilter sceneFBO に depth renderbuffer を追加          実機屋外で丘・NPC 表示"}
+  - {target: 9e0c9114, status: hypothesis, text: "9e0c9114   #293      main worldspace の world-persistent ACHR を配置             実機屋外で NPC 1147/1093 生成"}
+  - {target: 0c2cc51a, status: hypothesis, text: "0c2cc51a   -         docs: #293 屋外再検証 PASS・旧判定無効化・evidence          docs/evidence/293 更新"}
+  - {target: d113770a, status: hypothesis, text: "d113770a   #299      複数 BMDT ビット装備を全スロット同時装着へ                 ArmorBipedTests 71/71、assembleDebug 成功"}
+  - {target: e55af92b, status: hypothesis, text: "- `e55af92b`（別レーン #284 の commit）に、並行作業中だった `ReferenceData::worldspaceFormID` の保持（`esm_reader.cpp/.h` の 2 代入 + フィールド）が同梱された。配置側の修正は `9e0c9114` に分離して commit した。"}
+  - {target: 0e70119a, status: hypothesis, text: "1. `0e70119a` BSA hash 衝突: `bsa-core::Archive` の hash_index が `HashMap<u64, usize>` で後勝ち1件のみ保持していた。ファイル hash はフォルダを含まないファイル名のみ計算のため `creatures\\horse\\tail.nif` と `characters\\argonian\\tail.nif` が同 hash になり Argonian `Tail.NIF` が find 不能（4/4）だった。`HashMap<u64, Vec<usize>>` + 正規化フルパス照合へ修正、`find_file_resolves_same_name_across_folders` テスト追加。"}
+  - {target: e0f93b28, status: hypothesis, text: "2. `e0f93b28` RetroFilter sceneFBO 深度欠落: sceneFBO に `GL_DEPTH_ATTACHMENT` が無く、屋外で後段 terrain（地平線下）と sky dome（地平線上）が常に上書きするため NPC が消え、地形の丘も空に潰れて地平線が一直線に見えていた。`sceneDepthRBO` (`GL_DEPTH_COMPONENT24`) を attach（resolution 変更・cleanup で delete）。診断: NPC draw 直後 `glReadPixels(749,667)` は `(115,105,90)`、最終画素は地形色 `(24,28,33)`。"}
+  - {target: 9e0c9114, status: hypothesis, text: "3. `9e0c9114` world-persistent ACHR の配置スキップ: Tamriel の CellChild group `0x00023777`（flags 0x400、224 体）は cell registry で実セル `0x808B` に置換されるため `getCellByFormID(0x23777)==null`。main worldspace の actor ref は未登録所有 cell でも絶対座標で配置するよう修正（XESP disabled は従来どおり弾く）。"}
+  - {target: 0x1200, status: hypothesis, text: "- 実機 `emulator-5554`（1920x1200 / 240dpi、device.txt は `docs/evidence/293/`）: Tamriel cell (10,2) 屋外。"}
+  - {target: 0x26b57, status: hypothesis, text: "- Khajiit Vajhira（ACHR `0x26b57` / base `0x1ec5d`、cell (10,2)、pos (43155.5,10455.9,4296.0)、land diff 0、XESP なし）→ 実行時 NPC 1147。`NPC 1147 bind-pose parts: 5/5 loaded from 5 paths`、npcinfo `Race: Khajiit`。"}
+  - {target: 0x9823c, status: hypothesis, text: "- Argonian Hunting Tail（ACHR `0x9823c` / base `0x98295`、cell (10,2)、pos (43059.2,10302.8,4296.0)、land diff 0、XESP なし）→ 実行時 NPC 1093。`NPC 1093 bind-pose parts: 5/5 loaded from 5 paths`、npcinfo `Race: Argonian`。"}
+  - {target: 0x35, status: hypothesis, text: "- 付随: AD `v945_anim_groups.md`（43 グループ・速度選択・IDLE ANAM）、AE `v946_pack_residual.md`（PKDT 残ビット・状態5・CTDA 0x35）"}
+  - {target: 0xB338E4, status: hypothesis, text: "- sticky グローバル `0xB338E4` を確認。`0x42e8e0`（ファイル読込）は `0x42e96b` で sticky を読み、`archive+0x174` のファイル種別マスク一致なら sticky を最初に試す（`0x42e989..0x42e9cd`）。ミス時は `0x42e9d4` で一覧 `0xB338E0` の先頭から走査（`0x42e9e6` で試済 sticky をスキップ）。フォールバック成功時に `0x42ea4d: mov ds:0xB338E4, esi` で sticky を更新。ミスでは不変。並列 `0x42ea60` も `0x42eaeb` 参照 / `0x42eb8f` 更新。`0x42de系` も `0x42de89` / `0x42df29`。"}
+  - {target: 0x67b1e0, status: hypothesis, text: "- 一覧は `0x67b1e0` が末尾 append（`0x42f5c2` / `0x42f95f`）。静的優先は先頭勝ち（ロード順）。sticky が立つと種別一致のその 1 本が先。sticky=0/base 時は base が勝ち、sticky=SI の間は 146 重複キー（Meshes 141 / Textures 5）で SI が勝ち得る。base 専用パス検索の成功で sticky は base に戻る。"}
+  - {target: 0x42e800, status: hypothesis, text: "- 非 sticky 経路 `0x42e800` は `0xB338E4` を参照せず先頭走査（呼出は `0x801a66` / `0x802254` の 2 箇所のみ）。リセットは `0x42be27` / `0x42be58`（0 代入）。"}
+  - {target: d113770a, status: hypothesis, text: "- [x] commit はパス列挙のみ（partial staging は `git diff` から対象 hunk のみ抽出した patch を `git apply --cached`）。#299 の `d113770a` は 9 ファイルを明示列挙。`docs/todo.md` は生成物同梱可の新規則に従う（今回の一連のコード commit に混入なし、docs は `0c2cc51a` で単独 commit）。"}
+  - {target: 0e70119a, status: hypothesis, text: "- [x] 解析列（AG/AH/AI/AA/AF/#294/#296/#298）は `tmp/re/` 出力のみで `app/`・`rust/`・端末・commit に触れていない。v947 は read-only。実装列の Rust 変更（bsa-core）は #293 修正として別 commit（`0e70119a`）。"}
+  - {target: e55af92b, status: hypothesis, text: "- [注記] `esm_reader.cpp/.h` の `ReferenceData::worldspaceFormID` 追加（#293 修正の一部）は、並行レーンの `e55af92b` commit に同梱された。当方の `9e0c9114` は配置側 hunk のみ。データ欠落はなく、機能・判定への影響なし。"}
+  - {target: 0x823B6, status: hypothesis, text: "- **旧 #293 判定（2026-12-16「Khajiit/Argonian 5/5 欠落」）は worldspace 不一致のため無効**。旧対象 M'desi `0x823B6` は SEWorld（WRLD 0x9f18, grid(-1,2)）、Adventurer `0x18FEE` は SETheFringe（WRLD 0x11f7b, grid(-9,-1)）。旧 evidence `docs/evidence/293/README.md` の初回計測節は歴史的記録として残し、先頭に無効・再検証 PASS を追記した。"}
+  - {target: 0x174, status: hypothesis, text: "- #298 の未確認: `archive+0x174` ファイル種別マスクのビット定義、`0x42e8e0`/`0x42ea60`/`0x42de系` の上位サブシステム名、DLC BSA 複数ファイル名（`DLCShiveringIsles - Meshes.bsa` 等）の exe 内解決分岐、実機での 146 キー重複 lookup 観測（端末禁止レーン）。"}
 
 # 指示書 v3 進捗レポート（2026-12-17 ループ）
 

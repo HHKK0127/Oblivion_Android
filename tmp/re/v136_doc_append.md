@@ -6,6 +6,7 @@ kind: 確定
 targets: 0x40DF80, 0x66c580, 0x6A6A9B, 0x00405439, 0x00405440, 0x0040DF73, 0x0040DF80, 0x004375FE, 0x00437600, 0x00656C7F, 0x00656C90, 0x006710A4
 evidence: 本文参照
 created: 2026-10-27
+split: none
 
 # V136: 台帳追記提案の適用ドラフト（RE_EXE_REPORT §70.16 (4c) 追加 + func_list 追記行別紙）
 

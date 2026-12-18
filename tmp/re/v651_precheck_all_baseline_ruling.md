@@ -6,6 +6,8 @@ kind: 裁定
 targets: none
 evidence: 確定(命令), 確定(データ), 未確定
 created: 2026-11-23
+split: none
+claims: []
 
 # v651 — precheck `--all` の正体と baseline 化（過去「CN=0」の範囲訂正）
 

@@ -6,6 +6,47 @@ kind: 裁定
 targets: 0xFAE, 0x57B8DF, 0x57B7E0, 0x588BD0, 0x5C3440, 0x5CA010, 0x4028D0, 0x5790E0, 0x57B824, 0x57B8D9, 0x5CDEF0, 0xA379B4
 evidence: 確定(命令), 部分確定
 created: 2026-11-21
+split: none
+claims:
+  - {target: 0x57B7E0, status: hypothesis, text: "| 2-1 | builder caller `0x57B7E0` は何をするか | **[確定(命令)]** | `GetFloat(menuRoot, 0xFAE) == 2.0` の**ゲート**。`!=2.0` なら `0x57B8DF` へスキップし、`==2.0` の経路で `0x57B8D9` から **builder `0x5CA010` を呼ぶ**。 |"}
+  - {target: 0xFAE, status: hypothesis, text: "| 2-2 | user0 の書き手は builder の 4 箇所のみか | **[確定(命令)（negative）] 否定** | `0xFAE` 即値は `.text` に **322 箇所**。直後命令が call のものは **setter(WRITE) 116 / getter(READ) 22 / その他 184**。→ **user0 の書き手は 116 箇所以上**。 |"}
+  - {target: 0x4028D0, status: hypothesis, text: "| 2-3 | 12 サイトの対応 | **[確定(命令)]** | 全て同一パターン: ページ名グローバル → `0x4028D0`(名前構築)×2 → `0x5C3440`(tile 取得) → `0x588BD0` GetFloat(0xFAE)。 |"}
+  - {target: 0x57B7E0, status: hypothesis, text: "## 2. (2-1) builder caller `0x57B7E0` [確定(命令)]"}
+  - {target: 0x57B824, status: hypothesis, text: "0x57B824  call 0x582160            ; InterfaceManager_GetSingleton"}
+  - {target: 0x57B829, status: hypothesis, text: "0x57B829  mov eax,[eax+0x68]       ; menuRoot"}
+  - {target: 0x57B82F, status: hypothesis, text: "0x57B82F  push 0xFAE               ; user0"}
+  - {target: 0x57B834, status: hypothesis, text: "0x57B834  mov ecx,eax"}
+  - {target: 0x57B836, status: hypothesis, text: "0x57B836  call 0x588BD0            ; GetFloat(menuRoot, 0xFAE)"}
+  - {target: 0x57B83B, status: hypothesis, text: "0x57B83B  fcomp dword [0xA379B4]   ; == 2.0"}
+  - {target: 0x57B846, status: hypothesis, text: "0x57B846  jp 0x57B8DF              ; !=2.0 ならスキップ"}
+  - {target: 0x6A2190, status: hypothesis, text: "...（PlayerCharacter 系 0x6A2190/0x6A2280/0x678D90 など）"}
+  - {target: 0x57B8D9, status: hypothesis, text: "0x57B8D9  call 0x5CA010            ; ★ builder 呼出（==2.0 の経路）"}
+  - {target: 0x57B8DF, status: hypothesis, text: "0x57B8DF  ...                      ; !=2.0 の合流先"}
+  - {target: 0xA379B4, status: hypothesis, text: "- `0xA379B4` = **2.0**（v611 でも実測）。xOBSE の bool 規約（**1=false, 2=true**）と一致 → **user0 は bool 的**。"}
+  - {target: 0x5790E0, status: hypothesis, text: "- `0x5790E0`（v616）も同じ `GetFloat(menuRoot, 0xFAE)==2.0` を検査しており、**同一のゲート**。"}
+  - {target: 0xFAE, status: hypothesis, text: "- **`0xFAE` 即値の総出現: 322 箇所**（`.text` 全域、`push imm32` / `mov reg,imm32` / `cmp` の各形）。"}
+  - {target: 0xFAE, status: hypothesis, text: "- うち **`push 0xFAE` の直後命令が call**: **setter(WRITE)=116 / getter(READ)=22 / その他=184**。"}
+  - {target: 0xFAE, status: hypothesis, text: "- → **user0(0xFAE) の書き手は 116 箇所以上**（他 184 は値設定を挟む形で未分類）。"}
+  - {target: 0x5CA010, status: hypothesis, text: "- → **「書き手は builder `0x5CA010` の 4 箇所のみ」は [確定(命令)（negative）] 否定**（v616 §3.3 の推定を撤回）。"}
+  - {target: 0x5CDF29, status: hypothesis, text: "| `0x5CDF29` | sRed(0xB38FC0)・sHair(0xB38F88)・sGreen(0xB38FC8) | 0x4028D0×2 → 0x5C3440 → 0x588BD0 |"}
+  - {target: 0x5CDF92, status: hypothesis, text: "| `0x5CDF92` | sHair・sBlue(0xB38FD0) | 同上 |"}
+  - {target: 0x5CDFF3, status: hypothesis, text: "| `0x5CDFF3` | sHair | 同上 |"}
+  - {target: 0x5CE0F5, status: hypothesis, text: "| `0x5CE0F5` | sHair・sColor(0xB39330) | 同上 |"}
+  - {target: 0x5CE170, status: hypothesis, text: "| `0x5CE170` | sHair・sColor | 同上 |"}
+  - {target: 0x5CE1E3, status: hypothesis, text: "| `0x5CE1E3` | sHair・sRace(0xB38F78) | 同上 |"}
+  - {target: 0x5CE24B, status: hypothesis, text: "| `0x5CE24B` | sRace・sGender(0xB38FA8) | 同上 |"}
+  - {target: 0x5CE2C4, status: hypothesis, text: "| `0x5CE2C4` | sRace・sAge(0xB38F98) | 同上 |"}
+  - {target: 0x5CE345, status: hypothesis, text: "| `0x5CE345` | sMain(0xB38F70)・sComplexion(0xB38FA0) | 同上 |"}
+  - {target: 0x5CE3A6, status: hypothesis, text: "| `0x5CE3A6` | sMain | 同上 |"}
+  - {target: 0x5CE45C, status: hypothesis, text: "| `0x5CE45C` | sMain・sStyle(0xB38FB8) | 同上 |"}
+  - {target: 0x5CE4D5, status: hypothesis, text: "| `0x5CE4D5` | sHair | 同上 |"}
+  - {target: 0x5C3440, status: hypothesis, text: "- **全て同一パターン**: ページ名で tile を引き（`0x5C3440`）、その **user0 を GetFloat（読み）**。"}
+  - {target: 0x5CDEF0, status: hypothesis, text: "- → **`0x5CDEF0` = ページ要素を名前で引いて user0(bool) を読む per-page 更新**。"}
+  - {target: 0x57B7E0, status: hypothesis, text: "- `menuRoot.user0 == 2.0` が chargen の**ゲート**（`0x57B7E0`・`0x5790E0`）。"}
+  - {target: 0x5CDEF0, status: hypothesis, text: "- ページ tile の user0 も bool として読まれる（`0x5CDEF0`）。"}
+  - {target: 0xFAE, status: hypothesis, text: "- → **user0(0xFAE) は bool（1=false/2=true）的フラグ**の公算大。**v610 の「ページ index」読みは要再確認**（V-617-1）。"}
+  - {target: 0x57B824, status: hypothesis, text: "- probe **u59_1**（2-1: `0x57B824..0x57B8DF`／2-2: `.text` 全域 322 件＋分類／2-3: 12 サイト表）・EXIT=0。"}
+  - {target: 0xFAE, status: hypothesis, text: "- 2-2 厳密集計（`push 0xFAE` 直後が call）: setter 116 / getter 22 / その他 184。"}
 
 # v617 — V-616-1 遂行（2-1〜2-3）: builder caller は `user0==2.0` 判定・**user0 の書き手は 116 箇所以上（「builder 4 のみ」を否定）**・**「153」撤回**・12 サイト表
 

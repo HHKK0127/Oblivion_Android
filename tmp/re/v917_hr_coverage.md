@@ -6,6 +6,64 @@ kind: 確定
 targets: 0x58dd8f, 0x0006987F, 0x0002457B, 0x0008209A, 0x00088935, 0x00088936, 0x000C7B33, 0x000C810E, 0x3AA3, 0x58dbd0, 0x00003AA3, 0x000228F1
 evidence: 確定(命令), 部分確定, 推測
 created: 2026-12-15
+split: none
+claims:
+  - {target: 0x58dd8f, status: hypothesis, text: "3. `<hr>` が 2 個以上ある冊を列挙し、連続 `<hr>` の畳み込み（`0x58dd8f`）が効く位置かを見る。"}
+  - {target: 0xC7B33, status: hypothesis, text: "5. 陰性対照: `0xC7B33` の 15 論理 / 525 / `<hr>` 1 個 → pages=2 を再現し、`<hr>` の無い冊で pages が高さだけで決まることを示す。"}
+  - {target: 0x00088936, status: hypothesis, text: "- DESC を大小無視 `<\\s*hr\\b` で走査すると **23 冊 / 87 個**（`<hr>` 51 / `<HR>` 36）。flags bit0 で分けると book（bit0=0）22 冊 / 86 個、scroll（bit0=1）1 冊 `0x00088936` / `<HR>` 1 個。 [部分確定]"}
+  - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3  0x00   1  0/1        2       3     2    1/35(1)     MS02TomeofUnlife"}
+  - {target: 0x00005599, status: hypothesis, text: "0x00005599  0x00   1  0/1        3       4     2    1/35(1)     MQ06MysteriumXarxes"}
+  - {target: 0x0001C16C, status: hypothesis, text: "0x0001C16C  0x00   1  0/1        3       4     2    1/35(1)     MS12AkaviriDiary"}
+  - {target: 0x000228F1, status: hypothesis, text: "0x000228F1  0x00   1  0/1        3       4     2    1/35(1)     DAOghmaInfinium"}
+  - {target: 0x00024566, status: hypothesis, text: "0x00024566  0x00   1  1/0       20     149     2   12/420(15)   Book2CommonFrontierConquest"}
+  - {target: 0x0002456A, status: hypothesis, text: "0x0002456A  0x00   1  1/0       19     125     2    7/245(13)   Book2CommonManualArms01"}
+  - {target: 0x0002456B, status: hypothesis, text: "0x0002456B  0x00   1  1/0       22     124     2   10/350(10)   Book2CommonManualSpellcraft"}
+  - {target: 0x0002456D, status: hypothesis, text: "0x0002456D  0x00   1  1/0       27     212     2   11/385(11)   Book2CommonMorrowindImperialProvince"}
+  - {target: 0x0002456F, status: hypothesis, text: "0x0002456F  0x00   1  1/0       31     203     2   15/525(20)   Book2CommonOverviewofGodsandWorship"}
+  - {target: 0x0002457B, status: hypothesis, text: "0x0002457B  0x00  26 26/0      144     282    27   16/560(38)   Book3ValuableTheFirmament"}
+  - {target: 0x0002458D, status: hypothesis, text: "0x0002458D  0x00   1  1/0       18      68     2    9/315(13)   Book4RareNGastaKvataKvakis"}
+  - {target: 0x0006987F, status: hypothesis, text: "0x0006987F  0x00   6  6/0       46     283     6   11/385(14)   SEBookFallofVitharn"}
+  - {target: 0x0006DDA1, status: hypothesis, text: "0x0006DDA1  0x00   1  1/0       24     135     2   12/420(21)   MG06ManualSpellcraft"}
+  - {target: 0x00082099, status: hypothesis, text: "0x00082099  0x00   5  5/0       18     119     6    3/105(21)   XPDireWarrenJournal01"}
+  - {target: 0x0008209A, status: hypothesis, text: "0x0008209A  0x00   1  0/1       39     133     3    7/245(24)   XPDireWarrenJournal02"}
+  - {target: 0x00088935, status: hypothesis, text: "0x00088935  0x00   6  2/4       27      51     7    6/210(10)   testqabook"}
+  - {target: 0x00088936, status: hypothesis, text: "0x00088936  0x01   1  0/1       12      20     1    5/175(-)    TestQAScroll01"}
+  - {target: 0x0008B60A, status: hypothesis, text: "0x0008B60A  0x02   1  0/1        3       4     2    1/35(1)     MQ06FakeMysteriumXarxes"}
+  - {target: 0x000AA07D, status: hypothesis, text: "0x000AA07D  0x00   3  3/0       35     314     4   13/455(84)   Book2CommonShortLifeUrielSeptim"}
+  - {target: 0x000AA288, status: hypothesis, text: "0x000AA288  0x00   1  1/0       20     113     2    7/245(12)   Book2CommonManualArmor"}
+  - {target: 0x000C7B33, status: hypothesis, text: "0x000C7B33  0x00   1  1/0       15      58     2    9/315(16)   MS45Bible"}
+  - {target: 0x000C810E, status: hypothesis, text: "0x000C810E  0x00  24  0/24      65     162    25    3/105(8)    testFonts"}
+  - {target: 0x00185377, status: hypothesis, text: "0x00185377  0x00   1  0/1       11      96     2    9/315(93)   SQ04LithniliansNotes"}
+  - {target: 0x0002456F, status: hypothesis, text: "- 最初の `<hr>` の時点で `acc <= 525`（論理行 15 以下）に当たる冊は **21 冊**。内訳は上表の `1stHr` が 525 以下（最大は `0x0002456F` の 15 論理行 = 525）。 [部分確定]"}
+  - {target: 0x0002457B, status: hypothesis, text: "- 525 を超えるが 680 未満で `<hr>` に当たる冊は **1 冊** `0x0002457B`（16 論理行、`acc=560`）。この冊の後続 25 個の `<hr>` はすべて `acc<=210`。 [部分確定]"}
+  - {target: 0x0008209A, status: hypothesis, text: "- 22 冊中、高さ 680 の改ページが 1 回でも発生するのは `0x0008209A` のみ。その位置は最初の `<hr>` 改ページ（表示行 24、`acc=245`）の**後**、表示行 96 の `acc=665`（19 論理行）で、pages=[7,19,13] 論理行の 3 ページ。680 が `<hr>` より先に割れる冊は **0 冊**。 [部分確定]"}
+  - {target: 0x00088936, status: hypothesis, text: "- `0x00088936` は flags 0x01（scroll）なので 680 のページ分割は行わず pages=1。`<hr>` は `0x578807` の無限幅分岐で改行 2 本になり（`10_book_tag_parser.md:156-166`、特に `:159-161` の `cmpl`/`jne`/`add 2`）、論理 12 / 総表示 20（`08_scroll_layout.md:114` の 20 行と一致）。 [確定(命令)]（分岐・+2 の命令）＋ [部分確定]（実データ値）"}
+  - {target: 0x2457B, status: hypothesis, text: "- 参考: `acc` の模様から見ると 680 の高さ改ページは 20 論理行目で起きる（19×35=665 は `<=680`、20×35=700 は `>680`）。したがって `acc=560` の `0x2457B` も 680 より前。 [部分確定]"}
+  - {target: 0x0002457B, status: hypothesis, text: "0x0002457B  26  0             26           27     全ペア間に本文/タグあり"}
+  - {target: 0x0006987F, status: hypothesis, text: "0x0006987F   6  1              5            6     DESC 位置 2283 と 2287 が隣接 <hr><hr>"}
+  - {target: 0x00082099, status: hypothesis, text: "0x00082099   5  0              5            6"}
+  - {target: 0x00088935, status: hypothesis, text: "0x00088935   6  0              6            7"}
+  - {target: 0x000AA07D, status: hypothesis, text: "0x000AA07D   3  0              3            4"}
+  - {target: 0x000C810E, status: hypothesis, text: "0x000C810E  24  0             24           25"}
+  - {target: 0x0006987F, status: hypothesis, text: "- 全 23 冊の `<hr>` タグ間ギャップを走査すると、空白類（CRLF/空白）だけのギャップは **0 件**。隣接しているのは `0x0006987F` の 1 ペアだけ（DESC 内オフセット 2283 の `<hr>` 終端直後に 2287 の `<hr>` が始まり、ギャップ長 0）。原文は `align=\"center\"><hr><hr>\\r\\nChapter II<br>\\r\\n<`。 [部分確定]"}
+  - {target: 0x0006987F, status: hypothesis, text: "- `0x0006987F` は `<hr>` 6 個に対して強制改ページは 5 回（pages=6、各ページ論理行数 [11,10,3,10,4,8]）。連続 2 個は 1 回の改ページに畳まれている。app の strip では `\\x01\\x01` が 1 組でき、`wrapText` の `\\x01` 処理（`ui_book_reader.cpp:459-463`）で `pendingPageBreak` が 1 回だけ立つ。oracle の `strip_markup` も連続 `<hr>` を 1 個の `\"\\n\"` に畳む。 [部分確定]"}
+  - {target: 0x58dd8f, status: hypothesis, text: "- 命令上の帰属: `0x58dd8f` は `0x58dbd0`（メニューテキストの HTML トークナイザ）内の空白類（space/TAB/LF/CR）の連続を 1 区切りに畳む分岐（`05_crlf_ruling.md:410-424`、`10_book_tag_parser.md:23` で「メニューのトークナイザ」と記載）。book のタグ解析は `0x577c10` にあり、HR は `0x5787f5..0x578826` で有限幅のとき `0x57881d` 罫線フラグ=1・`0x578822` 保留改行=0 にする（`10_book_tag_parser.md:151-163`）。 [確定(命令)]（上記文献の実命令）"}
+  - {target: 0x58dd8f, status: hypothesis, text: "- したがって、23 冊の中で `<hr>` 同士が空白類だけで隔てられている位置は無く、`0x58dd8f` の「バッファ空なら区切りを出さない」条件が連続 `<hr>` に効くデータ上の位置は **0 件**。唯一の隣接ペア `<hr><hr>` は空白を挟まず、book HR の `0x57881d/0x578822` と port の sentinel 折り返しで 1 改ページになる。 [部分確定]（データと文献の命令）"}
+  - {target: 0x58dbd0, status: hypothesis, text: "- ただし book の `<text ishtml>` が上流で `0x58dbd0` 系を通るかは関数単位では未確定と文献に明記されている（`05_crlf_ruling.md:188`）。 [部分確定]（文献の未確定記述）"}
+  - {target: 0x00, status: hypothesis, text: "- 該当 4 冊（すべて flags=0x00 の book。`06_scroll_flags.md` の表と同じ 35 冊に含まれる）: [部分確定]"}
+  - {target: 0x000C7B33, status: hypothesis, text: "0x000C7B33  0x00   1   <hr>  MS45Bible"}
+  - {target: 0x0008209A, status: hypothesis, text: "0x0008209A  0x00   1   <HR>  XPDireWarrenJournal02"}
+  - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3  0x00   1   <HR>  MS02TomeofUnlife"}
+  - {target: 0x000228F1, status: hypothesis, text: "0x000228F1  0x00   1   <HR>  DAOghmaInfinium"}
+  - {target: 0x000C7B33, status: hypothesis, text: "### 1. `0x000C7B33`（15 論理 / 525 / `<hr>` 1 個 → pages=2） [部分確定]"}
+  - {target: 0x00, status: hypothesis, text: "- flags=0x00、`<hr>` 1 個。論理行 15（空行 8）、総表示行 58、pages=2。 [部分確定]"}
+  - {target: 0x0008DCCB, status: hypothesis, text: "### 2. `<hr>` を含まない冊 `0x0008DCCB`（高さだけで pages が決まる） [部分確定]"}
+  - {target: 0x0008DCCB, status: hypothesis, text: "- 35 冊集合の `0x0008DCCB`（flags=0x00、`<hr>` 0 個、EDID `SEBookSixteenAccordsofMadnessV6`）。論理行 26（空行 15）、総表示行 149、pages=2。 [部分確定]"}
+  - {target: 0x3AA3, status: hypothesis, text: "- **不発火**。23 冊すべてで、`<hr>` は `<hr>` 前後の論理行が 0 になる位置（先頭・末尾）に無い。strip 後の先頭/末尾が `\\x01` になる冊は 0 冊、最初の `<hr>` より前の論理行数の最小は 1（`0x3AA3` 等）、末尾の `<hr>` より後の論理行数の最小は 1（`0x3AA3`）。保留一覧は空。 [部分確定]"}
+  - {target: 0x58dd8f, status: hypothesis, text: "- `0x58dd8f` が book の `<text ishtml>` 経路の上流で実際に通るかは、既存文献でも関数単位未確定（`05_crlf_ruling.md:188`）。本書では命令の再逆アセンブル・経路追跡をしていない [推測]。"}
+  - {target: 0x000C810E, status: hypothesis, text: "- `0x000C810E` / `0x00088935` など非 ASCII 文字を含む冊の幅は、oracle の `adv.get(cp, 0)`（Kingthings .fnt 外の文字幅 0）に従った。CJK フォールバック等の幅が実機で一致するかは未確認 [推測]。"}
+  - {target: 0xC7B33, status: hypothesis, text: "- `docs/evidence/271/08_scroll_layout.md:21` の「35 冊に `<hr>` 0 冊」を、実データ（4 冊 / 4 個: `0xC7B33`・`0x8209A`・`0x3AA3`・`0x228F1`）に合わせて訂正するチケットを起票する（本 lane では docs を編集しない）。"}
+  - {target: 0x58dbd0, status: hypothesis, text: "- book の `<text ishtml>` 経路と `0x58dbd0` / `0x58dd8f` の関係を関数単位で確定する RE を別チケットに委譲する。"}
 
 # v917 — `<hr>` 23 冊の被覆検証（Lane I）
 

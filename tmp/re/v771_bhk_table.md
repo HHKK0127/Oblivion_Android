@@ -6,6 +6,21 @@ kind: 確定
 targets: 0x0A01, 0x0A00, 0x0A000100, 0x0A000102, 0x0A010065, 0x0A01006A, 0x0A020000, 0x14000004, 0x14000005
 evidence: 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 970a6238, status: hypothesis, text: "対象: `niftools/nifxml` @`970a6238` の `nif.xml`（`niftoolsxml version=\"0.10.0.0\"`）と、現行 NIF パーサ（`rust/crates/nif-core/src/{walk.rs,block.rs}`、`app/src/main/cpp/assets/nif_parser.cpp` は Rust FFI へ委譲）。`app/` は読むだけ。"}
+  - {target: 970a6238, status: hypothesis, text: "- `git rev-parse HEAD` = `970a6238218a106daaeb89a61bcda0eeaf9d08c4`（`Sun Jun 18 14:55:59 2023 +0200`、working tree clean）。v750/v765 が引用する `970a6238` と一致。"}
+  - {target: 0x0A000100, status: hypothesis, text: "| `10.0.1.0` (0x0A000100) | 41 | — | 0（BS Header 無し） | Oblivion 初期メッシュ |"}
+  - {target: 0x0A000102, status: hypothesis, text: "| `10.0.1.2` (0x0A000102) | 23 | — | 1:14 / 3:9 | BS Header 有り |"}
+  - {target: 0x0A010065, status: hypothesis, text: "| `10.1.0.101` (0x0A010065) | 8 | 10 | 4 | |"}
+  - {target: 0x0A01006A, status: hypothesis, text: "| `10.1.0.106` (0x0A01006A) | 82 | 10 | 5 | |"}
+  - {target: 0x0A020000, status: hypothesis, text: "| `10.2.0.0` (0x0A020000) | 490 | 10 | 6:172 / 7:16 / 8:45 / 9:228 | |"}
+  - {target: 0x14000004, status: hypothesis, text: "| `20.0.0.4` (0x14000004) | 7282 | 10/11 | 11 | 大半は user=11 |"}
+  - {target: 0x14000005, status: hypothesis, text: "| `20.0.0.5` (0x14000005) | 100 | 10/11 | 11 | Shivering Isles |"}
+  - {target: 0x0A01, status: hypothesis, text: "- rigid body: `bhkRigidBody` / `bhkRigidBodyT`（`block.rs:701-841`）。CInfo は `version >= 0x0A01_0000` で 196、未満で 168（`block.rs:764`）。"}
+  - {target: 0x0A00, status: hypothesis, text: "`walk.rs` はブロック本体の先頭に **per-block prefix 4 B** を置く（`walk.rs:152-157`、version `0x0A00_0100..=0x0A01_006A`、すなわち 10.0.1.x と 10.1.0.x）。`block_body_prefix`（`walk.rs:77-88`）は `bhkCollisionObject`/`bhkBlendCollisionObject`/`bhkSPCollisionObject` で 0、10.0.1.2 以下では `bhkListShape`/`bhkMeshShape` で 0、他は 4。"}
+  - {target: 0x0A01, status: hypothesis, text: "`walk.rs:1927` / `block.rs:764` は `version >= 0x0A01_0000` で 196、未満で 168 の 2 分岐のみ。`bhkRigidBodyCInfo2010`（`#BS_GTE_SKY#` = BSVER>=83）と `2014`（BSVER==130）は **未実装**（v765 の指摘と一致）`[確定(アドレス)]`。コーパス最大 BSVER=11 のため実害なし。"}
+  - {target: 970a6238, status: hypothesis, text: "- nifxml: `niftools/nifxml` @`970a6238`（`/tmp/opencode/nifxml/nif.xml`。`/mnt/d/re/nifxml/nif.xml` と同一。2026-12-09 時点で `/mnt/d` 未接続のため git 管理 clone で照合、md5 `47a04c9699d6003961b1703c32907329`）。"}
 
 # v771 bhk 全表 — nif.xml の Havok 衝突定義と現行パーサ突合
 

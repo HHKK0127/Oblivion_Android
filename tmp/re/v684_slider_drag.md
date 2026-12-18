@@ -6,6 +6,57 @@ kind: 裁定
 targets: 0x58ceb0, 0xA6D38C, 0xFB7, 0x588bd0, 0x588c50, 0x58BEE0, 0x58C45A, 0x58CA00, 0x5C3BE0, 0xFC9, 0x58C998, 0x5934F0
 evidence: 確定(命令), 確定(XML), 部分確定, 未確定
 created: 2026-12-04
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 原作 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、image base `0x400000`）"}
+  - {target: 0x58C998, status: hypothesis, text: "- 演算子の実体（dispatcher ジャンプテーブル `0x58C998`、`e [ecx−0x7d2]; cmp eax,0x19; ja; jmp [eax*4+0x58C998]`＝`0x58C411`）:"}
+  - {target: 0x7d2, status: hypothesis, text: "- `add`(0x7d2)=idx0 → `0x58C427`（`fadd`）、`sub`(0x7d3)=idx1 → `0x58C438`、`mul`(0x7d4)=idx2 → `0x58C449`、`div`(0x7d5)=idx3 → `0x58C45A`、`gt`(0x7d8)=idx6 → `0x58C4DD`。"}
+  - {target: 0x7dd, status: hypothesis, text: "- **`min`(0x7dd)=idx11 → `0x58C5C3`、`max`(0x7de)=idx12 → `0x58C5EB`**。両者とも `fld acc; fld operand; fcom st(1); …` で**大きい方/小さい方を残す**（`0x58C5D8 fstp st(0); 0x58C5DA fld [ebx]` 等）。→ `max(v,user1)` は下限、`min(.,user2)` は上限の**クランプ**。"}
+  - {target: 0x58A1C0, status: hypothesis, text: "- `userN` の trait id（registry `0x58A1C0`）: `user1=0xFAF` / `user2=0xFB0` / `user3=0xFB1` / `user4=0xFB2` / `user5=0xFB3` / `user8=0xFB6` / `user9=0xFB7` / `user13=0xFBB` / `clicked=0xFE1` / `target=0xFC9` `[確定(命令)]`（`v684_probe2`）。"}
+  - {target: 005c3be0, status: hypothesis, text: "**RaceSex 専用ハンドラ = `FUN_005c3be0`（0x5C3BE0、RaceSexMenu vtable slot 8）**"}
+  - {target: 0xA6D38C, status: hypothesis, text: "- vtable 確認: RaceSexMenu の vtable base = **`0xA6D38C`**。ctor が `mov dword ptr [edi], 0xa6d38c`（`0x5C4C1B` `c7078cd3a600`）／`mov dword ptr [esi], 0xa6d38c`（`0x5C4E8C` `c7068cd3a600`）で install。slot 8 の実体は `0xA6D3AC: 005c3be0`（`v684_probe12/14/16`）。同じ vtable に click ハンドラ `0x5CC200`（slot3）と race_name 入力 `0x5C3DD0`（slot12）がある。"}
+  - {target: 0x5C4EA7, status: hypothesis, text: "- ctor 直後 `0x5C4EA7 lea edi,[esi+0x94]` → `[menu+arg1*4+0x94]` は**パラメータ別 tile 配列**（`v684_probe16`）。`FUN_005c3be0` は `mov ebx,[esi+eax*4+0x94]`（`0x5C3BF7`）で 1 行の tile を取る。"}
+  - {target: 005c3c22, status: hypothesis, text: "005c3c22  mov   [esp+0x18],eax       ; P = ftol(canvas 換算値) を退避"}
+  - {target: 005c3c2c, status: hypothesis, text: "005c3c2c  fstp  qword [esp+0xc]      ; (canvasX 相当) を退避"}
+  - {target: 005c3c30, status: hypothesis, text: "005c3c30  call  0x588c50             ; ★ absX(ebx)  (= 0x588C50 = 絶対 X getter, v662b)"}
+  - {target: 005c3c35, status: hypothesis, text: "005c3c35  fsubr qword [esp+0xc]      ; cursor − absX"}
+  - {target: 005c3c3d, status: hypothesis, text: "005c3c3d  push  0xfb6                ; user8"}
+  - {target: 005c3c48, status: hypothesis, text: "005c3c48  call  0x588bd0             ; ★ GetFloat(marker,user8)   (= drag interval)"}
+  - {target: 005c3c4d, status: hypothesis, text: "005c3c4d  fdivr qword [esp+0xc]      ; ★ (cursor − absX) / user8"}
+  - {target: 005c3c54, status: hypothesis, text: "005c3c54  fstp  dword [esp+0x1c]     ; 商を退避（丸めなし = float のまま）"}
+  - {target: 005c3c58, status: hypothesis, text: "005c3c58  fld   dword [0xa6b1f0]     ; = -1e9 (float, bytes 286b6ece)"}
+  - {target: 005c3c5e, status: hypothesis, text: "005c3c5e  fstp  dword [esp]"}
+  - {target: 005c3c61, status: hypothesis, text: "005c3c61  push  0xfb7 ; 0x5c3c66 call 0x58ceb0   ; SetFloat(marker,user9, -1e9)"}
+  - {target: 005c3c6b, status: hypothesis, text: "005c3c6b  fld   dword [esp+0x18]     ; ★ 商（丸めなし）"}
+  - {target: 005c3c73, status: hypothesis, text: "005c3c73  push  0xfb7 ; 0x5c3c7a call 0x58ceb0   ; SetFloat(marker,user9, 商)"}
+  - {target: 005c3c7f, status: hypothesis, text: "005c3c7f  fldz"}
+  - {target: 005c3c85, status: hypothesis, text: "005c3c85  push  0xfb7 ; 0x5c3c8c call 0x58ceb0   ; SetFloat(marker,user9, 0)"}
+  - {target: 0x588BD0, status: hypothesis, text: "- `0x588BD0` = GetFloat（`mov eax,[ecx+0x18]; …`）、`0x58CEB0` = SetFloat（`mov eax,[esp+4]; push; call 0x58B220(node find); …; call 0x58CA00(store)`、`ret 8`）`[確定(命令)]`。"}
+  - {target: 0x58CA00, status: hypothesis, text: "- `0x58CA00`（store）: 旧値 == 新値 **かつ** trait≠`0xFDE`(string) のときは**何も書かない**。書くときは `[node+4]=値` → `call 0x588930` → `call 0x58BEE0`（依存再評価）。→ **同じ値を再設定しても chain は走らない**。`[確定(命令)]`"}
+  - {target: 005934f0, status: hypothesis, text: "- **丸めなし**: このハンドラ（chargen slider の branch）は商をそのまま `SetFloat` する（`ftol` を踏まない）。対照に汎用縦スクロール `FUN_005934f0`（0x5934F0、同じ族）は `0x59355F fdivr` のあと **`0x593582 call 0x9828c0`（`ftol`=`cvttsd2si`、0 方向切り捨て）** して `fild` しなおして `SetFloat(user9,…)` する（`v684_probe16`）。→ **chargen slider は float、汎用メニュースクロールは int**。"}
+  - {target: 0x7e2, status: hypothesis, text: "`mod`(0x7e2)=idx16。**toggle は端で反対側へ回り込む**。"}
+  - {target: 005c3be0, status: hypothesis, text: "- `FUN_005c3be0` は RaceSexMenu vtable slot 8 の入口で、`mov esi,eax`（`0x582160(0,1)` を `0x5C3BEC`）→ その呼出頻度＝フレーム／入力イベントのいずれか。**どちらかは未確定**（呼出元は vtable 経由で `callers_of(0x5C3BE0)=[]`。`call [reg+0x20]` の literal 57 site は `0x89xxxx`〜`0x94xxxx` の別サブシステムで、menu UI 経路の dispatcher を特定できなかった）。"}
+  - {target: 0xFC9, status: hypothesis, text: "- **無効行**: 行／bar／marker の **`<target>` = `copy user13`**（race_sex_menu L565 / L585 / L647、prefab L79/112/134/160）。`target` trait = **`0xFC9`**（registry）。`user13=false` の行は入力（click/drag）を受けない設計 `[部分確定(XML)]`（`target`＝入力受付フラグの engine 実装は本裁定で未 decode）。alpha も `onlyif user13` で 128/255 に落ちる（prefab L12-16 / L121-125）。race_sex は全行 `user13=&true;`（L585）。"}
+  - {target: 0x7D5, status: hypothesis, text: "- **範囲 0（`user1==user2`）**: 除数 `_scrollable_range = user2−user1 = 0`、`user8 =(幅)/0`。XML `<div>` は `div`(0x7D5) ハンドラ `0x58C45A` にガードがあるが、その述語（`fucom`＋`test ah,0x44; jnp`）が「除数 0」を意味するか命令で確定できなかった。→ **クランプ（`max=min`）で `user1` に張り付く**と推定されるが、0 除算の実値（inf/NaN）とその後の clamp 結果は **`[未確定]`**。"}
+  - {target: 0x5C3C54, status: hypothesis, text: "| ピクセル→値の丸め | **chargen slider は丸めなし（float）**（`0x5C3C54 fstp dword` → `SetFloat`）。汎用縦スクロールは `ftol`（0 方向切り捨て、`0x593582`） | [部分確定(命令)] |"}
+  - {target: 0xFB7, status: hypothesis, text: "| engine が slider で書く trait | marker の **`user9`（0xFB7）のみ**（SetFloat 3 回: −1e9 → 値 → 0）。RaceSex ハンドラ `FUN_005c3be0`（vtable slot 8, base 0xA6D38C） | [部分確定(命令)] |"}
+  - {target: 0xFC9, status: hypothesis, text: "| 無効行の挙動 | `<target>`=`user13`(0xFC9)。false の行は入力不受付 | [部分確定(XML)] |"}
+  - {target: 005c3be0, status: hypothesis, text: "- **NC-4（丸めの有無は経路依存）** `[部分確定(命令)]`: chargen slider `FUN_005c3be0` は商を**そのまま** `SetFloat`（`0x5C3C6B fld [esp+0x18]`）。同族の縦スクロール `FUN_005934f0` は `0x593582 call 0x9828c0`（`ftol`）→`fild`→`SetFloat`。→ 「常に整数化」ではない。"}
+  - {target: 005c3be0, status: hypothesis, text: "- **U-1**: `FUN_005c3be0` の `arg1`（`[menu+arg1*4+0x94]` の index）の意味。パラメータ index か、コマンド値（`eax==0x15`／`eax==2` 分岐の別 tile `[esi+0x34]/[esi+0x38]`）か。`[menu+0x94]` 配列の要素型（row か bar か marker か）が未確定。"}
+  - {target: 0x58BEE0, status: hypothesis, text: "- **U-3**: `SetFloat(user9, -1e9) → 値 → 0` の 3 連書込の意図。`0` を最後に書くので、値の commit は `0x58BEE0` の依存再評価を介するはずだが、chargen パラメータへの確定経路（user5/user0 への反映）を特定できなかった。"}
+  - {target: 005c3be0, status: hypothesis, text: "- **U-4**: 更新頻度（フレーム毎か mouse-move 毎か）。`FUN_005c3be0` を駆動する menu dispatcher を vtable 経由で特定できなかった（`call [reg+0x20]` literal site は別サブシステム 0x89xxxx〜0x94xxxx のみ）。"}
+  - {target: 0x58C45A, status: hypothesis, text: "- **U-5**: 範囲 0（`user1==user2`）の実挙動。`div` handler `0x58C45A` のガード述語の意味と、0 除算時の inf/NaN の clamp 結果が未確定。"}
+  - {target: 0xFC9, status: hypothesis, text: "- **U-6**: `target`(0xFC9) が入力受付を直接 gate する命令経路。§6 は XML と一般意味からの推定。"}
+  - {target: 0x588BD0, status: hypothesis, text: "| `v684_probe2.py` | `v684_02.txt` | 各 trait site の直後 call を GetFloat(0x588BD0)/SetFloat(0x58CEB0) に分類 |"}
+  - {target: 0x588C50, status: hypothesis, text: "| `v684_probe7.py` | `v684_07.txt` | absX(0x588C50)/absY(0x588CF0) call site と user8/user9 近傍を交差 |"}
+  - {target: 0x582160, status: hypothesis, text: "| `v684_probe9.py` | `v684_09.txt` | SetFloat/GetFloat/absX/absY/0x582160/演算子テーブル dump |"}
+  - {target: 0x58CA00, status: hypothesis, text: "| `v684_probe11.py` | `v684_11.txt` | `min`/`max` handler＋`div` handler＋`0x58CA00`(store) |"}
+  - {target: 0x5C3BE0, status: hypothesis, text: "| `v684_probe12.py` | `v684_12.txt` | `0x5C3BE0`/`0x5934F0` 等の vtable 探索 |"}
+  - {target: 0x58BEE0, status: hypothesis, text: "| `v684_probe13.py` | `v684_13.txt` | RaceSex vtable region＋`0x58BEE0`(依存再評価) dump |"}
+  - {target: 0xA6D38C, status: hypothesis, text: "| `v684_probe14.py` | `v684_14.txt` | vtable base 0xA6D38C の install 元 `0x5C4C1B`/`0x5C4E8C` 同定 |"}
+  - {target: 0x20, status: hypothesis, text: "| `v684_probe15.py` | `v684_15.txt` | `call [reg+0x20]` 57 site（別サブシステムのみ） |"}
+  - {target: 005c3be0, status: hypothesis, text: "- 主要アドレス: **`FUN_005c3be0`(0x5C3BE0, RaceSexMenu vtable slot8)**、`FUN_005934f0`(0x5934F0, 汎用縦)、`0x588C50`(absX)/`0x588CF0`(absY)、`0x588BD0`(GetFloat)/`0x58CEB0`(SetFloat)、`0x58CA00`(store)、`0x58BEE0`(依存再評価)、演算子 dispatcher `0x58C411`/table `0x58C998`（`add 0x58C427`/`sub 0x58C438`/`mul 0x58C449`/`div 0x58C45A`/`min 0x58C5C3`/`max 0x58C5EB`/`gt 0x58C4DD`）。"}
+  - {target: 0xA6B1F0, status: hypothesis, text: "- データ/即値: `0xA6B1F0`=float **-1e9**（`286b6ece`）、`0xA2FAA0`=double 0.5、`0xA2F928`=double 1.0、`0xA46E48`=20.0、`0xA3F3E8`=10.0、`0xA3F3F0`=5.0、RaceSex vtable base **`0xA6D38C`**、trait id `user8=0xFB6`/`user9=0xFB7`。"}
 
 # v684 裁定書 — chargen slider の「ドラッグ→値」対応（#227）
 

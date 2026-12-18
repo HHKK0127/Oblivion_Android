@@ -6,6 +6,13 @@ kind: 裁定
 targets: 0xB03534, 0xB02F9C
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-17
+split: none
+claims:
+  - {target: 00416000, status: hypothesis, text: "| **V-522-2: `FUN_00416000`（allocator caller 1）identity** | **[部分確定]（TESForm cast＋`FUN_0046ACB0`）** | L14522 実読 [確定(decompiled)]: **`void __thiscall FUN_00416000(int param_1, undefined4 param_2)`: `iVar1 = FUN_009832e6(param_2, 0, &PTR_PTR_00b02f9c, &PTR_PTR_00b03534, 0)`（**RTDynamicCast: TESForm（`0xB02F9C`）→ `0xB03534` type**）→ `if (iVar1 != 0) { FUN_0046acb0(param_2); ... }`** → **`FUN_00416000`＝「`param_2` を TESForm→`0xB03534` type に cast し、成功したら `FUN_0046ACB0(param_2)` を呼ぶ fn [部分確定]」**（**`0xB03534` type identity は RTTI 未読＝残点**、`FUN_0046ACB0` identity は残点）→ **allocator（id counter）を使う cast 経路 [推定]** |"}
+  - {target: 0xB03534, status: hypothesis, text: "// RTDynamicCast: TESForm -> 0xB03534 type  (0xB03534 = residual)"}
+  - {target: 006A9060, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_006A9060` docs 4行** → `param_2 % *(param_1+4)` で modulo hash と即決 → (ii) **`FUN_00763E80` docs 3行** → `param_1 == param_2` で equality compare と即決 → **form id が key と hash/compare 両面で確定** → (iii) **`FUN_00416000` head** で `FUN_009832E6` cast（TESForm→`0xB03534`）と `FUN_0046ACB0` を獲得 → (iv) **`FUN_0045C7A0` head** で DWORD locals を確認。"}
+  - {target: 009832E6, status: hypothesis, text: "- 妥当性チェック: ①`param_2 % *(param_1+4)`⇔v519 allocator の `virtual[*v+4](iVar5)`（hash が form id を受け取る）— ②`param_1 == param_2`⇔v519 allocator の `virtual[+8](iVar5, puVar3[1])`（equality 比較）— ③`FUN_009832E6(param_2, 0, &TESForm, &0xB03534, 0)`⇔v501/v502 RTDynamicCast wrapper（5度目）— ④DWORD locals⇔v493/v497 thread 系 pattern — ⑤`FUN_0046ACB0`⇔cast 成功後処理（`iVar1 != 0` gate）— **五方向矛盾なし**。"}
+  - {target: 009832E6, status: hypothesis, text: "3. **RTDynamicCast wrapper（`FUN_009832E6`）が5度目**（**cast 先 type ptr（`0xB03534`）の RTTI が次の手**＝v501/v502/v513/v522 に続く）。"}
 
 # v522 — registry hash＝modulo・compare＝equality・`FUN_00416000`＝TESForm cast の裁定（V-522-1..3 完遂・旧残点 V-406-3 継続第52弾）
 

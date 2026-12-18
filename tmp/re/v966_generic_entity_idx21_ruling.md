@@ -8,6 +8,31 @@ evidence: 確定(命令), 確定(データ), 確定(XML), 部分確定, 未確�
 alias_of: v637
 id_prev: v637
 created: 2026-11-22
+split: none
+claims:
+  - {target: 0x38, status: hypothesis, text: "# v637 — `&generic;` の値と idx 21（`+0x38` = vertical_scroll_marker）の確定"}
+  - {target: 0x38, status: hypothesis, text: "| idx 21 → `+0x38` = **`vertical_scroll_marker`** | `[確定(命令)]`+`[確定(XML)]` |"}
+  - {target: 0058a0a0, status: hypothesis, text: "`FUN_0058a0a0(name, value)`（entity/trait 登録）を呼ぶ組み込み entity 初期化 `0x58A1C0`:"}
+  - {target: 0x58A1C0, status: hypothesis, text: "0x58A1C0 push esi ; push -1 ; push 0xA6AAE0 ; mov esi,ecx ; call 0x58a0a0   ; \"&generic;\" = -1"}
+  - {target: 0x58A1CF, status: hypothesis, text: "0x58A1CF push 1  ; push 0xA6AAD8 ; call 0x58a0a0                          ; \"&false;\"   = 1"}
+  - {target: 0x58A1DD, status: hypothesis, text: "0x58A1DD push 2  ; push 0xA6AAD0 ; call 0x58a0a0                          ; \"&true;\"    = 2"}
+  - {target: 0x58A1EB, status: hypothesis, text: "0x58A1EB push 1  ; push 0xA6AAC8 ; call 0x58a0a0                          ; \"&left;\"    = 1"}
+  - {target: 0x58A1F9, status: hypothesis, text: "0x58A1F9 push 2  ; push 0xA6AABC ; call 0x58a0a0"}
+  - {target: 0x58A207, status: hypothesis, text: "0x58A207 push 4  ; push 0xA6AAB4 ; call 0x58a0a0"}
+  - {target: 0x58A215, status: hypothesis, text: "0x58A215 push -1 ; push 0xA6AAAC ; call 0x58a0a0"}
+  - {target: 0xA6AAC8, status: hypothesis, text: "- 文字列は `&left;`(0xA6AAC8) / `&true;`(0xA6AAD0) / `&false;`(0xA6AAD8) / `&generic;`(0xA6AAE0) の並び。`&generic;` のポインタは `.text` の `0x58A1C4` に 1 箇所のみ。"}
+  - {target: 0x38, status: hypothesis, text: "## §2 — idx 21 → `+0x38` = `vertical_scroll_marker` `[確定(命令)]`+`[確定(XML)]`"}
+  - {target: 0x38, status: hypothesis, text: "- → marker の id = 親（race_scroll_bar）の user6 = **21**。→ `SetField(21, vertical_scroll_marker)` → **`menu+0x38 = vertical_scroll_marker`**。"}
+  - {target: 0x5C3BE0, status: hypothesis, text: "- 整合: v636 §5 のとおり slot8 `0x5C3BE0` が `+0x34`(race_scroll_bar) と `+0x38`(marker) を同時に読み、`SetFloat(user8=0xFB6/user9=0xFB7)` を書く（スクロール位置更新）。"}
+  - {target: 0xFA8, status: hypothesis, text: "- interpreter は id trait(0xFA8) をセットする時点で式を評価済みの数値（=21）を `SetField` に渡す（v636 §3 の経路）。"}
+  - {target: 0x28, status: hypothesis, text: "| `+0x28` | 1 | race_window |"}
+  - {target: 0x2c, status: hypothesis, text: "| `+0x2c` | 2 | race_player_grab |"}
+  - {target: 0x30, status: hypothesis, text: "| `+0x30` | 10 | race_name |"}
+  - {target: 0x34, status: hypothesis, text: "| `+0x34` | 20 | race_scroll_bar |"}
+  - {target: 0x38, status: hypothesis, text: "| `+0x38` | 21 | **vertical_scroll_marker**（動的 id = race_scroll_bar.user6=21） |"}
+  - {target: 0x3c, status: hypothesis, text: "| `+0x3c` | 90 | race_button_done |"}
+  - {target: 0x94, status: hypothesis, text: "| V-637-1 | `+0x94` の宣言位置（基底 Menu か RaceSexMenu か。V-636-3 継続） | `[部分確定]` |"}
+  - {target: 0x2c, status: hypothesis, text: "| V-637-2 | `+0x2c`（race_player_grab）の実使用経路（V-636-4 継続） | `[未確定]` |"}
 
 # v637 — `&generic;` の値と idx 21（`+0x38` = vertical_scroll_marker）の確定
 

@@ -6,6 +6,59 @@ kind: 確定
 targets: 0xD000, 0x4000, 0x2000, 0x11000, 0x13000, 0x13E, 0x45C4A0, 0x460710, 0x464DEC, 0x464FCF, 0x465044, 0x0001FBB9
 evidence: 確定, 部分確定, 未確定
 created: 2026-11-07
+split: none
+claims:
+  - {target: 0xCC486, status: hypothesis, text: "| サイズ | **836,742 B**（0xCC486） |"}
+  - {target: 0x24, status: hypothesis, text: "| **1** | ヘッダ size ↔ 実ファイル総長照合・u32@38 裁定 | **[確定]** | **size field = u32@34（147,521）**で `38 + size = 147,559 = ヘッダ+thumb ブロック終端` と完全一致（v307 の書出式 `0x24+len+len+thumb` を実測確定）。ただし **`38+size` はファイル総長（836,742）とは不一致**（差 689,183 = ペイロード）→「size↔総長」は**総長一致の u32 がファイル内に 1 件も存在しない [確定負]**。**u32@38 = counter（=1 = ファイル名 'Save 1'）で count ではない [確定]** |"}
+  - {target: 0x13E, status: hypothesis, text: "| **2** | offset38 以降のフィールド境界照合・dow 異常・2 時刻帯 | **[確定]** | F1..F8 の全境界を実バイトで特定（§4 表）。**dow=0x13E 異常は観測スクリプトの field 順誤り**（wDayOfWeek は [18..19]=**6=土曜=2026-11-07 と完全整合**、[28..29]=318 は wMilliseconds）。**mtime 不整合も同一誤りで解消**（真値 05:20:22 UTC = 14:20:22 JST = mtime 秒一致）。**2 つ目の時刻帯 = F7 = GetLocalTime**（@75..90、band1 と +9h・ms 同値318） |"}
+  - {target: 0x3B, status: hypothesis, text: "| **4** | change form / global / quest / cell / AI 領域の境界推定 | **[確定]**（境界・連鎖） | **[12B entry][tailSize B payload] テンプレで 150,364..822,976 を 5,527 records 連続歩行、崩れゼロ・count 欄（u32@147,757=5,527）と完全一致**。quest/cell/AI は独立セクションを持たず**全てチェーン内で formType 区分**（0x3B quest=274 / 0x30 cell=186 / 0x31..33 created=3,387 / 0x23 actorbase=1,680、**0x3D 等の AI 系レコードは 0 件 [確定負(本サンプル)]**）。global 候補2表 [推定]（§4-2）。v283 frame `<u16 len><char '0'..'3'><typeID>` は **payload 先頭に一様出現せず＝実測差**（§6-4） |"}
+  - {target: 0x1C, status: hypothesis, text: "| **#85 段階2 file 部** | tail Δ=0x1C/0x2C 実測・+9 byte 実値 | **[確定]（+9・0x2C 該当なし）＋ [未確定]（Δ 内容）** | **+9 byte = 0x7D（version）が 5,527/5,527 全件** [確定]。**flags bit31 立ち = 0 件 → Δ=0x2C の実 entry は本サンプルに存在しない [確定負(該当なし)]**。pass2 再発行（Δ=0x1C 削除）は **bit11=0・rewrite 候補 5 件も tail==0 ゲートで未発火 → Δ 切り抜きは本ファイルでは観測不能 [未確定]**（再保存サンプル or Phase B EXE 突合へ） |"}
+  - {target: 0xD000, status: hypothesis, text: "| **#84 file 部** | seek 0xD000 / 0x4000・0x2000 実レイアウト・name2 語彙・thumb 実位置 | **[確定]（レイアウト・thumb）＋ [未確定]（name2 語彙）** | **0xD000=53,248 / 0x4000=16,384 / 0x2000=8,192（および 0x11000・0x13000）はすべて thumb ピクセル帯（95..147,559）の内部で、53,248 位置に構造切替はなし [確定(本サンプル)]** → PC .ess は CON 経路の seek 基準を持たず v307「'CON ' 一致時のみ seek」既確定と整合。thumb 実位置 = size フィールド @91 / w,h @95,@99 / pixels @103 [確定]。name2 語彙 = 本サンプル 1 件 'Imperial Prison' のみで **語彙の一般化は不可 [未確定]** |"}
+  - {target: 0x2C, status: hypothesis, text: "| **[確定]** | **7** | 項1, 項2, 項3, 項4（境界・連鎖）, 項5, #85（+9 と 0x2C 該当なし）, #84（レイアウト・thumb） |"}
+  - {target: 0x24, status: hypothesis, text: "| [推定] | 0（主判定） | —（副次: global 候補2表の意味・位置 float・2 SYSTEMTIME の用途差・name1=TESFullName・サイズ 0x24 内訳の用途付記） |"}
+  - {target: 0x1C, status: hypothesis, text: "| [未確定] | 0（主判定） | —（副次: Δ0x1C 内容・index 表の意味・trailer・中間セクション・F5 float・name2 語彙・RGB/BGR・再保存時の時刻更新 = §7） |"}
+  - {target: 0x70, status: hypothesis, text: "| 12 | 1 | `this+0x70`（=0） | 0x00 |"}
+  - {target: 0x71, status: hypothesis, text: "| 13 | 1 | `this+0x71` = file version byte → `[edi+0x7c]` | 0x7D (125) |"}
+  - {target: 0x94, status: hypothesis, text: "| 14 | 16 | **SYSTEMTIME = `+0x94`（GetSystemTime・v307 残点4）** | words = (2026, 11, **dow=6**, 7, 5, 20, 22, **ms=318**) = **2026-11-07 05:20:22.318 UTC** |"}
+  - {target: 0xA4, status: hypothesis, text: "| 30 | 4 | u32 version = `+0xA4`（v307 残点4） | 125 |"}
+  - {target: 0x464DEC, status: hypothesis, text: "| **34** | **4** | **u32 size ＝★size field**（writer 0x464DEC / reader FUN_45DBC0 0x45DD69 の 4B） | **147,521（0x24041）** |"}
+  - {target: 0x88, status: hypothesis, text: "| 38 | 4 | **F1 u32 counter = `[SaveGame+0x88]`**（writer 0x464E74） | **1**（= ファイル名 'Save 1'） |"}
+  - {target: 0x5E1FD0, status: hypothesis, text: "| 48 | 2 | F3 u16 Level（0x5E1FD0→0x4677F0 経路） | 1 |"}
+  - {target: 0x464FCF, status: hypothesis, text: "| 67 | 4 | F5 f32（writer 0x464FCF「日数 float」[推定]） | 1.042361（= 25.0167 時間） |"}
+  - {target: 0x465000, status: hypothesis, text: "| 71 | 4 | F6 u32 遊戯時間 ms（writer 0x465000） | **71,015 ms = 71.015s → filename 00.01.11（秒切捨）と一致** |"}
+  - {target: 0x465044, status: hypothesis, text: "| **75** | **16** | **F7 SYSTEMTIME（GetLocalTime・0x465044）** | words = (2026, 11, 6, 7, **14, 20, 22, 318**) = **2026-11-07 14:20:22.318 JST** |"}
+  - {target: 0x24, status: hypothesis, text: "- `0x24 + len(name1) + len(name2) + thumbSize = 36 + 5 + 16 + 147,464 = 147,521 = u32@34` ✓（`0x24=36` の内訳 = counter4 + lenbyte1 + level2 + lenbyte1 + float4 + playtime4 + SYSTEMTIME16 + thumbSize4 = 36 ✓）"}
+  - {target: 0x52, status: hypothesis, text: "- gate 整合: version=125 ≥ 0x52 → 14..29 SYSTEMTIME が読まれる（v307 残点4 の gate と一致）/ ver≥0x38 → F1・F7 常時 / ver≥0x34 → F3 / ver≥0x1D → F6（本ファイルは全 gate 通過＝全フィールド存在）✓"}
+  - {target: 0x0001FBB9, status: hypothesis, text: "| 147,761..147,793 | 32 | `00 08 00 FF` / u32 60 / u32 0 / u32 −1 / formID 0x0001FBB9 / **f32×3 = (1406.9, −54.42, −107.59)**（位置候補） | **[未確定]**（float 3 連は位置 [推定]） |"}
+  - {target: 0x06, status: hypothesis, text: "+4  formType    u8   (0x06..0x3D の formatter 範囲内)"}
+  - {target: 0x7D, status: hypothesis, text: "+9  byte        u8   (=0x7D「version byte」・v317 残件4 の tail==0 経路実測)"}
+  - {target: 0x00082676, status: hypothesis, text: "formID=0x00082676  type=0x32  flags=0x08000000  +9=0x7D  tailSize=145  payload..."}
+  - {target: 0x23, status: hypothesis, text: "| formType 分布 | 0x23=1,680 / 0x30=186 / 0x31=1,015 / 0x32=2,038 / 0x33=334 / 0x3B=274（計 5,527、formatter 範囲 0x06..0x3D 内・**0x3D 等 AI 系 0 件**） |"}
+  - {target: 0x7D, status: hypothesis, text: "| +9 byte | **0x7D のみ（5,527/5,527）** |"}
+  - {target: 0x23, status: hypothesis, text: "| bit3 クロス集計 | bit3∧(bit1\\|2)=1,679（全 type 0x23）/ **flags==8 単独 = 187（type 0x30=185, 0x31=2）** / bit3+他・bit1\\|2 無（rewrite 候補）=5（type 0x23:1, 0x31:4）/ no bit3 = 3,656 |"}
+  - {target: 0x23, status: hypothesis, text: "| bit9/bit4/bit6 | bit9=1,680 は **type 0x23 と完全一致** / bit4=1,679 ⊂ 0x23 / bit6=205 は type 0x31 のみ |"}
+  - {target: 0x4F, status: hypothesis, text: "- **崩れる区間**: 147,559（masters: formType byte=0x4F='O' で不成立）、147,753（dir: 0x97 で不成立）、globals 表帯（連続 8B 単位・tailSize>0x4000 不成立）、822,976 以降（trailer: formType=0x00 で不成立）→ テンプレは change 領域に**排他的**。"}
+  - {target: 0x3B, status: hypothesis, text: "- **quest (0x3B)=274 / cell (0x30)=186**: 独立セクションなし・**チェーン内 formType 区分**（境界=各レコード）[確定]"}
+  - {target: 0x453500, status: hypothesis, text: "- **pool 採番 0x453500 系**: ファイル側に採番痕跡なし（tail は tailSize で連続表現のみ）[確定負(ファイル面)]"}
+  - {target: 0x78, status: hypothesis, text: "| 有効 zlib ヘッダ（CMF=0x78, checksum 適合）全探索 | **44 候補 → decompress 成功 0 / 44（全 exception）** |"}
+  - {target: 0xD000, status: hypothesis, text: "- **オフセット群 0xD000=53,248 / 0x4000 / 0x2000 / 0x11000 / 0x13000**: 5 つとも thumb ピクセル帯（95..147,559）**内部**。@0xD000 は `0a 0a 09 0a 0b…` の暗いグラデーション画素で**構造切替なし** → PC .ess は CON 容器の 0xD000 基準を**持たない**（v307「'CON ' 一致時のみ seek 0xD000」と整合）[確定(本サンプル)]。"}
+  - {target: 0x13E, status: hypothesis, text: "| 1 | 「dow 位置 [28..29]=0x13E=318（異常）」＋「mtime と不整合」 | 観測済み事実 2（`ess_sample_inspect.py`） | **[確定] 観測スクリプトの field 順誤り。ファイル自体に異常なし（両論併記: (a) 異常説、(b) 誤読説 → (b) 採用）** | スクリプト line42 が `<8H>` を (year,month,**day,hour,min,sec,ms,dow) として解釈。Windows SYSTEMTIME 正順は (year,month,**dow**,day,hour,min,sec,ms)。**正順では [18..19] wDayOfWeek=6=土曜=2026-11-07（当日 Sat と一致）**、[28..29]=318 は wMilliseconds（妥当範囲）。mtime 不整合も同誤りで消滅: 真値 **2026-11-07 05:20:22.318 UTC + 9h = 14:20:22 JST = mtime 14:20:22 と秒一致** |"}
+  - {target: 0x24, status: hypothesis, text: "| 3 | 「書出 size 式 `0x24+len+len+thumb` とヘッダ 38B の 2 バイト差が残点」 | v307 残点6 | **[確定] 解消** | size は **offset38 起点**の残長であり、定数部 0x24=36 は「counter4+lenbyte1+level2+lenbyte1+float4+playtime4+SYSTEMTIME16+thumbSize4」、両 len は NUL 含み → 36+5+16+147,464=147,521=u32@34 が**完全一致**。2B 差は「ヘッダ全体 38B（=magic..size）」と「size の計上範囲（38..末尾）」の基準差で説明可能 |"}
+  - {target: 0x461CC5, status: hypothesis, text: "| 7 | v317 N1: 「bit3 単独 entry は pass2 で削除され非書出 [確定]」 | v317 §4-1 | **(a) 命令事実（削除経路 0x461CC5 の存在）は維持**／**(b) 一般化「単独 bit3 はファイルに現れない」は本実データで反例 187 件 → 実測差として記録**（適用範囲が tail/型/順序で限定される可能性 [未確定]） | **flags==8 単独が 187 件生存**（type 0x30=185, 0x31=2）。あわせて **bit11(0x800)=0 件 = pass2 再発行の痕跡なし**、rewrite 候補 5 件も tail==0 ゲート（v317 0x461CEE je 0x461dbc）で skip → **本セッション（新規ゲーム・ロード済み .ess なし）では pass2 の bit3 機構が未発火**という整合解釈を併記。旧結論は削除しない |"}
+  - {target: 0x1C, status: hypothesis, text: "| 8 | v317 N8: Δ=0x1C/0x2C の内容は「実 .ess 待ち [未確定]」 | v317 §6-1/§7 | **[未確定] 維持（本サンプルでは観測不能）** | bit31 立ち 0 件 → 0x2C 例なし [確定負(該当)]。0x1C は pass2 再発行時のみ除去されるが再発行が未発火（#7 同様）→ 切り抜き前後を比較できる実データなし |"}
+  - {target: 0x4C, status: hypothesis, text: "| 9 | v283: tail frame `<u16 len><byte type '0'..'3'><byte extra typeID>` | v283/v315 R3/v317 N8 | **実測差（仕様側は直さない）**: 本サンプルの fresh（tail==0 経路）レコード 5,527 件では **payload 先頭に frame が一様出現しない** | payload[2] の digit 出現率が全 pos 通じ最大でも 6.3%（pos7=27.2%含め散布）、`u16@pos == tailSize−k` の優位位置なし（max 4.9%）。payload 先頭は serializer（v317 N1 経路B: vtable+0x4C→0x460710→0x45C4A0）出力が占める。frame 仕様と実データの対応は Phase B（P2）へ |"}
+  - {target: 0xD000, status: hypothesis, text: "| 10 | v313 項目7 seek 0xD000 / step 0x4000・0x2000 は「CON チャンク構造上の理由は実 .ess 待ち [推定]」 | v313 §7-11 | **[確定(本サンプル)] PC .ess では該当オフセットに構造が存在しない**（全て thumb 内）→ CON 専用基準という旧推定を実測で裏付け | §5 表（0xD000/0x4000/0x2000/0x11000/0x13000 すべて pixels 帯・切替なし） |"}
+  - {target: 0xD000, status: hypothesis, text: "| 12 | v307 残点2（機構）: 'CON ' 不一致時は現在位置から TES4SAVEGAME 検査＝PC 経路は seek 非通過 | v307 | **整合（訂正なし）** | offset0 の magic 一致・0xD000 が thumb であることと両立 |"}
+  - {target: 0x38, status: hypothesis, text: "| 14 | v313 項目5: F7 ver≥0x38 = ファイル 16B（GetLocalTime 0x465044） | v313 | **[確定] 動的**（2 バンド目の正体） | @75..90 = ローカル 14:20:22.318、@14..29（GetSystemTime）＝UTC 05:20:22.318、**差は厳密 +9h・ms は同値 318** |"}
+  - {target: 0x94, status: hypothesis, text: "7. **[未確定] 再保存時に +0x94（GetSystemTime）が更新されるか** — v307「+0xA4==0 のときのみ GetSystemTime」[推定] だと2回目保存で時刻が古いままになる。**要 save#2 サンプル（動的追加）**。"}
+  - {target: 0x94, status: hypothesis, text: "10. **[未確定] 2 SYSTEMTIME を二重書きする意図**（UTC=+0x94 と local=F7）— 存在・値は [確定]、用途差は [推定]。"}
+  - {target: 0x1C, status: hypothesis, text: "11. **[未確定] Δ=0x1C の実データ内容** — pass2 再発行が発火した実例（ロード→再セーブした .ess）が無い。**追加サンプル or Phase B で決着**。"}
+  - {target: 0x465D97, status: hypothesis, text: "| P1 | LoadGame 読取列（v317 の 45BB00 callers: push 4 @0x465D97 / push 6 @0x465DC0 / push 0xC @0x465DFF(ver<0x5B) / 0x465ED6 / push 0x2C @0x466113 / 0x46667E / count=tailSize @0x466816）と実レイアウト `[formID4][type1][flags4][+9 1][tailSize2][payload]` の対応 | **4+6+2=12 の分割読取 [推定]**（6B = type+flags+9byte）。0x2C=44 と 6 の意味も要突合 |"}
+  - {target: 0x460710, status: hypothesis, text: "| P2 | serializer 0x460710 / 0x45C4A0（tail==0 経路）出力構造と v283 frame の関係 | payload 先頭は frame 非出現＝**実測差**（§6-9） |"}
+  - {target: 0x45DD83, status: hypothesis, text: "| P5 | FUN_45DBC0 が size 返却 = u32@34 である reader 側の確定（v307 残点4「0x45DD83 の値の用途」/ 残点6） | writer 0x464DEC と完全一致済み・reader は返却経路のみ |"}
+  - {target: 0x94, status: hypothesis, text: "| P6 | +0x94 GetSystemTime の更新ゲート（+0xA4==0 [推定]） | save#2 サンプルと併せて裁定（§7-1-7） |"}
+  - {target: 0x464FCF, status: hypothesis, text: "| P7 | F5 float の型・getter（0x464FCF 前後） | 実測値 1.042361 |"}
+  - {target: 0x1C, status: hypothesis, text: "| P11 | Δ=0x1C 切り抜きの writer（0x461D94 append 元）と実データ対応 | 再発行未発火のため実データ比較不能 |"}
 
 # v320_ess_dynamic_phaseA.md — 動的照合 Phase A: 実 .ess サンプルのファイル側解析（L1・日本語報告）
 

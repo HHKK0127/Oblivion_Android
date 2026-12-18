@@ -6,6 +6,9 @@ kind: 確定
 targets: 0x5CA010
 evidence: 確定(XML), 部分確定, 未確定
 created: 2026-12-08
+split: none
+claims:
+  - {target: 0x5CA010, status: hypothesis, text: "- **U-2**: pane が `race_window` の子か menu root の子か（コードで 21 pane を追加する経路 `0x5CA010`）は本稿で再確認していない `[未確定]`。"}
 
 # v718 — 行ラベルの x インデント（採番 v718 / 効くチケット: #217・#224 / t#021）
 

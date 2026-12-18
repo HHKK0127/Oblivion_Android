@@ -6,6 +6,7 @@ kind: 推測
 targets: 0xFE1, 0x58B220, 0xFA8, 0xFEE, 0x588BD0, 0x7D1, 0xFE2, 0xFE3, 0xFE5, 0x57FBF1, 0x57FC27, 0x5898f0
 evidence: 本文参照
 created: 2026-12-09
+split: none
 
 # v791 — 残る census 盲点の分類（click / repeat / line / returnvalue）
 

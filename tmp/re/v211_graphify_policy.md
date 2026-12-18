@@ -6,6 +6,7 @@ kind: 裁定
 targets: 0x740000, 0x900000, 0x981e65
 evidence: 本文参照
 created: 2026-10-30
+split: none
 
 # V211: graphify グラフ資産の網羅性方針（FUN 46.7%・後半欠落の裁定）
 

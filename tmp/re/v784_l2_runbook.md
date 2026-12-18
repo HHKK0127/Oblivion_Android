@@ -6,6 +6,19 @@ kind: 確定
 targets: 0x960, 0x1200, 0x5C4630, 0x5C472D
 evidence: 部分確定, 推測
 created: 2026-12-09
+split: none
+claims:
+  - {target: b3d0fda1, status: hypothesis, text: "- 最終更新: 2026-12-09（HEAD `b3d0fda1`。陳腐化チェック時点 `3ad04c6e`）。"}
+  - {target: 806ef22e, status: hypothesis, text: "git log --oneline 806ef22e..HEAD -- \\"}
+  - {target: 806ef22e, status: hypothesis, text: "- 2026-12-09 記録: S=`git apply --check` **OK**、両ファイル `806ef22e` 以降 変更 **0 件** → 陳腐化なし（`v764` / `v745_d10` ヘッダに「最終検証」記録済み）。"}
+  - {target: 0x960, status: hypothesis, text: "- 実機/エミュレータは `pm clear` から**既定経路 3 run**。エミュレータは **1280x960 / 240dpi / rotation 1 固定**。"}
+  - {target: 0x1200, status: hypothesis, text: "| 1920x1200 | 1.50000 | 1.25000 | 1.25000 | **1.25000** |"}
+  - {target: 0x960, status: hypothesis, text: "| 1280x960 | 1.00000 | 1.00000 | 1.00000 | **1.00000** |"}
+  - {target: 0x0, status: hypothesis, text: "| 0x0 | 0.00000 | 0.00000 | 0.00000 | 1.00000 |"}
+  - {target: 0x1200, status: hypothesis, text: "- 受入: 1920x1200 で `s`==1.25、1280x960 で `s`==1.0（机上一致）。実機は §3 と同条件で確認。"}
+  - {target: b887d2ff, status: hypothesis, text: "基点 SHA = `b887d2ff`。`app/` を触る最初の commit の前に、下記を上から消化する。"}
+  - {target: 0x5C4630, status: hypothesis, text: "| 6 | **A**: `jmp`/`loop`/`jecxz` census（`0x5C4630`-`0x5C472D`）＝ 0 件で C 閉（済、`v800` 追補5） | `v800_user3_persistence.md` |"}
+  - {target: 806ef22e, status: hypothesis, text: "- 陳腐化チェック: S=`git apply --check` OK、`renderer.cpp`/`ui_draw_helper.cpp` とも `806ef22e` 以降 変更 0 件（HEAD `3ad04c6e`）。"}
 
 # v784 — L2 適用ランブック（t#235 → #234⑤ → J → Part B）
 

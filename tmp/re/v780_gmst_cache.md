@@ -6,6 +6,38 @@ kind: 確定
 targets: 0x419A70, 0x41BAE0, 0x981fb4, 0xB37670, 0x9ebaa0, 0xa2f7ec, 0x10b, 0x400000, 0x401000, 0x401f00, 0x4055e0, 0x419AA3
 evidence: 確定, 部分確定, 推測, 未確定
 created: 2026-12-09
+split: none
+claims:
+  - {target: 0x400000, status: hypothesis, text: "- 対象: `/mnt/d/re/Oblivion.exe`（md5 **`cdd2f0c5eff198d4f26b7b5b54ce4930`**、ImageBase `0x400000`、PE 32-bit magic `0x10b`、7898624 B）。先頭で md5 再確認済み（下記 §検証）。"}
+  - {target: 0x41BAE0, status: hypothesis, text: "- 関連裁定: `tmp/re/v774_derived_recalc.md`（`0x41BAE0` 系 GMST キャッシュと `0xB37670/78/80/90/98` の 5 スロット）、`tmp/re/v769_name_unchanged.md`（ctor `0x419A70`）。"}
+  - {target: 0x419a70, status: hypothesis, text: "GMST はコード内で**グローバルスロットへキャッシュ**される。書き込みは**共有 ctor 2 本**を通す `[確定(0x419a70)][確定(0x41bae0)]`。"}
+  - {target: 0x4, status: hypothesis, text: "| int / 文字列ポインタ用 ctor | `419a70` | `419aa0 mov [esi+0x4],eax`（=arg1）/ `419aa3 mov [esi],ecx`（=arg2） | `+0`=値, `+4`=editorID 文字列番地 |"}
+  - {target: 0x4, status: hypothesis, text: "| float 用 ctor | `41bae0` | `41bb10 fstp DWORD PTR [esi]`（=arg2）/ `41bb12 mov [esi+0x4],eax`（=arg1） | `+0`=float 値, `+4`=editorID 文字列番地 |"}
+  - {target: 0x9ebaa0, status: hypothesis, text: "**登録スタブ**（1 GMST = 1 スタブ）の形 `[確定(0x9ebaa0)][確定(0x9da160)][確定(0x9d9d60)]`:"}
+  - {target: 0xa41328, status: hypothesis, text: "9ebaa0: fld  DWORD PTR ds:0xa41328   ; 既定 float 0.75"}
+  - {target: 0xa5a3a0, status: hypothesis, text: "9ebaaa: push 0xa5a3a0                 ; 第1引数=editorID \"fSkillUseSpecMult\""}
+  - {target: 0xb37670, status: hypothesis, text: "9ebaaf: mov  ecx,0xb37670             ; this = スロット global"}
+  - {target: 0x41bae0, status: hypothesis, text: "9ebab4: call 0x41bae0                 ; ← float ctor（本ルーチンに集約）"}
+  - {target: 0xa1f400, status: hypothesis, text: "9ebab9: push 0xa1f400                 ; selector thunk（後述）"}
+  - {target: 0x981fb4, status: hypothesis, text: "9ebabe: call 0x981fb4                 ; thunk 登録ヘルパ"}
+  - {target: 0xa, status: hypothesis, text: "9da160: push 0xa                        ; 第2引数=int 値 10"}
+  - {target: 0xa34250, status: hypothesis, text: "9da162: push 0xa34250                   ; 第1引数=editorID"}
+  - {target: 0xb33554, status: hypothesis, text: "9da167: mov  ecx,0xb33554"}
+  - {target: 0x419a70, status: hypothesis, text: "9da16c: call 0x419a70                   ; ← int/文字列 ctor"}
+  - {target: 0xa325e8, status: hypothesis, text: "9d9d60: push 0xa325e8                   ; 第2引数=値文字列 'for'"}
+  - {target: 0xa325d4, status: hypothesis, text: "9d9d65: push 0xa325d4                   ; 第1引数=editorID 'sMagicEffectItemFor'"}
+  - {target: 0xb33460, status: hypothesis, text: "9d9d6a: mov  ecx,0xb33460"}
+  - {target: 0x419a70, status: hypothesis, text: "9d9d6f: call 0x419a70"}
+  - {target: 0x419AA3, status: hypothesis, text: "- 起点（タスク指定）`0x419AA3` は int/文字列 ctor `0x419A70` の**値書込み命令そのもの**。同じ形の書込みは ctor 2 本に集約され、**呼出し総数 = 2304**（float `0x41BAE0` = 992 / int・文字列 `0x419A70` = 1312）`[確定]`。"}
+  - {target: 0x981fb4, status: hypothesis, text: "- 各スタブは更に `call 0x981fb4` で**同スロットの getter thunk**（`mov ecx,<slot>; jmp 0x4055e0` 形）を登録する。`0x981FB4` 自体は GMST 専用ではなく他クラスにも使われる汎用ヘルパ（全 2944 呼出、うち 2304 が本 ctor 直後）。"}
+  - {target: 0x401f00, status: hypothesis, text: "- **DYN(ヒープ) 形**（248 件）: `push 8; call 0x401f00`(=operator new) で 8 B を確保し、その `eax` を `ecx` にして ctor を呼び、直後に `mov ds:0x<b39xxx>,eax` で**ポインタ変数**へ格納する（例 `iHairColor15`→`b39430`, `fEnchantPettyLimit`→`b39534`）。固定スロット形（2056 件）は `mov ecx,0x<b33xxx>` の即値。`[確定(0x9f1c4d)]`"}
+  - {target: 0x41bae0, status: hypothesis, text: "- 抽出器: `/tmp/opencode/re_canon/v780_extract.py`（objdump_text.txt を走査）。各 `call 0x41bae0|0x419a70` について、直前に遡って `mov ecx,<slot>` の即値と `push <imm>`（=editorID）を対で取得し、editorID 文字列は**サンプル `Oblivion.exe`（同一 md5）の `.rdata` から実読**。既定値は `fld [addr]`/`fld1`/`fldz` と値 push から取得。"}
+  - {target: 0xa2f7ec, status: hypothesis, text: "b3351c sMagicCastOKText raw 0xa2f7ec"}
+  - {target: 0xa2f7ec, status: hypothesis, text: "b34d94 sRestoreName raw 0xa2f7ec"}
+  - {target: 0x41BAE0, status: hypothesis, text: "| 1. GMST 初期化ルーチン | **`0x41BAE0`（float）/ `0x419A70`（int・文字列）の 2 ctor に集約**。各 GMST は登録スタブが `mov ecx,<slot>; call ctor` で書く | §1 | `[確定(0x41bae0)][確定(0x419a70)]` |"}
+  - {target: 0x9ebaa0, status: hypothesis, text: "| 5. v774 の 5 件 | 同一スロットへ着地（`b37670/78/80/90/98`）。再走せず引用 | §2 | `[確定(0x9ebaa0)]` |"}
+  - {target: 0x41bae0, status: hypothesis, text: "- **NC-1（検出器が過剰検出しないこと／直接 store 形の不在）**: 正例 — ctor 即値 grep `call 0x41bae0` = 992、`call 0x419a70` = 1312（計 2304 = s50 行数と一致）。負例 — 存在しない ctor `call 0x41bae1` = **0 件**、`call 0x419a71` = **0 件**。さらに代表スロット `b37670` への直接 store 形 `mov DWORD PTR ds:0xb37670,…` = **0 件**（v774 §1 の「直接 store 無し」と独立に整合）。→ 検出器は実在の登録を拾い、架空のアドレス・直接 store は拾わない。"}
+  - {target: 0x981FB4, status: hypothesis, text: "- `0x981FB4` を呼ぶ全 2944 サイトのうち ctor 直後でない 888 件（`call 0x401000`/`call 0x44d720` 等の別 ctor 直後、および global 直接初期化 `mov ds:0xb33a24,…` 近傍）の素性は本タスク範囲外。GMST 以外の登録クラスが混在する。"}
 
 # v780 — GMST グローバルキャッシュの全件対応表（global → editorID → 値）
 
