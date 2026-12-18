@@ -2,6 +2,21 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-19 (18) — M1/M2/L1/L2/L3 読取解析完了・#288 FaceGen 骨格実装 f5dbf6ba（verifier APPROVE）
+
+- **M1 `tmp/re/v1007_288_design.md`**（207 行 + 訂正 1 行、precheck OK、未 commit・untracked）: FaceGen を S0〜S7 に段分解。現行 app は S0 NPC 配列・FNAM と S3 テスト済み副作用解析までで、RACE f32 化・係数合成・si.ctl・head 9 描画・CPU モーフ・描画結線が欠落。最小受入は Vajhira（NPC_ `0x0001EC5D`、Khajiit）`HeadKhajiit.NIF` 1501 頂点 + RACE+NPC FGGS/FGGA の EGM 変位、v0 期待 `[-0.140104, 0.164535, 0.136399]`。保留 4 件は S7 のみ必要、BlockB `+0x34` / BlockC 密度は読み手 0 で不要。**訂正: Khajiit RACE FGTS は全 50 要素 0（Imperial は全 50 非ゼロ）**。
+- **M2 `tmp/re/v1008_304_residual.md`**（30.6 KB、precheck OK、未 commit・untracked）: ring 専用枝は bit7/bit6 で左右（`[esp+0x18]`）を決め両側装備時は新 item 側の旧 ring のみ解除。受入 ARMO `0x0004967B`/`0x00049673`（bit6/7 無し）には影響しない。`0x41DF40` は TESForm ではなく BaseExtraList+`0x10` bit7 = ExtraCannotWear（ExtraData `0x47`、set は `0x41F370`、ESM ARMO 非対応、Quest Item は header flag `0x400` の別機構）。
+- **L1 `tmp/re/v1009_claim_reverify.{tsv,md}`**（461 行＋ヘッダ、precheck OK、未 commit・untracked）: v1003 hypothesis target != `-` unique 461 件 → confirmed 215 / refuted 4 / unverifiable 242。refuted = `0x547B90`(v262-026) / `0x484370`(v262-097) / `0x596067`(v191-092) / `0x5C9CD0`(v570-055)。陰性対照 0x56AD60=refuted / 0x16=confirmed 有効。front-matter evidence の絶対パス `/mnt/d/re/Oblivion.exe` を除去（gen_data_tsv 規約準拠）。
+- **L2 `tmp/re/v1010_nif_skipped_class.{tsv,md}`**（88 型＋ヘッダ、20.6 KB、precheck OK、未 commit・untracked）: 影響あり 68 型（90,307 ブロック）/ 影響なし 17 型（47,633）/ 不明 3 型（962）、計 138,902 ブロック。上位は NiBinaryExtraData(31,303・影響なし)、NiMaterialProperty(30,874・影響あり)、NiNode(25,244・影響あり)、NiStringExtraData(14,361・影響なし)、NiTransformInterpolator(6,907・影響あり)。停止条件非該当。
+- **L3 `tmp/re/v1011_animation_flow.md`**（35.4 KB、precheck OK、未 commit・untracked）: 再生 10 段を確定（KF 読込 `0x6C8E40`/`0x6C8820` → 43 表名前照合 `0x51B490` の `0x51B82A mov edx,[ecx*4+0xb102e0]` → AnimController 5 スロット `0x474530`/`0x477B60` → 更新 `0x6C4200`→`0x6CA950`→`0x6C5FC0`→`0x6C6DC0` → 正規化 `0x6CD0F0`/`0x6CC5C0` → 合成 `0x6CBEE0`）。**43 表 `+0x08` は AnimController 0..4 スロットで biped 16 スロット表 `0xB06588` とは非紐づけ**。重みは KF priority + seq weight×ramp を正規化、速度 Frequency `+0x28`、ループ CycleType `+0x24`、イベント `0x51AF70`。
+- **#288 FaceGen 骨格実装（`f5dbf6ba`、master へ ff-merge 済み・local・未 push）**:
+  - worktree `~/oblivion_288_m1` branch `288-facegen-m1`、13 files / +554 -13。変更 renderer.cpp 関数: `Renderer::render` / `Renderer::renderNpcMeshes`（chargen 系・panel・toggle 系・rust/ は未変更）。
+  - S0 RACE FGGS/FGGA/FGTS f32 decode + NPCData→NPC 複写、S1 `combineRaceAndNpc`（`0x552990`）、S3 `applyEgm` 先頭頂点適用（`vertices.size() > egm.vertexCount` のみ拒否、stride は EGM V）と `EgmApplyStats`、S4/S5 headParts[0] bind-pose NIF を NPC 個別 clone で EGM 適用し `renderNpcMeshes` で描画、`facegen head:` ログ。
+  - verifier 独立検証 **APPROVE**（必須修正なし）: host 全スイート ALL GREEN（`FaceGenSidecarTests` 68/68、`RaceDecodeTests` 39/39）、実 NIF 1501 vs EGM 1820 の Vajhira v0 変位 ±1e-4、陰性対照 2 種、precheck OK（renderer WARN のみ）、gen_data_tsv OK、renderer.cpp は `g++ -fsyntax-only` exit 0。
+  - verifier 推奨: 実データ不在時の skip 集計が PASSED になる件の扱い、`appliedVertices` コメントの明確化、`resolveNpcHeadPartPath` の単体テスト、commit 本文への実機未実施明記（v1007 訂正は本節で反映済み）。
+  - 未確認: Android 実機ビルド・実機 logcat・Vajhira before/after スクショ・body 5 部位の実機退行。S2/S6/S7/head[1..8] はスコープ外。
+- **未 push**: `31b7b6b4`・`91194fea`・`0dabd2eb`・`d6a32434`・`f5dbf6ba`（`origin/master == 914eaa07`）。CI 838 は A 系修正前の `914eaa07` で failed。CI 再確認は push 後。
+
 ## 2026-12-19 (17) — #304 前提訂正 note・#273 滞留 hunk 取り込み・app/ 保持解除・CI 838 赤原因の A 系修正
 
 - **v1006 commit（`31b7b6b4`、local・未 push）**: `tmp/re/v1006_304_design.md` を単独 commit（225 行、precheck OK）。
