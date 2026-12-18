@@ -791,3 +791,4 @@ v97	v97	tmp/re/v97_forwarder_family_map.md	tmp/re/v97_forwarder_family_map.md	ke
 -	x004	tmp/re/v_spell_870.md	tmp/re/x004_spell_870.md	legacy				legacy vNNN-less file renamed to x-series	yes
 -	v953	-	tmp/re/v953_idmap.tsv	reserved				採番台帳/改名表（裁定指定名、非md）	no
 -	v954	-	tmp/re/v954_claim_audit.md	reserved				AJ 主張監査出力（並行レーン）	no
+-	v968	-	tmp/re/v968_multiclaim_list.md	reserved				multiclaim 一覧 (§1.1 step3 / §1.3 入力)	no
