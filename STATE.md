@@ -2,6 +2,19 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (6) — 裁定 12: ledger created follow 補正（改名 96 件）・created_src 列
+
+- **CI**: `a0922c3b` の Android CI run 826 success / Real-data gates run 365 success を確認後に commit。
+- **実装 `9fabf57`**: ledger を 8 列（`id, filename, kind, state, owner, alias_of, created, created_src`）へ拡張（824 行）。改名 96 件（legacy 5 / split 25 / collision 13 / zero_pad 53）を idmap 旧 path 連鎖で遡り、旧 path 初出 commit の author date に置換（`created_src: follow` 96 / `direct` 728 / `fallback` 0）。欠落 0、形式不正 0、未来日時 0。
+- **分布**: 2026-12-18 の rename 日集中 186→90 件、2026-11-12 205→285 件へ復帰。台帳他列・corpus 本文・next.txt は不変更。証跡 `docs/evidence/308/ruling12_created_backfill.md`。
+- **未確認 / 次**: A1/A2 commit は push 未実施（人間承認待ち）。B の前提と `v954_claim_audit.tsv` の現物差分（zero-pad 時に file/claim 参照を更新済み）は要裁定。
+
+## 2026-12-18 (5) — 裁定 11: 1 子 hub 5 件の collapse（通常ファイルへ復帰・子 void）
+
+- **実装 `9651eef8`**: v521/v779/v284/v347/v349 の各 1 子を親へ collapse。5 件とも refuted 索引 0 行を確認して表ごと削除。親は kind を pre-split 元 kind に復帰（v521=裁定 / v779=確定 / v284=確定 / v347=裁定 / v349=裁定）、`split: none`、`children` 削除、子 claims を同一内容で移動（17/10/9/9/8 claims）。
+- 子 v989/v991/v994/v996/v998 はファイル削除、ledger は state=void / alias_of=親。本文は子本文を戻し pre-split 原本（`e413661e`）と完全一致（8582/12296/12579/6033/5426 bytes）。残存 hub 3 件（v904 7 子 / v928 4 子 / v944 4 子）は children 実在・parent 逆参照一致。corpus 809 件。
+- **検証**: `precheck.py` EXIT=0（WARN は他レーン renderer.cpp のみ）、test_precheck_v2/frontmatter ALL PASS、fm failures 0。証跡 `docs/evidence/308/ruling11_collapse_partition.md` / `ruling11_acceptance.log` / `ruling11_precheck.log`。`v971_split_plan.tsv` の 5 行を `split_collapsed` に更新。
+
 ## 2026-12-18 (4) — 裁定 9/10: 第1/2層 子の 8 主張未満畳み込み（28→20）・台帳 alias_of/created 列
 
 - **前提 CI**: `51e55bcb` の Android CI run 825 success / Real-data gates run 364 success を確認済み（ゲート通過後に実施・commit）。
