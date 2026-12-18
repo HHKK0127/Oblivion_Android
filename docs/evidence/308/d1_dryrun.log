@@ -1,0 +1,57 @@
+# d1_dryrun.log — D1 A 系索引 6 TSV 生成器 dry-run（2026-12-18）
+
+## 1. git status before/after (docs/data 未作成・corpus 無変更)
+$ git status --porcelain > /tmp/opencode/d1_before.txt
+$ python3 scripts/gen_data_tsv.py --dry-run
+corpus_index.tsv: rows=811 bytes=141573 sha256=678c1049e7aec9008df0b876d03745c678e152812c97cf9d9766d51a8a299e7c
+claims.tsv: rows=36684 bytes=7769655 sha256=56403df1ec5711baefbd4c81383eadf638b3ebedeb0fcf0520ff68d4f7f22153
+targets.tsv: rows=36684 bytes=765811 sha256=368ab69567f3166beac7f89817144cdd69e18729947ee3c36bcbbfeb8242e970
+evidence.tsv: rows=1939 bytes=34226 sha256=4be3fd3e0876df3bd6aebf37b9a8f482086fb7fbb19fbf1bd09218ef6e7b542f
+ids_ledger.tsv: rows=824 bytes=72507 sha256=55c78c4f560e3805f91c4c7161f0be62e9b02969fa7e54510aedc01909965e1b
+open_questions.tsv: rows=8 bytes=3291 sha256=a156e2f728f6c2d1882174c0e1a899a1debcf1d43b54209e0adb5e14125e1508
+total_bytes=8787063 limit_bytes=20971520 dest=tmp/re/_data_dry_a
+$ git status --porcelain > /tmp/opencode/d1_after.txt
+before: lines=25 sha256=136c09278935e5fe8ca6383fd23fcfd5a40a7009467718f0603f386cf645b0e0
+after : lines=25 sha256=136c09278935e5fe8ca6383fd23fcfd5a40a7009467718f0603f386cf645b0e0
+diff: 0 lines (IDENTICAL)
+$ ls -ld docs/data
+ls: 'docs/data' にアクセスできません: そのようなファイルやディレクトリはありません
+
+## 2. dry-run 2 回目（冪等・同一 sha256）
+$ python3 scripts/gen_data_tsv.py --dry-run
+corpus_index.tsv: rows=811 bytes=141573 sha256=678c1049e7aec9008df0b876d03745c678e152812c97cf9d9766d51a8a299e7c
+claims.tsv: rows=36684 bytes=7769655 sha256=56403df1ec5711baefbd4c81383eadf638b3ebedeb0fcf0520ff68d4f7f22153
+targets.tsv: rows=36684 bytes=765811 sha256=368ab69567f3166beac7f89817144cdd69e18729947ee3c36bcbbfeb8242e970
+evidence.tsv: rows=1939 bytes=34226 sha256=4be3fd3e0876df3bd6aebf37b9a8f482086fb7fbb19fbf1bd09218ef6e7b542f
+ids_ledger.tsv: rows=824 bytes=72507 sha256=55c78c4f560e3805f91c4c7161f0be62e9b02969fa7e54510aedc01909965e1b
+open_questions.tsv: rows=8 bytes=3291 sha256=a156e2f728f6c2d1882174c0e1a899a1debcf1d43b54209e0adb5e14125e1508
+total_bytes=8787063 limit_bytes=20971520 dest=tmp/re/_data_dry_a
+$ python3 scripts/gen_data_tsv.py --check --out tmp/re/_data_dry_a
+gen_data_tsv: CHECK OK (tmp/re/_data_dry_a, 6 files, 8787063 bytes)
+
+## 3. ヘッダ・件数・整合検査（build_rows の結果）
+HEADER corpus_index.tsv: OK rows=811 bytes=141573 sha256=678c1049e7aec9008df0b876d03745c678e152812c97cf9d9766d51a8a299e7c
+HEADER claims.tsv: OK rows=36684 bytes=7769655 sha256=56403df1ec5711baefbd4c81383eadf638b3ebedeb0fcf0520ff68d4f7f22153
+HEADER targets.tsv: OK rows=36684 bytes=765811 sha256=368ab69567f3166beac7f89817144cdd69e18729947ee3c36bcbbfeb8242e970
+HEADER evidence.tsv: OK rows=1939 bytes=34226 sha256=4be3fd3e0876df3bd6aebf37b9a8f482086fb7fbb19fbf1bd09218ef6e7b542f
+HEADER ids_ledger.tsv: OK rows=824 bytes=72507 sha256=55c78c4f560e3805f91c4c7161f0be62e9b02969fa7e54510aedc01909965e1b
+HEADER open_questions.tsv: OK rows=8 bytes=3291 sha256=a156e2f728f6c2d1882174c0e1a899a1debcf1d43b54209e0adb5e14125e1508
+claim_uid_total=36684 corpus_claim_elements=36684 match=True
+targets_orphans=0 parent_missing=0 void_mixed=0 fold_leaks=0 row_width_mismatches=0 abs_path_columns=0
+evidence_rows=1939 ids_ledger_rows=824 ledger_void=13 open_questions_rows=8
+target_kind_counts={'hex': 36684}
+total_bytes=8787063 limit_bytes=20971520
+
+## 4. 絶対パス・生成時刻の混入検査（パス列と workspace パス）
+$ rg -n '/mnt/c/Users/hiroki\.kogarumai/Oblivion_Android' tmp/re/_data_dry_a
+hits=0
+$ rg -n '2026-12-18T16' tmp/re/_data_dry_a
+hits=0
+
+## 5. 正例・陰性対照 3 種（scripts/test_gen_data_tsv.py）
+$ python3 scripts/test_gen_data_tsv.py
+PASS positive: counts={'corpus_index.tsv': 811, 'claims.tsv': 36684, 'targets.tsv': 36684, 'evidence.tsv': 1939, 'ids_ledger.tsv': 824, 'open_questions.tsv': 8} total_bytes=8787063
+PASS neg1_1byte_corrupt: exit=2 stderr=gen_data_tsv: CHECK FAILED: claims.tsv
+PASS neg2_claim_uid_delete: errors=3 first=claims: seq not contiguous for v032
+PASS neg3_targets_orphan: errors=2 first=targets:36686: orphan claim_uid: v999-999
+A-SYSTEM TSV CONTROLS: ALL PASS
