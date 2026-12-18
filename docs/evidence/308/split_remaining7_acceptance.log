@@ -1,0 +1,42 @@
+=== remaining 7 acceptance ===
+total_children 20
+child v980 parent v928 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 84
+child v981 parent v928 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 10
+child v982 parent v928 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 8
+child v983 parent v928 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 11
+child v984 parent v944 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 377
+child v985 parent v944 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 23
+child v986 parent v944 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 10
+child v987 parent v944 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 9
+child v988 parent v944 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 6
+child v989 parent v521 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 16
+child v990 parent v521 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 1
+child v991 parent v779 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 7
+child v992 parent v779 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 3
+child v993 parent v284 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 0
+child v994 parent v284 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 8
+child v995 parent v284 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 1
+child v996 parent v347 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 9
+child v997 parent v347 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 0
+child v998 parent v349 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 8
+child v999 parent v349 exists True reverse True targets_nonempty True evidence_nonempty True status hypothesis claims 0
+all_children_ok True
+hub v928_facegen_struct.md refuted_table_rows 1 child_refuted 1 match True
+hub v944_pack_states.md refuted_table_rows 2 child_refuted 2 match True
+hub v521_registry_map_ruling.md refuted_table_rows 0 child_refuted 0 match True
+hub v779_bhk_residuals.md refuted_table_rows 0 child_refuted 0 match True
+hub v284_v61_headless_relabel.md refuted_table_rows 0 child_refuted 0 match True
+hub v347_bundle_BB_ruling.md refuted_table_rows 0 child_refuted 0 match True
+hub v349_n5b_final_ruling.md refuted_table_rows 0 child_refuted 0 match True
+partition v928_facegen_struct.md identical True 30227 30227
+partition v944_pack_states.md identical True 53004 53004
+partition v521_registry_map_ruling.md identical True 6745 6745
+partition v779_bhk_residuals.md identical True 8364 8364
+partition v284_v61_headless_relabel.md identical True 7874 7874
+partition v347_bundle_BB_ruling.md identical True 3811 3811
+partition v349_n5b_final_ruling.md identical True 3644 3644
+random_sample_seed=20261218 [('v992', 'tmp/re/v992_bhk_residuals_s2.md'), ('v980', 'tmp/re/v980_facegen_struct_s1.md')]
+SAMPLE v992 | title: 判定 / 陰性対照 / 未確認 / 来歴 | targets: 0xe96070, 0x401000, 970a6238 | evidence: 部分確定, 未確定, v954_claim_audit.tsv
+SAMPLE v980 | title: 質問 / 事実 | targets: 0x223C7, 0x40000, 0x0002FB2B, 0x000389B8, 0x0003563B, 0x0001FC54, 0x0002950A, 00527e40, 0x108, 0x120, 0x138, 0x1e0, 0x528480, 00552880, 0x2fc, 0x787, 00559330, 00558840, 0x527f1e, 0x5282dc, 0x52839f,  | evidence: 確定(命令), 部分確定, v954_claim_audit.tsv
+frontmatter_corpus_files 822 failures 0
+total_children 20 corpus_files 822
