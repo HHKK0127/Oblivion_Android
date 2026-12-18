@@ -2591,10 +2591,13 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
             race.snam = readU16(sub.data.data());
         } else if (std::memcmp(sub.tag, "FGGS", 4) == 0) {
             race.faceGenGeometrySymmetric = makeFaceGenBlob(sub.data);
+            race.hasFggs = copyFaceGenFloats(sub.data, race.fggs);
         } else if (std::memcmp(sub.tag, "FGGA", 4) == 0) {
             race.faceGenGeometryAsymmetric = makeFaceGenBlob(sub.data);
+            race.hasFgga = copyFaceGenFloats(sub.data, race.fgga);
         } else if (std::memcmp(sub.tag, "FGTS", 4) == 0) {
             race.faceGenTextureSymmetric = makeFaceGenBlob(sub.data);
+            race.hasFgts = copyFaceGenFloats(sub.data, race.fgts);
         }
     }
 

@@ -69,6 +69,9 @@ public:
         // Body/tail bind-pose mesh paths: GMST sRace{Male,Female}{UpperBody,
         // LowerBody,Hand,Foot}Model plus the RACE body section MODL (beast tail).
         std::vector<std::string> resolveNpcBodyPartPaths(const oblivion::NPCData& npcData) const;
+        // #288 S4: RACE headParts[0] (FaceGenFace) NIF path normalized to
+        // "meshes/..." (empty when the race has no head[0] or it is missing).
+        std::string resolveNpcHeadPartPath(const oblivion::NPCData& npcData) const;
     void setESMManager(const oblivion::ESMManager* esm) { m_esm = esm; }
     void setAssetManager(const AssetManager* assetMgr) { m_assetMgr = assetMgr; }
     std::shared_ptr<NPC> getNPC(uint32_t npcId) const;

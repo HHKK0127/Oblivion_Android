@@ -8,6 +8,8 @@
 
 #include "../assets/asset_manager.h"
 #include "../assets/esm_reader.h"
+#include "../assets/nif_parser.h"
+#include "../character/facegen_coefficients.h"
 #include "../character/facegen_sidecar.h"
 
 #include <array>
@@ -99,18 +101,109 @@ bool FaceGenSidecarTests::runAllTests() {
     skipped = false;
     const auto t0 = std::chrono::high_resolution_clock::now();
 
+    // Synthetic #288 S1/S3 checks (always run, no ESM/BSA needed):
+    // RACE+NPC coefficient sum and the applyEgm "mesh <= EGM V" prefix branch.
+    {
+        facegen::FaceGenCoefficients race;
+        facegen::FaceGenCoefficients npc;
+        race.geometrySymmetric[0] = 1.5f;
+        race.geometrySymmetric[49] = -2.0f;
+        race.geometryAsymmetric[29] = 0.25f;
+        race.textureSymmetric[7] = 3.0f;
+        npc.geometrySymmetric[0] = -0.5f;
+        npc.geometrySymmetric[49] = 4.0f;
+        npc.geometryAsymmetric[0] = 1.0f;
+        npc.geometryAsymmetric[29] = -0.75f;
+        npc.textureSymmetric[7] = -1.25f;
+        npc.textureSymmetric[49] = 0.5f;
+        const facegen::FaceGenCoefficients sum =
+            facegen::combineRaceAndNpc(race, npc);
+        record("S1 combine RACE+NPC element sum",
+               sum.geometrySymmetric[0] == 1.0f &&
+                   sum.geometrySymmetric[49] == 2.0f &&
+                   sum.geometryAsymmetric[0] == 1.0f &&
+                   sum.geometryAsymmetric[29] == -0.5f &&
+                   sum.textureSymmetric[7] == 1.75f &&
+                   sum.textureSymmetric[49] == 0.5f);
+
+        facegen::EgmData egm;
+        egm.vertexCount = 5;
+        egm.symmetricModes = 1;
+        egm.asymmetricModes = 1;
+        egm.scales = {2.0f, 0.5f};
+        egm.deltas.assign(2 * 5 * 3, 0);
+        for (int v = 0; v < 5; ++v) {
+            for (int k = 0; k < 3; ++k) {
+                egm.deltas[0 * 5 * 3 + v * 3 + k] =
+                    static_cast<int16_t>((v + 1) * (k + 1));
+                egm.deltas[1 * 5 * 3 + v * 3 + k] =
+                    static_cast<int16_t>(-(10 + v + k));
+            }
+        }
+        std::array<float, 50> sym{};
+        std::array<float, 30> asym{};
+        sym[0] = 1.0f;
+        asym[0] = 0.5f;
+        std::vector<std::array<float, 3>> mesh(
+            3, std::array<float, 3>{0.0f, 0.0f, 0.0f});
+        std::vector<std::array<float, 3>> morphed = mesh;
+        facegen::EgmApplyStats stats;
+        const bool applied =
+            facegen::applyEgm(egm, sym, asym, morphed, &stats);
+        // Expected: mode0 delta * (2*1) + mode1 delta * (0.5*0.5), first 3
+        // mesh vertices only (stride stays egm.vertexCount = 5).
+        record("S3 applyEgm accepts mesh shorter than EGM V", applied);
+        record("S3 applyEgm morphs first mesh vertex count",
+               morphed.size() == 3 &&
+                   morphed[0][0] == -0.5f && morphed[0][1] == 1.25f &&
+                   morphed[0][2] == 3.0f &&
+                   morphed[1][0] == 1.25f && morphed[1][1] == 5.0f &&
+                   morphed[1][2] == 8.75f &&
+                   morphed[2][0] == 3.0f && morphed[2][1] == 8.75f &&
+                   morphed[2][2] == 14.5f);
+        record("S3 applyEgm stats modes/applied/changed",
+               stats.modesApplied == 2 && stats.appliedVertices == 3 &&
+                   stats.verticesChanged == 3 && stats.maxDelta > 0.0f);
+        auto second = mesh;
+        facegen::applyEgm(egm, sym, asym, second);
+        record("S3 applyEgm deterministic", second == morphed);
+        std::array<float, 50> zero50{};
+        std::array<float, 30> zero30{};
+        auto zero = mesh;
+        record("S3 applyEgm zero coefficients keep vertices",
+               facegen::applyEgm(egm, zero50, zero30, zero) && zero == mesh);
+        std::vector<std::array<float, 3>> tooLong(
+            6, std::array<float, 3>{1.0f, 2.0f, 3.0f});
+        auto tooLongBase = tooLong;
+        record("S3 applyEgm rejects mesh longer than EGM V",
+               !facegen::applyEgm(egm, sym, asym, tooLong) &&
+                   tooLong == tooLongBase);
+    }
+
     const std::string esmPath = resolveEsmPath();
     const std::string bsaPath = resolveMeshesBsaPath();
-    if (esmPath.empty() || bsaPath.empty()) {
-        skipped = true;
-        std::printf("[FaceGenSidecarTests] 0 run / SKIPPED (no ESM or Meshes BSA found)\n");
-        return true;
+    const bool haveRealData = !esmPath.empty() && !bsaPath.empty();
+    if (!haveRealData) {
+        std::printf("[FaceGenSidecarTests] real ESM/Meshes checks skipped "
+                    "(no ESM or Meshes BSA found)\n");
+    }
+    if (!haveRealData) {
+        const auto t1 = std::chrono::high_resolution_clock::now();
+        const float totalMs =
+            std::chrono::duration<float, std::milli>(t1 - t0).count();
+        std::printf("[FaceGenSidecarTests] finished in %.1f ms\n", totalMs);
+        return getFailCount() == 0;
     }
 
     // 1. ESM fixed-length arrays (FGGS 50 / FGGA 30 / FGTS 50, FNAM u16).
     std::array<float, 50> adamFggs{};
     std::array<float, 30> adamFgga{};
     bool haveAdamus = false;
+    std::array<float, 50> vajhiraFggs{};
+    std::array<float, 30> vajhiraFgga{};
+    bool haveVajhira = false;
+    bool haveVajhiraCombined = false;
+    facegen::FaceGenCoefficients vajhiraCombined{};
     {
         std::ifstream file(esmPath, std::ios::binary);
         std::vector<uint8_t> data((std::istreambuf_iterator<char>(file)),
@@ -124,6 +217,9 @@ bool FaceGenSidecarTests::runAllTests() {
             const oblivion::NPCData* abhuki = nullptr;
             const oblivion::NPCData* amusei = nullptr;
             const oblivion::NPCData* adamus = nullptr;
+            const oblivion::NPCData* vajhira = nullptr;
+            const oblivion::RaceData* khajiitRace = nullptr;
+            const oblivion::RaceData* imperialRace = nullptr;
             for (const auto& npc : esm.getNPCs()) {
                 if (npc.hasFggs) ++countFggs;
                 if (npc.hasFgga) ++countFgga;
@@ -131,6 +227,11 @@ bool FaceGenSidecarTests::runAllTests() {
                 if (npc.formID == 0x000389B8) abhuki = &npc;
                 if (npc.formID == 0x0003563B) amusei = &npc;
                 if (npc.formID == 0x0002FB2B) adamus = &npc;
+                if (npc.formID == 0x0001EC5D) vajhira = &npc;
+            }
+            for (const auto& race : esm.getRaces()) {
+                if (race.formID == 0x000223C7) khajiitRace = &race;
+                if (race.formID == 0x00000907) imperialRace = &race;
             }
             record("FGGS 2482 fixed f32[50]", countFggs == 2482,
                    std::to_string(countFggs));
@@ -178,6 +279,87 @@ bool FaceGenSidecarTests::runAllTests() {
                 adamFggs = adamus->fggs;
                 adamFgga = adamus->fgga;
                 haveAdamus = true;
+            }
+
+            // #288 S0/S1: Vajhira (Khajiit) and RACE f32 arrays (v1007 §3).
+            record("Vajhira found", vajhira != nullptr);
+            if (vajhira) {
+                record("Vajhira FGGS[0..2]",
+                       near(vajhira->fggs[0], 0.457564f) &&
+                           near(vajhira->fggs[1], 0.565687f) &&
+                           near(vajhira->fggs[2], -0.223458f),
+                       std::to_string(vajhira->fggs[0]));
+                record("Vajhira FGGA[0..2]",
+                       near(vajhira->fgga[0], 0.185248f) &&
+                           near(vajhira->fgga[1], 1.346920f) &&
+                           near(vajhira->fgga[2], 0.259339f));
+                record("Vajhira FGTS[0..2]",
+                       near(vajhira->fgts[0], 0.392587f) &&
+                           near(vajhira->fgts[1], 0.129142f) &&
+                           near(vajhira->fgts[2], -0.758675f));
+                record("Vajhira FNAM 0x5B54", vajhira->faceRace == 0x5B54,
+                       std::to_string(vajhira->faceRace));
+                vajhiraFggs = vajhira->fggs;
+                vajhiraFgga = vajhira->fgga;
+                haveVajhira = true;
+            }
+            record("Khajiit RACE found", khajiitRace != nullptr);
+            if (khajiitRace) {
+                bool all50 = true;
+                for (float v : khajiitRace->fggs) if (v == 0.0f) all50 = false;
+                bool allZero30 = true;
+                for (float v : khajiitRace->fgga) if (v != 0.0f) allZero30 = false;
+                bool allZeroTs = true;
+                for (float v : khajiitRace->fgts) if (v != 0.0f) allZeroTs = false;
+                record("Khajiit RACE FGGS/FGGA/FGTS decoded",
+                       khajiitRace->hasFggs && khajiitRace->hasFgga &&
+                           khajiitRace->hasFgts);
+                record("Khajiit RACE FGGS[0..2]",
+                       near(khajiitRace->fggs[0], -0.285000f) &&
+                           near(khajiitRace->fggs[1], -2.378206f) &&
+                           near(khajiitRace->fggs[2], 4.592457f),
+                       std::to_string(khajiitRace->fggs[0]));
+                record("Khajiit RACE FGGS all 50 nonzero", all50);
+                record("Khajiit RACE FGGA all 30 zero", allZero30);
+                // Real ESM probe 2026-12-19: Khajiit RACE FGTS payload is
+                // present (200 B) but all 50 values are 0.
+                record("Khajiit RACE FGTS all 50 zero", allZeroTs);
+            }
+            if (imperialRace) {
+                bool impAllZero = true;
+                for (float v : imperialRace->fggs) if (v != 0.0f) impAllZero = false;
+                for (float v : imperialRace->fgga) if (v != 0.0f) impAllZero = false;
+                record("Imperial RACE FGGS/FGGA all zero",
+                       imperialRace->hasFggs && imperialRace->hasFgga &&
+                           impAllZero);
+                record("Imperial RACE FGTS[0..2] decoded",
+                       imperialRace->hasFgts &&
+                           near(imperialRace->fgts[0], -1.086666f) &&
+                           near(imperialRace->fgts[1], -0.111132f) &&
+                           near(imperialRace->fgts[2], 0.858741f),
+                       std::to_string(imperialRace->fgts[0]));
+            }
+            if (vajhira && khajiitRace) {
+                facegen::FaceGenCoefficients raceCoeffs;
+                raceCoeffs.geometrySymmetric = khajiitRace->fggs;
+                raceCoeffs.geometryAsymmetric = khajiitRace->fgga;
+                raceCoeffs.textureSymmetric = khajiitRace->fgts;
+                facegen::FaceGenCoefficients npcCoeffs;
+                npcCoeffs.geometrySymmetric = vajhira->fggs;
+                npcCoeffs.geometryAsymmetric = vajhira->fgga;
+                npcCoeffs.textureSymmetric = vajhira->fgts;
+                vajhiraCombined =
+                    facegen::combineRaceAndNpc(raceCoeffs, npcCoeffs);
+                haveVajhiraCombined = true;
+                record("Vajhira RACE+NPC combined FGGS[0..2]",
+                       near(vajhiraCombined.geometrySymmetric[0], 0.172565f) &&
+                           near(vajhiraCombined.geometrySymmetric[1], -1.812519f) &&
+                           near(vajhiraCombined.geometrySymmetric[2], 4.368999f),
+                       std::to_string(vajhiraCombined.geometrySymmetric[0]));
+                record("Vajhira RACE+NPC combined FGGA[0..2]",
+                       near(vajhiraCombined.geometryAsymmetric[0], 0.185248f) &&
+                           near(vajhiraCombined.geometryAsymmetric[1], 1.346920f) &&
+                           near(vajhiraCombined.geometryAsymmetric[2], 0.259339f));
             }
         }
     }
@@ -243,6 +425,80 @@ bool FaceGenSidecarTests::runAllTests() {
         record("Khajiit TRI Md/Ms 35/6",
                khajiit.tri.morphDifferenceCount == 35 &&
                    khajiit.tri.morphStatCount == 6);
+
+        // 2b. #288 S3 acceptance: real HeadKhajiit.NIF (1501 vertices) vs
+        // HeadKhajiit.egm (V=1820) with Vajhira's RACE+NPC coefficients.
+        {
+            std::vector<uint8_t> nifBytes = assets.loadFileData(
+                "meshes/characters/khajiit/headkhajiit.nif");
+            NIFParser nifParser;
+            const bool nifParsed = !nifBytes.empty() &&
+                                   nifParser.parseFromData(nifBytes);
+            std::vector<std::array<float, 3>> nifVertices;
+            if (nifParsed) {
+                for (const auto& geometry : nifParser.extractAllGeometry()) {
+                    for (const auto& v : geometry.vertices) {
+                        nifVertices.push_back({v.x, v.y, v.z});
+                    }
+                }
+            }
+            record("Khajiit NIF HeadKhajiit 1501 vertices",
+                   nifParsed && nifVertices.size() == 1501,
+                   std::to_string(nifVertices.size()));
+            if (haveVajhira && haveVajhiraCombined && khajiit.hasEgm &&
+                nifVertices.size() == 1501 &&
+                nifVertices.size() <= khajiit.egm.vertexCount) {
+                std::array<float, 50> zero50{};
+                std::array<float, 30> zero30{};
+                auto base = nifVertices;
+                auto zero = base;
+                record("Vajhira NIF zero coefficients unchanged",
+                       facegen::applyEgm(khajiit.egm, zero50, zero30, zero) &&
+                           zero == base);
+                auto first = base;
+                auto second = base;
+                facegen::EgmApplyStats stats;
+                const bool appliedFirst = facegen::applyEgm(
+                    khajiit.egm, vajhiraCombined.geometrySymmetric,
+                    vajhiraCombined.geometryAsymmetric, first, &stats);
+                const bool appliedSecond = facegen::applyEgm(
+                    khajiit.egm, vajhiraCombined.geometrySymmetric,
+                    vajhiraCombined.geometryAsymmetric, second);
+                record("Vajhira NIF 1501 vs EGM 1820 apply", appliedFirst);
+                record("Vajhira NIF same input twice identical",
+                       appliedSecond && first == second);
+                const float dx = first[0][0] - base[0][0];
+                const float dy = first[0][1] - base[0][1];
+                const float dz = first[0][2] - base[0][2];
+                record("Vajhira v0 displacement RACE+NPC",
+                       near(dx, -0.140104f, 1e-4f) &&
+                           near(dy, 0.164535f, 1e-4f) &&
+                           near(dz, 0.136399f, 1e-4f),
+                       std::to_string(dx) + "," + std::to_string(dy) + "," +
+                           std::to_string(dz));
+                record("Vajhira EGM stats 80 modes/1501 applied/changed>0",
+                       stats.modesApplied == 80 &&
+                           stats.appliedVertices == 1501 &&
+                           stats.verticesChanged > 0 && stats.maxDelta > 0.0f,
+                       std::to_string(stats.modesApplied) + "/" +
+                           std::to_string(stats.appliedVertices) + "/" +
+                           std::to_string(stats.verticesChanged));
+                // NPC-only coefficients give a different v0 displacement, so
+                // this pins the RACE+NPC sum (v1007 §3).
+                auto npcOnly = base;
+                const bool appliedNpc = facegen::applyEgm(
+                    khajiit.egm, vajhiraFggs, vajhiraFgga, npcOnly);
+                const float ndx = npcOnly[0][0] - base[0][0];
+                const float ndy = npcOnly[0][1] - base[0][1];
+                const float ndz = npcOnly[0][2] - base[0][2];
+                record("Vajhira v0 displacement NPC-only differs",
+                       appliedNpc && near(ndx, -0.064614f, 1e-4f) &&
+                           near(ndy, 0.033996f, 1e-4f) &&
+                           near(ndz, 0.002723f, 1e-4f),
+                       std::to_string(ndx) + "," + std::to_string(ndy) + "," +
+                           std::to_string(ndz));
+            }
+        }
 
         facegen::FaceGenSidecars missing;
         facegen::loadSidecars(assets, "meshes/characters/none/missing.nif", missing);

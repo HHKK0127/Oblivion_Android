@@ -5,7 +5,9 @@
 #include <cstdint>
 #include <memory>
 #include <unordered_map>
+#include <array>
 #include <glm/glm.hpp>
+#include "../character/facegen_coefficients.h"
 
 namespace oblivion {
     class NavMeshManager;  // Forward declaration
@@ -159,6 +161,20 @@ struct NPC {
     bool isFemale = false;
     float age = 30.0f;
     std::string texturePath;  // Face texture override
+    // #288 S0/S1/S4: NPC_ FGGS/FGGA/FGTS (f32 50/30/50) and FNAM carried on
+    // the runtime NPC; the initial RACE+NPC coefficient block (0x552990
+    // element sum) and the RACE headParts[0] (FaceGenFace) NIF path.
+    std::array<float, 50> fggs{};
+    std::array<float, 30> fgga{};
+    std::array<float, 50> fgts{};
+    bool hasFggs = false;
+    bool hasFgga = false;
+    bool hasFgts = false;
+    uint16_t faceRace = 0;
+    facegen::FaceGenCoefficients facegenCoefficients{};
+    std::string facegenHeadPath;
+    std::shared_ptr<Mesh> facegenHeadMesh;
+    bool facegenHeadLoaded = false;
 
     // Quest System
     std::vector<uint32_t> availableQuests;  // Quest IDs this NPC can give

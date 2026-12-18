@@ -96,6 +96,17 @@ std::vector<uint8_t> attrPayload(const std::vector<uint8_t>& male,
     return v;
 }
 
+// Floating-point array payload (little-endian f32).
+std::vector<uint8_t> f32Payload(const std::vector<float>& values) {
+    std::vector<uint8_t> p;
+    for (float value : values) {
+        uint32_t bits = 0;
+        std::memcpy(&bits, &value, sizeof(bits));
+        putU32(p, bits);
+    }
+    return p;
+}
+
 // DATA (36 bytes): 7 x (AV, bonus), 2 reserved, 4 floats, u32 flags (bit0 playable).
 std::vector<uint8_t> dataPayload() {
     std::vector<uint8_t> v(36, 0);
@@ -137,6 +148,19 @@ std::vector<uint8_t> buildEsm() {
         putSub(payload, "ICON", stringPayload("Characters\\Imperial\\Female\\UpperBodyFemale.dds"));
         putSub(payload, "SPLO", u32Payload(0x00012345));
         putSub(payload, "SPLO", u32Payload(0x00067890));
+        // #288 S0: RACE FGGS/FGGA/FGTS decode to f32[50]/f32[30]/f32[50].
+        std::vector<float> fggs(50, 0.0f);
+        fggs[0] = 0.5f;
+        fggs[49] = -2.0f;
+        std::vector<float> fgga(30, 0.0f);
+        fgga[0] = -0.25f;
+        fgga[29] = 3.5f;
+        std::vector<float> fgts(50, 0.0f);
+        fgts[0] = 1.25f;
+        fgts[49] = -4.0f;
+        putSub(payload, "FGGS", f32Payload(fggs));
+        putSub(payload, "FGGA", f32Payload(fgga));
+        putSub(payload, "FGTS", f32Payload(fgts));
         putSub(payload, "DATA", dataPayload());
         putRecord(body, "RACE", kImperialForm, payload);
     }
@@ -156,6 +180,8 @@ std::vector<uint8_t> buildEsm() {
         putSub(payload, "FULL", stringPayload("Distinct"));
         putSub(payload, "DESC", stringPayload("after-attr-distinct"));
         putSub(payload, "SPLO", u32Payload(0x0000BEEF));
+        // #288 S0 negative control: a short FGGS payload must not decode.
+        putSub(payload, "FGGS", std::vector<uint8_t>(20, 0));
         putSub(payload, "DATA", dataPayload());
         putRecord(body, "RACE", kDistinctForm, payload);
     }
@@ -411,6 +437,12 @@ bool RaceDecodeTests::runAllTests() {
                spellList(*imperial));
         record("ImperialFlagsAfterAttr", imperial->flags == 1u,
                "flags=" + std::to_string(imperial->flags));
+        record("ImperialFaceGenF32Decode",
+               imperial->hasFggs && imperial->hasFgga && imperial->hasFgts &&
+                   imperial->fggs[0] == 0.5f && imperial->fggs[49] == -2.0f &&
+                   imperial->fgga[0] == -0.25f && imperial->fgga[29] == 3.5f &&
+                   imperial->fgts[0] == 1.25f && imperial->fgts[49] == -4.0f,
+               "fgts0=" + std::to_string(imperial->fgts[0]));
     } else {
         record("ImperialFound", false, "missing");
     }
@@ -439,6 +471,7 @@ bool RaceDecodeTests::runAllTests() {
                spellList(*distinct));
         record("DistinctFlagsAfterAttr", distinct->flags == 1u,
                "flags=" + std::to_string(distinct->flags));
+        record("DistinctShortFggsNotDecoded", !distinct->hasFggs);
     } else {
         record("DistinctFound", false, "missing");
     }

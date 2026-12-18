@@ -254,6 +254,30 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         npc->isFemale = npcData->isFemale;
         npc->bodyMeshPaths = resolveNpcBodyPartPaths(*npcData);
 
+        // #288 S0/S1: carry NPC_ FaceGen arrays/FNAM and build the initial
+        // RACE+NPC coefficient block (0x552990 element sum).
+        npc->fggs = npcData->fggs;
+        npc->fgga = npcData->fgga;
+        npc->fgts = npcData->fgts;
+        npc->hasFggs = npcData->hasFggs;
+        npc->hasFgga = npcData->hasFgga;
+        npc->hasFgts = npcData->hasFgts;
+        npc->faceRace = npcData->faceRace;
+        facegen::FaceGenCoefficients npcCoeffs;
+        npcCoeffs.geometrySymmetric = npcData->fggs;
+        npcCoeffs.geometryAsymmetric = npcData->fgga;
+        npcCoeffs.textureSymmetric = npcData->fgts;
+        facegen::FaceGenCoefficients raceCoeffs;
+        if (m_esm && npcData->raceID != 0) {
+            if (const oblivion::RaceData* race = m_esm->findRace(npcData->raceID)) {
+                raceCoeffs.geometrySymmetric = race->fggs;
+                raceCoeffs.geometryAsymmetric = race->fgga;
+                raceCoeffs.textureSymmetric = race->fgts;
+            }
+        }
+        npc->facegenCoefficients = facegen::combineRaceAndNpc(raceCoeffs, npcCoeffs);
+        npc->facegenHeadPath = resolveNpcHeadPartPath(*npcData);
+
         npc->formID = formID;
         if (npcData->factionID != 0) {
             npc->factionFormIDs.push_back(npcData->factionID);
@@ -403,6 +427,26 @@ std::vector<std::string> NpcManager::resolveNpcBodyPartPaths(
         }
     }
     return result;
+}
+
+std::string NpcManager::resolveNpcHeadPartPath(
+    const oblivion::NPCData& npcData) const {
+    if (!m_esm || npcData.raceID == 0) return {};
+    const oblivion::RaceData* race = m_esm->findRace(npcData.raceID);
+    if (!race) return {};
+    const auto& head = race->headParts[0];
+    if (!head.present || head.modelPath.empty()) return {};
+    std::string norm = head.modelPath;
+    for (char& c : norm) {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    std::replace(norm.begin(), norm.end(), '\\', '/');
+    if (norm.rfind("meshes/", 0) != 0) norm = "meshes/" + norm;
+    if (m_assetMgr && !m_assetMgr->fileExists(norm)) {
+        LOGW("resolveNpcHeadPartPath: head[0] not found: %s", norm.c_str());
+        return {};
+    }
+    return norm;
 }
 
 std::shared_ptr<NPC> NpcManager::spawnFromLeveledList(uint32_t leveledListFormID,

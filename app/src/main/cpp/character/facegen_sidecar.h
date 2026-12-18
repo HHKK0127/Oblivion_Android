@@ -81,12 +81,26 @@ struct FaceGenSidecars {
 void loadSidecars(AssetManager& assets, const std::string& nifPath,
                   FaceGenSidecars& out);
 
-// Apply EGM geometry modes. Returns false (and leaves vertices untouched) if
-// the EGM vertex count differs from the supplied vertex list.
+// Optional per-apply statistics for the head[0] logcat line (#288).
+struct EgmApplyStats {
+    uint32_t modesApplied = 0;     // modes with a nonzero coefficient * scale
+    uint32_t appliedVertices = 0;  // mesh vertices the loops touched
+    uint32_t verticesChanged = 0;  // vertices whose total displacement is nonzero
+    float maxDelta = 0.0f;         // largest Euclidean vertex displacement
+};
+
+// Apply EGM geometry modes to the first mesh vertexCount vertices (#288 S3).
+// The original FUN_00558840 (local_6c) takes the mesh's own vertex count and
+// only checks that the EGM delta array is long enough, so a mesh shorter than
+// egm.vertexCount (e.g. NIF 1501 vs EGM 1820) is valid: the mode stride stays
+// egm.vertexCount * 3 and only the first vertices.size() vertices are changed.
+// Returns false (and leaves vertices untouched) when vertices.size() exceeds
+// egm.vertexCount.
 bool applyEgm(const EgmData& egm,
               const std::array<float, 50>& symmetricCoefficients,
               const std::array<float, 30>& asymmetricCoefficients,
-              std::vector<std::array<float, 3>>& vertices);
+              std::vector<std::array<float, 3>>& vertices,
+              EgmApplyStats* stats = nullptr);
 
 // Apply EGT chroma modes to R*C base pixels stored as float RGB (0..255).
 bool applyEgt(const EgtData& egt,

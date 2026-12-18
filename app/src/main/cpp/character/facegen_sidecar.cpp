@@ -2,6 +2,7 @@
 
 #include "../assets/asset_manager.h"
 
+#include <cmath>
 #include <cstring>
 
 namespace facegen {
@@ -172,9 +173,19 @@ void loadSidecars(AssetManager& assets, const std::string& nifPath,
 bool applyEgm(const EgmData& egm,
               const std::array<float, 50>& symmetricCoefficients,
               const std::array<float, 30>& asymmetricCoefficients,
-              std::vector<std::array<float, 3>>& vertices) {
-    if (vertices.size() != egm.vertexCount) return false;
+              std::vector<std::array<float, 3>>& vertices,
+              EgmApplyStats* stats) {
+    if (stats) *stats = EgmApplyStats{};
+    // Original FUN_00558840: local_6c is the mesh vertex count; only the
+    // delta array length is checked against it, then the first local_6c
+    // vertices are morphed (v1007 §1/S3).
+    if (vertices.size() > egm.vertexCount) return false;
     const size_t V = egm.vertexCount;
+    const size_t meshVertices = vertices.size();
+    std::vector<std::array<float, 3>> displacement;
+    if (stats && meshVertices > 0) {
+        displacement.assign(meshVertices, std::array<float, 3>{0.0f, 0.0f, 0.0f});
+    }
     for (uint32_t m = 0; m < egm.modeCount(); ++m) {
         const float coeff =
             m < egm.symmetricModes
@@ -183,12 +194,26 @@ bool applyEgm(const EgmData& egm,
         if (coeff == 0.0f) continue;
         const float factor = egm.scales[m] * coeff;
         if (factor == 0.0f) continue;
+        if (stats) ++stats->modesApplied;
         const size_t base = static_cast<size_t>(m) * V * 3;
-        for (size_t v = 0; v < V; ++v) {
+        for (size_t v = 0; v < meshVertices; ++v) {
             for (size_t k = 0; k < 3; ++k) {
-                vertices[v][k] +=
+                const float delta =
                     static_cast<float>(egm.deltas[base + v * 3 + k]) * factor;
+                vertices[v][k] += delta;
+                if (stats) displacement[v][k] += delta;
             }
+        }
+    }
+    if (stats) {
+        stats->appliedVertices = static_cast<uint32_t>(meshVertices);
+        for (size_t v = 0; v < meshVertices; ++v) {
+            const float dx = displacement[v][0];
+            const float dy = displacement[v][1];
+            const float dz = displacement[v][2];
+            const float mag = std::sqrt(dx * dx + dy * dy + dz * dz);
+            if (mag > 0.0f) ++stats->verticesChanged;
+            if (mag > stats->maxDelta) stats->maxDelta = mag;
         }
     }
     return true;

@@ -23,6 +23,7 @@
 #include "../game/encumbrance.h"
 #include "../game/merchant_factory.h"
 #include "../game/player_character_state.h"
+#include "../character/facegen_sidecar.h"
 #include "../game/gmst_defaults.h"
 #include "../world/distant_lod/distant_lod_manager.h"
 #include "../world/distant_lod/original_lod_provider.h"
@@ -5635,6 +5636,57 @@ void Renderer::render(float deltaTime) {
                     continue;
                 }
 
+                // #288 S3/S4/S5: RACE headParts[0] (FaceGenFace) bind-pose
+                // mesh, EGM applied to the first mesh vertex count. Loaded
+                // independently so the body 5-part path is unchanged.
+                if (!npc->facegenHeadPath.empty() && !npc->facegenHeadLoaded) {
+                    npc->facegenHeadLoaded = true;
+                    // Clone the cached bind-pose mesh so per-NPC EGM morphs do
+                    // not share one vertex buffer with other NPCs of the race.
+                    if (auto cachedHead =
+                            assetManager->loadNifBindPoseMesh(npc->facegenHeadPath)) {
+                        npc->facegenHeadMesh = cachedHead->clone();
+                    }
+                    if (npc->facegenHeadMesh) {
+                        loadedCount++;
+                        facegen::FaceGenSidecars sidecars;
+                        facegen::loadSidecars(*assetManager, npc->facegenHeadPath,
+                                              sidecars);
+                        std::vector<glm::vec3> basePositions =
+                            npc->facegenHeadMesh->getVertexPositions();
+                        std::vector<std::array<float, 3>> positions;
+                        positions.reserve(basePositions.size());
+                        for (const glm::vec3& p : basePositions) {
+                            positions.push_back({p.x, p.y, p.z});
+                        }
+                        facegen::EgmApplyStats stats;
+                        const bool egmApplied =
+                            sidecars.hasEgm &&
+                            facegen::applyEgm(
+                                sidecars.egm,
+                                npc->facegenCoefficients.geometrySymmetric,
+                                npc->facegenCoefficients.geometryAsymmetric,
+                                positions, &stats);
+                        if (egmApplied) {
+                            std::vector<glm::vec3> morphed;
+                            morphed.reserve(positions.size());
+                            for (const auto& p : positions) {
+                                morphed.emplace_back(p[0], p[1], p[2]);
+                            }
+                            npc->facegenHeadMesh->setVertexPositions(morphed);
+                        }
+                        LOGI("facegen head: mesh=%zu egm=%u modes=%u "
+                             "applied_verts=%u changed_verts=%u max_delta=%.6f path=%s",
+                             basePositions.size(),
+                             sidecars.hasEgm ? sidecars.egm.vertexCount : 0u,
+                             stats.modesApplied, stats.appliedVertices,
+                             stats.verticesChanged, stats.maxDelta,
+                             npc->facegenHeadPath.c_str());
+                    } else {
+                        failedCount++;
+                    }
+                }
+
                 // Load mesh if not already loaded and asset path is set.
                 // A failed NIF lookup re-scans the BSA archives, so remember paths that
                 // already failed instead of retrying them on every frame.
@@ -7742,9 +7794,13 @@ void Renderer::renderNpcMeshes() {
     for (const auto& npc : npcMgr->getAllNPCs()) {
         if (!npc) continue;
         const bool hasBody = !npc->bodyMeshes.empty();
-        if (!hasBody && npc->bodyMeshPaths.empty()) continue;
+        const bool hasHead = npc->facegenHeadMesh &&
+                             npc->facegenHeadMesh->isReady() &&
+                             npc->facegenHeadMesh->getVAO() != 0;
+        if (!hasBody && !hasHead && npc->bodyMeshPaths.empty() &&
+            npc->facegenHeadPath.empty()) continue;
         ++candidates;
-        if (!hasBody) continue;
+        if (!hasBody && !hasHead) continue;
         const glm::vec3 delta = npc->position - playerPos;
         if (glm::length(delta) > NPC_MESH_STREAM_RADIUS) continue;
         npc->updateModelMatrix();
@@ -7757,6 +7813,13 @@ void Renderer::renderNpcMeshes() {
             if (!part || !part->isReady() || part->getVAO() == 0) continue;
             glBindVertexArray(part->getVAO());
             glDrawElements(GL_TRIANGLES, part->getIndexCount(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+            ++drawnParts;
+        }
+        if (hasHead) {
+            glBindVertexArray(npc->facegenHeadMesh->getVAO());
+            glDrawElements(GL_TRIANGLES, npc->facegenHeadMesh->getIndexCount(),
+                           GL_UNSIGNED_INT, nullptr);
             glBindVertexArray(0);
             ++drawnParts;
         }

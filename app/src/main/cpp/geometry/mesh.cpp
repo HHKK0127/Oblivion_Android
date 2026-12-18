@@ -31,6 +31,37 @@ void Mesh::setMaterial(std::shared_ptr<Material> mat) {
     material = mat;
 }
 
+std::vector<glm::vec3> Mesh::getVertexPositions() const {
+    std::vector<glm::vec3> positions;
+    positions.reserve(vertices.size());
+    for (const auto& vertex : vertices) positions.push_back(vertex.position);
+    return positions;
+}
+
+std::shared_ptr<Mesh> Mesh::clone() const {
+    auto copy = std::make_shared<Mesh>();
+    copy->vertices = vertices;
+    copy->indices = indices;
+    copy->indexCount = indexCount;
+    copy->material = material;
+    if (vao != 0) copy->uploadToGPU();
+    return copy;
+}
+
+bool Mesh::setVertexPositions(const std::vector<glm::vec3>& positions) {
+    if (positions.size() != vertices.size()) return false;
+    for (size_t i = 0; i < positions.size(); ++i) {
+        vertices[i].position = positions[i];
+    }
+    if (vbo != 0) {
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, vertices.size() * sizeof(Vertex),
+                        vertices.data());
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+    }
+    return true;
+}
+
 void Mesh::uploadToGPU() {
     if (vertices.empty() || indices.empty()) {
         LOGE("Cannot upload mesh: vertices or indices are empty");

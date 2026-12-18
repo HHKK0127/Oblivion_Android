@@ -1208,6 +1208,15 @@ struct RaceData {
     FaceGenBlob faceGenGeometrySymmetric;   // FGGS
     FaceGenBlob faceGenGeometryAsymmetric;  // FGGA
     FaceGenBlob faceGenTextureSymmetric;    // FGTS
+    // Fixed-length FaceGen coefficient arrays (#288, v1007 S0): RACE FGGS =
+    // f32[50] geometry symmetric, FGGA = f32[30] geometry asymmetric, FGTS =
+    // f32[50] texture symmetric, decoded like NPCData's arrays.
+    std::array<float, 50> fggs{};
+    std::array<float, 30> fgga{};
+    std::array<float, 50> fgts{};
+    bool hasFggs = false;
+    bool hasFgga = false;
+    bool hasFgts = false;
     uint32_t startingHealth = 0;
     // HNAM / ENAM (RE v638): the race's hair and eye form IDs, each a 4-byte
     // array. Kept for #211, which applies the selected hair/eye to the actor.

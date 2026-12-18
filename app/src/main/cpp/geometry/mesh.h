@@ -44,6 +44,13 @@ public:
     unsigned int getIndexCount() const { return indexCount; }
     bool isReady() const { return vao != 0 && indexCount > 0; }
 
+    // CPU vertex positions for FaceGen morphs (#288 S3/S5) and GPU update.
+    std::vector<glm::vec3> getVertexPositions() const;
+    bool setVertexPositions(const std::vector<glm::vec3>& positions);
+    // Deep copy with its own VAO/VBO/EBO (the asset cache shares one Mesh
+    // across NPCs; a FaceGen head must morph per NPC).
+    std::shared_ptr<Mesh> clone() const;
+
 private:
     // GPU resources
     unsigned int vao;
