@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (12) — D2 push/CI 緑・E 停止（unmatched 94.73%）・P2 指示待ち
+
+- **push / sync / CI**: `bf59e4ac`・`cdceb3c7`・`61edae09` を push。`origin==HEAD==61edae09`、`tsumugi sync --apply` は `added=0`。**Android CI run 834 success（Native C++ host tests 含む全 job green）/ Real-data gates run 373 success**。
+- **E（§2b 突合）停止**: 入力 `tmp/re/v1001_code_targets.tsv` 31,894 行と `docs/data/claims.tsv` 50,757 行を、小文字化・比較時 0x 除去・hex を 8 桁ゼロ埋めした最大正規化で突合 → **matched 1,681 / unmatched 30,213（94.73%）**。停止条件「unmatched が 31,894 の 9 割を超える」に該当したため、E の成果物（`tmp/re/v1003_code_ref_audit.tsv`・`scripts/test_code_ref_audit.py`・allowlist・`docs/evidence/308/e_ref_audit.log`）は未作成で停止。
+  - 内訳: `addr:*` 3,460（matched 1,520 / unmatched 1,940, 56.07%）、`formid:*` 28,434（matched 161 / unmatched 28,273, 99.43%）。`formid:code` の 27,963 / 28,331 は `app/src/main/assets/localization/jpwiki_localization.tsv`。
+  - 代替スコープ: localization 除外 3,931（matched 1,540 / unmatched 2,391, 60.82%）、`:code` のみ 30,103（matched 1,186 / unmatched 28,917, 96.06%）、`:code`＋localization 除外 2,140（matched 1,045 / unmatched 1,095, 51.17%）、`addr:code` のみ 1,772（matched 1,042 / unmatched 730, 41.18%）。
+  - refuted 一致（現行正規化の参考値）: コード行 1 件 `app/src/main/cpp/game/condition_system.h:7` `0x56AD60` `addr:comment` → refuted `v444-005`（`0056ad60`）。同 target に hypothesis 4 件（`v176-031`, `v441-033`, `v443-005`, `v443-029`）。他 refuted 7 件はコード target 一致 0。E step 2 の判定は未実施。
+- **P2**: 前回の指示文が本セッションの要約・履歴に無いため未着手（`tmp/re/v1002_facegen_remaining.md` 未作成）。指示文の再掲待ち。
+
 ## 2026-12-18 (11) — 裁定20 reason 置換・D2 backfill/A・B 12 TSV・値表: 行・precheck 検査
 
 - **push / CI（前段）**: `8d8d7eb6`・`5ca3bcfc`・`da3c8206` を push。`origin==HEAD==da3c8206`、`tsumugi sync --apply` は `added=0`。**Android CI run 833 success / Real-data gates run 372 success**。
