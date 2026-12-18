@@ -57,6 +57,9 @@ v097	tmp/re/v097_forwarder_family_map.md	確定	V97: フォワーダ族の呼出
 v1000	tmp/re/v1000_claim_reconciliation.md	記録	v1000 — v954 主張監査と corpus claims の照合（reconciliation）・backfill 計画	none		2026-12-18
 v1001	tmp/re/v1001_refuted_detail.md	記録	§2b 抽出側 — AJ refuted 8 件の個別化	none		2026-12-18
 v1002	tmp/re/v1002_facegen_remaining.md	確定	v1002 — #295 残: FNAM/SNAM・si.ctl tail 全オフセットと読み手・TRI Md/Ms と重み供給・3頂点未満/縮退	none		2026-12-18
+v1004	tmp/re/v1004_facegen_residual_ab.md	確定	v1004 — #288 残: TESRace SNAM 再生成仮想関数の呼出不在と FaceGen 重み配列の per-frame 更新経路	none		2026-12-18
+v1005	tmp/re/v1005_sticky_bits.md	確定	v1005 — sticky 参照 archive+0x174 種別マスクのビット定義・上位呼出・DLC 複数 BSA 名解決	none		2026-12-18
+v1006	tmp/re/v1006_304_design.md	確定	v1006 — #304 設計メモ: console equip/unequip 実装・UIInventoryPanel 経路・2 スロット ARMO 実機受入	none		2026-12-18
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26
