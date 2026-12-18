@@ -2,6 +2,22 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (3) — 裁定 8: 第1層 3 件 + 第2層 5 件を H2 節分割（v904 単独試作 → 残り 7 件、子 28）
+
+- **裁定 / 方式**:
+  - 第1層 3 件（v904/v928/v944）と第2層 5 件（v521/v779/v284/v347/v349）を H2 節単位で分割。隣接節を子が 8 主張以上または 40 行以上になるまで先頭から併合し、末尾残りは後方併合せず最終子とする。子 12 件上限は全件で未到達（最大 5 子 v944）。H2 が 1 つ以下のファイルは 0 件。`part:` 不使用（`parent:` / `children:` のみ）。
+  - refuted 主張は hub 専用索引表（target / 子 id / 反証理由 1 行）。子 status は親から継承せず子 claims 内訳から算出（全子 hypothesis）。targets は子 claims の target、0 claim 子（v993/v997/v999）のみ親 targets を継承、evidence は子本文の証拠タグ + v954_claim_audit.tsv。全子で targets/evidence 非空。
+  - § STATE 追記訂正: 7acb1d4d の CI run 824 Android CI success / Real-data gates 363 success を「未確認」を消さず追記（`5cab7de2`）。
+- **v904 単独試作 `e413661e`**:
+  - H2 12 節 → 8 子 v972..v979（claims 11/4/17/14/13/21/13/11、H2 lines 22/43/39/38/39/47/41/21）。v972 に preamble 5 行を移設。v904 は kind: hub / split: done / children [v972..v979] / claims: []。
+  - refuted 索引 1 行（0x57815a → v972）= 子の refuted 1 件。本文再構成 9542 B 一致。無作為 2 子 v978/v972 目視 OK。`precheck.py` EXIT=0（WARN は他レーン renderer.cpp のみ）。証跡 `docs/evidence/308/v904_partition.md` / `v904_acceptance.log` / `v904_precheck.log`。
+- **残り 7 件 `e6d3e1da`**:
+  - v928 → 4 子 v980..v983（84/10/8/11 claims、H2 lines 288/51/43/35）、v944 → 5 子 v984..v988（377/23/10/9/6、628/66/25/14/18、preamble claim を先頭子へ）、v521 → 2 子 v989..v990（16/1）、v779 → 2 子 v991..v992（7/3）、v284 → 3 子 v993..v995（0/8/1）、v347 → 2 子 v996..v997（9/0、preamble claim を先頭子へ）、v349 → 2 子 v998..v999（8/0）。
+  - 計 20 子。全 7 hub で本文パーティション元本文と完全一致（v928 30227 B, v944 53004, v521 6745, v779 8364, v284 7874, v347 3811, v349 3644）。refuted 索引行数一致（v928=1, v944=2, 他=0）。子 20/20 実在・parent 逆参照 20/20 一致、無作為 2 子 v992/v980 目視 OK、`precheck.py` EXIT=0、frontmatter failures 0（corpus 822 件）。証跡 `docs/evidence/308/split_remaining7_partition.md` / `split_remaining7_acceptance.log` / `split_remaining7_precheck.log`。
+  - 採番: v972..v999（28 子）を ledger/idmap に追記、`next.txt` は `v1000` / x006。`v971_split_plan.tsv` の 8 行を `split_done` に更新（第1/2層の 8 件すべて分割完了）。
+- **未確認 / 次**:
+  - `5cab7de2`・`e413661e`・`e6d3e1da` の push 後 CI は未確認（push 後に確認）。§2a（`docs/data/` 6 TSV）・§2b（`app/` 参照一致テスト）は未着手。
+
 ## 2026-12-18 (2) — 裁定 4–7: ゼロ埋め 53 件・CI ゲート・AK/AL 統合・§1.3 claims v2（第1層 10 子超で停止）
 
 - **裁定 / ゲート**:
