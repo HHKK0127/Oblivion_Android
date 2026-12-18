@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (11) — 裁定20 reason 置換・D2 backfill/A・B 12 TSV・値表: 行・precheck 検査
+
+- **push / CI（前段）**: `8d8d7eb6`・`5ca3bcfc`・`da3c8206` を push。`origin==HEAD==da3c8206`、`tsumugi sync --apply` は `added=0`。**Android CI run 833 success / Real-data gates run 372 success**。
+- **裁定 20（`bf59e4ac`、local）**: `open_questions.tsv` の standalone refuted 4 件の reason を `tmp/re/v1001_refuted_detail.md` の反証命令先頭 addr + 差分 1 行に置換（v423 `0x6C0B80` / v435 `0x40D74A` / v444 `0x56A3B4` / v891 `0x57815a`）。hub refuted 索引 4 件は従来理由を維持。P1 詳細があるのに導けない場合は停止、詳細が無い場合のみ claim text fallback。
+- **D2（`cdceb3c7`、local）**:
+  - backfill: `tmp/re/v1000_claim_backfill.tsv` 14,073 行（163 files、seq 昇順・target `-`・status は TSV 値）を適用。corpus claims **36,684 → 50,757**（hypothesis 50,622 / confirmed 127 / refuted 8）、targets 50,757（`-` 14,073 は `target_kind=other`、hex 36,684）。簡体字を含む新規 claim 行 15 行に `# precheck: allow-cn`（text 不変、既存 52 行と同じ扱い）。
+  - **docs/data 12 TSV**: A 系 `gen_data_tsv.py --out docs/data` = `corpus_index` 811 / `claims` 50,757 / `targets` 50,757 / `evidence` 1,939 / `ids_ledger` 824 / `open_questions` 8、合計 **11,550,655 bytes**（上限 20,971,520）。B 系 `gen_value_tables.py` = 6 ファイル 251,024 bytes、C 出力 `tmp/re/_data_dry/` と **6/6 バイト一致**。12 TSV 合計 **11,801,679 bytes**。
+  - `値表:` 行: claims 保有 789 ファイルの front-matter 末尾に 1 行（`claims.tsv#先頭-末尾, targets.tsv` + 値表保有ファイルのみ `<table>.tsv`）。参照マップ: `v780→gmst_names` / `v797→user_traits` / `v926・v936→biped_slots` / `v936→attach_slots` / `v945→anim_groups` / `v980→facegen_sliders`。hub（v904/v928/v944）と claims 0 件 22 ファイルは claims 部なし（行なし）。
+  - `scripts/precheck.py`: `値表:` 行の parse と検査を追加（claims 範囲が先頭・末尾と一致、hub/claims 0 件に claims 部禁止、値表参照先が docs/data に実在、形式・重複・末尾 tokens）。`gen_data_tsv.py` は生成時 `check_value_tables=False` で自己出力に依存しない。`test_precheck_v2.py` に陰性対照 2 種（claims 範囲不一致 / 値表参照先不在）追加し ALL PASS、既存 `test_precheck_frontmatter.py` も ALL PASS。
+  - 常設化: `scripts/test_data_tsv.py` を追加（A/B `--check`、12 TSV ヘッダ・件数、backfill 14,073 行の一致、値表参照 789 files・6 tables、参照整合、v954 スナップショット）。`tools/host_tests/run_host_tests.sh` に `gen_data_tsv.py --check` / `gen_value_tables.py --check` / `test_data_tsv.py` / `test_precheck_v2.py` / `test_precheck_frontmatter.py` を組み込み（`bash -n` OK、全 Python テスト PASS）。
+  - B 系再生成の入力 `tmp/re/s50_gmst_rows3.json`（659,242 bytes）を `.gitignore` 例外で追跡（CI ホストテストで `gen_value_tables.py --check` を回せるようにするため）。
+  - 検証: docs/data 12 sha256・git status・git diff sha の 2 回目生成前後一致、targets orphan 0 / parent 不在 0 / void 混入 0 / fold 漏れ 0 / 行幅不一致 0 / パス列絶対パス 0 / workspace パス・生成時刻 0。precheck `OK (1 warning: 他レーン renderer.cpp)`。A 陰性対照 3 種・precheck 陰性対照 2 種 ALL PASS。`tmp/re/v954_claim_audit.tsv` 不変（sha256 `872e6de4…`、50,758 行）。証跡 `docs/evidence/308/d2_apply.log`。
+- **未 push**: `bf59e4ac`・`cdceb3c7` と本 STATE 節（`origin/master==da3c8206`）。D2 の push 承認待ち。
+
 ## 2026-12-18 (10) — push/CI 緑・#306 受入クローズ／B 改名・D1 A 系索引 dry-run
 
 - **裁定 19（系分離）**: 値表は二系統。A 系（索引）= `corpus_index/claims/targets/evidence/ids_ledger/open_questions`（供給元 front-matter、`scripts/gen_data_tsv.py`）、B 系（値表）= 既存 C の 6 TSV（供給元 corpus 値表と ESM、`scripts/gen_value_tables.py`）。`値表:` 行は claims 側 `claims.tsv#<start>-<end>, targets.tsv` と値表側 `<table>.tsv` の 2 形式（両方なら 1 行併記）。D は D1（A 系生成器・dry-run）と D2（書き込み・backfill・値表行・precheck 検査）に分割。
