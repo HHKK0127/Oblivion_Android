@@ -1,0 +1,61 @@
+# b_pass3_relaxed.log — 裁定15: 第3パス（緩和正規化）を残差 target_missing 行のみに適用
+# date: 2026-12-18
+# inputs: tmp/re/v954_claim_audit.tsv, tmp/re/v*.md (corpus 未変更), tmp/re/_ids/ledger.tsv
+# outputs: tmp/re/v1000_claim_reconciliation.tsv, tmp/re/v1000_claim_backfill.tsv, tmp/re/v1000_claim_reconciliation.md
+
+## 規則
+- 第1/2パスに残った target_missing 行だけに適用。
+- 条件: 解決先ファイルが同一（armap targets 内）かつ緩和正規化後 text が完全一致。未使用 seq を昇順消費。
+- 緩和正規化: 曲線引用符→直線、バッククォート除去、\" 等エスケープ解除、行継続の結合、全角英数→半角。
+  実データ差分に合わせ、比較キーでは直線引用符を除去（corpus claims 側で欠落した引用符ペアを同一視）し、
+  v306#106 は corpus 画面に混入した埋め込み v954 TSV 継続行（\tformid\nv954-...）を切り離して比較した。
+- 空白系の畳み方は第1パスと同じ（連続空白 1 個化 + trim）。
+
+## 第2パス -> 第3パス 差分（全 50,757 行）
+reason            pass2    pass3   diff
+mapped             36672    36684     +12
+target_missing     14085    14073     -12
+duplicate              0        0      +0
+malformed              0        0      +0
+file_unresolved        0        0      +0
+合計          50757    50757      +0
+
+backfill rows: pass2 14085 -> pass3 14073 (diff -12)
+backfill == target_missing: True
+changed rows: only the 12 rows below changed from target_missing to mapped
+
+## 第3パスで mapped へ繰り上がった 12 件（対応表）
+file_id	seq	v954_row	line	corpus_text	v954_text	status
+v126	79	v954-000391	116	Application load error 整形 → MessageBoxA → `push 0; call [ebp-0x434]`=ExitProcess(0)）	"Application load error" 整形 → MessageBoxA → `push 0; call [ebp-0x434]`=ExitProcess(0)）	hypothesis
+v192	18	v954-007493	50	TtWatchDog:FreeMem が隣接するため vtable ではない）, [esp+0x38]=0, [esp+0x3C]=0	"TtWatchDog:FreeMem" が隣接するため vtable ではない）, [esp+0x38]=0, [esp+0x3C]=0	hypothesis
+v306	106	v954-016638	240	` を ch=1 に出すのみ。ch1=0x4943A0 no-op ＝ Warnings 書出なしに対する**反証経路は存在しない [確定負]**（深さ 4/180 関数スイープ＋帯 0x570000-0x574000 raw スキャンでファイル I/O 0 件）。[確定]\tformid\nv954-016639\tv306_warnings_path_evidence.md\t241\t3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:\tformid\nv954-016640\tv306_warnings_path_evidence.md\t242\t- `0xA37B78` = `DataHandler: unrecognized form\r\nLook in the %s file for more info.\r\n"`（68+NUL・参照 1 件 0x44F769）	"` を ch=1 に出すのみ。ch1=0x4943A0 no-op ＝ Warnings 書出なしに対する**反証経路は存在しない [確定負]**（深さ 4/180 関数スイープ＋帯 0x570000-0x574000 raw スキャンでファイル I/O 0 件）。[確定]	hypothesis
+v402	12	v954-023232	39	State      ← FUN_006c6140(enum switch)  [this+0x44]	"State"      ← FUN_006c6140(enum switch)  [this+0x44]	hypothesis
+v402	13	v954-023233	40	ArraySize  ← FUN_0070fb40(int)          [this+0xc]	"ArraySize"  ← FUN_0070fb40(int)          [this+0xc]	hypothesis
+v402	14	v954-023234	41	Weight     ← FUN_0070fb90("%s = %g")    [this+0x1c]	"Weight"     ← FUN_0070fb90("%s = %g")    [this+0x1c]	hypothesis
+v402	15	v954-023235	42	CycleType  ← FUN_00715910(enum)         [this+0x24]	"CycleType"  ← FUN_00715910(enum)         [this+0x24]	hypothesis
+v402	16	v954-023236	43	Freq/"Begin"/"End"(0xA51C18)/"Last"(0xA79DD8) ← %g  [this+0x28/2c/30/34]	"Freq"/"Begin"/"End"(0xA51C18)/"Last"(0xA79DD8) ← %g  [this+0x28/2c/30/34]	hypothesis
+v402	17	v954-023237	44	Offset/"Start"/"End"(0xA51C18)          [this+0x48/4c/50]	"Offset"/"Start"/"End"(0xA51C18)          [this+0x48/4c/50]	hypothesis
+v402	18	v954-023238	45	WeightLast/"LastScaled"                 [this+0x38/3c]	"WeightLast"/"LastScaled"                 [this+0x38/3c]	hypothesis
+v504	8	v954-026756	28	..\\TES Shared\\Magic\\EffectSettingCollection.cpp, 0xa4,	"..\\TES Shared\\Magic\\EffectSettingCollection.cpp", 0xa4,	hypothesis
+v555	70	v954-028821	150	class=0xFA2 / "id"=0xFA8 / "stackingtype"=0xFA5 / "user3"=0xFB1 / "user4"=0xFB2 / "user9"=0xFB7	"class"=0xFA2 / "id"=0xFA8 / "stackingtype"=0xFA5 / "user3"=0xFB1 / "user4"=0xFB2 / "user9"=0xFB7	hypothesis
+
+status 内訳（12 件）: hypothesis=12
+12 件に refuted は含まれない。refuted 合計（mapped 8 + backfill 0）= 8。
+
+## 受入検算
+row total: 50757 (50,757)
+mapped + backfill + duplicate + malformed = 36684 + 14073 + 0 + 0 = 50757
+corpus claims + backfill = 36684 + 14073 = 50757
+backfill == target_missing: True
+mapped status: confirmed=125 refuted=8 hypothesis=36551
+backfill status: confirmed=2 refuted=0 hypothesis=14071
+confirmed missing: 2 (both target_missing/backfill): v954-034079 v664_label_color_and_scale.md:40, v954-034089 v664_label_color_and_scale.md:52
+
+## 陰性対照
+第3パス無効（pass2 のまま）: mapped=36672 target_missing=14085 backfill=14085
+引用符正規化なし: 第3パス一致=0（12 件未満で失格）
+埋め込み TSV 継続行の切り離しなし: 第3パス一致=0
+バッククォート除去なし: 第3パス一致=0
+
+v1000_claim_reconciliation.tsv: 50758 lines sha256=b249a4ee5d6b68d2d520388202032c12b562f04e06ef8bc6cdd73b3a44785484
+v1000_claim_backfill.tsv: 14074 lines sha256=f3ea23cf946823ad0c160f7289bdce89f88649f6413c8167151544240667782b

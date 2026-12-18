@@ -4593,7 +4593,6 @@ v096	136	1. **v081 記載と実測のずれ**: `0x7B14BE` は実測 entry `0x7B1
 v096	137	v081 の「無名 gap 関数 A = [0x656C82, 0x657340)」型の 1 関数仮定と、CC-pad 規則が gap 先頭 1 点しか可視化しない事実は両立しない。ブロックが同一関数の multi-exit か独立関数かは**未判定**（E8 呼出し先は gap 内に 0x40DF80 のみで、外部呼出し証拠が無い）。	hypothesis
 v096	138	3. **I9 / I10 の前台帳**: I9 prev = `FUN_006a6920`、I10 prev = `FUN_006a6af0`。v081 は両者を `0x6A6A9B..` の一括記載にしているが、**間に台帳関数が存在する別 gap** である（v081 記載の粒度不足）。	hypothesis
 v096	139	5. **b43070 読手の witness は disp32 位置**: `cmp byte ptr [0xb43070],0` の即値バイト位置のため、命令境界チェック（`site in bounds`）では検証できない。本突合は [entry, 終端] の範囲包含で判定した。	hypothesis
-v126	470	"Application load error" 整形 → MessageBoxA → `push 0; call [ebp-0x434]`=ExitProcess(0)）	hypothesis
 v127	1	- 前提: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。	hypothesis
 v127	2	- 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（7,898,624 B）。.text = VA 0x401000–0xA27C39（6,450,233 B、`probe_harness` のセクションテーブルから取得、const=0x400C00）。decompiled.c = `docs/Oblivion_decompiled.c` 1,066,496 行を enumerate(f,1) で 1 回走査。	hypothesis
 v127	3	| 台帳に登録済だが **decompiled ヘッダが 1 件も無い**関数 | **365**（全員 FUN 名義） | 例 FUN_00500450/00500570/005005f0…。該当 VA を本文全文検索 → **0 言及**（＝デコンパイル出力自体が欠落）。→ **Cat-3b**（§1-7） |	hypothesis
@@ -7915,7 +7914,6 @@ v189	99	| N-1 | v176 §0.1 N2 表の「5 種いずれも QUST 側」と §2.1 �
 v189	100	| N-3 | V176-f の交差母集団を **UNDET15 のうち scda 非収録 8 件**（0x0117/0x0158/0x101F/0x10C5/0x10C9/0x10F2/0x111B/0x113D）に短縮した件を v176 仕様へ追記（本タスクは編集禁止） | 低 | F1 / walk 時 |	hypothesis
 v189	101	| N-5 | 29 opid 中 7 件は「§67.9 理由未特定（UNDET）」と「SCPT 実測使用あり」の**併存**。V181 の impl 実体調査時の優先度材料（0x0016 は頻度 10,480 で最優先） | 低 | V181 |	hypothesis
 v189	102	| 1 | `probe_harness.py selftest` | 着手時 **4/4 PASS** / 完了時再実行 **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560） |	hypothesis
-v192	124	"TtWatchDog:FreeMem" が隣接するため vtable ではない）, [esp+0x38]=0, [esp+0x3C]=0	hypothesis
 v193b	1	- 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（Steam v1.2.0416, ImageBase 0x400000）	hypothesis
 v193b	2	- selftest: 着手時・完了時とも **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）	hypothesis
 v193b	3	| r2 ctor caller | `FUN_00441970` 内 `push 0x1C4/malloc` | 同。加えて **vtable `0xA37470` = `.?AVTES@@` → `TES::TES()`**、caller `0x40662D` → `[0xB333A0]` | 補強 |	hypothesis
@@ -11488,16 +11486,8 @@ v293	12	- **再調査を要する（実質 RE 残点）: 1 件** — 残点3 の
 v293	13	- needle 一覧（すべて `tmp/re/v2[6-8]*.md`、v264/v275 は補助参照）: `0xA1B480|0xB07CFC` → 5 件（v264 L134/136/160・v275 L13/53）／`fAlpha` → 0／`registries` → 0／`ShockBolt|Xenon|Absorb|閾値` → 8 件（全件ロック強度系）／`Controls` → 7 件（全件 UIMenu id ルータ系）／`0xA1B480`（tmp/re 全体）→ v223 L185/191/203 と台帳 row219・.bak 群のみ	hypothesis
 v303	1	header fields. The documented thresholds are `0x1c`, `0x2e`, `0x34`,	hypothesis
 v303	2	`0x37`, `0x38`, `0x51`, and `0x52`.	hypothesis
-v306	109	"` を ch=1 に出すのみ。ch1=0x4943A0 no-op ＝ Warnings 書出なしに対する**反証経路は存在しない [確定負]**（深さ 4/180 関数スイープ＋帯 0x570000-0x574000 raw スキャンでファイル I/O 0 件）。[確定]	hypothesis
-v306	110	3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:	hypothesis
-v306	111	- `0xA37B78` = `"DataHandler: unrecognized form\r\nLook in the %s file for more info.\r\n"`（68+NUL・参照 1 件 0x44F769）	hypothesis
-v402	36	"State" ← FUN_006c6140(enum switch) [this+0x44]	hypothesis
-v402	37	"ArraySize" ← FUN_0070fb40(int) [this+0xc]	hypothesis
-v402	38	"Weight" ← FUN_0070fb90("%s = %g") [this+0x1c]	hypothesis
-v402	39	"CycleType" ← FUN_00715910(enum) [this+0x24]	hypothesis
-v402	40	"Freq"/"Begin"/"End"(0xA51C18)/"Last"(0xA79DD8) ← %g [this+0x28/2c/30/34]	hypothesis
-v402	41	"Offset"/"Start"/"End"(0xA51C18) [this+0x48/4c/50]	hypothesis
-v402	42	"WeightLast"/"LastScaled" [this+0x38/3c]	hypothesis
+v306	109	3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:	hypothesis
+v306	110	- `0xA37B78` = `"DataHandler: unrecognized form\r\nLook in the %s file for more info.\r\n"`（68+NUL・参照 1 件 0x44F769）	hypothesis
 v491	1	- 方式: `mov ecx, <0xB37xxx>` ＋ `call 0x419A70`（insert）の site を列挙し、**fn 境界（CC/C3）から `mov ecx` 直前まで**の push のうち最後の rdata 文字列 push を key として取得（nearest-push＝v489 window ずれの訂正版）	hypothesis
 v491	2	- value: `mov ecx` 前の `push imm`（0..0xFFFF）を併記（取得できたもののみ）	hypothesis
 v491	3	| 0xB37018 | iMarksmanFatigueBurnPerSecondSkill | 0x14 |	hypothesis
@@ -11622,8 +11612,6 @@ v491	121	| 0xB37D60 | iRemoveExcessDeadComplexCount | |	hypothesis
 v491	122	| 0xB37D68 | iRemoveExcessDeadComplexTotalActorCount | 0x14 |	hypothesis
 v491	123	| 0xB37D80 | iMerchantRespawnDay1 | |	hypothesis
 v491	124	| 0xB37D88 | iMerchantRespawnDay2 | |	hypothesis
-v504	32	"..\\TES Shared\\Magic\\EffectSettingCollection.cpp", 0xa4,	hypothesis
-v555	81	"class"=0xFA2 / "id"=0xFA8 / "stackingtype"=0xFA5 / "user3"=0xFB1 / "user4"=0xFB2 / "user9"=0xFB7	hypothesis
 v636	1	対象: `Oblivion.exe` v1.2.0416 (Steam) 7,898,624B / sha256 `A8F313845C1545E9A60E1E995961EEF4C033115DA9443F6D756341DF3C2B7DC6`。Ghidra 12.1.4 + GhidraMCP、program `/OblivionStandalone.exe`、base `0x00400000`。	hypothesis
 v636	2	| `fPCBaseHealthMult` | `0xB37720` | **2.0** | `0xA379B4` |	hypothesis
 v636	3	| `fStatsHealthStartMult` | `0xB37700` | 0.5 | `0xA3D65C` |	hypothesis

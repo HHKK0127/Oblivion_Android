@@ -389,7 +389,7 @@ v954-000387	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	112	[17] 0xBB0
 v954-000388	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	113	call [ebp-0x3f4](=start) → eax = 戻り値 → [ebp-0x430]	v126#76
 v954-000389	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	114	[18] 0xBB08D1 `cmp [ebp-0x430], 0xFF`	v126#77
 v954-000390	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	115	未満 → 戻り値は「エラー文字コード」→ status へ代入 → 0xBB097F（エラー経路:	v126#78
-v954-000391	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	116	"Application load error" 整形 → MessageBoxA → `push 0; call [ebp-0x434]`=ExitProcess(0)）	target_missing
+v954-000391	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	116	"Application load error" 整形 → MessageBoxA → `push 0; call [ebp-0x434]`=ExitProcess(0)）	v126#79
 v954-000392	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	118	[19] 0xBB096B..0xBB097D ★接続の本体★	v126#80
 v954-000393	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	119	mov eax, dword [ebp-0x430]	v126#81
 v954-000394	v126_bind_crt_bootstrap.md	v126_bind_crt_bootstrap.md	120	add esp, 0x1000	v126#82
@@ -7491,7 +7491,7 @@ v954-007489	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	41	- HUD
 v954-007490	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	44	### R4: 0x898ED0 パスピック変種の全論理 — [確定]	v192#15
 v954-007491	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	46	`0x898ED0`（39 バイト、`ret 8`）は**薄いラッパ**:	v192#16
 v954-007492	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	49	スタック request 構築: [esp+0x14]=0xA96AD4（型タグ/定数。+8 以降は文字列	v192#17
-v954-007493	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	50	"TtWatchDog:FreeMem" が隣接するため vtable ではない）, [esp+0x38]=0, [esp+0x3C]=0	target_missing
+v954-007493	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	50	"TtWatchDog:FreeMem" が隣接するため vtable ではない）, [esp+0x38]=0, [esp+0x3C]=0	v192#18
 v954-007494	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	51	引数並び（逆順 push）: param2, 0, [this+0x78], arg1, [this+0x64]	v192#19
 v954-007495	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	52	call 0x8D95A0 ; ret 0x14（callee が 5 引数破棄）	v192#20
 v954-007496	v192_havok_magic_residuals.md	v192_havok_magic_residuals.md	55	**`0x8D95A0` 本体（実処理）** [確定]:	v192#21
@@ -16636,7 +16636,7 @@ v954-016634	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	231	- 
 v954-016635	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	232	- formatter `[esp+0x178]` uses: 64 箇所すべて `cmp byte ptr [esp+0x178], 0`（書込 0 件）	v306#103
 v954-016636	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	238	1. **関数先頭 2 件の off-by-pad 訂正**: 本 artifact 記載の `0x44F3C1` / `0x51B484` は **CC run 起点の誤検出**であり、正しい関数先頭は **`0x44F3D0`**（0xA37B78 参照 0x44F769 を含む関数・範囲 0x44F3D0..0x44FA43）と **`0x51B490`**（0xA52A98 参照 0x51BDF3 を含む関数・範囲 0x51B490..0x51BE64）。[確定]	v306#104
 v954-016637	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	239	2. **§4 残点「0x5723E0 flush 経路」の裁定**: `FUN_005723E0`（0x5723E0..0x572840）は **"unique debug text" 200×0x1C テーブルの lookup/upsert であり flush ではない**。満杯時のみ 0x4A7A60 経由で `0xA68810 "Too many unique debug text items.	v306#105
-v954-016638	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	240	"` を ch=1 に出すのみ。ch1=0x4943A0 no-op ＝ Warnings 書出なしに対する**反証経路は存在しない [確定負]**（深さ 4/180 関数スイープ＋帯 0x570000-0x574000 raw スキャンでファイル I/O 0 件）。[確定]	target_missing
+v954-016638	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	240	"` を ch=1 に出すのみ。ch1=0x4943A0 no-op ＝ Warnings 書出なしに対する**反証経路は存在しない [確定負]**（深さ 4/180 関数スイープ＋帯 0x570000-0x574000 raw スキャンでファイル I/O 0 件）。[確定]	v306#106
 v954-016639	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	241	3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:	target_missing
 v954-016640	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	242	- `0xA37B78` = `"DataHandler: unrecognized form\r\nLook in the %s file for more info.\r\n"`（68+NUL・参照 1 件 0x44F769）	target_missing
 v954-016641	v306_warnings_path_evidence.md	v306_warnings_path_evidence.md	243	- `0xA52A98` = `"Animation group note problem. See %s file."`（42+NUL・参照 1 件 0x51BDF3）	v306#107
@@ -23230,13 +23230,13 @@ v954-023228	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	21	**V-387
 v954-023229	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	31	| VA `0xA79A64` 周辺（file 0x678C34..0x678C80・19 slots） | **`.?AVNiControllerSequence@@`**（COL `0xAC6170`） | **idx12 = `0x6CA440`** |	v402#9
 v954-023230	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	32	| VA `0xA3F7D4` 周辺（file 0x63E9D4..0x63EA20・19 slots） | **`.?AVBSAnimGroupSequence@@`**（COL `0xAB8FE4`） | **idx12 = `0x49FF20`** |	v402#10
 v954-023231	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	38	FUN_007009a0(buf); header = FUN_0070f910([0xb3cb24]) → append	v402#11
-v954-023232	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	39	"State" ← FUN_006c6140(enum switch) [this+0x44]	target_missing
-v954-023233	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	40	"ArraySize" ← FUN_0070fb40(int) [this+0xc]	target_missing
-v954-023234	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	41	"Weight" ← FUN_0070fb90("%s = %g") [this+0x1c]	target_missing
-v954-023235	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	42	"CycleType" ← FUN_00715910(enum) [this+0x24]	target_missing
-v954-023236	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	43	"Freq"/"Begin"/"End"(0xA51C18)/"Last"(0xA79DD8) ← %g [this+0x28/2c/30/34]	target_missing
-v954-023237	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	44	"Offset"/"Start"/"End"(0xA51C18) [this+0x48/4c/50]	target_missing
-v954-023238	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	45	"WeightLast"/"LastScaled" [this+0x38/3c]	target_missing
+v954-023232	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	39	"State" ← FUN_006c6140(enum switch) [this+0x44]	v402#12
+v954-023233	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	40	"ArraySize" ← FUN_0070fb40(int) [this+0xc]	v402#13
+v954-023234	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	41	"Weight" ← FUN_0070fb90("%s = %g") [this+0x1c]	v402#14
+v954-023235	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	42	"CycleType" ← FUN_00715910(enum) [this+0x24]	v402#15
+v954-023236	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	43	"Freq"/"Begin"/"End"(0xA51C18)/"Last"(0xA79DD8) ← %g [this+0x28/2c/30/34]	v402#16
+v954-023237	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	44	"Offset"/"Start"/"End"(0xA51C18) [this+0x48/4c/50]	v402#17
+v954-023238	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	45	"WeightLast"/"LastScaled" [this+0x38/3c]	v402#18
 v954-023239	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	46	各行: capacity チェック([buf+8]/[+0xa]/[+0xe]) → FUN_004e4a10(grow) → FUN_0042bb90(append)	v402#19
 v954-023240	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	56	if ([param_3+0x7c]) { local_1c = "Object Palette"; SendMessageA(hwnd,0x1100,0,&item); FUN_00495120(item, [param_3+0x7c]); }	v402#20
 v954-023241	v402_sequence_dump_ruling.md	v402_sequence_dump_ruling.md	57	local_1c = "Active Sequences"; SendMessageA(hwnd,0x1100,0,&item);	v402#21
@@ -26754,7 +26754,7 @@ v954-026752	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling
 v954-026753	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	17	| **V-504-1: node-set impl fn（map 系 vtable slot `+0xC`）** | **[推定相当]（候補特定）** | ctor-store vtable census（1486個）から NiT*/Map* 463クラスを列挙 [確定(機械)]。**`BSTCaseInsensitiveStringMap<PAVTESForm>`（vt=0xA3BF1C）の `[vt+0xC] = 0x6C4F80` → `FUN_006C4F30` 内 [確定(機械)]、`BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT>`（vt=0xA53920）／`<PAVSetting>`（vt=0xA40454）も同一 impl `FUN_006C4F80` 共有 [確定]** → **`FUN_006C4F80`＝case-insensitive string key map の node-set impl 候補 [推定相当]**（`FUN_00412D30`（v485 setting map＝`<PAVSetting>` [推定]）の this vtable がこの family なら node-set 完遂）。**`LockFreeMap`/`LockFreeStringMap` 系の slot `+0xC` は別 impl（`FUN_0043E430`/`FUN_0055F4C0`/`FUN_00433F20` 等）[確定]** → **map family で impl が分岐（BST 系 vs LockFree 系）**。`FUN_00452570`（v494）の this がどちら family かは未確定＝残点 |	v504#5
 v954-026754	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	23	### §2.1 Player `+0x7C` version byte（v504_1b）	v504#6
 v954-026755	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	25	L15441: puVar1 = *(undefined4 **)(DAT_00b33b00 + 0x80); // Player +0x80 ptr	v504#7
-v954-026756	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	28	"..\\TES Shared\\Magic\\EffectSettingCollection.cpp", 0xa4,	target_missing
+v954-026756	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	28	"..\\TES Shared\\Magic\\EffectSettingCollection.cpp", 0xa4,	v504#8
 v954-026757	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	29	*(undefined1 *)(DAT_00b33b00 + 0x7c)); // +0x7C = VERSION	v504#9
 v954-026758	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	30	L15440: if (local_4 != 0x4b4f4c42) ... // "BLOB" FourCC	v504#10
 v954-026759	v504_version_getextradata_ruling.md	v504_version_getextradata_ruling.md	32	L15470: *(uint *)(iStack_c + 0x58) |= 0x200000; // effect +0x58 bit21	v504#11
@@ -28819,7 +28819,7 @@ v954-028817	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	142	0x
 v954-028818	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	143	0xB140C4 = 588BD0(id3, 0xFB7)	v555#67
 v954-028819	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	144	5A8090(which,ptr): which==1 -> 0xB3B350 / 3 -> 0xB3B354 / 2 -> 0xB3B358	v555#68
 v954-028820	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	145	5A8260/70/80: mov eax,[0xB3B350]/[0xB3B354]/[0xB3B358]; ret	v555#69
-v954-028821	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	150	"class"=0xFA2 / "id"=0xFA8 / "stackingtype"=0xFA5 / "user3"=0xFB1 / "user4"=0xFB2 / "user9"=0xFB7	target_missing
+v954-028821	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	150	"class"=0xFA2 / "id"=0xFA8 / "stackingtype"=0xFA5 / "user3"=0xFB1 / "user4"=0xFB2 / "user9"=0xFB7	v555#70
 v954-028822	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	151	0xA6A49C = "id" 0xA6B178 = "ERROR: Cant find menu class!"	v555#71
 v954-028823	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	153	（`591C50`: 属性 `0xFA2`="class" の文字列→`587B20`/`587D20`（1001–1051 のメニュー生成 switch）→成功時 `[this+0x44]=生成物`、失敗時 `"ERROR: Cant find menu class!"` を `585C10`/`585F40` で通知。`0x44` の意味も同時に確定。）	v555#72
 v954-028824	v555_ninode_property_ruling.md	v555_ninode_property_ruling.md	157	- **V-555-1 完遂**: `Value@Tile` 0x1C バイトの全フィールド＋`58B220` の生成/挿入＋setter/getter の系列を確定。**v554 の「単方向リスト」は [部分確定]→「ノードは next `+0`/prev `+4` の双方向、走査は next のみ」に精緻化**（`589DF0` が node `+4` を 0 初期化し、挿入 `589640` が prev を繋ぐ）。	v555#73
