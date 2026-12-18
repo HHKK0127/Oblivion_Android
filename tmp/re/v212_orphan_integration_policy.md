@@ -25,7 +25,7 @@
 
 ### §1.1 分類ルール（機械適用・再現可能）
 
-1. **(c) アーカイブ化** — ①完了/重複スナップショット（`*completed_archive*` / `*.A_completed_*` / `*duplicate_override*`）、②同一系統（接頭辞 v/s/b + トピック語が同一）で新版が存在する旧版（superseded）、③旧TODO断片・時代差（`TODO_re49_new.md` / `v4v9_unresolved_report.md`）。
+1. **(c) アーカイブ化** — ①完了/重複スナップショット（`*completed_archive*` / `*.A_completed_*` / `*duplicate_override*`）、②同一系統（接頭辞 v/s/b + トピック語が同一）で新版が存在する旧版（superseded）、③旧TODO断片・時代差（`TODO_re49_new.md` / `x005_x005_v4v9_unresolved_report.md`）。
 2. **(b) 一次資料（現状維持）** — ①監査・照合・台帳・報告系の命名（crosscheck / audit / scan / inventory / ledger / contract / cheatsheet / relmap / verify / contradictions / review_batch / ci_fail / scope / design_spec / findings / *_report 等）、②2026-10-26 以前生成のノート（V136–V167 適用バッチ〔v167_v144_apply_log.md 等〕で内容の大半が正本・GT・b系へ反映済み。証跡として保持、引用は TODO 行経由で足りる）。
 3. **(a) 正本へ統合すべき** — 上記以外（＝2026-10-26 以降生成の、残差・仕様・対応表など固有知見を含む未統合ノート）。正本の該当節への追記候補。
 
@@ -61,7 +61,7 @@
 | 13 | `v159_renderer_residuals.md` | 43,532 | 10-27 | §61／§62（レンダラ） | 未着手 |
 | 14 | `v164_esm_gate_spec.md` | 43,494 | 10-28 | `docs/RE_ESM_REPORT.md`（ROADMAP L42 の予定節）へ | N8 台帳2行+慣例注記は **V168 管轄** |
 | 15 | `b26_nontt_class_names.md` | 43,287 | 10-26 | §20／§23（クラス名同定） | 未着手 |
-| 16 | `v184_engine_small_residuals.md` | 43,151 | 10-29 | §70.x 小残差（または新設 §70.18） | §4 訂正12件は **V168 管轄**・残余のみ |
+| 16 | `v184a_engine_small_residuals.md` | 43,151 | 10-29 | §70.x 小残差（または新設 §70.18） | §4 訂正12件は **V168 管轄**・残余のみ |
 | 17 | `v160_ini_log_residuals.md` | 42,808 | 10-27 | §12（Oblivion_default.ini 解析） | 未着手 |
 | 18 | `v183_renderer_stream_residuals.md` | 42,763 | 10-29 | §61（ストリーミング） | §11-4(s61/s81/v129) は **V168 管轄**・残余のみ |
 | 19 | `v162_gap_residuals.md` | 42,517 | 10-28 | §70.16 (4c) 周辺（gap 実例） | 未着手 |
@@ -71,7 +71,7 @@
 
 ### §1.4 (b) 一次資料 95件（現状維持・上位のみ）
 
-`v133_full_dup_scan.md`(71KB)・`v180_letter_rows_audit.md`(38KB)・`memory_inventory.md`(37KB)・`v_data_relmap.md`/`v_data_relmap2.md`(33/29KB)・`v189_esm_ledger_residuals.md`(32KB)・`GT_CHEATSHEET.md`(19KB)・`v170_ledger_granularity.md`(21KB)・`v166_eh_funclet_ledger.md`(20KB)・`v179_csv_crosscheck.md`(13KB)・`SUBAGENT_CONTRACT.md`・`ci_fail_analysis_20261028.md`・`v_review_batch1_20261027.md`、および 10-26 以前の s49–s102 系統合ノート（`s69_hc92.md` 79KB ほか約45件）と v13–v97 系旧ノート（`v97_forwarder_family_map.md` 51KB ほか約30件）。
+`v133_full_dup_scan.md`(71KB)・`v180_letter_rows_audit.md`(38KB)・`memory_inventory.md`(37KB)・`x001_data_relmap.md`/`x002_data_relmap2.md`(33/29KB)・`v189_esm_ledger_residuals.md`(32KB)・`GT_CHEATSHEET.md`(19KB)・`v170_ledger_granularity.md`(21KB)・`v166_eh_funclet_ledger.md`(20KB)・`v179_csv_crosscheck.md`(13KB)・`SUBAGENT_CONTRACT.md`・`ci_fail_analysis_20261028.md`・`x003_review_batch1_20261027.md`、および 10-26 以前の s49–s102 系統合ノート（`s69_hc92.md` 79KB ほか約45件）と v13–v97 系旧ノート（`v97_forwarder_family_map.md` 51KB ほか約30件）。
 → **方針: 移動も削除もしない。正本からのリンクは増やさず、TODO_re49.md の各行が出典ポインタとして機能する現状を維持する。**（例外検討: `GT_CHEATSHEET.md` は正本 §70.11 証跡級の1行リンクを受ける価値あり＝次回 docs バッチの任意項目）
 
 ### §1.5 (c) アーカイブ化 14件（全数）
@@ -81,11 +81,11 @@
 | `TODO_re49_completed_archive.md` | 193,654 | 完了タスクの旧スナップショット（正本は現行 `TODO_re49.md`） |
 | `s56_section.md` / `s50_section.md` / `s49_section.md` / `s55_section.md` / `s57_section.md` / `s58_section.md` / `s59_section.md` / `s60_section.md` | 12–39KB | section 型旧ノート。後続の s56_*/s57_*/s58_* 個別ノートおよび正本 §56–§60 統合済み（superseded） |
 | `s75_camera.md` | 8,820 | `s102_camera.md`（10-21）に置換済み |
-| `v184_engine_small_residuals.A_completed_1200.md` | 35,936 | subagent 完了報告の重複スナップショット（本体 v184 と同内容） |
-| `v182_asset_integration.A_completed_0748.md` | 26,322 | 同上（本体 v182 と同サイズ・同時刻） |
-| `v182_duplicate_override_note.md` | 7,443 | 重複上書きの説明メモ（v182 本体に吸收済み） |
+| `v184b_engine_small_residuals_completed_1200.md` | 35,936 | subagent 完了報告の重複スナップショット（本体 v184 と同内容） |
+| `v182b_asset_integration_completed_0748.md` | 26,322 | 同上（本体 v182 と同サイズ・同時刻） |
+| `v955_duplicate_override_note.md` | 7,443 | 重複上書きの説明メモ（v182 本体に吸收済み） |
 | `TODO_re49_new.md` | 5,171 | 旧TODO断片（現行 TODO_re49.md へ吸収済み） |
-| `v4v9_unresolved_report.md` | 10,596 | v4/v9 期の未解決一覧（v5x–v20x で大半解消・時代差） |
+| `x005_x005_v4v9_unresolved_report.md` | 10,596 | v4/v9 期の未解決一覧（v5x–v20x で大半解消・時代差） |
 
 → **方針: 物理移動はしない（正本・GT からのリンクは元々無い）。各ファイル冒頭に「アーカイブ: 現行正本は〜」の1行を追記する（tmp/re 配下のため編集可・要親承認）。** s*_section 系・s75_camera は本文改編ではなく本方針書 §1.5 の一覧で宣言するだけで足りる（低価値のため1行追記は任意）。
 
@@ -146,7 +146,7 @@
 |---|---|---|---|
 | 1 | 本方針の承認取得（§1 3分類 / §2 handover 方針 / §4 V168 裁定） | 0.05人日 | **ユーザー承認** |
 | 2 | handover README 配置（§2.3 ドラフトを `handover_20261025/README.md` へ）＋ 正本1行注記ドラフトを V168 の docs バッチ項目へ1行追加 | 0.1人日 | README: tmp/re 配下のため軽承認可 / 正本注記: 要承認・次回バッチ |
-| 3 | (c) 14件のアーカイブ明示: ①`TODO_re49_completed_archive.md` / `*.A_completed_*` / `v182_duplicate_override_note.md` / `TODO_re49_new.md` の冒頭に「アーカイブ: 現行正本は `TODO_re49.md`」1行追記（.bak 付き・round_verify）、②`s*_section` 8件+`s75_camera` は本方針書 §1.5 の一覧宣言のみ（改編しない） | 0.15人日 | tmp/re 配下のため軽承認可（既存 tmp/re 上書きに当たるため親承認推奨） |
+| 3 | (c) 14件のアーカイブ明示: ①`TODO_re49_completed_archive.md` / `*.A_completed_*` / `v955_duplicate_override_note.md` / `TODO_re49_new.md` の冒頭に「アーカイブ: 現行正本は `TODO_re49.md`」1行追記（.bak 付き・round_verify）、②`s*_section` 8件+`s75_camera` は本方針書 §1.5 の一覧宣言のみ（改編しない） | 0.15人日 | tmp/re 配下のため軽承認可（既存 tmp/re 上書きに当たるため親承認推奨） |
 | 4 | (a) 残約66件（V168 管轄14件を除く）の TODO 起票: トピック束ごとに V-番号を1件ずつ割り、§1.3 の節番号案・出典行を付けたドラフト行を作成（docs 本体は無編集） | 0.3人日 | TODO_re49.md 追記は親承認後 |
 | 5 | (b) 95件は方針書 §1.4 の一覧を正とするのみ。TODO 行は既に出典として機能しており追加作業なし（`GT_CHEATSHEET.md` の1行リンクのみ任意） | 0.05人日 | 不要 |
 | 6 | 任意: `probe_harness.py` の handover→`tmp/re/` 復元（正本 L11923 の dangling 解消） | 0.05人日 | 要承認（正本参照パスへの追加ファイル配置） |

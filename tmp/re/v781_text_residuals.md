@@ -3,7 +3,7 @@
 - 対象: `/mnt/d/re/Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、ImageBase `0x400000`）。先頭で再確認済み。
 - 正典: `/mnt/d/re/objdump_text.txt`（2,278,001 行）＋ `/mnt/d/re/addr_index.tsv`（`0xVA<TAB>行`）。定数・文字列・RTTI は exe を PE セクションマップして実読。
 - 補助: zword（`tools["zword"]`、`function_at`/`instructions_at`/`decompile`。対象 `/home/hirokikogarumai/zword/samples/Oblivion.exe` は同一 md5）。caller/関数境界は objdump を正、`xrefs` は 32-bit で `incomplete`。
-- 関連（引用のみ）: `v721_text_draw_canon.md` / `v745_d10_9slice_uv.md` §6' / `v755_9slice_uv.md` / `v756_pagenum.md` / `v757_fc_fca_readback.md` / `v758_pagecount.md`。
+- 関連（引用のみ）: `v721_text_draw_canon.md` / `v745a_d10_9slice_uv.md` §6' / `v755_9slice_uv.md` / `v756_pagenum.md` / `v757_fc_fca_readback.md` / `v758_pagecount.md`。
 - 判定語 `[確定(アドレス)]` / `[部分確定]` / `[推測]` / `[未確定]`。
 
 ---

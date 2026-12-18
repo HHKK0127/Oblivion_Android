@@ -2,7 +2,7 @@
 
 - 対象: `Oblivion.exe`（md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）＋ `docs/chargen_ui_spec.md`（#181）。
 - 目的: 名前欄の **最大文字数・禁止文字・拒否時の挙動・カーソル描画・入力中のレイアウト変化・確定後の書き込み先**。陰性対照: 通る名前と通らない名前。
-- 先行: `v352_chargen_name_ruling.md`（commit 先 `[obj+0xA4]`・3 経路・Done 検証 `0x5CCA77`）、`docs/chargen_ui_spec.md` §425-429（editor レイアウト・幅 clamp・#181 実装）、`v709`（`[0xB39440]` 保存名）。
+- 先行: `v352a_chargen_name_ruling.md`（commit 先 `[obj+0xA4]`・3 経路・Done 検証 `0x5CCA77`）、`docs/chargen_ui_spec.md` §425-429（editor レイアウト・幅 clamp・#181 実装）、`v709`（`[0xB39440]` 保存名）。
 - 手法: capstone 5.0.7（`uv run --with capstone python`、probe `D:\re\v717_probe1..7.py`、全 EXIT=0、出力 `out\v717_probe*.txt`）。**読み取りのみ（コード変更なし）**。
 - `[Ghidra:不可]` = `list_instances` = instances 0。全根拠 capstone ＋ 既存裁定 ＋ XML。
 - 判定語彙: `[確定(命令)]` / `[確定(コード)]` / `[部分確定]` / `[未確定]`。範囲は半開区間。

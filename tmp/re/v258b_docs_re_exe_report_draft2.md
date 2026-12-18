@@ -1,7 +1,7 @@
 # RE_EXE_REPORT.md 追記ドラフト2（V258 / オブジェクト LOD 残点束）
 # 適用対象: docs/RE_EXE_REPORT.md の「54.8 DistantLOD」節への反映 + v255 ドラフトの訂正。
-# 本ファイルはドラフトのみ。docs 本体・v255_docs_re_exe_report_draft.md は未編集（人間承認待ち）。
-# 証拠本体: tmp/re/v258_object_lod_residuals.md（生データ %TEMP%\opencode\v258_{1..22}_out.txt）
+# 本ファイルはドラフトのみ。docs 本体・v255b_docs_re_exe_report_draft.md は未編集（人間承認待ち）。
+# 証拠本体: tmp/re/v258a_object_lod_residuals.md（生データ %TEMP%\opencode\v258_{1..22}_out.txt）
 
 ## A. v255 ドラフトからの訂正（4 点）
 

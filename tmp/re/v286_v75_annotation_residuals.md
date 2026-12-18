@@ -1,25 +1,25 @@
-# v286_v75_annotation_residuals.md — v60v76-bundle 依頼4 [P4]: v75a/v75b アノテーション・来歴残件（2026-11-04）
+# v286_v75_annotation_residuals.md — v60v76-bundle 依頼4 [P4]: v075a/v075b アノテーション・来歴残件（2026-11-04）
 
-- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼4 [優先度 P4]（出典 `v75a_findings.md` / `v75b_findings.md`）
+- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼4 [優先度 P4]（出典 `v075a_findings.md` / `v075b_findings.md`）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / Oblivion.esm 277,504,985 B
 - ハーネス: `probe_harness.py selftest` → **4/4 PASS**（本セッション実行）
 - **判定: 7点中 5点 [確定] / 2点 [部分確定]**
 
 ---
 
-## 1. v75a N12「132/39」「124/37」の来歴 → **[部分確定] 132/39 は特定済み・124/37 は一次記録喪失**
+## 1. v075a N12「132/39」「124/37」の来歴 → **[部分確定] 132/39 は特定済み・124/37 は一次記録喪失**
 
 | 数値 | 来歴（特定結果） |
 |---|---|
 | **132 / 39** | **Supermemory 旧エントリ `bUP3gq7DeSyw53Mdw49kmY`**（「REFR+0x58 統合」エントリ）に記録された計測値 **`vt+0x284=132回` / `vt+0x288=39回`**。出典は `tmp/re/memory_contradictions_20261024.md:34` の引用行（「統合エントリで保持: …旧 bUP3 の計測値…」）。**当該エントリは同調査で forget 処理済み**（同 L36「処置: …bUP3gq7DeSyw53Mdw49kmY（統合で吸収）を forget」）→ **計測手順の一次記録は失われ、引用経路のみ残存**。 |
-| **124 / 37** | **一次出典がリポジトリ・Supermemory ともに残存せず → 出所特定不能**。初出は `tmp/re/contradictions_TU_verify_20261024.md:53`（N12 行の「vs」相手）のみで、それ以前の母資料なし（`plan.md` / `docs/*` / `GT_CHEATSHEET` / 両 session-memory とも該当 0 件）。以降 v75a・TODO へ転記された二次引用のみ。 |
+| **124 / 37** | **一次出典がリポジトリ・Supermemory ともに残存せず → 出所特定不能**。初出は `tmp/re/contradictions_TU_verify_20261024.md:53`（N12 行の「vs」相手）のみで、それ以前の母資料なし（`plan.md` / `docs/*` / `GT_CHEATSHEET` / 両 session-memory とも該当 0 件）。以降 v075a・TODO へ転記された二次引用のみ。 |
 
-- **数字の意味（基準）**: 対象は **`vt+0x284` / `vt+0x288`（vtable/オブジェクト displacement）の使用回数**。いずれの方式でも .text 全体では再現不可の**過小計**（v75a が全 .text capstone 2,257,987 命令で実測: 妥当値 **A_object = 344（0x284）/ 126（0x288）**、B_stack = 38/25、`call [mem+…]` = 0）。**両数値は使用不可**。
-- 判定: 来歴のうち 132/39 はエントリ ID・forget 履歴まで特定 → **部分確定**。124/37 は記録喪失により特定不能（＝これ以上追跡不可、v75a の A=344/126 が正）。
+- **数字の意味（基準）**: 対象は **`vt+0x284` / `vt+0x288`（vtable/オブジェクト displacement）の使用回数**。いずれの方式でも .text 全体では再現不可の**過小計**（v075a が全 .text capstone 2,257,987 命令で実測: 妥当値 **A_object = 344（0x284）/ 126（0x288）**、B_stack = 38/25、`call [mem+…]` = 0）。**両数値は使用不可**。
+- 判定: 来歴のうち 132/39 はエントリ ID・forget 履歴まで特定 → **部分確定**。124/37 は記録喪失により特定不能（＝これ以上追跡不可、v075a の A=344/126 が正）。
 
 ---
 
-## 2. v75a 小a「band-6 vs total-7」の原典照合 → **[確定] 両方正しい（対象が異なる）**
+## 2. v075a 小a「band-6 vs total-7」の原典照合 → **[確定] 両方正しい（対象が異なる）**
 
 原典 = `docs/RE_EXE_REPORT.md` **L11602**（§68）:
 
@@ -28,11 +28,11 @@
 - **total-7 = Phase-68 の新規 opcode 7 件**（StopQuest 0x1037 / Evp 0x105E / PlaySound 0x1026 / ModCrimeGold 0x1076 / SetCrimeGold 0x1075 / KillActor 0x108B / ResurrectActor 0x108C）。
 - **band-6 = うち新規に割り当てた FunctionID 6 件 = 0x009A〜0x009F**（7 つ目の StopQuest は **既存 FunctionID** を使うため帯域外）。
 - 整合の旁証: `RE_ANALYSIS_ROADMAP.md` L256「§68 …追加仕様 **7 件** (StopQuest 0x1037 / … / 新規 enum 0x009A〜0x009F)」＝同じ 7 件/6 帯の構造。実装ログ `STATE.md` L87（2026-11-04）「**six** Phase-68 handlers … FunctionID 0x9A-0x9F, **V75a band canon**」＝実装側も6件で整合。
-- → 「7」と「6」は**どちらも正**（新規 opcode 数 vs 新規 enum 数）。v75a の「帯域内6件・7つ目 StopQuest=0x7A が帯域外」は原典と一致。
+- → 「7」と「6」は**どちらも正**（新規 opcode 数 vs 新規 enum 数）。v075a の「帯域内6件・7つ目 StopQuest=0x7A が帯域外」は原典と一致。
 
 ---
 
-## 3. v75b「QUST 388 / INFO 1,700 の証跡なし」→ **[確定] ESM 全体再走査で 9/9 全一致（新規 artifact）**
+## 3. v075b「QUST 388 / INFO 1,700 の証跡なし」→ **[確定] ESM 全体再走査で 9/9 全一致（新規 artifact）**
 
 `v286_p4c.py`（本タスク新規）で **GRUP 感知の ESM レコードウォーク＋SCDA 命令ウォーク**を全数実施:
 
@@ -96,7 +96,7 @@
 
 | 関数 | サイト数 | 役割 |
 |---|---|---|
-| **`FUN_0052F010`（Topic_Resolve）** | **6**（0x52F03A/061/067/253/2A1/2FB） | 8B 保持子 `{dword, head}` の遅延確保（`malloc(8)`）・クリア（`call 0x4526E0`）・保留候補リストの走査/抽選（v75b §2 で確定済み） |
+| **`FUN_0052F010`（Topic_Resolve）** | **6**（0x52F03A/061/067/253/2A1/2FB） | 8B 保持子 `{dword, head}` の遅延確保（`malloc(8)`）・クリア（`call 0x4526E0`）・保留候補リストの走査/抽選（v075b §2 で確定済み） |
 | **`FUN_00530050`** | **3**（0x530142/16B/17A） | **保持子の解放者**: L69-83 `piVar6 = DAT_00b36510; … FUN_00401f20(DAT_00b36510); DAT_00b36510 = …`（先頭を free して全体解放）。関数は vtable 2本設定（`PTR_FUN_00A5555C` / `param_1[6]=PTR_FUN_00A55548`）→ 要素走査・カウンタ減算（`*(iVar2+0x14) -= 1`）→ 保持子解放 → `param_1[7]` free → u16 フィールド群更新 → `FUN_0046C280` → ret（101行）。**caller 1 件 = `FUN_00530340`** |
 
 - 判定: `DAT_00b36510` は **Topic/会話系の「保留候補保持子」で、作成・走査は Topic_Resolve、破棄は `FUN_00530050`（後始末系）**。正式クラス名は未特定 = **部分確定**（正典 NO HIT は解消）。
@@ -105,7 +105,7 @@
 
 ## 残点（記録）
 
-1. `124/37` の一次出典（記録喪失のため追跡不能 — v75a の A=344/126 を正として扱う）。
+1. `124/37` の一次出典（記録喪失のため追跡不能 — v075a の A=344/126 を正として扱う）。
 2. `FUN_00530050` の正式なクラス名（dtor か reset かの区別）、`FUN_006B8E00` の arg 体系。
 3. `0x530020` の arg1/arg2 の意味名（Topic_Resolve 側フィールド名の確定に依存）。
 4. `ScriptEffectUpdate` の `byte[obj+0x29]` フィールドの正式名（ActiveEffect 系か）。

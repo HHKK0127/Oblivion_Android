@@ -583,7 +583,7 @@ Race ページ（pane id 209 / slot `+0x44`）は **2 toggle + 1 text**（§2 �
 - **v726** `tmp/re/v726_race_strings.md`（`0b6601ac`）: RACE の FULL 14/15・DESC 15/15（件数・formID・consumer）。
 - **v727** `tmp/re/v727_loadingmenu.md`（`0b6601ac`）: LoadingMenu はタイマ駆動で spinner 無し。
 - **v729** `tmp/re/v729_random_reset.md`（`0b6601ac`）: chargen Random=id 227 / Reset=id 228、UP 発火、乱数は `rand()`。
-- **v745** `tmp/re/v745_partB_scope.md`（`fde7774f`）: Part B（wrap/justify）の port 実装スコープと除外。
+- **v745** `tmp/re/v745b_partb_scope.md`（`fde7774f`）: Part B（wrap/justify）の port 実装スコープと除外。
 - **v749** `tmp/re/v749_input_names.md`（`9f8aaf0e`）: 入力軸 5 成分の名称、poll のデバイス読み、previous との delta。
 - **v750** `tmp/re/v750_bhk_legacy.md`（`61ccb7d3`）: legacy `bhkRigidBody` は NIF 版で変種が決まる（10.0.1.0 は 550_660 の 168 B）。判別子は NIF ヘッダバージョン。
 - **v751** `tmp/re/v751_pressed_order.md`（`55bdc583`）: chargen タブ行のページ遷移が `onTouchDown` より先に走る → UP 側修正で足りる（#225）。

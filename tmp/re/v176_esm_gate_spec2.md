@@ -242,7 +242,7 @@ n_src  = 同一レコードの全 SCTX 連結テキストから次を除外し�
 | 10 | `tmp/re/TODO_re49.md:261` | b21 L24 の誤記を踏襲 | **訂正必須** |
 | 11 | `tmp/re/s57_script_vm.md:273` | 65,628（incl、0x001C 固定 4B 完走） | 注記追加 |
 | 12 | `tmp/re/s59_section.md:33` | 65,628（incl） | 注記追加 |
-| 13 | `tmp/re/v75b_findings.md:16/23/62` | 65,628（incl。s59 total_insns=65628 引用） | 注記追加（値は incl で正しい） |
+| 13 | `tmp/re/v075b_findings.md:16/23/62` | 65,628（incl。s59 total_insns=65628 引用） | 注記追加（値は incl で正しい） |
 | 14 | `tmp/re/s59_svm_r7_bytecode.txt:2` | total_insns=65628（incl 証跡） | 訂正不要・慣例注記のみ |
 | 15 | `tmp/re/copilot_archive/scda_opcode_table_out.txt` | Σ=63,235（excl。ヘッダに注記なし） | ヘッダ注記追加（F1 のみ） |
 | 16 | `docs/RE_EXE_REPORT.md` §67.6 `:10932/:10933` | 0x001D=2,321 / 0x0011=2,023（excl） | **incl GT への更新 2 行**（N1 裁定） |

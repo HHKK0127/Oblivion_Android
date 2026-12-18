@@ -2,7 +2,7 @@
 
 - 日付: 2026-10-27（opencode サブエージェント / **分析専任・docs/TODO 編集なし**）
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B / ImageBase 0x400000 / VA=0x400C00+off(.text), 0x400E00(.rdata), 0x401400(.data)）
-- 出典（読取のみ）: `v_data_relmap.md` F4 後半 ＋ `v138_b16_alarm_residuals.md` 残点 V-138a/c/d/e ＋ `v139_b17_table2_residuals.md` 残点 V143-a/d ＋ `b24_misc_residuals.md` 残点1 ＋ `b18/b25/b27`（CC/slot 軸）／`cache/{opcode_table.json, call_targets.json, vtable_index.tsv, named_funcs.txt}` ／`docs/Oblivion_decompiled.c`（部分検索）
+- 出典（読取のみ）: `x001_data_relmap.md` F4 後半 ＋ `v138_b16_alarm_residuals.md` 残点 V-138a/c/d/e ＋ `v139_b17_table2_residuals.md` 残点 V143-a/d ＋ `b24_misc_residuals.md` 残点1 ＋ `b18/b25/b27`（CC/slot 軸）／`cache/{opcode_table.json, call_targets.json, vtable_index.tsv, named_funcs.txt}` ／`docs/Oblivion_decompiled.c`（部分検索）
 - 成果物: 本ファイル（新規 1）＋ 表 CSV `%TEMP%\opencode\v158_map.csv`（690 行 + header, 178,270 B, UTF-8）
 - 中間証跡: `%TEMP%\opencode/v158_common.py`, `v158_1..v158_22`（.py/.txt/.json、既存ファイル非編集）
 - 制約遵守: git / docs / TODO / session-memory / plan / func_list_new / cache / 既存 `tmp/re/*.md` は**無変更**、ESM 未アクセス、新規スクリプトは `%TEMP%\opencode` のみ。
@@ -398,7 +398,7 @@ relay リレー（opcode impl → vcall/書手 → field）を **690 行 CSV** �
 | `v158_19.py/.txt` | **direct_call 境界検証（34/34 clean）** | 2,670 / 105 |
 | `v158_21.py/.txt` | CSV 最終統計・field←opcode 一覧 | 2,887 / 11,617 |
 | `v158_22.py/.txt` | extra ヘルパ本体・関数範囲整合 | 1,492 / 4,023 |
-| （読取のみ） | `v138_b16_alarm_residuals.md` / `v139_b17_table2_residuals.md` / `b24_misc_residuals.md` / `b18/b25/b27` / `v_data_relmap.md` / `cache/*` / `docs/Oblivion_decompiled.c` | 無変更 |
+| （読取のみ） | `v138_b16_alarm_residuals.md` / `v139_b17_table2_residuals.md` / `b24_misc_residuals.md` / `b18/b25/b27` / `x001_data_relmap.md` / `cache/*` / `docs/Oblivion_decompiled.c` | 無変更 |
 
 ---
 

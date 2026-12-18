@@ -1,6 +1,6 @@
 # v179: 台帳 CSV 突合（未突合組合せ一括消化）【分析報告・編集なし】
 
-- **serial**: TODO 166 / V166 配下・中優先（`v_data_relmap2.md` §3-③ a/c の未突合組合せを消化）
+- **serial**: TODO 166 / V166 配下・中優先（`x002_data_relmap2.md` §3-③ a/c の未突合組合せを消化）
 - **実施日**: 2026-10-28
 - **方式**: 既存 CSV/md/台帳は**すべて読取専用**。突合スクリプトは `%TEMP%\opencode\v179_*.py`（新規）、出力は `%TEMP%\opencode\v179_*.txt` / `v179_diff.csv`。ESM 本体スキャンなし。
 - **入力**: `v166_eh_entries.csv` / `v170_ledger_append_candidates.csv` / `v155_union.csv` / `v174_xcu_entries.csv` / `v174_xcu_candidates.csv` / `v174_r_f_noterm_spans.csv` / `v174_noterm_list.csv` / `v158_map.csv` / `v91_ini_defaults.csv` / `tmp/re/s60_io_ini_keys.txt` / `%TEMP%\opencode\func_list_new.txt` / `tmp/re/copilot_archive/scda_opcode_table_out.txt` / `docs/RE_EXE_REPORT.md` §67.6（読取）/ `plan.md`（読取）/ `v130_ini_residuals.md` / `v176_esm_gate_spec2.md`（照合基準）

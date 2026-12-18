@@ -1,7 +1,7 @@
 # v200_process_list_residuals.md — V187: process/list 束（KnockedState 値名・+0xE4..F0 元素型）
 
 対象: `Oblivion.exe`（Steam v1.2.0416 / 7,898,624 B / SHA256 A8F3…DC6）。
-出発点: `tmp/re/v193_opcode_gt_residuals.md` §4-7/§4-8（＝§2-177d/§2-177e）、`tmp/re/v177_gt_slot_residuals2.md` §4/§5。
+出発点: `tmp/re/v193a_opcode_gt_residuals.md` §4-7/§4-8（＝§2-177d/§2-177e）、`tmp/re/v177_gt_slot_residuals2.md` §4/§5。
 中間スクリプト: `%TEMP%\opencode\v200_1.py` / `v200_1b.py`（＋出力 `v200_1_out.txt` / `v200_1b_out.txt`）。
 
 ## §1 手法 / 入力

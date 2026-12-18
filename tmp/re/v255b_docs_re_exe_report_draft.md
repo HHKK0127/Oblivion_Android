@@ -5,7 +5,7 @@
 ## 54.8 DistantLOD — オブジェクト LOD（.lod / .cmp）
 
 解析対象: Oblivion.exe v1.2.0416 (Steam) / 実素材 `distantlod` コーパス 921 件 + 1 件。
-詳細証拠・全数走査: `tmp/re/v255_object_lod_structure.md`（関数表・命令 VA 全記録）、
+詳細証拠・全数走査: `tmp/re/v255a_object_lod_structure.md`（関数表・命令 VA 全記録）、
 `tmp/re/v255_lod_records.csv`（レコード 3,202 行台帳）、`tmp/re/v255_field_census.txt`。
 
 ### ファイル形式（.lod）— [確定]
@@ -60,7 +60,7 @@
 - エンジン論理パス: `.lod` = `DistantLOD\%s_%i_%i.lod`（0xA45B58、アーカイブマネージャ経由 open `0x4BD58A`）、
   `.cmp` = `Data\DistantLOD\%s.cmp`（0xA483EC、`0x431690` 経由 open）。
 
-### 移植実装仕様（要約）— 詳細は `tmp/re/v255_object_lod_structure.md` §8
+### 移植実装仕様（要約）— 詳細は `tmp/re/v255a_object_lod_structure.md` §8
 
 1. 読み込み単位: 1 セル 1 ファイル全体（40..1072B）。遅延/ブロック分割不要。
 2. レコード走査: `count` はエンジン境界だが 11% で末尾に追加レコードがあるため、移植は

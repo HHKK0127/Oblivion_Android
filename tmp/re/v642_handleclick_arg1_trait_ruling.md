@@ -34,7 +34,7 @@
 ## §3 — v640 の回収分（再掲・既了）`[確定(データ)]`
 
 - idx12=`Age`/sAge、idx13=`Complexion`/sComplexion（thunk `0x9F6710+i*0x20` の display/editorid 実読）。
-- 全 118 item ラベル表 = `tmp/re/v640_item_labels.md`（Main 6 件含む）。
+- 全 118 item ラベル表 = `tmp/re/v640a_item_labels.md`（Main 6 件含む）。
 - item 名と pane 名の衝突: 重複 idx `8`(Race)・`11`(Eyes)。`0x5C3110` は pane 名グローバルのみ走査するため衝突の実害なし（V-640-1 として留意）。
 
 ## §4 — 残点

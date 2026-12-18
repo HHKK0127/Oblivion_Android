@@ -2,7 +2,7 @@
 
 - 日付: 2026-10-29 / 作成: opencode サブエージェント（TODO serial 181 / V181・中）
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（Steam v1.2.0416, ImageBase 0x400000）
-- **位置づけ**: 本ファイルは `tmp/re/v193_opcode_gt_residuals.md` の**代替ではなく補遺**。同ファイルは本セッション作成途中に**親セッションが直接解析で上書き**しており、制約（既存 `tmp/re` 上書き禁止 / repo 内新規 1 件制）に従い**当該ファイルは変更していない**。本補遺は親セッション版に対して **追加・訂正** を提供する。
+- **位置づけ**: 本ファイルは `tmp/re/v193a_opcode_gt_residuals.md` の**代替ではなく補遺**。同ファイルは本セッション作成途中に**親セッションが直接解析で上書き**しており、制約（既存 `tmp/re` 上書き禁止 / repo 内新規 1 件制）に従い**当該ファイルは変更していない**。本補遺は親セッション版に対して **追加・訂正** を提供する。
 - selftest: 着手時・完了時とも **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）
 - 手法: capstone 5.0.7（`v172_common.py` 経由: dump / e8_callers / imm32_refs3 / raw バイトスキャン）＋ `docs/Oblivion_decompiled.c`（`probe_harness.Ctx` 索引）
 - 中間物: `%TEMP%\opencode\v193_p1..p20.py` / `v193_p*_out.txt` / `v193_opid29_detail.{py,csv}`
@@ -12,7 +12,7 @@
 
 ## A. 親セッション版との差分（先に読むこと）
 
-| 項目 | 親版（`v193_opcode_gt_residuals.md`） | 本補遺 | 裁定 |
+| 項目 | 親版（`v193a_opcode_gt_residuals.md`） | 本補遺 | 裁定 |
 |---|---|---|---|
 | r2 クラス命名 | 「命名は未（RTTI 無し）」＝残点9 | **`TESSaveLoadGame`（実文字列 5 件）** | **本補遺で解消** |
 | r2 ctor caller | `FUN_00441970` 内 `push 0x1C4/malloc` | 同。加えて **vtable `0xA37470` = `.?AVTES@@` → `TES::TES()`**、caller `0x40662D` → `[0xB333A0]` | 補強 |
@@ -291,7 +291,7 @@ MagicItem 系の主 vtable slot6 実測:
 
 - **`or dword [reg+0x58], imm` のうち bit7/bit31 を立てるものは .text に 0 件** ⇒ 高ビットは**直接 OR されない＝ESM レコードヘッダの flags 一括インポート由来**。
 - **bit21 の書手を検出**: `L15470 (fun_00xxxxx: Player LoadGame 内)` `*(knownEffectSetting + 0x58) |= 0x200000`（`"Player Load: Failed to find known effect setting ID %08X"` の直後）⇒ **`+0x58` は MGEF を含む TESForm 系に存在する flags dword**、bit21 = 「既知の呪文効果（known MGEF）」マーク。
-- 既存資料でも **`0x80000000` の意味は未解決として既出**: `tmp/re/s73_bsa_dds_tel.md` / `tmp/re/v182_asset_integration.md`「`0x80000000` の意味**（load-state flag? teleport-type flag…）」。
+- 既存資料でも **`0x80000000` の意味は未解決として既出**: `tmp/re/s73_bsa_dds_tel.md` / `tmp/re/v182a_asset_integration.md`「`0x80000000` の意味**（load-state flag? teleport-type flag…）」。
 - ⇒ **フラグ名は未確定を維持**（→ V-193-8）。ただし性質は「**ESM record flags 相当の u32 であり、bit21 のみ実用上の命名が確定**」まで進展。
 
 ---
@@ -441,7 +441,7 @@ return 1
 |---|---|---|
 | 1 | `probe_harness.py selftest` | 着手時 **4/4 PASS** / 完了時 **4/4 PASS** |
 | 2 | ESM / ESP / DLC アクセス | **0 回**（再スキャン禁止遵守） |
-| 3 | git / docs / GT / TODO / session-memory / plan / cache / 台帳 / 既存 `tmp/re` の編集 | **0 件**。`v193_opcode_gt_residuals.md` は親セッションが書いた既存物のため**未変更** |
+| 3 | git / docs / GT / TODO / session-memory / plan / cache / 台帳 / 既存 `tmp/re` の編集 | **0 件**。`v193a_opcode_gt_residuals.md` は親セッションが書いた既存物のため**未変更** |
 | 4 | `imm32_refs3(0xB33B18)` | 0 件（コードが `[0xB33B00]` 経由で触ることを確認） |
 | 5 | `e8_callers(0x60FC49)` / `imm32_refs3(0x60FC49)` | 0 / 0 → 到達不能判定 |
 | 6 | vtable slot6 全走査 | 1715 行 / 735 種、`mov eax,1;ret` 3 種（非 MagicItem 系）、`mov eax,4;ret` 0 種 |
@@ -453,4 +453,4 @@ return 1
 **使用証拠ファイル（本タスク生成・すべて `%TEMP%\opencode/`）**:
 `v193_p1.py`〜`v193_p20.py` と対応 `v193_p*_out.txt`（20 プローブ）、`v193_opid29_detail.py` / `v193_opid29_detail.csv`、本補遺 `v193_subagent_supplement.md`。
 
-**読取のみ**: `tmp/re/v178_runtime_residuals3.md` / `tmp/re/v177_gt_slot_residuals2.md` / `tmp/re/v189_esm_ledger_residuals.md` / `tmp/re/v171_gt_candidates.md` / `tmp/re/cache/{opcode_table.json,vtable_index.tsv,named_funcs.txt}` / `%TEMP%\opencode\v189_opid29.csv` / `docs/Oblivion_decompiled.c`（部分検索）／親版 `tmp/re/v193_opcode_gt_residuals.md`（読取のみ）。
+**読取のみ**: `tmp/re/v178_runtime_residuals3.md` / `tmp/re/v177_gt_slot_residuals2.md` / `tmp/re/v189_esm_ledger_residuals.md` / `tmp/re/v171_gt_candidates.md` / `tmp/re/cache/{opcode_table.json,vtable_index.tsv,named_funcs.txt}` / `%TEMP%\opencode\v189_opid29.csv` / `docs/Oblivion_decompiled.c`（部分検索）／親版 `tmp/re/v193a_opcode_gt_residuals.md`（読取のみ）。

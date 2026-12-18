@@ -177,7 +177,7 @@
 | probe（本セッション新規） | `%TEMP%\opencode/v201_20.py`（decompiled FUN_004ff710＋bit22 clear＋bit7 callers）/ `v201_21.py`（esi 同定＋case 0x11- 帯＋bit22 checker）/ `v201_22.py`（bit7 reader 4 文脈＋`FUN_00413470` 同定）/ `v201_23.py`（SpellItem ctor 境界確認）＋対応 `v201_20..23_out.txt` |
 | probe（前セッション再利用） | `v201_1..19_*.py` ＋ `v201_*_out.txt`（19 本・371KB。特に 4=INI 帯全文 / 6=88 形全走査 / 8=`0x4FFB0C` disasm / 9=`[reg+0x58]` inventory / 10=全 vtable slot6 定数スキャン＋`FUN_00699190` / 11-12=型4 消費者 decompiled / 17=登録 161 件の flags 解析）、`v198_1..7_*.py`（前タスク） |
 | decompiled（部分読取） | `docs/Oblivion_decompiled.c` L198130-198400（`FUN_004ff710`）/ L19176-19220（SpellItem ctor）/ L16519-16572（`FUN_00419B30`）/ L458990-459060（type4 消費者 A）/ L217590-217665（type4 消費者 B）/ L407950-408040 |
-| 既存ノート（読取） | `v198_opcode_gt_residuals2.md` / `v193_opcode_gt_residuals.md` / `v193b_opid29_supplement.md` / `v178_runtime_residuals3.md` §2.5 / `v177_gt_slot_residuals2.md` §5・§7 / `v197_magic_residuals2.md` / `v192_havok_magic_residuals.md` / `GT_CHEATSHEET.md`（§4.1・§5・§6）/ `SUBAGENT_CONTRACT.md` |
+| 既存ノート（読取） | `v198_opcode_gt_residuals2.md` / `v193a_opcode_gt_residuals.md` / `v193b_opid29_supplement.md` / `v178_runtime_residuals3.md` §2.5 / `v177_gt_slot_residuals2.md` §5・§7 / `v197_magic_residuals2.md` / `v192_havok_magic_residuals.md` / `GT_CHEATSHEET.md`（§4.1・§5・§6）/ `SUBAGENT_CONTRACT.md` |
 | キャッシュ（読取） | `cache/named_funcs.txt` / `cache/vtable_index.tsv` / `cache/opcode_table.json`（既存物のみ・再走査なし） |
 | 表示名突合（読取のみ） | `app/src/main/cpp/script/native_scda_decoder.cpp` L640-770 / `app/src/main/cpp/tests/script_vm_tests.cpp` L2418-2432 |
 

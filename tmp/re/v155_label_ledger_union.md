@@ -1,6 +1,6 @@
 # V155: ラベル/台帳の 6 層統合住所テーブル（VA キー 1 本）
 
-- 作成: 2026-10-27 / タスク: V145 相当（serial 145・**高**）/ 出典: `v_data_relmap.md` §F7・v137 §6・v127 R3（統合住所テーブルの不在＝最大の住所ベース未突合）。
+- 作成: 2026-10-27 / タスク: V145 相当（serial 145・**高**）/ 出典: `x001_data_relmap.md` §F7・v137 §6・v127 R3（統合住所テーブルの不在＝最大の住所ベース未突合）。
 - 前提: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。
 - 検証対象 EXE: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（7,898,624 B。.text = VA 0x401000–0xA27C39 / 6,450,233 B、VA=0x400C00+file_off）。capstone 5.0.7。
 - 編集範囲: 既存ファイルは**すべて読取専用**。成果物は本新規 1 ファイル + `%TEMP%\opencode\v155_union.csv`（新規）のみ。新規スクリプトは `%TEMP%\opencode\v155_*.py`。git / docs / TODO / session-memory / plan / 共有台帳（`func_list_new.txt` / `v133_dup_results.csv`）は**無編集**。
@@ -167,7 +167,7 @@
 | **統合 CSV（新規・全行）** | `%TEMP%\opencode\v155_union.csv`（31,905 行 + ヘッダ。列 = `VA,func_list_name,dec_header,V86,Cat3,Cat3b,seedB,I_no,notes`） |
 | スクリプト（新規・%TEMP%） | `v155_build_union.py`（本体パイプライン）/ `v155_named83.py`（767vs684 明細）/ `v155_locate47.py`（未収録 47 帯域） |
 | 中間出力 | `%TEMP%\opencode\v155_union_summary.txt` |
-| 読取のみの参照 | `func_list_new.txt`・`v133_dup_results.csv`（無改変）、`docs/Oblivion_decompiled.c`（ヘッダ 1 回走査のみ）、`tmp/re/v86_unlabeled_scan.txt`、`tmp/re/v127_labelless_cat3.md`、`tmp/re/v136_doc_append.md`、`tmp/re/v96_gap_instances_crosscheck.md`、`tmp/re/v137_v80_global_residuals.md`、`tmp/re/v_data_relmap.md`（§F7）、`%TEMP%\opencode\v127_scan.py`（逐語参照）、`%TEMP%\opencode\probe_harness.py` |
+| 読取のみの参照 | `func_list_new.txt`・`v133_dup_results.csv`（無改変）、`docs/Oblivion_decompiled.c`（ヘッダ 1 回走査のみ）、`tmp/re/v86_unlabeled_scan.txt`、`tmp/re/v127_labelless_cat3.md`、`tmp/re/v136_doc_append.md`、`tmp/re/v96_gap_instances_crosscheck.md`、`tmp/re/v137_v80_global_residuals.md`、`tmp/re/x001_data_relmap.md`（§F7）、`%TEMP%\opencode\v127_scan.py`（逐語参照）、`%TEMP%\opencode\probe_harness.py` |
 | 検証 | seed A=33,098 / seed B=17,921 / raw union=38,375 / Cat-3=10,261（seed 9,761/367/133）/ Cat-3b=365 / V86=10,175 / I1–I10 L4=10/10 が v127 既知値と**完全一致** |
 | 未実施（禁止事項） | docs 本体編集、git、TODO/session-memory/plan/func_list/v133 CSV の編集、既存 tmp/re 上書き |
 

@@ -3,7 +3,7 @@
 > 作成日: 2026-10-24
 > 対象: `docs\RE_EXE_REPORT.md` §67（11,778行・CRLF・BOM なし）/ `tmp\re\svm_495_miss_addrs.md`（504行）
 >       / `tmp\re\v5_ghidra_gaps_report.md`（599行）/ `tmp\re\v10_impl_decompile_join.csv`（528行=ヘッダ+527）
->       / `tmp\re\v4v9_unresolved_report.md`（184行）
+>       / `tmp\re\x005_x005_v4v9_unresolved_report.md`（184行）
 > バイナリ: `C:\Program Files (x86)\Steam\steamapps\common\Oblivion\Oblivion.exe`
 >       （SHA-256 `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`、
 >       `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` と**完全一致**）

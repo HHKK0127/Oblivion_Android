@@ -1,4 +1,4 @@
-# v264_port_saveslot_residuals6.md — 移植セーブ経路残点第6束（R-4・R-5 裁定）
+# v957_port_saveslot_residuals6.md — 移植セーブ経路残点第6束（R-4・R-5 裁定）
 
 - 作成: 2026-11-03 / TODO serial 252（V252・低）/ **分析専任（docs/GT/TODO/ソース無編集・EXE 読取のみ）**
 - 出典本体: `tmp/re/v253_port_saveslot_residuals5.md` §5-2 新規残点 R-4/R-5（本体は読取のみ・無編集）。

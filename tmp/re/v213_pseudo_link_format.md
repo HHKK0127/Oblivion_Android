@@ -72,7 +72,7 @@ after（推奨・範囲両端をフルパス化）:
 
 ### C-2（RE_EXE_REPORT.md L11849・当該文のみ置換）
 
-**重要**: 提案 §C の after 案 `` `tmp/re/v60_*.md`〜`v76_*.md` `` は glob 実測で **14 ファイル**に一致する（v60-v64/v66/v67/v69/v72/v75a/v75b/v76 の 12 本 ＋ 対象外の `v70_force_create.md` / `v73_func_list_diff.md`）。「12 本」と実ファイルが 1:1 で対応しない。よって 2 案を提示する。
+**重要**: 提案 §C の after 案 `` `tmp/re/v60_*.md`〜`v76_*.md` `` は glob 実測で **14 ファイル**に一致する（v60-v64/v66/v67/v69/v72/v075a/v075b/v76 の 12 本 ＋ 対象外の `v70_force_create.md` / `v73_func_list_diff.md`）。「12 本」と実ファイルが 1:1 で対応しない。よって 2 案を提示する。
 
 before:
 
@@ -83,7 +83,7 @@ before:
 after 案 A（推奨・12 本を明示列挙して 1:1 を厳守。§70.11 L11996 の列挙スタイルと同一）:
 
 ```
-`tmp/re/v60_esm_only_keys.md` / `v61_headless_relabel.md` / `v62_v59_residuals.md` / `v63_settings_vtable_attribution.md` / `v64_section7_remaining.md` / `v66_v68_findings.md` / `v67_v74_memory_api_findings.md` / `v69_show1stperson_link.md` / `v72_global_b333c4_map.md` / `v75a_findings.md` / `v75b_findings.md` / `v76_data_relationship_map.md` の 12 本（2026-10-24 22:31〜23:54 生成、計約 208 KB）を全文レビューし本節へ統合した。各ノートの自己申告検証は下表のとおり。
+`tmp/re/v60_esm_only_keys.md` / `v61_headless_relabel.md` / `v62_v59_residuals.md` / `v63_settings_vtable_attribution.md` / `v64_section7_remaining.md` / `v66_v68_findings.md` / `v67_v74_memory_api_findings.md` / `v69_show1stperson_link.md` / `v72_global_b333c4_map.md` / `v075a_findings.md` / `v075b_findings.md` / `v76_data_relationship_map.md` の 12 本（2026-10-24 22:31〜23:54 生成、計約 208 KB）を全文レビューし本節へ統合した。各ノートの自己申告検証は下表のとおり。
 ```
 
 - 機械検査: 先頭トークン `tmp/re/v60_esm_only_keys.md` が実在 ✓（残り 11 個は接頭辞なし＝抽出対象外だが、§70.11 と同一の表記慣行。全 12 名は §3 で実在確認済み）。
@@ -158,8 +158,8 @@ after 案 B（6 個を完全列挙・最長だが完全明示）:
 | 7 | `v67_v74_memory_api_findings.md` | 2026/10/24 23:54:09 | 11,632 B |
 | 8 | `v69_show1stperson_link.md` | 2026/10/24 21:29:58 | 17,807 B |
 | 9 | `v72_global_b333c4_map.md` | 2026/10/24 21:49:52 | 17,193 B |
-| 10 | `v75a_findings.md` | 2026/10/24 23:34:53 | 17,210 B |
-| 11 | `v75b_findings.md` | 2026/10/24 23:10:58 | 14,944 B |
+| 10 | `v075a_findings.md` | 2026/10/24 23:34:53 | 17,210 B |
+| 11 | `v075b_findings.md` | 2026/10/24 23:10:58 | 14,944 B |
 | 12 | `v76_data_relationship_map.md` | 2026/10/25 1:25:21 | 23,989 B |
 
 - 範囲 `v60_*.md`〜`v76_*.md` の glob 実測は **14 件**。上記 12 件に加えて **`v70_force_create.md`（2,439 B）と `v73_func_list_diff.md`（3,453 B）が範囲内に実在するが「12 本」には含まれない**（§70.11 の列挙・§70.1 の表にも v70/v73 の行なし）。

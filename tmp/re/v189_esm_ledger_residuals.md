@@ -238,9 +238,9 @@ v189_c_locations.py で行番号・値を実照合（**22/23 が当該行に値�
 | 15 | tmp/re/TODO_re49.md:261 | 65,628 | OK | **訂正必須**（踏襲） |
 | 16 | tmp/re/s57_script_vm.md:273 | 65,628 | OK | 注記追加 |
 | 17 | tmp/re/s59_section.md:33 | 65,628 | OK | 注記追加 |
-| 18 | tmp/re/v75b_findings.md:16 | 65,628 | OK | 注記追加 |
-| 19 | tmp/re/v75b_findings.md:23 | **`total_insns=65628`（カンマ無し表記）** | OK（表記差のみ） | 注記追加 |
-| 20 | tmp/re/v75b_findings.md:62 | 65,628 | OK | 注記追加 |
+| 18 | tmp/re/v075b_findings.md:16 | 65,628 | OK | 注記追加 |
+| 19 | tmp/re/v075b_findings.md:23 | **`total_insns=65628`（カンマ無し表記）** | OK（表記差のみ） | 注記追加 |
+| 20 | tmp/re/v075b_findings.md:62 | 65,628 | OK | 注記追加 |
 | 21 | tmp/re/s59_svm_r7_bytecode.txt:2 | total_insns=65628 | OK | 訂正不要・注記のみ |
 | 22 | docs/RE_EXE_REPORT.md:10932 | 0x001D Freq 2321（excl） | OK | **incl GT 更新 2 行（N1）** |
 | 23 | docs/RE_EXE_REPORT.md:10933 | 0x0011 Freq 2023（excl） | OK | **incl GT 更新 2 行（N1）** |

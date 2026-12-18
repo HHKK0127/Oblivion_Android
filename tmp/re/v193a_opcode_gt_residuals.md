@@ -1,4 +1,4 @@
-# v193_opcode_gt_residuals.md — opcode/GT slot 残点 第4束（V181）
+# v193a_opcode_gt_residuals.md — opcode/GT slot 残点 第4束（V181）
 
 - 作成日: 2026-10-29 / 担当: TODO serial 181 (V181) — **親セッションによる直接解析**（サブエージェントのサーバ再起動による中断を受け、inline 継続。前回子のスケルトン＋selftest を踏襲）
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam / 7,898,624 B / ImageBase 0x400000）

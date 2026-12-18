@@ -1,7 +1,7 @@
 # v746 — `+0x5c` の供給元・描画順への depth 寄与・第 1 fidiv の生存・text_wrap 呼び出し元
 
 - 対象: `0x57E7C0`（`+0x5c` 供給）、`0x592390`（render の `+0x5c`）、第 1 `fidiv`、`text_wrap` 使用箇所。
-- 手段: `objdump_text.txt` 実読（zword 校正は別稿 `tmp/re/v746_zword_calib.md`。callers は `partial` のため本稿は objdump 正）。
+- 手段: `objdump_text.txt` 実読（zword 校正は別稿 `tmp/re/v746c_zword_calib.md`。callers は `partial` のため本稿は objdump 正）。
 - 判定語 `[確定(命令)]` / `[部分確定]` / `[未確定]` / `[確定(命令)(negative)]`。
 
 ---

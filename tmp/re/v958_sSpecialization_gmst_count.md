@@ -1,4 +1,4 @@
-# v280_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v93-bundle 2026-11-05）
+# v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v93-bundle 2026-11-05）
 
 - 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼1 [優先度 a]（出典 v81 §7-3）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / 7,898,624 B

@@ -69,7 +69,7 @@ port 出典: `game/merchant_factory.cpp`、`assets/esm_reader.cpp/.h`、`game/co
 
 ## 3. object LOD（.lod / .cmp / 描画合成）
 
-RE 出典: `tmp/re/v255_object_lod_structure.md`（構造・§8 API 仕様案）＋ `tmp/re/v258_object_lod_residuals.md`（.cmp 実体・GroupWidth・fade）＋ `tmp/re/v260_lod_matrix_consumer.md`（合成消費者）＋（XOR 圧縮規則のみ）`tmp/re/v266_object_lod_residuals2.md` 件2。
+RE 出典: `tmp/re/v255a_object_lod_structure.md`（構造・§8 API 仕様案）＋ `tmp/re/v258a_object_lod_residuals.md`（.cmp 実体・GroupWidth・fade）＋ `tmp/re/v260_lod_matrix_consumer.md`（合成消費者）＋（XOR 圧縮規則のみ）`tmp/re/v266_object_lod_residuals2.md` 件2。
 port 出典: `world/distant_lod/object_lod_rules.h`、`world/distant_lod/original_object_lod_provider.h/.cpp`、`engine/renderer.cpp`、`tests/object_lod_tests.cpp`、`assets/bsa_reader.h/.cpp`。
 **注記（現況訂正）**: 本依頼の前提文は「port=land LOD のみ・OriginalLodProvider の failedBlocks_/パス解決のみ流用可」だが、**現行コードでは Phase 68 として object LOD パイプライン（パーサ→provider→描画フック）が実装済み**（renderer.cpp L6149/L6186/L7094）。下表は現行コード基準。
 

@@ -82,6 +82,6 @@
 
 ## 来歴
 
-- 前便: zword 校正（`tmp/re/v746_zword_calib.md`）。
+- 前便: zword 校正（`tmp/re/v746c_zword_calib.md`）。
 - 本便: xOBSE clone（`~/xobse`）、`GameTiles.{h,cpp}` / `NiObjects.h` / `NiNodes.h` の読取り。trait 名・`+0x54/58/5c`・`Tile::unk24` を裏取り、`+0x1A` を訂正。
 - **xOBSE は「名前」と「フィールドオフセット」の供給に有効。`AttachChild` の名前は供給せず。`+0x1A` は自前の誤りを訂正（= bIsNum）。**

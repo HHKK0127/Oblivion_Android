@@ -5,7 +5,7 @@
 - 種別: **設計のみ（読むだけ。`app/` は未編集・非ビルド、L1）**。パッチは本書に置く。commit はメインが代行。
 - 目的: Part B の D10（9-slice の UV を「テクスチャ全体 `0..1`」から「crop 副矩形の正規化」へ）。E11（E11a/E11b）を通す。
 - 正典: `/mnt/d/re/objdump_text.txt` ＋ `/mnt/d/re/addr_index.tsv`（`0xVA<TAB>行`。以下「行」はすべて objdump_text.txt の行）。
-- 関連裁定: `tmp/re/v723_9slice_consumer.md`（port 要件 2 / 覆し）・`tmp/re/v755_9slice_uv.md`（crop 副矩形 UV の命令確定）・`tmp/re/v745_partB_scope.md`（E11、`:296-305`）。
+- 関連裁定: `tmp/re/v723_9slice_consumer.md`（port 要件 2 / 覆し）・`tmp/re/v755_9slice_uv.md`（crop 副矩形 UV の命令確定）・`tmp/re/v745b_partb_scope.md`（E11、`:296-305`）。
 - 判定語: `[確定(アドレス)]` / `[部分確定]` / `[推測]`。アドレスは 6 桁小文字表記。
 - **D10 は独立し、Part B の先頭に置いて単独検証する**（他の D1〜D9 と依存しない。`ui_draw_helper.cpp` のみを触る）。
 
@@ -338,7 +338,7 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
 
 ## 来歴
 
-- 目的: Part B D10（`v745_partB_scope.md:296-305` の E11）の設計固定。基準 commit `806ef22eacd6a7e273ebe27750a1359ead7a4fac`。
+- 目的: Part B D10（`v745b_partb_scope.md:296-305` の E11）の設計固定。基準 commit `806ef22eacd6a7e273ebe27750a1359ead7a4fac`。
 - 手順: `drawGenericBackground`（`ui_draw_helper.cpp:437-500`）実読 → `kGenericBorder`/`0..1` を行番号で固定（事実1）。`generic_background.xml` 実読で crop 表（事実3）。objdump `0x58f191`〜`0x58f1d6` を実読して UV 式を再確認（事実2）。`0x58f092`/`0x58f0bb` の filewidth 計算と `0x581882` の `[esi+0x40]=1.0f` を確認。port asset 9 枚の PNG 寸法を実測（事実4）。
 - 主要アドレス: `0x58f1ac`（u0）`0x58f1c6`（du）`0x58f1be`（v0）`0x58f1d2`（dv）`0x58f092`/`0x58f0bb`（filewidth）`0x58eff6`/`0x58f006`（filewidth=width の分岐）`0x58ee9b`/`0x58eeab`/`0x58ee79`/`0x58ee8b`（cropx/cropy/width/height 取得）`0x581880`/`0x581882`（`[esi+0x40]=1.0f`）。
 - 結び: **修正は 4 辺の長さ軸のみ**（`1.0f` → `w/filewidth`、`h/fileheight`）。隅・center は不変。`filewidth`/`fileheight` は描画時取得＋キャッシュ（`ui_draw_helper.cpp` 内、シグネチャ不変）。**未適用（L2 待ち）。commit しない。**

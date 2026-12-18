@@ -224,7 +224,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v745 | `v745_partB_scope.md` | port 現行: `text_wrap.{h,cpp}`（空白のみ候補・排他閾値・`~` 無し・行数上限無し・タブ除去）／`MenuTextComponent::render` は **1 行描画で wrap 未実装**（`menu_text_component.h:47`）。canon B 節との差分 D1〜D8（候補に `~` 追加 / `~`→`"-\n"`・候補なし→`-`＋改行 / wraplines(+0x14) 停止＋trim / タブ 75px / 複数行描画 / `wraplines`+`ishtml` 配線 / 幅正規化）。D3（排他閾値）は現行一致。除外=#234⑤（chargen/options/message_box/dialogue）。 |
+| v745 | `v745b_partb_scope.md` | port 現行: `text_wrap.{h,cpp}`（空白のみ候補・排他閾値・`~` 無し・行数上限無し・タブ除去）／`MenuTextComponent::render` は **1 行描画で wrap 未実装**（`menu_text_component.h:47`）。canon B 節との差分 D1〜D8（候補に `~` 追加 / `~`→`"-\n"`・候補なし→`-`＋改行 / wraplines(+0x14) 停止＋trim / タブ 75px / 複数行描画 / `wraplines`+`ishtml` 配線 / 幅正規化）。D3（排他閾値）は現行一致。除外=#234⑤（chargen/options/message_box/dialogue）。 |
 
 - **Part B 書換は L2 待ち。本便は棚卸しのみ（`app/` 未編集・非ビルド）。**
 
@@ -232,9 +232,9 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v746 | `v746_depth_order.md` | `+0x5c` の供給元 = **対象自身の前回 `+0x5c` − `aspect2/H×[esp+0x14]`**（自己参照派生、`0x57E834`/`0x57E8ED`/`0x57E95B`）。**depth(`+0x58`) は描画順に寄与しない（別軸視差、Δ=−0.008×depth は微小）** `[部分確定]`。第 1 `fidiv`(÷W, `0x57E853`) は `[esp+0x30]`/`[esp+0x20]` 上書きで **dead** `[確定(命令)(negative)]`。`text_wrap` 呼び出し元 = **`subtitle_system.cpp:60` / `ui_message_box.cpp:172`**（+ `ui_book_reader` の同名別関数）。 |
-| v746 zword 校正 | `v746_zword_calib.md` | `Oblivion.exe` を `~/zword/samples/` へコピー（md5 一致、binary_id `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`）。**C1(`0x588BAC`)/C2(`0x5926E5`) はバイト完全一致**（C2 は旧 capstone が落とした `0x5926EF push ecx` も含む）。**C3(`0x576A30`) の関数境界は不一致**（`partial`、extent=next_indexed_start）。`callers` も `partial`。→ **命令読みは zword 採用可、関数境界・caller 集合は objdump 正**。 |
-| v745 追補 | `v745_partB_scope.md` | Part B **パッチ計画**（D1/D2/D4/D5/D6/D7/D8 の差分案・対象ファイル・前後断片・D6 両案比較）。**未適用（L2 待ち）**。 |
+| v746 | `v746a_depth_order.md` | `+0x5c` の供給元 = **対象自身の前回 `+0x5c` − `aspect2/H×[esp+0x14]`**（自己参照派生、`0x57E834`/`0x57E8ED`/`0x57E95B`）。**depth(`+0x58`) は描画順に寄与しない（別軸視差、Δ=−0.008×depth は微小）** `[部分確定]`。第 1 `fidiv`(÷W, `0x57E853`) は `[esp+0x30]`/`[esp+0x20]` 上書きで **dead** `[確定(命令)(negative)]`。`text_wrap` 呼び出し元 = **`subtitle_system.cpp:60` / `ui_message_box.cpp:172`**（+ `ui_book_reader` の同名別関数）。 |
+| v746 zword 校正 | `v746c_zword_calib.md` | `Oblivion.exe` を `~/zword/samples/` へコピー（md5 一致、binary_id `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`）。**C1(`0x588BAC`)/C2(`0x5926E5`) はバイト完全一致**（C2 は旧 capstone が落とした `0x5926EF push ecx` も含む）。**C3(`0x576A30`) の関数境界は不一致**（`partial`、extent=next_indexed_start）。`callers` も `partial`。→ **命令読みは zword 採用可、関数境界・caller 集合は objdump 正**。 |
+| v745 追補 | `v745b_partb_scope.md` | Part B **パッチ計画**（D1/D2/D4/D5/D6/D7/D8 の差分案・対象ファイル・前後断片・D6 両案比較）。**未適用（L2 待ち）**。 |
 
 - canon C 節に「depth は描画順に寄与しない」を追記。v679-3 追補（実効幅=wrapwidth）も canon に残置（v736/v737 と整合）。
 
@@ -242,8 +242,8 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v746 xOBSE | `v746_xobse_ref.md` | xOBSE（`~/xobse`、1.2.0416）を参照。**trait 名は自前 `trait_names.tsv` と全一致**（locus/depth/wrapwidth/wraplimit/wraplines/pagenum/ishtml/width/height/pagecount/justify/font…）。`NiObjects.h` **`m_localTranslate // 054`** が v738/v744 の `+0x54/58/5c`=x/y/z を裏取り。`Tile::unk24 // NiNode *` が v738 を裏取り。**訂正: `Value::+0x1A` = `bIsNum`（0=string/1=number）**（v743 の「modified」は誤り、`0x58CA06`=1/`0x58CA88`=0 と整合）。`AttachChild` の名前は xOBSE に無し（裏取り不能）。 |
-| v745 追補 | `v745_partB_scope.md` | Part B **適合テスト期待値表**（E1〜E8）＋ `menu_xml_tests.cpp` 追加テストの**パッチ**（未適用）。 |
+| v746 xOBSE | `v746b_xobse_ref.md` | xOBSE（`~/xobse`、1.2.0416）を参照。**trait 名は自前 `trait_names.tsv` と全一致**（locus/depth/wrapwidth/wraplimit/wraplines/pagenum/ishtml/width/height/pagecount/justify/font…）。`NiObjects.h` **`m_localTranslate // 054`** が v738/v744 の `+0x54/58/5c`=x/y/z を裏取り。`Tile::unk24 // NiNode *` が v738 を裏取り。**訂正: `Value::+0x1A` = `bIsNum`（0=string/1=number）**（v743 の「modified」は誤り、`0x58CA06`=1/`0x58CA88`=0 と整合）。`AttachChild` の名前は xOBSE に無し（裏取り不能）。 |
+| v745 追補 | `v745b_partb_scope.md` | Part B **適合テスト期待値表**（E1〜E8）＋ `menu_xml_tests.cpp` 追加テストの**パッチ**（未適用）。 |
 | 検算スクリプト | `D:\re\verify_slot.py`（repo 外） | E 相対 slot 検算。`--func/--at/--slot/--raw`。検算: `0x5926e5`=E−132 / `0x592417`=E−140 / `0x5926f6`=E−144 の 3 例 OK、誤値 `--slot -140` は FAIL（反証可能）。**`call` の net は `+retN`**（callee の `ret N` が引数を後始末）。 |
 
 - canon `0x588B80` 注記を「`bIsNum(!=0) または値!=0`」に訂正（`+0x1A`=bIsNum）。以後 slot を主張する裁定は `verify_slot.py` の出力を添える。
@@ -292,7 +292,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v745 追補 | `v745_partB_scope.md`（`:312-`） | Part B **パッチ適用可能化**（約 850 行）。D1/D2/D4/D5/D6/D7/D8 の**完全断片**（変更前後・`...` 不使用）、D8=`normalizeWrapWidth`＋`text_renderer.h` viewport getter、D7=builder(`menu_ui_builder.cpp`)/instantiator、**E1〜E10 期待値表**、`menu_xml_tests.cpp` 追加テスト断片、**適用順**、ロールバック 1 ブロック。**新規発見 D9（`TextMeasurer` 継ぎ目）**: `TextRenderer::getTextWidth` が非 `virtual` のため `FakeMetrics : TextRenderer` が静的束縛で効かず host がリンク不能 → D9 で解決（既存 D 番号不変）。`ui/text_wrap.cpp` を host `SOURCES` に追加。**E2 の `W=35` は誤り → `W=45`** に訂正。状態性: D6 に `parallax_depth_`（`+0x5c` 相当）と入力値（`+0x1b24`）/上下限（`+0x1b20`）をメンバ保持、`updateParallax` がフレーム更新・`render` は読むだけ（純関数で組まない）。 |
+| v745 追補 | `v745b_partb_scope.md`（`:312-`） | Part B **パッチ適用可能化**（約 850 行）。D1/D2/D4/D5/D6/D7/D8 の**完全断片**（変更前後・`...` 不使用）、D8=`normalizeWrapWidth`＋`text_renderer.h` viewport getter、D7=builder(`menu_ui_builder.cpp`)/instantiator、**E1〜E10 期待値表**、`menu_xml_tests.cpp` 追加テスト断片、**適用順**、ロールバック 1 ブロック。**新規発見 D9（`TextMeasurer` 継ぎ目）**: `TextRenderer::getTextWidth` が非 `virtual` のため `FakeMetrics : TextRenderer` が静的束縛で効かず host がリンク不能 → D9 で解決（既存 D 番号不変）。`ui/text_wrap.cpp` を host `SOURCES` に追加。**E2 の `W=35` は誤り → `W=45`** に訂正。状態性: D6 に `parallax_depth_`（`+0x5c` 相当）と入力値（`+0x1b24`）/上下限（`+0x1b20`）をメンバ保持、`updateParallax` がフレーム更新・`render` は読むだけ（純関数で組まない）。 |
 
 - E 対応: D1→E2 / D2→E1・E2・E3 / D3→変更なし（回帰のみ）/ D4→E6 / D5→E5 / D6→E1〜E5＋E7/E8（部分）/ D7→E6・E8 / D8→E7・E8。E9/E10 は「`~` を含まず空白で折れる入力での回帰」に限定。
 - 陰性対照: 現行 port は E2/E3/E6 を満たさない（パッチ後に pass）。`/tmp/opencode/wrapsim.py` で E1〜E6 一致。`wrapText("AB",45)=={"AB"}` / `wrapText("A~B",1000)=={"AB"}` を追加陰性対照として固定。
@@ -425,7 +425,7 @@
 
 | 番号 | ファイル | 内容 |
 |---|---|---|
-| v745 D10 | `v745_d10_9slice_uv.md` | Part B **D10** の設計（基準 commit `806ef22e`、`app/` 未編集）。修正対象 = **4 辺（top/bottom/left/right）の長さ軸 UV のみ**（現行 `uMax/vMax=1.0`。4 隅は既に crop、center は `0..1` が正しい）。UV を `crop 副矩形 / filewidth`（`u0=cropx/filewidth`, `du=width/filewidth`, `0x58f1ac`）へ。`filewidth`/`fileheight` は**原作実行時計算**（`texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`; `0x58f092/0x58f0bb`）。**特殊分岐**: `tile(0xFCF)==-1.0` または `zoom<0` で `filewidth=width` になり UV が結果的に `0..1`（prefab は未設定→既定は crop）。crop 表 = 44 グリッド・64 間隔・bevel 45・span bottom 52 / right 51 / 他 44。**D10 は独立・先頭**。E11a/E11b の反例つき。**更新（2026-12-09）**: §3' に **9 枚の実値表**（`depth`=Center `2`/他 `0`、`zoom`=Center `−1`/他 `100`、crop、span 44/bottom 52/right 51、bevel 45）。**`zoom=-1` = center 分岐（`0x58EFDF`/`0x58F006` で `filewidth:=width` → `0..1`）の条件そのもの**（XML 実値とコード分岐が一致）。**depth→y と z は per-image**（Center のみ `-0.016` canvas。v788）。**E11c（Center=`0..1`＋`-0.016`、辺と別期待値）** を追加。 |
+| v745 D10 | `v745a_d10_9slice_uv.md` | Part B **D10** の設計（基準 commit `806ef22e`、`app/` 未編集）。修正対象 = **4 辺（top/bottom/left/right）の長さ軸 UV のみ**（現行 `uMax/vMax=1.0`。4 隅は既に crop、center は `0..1` が正しい）。UV を `crop 副矩形 / filewidth`（`u0=cropx/filewidth`, `du=width/filewidth`, `0x58f1ac`）へ。`filewidth`/`fileheight` は**原作実行時計算**（`texW×(zoom/100)÷[esi+0x40]`、既定 `filewidth=texW`; `0x58f092/0x58f0bb`）。**特殊分岐**: `tile(0xFCF)==-1.0` または `zoom<0` で `filewidth=width` になり UV が結果的に `0..1`（prefab は未設定→既定は crop）。crop 表 = 44 グリッド・64 間隔・bevel 45・span bottom 52 / right 51 / 他 44。**D10 は独立・先頭**。E11a/E11b の反例つき。**更新（2026-12-09）**: §3' に **9 枚の実値表**（`depth`=Center `2`/他 `0`、`zoom`=Center `−1`/他 `100`、crop、span 44/bottom 52/right 51、bevel 45）。**`zoom=-1` = center 分岐（`0x58EFDF`/`0x58F006` で `filewidth:=width` → `0..1`）の条件そのもの**（XML 実値とコード分岐が一致）。**depth→y と z は per-image**（Center のみ `-0.016` canvas。v788）。**E11c（Center=`0..1`＋`-0.016`、辺と別期待値）** を追加。 |
 
 - port の `filewidth`/`fileheight` の実体 = 各**分割テクスチャ**の寸法（edge は 1024×64、隅は 64×64）。`[部分確定]`。
 - 受入: 保持設計 / crop 表 / 差分 / 反例 2 件（詳細はファイル）。
@@ -524,7 +524,7 @@
 - **趣旨（補完）**: v723 は crop=`0xFDA`/`0xFD9`・`filewidth`/`fileheight`=実行時計算と**正しく**記述しており、ラベル混同は無い。欠けていたのは**実行時計算の分母の id が trait `0xFE7`/`0xFE8`** という点。`0xFDA`/`0xFD9` を filewidth/fileheight とする読みは**誤り**（`[確定(命令)(negative)]`。repo 全体 grep で該当 0 件）。
 - **正**: crop 4 値 = `cropx`(`0xFDA`=`cropoffsetx`) / `cropy`(`0xFD9`=`cropoffsety`) / `width`(`0xFCB`) / `height`(`0xFCA`)。UV 分母 = `filewidth`(**`0xFE7`**) / `fileheight`(**`0xFE8`**)。`zoom`=`0xFD2`。エイリアスは v596（`cropx`=`cropoffsetx`=0xFDA・`cropy`=`cropoffsety`=0xFD9）。
 - **UV 分母 = `texW × (zoom/100) ÷ [esi+0x40]`**: `0xFDA`/`0xFD9` は分母に入らない。`[esi+0x40]`=TileImage ctor `0x581882`（既定 `1.0f`）＝**UV 分母のスケール**。既定で `filewidth=texW`、center の `zoom=-1` で `filewidth:=width`（`0x58EFDF`/`0x58F006`）→ center のみ `0..1`。
-- **D10 へ反映**: `zoom`/`[esi+0x40]` を named constant（`kGenericTextureZoom=100.0f` / `kGenericTileScale=1.0f`）で保持。`v745_d10_9slice_uv.md` §6・断片 (a)/(c)、`v745_partB_scope.md` E11、`v723_9slice_consumer.md` 訂正追記、`v755_9slice_uv.md` 未確認へ反映済。
+- **D10 へ反映**: `zoom`/`[esi+0x40]` を named constant（`kGenericTextureZoom=100.0f` / `kGenericTileScale=1.0f`）で保持。`v745a_d10_9slice_uv.md` §6・断片 (a)/(c)、`v745b_partb_scope.md` E11、`v723_9slice_consumer.md` 訂正追記、`v755_9slice_uv.md` 未確認へ反映済。
 - **構造差**: 原作 = prefab 9 `<image>`（engine に 9-slice ロジックなし。`FUN_0058E870`=1 呼び出し/1 区画、v775）/ port = engine が 9 区画 crop を合成。
 
 ## 追記（2026-12-09）— v776 / v769 / v770
@@ -774,4 +774,4 @@
 | v891 | `tmp/re/v891_af_book_tags_port.md` | AF（旧 v870）: 原作 IMG は `SRC`/`WIDTH`/`HEIGHT` を解釈、port は画像配置なし／閉じタグは除去のみ（`/` を保持して比較）／`<br>` は `strcmp`（大小区別）で port は `tolower`／末尾の保留改行は可視文字で 0 に戻る [確定(アドレス/命令)]。引用符内 `>` は [未確定] |
 | v871 | `tmp/re/v871_ad_hud_magic.md` | AD: HUD magic はクリック（cover id **11**）と詠唱キー（action 7 = 既定 C）で別ハンドラ／slot3 は id 9/10/11/12 の 4 分岐／0 件時は空メニュー [確定(命令)] |
 | v872 | `tmp/re/v872_ae_scroll.md` | AE: slot3 に渡るのはクリック tile の id（`0xFA8`）を ftol した整数、アローは id=-1 で専用ハンドラ無し／`GetFloat(0xFE1)` 0 件／キー・ホイールは `user5` pulse、累積は XML `<add>`／移動は行高×`user7` の y シフト [確定(命令/XML)] |
-| 注記 | — | v870 は 2 系統あった（commit 済み `v_spell_870.md` = HUD magic と、AF の book タグ調査）。後者を **v891 に改名**（台帳最終 v890 の次）。以降の AF 連番は v891 系を使う。 |
+| 注記 | — | v870 は 2 系統あった（commit 済み `x004_spell_870.md` = HUD magic と、AF の book タグ調査）。後者を **v891 に改名**（台帳最終 v890 の次）。以降の AF 連番は v891 系を使う。 |

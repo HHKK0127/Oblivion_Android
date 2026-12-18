@@ -1,7 +1,7 @@
 # v296_v283_v288_approval_materials.md — ai-todo #47 承認材料（v283〜v288 正典・台帳追記候補 before→after ドラフト）
 
 - 作成: 2026-11-05（L1 ドラフト専用サブエージェント・**本ファイルは適用しない**）
-- 入力: `tmp/re/v283_v62_residuals4.md` / `v284_v61_headless_relabel.md` / `v285_v72_b333c4_residuals.md` / `v286_v75_annotation_residuals.md` / `v287_v76_data_map_residuals.md` / `v288_misc_residuals.md`（+ 参考 `v290_copilot_bundle_v2_proposal.md` §訂正候補）
+- 入力: `tmp/re/v961_v62_residuals4.md` / `v284_v61_headless_relabel.md` / `v285_v72_b333c4_residuals.md` / `v286_v75_annotation_residuals.md` / `v287_v76_data_map_residuals.md` / `v288_misc_residuals.md`（+ 参考 `v290_copilot_bundle_v2_proposal.md` §訂正候補）
 - 台帳: ai-todo **#47**（TODO.md L26-27）。#51 照合済み・#48/#50 は移植側の別タスク
 
 ## 0. 実測基準（陳腐化リスク注記）
@@ -213,7 +213,7 @@
 |---|---|---|---|
 | H1 | 帯 `+0x200..+0x56C` の配列A/B/C 役割名（base/current/modifier 等）・idx8/9/10 リマップ理由。構造（float 72×3＋特殊3・getter/setter）は確定で §74 に載る | 構造[確定]/意味[推定] | v285 #3 |
 | H2 | `+0x7A4..` 係数表の用途「`+0x130` 配列との正規化」までの意味づけ・`0x7FA/7FB` 未初期化・`+0x7FC/800` float の用途 | [部分] | v285 #6 |
-| H3 | 132/39 = Supermemory 旧エントリ bUP3gq…（forget 済・手順喪失）/ 124/37 = 一次出典喪失。結論「両数値使用不可・v75a A=344/126 が正」は §74 (2) に記録可 | [部分] | v286 §1 |
+| H3 | 132/39 = Supermemory 旧エントリ bUP3gq…（forget 済・手順喪失）/ 124/37 = 一次出典喪失。結論「両数値使用不可・v075a A=344/126 が正」は §74 (2) に記録可 | [部分] | v286 §1 |
 | H4 | `fun_00530020` の arg1/arg2 正式意味名（Topic_Resolve 側フィールド名依存） | [部分] | v286 §6 |
 | H5 | C-7 `0xB3CAC0` の所属クラス・初期化元（identity 番兵までは支持） | [部分] | v287 §1 |
 | H6 | C-8 `FUN_007b4010` 埋め込みマップ所有オブジェクト（`param_4`）のクラス名 | [部分] | v287 §2 |
@@ -261,17 +261,17 @@
 ## 74. opencode v60v76-bundle 残件（v283〜v288 レポート・2026-11-04/05）
 
 依頼バンドル `tmp/re/handoff_20261105_v60v76_residuals_bundle.md`（依頼1〜6・P1>P2>P3>P4>P5>P6）の成果6本
-（`tmp/re/v283_v62_residuals4.md`〜`v288_misc_residuals.md`）による追記統合。全セッション harness selftest 4/4 PASS。
+（`tmp/re/v961_v62_residuals4.md`〜`v288_misc_residuals.md`）による追記統合。全セッション harness selftest 4/4 PASS。
 承認材料＝`tmp/re/v296_v283_v288_approval_materials.md`（#47 適用記録と連番bak対応）。
 
 ### (1) 依頼の到達点
 
 | 依頼 | 主題 | レポート | 判定 |
 |---|---|---|---|
-| 1 [P1] | v62 残件4点 | `v283_v62_residuals4.md` | **確定×4**（4/4） |
+| 1 [P1] | v62 残件4点 | `v961_v62_residuals4.md` | **確定×4**（4/4） |
 | 2 [P2] | v61 headless relabel 残件6点 | `v284_v61_headless_relabel.md` | 確定×5＋部分×1（§5 relabels 適用判断） |
 | 3 [P3] | v72 0xB333C4 マップ残件5点 | `v285_v72_b333c4_residuals.md` | 確定×3＋部分×2 |
-| 4 [P4] | v75a/v75b アノテーション・来歴7点 | `v286_v75_annotation_residuals.md` | 確定×5＋部分×2 |
+| 4 [P4] | v075a/v075b アノテーション・来歴7点 | `v286_v75_annotation_residuals.md` | 確定×5＋部分×2 |
 | 5 [P5] | v76 データ関係マップ残件6点 | `v287_v76_data_map_residuals.md` | 確定×4＋部分×2 |
 | 6 [P6] | 小物9点（v60/v63/v64/v69） | `v288_misc_residuals.md` | 確定×7＋部分×1＋統合×1（v283 へ） |
 

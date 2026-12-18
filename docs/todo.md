@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 7a945e9fbb1ae82d9a4e798c47cd5c74c9de98bf -->
+<!-- hash: 80d1d2df23671b1c06a1b2a23bf6ec616ac2923b -->
 
 ## todo
 
@@ -129,6 +129,14 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
 - [ ] `      #306` 実機 G0011K0602760BPN（実 GPU）で EGL 再生成 3 回と 0x501/GL エラー・描画回帰を確認する
+- [ ] `      #309` 166 / V166 配下・中優先（\`x002_data_relmap2.md\` §3-③ a/c の未突合組合せを消化）
+  - tmp/re/v179_csv_crosscheck.md:3
+- [ ] `      #310` 行の状態（[ ] のまま）として正確**。ただし **内容面では 21 件が既存成果物で解決/包含**されており（行が更新されていないだけで成果物は存在）、起票前に (a) 分のクローズ判定（親セッションが行 [x] 化）を行う価値がある。
+  - tmp/re/v180_letter_rows_audit.md:19
+- [ ] `      #311` / session-memory / plan / cache / 台帳 / 既存 \`tmp/re\` の編集 | **0 件**。\`v193a_opcode_gt_residuals.md\` は親セッションが書いた既存物のため**未変更** |
+  - tmp/re/v193b_opid29_supplement.md:444
+- [ ] `      #312` へ転記された二次引用のみ。 |
+  - tmp/re/v286_v75_annotation_residuals.md:15
 
 ## in_progress
 

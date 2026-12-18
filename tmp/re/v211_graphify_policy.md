@@ -138,7 +138,7 @@ rel4 は欠落要因を「graphify の 1 ファイルあたりノード/トー�
 ### 2-3 (C) の概要設計（案・実装はしない）
 
 - **キー**: 台帳 VA（正）⇄ graphify ノード ID。port 側 ID は `app_src_*` 系（`source_file`+`label` から決定的に算出）。ラベルの `()` 正規化（rel4 §5-1）を必須手順に。
-- **データソース候補**: ① `docs/RE_EXE_REPORT.md`「Android 移植への示唆」節（現行 INFERRED 426 本のソース）② `tmp/re/v_data_relmap.md` / `v76` 関係表 ③ `v155` 統合表（VA）＋移植シンボル対応 ④ 人手ペアリング（RE 判定済み）。
+- **データソース候補**: ① `docs/RE_EXE_REPORT.md`「Android 移植への示唆」節（現行 INFERRED 426 本のソース）② `tmp/re/x001_data_relmap.md` / `v76` 関係表 ③ `v155` 統合表（VA）＋移植シンボル対応 ④ 人手ペアリング（RE 判定済み）。
 - **レコード案**: `{fun_va, fun_name, port_symbol, port_source_file, relation (ported_from|mirrors|implements), provenance (doc_ref|manual|heuristic), confidence, checked_at}`。
 - **格納方式 3 案**:
   - C-1 `graph.json` 直接追記 — **非推奨**（再生成で消失・手書き破壊リスク）。
@@ -178,7 +178,7 @@ rel4 は欠落要因を「graphify の 1 ファイルあたりノード/トー�
 - [ ] **EXE⇔移植エッジが 0 のままであることを再確認し、跨ぎは C で対応することを明記**
 
 **C-3（実施する場合）**
-- [ ] データソース優先順位の裁定（① RE_EXE_REPORT「移植への示唆」→ ② v_data_relmap/v76 → ④ 人手）
+- [ ] データソース優先順位の裁定（① RE_EXE_REPORT「移植への示唆」→ ② x001_data_relmap/v76 → ④ 人手）
 - [ ] レコードスキーマ確定（`provenance`・`confidence` で INFERRED 0.95 と curated を区別）
 - [ ] port ノード ID の決定的算出規則を確認（`source_file`+`label`、ラベル `()` 正規化込み）
 - [ ] dangling 検査（移植側改名）を定期チェックに追加

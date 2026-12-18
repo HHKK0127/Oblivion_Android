@@ -2,7 +2,7 @@
 
 - 日付: 2026-11-14 / タスク: ai-todo **#130**【RE レーン依頼】原本の RaceSexMenu Cancel/Back 挙動と main menu Exit の正しい遷移の特定
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 / ImageBase 0x400000）
-- 出典: #130 本体（`ui_character_creation.cpp` L98-101 の Cancel＝close のみ／タイトル Exit＝Launcher 移行でプロセス存続）＋先行裁定 `v352_race_sex_name_flow.md`（#123）／`v353_chargen_page_ruling.md`（#124）／`b07_vtable_index.md`
+- 出典: #130 本体（`ui_character_creation.cpp` L98-101 の Cancel＝close のみ／タイトル Exit＝Launcher 移行でプロセス存続）＋先行裁定 `v352b_race_sex_name_flow.md`（#123）／`v353a_chargen_page_ruling.md`（#124）／`b07_vtable_index.md`
 - 手法: capstone 5.0.7（v307_common）／RTTI（COL→pTD=+0xC）／PE インポート実パース／**整列 cover-check**（byte-scan の汚い ctx は aligned linear decode で検証）
 - 中間証跡: `%TEMP%\opencode\v363_1..v363_20.py/.out`（**全 EXIT=0**。v363_17 はループ変数バグを自己発見・修正後に再実行）
 - 制約: git/docs/GT/台帳・session-memory・既存 `tmp/re/*.md` は無編集（本ファイル新規1件のみ）、**ESM 未アクセス・bsa 未展開**、EXE 読み取り専用、L1

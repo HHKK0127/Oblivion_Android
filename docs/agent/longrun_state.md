@@ -66,7 +66,7 @@
 | item6 (v714) | `tmp/re/v754_derived_recalc.md` | 走行中 |
 | K (#入力名) | `tmp/re/v749_input_names.md` | **完了** commit `9f8aaf0e` |
 | M (task-id) | `docs/task_id_map.md` | **完了** commit `5b8ddedd` |
-| L (Part B) | `tmp/re/v745_partB_scope.md` | **完了** commit `22b3b0dc` |
+| L (Part B) | `tmp/re/v745b_partb_scope.md` | **完了** commit `22b3b0dc` |
 | O (#225) | `tmp/re/v751_pressed_order.md` | **完了** commit `55bdc583` |
 
 ## キュー（上から順・走行レーンが空いたら起動）
@@ -87,7 +87,7 @@
 | v775 | crop 消費側 | `tmp/re/v775_crop_consumer.md` | 完了 `72f64724` |
 | v776 | `#BSSTREAMHEADER#` 見直し | `tmp/re/v776_bsstreamheader.md` | 完了 `296eb580` |
 | v777 | A4 XML traits 文書 | `tmp/re/v777_xml_traits.md` | 完了 `43da4476` |
-| canon | trait id 訂正（crop 4 値 vs filewidth/fileheight）＋D10 zoom/[esi+0x40] 保持 | `tmp/re/v723_9slice_consumer.md`/`v745_d10_9slice_uv.md`/`v745_partB_scope.md`/`v755_9slice_uv.md` | 完了 `aa73e244` |
+| canon | trait id 訂正（crop 4 値 vs filewidth/fileheight）＋D10 zoom/[esi+0x40] 保持 | `tmp/re/v723_9slice_consumer.md`/`v745a_d10_9slice_uv.md`/`v745b_partb_scope.md`/`v755_9slice_uv.md` | 完了 `aa73e244` |
 | v778 | 文書⇔コード乖離の一覧（wraplimit/depth/pagecount/HAIR bit3） | `tmp/re/v778_doc_code_divergence.md` | 完了 |
 | v779 | bhk 残差の振り分け（対象外/要検体/実装要） | `tmp/re/v779_bhk_residuals.md` | 完了 `b3d0fda1` |
 | v780 | GMST キャッシュ表（global→editorID→値） | `tmp/re/v780_gmst_cache.md` | 完了 |

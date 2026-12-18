@@ -9,7 +9,7 @@
   4. `base+0x58` bit7/22/31 の正式フラグ名（+0x58 の formID/flags デュアリティ確定）
   5. MagicItem 派生クラス（SpellItem 等）の slot[6] override 本体と +0x5C 埋め込みコントローラの class 名
 - 契約: `tmp/re/SUBAGENT_CONTRACT.md`（読取のみ・成果物は本ファイルのみ・docs/・TODO・台帳・git・Supermemory・sync は編集禁止）
-- 出発点: `tmp/re/v193_opcode_gt_residuals.md` §4（残留9件のうち本スコープ5件）／元表 `v178_runtime_residuals3.md` §2.5/§3・`v177_gt_slot_residuals2.md` §5/§7
+- 出発点: `tmp/re/v193a_opcode_gt_residuals.md` §4（残留9件のうち本スコープ5件）／元表 `v178_runtime_residuals3.md` §2.5/§3・`v177_gt_slot_residuals2.md` §5/§7
 
 ## 1. 手法 / 入力
 

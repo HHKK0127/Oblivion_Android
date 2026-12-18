@@ -2,7 +2,7 @@
 
 - 作成日: 2026-10-29 / 担当: TODO 棚卸しサブエージェント（TODO serial 167 / V167・低の分析専任）
 - 編集範囲: **本新規 1 ファイルのみ**。docs/ / GT_CHEATSHEET.md / TODO_re49.md / 台帳 / plan / session-memory / 既存 tmp/re 成果物は一切変更していない（読取のみ）。git 不使用。ESM 再スキャンなし。Ghidra 呼出なし。
-- 入力（読取専用）: `tmp/re/TODO_re49.md`（581 行 / 155,612 B 全文読解） / `tmp/re/v_data_relmap2.md`（§3-①・§4-4・§5） / `docs/RE_ANALYSIS_ROADMAP.md`（272 行 / 38,799 B） / `tmp/re/` の v・b・s 系成果物（判定根拠の必要箇所のみ）。
+- 入力（読取専用）: `tmp/re/TODO_re49.md`（581 行 / 155,612 B 全文読解） / `tmp/re/x002_data_relmap2.md`（§3-①・§4-4・§5） / `docs/RE_ANALYSIS_ROADMAP.md`（272 行 / 38,799 B） / `tmp/re/` の v・b・s 系成果物（判定根拠の必要箇所のみ）。
 - 方法: `- [ ]` 箇条書きを正規表現で全数抽出（`%TEMP%\opencode\v180_extract.py` → 箇条書き合計 83 件のうち未チェック **55 件**（L33–L162）を確定）→ 各行の出典と既存成果物を突合し (a)/(b)/(c) 判定。
 
 ---
@@ -16,7 +16,7 @@
 | **(c) 未着手のまま残る** | **25** | 現 V 系で未着手の分析対象（s 系土台があるものは「土台:」を根拠に明記） |
 | 合計 | **55** | 抽出件数と完全一致（L33–L162） |
 
-- `v_data_relmap2.md` §3-① の前提「55 件は一度も触れられていない」は **TODO 行の状態（[ ] のまま）として正確**。ただし **内容面では 21 件が既存成果物で解決/包含**されており（行が更新されていないだけで成果物は存在）、起票前に (a) 分のクローズ判定（親セッションが行 [x] 化）を行う価値がある。
+- `x002_data_relmap2.md` §3-① の前提「55 件は一度も触れられていない」は **TODO 行の状態（[ ] のまま）として正確**。ただし **内容面では 21 件が既存成果物で解決/包含**されており（行が更新されていないだけで成果物は存在）、起票前に (a) 分のクローズ判定（親セッションが行 [x] 化）を行う価値がある。
 - 真に未着手なのは **25 件**。これを **8 束**に圧縮して起票案を作る（§3）。推定工数合計 **9.5–13 人日**。
 - 特筆: `s81_stream_audio_crt_io.md`（2026-10-18）が **O2/O3/O5/O6 を直接消化**しており、O 節は「全未着手」ではなく 4/6 行が (a)。これは relmap2 の「O 群は解析本体」記載の修正素材となる（§6）。
 
@@ -155,9 +155,9 @@
 | 束 | 暫定名（成果物名案） | 対象 (c) 行 | (a) 行からの残点持ち越し | 優先度 | 推定工数 | 出典/土台 |
 |---|---|---|---|---|---|---|
 | **束A** | **ESM 統合ドキュメント化束** `v181_esm_integration.md` | Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8（8 件） | — | **中**（relmap §4-4「高効率」） | 1.5–2 人日（0.5×8 + 統合） | copilot_archive 群 + v32/v35/v164/v176 + s69_wrld/s73/s72。**Q7/Q8 のみ ESM/DLC 解禁（G-D）前提**。新規走査なし・ESM 再スキャン禁止遵守 |
-| **束B** | **アセット形式統合束** `v182_asset_integration.md` | Q9, Q10, Q11, Q12（4 件） | — | 中 | 1–1.5 人日 | s76_bsa/nif/dds + copilot nif spec + s77_ft/s69_wrld_xtel。統合先 `docs/RE_ASSET_REPORT.md`（未開設） |
+| **束B** | **アセット形式統合束** `v182a_asset_integration.md` | Q9, Q10, Q11, Q12（4 件） | — | 中 | 1–1.5 人日 | s76_bsa/nif/dds + copilot nif spec + s77_ft/s69_wrld_xtel。統合先 `docs/RE_ASSET_REPORT.md`（未開設） |
 | **束C** | **レンダラ/ストリーミング残件束** `v183_renderer_stream_residuals.md` | O1（1 件） | **O2 残 3**: NiNode ツリー NIF 組立経路・メモリプール拡張・LOD blend 経路詳細 | **高**（移植 renderer/streaming の根拠・relmap 優先順 5） | 1.5 人日 | s61_render/stream + v129/v159/v173（シェーダハンドルテーブル・DeviceWrapper 等で短縮）+ s81 Task A |
-| **束D** | **音響・入力・CRT・I/O 少数残件束** `v184_engine_small_residuals.md` | F2, O4（2 件） | **O3 残 1**: GetState 戻り値 / **O5 残 2**: hypot・exp/tan/atan [PARTIAL] / **O6 残 3**: zlib inflate VA・CRT ラッパ・mod BSA 探索 | 低（relmap 優先順 11「実装時に随時」） | 1.5 人日 | s60_audio/input/crt/io §6・§8 + s81 Task B/C/D + s56_audio |
+| **束D** | **音響・入力・CRT・I/O 少数残件束** `v184a_engine_small_residuals.md` | F2, O4（2 件） | **O3 残 1**: GetState 戻り値 / **O5 残 2**: hypot・exp/tan/atan [PARTIAL] / **O6 残 3**: zlib inflate VA・CRT ラッパ・mod BSA 探索 | 低（relmap 優先順 11「実装時に随時」） | 1.5 人日 | s60_audio/input/crt/io §6・§8 + s81 Task B/C/D + s56_audio |
 | **束E** | **§56 ゲームプレイ残件束** `v185_gameplay_residuals56.md` | F3, F4, F5（3 件 = 20 項目） | —（F5 内「同一再オープン実機確認」1 項は (b) G8/H7 へ分離済み） | 中（Phase 1 §56 残件） | 1.5–2 人日 | s56_sleep/container/menu + s58 系 |
 | **束F** | **Havok RayCast/Pathing 継続束** `v186_havok_ray_pathing.md` | N4, N7（2 件） | — | 中 | 1–1.5 人日 | s63_h2/s65_havok_char/s61_havok（RayCast・前提矛盾 0x8A2650 を裁定）+ s72_navm（steering/障害物回避・Phase 3-3 連携） |
 | **束G** | **アニメーション残件束** `v187_anim_residuals.md` | R2（1 件） | — | 中（Phase 4A-3 KF/KFM・KPI「BSA/NIF/KF 形式」） | 1 人日 | s75_anim 残件 C1-C4（Activate 全読・update ループ・ブレンド重み・sneak/swim dispatch）+ s75_anim_7_blend 群 |
@@ -197,7 +197,7 @@
 
 | # | 対象 | 判断内容 | 判断者 |
 |---|---|---|---|
-| 1 | **N2 の矛盾裁定** | `s68_n2_context.md`「HavokContext は vtable を持たない」（静的証拠: 書込 0/仮想呼出 0/92 メソッド直接呼出）と、`v_data_relmap2.md` §5 G-B・handover の「B13 実機 .data ダンプ待ち」が**矛盾**。B13 を実行して裏取りするか、静的結論で N2 をクローズするか（B13 は手順書 `s50_b13_plan.md` 済み・ユーザー操作のみ） | ユーザー + 親セッション |
+| 1 | **N2 の矛盾裁定** | `s68_n2_context.md`「HavokContext は vtable を持たない」（静的証拠: 書込 0/仮想呼出 0/92 メソッド直接呼出）と、`x002_data_relmap2.md` §5 G-B・handover の「B13 実機 .data ダンプ待ち」が**矛盾**。B13 を実行して裏取りするか、静的結論で N2 をクローズするか（B13 は手順書 `s50_b13_plan.md` 済み・ユーザー操作のみ） | ユーザー + 親セッション |
 | 2 | **R3/KPI 再定義** | 残 48 シェーダ変種は**原作 EXE にも未実装**（`s75_shader.md`: OG でも SHADER ERROR）。ロードマップ KPI「176/224 → 224/224」を再定義するか、移植フォールバック（親へ近い変種へ）方針を決めるか | ユーザー |
 | 3 | **G7/H6 の docs 反映** | 事実面は確定済み（0x4FDE30=引数コンパイラ・表 0xB0AF48 532×0x28・HighProcess 0xA71814・AlchemyMenu=0x410・条件関数帯 169 件・§18.6）。docs/GT への反映を **V168 系の要承認バッチへ追加**するか | 親セッション（承認制） |
 | 4 | **移植差分・L2 実装群（(b) 6 件）** | F7（難易度式適用）・F8（stackingtype 0 扱い）・G6（combat_manager 固定値の根拠確認と扱い）・I7（KD 到達性/RNG/難易度式）・J6（同差分一括）・P4（pathing 新設）＋ P3 の FOV 定数仕様（ハードコード vs パラメータ化）＋ P2 の呪文/武器スコア統合判断 — **いずれも L2 有効化とユーザーの適用方針待ち**（relmap 優先順 12） | ユーザー |
@@ -209,7 +209,7 @@
 
 ## 6. 既存前提への修正提案（読取のみ・編集していない）
 
-1. **`v_data_relmap2.md` §3-①「55 件は一度も触れられていない」の精緻化**: 行状態（[ ] のまま）としては正確だが、**内容面では 21 件（38%）が既存成果物で解決/包含**済み。特に `s81_stream_audio_crt_io.md`（2026-10-18）が **O2/O3/O5/O6 の 4 行を直接消化**しており、「O 群は解析本体（未着手）」（§4-4 の束骨子）は O1/O4 のみが対象。次版 relmap で §3-① の中身の分布を「(a) 21 / (b) 9 / (c) 25」へ更新する提案。
+1. **`x002_data_relmap2.md` §3-①「55 件は一度も触れられていない」の精緻化**: 行状態（[ ] のまま）としては正確だが、**内容面では 21 件（38%）が既存成果物で解決/包含**済み。特に `s81_stream_audio_crt_io.md`（2026-10-18）が **O2/O3/O5/O6 の 4 行を直接消化**しており、「O 群は解析本体（未着手）」（§4-4 の束骨子）は O1/O4 のみが対象。次版 relmap で §3-① の中身の分布を「(a) 21 / (b) 9 / (c) 25」へ更新する提案。
 2. **N2 のゲート記載**: relmap §5 G-B の「HavokContext 実 vtable（N2 = B13 実機ダンプ）」は `s68_n2_context.md` の静的結論と矛盾。§5-1 の裁定結果に応じて G-B から N2 を外す（または「B13 は裏取りのみ」と注記）提案。
 3. **ロードマップ 1-2 の残件リスト**: 「残: Alchemy/Enchanting crafting、SEFF VM、MGEF+0x68 ESM 書込元」のうち **MGEF+0x68 は W3-4 で確定済み**（TODO G2 行 2026-10-21 記録）→ 次回 KPI 更新で削除する提案。
 4. **Q4 の位置づけ**: 「opcode 名の意味付けのみ未了」（TODO L131）は V77–V84/`docs/SCRIPT_OPCODE_TABLE.md`/§67 で**表側は大半確定**済み。残は scda 141 opcode の docs 統合と 29 opid 未登録（v179 R系）のみ → 束A 内で最小工数化。

@@ -1,7 +1,7 @@
 # v167_v144_apply_log.md — V144【要承認】訂正束14件 + V136 (4c) の適用ログ
 
 - 適用日: 2026-10-28 / 担当: 訂正適用担当サブエージェント（承認済み: TODO serial 144 / V144、ユーザー承認 2026-10-28 得済）。
-- 作業内容: `tmp/re/v_data_relmap.md` §2.3(b) の「誤り確定済・未反映」束 + 入力で指定されたドラフト元の訂正を、**既存文書へ機械反映のみ**（新規分析ゼロ・行順入れ替え/再フォーマットなし・置換/挿入のみ）。
+- 作業内容: `tmp/re/x001_data_relmap.md` §2.3(b) の「誤り確定済・未反映」束 + 入力で指定されたドラフト元の訂正を、**既存文書へ機械反映のみ**（新規分析ゼロ・行順入れ替え/再フォーマットなし・置換/挿入のみ）。
 - 着手時儀式: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。
 - 禁止事項遵守: git 無 / `TODO_re49.md`・`session-memory.json`・`plan.md` 無変更 / **`GT_CHEATSHEET.md` 無変更（V143 管轄）** / ESM 再スキャン無 / 新規分析無 / `handover_20261025` 系無変更（relmap に当該ファイル編集の指示なし）。
 - ベースライン: `round_verify.py` 着手前 = ALL OK、docs 事前 SHA256 `1B9E3DFFA550478587031E4495A7EE7AF01145F1C3B4771A2E40E75C3FD40627`（v136 §1 の記載値と実測一致）。
@@ -129,4 +129,4 @@
 | b 系適用スクリプト（新規・%TEMP%） | `%TEMP%\opencode\v167_apply_bfiles.py` → `%TEMP%\opencode\v167_bfiles_log.json` |
 | docs 事後チェックスクリプト | `%TEMP%\opencode\v167_docs_postcheck.py` |
 | 事前バックアップ | `docs/RE_EXE_REPORT.md.bak16`（1,029,892 B）+ 各 `.bak_apply1` ×8 |
-| 読取のみ | `tmp/re/v_data_relmap.md`, `v126_bind_crt_bootstrap.md`, `v137_v80_global_residuals.md`, `v138_b16_alarm_residuals.md`, `b27_slot_residuals.md`, `b28_push_caller_residuals.md`, `b21_speculative_backing.md`, `b26_nontt_class_names.md`, `v155_label_ledger_union.md`, `v136_doc_append.md`, `TODO_re49.md`（serial 144 行・読取のみ） |
+| 読取のみ | `tmp/re/x001_data_relmap.md`, `v126_bind_crt_bootstrap.md`, `v137_v80_global_residuals.md`, `v138_b16_alarm_residuals.md`, `b27_slot_residuals.md`, `b28_push_caller_residuals.md`, `b21_speculative_backing.md`, `b26_nontt_class_names.md`, `v155_label_ledger_union.md`, `v136_doc_append.md`, `TODO_re49.md`（serial 144 行・読取のみ） |

@@ -87,7 +87,7 @@ per-tick の menu→actor 同期は `FUN_005cdef0`（`0x5CDEF0`〜`0x5CE561`、`
 
 - `[+0x88C]` は **hair color の index**。write は `0x5C8A56`（`FUN_005c7ba0`、`int(GetFloat(HairColor tile,user0))`）と `0x5CE240`（`FUN_005cdef0` tick、同）の 2 件（chargen 帯）。
 - cmp 右辺は `0x5CE1C8 fild [edi+0x88C]` と `GetFloat(HairColor tile,0xFAE)` の比較（**動的なメニュー値**。定数ではない）。
-- slider 上限 = **15.0**（`tmp/re/v638_hair_eye_esm_counts_supplement.md` §3: `0x5C89D1 fld [0xa468fc]=15.0` → `push 0xFB3`）。色数 16（`iHairColor00..15`）。
+- slider 上限 = **15.0**（`tmp/re/v638b_hair_eye_esm_counts_supplement.md` §3: `0x5C89D1 fld [0xa468fc]=15.0` → `push 0xFB3`）。色数 16（`iHairColor00..15`）。
 - `[+0x878]` は packed color 値（`0x5C5FA3` と `0x5C8A66` が write）。**index（`0x88C`）と値（`0x878`）は別フィールド**。
 
 ### 6. packed int の分解・合成と 3 チャネルの行き先 `[確定(命令)]`

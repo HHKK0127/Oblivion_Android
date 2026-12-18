@@ -22,7 +22,7 @@
 
 | ファイル | 本仕様での用途 |
 |---|---|
-| `tmp/re/v_data_relmap.md` §F2（F2 範囲 (a)–(e)、推定工数 2–3 人日、順位5） | 骨格・工数の一次出典 |
+| `tmp/re/x001_data_relmap.md` §F2（F2 範囲 (a)–(e)、推定工数 2–3 人日、順位5） | 骨格・工数の一次出典 |
 | `tmp/re/b21_speculative_backing.md` §1.1/§4/§7-8/§8.2 | TrapUpdate 22 回・2 ソース一致・残点 8 |
 | `tmp/re/b22_getter_types.md` §2 / 残点 V143-1 | 0x1035/0x104F の impl=0・cond=0x4F6710・判定式の前提 |
 | `tmp/re/b20_impl_5071d0.md` §4/§6-3 | CTDA +8 = X 形式の論理帰結と一次証未実施の残点 |
@@ -303,7 +303,7 @@ owner_tag  n_schr  size_ok  unused_zero  cl_eq_scda  cl_zero_no_scda  refcount_o
 | **P3** | **頻度 368 再計測**（§3）: owner 別 freq + 慣例両列 + 台帳 join + 368 内訳 | **§67.7-1** / **b21 §7-9** | **0.5 人日** | 1–7（特に「353 件は ESM 0 回」の確定） |
 | **P4** | **SCHR 突合**（§4）: QUST/INFO/DLC 拡張 + owner × loader 対応表 | **b19 §5-3 の ESM 突合半分**（EXE 側は v141 で確定済） | **0.5 人日** | S1–S8 |
 | **P5** | **DLC ESP pass**（P1–P4 の DLC 列）: SCPT 653 / INFO 1,055 / QUST 26 ブロック + SCHR/CTDA | b21 §7-8 の「DLC SCDA 未走査」 | **0.25 人日** | content_inventory_final の件数と一致 / errs 0 |
-| | **合計** | F2 解禁分（a)(b)(c) の 3 発 + 頻度補完 | **2.5–3 人日**（`v_data_relmap` F2「解禁後 2–3 人日」と整合） | |
+| | **合計** | F2 解禁分（a)(b)(c) の 3 発 + 頻度補完 | **2.5–3 人日**（`x001_data_relmap` F2「解禁後 2–3 人日」と整合） | |
 
 **推奨実行順の根拠**: P0 を先に置くと、以降の P1–P4 は**同じ 1 回の ESM pass（約 300 s）**の副産物として得られ、
 走査コストを「1 回 + DLC 1 回」に固定できる。P1 を P2 より前にするのは、**P1 が 2 つの独立残点（V143-1 + b20-3）を同時に消し、

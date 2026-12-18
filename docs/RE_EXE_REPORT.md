@@ -8500,7 +8500,7 @@ FUN_00465130(esi, "autosave", 0, 0);
 
 本報告書および `tmp\re\` の narrative に残っていたアドレス系統エラー（**0x400-low**）を
 一括訂正し、Script VM 台帳の「外部呼出」列を全行再生成した。本節はワークストリーム全体の
-総括であり、詳細証跡は `tmp\re\v3_audit_report.md` / `tmp\re\v4v9_unresolved_report.md` /
+総括であり、詳細証跡は `tmp\re\v3_audit_report.md` / `tmp\re\x005_x005_v4v9_unresolved_report.md` /
 `tmp\re\v5_ghidra_gaps_report.md` を参照。
 
 **1. マッピング ground truth（PE ヘッダ実測・形式計算のみ）**
@@ -9624,9 +9624,9 @@ onlyifnot 側も `0058C7B6 fstp st(0)` で残値を捨ててから `fld1` を積
 ### §54.8 DistantLOD — オブジェクト LOD（.lod / .cmp）
 
 解析対象: Oblivion.exe v1.2.0416 (Steam) / 実素材 `distantlod` コーパス 10,866 件（.lod 10,810 + .cmp 56）。
-詳細証拠・全数走査: `tmp/re/v255_object_lod_structure.md`（関数表・命令 VA 全記録）、
+詳細証拠・全数走査: `tmp/re/v255a_object_lod_structure.md`（関数表・命令 VA 全記録）、
 `tmp/re/v255_lod_records.csv`（レコード 3,202 行台帳）、`tmp/re/v255_field_census.txt`、
-`tmp/re/v258_object_lod_residuals.md`（残点訂正。本節は v258 の訂正 4 件を反映済み）。
+`tmp/re/v258a_object_lod_residuals.md`（残点訂正。本節は v258 の訂正 4 件を反映済み）。
 
 #### ファイル形式（.lod）— [確定]
 
@@ -9710,7 +9710,7 @@ onlyifnot 側も `0058C7B6 fstp st(0)` で残値を捨ててから `fld1` を積
 - エンジン論理パス: `.lod` = `DistantLOD\%s_%i_%i.lod`（0xA45B58、アーカイブマネージャ経由 open `0x4BD58A`）、
   `.cmp` = `Data\DistantLOD\%s.cmp`（0xA483EC、`0x431690` 経由 open）。
 
-#### 移植実装仕様（要約）— 詳細は `tmp/re/v255_object_lod_structure.md` §8
+#### 移植実装仕様（要約）— 詳細は `tmp/re/v255a_object_lod_structure.md` §8
 
 1. 読み込み単位: 1 セル 1 ファイル全体（40..1072B）。遅延/ブロック分割不要。
 2. レコード走査: `count` はエンジン境界だが 11% で末尾に追加レコードがあるため、移植は
@@ -12150,8 +12150,8 @@ call eax
 | v67・v74 | Supermemory API の実測制約 | 実測 |
 | v69 | Show1stPerson リンク（opcode `0x113`） | 4/4 PASS |
 | v72 | `0xB333C4` グローバル状態オブジェクト | 4/4 PASS |
-| v75a | displacement 数・FunctionID・tick 関数 | PASS |
-| v75b | SetStage 単位・Topic_Resolve | 4/4 PASS |
+| v075a | displacement 数・FunctionID・tick 関数 | PASS |
+| v075b | SetStage 単位・Topic_Resolve | 4/4 PASS |
 | v76 | 7 ハブのデータ関係マップ | 7/7 hub |
 | v77 | オペコード表の実測（entry verify / id layout / field usage） | 実測（§70.4） |
 | v79 | ギャップ 357 VA の吸収仮説検証 | 実測（§70.12） |
@@ -12284,7 +12284,7 @@ attribute `s*Description` 8 件が ESM で置換されるか / `FUN_00478780` �
 
 ### §70.11 証跡
 
-- 一次資料: `tmp/re/v60_esm_only_keys.md` / `v61_headless_relabel.md` / `v62_v59_residuals.md` / `v63_settings_vtable_attribution.md` / `v64_section7_remaining.md` / `v66_v68_findings.md` / `v67_v74_memory_api_findings.md` / `v69_show1stperson_link.md` / `v72_global_b333c4_map.md` / `v75a_findings.md` / `v75b_findings.md` / `v76_data_relationship_map.md` / `v77b_opcode_entry_verify.txt` / `v77d_opcode_id_layout.txt` / `v77e_field_usage.txt` / `v79_absorbed_tracking.md` / `v80_gap_opcode_xref.txt`（すべて `tmp/` のため Git 管理外）
+- 一次資料: `tmp/re/v60_esm_only_keys.md` / `v61_headless_relabel.md` / `v62_v59_residuals.md` / `v63_settings_vtable_attribution.md` / `v64_section7_remaining.md` / `v66_v68_findings.md` / `v67_v74_memory_api_findings.md` / `v69_show1stperson_link.md` / `v72_global_b333c4_map.md` / `v075a_findings.md` / `v075b_findings.md` / `v76_data_relationship_map.md` / `v77b_opcode_entry_verify.txt` / `v77d_opcode_id_layout.txt` / `v77e_field_usage.txt` / `v79_absorbed_tracking.md` / `v80_gap_opcode_xref.txt`（すべて `tmp/` のため Git 管理外）
 - 生成物: `docs/SCRIPT_OPCODE_TABLE.md`（532 エントリ・597 行。生成器は `tmp/re/v81_gen_opcode_table.py`）
 - V61 生データ: `%TEMP%\opencode\gap_scan.csv`（セッション作業領域のため非保全）
 - 関連既存節: §67.6.1（V61 実測を反映済み）、§69.4（次の一手）
@@ -12652,7 +12652,7 @@ opencode「ReverseEngineering」セッションへの依頼バンドル（`tmp/r
 | 1 | オブジェクト LOD 生成チェーン | `v260_*`（composer/consumer/flush/RTTI、`lod_matrix_consumer.md` 21,943B） | **確定** — 消費者チェーン（FUN_004d23a0 等）とマトリクス消費を解明。移植側 `renderDistantObjectLod` 配線の根拠 |
 | 3 | クラス/サービス フラグ | `v261_clas_service_flags.md`（17,886B） | 部分確定 |
 | 2 | 動画設定 ID ラベル | `v263_video_settings_labels.md`（7,817B） | **確定** — ID 9 = Distant Land、ID 10 = Self Shadows（GMST 文字列 0x1107E / 0x11081 / 0x1199B）。移植側 UI ラベルの正典 |
-| 4 | バンブル残件 | `v262_barter_pricing.md`（25,714B）+ `v264_bundle_residuals.md`（28,173B）+ `v264_port_saveslot_residuals6.md`（23,519B） | **確定** — §62 の買値/売値公式・端数（ceilf）・盗品率（FUN_00484850）を独立再検証で確認。売値の merchant gold cap（`0x48916F` での静默キャップ）を再確認 |
+| 4 | バンブル残件 | `v262_barter_pricing.md`（25,714B）+ `v264_bundle_residuals.md`（28,173B）+ `v957_port_saveslot_residuals6.md`（23,519B） | **確定** — §62 の買値/売値公式・端数（ceilf）・盗品率（FUN_00484850）を独立再検証で確認。売値の merchant gold cap（`0x48916F` での静默キャップ）を再確認 |
 
 ### (2) v265〜v269 の確定事項
 
@@ -12671,7 +12671,7 @@ opencode「ReverseEngineering」セッションへの依頼バンドル（`tmp/r
 - 移植側の BSA 読み取りは Rust バックエンド（bsa-core / bsa-ffi）に委譲済みで、FFI 経由の `compressed` / `real_size` が正典規則と一致。`Oscars.bsa` 等の bit30 反転例（ヘッダ 0x703 で一部ファイルのみ zlib）も Rust 側 XOR 実装で自動的に正しく処理される。
 - 残る低優先点: Rust 展開パスが `offset+4` から deflate ストリームを読む前提（v266 の「u32 展開後サイズ + deflate」と整合）— 実データで展開成功しているため動作上問題なし。将来 BSA 展開を触るときに sanity check 程度で確認。
 
-証跡（Git 管理外）: `tmp/re/v260_*` / `v261_clas_service_flags.md` / `v262_barter_pricing.md` / `v263_video_settings_labels.md` / `v264_bundle_residuals.md` / `v264_port_saveslot_residuals6.md` / `v265_opcode_gt_names14.md` / `v266_object_lod_residuals2.md` / `v267_process_havok_residuals14.md` / `v268_opcode_gt_names15.md` / `v269_lod_havok_bundle.md`。Rust 側は `oblivion-re-tools`（読み取りのみ、変更なし）。
+証跡（Git 管理外）: `tmp/re/v260_*` / `v261_clas_service_flags.md` / `v262_barter_pricing.md` / `v263_video_settings_labels.md` / `v264_bundle_residuals.md` / `v957_port_saveslot_residuals6.md` / `v265_opcode_gt_names14.md` / `v266_object_lod_residuals2.md` / `v267_process_havok_residuals14.md` / `v268_opcode_gt_names15.md` / `v269_lod_havok_bundle.md`。Rust 側は `oblivion-re-tools`（読み取りのみ、変更なし）。
 
 (本節の新規確定): BSA 圧縮 XOR 規則の 100% 実データ検証と、移植 Rust 実装（bsa-core）が正典規則に一致していることの両方向照合。動画設定 ID 9/10 のラベル正典。依頼バンドル 4 件のうち 3 件確定・1 件部分確定。
 (未確定): v261 の部分確定分（クラス/サービス フラグの残論点）、v267 の Havok 残件 14 件のうち移植影響の切り分け、v269 バンドルの細目反映。
@@ -12686,7 +12686,7 @@ opencode 台帳 row 246/249/250/251（依頼 v53/v57/v58/v59 相当）で生成�
 |---|---|---|---|
 | `v253_port_saveslot_residuals5.md` | セーブスロット残点（R-1/R-2/R-3）＋ v248 訂正ドラフト2件 | **R-1/R-2/R-3 解明**（selftest ALL PASS） | 28,168B |
 | `v257_opcode_gt_names13.md` | opcode/GMST 残点7件（v256 §7 の残点） | **項目1〜6 確定**、項目7 は BOOK 照合確定・MGEF bit24 確認できず | 48,413B |
-| `v258_object_lod_residuals.md`（＋ `v258_docs_re_exe_report_draft2.md`） | オブジェクト LOD 残点5件 | **件1〜5 確定**（UI ラベル2件は v263 で解決済み） | 23,360B（＋9,481B） |
+| `v258a_object_lod_residuals.md`（＋ `v258b_docs_re_exe_report_draft2.md`） | オブジェクト LOD 残点5件 | **件1〜5 確定**（UI ラベル2件は v263 で解決済み） | 23,360B（＋9,481B） |
 | `v259_process_havok_residuals13.md` | Havok プロセス/ディスパッチ残点（§1〜§5） | **§1/§3/§5 解明**、§2/§4 部分解明（selftest 4/4 PASS） | 48,477B |
 
 ### (2) 正典事項
@@ -12729,7 +12729,7 @@ opencode 台帳 row 246/249/250/251（依頼 v53/v57/v58/v59 相当）で生成�
 
 残点: v253 の R-2b/R-4/R-5（低）。v258 の V-258-4a（中・具現化の最終消費者未特定）と V-258-1a/3a/5a（低・1a は v263、5a は v266 で解消済み）。v259 新規残点6件（中1=`0x9187A0` の +0x24 サブオブジェクト/`0x8B0E10`/`0x947EE0`/`0x947FA0` の機能。低5=14表[13]重複セル、+0x20/+0x2C の固有名、node2 隣接メソッド、`0xAA2B4C/54` の帰属、bhkWorldM init 帯 `0x8CA900` 全文脈）。
 
-証跡: `tmp/re/v253_port_saveslot_residuals5.md` / `tmp/re/v257_opcode_gt_names13.md` / `tmp/re/v258_object_lod_residuals.md` / `tmp/re/v258_docs_re_exe_report_draft2.md` / `tmp/re/v259_process_havok_residuals13.md` と `tmp/re/v259_i*.py` / `*.txt` 証跡（Git 管理外）。
+証跡: `tmp/re/v253_port_saveslot_residuals5.md` / `tmp/re/v257_opcode_gt_names13.md` / `tmp/re/v258a_object_lod_residuals.md` / `tmp/re/v258b_docs_re_exe_report_draft2.md` / `tmp/re/v259_process_havok_residuals13.md` と `tmp/re/v259_i*.py` / `*.txt` 証跡（Git 管理外）。
 
 (本節の新規確定): NiTMapBase 7スロット意味名、GMST dispatch 67項と `0xB35468` シングルトン、fFadeDistance=12288.0f@`0xB06AB0` のフェード帯幅裁定、.lod rot=Z軸yaw のみ、hkDisplay 9クラス完全表＋SPHERE、registerProcess 17点=16グローバル＋DebugDisplay 二重登録＋別枠 m_tag。
 
@@ -12739,7 +12739,7 @@ opencode 台帳 row 246/249/250/251（依頼 v53/v57/v58/v59 相当）で生成�
 
 ## 73. SetStage `0x1039` 頻度カノン（2026-11-04・V75b 補遺）
 
-スクリプトコマンド頻度表の計測基準を確定した（`plan.md` の表 :521 と本文 :546 は一致済み）。生証跡は `tmp/re/v75b_findings.md`（Git 管理外）。
+スクリプトコマンド頻度表の計測基準を確定した（`plan.md` の表 :521 と本文 :546 は一致済み）。生証跡は `tmp/re/v075b_findings.md`（Git 管理外）。
 
 - **計測の意味**: 頻度は「コンパイル済みスクリプト内の命令発生の回数」（別スクリプトの個数ではない）。`SetStage 0x1039` は全コーパス 86,916 命令のうち **3,479 発生 = 4.00%**。
 - **チャンク別内訳**: SCPT 1,391 / QUST 388 / INFO 1,700。INFO 内部比率は 15.51%（トピックがステージ進行で閉じる傾向）。

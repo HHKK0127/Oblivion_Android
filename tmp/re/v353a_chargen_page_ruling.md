@@ -70,4 +70,4 @@
 - 名前検証メッセージ: `[0xB39438]` sNoNameCharacter = **"You must first enter a valid name."**／`[0xB39440]` sEnterName = "Enter character name." → v352 §0③ の 0x5CCA77 検証分岐が送るテキスト（Done 失敗時）。
 - `[0xB38F70..0xB38FA8]` の label キー群は v352-28 の 0x5C3110 key→member 対応表（0xB38F70→[+0x40]/0xB38F78→[+0x44]/0xB38F88→[+0x48]…）と同一アドレス＝**対応表のキーはページラベル文字列**（Done 時「ラベル文字列→ページ handle」引く）。v352 §5[未確定3] の 0x5C3110 entry 意味は本稿で解消: key 0xB38F70='Main'/F78='Race'/F88='Hair'/F80='Face' → member = 各 pane handle フィールド。[確定]
 
-成果物採番: v353_1..9（tmp/re/v353_chargen_page_ruling.md 本稿）。関連: #97/v351 §1.3、#123/v352、#128束①（次）。
+成果物採番: v353_1..9（tmp/re/v353a_chargen_page_ruling.md 本稿）。関連: #97/v351 §1.3、#123/v352、#128束①（次）。

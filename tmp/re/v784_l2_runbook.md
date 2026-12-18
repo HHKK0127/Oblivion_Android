@@ -78,7 +78,7 @@ git log --oneline 806ef22e..HEAD -- \
 
 ## 5. Part B の E1〜E11
 
-- E1〜E11 は `v745_partB_scope.md` §E。E7/E8/E8'（wrap/ishtml）、E9/E10（`subtitle_system`/`ui_message_box` 回帰）、**E11a/E11b（D10 9-slice UV）**。
+- E1〜E11 は `v745b_partb_scope.md` §E。E7/E8/E8'（wrap/ishtml）、E9/E10（`subtitle_system`/`ui_message_box` 回帰）、**E11a/E11b（D10 9-slice UV）**。
 - D10 の期待値: E11a=TL/TR で UV が異なる、E11b=`width/filewidth`=`800/1024`=`0.781`（`0..1` でない）。
 - D1/D2/D4/D5 は `text_wrap.cpp` を変更 → E9/E10 を**必ず前後比較**（`ui_message_box` 側のコードは触らない）。
 
@@ -129,6 +129,6 @@ git checkout -- app/src/main/cpp/ui/race_sex_panel.cpp
 
 ## 来歴
 
-- 目的: L2 到着時の適用を 1 ファイルで固定（ユーザー指示 2026-12-09）。S=`v764`（`t#235`）／#234⑤=`v767`（canvasScale）／J=`v767` F2 の残り 5 行／Part B=`v745_partB_scope`・`v745_d10`。
+- 目的: L2 到着時の適用を 1 ファイルで固定（ユーザー指示 2026-12-09）。S=`v764`（`t#235`）／#234⑤=`v767`（canvasScale）／J=`v767` F2 の残り 5 行／Part B=`v745b_partb_scope`・`v745_d10`。
 - 陳腐化チェック: S=`git apply --check` OK、`renderer.cpp`/`ui_draw_helper.cpp` とも `806ef22e` 以降 変更 0 件（HEAD `3ad04c6e`）。
 - **L1（report-only）**: 本書は計画のみ。`app/` 未編集・非ビルド。

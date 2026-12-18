@@ -28,7 +28,7 @@
 
 ## §2 — 全 118 item ラベル表 `[確定(命令)]`
 
-- 出力ファイル: **`tmp/re/v640_item_labels.md`**（列 = pane | pane 名 | item# | 種別 | registry idx | display | site）。
+- 出力ファイル: **`tmp/re/v640a_item_labels.md`**（列 = pane | pane 名 | item# | 種別 | registry idx | display | site）。
 - 抽出: builder `0x5CA010..0x5CBC20` を走査し、`call 0x5c4340`（pane）で pane++、`mov <reg>,[0xB38FXX..0xB393XX]` を label として直後の item 生成器（`0x5c4480` button / `0x5c4630` toggle / `0x5c4800` text / `0x5c93f0` slider）に紐付け。
 - 内訳: **21 pane / 118 item**（button 42 / toggle 11 / text 1 / slider 64）。pane 0=Main は 6 item（button×3 + toggle×1 + slider×2）。
 - **重複 idx**: `idx8`(Race) ×2（pane0 item0 button, pane1 item7 toggle）、`idx11`(Eyes) ×2（pane0 item3 toggle, pane4 item23 button）。

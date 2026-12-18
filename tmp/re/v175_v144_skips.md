@@ -63,7 +63,7 @@
 |---|---|---|
 | **適用済み** | `v90_b350d8_triangle.md` L20 / L243 | 併記適用（上表） |
 | **対象外（handover スナップショット）** | `handover_20261025/deliverables/v90_b350d8_triangle.md` L20/L243、`handover_20261025/session_A_summary.md` L37（"684 name-prefixed headers"） | 2026-10-25 引継ぎ時点の記録＝その時点の値を残す価値あり。現行 v90 本体に併記済みで参照先が一本化されるため**無変更**（V144 の handover 無変更方針とも整合） |
-| **正しい記録（訂正不要）** | `v127_labelless_cat3.md` L17/L18/L201（767 正・684=v90 記載の対比）、`v133_full_dup_scan.md` L68/L406（v127 归属の歴史記録、帰属誤りは v162 で訂正済）、`v136_doc_append.md` L35/L107（乖離記録）、`v155_label_ledger_union.md` L77–99/L168/L182/L220/L287（裁定本体）、`v162_gap_residuals.md` L52/L254–260/L273（裁定）、`v167_v144_apply_log.md` L93（S1 スキップ記録）、`v_data_relmap.md` L138/L152/L160/L182（C2/U1 記録） | いずれも「684 は旧記載/対比/裁定履歴」としての記述で**誤りではない** → 訂正不要 |
+| **正しい記録（訂正不要）** | `v127_labelless_cat3.md` L17/L18/L201（767 正・684=v90 記載の対比）、`v133_full_dup_scan.md` L68/L406（v127 归属の歴史記録、帰属誤りは v162 で訂正済）、`v136_doc_append.md` L35/L107（乖離記録）、`v155_label_ledger_union.md` L77–99/L168/L182/L220/L287（裁定本体）、`v162_gap_residuals.md` L52/L254–260/L273（裁定）、`v167_v144_apply_log.md` L93（S1 スキップ記録）、`x001_data_relmap.md` L138/L152/L160/L182（C2/U1 記録） | いずれも「684 は旧記載/対比/裁定履歴」としての記述で**誤りではない** → 訂正不要 |
 | **編集禁止（記録として保持）** | `TODO_re49.md` L303/L421/L575、`TODO_re49_completed_archive.md` L246、`TODO_re49.md.bak*`（多数）、`handover_20261025/todo/TODO_re49.md` | 編集禁止事項 → 無変更 |
 | **対象外（無関係な誤ヒット）** | `b15_push_datatype_flows.md` L151 の `0x621149`（アドレス）、`b07_vtable_index.md` / `cache/*` 等のアドレス・インデックス `684` | 件数表記ではない |
 | **21,149 の出現** | v90 L20（併記済）/ v127 L18（対比）/ v155 L99・L182（docs 表記の引用＝docs には実在せずと v167 で確認）/ v167 L93 / relmap L160 / TODO L421・bak 系（記録） | すべて履史・対比記録 → 訂正不要 |
@@ -73,7 +73,7 @@
 
 ## 4. 項目4: R14（v81 / V5 表記）の特定と裁定 → **特定完了・訂正案を記録（適用は対象外）**
 
-- **R14 の正体**（`v_data_relmap.md` §2 L204、突合: C13 L171 / C15 L173）: 「v81 の 0x7B14BE（2B差）/ V5 表の見出し `opid` / `cc×8` 飽和」。反映先 = **v81, V5 の該当表記**、出典 = **v96 残1, v94 §e R-f/R-g**。S6（v167）が「対象ファイルが指定外」としたのは、当時 B グループ対象リストに v81/v5 が入っていなかったため。
+- **R14 の正体**（`x001_data_relmap.md` §2 L204、突合: C13 L171 / C15 L173）: 「v81 の 0x7B14BE（2B差）/ V5 表の見出し `opid` / `cc×8` 飽和」。反映先 = **v81, V5 の該当表記**、出典 = **v96 残1, v94 §e R-f/R-g**。S6（v167）が「対象ファイルが指定外」としたのは、当時 B グループ対象リストに v81/v5 が入っていなかったため。
 
 | # | 表記 | 特定（出典） | 対象・訂正案（裁定） |
 |---|---|---|---|
@@ -93,7 +93,7 @@
 | `tmp/re/v90_b350d8_triangle.md` | **`v90_b350d8_triangle.md.bak_apply1`** | 26,769 B（= 元ファイル 26,769B/252行 と一致） | 2026-10-28 19:54:40（元 mtime 10-25 10:14:57） | B グループ規定の初回 .bak_apply | 19:55:04 |
 
 - 3 件とも**事前バックアップ成立**（作成時刻が適用直前、内容 = 適用前状態、difflib 突合で差分 = 予定箇所のみ）。復元発生なし。
-- 無変更（本タスクで触っていないもの）: `docs/`、`GT_CHEATSHEET.md`、`TODO_re49.md`、`v_data_relmap.md`、`v138_b16_alarm_residuals.md`、handover_20261025 系、台帳・cache・git・memory。
+- 無変更（本タスクで触っていないもの）: `docs/`、`GT_CHEATSHEET.md`、`TODO_re49.md`、`x001_data_relmap.md`、`v138_b16_alarm_residuals.md`、handover_20261025 系、台帳・cache・git・memory。
 
 ## 6. 検証結果
 
@@ -116,7 +116,7 @@
 | 検証スクリプト（新規・%TEMP%） | `%TEMP%\opencode\v175_verify.py`（30 アサーション）、`%TEMP%\opencode\v175_diff.py`（3 ファイル difflib 突合） |
 | 前回中断分の適用スクリプト（継承） | `%TEMP%\opencode\v175_apply_b11.py` / `v175_apply_b16.py` / `v175_apply_v90.py`（全 anchor==1 assert） / `v175_diffcheck.py` |
 | 事前バックアップ | `b11_event_bit_setters.md.bak_apply1` / `b16_alarm_masks.md.bak_apply2` / `v90_b350d8_triangle.md.bak_apply1`（§5 参照） |
-| 読取のみ | `v167_v144_apply_log.md`, `v138_b16_alarm_residuals.md`, `v_data_relmap.md` §2, `v155_label_ledger_union.md`, `v127/v133/v136/v162`（684 記述）, `v96_gap_instances_crosscheck.md` 残1, `v94_boundary_dups.md` §e R-f/R-g, `v81_shader_ini_residual.md`, `v5_ghidra_gaps_report.md`, `docs/RE_EXE_REPORT.md`（grep のみ） |
+| 読取のみ | `v167_v144_apply_log.md`, `v138_b16_alarm_residuals.md`, `x001_data_relmap.md` §2, `v155_label_ledger_union.md`, `v127/v133/v136/v162`（684 記述）, `v96_gap_instances_crosscheck.md` 残1, `v94_boundary_dups.md` §e R-f/R-g, `v81_shader_ini_residual.md`, `v5_ghidra_gaps_report.md`, `docs/RE_EXE_REPORT.md`（grep のみ） |
 
 ## 8. 残る人間判断
 

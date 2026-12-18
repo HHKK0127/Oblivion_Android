@@ -6,7 +6,7 @@
   1. FUN_004E65B0 を PathGrid ESM ローダ本体としての確定（レコード読取ループ・入出力構造・PGRD 内部表現）
   2. 盗難馬警報の成立条件（0x426A90 の caller 2 件 FUN_004858D0 / FUN_004E00F0 の深部）
   3. ExtraStartingPosition node+8 の読手（copy flag 経路）と type 0x53 extra の ctor/書手
-- 出典（読取専用）: `tmp/re/v192_havok_magic_residuals.md` §2-R9・§5-6 / `tmp/re/v193_opcode_gt_residuals.md` §2-V-177a・§2-V-178-r5・§4-3/§4-4 / `GT_CHEATSHEET.md` / `cache/*` / `docs/Oblivion_decompiled.c`
+- 出典（読取専用）: `tmp/re/v192_havok_magic_residuals.md` §2-R9・§5-6 / `tmp/re/v193a_opcode_gt_residuals.md` §2-V-177a・§2-V-178-r5・§4-3/§4-4 / `GT_CHEATSHEET.md` / `cache/*` / `docs/Oblivion_decompiled.c`
 - 中間スクリプト: `%TEMP%\opencode\v199_*.py`（+ 既存 `v192b_*`/`v193_*` 再利用）
 - 制約: 既存 tmp/re・docs/・TODO・GT・台帳・git・Supermemory・sync は**読取のみ・編集 0 件**。ESM/DLC ファイル読取 0 回（本体再スキャン禁止）。成果物は本新規 1 ファイルのみ。
 - 凡例: [確定] = 逆アセンブル/データ直接確認 / [部分] = 構造判明・一部未 / [推定] = 論理推定 / [残] = 未解明。

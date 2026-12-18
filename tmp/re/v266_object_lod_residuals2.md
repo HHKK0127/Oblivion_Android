@@ -1,6 +1,6 @@
 # V266 — オブジェクト LOD 残点第2束（2件）（Oblivion.exe v1.2.0416 Steam）
 
-- 出典: `tmp/re/v258_object_lod_residuals.md` 新規残点 V-258-3a / V-258-5a（serial 254/V254 低）
+- 出典: `tmp/re/v258a_object_lod_residuals.md` 新規残点 V-258-3a / V-258-5a（serial 254/V254 低）
 - 手法: EXE 静的解析（capstone 5.0.7・pe_selftest T1..T4 **4/4 PASS 着手時**）＋ BSA 索引読取（読取のみ）
   ＋ 実素材 `D:\Cargo\Other\Oblivion\BSA\bsa_Extraction\distantlod\`
 - クリーンルーム: 外部逆コンパイル由来コード未参照。結論は EXE 命令・実データからのみ導出。

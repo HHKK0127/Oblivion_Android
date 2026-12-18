@@ -2,7 +2,7 @@
 # =====================================================================================
 # 対象: Oblivion.exe v1.2.0416 (Steam, ImageBase 0x400000)
 # 日付: 2026-10-29 / TODO serial 179 (V179・中) / 解析専任（docs/TODO は未編集）
-# 出典: v184_engine_small_residuals.md §5（新規残点10件）/ v185_gameplay_residuals56.md §4（R1..R10）
+# 出典: v184a_engine_small_residuals.md §5（新規残点10件）/ v185_gameplay_residuals56.md §4（R1..R10）
 # 方法: capstone 5.0.7 skipdata 逆アセンブル + disp32/E8/E9 生バイト全走査 + .data 初期イメージ dump
 #       + Ghidra FID 名台帳（cache/named_funcs.txt）+ v174_gap_residuals2.md §3（R-l）接続
 # 凡例: [確定]=命令列/データ直接確認 / [確定-構造]=構造からの必然 / [推定]=状況証拠 / [未解]=残点
@@ -11,7 +11,7 @@
 ## 手法 / 入力
 
 - **対象バイナリ**: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（Steam v1.2.0416 / ImageBase 0x400000）。
-- **読取のみの入力**: `tmp/re/v184_engine_small_residuals.md`（§5 残点10件 + 本文）、`tmp/re/v185_gameplay_residuals56.md`（§4 R1..R10 + F3-2/F4-4/F5-1..6 本文）、`tmp/re/v174_gap_residuals2.md` §3（R-l: .CRT$XCU）、`tmp/re/cache/{named_funcs.txt, call_targets.json}`（引用のみ）。
+- **読取のみの入力**: `tmp/re/v184a_engine_small_residuals.md`（§5 残点10件 + 本文）、`tmp/re/v185_gameplay_residuals56.md`（§4 R1..R10 + F3-2/F4-4/F5-1..6 本文）、`tmp/re/v174_gap_residuals2.md` §3（R-l: .CRT$XCU）、`tmp/re/cache/{named_funcs.txt, call_targets.json}`（引用のみ）。
 - **セクション**: .text VA 0x401000..0xA282E9 / .rdata 0xA37000..0xB0F3C2 / .data 0xB02000..（file-backed 0xB32F40、以降 virtual=.bss 相当）。
 - **ハーネス**: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（着手時 2026-10-29）。中間物は `%TEMP%\opencode\v191_*` のみ。
 - **順守**: docs/・既存 tmp/re・TODO・台帳・git・Supermemory 無編集、ESM 再スキャンなし、成果物は本 1 ファイルのみ。
@@ -224,7 +224,7 @@
 ## 4. 使用証跡
 
 - **本セッション新規**: `%TEMP%\opencode\v191_util.py`（v185_util 派生: scan_disp32/scan_bytes/find_e8_to/find_e9_to/cc）、`v191_b1.py`（E1-E4）、`v191_b1b.py`（E2 文字列/E3 name hunt）、`v191_b2.py`（E5-E10 CRT math）、`v191_b2b.py`（floor/ceil 定数・atan2 dispatcher）、`v191_b3a.py`（G1/G2/G3/G6/G7）、`v191_b3b.py`（G1b/G4/G5/G9 + RTTI）、`v191_b3c.py`（登録スタブ厳密化/+0x63 setter/bAllowConsole getter/atan2 テーブル）、`v191_verify.py`（37 項目自己検証）。生出力 `v191_{b1,b1b,b2,b2b,b3a,b3b,b3c}_out.txt`。
-- **既存資料（読取のみ）**: `tmp/re/v184_engine_small_residuals.md`、`v185_gameplay_residuals56.md`、`v174_gap_residuals2.md`（§3 R-l）、`cache/named_funcs.txt`（CRT 帯 FID 名 + vtable slot 関数名）、`cache/call_targets.json`（呼出数: sin 69 / cos 98 / 0x985A00=19 / 0x987C00=3 / 0x9862C0=0 / 0x986680=0 等）。
+- **既存資料（読取のみ）**: `tmp/re/v184a_engine_small_residuals.md`、`v185_gameplay_residuals56.md`、`v174_gap_residuals2.md`（§3 R-l）、`cache/named_funcs.txt`（CRT 帯 FID 名 + vtable slot 関数名）、`cache/call_targets.json`（呼出数: sin 69 / cos 98 / 0x985A00=19 / 0x987C00=3 / 0x9862C0=0 / 0x986680=0 等）。
 - **主な決定打**: bAllowConsole=0xB135C0（name 'bAllowConsole:Interface'@0xA694E8）/ fMenuPlayerLightAmbientRed=0xB135C8 / floor 定数 0xAA3F40=1.0・0xAA3F70=-0.0・0xAA3FD0=-0.0 / command7=0x5DDC19(1280×607)・command8=0x5DDC2E(1280×720) / RTTI '.?AVTESForm@@'@0xB02F9C・'.?AVBaseFormComponent@@'@0xB031EC / +0x63 setter 0x59A238 の 1 件 / atan2 テーブル 0xB31C80 全 x87 / find_dword(0xA41D00)=0 件 / _initterm 0x981C6B（esi=0xA283D0, edi=0xA2F77C, caller 0x9877E1）。
 
 ## 5. 自己検証

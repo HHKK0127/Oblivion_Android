@@ -1,7 +1,7 @@
 # v270_menu_params_bundle.md — メニュー参数束（X-1 / X-2 / X-3）
 
 - 作成: 2026-11-03 / TODO serial 263（V263・低）/ **分析専任（docs/GT/TODO/plan/session-memory/cache/移植ソース無編集・EXE 読取のみ）**
-- 出典本体: `tmp/re/v264_port_saveslot_residuals6.md` §3-3 新規残点 X-1..X-3（本体は読取のみ・無編集）。
+- 出典本体: `tmp/re/v957_port_saveslot_residuals6.md` §3-3 新規残点 X-1..X-3（本体は読取のみ・無編集）。
 - 入力（読取のみ）: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（capstone 5.0.7・.text VA=0x401000/raw 0x400、.rdata VA=0xA28000/raw 0x627200、.data VA=0xB02000/raw 0x700C00）、`docs/Oblivion_decompiled.c`、既存中間物 `v252_scan1..8(_out)`、`v253_scan*`、`tmp/re/cache/` は参照のみ（無編集）。
 - 手法: capstone 再逆アセンブル＋PE 手動解析（v252_scan1 と同一の va2off/rd32/cstr 枠）。新規スクリプト `%TEMP%\opencode\v270_scan1..4.py`（各 `_out.txt` 付き）。ESM 本体は未アクセス。git 不使用。
 - selftest: 着手時 **ALL PASS (4/4)**（`probe_harness.py selftest`、`C:\Users\hiroki.kogarumai\AppData\Local\Temp\opencode\probe_last_report.txt`）。

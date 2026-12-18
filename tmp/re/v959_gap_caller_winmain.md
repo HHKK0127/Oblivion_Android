@@ -1,4 +1,4 @@
-# v281_gap_caller_winmain.md — 依頼2: FUN_0040c350 唯一呼出し元 0x40F580（無名 gap）の特定（v93-bundle 2026-11-05）
+# v959_gap_caller_winmain.md — 依頼2: FUN_0040c350 唯一呼出し元 0x40F580（無名 gap）の特定（v93-bundle 2026-11-05）
 
 - 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼2 [優先度 b]（出典 v81 §7-4）
 - 対象: Oblivion.exe v1.2.0416 (Steam)

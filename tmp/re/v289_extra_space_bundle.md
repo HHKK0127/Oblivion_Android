@@ -1,7 +1,7 @@
 # v289_extra_space_bundle.md — serial 278（extra 型空間後始末束・3件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（引継ぎ: サブエージェント投入 1 回 upstream error のため v277/v286 先例に従い inline 化。AGENTS.md ループガード準拠）
-- 出典: tmp/re/v286_tail_payload_bundle.md 残点1..3（= 台帳 row278 起票文）
+- 出典: tmp/re/v962_tail_payload_bundle.md 残点1..3（= 台帳 row278 起票文）
 - 番号注記: 台帳 row278 予定名 `v287` は他セッション（v60v76-bundle・v287_v76_data_map_residuals.md）が先占済みのため正本 #40 注記（v289 以降へ振り分け推奨）に従い **v289** へ移す（v289=当時空き・v294/v295 は Copilot バンドル v2 予約）。
 - 中間物: `%TEMP%\opencode\v278_i1..i10b.py/_out`（i1 は ident オフセットバグで ID 列 unusable、i2 以降が実測本体）
 - 判定サマリ: **件1=確定（命名は[確定負]＋機構閉塞）/ 件2=確定（ID 71 件の完全再構築）/ 件3=確定（3 dword 固定・全サンプル網羅）**

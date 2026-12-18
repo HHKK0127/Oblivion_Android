@@ -4,7 +4,7 @@
 - 対象アーティファクト: `Oblivion.exe` v1.2.0416（`D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`、7,898,624 B、md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`、image base `0x400000`）。
 - 取得手段: **capstone 5.0.7**（`uv run --with capstone python`、`D:\re\v701_probe1.py`、EXIT=0）。**GhidraMCP は起動インスタンス無し**。`FUN_005821F0`（`0x5821F0..`）を直デコード（次 head `0x583C30`）。
 - 判定語彙: `[確定(命令)]` / `[部分確定]` / `[未確定]`。根拠は `0xXXXXXX [capstone]`。
-- 関連既存裁定: `tmp/re/v690_disablefade_mouseover.md` §f（`clicked` パルス＝`FUN_005821F0`）／`v683_mouseover_any.md`／`v686_button_feedback.md`／`v366_credits_unlock_esc_ruling.md`（`FUN_004031E0` の signature）／`v184_engine_small_residuals.md`（DirectInput 状態配列）。
+- 関連既存裁定: `tmp/re/v690_disablefade_mouseover.md` §f（`clicked` パルス＝`FUN_005821F0`）／`v683_mouseover_any.md`／`v686_button_feedback.md`／`v366_credits_unlock_esc_ruling.md`（`FUN_004031E0` の signature）／`v184a_engine_small_residuals.md`（DirectInput 状態配列）。
 
 ---
 

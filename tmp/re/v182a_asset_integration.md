@@ -1,4 +1,4 @@
-# v182_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
+# v182a_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
 
 - **serial**: TODO 170 / V170・中（`v180_letter_rows_audit.md` 束Bの実行）
 - **作成日**: 2026-10-29 / 担当: 成果物統合サブエージェント（分析専任）
@@ -228,4 +228,4 @@
 - selftest 4/4 は本タスクのスコープ外（本束は統合専任のため未着手）。
 - 中斷対策: §0+§1 → §2 → §3 → §4 → §5 の順で**節ごとに即書込み**済み。
 
-（了 — v182_asset_integration.md / 束B: Q9–Q12 統合。docs 転記は要承認のためドラフト留め）
+（了 — v182a_asset_integration.md / 束B: Q9–Q12 統合。docs 転記は要承認のためドラフト留め）

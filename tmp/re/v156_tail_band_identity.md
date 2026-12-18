@@ -1,6 +1,6 @@
 # V156: tail 帯域（0x980000+）Cat-3 の正体と Ghidra 欠落理由
 
-- 作成: 2026-10-27 / タスク: V156（中）/ 出典: `tmp/re/v_data_relmap.md` F3 ＋ `tmp/re/v127_labelless_cat3.md` 残点 R5（V147）。
+- 作成: 2026-10-27 / タスク: V156（中）/ 出典: `tmp/re/x001_data_relmap.md` F3 ＋ `tmp/re/v127_labelless_cat3.md` 残点 R5（V147）。
 - 前提: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（7,898,624 B）。セクション: .text VA 0x401000（rsz 6,450,688）/ .rdata 0xA28000（891,392 B）/ .data 0xB02000（raw 199,680 B + bss）/ .tls / .rsrc / .bind。VA=off+0x400C00（.text）/+0x400E00（.rdata）。
 - 編集範囲: 既存ファイルは一切読取のみ。成果物は本新規 1 ファイル。新規スクリプトは `%TEMP%\opencode\v156_*.py`。`func_list_new.txt`（共有台帳）・docs・TODO・session-memory は無変更。git 不使用。ESM 再スキャンなし。
@@ -12,7 +12,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| エントリ集合 | `%TEMP%\opencode\v127_cat3_regions.json`（16,660 region）から `code=true ∧ cls ∈ {C:v86-overlap, D:imm32-only, A:extref}` = **10,476 件**（＝v127 公式 Cat-3 10,261 の近似。JSON は v127_cat3_scan.py 系、公式は v127_scan.py 系で **215 件の口径差**）。うち start ≥ 0x980000 = **tail 6,874 件**（v127 帯域表の公式 tail 6,875 と 1 件差）。v_data_relmap F3 記載の「63%（6,475）」は帯域表内訳（399+1,692+4,784=6,875/10,261=67.0%）とも不一致だが、**"tail に 6 割超が集中"** という定性主张は本実測でも維持（6,874/10,476=65.6%）。
+| エントリ集合 | `%TEMP%\opencode\v127_cat3_regions.json`（16,660 region）から `code=true ∧ cls ∈ {C:v86-overlap, D:imm32-only, A:extref}` = **10,476 件**（＝v127 公式 Cat-3 10,261 の近似。JSON は v127_cat3_scan.py 系、公式は v127_scan.py 系で **215 件の口径差**）。うち start ≥ 0x980000 = **tail 6,874 件**（v127 帯域表の公式 tail 6,875 と 1 件差）。x001_data_relmap F3 記載の「63%（6,475）」は帯域表内訳（399+1,692+4,784=6,875/10,261=67.0%）とも不一致だが、**"tail に 6 割超が集中"** という定性主张は本実測でも維持（6,874/10,476=65.6%）。
 | decode | capstone 5.0.7 で全 tail エントリを [start, min(region_end, start+600)) 線形デコード。パターン分類（callstore/pushcall/x87/getter/callret/jmp/other）+ call 先 + .rdata 文字列参照を抽出。
 | 参照走査 | 全セクション aligned dword スキャンで tail エントリ値を持つポインタ位置を全列挙（unaligned は v127 JSON の imm32 列で補完）。あらかじめ E8/E9 raw バイト走査（.text 全域）。
 | RTTI | vtable-4 = CompleteObjectLocator → pTypeDescriptor(+8) → name(+8) の MSVC x86 鎖でマッチ試行。
@@ -117,7 +117,7 @@ tail 6,874 エントリの **99.1%（6,812 件）を 4 系統 + CRT 残片に分
 | **本成果物** | `C:\Users\hiroki.kogarumai\Oblivion_Android\tmp\re\v156_tail_band_identity.md` |
 | スクリプト（すべて新規・%TEMP%\opencode） | `v156_tail_scan.py`（全体像: decode/パターン/参照/RTTI/E8E9/突合/スポットチェック）/ `v156_probe2.py`（参照テーブル特定・callee 同定・v92 口径突合）/ `v156_probe3.py`（IAT デコード・189KB 形状細分）/ `v156_probe4.py`（XCU 267 分類・ヘッダ存在・0x980EA4 深掘り）/ `v156_summary.py`（帯域集計）/ `v156_names.py`（台帳名前分布） |
 | 中間出力 | `%TEMP%\opencode\v156_tail_out.txt` / `v156_probe2_out.txt` / `v156_probe3_out.txt` / `v156_probe4_out.txt` / `v156_tail_entries.json`（6,874 エントリの分類表） |
-| 読取のみの参照 | `tmp/re/v127_labelless_cat3.md`、`v_data_relmap.md`、`v92_shader_renderer_bundle.md`、`v90_b350d8_triangle.md`、`v137_v80_global_residuals.md`、`v133_full_dup_scan.md`、`v126_bind_crt_bootstrap.md`、`%TEMP%\opencode\v127_cat3_regions.json`、`v127_cat3_out.txt`、`v127_scan_out.txt`、`func_list_new.txt`、`probe_harness.py`、`docs/Oblivion_decompiled.c`（ヘッダ走査 1 回） |
+| 読取のみの参照 | `tmp/re/v127_labelless_cat3.md`、`x001_data_relmap.md`、`v92_shader_renderer_bundle.md`、`v90_b350d8_triangle.md`、`v137_v80_global_residuals.md`、`v133_full_dup_scan.md`、`v126_bind_crt_bootstrap.md`、`%TEMP%\opencode\v127_cat3_regions.json`、`v127_cat3_out.txt`、`v127_scan_out.txt`、`func_list_new.txt`、`probe_harness.py`、`docs/Oblivion_decompiled.c`（ヘッダ走査 1 回） |
 
 再現: `python "%TEMP%\opencode\v156_tail_scan.py"` → `v156_probe2.py` → `v156_probe3.py` → `v156_probe4.py` → `v156_summary.py`（前提: `probe_harness.py selftest` 4/4 PASS）。
 
@@ -219,7 +219,7 @@ XCU 配列 `0xA2EFF0` の連続 .text ポインタは **実測 483**（終端は
 | 2 | v156 §1-5「RTTI vtable slot = 0」 | tail エントリの vtable 参照は 0 | **Cat-3 先頭 28 エントリが vtable スロット参照（728 slot / 69 distinct / 243 vtable）**。0 は誤り |
 | 3 | v156 §1-1 t1 ラベル | 0x980000–0x9A9D44 = MSVC CRT 本体 | 0x9A1B00 以降は **Gamebryo NiD3D/レンダラ系実装**（RTTI 一次証）で混在。0x980000–0x9A1B00 は CRT 説で正确 |
 | 4 | v127 I1 / v156 §1-4 | .CRT$XCU 0xA2EFF0 = 267 エントリ | 連続 .text ポインタ実測 **483**（267 は前半区分。先頭 267 の台帳 45 は一致） |
-| 5 | v_data_relmap F3 | gap × tail は「一度も突合されていない」 | gap 全 102 件を厳密抽出して**交差 0 を確定**（Cat-3 98/102、残 4 は前関数 pad 内） |
+| 5 | x001_data_relmap F3 | gap × tail は「一度も突合されていない」 | gap 全 102 件を厳密抽出して**交差 0 を確定**（Cat-3 98/102、残 4 は前関数 pad 内） |
 
 ### 6-6 結論（3行）
 

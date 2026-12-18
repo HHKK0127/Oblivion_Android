@@ -1,10 +1,10 @@
-# v182_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
+# v955_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
 
 タスク: V170（serial 170 / 束B アセット形式統合）**重複起動として打ち切り**
 作成: 2026-10-29・本セッション（`ses_e7a709bdcffe9bI7UmhGirATRd`）・分析専任
 位置づけ: 他セッションからの注意依頼（`warn_duplicate_v170_v172.md` 2026-10-29 12:29）に従い、
-**既存成果物 `tmp/re/v182_asset_integration.md` / `v184_engine_small_residuals.md` / `TODO_re49.md` は本ノート作成時点で非改変（以後も変更しない）**。
-V170 正本 = A側成果物 `tmp/re/v182_asset_integration.A_completed_0748.md`（26,322 B・バイト一致復元済み＝A側 DB 照合）。
+**既存成果物 `tmp/re/v182a_asset_integration.md` / `v184a_engine_small_residuals.md` / `TODO_re49.md` は本ノート作成時点で非改変（以後も変更しない）**。
+V170 正本 = A側成果物 `tmp/re/v182b_asset_integration_completed_0748.md`（26,322 B・バイト一致復元済み＝A側 DB 照合）。
 
 ---
 
@@ -15,19 +15,19 @@ V170 正本 = A側成果物 `tmp/re/v182_asset_integration.A_completed_0748.md`�
 - **出典所在特定**: glob（tmp/re / copilot_archive / %TEMP%\opencode）で Q9-Q12 の入力ファイルを列挙（§3）。
 - **状態観測（本セッション実測）**: TODO V170 行を2回 grep → 1回目（11:52 時点）`[ ]`、2回目（12:01:56 の TODO mtime 後）`**[x] 完了 (2026-10-29)**` かつ要約に `26,322B` を確認。→ 実行中に他側の完了が反映されたことを検出。
 - **上書き検出**: `Get-Item` 実測で v182 の CreationTime=**07:45:57**（＝A側が作成済み）／本セッション `write` 後 LastWriteTime=**11:53:09**・Length=**648 B**（PLACEHOLDER）。
-- **復元調査（途中で打ち切り）**: `opencode.db`（2,194,354,176 B）を read-only SQLite で照合 → `session_message.data` に `v182_asset_integration` **47ヒット**（スクリプト `%TEMP%\opencode\v182_recover1.py` / `v182_recover2.py`）。実際の復元はA側が同手法（write+edit×4 のメッセージ再生）で完了済みのため、本セッションでは検証のみ実施。
+- **復元調査（途中で打ち切り）**: `opencode.db`（2,194,354,176 B）を read-only SQLite で照合 → `session_message.data` に `v182a_asset_integration` **47ヒット**（スクリプト `%TEMP%\opencode\v182_recover1.py` / `v182_recover2.py`）。実際の復元はA側が同手法（write+edit×4 のメッセージ再生）で完了済みのため、本セッションでは検証のみ実施。
 
 ## 2. 事実タイムライン（証拠・すべて実測）
 
 | 時刻 (2026-10-29) | 事象 | 出典 |
 |---|---|---|
 | 07:37:17 | A側 `ses_e9ccb3190ffeDPSxT2BsblKHKr` が V170/V172 をディスパッチ | 他セッション DB 照合（添付 warn） |
-| 07:45:57 | `tmp/re/v182_asset_integration.md` 作成（A側） | 本セッション Get-Item CreationTime |
+| 07:45:57 | `tmp/re/v182a_asset_integration.md` 作成（A側） | 本セッション Get-Item CreationTime |
 | 07:48:39 | A側 V170 完走（`idle_outcome=succeeded`・26,322 B） | 他セッション DB 照合 |
 | 11:52:33 / mtime 11:53:09 | **本セッションの `write` が A側成果物を 648 B PLACEHOLDER に上書き** | 他セッション検出＋本セッション mtime 実測（一致） |
 | 11:5x | 本セッション第1grep: TODO V170 = `[ ]`（＝この時点では完了記録が未反映で重複に気づけず） | 本セッション grep 出力 |
 | 12:01:56 | TODO 最終更新後 第2grep: V170 = `[x] 完了 26,322B` → 重複を検知 | 本セッション grep 出力 + TODO LastWriteTime |
-| 12:27:57 | 復元ファイル `v182_asset_integration.A_completed_0748.md` = 26,322 B を確認 | 本セッション Get-Item |
+| 12:27:57 | 復元ファイル `v182b_asset_integration_completed_0748.md` = 26,322 B を確認 | 本セッション Get-Item |
 | 12:29 | 他セッションから注意依頼（本セッション ID 指定・3点依頼） | `warn_duplicate_v170_v172.md` |
 
 ## 3. 独自出典マップ（Q9-Q12 入力・将来の統合再実行用・本セッション glob 実測）
@@ -43,12 +43,12 @@ V170 正本 = A側成果物 `tmp/re/v182_asset_integration.A_completed_0748.md`�
 
 1. V170 はA側で 07:48 に完走済み。本セッションは spawn 時に TODO が `[ ]` だったため重複に気づかず、11:52:33 に成果物を上書きする事故を1件起こした（A側がバイト一致で復元済み）。
 2. 本セッションは依頼3点（v182/v184 非改変・TODO 非編集・知見は新規ファイル）を遵守し、独自確認事項のみ本ノートに保存した。
-3. 再統合が要る場合の正本は A側 `v182_asset_integration.A_completed_0748.md`、入口は §3 の出典マップ。
+3. 再統合が要る場合の正本は A側 `v182b_asset_integration_completed_0748.md`、入口は §3 の出典マップ。
 
 ## 5. 残留不明点
 
 - R-a: 親セッションが spawn 前に `opencode.db` の `session_v2.idle_outcome` を照合する運用がなく重複が起きた（規約改善提案＝照合手順の追加要否は親判断）。
-- R-b: `tmp/re/v182_asset_integration.md` 本体は当面 648 B の PLACEHOLDER のまま（正の集約先・削除の可否はA側/親の判断。本セッションは依頼により不干渉）。
+- R-b: `tmp/re/v182a_asset_integration.md` 本体は当面 648 B の PLACEHOLDER のまま（正の集約先・削除の可否はA側/親の判断。本セッションは依頼により不干渉）。
 - R-c: A側復元ファイルと元 A側成果物の**バイト一致はA側の DB 照合結果による**（本セッションは 26,322 B のサイズ一致のみ独立確認。sha256 比較は未実施）。
 
 ## 6. 自己検証

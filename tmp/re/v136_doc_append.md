@@ -113,7 +113,7 @@ V81 §7-7 の残点 7 に挙がった無名 gap 関数の新实例 10 件（I1�
 | `v140_e8_66_finalization.md`（新規 66 件 = 確定 60 / 保留 6 / 除外 0、A 節 64 件 = A41/B15/C8、報告書改訂不要） | (4c) と数値体系 | **矛盾なし** — 本タスクで 66 件リストと I1–I10 の重複 **0/10** を機械照合（`0x40DF80` は A 節 pass 150 側）。v140 自身が「(2)(4b) は独立再検証と一致」と宣言 | **V140 突合行を追加**（整合の明示） |
 | `v132_exception_dispatcher.md`（opcode table 533 行 / 第 2 センチネル opid `0x1171`） | §70.16 (4c) | **無関係（別トピック）・矛盾なし** — 同ファイルは全 361 行で「533 行」は opcode_table.json の行数を指す | 該当なし |
 | `v133` ファイル | 参照予定 | **不存在**（`tmp/re/` に v133–v136 の既存ファイル無し。v132 の次は v137） | 該当なし |
-| `v_data_relmap.md` L49 / L117 / L254 | 「(4c) 追記案は V136 で承認待ち」「台帳追記提案（v96 (d)）は V136 承認待ちのまま未適用」 | **整合**（本タスクがまさにその適用提案）。L254 の「V140 未着手」は同ファイル作成時点の記述で現状（v140 完了）より古いが docs 本体に波及しないため提案修正不要 | 該当なし（親セッション判断で L254 更新可） |
+| `x001_data_relmap.md` L49 / L117 / L254 | 「(4c) 追記案は V136 で承認待ち」「台帳追記提案（v96 (d)）は V136 承認待ちのまま未適用」 | **整合**（本タスクがまさにその適用提案）。L254 の「V140 未着手」は同ファイル作成時点の記述で現状（v140 完了）より古いが docs 本体に波及しないため提案修正不要 | 該当なし（親セッション判断で L254 更新可） |
 
 **総合判定: 補正あり（5 箇所 C1–C5）＋追記 3 箇所（L4 / V140 突合 / 767 注記）。v96 (d)-1/-2 の数値（10 件の entry・pad・terminator・収録段階）は全面的に維持。**
 
@@ -138,6 +138,6 @@ V81 §7-7 の残点 7 に挙がった無名 gap 関数の新实例 10 件（I1�
 |---|---|
 | **本成果物（新規）** | `C:\Users\hiroki.kogarumai\Oblivion_Android\tmp\re\v136_doc_append.md`（UTF-8 / CRLF） |
 | VA 再検証スクリプト（新規・%TEMP%） | `%TEMP%\opencode\v136_verify.py` → `v136_verify_out.txt`（10/10 PASS: pad 12/12/1/14/11/3/2/6/5/8、terminator アドレスも v96 完全一致） |
-| 読取のみの参照 | `docs/RE_EXE_REPORT.md` §70.16、`tmp/re/v96_gap_instances_crosscheck.md`、`v127_labelless_cat3.md`、`v140_e8_66_finalization.md`、`v132_exception_dispatcher.md`、`v_data_relmap.md`、`%TEMP%\opencode\func_list_new.txt`（読取専用・無改変）、`docs/Oblivion_decompiled.c`（ヘッダ検索のみ）、`v86_unlabeled_scan.txt` |
+| 読取のみの参照 | `docs/RE_EXE_REPORT.md` §70.16、`tmp/re/v96_gap_instances_crosscheck.md`、`v127_labelless_cat3.md`、`v140_e8_66_finalization.md`、`v132_exception_dispatcher.md`、`x001_data_relmap.md`、`%TEMP%\opencode\func_list_new.txt`（読取専用・無改変）、`docs/Oblivion_decompiled.c`（ヘッダ検索のみ）、`v86_unlabeled_scan.txt` |
 | 独立再検証の結果 | 台帳収録 0/10・decompiled ヘッダ収録 0/10・V86 収録 10/10・V127 Cat-3 採用 10/10・V140 66 件との重複 0/10・EXE 直前境界 10/10 PASS |
 | 未実施（禁止事項） | docs 本体の編集、git、`TODO_re49.md` / `session-memory.json` / `plan.md` / `func_list_new.txt` の編集、既存 tmp/re ファイルの上書き |

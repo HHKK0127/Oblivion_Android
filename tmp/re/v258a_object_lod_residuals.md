@@ -1,6 +1,6 @@
 # V258 — オブジェクト LOD 残点束（5件）（Oblivion.exe v1.2.0416 Steam）
 
-- 出典: `tmp/re/v255_object_lod_structure.md`（残点 V-255-1..5 に対応・serial 250/V250 中）
+- 出典: `tmp/re/v255a_object_lod_structure.md`（残点 V-255-1..5 に対応・serial 250/V250 中）
 - 手法: EXE 静的解析（capstone 5.0.7・selftest 4/4 PASS 着手時・pe_selftest T1..T4）＋ 実素材
   `D:\Cargo\Other\Oblivion\BSA\bsa_Extraction\distantlod\`（.lod 921 / .cmp 1）＋ BSA 索引（読取のみ）
 - クリーンルーム: 外部逆コンパイル由来コード未参照。結論は EXE 命令・実データからのみ導出。

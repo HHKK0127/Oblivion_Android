@@ -1,4 +1,4 @@
-# v75a Findings — Oblivion.exe (v1.2.0416 Steam) RE 台帳
+# v075a Findings — Oblivion.exe (v1.2.0416 Steam) RE 台帳
 
 Harness self-test: **PASS** — `ctx.rd(0x504050,8) = 51 8b 4c 24 18 8b 54 24`（期待値 `518b4c24188b5424` と一致）。
 手法: すべての EXE 読み取りは `probe_harness.Ctx`。全 .text ディスセンは capstone 5.0.7（x86-32、`skipdata=True`、`detail=True`、2,257,987 命令、`text_end = 0xA27C39` まで到達を検証済み）。decompiled.c は行単位（`enumerate(f,1)`）で検索。名前は annotate_db.json（368 件）。

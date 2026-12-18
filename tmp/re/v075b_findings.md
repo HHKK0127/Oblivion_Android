@@ -2,7 +2,7 @@
 
 - 調査日: 2026-10-24
 - 対象: Oblivion.exe (Steam v1.2.0416, ImageBase 0x400000, capstone 5.0.7 / 32bit)
-- ガード: `python probe_harness.py selftest` → **ALL PASS**（bytes@0x504050, bytes@0x4FB580, string@0xA7035C, opid 0x0015→0x504560）、v75b probe 冒頭バイトゲート 2/2 一致
+- ガード: `python probe_harness.py selftest` → **ALL PASS**（bytes@0x504050, bytes@0x4FB580, string@0xA7035C, opid 0x0015→0x504560）、v075b probe 冒頭バイトゲート 2/2 一致
 - 前提: 本ファイルのみ新規作成。既存ファイルの変更なし。
 
 ---

@@ -1,4 +1,4 @@
-# v286_tail_payload_bundle.md — serial 277（tail ペイロード末尾束・2件）
+# v962_tail_payload_bundle.md — serial 277（tail ペイロード末尾束・2件）
 
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（subagent 起動が 4 連続 upstream error のため手段変更。AGENTS.md ループガード「3回同じ結果なら手段を変える」準拠）
 - 出典: tmp/re/v283_slg_model_tail_bundle.md 残点①②。EXE=Oblivion.exe v1.2.0416 Steam（capstone 5.0.7・セクション個別 VA 換算）

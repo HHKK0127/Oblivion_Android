@@ -5,7 +5,7 @@
 - 来歴:
   - `[capstone]` = capstone 5.0.7（`uv run --with capstone python`）PE `.text` 線形逆アセンブル＋生 `68 BB 0F 00 00`（push 0xFBB）走査。probe `D:\re\v698_probe1.py`〜`probe4.py`（全 EXIT=0）、出力 `D:\re\out\v698_probe{1,2,3,4}.txt`。本稿のアドレスはすべてこれ。
   - `[XML]` = `tools/BSAFileExtractor/extracted/menus/chargen/race_sex_menu.xml`（toggle template 102 L404-548、slider template 103 L565-667）。
-  - `[prior]` = `tmp/re/v353_chargen_page_ruling.md`（user13=0xFBB=4011/enabled）・`v353_racsex_page_slider.md`（fn 0x5C34D0）・`v615_builder_slot11_recount_projects_ruling.md`（builder 0x5CA010 の user13×6）・`v616_v615_self_correction_user0_read_ruling.md`（V-616-3）・`v664`（無効=子 image alpha 128）・`v676 §3`・`v686 §e`・`v559`（StatsMenu の user13 再利用）。
+  - `[prior]` = `tmp/re/v353a_chargen_page_ruling.md`（user13=0xFBB=4011/enabled）・`v353b_racsex_page_slider.md`（fn 0x5C34D0）・`v615_builder_slot11_recount_projects_ruling.md`（builder 0x5CA010 の user13×6）・`v616_v615_self_correction_user0_read_ruling.md`（V-616-3）・`v664`（無効=子 image alpha 128）・`v676 §3`・`v686 §e`・`v559`（StatsMenu の user13 再利用）。
   - `%TEMP%` に成果物なし。Ghidra 由来の根拠は 0 件（全 capstone＋XML）。
 - 判定語彙: `[確定(命令)]` / `[確定(XML)]` / `[部分確定]` / `[未確定]`。範囲は半開区間。
 

@@ -3,7 +3,7 @@
 - 対象: `Oblivion.exe` 1.2.0416 md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（read-only）／objdump `D:\re\objdump_text.txt` md5 `e32d8669108dab85c334ce1a8d6f9f7c`（再生成なし）／XML `tools/BSAFileExtractor/extracted/menus/main/hud_main_menu.xml`（889 行）。
 - 手段: dump の grep/awk 実読 ＋ exe の PE 直読（vtable・`push` 即値・RTTI 文字列）。`app/`・`rust/`・`tools/` 非接触。mcpx/Ghidra 不使用。
 - 判定語: `[確定(命令)]` / `[確定(アドレス)(negative)]` / `[部分確定]` / `[未確定]`。
-- 先行: `tmp/re/v_spell_870.md`（#246・同じ経路を別セッションで裁定）。本便は #251 用に **詠唱キー側／クリック側の分離**と **0 件時**を独立に再測し、0 件主張を 2 手段（exe 絶対 dword 検索＋dump grep）で裏取りしたもの。
+- 先行: `tmp/re/x004_spell_870.md`（#246・同じ経路を別セッションで裁定）。本便は #251 用に **詠唱キー側／クリック側の分離**と **0 件時**を独立に再測し、0 件主張を 2 手段（exe 絶対 dword 検索＋dump grep）で裏取りしたもの。
 
 ---
 

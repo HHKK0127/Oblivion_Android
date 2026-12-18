@@ -19,7 +19,7 @@
 | v281 | `tmp/re/v281_slg_cleanup_bundle.md` | 件1（ChangeData{+0 要求dword,+4 tail}・double buffer [SLG+0]/[+4]）L13-30 |
 | v282 | `tmp/re/v282_slg_tail_bundle.md` | 件2-1（459AF0 読取: type '0'..'3'＋要求 bit 適用）L54-64 / 件2-2（ドライバ位置づけ）L66-74 |
 | v283 | `tmp/re/v283_slg_model_tail_bundle.md` | 件2（tail フレーム `<u16 size><byte+2 '0'..'3'><byte+3 0x5Bゲート>+payload`・4cc 負）L57-89 / **件3-2（変更側 band＝save 変更名テーブル・file bit30）L99-101** |
-| v286 | `tmp/re/v286_tail_payload_bundle.md` | 件1（0x5B 境界＝ExtraSound・sub<0x5B は flags bit2/bit4 分岐）L9-25 / 件2（452D60 の 0x80000008＝bit3\|bit31 清去）L27-37 |
+| v286 | `tmp/re/v962_tail_payload_bundle.md` | 件1（0x5B 境界＝ExtraSound・sub<0x5B は flags bit2/bit4 分岐）L9-25 / 件2（452D60 の 0x80000008＝bit3\|bit31 清去）L27-37 |
 | v289 | `tmp/re/v289_extra_space_bundle.md` | **件1-1（12B entry = TESForm ChangeFlags 台帳エントリ）L11 / 件1-2（消去・除去経路・LoadGame dispatch 0x466576..）L19-31** / 件3（0x5B 以上 12B フレーム）L131-139 |
 | v297 | `tmp/re/v297_changeflags_ledger_bundle.md` | **件3（pass2: bit3 tombstone→bit11 再発行・bit31 フレーム・bit23 +4・bit1\|2 スキップ）L8-28** / 件1（pending [ctx+0x50]＝changeFlags 写し）L30-36 |
 | v299 | `tmp/re/v299_pending_mask_setter.md` | dispatch fn 0x4662C9（E8 caller ゼロ＝jump table 到達）L15 |

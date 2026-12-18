@@ -155,7 +155,7 @@ else    DAT_00b43070 = 1;  // → DAT_00b43073 = 0
 |---|---|---|
 | (a) `rd()` の .rdata/.data 0x600 シフト | **解消済み（V78）** | v76 追記のとおり .data 定数 = `0x401400`（file_off = VA − 0x401400）を確定済み。本セッションでも `.data` 参照を VMA = printed + 0x400000 で解決して全一致（P1/P4 でも同一換算を使用） |
 | (b) `dec_index` ヘッダ正規表現 | **解消済み（V77）** | `probe_harness.Ctx.dec_index`（property）の実装を実読: `HDR = re.compile(r"^// (FUN_[0-9a-fA-F]+) @ 0x")` → **ヘッダコメント起点・lowercased・20,465 件**（docstring に明記）。旧「split-signature 型欠落872件」は解消 |
-| (c) entry162 マーカー前後の区分 | **確定** | opcode テーブル（base `0xB0AF48`, stride 0x28, 532 エントリ）を opid 実測: **idx0..30 = opid `0x0000..0x001E`（イベント/ブロック型 31件）／ idx31..162 = opid `0x0100..0x0183`（コンソールコマンド 132件、末尾 idx162 = マーカー `ADD NEW CONSOLE COMMANDS BEFORE THIS ONE!!!` @opid 0x0183）／ idx163..531 = opid `0x1000..0x1170`（スクリプト関数 369件）**。境界検証: idx0..161 の opid max = `0x0182`（≥0x1000 は **0 件**）、idx163..531 の min = `0x1000`（<0x1000 は **0 件**）→ **帯の分離は完全**（31+132+369 = 532 ✓）。マーカー名の指示「console commands をこの前に追加」は 0x01xx 帯=console と整合（v75a の「console 0x100-0x183」も一致）。 |
+| (c) entry162 マーカー前後の区分 | **確定** | opcode テーブル（base `0xB0AF48`, stride 0x28, 532 エントリ）を opid 実測: **idx0..30 = opid `0x0000..0x001E`（イベント/ブロック型 31件）／ idx31..162 = opid `0x0100..0x0183`（コンソールコマンド 132件、末尾 idx162 = マーカー `ADD NEW CONSOLE COMMANDS BEFORE THIS ONE!!!` @opid 0x0183）／ idx163..531 = opid `0x1000..0x1170`（スクリプト関数 369件）**。境界検証: idx0..161 の opid max = `0x0182`（≥0x1000 は **0 件**）、idx163..531 の min = `0x1000`（<0x1000 は **0 件**）→ **帯の分離は完全**（31+132+369 = 532 ✓）。マーカー名の指示「console commands をこの前に追加」は 0x01xx 帯=console と整合（v075a の「console 0x100-0x183」も一致）。 |
 
 ---
 

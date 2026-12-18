@@ -25,7 +25,7 @@
 1. `00_numbering_ledger.md` v763 行（`:400`）: 「同一欄・layout 勝ち」に `[確定(命令)(negative)]`（v768 訂正 = **別オブジェクト**（parallax=NiNode C / render=layout 子 `edi` vt `0xA3FC04`）＋**条件付き** store `[esp+0x17]==0 && [font+0x14]==0`。D6 は `parallax_x_` を残す）。
 2. `00_numbering_ledger.md` v771 行（`:476`）: 「挿入を無視すると 41 件」に `[確定(命令)(negative)]`（`#BSSTREAMHEADER#` は **condexpr トークン（バイト無し）**、通過数はバージョン分岐。v776）。
 3. `tmp/re/v788_depth_parent.md`（`:133`）: 「親 1 回で等価」に `[確定(命令)(negative)]`（直下 `:134` 訂正 = per-image）。
-4. `tmp/re/v745_d10_9slice_uv.md` §3': Center の `cropx`/`cropy` を `–` → **`0(未設定)`** に明示（9/9 セルの crop が埋まる）。
+4. `tmp/re/v745a_d10_9slice_uv.md` §3': Center の `cropx`/`cropy` を `–` → **`0(未設定)`** に明示（9/9 セルの crop が埋まる）。
 
 ### 2.5 追加走査の修正（パターン 8/9/10、2026-12-09 第 2 便）
 

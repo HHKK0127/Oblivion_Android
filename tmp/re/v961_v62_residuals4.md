@@ -1,4 +1,4 @@
-# v283_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v62 残件4点（2026-11-04）
+# v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v62 残件4点（2026-11-04）
 
 - 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼1 [優先度 P1]（出典 `tmp/re/v62_v59_residuals.md` §6 残点）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / 7,898,624 B
