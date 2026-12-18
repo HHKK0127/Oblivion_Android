@@ -50,6 +50,7 @@ RACE SNAM   RACE+0x2fc         2 B / u16 LE    0x52da69..0x52da7f (FUN_0052d800)
   - RACE 側 [確定(命令)]:
     - コンストラクタ `0x52b84a xor ebx,ebx` → `0x52b8d0 66 89 9d fc 02 00 00 mov WORD PTR [ebp+0x2fc],bx`（SNAM=0 初期化）。
     - 複製（`FUN_0052bf20` 末尾）: `0x52c836..0x52c844` で `0x29c` の係数ブロック 4 セルを `FUN_005528f0` で複製した直後、`0x52c849 66 8b 86 fc 02 00 00 mov ax,WORD PTR [esi+0x2fc]` / `0x52c853 66 89 87 fc 02 00 00 mov WORD PTR [edi+0x2fc],ax`。
+      - 訂正（v1004）: `0x52c849..0x52c853` は関数 `0x52c460` 内（slot `+0xb4` 複製）。上記の「`FUN_0052bf20` 末尾」は関数境界の誤記であり、`0x52bf20` は `0x52c457` で ret するセーブ関数。[確定(命令)](tmp/re/v1004_facegen_residual_ab.md)
     - 比較・再生成（`FUN_0052c870` 末尾）: `0x52cb98 call 0x551990`（RACE 係数ブロック 2×2 の比較。`FUN_00551990` は全セル一致で 0 を返す）。`0x52cba2 test al,al; 0x52cba4 je 0x52cbc3`。
       - 一致しない（al!=0）経路: `0x52cba6 push 0; 0x52cba8 call 0x47df80` → `0x47df80` は `_rand()`（引数 0 は `0x9859dd` = rand へ jmp; 引数!=0 は seed して rand）、`0x52cbb0 66 89 87 fc 02 00 00 mov WORD PTR [edi+0x2fc],ax` で **乱数下位 16 bit を書き戻す**。
       - 一致（al==0）経路: `0x52cbc3 mov dx,[edi+0x2fc]; 0x52cbca cmp dx,[ebx+0x2fc]; 0x52cbd4 setne al`。
