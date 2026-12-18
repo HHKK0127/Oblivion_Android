@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-19 (17) — #304 前提訂正 note・#273 滞留 hunk 取り込み・app/ 保持解除・CI 838 赤原因の A 系修正
+
+- **v1006 commit（`31b7b6b4`、local・未 push）**: `tmp/re/v1006_304_design.md` を単独 commit（225 行、precheck OK）。
+- **tsumugi #304 訂正 note（version 2、todo）**: exe console 表 131 件に equip/unequip は無く、原作は script 関数 EquipItem `0x10EE`（handler `0x5162B0`）/ UnequipItem `0x10EF`（`0x5164C0`）。題名を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替え。`renderer.cpp:1203-1210` の stub は app 独自 debug console `cmdEquip`/`cmdUnequip` の callback で原作 script 関数とは無関係と 1 行記載。
+- **#273 滞留 hunk の持ち主調査**: #273（lane:book）の未完 hunk。`49f265cd` 本文に「size resolver は別レーン分として残す」、`tmp/re/v948_status_report.md:122` に「他レーン hunk（#273、13 行）」。#273 は done（v12、最終 activity 2026-12-15 12:22 JST）、lane:book の最終 activity 18:16 JST・最終 commit 19:42 JST（`6805345c`）。12-16 以降 lane:book の session/commit/in_progress 無し → 放棄相当。未追跡 `rust/crates/bsa-core/examples/list_paths.rs` も #273 調査用。
+- **hunk 検証と取り込み（`91194fea`、local・未 push）**:
+  - `book_image_path.h` は `#pragma once`、`bookImageArchivePath` は inline 純関数で `Book/`→`textures/menus/book/` 小文字化を実装（宣言だけの空マップではない）。`book_image_token_tests.cpp:159-170` の 5 ケースで検証済み。初期化順依存なし。
+  - `app/src/main/cpp/engine/renderer.cpp` のみ別 commit（+12/-1、`Renderer::initGameSystems` の setImageSizeResolver ラムダ）。`session-memory.json` は含めず、`list_paths.rs` は `tmp/re/_scratch/list_paths.rs` へ移動（削除せず gitignore 対象）。
+  - `precheck.py` OK。**app/ 保持解除**（`git status --short -- app/ rust/` 空、残る追跡変更は `.github/memory/session-memory.json` のみ）。
+- **CI run 838（`914eaa07`）failed**: `gen_data_tsv --check` が `corpus_index.tsv` / `evidence.tsv` 不一致（v1004/v1005/v1006 commit 後に A 系未再生成）。**修正 `0dabd2eb`（local・未 push）**: A 系再生成（corpus_index 812→815 rows、evidence 1942→1951 rows、claims 50757 不変、A 合計 11,551,628 bytes）、`test_data_tsv.py`/`test_gen_data_tsv.py` 期待件数追随。
+- **ローカル検証（`0dabd2eb`）**: `OBLIVION_ALLOW_WSL=1 bash tools/host_tests/run_host_tests.sh` → **HOST_EXIT=0、57 suites PASSED / 0 failed / 0 skipped**（`BookImageTokenTests`・`BookImageCacheTests` 10/10 含む）。`gen_data_tsv --check` / `test_data_tsv` / `test_gen_data_tsv` / `precheck.py` OK。
+- **未 push**: `31b7b6b4`・`91194fea`・`0dabd2eb`（`origin/master == 914eaa07`）。CI 再確認は push 後。
+- **M1/M2**: `tmp/re/v1007_288_design.md`（#288 設計）・`tmp/re/v1008_304_residual.md`（#304 残差）を並行実行中。L1→L2→L3 は M1/M2 完了後に開始予定。
+
 ## 2026-12-18 (16) — push/CI 837 緑・R1/R2 commit・v1002 追記訂正・tsumugi #298/#295 note
 
 - **push / CI**: `a8265e69`・`e523e26c` を push。`origin/master == e523e26c`、`tsumugi sync --apply` は `added=0`。**Android CI run 837 success（10m 4s）/ Real-data gates run 376 success**。
