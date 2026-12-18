@@ -7,6 +7,115 @@ targets: 0xB07BF0, 0x00000000, 0x4040E0, 0xB35574, 0x00000001, 0x00B06704, 0x004
 evidence: 本文参照
 created: 2026-11-01
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- PE マップ: image_base 0x400000 / .text VA 0x401000 raw 0x400 / .rdata VA 0xA28000 raw 0x627200 / .data VA 0xB02000 raw 0x700C00（VA−file_off = 0x400C00(.text) / 0x400E00(.rdata) / 0x401400(.data)、v209 §1.1 と一致）"}
+  - {target: -, status: hypothesis, text: "| node 0xB06704 実読 | value = `0x3F800000`(1.0f) / +4 name* = `0x00A3D150` → `\"fGlobalTimeMultiplier:General\"` | `v218_1.py` |"}
+  - {target: -, status: hypothesis, text: "| `0x9DC302` の CALL rel32 バイト | `e8 d9 7d a2 ff` → 実ターゲット = 0x9DC307 + (−0x5D8227) = **`0x004040E0`** | `v218_1.py` |"}
+  - {target: -, status: hypothesis, text: "| VA `0x4000E0`（文書表記どおりの場所） | **PE ヘッダ域（file 0xE0 = 全ゼロ）＝コード無し**。誤記確定 | `v218_1b.py` |"}
+  - {target: -, status: hypothesis, text: "| `FUN_004040E0` 本体 | `cmp [ecx+0x110],0 / lea edi,[ecx+0x10C]` → リスト走査 → name 同士を `0x98262D` 比較 → 重複時 `0xA2FAB0` メッセージ / 非重複なら `0x446CB0` prepend。**name は \"Key:Section\" 全文のまま比較・保持（':' 分割なし）** | `v218_1.py` |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00419A70` | `mov [esi+4],name / mov [esi],value(raw32)` → `test name` → `mov ecx,0xB35574; call 0x55E000`(dup) → `0x412D30`(insert)。**dword+string 版 Setting 登録** | `v218_1.py` |"}
+  - {target: -, status: hypothesis, text: "| `FUN_0041BAE0` | `fld [esp+0x20]; fstp [esi]; [esi+4]=name` → 0xB35574 経路は FUN_00419A70 と同一。**float 版のみ** | `v218_1.py` |"}
+  - {target: -, status: hypothesis, text: "| call 網羅数（cache/call_targets） | `0x419A70` = **1,312** / `0x41BAE0` = **992** / `0x4040E0` = **637** / `0x412D30` = 47 / `0x55E000` = 308 | `v218_1b.py` |"}
+  - {target: -, status: hypothesis, text: "## §43 0x00B06704 = GMST fGlobalTimeMultiplier（dt 乗算係数の正体）"}
+  - {target: -, status: hypothesis, text: "| +0x04 | 0x00B06704 | **1.0f** | **GMST fGlobalTimeMultiplier の値（dt 乗算係数）** |"}
+  - {target: -, status: hypothesis, text: "つまり 0x00B06704 は **GMST（Game Setting）「fGlobalTimeMultiplier」（セクション General）の値**で、"}
+  - {target: -, status: hypothesis, text: "## §43 0x00B06704 = INI 既定値レジストリノード fGlobalTimeMultiplier:General（dt 乗算係数の正体）"}
+  - {target: -, status: hypothesis, text: "※分類訂正（V208/V218）: これは GameSetting map（0xB35574）の GMST ではなく"}
+  - {target: -, status: hypothesis, text: "INI 既定値レジストリ（container 0xB07BF0）のノードである。旧「GMST」表記は誤り。"}
+  - {target: -, status: hypothesis, text: "| +0x04 | 0x00B06704 | **1.0f** | **INI レジストリノード fGlobalTimeMultiplier:General の値（dt 乗算係数）** |"}
+  - {target: -, status: hypothesis, text: "つまり 0x00B06704 は **INI 既定値レジストリのノード「fGlobalTimeMultiplier:General」の値**で、"}
+  - {target: -, status: hypothesis, text: "### 1-2 訂正ドラフト (B): §43.2 の `CALL 0x004000E0` 誤記（L7893）"}
+  - {target: -, status: hypothesis, text: "009dc302 e8 d9 7d a2 ff CALL 0x004000E0 ; 名前付き設定の登録ヘルパ"}
+  - {target: -, status: hypothesis, text: "009dc302 e8 d9 7d a2 ff CALL 0x004040E0 ; INI 既定値登録ヘルパ INI_REG_ADD（容器 0xB07BF0。旧 0x004000E0 は誤記。rel32 実測 = 0x9DC307−0x5D8227 = 0x4040E0、V208/V218）"}
+  - {target: -, status: hypothesis, text: "補足: VA 0x004000E0 は PE ヘッダ域（file 0xE0・全ゼロ）でコードが存在しない（`v218_1b.py`）。§52 周辺の訂正注記（L9642「§43.2 の `CALL 0x004000E0` は `0x4040E0` の誤記 [訂正]」）は**本ドラフトで本文側にも反映**する。"}
+  - {target: -, status: hypothesis, text: "1. **分類**: EXE 実在の **INI 既定値レジストリノード**（container 0xB07BF0、登録ヘルパ FUN_004040E0=INI_REG_ADD、site 0x9DC302）。GLOB でも GameSetting map の GMST でもない（GameSetting map 0xB35574 への 2,304 登録点に ':' 名 0 件、V208 §2.1/V218 項1）。"}
+  - {target: -, status: hypothesis, text: "- `FUN_0041BAE0(this, name, f32_default)` = **Setting 登録（float 版）**: `fstp [this]; this[1] = name; 0xB35574 dup-check(0x55E000) → insert(0x412D30)`（重複時は `\"Setting key '%s' already used in map.\\n...\"`(0xA32490) を FUN_004a7a60 に出力）。"}
+  - {target: -, status: hypothesis, text: "- `FUN_00419A70(this, name, raw32_default)` = **同系の dword+string 版**（`[this]=raw32; [this+4]=name` → 0xB35574 経路は float 版と同一）。**s50 の static 登録スタブ群（2,056 件）は実体がこちら**（call 1,312 箇所）。float 版 0x41BAE0 は 992 箇所。両者重複なし（V160 §2-2）。"}
+  - {target: -, status: hypothesis, text: "`copilot_ini_registries.txt`（L6-8）は `registry 0x00B07BF0 : 557 nodes, 36 sections` として"}
+  - {target: -, status: hypothesis, text: "| # | キー（\"Key:Section\" 全文） | node VA | value（.data 実読） | 文字列 VA | INI_REG_ADD site（call 0x4040E0） | name 分類 thunk（`mov ecx,node; jmp 0x403BC0`） |"}
+  - {target: -, status: hypothesis, text: "| 1 | `bUseConstant:bLightAttenuation` | 0x00B08138 | 0x00000000 | 0x00A4332C | 0x009E2262 | 0x009B30D0 |"}
+  - {target: -, status: hypothesis, text: "| 2 | `bUseLinear:bLightAttenuation` | 0x00B08140 | 0x00000000 | 0x00A4334C | 0x009E22C2 | 0x009B3100 |"}
+  - {target: -, status: hypothesis, text: "| 3 | `bUseQuadratic:bLightAttenuation` | 0x00B08148 | 0x00000001 | 0x00A4336C | 0x009E2322 | 0x009B3130 |"}
+  - {target: -, status: hypothesis, text: "| 4 | `fFlickerMovement:bLightAttenuation` | 0x00B08150 | 0x41000000 (8.0f) | 0x00A4338C | 0x009E2382 | 0x009B3160 |"}
+  - {target: -, status: hypothesis, text: "| 5 | `uLinearMethod:bLightAttenuation` | 0x00B08158 | 0x00000001 | 0x00A433B0 | 0x009E23E2 | 0x009B3190 |"}
+  - {target: -, status: hypothesis, text: "| 6 | `uQuadraticMethod:bLightAttenuation` | 0x00B08160 | 0x00000002 | 0x00A433D0 | 0x009E2442 | 0x009B31C0 |"}
+  - {target: -, status: hypothesis, text: "| 7 | `fLinearValue:bLightAttenuation` | 0x00B08168 | 0x40400000 (3.0f) | 0x00A433F4 | 0x009E24A2 | 0x009B31F0 |"}
+  - {target: -, status: hypothesis, text: "| 8 | `fQuadraticValue:bLightAttenuation` | 0x00B08170 | 0x41800000 (16.0f) | 0x00A43414 | 0x009E2502 | 0x009B3220 |"}
+  - {target: -, status: hypothesis, text: "| 9 | `fConstantValue:bLightAttenuation` | 0x00B08178 | 0x00000000 | 0x00A43438 | 0x009E2562 | 0x009B3250 |"}
+  - {target: -, status: hypothesis, text: "| 10 | `bOutQuadInLin:bLightAttenuation` | 0x00B08180 | 0x00000000 | 0x00A4345C | 0x009E25C2 | 0x009B3280 |"}
+  - {target: -, status: hypothesis, text: "| 11 | `fLinearRadiusMult:bLightAttenuation` | 0x00B08188 | 0x3F800000 (1.0f) | 0x00A4347C | 0x009E2622 | 0x009B32B0 |"}
+  - {target: -, status: hypothesis, text: "| 12 | `fQuadraticRadiusMult:bLightAttenuation` | 0x00B08190 | 0x3F800000 (1.0f) | 0x00A434A0 | 0x009E2682 | 0x009B32E0 |"}
+  - {target: -, status: hypothesis, text: "- 登録 site パタテンは正規の `push node; mov ecx,0xB07BF0; mov [esp+10],0; call 0x4040E0`"}
+  - {target: -, status: hypothesis, text: "（CRT 初期化帯 0x9E22xx–0x9E26xx、64 B 間隔で整列）— **通常の静的ノード群であり wrapper 経由ではない**。"}
+  - {target: -, status: hypothesis, text: "- v208 §1.2 の「node 0xB08138–0xB08190」表記は **node が 8 B 間隔で 13 個並ぶうち 12 個**が該当"}
+  - {target: -, status: hypothesis, text: "（0xB08164 は uQuadraticMethod ノードの name* スロットでありノードではない。実測済）。"}
+  - {target: -, status: hypothesis, text: "- `fAlpha:Water`（文字列 0x00A3F43C）: 0x0049D534 `push 0xA3F43C; mov ecx,0xB3524C; call 0x404850`"}
+  - {target: -, status: hypothesis, text: "→ FUN_00404850 は `[esi]=f32; [esi+4]=name; mov ecx,0xB07BF0; call 0x4040E0`（**node は実行時生成**、静的 node 無し）"}
+  - {target: -, status: hypothesis, text: "- `uSurfaceTextureSize:Water`（文字列 0x00A3F4C4）: 0x0049DD5D `push 0xA3F4C4; mov ecx,0xB35264; call 0x444060`"}
+  - {target: -, status: hypothesis, text: "→ FUN_00444060 は `[esi]=dword; [esi+4]=name; mov ecx,0xB07BF0; call 0x4040E0`（同上）"}
+  - {target: -, status: hypothesis, text: "**解明。** bLightAttenuation 12 件はすべて INI 既定値レジストリ 0xB07BF0 への**実登録**（site 0x9E2262–0x9E2682）。"}
+  - {target: -, status: hypothesis, text: "# 補遺1 (V218): bLightAttenuation セクション 12 件 — registry 0x00B07BF0 に実登録"}
+  - {target: -, status: hypothesis, text: "# 登録 site は CRT 初期化帯 0x9E2262..0x9E2682（64B 間隔）、node は .data 静的 8B 構造。"}
+  - {target: -, status: hypothesis, text: "# name 分類 thunk（mov ecx,node; jmp 0x403BC0）は 0x9B30D0..0x9B32E0 に併設。"}
+  - {target: -, status: hypothesis, text: "bOutQuadInLin = 0x00000000 ; hex bits=0x00000000 node=0x00B08180 site=0x009E25C2"}
+  - {target: -, status: hypothesis, text: "bUseConstant = 0x00000000 ; hex bits=0x00000000 node=0x00B08138 site=0x009E2262"}
+  - {target: -, status: hypothesis, text: "bUseLinear = 0x00000000 ; hex bits=0x00000000 node=0x00B08140 site=0x009E22C2"}
+  - {target: -, status: hypothesis, text: "bUseQuadratic = 0x00000001 ; hex bits=0x00000001 node=0x00B08148 site=0x009E2322"}
+  - {target: -, status: hypothesis, text: "fConstantValue = 0x00000000 ; hex bits=0x00000000 node=0x00B08178 site=0x009E2562"}
+  - {target: -, status: hypothesis, text: "fFlickerMovement = 8 ; f32 bits=0x41000000 node=0x00B08150 site=0x009E2382"}
+  - {target: -, status: hypothesis, text: "fLinearRadiusMult = 1 ; f32 bits=0x3F800000 node=0x00B08188 site=0x009E2622"}
+  - {target: -, status: hypothesis, text: "fLinearValue = 3 ; f32 bits=0x40400000 node=0x00B08168 site=0x009E24A2"}
+  - {target: -, status: hypothesis, text: "fQuadraticRadiusMult = 1 ; f32 bits=0x3F800000 node=0x00B08190 site=0x009E2682"}
+  - {target: -, status: hypothesis, text: "fQuadraticValue = 16 ; f32 bits=0x41800000 node=0x00B08170 site=0x009E2502"}
+  - {target: -, status: hypothesis, text: "uLinearMethod = 0x00000001 ; hex bits=0x00000001 node=0x00B08158 site=0x009E23E2"}
+  - {target: -, status: hypothesis, text: "uQuadraticMethod = 0x00000002 ; hex bits=0x00000002 node=0x00B08160 site=0x009E2442"}
+  - {target: -, status: hypothesis, text: "# mov ecx,0xB07BF0; call 0x4040E0 で登録。node VA は実行時値のため記載せず site のみ。"}
+  - {target: -, status: hypothesis, text: "fAlpha = 0x00000000 ; f32 bits=0x00000000 (runtime node) site=0x0049D546 via FUN_00404850"}
+  - {target: -, status: hypothesis, text: "uSurfaceTextureSize = 0x00000080 ; hex bits=0x00000080 (runtime node) site=0x0049DD72 via FUN_00444060"}
+  - {target: -, status: hypothesis, text: "**「call 0x4040E0 の全 637 呼出し点を起点に、直前の `push` 操作数（即値なら静的 node / レジスタなら wrapper）を"}
+  - {target: -, status: hypothesis, text: "後追いで解決する」**方式に変えると静的 node 群＋wrapper 経由を同時にカバーできる（wrapper 群は `mov ecx,0xB07BF0`"}
+  - {target: -, status: hypothesis, text: "が wrapper 内にあり、呼出し点の +0x4 以降で解決する必要がある）。"}
+  - {target: -, status: hypothesis, text: "| IAT インポート名走査（.rdata） | `GetPrivateProfileStringA`(名前 0xB00B32) / `GetPrivateProfileIntA`(0xB00C0E) / `WritePrivateProfileStringA`(0xB00B14) の 3 件のみ。**`GetPrivateProfileSectionA` / `SectionNamesA` / `StructA` は 0 件 = 未インポート** |"}
+  - {target: -, status: hypothesis, text: "| `GetPrivateProfileStringA`(IAT 0xA280B4) の呼出し（FF15 パターン） | **4 箇所すべて ReadOne 内**（0x4A88A7 / 0x4A894A / 0x4A8999 / 0x4A8A16） |"}
+  - {target: -, status: hypothesis, text: "| `GetPrivateProfileIntA`(0xA280E4) の呼出し | 5 箇所 = ReadOne 内 3（0x4A88D9 / 0x4A8A8D / 0x4A8AAD）＋ 0x40DFCE（INI バックエンド初期化）＋ 0x53AC86（パス読込: `push 0xA566D0` `push 0xA566C8` の固定リテラル） |"}
+  - {target: -, status: hypothesis, text: "| `WritePrivateProfileStringA`(0xA280B0) の呼出し | 2 箇所 = WriteOne(0x4A879D) ＋ パス書出(0x53AD9E、同じく固定リテラル） |"}
+  - {target: -, status: hypothesis, text: "| ReadOne(0x4A8800) の name 処理 | `call 0x4A78D0`(type 判定) → `call 0x4A8430`(section 抽出) → `call 0x4A8480`(key 抽出) → **登録済み entry->name を ':' 分割した (section,key) で GPP を叩く**（v051 §4.4 と一致） |"}
+  - {target: -, status: hypothesis, text: "| LoadAll(0x4A85A0) | `[edi+0x108]`(hkey/セッション) チェック → `lea esi,[edi+0x10C]` → **登録リスト走査**（`[esi]` entry → `vt+0x10`(ReadOne) thiscall → `[esi+4]` 次へ）。**ファイル側キー列挙は存在しない**（SectionNames 未インポートのため構造上不可能） |"}
+  - {target: -, status: hypothesis, text: "| 17 リテラルの imm32 参照 | 全 11 件代表で **0 件**（v208 の refs=0 と一致）。`W:Display` 等の実体は **`iSize W:Display`(0xA3E304) / `iSize H:Display`(0xA3E314) / `bFull Screen:Display`(0xA3E344) / `iLocation X:Display`(0xA3E35C) / `iLocation Y:Display`(0xA3E370) / `bUse Shaders:Display`(0xA3E3C8) 等の登録済み文字列の +N 先頭**（`.rdata` クラスタ 0xA3E2F0–0xA3E434 で実測）。`Joystick:Controls` = `bUse Joystick:Controls`(0xA2FB18)+5、`Keyboard:Controls` = `bBackground Keyboard:Controls`(0xA2FB30)+12、`Mouse:Controls` = `bBackground Mouse:Controls`(0xA2FB50)+12（Controls クラスタ 0xA2FAF8–0xA2FB6C 実測、`v218_4e.py`）。`Buffer:General`(0xA37857/0xA37877)・`Enable:General`(0xA388E5) も上位キーの部分列 |"}
+  - {target: -, status: hypothesis, text: "- **既定バインディング名テーブル .data 0xB02BB8 = 29 エントリを全数実読**:"}
+  - {target: -, status: hypothesis, text: "| 0 | 0xB02BB8 | `Forward` | 15 | 0xB02BF4 | `Menu Mode` |"}
+  - {target: -, status: hypothesis, text: "| 1 | 0xB02BBC | `Back` | 16 | 0xB02BF8 | `Rest` |"}
+  - {target: -, status: hypothesis, text: "| 2 | 0xB02BC0 | **`SlideLeft`**（0xA2FA58・空白なし） | 17 | 0xB02BFC | `Quick Menu` |"}
+  - {target: -, status: hypothesis, text: "| 3 | 0xB02BC4 | **`SlideRight`**（0xA2FA4C・空白なし） | 18–25 | 0xB02C00–0xB02C1C | `Quick1`…`Quick8` |"}
+  - {target: -, status: hypothesis, text: "| 4–7 | 0xB02BC8–0xB02BD4 | `Use` `Activate` `Block` `Cast` | 26 | 0xB02C20 | `QuickSave` |"}
+  - {target: -, status: hypothesis, text: "| 8 | 0xB02BD8 | `Ready Item`（空白あり） | 27 | 0xB02C24 | `QuickLoad` |"}
+  - {target: -, status: hypothesis, text: "| 9 | 0xB02BDC | `Crouch/Sneak` | 28 | 0xB02C28 | `Grab` |"}
+  - {target: -, status: hypothesis, text: "| 10–14 | 0xB02BE0–0xB02BF0 | `Run` `Always Run` `Auto Move` `Jump` `Toggle POV` | | | |"}
+  - {target: -, status: hypothesis, text: "- **読込側** 0x404610: `mov edx,[esi*4+0xB02BB8]` → `GetPrivateProfileStringA(\"Controls\"(0xA2FAF8), edx, …)`"}
+  - {target: -, status: hypothesis, text: "→ `0x982B96`(strtoul base16) → 3 平面（+0x1B7E/+0x1B9B/+0x1BB8）へ。**ループ `cmp esi,0x1D`(29)。使用名はテーブル由来のみ**。"}
+  - {target: -, status: hypothesis, text: "- **書出側** 0x404400: 同テーブルを `WritePrivateProfileStringA(\"Controls\", …)` へ（v210 §3.2）。"}
+  - {target: -, status: hypothesis, text: "- **空白付き `Slide Left`(0xA6283C) / `Slide Right`(0xA62820) の .text 参照は各 1 件のみ**、"}
+  - {target: -, status: hypothesis, text: "実体は **GMST `sUActnSldleft`/`sUActnSldright` の既定値登録**（0x9F60EF / 0x9F6127:"}
+  - {target: -, status: hypothesis, text: "`push 0xA6283C; push 0xA6282C(\"sUActnSldleft\"); call 0x419A70`）＝**表示名（アクション名）であって INI キーではない**。"}
+  - {target: -, status: hypothesis, text: "| `copilot_ini_crosscheck2.md` の \"A nodes: 572 / 38 sections\" | **単一コンテナ 0xB07BF0 のみ**のノード数。ヘッダ自体が `OblivionStandalone.exe registry 0x00B07BF0` と明記（crosscheck2 L5-8） |"}
+  - {target: -, status: hypothesis, text: "| `copilot_ini_registries.txt` ヘッダ（Standalone 側走査） | `registry 0x00B07BF0 : 557 nodes, 36 sections` ＋ `skipped: bad section: bLightAttenuatio 12` ＋ `skipped: unresolvable name 3` → **557+12+3 = 572**（crosscheck2 の 572 と一致） |"}
+  - {target: -, status: hypothesis, text: "| `v091_ini_defaults.csv`（Steam 側） | 635 行 = **0xB07BF0: 572 + 0xB11C40: 62 + 0xB07D28: 1**（3 コンテナ合計、40 セクション）。コンテナ 0xB07BF0 の 572 は Standalone と**同一数** |"}
+  - {target: -, status: hypothesis, text: "- **572** = コンテナ 0xB07BF0 のノード数（＝crosscheck2/registries.txt の走査範囲。ヘッダの skipped 12+3 を含む総登録数）"}
+  - {target: -, status: hypothesis, text: "- 両者を並べるときは「635 ノード（3 コンテナ）/ 595 ユニーク bare 名 / うち 0xB07BF0=572」と**単位を明示**すること。"}
+  - {target: -, status: hypothesis, text: "2. **`fQuestScriptDelayTime` は Standalone にも登録済み**（registries.txt `[MAIN]` 行: `node=0x00B09E28 site=0x009E39F2`、Steam v091 と同一）。crosscheck2 に現れる「差分」の正体は**セクション帰属のずれ**である:"}
+  - {target: -, status: hypothesis, text: "- エンジン側 name = `fQuestScriptDelayTime`（**':' 無し** → ReadOne 分割ヘルパ 0x4A8430 の既定セクション **MAIN**(0xA404C4) 扱い）"}
+  - {target: -, status: hypothesis, text: "4. **母集団差の明一部（V218 訂正）**: Standalone と Steam の EXE は **SHA-256 完全一致の同一バイナリ**であり「fQuestScriptDelayTime が Steam では登録済み・Standalone では未登録」は**誤り**（同一 binary なので両側とも登録済み、node 0x00B09E28 / site 0x009E39F2）。数値差の正体は計測単位: crosscheck2 の **572 = 単一コンテナ 0xB07BF0**（557 listed + skipped 12 bLightAttenuation + 3 unresolvable）、v091 の **635 = 3 コンテナ**（572+62+1）、rel1 の **595 = 635 行の bare 名ユニーク数**（セクション跨り重複 40 行を除く）。crosscheck2 の fQuestScriptDelayTime が only-in-A(MAIN) と only-in-B([General]) に両出するのは、エンジン name が ':' 無しで既定 MAIN 扱い・ファイルは [General] 配置という**セクション帰属の結合アーティファクト**。2 成果物を突合するときは「コンテナ範囲」と「bare 名かどうか」の注記が必須。"}
+  - {target: -, status: hypothesis, text: "- GameSetting map = GMST マネージャ `0xB35468` の埋め込みハッシュマップ `this+0x10C = 0xB35574`（401 bucket、hash=djb2 `0x4A80A0`、compare=`__stricmp`）。ノードは `{next, char* name, Setting*}`、Setting オブジェクトは **8B `{u32/f32 value, char* name}`・type フィールド無し**。"}
+  - {target: -, status: hypothesis, text: "1. GMST レコードハンドラ `0x44E326` は EDID を取り `slot9 = 0x4A8040` を thiscall。"}
+  - {target: -, status: hypothesis, text: "2. `0x4A8040`（本タスク再測）: `lea ecx,[esi+0x10C]; call 0x55E000`(lookup) → **`cmp eax,ebx(0); je 0x4A8080`**（**未命中なら vtable+0x10 を呼ばずスキップ**）→ 命中時のみ `vtable+0x10 = 0x4A7D60`（値適用）→ 末尾常に `vtable+0x18 = 0x4A7CB0`（record ptr クリア）。**insert(0x412D30) 呼び出しは関数内に存在しない**。"}
+  - {target: -, status: hypothesis, text: "3. `0x4A7D60`: `[this+0x108]`(record) → 次サブレコード前進(`0x44FEA0`) → `cmp eax,\"DATA\"` → name 先頭文字で型判別(`0x4A78D0`, f→float/i→int/s→string) → int/float は **`0x4510E0` で DATA 4 バイトを Setting オブジェクト本体へ直接転送**、string は `0x450C20`+`0x4A7980`。"}
+  - {target: -, status: hypothesis, text: "4. これ以外の map への入口は CRT 初期化の 2 登録関数のみ（`0x412D30` の ecx=0xB35574 はその 2 サイト内のみ、v160 §2-2）。削除は shutdown ループ（`0x4524C0`, 8 箇所）と Setting dtor thunk のみ。コンソール Get/SetGameSetting(`0x513FC0`/`0x514100`) も lookup + 変数本体への直接書込で insert なし（v055 §3）。"}
+  - {target: -, status: hypothesis, text: "- **コンテナ分離**: 上記は GameSetting map 0xB35574 の話であり、INI 既定値レジストリ（0xB07BF0 等、ノードは `{value, name=\"Key:Section\"}`）とは**別系統・別ノード**。`fGlobalTimeMultiplier:General`（項1）のように「INI ノードのみ」のキーは GameSetting map に存在せず、ESM 経由の上書き対象にもならない。"}
+  - {target: -, status: hypothesis, text: "**仕様化として解明**（ESM 本体は再スキャン禁止を遵守し、EXE 構造証拠 v055/v160 ＋ 本タスクの 0x4A8040/0x4A7D60 再逆アセンブルで確定）。「2,304 static ↔ runtime map」は **キー集合は恒等、値は ESM 378 件のみ差分**という対応。"}
+  - {target: -, status: hypothesis, text: "5. **`uQuadraticMethod` 隣の 0xB08164**（項2）: node 0xB08160(uQuadraticMethod) の name* スロットであり独立ノードではないことを実測で確定。v208 の「node 0xB08138–0xB08190」は「13 スロット中 12 ノード」の注記付きで読むこと。優先度 低（メモ）。"}
+  - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（image_base 0x400000, x86 PE32, 7,898,624 B, SHA-256 `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`）。比較用に `D:\\Cargo\\Ghidra\\temp\\OblivionStandalone.exe`（同 SHA-256 = 同一バイナリ）。"}
+  - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）、.text VA 0x401000/file 0x400、.rdata VA 0xA28000/file 0x627200、.data VA 0xB02000/file 0x700C00。"}
+値表: claims.tsv#14571-14677, targets.tsv
 
 # V218: INI/文書整備束第3 — rel6/§43 訂正ドラフト・registries 補遺・未参照リテラル・Controls 表記差・母集団差・文書訂正・GameSetting map 仕様化
 

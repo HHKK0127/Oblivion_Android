@@ -7,6 +7,10 @@ targets: 0x740000, 0x900000, 0x981e65
 evidence: 本文参照
 created: 2026-10-30
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| アドレス四分位カバレッジ | Q0 84.3% / Q1 59.8% / Q2 4.1% / Q3 0.0%（幅不等バケット 6,632/6,008/3,965/2,988） | VA 等件数四分位: **82.0% / 87.4% / 18.1% / 3.3%**（256KB VA 窓では 0x740000 境界で 90%→5% に急落、0x900000 以降 0% 帯） | ⚠️ 数値は非再現（バケット境界の定義が本再現と一致せず [推定]。rel4 の境界特定は未達）。「高 VA 帯で急落」の傾向自体は ✅ 一致 |"}
+  - {target: -, status: hypothesis, text: "- L983,600 は `void __thiscall type_info::~type_info(...)`、直後に `` // `scalar_deleting_destructor' @ 0x981e65 `` と続く RTTI/バッククォート帯で解析状態が失動 [解釈は推定]。"}
+値表: claims.tsv#14334-14335, targets.tsv
 
 # V211: graphify グラフ資産の網羅性方針（FUN 46.7%・後半欠落の裁定）
 

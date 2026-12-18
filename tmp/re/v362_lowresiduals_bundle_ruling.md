@@ -55,6 +55,7 @@ claims:
   - {target: 0xB3DBDC, status: hypothesis, text: "- v362_6（**dropped76→76/76 再検証**・0xB3DBDC 再搜・NiFloatData/NiPosData RTTI・table ref cover 初回・u16 store 初搜）"}
   - {target: 0x40D800, status: hypothesis, text: "- v362_7（**IAT 4件解決・ラベル文字列11件**（v360/v361 文字列含む）・0x40D800 帯 decode・[0xB33A98]/[0xB33B00] 生成序列・field slice・0x58B220 head）"}
   - {target: 0x441970, status: hypothesis, text: "- v362_8（**生成序列の整列確定（head 0x441970）**・u16 store cover 確定4件・table hits 非実在判定・0xB3DBDC 3系統）"}
+値表: claims.tsv#26458-26504, targets.tsv
 
 # V362: 低残点7件まとめの裁定 — #141（V-354-1..4 / V-357-5・6 / V-358-1・2・5・6 ほか）
 

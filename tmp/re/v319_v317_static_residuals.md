@@ -198,6 +198,7 @@ claims:
   - {target: 0x5B, status: hypothesis, text: "1. **「typeID」呼称（tmp/re v312件4・v315 R3・v317 N8・§5-11）vs コード**: byte3(+9) は version 閾値（0x5B/0x7D/0x7E）と比較され version 文字列と対応する（§4-5）。呼称は要訂正（正典 docs/RE_EXE_REPORT.md に \"typeID\" の記載は**存在しない**＝用語は自ラボ内に限定された旧記載）。"}
   - {target: 0x464440, status: hypothesis, text: "4. **v317 §6-11 の「0x464440 窓境界は要再確認（off-by-pad 候補）」 vs コード**: 単一関数で境界エラーなし（C9）。"}
   - {target: 0x74, status: hypothesis, text: "5. **v316 §6-9「[+0x74] 投入元未特定」 vs コード**: FUN_0045DE30 内 find-or-add を特定（C11）。"}
+値表: claims.tsv#23633-23822, targets.tsv
 
 # v319_v317_static_residuals.md — 次束J 段階1（静的部分）: v317 §6 残件の静的解析（L1・日本語報告）
 

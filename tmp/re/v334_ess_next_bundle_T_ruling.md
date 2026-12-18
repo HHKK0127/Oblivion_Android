@@ -29,6 +29,7 @@ claims:
   - {target: 0x461BCC, status: hypothesis, text: "- `[確定]` `0x461BCC`付近に探索失敗時の`[ebx+0x14]=0`経路がある。"}
   - {target: 0x14, status: hypothesis, text: "- `[確定]` v328_19は`E0`基準で、size readのdst=`E0+0x14`、`0x45DE08`の返却参照（`[esp+0x10]`、return時esp=`E0+4`）も`E0+0x14`となることを独立追跡している。"}
   - {target: 0x1C, status: hypothesis, text: "### item10 — Δ=0x1Cのload側直接対応"}
+値表: claims.tsv#24749-24769, targets.tsv
 
 # #109 次束T — v328 ESS残件10件の再判定
 

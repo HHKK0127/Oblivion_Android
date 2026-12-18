@@ -79,6 +79,7 @@ claims:
   - {target: 0x7FFFFFFF, status: hypothesis, text: "- V-266-2a [低]: f2 bit31（エンジン読取側で `and 0x7FFFFFFF`＋bit31 無効判定・`FUN_0042E070`@0x42E0CE..DE）を"}
   - {target: 0x194, status: hypothesis, text: "立てる packed-索引モード（`[obj+0x194]&8`・設定側 `FUN_0042EE80`@0x42EF6B`mov byte[esi+0x194],8`）は本束範囲外。"}
   - {target: 0x194, status: hypothesis, text: "出荷 17 BSA 全件で f2 bit31=0・0x194=8 経路は .bsa ヘッダ読みモードのみで distantlod 供給では発火せず"}
+値表: claims.tsv#19247-19317, targets.tsv
 
 # V266 — オブジェクト LOD 残点第2束（2件）（Oblivion.exe v1.2.0416 Steam）
 

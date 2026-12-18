@@ -127,6 +127,7 @@ claims:
   - {target: 0x1C, status: hypothesis, text: "3. TESSaveLoadGame の完全 member map（+0x1C..+0x50/+0x80..）と `FUN_0045A500`/'IAT[0xA2808C]' の意味（項目4 続き）。"}
   - {target: 00452570, status: hypothesis, text: "4. map Set 窓 `FUN_00452570` の entry alloc サイズ（slot+0x14 `FUN_004F0F60`）＋dirty 配列拡張窓（項目5 続き）。"}
   - {target: 0x1DB, status: hypothesis, text: "5. Set3D 呼び手 11 窓の個別帰属（生成時経路 [推定] の確定）＋byte[+0x1DB/0x1D5/0x1DA] 名目（項目6 続き）。"}
+値表: claims.tsv#19914-20032, targets.tsv
 
 # v272_opcode_gt_names16.md — opcode/GT 殘点 第16束（7件）
 

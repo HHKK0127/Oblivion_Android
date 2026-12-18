@@ -22,6 +22,7 @@ claims:
   - {target: 0x5BCDD0, status: hypothesis, text: "| V-588-1 | `0x5BCDD0` の `id!=2` 分岐（`0x5BCDE7` 以降）と、他の通知 id（例: ボタン押下が id 1 か）の対応＝**`1`/`2` の Yes/No 最終対応**（V-587b-1 の続き） | 低 |"}
   - {target: 0x5BCCB0, status: hypothesis, text: "| V-588-2 | `0x5BCCB0`（`0x5BCDD0` の callee）の本体と `0x5BC6B0` への到達条件 | 低 |"}
   - {target: 0x5BCDD0, status: hypothesis, text: "`v588_1`（dword `0x5BCDD0` の唯一出現＝`.rdata 0xA6CE68`／MessageMenu vtable `0xA6CE5C` 全9 slot／通知ハンドラ `0x5BCDD0` decode＝`id==2`→`0x5BCCB0`）。1本 EXIT=0。"}
+値表: claims.tsv#33268-33281, targets.tsv
 
 # v588 — V-587-2 クローズ: `0x5BCDD0` は MessageMenu の通知ハンドラ（vtable slot3）で `id==2` のとき応答バイトを確定（ai-todo #166 フォロー）
 

@@ -37,6 +37,7 @@ claims:
   - {target: 0x1C, status: hypothesis, text: "1. **slot の意味は「先頭命令形 census」で決まる** — 同一 slot を持つ vtable を先頭命令で分類（`mov eax,[ecx+X]`＝field getter）→ **disp が揃えば（本件 `0x1C` が7クラス）field getter と即決**（v475 の body-global predicate 誤りからの修正版）。"}
   - {target: 0x170, status: hypothesis, text: "3. **walk 条件は「virtual call ＝ field access」に翻訳すると単純式になる**（`virtual[elem]+0x170()==singleton`⇔`*(elem+0x1C)==singleton`）。"}
   - {target: 0xB333C4, status: hypothesis, text: "5. **Player singleton（`0xB333C4`）の virtual 連打（`+0x170/+0x268/+0x2e0/+0x2dc`）が「gameplay メニュー/refresh ルーチン」の目印**（`FUN_005C28F0`）。"}
+値表: claims.tsv#30114-30142, targets.tsv
 
 # v480 — `+0x170` slot＝`*(this+0x1C)` getter の確定・elem＝Reference 系推定・`FUN_005E3320` の裁定（V-480-1..3 完遂・旧残点 V-406-3/V-406-4 継続第10弾）
 

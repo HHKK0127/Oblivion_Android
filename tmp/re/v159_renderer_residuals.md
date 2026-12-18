@@ -175,6 +175,7 @@ claims:
   - {target: 0x40E1B6, status: hypothesis, text: "- **呼出し側（E8 = 14 件全数）**: **12 件**が直後に `cmp eax,-1; je/jne`（0x40E1B6 / 0x42E414 / 0x430A30 / 0x431857 / 0x431911 / 0x6AB2FB / 0x6ACED9 / 0x6AD1AB / 0x6AD491 / 0x6AD79B / 0x6ADB0A / 0x6ADCEF）、残 2 件も 0/非0 判定（0x4049B2 = `test eax,eax`、0x4300D6）。引数形はすべて cdecl 2 引数 `(path, mode)`（0x4049B2 = `(path,0)`）[観測]。"}
   - {target: 0x40E1B6, status: hypothesis, text: "- **v128 #7 の唯一の根拠だった WinMain `0x40E1B6` の -1 比較を実測**: `call 0x982D71 / add esp,8 / cmp eax,-1 / jne 0x40E227` = 成功（-1 でない）で続行、-1 なら 0x40E1C3 のエラー文字列読み出し（0xA31254/58/5C）へ [確定]。"}
   - {target: 0x982D71, status: hypothesis, text: "- → **0x982D71 = `_access` [確定]**。タスク残点10（0x404940 戻り値 ＋ 0x982D71）は**両項目とも裁定済み**（0x404940 は節 O）。"}
+値表: claims.tsv#9376-9542, targets.tsv
 
 # V149: renderer/シェーダ/WinMain 残点束の裁定（renderer+0x280・jcc 極性・レンダラ slot0 等）
 

@@ -33,6 +33,7 @@ claims:
   - {target: 0x47434, status: hypothesis, text: "実測: トップレベル GRUP `MGEF`@0x47434 の全 145 レコードは **EDID が 4 文字コードそのもの**（全 distinct 145、長さは全て 4）。"}
   - {target: 0x417551, status: hypothesis, text: "1. **EXE テーブル（0x417551 等）が比較対象とする ESM 側の格納場所**は未判定。EFID（アイテム効果リスト）と MGEF EDID（効果定義）のどちらを読んでいるかは、EXE 側のリーダコード再解析（未実施）が必要。"}
   - {target: 00417420, status: hypothesis, text: "5. **EFID のうち 8 種は MGEF EDID に無い**（§6.3）の原因は未判定（参照先不明 / 未実装効果 / 別システムの可能性）。コード: BA01 BA02 BA03 BA04 BA05 BA06 DUMY RSWD  **【訂正 (V39, 2026-10-24)】原因は特定済み**: 8件（BA01-06/DUMY/RSWD）は全て EXE 内蔵の組み込み EffectSetting 登録 `FUN_00417420`(0x417420, 全161件) から供給される**フォールバック**。「未実装効果/別システム」は撤回 — 同一 MGEF 空間の2層構造（登録マップ `0xB33508` を共有）。出典 `tmp/re/v039_exe_only_codes.md`"}
+値表: claims.tsv#1145-1169, targets.tsv
 
 # V32 — 実 ESM から抽出した MGEF 効果コード（EFID fourcc）全一覧と EXE 側集合との突合
 

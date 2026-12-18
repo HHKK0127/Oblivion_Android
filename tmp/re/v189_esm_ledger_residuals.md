@@ -7,6 +7,110 @@ targets: 0x1133, 0x1114, 0x0016, 0x0015, 0x001E, 0x000, 0x1039, 0x0011, 0x10D9, 
 evidence: 本文参照
 created: 2026-10-29
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- **selftest**: 着手時 `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）。完了時再実行は §9。"}
+  - {target: -, status: hypothesis, text: "| 009B055A | kind=`seh_thunk` / host=`009DCCA0:FUN_009dcca0` / evidence `fi=00adc86c;term=jmp->980EA4` / notes `host_via=push_site;dup_cat3_backlog` | kind=`region_start_seedB` / host 空 / notes `part_of_Cat3_backlog_10261;dup=L7_EH` |"}
+  - {target: -, status: hypothesis, text: "| 009B319A | kind=`seh_thunk` / host=`009E23B0:FUN_009e23b0` / `fi=00adeef4;term=jmp->980EA4` / 同上 dup 申告 | 同上（backlog 指紋のみ） |"}
+  - {target: -, status: hypothesis, text: "| 009B36FF | kind=`unwind` / host=`004B4C90:FUN_004b4c90` / `fi=00adf290;term=jmp->4703B0` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 009B7DFF | kind=`unwind` / host=`00520880:FUN_00520880` / `fi=00ae2638;term=jmp->56A7A0` | 同上 |"}
+  - {target: -, status: hypothesis, text: "- drop 対象: `layer=L6a_seedB AND notes に 'dup=L7_EH' AND VA ∈ {009B055A, 009B319A, 009B36FF, 009B7DFF}` の 4 行。"}
+  - {target: -, status: hypothesis, text: "> `※口径注記（v179/v189）: 本 A-1=21 は section 名 case-sensitive 束ね。case-insensitive 正規化後は A-1=19 / A-3=8。うち bUseBackgroundPathing:PathFinding(0x00B15800) / iHavokSkipFrameCountTEST:Havok(0x00B14E44) は s60 にセクション実在（Pathfinding 7 キー / HAVOK 23 キー、s60_io_ini_keys.txt L32/L24）でキー行のみ欠落 = A-3 純漏れ。合計 31・差 20・検算式は不変。`"}
+  - {target: -, status: hypothesis, text: "> 補足: `cache/opcode_table.json` は **533 行 = 実エントリ 532（idx 0..531）+ 哨兵 1（idx 532 / opid 0x1171 / \"ADD NEW FUNCTIONS BEFORE THIS ONE!!!\" / impl 0）**。§67.9 の「テーブル 532 エントリ」と矛盾しない（哨兵を除いた実数）。"}
+  - {target: -, status: hypothesis, text: "| 1 | 0x0016 | OnMagicEffectHit | 10,480 | 0x00xx | 22 | 0x005045E0 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "| 2 | 0x001E | OnReset | 191 | 0x00xx | 30 | 0x005045A0 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "| 3 | 0x1002 | AddItem | 385 | 0x10xx | 165 | 0x00507320 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 4 | 0x100D | Activate | 888 | 0x10xx | 176 | 0x00507650 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 5 | 0x100F | SetActorValue | 307 | 0x10xx | 178 | 0x005016D0 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 6 | 0x1010 | ModActorValue | 64 | 0x10xx | 179 | 0x005017E0 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 7 | 0x1013 | PlayGroup | 824 | 0x10xx | 182 | 0x005107A0 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 8 | 0x101E | Cast | 338 | 0x10xx | 193 | 0x00501F50 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 9 | 0x1021 | Enable | 538 | 0x10xx | 196 | 0x0050A150 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 10 | 0x1022 | Disable | 410 | 0x10xx | 197 | 0x0050A240 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 11 | 0x1026 | PlaySound | 111 | 0x10xx | 201 | 0x00509490 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 12 | 0x1036 | StartQuest | 34 | 0x10xx | 217 | 0x00502D30 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 13 | 0x1037 | StopQuest | 48 | 0x10xx | 218 | 0x00502D80 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 14 | 0x1039 | SetStage | 1,391 | 0x10xx | 220 | 0x00502CB0 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 15 | 0x105E | EvaluatePackage | 558 | 0x10xx | 257 | 0x0050AF90 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 16 | 0x1071 | CompleteQuest | 3 | 0x10xx | 276 | 0x00502DD0 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 17 | 0x1072 | Lock | 105 | 0x10xx | 277 | 0x00504A10 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 18 | 0x1073 | UnLock | 102 | 0x10xx | 278 | 0x00504B00 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 19 | 0x1075 | SetCrimeGold | 9 | 0x10xx | 280 | 0x0050B4A0 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 20 | 0x1076 | ModCrimeGold | 15 | 0x10xx | 281 | 0x00504D00 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 21 | 0x1089 | SetFactionRank | 179 | 0x10xx | 300 | 0x0050AB80 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 22 | 0x108B | KillActor | 121 | 0x10xx | 302 | 0x00501960 | annotate_db(25) | |"}
+  - {target: -, status: hypothesis, text: "| 23 | 0x10D9 | ShowClassMenu | 1 | 0x10xx | 380 | 0x00505810 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "| 24 | 0x10DA | ShowRaceMenu | 1 | 0x10xx | 381 | 0x00505850 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "| 25 | 0x10DB | ShowBirthSignMenu | 2 | 0x10xx | 382 | 0x00505870 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "| 26 | 0x110C | TrapUpdate | 22 | 0x11xx | 431 | 0x00977C50 | shared_stub(7) | |"}
+  - {target: -, status: hypothesis, text: "| 27 | 0x114A | AddAchievement | 1 | 0x11xx | 493 | 0x00977C50 | shared_stub(7) | |"}
+  - {target: -, status: hypothesis, text: "| 28 | 0x1154 | SetActorRefraction | 1 | 0x11xx | 503 | 0x0050E340 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "| 29 | 0x115B | SetNoAvoidance | 2 | 0x11xx | 510 | 0x00501390 | UNDET(15) | ● |"}
+  - {target: -, status: hypothesis, text: "- **§67.9 による欠落理由の分解（52 非掲載の内訳と接続）**: 29 = **annotate_db 登録済み 20 + 理由未特定 UNDET 15 中 7 + 共有スタブ `0x977C50` 中 2**（impl==0 哨兵系 0）。残る 23（annotate_db 5 / UNDET 8 / stub 5 / impl==0 5）は ESM SCPT 実測に出現しない側。"}
+  - {target: -, status: hypothesis, text: "- **帯・頻度**: 0x00xx 2 opids（10,671 命令 = block-type 系 0x0016/0x001E） / 0x10xx 23 opids（6,434） / 0x11xx 4 opids（26）。**Σ = 17,131 命令 = tail-excl 総数 63,235 の 27.09%**（incl 総数 65,628 換算では 26.10%）。"}
+  - {target: -, status: hypothesis, text: "- **excl/incl 慣例の影響なし**: Freq 列の incl 差（v176 N1）が及ぶのは 0x0011 / 0x001D の 2 行のみで、**29 opid はどちらの慣例でも値が同一**（tail は 0x0011 固定で 29 に入らないため）。→ 台帳 join 時、29 opid の Freq は scda 表値をそのまま採用してよい。"}
+  - {target: -, status: hypothesis, text: "- **役割の型分類（名称レベル・V181 実体調査の入力）**: block-type 2（If 系 0x0016 / Return 系 0x001E）、クエスト制御 4（0x1036/0x1037/0x1039/0x1071）、メニュー 3（0x10D9/0x10DA/0x10DB）、コア setter/getter 系 13、変化通知/状態系 5、共有スタブ 2（TrapUpdate / AddAchievement）。"}
+  - {target: -, status: hypothesis, text: "- **V176-f（29 × §67.9 UNDET15）の交差 = 7 件**: `0x0016, 0x001E, 0x10D9, 0x10DA, 0x10DB, 0x1154, 0x115B`（→ §5 R-b に接続）。うち 0x0016（rank2 相当・10,480）と 0x001E は §67.9 備考も「block-type。SCDA頻度10,480で台帳なら rank2 なのに不掲載」と一致。"}
+  - {target: -, status: hypothesis, text: "- **EXE 側一覧の検証方法**: 既存 `cache/opcode_table.json`（EXE スロット表の完全キャッシュ）で idx/name/impl を取得し、EXE 直読（capstone 5.0.7）で impl 先頭 32 B をスポット確認 — 27 件は有効な関数プロローグ（`push/sub/mov` 等）、0x110C/0x114A は `mov al,1; ret`（§67.9 スタブ `0x977C50` と一致）。**impl 実体の意味解析は V181 に委譲**（本タスクでは実行していない）。"}
+  - {target: -, status: hypothesis, text: "| 0x000vt+40 | 34 | 変化通知 (flag/対象) |"}
+  - {target: -, status: hypothesis, text: "| 0x000vt+90 | 10 | bit1/bit14 登録系 (FUN_0046c640) |"}
+  - {target: -, status: hypothesis, text: "| 0x000vt+e8 | 2 | Process+8 → CC の vtable+0xE8 (0x617E80) |"}
+  - {target: -, status: hypothesis, text: "| 0x000vt+ec | 20 | スケール/既定値 (process vcall+0xEC(1)) |"}
+  - {target: -, status: hypothesis, text: "| 0x000vt+f8 | 7 | (process) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+110 | 2 | 一時 3D ノード生成 (0x4B3310) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+154 | 48 | (slot) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+164 | 19 | GetParentCell (0x4D8370) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+170 | 88 | GetBaseForm = emit key 生成 (0x4D9B40) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+174 | 47 | 位置取得等 |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+184 | 6 | process getter (0x5E0380 系) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+188 | 9 | 脱離通知 |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+190 | 137 | 脱離通知 |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+198 | 20 | IsDead/死亡 slot（Actor 0x5E33B0 / REFR 0x4D7DD0） |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+1f8 | 2 | state==1 判定 (0x5E33E0) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+250 | 10 | meter getter vcall |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+254 | 5 | meter setter vcall |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+284 | 5 | slot59 ゲート |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+2a4 | 5 | HP/状態修正系 |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+2c0 | 6 | 戦闘クラス u16 (0x5E5690 内) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+304 | 4 | (process) |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+330 | 11 | Actor+0x58 → BaseProcess+0x08 = CombatController |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+364 | 2 | 死亡時後処理 |"}
+  - {target: -, status: hypothesis, text: "| 0x00vt+370 | 1 | 死亡時後処理 |"}
+  - {target: -, status: hypothesis, text: "| 0x005090E5 | 0x1007 (SetPos) | 0x00508FC0 | +0x125 | `mov dword ptr [esi+0x58], ebx` |"}
+  - {target: -, status: hypothesis, text: "| 0x0050F860 | 0x14E | 0x0050EF90 | +0x8D0 | `mov dword ptr [esi+0x58], edx` |"}
+  - {target: -, status: hypothesis, text: "| 0x0050FC4E | 0x14E | 0x0050EF90 | +0xCB6 | `mov dword ptr [ebx+0x58], edx` |"}
+  - {target: -, status: hypothesis, text: "| 0x00511E18 | 0x15F | 0x00511C10 | +0x208 | `mov dword ptr [esi+0x58], ecx` |"}
+  - {target: -, status: hypothesis, text: "| 0x00511F65 | 0x15F | 0x00511C10 | +0x355 | `mov dword ptr [esi+0x58], edx` |"}
+  - {target: -, status: hypothesis, text: "（5 件とも field 列 = `+0x58 (direct store, class unverified)`、source impl 内オフセットが 0x125〜0xCB6 であることから「関数内ストア地点」で確定。u155/func_list が関数先頭台帳である以上、非収録は正常）"}
+  - {target: -, status: hypothesis, text: "### 4.2 R5: xcu_entries `in_v170=1` の唯一の個体 → **slot_va=00A2EFF0 / fn_va=00A10EB0（CRT init stub・L6b_I 採用）**"}
+  - {target: -, status: hypothesis, text: "- 該当行は **1/7,402 件のみ**（v179 の「1 件」と一致）: `slot_va=00A2EFF0, fn_va=00A10EB0, in_func_list=0, in_union=1, in_v170=1`。"}
+  - {target: -, status: hypothesis, text: "- evidence `pad=12xCC; ret@00A10EA3` / notes `I_no=I1; call 0x7b7250@0xA10EB5; crt_init_stub; 139 residual stubs=V148`"}
+  - {target: -, status: hypothesis, text: "- 解釈: `.CRT$XCU` 初期化配列の slot 00A2EFF0 が指す **CRT init stub（関数先頭 00A10EB0、ret 直前に 0x7B7250 呼び出し）** を L6b entry-gap I1 として v170 が採用した個体。`in_union=1`（v155 収録済み）であり x 系 CSV と v170 の整合は正常。"}
+  - {target: -, status: hypothesis, text: "- 交差（機械計算）: **`0x0016, 0x001E, 0x10D9, 0x10DA, 0x10DB, 0x1154, 0x115B`**（7 件。全件 scda 実測あり・§67.6 未掲載・UNDET15 内）→ 台帳 join 副産物で確認する際の**優先 7 件**はこれ（§3.2 表の ●）。"}
+  - {target: -, status: hypothesis, text: "- 残り **8 件（`0x0117, 0x0158, 0x101F, 0x10C5, 0x10C9, 0x10F2, 0x111B, 0x113D`）が scda 141 に不在** → V176-f の交差母集団は**この 8 件に絞られる**（この 8 件すべてが ESM QUST/INFO に現れれば交差 = 8、現れないものは ESM 全体 0 回）。"}
+  - {target: -, status: hypothesis, text: "- 既知「SCPT 外 5 種」（0x10BF/0x10DE/0x1127/0x1133/0x1114）と UNDET15 の交差は **0 件**（排他を確認）。"}
+  - {target: -, status: hypothesis, text: "| 22 | docs/RE_EXE_REPORT.md:10932 | 0x001D Freq 2321（excl） | OK | **incl GT 更新 2 行（N1）** |"}
+  - {target: -, status: hypothesis, text: "| 23 | docs/RE_EXE_REPORT.md:10933 | 0x0011 Freq 2023（excl） | OK | **incl GT 更新 2 行（N1）** |"}
+  - {target: -, status: hypothesis, text: "## §6 v176 残り: V176-c（QUST/INFO 末尾ヒストグラム・仕様のみ）と V176-e（0x1133/0x1114 owner・既存キャッシュ調査）"}
+  - {target: -, status: hypothesis, text: "- 現状: plan.md L541 は**先頭命令ヒストグラムのみ**（QUST: 0x001C 671 / 0x0015 365 / 0x1037 155 / 0x1039 130 / 0x1058 68…、INFO: 0x0015 3,427 / 0x1039 1,255 / 0x001C 516 / 0x1053 129 / 0x0016 46…）。末尾は未計測。"}
+  - {target: -, status: hypothesis, text: "- 参考: **SCPT 側の末尾ヒストグラムは既存**（`scda_opcode_table_out.txt` L153–163「last instruction of each script」: 0x0019 1,606 / 0x0015 285 / 0x1000 57 / 0x100D 57 / 0x1039 50 / 0x0010 41 / 0x101D 25 / 0x112B 21 / 0x105E 18 / 0x1021 15 …。tail-excl 慣例のため「tail 直前の実命令」分布）。"}
+  - {target: -, status: hypothesis, text: "2. 各ブロックを framing 完走（Σ(4+arglen) == subrecord size、0x001C のみ固定 4B 例外）させ、**最終にデコードされた命令の opcode** のヒストグラムを owner 別に出力。"}
+  - {target: -, status: hypothesis, text: "3. 受け入れ値: (a) ブロック内 **0x0011 出現 = 0**（v176 §9.1 の算術証明の再確認）、(b) 先頭ヒストグラムが plan L541 上位 5 種と一致、(c) 9,646 ブロック zero misalignment の再現、(d) **末尾ヒストグラムは予想値を置かず新規 GT として記録**（v176 方針: 計測値を GT にする）。"}
+  - {target: -, status: hypothesis, text: "4. 既知の対照: 全体表（plan L512–536）では末尾相当の 0x0019=10,826 / 0x0015=17,529 等が先頭・本文混在の値であるため、末尾単独分布は本測定が初出になる。"}
+  - {target: -, status: hypothesis, text: "### 6.2 V176-e: `0x1133 SetLevel` / `0x1114 PlayBink` の owner 一意性 — **既存キャッシュ調査を完了し「一意決定不可」を確定**"}
+  - {target: -, status: hypothesis, text: "調査方法（既存成果物のみ・ESM 再スキャンなし）: `tmp/re/` 全 md ＋ `plan.md` を対象に owner 決定に足る記述を grep（`AudensAvidius|BaurusRef|playbink|OblivionOutro|0x1133|0x1114` + owner 組合せ）。"}
+  - {target: -, status: hypothesis, text: "| plan.md:815 | `0x1133` はソース行 `AudensAvidiusRef.SetLevel 0` / `BaurusRef.setlevel 1, 1`（2 against 2）で命名 | **呼び出し参照名**であり**レコード名ではない** → owner 不明 |"}
+  - {target: -, status: hypothesis, text: "| plan.md:821 | `0x1114` は unanimous vote `playbink \"OblivionOutro.bik\"`（`[1][string]`） | コーパス行のみ・レコード名なし → owner 不明 |"}
+  - {target: -, status: hypothesis, text: "| `svm_495_miss_addrs.md:477` | 0x1133 = Op1133 / Freq `-`（台帳側） | Freq `-` = SCPT 外であることの傍証のみ |"}
+  - {target: -, status: hypothesis, text: "| v176 §2.1 | 0x1133「QUST（推定、INFO 除外は未証）」/ 0x1114「non-SCPT（owner 未特定）」 | 現行裁定 |"}
+  - {target: -, status: hypothesis, text: "| `%TEMP%\\async_race\\{opcode_freq_all.txt, corpus.pkl}` / `probe_align7.*`（0x1133 ソースダンプ） | **消滅確認済み**（v176 §0・本タスクでも再確認） | owner を含む一次出力は不在 |"}
+  - {target: -, status: hypothesis, text: "1. **内部張力の検出**: v176 **§0.1 N2 表**は「5 種を特定済み（0x10BF/0x10DE/0x1127/0x1133/0x1114、**いずれも QUST 側**）」と記すが、**§2.1 個別表**は 0x1133 を「QUST 推定・INFO 除外は未証」、0x1114 を「owner 未特定」とする。→ §0.1 の一括表現が個別表より強い（→ 新規残点 N-1、F1 注記提案）。"}
+  - {target: -, status: hypothesis, text: "2. **方向性の確認**: 0x1133 / 0x1114 は scda 141 に**不在**（本タスクで機械再確認）かつ §67.6 では Freq `-` 行 → 「**台帳に在るが SCPT 実測に無い**」側の残差であり、§3 の 29 opid（**SCPT 実測に在るが台帳に無い**）とは**逆方向**（口径混同防止のため明記）。"}
+  - {target: -, status: hypothesis, text: "3. **walk 時の判定式（仕様確定）**: `v164_scda_owner_matrix.json`（V176-f/N2-b と同一出力）で両 opid を **QUST exclusive / INFO exclusive / 双方**に分解。照合頻度: `0x1133` = **2**、`0x1114` = **≥1**（計測値として確定させる。頻度期待は v176 N2-c と同一）。"}
+  - {target: -, status: hypothesis, text: "| N-1 | v176 §0.1 N2 表の「5 種いずれも QUST 側」と §2.1 個別表（0x1133=推定・0x1114=未特定）に**内部張力**。§0.1 側を §2.1 基準へ寄せる注記が要る | 低 | F1（v176 改訂は要承認） |"}
+  - {target: -, status: hypothesis, text: "| N-3 | V176-f の交差母集団を **UNDET15 のうち scda 非収録 8 件**（0x0117/0x0158/0x101F/0x10C5/0x10C9/0x10F2/0x111B/0x113D）に短縮した件を v176 仕様へ追記（本タスクは編集禁止） | 低 | F1 / walk 時 |"}
+  - {target: -, status: hypothesis, text: "| N-5 | 29 opid 中 7 件は「§67.9 理由未特定（UNDET）」と「SCPT 実測使用あり」の**併存**。V181 の impl 実体調査時の優先度材料（0x0016 は頻度 10,480 で最優先） | 低 | V181 |"}
+  - {target: -, status: hypothesis, text: "| 1 | `probe_harness.py selftest` | 着手時 **4/4 PASS** / 完了時再実行 **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560） |"}
+値表: claims.tsv#12442-12543, targets.tsv
 
 # v189_esm_ledger_residuals.md — ESM/台帳/CSV 接続残点の束（分析専任・編集なし）
 

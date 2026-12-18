@@ -38,6 +38,7 @@ claims:
   - {target: 0x68, status: hypothesis, text: "| 束H | §5 Phase 1 1-2 魔法（[~] 残件明記: Alchemy/Enchanting crafting・SEFF VM・MGEF+0x68） | Wave 9 → Wave 3 深掘り | **MGEF+0x68 は (a) W3-4 で解消済 → ロードマップ 1-2 の残件リスト自体が 1 項目縮小**（親セッションの次回 KPI 更新候補） |"}
   - {target: 0x4FDE30, status: hypothesis, text: "| 3 | **G7/H6 の docs 反映** | 事実面は確定済み（0x4FDE30=引数コンパイラ・表 0xB0AF48 532×0x28・HighProcess 0xA71814・AlchemyMenu=0x410・条件関数帯 169 件・§18.6）。docs/GT への反映を **V168 系の要承認バッチへ追加**するか | 親セッション（承認制） |"}
   - {target: 0x68, status: hypothesis, text: "3. **ロードマップ 1-2 の残件リスト**: 「残: Alchemy/Enchanting crafting、SEFF VM、MGEF+0x68 ESM 書込元」のうち **MGEF+0x68 は W3-4 で確定済み**（TODO G2 行 2026-10-21 記録）→ 次回 KPI 更新で削除する提案。"}
+値表: claims.tsv#11261-11290, targets.tsv
 
 # v180_letter_rows_audit.md — 旧 letter-row 55 件の棚卸しと V 系束化起票案
 

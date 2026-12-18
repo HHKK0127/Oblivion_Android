@@ -33,6 +33,7 @@ claims:
   - {target: 004CCE00, status: hypothesis, text: "- 妥当性チェック: ①`FUN_004CCE00` の `param_1+0x24`⇔class form の flag byte（`FUN_005A6DE0` が CLAS 結果を渡す）— ②`FUN_005806D0` の `[0xB333C4]`⇔v447 Player singleton — ③`FUN_00596CF0`⇔v406 chargen レビュー（`call 0x52E7E0`＝名前取得と一致）— ④`FUN_005B7180(float*,float*)`⇔float 系 menu fn — ⑤top-band signature が float/int* 引数中心⇔CLAS の float 計算系 consumer — **五方向矛盾なし**。"}
   - {target: 0xB333C4, status: hypothesis, text: "3. **Player singleton（`0xB333C4`）を含む call 直後は「Player と接続する系統」として分離できる**（v447 の singleton 確定がここでも効く）。"}
   - {target: 0x24, status: hypothesis, text: "5. **`param_1+0x24 & 1` の flag byte は class form の flag（v406 `flags bit0 autocalcs` と整合）** — 過去の flags bit0 調査（v261/v406）と接続できる。"}
+値表: claims.tsv#29708-29732, targets.tsv
 
 # v464 — `FUN_006ECC80`（CLAS getter）受け手特定と band signature の裁定（V-464-1..3 完遂・旧残点 V-406-3 部分消化）
 

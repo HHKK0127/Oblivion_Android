@@ -30,6 +30,7 @@ claims:
   - {target: 0x9EDEAA, status: hypothesis, text: "2. **owning（bisect annotation）は fn 境界（`ret`/int3）で必ず裏取る** — `0x9EDEAA` が `FUN_009E62B0`（`ret` at `0x9E6303`）の range 外なのに own された（**v478 の誤りを機械境界で検出**＝bisect owning の限界）。"}
   - {target: 0x9E6310, status: hypothesis, text: "3. **1 annotation が巨大帯を覆う（sparse band）と「fn が int3 で分断された連続 init 群」かもしれない**（`0x9E6310`/`0x9E6340` の別 singleton init）→ **annotation gap は fn 境界探索へ**。"}
   - {target: 0xD8, status: hypothesis, text: "4. **`virtual+0xD8`（SetName）と `EDID` の一致で slot の意味（EditorID setter）が cross-verified**（v478 `\"NorthMarker\"`⇔本裁定 `EDID`）。"}
+値表: claims.tsv#30238-30259, targets.tsv
 
 # v486 — record 読み込み fn（EDID/NAME/DATA）・owning 誤り訂正・log 証拠なしの裁定（V-486-1..3 完遂・旧残点 V-406-3/V-406-4 継続第16弾）
 

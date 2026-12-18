@@ -19,6 +19,7 @@ claims:
   - {target: 065f1f4e, status: hypothesis, text: "- `[確定(アドレス)]` **差し戻し可否: BSStreamHeader については差し戻し不要**。実装済み（`header.rs`）かつ実測緑（8032/8032）。`065f1f4e` の CInfo 168 B（`block.rs:764`、`walk.rs:1927-1931`、`version >= 0x0A01_0000` で 196/未満 168）も walk 緑（10.0.1.0 の `bhkRigidBodyT` を含む 41 件が着地）で有効。`#236` の解析側に残る実装ギャップは本測定では見つからない。"}
   - {target: 0A000100, status: hypothesis, text: "`skip_bs=False` で `0A000100`（10.0.1.0）の 41 件のみ＝v771 §陰性の「41 件しか解析できない」を独立再現。`skip_bs=True` 側の 6 未解析は pre-5.0.0.1 marker（型名表を持たない）。"}
   - {target: 970a6238, status: hypothesis, text: "- nifxml: `niftools/nifxml` @`970a6238`（`/tmp/opencode/nifxml/nif.xml`、md5 `47a04c9699d6003961b1703c32907329`）。参照箇所: `condexpr #BSSTREAMHEADER#` 38、`ExportString` 1889、`BSStreamHeader` 1952-1960、`Header` 1963-1972。"}
+値表: claims.tsv#42987-42997, targets.tsv
 
 # v776 `BSStreamHeader`（`#BSSTREAMHEADER#`）の検出・読み飛ばしと通過数の実測
 

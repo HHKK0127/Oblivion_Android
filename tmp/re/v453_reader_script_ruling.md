@@ -38,6 +38,7 @@ claims:
   - {target: 004E82E0, status: hypothesis, text: "- 妥当性チェック: ①getter caller=2⇔`FUN_004E82E0` の null check（`test eax,eax; je`）と再 getter 2回 call の整合 — ②`[eax]→[edx+0x84]`⇔vtable virtual call 形 — ③`0xB03358=Script`⇔`FUN_0046B250` lookup が `&TESForm,&Script` の2引数（v413 の lookup 形と一致）— ④mid-layer samples の `FUN_00412880` 4連続⇔prev=0x5..0x8（tiny stub）— **四方向矛盾なし**。"}
   - {target: 0x100, status: hypothesis, text: "1. **mid-layer の真偽は「prev segment 長さ」で機械2分類できる** — `prev≥0x100` が SAFE 上乗せ、`prev<0x100` は stub 集積帯として別扱い（**閾値を1つ足すだけで解像度が上がる**）。"}
   - {target: 004E82E0, status: hypothesis, text: "2. **getter の caller census は「件数1〜2」のとき context decode まで一気にやる** — reader の identity（`FUN_004E82E0`）と使用形（virtual `+0x84` call）が同時に取れる。"}
+値表: claims.tsv#29430-29459, targets.tsv
 
 # v453 — mid-layer 分類・`Player[+0x1C]` reader 確定・Script TD の裁定（V-453-1..3 完遂・旧残点群移行第7弾）
 

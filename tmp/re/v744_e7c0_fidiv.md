@@ -58,6 +58,7 @@ claims:
   - {target: 0x54, status: hypothesis, text: "- v738: `+0x54/58/5c`=translate x/y/z、fidiv は `+0x5c` 側 — 本便で裏付け・確定。"}
   - {target: 0x57E7C0, status: hypothesis, text: "- 本便: `0x57E7C0` 全域実読（入力 `0x57E820`、fidiv `0x57E853`/`0x57E8E3`、store `0x57E956/958/95B`）。"}
   - {target: 0x58, status: hypothesis, text: "- **結論: depth は `+0x58`（y）に直接。`0x57E8E3 fidiv` は z 系列で depth 非介在。矛盾は v738 側に決着。**"}
+値表: claims.tsv#41103-41152, targets.tsv
 
 # v744 — `0x57E7C0` の fidiv 帰属の決着（v735 vs v738 の矛盾）
 

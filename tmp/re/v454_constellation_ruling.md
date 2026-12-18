@@ -21,6 +21,7 @@ claims:
   - {target: 004E82E0, status: hypothesis, text: "1. 【低】**`FUN_004E82E0` の purpose 語**（call 先 `FUN_004E4E90/FUN_004E8190`（近接帯）の identity 突合で特定）＋ **`Player[+0x1C]` オブジェクト class**（書手 fn 検出の並行）。"}
   - {target: 0x44, status: hypothesis, text: "2. 【低】**subobject 名（`+0x44/+0x68/+0xE4/+0x54`）** — v453 の `0xB03358=Script` 法を各 field に適用（sub-call 内 lookup の TD 突合）。"}
   - {target: 0x1c, status: hypothesis, text: "- 妥当性チェック: ①docs `return *(param_1+0x1c)`⇔machine `mov eax,[ecx+0x1c]; ret` — ②docs usage 2件⇔machine caller 2件 — ③`FUN_0070B780`⇔v423 確定の NiNode in-place ctor — ④layer table 合計 480+2505+4160=7145⇔v452 の annotation 無し総数 7145（完全一致）— **四方向矛盾なし**。"}
+値表: claims.tsv#29460-29472, targets.tsv
 
 # v454 — `FUN_004E82E0` purpose 突合・docs 欠落 census 最終レンジの裁定（V-454-1..3 完遂・旧残点群移行第8弾）
 

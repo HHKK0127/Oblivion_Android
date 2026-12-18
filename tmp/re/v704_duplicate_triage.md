@@ -17,6 +17,7 @@ claims:
   - {target: 0x3EC, status: hypothesis, text: "| 原版が**ゲームプレイ（HUD）**で左上へ描画する要素の内容 | `v562:48`（「HUD は別メニュー（`HUDMainMenu`=0x3EC 等）でタイトル/chargen の XML には含まれない」）＝**所在の指摘のみ**。HUD 構成の具体は無し | **部分的** |"}
   - {target: 0x3F5, status: hypothesis, text: "| pause menu（id 0x3F5）の正典 | （依頼③で**対象外**と明記。`v562`/`v566` いずれも扱わない） | — |"}
   - {target: 0x3EC, status: hypothesis, text: "- **#034 → close + 残項目を新規起票（列挙: ①原版メニュー文字描画の正典＝font/size/color/経路、②HUD 0x3EC の左上構成の XML 具体、③現行ビルドで #137 が再現しないことの確認/git bisect）**。"}
+値表: claims.tsv#38731-38739, targets.tsv
 
 # v704 — #032 / #033 / #034 の重複判定（既存裁定との突き合わせ）
 

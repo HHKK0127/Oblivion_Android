@@ -44,6 +44,7 @@ claims:
   - {target: 0xB38668, status: hypothesis, text: "3. **`[0xB38668]`（sConfirmChoice2 候補）の実文字列**（vowel 版・登録 push のみ未読）【低】"}
   - {target: 0x5DC950, status: hypothesis, text: "4. **fn `0x5DC950`（space→'_' sanitize）の所属 class**（E8 callers 0x5DCCB1..0x5DCF03＝class_menu 系 [推定]）と trait 0xFAA の意味【低】"}
   - {target: 0x5CD9C5, status: hypothesis, text: "- 妥当性チェック: エラー tail 不経由（ret 8）と成功 tail 経由（jmp 0x5CD9C5）の**分岐がバンド出口に唯一存在**し、①の結論と矛盾しない。文字列登録は 0x419A70 パターン（v366 の sCantQuickLoad と同一）で name/value 対が確定。"}
+値表: claims.tsv#26844-26879, targets.tsv
 
 # v370 — RaceSexMenu 名前入力の検証ルールと入力制約の裁定（#144）
 

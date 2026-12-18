@@ -24,6 +24,7 @@ claims:
   - {target: 0xFFFF, status: hypothesis, text: "- **決定打の作り**: (i) **decompiled body 実読**で offset（+6）と 0xFFFF ガードを確定 → (ii) **machine の guard（`cmp ax,0xffff; je`）と slot1 呼出し（`mov ecx,ebp; call`＝thiscall）・strcmp 構造**を linear decode で復元 → (iii) v418 の list 構造（`[+0]=next/[+8]=payload`）と突合。"}
   - {target: 0xFFFF, status: hypothesis, text: "- 妥当性チェック: ①+6 reader ⇔ machine の `[ebx+6]` read ⇔ 0xFFFF guard — ②payload slot1 pair[0] ⇔ v419 descriptor pair 構造 ⇔ property_type 文言 strcmp — ③skip ターゲット `0x6C9767`（test ebp → 6C9852）⇔v421 確定の second walk 入口 — **三方向矛盾なし**。"}
   - {target: 0xA, status: hypothesis, text: "- **教訓**: **offset-reader ファミリ（連番 addr・同型 body）は1本の body を確定させれば並びの [推定高] が全部 [確定] になる**（63A0/+6・63C0/+8✓・63E0/+0xA✓）／**skip ターゲット先（`je → 0x6C9767`）まで読むと「あり／なし」分岐の全体像が同時に取れる**。"}
+値表: claims.tsv#28439-28454, targets.tsv
 
 # v422 — `FUN_006c63a0`（+6 property_type reader）と first-walk payload の裁定（V-422-1 完遂・派生残点第14弾）
 

@@ -7,6 +7,40 @@ targets: 0xB35574, 0xB07BF0, 0xB06704, 0x4040E0, 0xA3D150, 0x4000E0, 0x9DC302, 0
 evidence: 本文参照
 created: 2026-10-30
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 手法: EXE 全域バイト走査（PE セクションマップ: .text VA 0x401000/raw 0x400, .rdata 0xA28000/0x627200, .data 0xB02000/0x700C00, .tls/.rsrc/.bind も解析に含む）+ capstone 5.0.7 (skipdata) 逆アセンブル。ESM/ESP 本体は不使用。"}
+  - {target: -, status: hypothesis, text: "2. **`fGlobalTimeMultiplier:General` は (b) 新規混在名に含まれる**（登録確認済み、node 0xB06704 / 文字列 0xA3D150）。"}
+  - {target: -, status: hypothesis, text: "3. **登録経路は GameSetting map ではない。** 混在名はすべて **INI 既定値レジストリ（FUN_004040E0 \"INI_REG_ADD\" 系）** に登録される。GameSetting map（コンテナ 0xB35574, insert FUN_00412D30, 経路 FUN_00419A70/FUN_0041BAE0）には **':' を含むキーが 1 件も登録されない**（登録呼び出し 1,312 + 992 箇所を全数走査、':' 名 0 件）。':' は分割されず、\"Key:Section\" 全文が 1 つのノード名として保持される。"}
+  - {target: -, status: hypothesis, text: "- **bLightAttenuation セクション 12 件**（v130 A-1 で「セクション白名簿外」とされた群）: 主走査 10 件（bUseConstant/bUseLinear/bUseQuadratic/bOutQuadInLin/fConstantValue/fFlickerMovement/fLinearRadiusMult/fLinearValue/fQuadraticRadiusMult/fQuadraticValue, VA 0xA4332C–0xA434A0, node 0xB08138–0xB08190）+ 命名規則外 2 件（uLinearMethod 0xA433B0 / uQuadraticMethod 0xA433D0, node 0xB0815C/0xB08164）。全件 INI_REG_ADD 呼び出し確認済み。`copilot_ini_registries.txt` に無いのは同成果物が \"skipped: bad section: bLightAttenuatio 12\" と明記して **あえて除外**したため（実登録あり）。"}
+  - {target: -, status: hypothesis, text: "| `sToLoad:General` | 0xA3D7C9 | **文字列境界汚染**: `uGridsToLoad:General`（0xA3D7C4, 登録済）の +5 B スタート地点を拾っただけ |"}
+  - {target: -, status: hypothesis, text: "| `iFaceGenMaxEGMDataSize:General` | 0xA64989 | 未参照。直前 byte が 'u'（`uiFaceGenMaxEGMDataSize:General` 0xA6499F 派生も未参照）。INI ファイル解析用の残骸リテラル |"}
+  - {target: -, status: hypothesis, text: "| `iFaceGenMaxEGTDataSize:General` | 0xA649A9 | 同上（派生 `uiFaceGenMaxEGTDataSize:General` 0xA649BF も未参照） |"}
+  - {target: -, status: hypothesis, text: "| `sS:R2` | (0xBDC324) | `.bind` セクションのバイナリ（AVX2 データ）内で偶然成立した ASCII。前後は 'None' + ガーベジ。偽陽性 |"}
+  - {target: -, status: hypothesis, text: "（`uSurfaceTextureSize:Water` は dword 参照 0xA3F4C4→0x49DD5E で FUN_00444060 wrapper 経由の登録を実確認）"}
+  - {target: -, status: hypothesis, text: "- **未参照・汚染・ノイズ 17 件**: `W` `H` `Screen` `X` `Y` `Shaders`:Display（dword 参照 0）、`Joystick` `Keyboard` `Mouse`:Controls（0）、`Buffer` `Enable`:General（0）、`AbUseMultiThreadedTrees`（bUse... の 'A' 汚染）、`CfGlobalTimeMultiplier`（'C' 汚染 — defaults.txt 成果物自体がこの汚染variant \"CfGlobalTimeMultiplier:General va=0x00A3D14F refs=0\" を記録しており、実体は 0xA3D150 の fGlobalTimeMultiplier に 1 B 先行する残骸文字）、`HbDisplayLODBuildings`（'H' 汚染）、`AfLandFriction`（'A' 汚染）、`uiFaceGenMaxEGM/EGTDataSize`（'u' 汚染）、`rDebugTextColor`（'r' 汚染）、`zDbDialogueSubtitles`（'z' 汚染）、`TtWatchDog`（'Tt' 汚染）、`Z:GBn`（.data バイナリノイズ）→ すべて (c) 登録外。"}
+  - {target: -, status: hypothesis, text: "- s50 の static GMST スタブ実体（例 0x9D9D60 `sMagicEffectItemFor`）:"}
+  - {target: -, status: hypothesis, text: "push 0xA325E8 ; default value"}
+  - {target: -, status: hypothesis, text: "push 0xA325D4 ; name (bare)"}
+  - {target: -, status: hypothesis, text: "mov ecx, 0xB33460 ; Setting スロット"}
+  - {target: -, status: hypothesis, text: "call 0x419A70 ; FUN_00419A70"}
+  - {target: -, status: hypothesis, text: "- **FUN_00419A70**（int/dword+string 版 Setting 登録）: `*this = arg1; this[1] = name; test name; mov ecx, 0xB35574; call 0x55E000`（重複検査）→ 重複時 \"Setting key '%s' already used...\" (0xA32490) → `mov ecx, 0xB35574; call 0x412D30`（MAP_INSERT）。"}
+  - {target: -, status: hypothesis, text: "- **FUN_0041BAE0**（float 版, v137 記載）: `fstp [esi]; [esi+4]=name; 同様に 0xB35574 へ`。v137 の記述は float 版のみで、s50 static スタブ群は実際には **FUN_00419A70** を呼ぶ点が新事実（両者とも 0xB35574 挿入で同系統）。"}
+  - {target: -, status: hypothesis, text: "- GameSetting Get/Set（0x514068/0x5141A0）の型解決 FUN_004A78D0 は**先頭文字**（f/i/s/b/S…）の jump table で型を判定するのみで、**':' の分割処理は存在しない**。"}
+  - {target: -, status: hypothesis, text: "→ **GameSetting map（0xB35574）のキーは bare 名のみ。':' を含むキーは登録されない。**"}
+  - {target: -, status: hypothesis, text: "- **FUN_004040E0 (INI_REG_ADD)** 本体: `cmp [ecx+0x110],0; lea edi,[ecx+0x10C]; … node[4]（name*）同士を FUN_0098262D で比較（重複時 0xA2FAB0 のメッセージ）→ 重複なければ FUN_00446CB0 でリスト追加。` **name は\"Key:Section\" 全文のまま比較・保持され、':' でのセクション分離は行わない**（INI 書込時にのみ文書形式へ展開される設計）。"}
+  - {target: -, status: hypothesis, text: "- 登録 site パターン: `push <node> (8B 構造) ; mov ecx, <registry 0xB07BF0/0xB11C40/0xB07CFC…> ; mov [esp+10],0 ; call 0x4040E0`（CRT 初期化テーブル経由）。`mov ecx,0xB07BF0` 出現は **606 箇所**。"}
+  - {target: -, status: hypothesis, text: "- 静的ノード **0xB06704** = `{0x3F800000 (1.0f); 0xA3D150 → \"fGlobalTimeMultiplier:General\"}`（[0xB06708]=name* を実測）。"}
+  - {target: -, status: hypothesis, text: "- CRT 初期化スタブ 0x9DC2D0: `push 0xB06704; mov ecx,0xB07BF0; mov [esp+10],0; call 0x4040E0`（=INI_REG_ADD, site 0x9DC302 — registries.txt 成果物の node=0x00B06704 site=0x009DC302 と一致）。"}
+  - {target: -, status: hypothesis, text: "- 副経路: 生成スタブ 0xA18690 経由で REG2（0x982FB4）→ 別レジストリ 0xB07CFC にも登録。0x9AF430 にも `MOV ECX,0xB06704; JMP 0x403BC0`（name 分類ヘルパ: [ECX+4] の先頭が 'S' なら free）。"}
+  - {target: -, status: hypothesis, text: "- 消費: 0x47D247 `fmul [0xB06704]`（dt 乗算、直接読み出し）。直接書き込み命令は無い（rel6/§43 の観測と一致）。"}
+  - {target: -, status: hypothesis, text: "- **注意すべき wrapper 系**: 静的ノードを持たず実行時初期化する例 — `fAlpha:Water` は 0x49D534 で `push 0xA3F43C; mov ecx,0xB3524C; call FUN_00404850`（float wrapper: `[esi]=f32; [esi+4]=name; mov ecx,0xB07BF0; call 0x4040E0`）。`uSurfaceTextureSize:Water` は 0x49DD5D で FUN_00444060（dword 版 wrapper、同様に 0xB07BF0 へ）。**site-pattern 走査（push node; mov ecx,reg; …）だけの `copilot_ini_registries.txt` は wrapper 経由の登録を取りこぼす**（fAlpha:Water が registries.txt に無く defaults.txt にあるのはこのため）。"}
+  - {target: -, status: hypothesis, text: "| §43/rel6§6: `fGlobalTimeMultiplier` は「**GMST**（Game Setting）」 | INI 既定値レジストリ（FUN_004040E0, registry 0xB07BF0）のノード。GameSetting map (0xB35574) には未登録。Oblivion.ini の `[General] fGlobalTimeMultiplier` と同系統（gmst_defaults.h / oblivion_ini_defaults.cpp の「双系統」は、実体としては **INI 単系統 + 移植側が GMST 扱い**）|"}
+  - {target: -, status: hypothesis, text: "| rel6 §6 引用 §43.2 disasm: `CALL 0x004000E0` | バイト列 `e8 d9 7d a2 ff` @0x9DC302 の実ターゲットは **0x004040E0**（文書の 0x4000E0 は誤記）|"}
+  - {target: -, status: hypothesis, text: "| v137:「FUN_0041BAE0 = Setting 登録」 | float 版のみ正确。s50 static スタブの実体は **FUN_00419A70**（dword+string 版）。両者 0xB35574 挿入で同系統・重複なし |"}
+  - {target: -, status: hypothesis, text: "1. **rel6 §6 / RE_EXE_REPORT §43 の訂正ドラフト**（GMST→INI レジストリノードへの再分類、「2,304+1」の撤回、「CALL 0x4000E0」誤記修正）— 本タスクは docs 編集禁止のため未着手。"}
+  - {target: -, status: hypothesis, text: "2. `copilot_ini_registries.txt` の補遺候補: bLightAttenuation 12 件（実登録 node 0xB08138–0xB08190）+ wrapper 経由登録（fAlpha:Water 等）。走査パターンの改善提案（site-pattern ではなく node 参照 + call target で検出）。"}
+  - {target: -, status: hypothesis, text: "4. GameSetting map 0xB35574 の実ランタイム内容（ESM 読込時の上書き後）と 2,304 static の対応は本タスク範囲外（s50 は static 登録表）。"}
+値表: claims.tsv#14181-14212, targets.tsv
 
 # V208: s50 GMST dump 網羅性の再走査 — 「`<設定名>:<セクション名>` 混在名」全数抽出と登録経路判定
 

@@ -46,6 +46,7 @@ claims:
   - {target: 0x57D7A0, status: hypothesis, text: "- `0x57D7A0` の aspect 値が wrapwidth(px) として妥当か（単位整合）。"}
   - {target: 0x576a30, status: hypothesis, text: "- 本便: `call 0x576a30`=27 / `test|cmp byte [reg+0x1a]`=38 / `call 0x57d7a0`=38 / `call 0x58bee0`=8 の全列挙、`0x588B80` 本体、`0x58BEE0` 呼び出し元引数、`0x576A30` getter と ctor `0x576420` の `+0x14`。"}
   - {target: 0x14, status: hypothesis, text: "- **結論: `+0x14` writer は 0 件（実質常に 0）。`+0x1a` は trait set-flag（commit と独立）。v731 は独立に閉じる。**"}
+値表: claims.tsv#41065-41102, targets.tsv
 
 # v743 — 残り 4 点（font +0x14 / +0x1a 読み手 / 0x58BEE0 引数 / 0x57D7A0）
 

@@ -7,6 +7,20 @@ targets: 0x00003AA3, 0x000228F1, 0x00022B05, 0x00022DB0, 0x00066D69, 0x0006BD47,
 evidence: 本文参照
 created: 2026-12-14
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "0x0008DCCB 1 1 2"}
+  - {target: -, status: hypothesis, text: "0x00022DB0 1 1 1"}
+  - {target: -, status: hypothesis, text: "0x00094085 1 1 1"}
+  - {target: -, status: hypothesis, text: "0x000CD31E 1 1 1"}
+  - {target: -, status: hypothesis, text: "0x00003AA3 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x000228F1 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x00022B05 8 8 2"}
+  - {target: -, status: hypothesis, text: "0x00066D69 1 1 1"}
+  - {target: -, status: hypothesis, text: "0x000982EF 1 1 1"}
+  - {target: -, status: hypothesis, text: "0x0006BD47 4 4 1"}
+  - {target: -, status: hypothesis, text: "vanilla では寸法欠落 0・非数値 1（0x00088935 の `height=325\"`）なので、0 件が正常。"}
+  - {target: -, status: hypothesis, text: "- scroll の 510 幅でも同じ検証をする（0x982EF は IMG 512x690）。"}
+値表: claims.tsv#45898-45909, targets.tsv
 
 # v903 — `pages=` 基準の分離（IMG を含む冊を旧基準から外す）
 

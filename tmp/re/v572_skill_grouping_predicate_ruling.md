@@ -36,6 +36,7 @@ claims:
   - {target: 0x44, status: hypothesis, text: "| V-572-2 | `this+0x44` の 7 要素配列が `TESClass.majorSkills` のどの並び（AV 順/定義順）か、`this+0xC` が何のメンバか | 低 |"}
   - {target: 0x5E3320, status: hypothesis, text: "| V-572-3 | `0x5E3320`/`0x4D7F80` の厳密な型（`[form+4]==0x23` の formType 名、`[vfunc+0x170(this)+0x104]` の先） | 低 |"}
   - {target: 0x51C090, status: hypothesis, text: "`v572_1`（`0x51C090` 全 decode 9 命令・`0x5E3320` head・caller 8 本の E8 走査）／`v572_2`（`[0xB37D00]` 自動逆引き〔誤〕・`0x4D7F80` head・caller 4 箇所の文脈）／`v572_3`（**静的登録ブロックの逐語ダンプ＝`iClassCharactergenClass`=int `0x230E6` を確定**・`iClassNightblade`=`0x23C08` は別グローバル `0xB37CF8`）。全 3 本 EXIT=0。"}
+値表: claims.tsv#32940-32967, targets.tsv
 
 # v572 — V-569-1 クローズ: Skills タブのグルーピング判定 `0x51C090` の実体（管輪スキル7個判定＋charactergen 既定クラス除外）（ai-todo #157 フォロー）
 

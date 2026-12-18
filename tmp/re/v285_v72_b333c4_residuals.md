@@ -73,6 +73,7 @@ claims:
   - {target: 00b333c4, status: hypothesis, text: "| `v285_p3e.py` + `_out.txt` | SUBDYN 1件（`DAT_00b333c4[local_d8+0x62]` in `FUN_00666BB0`）/ 候補関数の caller / tight scan |"}
   - {target: 0x7A4, status: hypothesis, text: "| `v285_p3g.py` + `_out.txt` | ctor の 0x7A4..0x803 全ストア / .text disp32 188件（esp系除く実フィールド）/ FUN_005B5B70 caller |"}
   - {target: 0x204, status: hypothesis, text: "検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: binary-only 195 = 791−596 ✓ / 分類合計195 ✓ / this 分類 79+38 ✓ / 正方向230本 = v072 の「230」一致 ✓ / float 72×3+3 = 帯 0x204..0x56F と一致 ✓ / formType 21種 = 21要素 一致 ✓。"}
+値表: claims.tsv#20856-20920, targets.tsv
 
 # v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v072 グローバル 0xB333C4 マップ残件5点（2026-11-04）
 

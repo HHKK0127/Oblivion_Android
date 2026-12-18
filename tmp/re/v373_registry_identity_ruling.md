@@ -43,6 +43,7 @@ claims:
   - {target: 0xB3CA58, status: hypothesis, text: "3. **`0xB3CA58` registry（0x6C8220 が呼ぶ）の正体**（0xB3CD7C と何が違うか）【低】"}
   - {target: 0xB3CD7C, status: hypothesis, text: "- **決定打の作り**: (i) `0xB3CD7C` getter の vtable slot1 同定 → (ii) b07 表の vtbl 行照合（`NiMultiTargetTransformController`）→ (iii) 48B new site の dtor vtable 追跡 → (iv) b07 行照合（`NiBlendTransformInterpolator`）。**推測ゼロの b07×命令の二重根拠**。"}
   - {target: 0x6C6910, status: hypothesis, text: "- 妥当性チェック: ①ctor の3フィールド0初期化⇔グローバル4個コピー初期化14件 ②count=u16 が ctor/0x6C6910/0x6CFFD6 の3所で一致 ③48B 格納 site（field8=base+idx*48）が骨解決・前提 fn・accessor の3系統で一致 — **三方向で矛盾なし**。"}
+値表: claims.tsv#26981-27015, targets.tsv
 
 # v373 — registry `0xB3CD7C` の正体と 48B stride オブジェクトの種別の裁定（#45 N5b ④の最終確定・V-372-1）
 

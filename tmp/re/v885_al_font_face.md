@@ -7,6 +7,29 @@ targets: 0x1db36, 0x22b05, 0x88936, 0x3968, 0x624dc, 0xc810e, 0x624d2, 0x820aa, 
 evidence: 本文参照
 created: 2026-12-13
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- BOOK に圧縮レコードは無い（圧縮フラグ `0x00040000` は `NPC_` 2482 / `PGRD` 8224 / `LAND` 31083 のみ）。"}
+  - {target: -, status: hypothesis, text: "- face 無し 10 件の内訳: `<FONT color=...>` が `9` 件（0x88936 ×4、0x22b05 ×2、0x1db36 ×2、0x3968 ×1）、`<font fact=5>` が `1` 件（0x624dc。`face=` の綴り誤りで、ゲームデータ側の欠陥）。"}
+  - {target: -, status: hypothesis, text: "face=1 0x8dccb 16 Accords of Madness, v. VI"}
+  - {target: -, status: hypothesis, text: "face=1 0x82099 Traelius' Journal"}
+  - {target: -, status: hypothesis, text: "face=2 0xc810e Test Fonts"}
+  - {target: -, status: hypothesis, text: "face=2 0xc5252 TEST BOOK"}
+  - {target: -, status: hypothesis, text: "face=3 0x820aa Gyub, Lord of the Pit"}
+  - {target: -, status: hypothesis, text: "face=3 0x22b05 Mythic Dawn Commentaries 2"}
+  - {target: -, status: hypothesis, text: "face=4 0xc7b33 Bible of the Deep Ones"}
+  - {target: -, status: hypothesis, text: "face=4 0x624d2 crumpled piece of paper"}
+  - {target: -, status: hypothesis, text: "face=5 0x93f39 Reptilian Appetite Conditioning"}
+  - {target: -, status: hypothesis, text: "face=5 0x8f7bb Faded Note"}
+  - {target: -, status: hypothesis, text: "- `color=` は存在する（DESC 内に `color=` を含む BOOK は 4 件: 0x88936 / 0x22b05 / 0x3968 / 0x1db36）。すべて `<font face=N>` とは別タグの `<FONT color=\"RRGGBB\">` で、face と同時指定は無い。値の例: `FFFFFF`（0x88936）、`753B21`（0x22b05、0x1db36 は `\\x94 753B21 \\x94` と cp1252 の曲引用符）、`9E0707`（0x3968）。"}
+  - {target: -, status: hypothesis, text: "- `align=` がタグ内に現れる 2 件（0x22b05 / 0x1db36）は、`<FONT color=\"753B21\"` が `>` を伴わず改行し、直後の `<DIV align=\"center\">` を正規表現が同一タグとして飲み込んだもの。`align` は font タグの属性ではない（原文で確認）。"}
+  - {target: -, status: hypothesis, text: "- 複数 `<font` を持つ BOOK は `28` 件。最大は 0x820aa（開始 15・終了 0）、0xc810e（開始 12・終了 12 で均衡）、0xc5252（開始 5・終了 0）、0x624dc（開始 3・終了 0）、0xc7b33（開始 3・終了 1）、0xc4a29 / 0x624d2 / 0x18d25d（各開始 2・終了 0）。"}
+  - {target: -, status: hypothesis, text: "- scroll 系アイテムは BOOK レコードとして存在する（FULL に `Scroll` を含む BOOK 8 件: 0x820b8 / 0x820ae / 0xcd31e / 0xca120 / 0x94085 / 0x6bfac / 0x22db0 / 0x1f13e。いずれも DATA flags = 1）。BOOK 全体の DATA flags 分布は `0:280 / 1:598 / 2:1 / 3:8`。flags bit0 の意味は未確認（下記）。"}
+  - {target: -, status: hypothesis, text: "- 条件6の代替対照: PASS。BOOK 側で非空 DESC の復号を確認（0x8dccb: 3173 B、0x93f39: 922 B、0xc810e: 6060 B）。希少値の検出力も確認（face=2 は 5 件のみだが検出できた）。よって face 各値の 0 件ではない件数は、パーサ漏れではない。"}
+  - {target: -, status: hypothesis, text: "- BOOK の DATA flags bit0（`0x01`、598 件）の意味。scroll 名の BOOK 8 件がすべて flags=1 なのは観測事実だが、「scroll フラグ」という仕様上の断定はしていない（仕様書未照合）。"}
+  - {target: -, status: hypothesis, text: "- 0x88936 の `<FONT color=FFFFFF>` が本文で実際に何色として描画されるか（`FFFFFF` は白。黒背景で不可視になる可能性は描画側の話で未検証）。"}
+  - {target: -, status: hypothesis, text: "- `\\x94` を含む色値（0x1db36）の解釈。cp1252 の曲引用符と読めるが、エンジンがどう扱うかは未確認。"}
+  - {target: -, status: hypothesis, text: "- `<font fact=5>`（0x624dc）は `face` の綴り誤りとして扱うか、無視するかの裁定が要る（ゲーム側の実挙動は未確認）。"}
+値表: claims.tsv#45031-45051, targets.tsv
 
 # v885 — 書籍本文の `<font face=N>` 使用量（Oblivion.esm 実測）
 

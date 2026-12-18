@@ -36,6 +36,7 @@ claims:
   - {target: 0x2000, status: hypothesis, text: "- **V-568-1【低】**: `BinkOpen` フラグ `0x2000`/`0x08000000` の SDK 名（bink.h 依存）。"}
   - {target: 0x983754, status: hypothesis, text: "- **V-568-2【低】**: `0x983754` の AND 条件全形。"}
   - {target: 0x582160, status: hypothesis, text: "- 主要生バイト: `0x582160`（`[0xB3A6E0]` getter）／`0x5C2BA0`（`al==2`→`0x5C28F0`）／`0x5CC8BA`（`0x5CCBF4` id98）／`0x5B5CE4`（`0xFA1` 1.0/2.0）／`0x983754`（CRT stat）／`0xB38660`/`0xB38668`/`0xB38CF0`/`0xB38CF8`/`0xB38D00`（`.data` ポインタスロット）。"}
+値表: claims.tsv#33868-33895, targets.tsv
 
 # v604 — 低優先残点クローズ（バンドル2）: `0x582160` 戻り値・Done 非帰還ページ・`0x579C10` modality・母音文字列・コールバック `0x5C2BA0`・`0x983754`・visible 1.0/2.0（ai-todo #96/#161 フォロー）
 

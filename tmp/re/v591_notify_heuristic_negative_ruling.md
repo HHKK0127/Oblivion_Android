@@ -35,6 +35,7 @@ claims:
   - {target: 0xc, status: hypothesis, text: "**notify ディスパッチの静的判定は、`mov reg2,[reg+0xc]` だけでは不十分**（v590/v591 で false positive 2件）。正しい判定条件は:"}
   - {target: 0xc, status: hypothesis, text: "1. `mov reg2, [reg + 0xc]`（vtable[3] のロード）"}
   - {target: 0x5827D0, status: hypothesis, text: "`v591_1`（`0x5827D0` 文脈＝`mov eax,[ecx+0xc]; push eax; call 0x441920` で notify 否定／`0x5821F0` の `0xFA8` 読取11箇所＝`add edi,X; call 0x588BD0` の layout 処理／notify 対象 vtable 読取）。1本 EXIT=0。"}
+値表: claims.tsv#33328-33354, targets.tsv
 
 # v591 — V-591-1 の negative: `0x5821F0` 内 `0x5827D0` も notify ディスパッチではなく（vtable[3] 値の受け渡し）・`0xFA8` 読取は layout 用途（ai-todo #161 フォロー）
 

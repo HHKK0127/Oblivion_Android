@@ -96,6 +96,7 @@ claims:
   - {target: 0x5B6040, status: hypothesis, text: "- v363_18（**teardown 前半全文（game 破棄＋MainMenu 再構築 0x5B6040）**・0x580120 mega-fn 同定）"}
   - {target: 0x40F290, status: hypothesis, text: "- v363_19（WinMain gap 0x40F290..0x40F3D8＝in-game frame＋branch 監査・0x5C5065 head cover 不可）"}
   - {target: 0x5C91E0, status: hypothesis, text: "- v363_20（**+1 書手3本の E8=0 確認・0x5C91E0 callers=4 監査**）"}
+値表: claims.tsv#26505-26592, targets.tsv
 
 # V363: RaceSexMenu Cancel / main menu Exit の原本準拠裁定 — #130
 

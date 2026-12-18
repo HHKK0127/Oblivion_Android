@@ -7,6 +7,15 @@ targets: none
 evidence: 本文参照
 created: 2026-10-31
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "### (1) `opencode-correction-adb-execurrent-20261031`"}
+  - {target: -, status: hypothesis, text: "- 内容: 旧記載 `tools/adb.execurrent` は実体なし（誤記）。正 = `C:\\Users\\hiroki.kogarumai\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb(.exe)`。元文言「...Sdk\\platform-tools\\adb.execurrent verification」は「\\adb」+「current verification（実機検証）」の融合と判定。元エントリ ID: `b3f05000-ea69-47e2-b41c-3609e36adb69`（append-only のため原文は改変せず訂正エントリで注記）。"}
+  - {target: -, status: hypothesis, text: "### (2) `opencode-correction-phase9plan-merged-20261031`"}
+  - {target: -, status: hypothesis, text: "- 内容: `docs/PHASE9_PLAN.md` 参照は「統合済み」。2026-09-27 コミット `b4446bf7` で Phase 9 計画（423行）が `plan.md` の Phase 9 節へ統合・削除。以後の参照は plan.md Phase 9 節が正。現在形参照不可・歴史記録として許容。元エントリ ID: `0fc5cbf9-ae2f-4456-9dfe-57dc66834e24`（当該エントリ自体が統合・削除を記録済み）。"}
+  - {target: -, status: hypothesis, text: "| `tools/adb.execurrent` | `b3f05000-ea69-47e2-b41c-3609e36adb69` | 2026-10-04T15:37:20Z | buildverification 記録内の破損パス。他ヒットは relcheck エントリ（`opencode-ledger-staleness-repair-20261029`）が誤記として言及しただけ |"}
+  - {target: -, status: hypothesis, text: "| `docs/PHASE9_PLAN.md` | `0fc5cbf9-ae2f-4456-9dfe-57dc66834e24` | 2026-09-27T02:07:00Z | merge gate エントリ。統合・削除の事実は自記録済み（歴史として許容）。現行形での引用リスクに対し注記を追加 |"}
+  - {target: -, status: hypothesis, text: "- 事前バックアップ: `.github/memory/session-memory.json.bak-20261031`（651,061 bytes、ロールバック未使用）。"}
+値表: claims.tsv#14336-14342, targets.tsv
 
 # V214 台帳参照訂正レポート（2026-10-31）
 

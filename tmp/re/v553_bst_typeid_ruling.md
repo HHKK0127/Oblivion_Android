@@ -34,6 +34,7 @@ claims:
   - {target: 0xB3B0B0, status: hypothesis, text: "- **UI 属性値の 2 系統**: `0xB3B0B0` バケット（name→`StringListElement@Tile`）と `[ecx+0x18]` BST（word key→float/pointer）。移植側は両方を再現する必要がある（前者は名前→定義、後者は ID→値の想定）。"}
   - {target: 0xC, status: hypothesis, text: "- **型 ID 定数仮想**: `Tile` 派生は `vtable[+0xC]() → 0x386`(\"image\")/`0x389`(\"menu\") 等を返す。子要素は `707530(typeId)` で検索。"}
   - {target: 0xA7DBB4, status: hypothesis, text: "- **`NiTexturingProperty::Map`**（`vtable 0xA7DBB4`）は `4057B0` で確保し `[this+0x2C]` の `0x20` フラグで更新通知。"}
+値表: claims.tsv#32194-32219, targets.tsv
 
 # v553 — `588BD0`/`588C10` は**属性バケットとは別の BST（`[ecx+0x18]`）の getter**・**`0x386`="image" は `5818D0`（`mov eax,0x386; ret`＝型 ID 定数仮想）が返す**・**`4057B0`＝`NiTexturingProperty::Map` 系の確保（`[esi+0x20]` リスト＋`704100` ctor＋`42BB90` SetAt）**（V-553-1..3 完遂・旧残点 V-406-3 継続第83弾）
 

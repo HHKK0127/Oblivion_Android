@@ -61,6 +61,7 @@ claims:
   - {target: 0xC, status: hypothesis, text: "- **U-4**: `editor+0xC`（=420）を設定する `FUN_00583dd0` の `−5` の意味（spec §428 の「描画幅 clamp」）の一次確認 `[部分確定]`。"}
   - {target: 0x7F, status: hypothesis, text: "- 2026-12-08 起票。capstone probe 7 本（`v717_probe1..7`, EXIT=0）。GhidraMCP instances 0。最大長=描画幅 420 px（文字数でない）・caret=`0x7F`・拒否=空/全空白→メッセージ `0x579c10`・受理=母音で a/an。commit 先 `[obj+0xA4]` は v352、幅 clamp は spec §428（#181）と一致。"}
   - {target: 0x7F, status: hypothesis, text: "- 名前欄の入力制限は **「文字数」ではなく「描画幅 ≤ 420 canvas px」**（入力時のみ）。禁止文字は無く、空/全空白だけが確定時に弾かれる（メッセージ \"You must first enter a valid name.\"）。caret は表示専用 `0x7F`。保存先は `[obj+0xA4]`（TESFullName.name）。"}
+値表: claims.tsv#38892-38944, targets.tsv
 
 # v717 — 名前欄（race_name / id=10）の入力と検証（採番 v717 / 効くチケット: #224 / t#021）
 

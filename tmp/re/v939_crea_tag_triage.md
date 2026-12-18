@@ -82,6 +82,7 @@ claims:
   - {target: 0xf8, status: hypothesis, text: "- `NIFT` は retail 全件 count=0 のため、count>0 のときの配列要素の形式（何バイト単位か）は実データで観測できない。exe 上は `TESModelList+0xf8` に count、`+0xfc` に配列ポインタを置き、`0x43bc20` の第 2 引数として渡す経路までを確認。 [部分確定]"}
   - {target: 0x46445343, status: hypothesis, text: "- `CSDF`（旧形式、`0x46445343`）の分岐が exe `0x51dd63` / `0x519a36` にあるが、`Oblivion.esm` の CREA に CSDF は 0 件。ライブデータ以外の旧形式や DLC/ESP の挙動は未走査。 [部分確定]"}
   - {target: 0x42db10, status: hypothesis, text: "- レーン RE: NAM0/NAM1 getter の呼出元（血エフェクト側）、MODT の 24 B 内部構造と `0x42db10`/`0x42d240` の変換先、NIFT count>0 形式を追加調査。"}
+値表: claims.tsv#48413-48486, targets.tsv
 
 # v939 — CREA 固有 12 タグ + CNTO の消費先トリアージ（Lane Z）
 

@@ -48,6 +48,7 @@ claims:
   - {target: 0xA3BF1C, status: hypothesis, text: "| `v288_p6b.py` + `_out.txt` | v063#3 install ctor の caller / `0xA3BF1C` CRT スタブ窓 / v064#3 slot 実読・読手特定 / v064#4 thunk 本体 |"}
   - {target: 0053A720, status: hypothesis, text: "| `v288_p6c.py` + `_out.txt` | v064#3 `FUN_0053A720` 本文（sscanf 22 箇所・L73 の `PTR_s_1_0f__1_0_00b11b94`）/ v064#4 EH `0x9AB578` ファミリ5件 |"}
   - {target: 004040E0, status: hypothesis, text: "| inline probe | thunk → `FUN_004040E0`（637 callers）/ blend slot `0xB11B94` = `{0xA56A08=\"1.0f, 1.0\", 0xA56A14}` / `FUN_0053A720` の `b11b94` 参照確認 |"}
+値表: claims.tsv#21026-21065, targets.tsv
 
 # v288_misc_residuals.md — v60v76-bundle 依頼6 [P6]: 小物残件まとめ v060/v063/v064/v069（2026-11-04）
 

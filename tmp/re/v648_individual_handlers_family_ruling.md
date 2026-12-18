@@ -77,6 +77,7 @@ claims:
   - {target: 0xfa8, status: hypothesis, text: "python D:\\re\\u149_1.py   # push 0xfa8/0xfae 全件 + head"}
   - {target: 0xfae, status: hypothesis, text: "python D:\\re\\u149_3.py   # cmp ebx 全形式 / 0xfae 分類"}
   - {target: 0xfae, status: hypothesis, text: "python D:\\re\\u149_5.py   # push 0xfae 全 .text 分類"}
+値表: claims.tsv#36029-36097, targets.tsv
 
 # v648 — 個別ハンドラ family（28 サイト）: `GetFloat(named_tile, 0xFA8) == double(arg1)`
 

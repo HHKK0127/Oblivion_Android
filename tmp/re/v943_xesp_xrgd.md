@@ -223,6 +223,7 @@ claims:
   - {target: 0x800, status: hypothesis, text: "- XESP 接続を実装するチケットでは、`enableParentFormID` の参照解決と `(parent.runtimeFlags >> 11) & 1 XOR (enableParentFlags & 1)` の式、子の 0x800 bit 相当の有効状態を、セル/参照 spawn と可視性に接続する。bits1..7/8..31 は無視してよい（保存もしない）。"}
   - {target: 0xc, status: hypothesis, text: "- XRGD の物理接続は、ACHR/ACRE の 8B データ（u8 count + blob）を 28B 要素配列として解釈し、part index 0..18 を骨格ノードへ照合、`+4..+0xc` を node 位置へ、`+0x10..+0x18` を回転（rad）へ渡す。NaN プレースホルダ 6 レコードの扱いを決める。"}
   - {target: 0x497640, status: hypothesis, text: "- 該当なし（不発火）。XESP bit0 は動作から確定、bit1..7 は実データ全件 0 かつ読み手なし、bits8..31 は loader が低 byte のみ保存して破棄するため exe 側に格納先・読み手が存在しないことを命令列で確認した。XRGD 28B 要素も消費関数 0x497640 と逆方向 writer 0x497500 の両方からフィールドを確定できた。"}
+値表: claims.tsv#48754-48968, targets.tsv
 
 # v943 — XESP 第 2 dword 上位ビットと XRGD 28B 要素（Lane AA）
 

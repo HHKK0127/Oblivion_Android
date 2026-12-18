@@ -79,6 +79,7 @@ claims:
   - {target: 0x57E7C0, status: hypothesis, text: "- `0x57E7C0` の最上位フレームループ（v748 未確認を継続）。"}
   - {target: 0x404150, status: hypothesis, text: "- 本便（v749）: ①ctor `0x404150` と GUID/DIDATAFORMAT 実読でデバイスを同定（`[esi+4]`=IDirectInput8A、`[esi+0x28]`=キーボード、`[esi+0x2c]`=マウス、列挙ジョイスティック）②poll の `[ecx+0x24]`（GetDeviceState）3 件を列挙し、5 成分はマウスの単一呼び出しが DIMOUSESTATE2 として全書込みと断定 ③`+0x1b40` の previous ボタンを `0x4031e0` が XOR しエッジ検出に使うと断定 ④xOBSE に `AttachChild` 無し（0 件）⑤`+0x84`=`AddObject`=`0x70AF00` が `lea ecx,[ebx+0xac]`＋子 `m_parent` 設定で子追加と断定。"}
   - {target: 0x1b20, status: hypothesis, text: "- **結論: 5 成分 = マウス DIMOUSESTATE2（lX@`+0x1b20` / lY@`+0x1b24` / lZ=ホイール@`+0x1b28` / ボタン 0..7@`+0x1b2c`・`+0x1b30`）。input2 = `[+0x1b24]`=マウス Y。previous はボタン エッジ専用。`AttachChild` の正体は NiNode::AddObject（`0x70AF00`）。**"}
+値表: claims.tsv#41411-41481, targets.tsv
 
 # v749 — 入力軸 5 成分の名称・poll のデバイス読み・previous の delta・AttachChild
 

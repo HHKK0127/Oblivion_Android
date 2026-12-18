@@ -38,6 +38,7 @@ claims:
   - {target: 0x407E4D, status: hypothesis, text: "(call @0x407E4D in block)"}
   - {target: 0056ad60, status: hypothesis, text: "2. 【低】**`FUN_0056ad60` 呼出の case**（`FUN_0056a3b0` の switch-case 特定）＋ **`[esp+0x5c]` 非ゼロ経路の到達条件**（`0x407CB4`/`0x407E47` 以降の predicate 完全 decode）。"}
   - {target: 0x19, status: hypothesis, text: "- 妥当性チェック: ①`0x19=IngredientItem`／`0x28=AlchemyItem`⇔switch 外でない（inventory 品目）✓ ②`0x4FB3E8→0x4FB152`⇔v441_3 で decode した許可リスト直前アドレス ✓ ③`FUN_0056b220` callers 2件が同 fn⇔`FUN_0056b2e0` の body 内整合（`0x56B220 < 0x56B52F < 0x56B5C3`… wait `0x56B220 < 0x56B52F` は `FUN_0056b2e0` の body 内に `FUN_0056b220` の call 2件が収まるか＝`0x56B2E0..0x56B5C3` は約0x2E3 で十分大 ✓）— **三方向矛盾なし**。"}
+値表: claims.tsv#29163-29192, targets.tsv
 
 # v443 — FormType 14/14 確定・compiler chain・write-block 特定の裁定（V-443-1..3 完遂・派生残点第35弾）
 

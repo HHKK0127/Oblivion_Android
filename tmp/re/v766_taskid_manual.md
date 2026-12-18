@@ -7,6 +7,15 @@ targets: none
 evidence: 本文参照
 created: 2026-12-08
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 文脈（原文）: `STATE.md:258` — 「… **#192 は #193 と本文完全同一＝重複**（同一 commit cc556a80、close は判断待ち）。」"}
+  - {target: -, status: hypothesis, text: "- **自動置換不可の理由**: `#1234` は**例示用の PR 番号**（チケットでない）。置換しない。**マップ外なので `$&`（不変）になるが、保険として `skills/loop-triage/**` をファイル除外に追加**（`docs/task_id_map.md` §8。regex の `(?![0-9a-fA-F;])` は末尾 digit を排除するため `#20090216` 等の部分一致もしない）。"}
+  - {target: -, status: hypothesis, text: "- 文脈（原文）: `BUILD#20090216` / `BUILD #20070919`（Havok SDK のビルド日付。例: `Havok 2009 BUILD#20090216`、`BUILD #20070919`）"}
+  - {target: -, status: hypothesis, text: "- **自動置換不可の理由**: `#2009...`/`#2007...` は**8 桁の日付**（`#20090216`/`#20070919`）で、`#2007`/`#2009`（要確認番号）とは別物。前方一致で引っかかるだけ。置換しない。"}
+  - {target: -, status: hypothesis, text: "## 6. 再計測（2026-12-09, HEAD `42ecb090`）"}
+  - {target: -, status: hypothesis, text: "- **3 種の確認**: `#[0-9]+;`（セミコロン付き）＝ **0 件** ✓。8 桁日付（`#20090216`/`#20070919`）は lookahead により 4 桁 regex が**部分一致しない**（出現 16 だが候補 0）✓。`#1234` は regex に **5 回マッチするが対応表に無い**ため `$&`（不変）＝**置換 0** ✓（所在は `skills/loop-triage/SKILL.md` 以外に `tmp/re/00_numbering_ledger.md`・`tmp/re/v766_taskid_manual.md` にも増えた。いずれも不変）。"}
+  - {target: -, status: hypothesis, text: "- (b)(c) を置換しない根拠: `#1234` は例示 PR、`#20090216`/`#20070919` は 8 桁日付で 4 桁チケット番号でない（前方一致の誤爆）。"}
+値表: claims.tsv#42322-42328, targets.tsv
 
 # v766 — task-id 一括書換の手作業リスト（読むだけ・置換しない）
 

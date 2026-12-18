@@ -33,6 +33,7 @@ claims:
   - {target: 0x42e8e0, status: hypothesis, text: "- `0x42e8e0` / `0x42ea60` / `0x42de??` の各々がどの上位サブシステム（メッシュ/テクスチャ/サウンド等）から呼ばれるかは上位関数の名前解決をしていない（呼び出し元アドレスは 0x430faf/0x43467b/0x4394d6/0x439a17、0x42ebaa/0x431624）。ファイル種別マスク `+0x174` のビット定義（拡張子種別との対応）は未確定。"}
   - {target: 0xB338E4, status: hypothesis, text: "- #298 の結論: **原作にも sticky がある（0xB338E4）**。app の `asset_manager` / `archive_list` の回転実装は原作の規則と整合するため、追加修正は不要（コード変更なし）。"}
   - {target: 0x174, status: hypothesis, text: "- 実機での重複キー順確認は端末レーンで行う（未確認）。ファイル種別マスク `+0x174` のビット対応と各検索経路の上位呼び出し先は必要なら追加 RE。"}
+値表: claims.tsv#49468-49492, targets.tsv
 
 # v947 — BSA アーカイブ探索の sticky キャッシュと重複キー解決順（#298 / Oblivion.exe 命令）
 

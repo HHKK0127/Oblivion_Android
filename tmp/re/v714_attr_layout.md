@@ -23,6 +23,7 @@ claims:
   - {target: 0x50, status: hypothesis, text: "- **NC-3（DATA≠ATTR）**: DATA=36B（skill pairs ＋ flags）→`[+0x50]`、ATTR=16B→`[+0x74]/[+0x80]`。別サブレコード `[確定(命令)]`。"}
   - {target: 0x52DC59, status: hypothesis, text: "- **loader 側 `0x52DC59` の ATTR read 先**（本 probe の disasm が未整列 `0x52DC30` からで take 失敗）。write 側は `[race+0x74]/[+0x80]` で確定。"}
   - {target: 0x468C80, status: hypothesis, text: "- `0x468C80` のコピー長（8B か 16B か）と `[race+0x74]+8==0x7C` か `0x80` か（配置の 4B ずれ）。"}
+値表: claims.tsv#38803-38817, targets.tsv
 
 # v714 — RACE `ATTR` 16B のレイアウトと HP 導出（t#021 / ai-todo #179 = V-664-2/V-664-3）
 

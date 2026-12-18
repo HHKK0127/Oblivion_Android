@@ -24,6 +24,7 @@ claims:
   - {target: 0xfa8, status: hypothesis, text: "## §3 — `push 0xfa8`（id trait）`[確定(命令)]`"}
   - {target: 0xfa8, status: hypothesis, text: "- `push 0xfa8` は全 `.text` で **126 site**。うち RaceSexMenu の生成器（`FUN_005c4340`/`0x5c4480`/`0x5c4630`/`0x5c4800`）が `SetFloat(tile,0xFA8,id)` で pane/item id を書く。arg1（クリック id）を `GetFloat(0xFA8)` から積む経路は vtable slot3 呼び出し（メニュー帯外）にあり、本帯では同定できない。"}
   - {target: 0x1c, status: hypothesis, text: "| V-643-1 | `[esp+0x1c]` の 8B 初期化が存在しない（19 fcomp が未初期化を読む） | `[未確定]` |"}
+値表: claims.tsv#35775-35790, targets.tsv
 
 # v644 — radare2(rizin) 移行と V-643-1 / id 98 の byte レベル再走
 

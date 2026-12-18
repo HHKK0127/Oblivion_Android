@@ -51,6 +51,7 @@ claims:
   - {target: 0xE8, status: hypothesis, text: "- **V-629-1【低】**: `player[0xE8]` の実行時裏取り。"}
   - {target: 0x38, status: hypothesis, text: "- probe **u99_1**（pane 直後の store 先／`+0x38..0x48`・`+0x90` の全参照／`0x5CBB20..0x5CBB80`／名前の出所）。"}
   - {target: 0x94, status: hypothesis, text: "- probe **u100_1**（pane の arg1 源／`+0x94` レイアウト／`0x5C4E40` のクリアとリセット）。"}
+値表: claims.tsv#35021-35063, targets.tsv
 
 # v633 — pane slot 配列・item 帰属の確定（入れ子なし）・Init の `+0x94` クリア・名前→id 固定
 

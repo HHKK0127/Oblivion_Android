@@ -125,6 +125,7 @@ claims:
   - {target: 0x588BD0, status: hypothesis, text: "- 本便: 即値 `68 ca 0f 00 00`/`68 cb 0f 00 00` の全域 grep（73/57）→ 直後 call 先分類（read 83／write 41／name 2／int 4）。getter `0x588BD0` 本体、writer 末尾、reader 37 関数の前後命令を objdump 実読。関数境界は `int3` パディング復元＋ v740/zword で検算。"}
   - {target: 0xFCA, status: hypothesis, text: "- **結論: `0xFCA`(height)/`0xFCB`(width) の読み手は 83 site／37 関数で、writer の自己読みは 0。用途はスクロール範囲・兄弟/親のサイズ伝播・自矩形の 3 系。フレーム関係は命令では断定不可（要トレース）。port は per-element 状態として保持必須。**"}
   - {target: 0xFCA, status: hypothesis, text: "- 台帳追記用: `v757 | 0xFCA/0xFCB 後読み | grep 68 ca/cb 73/57 → read 83(49+34)/37fn, write 41, name 2, int 4 | getter=0x588BD0(GetFloat,ret4), writer=0x592390(TileText render) 自己read=0 | 用途=scroll(fca分母→0xFB3/0xFB7)10/伝播控除20/矩形6/measure1 | frame=未確定 | port=状態必須`"}
+値表: claims.tsv#41832-41948, targets.tsv
 
 # v757 — TileText が描画時に書く `0xFCA`(height)/`0xFCB`(width) の後読み消費者
 

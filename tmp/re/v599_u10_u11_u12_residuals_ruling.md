@@ -68,6 +68,7 @@ claims:
   - {target: 0x1D, status: hypothesis, text: "- **V-599-2【低】**: 擬似アクション `0x1D`/`0x1E`/`0x1F` とマウス左/右/中の厳密対応（V-598-2 継続）。"}
   - {target: 0x497E70, status: hypothesis, text: "- **V-599-3【低】**: `0x497E70` の `[0xB350CC]`/`[0xB350D0]`（描画バッファ寸法）の供給元。"}
   - {target: 0x497C10, status: hypothesis, text: "- 主要生バイト: `0x497C10`/`0x497E70`（iSize 書き手）／`0x5AD980`（`fdiv 1000.0`＝ms）／`0x4F96F0`（`'Textures\\Menus\\Loading\\'`）／`0x5ADEC0`（セクション順序＋`0xA6C4D0`）／`0x57D530`＋`0x581CC0`（`0x1771`=`1003.0`）／`0x403520`/`0x403490`/`0x4032D0`/`0x4031E0`（状態セレクタ・jump table `0x403368`/`0x4032B8`）／マウス名表（`0xA62064`〜`0xA620D0`）／`0x40FDD0`（`[0xB33425]`）。"}
+値表: claims.tsv#33667-33726, targets.tsv
 
 # v599 — U10/U11/U12 残点クローズ（低優先バンドル）: iSize 書込み元・進捗単位・ロード順序・`0x1771` trait・入力状態セレクタ・マウスボタン・ムービースレッドフラグ（ai-todo #96/#164 フォロー）
 

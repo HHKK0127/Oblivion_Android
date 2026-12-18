@@ -7,6 +7,53 @@ targets: 0x4FAA80, 0x588, 0x4FAE80, 0x66C580, 0x4FAA90, 0x198, 0x400, 0x4FAA8A, 
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "環境: `Oblivion.exe`（Steam版、capstone 5.0.7、ImageBase 0x400000、VA = 0x400C00 + file_off）、`probe_harness.py`（selftest 4件 **ALL PASS**: bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）。"}
+  - {target: -, status: hypothesis, text: "## V66-1: gate/decoder の実住所（bfb0dcba の 0x4FAA80 主張）"}
+  - {target: -, status: hypothesis, text: "**Verdict: `bfb0dcba…`「gate analysis 0x4FAA80 real decoder」は誤り → supersede。正 = 0x4FAE80（GT/§67 表どおり）。0x4FAA80 は +0x400-low（非境界アドレス）。**"}
+  - {target: -, status: hypothesis, text: "- `0x4FAA80`: 先頭16バイト `1c 9e b0 00 5d 83 c4 08 c2 08 00 cc cc cc…`"}
+  - {target: -, status: hypothesis, text: "- 0x4FAA80 起点デコードは `sbb al,0x9e`（ゴースト命令）→ **命令境界上にない**。"}
+  - {target: -, status: hypothesis, text: "- 実体は前関数の tail: `b0 00 5d 83 c4 08 c2 08 00` = `mov al,0; pop ebp; add esp,8; ret 8`（0x4FAA84–0x4FAA8A で終端）→ int3 ×5 → **次の関数は 0x4FAA90 開始**（`push ebx; push esi; lea esi,[ecx+0x48]`、`[esi]`/`[esi+4]` リンク走査 + `call 0x98262d` のリスト走査関数、ret+CC まで 0x99 バイト）。"}
+  - {target: -, status: hypothesis, text: "- pre16（0x4FAA70–0x4FAA7F）= `89 1d b4 61 b3 00 5b 89 3d b0 61 b3 00 5f 89 2d`（コード本体。int3 前置なし）→ 0x4FAA80 は関数先頭ではない。"}
+  - {target: -, status: hypothesis, text: "- `0x4FAE80`: 先頭16バイト `83 ec 18 83 7c 24 1c 00 75 06 32 c0 83 c4 18 c3`"}
+  - {target: -, status: hypothesis, text: "- `sub esp,0x18; cmp dword [esp+0x1c],0; jne; xor al,al; add esp,0x18; ret` = **正規プロローグ**。Ghidra も `FUN_004fae80` として関数定義を作成済み。"}
+  - {target: -, status: hypothesis, text: "| 項目 | 0x4FAA80（起点とした場合） | 0x4FAE80 |"}
+  - {target: -, status: hypothesis, text: "| 関数長 | 0x99（境界は 0x4FAA90 起点の別関数） | **0x631** |"}
+  - {target: -, status: hypothesis, text: "| 呼出先 | 0x98262d のみ | 0x4FA9C0, 0x469520, 0x9832E6（参照解決）, 0x9812C0, 0x4FAB20, 0x9828C0, 0x573880 |"}
+  - {target: -, status: hypothesis, text: "- 0x4FAE80 本体はオペランドストリーム走査（`mov [ebp],eax` でカーソル前進、`movzx`/`cmp cl,0x72` でタグ判定、`cmp byte [eax*8+0xB0A54D],0` で型テーブル参照）＝ **スクリプトコマンド共通の引数デコーダ/評価器（trampoline/gate）**として GT どおり。"}
+  - {target: -, status: hypothesis, text: "- 0x4FAE80 − 0x4FAA80 = **0x400**（historical \"+0x400-low\" バグと一致）。"}
+  - {target: -, status: hypothesis, text: "- tmp/re の多数文書（`functionid_design_spec.md`, `svm_495_miss_addrs.md`, `s102_camera.md`, `s50_*.md`, `s51_cmd*.md`, `s56_gmst_loader.md`, `s57_fatigue_death.md`, `s58_*.md`, `append_s67_69.py`）は一貫して `call 0x4FAE80 ; trampoline/gate`・「引数検査/評価器」。"}
+  - {target: -, status: hypothesis, text: "- 逆方向の主張は `v058_ledger_generator_recovery.md`:142/162（「0x4FAE80 = mid-function continuation、実体は 0x4FAA80」）のみ — 本検証により **mid ののは 0x4FAA80 側**であり、この記述も実測と逆。"}
+  - {target: -, status: hypothesis, text: "- 0x4FAA80 がどの関数の途中か（前関数の開始 VA）は未特定。tail 終端 0x4FAA8A・次関数 0x4FAA90 のみ確定。"}
+  - {target: -, status: hypothesis, text: "## V66-2: 0x66C580 の身元（linked list processor 説）"}
+  - {target: -, status: hypothesis, text: "**Verdict: 「0x66C580 = linked list processor (0x66C2A0)」（`bfb0dcba…`）は誤り。実体 = `this+0x588` byte フラグのエンジン共通 boolean setter（反転書込み、戻り値 old==new）。リンクリスト処理は皆無（\"half-right\" でもなく全面却下）。**"}
+  - {target: -, status: hypothesis, text: "**EXE 実測（0x66C580–0x66C5F4、ret 8個の int3 前置で独立関数を確認）**"}
+  - {target: -, status: hypothesis, text: "0x66C580 mov al, [esp+4] ; 引数（thiscall、ecx = this）"}
+  - {target: -, status: hypothesis, text: "0x66C586 mov esi, ecx"}
+  - {target: -, status: hypothesis, text: "0x66C588 cmp byte [esi+0x588], al ; 読取は BYTE"}
+  - {target: -, status: hypothesis, text: "0x66C58E sete bl ; bl = (old == requested) → 戻り値"}
+  - {target: -, status: hypothesis, text: "0x66C591 test al,al / sete al ; al = (param == 0)"}
+  - {target: -, status: hypothesis, text: "0x66C598 mov byte [esi+0x588], al ; ★書込みは BYTE（+0x588、逆値保存）"}
+  - {target: -, status: hypothesis, text: "0x66C5A0 mov eax,[esi]; mov edx,[eax+0x198]; push 0; call edx ; vtable+0x198"}
+  - {target: -, status: hypothesis, text: "0x66C5B0 fld [0xB36B80]; fstp [0xB3BB24] ; 成功時 float 同期"}
+  - {target: -, status: hypothesis, text: "0x66C5BC cmp byte [0xB3BB04],0; jne end"}
+  - {target: -, status: hypothesis, text: "0x66C5C5 cmp dword [esi+0x5D0],0; je end"}
+  - {target: -, status: hypothesis, text: "0x66C5D2 mov byte [0xB14E4D],1"}
+  - {target: -, status: hypothesis, text: "0x66C5D9 call 0x66B710 (0)"}
+  - {target: -, status: hypothesis, text: "0x66C5EB call 0x664F70 (!flag)"}
+  - {target: -, status: hypothesis, text: "0x66C5F0 mov al, bl; ret 4"}
+  - {target: -, status: hypothesis, text: "- **byte/integer 曖昧の解消**: decompiled の `param_1[0x162]`（int 添字＝+0x588）はデコンパイラ表記であり、実命令は `cmp byte`/`mov byte`（0x66C588/0x66C598）＝**+0x588 への BYTE 読取・BYTE 書込**。逆に `[esi+0x5D0]` は dword 読取（`param_1[0x174]`）。"}
+  - {target: -, status: hypothesis, text: "- **リンク走査なし**: 呼出は vtable+0x198・`0x66B710`・`0x664F70` の3件のみ。`[+0x4]`/`[+0x8]` next/prev ループなし。"}
+  - {target: -, status: hypothesis, text: "- `FUN_00671620` ×3（フレーム/トグル系、+0x588 xor-toggle の当事者）"}
+  - {target: -, status: hypothesis, text: "- `FUN_0066c600` / `c650` / `c6f0` / `cc40` / `ceb0` / `cf20` 各×1（+0x588/+0x589/+0x58a フラグ群近傍）"}
+  - {target: -, status: hypothesis, text: "- `FUN_00528d90` ×2（SetStage helper 0x529AC0 地帯）"}
+  - {target: -, status: hypothesis, text: "- Show1stPerson 経路（opcode 0x113 → 0x50A050）からの呼出 0件 = 既存 GT と一致。"}
+  - {target: -, status: hypothesis, text: "decompiled.c の関数定義マーカー走査で呼出網を関数単位に分類、capstone で 0x66C580 起点の書き込み命令オペランドサイズ（byte）と call 目標を直接確認、annotate_db/decompiled で `FUN_0066c2a0` の存否を検索。"}
+  - {target: -, status: hypothesis, text: "- 「linked list」誤同定の流入元は未特定（参考: V66-1 で判明した 0x4FAA90 = リンクリスト走査関数だが、因果は未証）。"}
+  - {target: -, status: hypothesis, text: "- +0x588 フラグの完全セマンティクス（first person 相当と推定）は本件スコープ外。"}
+  - {target: -, status: hypothesis, text: "- `\\b516\\b` の非追跡ヒット: `v005_ghidra_gaps_report.md`:415（表の行番号＝IsActor 0x506D00 の行）と `docs/RE_EXE_REPORT.md`:911（クエストステージ総数 2,516）のみ → EVMP 无关。"} # precheck: allow-cn
+  - {target: -, status: hypothesis, text: "- ただし `516` / `158` / `358` / `532` の計数記述は **0件**（出現する `00509516` 等はアドレス/バイト列の偶発一致）→ **エントリの 516/158/358 は引用元ファイルに支持されない**。"}
+値表: claims.tsv#3558-3602, targets.tsv
 
 # V66 / V68 照合結果（2026-10-24）
 

@@ -39,6 +39,7 @@ claims:
   - {target: 0x579CF0, status: hypothesis, text: "| V-593-3 | `0x579CF0`（`0x5BC8B0` の第2 caller）が渡す flag 値 | 低 |"}
   - {target: 0x441920, status: hypothesis, text: "| V-593-4 | `0x441920`（`0x5827D0` の callee）＝**vtable[3] 値を受け取る関数**（`[ebx+0x14]` の差し替え・`0x4028D0` 系でない）→ V-592-2 の解答 | 低 |"}
   - {target: 0x5BCDD0, status: hypothesis, text: "`v592_1`（`0x5BCDD0` 全 decode／`0x5BCCB0` 頭／`0x5BC8B0` 頭／`[reg+0x60]` imm 書込み＝`0x5BC48A` のみ／`0x441920` head）／`v592_2`（`[reg+0x60]` reg 書込み7件＝`0x5BCB3F` が `0x5BC8B0`／Random cb `0x5C9F70`-`0x5C9FC0`＝`al==2`→jmp）／**`v592_3`（`0x5BC8B0` の arg 読取・callers 3関数と push 列・`0x5BCCB0` の全 call 一覧＝`0x5BC6B0` 不在を確定）**。3本 EXIT=0。"}
+値表: claims.tsv#33355-33385, targets.tsv
 
 # v592 — V-588-1/2 + V-587b-1 クローズ: ダイアログ flag の保存元と `0x5BCCB0` の実体（v587 の `0x5BC6B0` 経路の訂正を含む）（ai-todo #166 フォロー）
 

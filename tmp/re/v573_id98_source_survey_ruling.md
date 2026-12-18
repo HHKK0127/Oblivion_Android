@@ -32,6 +32,7 @@ claims:
   - {target: 0x04, status: hypothesis, text: "| **V-573-1** | **id98 の発生源＝送信側 UIMenu message 配線の解析**（v265 の「vtable+0x04 汎用ディスパッチ経由 [推定・低]」を確定させる。`0x60CF60`（vtable[4/5/9] 共通）の中身と、id をフィールド/変数から読む push 形式の探索が入口） | **中**（V-571-1 を再定義して継承） |"}
   - {target: 0x5BA4D0, status: hypothesis, text: "| V-573-2 | `0x5BA4D0`（メニュー `0x3FF`）の用途と `0x5B87D0` の引数契約（'local_player'＋0x62 の意味） | 低 |"}
   - {target: 0x62, status: hypothesis, text: "`v573_1`（`push 0x62` 全走査＝3件・文脈表示）／`v573_2`（3件の callee decode＝`0x7E2370` 構造体コピー／`0x772630` リスト挿入／heads）／`v573_3`（**vtable 0xA6D38C 全16スロット**・`mov reg,0x62`＝0件・`call [reg+0x0c]`＝247件に 0x62 文脈0件）／`v573_4`（hit2/3 callee 同定＝無関係確定・hit3 文脈）／`v573_5`（hit1 callee `0x5B87D0`＝player 系・callers `0x5BB1B0/210/350`）。全 5 本 EXIT=0。"}
+値表: claims.tsv#32968-32991, targets.tsv
 
 # v573 — V-571-1 の絞込み（id98 の発生源探索）: 即値送信は不存在・3候補すべて無関係・vtable 全スロット同定（ai-todo #161 フォロー）
 

@@ -29,6 +29,7 @@ claims:
   - {target: 0x6CAA4A, status: hypothesis, text: "2. **`0x6CAA4A` の `Offset = [+0x54] − st1` の st1 の出所**（time か frequency 換算値か）【低】"}
   - {target: 0x54, status: hypothesis, text: "- **決定打の作り**: (i) decompiled.c の label 付き書手全走査で **label 不在を証明** → (ii) `[+0x54]`/`[+0x58]` の書手/読手 census（8件/11件）→ (iii) `arg÷Freq` と `Offset=[+0x54]−time`、相手の Freq/Offset/Last 読取という**使い方の束**で意味を確定。"}
   - {target: 0x58, status: hypothesis, text: "- 妥当性チェック: ①+0x58 の格納＝Activate s5⇔v379/v380 の「相手 sequence」— ②+0x54 の −FLT_MAX 初期化⇔全 site の未設定判定— ③`[+0x48]='Offset'`（v387）⇔ `Offset=[+0x54]−time`（本裁定）— **三方向で矛盾なし**。"}
+値表: claims.tsv#27462-27482, targets.tsv
 
 # v388 — `[seq+0x54]`/`[seq+0x58]` の裁定（#152 ⑦・V-377-2 の残り＝v387 で +0x4C/+0x50 は解決済み）
 

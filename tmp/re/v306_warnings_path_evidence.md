@@ -116,6 +116,9 @@ claims:
   - {target: 0x4943A0, status: hypothesis, text: "` を ch=1 に出すのみ。ch1=0x4943A0 no-op ＝ Warnings 書出なしに対する**反証経路は存在しない [確定負]**（深さ 4/180 関数スイープ＋帯 0x570000-0x574000 raw スキャンでファイル I/O 0 件）。[確定]\tformid\nv954-016639\tv306_warnings_path_evidence.md\t241\t3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:\tformid\nv954-016640\tv306_warnings_path_evidence.md\t242\t- `0xA37B78` = `DataHandler: unrecognized form\\r\\nLook in the %s file for more info.\\r\\n\"`（68+NUL・参照 1 件 0x44F769）"}
   - {target: 0xA52A98, status: hypothesis, text: "- `0xA52A98` = `\"Animation group note problem. See %s file.\"`（42+NUL・参照 1 件 0x51BDF3）"}
   - {target: 0x494480, status: hypothesis, text: "- 両者とも getter 0x494480 の実行時パスを %s へ注入 → 0x4A7A60 → ch1 → no-op で**出力されない**。「See Warnings.txt」固定文言帯と同族別系統。[確定]"}
+  - {target: -, status: hypothesis, text: "3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:"}
+  - {target: -, status: hypothesis, text: "- `0xA37B78` = `\"DataHandler: unrecognized form\\r\\nLook in the %s file for more info.\\r\\n\"`（68+NUL・参照 1 件 0x44F769）"}
+値表: claims.tsv#21708-21817, targets.tsv
 
 # v306 — REF 変更状態フォーマッタ呼び出し元帯の「警告生成経路」静的棚卸し（命令証拠付き）
 

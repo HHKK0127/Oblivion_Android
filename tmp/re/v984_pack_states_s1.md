@@ -386,6 +386,7 @@ claims:
   - {target: 0x56a950, status: hypothesis, text: "4) CTDA 0x56a950(pkg+0x34, actor, PTDT type0 値)（空リストは真）"}
   - {target: 0x649340, status: hypothesis, text: "- `0x649340` 側の追加制御: bit2 Must complete は型 3/4/5 なら時間窓計算（`0x64946a-0x6494b0`）、それ以外は `0xb152b0` 行 × `[process+4]` が `0x2c`（終端）になるまで切替を抑止（`0x649509-0x649532`）。bit1 Must reach location は `0x566dc0` の距離/時間判定（`0x64954a-0x649558`）。bit11 は割り込み（§5.1）、bit9 は PC 同セルなら切替中止（§5.1）。"}
   - {target: 0x569020, status: hypothesis, text: "- スケジュールは「評価候補のフィルタ」であり、同一条件成立内での順序付けには使われない（`0x569020` は最初の一致で即 return）。"}
+値表: claims.tsv#50333-50709, targets.tsv
 
 # v944 — PACK 状態機械（PKDT 型分布 / +0x11D 状態遷移 / 状態 5 生成 / 中断・再開 / 優先順位）
 

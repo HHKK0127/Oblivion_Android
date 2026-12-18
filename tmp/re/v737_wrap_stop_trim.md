@@ -75,6 +75,7 @@ claims:
   - {target: 0x24, status: hypothesis, text: "- **比較なし**: `[esp+0x24]`(E−1216) は `fiadd`/`fild`/`mov` のみで `cmp` のオペランドに現れない。`0x575F51 cmp [esp+0x28],ebx` は **E−1212（別 slot）**。`cmp [esp+0x24]` は 0 件。`[確定(命令)(negative)]`"}
   - {target: 0xFD5, status: hypothesis, text: "- **結論**: **`wraplimit` (0xFD5) は完全に不活性**。`0x575B84/89` の clamp は tail（`0x5763CA`）で上書きされ、値ロードも無いため **dead**。port は `0xFD5` を完全な不活性 trait として扱う（初期高さの seed にも、比較にも使われない）。"}
   - {target: 0x575B66, status: hypothesis, text: "- 例外: 原文が空（`0x575B66 cmp [ebp+0],0; je 0x5763EC`）の早期終了では tail を踏まず ctor+0xc が clamp 値のまま残るが、空テキストで高さは無意味。`[確定(命令)(negative)]`（レイアウトへの寄与なし）"}
+値表: claims.tsv#40579-40645, targets.tsv
 
 # v737 — 停止と trim（B-3）＋ `0xFD5` escape の 2 点
 

@@ -165,6 +165,7 @@ claims:
   - {target: 0x40DF80, status: hypothesis, text: "8. **WinMain 線形デコード整合**: `0x40DF80` 起点デコードが `0x40F637 ret 0x10`（v128 正典の終端）に一致（misalign なし）。"}
   - {target: 0x90, status: hypothesis, text: "9. **grid 幅5の二重導出一致**（グローバル実測 5 と ESI/EBX 幾何 `(5*3+3)*8=0x90`）。"}
   - {target: 0x4050DA, status: hypothesis, text: "11. **帯制約**: v318帯ヒットは `0x4050DA` 1件のみ（VA 記載のみ・深追いなし）、深解析はダンプ+%TEMP%+0x4C0000-0x4E0000、他帯は caller 同定のための浅層参照に限定。"}
+値表: claims.tsv#24099-24255, targets.tsv
 
 # v324: スタンドアロン起動クラッシュ根因特定（ai-todo #88 / c0000005 @ RVA 0xC9A80）
 

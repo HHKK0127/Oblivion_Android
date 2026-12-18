@@ -1,0 +1,91 @@
+slider_id	pane_slot	pane_name	kind	selector	control_index	label	source
+0	0x40	Main	non_morph	-1	-1	Age	tmp/re/v980_facegen_struct_s1.md
+1	0x40	Main	non_morph	-1	-1	Complexion	tmp/re/v980_facegen_struct_s1.md
+2	0x48	Hair	non_morph	-1	-1	Red	tmp/re/v980_facegen_struct_s1.md
+3	0x48	Hair	non_morph	-1	-1	Green	tmp/re/v980_facegen_struct_s1.md
+4	0x48	Hair	non_morph	-1	-1	Blue	tmp/re/v980_facegen_struct_s1.md
+5	0x48	Hair	non_morph	-1	-1	Length	tmp/re/v980_facegen_struct_s1.md
+6	0x58	General(Face)	shape	0	19		tmp/re/v980_facegen_struct_s1.md
+7	0x58	General(Face)	shape	0	20		tmp/re/v980_facegen_struct_s1.md
+8	0x58	General(Face)	shape	0	21		tmp/re/v980_facegen_struct_s1.md
+9	0x58	General(Face)	shape	0	22		tmp/re/v980_facegen_struct_s1.md
+10	0x58	General(Face)	shape	0	23		tmp/re/v980_facegen_struct_s1.md
+11	0x5c	Brow	shape	0	0		tmp/re/v980_facegen_struct_s1.md
+12	0x5c	Brow	shape	0	1		tmp/re/v980_facegen_struct_s1.md
+13	0x5c	Brow	shape	0	2		tmp/re/v980_facegen_struct_s1.md
+14	0x60	Cheeks	shape	0	3		tmp/re/v980_facegen_struct_s1.md
+15	0x60	Cheeks	shape	0	4		tmp/re/v980_facegen_struct_s1.md
+16	0x60	Cheeks	shape	0	5		tmp/re/v980_facegen_struct_s1.md
+17	0x60	Cheeks	shape	0	6		tmp/re/v980_facegen_struct_s1.md
+18	0x60	Cheeks	shape	0	7		tmp/re/v980_facegen_struct_s1.md
+19	0x64	Chin	shape	0	8		tmp/re/v980_facegen_struct_s1.md
+20	0x64	Chin	shape	0	9		tmp/re/v980_facegen_struct_s1.md
+21	0x64	Chin	shape	0	10		tmp/re/v980_facegen_struct_s1.md
+22	0x64	Chin	shape	0	11		tmp/re/v980_facegen_struct_s1.md
+23	0x64	Chin	shape	0	12		tmp/re/v980_facegen_struct_s1.md
+24	0x64	Chin	shape	0	13		tmp/re/v980_facegen_struct_s1.md
+25	0x64	Chin	shape	0	14		tmp/re/v980_facegen_struct_s1.md
+26	0x68	Eyes	shape	0	15		tmp/re/v980_facegen_struct_s1.md
+27	0x68	Eyes	shape	0	16		tmp/re/v980_facegen_struct_s1.md
+28	0x68	Eyes	shape	0	17		tmp/re/v980_facegen_struct_s1.md
+29	0x68	Eyes	shape	0	18		tmp/re/v980_facegen_struct_s1.md
+30	0x6c	Forehead	shape	0	24		tmp/re/v980_facegen_struct_s1.md
+31	0x6c	Forehead	shape	0	25		tmp/re/v980_facegen_struct_s1.md
+32	0x6c	Forehead	shape	0	26		tmp/re/v980_facegen_struct_s1.md
+33	0x70	Jaw	shape	0	27		tmp/re/v980_facegen_struct_s1.md
+34	0x70	Jaw	shape	0	28		tmp/re/v980_facegen_struct_s1.md
+35	0x70	Jaw	shape	0	29		tmp/re/v980_facegen_struct_s1.md
+36	0x70	Jaw	shape	0	30		tmp/re/v980_facegen_struct_s1.md
+37	0x74	Mouth	shape	0	31		tmp/re/v980_facegen_struct_s1.md
+38	0x74	Mouth	shape	0	32		tmp/re/v980_facegen_struct_s1.md
+39	0x74	Mouth	shape	0	33		tmp/re/v980_facegen_struct_s1.md
+40	0x74	Mouth	shape	0	34		tmp/re/v980_facegen_struct_s1.md
+41	0x74	Mouth	shape	0	35		tmp/re/v980_facegen_struct_s1.md
+42	0x74	Mouth	shape	0	36		tmp/re/v980_facegen_struct_s1.md
+43	0x74	Mouth	shape	0	37		tmp/re/v980_facegen_struct_s1.md
+44	0x74	Mouth	shape	0	38		tmp/re/v980_facegen_struct_s1.md
+45	0x74	Mouth	shape	0	39		tmp/re/v980_facegen_struct_s1.md
+46	0x74	Mouth	shape	0	40		tmp/re/v980_facegen_struct_s1.md
+47	0x78	Nose	shape	0	41		tmp/re/v980_facegen_struct_s1.md
+48	0x78	Nose	shape	0	42		tmp/re/v980_facegen_struct_s1.md
+49	0x78	Nose	shape	0	43		tmp/re/v980_facegen_struct_s1.md
+50	0x78	Nose	shape	0	44		tmp/re/v980_facegen_struct_s1.md
+51	0x78	Nose	shape	0	45		tmp/re/v980_facegen_struct_s1.md
+52	0x78	Nose	shape	0	46		tmp/re/v980_facegen_struct_s1.md
+53	0x78	Nose	shape	0	47		tmp/re/v980_facegen_struct_s1.md
+54	0x78	Nose	shape	0	48		tmp/re/v980_facegen_struct_s1.md
+55	0x78	Nose	shape	0	49		tmp/re/v980_facegen_struct_s1.md
+56	0x78	Nose	shape	0	50		tmp/re/v980_facegen_struct_s1.md
+57	0x78	Nose	shape	0	51		tmp/re/v980_facegen_struct_s1.md
+58	0x78	Nose	shape	0	52		tmp/re/v980_facegen_struct_s1.md
+59	0x78	Nose	shape	0	53		tmp/re/v980_facegen_struct_s1.md
+60	0x78	Nose	shape	0	54		tmp/re/v980_facegen_struct_s1.md
+61	0x7c	General(Skin)	tone	1	6		tmp/re/v980_facegen_struct_s1.md
+62	0x7c	General(Skin)	tone	1	28		tmp/re/v980_facegen_struct_s1.md
+63	0x7c	General(Skin)	tone	1	29		tmp/re/v980_facegen_struct_s1.md
+64	0x7c	General(Skin)	tone	1	30		tmp/re/v980_facegen_struct_s1.md
+65	0x7c	General(Skin)	tone	1	31		tmp/re/v980_facegen_struct_s1.md
+66	0x80	Beard	tone	1	0		tmp/re/v980_facegen_struct_s1.md
+67	0x80	Beard	tone	1	1		tmp/re/v980_facegen_struct_s1.md
+68	0x80	Beard	tone	1	2		tmp/re/v980_facegen_struct_s1.md
+69	0x80	Beard	tone	1	3		tmp/re/v980_facegen_struct_s1.md
+70	0x80	Beard	tone	1	4		tmp/re/v980_facegen_struct_s1.md
+71	0x80	Beard	tone	1	5		tmp/re/v980_facegen_struct_s1.md
+72	0x84	Eye shades	tone	1	7		tmp/re/v980_facegen_struct_s1.md
+73	0x84	Eye shades	tone	1	8		tmp/re/v980_facegen_struct_s1.md
+74	0x84	Eye shades	tone	1	16		tmp/re/v980_facegen_struct_s1.md
+75	0x84	Eye shades	tone	1	17		tmp/re/v980_facegen_struct_s1.md
+76	0x84	Eye shades	tone	1	18		tmp/re/v980_facegen_struct_s1.md
+77	0x84	Eye shades	tone	1	19		tmp/re/v980_facegen_struct_s1.md
+78	0x88	Eyebrows	tone	1	9		tmp/re/v980_facegen_struct_s1.md
+79	0x88	Eyebrows	tone	1	10		tmp/re/v980_facegen_struct_s1.md
+80	0x88	Eyebrows	tone	1	11		tmp/re/v980_facegen_struct_s1.md
+81	0x88	Eyebrows	tone	1	12		tmp/re/v980_facegen_struct_s1.md
+82	0x88	Eyebrows	tone	1	13		tmp/re/v980_facegen_struct_s1.md
+83	0x88	Eyebrows	tone	1	14		tmp/re/v980_facegen_struct_s1.md
+84	0x88	Eyebrows	tone	1	15		tmp/re/v980_facegen_struct_s1.md
+85	0x8c	Mouth(Lips)	tone	1	22		tmp/re/v980_facegen_struct_s1.md
+86	0x8c	Mouth(Lips)	tone	1	23		tmp/re/v980_facegen_struct_s1.md
+87	0x8c	Mouth(Lips)	tone	1	24		tmp/re/v980_facegen_struct_s1.md
+88	0x90	Nose shades	tone	1	25		tmp/re/v980_facegen_struct_s1.md
+89	0x90	Nose shades	tone	1	26		tmp/re/v980_facegen_struct_s1.md

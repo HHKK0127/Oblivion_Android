@@ -61,6 +61,7 @@ claims:
   - {target: 0x465130, status: hypothesis, text: "- v360_6（writer head 0x465130 確認・スキャン是正前チェック）"}
   - {target: 0x26, status: hypothesis, text: "- v360_7（writer callers 6件＋[esp+0x26] 初回追跡（バグあり））"}
   - {target: 0x26, status: hypothesis, text: "- v360_8（**disasm_range 是正版**＝[esp+0x26] 読取2件のみを確定）"}
+値表: claims.tsv#26359-26411, targets.tsv
 
 # V360: save ライタの flags ゲート不在と entry tail ワードの同定 — #139（V-356-1 / V-356-2 / V-356-4）
 

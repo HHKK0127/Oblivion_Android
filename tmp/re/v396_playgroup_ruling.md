@@ -50,6 +50,7 @@ claims:
   - {target: 0xB102E0, status: hypothesis, text: "3. **`[0xB102E0]`（×36-byte PlayGroup 定義テーブル）の entry 構造**: field0=name・fade を読む field の位置（v391 の `0xB102E8` と同一テーブル族の統合レイアウト）【低】"}
   - {target: 0x6C5C70, status: hypothesis, text: "- **決定打の作り**: (i) head＋文脈 unfiltered（stricmp→Deactivate→0x6C5C70→gate 設置を直視）→ (ii) **decompiled 注記（L204446）＋\"PlayGroup Error\" 文字列3種** → (iii) **packed dword census（.data 1件）→ entry 全体の dereference（name/ID/usage/handler）** → (iv) 隣接コマンド群でテーブル位置づけを確定。"}
   - {target: 006c5c70, status: hypothesis, text: "- 妥当性チェック: ①machine の push 順⇔decompiled `FUN_006c5c70(fVar1,0,fade,0,0)` 逐語一致 — ②`or word [esi+8],8`⇔v395 の Update gate bit3 — ③`[+0x40]/[+0x46]`⇔v395 ctor layout — ④E8=0⇔.data ポインタ登録 — **四方向で矛盾なし**。"}
+値表: claims.tsv#27731-27772, targets.tsv
 
 # v396 — `0x5109E7` の所属の裁定（#153 ⑥-2・V-383-3）
 

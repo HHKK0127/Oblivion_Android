@@ -20,6 +20,7 @@ claims:
   - {target: 0x00022B05, status: hypothesis, text: "0x00022B05     8      0      0"}
   - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3     2      0      2"}
   - {target: 0x6BD47, status: hypothesis, text: "- overwidth は 6（512 幅の 6 枚。0x6BD47 は 4 枚中 1 枚、0x66D69 は 1 枚）。"}
+値表: claims.tsv#50209-50219, targets.tsv
 
 ## 追記7（provisional 10 冊のマーカー期待値・ESM 属性から）
 

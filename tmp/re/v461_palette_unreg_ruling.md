@@ -27,6 +27,7 @@ claims:
   - {target: 0x50, status: hypothesis, text: "- **決定打の作り**: (i) **`[vt+0x50]` の machine で `test/jne`（obj==0 分岐）→ remove 側 `call 0x4524C0` を発見** → 2用途 fn と即決 → (ii) **remove 実体 `FUN_004524C0` は decompiled の hash bucket walk（`virtual+4`→bucket→`virtual+8` 比較→unlink）で `NiTMapBase` Remove と特定** → (iii) **`FUN_00716620` は `virtual+0x50(node[2], 0)` の「0＝NULL」が unregister の決定打**（`FUN_007165b0` の register 対）→ (iv) **idx35 census は v457 法（ctor store×RTTI）で28 クラス全数**（v461_1 の COL 法が `.rdata`/`.text` 限定で全件失敗したため手法切替）。"}
   - {target: 0x50, status: hypothesis, text: "1. **`test reg,reg; jne` の直後にある「引数==0 の分岐」は insert/remove の2用途 fn の目印** — palette の `virtual+0x50` はこれで remove 経路を発見。"}
   - {target: 0x50, status: hypothesis, text: "2. **「NULL 登録」という推測は「NULL＝remove 引数」と読む** — `virtual+0x50(name, 0)` の `0` が第2引数（obj）と分かれば、登録でなく除去と分かる（**v405 の推測を本裁定で確定・訂正**）。"}
+値表: claims.tsv#29650-29668, targets.tsv
 
 # v461 — palette insert/unregister・interpolator idx35 全数の裁定（V-461-1..3 完遂・旧残点 V-405-4..5 消化）
 

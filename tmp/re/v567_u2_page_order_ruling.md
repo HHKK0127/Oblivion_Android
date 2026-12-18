@@ -35,6 +35,7 @@ claims:
   - {target: 0x9F6000, status: hypothesis, text: "静的登録バンド `0x9F6000..0x9F8000` で `mov ecx, <0xB38F00..0xB39400>` を**155 件**機械抽出。登録は `push value; push name; mov ecx,<global>; call 0x419A70` の形。"}
   - {target: 0x5CC580, status: hypothesis, text: "| V-567-2 | `0x5CC580`（Brow の2 箇所目）と `0x5CC829`/`0x5CC863`（Main の2 箇所目）が同一コード内で重複する理由 | 低 |"}
   - {target: 0x5CC8BA, status: hypothesis, text: "| V-567-3 | フォールスルー先 `0x5CC8BA` の完全 decode（v563 残点 V-563-2 と統合） | 低 |"}
+値表: claims.tsv#32670-32696, targets.tsv
 
 # v567 — V-563-1 クローズ: RaceSexMenu のページ順序の完全対応表（ai-todo #162 フォロー）
 

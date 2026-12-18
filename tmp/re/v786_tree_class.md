@@ -59,6 +59,7 @@ claims:
   - {target: 0xa2f7ec, status: hypothesis, text: "- 既定文字列 `0xa2f7ec` が専用の空文字列か、直後の `MemoryHeap::` を含む文字列表の先頭かは未確認（先頭 4 バイトが 0 なのは実測）。"}
   - {target: 0x588c10, status: hypothesis, text: "- 正典: `/mnt/d/re/objdump_text.txt`（`0x588c10` = 行 569824）+ `/mnt/d/re/addr_index.tsv`。D: の 9p が断線（`No such device`）していたため Windows 側 `powershell.exe` で抽出。zword は同一 md5 のローカル `/home/hirokikogarumai/zword/samples/Oblivion.exe`（`function_at` / `instructions_at` / `xrefs`）。"}
   - {target: 0xa69138, status: hypothesis, text: "- 先行 canon との整合: `b07_vtable_index.md`（TileRect `0xa69138` / TileText `0xa6aec4`）、`v271_misc_residuals.md`（factory `FUN_005902a0` switch `0x385..0x38b`: `0x385`=TileRect(`0xa69138`) / `0x386`=TileImage(`0xa69110`) / `0x387`=TileText(`0xa6aec4`) / `0x389`=TileMenu(`0xa6af14`) / `0x38b`=TileWindow(`0xa6af3c`)）、`v723_9slice_consumer.md`（TileImage vt `0xa69110`）、`v769_name_unchanged.md`（`0x588c10`=`GetString`）と一致。"}
+値表: claims.tsv#43342-43392, targets.tsv
 
 # v786 `0x588c10`（tile trait getter）の `this` クラス — RTTI 解決
 

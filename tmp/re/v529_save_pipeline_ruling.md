@@ -85,6 +85,7 @@ claims:
   - {target: 0x30EE0, status: hypothesis, text: "- **保存レコードは二層**: ①`TESFile` が 20 バイトヘッダ（`type=packed FourCC`／`dataSize`／`flags & 0x30EE0`／`formID`／vc）を書く（`+0x2C`）、②本体は `TESSaveLoadGame` のストリームカーソル `+0x14` 経由で `+0x50`/`+0x54` が 4 バイト単位で読み書きする、③`+0x20` がグローバル保留バッファを吐いて解放する。**移植側はこの 3 点を分けて実装しないと整合しない。**"}
   - {target: 0xB05E04, status: hypothesis, text: "- **`0xB05E04` 表は `{name, packed4CC, index+1}`**（f1 は実行時充填）→ 移植側で「type byte → 4 文字レコード署名」を引くときは **f1 相当（packed）を自前で持つ**のが正しい（v528 の記述は f1 を別ポインタと誤記 → 本裁定で訂正）。"}
   - {target: 0x30, status: hypothesis, text: "- **`+0x30` がグループヘッダ述語**と分かったので、保存時の「どの GRUP に入るか」判定を移植側で再現できる（`0x46B950` の GRUP ヘッダ組み立てと対）。"}
+値表: claims.tsv#31306-31382, targets.tsv
 
 # v529 — 保存系の縦の並び（`+0x20`/`+0x2C`＝`TESFile` レコード書き込み・`TESForm` 変更フラグ map）・`DAT_00B33B00`＝`TESSaveLoadGame` と `TESFile` の分離・`DAT_00b05e20`＝packed `'GRUP'` の確定（V-529-1..3 完遂・旧残点 V-406-3 継続第59弾）
 

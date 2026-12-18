@@ -31,6 +31,7 @@ claims:
   - {target: 0xFF000000, status: hypothesis, text: "1. **`0xFF000000` mask＋24bit 閾値（`0x7ff`）が「id 値」の目印**（**`0xFF` 上位 byte gate が v473 から再現**＝**`param_2 == current-1` が decrement/set の定番**）。"}
   - {target: 0xC, status: hypothesis, text: "4. **同 offset異物（`+0xC`）の切り分けは caller 経路で**（`FUN_00452C20` の key vs `FUN_0046C300` の current ptr＝**v512 残点の方向を明記**）。"}
   - {target: 0x80, status: hypothesis, text: "5. **Player `+0x80` は ptr 再確認までで中身は残点化**（**budget 制約を ruling に明記**＝probe1本の収穫最大化と残点の形を両立）。"}
+値表: claims.tsv#30952-30974, targets.tsv
 
 # v512 — `FUN_00446B40`＝`0xFF` id set・bit14 gate family 12fn・Player `+0x80` の裁定（V-512-1..3 完遂・旧残点 V-406-3 継続第42弾）
 

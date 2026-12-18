@@ -45,6 +45,7 @@ claims:
   - {target: 0x5CA010, status: hypothesis, text: "- `v693_probe1.py`（builder `0x5CA010` の `call` 列＋name global → 21 pane / 139 item のページ別表）。出力 `v693_probe1_out.txt`。"}
   - {target: 0x5CC3C7, status: hypothesis, text: "- `v693_probe2b.py`（chain の Brow name-load 2 サイト `0x5CC3C7`/`0x5CC580` を同定し、20 命令を比較 → `identical = True`）。出力 `v693_probe2b_out.txt`。"}
   - {target: 0xB38FF0, status: hypothesis, text: "- `v693_probe3.py` / `v693_probe3b.py`（`mov ecx,0xB38FF0/0xB38FF8/0xB38FE0/0xB39000` の登録 thunk から GMST key/表示名を確認 → `0xB38FF0=sRandom/Random`, `0xB38FF8=sReset/Reset`）。出力 `v693_probe3_out.txt` / `v693_probe3b_out.txt`。"}
+値表: claims.tsv#38514-38550, targets.tsv
 
 # v693 — プレビュー矩形と Face / Shape の行構成（#227 / #217）
 

@@ -45,6 +45,7 @@ claims:
   - {target: 0x34, status: hypothesis, text: "- **決定打の作り**: (i) prologue で引数スロット特定（sub esp/push 数から `[esp+0x34]`=param_3・`[esp+0x3C]`=param_4）→ (ii) **flag writers 全3件 census** → (iii) 検証ブロックの unfiltered（3条件を直接確認）→ (iv) **trace 文字列の実読で \"Morph\" と controller count を確定**。"}
   - {target: 0xC, status: hypothesis, text: "- 妥当性チェック: ①count 不一致 trace ⇔ `cmp [edi+0xC],[ebp+0xC]` — ②self trace ⇔ `cmp ebp,edi` 後の =0 — ③成功=1⇔ `je/jne` 全 fail 経路が0維持 — ④flag=1⇔blend⇔state5/4（v383/v379）— **四方向で矛盾なし**。"}
   - {target: 0x38, status: hypothesis, text: "- docs との不整合: **なし**（v383 の V-383-1 を解消。v383 の「`[esp+0x38]` が blend/crossfade を選択」は正・本 v391 でその入力（Morph 検証合否）を確定）。"}
+値表: claims.tsv#27548-27584, targets.tsv
 
 # v391 — fn `0x474530` の `byte [esp+0x38]`（blend/crossfade 選択 byte）の元の裁定（#153 ②・V-383-1）
 

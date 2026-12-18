@@ -7,6 +7,85 @@ targets: 0xC7B33, 0x1200, 0x8209A, 0x38B2F, 0xFEF, 0x5772A0, 0x577c10, 0x578538,
 evidence: 本文参照
 created: 2026-12-13
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- エミュレータ `emulator-5554`（`-s` 必須、`wm size 1920x1200` 固定、density 240）"}
+  - {target: -, status: hypothesis, text: "1. `261.2.6`: `0xE0`/`0xE4` を exe 全体で検索。読み出しの有無で「IMG は幅を持つか」を確定。"}
+  - {target: -, status: hypothesis, text: "`0x577060` の引数も確認。"}
+  - {target: -, status: hypothesis, text: "2. `261.2.1`: 縦上限の供給元（`[esp+0x2c]` の trait、`0x57d7a0` の既定）。"}
+  - {target: -, status: hypothesis, text: "3. `261.2.2`: `0x577c10` の丸め（ceil / floor）。"}
+  - {target: -, status: hypothesis, text: "4. 全グリフで `f12`→`+0x24` 移動が走るか（前進式の読み方）。"}
+  - {target: -, status: hypothesis, text: "1. 縦上限を実装。`pagecount`(`0xFEF`) を行数から算出し、`<copy trait=\"pagecount\">` に載せる。"}
+  - {target: -, status: hypothesis, text: "- **0.1 (261.2.6) 完了**: `0x577c10..0x579000` に `0xE0/0xE4` の読みは 0 件。WIDTH/HEIGHT は"}
+  - {target: -, status: hypothesis, text: "`0x57834B/0x57837C` で parse されるが、その後読まれない。**行幅には入らない（描画のみ）**。"}
+  - {target: -, status: hypothesis, text: "- **0.4 (f12 の範囲)**: `0x574784` はループ `0x5745AA..0x57477E` の**外**で 1 回。"}
+  - {target: -, status: hypothesis, text: "移動は space record（`0x828+0x30 → +0x24`）だけで、他グリフの `+0x30` は残る。"}
+  - {target: -, status: hypothesis, text: "- **0.2 (261.2.1)**: `0x57D7A0` は `w/h` 比 × **double 1000.0**（`0xA68D70` の 8 バイトが"}
+  - {target: -, status: hypothesis, text: "`0x408E0000_00000000` = 1000.0、`fmull` は m64）。NaN のとき `0xA688A8=1280`（設計幅）。"}
+  - {target: -, status: hypothesis, text: "0x57D7F0 は逆比で、NaN のとき 960。**これは scale/aspect の既定で、縦上限そのものではない**。"}
+  - {target: -, status: hypothesis, text: "縦上限の `[esp+0x2c]` は未特定（0x578960 の 0x2c は string オブジェクトで別物）。"}
+  - {target: -, status: hypothesis, text: "- **0.3 (261.2.2)**: pagecount は `0x5928E5` で `fildl 0x98(%esp)` → `SetFloat(tile, 0xFEF)`。"}
+  - {target: -, status: hypothesis, text: "`0x98` の算出元（丸め）は未特定。"}
+  - {target: -, status: hypothesis, text: "- **0.5 結果（2/3、FAIL 1）**: 0x43F76 162/162、0x185934 54/54 は一致。"}
+  - {target: -, status: hypothesis, text: "0xC7B33 は実測 1067/29、oracle 1069/31。アプリは English（翻訳ではない）。"}
+  - {target: -, status: hypothesis, text: "1. `0.2`: `[esp+0x2c]` がどの関数の引数か（book menu text の縦上限）を特定。"}
+  - {target: -, status: hypothesis, text: "2. `0.3`: `0x98(%esp)` の書き込み元と丸め命令。"}
+  - {target: -, status: hypothesis, text: "- font table `0xB12E1C`: `[Kingthings_Regular, Kingthings_Shadowed, Tahoma, Daedric, Handwritten]`。"}
+  - {target: -, status: hypothesis, text: "- 0xC7B33 の 1067/1069 は本文（raw/strip）の別問題。diag log は未コミット。"}
+  - {target: -, status: hypothesis, text: "- **onlyifnot は NOT ノード**（0x58A89C が 0xA6A5F8 を token 0x7E6 に登録、onlyif=0x7E5）。"}
+  - {target: -, status: hypothesis, text: "0xA379B4 を 0.0 と誤記（実値 2.0）。4 冊の 770 再測は不要。"}
+  - {target: -, status: hypothesis, text: "10 冊 `000AA07E 00003AA3 000228F1 0003D06B 00024596 000C4A2B 00072296 00022B05 0002A577 00038B2F`、"}
+  - {target: -, status: hypothesis, text: "Scroll 5 冊 `0003001B 00066D69 000982EF 0006BD47 0001C162`（`tmp/re/v880_*`）。"}
+  - {target: -, status: hypothesis, text: "- 再測: 19 + AG 15 = 34 冊 + 0xC7B33 diag。"}
+  - {target: -, status: hypothesis, text: "Tahoma 18px/em22）。原寸は fontScale=1.0（virtual）。実機 screen=1920x1200、"}
+  - {target: -, status: hypothesis, text: "- **Alyssa 0x8209A**: ESM に DESC 2950 B（ASCII、`<font face=5>\\r\\n...`）、"}
+  - {target: -, status: hypothesis, text: "- **user8** は #268 で起票（#263 は既存の別チケット）。0x599AD0 set、"}
+  - {target: -, status: hypothesis, text: "0x5A3DFC / 0x5A4084 使用、0x58AD5E は名前登録。"}
+  - {target: -, status: hypothesis, text: "- **Alyssa**: run B で `bookdesc 0x8209A edid=XPDireWarrenJournal02 full=16 desc=2949"}
+  - {target: -, status: hypothesis, text: "- **AJ**: 縦上限は `[esp+0x2c]`=`wraplimit`(0xFD5)→`height`(0xFCA)、book は **680**。"}
+  - {target: -, status: hypothesis, text: "`[esp+0x1c]` は横。既定は W/H×**960.0**。`user7` は 0x592390 の入力に無い。"}
+  - {target: -, status: hypothesis, text: "## 2026-12-13 — 0xC7B33 の 2 文字差は oracle のバグ"}
+  - {target: -, status: hypothesis, text: "- 修正: `oracle_wrap.strip_markup` を `append(\"\\n\")` 2 回に。0xC7B33 は oracle も 1067。"}
+  - {target: -, status: hypothesis, text: "- 影響: `<p>` の直後に `<hr>` がある本（0xC7B33 等）だけ行数が 2 文字分変わる。"}
+  - {target: -, status: hypothesis, text: "## 2026-12-13 — 35 冊 緑（commit 85c15ce2）"}
+  - {target: -, status: hypothesis, text: "- 0x8209A 2743 chars / 134 行（Alyssa）。0xC7B33 は oracle 修正で 1067 一致。"}
+  - {target: -, status: hypothesis, text: "- `0x592390` は TileText の仮想関数。pagecount は **`NiTList<TextPage*>` の m_uiCount**"}
+  - {target: -, status: hypothesis, text: "（`0x577BF3 addl $1,0xc(%esi)` でページ追加ごとに +1）。"}
+  - {target: -, status: hypothesis, text: "- `[esp+0x98]` の書き手は 2 個だけ（`0x5927CF` の 0 初期化と `0x578881` のコピー）。"}
+  - {target: -, status: hypothesis, text: "- 訂正: 「`0x5928FE` の fildl」は誤り。fildl は `0x5928E5`、`0x5928FE` は `push $0xfef`。"}
+  - {target: -, status: hypothesis, text: "- 保存先: style オブジェクト（0x38 B、実効 `F+0xbc`）の **+0x00**。書く命令は"}
+  - {target: -, status: hypothesis, text: "`0x578538`（FACE）のみ。値の書き手は 3 個（構築 0x576f9e / FACE 0x578538 / `</font>` 0x5776d3）。"}
+  - {target: -, status: hypothesis, text: "- **保持範囲**: br/p/div/hr は `F+0x18`（保留改行）だけを触り、face は触らない。"}
+  - {target: -, status: hypothesis, text: "- **face 表**（0x576420 が ctor(番号,パス,1)×5）:"}
+  - {target: -, status: hypothesis, text: "- タグ名比較は **大小無視**（0x98262d、0x982525 が A-Z を +0x20）。"}
+  - {target: -, status: hypothesis, text: "- 描画は `0x576C79` で per-run face → `manager->fonts[face]` → `FontData+0x128+char*56`。"}
+  - {target: -, status: hypothesis, text: "- 送り = `+0x24 + +0x2c + +0x30`（`0x573F10`）。**グリフ寸法に掛かる乗算は 0 個**（scale 無し）。"}
+  - {target: -, status: hypothesis, text: "- FontData は .fnt を丸ごと read（0x3928 B）。正規化工程なし。5 本とも 14632 B、offset0=28/35/22/55/57。"}
+  - {target: -, status: hypothesis, text: "- 計測も per-run face（`0x577139`、`0x577170 fadd [ecx+0x24]`）で描画と同じ和。"}
+  - {target: -, status: hypothesis, text: "- 行高 = `f2i(グリフ[+0x28] - グリフ[+0x34] + FontData[0])`。段落 = 行高×(改行数-1)。"}
+  - {target: -, status: hypothesis, text: "- 判定は `0x577840` 内:"}
+  - {target: -, status: hypothesis, text: "`0x57793B mov eax,[ebx+0x18]`（新行高 HL）"}
+  - {target: -, status: hypothesis, text: "`0x57793E add eax,[edi+0x14]`（ページ積算）"}
+  - {target: -, status: hypothesis, text: "`0x577943 add eax,[ebx+0x20]`（(n-1)*lineHeight）"}
+  - {target: -, status: hypothesis, text: "`0x577946 cmp eax,[edi+0x1c]`（wraplimit=680）"}
+  - {target: -, status: hypothesis, text: "`0x577949 jle`（<= 同ページ / > 改ページ）"}
+  - {target: -, status: hypothesis, text: "`0x5779AE add [edi+0x14],ecx`（同ページ時のみ積算）"}
+  - {target: -, status: hypothesis, text: "- **行高 HL = `0xB12E08[font]`、表 {35,35,30,60,60}**（book は 35）。**user7=32 ではない**。"}
+  - {target: -, status: hypothesis, text: "- 改ページ後の積算は `acc = HL`（`0x577983`）。`(n-1)` 分は捨てる（`0x57794D`）。"}
+  - {target: -, status: hypothesis, text: "- `<div>` は **+1 改行**（`0x57841E`、`<br>` と同じ。改ページ/段組ではない）。"}
+  - {target: -, status: hypothesis, text: "`<p>`=+2、`<br>`=+1、**`<hr>` だけ強制改ページ**（`0x57881D mov byte [esp+0x34],1`、"}
+  - {target: -, status: hypothesis, text: "`S+0x20 != 0x7fffffff` のとき）。cap<2 は無制限（`0x5789A1`）。"}
+  - {target: -, status: hypothesis, text: "- **重要**: 幅折返しで内部生成される行（`0x5772A0`）は `page+0x14` を触らない"}
+  - {target: -, status: hypothesis, text: "- TextPage は 2 箇所で生成（`0x577B8C→0x577A10` 新規/強制、`0x57794B→0x5765B0` 高さ超過）。"}
+  - {target: -, status: hypothesis, text: "- 陰性対照: `+0x14` 書き込みは全 16 件、TextPage 用は 5 件、加算は 1 件。`0x5772A0` の範囲は 0 件。"}
+  - {target: -, status: hypothesis, text: "- 裁定 (a): 描画も改ページも **35**（`0xB12E08[font]={35,35,30,60,60}`）。`user7=32` は"}
+  - {target: -, status: hypothesis, text: "0x1C162 論理19 → 1、0x38B2F 論理1（長い単一段落）→ 1（溢れ）、0x8209A 論理39 → 3、"}
+  - {target: -, status: hypothesis, text: "0x8DCCB 論理26 → 2、0x6BD47 論理13 → 1。"}
+  - {target: -, status: hypothesis, text: "- 次の計測で `pages=` を取り、oracle の理論ページ数と突合する。溢れは 0x38B2F で画素確認。"}
+  - {target: -, status: hypothesis, text: "- 実機 1920x1200（横長）→ 正規化 **1536x960**。`book_background` x = (1536-1152)/2"}
+  - {target: -, status: hypothesis, text: "- 最新ログ（31_pages_racefixed_log）は `screen=1920x1200` / `canvasScale=1.2500`。"}
+  - {target: -, status: hypothesis, text: "- 紙基準の device 期待値（s=1.25、paper 240/65 1440x1070）:"}
+  - {target: -, status: hypothesis, text: "19 行下端 = 141 + 665*1.25 = 972（紙 1135 の内側）。0x38B2F のインクは 1200（画面端）で切れる。"}
+値表: claims.tsv#45793-45869, targets.tsv
 
 # 長時間ランブック: book パイロット完遂と評価器の配線判断
 

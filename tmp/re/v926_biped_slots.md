@@ -179,6 +179,7 @@ claims:
   - {target: 0xb065c8, status: hypothesis, text: "- `0xb065c8` の値（0..8/-1）が指す付属処理の完全な意味（`0x47a9a6` 等の利用先は文字列組み立て/付属ボーン選択で、RACE INDX との直接関係なし）[部分確定]。"}
   - {target: 0xb10ca8, status: hypothesis, text: "1. 親レーン: 実装判断として、RACE INDX を「19 要素テーブル」として扱わず、head 9 は FaceGen パーツ配列（`0xb10ca8` 相当の順序）、body 5 は global biped slot `{2,3,4,5,15}` 対応（BMDT bit `0x04,0x08,0x10,0x20,0x8000`）で実装する方針を起票する。"}
   - {target: 0xb36380, status: hypothesis, text: "3. `0xb36380`/`0xb363f8` と剰余 quirk（slot 6 の aliasing）を必要なら追加の RE チケットにする。"}
+値表: claims.tsv#47150-47320, targets.tsv, biped_slots.tsv
 
 # v926 — RACE INDX が指す biped slot テーブルの正体
 

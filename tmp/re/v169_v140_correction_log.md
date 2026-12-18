@@ -7,6 +7,12 @@ targets: 0x700A9A, 0x700F06, 0x9E27, 0x9E27B0, 0x0015, 0x4FB580, 0x504050, 0x9E4
 evidence: 本文参照
 created: 2026-10-28
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 着手時 `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015）"}
+  - {target: -, status: hypothesis, text: "| 5 | §3-2 origin 記述 L266 | 残余 40,724 / unreached 40,502 / call 222 / bucket 147・53・22 / 未知 22 件 0x9E27B0–0x9E4200 | **40,778 / unreached 40,628 / call 150 / 147・0・3 / 未知 3 件 0x700A9A–0x700F06（IAT 0xA28090/0xA28168/0xA282B0）**。0x9E27xx = `.CRT$XCU` 登録配列（v162 R-l）と注記 | 同文言全体 一致 1 件 |"}
+  - {target: -, status: hypothesis, text: "| 7 | §4 R3 行 L281 | call-origin 222 件 / 未知 22 件（0x9E27B0 帯） | **call-origin 150 件 / 未知 3 件（0x700A9A 帯・IAT）**。0x9E27xx は CRT 配列＝誤帰属で対象消滅 | `| R3 …call-origin 222 件…` 一致 1 件 |"}
+  - {target: -, status: hypothesis, text: "1. **grep 一致確認（v140）**: 主要変更値 111,305 / 93,094 / 58,989 / 40,778 / 10,828 / 40,628 / call-origin 150 / 147 + 3 / 0x700A9A–0x700F06 / -79.9% / 「read_ptr バグあり」注記 — すべて L9/L255/L256/L262/L266/L270/L281/L293/L299 に出現を確認（v165 CSV の changed=YES 10 項目と一致）。"}
+値表: claims.tsv#10347-10350, targets.tsv
 
 # V169 — read_ptr バグ由来の訂正を v140/v162 成果物へ適用したログ
 

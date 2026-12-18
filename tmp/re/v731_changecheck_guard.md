@@ -115,6 +115,7 @@ claims:
   - {target: 005C28F0, status: hypothesis, text: "- 2026-12-08 起票。探索は `objdump_text.txt` + `addr_index.tsv` の grep のみ（capstone 不使用）。v731 = `FUN_005C28F0` の変化ガード（`0x5C2986` / `[0xB37D00]` vs `[[npcBase+0x104]+0xC]`）、変化なし枝は revert 塊スキップ＋共通尾合流。v732 = `[0xB37D00]` 読取 5 件＋addr 2 件、所属 5 関数、不一致はメッセージ無し・早期 ret は `0x51C090` 一致枝のみ。port 差分 = `chargen_commit.cpp:40` の `player.raceFormID` → class-vs-CharactergenClass。"}
   - {target: 0x5C28F0, status: hypothesis, text: "- 範囲: v731 `0x5C28F0..0x5C2A20`（実体 `..0x5C2B41`）、v732 ガード全件。`0x5C297D` は v731 優先。"}
   - {target: 005C28F0, status: hypothesis, text: "- 台帳追記用（1 行）: `v731/v732 = FUN_005C28F0 の変化ガードは [0xB37D00](CharactergenClass 0x230E6) vs [[g_thePlayer→vfunc_170()+0x104]+0xC]（0x5C2983、je 0x5C2ABC）。不変時は revert 塊（[player+0x184]/[player+0x1DC]=0 含む）を飛ばすだけで早期 return せず、0x5222D0(class 再適用) と共通尾は両枝実行。v732: [0xB37D00] 値読取 5 件=FUN_0051C090/0x5222D0/0x5C28F0/0x662750/0x663C50、addr 2 件=init 0x9EDEA0/dtor 0xA20120、書き 0。不一致でメッセージ無し、早期 ret は 0x51C090 の一致枝のみ。port 差分 1 行: chargen_commit.cpp:40 の player.raceFormID を class-vs-CharactergenClass へ [確定(命令)]`"}
+値表: claims.tsv#40195-40301, targets.tsv
 
 # v731 / v732 — 変更検出（FUN_005C28F0 のガード）と `[0xB37D00]` ガード読取
 

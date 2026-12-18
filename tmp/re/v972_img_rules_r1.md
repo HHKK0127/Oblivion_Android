@@ -24,6 +24,7 @@ claims:
   - {target: 0x982EF, status: hypothesis, text: "- 超過は 53 / 299。0x982EF（512x690）は幅も高さも超える代表。"}
   - {target: 0x00088935, status: hypothesis, text: "IMG_UNRESOLVED  寸法の解釈失敗（0x00088935 の height=325\" 型）または DDS 不在のときだけ +1"}
   - {target: 0x000982EF, status: hypothesis, text: "代表: 0x000982EF（512x690、幅も高さも超過）"}
+値表: claims.tsv#50116-50130, targets.tsv
 
 # v904 — IMG の改ページ規則（land 前の裁定）
 

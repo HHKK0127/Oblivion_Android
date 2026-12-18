@@ -68,6 +68,7 @@ claims:
   - {target: 0x58CEA0, status: hypothesis, text: "- `0x58CEA0`=`ret 4`＋int3 → `0x58CEB0` ヘッド。"}
   - {target: 0x589080, status: hypothesis, text: "- `0x589080`/`0x588EF0` 実読。"}
   - {target: 0x589DF0, status: hypothesis, text: "- Value ctor `0x589DF0`：`+0x04/+0x08/+0x0C/+0x0E/+0x10/+0x14/+0x18/+0x1A` の全書込。"}
+値表: claims.tsv#34259-34318, targets.tsv
 
 # v614 — v613 検収とレンジ再計数: slot 11 の同定・レンジを vtable union に張替え（結果 0 件）・`0x58CEB0` ヘッド確定・trait id⇔文字列・Value 完全レイアウト
 

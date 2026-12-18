@@ -27,6 +27,7 @@ claims:
   - {target: 0x1000000, status: hypothesis, text: "- 妥当性チェック: ①`0x1000000`＝bit24⇔mask として `|=`（v494 構造）— ②`push cs`（`0x45B6D5`）⇔int3 帯 window 疑い（v474/v489 同じ精度制約）— ③`param_2==0 → return 0`⇔v485 docs と一致 — ④`FUN_00438060` callers⇔v480 既知 fn（横断整合）— ⑤8 callers⇔8 sites＝数一致 — **五方向矛盾なし**。"}
   - {target: 0x1000000, status: hypothesis, text: "1. **mask 値は caller の push 直前から読む**（cdecl 逆順で「最後の push＝param_1」「その前＝param_2」）— **固定値（`0x1000000`）と register 経由（動的）を区別**して記録。"}
   - {target: 0x18, status: hypothesis, text: "3. **bit 書手探索は「判定 fn の callers 列挙」から**（8件）→ 次 probe で各 caller の `+0x18` usage を読む経路を固定。"}
+値表: claims.tsv#30544-30562, targets.tsv
 
 # v495 — mask 値 census・`FUN_0045A500` callers・return carrier の裁定（V-495-1..3 完遂・旧残点 V-406-3/V-406-4 継続第25弾）
 

@@ -38,6 +38,7 @@ claims:
   - {target: 0x23, status: hypothesis, text: "1. **byte field の semantic は「閾値比較の constants」で語られる**（`0x23`/`0x3f`/`0x24`＝35/63/36 の比較が byte の性格を決める＝**閾値 censusが field 調査の定番**）。"}
   - {target: 0x23, status: hypothesis, text: "2. **同一比較（`0x23 <` ⇔ `cmp 0x24; jb`）が docs と machine で一致すれば family 接続が確定**（v502 の新事実を v503 で消化）。"}
   - {target: 0041E210, status: hypothesis, text: "4. **`byte` 型 param の signature が type byte 引数の目印**（`FUN_0041E210(int, byte)`⇔`0x4b`＝FormType [推定]）。"}
+値表: claims.tsv#30723-30752, targets.tsv
 
 # v503 — Player `+0x7C` byte 閾値比較（410件）・node-set caller群・`FUN_0041E210` byte 判定の裁定（V-503-1..3 完遂・旧残点 V-406-3 継続第33弾）
 

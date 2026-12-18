@@ -24,6 +24,7 @@ claims:
   - {target: 0xB3CD7C, status: hypothesis, text: "1. **【中】`0xB3CD7C` global の正体** — refs 使用形（特に `0x47C9B4` 帯と `0x6C5F51`）から「何の key（＝何の登録簿 entry）か」を同定。NiFixedString static か float 系 singleton か data registry か。"}
   - {target: 0x30, status: hypothesis, text: "2. **【低】V-415-2 引継ぎ**: `L498845 [manager+0x30]` deref の `slot23(+0x5C)` 呼び出しと `manager[+0x30]` 正体（v406 の Target/Node 候補 [部分確定] と統合）。"}
   - {target: 0xB3CD7C, status: hypothesis, text: "- 妥当性チェック: ①map lookup body⇔`InterlockedIncrement`（refcounted node 取得）⇔v415 の `push 0xB3CD7C` — ②`[this+0xC]`/`[+0xd]` 布局⇔NiTMap 系（v405 の palette map `NiTMapBase` と同型）— ③E8=15+⇔汎用 utility — **三方向矛盾なし**。"}
+値表: claims.tsv#28289-28304, targets.tsv
 
 # v416 — `FUN_00700010`（map lookup）と `Bip01[+0x1C]` の identity の裁定（V-415-1 完遂・派生残点第8弾）
 

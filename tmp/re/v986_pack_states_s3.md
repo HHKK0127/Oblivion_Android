@@ -19,6 +19,7 @@ claims:
   - {target: 0x569020, status: hypothesis, text: "条件7 0x569020 が状態機械入口でない旨と正しい入口（0x629b70/0x650030/0x654d00/0x654f10/0x655590/0x655bf0/0x656c90）"}
   - {target: 0x9761C, status: hypothesis, text: "条件8 陰性対照（Wander 0x9761C vs Travel 0x970E2 の action 列と状態書込み差、件数0型 12..32、不正型、CTDA 空の真返し）"}
   - {target: 0x569020, status: hypothesis, text: "- 既存 v932 との差: v932 は PKDT flags/PKDT type 分布と 0x569020 の大枠・ゲート 0x629b70 の state 0/4/9・状態値の一部即値（0/1/4/6/9）まで。本調査は (a) 0x11D の全数 0..10 と全 setter 呼出し、(b) `0x650030`/`0x654f10`/`0x655590`/`0x655bf0`/`0x656c90` のジャンプ表実測、(c) 状態 5 の 3 書込箇所と type21/23 への帰着、(d) save 1B 復元と clone コピー、(e) PKID 末尾 append による first-match、(f) 型 12..32 の分類・不正型警告文字列、を追加した。[確定(命令)＋部分確定]"}
+値表: claims.tsv#50733-50742, targets.tsv
 
 ## 判定
 

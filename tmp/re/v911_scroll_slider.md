@@ -104,6 +104,7 @@ claims:
   - {target: 0x578813, status: hypothesis, text: "- `<hr>` の `0x578813` 分岐が scroll text の実行経路に実際に通るか（v910 の ishtml 分岐 B との接続）は、既存 canon と命令の整合のみで、実機観測は未実施。`[部分確定]`"}
   - {target: 0x57d7f0, status: hypothesis, text: "- `0x57d7f0` が返す「仮想高 H」の実動作値（globals 0xb06c4c/0xb06c50 の実行時値）と、`InterfaceManager+0x28` のカーソル座標系は命令と既存 canon の範囲。`[部分確定]`"}
   - {target: 0x1C162, status: hypothesis, text: "3. `<hr>` の +2 行（+70 design）と `max` の +70 を、実 BOOK データ（`0x1C162` 等）で実測行数に当てて oracle と突合する。"}
+値表: claims.tsv#46543-46638, targets.tsv
 
 # v911 — scroll slider（bar / marker / roller の trait、drag 換算、height 供給、user7 xref）
 

@@ -34,6 +34,7 @@ claims:
   - {target: 0xB3A700, status: hypothesis, text: "- **移植側 UI 時刻表示**: `0xB3A700`（日/時）`0xB3A704`（分）を起動時 1 回算出し、以降キャッシュ参照（毎フレーム再計算しない）。元値は `0xB1399C`/`0xB139A4`（設定 float）。"}
   - {target: 0xC, status: hypothesis, text: "- **`Menu` 基底は no-op 仮想（`ret 0xC`）**——移植側は全 47 派生で override する前提の純インタフェース。`+0x18`/`+0x1C` は 3 引数仮想。"}
   - {target: 0x34, status: hypothesis, text: "- **`591C50` は `open(type: int, time: float, ?: int)` の 3 引数仮想**。type 4002 のときのみメニュー生成、窓 ID は `vtable[+0x34]` 実行時採番、子窓 4005/4011 を `588BD0`/`58CEB0` で構成。"}
+値表: claims.tsv#32011-32036, targets.tsv
 
 # v547 — メニュー時刻計算の確定（**`0xB3A700`/`0xB3A704`＝キャッシュ済み float（ms）で、CRT init 関数 `0x9FBBF0`（ctor テーブル `0xB139A4`→`FUN_00A24A10`）から `0x9FBC50`/`0x9FBC70` が `57D330`/`57D390`（時間 API）＋`9828C0`（float→int）で算出**）・**`0x890B90`＝`ret 0xC` の純 no-op（Menu `+0x18`/`+0x1C`・callers 2＝vtable のみ）で「no-op 8 slot の理由」も確定**・**type 4002（`0xFA2`）の実供給 site は 3 箇所（`426A90`/`58A1C0`/`591B70`）＝UI XML type の値域は散在 enum [部分確定]**（V-547-1..3 完遂・旧残点 V-406-3 継続第77弾）
 

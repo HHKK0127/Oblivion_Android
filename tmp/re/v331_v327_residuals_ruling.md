@@ -34,6 +34,7 @@ claims:
   - {target: 0x1894FC4C, status: hypothesis, text: "| 32488 | 952 | 0 / 0 | `0x1894FC4C` |"}
   - {target: 0x30009960, status: hypothesis, text: "- これは **数え上げ基準の差**であり、`0x30009960` ページが4 dumpすべて未採取という不在判定を覆さない。R7の材料は確定、旧値の由来のみ未確定とする。"}
   - {target: 0x30, status: hypothesis, text: "- 新規補助 probe: `%TEMP%\\opencode\\v331_r1_scan.py` / `.out`。`.text` 全体の `[reg+0x30]` 形を列挙し、#106帯を別途確認した。#106帯の該当形は0件。解析成果物は本 Markdown のみ。"}
+値表: claims.tsv#24723-24748, targets.tsv
 
 # v331 — #106 v327由来次束R（6残件）裁定
 

@@ -30,6 +30,7 @@ claims:
   - {target: 004524C0, status: hypothesis, text: "- 妥当性チェック: ①`FUN_004524C0`（old remove）⇔v505 remove（`count--`）— ②`DAT_00b06158`/`0x6150`⇔v509 `FUN_004492E0` global clear（同一 bucket）— ③bit14 gate⇔v512 family 12fn — ④`FUN_0046B250`⇔v501/v502/v513 RTDynamicCast wrapper（3度目）— ⑤`0x4b4f4c42`＝`\"BLOB\"`⇔v484/v485/v504 FourCC 法 — **五方向矛盾なし**。"}
   - {target: 0xD4, status: hypothesis, text: "1. **slot family（`+0xD4` getter ⇔ `+0xD8` setter）が form の name/version 系を語る**（**REFR/CELL で別 impl＝class ごとに getter が分岐**＝v513 LoadGame 呼び出しとの整合）。"}
   - {target: 0x80, status: hypothesis, text: "3. **`Player+0x80` の「共通 state」性格は別 band context で確定**（**複数 LoadGame handler（`EffectSettingCollection`/`ExtraDataList`/`TES`）での同一 pattern**＝**ptr の中身は log context 法の追補**）。"}
+値表: claims.tsv#30998-31019, targets.tsv
 
 # v514 — `virtual+0xD4` impl・`FUN_0046B2C0`＝reset 系・Player `+0x80` 共通 ptr の裁定（V-514-1..3 完遂・旧残点 V-406-3 継続第44弾）
 

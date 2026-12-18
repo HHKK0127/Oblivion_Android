@@ -32,6 +32,7 @@ claims:
   - {target: 0x5C93F0, status: hypothesis, text: "- `0x5C93F0` のみ inc を 2 回（`83 c0 01` ×2）→ **counter+1 と counter+2 の 2 スロット**（v631 §1）。"}
   - {target: 0x94, status: hypothesis, text: "- **V-632-1【中】**: `+0x94` を読む 5 関数（`0x5C0440`/`0x5C3BE0`/`0x5C4E40`/`0x5C6390`/`0x5C6860`/`0x5C6AF0`）の役割と、`0x5CC200`/`0x5CDEF0` からの到達性。"}
   - {target: 0x90, status: hypothesis, text: "- probe **u98_1**（item の arg1 源／`+0x90` read／pane 帰属の再計算／`+0x94` 読み手 15 件の head／counter 生バイト）。"}
+値表: claims.tsv#34997-35020, targets.tsv
 
 # v632 — pane 帰属の修正（1 行ずれ）・item の arg1 源・`+0x94` 読み手の同定・counter 生バイト
 

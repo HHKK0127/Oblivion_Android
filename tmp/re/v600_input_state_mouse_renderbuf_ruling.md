@@ -44,6 +44,7 @@ claims:
   - {target: 0x403DD0, status: hypothesis, text: "- **V-600-1【低】**: `0x403DD0` の DI callback が扱う `dwOfs 0x14/0x15`（デバイス種別）の厳密名（キーボード/マウス/ジョイスティック）は未特定。"}
   - {target: 0x402FC0, status: hypothesis, text: "- 主要生バイト: `0x402FC0`（`0x60`/`0xB0` 対・jump table `0x403054`）／`0x403DD0`（DI callback `0x244` stride）／`0x9F54D0`（マウス名表 `0xB39554..0xB39570`）／`0x403520` tail（`0x18f5`/`0x19f5`/`0x191d`/`0x1a1d`/`0x19ab`/`0x1aab`）／`0x497E70`（`[0xB350CC]`/`[0xB350D0]` の唯一の参照）／`0x497B20`（`[0xB350D8]=0`）。"}
   - {target: 0xB350CC, status: hypothesis, text: "- セクション確認: `0xB350CC`/`0xB350D0`/`0xB350D8` は **`.data`**（`imagebase=0x400000`・`.data` VA `[0xB02000,0xBABC1C)`）。"}
+値表: claims.tsv#33727-33762, targets.tsv
 
 # v600 — V-599-1/2/3 クローズ（低優先バンドル）: 入力状態セレクタの意味・マウスボタン名表・描画バッファ寸法の供給元（ai-todo #96/#164 フォロー）
 

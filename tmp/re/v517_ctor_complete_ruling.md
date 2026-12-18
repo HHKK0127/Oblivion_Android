@@ -28,6 +28,7 @@ claims:
   - {target: 0x0, status: hypothesis, text: "3. **empty fn（`{ return; }`）＝pure virtual stub/default**（**vtable `+0x0` の empty が「未実装 default」**＝ctor/dtor pair 候補の否定）。"}
   - {target: 0xc, status: hypothesis, text: "4. **`formEnumString[]` の stride（`+= 0xc`＝12B）が entry size を語る**（**69 entries×12B＝828B テーブル**＝v515 `0x45` と接続）。"}
   - {target: 0xC, status: hypothesis, text: "5. **ctor 完遂で「`param_1+0xC`＝current id」が確定**（**v511 current ptr の初期化元が判明＝横断整合**）。"}
+値表: claims.tsv#31050-31069, targets.tsv
 
 # v517 — `FUN_0046C460` ctor 完遂（current id 初期化）・`FUN_0060D0A0`＝empty stub・type10 extra の裁定（V-517-1..3 完遂・旧残点 V-406-3 継続第47弾）
 

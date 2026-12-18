@@ -7,6 +7,93 @@ targets: 0x9E27, 0xa2f77c, 0xE00, 0x4672D0, 0xA283D4, 0xa28090, 0x700A9A, 0xA280
 evidence: 本文参照
 created: 2026-10-27
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "> `read_ptr()` の `va − ImageBase` 誤り（v140 原本由来の +0xE00 ズレ）が原因で、"}
+  - {target: -, status: hypothesis, text: "> 「未知 22 = 0x9E27xx 帯」「FF15 302 site 帰属」はいずれも成立しない。修正版の答えと"}
+  - {target: -, status: hypothesis, text: "- 共有ハーネス `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（着手直後に実行・`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl`。終了時にも再実行し 4/4 PASS）。"}
+  - {target: -, status: hypothesis, text: "- 追加走査が必要な場合のみ `%TEMP%\\opencode\\v152_*.py` を新規作成し、capstone 線形走査（`0x401000`, size `0x626E00`）で実測。"}
+  - {target: -, status: hypothesis, text: "| R1 | V143: C 群 8 件の呼出し元復元 | `0x410D10 0x533D60 0x533D80 0x889570 0x88D520 0x89E2E0 0x8A01D0 0x8A2D00` の site（0x9B91xx / 0x9D5Dxx–0x9D74xx / 0x410E25 帯）を含む swallowed caller 関数の入口推定。`CC×4 8B 45 xx 50 E8` 文脈が支配的 |"}
+  - {target: -, status: hypothesis, text: "| R2 | V144: 保留 6 件の最終裁定 | 0x4672D0 / 0x4F65B0 / 0x4F7750 / 0x4F7800 / 0x4F78B0 / 0x4F7EF0。パディングラン内配置・直前 32 B に 0x4F 帯ポインタ表混在 |"}
+  - {target: -, status: hypothesis, text: "| R3 | V145: P3 残余 call-origin 222 件の消化 | うち未知 22 件（0x9E27B0 帯、E8 サイト 0）。imm32 ポインタ表との突合で caller 特定 |"}
+  - {target: -, status: hypothesis, text: "| R4 | V146: terminator FF E0-E7 欠落修正 | `term_end()` が `FF E0`(jmp reg) の第 2 バイト E0 を 2 B terminator と誤認（0x4672D0 の生成がこれに乗っかる） |"}
+  - {target: -, status: hypothesis, text: "| B | 機械語本文の境界規則に残余地。span 内 `0xCC` 実行 4,923 件のうち「直前に終端命令なし」1,376 件（例 0x00402D00 / 0x004048B0）。Ghidra `Function.getBody()` と突合で決着（Ghidra 再スキャン禁止のため未実施） |"}
+  - {target: -, status: hypothesis, text: "| D | **本文なし 8 件**（0x00815DB0〜0x00884D50）は decompiled.c に定義が存在せず照合不能。v127 Cat-3 との対応関係は未特定 |"}
+  - {target: -, status: hypothesis, text: "- 第 7 入力源（V96/V140 の E8 直接列挙 = 規則非依存）が 6 層統合表に**層として未統合**。既知の未収録 **11 件 = 確定 5（0x98347E 0x983DC3 0x983DDB 0x988837 0x99C8B1）+ 保留 6（=V144 対象）**。→ S4 として V159 に起票済み（本タスクは Cat-3 三層差分＝V147 と論点共有）。"}
+  - {target: -, status: hypothesis, text: "- 手法: `.text` 全域 E8 スキャン（`0x401000` 起点 / 6,450,233 B）で 8 ターゲットの site を全数抽出 → site から遡って 2,048 B 以内の候補境界（padCC/00/90 ラン直後・terminator 直後・台帳開始点）を線形デコードし、**site に完全着地する最初（最短距離）の入口**を採用。"}
+  - {target: -, status: hypothesis, text: "- site=0x410E25 → 入口 **0x410E20**（宿主 gap `[0x410C40, 0x410EB0)`）"}
+  - {target: -, status: hypothesis, text: "- site=0x9B91F7 / 0x9B9144 → **0x9B91F0 / 0x9B9140**、0x9D5Dxx–0x9D7Bxx の 15 site → **0x9D5D80 … 0x9D7BF0**（すべて gap `[D3DXVec4Transform=0x9A9D44, 次台帳 0x9D8020)`、幅約 190 KB = v127/v156 の巨大 tail 領域）"}
+  - {target: -, status: hypothesis, text: "- 復元した caller 本体（証跡 `%TEMP%\\opencode\\v152_p1b_out.txt`）: `mov eax,[ebp-0x10] ; push eax ; call <target> ; pop ecx ; ret` 型の **4–6 命令ミニ wrapper**（先頭以外は `ret` で完結）。ラベル（台帳）は**全員 NONE** = 未登録。"}
+  - {target: -, status: hypothesis, text: "- 重要な裏取り: 台帳関数の線形デコードから site へは**到達しない**（宿主 FUN_009A9D44 は入口から 1 命令で `int3@0x9A9D4A` 停止 / FUN_00410c40 は `int3@0x410D01` 停止）→ v140 の「site = unreached / 宿主線形 decode 不通」判定を**独立に支持**。"}
+  - {target: -, status: hypothesis, text: "- wrapper 自体の呼出し元: E8/E9 サイト **0 件**、代わりに **imm32 参照**が存在（例 0x9B91F0→`.rdata 0xAE35C8`、0x9D5D80→`0xAFDD90`、0x9D6800→`.text 0x416D46`+`.rdata 0xAFE5E0`）= **関数ポインタ表（コールバック）経由の登録先**と同定。"}
+  - {target: -, status: hypothesis, text: "- 裁定: C 群 8 件の呼出し元は「padCC 境界で独立化できる未ラベル wrapper 群（18 個）」に復元済。ただし wrapper 経由の上流（誰が 0x9D5D80 等を呼ぶか）は **imm32 テーブル参照の特定まで**で、テーブル走査側（登録コード）は別タスク（V145 のパイプラインと同型）= **残りは残点として起票（R-a）**。"}
+  - {target: -, status: hypothesis, text: "| 0x4672D0 | 1 (0x50CC53) | FUN_0050cbc0 | **54 命令で着地** | ok (6 insns, `mov ax,[esp+4]`…) | Y | **実関数** |"}
+  - {target: -, status: hypothesis, text: "| 0x4F65B0 | 1 (0x502A2E) | FUN_00502a20 | **6 命令で着地** | ok (49 insns, `fldz`…) | Y | **実関数** |"}
+  - {target: -, status: hypothesis, text: "| 0x4F7750 | 1 (0x504982) | FUN_00504970 | **8 命令で着地** | ok (32) | Y | **実関数** |"}
+  - {target: -, status: hypothesis, text: "| 0x4F7800 | 1 (0x5049A2) | FUN_00504990 | **8 命令で着地** | ok (32) | Y | **実関数** |"}
+  - {target: -, status: hypothesis, text: "| 0x4F78B0 | 1 (0x5049C2) | FUN_005049b0 | **8 命令で着地** | ok (26) | Y | **実関数** |"}
+  - {target: -, status: hypothesis, text: "| 0x4F7EF0 | 1 (0x504EC2) | FUN_00504eb0 | **8 命令で着地** | ok (34) | Y | **実関数** |"}
+  - {target: -, status: hypothesis, text: "- target 側も forward accept=ok（fldz 系 5 件は 0x4F5060–0x4F8420 帯 getter 族、0x4672D0 は `jmp eax` による自前 tail-call 型セッター）で、いずれも**データ由来の兆候なし**。"}
+  - {target: -, status: hypothesis, text: "- 裁定: **保留6件は全件「実在する独立関数」で最終確定**。0x4672D0 は旧ルールの FF E0 誤判別経由で P0 生成されていたが、修正ルールでも正経由で生成されることを §3-4 で確認（=「偶然的正解」ではなく「正しい経由への乗り換え」）。"}
+  - {target: -, status: hypothesis, text: "- 再現結果（`%TEMP%\\opencode\\v152_p2_out.txt`）: P3 = **58,935**（期待 58,935）/ 未ラベル **40,724** / origin mix **unreached 40,502 + call 222** / 内訳 **known 147 / Cat-3 53 / unknown 22**（帯 `009E27B0..009E4200`）→ **v140 の全数値を 100% 再現**（＝v140 と同一実装。ここまでは正しい）。"}
+  - {target: -, status: hypothesis, text: "- 誤実装（v140 L121–125 / v152 L100–104 とも同一）: `read_ptr(va) = raw[va - ImageBase]`、すなわち **file offset を `va - 0x400000`** と仮定。"}
+  - {target: -, status: hypothesis, text: "| `.text` | 0x401000 | **0x400C00** | +0xC00 |"}
+  - {target: -, status: hypothesis, text: "| `.rdata` | 0xA28000 | **0x400E00** | **+0xE00** |"}
+  - {target: -, status: hypothesis, text: "| `.data` | 0xB02000 | **0x401400** | +0x1400 |"}
+  - {target: -, status: hypothesis, text: "0x448E39: call dword ptr [0xa28090] -> 正しい値 [0xA28090] = 0x700A9A"}
+  - {target: -, status: hypothesis, text: "誤読 [va-0x400000] = 0x9E27F0"}
+  - {target: -, status: hypothesis, text: "0x44FA7E: call dword ptr [0xa28168] -> 正 0x700E6E / 誤 0x9E3460"}
+  - {target: -, status: hypothesis, text: "0x403E33: call dword ptr [0xa282b0] -> 正 0x700F06 / 誤 0x9E48D0"}
+  - {target: -, status: hypothesis, text: "- つまり **「0xA2808C = 0x9E27D0」「0xA28088–0xA28258 が 0x9E27xx 帯の表」という初版の記述は誤り**。実際の `[0xA28088] = 0x700A6E`、`[0xA2808C] = 0x700A84`（`.text` の補助/thunk 帯）。0x9E27B0/0x9E27D0 が載っているのは **0xA28E88 / 0xA28E8C**（+0xE00 先）である。"}
+  - {target: -, status: hypothesis, text: "- 初版が挙げた「302 site」は `call dword ptr [0xA28088/0xA2808C/…]` の site であり、**それらの実呼び出し先は 0x700A6E 帯であって 0x9E27xx 帯ではない**。"}
+  - {target: -, status: hypothesis, text: "| unknown 帯 | 009E27B0 .. 009E4200 | **00700A9A .. 00700F06** | 別帯 |"}
+  - {target: -, status: hypothesis, text: "| 0x700A9A | 0xA28090 | 8（0x448E39 / 0x45AE4E / 0x4946D2 / 0x4947DE / 0x50A494 / 0x78246F / 0x99D997 / 0x9A1023） | `func_list_new` 未収録・`v155_union.csv` 行なし・dec ヘッダなし |"}
+  - {target: -, status: hypothesis, text: "| 0x700E6E | 0xA28168 | 5（0x44FA7E / 0x983906 / 0x983978 / 0x9839EA / 0x98449F） | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0x700F06 | 0xA282B0 | 4（0x403E33 / 0x405373 / 0x40F164 / 0x494B72） | 同上（直前 byte `C3` = 境界成立） |"}
+  - {target: -, status: hypothesis, text: "- **v140 の前提「未知 22 = 0x9E27xx 帯・間接 call 由来」は不成立**（バグ由来）。"}
+  - {target: -, status: hypothesis, text: "- **0x9E27xx 帯の真の呼び出し元**（本タスクの追加特定、`v162_probe15.py`）:"}
+  - {target: -, status: hypothesis, text: "0x981CB4: mov esi, 0xa283d0 ; 登録テーブル base − 4"}
+  - {target: -, status: hypothesis, text: "0x981CBB: mov edi, 0xa2f77c ; end（1 past last）"}
+  - {target: -, status: hypothesis, text: "0x981CC5: mov eax, dword ptr [esi]"}
+  - {target: -, status: hypothesis, text: "je 0x981ccd"}
+  - {target: -, status: hypothesis, text: "0x981CCB: call eax ; <-- 登録関数へのレジスタ間接呼び出し"}
+  - {target: -, status: hypothesis, text: "0x981CCD: add esi, 4"}
+  - {target: -, status: hypothesis, text: "jb 0x981cc5"}
+  - {target: -, status: hypothesis, text: "- 消費側は **0x981C6B 起点（直前 byte `C3`）の CRT 初期化関数**。ループ手前で `push 0x98d7e1 ; call 0x981fb4`（`0x981fb4` = `atexit` 相当、`call 0x981f78; neg eax; sbb eax,eax; neg eax` で真偽化）→ **MSVC `__CRT_INIT` / `_initterm` 系**。"}
+  - {target: -, status: hypothesis, text: "- 対象テーブル = **`.rdata 0xA283D4 .. 0xA2F77C（29,608 B = 7,402 エントリ）**、値はすべて `.text` 0x9D7E40–0xA163C0 帯（先頭 `0xA1627A`、末尾 `0xA163C0`）。これは **C++ 動的初期化関数（`.CRT$XCU`）の配列**と同定。"}
+  - {target: -, status: hypothesis, text: "- 配列内関数の実例（`v162_probe_table7.py`）: `0x9E27B0: push 0xa44304('Heavy'); push 0xa442f0('sArmorWeightHeavy'); mov ecx, 0xb35ae4; call 0x419a70; push 0xa1b6a0; call 0x981fb4` = **設定/GMST 登録の動的初期化関数**。"}
+  - {target: -, status: hypothesis, text: "- **「E8 サイト 0」の正解**: 登録関数は `call eax`（レジスタ間接）で呼ばれるため E8/E9・imm32・FF15 のいずれにも現れない。表本体への参照も `esi`/`edi` へ**一度だけロードされる**だけなので、**表内アドレスの imm32 スキャンでは検出不能**（base 0xA283D0 / end 0xA2F77C は表の外側 1 word）。これが初版が誤帰属に落ち込んだ構造的理由。"}
+  - {target: -, status: hypothesis, text: "- 補足: `.text` の線形逆アセンブル（2,257,850 命令、`v162_probe_table9.py`）で `.rdata 0xA28000–0xA2A000` を参照する実オペランドは **231 アドレス・すべて 0xA28000–0xA283FF**（IAT 0xA28044–0xA28244 と jmp テーブル 0xA28250–0xA283BC）。表本体（0xA283D4–0xA2F778）への直接参照は **0 件**、`.bind`（実行可能 X=1、136,115 命令）からも **0 件**。参照は 0xA283D0/0xA2F77C 経由のみ。"}
+  - {target: -, status: hypothesis, text: "- 0x9E27xx 帯については「間接 call 表経由」ではなく「**CRT 初期化ループ + 7,402 エントリの `.CRT$XCU` 配列**」が呼び出し元であり、これを特定した。"}
+  - {target: -, status: hypothesis, text: "1. **誤認の遮断**: `data[e-2] ∈ {EB, E0..E7, CF, F4}` による 2 B terminator 判定のうち、`data[e-3] == 0xFF` かつ `data[e-2]` が modrm `0xE0..0xE7`（mod=11, reg=/4 = jmp r32）のときは**拒否**（その E0 は `FF E0` の第 2 バイト）。"}
+  - {target: -, status: hypothesis, text: "2. **正規検出の追加**: `data[e-2] == 0xFF` かつ `data[e-1] ∈ 0xE0..0xE7`（同 modrm 条件）なら **`FF E0-E7` = jmp reg を 2 B terminator として受理**。"}
+  - {target: -, status: hypothesis, text: "| HOLD-6 の生成 | 0x4672D0 は旧=新とも **True**（旧: 誤認 `e=off(0x4672C9)`+CC ラン延長 / 新: **正しい `FF E0` terminator `e=off(0x4672C8)`** + 同 8 B ラン延長で同じ入口へ）他 5 件は新旧とも False（= 本来自生成されない＝E8 証拠依存のまま） |"}
+  - {target: -, status: hypothesis, text: "- L3 で却下領域に入る 11 件はすべて **`cls=F:noncode` の領域**（例 0x6C30FE・0x9912C6・0x9B055A 等）= 領域単位の accept600 が short/no-term/bad-insn で落ちる一方、**入口単位では accept=ok を通過**した格差（領域 accept と入口 accept の適用範囲差）。"}
+  - {target: -, status: hypothesis, text: "- L3 でどの L1 領域にも不在の **53 件**は、隣接領域の `lo/hi` envelope 内 16 + 領域間の未カバー gap 37（例 0x4143BB: 前領域終端 0x4136FF から 3,260 B 後、次領域開始 0x414980 まで 1,477 B）。→ **region ファイルの生成が全 gap を網羅していない**（≈領域統合/間引き）ことが 53 件の正体。"}
+  - {target: -, status: hypothesis, text: "| split 17 の唯一の例外 | **BA0002（634 成員・0x9D8020 tail 帯）**: 比較可能だが検証ペア 0（roots=634）。BA は即値抽象のバイト骨格一致を拾うが mnemonic 4-gram では J<0.5（first-exit≤600B 観測 vs BA の全体本文観測の差）→ **単一の未解明 split = 残点 R-b** |"}
+  - {target: -, status: hypothesis, text: "- 例（BA が逃した同一性・J=1.00）: `00A277B0` ↔ `00A27840 … 00A27A10`（BA0013 成員群）— **命令列完全同型・即値のみ相違**の組を MinHash が拾う。"}
+  - {target: -, status: hypothesis, text: "| 0x815DB0 | `Cat3b=1` / `ledger-fun-no-header` | [0x815C21,0x815FDF) **A:extref** ok | **No** | 2（0x7C872D/0x7D126A） | 0 |"}
+  - {target: -, status: hypothesis, text: "| 0x820C00 | `Cat3b=1` | [0x820C00,0x821440) F:noncode no-term | **No** | 2（0x7C8775/0x7D12B2） | 1 |"}
+  - {target: -, status: hypothesis, text: "| 0x828280 | `Cat3b=1` | F:noncode no-term | **No** | 2 | 0 |"}
+  - {target: -, status: hypothesis, text: "| 0x82D990 | `Cat3b=1` | F:noncode no-term | **No** | 2 | 0 |"}
+  - {target: -, status: hypothesis, text: "| 0x836810 | `Cat3b=1` | F:noncode no-term | **No** | 2 | 0 |"}
+  - {target: -, status: hypothesis, text: "| 0x85E660 | `Cat3b=1` | F:noncode no-term | **No** | 2（0x7FAAC0 E9 / 0x7FECCC E8） | 0 |"}
+  - {target: -, status: hypothesis, text: "| 0x87AD10 | `Cat3b=1` | F:noncode no-term | **No** | **0** | 1 |"}
+  - {target: -, status: hypothesis, text: "| 0x884D50 | `Cat3b=1` | F:noncode no-term | **No** | **0** | 1 |"}
+  - {target: -, status: hypothesis, text: "- 残る副次問: 0x87AD10 / 0x884D50 の caller が E8/E9 0 件（imm32 各 1 のみ）であることの登録元特定 → **残点として起票（R-h）**（v127 R2「Cat-3b 365 件の decompiled 欠落原因」と同一系列）。"}
+  - {target: -, status: hypothesis, text: "- **B（境界規則の残余地・「直前に終端命令なし」1,376 件）**: 全数決着は Ghidra `Function.getBody()` 突合が必要で **本タスクの禁止事項（Ghidra 再スキャン禁止）により不可 → 残点維持（R-f）**。代表 2 件を代替精査した結果、どちらも「1 B の CC ラン + 直前に終端命令なし」で、ラン直後 `0x402D52`（`call 0x9811E2` の開始）/ `0x4048FD` は**台帳にも統合表にも非登録のコード位置**（2/2）→ 「未請求の隣接コード」仮説は支持されたが独立エントリの実在は未証。"}
+  - {target: -, status: hypothesis, text: "1. **C 群 8 件（18 site）の呼出し元は padCC 境界の未ラベル wrapper として全数復元、保留 6 件は「ラベル済み台帳関数から線形着地する実関数」で 6/6 最終確定**。P3 call-origin は v140 の数値（222 / 未知 22 / 帯 0x9E27xx）をバグ込みで 100% 再現した上で、**その帰属計算に `read_ptr()` の +0xE00 ズレ（v140 原本由来）を発見・撤回**し、セクション定数で修正して **150 件（known 147 / 未知 3）に確定、未知 3 件は FF15 17 site 全帰属**とした。0x9E27xx 帯の真の呼び出し元は **CRT 初期化ループ 0x981CCB の `call eax` と `.rdata 0xA283D4–0xA2F77C` の 7,402 エントリ配列（`.CRT$XCU`）**と同定した。"}
+  - {target: -, status: hypothesis, text: "| R-a | C 群 wrapper の上流 | 中 | 復元した 18 個の wrapper は E8/E9 サイト 0 件で `.rdata` ポインタ表（0xAE35C8 / 0xAFDD90 / 0xAFE5E0 / 0xAFE834 等）参照のみ。**表の登録コード側**（誰が登録するか）は未特定 → V145 パイプライン（imm32 突合）で追跡可能な形 |"}
+  - {target: -, status: hypothesis, text: "| R-b | BA0002（634 成員・0x9D8020 帯） | 中 | MinHash（mnemonic 4-gram・first-exit≤600B）でペア検証 0。BA の全体本文抽象と観測範囲が異なるため。v133-H（thunk 連鎖正規化）と併せて再観測要 |"}
+  - {target: -, status: hypothesis, text: "| R-h | Cat-3b 365 件の decompiled 欠落原因 | 中 | 本文なし 8 件を含む。0x87AD10 / 0x884D50 は E8/E9 caller 0（imm32 のみ）で登録元未特定（v127-R2 と同一系列） |"}
+  - {target: -, status: hypothesis, text: "| **R-k** | **`read_ptr()` の +0xE00 ズレの波及全計算** | **高** | `raw[va − ImageBase]` は `v140f2_cascade.py` L121–125（および v140 系 step2–step6 / v140b–v140f 系すべての `read_ptr`）に**共通して存在**。`.text` +0xC00 / `.rdata` +0xE00 / `.data` +0x1400 の誤解決で、walk の `memabs` エッジ（call-origin 222 中 6,210 件）・coverage 78.13%・P0–P3 全体・Cat-3/未知の分類が**すべてこのバグの影響下**にある。本タスクは call-origin 節のみ修正（§3-3）したため、**v140 の派生数値全体の再計算**が次タスクの最優先。〔**2026-10-28 v165 により前提訂正・波及調査完了**: バグは **v140b/c/d/e/f2 の 5 本のみ**（v140 系 step3/4/5・v140f_final・v140f3_64 は `pe.get_data`=正、step1/2/6 は read_ptr 無し＝本文「step2–step6 / v140b–v140f 系すべて」は**過大**だった）。影響は **P2/P3・未ラベル・origin mix・bucket・F2 拒否・Cat-3@P3 の 10 項目に限定**・他は不変（P0/P1/P4/P5・GT ゼロ損失・site 状態・A41/B15/C8）。coverage 78.13% は v140c（バグ版）出力値で**公表値 78.10% は正**。「memabs エッジ 6,210 件」は v165 未計測（代用計測: seen 差 1,208 / P2 対称差 ±33 / P3 対称差 ±58）。**v140 派生数値の全体再計算は v165（`tmp/re/v165_v140_recompute.md` + `v165_recompute.csv`）で完了**・訂正適用は v169（本ファイル R-k 行および `v140_e8_66_finalization.md` へ反映済み）。〕 |"}
+  - {target: -, status: hypothesis, text: "| **R-l** | **`.CRT$XCU` 登録配列（0xA283D4–0xA2F77C・7,402 エントリ）** | 中 | CRT 初期化ループ `0x981CC5–0x981CD2`（`call eax`）が消費する動的初期化関数配列。値は `.text` 0x9D7E40–0xA163C0 帯（未ラベル領域）で、**配列内の関数は E8/E9・imm32・FF15 いずれにも現れない**ため台帳・E8 候補・Cat-3 のいずれにも拾われない。配列の用途確定（GMST/設定登録か否か）とエントリ単位の台帳化候補抽出 → 未着手。 |"}
+  - {target: -, status: hypothesis, text: "| **R-m** | **未知 3 件 0x700A9A / 0x700E6E / 0x700F06** | 低 | IAT スロット 0xA28090 / 0xA28168 / 0xA282B0 の値。`func_list_new`・`v155_union.csv`・decompiled ヘッダすべて不在で**台帳未登録のまま**。FF15 17 site への帰属は完了（未特定 0）したが、関数名・役割の確定は未着手。 |"}
+  - {target: -, status: hypothesis, text: "- **`python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → 4/4 PASS**（前回実行に加え **本回 2026-10-28 にも再実行し ALL PASS**。`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl`）。"}
+  - {target: -, status: hypothesis, text: "- P3 cascade（**read_ptr 修正版** `v162_p2fix_out.txt`）: P1 **156,933 不変** / P2 **111,305**（+29）/ P3 **58,989**（+54）/ 未ラベル **40,778**（+54）/ mix **40,628 + call 150** / 内訳 **147 + 0 + 3** / FF15 帰属 **17 site・未特定 0**。差分の説明: 誤解決 → 正解決で `call [abs]` の先が 0x9E27xx 帯から 0x700A9A 帯へ入れ替わった。"}
+  - {target: -, status: hypothesis, text: "- **read_ptr バグの実測**: `call dword ptr [0xa28090]` @0x448E39 → 正 **0x700A9A** / 誤 **0x9E27F0**（+0xE00）。セクション定数 `.text 0x400C00` / `.rdata 0x400E00` / `.data 0x401400`。"}
+  - {target: -, status: hypothesis, text: "- **CRT 登録配列**: `0xA283D4–0xA2F77C` = **29,608 B / 7,402 エントリ**、ループ `mov esi,0xa283d0` / `mov edi,0xa2f77c` / `call eax` @**0x981CCB**。`.text` 線形逆アセンブル 2,257,850 命令で `.rdata 0xA28000–0xA2A000` の実参照 **231 アドレス＝すべて 0xA28000–0xA283FF**（表本体への直接参照 0）、`.bind`（X=1・136,115 命令）からも 0。"}
+  - {target: -, status: hypothesis, text: "移植側では「ラベル無し = 未実装」ではなく **(a) 実在証明済みの未ラベル wrapper（C 群 18 個・`mov/push/call/pop/ret` 型）→ 先にスタブ化、(b) ラベル済み台帳から呼出される未登録実体（保留 6 件）→ 統合表への追記候補（V159 L7）を優先して実体を移植、(c) CRT 初期化ループ 0x981CCB が `.rdata 0xA283D4–0xA2F77C`（7,402 エントリの `.CRT$XCU`）から `call eax` で起動する動的初期化関数群（0x9E27xx 帯を含む未ラベル領域）→ **移植時はこれらを「初期化フック」として一括登録し、`unimplemented(name, va)` ログは表エントリ単位で落とす**（従来の「FF15 表経由」という想定は §3-3 訂正により誤り）、(d) IAT スロット 0xA28090/0xA28168/0xA282B0 の未知 3 件 → 未登録のままなので先に名前付きスタブ化、の 4 層で未実装ログを分類できる。terminator の FF E0-E7 修正は境界生成ツール側の話で移植コードには影響しないが、**移植リポジトリでエントリ境界を再生成するツールを書く場合は本修正（§3-4）を最初から取り込む**こと（候補差 0.12%、ground truth 不変）。**ポインタ解決を再実装するツール（テーブル走査・間接 call 解決）では VA→file offset を必ずセクション定数（`.rdata` const = 0x400E00 等）で行い、`va − ImageBase` は使わないこと**（§3-3 の +0xE00 ズレ）。MinHash の near-dup クラスタ（1,386 / 8,778 成員）は「同じ実装を別名で数回移植する」事故の予防に使える——特に gap⇔gap外 13 クラスタ・4,347 ペアは Ghidra 未登録と登録済みで同一実装が並ぶ箇所であり、stub 実装レビューで二重実装しやすい地点を指す。本文なし 8 件（Cat-3b）は**デコンパイル本文すら無い**ため移植時の参照元は `v155_label_ledger_union.csv` の `Cat3b` 列をマーカーにする（実装は行わない）。"}
+値表: claims.tsv#9966-10050, targets.tsv
 
 # V152 / 成果物: E8・台帳ギャップ残点束の裁定（tmp/re/v162_gap_residuals.md）
 

@@ -32,6 +32,7 @@ claims:
   - {target: 0x104, status: hypothesis, text: "1. **小さな getter（5行 body）が比較式の「源」を確定させる** — `return *(obj+0x104)` の1行で `DAT_00B37D00` 比較のレイヤが donor と一致（**offset `0x104` の横断一致が連結の決め手**）。"}
   - {target: 0x6C, status: hypothesis, text: "2. **同名 slot（`+0x6C`）でも self（CELL＝walk）と elem（REF＝`FUN_004DF820`）で別 impl** — **vtable ごとに slot を実読する**（クラス横断の slot 推測をしない）。"}
   - {target: 0x28, status: hypothesis, text: "4. **`param_1[10]`（index10＝byte 0x28）と `*(param_1+0x28)` の同一視**（index×4 と byte offset 突合の反復・v474 と同じ）。"}
+値表: claims.tsv#30143-30166, targets.tsv
 
 # v481 — `FUN_005E3320`＝linked `+0x104` getter・REFR `+0x6C` impl・`+0x28` 数値 field の裁定（V-481-1..3 完遂・旧残点 V-406-3/V-406-4 継続第11弾）
 

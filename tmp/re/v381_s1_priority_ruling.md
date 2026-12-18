@@ -36,6 +36,7 @@ claims:
   - {target: 0x6CC5C0, status: hypothesis, text: "2. **`0x6CC5C0` の arg2/arg4（weight 0.0 / ease1.0）が Activate の s3/s4 とどう接続されるか**（`0x6C6A50` は常に 0.0/1.0 を渡すため、s3/s4 は別経路 [推定]）【中】"}
   - {target: 0x6C6A50, status: hypothesis, text: "- **決定打の作り**: (i) `0x6C6A50` 全体 unfiltered decode で **s1 が `movsx` されることを直接確認** → (ii) `virtual+0x98` = `0x6CC5C0` を vtable 実測で特定 → (iii) `0x6CC5C0` の引数レイアウトを unfiltered で確定。"}
   - {target: 0x47603A, status: hypothesis, text: "- 妥当性チェック: ①s1→`movsx`→RegisterInterpolator arg3（priority byte）⇔ v187「m_cPriority」— ②`0x47603A` の s1=100⇔ priority 100 — ③`0x6C6A50` の stride16⇔ v372 の block 配列 — **三方向で矛盾なし**。"}
+値表: claims.tsv#27221-27248, targets.tsv
 
 # v381 — `0x6C9BA0`（ActivateSequence）の s1 の厳密な型の裁定（#150 残点・V-380-1）
 

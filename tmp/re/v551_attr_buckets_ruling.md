@@ -41,6 +41,7 @@ claims:
   - {target: 0xB3B0B0, status: hypothesis, text: "- **移植側 UI 属性名表**: `0xB3B0B0` の 28 バケット（各 `NiTList<StringListElement@Tile*>`）に属性名を先頭文字インデックスで格納。要素は `StringListElement@Tile`（nameptr＋属性値）。"}
   - {target: 0x0C, status: hypothesis, text: "- **`TileMenu`（`.?AVTileMenu@@`）**: `+0x0C` は窓 ID 905（\"menu\"）を返す定数仮想、`+0x14` が open（v550）、`+0x18` が HUD/ローディング ガード。"}
   - {target: 0xB3B0B0, status: hypothesis, text: "- **`.data` には BSS 領域がある**——raw（ファイル）範囲外の VA は起動時にゼロから書かれる。静的な値の読出時は「raw 範囲内か」を必ず確認（`0xB3B0B0`/`0xB3B0CC` は BSS）。"}
+値表: claims.tsv#32134-32166, targets.tsv
 
 # v551 — 属性表の実体＝**28 個の `NiTList<StringListElement@Tile*>` バケット配列（`0xB3B0B0` 起点・各 16 バイト）**と確定・**`0xB3B0CC`＝`0xB3B0B0+0x1C`（bucket[1] の count）＝BSS で読み 1・書き 0、`58DA55` は一度きり初期化ガード**・**`TileMenu` の他 slot（`+0x0C`/`+0x10`）は窓 ID `0x389`(905 "menu") と `0xA6AF30` を返す定数仮想**・**ハーネス `find_off` の BSS バグを修正**（V-551-1..3 完遂・旧残点 V-406-3 継続第81弾）
 

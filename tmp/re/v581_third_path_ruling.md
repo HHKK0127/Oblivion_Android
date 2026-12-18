@@ -29,6 +29,7 @@ claims:
   - {target: 00587550, status: hypothesis, text: "| V-582-2 | `FUN_00587550` の id 判定列挙の残り（`0x402` 以降の続き）と `0x599EE0`/`0x5B6040` 等の各ヘルパ identity | 低 |"}
   - {target: 0x588EF0, status: hypothesis, text: "| V-582-3 | `0x588EF0`（名前/式解決）の完全仕様（`&` 参照解決か eval か）＝v576 §V-576-2 と統合 | 低 |"}
   - {target: 00587550, status: hypothesis, text: "`v581_1`（name＝`FUN_00587550`・E8+E9 callers＝1関数・id dispatch 続き `0x3F0`/`0x402`・builder `0x5A6B00` head）／**`v581_2`（`FUN_00586000` の call 文脈＝`'&'` 文字列構築→`0x588ef0`→`0x587b20`→`FUN_00587550`・`0x5A6B00` 続き＝`hud_main_menu.xml` ロードと既存破棄を実測）**。2本 EXIT=0。"}
+値表: claims.tsv#33103-33123, targets.tsv
 
 # v581 — V-581-1（矛盾解消の第3経路ほぼ確定）: **`FUN_00586000`（コマンドパーサ）→ `FUN_00587550`（窓 id switch）→ 生成ヘルパ**（`0x5A6B00`＝HUD の XML ロード再構築）（ai-todo #166 フォロー）
 

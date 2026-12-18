@@ -35,6 +35,7 @@ claims:
   - {target: 0x57D518, status: hypothesis, text: "- 確度のある事実: `0x57D518`（0x57 帯）は **menuRoot** 由来＝**汎用フラグの書き手**（v619 §4 の予想どおり）。"}
   - {target: 0x589980, status: hypothesis, text: "- **V-620-1【中】**: `0x589980`（5 件）の同定（getter / writer / その他）。"}
   - {target: 0x4028D0, status: hypothesis, text: "- probe **u64_1**（2.0 の積み方＝fld 形・push 形 0／other 41 の全同定＝`0x4028D0`31・`0x419B10`4・`0x589980`5・`0x58A0A0`1／失格 37 の理由）／**u65_1**（esp 追跡で消費者を同定＝155/160/5/2）。"}
+値表: claims.tsv#34501-34527, targets.tsv
 
 # v620 — 155 の確定（esp 追跡）・2.0 の積み方（`fld` 形）・29 の条件明記・tile 層別の残点
 

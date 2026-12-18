@@ -26,6 +26,7 @@ claims:
   - {target: 0x800, status: hypothesis, text: "- 妥当性チェック: ①`|= 0x800 / &= 0xfffff7ff`⇔bit11 set/clear（`0x800`=bit11 ✓）— ②`FUN_00446B80(self[+0xC])`⇔gate（`+0xC` field 判定）— ③`FUN_005F9EB0` callers⇔v471 6件の1件 — ④`FUN_0050D020` absent⇔v409 docs 欠落記載 — ⑤`FUN_0050CD30` 5引数⇔v409 opcode 帯 — **五方向矛盾なし**。"}
   - {target: 0x800, status: hypothesis, text: "1. **flag set/clear の2分岐（`|= mask / &= ~mask`）は bit 単位 flag setter の定番** — mask 値（`0x800`）から bit 位置（11）が即決できる。"}
   - {target: 00446B80, status: hypothesis, text: "2. **gate（`FUN_00446B80(self[+0xC])`）付き flag setter は「条件付き flag」** — gate fn identity が次の手。"}
+値表: claims.tsv#29892-29909, targets.tsv
 
 # v472 — `FUN_00566830`（bit11 flag setter）と `form+0x64` 連動の裁定（V-472-1..3 完遂・旧残点 V-406-3/V-406-4 継続第2弾）
 

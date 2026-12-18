@@ -81,6 +81,7 @@ claims:
   - {target: 0x30, status: hypothesis, text: "- `[node+0x30]`（eyes）・`[node+0x48]`（hair）のビットが ESM のどのフラグに由来するか（TESForm flags か HAIR/EYES 固有か）。`[部分確定]`。"}
   - {target: 0xB33A98, status: hypothesis, text: "- グローバル eyes リスト `[0xB33A98]+0x3C` の構築元（本ノートは述語のみ）。`[不確定]`。"}
   - {target: 0xB393B8, status: hypothesis, text: "- データ: `0xB393B8`（iHairColor00 値）, `0xB39338`（sHairColor0 値）, `0x9F7910`/`0x9F7710`（登録）, `0xA639BC`/`0xA638E4`（名前）, `0xA2F864`（\"%s\"）。"}
+値表: claims.tsv#35387-35458, targets.tsv
 
 # v638 — Hair / Eyes のリストと髪色パレットの出所（#210 の RE 裁定）
 

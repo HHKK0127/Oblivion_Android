@@ -97,6 +97,7 @@ claims:
   - {target: 0x5C34D0, status: hypothesis, text: "2. **§1.3-2（レース/性別スライダー集合）**: **2段階決定**（生成時の固定集合＋`0x5C34D0` の bit3 判定による user13/user0 更新）。RGB 系（sRed/sGreen/sBlue）が具体例 [確定]。"}
   - {target: 0xFBB, status: hypothesis, text: "- **`v353_15`（trait id 表 user0..user20/string/target/tile の確定・user13=0xFBB）**"}
   - {target: 0x5C34D0, status: hypothesis, text: "- **`v353_16/17`（制御 fn 0x5C34D0 全文・predicate 0x51FE90・0x5C3440・RGB グローバル xref）**"}
+値表: claims.tsv#25750-25837, targets.tsv
 
 # V353: RaceSexMenu の page（user0）対応表とレース別/性別スライダー集合の裁定（#124）
 

@@ -23,6 +23,7 @@ claims:
   - {target: 0x960, status: hypothesis, text: "1280x960: sx=1.00000 sy=1.00000 min=1.00000 canvasScale=1.00000 eq=True"}
   - {target: 0x421, status: hypothesis, text: "960x421: sx=0.75000 sy=0.43854 min=0.43854 canvasScale=0.43854 eq=True"}
   - {target: 5c4effab, status: hypothesis, text: "- 2026-12-09 追記（lane U / `#234⑤`×`#232` 統合設計）。基準 `5c4effab`。`app/` 非編集・非ビルド（L1）。"}
+値表: claims.tsv#42329-42343, targets.tsv
 
 # v767 — #234⑤ `canvasScale` 実装（report-only, lane #234⑤）
 

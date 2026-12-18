@@ -7,6 +7,15 @@ targets: 0x0050D020, 0x005007D0, 0x00500820, 0x00500890, 0x00500F60, 0x005013E0,
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| 既に定義/包含 | 5（0x00503E10/0x00503E90/0x00500890/0x0050D020/0x005007D0 = 同名の既存定義関数）; **gap_vas 重複 5 行（unique=357）が原因** で、全 357 件作成成功。gap_scan との状態差ではない |"}
+  - {target: -, status: hypothesis, text: "- 小 `0x00500820` FUN_00500820 = 69 bytes"}
+  - {target: -, status: hypothesis, text: "- 小 `0x005013E0` FUN_005013e0 = 75 bytes"}
+  - {target: -, status: hypothesis, text: "- 小 `0x00500F60` FUN_00500f60 = 76 bytes"}
+  - {target: -, status: hypothesis, text: "- 大 `0x0050D020` FUN_0050d020 = 4228 bytes"}
+  - {target: -, status: hypothesis, text: "- 大 `0x0050D020` FUN_0050d020 = 4228 bytes"}
+  - {target: -, status: hypothesis, text: "- 大 `0x00509D70` FUN_00509d70 = 3808 bytes"}
+値表: claims.tsv#3837-3843, targets.tsv
 
 # V70: 362 gap VA への強制 createFunction + デコンパイル結果（2026-10-24）
 

@@ -155,6 +155,7 @@ claims:
   - {target: 0xB33398, status: hypothesis, text: "- ③: xrefs(0xB33398)=296・WRITE=1・GST→[+0x10]=1・0x431D60 callers=26。"}
   - {target: 0x465860, status: hypothesis, text: "- ④: callers(0x465860)=5・bit11 op=3（imm 形）・bit18 op set/clear §4・0x45A190/0x45A4E0 callers=2/1。"}
   - {target: 0xB06A2C, status: hypothesis, text: "- ⑤: [0xB06A2C] ref=5・callers 3/1/21。"}
+値表: claims.tsv#25200-25346, targets.tsv
 
 # RE_ADJUDICATION — v343 次束X（#116）: v340 §4 残件6 ＋ v341 §6 待記2 の静的裁定
 - 作成: 2026-11-09（BG 自走解析レーン・L1 レポートのみ・バックグラウンド静的解析）

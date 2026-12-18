@@ -17,6 +17,7 @@ claims:
   - {target: 0xB05434, status: hypothesis, text: "- 付随確認: 文字列 deref（0xB05434 等→0xAA3E80 共通=std::string 未構築・0xA6991C='Data\\Menus\\Options\\gameplay_menu.xml'＝**v348③ の 0x5A3540=ゲームプレイメニュー resolve の semantic 裏付け増加**・[v348 §5 反映済扱い・本文件に注記）"}
   - {target: 0x66BB80, status: hypothesis, text: "深: 0x66BB80/0x6ABxxx/0x6AED70 命令窓（head 判定＋12 命令）・0x449xxx cluster 窓・0x4129A0 head・0x9832E6 は呼び形のみ（本体未読）。機械: 全 .text E8/E9/imm32 参照 census・全セクション アラインド dword 参照走査・RTTI COL/TD。未踏宣言: 0x5E06C0 本体・Ni 帯 0x66xxxx 内部・CRT 0x9832E6 本体（低価値）。#121（stop 済・サンプルゲート）/BG 帯（0x57xxxx/0x586-0x5DD/0x676xxx）と非交差。ESM/git/docs 無接触。"}
 created: 2026-11-10
+値表: claims.tsv#25398-25406, targets.tsv
 
 # v347 — 次束BB（#120）: v346 §4 静的残件 2 件＋付随 1 件 — 静的到達限界の確定と待記宣言クローズ
 

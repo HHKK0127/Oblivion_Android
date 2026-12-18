@@ -39,6 +39,7 @@ claims:
   - {target: 0x30, status: hypothesis, text: "4. 【低】V-419-3 引継ぎ: V-418-2/V-416-2/V-415-2（`L498845` slot23 と `manager[+0x30]` 正体）。"}
   - {target: 0070E220, status: hypothesis, text: "- 妥当性チェック: ①`FUN_0070E220`（2行 init）⇔thunk の push2/mov ecx⇔`.rdata` 表エントリ — ②3段 name（実読）⇔各段の initializer thunk — ③`[0xB3CD7C]` 値＝name char* ⇔ `FUN_0070F910`（char* arg・v418）⇔ dump ヘッダ — ④vtable slot12⇔`m_usNumInterps` フォーマット ⇔ MTTC — **四方向矛盾なし**。"}
   - {target: 0xC3FD4D24, status: hypothesis, text: "1. **.data の「rel ≥ rawsz（非ファイルバック）」確認をせずに file 値を初期値と読むと偽の手がかりを得る**（本件 `0xC3FD4D24`）— BSS 判定＋`.reloc` 解析をセットで行う。"}
+値表: claims.tsv#28339-28369, targets.tsv
 
 # v419 — `0xB3CD7C` singleton の中身・初期化経路・設計意図の裁定と `0x6D0450`（dump virtual）の同定（V-419-1／V-419-2・派生残点第11弾）
 

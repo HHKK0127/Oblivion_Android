@@ -108,6 +108,7 @@ claims:
   - {target: 0x582, status: hypothesis, text: "- g2 の 0x582xxx/0x580xxx 帯 169 サイト（assume-ecx 乱発）と g8 の `[eax+0x154]`×11・sh=100 の +0xC0×1（call 未 kill のレジスタ再利用）は g9 の volatile-kill 導入で全消滅 [確定棄却]。"}
   - {target: 0x44, status: hypothesis, text: "> v274 §3 残点（全域集計）解消。**+0x44/0x48 は「8 バイト未初期化ペア」ではなく、+0x44＝セーブ/ロード開通時に FUN_0045F180 が書く割当上限台帳（write-only・書込 2 点確定）、+0x48＝FormID 上位バイト境界の読取専用カウント（読 2 点確定・書込経路は静的到達域外 [未確定]）。+0xB0..0x1BC の 272 バイトは全到達コードで一度も触られず、遅延書込ではなく純粋な未使用領域**。SLG は非ポリ単例ゆえ移植側は「直接呼出のメソッド集合（150）・+0x44 write-only 台帳・+0x48 境界バイト（初期値要定義）・窓は予約ゼロ埋め（+0x1C0 からがライブ）」で等価。"}
   - {target: 0x48, status: hypothesis, text: "**判定: 解明 [確定]＋書込側1点小残点（+0x48 writer=[未確定]）**（証拠: `v276_g3_out.txt` ctor 全文字・`v276_g9_out.txt` 最終集計（methods=150/work=571/sites=4）＋g1b/g5/g6/g8/g10/g11。機械語アンカー: `C7 47 44 00 F0 FF 1F`@0x45F1EA・`C7 47 44 00 00 00 60`@0x45F2B6・`3A 41 48`@0x452195・`0F B6 71 48`@0x4521E9・`8B F9`@0x45F19F（edi=this）・`89 35 00 3B B3 00`@0x45B3C8・`C7 07 44 90 A3 00`@0x45B560/0x45B5DF（=NiTLargeArray<uint> vtbl・TD 0xB057D0）・TD 0xB057F0（NiTMapBase<..,BSSimpleList<LoadFormHeader*>>）・負確認 needle 0 件群（FF35/B8/B9/68/A1..C3）。残点: +0x48 書込経路（跨関数派生 base 未踏）と FUN_0045F180 の alloc 定数意味（0x1FFFF000/0x60000000＝サイズ上限説 [推定]））"}
+値表: claims.tsv#20300-20399, targets.tsv
 
 # v276 — UI/INI・opcode 細部束（6件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 

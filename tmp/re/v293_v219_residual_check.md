@@ -7,6 +7,21 @@ targets: 0xA1B480, 0xB07CFC, 0x65C620, 0xA1B4B0, 0x00000000, 0x0015, 0x20c, 0x3F
 evidence: 本文参照
 created: 2026-11-05
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- selftest: 着手時 **4/4 PASS**（`tmp/re/handover_20261025/scripts/probe_harness.py selftest` → `bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl@0x504560` ALL PASS、`probe_last_report.txt`）"}
+  - {target: -, status: hypothesis, text: "| 3 | getter thunk `0xA1B480` 帯の二次登録経路 | **部分解消** | 機構=確定（v264/v275）／対象範囲=未調査 |"}
+  - {target: -, status: hypothesis, text: "- 後続の GECK 言及（v265/v268/v272/v282/v283）は MGEF bit24 設定挙動・MagicItem slot+0xE8 dead virtual・bit5 記録側名系で、いずれも v223 残点1 の「閾値を読む外部ツール」とは無関係。"}
+  - {target: -, status: hypothesis, text: "### 残点3 — getter thunk `0xA1B480` 帯の二次登録経路 【部分解消】"}
+  - {target: -, status: hypothesis, text: "- **v223 の原記載**（L185/L191/L203）: `.text` 内 imm32 参照 `0xB08158`/`0xB08160` 各 6 件。getter thunk `0xA1B480`/`0xA1B4B0` 帯は `push <node>; mov ecx,0xB07CFC; call 0x65C620` で、bLightAttenuation ノードが**容器 0xB07CFC にも二次登録される経路**。機能・対象範囲とも未調査。"}
+  - {target: -, status: hypothesis, text: "- `v264_bundle_residuals.md` L134-160（§2 項9）: 同型 `push &slot0xB14800(+8i); mov ecx,0xB07CFC; call 0x65C620` を追跡し、**`0x65C620` = 番兵付き単方向リスト（head {first,next} @0xB07CFC = manager+0x20c）のノード操作**、**`0xB07CFC` singleton = INISetting キー登録テーブル**（スロット 8B = {キー名文字列 ptr, 値}・データ駆動・imm32 直接参照 0 件）[確定・命令]。消費側は 12 thunk（`0xA24EA0..0xA250C0`・stride 0x30）。"}
+  - {target: -, status: hypothesis, text: "- `v275_ui_residuals2.md` L13/L53（W-1）: 姊妹 site `0xA18BD0`（atexit 側）`push 0xB06C74; mov ecx,0xB07CFC; call 0x65C620` = **終了時のノード除去＋free**（直後にキー文字列がヒープマジック `'S'`(0x53) の時のみ `0x401F20 free`）＝0x65C620 が登録/解除双方向のリスト操作である裏付け。"}
+  - {target: -, status: hypothesis, text: "- **残る不足（未解消部分）**: `0xA1B480`/`0xA1B4B0` **そのもの**の個別呼び出し元・対象範囲（bLightAttenuation 群以外を含む全数）は v265-v288 で直接調査されていない。needle `0xA1B480` のヒットは **v223 本体・台帳 row219（と .bak 群）のみ**で、後続レポートに追跡記録なし。"}
+  - {target: -, status: hypothesis, text: "- **判定: 部分解消** — 機構（0xB07CFC=INI 登録/解除テーブル、0x65C620=リスト操作）は確定。対象範囲の全数調査は**再調査対象として残す（低・次束候補）**。"}
+  - {target: -, status: hypothesis, text: "- 後続の `Controls` ヒットは全て UIMenu id ルータ系（`v264` L135 メニュー ID 1021=ControlsMenu／`v268` L100/116・`v272` L26 `ControlsMenu 0xA69FF4+04 = 0x5879A0` 索引演算形 id 1..0xC→+0x28..+0x54／`v274` L34 0x3FD ControlsMenu 0xE8）で、**v223 項3-4 の「表記差 A/B 選択」とは無関係の別話題**。"}
+  - {target: -, status: hypothesis, text: "### 残点5 — fAlpha 既定値訂正（0x00000000 → 0.5f / 0x3F000000）の適用 【未解消・適用待ち】"}
+  - {target: -, status: hypothesis, text: "- **再調査を要する（実質 RE 残点）: 1 件** — 残点3 の対象範囲（`0xA1B480` 帯全数）"}
+  - {target: -, status: hypothesis, text: "- needle 一覧（すべて `tmp/re/v2[6-8]*.md`、v264/v275 は補助参照）: `0xA1B480|0xB07CFC` → 5 件（v264 L134/136/160・v275 L13/53）／`fAlpha` → 0／`registries` → 0／`ShockBolt|Xenon|Absorb|閾値` → 8 件（全件ロック強度系）／`Controls` → 7 件（全件 UIMenu id ルータ系）／`0xA1B480`（tmp/re 全体）→ v223 L185/191/203 と台帳 row219・.bak 群のみ"}
+値表: claims.tsv#21250-21262, targets.tsv
 
 # v293 — V219 残点6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
 

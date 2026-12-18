@@ -30,6 +30,7 @@ claims:
   - {target: 00519C50, status: hypothesis, text: "- 妥当性チェック: ①AV index 5/0/1/2/3⇔v447 AV table（Endurance/Strength/Intelligence/Willpower/Agility）— ②`FUN_00519C50/467290/4672B0`⇔v413 dispatcher case8/9/10（Health/Magicka/Fatigue）— ③`FUN_006ECC80`＝CLAS getter⇔v406 `return [x+0x40]` — ④`FUN_005F1910`＝AV fetch⇔v449 — ⑤`+0x7A4+idx*4`⇔`FUN_0066C200`（保留適用）の skill 文脈 — **五方向矛盾なし**。"}
   - {target: 0x41BAE0, status: hypothesis, text: "3. **runtime singleton は「init fn＋thunk＋加算」の3系統 census で特定できる**（`call 0x41BAE0`＝init、`mov ecx,imm; jmp`＝thunk、`add eax,imm`＝加算）。"}
   - {target: 0x7A4, status: hypothesis, text: "4. **float 配列は `*(base + idx*4)` の docs 1行で構造確定**（`+0x7A4` の語は context（`FUN_0066C200` 保留適用）から推定）。"}
+値表: claims.tsv#29669-29690, targets.tsv
 
 # v462 — derived AV 初期適用・global singleton・`+0x7A4` float 配列の裁定（V-462-1..3 完遂・旧残点 V-406-2/V-406-6 消化）
 

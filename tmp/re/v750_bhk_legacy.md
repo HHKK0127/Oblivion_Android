@@ -15,6 +15,7 @@ claims:
   - {target: 00000000, status: hypothesis, text: "- **`bhkCollisionObject` 側フィールドではない** `[確定(命令)]`。`bhkCollisionObject` と親 `bhkNiCollisionObject` に vercond 付きフィールドは無く、実測も Target(4)+Flags(2)+Body(4)=10 B で不変 (block 28 `@2062` = `00000000 0100 1b000000`、Body=27)。"}
   - {target: 0x04921000, status: hypothesis, text: "- `bhkWorldObject` の `Unknown Int` と `World Object Info Unused 01` はバイトがページ毎に変わる (`handscythe01`=0 / `0x04921000`、`scythe01`=0x0007000f) が、意味 (フラグか) は未確定。"}
   - {target: 970a6238, status: hypothesis, text: "- nifxml: `/mnt/d/re/nifxml/nif.xml` (`niftools/nifxml` @`970a6238`, 2023-06-18)。"}
+値表: claims.tsv#41482-41488, targets.tsv
 
 # #236 legacy `bhkRigidBody` の on-disk レイアウトと新旧判別子 (v750)
 

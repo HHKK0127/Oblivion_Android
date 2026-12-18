@@ -94,6 +94,7 @@ claims:
   - {target: 0x45A500, status: hypothesis, text: "- **スレッド文脈フラグ**: `SetThreadContextFlag(bool)`（GetCurrentThreadId 比較、非メインは bit18 パス）を移植版でも 1 関数に集約し、enter/leave ペア（push 1 → push 0）を RAII 化する。述語側（0x45A500）は「現在スレッドがメインか」の 2 通りを返す設計を再現。"}
   - {target: 0x1C, status: hypothesis, text: "- **opcode 0x1C**: %変数参照は「レコード解決 → RTTI キャスト → 失敗時は診断イベント」の 3 段。seta 相当フラグは「レコード値の大小判定」を持つため、移植時は意味を実測してから再現すること。"}
   - {target: 0x53, status: hypothesis, text: "- **extra 0x53 / ExtraStartingPosition**: teleport は type0x53 の +0xC（セル）＋type0x14 の位置/回転を組み合わせて解決する 2-extra 構造。"}
+値表: claims.tsv#12988-13072, targets.tsv
 
 # v193a_opcode_gt_residuals.md — opcode/GT slot 残点 第4束（V181）
 

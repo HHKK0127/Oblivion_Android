@@ -31,6 +31,7 @@ claims:
   - {target: 0x41B, status: hypothesis, text: "- `TextEditMenu(0x41B)` は**カスタムクラス名専用**（s58 §1.2 step4 [確定]）で、プレイヤー名には使わない。"}
   - {target: 0x5C0000, status: hypothesis, text: "- プローブ: `0x5C0000-0x5D0000` の `push imm8 (6A 0A)` 走査 → 偽陽性 2 件のみ（0x5CBB5C / 0x5CC575 とも無関係）＝コミット経路未特定。"}
   - {target: 0x4DA2A0, status: hypothesis, text: "- 保存側の手がかり: セーブはプレイヤー名を**フォーム名 getter `0x4DA2A0`**（汎用・244 呼び出し＝フォーム名系統と判明）経由で `0x464C04` 以降に書出（s58_save.md L107）。`PlayerCharacter` のフィールド直書きは未発見。"}
+値表: claims.tsv#25518-25540, targets.tsv
 
 # v351 — #97 キャラクター作成構造調査 解析メモ（原本素材 / ESM / RE 正典の突合）
 

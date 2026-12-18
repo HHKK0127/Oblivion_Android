@@ -36,6 +36,7 @@ claims:
   - {target: 0x17, status: hypothesis, text: "- probe **u85_1**（depth 演算／21 サイトの push 列＝即値 0x17,2,7,0x12,0x1a,0x1e,0x28,0x36,6,5,0x13,0xf,0x18／counter 200／`0x588890`=thunk）。"}
   - {target: 0x5C4340, status: hypothesis, text: "- probe **u86_1**（`0x5C4340` 全 body＝arg1=parent, arg4=id／`0x419B10`=BSStringT ctor `ret 4`／定数 6006.0・102.0）。"}
   - {target: 005ca010, status: hypothesis, text: "- probe **u87_1**（逆コンパイル `FUN_005ca010` の `FUN_005c4340()` 戻り → `puVar3[0x10..]`＝`menu+0x40`／id 列）。"}
+値表: claims.tsv#34810-34837, targets.tsv
 
 # v626 — 139 の位置づけ訂正・depth 演算の確定・21 サイトの引数・counter 初期値 200
 

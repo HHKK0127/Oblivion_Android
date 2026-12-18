@@ -137,6 +137,7 @@ claims:
   - {target: 0xC, status: hypothesis, text: "- 前記 47 メニューの `[vtable+0xC]`/`+0x10` ハンドラ内容は v792 で代表のみ既読（本便は踏襲せず）。"}
   - {target: 0x587B20, status: hypothesis, text: "- ユーザー指示 2026-12-09（v792 の未確定「`0x587B20` の探索範囲」の解消 ＋ jump table 全件列挙）。実行 2026-12-09 19:09 JST。"}
   - {target: 0x5887B8, status: hypothesis, text: "- 使用: `python3` で exe 直読（PE→section→RVA→offset、jump table `0x5887B8` = file off `0x187BB8`、`u32[vtable-4]`→COL→TypeDescriptor 名）＋ `/tmp/opencode/objdump_text.txt` の命令列解析。`write` のみで出力。`app/` `rust/` `tools/` 非接触・読み取り専用。git commit は未実施。"}
+値表: claims.tsv#43716-43844, targets.tsv
 
 # v795 — メニュー class ファクトリ `0x587D20` の全 51 件と `0x587B20` の探索範囲
 

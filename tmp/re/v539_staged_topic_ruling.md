@@ -36,6 +36,7 @@ claims:
   - {target: 0052FE90, status: hypothesis, text: "3. `FUN_0052FE90` の呼び元 `0x44C5A2`（44C5D0 再ハッシュクラスタ内・CRT 系?）と init 順序（DataHandler 構築→FE90→447530）の確定【低】"}
   - {target: 0xB06164, status: hypothesis, text: "- **name→topic map は `0xB06164` 系列**、formID ハッシュは `0xB0613C` 系列。静的 map インスタンスが複数並ぶ前提で設計する。"}
   - {target: 0x39, status: hypothesis, text: "- **type '9'(0x39)=DIAL 固定の TESTopic が 85 件**（v532 の '9'/':' 分岐の供給元がここに確定）。"}
+値表: claims.tsv#31809-31836, targets.tsv
 
 # v539 — ステージングトピックマトリクスの正体確定（**`0xB110F4`/`0xB111B8` は .data の静的初期化値そのもの＝.text に書き込み元は存在しない [確定負]。7 グループ count={1,6,16,39,4,14,5(,0)}・entry 配列 ptrs→`0xB10DA0..0xB110C4`（12B スロット `{topic ptr@0, formID@4, name ptr@8}`）で、`FUN_0052FE90` は「EXE に静的コンパイルされた topic 定義の起動時実体化＋topic リスト登録＋name→topic map 登録」ループと決着**）・**`FUN_00416650`＝比較関数付き順序リスト挿入 [確定]**・**`FUN_00447160`＝静的 2 番目の map `0xB06164` の key 存在チェック [確定]**・console 系クラスタ（`5974E0`/`599EE0`/`59AEDB`/`59B298`）は [部分確定]（V-539-1..3 完遂・旧残点 V-406-3 継続第69弾）
 

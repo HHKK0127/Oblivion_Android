@@ -40,6 +40,7 @@ claims:
   - {target: 00511570, status: hypothesis, text: "- docs との不整合: **①`FUN_00511570`（と候補 `0x523F40`）は docs annotation 欠落 [確定（v437 類型の再発見）]**／②**v447 の「sub-case chunk」推定を本裁定で自己訂正**（int3 境界で独立 fn と判明）。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x170, status: hypothesis, text: "1. **virtual slot の identity は「ctor の vtable store→RTTI→`[vt+off]` 読み→1行 getter」の4手で完結**（`Player+0x170` を1 probe で確定）。"}
   - {target: 0x468180, status: hypothesis, text: "5. **setter family は連番 fn（`0x468180/B0/E0/8210`）＋同型 decompiled で「byte AV setter 群」と一括同定**（1本読めば family 判定）。"}
+値表: claims.tsv#29293-29324, targets.tsv
 
 # v448 — level bonus 連鎖・AV setter family・docs 欠落 fn の裁定（V-448-1..3 完遂・旧残点群移行第2弾）
 

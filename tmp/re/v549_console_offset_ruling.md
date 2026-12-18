@@ -47,6 +47,7 @@ claims:
   - {target: 0xB3A700, status: hypothesis, text: "- **移植側コンソール**: `0xB3A700`/`0xB3A704` は起動時に `57D330()/57D390()`（画面アスペクトのクロップオフセット）と `iConsoleFont`(30)/`iConsoleTextXPos`(890) から算出（時刻ではない）。"}
   - {target: 0xB13970, status: hypothesis, text: "- **UI 要素の \"class\" 属性**: `591C50(propId=4002, menuId)` が `NiTArray<Tile*>`（`0xB13970`）の `index=menuId−1001` に自分を登録。メニュー ID 域 1001–1051（`587D20` の switch と一致）。"}
   - {target: 0xB3B0CC, status: hypothesis, text: "- **属性表はグローバル 1 回登録**（`0xB3B0CC` ガード）——移植側も初期化 1 回にすること。"}
+値表: claims.tsv#32067-32105, targets.tsv
 
 # v549 — `0xB3A700`/`0xB3A704` は**時刻ではなくアスペクト比クロップオフセット＋コンソール設定の合成値**（v548 の「時刻キャッシュ」を [確定負] に訂正）・**`0xB1399C`=`iConsoleFont`=30／`0xB139A4`=`iConsoleTextXPos`=890（コンソール設定 (name,value) 表）**・**`591C50` は属性 `0xFA2`="class" 専用ハンドラで arg2＝メニュー ID（1001–1051）**・**`0x58DA00`＝UI 要素 ctor（初回生成時に `0xB3B0CC` ガードで属性表 `58A1C0` を登録）**（V-549-1..3 完遂・旧残点 V-406-3 継続第79弾）
 

@@ -7,6 +7,53 @@ targets: 0x980EA4, 0x4027D0, 0x9AACE8, 0x19930522, 0x98BA0C, 0x9A9D50, 0xAFFCF8,
 evidence: 本文参照
 created: 2026-10-27
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 検証対象 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B）。capstone 5.0.7（skipdata）。VA=off+0x400C00(.text)/+0x400E00(.rdata)/+0x401400(.data)。"}
+  - {target: -, status: hypothesis, text: "| 走査対象 | 帯域 `[0x9A9D50, 0x9D8020)`（189,136 B / v127 Cat-3 開始点 **665**）。 |"}
+  - {target: -, status: hypothesis, text: "| FuncInfo 検出 | .rdata aligned dword 全走査で **`magic==0x19930522` を 2,663 件**検出し、全件レイアウト整合検証（0 例外）。 |"}
+  - {target: -, status: hypothesis, text: "FuncInfo (+0): magic = 0x19930522"}
+  - {target: -, status: hypothesis, text: "maxState (+0x04, int)"}
+  - {target: -, status: hypothesis, text: "unwindMap* (+0x08) -> UnwindMapEntry[maxState] {toState(int32), action*}"}
+  - {target: -, status: hypothesis, text: "nTryBlocks (+0x0C, int)"}
+  - {target: -, status: hypothesis, text: "TryBlockInfo* (+0x10) -> TryBlockInfo[n] {tryLow, tryHigh, catchHigh, nCatches, CatchHandler*}"}
+  - {target: -, status: hypothesis, text: "(+0x1C) dispatcher 検査用（本バイナリ全 FI で 0）"}
+  - {target: -, status: hypothesis, text: "flags byte (+0x20) dispatcher の `test byte [eax+0x20],1` 対象"}
+  - {target: -, status: hypothesis, text: "- **FuncInfo = 2,663 個**（try 付き = nTryBlocks>0 は **90** 個）、dispatcher `0x98BA0C`（= `mov ebx,0x19930522` の比較実装）は magic `& 0x1FFFFFFF >= 0x19930522` を検査。"}
+  - {target: -, status: hypothesis, text: "- .rdata 帯域参照 7,957 の内訳: unwind action **7,921**（distinct **7,915**、同一値への多重参照 6）/ **初期化配列（.CRT$XCU 系）26** / **帯域形状不明 10**（`toState` 形状だが FI 未該当 2 + `other` 8。実体は .data の 16bit テーブル・浮動小数点配列への偶然一致 `0x9C0000` `0x9B0900` `0x9BE959` 等、コード先頭ではない）。distinct 合計 7,949、多重参照 8 組 = probe3 の「multiple ref sites 8」と一致。"}
+  - {target: -, status: hypothesis, text: "関数プロローグの実バイト列（全 4,387 サイト、例 0x4010C0）:"}
+  - {target: -, status: hypothesis, text: "- **thunk の正体 = cookie チェック + continuation**: `mov edx,[esp+8]; lea eax,[edx-N]; mov ecx,[edx-M]; xor ecx,eax; call __security_check_cookie(0x9811E2); mov eax, <FuncInfo>; jmp 0x980EA4`。**2,657/2,657 が有効 FI を埋込み、2,657/2,657 が `jmp 0x980EA4` で終端**。"}
+  - {target: -, status: hypothesis, text: "→ thunk: cookie 検証 → mov eax,FI → jmp ___CxxFrameHandler3(0x980EA4)"}
+  - {target: -, status: hypothesis, text: "→ 内部 dispatcher 0x98BA0C:"}
+  - {target: -, status: hypothesis, text: "- **U ブロック（cleanup funclet）の終端**: `ret` 2,308 / dtor ヘルパへの tail-jmp 群 — `0x75FA70`(refcount +0x5c 減算→delete) **1,524** / `0x7016A0`(IAT Interlocked 系 delete) **866** / `0x403BC0`(バッファ free) **644** / `0x402DA0`(文字列 dtor) **527** / `0x79AB00`(文字列 dtor) **176** / `0x4027D0`(refcount +0x60) **106** / `0x401010`(`push ecx; call [IAT 0xA28068]; ret` = import thunk 経由クリーンアップ) 3 …（dtor tail-jmp 先は ret で dispatcher に復帰する）。"}
+  - {target: -, status: hypothesis, text: "- **E9 → 0x980EA4 は .text 全域で 2,663 サイト = FuncInfo 数と完全一致**（うち thunk 内 2,658、thunk 外 5 = 下記 1-5）。"}
+  - {target: -, status: hypothesis, text: "| **unref** | **1** | `0x9AACE8`（下記） |"}
+  - {target: -, status: hypothesis, text: "- **`0x9AACE8`**: 帯域内外のどこからも参照なし（`.text` の「参照」は `E8` rel32 バイトの偶然一致）。直前ブロック（region 0x9AACD0）の cookie チェック**中間**（`xor ecx,eax; call 0x9811E2; mov eax,0xad7bfc; jmp 0x980ea4` の途中）を指す **偽開始点**。union にも不在（唯一の absent）。"}
+  - {target: -, status: hypothesis, text: "`push -1; push` 形式の登録が無い FI = **`0xAFF75C` `0xAFF788` `0xAFF7B4` `0xAFF7E8` `0xAFF81C` `0xAFFCF8`**（maxState 1–2、連続クラスタ、うち 1 件のみ try 付）。continuation（`mov eax,FI; jmp 0x980EA4`）は帯域末尾 `0x9D7C16–0x9D7CF0` に 5 箇所（E9 thunk 外）+ 未捕捉 1。**宿主不明の U ブロック 7 件（7,915 中）はすべてこの 6 FI 由来**。`0xAFFCF8` の catch handler は台帳名付き CRT 関数 **`CallUnexpected` の内部（0x98B17C = +0x31）**。"}
+  - {target: -, status: hypothesis, text: "- **宿主共有（shared registration）**: 1 thunk を複数関数が push する例 = **FI 333 個**が複数宿主（最大 **253 関数**が同一 FI/thunk `0x9CA7EB`（FI `0xAF2E8C`, maxState=1, actions=1）を共有）。同一フレームレイアウトの関数群が同一登録を共有した結果（→ 残点 R3）。"}
+  - {target: -, status: hypothesis, text: "## (3) `0x980EA4` 466 件と残 199 件の裁定"}
+  - {target: -, status: hypothesis, text: "| うち `jmp → 0x980EA4` | **466** | **466（完全一致）** |"}
+  - {target: -, status: hypothesis, text: "| うち `jmp → 0x4027D0` | — | 1 |"}
+  - {target: -, status: hypothesis, text: "- **466 は「region 窓の最終 jmp が thunk の continuation」だった開始点の数**であり、エントリ自身（cleanup 本体）の終端ではない。エントリ自身の終端は `ret` 396 / dtor tail-jmp 70（`0x7016A0` 27、`0x402DA0` 14 他）。"}
+  - {target: -, status: hypothesis, text: "- **残 199 件 = 665 − 466** の内訳（catchstub 467 のうち 1 件は `jmp→0x4027D0` なので、非 catchstub 198 + catchstub 内 1 = 199）:"}
+  - {target: -, status: hypothesis, text: "| `other:xor` | 1 | unref **1**（`0x9AACE8` 偽エントリ） |"}
+  - {target: -, status: hypothesis, text: "| **非 catchstub 小計** | **198** | （+ catchstub 内 `jmp→0x4027D0` **1** = **199**） |"}
+  - {target: -, status: hypothesis, text: "| `jmp → 0x980EA4`（末尾 thunk の continuation） | **640** |"}
+  - {target: -, status: hypothesis, text: "### 3-3 `0x980EA4` の正体 — v156 記述の訂正"}
+  - {target: -, status: hypothesis, text: "- 台帳名は **`FID_conflict:___CxxFrameHandler3` @0x980EA4**（前後: `_UnwindNestedFrames` @0x980E52（終端 0x980EA3 まで）、`_CallSETranslator` @0x980F0A）。"}
+  - {target: -, status: hypothesis, text: "- 本体は独立プロローグ（`push ebp; mov ebp,esp; …`）で、引数 4 個 + **eax** を受け内部 dispatcher **`0x98BA0C`** へ 8 引数で転送するラッパ。eax = **FuncInfo**（dispatcher が `[eax]` を magic として検査）。"}
+  - {target: -, status: hypothesis, text: "- → v156 §1-2.3 の「`_UnwindNestedFrames` の中間（+0x52）＝内部エントリ」は**要訂正**（`_UnwindNestedFrames` の body は 0x980EA3 で終わる別関数）。機能的説明「unwind 継続の再ディスパッチ入口」自体は正しい（→ 残点 R6 docs 訂正・承認制）。"}
+  - {target: -, status: hypothesis, text: "- **残 199 = 非 catchstub 198（seh_thunk 先頭 28 + 初期化スタブ 25 + cleanup 本体 144 + 偽開始点/偽エントリ 17）+ catchstub 内 `jmp→0x4027D0` 1**（3-1 表の合算、665 = 467 + 198 と整合）。"}
+  - {target: -, status: hypothesis, text: "| **665 開始点** | 665 | 0 | **664** | **663** | **1**（`0x9AACE8`） | 0 |"}
+  - {target: -, status: hypothesis, text: "- **裁定 1**: 665 開始点は **L3/L4 に既出**（= v127 Cat-3 由来、v155 と矛盾しない）。唯一の union 不在 `0x9AACE8` = 1-4 の偽開始点。**L3 のみ 1 件 `0x9A9D50`** は v155 §5 の interior-4（`0x73863C/0x73EF3B/0x990D10/0x9A9D50`）と**完全一致**（Cat-3 未採用＝口径差の既知件）。"}
+  - {target: -, status: hypothesis, text: "| R2 | **V168: 共有 FI/thunk 333 件（最大 253 関数共有）の実態裁定** | 中 | 同一登録を共有する関数群（例: FI `0xAF2E8C` = 253 関数）の同一性条件（フレームレイアウト一致）の検証。台帳化時の host_guess 複数表記の扱い。 |"}
+  - {target: -, status: hypothesis, text: "| R3 | **V169: thunk 非登録 FI 6 件（`0xAFF75C`–`0xAFFCF8`）の登録経路特定** | 中 | `push -1; push` が無い。外部 FI imm32 参照 15 サイト（`mov reg,FI` 型）との対応、または未登録のままか。`CallUnexpected` 内部 handler を含む CRT 内部群。 |"}
+  - {target: -, status: hypothesis, text: "| R4 | **V170: `0x980EA4` = `___CxxFrameHandler3` への docs 訂正（v156 §1-2.3「_UnwindNestedFrames 内部エントリ」）** | 低 | 本タスクで台帳名 + 実測（独立プロローグ、内部 `0x98BA0C` へ 8 引数転送）を確定。docs 編集は承認制。 |"}
+  - {target: -, status: hypothesis, text: "| R5 | **V171: 帯域偽開始点 17 件（`.byte` 16 + `0x9AACE8`）の再定義** | 低 | mid-instruction 開始。開始点=「先頭命令デコード可 ∧ 参照あり」等への再ルール化と v127 JSON への反映要否。 |"}
+  - {target: -, status: hypothesis, text: "4. `6A FF 68` 4,387 サイト → distinct **2,657**、帯域内 **2,657/2,657**、FI 埋込 **2,657/2,657**、終端 `jmp 0x980EA4` **2,657/2,657**。"}
+  - {target: -, status: hypothesis, text: "5. **E9 → 0x980EA4 = 2,663 = FuncInfo 数**（thunk 内 2,658 + thunk 外 5 + 端数 0、`0x9D7C57/7A/A8/D5/CF0` を明示列挙）。"}
+  - {target: -, status: hypothesis, text: "7. v156 分類器逐語再実装: catchstub **467**（v156 469、差 2 = decode 窓端の int3 有無）/ **`jmp→0x980EA4` 466 完全一致** / `0x4027D0` 1。"}
+  - {target: -, status: hypothesis, text: "9. `0x9A9D50` = L3 のみ（v155 §5 interior-4 の 4 件と一致）。I1–I10 10 アドレスと CSV 行集合の交差 **0**。"}
+値表: claims.tsv#10253-10297, targets.tsv
 
 # V166: C++例外 funclet 帯 TryBlockMap 一括走査 — 台帳化（665 → 10,742 エントリ）
 

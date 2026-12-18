@@ -31,6 +31,7 @@ claims:
   - {target: 0x23, status: hypothesis, text: "- **決定打の作り**: (i) **version 閾値3箇所（L23799/L24063/L24451）の context を並べる** → `0x23 <` が `SetSavedAnimation()`、`0x3f <` が `case 0x1f` cast と結びつき **feature gate と即決**（**v503 census→v504 version→v505 gate の3段完成**）→ (ii) **`FUN_006C4F80` machine head** で strlen＋alloc が string key set と判明 → (iii) **`FUN_004524C0` decompiled** で `count--`＋unlink が remove と判明（**v500 ctor 猜を訂正**）。"}
   - {target: 0x23, status: hypothesis, text: "- 妥当性チェック: ①`0x23 < x`⇔`x >= 36`⇔v502 `cmp 0x24`（同一）— ②`0x3f < x`⇔`x >= 64`— ③`FUN_004524C0` の `param_1[3]--`⇔v485/v494 insert の `param_1[3]++`（対）— ④`virtual+0x10`/`+0x18`⇔free/destroy（v494 の `+0x10` existing op と整合）— ⑤strlen＋`FUN_00401F00(len+1)`⇔string key alloc（v492 alloc `0x7C`／v493 alloc `8` に続く size alloc 系）— **五方向矛盾なし**。"}
   - {target: 0x10, status: hypothesis, text: "2. **`count--`＋unlink＋`virtual+0x10/+0x18` が remove の定番**（insert の `count++` と対で覚える）。"}
+値表: claims.tsv#30784-30806, targets.tsv
 
 # v505 — version 閾値＝feature gate・`FUN_006C4F80` string set・`FUN_004524C0`＝remove の裁定（V-505-1..3 完遂・旧残点 V-406-3 継続第35弾）
 

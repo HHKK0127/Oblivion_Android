@@ -49,6 +49,7 @@ claims:
   - {target: 0x4E4A10, status: hypothesis, text: "- probe: **u28_1〜u42_1（15本）全 EXIT=0**（冒頭 Test-Path・`callers_of(0x4E4A10)=1043`／`find_head(0x42703E)=0x426A90` で harness 復旧確認）。"}
   - {target: 0x5CA010, status: hypothesis, text: "- 主要生バイト: `0x5CA010`（139 generator 呼出・生成順）／`0x5C4340`（`cmp eax,-1`→counter++）／`0x5C4480`/`0x5C4630`/`0x5C4800`（+1）／`0x5C93F0`（+2・`race_template_slider`）／`0x5C4F3C`（`[0xB3B5D4]=0xC8`）／`0x5C4EA2`（`[esi+0x3C]=0`）／`0x5C2710`（id=0x5A→`[+0x3C]`）／`0x5C9650`（`SetFloat(0xFB3, 2.0)`・`[0xA379B4]=2.0`）／`0x5CC816`（フォールスルー→Main 復帰）／`0x5CC280`〜（19 ページ比較連鎖）／`0x5CC8BA`（要素通知 dispatch 入口）／`0x5CCF94`（block9: sFace∈Main）。"}
   - {target: 0x9F6000, status: hypothesis, text: "- 文字列実測: 登録バンド `0x9F6000..0x9F8000`（218 登録・GMST 名／実値ペア）。"}
+値表: claims.tsv#34043-34083, targets.tsv
 
 # v610 — 依頼 U14(A〜E) 裁定: RaceSexMenu 21ページの行表復元・登録バンド全リスト・Done/Back規則・スライダー対象・Race/Hair/Face の Done 挙動
 

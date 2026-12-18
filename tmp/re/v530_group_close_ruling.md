@@ -98,6 +98,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "- **`+0x2C`（bit5）経路はヘッダのみで dataSize 0** が正常（`+0x280` を加算する経路が存在しない）。移植側で「dataSize が 0 だから壊れている」と判断してはならない。"}
   - {target: 0xBC, status: hypothesis, text: "- **`+0xBC`（top-level 判定）と `+0xC0`（top-level ヘッダ生成）は対**。`groupType 0` のラベルは型 4CC、`groupType 6` のラベルは formID（cell）と**ラベルの意味が groupType で変わる**。"}
   - {target: 0x30, status: hypothesis, text: "- **`+0x30` は `case 0` のみ `label` を型 index に変換して比較**する（他は固定閾値）。v528/v529 の「`type >`」記述は本裁定で訂正済み。"}
+値表: claims.tsv#31383-31472, targets.tsv
 
 # v530 — グループの close とサイズ確定（`FUN_00450250`／`FUN_00450430`）・グループノード `+0x14`＝ヘッダ書込み位置・`FUN_00446CB0` はリスト push・`TESForm` vtable `+0x30` の厳密な不等号と `+0xBC`/`+0xC0` の top-level group（V-530-1..3 完遂・旧残点 V-406-3 継続第60弾）
 

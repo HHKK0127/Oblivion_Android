@@ -32,6 +32,7 @@ claims:
   - {target: 0x501, status: hypothesis, text: "- 実機観測は `emulator-5554`（SwiftShader/goldfish encoder）のみ。実 GPU/他デバイスでの 0x501 再現性は未確認（今回の guard は GL 仕様上安全な `glIs*` 判定）。"}
   - {target: 0x501, status: hypothesis, text: "- 0x501 以外の stale 名削除（`glDeleteVertexArrays`/`glDeleteBuffers`/`glDeleteTextures` の未 guard 箇所）はエラーログを出さないため今回は触っていない（一部は guard 済み）。"}
   - {target: f58916ca, status: hypothesis, text: "- `f58916ca` の Android CI run 818 の完了確認（成功見込み）。"}
+値表: claims.tsv#49548-49571, targets.tsv
 
 # #303 残件フォローアップレポート（2026-12-17）
 

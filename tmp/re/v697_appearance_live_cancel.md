@@ -50,6 +50,7 @@ claims:
   - {target: 0xB3B4C8, status: hypothesis, text: "- **U-3**: `[0xB3B4C8]` / `[0xB3B4C9]` の意味（chargen 系フラグ、本裁定では writer の値のみ）。"}
   - {target: 0xB3B5D8, status: hypothesis, text: "- 2026-12-07 起票。capstone probe 7 本（`v697_probe1`〜`7`, EXIT=0）。`[0xB3B5D8]` 全 4 参照、tick 全ストア列挙、ctor 全ストア、confirm/commit 経路を実読。v696 の §未確定を本裁定で前進（戻さない方向で [部分確定]）。"}
   - {target: 005c28f0, status: hypothesis, text: "- 引用: `FUN_005c28f0`(`0x5C2959`)／`FUN_005c2bf0`(`0x5C2C16`)／`FUN_005c4e40`(`0x5C5063` 他)／`FUN_005cdef0`(`0x5CE5B6`, ストア群)／`FUN_005cc200`(`0x5CC277`, `0x5CC960`)／`FUN_005c9fc0`(`0x5C9FF3`/`0x5CA001`)／`FUN_005c9cd0`。vtable `0xA6D38C`(+0x0C=`0x5CC200`, +0x2C=`0x5CE570`)。"}
+値表: claims.tsv#38600-38641, targets.tsv
 
 # v697 — 外見の live 適用と「中断で戻るか」（#211 / v696 の続き）
 

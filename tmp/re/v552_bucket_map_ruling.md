@@ -35,6 +35,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "3. `589D60` の `4057B0`（\"image\" 要素の初期化）と `[this+0x2C] |= 0x20` のフラグ意味【低】"}
   - {target: 0xB3B0B0, status: hypothesis, text: "- **移植側 UI 属性名表**: `0xB3B0B0 + index*16`（index: `a`–`z`=1–26、英字以外=0、`&`=27）、`_` 始まりは別配列 `0xB13BC4`。**重複名は先頭挿入で積まれる**（後勝ち検索にするなら検索側で先頭から）。"}
   - {target: 0x386, status: hypothesis, text: "- **`Tile` 要素の型 ID**: `0x386`=\"image\"／`0x389`=\"menu\"（`TileMenu` の `+0x0C`）。子要素は `707530(typeId)` で型検索。"}
+値表: claims.tsv#32167-32193, targets.tsv
 
 # v552 — 属性バケット写像の全規則確定（**index 1..26=`a`–`z`（大小同一）／0=英字以外／27=`&`／`_` は別配列 `0xB13BC4`**）・**`6AA320` の alloc は要素 vtable `+4`（`401F00`＝operator new 経由）**・**`589D60`＝要素更新（`0x386`="image" のとき子 type 6 を `707530` で探し `4057B0`）**（V-552-1..3 完遂・旧残点 V-406-3 継続第82弾）
 

@@ -36,6 +36,7 @@ claims:
   - {target: 0x9C, status: hypothesis, text: "- **決定打の作り**: (i) **RTTI→vptr store→ctor 特定**（NiNode/NiAVObject）→ (ii) **ctor の sub-ctor まで辿って runtime attach 3フィールド（+0x9C/+0x1C/+0x24）の0初期化を確認** → (iii) **`[reg+disp]` direct 書手 census の否定（0クリアのみ）→ single-line setter 群へ** → (iv) **E8 census で「virtual 登録（0件）」と「factory（164件＝initializer bank）」を分離** → (v) `[+0x1C]` 書手を Ni band 限定 census で `FUN_007074B0` に特定 → (vi) walk 構造の machine 突合。"}
   - {target: 00700010, status: hypothesis, text: "- 妥当性チェック: ①ctor0初期化⇔direct 書手0クリア⇔single-line setter 賦流 — ②fallback⇔FUN_00700010 の entry 構造完全一致（vtable/slot1/+0x34）— ③factory thunk bank⇔v419 の initializer bank と同型（`call; mov [global],eax; ret`）— **三方向矛盾なし**。"}
   - {target: 0xC, status: hypothesis, text: "1. **ctor が0クリアする pointer フィールド＋direct 書手が0件なら「runtime attach フィールド」**—書手は single-line setter/virtual setter 経由と切り分ける（本件 `[+0xC]`/`[+0x1C]`/`[+0x9C]`）。"}
+値表: claims.tsv#28455-28482, targets.tsv
 
 # v423 — resolved node `[+0xC]` / `[+0x1C]` の layout 追跡の裁定（V-423-1 部分解・派生残点第15弾）
 

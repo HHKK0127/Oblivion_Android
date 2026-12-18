@@ -53,6 +53,7 @@ claims:
   - {target: 0x007A, status: hypothesis, text: "| 合成 VM と native の分離 | （RE 結論は「native SCDA は §67 台帳の 532 スロット命令。合成 VM のスタック符号化とは別物」） | script_opcodes.h L145-152「Do not dispatch these values to ScriptFunctions until…」/ L171-172「FunctionID は合成 call ID、native と混用禁止」で明文化。FunctionID bridging 設計は `tmp/re/functionid_design_spec.md`（StopQuest=0x007A 既存、Evp/PlaySound/ModCrimeGold/SetCrimeGold/KillActor/ResurrectActor 未登録）。script_functions.cpp L1985 に RE_EXE_REPORT §68 由来ハンドラ移植群 | **暫定(設計意図)** | **低**: spec 準拠で FunctionID⇔native 対応の実装選択を確定（数値の取り違え事故防止はコメントで担保済） |"}
   - {target: 0x00, status: hypothesis, text: "| MGEF 効果分類の供給 | **エンジン効果分類は DATA 由来でなく mgefCode(fourcc) 直書き比較**（.text 全走査 157 箇所・32 関数、v235 §1-2 b-3）。MGEF DATA: +0x00=flags（port 未読取）・+0x10=Resist actorValue（port「flags」誤ラベル）・baseCost/AV/school 位置は一致（v235 §1-2 b-2） | ①spell_manager `mgefToEffectType()` の fourcc 方式＝エンジン等価方向で**一致** ②`MagicEffectData.effectType` は**依然 0 代入**（esm_reader.h:432 default 0、代入箇所なし）→ alchemy_system.cpp:96 の 4/1/2/3 分岐は死にコード（N-1 未修正） ③esm_reader の \"flags\" フィールド注記=実 DATA+0x10（Resist AV）の誤ラベル（N-4） | **相違** | **中(N-1)**: effectType を fourcc から充填（v235 §1(c) 修正ドラフトあり・再掲せず）または alchemy 分岐を fourcc 照合へ置換。低(N-4): DATA+0x00 読みと flags/ResistAV ラベル訂正 |"}
   - {target: 0x0016, status: hypothesis, text: "- 0x0016/0x001E の数値衝突は RE/port 双方で二重名前空間として運用済。台帳 join 時に混同しないこと（v189 §3.2 band 列参照）。"}
+値表: claims.tsv#20400-20444, targets.tsv
 
 # V277: RE↔port ブリッジ地図（serial 270・中）
 

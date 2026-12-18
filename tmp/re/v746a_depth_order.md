@@ -53,6 +53,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "- `[esp+0x14]`（`0x403190(2)`）と `[esp+0x8]` の意味。"}
   - {target: 0x54, status: hypothesis, text: "- v735/v738/v744（`+0x54/58/5c`=translate x/y/z、depth=`+0x58`、fidiv=`+0x5c` 側）。"}
   - {target: 0x57E7C0, status: hypothesis, text: "- 本便: `0x57E7C0` の `+0x5c` 供給（`0x57E834`/`0x57E8DA`/`0x57E8ED`/`0x57E95B`）、第 1 fidiv の上書き（`0x57E8C3`）、`text_wrap` 呼び出し元。"}
+値表: claims.tsv#41251-41294, targets.tsv
 
 # v746 — `+0x5c` の供給元・描画順への depth 寄与・第 1 fidiv の生存・text_wrap 呼び出し元
 

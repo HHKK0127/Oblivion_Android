@@ -79,6 +79,7 @@ claims:
   - {target: 0x461CD7, status: hypothesis, text: "- pass2 `0x461CD7`のkey物理slotをloader `0x46684C`と逐字比較するには、既存帯域制約内での追加stack収支プローブが必要。"}
   - {target: 0x3C, status: hypothesis, text: "- 実`.ess`で`object+0x3C`の実値を確認すること（ただし静的経路がWarnings固定getterと別である結論は変わらない）。"}
   - {target: 0x459B90, status: hypothesis, text: "- 追加確認: 既存EXEを読み取り、`0x459B90-0x459E07`をCapstoneで再ダンプ。出力の中心は`0x459BE1` mode test、`0x459C0A-0x459CFD` mode0 payload分岐、`0x459D07-0x459DB0` mode1 payload分岐。"}
+値表: claims.tsv#24801-24871, targets.tsv
 
 # v336+ — v335由来 次束U（6残件）判定
 

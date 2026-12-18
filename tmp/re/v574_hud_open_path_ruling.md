@@ -37,6 +37,7 @@ claims:
   - {target: 0xB13970, status: hypothesis, text: "| V-574-3 | `[0xB13970]`／`0x42BB90`（id→生成済み配列）の実体（＝真の「メニュースタック」データ構造） | 低 |"}
   - {target: 0x587D20, status: hypothesis, text: "1. **`find_head` は int3 帯（`cc` 連続）で前関数に誤帰属する**: `call 0x587D20` の hit `0x591C76` の head が「0x591B70」と出たが、`0x591B70` の ret（0x591C18）より後＝**別関数（open `0x591C50` の内部）**。→ **E8/call 系の hit は「ret 位置と hit 位置の整合」を size 付き逐語で必ず検証する**（本裁定では v574_4 の decode と v574_5 の精査で是正）。"}
   - {target: 0x5A6780, status: hypothesis, text: "`v574_1`（HUDMainMenu ctor `0x5A6780` の E8 callers＝1本 `0x587E95`／`push 0x3EC` 25件の文脈／`cmp 0x3EC` 3件）／`v574_2`（`0x587550` の id switch 実読／`0x587D20` switch 冒頭／`0x58A1C0`＝XML エンティティ定義群 `&generic;` 等／`&HUDMainMenu;` 文字列同定）／`v574_3`（`0x587D20` の E8＝1本／`call [reg+0x14]` 281件に id push 0件）／`v574_4`（`0x591B70` 全 decode＝dtor 中間と確定／`0x5900F0` の call site）／`v574_5`（**E8 hit アドレス精査＝`call 0x587D20` は `0x591C76`＝open 内・`0x5900F0` 先頭30命令で dtor 確定**）。全 5 本 EXIT=0。"}
+値表: claims.tsv#32992-33020, targets.tsv
 
 # v574 — V-562-3 の [部分確定]: chargen 中に HUD(0x3EC) が開かないことの命令的裏付け①＝open 経路の構造と XML 非参照の確定（ai-todo #156 系フォロー）
 

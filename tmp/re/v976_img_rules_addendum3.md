@@ -22,6 +22,7 @@ claims:
   - {target: 0x577a10, status: hypothesis, text: "→ ページの run 数 0 → 新しいページを確保して 0x577a10 へ（改ページを飛ばすガードではない）"}
   - {target: 0x577840, status: hypothesis, text: "0x577840: 0x577933 test ebx,ebx（NULL のみ）→ 0x57793b..0x577949 に acc==0 の判定は無い"}
   - {target: 0x577a10, status: hypothesis, text: "空ページ分岐はページを**作る**側で、0x577a10 経由で同じ 0x577840 に入る。"}
+値表: claims.tsv#50162-50174, targets.tsv
 
 ## 追記3（合計式の確定とガードの所在）
 

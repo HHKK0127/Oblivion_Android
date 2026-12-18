@@ -42,6 +42,7 @@ claims:
   - {target: 0xB14850, status: hypothesis, text: "| 0xB14850 | fObjectLODMin:LOD | 15.0 |"}
   - {target: 0xB14858, status: hypothesis, text: "| 0xB14858 | fObjectLODMax:LOD | 1.4 |"}
   - {target: 0xA6DD94, status: hypothesis, text: "- EXE: `.rdata` 文字列 band `0xA6DD94..0xA6DE68`、`.data` テーブル `0xB14800..0xB1485F`"}
+値表: claims.tsv#18892-18925, targets.tsv
 
 # v263_video_settings_labels.md — 依頼2: ビデオ設定 ID 9/10 の UI ラベル文言（serial 259 / V259・低）
 

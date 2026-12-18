@@ -92,6 +92,7 @@ claims:
   - {target: 0x581CC0, status: hypothesis, text: "- **V-596-2【低】**: `0x581CC0` init 時の cropx/cropy は `iSafeZoneX/Y`（wide 側でない）で初期化されるが、`0x57D840`（`usz`）は同値20を再設定するため差は出ない。`usz` で `iSafeZone*Wide` に異なる値（例: 40）を入れた場合の cropx の挙動は式どおり（widescreen なら Wide 値）。"}
   - {target: 0x57E7C0, status: hypothesis, text: "- **V-596-3【低】**: 投影行列の正確な要素（`0x57E7C0` が書く `[eax+0x54..0x5c]` の4x4 の意味）は本裁定で「直交投影（±仮想/2）」まで確定。行列の厳密な成分は D3DX 相当のため移植では等価な ortho を組めばよい。"}
   - {target: 0x138E, status: hypothesis, text: "- 主要生バイト: `screen`=`0x138E`／`cropx`=`0xFDA`／`cropy`=`0xFD9`／`width`=`0xFCB`／`height`=`0xFCA`（`0x58A1C0` 登録）／`screen()` 本体 `0x58BA02`（`mov eax,[eax+0x68]`）／仮想式 `0x57D7A0`/`0x57D7F0`（定数 `0xA68D70`=960.0d, `0xA688A8`=1280.0f, `0xA688A0`=1280.0d, `0xA68D78`=960.0f）／書き手 `0x581CC0`・`0x57D840`／投影 `0x57E7C0`（`0x57E2D0`/`0x57E330`/`0x57E390`/`0x57E3F0`）／crop 供給 `0x57D330`・`0x57D390`（`0xB135F8`=iSafeZoneX, `0xB13608`=iSafeZoneXWide, 閾値 `0xA68D08`=0.74）／解像度適用 `0x498340`。"}
+値表: claims.tsv#33451-33534, targets.tsv
 
 # v596 — U10 裁定: `screen()` の実体＝**仮想解像度（設計箱 1280×960 基準）**と cropx/cropy の供給元（ai-todo #96 フォロー）
 

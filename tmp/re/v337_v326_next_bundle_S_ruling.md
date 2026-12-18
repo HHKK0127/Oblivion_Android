@@ -76,6 +76,7 @@ claims:
   - {target: 0x5D8FD0, status: hypothesis, text: "- `%TEMP%\\opencode\\v326_03.py/.out`: RTTI、`0x5D8FD0` 周辺、bit定数、ロード読み手。"}
   - {target: 0x5439CE, status: hypothesis, text: "- `%TEMP%\\opencode\\v326_09.py/.out`: bit9再走査、`0x5439CE/0x5439E7` の命令列。"}
   - {target: 0x5D8FD0, status: hypothesis, text: "- `%TEMP%\\opencode\\v326_all.py/.out`: `0x5D8FD0` 本体、caller、横断照合。"}
+値表: claims.tsv#24872-24939, targets.tsv
 
 # v337 — v326由来 次束S（6残件）静的裁定
 

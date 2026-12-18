@@ -7,6 +7,162 @@ targets: 0x128, 0x573f10, 0x3928, 0x576a30, 0x9828c0, 0x577120, 0x850, 0x575ba6,
 evidence: 本文参照
 created: 2026-12-13
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "逆アセンブル: capstone 5.0.7（WSL python3、PE→VA はセクション表から算出。image_base=0x00400000）"}
+  - {target: -, status: hypothesis, text: "### F0 描画点は 0x576C79 で確定（依頼文の前提どおり）"}
+  - {target: -, status: hypothesis, text: "576c81 e8aafdffff call 0x576a30 ; フォントマネージャ(singleton ds:0xb3a6bc)"}
+  - {target: -, status: hypothesis, text: "576c86 837e1c00 cmp dword [esi+0x1c],0 ; リンク文字列の有無で 2 分岐"}
+  - {target: -, status: hypothesis, text: "576cb8 8b540458 mov edx,[esp+eax+0x58] ; face 別グリフ数カウンタ"}
+  - {target: -, status: hypothesis, text: "576cc3 8b44046c mov eax,[esp+eax+0x6c] ; face 別スプライト(0x574200 で作成済み)"}
+  - {target: -, status: hypothesis, text: "576cd1 0fb64604 movzx eax,byte [esi+4] ; 文字コード"}
+  - {target: -, status: hypothesis, text: "576cdf 8b4138 mov eax,[ecx+0x38] ; ★ FontData = font->+0x38"}
+  - {target: -, status: hypothesis, text: "576ce2 8d94d028010000 lea edx,[eax+edx*8+0x128] ; ★ グリフ = FontData + 0x128 + char*56"}
+  - {target: -, status: hypothesis, text: "576cee e81dd2ffff call 0x573f10 ; 1 文字を配置（引数 5 個・ret 0x14）"}
+  - {target: -, status: hypothesis, text: "- 0x576a30 は `ds:0xb3a6bc` のマネージャを返し、中身は `0x576420` が作る 5 個の"}
+  - {target: -, status: hypothesis, text: "フォント物体（`0x5757a0`、0x3C B）へのポインタ配列。v886 F9 の 1..5 対応と一致。"}
+  - {target: -, status: hypothesis, text: "- `font->+0x38` の先は **FontData**（0x3928 B）で、`+0x128 + char*0x38` が"}
+  - {target: -, status: hypothesis, text: "グリフエントリ（0x38 B）。ストライド 0x38 は `lea [eax*8] / sub eax / *8` の実バイトで確認。"}
+  - {target: -, status: hypothesis, text: "`0x573F10`（1 文字配置。引数: 1=グリフ, 2=通し番号, 3=スプライト, 4=位置構造体, 5=ラン+8）"}
+  - {target: -, status: hypothesis, text: "573f10 8b4c2404 mov ecx,[esp+4] ; ecx = グリフエントリ"}
+  - {target: -, status: hypothesis, text: "573f14 d9412c fld dword [ecx+0x2c] ; ★ +0x2c"}
+  - {target: -, status: hypothesis, text: "573f17 8b542410 mov edx,[esp+0x10] ; edx = 位置構造体"}
+  - {target: -, status: hypothesis, text: "573f2b d91a fstp dword [edx] ; 位置.x += グリフ[+0x2c]"}
+  - {target: -, status: hypothesis, text: "573f6a d94134 fld dword [ecx+0x34] ; ★ +0x34"}
+  - {target: -, status: hypothesis, text: "573fb6 d86128 fsub dword [ecx+0x28] ; - グリフ[+0x28]（= 高さ）"}
+  - {target: -, status: hypothesis, text: "; → 箱の上下 = base+0x34-0x28 .. base+0x34"}
+  - {target: -, status: hypothesis, text: "573fce d94124 fld dword [ecx+0x24] ; ★ +0x24"}
+  - {target: -, status: hypothesis, text: "573fd1 d802 fadd dword [edx] ; 位置.x + グリフ[+0x24] = 箱の右端"}
+  - {target: -, status: hypothesis, text: "5741e1 d94124 fld dword [ecx+0x24]"}
+  - {target: -, status: hypothesis, text: "5741e4 d8442414 fadd dword [esp+0x14] ; +（条件付きでグリフ[+0x30]）"}
+  - {target: -, status: hypothesis, text: "5741ea d91a fstp dword [edx] ; 位置.x += グリフ[+0x24] + グリフ[+0x30]"}
+  - {target: -, status: hypothesis, text: "5741ef c21400 ret 0x14"}
+  - {target: -, status: hypothesis, text: "- **0x573F10 には mul/imul/fmul/fimul/div が 1 個も無い**（機械走査で 0 件、下の陰性対照 [N1]）。"}
+  - {target: -, status: hypothesis, text: "- したがって 1 文字の送り = `グリフ[+0x2c]（入口） + グリフ[+0x24] + グリフ[+0x30]（出口）`、"}
+  - {target: -, status: hypothesis, text: "箱の幅 = `グリフ[+0x24]`、箱の高さ = `グリフ[+0x28]`、ベースラインから箱上端 = `グリフ[+0x34]`。"}
+  - {target: -, status: hypothesis, text: "574554 385f24 cmp byte [edi+0x24],bl"}
+  - {target: -, status: hypothesis, text: "57455d 6828390000 push 0x3928 ; 14632 B"}
+  - {target: -, status: hypothesis, text: "574562 e899d9e8ff call 0x401f00 ; malloc"}
+  - {target: -, status: hypothesis, text: "574567 894638 mov [esi+0x38],eax ; font->+0x38 = その領域"}
+  - {target: -, status: hypothesis, text: "57456c 8b501c mov edx,[eax+0x1c]"}
+  - {target: -, status: hypothesis, text: "574577 8b4638 mov eax,[esi+0x38]"}
+  - {target: -, status: hypothesis, text: "57457d e85e83ebff call 0x42c8e0 ; ★ size バイトをその領域へ read"}
+  - {target: -, status: hypothesis, text: "- その後に `0x574591/0x5745AA` 以降で FontData を**読むだけ**（全グリフの範囲計算）。"}
+  - {target: -, status: hypothesis, text: "- つまり FontData の float（+0x00 行高、グリフ +0x24/+0x28/+0x2c/+0x30/+0x34）は"}
+  - {target: -, status: hypothesis, text: "book 本文のタグ解析 `0x577C10` は 1 文字ごとに `0x577120`（文字セット＋寸法再計算）を呼ぶ"}
+  - {target: -, status: hypothesis, text: "（v886 F6: `577ef9 lea ecx,[style]` → `577f00 call 0x577120`）。その本体:"}
+  - {target: -, status: hypothesis, text: "57713b e8f0f8ffff call 0x576a30"}
+  - {target: -, status: hypothesis, text: "577145 0fb64604 movzx eax,byte [esi+4] ; char"}
+  - {target: -, status: hypothesis, text: "577149 8b5238 mov edx,[edx+0x38] ; ★ FontData"}
+  - {target: -, status: hypothesis, text: "577155 8d8cca28010000 lea ecx,[edx+ecx*8+0x128] ; ★ グリフ = FontData+0x128+char*56"}
+  - {target: -, status: hypothesis, text: "57715c d85924 fcomp dword [ecx+0x24]"}
+  - {target: -, status: hypothesis, text: "577166 d94130 fld dword [ecx+0x30]"}
+  - {target: -, status: hypothesis, text: "577169 d8412c fadd dword [ecx+0x2c]"}
+  - {target: -, status: hypothesis, text: "577170 d84124 fadd dword [ecx+0x24] ; ★ 送り = 0x30+0x2c+0x24（0x24==0 のときは 0x24 のみ）"}
+  - {target: -, status: hypothesis, text: "577173 e848b74000 call 0x9828c0 ; float→int"}
+  - {target: -, status: hypothesis, text: "57717a 894624 mov [esi+0x24],eax ; style/run+0x24 = 送り幅(int)"}
+  - {target: -, status: hypothesis, text: "577185 8b4838 mov ecx,[eax+0x38] ; FontData"}
+  - {target: -, status: hypothesis, text: "577188 d901 fld dword [ecx] ; ★ FontData+0x00"}
+  - {target: -, status: hypothesis, text: "57718a e831b74000 call 0x9828c0"}
+  - {target: -, status: hypothesis, text: "577191 894628 mov [esi+0x28],eax ; style/run+0x28 = 行高(int) ← face ごと"}
+  - {target: -, status: hypothesis, text: "57719c d94230 fld dword [edx+0x30]"}
+  - {target: -, status: hypothesis, text: "5771a1 e81ab74000 call 0x9828c0"}
+  - {target: -, status: hypothesis, text: "5771a6 89462c mov [esi+0x2c],eax ; style/run+0x2c = -(font+0x30)"}
+  - {target: -, status: hypothesis, text: "- 計測の送りは **描画と同じ `グリフ[+0x24] + グリフ[+0x2c] + グリフ[+0x30]`**（F1 と一致。"}
+  - {target: -, status: hypothesis, text: "0x577116→0x577170 の順序が違うだけ）。"}
+  - {target: -, status: hypothesis, text: "- 行高は `f2i(FontData+0x00)` で、**run の face の FontData から取る**（run+0x28 に保持。"}
+  - {target: -, status: hypothesis, text: "- 生成時（`0x576F30`）も同じ: `576ff0 mov eax,[ecx+0x38]` → `577029 fld dword [edx]` →"}
+  - {target: -, status: hypothesis, text: "`577030 mov [esi+0x28],eax`（＝同一の規則）。"}
+  - {target: -, status: hypothesis, text: "book レイアウト側（`0x577840`、run を語/行へ積む関数）:"}
+  - {target: -, status: hypothesis, text: "5778ef e83cf1ffff call 0x576a30"}
+  - {target: -, status: hypothesis, text: "5778f7 0fb64604 movzx eax,byte [esi+4] ; char"}
+  - {target: -, status: hypothesis, text: "5778fb 8b5538 mov edx,[ebp+0x38] ; FontData"}
+  - {target: -, status: hypothesis, text: "577909 8dacca28010000 lea ebp,[edx+ecx*8+0x128] ; ★ グリフ = FontData+0x128+char*56"}
+  - {target: -, status: hypothesis, text: "577914 e817f1ffff call 0x576a30"}
+  - {target: -, status: hypothesis, text: "57791d d94528 fld dword [ebp+0x28] ; ★ グリフ高"}
+  - {target: -, status: hypothesis, text: "577923 d86534 fsub dword [ebp+0x34] ; - グリフ上端オフセット"}
+  - {target: -, status: hypothesis, text: "577926 8b5038 mov edx,[eax+0x38] ; FontData"}
+  - {target: -, status: hypothesis, text: "577929 d802 fadd dword [edx] ; + FontData+0x00（行高）"}
+  - {target: -, status: hypothesis, text: "57792b e890af4000 call 0x9828c0 ; float→int"}
+  - {target: -, status: hypothesis, text: "577930 894720 mov [edi+0x20],eax ; 行/語の高さ = この face の実寸"}
+  - {target: -, status: hypothesis, text: "57786c 83f801 cmp eax,1 ; eax = 保留改行数（F+0x18）"}
+  - {target: -, status: hypothesis, text: "57786f 7e0b jle 0x57787c"}
+  - {target: -, status: hypothesis, text: "577871 8b5f20 mov ebx,[edi+0x20] ; 行の高さ"}
+  - {target: -, status: hypothesis, text: "57793b 8b4318 mov eax,[ebx+0x18]"}
+  - {target: -, status: hypothesis, text: "57793e 034714 add eax,[edi+0x14]"}
+  - {target: -, status: hypothesis, text: "577943 034320 add eax,[ebx+0x20]"}
+  - {target: -, status: hypothesis, text: "577946 3b471c cmp eax,[edi+0x1c] ; 折返し幅"}
+  - {target: -, status: hypothesis, text: "577949 7e51 jle 0x57799c ; 超えたときだけ折る（排他）"}
+  - {target: -, status: hypothesis, text: "単一フォント描画系（メニュー用の `0x575B40`、全文字が同一 face）の行送り:"}
+  - {target: -, status: hypothesis, text: "575b94 83790803 cmp dword [ecx+8],3 ; font 番号 == 3 ?"}
+  - {target: -, status: hypothesis, text: "575b9c 7508 jne 0x575ba6"}
+  - {target: -, status: hypothesis, text: "575b9e c744244006000000 mov dword [esp+0x40],6 ; ★ +6（face 3 のみ）"}
+  - {target: -, status: hypothesis, text: "575ba6 8b4138 mov eax,[ecx+0x38]"}
+  - {target: -, status: hypothesis, text: "575ba9 d98050080000 fld dword [eax+0x850] ; FontData+0x850（= entry(space)+0x28）"}
+  - {target: -, status: hypothesis, text: "575bbf e8fccc4000 call 0x9828c0"}
+  - {target: -, status: hypothesis, text: "5768c4 d9442438 fld dword [esp+0x38] ; y"}
+  - {target: -, status: hypothesis, text: "5768c8 8b5738 mov edx,[edi+0x38] ; FontData"}
+  - {target: -, status: hypothesis, text: "5768cb db44247c fild dword [esp+0x7c] ; 6 または 0"}
+  - {target: -, status: hypothesis, text: "5768cf d802 fadd dword [edx] ; + FontData+0x00"}
+  - {target: -, status: hypothesis, text: "5768d3 d95c2438 fstp dword [esp+0x38]"}
+  - {target: -, status: hypothesis, text: "- 行送りの決め手は **face ごとの `f2i(FontData+0x00)`**（と、メニュー系のみ face 3 の +6）。"}
+  - {target: -, status: hypothesis, text: "- 参考: 計測結果の高さは `0x578960` で `esi+0x1c` に最大値として畳まれる（`578bc0..578bce`）。"}
+  - {target: -, status: hypothesis, text: "全 5 本とも 14632 B = 0x3928（v882 と一致。F2 の malloc サイズと同じ = 構造体 = ファイル）"}
+  - {target: -, status: hypothesis, text: "グリフ = 0x128 + char*56 の float（0x24/0x28/0x2c/0x30/0x34）"}
+  - {target: -, status: hypothesis, text: "送り(描画・計測共通) = +0x24 + +0x2c + +0x30"}
+  - {target: -, status: hypothesis, text: "空白(0x20) は別枝（`5772e0 80 7f 04 20 cmp byte [edi+4],0x20 / 5772e4 je 0x5774ff`）"}
+  - {target: -, status: hypothesis, text: "語/行の高さ = f2i(グリフ[+0x28] - グリフ[+0x34] + FontData+0x00)"}
+  - {target: -, status: hypothesis, text: "- **FontData+0x00 は 28.0 で、32 ではない。** したがって「本の行送り 32」は"}
+  - {target: -, status: hypothesis, text: "1 描画点 0x576c79、face→FontData を per-run で引く PASS F0（576c79/576c8a/576cdf/576ce2）"}
+  - {target: -, status: hypothesis, text: "3 送り = グリフ +0x24/+0x2c/+0x30 PASS F1（573f14/573f1b/5741e1-5741ea）+ F3（577170）"}
+  - {target: -, status: hypothesis, text: "5 行高の素が face ごと（FontData+0x00 とグリフ実寸） PASS F3（577188-577191）+ F4 + F5"}
+  - {target: -, status: hypothesis, text: "`mov eax,[ecx+0x38]`（FontData）→ `FontData+0x128+char*56`。基準フォント（fonts[0]）を"}
+  - {target: -, status: hypothesis, text: "- **2**: グリフの箱・送りはすべて `fld dword` + `fadd`/`fsub`。`0x573F10` 全体で乗除算 0 件。"}
+  - {target: -, status: hypothesis, text: "FontData は .fnt をそのまま read した領域（`57455d` push 0x3928 → `57457d` read）。"}
+  - {target: -, status: hypothesis, text: "- **3**: 送り = `+0x2c`（入口で 1 回） + `+0x24` + `+0x30`（出口で 1 回）。"}
+  - {target: -, status: hypothesis, text: "計測側 `0x577120` は `+0x30 + 0x2c` に `+0x24` を足して `f2i`（同じ和）。"}
+  - {target: -, status: hypothesis, text: "- **4**: `0x577120` は `manager->fonts[style+0]` を引き、`+0x38` からグリフを選ぶ。"}
+  - {target: -, status: hypothesis, text: "`0x576F30`・`0x577840` も同型（`577029`・`577909`）。"}
+  - {target: -, status: hypothesis, text: "- **5**: 行の高さ = `f2i(グリフ[+0x28] - グリフ[+0x34] + FontData+0x00)`。run の face ごと。"}
+  - {target: -, status: hypothesis, text: "段落は `高さ × (改行数-1)`（`577879 imul`）。メニュー系は `FontData+0x850` と face3 の +6。"}
+  - {target: -, status: hypothesis, text: "グリフ = manager->fonts[face]->+0x38 (FontData) + 0x128 + char*0x38"}
+  - {target: -, status: hypothesis, text: "送り(px) = グリフ[+0x2c] + グリフ[+0x24] + グリフ[+0x30] ← float のまま（正規化しない）"}
+  - {target: -, status: hypothesis, text: "箱 = 幅 グリフ[+0x24], 高 グリフ[+0x28],"}
+  - {target: -, status: hypothesis, text: "縦は baseline+グリフ[+0x34]-グリフ[+0x28] .. baseline+グリフ[+0x34]"}
+  - {target: -, status: hypothesis, text: "行高(px) = f2i(グリフ[+0x28] - グリフ[+0x34] + FontData+0x00) ← その run の face"}
+  - {target: -, status: hypothesis, text: "32 = 本経路の値ではない（FontData+0x00 は Kingthings で 28.0。F5）"}
+  - {target: -, status: hypothesis, text: "0x576cd6 8d14c500000000 lea edx,[eax*8] ; グリフ添字 → *56 の途中（番地計算）"}
+  - {target: -, status: hypothesis, text: "0x57714c 8d0cc500000000 lea ecx,[eax*8] ; 同上（計測側）"}
+  - {target: -, status: hypothesis, text: "0x576fe7 8d14c500000000 lea edx,[eax*8] ; 同上（run 生成側）"}
+  - {target: -, status: hypothesis, text: "0x573f7e 03f6 / 03f6 add esi,esi ×2 ; 通し番号*4（頂点番号）"}
+  - {target: -, status: hypothesis, text: "0x573f83 8d3c76 lea edi,[esi+esi*2] ; *3"}
+  - {target: -, status: hypothesis, text: "0x573f86 03ff / 03ff add edi,edi ×2 ; 合計 *12 = 1 クアッド 48B（番地計算）"}
+  - {target: -, status: hypothesis, text: "0x57423c f7e2 mul edx (edx=0xc) ; 頂点配列のバイト数（alloc）"}
+  - {target: -, status: hypothesis, text: "0x57425c f7e2 mul edx (0xc) ; 同"}
+  - {target: -, status: hypothesis, text: "0x574276 f7e2 mul edx (8) ; UV 配列のバイト数（alloc）"}
+  - {target: -, status: hypothesis, text: "0x574296 f7e2 mul edx (0x10) ; 色配列のバイト数（alloc）"}
+  - {target: -, status: hypothesis, text: "0x57443f f7e2 mul edx ; 同（別配列）"}
+  - {target: -, status: hypothesis, text: "0x577879 0fafd9 imul ebx,ecx ; 行高 × (改行数-1)（縦の積み上げ）"}
+  - {target: -, status: hypothesis, text: "0x573F10 内の fld/fadd/fsub は座標と UV だけで、色 alpha の乗算も無い"}
+  - {target: -, status: hypothesis, text: "（色は 0x5741XX の `fld dword [ecx+4]` 系で UV として、`0xb3a6c0..c8` から色として"}
+  - {target: -, status: hypothesis, text: "per-run face 経路: 576c79 mov edi,[esi] → 576c8a [eax+edi*4] → 576cdf [ecx+0x38]"}
+  - {target: -, status: hypothesis, text: "577139 mov edi,[esi] → 577142 [eax+edi*4] → 577149 [edx+0x38]"}
+  - {target: -, status: hypothesis, text: "5778ed mov ebp,[esi] → 5778f4 [eax+ebp*4] → 5778fb [ebp+0x38]"}
+  - {target: -, status: hypothesis, text: "固定フォント経路（対照）: 0x575BA6 `mov eax,[ecx+0x38]` の ecx は呼び出し元が渡す"}
+  - {target: -, status: hypothesis, text: "0x576ab0..0x576f20 と 0x577a00..0x578c10 の全命令から `0x20` を機械抽出した。"}
+  - {target: -, status: hypothesis, text: "寸法としての 0x20 は 0 件で、出てくるのは次の 3 種だけ:"}
+  - {target: -, status: hypothesis, text: "577d4a 6a20 / 578a42 6a20 push 0x20 ; 文字 ' '（初期文字・空行の素）"}
+  - {target: -, status: hypothesis, text: "578b18 3c20 cmp al,0x20 ; 空白判定"}
+  - {target: -, status: hypothesis, text: "577a7c c7462023000000 mov [esi+0x20],0x23 ; '#'（0x20 はオフセット）"}
+  - {target: -, status: hypothesis, text: "よって「32 = 行送り」は本経路では成立しない（検出器は即値 0x20 を拾える形で空振りしている）。"}
+  - {target: -, status: hypothesis, text: "- **.fnt のファイルサイズと offset 0**は実データで確定（F5: 5 本すべて 14632 B = 0x3928、"}
+  - {target: -, status: hypothesis, text: "- **book 本文の描画側の縦位置**: `FUN_00576AB0` が `0x573F10` に渡す位置構造体は"}
+  - {target: -, status: hypothesis, text: "`F-0x60`(x) / `F-0x5C`(=0 を格納) / `F-0x58` の 3 要素だが、**`F-0x58` を書く命令が"}
+  - {target: -, status: hypothesis, text: "0x573F10 は 3 番目を頂点 z（= 縦）に使うので、縦位置はどこか別の経路で入るはずだが"}
+  - {target: -, status: hypothesis, text: "- ランの `+0x30`（`0x577710` が受ける値の格納先）と、その後 `0x573F10` の"}
+  - {target: -, status: hypothesis, text: "送り = `+0x24 + +0x2c + +0x30`、行高 = `f2i(グリフ[+0x28] - グリフ[+0x34] + FontData[0])`、"}
+  - {target: -, status: hypothesis, text: "- 残る確認は 2 点: (a) `FUN_00576AB0` の `F-0x58`（縦）の供給元と、1 回で 1 行だけ描く"}
+  - {target: -, status: hypothesis, text: "構造の呼び出し側（BookMenu 0x5928A4 周辺）での行カーソル 32 の消費箇所、"}
+値表: claims.tsv#45228-45381, targets.tsv
 
 # v887 AN — inline `<font face=N>` の寸法・送り（read-only RE）
 

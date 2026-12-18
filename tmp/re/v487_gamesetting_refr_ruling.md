@@ -39,6 +39,7 @@ claims:
   - {target: 0xa5b4a8, status: hypothesis, text: "- 妥当性チェック: ①`push 0xa5b4a8`⇔`FUN_00419A70` の `param_2`（key・v484 で `%s` に使われると一致）— ②`i…`/`f…` prefix⇔GameSettings int/float key naming [推定] — ③`slot=+0x1C` 12件⇔REFR 派生系統（v480 `+0x170` getter の同一 family）— ④`FUN_004D9D00` の `param_1[7]`（`+0x1C`）⇔reference 解決結果＝**vtable slot `+0x1C` と `param_1[7]`＝`+0x1C` field の同 offset 一致（slot と field の対応を注意）** — ⑤`\"iClassCharactergenClass\"`⇔chargen class（v462 `FUN_005222D0` 文脈）— **五方向矛盾なし**。"}
   - {target: 0x1C, status: hypothesis, text: "2. **E8＝0 は vtable 登録 fn の合図（v479 教訓の再利用）→ raw hit を slot index まで遡る**（12件が全 `+0x1C` で class family と slot が同時に確定）。"}
   - {target: 0x1C, status: hypothesis, text: "5. **slot index（`+0x1C`）と同 offset の field（`param_1[7]`＝`+0x1C`）は別物**（slot は vtable 位置・field は object 位置）—— **同一 hex での混同を避けるため「slot `+0x1C`」と「field `+0x1C`」を明記**。"}
+値表: claims.tsv#30260-30290, targets.tsv
 
 # v487 — `DAT_00B37D00`＝GameSetting entry 確定・`FUN_004D9D00`＝REFR slot `+0x1C` method の裁定（V-487-1..3 完遂・旧残点 V-406-3/V-406-4 継続第17弾）
 

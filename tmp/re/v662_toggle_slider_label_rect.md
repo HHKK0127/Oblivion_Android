@@ -83,6 +83,7 @@ claims:
   - {target: 0xFA6, status: hypothesis, text: "- **U-8**: `locus`(`0xFA6`) ゲートの意味（親の x をどの条件で加算するか）。`FUN_00588C50` の `fcom`/`jnp` ゲートの正確な意味を未 decode。"}
   - {target: 0xA2F928, status: hypothesis, text: "- データ/即値: `0xA2F928`=double 1.0, `0xB12E1C..0xB12E3C`（sFontFile_1..5）, `0xA6A5D0`=\"name\", `0xA6A3B0`=\"user2\", `0xA6A220`=\"x\", `0xA6A21C`=\"y\", `.rdata` `0xA62800..0xA64000`（chargen ラベル文字列表）。"}
   - {target: 0x158, status: hypothesis, text: "- ファイル: `tmp\\oblivion_fonts\\tahoma_bold_small.fnt`（14632 B、records @0x158, stride 56, ASCII−1）。"}
+値表: claims.tsv#36226-36300, targets.tsv
 
 # v662 裁定書 — chargen toggle/slider のラベル文字とラベル矩形（#217 A / R1）
 

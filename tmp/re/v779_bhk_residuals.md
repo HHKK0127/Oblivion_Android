@@ -18,6 +18,7 @@ claims:
   - {target: 0x401000, status: hypothesis, text: "- exe: `/mnt/d/re/Oblivion.exe` md5 `cdd2f0c5eff198d4f26b7b5b54ce4930`（7,898,624 B）。`/mnt/d` の 9p が不安定なため exe 走査は Windows `powershell.exe`（`[System.IO.File]::ReadAllBytes` / `findstr`）。`objdump_text.txt`＝`.text` 逆アセンブル、`addr_index.tsv`＝`0x401000..0xa27c38` のアドレス索引。"}
   - {target: 970a6238, status: hypothesis, text: "- nifxml: `niftools/nifxml` @`970a6238`（`/tmp/opencode/nifxml/nif.xml`、md5 `47a04c9699d6003961b1703c32907329`）。参照: `verexpr` 5、`condexpr` 35、`#BSSTREAMHEADER#` 38、`verset` 41、`#BETHESDA#` 43、`bhkPackedNiTriStripsShape` 3193-3205、`hkPackedNiTriStripsData` 3958-3971。"}
 created: 2026-12-09
+値表: claims.tsv#43034-43043, targets.tsv
 
 # v779 v771 残差 3 点の振り分け（対象外 / 要検体 / 実装要）
 

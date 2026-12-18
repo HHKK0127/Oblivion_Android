@@ -54,6 +54,7 @@ claims:
   - {target: 0x5DC630, status: hypothesis, text: "| V-559-2 | p3 / p5 の行内容の完全対応（`0x5DC630` / `0x5DA930` の行生成の全分岐） | 中 |"}
   - {target: 0x34, status: hypothesis, text: "| V-559-4 | `[item]+0x34` フラグ bit0/bit3 の意味（faction の hidden/特殊フラグ名） | 低 |"}
   - {target: 0x5DBB00, status: hypothesis, text: "`v559_1`〜`v559_7`（EXIT=0）: XML タブ/色/行抽出 → `0x5DBB00`（p1）／`0x5DC950`（p4）の実読 → テンプレート名の参照元特定（skill=0x5DC630 / faction=0x5DC950 / misc=0x5DA930）。"}
+値表: claims.tsv#32496-32541, targets.tsv
 
 # v559 — U3 裁定書: StatsMenu(0x3EB) の 5 タブ表示仕様（ai-todo #157）
 

@@ -108,6 +108,7 @@ claims:
   - {target: 0x1C, status: hypothesis, text: "- 表レイアウト（5 fn 共通・0x1C stride×200）: `{+0 f32, +4 f32, +8 u32 key, +0xC object, +0x10 char*, +0x14 u16 len(0xFFFF=未計算), +0x16 u16, +0x18 f32 timer}`"}
   - {target: 0x502500, status: hypothesis, text: "- `svm_495_miss_addrs.md` の 0x502500「160B」列は実測 size **0x147（327B）** と不一致（列意味が size なら訂正要。impl アドレス・callee 列は一致）。"}
   - {target: 0x404EC0, status: hypothesis, text: "- v310 残点3 の `0x404EC0 = push 0; call 0x4941A0` は省略表記 → 実体は va 組立て込み（矛盾なし・補強）。"}
+値表: claims.tsv#22848-22947, targets.tsv
 
 # v314 — v310 由来残点 5 件の裁定（次束D / ai-todo #78）
 

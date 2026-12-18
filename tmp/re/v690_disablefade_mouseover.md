@@ -89,6 +89,7 @@ claims:
   - {target: 0x40000000, status: hypothesis, text: "| `D:\\re\\v690_5.py` | `v690_5_out.txt` | 2.0f(`0x40000000`) push の 0x57xxxx-0x58xxxx 走査（0 件） |"}
   - {target: 0057EA20, status: hypothesis, text: "- 主要アドレス: reader `FUN_0057EA20`(`0x57EA20`)、disablefade 判定 `0x57EA88`/`0x57EA94`、alpha 正規化 `0x57EAF3`、visible 強制 `0x57EABC`/`0x57EACE`、alpha 書込 `0x57EB38`-`0x57EBA5`、子再帰 `0x57EC12`-`0x57EC9B`、hover 更新 `FUN_005821F0`(`0x5821F0`)、hit-test `FUN_00581390`(`0x581390`)、GetTraitF `0x588BD0`(`0x588BF6 fldz`)、SetFloat `0x58CEB0`、registry `FUN_0058A1C0`(`0x58AA0C`)。"}
   - {target: 0xfa9, status: hypothesis, text: "- データ: `disablefade`=`0xfa9`、`visible`=`0xfa1`、`alpha`=`0xfa7`、`id`=`0xfa8`、`mouseover`=`0xfdd`、`clicked`=`0xfe1`、`clickcountbefore/after`=`0xfe2`/`0xfe3`、`clicksound`=`0xfe5`、`target`=`0xfc9`、`locus`=`0xfc8`。定数 `0xA379B4`=2.0f / `0xA3DDD8`=255.0(f64) / `0xA68FE0`=9.99999e-05(f64) / `0xA68FD8`=9000.0f。"}
+値表: claims.tsv#38237-38317, targets.tsv
 
 # v690 裁定書 — `disablefade`(0xfa9) の既定・適用と `_mouseover_any` の供給（#234 ③ / #227）
 

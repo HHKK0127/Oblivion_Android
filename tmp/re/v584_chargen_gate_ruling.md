@@ -34,6 +34,7 @@ claims:
   - {target: 0x57D940, status: hypothesis, text: "| V-585-2 | `0x57D940`／`0x5A4980`／`0x585820`／`0x5A6040`（begin/end 内の HUD 表示サブヘルパ）の identity | 低 |"}
   - {target: 0x584880, status: hypothesis, text: "| V-585-3 | `0x584880`（`0x57D640` の第2 caller）の用途（`[+0xFA5]` trait の3値比較） | 低 |"}
   - {target: 0x1c, status: hypothesis, text: "`v584_1`（singleton refs 15件・ctor の `[+0x1c]` 書込み・`[+0x1c]` 書込みの head 分類）／`v584_2`（ctor tail・9関数の `[+0x1c]` 走査）／`v584_3`（非0 `[+0x1c]` 書込み 65件・ctor callers・`[0xa379b4]=2.0`）／`v584_4`（`.text` 全域線形 decode 225万命令・`[+0x1c]` 書込み 5460・`0x582160` 全 decode）／`v584_5`（`0x581CC0`＝'InterfaceManager: Menus Root' 生成・`0x583E60` が `[esi+1c]` を読む）／`v584_6`（`0x582160` call 763件・singleton 書込み 24件・`0x583F40` decode・`0x583E60`/`0x583F40` callers）／`v584_7`（`[reg+8]=3` 9件→`0x57D640`）／`v584_8`（**`0x57D640`＝メニュースタック push・`'### Menu Stack Size is too small...'`**・`[+9]` 書込み・`0x57D640` callers）／`v584_9`（`0x58376C` 文脈＝`push 3`・`0x583C30`/`0x583D50`/`0x583DF0`）／`v584_10`（**`0x57D699: [ecx+8]=3`**・メニュー領域 `[reg+8]` 書込み一覧＝**状態機械の全値**）／`v584_11`（状態書き手の identity・`0x5ADCF0`＝`loading_menu.xml`・`0x584880`・`0xB42D54` refs）／**`v584_12`（`0x5A6B00` の3呼び出し元＋`cmp [esi+8],1` ゲート・`0x57D480` の唯一 caller `0x57E510`）**。全 12 本 EXIT=0。"}
+値表: claims.tsv#33157-33182, targets.tsv
 
 # v584 — V-584-1 クローズ: chargen ゲートの positively な特定＝**InterfaceManager singleton のメニュースタック状態バイト `[+8]`**（HUD 生成は `[+8]==1` のみ）（ai-todo #166 フォロー）
 

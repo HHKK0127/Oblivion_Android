@@ -244,6 +244,7 @@ claims:
   - {target: 0xB33A98, status: hypothesis, text: "5. （低）`[0xB33A98]`（TES*）/[0xB33B00] の生成書込点（CRT 外）。"}
   - {target: 0xA3BA94, status: hypothesis, text: "6. （低）formType レジストリ TOFT 項 +8=0xA3BA94 異常値の意味。"}
   - {target: 0x504050, status: hypothesis, text: "- **最終 selftest（§8/§9 追記後・2026-11-03 再実行）**: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **ALL PASS (4/4)**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid 0x0015→impl 0x504560）。"}
+値表: claims.tsv#19011-19246, targets.tsv
 
 # v265_opcode_gt_names14.md — opcode/GT 殘点 第14束（7件）
 

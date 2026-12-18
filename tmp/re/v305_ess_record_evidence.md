@@ -176,6 +176,7 @@ claims:
   - {target: 0x7c, status: hypothesis, text: "3. **帯内ゲートの意味は「現ゲームバージョン」ではなくファイル version byte（this+0x7c）の比較**。"}
   - {target: 0x9832E6, status: hypothesis, text: "5. **0x9832E6/0xB02F9C バンドは FUN_45DA30 でなく FUN_45DE30 にある**（FUN_45DA30 は非関数帯）。"}
   - {target: 0x45CD9F, status: hypothesis, text: "また caller 帰属 1 点（0x45CD9F∈FUN_0045C9C0）は **v306 により FUN_0045CC60 へ訂正**済み（詳細は v304 追補3）。"}
+値表: claims.tsv#21540-21707, targets.tsv
 
 # v305 — REF change state RE 静的解析束（件A: CHANGE_* 棚卸し / 件B: .ess ヘッダ経路 TES4SAVEGAME）
 

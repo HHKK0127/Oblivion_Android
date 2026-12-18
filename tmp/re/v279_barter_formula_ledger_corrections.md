@@ -80,6 +80,7 @@ claims:
   - {target: 0x484370, status: hypothesis, text: "| ③ ceilf（0x484370） | **一致**（docs 訂正済・tmp/re 誤称は §2 注記。port ceil 実装済） |"}
   - {target: 0x5E1500, status: hypothesis, text: "| H3 | docs L10245「0x5E1500 = haggle」の検証注記（canHaggle ラッパ実測=0x5E10F0。0x5E1500 未検証） | docs（任意・低） | §1-2 派生 |"}
   - {target: 0x224, status: hypothesis, text: "| P4 | 命名・コメント系: `kBarterDispositionMod`→fBarterDispBase 旨・merchant.h L86 Barter→Mercantile・vt+0x224 非対称注記・ε 注記・tradeGold ceil/0円 裁定 | barter.h L28・merchant.h L85-96・barter.cpp L23-29 | 低 |"}
+値表: claims.tsv#20503-20574, targets.tsv
 
 # V279: barter 数式台帳訂正ドラフト＋独立追試（serial 272・中）
 

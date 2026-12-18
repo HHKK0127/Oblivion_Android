@@ -31,6 +31,7 @@ claims:
   - {target: 0x596980, status: hypothesis, text: "2. 【低】chargen 帯の未注記 fn（head 0x596980 実体の長い側・0x596A50-0x596BC0）の identity と `FUN_00579C10` callback（`0x5974E0`）の意味。"}
   - {target: 004FDE30, status: hypothesis, text: "3. 【低】`FUN_004FDE30`（opcode 第2 fn）と opcode flags `0x20000`/container `0xB0A900`（v409 から継続）。"}
   - {target: 00668B30, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00668B30` machine（setter→threshold→update→再保留）⇔decompiled5引数 — ②供給 funnel（唯一供給元 dead）⇔保留適用 callers=2 — ③`FUN_006684B0`＝file write 系（virtual+0x2C write・`[+0x658..+0x6C7]` ダンプ）⇔setter 呼び出し不在 — **三方向矛盾なし**。"}
+値表: claims.tsv#28153-28175, targets.tsv
 
 # v410 — V-409-1【高】: Player skill 値の書手経路の完全確定と「+10 初期適用」裁定（派生残点第2弾）
 

@@ -7,6 +7,14 @@ targets: none
 evidence: 本文参照
 created: 2026-10-26
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| 1 | `opencode-re-v116-v142-batch-20261031` | 2026-10-31T10:05:00Z | high | re | V116–V142 並行解析バッチ27件（Steam DRM/.bind 解読 v126、Cat-3 10,261件 v127、21,597関数4層ハッシュ重複照合 v133、GT不整合5件訂正 V121/V153系、E8 66件判定 v140、b/v090系残点束 v128–v142） |"}
+  - {target: -, status: hypothesis, text: "| 2 | `opencode-re-v143-v167-batch-20261031` | 2026-10-31T10:05:00Z | high | re | V143–V167 反映・台帳統合・バグ訂正バッチ25件（GT/docs 適用ログ v168_v143 / v167_v144、6層統合 CSV 31,905行 v155、read_ptr() バグ再計算 v165、EH funclet CSV 10,742行 v166、粒度裁定 CSV 10,870行 v170、GT A–D 確定 v171、残点束 v157–v179） |"}
+  - {target: -, status: hypothesis, text: "| 3 | `opencode-re-v169-v190-bundles-20261031` | 2026-10-31T10:05:00Z | high | re | V169–V190 残点束バッチ22件（束A ESM v181 / 束B アセット v182 / 束C レンダラ v183 / 束D v184 / 束E v185 / 束F Havok v186 / 束G v187 / 束H 魔法 v188、残点/命名束 v189–v203。V191/V192 未着手と明記） |"}
+  - {target: -, status: hypothesis, text: "| 4 | `opencode-re-v167-letter-audit-20261031` | 2026-10-31T10:05:00Z | medium | re | letter-row 55件棚卸し v180（(a)解決21 / (b)人間待ち9 / (c)未着手25 → 8束化して V169–V176 として起票、ロードマップ接続・KPI影響・人間判断6件） |"}
+  - {target: -, status: hypothesis, text: "| 5 | `opencode-re-docs-entrust-9value-20261031` | 2026-10-31T10:05:00Z | high | re | 正本改訂連託（§70.14 12→9値訂正の RE セッション連託・14:56:37 配信/受領/対象行特定/編集着手、rel3 §1-C 必須2件 A-1/A-2 は 10-30 適用済み、擬似5件は V201 起票済、真 dangling 3件・実質リンク切れ率 4.09%） |"}
+  - {target: -, status: hypothesis, text: "| 6 | `opencode-re-backfill-status-20261031` | 2026-10-31T10:05:00Z | medium | status | バックフィル完了時の現況サマリ（残課題: V168 Ghidra 台帳反映バッチ H1–H7 待ち、V191/V192 未着手、V193 AddTopic [PORT] 起票のみ、V201/V203 未着手、Supermemory 反映は V204 別タスク・sync 禁止、GT/docs 待ちドラフト一覧） |"}
+値表: claims.tsv#14175-14180, targets.tsv
 
 # V207: 台帳 session-memory.json への RE 側成果バックフィル（2026-10-26〜10-30 分）
 

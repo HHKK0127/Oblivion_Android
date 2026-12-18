@@ -23,6 +23,7 @@ claims:
   - {target: 0x407CAE, status: hypothesis, text: "3. 【低】（v446-2 の残り）`je 0x407CAE` の直前1byte decode（`test eax,eax` の確認）＋ straddle/undecodable 10件の個別確認。"}
   - {target: 0x407CAE, status: hypothesis, text: "- 妥当性チェック: ①ret-family 1103＋jmp-rel 1897＝3000⇔non-ret 3171−その他60 ✓ — ②`je 0x407CAE`⇔`0x407CAE: mov ecx,[0xB3340C]`（write 経路への入口）✓ — ③`0x407E44` が `407E42` の5byte中間⇔mid-instruction（v446_1 straddle 検出と同種）✓ — ④`DAT_00b33ea0` の `fild`⇔`(float)` cast⇔counter 解釈 ✓ — ⑤`0xB3340C = DAT_00b33ea0`（docs L5869）⇔前回保存値（v445）✓ — **五方向矛盾なし**。"}
   - {target: 0x174, status: hypothesis, text: "4. **mid-instruction 偽陽性は straddle 検出と共存する** — v446_1 の straddle 分類と v446_2a の `7x` 偽陽性が同種の事象（`mov eax,[edx+0x174]` 中間）。**byte-pattern 由来の branch は必ず forward decode の整合性で裏取る**。"}
+値表: claims.tsv#29242-29256, targets.tsv
 
 # v446 — FF 分離の実装成功・predicate・global counter の裁定（V-446-1..3 完遂・派生残点第38弾）
 

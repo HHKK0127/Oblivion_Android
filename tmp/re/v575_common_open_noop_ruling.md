@@ -22,6 +22,7 @@ claims:
   - {target: 0x58A0A0, status: hypothesis, text: "| **V-575-1** | **open 実呼び出し元の特定（入口＝entity 実行系）**: `0x58A0A0` 系 XML エンティティ（`&class;`＝4002）の**実行コード**＝「メッセージ4002 を送り `0x591C50`（or vtable slot）を叩く場所」。`push 0xfa2` が見つからない以上、a1 は**変数/配列経由**（entity 値テーブル `0x58A0A0` 登録先からの読み）と推定 → 登録済み entity 値の**読み手**を走査。 | **中**（V-574-1 を再定義して継承） |"}
   - {target: 0x587B20, status: hypothesis, text: "| V-575-3 | `0x587B20(1, id)` の役割（生成前処理） | 低 |"}
   - {target: 0x3EC, status: hypothesis, text: "`v575_1`（`push 0x3EC` 25件の前方40命令＝open 呼び出し0件）／`v575_2`（`call [reg+0x14]` 281件の head 分布＝UI 0件・`TileMenu::open 0x591C50` 全 decode）／`v575_3`（`push 0xFA2` 全走査＝1件のみ＝XML entity 登録）／`v575_4`（`mov reg,0xFA2` 0件・`E8 0x591C50` 0件・entity 文字列＝`'class'`）／`v575_5`（**HUDMainMenu/TileMenu vtable 16 slot 比較**・`ff 15` 7035/`ff 14` 19件＝open なし）／`v575_6`（**`0x60CF60`＝`ret 8` no-op 確定**・E8 6関数）。全 6 本 EXIT=0。"}
+値表: claims.tsv#33021-33034, targets.tsv
 
 # v575 — V-574-1 の絞込み②（[部分確定]）: **HUD/RaceSex の open slot＝共通 no-op** と `TileMenu::open` 実体の確定（v574 訂正を含む）（ai-todo #166 フォロー）
 

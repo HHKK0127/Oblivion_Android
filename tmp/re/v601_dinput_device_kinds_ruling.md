@@ -32,6 +32,7 @@ claims:
   - {target: 0x1D, status: hypothesis, text: "- **V-599-2【低】**（継続）: 擬似アクション `0x1D`/`0x1E`/`0x1F` とマウス左/右/中の厳密対応（デバイス状態ブロック内オフセット依存＝動的領域）。**移植は「いずれかのマウスボタン＝スキップ」で等価**のため影響なし。"}
   - {target: 0xA78E5C, status: hypothesis, text: "- **V-601-1【低】**: キーボード/マウスの `SetDataFormat` データフォーマット配列（`0xA78E5C`/`0xA78A4C` の `DIDATAFORMAT`）の厳密なキー対応表は未列挙（`dwDataSize`＝`0x100`/`0x14`）。"}
   - {target: 0x404150, status: hypothesis, text: "- 主要生バイト: `0x404150`（`DirectInput8Create`／`EnumDevices(cb=0x403DD0)`／`CreateDevice(GUID_SysKeyboard)`／`CreateDevice(GUID_SysMouse)`）／`0x403DD0`（`[edx+0x24]`＝`dwDevType` を `0x14`/`0x15` 比較）／GUID 実測（`0xA78F54`/`0xA78EA4`/`0xA78EB4`）。"}
+値表: claims.tsv#33763-33786, targets.tsv
 
 # v601 — V-600-1 クローズ: DirectInput デバイス種別（GUID と EnumDevices コールバックの devtype）の同定（ai-todo #96/#164 フォロー）
 

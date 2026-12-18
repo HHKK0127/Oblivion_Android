@@ -25,6 +25,7 @@ claims:
   - {target: 00452c20, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00452c20(iVar7, 0x1000000)`⇔v495 push census `pushes=['eax','0x1000000','edi']`（mask=param_2 と一致）— ②`FUN_00496df0(param_2, &DStack_8)`⇔owner/count の2値取得（`DStack_8`=owner thread、`iStack_4`=count）— ③`DStack_8==DVar3`⇔同 thread 判定（v493 `FUN_0045A500` の GetCurrentThreadId 比較と同型）— ④`FUN_00401020`/`FUN_00401040`⇔enter/leave critical（対）— ⑤bit6 read⇔mask 群（1/6/7/8/10/13/15/16）— **五方向矛盾なし**。"}
   - {target: 0x1000000, status: hypothesis, text: "1. **mask の semantic は「その mask を渡す fn の本文」で決まる** — `0x1000000` が `FUN_00452C20`（`|=`）へ渡ることで「bit24＝lazy node flag の1つ」と確定（**caller push census（v495）と callee body（v498）の双向突合**）。"}
   - {target: 0x18, status: hypothesis, text: "3. **write grep の8/8 否定側は「間接 store 経由」への転換点** — 次は `mov [reg+0x18], …` の machine 側探索へ（docs grep の限界を明記）。"}
+値表: claims.tsv#30597-30613, targets.tsv
 
 # v498 — bit24 mask＝`FUN_00452C20` への固定 mask・lock acquire 本文・bit18 writer 否定側の裁定（V-498-1..3 完遂・旧残点 V-406-3 継続第28弾）
 

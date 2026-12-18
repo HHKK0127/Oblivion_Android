@@ -7,6 +7,10 @@ targets: 0x828, 0x858, 0xB12E1C
 evidence: 本文参照
 created: 2026-12-13
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 原作 `0xB12E1C` のポインタ列 `[Kingthings_Regular, Kingthings_Shadowed, Tahoma, Daedric, Handwritten]`（1-based、`docs/agent/longrun_state.md:354-356`）との対応:"}
+  - {target: -, status: hypothesis, text: "- cp=32 の record は `296 + 32*56 = 2088`（0x828）、`f[12]` は +48 = 0x858。python で `f[12]=11.0`。"}
+値表: claims.tsv#44711-44712, targets.tsv
 
 # v882 レーンAI: port のフォント資産・fontSize 経路（read-only）
 

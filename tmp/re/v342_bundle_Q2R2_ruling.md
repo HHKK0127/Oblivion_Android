@@ -30,6 +30,7 @@ claims:
   - {target: 0x51EAF0, status: hypothesis, text: "1. [未確定] ① tail-jmp thunk 3（0x51EAF0/0x51E750/0x526CC0）のジャンプ先 reader の成功/失敗帰属（帯内・機械で到達可）。"}
   - {target: 0xA320A4, status: hypothesis, text: "2. [未確定] ④ 0xA320A4 の正式名（TESIcon vftable 仮説の RTTI 裏取り。COL/RTTI は #91 旧帯＝深可だが、0xA320A4± の COL 走査は今回未実施）。"}
   - {target: 0x54, status: hypothesis, text: "5. [部分確定] ② の slot 実体（this+0x54 の vftable+0x40 / this の +0xD4）の先候補クラス列挙（vtable 所属候補 census で静的縮小可）。"}
+値表: claims.tsv#25178-25199, targets.tsv
 
 # v342 — 次束Q2/R2（#115）: v330 §7/v331 残余の静的 6 件の裁定
 

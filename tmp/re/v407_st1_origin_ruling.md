@@ -35,6 +35,7 @@ claims:
   - {target: 0x6CA994, status: hypothesis, text: "2. 【低】`0x6CA994` の `End(+0x50) += param_2` 更新（Begin 未設定時の遅延初期化帯）の正確な意味（v403 の Offset 初期化系と同族か）。"}
   - {target: 0x10, status: hypothesis, text: "- **決定打の作り**: (i) 対象 machine の UNFILTERED 線形 decode（fld/fucompp のスタック深さを手計算で追跡）→ (ii) decompiled case5 との1:1 突合（`param_2`↔st1）→ (iii) **prologue まで遡って最初の `fld [esp+0x10]` を特定**し「switch 全経路で st0=param_2 維持」を pop 操作の順序で証明。"}
   - {target: 0x54, status: hypothesis, text: "- 妥当性チェック: ①C の `Offset = [+0x54] − param_2` ⇔ `fsub st(1)`（st1=param_2）— ②`[-FLT_MAX] 比較` ⇔ `fucompp` パターン — ③`[+0x54] クリア` ⇔ `fld -FLT/fchs/fstp` — ④遅延初期化 `Offset=-time`（v403）⇔ `0x6CA979` — **四方向矛盾なし**。"}
+値表: claims.tsv#28086-28112, targets.tsv
 
 # v407 — `0x6CAA4A` の `Offset=[+0x54]−st1` の st1 出所の裁定（#153 ⑥-11・V-388-2）
 

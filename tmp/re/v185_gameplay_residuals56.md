@@ -177,6 +177,7 @@ claims:
   - {target: 0x422DC0, status: hypothesis, text: "| F5 | 0x422DC0・0x41E210 | 解明 [確定]: ExtraDataList::GetByType / ExtraHaggleAmount(0x5C) float 取得 |"}
   - {target: 0x57ACC0, status: hypothesis, text: "| F5 | 0x57ACC0 | 解明 [確定]: HUD メッセージ表示ラッパ（menu 0x3F2 → 0x5A9980 投稿） |"}
   - {target: 0xFDF, status: hypothesis, text: "| F5 | handler id 0xFDF 系 | 解明 [確定]: shiftclicked/returnvalue/repeathorizontal/repeatvertical/red（+ pagenum/pagecount/mouseover） |"}
+値表: claims.tsv#11862-12030, targets.tsv
 
 # v185: 束E §56 ゲームプレイ残件束 — F3/F4/F5 全 19 項目の解析
 

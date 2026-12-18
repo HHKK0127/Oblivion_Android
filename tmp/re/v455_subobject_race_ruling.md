@@ -33,6 +33,7 @@ claims:
   - {target: 004E4E90, status: hypothesis, text: "- 妥当性チェック: ①`FUN_004E4E90` の `[ecx+0x24]`⇔`TESActorBaseData`（v448/450）— ②`FUN_0046E4F0` の `TESRace/ TForm`⇔`0x523F40` の `+0xE4` reset ＝ Race-related — ③`FUN_004E8190` の `[esi+0x28]+0xAC`⇔別 subobject（`0x523F40` 帯と別系統）— **三方向矛盾なし**。"}
   - {target: 0x24, status: hypothesis, text: "1. **close-band call（同一 fn 内の近接 call）は「signature＋直近 field アクセス」で用途が絞れる** — `[ecx+0x24]` が既知 field（TESActorBaseData）ならその fn の扱い対象が即決。"}
   - {target: 0x24, status: hypothesis, text: "3. **field map（off→fn→意味）は ruling ごとに累積表で持続させる** — 3裁定累積で `+0x24/+0xC4/+0xE4` が確定し、残りが `3件` に収束（**進捗の可視化が次 probe の設計を楽に**）。"}
+値表: claims.tsv#29473-29497, targets.tsv
 
 # v455 — `FUN_004E82E0` purpose 深化・subobject `+0xE4`=Race の裁定（V-455-1..3 完遂・旧残点群移行第9弾）
 

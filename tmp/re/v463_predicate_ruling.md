@@ -25,6 +25,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "2. 【低】**旧残点 V-406-4／V-406-5**: `DATA+0x2C`（form+0x64）と `DATA+0x31`（form+0x69）の意味（UESP 48/52byte 差分・裏取り待ち）／`PTR_DAT_00B10D90` の所有 fn と spec 名前テーブルの書手。"}
   - {target: 0x4C, status: hypothesis, text: "- **決定打の作り**: (i) **override fn の decompiled を読むだけ**で「cache 未解決→palette lookup→失敗で0／格納して1」の lazy-resolve 構造が露出（**`virtual+0x4C`＝palette lookup は v405/v456 と同型**）→ (ii) **恒真 impl（27/28）と override（1/28）の対比＋v405 の \"failed to resolve dependencies\" ログ**で slot35 の意味を確定 → (iii) **`param_4==0` 分岐の `FUN_00446AF0`（解決 fn）**で「class/form ptr（0＝未解決）」と即決 → (iv) `FUN_005222D0` は **string push 0件の否定側**で docs 名前なしを確定。"}
   - {target: 0x4C, status: hypothesis, text: "- 妥当性チェック: ①`virtual+0x4C(name)`⇔v405 slot19＝palette lookup（`NiTMapBase::Lookup`）— ②`self+0x10` cache⇔`self+0x14` name の対（resolve 結果と key）— ③27/28 恒真⇔LookAt のみ name 依存（look-at ターゲット名）— ④`FUN_00446AF0`＝解決 fn⇔`param_4==0` の fallback— ⑤caller 8件⇔v406 listing 完全一致 — **五方向矛盾なし**。"}
+値表: claims.tsv#29691-29707, targets.tsv
 
 # v463 — predicate slot35 正式意味・`param_4` 語の裁定（V-463-1..3 完遂・旧残点群消化第7弾）
 

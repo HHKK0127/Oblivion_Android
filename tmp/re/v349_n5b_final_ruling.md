@@ -16,6 +16,7 @@ claims:
   - {target: 0xC, status: hypothesis, text: "- コントローラ attach フラグ: data+0xC bit0=flag・bit1-2=kind（property flag [ctx+0x3C]&1,>>1&3 から packed・0x6D3B40 で双方向変換）"}
   - {target: 0xB3DCF0, status: hypothesis, text: "- 型名文字列は**静的に無い**（実行時 std::string）。名前言語表が必要な場合、#63 系ダンプに `.data 0xB3DCF0/…` の char* を追加すること（本レーンの #82 note 参照）"}
 created: 2026-11-10
+値表: claims.tsv#25427-25434, targets.tsv
 
 # v349 — #121 N5b 裏取り 最終（クローズ）: NiKeyframeData::Load 読み順確定＋ファミリ vtbl map 完（5 件全部静的極限到達）
 

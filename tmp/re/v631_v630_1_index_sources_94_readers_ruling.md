@@ -44,6 +44,7 @@ claims:
   - {target: 0xE8, status: hypothesis, text: "- **V-629-1【低】**: `player[0xE8] == -1` の実行時裏取り。"}
   - {target: 0xE8, status: hypothesis, text: "- probe **u96_1**（6 store の index 源／5 関数の counter read-inc 順／`[reg+0xE8]` writer／`or,0xffffffff`／`+0x94` load 全掃引）。"}
   - {target: 0x5C9570, status: hypothesis, text: "- 生バイト `0x5C9570..0x5C9595`（予測検証）。"}
+値表: claims.tsv#34961-34996, targets.tsv
 
 # v631 — V-630-1 確定版: 6 store の index 源・counter read/inc 順・`+0x94` 読み手・pane 別クラス内訳
 

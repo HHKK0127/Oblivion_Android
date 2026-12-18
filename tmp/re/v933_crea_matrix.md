@@ -59,6 +59,7 @@ claims:
   - {target: 0x18, status: hypothesis, text: "- CREA の `MODL` 文字列を受け取るモデルオブジェクト vcall `+0x18`（`FUN_0046db00` 内 `decompiled.c:87294-87297`）から実際の NIF/骨格ロードまでの経路は本レーンでは追っていない（既存 v927 の Idle.KF パス規約までを確認）。 [部分確定]"}
   - {target: 0x51dd00, status: hypothesis, text: "- CNTO（CREA 在庫 678 レコード / 1826 エントリ）を `decodeCreature` / `CreatureData` に追加するチケットを起票（exe ローダ `0x51dd00` は `0x4f544e43` 分岐で `FUN_00469500`/`FUN_00469750` を呼んでおり、現行は捨てている）。"}
   - {target: 0x46db00, status: hypothesis, text: "- 必要なら exe の `MODL` 消費経路（`0x46db00` vcall +0x18 以降）と `CSDC`/`CSCR` サウンド連鎖を追加の RE チケットで追う。"}
+値表: claims.tsv#47856-47906, targets.tsv
 
 # v933 — CREA サブレコード網羅・骨格/アニメ/攻撃の供給元（Lane W）
 

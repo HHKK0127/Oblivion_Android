@@ -106,6 +106,7 @@ claims:
   - {target: 0x4FAEA8, status: hypothesis, text: "- §3: `8D 74 24 48` @0x4FAEA8（out 配列 base=&entry+0x20）、`8D 6C 24 10 / 55` @0x50241D（&esp0−0x310 push）、"}
   - {target: 0x502435, status: hypothesis, text: "`C7 44 24 34 00 00 00 00` @0x502435（ゼロクリア）、`83 7C 24 10 00` @0x5024A4（同一スロット cmp）、"}
   - {target: 0x50254D, status: hypothesis, text: "`8D 5C 24 14` @0x50254D / `C7 44 24 38` @0x502565 / `83 7C 24 14 00` @0x5025D4（load 側 triple）。"}
+値表: claims.tsv#17610-17707, targets.tsv
 
 # v253_port_saveslot_residuals5.md — 移植セーブ経路残点第5束（R-1..R-3 裁定＋v248 訂正ドラフト2件）
 

@@ -78,6 +78,7 @@ claims:
   - {target: 00548420, status: hypothesis, text: "6. 倍率関数の call site: `FUN_00548420` 逆アス **2**（0x594A23 / 0x69B374）= decompile **2**（L302885 / L465936）、`FUN_005486A0` **2/2**、`FUN_005487F0` **2/2** → **6/6 一致**。"}
   - {target: 0x465AF3, status: hypothesis, text: "8. bit11 set/clear の decompile 行 = 逆アス 命令: set **1/1**（L80019 ↔ 0x465AF3）、clear **2/2**（L80497↔0x465B9E、L80540↔0x46694F）。"}
   - {target: 0xE, status: hypothesis, text: "移植では 4 案件をそれぞれ独立モジュールに切り、（1）毒 flags 0xE の **bit3 を実装しなくてよい**ことを明示するのが要点である（write-only なので、byte 単位の「非0=毒」述語と bit1/bit2 の生成ガードだけを実装すれば元 exe と観測上等価。bit3 は `|= 0xE` の一括セットとして保持するだけで挙動差は生じない）。（2）命中視覚エフェクトは `MagicModelHitEffect` / `MagicShaderHitEffect` の 2 クラスとして立て、ActiveEffect の bit1/bit2 に「生成済み」を atomic に立てる冪等ガードをかませば double-spawn 回避の要点を再現できる。（3）apparatus 品質は「`TESQualityForm+4` の float を round→byte 化し、4 スロットぶんを float で保持 → `qualityMultiplier(slotIdx, poisonFlag, slotMask)` という純関数（= FUN_00548420 相当、内部で `(1 + K*quality)` 型の乗算）に通し、結果を round & clamp≥1 して効果アイテムへ書き込む」というパイプラインに丸ごと写すのが安全。倍率定数群は .bss 由来の実行時セット float なので、ハードコードせず設定/GMST 読み込み側に置く。（4）SEFF Finish の gate は `bit11==0 || bit1==1` の 1 式に集約し、bit11 を「ロード中 inhibit」（LoadGame 入口で set・完了で clear）、bit1 を「赦免」（メインスレッドフラグが立っているときだけ set）として実装すれば元の挙動に一致する。絶対アドレス `0x00B33B00` は依存を排し、シングルトン参照に置き換える。実装は本タスクの範囲外（分析専任）。"}
+値表: claims.tsv#13861-13930, targets.tsv
 
 # v202_magic_residuals3.md — magic 細部束 V189（毒0xE bit3 読手 / 0x69E410・0x6A0800 クラス名 / apparatus 倍率掛込み / SEFF bit11・bit1 書き手）
 

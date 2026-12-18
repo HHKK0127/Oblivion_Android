@@ -28,6 +28,7 @@ claims:
   - {target: 00519C50, status: hypothesis, text: "4. 【低】`FUN_00519C50`（param_2==0 分岐の初動・0x52268E）の identity（V-411-2 引き継ぎ）。"}
   - {target: 005222D0, status: hypothesis, text: "- **決定打の作り**: (i) `FUN_005222D0` 全 call site の **4命令文脈 dump**（this=ecx の source 追跡＝`lea ecx,[edi+0x24]` を即座に発見）→ (ii) decompiled body 実読で clamp/flag/戻り値を復元 → (iii) `FUN_005479D0` の one-liner 実読（合計）＋SET 経路（`[this+8]/[this+0xA]`＋`virtual+0x50`）→ (iv) arity は machine push 数で確定（Ghidra void 表示の陷阱回避）。"}
   - {target: 0x24, status: hypothesis, text: "- 妥当性チェック: ①`lea ecx,[edi+0x24]` ⇔ decompiled `FUN_00467290/004672B0` の this ⇔ `[this+8]/[this+0xA]` — ②4属性合計 ⇔ `FUN_005479D0` ボディ ⇔ push4 — ③`iVar10=v-1` ⇔ L216778-79 ⇔ `v>=1` — **三方向矛盾なし**。"}
+値表: claims.tsv#28206-28225, targets.tsv
 
 # v412 — V-411-1【中】`iVar10` の出所と V-411-2【中】後続計算段の裁定（派生残点第4弾）
 

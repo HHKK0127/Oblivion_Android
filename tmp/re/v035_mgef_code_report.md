@@ -7,6 +7,79 @@ targets: 0x413A90, 0x413B72, 0x417551, 0x0015, 0x00413ABE, 0x00413AEF, 0x00413B7
 evidence: 確定
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "> VA→file: ImageBase=0x400000, .text RVA=0x1000 raw=0x400 → `VA = 0x400C00 + file_off` (pefile 未使用)"}
+  - {target: -, status: hypothesis, text: "| ST1 | EXE bytes@0x504050 | `518b4c24188b5424` | `518b4c24188b5424` | PASS |"}
+  - {target: -, status: hypothesis, text: "| ST2 | EXE bytes@0x4FB580 | `578b7908` | `578b7908` | PASS |"}
+  - {target: -, status: hypothesis, text: "| ST3 | EXE string@0xA7035C | `.\\AI\\CombatController.cpp` | `.\\AI\\CombatController.cpp` | PASS |"}
+  - {target: -, status: hypothesis, text: "| ST4 | EXE opcode table opid 0x0015 | `entry=0x00B0B290 impl=0x00504560` | `impl=0x504560` | PASS |"}
+  - {target: -, status: hypothesis, text: "- ST4: オペコードテーブル (基底 `0xB0AF48`, stride `0x28`, 532件) で opid `0x0015` のエントリは `0xB0B290`、impl = `0x504560`。"}
+  - {target: -, status: hypothesis, text: "| 圧縮レコード (flag 0x40000) | 41,789 件 (zlib `78 9C`、u32 伸長後サイズ前置) — 既知値 41,789 と一致 |"}
+  - {target: -, status: hypothesis, text: "| XXXX 例外 | 1 件 — WRLD レコード@`0x23880D9` 内の `XXXX`(size=4, real=70,200) → 次タグ `OFST` (XXX サブレコード位置 `0x2388155`)。既知記載 `WRLD@0x2388169` とは同一 WRLD 例外 (ランドマーク差異) |"}
+  - {target: -, status: hypothesis, text: "- flags 値の分布: `0xFFFFFFFF` × 104, `0x00000040` × 35, `0x3D/0x3E/0x3F/0x42/0x43/0x44` 各1 (バニラ ESM の実バイト値をそのまま記載)。"}
+  - {target: -, status: hypothesis, text: "登録形式 (0x20 バイト間隔 + int3 パディングの個別スロット):"}
+  - {target: -, status: hypothesis, text: "push <ctor> ; 例 0x9FEAB0: push 0x691CA0"}
+  - {target: -, status: hypothesis, text: "push <fourcc> ; 例 0x9FEAB5: push \"CALM\" (0x4D4C4143)"}
+  - {target: -, status: hypothesis, text: "call 0x68DA10 ; EffectSettingCollection::registerEffect(code, ctor)"}
+  - {target: -, status: hypothesis, text: "mov byte ptr [0xB3C0xx], al ; 成功フラグ"}
+  - {target: -, status: hypothesis, text: "※ 既知情報の訂正: V24 の表では ctor 列が全て `0x00000000` だったが、これは読み取り方向の誤り。**ctor の push は fourcc の push の 5 バイト前にある** (fourcc push +5 は `call` の `0xE8`)。V35 で 23組すべてを実測取得。"}
+  - {target: -, status: hypothesis, text: "| 1 | CALM | `0x009FEAB5` | `0x009FEAB0` | `0x00691CA0` | CalmEffect | `0x00A753A4` | `0x00691CF2` | |"}
+  - {target: -, status: hypothesis, text: "| 2 | CHML | `0x009FEAD5` | `0x009FEAD0` | `0x00692040` | ChameleonEffect | `0x00A753F4` | `0x00692092` | |"}
+  - {target: -, status: hypothesis, text: "| 3 | COCR | `0x009FEAF5` | `0x009FEAF0` | `0x00692300` | CommandCreatureEffect | `0x00A75444` | `0x00692352` | |"}
+  - {target: -, status: hypothesis, text: "| 4 | COHU | `0x009FEB15` | `0x009FEB10` | `0x006928D0` | CommandHumanoidEffect | `0x00A754D4` | `0x00692922` | |"}
+  - {target: -, status: hypothesis, text: "| 5 | DARK | `0x009FEB35` | `0x009FEB30` | `0x00692C90` | DarknessEffect | `0x00A75564` | `0x00692CE2` | |"}
+  - {target: -, status: hypothesis, text: "| 6 | DEMO | `0x009FEB55` | `0x009FEB50` | `0x00692E40` | DemoralizeEffect | `0x00A755B4` | `0x00692E94` | |"}
+  - {target: -, status: hypothesis, text: "| 7 | DTCT | `0x009FEB75` | `0x009FEB70` | `0x00693450` | DetectLifeEffect | `0x00A755FC` | `0x006934A2` | |"}
+  - {target: -, status: hypothesis, text: "| 8 | DIAR | `0x009FEB95` | `0x009FEB90` | `0x00693550` | DisintegrateArmorEffect | `0x00A7564C` | `0x006935A4` | |"}
+  - {target: -, status: hypothesis, text: "| 9 | DIWE | `0x009FEBB5` | `0x009FEBB0` | `0x00693880` | DisintegrateWeaponEffect | `0x00A756C4` | `0x006938D2` | |"}
+  - {target: -, status: hypothesis, text: "| 10 | DSPL | `0x009FEBD5` | `0x009FEBD0` | `0x00693A30` | DispelEffect | `0x00A7573C` | `0x00693A82` | |"}
+  - {target: -, status: hypothesis, text: "| 11 | FRNZ | `0x009FEBF5` | `0x009FEBF0` | `0x00693DD0` | FrenzyEffect | `0x00A75784` | `0x00693E24` | |"}
+  - {target: -, status: hypothesis, text: "| 12 | INVI | `0x009FEC15` | `0x009FEC10` | `0x00693FE0` | InvisibilityEffect | `0x00A757D4` | `0x00694032` | |"}
+  - {target: -, status: hypothesis, text: "| 13 | LGHT | `0x009FEC35` | `0x009FEC30` | `0x00694A30` | LightEffect | `0x00A75824` | `0x0069445F` | SEH付きファクトリラッパ、本 ctor=0x00694420 |"}
+  - {target: -, status: hypothesis, text: "| 14 | LOCK | `0x009FEC55` | `0x009FEC50` | `0x00694BD0` | LockEffect | `0x00A758F4` | `0x00694C22` | |"}
+  - {target: -, status: hypothesis, text: "| 15 | NEYE | `0x009FECE5` | `0x009FECE0` | `0x006A2E30` | NightEyeEffect | `0x00A768A4` | `0x006A2E82` | |"}
+  - {target: -, status: hypothesis, text: "| 16 | OPEN | `0x009FED05` | `0x009FED00` | `0x006A3550` | OpenEffect | `0x00A76984` | `0x006A35A2` | |"}
+  - {target: -, status: hypothesis, text: "| 17 | PARA | `0x009FED25` | `0x009FED20` | `0x006A37B0` | ParalysisEffect | `0x00A769CC` | `0x006A3802` | |"}
+  - {target: -, status: hypothesis, text: "| 18 | REAN | `0x009FED45` | `0x009FED40` | `0x006A4030` | ReanimateEffect | `0x00A76A1C` | `0x006A39C7` | SEH付きファクトリラッパ、本 ctor=0x006A3980 |"}
+  - {target: -, status: hypothesis, text: "| 19 | STRP | `0x009FED65` | `0x009FED60` | `0x006A4D10` | SoulTrapEffect | `0x00A76B44` | `0x006A4D62` | |"}
+  - {target: -, status: hypothesis, text: "| 20 | SUDG | `0x009FED85` | `0x009FED80` | `0x006A6890` | SunDamageEffect | `0x00A76C54` | `0x006A68E9` | |"}
+  - {target: -, status: hypothesis, text: "| 21 | TELE | `0x009FEDA5` | `0x009FEDA0` | `0x006A79B0` | TelekinesisEffect | `0x00A76C9C` | `0x006A73F2` | SEH付きファクトリラッパ、本 ctor=0x006A73B0 |"}
+  - {target: -, status: hypothesis, text: "| 22 | TURN | `0x009FEDC5` | `0x009FEDC0` | `0x006A7F30` | TurnUndeadEffect | `0x00A76CEC` | `0x006A7F84` | |"}
+  - {target: -, status: hypothesis, text: "| 23 | VAMP | `0x009FEDE5` | `0x009FEDE0` | `0x006A8AD0` | VampirismEffect | `0x00A76D84` | `0x006A8B22` | |"}
+  - {target: -, status: hypothesis, text: "- LGHT / REAN / TELE の登録値は SEH 付きの new-wrapper (operator new 0x401F00 → 本 ctor 呼び出し)。vtable は本 ctor 内で設定され、クラス名はそちらから同定 (LightEffect / ReanimateEffect / TelekinesisEffect)。"}
+  - {target: -, status: hypothesis, text: "| cmp_branch | 8 | 未登録だが `0x413A90` の cmp 分岐に載る (§6)。cpp_branch_va に一致時ターゲットを記載 |"}
+  - {target: -, status: hypothesis, text: "| ABHE | Absorb Health | `F1@0x00417678;F1@0x00417790;F1@0x00417AC9;F2@0x00417FCB;F2@0x00417FEB` | s91: 吸収系ダメージタイプ (0x6A8272 に線形比較) |"}
+  - {target: -, status: hypothesis, text: "| FIDG | Fire Damage | `F1@0x004175C8` | s91: ダイレクト効果タイプ (0x695631) |"}
+  - {target: -, status: hypothesis, text: "| SLNC | Silence | `F2@0x00417B96` | s91: 特殊ハンドラ (0x5EE630) |"}
+  - {target: -, status: hypothesis, text: "| SEFF | Script Effect | `F4@0x00418D2E` | s91: 別の初期化経路 (0x413094 他)、dispatcher 0x6A2CF0 で特別扱い |"}
+  - {target: -, status: hypothesis, text: "| BW08 | Bound Priest Dagger | `F4@0x00418C8B` | Bound Priest Dagger、actor_value はリンク FormID |"}
+  - {target: -, status: hypothesis, text: "| Z019 | Summon Sewn Flesh Atronach | `F4@0x004187E1` | Summon Flesh Atronach 系、actor_value はリンク FormID |"}
+  - {target: -, status: hypothesis, text: "| CHRM | Charm | `F2@0x00417BC0` | actor_value=6 (Personality) |"}
+  - {target: -, status: hypothesis, text: "## 6. `0x413A90` の cmp 8件 — 実測 jcc と分岐先"}
+  - {target: -, status: hypothesis, text: "- 関数 `0x413A90` は capstone リニア解析で 86 命令 (`0x413A90`-`0x413BA4`)。`mov eax,[ecx]` の fourcc に対する二分探索型ディスパッチ。"}
+  - {target: -, status: hypothesis, text: "| REAT | Restore Attribute | `0x00413A95` | jg@0x413A9B → `0x413B24`; je@0x413AA1 → `0x413AFA` | `0x00413AFA` |"}
+  - {target: -, status: hypothesis, text: "| DRSK | Drain Skill | `0x00413AA3` | jg@0x413AA8 → `0x413AE8`; je@0x413AAA → `0x413B72` | `0x00413B72` |"}
+  - {target: -, status: hypothesis, text: "| ABSK | Absorb Skill | `0x00413AB0` | je@0x413AB5 → `0x413AEF` | `0x00413AEF` |"}
+  - {target: -, status: hypothesis, text: "| FOSK | Fortify Skill | `0x00413AB7` | jne@0x413ABC → `0x413B39` | `0x00413ABE` |"}
+  - {target: -, status: hypothesis, text: "| ABAT | Absorb Attribute | `0x00413AE8` | jne@0x413AED → `0x413B39` | `0x00413AEF` |"}
+  - {target: -, status: hypothesis, text: "| DGAT | Damage Attribute | `0x00413B24` | je@0x413B29 → `0x413B7A` | `0x00413B7A` |"}
+  - {target: -, status: hypothesis, text: "| FOAT | Fortify Attribute | `0x00413B2B` | je@0x413B30 → `0x413ABE` | `0x00413ABE` |"}
+  - {target: -, status: hypothesis, text: "| DRAT | Drain Attribute | `0x00413B32` | je@0x413B37 → `0x413B72` | `0x00413B72` |"}
+  - {target: -, status: hypothesis, text: "- 一致時分岐先は **5種類** に集約される: `0x413AFA` (REAT) / `0x413B72` (DRSK, DRAT) / `0x413AEF` (ABSK, ABAT) / `0x413ABE` (FOSK, FOAT) / `0x413B7A` (DGAT)。skill 系と attribute 系が同一コードブロックを共有。"}
+  - {target: -, status: hypothesis, text: "- 分岐先コードブロックの実体: `[ecx+0x14]` を `0x565CC0` で解決後、書式文字列 `'%s %s'` (`0xA32564`) を渡して `0x98208B` を呼ぶ → **文字列組み立て系 (表示/検証) の可能性が高く、実行時エフェクト適用ハンドラではない** (§8)。"}
+  - {target: -, status: hypothesis, text: "- **FormID リンク (>200) = 60 件、全て school=1 (Conjuration)**。例: BW08 → actor_value=606528 (`0x00094140` = Bound Priest Dagger のリンク先フォーム), Z019 → 523715 (`0x0007FDC3` = Summon 系のリンク先フォーム)。"}
+  - {target: -, status: hypothesis, text: "1. **未登録122種の実行時適用ハンドラの個別同定**: F0-F4 は ESM 読み込み時の効果定義構築テーブルであり、実行時の適用は dispatcher `0x6A2CF0` + ActiveEffect 汎用経路が担う (s91 の結論と整合)。本スコープ (登録テーブル + リーダー4テーブル + cmp8) では非登録 code の個別適用処理までは特定できず → `default_path` で確定 (undetermined=0)。"}
+  - {target: -, status: hypothesis, text: "2. **`0x413A90` の意味論**: 分岐先 VA は実測で確定済みだが、各ブロックが `'%s %s'` 書式の文字列組み立て (`0x98208B` 呼び出し) であるため、適用ハンドラではなく表示/検証系の可能性が高い。呼び出し元の特定は未実施。"}
+  - {target: -, status: hypothesis, text: "3. **LGHT/REAN/TELE の登録値は new-wrapper**: 登録テーブルの VA は SEH 付きファクトリ (例 LGHT `0x694A30` → 本 ctor `0x694420`)。ctor_va 列には登録実値 (wrapper) を記載し、本 ctor は §3 備考に記載。"}
+  - {target: -, status: hypothesis, text: "5. **F0 領域の関数先頭**: F0 (`0x417438`-`0x417551`, 11 push: WABR/WAWA/SHLD/FISH/LISH/FRSH/FTHR/DSPL/BRDN/DSPL/FTHR) は既知4テーブルより前の第5領域。先頭 push 位置から境界を設定しており、関数の真の先頭は僅かに前 (int3 パディング) の可能性。"}
+  - {target: -, status: hypothesis, text: "7. **補助テーブル**: v024 が検出した `0x6126B0`(21) / `0x613880`(6) / `0x68EA50`(10) の補助 push テーブルは本表の対象外 (ref_reader_tables は F0-F4 のみ)。"}
+  - {target: -, status: hypothesis, text: "- **登録テーブル走査**: `0x9FEA90`-`0x9FF100` を `68 <[A-Z0-9]{4}>` で走査し、5バイト前が `68 <.text内 imm32>`、+5 が `E8` (call 目的地 = `0x68DA10`) である23組を抽出。"}
+  - {target: -, status: hypothesis, text: "- **リーダーテーブル走査**: `0x417300`-`0x419600` の `push fourcc` を5領域に分割: F0=`[0x417438,0x417551)` 11件 / F1=`[0x417551,0x417AF0)` 105件 / F2=`[0x417AF0,0x4180C9)` 69件 / F3=`[0x4180C9,0x418651)` 39件 (英字31) / F4=`[0x418651,0x418DAB)` 55件 (英字23)。計 279 push。"}
+  - {target: -, status: hypothesis, text: "- **cmp 分岐**: capstone で `0x413A90` をリニア解析し、`cmp eax,<fourcc>` の従続 jcc のターゲットを実測。"}
+  - {target: -, status: hypothesis, text: "- **ctor→クラス**: 登録 ctor 先頭 0x100 の `C7 /0` vtable ストアを走査 (無ければ E8 内部コール先を 0x140 探索)。imm32 は .rdata 範囲に限定し `rtti_vtables.txt` (2,172件) / `s57_magic_ctormap.txt` (55件) で逆引き。23/23 同定。"}
+  - {target: -, status: hypothesis, text: "- **ESM 走査**: レコードヘッダ 20B / GRUP ヘッダ 20B (size 自身込み) / サブレコード 6B (tag4+u16)。GRUP はスタック降下。圧縮レコードは flag 0x40000 検出後 zlib 展開。XXXX は real size (u32) で次サブレコードを飛ばす。"}
+  - {target: -, status: hypothesis, text: "- `cpp_branch_va` は `0x413A90` の一致時分岐先 (§6)。"}
+値表: claims.tsv#1170-1240, targets.tsv
 
 # V35 — MGEF コード → EXE ハンドラ/ctor 対応表 (Oblivion.exe v1.2.0416 / Oblivion.esm)
 

@@ -44,6 +44,7 @@ claims:
   - {target: 0xB0A2C8, status: hypothesis, text: "- 妥当性チェック: ①`[72]=Begin`⇔keyword table `0xB0A2C8`（v433）— ②`lea ecx,[eax+0x24]; +0xE`⇔docs `iVar1+0x32` — ③`DAT_00b333c4 = FUN_0066a740()`⇔v412 Player ctor — ④case9/10=`FUN_00467290/B0`⇔`[+8]/[+0xA]`＝Magicka/Fatigue（本裁定の AV 語）— ⑤`FUN_00511570` の owning `FUN_00510e60`⇔annotation L204640 — **五方向矛盾なし**。"}
   - {target: 0xB0A1A8, status: hypothesis, text: "1. **name table が既知（`0xB0A1A8`・72件）なら index→word は table 実読の1手** — 推測で残さず即読する（v414 の [推定高] を1 probe で解消）。"}
   - {target: 0x10, status: hypothesis, text: "2. **getter は decompiled 全文（clamp 構造）と machine head を対比**すると「`[+0x10]`=min／`[+0x12]`=max」の様な語義が同時に確定する（`jbe`/`jg` の向きが clamp 方向を示す）。"}
+値表: claims.tsv#29257-29292, targets.tsv
 
 # v447 — AV 名確定・level getter 同定・dispatcher case0x0B+ の裁定（V-414-1..3 完遂＝旧残点群移行第1弾）
 

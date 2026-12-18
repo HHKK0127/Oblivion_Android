@@ -57,6 +57,7 @@ claims:
   - {target: 0x184, status: hypothesis, text: "- **`[g_thePlayer+0x184]` / `[g_thePlayer+0x1DC]` の意味**: v406 は `+0x184`=`major 達成カウンタ`とするが `+0x1DC` は未同定。本裁定は書込（0）のみ確定し、意味は既存裁定に委ねる。"}
   - {target: 0x5C28F0, status: hypothesis, text: "- **`0x5C28F0` を Done と Cancel のどちらが踏むか**: 本裁定は「cb C の書き込み」のみ。Done/Return の分岐（id90 user5 モード）とタイトル非遷移は v363 §4.5 の `[部分確定]` を継続。"}
   - {target: 0x5C28F0, status: hypothesis, text: "- 訂正: 本裁定は v363 §4.2 の記述（cb C=`0x5C28F0` の構造）と矛盾しない。v660 の「commit=`0x5C28F0`」の語が**外見適用を意味しない**ことを精密化（§0/§5）。"}
+値表: claims.tsv#38551-38599, targets.tsv
 
 # v696 — コミット経路 `FUN_005C28F0` の書き込み全列挙（#211 / #234）
 

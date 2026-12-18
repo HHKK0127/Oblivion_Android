@@ -43,6 +43,7 @@ claims:
   - {target: 005c4480, status: hypothesis, text: "- **V-609-2【低】**: `AddButton`（`FUN_005c4480`）の index 引数（uStack_4 の 0..0x36 系）と各要素の対応（要素一覧は v571 の 28 ブロック表）。"}
   - {target: 0x5C4340, status: hypothesis, text: "- 主要生バイト: `0x5C4340`（`0xFA8`/`0xFAA`/`0xFAE` 三連書込・`cmp eax,-1`→採番）／`0x5C4F3C`（`[0xB3B5D4]=0xC8`）／`0x5CC81F`（`push 0xFB3`＝Done/Back ラベル）／`0x5C1B80`（`push 0x416`＝QuickKeysMenu）／`0x5CA010`（21 AddPane 呼出・head 確定）。"}
   - {target: 0x5C1B80, status: hypothesis, text: "- 反証: `0x5C1B80` の `push 0x416` により QuickKeysMenu と同定（RaceSexMenu=0x40C ではない）。"}
+値表: claims.tsv#34008-34042, targets.tsv
 
 # v609 — 依頼 C 裁定: RaceSexMenu のページ送り入力経路と Main ページ（V-558-1/2/3）＝**既裁定の確認＋`0x5C1B80` は QuickKeysMenu(0x416) であり RaceSexMenu と無関係という訂正**
 

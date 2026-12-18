@@ -53,6 +53,7 @@ claims:
   - {target: 0x58dbd0, status: hypothesis, text: "[部分確定]（book 本文が 0x58dbd0 を通るという文献上の未確定は残るが、"}
   - {target: 0x58dd8f, status: hypothesis, text: "仮に通っても `0x58dd8f` はタグ名バッファの空白しか見ず、区切りカウンタは触らない）"}
   - {target: 0x58dd8f, status: hypothesis, text: "- 該当なし（畳み込みを入れない裁定。0x58dd8f の対象が区切りカウンタでないことを命令で確認）。"}
+値表: claims.tsv#46964-47008, targets.tsv
 
 # v922 — 連続区切りの畳み込み（0x58dd8f / 0x58ddc8 と book の 0x5787f5）
 

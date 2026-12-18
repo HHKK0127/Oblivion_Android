@@ -23,6 +23,7 @@ claims:
   - {target: 0x30, status: hypothesis, text: "- 妥当性チェック: ①`local_2c..local_1c` 連番⇔6 float 連続（`-0x30,-0x2C,-0x28,-0x24,-0x20,-0x1C`）— ②`[8]/[9]/[0xb]/[0xc]/[0xd]`⇔byte `+0x20/+0x24/+0x2C/+0x30/+0x34`（×4）— ③`FUN_004040e0`＋`_atexit`⇔v462 `DAT_00b05dc0` init 型— ④`mov ecx,0xb37d00; call 0x419A70`⇔`FUN_004040e0(&DAT_00b11e34)` の docs/machine 対応（`this=0xB37D00`）— ⑤guard 連番 `0xB11E2C/0xB11E34`⇔隣接 init fn 系列 — **五方向矛盾なし**。"}
   - {target: 004040e0, status: hypothesis, text: "2. **`FUN_004040e0(&DAT_)`＋`_atexit` の fn 型が「singleton init fn」の定型**（v462 に続く再現）— **隣接 init fn（同じ型・guard 連番）が系列性を語る**（`0xB11E2C/0xB11E34`）。"}
   - {target: 00B11E34, status: hypothesis, text: "4. **init fn の docs（guard/atexit）と machine（`mov ecx,global; call init`）の対応で「何が this か」が確定する**（`DAT_00B11E34`＝guard、`0xB37D00`＝this）。"}
+値表: claims.tsv#30193-30207, targets.tsv
 
 # v483 — 3float 群＝対で処理・NaN 修正 log・`DAT_00B37D00` init fn の裁定（V-483-1..3 完遂・旧残点 V-406-3/V-406-4 継続第13弾）
 

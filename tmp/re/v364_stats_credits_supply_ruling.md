@@ -72,6 +72,7 @@ claims:
   - {target: 0x5DBB00, status: hypothesis, text: "- v364_3（credits 読込 fn head 探索（cover 不能を記録）・'Textures\\Menus\\Credits\\%s'/'Credits Scroll Root'/'Data\\Credits.txt' xref 確定・Stats page fn 3本（0x5DBB00/0x5DC950/0x5DA930）・0x5D9CB0 共通更新・'Bethesda' 正確 VA 初走査・slot11 ガード 0x57C140）"}
   - {target: 0x5DA1A0, status: hypothesis, text: "- v364_4（**0x5DA1A0 の AV index スイッチ全文（trait 2系統の対応表）**・credits 帯 head 再挑戦・'Bethesda' 文脈確定＝レジストリキー/Havok 誤爆・0xA6DC48=TextEditMenu.xml）"}
   - {target: 0x5EA720, status: hypothesis, text: "- v364_5（RTTI: TESBoundObject/TESNPC/TextEditMenu TD 実名・BSS 初期値取得不能を記録・find_head cover=False 記録・0x5EA720=名前 getter 同定）"}
+値表: claims.tsv#26593-26656, targets.tsv
 
 # V364: StatsMenu/CreditsMenu のコンテンツ供給元と構造 — #133
 

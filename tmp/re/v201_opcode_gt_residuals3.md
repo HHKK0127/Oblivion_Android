@@ -84,6 +84,7 @@ claims:
   - {target: 004ff710, status: hypothesis, text: "| probe（本セッション新規） | `%TEMP%\\opencode/v201_20.py`（decompiled FUN_004ff710＋bit22 clear＋bit7 callers）/ `v201_21.py`（esi 同定＋case 0x11- 帯＋bit22 checker）/ `v201_22.py`（bit7 reader 4 文脈＋`FUN_00413470` 同定）/ `v201_23.py`（SpellItem ctor 境界確認）＋対応 `v201_20..23_out.txt` |"}
   - {target: 0x4FFB0C, status: hypothesis, text: "| probe（前セッション再利用） | `v201_1..19_*.py` ＋ `v201_*_out.txt`（19 本・371KB。特に 4=INI 帯全文 / 6=88 形全走査 / 8=`0x4FFB0C` disasm / 9=`[reg+0x58]` inventory / 10=全 vtable slot6 定数スキャン＋`FUN_00699190` / 11-12=型4 消費者 decompiled / 17=登録 161 件の flags 解析）、`v198_1..7_*.py`（前タスク） |"}
   - {target: 0x12, status: hypothesis, text: "%変数レコードの型 byte は「変数宣言時（コンパイラ case 0x12-0x1f）に一度だけ決まり、それ以降読手式 `'f' + (flag?0x0D:0)` で分岐する」単純な 2 層設計なので、移植版では生成時 1 関数（型トークン → bool）に集約すればよく、INI 読取帯（SettingCollection）とは**完全に独立**であることを再現すべき。`base+0x58` の bit7/bit22/bit21/bit30/bit31 は「実行時コードでは一切 set されない ESM 由来ビット」であり、移植版でも読み取り専用の flags ワードとして扱い（bit21 のみ runtime set/clear 双対あり）、bit7 ゲートは formID get/set の入口、bit22 はエフェクトリスト判定のバイパス兼資格拒否として再現すれば原挙動と一致する。slot[6] は「base=未定義・派生は定数または動的型コード」の列挙 getter として再現し、値4（Vampirism 系と推定）は定数スタブを持たない**動的経由**であることを型で表現すると、1715 vtable 走査で得た負証拠（4 の定数スタブ不在）と矛盾しない移植になる。"}
+値表: claims.tsv#13785-13860, targets.tsv
 
 # v201_opcode_gt_residuals3.md — opcode/GT 残点 第6束（V188）
 

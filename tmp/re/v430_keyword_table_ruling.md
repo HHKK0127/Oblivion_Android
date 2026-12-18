@@ -26,6 +26,7 @@ claims:
   - {target: 0x10, status: hypothesis, text: "2. 【低】id 連番 `0x10` 起点の意味（キーワード enum の基点＝`0x00..0x0F` は何か＝レコード0より前の enum 帯）。"}
   - {target: 0x28, status: hypothesis, text: "- **決定打の作り**: (i) **window を AV table 終端後も延長**（`'Begin'/'End'/'Short'` の出現と stride0x28 の反復を実読）→ (ii) **`0xB0A1A8 + 72×4 = 0xB0A2C8` の境界計算で2テーブルの接続を確認** → (iii) refs 形式の census。"}
   - {target: 0xB0A2C8, status: hypothesis, text: "- 妥当性チェック: ①AV 72件⇔境界 0xB0A2C8⇔rec0 — ②stride0x28 反復（Begin/End/Short）⇔id 連番 0x10..0x12 — ③refs=index アクセスのみ⇔v427/v428 の index 形 — **三方向矛盾なし**。"}
+値表: claims.tsv#28597-28614, targets.tsv
 
 # v430 — AV table 直後の隣接構造（script キーワード/型レジストリ）の裁定（V-430-1 完遂・派生残点第22弾）
 

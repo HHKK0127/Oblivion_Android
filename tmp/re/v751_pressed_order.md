@@ -7,6 +7,15 @@ targets: none
 evidence: 未確定
 created: 2026-12-08
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 取得手段: ソース読み（`git show 6c5bb29f`／現行ファイル）。`app/` は読むだけ・未編集。"}
+  - {target: -, status: hypothesis, text: "### 2. pre-#225 の順序（commit `ad1af054`）"}
+  - {target: -, status: hypothesis, text: "`git show 6c5bb29f` の差分（DOWN 分枝）が示す実装前の並び:"}
+  - {target: -, status: hypothesis, text: "**1 行の断定**: ページ遷移は `onTouchDown` の**前**（pre-#225 の DOWN 処理で `handleClick` が先行し行を `setVisible(false)` に落とす）→ `#225` で **UP へ寄せれば解決**。現行 `6c5bb29f` は DOWN=`onTouchDown`・UP=`handleClick` に分離済みで、press marker は遷移前に立つ。"}
+  - {target: -, status: hypothesis, text: "- 実機での現行ビルド（`6c5bb29f` 以降）の marker 描画は本件では再測していない（`tmp/re/v708b_marker_hold_check.md` が座標/ビルド差を [未確定] としている）。本裁定はソース順序の確定であり、実機再現の確認ではない。"}
+  - {target: -, status: hypothesis, text: "- 2026-12-08 起票・取得（v751）。`#225`。手段 = ソース読み（`git show 6c5bb29f`＋現行ファイル）のみ。実測・probe なし。"}
+  - {target: -, status: hypothesis, text: "- 引用 commit: `6c5bb29f`（`fix(chargen): navigate chargen tabs on release, not press (#225)`、親 `ad1af054`）。"}
+値表: claims.tsv#41489-41495, targets.tsv
 
 # v751 — chargen タブ行タップのページ遷移と `onTouchDown` の実行順（#225）
 

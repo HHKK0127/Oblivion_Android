@@ -30,6 +30,7 @@ claims:
   - {target: 0x6C6A50, status: hypothesis, text: "- **決定打の作り**: (i) `0x6C6A50` の he callers の find_head（両者 head `0x6C9CB0`）→ (ii) head の E8 callers census（15本＝game 側）→ (iii) **`[esp+0x38]` の全 store 形式走査で writers=1 件を証明**（死コード判定）。"}
   - {target: 0x6C9CB0, status: hypothesis, text: "- 妥当性チェック: ①`0x6C9CB0` の `[this+0x44]` チェック⇔中身の state 遷移（1/5/6）⇔ `0x6C6A50` 呼び出し — ②writers=1⇔ `jne` が常に fallthrough⇔ v372 の記述補正 — **矛盾なし**。"}
   - {target: 0x38, status: hypothesis, text: "- docs との不整合: **v372 §2.2D の「[esp+0x38] 処理済みで Bip01」記述を補正**（死コードのため実行されない。v372 本文は歴史記録として温存、本 v376 §2.2 が正）。"}
+値表: claims.tsv#27060-27081, targets.tsv
 
 # v376 — #150 ②③の裁定: 0x6C6A50 他 callers の fn identity と `[esp+0x38]` 設定元（v372 残点）
 

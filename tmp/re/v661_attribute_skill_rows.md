@@ -74,6 +74,7 @@ claims:
   - {target: 0x590, status: hypothesis, text: "- **U-4**: mode 3（星座ピッカー）の完全レイアウトと、星座選択の保存（`[player+0x590]`）以降の付与経路（`tmp/re/s58_chargen.md` W5.5-1 が未確定のまま）。"}
   - {target: 0x3EB, status: hypothesis, text: "- **U-5**: StatsMenu（0x3EB）の `stat_p2`（8 属性）行の構築命令。本裁定は `0x5DC630` の技能 21 行までを確認（属性行は `tmp/re/v364` の `[s58/既裁定]` 依存）。"}
   - {target: 0xA69718, status: hypothesis, text: "- データ/文字列: `0xA69718`（`Data\\Menus\\CharGen\\skills_menu.xml`）, `0xA6D758`（`chargen_skill_template`）, `0xA6D770`（`Attribute Menu Creation Failed...`）, `0xA6B53C`（`class_menu.xml`）, `0xA6DBD4`（`stats_menu.xml`）, `0xA6973C`（`race_sex_menu.xml`）, `0xB38630`/`0xB38638`/`0xB38640`（見出し GMST）, `0xB12758`/`0xB12868`（AV 名テーブル）."}
+値表: claims.tsv#36160-36225, targets.tsv
 
 # v661 裁定書 — chargen の属性行・技能行の所有者（#217 C / R2）
 

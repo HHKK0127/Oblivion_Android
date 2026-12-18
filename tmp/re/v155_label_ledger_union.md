@@ -7,6 +7,44 @@ targets: 0x990D10, 0x983DC3, 0x983DDB, 0x98347E, 0x988837, 0x99C8B1, 0x9A9D50, 0
 evidence: 本文参照
 created: 2026-10-27
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 前提: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。"}
+  - {target: -, status: hypothesis, text: "- 検証対象 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B。.text = VA 0x401000–0xA27C39 / 6,450,233 B、VA=0x400C00+file_off）。capstone 5.0.7。"}
+  - {target: -, status: hypothesis, text: "| I1 | 0x00A10EB0 | 0 | 0 | ✓ | ✓ | A | 12 | ok |"}
+  - {target: -, status: hypothesis, text: "| I2 | 0x0040DF80 | 0 | 0 | ✓ | ✓ | **A+B** | 12 | ok |"}
+  - {target: -, status: hypothesis, text: "| I3 | 0x00437600 | 0 | 0 | ✓ | ✓ | A | 1 | ok |"}
+  - {target: -, status: hypothesis, text: "| I4 | 0x00656C90 | 0 | 0 | ✓ | ✓ | A | 14 | ok |"}
+  - {target: -, status: hypothesis, text: "| I5 | 0x006710B0 | 0 | 0 | ✓ | ✓ | A | 11 | ok |"}
+  - {target: -, status: hypothesis, text: "| I6 | 0x007B14C0 | 0 | 0 | ✓ | ✓ | A | 3 | ok |"}
+  - {target: -, status: hypothesis, text: "| I7 | 0x007C53B0 | 0 | 0 | ✓ | ✓ | A | 2 | ok |"}
+  - {target: -, status: hypothesis, text: "| I8 | 0x00405440 | 0 | 0 | ✓ | ✓ | A | 6 | ok |"}
+  - {target: -, status: hypothesis, text: "| I9 | 0x006A6AA0 | 0 | 0 | ✓ | ✓ | A | 5 | ok |"}
+  - {target: -, status: hypothesis, text: "| I10 | 0x006A6D10 | 0 | 0 | ✓ | ✓ | A | 8 | ok |"}
+  - {target: -, status: hypothesis, text: "- **I2 の特殊性**: 唯一 seed A+B（CRT 0x98780E からの E8 呼出し = WinMain entry）。他 9 件は pad 依存 seed A のみで V86 に A/B 節として収録。"}
+  - {target: -, status: hypothesis, text: "- v137 の典型例 `FUN_005101E0`（0x5101e0）は台帳に存在・dec_index に無い = 1,132 に含まれる。E8 site の宿主帰属を狂わせる「dec_index 欠落の罠」は、この 1,132 のうち **365（ヘッダ完全無し）が特に危険**（767 は名前付きヘッダがあるので enclosing 帰属は名前付きヘッダで救える）。"}
+  - {target: -, status: hypothesis, text: "- **構成**: 偽境界 **43**（V86 C 節＝無参照。x87/即値バイトが ret/jmp に見えた）+ interior **4**（前台帳から <16B。0x73863C / 0x73EF3B / 0x990D10 / 0x9A9D50 = V87 interior 4 と同一集合）。うち v86-C 45 / v86-A 1（0x990D10）/ v86-B 1（0x9A9D50）。"}
+  - {target: -, status: hypothesis, text: "| 0x401000–0x600000 | 8 |"}
+  - {target: -, status: hypothesis, text: "| 0x600000–0x800000 | 27 |"}
+  - {target: -, status: hypothesis, text: "| 0x800000–0x980000 | 10 |"}
+  - {target: -, status: hypothesis, text: "| 0x980000–0x9C0000 | 2 |"}
+  - {target: -, status: hypothesis, text: "| S2 | **V157: L1&~L2 = 1,132 の E8 宿主帰属シミュレーション** | 中 | Cat-3b 365 が enclosing 帰属を狂わせる実害を定量化（v137 典型例 0x5101E0 型。dec_index-only enclosing を使った E8 辺の誤帰属率を全 1,132 で測る）。統合表の `L1&~L2` フィルタが入力 |"}
+  - {target: -, status: hypothesis, text: "- **A 節 214 件: L3 収録 214/214・L4（Cat-3）収録 213/214・台帳混入 0/214**。L4 に落ちる 1 件は `0x990D10`（dist<16 の interior = §5 の interior-4 の 1 件）のみ。"}
+  - {target: -, status: hypothesis, text: "- L3-exclusive 47 の内訳を再現: **V86 節 C=45 / A=1（0x990D10）/ B=1（0x9A9D50）**、interior-4 は **4/4 すべて 47 の中に居る**、帯域 8/27/10/2 — 本体 §5 の記載と**完全一致**。"}
+  - {target: -, status: hypothesis, text: "| `0x00446CB0` | **有** | `push esi ; push edi ; mov edi,[esp+0xc] ; test edi,edi` |"}
+  - {target: -, status: hypothesis, text: "| `0x005101E0` | **有** | `sub esp,0x208 ; mov eax,[0xb30aac] ; xor eax,esp`（= v137 欠落典型例だが台帳には存在） |"}
+  - {target: -, status: hypothesis, text: "| `0x00A10EB0`（I1） | 無 | `mov ecx,0xb430d8 ; call 0x7b7250`（= v136 I1 の根拠 `call 0x7b7250` と一致） |"}
+  - {target: -, status: hypothesis, text: "| `0x00990D10` | 無 | `fld xword ptr [esp+0x10] ; fld xword ptr [esp+4] ; …` |"}
+  - {target: -, status: hypothesis, text: "| `0x00983DDB` | 無 | `push esi ; push [esp+8] ; mov esi,ecx ; call 0x983daa` |"}
+  - {target: -, status: hypothesis, text: "| `no-boundary-term`（pad 直前に terminator 無し） | **8** | `0x4672D0` `0x4F65B0` `0x4F7750` `0x4F7800` `0x4F78B0` `0x4F7EF0` `0x983DC3` `0x983DDB` |"}
+  - {target: -, status: hypothesis, text: "| `dist<16`（前台帳開始点から 16B 未満 interior） | **3** | `0x98347E`(dist5) `0x988837`(dist10) `0x99C8B1`(dist13) |"}
+  - {target: -, status: hypothesis, text: "- **うち 6 件は V140 の「保留 6 件」と完全一致**（0x4672D0 / 0x4F65B0 / 0x4F7750 / 0x4F7800 / 0x4F78B0 / 0x4F7EF0 = V144 の対象）。残る 5 件（`0x98347E` `0x983DC3` `0x983DDB` `0x988837` `0x99C8B1`）は V140 で**確定**だが Cat-3 の 5 条件（boundary-term / dist≥16）では落ちる。"}
+  - {target: -, status: hypothesis, text: "- seed は I2 のみ `A+B`（CRT `0x98780E` からの E8）、他 9 件は `A` — v136/本体 §3 と一致。"}
+  - {target: -, status: hypothesis, text: "| **統合 CSV（同名成果物として tmp/re に配置・新規）** | `C:\\Users\\hiroki.kogarumai\\Oblivion_Android\\tmp\\re\\v155_label_ledger_union.csv`（**1,507,687 B / 31,905 行 + ヘッダ**、`%TEMP%\\opencode\\v155_union.csv` と **SHA256 完全一致** `750b3607…`） |"}
+  - {target: -, status: hypothesis, text: "- `0x983DDB` / `0x983DC3` は `pad=0x00 len=1` で `term=None`（直前が `00` ラン + terminator 判定不能）— 2 件のみ Cat-3 の boundary-term 条件の副作用で落ちており、偽陽性か真の gap かは未裁定。"}
+  - {target: -, status: hypothesis, text: "- `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl。着手時・完了時の 2 回確認）。"}
+  - {target: -, status: hypothesis, text: "- 内部整合: 統合 CSV 再計算 **61/61 PASS** / ヘッダ完全再走査 **11/11 PASS** / V86 集合 **対称差 0** / A 節 214 の L3 収録 **214/214**・L4 **213/214**（欠落 1 は interior-4 の `0x990D10` のみ）/ V140-66 収録 **55/66**（欠落 11 = 保留 6 + 確定 5、拒否理由 8+3 を全件実測）/ I1–I10 の台帳 0/10・pad 10/10・V86 節 10/10 / 1,132 列挙 **1,132 = 767 + 365 = 1,132 行**。"}
+  - {target: -, status: hypothesis, text: "| S4 | **V159: 第 7 入力源（V96/V140 E8 直接列挙）の層化 L7** | 中 | 統合表に未収録の 11 件（確定 5: `0x98347E` `0x983DC3` `0x983DDB` `0x988837` `0x99C8B1` / 保留 6 = V144 対象）を `L7=V96E8` 列として CSV に追加し、31,905 → 31,916 へ。全 11 件は `call_targets.json` で E8 ターゲット実測済み。V144/V152 と論点共有 |"}
+値表: claims.tsv#8822-8857, targets.tsv
 
 # V155: ラベル/台帳の 6 層統合住所テーブル（VA キー 1 本）
 

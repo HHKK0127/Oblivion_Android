@@ -31,6 +31,7 @@ claims:
   - {target: 0065FA40, status: hypothesis, text: "1. **【高】「+10 初期適用 fn」本体（＝V-406-1 再定義）** — v406 の否定群（major getter 書手0件・setter E8=2）と本 probe の「保留増分 dead」を統合し、**残る書手系（`FUN_0065FA40` の2 callers 以外の間接・`PlayerCharacter` 他 vtable スロットの skill 値書込経路）**を再走査。特に `[Player+0x130+idx*4]` の **間接（virtual）書手**と chargen finish 系 fn（`FUN_00597540`/`FUN_0059FF60` machine 帯の未解析部分）。"}
   - {target: 004FDE30, status: hypothesis, text: "3. 【低】`FUN_004FDE30`（opcode 第2 fn）の identity と `0x20000` flags/`0xB0A900` container の意味。"}
   - {target: 0x28, status: hypothesis, text: "- 妥当性チェック: ①opcode レコード2種の stride 一致（0x28）⇔隣接 name 実読 — ②table head⇔ctor 設定⇔RTTI — ③index 231⇔`+0x3BC`⇔disp32 census — **三方向矛盾なし**。"}
+値表: claims.tsv#28130-28152, targets.tsv
 
 # v409 — V-406-1 部分解: skill 増分 API の登録構造と opcode 特定の裁定（派生残点）
 

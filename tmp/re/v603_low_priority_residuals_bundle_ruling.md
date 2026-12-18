@@ -54,6 +54,7 @@ claims:
   - {target: 0x5DC8F3, status: hypothesis, text: "- **V-569-5【低】**: `0x5DC8F3-FC` 3 命令の目的（dead に見える）。"}
   - {target: 0x66, status: hypothesis, text: "- **V-572-1【低】**: `0x66xxxx` 系3システムの用途同定。"}
   - {target: 0x4D7F80, status: hypothesis, text: "- 主要生バイト: `0x4D7F80`（`[+4]==0x23` formType 述語）／`0x5E3320`（`[+0x104]` 返却）／`0x51C090`（`this+0x44` 7要素線形探索・`this+0xC` formID）／`0x51C0F0`（`[this+idx*4+0x44]=av`）／`0x565BE0`（jump table `0x565C30`）／`0x5C4F3C`（`[0xB3B5D4]=0xC8` 唯一書手）／`0x5C9FB1`/`0x5CCCBC`/`0x5CD9CA`（`[0xB3B4C9]`）／`0x5CC580`/`0x5CC829`/`0x5CC863`。"}
+値表: claims.tsv#33822-33867, targets.tsv
 
 # v603 — 低優先残点クローズ（バンドル）: formType 0x23 述語・AV索引変換・AddPane 引数・カウンタ書手・`[item]+0x34`・Main/`0x5CC8BA` 分岐（ai-todo #96/#157/#161/#162 フォロー）
 

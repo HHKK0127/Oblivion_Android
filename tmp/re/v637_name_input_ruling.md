@@ -149,6 +149,7 @@ claims:
   - {target: 0x00a6d38c, status: hypothesis, text: "| パネル vtable | `0x00a6d38c` |"}
   - {target: 0x0058a1c0, status: hypothesis, text: "| trait 名テーブル | `0x0058a1c0` |"}
   - {target: 0x0058e3b0, status: hypothesis, text: "| フォーカス移動（`xdefault` 読み） | `0x0058e3b0` |"}
+値表: claims.tsv#35246-35386, targets.tsv
 
 # v637 — 名前入力（`race_name`）の RE 裁定: SetString の出所・幅上限・`xdefault`・`[menu+0x8ec]` の型
 

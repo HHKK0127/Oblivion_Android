@@ -33,6 +33,7 @@ claims:
   - {target: 0xB350CC, status: hypothesis, text: "- **V-607-2【低】**: `0xB350CC`/`0xB350D0` が IME 等で変わる際の再フィット（`FUN_00497E70` 再入）のタイミング。"}
   - {target: 0x4104C0, status: hypothesis, text: "- 主要生バイト: `0x4104C0`（`fild [0xB06C4C]`/`[0xB06C50]`→`fdivp`→`fst [esi+0x14]`、offset 計算に `0xA2FAA0`=0.5）／`0x41052F`/`0x410566`/`0x4105A1`（scale/xoff/yoff の float 格納）／`0x4106C0`（quad への引数供給）／`0x40FA20`（タイル step）／`0x4105F0`（背景＝常に高さ基準）／`0x497C18`/`0x497EDF`（`0xB06C5C` 書込み）／`0x4983FA`（`0xB06C4C` 読取）。"}
   - {target: 0xA2FAA0, status: hypothesis, text: "- 定数実測: `0xA2FAA0`=0.5(f64)／`0xA2FC78`=4294967296.0f／`0xB06C4C`=640／`0xB06C50`=480（いずれも静的初期値）。"}
+値表: claims.tsv#33945-33969, targets.tsv
 
 # v607 — 依頼 A 裁定: 前景ムービーの fit basis の画面上の幾何（`FUN_004104C0` の a6 実効）＝**アスペクト保存フィット（基準軸ぴったり＋非基準軸は余り=黒帯／超過=クロップ）**
 

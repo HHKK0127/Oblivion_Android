@@ -153,6 +153,7 @@ claims:
   - {target: 0x0C, status: hypothesis, text: "3. **`+0x0C` の u32 の意味論**: FormID か unique object handle か未確定（`FUN_00448d40` の初期カウンタ値・`DAT_00b33a98` の正体・FormID 書手の同定が未了）。採番結果は通常 ≥0x800、0x800 はセンチネル。**[未特定]**"}
   - {target: 004b3030, status: hypothesis, text: "4. **slot#71 の契約（ベース `FUN_004b3030` の意味論）**: 8 引数の内容（`[ebp+8..0x24]`）の解釈が未了。**[未特定]**"}
   - {target: 0x11C, status: hypothesis, text: "5. **走査の網羅性**: `mov R,[reg+0x11C]` から `call R` まで 14 命令超の間引を含むケースは未検証（decompiled `+ 0x11c))` 25 ヒットとの和で補完済みだが、Ghidra が別形に描画した site の残存可能性）。**[残]**"}
+値表: claims.tsv#5274-5418, targets.tsv
 
 # V95: TESObjectTREE +0x0C のクラス/用途と slot#71 レシーバの同定（2026-10-25）
 

@@ -37,6 +37,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "- **`Tile` の 2 リスト**: `+0x14 NiTList<Value@Tile*>`（属性値・key=word）と `+0x30 NiTList<Tile*>`（子要素）。移植側は両方を持つこと。"}
   - {target: 0x18, status: hypothesis, text: "- **`588BD0` はソート済み NiTList の線形検索**（BST ではない）——key は payload `+0x18` の word、値は `+4`(float)/`+8`(pointer)。"}
   - {target: 0x9C, status: hypothesis, text: "- **`707530(menu, typeId)`** はメニューの `+0x9C` 子要素リストを型 ID（`vtable[+0x4C]`）で検索。"}
+値表: claims.tsv#32220-32248, targets.tsv
 
 # v554 — `588BD0` は **BST ではなくソート済み `NiTList<Value@Tile*>` の線形走査**（v553 の「BST」を [確定負] に訂正）・**`TileImage`（vtable `0xA69110`）の `+0x14`＝`NiTList<Value@Tile*>`（プロパティ値・key=word）／`+0x30`＝`NiTList<Tile*>`（子要素）**・**`707530(this,typeId)` の `[ecx+0x9C]` は所有メニューの子要素リスト**（V-554-1..3 完遂・旧残点 V-406-3 継続第84弾）
 

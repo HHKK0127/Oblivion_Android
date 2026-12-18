@@ -20,6 +20,7 @@ claims:
   - {target: 0x454d414e, status: hypothesis, text: "3. **FourCC 定数（`0x454d414e`＝`\"NAME\"` 等）を big/little 両視点で読む** — LE 表記（`EMAN`）を字列として解さず**整数をバイト分解して FourCC 名を得る**（`NAME`/`LOSX`/`DOLX`）。"}
   - {target: 0xD8, status: hypothesis, text: "4. **vtable slot（`+0xD8`）の usage が複数裁定で一致**（v469/v478 `\"NorthMarker\"` ⇔ 本 fn の `NAME` ケース）＝**slot の機能（SetName 系）が cross-verified**。"}
   - {target: 0x419a70, status: hypothesis, text: "5. **init fn（`call 0x419a70`）の実体を読むことで「this singleton の中身（map）」が分かる** — init 経路の遡及（v483 の経路固定）が効く。"}
+値表: claims.tsv#30208-30219, targets.tsv
 
 # v484 — `DAT_00B37D00`＝setting map singleton・log core・FourCC 読み込み fn の裁定（V-484-1..3 完遂・旧残点 V-406-3/V-406-4 継続第14弾）
 

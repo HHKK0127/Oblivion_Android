@@ -8,6 +8,65 @@ evidence: 本文参照
 part: b
 created: 2026-12-09
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 分割規則: **空白のみ**を候補（`lastSpace`、`0x54`-`0x60`）に、**排他閾値**（`width > maxWidth`、`text_wrap.cpp:57`）。`\\n` で段落分割（`:98`）。"}
+  - {target: -, status: hypothesis, text: "- 候補 = **空白 `0x20` と `~ 0x7E`**（位置後勝ち）、排他閾値 `幅 > wrapwidth(0xFD4)`。"}
+  - {target: -, status: hypothesis, text: "- **`0xFD6`(wraplines) で分割器がハード停止**し、**最後の改行まで逆走査して NUL（trim）**、残テキスト破棄、省略記号なし。"}
+  - {target: -, status: hypothesis, text: "- **タブ `0x09` = 75px タブストップ**（候補外）。"}
+  - {target: -, status: hypothesis, text: "- **`0xFD5`(wraplimit) は入力を保持するだけ（不活性）**。"}
+  - {target: -, status: hypothesis, text: "- 正規化: `wrapwidth < 1` → viewport aspect（`w/h×960`、両経路）。`ishtml>0` または font フラグ → 計測スキップ、`0xFCA=height`/`0xFCB=width` を宣言値採用。"}
+  - {target: -, status: hypothesis, text: "- `0x58CEB0` 相当は差分時のみ modified（port の wrap には無関係）。"}
+  - {target: -, status: hypothesis, text: "| D4 | `text_wrap.cpp` 全体 | 行数上限なし | `+0x14`(wraplines) で停止＋trim（逆走査 NUL）＋破棄 |"}
+  - {target: -, status: hypothesis, text: "| D7 | `menu_ui_builder.cpp:112-128` / `menu_ui_instantiator.cpp:50-51` | `wrapwidth` のみ | `wraplines`(0xFD6)/`ishtml`(0xFD8) も取得・伝達 |"}
+  - {target: -, status: hypothesis, text: "- D1/D2 の差: `text_wrap.cpp` に `~`（0x7E）判定が 0 件（`:42`〜`:85` 全読）。"}
+  - {target: -, status: hypothesis, text: "- 変更後（案）: `c == '\\t'`（0x09）のとき、`x = (x / 75 + 1) * 75` のタブストップへ（canon `0x575F6F`）。実装は `x` を自前積算に切替える必要があり、`getTextWidth` 一括計測と両立しないため **D1/D2 と同時に「1 codepoint ずつ `x` を積算」へ作り替える**のが素直。"}
+  - {target: -, status: hypothesis, text: "- `menu_ui_builder.cpp:112-128`: `node.wraplines = traitNumber(widget.traits, \"wraplines\", 0.0f)` / `node.ishtml = ...` を追加（`trait_names.tsv`: `0xFD6=wraplines`, `0xFD8=ishtml`）。"}
+  - {target: -, status: hypothesis, text: "- 変更後（案）: `wrap_width_ < 1.0f` なら viewport aspect（`w/h×960`）を幅に採用（canon `0x592680`/`0x57D7A0`）。`ishtml_ > 0` または font フラグ時は計測スキップで宣言サイズを採用（canon `0xFCA`/`0xFCB`）。"}
+  - {target: -, status: hypothesis, text: "| E8 | 任意 | `ishtml>0` | ∞ | 計測スキップ、宣言サイズ採用（`0xFCB`←`0xFD4`、`0xFCA`←`wraplimit` 0→INT_MAX） | B-4 分岐 B |"}
+  - {target: -, status: hypothesis, text: "| E7 | `wrapwidth=0`（<1）、viewport 1280×960 | 実効幅 = `1280/960×960 = 1280`px として折返す（`0x57D7A0`=`w/h×960`）。0 を「無制限」にしない | `0x592680`<1 分岐 |"}
+  - {target: -, status: hypothesis, text: "| E8 | `ishtml=2`（>0）または font フラグ非 0 | 計測スキップ、`0xFCB`=宣言 `wrapwidth`、`0xFCA`=`wraplimit`（0→INT_MAX）で折返し | 分岐 B（v740/v741） |"}
+  - {target: -, status: hypothesis, text: "| E8' | `ishtml=0` かつ font フラグ 0 | 計測経路（`0xFCA`←layout 高さ） | 分岐 A |"}
+  - {target: -, status: hypothesis, text: "| E11a | 角 TL（cropx=0）と TR（cropx=64） | **同一 UV にならない**（cropx=trait `0xFDA` が UV に効く）。`0..1` 全体だと両者同じ UV になり破綻 | v755 |"}
+  - {target: -, status: hypothesis, text: "| E11b | top/bottom 辺 `width=800`(trait `0xFCB`)、`filewidth=1024`(trait `0xFE7`) | `uMax=(cropx+w)/filewidth=0.781`（`0..1` ではない） | v755 |"}
+  - {target: -, status: hypothesis, text: "- **構造差**: 原作は prefab XML の 9 `<image>` を engine が汎用描画（engine に 9-slice ロジックなし。`FUN_0058E870` は 1 呼び出し=1 区画、v775）。port は engine 側で 9 区画の crop を**合成**する。D10 はこの構造差を前提にした近似（`filewidth` は各分割テクスチャ寸法）。`cropx`/`cropy`=`0xFDA`/`0xFD9`、`filewidth`/`fileheight`=`0xFE7`/`0xFE8`、`zoom`=`0xFD2`。"}
+  - {target: -, status: hypothesis, text: "- 原作の描画は **tile の状態（`m_localTranslate.z`=`+0x5c`、`0xFCB`/`0xFCA`）を毎フレーム書き換える**（v740/v746/v747/v748。`+0x5c` は入力駆動の累積 `clamp(z_old − (aspect2/H)·input2)`、クランプ付き・非単調）。→ **port の `MenuTextComponent::render` は「純関数」で組めない**。"}
+  - {target: -, status: hypothesis, text: "- **入力依存**: Δz は `inputMgr+0x1b24`（`0x403190(2)`＝current 入力軸。v748）に依存し、クランプ上下限も `[+0x1b20]`（入力）/aspect/自己値と**動的**。→ port は **状態保持に加えて入力値の供給が要る**（`+0x1b20`/`+0x1b24` 相当の軸値）。D6 案 B の実装時にこの前提を反映する。"}
+  - {target: -, status: hypothesis, text: "- **障壁 3（`0x1b20/24` 相当が無い）**: D6 の状態性要件（v747）に必要な入力軸 `inputMgr+0x1b24`／クランプ上下限 `+0x1b20` に相当する値は port に存在しない。D6 は**フィールドとセッタだけ用意**し、入力供給は別チケット（`#RE`）に委譲する。"}
+  - {target: -, status: hypothesis, text: "- **`~` の非表示**: 原典は `~` を一度も出力しない（v736 §9、`0x576226`）。→ **各出力行から `~` を除去**（`stripTildes`）。行末候補でない `~`（例 `\"A~BCD\"`）も消える。"}
+  - {target: -, status: hypothesis, text: "int maxLines = 0x7fffffff);"}
+  - {target: -, status: hypothesis, text: "int maxLines = 0x7fffffff);"}
+  - {target: -, status: hypothesis, text: "int maxLines = 0x7fffffff);"}
+  - {target: -, status: hypothesis, text: "float maxWidth, int maxLines = 0x7fffffff);"}
+  - {target: -, status: hypothesis, text: "// canon 0x592680 / 0x57D7A0: a wrapwidth below 1 is replaced by the viewport"}
+  - {target: -, status: hypothesis, text: "// does not fall on a break (canon B section, 0x576226)."}
+  - {target: -, status: hypothesis, text: "// <tab> (0x09) advances to the next 75 px stop and is never a"}
+  - {target: -, status: hypothesis, text: "- 期待挙動: E1〜E6（§E 検証参照）。`maxLines` 既定 `0x7fffffff` により既存呼び出し元は不変。"}
+  - {target: -, status: hypothesis, text: "return viewportWidth / viewportHeight * 960.0f; // 0x57D7A0"}
+  - {target: -, status: hypothesis, text: "return 1280.0f; // 0x57D7A0 fallback when the aspect is undefined"}
+  - {target: -, status: hypothesis, text: "// missing <wrapwidth> to the viewport aspect (canon 0x592680 / 0x57D7A0)."}
+  - {target: -, status: hypothesis, text: "- 期待挙動: `normalizeWrapWidth(0,1280,960) == 1280`（E7）、`normalizeWrapWidth(850,...) == 850`（E8 の宣言幅）。原典の非対称（height 側の 0→INT_MAX は分岐 B のみ）は **port に `0xFCA`/`0xFCB` の保持が無いため D6 では表現しない**（未確定に記載）。"}
+  - {target: -, status: hypothesis, text: "- **状態性要件（v747・必須）**: `MenuTextComponent` は `+0x5c` 相当（入力駆動・クランプ付き・非単調・フレームまたぎ）の**状態**と、その入力値（`+0x1b24` 相当の軸値）／上下限（`+0x1b20` 相当）を**メンバとして保持**する。`render()` は保持状態を読むだけで、`+0x5c` を純関数として再計算しない。→ **純関数で組まない**。"}
+  - {target: -, status: hypothesis, text: "- **D6 追記（v762, 2026-12-09）— x 状態の追加**: `0x57E7C0` は **x(`+0x54`) と z(`+0x5c`) の二軸**をマウスΔで更新しクランプする。→ D6 は z（`parallax_depth_`）に加え **x の状態も保持**する。追加メンバ `parallax_x_` / `parallax_x_low_` / `parallax_x_high_` / `parallax_input_x_`、追加 seam `setParallaxInput(...)` を x 引数へ拡張＋`updateParallax(aspectOverHeight, aspectOverWidth)` に 2 引数化（`x = clamp(x − (aspect/W)·axisX, lowX, highX)`）。**クランプ offset は x=−2.0 / z=+1.0 と異なる**（x 上限=`virtW/2−2.0`、z 上限=`virtH/2+1.0`。v762）。`render()` は `parallax_depth_` と `parallax_x_` を読むだけ。"}
+  - {target: -, status: hypothesis, text: "- **更新順（v763→v768, 2026-12-09 訂正）**: 原作は 入力 x 更新（`0x57E7C0`）→ render（`0x592755`）の順だが、**両者は別オブジェクト**（parallax=`[[menu+0x1c]+0x24]`=NiNode C（vt `0xA7E38C`）の `+0x54`、render=`edi`=layout 子（vt `0xA3FC04`、`0x576670` 戻り・malloc 0xD0）の `+0x54`。`edi` は C の子）。かつ render の書込みは**条件付き**（`[esp+0x17]==0 && [[0x576a30()]+0x14]==0`、Path A）。→ **競合しない。D6 は `parallax_x_` を残す**（v763 の「同一欄・layout 勝ち」は**誤り**、v768 が訂正）。port も両状態を別に保持する。"}
+  - {target: -, status: hypothesis, text: "// <wrapwidth> (0xFD4) wraps long body text onto several lines; <wraplines>"}
+  - {target: -, status: hypothesis, text: "// (0xFD6) caps the line count and <ishtml> (0xFD8) skips measurement. A text"}
+  - {target: -, status: hypothesis, text: "// tile also carries frame-to-frame state in the original engine (the +0x5c"}
+  - {target: -, status: hypothesis, text: "// Input driving the +0x5c accumulation (inputMgr+0x1b24) and its clamp"}
+  - {target: -, status: hypothesis, text: "// bounds (+0x1b20 / aspect / self value). Supplied by the caller each frame."}
+  - {target: -, status: hypothesis, text: "// <wrapwidth> (0xFD4). Below 1 it is normalised to the viewport aspect in render()."}
+  - {target: -, status: hypothesis, text: "// <wraplines> (0xFD6). 0 means \"no limit\" (canon clamps 0 -> INT_MAX)."}
+  - {target: -, status: hypothesis, text: "// <ishtml> (0xFD8). > 0 skips measurement and uses the declared sizes."}
+  - {target: -, status: hypothesis, text: "// +0x5c equivalent: input-driven, clamped, non-monotonic, carried across frames."}
+  - {target: -, status: hypothesis, text: "const int limit = wrap_lines_ > 0 ? wrap_lines_ : 0x7fffffff;"}
+  - {target: -, status: hypothesis, text: "- 設計判断: **`wrap_width_ > 0` ゲートを維持**（`label_widget` の複数行化回避）。canon は「absent(0) → aspect 幅で折返す（E7）」だが、既存挙動（0=無制限・未折返し）との衝突があるため、E7 は **D8 の純関数までを実装し、`render` の 0 分岐は人間裁定待ち**とする（未確定）。`is_html_` 分岐も同様に宣言幅採用までで、`0xFCA`/`0xFCB` 保持は実装しない。"}
+  - {target: -, status: hypothesis, text: "float wrap_width = 0.0f; // <wrapwidth> (0xFD4), 0 = unwrapped"}
+  - {target: -, status: hypothesis, text: "int wrap_lines = 0; // <wraplines> (0xFD6), 0 = no limit (canon INT_MAX)"}
+  - {target: -, status: hypothesis, text: "bool is_html = false; // <ishtml> (0xFD8) > 0: skip measurement"}
+  - {target: -, status: hypothesis, text: "- 期待挙動: `wraplines`（0xFD6）が D4 の `maxLines` に入る（E6）。`ishtml`（0xFD8）が D6 の `is_html_` に入る（E8）。"}
+  - {target: -, status: hypothesis, text: "const int kNoLimit = 0x7fffffff;"}
+  - {target: -, status: hypothesis, text: "- **D8 の非対称**: height 側（`0xFCA`←layout 高さ / 分岐 B で `f2i(0xFD5)`）の port は `0xFCA`/`0xFCB` を保持しないため未実装。E8 は「ishtml>0 で宣言幅採用」まで。"}
+  - {target: -, status: hypothesis, text: "- **font 表フラグ（`0x576A30()+0x14`）**: v743/v742 で writer 0 件・実質常に 0。port に相当なし（E8 の fontflag 条件は実質 `ishtml>0` のみ）。"}
+値表: claims.tsv#41194-41250, targets.tsv
 
 # v745 — Part B 棚卸し（wrap/justify の port 実装スコープ）
 

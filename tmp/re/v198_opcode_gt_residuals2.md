@@ -94,6 +94,7 @@ claims:
   - {target: 0x1C, status: hypothesis, text: "- **opcode 0x1C**: %変数参照は「レコード解決 → RTTI キャスト → 失敗時 diagnostic」の 3 段。seta は formID>0 のエラー抑制ゲートとして再現し、record[+0xC] を formID として扱う（double 解釈は誤り）。"}
   - {target: 0x5C, status: hypothesis, text: "- **マジックアイテム型分岐**: slot[6] を `GetMagicItemType()` 列挙（Spell/Enchant=6/Alchemy=7/Ingredient=8/…）として移植し、MagicCaster（Actor+0x5C）が型を見て SpellItem dynamic_cast または共通パスへ分岐する構造を再現。base MagicItem は「未定義＝pure-stub」扱い。"}
   - {target: 0x60, status: hypothesis, text: "- **form リンクのデュアリティ**: リンク dword は「未解決 formID / 解決済 TESForm\\*」の 2 意味。bit31 は無効センチネル、bits16-18 は「ペイロード（+0x60）有」ゲートとして移植し、解決前後でビット解釈が変わることを型で明示する。"}
+値表: claims.tsv#13511-13596, targets.tsv
 
 # v198_opcode_gt_residuals2.md — opcode/GT 残点 第5束（V185）
 

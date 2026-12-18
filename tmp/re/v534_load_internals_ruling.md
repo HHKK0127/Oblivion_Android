@@ -46,6 +46,7 @@ claims:
   - {target: 0x24b, status: hypothesis, text: "- **移植側 ESM ローダ**: ヘッダ 20B 読 → **mod byte 補正**（vc の `+0x24b` バイトが指すプラグイン配列 index → そのファイルの mod index を formID 上位バイトに焼く）→ sub-record ループ（`+0x250/+0x254`、6B ヘッダ、'XXXX' で分割）→ `+0x260` 歩み → 次。compress フラグ `0x40000` は **ファイル全体で一度だけ +0x414 に解凍**して内部オフセットで読む方式。"}
   - {target: 0x258, status: hypothesis, text: "- **`+0x258`（fileSize）は open 時に `vtable[+0x1C]`（getSize）で埋まる**。NextForm の EOF 判定（v533）と対。"}
   - {target: 0x78, status: hypothesis, text: "- **bit10（`flags>>10`）は「配置系」マーカー**（v531 の `+0x78` getter・v532 の `FUN_004E0000` 分岐・本件 else 分岐の 3 箇所で相互裏付け）。"}
+値表: claims.tsv#31631-31668, targets.tsv
 
 # v534 — ロード系の内部確定（`FUN_00450080`＝**ヘッダ読込＋formID mod byte 補正**・`FUN_00450F10`＝**sub-record ヘッダ読込（'XXXX' 分割対応）**・`FUN_00451A60`＝**TESFile Open/Rewind（`+0x258`＝fileSize・先頭 'TES4' 検証）**）・`FUN_004DB4A0` else 分岐は **flags bit10 のみ**（v533 の「& 0xFFFFFF01 マスク」は decompiler 副産物→訂正）・`FUN_0044FAA0` の ecx は**リスト先頭 item**・`FUN_0067B1E0`＝末尾追加 append（V-534-1..3 部分完遂・旧残点 V-406-3 継続第64弾）
 

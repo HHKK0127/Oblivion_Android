@@ -38,6 +38,7 @@ claims:
   - {target: 0xd, status: hypothesis, text: "3. **decompiled doubly-linked walk は `list[n]` の index（0xd×4=0x34）で machine offset に変換** — docs の `piVar1[0xd]` をそのまま `[esi+0x34]` と対応づけられる（**index×4 換算を忘れない**）。"}
   - {target: 0x4C, status: hypothesis, text: "4. **name-based lookup 式（`virtual+0x4C(\"name\")→+0x1C`）は bone/name getter 系の定型** — `\"Bip02\"` という実文字列が skeleton 系と即分かる。"}
   - {target: 0x40, status: hypothesis, text: "5. **probe は owning fn の head machine まで取る** — head の `mov eax,[esi+0x40]`／`[eax+0x7C]` が「seq/manager の field 一覧」を同時に教えてくれる（副次収穫）。"}
+値表: claims.tsv#29498-29527, targets.tsv
 
 # v456 — `NiControllerSequence::StoreTargets` 同定と `Bip01[+0x1C]` lookup 系統の裁定（V-456-1..3 完遂・旧残点 V-415-1..2 消化）
 

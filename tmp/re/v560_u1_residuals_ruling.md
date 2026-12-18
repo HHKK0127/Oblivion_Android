@@ -41,6 +41,7 @@ claims:
   - {target: 0xB030A4, status: hypothesis, text: "（`docs/RE_EXE_REPORT.md` §21.3 の記載と一致。`0xB030A4` は v557 で GMST `sOblivionIntro` の値フィールドと確定済み。）"}
   - {target: 0x360, status: hypothesis, text: "3. フィットは**幅基準（640 論理幅）**。720p 素材なら 640x360＋上下 60 のレターボックス。"}
   - {target: 0x1D, status: hypothesis, text: "| V-560-1 | キーコード `5` / `0x1D` が実際にどの物理キーか（DirectInput のスキャンコードか独自マップか） | 低 |"}
+値表: claims.tsv#32542-32574, targets.tsv
 
 # v560 — U1 残点 3 点の裁定: 第6引数の意味 / 再生中の入力 / 動画と RaceSexMenu の順序（ai-todo #164）
 

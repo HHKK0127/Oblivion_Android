@@ -158,6 +158,7 @@ claims:
   - {target: 0x164, status: hypothesis, text: "2. `+0x164` は **親セル getter**（Actor 系は process キャッシュ優先、他は extra 0x15 payload）。`[process+0x28]` setter は別メソッド。"}
   - {target: 0xEC, status: hypothesis, text: "3. `+0xEC` は **スケール getter**（Character/Player の race 補正を含む）。「難易度倍率 = 係数 × スケール」は式側の話として再現。"}
   - {target: 0x2C0, status: hypothesis, text: "4. `+0x2C0` は **3 メソッドに分離**: `process.getFlags():u16` / `actor.onHpChangedNoop()` / `character.resetHealthCache()`（-1.0f センチネル）。1 API にまとめないこと。"}
+値表: claims.tsv#10365-10514, targets.tsv
 
 # v171_gt_candidates.md — GT 裁定待ち A–D 4 件の vtable 実測裁定（TODO serial 158 / V158・中）
 

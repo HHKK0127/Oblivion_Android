@@ -25,6 +25,7 @@ claims:
   - {target: 0056BAF0, status: hypothesis, text: "1. 【低】3 fn（`FUN_0056BAF0`/`FUN_006EBFB0`/`FUN_0075E370`）の identity — `param_1`（登録値）の意味と呼び出し元（E8 callers）、および set 本体 `0xB12B9C`/`0xB24FE8`/`0xB28C5C` がどのシステムの登録簿か（CS の初期化元・lazy-init 兄弟の callers から逆算可）。"}
   - {target: 0x56BB90, status: hypothesis, text: "2. 【低】lazy-init 兄弟 fn（`0x56BB90` 帯/`0x6EBF20` 帯/`0x75E2E0` 帯・Ghidra 注記の有無未確認）の本体と `cmp [set+8]` フィールドの意味。"}
   - {target: 0x73A5E0, status: hypothesis, text: "- 妥当性チェック: ①machine(+1/-1/Leave)⇔decompiled(Enter/owner/+1/Add/-1/if0 owner=0/Leave) — ②3 site テンプレ一致（CS/owner/depth/set の4グローバルが set ごとに一貫）— ③`ret 4`（0x73A5E0）⇔1引数 push 形式 — **三方向矛盾なし**。"}
+値表: claims.tsv#28113-28129, targets.tsv
 
 # v408 — `0x73A5E0` の他システム側 callers3本の `sub [global],1` の意味の裁定（#153 ⑥-12・V-389-1）
 

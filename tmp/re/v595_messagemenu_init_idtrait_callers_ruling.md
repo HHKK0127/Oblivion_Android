@@ -29,6 +29,7 @@ claims:
   - {target: 0xB3B350, status: hypothesis, text: "| V-596-1 | `[0xB3B350]`/`[0xB3B358]`/`[0xB3B360]`（`0x5A8000` が記録する id trait 1/2/3 のタイル）の読み手 | 低 |"}
   - {target: 0x5A7CD0, status: hypothesis, text: "| V-596-2 | `0x5A7CD0` の `[+0x98]`/`[+0x58]` フラグの意味 | 低 |"}
   - {target: 0x5BC450, status: hypothesis, text: "`v595_1`（`0x5BC450` 全 decode＝`[+0x60]=1` 唯一／`0x5894F0` callers 3関数／`0x57DE50`＝'MenuStart'/'MenuEnd' jump table）／`v595_2`（`0x5A7CD0`＝要素リスト走査／`0x5A8000`＝id trait 1/2/3 検索／4条件 notify なし）。2本 EXIT=0。"}
+値表: claims.tsv#33430-33450, targets.tsv
 
 # v595 — V-595-1/2 クローズ: MessageMenu init `0x5BC450`（`[+0x60]=1` 確定）・`0x5894F0`（id trait 検索）の callers は notify を送らない（ai-todo #166 フォロー）
 

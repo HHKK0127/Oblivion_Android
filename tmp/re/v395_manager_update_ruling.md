@@ -47,6 +47,7 @@ claims:
   - {target: 0xA7977C, status: hypothesis, text: "3. **NiControllerManager の base 4クラス（CHD base[0..3]）の完全同定**（CHD の pBaseClassArray 読み取りずれで未取得）＋ secondary vtable `0xA7977C`/`0xA798A0` の各 slot 意味【低】"}
   - {target: 0x54, status: hypothesis, text: "- **決定打の作り**: (i) E8/E9/即時0件 → (ii) **全ファイル packed dword 走査で vtable slot を1件検出** → (iii) **RTTI COL→TD でクラス名取得** → (iv) **ctor の vtable 格納＋field 初期化を machine/decompiled 双方で確定** → (v) **store/increment/lea/decompiled 4種 census の否定側で「band 外の投入」を確定** → (vi) `call [vptr+0x54]` 機序確認。"}
   - {target: 0x4c, status: hypothesis, text: "- 妥当性チェック: ①RTTI TD⇔ctor vtable 格納＝**独立二重一致** — ②Update の読み field（+0x4c/+0x54/+8bit3）⇔ctor の zero-init field 一致 — ③dtor free⇔ctor alloc 対応 — ④E8/E9/imm 0件⇔vtable slot 整合 — ⑤v382 仮説（Update 相当[推定高]）と**矛盾なし・確定昇格**。"}
+値表: claims.tsv#27692-27730, targets.tsv
 
 # v395 — `0x6C4200` の所属と初期化元の裁定（#153 ⑥-1・V-382-3）
 

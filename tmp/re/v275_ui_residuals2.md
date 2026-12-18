@@ -83,6 +83,7 @@ claims:
   - {target: 0x504050, status: hypothesis, text: "- **selftest**: 着手時 **ALL PASS (4/4)**（probe_harness → bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015）。"}
   - {target: 0x4A88DF, status: hypothesis, text: "- **機械語アンカー（再現可能）**: 各件の判定欄に列挙（W-1=`88 06`@0x4A88DF・`89 06`@0x4A8AB3・名刺 0xA3E344・_initterm 0xA288DC；W-2=`DB 44 24 3C`@0x58D336・`D9 5E 04`@0x589FDF；W-3=999.0 double 0xA6ACF8・`68 C0 AC A6 00`@0x58D4D2・callers(0x585410)=68）。"}
   - {target: 0xA6ACBF, status: hypothesis, text: "- **訂正提示（本体無編集）**: v273 §1-3 のエラー文字列 VA 0xA6ACBF→実先頭 0xA6ACC0。v273 件1 §1-3 の「変換 site 未追跡 [推定]」＝本束 W-2 で [確定] 化。"}
+値表: claims.tsv#20225-20299, targets.tsv
 
 # v275 — UI 残点第2束（3件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 

@@ -7,6 +7,72 @@ targets: 0x00A2807C, 0x00515330, 0x013A, 0x0050A400, 0x0050E6A0, 0x012D, 0x0179,
 evidence: 本文参照
 created: 2026-10-23
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| 1 | `bytes@0x504050` | `518b4c24188b5424` | `518b4c24188b5424` | PASS |"}
+  - {target: -, status: hypothesis, text: "| 2 | `bytes@0x4FB580` | `578b7908` | `578b7908` | PASS |"}
+  - {target: -, status: hypothesis, text: "| 3 | `string@0xA7035C` | `.\\AI\\CombatController.cpp` | `.\\AI\\CombatController.cpp` | PASS |"}
+  - {target: -, status: hypothesis, text: "| 4 | `opid 0x0015 impl` | `0x504560` | `0x504560` | PASS |"}
+  - {target: -, status: hypothesis, text: "e_lfanew@0x3C → COFF(+4) → nsec@coff+2 / optsize@coff+16 → OptionalHeader ImageBase@opt+28 →"}
+  - {target: -, status: hypothesis, text: "`file_off = PointerToRawData + (RVA - VirtualAddress)`（.text では `VA = 0x400C00 + file_off` と一致）。"}
+  - {target: -, status: hypothesis, text: "- Import Directory RVA=0x700304, Size=0x12C"}
+  - {target: -, status: hypothesis, text: "| COMCTL32.dll | 3 | 0x00A2801C..0x00A28024 |"}
+  - {target: -, status: hypothesis, text: "| DINPUT8.dll | 1 | 0x00A2802C..0x00A2802C |"}
+  - {target: -, status: hypothesis, text: "| WINMM.dll | 7 | 0x00A282C8..0x00A282E0 |"}
+  - {target: -, status: hypothesis, text: "| DSOUND.dll | 1 | 0x00A28034..0x00A28034 |"}
+  - {target: -, status: hypothesis, text: "| binkw32.dll | 9 | 0x00A28330..0x00A28350 |"}
+  - {target: -, status: hypothesis, text: "| KERNEL32.dll | 128 | 0x00A28044..0x00A28240 |"}
+  - {target: -, status: hypothesis, text: "| USER32.dll | 25 | 0x00A28250..0x00A282B0 |"}
+  - {target: -, status: hypothesis, text: "| GDI32.dll | 1 | 0x00A2803C..0x00A2803C |"}
+  - {target: -, status: hypothesis, text: "| ADVAPI32.dll | 6 | 0x00A28000..0x00A28014 |"}
+  - {target: -, status: hypothesis, text: "| SHELL32.dll | 1 | 0x00A28248..0x00A28248 |"}
+  - {target: -, status: hypothesis, text: "| ole32.dll | 3 | 0x00A283C0..0x00A283C8 |"}
+  - {target: -, status: hypothesis, text: "| VERSION.dll | 3 | 0x00A282B8..0x00A282C0 |"}
+  - {target: -, status: hypothesis, text: "| d3dx9_27.dll | 25 | 0x00A28358..0x00A283B8 |"}
+  - {target: -, status: hypothesis, text: "| WSOCK32.dll | 17 | 0x00A282E8..0x00A28328 |"}
+  - {target: -, status: hypothesis, text: "- `v18_indirect_calls.csv` の `insn_text` に `call dword ptr [0x` を含む行: **26 件**（`disp` 列とアドレス一致 26/26、すべて 0xA28000〜0xA30000 帯: 26/26）。"}
+  - {target: -, status: hypothesis, text: "| 1 | 0x0120 | Op0120 | 0x00510C70 | 0x00510D42 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 2 | 0x012D | Op012D | 0x0050A400 | 0x0050A494 | 0x00A28090 | KERNEL32.dll!CreateFileA | 83 |"}
+  - {target: -, status: hypothesis, text: "| 3 | 0x012D | Op012D | 0x0050A400 | 0x0050A4A8 | 0x00A280A4 | KERNEL32.dll!SetFilePointer | 795 |"}
+  - {target: -, status: hypothesis, text: "| 4 | 0x012D | Op012D | 0x0050A400 | 0x0050A4B3 | 0x00A28174 | KERNEL32.dll!GetLocalTime | 371 |"}
+  - {target: -, status: hypothesis, text: "| 5 | 0x012D | Op012D | 0x0050A400 | 0x0050A870 | 0x00A28094 | KERNEL32.dll!CloseHandle | 52 |"}
+  - {target: -, status: hypothesis, text: "| 6 | 0x013A | Op013A | 0x00515330 | 0x005155BA | 0x00A28078 | KERNEL32.dll!InterlockedIncrement | 556 |"}
+  - {target: -, status: hypothesis, text: "| 7 | 0x013A | Op013A | 0x00515330 | 0x00515605 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 8 | 0x013A | Op013A | 0x00515330 | 0x00515627 | 0x00A28078 | KERNEL32.dll!InterlockedIncrement | 556 |"}
+  - {target: -, status: hypothesis, text: "| 9 | 0x013A | Op013A | 0x00515330 | 0x005156DB | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 10 | 0x013A | Op013A | 0x00515330 | 0x005156FB | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 11 | 0x013A | Op013A | 0x00515330 | 0x0051574D | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 12 | 0x013A | Op013A | 0x00515330 | 0x00515773 | 0x00A28078 | KERNEL32.dll!InterlockedIncrement | 556 |"}
+  - {target: -, status: hypothesis, text: "| 13 | 0x013A | Op013A | 0x00515330 | 0x00515898 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 14 | 0x013A | Op013A | 0x00515330 | 0x005158D4 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 15 | 0x0147 | Op0147 | 0x005023D0 | 0x00502457 | 0x00A28164 | KERNEL32.dll!lstrcpyA | 966 |"}
+  - {target: -, status: hypothesis, text: "| 16 | 0x0147 | Op0147 | 0x005023D0 | 0x0050249E | 0x00A28160 | KERNEL32.dll!lstrcatA | 957 |"}
+  - {target: -, status: hypothesis, text: "| 17 | 0x0148 | Op0148 | 0x00502500 | 0x00502587 | 0x00A28164 | KERNEL32.dll!lstrcpyA | 966 |"}
+  - {target: -, status: hypothesis, text: "| 18 | 0x0148 | Op0148 | 0x00502500 | 0x005025CE | 0x00A28160 | KERNEL32.dll!lstrcatA | 957 |"}
+  - {target: -, status: hypothesis, text: "| 19 | 0x014E | Op014E | 0x0050EF90 | 0x0050F25B | 0x00A28078 | KERNEL32.dll!InterlockedIncrement | 556 |"}
+  - {target: -, status: hypothesis, text: "| 20 | 0x014E | Op014E | 0x0050EF90 | 0x0050F345 | 0x00A28078 | KERNEL32.dll!InterlockedIncrement | 556 |"}
+  - {target: -, status: hypothesis, text: "| 21 | 0x014E | Op014E | 0x0050EF90 | 0x0050F362 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 22 | 0x0179 | Op0179 | 0x0050E6A0 | 0x0050E710 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 23 | 0x0179 | Op0179 | 0x0050E6A0 | 0x0050E7BB | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 24 | 0x0179 | Op0179 | 0x0050E6A0 | 0x0050E8DD | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 25 | 0x0179 | Op0179 | 0x0050E6A0 | 0x0050E912 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 26 | 0x101D | RemoveSpell | 0x00510B90 | 0x00510D42 | 0x00A2807C | KERNEL32.dll!InterlockedDecrement | 552 |"}
+  - {target: -, status: hypothesis, text: "| 1 | 0x013A | Op013A | 0x00515330 | 9 | `KERNEL32.dll!InterlockedDecrement`, `KERNEL32.dll!InterlockedIncrement` |"}
+  - {target: -, status: hypothesis, text: "| 2 | 0x012D | Op012D | 0x0050A400 | 4 | `KERNEL32.dll!CloseHandle`, `KERNEL32.dll!CreateFileA`, `KERNEL32.dll!GetLocalTime`, `KERNEL32.dll!SetFilePointer` |"}
+  - {target: -, status: hypothesis, text: "| 3 | 0x0179 | Op0179 | 0x0050E6A0 | 4 | `KERNEL32.dll!InterlockedDecrement` |"}
+  - {target: -, status: hypothesis, text: "| 4 | 0x014E | Op014E | 0x0050EF90 | 3 | `KERNEL32.dll!InterlockedDecrement`, `KERNEL32.dll!InterlockedIncrement` |"}
+  - {target: -, status: hypothesis, text: "| 5 | 0x0147 | Op0147 | 0x005023D0 | 2 | `KERNEL32.dll!lstrcatA`, `KERNEL32.dll!lstrcpyA` |"}
+  - {target: -, status: hypothesis, text: "| 6 | 0x0148 | Op0148 | 0x00502500 | 2 | `KERNEL32.dll!lstrcatA`, `KERNEL32.dll!lstrcpyA` |"}
+  - {target: -, status: hypothesis, text: "| 7 | 0x0120 | Op0120 | 0x00510C70 | 1 | `KERNEL32.dll!InterlockedDecrement` |"}
+  - {target: -, status: hypothesis, text: "| 8 | 0x101D | RemoveSpell | 0x00510B90 | 1 | `KERNEL32.dll!InterlockedDecrement` |"}
+  - {target: -, status: hypothesis, text: "- 0x013A Op013A (0x00515330): `KERNEL32.dll!InterlockedDecrement` x6, `KERNEL32.dll!InterlockedIncrement` x3"}
+  - {target: -, status: hypothesis, text: "- 0x012D Op012D (0x0050A400): `KERNEL32.dll!CreateFileA`, `KERNEL32.dll!SetFilePointer`, `KERNEL32.dll!GetLocalTime`, `KERNEL32.dll!CloseHandle`"}
+  - {target: -, status: hypothesis, text: "- 0x0179 Op0179 (0x0050E6A0): `KERNEL32.dll!InterlockedDecrement` x4"}
+  - {target: -, status: hypothesis, text: "- 0x014E Op014E (0x0050EF90): `KERNEL32.dll!InterlockedIncrement` x2, `KERNEL32.dll!InterlockedDecrement`"}
+  - {target: -, status: hypothesis, text: "- 0x0147 Op0147 (0x005023D0): `KERNEL32.dll!lstrcpyA`, `KERNEL32.dll!lstrcatA`"}
+  - {target: -, status: hypothesis, text: "- 0x0148 Op0148 (0x00502500): `KERNEL32.dll!lstrcpyA`, `KERNEL32.dll!lstrcatA`"}
+  - {target: -, status: hypothesis, text: "- 0x0120 Op0120 (0x00510C70): `KERNEL32.dll!InterlockedDecrement`"}
+  - {target: -, status: hypothesis, text: "- 0x101D RemoveSpell (0x00510B90): `KERNEL32.dll!InterlockedDecrement`"}
+値表: claims.tsv#1072-1135, targets.tsv
 
 # V29: 台帳ハンドラから呼ばれる IAT エントリの解決（Oblivion.exe v1.2.0416 Steam版）
 

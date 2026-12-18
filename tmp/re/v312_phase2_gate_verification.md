@@ -158,6 +158,7 @@ claims:
   - {target: 0x4651C3, status: hypothesis, text: "3. **pass2 呼称の訂正**: pass2 の唯一 caller ＝ `0x4651C3`（`FUN_00465130` 保存オーケストレータ内）→ **pass2 は保存直前実行**。「LoadGame pass2」と呼称した v289 系記述は**誤り**（詳細仲裁＝v317 §4-3）。"}
   - {target: 0x45CC60, status: hypothesis, text: "5. **教訓追加: off-by-pad 第 7 例 ＝ `0x45CC60`**（既知 6 例に追加: 0x466D4D/0x5AE18D/0x44F3C1/0x51B484/0x45B300/0x452330）。"}
   - {target: 0x24, status: hypothesis, text: "1. **「size = offset 38 起点・total = 38+size」は誤り** — **実 size field ＝ u32@34（実測 147,521）**。`38 + size = 147,559` は **ヘッダ+thumb ブロック終端と完全一致**（＝v307 の `0x24+len+len+thumb` 式を実測確定）。**ファイル総長（836,742）と一致する u32 はファイル内 0 件 [確定負]**（payload 689,183B は size に含まれない）。"}
+値表: claims.tsv#22462-22611, targets.tsv
 
 # v312_phase2_gate_verification.md — B-1 Phase2: v311 §6 リスト 12 件の EXE 静的検証（L1・日本語報告）
 

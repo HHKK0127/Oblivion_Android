@@ -81,6 +81,7 @@ claims:
   - {target: 0x03, status: hypothesis, text: "- 妥当性チェック: ①`0x03` error=`inventory object`⇔`FUN_00469520` の byte-set switch — ②`0x15` error=`object`⇔RTTI `TESForm→TESObject` cast — ③A=1={Integer,Float,Stage}⇔variable 許容（script variable が存在する型）⇔error 文言 — ④`id=type+1`（0..0x24 全一致）⇔type 0x25 のみ不一致＝表末尾 — ⑤unannotated stub の docs grep 0 hits⇔docs body 22行 vs machine 47KB — ⑥`0x40A29D` への branch 0 件⇔fall-through — **六方向矛盾なし**（④の末尾1件のみ [部分確定]）。"}
   - {target: 0x9E62B0, status: hypothesis, text: "- docs との不整合: **①docs に function 欠落が実在 [確定]（gap `0x9E62B0→0x9F1C00` で ≥64 個の未注記 registration stub を machine 実読＋docs grep 0 hits で実証、aggregate で下限1737 candidates）**／②v438 ruling の「flag B=1,2,3... incrementing」記述は **`+4` u32（type+1）の誤読と訂正（B は二値）**／③v437 ruling は本裁定と整合（不整合なし）。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x10, status: hypothesis, text: "6. **`[reg+disp]` の provenance は「直書き0件＋lea 0件」なら out-param 経由を疑う**（push 前後の displacement 別名も忘れない：push 前 `X` ＝ push 後 `X+0x10`）。"}
+値表: claims.tsv#28980-29052, targets.tsv
 
 # v439 — type handler 差（0x03 vs 0x15）・flag A/B semantic・docs 欠落 census の裁定（V-439-1..3 完遂・派生残点第31弾）
 

@@ -138,6 +138,7 @@ claims:
   - {target: 0x403B00, status: hypothesis, text: "- **`python \"%TEMP%\\opencode\\v191_verify.py\"` → 37/37 PASS**（生バイト 15 件: 0x403B00 の 0x0B 書込・sin/cos/SSE jmp 4 経路・_initterm 定数・0x42F60F/610 境界・0x59A238・0x58C2FE・0x497C10 setter・command7/8 push・0x4842FA call 等 / 数値 8 件: [0xB135C0]=1・[0xB135C8]=0.25f・XCU ポインタ・floor/ceil 定数・slot 値 / 台帳照合 6 件: cc(sin=69, cos=98, _sin=0, _cos=0, 0x985A00=19, 0x987C00=3) / 参照走査 4 件: find_dword(0xA41D00)=0・_hypot 呼手 0・E8 各 1 件 / 文字列 4 件: RTTI/`.?AVTESForm@@`・sVideoChange・sInvalidPickpocket・bAllowConsole name）。初回 2 FAIL は検証スクリプト側の期待バイト長記述ミス（実バイナリと照合して修正、分析結論には影響なし）。"}
   - {target: 0x985A00, status: hypothesis, text: "- CRT: floor/ceil は math.h へ畳み込み（0x985A00/0x987C00 は再実装不要）、sin/cos/exp は主入口（0x986300/0x986000/0x9866BC）経路を単一化、atan2/hypot/ldexp/modf は実装不要（atan2 は math.h、他 3 つは死コード）。"}
   - {target: 0xFAE, status: hypothesis, text: "- UI: user0 は SetTraitFloat(0xFAE, 2.0/1.0) の bit0 同期（0x596067 帯）で画面モードを表現。runtime メッセージ form 群は GMST 経由（ESM で差し替え可能）— 移植側でも既定文テーブル + オーバーライドの構造を踏襲。"}
+値表: claims.tsv#12735-12864, targets.tsv
 
 # v191 — engine/gameplay 残点束（v184 §5 の10件 + v185 §4 の10件）の解析
 # =====================================================================================

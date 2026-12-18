@@ -19,6 +19,7 @@ claims:
   - {target: 0x58BEE0, status: hypothesis, text: "| V-576-2 | `0x58BEE0`（連番名テンプレ展開）と `0x58D2F0`（XML 値解決）の完全同定＝**entity 223 個の実行時消費者の全容** | 中 |"}
   - {target: 0x58B040, status: hypothesis, text: "| V-576-3 | `0x58B040` の id 採番 `word[0xB13BCE]+0x2710`（10000〜）とノード配列 `0xB3B0B0`（16B/ノード・atexit `0x589880`/0x1c/0x10）の構造 | 低 |"}
   - {target: 0x58A0A0, status: hypothesis, text: "`v576_1`（setter `0x58A0A0` decode＝`&`/`_`/英字分岐・`[0xB13BC4]` insert・callers＝`0x58A1C0`×223）／`v576_2`（`[0xB13BC4]` refs＝3・getter 候補 `0x58B040` head・atexit `0xA24A40`＝`[0xB3B0B0]` ノード配列）／`v576_3`（getter callers＝2関数・getter 後半＝id 採番 `+0x2710`・`0x589F20`）／`v576_4`（2 consumer の文脈＝`'%s%i'` 連番／`0x588EF0` f2i）／`v576_5`（**2段 vtable call `mov reg,[reg+0x14];call reg`＝331件**・UI menu 系 head 分布・contexts 25件）／`v576_6`（**`0xFA2` バイト列全走査＝3件**）／`v576_7`（**E8+E9 併走査＝`0x587D20` は open 内1件のみ・`0x591C50` 直接0件・`0x42703E` 実体 land 失敗**）。全 7 本 EXIT=0。"}
+値表: claims.tsv#33035-33045, targets.tsv
 
 # v576 — V-575-1 の探索（[未確定] 継続）: entity 機構の確定と「open 成功呼び出しの全系統未検出」矛盾の記録（ai-todo #166 フォロー）
 

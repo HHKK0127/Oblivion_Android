@@ -65,6 +65,7 @@ claims:
   - {target: 0x5480A0, status: hypothesis, text: "- **`iLevelUp01Mult`〜`08Mult` の個別既定値**は未読（`09Mult`/`10Mult` のみ editorID を確認）。`0x5480A0` が引くスロットが `01..10` であることは editorID から `[部分確定]`。"}
   - {target: 0x548030, status: hypothesis, text: "- 手順: GMST スロットの書き手全件（即値 grep）＋ editorID 文字列解決 → 領域の関数分割 → `0x548030` の caller 実引数 → `0x985B70` の素性 → 結果の格納先。"}
   - {target: 0x548030, status: hypothesis, text: "- 帰結: `0x548030` の bool 分岐は **`fSkillUseSpec/Major/MinorMult` を選ぶ SkillUse 式**であり、`#244` の NewFormula 仮説は否定。`app/` は未編集、commit なし（メインが代行）。"}
+値表: claims.tsv#42852-42908, targets.tsv
 
 # v774 — `0x548020`〜`0x548200` 派生値計算関数の一族（`0x548030` の bool 分岐＝何の新式か）
 

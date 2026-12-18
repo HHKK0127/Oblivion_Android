@@ -33,6 +33,7 @@ claims:
   - {target: 007074B0, status: hypothesis, text: "- 妥当性チェック: ①`FUN_007074B0` の store3経路⇔callers の clear/attach/set — ②`FUN_0070B250` の `[+0xB0]`/`[+0xB6]`⇔v405 の `children[+0xb0]` — ③`child[+0x1C]=0`⇔dtor clear 経路⇔ctor0初期化（v423）— **三方向矛盾なし**。"}
   - {target: 007074B0, status: hypothesis, text: "- docs との不整合: **v423 ruling §1「`FUN_007074B0`＝single-line setter」は本裁定で訂正**（実体は refcounted setter・`0x70750F/0x70751B` は tail 経路）。docs/GT 反映時は v423 注記を併せて整理・#47/#20 一括。"}
   - {target: 0x1C, status: hypothesis, text: "3. **`puVar1[7] = 0`（dword index）＝`[+0x1C]` clear** — decompiled のインデックス表記は byte×4 換算でフィールドに直訳する。"}
+値表: claims.tsv#28483-28507, targets.tsv
 
 # v424 — `[+0x1C]` の refcounted setter と attach 経路の裁定（V-424-1 部分解・派生残点第16弾）
 

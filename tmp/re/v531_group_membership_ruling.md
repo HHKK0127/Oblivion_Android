@@ -79,6 +79,7 @@ claims:
   - {target: 0x30, status: hypothesis, text: "- **移植側の membership 実装は「基底＋override」の2層**：基底 `TESForm +0x30`（top-level の型順序）だけでは不十分で、**CELL/WRLD/TOPIC/TOPICINFO/REFR/Actor 系は `+0x30` を完全に置換**する（CELL は groupType 0..10、WRLD は 0..7、REFR 系は 8..10 専用、TOPIC 系は 0 と 7）。基底だけ実装するとセル配置と子グループの往復が壊れる。"}
   - {target: 004CE1A0, status: hypothesis, text: "- **`FUN_004CE1A0` は「親ヘッダ descriptor から自分の子ヘッダを組み立てる」唯一の CELL builder**。移植側は descriptor `{parentKind@0xc, parentLabel@8}` 相当を保持し、§2.7 の表どおり `{label, groupType}` を選ぶ。"}
   - {target: 00b06048, status: hypothesis, text: "- `DAT_00b06048='CELL'`／`DAT_00b06084='WRLD'`／`DAT_00b06138='TOFT'` は `0xB05E04` 表 f1 スロットの named グローバル（実行時充填 packed 4CC）。"}
+値表: claims.tsv#31473-31543, targets.tsv
 
 # v531 — `+0x30` の実 call site 全3箇所（基底委譲は top-level のみ）・`TESObjectCELL` vtable `+0x30`/`+0x34`/`+0xC0` の groupType 判定と生成・groupType 6/7/8/9 の builder 特定・packed 4CC グローバル 3点・TESForm vtable `+0x78`〜`+0xB8` identity（V-531-1..3 完遂・旧残点 V-406-3 継続第61弾）
 

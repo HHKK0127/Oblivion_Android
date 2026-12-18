@@ -31,6 +31,7 @@ claims:
   - {target: 00B33A98, status: hypothesis, text: "- 妥当性チェック: ①`DAT_00B33A98+0xCD4`⇔global gate（v474 TLS pattern と同型の per-thread/global 混在）— ②`param_2+8` bit14⇔v473 bit 判定系（`>>14 &1`）— ③`push 1; push ecx; mov ecx,eax`⇔thiscall 3引数（docs 表示2引数＋implicit this）— ④alloc `0x7C`⇔v470 NorthMarker alloc 系（`0x7C`=124B）— ⑤`FUN_004B2B80`⇔v470 list link fn — **五方向矛盾なし**。"}
   - {target: 0xD8, status: hypothesis, text: "3. **singleton 構築 pattern（alloc→ctor→`+0xD8` set name→list link）が再現**されるたびに「marker 系 singleton」と即分かる（v470→v492 の再現）。"}
   - {target: 0x4D0E74, status: hypothesis, text: "4. **push 数 census（4push vs 2push）が別呼び出し形を分離**する（`0x4D0E74` site の残点化根拠）。"}
+値表: claims.tsv#30479-30501, targets.tsv
 
 # v492 — notify 本体 gated 実行・`FUN_004CBA80` arg3＝`1`・第2 marker singleton の裁定（V-492-1..3 完遂・旧残点 V-406-3 継続第22弾）
 

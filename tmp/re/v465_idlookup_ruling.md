@@ -35,6 +35,7 @@ claims:
   - {target: 00420C40, status: hypothesis, text: "1. **「A fn が B fn を引数定数で直呼び」のとき、B の identity は A の decompiled で即決できる**（`FUN_00420C40`→`FUN_0041E210(0x4C)`）。"}
   - {target: 0x5d, status: hypothesis, text: "2. **id lookup の bound（`param_2 < 0x5d`）と table offset（`+0x10+id*4`）が id 系統の設計を語る** — byte id・per-thread・93種 bound。"}
   - {target: 0x34, status: hypothesis, text: "5. **docs mentions の件数（258件）と id 定数呼び出し列挙が「lookup の利用頻度と id 系統」の裏付け**（`0x34/0x15/0x30/0x49/0x31`…）。"}
+値表: claims.tsv#29733-29759, targets.tsv
 
 # v465 — `FUN_0041E210` id lookup・`FUN_00420C40` float 取得・flag setter の裁定（V-465-1..3 完遂・旧残点 V-406-3 継続第2弾）
 

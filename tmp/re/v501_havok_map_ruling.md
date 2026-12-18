@@ -36,6 +36,7 @@ claims:
   - {target: 0x60, status: hypothesis, text: "1. **map/list の型は「残存要素の warning 文字列」で決まる** — `\"LoadHavokData()…still has elements in the map\"` の1行が `param_1+0x60` の identity を確定（**error/warning 文言法の map 版＝v456/v484/v487 に続く4度目**）。"}
   - {target: 00b34d90, status: hypothesis, text: "3. **sink の identity は「その sink を使う log 呼び出し」で決まる** — `*DAT_00b34d90` の `virtual+0x18`（文字列出力）で **v484 残点（sink 正体）に部分回答**。"}
   - {target: 0x4B, status: hypothesis, text: "5. **`0x4B`（FormType 75）や alloc `0x1C`（28B）の定数が「type 判定＋object size」の情報源**（v441/v469 に続く定数読みの反復）。"}
+値表: claims.tsv#30665-30692, targets.tsv
 
 # v501 — `param_1+0x60` list＝Havok data map・sink `+0x18` log call・`FUN_00496D50` 引数対応の裁定（V-501-1..3 完遂・旧残点 V-406-3 継続第31弾）
 

@@ -32,6 +32,7 @@ claims:
   - {target: 004CD960, status: hypothesis, text: "- **決定打の作り**: (i) **get/set の E8 census で consumer を全列挙**（get3件/set1件）→ (ii) **set caller（`FUN_004CD960`）の context decode で `+0x8` flag `0x400` 判定と CLAS 比較を発見** → class form 系と推定 → (iii) **get caller（`FUN_004CCE20`）の `fmul` で「乗算に使う float」であることを確認** → (iv) top-band は signature 行を docs から一括取得。"}
   - {target: 004CCE00, status: hypothesis, text: "- 妥当性チェック: ①`FUN_004CCE00/4CCE20`⇔v464 確定の class form float 計算系 — ②`FUN_004CD960` の `call 0x6ECC80`（CLAS getter）⇔`cmp eax,esi`（class 比較）— ③`fmul`⇔float の乗算利用 — ④11帯 signature⇔v464 histogram 上位帯と一致 — **四方向矛盾なし**。"}
   - {target: 0x400, status: hypothesis, text: "2. **set caller の直後命令（flag テスト＋他 getter 呼び出し）が「何の系統の値か」を語る**（`test [esi+8],0x400`＋`call 0x6ECC80`⇔class form 系）。"}
+値表: claims.tsv#29786-29809, targets.tsv
 
 # v467 — id `0x4C` float consumer（class form 系）と top-band signature の裁定（V-467-1..3 完遂・旧残点 V-406-3 継続第4弾）
 

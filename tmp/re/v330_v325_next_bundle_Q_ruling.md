@@ -37,6 +37,7 @@ claims:
   - {target: 0x6B6B90, status: hypothesis, text: "| 非IAT間接call | [部分確定] | `0x6B6B90`／`0x4FBB60`の実先、class不明global28、非global450。#91専有帯は解除後に再評価。 |"}
   - {target: 0x447050, status: hypothesis, text: "| 0x447050 xor帰属 | [部分確定] | 21 readerのdef-use全文、入力算出ゼロと返値失敗の分離。実データ失敗は動的ゲート。 |"}
   - {target: 0x459AF7, status: hypothesis, text: "2. v335の`0x459AF7 mov ebx,[esp+0x98]`をarg2とする旧記載は、v336でarg1（form/object ID）へ訂正済み。本束はv336訂正を採用し、v325対象の根拠として再利用しない。"}
+値表: claims.tsv#24694-24722, targets.tsv
 
 # v330 — #94 / v325 由来 次束Q（6残件）裁定
 

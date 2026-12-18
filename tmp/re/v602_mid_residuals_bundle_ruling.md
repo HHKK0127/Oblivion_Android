@@ -43,6 +43,7 @@ claims:
   - {target: 0x34, status: hypothesis, text: "- **V-559-1/4【低】**: health(AV8) の p1 供給箇所／`[item]+0x34` bit0/bit3 のフラグ名。"}
   - {target: 0x5CC8BA, status: hypothesis, text: "- **V-567-2/3【低】**: Brow・Main の2箇所目重複理由／`0x5CC8BA` の更に深い分岐。"}
   - {target: 0x589930, status: hypothesis, text: "- 主要生バイト: `0x589930`（`__mbscmp` 名完全一致木探索・`ret 4`）／`0x5C4340`（`cmp eax,-1`→カウンタ）／`0x5CCA77`（名前検証＋`'%s %s?'`）／`0x5CC8BA`〜`0x5CCBF4`（id98 Random act）／`0x5BCDD0`（`[+0xB0]=base+id-4`）／`0x5C7070`／`0x5C5C30`。"}
+値表: claims.tsv#33787-33821, targets.tsv
 
 # v602 — 中優先残点クローズ: `0x589930` シグネチャ・RaceSexMenu act 本体（`0x5C7070`/`0x5C5C30`）・AddPane id 採番・id98 特別 act・得点応答バイト・StatsMenu 派生残点（ai-todo #96/#161/#162/#157 フォロー）
 

@@ -24,6 +24,7 @@ claims:
   - {target: 0x33, status: hypothesis, text: "- **V-546-1 完遂＋訂正**: `4E4A10` は 1043 caller の汎用 NiTArray grow（v545 の「0x33 singleton 専用ヘルパ」は誤り→訂正）。0xB3A708 は「型索引 0x33 用スロット配列」。"}
   - {target: 0xB3A708, status: hypothesis, text: "1. `0xB3A708`（型索引 0x33 スロット）の manager 実体（スロット配列の台帳 `0xB13948` 等との関係／CRT init での初期化）【中】"}
   - {target: 0x18, status: hypothesis, text: "2. `Menu` vtable `+0x18`/`+0x1C`（`0x890B90` 同一実装）の役割＋`0x60CF60` no-op スタブが 8 slot を占める理由【低】"}
+値表: claims.tsv#31995-32010, targets.tsv
 
 # v546 — メニュー名の 2 map の用途確定（**`0xB13948`＝`NiTMapBase<NiTPointerAllocator<I>, const char*, XMLStorage*>`／`0xB1395C`＝`NiTMapBase<..., const char*, BuildStorage<Tile>*>`（RTTI 実測）**）・**`FUN_004E4A10`＝1043 callers の汎用 NiTArray grow/set ヘルパ（v545 の「0x33 singleton 専用」を訂正）**・**`Menu` vtable `0xA696DC` の slot 実測**（V-546-1..3 完遂・旧残点 V-406-3 継続第76弾）
 

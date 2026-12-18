@@ -127,6 +127,7 @@ claims:
   - {target: 0049a200, status: hypothesis, text: "- **probe 一覧（18 本・すべて v327_ prefix・v322 は流用のみ）**: 1(FUN_0049a200 events/prologue/ECX/fn-end/CC) / 1b(ループ窓・[esp+0x18]・caller E8 修正・兄弟ガード) / 2(92サイト分類・indexer/Y census) / 2b(indexer args・[reg+0x30] origin・head 集計) / **2c(indexer args 正確化=const(1,1)全数・Y 側 via-idx)** / 3(投入チェーン census・FUN_00444FB0/00444C70) / 3b(pass 直前ゲート・origin 遷移 context) / 3c(je 0x44556B 同定・0xB33A69) / 3d(FUN_004430F0 全体・flag 解除) / 4(xref・BSS・dump 値) / 4b(4-dword 配列 xref・docs grep) / 5(幾何・range/module contain) / **5b(dump パーサ交差検証=v322_9 一致)** / 5c(デスクリプタ誤りの根因特定) / 6(ヘッダ再検証・イベントログ) / 7(パッチ窓・分岐走査・Design A 検算) / 7b(偽陽性解消・代替 pad・epilogue 安全性・第二書手) / 7c(callee body・Design C)。"}
   - {target: 0xC0, status: hypothesis, text: "- **内部整合**: ①E8 census 92=92（v327_2 再現 = v322_2_census 92 行）②docs head 56 関数集計=56 行 ③GetCellY 94・indexer 40・via-idx X=3/Y=3 ④dump globals が v322_9 と4/4一致（EEC/EF0=0、DCC 値一致）⑤幾何検算 base+0xC0==EBX True・(5*1+1)*8==0x30 True ⑥イベントログ4件 ↔ dump 4本の時刻対応 4/4 ⑦Design A の patch/cave 長=窓/pad 厳密一致 True・分岐目的3/3 一致。"}
   - {target: 0x49A000, status: hypothesis, text: "- **帯遵守宣言**: 深解析は0x49A000-0x49B000 / 0x40D000-0x445000 / 0x4C0000-0x4E0000 のみ。帯外は census（地址）・caller 隣接浅層 window・浅層 xref・docs 参照に限定（0x7DCBxx 第二書手は ±0x30B の浅層 disasm）。**逸脱: なし**（イベントログ照会のみ帯外への読み取り専用照会として §0 に明記）。v318 自帯（0x405090/0x4050DA/0x4054AD）は一覧・VA・args のみで深追いなし。"}
+値表: claims.tsv#24427-24545, targets.tsv
 
 # v327: v324 クラッシュ解析の新規残件 7 件の裁定（ai-todo #91 / 次束N）
 

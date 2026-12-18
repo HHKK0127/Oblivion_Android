@@ -10,6 +10,7 @@ created: 2026-12-08
 split: none
 claims:
   - {target: 0x1200, status: hypothesis, text: "- 実機: `emulator-5554`（1920x1200）。chargen Main を表示（タブ Race/Face/Hair ＋ Eyes/Age/Complexion/Done）。"}
+値表: claims.tsv#38742-38742, targets.tsv
 
 # v708 — 押下マーカー tail のフレーム実測（#234 ③ / t#228 の直前検証）
 

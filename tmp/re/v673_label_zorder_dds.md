@@ -7,6 +7,9 @@ targets: 0x558
 evidence: 本文参照
 created: 2026-12-03
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 原作 `race_window`（500x558）が `race_background` を不透明 quad で覆うか（EXE のメニュー描画順）。"}
+値表: claims.tsv#37343-37343, targets.tsv
 
 # v673 — ラベル下の描画スタック（Z 順）と DDS デコーダ実現性
 

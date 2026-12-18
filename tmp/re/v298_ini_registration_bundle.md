@@ -34,6 +34,7 @@ claims:
   - {target: 0x453, status: hypothesis, text: "2. pass2 bit1 の生成側（セーブ書側 0x453xxx 帯で 0x2 マスクの store 有無の網羅再確認）"}
   - {target: 0xB35574, status: hypothesis, text: "3. 0xB35574 単例マップの所有者名（0x4055E0 母体のクラス同定・RTTI needle 帯 0xB05xxx TD 26 種の一覧化）"}
   - {target: 0x419A70, status: hypothesis, text: "`v281_i1..i8.py` 再実行 EXIT=0（i8 のみ pipe 実行・EXIT=0）。内部整合: (3) の 0x419A70=SEH 0x9AB578 ファミリ＝v288(v064-4) の EH 5件分類と一致・0x981630=memset＝CRT ライブラリ帯・(4) スロット連続は v282 walk ループの開始 0xA283D0 後方 0x5A8 バイト地点＝テーブル有効域内。件1 の否定 3 件はいずれも**関数先頭/memset サイズ/jump table 隣接 case**という構造的否定（アドレス一致の誤帰属を命令証拠で潰した）。既存 tmp/re・docs・GT・ソース無編集、ESM/git 非接触。"}
+値表: claims.tsv#21353-21378, targets.tsv
 
 # v298_ini_registration_bundle.md — serial 281（INI登録/パサ低位ビット束・5件）
 

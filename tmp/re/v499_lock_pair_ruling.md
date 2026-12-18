@@ -31,6 +31,7 @@ claims:
   - {target: 0xffffffff, status: hypothesis, text: "1. **lock/資源管理系は「acquire/release/lookup/set」の4 fn に分解できる** — release の値（`0, 0xffffffff`）が acquire（`thread, 1`）と対になっていれば対の完成（**args の対応が identity を決める**）。"}
   - {target: 0xB33B00, status: hypothesis, text: "3. **docs grep 否定側（v497/v498 の8/8）から machine census へ転換** — `0xB33B00` refs（2281）→`[reg+0x18]` write 近接（122）の**2段絞り込み**で候補を機械的に揃える（**docs で拾えない間接 store の標準手法**）。"}
   - {target: 0xB33B018, status: hypothesis, text: "4. **absolute 形（`[0xB33B018]`）0件の否定側が「間接経由確定」の裏付け**（machine 形の分類を census に含める）。"}
+値表: claims.tsv#30614-30636, targets.tsv
 
 # v499 — lock release/lookup/set sub 完結・`+0x18` machine writer 122件候補の裁定（V-499-1..3 完遂・旧残点 V-406-3 継続第29弾）
 

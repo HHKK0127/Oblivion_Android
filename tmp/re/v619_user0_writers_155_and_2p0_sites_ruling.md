@@ -23,6 +23,7 @@ claims:
   - {target: 0xB38F70, status: hypothesis, text: "- `0xB38F70..0xB39068` の 31 件は、**ラベル文字列**（`string`(0xFDE) や user\\* の文字列側へ行く）と**ページ識別子**（user0 の比較相手／`onlyif` の `eq` 右辺）が混在。"}
   - {target: 0x585190, status: hypothesis, text: "- `callers_of(0x585190)` = 46。"}
   - {target: 0xFAE, status: hypothesis, text: "- 全 322 が `push 0xFAE` 形（mov/cmp 形 0）。"}
+値表: claims.tsv#34486-34500, targets.tsv
 
 # v619 — 数字の是正と V-618-1/2 の決着: `0xFAE` 完全表（322 一致）・真の引数窓で書き手 **155**・user0=2.0 の書き手 **29 箇所**・汎用フラグ仮説の支持
 

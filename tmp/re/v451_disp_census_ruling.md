@@ -30,6 +30,7 @@ claims:
   - {target: 0x523F40, status: hypothesis, text: "3. 【低】**`0x523F40` の各 subobject（`+0xC4/+0x44/+0x68/+0xE4/+0x54`）の正式名**（RTTI/field 検査）＋ `flag bit3`/`[+0x104]` の意味。"}
   - {target: 0x1C, status: hypothesis, text: "- 妥当性チェック: ①disp32=0⇔disp8=1602（`+0x1C < 0x80` は disp8 常時可用＝encoding 論理）— ②`case 8..11`⇔`FUN_005EAD00` の `index-8<4`（v450）— ③`+0x284/+0x288` virtual⇔`DAT_00b333C4` 側の `+0x284` docs 呼出（v447/v448）と整合 — ④sub-call 6件 signature⇔`int*` stream 引数（LoadGame 文脈）— **四方向矛盾なし**。"}
   - {target: 0x284, status: hypothesis, text: "5. **既知の virtual slot（`+0x284/+0x288`）は docs mentions と machine 呼出の2系統で整合確認**（v447 の Player virtual 群と接続）。"}
+値表: claims.tsv#29383-29404, targets.tsv
 
 # v451 — `[reg+0x1C]` 形式別 census 完了・AV special path・sub-call identity の裁定（V-451-1..3 完遂・旧残点群移行第5弾）
 

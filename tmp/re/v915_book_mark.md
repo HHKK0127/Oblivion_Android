@@ -19,6 +19,7 @@ claims:
   - {target: 0x840, status: hypothesis, text: "- bbox は **70x840 @ (0,0)**（既知値と一致）。幅 70 との差は 0。原点は (0,0) なので UV オフセット停止条件は不発。`[部分確定]`（実行で観測）"}
   - {target: 0x840, status: hypothesis, text: "- 注: 画布は 128x1024 で内容は左上 70x840。右 58 列・下 184 行は alpha==0。`[部分確定]`（実行で観測）"}
   - {target: 0x840, status: hypothesis, text: "- 栞を描画する設計にする場合は、要素が存在しないので位置・サイズ（depth / x / y / width / height / visible）を人間が決める。DDS 側の実測値は bbox 70x840 @ (0,0)、画布 128x1024、alpha>0 16.9792%。"}
+値表: claims.tsv#46740-46750, targets.tsv
 
 # v915 — 栞（book_mark）の位置と描画条件（Lane E）
 

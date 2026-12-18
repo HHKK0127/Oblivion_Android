@@ -78,6 +78,7 @@ claims:
   - {target: 0x504050, status: hypothesis, text: "- `probe_harness.py selftest` = **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl。着手時・完成直前の 2 回）。"}
   - {target: 0xE, status: hypothesis, text: "- **内部整合**: 0xE bit 読手（逆アス `shr/test`＝1 経路）＋ byte 読手（0x413470＝1 経路）＝2 経路を本文 §2-1 で一致。SEFF Finish 条件（bit11==0 OR bit1==1）＝ v188 と 1 件一致。apparatus 品質 getter callers 9 件（cache と E8 全走査）＝ 9 一致。charge 書手 callers 1 件（0x5D55CB）＝ 1 一致。RTTI 名 4 件（TESQualityForm/TESForm/TESObjectREFR/AlchemyItem）を v197b_02 で直接確認。"}
   - {target: 0xE, status: hypothesis, text: "移植では毒/SEFF/charge の3系統を独立モジュールに分けるのが妥当。（1）毒 flags 0xE は ActiveEffect オブジェクトの dword +0x14 フィールドとして保持し、tick（FUN_0068E670 相当）の毎回、bit1/bit2 を atomic にテスト→未立ならサブ効果を生成して立てる、という冪等ガードにすることで、元 exe と同じ「初回のみ生成・以降スキップ」特性を再現できる（double-apply バグ回避の要点）。byte 単位の「非0=毒」判定（0x413470）は毒効果の成否確認用として別建てする。（2）SEFF Finish はグローバルの inhibit/enable ビット（bit11/bit1）の論理和で gate する1関数に集約し、ビット操作は portable なビットマスク定数に置き換える（0xB333B00 という絶対アドレス依存を排する）。（3）エンチャント charge は「ソウルジェム +0x74 バイト × magnitude(int)」の 2 項式なので、UI 更新（FUN_005D5470 相当）から純関数として呼び出し可能にすればよく、スキル・素材由来の項を追加しない（元 exe に存在しない）。apparatus 品質は TESQualityForm +4 の float を 4 スロットぶん保持し、倍率式（未解明 §4-3）が確定するまで UI 表示のみに留めるのが安全。実装は本タスクの範囲外（分析専任）。"}
+値表: claims.tsv#13441-13510, targets.tsv
 
 # v197_magic_residuals2.md — magic 残点束 V184（毒0xE読手 / 0x484DF0・0x484E50命名 / SEFF Finish条件 / 0x413470 / charge式）
 

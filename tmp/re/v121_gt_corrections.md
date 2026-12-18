@@ -225,6 +225,7 @@ claims:
   - {target: 0x504050, status: hypothesis, text: "| `probe_harness.py selftest` | 4/4 PASS | **4/4 PASS**（2026-10-26 本セッションで実行: `bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl=0x504560`） |"}
   - {target: 0x46B800, status: hypothesis, text: "| `0x46B800` / `0x46AB00` / `0x5E4440` / `0x64B090` / `0x977C50` / `0x69D990` の本文 | b14 の記載と一致 | **一致**（§1 に逆アセンブル原文） |"}
   - {target: 0x18C, status: hypothesis, text: "| `+0x18C` → `process[vt+0x36C]` 転送 | b14 §1.2 の主張 | **一致**（`0x5E0EC0` 本文で `jmp edx` を確認） |"}
+値表: claims.tsv#5902-6118, targets.tsv
 
 # V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）
 

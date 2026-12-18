@@ -91,6 +91,7 @@ claims:
   - {target: 0xB3BA80, status: hypothesis, text: "8. 0xB3BA80/0xB3BA9C の whole-file imm32 走査（file_off 0x24FA7A/0x24FA90/0x2547F3 / 0x24FA16/0x24FAA3/0x2548B5/0x2548FB）が VA 変換（.text raw 0x400C00）と過不足なく一致（追加リファレンス無し）。"}
   - {target: 006505D0, status: hypothesis, text: "9. FUN_006505D0 の E8 呼び出し 0 件と `FUN_006553E0` @0x655473 の `push 0x6505d0`（関数ポインタ渡し）が整合。"}
   - {target: 0xB3BA80, status: hypothesis, text: "- **証跡（すべて `%TEMP%\\opencode/`・本タスク生成）**: `v227_lib.py`（RTTI/func ヘルパ）/ `v227_2.py`（DE980 全文+callers）/ `v227_3.py`（DE980 tail+メニュー文脈）/ `v227_4.py`（0xB3BA80/9C 参照+0x446C30/0x446CB0+FUN_006505D0 全文）/ `v227_5.py`（**FUN_00678750 全文+callers**）/ `v227_6.py`（**formType 0x0C ctor 走査+RTTI+dispatcher+ESCE/MGEF fourcc**）/ `v227_7.py`（FUN_00417220 全文+登録列 45 件窓）/ `v227_8.py`（FUN_006553E0 全文+callers+初値）/ `v227_9.py`（**TESFurniture ctor RTTI+EffectSetting ctor 全文+dispatcher 0x44E000 帯**）/ `v227_10.py`（名称文字列+登録列 tail+callers）/ `v227_11.py`（**述語 0x4AE590/0x4AE5A0 全文+0x41B820+FUN_004DBAE0**）/ `v227_12.py`（**登録列機械デコード 95 件**）/ `v227_13.py`（**RTTI 再確認+TESFurniture vtable**）/ `v227_14.py`（FUN_006553E0 消費ループ+whole-file 走査+678750 tail）/ `v227_15.py`（**ENCH/ALCH/SpellItem ctor+compare+bit23 伝播/適用帯文脈**）/ `v227_16/17.py`（登録列 tail 66 件+type ディスパッチ+FURN 工場）/ `v227_18.py`（FURN ローダ+FUN_004190C0）＋対応 `v227_*_out.txt`。"}
+値表: claims.tsv#15115-15197, targets.tsv
 
 # v227_opcode_gt_names9.md — opcode/GT 殘点 第9束（V-221-1..8）
 

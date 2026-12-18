@@ -104,6 +104,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "- v679 `tmp/re/v679_wrap_rules.md` §1/§2/§4/§5（分割規則・行数上限 `params+0x14`・タブ・VT・`~` 非表示）。"}
   - {target: 0xc, status: hypothesis, text: "- B-1b/B-1d `tmp/re/v721_text_draw_canon.md`（ctor `+8/+0xc/+0x14/+0x10`、`0xFD5` の clamp と inout）。"}
   - {target: 0x575ED0, status: hypothesis, text: "- 本便: `objdump_text.txt` 実読（`0x575ED0`〜`0x57628A`、`0x5762D1`〜`0x5762EA`）。slot は `out/v679_02.txt`（`0x575C10`/`0x57625E` = E−1160）で照合。"}
+値表: claims.tsv#40483-40578, targets.tsv
 
 # v736 — 折返し分割の適用点と v679 接続（B-2）
 

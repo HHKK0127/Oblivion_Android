@@ -29,6 +29,7 @@ claims:
   - {target: 004492E0, status: hypothesis, text: "- docs との不整合: **①v469 ruling「`FUN_004492E0`＝TESObjectSTAT ctor」→ 本裁定で reset/cleanup fn と [確定負] 訂正（global reset＋list free）／②`FUN_0098C072`／`0xB30D28` は docs 未収録（annotation gap・string 無し）[確定（否定側）]**。docs/GT 反映は #47/#20 一括。"}
   - {target: 0xB30D28, status: hypothesis, text: "2. **`.data` の `{size, len, \"name\"}` 構造が「名前付き data エントリ」の目印**（`0xB30D28`＝`{12, 8, \"asin\"}`＝**math 関数テーブル [推定]**、**LE 読替（`0x6173696E`→`\"asin\"`）の反復**）。"}
   - {target: 0xB30D28, status: hypothesis, text: "4. **fallback（`0xB30D28`）の identity が「何の default か」を語る**（`\"asin\"` data ⇔ math default [推定]）。"}
+値表: claims.tsv#30882-30902, targets.tsv
 
 # v509 — `FUN_004492E0`＝reset fn 訂正確定・`0xB30D28`＝`"asin"` data・`FUN_0098C072` docs 未収録の裁定（V-509-1..3 完遂・旧残点 V-406-3 継続第39弾）
 

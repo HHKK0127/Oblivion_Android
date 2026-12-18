@@ -38,6 +38,7 @@ claims:
   - {target: 0x9ebaa0, status: hypothesis, text: "| 5. v774 の 5 件 | 同一スロットへ着地（`b37670/78/80/90/98`）。再走せず引用 | §2 | `[確定(0x9ebaa0)]` |"}
   - {target: 0x41bae0, status: hypothesis, text: "- **NC-1（検出器が過剰検出しないこと／直接 store 形の不在）**: 正例 — ctor 即値 grep `call 0x41bae0` = 992、`call 0x419a70` = 1312（計 2304 = s50 行数と一致）。負例 — 存在しない ctor `call 0x41bae1` = **0 件**、`call 0x419a71` = **0 件**。さらに代表スロット `b37670` への直接 store 形 `mov DWORD PTR ds:0xb37670,…` = **0 件**（v774 §1 の「直接 store 無し」と独立に整合）。→ 検出器は実在の登録を拾い、架空のアドレス・直接 store は拾わない。"}
   - {target: 0x981FB4, status: hypothesis, text: "- `0x981FB4` を呼ぶ全 2944 サイトのうち ctor 直後でない 888 件（`call 0x401000`/`call 0x44d720` 等の別 ctor 直後、および global 直接初期化 `mov ds:0xb33a24,…` 近傍）の素性は本タスク範囲外。GMST 以外の登録クラスが混在する。"}
+値表: claims.tsv#43044-43073, targets.tsv, gmst_names.tsv
 
 # v780 — GMST グローバルキャッシュの全件対応表（global → editorID → 値）
 

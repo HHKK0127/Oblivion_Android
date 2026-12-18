@@ -37,6 +37,7 @@ claims:
   - {target: 006C4F80, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_006C4F80` の alloc 後（`0x6C4FA6`）を `int3` まで decode** → `[edi+4]`←key／`[edi+8]`←value と else 分岐（直接書く形）で **node layout を両分岐で確定** → (ii) **3 map fn の vtable census（0件）**で direct call 確定＋経路転換を明記 → (iii) **`+0x80`/`+0x14` の docs mentions（77/329件）を type別に数える**と ptr/汎用が判別。"}
   - {target: 0xc, status: hypothesis, text: "- 妥当性チェック: ①`ret 0xc`⇔3引数（v500/v502 に続く epilogue 法）— ②node `+4`＝key⇔v496 `FUN_004CBA80` の `virtual+0x170()` getter（node key 取得）と整合 — ③node `+8`＝value⇔v496 `piVar2[2]>>5&1`（node `+8` u32 bit5）— ④`0x984B6A`⇔string copy（v505 strlen alloc の後段）— ⑤`+0x14` type 依存⇔v478 `param_1[3]`（`+0xC`）の type 依存性と同型の field 性格 — **五方向矛盾なし**。"}
   - {target: 0xc, status: hypothesis, text: "4. **`ret 0xc`（3引数）が set fn の契約**（v500 release／v502 set に続く **epilogue 法の3度目**）。"}
+値表: claims.tsv#30807-30835, targets.tsv
 
 # v506 — node field layout（key→`+4`/value→`+8`）・map fn は direct call・Player `+0x80/+0x14` の裁定（V-506-1..3 完遂・旧残点 V-406-3 継続第36弾）
 

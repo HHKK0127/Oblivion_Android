@@ -9,6 +9,7 @@ created: 2026-12-07
 split: none
 claims:
   - {target: 7bb09f4d, status: hypothesis, text: "- 証拠（実測は `docs/evidence/234/`、APK `7bb09f4d`、1920x1200 / s=1.25）: `README_234_nostick.md`（Done marker = 106x37 device）。"}
+値表: claims.tsv#38730-38730, targets.tsv
 
 # v702 — Done 要素の定義と marker のクリップ（#234 ③）
 

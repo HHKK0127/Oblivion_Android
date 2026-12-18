@@ -7,6 +7,23 @@ targets: 0x70C, 0xA6D758, 0xF6B, 0xFC0, 0x150BB8, 0x28C, 0x2F6A7, 0x4028, 0x5D62
 evidence: 本文参照
 created: 2026-12-02
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| `menus\\chargen` | 1 | 0x70C | フォルダ名 `menus\\chargen`（= ゲームパス `Data\\Menus\\CharGen\\`） |"}
+  - {target: -, status: hypothesis, text: "| `race_sex_menu.xml` | 4 | 0xFC0 | chargen 人種/性別 |"}
+  - {target: -, status: hypothesis, text: "| `skills_menu.xml` | 7 | 0xF6B | chargen 技能 |"}
+  - {target: -, status: hypothesis, text: "| `birthsign_menu.xml` | 2 | 0x8E0 | chargen 星座 |"}
+  - {target: -, status: hypothesis, text: "| `class_menu.xml` | 5 | 0xA4B | chargen クラス |"}
+  - {target: -, status: hypothesis, text: "| `loading_menu.xml` | 4 | 0x9B2 | ローディング XML |"}
+  - {target: -, status: hypothesis, text: "| `fonts` | 1 | 0x28C | フォルダ名 `fonts` |"}
+  - {target: -, status: hypothesis, text: "| `.fnt` | 5 | 0xA7E | `kingthings_regular.fnt` 等 |"}
+  - {target: -, status: hypothesis, text: "| `Kingthings` | 2 | 0x150BB8 | `Kingthings_Regular_0_Lod_A`（フォント用 TEX） |"}
+  - {target: -, status: hypothesis, text: "| `Oblivion - Textures - Compressed.bsa`（1,217,817,848 B） | 1（first 0x2F6A7 → `textures\\menus\\loading`） | 23 |"}
+  - {target: -, status: hypothesis, text: "| `DLCShiveringIsles - Textures.bsa`（312,806,750 B） | 1（first 0x4028 → `textures\\menus\\loading`） | 2 |"}
+  - {target: -, status: hypothesis, text: "- `Oblivion - Misc.bsa` は全 7,229,551 B 走査で `chargen_skill_template` **0**（`v668_bsa_scan.py` も同じ: `skills_menu.xml -> 0xF6B count 7` / `chargen_skill_template -> NOT FOUND count 0`）。"}
+  - {target: -, status: hypothesis, text: "- v668 の結論（`tmp/re/v668_skillsmenu_scope.md:90-93`）と一致: EXE は `chargen_skill_template`（`0xA6D758`、参照は `0x5D6296` の 1 件）を引くが、データ側は `skills_template`。"}
+  - {target: -, status: hypothesis, text: "- N3（BSA 走査が空振りでないこと）: `Misc.bsa` 同一ファイルを「構造化パース（誤り）」と「生バイト走査（正）」の 2 手法で当てた。誤パースは XML 断片をファイル名として出力したが、生バイト走査は `menus\\chargen` 0x70C / `race_sex_menu.xml` 0xFC0 を再現。→ needle のヒットは実在で、パーサの取り違えではない `[BSA]`。"}
+  - {target: -, status: hypothesis, text: "- `chargen_skill_template`（EXE `0xA6D758`）が有名無実か、実機で SkillsMenu の行が生成されるかは未確定（v668 U-1 継続）。本稿は「どのアーカイブにも無い」ことの確定まで。"}
+値表: claims.tsv#36414-36428, targets.tsv
 
 # v665 BSA と UI データの所在（#217/#218/#224 の前提）
 

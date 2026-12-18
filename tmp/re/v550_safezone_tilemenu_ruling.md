@@ -36,6 +36,7 @@ claims:
   - {target: 0xB3A700, status: hypothesis, text: "- **移植側セーフゾーン**: `iSafeZoneX/Y/XWide/YWide:Interface`（既定 20）を読み、画面比 > 0.74 なら Wide 値、そうでなければ通常値を採る（`57D330`/`57D390`）。`0xB3A700`/`0xB3A704` はこれとコンソール設定の合成。"}
   - {target: 0x14, status: hypothesis, text: "- **`TileMenu`（`.?AVTileMenu@@`）の open は slot +0x14**。`+0x18`（`591B40`）は HUDMainMenu(1004)/LoadingMenu(1007) のとき何もしないガード。"}
   - {target: 0xB3B0B0, status: hypothesis, text: "- **UI 属性名 → slot**: 先頭文字で `0xB3B0B0 + (code)*16` のスロット（`a`..`z`）、`_` 始まりは `0xB13BC4`（`StringListElement@Tile` 配列）。"}
+値表: claims.tsv#32106-32133, targets.tsv
 
 # v550 — クロップ設定＝**`iSafeZoneX/Y/XWide/YWide:Interface`（既定 20）**と確定・**`591C50` は `.?AVTileMenu@@`（vtable `0xA6AF14`）の slot +0x14＝open 仮想**・**属性表の実体＝`0xB3B0B0` 起点の 16 バイト stride スロット配列＋`NiTArray<StringListElement@Tile*>`（`0xB13BC4`）**（V-550-1..3 完遂・旧残点 V-406-3 継続第80弾）
 

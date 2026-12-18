@@ -87,6 +87,7 @@ claims:
   - {target: 0x5c3440, status: hypothesis, text: "| V-645-1 | fld ループの走査対象 | `[部分確定]`（tile=0x5c3440 戻り） |"}
   - {target: 0x5CC7E8, status: hypothesis, text: "python D:\\re\\u147_3.py   # 各ブロック引数 sim + site0x5CC7E8 + fld ループ + this->tile writer"}
   - {target: 0x5c3440, status: hypothesis, text: "python D:\\re\\u147_4.py   # 0x5c3440 / fld ループ出口 / 0x5C9650"}
+値表: claims.tsv#35897-35975, targets.tsv
 
 # v646 — ページ切替の実体: 19 サイトの commit ブロックと `0x5CC92B` ガード
 

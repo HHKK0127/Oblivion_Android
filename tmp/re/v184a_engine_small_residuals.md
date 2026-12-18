@@ -163,6 +163,7 @@ claims:
   - {target: 0x1BD5, status: hypothesis, text: "- disp32 全走査 **4 件**: `0x1BD5` = .text 1 hit `0x403B02`、`0xA785E8` = .text 1 hit `0x6B6FA8` / .rdata 0 / .data 0。"}
   - {target: 0x6AD030, status: hypothesis, text: "- capstone **2 件**: `0x6AD030..0x6ADE30` で `test ?,0x4` = **0**、`[esi+0xDC]` 参照 = **24**。ResetBindings の POV 既定 **1 件**: `0x1BCA..0x1BD1` → `0x20..0x27` = 8/8。"}
   - {target: 0x20, status: hypothesis, text: "移植では、音響マネージャ側で「相対/絶対予約」の切替（アクティブ時 = −arg2 相対・非アクティブ時 = now+arg2 絶対）とフェード曲線 `gain = (2t−1)·[2F8]` / `[2F8]·(1−2t)`（`t = clamp((now−2E8)/1700, 0, 1)`、旧曲 pending は t≥0.5 で 0 スナップ）を再現し、type bit 0x20 相当の「UI 使い捨て」フラグで再供給・水中ピッチ変調・started mark を抑制、音量は −100dB 床（1e-5 → log10×2000 mB クランプ）、全停止は `StopAllSounds(fade)` 相当の単一 API に 6 呼出元を集約する。入力層は mode 4 種（held / press-edge / release-edge / changed）をデバイス共通の判定として実装し、パッド方向は POV 値を 45° セクタ（÷4500 → 0..7 + 0x20、0xFFFF = 中央 → −1）へ変換、コンソール召喚は特殊 action 30 の press-edge、方向名テーブル 0xB02B98 は死データなのでコピー不要。CRT は `.CRT$XCU` 相当の静的初期化スタブ列を Android 起動時の自前テーブル初期化へ置換し、zlib は呼出 `0x7425A0` 相当を libz で代替、**hypot/ldexp/modf は到達不能な死コードなので再実装不要**、sin/cos/exp/tan/atan/asin/acos は CRT ディスパッチの x87/SSE 2 経路を 1 経路（ネイティブ math.h）に畳み込めばよい。BSA の mod 探索は「起動期ロード内でプラグイン 1 件ごとに `X\\*.bsa` を列挙して逐次ロード」である点（一括走査ではない）を処理順として踏襲する。（実装は行わない）"}
+値表: claims.tsv#11568-11721, targets.tsv
 
 # v184 — 束D 音響・入力・CRT・I/O 少数残件束（F2 + O4 + s81 残9 の当該分）
 # =====================================================================================

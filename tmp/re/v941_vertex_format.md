@@ -89,6 +89,7 @@ claims:
   - {target: 0x1001, status: hypothesis, text: "5. 回帰テストの実データ候補: `khajiittail.nif` blk6（NiTriShapeData, nv145/nt248, normals/uv あり, colors なし, offsets §1.2）、`middlechair01.nif` blk14（NiTriStripsData, nv577/nt1050/L1052, colors+uv, 縮退494/非縮退556, offsets §1.3）と blk4（衝突用, uv_sets=0, 縮退115/非縮退64）、`steel\\m\\cuirass.nif` blk31（colors=1 1093×16 B + VCP blk30, vm2/lm1）、`headhuman.nif` blk5（colors=0, nv1275/nt2402）、`xivilai.nif` blk8（tangent bit 0x1001, nv5194, normals の後 124,656 B）、`landscape\\lod\\255242.00.-32.32.nif` blk1（has_normals=0, nv15/nt32）、`stonewallcurve01m.nif` blk3（ns=4, lens=[4,4,4,4]）。未参照の衝突用 `NiTriStripsData` 6,608 ブロックは描画対象に混ぜない。"}
   - {target: 0x00, status: hypothesis, text: "- **独自圧縮: 該当なし**（全 modern data で Compress Flags=0x00、生 f32/u16、量子化なし）。"}
   - {target: 0x776880, status: hypothesis, text: "- **頂点色演算が読めない: 該当なし（停止せず）**（exe 固定機能マテリアルソース設定 `0x776880`、D3DCOLOR パック `0x7774C0`/`0x766880`、FVF 構築 `0x776DD0`、Vc シェーダ選択 `0x855240`→`0x852470` を VA 付きで確認。SDP バイトコード命令列のみ未確認として §未確認に記載）。"}
+値表: claims.tsv#48555-48635, targets.tsv
 
 # v941 — Meshes BSA 体部・頭部メッシュの `NiTriShapeData` / `NiTriStripsData` 頂点フォーマット（Lane AH）
 

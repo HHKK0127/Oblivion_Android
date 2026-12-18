@@ -162,6 +162,7 @@ claims:
   - {target: 0x700A9A, status: hypothesis, text: "| R3 | **V145: P3 残余の call-origin 150 件の消化**〔v165 訂正。訂正前 call-origin 222 件〕 | 高 | うち未知 **3 件（0x700A9A 帯・IAT スロット 0xA28090/0xA28168/0xA282B0）**〔v165 訂正。訂正前 未知 22 件（0x9E27B0 帯、E8 サイト 0 = 間接 call 由来）〕。0x9E27xx 帯は `.CRT$XCU` 登録配列（v162 R-l）＝バグ由来の誤帰属で対象消滅。imm32 ポインタ表（IAT/vtable）参照との突合で caller を特定するパイプライン |"}
   - {target: 0x4672D0, status: hypothesis, text: "| R4 | **V146: terminator バイトパターンの FF E0-E7 欠落修正** | 低 | v096/v140 系の `term_end()` は 2 B 系で `EB/E0-E7/CF/F4` を「第 1 バイト」として検査するため `FF E0`(jmp reg) の第 2 バイトを terminator 先頭と誤認（0x4672D0 の生成がこれに乗っかる）。`FF E0-E7` / `FF D0-D7`(call reg だが terminator 前提の外) の正規検出を追加。影響は限定的（今回の判定結果は不変） |"}
   - {target: 0x4672D0, status: hypothesis, text: "| `%TEMP%\\opencode\\v140f4_six.py` / `v140f5_why.py` | 保留 6 件の P0 生成経路究明（0x4672D0 の FF E0 誤パターン経由を特定） |"}
+値表: claims.tsv#8492-8645, targets.tsv
 
 # V140 — §70.16 (5)-4: 新規 66 件の確定絞り込みと A 節 64 件の切り分け
 

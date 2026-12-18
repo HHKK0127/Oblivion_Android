@@ -25,6 +25,7 @@ claims:
   - {target: 0x30, status: hypothesis, text: "L73069:   puVar1 = param_1 + 0x30;             // list walk"}
   - {target: 0x00AA3E80, status: hypothesis, text: "- **TypeDescriptor 読み方の確定**: `.data` 上の TD オブジェクトは `+8` に inline mangled name。`+0` は `type_info` vtable（`0x00AA3E80`）。**v521 の `rtti_name()`（`+0` を辿る）は vtable 用**であり、`PTR_PTR_xxx`（TD オブジェクト）には使えない — 以後の probe は2方式を明示的に分ける。"}
   - {target: 0xC, status: hypothesis, text: "- **`TESForm` の field 整理**: `+0` vtable、`+4` form type byte、`+8` flags（bit14＝v512 family gate）、`+0xC` refID（`FUN_00452df0(param_2[3],1)`）。component 表（0x68）は TESForm の 26 interface view キャッシュ。"}
+値表: claims.tsv#31170-31186, targets.tsv
 
 # v525 — `PTR_PTR_00b03038`＝`TESObjectCELL`（TD 実読）・`FUN_00446CB0`＝list add-node（v524 訂正）・`FUN_00466Exx`＝TESForm component view table family の裁定（V-525-1..3 完遂・旧残点 V-406-3 継続第55弾）
 

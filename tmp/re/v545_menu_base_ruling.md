@@ -31,6 +31,7 @@ claims:
   - {target: 0xA696DC, status: hypothesis, text: "3. `Menu` vtable `0xA696DC` の全 virtual slot 一覧（open/close/`+0x34` 窓 ID/`+0xD8` 名前）と派生差分【低】"}
   - {target: 0x1C, status: hypothesis, text: "- **移植側 UI 階層**: `Menu`（基底・+0x1C=1 可視既定／+0x24=4 タイプ／+0x18=0）→ `MessageMenu`/`InventoryMenu`/... （v544 の 47 クラス）。基底 vtable 差替えの順序（base ctor→派生 vtable ストア→フィールド）を守る。"}
   - {target: 0xB13948, status: hypothesis, text: "- **メニュー名の登録は 2 つの map（`0xB13948`/`0xB1395C`）**で、解除時に両方から消す（片方だけだと名前解決が残る）。"}
+値表: claims.tsv#31972-31994, targets.tsv
 
 # v545 — メニュー基底＝**`Menu`（vtable `0xA696DC` RTTI 実測）**と確定（`FUN_00584640`＝`Menu` ctor: vtable ストア＋`+8/+0xC/+4/+0x10/+0x14/+0x18=0`・`+0x24=4`・`+0x1C=1`）・**`FUN_00587CD0`＝`Menu` 系の解放（`DAT_00b3a708` を 0 に戻す 2 経路）**・**`591C50` は静的 caller なし＝vtable 登録（`Menu` 仮想）経由**・**`FUN_00584640` の後半（`584670`〜）は文字列解析ヘルパ（`0xA3207C` の区切りで name 分解→`0xB13948`/`0xB1395C` の 2 map 検索＋`4524C0` 削除）＝メニュー名の登録解除 [部分確定]**（V-545-1..3 完遂・旧残点 V-406-3 継続第75弾）
 

@@ -142,6 +142,7 @@ claims:
   - {target: 0x5A5F60, status: hypothesis, text: "- `0x5A5F60` の他の呼び出し元（`0x583A81` の class id 分岐、`0x5AC414`、`0x5BC1C5`）がどの画面遷移か（本裁定は slot3 経由のクリックのみ）。"}
   - {target: 0x57A1C0, status: hypothesis, text: "- 追加 RE 不要。`0x57A1C0` の完全条件と `0x582160` の対象名が必要になったら別チケット。"}
   - {target: 0xA6BEE4, status: hypothesis, text: "- ユーザー指示（レーン AD・#251、read-only）。C++ = `D:\\re\\objdump_text.txt`（md5 固定）実読＋`Oblivion.exe` PE 直読（vtable `0xA6BEE4`、`0x4039BD` 既定キー表、RTTI 文字列、絶対 dword / rel32 call 走査）。XML = `main/hud_main_menu.xml`。`app/`・`rust/`・`tools/` 非接触。"}
+値表: claims.tsv#44384-44517, targets.tsv
 
 # v871 — #251 HUD magic のクリック / 詠唱キーと 0 件時分岐（レーン AD・read-only）
 

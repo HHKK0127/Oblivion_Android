@@ -53,6 +53,7 @@ claims:
   - {target: 0x4D31D0, status: hypothesis, text: "`NiTArray::Add(0x4D31D0)` で pos→`+0x10`配列 / rot→`+0x00`配列 / scale→`+0x20`配列 / `+0x30` n++ を対に行うことを命令で確認"}
   - {target: 0x4CC7C0, status: hypothesis, text: "→ .lod 経路と同一エントリ（ctor `0x4CC7C0`）。v255 §1.4 の量子化（fistp 列）は **pos 側**（0.5 セル格子）と確定。"}
   - {target: 0x40000000, status: hypothesis, text: "（flag bit0x40000000 は SI 専用で圧縮と無相関＝意味未確定、無視可）。"}
+値表: claims.tsv#18425-18468, targets.tsv
 
 # RE_EXE_REPORT.md 追記ドラフト2（V258 / オブジェクト LOD 残点束）
 # 適用対象: docs/RE_EXE_REPORT.md の「54.8 DistantLOD」節への反映 + v255 ドラフトの訂正。

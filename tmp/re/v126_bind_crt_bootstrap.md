@@ -477,6 +477,7 @@ claims:
   - {target: 0x98D805, status: hypothesis, text: "`0x98D805` = `[0xB312A0,+0x28)` 10 ptr を `0x98BE7F` 経由で再生成。"}
   - {target: 0x9DC370, status: hypothesis, text: "- **§70.10 部分区間の内容監査**: 4,681 スロット = 全件 .text・NULL 0・値域 `0x9DC370..0xA08690`・単調増加・全 16B 整列・unique 4,681。"}
   - {target: 0xBB097D, status: hypothesis, text: "`v126_d_scan.py`(.bind E8/E9・abs32) / `v126_e_epilogue.py`(0xBB097D) / `v126_f_slot.py` / `v126_g_success.py` /"}
+値表: claims.tsv#6119-6587, targets.tsv
 
 # V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定
 

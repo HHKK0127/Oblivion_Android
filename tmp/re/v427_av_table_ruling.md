@@ -31,6 +31,7 @@ claims:
   - {target: 004F45D0, status: hypothesis, text: "2. 【低】`FUN_004F45D0`/`FUN_00501A00` の文脈（どの id でログされるか＝id 空間の最終応用例）と dispatcher direct caller `0x523358`（opcode identity）。"}
   - {target: 005F1910, status: hypothesis, text: "- **決定打の作り**: (i) **`Strength` の xref から `.data` の table cell を発見** → (ii) **dword window 実読で table 全体（25連続 string ptr）と開始位置を確定** → (iii) **table 使用 fn を aligned decode で `table[edi]` 形に特定し、同 fn 内の AV getter（`FUN_005F1910`）接続で index=id を証明** → (iv) **case8 handler（`[param_1+0x84]` setter）と5 callers で格納先を確定** → (v) v414 の setter family/defaults と接続。"}
   - {target: 0x84, status: hypothesis, text: "- 妥当性チェック: ①table[0..7]＝8属性⇔dispatcher case0..7＝属性 setter — ②`table[edi]`⇔AV getter 同一 fn — ③case8→`[actor+0x84]`⇔callers＝recalc/levelup（計算値系）— ④case9/10→setter⇔ctor default 50/50 — **四方向矛盾なし**。"}
+値表: claims.tsv#28558-28580, targets.tsv
 
 # v427 — AV name table と actor value id/格納先の裁定（V-414-1 完遂・派生残点第19弾）
 

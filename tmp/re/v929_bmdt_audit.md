@@ -107,6 +107,7 @@ claims:
   - {target: 0x0004967B, status: hypothesis, text: "- ARMO 2 件（`EnchDwarvenCuirassResistNormalWeapons` 0x0004967B low16 `0x8004`、`EnchDwarvenShieldFrostShield` 0x00049673 low16 `0xa000`）で Tail ビットが立つ理由（データ異常の可能性、未追跡）。"}
   - {target: 0xb06588, status: hypothesis, text: "1. 親レーン: `item_factory.cpp:16-28` を `0xb06588` の 16 スロット表（`1<<slot` のビットテスト）に置換し、`0x04=UpperBody / 0x08=LowerBody / 0x10=Hand / 0x20=Foot / 0x40=RightRing / 0x80=LeftRing / 0x100=Amulet / 0x2000=Shield` 等を `EquipSlot` へ正しく写像するチケットを起票する（`app/` は本レーンで未編集）。"}
   - {target: 0xffff, status: hypothesis, text: "2. `ArmorData::bipedModelID` が未代入である点（`esm_reader.h:954` / `esm_reader.cpp:1976-1994`）を修正し、ARMO/CLOT とも `bmdtFlags & 0xffff` からビットテストする方針を決める。"}
+値表: claims.tsv#47403-47501, targets.tsv
 
 # v929 — BMDT ビット対応の監査（Lane T）
 

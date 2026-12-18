@@ -68,6 +68,7 @@ claims:
   - {target: 0x48, status: hypothesis, text: "- 線形 capstone でゲート値（`[esp+0x48]`）の供給を確定できなかった原因 = **`[esp+X]` が push で変動**し、同一関数内で `[esp+0x48]` が別枝の文字列バッファとも重なるため。逆コンパイルで解消（`local_1fc`）。"}
   - {target: 0x9c, status: hypothesis, text: "- **陰性対照（追加）**: 押したまま移動 → level(`local_1f0`)!=0 の間は hover クリアが抑止され、離上時のゲート条件 `[mgr+0x9c]!=0` かつ `[mgr+0xa0]∈{0,`hover`}` かつ `tile+0x24==1` を満たす行だけクリックされる。→ 「押下位置と離上位置が同じ行」でのみ発火（drag-away で不発）`[確定(decomp)]`。"}
   - {target: 004046A0, status: hypothesis, text: "- 命令側（capstone）: poll `FUN_004046A0` `0x4047AC`/`0x4047C7`／`FUN_00404150`（input init）`0x40434E`/`0x40436C`／drop-in `FUN_004031E0` case 分岐。"}
+値表: claims.tsv#38670-38729, targets.tsv
 
 # v701 — クリックの発火タイミング（DOWN / UP）（#234 ③）
 

@@ -62,6 +62,7 @@ claims:
   - {target: 0x45CC60, status: hypothesis, text: "2. **caller2 の関数先頭 = 0x45CC60**（範囲 0x45CC60..0x45CDF1・402B・Graphify `FUN_0045cc60` と**一致**）。従来の「0x45CC5F」は前関数末尾の 1B CC padding。**v305 の帰属「0x45CD9F∈FUN_0045C9C0」も誤り**（0x45C9C0 側は `ret 4`@0x45CC5C で終端、0x45CD9F は FUN_0045CC60 内。v305 の 8B CC run 境界規則が 1B 境界を見逃した形）。"}
   - {target: 004535A0, status: hypothesis, text: "3. **CheckFlags() = FUN_004535A0**（0x4535A0..0x453906・838B）と特定 — **本 formatter 入口（0x453AD0）が呼ぶ「ChangeFlags 台帳 find 系」と同一関数**であり、件1 の構造説明と接続。戻り==0 で「References changes were nullified by CheckFlags().」BB に入る命令証拠あり。"}
   - {target: 0xA3D9BC, status: hypothesis, text: "4. **Warnings.txt 出力経路は負証拠**: 'Warnings.txt'@0xA3D9BC の .text xref は 1 site（0x4944BC→FUN_00494480 path getter・DeleteFile/ログ用途のみ）。ロガー FUN_004941A0 への chain は caller2→0x57B8E0→0x5723E0→0x4A7A60→FUN_004941A0 で到達するが **ch1→vtable[1]=no-op で断絶**、caller1 はロガー非接続で自前 CreateFileA/WriteFile 直書きのみ。→ 件5 手順書の「フォーマッタを oracle に Warnings.txt 突合」は、**その Warnings.txt 自体が caller1 の直書き出力（出力名=object+0x3C+\".txt\"・実行時一致は唯一の [未確定]）**である点を付記して運用する。"}
+値表: claims.tsv#21486-21539, targets.tsv
 
 # v304_ref_change_state_evidence.md — serial 286 前半（REF change state 証拠棚卸し・本体側）
 

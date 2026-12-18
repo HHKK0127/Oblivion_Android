@@ -7,6 +7,74 @@ targets: 0x150, 0x104, 0x154, 0x5C8, 0x168, 0x16C, 0x588, 0x401F00, 0x4A7980, 0x
 evidence: 本文参照
 created: 2026-10-27
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- ハーネス: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）"}
+  - {target: -, status: hypothesis, text: "- マッピング: .text `VA=0x400C00+off`（VA 0x401000–0xA27C39）/ .rdata `VA 0xA28000 / off 0x627200` / .data `VA 0xB02000 / off 0x700C00`（file-backed は 0xB32C00 まで、以降 bss）。capstone 5.0.7。"}
+  - {target: -, status: hypothesis, text: "| (2) | `FUN_00478780` のオブジェクト型 | **解明** | `this` は **Character 系 Actor 参照が `[ref+0x104]`（プレイヤー 1 人称時は `[ref+0x5C8]`）に保持する 0x154 バイトの装備アタッチ管理ブロック**（非 vtable の素構造体、+0x150 = 所有 ref の逆ポインタ）。HighProcess 系でも TESObjectREFR 本体でもない |"}
+  - {target: -, status: hypothesis, text: "| 1 | `sStrengthDescription` | `0xB38590` | `0x9F0A90` (`0x9F0A9F`) | `Need a gamesetting description`（共有 `0xA5DE7C`） |"}
+  - {target: -, status: hypothesis, text: "| 2 | `sIntellegenceDescription`（**原文の綴りミス**） | `0xB38598` | `0x9F0AB0` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 3 | `sWillPowerDescription` | `0xB385A0` | `0x9F0AD0` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 4 | `sAgilityDescription` | `0xB385A8` | `0x9F0AF0` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 5 | `sSpeedDescription` | `0xB385B0` | `0x9F0B10` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 6 | `sEnduranceDescription` | `0xB385B8` | `0x9F0B30` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 7 | `sPersonalityDescription` | `0xB385C0` | `0x9F0B50` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 8 | `sLuckDescription` | `0xB385C8` | `0x9F0B70` | 同上 |"}
+  - {target: -, status: hypothesis, text: "- 登録形: `push <default>; push <key>; mov ecx,<obj>; call 0x419A70`（FUN_00419A70 = Setting 登録 registrar: 重複検査 `0x55E000` 後に **マップ `0xB35574` へ insert**）。`0xB35574` は GMST マネージャ `0xB35468` の埋め込みマップ（`this+0x10C`）— `v055_gmst_override_path.md` §1。"}
+  - {target: -, status: hypothesis, text: "- ESM GMST グループ全体像（382 レコード = f243 / s108 / i31、GRUP@0x2FC size 0x6B43）は `v060_esm_only_keys.md` §5 の実測。本 8 件は s 型 108 件の内側。"}
+  - {target: -, status: hypothesis, text: "ESM ロード: GMST ハンドラ 0x44E326（\"GMST\" type table 0xB05E04 idx3）"}
+  - {target: -, status: hypothesis, text: "→ 0xB35468 slot9 = 0x4A8040: EDID をマップ 0xB35574 へ lookup"}
+  - {target: -, status: hypothesis, text: "→ 命中時のみ 0x4A7D60（ESM 値適用）: EDID→DATA 前進、"}
+  - {target: -, status: hypothesis, text: "型判別 0x4A78D0（key 先頭文字: 'f'→5 / 'i'→3 / **'s'→6**）"}
+  - {target: -, status: hypothesis, text: "→ s 型: 0x450C20 + 0x4A7980（String set）で **設定変数オブジェクト本体の value を上書き**"}
+  - {target: -, status: hypothesis, text: "- lookup は EDID 完全一致（compare = `__stricmp` 系 `0x584D10`、hash = djb2 `FUN_004A80A0`）。8 件は登録済みなので **ESM ロード時に placeholder → ESM junk 文字列へ確実に置換される**。"}
+  - {target: -, status: hypothesis, text: "- obj `0xB38590..0xB385C8` 直接参照: **登録 thunk + dtor thunk のみ**（各 2 件）。クラス 3 件（sCombat/sMagic/sStealthDescription = `0x5D5CBA/57/8D`）と sRaceDescription（6 箇所）にある「生 obj 直読みの読者」は属性 8 件には存在しない。"}
+  - {target: -, status: hypothesis, text: "- 唯一の観測者: コンソール **GetGS/SetGS**（`0x513FC0` / `0x514100` 系）— 同一マップの汎用 lookup 経由なので、`GetGS sStrengthDescription` を打てば置換後の junk 文字列が返る（`v055_gmst_override_path.md` §3）。ゲームプレイ上の消費者はゼロ。"}
+  - {target: -, status: hypothesis, text: "**[解明] ESM ロード時に置換される。** 登録済み（map hit）× ESM 実在（junk 値）× generic 適用経路 = placeholder `Need a gamesetting description` は ESM 値（6 件 `YOU ARE USING WRONG GAMESETTING` / sEnduranceDescription は `MESSAGE`）に上書きされる。ただしこの値を読む EXE コードは存在せず、UI が実際に使う属性説明文は表C の `sAttributeDesc*`（`0xB127F8` idx0..7 / thunks `0x9F9B60+0x20i`）側である（`v059` §4.1）。**移植側がこの 8 件を無視しても挙動差分は発生しない**（値の保存・参照実装は不要。監査目的で上書きする場合は上記 junk 値が正）。"}
+  - {target: -, status: hypothesis, text: "## §2. `FUN_00478780` のオブジェクト型 — [解明: Character の 0x154B 装備アタッチブロック]"}
+  - {target: -, status: hypothesis, text: "`FUN_00478780`（0x478780）はアタッチスロット 1 本を解放する関数で、内部に ` [this+0x150] == DAT_00B333C4`（player）と `this == FUN_006600d0(player,0)（=[player+0x104]）` の条件を持つ。「`this` の型は HighProcess 系か TESObjectREFR 系か未特定」（`v062_v59_residuals.md` §6-2）— が本タスクの标的。"}
+  - {target: -, status: hypothesis, text: "1. **`this` の到達経路**: `FUN_006600d0`（decompiled L424197）= `__thiscall FUN_006600d0(this, flag)` → `flag ? *(this+0x5C8) : *(this+0x104)`。呼び出し元（例 `0x4DC920`）では `ecx = [0xB333C4]`（player）、flag = **byte `[player+0x588]`（Show1stPerson 系）**。＝ player は **2 本のアタッチブロック**を持ち、1/3 人称フラグで選択される。"}
+  - {target: -, status: hypothesis, text: "2. **`[ref+0x104]` に何が入るか（生成側）**: `FUN_00478730`（L96286）:"}
+  - {target: -, status: hypothesis, text: "_memset(this, 0, 0x154); // 本体は 0x154 バイト"}
+  - {target: -, status: hypothesis, text: "_memset(&DAT_00b33c80, 0, 0x100); // player 用グローバルスロット配列も同時クリア"}
+  - {target: -, status: hypothesis, text: "*(int*)(this + 0x150) = ref; // +0x150 = 所有 ref の逆ポインタ"}
+  - {target: -, status: hypothesis, text: "呼出し元 3 箇所（`0x521AD2` / `0x5231E9` / `0x667E16`）はいずれも **`push 0x154; call 0x401F00`（ヒープ確保）→ `mov ecx,eax; call 0x478730`**。＝ **埋め込み構造体ではなく独立ヒープオブジェクト**。"}
+  - {target: -, status: hypothesis, text: "3. **ref への登録**: 呼出し後 `mov eax,[edi]; call [eax+0x16C]` = **Character vtable slot `+0x16C`** へ newly-created ブロックを渡す。`0x667E16` 系（FUN_00667be0）は `[ebp+0x5C8] = eax` で直接第 2 ブロックへ格納。"}
+  - {target: -, status: hypothesis, text: "4. **Character vtable `+0x16C` = `FUN_00611B00`**（L378280）:"}
+  - {target: -, status: hypothesis, text: "old = *(ref + 0x104);"}
+  - {target: -, status: hypothesis, text: "*(ref + 0x104) = block; // ← [ref+0x104] = 0x154 ブロック が確定"}
+  - {target: -, status: hypothesis, text: "5. **Character vtable `+0x168` = `0x4349A0`** = `mov eax,[ecx+0x104]; ret`（.rdata 参照は vtable slot `0xA6FE04` の 1 件のみ）。Character 一次 vtable 基底 `0xA6FC9C`（239 slots、vtable-4 = COL `0xAC36D4` = b07 索引と一致）の **slot 90 (+0x168)** に一致。TESObjectREFR/Actor 基底は `0x6F7070`（`return 0`）＝ **Character がオーバーライドして初めて値が返る**。"}
+  - {target: -, status: hypothesis, text: "6. **Actor 使い分けコード**（FUN_004dc5b0 / FUN_004dc8f0 / FUN_004dcf10 / FUN_004dcf90 / FUN_004dd000、いずれも `param_1 == DAT_00b333c4` 判定＋`param_1[0xf]`（=+0x3C NiNode）＋`param_1[0x16]`（=+0x58 TESForm）＋\"Creatures are not allowed to wear amulets.\"）は **ref 側のメソッド**であり、`(**(code**)(*ref + 0x168))()` の戻り値（= [ref+0x104] ブロック）に slot clear ラッパ群を適用する。逆アセンブル実測（`0x4DC907 call edx` → `mov ecx,edi; call 0x478dd0`）で this 経路を確定。"}
+  - {target: -, status: hypothesis, text: "7. **アクセス範囲の整合**: FUN_00478780 とラッパ群の最大ディスプレースメントは `+0x150`（back-ptr）で、0x154 サイズに完全収まる。HighProcess（vtable 358 slots・サイズ 0x1000 級）や TESObjectREFR（0x804）とは矛盾しない組み合わせが存在しない。"}
+  - {target: -, status: hypothesis, text: "| `+0x28` / `+0x30` | NiNode 系ポインタ（手首/武器ノード）。非 0 のとき `FUN_00897a90(node,0)` + `FUN_00477ef0()` で解放 | FUN_00478780 内 L96334-96341 |"}
+  - {target: -, status: hypothesis, text: "| `+0x4C .. +0x13C` | **0x10 ストライドのアタッチスロット配列**（(i+5)\\*0x10 で +0x50..+0x140 を走査 = FUN_004788e0、+0x4C+(6\\|7)\\*0x10 = +0xAC/+0xBC を手スロットとして使用 = FUN_00478e80） | decompiled L96396 / L96723 |"}
+  - {target: -, status: hypothesis, text: "| `+0xCC` | アロー/クイバー スロット解放（FUN_00478ea0） | L96734 |"}
+  - {target: -, status: hypothesis, text: "| `+0xDC` | **右手武器スロット**（part 型コード `'!'`=0x21 を item+4 で検証。FUN_00478ca0 が {item, item+0x30} を書込み） | L96601-96609 |"}
+  - {target: -, status: hypothesis, text: "| `+0x10C` | 左手スロット（`'\"'`=0x22、FUN_00478d70） | L96649-96657 |"}
+  - {target: -, status: hypothesis, text: "| `+0x11C` | 追加スロット（FUN_00478dd0、unequip 系から解放） | L96675-96679 |"}
+  - {target: -, status: hypothesis, text: "| `+0x12C` | **アミュレットスロット**（`0x1A`、FUN_00478df0/e30。「Creatures are not allowed to wear amulets.」と対応） | L96686-96713 |"}
+  - {target: -, status: hypothesis, text: "| `+0x150` | **所有する Actor ref の逆ポインタ**（player は `DAT_00B333C4` と一致） | FUN_00478730 L96292 |"}
+  - {target: -, status: hypothesis, text: "| （スロット要素） | `{+0: part, +4: part+0x30（ノード）, +8: item（+4=refcount, vtable+0 dtor）}` — 解放時に `FUN_007B4280`/`FUN_007C5E70`/`FUN_00481350`（3D デタッチ）→ `[item+0x1C]` の vtable+0x88 呼び出し → スロットクリア | FUN_00478780 本体 L96313-96352 |"}
+  - {target: -, status: hypothesis, text: "補助: **player 専用グローバルスロット** `DAT_00b33d10`（右手）/ `DAT_00b33d60`（左手）/ `DAT_00b33c80`（0x100B = 16×0x10 配列）も同一関数が「スロット」として扱い、ブロック初期化時にゼロクリアされる。右手解放時[player] のみ HUD 武器アイコンを H2H へフォールバック（`FUN_0057B190([0xB33D84])`）— V62 §2.3 の 3 箇所目 `0x478890` と一致。"}
+  - {target: -, status: hypothesis, text: "- **Process 系 vtable にも同型フィールド規約**: HighProcess vtable `0xA71814` の slot 263（+0x41C、実体 `0xA71C30`）と MiddleHighProcess `0xA72684` の同 slot（実体 `0xA72AA0`）は **thunk `0x42BB10` = `mov eax,[ecx+0x150]; ret`** を指す。＝ Process 本体も `[+0x150] = owner ref` を返すゲッタを持つ。**アタッチブロック（0x154B）と Process は別オブジェクト**であり、`+0x150 = ref` というフィールド規約を共有するだけの混同注意点。"}
+  - {target: -, status: hypothesis, text: "- `0x401F00` / `0x401F20` は本ブロックの new / delete として使用されている（§70.10 の別問「アロケータ 0x401F00」への旁証だが、当該問の担当節を本タスクでは更新しない）。"}
+  - {target: -, status: hypothesis, text: "- `TESNPC::InitWorn`（`FUN_00524280`、\"Bad part '%s' in TESNPC::InitWorn.\" を保持）の case 9（アミュレット部品）は **呼び出し元から渡されたこのブロック**（ebp = param_2）に `FUN_00478ca0` で右手 part を直接装着する（`0x52432B mov ecx,ebp`）。TESNPC 本体がブロックを持つわけではない。"}
+  - {target: -, status: hypothesis, text: "- base の `vtable+0x164` = `FUN_004D8370`（別物: formType 0x32/0x33 の ref から `[ref+0x58]+0x17C`（TESNPC テンプレ系）を返す。アタッチブロックではない）。"}
+  - {target: -, status: hypothesis, text: "**[解明] `FUN_00478780` の `this` = Character（Actor 系 ref）が所持する 0x154 バイトの装備アタッチ管理ブロック**（エンジン内部に名前なし。本報告では「アタッチブロック」と呼称）。参照は `[ref+0x104]`（Character vtable +0x168 ゲッタ / +0x16C セッタで管理、プレイヤーは Show1stPerson=+0x588 で `[ref+0x5C8]` に切替）、+0x150 に所有 ref の逆ポインタ。**V62 の二択（HighProcess 系 / TESObjectREFR 系）はいずれも否定**され、第三の答え（ref が所有する専用サブオブジェクト）で確定。"}
+  - {target: -, status: hypothesis, text: "2. **`FUN_00667be0`（`[ebp+0x5C8]` への第 2 ブロック格納文脈）の関数同定** — 「player の 1st person body 用ブロック生成」仮説が +0x588 連動と整合するが、関数名義（どの spawn 経路か）は未特定。**[低]**"}
+  - {target: -, status: hypothesis, text: "3. **Process vtable slot 263（+0x41C）ゲッタの消費者列挙** — `[process+0x150] = owner ref` の新規確定事実（§2-4）。誰が呼ぶかは未走査。**[低]**"}
+  - {target: -, status: hypothesis, text: "4. **`0x4A7980`（String set）の所有権** — ESM 適用時に文字列をコピーするか record メモリを指すか（置換の恒久性・セーブ相互作用に影響しうるが、読者が存在しないため本 8 件では無影響）。**[低]**"}
+  - {target: -, status: hypothesis, text: "（§70.10 内で本タスク対象外だった項目 — `0xA28860..0xA2D184` 初期化配列・`0x981FB4`/`0x981F78`（V126 合流済）/ AV コード名テーブル（節 46 判定済）— には触れていない。）"}
+  - {target: -, status: hypothesis, text: "| `tmp\\re\\v055_gmst_override_path.md` §1, §2, §3, §5 | 中央マップ構造、ESM 適用経路（0x44E326→0x4A8040→0x4A7D60→'s'→0x4A7980）、GetGS/SetGS |"}
+  - {target: -, status: hypothesis, text: "| `tmp\\re\\v072_global_b333c4_map.md` | 0xB333C4 = 0x804B ヒープオブジェクト（player）、+0x588/+0x738 フィールド地図 |"}
+  - {target: -, status: hypothesis, text: "| `tmp\\re\\b13_nonrtti_vtable_classes.md` | 非 RTTI 断片（Character 0xA6FC1C/C4C/C94 等）の照合 |"}
+  - {target: -, status: hypothesis, text: "| `v142_p1_refs.py` | [player+0x104] 参照走査（dec）＋ slot clear ラッパ群の E8 caller 全走査 |"}
+  - {target: -, status: hypothesis, text: "| `v142_p4_writers.py` | `+0x104`/`+0x150` 代入行の全走査（dec）＋ ctor FUN_0066a740 本文確認 |"}
+  - {target: -, status: hypothesis, text: "| `v142_p5_final.py` | **+0x150 書き込み元 = FUN_00478730 を特定**、TESObjectREFR vtable slot 実体読出 |"}
+  - {target: -, status: hypothesis, text: "| `v142_p6_final2.py` | vtable+0x168/0x164/0x190 基底実装の dec（0x6F7070=return 0 等）、FUN_00478730 の E8 caller 3 件、InitWorn head 逆アセンブル |"}
+  - {target: -, status: hypothesis, text: "| `v142_p7_actor.py` | **Actor vtable slot 実体＋「new(0x154)→FUN_00478730」3 呼出し点の ecx 経路実証**（0x667E2E で [ebp+0x5C8] 格納を発見） |"}
+  - {target: -, status: hypothesis, text: "| `v142_p8_setter.py` | vtable+0x16C 実体探索＋関連文脈（\"This npc … already been used.\" 等） |"}
+  - {target: -, status: hypothesis, text: "| `v142_p9_thunks.py` | **`mov eax,[ecx+0x104];ret` thunk 0x4349A0 の .rdata 参照 = 0xA6FE04 を発見**、+0x150 getter thunk 0x42BB10 の Process 系 vtable 参照を発見 |"}
+値表: claims.tsv#8756-8821, targets.tsv
 
 # V142: §70.10 残 2 件の確定報告（s\*Description の ESM 置換 / FUN_00478780 の型）
 

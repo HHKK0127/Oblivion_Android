@@ -53,6 +53,7 @@ claims:
   - {target: 0x6C4049, status: hypothesis, text: "- **決定打の作り**: (i) `0x6C4049` の fn head `0x6C4000` を特定 → (ii) **unfiltered 全 decode で7引数の push 並びを確定（s6=`push 0`）** → (iii) E8 callers census（crossfade=1本/blend wrapper=系統別）→ (iv) `0x474530` の分岐 byte を unfiltered で直接確認。"}
   - {target: 0x6C4000, status: hypothesis, text: "- 妥当性チェック: ①s6=0⇔`0x6C4000`⇔state2⇔`0x474999`（[esp+0x38]==0 側）— ②s6=1⇔`0x6C4060`/`0x6C5C70`⇔`[esp+0x38]≠0`/第三経路 — ③`0x6C4000` の前提（A active/B inactive）⇔ `0x47497B: cmp [edi+0x44],0` — **三方向で矛盾なし**。"}
   - {target: 0x6C4049, status: hypothesis, text: "- docs との不整合: **v379 §2.3 の「`0x6C4049` s6=ecx＝動的 [部分確定]」を訂正**（s6=固定0。動的 s6 は不在）。v379 本文は歴史記録として温存、本 v383 §2.1 が正。"}
+値表: claims.tsv#27295-27339, targets.tsv
 
 # v383 — Activate の flag（s6）設定元とブレンド要求の発火条件の裁定（#152 ②・V-379-2）
 

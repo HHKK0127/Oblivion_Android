@@ -61,6 +61,7 @@ claims:
   - {target: 0x462d, status: hypothesis, text: "- `0x462dxx` の更新関数の正式名（ゲームループ内のどの段か）は未確認。"}
   - {target: 0x592390, status: hypothesis, text: "- 2026-12-08: 初版。`objdump_text.txt`（2,278,001 行）、`addr_index.tsv`、`trait_names.tsv`、`tools/BSAFileExtractor/extracted/menus/loading_menu.xml`、`tmp/re/v721_text_draw_canon.md`（参照のみ）を読んだ。grep → read のみで、禁止範囲（`0x592390..0x592A60` / `0x575B40..0x576402` / `0x576670` / `0x57E7C0` 周辺 / `0x4983AC` 周辺）には触れていない。台帳・git・precheck は未実行。"}
   - {target: 0x5add2d, status: hypothesis, text: "- 台帳追記用: `v727 LoadingMenu: XML=Data\\Menus\\loading_menu.xml (0x5add2d push 0xa69b6c→0x590420); user3 writer=0x5ada89(push 0xfb1)/0x58ceb0 in 0x5ad980; user2=0x5ad906/0x58ced0 in 0x5ad780; user4 writer なし; 供給=0x5adec0(0x57b97f)で目標[esi+0x3c]→0x5ad980がGetTickCount差分で1%追従; 開=0x40df10(0xb3b72a, set 0x5d69ca SleepWaitMenu)→0x40df29 call 0x440af0(1,1,0)→0x578e10→0x5adcf0; 回転アイコンなし。`"}
+値表: claims.tsv#40069-40121, targets.tsv
 
 # v727 — LoadingMenu エンジン（採番 v727 / レーン G）
 

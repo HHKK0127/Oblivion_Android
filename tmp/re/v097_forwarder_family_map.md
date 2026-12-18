@@ -352,6 +352,7 @@ claims:
   - {target: 0x18, status: hypothesis, text: "| メンバーの `+0x18` 一致 | 115/115 | 115/115 | OK |"}
   - {target: 0x1C, status: hypothesis, text: "| メンバーの `+0x1C` == 0x4FDE30 | 115/115 | 115/115 | OK |"}
   - {target: 0x20, status: hypothesis, text: "| `+0x20` == helper | 一致 + スタブ + 0 で 115 | 89 + 3 + 23 | OK |"}
+値表: claims.tsv#5558-5901, targets.tsv
 
 # V97: フォワーダ族の呼出先マップ
 

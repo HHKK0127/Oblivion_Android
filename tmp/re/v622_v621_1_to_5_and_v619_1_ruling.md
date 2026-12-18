@@ -52,6 +52,7 @@ claims:
   - {target: 0x5C3440, status: hypothesis, text: "- **V-622-2【高】**: 12 名のページ tile の user0 **書き手**（`0x5C3440` 経由ではない経路＝builder のローカル保持）。"}
   - {target: 0x58, status: hypothesis, text: "- **V-622-3【低】**: `[esi+0x58]` の型（Tile / Menu）。"}
   - {target: 0x5C3440, status: hypothesis, text: "- probe **u69_1**（12 サイトの (要素,ページ)＝V-621-1／0x5C3440+setter＝1 件／読み手 160 の層別／0x589980 の owner＝[esi+0x58]／31 名）。"}
+値表: claims.tsv#34578-34621, targets.tsv
 
 # v622 — V-621-1〜5 と V-619-1 の決着: 12 サイトの (要素, ページ)・読み手 160 の層別・`0x589980` の owner・31 名の用途
 

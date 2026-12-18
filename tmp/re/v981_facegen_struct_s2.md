@@ -19,6 +19,7 @@ claims:
   - {target: 0x5B54, status: hypothesis, text: "FNAM           23380 = 0x5B54                  13710 = 0x358E"}
   - {target: 0x5B54, status: hypothesis, text: "RACE SNAM      0x5B54 (Khajiit 0x223C7)        0x358E (Imperial 0x907)"}
   - {target: 0x5B54, status: hypothesis, text: "- 判定: FNAM は Khajiit と Imperial で異なり、それぞれの RACE SNAM と一致する（`0x5B54` vs `0x358E`）。FGTS は両者とも 200 B / 50 f32 で長さは同じだが、中身の **50/50 要素がすべて異なる**（差は係数値であり、配列長の差ではない）。陰性対照として「FNAM と FGTS は種族で同一」という仮説は**否定**された。 [確定(命令)(negative)]"}
+値表: claims.tsv#50304-50313, targets.tsv
 
 ## 陰性対照
 

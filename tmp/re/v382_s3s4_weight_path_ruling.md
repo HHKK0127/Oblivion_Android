@@ -54,6 +54,7 @@ claims:
   - {target: 0x6C4200, status: hypothesis, text: "3. **`0x6C4200` の所属と初期化元** — NiControllerManager::Update 相当 [推定高]・`[this+8]` bit3・`[this+0x4C]`（sequence 配列）/`[this+0x54]`（count）の構築元【低】"}
   - {target: 0x6CC5C0, status: hypothesis, text: "- **決定打の作り**: (i) `0x6CC5C0` の E8 callers census（=1＝virtual とは別に Accum wrapper `0x6CE56A` が存在）→ (ii) `[seq+0x1C]/[+0x4C]/[+0x50]` の**読手 census で `0x6CA950` 帯のフェード算出を検出** → (iii) head unfiltered で初期化（start=now/end=now+s4）と `t=(time−start)/(end−start)` を直接確認 → (iv) 駆動元 `0x6C4200` と Deactivate の `0x6C6AC0`（Unregister）を接続。"}
   - {target: 0x50, status: hypothesis, text: "- 妥当性チェック: ①s4→`[+0x50]`⇔ `0x6CA950` の end 初期化⇔ `fsub`/`fdivp` — ②s3→`[+0x1C]`⇔ `fmul` で重み引数へ — ③weight=0.0 登録⇔毎フレーム上書き（矛盾しない）— ④`0x6C6AC0` の vt+0x9C⇔v187 UnregisterInterpolator — **四方向で矛盾なし**。"}
+値表: claims.tsv#27249-27294, targets.tsv
 
 # v382 — Activate の s3/s4 と RegisterInterpolator arg2/arg4 の接続の裁定（#152 ①・V-381-2）
 

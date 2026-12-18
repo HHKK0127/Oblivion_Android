@@ -28,6 +28,7 @@ claims:
   - {target: 0041FA30, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_0041FA30` docs 12行**で `FUN_0041E210(10)`→`+0xc` を獲得 → **extra type 10 getter と即決**（v504 `BaseExtraList::GetExtraData` と接続）→ (ii) **`PTR_FUN_00A3BE3C` RTTI 実読**で `.?AVTESForm@@` → **v515 ctor class 確定** → (iii) **`FUN_004D6DF0` machine decode**で once flag＋`virtual+0xD4` 委譲＋`+1` を獲得 → docs gap 補完。"}
   - {target: 0041E210, status: hypothesis, text: "- 妥当性チェック: ①`FUN_0041E210(10)`⇔v504 `BaseExtraList::GetExtraData`（type byte 10）— ②`.?AVTESForm@@`⇔v515 `*param_1 = &PTR_FUN_00A3BE3C`（vtable store）— ③`virtual+0xD4` 委譲⇔v513 LoadGame `virtual[*piVar4+0xd4]`（同一 slot）— ④`DAT_00B35C0C` default⇔v515 `FUN_004CCBC0` null fallback — ⑤`0xB333F4` once flag⇔v462/v466 once-init pattern（`FUN_004040E0` 系）— **五方向矛盾なし**。"}
   - {target: 0041E210, status: hypothesis, text: "1. **extra data getter は `FUN_0041E210(type)` の type 番号が identity**（**`GetExtraData(10)`⇔`+0xc`＝特定 extra data の値**＝v504 に接続）。"}
+値表: claims.tsv#31030-31049, targets.tsv
 
 # v516 — `FUN_0041FA30`＝extra type10 getter・`TESForm` vtable 確定・`FUN_004D6DF0`＝once 委譲 wrapper の裁定（V-516-1..3 完遂・旧残点 V-406-3 継続第46弾）
 

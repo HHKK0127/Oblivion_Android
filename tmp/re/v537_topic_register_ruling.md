@@ -36,6 +36,7 @@ claims:
   - {target: 0x7c, status: hypothesis, text: "- **移植側の topic リスト**: 生成期に `TESTopic` 組立（FE90 相当）が 1 回だけ push、破棄時（597340 相当）に remove。**登録 API は「DataHandler を this に +0x7c へ push」だけ**なので、list-of-TESTopic は「ロード済み topic 全集」セマンティクス（v533 の `FUN_0052F690` 所有者検索がこの list を歩くのと整合）。"}
   - {target: 0x28, status: hypothesis, text: "- **TESTopic+0x28 ノードの {arr,count} は「entry 配列」で、`+0x10` は非空数、`+0xC` は使用数、`+0x8` は容量**（446C50/452910 の増減規則をそのまま移植）。entry の **priority=+0x3d・index 再採番先=+0x20（short）**。"}
   - {target: 0xB110F4, status: hypothesis, text: "- 組立ステージング（0xB110F4/0xB111B8）は**コンパイル〜FE90 の間だけ有効な一時配列**。移植側はロード結果の topic 中間表現として保持すれば足りる。"}
+値表: claims.tsv#31740-31767, targets.tsv
 
 # v537 — topic リスト登録/削除の call site 決着（**`FUN_00447530`＝「DataHandler+0x7c への push ラッパ」で唯一の登録元＝`FUN_0052FE90`（TESTopic 組立最終段）**・削除は `FUN_00597340` の 1 箇所）・formID ハッシュのポリシー object 確定（**静的 `0xB0613C`＝vtable `0xA3BC94`、hash=`id % [0xB06140](=0x2008D)`、compare=`==`**）・TESTopic `+0x28` の {arr,count} 操作関数確定（`FUN_00446C50` 要素設定/`FUN_00452910` リサイズ）（V-537-1..3 完遂・旧残点 V-406-3 継続第67弾）
 

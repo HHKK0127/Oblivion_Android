@@ -18,6 +18,7 @@ claims:
   - {target: 0x70, status: hypothesis, text: "- CInfo 相対 **+154 = `Solver Deactivation`、+155 = `Quality Type`、+156..+167 = `Unused 05`（12 B）** `[部分確定]`。196 変種（`scythe01`）は nif.xml 通り妥当（Solver=2/LOW、Quality=4/MO_QUAL_MOVING）。168 変種 4 標本のうち `floorplane01`=0/0、`ungrdltraphingedoor`=0/0 が nif.xml 通り、`handscythe01`/`oar01` は `0x70`/`0x3f` で範囲外かつ `Unused 05` 非ゼロ。16 B の**サイズと最初の 2 フィールドは確定**、残り 14 B のフィールド境界は 4 標本中 2 標本で矛盾するため部分確定に留める。"}
   - {target: 0x07, status: hypothesis, text: "- 陰性（多重性）: CInfo+152/+153 を入れ替える解釈（Deactivator 先）は、`floorplane01` が Motion=0x07/Deact=0x01 に割れる一方 0x01 単独では非整合となり不成立。"}
   - {target: 970a6238, status: hypothesis, text: "- nifxml: `/mnt/d/re/nifxml/nif.xml`（`niftools/nifxml` @`970a6238`）。"}
+値表: claims.tsv#42312-42321, targets.tsv
 
 # v765 bhk CInfo 末尾 16B と 2010/2014 変種（v750 の続き）
 

@@ -86,6 +86,7 @@ claims:
   - {target: 0x58F1AC, status: hypothesis, text: "- 目的: 依頼4「`0x58F1AC`（`u0=cropx/filewidth`）の消費者と crop 4 値 → UV の式、および 9 区画対応」を確定。v755 の式は再走せず、**呼び出し元・供給元・代入順・区画対応**を閉じる。"}
   - {target: 0x58E870, status: hypothesis, text: "- 主要アドレス: `0x58E870`（`FUN_0058E870` 先頭・extent `0x58FBA0`）/ `0x58EE79` width(`0xFCB`) / `0x58EE8B` height(`0xFCA`) / `0x58EE9B` cropx(`0xFDA`) / `0x58EEAB` cropy(`0xFD9`) / `0x58F092`・`0x58F0BB` filewidth 計算 / `0x58F0F2`・`0x58F166` fileheight 計算 / `0x58F1AC`・`0x58F1BE`・`0x58F1CA`・`0x58F1D2` UV 正規化 / `0x58F1F0`〜`0x58F25A` texcoord 書込 / `0x588BD0` getter / `0x58A0A0` 登録 insert（map `0xB13BC4`）/ `0x58CEB0`・`0x57D300` trait setter。"}
   - {target: 0058E870, status: hypothesis, text: "- 結論: 消費者は `FUN_0058E870` 1 箇所。crop 4 値は XML trait（`0xFDA`/`0xFD9`/`0xFCB`/`0xFCA`）、UV は `u0=cropx/fw`, `v0=cropy/fh`, `du=width/fw`, `dv=height/fh`（`fw=texW×(zoom/100)÷[esi+0x40]`、既定 `=texW`）。9 区画は XML の 9 `<image>` が構成し、コードは区画を選ばない。"}
+値表: claims.tsv#42909-42986, targets.tsv
 
 # v775 — `0x58F1AC`（crop → UV 正規化）の消費者と 9 区画対応
 

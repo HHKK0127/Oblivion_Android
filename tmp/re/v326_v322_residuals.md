@@ -66,6 +66,7 @@ claims:
   - {target: 0x5D8FD0, status: hypothesis, text: "python %TEMP%\\opencode\\v326_3.py        # 名テーブル/RTTI TD/0x5D8FD0 tail/0x57CFxx"}
   - {target: 0x5439CE, status: hypothesis, text: "python %TEMP%\\opencode\\v326_8.py        # 0x5439CE/E7・0x5AE242/0x5D2F92・0x65C620（~5 分）"}
   - {target: 0x459000, status: hypothesis, text: "- **帯遵守宣言**: 深解析=本 lane 自帯（v316 帯: 0x459000-0x460000 / 0x464000-0x467920 / 0x430000 / 0x4D8000-0x4F2000 / 0x5E1000-0x5E2800）。それ以外（0x5439CE・0x5AE242/0x5D2F92・0x57CFxx/0x589B70・0x9F10xx/0xA215xx・0x6FFxxx/RTTI・0x5D8F00・0x9840E0・0x65C620）は**照会のみ**（命令窓・データ窓の読み取り、関数境界の深追跡なし）。**v318 自帯（0x44F000 ほか・#94 専有）と 0x4C0000-0x4E0000（#106 専有）は命令 dump せず浅層参照のみ。逸脱なし**。"}
+値表: claims.tsv#24369-24426, targets.tsv
 
 # v326 — v322 §4 残件 6 件の裁定（次束M / ai-todo #90）
 

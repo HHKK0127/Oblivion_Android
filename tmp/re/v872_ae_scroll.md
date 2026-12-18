@@ -112,6 +112,7 @@ claims:
   - {target: 0x58BEE0, status: hypothesis, text: "1. `0x58BEE0`（評価器）の参照走査を実測し、「`clicked` 1.0 書き込み → `_value_scrolled_to` 再評価」の到達を確認する（本レーン最大の残点）。"}
   - {target: 0xFA8, status: hypothesis, text: "2. `&generic;`(-1) のタイル生成時に id を採番するコードがあるか（`SetFloat(0xFA8)` の writer を `0xFA8` 直後が `0xFFFFFFFF` 比較の site で洗う）。"}
   - {target: 0x5934F0, status: hypothesis, text: "3. `0x5934F0` の番兵値 `0xA6B1F0` と `_value_scrolled_to` の `<add me().user9>` の相互作用を、`0x58CA00` の同値 skip 条件と合わせて机上検算する。"}
+値表: claims.tsv#44518-44621, targets.tsv
 
 # v872_ae_scroll — スクロールの供給元（#256、`0x5B6CC4` 反証後 / レーン AE、read-only）
 

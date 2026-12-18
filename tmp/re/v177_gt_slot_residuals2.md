@@ -133,6 +133,7 @@ claims:
   - {target: 004B5440, status: hypothesis, text: "| ENAM/SCRI/DATA FourCC | — | ✓ `FUN_004B5440` switch 実測: **ENAM→`[+0x64]` / SCRI→`[+0x58]` / DATA→`[+0x88]`**（V177 追補＝§3.2/§5.2 へ統合） |"}
   - {target: 0x11C, status: hypothesis, text: "| `+0x11C` byte writer | — | ✓ process 系 = `FUN_0064B400` の 1 件のみ・非保存（V177 追補＝§4.2 へ統合） |"}
   - {target: 0x47E190, status: hypothesis, text: "| 2026-10-28 | V177: GT slot 語義残り6件を確定 — FormIDToString `0x47E190` の「FormID」= formType enum 型名（+0xC の formID フィールドではない・乖離不存在）/ EDL extra 0x14 = **ExtraStartingPosition**（RTTI 0xA35A70。旧 v163「ExtraTeleport」表記は誤り — ExtraTeleport は type 0x32・単一ポインタの別 extra）/ `+0x2D0` 一般名 = **StartItemAction**（mask4=OnDrop 照合・arg[+0x64]=enchantment サブオブジェクト・FUN_00699190=SpellItem 供給）/ `[process+0x11D]` = **家具使用状態**（0/1・6/4・9 対・ゲート{0,4,9}=遷移除外）、`+0x11C` = Knocked 系 [有力] / `FUN_004133C0` = base flags bit7 ガード付き formID getter（setter 0x4133E0 対・base+0x58 は bit7/22/31 分散の flags dword）/ `HighProcess+0xF0` = +0xE4 ファミリ第4リスト（v171 残点2 統合）。出典 `tmp/re/v177_gt_slot_residuals2.md` |"}
+値表: claims.tsv#10952-11076, targets.tsv
 
 # V177: GT slot 語義残り（最終束）— V-163a..e ＋ v121 V147 残りの裁定
 

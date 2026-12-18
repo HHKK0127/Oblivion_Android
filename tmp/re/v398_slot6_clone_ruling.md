@@ -21,6 +21,7 @@ claims:
   - {target: 0x18, status: hypothesis, text: "- decompiled の `+0x18))` 呼び出しは系統ごとに多様（`FUN_00419b30` は int 戻りで `==7` 比較＝**別階層の slot6**）。**NiObject 系のみが Clone 形状**（vtable は階層ごとに独立）。"}
   - {target: 0x43EEB0, status: hypothesis, text: "1. **BackgroundCloneThread（vtable `{0x43EEB0, 0x43CC20}`）の run 経路と slot6 の直接接続の追跡**（virtual dispatch 未達・thread が clone をどの fn 経由で実行するか）【低】"}
   - {target: 0x80, status: hypothesis, text: "- 妥当性チェック: ①2クラスの slot6 形状一致 — ②`new(0x80)`⇔v395 manager size — ③`new(0x48)`⇔v385 MTCtrl size — ④Copy 形状の別立⇔slot6 の new 返却 — ⑤\"Clone\" 文字列⇔アニメ背景処理 — **五方向で矛盾なし**。"}
+値表: claims.tsv#27809-27821, targets.tsv
 
 # v398 — slot6（vtable +0x18）の正式名 Clone vs Copy の裁定（#153 ⑥-4・V-385-2）
 

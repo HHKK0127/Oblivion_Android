@@ -44,6 +44,7 @@ claims:
   - {target: 0x98, status: hypothesis, text: "- **決定打の作り**: (i) sweep 本体＋decompiled（フィールド同一性）→ (ii) **E8 全5 site の this 設定を find_head 起点の align decode で特定（`[host+0x98]`）** → (iii) reader census で `[host+0x98]` の対象 layout 4/4 一致 → (iv) RTTI-確定 manager（v395）との接続。"}
   - {target: 0x4c, status: hypothesis, text: "- 妥当性チェック: ①sweep の {+0x4c,+0x54}⇔Update の {+0x4c,+0x54}⇔ctor 初期化 — ②`[host+0x98]` の {+0x40,+0x46}⇔ctor — ③`0x6C4A10`（manager 系）が同じ ecx 経由 — ④`[seq+0x44]` state 判定⇔v393 の state 意味 — **四方向で矛盾なし**。"}
   - {target: 0x80, status: hypothesis, text: "- **教訓**: **disp8 は符号付き（−128..127）→ +0x80 以上の offset は disp32（mod=10）で census せよ**（disp8 で走査すると `[ebp−0x68]` 等の負オフセットを誤検出しつつ本命を漏らす）。"}
+値表: claims.tsv#27773-27808, targets.tsv
 
 # v397 — `0x6C4480` の this と `0x6C4200` の同一性の裁定（#153 ⑥-3・V-384-2）
 

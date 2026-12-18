@@ -7,6 +7,21 @@ targets: 0xFEF, 0x58A0A0, 0x58B220, 0x58C381, 0x58ABC6, 0x58BEE0, 0x58C595, 0xFD
 evidence: 部分確定
 created: 2026-12-09
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| `pagecount` | `0xFEF` | **reader 0**（即値 GetFloat/GetString/HasTrait 前置 0） | `v758` §7／`v778` |"}
+  - {target: -, status: hypothesis, text: "| `wraplimit` | `0xFD5` | **行数上限としての比較 0 件**（dead） | `v734`/`v737`/`v777` |"}
+  - {target: -, status: hypothesis, text: "| `pagenum` | `0xFD7` | **ページ送り比較ロジック 0**（reader は render 入力 1） | `v756` |"}
+  - {target: -, status: hypothesis, text: "- 注: `wraplimit` は「行数比較 0」であり、**値の getter 自体は 1 site 存在**（`push 0xFD5` @`0x5923FB`、分岐 B の高さ）。だから「完全に reader 0」ではなく「行数上限としては 0」。"}
+  - {target: -, status: hypothesis, text: "| `wraplines` | 1（実効上限 `0xFD6`） | 0（set 21 のみ） | C++ reader 1 / XML set-only |"}
+  - {target: -, status: hypothesis, text: "1. **登録（名前→id テーブル）**: `push 0xFEF; push \"pagecount\"(0xA6A43C); call 0x58A0A0` @`0x58ABC6`。`0x58A0A0` は先頭文字バケット式の insert（テーブル `0xB3B0B0`、28×16、要素 `{+0=値, +8=名前}`、ctor `0x589EB0`）。→ **name→id（value=id）テーブル**。"}
+  - {target: -, status: hypothesis, text: "2. **コンパイル時の id 化**: 評価ノードは **`+0x18 = ID(word)`**。`copy` ハンドラ `0x58C381` が `cmp WORD PTR [edi+0x18],0xFDE`（=string）/ `…,0xFE6`（=filename）と**trait id を即値比較**する（`edi` = ノード、`0x58C392`/`0x58C3CA`）。→ **`trait=\"pagecount\"` は name 解決で id `0xFEF` になり、ノード `+0x18` に入る**（eval 時は id しか残らない）。"}
+  - {target: -, status: hypothesis, text: "3. **eval 時の trait slot 解決**: 評価器本体 `0x58BEE0` から `0x58B220(this, id)` を呼ぶ。`0x58B220` は `[this+0x18]` のリストを辿り、`WORD [entry+0x18] == id` の slot を探す（`0x58B262` `movzx edx,WORD PTR [eax+0x18]; cmp edx,esi`）。→ **id → slot の解決**（値取得は `GetFloat` `0x588BD0`）。"}
+  - {target: -, status: hypothesis, text: "4. **比較**: `lt` ハンドラ `0x58C595` = `fld [ebx](acc); fld [esp+0x1c](op1); fcompp; test ah,0x41; …`（成立 2.0 / 不成立 1.0、`0x58C5A7`〜）。`copy` ハンドラ `0x58C381` = `acc ← op1`（`0x58C40A fstp [ebx]`）。"}
+  - {target: -, status: hypothesis, text: "5. **帰結**: `<lt src=\"book_page_1_text\" trait=\"pagecount\">` → ノード token=`lt`、`+0x18=0xFEF`、src=`book_page_1_text` → op1 = `book_page_1_text` の trait `0xFEF` の値 → acc と比較。**`push 0xFEF` 即値は eval 経路に出ない**（id は ノード `+0x18` にデータとして保持）＝即値 census が見落とす理由。"}
+  - {target: -, status: hypothesis, text: "- 既存の補強証拠: `s56_xml_onlyif.md` §1.4「`<onlyif src=\"...\" trait=\"userN\"/>` 形式も存在し、op1 = 該当 trait の実値」。`§1.3` のトークン表（dispatch `0x58C33E`→`0x58C411`、`0x7D1 copy` / `0x7DC lt`）。"}
+  - {target: -, status: hypothesis, text: "- コンパイル時の name→id lookup 関数そのもの（`0x58A0A0` は insert。lookup は対称関数だが本便は eval 側 (`+0x18`) で名前解決を確認。lookup 本体は `[部分確定]`）。"}
+  - {target: -, status: hypothesis, text: "- ユーザー指示 2026-12-09（v789 パターン 9 の一般化）。XML = `menus/` 実測、C++ = `/tmp/opencode/objdump_text.txt` 実読（`0x58ABC6`/`0x58A0A0`/`0x58C381`/`0x58C595`/`0x58B220`/`0x58BEE0`）。`app/` 非接触・読み取り専用。"}
+値表: claims.tsv#43487-43499, targets.tsv
 
 # v790 — trait 消費の 2 経路（C++ 即値読み vs XML 名前解決）総ざらい
 

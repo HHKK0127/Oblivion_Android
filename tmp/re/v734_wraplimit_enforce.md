@@ -71,6 +71,7 @@ claims:
   - {target: 0x578C10, status: hypothesis, text: "- `0x578C10`（render が clamp 済み E−0x8C を含む引数ブロックを渡す、`ret 0x10`）の内部が行数上限として使うか。0x578C10 自体は `0x578CBD ret 0x10` までの小さな関数で `cmp ...,0xA` を持たないが、呼び先 `0x578960` の内部は未確認。本裁定は「getter 所属関数（render）内」の検査に限定した。"}
   - {target: 0x592909, status: hypothesis, text: "- `0x592909` 付近の store のスロット同一性（D 分裂）。"}
   - {target: 0xc, status: hypothesis, text: "- 575B40 の `+0xc` の**読み**の全量（B-1d は「カウンタ比較に出ない」ことの negative。他の用途での読みは未列挙）。"}
+値表: claims.tsv#40330-40392, targets.tsv
 
 # v734 `0xFD5`(wraplimit) の強制点
 

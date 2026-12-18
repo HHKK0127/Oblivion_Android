@@ -117,6 +117,7 @@ claims:
   - {target: 0x1c8, status: hypothesis, text: "- `DNAM==NULL`（`[actor+0x1c8]==0`）で HNAM に適格がある場合のみ `0x5C85AD` で **index 0**。HNAM 空（Sheogorath / VampireRace）は最初の適格が無く書かない → 据え置き。"}
   - {target: 0x5C86AC, status: hypothesis, text: "- Dremora 型（DNAM の form が HNAM に無い）→ `0x5C86AC` に到達せず → 据え置き。"}
   - {target: 0x870, status: hypothesis, text: "- 実装（行2 の失敗側）: 走査失敗は「index を変更しない」。初期 index は race apply 側（`[+0x870]` の初期値）に委ねる。0/−1 の縮退は min/max 側（`0x5C8751` 以降）のみ。"}
+値表: claims.tsv#36943-37051, targets.tsv
 
 # v669 裁定書 — RACE.DNAM のサブレコード処理（形式と解決手順）
 

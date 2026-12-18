@@ -35,6 +35,7 @@ claims:
   - {target: 0x5CC8BA, status: hypothesis, text: "| V-561-1 | `0x5CC8BA` 以降（90 以外の通知）の全分岐と `GetPage(\"Random\")`/`GetPage(\"Reset\")` の役割 | 中 |"}
   - {target: 0xB39440, status: hypothesis, text: "| V-561-2 | `[0xB39440]`（既定名）と `[0xB39438]`（確認文テンプレート）の実体 | 低 |"}
   - {target: 0x5CCA09, status: hypothesis, text: "| V-561-3 | `0x5CCA09` に落ちる 3 ページ（Shape/Tone/General(Face)）以外で Done が「Face へ戻す」か「次ページへ進む」かの切り分け | 中 |"}
+値表: claims.tsv#32575-32601, targets.tsv
 
 # v561 — U5 裁定書: `race_button_done`(id=90) の未入力・未選択時の原版挙動（ai-todo #161）
 

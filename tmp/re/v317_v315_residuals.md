@@ -211,6 +211,7 @@ claims:
   - {target: 0x7c, status: hypothesis, text: "3. **A5（+9 byte）: 「version byte」説を [推定（4 根拠）] で採用候補**（tail==0 で [SaveGame+0x7c]=0x7D 恒常入力／tail b3 が 0x5B version ゲート比較／0x7D=現在 version 文字列／[+0x71]→[+0x7c] 初期化）。本ファイルの typeID 説と**両論併記のうえ降格を提案**。"}
   - {target: 0x4DD4B0, status: hypothesis, text: "4. **45BB30 副作用 [確定]**: 親取得（5E1F60=CELL/5E1F40=WRLD getter）→ `0x4DD4B0 = 親セル決定・接続ルーチン`（位置>>12 の grid 検索 0x4EFE80＋0x4D35D0 接続）＋ `4D8A30/4D8A10 = 位置・float セット＋通知`＋位置転記＋TLS+0x185 復元。呼び手②＝**`FUN_0045BDE0 = ResetObject` [確定(文字列)]**、45BB30 自体の正式名は [推定]。"}
   - {target: 0x4C, status: hypothesis, text: "5. **vtable+0x4C getter の分類**: slot19(+0x4C)=TESForm 既定 0x46AC50 / REFR 0x4E2BF0 / CELL 0x4D1EB0 / Actor 0x5E7D00、`ExtraDataList::GetSaveSize` 文字列と定数合算から **「mask 指定のセーブ時バイトサイズ算出 GetSaveSize 系仮想」[推定]**（`Owner(%i)`＝getter(0x80)−基準 word・基準の出所は[未確定]）。`FUN_005F0310` 正式名は [未確定]（スロット 0・文字列 0）。"}
+値表: claims.tsv#23345-23547, targets.tsv
 
 # v317_v315_residuals.md — 次束G: v315 §3 新規残点 N1-N9 の EXE 静的検証（L1・日本語報告）
 

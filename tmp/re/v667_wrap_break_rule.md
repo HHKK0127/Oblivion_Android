@@ -145,6 +145,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "- **行数上限 = `params+0x14`(`wraplines`)**（`0x57625E cmp [esp+0x5c],0`、slot=`E-1160`←`[edx+0x14]`）。**本ノート §3 の「`+0xc`」は誤り** → `wraplines`(`+0x14`) に訂正。"}
   - {target: 0x5762b0, status: hypothesis, text: "- **上限到達時の挙動 = 打ち切り**（超過行を捨て、`0x5762b0 mov byte [esi+edi],0` で NUL 終端。省略記号なし）。"}
   - {target: 0x576176, status: hypothesis, text: "- **空白も `~` も無い文字列 = 文字分割＋`-`**（`0x576176 mov byte [esi+edi],0x0a` / `0x57617a mov byte [esi+edi-1],0x2d`）。"}
+値表: claims.tsv#36744-36880, targets.tsv
 
 # v667 裁定書 — chargen テキストの折り返し規則（wrapwidth 0xFD4 / #218）
 

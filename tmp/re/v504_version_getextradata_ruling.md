@@ -39,6 +39,7 @@ claims:
   - {target: 0x7C, status: hypothesis, text: "1. **`\"…%i\"` log の引数が field の意味を語る** — `Current version is %i` の引数＝`+0x7C` byte で **version と即決**（**閾値 census（v503）→log context（v504）の2段が field semantic を完成**）。"}
   - {target: 0xC, status: hypothesis, text: "4. **census filter（NiT*/Map*）＋slot `+0xC` 実読で impl family が判別**（BST 系 vs LockFree 系で impl 分岐 [確定]＝**class family の型情報が slot に載る**）。"}
   - {target: 0x4b4f4c42, status: hypothesis, text: "5. **`\"BLOB\"` FourCC（`0x4b4f4c42`）が LoadGame ブロック形式の目印**（v484/v485 に続く LE 逆バイト法の反復）。"}
+値表: claims.tsv#30753-30783, targets.tsv
 
 # v504 — Player `+0x7C`＝version byte・`FUN_0041E210`＝GetExtraData 訂正・node-set impl 候補の裁定（V-504-1..3 完遂・旧残点 V-406-3 継続第34弾）
 

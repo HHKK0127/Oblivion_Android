@@ -48,6 +48,7 @@ claims:
   - {target: 0x49F4A0, status: hypothesis, text: "2. **`0x49F4A0`/`0x49F6A5` の this の型の直接確定**（7/7 offsets 一致＝[推定高]・vtbl/ctor 照合）＋**`0x982BFA`（CRT thunk）の正確な関数名**（IAT/エクスポート照合）【低】"}
   - {target: 0x24, status: hypothesis, text: "3. **flag `[this+0x24]` の名前**（wrap 有効/無効のどちら側か・exe label 不在の可能性）【低】"}
   - {target: 0x49F4A0, status: hypothesis, text: "- 妥当性チェック: ①数式⇔ v387 ラベル（Freq が倍率・Begin/End が範囲）— ②`0x49F4A0` の `Offset+t`⇔ L126640 逐語一致— ③`−FLT_MAX` 未設定判定⇔ v387 の ctor 初期化 — **三方向で矛盾なし**。"}
+値表: claims.tsv#27508-27547, targets.tsv
 
 # v390 — `0x6C5FC0`（time remap helper）の identity の裁定（#153 ①・V-382-2）
 

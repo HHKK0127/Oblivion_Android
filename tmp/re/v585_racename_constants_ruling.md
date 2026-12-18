@@ -29,6 +29,7 @@ claims:
   - {target: 0x5CCBBE, status: hypothesis, text: "| V-585b-1 | `0x5CCBBE` 以降（`sNoNameCharacter` 使用箇所）の分岐＝「無効名」時の動作（確認ダイアログを出すか拒否ループか） | 低 |"}
   - {target: 0x5CBC62, status: hypothesis, text: "| V-585b-2 | `0x5CBC62`（init `0x5CA010` 内の `sEnterName` 参照）の用途（初期名の設定） | 低 |"}
   - {target: 0x5CCAE2, status: hypothesis, text: "`v561b_1`（静的登録バンドの逐語で `sEnterName`/`sNoNameCharacter`/`sResetFace`/`sRandomizeFace` を同定＋各 `.text` 参照一覧）／`v561b_2`（文脈 back-decode＝land 失敗）／`v561b_3`（**head 線形 decode で `0x5CCAE2`/`0x5CCBBC` を命令境界つきで確定**＝`__mbscmp` 比較）。3本 EXIT=0。"}
+値表: claims.tsv#33183-33203, targets.tsv
 
 # v585 — V-561-2 クローズ: RaceSexMenu の既定名 `[0xB39440]` と確認文 `[0xB39438]` の実体（ai-todo #161 フォロー）
 

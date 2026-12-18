@@ -119,6 +119,7 @@ claims:
   - {target: 0x461CC5, status: hypothesis, text: "3. pass2 0x461CC5 の「レコード種別 8」語義（452DF0 force 除去が種別 8 に限定される理由＝changeFlags レコードの種別表との突合）。"}
   - {target: 0x99D9, status: hypothesis, text: "4. 0x99D9xx dword-ID サイト群の個別関数帰属（i2 で vft=BSExtraData 名称なし site 一覧は %TEMP%\\opencode\\v278_i1.out に残存）。"}
   - {target: 0x50, status: hypothesis, text: "`%TEMP%\\opencode\\v278_i2.py`（producer 全 site・ID 列正）→ `v278_i3c.py`（クラス側 141 site・表 2-2 正本）→ `v278_i4.py`（452D60/DF0/CF0/C90 構造・E8 callers・[reg+disp] 即値スキャン）→ `v278_i5.py`（callers 文脈全文）→ `v278_i6.py`（getters callers・dispatch 末尾）→ `v278_i8/i9.py`（文字列/RTDynamicCast 解決）→ `v278_i10b.py`（整列関数 walk・[reg+0x50] 書手探索）——**i1 の ID 列は ident オフセットバグ（blob index +0x400 漏れ）で参照不可**（教訓: バイトパターン照合は blob 基準オフセット統一）。全再実行 EXIT=0・表 2-2 の 71 値と v281 §2-1/§2-2 の重複分 100% 一致・矛盾 0（0x5A のみ新規、0x3E/0x18 の混線は 2-3 のウィンドウ bleed 説明で解消）。"}
+値表: claims.tsv#21066-21176, targets.tsv
 
 # v289_extra_space_bundle.md — serial 278（extra 型空間後始末束・3件）
 

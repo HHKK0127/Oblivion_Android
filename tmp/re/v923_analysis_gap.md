@@ -10,6 +10,7 @@ split: none
 claims:
   - {target: 7d4245b1, status: hypothesis, text: "3  book take と exit               887     887     887       0   3  v881 / STATE 2026-12-13 / 46_take_exit.md / 7d4245b1"}
   - {target: 7d4245b1, status: hypothesis, text: "book take と exit   解析  887 / 887  = 100.00%  実装  887 / 887   根拠 v881 / STATE 2026-12-13 / 46_take_exit.md / 7d4245b1"}
+値表: claims.tsv#47009-47010, targets.tsv
 
 # v923 — 解析残量の全数サーベイ（Lane N）
 

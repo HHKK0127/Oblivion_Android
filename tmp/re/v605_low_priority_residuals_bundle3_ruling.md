@@ -29,6 +29,7 @@ claims:
   - {target: 0xA6DB10, status: hypothesis, text: "5DC909 push 'Error creating skill item in Stats menu. Template not va…'(0xA6DB10)"}
   - {target: 0x2000, status: hypothesis, text: "- **V-568-1【低】**: `BinkOpen` フラグ `0x2000`/`0x08000000` の SDK 名（bink.h 依存）。"}
   - {target: 0x663C50, status: hypothesis, text: "- 主要生バイト: `0x663C50`/`0x666BB0`/`0x668070`（スキル使用量系・`0x5E3320`/`0x51C090`/`0x6ECC80`）／`0x5DC8F3`（ループ末尾初期化）／`0xA6DB10`（エラー文字列）。"}
+値表: claims.tsv#33896-33916, targets.tsv
 
 # v605 — 低優先残点クローズ（バンドル3）: `0x66xxxx` 使用量系・`0x5DC8F3` 初期化・Textures BSA 正式名・title `version` 文字列・credits 描画元（ai-todo #96/#156/#157/#166 フォロー）
 

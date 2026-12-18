@@ -28,6 +28,7 @@ claims:
   - {target: 0x5c, status: hypothesis, text: "2. 【低】**`[esp+0x5c]` branch 源** — `0x407CB4`/`0x407E47` への flow predicate と、`DAT_00b33ea0`（`0xB3340C` の供給元）の identity。"}
   - {target: 0x56A438, status: hypothesis, text: "- **決定打の作り**: (i) **decompiled の case list 実読（L269934-64）と machine の `cmp eax,5/jmp [eax*4+0x56A438]` の対比で v444 訂正を即時に把握** → (ii) **`0x56A464` の所属は docs の次の annotation（`L269970 // FUN_0056a450`）を grep するだけで確定**（find_head window に頼らない）→ (iii) **global は .text refs（read/write）＋docs mentions（代入・差分）の4系統** → (iv) **FF 分類は結果（99.7% other）が手法欠陥を露呈** → 正しい手法を明記。"}
   - {target: 0x56A438, status: hypothesis, text: "- 妥当性チェック: ①`jmp [eax*4+0x56A438]`⇔`cmp eax,5`⇔case0..5（6件）— ②`FUN_0056a450` の loop⇔machine の `jne 0x56a457`（loop 戻り）— ③`[0xB3340C]` write 直後の `fld [0xB33404]`⇔docs `DAT_00b3340c = DAT_00b33ea0` 連続代入— ④FF 分類 10/3171⇔v442 histogram 0xFF=1859（手法差として矛盾なく説明可能）— **四方向矛盾なし**。"}
+値表: claims.tsv#29222-29241, targets.tsv
 
 # v445 — ad60 呼出の所属確定・global 同定・FF 分離手法の裁定（V-445-1..3 完遂・派生残点第37弾）
 

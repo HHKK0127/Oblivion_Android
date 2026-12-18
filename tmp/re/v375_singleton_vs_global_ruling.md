@@ -24,6 +24,7 @@ claims:
   - {target: 0x6D018C, status: hypothesis, text: "1. **`0x6D018C`／`0x6D03AA` 帯 fn の所属**（第2/第3 の interpolator 配列構築経路の正体。`0xB3CBA4` 系統の真の構築元）【中・#45 の interpolator 配列構築元の完全な図に必要】"}
   - {target: 0x6D0010, status: hypothesis, text: "- **決定打の作り**: (i) `0x6D0010` の E8 callers census（3本を特定）→ (ii) singleton/`0xB3CBA4` の store 形式走査（0 件＝.bss）→ (iii) **両方を参照する fn の交集合（0 件）で2系統の独立を証明**。"}
   - {target: 0x6D0010, status: hypothesis, text: "- 妥当性チェック: ①`0x6D0010` の3 callers ⇔ v374 の構築 fn ⇔ v373 の初期化群14件 — ②singleton の .bss 性⇔ store 0 件 — **矛盾なし**。"}
+値表: claims.tsv#27044-27059, targets.tsv
 
 # v375 — singleton interpolator 配列と `0xB3CBA4` 系統の切り分け（#45 N5b・V-374-2）
 

@@ -13,6 +13,7 @@ claims:
   - {target: 0xB0A1F0, status: hypothesis, text: "### §2.1 拡張 window 実読（`0xB0A1F0..0xB0A2C0`）"}
   - {target: 0x1A, status: hypothesis, text: "1. 【低】**table 終端（`[70]Darkness` 以降）の特定** — window を延長して run の終わり（非 string ptr）を確認＋最大 AV id（dispatcher case の上限 `0x1A+` との対応）。"}
   - {target: 004F45D0, status: hypothesis, text: "2. 【低】V-428-2 引き継ぎ: `FUN_004F45D0`/`FUN_00501A00` 文脈と dispatcher direct caller `0x523358` の opcode identity。"}
+値表: claims.tsv#28581-28585, targets.tsv
 
 # v428 — AV name table の拡張実読と skills 区 id 順の裁定（V-428-1 完遂・派生残点第20弾）
 

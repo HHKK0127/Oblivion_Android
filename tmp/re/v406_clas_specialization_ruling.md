@@ -41,6 +41,7 @@ claims:
   - {target: 0x40, status: hypothesis, text: "- **決定打の作り**: (i) **文字列 xref から GMST 登録表を実読**（key/default の push 実読で global cache を特定）→ (ii) **global cache の direct 読取 census** で runtime consumer を特定 → (iii) **getter の decompiled 実読（`return [x+0x40]`）＋ICF 共用の認識** → (iv) **E8 全数＋machine の arg 経路（ecx=this の source 追跡）で型付け** → (v) **書き手側（setter/reset/update/adder）の E8 全数と間接登録の否定確認** → (vi) **定数の PE セクション実測**。"}
   - {target: 0x30, status: hypothesis, text: "- 妥当性チェック: ①enum 順序＝(登録表・chargen 付与・実データ21/21) 3方向一致 — ②消費チェーン＝(decompiled・machine・GMST テーブル内容) 3方向一致 — ③major getter の否定＝E8 全数＝5 件で3系統（growth/review/report）に一致 — ④+0x30 は v261「唯一消費者 0x522726」を E8 全数で再確認＝一致 — **矛盾なし**。"}
   - {target: 0x40, status: hypothesis, text: "- docs との不整合: **v261_clas_service_flags.md のフィールド表2行（+0x40/+0x64「実行時コードから未読」）は本裁定で訂正要**（call 経由 getter の見落とし）。docs/GT への反映は #47/#20 一括承認待ち。"}
+値表: claims.tsv#28053-28085, targets.tsv
 
 # v406 — CLAS DATA+0x08（specialization enum）と原版 chargen 適用経路の裁定（#151）
 

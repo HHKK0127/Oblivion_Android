@@ -65,6 +65,7 @@ claims:
   - {target: 0x400000, status: hypothesis, text: "- `pe_info.py`: PE32(x86)・7,898,624 B・image base 0x400000・entry 0x7af2ed・**timestamp 0x462392c7 (2007-04-16)**・**no base relocations**・PDB `Oblivion.pdb`・imports に **d3d9 無し／d3dx9_27.dll 有り**（OBVR 記載と一致）・`.bind` 高エントロピー。"}
   - {target: 0xA6D38C, status: hypothesis, text: "- `rtti_scan.py`: RaceSexMenu `0xA6D38C`・LoadingMenu `0xA6C40C`（我々 v611 ctor と一致）・Menu 系 53 vtables。"}
   - {target: 0x589B70, status: hypothesis, text: "- 実読生バイト: `0x589B70`（配列アクセス）／`0x589930`（子走査 `[ecx+0x34]`）／`0xB13970`（vtable `0xA69680`）。"}
+値表: claims.tsv#34149-34205, targets.tsv
 
 # v612 — 追加参考先クロスチェック裁定: OBVR / compendium からの照合、RTTI 機械同定（RaceSexMenu vtable）、`g_TileMenuArray` の特定と tile 木走査 probe
 

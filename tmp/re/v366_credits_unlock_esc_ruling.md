@@ -51,6 +51,7 @@ claims:
   - {target: 0x408, status: hypothesis, text: "5. **menu id 0x408/0x40C 正式名と slot14 の close 分岐 id**【低】。"}
   - {target: 0x417, status: hypothesis, text: "- **教訓**: (i) **引数スタックの再解釈** — `push 0x417; call 0x589B70`（1引数）と `push×5; call 0x589B70` の矛盾は、直前の4pushが**後続 `0x9832E6`（5引数）の引数を先取り**していたため＝呼び出し境界の再読が必須。(ii) **id 空間3種（input/command/VK）の混同罠** — 'sCantQuickLoad' 対応で command 空間と判明し VK 読みが反転した。(iii) **文字列読取の決定力** — 'HUD-Subtitle Menu Creation Failed...'→menu 0x3F2 同定、'sCantQuickLoad'→command 0x1B 同定。"}
   - {target: 0x1D, status: hypothesis, text: "- docs との不整合: なし（新規裁定。#132 の移植修正「back→解除」は **command 0x1D 経由の解除と整合 [推定]**）。"}
+値表: claims.tsv#26721-26763, targets.tsv
 
 # v366 — Credits 解除入力とタイトルでの ESC 挙動の裁定（#135）
 

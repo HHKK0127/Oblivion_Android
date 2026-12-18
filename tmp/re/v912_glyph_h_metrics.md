@@ -57,6 +57,7 @@ claims:
   - {target: 0x34, status: hypothesis, text: "+0x34     f[13]  vertical offset（1..26、15 種）"}
   - {target: 0x1200, status: hypothesis, text: "1920x1200、fontScale 1.4375、左ページ行 4 \"Sixteen Accords of\"（baseline 360）。"}
   - {target: 0x573f10, status: hypothesis, text: "- 原作の `0x573f10` 内 `5741ca` の分岐は `f[9] == 0` / `f[9] < 0` を含む形だが、"}
+値表: claims.tsv#46639-46687, targets.tsv
 
 # v912 — グリフ水平メトリクス（クワッド幅・前進・.fnt 14 float）
 

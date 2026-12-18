@@ -119,6 +119,7 @@ claims:
   - {target: 0x918000, status: hypothesis, text: "3. **v251 §6 証拠B「[4]=0x918000=isOk 4.0 版 `{}` と推定/[5]=step」**: 向き（[4]0 引数→[5]1 引数）は再現・維持。**基底自身 vt `0xA9D1C0` でも同型と確認**、かつ override 実体が全件「戻り値なし」＝**[4]=init 型に訂正（isOk 説は要追加仮定）**。"}
   - {target: 0x91ADB0, status: hypothesis, text: "4. **v251 §6 証拠C「process の update（例 `0x91ADB0`）…入力を渡す」**: `0x91ADB0` は **ST の +0x28 part（Bethesda 側 MI part）スロット**で hkProcess の仮想ではない（§3 証拠A）。ST の hkProcess 部分 [4]=`0x91B110`／[5]=空。"}
   - {target: 0x8BBB9D, status: hypothesis, text: "6. **v251 §3 末尾「teardown walker の e8=1 件 `0x8BBB9D` まで確認」を拡張**: 上位鎖確定は §4（tail-jmp 2 経路・呼び主 2 関数）。"}
+値表: claims.tsv#17708-17818, targets.tsv
 
 # v254_process_havok_residuals12.md — process/Havok 残点第12束（V-251-12）
 

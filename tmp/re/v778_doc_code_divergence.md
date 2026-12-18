@@ -28,6 +28,7 @@ claims:
   - {target: 0xA379B4, status: hypothesis, text: "- `depth` の doc `:381`「menu は depth 2 units 間隔」のコード側の実装（`2.0` 定数 `0xA379B4` は justify==2 と depth 文脈の双方に現れ、区別に注意）。"}
   - {target: 0x5928E5, status: hypothesis, text: "- 手段: `Oblivion.exe` の md5 を Windows 側で再確認（`cdd2f0c5eff198d4f26b7b5b54ce4930`）。9p（`/mnt/d`）切断のため objdump は `powershell.exe` の `findstr`/`Get-Content` で読み、`0x5928E5`・`0x5928FE`・`0x51FE90`・`0x51FE94`・`0x58B2F0` と census（`push 0xfab`=89 / `0xfd5`・`0xfd6`・`0xfef`・`0xfd7`=各 2）を実測。"}
   - {target: 0xFEF, status: hypothesis, text: "- 相互リンク（既存 canon・再走せず引用）: `tmp/re/v721_text_draw_canon.md`（B 節: wrap trait の型と stack slot）、`tmp/re/v738_depth_apply.md`（depth の y 視差）、`tmp/re/v758_pagecount.md`（`0xFEF` producer/consumer）、`tmp/re/v725_clas_hair_eyes.md`（HAIR bit3）。傍証: `tmp/re/v723_9slice_consumer.md`（prefab `<depth>2</depth>`）、`tmp/re/v679_wrap_rules.md`・`tmp/re/v734_wraplimit_enforce.md`・`tmp/re/v736_wrap_split.md`・`tmp/re/v737_wrap_stop_trim.md`（wraplimit/wraplines）。"}
+値表: claims.tsv#43014-43033, targets.tsv
 
 # v778 — 文書⇔コードの乖離一覧（wraplimit / depth / pagecount / HAIR bit3）
 

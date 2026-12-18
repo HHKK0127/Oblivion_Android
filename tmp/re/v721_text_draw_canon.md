@@ -417,6 +417,7 @@ claims:
   - {target: 0xFD8, status: hypothesis, text: "- → **`wraplimit` が高さとして効くのは「layout をスキップする条件（ishtml>0 または fontflag!=0）のみ」**。port は `0xFD8`(ishtml) と font フラグの 2 条件を実装する。"}
   - {target: 0xFD6, status: hypothesis, text: "- **行数制御は `0xFD6`（wraplines）のハード停止と trim のみ**。超過時は最後の改行まで逆走査して NUL で切り、残テキストは破棄。省略記号なし。"}
   - {target: 0x576A30, status: hypothesis, text: "- **`0x576A30`（font 表）は範囲チェック無し（OOB）**（v724）。port は必ず境界を入れる。"}
+値表: claims.tsv#39035-39443, targets.tsv
 
 # v721 — メニュー文字描画の正典（TileText 経路）（採番 v721 / 効くチケット: **t#227**・#217/#234）
 

@@ -24,6 +24,7 @@ claims:
   - {target: 0xFD5, status: hypothesis, text: "- `wraplimit`(0xFD5) が分岐 B（`ishtml>0`）で高さ `0xFCA` になる件（`v740`/`v741`）と、文書の「行数制限」記述の関係。文書はこの高さ用途に触れていない。→ `wraplimit` は **「行数上限としては不活性 / 計測スキップ時の宣言高さとしては入力」** の二面があり、`v737:142` の「完全に不活性」は `FUN_00575B40` の行数文脈に限定した表現。両者の整合は未確認。"}
   - {target: 0xA2FAA8, status: hypothesis, text: "- `[0xA2FAA8]`（`ishtml` 比較定数）の値は `0.0` で確定（`v741` §2）だが、意味（基準値が 0 である設計意図）は未確認。"}
   - {target: 0x14, status: hypothesis, text: "- font 表 `+0x14` フラグの writer と意味（`v741` 未確認）。"}
+値表: claims.tsv#42998-43013, targets.tsv
 
 # v777 — XML trait の文書定義とコードの乖離（wraplimit / ishtml / wrapwidth / wraplines）
 

@@ -108,6 +108,7 @@ claims:
   - {target: 0x5C3110, status: hypothesis, text: "- `0x5C3110` = `__thiscall ret 8`、名前(BSString)→`0x98539F`(strcmp) で section tile を返す（`sMain→[this+0x40]`）。`.id(0xFA8)`=section の `<id>`。"}
   - {target: 0x5CBBAE, status: hypothesis, text: "- `0x5CBBAE` = `SetFloat(menu root, user0, GetSectionTile(\"sMain\").id)`。"}
   - {target: 0xFB1, status: hypothesis, text: "- census: user0..user13 すべてに SetFloat writer（user3=127 / user7=24 / user9=139）。`0xFB1..0xFBB` = user3..user13（従来の「user1..9」前提を訂正）。"}
+値表: claims.tsv#44002-44101, targets.tsv
 
 # v800 — `user3` の書き手（永続化）と RaceSexMenu commit 経路
 

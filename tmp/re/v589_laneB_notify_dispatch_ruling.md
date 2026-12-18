@@ -33,6 +33,7 @@ claims:
   - {target: 0x5898F0, status: hypothesis, text: "| V-589-2 | `0x5898F0`（子要素探索 `[+0x10]` チェーン）と `0x589D60`（`call [vt+0xc]` の戻りを `cmp eax,0x386`）の役割区別＝**notify が id を返す用途か** | 低 |"}
   - {target: 0x5A7CD0, status: hypothesis, text: "| V-589-3 | `0x5A7CD0` の `mov ebx,[edx+0x1c]`（`[elem+0xc]→[+0x1c]`）の用途（要素のコールバック or id フィールド） | 低 |"}
   - {target: 0x5CC200, status: hypothesis, text: "**Lane B**: `v600_1`〜`v600_21`（`0x5CC200` 全域 linear（`ret 8`／`[ebp+8]`）／`0x5CC200` の E8 caller 0件＋他11 notify エントリの E8 caller 0件／`0x5CC200` dword の `.rdata 0xA6D398` 1件／`call [reg+0x0c]` 247件の帯域分布（UI 0件）／**真の notify ディスパッチ 695 サイトの機械抽出と id 引数の全列挙**／`push 0x40C` 20件の前方45命令走査／汎用 notify ヘルパ `0x57CDE0` 系の同定）。全 EXIT=0。"}
+値表: claims.tsv#33282-33306, targets.tsv
 
 # v589 — Lane B 統合: id98 送信元は静的定数として不存在（v573 の「`call [reg+0x0c]` 247件＝通知入口」を [確定負] に訂正）・真の通知ディスパッチ形式の確定（ai-todo #161 フォロー）
 

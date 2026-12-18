@@ -21,6 +21,7 @@ claims:
   - {target: 0xFCA, status: hypothesis, text: "- 正: `wraplimit` が `0xFCA` に入るのは **分岐 B（`ishtml>0` または `fontflag!=0`）のときだけ**。通常経路の `0xFCA` は layout 高さ（`0x576743` writeback）。`0xFD5` は行数上限としては完全不活性（v737）。"}
   - {target: 0xFEF, status: hypothesis, text: "6. **パターン 9** — `tmp/re/` に「consumer あり」の残骸は **0**。**ただし前提に穴**: `menus/book_menu.xml:60/65`（`<copy ... trait=\"pagecount\"/>`）と `:241`（`<lt ... trait=\"pagecount\"/>`）が `pagecount` を**消費している**。v758 の「reader 0」は **`push 0xFEF` 即値 census に限る**（v758 自身が computed-id 経路を未確認と明記）。→ 「consumer 0」は「**即値 id で読む site が 0**」の意味に限定。データ駆動 read の有無は未確認。`tmp/re/v758_pagecount.md` に追記、`tmp/re/v778_doc_code_divergence.md` の pagecount 行にも注記。`docs/MENU_XML_INTERPRETER_DESIGN.md:125` の例示は実データ（`book_menu.xml`）と整合するため**誤りではない**。"}
   - {target: 0x58F1AC, status: hypothesis, text: "7. **パターン 10** — `tmp/re/v723_9slice_consumer.md:76`（「反証候補: engine が length 軸に UV `0..1` を張るなら…」）に `[確定(命令)(negative)]`。v755/v775 で engine の UV は **crop 副矩形**（`0x58F1AC`: `u0=cropx/filewidth`, `du=width/filewidth`）と確定。`0..1` は `filewidth==width` のときだけ＝ **Center（`zoom=-1`）のみ**。"}
+値表: claims.tsv#43474-43486, targets.tsv
 
 # v789 — canon 整合監査（訂正の積み重ねで残った古い記述の一掃）
 

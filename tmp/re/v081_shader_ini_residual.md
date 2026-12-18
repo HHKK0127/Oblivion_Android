@@ -143,6 +143,7 @@ claims:
   - {target: 0x0C, status: hypothesis, text: "5. **`TESObjectTREE +0x0C` が指すオブジェクトのクラス/用途**、および vtable slot#71 の実行時レシーバ（E8 直呼び0件、`call [reg+0x11C]` 形のディスパッチ元は未走査）。**[未特定]**"}
   - {target: 007b7250, status: hypothesis, text: "6. **シェーダテーブル (b42ec0) の実行時再初期化経路**: FUN_007b7250 に実行時呼出しは無いが、V80 の `0x7B8530`（シングルトン一括リセット）等との役割分担は本タスク範囲外。**[調査外]**"}
   - {target: 0xA10EB0, status: hypothesis, text: "7. **無名 gap 関数の新实例**（台帳 21,597 件にも不在）: `0xA10EB0`（FUN_007b7250 呼出し）、`0x40F5xx`（FUN_0040c350 呼出し）、`0x437600`（FUN_007b4010 第2呼出し）、`0x656C82..`（FUN_0066c580 ×2）、`0x6710A5..`（FUN_0066c580 ×1）、`0x7B14BE`・`0x7C53B0`・`0x40543A..`・`0x6A6A9B..`（b43070 読手）。ret+1..3×int3 の細かい境界では既存の \"ret+4×CC\" 規則（V85/V96）が取り逃すため、台帳との突合が必要。**[記録のみ]**"} # precheck: allow-cn
+値表: claims.tsv#4311-4445, targets.tsv
 
 # V81: シェーダ / INI / GMST 残課題5件の閉鎖（2026-10-25）
 

@@ -10,6 +10,7 @@ split: none
 claims:
   - {target: 0x1200, status: hypothesis, text: "- emulator の `wm size` = **1920x1200**（Physical）。chargen は開いていない（アプリは launcher 表示）。"}
   - {target: 0x1200, status: hypothesis, text: "- 2026-12-07 起票。使い捨て harness（repo 外、port 非変更）で host x86_64 計測。emulator は `wm size 1920x1200`・chargen 非表示を記録。実 ESM は `/data/local/tmp` に既存。"}
+値表: claims.tsv#38786-38787, targets.tsv
 
 # v711 — `walkRecordsComplete` の所要（x86）と 50 ms 閾値
 

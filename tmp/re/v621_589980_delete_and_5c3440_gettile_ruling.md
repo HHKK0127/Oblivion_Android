@@ -58,6 +58,7 @@ claims:
   - {target: 0x28, status: hypothesis, text: "- **V-621-4【低】**: `[this+0x28]` リストの owner が何か（Tile か Menu か）。"}
   - {target: 0x589980, status: hypothesis, text: "- probe **u66_1**（`0x589980` 本体＝削除系／`0x5C3440` 本体／callers 28・142）。"}
   - {target: 0x28, status: hypothesis, text: "- xOBSE `GameTiles.h`（`Tile`/`Value`/`Expression` の宣言・trait 表）と照合。`+0x28` は xOBSE の Tile 宣言に無いフィールド（別リスト）。"}
+値表: claims.tsv#34528-34577, targets.tsv
 
 # v621 — V-620-1 決着（`0x589980`＝削除系）・`0x5C3440` 同定・12 サイトのページ名・155 を母数として固定
 

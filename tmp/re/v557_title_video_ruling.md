@@ -100,6 +100,7 @@ claims:
   - {target: 0xFA1, status: hypothesis, text: "| V-557-5 | `visible`(0xFA1) を 1.0/2.0 の 2 値で書き分ける理由（どちらも非 0＝可視。0 との区別のみ意味がある） | 低 |"}
   - {target: 004102C0, status: hypothesis, text: "* `v557_5` binkw32 import 9 個・`FUN_004102C0`・`0x57F170` の背景ムービー呼出"}
   - {target: 0x410D10, status: hypothesis, text: "* `v557_14` プレイリスト `0x410D10`・`.dds` 静止画 `0x410840`"}
+値表: claims.tsv#32353-32444, targets.tsv
 
 # v557 — U7 裁定書: タイトル画面の映像演出（ai-todo #166）
 

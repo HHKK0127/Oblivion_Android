@@ -39,6 +39,7 @@ claims:
   - {target: 0x4CBEC0, status: hypothesis, text: "- **帯外照会（浅層・宣言済み・v317 §6-8 自身が「0x4CBEC0 帯（帯外）」と明記した項目の解決に必要な範囲）**: 0x4CBE50（head＋窓 0x260B＋call site・**0x4C0000-0x4E0000 は #106 専有のため命令窓の関数境界追跡なし**）、0x4B86C0/0x4F2270/0x515D20/0x515EF0（各 head 24 命令＋文字列）。"}
   - {target: 0x44F000, status: hypothesis, text: "- v318 自帯（#94/#108 関連）: 0x44F000-0x452000 は 0x44F225 窓のみ参照済（v326）で本束新規アクセスなし。**逸脱なし**。"}
   - {target: 0xA3A180, status: hypothesis, text: "- クリーンルーム: 参照文字列は EXE 内蔵のみ。docs 交差なし（新規不整合も なし — 0xA3A180/0xA3A4E0/0xA3AFA0/0xA390D4 は exe 内英文）。"}
+値表: claims.tsv#24770-24800, targets.tsv
 
 # v335 — #85 段階2 の静的残件 6 項（次束J 完結 / 親直接解析）
 

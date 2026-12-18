@@ -21,6 +21,7 @@ claims:
   - {target: 0xFB7, status: hypothesis, text: "| user9 | 0xFB7 | 51 | 48 | manual step value / lines dragged |"}
   - {target: 0x5C4630, status: hypothesis, text: "- **(B) item/template タイル**（`race_template_button`/`race_template_toggle`）: `user0 = clicked + user3`（`:315`/`:422`）の **\"manual set value\"** だが、**C++ が open/refresh で `user3 := 0` を書く**（`0x5C4630`=`race_template_toggle` タイル / `0x5C6EA0`/`0x5C8AF9`/`0x5C2B50`=item タイル。`user3 := -user0` と `:= INT_MIN` は同一基本ブロックで**死書込み**、実効 `0`）。→ **(B) では `user3` は実効 0 の死スロットで `user0 = clicked + user3` は `user0 = clicked` に縮退**。"}
   - {target: 0xFAE, status: hypothesis, text: "- trait id（0xFAE..0xFB7）と XML 名の対応は `tmp/re/trait_reg.txt` の RE 記録に依拠（XML 側は名だけを持ち、id はコード側）。XML から id を直接観測したわけではない。"}
+値表: claims.tsv#43889-43901, targets.tsv, user_traits.tsv
 
 # v797 — `user0`..`user9`（0xFAE..0xFB7）の全 XML site と index 分類
 

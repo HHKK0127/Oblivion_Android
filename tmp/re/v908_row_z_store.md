@@ -7,6 +7,22 @@ targets: 0x577373, 0x573f10, 0x576d44, 0x577337, 0x577710, 0xb12e08, 0xb3f9b0
 evidence: 本文参照
 created: 2026-12-15
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "576bdc mov [esp+0x28],edx ; edx = ds:0xb3f9b0（.data 0 埋め末尾、書き込み 0 件で 0）"}
+  - {target: -, status: hypothesis, text: "576c4b mov eax,[ecx+0x20] ; 行ノード +0x20（本文では 0。ctor 0x577710 が 0 初期化）"}
+  - {target: -, status: hypothesis, text: "576c52 add eax,[ecx+0x18] ; + 行の高さ（本文 35: 0x577373 が 0xb12e08[face] を代入）"}
+  - {target: -, status: hypothesis, text: "576c5e mov [esp+0x1c],eax"}
+  - {target: -, status: hypothesis, text: "576c62 fisub [esp+0x1c] ; z -= (0 + 35)"}
+  - {target: -, status: hypothesis, text: "576c66 fstp [esp+0x28] ; z を保存"}
+  - {target: -, status: hypothesis, text: "576c70 mov ebx,[esp+0x28] ; この行は新しい z で描かれる（0x576d44 で vec[2] に ebx）"}
+  - {target: -, status: hypothesis, text: "577943 eax = [line+0x18] + [page+0x14] + [line+0x20] ; 680 と比較"}
+  - {target: -, status: hypothesis, text: "5779ab [page+0x14] += [line+0x18] + [line+0x20]"}
+  - {target: -, status: hypothesis, text: "[line+0x18] は 0x577373（行ノード生成 0x577337 の直後）で全行に設定される（行 0 も含む）。"}
+  - {target: -, status: hypothesis, text: "## 2. グリフの縦位置（0x573f10）と実 .fnt"}
+  - {target: -, status: hypothesis, text: "573f6a fld [ecx+0x34] ; glyph +0x34 = 縦オフセット（実 .fnt の f[13]）"}
+  - {target: -, status: hypothesis, text: "573fb0..573fb6 fld [ecx+0x34] + [edx+0x8] - [ecx+0x28] ; v1.z、+0x28 = インク高（f[10]）"}
+  - {target: -, status: hypothesis, text: "'A' ink w=27 h(+0x28)=27 lsb=0 rsb=-1 vert(+0x34)=21"}
+値表: claims.tsv#46272-46285, targets.tsv
 
 # v908 — 行 z の store（acc か acc + 35 か）と .fnt の縦メトリクス
 

@@ -27,6 +27,7 @@ claims:
   - {target: 0x587B20, status: hypothesis, text: "| V-580-2 | `0x587B20` の a1 引数（`push ebx(id)` と `push 1` のどちらが a1 か・cdecl 1/2 引数の実測）と `0x4E4A10` の2回呼出の差分 | 低 |"}
   - {target: 0x42BB90, status: hypothesis, text: "| V-580-3 | `0x42BB90`（id→生成済み配列の登録/検索）の本体＝真のメニュースタック実装（V-574-3 継続） | 低 |"}
   - {target: 0x587B20, status: hypothesis, text: "`v579_1`（`0x587B20` 全 decode 70 insn＝前処理ヘルパと `0x4E4A10([0xB13970],0x33)`×2／**float 1001..1051 ビット全走査＝大半0件**／`7a 44` 25件＝偶発バイト）。1本 EXIT=0。"}
+値表: claims.tsv#33069-33087, targets.tsv
 
 # v579 — V-579-1 前半: `0x587B20`＝open 前処理のみ（独自生成なし）・float-id 固定定数も不在で矛盾が完全固定（ai-todo #166 フォロー）
 

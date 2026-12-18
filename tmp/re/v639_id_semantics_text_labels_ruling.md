@@ -40,6 +40,7 @@ claims:
   - {target: 0x94, status: hypothesis, text: "- **V-638-1 を閉じる**: `+0x94` の宣言位置は **RaceSexMenu**（ctor `0x5C4E40` が `+0x94` から 500 dword をクリアする以上、基底 `Menu` ではない）`[確定(命令)]`。"}
   - {target: 0xFAB, status: hypothesis, text: "- **`&no_click_past;`=102 / `&click_past;`=101**: depth（`0xFAB`）の stackingtype 比較は z 順だけでなく**ヒットテスト制御（クリック透過）**も表す（名前 `click_past`/`no_click_past` と v626 の depth ゲート）。spec に明記。"}
   - {target: 0x2c, status: hypothesis, text: "| V-639-3 | `+0x2c`（race_player_grab）の実使用経路（v638 から継続） | `[未確定]` |"}
+値表: claims.tsv#35527-35558, targets.tsv
 
 # v639 — `id` の実体（保存される trait）・`_text_`・race_button_done・`0x5C9650`・Main 6 item ラベル
 

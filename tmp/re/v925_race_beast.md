@@ -107,6 +107,7 @@ claims:
   - {target: 0052bdb0, status: hypothesis, text: "で骨格を選ぶ（`FUN_0052bdb0`、分岐 `0x5cdc16` / `0x5293c1` / `0x662f81`）。"}
   - {target: 0x1559E, status: hypothesis, text: "- 非 beast なのに `SkeletonBeast.NIF` を使う NPC_ 4 件（0x1559E / 0x1558D / 0x1559D /"}
   - {target: 0x1558C, status: hypothesis, text: "0x1558C）は NPC_ 自身の MODL が明示的にそうなっているだけで、種族判定は RACE 側"}
+値表: claims.tsv#47051-47149, targets.tsv
 
 # v925 — RACE レコードと獣人骨格（Lane Q）
 

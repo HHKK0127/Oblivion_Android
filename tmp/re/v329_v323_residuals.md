@@ -41,6 +41,7 @@ claims:
   - {target: 0x452000, status: hypothesis, text: "- **深解析（自帯）**: v319 自帯 0x452000-0x467920（0x465860 全文の整列窓・0x462080 cont・0x462280・0x45F0F0/0x4530A0/0x45F2E0/0x4531B0/0x45A170 文脈・formatter 0x453A90-0x455680・45BC0x/45CCxx/45DDxx/45F28x のサイト行のみ）・v318 帯 0x44EE00-0x44F120（#89 完了済のため深可）。"}
   - {target: 0x444340, status: hypothesis, text: "- **浅層/最小逸脱（帯外・v323 §6 先例で宣言）**: 0x444340/0x4445B5 境界バイト＋head 候補・0x5BA4D0 callers census＋各 12-14命令窓＋strings（0x5BB1B0/0x5BB210/0x5BB350）*2. 0x659BE0 head（E4・宣言済）*3. 0x4CD960 head 18命令＋strings（#106 帯・0x464910 caller 確定に必要な最小）*4. 0x4E2BF0 head 14命令・0x46AC50 全文7命令・0x4F9DD0 tail fn・0x5AD980 呼び出し文脈のみ。"}
   - {target: 0x4C0000, status: hypothesis, text: "- **未踏**: 0x4C0000-0x4E0000 の上記例外以外／save 実体の EXE 動的実行を要する項目は本件でも [未確定] 維持。"}
+値表: claims.tsv#24661-24693, targets.tsv
 
 # v329 — #93 次束P: v323 §5 残件11件の裁定（親直接解析・L1 レポートのみ）
 

@@ -70,6 +70,7 @@ claims:
   - {target: 0x10BF, status: hypothesis, text: "| 8 | N2 根拠 | v176_probe1.py: plan.md 内 141 表外 opcode 抽出（0x10BF/0x10DE/0x1127/0x1133/0x1114/0x10FA/0x111B 等）→ L813–823 の出現文脈と突合し 5 種に絞込み |"}
   - {target: 0x400000, status: hypothesis, text: "| 9 | 失敗記録 | v176_probe1.py 初版（括弧位置誤り）/ probe2–5（VA/RVA 混同: RTTI 探索不能）→ probe7 で VA=0x400000+RVA に補正、probe9 で E8 target を RVA 空間比較に補正。**誤りは補正済みで、本稿の数値はすべて補正版の実測** |"}
   - {target: 0x0011, status: hypothesis, text: "> **N1 は「incl GT・2 行更新」、N3 は「超過読みなし（size 判定あり）」、N4 は「EXE 上は IDLE/QUST/INFO/PACK の 4 種限定」、N7 は「scriptType は verbatim 保存のみ・3 値分岐表なし」、N9 は「tail 0x0011 は SCPT 専用」と**既存キャッシュ + EXE 実測で**裁定し**、N2 は 15 種中 5 種を既存記述で特定、N6 は差分判定式を仕様化、N8 は 12 ファイル 16 箇所の反映先を F1 バッチ入力として列挙、N5 は P5 維持——v164 の P0–P5 walker は **owner 分岐（tail 規則・CTDA owner 4 種・scriptType 測定）を加味した 1 pass** で実行すればよい。"}
+値表: claims.tsv#10890-10951, targets.tsv
 
 # V176: ESM 解禁時仕様の残点確定 N1–N9（v164 §7 の精緻化・分析専任）
 

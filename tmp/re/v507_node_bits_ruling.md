@@ -30,6 +30,7 @@ claims:
   - {target: 0x98540B, status: hypothesis, text: "- **決定打の作り**: (i) **node flag-bit census（331件・12 bit 分布）**で bit 配列を機械的に獲得（**v496 bit5/v492 bit14 を一般化**）→ (ii) **insert callers 83件の signature 列挙**で「map band と業務 fn」の分岐を発見 → ctor 経路を業務 fn へ固定 → (iii) **string copy machine head** で wrapper（null/len check→`call 0x98540B`）と判定。"}
   - {target: 0045B670, status: hypothesis, text: "- 妥当性チェック: ①bit5＝128⇔v496 `piVar2[2]>>5&1`（最多＝最頻 flag）— ②bit14⇔v492 `param_2+8`（gated gate）— ③bit3⇔v494 `FUN_0045B670` gate（`param_1+0x18` とは別 object だが同 pattern）— ④`FUN_004492E0`⇔v469 TESObjectSTAT ctor（map を持つ object）— ⑤`call 0x98540B`⇔v505 strlen alloc 後段 — **五方向矛盾なし**。"}
   - {target: 00984B6A, status: hypothesis, text: "3. **`call <fn>`＋`push <imm>` の machine head が wrapper（check→実体→error code）の定番**（`FUN_00984B6A`＝null/len check→`FUN_0098540B`→`push 0x16`）。"}
+値表: claims.tsv#30836-30857, targets.tsv
 
 # v507 — node `+8` bit 一覧（13bit）・insert callers 83件・string copy wrapper の裁定（V-507-1..3 完遂・旧残点 V-406-3 継続第37弾）
 

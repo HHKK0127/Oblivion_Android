@@ -7,6 +7,17 @@ targets: 0x4FAE80, 0x4FDE30, 0x504050, 0x004FDE30, 0x00b45, 0x413A90, 0xB0AF48, 
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 既知のuser系ID（`cdc31ca…`, `5c40d2c…`, `iqGEEr…`, `6dfb32…`, `wUgLBdZ…`, `H1vgV2eaK1oD6zKA9q6wMG`, `kkUaS1R4NTY8fQjm9u6o7e`, `2S7bCsP2H1Pa1wRpVX8E9o`, `bKxLNnLuszBqQwGeGxBvxC`, `qyZjibCsda…`, `dee1f346…`, `33b810a7…`, `30e449151…` 等）は **1件も出現せず**。ID体系も別（UUID系 vs nanoid系）。"}
+  - {target: -, status: hypothesis, text: "| 1 | `0xB0AF48` | 7 | 5件 | `quRSuQPE3rqLRyDdz65tFV`, `Xqd31cbchggfheNmWENNq9`, `f8a7637a97efa7353988d3`, `DUmPz7YPAeH5sYr8Ey3MQ7`, `jM3osaKUPZr7xS3NhcpE9g` | 4/5（`jM3os…` は 0x4FAE80 言及のみ） | **少ない（過小検出あり）**。5<7 かつ構造的上限5のため在庫7件は原理的に検索不能。 |"}
+  - {target: -, status: hypothesis, text: "| 2 | `0x4FDE30` | 6 | 5件 | `Max4FmucWDUznnHfS33VQn`, `7fcA8qW4UTjEdB4Kkwxvs6`, `mLHwanLJ82SFJLauNXip2Q`, `e639a7b29bc5e1166ec07a`, `jM3osaKUPZr7xS3NhcpE9g` | 0/5（`0x004FDE30` 表記=同アドレスが2件、文字列完全一致は0） | **少ない（過小検出あり）**。5<6、同アドレス表記ゆれでも2<6。 |"}
+  - {target: -, status: hypothesis, text: "| 3 | `DAT_00b42f48` | 4 | 5件 | `Xqd31cbchggfheNmWENNq9`, `vKTaGrthYkFRQYkR3Y92UW`, `vYEhexR6dzSNmUdMM9KtZy`, `LWg5zfKFt3R1D1vNrECM5X`, `5d4262c91e7707f5277579` | 2/5（他3件は `0x00b45xxx` = 別アドレスへのセマンティックノイズ） | **実質少ない（過小検出あり）**。明示2<4、返却総数はノイズ込みで4以上に見える。 |"}
+  - {target: -, status: hypothesis, text: "| 4 | `0x4FAE80` | （自ツール数は本タスク未提示／旧searchベース=3） | 5件 | `C7UzKyi7tLiEmEkSPPWju4`, `qAdpKbs3hcuHpcfnz64Z5S`, `jM3osaKUPZr7xS3NhcpE9g`, `mLHwanLJ82SFJLauNXip2Q`, `a3d3f8739de4152b4e9b2a` | 5/5 | **このクエリでは過小なし**（5≥旧3）。ただしこれも上限5到達であり在庫>5なら構造的過小。実数判定は自ツール数不明のため保留。 |"}
+  - {target: -, status: hypothesis, text: "| 5 | `0x413A90` | （自ツール数は本タスク未提示／旧searchベース=3） | 5件 | `K6RK4BwLWzed7oiusUNnRC`, `tSwK8rZG6a4qQau2zgYmkU`, `4rp9LnfGXa1AZZ3knCYLFS`, `gyVCCBw4yTTTiBi5DH5RM5`, `cf18898a39a4b5b781e0fe` | 5/5 | **このクエリでは過小なし**（5≥旧3、旧3は下限近似だったことが逆証される）。自ツール数不明のため実数判定保留。 |"}
+  - {target: -, status: hypothesis, text: "| 6 | `0x504050` | （自ツール数は本タスク未提示／旧searchベース=3） | 5件 | `W3nw6zhipcUrRX41ihe7Gb`, `cFbowXLBUmgDf6KS2jhrLd`, `qbJ8DfpNFf9GDz8gLgV8mq`, `iBjYJQZRUqVra9mhHtmnYv`, `e639a7b29bc5e1166ec07a` | 1/5（`iBjY…` のみ。他は 0x50AF90/0x50A240/0x50A150 等の近接ノイズ） | **少ない（過小検出あり・深刻）**。明示1件は旧searchベース3すら下回り、返却5件の大半は無関係。 |"}
+  - {target: -, status: hypothesis, text: "**総括（V74）**: 「search件数は下限近似であり、ハブ在庫の過小検出あり」— 6ハブ中4ハブ（`0xB0AF48`, `0x4FDE30`, `DAT_00b42f48`, `0x504050`）で明確な過小検出を確認。残2ハブ（`0x4FAE80`, `0x413A90`）は当該クエリでは全5件が当該文字列を含有したが、これは**上限5到達**であり在庫実数が5以下の保証はない。加えてセマンティック検索は近接アドレス（`0x00b45xxx` が `0x00b42f48` に、`0x50Axxx` が `0x504050` に混入）を返すため、**search件数は「≤5の下限近似かつノイズ混入あり」**であり在庫カウント用途には不適。"}
+  - {target: -, status: hypothesis, text: "2. **search の完全列挙**: ツール search は limit 引数を持たず5件固定キャップ（18603–18606, 17333）。網羅が必要なら (a) SDK 直叩きで limit を引き上げる、(b) 表記ゆれクエリ（`0x4FDE30`/`0x004FDE30` 等）を追加する、(c) `searchMode`/threshold の調整、のいずれかが必要。同一ハブでも実行ごとに返却が変わり得る（本タスクでも旧「3件」が今回「5件」に変化）ため、件数は必ず実行条件とセットで記録すること。"}
+値表: claims.tsv#3603-3611, targets.tsv
 
 # V67 / V74 Supermemory API 挙動調査結果（2026-10-24）
 

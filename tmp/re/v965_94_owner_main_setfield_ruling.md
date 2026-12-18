@@ -62,6 +62,7 @@ claims:
   - {target: 0x9B0, status: hypothesis, text: "- オブジェクトサイズ **0x9B0**: ctor/dtor が `_eh_vector_*_iterator_(param_1+0x24c, 8, 0x10, …)` を持つ → `+0x930` に 8×0x10=0x80 の配列 → `0x930+0x80 = 0x9B0` がサイズと一致。pane 表は `+0x94..+0x8C4`（500 dwords）。"}
   - {target: 0x94, status: hypothesis, text: "| V-636-3 | `+0x94` の宣言位置（基底 Menu か RaceSexMenu か） | `[部分確定]` |"}
   - {target: 0x2c, status: hypothesis, text: "| V-636-4 | `+0x2c`（race_player_grab）の実使用経路（3D グラブ） | `[未確定]` |"}
+値表: claims.tsv#49973-50024, targets.tsv
 
 # v636 — `+0x94` の所属・Main 特別扱いの否定・`<id>`→menu 束縛層の確定
 

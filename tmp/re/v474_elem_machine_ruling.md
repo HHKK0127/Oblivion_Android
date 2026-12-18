@@ -53,6 +53,7 @@ claims:
   - {target: 0x5f, status: hypothesis, text: "2. **E8 candidate 検証は「raw bytes 実読＋境界 decode＋forward walk の3点」** — int3 帯 linear decode のずれ（v473 の `call ptr [esi+0x5f]` 誤表示）を切り分けられる。"}
   - {target: 0x28, status: hypothesis, text: "3. **`[reg+disp]` を跨ぐ decompiled↔machine 突合は index×4 と byte offset で照合**（`piVar8[10]`⇔`[ebx+0x28]`）。"}
   - {target: 0x170, status: hypothesis, text: "4. **`virtual+0x170()` の結果の `+4` byte 比較（`==0x1a`）が「form type singleton getter」の目印** — usage 831件のうち1行で semantic が当たる（**大人数 usage から構造を語る1行を拾う**）。"}
+値表: claims.tsv#29929-29973, targets.tsv
 
 # v474 — `elem[10]` の機械確定・`form+0x69` caller 検証・`virtual+0x170` semantic の裁定（V-474-1..3 完遂・旧残点 V-406-3/V-406-4 継続第4弾）
 

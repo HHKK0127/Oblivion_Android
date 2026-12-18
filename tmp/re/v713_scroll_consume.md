@@ -21,6 +21,7 @@ claims:
   - {target: 0x5C3BE0, status: hypothesis, text: "- **`0x5C3BE0` の全命令**（本 probe は `0x5C3D39` で打切り）。`0xA6B1F0` の値（step 定数）と `cmp eax,0x15` 分岐の意味。"}
   - {target: 0x5C3BE0, status: hypothesis, text: "- 2026-12-07 起票。capstone probe 1 本（v713_probe1, EXIT=0, `0x5C3BE0` 打切り `0x5C3D39`）＋ prefab/v692/v634。`0x5C3BE0` の更新内容は [部分確定]、消費の実命令特定は [未確定]（3 試行前に context 都合で打切り）。"}
   - {target: 0x5C3BE0, status: hypothesis, text: "- 効くチケット: chargen/汎用 menu scroll（t#227）・`v712` の続き。`0x5C3BE0` は v634 §2 の「スクロール更新」を補強。"}
+値表: claims.tsv#38790-38802, targets.tsv
 
 # v713 — スクロール量の消費（`xscroll`/`listindex` → 行カウント、`0x5C3BE0`）
 

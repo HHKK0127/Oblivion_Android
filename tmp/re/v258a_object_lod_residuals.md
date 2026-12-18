@@ -127,6 +127,7 @@ claims:
   - {target: 0x7B3BE0, status: hypothesis, text: "| 2 | **[確定]** | GroupWidth の実消費者は `0x7B3BE0`（land LOD NIF ÷8 グルーピング）。LOD パーサ系参照 0 再確認。移植の .lod 側に不要 |"}
   - {target: 0x4838F0, status: hypothesis, text: "| 3 | **[確定]**(適用点)/[未確定](UI ラベル) | fFadeDistance は `0x4838F0` で B34410/14→B2C334/338（フェード帯）算出・`0x810F90` が消費。gateA/B(`B09AE8/AF0`)=settings ID 9/10 の反転トグル（`0x5DF160`）、既定 1。`0x4F0E70` 前提は誤り（参照ゼロ） |"}
   - {target: 0x04, status: hypothesis, text: "| 4 | **[確定]**(スロット)/[推定](Euler)/[未確定](最終組立) | rot float3 = entry+0x04（ファイル2本目）、ESM 側 `0x4D46F9` 対称書込。corpus 全量 slot[2] のみ非ゼロ（45°倍数）→ yaw=slot2 で実装可 |"}
+値表: claims.tsv#18307-18424, targets.tsv
 
 # V258 — オブジェクト LOD 残点束（5件）（Oblivion.exe v1.2.0416 Steam）
 

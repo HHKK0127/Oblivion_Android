@@ -7,6 +7,49 @@ targets: 0x108, 0x4A8CF0, 0x4A8D20, 0x419A70, 0x4A8E40, 0x4A8E50, 0xA28010, 0xA4
 evidence: 本文参照
 created: 2026-11-01
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 各 call site の直前 40 バイト窓から push imm32 / mov r32,imm32 のうち「識別子風 ASCII 文字列（先頭英字＋数字/underscore）」を **call に最も近い1件**を name として採用（MSVC の右から左 push により name が最後＝v218 L224 の `push default; push \"sUActnSldleft\"; call 0x419A70` 形と整合）。far 側に拾った既定値文字列64件（\"Back\"/\"Bald\"/\"Block\" 等）は破棄済み（監査ログ付き）。"}
+  - {target: -, status: hypothesis, text: "| fatigue（gmst_defaults.h:42-57） | 16 | **16/16 一致** | 0xB37530 等の slot 注記と float 登録の存在が両立 |"}
+  - {target: -, status: hypothesis, text: "| fDifficultyDamageMultiplier | 0xB37B88 | `DIFFICULTY_DAMAGE_MULTIPLIER = 5.0f` constexpr（EXE 10.0 → ESM 5.0 overlay 注記あり、override 経路なし） | settings_manager.h:31-34 |"}
+  - {target: -, status: hypothesis, text: "| fAIMinGreetingDistance | 0xB36AD8 | `AI_MIN_GREETING_DISTANCE = 150.0f` constexpr | settings_manager.h:54-61 |"}
+  - {target: -, status: hypothesis, text: "| fPerkLightArmorNoviceDamageMult | 0xB374F0 | `ARMOR_PERK_NOVICE_DAMAGE_MULT = 1.5f` → `armorPerkDamageMultiplier()` → **spell_manager.cpp:470 で実消費** | settings_manager.h:64-70 |"}
+  - {target: -, status: hypothesis, text: "| fPerkHeavyArmorNoviceDamageMult | 0xB374F8 | 同上（heavy/light 同値のため1本に統合済み＝slot 2本ぶんの情報が失われている） | 同上 |"}
+  - {target: -, status: hypothesis, text: "| fPerkLightArmorJourneymanDamageMult | 0xB37500 | `ARMOR_PERK_JOURNEYMAN_DAMAGE_MULT = 0.5f` 同上 | settings_manager.h:72-79 |"}
+  - {target: -, status: hypothesis, text: "| fPerkHeavyArmorJourneymanDamageMult | 0xB37508 | 同上 | 同上 |"}
+  - {target: -, status: hypothesis, text: "- **cs.uesp.net/wiki/Magic_Effects**（oldid=24965）: 「effect code = editorID 先頭 4 文字の ASCII」＝fourcc 語義の公式定義（\"FIDG\"=0x47444946 の例を明記）。"}
+  - {target: -, status: hypothesis, text: "| ① 乗算対象 | ゲーム時計へ折り込む**経過秒のみ**（FUN_0047D170、`0x47D249 fmul [0xB06704]`。settings_manager.h:39-44 の注記どおり frame-dt 倍率ではない） | **frame deltaTime 全体**（jni_bridge.cpp:258 `deltaTime *= gmst::getLive(\"fGlobalTimeMultiplier\")`） | renderer / sky / AI scheduler / throttle（SceneTimeThrottle::frame_update, jni_bridge.cpp:264）へ波及する**エンジンに存在しない全域倍率** |"}
+  - {target: -, status: hypothesis, text: "| ② 供給源 | **INI レジストリノード** \"fGlobalTimeMultiplier:General\"（0xB06704、実読 1.0f。v218 項1/§43。GameSetting map 2,304 登録点に ':' 名 0 件＝GMST ではない。本タスクの全数抽出でも本キー不在を再確認） | **GMST 経路**: kEntries:60 に混入 → しかし publishGmstOverrides は `esm.findGameSetting(key)` 必経（asset_manager.cpp:139-141）＝エンジンに GMST が無いため**恒常未命中 → setOverride 不発 → getLive は恒常 compile-time 1.0** | 供給系統そのものが別物（INI node ⇔ GMST lookup） |"}
+  - {target: -, status: hypothesis, text: "- エンジン: TESGlobal `TimeScale`（0xB332E0+0x14、既定 30.0）1 本が「増分パス1（3600/T·x）・待機 fast-forward・コンソール書込」を束ねる（v222 項3-4 / v230 §3-2）。"}
+  - {target: -, status: hypothesis, text: "`%TEMP%\\opencode\\v233_type8_readback.py`（出力 `v233_type8_readback_out.txt`）＋ `v233_vtable.py` / `v233_vtable2.py`（PE 手動解析・IAT 解決: RegQueryValueExA = IAT 0xA28010 / RegSetValueExA = 0xA28000 / RegCloseKey = 0xA2800C）:"}
+  - {target: -, status: hypothesis, text: "- **RegSettings バックエンド vtable = 0xA4059C**（.rdata 実読）: `+00=0x4A8E50`（\"RegSettings\" dump ヘルパ）/ `+04=0x4A8BC0`（RegSetValueExA writer＝v232 §2-1 の書出関数）/ **`+08=0x4A8D20`（RegQueryValueExA reader＝本項の読出関数）** / `+0C=0x4A8C90` / `+10=0x4A8CF0`（RegCloseKey）。"}
+  - {target: -, status: hypothesis, text: "- `FUN_004a8cf0`（0x4A8CF0-0x4A8D16）= RegCloseKey ラッパ（`[this+0x108]` の hKey を閉じて 0 化）。decompiled.c L134677 と capstone が逐語一致＝v232 の「RegCloseKey ラッパのみ抽出」を再確認。"}
+  - {target: -, status: hypothesis, text: "- **読出関数 = 0x4A8D20..0x4A8E40**（sub esp,0x158 / security cookie / `ret 4`）。decompiled.c には不在（Ghidra 抽出失敗域）＝capstone 実読で全補完。"}
+  - {target: -, status: hypothesis, text: "004A8D36 mov ebp,[esp+0x164] ; ebp = ノード（[ebp+4]=キー名）"}
+  - {target: -, status: hypothesis, text: "004A8D41 xor bl,bl ; bl = 成功フラグ初期 false"}
+  - {target: -, status: hypothesis, text: "004A8D4E cmp [edi+0x108],0 / sete ; hKey 未開なら vtable+0x14 で開く"}
+  - {target: -, status: hypothesis, text: "004A8D76 mov ecx,ebp"}
+  - {target: -, status: hypothesis, text: "004A8D78 call 0x4a7a80 ; cbData = 先頭文字別サイズ（'a'→4）"}
+  - {target: -, status: hypothesis, text: "004A8D7D mov [esp+0x18],eax ; → lpcbData 初期値"}
+  - {target: -, status: hypothesis, text: "004A8D81 mov eax,[ebp+4] / push eax"}
+  - {target: -, status: hypothesis, text: "004A8D85 call 0x4a78d0 ; type = 先頭文字型判定"}
+  - {target: -, status: hypothesis, text: "004A8D8D test eax,eax / je 0x4A8DA0 ; t=0(b) → 3 (REG_BINARY)"}
+  - {target: -, status: hypothesis, text: "004A8D91 sub eax,6 / neg eax / sbb eax,eax / and eax,3 / add eax,1"}
+  - {target: -, status: hypothesis, text: "004A8DA5 cmp eax,1 / mov [esp+0x14],eax / jne 0x4A8DDD"}
+  - {target: -, status: hypothesis, text: "; （REG_SZ のみ名前を 's' 書換＋一時バッファ [esp+0x5c] 使用）"}
+  - {target: -, status: hypothesis, text: "004A8DDF mov eax,[edi+0x108] ; eax = hKey"}
+  - {target: -, status: hypothesis, text: "004A8DE5 lea edx,[esp+0x18] ; arg6 lpcbData = &cbData（'a'→4）"}
+  - {target: -, status: hypothesis, text: "004A8DE9 push edx / push ecx ; arg5 lpData = ノード本体（非文字列パス）"}
+  - {target: -, status: hypothesis, text: "004A8DEB lea ecx,[esp+0x1c] ; = original[esp+0x14]（**期待型の格納先＝lpType 出力スロット**）"}
+  - {target: -, status: hypothesis, text: "004A8DEF push ecx / push 0 / push esi / push eax"}
+  - {target: -, status: hypothesis, text: "004A8DF4 call [IAT RegQueryValueExA]"}
+  - {target: -, status: hypothesis, text: "004A8DFA test eax,eax / sete bl ; ERROR_SUCCESS → bl=1"}
+  - {target: -, status: hypothesis, text: "004A8E03 cmp dword[esp+0x14],1 ; ★lpType に **API が書いた実型**（期待型は上書き済み）"}
+  - {target: -, status: hypothesis, text: "004A8E08 jne 0x4A8E16 ; 非 REG_SZ → 後処理なしで成功終了"}
+  - {target: -, status: hypothesis, text: "004A8E0A ... call 0x4a7980 ; REG_SZ のみ一時バッファをノードへ格納"}
+  - {target: -, status: hypothesis, text: "004A8E30 mov al,bl / ret 4 ; 戻り値 = 成功フラグのみ"}
+  - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、v218/v230 と同一バイナリ）。VA↔file: .text +0x400C00 / .rdata +0x400E00 / .data +0x401400（本タスクで PE セクション表を手動解析し image_base=0x400000 を確認のうえ使用）。"}
+  - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）。本タスクの再逆アセンブル対象: 0x4A8CF0（RegCloseKey ラッパ）/ **0x4A8D20-0x4A8E40（RegSettings reader＝N-3 解明の核心）** / 0x4A8E50（dump ヘルパ）/ .text 全体 E8 call スキャン（0x419A70: 1,312 site / 0x41BAE0: 992 site）。IAT 実解決（RegQueryValueExA=0xA28010 等）。vtable 実読: 0xA404F8（INI 系）/ **0xA4059C（RegSettings 系）**。"}
+値表: claims.tsv#15599-15639, targets.tsv
 
 # v233_relationship_residuals2.md — 設定・関係性残点第2束（7件）の照合結果
 

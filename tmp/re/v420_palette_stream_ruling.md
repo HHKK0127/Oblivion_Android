@@ -35,6 +35,7 @@ claims:
   - {target: 0x7c, status: hypothesis, text: "- 妥当性チェック: ①machine 順（Cumulative→u32→palette ref）⇔oracle 順（bool→u32+ref array→palette ref last）— ②`lea ecx,[edi+0x7c]`＋`FUN_0075FA90`（refcount assign）⇔`[mgr+0x7C]`＝NiPointer（v405 の遅延生成 store と同型）— ③version gate `0x0A010068`⇔v405 の `seq[+0x40]` 読込 gate と同一定数 — ④slot9 null 判定⇔「stream 優先」— **四方向矛盾なし**。"}
   - {target: 0x7C, status: hypothesis, text: "- docs との不整合: **なし**（v405 の「[+0x7C] の writer＝manager idx9」は**本裁定で補正**: idx9 は遅延生成のみで、**stream 読込 writer は slot7 `FUN_006C4E50`**）。docs/GT 反映時は v405 ruling の該当注記を併せて更新・#47/#20 一括。"}
   - {target: 0x0A010068, status: hypothesis, text: "2. **version gate 定数（`0x0A010068`）は同一 EXE 内で複数の LoadBinary が共有** — gate 定数の一致が「同一 stream形式の読込帯」の接合点になる。"}
+値表: claims.tsv#28370-28396, targets.tsv
 
 # v420 — palette の stream 読込経路の manager 側接続と実行優先関係の裁定（V-405-1 完遂・派生残点第12弾）
 

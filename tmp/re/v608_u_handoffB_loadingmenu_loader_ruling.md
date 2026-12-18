@@ -46,6 +46,7 @@ claims:
   - {target: 0xA498F8, status: hypothesis, text: "- 文字列実測: `0xA498F8`=`\"Textures\\Menus\\Loading\\\"`／`0xA6C4B8`=`\"Menus\\Loading\"`／`0xA2F884`=`\"%s%s\"`。"}
   - {target: 0xA2FC70, status: hypothesis, text: "- 定数実測: `0xA2FC70`=1000.0(f64)／`0xB14160`=2500／`0xB14168`=100／`0xB14170`=10／`0xB14158`=15.0f。"}
   - {target: 0x4F96F0, status: hypothesis, text: "- 反証（v597 訂正）: `0x4F96F0` の callers は `0x5AD86E` の1件のみ・戻りは `Textures\\Menus\\Loading\\`。"}
+値表: claims.tsv#33970-34007, targets.tsv
 
 # v608 — 依頼 B 裁定: LoadingMenu のロード対象リスト構築元（V-597-2）と時間単位（V-597-1）＝**ロード対象＝`[0xB33A98]+0x9C` のレコード連結リストから formType フィルタ＋乱択／時間単位は ms／user1 接頭辞は `Textures\Menus\Loading\`（v597 記述の [確定負] 訂正）**
 

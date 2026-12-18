@@ -30,6 +30,7 @@ claims:
   - {target: 0xFDE, status: hypothesis, text: "- → **`_text_1`/`_text_2` は `0xFDE + n` ではなく、`_` プレフィックス動的マップ（id ≥ 10000）の trait**。`0xFDE`(string) の加算ではない。"}
   - {target: 0x58CA00, status: hypothesis, text: "- `0x58CA00` は**新旧値が等しければ格納しない**（`fucompp` + `cmp word [esi+0x18],0xfde`）。"}
   - {target: 0x2c, status: hypothesis, text: "| V-639-3 | `+0x2c`（race_player_grab）の実使用経路 | `[未確定]` |"}
+値表: claims.tsv#35678-35698, targets.tsv
 
 # v640 — registry idx12/13・118 item ラベル表・label=name 副作用・`_text_` 動的マップ
 

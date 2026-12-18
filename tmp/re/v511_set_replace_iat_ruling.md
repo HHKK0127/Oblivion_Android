@@ -30,6 +30,7 @@ claims:
   - {target: 0xC, status: hypothesis, text: "2. **「set fn の old remove／new insert／`+0xC` 更新」の3段が差し替え fn の定番**（**v505 remove⇔v494 insert⇔`+0xC` write の横断**）。"}
   - {target: 0xC, status: hypothesis, text: "3. **同 offset 異物（`+0xC`＝node key（v506）と current ptr（本裁定））は「どの object の `+0xC` か」を明記**（**node `+4`/`+8` と `param_1+0xC` の区別を ruling に残す**）。"}
   - {target: 0xe, status: hypothesis, text: "4. **`>> 0xe & 1`（bit14）gate が v492 gated と同一** → **`FUN_0046C300` が gated notify の受け手 [推定相当]**（**bit gate の横断一致が fn 接続を語る**）。"}
+値表: claims.tsv#30930-30951, targets.tsv
 
 # v511 — `FUN_0046C300`＝set/replace fn・IAT＝KERNEL32（`GetLastError`/`TlsGetValue`）・globals＝`-1` の裁定（V-511-1..3 完遂・旧残点 V-406-3 継続第41弾）
 

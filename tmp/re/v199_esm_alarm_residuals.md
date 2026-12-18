@@ -100,6 +100,7 @@ claims:
   - {target: 0060FD20, status: hypothesis, text: "- **馬盗難警報**: 「馬 ref に ExtraCrimeGold > 0 が載る」を単一の真偽条件とし、加算タイミング（窃盗検知 FUN_0060FD20 相当で初回 +1・gold 設定、以降 FUN_0060F250/0x50B4A0 相当で加算、<=0 で extra 削除）をそのまま移植する。IsHorseStolen は「Actor かつ 馬述語 かつ crime gold > 0」の 3 条件 conjunction。"}
   - {target: 0x53, status: hypothesis, text: "- **Extra データ**: type 0x53(ExtraStartingWorldOrCell) は +0xC に world/cell form ptr を 1 つ持つだけの 0x10 オブジェクト。ExtraStartingPosition(type 0x14) は +0xC..+0x20 に pos/rot を持つ 0x24 オブジェクトで **+8 は使用しない**（v193 の旧記載に注意）。teleport は「pos/rot（type 0x14）＋ world/cell（type 0x53）」の 2-extra 組み合わせで解決する。"}
   - {target: 00426A90, status: hypothesis, text: "- **セーブ復元**: crime gold のセーブ復元は flags bit7 成立時にストリームから float を読んで AddCrimeGold する経路（FUN_00426A90）を再現する。ExtraDataList は vtable 0xA350F8 の 0x14 オブジェクト（ctor 0x422EE0）。"}
+値表: claims.tsv#13597-13688, targets.tsv
 
 # v199_esm_alarm_residuals.md — ESM/警報束（V186: PathGrid ローダ確定・馬警報条件・Extra 残点）
 

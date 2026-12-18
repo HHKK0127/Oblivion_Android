@@ -49,6 +49,7 @@ claims:
   - {target: 0x6D0530, status: hypothesis, text: "3. **`0x6D0530`/`0x6D0550`（version-gated setup）の正確な役割**（`0x715F40` の戻り値と 0xA010068/0xA01006D 比較の意味）【低】"}
   - {target: 0x48, status: hypothesis, text: "- **決定打の作り**: (i) 2 call site の find_head → (ii) **slot6 本体の unfiltered（new(0x48)→ctor→vtable→0x6D0170）で Clone 構造を直接確認** → (iii) **vtable 実測で slot6/7 を確定** → (iv) Load 本体の stream reader（`[+0x21C]`）＋`0x712A90` ループを直接確認。"}
   - {target: 0x6D02E0, status: hypothesis, text: "- 妥当性チェック: ①slot6=0x6D02E0⇔0x6D034B がその body 内 — ②slot7=0x6D0370⇔E8=0（virtual）⇔`[+0x21C]` reader — ③`0x6D0010` の3 callers（v375）⇔ctor/Clone/Load の3系統 — **三方向で矛盾なし**。"}
+値表: claims.tsv#27363-27403, targets.tsv
 
 # v385 — interpolator 配列の第2/第3構築経路（`0x6D018C`/`0x6D03AA`）の所属の裁定（#152 ④・V-375-1）
 

@@ -91,6 +91,7 @@ claims:
   - {target: 0x6E1C00, status: hypothesis, text: "- `%TEMP%\\opencode\\v350_6.py/.out`（create 0x6E1C00→vptr 0xA7B474 実読 / NiTransformData::Load 0x6E2180 冒頭 / factory name 一覧）"}
   - {target: 0x7005D0, status: hypothesis, text: "- `%TEMP%\\opencode\\v350_7.py/.out`（family各 Load 先頭読み5種 / ctor 0x7005D0）"}
   - {target: 0x6E2180, status: hypothesis, text: "- `%TEMP%\\opencode\\v350_8.py/.out`（0x6E2180 tail: KeyGroup dispatch / テーブル4本=.bss 判定）"}
+値表: claims.tsv#25435-25517, targets.tsv
 
 # V350: NiKeyframeData::Load 同定再裁定 — walk.rs 正典昇格と v349 §2 訂正（#122 反証依頼への回答）
 

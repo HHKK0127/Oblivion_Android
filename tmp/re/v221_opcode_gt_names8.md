@@ -105,6 +105,7 @@ claims:
   - {target: 0060F250, status: hypothesis, text: "10. `FUN_0060F250` の or/and 0x800000 対が bit23 伝播の双対（立→or / 不立→and ~mask）で矛盾なし。"}
   - {target: 0x200, status: hypothesis, text: "11. `TESFile::Read` の early-out（残余0→true）・fast path（残余>size→size-1+NUL+警告）・alt path（残余<=size→残余読出）の3経路が callers の用途（EDID 0x200 文字列・SPIT 0x10・formID 4）と整合。"}
   - {target: 004DE980, status: hypothesis, text: "- **証跡（すべて `%TEMP%\\opencode/`・本タスク生成）**: `v221_1.py`（AE590/AE5A0 callers＋FUN_004DE980 全文）/ `v221_2.py`（DE980 ジャンプテーブル）/ `v221_3.py`（level/feet 文字列走査）/ `v221_4.py`（caller 窓＋文字列コンテキスト）/ `v221_5.py`（FUN_004DBAE0 全文＋formType ctor 走査）/ `v221_6.py`（**sMagicEffectItem* テーブル実読み＝核心証拠**）/ `v221_7.py`（0x9D9Dxx initializer 実測）/ `v221_8.py`（GMST グローバル参照走査）/ `v221_9.py`（**FUN_00413BE0 全文**）/ `v221_10.py`（AE5A0 callers 5 件文脈）/ `v221_11.py`（0x4AE660 確認）/ `v221_12/13.py`（**0x450C20 全文＋alt path＋エラー文字列**）/ `v221_14..17.py`（**ENCH/ALCH/INGR ctor→vtable→LoadForm→ExtraData 実測**）/ `v221_18.py`（ctor callers）/ `v221_19.py`（record dispatch＋FUN_00417220）/ `v221_20/21.py`（**bit23 全走査**）/ `v221_22/23/24.py`（**FUN_00417420 登録列＋名前文字列**）/ `v221_25.py`（**FUN_00419B30 callers 28 件窓**）/ `v221_26/27.py`（FUN_00419B30/0x413890 全文）＋対応 `v221_*_out.txt`。"}
+値表: claims.tsv#14774-14870, targets.tsv
 
 # v221_opcode_gt_names8.md — opcode/GT 残点 第8束（V216 継続）
 

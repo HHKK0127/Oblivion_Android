@@ -188,6 +188,7 @@ claims:
   - {target: 0x4da2db, status: hypothesis, text: "- XESP/XMRC/XHRS/XRGD の getter 呼び出し先（0x4da2db 等、0x4defea 等、0x4de114 等）の下流全経路は未追跡。格納先 ExtraData 型と getter アドレス、呼び出し元アドレスまでは確認済み。"}
   - {target: 0x3f, status: hypothesis, text: "- v924 の ACHR 表の「XPCI/XMRC/XHRS/XRGD/XLOD/FULL/EDID/XESP = 捨てる」を、本レポートの exe 消費先（ExtraData 型 0x3f/0x19/0x44/0x58/0x18、XPCI/FULL は消費 0）で補強して `tmp/re/v924_npc_record_matrix.md` 側は参照リンクで更新する（本レーンでは v924 を編集しない）。"}
   - {target: 0x3f, status: hypothesis, text: "- XESP（enable parent）は出現条件として実装価値あり（Extra 0x3f の parent FormID + oppositeState bit 0x1）。"}
+値表: claims.tsv#47561-47740, targets.tsv
 
 # v931 — ACHR 未読 8 サブレコードの exe 消費先（Lane U）
 

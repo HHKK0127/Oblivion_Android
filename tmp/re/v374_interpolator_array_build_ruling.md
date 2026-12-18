@@ -36,6 +36,7 @@ claims:
   - {target: 0xB3CD7C, status: hypothesis, text: "2. **singleton（`0xB3CD7C`）の interpolator 配列が `0x6D0010` で構築されるのか、`0xB3CBA4` が別途初期化されるのかの区別**（2系統の interpolator 配列が併存する可能性）【中】"}
   - {target: 0xB3CBA4, status: hypothesis, text: "- **決定打の作り**: (i) `0xB3CBA4` の store 形式全走査（0 件＝.bss 証明）→ (ii) `0x6D0010` unfiltered 全 decode（`new(count*48+4)`＋dtor ペア＋3フィールド構築を直接確認）→ (iii) dtor の vtable 追跡（v373 で NiBlendTransformInterpolator 確定済みと接続）。"}
   - {target: 0x6D0010, status: hypothesis, text: "- 妥当性チェック: ①`0x6D0010` の size 計算（count*48+4）⇔ v373 の accessor（idx*48→ptr）⇔ 48B 格納 site census 12件 — **三方向で矛盾なし**。②count=u16 が `0x6D0010`（arg1）／ctor（`[+0x44]`）／`0x6C6910`（`movzx`）で一致。"}
+値表: claims.tsv#27016-27043, targets.tsv
 
 # v374 — interpolator 実配列の構築元と `0xB3CBA4`（base グローバル）の裁定（#45 N5b・V-373-1）
 

@@ -8,6 +8,41 @@ evidence: 本文参照
 part: a
 created: 2026-10-29
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| （s 系正本）`tmp/re/s76_bsa_v104.md` | 13,946 B | BSA v103 フォーマット全文 + v104 拒否確定 + EXE ローダ 0x42EE80 内部 |"}
+  - {target: -, status: hypothesis, text: "- **全 17 BSA が v103 (0x67)**。Steam / DISC / GOTY のいずれにも v104 BSA は **0 本**。同名 BSA は Steam・DISC でバイト一致（s76 §1.3）。"}
+  - {target: -, status: hypothesis, text: "- **v104 は EXE が拒否**: `0x42EFA1: cmp [esi+0x158], 0x67; ja 0x42F481` → `[esi+0x194] |= 1`（invalid フラグ）→ 呼び出し元 `0x42F587` がチェックして登録スキップ → return NULL。**v104 パーサは EXE v1.2.0416 に存在しない**（s76 §1.2）。→ 「圧縮/非圧縮を含む全形式文書化」は **v103 の圧縮/非圧縮 2 系統で完結**する。"}
+  - {target: -, status: hypothesis, text: "- **size_and_flags**: `stored = & 0x3FFFFFFF`、`compressed = (>>30) & 3`、`arch_flags & 0x04` で**エントリ毎に反ントリ毎に反転**。圧縮データ = 先頭 u32（展開サイズ）+ zlib ストリーム。"}
+  - {target: -, status: hypothesis, text: "- **圧縮 BSA（arch_flags bit2）= 5 本**: Textures - Compressed (0x707) / Meshes (0x787) / DLCFrostcrag / DLCOrrery / DLCVileLair (0x707)。SI 4 本・Voices 系・その他 DLC は非圧縮 (0x703/0x713)。"}
+  - {target: -, status: hypothesis, text: "- `h = h*0x1003F + tolower(c)`（32-bit）、シグネチャバイト `[last, penult, len, first]`、拡張子 tweak テーブル `['', '.NIF', '.KF', '.DDS', '.WAV']` @`0xB25374`。EXE `0x6FA040`/`0x6FA080` から復元、**folders 1,621/1,621 + files 147,629/147,629 = 100% 検証**（s76_file_hash_analysis.md §1）。→ 正本は `docs/BSA_HASH_ALGORITHM.md`（v180 束Bの「hash は docs 側化済」と一致）。lookup は `0x42E85A`（先頭 `\\` と `Data\\` 除去）→ splitpath `0x6FA1B0` → u64 2-dword スキャン `0x42BC10`（同 §2）。"}
+  - {target: -, status: hypothesis, text: "- v180 行 Q11 の「拡張テーブル 0xB25380: NIF/KF/DDS/WAV」は本 hash tweak テーブル（0xB25374 起点）と同一物。"}
+  - {target: -, status: hypothesis, text: "**EXE ローダ（0x42EE80）**"}
+  - {target: -, status: hypothesis, text: "- BSA マネージャ オブジェクト ~0x1B0 B（vtable 0xA35D74、header copy @+0x154、version @+0x158、テクスチャアーカイブ判定 bit3 @+0x194）。texture 系は別パス `0x42F359`（memory-map 方式）、通常系は `0x404EE0` memory-mapped I/O。単一呼び出し元 = `0x42F567`（archive manager init）。"}
+  - {target: -, status: hypothesis, text: "- **Misc.bsa のサンプル値が 2 成果物で不一致**: `s73_bsa_dds_tel.txt` のサンプル（Steam 版と見）は `folders=8 / flags=0x00000000 / folderNameLen=221 / fileNameLen=1900 / filesize=7,049,011`、`s76_bsa_v104.txt` census は `folders=10 / flags=0x00000703 / 114 / 2084 / 7,229,551`。**fileCount=115 は両者一致**。→ 別インストールの同名 BSA（ディレクトリ構成差）と解されるが、**未突合のまま残す**（本体再読禁止のため）。"}
+  - {target: -, status: hypothesis, text: "- 残点: TODO **R5**（v104 圧縮形式の細部）は「実 v104 ファイル不在 + EXE 拒否」が確定済みのため、**フォアグラウンドの調査対象外**（FO3 以降フォーマットとして別扱いが正当化される）。s76 Remaining: GOTY installer .cab 内 BSA の版検証 / zlib windowBits・level の実測 / `0x42F567` の multi-BSA 登録ポリシー全文書化 — いずれも本体アクセス前提。"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/s69_nif.md` | 10,813 B | EXE 側突合: NiObject 登録機構 0x712590 / 237 クラス / NiStream::Load ローダ特定 |"}
+  - {target: -, status: hypothesis, text: "- 登録関数 `0x712590`（NiObject::RegisterClass、static initializer 経由）。call sites 241 中 **237 が有効登録**、5 クラスタ: NiObj-gfx ~80 / NiObj-anim ~70 / BS-gfx ~10 / PSys ~50 / bhk ~40。"}
+  - {target: -, status: hypothesis, text: "- NiStream::Load 関連文字列: \"Not a NIF file\" @0x712C43 / \"Unknown NIF version\" @0x712D05 / \"invalid block type\" @0x742C74（zlib 展開後のブロックタイプ照合失敗）。ブロックデータは zlib 圧縮（同梱 zlib 1.2.1）。"}
+  - {target: -, status: hypothesis, text: "- **仕様書未カバーだが EXE 使用**: BSFadeNode（RTTI 0xA3FB04、NiNode 同一レイアウト + fade フラグ）/ BSXFlags（int 1 個、ファイルヒント）/ BSPackedAdditionalGeometryData（NiTriShapeData.Additional Data 参照先）/ bhkBlendCollisionObject。BSShaderProperty 系は文字列のみで登録なし = FO3 以降用の未使用コード。"}
+  - {target: -, status: hypothesis, text: "| （関連）`tmp/re/s76_bsa_v104.md` §S4（hash tweak テーブル） | — | 拡張子テーブル `['', '.NIF', '.KF', '.DDS', '.WAV']` @0xB25374（v180 行 Q11 の「0xB25380 テーブル」と同一） |"}
+  - {target: -, status: hypothesis, text: "- BSA 側の前提情報も併記: arch_flags=0x4（archive 圧縮）、`stored = size & 0x3FFFFFFF / compressed = (size>>30)&3; arch_flags&4 で反転` を使用。"}
+  - {target: -, status: hypothesis, text: "- **BC3 (DXT5)**: 16 B / ブロック = alpha0 u8 + alpha1 u8 + 48-bit alpha index（3 bit/texel）+ BC1 color ブロック（常時 4-color モード）。**a0 > a1: 8-step（step/7）/ a0 ≤ a1: 6-step + 0x00 + 0xFF（step/5）**。"}
+  - {target: -, status: hypothesis, text: "- **EXE パス**: `0x760DA0`（DDS→IDirect3DTexture9 エントリ、大スタック 0x594）→ `0x748760`（decode helper）。**BC1/BC3 デコードは in-process**（D3DX DLL 経由ではなく、dds_loader.cpp の C++ ソース構造と Python ポートが一致）。"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/s69_wrld_a6_teleport_entry.txt` / `a8_teleport_extended.txt` | 2,762 / 8,312 B | 0x66EAF0（teleport driver）本体・拡張 disasm 証跡 |"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/s69_wrld_a15_cell_sub_xtel.txt` / `a16_refr_sub_xtel.txt` | 5,313 / 8,612 B | CELL/REFR サブレコード経路（0x4CD600 の X-tag 分岐比較ツリー / REFR 側 XTEL 書込み @0x4D9E00 系） |"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/s77_ft_1_teleport_entry.txt` / `s77_ft_2_check_fasttravel.txt` / `s77_ft_3_postcheck.txt` | 16,261 / 4,907 / 4,097 B | 0x66EAF0 全体 / 0x6AB160（FastTravel check）/ 0x66EBF2 呼び出し後経路の disasm |"}
+  - {target: -, status: hypothesis, text: "- **XTEL dest 型: 4,397 × REFR = 100%**（未解決 0）。dest top byte は **0x00 のみ**。"}
+  - {target: -, status: hypothesis, text: "- **XTEL 28B レイアウト（サンプル hex 2 件で byte 確認）**: `[0..3]` destRefrFormID u32 / `[4..15]` 位置 f32×3 / `[16..19]` flags u32（実測 0）/ `[20..23]` flags2 u32（**0x80000000 or 0x00000000**）/ `[24..27]` heading f32（z-rotation）。"}
+  - {target: -, status: hypothesis, text: "- **teleport driver `0x66EAF0`（call sites 15 件）**: 0x40DE3A（main loop activation）/ 0x446279（UI door）/ 0x462E5F・0x463061（player interaction）/ 0x4B7CD5（script command）/ 0x508D8E・0x508F11（AI package）/ 0x51271D（AI pathing）/ 0x66F413・0x66FEB0・0x66FFED・0x670664・0x670B2D・0x670F26・0x67108F（helpers）。"}
+  - {target: -, status: hypothesis, text: "- フロー: `0x4D6670` 現在 cell → `0x4C9CF0` DOOR ベース → `0x4835D0` activation flag [0xB34420] → `0x4D89A0` cell 到達可否 → vtable[0x380] worldspace 取得（global [0xB33398] 経由）→ `0x4D8AA0` dest cell 解決 → `0x4CAD00` dest 位置 → **`0x6AB160` FastTravel 判定** → `0x4455E0` cell load キュー（SceneGraph [0xB333A0]）→ `0x560110` flush → `0x442630` cell activation。分岐: dest 未ロード → キュー / dest 内装 → XTEL 位置採用 / worldspace 有効 → FT check。"}
+  - {target: -, status: hypothesis, text: "- **X サブレコードハンドラ `0x4259E0`**（call sites: 0x4CD928 cell dispatch / 0x4DA01C deferred）のタグ表で **XTEL → `0x4D40D0`（28B を cell subrecord storage [ecx+0x28] へコピー）**、XCLC → `0x4D4B20`。"}
+  - {target: -, status: hypothesis, text: "- **FastTravel check `0x6AB160`**（s77 確定）: `[0xB16180]==0` → return 0。`[edi+0x1E4]` を文字列照合（0xA77140 / 0xA77138）→ `[edi+0xB0] vs 8`。pass 経路 = `0x6A8D50` + `0x6AB420`（時間経過処理）、フラグ [esp+0x12]=1 で FT path。**FT フロー**: WorldMap → dest 選択 → 0x66EAF0 → 0x66EBF2 で 0x6AB160 → queue → `0x65F770`（1h pass）→ LoadingMenu `0x578E90` → 到着。"}
+  - {target: -, status: hypothesis, text: "- データフロー図（s69_wrld §5）: ESM GRUP type6（CELL children）→ CELL 0x58B → XTEL → REFR → dest、EXE 側は CELL vtable[7] (0x4CD600) → 0x4259E0 で収束。"}
+  - {target: -, status: hypothesis, text: "- 未解明（既存 Outstanding のまま）: **XTEL[20] = 0x80000000 の意味**（load-state flag? teleport-type flag?）/ `0x4D40D0` の完全 disasm / FT 到着最終ロジック（0x6A8D50 + 0x6AB420 + 0x65F770 の time→load→arrive 全連鎖、s77 §7-1）。"}
+  - {target: -, status: hypothesis, text: "| §4 Q12 国勢調査 | 16 | DOOR 501 / door refs 6,949 / XTEL 4,397（len28 100%・相互リンク 4,396）/ XTEL 28B レイアウト byte 確認 / 0x66EAF0・0x6AB160 フロー確定 |"}
+  - {target: -, status: hypothesis, text: "| R-ii | Misc.bsa のヘッダが s73 サンプル（folders 8 / flags 0x0）と s76 census（folders 10 / flags 0x703）で**不一致**（fileCount 115 は一致）。別インストールの同名 BSA と推定だが未突合 | 低 | 次回 BSA アクセス時の突合（本タスクでは再読禁止で保留） |"}
+  - {target: -, status: hypothesis, text: "| R-v | Q9 の s76 Remaining（GOTY .cab 内 BSA 版検証 / zlib windowBits・level 実測 / 0x42F567 multi-BSA 登録ポリシー）、Q12 の XTEL[20] 0x80000000 意味・0x4D40D0 完全 disasm・FT 到着ロジック完全化 — いずれも本体/深掘り前提で既存のまま | 低 | 既存タスク（TODO R5 は v104 拒否確定により対象外化可） |"}
+値表: claims.tsv#11329-11361, targets.tsv
 
 # v182a_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
 

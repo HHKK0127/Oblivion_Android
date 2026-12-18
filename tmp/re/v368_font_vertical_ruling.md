@@ -35,6 +35,7 @@ claims:
   - {target: 0xA68950, status: hypothesis, text: "5. **75.0（double `0xA68950`）の用途**（`fsubr` が layout/load 両方で使用）と外部テクスチャの実ファイル名規則【低】"}
   - {target: 0x3928, status: hypothesis, text: "- **実データ⇔EXE 交叉検証の効果**: `new(0x3928)`＝ファイル実寸、size float 5種一致、f11/f12=UV×512 一致、'!' f1=0 一致 — いずれも片側だけでは出なかった。"}
   - {target: 0x38, status: hypothesis, text: "- 教訓: (i) **stack slot の再利用**（[esp+0x38] に色と Y が同居）で初期化直後の値を式の入力と誤読しかけた → live range 分割が必要。(ii) invariant 走査は start 4B ギリギリでずれる（0x154 vs 0x158）→ stride 検証は複数基点で。"}
+値表: claims.tsv#26772-26798, targets.tsv
 
 # v368 — .fnt フォント縦位置決めの原理の裁定（#136・#96 ブロッカー）
 

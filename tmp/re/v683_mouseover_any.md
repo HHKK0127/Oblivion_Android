@@ -70,6 +70,7 @@ claims:
   - {target: 0x581390, status: hypothesis, text: "| `v683_6.py` | `v683_6_out.txt` | hover hit-test `0x581390` head、`0x582160` head、`FUN_005821F0` 端、`0x581390` callers |"}
   - {target: 0x58C411, status: hypothesis, text: "- 主要アドレス: dispatcher `0x58C411`、jump table `0x58C998`、`gt` handler `0x58C4DD`（既定 2 の即値 `0x58C4DF`、不成立 1 の即値 `0x58C4F8`）、`gte` handler `0x58C50B`、`add` `0x58C427`、`sub` `0x58C438`、`mul` `0x58C449`、評価器 `FUN_0058BEE0`、`SetFloat` `0x58CEB0`、`SetValue` `FUN_0058CA00`（再評価 `0x58CA40`）、getter `0x588BD0`、hover updater `FUN_005821F0`、hover hit-test `0x581390`。"}
   - {target: 0xFDD, status: hypothesis, text: "- データ: `mouseover`=`0xFDD`（文字列 site `0x58ABB5`）、`copy`=`0x7d1`、`add`=`0x7d2`、`sub`=`0x7d3`、`gt`=`0x7d8`、`gte`=`0x7d9`、`min`=`0x7dd`、`and`=`0x7df`。"}
+値表: claims.tsv#37942-38003, targets.tsv
 
 # v683 裁定書 — `_mouseover_any` の全式・書き手・評価時期（#227）
 

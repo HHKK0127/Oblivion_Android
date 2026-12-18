@@ -64,6 +64,7 @@ claims:
   - {target: 0x38, status: hypothesis, text: "3. **`[esp+0x38]` special-case フラグの設定元**（Bip02→Bip01 の分岐条件。`0x6C95CE: mov [esp+0x38],0` の他書き手）【中】"}
   - {target: 0x6C9B77, status: hypothesis, text: "- **決定打の作り**: (i) StoreTargets ループ後の epilogue を unfiltered で取得 → (ii) `push 'Bip01'` xref census で `0x6C9B77` を検出 → (iii) `0x6C6910` を E8 callers=1 で同定 → (iv) 全 decode で `base+index*48` 格納を直接確認（推測ゼロ）。"}
   - {target: 0x6C6910, status: hypothesis, text: "- 妥当性チェック: ①`0x6C6910` の stride16/2配列/[owner+0xC] が StoreTargets のループ構造と完全一致 ②`0xA7A160`=0xFFFF sentinel（v371 実測）と 0x6C6A21 の比較が一致 ③field8 格納2サイト（0x6C9B12/0x6C6A3F）が同一スロット（+8）— **三方向で矛盾なし**。"}
+値表: claims.tsv#26925-26980, targets.tsv
 
 # v372 — NIF 参照解決の残点2件（V-371-2 clip 構築元 / V-371-3 骨解決経路）の裁定（#45 N5b ブロッカー）
 

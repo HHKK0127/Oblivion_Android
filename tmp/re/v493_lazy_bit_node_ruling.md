@@ -26,6 +26,7 @@ claims:
   - {target: 00452C20, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_00452C20` decompiled が「lookup→alloc→register→`|=`」の4段**で bit 設定 fn と即決（**gated 完成の最終段**）→ (ii) **`0xA38094` 実文字列 `StolenGoods`** が第2 marker identity を一撃（v470/v487 key 文言法の再現）→ (iii) **`FUN_0045A500` の `GetCurrentThreadId` 比較**が thread-affinity 判定を即決。"}
   - {target: 0xC, status: hypothesis, text: "- 妥当性チェック: ①`param_1[3]`＝`+0xC`⇔`FUN_0055E000(uVar1, …)` lookup⇔v481/v485 の `+0xc`＝key ptr — ②`FUN_00401F00(8)`⇔8B node（`*node`＋`node[1]` 2field）— ③`StolenGoods`⇔`FUN_004B2B80` list link（v470 marker pattern）— ④`GetCurrentThreadId`⇔`DAT_00B33398+0x10`（登録 thread）⇔gate の thread gate — ⑤`>>0x12 &1`⇔bit18（`0x40000`）— **五方向矛盾なし**。"}
   - {target: 0x12, status: hypothesis, text: "5. **shift 値（`>>0x12`＝bit18）から bit 位置を特定**（v473 の `0xFEFFFFFF`、v489 の `0x20` に続く bit 解釈の反復）。"}
+値表: claims.tsv#30502-30519, targets.tsv
 
 # v493 — gated body＝lazy bit 設定・`StolenGoods` marker・thread-affinity 判定の裁定（V-493-1..3 完遂・旧残点 V-406-3/V-406-4 継続第23弾）
 

@@ -42,6 +42,7 @@ claims:
   - {target: 0xAFFA78, status: hypothesis, text: "3. **dtor 側 CRT 名（`eh vector destructor iterator`）の対応確認と `0xAFFA78`（SEH static）の役割**【低】"}
   - {target: 0xA79EFc, status: hypothesis, text: "- **決定打の作り**: (i) 両 fn の unfiltered 全文 → (ii) **`0xA79EFc` の実値（0xFF）取得** → (iii) **packed dword census（E8=0 の正体＝callback）→ 整列 decode で5引数パターン確定** → (iv) **CRT 注記 `` `eh_vector_constructor_iterator' `` で ctor/dtor callback を確定** → (v) dtor 本体でペア確認。"}
   - {target: 0xC, status: hypothesis, text: "- 妥当性チェック: ①ctor zero⇔dtor release の対 — ②`+0xC←[0xA79EFc]`⇔実値0xFF⇔v400 の `DAT_00a79efc` — ③stride 0x10⇔v386 の block stride16 — ④`thiscall(ctor)`⇔`mov eax,ecx` — ⑤`[+0x14]`⇔FUN_006c6610/66b0 の block 配列 — **五方向で矛盾なし**。"}
+値表: claims.tsv#27879-27912, targets.tsv
 
 # v401 — `0x6C62E0`/`0x6C6300` の所属と `0xA79EFc` 定数の裁定（#153 ⑥-7・V-386-2）
 

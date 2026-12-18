@@ -7,6 +7,9 @@ targets: none
 evidence: 本文参照
 created: 2026-10-31
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- **陳腐化内容**: V98〜V108 は **2026-10-25 に完走済み**（台帳 `opencode-report-corrections-v98-v108-20261025` が記録）。「残件」として列挙された状態は既に過去形。"}
+値表: claims.tsv#14343-14343, targets.tsv
 
 # V204: Supermemory の古い記述の整理（要ガード解除判断）— 分析レポート
 

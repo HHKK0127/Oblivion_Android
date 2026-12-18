@@ -31,6 +31,7 @@ claims:
   - {target: 0x854, status: hypothesis, text: "- **book_background 再確認**: 同一手順（`/tmp/opencode/v921_bbox.py` の 16bit 分岐、および `v921_check` は 16bit 非対応のため PIL 側で再確認）で `2048x1024`、alpha>0 bbox `x=1..1150 y=0..853 -> 1150x854 @ (1,0)`、alpha>0 974508 px、alpha==255 0 px。既知 bbox と一致。手順は通る。`[部分確定]`（実行で観測）"}
   - {target: 0x740, status: hypothesis, text: "- **bbox と矩形の差が 0 の資産**: `scroll_roll.dds` は高さ 148 が表示矩形高 148 と一致（差 0）。さらに alpha>=8 で切ると bbox 1171x148 @(21,0) が表示矩形 1171x148 と寸法完全一致（差 0）。一方 `scroll_background.dds` は bbox 992x780 が表示矩形 990x740 より幅+2・高さ+40 で、差がある資産の代表になる。`[部分確定]`（実行で観測）"}
   - {target: 0x740, status: hypothesis, text: "- scroll_background の bbox が表示矩形 990x740 より縦 40px 大きい件の扱い（bbox 端 UV で縮小するか、矩形クロップで下 40 行を落とすか）。"}
+値表: claims.tsv#46688-46710, targets.tsv
 
 # v913 — scroll の紙・バー・マーカーのテクスチャ（抽出と形式確認）
 

@@ -45,6 +45,7 @@ claims:
   - {target: 0x64, status: hypothesis, text: "- docs との不整合: **①v470 ruling「`form+0x64` → actor `self+8` 転送」→ receiver は `self+0x68` subobject なので `*(self+0x70)` へ転送＝追補・精緻化**（v475 で明確化）。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x522746, status: hypothesis, text: "3. **tail decode は int3 までを境界に** — `0x522746: pop esi/pop edi/add esp,0x1c/ret 4` で fn 末尾と確定でき、`push eax` の出所（1行前）が拾える。"}
   - {target: 0x68, status: hypothesis, text: "4. **`lea esi,[reg+N]`＋`mov ecx,esi` のペアが receiver の継続** — setter 群の receiver（`edi+0x68`）がこれで確定し、`+8/+0xD` の意味が `self+0x70/+0x75` に翻訳できた（**subobject の存在を lea が語る**）。"}
+値表: claims.tsv#29974-30010, targets.tsv
 
 # v475 — elem class 候補・`form+0x69` byte 系譜・`+0xC` field 性格の裁定（V-475-1..3 完遂・旧残点 V-406-3/V-406-4 継続第5弾）
 

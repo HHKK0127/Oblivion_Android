@@ -10,6 +10,7 @@ split: none
 claims:
   - {target: 0xA6B874, status: hypothesis, text: "- 文字列: `ScrollSpeed:Menu`（`.rdata 0xA6B874`、1 件・**直接参照 0**）＝ INI/設定キー（メニューのスクロール速度）。`ITMScrollUp`/`ITMScrollDown`（`.rdata 0xA6E573/0xA6E583`）は**インベントリのスクロール animation 名**（別物）。"}
   - {target: 0xA6E573, status: hypothesis, text: "- **NC-3（ホイール≠インベントリ）**: `ITMScrollUp/Down` は item スクロール animation（`.rdata 0xA6E573`）。メニューの `user9` とは別経路 `[確定(データ)]`。"}
+値表: claims.tsv#38788-38789, targets.tsv
 
 # v712 — スクロール入力の意味論（ホイール／クリック／ドラッグ）
 

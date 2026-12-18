@@ -7,6 +7,34 @@ targets: 0x0011, 0x001D, 0x0010, 0x00B02C2C, 0x00B0472C, 0x00B0523C, 0x00B0524C,
 evidence: 本文参照
 created: 2026-10-28
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| v170 のみ・重複行 | **4** | L7_EH adopt × L6a_seedB backlog の二重計上 | VA = `009B055A` / `009B319A` / `009B36FF` / `009B7DFF`。adopt 行に `dup_cat3_backlog`、backlog 行に `dup=L7_EH` と**自己申告付き** |"}
+  - {target: -, status: hypothesis, text: "| EH のみ | **25** | kind=`xcu_stub` | `009D7E40`–`009D8010`（init-array ref @A283F0–A28474、notes `union:L3+L4`）。全件 v174 XCU の fn_va として `v155_union` 収録済み → v170 は XCU 裁定済みとして EH 層から除外 |"}
+  - {target: -, status: hypothesis, text: "| EH のみ | **1** | kind=`unref` | `009AACE8`（`region_start;no .rdata EH ref; not a pushed thunk;union:absent`） |"}
+  - {target: -, status: hypothesis, text: "| bOutQuadInLin / bUseConstant / bUseLinear / bUseQuadratic | bLightAttenuation | 0x00B08180 / 0x00B08138 / 0x00B08140 / 0x00B08148 |"}
+  - {target: -, status: hypothesis, text: "| fConstantValue / fFlickerMovement / fLinearRadiusMult / fLinearValue | bLightAttenuation | 0x00B08178 / 0x00B08150 / 0x00B08188 / 0x00B08168 |"}
+  - {target: -, status: hypothesis, text: "| fQuadraticRadiusMult / fQuadraticValue / uLinearMethod / uQuadraticMethod | bLightAttenuation | 0x00B08190 / 0x00B08170 / 0x00B08158 / 0x00B08160 |"}
+  - {target: -, status: hypothesis, text: "| fLowPerfCombatantVoiceDistance / fQuestScriptDelayTime / iDetectionHighNumPicks / iLastHDRSetting / sBasePath | MAIN | 0x00B14BAC / 0x00B09E28 / 0x00B14904 / 0x00B06F54 / 0x00B0472C |"}
+  - {target: -, status: hypothesis, text: "| iOpenMPLevel / iThreads | OPENMP | 0x00B0524C / 0x00B05254 |"}
+  - {target: -, status: hypothesis, text: "| bDialogueSubtitles:GamePlay | 0x00B13200 | zDbDialogueSubtitles | 00A68C0E | float 1000.0f 末尾 `zD` |"}
+  - {target: -, status: hypothesis, text: "| bDisplayLODBuildings:LOD | 0x00B09AE8 | HbDisplayLODBuildings | 00A47B23 | 直前バイト `H` |"}
+  - {target: -, status: hypothesis, text: "| bUseMultiThreadedTrees:BackgroundLoad | 0x00B0523C | AbUseMultiThreadedTrees | 00A379CF | float 100.0f 末尾 `A` |"}
+  - {target: -, status: hypothesis, text: "| fLandFriction:Landscape | 0x00B114A4 | AfLandFriction | 00A5611F | `47 4E 92 41` 末尾 `A` |"}
+  - {target: -, status: hypothesis, text: "| bSoundEnabled / fHeadroomdB / fMinSoundVel | Audio | 0x00B16178 / 0x00B23C58 / 0x00B23C50 | v130 A-3 |"}
+  - {target: -, status: hypothesis, text: "| bInstantLevelUp | GamePlay | 0x00B14E88 | v130 A-3 |"}
+  - {target: -, status: hypothesis, text: "| bUse Joystick | Controls | 0x00B02C2C | v130 A-3（キー名に空白） |"}
+  - {target: -, status: hypothesis, text: "| fGlobalTimeMultiplier | General | 0x00B06704 | v130 A-3 |"}
+  - {target: -, status: hypothesis, text: "| bUseBackgroundPathing | PathFinding | 0x00B15800 | **口径差**（v130 は A-1） |"}
+  - {target: -, status: hypothesis, text: "| iHavokSkipFrameCountTEST | Havok | 0x00B14E44 | **口径差**（v130 は A-1） |"}
+  - {target: -, status: hypothesis, text: "**B-2: 実行時（動的）登録 2**（.bss ノード = v091 静的列挙に不在）: `fAlpha:Water` @00A3F43C / `uSurfaceTextureSize:Water` @00A3F4C4"}
+  - {target: -, status: hypothesis, text: "**B-3: 偽キー 1**: `v:SW` @0079E1D2 ほか計 5 行（`.text` 内バイト走査誤検出）"}
+  - {target: -, status: hypothesis, text: "| v158_map | 690 | target_va | **54** | fan-in（例 0x41E920×14 = thunk 先共有） | 想定通り ✅ |"}
+  - {target: -, status: hypothesis, text: "| 同 0x0010 / 0x0011 / 0x001D | 4,344 / 2,023 / 2,321 | — | — |"}
+  - {target: -, status: hypothesis, text: "0x0011 incl = 2,023 + 2,321 = 4,344 ✅ (v176 target)"}
+  - {target: -, status: hypothesis, text: "0x001D incl = 2,321 + 72 = 2,393 ✅ (v176 target)"}
+  - {target: -, status: hypothesis, text: "- 台帳 §67.6 の現行 112 行はすべて tail-excl 値（mismatch 0）= **incl GT への更新前状態**。v176 の「110 行不変・2 行（:10932 `0x001D`=2,321 / :10933 `0x0011`=2,023）のみ更新」裁定と完全整合。N8 の 12 ファイル 16 箇所は F1 バッチ待ち（本タスクでは未編集）。"}
+  - {target: -, status: hypothesis, text: "| R1 | v170 の dup 4 VA（`009B055A` 等）は自己申告済みだが、台帳反映バッチ（relmap §4-#1）で **backlog 側を drop するか二重登録するか**の裁定が必要 | 中（反映バッチ時） |"}
+値表: claims.tsv#11235-11260, targets.tsv
 
 # v179: 台帳 CSV 突合（未突合組合せ一括消化）【分析報告・編集なし】
 

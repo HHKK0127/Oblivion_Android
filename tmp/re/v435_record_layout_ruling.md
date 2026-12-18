@@ -86,6 +86,7 @@ claims:
   - {target: 0x10, status: hypothesis, text: "1. **flag dword は「byte + pad + u16」に分解して consumer の cmp 幅（`cmp byte` vs `cmp word`）と突合する** — `cmp byte [eax+0x10]` が byte 部分、`movzx word [eax+0x12]` が u16 部分と読めば2フィールドと確定できる。"}
   - {target: 0x14, status: hypothesis, text: "3. **共有 pool の発見は「ある1つの `+0x14` 値を持つ record を全3表で走査」** — 1本の probe で「pool 共有」構造が一撃で分かる（本件 `0xB0A768`→14件）。"}
   - {target: 0xf, status: hypothesis, text: "5. **`>>n` / `>>n & 0xf` の1行 decompiled は bitfield 抽出の即決パターン** — 3本並べると packed 値の field 分割（0-7/8-11/12-15）が同時に見える。"}
+値表: claims.tsv#28771-28848, targets.tsv
 
 # v435 — stride-0x28 テーブル共通レコード layout（flags/arg pool/handler）の裁定（V-435-1..3 完遂・派生残点第27弾）
 

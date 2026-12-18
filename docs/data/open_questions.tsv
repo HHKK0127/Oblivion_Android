@@ -1,0 +1,9 @@
+claim_uid	file_id	target	reason
+v423-004	v423	0xC	0x6C0B80 関数本体が single-line setter ではなく構造体コピー。identity の記載が誤りで、v426 の撤回が正しい。
+v435-014	v435	00407AE0	0x40D74A console command handler ではなく TestCameraPath 連番ディレクトリ作成の debug tick。v436 の撤回が正しい。
+v444-005	v444	0056ad60	0x56A3B4 switch 実装形式の記載が誤り（linear chain ではなく `FF/4` jump table が実在、6 cases）。v445 の撤回が正しい。
+v891-009	v891	0x578144	0x57815a `0x57815a` → `0x578160`（+6 B）。`0x578144` の "IMG" タグは一致。
+v972-003	v972	0x57815a	0x57815a の実命令は 8b 7c 24 3c (mov edi,[esp+0x3c])。主張の mov BYTE [esp+0x13],1 (c6 44 24 13 01) は 0x578160。差分: 0x57815a→0x578160 (+6 B)。 / objdump 0x57815a: 8b 7c 24 3c; 0x578160: c6 44 24 13 01
+v980-009	v980	0x108	0x5283f7 の実命令は 89 45 e0 (mov [ebp-0x20],eax)。shr eax,2 は 0x5283fa (c1 e8 02)。差分: 0x5283f7→0x5283fa (+3 B)。同行の 0x5282dc / 0x52838a / 0x5283da / 0x52843d..47d は一致。 / objdump 0x5283f7: 89 45 e0; 0x5283fa: c1 e8 02
+v984-005	v984	0x11d	push 0x5 の実アドレスは 0x655011 / 0x655e9f / 0x655eb3。0x655e95 と 0x655ea9 は 8b 90 70 03 00 00 (mov edx,[eax+0x370]) で即値 push ではない。差分: 0x655e95→0x655e9f, 0x655ea9→0x655eb3 (各 +0xa)。 / objdump 0x655e95: 8b 90 70 03 00 00; 0x655e9f: 6a 05; 0x655ea9: 8b 90 70 03 00 00; 0x655eb3: 6a 05
+v984-006	v984	0x655009	0x655009 の実バイト列は 8b 80 70 03 00 00 (mov eax,[eax+0x370]) で 6a 05 ではない。push 0x5 は 0x655011 (6a 05)。差分: 0x655009→0x655011 (+8 B)。同行の括弧内 0x655011 は一致。 / objdump 0x655009: 8b 80 70 03 00 00; 0x655011: 6a 05

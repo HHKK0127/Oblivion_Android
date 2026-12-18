@@ -34,6 +34,7 @@ claims:
   - {target: 0x48, status: hypothesis, text: "- probe: **v403_1 全 EXIT=0**（x87 disp=0x48 census 16件＋decompiled 帯 grep＋`FUN_006ca950` body 全 0x48 行）。"}
   - {target: 0x48, status: hypothesis, text: "- **決定打の作り**: (i) **x87 census（fld/fadd/fstp disp=0x48）で帯内 read/write 全数を取得** → (ii) decompiled で各 site を式に翻訳 → (iii) `FUN_006ca950` body の0x48 行を初回から末尾まで通読して **effective_time 生成・スナップ・partner 同期**を確定 → (iv) Deactivate の `fadd`（v393）と接続。"}
   - {target: 0x48, status: hypothesis, text: "- 妥当性チェック: ①`Offset = −time` ⇔ `effective = time + Offset = 経過時間` — ②`fadd [esi+0x48] → call 0x6c5fc0` ⇔ v390 time remap 入力 — ③`Offset += …` ⇔ v393 Deactivate パス — ④`partner.Offset = …/Freq − time` ⇔ `time + partner.Offset = …/Freq`（同期の自己整合）— ⑤dump の \"Offset\" ⇔ `0xA35FEC` — **五方向で矛盾なし**。"}
+値表: claims.tsv#27948-27973, targets.tsv
 
 # v403 — `Offset`（`[seq+0x48]`）の数式上の役割の裁定（#153 ⑥-9・V-387-2）
 

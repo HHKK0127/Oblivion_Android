@@ -53,6 +53,7 @@ claims:
   - {target: 0x4511C0, status: hypothesis, text: "2. **Load fn の gate `cmp eax,9` の 9 の意味**（`0x4511C0` 戻り値＝レコード型 enum か formType か）【低・FourCC で RACE は確定済み】"}
   - {target: 0x519D20, status: hypothesis, text: "3. **`0x519D20` の formType 0x23 と `[form+0x28]` bit0/bit4 の正体**（RaceSex UI 帯 0x522230 系で使用＝v365 §2.7 と同一系統）【低】"}
   - {target: 0x50, status: hypothesis, text: "- 妥当性チェック: ①実データ15/15完全分離 ⇔ ②構造体 memcpy の対応（+0x50+32=+0x70）⇔ ④walk の test bit0 — **三点が互いに独立に一致**。b13 のコンポーネント終端 +0x50 とも整合。"}
+値表: claims.tsv#26799-26843, targets.tsv
 
 # v369 — RACE playable フラグのレコード内位置と EXE 供給経路の裁定（#147）
 

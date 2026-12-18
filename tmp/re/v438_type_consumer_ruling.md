@@ -42,6 +42,7 @@ claims:
   - {target: 0x22, status: hypothesis, text: "- **決定打の作り**: (i) **jump-table census（`FF /4`＋SIB scale=2 の byte-pattern scan）で parser band の4本を列挙** → (ii) **jmp 直前の bound を aligned decode で取得**（`add eax,-3; cmp eax,0x22`＝type 範囲）→ (iii) **`lea ecx,[eax+eax*2]`＋`[edx+ecx*4+4]` の2段 lea を「stride0x12 の type アドレス」と即読**して ebp=type を確定 → (iv) **3 table のアドレス計算（`+35×4`/`+9×4`）で連続構造を証明し「44 entries」誤読を訂正** → (v) docs census は **proxy 3系統の実測で「裁決不能」を正直に結論**。"}
   - {target: 0x12, status: hypothesis, text: "- 妥当性チェック: ①stride 0x12（`eax+eax*2`→×3→×4）⇔v437 の descriptor stride 0x0C＋4 — ②flag table 38 entries⇔type 0x00..0x25（38 codes）— ③path A bound `type≤0x25`⇔type max 0x25 — ④`0x4FEEAC+35×4=0x4FEF38`⇔`0x4FEF38+9×4=0x4FEF5C` — ⑤`0x03`→idx0／`0x15`→idx18 の別 handler ⇔usage 完全分離（v437）— **五方向矛盾なし**。"}
   - {target: 0x12, status: hypothesis, text: "2. **「2段 lea（`lea a,[x+x*2]` → `[base+a*4+4]`）」＝stride 0x12（＝12バイト）のフィールドアクセス即読** — `x+x*2`＝×3、`×4`＝×12 で、v437 で確定した descriptor stride `0x0C`＋`+4`（type フィールド）と完全整合する。"}
+値表: claims.tsv#28946-28979, targets.tsv
 
 # v438 — type consumer（`FUN_004fde30` dispatch）と docs 完全性 census の裁定（V-438-1..3 完遂・派生残点第30弾）
 

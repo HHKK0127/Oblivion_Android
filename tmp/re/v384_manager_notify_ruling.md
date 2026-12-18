@@ -31,6 +31,7 @@ claims:
   - {target: 0x6C4480, status: hypothesis, text: "2. **`0x6C4480` の this と `0x6C4200` の同一性**（同一クラス＝NiControllerManager [推定高]・vtable/ctor 経由の確定）【低】"}
   - {target: 0x6C4480, status: hypothesis, text: "- **決定打の作り**: (i) head `0x6C4480` の unfiltered 全 decode（走査＋state4 ガード＋Deactivate）→ (ii) E8 callers census（5本）→ (iii) **全 caller の ctx で `cmp state,5` ガードを5件すべて直接確認**。"}
   - {target: 0x4C, status: hypothesis, text: "- 妥当性チェック: ①this レイアウト（`[+0x4C]`/`[+0x54]`）⇔ `0x6C4200` — ②state4 ⇔ blend wrapper の `Deactivate(flag=1)`（v377/v379）⇔ `cmp ,4` — ③state5 ガード ⇔ v378 の「state5 のときだけ Manager 通知」— **三方向で矛盾なし**。"}
+値表: claims.tsv#27340-27362, targets.tsv
 
 # v384 — `0x6C4480`（state5 のときの Manager 通知）の identity の裁定（#152 ③・V-378-2）
 

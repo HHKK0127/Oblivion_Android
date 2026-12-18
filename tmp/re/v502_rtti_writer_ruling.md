@@ -38,6 +38,7 @@ claims:
   - {target: 0xc, status: hypothesis, text: "3. **`ret N`（callee clean）が引数契約を語る** — `ret 4`＝1引数／`ret 0xc`＝3引数（**machine の epilogue が docs signature の裏付け**＝v500 に続く）。"}
   - {target: 0xC, status: hypothesis, text: "4. **set path の `virtual+0xC` が v485/v493 の node set と同 slot** — **map/lock 系の slot family が揃いつつある**（`+0x4` hash／`+0x8` compare／`+0xC` set／`+0x10` existing op／`+0x14` alloc）。"}
   - {target: 0x7C, status: hypothesis, text: "5. **新事実（Player `+0x7C` byte `>=0x24` gate）も裁定に明記**（**別 residual の種として記録**＝v503 で消費可）。"}
+値表: claims.tsv#30693-30722, targets.tsv
 
 # v502 — bit24 対象＝TESObjectREFR cast 確定・`FUN_004211E0` write 否定側・set path の裁定（V-502-1..3 完遂・旧残点 V-406-3 継続第32弾）
 

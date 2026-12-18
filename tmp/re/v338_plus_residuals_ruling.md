@@ -68,6 +68,7 @@ claims:
   - {target: 0xB3B734, status: hypothesis, text: "`[0xB3B734]&0x7F` の mode 0/1/2を分岐し、`+0x1C` の文字列または `+0x24` の virtual getter 値を比較し、mode 1では `[0xB37FE0]` を乗じ、方向 bitで -1/0/+1 を反転する三値 comparator であることは確定級。正式な record class、vtable slot名、`B37FE0/B3B734` の設定キー名は未確定。"}
   - {target: 0x94, status: hypothesis, text: "- 実 `.ess` save#2: T item2（count/formIDの関係）、item3（`+0x94`凍結）、item5（dir[0]上流）、item7（tail==0最終帰結）、item10（Δ0x1C load対応）。"}
   - {target: 0x44F058, status: hypothesis, text: "- #89/#91/#106専有帯解除: `0x44F058`、`0x5BA629`、`0x464910`、`0x4CBE50`上位、および正式 C++名。"}
+値表: claims.tsv#24940-24999, targets.tsv
 
 # v338+ — #93 / T / U / S 残件統合裁定
 

@@ -31,6 +31,7 @@ claims:
   - {target: 0x724700, status: hypothesis, text: "1. **【低】self-attach の完全否定** — `0x724700`（virtual）の実 callers が self を渡すか（＝`Bip01[+0x1C]==Bip01` の最後の可能性）。＋`FUN_0070B780` factory の作成クラス（NiNode::Create 相当か）。"}
   - {target: 0xC, status: hypothesis, text: "2. 【低】NiAVObject `[+0xC]` の identity（旧 V-423-1 引き継ぎ）: slot33 が attach で `[+0x1C]` を書く一方、`[+0xC]` の virtual setter 群（`0x6C0B80` 等・E8=0）の vtable 所属未特定＝**どちらのフィールドが chain 先頭かの最終切り分け**。"}
   - {target: 0070AF00, status: hypothesis, text: "- 妥当性チェック: ①slot33=FUN_0070AF00 ⇔NiNode ⇔Bip01（NiNode）— ②embedded fields（+0xB0/+0xB4/+0xB6/+0BA）⇔`FUN_0070B250` の同一 fields⇔v405 `children[+0xb0]` — ③flag=0/1⇔array append の有無⇔site2 が flag=1（children 済み）— **三方向矛盾なし**。"}
+値表: claims.tsv#28508-28530, targets.tsv
 
 # v425 — `FUN_0070AF00`（NiNode 系 slot33 attach virtual）の identity と `[+0x1C]` 賦流経路の裁定（V-425-1 部分解・派生残点第17弾）
 

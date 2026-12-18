@@ -37,6 +37,7 @@ claims:
   - {target: 0x592390, status: hypothesis, text: "- 実行時（ゲーム内）で `0x592390` が scroll text に対して分岐 B に入る瞬間のトレースは無し（静的読のみ）。`[未確認]`"}
   - {target: 0x58ca00, status: hypothesis, text: "- `0x58ca00` の格納幅（f32 確定）と `0x58A89C` の NOT ノードを本レーンで再確認するなら短い命令読みで閉じる。"}
   - {target: 0x592390, status: hypothesis, text: "- 他は完了。台帳追記用: `v914 | scroll residual traits | bar min=user1:351=0 / max=user2:352-356=text.height-parent.h+30 / step=user3:357-359=35 / jump=user4:360-363=parent.h-35=588 | wrapwidth 490=user4(510, :15-19)-20 は XML :420-423（:422 sub20）で C++ 減算なし | scroll text height=0x592390 ishtml 分岐B: 0xFD5無し→GetFloat=0→0x592822/0x59283d で 0x7fffffff→0x592909→0x592947 fild→0x592951 push 0xfca/0x592956 SetFloat=2147483648.0f | book text は同一分岐で wraplimit680→height680 | roller.height148=:313 リテラル、bar.height543=window.h623-80、roller は bar の親の兄弟`"}
+値表: claims.tsv#46711-46739, targets.tsv
 
 # v914 — scroll の残り trait（Lane G）
 

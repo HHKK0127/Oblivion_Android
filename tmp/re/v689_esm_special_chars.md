@@ -49,6 +49,7 @@ claims:
   - {target: 0x0C810E, status: hypothesis, text: "- BOOK.DESC 887 件のうち **`~` = 1 件**（`0x0C810E` = キーボード配列の見本ページ。`~!@#$%^&*()_+` を文字通り列挙）、**改行 = 505 件**（`<br>` や `\\r\\n` を含む長文）。"}
   - {target: 0x0a, status: hypothesis, text: "- **U-2. 末尾 CRLF の描画効果**: 2 件の DESC が末尾 `\\r\\n` を持つ。v679 の折返し本体は改行文字 `0x0a` を `params+0x1c` で判定する（`0x575eef`）が、`0x0d`（CR）の扱い（スキップ/描画/折返し）は本走査では未確認。`\\r\\n` が「1 行送り」になるか「CR がそのまま描画されるか」は未確定。`[未確定]`"}
   - {target: 0xFD4, status: hypothesis, text: "- **U-3. DESC の font / wrapwidth**: RACE DESC が表示される tile の `wrapwidth`（0xFD4）・font（0xFD3）の実行値は、RACE 用 menu XML 側で確認していない（本裁定は race_name の 425 を流用した px 概算）。`[未確定]`"}
+値表: claims.tsv#38196-38236, targets.tsv
 
 # v689 裁定書 — ESM RACE 説明文字列の `~` と改行（#218）
 

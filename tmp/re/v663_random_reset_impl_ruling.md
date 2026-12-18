@@ -27,6 +27,7 @@ claims:
   - {target: 0x5C3440, status: hypothesis, text: "- race 名は `0x5C3440` の別 tile（`{[0xb38f78],[0xb38f70]}`）へ `SetString(0xFB4)` → **DESC とは別 tile**。"}
   - {target: 0x5CA726, status: hypothesis, text: "- **Face 4 ボタン** `[確定(命令)]`（builder `0x5CA726..0x5CA85B`、Face pane id 224）: **225 Shape`0x5CA76D` / 226 Tone`0x5CA7B1` / 227 Random`0x5CA7F5` / 228 Reset`0x5CA839`**。"}
   - {target: 0x5CD9C5, status: hypothesis, text: "- **Random/Reset family 行** `[確定(命令)]`: 一致時はダイアログブロック → `jmp 0x5CD9C5`(finalize)＝**遷移なし `target=-1`**。不一致は次ブロック（Random `jp 0x5CCBF4` / Reset `jp 0x5CCCD2`）。本体は cb（Yes）またはフラグ済み経路（`0x5CCBE5`→`0x5C9CD0` / `0x5CCCC8`→`0x5C9C70`）から呼ぶ。"}
+値表: claims.tsv#36301-36319, targets.tsv
 
 # v663 裁定書 — chargen Random/Reset 実装仕様・説明文の受け先（#175/#176/#177 の実装詰め）
 

@@ -112,6 +112,7 @@ claims:
   - {target: 0x8C, status: hypothesis, text: "- **U-1**: リスト先頭は `{[race+0x8C]=form, [race+0x90]=next}` として race フォームに直置きされ、2 件目以降は `0x67B1E0` が確保した `{form,next}` ノードが繋がる（`race+0x8C`/`+0x90` がそのまま先頭ノード）。この「先頭だけインライン」の設計意図（空判定簡略化か）は未深掘り。挙動には影響しない。`[部分確定]`"}
   - {target: 0x52DA8F, status: hypothesis, text: "- **U-2**: 空サブレコード長の下位 2 bit ガード（`0x52DA8F test al,3`）の語義（圧縮フラグか、他用途か）。`[部分確定]`"}
   - {target: 0x9832E6, status: hypothesis, text: "- **U-3**: `0x9832E6`（formID→form lookup）のキー構築 `0x4471A0` の第2/3引数（`0xb02f9c`/`0xb05434`）の詳細は v666 U-7 のまま未確定。`[部分確定]`"}
+値表: claims.tsv#37052-37155, targets.tsv
 
 # v670 裁定書 — chargen hair リストの構築（適格フィルタ・並び順・0 件縮退・range 供給）
 

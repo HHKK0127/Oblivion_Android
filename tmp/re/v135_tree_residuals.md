@@ -115,6 +115,7 @@ claims:
   - {target: 00462B20, status: hypothesis, text: "4. **V146**: `FUN_00462B20` の virtual 読値の正体と、allocator counter の modIndex 切替が「ファイル単位」でどこで行われるか（`0xFF000800` リセット以外の切替経路）。"}
   - {target: 004B2730, status: hypothesis, text: "5. **V147**: `FUN_004B2730` の集計マップ `0xB08300`（coordhash→`{form,count}` リスト）の読手（消費側）と用途名。"}
   - {target: 0xB0613C, status: hypothesis, text: "移植時は **`TESForm::SetFormID` の map 0xB0613C 整合（ctor/SetFormID/レコード適用の3系統のみ）** と、**slot#71 の機械契約（this + 8 stack args / callee-clean `ret 0x20`、TREE のみ 0x4BAA80 へ到達）**、および **DistantLOD セル構造体 0x2C（embedded `NiTPointerMap<TESBoundObject*, DISTANT_3D_DATA*>`）** の ABI を固定すること。"}
+値表: claims.tsv#7851-7957, targets.tsv
 
 # V135: TESObjectTREE 残点（+0x0C の FormID 判定・slot#71 レシーバの動的証明）(2026-10-27)
 

@@ -46,6 +46,7 @@ claims:
   - {target: 0xB33E9C, status: hypothesis, text: "1. **`[0xB33E9C]` の 195.06**: ファイルゴミ（.rsrc fileOff 0x732A9C）と断定確定・用途=タイマ dt・単位=秒[推定]・初期値 0.0 — 旧「raw f32・単位不明 [部分確定]」から [確定] へ（表行と §2.2 を修正）。"}
   - {target: 0x44DCF0, status: hypothesis, text: "2. **`0x44DCF0` の return-0 経路**: 0 条件リストの `0x44DEA6/0x44DF1A/0x44E2ED/0x44E4EF` は SEH/内部変数用で ret 非到達 — 実際は `0x44E672/0x44E674` 経由の 8 経路 F1..F8（§2.3 に修正挿入）。"}
   - {target: 0x502500, status: hypothesis, text: "残る相違はなし。整合点（0x502500 表 0xB0AF50/stride 0x28・0x44DCF0 範囲・ret 0x44E69B・595 census の引用）は v318 と一致。"}
+値表: claims.tsv#23874-23911, targets.tsv
 
 # v321 — 次束H（#83）静的解析報告
 

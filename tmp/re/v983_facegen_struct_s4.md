@@ -20,6 +20,7 @@ claims:
   - {target: 005ca010, status: hypothesis, text: "FUN_005ca010 0x5ca010 (90 sliders / 90 calls to 0x5c93f0)、FUN_005c93f0 0x5c93f0"}
   - {target: 005cdef0, status: hypothesis, text: "FUN_005cdef0 0x5cdef0、FUN_005c9ba0 0x5c9ba0、FUN_005c9ab0 0x5c9ab0、FUN_005c6390 0x5c6390"}
   - {target: 005c6af0, status: hypothesis, text: "FUN_005c6af0 0x5c6af0、FUN_005c7070 0x5c7070、FUN_005c7800 0x5c7800、FUN_005551c0 0x5551c0"}
+値表: claims.tsv#50322-50332, targets.tsv
 
 ## 次
 

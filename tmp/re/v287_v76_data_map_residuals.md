@@ -91,6 +91,7 @@ claims:
   - {target: 0077C0F0, status: hypothesis, text: "| `v287_p5d.py` + `_out.txt` | FUN_0077C0F0=`DAT_00B42898` getter / FUN_00778f60 caller / bDo* 鍵の .text 参照0件 / 0xB06xxx 定数ダンプ |"}
   - {target: 0xB06DE8, status: hypothesis, text: "| 追加 inline probe | `.data` 鍵ポインタ（0xB06DE8/0xB06CC8）/ FUN_00403BC0 後始末 / 生成経路（new(0xB00)→ctor `0x769BE0`）/ **RTTI `.?AVNiDX9Renderer@@`** / vtable 98スロット全ダンプ |"}
   - {target: 0x188, status: hypothesis, text: "検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: vtable 98スロット(+0x188=0 終端) / RTTI pTD 名解決 / opcode 帯 31+132+369=532 ✓ / `u32(0xA2EFF0)` = v093 記載一致 / bDo* 鍵 .data 归属 2/2。"}
+値表: claims.tsv#20943-21025, targets.tsv
 
 # v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v076 データ関係マップ残件6点（2026-11-04）
 

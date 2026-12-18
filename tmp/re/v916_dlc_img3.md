@@ -25,6 +25,7 @@ claims:
   - {target: 0x01000ED2, status: hypothesis, text: "2. **ESM 走査の陰性対照** [部分確定]（データ実読）: DLC `.esp` 走査は Knights.esp で Book 参照 3 件（`Book/fancy_font/f_59x61.dds` 59x61、`Book/NDPainting.dds` 485x375、`Book/NDWayshrine.dds` 735x600、BOOK FormID `0x01000ED2`/`0x01000ED6`/`0x01000EDD`）を検出しており、DLC ESM 内の Book 参照を拾えることを確認した。この 3 件も依頼の対象 3 件とは別物。 [部分確定]"}
   - {target: 0x67, status: hypothesis, text: "- **停止条件1（DLC BSA の版が vanilla と違い既存の抽出器で読めない）: 発火せず。** 全 17 BSA の version は `0x67`（103）で vanilla と同一。SI Textures（flags `0x703`）の 6 Book エントリは XOR 圧縮判定（archive 既定圧縮フラグと `0x40000000` の反転）で 6/6 展開でき、非圧縮サイズと一致した。`bethesda_structs 0.1.4` の `iter_files` の既知反転バグには依存せず自前展開で確認。 [部分確定]"}
   - {target: 0x00088935, status: hypothesis, text: "- `Vehk_201x325.dds`（`testqabook` FormID `0x00088935`、属性 201x325）は 17 BSA にも loose にも無いため、この資料だけでは `IMG_UNRESOLVED` の完全解消は不可能。人間が「未同梱素材として IMG_UNRESOLVED を維持する」か、別入手先を用意するかを決める必要がある。 [部分確定（不在）／判断待ち]"}
+値表: claims.tsv#46751-46767, targets.tsv
 
 # v916 — DLC の IMG 3 件（IMG_UNRESOLVED の恒久解消）（Lane F）
 

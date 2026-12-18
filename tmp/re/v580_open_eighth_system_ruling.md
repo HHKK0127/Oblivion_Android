@@ -23,6 +23,7 @@ claims:
   - {target: 0x587550, status: hypothesis, text: "| **V-581-1** | **`0x587550`（窓 id 生成 switch）の callers・name・id 判定列挙の続き・`0x5A6B00` 等 identity**＝矛盾解消の第3経路 | **中**（V-580-1 継承） |"}
   - {target: 0x591C50, status: hypothesis, text: "| V-581-2 | vtable slot5=0x591C50 の「open」という呼称の根拠再確認（v550 の記述と `cmp a1,0xFA2` type固定の関係） | 低 |"}
   - {target: 0x591C50, status: hypothesis, text: "`v580_1`（dword `0x591C50` 全ファイル走査＝**1件のみ `.rdata 0xA6AF28`＝vtable slot5**・`.text` 0件・ff15/push+ret 0件・ctx で slot4/5/6 並びを vtable 整合と確認）。1本 EXIT=0。"}
+値表: claims.tsv#33088-33102, targets.tsv
 
 # v580 — V-580-1: 第8系統 negative 完了（`0x591C50` 到達は vtable slot5 のみ）と、矛盾解消の本命＝「窓 id 生成 switch `0x587550`」の特定（ai-todo #166 フォロー）
 

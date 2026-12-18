@@ -72,6 +72,7 @@ claims:
   - {target: 0x5E33B0, status: hypothesis, text: "`0x5E33B0` の `this+0xB0` = **死亡状態**（1=死亡中 / 2=死亡済 / 6=擬似死亡、遷移 1→setter(2) を実測）。"}
   - {target: 0x60FBC0, status: hypothesis, text: "`0x60FBC0` / `0x60FC20` = **crime getter(+0x250, 0 引数 [0,1] clamp) / setter(+0x254, ret 4)**、"}
   - {target: 0x10000, status: hypothesis, text: "mask 0x10000..0x80000 は隣接 `FUN_0060F250`（4 引数イベント送信）側。cast 表 castType ="}
+値表: claims.tsv#15050-15113, targets.tsv
 
 # v224 — 孤児統合ドラフト第2批（V168非管轄 残り52件の節マッピング検証＋追記文面＋工数再見積）
 

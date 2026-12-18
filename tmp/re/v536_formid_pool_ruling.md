@@ -45,6 +45,7 @@ claims:
   - {target: 0x68, status: hypothesis, text: "- **`+0x68` は常時 false の override フック枠**（TESForm 基底）。`FUN_00451920` はこのフックを先に問うてから検索へ進む——移植側は「form 側で読み飛ばしを認める鉤」としてスロットを残すこと。"}
   - {target: 00b36510, status: hypothesis, text: "- **`DAT_00b36510`（会話候補）と `DAT_00b36570`（別 scratch）は 8B ヘッダの連結リスト**。TESTopic 系 global はこの 2 つ＋`b33a98+0x7c`（topic 一覧）の 3 系統。"}
   - {target: 0x3d, status: hypothesis, text: "- **priority ソート（`52F330`）は info の `+0x3d` バイト**を使う。移植側で greeting 選択の順序がずれる原因の第一候補。"}
+値表: claims.tsv#31703-31739, targets.tsv
 
 # v536 — formID プール機構の確定（`FUN_00448D40`＝DataHandler `+0x8c0` カウンタ＋ハッシュ衝突検査＋グローバル map 二重チェックの採番器・`FUN_00446B40`＝先頭 release のカウンタ巻き戻し・`FUN_00453450`＝「formID 使用中」判定＝`FUN_0055E000` 検索）・TESForm vtable `+0x68`＝false 固定 / `+0x70`＝GetFormType [確定]・topic リスト（`DAT_00b33a98+0x7c`）head への disp32 ベース書込みは 237 関数走査でも不在（登録は head ポインタ引数経由に限定）＋v535 の「append 先=topic リスト」候補 3 箇所を別 head に訂正（V-536-1..3 完遂・旧残点 V-406-3 継続第66弾）
 

@@ -57,6 +57,7 @@ claims:
   - {target: 006cc400, status: hypothesis, text: "3. **factory `FUN_006cc400` の callers と vtable `0xA79E54` の型**（どのクラスの Clone factory か）【低】"}
   - {target: 0xc, status: hypothesis, text: "- **決定打の作り**: (i) thunk の実バイト＋decompiled thunk 注記 → (ii) **本体 prologue の SEH push 数から引数スロット逆算**（cookie 漏れに注意）→ (iii) `mov cl,[ebp+0xc]; mov [ebx+0xc],cl` で方向を直接確認 → (iv) **decompiled 全文でコピー内容を確定** → (v) **call site `0x6D01B5` prologue（esi/ebx/ebp）で orig/new/context を確定** → (vi) factory（ecx 保持→fresh 返却）で傍証。"}
   - {target: 0x6D0010, status: hypothesis, text: "- 妥当性チェック: ①方向 machine⇔decompiled（param_1→param_2）一致 — ②`ret 8`⇔decompiled 3引数（this＋2 stack）— ③`0x6D0010` resize⇔new 側 count 整合 — ④Ghidra call 表示（this 省略）⇔機械語の push 順が全て一致 — ⑤v385 仮説（this=orig/stack=new/param=arg2）と**三方向で矛盾なし**。"}
+値表: claims.tsv#27643-27691, targets.tsv
 
 # v394 — `0x6CC480`（`jmp 0x6CD3D0` thunk）の要素コピーの方向と内容の裁定（#153 ⑤・V-385-1）
 

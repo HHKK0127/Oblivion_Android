@@ -36,6 +36,7 @@ claims:
   - {target: 0x578D70, status: hypothesis, text: "0x578D70(): bl=[singleton+0xB0] ; [singleton+0xB0]=0xFF ; ret al=bl"}
   - {target: 0x579C10, status: hypothesis, text: "0x579C10(this,cb,cbarg,flag,a5) → 0x5BC8B0 → [entry+0x60]=a5(=flag)  ; flag がボタン構成を切替"}
   - {target: 0x587B20, status: hypothesis, text: "- 主要生バイト: `0x587B20`（`0x4E4A10(0xB13970,0x33)`）／`0x583E60`（`0xFA1`/`cursor.dds`）／`0x583F40`／`0x588EF0`（`&name;` 解決）／`0x58BEE0`（`0xFA2` type）／`0x58D2F0`／`0x578D70`（応答値）／`0x579C10`（flag）。"}
+値表: claims.tsv#33917-33944, targets.tsv
 
 # v606 — メニュー open/生成/notify 系 低優先残点クローズ（バンドル）: `0x587B20`・begin/end・名前/式解決・slot5 open・`0x42BB90`（ai-todo #156/#161/#166 フォロー）
 

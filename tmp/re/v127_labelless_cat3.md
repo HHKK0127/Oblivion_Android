@@ -7,6 +7,50 @@ targets: 0x40D800, 0x98769C, 0x98787C, 0x40DF80, 0x497B50, 0x980000, 0xA2EFF0, 0
 evidence: 本文参照
 created: 2026-10-26
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 前提: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。"}
+  - {target: -, status: hypothesis, text: "- 対象: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B）。.text = VA 0x401000–0xA27C39（6,450,233 B、`probe_harness` のセクションテーブルから取得、const=0x400C00）。decompiled.c = `docs/Oblivion_decompiled.c` 1,066,496 行を enumerate(f,1) で 1 回走査。"}
+  - {target: -, status: hypothesis, text: "| 台帳に登録済だが **decompiled ヘッダが 1 件も無い**関数 | **365**（全員 FUN 名義） | 例 FUN_00500450/00500570/005005f0…。該当 VA を本文全文検索 → **0 言及**（＝デコンパイル出力自体が欠落）。→ **Cat-3b**（§1-7） |"}
+  - {target: -, status: hypothesis, text: "- **Seed A（既存規則の再現）**: terminator（ret / ret imm16 / jmp / jmp[abs] / jmp reg / iret / hlt / ud2）+ 直後に **1..63×0xCC** → 境界候補 **33,098**。※V86 の「terminator + 1..31×CC」の境界候補 33,098 と**完全一致**（pad 32..63 は 0 件 = 上位拡張しても増分なし）。ただし本規則は terminator 判定を **term_kind（命令長整合バージョン）**に統一（後述 2-1）。"}
+  - {target: -, status: hypothesis, text: "- **Seed B（新規・pad 非依存）**: .text 内の **E8/E9 直接分岐先 17,921**（E8 14,186 / E9 4,600。E8 の総数は v096 の「E8 ターゲット 14,186」と一致）。台帳外に着地するもの: E8 565（v096 の 565 と一致）/ E9 3,388。**pad=0・prologue 無しの入口（0x40D800, 0x98769C 型）を拾う**ための系統。"}
+  - {target: -, status: hypothesis, text: "| 0x4052F0 | A(12×CC)+B(E8@0x40E865) | term=ret / accept=ok / dist=608（前台帳 FUN_00405090 = v090 の誤帰属先と一致） | **採用** | [0x405150, 0x405370) 3 エントリ |"}
+  - {target: -, status: hypothesis, text: "| 0x40D800 | **B のみ**（E8@0x40F270。pad=0 = V86 規則では不可視） | term=ret 直前隣接 / accept=ok | **採用** | [0x40D800, 0x40F640) 2 エントリ（WinMain 域） |"}
+  - {target: -, status: hypothesis, text: "| 0x40DF80 | A(12×CC)+B(E8@0x98780E) | term=ret / accept=ok | **採用** | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0x497B50 | A(13×CC)+B(E8@0x40F5CA) | term=ret / accept=ok / dist=48（前台帳 FUN_00497b20 = 誤帰属先と一致） | **採用** | [0x497B50, 0x497BF0) |"}
+  - {target: -, status: hypothesis, text: "| 0x98769C | **B のみ**（E9@0x987881。pad=0） | term=ret 直前隣接 / accept=ok | **採用** | [0x987637, 0x987886) 3 エントリ — **v090 記載の 0x98769C–0x98787B を完全包含**、entry スタブ 0x98787C–0x987885 も領域内 |"}
+  - {target: -, status: hypothesis, text: "追加確認: v080 既知の **0x7B8530（A+B）・0x405150（A）も採用**、**0x50AA20 は台帳登録済 → Cat-3b**（ヘッダ無し）。"}
+  - {target: -, status: hypothesis, text: "**既知の検出不能例**: `0x98787C`（CRT entry スタブ `call ___security_init_cookie; jmp 0x98769C`）は **Seed A/B とも該当なし**（pad=0 かつ E8/E9 先頭でもない = v090 §5-1 の動的接続）。ただし上記のとおり**領域 [0x987637, 0x987886) には包含される**（エントリ点としては未検出 = 残点 R4）。"}
+  - {target: -, status: hypothesis, text: "- **除外 47 件**: 43 件は V86 の `is_terminator` が x87/即値バイトで誤一致した**偽境界**（例 0x47C6D5: 直前 `…de e5 d9` の 0xE5 が E0-E7 一致 / 0x59F081: `8b cf e8` の 0xCF が iret 一致）。**全 43 件が V86 C 節（無参照）**＝ V86 が自己申告していた \"boundary false positives\" の実体。term_kind（命令長整合）版では terminator 扱いしない → 第3カテゴリから正しく除外。残る 4 件は dist<16（V87 の interior 4 と同一集合: 0x73863C / 0x73EF3B / 0x990D10 / 0x9A9D50）。"}
+  - {target: -, status: hypothesis, text: "- **追加 133 件**: すべて pad 非依存（Seed B のみ）で、E8/E9 分岐先 + terminator 直前隣接 + accept ok。例: 0x40D800 / 0x42C970 / 0x42F610 / 0x4F5060（fldz 先頭群 8 件）/ 0x7B81A0 / 0x98769C / 0x98349C ほか。"}
+  - {target: -, status: hypothesis, text: "領域 = **最初の Cat-3 エントリ から 直近のヘッダ/台帳境界（.text 端で clamp）まで**。総バイト = **891,072 B（0xD98C0、.text の 13.81%、平均領域 392 B）**。※これは「decompiled.c にコードが存在しない」バイト数の**下限**（前台帳本体の終端より前は数えていない）。"}
+  - {target: -, status: hypothesis, text: "| 0x401000–0x600000 | 1,078 | 700 | 162,022 |"}
+  - {target: -, status: hypothesis, text: "| 0x600000–0x800000 | 1,561 | 859 | 229,821 |"}
+  - {target: -, status: hypothesis, text: "| 0x800000–0x980000 | 747 | 496 | 88,631 |"}
+  - {target: -, status: hypothesis, text: "| 0x980000–0x9C0000 | 399 | 72 | 206,397 |"}
+  - {target: -, status: hypothesis, text: "| 0x9C0000–0xA00000 | 1,692 | 64 | 87,616 |"}
+  - {target: -, status: hypothesis, text: "| 0xA00000–0xA27C39 | 4,784 | 81 | 116,585 |"}
+  - {target: -, status: hypothesis, text: "- 最大領域: `[0x9A9D80, 0x9D8020)` 189,088 B / 668 エントリ（前台帳 D3DXVec4Transform @0x9A9D44 直後〜次境界まで**189KB に Ghidra 関数が 1 件も無い**）/ `[0x9E6310, 0x9F1C00)` 47,344 B / 832 / `[0xA001F0, 0xA0A290)` 41,120 B / 2,294（**16B 揃えの微型スタブ列**、byte probe で `call X; mov [global],eax; ret` + CC パッドを確認）/ `[0xA0A300, 0xA10E50)` 27,472 B / 1,450 / `[0x40D800, 0x40F640)` 7,744 B / 2（= 0x40D800 + WinMain 0x40DF80、v090 の知見と一致）。"}
+  - {target: -, status: hypothesis, text: "- byte probe 例: `00A00200 e8ebb8cbff a368c2b300 c3 cc…` → `call 0x6bbaf0 ; mov dword ptr [0xb3c268], eax ; ret`（実コード）。`009E6310` → `fld dword ptr [0xa2fe7c]; …`（実コード）。"}
+  - {target: -, status: hypothesis, text: "- **Cat-3 から無作為に 30 件**（seed=20261026）を抽出し、直近ヘッダ関数の decompiled 本文と、エントリ直後 64B の命令オペランド（アドレス範囲の即値/disp）を照合。**一致 3/30**。"}
+  - {target: -, status: hypothesis, text: "- 3 件を個別精査: ①0x981E0B / ②0x749FE0 は**直近ヘッダ自身のアドレス（0x981DDC / 0x749EE0）をオペランドに持つ**（＝むしろ独立関数が encloser を参照している構造）、③0x6A4560 は共有グローバル 0xB30AAC の一致。**いずれも本文包含の証拠ではなく見かけ一致 → 実質 0/30**。"}
+  - {target: -, status: hypothesis, text: "- **positive control**: 台帳関数の体内点（関数先頭 +0x30）20 件で同じ照合 → 8/20 一致（ヒューリスティックの感度 40%。低感度なので 0/30 は「包含なし」の十分な証拠になる）。"}
+  - {target: -, status: hypothesis, text: "| I1 | 140 | **0**（raw jcc 1 件は命令中 = 偽） | **1/140** | **全 140 ブロックに 1 本ずつ**、参照先は .rdata 0xA2EFF0–0xA2F22C の**連続ポインタテーブル** | **独立関数群（140 個の登録スタブ）** — multi-exit ではない |"}
+  - {target: -, status: hypothesis, text: "| I2 | 30 | E8 **1 件のみ = CRT 0x98780E → head 0x40DF80**（v090 検証済の `push 0x400000/push 0/push eax/push ecx; call`）。内部 E9 7 本（tail-jmp） | **28/30**（死: block5=37 命令, block7=3 命令 = 40 命令） | head 0 / 非 head 0 | **同一関数（WinMain）multi-block**。witness ブロック 29 @0x40F488 も先頭から到達。到達不能 2 ブロックは外部入力・imm32 皆無 = 死コード（独立エントリの証拠なし） |"}
+  - {target: -, status: hypothesis, text: "| I3 | 1 | 0 | 1/1 | 1（0xA36C0C = .rdata） | **単一ブロック = 独立 1 関数**（multi-exit 論点なし） |"}
+  - {target: -, status: hypothesis, text: "| I4 | 9 | **0**（raw jcc 4 件すべて命令中 = 偽） | **8/8（コード 8 ブロック）**。block3 の `jmp dword ptr [edx*4 + 0x65731C]` = スイッチテーブル 3 エントリ `0x656ED2 / 0x656F29 / 0x656F30` → block4,5 へ辺を張って到達化。残る block8 = **テーブル本体（データ領域）**で code 非該当 | head の imm32 2 本 = 自テーブル 0x65731C/0x657320 | **同一関数（スイッチ分岐含む multi-block）**。v081 の「無名 gap 関数 A = [0x656C82,0x657340) は 1 関数」仮定は**正しい**（witness 2 箇所の `call 0x66c580` は同一関数内） |"}
+  - {target: -, status: hypothesis, text: "| I5 | 1 | 0 | 1/1 | 1（0xA73A68） | **単一ブロック = 独立 1 関数** |"}
+  - {target: -, status: hypothesis, text: "| I6 | 1 | 0 | 1/1 | 1（0xA8D084） | **単一ブロック = 独立 1 関数** |"}
+  - {target: -, status: hypothesis, text: "| I8 | 2 | 0（raw jcc 1 件偽） | **2/2（witness ブロック 1 @0x405550 到達）** | head 2 = **WinMain 内コード 0x40E88A / 0x40F5AF** からの絶対参照 | **同一関数 multi-block**。v096 の「witness は別ブロック・規則 NG」も、ブロックとしては head から到達可能と解消 |"}
+  - {target: -, status: hypothesis, text: "| I9 | 2 | 0（raw EB 1 件偽） | 2/2 | head 1（0xA76C90） | **同一関数 multi-exit** |"}
+  - {target: -, status: hypothesis, text: "| I10 | 4 | 0（raw jcc 8 件すべて偽） | 4/4 | head 1（0xA76C70） | **同一関数 multi-exit（4 経路、全部 ret 4）** |"}
+  - {target: -, status: hypothesis, text: "2. **raw バイト走査の E8/E9 以外（EB・条件 jcc）は 19 件すべて命令境界検証で偽**（分岐オペコードに見える 0x7x/0xEB バイトが ModRM/即値として命令の中に埋まっていた）。→ gap 判定で使える外部分岐は **E8/E9 のみ**、というタスク指示の妥当性が定量的に確認された。"}
+  - {target: -, status: hypothesis, text: "3. **I1 は v081/v096 の「1 関数」仮定と最も異なる**: gap 先頭は `.rdata` テーブル 0xA2EFF0 起動の 6 命令スタブ、残り 139 ブロックは先頭から到達不能かつ**すべてが .rdata テーブル登録済み**（各 16B 前後の微型スタブ、`push 文字列; call 0x981FB4; pop; ret` 型等）。**140 個の独立関数**。"}
+  - {target: -, status: hypothesis, text: "| スクリプト（すべて新規・%TEMP%\\opencode 配下） | `v127_scan.py`（全 .text 再走査 + サンプル照合）/ `v127_reconcile.py`（V86 突合・named/台帳調査）/ `v127_gap_indep.py`（10 gap 全ブロック解析）/ `v127_gap_validate.py`（テーブル辺・命令境界検証・imm32 追跡）/ `v127_stats.py`（領域統計・0x98787C/I2 死ブロック・サンプル精査）/ `v127_fix.py`（領域 clamp 再計算）/ `v127_named_check.py`（named 767 口径確認） |"}
+  - {target: -, status: hypothesis, text: "| R3 | **V145: seed-B 新規 133 件の個別 triage と台帳追記候補化** | 高 | pad 非依存で新たに検出した 133 エントリ（0x40D800/0x497B50/0x98769C 等 v090 役割判明済 3 件 + 残 130 件）。呼び出し元分類（E8/E9 site の実在検証込み）で V86 A/B/C 相当の確定ラベルを付与し、V136 の台帳追記提案リストへ合流。 |"}
+  - {target: -, status: hypothesis, text: "| R4 | **V146: pad=0 かつ非分岐先エントリ（0x98787C 型）の第 3 シード要否検討** | 中 | CRT entry スタブ 0x98787C は Seed A/B とも不該当（ret 直後隣接 + 外部分岐先ではない + v090 §5-1 の動的接続）。領域には包含されるがエントリ点として可視化するには「terminator 直後隣接 + accept」の無条件許容が必要。誤検出率（data 混入）見積もりを先に出すことを条件に。 |"}
+  - {target: -, status: hypothesis, text: "| R5 | **V147: tail 帯域の巨大 Cat-3 領域（D3DX/CRT/16B スタブ帯）の同定と Ghidra 欠落理由の調査** | 高 | `[0x9A9D80,0x9D8020)` 189KB/668 エントリ、`[0xA001F0,0xA0A290)` 41KB/2,294 エントリ等、0x980000 以降に全 Cat-3 の 63%（6,475 件）が集中。Ghidra が 189KB に 1 関数も登録していない理由（分析未到達か関数削除履歴か）と、帯域の正体（D3DX ライブラリ/CRT/16B 揃えスロット）の同定。 |"}
+  - {target: -, status: hypothesis, text: "| R6 | **V148: I1 の 140 スタブ群（0xA10EB0–0xA12380 + .rdata テーブル 0xA2EFF0–0xA2F22C）の役割解読と登録** | 中 | 各スタブはテーブル 1 エントリ対 1 スタブで独立登録。テーブルの読み手（dispatcher）特定と、func_list 相当への追記（V136 案の I1 1 行ではカバーできない 139 ブロックの扱いを含む）。 |"}
+値表: claims.tsv#6588-6629, targets.tsv
 
 # V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定
 

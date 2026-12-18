@@ -25,6 +25,7 @@ claims:
   - {target: 0x5CCA09, status: hypothesis, text: "5CC37E  if (cur == General(Face)) → 0x5CCA09（→ Face）"}
   - {target: 0x5CC8BA, status: hypothesis, text: "...     それ以外                → 0x5CC8BA ほか（→ Shape / Tone / Random）"}
   - {target: 0x5CC200, status: hypothesis, text: "`0x5CC200` が扱う通知 id は **90（Done）／10（`race_name` クリック → `0x5C2730`）／98（`0x5CCBF4`）**。ページを書くのは 90 のみ。"}
+値表: claims.tsv#32605-32621, targets.tsv
 
 # v563 — V-558-1 クローズ: RaceSexMenu のページ切替は **Done ボタン(id=90) のみ**
 

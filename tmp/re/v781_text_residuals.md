@@ -75,6 +75,7 @@ claims:
   - {target: 0x72a0f0, status: hypothesis, text: "- 主要アドレス: `0x72a0f0`（raster 実体=bounding sphere）/ `0x72a45f`（×0.5, `0xa2faa0`）/ `0x58f27a`（呼出）/ `0x58f1ac`（crop 正規化）/ `0xa68a70`（vtable）/ `0xac10c8`（COL）/ `0xb131c4`（TD）/ `0x577dd9`・`0x5789e6`（構築）/ `0x592553`〜`0x592613`（色正規化）/ `0x592813`（P+0x0C 書込）/ `0x578b6a`（P+0x0C 読）/ `0x5928fe`（SetFloat 0xFEF）/ `0x5b0e70`・`0x5b0f0c`（0xFCB, `0xa3f3f0`=5.0）/ `0x5bacb0`・`0x5bb0b7`・`0x5bb127`（0xFCA read/write）。"}
   - {target: 0xa2faa0, status: hypothesis, text: "- 定数実読: `0xa2faa0`=0.5 / `0xa3f3f0`=5.0 / `0xa3ddd8`=255.0 / `0xa40098`=255.0(float) / `0xa309f0`=100.0 / `0xa30e60`=4294967296.0。"}
   - {target: 0xFAD, status: hypothesis, text: "- trait 名（`trait_names.tsv`）: `0xFAD`=x / `0xFAC`=y / `0xFCA`=height / `0xFCB`=width / `0xFCC`=red / `0xFCD`=green / `0xFCE`=blue / `0xFA7`=alpha / `0xFAE`=user0 / `0xFEF`=pagecount。"}
+値表: claims.tsv#43074-43140, targets.tsv
 
 # v781 — テキスト描画の残差 4 点（`0x72A0F0` raster / vtable `0xA68A70` / `P+0x0C` / `0x5B0E70`・`0x5BACB0`）
 

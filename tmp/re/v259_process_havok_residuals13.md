@@ -158,6 +158,7 @@ claims:
   - {target: 0xF, status: hypothesis, text: "5. **v254 §3 証拠B「14 表=hkDebugDisplayHandler 系 14 virtual と本数一致・位置対応は推定」**: **hkDebugDisplayHandler 具象実装 vt と確定**（MI=RefObj+0/handler+8、5.1 hkServerDebugDisplayHandler 相当・死テーブル）。位置対応は [5]=updateCamera・[11]=sendMemStatsDump(cmd 0xF)・[12]=holdImmediate(cmd 0xB) で**確定側に移動**（抽象 `0xAA2984`={dtor, pure×12} で 4.0 純粋 12 も確定）。"}
   - {target: 0x28, status: hypothesis, text: "6. **v254 §3 証拠A 表の「+0x28=Q 経由 Bethesda 側 interface（5.1 対応なし）」**: **+0x28 は hkEntityListener（ST/CR）/hkPhantomListener（Ph）**（基底 part vt store `0xA46684`/`0xA56320`＝RTTI 名付き）。+0x20/+0x2C の無名扱いは維持。"}
   - {target: 0xBA8454, status: hypothesis, text: "7. **v251 §6 証拠A「17 本の registerProcess 呼出し直後すべて mov[tag 世界], eax（保存先 16 グローバル）」**: 再現・維持。詳細追加: 16 名のうち ForcedContactPoints=`0xBA8454`（名@`0xA9D76C`）、`0xBA9508` は \"DebugDisplay\" の 2 重登録（静的関数 `0x947900` と ctor `0x94780C`）。"}
+値表: claims.tsv#18469-18618, targets.tsv
 
 # v259_process_havok_residuals13.md — process/Havok 残点第13束（V-251-13）
 

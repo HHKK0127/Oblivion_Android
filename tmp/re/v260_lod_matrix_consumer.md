@@ -120,6 +120,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "2. v258 §4-3「ctx=task+0x2C・vft 0xA7E38C 0xDC NiNode 派生」→ **task+0x2C は要求レコード（0x2C、非 NiNode）。0xA7E38C=RTTI NiNode 本体**（§0-1/0-4）"}
   - {target: 0x4BCEF0, status: hypothesis, text: "3. v258 件4「行列組立 [未確定]（V-258-4a）」→ **解決**（0x4BCEF0→0x4BAA80→0x7B4010/0x812510/0x802AE0・§1-§2）"}
   - {target: 0xB2C33C, status: hypothesis, text: "4. 0xB2C33C/0x7B3BE0（v258 件2 の land LOD 基盤）は **land と object distant で共用**（§2-4/§3-2）"}
+値表: claims.tsv#18619-18730, targets.tsv
 
 # V260 — .lod エントリ→描画行列の合成消費者（Oblivion.exe v1.2.0416 Steam）
 

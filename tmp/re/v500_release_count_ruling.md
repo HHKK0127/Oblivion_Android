@@ -36,6 +36,7 @@ claims:
   - {target: 00496F50, status: hypothesis, text: "- **決定打の作り**: (i) **`FUN_00496F50` machine を `int3` まで decode** → `mov edi,[esp+0x18]`（key）と `sub eax,1; jne`（count 分岐）を発見 → **v499 の「unaff_retaddr＝制約 [推定]」を machine で確定に引き上げ**＋release の精密化（count==1 のみ clear）→ (ii) **`FUN_00496EA0` head でも `mov edi,[esp+0x1c]`（key）を確認** → acquire/release 対の machine 確定 → (iii) **絞り込み0件の否定側**と **`iVar7=FUN_009832e6()`＝RTDynamicCast** を同時に獲得。"}
   - {target: 0x18, status: hypothesis, text: "- 妥当性チェック: ①`[esp+0x18]`（release）/`[esp+0x1c]`（acquire）⇔ともに stack 引数（retaddr＋0x10/0x14 分の差＝push 数の差）— ②`lea ebx/ebp,[esi+0x80]`⇔両 fn とも critical＝this+0x80（同一）— ③`call 0x401020`/`0x401040`⇔enter/leave（v498 docs と一致）— ④`FUN_009832E6`⇔`__RTDynamicCast`（v478/v486 と同 fn）— ⑤`param_1+0x60`⇔v497 count/base 構造 — **五方向矛盾なし**。"}
   - {target: 0x18, status: hypothesis, text: "1. **`void(void)` signature は machine の `[esp+N]` 読みで否定できる** — **retaddr 相当の stack 読み（`[esp+0x18]`/`[esp+0x1c]`）が「引数受取」の証拠**（v499 推定→v500 確定の連鎖）。"}
+値表: claims.tsv#30637-30664, targets.tsv
 
 # v500 — release の count デクリメント・key stack 引数確定・RTDynamicCast 経路・writer 絞り込み否定側の裁定（V-500-1..3 完遂・旧残点 V-406-3 継続第30弾）
 

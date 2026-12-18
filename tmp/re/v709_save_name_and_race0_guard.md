@@ -45,6 +45,7 @@ claims:
   - {target: 0x98539F, status: hypothesis, text: "- `0x98539F` が `strcmp` であることは既知の stdcall パターン（`push a; push b; call; add esp,8`）からの同定で、内部未読 `[部分確定]`。"}
   - {target: 0xB39440, status: hypothesis, text: "- 2026-12-07 起票。capstone probe 4 本（`v709_probe1`〜`4`, EXIT=0）。`[0xB39440]` は 4 参照（読み2/ctor/dtor）、書き手 0 → 停止条件。commit 経路 2 関数を全読み。"}
   - {target: 0xB39440, status: hypothesis, text: "- 停止条件に該当: **`[0xB39440]` の書き手が 0 件**（第1節）。第2節は独立に完遂。"}
+値表: claims.tsv#38747-38783, targets.tsv
 
 # v709 — 保存名 `[0xB39440]`（#20）と race=0 ガード（#16）
 

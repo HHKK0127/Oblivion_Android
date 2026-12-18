@@ -27,6 +27,7 @@ claims:
   - {target: 0070F910, status: hypothesis, text: "- 妥当性チェック: ①`FUN_0070F910(char*)` ⇔ `0x6D0450` の `push [0xB3CD7C]` — ②`FUN_0047C930` の `[+0x9C]`/`[+0xC]` ⇔ v405 StoreTargets の resolved-node リスト ⇔ v406 FUN_00700010 の map layout — ③等値ループ×4⇔v417 のインライン分類 — **三方向矛盾なし**。"}
   - {target: 0x9C, status: hypothesis, text: "2. **bulk 通知 fn は「リスト走査＋map 走査の2ループ＋各 virtual 呼び出し」の body で即判定** — これまで別々の残点（+0x9C リスト・map）が同一 fn にまとまっていた。"}
   - {target: 0x9C, status: hypothesis, text: "3. **既知残点の「構造名」（+0x9C list／map layout）を手元に持つと、未知 fn の body を読んだ瞬間に identity が当たる**（v405/v406 の資産活用）。"}
+値表: claims.tsv#28320-28338, targets.tsv
 
 # v418 — `0xB3CD7C` singleton の型（部分確定）と `FUN_0047C930`（NiAVObject bulk 通知）の同定（V-418-1／派生残点第10弾）
 

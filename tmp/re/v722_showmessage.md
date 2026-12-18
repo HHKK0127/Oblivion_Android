@@ -147,6 +147,7 @@ claims:
   - {target: 0x2c, status: hypothesis, text: "- **メッセージ本文 tile の XML 対応**: `[MessageMenu+0x2c]`=本文 / `[+0x34]`=ボタン1 と読めるが、`0x5BC5E0`（id→tile）を辿っていない。→ `[部分確定]`"}
   - {target: 0xA63ABC, status: hypothesis, text: "- 手順: ①文字列 `sNoNameCharacter` / `\"You must first enter a valid name.\"` を exe から検索（file offset 6696124 / 6696144）→ VA `0xA63ABC` / `0xA63AD0` → ②`objdump_text.txt` の即値 push から GMST 登録関数 `0x9F7B10` とスロット `0xB39438` → ③スロット xref（`0x5CCBBC`）→ ④呼び出し先 `0x579C10` → ⑤`grep -c \"call   0x579c10\"` = 90 → ⑥`grep -B16 -A3` の 1 回走査で 90 site を分割し、arg1 供給元で分類 → ⑦代表 site を `read` で逐語確認 → ⑧`0x579C10` / `0x5BC8B0` / `0x5BCC00` / `0x5CC200` の頭と尾の生バイトを exe から直接確認。"}
   - {target: 00579C10, status: hypothesis, text: "台帳追記用: `v722 | showMessage | FUN_00579C10（cdecl 可変長、text,cb,flag,btn1,...,NULL）→ 0x5BC8B0/0x5BCC00。call site 90（即値0/GMST66/可変20/間接3/戻値1）。非ブロッキング。chargen 名検証 = FUN_005CC200 id 0x5A → 0x5CCA77 → site 0x5CCBC8。XML: menus/message_menu.xml`"}
+値表: claims.tsv#39444-39582, targets.tsv
 
 # v722 — メッセージ表示経路（MessageBox → MessageMenu）（採番 v722）
 

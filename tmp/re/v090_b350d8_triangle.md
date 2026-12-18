@@ -129,6 +129,7 @@ claims:
   - {target: 00406950, status: hypothesis, text: "4. **renderer 再生成時の B43104 再 mirror 経路**: FUN_00406950 の呼出し元は WinMain 0x40EAAC の 1 件のみ。一方 B43104 は 0x7B8530（FUN_00497B50 → WinMain 0x40F5C8、および FUN_00497E70/FUN_004980D0 経由の shader リセット）で 0 化されうる。**再 mirror するコードが見当たらず**（B350D8/B42754 は再生成で上書きされるが B43104 は無視される？）、`FUN_007BA2F0` 経路が本当に初回以外で使われるのか、フラグ `0xB42F31` の遷移と合わせて要検証。"}
   - {target: 00405CE0, status: hypothesis, text: "5. **FUN_00405CE0 → FUN_00405090 の意味論**: 6 分岐が渡す float 定数（0xA2FE7C/0xA2FE78/0xA7DEB4 等）と内部の FUN_0043FD20 / FUN_004D1A90 / FUN_0043FC20(1) の役割（ウィンドウ寸法・アスペクト比の再適用？）未解釈。レンダラ生成はしない（0x498340 の呼出しは 0x40530E のみ）ことは確定。"}
   - {target: 0x40EB00, status: hypothesis, text: "7. **WinMain 後半（0x40EB00-0x40F3EA）の呼び出し内容**: FUN_0067FCF0 / FUN_00683030 / FUN_004431F0 / FUN_00447300 / FUN_004D5D70 / FUN_005E02E0 / FUN_00663070 / FUN_00442630 / FUN_004533F0 / FUN_0045A530 / FUN_00464440 系（レンダラ生成後〜RT 群生成後の後続初期化）は未解析。ここの解読で「RT 群生成以降の起動順序」が埋まる。"}
+値表: claims.tsv#4515-4635, targets.tsv
 
 # V90: 0xB350D8 ↔ 0xB43104 ↔ 0xB42754 の三角関係復元（Oblivion.exe v1.2.0416 Steam）
 

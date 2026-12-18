@@ -61,6 +61,7 @@ claims:
   - {target: 0x184, status: hypothesis, text: "threshold: cmp [player+0x184], 0xa  -> set +0x1DC=1"}
   - {target: 0050D020, status: hypothesis, text: "- 命令: `FUN_0050D020`（skill advance 系, 増分 `0x50D1BA`／しきい値 `0x50D201`／フラグ `0x50D2B1`）、`FUN_005c28f0`（chargen commit cb, リセット `0x5C29F1`/`0x5C2A01`）、`0x5E3320`（player→base）、`0x51C090`（TESClass::isClassSkill）、`0x6A2280`（camera reset）、`0x5222D0`（class 再適用）、`0x65FBB0`/`0x65D610`（カウンタ reset 系）。"}
   - {target: 005c28f0, status: hypothesis, text: "- chargen commit（`FUN_005c28f0`）は **`[player+0x184]=0` と `[player+0x1DC]=0` の両方をリセット**する（新規キャラで major/level-up 状態を初期化）。クラス再適用（`0x5222D0`）・カメラリセット（`0x6A2280`）と同じ塊。"}
+値表: claims.tsv#38982-39034, targets.tsv
 
 # v720 — `[player+0x184]` / `[player+0x1DC]`（採番 v720 / 効くチケット: #224・#211 / t#021）
 

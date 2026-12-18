@@ -36,6 +36,7 @@ claims:
   - {target: 0x5723E0, status: hypothesis, text: "| `0x5723E0` テーブルの最終flush | **[未確定]** | v306範囲では満杯時 `0x572624` 以外のflushなし |"}
   - {target: 0xA37B78, status: hypothesis, text: "| `0xA37B78`/`0xA52A98` 文言全文 | **[未確定]** | push siteは確認済みだが、該当文字列本体の取得証跡なし |"}
   - {target: 0x3C, status: hypothesis, text: "実行時slot名と `object+0x3C` の値を完全に確定するには、実`.ess`/セーブ実行時トレースまたは該当オブジェクトの動的メモリダンプが必要である。静的解析だけでこれ以上断定しない。"}
+値表: claims.tsv#21948-21975, targets.tsv
 
 # v308 — v306 Warnings 経路残点の裁定
 

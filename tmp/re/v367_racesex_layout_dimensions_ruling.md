@@ -16,6 +16,7 @@ claims:
   - {target: 0x8F4, status: hypothesis, text: "3. **`menu+0x8F4..0x92C` の16×'%s' スロットの用途**（16＝何の個数か）【低】"}
   - {target: 0x5C4630, status: hypothesis, text: "4. **`0x5C4630`/`0x5C4800` のテンプレ対応と引数意味**（toggle/text ラッパか）【低】"}
   - {target: 0x40C, status: hypothesis, text: "- 判定の揺れなし: ②③④は XML 単独で確定可能だった点、EXE 偵が必要だったのは「タブ生成の有無（否定側）」「寸法ハードコードの不在（否定側）」「0x40C 同定」の3点。"}
+値表: claims.tsv#26764-26771, targets.tsv
 
 # v367 — RaceSexMenu レイアウト寸法の裁定（#142）
 

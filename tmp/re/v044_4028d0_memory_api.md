@@ -7,6 +7,172 @@ targets: 0xffff, 0x4028B0, 0x9FBF20, 0xB02020, 0x400, 0x401F20, 0xA28000, 0xB020
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "変換式: `.text` VA = 0x400C00 + file_off（ImageBase=0x400000, .text Raw=0x400）、"}
+  - {target: -, status: hypothesis, text: "`.rdata` VA=0xA28000 Raw=0x627200、`.data` VA=0xB02000 Raw=0x700C00（PE を struct 自前解析）"}
+  - {target: -, status: hypothesis, text: "| 1 | bytes@0x504050 | `518b4c24188b5424` | `518b4c24188b5424` | PASS |"}
+  - {target: -, status: hypothesis, text: "| 2 | bytes@0x4FB580 | `578b7908` | `578b7908` | PASS |"}
+  - {target: -, status: hypothesis, text: "| 3 | string@0xA7035C | `.\\AI\\CombatController.cpp` | `.\\AI\\CombatController.cpp` | PASS |"}
+  - {target: -, status: hypothesis, text: "| 4 | opid 0x0015 impl（table base 0xB0AF48, stride 0x28, 532件） | `0x504560` | entry[21] impl=`0x00504560` flags=`0x00000001` | PASS |"}
+  - {target: -, status: hypothesis, text: "セクション実測: .text VA=0x401000 vsize=0x626C39 raw=0x400 / .rdata VA=0xA28000 raw=0x627200 / .data VA=0xB02000 raw=0x700C00。"}
+  - {target: -, status: hypothesis, text: "L1974 が次の関数マーカ `// FUN_004029d0 @ 0x4029d0`（本文は L1908〜L1970 の 63 行）。"}
+  - {target: -, status: hypothesis, text: "1918: if (param_2 != (char *)0x0) {"}
+  - {target: -, status: hypothesis, text: "1933: if (puVar5 == (undefined1 *)0x0) {"}
+  - {target: -, status: hypothesis, text: "1936: else if (param_2 == (char *)0x0) {"}
+  - {target: -, status: hypothesis, text: "1944: if (0xffff < uVar6) {"}
+  - {target: -, status: hypothesis, text: "1945: uVar3 = 0xffff;"}
+  - {target: -, status: hypothesis, text: "1957: if (param_2 == (char *)0x0) {"}
+  - {target: -, status: hypothesis, text: "1964: if (uVar6 < 0x10000) {"}
+  - {target: -, status: hypothesis, text: "1968: *(undefined2 *)(param_1 + 1) = 0xffff;"}
+  - {target: -, status: hypothesis, text: "`this`(param_1) は 8 バイトの動的文字列オブジェクト `{ char* buf@+0x00; u16 len@+0x04; u16 capacity@+0x06 }`。"}
+  - {target: -, status: hypothesis, text: "（param_2==NULL なら空文字）→ **旧 buf を free** → capacity = min(uVar6, 0xFFFF)"}
+  - {target: -, status: hypothesis, text: "4. len(+0x04) = min(uVar6, 0xFFFF)、戻り値 = `uVar6 != 0`（空文字設定なら false）"}
+  - {target: -, status: hypothesis, text: "| `FUN_00401f00` (0x401F00) | L1931 | malloc 系（GT 済） |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00401f20` (0x401F20) | L1942, L1951 | free 系（GT 済） |"}
+  - {target: -, status: hypothesis, text: "| `FUN_004028b0` (0x4028B0) | L1940, L1961 | strcpy 系（下記 §6） |"}
+  - {target: -, status: hypothesis, text: "- 構造体メンバアクセス: `param_1[0]`(+0x00 buf), `param_1+1` の u16(+0x04 len), `param_1+6` の u16(+0x06 capacity) のみ"}
+  - {target: -, status: hypothesis, text: "| 1 | FUN_005c7ba0 (0x5C7BA0) | 75 |"}
+  - {target: -, status: hypothesis, text: "| 2 | FUN_005c34d0 (0x5C34D0) | 31 |"}
+  - {target: -, status: hypothesis, text: "| 3 | FUN_005cdef0 (0x5CDEF0) | 24 |"}
+  - {target: -, status: hypothesis, text: "| 4 | FUN_005c5f00 (0x5C5F00) | 13 |"}
+  - {target: -, status: hypothesis, text: "| 5 | FUN_005cda30 (0x5CDA30) | 13 |"}
+  - {target: -, status: hypothesis, text: "| 6 | FUN_009fbf20 (0x9FBF20) | 12 |"}
+  - {target: -, status: hypothesis, text: "| 7 | FUN_00577c10 (0x577C10) | 10 |"}
+  - {target: -, status: hypothesis, text: "| 8 | FUN_005c5c30 (0x5C5C30) | 9 |"}
+  - {target: -, status: hypothesis, text: "| 9 | FUN_005cc200 (0x5CC200) | 9 |"}
+  - {target: -, status: hypothesis, text: "| 10 | FUN_005c4920 (0x5C4920) | 8 |"}
+  - {target: -, status: hypothesis, text: "（0x5C 系は UI/メニュー群。FUN_005c7ba0 内に `__stricmp(_Str1,\"Characters\\\\Eyes\\\\EyeDefault.dds\")` あり = メニューのパス比較処理）"}
+  - {target: -, status: hypothesis, text: "## 4. capstone 逆アセンブル（0x4028D0〜、int3 / ret+0xCC 終端、101 命令、上限0x400内）"}
+  - {target: -, status: hypothesis, text: "004028D0 53 push ebx"}
+  - {target: -, status: hypothesis, text: "004028D1 8b5c240c mov ebx, dword ptr [esp + 0xc] ; ebx = size (param_3)"}
+  - {target: -, status: hypothesis, text: "004028D5 55 push ebp"}
+  - {target: -, status: hypothesis, text: "004028D6 8b6c240c mov ebp, dword ptr [esp + 0xc] ; ebp = str (param_2)"}
+  - {target: -, status: hypothesis, text: "004028DA 85ed test ebp, ebp"}
+  - {target: -, status: hypothesis, text: "004028DC 56 push esi"}
+  - {target: -, status: hypothesis, text: "004028DD 57 push edi"}
+  - {target: -, status: hypothesis, text: "004028DE 8bf9 mov edi, ecx ; edi = this"}
+  - {target: -, status: hypothesis, text: "004028E0 7416 je 0x4028f8"}
+  - {target: -, status: hypothesis, text: "004028E2 8bc5 mov eax, ebp ; strlen ループ"}
+  - {target: -, status: hypothesis, text: "004028E4 8d5001 lea edx, [eax + 1]"}
+  - {target: -, status: hypothesis, text: "004028E7 8a08 mov cl, byte ptr [eax]"}
+  - {target: -, status: hypothesis, text: "004028E9 83c001 add eax, 1"}
+  - {target: -, status: hypothesis, text: "004028EC 84c9 test cl, cl"}
+  - {target: -, status: hypothesis, text: "004028EE 75f7 jne 0x4028e7"}
+  - {target: -, status: hypothesis, text: "004028F0 2bc2 sub eax, edx"}
+  - {target: -, status: hypothesis, text: "004028F2 8bf0 mov esi, eax ; esi = strlen"}
+  - {target: -, status: hypothesis, text: "004028F4 3bf3 cmp esi, ebx"}
+  - {target: -, status: hypothesis, text: "004028F6 7702 ja 0x4028fa ; strlen > size なら strlen 採用"}
+  - {target: -, status: hypothesis, text: "004028F8 8bf3 mov esi, ebx ; そうでなければ size 採用"}
+  - {target: -, status: hypothesis, text: "004028FA 0fb74706 movzx eax, word ptr [edi + 6] ; capacity"}
+  - {target: -, status: hypothesis, text: "004028FE 3bf0 cmp esi, eax"}
+  - {target: -, status: hypothesis, text: "00402900 7745 ja 0x402947 ; capacity < need → realloc"}
+  - {target: -, status: hypothesis, text: "00402902 85f6 test esi, esi ; --- capacity 十分パス ---"}
+  - {target: -, status: hypothesis, text: "00402904 7419 je 0x40291f ; need==0 → free して全消去"}
+  - {target: -, status: hypothesis, text: "00402906 85ed test ebp, ebp"}
+  - {target: -, status: hypothesis, text: "00402908 740e je 0x402918"}
+  - {target: -, status: hypothesis, text: "0040290A 8b0f mov ecx, dword ptr [edi]"}
+  - {target: -, status: hypothesis, text: "0040290C 55 push ebp"}
+  - {target: -, status: hypothesis, text: "0040290D 51 push ecx"}
+  - {target: -, status: hypothesis, text: "0040290E e89dffffff call 0x4028b0 ; strcpy(buf, str)"}
+  - {target: -, status: hypothesis, text: "00402913 83c408 add esp, 8"}
+  - {target: -, status: hypothesis, text: "00402916 eb77 jmp 0x40298f"}
+  - {target: -, status: hypothesis, text: "00402918 8b17 mov edx, dword ptr [edi]"}
+  - {target: -, status: hypothesis, text: "0040291A c60200 mov byte ptr [edx], 0 ; str==NULL → 空文字"}
+  - {target: -, status: hypothesis, text: "0040291D eb70 jmp 0x40298f"}
+  - {target: -, status: hypothesis, text: "0040291F 8b07 mov eax, dword ptr [edi]"}
+  - {target: -, status: hypothesis, text: "00402921 50 push eax"}
+  - {target: -, status: hypothesis, text: "00402922 e8f9f5ffff call 0x401f20 ; free(buf)"}
+  - {target: -, status: hypothesis, text: "00402927 33f6 xor esi, esi"}
+  - {target: -, status: hypothesis, text: "00402929 0fb7c6 movzx eax, si"}
+  - {target: -, status: hypothesis, text: "0040292C 83c404 add esp, 4"}
+  - {target: -, status: hypothesis, text: "0040292F 66894704 mov word ptr [edi + 4], ax ; len = 0"}
+  - {target: -, status: hypothesis, text: "00402933 8937 mov dword ptr [edi], esi ; buf = NULL"}
+  - {target: -, status: hypothesis, text: "00402935 66897706 mov word ptr [edi + 6], si ; capacity = 0"}
+  - {target: -, status: hypothesis, text: "00402939 5f pop edi"}
+  - {target: -, status: hypothesis, text: "0040293A 33c0 xor eax, eax"}
+  - {target: -, status: hypothesis, text: "0040293C 85f6 test esi, esi"}
+  - {target: -, status: hypothesis, text: "0040293E 5e pop esi"}
+  - {target: -, status: hypothesis, text: "0040293F 5d pop ebp"}
+  - {target: -, status: hypothesis, text: "00402940 0f95c0 setne al ; return false"}
+  - {target: -, status: hypothesis, text: "00402943 5b pop ebx"}
+  - {target: -, status: hypothesis, text: "00402944 c20800 ret 8 ; thiscall, 引数2個自前 pop"}
+  - {target: -, status: hypothesis, text: "00402947 8b1f mov ebx, dword ptr [edi] ; --- realloc パス ---"}
+  - {target: -, status: hypothesis, text: "00402949 8d4e01 lea ecx, [esi + 1]"}
+  - {target: -, status: hypothesis, text: "0040294C 51 push ecx"}
+  - {target: -, status: hypothesis, text: "0040294D e8aef5ffff call 0x401f00 ; malloc(need+1)"}
+  - {target: -, status: hypothesis, text: "00402952 83c404 add esp, 4"}
+  - {target: -, status: hypothesis, text: "00402955 85c0 test eax, eax"}
+  - {target: -, status: hypothesis, text: "00402957 8907 mov dword ptr [edi], eax ; this->buf = new"}
+  - {target: -, status: hypothesis, text: "00402959 7415 je 0x402970 ; malloc 失敗 → len=0"}
+  - {target: -, status: hypothesis, text: "0040295B 85ed test ebp, ebp"}
+  - {target: -, status: hypothesis, text: "0040295D 740c je 0x40296b"}
+  - {target: -, status: hypothesis, text: "0040295F 55 push ebp"}
+  - {target: -, status: hypothesis, text: "00402960 50 push eax"}
+  - {target: -, status: hypothesis, text: "00402961 e84affffff call 0x4028b0 ; strcpy(new, str)"}
+  - {target: -, status: hypothesis, text: "00402966 83c408 add esp, 8"}
+  - {target: -, status: hypothesis, text: "00402969 eb07 jmp 0x402972"}
+  - {target: -, status: hypothesis, text: "0040296B c60000 mov byte ptr [eax], 0"}
+  - {target: -, status: hypothesis, text: "0040296E eb02 jmp 0x402972"}
+  - {target: -, status: hypothesis, text: "00402970 33f6 xor esi, esi ; need=0 扱い"}
+  - {target: -, status: hypothesis, text: "00402972 53 push ebx"}
+  - {target: -, status: hypothesis, text: "00402973 e8a8f5ffff call 0x401f20 ; free(旧 buf)"}
+  - {target: -, status: hypothesis, text: "00402978 83c404 add esp, 4"}
+  - {target: -, status: hypothesis, text: "0040297B 81feffff0000 cmp esi, 0xffff"}
+  - {target: -, status: hypothesis, text: "00402981 0fb7c6 movzx eax, si"}
+  - {target: -, status: hypothesis, text: "00402984 7605 jbe 0x40298b"}
+  - {target: -, status: hypothesis, text: "00402986 b8ffff0000 mov eax, 0xffff ; capacity クランプ"}
+  - {target: -, status: hypothesis, text: "0040298B 66894706 mov word ptr [edi + 6], ax ; capacity 記録"}
+  - {target: -, status: hypothesis, text: "0040298F 81feffff0000 cmp esi, 0xffff"}
+  - {target: -, status: hypothesis, text: "00402995 7715 ja 0x4029ac"}
+  - {target: -, status: hypothesis, text: "00402997 0fb7c6 movzx eax, si"}
+  - {target: -, status: hypothesis, text: "0040299A 66894704 mov word ptr [edi + 4], ax ; len 記録"}
+  - {target: -, status: hypothesis, text: "0040299E 5f pop edi"}
+  - {target: -, status: hypothesis, text: "0040299F 33c0 xor eax, eax"}
+  - {target: -, status: hypothesis, text: "004029A1 85f6 test esi, esi"}
+  - {target: -, status: hypothesis, text: "004029A3 5e pop esi"}
+  - {target: -, status: hypothesis, text: "004029A4 5d pop ebp"}
+  - {target: -, status: hypothesis, text: "004029A5 0f95c0 setne al ; return (need != 0)"}
+  - {target: -, status: hypothesis, text: "004029A8 5b pop ebx"}
+  - {target: -, status: hypothesis, text: "004029A9 c20800 ret 8"}
+  - {target: -, status: hypothesis, text: "004029AC b8ffff0000 mov eax, 0xffff"}
+  - {target: -, status: hypothesis, text: "004029B1 66894704 mov word ptr [edi + 4], ax ; len = 0xFFFF クランプ"}
+  - {target: -, status: hypothesis, text: "004029B5 5f pop edi"}
+  - {target: -, status: hypothesis, text: "004029B6 33c0 xor eax, eax"}
+  - {target: -, status: hypothesis, text: "004029B8 85f6 test esi, esi"}
+  - {target: -, status: hypothesis, text: "004029BA 5e pop esi"}
+  - {target: -, status: hypothesis, text: "004029BB 5d pop ebp"}
+  - {target: -, status: hypothesis, text: "004029BC 0f95c0 setne al"}
+  - {target: -, status: hypothesis, text: "004029BF 5b pop ebx"}
+  - {target: -, status: hypothesis, text: "004029C0 c20800 ret 8 ; 終端（次 byte 0xCC）"}
+  - {target: -, status: hypothesis, text: "**0 件**。imm オペランドを全走査したが 0xA28000〜0xB01FFF / 0xB02000〜の参照は皆無。"}
+  - {target: -, status: hypothesis, text: "| 0xA2F7EC | `\"\"`（空文字、raw `00 00 00 00`） | 空文字定数。直後から `\"MemoryHeap::\"` が続く .rdata ブロックの先頭パディング |"}
+  - {target: -, status: hypothesis, text: "| 0xA6C0C8 | `item_pickup` | UI アクション文字列 |"}
+  - {target: -, status: hypothesis, text: "| 0xA6C0B8 | `open_container` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0xA6C0AC | `chair_sit` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0xA6C098 | `activate_pull_push` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0xA6C08C | `bed_sleep` | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0xA6C078 | `book_scroll_read` | 同上 |"}
+  - {target: -, status: hypothesis, text: "FUN_009FBF20 は 0xB3B370 から 8 バイト stride のグローバル文字列オブジェクト列（0xB3B370/78/80/88/90/98/A0…、"}
+  - {target: -, status: hypothesis, text: "## 5. 0xB02020（heap manager）との関係・this 構造体メンバオフセット"}
+  - {target: -, status: hypothesis, text: "### 0xB02020"}
+  - {target: -, status: hypothesis, text: "- **FUN_004028D0 の本体（デコンパイル・逆アセンブル双方）: 0xB02020 への直接参照なし**"}
+  - {target: -, status: hypothesis, text: "- **間接関係あり**: 呼び出し先 `FUN_00401F00`(malloc) @0x401F07 と `FUN_00401F20`(free) @0x401F29 が"}
+  - {target: -, status: hypothesis, text: "それぞれ `mov ecx, 0xb02020` を実行（heap manager オブジェクトを thiscall で呼ぶ）。"}
+  - {target: -, status: hypothesis, text: "| +0x00 | `char*` buf | ヒープ文字列バッファ。malloc 代入(L1932/0x402957)、free(L1951/0x402922)、NULL 化(L1953/0x402933) |"}
+  - {target: -, status: hypothesis, text: "| +0x04 | `u16` len | 現在の文字列長。min(need, 0xFFFF) 書き込み(L1965–1968/0x40299A, 0x4029B1)、0 初期化(L1952/0x40292F) |"}
+  - {target: -, status: hypothesis, text: "| +0x06 | `u16` capacity | 確保済みバッファ容量。min(need, 0xFFFF) 書き込み(L1947/0x40298B)、0 初期化(L1954/0x402935) |"}
+  - {target: -, status: hypothesis, text: "+0x08 以降へのアクセスは**この関数には存在しない**（呼び出し元はオブジェクト先頭8バイトのみ操作。"}
+  - {target: -, status: hypothesis, text: "0x9FBF20 でも `mov [0xb3b378],esi / mov word [0xb3b37c],si / mov word [0xb3b37e],si` の3書き込みで +0/+4/+6 を初期化）。"}
+  - {target: -, status: hypothesis, text: "| `FUN_004028B0` @0x4028B0 | `void FUN_004028b0(int dst, char* src)`（cdecl、ret 無 imm・呼出側 `add esp,8`） | strcpy 系。`src-dst` オフセット差分によるインクリメントコピーで NUL 含め複写（4028D0 の L1940/L1961 が呼ぶ）。 |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00402D00` @0x402D00 | `void __thiscall FUN_00402d00(char* fmt, va_list ap)`（ret 8、this=文字列オブジェクト） | 書式付きセット関数。1KB スタックバッファへ `_vsprintf`(0x982820) して `this->FUN_004028d0(buf, 0)`（0x402D40）。GS cookie 保護。= String::Format 相当。 |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00407AE0` @0x407AE0 | `void __fastcall FUN_00407ae0(int param_1)`（巨大関数・ローカル多数） | 4028D0 を1箇所（decompile L5989）呼ぶ: `piVar11[7]`（name ポインタ、NULL なら空文字定数 0xA2F7EC）を文字列へ代入。周辺に vtable+0xDC 呼出と `\"UNKNOWN\"` フォールバックがあり、フォーム/エントリの名称取得系処理の一部。 |"}
+  - {target: -, status: hypothesis, text: "4. **呼び出し元が全バイナリに分散**（UI 0x5C 系 75+31+24…件、定数テーブル初期化 0x9FBF20、"}
+  - {target: -, status: hypothesis, text: "vsprintf ラップ 0x402D00、名称取得 0x407AE0）: 特定サブシステム専用ではなくエンジン共通の文字列型。"}
+  - {target: -, status: hypothesis, text: "5. **0x9FBF20 の実読リテラル**（§4）: `item_pickup` / `open_container` / `chair_sit` 等を"}
+  - {target: -, status: hypothesis, text: "- 上位10 呼び出し元（0x5C 系 UI メニュー群）の各関数の詳細役割は本タスクの範囲外（未解析）。"}
+  - {target: -, status: hypothesis, text: "- decompile 本文窓: L1908（定義）〜L1970（`}`）、次関数マーカ L1974 `// FUN_004029d0 @ 0x4029d0`"}
+  - {target: -, status: hypothesis, text: "- 逆アセンブル終端: `ret 8` @0x4029C0（次 byte 0xCC = int3 境界）、命令数101"}
+値表: claims.tsv#1855-2018, targets.tsv
 
 # v044: FUN_004028D0 の意味確定（Oblivion.exe Steam v1.2.0416）
 

@@ -244,6 +244,7 @@ claims:
   - {target: FC32EFAE, status: hypothesis, text: "`v320_ess_dynamic_phaseA.md`（34,178B/293行・probe 12 本・検体 MD5 FC32EFAE…）による本 artifact 該当項目の**動的確定**:"}
   - {target: 0x7D, status: hypothesis, text: "3. **項目9 関連の E2 解消**: 保存レコード `+9` byte ＝ **`0x7D` が 5,527/5,527 全件一致 [確定]**（version byte 説を動的追認・v319 の [推定] を裏付け）。`bit31` 立ち 0 件 → **Δ=0x2C 実 entry 該当なし [確定負]**、Δ0x1C の中身は観測不能 [未確定]。"}
   - {target: 0xD000, status: hypothesis, text: "4. **項目11 seek の実レイアウト面**: `0xD000/0x4000/0x2000（+0x11000/0x13000）はすべて thumb pixels 内で構造切替なし [確定(本サンプル)]**（PC .ess は CON seek 帯非該当＝'CON ' 分岐とは無関係を実測補強）。"}
+値表: claims.tsv#22612-22847, targets.tsv
 
 # v313 — Save/Load RE Follow-up（実 .ess 境界・残点9件の静的解析）/ ai-todo #76
 

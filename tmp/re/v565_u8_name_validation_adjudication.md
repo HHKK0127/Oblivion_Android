@@ -56,6 +56,7 @@ claims:
   - {target: 0x579C10, status: hypothesis, text: "| V-565-1 | `0x579C10` の modality（成功側が Yes/No 待ちか即時か）＝v370 V-370-1 継続 | 中 |"}
   - {target: 0xB38660, status: hypothesis, text: "| V-565-2 | `[0xB38660]`/`[0xB38668]` の実文字列（母音別テンプレート）と `[0xB38CF0]`/`[0xB38CF8]`/`[0xB38D00]` の正体 | 低 |"}
   - {target: 0x5C2BA0, status: hypothesis, text: "| V-565-3 | コールバック `0x5C2BA0` の中身（成功時の遷移先） | 中 |"}
+値表: claims.tsv#32622-32669, targets.tsv
 
 # v565 — U8 裁定書: v370 と v561 の矛盾解消（`race_button_done`(id=90) の空名時挙動）（ai-todo #161）
 

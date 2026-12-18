@@ -86,6 +86,7 @@ claims:
   - {target: 0x88, status: hypothesis, text: "- `[esi+0x88]`（現在ホバー中タイル）・`[esi+0x8c]`（カウンタ）を保持する `this`（`0x57F9F0` の ecx）のクラス名・役割。"}
   - {target: 0x57d300, status: hypothesis, text: "- `0x57d300` が書き戻す「カウンタ」の使われ先（読み出し側）。"}
   - {target: 0xA6, status: hypothesis, text: "- ユーザー指示 2026-12-09（v792 続き, タスク v798）。objdump `/tmp/opencode/objdump_text.txt` ＋ exe 直読（vtable `0xA6xxxx` / trait・定数名表 `0x58A0A0` / 定数 `0xA2FAA8`）。XML = `tools/BSAFileExtractor/extracted/menus/` 実測。`app/` `rust/` `tools/` 非接触・読み取り専用・git commit なし。"}
+値表: claims.tsv#43902-43979, targets.tsv
 
 # v798 — `xdefault`(0xFF0) の全 XML site・`0x57FB8C` 帯の分岐・slot4 の意味
 

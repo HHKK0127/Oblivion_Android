@@ -28,6 +28,7 @@ claims:
   - {target: 0x20, status: hypothesis, text: "2. **同一 `param_1[2]` でも band で type 依存（u32 vs ptr）** — **mask bit（`0x20` vs `0x200000`）と offset（`+0x20`）を混同しない区別を明記**（grep hit 0 は否定側として有効）。"}
   - {target: 0x40, status: hypothesis, text: "3. **vtable slot 実読（`[vt+0x40]`）が notify 先を即特定**（slot 実読連鎖の総仕上げ）。"}
   - {target: 0x4E20, status: hypothesis, text: "4. **value 初期値（`push imm`）は key と同時取得可能**（`iMapMarkerVisibleDistance=0x4E20`）→ 台帳化時に value も拾う。"}
+値表: claims.tsv#30335-30354, targets.tsv
 
 # v490 — key 台帳 122/122 完成（v489 訂正）・notify 先 `FUN_0046ABF0`・bit5 grep 部分の裁定（V-490-1..3 完遂・旧残点 V-406-3 継続第20弾）
 

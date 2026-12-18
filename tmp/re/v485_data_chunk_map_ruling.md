@@ -26,6 +26,7 @@ claims:
   - {target: 0x18, status: hypothesis, text: "1. **size 引数（`0x18`）が「要素数×要素幅」を語る** — block read の size 24B⇔6 float と即決（**block read の size はデータ構造の型情報**）。"}
   - {target: 0x41544144, status: hypothesis, text: "2. **FourCC は LE 逆バイト（dword⇒メモリ文字列）で読む**（`0x41544144`⇒`\"DATA\"`・`0x454d414e`⇒`\"NAME\"`）— **v484 の解釈方式を反復**。"}
   - {target: 0x8C, status: hypothesis, text: "3. **`case` 冒頭の `local_9` flag／`virtual+0x8C(0)` 呼び出しが「読む前の状態遷移」** — flag 付き case design（`local_9`＝error flag）を拾う。"}
+値表: claims.tsv#30220-30237, targets.tsv
 
 # v485 — `DATA` チャンク6 float 確定・setting map＝bucket hash map・chunk reader の裁定（V-485-1..3 完遂・旧残点 V-406-3/V-406-4 継続第15弾）
 

@@ -42,6 +42,7 @@ claims:
   - {target: 0x800, status: hypothesis, text: "- **移植側 TESForm ctor 必携の 3 仕事**: ①vtable ストア ②flags=8 初期化 ③formID 採番（`448D40` 相当）＋グローバル map 登録（`452570` 相当）＋**出自 TESFile チェーンへ自分自身のファイル push**。0x800 未満の formID は「未配置」プレースホルダ。"}
   - {target: 0x244, status: hypothesis, text: "- **`+0x244` bit12（0x1000）＝ロードスキップマーカー**、`FUN_004518B0` は「解凍バッファを捨てて次の非スキップレコードへ」。`FUN_00451920` が「(型,formID) まで GROUP を開いたり閉じたりしながら歩く」唯一の経路で、`+0xBC` predicate の第2引数に **1** を渡す点（保存側 `FUN_004502C0` の `(node,0,1)` とは組み合わせが違う）に注意。"}
   - {target: 0x28, status: hypothesis, text: "- **topic（TESTopic）は `+0x28` に INFO の {arr,count} 配列を持つ**（連結リストではない）。`DAT_00b36510` は会話候補の一時的な連結リスト（8B ノード）で、毎回の生成で使い回される。"}
+値表: claims.tsv#31669-31702, targets.tsv
 
 # v535 — `FUN_0046C460`＝**`TESForm` ctor（vtable 0xA3BE3C ストア＋`0xB05E04` 表 f1 packed 4CC の実行時充填場所＋"TESForm.cpp" 自己申告文字列）**・form `+0x10` リスト＝**TESFile（出自プラグインファイル）チェーンと確定**（`FUN_0046B6C0` の 2 call site で arg=ファイルオブジェクト）・`FUN_004518B0`/`FUN_00451920`（bit12 スキップ／type+formID による form 探索ウォーカ）確定・`FUN_0052F010`＝会話候補生成（push 先は `DAT_00b36510` で topic リストではないと判明）（V-535-1..3 完遂・旧残点 V-406-3 継続第65弾）
 

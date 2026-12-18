@@ -77,6 +77,7 @@ claims:
   - {target: 0x576670, status: hypothesis, text: "- v735: `0x576670` = layout、`+0x54/58/5c` = NiTransform translate。"}
   - {target: 0x17, status: hypothesis, text: "- **本便: `592755` は条件分岐（`[esp+0x17]==0 && [[0x576a30()]+0x14]==0`）の下、Path A 内部は直線。parallax の対象は render の `[tile+0x24]`（NiNode C）の `+0x54`、render の書込み先は layout 子 `edi`（`0x576670` 戻り = `0x574200`→`0x4a1780`、vtable `0xa3fc04`）の `+0x54` で、両者は別オブジェクト（C の子が `edi`）。→ D6 は `parallax_x_` を残す。v763 の「同一欄・layout 勝ち」を否定。**"}
   - {target: 0x592390, status: hypothesis, text: "- 再生成: `/mnt/d/re/objdump_text.txt`、索引 `/mnt/d/re/addr_index.tsv`（`0x592390`→583016 / `0x592755`→583310 / `0x57e7c0`→555978 / `0x58e870`→577926 / `0x576670`→544309 / `0x574200`→541222 / `0x4a1780`→234173 / `0x5821f0`→560895）。"}
+値表: claims.tsv#42344-42412, targets.tsv
 
 # v768 — `592755`（`+0x54` 書込み）の条件性 と base 同一性（parallax x vs layout x）
 

@@ -24,6 +24,7 @@ claims:
   - {target: 106dd9a5, status: hypothesis, text: "- しかし実ピクセルは name/description = **(255,255,255)**、行ラベル = **(184,163,125)**（`kLabelColor`、`race_sex_panel_instantiator.cpp:28`）で、**(117,59,33) はどこにも無い**。`MenuTextComponent` の既定色は白（`menu_text_component.h:45 color_ = glm::vec4(1.0f)`）、行ラベルのみ `kLabelColor`（#217 A / `106dd9a5` 以降ずっと羊皮紙色）。"}
   - {target: 00588bd0, status: hypothesis, text: "- EXE: `docs/Oblivion_decompiled.c` `FUN_00588bd0`（trait getter, :293746、未宣言→0）, `FUN_0058b2f0`（0xfa4 処理, :295769）, `FUN_00588d90`（depth 累積, :293908）, `FUN_0058a0a0(\"clipwindow\",0xfa4)`（:295510）。Ghidra 稼働インスタンス無し（`list_instances` 空）のため capstone/既存デコンパイルで代替。"}
   - {target: 0x1200, status: hypothesis, text: "- 実機証拠: `docs/evidence/229/after_race.png`, `after_main.png`, `negative_race_solid.png`（1920x1200、s=1.25）。ピクセルは自作 PNG デコーダ（`zlib`＋unfilter）で採取。コミット `966f4146`(#229) / `106dd9a5`(#217 A) 本文は `git show` で確認。"}
+値表: claims.tsv#37344-37359, targets.tsv
 
 # v674: race_background の上に不透明塗りが載るか — Z 順と塗りの有無
 

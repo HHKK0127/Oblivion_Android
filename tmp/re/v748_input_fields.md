@@ -58,6 +58,7 @@ claims:
   - {target: 0x57E7C0, status: hypothesis, text: "- `0x57E7C0` の最上位フレームループ。"}
   - {target: 0x14, status: hypothesis, text: "- v747: `[esp+0x14]`=`0x403190(2)`=`[+0x1b24]`。"}
   - {target: 0x1b24, status: hypothesis, text: "- **結論: 成分のずれなし。`z_new = clamp(z_old − (aspect2/H)·[+0x1b24])`。上下限は動的。入力は current 5 成分のうち軸 0/1 を clamp と Δz に使う。**"}
+値表: claims.tsv#41361-41410, targets.tsv
 
 # v748 — `0x403190` の索引・入力フィールドの書き手・クランプ由来・z 式
 

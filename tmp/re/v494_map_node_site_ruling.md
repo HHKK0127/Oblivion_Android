@@ -32,6 +32,7 @@ claims:
   - {target: 00452570, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00452570`⇔`FUN_00412D30`（同型 hash insert・bucket `param_1[2]`・count `param_1[3]`）— ②`push 1; push eax(0xb35eb8); mov ecx,ebx`⇔3引数 thiscall（v492 docs 表示と整合）— ③`fld [eax+0x28]`⇔戻り `int*` の float（offset 0x28＝v482/485 と一致）— ④own band usage 0⇔v493 body のみ — ⑤`virtual+0x84` call が site 直前にある＝別の slot（混同しない区別）— **五方向矛盾なし**。"}
   - {target: 0x28, status: hypothesis, text: "2. **site 検証は「int3 前の boundary から decode」**（v474 同様）→ **直後の命令（`fld [eax+0x28]`）まで拾うと「戻り値の用途」も同時に確定**。"}
   - {target: 0x84, status: hypothesis, text: "5. **virtual slot（`+0x84`）が同 window に混在**しても「呼んでいる slot を個別に特定」すれば混同しない。"}
+値表: claims.tsv#30520-30543, targets.tsv
 
 # v494 — lazy node 登録先＝hash map・4push site 完遂・`+0x18` usage 否定側の裁定（V-494-1..3 完遂・旧残点 V-406-3/V-406-4 継続第24弾）
 

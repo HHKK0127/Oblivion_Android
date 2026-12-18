@@ -73,6 +73,7 @@ claims:
   - {target: 0x8E0, status: hypothesis, text: "- probe **u79_1**（builder の `0x8E0..0x950` 参照＝store 15＋`0x930` 配列、`cmp eax,0x10`、`0xFA5/0xFAB`、`0x5C4340` 本体）。"}
   - {target: 0x8F0, status: hypothesis, text: "- probe **u80_1**（`+0x8F0` 配列の展開ループ本体＝`iHairColor`/`sHairColor`＋`\"%s\"`、`0x5CBD16` の user6 書き、`+0x94` 表の全参照、`callers_of(0x5C4340)=21`）。"}
   - {target: 0x28, status: hypothesis, text: "- probe **u81_1**（21 呼出の引数＝親 `[esi+0x28]`、`0x585410`＝`__stricmp` 表引き、`0x9828C0`＝`cvttsd2si`）。"}
+値表: claims.tsv#34690-34754, targets.tsv
 
 # v624 — trait ID 同定（`0xFA5`=stackingtype / `0xFAB`=depth）・`+0x8F0` hair color 配列・`0x5C4340` = pane 生成器
 

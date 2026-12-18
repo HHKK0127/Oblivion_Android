@@ -29,6 +29,7 @@ claims:
   - {target: 0xE, status: hypothesis, text: "- **決定打の作り**: (i) setter の **E8 caller 完全一致ペア**（4+4同）で SET 元を一撃特定 → (ii) dispatcher の decompiled switch 実読で index→setter 対応を確定 → (iii) `[+0xE]` 書手 census（kind 分け＋context decode）で setter 同族を隔離 → (iv) ctor の vptr store 否定で V-412-3 の残置確認。"}
   - {target: 00467290, status: hypothesis, text: "- 妥当性チェック: ①dispatcher case9/10 ⇔ `FUN_00467290/004672B0` ⇔ SET 元4fn — ②`FUN_005222D0` の2 setter call ⇔ dispatcher — ③`[+0xE]` 書手が0x4672xx 同族 ⇔ setter ファミリ構造 — **三方向矛盾なし**。"}
   - {target: 0xc, status: hypothesis, text: "3. **未注記 fn（Ghidra decompiled 未収録）は machine の cmp ゲート（`cmp [esi+0xc],7`）まで含めて既知 pattern（v411 bVar18）と突合**して役割を補完。"}
+値表: claims.tsv#28226-28246, targets.tsv
 
 # v413 — `FUN_00519F50` dispatcher の確定と V-412-1/3 追跡（派生残点第5弾・中間裁定）
 

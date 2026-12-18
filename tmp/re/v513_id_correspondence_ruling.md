@@ -31,6 +31,7 @@ claims:
   - {target: 0046C300, status: hypothesis, text: "- 妥当性チェック: ①`FUN_0046C300`⇔`FUN_00446B40`（set/replace 内の old free 候補（v511）が FF id set（v512）と一致）— ②`FUN_0046B2C0`⇔v512 bit14 family（`FUN_0046B2C0` は family 12fn の1つ）— ③`FUN_0046B250`⇔v501/v502 RTDynamicCast wrapper（同 fn）— ④`virtual+0xD4`⇔v474/v478 `+0xD8` SetName の隣接 slot（`+0xD4`＝name/version getter [推定]）— ⑤`param_1[3]`（`uint*`）⇔`*(param_1+0xc)`（`int`）＝type で切り分け — **五方向矛盾なし**。"}
   - {target: 0x80, status: hypothesis, text: "2. **`Player+0x80` の中身は「LoadGame band の使用 context」で決まる**（**`+5`＝form id・`+9`＝version の offset が log 引数で判明**＝**ptr の中身は log context 法**）。"}
   - {target: 0xD4, status: hypothesis, text: "5. **`virtual+0xD4`（name/version getter 候補）が v474/v478 `+0xD8`（SetName）の隣接 slot**（**slot family の `+0xD4`/`+0xD8` が form の name/version 系 [推定]**）。"}
+値表: claims.tsv#30975-30997, targets.tsv
 
 # v513 — `+0x8C0` 対応確定・Player `+0x80`＝LoadGame form ptr・`+0xC` 異物切り分けの裁定（V-513-1..3 完遂・旧残点 V-406-3 継続第43弾）
 

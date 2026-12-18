@@ -73,6 +73,7 @@ claims:
   - {target: 0xA2FC70, status: hypothesis, text: "- 定数実測: `0xA2FC70`=1000.0(f64)／`0xA2FC78`=4294967296.0(f32)／`0xA6C4C8`=99.9999008178711(f64)／`0xB14158`=15.0／`0xB14160`=2500／`0xB14168`=100／`0xB14170`=10／`fPercentageOfBar0..3`=0.06/0.35/0.44/0.15。"}
   - {target: 0xA6C610, status: hypothesis, text: "- 設定名実測: `0xA6C610`=`fLoadingSlideDelay:LoadingBar`／`0xA6C630`=`iMoveBarMaxMilliseconds:LoadingBar`／`0xA6C654`=`iMoveBarChaseMilliseconds:LoadingBar`／`0xA6C67C`=`iMoveBarWaitingMilliseconds:LoadingBar`／`0xB14138/40/48/50`=`fPercentageOfBar0..3:LoadingBar`。"}
   - {target: 0x5AD980, status: hypothesis, text: "- 主要生バイト: `0x5AD980..0x5ADB3E`（Tick・447B）／`0x5AD0D0..`（ctor・`push 0x18;call 0x401F00`→`TimeInfo::Init 0x47D150`→`[+0x54]`→`[+0x40]=15.0f`）。"}
+値表: claims.tsv#34084-34148, targets.tsv
 
 # v611 — OBNG（Naragorn/OBNG）クロスチェック裁定: 同一 EXE の姉妹 RE プロジェクトとの照合と LoadingMenu レーン（v608）の確定補強
 

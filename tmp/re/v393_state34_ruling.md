@@ -38,6 +38,7 @@ claims:
   - {target: 0x6CAAFB, status: hypothesis, text: "3. **state6→state4 遷移（`0x6CAAFB`）の意味**（サイクル完了時の handoff か・state6 の wrapper 設定元 `0x6C9EDD` との関係）【低】"}
   - {target: 0x6CAC40, status: hypothesis, text: "- **決定打の作り**: (i) `cmp ,3`/`cmp ,4` 読手 census（0件/1件）→ (ii) **jump table `0x6CAC40` の6エントリ実測**で per-state ブロックを特定 → (iii) **decompiled の Deactivate 逐語**（flag→state・fade<=0 即停）→ (iv) wrapper 全体の decompiled。"}
   - {target: 0x6C4496, status: hypothesis, text: "- 妥当性チェック: ①`state=(flag≠0)+3`⇔machine `setne al; add eax,3`（v377）— ②End=fade⇔update 初回の End+=now（v382）— ③state4 のみ管理者可視⇔0x6C4496＝唯一の `cmp ,4` — ④スロット系統⇔v379/v383 の crossfade/blend wrapper 系統 — **四方向で矛盾なし**。"}
+値表: claims.tsv#27613-27642, targets.tsv
 
 # v393 — state 3 と 4 の意味の差の裁定（#153 ④・V-384-1）
 

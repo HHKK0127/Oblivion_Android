@@ -7,6 +7,17 @@ targets: 0x3A505, 0x40000, 0xE2CD56A
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "対象: `app/src/main/cpp/assets/esm_reader.cpp`（HEAD `17c3de23` 時点、5,088 行）"}
+  - {target: -, status: hypothesis, text: "- `7ba33dd8`（初版）: `findSubRecord(\"MEDT\")` **のみ**で、"}
+  - {target: -, status: hypothesis, text: "- `012a5bb4`: 実データに合わせ「DATA フォールバック追加＋"}
+  - {target: -, status: hypothesis, text: "- `012a5bb4` 以降 HEAD まで未修正。"}
+  - {target: -, status: hypothesis, text: "圧縮レコード（flag `0x40000`）は 4B 伸長サイズ + zlib 展開後にサブレコード走査。"}
+  - {target: -, status: hypothesis, text: "- Oblivion.esm: **1 ヒット** @`0xE2CD56A`"}
+  - {target: -, status: hypothesis, text: "所有レコードは **LAND**（formID `0x3A505`、レコードヘッダ @237,819,203、"}
+  - {target: -, status: hypothesis, text: "- MEDT タグの出自はコード履歴（7ba33dd8）で**推測導入**されたもの。"}
+  - {target: -, status: hypothesis, text: "7ba33dd8 期の MEDT レイアウト用で現行コードでは未使用だが、"}
+値表: claims.tsv#1136-1144, targets.tsv
 
 # V31: esm_reader.cpp MEDT フィルタ重複読取（デッドコード）解析
 

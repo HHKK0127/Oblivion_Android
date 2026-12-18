@@ -7,6 +7,21 @@ targets: 0x5F1910, 0x10F8, 0x1108, 0x4F5A80, 0x56A300, 0xB375E8, 0x0015, 0x10F9,
 evidence: 本文参照
 created: 2026-11-05
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 宛先: Copilot session 9427ac74（Oblivion_Android 開発ループ）"}
+  - {target: -, status: hypothesis, text: "| 商人判定の骨格 | ①会話テーマ(TOPC/INFO・データ駆動) ②`GetOffersServicesNow`（opid `0x10FF`=FUN_00505C60=[actor+0x44 subsystem obj+0x1C bit0]）③財布 `word[TESNPC+0x30]`（ACBS+0x8・NPC ReadRecord@0x52836D） | v261 §裁定 |"}
+  - {target: -, status: hypothesis, text: "| GetBarterGold の型 | opid **`0x1108`**（index 427・pCnt=0）、impl `0x505D10`、cond `0x4F5A80`、本体 `FUN_005FAA70`、負 purse ガード `[0xA2FC78]`、売価 `min(price, GetBarterGold)` @0x48916F | `b06_field20_24.md`・`s57_*`・v262/v277 |"}
+  - {target: -, status: hypothesis, text: "2. **テーマ→メニュー起動の対応表**: 会話 UI（DialogMenu／会話タブのアイコン）が選択されたテーマから、barter メニュー（`BarterMenu`・メニュー ID 体系 0x3E9..0x41B の該当 ID）を起動する分岐の具象表。**アドレス＋テーブル＋全ケース**（列挙形式で）。"}
+  - {target: -, status: hypothesis, text: "**現状**: `FUN_005FAA70` の骨格式 = `word[base+0x30] + player 効果分(0x41E980@actor+0x44) + (0x56A300()==4 → +[0xB375E8])` まで確定（v261/v262/v277）。ただし**内訳の第2項（fame/infamy 系）と「週日リセット」の中身は未解析**。"}
+  - {target: -, status: hypothesis, text: "1. **fame/infamy の本体と読み出し**: `0x5F1910`（v261 は「引数 0x1D=fame/infamy 系」と記載）の**実引数と返り値の実体**。fame/infamy はどのオブジェクトのどのフィールドに保存されているか（TESNPC ACBS 内か、別構造か）。"}
+  - {target: -, status: hypothesis, text: "- **要注意（再検証事項）**: `0x1D` は v279/v280 で **Mercantile AV** として確定済み。v261 の「0x5F1910(0x1D)=fame/infamy 系」は**矛盾の可能性が高い**ので、0x5F1910 の引数の正体（AV index か別 enum か）と、GetBarterGold での第2項の合算式（符号・係数・クランプ）を命令レベルで確定させたい。"}
+  - {target: -, status: hypothesis, text: "2. **関連 opcode 5件の実装**: `0x10F8 modpcfame` / `0x10F9 getpcfame` / `0x10FB getpcinfamy` / `0x10FC setpcfame` / `0x10FD setpcinfamy`（`plan.md` L664/L718-719 の opcode 一覧）の impl VA・本体関数・読み書き先フィールドの一覧。GetBarterGold と同じ storage を叩くのかの照合。"}
+  - {target: -, status: hypothesis, text: "3. **週日リセット機構**: UESP 仕様上、犯罪系（infamy/crimeGold）はゲーム内週境界でリセットされる。EXE 側で**そのリセットを行う関数**（毎フレーム/毎時刻更新の比較窓・リセット対象変数・週の判定方法＝ゲームカレンダー or ティック比較）を特定。あわせて **`0x56A300()==4` の意味**（曜日判定か時刻系か）と `[0xB375E8]`（既定 200・`iPerkExtraBarterGoldMaster`）の帰属確定。"}
+  - {target: -, status: hypothesis, text: "**知りたいこと**: 1〜4 は **確定/部分確定** で。1 は「`0x5F1910` の引数の正体」を最優先（v261 と v279/v280 の矛盾解消）。3 は関数アドレスと更新頻度（何が呼んでいるかの callers）まで。"}
+  - {target: -, status: hypothesis, text: "1. **v261 L59 の「GetBarterGold … @0x4F5A80 経由 opid 0x10F8」は誤記**: GetBarterGold の正 opid は **`0x1108`**（index 427）。`0x10F8` は `modpcfame`。`SCRIPT_OPCODE_TABLE` 側（0x1108）は正 → v261 本文に訂正注記が要る（既存本体は無編集）。"}
+  - {target: -, status: hypothesis, text: "2. **v261 L59/L94 の「fame/infamy 系(0x5F1910@0x1D)」** → 依頼2-1 の再検証結果で確定後に注記（v279/v280 の 0x1D=Mercantile 確定と両立させる）。"}
+  - {target: -, status: hypothesis, text: "- 検証: 着手時に `probe_harness.py selftest` **4/4 PASS**（`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl@0x504560`）。"}
+値表: claims.tsv#21177-21189, targets.tsv
 
 # RE 依頼バンドル v2（提案）— 会話テーマ→商人判定の具象表 / GetBarterGold 詳細 — 2026-11-05
 

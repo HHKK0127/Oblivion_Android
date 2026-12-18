@@ -90,6 +90,7 @@ claims:
   - {target: 0x51AC70, status: hypothesis, text: "- 実行時 group 選択の残り: actor 移動アニメーション更新関数（速度→group 3..10 / 0x51AC70 呼出以外の選択経路）と KF ControlledBlock Priority → blend unit priority の写像を追う。"}
   - {target: 0x84, status: hypothesis, text: "- IDLE ANAM low7 の 20 名表との対応、および bit7 の実運用（0x84 のディレクトリ MODL が 0x521450 で棄却されない理由）を IDLE 条件/親子チェーン経路で追う。"}
   - {target: 0xB102E0, status: hypothesis, text: "**非該当。** グループ番号表（0xB102E0 43 件 + 0xB10290 20 件）、消費関数（0x51AC70 他 13 実行時サイト、0x51B490、0x5107A0）、ブレンド規則（0x6CA950/0x6C6DC0/0x6CD0F0）、骨格対応（StoreTargets 0x6C9590 + 実測）、陰性対照 2 件まで到達した。探索範囲: `/mnt/d/re/Oblivion.esm` 全走査（NPC_/CREA/IDLE/ANIO/GMST）、`Oblivion.exe` PE VA 0xA370C0-0xA3CB60・0xB06000-0xB108EC、`objdump_text.txt` 0x40A200-0x4753E7 / 0x4E3490-0x4E3F06 / 0x51A120-0x51BE64 / 0x5201E0-0x5216A0 / 0x5EC180-0x5FEAxx / 0x634D10-0x63D054 / 0x668D00-0x669690 / 0x6C4200-0x6CD0F0、BSA `Oblivion - Meshes.bsa` と `DLCShiveringIsles - Meshes.bsa` の .kf 抽出・メタデータ。"}
+値表: claims.tsv#47321-47402, targets.tsv
 
 # v927 — KFF/KF・アニメーショングループ・ブレンド・骨格ノード対応（Lane S）
 

@@ -23,6 +23,7 @@ claims:
   - {target: 0x9F6710, status: hypothesis, text: "- idx12=`Age`/sAge、idx13=`Complexion`/sComplexion（thunk `0x9F6710+i*0x20` の display/editorid 実読）。"}
   - {target: 0x5C3110, status: hypothesis, text: "- item 名と pane 名の衝突: 重複 idx `8`(Race)・`11`(Eyes)。`0x5C3110` は pane 名グローバルのみ走査するため衝突の実害なし（V-640-1 として留意）。"}
   - {target: 0x5CC2FC, status: hypothesis, text: "| V-641-2 | 0x5CC2FC / 0x5CC99A の pane 名（Shape 推定） | `[部分確定]` |"}
+値表: claims.tsv#35742-35756, targets.tsv
 
 # v642 — HandleClick arg1 の意味・`[esp+0x1c]`・比較 trait の確定
 

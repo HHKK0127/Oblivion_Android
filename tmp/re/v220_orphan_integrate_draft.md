@@ -47,6 +47,7 @@ claims:
   - {target: 0x4F5730, status: hypothesis, text: "- **修正 165/166 VA**（方向: 過大 165 / 過小 0）。**最大誤差 1,799 B**（IsSpellTarget 0x4F5730:"}
   - {target: 0x4F4760, status: hypothesis, text: "- **GetLocked（0x4F4760）正しい size = 75 B**（ret@0x4F47AA、CC×5）。b06 の 400 B は GetLockLevel 〜"}
   - {target: 0x980EA4, status: hypothesis, text: "| (B) v166 R4（0x980EA4 訂正） | GT/docs 該当行 | 本ドラフト 14件に該当節なし | 排他 ✓ |"}
+値表: claims.tsv#14735-14773, targets.tsv
 
 # v220 — 孤児統合(a)件の正本反映ドラフト（上位20件の節マッピング検証＋追記文面＋適用計画）
 

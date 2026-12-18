@@ -76,6 +76,7 @@ claims:
   - {target: 0x72E100, status: hypothesis, text: "- `0x72E100` / `0x72DBC0`（stream `+0x220` 経路）および `0x72F750`（同経路の NiSkinData 版）の実行時用途（別ストリームでのロード/複製/セーブのどれか）は未確定 [部分確定]。"}
   - {target: 0x26, status: hypothesis, text: "- `NiSkinPartition::Partition` の `+0x26` / `+0x28` の実行時フィールドの意味（ctor `0x72C420` が +0x28 を 0 初期化、loader `0x72D860` では未設定）は未追跡 [未確認]。"}
   - {target: 0x18, status: hypothesis, text: "- `NiSkinInstance` ランタイムの `+0x18`〜`+0x28` フィールド（allocator が `+0x18=-1` その他 0 初期化）の役割は本レーンでは未追跡 [未確認]。"}
+値表: claims.tsv#48487-48554, targets.tsv
 
 # v940 — 体部 NIF の NiSkinInstance / NiSkinData / NiSkinPartition 構造とボーン索引・bind pose（Lane AG）
 

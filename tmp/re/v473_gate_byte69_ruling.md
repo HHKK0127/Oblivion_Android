@@ -27,6 +27,7 @@ claims:
   - {target: 0x5F, status: hypothesis, text: "3. **`call ptr [reg+disp]`（indirect）は vtable slot 候補だが、`disp` が4で割り切れない（`0x5F`）なら object field 側を疑う**（mid-decode の可能性も併記）。"}
   - {target: 0x48, status: hypothesis, text: "4. **elem class特定は list walk の machine decode 深部が必要**（`lea edi,[esi+0x48]` まででは不十分＝残点の形を正直に）。"}
   - {target: 0x69, status: hypothesis, text: "5. **`form+0x69` byte も derived AV 初期適用（v462）と連動** — `form+0x64`（dword）と同 fn（`FUN_005222D0`）由来で揃った。"}
+値表: claims.tsv#29910-29928, targets.tsv
 
 # v473 — gate `FUN_00446B80` と `form+0x69` setter caller の裁定（V-473-1..3 完遂・旧残点 V-406-3/V-406-4 継続第3弾）
 

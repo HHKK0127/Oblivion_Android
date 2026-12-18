@@ -93,6 +93,7 @@ claims:
   - {target: 0x10, status: hypothesis, text: "- EGM の mode 配列は `model+8` の先頭構造にあり、`uStack_50=0,1` / `uStack_74=0,0x10` の 2×2 ループで対象スロットを走査する（`local_6c` 個の頂点）。 [確定(命令)]"}
   - {target: 00558770, status: hypothesis, text: "- EGM ローダ `FUN_00558770`（0x558770、内部 `0x558806 call 0x6f0a00`）は `FUN_00558840`（未ロード時）と `FUN_00559190` から呼ばれる。EGT ローダ `FUN_00557bb0`（0x557bb0、内部 `0x557c46 call 0x6efa20`）は `FUN_00557c80` から。TRI ローダ `FUN_00559330` は `0x5595e3 call 0x6f4b50`。 [確定(命令)]"}
   - {target: 005c7070, status: hypothesis, text: "- 補助: `FUN_005c7070`（0x5c7070、Age/Complexion 適用）は `FUN_00553b30`/`FUN_00555a00` で係数ブロックの 2×2 セルを更新し、`FUN_005551c0` と `FUN_00558840` で再適用する。`FUN_005c7800` は係数ブロックを RACE+NPC から再構成し `FUN_005551c0` で顔モデルを再構築する経路（呼出元は `FUN_005c9ab0` の `user8==1` 検出）。 [確定(命令)]"}
+値表: claims.tsv#50220-50303, targets.tsv, facegen_sliders.tsv
 
 # v928 — FaceGen 構造（NPC_ FGGS/FGGA/FGTS/FNAM・EGM/EGT/TRI・EXE 消費経路）（Lane R）
 

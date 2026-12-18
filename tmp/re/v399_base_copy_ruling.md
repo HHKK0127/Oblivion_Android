@@ -34,6 +34,7 @@ claims:
   - {target: 00715F40, status: hypothesis, text: "2. **`FUN_00715F40` 介在コピーの全体**（全フィールド列と type-tag の意味・0x715xxx 帯のどのクラスか）【低】"}
   - {target: 0x6D0540, status: hypothesis, text: "3. **`0x6D0540`（`jmp 0x715820`・3番目 thunk）と `0x715820` の役割**【低】"}
   - {target: 0x6D0530, status: hypothesis, text: "- 妥当性チェック: ①`0x6D0530` caller `0x6D0180`⇔v394 の `FUN_006d0170` 先頭 call — ②`FUN_00715d80` の `dest.word[+8]←src`⇔bit3/bit5 両 flag の copy — ③`0x6D0550` の `or/and 0x20`⇔`FUN_006d05c0` の `>>5` 読手 — **三方向で矛盾なし**。"}
+値表: claims.tsv#27822-27847, targets.tsv
 
 # v399 — `0x6D0530`/`0x6D0550` の役割の裁定（#153 ⑥-5・V-385-3）
 

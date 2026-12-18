@@ -7,6 +7,22 @@ targets: 0x9A9D50, 0x9D8020, 0x980EA4, 0x9AACE8, 0xAF2E8C, 0x00AF2E8C, 0x9A9D44,
 evidence: 本文参照
 created: 2026-10-28
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- **帯域 funclet は親 region と物理的に分離している（①の決着）**: unwind 7,915 / seh_thunk 2,657 は**全数が帯域 `[0x9A9D50, 0x9D8020)` 内**（`band membership by kind` = 全 True、catch のみ全 False）。帯域は `D3DXVec4Transform=0x9A9D44` の直後から次台帳 `0x9D8020` までの**台帳 gap**（v166 §1-4 / v162 §3-1）であり、ここを body に持つ既存 Ghidra 関数は存在しない（台帳交差 **0** = v166 自己検証 12 と本タスク再確認一致）。よって帯域 funclet を個別関数化しても**親関数（帯域外）と二重登録にならない**。"}
+  - {target: -, status: hypothesis, text: "- **1 行 = 1 関数原則（③）**: func_list 21,597 は「開始点 = 関数」粒度。unwind funclet は各々 ret / dtor tail-jmp で完結する独立 body（v166 §1-3）、seh_thunk は cookie + continuation で完結する登録ハンドラ（2,657/2,657 が `jmp 0x980EA4` 終端）、catch は `mov eax, <next>; ret` でランタイムへ復帰する独立 handler（v166 §1-3）。**いずれも 1 エントリ = 1 callable 実体**であり、台帳の関数粒度と単位が一致する。region 開始点 665 はこれと単位が食い違う（665 は region 数、10,716 は entry 数 = Cat-3 三層と同じ region/entry 混在の罠）。"}
+  - {target: -, status: hypothesis, text: "| seh_thunk（SEH 登録ハンドラ） | **2,657** | adopt | 帯域内・2,657/2,657 が有効 FI 埋込 + `jmp 0x980EA4` 終端 |"}
+  - {target: -, status: hypothesis, text: "| unref（偽開始点 `0x9AACE8`） | 1 | **却下** | 帯域内外どの参照もなし（`.text` の「参照」は E8 rel32 偶然一致）。直前 region の cookie チェック中間を指す偽エントリ（v166 §1-4） |"}
+  - {target: -, status: hypothesis, text: "- host 数分布: 2 関数共有 0 / 3 関数 142 行 / … / 最大 **253 関数**（2 行 = FI `0x00AF2E8C` の unwind + seh_thunk、宿主 `00405870:FUN_00405870(+252 more)`）。v166 §2-2 の「最大 253 関数が同一 FI/thunk `0x9CA7EB`」と一致。"}
+  - {target: -, status: hypothesis, text: "| `host_guess` | **primary host のみ**（`VA:NAME`、帯域への push-site / FI 参照順での先頭） | `00405870:FUN_00405870` |"}
+  - {target: -, status: hypothesis, text: "| L7_EH unref | 1 | 0 | ― | **1** | 偽開始点 `0x9AACE8`（参照なし） |"}
+  - {target: -, status: hypothesis, text: "1. **VA キーで dedup**: 本 CSV 内の VA 跨層重複 4（`009b055a` `009b319a` `009b36ff` `009b7dff`）は `L7_EH` を優先、`L6a_seedB` 行は `dup=L7_EH` フラグで除外。さらに `func_list_new.txt` 既存 21,597 行（本タスク実測で台帳交差 0 を確認済みだが、適用時刻に再 assert）および Cat-3 mass 追記済み VA との dedup 要。"}
+  - {target: -, status: hypothesis, text: "| H4 | **共有 FI の同一性検証** | 253 関数共有（FI `0xAF2E8C`）等の「フレームレイアウト一致」仮説の検証。本タスクは表記方法のみ裁定（primary + count） | v166 R2 |"}
+  - {target: -, status: hypothesis, text: "| H5 | **thunk 非登録 FI 6 件** | `0xAFF75C`–`0xAFFCF8`（帯域末尾、宿主不明 U ブロック 7 件の源）。登録経路特定は未着手のため本 CSV に該当行なし（unwind 行としては収録済みだが宿主不定） | v166 R3 |"}
+  - {target: -, status: hypothesis, text: "3. v166 × v155 統合 CSV 突合: union `absent` 10,074 + `L3` 1（`0x9A9D50`）+ `L3+L4` 663 + `L4+L6a` 4 = 10,742、**台帳（L1）交差 0**（v166 自己検証 8・12 と一致）。"}
+  - {target: -, status: hypothesis, text: "4. band membership: unwind / seh_thunk / xcu_stub / unref は全行帯域 `[0x9A9D50, 0x9D8020)` 内、catch のみ全行帯域外（= 1-2 の物理分離根拠）。"}
+  - {target: -, status: hypothesis, text: "5. 宿主付与 10,709 / 10,742、catch 144/144（v166 §2-2 と一致）。multi-host 347 行 / distinct FI 150 / max 253（2 行、FI `0xAF2E8C`）。"}
+  - {target: -, status: hypothesis, text: "7. 出力 CSV: 10,870 行 / 1,396,565 B、VA 跨層重複 **4**（seedB ∩ EH region_start: `009b055a` `009b319a` `009b36ff` `009b7dff`、いずれも EH 行が `dup_cat3_backlog` フラグ持ち）。"}
+値表: claims.tsv#10351-10364, targets.tsv
 
 # V170: 台帳追記粒度の統合裁定（EH funclet / Cat-3 三層 / 共有 FI / 追記候補 CSV）
 

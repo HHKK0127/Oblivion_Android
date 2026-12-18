@@ -121,6 +121,7 @@ claims:
   - {target: 0x552, status: hypothesis, text: "- 項3: `labeled pairs OK=16 NG=0`／`sampled=303 diffs=56 v3<old=50 v3>old=6 extended_cands=118 extended_diffs=36`（03）／`rows=56 {'v3<old H=present':50,'v3>old early-ret proof=True':6}`・`max span 0x552 < window 0x800`（03c）／flagged H 23＝prologue OK 9＋NG 14、branch entry 有 2/11、data region 4 件（03b/03c）"}
   - {target: 0x5169A0, status: hypothesis, text: "- 項4: `callers(0x5169A0)=2 (0x51754D,0x5177C6)`・`imm32 refs=[]`・`end(0x5169A0)=0x5172FF (ret 0x24)`・`end(0x517330)=0x51763A`（04/04b/04c）"}
   - {target: 0x10, status: hypothesis, text: "- 項6: 参照 census `dt=164 / +0x10=76 / +0x14=2 / +4=5 / +8=1`・`callers(0x47D170)=3, (0x47D0F0)=4, (0x47D120)=3`・定数実測 `0xA30E40=0.001(f64), 0xB06704=1.0f, 0xA2FC78=2^32, 0xA30E48=3.0, 0xA2FCC8=60.0`（06/06b/06c。しきい値 0xA3D14C=166.66667 は v228 実測値を引用し本束は使用箇所を確認）"}
+値表: claims.tsv#24256-24368, targets.tsv
 
 # v325 — v318 由来新規残件 6 件の裁定（次束L / ai-todo #89）
 

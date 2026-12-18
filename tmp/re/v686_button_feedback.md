@@ -42,6 +42,7 @@ claims:
   - {target: 0x5825e4, status: hypothesis, text: "clicked=1@0x5825e4 / =0@0x5825fa ; clickcount 0xfe2/0xfe3 @0x5825ac/0x5825ce"}
   - {target: 0058e870, status: hypothesis, text: "draw色読み: FUN_0058e870 @0x58f926(alpha)/0x58f938(red)/0x58f94e(green)/0x58f964(blue)"}
   - {target: 0xfa9, status: hypothesis, text: "## 追補: `disablefade`(0xfa9) → `v690` に移管（2026-12-04）"}
+値表: claims.tsv#38087-38120, targets.tsv
 
 # v686 裁定書 — chargen button 行の選択・押下フィードバック（#234 ③）
 

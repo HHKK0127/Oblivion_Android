@@ -61,6 +61,7 @@ claims:
   - {target: 0x589B70, status: hypothesis, text: "- 実バイト: `0x589B70`=`0FB70D 7A39B100`（`movzx ecx, word [0xB1397A]`）／`0x42BB90`（`[+0xA]` 更新・`[+0xC]` +1）。"}
   - {target: 0xA6D38C, status: hypothesis, text: "- vtable: `0xA6D38C` COL `0xAC2AF4`→`.?AVRaceSexMenu@@`／`0xA6C40C` COL `0xAC2504`→`.?AVLoadingMenu@@`。"}
   - {target: 0x58CA00, status: hypothesis, text: "- Value: `0x58CA00`（`[+0x1A]=1`・`[+0x04]`・`[+0x18]==0xFDE`）／`0x58B220`（`[this+0x18]`・`alloc 0x1C`）。"}
+値表: claims.tsv#34206-34258, targets.tsv
 
 # v613 — v612 検収と訂正: NiTArray の count フィールド（firstFreeEntry vs numObjs）・vtable 妥当性検算・Tile 値レイアウトの writer 裏取り・名前の出所分類・probe 改訂
 

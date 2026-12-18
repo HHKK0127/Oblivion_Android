@@ -70,6 +70,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "- v356_2（452DF0 本体・全14 caller・+0x14 書き込み列挙）"}
   - {target: 0x14, status: hypothesis, text: "- v356_4（ループ頭・**45BB00 全7 caller＋push サイズ**・load ゲート全文・ライタ帯 +0x14=0件）"}
   - {target: 0x4662f0, status: hypothesis, text: "- v356_5（7件目 caller の可変 push・bit31 ゲート `jns 0x4662f0` の確認）"}
+値表: claims.tsv#26018-26079, targets.tsv
 
 # V356: pass2 tail==0 分岐後の entry 処理と Δ=0x1C ロード側対応の裁定 — #128 束②（#109 v334 item7/item10）
 

@@ -35,6 +35,7 @@ claims:
   - {target: 0x724700, status: hypothesis, text: "2. 【低】`0x724700`（NiLODNode/NiSwitchNode slot33）の実 callers（virtual dispatch・self-attach の最後の残可能性）と `FUN_004b2d30`（array ctor・growBy 引数）の identity。"}
   - {target: 0x724700, status: hypothesis, text: "- 妥当性チェック: ①0x724700＝slot33 ⇔ FUN_0070AF00 への透過（v424 の push 形と一致）— ②FUN_0070B780＝NiNode ctor ⇔ vtable 0xA7E38C⇔embedded array `FUN_004b2d30(&[+0xAC])` ⇔v425 の fields — ③struct copy body ⇔data refs/E8 全0 — **三方向矛盾なし**。"}
   - {target: 0xC, status: hypothesis, text: "- docs との不整合: **①v423 ruling §1「`[+0xC]` の virtual setter 群（0x6C0B80 等）」は本裁定で撤回（＝struct copy）②v423 §2.1「NiNode ctor head 0x70B6A0」は FUN_0070B780（0x70B780）へ訂正**。docs/GT 反映時は v423 注記を併せて整理・#47/#20 一括。"}
+値表: claims.tsv#28531-28557, targets.tsv
 
 # v426 — `0x724700` wrapper・`FUN_0070B780` NiNode ctor・「virtual `[+0xC]` setter」誤認の裁定（V-426-1/V-426-2 完遂・派生残点第18弾）
 

@@ -93,6 +93,7 @@ claims:
   - {target: 0x81A050, status: hypothesis, text: "2. **v260 §2-6 訂正（LOD flush）**: 「0x81A050(0x170+36*cap) 確保」は誤り。バッチ確保は vft+0x9C(SetBounds 4float)/vft+0xA0(SetInstanceCount word) 経由の TallGrassTriShape/TriStrips（RTTI 名確定・0xB47878/0xB4786C）再構築へ委譲。**Android 側は 16B {x,y,z,s} entries だけ見ればよい**設計不変。"}
   - {target: 0x14, status: hypothesis, text: "3. **v258/v260 構造補強**: DistantLOD「グループ」= TallGrassTri* ノード実体。aux[grp+0x14] は per-instance でなくグループ定数（移植では読まなくてよい）。"}
   - {target: 0x11C, status: hypothesis, text: "4. 売買調整 `[player+0x11C]` の+= は**エンジンに存在しない**（UI→グローバル鏡→複写）。haggle 成否は判定のみで増減なし。回数制限は subsystem 0x1A の count オブジェクト。"}
+値表: claims.tsv#18926-19010, targets.tsv
 
 # V264 — 依頼バンドル残点集約束（10件）（Oblivion.exe v1.2.0416 Steam）
 

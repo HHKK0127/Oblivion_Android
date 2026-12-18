@@ -42,6 +42,7 @@ claims:
   - {target: 0xFAE, status: hypothesis, text: "- 正: 実測 **`0xFAE` 即値 322／trait 直後 setter 116／getter 22**。"}
   - {target: 0xA379B4, status: hypothesis, text: "- probe **u60_1**（fcomp→jp 実バイト／0xA379B4 参照／`[+0x68]` 近傍／dist 分布／名前グローバル 173 件）。"}
   - {target: 0x58CEB0, status: hypothesis, text: "- probe **u61_1**（`0x58CEB0`/`0x58CED0` prologue／`0xA379B4` x87 参照 507／dist=0 setter 116 の逆走査）。"}
+値表: claims.tsv#34452-34485, targets.tsv
 
 # v618 — 8 点の実測回答: `fcomp`→`jp` の実バイト・setter 引数順（trait は最後）・`0xA379B4` xref・名前グローバル 31 件・「153」の v615 訂正・precheck 改良と STATE 修正
 

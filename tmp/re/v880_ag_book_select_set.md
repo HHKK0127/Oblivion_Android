@@ -7,6 +7,36 @@ targets: 0x00040000, 0x4B27DE
 evidence: 本文参照
 created: 2026-12-13
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "（`GRUP`+size4+label4+groupType4+stamp2+unknown2）。BOOK 群は file off `4925406`（`0x4B27DE`）に 1 個。"}
+  - {target: -, status: hypothesis, text: "- `BOOK` レコードに圧縮フラグ（0x00040000）付きは **0 件**（全件非圧縮）。"}
+  - {target: -, status: hypothesis, text: "- bit0=0 で DESC が空なのは 1 件: `00001101` `MG05FingersBook`（`DESC` = `b'\\x00'`、長さ 1 B）。"}
+  - {target: -, status: hypothesis, text: "- 参考: bit1（`& 0x2`）が立つのは 9 件だけ。既定の判定は bit0 のみで足りる。"}
+  - {target: -, status: hypothesis, text: "- 試験集合は**大文字のみ**（`00003AA3`）、**混在**（`000228F1` ほか）、**小文字のみ**（`00072296` は無し）を含む。"}
+  - {target: -, status: hypothesis, text: "- 不正タグの実例: `00022B05` に `<FONT color=\"753B21\"` の直後が `\\r\\n` で `>` が無いまま"}
+  - {target: -, status: hypothesis, text: "1 000AA07E CrumpledPaperReadableBlank01 31 短 なし"}
+  - {target: -, status: hypothesis, text: "2 00003AA3 MS02TomeofUnlife 121 短 <IMG>×2, <HR>（大文字のみ）"}
+  - {target: -, status: hypothesis, text: "3 000228F1 DAOghmaInfinium 144 短 <IMG>×2, <HR>, <br>（混在）"}
+  - {target: -, status: hypothesis, text: "4 0003D06B MS26AudensNote 448 中 なし"}
+  - {target: -, status: hypothesis, text: "5 00024596 Book4RareCharterDarkBrotherhood 692 中 <font>×1, <DIV>×2, <br>×16（混在）"}
+  - {target: -, status: hypothesis, text: "6 000C4A2B TG11LostHistoriesOfTamriel 936 中 <font>×1, <br>×3"}
+  - {target: -, status: hypothesis, text: "7 00072296 DarkJournalClaudius 959 中 なし"}
+  - {target: -, status: hypothesis, text: "8 00022B05 MQ05CommentariesV2 2841 長 <p>×13, <font>×5, <DIV>/<div>×7, <IMG>×8"}
+  - {target: -, status: hypothesis, text: "9 0002A577 FGD01BrenusAstisJournal 2087 長 なし"}
+  - {target: -, status: hypothesis, text: "10 00038B2F MS52LordJournal 3572 長 なし"}
+  - {target: -, status: hypothesis, text: "11 0003001B MS47ReverseInvisibilityScroll 30 短 なし"}
+  - {target: -, status: hypothesis, text: "12 00066D69 MS12PalePassMap 69 短 <BR>, <P>, <IMG>（大文字）＋ <br>"}
+  - {target: -, status: hypothesis, text: "13 000982EF TG01GrayFoxWantedPoster 643 中 <BR>×多数, <P>, <div>×3, <IMG>×1, <font>×2"}
+  - {target: -, status: hypothesis, text: "14 0006BD47 Broadsheet01Doomstones 2487 長 <font>×1, <div>×2, <IMG>×4, <br>/<BR>×4, <p>×3"}
+  - {target: -, status: hypothesis, text: "15 0001C162 MS12DiaryCopy 4576 長 <font>×1, <BR>×19（改行は大文字のみ）"}
+  - {target: -, status: hypothesis, text: "- レコード位置（file off）: `000AA07E`=5378283 / `00003AA3`=5527914 / `000228F1`=5431237 /"}
+  - {target: -, status: hypothesis, text: "`0003D06B`=5411614 / `00024596`=5577724 / `000C4A2B`=5122127 / `00072296`=5189833 /"}
+  - {target: -, status: hypothesis, text: "`00022B05`=5463725 / `0002A577`=5569953 / `00038B2F`=5412258 / `0003001B`=5557224 /"}
+  - {target: -, status: hypothesis, text: "`00066D69`=5240606 / `000982EF`=5397409 / `0006BD47`=5223608 / `0001C162`=5502868。"}
+  - {target: -, status: hypothesis, text: "5. **DESC 長 0 の扱い** → `00001101` の `DESC=b'\\x00'` を「長さ 1」と数えず 0 と数えることを確認"}
+  - {target: -, status: hypothesis, text: "- `00022B05` の不正タグ行が原作でどう解釈されるか（行単位で切れるか）は未実行。"}
+  - {target: -, status: hypothesis, text: "- ファイル名の FormID は 8 桁大文字 16 進（例 `000AA07E`）。小文字指定が必要ならリネームが要る。"}
+値表: claims.tsv#44622-44649, targets.tsv
 
 # v880 AG — BOOK(DESC) 試験集合の選定（read-only）
 

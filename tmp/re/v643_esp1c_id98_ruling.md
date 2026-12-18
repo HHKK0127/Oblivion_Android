@@ -26,6 +26,7 @@ claims:
   - {target: 0x5B0000, status: hypothesis, text: "- メニュー帯 `0x5B0000..0x5D4000` に **`push 0x62`（id 98 の生成）は 0 件**。"}
   - {target: 0x62, status: hypothesis, text: "- `cmp ebx,0x62`(98) 分岐は `0xB333C4 vtable[0x170]()` → `0x526F00`（リスト操作: `[esi+0x1fa]` count / `[esi+0x1f4]` array）→ `0x5C91E0`（`0xB333C4` = Player 系, `vtable[0x170]`）。"}
   - {target: 0x1c, status: hypothesis, text: "| V-643-1 | `[esp+0x1c]` の初期化機構（8B 書込が無い） | `[未確定]` |"}
+値表: claims.tsv#35757-35774, targets.tsv
 
 # v643 — `[esp+0x1c]` の実体（fstp qword は存在しない）と id 98
 

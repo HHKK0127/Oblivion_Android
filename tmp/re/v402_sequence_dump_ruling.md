@@ -43,6 +43,7 @@ claims:
   - {target: 0x6C7470, status: hypothesis, text: "3. **NiControllerSequence vtable idx14=`0x6C7470`／idx15=`0x6CACE0` のスロット意味**（隣接 virtual の役割）【低】"}
   - {target: 0x1100, status: hypothesis, text: "- **決定打の作り**: (i) machine＋decompiled で出力内容を全文取得（13スカラ＋\"%s = %g\"）→ (ii) **packed dword census で vtable2本の RTTI を確定**（NiControllerSequence/BSAnimGroupSequence idx12）→ (iii) **'Active/Inactive Sequences' 文字列の参照元＝SendMessageA(0x1100) GUI インスペクタと特定** → (iv) **slot12 呼び出し家族の全数 census（1家族のみ＝Save 経路なし）**。"}
   - {target: 0x6C87A0, status: hypothesis, text: "- 妥当性チェック: ①%g⇔ラウンドトリップ不能⇔Save 否定 — ②enum シンボル名⇔表示用 — ③スカラのみ⇔再構成不能 — ④idx6=0x6C87A0⇔v398 の Clone — ⑤`[param_3+0x40]/[+0x46]`⇔v395 manager layout — **五方向で矛盾なし**。"}
+値表: claims.tsv#27913-27947, targets.tsv
 
 # v402 — fn `0x6CA440` の正式名（テキスト Save か Debug dump か）の裁定（#153 ⑥-8・V-387-1）
 

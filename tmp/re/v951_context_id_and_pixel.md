@@ -20,6 +20,7 @@ claims:
   - {target: 0602760B, status: hypothesis, text: "- 実機 G0011K0602760BPN（実 GPU）での再生成 3 回・0x501/GL エラー・画素回帰（`#306`）。再接続後に BSAs 配置が必要。"}
   - {target: 0x360, status: hypothesis, text: "- emulator での再生成 3 回は 640x360↔1920x1200 で実施。物理 1920x1200 一定での 1280x720 パターンは成功/ANR が不安定（ANR は emulator の入力ディスパッチ遅延で SIGSEGV/GL エラーではない）。"}
   - {target: 5c45daf1, status: hypothesis, text: "- 新 commit `5c45daf1` / `c126d60c` + docs の push 後 CI は未確認（本レポート作成時）。"}
+値表: claims.tsv#49572-49583, targets.tsv
 
 # #303 追補レポート — 0x501 記録補足・コンテキスト喪失後 GL id 監査・再生成後画素確認
 

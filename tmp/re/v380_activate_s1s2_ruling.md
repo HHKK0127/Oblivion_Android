@@ -33,6 +33,7 @@ claims:
   - {target: 0x48, status: hypothesis, text: "2. **`[esi+0x48]` のフィールド名**（ease out 時間 [推定]・`0xA7DEB4` 定数値）【低】"}
   - {target: 0x6C9BA0, status: hypothesis, text: "- **決定打の作り**: (i) `0x6C9BA0` 全体 unfiltered decode で s1/s2 の**使用箇所を直接特定**（`0x6C9BE3`/`0x6C9C8A`）→ (ii) s1=100/s2=1 の caller fn 全体を取得し **weight 正規化経路（255 割）と接続**。"}
   - {target: 0x6C6A50, status: hypothesis, text: "- 妥当性チェック: ①s1→`0x6C6A50`（field8 interpolator）⇔ v372/v376 の field8 消費 — ②s2→`[esi+0x48]`⇔ v377 の Deactivate が `[ecx+0x4C]/[+0x50]` をセットする対 — **矛盾なし**。"}
+値表: claims.tsv#27196-27220, targets.tsv
 
 # v380 — `0x6C9BA0`（ActivateSequence）の s1/s2 引数の意味の裁定（#150 残点・V-379-1）
 

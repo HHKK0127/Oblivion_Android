@@ -129,6 +129,7 @@ claims:
   - {target: 0x404850, status: hypothesis, text: "4. thunk 0x404850/0x444060 は float/dword 専用の2種のみ確認。他型（string 等）の runtime 登録 thunk は INI 側に存在しない（string は静的初期化で登録済み、V51 の572件に包含）。"}
   - {target: 0xB35468, status: hypothesis, text: "5. `0xB35468` の ctor 引数 `0x191`(401) の意味（容量 or フラグ）は未検証。map 実装 0x55E000/0x7C2A40 の深掘りに依存。"}
   - {target: 0x44E34D, status: hypothesis, text: "- `v64_p1_ini2.py`（thunk ディスアセンブル） / `v64_p2_scan.py`（E8全走査・Blend init 62） / `v64_p3_detail.py`（entry 実読62・thunk 呼出元・vtable ctor） / `v64_p4_detail.py`（enclosing FUN・s* デコード・ctor コンテキスト） / `v64_p5_detail.py`（object 参照・Add 本体） / `v64_p6_detail.py`（0x44E34D 確認・call[reg+8] 318件） / `v64_p7_dump.py`（Dump vptr 分類） / `v64_p8_dump2.py`（object ポインタ走査） / `v64_p9_common.py`（+0x1C/+0x20 本体） / `v64_p10_strings.py`（文字列→参照） / `v64_p11_dump3.py`（vtable 全走査） / `v64_p12_cmds.py`（opcode 台帳） / `v64_p13_dec.py`・`v64_p14_final.py`（decompiled dispatch 形式） / `v64_p15_conclude.py`（RefreshINI 確認） / `v64_p16_final.py`（slot+0/直接E8/0xA1AA00） / `v64_p17_misc.py`（XCU 配列・統計）"}
+値表: claims.tsv#3437-3557, targets.tsv
 
 # V64 — V57§7 残4点の確定報告（Oblivion.exe v1.2.0416 Steam版）
 

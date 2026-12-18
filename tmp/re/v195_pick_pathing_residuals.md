@@ -100,6 +100,7 @@ claims:
   - {target: 0x3C, status: hypothesis, text: "- **速度フィールドを作らない**: PathingSystem は「追従ノード位置（+0x3C..+0x44）」のみを保持し、Actor への反映は毎フレームのグローバル時間 [0xB3BCF0]（NaN/Inf/上限 100000 ガード付き setter）を slot218 相当（時間差分処理 vfunc）へ渡す設計。**速度はコンシューマ側で位置差分から算出**する（v196 §8 と統一）。"}
   - {target: 0xBC, status: hypothesis, text: "- **slot218 はクラス毎に意味が異なる**: Actor 族 = 時間差分更新（[+0xBC] = 前回時間バッファ）、HighProcess = bool 述語（0x631D70）。マルチディスパッチ移植時はオーバーライド契約を分けること。"}
   - {target: 0x78, status: hypothesis, text: "- **フィルタ（W+0x78）は vtable 4 本書き換え型**（+8/+0xC/+0x10/+0x14 に基底 vtable 群）で b26 の filter 系構造と同型。PickObject はフィルタを arg3 として渡す（request +0x14/+0x10 へ設定）。"}
+値表: claims.tsv#13288-13379, targets.tsv
 
 # v195_pick_pathing_residuals.md — pick/pathing 統合束（LOS/ViewCaster 種別書手・W/O クラス同定・速度配線）
 

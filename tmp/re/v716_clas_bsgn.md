@@ -39,6 +39,7 @@ claims:
   - {target: 0xFAE, status: hypothesis, text: "0xFAE+... (trait) と無関係。CLAS DATA = form+0x38..+0x6B, DATA+0x28 = form+0x60"}
   - {target: 0051BEC0, status: hypothesis, text: "- 命令: `FUN_0051BEC0`（`[+0x60]&1`）/ `FUN_0051BEF0`（`[+0x60]>>1&1`）/ `FUN_0051BED0`（`[+0x60]|=1` セッタ）、`FUN_00597340`（ClassMenu 一覧再構築, `0x597373 call 0x51BEC0`）、`0x51BEC0` caller 7 サイト。"}
   - {target: 0x60, status: hypothesis, text: "- クラス選択は **bit0（`form+0x60` / DATA+0x28）の 21 件**を名前昇順で出す（v692 の移植指針どおり）。フラグは EXE の `0x51BEC0` 相当。"}
+値表: claims.tsv#38861-38891, targets.tsv
 
 # v716 — CLAS / BSGN の実データ（採番 v716 / 効くチケット: #224 / t#021）
 

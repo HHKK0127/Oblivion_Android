@@ -220,6 +220,7 @@ claims:
   - {target: 0xFD5, status: hypothesis, text: "- **U-8. `wraplimit`（0xFD5）の本来の用途**: wrap 本体では読まれない（`0x575b84` の clamp のみ）。ゲーム側の別経路（tile 寸法など）で使われる可能性は未確認。`[未確定]`"}
   - {target: 0x14, status: hypothesis, text: "- **U-9. `+0x14`（wraplines）clamp との関係**: 本追補は `0x575B84`（`+0xc`）に限定。`+0x14` の clamp は同型（`0x575b8c..0x575b91`）であることを確認したが、`+0xc` を「行数系」として読む第三の呼出経路の有無は呼出元 1 件の範囲では未確認。`[部分確定]`"}
   - {target: 00575b40, status: hypothesis, text: "- 2026-12-04: v679 追補3（R6b-3、`#218`）。`FUN_00575b40` prologue を capstone 5.0.7 で生バイト付き再逆アセンブル（`v679_probe10.py`／`v679_10.txt`）し、`0x575B84` が `[eax+0xc]` を `ebx`(=0) と比較する命令（`39 58 0c`）であり `+8` との相互比較が存在しないことを確定。`esp` 絶対スロット（params = `E-1224`、`v679_02.txt` 行 73/78）で clamp の `[eax+8]` と閾値 `0x576019` の `[eax+8]` が同一フィールドであることを示した。`params+0xc` の read は `0x575b84` の 1 件のみ（`v679_11.txt` §2）。prologue の clamp を写した replica（`v679_probe11.py`）で `+0xc` を 0/425/100/999 と振っても出力不変、`+8` を振ると出力が変わることを示し、**実効幅 = `wrapwidth`（`min` ではない）** を確定した。既存本文は不変、`%TEMP%` 不使用、追記のみ。"}
+値表: claims.tsv#37725-37936, targets.tsv
 
 # v679 裁定書 — 折返しの分割規則（wrapwidth 0xFD4 / #218）
 

@@ -36,6 +36,7 @@ claims:
   - {target: 0x5c, status: hypothesis, text: "- v746: `+0x5c` 供給元の初回記述。"}
   - {target: 0x14, status: hypothesis, text: "- 本便: `[esp+0x14]`=`0x403190(2)`、read 元（tile の NiNode）、クランプ、呼び出し元 3 件。"}
   - {target: 0x5c, status: hypothesis, text: "- **結論: `+0x5c` は入力駆動の累積（クランプ付き・非単調）で、tile にフレームをまたいで残る。→ port の描画は純関数にできない。**"}
+値表: claims.tsv#41333-41360, targets.tsv
 
 # v747 — `+0x5c` 累積の供給元・毎フレーム性・クランプ
 

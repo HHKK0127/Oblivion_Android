@@ -7,6 +7,122 @@ targets: 0x00503e10, 0x005062d0, 0x00500890, 0x005022d0, 0x00503e90, 0x00504010,
 evidence: 本文参照
 created: 2026-10-25
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 対象: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（Steam v1.2.0416, ImageBase 0x400000, .text VA 0x401000 / raw 0x400）"}
+  - {target: -, status: hypothesis, text: "（`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl=0x504560`）"}
+  - {target: -, status: hypothesis, text: "- PE は手動パース（pefile なし）。`probe_harness.Ctx.rd()`（セクション対応: .text const=0x400C00 / .rdata=0x400E00 / .data=0x401400、bss は None+警告）、`enclosing_fun()` で decompiled.c 行→ラベル。"}
+  - {target: -, status: hypothesis, text: "- capstone 5.0.7（`skipdata=True`, `md.detail=True`）。**境界の定義**: 「台帳上の次の開始点までの中、末尾連続 `0xCC` ランを取り除いた残り」を実体、その `0xCC` ランを pad_after、実体の直前の連続 `0xCC` 数を pad_before とする。終端は関数入口から線形デコードして最初の `ret/retn/iret/jmp/hlt`（入口起点でないとデータ起点のデコードがずれるため）。"}
+  - {target: -, status: hypothesis, text: "| **R1b** 後続パディング | 本体終端の直後に `0xCC` ランが ≥1 B ある | pad_after ≥ 1 |"}
+  - {target: -, status: hypothesis, text: "| **R4** 単一エントリ | オペコード表 `+0x18 impl` 列に現れるのは **1 エントリのみ** | 532 件全走査 |"}
+  - {target: -, status: hypothesis, text: "| VA | 実体サイズ | 命令数 | 終端 | pad_after | pad_before(int3) | 台帳 span（prev→next） | `+0x18 impl` 参照 | 他列 | .text imm32 | .data imm32 | flagA/argn | 判定 |"}
+  - {target: -, status: hypothesis, text: "| 0x00500820 | **8 B** | 3 | `ret` @0x500827 | **8** | **1** | 16 B（FUN_005007d0→FUN_00500830） | **1 件** idx113 / opid 0x0152 `ShowRenderPasses`(srp) | 0 件 | **0** | 1（=表エントリ自身） | 0x00 / 0 | **最小実装** |"}
+  - {target: -, status: hypothesis, text: "| 0x00501A60 | **18 B** | 5 | `ret` @0x501A71 | **14** | **7** | 32 B（FUN_00501a00→FUN_00501a80） | **1 件** idx57 / opid 0x011A `ToggleGrassUpdate`(TGU) | 0 件 | **0** | 1 | 0x00 / 0 | **最小実装** |"}
+  - {target: -, status: hypothesis, text: "| 0x005087A0 | **18 B** | 5 | `ret` @0x5087B1 | **14** | **2** | 32 B（FUN_00508700→FUN_005087c0） | **1 件** idx67 / opid 0x0124 `ToggleShadowVolumes`(TSV) | 0 件 | **0** | 1 | 0x00 / 0 | **最小実装** |"}
+  - {target: -, status: hypothesis, text: "「他列」= `+0x14 argdesc` / `+0x1C dispatcher` / `+0x20 cond` にこの VA を持つエントリは **0 件**。"}
+  - {target: -, status: hypothesis, text: "`.text imm32 = 0` = .text 内にこの VA を 32bit 定数として持つ箇所は無く（= データ参照ではなくテーブル経由の間接到達のみ）、`.data imm32 = 1` はオペコード表の `+0x18` エントリそのもの。"}
+  - {target: -, status: hypothesis, text: "0x00500820 b0 01 a2 d8 2c b4 00 c3 ; V5: b001a2d82cb400c3 + cc… ✓"}
+  - {target: -, status: hypothesis, text: "mov al,1 ; mov byte ptr [0xb42cd8], al ; ret"}
+  - {target: -, status: hypothesis, text: "0x00501A60 80 3d e4 9a b0 00 00 0f 94 c0 a2 e4 9a b0 00 b0 01 c3 ; V5: 803de49ab000000f94c0a2e49ab000b0… ✓"}
+  - {target: -, status: hypothesis, text: "cmp byte ptr [0xb09ae4],0 ; sete al ; mov [0xb09ae4],al ; mov al,1 ; ret"}
+  - {target: -, status: hypothesis, text: "0x005087A0 b0 01 38 05 3c 2f b4 00 0f 95 c1 88 0d 3c 2f b4 00 c3 ; V5: b00138053c2fb4000f95c1880d3c2fb4… ✓"}
+  - {target: -, status: hypothesis, text: "mov al,1 ; cmp [0xb42f3c],al ; setne cl ; mov [0xb42f3c],cl ; ret"}
+  - {target: -, status: hypothesis, text: "0x00500820 周辺（V5: CC前置 (1)） 0x50081D 59 (pop ecx) | 0x50081E c3 (ret) ← FUN_005007d0 の終端"}
+  - {target: -, status: hypothesis, text: "0x50081F cc ← int3 1 B"}
+  - {target: -, status: hypothesis, text: "0x500820 b0 01 … c3 ← class3 本体 8 B"}
+  - {target: -, status: hypothesis, text: "0x500828..0x50082F cc×8 ← pad_after 8 B"}
+  - {target: -, status: hypothesis, text: "0x500830 80 3d … ← FUN_00500830 開始"}
+  - {target: -, status: hypothesis, text: "0x00501A60 周辺（V5: cc×7） 0x501A58 c3 (ret) ← FUN_00501a00 の終端 | 0x501A59..0x501A5F cc×7"}
+  - {target: -, status: hypothesis, text: "0x501A60..0x501A71 c3 (本体 18 B) | 0x501A72..0x501A7F cc×14 | 0x501A80 開始"}
+  - {target: -, status: hypothesis, text: "0x005087A0 周辺（V5: cc×2） 0x50879D c3 (ret) ← FUN_00508700 の終端 | 0x50879E..0x50879F cc×2"}
+  - {target: -, status: hypothesis, text: "0x5087A0..0x5087B1 c3 (本体 18 B) | 0x5087B2..0x5087BF cc×14 | 0x5087C0 開始"}
+  - {target: -, status: hypothesis, text: "- `docs/Oblivion_decompiled.c` には**未収載**（`dec_index` に該当 FUN なし = V5 の「欠落/吸収」側）。enclosing_fun 検証: 前ラベル行から見て 0x00500820 は `fun_00500650`(L198654) と `fun_00500d90`(L198679) の**間のギャップ**、0x00501a60 は `fun_00501a00`(L198826)/`fun_00501a80`(L198846)、0x005087a0 は `fun_005084a0`(L201238)/`fun_005087c0`(L201296)。"}
+  - {target: -, status: hypothesis, text: "### a.5 オペコードテーブル `+0x18` 消費箇所の走査（根拠の補強）"}
+  - {target: -, status: hypothesis, text: "テーブル基底 0xB0AF48 を絶対アンカーとして参照する .text 内の全サイトを、`(imm32 − base − field) % 0x28 == 0` かつ `0 ≤ idx < 532` で分類（= どのエントリのどのフィールドを読むかを全数確定）:"}
+  - {target: -, status: hypothesis, text: "| +0x00 name | 18 | 0x004FF904 の `lea eax,[ebx+0xb0af48]`（imm32 は 0x004FF906、FUN_004ff710 の線形名前走査）ほかエントリ固定 17 |"}
+  - {target: -, status: hypothesis, text: "| +0x04 alias | 12 | 0x004FF807（名前照合）、0x004FCABA 等 |"}
+  - {target: -, status: hypothesis, text: "| +0x08 opid | 6 | 0x004FF892（バイトコードへ opid 書き込み）ほか |"}
+  - {target: -, status: hypothesis, text: "| +0x10 flagA | 8 | **0x00516AA1**（実行時）ほか |"}
+  - {target: -, status: hypothesis, text: "| +0x14 argdesc | 8 | **0x00516A48**（実行時）ほか |"}
+  - {target: -, status: hypothesis, text: "| **+0x18 impl** | **2** | **①0x00516A5D（imm32 は 0x00516A5F・動的 idx）②0x005E8725（entry374 固定）** |"}
+  - {target: -, status: hypothesis, text: "| +0x1C disp | 2 | 0x0052DE21 / 0x00552B7A |"}
+  - {target: -, status: hypothesis, text: "| +0x20 cond | 4 | 0x0056ACA8 等 |"}
+  - {target: -, status: hypothesis, text: "| +0x24 flag | 2 | 0x0060D90F / 0x007BF16A |"}
+  - {target: -, status: hypothesis, text: "`+0x18` の動的読み取り箇所 **0x00516A5F**（`FUN_005169a0` @0x005169A0, decompiled.c L207897）:"}
+  - {target: -, status: hypothesis, text: "00516A3E lea eax,[ecx+ecx*4] ; idx*5"}
+  - {target: -, status: hypothesis, text: "00516A41 add eax,eax / add eax,eax ; idx*20"}
+  - {target: -, status: hypothesis, text: "00516A45 mov ecx,[eax+eax+0xb0af5c] ; entry[idx]+0x14 argdesc (0xb0af5c = base+0x14)"}
+  - {target: -, status: hypothesis, text: "00516A4C add eax,eax ; idx*40 = idx*0x28"}
+  - {target: -, status: hypothesis, text: "00516A5D mov ecx,dword ptr [eax+0xb0af60] ; entry[idx]+0x18 IMPL (0xb0af60 = base+0x18) ← ここ"}
+  - {target: -, status: hypothesis, text: "00516A67 je 0x516a9f"}
+  - {target: -, status: hypothesis, text: "00516A9F cmp byte ptr [eax+0xb0af58],0 ; entry[idx]+0x10 flagA"}
+  - {target: -, status: hypothesis, text: "00516AA6 je 0x516ad6"}
+  - {target: -, status: hypothesis, text: "00516AD6 test ecx,ecx ; impl == 0 を明示チェック"}
+  - {target: -, status: hypothesis, text: "00516AD8 je 0x516b2a ; → スキップ（impl=0 の 5 エントリと整合）"}
+  - {target: -, status: hypothesis, text: "00516AF3 call ecx ; ハンドラ本体を 8 引数で呼び出し"}
+  - {target: -, status: hypothesis, text: "00516AF5 add esp,0x20"}
+  - {target: -, status: hypothesis, text: "00516AF8 test al,al ; ハンドラの bool 戻り値を検査"}
+  - {target: -, status: hypothesis, text: "→ **`+0x18` は「実行時に `call` されるハンドラポインタ」であることが逆アセンブルで直接確認できる**。これが class3 3 件の「最小実装（ハンドラ）」判定の column 意味論的根拠。"}
+  - {target: -, status: hypothesis, text: "> **残点 R-a**: 上記 0x00516A5D の経路は直前に `cmp ecx,0x1e / ja 0x516acf`（→ `xor al,al; return 0`）があり **opid ≤ 0x1E（band1 = スクリプトイベント 31 種）に限定**される。class3 の opid（0x0152 / 0x011A / 0x0124 = band2 0x100–0x183）はこの経路を通り得ないため、**band2/band3 の実行時 `+0x18` 消費箇所は本タスクでは未同定**。絶対アンカー方式の走査では band2/band3 用アンカー（`base − 0xE1*0x28` / `base − 0xF5D*0x28` 系）は 0 件だった（後述 §e）。"}
+  - {target: -, status: hypothesis, text: "| `+0x18 impl` 参照 | 3/3 で **1 件ずつ**（他列 0） | テーブル参照は**無い**はず |"}
+  - {target: -, status: hypothesis, text: "| 1 | 0x005062b0 | EnableLinkedPathPoints | 2 / residual-thin | 156 | 2 / 1 / **有** | decompiled.c **未収載**・V70 dump 15 行 | 22 / 9 | 0 / 10 | ✓ `ret`@0x5062AF（pad_before=0＝int3 は無し・ただし前本体が ret で明示終了） | ✓ | 1 / 1 **FULL** | F / F | 1件 idx461 0x112A | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 2 | 0x005062d0 | DisableLinkedPathPoints | 2 / residual-thin | 156 | 2 / 1 / 有 | 未収載・dump 15 行 | 22 / 9 | 10 / 10 | ✓ `ret`@0x5062C5 | ✓ | 1 / 1 **FULL** | F / F | 1件 idx462 0x112B | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 3 | 0x00508180 | ToggleRefractionDebug | 2 / residual-thin | 180 | 2 / 0 / 有 | 未収載・dump 15 行 | 45 / 11 | 4 / 3 | ✓ `jmp`@0x508177 | ✓ | 0 / 0 **FULL** | F / F | 1件 idx121 0x015A | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 4 | 0x005022d0 | GameMode | 2 / call+return-forwarder | 207 | 3 / 1 / 無 | 未収載・dump 19 行 | 29 / 12 | 11 / 3 | ✓ `ret`@0x5022C4 | ✓ | 1 / 1 **FULL** | F / F | 1件 idx0 0x0000 | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 5 | 0x00502370 | GetDisabled | 2 / call+return-forwarder | 236 | 2 / 1 / 無 | 未収載・dump 13 行 | 26 / 10 | 1 / 6 | ✓ `ret`@0x50236E | ✓ | 1 / 1 **FULL** | F / F | 1件 idx198 0x1023 | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 6 | 0x00502390 | GetLocked | 2 / call+return-forwarder | 236 | 2 / 1 / 無 | 未収載・dump 13 行 | 26 / 10 | 6 / 6 | ✓ `ret`@0x502389 | ✓ | 1 / 1 **FULL** | F / F | 1件 idx168 0x1005 | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 7 | 0x005023b0 | GetLockLevel | 2 / call+return-forwarder | 236 | 2 / 1 / 無 | 未収載・dump 13 行 | 26 / 10 | 6 / 6 | ✓ `ret`@0x5023A9 | ✓ | 1 / 1 **FULL** | F / F | 1件 idx228 0x1041 | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 8 | 0x00504010 | OnYield_unused | 2 / call+return-forwarder | 374 | 3 / 1 / 無 | 未収載・dump 21 行 | 62 / 23 | 11 / 2 | ✓ `ret`@0x504004 | ✓ | 1 / 1 **FULL** | F / F | 1件 idx7 0x0007 | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "| 9 | 0x0050baa0 | GetPCSleepHours | 2 / call+return-forwarder | 221 | 3 / 0 / 無 | 未収載・dump 19 行 | 20 / 6 | 7 / 12 | ✓ `ret`@0x50BA98 | ✓ | 0 / 0 **FULL** | F / F | 1件 idx351 0x10BC | **[格上げ]** |"}
+  - {target: -, status: hypothesis, text: "`R4` は 532 エントリ全走査で該当 VA を `+0x18` に持つエントリが各 1 件（`+0x1C`/`+0x20` は 0）。"}
+  - {target: -, status: hypothesis, text: "| 0x005062b0 | `fun_005061b0` (L200475) | `fun_00506310` (L200510) | +256 / +96 |"}
+  - {target: -, status: hypothesis, text: "| 0x005062d0 | `fun_005061b0` (L200475) | `fun_00506310` (L200510) | +288 / +64 |"}
+  - {target: -, status: hypothesis, text: "| 0x00508180 | `fun_00507e60` (L201165) | `fun_005084a0` (L201238) | +800 / +800 |"}
+  - {target: -, status: hypothesis, text: "| 0x005022d0 | `fun_00502270` (L199077) | `fun_00502690` (L199097) | +96 / +960 |"}
+  - {target: -, status: hypothesis, text: "| 0x00502370 | `fun_00502270` (L199077) | `fun_00502690` (L199097) | +256 / +800 |"}
+  - {target: -, status: hypothesis, text: "| 0x00502390 | `fun_00502270` (L199077) | `fun_00502690` (L199097) | +288 / +768 |"}
+  - {target: -, status: hypothesis, text: "| 0x005023b0 | `fun_00502270` (L199077) | `fun_00502690` (L199097) | +320 / +736 |"}
+  - {target: -, status: hypothesis, text: "| 0x00504010 | `fun_00503c60` (L199891) | `fun_00504150` (L199917) | +944 / +320 |"}
+  - {target: -, status: hypothesis, text: "| 0x0050baa0 | `fun_0050b3e0` (L202480) | `fun_0050bb70` (L202515) | +1728 / +208 |"}
+  - {target: -, status: hypothesis, text: "- `{0x005062b0, 0x005062d0}` — `Enable/DisableLinkedPathPoints` 対（`push 1` / `push 0` のみ相違、呼出先は同一 `0x4e51f0`）"}
+  - {target: -, status: hypothesis, text: "- `{0x00502370, 0x00502390, 0x005023b0}` — `GetDisabled/GetLocked/GetLockLevel` 3 件族（V79 は呼出先 helper が `0x004f60e0` / `0x004f4760` / `0x004f47b0` と一件ずつ別と記載）"}
+  - {target: -, status: hypothesis, text: "- これらは「同じ型の定型ハンドラ族」であって、**片方が他方の断片（前関数に埋め込まれた残骸）ではない**。根拠: それぞれが独立の `ret` + int3 パディング境界を持ち、独立した `+0x18 impl` エントリ（1 件ずつ別の opid）としてテーブルから到達する。V79 §2.4 の「骨格重複 13 組 115 件・呼出先は一件ずつ全て別」との整合も取れる。"}
+  - {target: -, status: hypothesis, text: "| 0x005062b0 | (0) | 0 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x005062d0 | cc×8 | 10 | ✓（飽和表記 ≥8） |"}
+  - {target: -, status: hypothesis, text: "| 0x00508180 | cc×4 | 4 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x005022d0 | cc×8 | 11 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x00502370 | (1) | 1 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x00502390 | cc×6 | 6 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x005023b0 | cc×6 | 6 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x00504010 | cc×8 | 11 | ✓ |"}
+  - {target: -, status: hypothesis, text: "| 0x0050baa0 | cc×7 | 7 | ✓ |"}
+  - {target: -, status: hypothesis, text: "うち **6 件は実数が一致**（0 / 4 / 1 / 6 / 6 / 7）、**3 件（0x005062d0=10, 0x005022d0=11, 0x00504010=11）は飽和表記**のため V5 側に実数が無い。"}
+  - {target: -, status: hypothesis, text: "- ただし機械規則 R1–R4 は残り class2 89 件にもほぼ同様に成立する見込み（V80 で class2+3 = 101/101 が `+0x18` 一致済み）ため、"}
+  - {target: -, status: hypothesis, text: "**5/5 とも「正当な二重登録（opid 多義＝オペコード表の `+0x18` 共有）」。データ事故ではない。**"}
+  - {target: -, status: hypothesis, text: "| VA | V5 §3.1 の 2 行（行番号 = 表 idx / 名前 / CC前置 / 判定） | オペコード表 `+0x18`（idx / opid / name / alias / argn） | §4.1 一覧 | 実体 | **判定** |"}
+  - {target: -, status: hypothesis, text: "| 0x005007d0 | L152 `112 ShowSubtitle` cc×3 欠落 / L417 `519 ShowDialogSubtitles` cc×3 欠落 | 112 / 0x0151 `ShowSubtitle` (alias 無) argn=1 ＋ 519 / 0x1164 `ShowDialogSubtitles` argn=1 | L498 に **0x1164 のみ** | 本体 79 B / 30 insn / `ret`@0x50081E、pad_after 1 B（→0x500820）、pad_before 3 B | **正当（opid 多義）** |"}
+  - {target: -, status: hypothesis, text: "| 0x00500890 | L156 `116 OutputMemContexts` cc×2 / L170 `136 ResetMemContexts` cc×2（いずれも欠落） | 116 / 0x0155 `OutputMemContexts` (omc) **argn=1** ＋ 136 / 0x0169 `ResetMemContexts` (rmc) **argn=0** | **該当なし** | 本体 323 B / 84 insn / `ret`@0x5009D2、pad_after 13 B、pad_before 2 B | **正当（opid 多義）** ※意味論は §e R-c |"}
+  - {target: -, status: hypothesis, text: "| 0x00503e10 | L69 `4 OnEquip` cc×8 / L90 `28 OnActorEquip` cc×8（欠落） | 4 / 0x0004 `OnEquip` argn=1 ＋ 28 / 0x001C `OnActorEquip` argn=1 | L442 に **0x001C のみ** | 本体 113 B / 51 insn / `ret`@0x503E80、pad_after 15 B、pad_before 12 B | **正当（opid 多義）** |"}
+  - {target: -, status: hypothesis, text: "| 0x00503e90 | L70 `5 OnUnequip` cc×8 / L91 `29 OnActorUnequip` cc×8（欠落） | 5 / 0x0005 `OnUnequip` argn=1 ＋ 29 / 0x001D `OnActorUnequip` argn=1 | L444 に **0x001D のみ** | 本体 113 B / 51 insn / `ret`@0x503F00、pad_after 15 B、pad_before 15 B | **正当（opid 多義）** |"}
+  - {target: -, status: hypothesis, text: "| 0x0050d020 | L312 `375 AdvancePCSkill` cc×4 / L355 `434 ModPCSkill` cc×4（欠落） | 375 / 0x10D4 `AdvancePCSkill` (AdvSkill) argn=2 ＋ 434 / 0x110F `ModPCSkill` (ModPCS) argn=2 | L478 に **0x110F のみ** | 本体 956 B / 277 insn / `ret`@0x50D3DB、pad_after 4 B、pad_before 4 B | **正当（opid 多義）** ※意味論は §e R-d |"}
+  - {target: -, status: hypothesis, text: "- 5 件とも `+0x14 argdesc` / `+0x1C dispatcher` / `+0x20 cond` に**この VA を持つエントリは 0 件**（共有は `+0x18` のみ）。"}
+  - {target: -, status: hypothesis, text: "- 実体はいずれも **1 本の連続した本体**（データ断片の連なりではない）。`0x00503e10` と `0x00503e90` は台帳上で**隣接**（prev=0x00503e10 / next=0x00503f10）だが、本体 113 B 同士で、同一相対位置の即値 `push 2`（0x503E68）と `push 8`（0x503EE8）の差以外に違いがなく、/OPT:ICF による同一化ではなく **別オペコードの別ハンドラ**（同一本文ではない = exact_dup 0 組と整合）。"}
+  - {target: -, status: hypothesis, text: "`v005_ghidra_gaps_report.md` §3「impl フィールド (+0x18) のうち `FUN_{impl:08X}` がデコンパイルに存在しないもの」を本セションで**完全再現**:"}
+  - {target: -, status: hypothesis, text: "- §4.1「Impl Addr 一覧 (75件)」= `svm_495_miss_addrs` 由来の**別フィルタ 75 件** → 5 組のうち 4 組は 1 行のみ（0x005007d0→0x1164、0x00503e10→0x001C、0x00503e90→0x001D、0x0050d020→0x110F）、0x00500890 は 0 行。**これは欠落ではなく §4.1 の定義差**（75 件フィルタ）。"}
+  - {target: -, status: hypothesis, text: "| 0x005007D0 | 2 | **✓ idx 112, 519** | ShowSubtitle / ShowDialogSubtitles |"}
+  - {target: -, status: hypothesis, text: "| 0x00500890 | 2 | **✓ idx 116, 136** | OutputMemContexts / ResetMemContexts |"}
+  - {target: -, status: hypothesis, text: "| 0x00502270 | 2 | ✗（impl が decompiled.c に**存在**） | MenuMode / MenuMode（opid 0x0001 と 0x1024） |"}
+  - {target: -, status: hypothesis, text: "| 0x00503E10 | 2 | **✓ idx 4, 28** | OnEquip / OnActorEquip |"}
+  - {target: -, status: hypothesis, text: "| 0x00503E90 | 2 | **✓ idx 5, 29** | OnUnequip / OnActorUnequip |"}
+  - {target: -, status: hypothesis, text: "| 0x0050D020 | 2 | **✓ idx 375, 434** | AdvancePCSkill / ModPCSkill |"}
+  - {target: -, status: hypothesis, text: "| 0x00977C50 | **7** | ✗（impl が decompiled.c に**存在**） | TestCode / BeginTrace / ShowNameMenu / TrapUpdate / AddAchievement / StartMasterFileSeekData / DumpMasterFileSeekData |"}
+  - {target: -, status: hypothesis, text: "| 正当な二重登録（opid 多義）か | **正当**（5/5）。バイナリの `+0x18` が実際に 2 エントリで共有されており、V5 §3.1 の行キー（表 idx）が VA ではないための必然的な二重出力。 |"}
+  - {target: -, status: hypothesis, text: "| **R-a** | `+0x18` の**動的**消費箇所 0x00516A5D（`FUN_005169a0`）は `cmp ecx,0x1e / ja` で **opid ≤ 0x1E（band1）限定**。class3 の band2 opid（0x0152/0x011A/0x0124）および §b の 9 件の多く（0x1023/0x1005/0x1041/0x10BC/0x112A/0x112B/0x015A）が**実行時にどの箇所から `call` されるかは未同定**。アンカー走査では band2/band3 用のアンカー（`base − 0xE1*0x28` = 0xB08C38 系、`base − 0xF5D*0x28` = 0xAE48D8 系）は **0 件**。残る `+0x18` アンカーは 0x005E8725（entry374 固定）の 1 箇所のみ。 | 「+0x18 = ハンドラ」の column 意味論は 0x00516A5D で証明済みのため §a 判定は成立。ただし**個別ハンドラへの実到達経路**は未証明。 |"}
+  - {target: -, status: hypothesis, text: "| **R-c** | `0x00500890`（OutputMemContexts omc argn=1 / ResetMemContexts rmc argn=0）は**同一 impl を argn が異なる 2 コマンドで共有**し、本文は `s_OutputMemContexts_xls_00a4b818`（\"OutputMemContexts.xls\"）固定・`ResetMemContexts` 用の分岐が無い（本文 3,010 字を全確認）。 | 共有の**意味論**（rmc が omc と同じ動作になるのか、ゲート `FUN_004fae80` の引数差で分岐するのか）は未決。V5 の重複自体は正当（§c 判定は不変）。 |"}
+  - {target: -, status: hypothesis, text: "| **R-d** | `0x0050d020`（AdvancePCSkill / ModPCSkill、両方 argn=2）は 4,222 字・956 B の大本体を共有。Advance と Mod の差分が本体のどこにあるか（差異コードの所在）未特定。 | 同上。共有の意味論のみ未決。 |"}
+  - {target: -, status: hypothesis, text: "| **R-e** | §b で 9 件を [格上げ] とした機械規則（R1–R4）は **残り class2 89 件にも同様に適用可能**（V80 で 101/101 が `+0x18` 一致済み）。規則を適用するなら class2 はほぼ全数が「完全関数（＝薄いが自己完結）」になり、**class2 の呼称自体の再設計**が必要。本レポートは V79 の `v79_classified.csv` を書き換えない（成果物 1 ファイル制約）。 | V79 §5.2 の反映案（未適用・ユーザー判断待ち）と合わせて要判断。 |"}
+  - {target: -, status: hypothesis, text: "| **R-f** | V5 §3.1 の第 1 列は見出し `opid` だが実体は**表 idx（0 始まり 532 エントリの index）**。opid 0x00–0x1E 帯では idx==opid のため表上は区別できない（例: 行「112」は表 idx=112 / opid=0x0151）。 | 表の見出しラベルの誤記。V5 は既存ファイルのため**編集していない**（禁止事項）。 |"}
+  - {target: -, status: hypothesis, text: "| **R-g** | `cc×8` は「≥8 の飽和表記」と解して実測と突合した。§b の 9 件は **完全一致 6 / 飽和 3**（0x005062d0=10, 0x005022d0=11, 0x00504010=11 が V5 表記 `cc×8`）。§c の 5 件は **完全一致 3**（0x005007d0=3, 0x00500890=2, 0x0050d020=4）**/ 飽和 2**（0x00503e10=12, 0x00503e90=15 が `cc×8`）。飽和箇所は **V5 が実数を保持していない**ため厳密一致は確認不能。 | V5 の CC前置列は飽和値。厳密な再計算が必要なら §6-5 の通り probe_harness `rd()` を使う（.rdata末/.data 開始の −0x600 シフト既知バグは V77 で修正済）。 |"}
+値表: claims.tsv#5160-5273, targets.tsv
 
 # V94: v079§6 の境界・重複決着（class3 バイナリ確認 / 境界判例9件 / V5 重複5件）
 

@@ -7,6 +7,19 @@ targets: 0x5007d0, 0x500890, 0x503e10, 0x503e90, 0x50d020, 0x0004, 0x0005, 0x001
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| インストール先 | `C:\\Users\\hiroki.kogarumai\\.copilot\\chats\\2026-10-09\\improved-waffle-2dbf7451\\ghidra_12.1.4_PUBLIC` |"}
+  - {target: -, status: hypothesis, text: "| 1 | 5 | `DecompileCallback: Decompiling 00xxxxxx: Unable to read bytes at ram:…`（00555a80 / 00402dc0 / 005661e0 / 007c9f30 / 005c0440） | 単関数のデコンパイル可否のみ。ギャップ判定に無関係 |"}
+  - {target: -, status: hypothesis, text: "| 2 | 4 | `ExportDataDirectory: Invalid or missing function at 100754dc / 105f0c6c / 100dcd7c / 52e820e8` | PE エクスポート領域の不正 VA。対象外 |"}
+  - {target: -, status: hypothesis, text: "| `0x503e10` | 2 | 0x0004 OnEquip / 0x001C OnActorEquip | ghidra_missing |"}
+  - {target: -, status: hypothesis, text: "| `0x503e90` | 2 | 0x0005 OnUnequip / 0x001D OnActorUnequip | ghidra_missing |"}
+  - {target: -, status: hypothesis, text: "| `0x50d020` | 2 | 0x10D4 AdvancePCSkill / 0x110F ModPCSkill | ghidra_missing |"}
+  - {target: -, status: hypothesis, text: "| `0x5007d0` | 2 | 0x0151 ShowSubtitle / 0x1164 ShowDialogSubtitles | absorbed_suspect |"}
+  - {target: -, status: hypothesis, text: "| `0x500890` | 2 | 0x0155 OutputMemContexts / 0x0169 ResetMemContexts | absorbed_suspect |"}
+  - {target: -, status: hypothesis, text: "Ghidra **12.1.4 PUBLIC** の `analyzeHeadless` で `D:\\Cargo\\Ghidra\\temp\\OblivionStandalone.exe`（SHA256 `A8F31384…C2B7DC6`＝`Oblivion_Steam版\\Oblivion.exe` と一致）を新規解析し、本報告 §3.1 の362行を `getFunctionAt` / `getFunctionContaining` で走査した（`%TEMP%\\opencode\\gap_scan.csv`、8,433B）。"}
+  - {target: -, status: hypothesis, text: "- 重複: 362行 = 357ユニークVA（重複5 VA: 0x503e10 / 0x503e90 / 0x50d020 / 0x5007d0 / 0x500890）。"}
+  - {target: -, status: hypothesis, text: "Ghidra 本体は `C:\\Users\\hiroki.kogarumai\\.copilot\\chats\\2026-10-09\\improved-waffle-2dbf7451\\ghidra_12.1.4_PUBLIC`（**12.1.4 PUBLIC** / Java21）で利用可能となり、2026-10-24 19:38:29–19:44:52 に `analyzeHeadless` を完走した（分析353秒・自己申告352秒、`Analysis succeeded` / `Post-analysis succeeded` / `Save succeeded` / `Import succeeded` の4点取得、ERROR 0件・WARN 11件）。ギャップ362件の再ラベル化検証は**実施済み**で、**362/362 が `NO_FUNCTION`（`defined=0` / `contained=0`、`containing_name` 全行空）**＝新旧どちらの自動解析でも関数化されない（出典 `%TEMP%\\opencode\\gap_scan.csv`、V61）。旧記述「Ghidra 本体不在・未実施（TODO V23）」は**失効**。"}
+値表: claims.tsv#3198-3208, targets.tsv
 
 # V61 — analyzeHeadless 再解析とギャップ362件の再ラベル検証（実測レポート）
 

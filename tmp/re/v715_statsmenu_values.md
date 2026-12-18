@@ -51,6 +51,7 @@ claims:
   - {target: 0xFB1, status: hypothesis, text: "0xFB1 - 0xFAE = 3  -> user3 ; 0xFB5 - 0xFAE = 5 -> user7            # python 検算"}
   - {target: 005dc630, status: hypothesis, text: "- 関数: 行 builder `FUN_005dc630`（`0x5DC630`）、TileText render `FUN_00592390`（`0x592390`）、TileText vtable `0xA6AEC4`（slot+04 `0x592250`／slot+08 `0x592390`）、SetFloat `0x58CEB0`→impl `0x58CA00`、SetString `0x58CED0`→impl `0x58CA50`、trait 検索 `0x58B220`、GetString `0x588C10`、GetFloat `0x588BD0`、BSStringT 代入 `0x4028D0`、sprintf thunk `0x402E30`、AV base getter `0x5F1910`、player `0xB333C4`、vtable AV getter slot `+0x284`、trait 適用 `FUN_0058cf40`（`0x58CF40`）、menu loader `0x590420`、template 実体化 `0x585410`。"}
   - {target: 0xA6B1A4, status: hypothesis, text: "- データ: `0xA6B1A4` = `\"%0.f\"`（format）、`0xA379B4`（float 2.0）、`0xA3DDD8`（double）、`0xA2F7EC`（空文字列）、`0xA6A3D8`（trait 名 `\"string\"`）。"}
+値表: claims.tsv#38818-38860, targets.tsv
 
 # v715 — StatsMenu の値列（`0xFB1`）（採番 v715 / 効くチケット: #224 / t#021）
 

@@ -48,6 +48,7 @@ claims:
   - {target: 0x23, status: hypothesis, text: "- 妥当性チェック: ①対応表49件⇔class 名が既知 record sig（ARMO/BOOK/CLOT/CONT/DOOR/LIGH/MISC/STAT/WEAP/AMMO/SLGM/KEYM/SGST/LVLI/CREA/LVLC/ACTI/APPA/FURN…）と完全整合 — ②switch 14 値⇔inventory 品目（12 direct＋2 masked）— ③`cmp ecx,6 / 0x23`⇔`byte[obj+4]` の FormType 使用形 — ④`cmp eax,0x21`⇔v437 arg type 表 `0x21=Form Type` — ⑤chain caller が各1件⇔linear な single-use getter — ⑥ret-confirmed 3038 ≥ minseg=0x30 版2037（閾値単調性）— **六方向矛盾なし**。"}
   - {target: 0x21, status: hypothesis, text: "3. **branch target の identity は aligned decode で target 直前から取得** — `cmp eax,0x21` のように、target そのものが判定命令ならその場で意味が確定する（fun の中盤 decode は start を 0x40 ずらして試行）。"}
   - {target: 0x30, status: hypothesis, text: "5. **census の retro 精度（ret-confirmed）は閾値と組み合わせて必ず2×2 で測る**（0x30×ret=2037／0x10×ret=3038／0x10×raw=4749）— 単値引用は禁止。"}
+値表: claims.tsv#29094-29133, targets.tsv
 
 # v441 — FormType の直接証拠・flag B consumer chain・docs 欠落下限確定の裁定（V-441-1..3 完遂・派生残点第33弾）
 

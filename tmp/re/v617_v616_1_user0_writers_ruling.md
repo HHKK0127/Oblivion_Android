@@ -47,6 +47,7 @@ claims:
   - {target: 0xFAE, status: hypothesis, text: "- → **user0(0xFAE) は bool（1=false/2=true）的フラグ**の公算大。**v610 の「ページ index」読みは要再確認**（V-617-1）。"}
   - {target: 0x57B824, status: hypothesis, text: "- probe **u59_1**（2-1: `0x57B824..0x57B8DF`／2-2: `.text` 全域 322 件＋分類／2-3: 12 サイト表）・EXIT=0。"}
   - {target: 0xFAE, status: hypothesis, text: "- 2-2 厳密集計（`push 0xFAE` 直後が call）: setter 116 / getter 22 / その他 184。"}
+値表: claims.tsv#34413-34451, targets.tsv
 
 # v617 — V-616-1 遂行（2-1〜2-3）: builder caller は `user0==2.0` 判定・**user0 の書き手は 116 箇所以上（「builder 4 のみ」を否定）**・**「153」撤回**・12 サイト表
 

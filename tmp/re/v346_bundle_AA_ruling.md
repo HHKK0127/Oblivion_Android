@@ -24,6 +24,7 @@ claims:
   - {target: 0x4040E0, status: hypothesis, text: "- **C-10c（v345 随伴）**: 「0x4040E0 のノード割当候補 0x6BB260」は窓 bleed 帰属（実体=DirectInput8Create IAT スタブ）。ノード割当候補は **0x446CB0**（new(8)・callers 347）に差し替え（v345 §1 付随行・§4-2 は本節で上書き併記）。ハンドオフ索引 §3 も同時更新。"}
   - {target: 0x42BB90, status: hypothesis, text: "- 遡及不問: v345 §1-0x42BB90/0x4E4A10 の callers（992/1043）は境界検証併走の実測で汚染なし ✓（v345 の named-5 精緻化は row322 反映済）。"}
   - {target: 0x4040E0, status: hypothesis, text: "ai-todo: #119 note→complete・**#120 起票（v347+）**。台帳 row323（V323）・bak173・round_verify。STATE (bb)。memory/supermemory（不通時は滞留）。ハンドオフ索引 main_handoff_analysis_index.md §3/§5 更新（0x4040E0=リスト追加・node 割当 0x446CB0・0x6BB260=DI thunk・[Script+0xD4]=0x4129A0・0x4D7C50=NPC_ 述語）。"}
+値表: claims.tsv#25382-25397, targets.tsv
 
 # v346 — 次束AA（#119）: v344 §6＋v345 §4 静的残件 5 件の裁定＋レビュー（自己 probe 欠陥 2 の顕在化）
 

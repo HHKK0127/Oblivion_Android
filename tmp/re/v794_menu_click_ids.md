@@ -63,6 +63,7 @@ claims:
   - {target: 0x595FC0, status: hypothesis, text: "- **確定済み（実読）**: BookMenu（`0x595FC0`: id 0x1F/0x20、`0x595F30` へ）/ GenericMenu（id 分岐なし、`user0..6` 更新）/ StatsMenu（`0x5DCD70`: arg を 0..4 にクランプ→`user0`(0xFAE) 書き）/ RaceSexMenu（`0x5CC200`: id 0xA/0x5A/0x62、v793）。"}
   - {target: 0x60CF60, status: hypothesis, text: "- 走査器は生存: 8 stub を `0x60CF60`（`ret 0x8`）で正しく識別。同時に 39 を非 stub として `cmp` を抽出。**既知の実読値**（BookMenu 0x1F、RaceSexMenu 0x5A）が候補列に含まれる（手法の妥当性）。"}
   - {target: 0x3E8, status: hypothesis, text: "- 同じ抽出で `0x3E8`/`0x3E9`/`0x414`（class id 帯）が混入 → 「button id と class id の区別が必要」が観測できる。"}
+値表: claims.tsv#43661-43715, targets.tsv
 
 # v794 — 残りメニューの `[vtable+0xC]` が扱う id 集合
 

@@ -131,6 +131,7 @@ claims:
   - {target: 0x458771, status: hypothesis, text: "3. **保存側 bit7（N7）**: 残帯全走査で保存側 changeFlags の bit7 分岐は **0 件 [確定]**。実在は formatter 第 3 ゲート `test dl,dl / jns` @0x458771＝**`CHANGE_ACTOR_BASE_FULLNAME`（type 0x23/0x24）を新発見**（formatter jns は 3→4 件へ訂正）と SaveGame+0x18 bit7 の一時ラッチ @0x463966-0x4639A9。"}
   - {target: 0x40, status: hypothesis, text: "5. N2 caller1=`[SaveGame+0x40]` の 12B リスト（quiet=0）／caller2=SaveGame+0 マップ value[0]（quiet=1）＝R7 caller 側 [確定] 格上げ、N6＝`[+0x74]/[+0x78]` テーブルのペイロード参照 ID 解決ヘルパ（R6' 追認）、N8＝新 tail `<u16 size'(旧−Δ)><char><typeID>`+【bit23 のみ 4B key】+旧 payload[Δ:]（Δ=bit31 有 0x2C/無 0x1C）で alloc と数式一致、N9＝区画入口 型 gate 2 源 → bit29→22→21→20→19→Trespass に加え **`0x31` 区画 bit18 @0x456EEB = `CHANGE_DOOR_OPEN_DEFAULT_STATE`（bit18 二義）を新知見**。"}
   - {target: 0x1C, status: hypothesis, text: "6. **動的不足（実 .ess 待ち）**: N8 の Δ(0x1C/0x2C) 中身＝実 .ess 待ちのため動的照合未実施 [未確定]（v317 §7）。新規残件 11 → #85。"}
+値表: claims.tsv#22948-23070, targets.tsv
 
 # v315_v312_residuals.md — 次束E: v312 §3 新規残点 10 項（R1-R9＋R6'）の EXE 静的検証（L1・日本語報告）
 

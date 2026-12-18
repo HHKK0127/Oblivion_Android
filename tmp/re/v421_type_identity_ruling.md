@@ -50,6 +50,7 @@ claims:
   - {target: 00560920, status: hypothesis, text: "- **決定打の作り**: (i) `FUN_00560920` の decompiled 実読（chain walk）→ (ii) `0xB3CC5C` の name 実読（\"NiBlendInterpolator\"）＋link 先 pairs の thunk 実読で **gate＝is-a 判定と階層を確定** → (iii) **mangled TD 名（`.?AV…@@`）で vtable を RTTI 解決し slot4本の fn を両候補クラスで比較**（MTTC=pure getter 系 vs NiTC=create/setter 系）→ (iv) **create の `push 0x30/0x58` と ctor の vtable store 実読で2系統の型を確定**、flag の出所（`[mgr+0x6C]`=Cumulative）を machine で接続 → (v) MTTC 配列確保（ctor=0x6CBCB0・size 0x30）と consumer の slot38 呼出しで **配列要素＝blend＝consumer 受け手** を閉環 → (vi) port 側 seed と EXE LoadBinary の書き込み範囲を突合。"}
   - {target: 0x40, status: hypothesis, text: "- 妥当性チェック: ①gate の chain（NiBlendTransform/AccumTransform→NiBlendInterpolator）⇔create ctor の vtable⇔MTTC 配列 ctor — ②slot31 の `element[+8]` 名比較⇔epilogue の pointer 等値比較（同一 `[+0x40]` 配列）⇔`m_usNumInterps` count（v419） — ③flag=Cumulative⇔Cumulative 時に accum blend（論理整合）— ④port seed⇔EXE LoadBinary 書込範囲（+0/+4/+0xd）— **四方向矛盾なし**。"}
   - {target: 0x30, status: hypothesis, text: "3. **`push size`＋ctor の vtable store を読めば「配列要素/生成物の型」と sizeof が同時に決まる**（0x30→NiBlendTransformInterpolator・0x58→NiBlendAccumTransformInterpolator）。"}
+値表: claims.tsv#28397-28438, targets.tsv
 
 # v421 — edi（新規 data）と stride-48 配列要素の型照合と port `keyframe_data_index` 写像の裁定（V-405-2 完遂・派生残点第13弾）
 

@@ -50,6 +50,7 @@ claims:
   - {target: 00451310, status: hypothesis, text: "1. `FUN_00451310`（`FUN_00451580` が呼ぶ次ヘッダ処理）本体と、ロード側 GRUP スタック（`file+0x23c/+0x240/+0x244`）の完全な開閉状態機械【中】"}
   - {target: 0x34, status: hypothesis, text: "3. TESTopic `+0x34`＝`FUN_0052FBA0` 本体と、実行時 topic リスト `DAT_00b33a98+0x7c` の登録／解除 site（`FUN_0052F5D0` 系）【低】"}
   - {target: 0xC0, status: hypothesis, text: "- **groupType 7 は `'DIAL'` top の下のみ**（TESTopicInfo の `+0xC0` が、親が DIAL top でかつロード中の topic リストに自分が居る時のみ topic 子グループを開く）。DIAL/QUST/INFO の型 index は 57/61/58 で、基底 predicate の `case 7: type<0x39`（DIAL 未満）と組み合わせて検証できる。"}
+値表: claims.tsv#31544-31585, targets.tsv
 
 # v532 — REFR/Actor builder `FUN_004E0000` の jump table 実読（groupType 6/8/9/10 選択規則確定）・groupType 7 の label＝TESTopic formID（`FUN_005307D0` builder）・Road/LAND/PathGrid の builder・`FUN_0046AF50`＝formID 下24bit 一致判定・CELL `+0xBC` の分岐意味（V-532-1..3 完遂・旧残点 V-406-3 継続第62弾）
 

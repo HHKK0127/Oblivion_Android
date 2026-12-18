@@ -34,6 +34,7 @@ claims:
   - {target: 0x20, status: hypothesis, text: "2. **NaN/0 検証＋`DAT_` 連番デフォルト補正が「float 3float 群（3軸）」の目印** — **デフォルト3点セットが共通なら群が対**（`+0x20..+0x28` と `+0x2C..+0x34`）。"}
   - {target: 0xb, status: hypothesis, text: "3. **`param_1[N]` index 表記の `[10]`/`[0xb]` を byte offset に翻訳（`×4`）**して field 位置を対応させる（`[10]`＝`+0x28`）。"}
   - {target: 0x7C, status: hypothesis, text: "4. **band census の1行コピー代入（`*(dst+X)=*(src+Y)`）が field 経路（donor）を即確定**（`+0x7C→+0x104`）。"}
+値表: claims.tsv#30167-30192, targets.tsv
 
 # v482 — `FUN_004DF820` validate fn・`+0x28` 3float 群・`cell+0x104` donor＝`+0x7C` の裁定（V-482-1..3 完遂・旧残点 V-406-3/V-406-4 継続第12弾）
 

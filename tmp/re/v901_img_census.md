@@ -7,6 +7,32 @@ targets: 0x0008B60A, 0x00003AA3, 0x00005599, 0x0001C16C, 0x0001DB36, 0x0001F4C2,
 evidence: 本文参照
 created: 2026-12-14
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "0x0002457B Book3ValuableTheFirmament 0x00 27 27 1"}
+  - {target: -, status: hypothesis, text: "0x00024563 Book2CommonBookofDaedra 0x00 16 16 1"}
+  - {target: -, status: hypothesis, text: "0x00022B04 MQ05CommentariesV1 0x00 12 12 0"}
+  - {target: -, status: hypothesis, text: "0x00022B06 MQ05CommentariesV3 0x00 12 12 0"}
+  - {target: -, status: hypothesis, text: "0x0002457F Book3ValuableProvincesofTamriel 0x00 10 10 1"}
+  - {target: -, status: hypothesis, text: "0x00022B07 MQ05CommentariesV4 0x00 9 9 0"}
+  - {target: -, status: hypothesis, text: "0x0001DB36 TestToddFolio01 0x00 8 8 0"}
+  - {target: -, status: hypothesis, text: "0x00022B05 MQ05CommentariesV2 0x00 8 8 0"}
+  - {target: -, status: hypothesis, text: "0x000274EE Broadsheet01Assassination 0x01 7 7 1"}
+  - {target: -, status: hypothesis, text: "0x0002458C Book4RareNerevarMoonandStar 0x00 4 4 0"}
+  - {target: -, status: hypothesis, text: "0x0006BD47 Broadsheet01Doomstones 0x01 4 4 1"}
+  - {target: -, status: hypothesis, text: "0x00024579 Book2ReligiousTrialsofStAlessia 0x00 3 3 1"}
+  - {target: -, status: hypothesis, text: "0x00024593 Book4RareWatersofOblivion 0x00 3 3 1"}
+  - {target: -, status: hypothesis, text: "0x00003AA3 MS02TomeofUnlife 0x00 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x00005599 MQ06MysteriumXarxes 0x00 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x0001C16C MS12AkaviriDiary 0x00 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x000228F1 DAOghmaInfinium 0x00 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x00088935 testqabook 0x00 2 2 0"}
+  - {target: -, status: hypothesis, text: "0x0008B60A MQ06FakeMysteriumXarxes 0x02 2 2 2"}
+  - {target: -, status: hypothesis, text: "0x00098682 Broadsheet01BlackwoodCompany 0x01 2 2 2"}
+  - {target: -, status: hypothesis, text: "word IMG without '<IMG': 1 book(s) ['0x000243FE']"}
+  - {target: -, status: hypothesis, text: "0x0001F4C2 img=1 with_dims=1 desc=960"}
+  - {target: -, status: hypothesis, text: "0x0008B60A img=2 with_dims=2 desc=143"}
+  - {target: -, status: hypothesis, text: "0x000982EF img=1 with_dims=1 desc=644"}
+値表: claims.tsv#45870-45893, targets.tsv
 
 # v901 — BOOK 887 冊の `<IMG` 全数調査（#271 前段・read-only）
 

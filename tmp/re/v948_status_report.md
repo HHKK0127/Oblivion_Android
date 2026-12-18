@@ -39,6 +39,7 @@ claims:
   - {target: e55af92b, status: hypothesis, text: "- [注記] `esm_reader.cpp/.h` の `ReferenceData::worldspaceFormID` 追加（#293 修正の一部）は、並行レーンの `e55af92b` commit に同梱された。当方の `9e0c9114` は配置側 hunk のみ。データ欠落はなく、機能・判定への影響なし。"}
   - {target: 0x823B6, status: hypothesis, text: "- **旧 #293 判定（2026-12-16「Khajiit/Argonian 5/5 欠落」）は worldspace 不一致のため無効**。旧対象 M'desi `0x823B6` は SEWorld（WRLD 0x9f18, grid(-1,2)）、Adventurer `0x18FEE` は SETheFringe（WRLD 0x11f7b, grid(-9,-1)）。旧 evidence `docs/evidence/293/README.md` の初回計測節は歴史的記録として残し、先頭に無効・再検証 PASS を追記した。"}
   - {target: 0x174, status: hypothesis, text: "- #298 の未確認: `archive+0x174` ファイル種別マスクのビット定義、`0x42e8e0`/`0x42ea60`/`0x42de系` の上位サブシステム名、DLC BSA 複数ファイル名（`DLCShiveringIsles - Meshes.bsa` 等）の exe 内解決分岐、実機での 146 キー重複 lookup 観測（端末禁止レーン）。"}
+値表: claims.tsv#49493-49523, targets.tsv
 
 # 指示書 v3 進捗レポート（2026-12-17 ループ）
 

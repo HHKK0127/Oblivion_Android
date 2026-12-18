@@ -23,6 +23,7 @@ claims:
   - {target: 0x000982EF, status: hypothesis, text: "0x000982EF  512x690   IMG at 33  同上・幅も 510 超（代表）"}
   - {target: 0x000228F1, status: hypothesis, text: "0x000228F1  490x650   IMG at 0   650 < 680（白紙の対象外）"}
   - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3  490x650   IMG at 0   同上"}
+値表: claims.tsv#50148-50161, targets.tsv
 
 ## 追記2（R1 の合計式は未決・オラクルは書かない）
 

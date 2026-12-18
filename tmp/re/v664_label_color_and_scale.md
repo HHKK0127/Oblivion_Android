@@ -7,6 +7,102 @@ targets: 0x387, 0xFA7, 0x58CEB0, 0xFCC, 0xFCD, 0xFCE, 0x5905F0, 0xa40098, 0x385,
 evidence: 確定(データ)
 created: 2026-12-03
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "併せて 960x480 で `layoutScale=0.439` になる変換規則を確定する。"}
+  - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、image base `0x400000`）"}
+  - {target: -, status: hypothesis, text: "属性名↔ID 表は `FUN_0058A1C0`（223 エントリ、各 `push id; push name; mov ecx,esi; call 0x58A0A0`）。色に関係する行（`D:\\re\\v664_probe4.py` / `v664_p4out.txt`）:"}
+  - {target: -, status: hypothesis, text: "| `alpha` | `0xFA7` | `red` | `0xFCC` |"}
+  - {target: -, status: hypothesis, text: "| `green` | `0xFCD` | `blue` | `0xFCE` |"}
+  - {target: -, status: hypothesis, text: "| `font` | `0xFD3` | `depth` | `0xFAB` |"}
+  - {target: -, status: hypothesis, text: "チケットの仮説 `0xFB7`/`0xFB8`/`0xFB9` は誤り（表ではそれぞれ `user9`/`user10`/`user11`）。色は `0xFCC`/`0xFCD`/`0xFCE`（RGB）＋ `0xFA7`（alpha）。"}
+  - {target: -, status: hypothesis, text: "`red`/`green`/`blue`/`alpha` は float の trait で、下限 0・上限 255。同種の色は LoadingMenu で `RGB(117,59,33)`（既存 memory `STATE.md:4521`）のように 0..255 で書かれる。trait setter は `0x58CEB0`（float, `push id; push value; mov ecx,obj; call`）と `0x58CED0`（string）。"}
+  - {target: -, status: confirmed, text: "00582029 d9059800a400 fld dword ptr [0xa40098] ; = 255.0f"}
+  - {target: -, status: hypothesis, text: "00582030 68a70f0000 push 0xfa7 ; alpha"}
+  - {target: -, status: hypothesis, text: "0058203a e871ae0000 call 0x58ceb0 ; SetTraitF(alpha, 255.0)"}
+  - {target: -, status: hypothesis, text: "0058203f d9059800a400 fld dword ptr [0xa40098]"}
+  - {target: -, status: hypothesis, text: "00582049 68cc0f0000 push 0xfcc ; red"}
+  - {target: -, status: hypothesis, text: "00582050 call 0x58ceb0 ; SetTraitF(red, 255.0)"}
+  - {target: -, status: hypothesis, text: "0058205f 68cd0f0000 push 0xfcd ; green"}
+  - {target: -, status: hypothesis, text: "00582066 call 0x58ceb0 ; SetTraitF(green, 255.0)"}
+  - {target: -, status: hypothesis, text: "00582075 68ce0f0000 push 0xfce ; blue"}
+  - {target: -, status: hypothesis, text: "0058207c call 0x58ceb0 ; SetTraitF(blue, 255.0)"}
+  - {target: -, status: confirmed, text: "- `0xA40098` = `00007f43` = **255.0f**。→ 既定は `red=green=blue=alpha=255.0`（不透明の白）。"}
+  - {target: -, status: hypothesis, text: "- 同 ctor は `visible=1.0`（`0xFA1`）、`x=y=0`（`0xFAD`/`0xFAC`）、`depth=[0xA342A0]`、`width=height=[0xA56670]`、`filename=\"…\"`（`0xFE6`）も同時に設定する。＝**定数による既定**で、親からの継承ではない。"}
+  - {target: -, status: hypothesis, text: "- 色 trait の id = `red`=`0xFCC` / `green`=`0xFCD` / `blue`=`0xFCE` / `alpha`=`0xFA7`。値域 = 0..255。判定: 確定（命令＋データで確認）。"}
+  - {target: -, status: hypothesis, text: "- 未指定時のフォールバック = **定数 255（`0xA40098`）**。親継承ではない（`FUN_00581CC0` が生成時に設定）。判定: 確定（命令で確認）。"}
+  - {target: -, status: hypothesis, text: "- **`alpha` と色の混同回避**: template 102 の `image`（L484）の `alpha` は要素不透明度で、ラベル色ではない。→ 別 trait であることを確認（`alpha`=`0xFA7` は要素にもテキストにも付く汎用 trait）。判定: PASS（命令で確認）。"}
+  - {target: -, status: hypothesis, text: "- 1280x960 → `layoutScale=1`、origin `(100,195)`。"}
+  - {target: -, status: hypothesis, text: "- 1920x1080 → `layoutScale=1.125`、letterbox x offset `240`、origin `(352.5, 219.375)`。"}
+  - {target: -, status: hypothesis, text: "**(d) EXE 側に 1280x960 を倍率の基準とする定数は見当たらない（データで確認）**"}
+  - {target: -, status: hypothesis, text: "`v664_probe2` の全走査: f32 `1280.0`（`0000a044`）と `960.0`（`00007044`）はともに **コード即値（`.text`）として 0 件**（.data に 1 件ずつのみ）。`0xA40098=255.0` のような描画定数はあるが、1280/960 は UI 倍率の基準として即値参照されない。メニュー XML は絶対 px（`<x>70</x>` 等）＋ `screen()`（`0x138E`）で配置され、基準解像度そのものは EXE に定数として無い。"}
+  - {target: -, status: hypothesis, text: "- 基準解像度 = **1280x960**。出所 = port の定数（`race_sex_panel.h:393-394`）で、アプリ既存規約（`ui_inventory_panel`、spec §9.5、`docs/chargen_ui_spec.md:242` `[確定(データ)]`）に追従。INI/GMST/EXE 定数由来ではない。判定: 確定（ソースで確認）。"}
+  - {target: -, status: hypothesis, text: "- 960x480 の算出 = `min(960/1280, 480/960) = min(0.75, 0.5) = 0.5`。判定: 確定（算出）。"}
+  - {target: -, status: hypothesis, text: "- 1280x960（4:3、基準と同じ）→ `0.75` と `1.0` のどちらも拘束せず `1.0`。"}
+  - {target: -, status: hypothesis, text: "- 1920x1080（16:9、横長）→ `min(1.5, 1.125) = 1.125`。横 `1.5` > 縦 `1.125` なので**縦（height）基準**で、x に letterbox offset `(1920-1280*1.125)/2 = 240` が乗る。"}
+  - {target: -, status: hypothesis, text: "- **0.439 の算出式は未確定**。port の規則で 960x480 は `0.5` になり、`0.439` は `min(960/1280, 480/960)` では出ない。候補（いずれも裏付けなしの算術メモ）:"}
+  - {target: -, status: hypothesis, text: "- リポジトリ・EXE のいずれにも `0.439` を layoutScale として生む式・定数は見つからない（`D:\\re` と repo 全走査）。「960x480 → 0.439」は port の現行規則と一致しない。判定: **未確定**（0.439 の出所が repo/EXE に無い）。"}
+  - {target: -, status: hypothesis, text: "`D:\\re\\v664_probe11.py` / `v664_p11out.txt`: 全 `SetTraitF`（`0x58CEB0`）呼び出し 1767 サイトを走査し、直前に push された trait id が `red`(`0xFCC`)/`green`(`0xFCD`)/`blue`(`0xFCE`) のものを列挙した。ヒットする関数は以下のみ:"}
+  - {target: -, status: hypothesis, text: "| red/green/blue/alpha | `FUN_00581CC0` | `0x582050/66/7C`, `0x58203A` | **カーソル** 'Cursor'（`Menus\\Misc\\cursor.dds`）の既定 = 255 |"}
+  - {target: -, status: hypothesis, text: "| red | `0x5905F0`(TileText vt+0x2C) | `0x59061A` | 255（後述） |"}
+  - {target: -, status: hypothesis, text: "| red/green/blue | `FUN_00591D40`(TileRect vt+0x04) | `0x591D6A/80/96` | 255, alpha=0 |"}
+  - {target: -, status: hypothesis, text: "| red/green/blue | `FUN_00592250`(TileText vt+0x04) | `0x59228B/A1/B7` | **117/59/33**, alpha=255 |"}
+  - {target: -, status: hypothesis, text: "すべて生成時定数。`mouseover`/`enabled`/`disabled`/`user13` を条件に RGB を設定するサイトは 0。状態変化（`mouseover`・`user13`）で書き換わる色系 trait は **`alpha`(`0xFA7`) のみ**。"}
+  - {target: -, status: hypothesis, text: "`D:\\re\\v664_probe7.py` / `v664_p7out.txt`（`FUN_00592390` 全 0x592390..0x592A70 を walk）。色の取り出しは次の一箇所だけ:"}
+  - {target: -, status: hypothesis, text: "005924BB push 0xfcc ; call 0x588b80 ; HasTrait(red)"}
+  - {target: -, status: hypothesis, text: "005924CB push 0xfcc ; call 0x588bd0 ; GetTraitF(red) (無ければ fldz=0)"}
+  - {target: -, status: hypothesis, text: "005924DB push 0xfcd / 005924FF push 0xfce / 00592523 push 0xfa7 ; 同型で green/blue/alpha"}
+  - {target: -, status: hypothesis, text: "00592541 push 0xfa7 ; call 0x588bd0 ; alpha（後段で RGB との比演算に使う）"}
+  - {target: -, status: hypothesis, text: "同関数が読む状態系 trait は `clips`(`0xFC8`→`[esi+0x2c]|=0x200`)、`ishtml`(`0xFD8`)、`visible`(`0xFA1`)、`pagenum`(`0xFD7`)/`pagecount`(`0xFEF`) のみで、いずれも RGB/alpha に乗算・加算しない。`mouseover`(`0xFDD`) は `FUN_00592390` に現れない（後述 (e)）。→ ラベル色は element 自身の `red`/`green`/`blue`/`alpha` trait のみで決まる。状態の入力は無い。"}
+  - {target: -, status: hypothesis, text: "`<text>`（typecode `0x387`）の生成連鎖は一意:"}
+  - {target: -, status: hypothesis, text: "FUN_00590330 (0x590369) → FUN_005902A0 (0x5902EB) → FUN_0058FEC0 (0x58FEFF) → FUN_0058FD90 ; TileText ctor"}
+  - {target: -, status: hypothesis, text: "00590377 mov edx, dword ptr [esi] ; esi = 生成した要素"}
+  - {target: -, status: hypothesis, text: "00590379 mov eax, dword ptr [edx + 4] ; slot +4"}
+  - {target: -, status: hypothesis, text: "0059037C push 0 / 0059037E push 0 / 00590380 push ebp"}
+  - {target: -, status: hypothesis, text: "00590381 mov ecx, esi"}
+  - {target: -, status: hypothesis, text: "00590383 call eax ; ← 既定値設定"}
+  - {target: -, status: hypothesis, text: "`TileText` の vtable は `0xA6AEC4`（RTTI 実測 `.?AVTileText@@`、`v664_probe15.py`）。slot+4 = `FUN_00592250`（`0x592250`）。この本体（`v664_p9out.txt`）:"}
+  - {target: -, status: hypothesis, text: "00592269 push 0xa36430 (\" \"); push 0xfde(string); call 0x58ced0 ; SetString(\" \")"}
+  - {target: -, status: hypothesis, text: "0059227A fld [0xa6b1a0]=117 ; push 0xfcc ; call 0x58ceb0 ; red = 117"}
+  - {target: -, status: hypothesis, text: "00592290 fld [0xa6b19c]=59 ; push 0xfcd ; call 0x58ceb0 ; green = 59"}
+  - {target: -, status: hypothesis, text: "005922A6 fld [0xa6b198]=33 ; push 0xfce ; call 0x58ceb0 ; blue = 33"}
+  - {target: -, status: hypothesis, text: "005922BC fld [0xa40098]=255 ; push 0xfa7 ; call 0x58ceb0 ; alpha = 255"}
+  - {target: -, status: hypothesis, text: "**節1(c) の `FUN_00581CC0` は誤同定**。同関数は `'Cursor'` タイル（`Menus\\Misc\\cursor.dds`、`v664_p6out.txt` 0x581F91/0x581FE7）を作るカーソル初期化で、テキストではない。節1(c) の「text tile ctor = FUN_00581CC0 → 既定 255」は根拠不成立。"}
+  - {target: -, status: hypothesis, text: "- `mouseover`(`0xFDD`) の使用関数はメニュー固有群のみ（`v664_probe8.py`: `FUN_0057D730`/`FUN_0057F9F0`/`FUN_00580BA0`/`FUN_005821F0`/`0x5821F0` …）。汎用タイル layout `FUN_00592390` には現れない。"}
+  - {target: -, status: hypothesis, text: "- `disablefade`(`0xFA9`) は `FUN_0057EA20` のみ。同関数はフェード中に `visible`(`0xFA1`) と `alpha`(`0xFA7`) を操作し、RGB は触らない（`v664_probe8.py`）。"}
+  - {target: -, status: hypothesis, text: "`FUN_00592390` の後段（`0x592523`-`0x592617`）は D=255.0（`[0xa3ddd8]` 実測 f64=255.0）と alpha を係数に RGB を再構成する（`fdiv` 連鎖）。alpha=255 では恒等（0x5925E0 付近の出力は入力 RGB のまま）。**状態値はこの計算の入力に一切ならない**。"}
+  - {target: -, status: hypothesis, text: "EXE 内の色名文字列を全走査（`v664_probe` 経由）: メニュー汎用の `iTextColor*` 等は存在しない。あるのは `rDebugTextColor:Menu`（INI 登録、ファイルオフセット 6715972、既定 `0xFFFBE9FF` = デバッグテキスト専用、`tmp/re/v209_rdebugtextcolor.md`）。メニュー文字色は element trait（無指定時は (c) の既定 (117,59,33)）で決まる。"}
+  - {target: -, status: hypothesis, text: "- TileText vtable+0x2C = `0x5905F0` も RGB/alpha=255 を設定する（fact (a) 表）。生成経路（+0x04）とは別の白設定メソッドで、呼び出し元は静的検索で 0 件。用途（サブクラス／特定メニュー／リセット）は**未確定**。"}
+  - {target: -, status: hypothesis, text: "- alpha → RGB の厳密式（premultiply `R·α/255` か unpremultiply `R·255/α` か）は未確定（`0x592523`-`0x592617` の x87 スタックを静的追跡で確定できず。`v664_probe25.py` の模擬は不一致）。ただし **alpha=255 では恒等**なので本追補の結論（既定色・コントラスト）には影響しない。"}
+  - {target: -, status: hypothesis, text: "- fact (a) の走査は `SetTraitF` 直前に push された **即値/即値ロード** の色 id（`0xFCC/0xFCD/0xFCE`）を対象とする。trait id・値を完全に実行時計算する色書込み（例: テーブル経由）は静的に捕捉できない（該当サイトは今回未検出）。"}
+  - {target: -, status: hypothesis, text: "- この `<image>` に `<red>/<green>/<blue>/<alpha>` は無い → 既定（白 tint）。→ 背景色は**絵柄自身の画素**で決まる。TileImage の既定値メソッド（vtable+4 = `FUN_00590F80`）は rgb/α を `[0xA40098]`=255.0 に設定する（`v664_p36out.txt`）。"}
+  - {target: -, status: hypothesis, text: "- `label-region-compare.png`（680x160）を復号して集計（本 probe）。支配色は `(61,61,73)` で左 28240/43776 = 64.5 %、右 28112/43776 = 64.2 %。勾配の無い**単一色**。"}
+  - {target: -, status: hypothesis, text: "**(c) `<text>` 全件の ctor 経路 ＝ 7/7 が `text`→0x387→TileText の唯一経路（命令＋データで確認）**"}
+  - {target: -, status: hypothesis, text: "| `rect` | `0x385` | `3d` / `nif` | `0x388` |"}
+  - {target: -, status: hypothesis, text: "| `image` | `0x386` | `window` | `0x38b` |"}
+  - {target: -, status: hypothesis, text: "| **`text`** | **`0x387`** | `template` | `0x3e7` |"}
+  - {target: -, status: hypothesis, text: "名前解決は同一のグローバル記号表: 登録 `FUN_0058A0A0(name, code)`（bucket `0xb3b0b0`/`0xb3b0b4`、先頭文字で振り分け）と参照 `FUN_00588EF0(name)`（同じ bucket を `__mbsicmp` で照合し `[edi]` を返す）が同一表を使う（`v664_p35out.txt`）。→ パーサはこの表でタグ名→code を引く。"}
+  - {target: -, status: hypothesis, text: "型コード→クラスのファクトリ `FUN_005902A0`（`v664_p26out.txt`）: `eax=code-0x385; if(eax>6) return 0; jmp jump[0x590314+eax*4]`。jump table（`v664_p27out.txt`）:"}
+  - {target: -, status: hypothesis, text: "| `0x387` | `FUN_0058FEC0` → `FUN_0058FD90`（TileText ctor、`[esi]=0xA6AEC4`） |"}
+  - {target: -, status: hypothesis, text: "| `0x385` | `FUN_00590070`（rect 系） |"}
+  - {target: -, status: hypothesis, text: "| `0x386` | `FUN_00590000`（TileImage） |"}
+  - {target: -, status: hypothesis, text: "| `0x388` | `0x58FF50`（Tile3D） |"}
+  - {target: -, status: hypothesis, text: "- `race_sex_menu.xml` の `<text>` は **7 件**（L48 `race_name` / L339 `button_label` / L347 `button_text` / L464 `toggle_label` / L490 `toggle_value` / L615 `slider_label` / L686 `race_template_text`）。全件タグ `text` → code `0x387` → **TileText の唯一経路**。"}
+  - {target: -, status: hypothesis, text: "- 生成直後に `FUN_00590330` が vtable+4 を呼ぶ（0x590377 `mov eax,[edx+4]; call eax`）→ TileText slot+4 = `FUN_00592250`（既定 `(117,59,33)`/α255）。**全 7 件に通る**。"}
+  - {target: -, status: hypothesis, text: "- `TileRect` vt+0x04 = `FUN_00591D40` が担うのは code `0x385`（`rect`）のみ。`<text>` は `0x387` なので `FUN_00591D40` には到達しない。"}
+  - {target: -, status: hypothesis, text: "トグル矢印の `<alpha>`（`race_sex_menu.xml` L484-488 / L522-526）= `copy 128 → onlyif(user13) → add 128`。演算子 id（`FUN_0058A1C0` 登録、`v664_p34out.txt`）: `copy`=`0x7D1` / `add`=`0x7D2` / `onlyif`=`0x7E5` / `onlyifnot`=`0x7E6`。"}
+  - {target: -, status: hypothesis, text: "**(e) `vt+0x2C = 0x5905F0` ＝ 隣の Tile3D vtable の slot+0x04（命令で確認）**"}
+  - {target: -, status: hypothesis, text: "TileText vtable `0xA6AEC4` は **7 slot（+0x00..+0x18）**で終わり、直後 +0x1C はクラス名文字列 `\"TEXT\"`（`0xA6AEE0`、slot+0x10 の getter `FUN_0058FE40` が返す）（`v664_p26out.txt`）。"}
+  - {target: -, status: hypothesis, text: "- `0x5905F0` は `0xA6AEC4+0x2C = 0xA6AEF0` ＝ **隣の vtable `0xA6AEEC`（RTTI `.?AVTile3D@@`）の slot+0x04**。`0x5905F0` を格納する dword は `0xA6AEF0` の 1 箇所のみ（`v664_p26out.txt` 末尾）。"}
+  - {target: -, status: hypothesis, text: "- → 「vt+0x2C」は vtable の外（隣の vtable）を読んだ誤り。Tile3D（code `0x388`）の既定値メソッドであって、TileText のメソッドではない。`<text>`（`0x387`）が `0x5905F0` を通る経路は存在しない。TileText の既定値は vtable+4 の `FUN_00592250` で確定。"}
+  - {target: -, status: hypothesis, text: "- `<text>` 網羅: **7/7** が `text`→`0x387`→TileText の唯一経路、既定 `(117,59,33)`。TileRect / `0x5905F0` は通らない。確定（命令＋データで確認）。"}
+  - {target: -, status: hypothesis, text: "- **明示色メニューが既定を上書きする**: ContainerMenu カテゴリ見出しは `<red>51</red><green>79</green><blue>142</blue>`（追補の引用、`container_menu.xml` L693-695）。タグは同じ `text`→`0x387`→TileText（既定 117,59,33 を先に設定）で、XML の SetTraitF が後から上書きする。→ ctor は変わらず、値だけ置換。判定: PASS（データ＋命令で確認）。"}
+  - {target: -, status: hypothesis, text: "- **`text` と `rect` の取り違えなし**: 名前表は `text`=`0x387` / `rect`=`0x385` を別 code に割当て、ファクトリも別経路（TileText / rect 系）。`<text>` に TileRect 既定（`FUN_00591D40`。rgb=255,α=0）が入る余地は無い。判定: PASS（データ＋命令で確認）。"}
+  - {target: -, status: hypothesis, text: "- **`onlyif`（id `0x7E5`）の EXE 演算子実装の直接逆アセンブルは未完**。本節の意味論は「名前表で onlyif=0x7E5 を確認」＋「port interpreter の RE 記述（累算器ゲート）とゲームの『無効矢印は半透明』挙動」による。演算子本体の静的トレースは別途。"}
+  - {target: -, status: hypothesis, text: "- `label-region-compare.png` の crop は 680x160（左右＋中央赤帯）で、device.md の計測矩形 `x=340..420, y=200..240` とは寸法が一致しない。median の絶対値は crop 依存。本節は「median が背景支配」という**切り分け**を示すもので、絶対値の一致は主張しない。"}
+  - {target: -, status: hypothesis, text: "- 2026-12-02 probe1–6（`D:\\re\\v664_probe*.py` / `*_out.txt`）。色系 trait（`red`=`0xFCC`/`green`=`0xFCD`/`blue`=`0xFCE`/`alpha`=`0xFA7`）と text 既定色（`FUN_00581CC0`→`0xA40098`=255.0f）を同定。port の変換規則（`min(sw/1280, sh/960)`、letterbox、float、共通）を確認。0.439 は未確定。"}
+  - {target: -, status: hypothesis, text: "- 2026-12-03 追補節を追加。状態別色上書きを描画命令側で確認/反証（probe7–25、`D:\\re\\v664_probe*.py`）。RGB は状態で変わらず alpha のみ状態依存、かつ `<text>` 既定色は白でなく `RGB(117,59,33)`（TileText vt+0x04 = `FUN_00592250`、生成 `FUN_00590330` が呼ぶ）と確定。節1(c) の `FUN_00581CC0` は誤同定（カーソル）。"}
+  - {target: -, status: hypothesis, text: "- 2026-12-03 追補2 を追加（probe26–36、`D:\\re\\v664_probe2[6-9].py` / `v664_probe3[0-6].py`）。背景の出所（原作 = `Menus\\GenericBackground\\center_background.dds`、実機 `(62,62,73)` は port の solid／PNG 復号）、グリフ直下コントラスト（原作 7.19:1、port 1.41:1、median は背景支配）、`<text>` 全 7 件の唯一経路（`text`→`0x387`→TileText、名前表と factory jump table）、alpha 無効時 128、`0x5905F0` = 隣の Tile3D vtable slot+0x04 を確定。追補の 1.21:1 を訂正。"}
+値表: claims.tsv#36320-36413, targets.tsv
 
 # v664 — ラベル色とキャンバス変換（色値と変換規則）
 

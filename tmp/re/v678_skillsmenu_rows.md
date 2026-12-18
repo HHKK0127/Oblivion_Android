@@ -148,6 +148,7 @@ claims:
   - {target: 0x0C, status: hypothesis, text: "skills AV 0x0C..0x20 count = 21 ; attrs AV 0x00..0x07 count = 8"}
   - {target: 005d6390, status: hypothesis, text: "- 関数: builder `FUN_005d6390`（`0x5D6390`、mode 分岐 `0x5D653A`）、行 builder `FUN_005d6270`（`0x5D6270`）、AV 変換 `FUN_00565be0`（`0x565BE0`）+ jump table `0x565C30`、AV 名 getter `FUN_00565cc0`（`0x565CC0`）、テンプレート正引き `0x585410`（`strcmp 0x98262d`）、リスト挿入 `0x416650`、文字列設定 `0x4028d0`。"}
   - {target: 0xA6D758, status: hypothesis, text: "- データ/定数: `0xA6D758`（`chargen_skill_template`）、`0xA2F928`（double 1.0）、`0xA379B4`（float 2.0）、`0xA46C30`（float 3.0）、`0xB0A1A8`（AV 名テーブル 73 件）、`0xB12758`/`0xB12868`（AV info ポインタ配列 BSS）、`0xB385D8`/`0xB385E0`/`0xB385E8`/`0xB38630`/`0xB38638`/`0xB38640`（見出し GMST スロット）、`0xB333C4`（player）、`0xB33A98`（データハンドラルート、+0x8C = 星座リスト）。"}
+値表: claims.tsv#37585-37724, targets.tsv
 
 # v678 SkillsMenu（`0x408`）の行定義（R9 / 採番 v678 / 効くチケット: **#224**）
 

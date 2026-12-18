@@ -173,6 +173,7 @@ claims:
   - {target: 0x44DCA8, status: hypothesis, text: "- 手法: `objdump_text.txt` / `addr_index.tsv` の grep と slice 読み。関数境界は「`int3` パディング直後の命令」を python で走査。ジャンプテーブル（`0x44DCA8` / `0x44DC44`）と PE セクションは python で EXE を直接読み。書き込みなし。"}
   - {target: 0x44D9CC, status: hypothesis, text: "- 本稿の新規: EYES リストの書き手 `0x44D9CC`、HAIR/EYES の `DATA`→`+0x48`/`+0x30` 束縛（`0x46BBB0` size=1）、ClassMenu 一覧の充填元 `0x44D9AA`（型 5）。"}
   - {target: 0x51BEC0, status: hypothesis, text: "- v725: **CLAS playable bit0 の読みは getter `0x51BEC0` の 7 site に集約**（`0x44D16A`/`0x505824`/`0x596BF6`/`0x597373`/`0x597407`/`0x597651`/`0x5DC138`）、**21/111 の選別は `FUN_00597340`（ClassMenu `0x406`）の `0x59737A je`**、**HAIR.DATA は 1 byte（`+0x48`）で bit3 は色名ラベル抑制のみ（候補除外なし）**、**EYES.DATA は `+0x30` の bit0、グローバル EYES リストは `0x44D950` 型 8 → `lea [edi+0x3c]` で ESM ロード時に構築**（v691 U-2 の「read のみ」を訂正）。残: `+0x30` 束縛の間接経路・`0xB33A98` の RTTI 名・v660 A1/A2。"}
+値表: claims.tsv#39821-39985, targets.tsv
 
 # v725 — CLAS playable bit の読み出し全量 / HAIR bit3 / EYES 残差
 

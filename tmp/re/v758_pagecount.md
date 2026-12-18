@@ -95,6 +95,7 @@ claims:
   - {target: 0xfef, status: hypothesis, text: "- 本便: `push 0xfef` census（objdump 全域 2 件）、`0x5928FE`/`0x5928E5`/`0x5927CF` 実読、`esp` 相対算術（直線区間）、`0x578c10`/`0x578960` 本体（zword）、`0x58A0A0` 本体、`push 0xfd7` census（2 件）。"}
   - {target: 0x5926A4, status: hypothesis, text: "- 前提: v740（分岐条件 `0x5926A4..0x5926B6` / `0x58CEB0`=SetFloat / tail `0xFCB`/`0xFCA`）、v741（`0xFD8`=ishtml / `0x578C10` 常に AL=1）、v721（render `0x592390` の trait 列）、v185（name ptr `0xA6A43C`=`pagecount`）、`trait_reg.txt` / `trait_names.tsv`。"}
   - {target: 0xFEF, status: hypothesis, text: "- **結論: `0xFEF`(pagecount) の producer は `TileText::render` `0x5928FE` の 1 件のみ（値 = 構造体 `P` の +0x2C、`0x578960` が `P+0x0C` を転記）、consumer は 0 件。行数/wraplines/子要素数の計数は無い。** `tmp/re/v756_pagenum.md` は存在せず引用不可。"}
+値表: claims.tsv#41949-42035, targets.tsv
 
 # v758 — trait `0xFEF`（`pagecount`, id 4079）の producer / consumer 確定
 

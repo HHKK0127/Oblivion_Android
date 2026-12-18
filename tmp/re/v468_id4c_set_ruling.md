@@ -26,6 +26,7 @@ claims:
   - {target: 0x24, status: hypothesis, text: "- 妥当性チェック: ①`param_1+9`⇔byte `+0x24`（`int*`＝4byte index）— ②`virtual+0x170()`⇔`DAT_00B35EB8` 比較（識別子判定）— ③`elem[10]`⇔float field（`piVar8[10]`＝+40）— ④`FUN_006ECC80()`（CLAS getter）⇔`param_1[2] & 0x400`（v467 set caller の直後命令と同一）— ⑤`FUN_00627680` annotation L392992⇔v467 band `0x627000` caller — **五方向矛盾なし**。"}
   - {target: 0x24, status: hypothesis, text: "1. **`param_1 + N`（`int*` index）は byte offset `N×4` に読み替える** — `param_1 + 9`＝`+0x24` が flag bit0 と接続した（**pointer arithmetic の units を忘れずに**）。"}
   - {target: 0x170, status: hypothesis, text: "4. **`virtual+0x170()` の戻り値と定数比較は「型/識別子判定」の定番**（`DAT_00B35EB8` が何の識別子かが float の語の鍵）。"}
+値表: claims.tsv#29810-29827, targets.tsv
 
 # v468 — id `0x4C` float の SET 経路と `FUN_00627680` needle 訂正の裁定（V-468-1..3 完遂・旧残点 V-406-3 継続第5弾）
 

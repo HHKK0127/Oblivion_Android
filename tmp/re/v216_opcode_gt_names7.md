@@ -104,6 +104,7 @@ claims:
   - {target: 00416870, status: hypothesis, text: "7. FUN_00416870 が `mov ecx,0xB33508; call 0x55E000`（asm 実測）＝ v201_20 の「0xB33508=MGEF レジストリ」裁定と二重一致。0xB33508 refs 18 件（.text）。"}
   - {target: 0x16, status: hypothesis, text: "9. bit22 マスクの reader（shr 0x16）が FUN_00419B30 内にも存在（0x419BC7）→ Disabled 除外が本文ループと一致。"}
   - {target: 004FF710, status: hypothesis, text: "- **証跡（すべて `%TEMP%\\opencode/`・本タスク生成）**: `v216_1.py`（switch case 列挙＋小文字キーワード走査=0件の記録）/ `v216_2.py`（FUN_004FF710 decompiled 全文）/ `v216_3.py`（+0x410 書手スキャン）/ `v216_4.py`（トークナイザ帯）/ `v216_5.py`（FUN_004FCF10=行読取器と判明）/ `v216_6..8.py`（FUN_004FD7C0/0x4FD0A0/0x4FCA70）/ **`v216_9.py`（表A/B/C 実ダンプ＝項目1 の核心証拠）** / `v216_10.py`（DISE/SPIT/VAMP/POSN fourcc refs＋FUN_00419B30 全文）/ `v216_11.py`（FUN_00416870＋0xB33508 refs）/ `v216_13/14.py`（0x41D250 帯 raw＋整列 disasm）/ **`v216_15.py`（SpellItem vtable→LoadForm 0x41B2D0 全文）** / **`v216_16.py`（sub vtable 実装: 'SPIT'/sub+0x1C/0x10）** / `v216_17.py`（FUN_00419B30 callers 28 件）＋対応 `v216_*_out.txt`。"}
+値表: claims.tsv#14344-14439, targets.tsv
 
 # v216_opcode_gt_names7.md — opcode/GT 名前 第7束（V207）
 

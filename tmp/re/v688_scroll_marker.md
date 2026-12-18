@@ -41,6 +41,7 @@ claims:
   - {target: 0xFA1, status: hypothesis, text: "| `D:\\re\\v688_probe2.py` | `D:\\re\\out\\v688_probe2_out.txt` | 各登録 site の逆アセンブル → trait id 即値（`0xFA1`/`0xFAF..0xFB8`/`0xFE6`/`0xFDA`/`0xFD9`、演算子 `0x7D1..0x7DE`、`0x1389/0x138C/0x138D`） |"}
   - {target: 0xFA1, status: hypothesis, text: "| `D:\\re\\v688_probe3.py` | `D:\\re\\out\\v688_probe3_out.txt` | `push 0xFA1/0xFB4/0xFB5/0xFB6/…` の site 列挙（`visible` 332 件） |"}
   - {target: 0xFB0, status: hypothesis, text: "- 既存裁定との整合: `race_sex_panel.cpp:650-660`（バー rect `x=parent.w-20, y=25, w=20, h=parent.h-50`）、`tmp/re/v662_toggle_slider_label_rect.md`（trait `user2=0xFB0`）、`docs/chargen_ui_spec.md` §4（束縛スロット 20/21）・§9.3。"}
+値表: claims.tsv#38163-38195, targets.tsv
 
 # v688 裁定書 — chargen `vertical_scroll_marker`（束縛スロット 21 / #227・#217）
 

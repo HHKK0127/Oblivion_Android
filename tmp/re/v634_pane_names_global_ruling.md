@@ -111,6 +111,7 @@ claims:
   - {target: 005cc200, status: hypothesis, text: "- `FUN_005cc200`(HandleClick) 内の `call 0x5C3110` は **24 サイト**（u125_1、`0x5CC2A8`〜`0x5CCA2F`）。名前別: **Main×3 / Brow×2 / Shape×2 / Tone×2**、他 15 名が各 1（19 名）。Race/Hair は出ない。"}
   - {target: 0x5C341E, status: hypothesis, text: "- 不一致時の戻り値 = **`0x5C341E xor eax,eax` → NULL(0)**。"}
   - {target: 0x58A020, status: hypothesis, text: "- **`0x58A020` の `+8` = `Tile::name`（`SetName`）で解決**（§17）。trait `0xbba`=name。**残点クローズ**。"}
+値表: claims.tsv#35064-35166, targets.tsv
 
 # v634 — pane 名は EXE に焼かれている（XML は参照しない）／Main の id=0／Init クリア範囲／`0x58A020`
 

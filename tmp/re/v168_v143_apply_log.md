@@ -7,6 +7,30 @@ targets: 0x36C, 0x5072B0, 0x11D, 0x190, 0x20000, 0x2D0, 0x5071D0, 0x0015, 0x101F
 evidence: 本文参照
 created: 2026-10-28
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 着手時儀式: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）。"}
+  - {target: -, status: hypothesis, text: "| `docs/RE_EXE_REPORT.md` | **`RE_EXE_REPORT.md.bak17`** | 1,036,051 B | `F7F09FFE…40627` | 既存は `.bak15` / `.bak16`（実測）→ 最大番号+1 = **17**（タスク想定どおり） |"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/GT_CHEATSHEET.md` | **`GT_CHEATSHEET.md.bak_apply1`** | 11,458 B | `AAEF504D…32F95` | 既存 .bak 0 件（実測）→ 規定どおり **.bak_apply1** |"}
+  - {target: -, status: hypothesis, text: "| G1 | L4 ヘッダ（substr 置換） | 1 | `最終更新: 2026-10-25（…V90〜V120 ラウンド）。` → `最終更新: 2026-10-28（V121/V143 適用: §4.1 新設・vtable slot 5 件訂正・§2 ラベル欠落へ 0x5072B0 追補。前回: 2026-10-25…）。` | v121 §3-C | OK |"}
+  - {target: -, status: hypothesis, text: "| G2 | §2 ラベル欠落行（substr 置換） | 1 | リスト `…, 0x5071D0, 0x617930, …` に **`0x5072B0`（GetButtonPressed idx194/opid 0x101F の impl・int3 `cc×8` 境界で独立エントリを実証。report §67.9 は既掲載＝本行のみ欠落 = b20 §2.1/§6-5）** を `0x5071D0` の直後へ挿入 | **R13**（v167 S5）/ b20 §2.1 | OK |"}
+  - {target: -, status: hypothesis, text: "| G3 | §4「### クラス / vtable」末尾（L115 索引行の直後）へ行挿入 | 1 | **§4.1「vtable slot 主要対応（系統別・V121/V143/V163 込み）」を新設**（+26 行）: ①正本宣言（handover L43 非参照）②訂正 5 行（`+0x08`=**CopyFormAttrs**（v163 確定名称）/ `+0xA0`=flags `0x20000` setter / `+0x2D0`=アイテム使用系アクション起動 / `+0x36C`=process 状態バイト（v163 で「状態」確定）/ `+0x190`=IsActor のみ）③GetFormID 仮想関数不存在＝`TESForm+0xC` 直接の訂正注記 ④**§4.1.1 不整合候補 A–F 表**（E=確定 v163 / F=反映済 / A–D=裁定待ちを明記、裁定待ちは候補のまま・GT は断定しない） | v121 §1 + v163 §1/§2/§3/§4/§5/§6 | OK |"}
+  - {target: -, status: hypothesis, text: "| G4 | §5 訂正履歴の最終行（L131）直後へ行挿入 | 1 | **`2026-10-28 \\| V121/V143: …` 行を 1 行追加**（slot 5 件訂正・§4.1 新設・0x5072B0 追補・E 確定・report `.bak17` 反映内容を 1 行に集約） | v121 §3-D テンプレ + v163 §8.3 | OK |"}
+  - {target: -, status: hypothesis, text: "| D1 | §17.2 行 1070（1 行丸ごと置換） | 1 | `+8` レベル取得（0=高 / 1=中 / 2=低）→ **（0=高 / 1=中高 / 2=中低 / 3=低、Base=0。【訂正 2026-10-28 (V143)】旧「0/1/2」は 3(Low) を欠いた記載）**（＝候補 F）。加えて `+0x36c` 種別取得 → **`状態バイト取得`**（【訂正】旧「種別取得」および旧 GT 名「GetFormType」は誤り — `[process+0x11D]` の状態バイト、値 0/1/4/5/6/9・セーブ保存・ゲート 0/4/9、formType は `TESForm+4` の非仮想 byte）。行内他スロット記載（`+0x18`…`+0x594`）は不変 | v121 §2.2 (a)(b) + v163 §4 | OK |"}
+  - {target: -, status: hypothesis, text: "| D2 | §41.3「Actor vtable オフセット一覧」`+0x78` 行（1 行 → 3 行へ置換、挿入位置はオフセット昇順） | 1 | `\\| +0x08 \\| **CopyFormAttrs**…GetFormID は仮想関数なし＝TESForm+0xC 直接フィールド（V121/V163 訂正 2026-10-28） \\|` を表頭直後（`+0x78` の前）へ**追加**し、`+0x78` 行は維持、直後に `\\| +0xa0 \\| flags bit 0x20000 の bool setter…RemoveFromList ではない…（V121 訂正） \\|` を**追加** | v121 §1.1/§1.2 | OK |"}
+  - {target: -, status: hypothesis, text: "| D3 | §41.3 `+0x174` 行の直後へ 1 行挿入 | 1 | `\\| +0x190 \\| **IsActor**（0x977C50=1 / plain REFR 0x69D990=0）。IsReference 表記は誤り…（V121 訂正） \\|` を**追加** | v121 §1.5 | OK |"}
+  - {target: -, status: hypothesis, text: "| D4 | §41.3 `+0x2c8` 行の直後へ 1 行挿入 | 1 | `\\| +0x2d0 \\| **アイテム使用系アクションの起動**（0x5E4440／0x666820…GetFormTypeID ではない。process 版は状態照会で別物…（V121/V163 訂正） \\|` を**追加** | v121 §1.3 + v163 §3 | OK |"}
+  - {target: -, status: hypothesis, text: "| D5 | §41.3 `+0x34c` 行の直後へ 1 行挿入 | 1 | `\\| +0x36c \\| **process 状態バイト**（[+0x11D]、0x64B090…GetFormType ではない…（V121/V163 訂正） \\|` を**追加** | v121 §1.4 + v163 §4 | OK |"}
+  - {target: -, status: hypothesis, text: "| D6 | §41.3 `+0xf8` 行（1 行置換） | 1 | `\\| +0xf8 \\| 死亡状態取得 \\|` → `**訂正 2026-10-28 (V163)**: EDL extra 0x14 の位置+回転保存セッター（REFR 系 0x4DD1A0、3 float 引数・ret 0xC。+0xF0/+0xF4 三兄弟）。旧「死亡状態取得」は誤り（死亡述語ではない）`（＝候補 **E（v163 で確定）**） | v163 §5.1 | OK |"}
+  - {target: -, status: hypothesis, text: "- 旧記述の残存 = 0: `- プロセス vtable…（0=高 / 1=中 / 2=低）` 0 / `` `+0x36c` 種別取得 `` 0 / `| +0xf8 | 死亡状態取得 |` 0。"}
+  - {target: -, status: hypothesis, text: "3. **復元**: 作成済みバックアップの SHA256 を事前ハッシュ（docs `F7F09FFE…40627` / GT `AAEF504D…32F95`）と**1 対 1 照合**してから本体へコピー復元。復元後の SHA が事前値と完全一致することを確認（= 残留差分 0）。**バックアップの再作成はせず同一 2 本を再利用**。"}
+  - {target: -, status: hypothesis, text: "| SHA256 事前→事後 | docs `F7F09FFE…40627` → `18E4EA0E…35D34` / GT `AAEF504D…32F95` → `B0DA8185…6685`。バックアップは事前値のまま保持 |"}
+  - {target: -, status: hypothesis, text: "| A | `+0x170`（report §41.3「種別」vs GetBaseForm `0x4D9B40`） | GT §4.1.1 に**候補として記載のみ**（docs は無変更） | **裁定待ち**（V144 relmap R2 のスキップ分そのまま） |"}
+  - {target: -, status: hypothesis, text: "| B | `+0x164`（「戦闘状態」vs GetParentCell `0x4D8370`） | 同上（候補記載のみ） | **裁定待ち** |"}
+  - {target: -, status: hypothesis, text: "| C | `+0xEC`（「レベル／HP 係数」vs GetScale `0x4D7260` [有力]） | 同上（候補記載のみ） | **裁定待ち**（[有力]・要深掘） |"}
+  - {target: -, status: hypothesis, text: "| D | `+0x2C0`（「HP 更新通知」vs 系統別 3 通り） | 同上（候補記載のみ） | **裁定待ち**（系統別に書く旨のみ GT 側で明記） |"}
+  - {target: -, status: hypothesis, text: "| E | `+0xF8`（EDL extra 0x14 位置+回転保存セッター） | **確定扱いで反映済**: GT §4.1.1 に確定記載 + docs §41.3 行を訂正（D6） | 残なし（正式名 [要深掘] = V-163b） |"}
+  - {target: -, status: hypothesis, text: "- V144 がスキップした GT 管轄 3 件（v167 S2/S4/S5 = relmap **R1/R12/R13**）はすべて本タスクで回収済み: R1 = GT §4.1 + docs §17.2/§41.3（G3/D1–D5）、R12 = GT §6 運用ルール + §7 注記（G5/G6）、R13 = GT §2 `0x5072B0`（G2）。"}
+値表: claims.tsv#10325-10346, targets.tsv
 
 # v168_v143_apply_log.md — V143【要承認】GT 反映バッチ（GT_CHEATSHEET + RE_EXE_REPORT）適用ログ
 

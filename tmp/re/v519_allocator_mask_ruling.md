@@ -34,6 +34,7 @@ claims:
   - {target: 00448D40, status: hypothesis, text: "1. **id counter field の「allocate（increment）⇔set/rollback」の対が揃うと field が確定**（**`FUN_00448D40`（get/increment）⇔`FUN_00446B40`（set/rollback）が `+0x8C0` で対**＝v512→v513→v519 の連鎖完遂）。"}
   - {target: 0xFFFFFF, status: hypothesis, text: "3. **allocator の定番（increment→hash→collision retry→range check→return old）**が本文で判明（**`0xFFFFFF` rollover＋`0x800` リセットが FF segment 型 id の目印**）。"}
   - {target: 0x18, status: hypothesis, text: "4. **gate が4条件（TLS×2＋global＋bit14）＋別 gate（Player flag＋`param_1+0x18` bit3）の複層**（**gated notify の条件構造が判明**＝v512 family の semantic 完遂）。"}
+値表: claims.tsv#31096-31121, targets.tsv
 
 # v519 — `FUN_00448D40`＝form id allocator（`+0x8C0` increment）・gated mask 源＝`FUN_0045B670` arg3 の裁定（V-519-1..3 完遂・旧残点 V-406-3 継続第49弾）
 

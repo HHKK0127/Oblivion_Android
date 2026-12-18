@@ -30,6 +30,7 @@ claims:
   - {target: 0x5825E4, status: hypothesis, text: "- `0x5825E4`/`0x5825FA` が書く `[esi+0x98]` の意味（click カウントか bool 派生か。`[部分確定]`）。"}
   - {target: 0x580, status: hypothesis, text: "- `0x580xxx` の 6 site がどの入力（マウス/キー/ゲームパッド）に対応するか（`[部分確定]`）。"}
   - {target: 0xfe1, status: hypothesis, text: "- ユーザー指示 2026-12-09（v799）。C++ = objdump の `push 0xfe1` 11 件を call 分類。XML = `menus/` の `add`/`sub`/`mul` + `trait=\"clicked\"` 全件。`app/` 非接触。"}
+値表: claims.tsv#43980-44001, targets.tsv
 
 # v799 — `clicked` の書き手と加算式（全件）
 

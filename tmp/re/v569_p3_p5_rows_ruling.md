@@ -119,6 +119,7 @@ claims:
   - {target: 0x565BE0, status: hypothesis, text: "| V-569-4 | `0x565BE0` の第 1 引数 `2` の意味と `0x565CC0`／`0x65FCA0` の正確なシグネチャ群（float 戻りの x87 約定含む） | 低 |"}
   - {target: 0x5DC8F3, status: hypothesis, text: "| V-569-5 | `0x5DC8F3-5DC8FC`（`{ptr=builder, len/cap=bx}` をテンプレ文字列スロットへ書く 3 命令）の目的（次イテレーションの zero-init で上書きされるため単体では dead に見える） | 低 |"}
   - {target: 0x5DA8C0, status: hypothesis, text: "`v569_1`〜`v569_18`（**18 本・全 EXIT=0**）。有効本: v569_1（head 特定）／v569_2（p3 全 decode 245 insns）／v569_3（p5 線形 901 行）／v569_5（helper `0x5DA8C0`・`0x5DA1A0` decode＋ラベル厳密化）／v569_7-8-9（行機械抽出・`mov edi` 対応）／v569_10（Nirnroots/0xB38500 特定・caller の E8 走査）／v569_11（**末尾 0x5DBAF4 まで延長・35 create サイト＝44 行・全ラベル同定**）／v569_12（`0x5DA1A0` 分岐ルート）／v569_13（trait push 全走査・caller 6 本）／v569_14（`0x4028D0` len/cap `+4/+6` 確認）／v569_15-16（AV ルーティング＝**`av-12` スロット到達と user1=1.0/user2=進度を確定**）／v569_18（size 付き byte 境界検証）。試行・補助: v569_4, 6, 17。"}
+値表: claims.tsv#32713-32823, targets.tsv
 
 # v569 — V-559-2 クローズ: StatsMenu p3（Skills）と p5（Misc）の行生成全分岐の完全確定（ai-todo #157 フォロー）
 

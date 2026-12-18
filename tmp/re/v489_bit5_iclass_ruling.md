@@ -29,6 +29,7 @@ claims:
   - {target: 0x8, status: hypothesis, text: "- 妥当性チェック: ①`param_1[2]`⇔byte `+0x8` u32（`int*` index2×4）⇔flag field — ②`0x20`⇔bit5 — ③`virtual+0x40()`⇔notify（flag 変更後の再計算 [推定]）— ④`iClass*` 21種⇔Oblivion 基準クラス数 [推定]— ⑤121/122⇔1145 sites のうち insert 122（v488）と整合 — **五方向矛盾なし**。"}
   - {target: 0x20, status: hypothesis, text: "1. **flag setter fn の `|= mask / &= ~mask` の2分岐＋直後の virtual notify が定番**（v472 bit11 と同じ型・mask `0x20`＝bit5）。"}
   - {target: 0xB37BC0, status: hypothesis, text: "5. **capture 完了率（121/122）と no-key 件数（1件）を明記**（欠損の所在＝`0xB37BC0`）。"}
+値表: claims.tsv#30314-30334, targets.tsv
 
 # v489 — `+0x8C` impl＝bit5 flag setter・`iClass*` 21種リスト・key capture ずれの裁定（V-489-1..3 完遂・旧残点 V-406-3 継続第19弾）
 

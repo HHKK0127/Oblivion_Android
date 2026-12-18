@@ -7,6 +7,34 @@ targets: 0x4510E0, 0x4A78D0, 0x4A7D60, 0x4A8040, 0x55E000, 0x450C20, 0x47D170, 0
 evidence: 本文参照
 created: 2026-11-01
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "1. **GMST レコードハンドラ `0x4A8040`**（.text file 0xA7440）:"}
+  - {target: -, status: hypothesis, text: "- `0x4A8067 call 0x55E000`（this+0x10C = GameSetting map 0xB35574 への hash lookup）"}
+  - {target: -, status: hypothesis, text: "- `0x4A8070 cmp eax,ebx(0) / 0x4A8072 je 0x4A8080`（**未命中なら vtable+0x10 を呼ばずスキップ**）"}
+  - {target: -, status: hypothesis, text: "- 命中時のみ間接 call `vtable+0x10`（`0x4A8077-0x4A807C`、実体 = `0x4A7D60` 値適用）"}
+  - {target: -, status: hypothesis, text: "- 末尾常に間接 call `vtable+0x18`（`0x4A8080-0x4A8087`、実体 = `0x4A7CB0` record ptr クリア）、`0x4A808D ret 8`"}
+  - {target: -, status: hypothesis, text: "- **関数本体（0x4A8040..0x4A808D）に insert `0x412D30` の呼出し不在**（直接 E8 は lookup の1本のみ）"}
+  - {target: -, status: hypothesis, text: "2. **値適用 `0x4A7D60`**: `[this+0x108]`(record) → `0x44FEA0`（次サブレコード前進）→ `0x4510B0`（chunk type）→ `0x4A7D8D cmp eax, 0x41544144('DATA')` / jne スキップ → `0x4A798D` 帯 `call 0x4A78D0`（名前先頭文字で型判別、戻り値 0..8 の型コード）→ int/float 系（型コード3/5）は **`0x4510E0`**、string（型コード6）は `0x450C20`+`0x4A7980`"}
+  - {target: -, status: hypothesis, text: "3. **`0x4510E0`**: `push 4; call 0x450C20` = **DATA 4 バイトを Setting オブジェクト本体へ直接転送**"}
+  - {target: -, status: hypothesis, text: "4. `0x55E000` = djb2 hash（`[esi]` vtable+4 呼び）→ バケット連鎖を `__stricmp` 相当で走査、不一致は `xor al,al; ret 8`"}
+  - {target: -, status: hypothesis, text: "| 型転送 | 名前先頭文字 switch（0x4A78D0）で int/float/string | float 固定（OverrideCell = atomic\\<float\\>） | **相違（float のみ）** |"}
+  - {target: -, status: hypothesis, text: "- エンジン `MagicType 0..8`（v216 §3.1: CEF `Magic::MagicTypes` ＝ UESP SPEL SPIT 仕様と三重照合済み）= **9種**: Spell=0 / Disease=1 / Power=2 / LesserPower=3 / Ability=4 / Poison=5 / Enchantment=6 / AlchemyItem=7 / Ingredient=8（SPIT 先頭 dword → SpellItem+0x34、`FUN_0041B40E` の 16B 一括読出、v216 項2）"}
+  - {target: -, status: hypothesis, text: "- **`fGlobalTimeMultiplier` は別機構**: `settings_manager.h:36-51` が「EXE ではゲーム時計 `0x47D170`（`0x47D249 fmul [0xB06704]`）でのみ乗算され、frame-delta 倍率ではなく TimeScale（index 0x3A・既定30.0）とは別機構」と明記。にもかかわらず移植 `jni_bridge.cpp:255-258` は **frame deltaTime に `gmst::getLive(\"fGlobalTimeMultiplier\")` を乗算**している（ヘッダ自体が「恒常1.0で恒等に戻すべき」と注記。keyspace の詳細は §1-3 例外キー行）。"}
+  - {target: -, status: hypothesis, text: "| TESGlobal `TimeScale`（`0xB332E0+0x14`、既定 **30.0**（.rdata `0xA37CC8`）、DataHandler が ESM 未定義時に formID 0x3A でランタイム生成） | `sky_weather_system.h` の `timeScale_`（30.0f 初期値）。**ESM GLOB 由来の値供給なし** | 既定値一致・供給源相違 |"}
+  - {target: -, status: hypothesis, text: "| 増分パス1: `hours_delta = T·x/3600`（T = `[[0xB332E0+0x14]+0x24]`、x = `[0xB33E9C]` 実秒 delta、3600 は double `0xA2F938`） | `sky_weather_system.h:173` `hours = dt * timeScale_ / 3600.0f` | **式同型** |"}
+  - {target: -, status: hypothesis, text: "| fGlobalTimeMultiplier（INI node `0xB06704` のみ・GMST ではない、ゲーム時計限定） | `jni_bridge.cpp:258` が frame dt に乗算 ＝ **エンジン機構と不整合**（見かけ上恒等1.0で沈静化） | **機構相違（記録）** |"}
+  - {target: -, status: hypothesis, text: "| `fLowPerfCombatantVoiceDistance` | 1000.0 (f32) | `0x00B14BAC` / `0x009FD542` | INI（0xB07BF0 系） | v091_ini_defaults.csv / crosscheck2:308（UNRESOLVED: no colon） |"}
+  - {target: -, status: hypothesis, text: "| `iDetectionHighNumPicks` | 40 (hex) | `0x00B14904` / `0x009FD272` | INI | crosscheck2:309 |"}
+  - {target: -, status: hypothesis, text: "| `iLastHDRSetting` | 4294967295 = -1 (hex) | `0x00B06F54` / `0x009DEEF2` | INI | crosscheck2:310 |"}
+  - {target: -, status: hypothesis, text: "| `sBasePath` | `.\\`（.data 文字列 `0x00B04628`） | `0x00B0472C` / `0x009DAC82` | **Reg（0xB07D28）唯一ノード** | v091_ini_defaults.md:61,137,177 / v051 §3.3 |"}
+  - {target: -, status: hypothesis, text: "- v091_ini_defaults.md:137「`:` 無し（セクション MAIN 扱い）4件」＝エンジン bare 名集合の確定値。':' 無しは ReadOne 分割ヘルパ `0x4A8430` の既定セクション MAIN(0xA404C4) 扱い（v218 項5）。"}
+  - {target: -, status: hypothesis, text: "| `fLowPerfCombatantVoiceDistance` | `\"\"` | \"1000\" | kFloat | 0x02(kFromEngine) |"}
+  - {target: -, status: hypothesis, text: "| `iDetectionHighNumPicks` | `\"\"` | \"40\" | kInteger | 0x02 |"}
+  - {target: -, status: hypothesis, text: "| `iLastHDRSetting` | `\"\"` | \"-1\" | kInteger | 0x02 |"}
+  - {target: -, status: hypothesis, text: "3. **jni_bridge の fGlobalTimeMultiplier frame-dt 乗算**（§3-2）: エンジン RE §54.3（ゲーム時計 `0x47D170` 限定・`settings_manager.h:36-51` 自身の注記）と機構不整合。現在は恒常1.0で沈静化しているが、同名 GMST を持つプラグインで沈静化が破れる。[PORT] 対応判断待ち。優先度 低。"}
+  - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、v218 §9 と同一バイナリ）。VA→file: .text +0x400C00 / .rdata +0x400E00 / .data +0x401400。"}
+  - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）。再逆アセンブル対象: `0x4A8040`（GMST ESM ハンドラ）/ `0x4A7D60`（値適用）/ `0x4A78D0`（先頭文字型判別）/ `0x4510E0`（DATA 4B 転送）/ `0x55E000`（hash lookup）。"}
+値表: claims.tsv#15326-15351, targets.tsv
 
 # v230_relationship_residuals.md — データ関係性マップ残点4件の照合結果
 

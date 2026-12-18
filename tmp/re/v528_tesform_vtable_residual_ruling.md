@@ -72,6 +72,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "- **`TESForm` の保存系契約**が判明: `+0x2C`（レコード開始）→ `+0x4C`（長さ 0/4）→ `+0x50`（flags 保存）→ `+0x54`（flags 読み込み・REFR だけ mask が広い）。**bit14（`0x4000`）の form は保存対象外**という一貫した規則が `+0x08`/`+0x0C`/`+0x2C`/`+0x44`/`+0x48` の全てに現れる。"}
   - {target: 0xB05E04, status: hypothesis, text: "- **`0xB05E04`＝form type→FourCC 表**を確保。以後「この type byte のレコード署名は何か」は表引きで即答できる（移植側の record 判定に直結）。"}
   - {target: 0x30, status: hypothesis, text: "- `DeleteForm` の `this` が manager singleton と確定したので、**「form 削除＝manager の form list（`+0x30`）からの unlink と refID の再割当」**という業務像が固まった。"}
+値表: claims.tsv#31242-31305, targets.tsv
 
 # v528 — `TESForm` vtable 残り 16 slot の identity・`DAT_00B33B00`＝form 管理 singleton（`DeleteForm` の `this` を確定）・form type→FourCC 表の全解読（V-528-1..3 完遂・旧残点 V-406-3 継続第58弾）
 

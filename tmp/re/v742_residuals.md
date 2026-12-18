@@ -42,6 +42,7 @@ claims:
   - {target: 0xFCA, status: hypothesis, text: "- 前提: v741（分岐条件）、v740（0xFCA/0xFCB）、v724（font 表 `+0x14`）。"}
   - {target: 0xB3A6BC, status: hypothesis, text: "- 本便: `0xB3A6BC` grep（5 件）、`0x57D7A0` 定数（probe）、`0x588930`/`0x58BEE0` 本体（probe）、`+0x1a` grep（166、非一意）。"}
   - {target: 0x58CEB0, status: hypothesis, text: "- canon: `0x58CEB0`/`0x58CA00` を「clamp 無し／既存値比較で modified を立てる」に訂正（旧「素の SetFloat、既存値 read 無し」は `[確定(命令)(negative)]` 撤回）。"}
+値表: claims.tsv#41031-41064, targets.tsv
 
 # v742 — 残り 3 穴と modified の読み手
 

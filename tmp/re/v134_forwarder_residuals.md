@@ -168,6 +168,7 @@ claims:
   - {target: 0x58, status: hypothesis, text: "| 本稿 §1.1・b21 の「`[this+0x58]`=3Dノード」 | 訂正 | **BaseProcess 系**（b08 L234/240 と GetIdleDoneOnce 呼出し形式で独立整合） | 訂正記録 |"}
   - {target: 0x57BDF5, status: hypothesis, text: "- `push`-run を2つの `call` が共有する MSVC パターン（`0x57BDF5..0x57BE0C`）の引数帰属は、`__RTDynamicCast(src,0,srcTD,dstTD,isRef)` の5引数形と s56 の既知例で確定させたが、`0x5898F0` 側の4引数解釈は V144-a に残す。"}
   - {target: 0x40A, status: hypothesis, text: "`GetPersuasionNumber`/`GetTotalPersuasionNumber` は説得メニュー（`PersuasionMenu`、id `0x40A`）の実装依存値であり、移植時はメニュー未実装でも「PersuasionMenu 相当のオブジェクトが存在するときのみ `+0xF4`（直近値）/`+0xF8`（累積値）を返し、それ以外は 0」の**契約だけ踏襲すればスクリプト互換性が保たれる**（実 UI が無ければ常に 0.0 が正解挙動）。`GetIdleDoneOnce` はプロセス階層（BaseProcess→MiddleHigh/HighProcess）に置く **bool フィールド1つ＋vt slot25/26（getter/setter ペア）** として再現すればよく、低段階プロセスでは常に false（`xor al,al; ret`）という既定値も移植側のプロセス段階設計に合わせればよい。いずれも移植コード側にメニュー/アニメの実装を先行させる必要はなく、**フィールドと既定値の対応表**として抽出しておけば十分である。なお本稿の訂正（`[actor+0x58]` は BaseProcess 系であって3Dノードではない）は、移植側で「actor の +0x58 をシーングラフノードと誤解して Node 参照として扱う」事故を防ぐ情報として重要である。"}
+値表: claims.tsv#7691-7850, targets.tsv
 
 # V134: フォワーダ族の残件（R6 アクション本体16件・a2/a3 語義・+0x20 帯A/B 消費者）
 

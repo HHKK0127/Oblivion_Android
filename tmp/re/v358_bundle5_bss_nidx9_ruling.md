@@ -120,6 +120,7 @@ claims:
   - {target: 0x108, status: hypothesis, text: "| 4 | IAT 同定 | PE ヘッダ実パース（e_lfanew 0x108・import dir RVA 0x700304・6セクション）→ 対象13スロット全解決・hint 付き。**ロック族6本＋WaitForSingleObject/SetThreadPriority/InterlockedDecrement** |"}
   - {target: 0x188, status: hypothesis, text: "| 5 | 98スロット | v287 の表と impl 一致を全数照合（99 読出＝+0x188 終端0含む＝v287 記載どおり） |"}
   - {target: 0x6F0, status: hypothesis, text: "2. **v287 残点4（スロット名称）= 機能分類まで解決**: getter/setter はフィールドオフセット確定、スタブ14、フォワーダ12、+0x6F0 ゲート群、埋め込み CS Lock。**正式 C++ 名は証拠なしで [未確定]**（v338 規約遵守）。**base vtable 層分けは NiRenderer vtable 不在で [確定負]**。"}
+値表: claims.tsv#26167-26278, targets.tsv
 
 # V358: 未同定 BSS 53本と NiDX9Renderer vtable 98スロットの同定 — #128 束⑤（最終束）
 

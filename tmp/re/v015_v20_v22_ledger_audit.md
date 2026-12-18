@@ -7,6 +7,65 @@ targets: 0x0015, 0x101F, 0x0016, 0x00504560, 0x0141, 0x0173, 0x1000, 0x108C, 0x1
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "> マッピング: ImageBase=0x400000 / .text VA=0x1000 Raw=0x400 / .rdata VA=0x628000 Raw=0x627200 / .data VA=0x702000 Raw=0x700C00"}
+  - {target: -, status: hypothesis, text: "| 1 | `bytes@0x504050` | `518b4c24188b5424` | 同左 | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| 2 | `bytes@0x4FB580` | `578b7908` | 同左 | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| 3 | `string@0xA7035C` | `.\\AI\\CombatController.cpp` | 同左 | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| 4 | テーブル532件走査 + opid `0x0015` の idx/impl | idx=21, impl=`0x00504560` | idx=21, impl=`0x00504560` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| 5 | opid `0x0015` の nameptr 実読 | `OnLoad` | `OnLoad` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "- 走査方法: 基底 `0xB0AF48`、stride `0x28`、532エントリ。`+0x00`=nameptr(u32)、`+0x08`=opid(u16)、`+0x18`=impl(u32) を PE セクション変換経由で実読。nameptr は NUL 終端 ASCII として `.rdata` から実読。"}
+  - {target: -, status: hypothesis, text: "- 最終エントリ: idx=531 VA=`0x00B10240` opid=`0x1170` impl=`0x00507620` name=`ClearOwnership`（§67.1 の「opcode 範囲 0x0000〜0x1170」と整合）。"}
+  - {target: -, status: hypothesis, text: "| 0x0015 | OnLoad | L10858 | L10920 | 0x1056 | StartConversation | L10876 | L10938 |"}
+  - {target: -, status: hypothesis, text: "| 0x0019 | OnStartCombat | L10859 | L10921 | 0x1123 | PlayMagicShaderVisuals | L10877 | L10939 |"}
+  - {target: -, status: hypothesis, text: "| 0x001C | OnActorEquip | L10860 | L10922 | 0x1064 | PickIdle | L10878 | L10940 |"}
+  - {target: -, status: hypothesis, text: "| 0x0010 | OnPackageDone | L10861 | L10923 | 0x112B | DisableLinkedPathPoints | L10879 | L10941 |"}
+  - {target: -, status: hypothesis, text: "| 0x001D | OnActorUnequip | L10862 | L10924 | 0x1146 | Reset3DState | L10880 | L10942 |"}
+  - {target: -, status: hypothesis, text: "| 0x0011 | ScriptEffectStart | L10863 | L10925 | 0x1053 | ModDisposition | L10881 | L10943 |"}
+  - {target: -, status: hypothesis, text: "| 0x0018 | OnTrigger | L10864 | L10926 | 0x105A | SetAlert | L10882 | L10944 |"}
+  - {target: -, status: hypothesis, text: "| 0x0017 | OnSell | L10865 | L10927 | 0x10EE | EquipItem | L10883 | L10945 |"}
+  - {target: -, status: hypothesis, text: "| 0x101D | RemoveSpell | L10866 | L10928 | 0x1124 | PlayMagicEffectVisuals | L10884 | L10946 |"}
+  - {target: -, status: hypothesis, text: "| 0x1000 | MessageBox | L10867 | L10929 | 0x1025 | PlaceAtMe | L10885 | L10947 |"}
+  - {target: -, status: hypothesis, text: "| 0x109E | MoveToMarker | L10868 | L10930 | 0x112A | EnableLinkedPathPoints | L10886 | L10948 |"}
+  - {target: -, status: hypothesis, text: "| 0x1052 | RemoveItem | L10869 | L10931 | 0x1117 | SetOwnership | L10887 | L10949 |"}
+  - {target: -, status: hypothesis, text: "| 0x101C | AddSpell | L10870 | L10932 | 0x1017 | StopCombat | L10888 | L10950 |"}
+  - {target: -, status: hypothesis, text: "| 0x1033 | Say | L10871 | L10933 | 0x1125 | StopMagicShaderVisuals | L10889 | L10951 |"}
+  - {target: -, status: hypothesis, text: "| 0x1059 | Message | L10872 | L10934 | 0x105C | Look | L10890 | L10952 |"}
+  - {target: -, status: hypothesis, text: "| 0x1097 | AddScriptPackage | L10873 | L10935 | 0x10EC | SetGhost | L10891 | L10953 |"}
+  - {target: -, status: hypothesis, text: "| 0x1016 | StartCombat | L10874 | L10936 | 0x10CC | SetDestroyed | L10892 | L10954 |"}
+  - {target: -, status: hypothesis, text: "| 0x1034 | SayTo | L10875 | L10937 | 0x108C | ResurrectActor | L10893 | L10955 |"}
+  - {target: -, status: hypothesis, text: "| 0x1061 | DisablePlayerControls | L10894 | L10956 | 0x10A8 | SetFactionReaction | L10903 | L10965 |"}
+  - {target: -, status: hypothesis, text: "| 0x10DD | SetOpenState | L10895 | L10957 | 0x1144 | TriggerHitShader | L10904 | L10966 |"}
+  - {target: -, status: hypothesis, text: "| 0x1058 | AddTopic | L10896 | L10958 | 0x1129 | SetActorAlpha | L10905 | L10967 |"}
+  - {target: -, status: hypothesis, text: "| 0x1060 | EnablePlayerControls | L10897 | L10959 | 0x105D | StopLook | L10906 | L10968 |"}
+  - {target: -, status: hypothesis, text: "| 0x10B2 | PlaySound3D | L10898 | L10960 | 0x1104 | SetWeather | L10907 | L10969 |"}
+  - {target: -, status: hypothesis, text: "| 0x1003 | SetEssential | L10899 | L10961 | 0x1101 | StopCombatAlarmOnActor | L10900 | L10962 |"}
+  - {target: -, status: hypothesis, text: "| 0x112D | ForceWeather | L10901 | L10963 | 0x1142 | Dispel | L10902 | L10964 |"}
+  - {target: -, status: hypothesis, text: "- 背景の「8件」は V4/V9 報告の**部分集合**（直接E8ゼロ20件のうち台帳非掲載だった8件: 0x0141/0x0173/0x101F/0x10DC/0x110C/0x114A/0x115F/0x1160）を全体の差集合と取り違えたもの。**訂正: 全体差集合は 52 件**。"}
+  - {target: -, status: hypothesis, text: "| impl == 0（ハンドラ実体なし） | **5** | 0x0183 哨兵 `ADD NEW CONSOLE COMMANDS BEFORE THIS ONE!!!` / 0x1019 UnusedFunction1 / 0x101A UnusedFunction2 / 0x1035 GetScriptVariable / 0x104F GetQuestVariable |"}
+  - {target: -, status: hypothesis, text: "| 共有スタブ impl `0x977C50`（`mov al,1; ret` 3B、V9 K1） | **7** | 0x0141 TestCode / 0x0173 BeginTrace / 0x10DC ShowNameMenu / 0x110C TrapUpdate / 0x114A AddAchievement / 0x115F StartMasterFileSeekData / 0x1160 DumpMasterFileSeekData |"}
+  - {target: -, status: hypothesis, text: "| 0x0016 | 22 | OnMagicEffectHit | 0x005045E0 | 欠落(cc×8) | ghidra_missing | block-type。SCDA頻度10,480で**台帳の頻度順なら rank2** なのに不掲載 |"}
+  - {target: -, status: hypothesis, text: "| 0x001E | 30 | OnReset | 0x005045A0 | 欠落(cc×8) | ghidra_missing | block-type |"}
+  - {target: -, status: hypothesis, text: "| 0x0117 | 54 | PickRefByID | 0x00513E90 | present | present | decompiled に FUN_ 定義あり |"}
+  - {target: -, status: hypothesis, text: "| 0x0158 | 119 | SetTargetRefraction | 0x00507E60 | present | present | 同上 |"}
+  - {target: -, status: hypothesis, text: "| 0x101F | 194 | GetButtonPressed | 0x005072B0 | 欠落(cc×8) | ghidra_missing | V9 K4 で分析済み（104B ビットテスト） |"}
+  - {target: -, status: hypothesis, text: "| 0x10C5 | 360 | GetPCFactionSteal | 0x00505540 | present | present | |"}
+  - {target: -, status: hypothesis, text: "| 0x10C9 | 364 | GetPCFactionSubmitAuthority | 0x00505600 | present | present | |"}
+  - {target: -, status: hypothesis, text: "| 0x10D9 | 380 | ShowClassMenu | 0x00505810 | 吸収((1)) | absorbed_suspect | V5/V10 一致 |"}
+  - {target: -, status: hypothesis, text: "| 0x10DA | 381 | ShowRaceMenu | 0x00505850 | 欠落(cc×8) | ghidra_missing | |"}
+  - {target: -, status: hypothesis, text: "| 0x10DB | 382 | ShowBirthSignMenu | 0x00505870 | 欠落(cc×8) | ghidra_missing | |"}
+  - {target: -, status: hypothesis, text: "| 0x10F2 | 405 | GetUnconscious | 0x00505B50 | 欠落(cc×6) | ghidra_missing | |"}
+  - {target: -, status: hypothesis, text: "| 0x111B | 446 | SetCellFullName | 0x00512AE0 | 欠落(cc×8) | ghidra_missing | |"}
+  - {target: -, status: hypothesis, text: "| 0x113D | 480 | ModScale | 0x00501E40 | 欠落(cc×8) | ghidra_missing | |"}
+  - {target: -, status: hypothesis, text: "| 0x1154 | 503 | SetActorRefraction | 0x0050E340 | present | present | |"}
+  - {target: -, status: hypothesis, text: "| 0x115B | 510 | SetNoAvoidance | 0x00501390 | 吸収((1)) | absorbed_suspect | V5/V10 一致 |"}
+  - {target: -, status: hypothesis, text: "- 検証済み非仮説: impl VA 範囲外でない（全て 0x501390〜0x513E90）。cc 前置の有無では分類不能（cc=1〜15 に分散、gate 0x4FAE80 呼出の有無でも分類不能 — gate あり9件/なし6件、且つ台帳側にも gate なしハンドラは12件存在）。Android 側 `script_functions.cpp` / `native_scda_bridge.cpp` / `script_opcodes.h` にもこれら15件の実装/マッピングは**無い**。"}
+  - {target: -, status: hypothesis, text: "- 推定: 台帳生成は Copilot セッション内で行われ**生成スクリプトが残存しない**。annotate_db 除外（25件）＋ impl=0（5件）＋共有スタブ（7件）で 37件が説明でき、残り15件は生成時の過少選択（または当時の annotate_db に登録済みで後に削除された可能性）と見られるが**未確定**。V9 報告 §4 の未解決項3「台帳非掲載8 opid の位置付け」は本調査で 7件（スタブ）＋1件（0x101F、UNDET15に内包）に分解でき、**残る未解決は UNDET15**。"}
+  - {target: -, status: hypothesis, text: "> **ギャップ（Ghidra gap）:= オペコードテーブル由来の impl VA（+0x18、非ゼロ、527件）のうち、`docs\\Oblivion_decompiled.c` に `FUN_{impl:08X}` のlowercaseラベル定義が存在しないもの。実数 362 件（357 unique impl）。**"}
+  - {target: -, status: hypothesis, text: "| 1 | L10789（§67.0 末尾） | 追記 | 「MISS 480 = テーブル impl≠0 527 − annotate_db 登録 25 − 共有スタブ impl 0x977C50 7 − 理由未特定 15 − impl==0 は母数外 5。非掲載 opid 全体は 52 件（詳細は tmp\\re\\v015_v20_v22_ledger_audit.md §3）。」 |"}
+  - {target: -, status: hypothesis, text: "| 7 | §68.0（L11433） | 注記追記 | 「§67 の MISS 480 件のうち7件」の記述に対し: 実際には7件中6件（0x1026/0x1037/0x105E/0x1075/0x1076/0x108B）は annotate_db 登録済みのため**§67 台帳には非掲載**（0x108C のみ台帳掲載）。§68 はテーブル全体を母数としている旨を注記 |"}
+  - {target: -, status: hypothesis, text: "1. **UNDET15 の除外理由**（§3.3）— 台帳生成スクリプトが Copilot セッション由来で残存しておらず、生成時の選択規則を直接確認できない。特に 0x0016 OnMagicEffectHit（SCDA 頻度 10,480・台帳なら rank2）が不掲載なのは生成規則の盲点を示唆。次セッションで Copilot セッション DB からの生成スクリプト復元を試みるのが最短。"}
+値表: claims.tsv#589-645, targets.tsv
 
 # V15 / V20 / V22 台帳監査 — Oblivion.exe v1.2.0416 (Steam版)
 

@@ -37,6 +37,7 @@ claims:
   - {target: 0xA79804, status: hypothesis, text: "- 妥当性チェック: ①ctor vtable `0xA79804`⇔v457 特定値（完全一致）— ②`FUN_006C6910` の field 群⇔seq 構造（v457 body）⇔docs L498851 引数 — ③`param_1[0x1f]`=+0x7C⇔v456 head の `mov edi,[eax+0x7C]`（manager+0x7C＝seq からアクセスされる manager field）— ④`FUN_00469E90` の `+0x20` list⇔`piVar1[1]` walk（`+4`＝next）— **四方向矛盾なし**。"}
   - {target: 006C6910, status: hypothesis, text: "1. **引数の class は「callee が触る field の束」で同定できる** — `FUN_006C6910` の `+0x40/+0x18/+0x14` が seq 構造と一致したことで、docs の引数式 `*(iVar13+0x1c)` が sequence ptr と一気に確定（**body と call site の双方向突合**）。"}
   - {target: 0x30, status: hypothesis, text: "3. **「ctor が書かない」は否定側証拠として価値が高い** — `[manager+0x30]` は setter/add 系残点と確定し調査経路を1つ消す。"}
+値表: claims.tsv#29561-29589, targets.tsv
 
 # v458 — `Bip01[+0x1C]`＝sequence ptr の確定・manager ctor・`+0x44` list fn の裁定（V-458-1..3 完遂・旧残点群消化第3弾）
 

@@ -26,6 +26,7 @@ claims:
   - {target: 0x18, status: hypothesis, text: "2. **`>>5 & 1` の寄り先（`piVar2[2]`＝node vs `param_1+0x18`＝Player）で同 bit 番号でも別 field** — **どの object の bit かを明記**（v489 `+0x8`/v496 `+0x18`/node `[2]` の区別）。"}
   - {target: 0xffffdfff, status: hypothesis, text: "3. **`&= 0xffffdfff/7fff`（clear）の constants から bit 位置を即特定**（bit13/bit15）。"}
   - {target: 0x28, status: hypothesis, text: "5. **`[ret+0x28]` の载体（node/form）問題が解決** — **同じ offset でも carrier が別物**（node `+0x28` vs form `+0x28`）という**offset 同一・载体別**の典型を記録。"}
+値表: claims.tsv#30563-30580, targets.tsv
 
 # v496 — `FUN_004CBA80`＝list node lookup（`param_3`＝node bit5 flag）・Player `+0x18` flags の裁定（V-496-1..3 完遂・旧残点 V-406-3/V-406-4 継続第26弾）
 

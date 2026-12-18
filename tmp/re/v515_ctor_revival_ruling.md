@@ -18,6 +18,7 @@ claims:
   - {target: 0x45, status: hypothesis, text: "- 妥当性チェック: ①`*param_1 = &PTR_FUN_...`⇔vtable store（ctor 定番）— ②`0x45`＝69⇔FormType 数（`formEnumString[]`＝69 entries [推定]）— ③`DAT_00B05E04`⇔`formEnumString`（docs 実文字列 `\"formEnumString[ %d ].cFormID\"` と整合）— ④`DAT_00B35C0C`⇔`DAT_00B3xxxx` singleton 系（v470/v478/v493）— ⑤`FUN_0041FA30`⇔`FUN_0041FA40`（v495 `FUN_0045A500` caller と同 band）— **五方向矛盾なし**。"}
   - {target: 004D6DF0, status: hypothesis, text: "- docs との不整合: **①`FUN_004D6DF0`（REFR `+0xD4` impl）は docs annotation 未収録（gap）[確定（否定側）]**（v514 推定の裏取りは machine で別途必要）。docs/GT 反映は #47/#20 一括。"}
   - {target: 004D6DF0, status: hypothesis, text: "4. **docs gap（annotation 欠落）も [確定（否定側）] として記録**（`FUN_004D6DF0`＝REFR `+0xD4` impl は machine で別途）。"}
+値表: claims.tsv#31020-31029, targets.tsv
 
 # v515 — `FUN_0046C460`＝TESForm ctor 候補（vtable store）・`FUN_004CCBC0` default getter・`FUN_004D6DF0` docs gap の裁定（V-515-1..3 完遂・旧残点 V-406-3 継続第45弾）
 

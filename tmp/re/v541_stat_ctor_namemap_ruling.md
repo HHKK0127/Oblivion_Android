@@ -42,6 +42,7 @@ claims:
   - {target: 0x6c, status: hypothesis, text: "2. AC20 のスロット配列 `[esp+0x6c]` のロード元（`param_1+0x6c..` 窓）＝静的 STAT 名前テーブルの正体【低】"}
   - {target: 0xB13970, status: hypothesis, text: "- **メッセージブック表示**は `0xB13970` マネージャ（text ptr 配列・count）＋`589B70(id)`（id 1001..1051）経由。本文配列は実行時割付（dtor で free）。"}
   - {target: 0xA18530, status: hypothesis, text: "- **atexit 側（0xA18530/0xA18550 thunk）で map・マネージャの vtable 復元と list 除去**が行われる——移植側は JNI/onDestroy 相当で同じ後始末順序（free→vtable 戻し）を踏めばリーク検査と整合する。"}
+値表: claims.tsv#31865-31898, targets.tsv
 
 # v541 — AC20 の 19 周ループの実体クラス＝**`TESObjectSTAT`（静的 activator）と確定**（`FUN_004B9AA0` ctor が primary vtable `0xA44DEC`＋`+0x24` に TESFullName 補助 vtable `0xA44DC8`・type byte `0x1C`（28='STAT'）をストア、両 vtable の COL→TD が同一 `.?AVTESObjectSTAT@@`）・**第 2 静的 map `0xB06164` の挿入 API＝`FUN_00412D30`（name→form レジストリ thiscall add）と全 call site（約34箇所）確定**（FE90 の topic 名登録・`0x517FE0` TESRace ctor 群・AC20/`44F0C0` 等）・ブック本文配列 `DAT_00b13974` は**マネージャ singleton `0xB13970`（vtable `0xA69680`・CRT 静的）のメンバ**と確定（`0xA24910`＝dtor: free(member)＋vtable 書戻、owner メソッド `5852A0/587B00/591B40/591C50` が `mov ecx,0xb13970` で thiscall／`FUN_00582160`＝`DAT_00b3a6e0` インタフェース singleton getter）（V-541-1..3 完遂・旧残点 V-406-3 継続第71弾）
 

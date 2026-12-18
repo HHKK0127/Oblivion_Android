@@ -282,6 +282,7 @@ claims:
   - {target: 0x4301A0, status: hypothesis, text: "6. **旧版ゲートの else 分岐表（F1=明示0 / F3=0 / F6=0 / F7=0x4301A0 の FILETIME、F4 len0=[0xB38728]、F8 ver<0x2E で +0x24 skip）**"}
   - {target: 0045E6A0, status: hypothesis, text: "8. **FUN_0045E6A0 の seek 実測（初回 SEEK_SET 0xD000、step SEEK_CUR 0x4000/0x2000、書出は got のみ、定数表 {0,1,2}）**"}
   - {target: 0x452330, status: hypothesis, text: "10. **解析手順ノート: off-by-pad 第6例 0x452330、`op_str` 空白ゆれによる走査0件の罠（正規化必須）、func head 判定は ret 直後を含めて確認すること**"}
+値表: claims.tsv#23071-23344, targets.tsv
 
 # v316 — v313 新規残件11項の静的解析 / ai-todo #80（次束F）
 

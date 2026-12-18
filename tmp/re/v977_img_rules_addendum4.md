@@ -30,6 +30,7 @@ claims:
   - {target: 0x00003AA3, status: hypothesis, text: "0x00003AA3  490x650   IMG at 0    650 >= 646 → 白紙ページ"}
   - {target: 0x3AA3, status: hypothesis, text: "- 0x3AA3 は strict 側の「無地 1 行」検体でもあるため、**strict 24 冊（0x3AA3 を除く）**で"}
   - {target: 0x3AA3, status: hypothesis, text: "- IMG land 後の期待: 0x3AA3 は「1 行 + 650 画像」で 2 ページ + 白紙ページ。"}
+値表: claims.tsv#50175-50195, targets.tsv
 
 ## 追記4（式の改訂: `acc + 35 + H`、境界 646）— 追記3の `acc + H` を撤回
 

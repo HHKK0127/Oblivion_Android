@@ -153,6 +153,7 @@ claims:
   - {target: 0x58, status: hypothesis, text: "- **`7 -> 8` の depth 軸の意味**: `+0x58` は depth×-0.008（画面縦ではない）。本稿の z には"}
   - {target: 0x709F40, status: hypothesis, text: "2. 必要なら menu node 木の world transform 更新の入口（`0x709F40` 呼び出し site）を 1 点読む。"}
   - {target: 0xb3fcd4, status: hypothesis, text: "vtable と `0xb3fcd4` リスト）。"}
+値表: claims.tsv#46286-46430, targets.tsv
 
 # v909 — book 本文要素の z=0 原点（紙上端 + 45 + 16 = 紙 + 61 design の検証）
 

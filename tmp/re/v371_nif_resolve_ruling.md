@@ -53,6 +53,7 @@ claims:
   - {target: 0xA79A34, status: hypothesis, text: "- **決定打の作り**: (i) vtable slot 列挙（NiControllerSequence 0xA79A34 / NiControllerManager 0xA79804 / NiStringPalette 0xA79934 の全 slot 実測）→ (ii) palette アクセサ群（+4/+6/+8/+0xA の u16+0xFFFF パターン）を helpers から特定 → (iii) **0xFFFF センチネル連打バンドを先頭から遡って head 同定** → (iv) **fn 内 format 文字列の実読（str_at）で関数名を直接確定**（推測ゼロ）。"}
   - {target: 0xFFFF, status: hypothesis, text: "- 妥当性チェック: format 文字列の識別子5つ ⇔ port field 5項目の1:1、0xFFFF sentinel ⇔ port の offset 語彙、load→resolve 分離 ⇔ port の parse/resolve 分離 — **三方向で矛盾なし**。"}
   - {target: 0x5A3520, status: hypothesis, text: "- docs との不整合: **なし**（本裁定は新規。v348 の「0x5A3520 座標外」裁定は維持・本裁定が代替座標を確定）。"}
+値表: claims.tsv#26880-26924, targets.tsv
 
 # v371 — NIF コントローラ参照解決（resolveControllerReferences 相当）の裁定（#145）
 

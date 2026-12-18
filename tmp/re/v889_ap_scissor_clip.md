@@ -122,6 +122,7 @@ claims:
   - {target: 0xA3FB54, status: hypothesis, text: "- vtable: 0xA3FB54（BSScissorNode, slot31=0x4A1710）／0xA3FC04（BSScissorTriShape, slot1=0x4A1830 → 0xB352A4）／0xA7E38C（NiNode, slot31=0x70AB40）"}
   - {target: 0xA6A508, status: hypothesis, text: "- 文字列: 0xA6A508 \"clips\"／0xA6A4FC \"clipwindow\"／0xA6A2E4 \"wraplimit\"／0xA6AAD0 \"&true;\"／0xA6AAD8 \"&false;\"／0xA379B4=2.0f／0xB06C4C=640／0xB06C50=480"}
   - {target: 0xE4, status: hypothesis, text: "- 外部: Microsoft `D3DRENDERSTATETYPE`（SCISSORTESTENABLE=174, MINTESSELLATIONLEVEL=178）、`IDirect3DDevice9` vtable（SetRenderState=57/+0xE4, SetScissorRect=75/+0x12C）"}
+値表: claims.tsv#45623-45736, targets.tsv
 
 # v889 AP — ブック本文は 600px window で clip されるか（scissor 実装の全数裁定）
 

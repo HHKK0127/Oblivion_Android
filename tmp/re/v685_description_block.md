@@ -42,6 +42,7 @@ claims:
   - {target: 0x5C4800, status: hypothesis, text: "- **D. template 104 の使用範囲**: `callers_of(0x5C4800) = ['0x5ca60b']` の 1 件のみ、`race_template_text`(0xA6D330) の xref も `0x5C4840` の 1 件のみ。→ 説明文は Race 頁で 1 幅のみ（他頁で別幅にならない）`[確定(命令)]`。"}
   - {target: 0xFD0, status: hypothesis, text: "- **U-1. `parent()` の実行時同一性**: 生成器が親の `0xFD0`(childcount) を読むことと、spec §9.1 の「item width = parent().width = pane 幅」から parent = pane と推定した。pane か race_window かの厳密な区別は静的には閉じないが、Race 頁では両者 500 で値は不変 `[部分確定]`。"}
   - {target: 0x5CA580, status: hypothesis, text: "- 2026-12-04: R8（採番 v685）。`#218`。capstone 5.0.7 で builder Race 頁（`0x5CA580..`）と説明文生成器 `FUN_005c4800` を逆アセンブルし、テンプレート名 `race_template_text`(0xA6D330)→`0x585410` 実体化を追跡（`v685_probe1/2`）。属性レジストリ `FUN_0058A1C0` から `0xFAA=listindex` / `0xFCB=width` / `0xFCA=height` / `0xFD4=wrapwidth` / `0xFD6=wraplines` を確認（`v685_probe4b`）。XML template 104（L685-702）と `race_name`（L48-65）、`race_window` 幅 500（L150）、pane 幅閉形式（L254-262）から、説明文 wrapwidth = `parent().width` = 500、race_name = 425 を確定。両者は別で `#218` は 2 幅。`%TEMP%` 不使用、既存ファイルは上書きせず新規作成。"}
+値表: claims.tsv#38053-38086, targets.tsv
 
 # v685 裁定書 — 説明文ブロック（template 104）の描画定義（#218）
 

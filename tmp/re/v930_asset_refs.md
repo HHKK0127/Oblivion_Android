@@ -67,6 +67,7 @@ claims:
   - {target: 0x4002B407, status: hypothesis, text: "off=113008605 size_field=0x4002B407 stored=177159 compressed=True usize/body=349664"}
   - {target: 0x0005308E, status: hypothesis, text: "CTRL_BASE_ABSENT 5: RACE Sheogorath 0x0005308E head ICON"}
   - {target: 0x40056DC4, status: hypothesis, text: "off=214089585 size_field=0x40056DC4 stored=355780 compressed=True usize/body=1398256"}
+値表: claims.tsv#47502-47560, targets.tsv
 
 # v930 — RACE 15 / NPC_ 2482 の MODL・ICON 参照と BSA 解決（Lane X）
 

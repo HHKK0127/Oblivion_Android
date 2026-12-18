@@ -30,6 +30,7 @@ claims:
   - {target: 0x530020, status: hypothesis, text: "3. `0x530020` の arg1/arg2 の意味名（Topic_Resolve 側フィールド名の確定に依存）。"}
   - {target: 0x29, status: hypothesis, text: "4. `ScriptEffectUpdate` の `byte[obj+0x29]` フィールドの正式名（ActiveEffect 系か）。"}
   - {target: 0x50A120, status: hypothesis, text: "| `v286_p4b.py` + `_out.txt` | 0x50A120 disasm＋.data abs32（→VMA 0xB0B240 テーブル解決）/ FUN_00530050 の保持子解放行・caller |"}
+値表: claims.tsv#20921-20942, targets.tsv
 
 # v286_v75_annotation_residuals.md — v60v76-bundle 依頼4 [P4]: v075a/v075b アノテーション・来歴残件（2026-11-04）
 

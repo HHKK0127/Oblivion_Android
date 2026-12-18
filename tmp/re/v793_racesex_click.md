@@ -22,6 +22,7 @@ claims:
   - {target: 0x5C2790, status: hypothesis, text: "- 走査器は生存: slot3 を `cmp ebx,imm` で走査し **3 本**を検出。同時に slot2/slot5 等（`0x5C2790`/`0x60CF60`）を非該当として観測。vtable 直読で slot3=`0x5CC200` を確認。"}
   - {target: 0x5C2730, status: hypothesis, text: "- id 10/90/98 各分岐の**詳細効果**（`0x5C2730`/`0x526F00`/`0x5C91E0` の本体は未読。`[部分確定]`）。"}
   - {target: 0x5CC200, status: hypothesis, text: "- ユーザー指示 2026-12-09（v793 キュー先頭）。C++ = objdump 実読（`0x5CC200`/`0x5CC8A3`/`0x5CCBF4`/`0x5C30C0`/`0x5C3110`）＋ exe vtable。XML = `menus/chargen/race_sex_menu.xml`。`app/` 非接触・読み取り専用。"}
+値表: claims.tsv#43647-43660, targets.tsv
 
 # v793 — RaceSexMenu の click id と `me()`
 

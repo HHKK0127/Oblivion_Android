@@ -17,6 +17,7 @@ claims:
   - {target: 0x543, status: hypothesis, text: "- bar は 1 枚の縦線画像を 20x543 の矩形へ割り当てる（伸縮/繰り返しの別問題は §停止条件判定の未確認参照）。`[部分確定]`"}
   - {target: 0x32, status: hypothesis, text: "- **差 0 のパーツ**: `top` の crop 範囲 x[0,20) y[0,32) 内の alpha>0 bbox は 20x32 @(0,0) で、描画矩形 20x32 と**寸法差 0**（clamp 切れなし）。`marker` も crop 高 42 に対し内容高 42 で高さ方向の差は 0（幅は内容 14 対 矩形 20 で左右 3px ずつ透明余白）。`[部分確定]`（実行で観測）"}
   - {target: 0x543, status: hypothesis, text: "- **差があるパーツ**: `bar` の crop 範囲 20x543 に対し内容は x39..43 の 5x128 の縦線のみ（幅 -15、高さは 128 行を 543 へ伸縮/繰り返し）。`bottom` は内容が crop 範囲の先頭 2 行外と下端 2 行外にまたがる。`[部分確定]`"}
+値表: claims.tsv#46955-46963, targets.tsv
 
 # v921 — scrollbar アトラス（all_general_scrollbar.dds）の crop 定義と 9-slice 判定
 

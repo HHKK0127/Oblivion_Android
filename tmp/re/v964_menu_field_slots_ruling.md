@@ -78,6 +78,7 @@ claims:
   - {target: 0x28, status: hypothesis, text: "- ポート: pane の親 = race_window（`<id>1</id>` の `<rect>`）として扱う。`+0x28/+0x2c/+0x30/+0x3c` はそれぞれ race_window / race_player_grab / race_name / race_button_done のタイル参照。"}
   - {target: 0x38, status: hypothesis, text: "| V-635-2 | idx=21 → `+0x38` の対象タイル（本 XML に `<id>21</id>` なし。`<include>` 先の可能性） | `[未確定]` |"}
   - {target: 0x28, status: hypothesis, text: "| V-635-3 | `SetField` 第2引数が常に `Tile*` か（`+0x28` を int として読む経路が chargen に無いことは §1・§3 で確認済みだが、他経路の網羅は未完） | `[部分確定]` |"}
+値表: claims.tsv#49905-49972, targets.tsv
 
 # v635 — RaceSexMenu `+0x28` フィールドスロットの正体（chargen pane の親）
 

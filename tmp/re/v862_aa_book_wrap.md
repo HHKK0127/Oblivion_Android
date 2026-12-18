@@ -92,6 +92,7 @@ claims:
   - {target: 0xFEF, status: hypothesis, text: "- pagecount(0xFEF) が「総ページ数」か「1 ページ行数」か。値は構造体 `[esp+0x98]`（`0x578c10` 書込）由来だが、内部での算定式は未追跡。"}
   - {target: 0xFD6, status: hypothesis, text: "- wraplines(0xFD6) と実際の表示ボックス高さ（BookMenu の可視領域）の関係。pagination は行数上限で回しており、画面上のピクセル高さ上限との対応は別関数（描画 0x58E870 のクリップ `0xfa3`/`0xfa4`）側の可能性が残る。"}
   - {target: 0x58E870, status: hypothesis, text: "- 0x58E870 の役割の最終確定（描画かジオメトリ更新か）。`[esi+0x24]`（組版木）消費とクリップ trait 読取から描画系と推定するが、実描画 API 呼出の特定は未了（`推定:` 描画/ジオメトリ更新）。"}
+値表: claims.tsv#44102-44185, targets.tsv
 
 # AA レーン: BOOK テキスト折り返し / ishtml / height / font の RE（#120 系）
 

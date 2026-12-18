@@ -260,6 +260,12 @@ def parse_frontmatter_file(path):
             if target:
                 claims.append(target)
             continue
+        if line.startswith("値表:"):
+            claims_open = False
+            if "値表" in kv:
+                fails.append((ln, "キー重複: 値表"))
+            kv["値表"] = line.split(":", 1)[1].strip()
+            continue
         if line.startswith(" ") or line.startswith("\t"):
             fails.append((ln, "front-matter 形式不正: %r" % line[:40]))
             continue
@@ -313,7 +319,7 @@ def parse_frontmatter_file(path):
     meta = {
         "id": idv, "kind": kind, "split": split, "children": children,
         "parent": kv.get("parent", "").strip().strip("\"'"),
-        "claims": claims, "rel": path,
+        "claims": claims, "value_table": kv.get("値表"), "rel": path,
     }
     return fails, meta
 
@@ -324,8 +330,78 @@ def check_frontmatter_file(path):
     return fails
 
 
-def frontmatter_failures(paths):
-    """検査 7: 指定ファイル群の front-matter v2 検証（cross-ref を含む）。"""
+DATA_DIR = os.path.join(REPO, "docs", "data")
+VALUE_TABLE_NAME_RE = re.compile(r"^[a-z0-9_]+\.tsv$")
+A_SYSTEM_NAMES = {
+    "corpus_index.tsv", "claims.tsv", "targets.tsv",
+    "evidence.tsv", "ids_ledger.tsv", "open_questions.tsv",
+}
+
+
+def _value_table_failures(rel, meta, expected_span, data_dir):
+    """検査 8: 値表: 行（claims 範囲 / hub・0 件 / 値表参照先）。"""
+    msgs = []
+    raw = meta.get("value_table")
+    claim_count = len(meta.get("claims", []))
+    kind = meta.get("kind", "")
+    if raw is None:
+        if claim_count > 0:
+            msgs.append("%s: 値表: 行が無い（claims %d 件）" % (rel, claim_count))
+        return msgs
+    if not raw:
+        msgs.append("%s: 値表: 値が空" % rel)
+        return msgs
+    tokens = [t.strip() for t in raw.split(",") if t.strip()]
+    if not tokens:
+        msgs.append("%s: 値表: トークンが空" % rel)
+        return msgs
+    idx = 0
+    claims_range = None
+    if tokens[0].startswith("claims.tsv"):
+        m = re.fullmatch(r"claims\.tsv#(\d+)-(\d+)", tokens[0])
+        if not m:
+            msgs.append("%s: 値表: claims 範囲形式不正: %s" % (rel, tokens[0]))
+            return msgs
+        claims_range = (int(m.group(1)), int(m.group(2)))
+        if len(tokens) < 2 or tokens[1] != "targets.tsv":
+            msgs.append("%s: 値表: claims 範囲の後に targets.tsv が必要" % rel)
+            return msgs
+        idx = 2
+    elif tokens[0] == "targets.tsv":
+        msgs.append("%s: 値表: targets.tsv の前に claims 範囲が必要" % rel)
+        return msgs
+    tables = tokens[idx:]
+    seen = set()
+    for tok in tables:
+        if tok in ("claims.tsv", "targets.tsv") or tok.startswith("claims.tsv"):
+            msgs.append("%s: 値表: 不正な参照トークン: %s" % (rel, tok))
+            continue
+        if not VALUE_TABLE_NAME_RE.match(tok) or tok in A_SYSTEM_NAMES:
+            msgs.append("%s: 値表: 値表名が不正: %s" % (rel, tok))
+            continue
+        if tok in seen:
+            msgs.append("%s: 値表: 参照重複: %s" % (rel, tok))
+            continue
+        seen.add(tok)
+        if not os.path.isfile(os.path.join(data_dir, tok)):
+            msgs.append("%s: 値表: 参照先が不存在: %s" % (rel, tok))
+    if claims_range is not None:
+        if kind == "hub" or claim_count == 0:
+            msgs.append("%s: 値表: hub/claims 0 件に claims 部がある" % rel)
+        else:
+            start, end = claims_range
+            if start < 1 or end < start:
+                msgs.append("%s: 値表: claims 範囲が不正: #%d-%d" % (rel, start, end))
+            elif expected_span is None or (start, end) != expected_span:
+                msgs.append("%s: 値表: claims 範囲不一致: #%d-%d != 期待 %s"
+                            % (rel, start, end, expected_span))
+    if not tables and claims_range is None:
+        msgs.append("%s: 値表: 参照先も claims 範囲も無い" % rel)
+    return msgs
+
+
+def frontmatter_failures(paths, data_dir=None, check_value_tables=True):
+    """検査 7+8: 指定ファイル群の front-matter v2・値表: 検証（cross-ref を含む）。"""
     msgs = []
     metas = []
     seen = {}
@@ -379,6 +455,21 @@ def frontmatter_failures(paths):
                 msgs.append("%s: parent が実在しない: %s" % (rel, parent))
             elif pm["kind"] != "hub" or m["id"] not in pm["children"]:
                 msgs.append("%s: parent 逆参照不一致（parent=%s の children に %s なし）" % (rel, parent, m["id"]))
+    if not check_value_tables:
+        return msgs
+    if data_dir is None:
+        data_dir = DATA_DIR
+    expected_spans = {}
+    pos = 1
+    for m in sorted(metas, key=lambda x: x["id"]):
+        n = len(m.get("claims", []))
+        if n > 0 and m["id"] not in expected_spans:
+            expected_spans[m["id"]] = (pos, pos + n - 1)
+        pos += n
+    for m in metas:
+        rel = m["rel"]
+        expected = expected_spans.get(m["id"]) if len(m.get("claims", [])) > 0 else None
+        msgs.extend(_value_table_failures(rel, m, expected, data_dir))
     return msgs
 
 

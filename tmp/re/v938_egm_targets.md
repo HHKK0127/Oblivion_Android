@@ -22,6 +22,7 @@ claims:
   - {target: 0x54ff60, status: hypothesis, text: "0x54ff60/0x550010/0x5500c0、文字列 0xa64764/0xa6476c/0xa64774/0xa6477c、LOD 0xa64838）"}
   - {target: 0x478b1a, status: hypothesis, text: "- exe の `%s.egm/.egt/.tri` 生成関数の呼び出し元全 8 箇所（`0x478b1a` ほか）の意味分類は未実施（本レーンでは FaceGen 系 `FUN_00553bb0` 等と `RACE` head MODL の接続のみ確認）。"}
   - {target: 0x40000000, status: hypothesis, text: "- SI の BSA サイズフィールド上位ビット `0x40000000` の取り扱いは v938 抽出では v928 と同じ展開ロジックで展開成功（stored 長 = 下位 30 bit）まで確認。"}
+値表: claims.tsv#48399-48412, targets.tsv
 
 # v938 — EGM / EGT / TRI ヘッダの対象指定（Lane AB）
 

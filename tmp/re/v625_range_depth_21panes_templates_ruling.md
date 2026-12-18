@@ -63,6 +63,7 @@ claims:
   - {target: 0x5CA197, status: hypothesis, text: "- probe **u82_1**（`0x5CA197` の `ecx`＝`ebx`／21 呼出サイトの名前グローバル／`<template>` 5 個）。"}
   - {target: 0x590420, status: hypothesis, text: "- probe **u83_1**（builder 冒頭で `ebx = 0x590420(menuRoot, path)`、`0x5C4340` の `ret 0x14`）。"}
   - {target: 0x590420, status: hypothesis, text: "- probe **u84_1**（`0x590420` = XML ローダ、`0xA6973C = \"Data\\Menus\\CharGen\\race_sex_menu.xml\"`、callers 49）。"}
+値表: claims.tsv#34755-34809, targets.tsv
 
 # v625 — 範囲の排他端訂正・depth 書き込み先の確定・21 pane と名前・`<template>` 全抽出
 

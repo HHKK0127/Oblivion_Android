@@ -30,6 +30,7 @@ claims:
   - {target: 0x4C, status: hypothesis, text: "2. **`[this+0x4C]`/`[+0x50]`/`[+0x54]`/`[+0x58]` のフィールド名**（fade time/phase/time/cycle offset [推定]・`0xA7DEB4` 定数の値）【低】"}
   - {target: 0x44, status: hypothesis, text: "- **決定打の作り**: (i) b07/tmp/re の先行裁定 grep で **v187 L142 の既存裁定を発見**（重複解析を回避）→ (ii) vtbl48スロット×10種＋non-.text fn ptr テーブルの**両方の不在走査で非仮想 fn を証明**→ (iii) `[this+0x44]` writers census で state enum 全値を列挙。"}
   - {target: 0x44, status: hypothesis, text: "- 妥当性チェック: ①v187 の「+0x44→3/4」⇔ `0x6C9CD9` の `[ecx+0x44]=eax`（引数）⇔ callers の `cmp [ebp+0x44],0` — ②state 6⇔v187 の「サイクルオフセット」⇔ `0x6C9EDD` — **矛盾なし**。"}
+値表: claims.tsv#27082-27103, targets.tsv
 
 # v377 — head `0x6C9CB0` の正式名と `[this+0x44]` state enum の裁定（#150 残点・V-376-1）
 

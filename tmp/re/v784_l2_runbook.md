@@ -19,6 +19,7 @@ claims:
   - {target: b887d2ff, status: hypothesis, text: "基点 SHA = `b887d2ff`。`app/` を触る最初の commit の前に、下記を上から消化する。"}
   - {target: 0x5C4630, status: hypothesis, text: "| 6 | **A**: `jmp`/`loop`/`jecxz` census（`0x5C4630`-`0x5C472D`）＝ 0 件で C 閉（済、`v800` 追補5） | `v800_user3_persistence.md` |"}
   - {target: 806ef22e, status: hypothesis, text: "- 陳腐化チェック: S=`git apply --check` OK、`renderer.cpp`/`ui_draw_helper.cpp` とも `806ef22e` 以降 変更 0 件（HEAD `3ad04c6e`）。"}
+値表: claims.tsv#43250-43260, targets.tsv
 
 # v784 — L2 適用ランブック（t#235 → #234⑤ → J → Part B）
 

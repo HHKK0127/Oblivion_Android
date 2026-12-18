@@ -123,6 +123,7 @@ claims:
   - {target: 0x654e7e, status: hypothesis, text: "- 状態機械の完全化は `0x654e7e` 呼出元、`0x656e84` 呼出元（`0x650...` の HighProcess 更新系列）を追い、状態 0/1/4/6/9 の各番号に名前を付ける作業が次段。"}
   - {target: 0x24, status: hypothesis, text: "- 実装側への反映候補（Lane V 範囲外）: CTDT 20B の `conditionCount` 扱い、`pkg+0x24/+0x28/+0x2c` 相当の PLDT/PTDT/PSDT 型保持は既存 `AIPackageData` で既に raw オフセット一致を確認済みのため変更不要。"}
   - {target: 0x569020, status: hypothesis, text: "- 状態機械の入口（パッケージ評価関数）は発見できた（`0x569020`、`0x648e40`、`0x649340`、`0x629b70`、状態 getter `0x64b090`）ため、停止条件「入口が見つからない場合」には該当しない。ただし状態値 5 の生成条件と bit24 の exe 参照は上記「未確認」として探索範囲（`/tmp/opencode/objdump_text.txt` 全体の `+0x11d]` / `+0x1c]` 走査、パッケージ帯 `0x565d00-0x56a000` と `0x5e0000-0x670000`）を明示して停止する。"}
+値表: claims.tsv#47741-47855, targets.tsv
 
 # v932 — ESM PACK / PKDT / PLDT / PTDT / PSDT と AI パッケージ評価（Lane V）
 

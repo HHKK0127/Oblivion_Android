@@ -32,6 +32,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "### 1.7 `[Tile+0x2C]` フラグの実測"}
   - {target: 0x2C, status: hypothesis, text: "`589D60` が `or dword [this+0x2C], 0x20`。消費側は v557 の範囲外（残点）。"}
   - {target: 0x2C, status: hypothesis, text: "| V-556-2 | `[Tile+0x2C]` の `0x20` を消費する側（テクスチャ再構築のトリガ） |"}
+値表: claims.tsv#32329-32352, targets.tsv
 
 # v556 — 裁定書: 自作文字列クラス `4028D0` と埋め込み `NiTArray`（v555 の 2 主張を [確定負] に訂正）
 

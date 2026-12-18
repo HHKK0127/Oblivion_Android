@@ -91,6 +91,7 @@ claims:
   - {target: 0x5CA010, status: hypothesis, text: "- 2026-12-08: レーン F（v726）として着手。`probe_race_counts.py` のフレーミングを再利用し、`v726_race_strings.py` で FULL/DESC を全件抽出。EXE 側は `objdump_text.txt` の `0x5CA010` builder 呼び出しと `FUN_005C7BA0`（`0x5C7BA0..0x5C91D5`）、FULL 供給元 `0x52D800` / `0x46C7A0` を slice 読み。`tmp/re/v721_text_draw_canon.md` は B 節のみ引用、`tmp/re/v725_clas_hair_eyes.md` の結論は再開していない。CLAS・ATTR は未接触。"}
   - {target: 0x5CA010, status: hypothesis, text: "- 規約との差分（申告）: 「逆アセンブルは `0x5CA010` 系 builder の 1 箇所以外はしない」に対し、F-1-2 の「`[TESRace+0x1C]` がロード済み FULL である」ことを示すためだけに、`0x52D800` の FULL ケース 5 命令（`0x52D8CF`〜`0x52D8E4`）と `0x46C7A0` の代入 2 命令（`0x46C7ED`〜`0x46C7F0`）を追加で読んだ。他の関数・機能は読んでいない。"}
   - {target: 0x000019, status: hypothesis, text: "台帳追記用: `v726 レーンF: RACE FULL 14/15（欠落=0x000019 VampireRace、空0）・DESC 15/15（空5=0x000019/0x01208E/0x01208F/0x038010/0x05308E、本文10=playable10）。consumer: FULL=0x5C80EE が [TESRace+0x1C]（TESFullName BSString.data、ロード 0x52D8DF→0x46C7ED）を 0xFB4 へ SetString（builder 0x5CA010→0x5CBC8F call 0x5C7BA0）、DESC=0x5C81E5 が 'DESC' をサブレコード引き→0x5C8298 SetString、不在時 0xA36430。改行は 0x0D0A のみ 2 件（末尾）、0x0A 単独 0。ESM md5 1d276c84cbefb66cb420150801f49f3d、script /mnt/d/re/v726_race_strings.py。[確定(ESM)]/[確定(命令)]/[部分確定]`"}
+値表: claims.tsv#39986-40068, targets.tsv
 
 # v726 — レーン F: RACE の FULL / DESC（件数・formID・consumer）
 

@@ -67,6 +67,7 @@ claims:
   - {target: 0x60, status: hypothesis, text: "- 妥当性チェック: ①lookup impl の戻り値式（found?out:0）⇔ StoreTargets が `[seq+0x60]` に null 検査付きで使う — ②NIF 順（Manager→AccumRootName→StringPalette）⇔ EXE IsEqual 順（+0x40→+0x5c→+0x64）⇔ EXE stream 読込順 — ③entry 3 段（ctor/LoadBinary/StoreTargets）のフィールド位置一致 — ④oracle の ControlledBlock 順⇔`FUN_006c8820` 読込順 — **四方向で矛盾なし**。"}
   - {target: 0x4C, status: hypothesis, text: "1. **vtable slot の意味は class family で多義** — 同じ +0x4C が「NiNode 系＝float 伝播」「NiDefaultAVObjectPalette＝名前 lookup」「TESForm 系＝FormType 比較」「NiTMap 系＝ハッシュ剰余」。**slot index から fn を推測せず、receiver のクラスを RTTI で確定してから impl を decode せよ**（「+0x4C＝FindChild」仮説の否定例）。"}
   - {target: 0x40, status: hypothesis, text: "2. **「root の正体」系は caller を遡るより writer から逆算が速い**（seq[+0x40] の writer → [+0x7C] の writer → vtable slot 所属 → RTTI 実読）。"}
+値表: claims.tsv#27994-28052, targets.tsv
 
 # v405 — StoreTargets 解決系4件の裁定（#154・V-371-1/4/5 貫通）
 

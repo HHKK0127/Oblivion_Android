@@ -98,6 +98,7 @@ claims:
   - {target: 005c7ba0, status: hypothesis, text: "- probe `v677_probe.py`（`FUN_005c7ba0` 全域＋`push 0xFB4`/`0xFB0` 全走査）、`v677_probe2.py`（SetString/SetFloat 同定・toggle 生成・HairColor 経路・文字列 bytes）、`v677_probe3.py`（button/slider 生成・0x930 テーブル・GMST thunk）、`v677_probe4.py`（`sHairColorN` EDID の push 全走査・builder call census）、`v677_probe5.py`（builder 呼出表・GMST 既定値・即値参照）、`v677_probe6.py`（slider 生成 `FUN_005c93f0`）、`v677_probe7.py`（`0xB394D8`=`sCustomColor`・ESM 色名抽出）、`v677_probe8.py`（`0xB38B80`=`sBald`・空 Eyes 経路）。すべて EXIT=0。"}
   - {target: 0x5C86E7, status: hypothesis, text: "- 先行裁定との整合: v666 §1/§10（値は user6、行は常時描画）、v670 §3（空分岐アドレス `0x5C86E7`。**「空文字」の語のみ訂正**）、v671 §1/§4（EyeDefault=FULL \"Blue\"）、v635 §2（toggle 式）、`docs/chargen_ui_spec.md` §4（user2=label / user6=value）。"}
   - {target: 0xB38B80, status: hypothesis, text: "- 訂正の記録: v670 §3 の「空リスト → 空文字 `[0xB38B80]`」は実体 **\"Bald\"**（GMST `sBald`）。v670 の分岐アドレス・機構は維持。"}
+値表: claims.tsv#37495-37584, targets.tsv
 
 # v677 裁定書 — chargen 値テキスト（user6）の供給元（#227）
 

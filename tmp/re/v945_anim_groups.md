@@ -232,6 +232,7 @@ claims:
   - {target: 0x6CC5C0, status: hypothesis, text: "- KF ControlledBlock `Priority` byte から blend unit priority（`0x6CC5C0` の param_4）までの呼出元経路（NiBlendInterpolator vtable 経由の間接呼出）は未追跡。"}
   - {target: 0x84, status: hypothesis, text: "- 0x84 葉 4 件の利用経路（`0x5206B0` を呼ぶ他サイト、または IDLE デフォルト解決の 0x5216A0 等）を追う。"}
   - {target: 0x6CC5C0, status: hypothesis, text: "- `0x6CC5C0` の param_4 priority の呼出元（vtable 経由）を追い、KF ControlledBlock Priority との一致を確認する。"}
+値表: claims.tsv#48969-49192, targets.tsv, anim_groups.tsv
 
 # v945 — アニメーショングループ 43 表・packed word・移動グループ選択・IDLE ANAM（Lane #294）
 

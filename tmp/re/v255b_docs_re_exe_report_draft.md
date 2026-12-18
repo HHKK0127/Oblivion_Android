@@ -38,6 +38,7 @@ claims:
   - {target: 0xA45B58, status: hypothesis, text: "- エンジン論理パス: `.lod` = `DistantLOD\\%s_%i_%i.lod`（0xA45B58、アーカイブマネージャ経由 open `0x4BD58A`）、"}
   - {target: 0xA483EC, status: hypothesis, text: "`.cmp` = `Data\\DistantLOD\\%s.cmp`（0xA483EC、`0x431690` 経由 open）。"}
   - {target: 0x4BD59B, status: hypothesis, text: "open 失敗時にタスク生成を中止するだけでクラッシュ経路なし（`0x4BD59B`）。"}
+値表: claims.tsv#17907-17935, targets.tsv
 
 # RE_EXE_REPORT.md 追記ドラフト（V255 / オブジェクト LOD）
 # 適用対象セクション案: 「54.8 DistantLOD（オブジェクト LOD .lod/.cmp）」として新設

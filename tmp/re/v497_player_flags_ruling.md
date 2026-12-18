@@ -24,6 +24,7 @@ claims:
   - {target: 0x1000000, status: hypothesis, text: "mask 0x1000000 usage: beyond cap (deep body)  [部分確定]"}
   - {target: 0x1000000, status: hypothesis, text: "1. 【中】**bit24（`0x1000000`）の使用箇所**（`FUN_0045D030` body 深部 or `FUN_0045CEE0`）＋ **Player `+0x18` bit18/下位 byte の set 書手特定**（16件に無い＝間接 fn）。"}
   - {target: 00b33b00, status: hypothesis, text: "- **決定打の作り**: (i) **`DAT_00b33b00 + 0x18` の mask 付き grep（16件）と distinct mask 集計**で bit 群を機械的に列挙 → (ii) **`FUN_0045D030` head で `param_1+0x60` の構造（count/base）を特定**して残り（mask 部分）を残点化 → (iii) **lock pair の locals 型（`DWORD`）で thread/tick 系を推定**。\\n- 妥当性チェック: ①set/clear の mask が対応（bit8⇔`0xfffffeff`／bit7⇔`0xffffff7f`／bit15⇔`0xffff7fff`／bit10⇔`0xfffffbff`／bit13⇔`0xffffdfff`／bit1⇔`0xfffffffd`）— ②`param_1+0x60` `{count, base}`⇔v481 の `{count, ptr}` 構造と同型 — ③`FUN_00496F50` が `void(void)`⇔v496「release」呼び出し（引数なし）と整合 — ④79 mentions≫16 writes⇔残りは read 系 — **五方向矛盾なし**。"}
+値表: claims.tsv#30581-30596, targets.tsv
 
 # v497 — Player `+0x18` bit 一覧（16件 writes）・bit24 caller 部分・lock pair 型の裁定（V-497-1..3 完遂・旧残点 V-406-3 継続第27弾）
 

@@ -44,6 +44,7 @@ claims:
   - {target: 0xB3BCF0, status: hypothesis, text: "1. `0xB3BCF0` の**値の意味の正式名**（fSecsPerFrame / fGlobalTime / fAltDelta のどれか）は、INI 名が無いため INI からは辿れず [残]。setter callers の1つ `FUN_0065f770`（fSecs 系計算後）の被加数を読めば特定可能。"}
   - {target: 0x8DA23C, status: hypothesis, text: "3. `0x8DA23C`/`0xA12BD3`（vtable `0xA96B78` の残り2参照）の処理内容は未読 [残]。"}
   - {target: 0xB3BCF0, status: hypothesis, text: "- INI の HAVOK/Pathfinding キー群は `{value, name_ptr}` テーブル（`Key:Section` 形式）を走査する方式で移植可能だが、`0xB3BCF0`（時間系）は **INI キーを持たない runtime 値**なので、INI ではなくフレーム計算＋セーブデータとして扱う。"}
+値表: claims.tsv#14137-14172, targets.tsv
 
 # v205_havok_ini_naming.md — V192: havok/INI 命名束（v195/v196 残留5課題の追跡）
 

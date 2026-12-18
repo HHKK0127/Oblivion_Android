@@ -17,6 +17,7 @@ claims:
   - {target: 0xA6BEE4, status: hypothesis, text: "- **前置裁定**: v694（HUD ボタン 4 箇所の由来＝port 独自。原作 XML に対応物なし）／v574・v575（HUDMainMenu vtable `0xA6BEE4`・`0x5A6B00` の生成構造）／v581（`0x5A6B00`＝生成ヘルパ）／v584（`0x57D480` HUD push・`[+8]==1` ゲート、chargen 外）。"}
   - {target: 57b31a16, status: hypothesis, text: "- **ガード導入**: commit `57b31a16`（`Phase 32-34: ... spell UI ...`）。以降 `renderer.cpp:394` の 1 箇所のみ（`grep -rn \"spellManager && combatManager\" --include=*.cpp --include=*.h --include=*.md .` = 1 行）。"}
   - {target: 0x5A6780, status: hypothesis, text: "- **使用ツール**: zword `instructions_at`（`0x5A6780` / `0x5A6B00` / `0x57D480`）・`find_string`（6 語）。`binary_id` = `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`。"}
+値表: claims.tsv#42445-42453, targets.tsv
 
 # v770 — MAG（CastSpellButton）onClick が false になる原因（#4）
 

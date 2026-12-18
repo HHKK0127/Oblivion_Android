@@ -35,6 +35,7 @@ claims:
   - {target: 0xa281ec, status: hypothesis, text: "- 妥当性チェック: ①`call dword [0xa281ec]`⇔IAT slot（`0xA281xx`＝import table range [推定]）— ②`push 0x214; push 1; call 0x989e22`⇔alloc 532B（v492 alloc `0x7C`／v493 alloc `8`／v505 alloc `len+1` に続く size alloc）— ③`0x6E697361`⇔`\"asin\"`（LE 読替）／`0x3FE00000`⇔float 0.5（IEEE754）— ④`FUN_0046C300` の `char param_3`⇔v492 `FUN_004CBA80(param_3)` 同型 — ⑤`FUN_004492E0`＝reset⇔v509 確定 — **五方向矛盾なし**。"}
   - {target: 0xA281, status: hypothesis, text: "1. **`call dword [0xA281xx]` が IAT import call の合図**（**`0xA281xx`＝import table slot range [推定]**）→ **DLL import 系と即決**（**string copy 推定を覆す machine 証拠**）。"}
   - {target: 0xB30D28, status: hypothesis, text: "2. **math 関数名テーブル（`{\"asin\",\"pow\",\"cos\",…}`＋`0.5` 定数）が `.data` に並ぶ**（**fallback default entry が「何の table か」を語る**＝v509 `0xB30D28` の完全解）。"}
+値表: claims.tsv#30903-30929, targets.tsv
 
 # v510 — `FUN_0098C072`＝IAT dynamic lookup・math name table・map ctor 候補 signature の裁定（V-510-1..3 完遂・旧残点 V-406-3 継続第40弾）
 

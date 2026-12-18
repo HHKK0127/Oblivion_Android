@@ -32,6 +32,7 @@ claims:
   - {target: 0x6C62E0, status: hypothesis, text: "2. **`0x6C62E0`/`0x6C6300` の所属**（block 構造の ctor/reset 系 [推定]・`0xA79EFc` 定数との関係）【低】"}
   - {target: 0xD, status: hypothesis, text: "- **決定打の作り**: (i) `[reg+0xD]` 書手の全形式 census（C6/88）で**3件のみを確定** → (ii) 各 site の fn 同定（reset×2＋copy×1）→ (iii) s1 渡し元 3 callers の push を unfiltered で確認。"}
   - {target: 0xFF, status: hypothesis, text: "- 妥当性チェック: ①0xFF 既定⇔2 resetter⇔ v381 の `cmp dl,0xFF` 分岐 — ②s1 3 callers⇔ `0x6C6A50` ret 4（1引数）— ③copy fn の +4/+8/+0xC/+0xD⇔ block 構造レイアウト（stride16）— **三方向で矛盾なし**。"}
+値表: claims.tsv#27404-27427, targets.tsv
 
 # v386 — `[block+0xD]`（block byte flag）と s1（priority）の優先関係 census の裁定（#152 ⑤・V-381-1）
 

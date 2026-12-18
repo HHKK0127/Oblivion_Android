@@ -67,6 +67,7 @@ claims:
   - {target: 0x5790E0, status: hypothesis, text: "- (2) slot 11 callees（`0x5790E0`/`0x588BD0`/`0x585190`/`0x5CDEF0`/…）／`0x5CDEF0` の user0 書込 12 箇所／builder の user* 13 箇所／`0x5790E0` 本体（`0xA379B4`=2.0）。"}
   - {target: 0x00B13970, status: hypothesis, text: "- xOBSE `GameTiles.h`（Tile/Value/Expression/`eTileValue` 全表）・`GameMenus.cpp`（`g_TileMenuArray=0x00B13970`）。"}
   - {target: 0x9F6000, status: hypothesis, text: "- ページ名グローバル実名: 登録バンド `0x9F6000..0x9F8000` から 13 件（sMain/sRace/…/sColor）。"}
+値表: claims.tsv#34319-34377, targets.tsv
 
 # v615 — 3 点の実測回答: builder は chargen 専用（0x40C 直値）・slot 11 の実体は `0x5CDEF0`（user0 を書く）・139 は再計数でも 139（偽陽性 0）＋ xOBSE 一次資料による確定と内部整合の指摘
 

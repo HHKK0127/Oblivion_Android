@@ -21,6 +21,7 @@ claims:
   - {target: 0x65C620, status: hypothesis, text: "1. [部分確定→残] 0x65C620 本体帯 217 サイトの**マネージャ型帰属**（`lea ecx,[esi+0x4..0x14C]` 群の owner fn 0x449D??/0x424B?? 等の head 同定とクラス名 RTTI — 帯 0x449xxx 未割当・機械で到達可）。"}
   - {target: 0x6BB260, status: hypothesis, text: "2. [未確定] 0x6BB260（0x4040E0 のノード割当候補）/0x446CB0 の identity（付随・浅層）。"}
   - {target: 0x4E4A10, status: hypothesis, text: "- **レビュー-round（クロージング後実施）**: ①callers 数値の再突合=992/992・1043/1043・852(=854−中途2) すべて v118_1.out と一致 ✓ ②「TD 実体化 52 種」は distinct 検証（file-wide 走査で hits=52/distinct=52）✓ ③指摘 2 件を精緻化：0x4E4A10 の named-5 のうち 2 サイトは [abs] が非 vptr データ読み（v118_1 の \"vptr 0xBFCEC923\" 類＝BSS ではなくデータ領域誤読）→本文/台帳 row322 を「NiTArray 3＋非 vptr 2 不問」に修正済 ④STATE (ba) の \"992/999\" タイポ修正済。訂正節に上げる性質の誤りはなし（③は精度向上・旧文言は置換而非削除方針上ここに記録）。"}
+値表: claims.tsv#25369-25381, targets.tsv
 
 # v345 — 次束Z 狭い版（#118）: v341 §5 待記の別レーン裁定分 3 fn 正式名候補の裁定
 

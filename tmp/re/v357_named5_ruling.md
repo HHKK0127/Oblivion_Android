@@ -95,6 +95,7 @@ claims:
   - {target: 0x5BA4D0, status: hypothesis, text: "- v357_3（FUN_0x5BA4D0 本文脈・callers 4件＝項C）"}
   - {target: 0x44EE00, status: hypothesis, text: "- v357_7（0x44EE00 構造・外部 caller・RTTI 試行・this 源）"}
   - {target: 0x464440, status: hypothesis, text: "- v357_8（幅内訳・**外部転移0件証明**・vtable run・fn0x464440 先頭・項C 文字列）"}
+値表: claims.tsv#26080-26166, targets.tsv
 
 # V357: #93 帯内正式名称5件の再裁定 — #128 束③（FUN_00463700 / 0x44F058 / 0x5BA629 / 0x659BE0 / bit7 SIB）
 

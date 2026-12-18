@@ -151,6 +151,7 @@ claims:
   - {target: 0x10000, status: hypothesis, text: "1. **row63（0x10000 組）ゲート列の誤帰属を訂正**: `%s %08X(%i)` ブロックの実ゲートは **bit17 @0x4576D3**、`Non-saved Package` は **bit16 @0x457853**、`0x457718` の `0x10000` は **getter のマスク選択**（ゲートではない）。[確定]"}
   - {target: 0x2000000, status: hypothesis, text: "2. **row30（`0x2000000` ANIMATION「一意」）は FALSE** — `v3282_9` 相当 artifact の再検証で `459AF0` の `0x2000000` は一般ペイロード整形分岐、formatter 側の `0x2000000` は全域 1 サイト `0x4557AA`=ANIMATION 専用 → **row30 は [確定]→[部分確定] へ格上げ**（「一意」記述を撤回）。[確定]"}
   - {target: 0x80, status: hypothesis, text: "3. **§5-4（同値多義）に bit7(0x80) を追記**: Owner=`test dl,dl / jns` @0x4566D3（区画 formType 0x31）↔ Crime Gold=同 @0x457EEF（type 0x32 インライン）＝**formType で分離**、getter は共通 `push 0x80`。調査可能帯の保存側 `test 0x80` は 0 件＝残件は v313 帯（#80 継承）。[部分確定]"}
+値表: claims.tsv#22319-22461, targets.tsv
 
 # v311_label_dispatch_crosscheck.md — B-1: 80 ラベル ↔ 保存側 dispatch ↔ CHANGE_* 67 件 双方向突合表（Phase1）
 

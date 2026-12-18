@@ -35,6 +35,7 @@ claims:
   - {target: 0xB39578, status: hypothesis, text: "1. [0xB39578] の登録書手（0x419A70/0x4040E0 側のどちらが list push するか——0x419A70 内に list 操作は未見＝別の登録経路候補）"}
   - {target: 0x4A7A60, status: hypothesis, text: "2. 0x4A7A60 ログ出力のフォーマット定数群（0xA2FAB0/0xA32490 の実文言語・Warnings.txt 経路の接続）"}
   - {target: 0xB07BF0, status: hypothesis, text: "`v283_i1/i2.py` 再実行 EXIT=0。整合: 0xB07BF0+0x10C=0xB07CFC 算術一致、0x446CB0/0x65C620/0x55E000/0x4524C0 の 4 API は v289/v291/v298 の既確定と完全整合、0x98262D=v288 確定の stricmp ラッパ、0x9AB578=v288 確定の EH ファミリ。既存 tmp/re・docs・GT・ソース無編集、ESM/git 非接触。"}
+値表: claims.tsv#21401-21427, targets.tsv
 
 # v300_ini_three_layer_bundle.md — serial 283（INI 3層構造確定束・4件）
 

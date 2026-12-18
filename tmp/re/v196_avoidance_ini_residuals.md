@@ -69,6 +69,7 @@ claims:
   - {target: 00688120, status: hypothesis, text: "6. FSM 呼び出し構造: Update FUN_00688120 → 0x681DF0（1 caller）→ 0x681050（1 caller、0x68213D）が v192 の遷移表 {0,3,4,5,7} と矛盾なし。"}
   - {target: 0x3C, status: hypothesis, text: "- **PathingSystem[+0x3C..+0x44] は「追従ノード位置」フィールド**として実装する（速度出力ではない）。速度はコンシューマ側で位置差分から算出する設計（Actor slot[218] 0x5FAAE0 帯のクランプと接続）。"}
   - {target: 0xB3C08A, status: hypothesis, text: "- **bDisableAvoidance / bDebugAvoidance の扱い**: 前者は移植不要の死に設定。後者（直接 reader あり）だけをデバッグ描画フラグとして再現すれば、retail 挙動と一致する。デバッグ描画トグルの実体は [0xB3C08A] ＋ FUN_006862C0 の分岐（0x685EA0 呼出し）。"}
+値表: claims.tsv#13380-13440, targets.tsv
 
 # v196_avoidance_ini_residuals.md — 回避/INI消費束（status 1/2 書手・速度最終 store・bDisableAvoidance 読手）
 

@@ -33,6 +33,7 @@ claims:
   - {target: 0x94, status: hypothesis, text: "- **V-626-2【中】**: `menu+0x94`（id→tile 表）の読み手 ＝ pane 選択。"}
   - {target: 0x5C93F0, status: hypothesis, text: "- **V-626-3【中】**: `0x5C93F0`/`0x5C4480`/`0x5C4800`（item builder）と `<template>` の対応。"}
   - {target: 005ca010, status: hypothesis, text: "- 逆コンパイル `FUN_005ca010` line 333140〜（`puVar3[0x10..]`＝pane 配列、`uStack_4`＝item index、`ppuStack_40`＝id）。"}
+値表: claims.tsv#34838-34862, targets.tsv
 
 # v627 — 21 pane の index→名前と中身（V-626-1）＋ pane id
 

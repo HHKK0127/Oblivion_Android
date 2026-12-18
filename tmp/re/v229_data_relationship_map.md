@@ -7,6 +7,28 @@ targets: 0xB02BB8, 0x104, 0x10F1, 0x154, 0x18C, 0x4040E0, 0x444060, 0x588, 0x5C8
 evidence: 本文参照
 created: 2026-11-01
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| 経路 | 登録ヘルパ FUN_00419A70（static・call 1,312）/ FUN_0041BAE0（float・992）／wrapper 2 件は FUN_00404850/0x444060 の caller 各1 | v218 項1 |"}
+  - {target: -, status: hypothesis, text: "| 表記差 | Controls INI キー正=**空白なし**（テーブル 0xB02BB8・29件）⇔ GMST `sUActnSld*` は表示名（空白付き）＝**別系統** | v218 項4 |"}
+  - {target: -, status: hypothesis, text: "MGEF レコード mgefFlags (+0x58, EffectSetting)"}
+  - {target: -, status: hypothesis, text: "⇅ EffectItem (+0x00 mgefCode, +0x04 magnitude, +0x08 area, +0x0C duration,"}
+  - {target: -, status: hypothesis, text: "+0x10 range, +0x14 actorValue, +0x18 ScriptEffectInfo*,"}
+  - {target: -, status: hypothesis, text: "+0x1C EffectSetting*, +0x20 cost)"}
+  - {target: -, status: hypothesis, text: "⇅ MagicItem 埋め込み sub: SPIT 16B 一括読出 → +0x34(=sub+0x1C)"}
+  - {target: -, status: hypothesis, text: "⇅ EffectSettingCollection [0xB33508]（fourcc キーの MGEF 専用マップ）"}
+  - {target: -, status: hypothesis, text: "出典: v216（bit 定数・SPIT 契約）/ v221（bit23 多経路 reader・POSN/DISE 0x800000 登録）/ v201 / v215。"}
+  - {target: -, status: hypothesis, text: "TESGlobal 6本 [0xB332E0]: GameYear(+0)/GameMonth(+4)/GameDay(+8)/GameHour(+xC)"}
+  - {target: -, status: hypothesis, text: "/GameDaysPassed(+10)/TimeScale(+14, 既定30.0) ← DataHandler formID 0x35..0x3A"}
+  - {target: -, status: hypothesis, text: "⇅ 増分パス1: 3600/T·x（T=TimeScale・x=[0xB33E9C] 実秒 delta）"}
+  - {target: -, status: hypothesis, text: "⇅ 累積時計 [0xB3BCF0]（実秒累積・セーブ4B永続）⇄ [0xB3BCF4] フェーズマーカ"}
+  - {target: -, status: hypothesis, text: "TESObjectREFR+0xB0 LifeState（7値: 0Alive..6Normal・名前テーブル 0xB09EF8）"}
+  - {target: -, status: hypothesis, text: "← SetUnconscious(opid 0x10F1) tail-jmp / SetLifeState FUN_005E6680 ← FSM FUN_006545E0"}
+  - {target: -, status: hypothesis, text: "KnockedState {1,3,5,6} ← FSM 内部のみ（外部 setter 0x629440 は在らず）"}
+  - {target: -, status: hypothesis, text: "装備: active process(0x18C)+0xE4=WEAP 装備12B ⇔ 補助(0x154)+0xE4=3Dアドオン第3スロット"}
+  - {target: -, status: hypothesis, text: "1st/3rd: +0x104/+0x5C8 ← byte [Player+0x588]=Show1stPerson"}
+  - {target: -, status: hypothesis, text: "| INI 既定値 | 637 ノード・INI_REG_ADD(0x4040E0) | IniDefaultEntry→OblivionIni 4索引 | **kFromBoth provenance で対応**（V200 で 84キー=同梱ini由来確定） |"}
+  - {target: -, status: hypothesis, text: "| Controls | 0xB02BB8 空白なし29件 | key_only_fallback | 表記差 A/B 判定待ち（[PORT] ゲート・V219-4） |"}
+値表: claims.tsv#15306-15325, targets.tsv
 
 # v229_data_relationship_map.md — データ関係性マップ（graphify 実証 × RE 確定分の統合）
 

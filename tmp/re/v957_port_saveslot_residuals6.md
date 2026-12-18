@@ -116,6 +116,7 @@ claims:
   - {target: 0x584AE3, status: hypothesis, text: "`68 F2 03 00 00 / E8 83 50 00 00` @0x584AE3、`DC 05 C0 D0 A3 00`(+2.0d) @0x584B1B、"}
   - {target: 0x5B3F39, status: hypothesis, text: "`68 34 99 A6 00`('Data\\Menus\\Main\\magic_popup_menu.xml') @0x5B3F39、'Max Depth: %i' 読込 @0x586B86、"}
   - {target: 0xA6A040, status: hypothesis, text: "`fcomp dword[0xA6A040]=6008.0f` @0x587863、`fld dword[0xA342A0]=2000.0f` @0x581FA0。"}
+値表: claims.tsv#49592-49697, targets.tsv
 
 # v957_port_saveslot_residuals6.md — 移植セーブ経路残点第6束（R-4・R-5 裁定）
 

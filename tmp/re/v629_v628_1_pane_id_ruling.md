@@ -49,6 +49,7 @@ claims:
   - {target: 0xE8, status: hypothesis, text: "- **V-629-1【低】**: `player[0xE8] == -1` の実行時確認（推定の裏取り。runtime 依存）。"}
   - {target: 0x94, status: hypothesis, text: "- （継続）V-626-2（`menu+0x94` の読み手）/ V-626-3（item builder と template）。"}
   - {target: 0x3, status: hypothesis, text: "- probe **u91_1**（extent／本体全域の `[esp+0x3X/0x4X]` 読み／`+0x94` store／`0xB3B5D4` 全 xref／`0x5C4F3C`／`0x5CA1C1`／edi と 21 呼出）。"}
+値表: claims.tsv#34895-34935, targets.tsv
 
 # v629 — V-628-1 決着: `0x5C4340` 本体読み（a）と counter simulation による pane id 確定（b）
 

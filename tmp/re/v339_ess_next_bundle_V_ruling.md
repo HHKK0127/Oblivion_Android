@@ -94,6 +94,7 @@ claims:
   - {target: 0x78, status: hypothesis, text: "2. v328のfit探索`@822,978`および「index=[SaveGame+0x78]」は、v334 K2/K3の全文・EOF・dir[0]一致により旧記載化する。本束は`index 3437=[SaveGame+0x74]`を採用する。"}
   - {target: 0xB333A0, status: hypothesis, text: "3. v139の`[0xB333A0]=TES`訂正を採用し、NavMesh専用/Player説は採用しない。"}
   - {target: 004302B0, status: hypothesis, text: "- 従属する`[確定負]`: `FUN_004302B0`のReadFile直叩き説、zlib gz*説、Win32直叩き説。旧v328のfit@822,978およびindex=[+0x78]は訂正対象。"}
+値表: claims.tsv#25000-25085, targets.tsv
 
 # v339 — #112 次束V（v334/#109継続6件）静的裁定
 

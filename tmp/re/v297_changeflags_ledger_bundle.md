@@ -40,6 +40,7 @@ claims:
   - {target: 0x461CBF, status: hypothesis, text: "2. pass2 再発行ブロックの **bit11 追加**が 0x461CBF の「bit1|bit2 でスキップ」条件と矛盾しないケース網羅（bit1/2 の意味：v273 の A/B 群に含まれない低位ビット=形式ビット候補）。"}
   - {target: 0x463913, status: hypothesis, text: "3. 0x463913 の呼び出し経路（E8 直接ゼロの到達元＝例外処理帯/関数ポインタ表）。"}
   - {target: 0x99D, status: hypothesis, text: "`v279_i1..i3.py` 再実行 EXIT=0。主要数値の内部整合: 呼び出し元 16 関数（(d)）↔ v289 i4/i5 の E8 カウント（452DF0=14・452D60=3・452C90=3・452CF0=1・452D10=1・452D30=3）と二重計上含め矛盾なし。0x99D 検証は対象 8 アドレスの実バイト列を全文出力（再現可能）。既存 tmp/re 成果物・docs・GT・ソースは無編集。ESM/git 非接触。"}
+値表: claims.tsv#21321-21352, targets.tsv
 
 # v297_changeflags_ledger_bundle.md — serial 279（ChangeFlags 台帳後片付け束・4件）
 

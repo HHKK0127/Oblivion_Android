@@ -36,6 +36,7 @@ claims:
   - {target: 0xFD5, status: hypothesis, text: "- `trait_names.tsv` 内で `0xFD5` は 1 行のみ（同名の重複登録なし）。"}
   - {target: 0xFC8, status: hypothesis, text: "- `0xFC8` / `0xFEF` など、今回の 6 件検査の外にある text 属性の名前は未確認（`trait_names.tsv` には載っているが個別照合していない）。"}
   - {target: 0xFAB, status: hypothesis, text: "- `0xFAB`(depth) / `0xFA6`(locus) / `0xFD7`(pagenum) の**意味**（幾何のどこに効くか）は v721 側の追補で扱う。v733 は名前の確定まで。"}
+値表: claims.tsv#40302-40329, targets.tsv
 
 # v733 `.text` 線形索引と trait 名登録表の全ダンプ
 

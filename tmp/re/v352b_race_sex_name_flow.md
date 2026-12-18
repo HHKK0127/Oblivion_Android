@@ -140,6 +140,7 @@ claims:
   - {target: 0x9832E6, status: hypothesis, text: "- `v352_24/25/26/27/28`（TESFullName TD サイト全走査・0x9832E6 全1,819サイト store 検出・0x5DBB00（engine→UI 反映 fn）・SetName 形式70候補・0x46A5F0 非該当）"}
   - {target: 0x4028D0, status: hypothesis, text: "- `v352_29/30/31`（0x4028D0 前段・0x438DB0=editor+0x18 getter・0x5C30C0 callers 3件・0x4D7F80 gate）"}
   - {target: 0x1C, status: hypothesis, text: "- `v352_32/33/34`（**PlayerCharacter vtable slot92 = [this+0x1C]**・+0xA4 アクセス全走査（ModRM 修正版））"}
+値表: claims.tsv#25581-25711, targets.tsv
 
 # V352: RaceSexMenu 名前入力（race_name / id=10）のエンジン側保存先裁定（#123）
 

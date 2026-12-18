@@ -86,6 +86,7 @@ claims:
   - {target: 0xA6D38C, status: hypothesis, text: "- **U-5**: `RaceSexMenu` vtable `0xA6D38C` の RTTI リンク（`.?AVRaceSexMenu@@` との対応）。ctor/tick 構造から `RaceSexMenu` と読むが RTTI 直接確認は未 `[部分確定]`。"}
   - {target: 0xB33A98, status: hypothesis, text: "- probe（`uv run --with capstone python`, EXIT=0）: `v691_probe1.py`（`[reg+disp]` 全走査 22 オフセット）/ `v691_probe2.py`（chargen 11 関数 全逆アセンブル）/ `v691_probe3.py`（ESM HAIR/EYES/RACE サブレコード dump）/ `v691_probe4.py`（callers 7 本＋`0xB33A98` 即値参照）/ `v691_probe5.py`（外見コピー呼出元・TESDataHandler ctor 他）/ `v691_probe6.py`（colour table・`0x5551C0`・tick 全命令）/ `v691_probe7.py`（eyes フォールバック・文字列・`.data`）/ `v691_probe8.py`（hair builder 全域・vtable・RTTI）/ `v691_probe9.py`（`FUN_005c9ba0`/`0x5C9ab0`）/ `v691_probe10.py`（色テーブル 16 件の確認）。出力は同名 `_out.txt`。"}
   - {target: 0x44, status: hypothesis, text: "- 訂正: v671 §3 の「`+0x44` は別リスト（`0x5C80B8 add eax,0x44`）」は本実測で確認できず（`FUN_005c7ba0` に `[reg+0x44]` 命令 0 件）。§4 に記録。"}
+値表: claims.tsv#38318-38395, targets.tsv
 
 # v691 — 外見適用の残り（#211）
 

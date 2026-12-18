@@ -21,6 +21,7 @@ claims:
   - {target: 0x0A00, status: hypothesis, text: "`walk.rs` はブロック本体の先頭に **per-block prefix 4 B** を置く（`walk.rs:152-157`、version `0x0A00_0100..=0x0A01_006A`、すなわち 10.0.1.x と 10.1.0.x）。`block_body_prefix`（`walk.rs:77-88`）は `bhkCollisionObject`/`bhkBlendCollisionObject`/`bhkSPCollisionObject` で 0、10.0.1.2 以下では `bhkListShape`/`bhkMeshShape` で 0、他は 4。"}
   - {target: 0x0A01, status: hypothesis, text: "`walk.rs:1927` / `block.rs:764` は `version >= 0x0A01_0000` で 196、未満で 168 の 2 分岐のみ。`bhkRigidBodyCInfo2010`（`#BS_GTE_SKY#` = BSVER>=83）と `2014`（BSVER==130）は **未実装**（v765 の指摘と一致）`[確定(アドレス)]`。コーパス最大 BSVER=11 のため実害なし。"}
   - {target: 970a6238, status: hypothesis, text: "- nifxml: `niftools/nifxml` @`970a6238`（`/tmp/opencode/nifxml/nif.xml`。`/mnt/d/re/nifxml/nif.xml` と同一。2026-12-09 時点で `/mnt/d` 未接続のため git 管理 clone で照合、md5 `47a04c9699d6003961b1703c32907329`）。"}
+値表: claims.tsv#42454-42466, targets.tsv
 
 # v771 bhk 全表 — nif.xml の Havok 衝突定義と現行パーサ突合
 

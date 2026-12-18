@@ -28,6 +28,7 @@ claims:
   - {target: 006cddb0, status: hypothesis, text: "2. **`FUN_006cddb0`（m_fWeightThreshold/m_fEaseSpinner dump）の対象クラス同定**（`[+0x1c]`=WeightThreshold の構造＝何の dump か）【低】"}
   - {target: 0x54, status: hypothesis, text: "- **決定打の作り**: (i) x87 disp=0x54 census（R/W 全数）→ (ii) decompiled の書込/消費式を翻訳 → (iii) **名前の3系統調査（当該 dump のフィールド列挙→m_f 在庫 census→band 内 dump 呼び出し全数）で不在を証明** → (iv) FUN_006c6b30 非参照の否定確認 → (v) 副次で idx15 から container=sequence を接続。"}
   - {target: 0x54, status: hypothesis, text: "- 妥当性チェック: ①`LastScaled/Freq` ⇔ L499621/499596 の同型 `/Freq` — ②`time := [+0x54]` ⇔ 消費B の `Offset = [+0x54] − time`（両方とも +0x54 を\"基準時刻\"として使う）— ③`+0x54 ≠ −FLT` gate ⇔ 全リセット site — ④idx15⇔dump の ArraySize⇔v401 の block container — **四方向で矛盾なし**。"}
+値表: claims.tsv#27974-27993, targets.tsv
 
 # v404 — `[seq+0x54]` の正名と役割の裁定（#153 ⑥-10・V-388-1）
 

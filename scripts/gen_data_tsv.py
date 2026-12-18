@@ -48,6 +48,17 @@ HEADERS = {
     "open_questions.tsv": ["claim_uid", "file_id", "target", "reason"],
 }
 FILE_ORDER = tuple(HEADERS)
+# B-system value tables are referenced from their source corpus files.
+# gmst_names.tsv is generated from tmp/re/s50_gmst_rows3.json, whose corpus
+# RE record is v780_gmst_cache.md.
+VALUE_TABLES_BY_FILE = {
+    "v780": ("gmst_names.tsv",),
+    "v797": ("user_traits.tsv",),
+    "v926": ("biped_slots.tsv",),
+    "v936": ("biped_slots.tsv", "attach_slots.tsv"),
+    "v945": ("anim_groups.tsv",),
+    "v980": ("facegen_sliders.tsv",),
+}
 STATUSES = {"confirmed", "hypothesis", "refuted"}
 LEDGER_STATES = {"active", "void"}
 PATH_TOKEN_RE = re.compile(r"\.(?:tsv|md|txt|log|json|csv|py|png|xml|sh|dat)$", re.I)
@@ -98,6 +109,10 @@ def _parse_header(path: Path) -> tuple[dict[str, str], list[str]]:
             if not in_claims:
                 raise DataError(f"claim outside claims block: {path}: {line[:60]!r}")
             claim_lines.append(line)
+            continue
+        if line.startswith("値表:"):
+            in_claims = False
+            kv["値表"] = line.split(":", 1)[1].strip()
             continue
         in_claims = False
         m = re.match(r"^([a-z_]+):\s?(.*)$", line)
@@ -157,7 +172,7 @@ def iter_corpus() -> list[dict]:
     paths = precheck.frontmatter_corpus_files()
     if not paths:
         raise DataError("no corpus files found")
-    cross_fails = precheck.frontmatter_failures(paths)
+    cross_fails = precheck.frontmatter_failures(paths, check_value_tables=False)
     if cross_fails:
         raise DataError("precheck front-matter failures: " + "; ".join(cross_fails[:3]))
     records = []
@@ -622,7 +637,9 @@ def main(argv=None) -> int:
             records = iter_corpus()
             for rec in records:
                 fid = rec["file_id"]
-                line = value_table_line(fid, spans.get(fid))
+                line = value_table_line(
+                    fid, spans.get(fid), VALUE_TABLES_BY_FILE.get(fid, ())
+                )
                 if line:
                     apply_value_table(rec["path"], line)
     except (DataError, OSError) as exc:

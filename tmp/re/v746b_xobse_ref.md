@@ -34,6 +34,7 @@ claims:
   - {target: 0x24, status: hypothesis, text: "- xOBSE の `NiVector3`/`NiMatrix33` の正確なバイト長（`m_localRotate` 030 → `m_localTranslate` 054 = 0x24 = 3x3 float。整合）。"}
   - {target: 0x54, status: hypothesis, text: "- 本便: xOBSE clone（`~/xobse`）、`GameTiles.{h,cpp}` / `NiObjects.h` / `NiNodes.h` の読取り。trait 名・`+0x54/58/5c`・`Tile::unk24` を裏取り、`+0x1A` を訂正。"}
   - {target: 0x1A, status: hypothesis, text: "- **xOBSE は「名前」と「フィールドオフセット」の供給に有効。`AttachChild` の名前は供給せず。`+0x1A` は自前の誤りを訂正（= bIsNum）。**"}
+値表: claims.tsv#41295-41319, targets.tsv
 
 # v746 — xOBSE 参照（xOBSE 仮説の供給 → バイト裏取り）
 

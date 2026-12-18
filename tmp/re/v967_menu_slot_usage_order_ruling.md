@@ -78,6 +78,7 @@ claims:
   - {target: 0xfb3, status: hypothesis, text: "- `GetFloat(0xfb3)` は `0x598D9F`,`0x598FA0`（head `0x5987F0`、**RaceSexMenu 外**）のみ → **RaceSexMenu に C++ 読者は無い**。"}
   - {target: 0x94, status: hypothesis, text: "| V-638-1 | `+0x94` の宣言位置（基底 Menu か RaceSexMenu か） | `[部分確定]` |"}
   - {target: 0x2c, status: hypothesis, text: "| V-638-2 | `+0x2c`（race_player_grab）の実使用経路（3D グラブ） | `[未確定]` |"}
+値表: claims.tsv#50048-50115, targets.tsv
 
 # v638 — `+0x94` の所属・Main 特別扱い否定・`<id>`→SetField dispatch・6 スロット使途・entity 表・初期化順
 

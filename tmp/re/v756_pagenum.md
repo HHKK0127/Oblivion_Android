@@ -77,6 +77,7 @@ claims:
   - {target: 0x4028D0, status: hypothesis, text: "- ESP 追跡: `/tmp/opencode/v756_trace.py`（リポジトリ外。objdump は `.text` 実バイト、`ret N` は前方最近接 ret から算定。全 call の ret を列挙し `0x4028D0 ret 8`/`0x576670 ret 0x24`/`0x578C10 ret 0x10`/`0x578960 ret 8` 等を実バイトで確認。"}
   - {target: 0x58B2F0, status: hypothesis, text: "- zword: `function_at`（`0x58B2F0`→`0x58B670`、`0x588BD0`→`0x588C10`）、`decompile`（`0x58B2F0`/`0x588BD0`/`0x578C10`/`0x578960`/`0x577C10`、32-bit のため `__opaque` 多用、構造把握の補助のみ）。"}
   - {target: 0x88, status: hypothesis, text: "- 先行: `tmp/re/v721_text_draw_canon.md`（`E−0x88`=0xFD7、`E−0x28` 退避）、`tmp/re/v734_wraplimit_enforce.md`（同型 site 分類）、`tmp/re/v738_depth_apply.md`（pagenum=depth 独立）、`/mnt/d/re/trait_names.tsv`（`4055(0xFD7) pagenum 0xA6A434 0x58ABD7 …`）。"}
+値表: claims.tsv#41763-41831, targets.tsv
 
 # v756 `0xFD7`(pagenum, id 4055) の consumer
 

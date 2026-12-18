@@ -33,6 +33,7 @@ claims:
   - {target: 0x94, status: hypothesis, text: "- （継続）V-626-2（`menu+0x94` の読み手）/ V-626-3（item builder と template）/ row 604（旧書式正規化）。"}
   - {target: 0x5C4340, status: hypothesis, text: "- probe **u94_1**（generator 件数／`0x5C4340` 内 `+0x90/+0x94`／全 .text `[reg+0x90]/[reg+0x94]`／`0x585410` 引数／`[reg+0xE8]` store）。"}
   - {target: 0x94, status: hypothesis, text: "- probe **u95_1**（全 .text の `[reg+idx*4+0x94]` store を列挙＝6 箇所すべて RaceSexMenu 内）。"}
+値表: claims.tsv#34936-34960, targets.tsv
 
 # v630 — generator 別増分の確定・`+0x90`/`+0x94` の掃引・`Character+0xE8` writer
 

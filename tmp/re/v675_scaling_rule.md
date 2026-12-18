@@ -112,6 +112,7 @@ claims:
   - {target: 0057e7c0, status: hypothesis, text: "- 逆アセンブル: capstone 5.0.7（`uv run --with capstone python`）で `FUN_0057e7c0`(0x57e7c0)、"}
   - {target: 0058e870, status: hypothesis, text: "`FUN_0058e870` の centre 部(0x58f490–0x58f540)、`FUN_004104c0`(0x4104c0)、`FUN_004105f0`(0x4105f0)。"}
   - {target: 0xA6A220, status: hypothesis, text: "- trait 名: `v675b_names.py` → `/mnt/d/re/v675b_names_out.txt`（`0xA6A220`=\"x\"、`0xA6A21C`=\"y\"）。"}
+値表: claims.tsv#37360-37463, targets.tsv
 
 # v675 — キャンバス→端末のスケーリング規則（letterbox / stretch）
 

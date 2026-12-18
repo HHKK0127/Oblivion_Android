@@ -131,6 +131,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "7. **v254 §3「+0x2C=Q 経由 Bethesda 側 interface（5.1 対応なし）」**（v259 §2 維持）→「5.1 hkProcess.h の getConsumableCommands/consumeCommand と既定 body 逐語一致の props 送受 interface（型名は依然無名、メソッド名候補 sendProps/getProps）」。"}
   - {target: 0xAA2B58, status: hypothesis, text: "8. **v259 §3 証拠B「hkProcessHandler 抽象 vt `0xAA2B58`={空 dtor, purecall×6}」**→境界精密化: `0xAA2B54` は istream 系 B クラスの 2 セル vt の slot1 まで＝抽象 vt は `0xAA2B5C..0xAA2B74`（purecall×6）＋ slot0=`0xAA2B58` の 7 セル構成は妥当だが「空 ~dtor=`0x68F970`@0xAA2B58」は B vt slot1 と同語共有の境界紛帯（store 元 `0x948C45` は B ctor、`0xAA2B58` の store 元は未発見＝`refs=0`）。hkProcessHandler 抽象の先頭は `0xAA2B58` または `0xAA2B5C` のいずれか（次バッチで ctor 群の store 列から確定）。"}
   - {target: 0x20, status: hypothesis, text: "**判定（束全体）: 6 件中 5 件「解明」＋1 件「部分解明」（+0x20 の固有名のみ素材不在）。v259 に対し死活 1・所在 1・境界 2 の訂正ドラフト提出**"}
+値表: claims.tsv#19318-19440, targets.tsv
 
 # v267_process_havok_residuals14.md — process/Havok 残点第14束（V-255-14）
 

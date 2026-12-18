@@ -34,6 +34,7 @@ claims:
   - {target: 0xB38000, status: hypothesis, text: "2. GMST 実行時 node 帯（0xB38000..0xB39E50・706 本・stride 8・2 ギャップに fast-index 配列）— graphify 既存 GMST ノードへの実測追記"}
   - {target: 0xB33398, status: hypothesis, text: "1. table2 帯（[0xB33398]+0x20+0x1B7E・29 バイト）の実データ値域＝**B13 型実機ダンプゲート待ち**（残りは runtime 不変条件の確認のみ）"}
   - {target: 0x24, status: hypothesis, text: "`v285_i1..i3.py` 再実行 EXIT=0。整合: 9=0x24/4・238=0x3B8/4=0xEE・29=0x1D（表差）・706 thunk=probe#3c 数値、0x419A70/0xB35574/0x4055E0/0x981FB4 は v283/v291/v298 既確定と完全一致、0x419A70 の引数レイアウト（[esp+0x1c]=arg1/[esp+0x20]=arg2・SEH 6 push）は v283 §件1 の実測と一致。graphify 検証: manifest 3,598 行=tmp/re 0 行・/tmp/ blame=8e4c1b88・graph.json 旧ノード 0 件・CLI update 出力 3 行の実測保存（本ファイル §件3）。既存 tmp/re 成果物・docs・GT・ソース無編集、ESM/git 非接触（git は log/blame/status の読み取りのみ）。"}
+値表: claims.tsv#21458-21483, targets.tsv
 
 # v302_array_index_domain.md — serial 285（配列 index 域と 0xB39000 所有名束・3件）
 

@@ -39,6 +39,7 @@ claims:
   - {target: 0x589930, status: hypothesis, text: "| V-571-2 | `0x589930` のシグネチャと `0x5C3440` の a1/a3 確定 → §3.2 の block1-8 を [確定] 化 | 中 |"}
   - {target: 0x5C4F3E, status: hypothesis, text: "| V-571-3 | `0x5C4F3E` 以外のカウンタ書手（他メニューでも 200 リセットを使うか）と `[0xB3B5D4]` を触る 5 関数のうち `0x5C4E40`(ctor) の残り参照（0x5C4F3C 以外） | 低 |"}
   - {target: 0x5C4340, status: hypothesis, text: "`v571_1`（AddPane 0x5C4340 全 decode・init 内 push 0xfa8）／`v571_2`（21 AddPane 呼出の push 列・counter refs・定数 [0xa2f928]=1.0）／`v571_3`（呼出直前のページ名 glob 21 件＝生成順）／`v571_4`（init の edi 書き手5件＝`or edi,-1` を特定）／`v571_5`（counter=.bss・E8 全列挙・heads 3関数）／`v571_6`（`0x5C93F0`=slider+2・`0x5C4E40`=RaceSexMenu ctor・E8 全139件）／`v571_7`（**139 呼出の id 復元表＋28 ブロック機械突合**）／`v571_8`（AddPane prologue byte 級＝a4=id を確定）。全 8 本 EXIT=0。"}
+値表: claims.tsv#32909-32939, targets.tsv
 
 # v571 — V-570-3 クローズ: RaceSexMenu の要素 id 採番系の完全確定（200系カウンタ）と 28 ブロック照合の帰結（ai-todo #161 フォロー）
 

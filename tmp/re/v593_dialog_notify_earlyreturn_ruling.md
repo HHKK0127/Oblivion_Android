@@ -34,6 +34,7 @@ claims:
   - {target: 0x60, status: hypothesis, text: "| V-594-1 | **`[MessageMenu+0x60]`（`base`）の値**とボタン id の実値（2ボタンダイアログの Yes/No が id 4/5 か）＝`al==1`/`al==2` の厳密対応 | 低 |"}
   - {target: 0x5BCCB0, status: hypothesis, text: "| V-594-2 | `0x5BCCB0`（`id==2` 分岐）の役割（`0xFAE`/`0xFDE` テキスト取得＝入力欄系か） | 低 |"}
   - {target: 0x5BC6B0, status: hypothesis, text: "`v593_1`（`0x5BC6B0` callers＝`0x5BCDD0` のみ再確認／`0x5BCCB0` の全 call 一覧／`0x5BCE27` 文脈／`0x5BCCB0`・`0x5BCC00` head）／**`v593_2`（`0x5BCDD0` の全 linear decode＝`ret`+`CC` 判定で真の末尾 `0x5BCE2F` を確定・`id>=4` 分岐の応答バイト算出 `cl=[edi+0x60]+bl-4`→`[eax+0xB0]`→`call 0x5BC6B0` を実測）**。2本 EXIT=0。"}
+値表: claims.tsv#33386-33411, targets.tsv
 
 # v593 — V-593-1 クローズ: `0x5BCDD0` も early-return 型で本体を完全同定（`id==2`→`0x5BCCB0`／`id>=4`→応答バイト算出→`0x5BC6B0`）＝v587/v588 の接続を回復（ai-todo #166 フォロー）
 

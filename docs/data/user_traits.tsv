@@ -1,0 +1,11 @@
+trait	id_hex	set_sites	read_sites	primary_meaning	source
+user0	0xFAE	292	385	汎用スロット（index / tab / 文字列 / 状態）	tmp/re/v797_user_traits.md
+user1	0xFAF	209	234	scroll 最小値（＋ icon pathname / enabled / name）	tmp/re/v797_user_traits.md
+user2	0xFB0	145	171	scroll 最大値（＋ page number / icon zoom / font）	tmp/re/v797_user_traits.md
+user3	0xFB1	113	162	scroll step（＋ 2nd column value）	tmp/re/v797_user_traits.md
+user4	0xFB2	92	102	scroll jump（＋ 3rd column value / flag）	tmp/re/v797_user_traits.md
+user5	0xFB3	81	131	scroll 開始値（＋ last mode）	tmp/re/v797_user_traits.md
+user6	0xFB4	98	48	scroll marker id	tmp/re/v797_user_traits.md
+user7	0xFB5	33	158	scroll 現在値（読み専用・computed）	tmp/re/v797_user_traits.md
+user8	0xFB6	92	99	可視 item 数 / slider 値の可視性	tmp/re/v797_user_traits.md
+user9	0xFB7	51	48	manual step value / lines dragged	tmp/re/v797_user_traits.md

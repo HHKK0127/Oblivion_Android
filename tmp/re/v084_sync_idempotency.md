@@ -7,6 +7,12 @@ targets: 0x40d
 evidence: 本文参照
 created: 2026-10-25
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "台帳側: 669 エントリ・id 一意 669・本文ハッシュ一意 669。ガード entry `opencode-sync-idempotency-broken-20261024`（2026-10-24T20:15:40Z、category=reference）を確認。10-22 バックフィルは 580 件を entryId 付きで push 済み、当時空間 992 件 → 現在 672 件。"}
+  - {target: -, status: hypothesis, text: "- 具体例（10-22, type=architecture）: `Menu ID 0x40d maps to SpellPurchaseMenu.`（40 文字）—— LLM 抽出ファクトの典型。"}
+  - {target: -, status: hypothesis, text: "print(\" See the ledger guard entry 'opencode-sync-idempotency-broken-20261024' in .github/memory/session-memory.json\")"}
+  - {target: -, status: hypothesis, text: "See the ledger guard entry 'opencode-sync-idempotency-broken-20261024' in .github/memory/session-memory.json"}
+値表: claims.tsv#4511-4514, targets.tsv
 
 # v084: sync_memory_to_supermemory 冪等キー破損の調査・ガード適用・復旧プラン
 

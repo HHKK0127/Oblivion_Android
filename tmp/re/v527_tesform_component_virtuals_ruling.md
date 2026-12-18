@@ -33,6 +33,7 @@ claims:
   - {target: 0x60D0A0, status: hypothesis, text: "- **V-527-1 完遂**: `0x60D0A0`＝裸 `ret` stub [確定]、`+0x08`＝component 複写 [確定]、`+0x0C`＝component 相違判定 [確定]、`+0x10`＝dtor＋`FUN_0046C280` 本体 [確定／確定相当]、cast 先 TD＝`BaseFormComponent` [確定]、`TESForm` vtable 全 30 slot を実読 [確定]。"}
   - {target: 0x20, status: hypothesis, text: "1. `TESForm` vtable 残り slot の identity（`+0x20`＝`0x46B340`／`+0x2C..+0x34`＝`0x46B4C0`/`0x46B510`/`0x46B500`／`+0x38`＝`0x46C360`／`+0x40..+0x4C`＝`0x46ABF0`/`0x46AC10`/`0x46AC30`/`0x46AC50`／`+0x50`＝`0x46B5E0`／`+0x54`＝`0x46B600`／`+0x68`＝`0x6FE080`／`+0x74`＝`0x46C700`）【中】"}
   - {target: 0x08, status: hypothesis, text: "- **`TESForm` の component 契約が確定**: vtable `+0x08`＝`CopyComponentFrom`、`+0x0C`＝`IsComponentDifferent`、`+0x14`/`+0x18`＝26 slot component 表の load/unload 系（v526）、`+0x10`＝dtor。**26 component interface（`TESFullName` 他）は `BaseFormComponent` 派生で、`TESForm` との相互運用はこの 2 virtual が担う**。"}
+値表: claims.tsv#31217-31241, targets.tsv
 
 # v527 — `TESForm` vtable slot `+0x08`＝component 複写／`+0x0C`＝component 比較（cast 先 TD＝`BaseFormComponent`）・`+0x10`＝dtor（`FUN_0046C280` で manager 解除）・`0x60D0A0`＝裸 `ret` stub の裁定（V-527-1..3 完遂・旧残点 V-406-3 継続第57弾）
 

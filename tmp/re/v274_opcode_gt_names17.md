@@ -86,6 +86,7 @@ claims:
   - {target: 004492E0, status: hypothesis, text: "- 読み手（保存側）: `FUN_004492E0`（0xB06150/0xB06158/0xB0615C 読＝**dirty 走査ループ**・v272 §5.2 の consumers と同一）＋ `FUN_0046B2C0`。"}
   - {target: 00452910, status: hypothesis, text: "- 自己整合: `FUN_00452910` は件3 の TESSaveLoadGame ctor 内 NiTLargeArray(+0x74/+0x78) resize と同一ヘルパ＝NiTLargeArray 共通レイアウト {+4 buf,+8 cap,+0xC size,+0x10 active,+0x14 grow} を 2 箇所で相互確認 [確定]。"}
   - {target: 0xA3BDD8, status: hypothesis, text: "証跡: `v274_4a/4b/4c/4d/4e/4f_out.txt`・v272 §5（0xA3BDD8 vtbl・FUN_009DBF00 割当窓＝再利用）。"}
+値表: claims.tsv#20147-20224, targets.tsv
 
 # v274 — opcode/GT 残点 第17束（6件・すべて低）
 

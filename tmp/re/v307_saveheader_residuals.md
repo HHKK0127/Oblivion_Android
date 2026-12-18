@@ -138,6 +138,7 @@ claims:
   - {target: 0xA363A4, status: hypothesis, text: "| v307_16 | [0xA363A4/0xA363A8] 実メソッド・seek tail・0x40000 imm・FUN_465130 呼び手・pattern 変異・slot 生成 | read=FUN_4302B0、write=FUN_430030→0x747F40、seek 下位=0x747E20、variants=293/296/6/23/327/0 |"}
   - {target: 0xD000, status: hypothesis, text: "| v307_17 | 0xD000 第2 site head・[0xA2F920] xref・v7 パターン・残 head 検証 | head=0x45E6A0（呼び手 0x5AEB8B/0x5D3AAA）、xref 36、v7=451、0x45DE30/0x45D390 head 確認 |"}
   - {target: 0xA853D0, status: hypothesis, text: "- v305 由来の既知事項のうち本件で**訂正したもの**: ①「[0xA853D0]=0x78?」→ 実値 0（origin 定数）②「FUN_45D5F0=0x45D5F0..0x45DBB6」→ 0x45D919 ③「ゲート=現ゲームバージョン」→ ファイル version ④「FUN_4501F0=FUN_450550 呼び手」→ 該当なし ⑤「FUN_45DA30 に 0x9832E6/0xB02F9C」→ FUN_45DE30 ⑥「FUN_464910=ファイル名生成」→ プラグイン/スレッド検査系 ⑦「raw 579」→ 再現不能（299 で全検証）。"}
+値表: claims.tsv#21818-21947, targets.tsv
 
 # v307 — .ess ヘッダ経路 残点10件の静的解析棚卸し（V287 / ai-todo #68 帯）
 

@@ -43,6 +43,7 @@ claims:
   - {target: 0x6C9BA0, status: hypothesis, text: "- **決定打の作り**: (i) `0x6C9BA0` の E8 callers 15本 census → (ii) **各 caller の push 並びを unfiltered で取得し s1..s6 の位置を特定** → (iii) **s6=1/0 で state5/state2 に分岐することを callers の値で実証** → (iv) v187 候補帯の dtor 同定で否定。"}
   - {target: 0x6C9D30, status: hypothesis, text: "- 妥当性チェック: ①s6=1⇔wrapper `0x6C9D30`/`0x6C9E00`⇔ caller `0x471A7B` の state5 専用 Manager 通知 — ②s6=0⇔`0x47491C`/`0x47603A`⇔ state2 に通知経路なし — **矛盾なし**。"}
   - {target: 0x6C4890, status: hypothesis, text: "- docs との不整合: **v187 L211 の候補帯（0x6C4890-0x6C4BD0）を否定**（0x6C4890＝dtor）。v187 本文は歴史記録として温存、本 v379 §2.4 が正。"}
+値表: claims.tsv#27161-27195, targets.tsv
 
 # v379 — `0x6C9BA0`（ActivateSequence）の flag 引数（s6）の実体の裁定（#150 残点・V-378-1）
 

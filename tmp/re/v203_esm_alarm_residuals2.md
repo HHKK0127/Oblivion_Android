@@ -120,6 +120,7 @@ claims:
   - {target: 0x6DC, status: hypothesis, text: "- **馬盗難の移植は 3 要素の conjunction**: (a) IsHorse = base.formType==TESCreature系 && creatureTypeByte==4、(b) ExtraCrimeGold>0、(c) 犯罪金の既定値は **GMST `iCrimeGoldStealHorse`（int, 既定 25）** を盗難検知時（窃盗カウンタ [player+0x6DC]++ と同時）に AddCrimeGold すること。GMST は int/float で bss に値を保持する単純な名前→値ストア（0x419A70/0x419BAE0 登録、0xA1F4xx getter thunk、callers 1,312 の規模）として移植すれば、既存 GMST 読み込みと両立する。"}
   - {target: 0xC, status: hypothesis, text: "- **PGRD**: PGRI は「境界跨ぎリンク」＝{pointIndex, x, y, z}。移植時は **x,y の 4096 単位グリッド照合で隣接 pathgrid の node を探し双方向接続**する算法を再現する。z（+0xC）は現バージョンで消費されないため、ESM 互換のためにのみ保持すればよい。PGRP の z==-FLT_MAX は「Z 未指定」マーカーで、通常ポイントでは node フラグ bit3（有効 Z）が立つ。"}
   - {target: 0x426A90, status: hypothesis, text: "- **セーブ復元（EDL flags）**: 0x426A90 は「flag bit → extra type ブロック」の単純な多重分岐。移植時は上表（§2-6）の bit→type 対対応をそのままテーブル化でき、追加の依存はバージョン byte（`[saveCtx+0x7C]` の 0x15/0x1A/0x43 ゲート）だけ。bit0x400000 は「4B 読取のみの互換スキップ」として移植する必要がある（無視するとストリーム位置がずれる）。"}
+値表: claims.tsv#13931-14042, targets.tsv
 
 # v203_esm_alarm_residuals2.md — ESM/警報命名束 第2弾（V190: v199 残留6件の裁定）
 

@@ -7,6 +7,34 @@ targets: 0x419A70, 0xA3F43C, 0xA5C4E0, 0xB02BB8, 0x1B9B, 0x404400, 0xA280B0, 0xA
 evidence: 本文参照
 created: 2026-10-30
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "4. 移植表の出所フラグ（`oblivion_ini_defaults.h` の `kFromFile=0x01 / kFromEngine=0x02 / kFromBoth=0x03`）を84件に機械照合した結果、**84/84 が `kFromFile`** = 移植側は既に「ファイル由来」と正しく分類済み（§3-4）。"}
+  - {target: -, status: hypothesis, text: "**母集団の対応（重要）**: 同梱 `Oblivion_default.ini` のみキーは `copilot_ini_crosscheck2.md` §3 の **85件**。移植84件との突合結果は **交差84 / 移植のみ0 / ファイルのみ1**（差分は `fQuestScriptDelayTime`(General)）。これは Steam 版 v091 には `fQuestScriptDelayTime` が登録済み（`v091_ini_defaults.csv` 行: `MAIN, 0x00B09E28, reg=FUN_009e39c0@0x009E39F2`）＝移植表・RE 両側キーであるためで、**整合する**（crosscheck2 の母集団は `OblivionStandalone.exe` 572 node で v091＝Steam 595 と僅差、下記 §5-4）。"}
+  - {target: -, status: hypothesis, text: "| Absorb 12 | **12/12 exact ヒット** | 12/12 実在（`.rdata` 0xA5C4E0–0xA5C5E8, .text 参照1本ずつ） | **GMST 登録あり** |"}
+  - {target: -, status: hypothesis, text: "- Absorb の登録経路は逆アセンブルで確定: `fAbsorbBoltsRadius` @0x9EFB20 → `push 0xA5C4E0; mov ecx,0xB381F8; call 0x41BAE0`（float 版 Setting 登録＝GameSetting map 0xB35574 へ）、`iAbsorbNumBolts` は `call 0x419A70`。既定値も移植値と一致（例: `fAbsorbBoltSmallWidth` 既定 7.0 = 移植 7.0000 / `fAbsorbSegmentVariance` 7.0 = 7.0000 / `iAbsorbNumBolts` 1 = 1）。"}
+  - {target: -, status: hypothesis, text: "- 「`Absorb` 単独文字列」の .text 参照は1本（0x9D9F61）だけだが、これは `push 'Absorb'; push 'sMagicEffectItemAbsorb'; mov ecx,0xB334E0; call 0x419A70` ＝ **GMST `sMagicEffectItemAbsorb` の既定値登録**であり、INI セクション参照ではない。"}
+  - {target: -, status: hypothesis, text: "- IAT には `GetPrivateProfileStringA`(0xA280B4) / `GetPrivateProfileIntA`(0xA280E4) / `WritePrivateProfileStringA`(0xA280B0) が存在するが、**それらの呼出し点に Absorb/ShockBolt 用のセクション引数は現れない**（セクション名リテラルが存在しない以上、実行時に渡せない）。"}
+  - {target: -, status: hypothesis, text: "| **EXE に bare 名実在** | **42** | Controls **27**（`Forward` … `Grab` のうち空白付き2件を除く群, .rdata 0xA2F960–0xA2FA6C）＋ Controls 空白付き2（`Slide Left` 0xA6283C / `Slide Right` 0xA62820 — 但し .data テーブル上の登録名は `SlideLeft`/`SlideRight`、下記 3.2）＋ Absorb 12（0xA5C4E0–0xA5C5E8）＋ `fAlpha`（0xA91DD8 単独 + 混在名 `fAlpha:Water` 0xA3F43C） |"}
+  - {target: -, status: hypothesis, text: "- **既定バインディング名テーブル**: `.data 0xB02BB8` に **29エントリ**（`Forward, Back, SlideLeft, SlideRight, Use, Activate, Block, Cast, Ready Item, Crouch/Sneak, Run, Always Run, Auto Move, Jump, Toggle POV, Menu Mode, Rest, Quick Menu, Quick1..8, QuickSave, QuickLoad, Grab`）。"}
+  - {target: -, status: hypothesis, text: "- **書出側** `0x404400`:"}
+  - {target: -, status: hypothesis, text: "fld [0xA2FB0C] (=1.8f); fstp [0xB02C4C] ; fVersion node へ既定値 1.8 を設定"}
+  - {target: -, status: hypothesis, text: "mov ebp, [0xA280B0] ; IAT WritePrivateProfileStringA"}
+  - {target: -, status: hypothesis, text: "lea esi, [ecx+0x1B9B]; mov edi, 0xB02BB8; mov ebx, 0x1D ; ebx=29"}
+  - {target: -, status: hypothesis, text: "loop: sprintf(buf, \"%08X\", 3平面バイト列から組立値) ; 例 \"0011FFFF\""}
+  - {target: -, status: hypothesis, text: "push buf0; push buf; push edx; push 0xA2FAF8 (\"Controls\"); call ebp"}
+  - {target: -, status: hypothesis, text: "→ **既定29バインディングを `%08X` 形式で `Oblivion.ini [Controls]` に書き出す**。値は `this+0x1B5D / +0x1B7E / +0x1B9B` の3平面（29バイト×3）から構成され、移植値 `Forward=0011FFFF` 等と一致。"}
+  - {target: -, status: hypothesis, text: "- **読込側** `0x404610`:"}
+  - {target: -, status: hypothesis, text: "mov edi, [0xA280B4] ; IAT GetPrivateProfileStringA"}
+  - {target: -, status: hypothesis, text: "loop: mov edx, [esi*4+0xB02BB8] ; キー名テーブル"}
+  - {target: -, status: hypothesis, text: "push ...; push 0x40; push buf; push 0; push edx; push \"Controls\"; call edi"}
+  - {target: -, status: hypothesis, text: "call 0x982B96 (strtoul base 16) → 3平面へ復元"}
+  - {target: -, status: hypothesis, text: "- なお29件中多数は GMST でも既定値文字列として共有される（`push \"Forward\"; push \"sUActnForward\"; call 0x419A70` 等）が、それは表示名用であり INI キーとしては上記テーブルが本体。"}
+  - {target: -, status: hypothesis, text: "- **表記差（要注意）**: エンジンテーブルは **`SlideLeft`/`SlideRight`（空白なし, 0xA2FA58/0xA2FA4C）**、同梱 `Oblivion_default.ini` と移植表は **`Slide Left`/`Slide Right`（空白あり, ファイル行133/134）**。空白付き文字列は 0xA6283C/0xA62820 に別系統（GMST `sUActnSldleft` 既定値）で存在し、.data テーブルには無い → **エンジンは空白付きキーを読み/書かない可能性が高い**（移植が空白付きを採用している点は要判断）。"}
+  - {target: -, status: hypothesis, text: "- v208 §2.2 の登録実確認: `fAlpha:Water`（0xA3F43C）= 0x49D534 `push 0xA3F43C; mov ecx,0xB3524C; call FUN_00404850`（float wrapper → registry 0xB07BF0 へ）、`uSurfaceTextureSize:Water`（0xA3F4C4）= 0x49DD5D `FUN_00444060`（dword wrapper → 同上）。本タスクの走査でも両混在名の実在を確認（`v210_bindtable.txt`）。"}
+  - {target: -, status: hypothesis, text: "- **出所フラグ**（`IniSource` = `kFromFile 0x01 / kFromEngine 0x02 / kFromBoth 0x03`）: **84/84 が `kFromFile`**（`v210_flags.txt`）。移植側は既に「同梱ファイル由来」と正しく分類している。"}
+  - {target: -, status: hypothesis, text: "| Archive の `SMaster*FileName`（BSA ファイル名7件中6件）等は、移植が実運用値として補った系統 | **7件中6件の数え方は正しい**（移植の BSA 系7件 = `sArchiveList` ＋ `SMaster*` 6件、うち port-only は6件）。ただしそれは「実運用値の補完」ではなく**同梱ファイル由来**（値は `Oblivion - Meshes.bsa` 等で完全一致）。RE 側は単一キー `sArchiveList`（カンマ連結, node 0xB04458）で保持しており、移植は `sArchiveList`(kFromBoth) と `SMaster*`×6(kFromFile) を**両方**保持している |"}
+  - {target: -, status: hypothesis, text: "| `%TEMP%\\opencode\\v210_controls_fn.txt`（0x404400 曲出関数） | 6,299 B |"}
+値表: claims.tsv#14308-14333, targets.tsv
 
 # V210: 移植のみ84キーの出所特定（rel1 §5-2 の追跡）
 

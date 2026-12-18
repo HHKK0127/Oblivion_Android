@@ -38,6 +38,7 @@ claims:
   - {target: 0x58A1C0, status: hypothesis, text: "- **移植側 UI XML パーサ**: 属性名→ID は `0x58A1C0` の 223 対をそのまま表にできる（`class`=4002/`stackingtype`=4005/`depth`=4011/`visible`=4001/`clipwindow`=4004/`alpha`=4007/`user0..25`=4014..4039）。ID 域は 4001+ が属性、2001+ が演算子、1001+ がメニュー名、901+ が要素型。"}
   - {target: 0xB13970, status: hypothesis, text: "- **メニュー open は実効 2 引数**（type, arg2）。arg1==4002(\"class\") のときのみ動作し、`NiTArray<Tile*>`（`0xB13970`）へ `SetAt(arg2−1001, this)` で登録。子窓属性は `588BD0`（get）/`58CEB0`（set）で name-ID 越しに読み書き。"}
   - {target: 0xB3A700, status: hypothesis, text: "- **時刻キャッシュは起動時 1 回**（`0xB3A700=57D330()+30`、`0xB3A704=890−57D390()`、いずれも int 切捨て）。"}
+値表: claims.tsv#32037-32066, targets.tsv
 
 # v548 — UI 属性名↔ID 表の全 223 対を確定（**`FUN_0058A1C0`＝`registerAttr(name,id)` を 223 回呼ぶ属性テーブル**・`0xFA2`=`class`／`0xFA5`=`stackingtype`／`0xFAB`=`depth`）・**`0xB1399C`/`0xB139A4` は int 定数 30/890（v547 の「元 float」を訂正）**・**`591C50` の arg3 は未使用（実効 2 引数）＋`42BB90`＝`NiTArray::SetAt`（push_back ではない）**（V-548-1..3 完遂・旧残点 V-406-3 継続第78弾）
 

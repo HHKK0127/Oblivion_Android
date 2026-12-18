@@ -7,6 +7,76 @@ targets: 0xB35574, 0xB127F8, 0xb33508, 0x55E000, 0x763E80, 0xA32490, 0xB12868, 0
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "# V49 — 中央レジストリ `0xB35574` の型解明 と `FUN_00565CF0`（表C getter）の用途分類"}
+  - {target: -, status: hypothesis, text: "マッピング: PE を `struct` 自前解析。`.text` VA=0x401000 Raw=0x400、`.rdata` VA=0xA28000 Raw=0x627200、`.data` VA=0xB02000 Raw=0x700C00 RSz=0x30C00（→ ファイル実読は VA 0xB32C00 まで。以降は bss）。"}
+  - {target: -, status: hypothesis, text: "| ① | `bytes@0x504050` (8B) | `518b4c24188b5424` | `518b4c24188b5424` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| ② | `bytes@0x4FB580` (4B) | `578b7908` | `578b7908` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| ③ | `string@0xA7035C` | `.\\AI\\CombatController.cpp` | `.\\AI\\CombatController.cpp` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| ④ | オペコードテーブル opid `0x0015` impl==`0x504560` | impl一致 | idx21(VA 0xB0B290) name=`OnLoad`、opid u32 @+0x08=0x15、impl @+0x18=0x504560 | **PASS** |"}
+  - {target: -, status: hypothesis, text: "ST4 レイアウト（補足）: 基底 `0xB0AF48`、stride `0x28`、532件。エントリ: `+0x00`=name ptr、`+0x08`=opid(u32)、`+0x18`=impl(実装VA)、`+0x1C`=第2関数ptr。"}
+  - {target: -, status: hypothesis, text: "## 2. 中央レジストリ `0xB35574` の型解明"}
+  - {target: -, status: hypothesis, text: "`0xB35574` は **ハッシュテーブル（分離連結法 / separate chaining）** である。"}
+  - {target: -, status: hypothesis, text: "キー比較・哈希は **仮想関数（vtable 経由）** でディスパッチされ、キー種別ごとに多重インスタンス化されたテンプレート的ハッシュマップクラス。設定(Setting)マップは**文字列キー**、同胞インスタンス（`0xb33508`）は**整数キー**。"}
+  - {target: -, status: hypothesis, text: "### 2.2 オブジェクトレイアウト（this = 0xB35574）"}
+  - {target: -, status: hypothesis, text: "| `+0x00` | `0xB35574` | vtable ポインタ（実行時にctorが書込） |"}
+  - {target: -, status: hypothesis, text: "| `+0x04` | `0xB35578` | バケット数（bucket count） |"}
+  - {target: -, status: hypothesis, text: "| `+0x08` | `0xB3557C` | バケット配列ポインタ（`node**`、malloc） |"}
+  - {target: -, status: hypothesis, text: "| `+0x0C` | `0xB35580` | 要素数（element count） |"}
+  - {target: -, status: hypothesis, text: "ノード構造体（12バイト、`malloc(0xC)`）:"}
+  - {target: -, status: hypothesis, text: "| `+0x00` | `next`（バケット内の単方向連結） |"}
+  - {target: -, status: hypothesis, text: "| `+0x04` | `key`（char* / uint） |"}
+  - {target: -, status: hypothesis, text: "| `+0x08` | `value`（Setting* など） |"}
+  - {target: -, status: hypothesis, text: "| `+0x00` | dtor（`this` 破棄 + 任意で `free(this)`） | `0x417090` |"}
+  - {target: -, status: hypothesis, text: "| `+0x04` | `hash(key) -> bucket_index` | `0x6A9060`（`key % bucket_count`） |"}
+  - {target: -, status: hypothesis, text: "| `+0x08` | `compare(key, node_key) -> bool` | `0x763E80`（整数 `==`） |"}
+  - {target: -, status: hypothesis, text: "| `+0x0C` | `node_init(node, key, value)` | `0x67F130`（`node->key=key; node->value=value`） |"}
+  - {target: -, status: hypothesis, text: "| `+0x10` | `free_value(node)`（value解放、設定はno-op） | `0x68F970`（`ret 4`） |"}
+  - {target: -, status: hypothesis, text: "| `+0x14` | `alloc_node() -> node*` | `0x46C0D0`（`malloc(0xC)`） |"}
+  - {target: -, status: hypothesis, text: "| `+0x18` | `free_node(node)` | `0x573D00`（`free(node)`） |"}
+  - {target: -, status: hypothesis, text: "0x55E000: mov esi, ecx ; this"}
+  - {target: -, status: hypothesis, text: "`hash(key)`→バケット走査で既存検索→無ければ `vtable[+0x14]` でノード確保、`vtable[+0x0C]` で初期化、**先頭にprepend**（`node->next = buckets[h]; buckets[h] = node`）、`[this+0xC]++`（要素数増）。"}
+  - {target: -, status: hypothesis, text: "`hash(key)`→連結走査→一致で**unlink**（`buckets[h]`/prev の次ポインタ書き換え）→`vtable[+0x10]`(value解放)→`vtable[+0x18]`(free node)→`[this+0xC]--`。"}
+  - {target: -, status: hypothesis, text: "**(D) 初期化 `FUN_00418DB0`（同胞マップ 0xb33508 の ctor）**"}
+  - {target: -, status: hypothesis, text: "[esi+4]=0x25(37) ; bucket count"}
+  - {target: -, status: hypothesis, text: "[esi+0xC]=0 ; element count"}
+  - {target: -, status: hypothesis, text: "eax=malloc(0x25*4) ; バケット配列確保（401f00=malloc）"}
+  - {target: -, status: hypothesis, text: "memset(buckets,0,0x25*4) ; 981630=memset"}
+  - {target: -, status: hypothesis, text: "call 0x417420 ; 追加init"}
+  - {target: -, status: hypothesis, text: "**(E) 比較方法**：`compare` は **IAT の strcmp 直呼びではなく、vtable[+0x08] 経由の間接呼び出し**。同胞（整数キー）では `0x763E80`（`key1==key2`）。設定マップはキーが `char*`（`\"sDeviceKeyboard\"` 等）なので**文字列比較関数**が入る（下記 2.6 の未解決点参照）。"}
+  - {target: -, status: hypothesis, text: "### 2.5 `0xB35574` の初期値"}
+  - {target: -, status: hypothesis, text: "`0xB35574` は **`.data` の仮想領域外（bss）** — Raw=0x700C00 RSz=0x30C00 なのでファイル実読は VA `0xB32C00` まで。`0xB35574 > 0xB32C00` のため **ファイル初期値は 0（ゼロクリア）**。vtable / バケット数 / バケット配列 / 要素数はすべて**実行時に ctor が設定**する。`va2off(0xB35574) = None` を確認。"}
+  - {target: -, status: hypothesis, text: "同胞マップ `0xb33508` は ctor `0x418DB0` → vtable `0xA32C34`（整数キー: hash=`key%37`、compare=`==`）と特定。一方、**中央設定マップ `0xb35574` は文字列キー**なので別 vtable を使うべきだが、`mov ecx, 0xb35574; call ctor` 形式の直接 ctor 呼び出しは存在せず（19箇所すべて lookup/insert/remove）、**vtable は親オブジェクト経由か別パターンで実行時書込**と推定。文字列哈希/比較関数の具体 VA は本ラウンドで未特定（構造・仕組みは上記で完全に確定）。"}
+  - {target: -, status: hypothesis, text: "- **`FUN_00419A70`**（string/int setter, thiscall ret 8）: `[this]=value, [this+4]=key` → 重複検査(`0x55E000`) → 挿入(`0x412D30`)。呼び出し **1312 件**。"}
+  - {target: -, status: hypothesis, text: "**thunk 群の合計数**: `call 0x419A70` = **1312**（`call 0x41BAE0` = 992 を加えた総登録 = 2304）。"}
+  - {target: -, status: hypothesis, text: "登録 thunk は `.CRT$XCU`（静的初期化配列, `.rdata` 0xA283D4〜）に登録され、起動時に1件ずつ実行される。各 thunk は `push value; push key; mov ecx,<BSS内Settingオブジェクト>; call 0x419A70; push <dtor>; call 0x981fb4(atexit)` 形式。"}
+  - {target: -, status: hypothesis, text: "補足: 効果表示の5接頭辞（Fortify/Restore/Drain/Damage/Absorb = スタブ `0x9D9EE0..0x9D9F6F`）は `sMagicEffectItem*` 17件の一部。残りは `...For/On/In/Seconds(Singular|Plural)/Percent/Points(Singular|Plural)` 等の UI 整形文字列。"}
+  - {target: -, status: hypothesis, text: "push key ; push 0xA32490 ; call 0x4A7A60 ; add esp,8"}
+  - {target: -, status: hypothesis, text: "**書式文字列 `0xA32490` の実読値**:"}
+  - {target: -, status: hypothesis, text: "`FUN_004A7A60` は警告ロガー（`push 1; push fmt; push args; call 0x4941A0` — severity=1 のコンソール/ログ出力）。既存登録は破棄され、新しい Setting オブジェクトは map に挿入されない（登録元は早期 return）。"}
+  - {target: -, status: hypothesis, text: "if ((param_1 < 0x21) && (PTR_DAT_00b127f8[param_1] != 0))"}
+  - {target: -, status: hypothesis, text: "- 表C = **`0xB127F8`**（.data内, 33エントリ = idx 0..0x20）。各エントリは BSS 内 Setting オブジェクトへのポインタ。"}
+  - {target: -, status: hypothesis, text: "| 1 | L316714 | `FUN_005ace20` | `0`（定数: Strength=idx0） | **Level-Up メニュー生成**。`FUN_00565d10(0)`(Icon)→トークン0xfb2、`FUN_00565cf0(0)`(Desc)→トークン0xfb3。周辺に \"Level Up Menu Creation Failed\" 文言 |"}
+  - {target: -, status: hypothesis, text: "| 2 | L339551 | `FUN_005d5b40` | `param_2`（動的AV idx） | **ステータス/スキル情報メニュー更新**。iVar2==1 分岐で `cf0(param_2)`→Desc トークン0xfaf、`d10(param_2)`→Icon トークン0xfb0 |"}
+  - {target: -, status: hypothesis, text: "| 3 | L342781 | `FUN_005dbbd0` | `uVar5`（AV/スキル idx） | **スキル/レース系メニュー更新**（param_1==0x18 分岐）。`d10(uVar5)`→Icon トークン0xfb0、`cf0(uVar5)`→Desc トークン0xfb1 |"}
+  - {target: -, status: hypothesis, text: "| 4 | L342789 | `FUN_005dbbd0` | `iVar7 + 4`（スキルidx＋4 オフセット） | 同関数 param_1==0xe 分岐。`cf0(iVar7+4)` の返りを `FUN_004028d0`（String代入）で取り込み、文言処理 |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00565CC0` | `0xB12758`(40) + `0xB12868`(32) | 0..71（AV数=72） | AV**表示名**（`char*`）「Strength」「Blade」等 | 表示名（ラベル） |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00565CF0` | `0xB127F8`(33) | 0..0x20 | AV/スキル**説明文**（`char*`） | 説明文（詳細文） |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00565D10` | `0xB12880`(33) | 0..0x20 | AV/スキル**アイコンパス**（`char*`） | アイコン |"}
+  - {target: -, status: hypothesis, text: "**使い分け判定**: 表示名（`5CC0`）と説明文（`5CF0`）／アイコン（`5D10`）は**別テーブル・別getter**。表C（`5CF0`/`5D10`）は idx<0x21 の 33 エントリ = 属性8＋派生4＋スキル21（説明）、アイコンも同数。呼び出し元が **必ず `5D10`(Icon) と対で `5CF0`(Desc) を呼ぶ**（L316712-316715, L339553-339554, L342779-342781）ことで「説明文＋アイコン」セット取得しているのが決定的証拠。表A（`5CC0`）はメニューのラベル生成等で単独使用（L12100等）。つまり:"}
+  - {target: -, status: hypothesis, text: "### 5.4 表C/表Icon の登録キー（ thunk `0x9F9B60+0x20i` 実読）"}
+  - {target: -, status: hypothesis, text: "- 説明（表C, 33件 → `0xB127F8`）: `[0-7]` `sAttributeDesc{Strength..Luck}`、`[8-11]` `sDerivedAttributeDesc{Health,Magicka,Fatigue,Encumbrance}`、`[12-32]` `sSkillDesc{Armorer..Speechcraft}`"}
+  - {target: -, status: hypothesis, text: "- アイコン（表Icon, 33件 → `0xB12880`）: `[0]` `sHandToHandIcon`、`[1-]` `sAttributeIcon{Strength..}` 等（`Menus\\Stats\\stat_pop_icon_*.dds`）"}
+  - {target: -, status: hypothesis, text: "表A AV名（`0x9F9660+0x20i`）: `[0-7]` `sAttributeName{Strength..Luck}`、`[8-11]` `sDerivedAttributeName{Health,Magicka,Fatigue,Encumbrance}` … （表示名）"}
+  - {target: -, status: hypothesis, text: "│ 登録 thunk 群（stride 0x20, BSSにSetting*） │"}
+  - {target: -, status: hypothesis, text: "│ 中央レジストリ（Settings Hash Map） @0xB35574 │"}
+  - {target: -, status: hypothesis, text: "│ ※重複時: 警告 0xA32490 \"Setting key '%s' already used in map.\" │"}
+  - {target: -, status: hypothesis, text: "▲ 登録(Insert) │ key検索(Lookup: 0x55E000)"}
+  - {target: -, status: hypothesis, text: "│ f* (float設定) │978件 @0xB12758(40) @0xB127F8(33) @0xB12880(33)"}
+  - {target: -, status: hypothesis, text: "│ i* (int設定) │227件 +@0xB12868(32) idx<0x21 idx<0x21"}
+  - {target: -, status: hypothesis, text: "1. **中央マップ `0xb35574` の個別 vtable VA と文字列 hash/compare 関数の VA** — 同胞 `0xb33508`（整数キー, vtable `0xA32C34`, hash `0x6A9060`=key%37, compare `0x763E80`==）は ctor `0x418DB0` で特定。中央マップは文字列キーなので別 vtable だが、`mov ecx,0xb35574; call ctor` 形式が無く（19参照すべて lookup/insert/remove）、親オブジェクト経由の実行時書込と推定。文字列哈希/比較関数の具体 VA は未特定（構造・仕組みは確定）。 → 確定 (2026-10-24, V63): GMST hash 表 vtable = `0xA40454`（hash=`FUN_004A80A0`=djb2、compare=`0x584D10`=`__stricmp`）。"}
+  - {target: -, status: hypothesis, text: "2. **表A part2（`0xB12868`, idx 40..71 = 32件）の登録経路** — part1（40件）は BSS Setting オブジェクト経由だが、part2 は直接文字列ポインタの可能性。skill名の残りがどう格納されるかは未確認。"}
+値表: claims.tsv#2207-2274, targets.tsv
 
 # V49 — 中央レジストリ `0xB35574` の型解明 と `FUN_00565CF0`（表C getter）の用途分類
 

@@ -47,6 +47,7 @@ claims:
   - {target: 0x9E22, status: hypothesis, text: "1. 0x9E22xx スタブ帯 12 件の**CRT 初期化テーブル側の対応スロット列挙**（登録の実行順序保証の有無。0x981FB4 の atexit LIFO 依存なら解除順序=逆順）。"}
   - {target: 0x4055E0, status: hypothesis, text: "2. 0x4055E0（真の getter 形 thunk が jmp する先）の機構——bss オブジェクト 0xB35AB0/AB8 の lazy-init getter 説の検証。"}
   - {target: 0xA1B480, status: hypothesis, text: "`v280_i1/i2.py` 再実行 EXIT=0。数値整合: 帯 12=登録 12=キー 12=参照 12（各 1 件）で閉包・v223「各 6 件」と突合一致・v293「needle 0xA1B480 直接ヒット 0（＝参照は自帯+0x9E23E8 のみ）」の説明成立。既存 tmp/re・docs・GT・ソース無編集、ESM/git 非接触。"}
+値表: claims.tsv#21190-21228, targets.tsv
 
 # v291_getter_thunk_scope.md — serial 280（getter thunk 0xA1B480 帯 対象範囲束・V219残点3）
 

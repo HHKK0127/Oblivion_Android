@@ -36,6 +36,7 @@ claims:
   - {target: 005AA3A0, status: hypothesis, text: "- **U-2**: `FUN_005AA3A0` tick が user13 を「読んで書く」相互依存の完全な規則（`0xA53954` の比較定数＝0.0 か、`0xFBC`/`0xFB2`/`0xFB1` との写像）。本稿は site の存在まで `[未確定]`。"}
   - {target: 005C34D0, status: hypothesis, text: "- **U-3**: `FUN_005C34D0` TRUE 枝で enabled にする element の正確な集合（sRed/Gr/Bl の 3 only か、sSkin 等を含むか）。キー `[0xB38F88]`（中間バッファ？）の役割も未確定 `[部分確定]`。"}
   - {target: 005C34D0, status: hypothesis, text: "- 引用: `race_sex_menu.xml:404,437,484-488,522-526,531-534,565,585,647,652-655,667`／`FUN_005C34D0`（`0x5C34D0`〜`0x5C3BC0`）／`FUN_005CA010`（`0x5CBD69,0x5CBE00,0x5CBE4A,0x5CBE94,0x5CBEDC`）／`FUN_005AA3A0`（`0x5AA958`）／getter `0x588BD0`／SetFloat `0x58CEB0`／SetStr `0x58CED0`／element `0x5C3440`／setter `0x578ED0`／predicate `0x51FE90`／globals `0xB38FC0/FC8/FD0`（sRed/sGreen/sBlue）、`0xB333C4`（g_thePlayer）、`0xB39330`。"}
+値表: claims.tsv#38642-38669, targets.tsv
 
 # v698 — `user13`(0xFBB "enabled") の書き手・消費者（#234 ③ / V-616-3）
 

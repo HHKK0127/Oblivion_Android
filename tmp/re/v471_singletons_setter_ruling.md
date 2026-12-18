@@ -33,6 +33,7 @@ claims:
   - {target: 0x981FB4, status: hypothesis, text: "- **決定打の作り**: (i) **3 global の refs を並列 census すると同型 pattern（init→registration＋thunk）が揃い「3つの対」だと即分かる** → (ii) **`push addr; call 0x981FB4`（registration）と `mov ecx,addr; jmp`（thunk）の2形式が singleton の定型** → (iii) **`FUN_00468230` の E8 census 6件を context decode**（`push 1`→`FUN_00566830` を発見）→ (iv) `+0x48` は **`0x7fffffff` 初期化＋`==` 比較の docs grep（837件）**で sentinel field と確定。"}
   - {target: 0x419A70, status: hypothesis, text: "- 妥当性チェック: ①3 thunk⇔3 global（1対1）— ②`call 0x419A70`⇔init（`FUN_009E4120` 内）— ③`FUN_005222D0` callers⇔v406 既知 — ④`0x7fffffff`⇔INT_MAX sentinel（`==` 比較と `param_1[0x20]` への代入）— ⑤docs mentions 0⇔docs 未収録（v437 annotation 欠落と別類型＝global 未収録）— **五方向矛盾なし**。"}
   - {target: 0x7fffffff, status: hypothesis, text: "3. **`0x7fffffff`（INT_MAX）の初期化と `==` 比較が「sentinel field」の目印**（docs grep 837件で field の性格が確定）。"}
+値表: claims.tsv#29867-29891, targets.tsv
 
 # v471 — 3 singleton registration・dword setter callers・`+0x48` sentinel の裁定（V-471-1..3 完遂・旧残点 V-406-3/V-406-4 継続）
 

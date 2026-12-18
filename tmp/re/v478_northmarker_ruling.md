@@ -32,6 +32,7 @@ claims:
   - {target: 00b35eb8, status: hypothesis, text: "- **決定打の作り**: (i) **条件側転換方針（v477 残点）どおり `DAT_00b35eb8` docs 全13件を列挙** → 生成ブロック（L57914-57930）が singleton の用途を全部語る（**`\"NorthMarker\"`／`\"Marker_North.nif\"` の実文字列が identity を一撃**）→ (ii) `DAT_00B37D00` は **v466/v471 の singleton 定型（init `call 0x419A70`＋registration `call 0x981FB4`＋thunk `mov ecx,addr; jmp 0x4055E0`）を3系統 census**で即特定 → (iii) donor は assignment 72件で type 依存性を再確認し、band 内 assignment 無しの否定側を記録。"}
   - {target: 004b9aa0, status: hypothesis, text: "- 妥当性チェック: ①`FUN_004b9aa0()`⇔v470 TESObjectSTAT ctor— ②`[+0xD8](\"NorthMarker\")`⇔v469 machine `push 0xA38154`（同文言）— ③`FUN_004B2B80`⇔v470 list 接続 fn— ④`cmp ecx,[eax+0xc]`⇔L216783 donor `+0xC` 比較— ⑤3系統 census⇔v466 `0xB362E4`/v471 `0xB364E8` 定型と同一 — **五方向矛盾なし**。"}
   - {target: 0x419A70, status: hypothesis, text: "2. **singleton 定型（init `call 0x419A70`＋registration `call 0x981FB4`＋thunk `mov ecx,addr;jmp 0x4055E0`＋比較 fn `cmp [addr]; ret 4`）の4系統 census が新しい singleton を即特定する**（v466/v471/v478 で3度目の再現）。"}
+値表: claims.tsv#30065-30088, targets.tsv
 
 # v478 — `DAT_00B35EB8`＝NorthMarker singleton の確定・`DAT_00B37D00` singleton 定型・donor ptr 72件の裁定（V-478-1..3 完遂・旧残点 V-406-3/V-406-4 継続第8弾）
 

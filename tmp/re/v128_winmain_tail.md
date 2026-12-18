@@ -196,6 +196,7 @@ claims:
   - {target: 0xA280E4, status: hypothesis, text: "10. IAT 実測 **230 エントリ**、`0xA280E4=GetPrivateProfileIntA` = v093 の同定と一致 ✅"}
   - {target: 0x404940, status: hypothesis, text: "11. 台帳 gap 関数の ret+int3 境界証明 **8 件**（`0x404940`/`0x4052F0`/`0x405D60`/`0x40D800`/`0x40DF80`/`0x497B50`/`0x6632A0`/`0x663340`/`0x7B8530` = うち新規 **5 件**: `0x404940`, `0x405D60`, `0x6632A0`, `0x663340`, `0x7B8530`）で全件「直前 ret + int3 パディング + prologue」が成立 ✅"}
   - {target: 0045A530, status: hypothesis, text: "起動シーケンスは「ウィンドウ → レンダラ（1回のみ）→ shader/RT（mirror は起動時に1回、解放は終了時のみ）→ ワールド/プレイヤー配置 → PeekMessage 帯のフレームループ」という単方向の一本道であり、移植では (a) レンダラと RT 群の寿命を**アプリ終了まで同一**にしてよい（実行中に RT 群を破棄・再生成する経路は本ビルドでは存在しない）、(b) `FindWindowA` による多重起動防止は Android では Activity の launchMode/singleTask 相当に置き換えれば同じ早期終了（return 0）の意味論が保てる、(c) コピー保護系 early return 2 本は**移植対象外の死コード**であり再現不要、(d) `FUN_0045A530`/`FUN_00464440` のスレッドID照合は GLSurfaceView の render thread 与えであるため「メインスレッドでのみ実行したい処理」のキューイングとして同じ設計で移植できる、(e) gap 関数（`0x405D60` の17分岐ディスパッチ、`0x40D800` の one-shot ガード）は名前付きラベルが無いため移植時は独自の関数境界（ret+int3 相当）で切り出す必要がある、という5点を設計入力にできる（実装は行わない）。"}
+値表: claims.tsv#6630-6817, targets.tsv
 
 # V128: WinMain 後半 0x40EB00-0x40F3EA の初期化順序・早期 return 3 本・B43104 再 mirror 欠落の検証
 

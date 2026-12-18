@@ -120,6 +120,7 @@ claims:
   - {target: 0x918000, status: hypothesis, text: "4. **v267 §5 副産/§7-2-5**: 「hkProcess 4.0 = 5.1 の 7 仮想−isOk の 6 slot」→「**−isOk−init の 6 slot。slot4=無引数 step（既定 0x918000 `ret`）、slot5=1 引数 stream append（既定 0x9266A0 `ret 4`）。context は ctor 0x9491F0 で到着**」（件6/7）。"}
   - {target: 0x20, status: hypothesis, text: "5. **v267 §2 証拠D/§7-2-4**: 「+0x20 = process context observer 候補」→「**+0x20 = display data writer（feed/検索）。hkProcessContext 実体は ctor の \"Physics\"@0xA99BD8 照合で [self+0x24] に保持**」（件6）。"}
   - {target: 0xAA2B58, status: hypothesis, text: "6. **v267 §7-5-8（ドラフト 8）**: 「抽象 vt 先頭 0xAA2B58 か 0xAA2B5C」→「**0xAA2B5C（purecall×6・store 元 0x948D18 の ctor 0x948D00）で確定。0xAA2B58 は vdb 入力 stream B（0xAA2B54）の slot1 で表頭ではない**」（件7）。"}
+値表: claims.tsv#19563-19674, targets.tsv
 
 # v269 — LOD/Havok 統合残点束（7件）（Oblivion.exe v1.2.0416 Steam）
 

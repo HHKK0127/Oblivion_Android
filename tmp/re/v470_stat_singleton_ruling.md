@@ -31,6 +31,7 @@ claims:
   - {target: 0xA44DEC, status: hypothesis, text: "- 妥当性チェック: ①vtable `0xA44DEC`⇔`.?AVTESObjectSTAT@@`⇔byte `+4=0x1C`⇔v441 FormType 表 `0x1C`=TESObjectSTAT — ②`param_1[9]`⇔`+0x24`⇔v468 `[ecx+0x24]` virtual call — ③`FUN_004B2B80` の `+0x1C/+0x20`⇔linked list node（v456 doubly-linked と同型）— ④`PTR_DAT_00B10D90[3]`⇔`param_1 < 3` bound — ⑤`FUN_00468230`⇔v406 `FUN_00468230(class[+0x64])` — **五方向矛盾なし**。"}
   - {target: 0x1C, status: hypothesis, text: "2. **`byte[+4]` の FormType 値（v441 表）と class 名の一致は二重確認になる** — RTTI（`.?AVTESObjectSTAT@@`）と byte（`0x1C`）が同じ class を指す。"}
   - {target: 0x24, status: hypothesis, text: "3. **subobject vtable（`param_1[9]`＝`+0x24`）は既知の field（v468 `[ecx+0x24]`）と接続できる** — field map の累積が効く。"}
+値表: claims.tsv#29844-29866, targets.tsv
 
 # v470 — `DAT_00B35EB8`＝`TESObjectSTAT` singleton の確定と setter/ptr 配列の裁定（V-470-1..3 完遂・旧残点 V-406-3/V-406-4/V-406-5 消化）
 

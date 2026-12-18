@@ -33,6 +33,7 @@ claims:
   - {target: 0xB0A2C8, status: hypothesis, text: "3. 【低】keyword table（`0xB0A2C8`）の終端（id 連番がどこまでか＝`0x00..0x0F` 帯＝V-431-2 引き継ぎ）。"}
   - {target: 0x28, status: hypothesis, text: "- **決定打の作り**: (i) **head 起点 linear decode で「cursor 設定＋`[esi-4]` 読み＋stricmp」ループを復元**（find_head の annotation 誤りを linear が訂正）→ (ii) **`lea (id-base)×5 → ×8` の2段 lea を「stride0x28 計算」と即読**（`(×5)×8=×40=0x28`⇔keyword table の stride と一致）→ (iii) 2 id 帯と base2 本を特定。"}
   - {target: 0x100, status: hypothesis, text: "- 妥当性チェック: ①`(id-0x100)×5×8 = (id-0x100)×0x28`⇔keyword table stride — ②cursor `0xB0A2CC`→`[esi-4]`=rec0⇔v430 の rec0 位置 — ③E8=3 consumers⇔opcode 利用側 — **三方向矛盾なし**。"}
+値表: claims.tsv#28631-28655, targets.tsv
 
 # v432 — keyword registry lookup と id→record lookup の裁定（V-432-1 完遂・派生残点第24弾）
 

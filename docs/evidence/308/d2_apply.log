@@ -1,0 +1,132 @@
+# d2_apply.log — D2 裁定20 reason 置換・backfill 適用・A/B 12 TSV・値表: 行・precheck 検査（2026-12-18）
+
+## 1. backfill 適用結果（tmp/re/v1000_claim_backfill.tsv → 163 files）
+backfill_rows=14073 backfill_files=163 backfill_sha256=f3ea23cf946823ad0c160f7289bdce89f88649f6413c8167151544240667782b
+claims_rows=50757 targets_rows=50757 claim_status={'hypothesis': 50622, 'confirmed': 127, 'refuted': 8}
+target_dash=14073 target_dash_other=14073
+target_kind={'other': 14073, 'hex': 36684}
+seq_max_by_file_ok=True (validate_rows pass)
+
+## 2. open_questions.tsv 裁定20 reason（P1 反証命令 addr + 差分）
+v423-004	v423	0xC	0x6C0B80 関数本体が single-line setter ではなく構造体コピー。identity の記載が誤りで、v426 の撤回が正しい。
+v435-014	v435	00407AE0	0x40D74A console command handler ではなく TestCameraPath 連番ディレクトリ作成の debug tick。v436 の撤回が正しい。
+v444-005	v444	0056ad60	0x56A3B4 switch 実装形式の記載が誤り（linear chain ではなく `FF/4` jump table が実在、6 cases）。v445 の撤回が正しい。
+v891-009	v891	0x578144	0x57815a `0x57815a` → `0x578160`（+6 B）。`0x578144` の "IMG" タグは一致。
+open_questions_rows= 8 hub_reason_rows= 4
+
+## 3. A 系生成（gen_data_tsv.py --out docs/data）
+corpus_index.tsv: rows=811 bytes=141573 sha256=678c1049e7aec9008df0b876d03745c678e152812c97cf9d9766d51a8a299e7c
+claims.tsv: rows=50757 bytes=10294973 sha256=ebb9c9cdac4f8c868f2af223158497e642c2436442bb169610eb264d896f675a
+targets.tsv: rows=50757 bytes=1005604 sha256=af7502627080b5535172f6b8912969536d3baf9b198e94f9ab683cc3184e1d0c
+evidence.tsv: rows=1939 bytes=34226 sha256=4be3fd3e0876df3bd6aebf37b9a8f482086fb7fbb19fbf1bd09218ef6e7b542f
+ids_ledger.tsv: rows=824 bytes=72507 sha256=55c78c4f560e3805f91c4c7161f0be62e9b02969fa7e54510aedc01909965e1b
+open_questions.tsv: rows=8 bytes=1772 sha256=009ae7d1128c7395d5a2f8527e58d6e9b9cf62fb0638295619371b5eb636938c
+total_bytes=11550655 limit_bytes=20971520 dest=docs/data
+
+## 4. B 系生成（gen_value_tables.py）と C 出力バイト一致
+biped_slots.tsv: 17 lines, 1230 bytes, sha256=38e00969b6b325211d5755310e2db1671ef7f51963cfdd7e85b4956c62c81a30
+attach_slots.tsv: 17 lines, 1069 bytes, sha256=8e96e7e027d2a481b5d337d19d0bc39915e79efe186173a75831770f3c1ba3a0
+anim_groups.tsv: 44 lines, 3504 bytes, sha256=d07adc0130a50ad61882259364f29c2082b763eea6506c48797f65640a138662
+facegen_sliders.tsv: 91 lines, 5516 bytes, sha256=e41c632852e4ced8e8b3b71c73a3e1d61422b7168db4f6c0d9d061c4b43ca2da
+user_traits.tsv: 11 lines, 946 bytes, sha256=4438c276039bd30e1b7ffd695c3ab8d5620fe0cbe25fca7652c83379e6a8a433
+gmst_names.tsv: 2305 lines, 238759 bytes, sha256=717e53b919eb3b15573baf6559e4eb3b1577edf6183a1e92ae806fee39e04a3a
+total 251024 bytes (limit 20971520) dest=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/docs/data
+biped_slots.tsv: MATCH tmp/re/_data_dry/biped_slots.tsv
+attach_slots.tsv: MATCH tmp/re/_data_dry/attach_slots.tsv
+anim_groups.tsv: MATCH tmp/re/_data_dry/anim_groups.tsv
+facegen_sliders.tsv: MATCH tmp/re/_data_dry/facegen_sliders.tsv
+user_traits.tsv: MATCH tmp/re/_data_dry/user_traits.tsv
+gmst_names.tsv: MATCH tmp/re/_data_dry/gmst_names.tsv
+
+## 5. 値表: 行（front-matter 末尾に 1 行・既存行は置換）
+value_line_files=789
+v797_user_traits.md: 24:値表: claims.tsv#43889-43901, targets.tsv, user_traits.tsv
+v780_gmst_cache.md: 41:値表: claims.tsv#43044-43073, targets.tsv, gmst_names.tsv
+v926_biped_slots.md: 182:値表: claims.tsv#47150-47320, targets.tsv, biped_slots.tsv
+v936_attach_nodes.md: 92:値表: claims.tsv#48120-48200, targets.tsv, attach_slots.tsv, biped_slots.tsv
+v945_anim_groups.md: 235:値表: claims.tsv#48969-49192, targets.tsv, anim_groups.tsv
+v980_facegen_struct_s1.md: 96:値表: claims.tsv#50220-50303, targets.tsv, facegen_sliders.tsv
+zero_claim_or_hub_files_with_claims_part=0
+
+## 6. precheck と陰性対照
+$ python3 scripts/precheck.py
+WARN: 共用ファイル: renderer.cpp — 触った関数をコミット本文に書いたか確認
+precheck: OK (1 warning(s))
+$ python3 scripts/test_precheck_v2.py
+PASS neg_hub_split_none       failures=1 ../../../../../tmp/fm_v2_test_71jmhjqj/neg_hub_split_none/v909_hub.md: split と実体の不一致（kind=hub だが split=none）
+PASS neg_value_table_range    failures=1 ../../../../../tmp/fm_v2_test_71jmhjqj/neg_value_table_range/v913_bad.md: 値表: claims 範囲不一致: #1-2 != 期待 (1, 1)
+PASS neg_value_table_missing  failures=1 ../../../../../tmp/fm_v2_test_71jmhjqj/neg_value_table_missing/v914_bad.md: 値表: 参照先が不存在: missing_table.tsv
+V2 NEGATIVE CONTROLS: ALL PASS
+$ python3 scripts/test_precheck_frontmatter.py
+PASS neg_kind_invalid       failures=1 ../../../../../tmp/fm_test_dksu02oj/neg_kind_invalid/v906_badkind.md:1: kind が既知 7 値以外: unknown
+FRONTMATTER NEGATIVE CONTROLS: ALL PASS
+
+## 7. 常設テスト・--check（ホストテスト組み込み）
+$ python3 scripts/test_data_tsv.py
+PASS gen_data_tsv.py --check: gen_data_tsv: CHECK OK (/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/docs/data, 6 files, 11550655 bytes)
+PASS gen_value_tables.py --check: gen_value_tables: CHECK OK (/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/docs/data, 6 files, 251024 bytes)
+PASS integrity: A_rows=105096 A_bytes=11550655 B_rows=2479 B_bytes=251024 value_line_files=789 referenced_tables=6 v954_sha256=872e6de45582627dce7f1d7173e7731cd37bdef5fa4d66a4b463e25a3560b5d4
+DATA TSV INTEGRITY: ALL PASS
+$ python3 scripts/test_gen_data_tsv.py
+PASS positive: counts={'corpus_index.tsv': 811, 'claims.tsv': 50757, 'targets.tsv': 50757, 'evidence.tsv': 1939, 'ids_ledger.tsv': 824, 'open_questions.tsv': 8} total_bytes=11550655
+PASS neg1_1byte_corrupt: exit=2 stderr=gen_data_tsv: CHECK FAILED: claims.tsv
+PASS neg2_claim_uid_delete: errors=3 first=claims: seq not contiguous for v003
+PASS neg3_targets_orphan: errors=2 first=targets:50759: orphan claim_uid: v999-999
+A-SYSTEM TSV CONTROLS: ALL PASS
+$ python3 scripts/test_gen_value_tables.py
+PASS positive: counts={'biped_slots.tsv': 16, 'attach_slots.tsv': 16, 'anim_groups.tsv': 43, 'facegen_sliders.tsv': 90, 'user_traits.tsv': 10, 'gmst_names.tsv': 2304} total_bytes=251024
+PASS neg_missing_source: missing source file: /tmp/data_tsv_test_5ucnq9vs/s50_gmst_rows3.json
+PASS neg_row_count_mismatch: user_traits expected 10 rows, got 9
+PASS neg_size_limit: output size 251024 exceeds limit 1024
+DATA TSV NEGATIVE CONTROLS: ALL PASS
+$ bash -n tools/host_tests/run_host_tests.sh
+bash syntax OK (run_host_tests.sh に Data TSV checks を追加)
+
+## 8. 冪等性・合否 9 項目（2 回目生成の前後で比較）
+$ sha256sum docs/data/*.tsv (before/after) diff
+docs/data sha256: IDENTICAL
+$ git status --porcelain (before/after) diff
+git status --porcelain: IDENTICAL
+$ git diff | sha256sum (before/after)
+4a83a504a5e08220cd9a0cec1955ec3798932e70a04d351b3caecf1cff708c94  -
+4a83a504a5e08220cd9a0cec1955ec3798932e70a04d351b3caecf1cff708c94  -
+headers=12/12 OK
+idempotent=YES (docs/data 12 sha equal, git status equal, git diff sha equal)
+claim_uid_total=50757 corpus_claim_elements=50757 match=True targets_rows=50757
+targets_orphans=0 parent_missing=0 void_mixed=0
+fold_leaks=0 row_width_mismatches=0 abs_path_columns=0
+A_total_bytes=11550655 limit=20971520 ok=True B_total_bytes=251024 total_12_bytes=11801679
+v954_snapshot_lines=50758 sha256=872e6de45582627dce7f1d7173e7731cd37bdef5fa4d66a4b463e25a3560b5d4
+workspace_abs_path_hits=0
+generation_timestamp_hits=0
+
+## 9. docs/data 12 TSV サイズ・sha256
+3504 docs/data/anim_groups.tsv
+1069 docs/data/attach_slots.tsv
+1230 docs/data/biped_slots.tsv
+10294973 docs/data/claims.tsv
+141573 docs/data/corpus_index.tsv
+34226 docs/data/evidence.tsv
+5516 docs/data/facegen_sliders.tsv
+238759 docs/data/gmst_names.tsv
+72507 docs/data/ids_ledger.tsv
+1772 docs/data/open_questions.tsv
+1005604 docs/data/targets.tsv
+946 docs/data/user_traits.tsv
+d07adc0130a50ad61882259364f29c2082b763eea6506c48797f65640a138662  docs/data/anim_groups.tsv
+8e96e7e027d2a481b5d337d19d0bc39915e79efe186173a75831770f3c1ba3a0  docs/data/attach_slots.tsv
+38e00969b6b325211d5755310e2db1671ef7f51963cfdd7e85b4956c62c81a30  docs/data/biped_slots.tsv
+ebb9c9cdac4f8c868f2af223158497e642c2436442bb169610eb264d896f675a  docs/data/claims.tsv
+678c1049e7aec9008df0b876d03745c678e152812c97cf9d9766d51a8a299e7c  docs/data/corpus_index.tsv
+4be3fd3e0876df3bd6aebf37b9a8f482086fb7fbb19fbf1bd09218ef6e7b542f  docs/data/evidence.tsv
+e41c632852e4ced8e8b3b71c73a3e1d61422b7168db4f6c0d9d061c4b43ca2da  docs/data/facegen_sliders.tsv
+717e53b919eb3b15573baf6559e4eb3b1577edf6183a1e92ae806fee39e04a3a  docs/data/gmst_names.tsv
+55c78c4f560e3805f91c4c7161f0be62e9b02969fa7e54510aedc01909965e1b  docs/data/ids_ledger.tsv
+009ae7d1128c7395d5a2f8527e58d6e9b9cf62fb0638295619371b5eb636938c  docs/data/open_questions.tsv
+af7502627080b5535172f6b8912969536d3baf9b198e94f9ab683cc3184e1d0c  docs/data/targets.tsv
+4438c276039bd30e1b7ffd695c3ab8d5620fe0cbe25fca7652c83379e6a8a433  docs/data/user_traits.tsv
+
+## 10. 補足（適用時の付帯変更）
+- backfill 新規 claim 行のうち簡体字を含む 15 行に `# precheck: allow-cn` を付与（既存 claims 52 行と同じ扱い、text 値は不変）。
+- B 系再生成の入力 `tmp/re/s50_gmst_rows3.json`（659242 bytes）を `.gitignore` 例外で追跡対象に追加。B 系 `--check` を CI ホストテストでも回せるようにするため。
+- 値表参照マップ: v780→gmst_names / v797→user_traits / v926・v936→biped_slots / v936→attach_slots / v945→anim_groups / v980→facegen_sliders。

@@ -43,6 +43,7 @@ claims:
   - {target: 0x57B7E0, status: hypothesis, text: "- （継続）V-614-2（builder caller `0x57B7E0`）/ V-615-2（`0x5CDEF0` 完全 decode）/ V-615-4（式木 dump 仕様）。"}
   - {target: 0x3E9, status: hypothesis, text: "- probe **u57_1**（slot 11 の call 直前 2 命令＝`push 0; push 0x3E9`／`0x5790E0` 全 body＝`[esp+8]`=arg1・`[esp+0x10]`=arg2・`je 0x579172`）。"}
   - {target: 0x4028D0, status: hypothesis, text: "- probe **u58_1**（12 サイトの callee 列が全て `[0x4028D0,0x4028D0,0x5C3440,0x588BD0]`）。"}
+値表: claims.tsv#34378-34412, targets.tsv
 
 # v616 — v615 の自己訂正: `0x5CDEF0` は user0 を「読む」（書かない）・`0x5790E0` の引数順訂正・V-615-1 は float で決着
 

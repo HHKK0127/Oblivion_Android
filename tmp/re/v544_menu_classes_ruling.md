@@ -29,6 +29,7 @@ claims:
   - {target: 0x34, status: hypothesis, text: "3. 591C50 の type 4002 が生成する menu の窓 ID 範囲（`vtable[+0x34]` の採番元）と BookMenu（1026）等の対応【中】"}
   - {target: 0xffffff00, status: hypothesis, text: "- **ハッシュ find の返り値規約は「1=hit（value 出力）／0=miss」**で再確定（v540 の「戻り==1」教訓が生バイトで裏取り完了。docs の `&0xffffff00` 記述は使わないこと）。"}
   - {target: 0x94, status: hypothesis, text: "- メニュー基底 ctor `584640`＋vtable ストア＋フィールド 0 クリアという生成テンプレ（1004 例: 0x94 サイズ・+0x7c/+0x80..+0x88/+0x8c=1/+0x90=0）は移植側コンストラクタの雛形にできる。"}
+値表: claims.tsv#31951-31971, targets.tsv
 
 # v544 — **メニューファクトリの窓 ID↔クラス対応表を RTTI で全47件確定**（1001=`MessageMenu`／1002=`InventoryMenu`／1003=`StatsMenu`／1004=`HUDMainMenu`／1007=`LoadingMenu`／1026=`BookMenu`／1030=`ClassMenu`／1036=`RaceSexMenu`／1044=`MainMenu`／1051=`TextEditMenu` ほか・全 ctor が基底 `584640` 共有で vtable 即値→COL→TD が一発）＝**v542 の close ゲート 1004/1007 ＝ `HUDMainMenu`/`LoadingMenu`、591C50 の open 先 4002 ＝ メニュータイプ enum [部分確定]**）・**`FUN_0055E000` の生バイト確定＝2 引数 thiscall `ret 8`（miss 時 `xor al,al`＝0 返却で docs の `hash&0xffffff00` 記述は誤り→訂正。AC20 の `push 0x1A; push &arr` は第2引数=&arr・第1引数 0x1A は呼び捨てスタック残骸＝55E000 は [esp+0x14] を読むため docs 3 引数表記と整合、v543 の [未確定] を解消し「&arr を keyslot として 1 件検索」に再確定**）・**`FUN_004E4A10`＝thiscall(0x33 singleton) の動的配列 grow/set ヘルパ（+8=現在値 word・+0xa=count・+0xc=cap 系）[部分確定]**（V-544-1..3 完遂・旧残点 V-406-3 継続第74弾）
 

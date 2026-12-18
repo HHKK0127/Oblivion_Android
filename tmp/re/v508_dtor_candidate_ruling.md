@@ -32,6 +32,7 @@ claims:
   - {target: 0x401f20, status: hypothesis, text: "- 妥当性チェック: ①`call 0x401f20`⇔`FUN_00401F00`（alloc/free 系・v505 で `FUN_00401f00(len+1)` alloc を見た＝**同族 fn**）— ②`virtual+0x10`⇔node op（v494/v505 の existing op/free）— ③4 list（`+0x64`/`+0x34`/`+0x3c`/`+0x8c`）⇔STAT object の list 群 [推定] — ④`mov eax,0xB30D28; ret`⇔null fallback（`0xB30D28`＝global）— ⑤未観測 bit 0⇔v507 census の網羅性 — **五方向矛盾なし**。"}
   - {target: 0xB30D28, status: hypothesis, text: "3. **fallback wrapper（`call`→null→`mov eax,global; ret`）が string/global accessor の目印**（`0xB30D28`＝global fallback）。"}
   - {target: 0x401F00, status: hypothesis, text: "4. **`call 0x401F00`/`0x401F20` の alloc/free 系が同族**（size alloc（v505）と free（本裁定）で `FUN_00401Fxx` band が heap 操作系と確定）。"}
+値表: claims.tsv#30858-30881, targets.tsv
 
 # v508 — `FUN_004492E0`＝list free（ctor 訂正候補）・未観測 bit 0件・string copy wrapper 本体の裁定（V-508-1..3 完遂・旧残点 V-406-3 継続第38弾）
 

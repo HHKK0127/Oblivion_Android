@@ -67,6 +67,7 @@ claims:
   - {target: 0x5c, status: hypothesis, text: "- v762: `+0x5c` clamp 境界。"}
   - {target: 0x579EC4, status: hypothesis, text: "- **本便: 前後断定 = 更新（`0x579EC4` call `0x5821F0` → `0x57E7C0` @`0x582360`）→ render（`0x579F39` call `0x57F170` → R `0x58FBA0` @`0x57F36F` → `0x58E870` @`0x58FC3E` → tile vt slot2 `0x592390` @`0x58E941` → `+0x54` @`0x592755`）。→ layout 勝ち。`+0x54` 書込み 2 site 生バイト確定。**"}
   - {target: 0x579cf0, status: hypothesis, text: "- 再生成: `/mnt/d/re/objdump_text.txt`、索引 `/mnt/d/re/addr_index.tsv`（`0x579cf0`→549188 / `0x5821f0`→560895 / `0x57f170`→556794 / `0x58fba0`→579383 / `0x58e870`→577926 / `0x592390`→583016 / `0x57e7c0`→555978）。"}
+値表: claims.tsv#42242-42300, targets.tsv
 
 # v763 — `+0x54`（local translate x）2 系統の書込み順: `0x57E7C0`（入力）と tile render（`0x592755`）の前後確定
 

@@ -32,6 +32,7 @@ claims:
   - {target: 09414877, status: hypothesis, text: "- 最終 docs commit `09414877` を push（`docs/evidence/302/` と `STATE.md`）。`origin/master` = `09414877`。CI: Real-data gates run 356 success、Android CI run 817 success（全 job green を確認済み）。"}
   - {target: 4eff70d6, status: hypothesis, text: "- commit `4eff70d6` は tsumugi hook が生成/更新した `docs/todo.md` を同梱しているが、message に対応 ID（#302）が無い（履歴書き換え禁止のため記録のみ）。"}
   - {target: 0x501, status: hypothesis, text: "- `INVALID_VALUE (0x501)` の発生元調査（既存 cleanup 系の GL 呼び出しの drain 確認）。"}
+値表: claims.tsv#49524-49547, targets.tsv
 
 # 指示書 v1 レポート — CI 復旧と直近修正の副作用確認（2026-12-17）
 

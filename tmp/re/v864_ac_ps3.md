@@ -28,6 +28,7 @@ claims:
   - {target: 0x787, status: hypothesis, text: "- `Oblivion - Meshes.bsa` = v103 flags `0x787` folders 524 files 20182（PS3 は `0x707` folders 534 files 20256）"}
   - {target: 0x00011114, status: hypothesis, text: "- B-4-2 ESM: **LE**（`HEDR` の float 1.0 = `00 00 80 3f`）。親の「big-endian の可能性」は**否定**。版差は numRecords +8,435、nextObjectID が `0x00011114`、グループ外 GMST 942 件。[確定(データ)]"}
   - {target: 0x73f, status: hypothesis, text: "- B-4-3 BSA: **v103・LE**。flags は PC と差があり、PS3 の MISC/SOUNDS は `0x73f`/`0x73b`（0x04 圧縮＋名前保持ビット）、PC は `0x703`。PS3 のみ `STGFILES.BSA`。[確定(データ)]"}
+値表: claims.tsv#44364-44383, targets.tsv
 
 # v864_ac_ps3 — BLJS10034（OBLIVION GOTY 日本版）の復号ダンプ取得と版・鍵の裁定
 

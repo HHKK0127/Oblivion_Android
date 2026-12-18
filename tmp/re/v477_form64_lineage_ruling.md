@@ -34,6 +34,7 @@ claims:
   - {target: 0x64, status: hypothesis, text: "1. **docs の offset は decimal 表記もあり得る**（`+100`＝`0x64`）— **machine の hex disp と対応させる**（本裁定の決定打）。"}
   - {target: 0x170, status: hypothesis, text: "2. **vtable 値の範囲外チェックが新たな否定側を生む** — `[vt+0x170]` が ASCII なら「vtable が短い」こと自体が class 情報（**エラー（`ValueError`）を範囲チェックに変換**）。"}
   - {target: 0xC, status: hypothesis, text: "5. **`self[+0xC]==7` gate と donor の `+0xC==DAT_00B37D00` 比較が同一 fn 内で連結** — `+0xC` の type 依存性（v475）を「同一 field 名でも donor/self で別物」と再確認。"}
+値表: claims.tsv#30039-30064, targets.tsv
 
 # v477 — `form+0x64` 系譜完結・TESObjectSTAT vtable 短縮と elem 否定側・`FUN_004D0C20` 消費の裁定（V-477-1..3 完遂・旧残点 V-406-3/V-406-4 継続第7弾）
 

@@ -7,6 +7,134 @@ targets: 0x943070, 0x943210, 0xB30598, 0x68F970, 0xBA94BC, 0x94A5F0, 0xAA2BD0, 0
 evidence: 本文参照
 created: 2026-11-12
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 環境: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（capstone 5.0.7、VA=off+0x400C00/.text、0x400E00/.rdata、0x401400/.data、bss=None）、Havok 帯 `0x84xxxx–0xA2xxxx`"}
+  - {target: -, status: hypothesis, text: "## §1 item4（V-247-10-4）map owner `FUN_00943070` の動的生成元 — **解明: 生成元は「hk アロケータ経由の遅延シングルトン（lazy singleton）」。`0x943210` が factory thunk（alloc 0x14/tag 0x15 → `jmp 0x943070`）で、静的登録ノード `0xB30598` → slot `0xBA94BC` に格納される**"}
+  - {target: -, status: hypothesis, text: "### 証拠A: `0x943070` は直接呼ばれず、`0x943210` が唯一の入口（`v249_r1_out.txt` / `v249_r6_out.txt` / `v249_r10_out.txt`）"}
+  - {target: -, status: hypothesis, text: "- `0x943070`（本体 ctor、終端 `0x943165` `ret`）への **e8 = 0 件 / imm32 = 0 件**（v247 §5 の再測定と一致）。"}
+  - {target: -, status: hypothesis, text: "- 直後 `0x943210` が **factory thunk**:"}
+  - {target: -, status: hypothesis, text: "0x943210 mov ecx,[0xBA7D98] ; hk メモリマネージャ singleton"}
+  - {target: -, status: hypothesis, text: "0x943216 mov eax,[ecx]"}
+  - {target: -, status: hypothesis, text: "0x943218 push 0x15 ; tag = HK_MEMORY_CLASS_?"}
+  - {target: -, status: hypothesis, text: "0x94321A push 0x14 ; size = 20"}
+  - {target: -, status: hypothesis, text: "0x94321C call [eax+0x10] ; allocator vtable slot4 = alloc(size, tag)"}
+  - {target: -, status: hypothesis, text: "0x94321F mov word [eax+4],0x14 ; hkReferencedObject: +4 = u16 size"}
+  - {target: -, status: hypothesis, text: "0x943225 mov ecx,eax"}
+  - {target: -, status: hypothesis, text: "0x943227 jmp 0x943070 ; tail-call ctor（ecx=this）"}
+  - {target: -, status: hypothesis, text: "- `0x943210` の imm32 参照は **`.data@0xB30598` の 1 件のみ**（`v249_r6_out.txt` (d)）。"}
+  - {target: -, status: hypothesis, text: "### 証拠B: `0xB30598` は「遅延シングルトン登録ノード」で、walker が `call [node]` → `*[node+8]` に格納する（`v249_r10_out.txt` (a) / `v249_r8_out.txt`）"}
+  - {target: -, status: hypothesis, text: "- 登録コード（`0xA15980`）は C++ 静的初期化の定型:"}
+  - {target: -, status: hypothesis, text: "0x A15980 mov eax,[0xBA8188] ; list head"}
+  - {target: -, status: hypothesis, text: "0xA15985 mov [0xB3059C],eax ; node->next = head"}
+  - {target: -, status: hypothesis, text: "0xA1598A mov [0xBA8188],0xB30598; head = &node"}
+  - {target: -, status: hypothesis, text: "- 消費側 walker `0x8BB420`（`v249_r9_out.txt`）:"}
+  - {target: -, status: hypothesis, text: "0x8BB425 mov esi,[0xBA8188]"}
+  - {target: -, status: hypothesis, text: "0x8BB448 mov eax,[esi+8] ; slotptr"}
+  - {target: -, status: hypothesis, text: "0x8BB44B cmp [eax],0 ; 未生成か"}
+  - {target: -, status: hypothesis, text: "0x8BB44F call [esi] ; create()"}
+  - {target: -, status: hypothesis, text: "0x8BB459 mov ecx,[esi+8] / mov [ecx],eax ; *slotptr = instance"}
+  - {target: -, status: hypothesis, text: "0x8BB45E lea edi,[esi+4] / mov esi,[edi] ; next"}
+  - {target: -, status: hypothesis, text: "| `0xB2EB0C` | `0x8A7AD0` | `0xBA7DA0` | （別系 singleton） |"}
+  - {target: -, status: hypothesis, text: "| `0xB2F1B4` | `0x8BB530` | `0xBA803C` | （別系） |"}
+  - {target: -, status: hypothesis, text: "| `0xB30064` | `0x91CF20` | `0xBA8450` | （別系） |"}
+  - {target: -, status: hypothesis, text: "| `0xB30118` | `0x91F6B0` | `0xBA84F4` | （別系） |"}
+  - {target: -, status: hypothesis, text: "| **`0xB30598`** | **`0x943210`** | **`0xBA94BC`** | **map owner（本件）** |"}
+  - {target: -, status: hypothesis, text: "| `0xB305A4` | `0x945BD0` | `0xBA94E8` | node2（クロック、§3） |"}
+  - {target: -, status: hypothesis, text: "| `0xB305B8` | `0x947C00` | `0xBA950C` | node3（プロセスファクトリ、§3） |"}
+  - {target: -, status: hypothesis, text: "| `0xB305E8` | `0x94A5F0` | `0xBA9510` | node4（§5） |"}
+  - {target: -, status: hypothesis, text: "| `0xB305F4` | `0x94A5F0` | `0xBA9514` | node5（§5） |"}
+  - {target: -, status: hypothesis, text: "- 全 slot の初期値は 0（.data 末尾の bss 相当域）。walker の呼出し元は `0x8BBB5F` の 1 件（`v249_r10_out.txt` (b)）。"}
+  - {target: -, status: hypothesis, text: "- slot `0xBA94BC` の参照は **2 件のみ**: `.data@0xB305A0`（ノードの slotptr）と `.text@0x940D69`（利用側）。"}
+  - {target: -, status: hypothesis, text: "- owner vtable = `0xAA2768`: slot0 `0x943170`（dtor）/ slot1 `0x68F970`（purecall 枠）/ slot2 `0x943410`（値アクセサ）/ slot3 `0x452A60` / slot4 `0x780D10` / slot5 `0x942ED0`。"}
+  - {target: -, status: hypothesis, text: "- ctor `0x943070` は `+8`/`+0xC`/`+0x10` に 3 つの map（vt `0xAA2738`/`0xAA2748`/`0xAA2758`）を生成し、`0x942F20`/`0x942F50`/`0x942F70`/`0x942F90`/`0x942FC0`/`0x942FD0` は **すべて vtable slot にしか現れない**（e8 = 0、`v249_r6_out.txt` (d)）。"}
+  - {target: -, status: hypothesis, text: "> - **生成元 = 遅延シングルトン機構**（確度: **高**）。`0xB30598`（静的登録ノード）→ walker `0x8BB420` が初回に `call [node]` = `0x943210` → hk アロケータ `alloc(0x14, tag 0x15)` → ctor `0x943070` → 戻り値を `[0xBA94BC]` に格納。"}
+  - {target: -, status: hypothesis, text: "> - v247 §5 の「動的生成の可能性」は **確定**（ただし placement new ではなく hk allocator 経由）。owner の利用は 12 caller と `0x940D69` に閉じる点も v247 と整合。"}
+  - {target: -, status: hypothesis, text: "> - 残（低）: ノード登録関数 `0xA15980` 自体の起動順（CRT 初期化列のどこか）は未特定。ただし登録は静的初期化チェーン上で、walker 呼出し元 1 件（`0x8BBB5F`）が実体。"}
+  - {target: -, status: hypothesis, text: "## §2 item5（V-247-10-5）node4/node5 の vtable slot2..4 が定数（`0x34`/`FLT_MAX`/π）である理由と実 slot 数 — **解明: それらは vtable slot ではない。実 slot 数は 2（dtor + purecall 枠）。3 語は vtable 間に並置された未参照の静的定数で、呼出し可能な slot ではあり得ない**"}
+  - {target: -, status: hypothesis, text: "### 証拠A: node4/node5 の実体は「hkArray 2 語 + vptr」の 0x14 B オブジェクト（`v249_r5_out.txt` (a) / `v249_r11_out.txt` (e)）"}
+  - {target: -, status: hypothesis, text: "- ctor `0x94A5F0`（node4/node5 共通）:"}
+  - {target: -, status: hypothesis, text: "0x94A5F0 mov ecx,[0xBA7D98] / mov eax,[ecx]"}
+  - {target: -, status: hypothesis, text: "0x94A5F8 push 0x15 / push 0x14 / call [eax+0x10] ; alloc(0x14, tag 0x15)"}
+  - {target: -, status: hypothesis, text: "0x94A5FF mov word [eax+4],0x14 ; u16 size = 20"}
+  - {target: -, status: hypothesis, text: "0x94A605 mov word [eax+6],1 ; u16 refcount = 1"}
+  - {target: -, status: hypothesis, text: "0x94A60B mov dword [eax],0xAA2BD0 ; vptr"}
+  - {target: -, status: hypothesis, text: "0x94A613 mov [eax+8],0 / mov [eax+0xC],0 ; hkArray data / size"}
+  - {target: -, status: hypothesis, text: "0x94A619 mov [eax+0x10],0x80000000 ; hkArray flags（static storage）"}
+  - {target: -, status: hypothesis, text: "`mov eax,[0xBA9510]; mov ecx,[eax+0xC]; mov eax,[eax+8]; lea esi,[eax+ecx*8]` → **8 B エントリ {handler, id} の線形走査**。`[obj]`（vptr）を介した仮想呼出しは **EXE 全体で 0 件**。"}
+  - {target: -, status: hypothesis, text: "### 証拠B: vtable `0xAA2BD0` は 2 エントリで閉じる（`v249_r3_out.txt` (a)(b) / `v249_r5_out.txt` (b)）"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BD0` | `0x94BBC0` | slot0 = scalar deleting dtor（`0x94BBF0` で hkArray 解放 → 条件付き free） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BD4` | `0x68F970` | slot1 = purecall 枠（未実装仮想のプレースホルダ） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BD8` | `0x34000000` | **コードでない**（0x34 = 52） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BDC` | `0x7F7FFFFF` | **FLT_MAX**（コードでない） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BE0` | `0x40490FDB` | **π**（コードでない） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BE4` | `0x94B880` | 別クラスの vtable 先頭（slot0） |"}
+  - {target: -, status: hypothesis, text: "- `0xAA2BD0` の imm32 参照は **ctor `0x94A60B` の 1 件のみ**。`0xAA2BD8`/`0xAA2BDC`/`0xAA2BE0` の imm32 参照は **全セクションで 0 件**（`v249_r3_out.txt` (b)）。"}
+  - {target: -, status: hypothesis, text: "- 同一の 3 語組は帯内に 2 回反復する（`0xAA2BC4..0xAA2BCC` と `0xAA2BD8..0xAA2BE0`。`0xAA2BFC`/`0xAA2C00` にも部分反復）＝ vtable の直後に**同じ静的定数ブロックがリンカ順で並置**された形。"}
+  - {target: -, status: hypothesis, text: "- 仮に slot2..4 なら実行時に `call [vptr+8]` で `0x34`（NULL ページ近傍）へ飛ぶ＝**即クラッシュ**。本 EXE の node4/node5 は初期化後ただちに dispatcher から参照される（`0x94B71A`/`0x94CB86`）ため、そのような vtable は成立しない。"}
+  - {target: -, status: hypothesis, text: "- 実際に node4/node5 に対して発行される操作は `+8`/`+0xC`（hkArray）の読みのみで、**vptr 経由の呼出しは 0 件**。vtable は dtor のためだけに存在する。"}
+  - {target: -, status: hypothesis, text: "> - **実 slot 数 = 2**（確度: **高**）。`0x34`/`FLT_MAX`/π は vtable slot ではなく、vtable 間に並置された**未参照の静的定数ブロック**（`0x34`=52、`FLT_MAX`、π の 3 語組が 2 回反復）。"}
+  - {target: -, status: hypothesis, text: "> - 値の由来（確度: **低〜中**・推定）: 近接する `.rdata` 帯 `0xAA2A60..0xAA2AE4` は `HK_DISPLAY_PLANE` / `HK_DISPLAY_CONVEX` / `HK_DISPLAY_SEMICIRCLE` / `HK_DISPLAY_CONE` / `HK_DISPLAY_AABB` / `HK_DISPLAY_BOX` / `HK_DISPLAY_CAPSULE` / `HK_DISPLAY_SPHERE` の文字列群（Havok の表示ジオメトリ型名）で、`.data@0xB305C4..0xB305E4` に 9 個のポインタとして連続する（`v249_r3_out.txt` (c) / `v249_r5_out.txt` (a)。配列自体への imm32 参照は 0 件＝`v249_r12_out.txt` (f)）。このことから 3 語は**表示ジオメトリ系クラスの既定値**（頂点/プリミティブ上限 52・無限大の広がり FLT_MAX・半回転 π）と推定する。ただし**直接参照が 0 件**のため「この EXE のコードがその意味で使っている」ことの証明にはならない。"}
+  - {target: -, status: hypothesis, text: "## §3 item1（V-247-10-1）`__classindex__`/`__dataindex__` が Havok 4.0 期の正式名か＋B 私有リテラル `0xA9C960/70/80` の妥当性 — **部分解明: `__classnames__` は SDK 正式名（確定）。`__classindex__`/`__dataindex__` は公開 SDK（5.1）に不在・Web 完全一致 0 件＝「公開名ではない」は確定。4.0 期の正式名だった可能性は棄却できない（不存在証明にはならない）。リテラルは SectionTag として妥当**"}
+  - {target: -, status: hypothesis, text: "- `Source/Common/Serialize/Packfile/hkPackfileWriter.h`（Havok 5.1.0r1, BUILD #20070919）:"}
+  - {target: -, status: hypothesis, text: "hkInt32 m_magic[2]; // 0x57e0e057 / 0x10c0c010"}
+  - {target: -, status: hypothesis, text: "- 本 EXE の書出しは `0x90DA7B: mov dword [esp+0x58], 2`（= header+0xC = `m_fileVersion`）で **version = 2**、magic は 5.1 と同一（`0x57E0E057`/`0x10C0C010`、`v249_r13_out.txt` (d)）。"}
+  - {target: -, status: hypothesis, text: "- `0xA9C960`（`__dataindex__`）/ `0xA9C970`（`__classindex__`）/ `0xA9C980`（`__classnames__`）は **`0xA9C960..0xA9C98E` に連続**し、直後 `0xA9C990` が B の vtable。"}
+  - {target: -, status: hypothesis, text: "- 各文字列の imm32 参照は **`.data@0xB2FF04/08/0C` の 1 件ずつ**で、読手は **B ctor `0x90D7D0` のみ**（`0x90D7DF/0x90D7ED/0x90D7FB` が `0x941140` = `addSection` を 3 回呼ぶ）。EXE 内に消費者 0。"}
+  - {target: -, status: hypothesis, text: "- 生成（`0x8BC5DB..0x8BC5F8`）:"}
+  - {target: -, status: hypothesis, text: "0x8BC5DB mov byte [esp+0x38],0x73 ; 's'"}
+  - {target: -, status: hypothesis, text: "0x8BC5E0 mov byte [esp+0x39],0x6e ; 'n'"}
+  - {target: -, status: hypothesis, text: "0x8BC5E5 mov byte [esp+0x3a],0x61 ; 'a'"}
+  - {target: -, status: hypothesis, text: "0x8BC5EA mov byte [esp+0x3b],0x70 ; 'p'"}
+  - {target: -, status: hypothesis, text: "0x8BC5EF mov edx,[esp+0x38] ; = 0x70616E73"}
+  - {target: -, status: hypothesis, text: "0x8BC5F8 mov [esp+0x0c],edx ; descriptor+0 = 'snap'"}
+  - {target: -, status: hypothesis, text: "- 伝搬: `0x8BC610 lea eax,[esp+0xc] / push eax / push edi / call [edx+0x10]`（= B の slot4 = `FUN_0090EF80`）→ `0x90EFCE mov ecx,[esi]`（esi = descriptor）→ `0x90EFDA push ecx` → `0x90DA40`。"}
+  - {target: -, status: hypothesis, text: "- 書出し（`0x90DA40`）:"}
+  - {target: -, status: hypothesis, text: "0x90DA67 mov dword [esp+0x4c],0x57E0E057 ; m_magic[0]"}
+  - {target: -, status: hypothesis, text: "0x90DA6F mov dword [esp+0x50],0x10C0C010 ; m_magic[1]"}
+  - {target: -, status: hypothesis, text: "0x90DA77 mov dword [esp+0x54],ecx ; m_userTag ← 'snap'"}
+  - {target: -, status: hypothesis, text: "0x90DA7B mov dword [esp+0x58],2 ; m_fileVersion"}
+  - {target: -, status: hypothesis, text: "- descriptor = `{+0: u32 'snap', +4: u32 = *(u32*)\"SnapshotSave\" = 0x70616E53 ('Snap'), +8: u8 = 1}`。"}
+  - {target: -, status: hypothesis, text: "- `+4` は `0x8BC5FE..0x8BC60A` が `0x90BBA0`（`*(u32*)src` コピー）で文字列 `\"SnapshotSave\"`（`0xA98368`）の先頭 4 B を取得して格納。"}
+  - {target: -, status: hypothesis, text: "- `0x90D960` は descriptor を受けて 0x3C B の一時オブジェクトを構築し、`lea eax,[ebx+4]`（= descriptor+4）を `0x942D70` に渡す。`0x942D70` は `+4` の dword を**数値として** push（`0x942DA6 mov ecx,[esp+0x10] / push ecx`）して `0x953530` に渡す＝**文字列ではなく 4 B キー**として扱う。"}
+  - {target: -, status: hypothesis, text: "> - **`'snap'` の SDK 実在 = 「無い」ではなく「SDK に 4CC 定数の概念が無い」**（確度: 高）。SDK が提供するのは `Options::m_userTag`（任意 u32）で、本 EXE はそこに `0x70616E73` を書く。"}
+  - {target: -, status: hypothesis, text: "- node2 の vtable `0xAA28A4`:"}
+  - {target: -, status: hypothesis, text: "| 0 | `0x8BB3F0` | dtor |"}
+  - {target: -, status: hypothesis, text: "| 1 | `0x68F970` | **空スタブ `ret 4`**（purecall ではない。`v249_r12_out.txt` (e)） |"}
+  - {target: -, status: hypothesis, text: "| 2 | `0x945A30` | `rdtsc` → `edx:eax` を返す（`mov [esp+4],eax / mov [esp+8],edx`） |"}
+  - {target: -, status: hypothesis, text: "| 3 | `0x945A50` | 校正付き ticks/sec |"}
+  - {target: -, status: hypothesis, text: "- slot3 `0x945A50` の本体（`v249_r13_out.txt` (c)）:"}
+  - {target: -, status: hypothesis, text: "0x945A59 mov eax,[0xBA94F0] / mov edx,[0xBA94F4] ; 64bit キャッシュ"}
+  - {target: -, status: hypothesis, text: "0x945A74 fld qword [0xA47CA8] ; 1.0e6"}
+  - {target: -, status: hypothesis, text: "0x945A7A mov dword [esp+0x14],0xA ; iter < 10"}
+  - {target: -, status: hypothesis, text: "0x945A86 call [ebx vtable+8] ; 自分の getTickCounter"}
+  - {target: -, status: hypothesis, text: "0x945A98 call [0xA28158] ; QueryPerformanceCounter"}
+  - {target: -, status: hypothesis, text: "0x945AA6 mov eax,0x1388 ; 5000 回"}
+  - {target: -, status: hypothesis, text: "0x945AB0 imul ecx,edx / add ecx,[esp+0x10] / dec eax / jne"}
+  - {target: -, status: hypothesis, text: "0x945ACA call [ebx vtable+8] ; 2 回目 tick"}
+  - {target: -, status: hypothesis, text: "0x945AD6 call [0xA28158] ; QPC"}
+  - {target: -, status: hypothesis, text: "0x945AE1 call [0xA2815C] ; QueryPerformanceFrequency"}
+  - {target: -, status: hypothesis, text: "- `for (int iter = 0; iter < 10; iter++)` ↔ `0xA`"}
+  - {target: -, status: hypothesis, text: "- `volatile int x=1; for (int j=0; j<5000; j++) x += x*x;` ↔ `0x1388` の `imul/add` ループ"}
+  - {target: -, status: hypothesis, text: "- `QueryPerformanceCounter` / `QueryPerformanceFrequency` を 2 回ずつ ↔ IAT `0xA28158`/`0xA2815C`"}
+  - {target: -, status: hypothesis, text: "- `double minFactor = 1e6f;` ↔ `0xA47CA8`"}
+  - {target: -, status: hypothesis, text: "- `getTickCounter()` の `rdtsc`（`__asm { push ebx; rdtsc }`）↔ `0x945A30`"}
+  - {target: -, status: hypothesis, text: "- 本 EXE の node3（`0xBA950C` / ctor `0x947B00` / 登録 `FUN_00947C50(registry, name, factory)`・`strcmp` 重複検査）:"}
+  - {target: -, status: hypothesis, text: "| §1 | map owner `FUN_00943070` の動的生成元 | **解明**（遅延シングルトン: node `0xB30598` → `0x943210`(hk alloc 0x14/tag 0x15) → ctor `0x943070` → slot `0xBA94BC`） | 高 | `v249_r1/r6/r7/r8/r9/r10` |"}
+  - {target: -, status: hypothesis, text: "1. map owner は **遅延シングルトン**。`0x943070` が e8 0 件なのは「デッド」ではなく、walker `0x8BB420` の `call [esi]`（間接）でしか呼ばれないため。生成は `0x943210` の **hk allocator `alloc(0x14, tag 0x15)` → ctor** で、placement new ではない（§1）。"}
+  - {target: -, status: hypothesis, text: "3. node4/node5 の vtable は **2 slot**（dtor + `ret 4` の空スタブ）。`0x34`/`FLT_MAX`/π は**非コード値**で slot になり得ず、imm32 参照も 0 件。v245 の「slot2..4 は定数と推定」を確定（§2）。"}
+  - {target: -, status: hypothesis, text: "4. `'snap'` は header+8 の **`m_userTag`** に書かれる（`0x90DA77`）。SDK の `Options::m_userTag` は「任意の u32」なので、4CC 定数の実在を問うこと自体が不成立（§4）。"}
+  - {target: -, status: hypothesis, text: "2. **[残] descriptor `+8` フラグの意味**（低）: `{+0 'snap', +4 'Snap', +8 = 1}` の 3 語目。`0x90D960` が `[+0x48]` に書き込む差分フラグとの関係は未追跡（§4）。"}
+  - {target: -, status: hypothesis, text: "3. **[残] 静的登録関数群（`0xA15980` 等）の起動順**（低）: 9 ノードを積む CRT 静的初期化チェーンの順序と呼出し元（`0x8BBB5F` の上位）は未特定（§1）。"}
+  - {target: -, status: hypothesis, text: "4. **[残] `0x34`/`FLT_MAX`/π が属するクラス（静的メンバ）の同定**（低）: 表示ジオメトリ系と推定するが、定義クラスを特定できていない（§2）。"}
+  - {target: -, status: hypothesis, text: "5. **[残] node4/node5 のクラス名**（低）: `hkArray<{handler, tag}>` を保持する 0x14 B クラス。`hkProcessFactory` のタグと接続するが、5.1 ヘッダ群に対応クラスを見出せていない（§2/§5）。"}
+  - {target: -, status: hypothesis, text: "- **selftest**: 着手時 `python probe_harness.py selftest` = **4/4 PASS**、完了時にも再実行して **4/4 PASS**（`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl`、`ALL PASS`）。"}
+  - {target: -, status: hypothesis, text: "- **VA 換算**: すべて `vc.va2off()`（PE セクションテーブル）と `imm32_refs3()`（セクション個別 raw）を使用。E8 走査は `e8_callers`（.text raw 起点 0x400C00）。v245 §8 の raw/VA 混同は踏襲していない。"}
+  - {target: -, status: hypothesis, text: "- **数値の相互整合**: `0x90DA77` の書込み先 `[esp+0x54]` は header 先頭 `[esp+0x4c]` から +8 = `m_userTag`（`hkPackfileHeader` の宣言順と一致）。`0x90DA7B` の +0xC = `m_fileVersion`=2。`'snap'`＝`0x70616E73` は `0x8BC5DB..EA` の 4 バイト積み上げと一致。"}
+  - {target: -, status: hypothesis, text: "- **不存在証明（構造的 0 件）**: `0x943070` への e8/imm32 = 0（ただし間接呼出しが存在することを walker で確認）／`0xAA2BD8..0xAA2BE0` の imm32 = 0／node4/node5 の vptr 経由呼出し = 0／SDK 5.1 の SectionTag 定義が 3 個で閉じる。"}
+  - {target: -, status: hypothesis, text: "- **外部資料の扱い**: 一次資料は Havok 5.1.0r1 公開ソース（`sigmaco/havok-v5.1.0r1-b2007.09.19`、BUILD #20070919）のヘッダ。**5.1 の記述を 4.0 へ外挿していない**（version 差を明記）。"}
+  - {target: -, status: hypothesis, text: "- **本バッチ出力**（`%TEMP%\\opencode\\`）: `v249_r1_out.txt`（globals/dispatchers/owner）、`v249_r2_out.txt`（wrapper/node4-5 反復）、`v249_r3_out.txt`（vt 帯・slot 表・静的スロット表）、`v249_r4_out.txt`（ctor/init 探索）、`v249_r5_out.txt`（vt 帯構造・小関数）、`v249_r6_out.txt`（owner band 全断・refs）、`v249_r7_out.txt`（静的登録列）、`v249_r8_out.txt`（list head・create 関数）、`v249_r9_out.txt`（walker 本体）、`v249_r10_out.txt`（9 ノード全数）、`v249_r11_out.txt`（ノード/定数/walker）、`v249_r12_out.txt`（`'snap'` descriptor・0x68F970）、`v249_r13_out.txt`（node2 vt・header writer・0x942D70）、`v249_const_out.txt`（定数センサス）"}
+  - {target: -, status: hypothesis, text: "2. **v245 §5(3) / v247 §4 の「`0x68F970` = purecall 系」**: 実体は **`ret 4` の空スタブ**（`v249_r12_out.txt` (e)）。「purecall」ではなく「空仮想関数」と表記するのが正確（§2）。"}
+値表: claims.tsv#17237-17362, targets.tsv
 
 # v249_process_havok_residuals10.md — process/Havok 残点第10束（V-247-10）
 

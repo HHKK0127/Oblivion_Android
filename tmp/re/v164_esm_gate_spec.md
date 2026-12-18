@@ -7,6 +7,83 @@ targets: 0x1035, 0x104F, 0x110C, 0x0011, 0x001D, 0x1000, 0x170, 0x171, 0x4F6710,
 evidence: 確定
 created: 2026-10-27
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| `probe_harness.py selftest` | 着手時に実行 → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560） |"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/b22_getter_types.md` §2 / 残点 V143-1 | 0x1035/0x104F の impl=0・cond=0x4F6710・判定式の前提 |"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/s58_qst_condtable.txt` | CTDA[+8] u16 → 関数帯の**対応式**（基底 0xB0C8C0 / stride 0x28 / N=369 / range check <0x171） |"}
+  - {target: -, status: hypothesis, text: "## §1 仕様①: CTDA 生バイト（0x1035 / 0x104F の ESM 実在確認）"}
+  - {target: -, status: hypothesis, text: "| 既存キャッシュ | 0x1035 / 0x104F の扱い | CTDA バイトの扱い | カバー判定 |"}
+  - {target: -, status: hypothesis, text: "| `s58_qst_condtable.txt`（369 エントリ） / `s64_ai_cond_*` | **EXE 側に実在**: `53 1035 GetScriptVariable pCnt=2 impl=0 cond=004F6710 isCond=YES` / `79 104F GetQuestVariable 同` | 不含 | EXE 表のみ（ESM バイト非参照） |"}
+  - {target: -, status: hypothesis, text: "> **結論 [確定]**: 0x1035/0x104F の「命令としての出現」は 2 ソースで 0 件（= b22 の記載を再現）、"}
+  - {target: -, status: hypothesis, text: "1. **圧縮レコード**（flags & `0x00040000`）は **20 B ヘッダを維持**し、dataSize の先頭 4 B が展開後サイズ前置（追加ヘッダではない）。圧縮は `NPC_` 全 2,482 / `LAND` 31,083 / `PGRD` 8,224 のみ、**`SCPT`/`QUST`/`INFO` は圧縮 0 件**。"}
+  - {target: -, status: hypothesis, text: "2. **ゼロサイズレコード**（ESM に 1 件のみ: `STAT` FormID `0x0008050C` @ offset 7,984,486）は `p += 20` で**スキップ（ただし件数には数える）**。件数 GT = **1,167,017 レコード / 85,079 GRUP / 残余 0 B**。"}
+  - {target: -, status: hypothesis, text: "opid = 0x1000 + i if i <= 0x170 # s58_qst_condtable.txt:3 mapping"}
+  - {target: -, status: hypothesis, text: "= i if i <= 0x1170 # b20 §4.3 の「X 入力 → canonical 復元」対偶（防御分岐）"}
+  - {target: -, status: hypothesis, text: "target = (opid == 0x1035) or (opid == 0x104F) # i == 0x0035 / i == 0x004F"}
+  - {target: -, status: hypothesis, text: "entry = 0xB0C8C0 + i * 0x28 # 関数帯基底 0x00B0C8C0 / stride 0x28 / N=369（s58:2,5）"}
+  - {target: -, status: hypothesis, text: "cond_ptr = u32le(EXE_image[entry + 0x20]) # 0x56AC50 が読む condfunc（b22 §2.3-2）"}
+  - {target: -, status: hypothesis, text: "i == 0x35 -> entry 0xB0D108, cond 0x4F6710（imm32 参照 0xB0D128 = idx216+0x20, b22）"}
+  - {target: -, status: hypothesis, text: "i == 0x4F -> entry 0xB0D518, cond 0x4F6710（imm32 参照 0xB0D538 = idx242+0x20, b22）"}
+  - {target: -, status: hypothesis, text: "`i` の max ≤ `0x170` が全件成立すれば「**ファイルの CTDA は X 形式**」という b20 §4.4 の論理帰結が"}
+  - {target: -, status: hypothesis, text: "**生バイト一次証**として成立する（`i >= 0x1000` が 1 件でもあれば反証 = 台帳・b20 の裁定見直し案件）。"}
+  - {target: -, status: hypothesis, text: "| `v164_ctda_targets.tsv` | `file rec_offset formid owner_tag edid sub_offset i opid cond_ptr payload_hex_24`（0x1035/0x104F の**全出現行**。0 件なら空ファイル + 0 件明記） |"}
+  - {target: -, status: hypothesis, text: "| C2 | CTDA size | 全件 **24**（逸脱は全列挙。`b20` のロードは 0x18 生読み = `FUN_00450C20(record,dest,0x18)`） |"}
+  - {target: -, status: hypothesis, text: "| C3 | `i` の範囲（X 形式証） | `max(i) <= 0x170`（`OUT_OF_BAND` 0 件） |"}
+  - {target: -, status: hypothesis, text: "| C4 | 0x1035 / 0x104F 出現 | 実測値を報告（**0 件でも「バニラ未使用」として確定値**になる。現状の予測は「存在し得る」のみ、頻度は未知） |"}
+  - {target: -, status: hypothesis, text: "| C5 | cond_ptr 一致 | `i=0x35` / `i=0x4F` の全出現で `cond_ptr == 0x4F6710` |"}
+  - {target: -, status: hypothesis, text: "| C6 | CTDT の扱い | size と `i` を**別集計**（plan.md: INFO CTDT = 20 B。20 B で `payload[8:10]` は読めるが、b20 の 0x18 生読みとの整合は未確認 = §7-N3） |"}
+  - {target: -, status: hypothesis, text: "## §2 仕様②: TrapUpdate `0x110C` の ESM 22 回の所在特定手順"}
+  - {target: -, status: hypothesis, text: "出典: `b21_speculative_backing.md` §4（発火元ゼロ・impl=`0x977C50` no-op・**ESM 22 回はソース由来**）＋ 残点 **§7-8**（`scda_cache.pkl` 欠損・DLC ESP 未走査）。"}
+  - {target: -, status: hypothesis, text: "- EXE 内に 0x110C を**生成・分岐・発火**するコードは存在しない（name ptr xref = .data の name フィールドのみ、行 VA xref = 0、imm32 8 件は TreeView `TVM_GETITEM` 3 + バイト偶発 5）。"}
+  - {target: -, status: hypothesis, text: "- 実行時は共有スタブ `0x977C50` = `mov al,1; ret`。"}
+  - {target: -, status: hypothesis, text: "exception : op == 0x001C -> 固定 4 B（argLength 無視）"}
+  - {target: -, status: hypothesis, text: "prologue : 先頭 4 B = 1d 00 00 00（0x001D、SCPT のみ）"}
+  - {target: -, status: hypothesis, text: "terminator : 末尾 4 B = 11 00 00 00（0x0011 STOP）"}
+  - {target: -, status: hypothesis, text: "| T1 | **walker 回帰ゲート**（最初に必ず通す） | ESM SCPT で `0x110C` 出現 = **22**（`scda_opcode_table_out.txt` と `s57_svm_8_opcode_table.txt` の 2 ソース一致値、b21 §8.2） |"}
+  - {target: -, status: hypothesis, text: "| T6 | 慣例非依存 | tail は必ず `0x0011` 固定のため `0x110C` は §3-3 の両慣例で**同一値**（=22 は不変） |"}
+  - {target: -, status: hypothesis, text: "| 台帳に載る 0x110C / 0x1035 / 0x104F | すべて **不在**（0x110C/0x1035/0x104F は §67.9 の非掲載 52 件側） |"}
+  - {target: -, status: hypothesis, text: "+ 2,321 (SCPT の tail STOP = plan.md L541「2,321 は 0x0011 で終端」)"}
+  - {target: -, status: hypothesis, text: "0x0011: 2,023 (表) + 2,321 (tail) = 4,344 == plan.md 全体表の 0x0011 値 ... 一致"}
+  - {target: -, status: hypothesis, text: "0x001D: 2,321 (表) + 72 = 2,393 == plan.md「2,393/2,393 に 1 個」... 一致"}
+  - {target: -, status: hypothesis, text: "**両慣例の差を受ける台帳行は 112 のうち 2 行のみ**（`0x0011`: 2,023 → 4,344、`0x001D`: 2,321 → 2,393）、"}
+  - {target: -, status: hypothesis, text: "他 110 行は両慣例で同一（tail が 0x0011 固定のため）。"}
+  - {target: -, status: hypothesis, text: "4. **台帳 join**: §67.6 を 480 行パースし、**キーは OpID のみ**（名称列は `0x0015 = OnLoad` 等の誤記多数 = 本回確認。名称キーは禁止）。112 正頻度が SCPT 列と **mismatch 0** を再現。"}
+  - {target: -, status: hypothesis, text: "7. **TrapUpdate の不変性確認**: `0x110C` は両慣例で同一値（§2.4 T6）。"}
+  - {target: -, status: hypothesis, text: "| imm32 `'SCHR'` = `0x52484353` | 画像内 **5 箇所**: `0x4FA81F` / `0x4FC23D` / `0x52A745` / `0x52B21F` / `0x531370` |"}
+  - {target: -, status: hypothesis, text: "| **読込 3 経路（すべて `Script+0x18` へ 20 B 直書き）** | A = Script vtable slot7 `FUN_004fc0d0`（`lea ecx,[ebx+0x18]`）／ B = SCPT ローダ `FUN_00531290`（dest `0xB36548` = 全域 `0xB36530` + 0x18）／ C = QUST/INFO 段階 `FUN_0052b1f0`（コンテナ `+0x24` = 埋込 Script + 0x18） |"}
+  - {target: -, status: hypothesis, text: "| **保存側対称** | slot9 `FUN_004fa810`: `lea eax,[esi+0x18]; push eax; push 0x52484353; push 0x14` → **SCHR(0x14) ≡ `Script+0x18..+0x2B`** |"}
+  - {target: -, status: hypothesis, text: "| 内部規約 | `FUN_004fc7a0` が **`mov dword [esi+0x18],0`（unused 強制 0）** + 先頭 5 dword 複写 |"}
+  - {target: -, status: hypothesis, text: "**フィールド対応（EXE ↔ ESM は同一物）**: `+0x18`=unused(0) / `+0x1C`=refCount / `+0x20`=compiledLength / `+0x24`=lastVarIndex / `+0x28`=**scriptType = SCHR[+0x10]**。"}
+  - {target: -, status: hypothesis, text: "| S2 | `unused (+0)` | **全件 0**。1 件でも非 0 なら EXE の `mov [esi+0x18],0` がロード時に情報を消し、**保存でファイルと不一致（round-trip 破壊）**になる → 移植上の欠陥情報 |"}
+  - {target: -, status: hypothesis, text: "| S7 | owner × loader 対応表 | SCPT → 経路 B / QUST → 経路 C / INFO → 経路 C（または A）を、**各 owner の SCHR が実際に 3 経路のどれで読まれるか**の対応表として記録（EXE 側の `formType` 表 `0xB05E00` の 13=SCPT / 58=INFO / 59=QUST を根拠に） |"}
+  - {target: -, status: hypothesis, text: "| **P1** | **CTDA 生バイト**（§1）: 全レコード CTDA/CTDT walk → `i` ヒストグラム + 0x1035/0x104F 全出現 | **b22 V143-1** ＋ **b20 §6-3**（X 形式の一次証） | **0.75 人日** | C1–C6 |"}
+  - {target: -, status: hypothesis, text: "| **P2** | **TrapUpdate 22 回の所在**（§2）: 9,646 + DLC ブロックの 0x110C 行特定 + SCTX 行対照 | **b21 §7-8** | **0.25 人日** | T1–T6（T1 = 22 再現が最初の合図） |"}
+  - {target: -, status: hypothesis, text: "| 1 | `probe_harness.py selftest` | **4/4 PASS**（bytes@0x504050 `518b4c24188b5424` / bytes@0x4FB580 `578b7908` / string@0xA7035C `.\\AI\\CombatController.cpp` / opid0x0015 impl `0x504560`） |"}
+  - {target: -, status: hypothesis, text: "| 2 | `scda_opcode_table_out.txt` パース | distinct **141** / Σ **63,235** / `0x110C` = **(22, arglen 0..0)** / `0x1035`・`0x104F` **absent** / `0x1039` = 1,391 |"}
+  - {target: -, status: hypothesis, text: "| 3 | `s57_svm_8_opcode_table.txt` パース | distinct **141** / Σ **63,235** / per-op **mismatch 0** / `0x110C` = 22（tblIdx 431, impl 00977C50, dispatch 004FDE30） |"}
+  - {target: -, status: hypothesis, text: "| 5 | 台帳の 0x110C / 0x1035 / 0x104F | すべて**不在**（§67.9 の非掲載 52 件側） |"}
+  - {target: -, status: hypothesis, text: "| 6 | 63,235 vs 65,628 の分解 | `63,235 + 2,321 + 72 = 65,628`、`0x0011: 2,023+2,321 = 4,344`、`0x001D: 2,321+72 = 2,393` の **3 系統一致** |"}
+  - {target: -, status: hypothesis, text: "| 7 | `s58_qst_condtable.txt` の対応式 | `53 1035 GetScriptVariable pCnt=2 impl=0 cond=004F6710 isCond=YES` / `79 104F GetQuestVariable 同`（基底 0xB0C8C0 / stride 0x28 / range check <0x171） |"}
+  - {target: -, status: hypothesis, text: "| N1 | **台帳 Freq 列の定義裁定** | tail 除外（既存 112）か tail 含む（GT 65,628 系）か、または `Freq_scpt` / `Freq_esm_total` / `Freq_dlc` の 3 列化か。既存 112 のうち**差が出るのは `0x0011`・`0x001D` の 2 行のみ** | P3 完了時（反映は F1 バッチへ） |"}
+  - {target: -, status: hypothesis, text: "| N3 | **CTDT の size と b20 の 0x18 生読みの整合** | plan.md は INFO CTDT = **20 B**、b20 のロードハンドラは `CTDA`/`CTDT` とも `FUN_00450C20(...,0x18)`。20 B サブレコードで 0x18 読みが成立するのか（超過読み or size 判定あり）が未確認 | P1（size ヒストグラムで観測） |"}
+  - {target: -, status: hypothesis, text: "| N9 | **`0x1000` 帯の tail 例外の一般性** | walk の「tail は必ず 4 B の `0x0011`」は SCPT で検証済み。QUST/INFO/DLC でも tail が常に 4 B かは P3 の walk 完走で间接確認するのみ（明示的検証式は未設計） | P3 T3 |"}
+  - {target: -, status: hypothesis, text: "- **評価側**: `FUN_0056AC50`（条件評価本体、`docs/Oblivion_decompiled.c:270510`）は `:270547` で `FUN_0056a3b0(*param_1 >> 5,(float)local_8,uVar1)` を呼ぶ。逆アセンブル実測でも `0x56ACFC movzx eax,cl` → `0x56AD03 shr eax,5` → `0x56AD16 call 0x56A3B0`（`call 0x56A3B0` は `.text` 全域で **1 件のみ** = この経路が唯一）。"}
+  - {target: -, status: hypothesis, text: "- **生成側**: `FUN_0056A9C0`（`:270357`）は byte0 を `bVar1 & 0x1f | 0x80`（0x1001: op=4）/ `bVar1 & 0x1f | 0x20`（0x106B: op=1）/ `*param_1 & 0x1f`（op=0 系）と書き換える → **byte0 = flags[4:0] | op[2:0]<<5**。同関数の `param_2 - 0x1000 < 0x171` / `0x170 < param_2` の正規化は本書 §1.2 の判定式と同一（本回 6/6 パターン実在確認）。"}
+  - {target: -, status: hypothesis, text: "- **flags の実消費**: `:270541-270546`（asm `0x56ACE9 fld dword ptr [eax+0x24]` / `0x56ACEE fld dword ptr [esi+4]`）で **bit2(0x4)=1 かつ +4≠0 なら +4 をオブジェクトポインタとして辿り `+0x24` を比較値にする**。bit2=0 なら +4 を float のまま比較値として使う。"}
+  - {target: -, status: hypothesis, text: "- **ロード側（無変換の根拠）**: CTDA は `FUN_00450C20(record,dest,0x18)`（`:61751`、`.text` call **239 件**）で 0x18 生読みされ、byte0 の正規化コードは生成側 `FUN_0056A9C0` にしかない → **ファイル byte0 == 実行時 byte0** が成立。"}
+  - {target: -, status: hypothesis, text: "op = op_raw >> 5 / flags = op_raw & 0x1F"}
+  - {target: -, status: hypothesis, text: "| O2 | `op_raw >> 5 == op` かつ `op_raw & 0x1F == flags` | 恒等式（スキーマ誤りの検出用） |"}
+  - {target: -, status: hypothesis, text: "| O4 | bit2（0x4） | **想定は 0 のみ**。1 が出た場合、+4 の float ビットがポインタとして辿られる → 読込後 fixup の有無を別途調査（b20 前提の見直し案件） |"}
+  - {target: -, status: hypothesis, text: "| O5 | 0x1035 / 0x104F 出現行（§1.2 C4）との join | 同一行の op/flags を `v164_ctda_targets.tsv` に追加列で保持 |"}
+  - {target: -, status: hypothesis, text: "| O6 | GetDisposition 特例との整合 | `:270551` `+8 == 0x4C` かつ `:270554` `op ∈ {2,3}` で `*param_4 = 1`。X=0x4C の出現行で op が 2/3 以外なら特例非発火（記録のみ） |"}
+  - {target: -, status: hypothesis, text: "- **382 行 / 382 unique / 先頭文字 f=243, s=108, i=31** → `v060_esm_only_keys.md` §5（`GRUP @ file 0x2FC` / size `0x6B43` / 終端 `0x6E3F` / **382 = f243/s108/i31**）と**完全一致（3/3）**。→ esm2 のキー集合は **Oblivion.esm の GMST キー集合そのもの**と判断してよい。"}
+  - {target: -, status: hypothesis, text: "2. `Oblivion.esm` の先頭 **`0x2FC .. 0x6E3F`（GRUP GMST, size 0x6B43）** のみを読む（§5 の P0 全体 walk の先頭に同置できる。単独なら数 ms）。"}
+  - {target: -, status: hypothesis, text: "2. 本追記で **CTDA の byte0（flags | op<<5）** という未カバーの計測軸を追加し、EXE 側（`0x56ACFC movzx eax,cl` → `shr eax,5` → `call 0x56A3B0`、生成側 `FUN_0056A9C0` のマスク）でレイアウトを確定した。既存キャッシュに byte0 を持つ成果物は 0 件。"}
+  - {target: -, status: hypothesis, text: "移植側は「条件の比較演算子」を **byte0 の高 3 ビット（op<<5）** として読み、低 5 ビットをフラグとして保持すること（生成 API は `FUN_0056A9C0` のマスク形をそのまま再現し、ファイル I/O は 0x18 verbatim で通す）。op ∈ {0..5} は evaluator（`FUN_0056A3B0` の 6 分岐）に 1:1 で対応し、6/7 は「常に真」として扱っても原作と差が出ない。flags bit2 が立った CTDA が ESM 実在する場合は、+4 を float ではなくオブジェクトポインタ（`+0x24` 参照）として解決する経路を移植側に用意する必要がある（O4 の計測結果次第）。GMST 軸では `s*Description` のうち **ESM に在るキーだけ値を上書きし、無いキー（候補: `sSpeedDescription`）は EXE 既定値を保持する**再現を行う。"}
+  - {target: -, status: hypothesis, text: "| 2 | capstone 全文走査（`.text` raw `0x400` / size `0x626E00`） | 命令数 **2,258,215**（GT §4 と一致） |"}
+  - {target: -, status: hypothesis, text: "| 3 | `call` 先カウント vs `cache/call_targets.json` | `0x56A3B0`=1 / `0x56A9C0`=1 / `0x450C20`=239 / `0x56AC50`=3 → **4/4 一致** |"}
+  - {target: -, status: hypothesis, text: "| 5 | `FUN_0056A9C0` 本体の正規化パターン | `&0x1f\\|0x80` / `&0x1f\\|0x20` / `&0x1f` / `*(short*)(p+8)=X` / `param_2-0x1000<0x171` / `0x170<param_2` → **6/6 実在** |"}
+値表: claims.tsv#10159-10233, targets.tsv
 
 # V164: ESM 接点の事前整備 — 解禁時走査仕様（TODO serial 154 / V154・低）
 

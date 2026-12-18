@@ -308,6 +308,7 @@ claims:
   - {target: 0xB427E0, status: hypothesis, text: "| 0xB427E0 / 0xB427B0 | NiDX9RenderState の word remap 表（+0xC8 用 <8 / +0xD0 用 <5） |"}
   - {target: 0xB4257C, status: hypothesis, text: "| 0xB4257C / 0xB42884 | シェーダ系リンクリスト sentinel（0x7B81A0 / 0x7B8150 の走査終端） |"}
   - {target: 0xB42EC0, status: hypothesis, text: "| 0xB42EC0..0xB42F2C | シェーダ 28 スロット遅延確保表（writer 4 / reader 4、§c） |"}
+値表: claims.tsv#4744-5043, targets.tsv
 
 # V92: シェーダ/レンダラ束3点（RefreshShaders 経路 / B42754 vtable 全スロット / b42ec0 実行時再初期化）
 

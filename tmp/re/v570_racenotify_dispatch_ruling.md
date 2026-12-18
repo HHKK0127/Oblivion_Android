@@ -93,6 +93,7 @@ claims:
   - {target: 0xFD3, status: hypothesis, text: "| V-570-4 | `0xFD3`/`0xFD4`（名前欄 trait）の XML 名と `0x57D2D0`/`0x57D2F0`/`0x57DD90` の詳細（テキスト入力の状態モデル） | 低 |"}
   - {target: 0xB3B4C9, status: hypothesis, text: "| V-570-6 | `[0xB3B4C9]` のクリア経路（Reset act 直行時）・`[esp+0x13]` の初期化箇所 | 低 |"}
   - {target: 0x5C9CD0, status: hypothesis, text: "`v570_1`（handler 全1713 insn・id cmp 3種と non-90 decode）／`v570_2`（entry ゲート・id10・tails・GMST 文字列13件・flags）／`v570_3`（`0x5C9CD0` 実行本体 400 insn・cb `0x5C9F70/0x5C9FC0` の完全実体・helper heads 12関数）／`v570_4`（ret N 実測・`0x5C3440` head・flag4・`0x5CCFB7`・`0x578D70`）／`v570_5・v570_6`（**28 ブロック機械抽出表**・push 0xfa8 基準の strA/strB 判別と next/ACT 分類）／`v570_7`（XML `<id>` 全列挙＝10個）／`v570_8`（XML name 36件・「98」検索 0 件・ページ名要素なし確認）。全 8 本 EXIT=0。"}
+値表: claims.tsv#32824-32908, targets.tsv
 
 # v570 — V-561-1 クローズ: RaceSexMenu 通知ハンドラ `0x5CC200` の全分岐（90 以外の通知・Random/Reset の役割）（ai-todo #161 フォロー）
 

@@ -30,6 +30,7 @@ claims:
   - {target: 0x0A000200, status: hypothesis, text: "- canon の不在確認: base 8032 + SI 1438 の版カウンタに `0x0A000200` は 0 件。`[確定(命令)]`"}
   - {target: 0x67, status: hypothesis, text: "SI Meshes.bsa はヘッダ BSA\\0 / ver 0x67 / flags 0x703 / folders 138 / files 3017 を読み、"}
   - {target: 0x0A020000, status: hypothesis, text: "- #258 / #253 の canon 修正を人間裁定へ: `10.0.2.0` は `0x0A020000` の展開ミスで正しくは `10.2.0.0`。3 本は 10.2.0.0 の実検体（bhkTransformShape 含む）として扱い、`10.1.0.x` は全コーパス 9470 件で真に 0（bhkTransformShape 付きは 0）を確定する方向。修正対象: `docs/todo.md:101,109`、`docs/agent/longrun_state.md:257,263`、`rust/crates/nif-core/src/block.rs:1288`、`tmp/re/w_havok_fixture_1070.md:30,103`（本レーンは正典 read-only のため未編集）。"}
+値表: claims.tsv#46933-46954, targets.tsv
 
 # v920 — book 外バックログ（Lane M: #253 / #258）
 

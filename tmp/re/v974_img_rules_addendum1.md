@@ -26,6 +26,7 @@ claims:
   - {target: 0x5772d3, status: hypothesis, text: "0x5772d3  add eax,ecx          ; 和"}
   - {target: 0x5772d7, status: hypothesis, text: "0x5772d7  cmp eax,[esi+0x28]   ; limit"}
   - {target: 0x5772da, status: hypothesis, text: "0x5772da  jle 0x577556         ; 収まるなら折らない"}
+値表: claims.tsv#50131-50147, targets.tsv
 
 ## 追記（同じ日に 3 箇所を実読）
 

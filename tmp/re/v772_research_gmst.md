@@ -7,6 +7,10 @@ targets: 0x104, 0xFD5, 0xFD6
 evidence: 確定(命令)
 created: 2026-12-09
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- → 2006 の chargen class は **整数（formID）設定**。`#16` の class ガード（`tmp/re/v752_class_cmp.md`: 比較相手=`[[npcBase+0x104]+0xC]`）の意図に対応。"}
+  - {target: -, status: hypothesis, text: "- コード側: **`wraplimit`(`0xFD5`) は完全不活性**（`tmp/re/v679_wrap_rules.md` / `v736_wrap_split.md` / `v737_wrap_stop_trim.md`: 比較 0 件・clamp dead）。→ 文書が「行数を制限」と書いてもコードは使わない＝**乖離候補（文書未取得のため未確定）**。`wraplines`(`0xFD6`) はハード停止＋trim で有効。"}
+値表: claims.tsv#42467-42468, targets.tsv
 
 # v772 コーパス補完: 4 FAIL 再取得 / cs.uesp.net GMST 全一覧 / NewFormula 抽出
 

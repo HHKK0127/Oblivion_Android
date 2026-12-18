@@ -34,6 +34,7 @@ claims:
   - {target: 0xFD2, status: hypothesis, text: "- `zoom`=`0xFD2`。"}
   - {target: 0x58F1AC, status: hypothesis, text: "- **`0x58F1AC` は命令**: `fdivp st(2),st`（= `u0=cropx/filewidth`）。関数入口ではない。実体 = `FUN_0058E870`（`0x58E870`〜`0x58FBA0`）、caller = **12 関数 / 13 箇所**、**1 呼び出し=1 区画**（区画セレクタ・9 回ループは **0 件**）→ **engine に 9-slice ロジックは無い**（v775）。"}
   - {target: 0x40, status: hypothesis, text: "- **UV の分母は素のテクスチャ幅ではない**: `filewidth = texW × (zoom/100) ÷ [esi+0x40]`（`zoom`=`0xFD2` 既定 `100.0`、`[esi+0x40]` は TileImage ctor `0x581882` で `1.0f`）→ 既定で `filewidth=texW`。`zoom<0`（center の `-1`）で `filewidth := width` になり **center のみ `0..1`**（v745 D10 事実 2 の分岐）。"}
+値表: claims.tsv#39583-39608, targets.tsv
 
 # v723 — 9-slice (generic_background) の consumer と分割規則
 

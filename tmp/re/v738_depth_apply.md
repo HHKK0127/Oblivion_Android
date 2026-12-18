@@ -155,6 +155,7 @@ claims:
   - {target: 00592390, status: hypothesis, text: "- v739: `FUN_00592390` の `[esp+X]` 全 read 表。`0x592755`=`+0x54`←`0xFAD`、`0x59276F`=`+0x5c`←`fchs(0xFAC)`。"}
   - {target: 0x59277D, status: hypothesis, text: "- v738（本稿）: `0x59277D` の `vtable+0x84`=`0x70AF00`=`NiNode::AttachChild`、`+0x54/58/5c`=NiTransform translate x/y/z（閉合で確定）、`0x57E7C0` の式を callee-cleanup 込みで再計算、`0xFD7` 独立、0xFD4 非干渉。depth は `+0x58`（Y）で、`fidiv [0xb06c50]`/`+1.0` は縦座標（`0xFAC`→`+0x5c`）側。"}
   - {target: 0x24, status: hypothesis, text: "台帳追記用: `v738 | depth 適用点 | [esi+0x24]=NiNode(vtable 0xA7E38C, RTTI .?AVNiNode@@), +0x84=0x70AF00=AttachChild(子配列+0xac append, +0x54/58/5c 非読), +0x54/58/5c=NiTransform translate x/y/z (0x708450→0x718A50→0x70FD10 identity; +0x30+0x34=+0x64, +0x64+0x34=+0x98), depth=+0x58=GetFloat(0xFAB)*-0.008 (0x57E8C3), 0x57E8E3 fidiv[0xb06c50] は +0x5c(-y) 由来の縦座標 (depth 非介在, negative), +1.0 は clamp 上下限 0x57E8CC/0x57E911, 0xb06c4c/50=viewport w/h (0x4983AC/B2←0xb06c5c/64←0x497C18/1D; D3DFMT_A8R8G8B8 の texture 生成へ), 0xFD7 pagenum=E-0x28 (0x578C10 argv, depth 非読) 独立, 0xFD4=0x576670 引数→幅比較のみ, 描画順=z バッファ寄与/ソートキー否定 (AttachChild append), ZENABLE・投影 near/far 未読`"}
+値表: claims.tsv#40646-40792, targets.tsv
 
 # v738 — depth 適用点（`+0x84` の実体・`+0x58` の式・描画順への寄与）
 

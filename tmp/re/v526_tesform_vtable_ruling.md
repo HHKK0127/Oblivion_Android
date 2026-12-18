@@ -38,6 +38,7 @@ claims:
   - {target: 0046B800, status: hypothesis, text: "1. `FUN_0046B800`／`FUN_0046B870`／`FUN_0046C620`（`TESForm` vtable slot `+0x08`/`+0x0C`/`+0x10`）の identity＋`0x60D0A0`（共通 stub）の実体確認【中】"}
   - {target: 0x463EF8, status: hypothesis, text: "2. `DeleteForm` の `this` identity（TESDataHandler 候補）＋20 caller の ECX 供給元の静的追跡（`0x463EF8` 以外の経路）【低】"}
   - {target: 0x14, status: hypothesis, text: "- **`TESForm` の vtable slot 表**を確保（`+0x14`/`+0x18` が component 表系仮想関数）。今後 `FUN_0046B090`/`FUN_0046B170` は「TESForm の virtual」として docs 側でも扱える。"}
+値表: claims.tsv#31187-31216, targets.tsv
 
 # v526 — `FUN_0046B090`/`FUN_0046B170`＝`TESForm` の vtable slot `+0x14`/`+0x18`（仮想関数）・`FUN_00466D80`/`DA0`/`DD0`/`E10`＝component view の vtable slot `+0`/`+4`/`+8`/`+0xC` 呼び出し・`DeleteForm` caller 経路の裁定（V-526-1..3 完遂・旧残点 V-406-3 継続第56弾）
 

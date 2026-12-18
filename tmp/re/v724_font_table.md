@@ -220,6 +220,7 @@ claims:
   - {target: 0x00, status: hypothesis, text: "- 追加指示（B-2 接続）を受けて、`[font+0x00]` が行高ではなく WORD 状態であること、行高は `[ [font+0x38] + 0x00 ]`、`0xB24`/`0xB30` は FontData 相対でハイフン（0x2D）グリフの `+0x24`/`+0x30` であることを訂正として記録。"}
   - {target: 0x850, status: hypothesis, text: "- 追加指示（B-3 接続）を受けて、`[FontData+0x850]` を「行高／縦カーソル初期値」として D-3 に追加。`0x850 = entry(0x20=space)+0x28`、writer `0x5747AA`、reader `0x574AA8`→f2i `0x574ABA`、`0x5758FF`、`0x575BA9`→f2i `0x575BBF`（参照のみ）、`0x576325`→f2i `0x576334`。横＝`entry+0x30 + entry+0x24`（B-2）と並ぶ縦フィールドとして接続。"}
   - {target: 0x576A30, status: hypothesis, text: "- 台帳追記用: `v724 laneC | 0x576A30=font-table lazy singleton(void*, ret c3 x2, 0x18B, ctor 0x576420) | table=5 x ptr(4B) | idx=f2i(0xFD3-1.0) f2i@0x9828C0 | no bounds check (OOB) | fontobj 0x3C, FontData 0x3928=0x128+256*0x38, glyph 0x38 | adv=entry+0x30+entry+0x24, lineH=FontData+0x850(=glyph[0x20]+0x28), [0xB24/0xB30]=entry('-')+0x24/+0x30 | default font=3`"}
+値表: claims.tsv#39609-39820, targets.tsv
 
 # v724 レーンC — 0x576A30 フォント表
 

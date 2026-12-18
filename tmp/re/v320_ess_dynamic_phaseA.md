@@ -59,6 +59,7 @@ claims:
   - {target: 0x94, status: hypothesis, text: "| P6 | +0x94 GetSystemTime の更新ゲート（+0xA4==0 [推定]） | save#2 サンプルと併せて裁定（§7-1-7） |"}
   - {target: 0x464FCF, status: hypothesis, text: "| P7 | F5 float の型・getter（0x464FCF 前後） | 実測値 1.042361 |"}
   - {target: 0x1C, status: hypothesis, text: "| P11 | Δ=0x1C 切り抜きの writer（0x461D94 append 元）と実データ対応 | 再発行未発火のため実データ比較不能 |"}
+値表: claims.tsv#23823-23873, targets.tsv
 
 # v320_ess_dynamic_phaseA.md — 動的照合 Phase A: 実 .ess サンプルのファイル側解析（L1・日本語報告）
 

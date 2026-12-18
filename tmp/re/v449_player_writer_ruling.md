@@ -41,6 +41,7 @@ claims:
   - {target: 00511570, status: hypothesis, text: "- docs との不整合: **①`FUN_00511570`／`0x523F40` の docs annotation 欠落（v437 類型・2件目確定）**／②**v449_2 (c) の「3fn annotation 欠落」は自己バグ（`fn.lower()`）で誤答 → v449_3 で撤回**（3件とも実在: `L81193/L81608/L81935`）。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x1C, status: hypothesis, text: "2. **否定側確定は「machine band 検索＋docs body 検索」の2系統**（`Player[+0x1C]` は両方0件で初めて「別 fn」が確定）。"}
   - {target: 0xB03DE4, status: hypothesis, text: "3. **`__RTDynamicCast` の identity は第4引数 TD の name 実読で1手**（`push 0xB03DE4` → `.?AVTESActorBase@@`）— caller fn の役割も cast 先でほぼ決まる。"}
+値表: claims.tsv#29325-29357, targets.tsv
 
 # v449 — `Player[+0x1C]` 書手不在・`+4` byte 書手群・`FUN_00511570` identity の裁定（V-449-1..3 完遂・旧残点群移行第3弾）
 

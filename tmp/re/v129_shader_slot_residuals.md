@@ -174,6 +174,7 @@ claims:
   - {target: 0xB3F928, status: hypothesis, text: "- gate base の大半は `mov ecx,[0xB3F928]`（グローバル）。FUN_00701700 ctor が `[0xB3F928]:=this`（0x701767、v129_i_probe I5 と一致）を書き、かつ +0x200/+0x204/+0x20c を 0 初期化する（0x701748/0x70174E/0x70175A）。§5-3 の `renderer[...]` 表記は FUN_00701700 が NiDX9Renderer の base ctor である限り整合 [確定(機構)] / FUN_00701700 の型名は [仮説]。"}
   - {target: 0x144, status: hypothesis, text: "- 検証スクリプト（`%TEMP%\\opencode`）: `v129_p_rverify.py`（初回 22 項目中 NG12 = 実誤り 1〔R16b +0x144 カウント〕+ §5-3 過大を示唆 1〔R14〕+ 検査側バグ 10〔窓長・期待バイト・書式〕、rverify2 で全解消）/ `v129_p_rdump.py`（+0xFF8 setter 本文・gate 4 site 文脈の実測）/ `v129_p_sprobe.py`（vtload 生カウント・gate presence）/ **`v129_p_rverify2.py` = 27 項目 27/27 PASS**（出力 `v129_p_rverify2.txt`）。"}
   - {target: 0x04, status: hypothesis, text: "- 27 項目（すべてバイナリ実測）: R1 ジャンプテーブル 27 body→factory 実在（case4 自再帰込み）/ R2 §2 の 28 クラス名 = RTTI 索引 28/28 一致 / R3 renderer vtable +0x04/+0x54/+0x140/+0x144 = 0x769F00/0x769F20/0x762640/0x762BE0 / R4 tiny getter 6 本のバイト列 / R5 引用文字列 8 / R6 型レコード登録 stub 3（0xB4257C・0xB42884・0xB35ACC）/ R7 0x7B8530 の arg0 gate / R8 0x4941A0 の [0xB34D90] gate / R9a-c clear path stub + gate case {8,11,21,24,26} + 非 gate 20 case が ret で離脱 / R10 entry82 40B byte 一致 / R11 opid 0x133 impl・dispatcher・name / R12 [state+0xFF8] setter 3 命令 / R13 0xB42EA5=10 site・0xB4257C=18 site/4 owner / R14 28-slot loop・shader level 2→6 / R15 gate==1 標本 3 / R16 site census 4・33 / R17 gate presence 3/4・29/33。"}
+値表: claims.tsv#6818-6983, targets.tsv
 
 # V129: シェーダ/レンダラ束の未特定 slot 束（child 28クラス・+0x5E0 flags・[state+0xFF8]）
 

@@ -88,6 +88,7 @@ claims:
   - {target: 00444C70, status: hypothesis, text: "- v359_7（GridCellArray slot0/dtor 形・container ctor FUN_00444C70 の owner 呼出・**`call [reg+0x18]` 全74件列挙**）"}
   - {target: 0x406360, status: hypothesis, text: "- v359_8（global 代入元 fn 0x406360＝`new(0xAC)` 経路・ctor 0x483350 完全・**4 vtable の +0x18 値比較＝固有性証明**）"}
   - {target: 0x441970, status: hypothesis, text: "- v359_9（container ctor 0x441970 の **`[esi+8]=GridCellArray*` ポインタ格納**の最終確認）"}
+値表: claims.tsv#26279-26358, targets.tsv
 
 # V359: GridCellArray 同定と間接経路の確定 — #138（V-355-1 / V-355-3 / V-357-1）
 

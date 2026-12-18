@@ -22,6 +22,7 @@ claims:
   - {target: 0x5773c4, status: hypothesis, text: "0x5773c4..0x5773e5  ランを置けない場合の後始末（0x401f20 で解放）→ 新 line を返す"}
   - {target: 0x5772d7, status: hypothesis, text: "- 陰性対照: ガードが無ければ、幅 > limit の語を空行に置くと 0x5772d7 が再成立し続ける"}
   - {target: 0x57737b, status: hypothesis, text: "（0x57737b のラン数条件がその停止点）。実命令で停止点があることを確認した。"}
+値表: claims.tsv#50196-50208, targets.tsv
 
 ## 追記5（式の最終裁定: `acc + 0`）— 追記4の `acc + 35 + H` を撤回
 

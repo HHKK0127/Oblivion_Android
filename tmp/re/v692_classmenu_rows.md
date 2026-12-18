@@ -126,6 +126,7 @@ claims:
   - {target: 0x406, status: hypothesis, text: "- report: `docs/RE_EXE_REPORT.md` §3.2（trait 名→ID）/ §32.3（ClassMenu widget 表）/ §34.3（menu id 0x406 = ClassMenu, vtable 00a6b49c）。"}
   - {target: 00596cf0, status: hypothesis, text: "- prior: `tmp/re/v661_attribute_skill_rows.md`（`FUN_00596cf0` の `0xFB9..0xFBF`）/ `tmp/re/v668_skillsmenu_scope.md`（ClassMenu ウィザード `0x5976B0` → SkillsMenu mode）/ `tmp/re/v678_skillsmenu_rows.md`（SkillsMenu 行）/ `tmp/re/v261_clas_service_flags.md`（`CLAS+0x60` bit0/bit1）/ `tmp/re/v277_re_port_bridge_map.md`（CLAS フィールド）/ `tmp/re/TODO_re49.md`（v538: `0x597340`↔`0x5973F0` の referrer 集計）。"}
   - {target: 0xB33A98, status: hypothesis, text: "- **#224**（SkillsMenu + ClassMenu ウィザードの移植 / `#RE` `#UI` `#chargen` `#spec`）: 本稿は ClassMenu の menu 定義・クラス行（ソース `[0xB33A98]+0x54`・名前昇順・`+0x60` bit0 フィルタ・テンプレート `class_template`・rect 50/250）・選択 UI（Done/Create）・ウィザード step 1..5 → SkillsMenu mode 2/1/0 の接続を与える。**行ラベルはデータ駆動のため、SkillsMenu のような固定 index→名前テーブルは存在しない**（移植時はクラス一覧を名前ソートして供給する）。U-1（自作クラスの特化/属性/技能の供給元）と U-2（`+0x60` bit0 の命名）の解決を先行させること。"}
+値表: claims.tsv#38396-38513, targets.tsv
 
 # v692 ClassMenu（`0x406`）の行定義（R9 / 採番 v692 / 効くチケット: **#224**）
 

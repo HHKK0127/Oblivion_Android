@@ -206,6 +206,7 @@ claims:
   - {target: 00553140, status: hypothesis, text: "FUN_00553140→0x6ed850→0x6ef020→0x6ee270、entry 0x34 B。tail 314,160 B は FUN_006ee270 が読む（v928 の未使用記述を訂正）。"}
   - {target: 0x18, status: hypothesis, text: "- `si.ctl` のラベル文字列（entry+0x18 の std::string）の UI 以外の参照先（デバッグ/編集用途）。chargen UI の表示は GMST 側を使う。"}
   - {target: 005c93f0, status: hypothesis, text: "- `FUN_005c93f0` の `0xfb1`（user3）に対する -2147483648.0 / シード値 / 0.0 の 3 連 SetFloat の意図（既定値・manual set 値の初期化詳細）。"}
+値表: claims.tsv#48201-48398, targets.tsv
 
 # v937 — FaceGen\si.ctl の全構造・55 Shape / 29 Tone 全表・50/30/50 吸収箇所（Lane AE）
 

@@ -39,6 +39,7 @@ claims:
   - {target: 0x58C411, status: hypothesis, text: "| `v676_12.py` | `v676_12_out.txt` | dispatcher `0x58C411` + handlers（`gt`=`0x58C4DD`, `sub`=`0x58C438`） |"}
   - {target: 0058a1c0, status: hypothesis, text: "- 主要アドレス: `FUN_0058a1c0`(trait/entity registry, `0x58A1C0`), dispatcher `0x58C411`, table `0x58C998`, `gt` handler `0x58C4DD`, `sub` handler `0x58C438`, `SetFloat` `0x58CEB0`, `SetString` `0x58CED0`, toggle builder `FUN_005c4630`(`0x5C4630`), slider builder `FUN_005c93f0`(`0x5C93F0`), id counter `0xB3B5D4`。"}
   - {target: 0xFA7, status: hypothesis, text: "- データ: `alpha`→`0xFA7`(`0xA6A5B4`), `mouseover`→`0xFDD`(`0xA6A448`), `gt`→`0x7D8`(`0xA6A640`), `sub`→`0x7D3`(`0xA6A5E8`)。"}
+値表: claims.tsv#37464-37494, targets.tsv
 
 # v676 裁定書 — chargen toggle/slider のトラック・マーカー・checkbox 正典定義（R8 / #227）
 

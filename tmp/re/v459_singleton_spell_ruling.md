@@ -39,6 +39,7 @@ claims:
   - {target: 006c4c20, status: hypothesis, text: "- 妥当性チェック: ①`FUN_006c4c20` slot+0x38⇔`virtual+0x38(arg,hash)` の docs 呼び出し（同 slot）— ②`StoreTargets(*(manager+0x30))`⇔L498845 `manager+0x30→X`（同一 field）— ③`__RTDynamicCast`2回⇔`iVar8==0`→unlink（SpellItem 非該当 node 除去）— ④`0xB3CD7C` refs⇔V-416-1 listing（0x473181/0x4732EB/0x47C9B4/0x47CA51/0x47CC96/0x47F763/0x4969E1/0x4E3EC7 の8件完全一致）— ⑤`FUN_00700010(&DAT_00b3cd7c)`⇔v456 doubly-linked lookup — **五方向矛盾なし**。"}
   - {target: 0x30, status: hypothesis, text: "1. **「`FUN_x(*(...+off))` という docs の1行」が field の用途を一撃で教える** — `[manager+0x30]`＝StoreTargets param2 供給元はこの1行＋callee signature（2引数）で確定。"}
   - {target: 0x6C4C20, status: hypothesis, text: "2. **fn ptr→vtable 逆引きは `.rdata` の dword search が最速** — slot 値（`0x6C4C20`）を search→vtable base を後方 walk→slot index→RTTI と**4手で slot＋class 同時確定**（v457 の forward 法（ctor→vtable）と表裏の手法）。"}
+値表: claims.tsv#29590-29620, targets.tsv
 
 # v459 — `DAT_00b3cd7c` singleton・`[manager+0x30]`＝StoreTargets param2・spell prune の裁定（V-459-1..3 完遂・旧残点 V-416-1..2 消化）
 

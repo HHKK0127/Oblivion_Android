@@ -72,6 +72,7 @@ claims:
   - {target: 0x26, status: hypothesis, text: "4. **§6 の slot レイアウト（8B/slot）と `slot+0x26==6` 状態**は、v327 §ループB・v324 §3 の理解を補強する再利用可能な事実。"}
   - {target: 00482200, status: hypothesis, text: "- `v355_1`（`FUN_00482200`/`FUN_00482170` の u32 参照走査・`call [reg+0x1C]` 138件列挙）"}
   - {target: 0xA3D7B4, status: hypothesis, text: "- `v355_2`（rdata 0xA3D7B4 周辺ダンプ・**E8 全走査3関数**・`FUN_004441A0` 窓の obj=0 検証）"}
+値表: claims.tsv#25954-26017, targets.tsv
 
 # V355: R4「NULL スロット直接経路」の裁定 — #128 束④（#106 R4）
 

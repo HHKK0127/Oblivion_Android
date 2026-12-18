@@ -52,6 +52,7 @@ claims:
   - {target: 0x44, status: hypothesis, text: "- `last()` が返す `[menu+0x44]` のフィールド意味（menu 型要素の何を指すか）は未特定。`0x138b` がどの名前に対応するか（未登録の穴）も未確認。"}
   - {target: 0x589390, status: hypothesis, text: "- v792 `tmp/re/v792_menu_cmd_clicked.md`: `0x589390`=locus 鎖末端（`[obj+0x10]` 遡り）と記録。本調査で `[obj+0x10]`=親リンクを同一ループ（`58bfeb` / `589396` / `58ba52`）で再確認。"}
   - {target: 0x58b800, status: hypothesis, text: "- v796（本ファイル）: XML コーパスの `src` セレクタ列挙と、評価器 `0x58b800`＋ID 表＋ジャンプテーブル `0x58bab4` による返り値判定。"}
+値表: claims.tsv#43845-43888, targets.tsv
 
 # v796 menu XML `src` セレクタ列挙と返り値
 

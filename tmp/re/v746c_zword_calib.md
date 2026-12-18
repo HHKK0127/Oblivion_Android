@@ -22,6 +22,7 @@ claims:
   - {target: 0x57d7a0, status: hypothesis, text: "- `callers {address:\"0x57d7a0\"}`: `total:19` 関数、call_sites ~36、`status:\"partial\"`（`reference_index` incomplete）。"}
   - {target: 0x58ca00, status: hypothesis, text: "- `callers {address:\"0x58ca00\"}`: `total:8` 関数、call_sites 13、`status:\"partial\"`。"}
   - {target: 0x5926ef, status: hypothesis, text: "- C2 で zword が `0x5926ef push ecx` を含むこと自体が「zword のバイト読みが完全」の裏付け（capstone 線形は落とした）。"}
+値表: claims.tsv#41320-41332, targets.tsv
 
 # v746 — zword 校正（C1〜C3 + callers）
 

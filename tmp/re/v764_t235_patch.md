@@ -19,6 +19,7 @@ claims:
   - {target: 0x1200, status: hypothesis, text: "- 既存 repro のパネル外タップ `(1750,200)`（`docs/evidence/235/repro_t235.md:104-109`、title が反応）を導出矩形で判定すると `1920x1200` で x=1750 ≥ 750＝**外**、y=200 ∈ `[162.5,1037.5)` → `inside=False` → `Title` ラッチ → title 枝。修正後も維持される。`[確定(実行)]`"}
   - {target: 0x960, status: hypothesis, text: "- パネル行 `(360,407)`（repro Face 行）は同画面で `inside=True`（x∈[125,750), y∈[162.5,1037.5)）。既定 `1280x960` の bug 証拠座標 `(424,283)`・`(250,302)` も `inside=True`。→ 矩形が陽性側を捕れている。`[確定(実行)]`"}
   - {target: 806ef22e, status: hypothesis, text: "- 2026-12-09 作成（v764）。基準 `HEAD = 806ef22e`。手段 = ソース読み（現行 `renderer.cpp`／`race_sex_panel.cpp/.h`）＋ python 検算＋ `git apply --check`＋ `precheck`。"}
+値表: claims.tsv#42301-42311, targets.tsv
 
 # v764 — t#235 修正パッチ（title 上の chargen パネルがタッチを受け取らない）
 

@@ -17,6 +17,7 @@ claims:
   - {target: 0x00500E40, status: hypothesis, text: "- **最終分類 = V5 の「欠落（missing）」が正**。57件中51件が本文200字超・分岐/複数呼び出しを備えた完全な独立関数。薄片5件（`0x00500E40`/`0x005064A0` tiny、`0x00508180` 等）とガベージ1件（`0x005087A0`、`DAT_00b42f3c = … != 1` の最小反転）も V70 で create 成功済み＝**自己完結した実在関数**。"}
   - {target: 0x00500820, status: hypothesis, text: "3. class3 3件（`0x00500820`/`0x00501A60`/`0x005087A0`）のバイナリ決着（V79 §6-2 のまま）。"}
 created: 2026-11-04
+値表: claims.tsv#20847-20855, targets.tsv
 
 # v284_v61_headless_relabel.md — v60v76-bundle 依頼2 [P2]: v061 headless relabel 残件6点（2026-11-04）
 

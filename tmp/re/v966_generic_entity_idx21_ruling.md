@@ -33,6 +33,7 @@ claims:
   - {target: 0x3c, status: hypothesis, text: "| `+0x3c` | 90 | race_button_done |"}
   - {target: 0x94, status: hypothesis, text: "| V-637-1 | `+0x94` の宣言位置（基底 Menu か RaceSexMenu か。V-636-3 継続） | `[部分確定]` |"}
   - {target: 0x2c, status: hypothesis, text: "| V-637-2 | `+0x2c`（race_player_grab）の実使用経路（V-636-4 継続） | `[未確定]` |"}
+値表: claims.tsv#50025-50047, targets.tsv
 
 # v637 — `&generic;` の値と idx 21（`+0x38` = vertical_scroll_marker）の確定
 

@@ -142,6 +142,7 @@ claims:
   - {target: 0x5887B8, status: hypothesis, text: "- X-3: ジャンプテーブル @0x5887B8 の 1029/1031/1033/1050 エントリ＝ 0x00588794（4 者同一）、"}
   - {target: 0x588794, status: hypothesis, text: "`68 D8 A0 A6 00`('Unknown menu class!') @0x588794、push ペア不在（0x407/0x409/0x41A）は"}
   - {target: 0x58A200, status: hypothesis, text: "0x58A200..0x58B040 線形 Disasm 218 ペアで機械確認。"}
+値表: claims.tsv#19675-19808, targets.tsv
 
 # v270_menu_params_bundle.md — メニュー参数束（X-1 / X-2 / X-3）
 

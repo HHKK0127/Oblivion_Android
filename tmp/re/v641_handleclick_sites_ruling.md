@@ -51,6 +51,7 @@ claims:
   - {target: 0x5C3110, status: hypothesis, text: "- ページ切替は **pane 名 → `0x5C3110`（21 pane 名 strcmp）→ pane slot** の経路（v640 §3）。ポートは pane 名（display）をキーに pane を引ける。"}
   - {target: 0x1c, status: hypothesis, text: "| V-641-1 | `[esp+0x1c]` の源と 24 サイト × command の完全対応 | `[未確定]` |"}
   - {target: 0x5CC2FC, status: hypothesis, text: "| V-641-2 | 0x5CC2FC / 0x5CC99A が渡す pane 名（Shape 推定） | `[部分確定]` |"}
+値表: claims.tsv#35699-35741, targets.tsv
 
 # v641 — HandleClick `0x5C3110` 24 サイトの pane 対応と command dispatch 構造
 

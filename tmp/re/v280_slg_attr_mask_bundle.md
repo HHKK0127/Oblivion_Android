@@ -102,6 +102,7 @@ claims:
   - {target: 004E0580, status: hypothesis, text: "3. FUN_004E0580 の formID bit{5,11,13}（[form+8] のruntime フラグか formID 自体かは受領形から未分離）と [0xB33A1C]／[0xB333A0]/[0xB33398] 単例名の微確定（v274 §3 の延長）。"}
   - {target: 0x8000, status: hypothesis, text: "4. bit15（0x8000）の消費・生成ゼロ再確認済みだが、docs decompiled.c 側の未読帯での参照は否定不能（[未確定] 据置）。"}
   - {target: 00464440, status: hypothesis, text: "- 中間物（新設）: `%TEMP%\\opencode\\v280_slg_1.py/_out`（セクション表＋キー/文字列）・`v280_slg_2.py/_out`（S1 TD 名・S2 述語/生成元 22 関数全文字）・`v280_slg_3.py/_out`（C1〜C3 呼び主全文字）・`v280_slg_4.py/_out`（U1 vtbl スロット/U2 helper/U3 FUN_00464440 頭~呼出点/U4 FUN_00452600/U5 文字列）・`v280_slg_5.py/_out`（件4 W窓/X〜Z callers）・`v280_slg_6.py/_out`（V1 TD/V2 imm 分類/V3 disp8=0x44 書込 635 点/V4 inc-dec）・`v280_slg_7.py/_out`（M1〜M5 マスク分解/FUN_00425650 全文字/FUN_0045B700/46AA00 頭）・`v280_slg_8.py/_out`（Z1 cmp 17 点分類/Z2 F180 データポインタ 0/Z3 FUN_0045C020 tail）・`v280_slg_9.py/_out`（FUN_0041E160=RemoveExtra 確定/422E20/4246F0）。再利用: v278_1/v279 系・v276_lib/probe_harness。"}
+値表: claims.tsv#20575-20668, targets.tsv
 
 # v280 — SLG 属性マスク束（4件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 

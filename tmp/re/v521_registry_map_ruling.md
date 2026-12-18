@@ -25,6 +25,7 @@ claims:
   - {target: 0x46C58F, status: hypothesis, text: "0x46C58F owning=FUN_0046c460  undefined4 * __fastcall(undefined4 *)  (TESForm ctor, v515/v517)"}
   - {target: 006A9060, status: hypothesis, text: "- 妥当性チェック: ①`NiTMapBase<…, TESForm*>`⇔allocator が form id を key に TESForm* を管理（v519 allocator 構造と整合）— ②`virtual[+4]`（hash）⇔`FUN_006A9060`／`virtual[+8]`（compare）⇔`FUN_00763E80`（v519/v520 の slot 呼び出しと一致）— ③`\"BaseExtraList::GetPrevExtraData\"`⇔`\"BaseExtraList::GetExtraData\"`（v504）／`\"BaseExtraList::RemoveExtra\"`（v520）＝**同一 critical section 群** — ④`param_2 >> 3 < 0xc`⇔v504/v520 と同一 mask 形 — ⑤`FUN_0046C460`（TESForm ctor）が allocator caller⇔v517 ctor が `param_1+0xC`（current id）を初期化する構造と整合 — **五方向矛盾なし**。"}
 created: 2026-11-17
+値表: claims.tsv#31130-31146, targets.tsv
 
 # v521 — allocator hash map＝`NiTMapBase<…, TESForm*>`（RTTI）・`FUN_0041E2D0`＝`GetPrevExtraData`・allocator 呼び出し3fn の裁定（V-521-1..3 完遂・旧残点 V-406-3 継続第51弾）
 

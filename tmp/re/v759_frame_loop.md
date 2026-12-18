@@ -99,6 +99,7 @@ claims:
   - {target: 0x5abb2d, status: hypothesis, text: "- `0x5abb2d` / `0x5b8f91`（`FUN_5821f0` の他 2 caller）の外側ループ（`FUN_5ab980` / `FUN_5b8dc0`、両者 caller 無し=vtable 経由）は未読。"}
   - {target: 0x57E7C0, status: hypothesis, text: "- v759（本便）: `0x57E7C0` の `call` 3 件 → 所属関数 → level-2 呼び元を objdump 実読。site C が `FUN_579cf0` の do-while（`0x579E00`↔`0x579F6C`、各反復 PeekMessageA）内にあることを確定。site B を singleton 遅延生成 1 回と確定。site A を MessageHandler vtable[9] のポンプ型ハンドラと同定（per-frame は未確定）。RTTI で TileImage/TileText/TileRect/MessageHandler を同定。"}
   - {target: 0x57E7C0, status: hypothesis, text: "- **結論: `0x57E7C0`（tile `+0x5c` 更新）は UI 更新ループの各反復（毎フレーム相当）で呼ばれる。ただし menu 状態（site C は `[singleton+0x8]∈{2,5}`）でゲートされ、singleton 生成時の site B は 1 回のみ。`or WORD [node+0x18],1` は node 変換の dirty マーク。**"}
+値表: claims.tsv#42036-42126, targets.tsv
 
 # v759 — `0x57E7C0` の外側ループ（毎フレーム性の決着）
 

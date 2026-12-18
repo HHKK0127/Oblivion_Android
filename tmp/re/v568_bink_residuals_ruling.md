@@ -24,6 +24,7 @@ claims:
   - {target: 0xA279, status: hypothesis, text: "| 失敗時 | `\"Could not open %s for playback.\"`（`0xA279xx`） |"}
   - {target: 0x2000, status: hypothesis, text: "| V-568-1 | `BinkOpen` フラグ `0x2000`/`0x08000000` の SDK 名（bink.h があれば即決） | 低 |"}
   - {target: 00410160, status: hypothesis, text: "| V-568-2 | `FUN_00410160` の `0x2000` 成立時のもう1つの AND 条件（`0x983754` の返り値の意味） | 低 |"}
+値表: claims.tsv#32697-32712, targets.tsv
 
 # v568 — V-557-1..3 クローズ: ループ継ぎ目 / `BinkOpen` フラグ名 / `CreditsMenu.bik` の再生箇所（ai-todo #166 フォロー）
 

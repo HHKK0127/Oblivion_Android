@@ -88,6 +88,7 @@ claims:
   - {target: 0x587B20, status: hypothesis, text: "- `0x587B20`(find by class id) の探索範囲（開いているメニュー表）。 **`[確定(命令)(negative)]`（2026-12-09 v795）**: `0x587B20` は「find by class id」では**ない**（引数は bool 1 個、ループも class id 比較も無し。`0xB13970`（`NiTArray<PAVTile>`）を `SetSize(0x33=51)` で遅延初期化し `0xB3A708` を返すだけ）。class id は **factory `0x587D20` が消費**。開いているメニューの class id 探索は **`0x5878B0`(bool)/`0x5877D0`(Menu*)** で、`[[0x582160()+0x68]+0x34]` の**単方向リンクリスト**を `[menu vtable+0x34]()`==classid で照合する線形走査。詳細 `tmp/re/v795_class_factory.md`。"}
   - {target: 0x5898F0, status: hypothesis, text: "- `0x5898F0` の親鎖が「末端」まで届く理由（`param[4]` 二重歩き、V144-a の残点）。"}
   - {target: 0x5898F0, status: hypothesis, text: "- ユーザー指示 2026-12-09（v791 続き）。C++ = `/tmp/opencode/objdump_text.txt` ＋ exe `.rdata`/vtable 直読（`0x5898F0`/`0x591C50`/`0x587D20`/`0x5887B8`/47 メニュー vtable）。XML = `menus/` 実測。`app/` 非接触・読み取り専用。"}
+値表: claims.tsv#43567-43646, targets.tsv
 
 # v792 — メニュー cmd テーブルと `clicked` ゲート（v791 の続き）
 

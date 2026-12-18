@@ -56,6 +56,7 @@ claims:
   - {target: 0x03, status: hypothesis, text: "- 妥当性チェック: ①402 descriptors＝3表全 record の count 合計と整合（bad 0）— ②`0x03`/`0x15` の usage が name='ObjectID' のみで交錯せず（唯一 ambiguity を検出）— ③docs annotation 20465件が全件統一形式⇔raw grep 0 hits（形式起因でない）— ④branch census 91件全 head=FUN_0040d4d0⇔docs body に dump call 不在 — ⑤`mov esi,1`⇔`0xB10290` ref 0件 — **五方向矛盾なし**。"}
   - {target: 0040d4d0, status: hypothesis, text: "- docs との不整合: **①`docs/Oblivion_decompiled.c` の `FUN_0040d4d0` body（141行）が machine 範囲 `0x40D4D0..0x40DF74` をカバーしていない — `FUN_00407ae0`（dump）・`FUN_005791a0/1e0/220` の call が docs に無く、docs 内で `FUN_00407ae0` は一度も call されない [確定(不整合)]**／②docs body tail は machine `0x40D7BD..0x40D7FF` に対応（`FUN_0040fda0`/`FUN_00411100`/`FUN_00977c50(2)` の唯一 call site 対応）／③v436 ruling の「docs function 欠落（`0x40D800..0x40F640`）」は **branch census 91件で同 fn の reachable code と判明したため「欠落」から「docs body の範囲不一致」へ表現を訂正**。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x03, status: hypothesis, text: "2. **同名で複数 code がある enum は「usage 列挙」で分離を確定できる**（`0x03`＝func inventory 系／`0x15`＝event+identity 系）— 語義差は consumer が無いと [未確定] で正直に残す。"}
+値表: claims.tsv#28898-28945, targets.tsv
 
 # v437 — arg type コード体系・docs 欠落の裁定（V-437-1..3 完遂・派生残点第29弾）
 

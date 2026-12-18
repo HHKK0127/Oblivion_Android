@@ -28,6 +28,7 @@ claims:
   - {target: 0x6D3BD0, status: hypothesis, text: "- **②の残 1 段**: NIF stream からの読み順確定は **callers(0x6D3BD0)=0x6D4379（1 件・唯一）** の親窓起点で可能の見込み（次ハーフ第 1 標的）。lodnif=0 制約は不変だが静的側は残り 1 段。"}
   - {target: 0x6D3AA0, status: hypothesis, text: "- #121 更新: ② **[部分確定→レイアウト表確定]**（上記＋0x6D3AA0 getter 命令証跡）。①③④⑤ 不変。STATE (bf)。"}
   - {target: 0xA7B0D4, status: hypothesis, text: "- **②④ は Load 実体（vftable 0xA7B0D4・slot7=0x6DFDE0）の読み順確定まで到達**（`u16 kind→u32 count→times→sub→8×count+refcount スワップ、値は fixup 0x6D42D0`）。型名ポインタ（0xB3DCF0 他）は**全て実行時 std::string**（静的 deref 不能・v347 教訓再確認）。"}
+値表: claims.tsv#25407-25426, targets.tsv
 
 # v348 — #121 N5b 裏取り解析束（main 委託・部分クローズ: ①③⑤ 確定／②④=残件）
 

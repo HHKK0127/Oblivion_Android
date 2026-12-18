@@ -39,6 +39,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "3. AC20 の 26 エントリ静的 formID 配列の**具体的な ID 一覧**（[esp+0x14..] のキー列＝0..25 か eyes 等固定 formID か）の確定【低】"}
   - {target: 0x42BB90, status: hypothesis, text: "- **移植側の message book UI**: `NiTArray<Tile*>`（cap/count word 構造・0x42BB90 相当 InsertAt）＋ TileMenu 生成（窓 4002／本文窓 1001..1051 基準オフセット）で再現。本文 ptr 配列（0xB13974）は ID 1001 起点（`589B70` の `-0xfa4`＝1004 補正）と対。"}
   - {target: 0x00, status: hypothesis, text: "- **TESObjectSTAT のメモリレイアウト**: +0x00 vtable（TESObjectSTAT）／+0x04 type byte（0x1C）／+0x18..0x20 TESBoundObject フィールド 0 クリア／**+0x24 TESModel サブオブジェクト**（vtable 0xA3C24C）。移植側の STAT は「TESBoundObject 派生＋Model 内蔵」で足りる。"}
+値表: claims.tsv#31899-31929, targets.tsv
 
 # v542 — ブック系マネージャ singleton `0xB13970` の正体＝**`NiTArray<Tile*>` 継承クラス（vtable 0xA69680 RTTI 実測）＋要素追加ヘルパ `FUN_0042BB90`（word cap/count・array@+4 への `[ecx+4+idx*4]=ptr`）確定**・**`FUN_00591C50`＝`TileMenu`（vtable `0xA6AF14`・RTTI 実測）生成＋window ID 4002/4005/4011 管理（"ERROR: Cant find menu class!"）＝message book／Tile メニューシステムと確定**・**AC20 冒頭＝formID map `0xB0613C` から 26 エントリ（0x1A）静的検索＋`TESEyes`（TD `0xB0541C`）singleton 検索**（スロット窓 `[esp+0x6c]` の供給元＝静的 formID 配列と決着）・**V-541 訂正: `FUN_004B2FF0`＝`TESBoundObject` ctor（vtable `0xA4385C` RTTI 実測）＝TESObjectSTAT 基底チェーン確定／`FUN_0046D7E0` の `+0x24` ストアは `TESModel`（vtable `0xA3C24C` RTTI 実測）で「TESFullName 補助」は誤り**（V-542-1..3 完遂・旧残点 V-406-3 継続第72弾）
 

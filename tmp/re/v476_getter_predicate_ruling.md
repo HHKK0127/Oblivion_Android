@@ -36,6 +36,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "3. **unsigned 比較（`x - 100U < 0x14`）は value range 判定**（`100..119`）— **int field の値域を predicate が語る**（`+0xC` の性質がこれで確定相当）。"}
   - {target: 0xB35EA4, status: hypothesis, text: "4. **singleton 群の `DAT_` 連番（`0xB35EA4..ED4`）を1行で拾える**（`case 0x1c` の並び）— **9個 singleton 群が一覧で確定**（v474/v469 の単体記載を群記載に更新）。"}
   - {target: 0x69, status: hypothesis, text: "5. **1行 getter（`return *(u8*)(p+0x69)`）は decompiled で即 identity** — 系譜（誰が呼んでどこへ送るか）まで machine tail decode（v475）と合わせると経路が完結する。"}
+値表: claims.tsv#30011-30038, targets.tsv
 
 # v476 — `FUN_004A9700` getter 確定・`FUN_004B2A00` predicate 実読・v475 elem 推定撤回の裁定（V-476-1..3 完遂・旧残点 V-406-3/V-406-4 継続第6弾）
 

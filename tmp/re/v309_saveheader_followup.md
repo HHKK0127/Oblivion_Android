@@ -230,6 +230,7 @@ claims:
   - {target: 0x28, status: hypothesis, text: "2. **`FUN_45D5F0` は 10 引数（`ret 0x28`）** — 従来の引数件数 12 の記述は 10 へ統一（引数列 F1 counter/F2 name1/F3 u16/F4 name2/F5 float/F6 playtime/F7 SYSTEMTIME（fallback=FileTimeToSystemTime）/F8- thumb・詳細と該当箇所一覧は v313 §6）。[確定]"}
   - {target: 0x4E0F80, status: hypothesis, text: "3. **`0x4E0F80` は「文字列参照 0 件」ではなく `'BSX'`・`'REF'` を検出** — 本ファイル L312/L322 の記述を**訂正**（範囲 0x4E0F80..0x4E1571・callers 7・Interlocked 使用）。[確定]"}
   - {target: 0x88, status: hypothesis, text: "5. **新同定**: `+0x88` counter 初期化 fn = **`FUN_0045B300`**（SaveGame ctor・singleton store 0x441BB9）— off-by-pad **第 5 例 = `0x45B300`** を教訓として追加（既知 4 例: 0x466D4D/0x5AE18D/0x44F3C1/0x51B484）。[確定]"}
+値表: claims.tsv#21976-22197, targets.tsv
 
 # v309 — .ess ヘッダ I/O 続編（v307 残点11件の静的解析）/ ai-todo #70 次束B
 

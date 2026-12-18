@@ -7,6 +7,9 @@ targets: none
 evidence: 本文参照
 created: 2026-11-01
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| 正本 L917（現文） | 1,167,016 件 | 63 種 | `d01b313e`（2026-10-09）由来のまま未更新 |"}
+値表: claims.tsv#15114-15114, targets.tsv
 
 # v226_esm_count_caliber_draft.md — 正本 L917「ESM 総数口径」注記訂正ドラフト（V214 連託処理・要承認・未適用）
 

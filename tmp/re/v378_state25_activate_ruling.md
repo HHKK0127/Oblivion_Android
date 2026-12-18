@@ -65,6 +65,7 @@ claims:
   - {target: 0x6C9BA0, status: hypothesis, text: "- **決定打の作り**: (i) state 2/5 設定 site の find_head → (ii) **`0x6C9BA0` fn の unfiltered 全 decode で分岐構造（flag/fade duration）を直接確認**→ (iii) caller `0x471A7B` の `cmp ,5` 文脈で state5 の特殊性を確認 → (iv) state 読手 census で「値比較は1件のみ」を証明。"}
   - {target: 0x6C9C08, status: hypothesis, text: "- 妥当性チェック: ①`0x6C9C08: je 0x6C9C2A`（flag=0→state2）⇔ fallthrough（flag≠0→state5）⇔ caller の state5 専用通知 — ②`jp 0x6C9C64`（fade≤0→state1）⇔ v377 の state1 設定 site — **矛盾なし**。"}
   - {target: 0x44, status: hypothesis, text: "- docs との不整合: **なし**（v377 の残点を解消。v187 の cycle type（byte+8 bit1-2）とは**別フィールド**であることを確認＝state `+0x44` は NiControllerSequence の dword）。"}
+値表: claims.tsv#27104-27160, targets.tsv
 
 # v378 — `[this+0x44]` state 2/5 の意味と `0x6C9BA0`（Activate 系）の裁定（#150 残点・V-377-1）
 

@@ -55,6 +55,7 @@ claims:
   - {target: 0066C200, status: hypothesis, text: "- **`FUN_0066C200` の語**（`v414` は「levelup 適用」）。本ノートは「commit から呼ばれ、`[player+0x84]` を `round(level + 0.1×End)` で書き、sweep `FUN_00447300` を起動する」事実のみ確定。`FUN_00519C10` の identity（level getter か否か）は未確認。`[player+0x84]` が maxHealth か Health AV かは `v427`（AV#8）と `v636`（`0x52263C` は End×2.0）の解釈差として残る。"}
   - {target: 00447300, status: hypothesis, text: "- **`FUN_00447300`（`0x447300`）の sweep リスト**（`FUN_004B2460`/`FUN_004B2360` が辿る actor 集合）の実体。PC を含むことは PC flag 条件（`[obj+0x28]>>7&1`）が示唆するが、リスト源は未同定。"}
   - {target: 0x4471A0, status: hypothesis, text: "- `v411` の 8 呼び出し元の旧呼称（#1 `0x4471A0`／#5「skill band」／#6 `FUN_00596980`）と、objdump `int3` での実所属関数（`0x447300`／`0x523F40`／`0x596A00`）のずれの原因（Ghidra の関数分割差）は、本ノートでは「objdump 正」として断つのみ。"}
+値表: claims.tsv#41674-41720, targets.tsv
 
 # v754 — 派生値再計算の発火位置（起点: `FUN_00548020` HP 式 / 再計算 `FUN_005222D0`）
 

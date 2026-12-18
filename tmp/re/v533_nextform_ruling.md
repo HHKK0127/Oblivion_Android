@@ -53,6 +53,7 @@ claims:
   - {target: 00451210, status: hypothesis, text: "- **`FUN_00451210` の flags 転写は bit14→0x4000 変換を伴う**（v527 の「bit14=deleted」がロード側で 0x4000 として可視化される）。"}
   - {target: 0046B680, status: hypothesis, text: "- **`FUN_0046B680` はフォームファイルリスト汎用 accessor**（DataHandler・manager・form の各 `+0x10` に同じセル構造が再利用されている）。移植側は単一の list-getter 実装で足りる。"}
   - {target: 0x39, status: hypothesis, text: "- **TESTopic 系は型 index を ASCII 文字そのもの（'9'/'…'）で比較している**（DIAL=0x39・INFO=0x3A）。移植時に enum ではなく数値 0x39/0x3A で判定すると元の分岐と一致する。"}
+値表: claims.tsv#31586-31630, targets.tsv
 
 # v533 — ロード側レコード状態機械の全确定（`FUN_00451310`＝`TESFile::NextForm`（実文字列で自己同定）・`FUN_004511C0`/`FUN_00451210`/`FUN_004512A0`/`FUN_00451460`/`FUN_00451580` の役割と `TESFile+0x23c..+0x25c` フィールド表）・`FUN_004DB4A0` ゲート trio の identity（`FUN_0046B680`＝リスト先頭取得・`FUN_0044FAA0`＝`+0x3dc` bit0・`FUN_0045A500`＝v529 既出）・`FUN_0052FBA0`（TESTopic `+0x34`）の型文字分岐（V-533-1..3 完遂・旧残点 V-406-3 継続第63弾）
 

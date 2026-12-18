@@ -41,6 +41,7 @@ claims:
   - {target: 004FD7C0, status: hypothesis, text: "3. 【低】`FUN_004FD7C0` の unannotated callers 4件（`0x4FF015`/`0x4FF12E`/`0x4FF26A`/`0x4FF3C7`）の identity（parser の上位＝script 読込/コンパイラのどの pass か）。"}
   - {target: 004FCA30, status: hypothesis, text: "- **決定打の作り**: (i) **レコード window 実読（name/alias/id/help/fn ptrs）で table の役割を一撃判定**（`Show`/`ShowVars`＋help 文言＝console、`MessageBox`/`GetDistance`＝function）→ (ii) **境界 record の実読で sentinel（`ADD NEW ... BEFORE THIS ONE!!!`）を発見し id 範囲を確定**（`FUN_004FCA30` の range check と整合）→ (iii) **keyword table を walk し16件全実読＋終端（name ptr=0）を確認** → (iv) **found 分岐の `i×5 → [base+i*0x28+8]` アドレス計算を rec[i].id と即読** → (v) caller census で parser を特定。"}
   - {target: 0x183, status: hypothesis, text: "- 妥当性チェック: ①sentinel id（0x183/0x1171）⇔`FUN_004FCA30` の range（0x100..0x182/0x1000..0x1170）＝**1件違いで矛盾なし（sentinel は range 外の番人）** — ②keyword 16件⇔`Begin`/`End`/`If`/`EndIf`＝TES4 script キーワード — ③found の `[edi+0x208]=rec[i].id`⇔parser が keyword id をトークン化 — ④`FUN_004FDE30` 共通 fn⇔table `+0x1C` 全件一致 — **四方向矛盾なし**。"}
+値表: claims.tsv#28656-28688, targets.tsv
 
 # v433 — stride-0x28 テーブル3系統のレコード実読と sentinel の裁定（V-433-1/V-433-2/V-433-3 完遂・派生残点第25弾）
 

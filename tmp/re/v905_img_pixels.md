@@ -7,6 +7,33 @@ targets: 0x650, 0x854, 0x840, 0x001F, 0x400, 0xF800
 evidence: 本文参照
 created: 2026-12-14
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- `Book/Vehk_201x325.dds` の参照元は `testqabook`（EDID `testqabook`, FormID `00088935`）1 冊だけ。SI の Textures BSA の book フォルダは 5 エントリ（`menus`/`menus80`/`menus50` の MadnessArmor・AmberArmor）で Vehk は無い。"}
+  - {target: -, status: hypothesis, text: "| 0% < 可視率 <= 5% | 28 | `Book/fancy_font/a_70x61.dds` 0.08%、`Book/wantedposter.dds` 0.05% |"}
+  - {target: -, status: hypothesis, text: "| `Book/ms12akaviridiary01.dds` | 0 | 0 | 186880 | 186880 | 490x650 |"}
+  - {target: -, status: hypothesis, text: "| `Book/ms12akaviridiary02.dds` | 0 | 0 | 186880 | 186880 | 490x650 |"}
+  - {target: -, status: hypothesis, text: "| `Book/ms02page01.dds` | 4070 | 4070 | 0 | 0 | 490x650 |"}
+  - {target: -, status: hypothesis, text: "| `Book/mysteriumxarxespg2.dds` | 509 | 162 | 0 | 0 | 490x650 |"}
+  - {target: -, status: hypothesis, text: "| `Book/ms02page02.dds` | 169 | 169 | 29 | 29 | 490x650 |"}
+  - {target: -, status: hypothesis, text: "| `Book/mysteriumxarxespg1.dds` | 77 | 30 | 0 | 0 | 490x650 |"}
+  - {target: -, status: hypothesis, text: "| birthsign 13 件（512x512 → 490x400） | 13 | 0.957 | **0.781** |"}
+  - {target: -, status: hypothesis, text: "| page 系 9 件（512x1024 → 490x650 / 512x690） | 9 | 0.957〜1.000 | **0.635〜0.674** |"}
+  - {target: -, status: hypothesis, text: "| `fancy_font` の 128x64 → 65〜80x61/62 | 10 | **0.508〜0.625** | 0.953〜0.969 |"}
+  - {target: -, status: hypothesis, text: "- 例: `Book/ms02page01.dds`（512x1024、art bbox の高さ 639）を 490x650 に貼ると、art の高さは `639 × 650/1024 = 406 px`。矩形の下 38% は透明のまま。"}
+  - {target: -, status: hypothesis, text: "- `menus50` は `menus` の半分解像度コピー（例 `fancy_font/a_70x61`: 128x64 → 64x32、内容 bbox も 0.51 倍）。"}
+  - {target: -, status: hypothesis, text: "alpha>0 bbox: x 1..1150 y 0..853 -> 1150x854 (offset 1,0)"}
+  - {target: -, status: hypothesis, text: "STOP(note): artwork bbox 1150x854@(1,0) != display rect 1152x856@(0,0)"}
+  - {target: -, status: hypothesis, text: "alpha>0 bbox: x 0..69 y 0..839 -> 70x840 (offset 0,0)"}
+  - {target: -, status: hypothesis, text: "- **紙の実体は 2048x1024 の左上 1150x854**（左 1 / 上 0 のオフセット、右 897 / 下 170 は透明）。画布の 53.41% が alpha==0。"}
+  - {target: -, status: hypothesis, text: "- 栞は 128x1024 の左上 70x840。右 58 / 下 184 は透明。"}
+  - {target: -, status: hypothesis, text: "**停止条件 2 発火**: 透明余白が在り、外接矩形 `1150x854@(1,0)` は XML/UI の 1152x856 と**一致しない**（各辺 1〜2 px 差）。"}
+  - {target: -, status: hypothesis, text: "docs/evidence/pilot_1a/v905_book_mark_crop.png 70x840 1/1 内容のみ（栞）"}
+  - {target: -, status: hypothesis, text: "| A DXT3 | alpha nibble 0..F、c0=`0xF800`(赤) c1=`0x001F`(青) 索引 `i%4` | alpha `i*17`、色 `(255,0,0)` / `(0,0,255)` / `(170,0,85)` / `(85,0,170)` | 16 画素すべて一致 |"}
+  - {target: -, status: hypothesis, text: "内容 1150x854 @ (1,0)、表示矩形 1152x856 の外に alpha>0 = 0"}
+  - {target: -, status: hypothesis, text: "- `book_background` の内容は左上 1150x854、表示矩形 1152x856 の外に alpha>0 は 0。"}
+  - {target: -, status: hypothesis, text: "- 停止条件2（`book_background` の透明余白）: **発火**。外接矩形 1150x854@(1,0) は 1152x856 と一致しない。"}
+  - {target: -, status: hypothesis, text: "- 紙の 1150x854 と 1152x856 の 2 px 差が「アーティストの 1 px 透明縁」か「別の矩形」かは未確定（画素は 1 px 縁が透明なことしか言わない）。"}
+値表: claims.tsv#45910-45934, targets.tsv
 
 # v905 — Book DDS 174 件を画素で測る（#273「ストレッチか UV クロップか」の前提）
 

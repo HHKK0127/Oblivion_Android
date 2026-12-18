@@ -120,6 +120,7 @@ claims:
   - {target: 0xa6b1f0, status: hypothesis, text: "- sentinel `-1e9`（`0xa6b1f0`）→ 実値 → `0` の 3 連続 SetFloat は、`_value_scrolled_to` の clamp（`min`/`max`）を使った **accumulator reset → absolute set** パルス:"}
   - {target: 0x58bee0, status: hypothesis, text: "- `marker._value_scrolled_to` = 上記 §bar の 1〜7 を実行（`0x58bee0` が式ノードを評価。演算子: add `0x58c427`, sub `0x58c438`, mul `0x58c449`, min `0x58c5c3`, max `0x58c5eb`; copy は `0x58c381` 系）"}
   - {target: 0x1C162, status: hypothesis, text: "0x1C162: rows 213, contentH 7465? → 213*35 = 7455; max = 7455 - 623 + 30 = 6862"}
+値表: claims.tsv#46431-46542, targets.tsv
 
 # v910 — scroll レイアウト（BOOK DATA flags 0x01）の仕様（XML＋命令）
 

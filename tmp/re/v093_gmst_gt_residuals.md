@@ -124,6 +124,7 @@ claims:
   - {target: 0xA283D0, status: hypothesis, text: "abs32(0xA283D0)=[('.text','0x981cb5')] abs32(0xA2F77C)=[('.text','0x981cbc')]"}
   - {target: 0xbd3765, status: hypothesis, text: "abs32 into run all sections = [('.bind','0xbd3765','0xa2f04f')] のみ"}
   - {target: 0xA2D000, status: hypothesis, text: ".text 4B in [0xA2D000,0xA2F780)=24, operand-valid=1"}
+値表: claims.tsv#5044-5159, targets.tsv
 
 # V93: GMST / GT 残点束3点（2026-10-25）
 

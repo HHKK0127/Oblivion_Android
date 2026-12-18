@@ -90,6 +90,7 @@ claims:
   - {target: 0x10, status: hypothesis, text: "- docs との不整合: **なし**（v433 の残点3件を一括確定）。**副次訂正**: v434_1/v434_2 で stride-0x10 ペア仮説を採ったが、v434_8 の raw dump で **flat stride4 と判明（訂正）**。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x28, status: hypothesis, text: "3. **新テーブル探索の決定打＝「stride と id run の組合せ census」**（stride-0x28×`id==index` で .data/.rdata 全走査）— 1本の probe で所有者を一撃特定できる。"}
   - {target: 0x24, status: hypothesis, text: "5. **stride 判定は候補横断比較＋直接 base アクセスの2系統で**（flat/0x24 の2系統併存を片方だけ見ると誤構造を書く＝本件 v434_1→v434_8 の訂正事例）。"}
+値表: claims.tsv#28689-28770, targets.tsv
 
 # v434 — id 0x00..0x0F 帯の所有者（script event table）と animation name 群の裁定（V-434-1..3 完遂・派生残点第26弾）
 

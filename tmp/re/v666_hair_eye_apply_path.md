@@ -323,6 +323,7 @@ claims:
   - {target: 3781af05, status: hypothesis, text: "- **実機値**（`docs/evidence/210/device.md`、commit `3781af05`）: Argonian Style 男女 4 / Eyes 1、WoodElf Style 男 18 女 13 / Eyes 3、Khajiit 女 4 男 5 / Eyes 1。"}
   - {target: 0x40, status: hypothesis, text: "- **fixture の導出**（`make_fixture_esm.py:124-126`）: `hair(0x40,0x01)`=bit0 → 男女両方、`hair(0x41,0x03)`=bit0+bit1 → female のみ、`hair(0x42,0x05)`/`hair(0x44,0x05)`=bit0+bit2 → male のみ、`hair(0x43,0x00)`=除外。→ **male 3（0x40/0x42/0x44）/ female 2（0x40/0x41）**。`race_decode_tests.cpp:343-346` の期待値と一致。"}
   - {target: 0x520017, status: hypothesis, text: "- **原典の食い違い**: `TODO.md` の `#210` 項（v638 由来）は性別ビットを **bit2/bit4** と記載。実際のバイトは `0x520017 test [esi+0x48],2`（bit1）/ `0x520011 test [esi+0x48],4`（bit2）＝ **bit1/bit2**。v638 の「bit2/bit4」は誤記（port のコメントも同系統）。→ 追補3 が正。"}
+値表: claims.tsv#36429-36743, targets.tsv
 
 # v666 裁定書 — chargen Hair/Eyes の適用経路・範囲外処理・0 件時・性別絞り（#211 R4）
 

@@ -130,6 +130,7 @@ claims:
   - {target: 0xB33B00, status: hypothesis, text: "4. [0xB33B00] obj（0x1C4B）の RTTI/vtable（ctor に直接 store 形なし＝サブ ctor 経由）（項目5 続き）。"}
   - {target: 0xB06144, status: hypothesis, text: "5. `NiTMapBase<TESForm*>` の [0xB06144] データ配列割当窓と +4 0x0002008D の意味（項目6 続き）。"}
   - {target: 0x3C, status: hypothesis, text: "6. [actor+0x3C] の actor 生成時書込 1 点収束・head 従属 obj([node+0xDC]) のクラス・byte[+0x1DB/0x1D5/0x1DA] 名目（項目2 続き）。"}
+値表: claims.tsv#19441-19562, targets.tsv
 
 # v268_opcode_gt_names15.md — opcode/GT 殘点 第15束（7件）
 

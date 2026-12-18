@@ -39,6 +39,7 @@ claims:
   - {target: 0x5BCDD0, status: hypothesis, text: "| V-587b-1 | `1`/`2` の Yes/No 対応: `0x5BCDD0` の `arg`（押下ボタン番号）と `[entry+0x60]`（flag）の対応、および `0x579C10` の `yes`/`no` 引数（arg4/arg5）が `[entry+?]` のどこへ保存されるか | 低 |"}
   - {target: 0x5BCDD0, status: hypothesis, text: "| V-587b-2 | `0x5BCDD0` の vtable 経由呼び出し元（MessageMenu のボタン通知ハンドラ） | 低 |"}
   - {target: 0xB0, status: hypothesis, text: "`v587_1`（`[reg+0xB0]` 書込み全走査＝imm 7件/reg 4件・singleton-head 分類・`0x5BC8B0` 内の `[+0x60]` 読取走査）／**`v587_2`（`0x5BC6B0`＝flag コピー実測・`0x5BCDD0`・`0x8DF420`＝レンダラ系と否定・callers）**。2本 EXIT=0。"}
+値表: claims.tsv#33237-33267, targets.tsv
 
 # v587 — V-587-1 クローズ: ダイアログ応答 `[+0xB0]` の書き手＝`0x5BC6B0`（登録 flag `[entry+0x60]` をコピー）＝`al` の 1/2 は登録 flag 由来（ai-todo #166 フォロー）
 

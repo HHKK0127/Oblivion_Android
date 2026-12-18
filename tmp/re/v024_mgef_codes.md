@@ -7,6 +7,49 @@ targets: 0x00000000, 0x417551, 0x418651, 0x68DA10, 0x9FEA90, 0x413A90, 0x417AF0,
 evidence: 本文参照
 created: 2026-10-23
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "> 作成日: 2026-10-23 / 手法: `push imm32`(opcode `0x68`) のバイト走査（int3 パディングを跨いで可）"}
+  - {target: -, status: hypothesis, text: "> セルフテスト: `bytes@0x504050`=`518b4c24188b5424` / `bytes@0x4FB580`=`578b7908` / `string@0xA7035C`=`.\\AI\\CombatController.cpp` = **3/3 PASS**"}
+  - {target: -, status: hypothesis, text: "> 3. **§4 の ctor 列はすべて0だが、これは読み取り方向のミス。** 登録形式は **`push <ctor>; push <fourcc>; call 0x68DA10`**（**ctor が fourcc の 5バイト前**）。正しい 23組の `code → ctor` は"}
+  - {target: -, status: hypothesis, text: "> `tmp\\re\\v35_mgef_code_table.csv` / `v035_mgef_code_report.md` を参照（例: CALM→0x691CA0、INVI→0x693FE0、SUDG→0x6A6890、LGHT→0x694A30 は SEH wrapper で本体 0x694420）。"}
+  - {target: -, status: hypothesis, text: "- s91 (`tmp\\re\\s91_magic_m3_mgef_dispatch.md`) は**登録テーブル `0x9FEA90`（23件）のみ**を扱い、"}
+  - {target: -, status: hypothesis, text: "ESM リーダ側の**効果定義テーブル（`0x417551` ほか）は未収録**だった。"}
+  - {target: -, status: hypothesis, text: "| `0x9FEAA0` | 23 | 効果クラス ctor の登録（23件、`call 0x68DA10` 経由） |"}
+  - {target: -, status: hypothesis, text: "| `0x417551` | 94 | ESM リーダ側 効果定義テーブル A（損傷/吸収/強化/回復 系の中心） |"}
+  - {target: -, status: hypothesis, text: "| `0x417AF0` | 69 | ESM リーダ側 効果定義テーブル B（精神/状態系 + 抵抗） |"}
+  - {target: -, status: hypothesis, text: "| `0x4180C9` | 31 | ESM リーダ側 効果定義テーブル C（抵抗/治癒 + Z\\* 名空間） |"}
+  - {target: -, status: hypothesis, text: "| `0x418651` | 23 | ESM リーダ側 効果定義テーブル D（Command 系 + BA\\*/BW\\*/MY\\*） |"}
+  - {target: -, status: hypothesis, text: "| `0x6126B0` | 21 | 補助: 強化/抵抗の別系統（21件） |"}
+  - {target: -, status: hypothesis, text: "| `0x613880` | 0 | 補助: 回復/強化の別系統（6件） |"}
+  - {target: -, status: hypothesis, text: "| `0x68EA50` | 0 | 補助: 治癒/吸収（10件） |"}
+  - {target: -, status: hypothesis, text: "## 4. 登録テーブル `0x9FEA90`（23件）— s91 と23/23一致"}
+  - {target: -, status: hypothesis, text: "| 1 | CALM | `0x9FEAB5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 2 | CHML | `0x9FEAD5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 3 | COCR | `0x9FEAF5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 4 | COHU | `0x9FEB15` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 5 | DARK | `0x9FEB35` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 6 | DEMO | `0x9FEB55` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 7 | DTCT | `0x9FEB75` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 8 | DIAR | `0x9FEB95` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 9 | DIWE | `0x9FEBB5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 10 | DSPL | `0x9FEBD5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 11 | FRNZ | `0x9FEBF5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 12 | INVI | `0x9FEC15` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 13 | LGHT | `0x9FEC35` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 14 | LOCK | `0x9FEC55` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 15 | NEYE | `0x9FECE5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 16 | OPEN | `0x9FED05` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 17 | PARA | `0x9FED25` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 18 | REAN | `0x9FED45` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 19 | STRP | `0x9FED65` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 20 | SUDG | `0x9FED85` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 21 | TELE | `0x9FEDA5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 22 | TURN | `0x9FEDC5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "| 23 | VAMP | `0x9FEDE5` | `0x00000000` |"}
+  - {target: -, status: hypothesis, text: "## 5. 表 `0x417551` の並び（規則性の証拠）"}
+  - {target: -, status: hypothesis, text: "2. `BA*`/`BW*`/`MY*` 名空間（13 種）の帰属 — Command 系テーブル `0x418651` に混在。"}
+  - {target: -, status: hypothesis, text: "3. `ESM-tag-or-other`（0 種）からの MGEF コードの二次分離（`cmp` 分岐側 `0x413A90` と対応付ける等）。"}
+値表: claims.tsv#922-962, targets.tsv
 
 # V24 — MGEF fourcc コード空間の確定と名空間区分 (Oblivion.exe v1.2.0416)
 

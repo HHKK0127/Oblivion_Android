@@ -40,6 +40,7 @@ claims:
   - {target: 0x94, status: hypothesis, text: "- （継続）V-626-2（`menu+0x94` の読み手）/ V-626-3（item builder と template）。"}
   - {target: 0xE8, status: hypothesis, text: "- probe **u90_1**（builder 前方走査で `edi` 追跡＝`Character[0xE8]`）。"}
   - {target: 0x5C93F0, status: hypothesis, text: "- probe 追加（`0x5C93F0` 本体＝counter +2 と item index `push imm`、`ret N` 一覧、`push imm` 全列挙）。"}
+値表: claims.tsv#34863-34894, targets.tsv
 
 # v628 — V-625-1: `0x5C4340` の引数対応と 21 サイトの引数出所（id は未確定）
 

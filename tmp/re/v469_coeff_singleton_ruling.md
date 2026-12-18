@@ -24,6 +24,7 @@ claims:
   - {target: 0xB35EB8, status: hypothesis, text: "- 妥当性チェック: ①`-1.0`⇔`(float)` cast⇔`elem[10] × (-1)` — ②4-dword 連続書き（`0xB35EB8/BC/C0/C4`）⇔16byte header 構造 — ③`push 0x3C; call 0x401F00`⇔alloc 0x3C（v468 の `FUN_00401F00(0x10)` と同系）— ④`virtual+0xD8`⇔`+0xD8` slot 使用 — ⑤docs mentions 13件⇔複数 fn が使用 — **五方向矛盾なし**。"}
   - {target: 0x401F00, status: hypothesis, text: "2. **singleton の特定は「4-dword 連続書き込み」＋「alloc サイズ付き `call 0x401F00`」の2証拠**（header 構造と確保サイズが揃う）。"}
   - {target: 0x44B9E4, status: hypothesis, text: "3. **`or eax, <addr>` は「アドレスをビット演算で混ぜる」mid-instruction 偽陽性の典型**（`0x44B9E4: or eax, 0xb35eb8` は `push 0xa38154` の一部と誤decode）— **byte-pattern ref は forward decode の整合で裏取る**（v446 の教訓再現）。"}
+値表: claims.tsv#29828-29843, targets.tsv
 
 # v469 — 係数 `-1.0` 確定と `DAT_00B35EB8` singleton の裁定（V-469-1..3 完遂・旧残点 V-406-3 継続第6弾）
 

@@ -85,6 +85,7 @@ claims:
   - {target: 0xa73b7c, status: hypothesis, text: "- zword: `resolve_data 0xa73b7c`（slot 0x170 = `0x4d9b40`）、`decompile 0x4d9b40`（`mov eax,[ecx+0x1c]; ret`）"}
   - {target: 00000014, status: hypothesis, text: "- 外部照合: UESP \"Oblivion:Bendu Olo\"（RefID 00000014 / BaseID 00000007 / Class CharactergenClass）。xOBSE `obse/obse/GameForms.h`（TESForm `refID // 00C`、TESNPC `npcClass // 104`、`skillLevels[0x15] // 0EC`、`kChanged_TESNPC_EC_15 = 0x200`）、`GameObjects.h`（`TESObjectREFR::baseForm // 01C`）。"}
   - {target: 0x104, status: hypothesis, text: "- **#16 への含意（1 行）**: 変化ガードの class 比較（`[[npcBase+0x104]+0xC]` vs `0xB37D00`）に加え、`FUN_005222d0` は `[npcBase+0xc]==0x7`（プレイヤーNPC formID = 0x00000007）で「プレイヤーかつ既定クラスのまま」を別途判定する。port は `npcClass.formID == iClassCharactergenClass` に併せて `npcBase.formID == 0x00000007`（isPlayer）を持つ。"}
+値表: claims.tsv#43173-43249, targets.tsv
 
 # v783 — `0x522303 cmp [edi+0xc],0x7` と `0x5e3320` vfunc_0x170 の同定
 

@@ -16,6 +16,7 @@ claims:
   - {target: 0x591C50, status: hypothesis, text: "| **V-577-1** | **矛盾解消 (c)＋entity id push 経路**: ①`0x591C50` 呼び出し側の push 列実測（`[esp+4]`=a1 と `ret 0xc` 規約の最終確認・`0x58B040` resolver の id を直接 push する場所＝`0x58D2F0` 後続の完全 decode）②`0x58BEE0`（連番テンプレ展開）の open 経路接続 | **中**（V-576-1 を再定義して継承） |"}
   - {target: 0x714240, status: hypothesis, text: "| V-577-2 | 新規 hit `0x714240`（`call [reg+0x14]` の SIB 形式・0x71 帯）の同定 | 低 |"}
   - {target: 0x42703E, status: hypothesis, text: "`v577_1`（`0x42703E` の境界探索＝back=0 偽命令検出・head ウィンドウ）／**`v577_2`（head `0x426A90` から線形368 insn で `0x42703D: jmp 0x427FE4` を到達＝決定打）**／**`v577_3`（`ff /2` 全 modrm+SIB+disp 完全列挙＝raw 6,945 候補→capstone 検証282件・UI=0件）**／`v307_verify.py`（ハーネス復旧検証3件）。全 EXIT=0。"}
+値表: claims.tsv#33046-33053, targets.tsv
 
 # v577 — V-576-1 の (a)(b) 解消: `0xFA2` 3件目は `jmp` オペランド・`ff /2` 全エンコードで UI=0件、および probe ハーネス2回目の消失と復元（ai-todo #166 フォロー）
 

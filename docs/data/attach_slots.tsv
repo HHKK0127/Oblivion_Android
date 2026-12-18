@@ -1,0 +1,17 @@
+slot	slot_name	bmdt_bit	attach_index	attach_node	human_node	beast_node	source
+0	Head	0x0001	0	Bip01 Head	True	True	tmp/re/v936_attach_nodes.md
+1	Hair	0x0002	0	Bip01 Head	True	True	tmp/re/v936_attach_nodes.md
+2	UpperBody	0x0004	-1				tmp/re/v936_attach_nodes.md
+3	LowerBody	0x0008	-1				tmp/re/v936_attach_nodes.md
+4	Hand	0x0010	-1				tmp/re/v936_attach_nodes.md
+5	Foot	0x0020	-1				tmp/re/v936_attach_nodes.md
+6	RightRing	0x0040	1	Bip01 R Finger1	True	True	tmp/re/v936_attach_nodes.md
+7	LeftRing	0x0080	2	Bip01 L Finger1	True	True	tmp/re/v936_attach_nodes.md
+8	Amulet	0x0100	-1				tmp/re/v936_attach_nodes.md
+9	Weapon	0x0200	3	Weapon	True	True	tmp/re/v936_attach_nodes.md
+10	BackWeapon	0x0400	4	BackWeapon	True	True	tmp/re/v936_attach_nodes.md
+11	SideWeapon	0x0800	5	SideWeapon	True	True	tmp/re/v936_attach_nodes.md
+12	Quiver	0x1000	6	Quiver	True	True	tmp/re/v936_attach_nodes.md
+13	Shield	0x2000	7	Bip01 L ForearmTwist	True	True	tmp/re/v936_attach_nodes.md
+14	Torch	0x4000	8	Torch	True	True	tmp/re/v936_attach_nodes.md
+15	Tail	0x8000	-1				tmp/re/v936_attach_nodes.md

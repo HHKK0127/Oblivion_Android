@@ -9,6 +9,28 @@ alias_of: v280
 id_prev: v280
 created: 2026-11-05
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "0x009F0D50: 68 a8e1a500 push 0xa5e1a8 ; \"You will gain +10 in all specialization skills. ...\""}
+  - {target: -, status: hypothesis, text: "0x009F0D55: 68 94e1a500 push 0xa5e194 ; \"sSpecialization\" <-- 直接 push（abs32 = 0x9F0D56）"}
+  - {target: -, status: hypothesis, text: "0x009F0D5A: b9 4086b300 mov ecx, 0xb38640"}
+  - {target: -, status: hypothesis, text: "0x009F0D5F: e8 0c8da2ff call 0x419A70 ; FUN_00419a70 = Setting 構築 + FUN_00412d30 = map.insert(0xB35574)"}
+  - {target: -, status: hypothesis, text: "0x009F0D64: 68 a013a200 push 0xa213a0 ; destructor thunk"}
+  - {target: -, status: hypothesis, text: "0x009F0D69: e8 4612f9ff call 0x981FB4 ; atexit 登録"}
+  - {target: -, status: hypothesis, text: "0x009F0D6E: 59 pop ecx"}
+  - {target: -, status: hypothesis, text: "0x009F0D6F: c3 ret"}
+  - {target: -, status: hypothesis, text: "- この 0x20 ブロックは .rdata の関数ポインタ表スロット **0xA2A1BC = 0x9F0D50** に格納され、**起動時の初期化テーブル走査（v093 §c の 0x981C6B ループ）から呼ばれる**ため実行時に到達する。"}
+  - {target: -, status: hypothesis, text: "- `push@0x9F0D55` の imm32 = `0x00A5E194` ✓"}
+  - {target: -, status: hypothesis, text: "- `@0xA5E194` の実バイト列 = `b'sSpecialization\\x00'` ✓"}
+  - {target: -, status: hypothesis, text: "- `abs32(0xA5E194)` = .text の **1 件のみ = 0x9F0D56** ✓（部分文字列 `0xA5D55D` は 0 件）"}
+  - {target: -, status: hypothesis, text: "| 項目 | v081 記載 | 実測（.rdata 定数 **0x400E00**） |"}
+  - {target: -, status: hypothesis, text: "| .rdata 定数 | 0x4009D0（**誤り**、差 0x430） | **0x400E00** |"}
+  - {target: -, status: hypothesis, text: "| 「byte 0x73 長文字列の一部」 | 0xA5D12D | **0xA5D55D**（含む C 文字列 `sClassSpecialization` @0xA5D558） |"}
+  - {target: -, status: hypothesis, text: "| 「独立 null 終端」 | 0xA5DD64 | **0xA5E194**（`sSpecialization\\0` 独立） |"}
+  - {target: -, status: hypothesis, text: "- v081 の 2 VA は file offset 0x65C32D / 0x65CF64 に相当し、どちらも無関係な英文（`b'- there are limits…'` / `b'est Items from your Inventory.\\x00'`）。"}
+  - {target: -, status: hypothesis, text: "sSpecialization cands: ['0xa5d55d', '0xa5e194']"}
+  - {target: -, status: hypothesis, text: "abs32(0xA5E194) : [('.text', '0x9f0d56')]"}
+  - {target: -, status: hypothesis, text: "- なし（依頼1の範囲は完全に確定）。v081 が定数を 0x4009D0 とした原因の特定は v093 残点4のまま（軽微・記録のみ）。"}
+値表: claims.tsv#49698-49717, targets.tsv
 
 # v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v093-bundle 2026-11-05）
 

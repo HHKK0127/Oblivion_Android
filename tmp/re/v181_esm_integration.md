@@ -7,6 +7,46 @@ targets: 0x0011, 0x001D, 0x001C, 0x00040000, 0x23880D9, 0x789C, 0xB333A0, 0x0000
 evidence: 本文参照
 created: 2026-10-29
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| （V 系補助）`tmp/re/v035_mgef_code_report.md` §2 | — | XXXX 例外 1 件（WRLD 内 @0x23880D9、XXXX size=4 real=70,200 → OFST @0x2388155） |"}
+  - {target: -, status: hypothesis, text: "- **Tamriel (0x0000003C)** = Cyrodiil ルート（WNAM なし）。子: 都市 Bruma 0x1C318 / Bravil 0x1C319 / Anvil 0x1C31A / Leyawiin 0x1C31B / Cheydinhal 0x1C31C / Skingrad 0x1C31D / Kvatch（3 formID: 0x32AFE/0x5CF61/0x71F7C）/ Chorrol 0x3633E、IC 地区 0x2C107–0x2C10F + 0x4A250/0x4A251、EmptyWorld 0x568F、TestEndGame 0x38D48 等。"}
+  - {target: -, status: hypothesis, text: "- **Realm of Sheogorath (0x00009F18)** = SI ルート（WNAM なし）。子: The Fringe 0x11F7B / Bliss 0x11F7D / Crucible 0x11F7E / Palace Grounds 0x122E5 / Vitharn Bailey 0x14D44（全て WNAM=0x9F18）。"}
+  - {target: -, status: hypothesis, text: "- WRLD ハンドラ slot 8 = 0x44E401（alloc 0xE0=224 B / ctor 0x4F2A10 / vtable 0xA4829C / グローバルリスト [0xB33AA0]）。"}
+  - {target: -, status: hypothesis, text: "- サブレコード仮想関数 vtable[7] = 0x4F1E70。**NAM0 = min/max bounds（f32×4、圧縮時 extra）/ NAM9 = center/extra（f32×4）/ NAM2 = u32 / DATA = flags byte / WNAM = parent WRLD FormID / CNAM = climate FormID / SNAM = sound FormID / OFST = alloc+fill バッファ**。"}
+  - {target: -, status: hypothesis, text: "| （s 系土台）`tmp/re/s72_navm.md` + `s72_navm_a1..a50` | 50 プローブ | NAVM/PathingSystem（NavMeshManager 0xB333A0 等） |"}
+  - {target: -, status: hypothesis, text: "**LAND（31,823 件・EXE slot 9 / ctor 0x4C4C00）**"}
+  - {target: -, status: hypothesis, text: "- LAND ↔ CELL は 1:1（**外装セルのみ**）。紐付け 0x4CE3C0 → new(0x28B) → リンク 0x4BFDC0、CELL+0x40 に格納。"}
+  - {target: -, status: hypothesis, text: "**REFR（1,025,617 件 + ACHR 2,190 + ACRE 1,473・EXE slot 6 / ctor 0x4DB260）**"}
+  - {target: -, status: hypothesis, text: "- NAME = 配置ベース FormID、XSCL = scale float、XTEL/XOWN/XPRM 等は汎用ストア 0x4259E0 経由。"}
+  - {target: -, status: hypothesis, text: "- FLAG_COMPRESSED = 0x00040000（flags bit18）。ボディ先頭 u32 = decompressedSize、以降 zlib ストリーム（ヘッダ 0x789C、windowBits 15+32）。**400 件テストで解凍 100% 成功・declen 一致・失敗 0**。圧縮レコード総数 = **41,789 件**（v035 計測）。"}
+  - {target: -, status: hypothesis, text: "- NavMeshManager 0xB333A0 / ローダ 0x5F90 系 / pathfinding dispatch 0x68C000・0x68C600 / hkp_path 0x6A8000 系。NAVM レコード自体の ESM 走査統合は Phase 3 継続（TODO M7 行）。"}
+  - {target: -, status: hypothesis, text: "| `tmp/re/copilot_archive/scda_probe.py`〜`scda_probe4.py`（4 本）+ 出力 4 件 | — | SCDA ブロック構造の逐步確定（prologue/tail/0x001C 例外） |"}
+  - {target: -, status: hypothesis, text: "- **SCDA 形式（確定）**: `[u16 opcode][u16 argLength][argLength bytes]`（advance = 4 + argLength）、例外 **0x001C は固定 4 B**（argLength 無視）。prologue = `1d 00 00 00`（0x001D）、terminator = `11 00 00 00`（0x0011）。**2,393/2,393 スクリプト完走**。72 スクリプトは prologue のみ。"}
+  - {target: -, status: hypothesis, text: "- **141 distinct / Σ(count) = 63,235（tail 除外慣例）**。バンド別: 0x00xx = 50,573 / 0x10xx = 11,413 / 0x11xx = 1,249 命令。"}
+  - {target: -, status: hypothesis, text: "- 主要 opcode: 0x0015 (12,098) / 0x0016 (10,480) / 0x0019 (10,530) / 0x0011 (2,023) / 0x001D (2,321) / 0x001C (5,647) / 0x0010 (4,344) 等。"}
+  - {target: -, status: hypothesis, text: "- **script_disasm.cpp 連動（表側）**: opid 名称・handler は `docs/SCRIPT_OPCODE_TABLE.md`（638 行・V77–V84）と §67.6 台帳（480 opid）で大半確定。スロット表 0xB0AF48 / stride 0x28 / 532 エントリ。"}
+  - {target: -, status: hypothesis, text: "- `0x0011`: 2,023（excl）→ **4,344**（incl = 2,023 + 2,321 tail）"}
+  - {target: -, status: hypothesis, text: "- `0x001D`: 2,321（excl）→ **2,393**（incl = 2,321 + 72 prologue-only）"}
+  - {target: -, status: hypothesis, text: "- 残る 110 行は tail が 0x0011 固定のため両慣例で同一（更新不要）。Σ incl = 65,628（plan.md / RE_EXE_REPORT.md 記載値と一致）。"}
+  - {target: -, status: hypothesis, text: "- **N9**: 「末尾 4 B = 0x0011」は **SCPT 専用の不変条件**。QUST/INFO ブロック（result script）には tail が存在しない（先頭命令も 0x001D ではない）。QUST/INFO の検証式は framing 完走 + 先頭/末尾ヒストグラム。"}
+  - {target: -, status: hypothesis, text: "- DATA フィールド: off4 = baseCost float / off8 = actorValue u32 / off12 = school u32 / off16 = flags u32。flags 分布: 0xFFFFFFFF × 104 / 0x40 × 35 / その他 6 種各 1。"}
+  - {target: -, status: hypothesis, text: "- **EXE 登録 23 組**: `push <ctor>; push <fourcc>; call 0x68DA10`（ctor が fourcc の 5 B 前）。23/23 が s91 と完全一致（CALM→0x691CA0 / INVI→0x693FE0 / SUDG→0x6A6890 / LGHT・REAN・TELE は SEH 付き new-wrapper で本 ctor 別体 等）。"}
+  - {target: -, status: hypothesis, text: "- **未登録 122 種の disposition**: cmp_branch 8（ABAT DGAT DRAT FOAT REAT ABSK DRSK FOSK、0x413A90 の分岐）+ default_path 114（reader テーブル F0–F4 登録あり・専用 ctor なし＝汎用 ActiveEffect 経由）+ undetermined 0。**全 145 code が EXE 内に参照を持つ**。"}
+  - {target: -, status: hypothesis, text: "- MGEF+0x68 = DATA ブロック+0x10（0x416100 MGEF_Reader）は **W3-4 で確定済み**（TODO G2 行 2026-10-21）。"}
+  - {target: -, status: hypothesis, text: "**WATR（23 件・全非圧縮・EXE ローダ 0x4EDF20 / ctor 0x4EDE40・Form 0xAC=172 B）**"}
+  - {target: -, status: hypothesis, text: "- サブレコード: EDID / DNAM / MODL / MODB / MODT / **NAM0 160 B** / FNAM 16 B / HNAM 56 B / SNAM 8 B（サウンド FormID 連結リスト）/ **GNAM 12 B = FormID×3 [self, night, underwater]** / **MNAM = サブタイプ（0x00 通常 / \"lava\" 溶岩）** / **ANAM = 不透明度 0–100** / **TNAM = 実テクスチャパス**（CNAM は ESM に出現せず、TNAM が実質 CNAM 代替）/ **DATA 102 B = 25 floats + 2 B pad**。"}
+  - {target: -, status: hypothesis, text: "- FNAM: 0x02 通常水 / 0x01 溶岩・油 / 0x00 血液等。ANAM 実測: 100（標準）/ 95（CamoranLava, XPBlood 等）/ 87（SE 系）/ 85（DungeonWater, SewerWater, OblivionOil01）/ 65（CamoranLava02）。"}
+  - {target: -, status: hypothesis, text: "- GNAM 実測: DefaultWater (0x18) → DefaultWaterNight (0x84D0) → DefaultUnderwater (0x84D1)。SE 系は 0 連鎖（独立）。"}
+  - {target: -, status: hypothesis, text: "- コンソール（0xA4CF38–0xA4D008）: set water opacity/reflectivity amount/frequency/amplitude/direction。"}
+  - {target: -, status: hypothesis, text: "- WTHR = **37 件**（EXE slot 2 / idx45、ctor 0x4EE7C0、Form 0x148=328 B）。CLMT = **19 件**（slot 2 / idx46、ctor 0x4BEC50、Form 0x58 B）。"}
+  - {target: -, status: hypothesis, text: "- EXE 側 GMST 登録 = **2,304 件**（f 992 / s 1,085 / i 227、static 2,056 / dyn 248）。registrar: 0x41BAE0（float、992）+ 0x419A70（int/string、1,312）= 2,304 全数一致。slot 範囲 0x00B33460–0x00B3B7C8。"}
+  - {target: -, status: hypothesis, text: "- FLAG_COMPRESSED = 0x00040000（flags bit18）。ボディ先頭 u32 = decompressedSize、以降 zlib ストリーム（標準ヘッダ 0x789C、windowBits 15+32）。"}
+  - {target: -, status: hypothesis, text: "- STAT は EXE Log+Skip slot 14（0x44E5A5）→ Form は生成されるが size=0 でサブレコード読み（0x447050）が進まず**無限ループ**の恐れ。圧縮の有無は無関係（size 判定が先）。"}
+  - {target: -, status: hypothesis, text: "| 7-e | WRLD 内 XXXX 例外の再確認 | WRLD@0x23880D9 の XXXX(size=4, real=70,200)→OFST が walker で再現するか | `v035` §2 |"}
+  - {target: -, status: hypothesis, text: "- **失敗メカニズム**: パーサー（0x44DCF0）がスタブ判定なしで第 1 パス（0x450080: FormID 事前登録）/ 第 2 パスで 85 B 超えを読み込み、EOF で read()=0 → parse failed。"}
+  - {target: -, status: hypothesis, text: "| 8-c | DLC SCPT 653 ブロックの構造仮説 | ESM と同じ prologue(0x001D)/tail(0x0011) 構造を持つという仮説を framing 完走で検証（v176 §9: DLC SCPT 行）。破れは新規事実として記録 | `v176` §9 |"}
+  - {target: -, status: hypothesis, text: "| R-c | v176 N8 の 12 ファイル 16 箇所（incl 慣例注記 + 0x0011/0x001D 2 行更新）は F1 バッチ待ち（本タスク未編集） | 中 | F1 バッチ |"}
+値表: claims.tsv#11291-11328, targets.tsv
 
 # v181_esm_integration.md — 束A: ESM 統合ドキュメント化（Q1–Q6 統合 + Q7/Q8 仕様）
 

@@ -33,6 +33,7 @@ claims:
   - {target: 0x4B4F4C42, status: hypothesis, text: "- 妥当性チェック: ①`0x4B4F4C42`⇔`'BLOK'`（ESM block）⇔LoadGame error 文言 — ②`index-8<4`⇔AV8..11＝Health/Magicka/Fatigue/Encumbrance（v447 AV table）— ③`[esi+0x24]`⇔`TESActorBaseData`（v448）⇔`call 0x4676b0`（TESActorBaseData reset family 帯）— ④imm0 hits⇔v449 の「別 fn」推定（書手は reg-src）— **四方向矛盾なし**。"}
   - {target: 0x678, status: hypothesis, text: "1. **ESM ブロックシグネチャ定数（`'BLOK'` 等の 4-char dword）が fn identity の強い錨** — error 文言の `.cpp` パスとセットで identity が即決する（`TESActorBaseData.cpp` line `0x678`）。"}
   - {target: 0x24, status: hypothesis, text: "3. **init/reset chain は `lea ecx,[esi+off]; call` の列を並べれば subobject リストが図に出る**（`+0x24`＝TESActorBaseData が既知なら中核が特定できる）。"}
+値表: claims.tsv#29358-29382, targets.tsv
 
 # v450 — LoadGame/AV fetch/init-chain の裁定（V-450-1..3 完遂・旧残点群移行第4弾）
 

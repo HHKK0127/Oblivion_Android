@@ -213,6 +213,7 @@ claims:
   - {target: 005A8710, status: hypothesis, text: "4. （低）HUD ラベル末尾 DOOR/BoundObject/ArrowProjectile 追加列（`FUN_005A8710` band）と `[0xB3B33C]`/`[0xB3B350]` シングルトンの初期化書手・RTTI。"}
   - {target: 0x164, status: hypothesis, text: "5. （低）type 体系関連: `vt[0x164]` 返り値 +0xC4/`FUN_004711F0/4706E0/472EA0/477E50`（BSAnim 推定帯）の RTTI・[0xB3F9A8/B/F] の 3 float 名称。"}
   - {target: 0x4129C1, status: hypothesis, text: "6. （低）ALCH flags bit0 set/clear スタブ（0x4129C1 帯）の vtable 帰属と実呼び出し有無。"}
+値表: claims.tsv#17936-18140, targets.tsv
 
 # v256_opcode_gt_names12.md — opcode/GT 殘点 第12束（V-242-1..11）
 

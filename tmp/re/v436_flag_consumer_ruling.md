@@ -57,6 +57,7 @@ claims:
   - {target: 0x40D800, status: hypothesis, text: "- docs との不整合: **①`docs/Oblivion_decompiled.c` に function 欠落（`0x40D800..0x40F640` 帯に annotation 0 件）— dump call `0x40DEFC` を含む fn が docs に無い [確定(不整合)]**／**②v435 ruling の「`FUN_0040d4d0`＝console command handler [推定高]」は撤回**（body は `TestCameraPath` 連番ディレクトリ作成＝camera-path test debug tick [推定高]）／**③v435 ruling の「`0xB108EC` に5 group＋16 key が混在」は撤回**（隣接2配列）。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x10, status: hypothesis, text: "1. **flag/byte field の consumer 特定は「全 .text の該当 byte-pattern census → context decode で record-base のみ選別」** — 143件の `cmp byte [reg+0x10],0` の中から record を見るのは context（直前の `mov eax,[eax+0x14]`＝arg pool 読み）で判別できる。"}
   - {target: 0x31, status: hypothesis, text: "2. **consumer の第2引数（ecx 等）まで遡ると flag の語義が確定する** — `byte[+4]-0x31<=2` ゲートが「reference object の型判定」だと分かれば flag＝「reference 必要」と一撃で決まる。"}
+値表: claims.tsv#28849-28897, targets.tsv
 
 # v436 — record flag consumer・name 配列の分離・dump fn 帰属の裁定（V-436-1..3 完遂・派生残点第28弾）
 

@@ -37,6 +37,7 @@ claims:
   - {target: 0x5C, status: hypothesis, text: "1. **call site の arity（引数の数）が vtable slot の同定に効く** — L498845 の「3引数」が4候補の `+0x5C` を1 probe で絞った（**fn の signature を先に確定してから slot を当てる**）。"}
   - {target: 0x4C, status: hypothesis, text: "2. **hash function の機械形（`div [reg+N]`→余り返し）は map class の即同定素材** — `NiTMapBase` の `+0x4C` が hash modulo と分かれば、その class の `+0x4C` が key→index の役割と分かる。"}
   - {target: 0xA28000, status: hypothesis, text: "3. **image 中身の1 dword で「静的 vtable か runtime object か」が即判定できる** — 0xA28000..0xB00000（vtable 範囲）外＋乱数＝runtime（**static object なら image に ptr が残る**）。"}
+値表: claims.tsv#29621-29649, targets.tsv
 
 # v460 — `*(manager+0x30)`＝NiTStringTemplateMap 候補・singleton image 不定・hash fn の裁定（V-460-1..3 完遂・旧残点群消化第4弾）
 

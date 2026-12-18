@@ -66,6 +66,7 @@ claims:
   - {target: 0x8C, status: hypothesis, text: "- 前提: v740（分岐 A/B）、v739（E−0x8C read）、v724（font 表 `+0x14`）、v733（trait 名）。"}
   - {target: 0xFD8, status: hypothesis, text: "- 本便: `trait_names.tsv`（0xFD8=ishtml / 0xFCB=width / 0xFCA=height / 0xFEF=pagecount）、`0xA2FAA8`=0.0（probe）、`0x578C10` 本体（probe）、`0x58CA00` 本体（probe）、`0x57D7A0`（probe）、`0x592680`（E−0x9C 正規化位置）。"}
   - {target: 0xFCB, status: hypothesis, text: "- **canon/port 更新: 正規化は非対称。幅は分岐 B で生値が `0xFCB` に入る。分岐 B の早期終了は死コード。**"}
+値表: claims.tsv#40973-41030, targets.tsv
 
 # v741 — 分岐条件の構成要素を閉じる
 

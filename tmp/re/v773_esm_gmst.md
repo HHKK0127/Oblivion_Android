@@ -7,6 +7,391 @@ targets: 0x00000000, 0x00000001, 0x000008c3, 0x00000f4e, 0x00000f4f, 0x00000f50,
 evidence: 本文参照
 created: 2026-12-09
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- ファイル先頭 16 B: `TES4` + dataSize=744 + flags=0x00000001 + formID=0x00000000。直後に `HEDR`（= offset 20）。"}
+  - {target: -, status: hypothesis, text: "| `sMiscSEBounty` | s | 'Shivering Isles Bounty:' | 0x00045d2f |"}
+  - {target: -, status: hypothesis, text: "| `fDialogSpeachDelay` | f | 0.15000000596046448 | 0x000181a5 |"}
+  - {target: -, status: hypothesis, text: "| `fClothingJewelryBase` | f | 5.0 | 0x00018143 |"}
+  - {target: -, status: hypothesis, text: "| `fWeatherFlashDuration` | f | 0.30000001192092896 | 0x0000ce32 |"}
+  - {target: -, status: hypothesis, text: "| `fWeatherFlashAmbient` | f | 0.05000000074505806 | 0x0000ce31 |"}
+  - {target: -, status: hypothesis, text: "| `iMagicMaxPotionsMaster` | i | 4 | 0x0000cbd9 |"}
+  - {target: -, status: hypothesis, text: "| `iMagicMaxPotionsJourneyman` | i | 4 | 0x0000cbd8 |"}
+  - {target: -, status: hypothesis, text: "| `iMagicMaxPotionsExpert` | i | 4 | 0x0000cbd7 |"}
+  - {target: -, status: hypothesis, text: "| `iMagicMaxPotionsApprentice` | i | 4 | 0x0000cbd6 |"}
+  - {target: -, status: hypothesis, text: "| `iMagicMaxPotionsNovice` | i | 4 | 0x0000cbd5 |"}
+  - {target: -, status: hypothesis, text: "| `fAISocialRadiusToTriggerConversation` | f | 1800.0 | 0x0000c6c1 |"}
+  - {target: -, status: hypothesis, text: "| `fMasserAngleFadeEnd` | f | 75.0 | 0x0000c632 |"}
+  - {target: -, status: hypothesis, text: "| `fMasserAngleFadeStart` | f | 60.0 | 0x0000c631 |"}
+  - {target: -, status: hypothesis, text: "| `fMasserAngleShadowEarlyFade` | f | 4.0 | 0x0000c630 |"}
+  - {target: -, status: hypothesis, text: "| `fSecundaAngleShadowEarlyFade` | f | 4.0 | 0x0000c62f |"}
+  - {target: -, status: hypothesis, text: "| `fSecundaAngleFadeStart` | f | 80.0 | 0x0000c62e |"}
+  - {target: -, status: hypothesis, text: "| `fSecundaAngleFadeEnd` | f | 65.0 | 0x0000c62d |"}
+  - {target: -, status: hypothesis, text: "| `iMasserSize` | i | 100 | 0x0000c56c |"}
+  - {target: -, status: hypothesis, text: "| `fSpellCastingDetectionMod` | f | 20.0 | 0x0000c1db |"}
+  - {target: -, status: hypothesis, text: "| `fDistanceProjectileExplosionDetection` | f | 600.0 | 0x0000bde5 |"}
+  - {target: -, status: hypothesis, text: "| `iNumberActorsInCombatPlayer` | i | 10 | 0x0000aa07 |"}
+  - {target: -, status: hypothesis, text: "| `iCrimeGoldJailBreak` | i | 50 | 0x0000aa00 |"}
+  - {target: -, status: hypothesis, text: "| `sVarlaStoneMessage` | s | \"You have used a Varla Stone's power to restore your enchanted items' charge, and now it is gone.\" | 0x0000a9ee |"}
+  - {target: -, status: hypothesis, text: "| `fTorchLightLevelMorning` | f | 0.800000011920929 | 0x0000c3d7 |"}
+  - {target: -, status: hypothesis, text: "| `fTorchLightLevelNight` | f | 0.800000011920929 | 0x0000c3d6 |"}
+  - {target: -, status: hypothesis, text: "| `fLockPickAutoBase` | f | 45.0 | 0x0000c326 |"}
+  - {target: -, status: hypothesis, text: "| `fPickPocketActorSkillMult` | f | 0.6000000238418579 | 0x0000aa93 |"}
+  - {target: -, status: hypothesis, text: "| `fPickPocketMaxChance` | f | 85.0 | 0x0000aa92 |"}
+  - {target: -, status: hypothesis, text: "| `fPickPocketTargetSkillMult` | f | -0.6000000238418579 | 0x0000aa91 |"}
+  - {target: -, status: hypothesis, text: "| `fDetectionSneakLightMod` | f | -5.0 | 0x0000aa64 |"}
+  - {target: -, status: hypothesis, text: "| `fLockPickAutoDifficulty` | f | 0.30000001192092896 | 0x000097a8 |"}
+  - {target: -, status: hypothesis, text: "| `fDetectionCommentTimer` | f | 30.0 | 0x00009709 |"}
+  - {target: -, status: hypothesis, text: "| `fPotionT2AleDurMult` | f | -0.019999999552965164 | 0x00005151 |"}
+  - {target: -, status: hypothesis, text: "| `fPotionT3AleMagMult` | f | -0.019999999552965164 | 0x00005146 |"}
+  - {target: -, status: hypothesis, text: "| `sAddItemtoSpellList` | s | 'added.' | 0x000086c9 |"}
+  - {target: -, status: hypothesis, text: "| `sVampireFeedQuestion` | s | 'What would you like to do with this person?' | 0x000086b7 |"}
+  - {target: -, status: hypothesis, text: "| `iSoulLevelValuePetty` | i | 150 | 0x00007e9b |"}
+  - {target: -, status: hypothesis, text: "| `iSoulLevelValueLesser` | i | 300 | 0x00007e9a |"}
+  - {target: -, status: hypothesis, text: "| `iSoulLevelValueGreater` | i | 1200 | 0x00007e99 |"}
+  - {target: -, status: hypothesis, text: "| `iSoulLevelValueGrand` | i | 1600 | 0x00007e98 |"}
+  - {target: -, status: hypothesis, text: "| `iSoulLevelValueCommon` | i | 800 | 0x00007e97 |"}
+  - {target: -, status: hypothesis, text: "| `fRepairArmorerMult` | f | 1.0 | 0x00007e8c |"}
+  - {target: -, status: hypothesis, text: "| `fSneakSleepBonus` | f | -10.0 | 0x00007e8b |"}
+  - {target: -, status: hypothesis, text: "| `fSkillUseFactor` | f | 0.3499999940395355 | 0x00007e4c |"}
+  - {target: -, status: hypothesis, text: "| `fDamageToArmorPercentage` | f | 9.0 | 0x000052be |"}
+  - {target: -, status: hypothesis, text: "| `iLevItemLevelDifferenceMax` | i | 8 | 0x000052b6 |"}
+  - {target: -, status: hypothesis, text: "| `iLevCreaLevelDifferenceMax` | i | 8 | 0x000052b5 |"}
+  - {target: -, status: hypothesis, text: "| `fDamagePowerAttackForwardBonus` | f | 2.5 | 0x0000525a |"}
+  - {target: -, status: hypothesis, text: "| `fDamagePowerAttackSideBonus` | f | 2.5 | 0x00005259 |"}
+  - {target: -, status: hypothesis, text: "| `fDamagePowerAttackStandBonus` | f | 3.0 | 0x00005258 |"}
+  - {target: -, status: hypothesis, text: "| `fDamagePowerAttackBackBonus` | f | 2.5 | 0x00005257 |"}
+  - {target: -, status: hypothesis, text: "| `fPotionT1RetDurMult` | f | 0.009999999776482582 | 0x000051ab |"}
+  - {target: -, status: hypothesis, text: "| `fPotionT1CalDurMult` | f | 0.009999999776482582 | 0x000051aa |"}
+  - {target: -, status: hypothesis, text: "| `fPotionT1AleMagMult` | f | -0.019999999552965164 | 0x000051a9 |"}
+  - {target: -, status: hypothesis, text: "| `fPotionT1AleDurMult` | f | -0.019999999552965164 | 0x000051a8 |"}
+  - {target: -, status: hypothesis, text: "| `fDamageSkillMult` | f | 1.5 | 0x000051a7 |"}
+  - {target: -, status: hypothesis, text: "| `fDamageStrengthMult` | f | 0.5 | 0x000051a5 |"}
+  - {target: -, status: hypothesis, text: "| `fDamageStrengthBase` | f | 0.75 | 0x000051a4 |"}
+  - {target: -, status: hypothesis, text: "| `fSkillUseExp` | f | 1.5 | 0x000051a1 |"}
+  - {target: -, status: hypothesis, text: "| `iPerkExtraBarterGoldMaster` | i | 500 | 0x0000517f |"}
+  - {target: -, status: hypothesis, text: "| `sLockLevelNameImpossible` | s | 'Needs a key' | 0x0000517e |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotEquipQuestArrows` | s | 'You can not fire this quest arrow.' | 0x00004848 |"}
+  - {target: -, status: hypothesis, text: "| `fImpactShaderMaxMagnitude` | f | 2.0 | 0x00003a04 |"}
+  - {target: -, status: hypothesis, text: "| `fBarterSellBase` | f | -20.0 | 0x00002333 |"}
+  - {target: -, status: hypothesis, text: "| `fAbsorbCoreColorR` | f | 0.949999988079071 | 0x00000f54 |"}
+  - {target: -, status: hypothesis, text: "| `fAbsorbCoreColorG` | f | 0.6399999856948853 | 0x00000f52 |"}
+  - {target: -, status: hypothesis, text: "| `fAbsorbCoreColorB` | f | 0.0 | 0x00000f51 |"}
+  - {target: -, status: hypothesis, text: "| `fAbsorbGlowColorB` | f | 0.0 | 0x00000f50 |"}
+  - {target: -, status: hypothesis, text: "| `fAbsorbGlowColorG` | f | 0.0 | 0x00000f4f |"}
+  - {target: -, status: hypothesis, text: "| `fAbsorbGlowColorR` | f | 0.625 | 0x00000f4e |"}
+  - {target: -, status: hypothesis, text: "| `fDaytimeColorExtension` | f | 1.0 | 0x00014ebb |"}
+  - {target: -, status: hypothesis, text: "| `fLeafRustleAmountSwayInfluence` | f | 0.009999999776482582 | 0x00014eb7 |"}
+  - {target: -, status: hypothesis, text: "| `sEssentialCharacterDown` | s | 'is unconscious.' | 0x00014d3a |"}
+  - {target: -, status: hypothesis, text: "| `fLeafRustleSpeedSwayInfluence` | f | 1.5 | 0x00014c82 |"}
+  - {target: -, status: hypothesis, text: "| `fLeafRustleTimeScale` | f | 0.75 | 0x00014c81 |"}
+  - {target: -, status: hypothesis, text: "| `fLeafRockTimeScale` | f | 1.0 | 0x00014c80 |"}
+  - {target: -, status: hypothesis, text: "| `fLeafRockSpeedSwayInfluence` | f | 0.8500000238418579 | 0x00014c7f |"}
+  - {target: -, status: hypothesis, text: "| `fLeafRockAmountSwayInfluence` | f | 0.009999999776482582 | 0x00014c7e |"}
+  - {target: -, status: hypothesis, text: "| `fTreeWindVariance` | f | 0.05000000074505806 | 0x00014c7d |"}
+  - {target: -, status: hypothesis, text: "| `fMagicLightRadiusBase` | f | 0.0 | 0x00014c75 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicLightHeightOffset` | f | -96.0 | 0x00014c74 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicTelekinesisLiftPowerMult` | f | 1.0 | 0x00014c61 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicTelekinesiDistanceMult` | f | 2.0 | 0x00014c60 |"}
+  - {target: -, status: hypothesis, text: "| `fPlayerDeathReloadTime` | f | 4.0 | 0x00014c4d |"}
+  - {target: -, status: hypothesis, text: "| `fPotionGoldValueMult` | f | 0.44999998807907104 | 0x00014690 |"}
+  - {target: -, status: hypothesis, text: "| `sFavoredAttributes` | s | 'Choose your 2 favored attributes. You will gain +5 to each one.' | 0x000cd59a |"}
+  - {target: -, status: hypothesis, text: "| `sMajorSkills` | s | 'Choose your 7 major skills. You will start at 25 (Apprentice Level) in each one.' | 0x000cd599 |"}
+  - {target: -, status: hypothesis, text: "| `sNoSleepInOwnedBed` | s | 'You cannot sleep in an owned bed.' | 0x000cd598 |"}
+  - {target: -, status: hypothesis, text: "| `sNoTalkFleeing` | s | 'is fleeing.' | 0x000cd593 |"}
+  - {target: -, status: hypothesis, text: "| `sSpecialization` | s | 'Choose your Specialization. Specialized skills get +10 and increase faster.' | 0x000cd591 |"}
+  - {target: -, status: hypothesis, text: "| `fPersuasionReactionDislike` | f | -50.0 | 0x000cd4bd |"}
+  - {target: -, status: hypothesis, text: "| `fPersuasionReactionHate` | f | -150.0 | 0x000cd4bc |"}
+  - {target: -, status: hypothesis, text: "| `fMaxArmorRating` | f | 85.0 | 0x000cd4ba |"}
+  - {target: -, status: hypothesis, text: "| `fRechargeGoldMult` | f | 1.0 | 0x000cd41f |"}
+  - {target: -, status: hypothesis, text: "| `fPerkSneakAttackMarksmanApprenticeMult` | f | 3.0 | 0x000cd3f8 |"}
+  - {target: -, status: hypothesis, text: "| `fPerkSneakAttackMarksmanExpertMult` | f | 3.0 | 0x000cd3f7 |"}
+  - {target: -, status: hypothesis, text: "| `fPerkSneakAttackMarksmanJourneymanMult` | f | 3.0 | 0x000cd3f6 |"}
+  - {target: -, status: hypothesis, text: "| `fPerkSneakAttackMarksmanMasterMult` | f | 3.0 | 0x000cd3f5 |"}
+  - {target: -, status: hypothesis, text: "| `fPerkSneakAttackMarksmanNoviceMult` | f | 2.0 | 0x000cd3f4 |"}
+  - {target: -, status: hypothesis, text: "| `sSuccessfulSneakAttackEnd` | s | 'x damage!' | 0x000cd3f3 |"}
+  - {target: -, status: hypothesis, text: "| `fSunMinimumGlareScale` | f | 0.17499999701976776 | 0x000cd3ee |"}
+  - {target: -, status: hypothesis, text: "| `fStarsRotateZAxis` | f | 0.9986000061035156 | 0x000cd3ed |"}
+  - {target: -, status: hypothesis, text: "| `fStarsRotateDays` | f | 1.9793000221252441 | 0x000cd3ec |"}
+  - {target: -, status: hypothesis, text: "| `fStarsRotateYAxis` | f | 0.9724000096321106 | 0x000cd3eb |"}
+  - {target: -, status: hypothesis, text: "| `fStarsRotateXAxis` | f | 0.0027000000700354576 | 0x000cd3ea |"}
+  - {target: -, status: hypothesis, text: "| `fSunAlphaTransTime` | f | 0.5 | 0x000cd3e9 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor15` | s | 'Satin Blonde' | 0x000cd3e0 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor14` | s | 'Grey' | 0x000cd3df |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor13` | s | 'Dark Brown' | 0x000cd3de |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor12` | s | 'Blue Black' | 0x000cd3dd |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor11` | s | 'Mahogany' | 0x000cd3dc |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor10` | s | 'Bright Copper' | 0x000cd3db |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor9` | s | 'Golden Blonde' | 0x000cd3da |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor8` | s | 'Copper' | 0x000cd3d9 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor7` | s | 'Auburn' | 0x000cd3d8 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor6` | s | 'Cool Brown' | 0x000cd3d7 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor5` | s | 'Light Brown' | 0x000cd3d6 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor4` | s | 'Rose Blonde' | 0x000cd3d5 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor3` | s | 'Bright Blonde' | 0x000cd3d4 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor2` | s | 'Black' | 0x000cd3d3 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor1` | s | 'Charcoal' | 0x000cd3d2 |"}
+  - {target: -, status: hypothesis, text: "| `sHairColor0` | s | 'Bright Grey' | 0x000cd3d1 |"}
+  - {target: -, status: hypothesis, text: "| `fDyingTimer` | f | 2.0 | 0x000cd32a |"}
+  - {target: -, status: hypothesis, text: "| `fMagicCostScale` | f | 1.2799999713897705 | 0x000cd320 |"}
+  - {target: -, status: hypothesis, text: "| `sMiscNumPlacesDiscovered` | s | 'Places Found: ' | 0x000cd2d5 |"}
+  - {target: -, status: hypothesis, text: "| `fHandReachMult` | f | 0.6000000238418579 | 0x000cc1e4 |"}
+  - {target: -, status: hypothesis, text: "| `fBribeScale` | f | 1.0 | 0x000cb61f |"}
+  - {target: -, status: hypothesis, text: "| `fDifficultyDamageMultiplier` | f | 5.0 | 0x000cad59 |"}
+  - {target: -, status: hypothesis, text: "| `sNoFastTravelCombat` | s | 'You cannot fast travel with enemies nearby.' | 0x000ca0f6 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicFogOptimalDistance` | f | 1000.0 | 0x000c9fc2 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicFogMaximumDistance` | f | 2000.0 | 0x000c9fc1 |"}
+  - {target: -, status: hypothesis, text: "| `iPCStartSpellSkillLevel` | i | 25 | 0x000c8bc7 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakRunningMult` | f | 1.2999999523162842 | 0x000c89ab |"}
+  - {target: -, status: hypothesis, text: "| `sReturnToMainMenu` | s | 'Return to the main menu? Unsaved data will be lost.' | 0x000c7959 |"}
+  - {target: -, status: hypothesis, text: "| `fLowLevelNPCBaseHealthMult` | f | 0.4000000059604645 | 0x000c7913 |"}
+  - {target: -, status: hypothesis, text: "| `iLowLevelNPCMaxLevel` | i | 4 | 0x000c7912 |"}
+  - {target: -, status: hypothesis, text: "| `iNPCBasePerLevelHealthMult` | i | 4 | 0x000c7911 |"}
+  - {target: -, status: hypothesis, text: "| `fChase3rdPersonXYMult` | f | 4.0 | 0x000c761c |"}
+  - {target: -, status: hypothesis, text: "| `fDamageWeaponConditionMult` | f | 0.5 | 0x000c7618 |"}
+  - {target: -, status: hypothesis, text: "| `fDamageWeaponConditionBase` | f | 0.5 | 0x000c7617 |"}
+  - {target: -, status: hypothesis, text: "| `sSoulGemTooSmall` | s | 'There is no Soul Gem in your inventory large enough to capture the soul.' | 0x000c58cf |"}
+  - {target: -, status: hypothesis, text: "| `fBribeBase` | f | 2.0 | 0x000c529a |"}
+  - {target: -, status: hypothesis, text: "| `fCrimeAlarmRespMult` | f | 2.0 | 0x000c4a28 |"}
+  - {target: -, status: hypothesis, text: "| `iCrimeGoldAttackMin` | i | 500 | 0x000c4a27 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicDiseaseTransferMult` | f | 0.15000000596046448 | 0x000c4286 |"}
+  - {target: -, status: hypothesis, text: "| `fSunReduceGlareSpeed` | f | 6.0 | 0x000c4282 |"}
+  - {target: -, status: hypothesis, text: "| `sMonthMidYear` | s | 'Mid-Year' | 0x000c4262 |"}
+  - {target: -, status: hypothesis, text: "| `sMonthRainsHand` | s | \"Rain's Hand\" | 0x000c4261 |"}
+  - {target: -, status: hypothesis, text: "| `sMonthHeartFire` | s | 'Heartfire' | 0x000c4260 |"}
+  - {target: -, status: hypothesis, text: "| `sNoWaitInCombat` | s | 'You cannot wait when enemies are nearby.' | 0x000c01ab |"}
+  - {target: -, status: hypothesis, text: "| `fWortcraftChanceLuckDenom` | f | 0.0 | 0x000c01aa |"}
+  - {target: -, status: hypothesis, text: "| `fWortcraftChanceIntDenom` | f | 0.0 | 0x000c01a9 |"}
+  - {target: -, status: hypothesis, text: "| `fNPCGeneticVariation` | f | 0.5 | 0x00073433 |"}
+  - {target: -, status: hypothesis, text: "| `fDamageToWeaponPercentage` | f | 0.05999999865889549 | 0x0009417e |"}
+  - {target: -, status: hypothesis, text: "| `fPickPocketActorSkillBase` | f | 40.0 | 0x00094046 |"}
+  - {target: -, status: hypothesis, text: "| `fPickPocketAmountMult` | f | -0.10000000149011612 | 0x00094045 |"}
+  - {target: -, status: hypothesis, text: "| `fNPCAttributeHealthMult` | f | 0.5 | 0x00094042 |"}
+  - {target: -, status: hypothesis, text: "| `iPerkBlockStaggerChance` | i | 25 | 0x00089000 |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSpeakHitThreshold` | f | 0.10000000149011612 | 0x00088fff |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSpeakHitChance` | f | 0.20000000298023224 | 0x00088ffe |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSpeakPowerAttackChance` | f | 1.0 | 0x00088ffd |"}
+  - {target: -, status: hypothesis, text: "| `fVanityModeAutoDelay` | f | 120.0 | 0x0007be55 |"}
+  - {target: -, status: hypothesis, text: "| `fSecundaSpeed` | f | 0.30000001192092896 | 0x000711b6 |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueJumpMult` | f | 0.0 | 0x0006ee21 |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueJumpBase` | f | 30.0 | 0x0006ee20 |"}
+  - {target: -, status: hypothesis, text: "| `fJumpFallTimeMult` | f | 80.0 | 0x0006ee1f |"}
+  - {target: -, status: hypothesis, text: "| `fJumpHeightMax` | f | 164.0 | 0x0006ee1e |"}
+  - {target: -, status: hypothesis, text: "| `fJumpDoubleMult` | f | 0.0 | 0x0006ee1d |"}
+  - {target: -, status: hypothesis, text: "| `fPersuasionCurve` | f | 1.2999999523162842 | 0x0006e6ab |"}
+  - {target: -, status: hypothesis, text: "| `fMagicCasterSkillCostMult` | f | 1.2000000476837158 | 0x0006c64d |"}
+  - {target: -, status: hypothesis, text: "| `fMagicCasterSkillCostBase` | f | 0.20000000298023224 | 0x0006c64c |"}
+  - {target: -, status: hypothesis, text: "| `fInfamyBountyMod` | f | 500.0 | 0x0006c64b |"}
+  - {target: -, status: hypothesis, text: "| `sUnequipItemOnPlayer` | s | 'was unequipped on you' | 0x0006c174 |"}
+  - {target: -, status: hypothesis, text: "| `sTravelQuestion` | s | 'Travel to' | 0x0006c173 |"}
+  - {target: -, status: hypothesis, text: "| `sPlayerLeavingBorderRegion` | s | 'You cannot go that way. Turn back.' | 0x0006c172 |"}
+  - {target: -, status: hypothesis, text: "| `sOpenWithKey` | s | 'Door opened with ' | 0x0006c171 |"}
+  - {target: -, status: hypothesis, text: "| `sNoWaitUnderWater` | s | 'You cannot wait while underwater.' | 0x0006c170 |"}
+  - {target: -, status: hypothesis, text: "| `sNoWaitHostilActorsNear` | s | 'You cannot wait when enemies are nearby.' | 0x0006c16f |"}
+  - {target: -, status: hypothesis, text: "| `sNoSleepHostilActorsNear` | s | 'You cannot sleep with enemies nearby.' | 0x0006c16e |"}
+  - {target: -, status: hypothesis, text: "| `sNoSleepCombat` | s | 'You cannot sleep with enemies nearby.' | 0x0006c16d |"}
+  - {target: -, status: hypothesis, text: "| `sLoadWhilePlaying` | s | 'Are you sure you want to load this game? All unsaved progress will be lost.' | 0x0006c16c |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp11` | s | \"Being smart doesn't hurt. And a little luck now and then is nice. But the key is patience and hard work.\" | 0x0006c16b |"}
+  - {target: -, status: hypothesis, text: "| `sLevelDoneWarning` | s | 'You need to finish distributing attribute points before leaving.' | 0x0006c16a |"}
+  - {target: -, status: hypothesis, text: "| `sLevelDefault` | s | \"The results of hard work and dedication always look like luck. But you know you've earned every ounce of your success.\" | 0x0006c169 |"}
+  - {target: -, status: hypothesis, text: "| `sDiscoveredText` | s | 'You found' | 0x0006c168 |"}
+  - {target: -, status: hypothesis, text: "| `sContinueText` | s | 'Continue Playing?' | 0x0006c167 |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotTrainHigher` | s | 'This character cannot help you train any higher.' | 0x0006c166 |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotReadBood` | s | 'You cannot read when enemies are nearby.' | 0x0006c165 |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotEquipSoulGem` | s | 'You cannot recharge enchanted items during combat.' | 0x0006c164 |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotEquipRepairHammer` | s | 'You cannot repair items when enemies are nearby.' | 0x0006c163 |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotEquipAlchemy` | s | 'You cannot create potions when enemies are nearby.' | 0x0006c162 |"}
+  - {target: -, status: hypothesis, text: "| `sAddItemtoInventoryText` | s | 'removed.' | 0x0006c161 |"}
+  - {target: -, status: hypothesis, text: "| `sAddItemtoInventory` | s | 'added.' | 0x0006c160 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicFatigueDrainBase` | f | 1.0 | 0x0006b346 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicFatigueDrainMult` | f | 0.0 | 0x0006b345 |"}
+  - {target: -, status: hypothesis, text: "| `fCombatGiantCreatureReachMult` | f | 2.200000047683716 | 0x000699ff |"}
+  - {target: -, status: hypothesis, text: "| `fFightFriendDispBase` | f | -25.0 | 0x00068dc7 |"}
+  - {target: -, status: hypothesis, text: "| `fAutoDoorActivateDistance` | f | 150.0 | 0x000685a5 |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueCastBase` | f | 1.0 | 0x00067dcb |"}
+  - {target: -, status: hypothesis, text: "| `sMagicDescription` | s | 'Allows you to progress more quickly in these skills as you use them: Alchemy, Alteration, Conjuration, Destruction, Illusion, Mysticism, Restoration.' | 0x00067c4f |"}
+  - {target: -, status: hypothesis, text: "| `sStealthDescription` | s | 'Allows you to progress more quickly in these skills as you use them: Acrobatics, Light Armor, Marksman, Mercantile, Security, Sneak, Speechcraft.' | 0x00067c4e |"}
+  - {target: -, status: hypothesis, text: "| `sCombatDescription` | s | 'Allows you to progress more quickly in these skills as you use them: Armorer, Athletics, Blade, Block, Blunt, Hand to Hand, Heavy Armor.' | 0x00067c4d |"}
+  - {target: -, status: hypothesis, text: "| `fClothingJewelryScale` | f | 0.10000000149011612 | 0x00066a2e |"}
+  - {target: -, status: hypothesis, text: "| `fClothingClassScale` | f | 3.0 | 0x00066a2d |"}
+  - {target: -, status: hypothesis, text: "| `iMapMarkerVisibleDistance` | i | 12000 | 0x00064f96 |"}
+  - {target: -, status: hypothesis, text: "| `iMapMarkerRevealDistance` | i | 1800 | 0x00064f95 |"}
+  - {target: -, status: hypothesis, text: "| `sNoWaitWhileAlarmSounding` | s | 'You cannot wait while guards are coming.' | 0x000624e6 |"}
+  - {target: -, status: hypothesis, text: "| `sNoSoulInGem` | s | 'This Soul Gem is empty. You can only equip a Soul Gem that has a soul in it.' | 0x000624e5 |"}
+  - {target: -, status: hypothesis, text: "| `sNoSoul` | s | 'You need to select a Soul Gem filled with a soul to enchant an object.' | 0x000624e4 |"}
+  - {target: -, status: hypothesis, text: "| `sNoFastTravelScriptBlock` | s | 'Fast travel is currently unavailable from this location.' | 0x000624e3 |"}
+  - {target: -, status: hypothesis, text: "| `sLowSoul` | s | 'Enchantment is too strong for this soul gem.' | 0x000624e2 |"}
+  - {target: -, status: hypothesis, text: "| `sKeyLocked` | s | 'That key cannot be remapped.' | 0x000624e1 |"}
+  - {target: -, status: hypothesis, text: "| `sDropEquippedItemWarning` | s | 'You cannot drop an equiped item until you complete your current action.' | 0x000624e0 |"}
+  - {target: -, status: hypothesis, text: "| `sAnimationCanNotUnequip` | s | 'You cannot change weapons while attacking.' | 0x000624df |"}
+  - {target: -, status: hypothesis, text: "| `fActorSwimBreathMult` | f | 0.30000001192092896 | 0x0018afd3 |"}
+  - {target: -, status: hypothesis, text: "| `fActorSwimBreathBase` | f | 4.0 | 0x0018afd2 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicExplosionAgilityMult` | f | 0.5 | 0x0018a808 |"}
+  - {target: -, status: hypothesis, text: "| `sOverEncumbered` | s | 'You are over-encumbered.' | 0x00185e30 |"}
+  - {target: -, status: hypothesis, text: "| `fTrainingCostMult` | f | 10.0 | 0x001193d4 |"}
+  - {target: -, status: hypothesis, text: "| `fStatsHealthStartMult` | f | 1.0 | 0x000ffa81 |"}
+  - {target: -, status: hypothesis, text: "| `iLowResponsiblityLevel` | i | 30 | 0x000f5839 |"}
+  - {target: -, status: hypothesis, text: "| `fPersuasionMod` | f | 0.30000001192092896 | 0x0009e654 |"}
+  - {target: -, status: hypothesis, text: "| `fBribeCurve` | f | 0.75 | 0x0009e653 |"}
+  - {target: -, status: hypothesis, text: "| `fNPCBaseMagickaMult` | f | 1.5 | 0x0009e642 |"}
+  - {target: -, status: hypothesis, text: "| `fPCBaseMagickaMult` | f | 1.0 | 0x0009e62f |"}
+  - {target: -, status: hypothesis, text: "| `fActorArmorDesirabilityDamageMult` | f | 0.0 | 0x00097000 |"}
+  - {target: -, status: hypothesis, text: "| `fIdleChatterCommentTimer` | f | 100.0 | 0x00096fff |"}
+  - {target: -, status: hypothesis, text: "| `sStrengthDescription` | s | 'YOU ARE USING WRONG GAMESETTING' | 0x0005c44c |"}
+  - {target: -, status: hypothesis, text: "| `sWillPowerDescription` | s | 'YOU ARE USING WRONG GAMESETTING' | 0x0005c44b |"}
+  - {target: -, status: hypothesis, text: "| `sPersonalityDescription` | s | 'YOU ARE USING WRONG GAMESETTING' | 0x0005c44a |"}
+  - {target: -, status: hypothesis, text: "| `sLuckDescription` | s | 'YOU ARE USING WRONG GAMESETTING' | 0x0005c449 |"}
+  - {target: -, status: hypothesis, text: "| `sIntellegenceDescription` | s | 'YOU ARE USING WRONG GAMESETTING' | 0x0005c448 |"}
+  - {target: -, status: hypothesis, text: "| `sEnduranceDescription` | s | 'MESSAGE' | 0x0005c447 |"}
+  - {target: -, status: hypothesis, text: "| `fSpellmakingGoldMult` | f | 3.0 | 0x0005c06c |"}
+  - {target: -, status: hypothesis, text: "| `fHandFatigueDamageMult` | f | 0.5 | 0x0005c006 |"}
+  - {target: -, status: hypothesis, text: "| `fHandFatigueDamageBase` | f | 1.0 | 0x0005c005 |"}
+  - {target: -, status: hypothesis, text: "| `fActorTeleportFadeSeconds` | f | 1.0 | 0x00037b23 |"}
+  - {target: -, status: hypothesis, text: "| `fMagickaReturnMult` | f | 0.019999999552965164 | 0x00037b22 |"}
+  - {target: -, status: hypothesis, text: "| `fMagickaReturnBase` | f | 0.75 | 0x00037b21 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakLightMult` | f | 1.399999976158142 | 0x0009f902 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicSpellLevelMasterMin` | f | 399.5 | 0x00060362 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicSpellLevelExpertMin` | f | 149.5 | 0x00060361 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicSpellLevelJourneymanMin` | f | 62.5 | 0x00060360 |"}
+  - {target: -, status: hypothesis, text: "| `fMagicSpellLevelApprenticeMin` | f | 25.5 | 0x0006035f |"}
+  - {target: -, status: hypothesis, text: "| `iCrimeGoldStealHorse` | i | 250 | 0x00047acc |"}
+  - {target: -, status: hypothesis, text: "| `sAgilityDescription` | s | 'YOU ARE USING WRONG GAMESETTING' | 0x0004f65c |"}
+  - {target: -, status: hypothesis, text: "| `sAnimationCanNotEquipWeapon` | s | 'You cannot change weapons while attacking.' | 0x0004f65b |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescWillpower` | s | 'Affects how quickly you regenerate Magicka, and how much Fatigue you have. Governs the skills of Destruction, Alteration, and Restoration.' | 0x0004f65a |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescStrength` | s | 'Affects how much you can carry, how much Fatigue you have, and how much damage you can do with melee weapons such as swords and axes. Governs the skills of Blunt, Blade, and Hand to Hand.' | 0x0004f659 |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescSpeed` | s | 'Determines how fast you move. Governs the skills of Athletics, Light Armor, and Acrobatics.' | 0x0004f658 |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescPersonality` | s | 'Affects how much people like you, which leads to better information-gathering. Governs the skills of Speechcraft, Mercantile, and Illusion.' | 0x0004f657 |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescLuck` | s | 'Luck has an effect on everything you do, but governs no skills.' | 0x0004f656 |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescIntelligence` | s | 'Affects your total Magicka and magic use. Governs the skills of Alchemy, Conjuration, and Mysticism.' | 0x0004f655 |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescEndurance` | s | 'Affects how much Fatigue you have, your Health, and how much your Health will increase when you sleep and raise levels. Governs the skills of Block, Armorer, and Heavy Armor.' | 0x0004f654 |"}
+  - {target: -, status: hypothesis, text: "| `sAttributeDescAgility` | s | 'Affects your ability to maneuver and balance, your total Fatigue, and damage done by bows. Governs the skills of Security, Sneak, and Marksman.' | 0x0004f653 |"}
+  - {target: -, status: hypothesis, text: "| `fAIDefaultAttackDuringRecoilStaggerBonus` | f | 30.0 | 0x0004f124 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakSkillMult` | f | 0.5 | 0x0004ce38 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakSoundLosMult` | f | 1.0 | 0x0004ce37 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakBaseValue` | f | -25.0 | 0x0004ce36 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakMaxDistance` | f | 1500.0 | 0x0004cad4 |"}
+  - {target: -, status: hypothesis, text: "| `sDerivedAttributeDescMagicka` | s | 'Casting spells uses Magicka. Magicka regenerates based on your Willpower. Sleeping, potions or spells can restore your Magicka.' | 0x0004b6db |"}
+  - {target: -, status: hypothesis, text: "| `sDerivedAttributeDescHealth` | s | 'The amount of damage you can take. Sleeping, potions or spells can restore your Health.' | 0x0004b6da |"}
+  - {target: -, status: hypothesis, text: "| `sDerivedAttributeDescFatigue` | s | 'Fatigue is how tired you are. Low Fatigue hurts your effectiveness, especially when doing melee attacks. Fatigue returns faster if you are walking. ' | 0x0004b6d9 |"}
+  - {target: -, status: hypothesis, text: "| `sDerivedAttributeDescEncumbrance` | s | 'Represents the total weight you can carry. When full, you cannot move until you drop some items.' | 0x0004b6d8 |"}
+  - {target: -, status: hypothesis, text: "| `fWeatherTransMax` | f | 0.9900000095367432 | 0x000493bb |"}
+  - {target: -, status: hypothesis, text: "| `fSneakTargetInCombatBonus` | f | 25.0 | 0x00047989 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakTargetAttackBonus` | f | 100.0 | 0x0003c395 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakBootWeightMult` | f | 1.0 | 0x0003c176 |"}
+  - {target: -, status: hypothesis, text: "| `fSneakBootWeightBase` | f | 14.0 | 0x0003c175 |"}
+  - {target: -, status: hypothesis, text: "| `sHitParticleMetal` | s | 'Effects\\\\metalSparks.NIF' | 0x0003e28c |"}
+  - {target: -, status: hypothesis, text: "| `sHitParticleWood` | s | 'Effects\\\\woodDustCloud.NIF' | 0x0003e28b |"}
+  - {target: -, status: hypothesis, text: "| `sHitParticleStone` | s | 'Effects\\\\stoneDustCloud.NIF' | 0x0003e28a |"}
+  - {target: -, status: hypothesis, text: "| `fEnchantmentGoldMult` | f | 10.0 | 0x0003d069 |"}
+  - {target: -, status: hypothesis, text: "| `fAISocialchanceForConversation` | f | 100.0 | 0x0003a8f6 |"}
+  - {target: -, status: hypothesis, text: "| `sNoSoulGem` | s | 'You need a Soul Gem.' | 0x00037e8c |"}
+  - {target: -, status: hypothesis, text: "| `sNoMortor` | s | 'You need a Mortar and Pestle to make potions.' | 0x00037e8b |"}
+  - {target: -, status: hypothesis, text: "| `sNoLockPickKey` | s | 'You need a lockpick or the key.' | 0x00037e8a |"}
+  - {target: -, status: hypothesis, text: "| `sNoLockPick` | s | 'You have no lockpicks.' | 0x00037e89 |"}
+  - {target: -, status: hypothesis, text: "| `sNoHammer` | s | 'You need more hammers.' | 0x00037e88 |"}
+  - {target: -, status: hypothesis, text: "| `sImpossibleLock` | s | 'This lock cannot be picked. You need a key.' | 0x00037e87 |"}
+  - {target: -, status: hypothesis, text: "| `sCanNotTrainAnymore` | s | 'You have reached your training limit for your current level.' | 0x00037e86 |"}
+  - {target: -, status: hypothesis, text: "| `iDeathDropWeaponChance` | i | 100 | 0x0003fd40 |"}
+  - {target: -, status: hypothesis, text: "| `fPathAvoidanceCreatureIntLimit` | f | 25.0 | 0x00033e6f |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp20` | s | \"By superhuman effort, you can avoid slipping backwards for a while. But one day, you'll lose a step, or drop a beat, or miss a detail... and you'll be gone forever.\" | 0x0001e6a1 |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp17` | s | \"Life isn't over. You can still get smarter, or cleverer, or more experienced, or meaner... but your body and soul just aren't going to get any younger.\" | 0x0001e6a0 |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp12` | s | \"You can't believe how easy it is. You just have to go... a little crazy. And then, suddenly, it all makes sense, and everything you do turns to gold.\" | 0x0001e69f |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp4` | s | \"You've done things the hard way. But without taking risks, taking responsibility for failure... how could you have understood?\" | 0x0001e69e |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp6` | s | \"You've learned a lot about Cyrodiil... and about yourself. It's hard to believe how ignorant you were, but now you have so much more to learn.\" | 0x0001e69d |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp19` | s | \"You're really good. Maybe the best. And that's why it's so hard to get better. But you just keep trying, because that's the way you are.\" | 0x0001e69c |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp18` | s | \"With the life you've been living, the punishment your body has taken... there are limits, and maybe you've reached them. Is this what it's like to grow old?\" | 0x0001e69b |"}
+  - {target: -, status: hypothesis, text: "| `sLevelUp15` | s | \"Now you just stay at your peak as long as you can. There's no one stronger in Tamriel, but there's always someone younger... a new challenger.\" | 0x0001e69a |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker03HeadingDelta` | f | -1.5707999467849731 | 0x0001d5c8 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker03DeltaZ` | f | -56.49599838256836 | 0x0001d5c7 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker03DeltaY` | f | 75.51640319824219 | 0x0001d5c6 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker03DeltaX` | f | 2.5827999114990234 | 0x0001d5c5 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker04HeadingDelta` | f | -0.0 | 0x0001d5c4 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker04DeltaZ` | f | -56.49599838256836 | 0x0001d5c3 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker04DeltaY` | f | 108.77040100097656 | 0x0001d5c2 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker04DeltaX` | f | 2.5827999114990234 | 0x0001d5c1 |"}
+  - {target: -, status: hypothesis, text: "| `fFightAggrBase` | f | -55.0 | 0x00016595 |"}
+  - {target: -, status: hypothesis, text: "| `fMoveWeightMax` | f | 150.0 | 0x00016594 |"}
+  - {target: -, status: hypothesis, text: "| `fMoveSneakMult` | f | 0.6000000238418579 | 0x00016593 |"}
+  - {target: -, status: hypothesis, text: "| `fAITrespassWarningTimer` | f | 30.0 | 0x00005682 |"}
+  - {target: -, status: hypothesis, text: "| `fAIDefaultBlockNoAttackMult` | f | 1.0 | 0x000038c4 |"}
+  - {target: -, status: hypothesis, text: "| `fAIDefaultBlockDuringAttackMult` | f | 2.0 | 0x000038c3 |"}
+  - {target: -, status: hypothesis, text: "| `fAIDefaultAttackSkillMult` | f | 20.0 | 0x000038c2 |"}
+  - {target: -, status: hypothesis, text: "| `fAIDefaultBlockSkillMult` | f | 20.0 | 0x000038c1 |"}
+  - {target: -, status: hypothesis, text: "| `iAIDefaultBlockChance` | i | 30 | 0x000038c0 |"}
+  - {target: -, status: hypothesis, text: "| `iAIDefaultAttackChance` | i | 40 | 0x000038bf |"}
+  - {target: -, status: hypothesis, text: "| `fMoveNoWeaponMult` | f | 1.100000023841858 | 0x000038bd |"}
+  - {target: -, status: hypothesis, text: "| `fMoveEncumEffect` | f | 0.4000000059604645 | 0x000038bc |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker13HeadingDelta` | f | -0.0 | 0x000313aa |"}
+  - {target: -, status: hypothesis, text: "| `iCrimeAlarmRecDistance` | i | 4000 | 0x0002be94 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker02HeadingDelta` | f | 1.5707999467849731 | 0x0002d31c |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker14HeadingDelta` | f | 3.1415998935699463 | 0x0002b7e6 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker12HeadingDelta` | f | 1.5707999467849731 | 0x0002b7e5 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker11HeadingDelta` | f | -1.5707999467849731 | 0x0002b7e4 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker01HeadingDelta` | f | -1.5707999467849731 | 0x0002b7cb |"}
+  - {target: -, status: hypothesis, text: "| `fKnockdownDamageMult` | f | 0.30000001192092896 | 0x0002b576 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker02DeltaZ` | f | -25.163999557495117 | 0x0002b3a2 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker02DeltaY` | f | 70.59410095214844 | 0x0002b3a1 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker02DeltaX` | f | 13.104399681091309 | 0x0002b3a0 |"}
+  - {target: -, status: hypothesis, text: "| `fFirstPersonCameraMult` | f | 0.5 | 0x0002b37e |"}
+  - {target: -, status: hypothesis, text: "| `iArmorWeightHelmet` | i | 10 | 0x0002b37c |"}
+  - {target: -, status: hypothesis, text: "| `iArmorWeightShield` | i | 20 | 0x0002b37b |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSoundArmorPct` | f | 0.8999999761581421 | 0x0002b37a |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSoundFleshPct` | f | 0.8999999761581421 | 0x0002b379 |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSoundWeaponPct` | f | 0.8999999761581421 | 0x0002b378 |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueMult` | f | 0.5 | 0x0002a0cd |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueBase` | f | 1.0 | 0x0002a0cc |"}
+  - {target: -, status: hypothesis, text: "| `fPowerAttackFatiguePenalty` | f | 5.0 | 0x0002a0cb |"}
+  - {target: -, status: hypothesis, text: "| `fHandHealthMax` | f | 15.0 | 0x0002a0ca |"}
+  - {target: -, status: hypothesis, text: "| `fAIPowerAttackRecoilBonus` | f | 25.0 | 0x0002a0c7 |"}
+  - {target: -, status: hypothesis, text: "| `fDamageWeaponMult` | f | 0.5 | 0x0002a0c5 |"}
+  - {target: -, status: hypothesis, text: "| `fDamagePowerAttackBonus` | f | 2.5 | 0x0002a0c4 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker14DeltaX` | f | 2.4809000492095947 | 0x00029906 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker14DeltaY` | f | 57.357200622558594 | 0x00029902 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker14DeltaZ` | f | -28.947999954223633 | 0x00029901 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker11DeltaX` | f | 2.606800079345703 | 0x000298fc |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker11DeltaY` | f | 53.96099853515625 | 0x000298f4 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker11DeltaZ` | f | -28.947999954223633 | 0x000298f3 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker13DeltaX` | f | 2.7927000522613525 | 0x000298f1 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker13DeltaY` | f | 57.417301177978516 | 0x000298ef |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker13DeltaZ` | f | -28.947999954223633 | 0x000298ed |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker12DeltaX` | f | 2.6668999195098877 | 0x000298ec |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker12DeltaY` | f | 53.649200439453125 | 0x000298eb |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker12DeltaZ` | f | -28.947999954223633 | 0x000298ea |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker01DeltaX` | f | -7.991700172424316 | 0x000298e5 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker01DeltaY` | f | 71.36869812011719 | 0x000298e2 |"}
+  - {target: -, status: hypothesis, text: "| `fFurnitureMarker01DeltaZ` | f | -25.163999557495117 | 0x000298e0 |"}
+  - {target: -, status: hypothesis, text: "| `fSpeechDelay` | f | 0.10999999940395355 | 0x000287a7 |"}
+  - {target: -, status: hypothesis, text: "| `fDispActorPerMult` | f | 1.5 | 0x000287a6 |"}
+  - {target: -, status: hypothesis, text: "| `fDispTargetPerMult` | f | 0.5 | 0x000287a5 |"}
+  - {target: -, status: hypothesis, text: "| `fDispTargetFactionRankBase` | f | 1.0 | 0x000287a4 |"}
+  - {target: -, status: hypothesis, text: "| `fCombatHitConeAngle` | f | 35.0 | 0x000287a3 |"}
+  - {target: -, status: hypothesis, text: "| `fAIFleeConfBase` | f | 30.0 | 0x000287a2 |"}
+  - {target: -, status: hypothesis, text: "| `fAIYieldBase` | f | -20.0 | 0x000287a1 |"}
+  - {target: -, status: hypothesis, text: "| `fAIFleeHealthMult` | f | 10.0 | 0x000287a0 |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueBlockSkillMult` | f | 0.0 | 0x00027f9e |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueBlockSkillBase` | f | 20.0 | 0x00027f9d |"}
+  - {target: -, status: hypothesis, text: "| `fKnockdownChance` | f | 0.30000001192092896 | 0x00027f9c |"}
+  - {target: -, status: hypothesis, text: "| `fRegionGenTexPlacedNotMatch` | f | 1.0 | 0x00027dfd |"}
+  - {target: -, status: hypothesis, text: "| `fRegionGenTexPlacedMatch` | f | 1.0 | 0x00027dfc |"}
+  - {target: -, status: hypothesis, text: "| `fRegionGenTexGenNotMatch` | f | 0.949999988079071 | 0x00027dfb |"}
+  - {target: -, status: hypothesis, text: "| `fRegionGenTexGenMatch` | f | 1.100000023841858 | 0x00027dfa |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueReturnMult` | f | 0.0 | 0x0002751d |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueAttackWeaponMult` | f | 0.10000000149011612 | 0x0002751c |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueAttackWeaponBase` | f | 7.0 | 0x0002751b |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueRunMult` | f | 0.0 | 0x000274da |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueRunBase` | f | 8.0 | 0x000274d9 |"}
+  - {target: -, status: hypothesis, text: "| `fFatigueReturnBase` | f | 10.0 | 0x000274d8 |"}
+  - {target: -, status: hypothesis, text: "| `fCombatSpeakAttackChance` | f | 0.07999999821186066 | 0x00024763 |"}
+  - {target: -, status: hypothesis, text: "| `fAIMaxHeadTrackDistance` | f | 300.0 | 0x0002466d |"}
+  - {target: -, status: hypothesis, text: "| `fAIMaxSmileDistance` | f | 128.0 | 0x0002466c |"}
+  - {target: -, status: hypothesis, text: "| `fTreeNearDistanceBase` | f | 512.0 | 0x00023e57 |"}
+  - {target: -, status: hypothesis, text: "| `fTreeFarDistanceBase` | f | 8192.0 | 0x00023e55 |"}
+  - {target: -, status: hypothesis, text: "| `fMoveCreatureWalkMax` | f | 300.0 | 0x000017e0 |"}
+  - {target: -, status: hypothesis, text: "| `fMoveCreatureWalkMin` | f | 5.0 | 0x000008c3 |"}
+  - {target: -, status: hypothesis, text: "| `fActorStrengthEncumbranceMult` | f | 5.0 | 0x00010554 |"}
+  - {target: -, status: hypothesis, text: "| `fMoveRunMult` | f | 3.0 | 0x000104cc |"}
+  - {target: -, status: hypothesis, text: "| `fMoveCharWalkMax` | f | 130.0 | 0x000104ca |"}
+  - {target: -, status: hypothesis, text: "| `fMoveCharWalkMin` | f | 90.0 | 0x000104c8 |"}
+値表: claims.tsv#42469-42851, targets.tsv
 
 # v773 — `Oblivion.esm` の GMST 実値（read-only 全件抽出）
 

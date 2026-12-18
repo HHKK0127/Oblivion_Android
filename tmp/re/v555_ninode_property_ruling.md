@@ -88,6 +88,7 @@ claims:
   - {target: 0x1C, status: hypothesis, text: "- **`Value@Tile`**: payload 0x1C バイト＝`+0` 所有者 `Tile*`／`+4` float／`+8` ポインタ／`+0x18` word 属性 ID／`+0x1A` byte。ノードは 0x18 バイト（next/prev/payload/tag `0x65`）。"}
   - {target: 0x18, status: hypothesis, text: "- **`589D60`（Tile 更新仮想 `+0x18`）の順序**: ①`[this+0x24]`=NiNode の先頭子 → ②その `NiTexturingProperty`(6) を `707530` で取得 → ③`4057B0` → ④`[this+0x2C] |= 0x20` → ⑤`[this+0x34]` の子 Tile を 3 つの id キャッシュ（1/2/3）を除いて `vtable[+0x18]()`。"}
   - {target: 0x44, status: hypothesis, text: "- **`TileMenu+0x44`＝属性 `class`(0xFA2) から生成したメニュー要素**（`587D20` の ID 1001–1051 switch）。"}
+値表: claims.tsv#32249-32328, targets.tsv
 
 # v555 — **`Value@Tile` の完全レイアウト（0x1C バイト・`+0`=所有 Tile／`+4`=float／`+8`=ポインタ／`+0x18`=word ID／`+0x1A`=byte）＋挿入は `58B220` GetOrCreate**／**`589D60` の `[this+0x24]` は所有メニューではなく `NiNode`（v554 を [確定負] に訂正）／`707530` の `[ecx+0x9C]` は NiAVObject のプロパティリスト（`+0x98`=`NiTPointerList<NiPointer<NiProperty>>`）**／**`0xB3B350/354/358` は id=1/2/3 の子へのキャッシュ（v554 の「singleton 3 種」を [部分確定] に訂正）**（V-555-1..3 完遂・旧残点 V-406-3 継続第85弾）
 

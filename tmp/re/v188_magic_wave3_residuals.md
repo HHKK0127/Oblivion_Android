@@ -143,6 +143,7 @@ claims:
   - {target: 0xA6B1B4, status: hypothesis, text: "- `cache/vtable_index.tsv`（AlchemyMenu 0xA6B1B4 / EnchantmentMenu 0xA6BA0C / AlchemyItem 7 vtable+TD 0xB0320C / EnchantmentItem 0xA33C84）"}
   - {target: 0x6A83A0, status: hypothesis, text: "- `cache/named_funcs.txt`（0x6A83A0 が関数先頭でないこと・各 site の包含関数同定）"}
   - {target: 0x4F9F00, status: hypothesis, text: "- `tmp/re/re_util.py`（callers/find_dword/imm32 走査: 0x4F9F00←0x6A4611 等）"}
+値表: claims.tsv#12307-12441, targets.tsv
 
 # v188_magic_wave3_residuals.md — 束H 魔法 Wave3 残束（W3-1 / W3-2 / W3-3 / W3-5）
 

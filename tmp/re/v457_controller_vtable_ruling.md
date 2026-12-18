@@ -41,6 +41,7 @@ claims:
   - {target: 006C6910, status: hypothesis, text: "- 妥当性チェック: ①`FUN_006C6910` の `seq+0x40→+0x7C`⇔v456 StoreTargets head の `mov edi,[eax+0x7C]` — ②`virtual+0x4C(name)`⇔v456 の `Bip02` lookup 同型 — ③stride `0x30`⇔`j*0x30+base`（entry 構造）— ④manager `+0x5C`=`xor al,al; ret`⇔slot が no-op＝L498845 の call は中間 ptr 経由と整合（manager 直接ではない）— ⑤`\"None\"`(0x416E6F4E)⇔sequence vtable data slot — **五方向矛盾なし**。"}
   - {target: 0x5C, status: hypothesis, text: "- docs との不整合: **なし**（L498845 の3段式が「manager field 経由」であることを sequence vtable の `+0x5C` が fn でないことで裏付け）。docs/GT 反映は #47/#20 一括。"}
   - {target: 0x30, status: hypothesis, text: "3. **resolve 系 fn は decompiled の「lookup→配列走査→store（stride 計算）」パターンで即 identity** — stride（`×0x30`）と base（`[0xf]`）が entry 構造の直接証拠になる。"}
+値表: claims.tsv#29528-29560, targets.tsv
 
 # v457 — `FUN_006C6910` identity・Controller vtable 特定・subobject 残の裁定（V-457-1..3 完遂・旧残点群消化第2弾）
 

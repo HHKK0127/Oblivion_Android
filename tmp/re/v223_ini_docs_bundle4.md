@@ -7,6 +7,53 @@ targets: 0xB08164, 0xB07BF0, 0xB08138, 0xB0815C, 0xB07CFC, 0xB08160, 0xB08190, 0
 evidence: 本文参照
 created: 2026-11-01
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "# V223: INI/文書整備束第4 — wrapper 経由ノード全数化・GECK 消費者不在裁定・Controls 判断材料・crosscheck2 正規化方針・0xB08164 name* 注記"}
+  - {target: -, status: hypothesis, text: "- PE マップ: image_base 0x400000 / .text VA 0x401000 raw 0x400 / .rdata VA 0xA28000 raw 0x627200 / .data VA 0xB02000 raw 0x700C00（VA−file_off = 0x400C00(.text) / 0x400E00(.rdata) / 0x401400(.data)）。**.bss 領域（例 0xB3524C）は file 非 backed＝静的読取不可**（va2off が None を返す）"}
+  - {target: -, status: hypothesis, text: "| `FUN_00404850`(float) | **1**（cache/call_targets も 1） | 0x0049D546 | **0x00B3524C** | `fAlpha:Water`(name* 0xA3F43C) | **0x3F000000 (0.5f)**、fld src = [0x00A3D65C] 実読 | v218 補遺2ドラフトの「0x00000000」は**誤り。正 = 0.5f** |"}
+  - {target: -, status: hypothesis, text: "| `FUN_00444060`(dword) | **1**（cache/call_targets も 1） | 0x0049DD72 | **0x00B35264** | `uSurfaceTextureSize:Water`(name* 0xA3F4C4) | 0x00000080 (128) | v218 補遺2ドラフトと一致 |"}
+  - {target: -, status: hypothesis, text: "- caller のパラテン: `push <value>` → `push <name文字列>` → **`mov ecx,<node固定VA>`** → `call wrapper`。wrapper 本体は `[esi]=value / [esi+4]=name`（esi=ecx=node）→ `push esi; mov ecx,0xB07BF0; call 0x4040E0`(INI_REG_ADD)。"}
+  - {target: -, status: hypothesis, text: "- **「node は実行時生成」（v218 §2-1）の精緻化**: node の VA は**コンパイル時固定**（0xB3524C / 0xB35264）で **.bss 領域**（file 非 backed・静的イメージに内容無し、name* は wrapper 実行時に書かれる）。\"実行時生成\" は \".data 静的ノードが無い\" 意味であり、VA 自体は静的。したがって **`mov ecx,<node>; call wrapper` パタテンで静的検出可能**（`push node; call 0x4040E0` パタテンでは引き続き検出不能）。"}
+  - {target: -, status: hypothesis, text: "### 1-2 完全性証明 — INI_REG_ADD(0x4040E0) 全 637 呼出しの分類（`v223_1b.py`）"}
+  - {target: -, status: hypothesis, text: "| 静的 node（直前 `push imm32`(>=0xB00000)） | **635** | `mov ecx` 容器分布: **0xB07BF0=572 / 0xB11C40=62 / 0xB07D28=1**（v091 CSV の 635 行 = 572+62+1 と**一致**） |"}
+  - {target: -, status: hypothesis, text: "| レジスタ経由（wrapper 内部 `push esi`） | **2** | 0x404893（FUN_00404850 内）/ 0x4440A3（FUN_00444060 内）— 上記 2 caller の到達点 |"}
+  - {target: -, status: hypothesis, text: "- CRT 初期化帯 0x9E2200–0x9E2700 で容器 0xB07BF0 を呼出す site = **12 件ちょうど**（site 0x9E2262..0x9E2682、node 0xB08138..0xB08190 を 8B 構造で push）。キー・値・name* は v218 §2-1 表と**全項目一致**（再実読）。"}
+  - {target: -, status: hypothesis, text: "- wrapper 群の node（0xB3524C/0xB35264）は .bss の別アドレス領域で**重複なし**。wrapper 経由が 12 件群を説明することもない（12 件は全て静的 `push node` site）。"}
+  - {target: -, status: hypothesis, text: "- v208 §1.2 の「node 0xB08138–0xB08190」表記問題（0xB0815C/0xB08164）は**項5**に譲る。"}
+  - {target: -, status: hypothesis, text: "**解明。** wrapper 系統は 2 件で全数確定（637 = 635 + 2 の恒等式で裏固め）。補遺対象の拡張は不要。付随訂正: 補遺2ドラフトの `fAlpha:Water` 既定値は **0x00000000 → 0.5f (0x3F000000)**。"}
+  - {target: -, status: hypothesis, text: "1. **既定バインディング名テーブル .data 0xB02BB8 = 29 エントリを全数再実読**（スロット [29] は 0x1 でテーブル終端）:"}
+  - {target: -, status: hypothesis, text: "| 2 | **`SlideLeft`**（0xA2FA58・空白なし） | 12 | `Auto Move`（空白あり） | 22 | `Quick5` |"}
+  - {target: -, status: hypothesis, text: "| 3 | **`SlideRight`**（0xA2FA4C・空白なし） | 13 | `Jump` | 23 | `Quick6` |"}
+  - {target: -, status: hypothesis, text: "2. **読込パス 0x404610**（再逆アセンブル確認）: `mov edx,[esi*4+0xB02BB8]` → `GetPrivateProfileStringA(\"Controls\"(0xA2FAF8), edx, buf, 0x40, 0, …)`（call edi）→ 戻り値 0 ならスキップ → `call 0x982B96`(strtoul base16) → **3 平面へ復元**: `[this+esi+0x1B7E]=(v>>0x10) / +0x1B9B]=(v>>8) / +0x1BB8]=v&0xFF` → ループ `add esi,1; cmp esi,0x1D(29); jl`。**使用名はテーブル由来のみ・空白付き文字列は一切現れない**。"}
+  - {target: -, status: hypothesis, text: "3. **書出パス 0x404400**: 同テーブル 29 件を `WritePrivateProfileStringA(\"Controls\", …)` へ（v210 §3.2）。**書出も必ず空白なし**。"}
+  - {target: -, status: hypothesis, text: "- 文字列 `Slide Left`(0xA6283C) / `Slide Right`(0xA62820) の **.text 内 imm32 参照は各 1 件のみ**（実測: 0xA6283C → 0x9F60EF の 1 箇所 / 0xA62820 → 0x9F6127 の 1 箇所）。"}
+  - {target: -, status: hypothesis, text: "- `0x9F60EF`: `push 0xA6283C(\"Slide Left\"); push 0xA6282C(\"sUActnSldleft\"); call 0x419A70`（GameSetting map 登録＝v218 項7 の系統）"}
+  - {target: -, status: hypothesis, text: "- `0x9F6127`: `push 0xA62820(\"Slide Right\"); push 0xA62810(\"sUActnSldright\"); call 0x419A70`"}
+  - {target: -, status: hypothesis, text: "- **関係整理**: INI キー `SlideLeft`(テーブル 0xB02BC0) と GMST `sUActnSldleft`（値 = 表示名 `\"Slide Left\"`）は**別系統の別物**。GMST 側はアクションの**表示名**（UI 用文字列）、INI 側は**バインディングキー**であり、エンジンは GMST 値から INI キーを導出しない（逆方向もない）。したがって「同梱 ini の `Slide Left=` が GMST 経由で拾われる」こともない。"}
+  - {target: -, status: hypothesis, text: "- 行 133: `Slide Left=001EFFFF` / 行 134: `Slide Right=0020FFFF`（**空白付き**）。"}
+  - {target: -, status: hypothesis, text: "**':' 無しノード 4 件の全数リスト**（エンジン側 ReadOne の section 分割ヘルパ 0x4A8430 は ':' 無し name に既定 **MAIN**(0xA404C4) を割り当てる — v218 項5-2）:"}
+  - {target: -, status: hypothesis, text: "| `fLowPerfCombatantVoiceDistance` | 0x00B14BAC | 0x009FD542 | 0xB07BF0 |"}
+  - {target: -, status: hypothesis, text: "| `iDetectionHighNumPicks` | 0x00B14904 | 0x009FD272 | 0xB07BF0 |"}
+  - {target: -, status: hypothesis, text: "| `iLastHDRSetting` | 0x00B06F54 | 0x009DEEF2 | 0xB07BF0 |"}
+  - {target: -, status: hypothesis, text: "| `sBasePath` | 0x00B0472C | 0x009DAC82 | **0xB07D28**（同容器唯一ノード） |"}
+  - {target: -, status: hypothesis, text: "`fQuestScriptDelayTime`（node 0xB09E28・name は ':' 無し → エンジン側 MAIN 扱い）は、同梱 `Oblivion_default.ini` では `[General]` 配置。crosscheck2 のキー結合（セクション名一致が条件）では **only-in-A(MAIN) と only-in-B([General]) に同時に出現**し、同一キーが二重計上される（crosscheck2 L271 と L406、v218 引用）。"}
+  - {target: -, status: hypothesis, text: "1. **結合キーを正規化する**: `(norm_key, norm_section)` で結合する。`norm_section` = name に ':' があれば **':' の後ろ**、':' 無しなら **`MAIN`**（エンジン 0x4A8430 の既定割当に合わせる）。`norm_key` = ':' 前半（bare 名はそのまま）。"}
+  - {target: -, status: hypothesis, text: "## 項5. `0xB08164` = name* スロット注記 — **解明（確定メモ）**"}
+  - {target: -, status: hypothesis, text: "> **確定メモ**: v208 の「node 0xB08138–0xB08190」は **「13 スロット中 12 ノード」**の注記付きで読むこと。0xB0815C / 0xB08164 は独立ノードではなく **name* スロット**（uLinearMethod / uQuadraticMethod ノードの +4）である。"}
+  - {target: -, status: hypothesis, text: "| `dword[0x00B08164]` 実読 | `0x00A433D0` → `\"uQuadraticMethod:bLightAttenuation\"`（＝**node 0xB08160 の name* スロット**） |"}
+  - {target: -, status: hypothesis, text: "| `dword[0x00B0815C]` 実読 | `0x00A433B0` → `\"uLinearMethod:bLightAttenuation\"`（＝**node 0xB08158 の name* スロット**） |"}
+  - {target: -, status: hypothesis, text: "| 12 登録 site（0x9E2262..0x9E2682）の `push imm32` 演算子 | node 0xB08138..0xB08190（8B 構造 × 12）のみ出现。**0xB0815C / 0xB08164 を push する INI_REG_ADD site は 0 件** |"}
+  - {target: -, status: hypothesis, text: "| 登録 site の実例 | 0x9E23D0: `push 0xB08158; mov ecx,0xB07BF0; call 0x4040E0`(0x9E23E2) / 0x9E2430: `push 0xB08160; …`(0x9E2442) |"}
+  - {target: -, status: hypothesis, text: "| `.text` 内 imm32 参照: 0xB0815C / 0xB08164 | **各 1 件のみ**（0xA1B48F / 0xA1B4BF）。実体は name 参照 thunk: `0xA1B48F: mov eax,[0xB0815C]; test eax,eax; je …; cmp byte ptr [eax],0x53; …`（name* 経由で文字列を読む経路）。ノード参照（6 件 each）とは別系統 |"}
+  - {target: -, status: hypothesis, text: "| `.text` 内 imm32 参照: 0xB08158 / 0xB08160 | 各 6 件（登録 push・getter thunk `0xA1B480`/`0xA1B4B0` 帯 `push node; mov ecx,0xB07CFC; call 0x65C620` 等） |"}
+  - {target: -, status: hypothesis, text: "- v208 §1.2 の「命名規則外 2 件（uLinearMethod / uQuadraticMethod, **node 0xB0815C/0xB08164**）」表記は **name* スロットの誤認**。正しい node は **0xB08158 / 0xB08160**（v218 §2-1 表が正しい。本タスクで再確認）。"}
+  - {target: -, status: hypothesis, text: "- 「13 スロット中 12 ノード」の意味: 0xB08138–0xB08190 帯には 8B 構造ノードが 12 個（8B × 12 = 0xB08138..0xB08197）並ぶうち、v208 が数えた 13 個目の「ノード」0xB08164 は 0xB08160 ノードの name* スロット（+4）でありノードではない。"}
+  - {target: -, status: hypothesis, text: "- 補足観測（未調査・項6）: getter thunk `0xA1B480` 帯は `push <node>; mov ecx,0xB07CFC; call 0x65C620` しており、bLightAttenuation ノードが**容器 0xB07CFC（0xB07D28 近傍の別系統）にも二次登録される経路**が存在する。"}
+  - {target: -, status: hypothesis, text: "3. **getter thunk 帯の二次登録経路**（項5-2 補足）: `0xA1B480` 帯 `push <node>; mov ecx,0xB07CFC; call 0x65C620`（bLightAttenuation 群を容器 0xB07CFC へも登録）の機能・対象範囲は未調査（優先度 低）。"}
+  - {target: -, status: hypothesis, text: "5. **v218 補遺2ドラフトの fAlpha 既定値訂正**（項1-1）: `0x00000000` → **0.5f (0x3F000000)**。`copilot_ini_registries.txt` への補遺適用時に反映すること（本タスクでは成果物編集禁止のため未適用）。"}
+  - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（image_base 0x400000, x86 PE32, 7,898,624 B）。Steam 配下 `C:\\Program Files (x86)\\Steam\\steamapps\\common\\Oblivion\\` の `Oblivion.exe` / `Oblivion_default.ini`（12,766 B）/ `OblivionLauncher.exe`（1,662,976 B）は**読取のみ**。"}
+  - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）、.text VA 0x401000/file 0x400、.rdata VA 0xA28000/file 0x627200、.data VA 0xB02000/file 0x700C00。"}
+値表: claims.tsv#15005-15049, targets.tsv
 
 # V223: INI/文書整備束第4 — wrapper 経由ノード全数化・GECK 消費者不在裁定・Controls 判断材料・crosscheck2 正規化方針・0xB08164 name* 注記
 

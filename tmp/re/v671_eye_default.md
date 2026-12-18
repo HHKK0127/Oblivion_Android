@@ -172,6 +172,7 @@ claims:
   - {target: 0x5C84B2, status: hypothesis, text: "- 訂正: 依頼者が提示した `0x5C84B2 cmp ebp,ebx; je 0x5C86D6` / `0x5C86D2` 系（`FUN_005c7ba0`）は **構築側**の NULL 側で、clamp 判断には効かない（対象から除外）。適用側の NULL は `0x5C5239`/`0x5C3EBD`。"}
   - {target: 005c50a0, status: hypothesis, text: "- `FUN_005c50a0` の引数 `1` の意味（`[esp+0xf8]`）。`1` で walk ブロックが走ることは確認したが、`0` のときの用途（呼出元が 0 を渡す箇所の有無）は未追跡 `[部分確定]`。"}
   - {target: 005c50a0, status: hypothesis, text: "- `FUN_005c50a0` の walk 成功後に走る `0x5C5317` 以降（race リスト `[+0xb0]` を `[+0xb6]` 個まで配列参照する `0x5C53E8 mov eax,[edx+ebp*4]`）の意味・`ebp` の上限（`[+0xb6]` が件数由来であること）は本裁定の範囲外 `[未確定]`。"}
+値表: claims.tsv#37156-37319, targets.tsv
 
 # v671 — ENAM 空時の EyeDefault フォールバック（出所と条件）
 

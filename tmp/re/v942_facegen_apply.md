@@ -126,6 +126,7 @@ claims:
   - {target: 00557e60, status: hypothesis, text: "- **EGT 側の変位式全体**: cell2/FGTS が EGT 50 モードへ渡ることは `FUN_00557e60` の `param_2+0x30` 参照と EGT エラー文字列で確認したが、EGT の RGB s8 合成式・`param_4` の詳細は本レーンの依頼範囲外として展開していない [部分確定]。"}
   - {target: 0x55a3b0, status: hypothesis, text: "- TRI の Md/Ms（表情・瞬き・視線）は形状スライダと別系統（Md は差分加算 0x55a3b0/0x55a190、Ms は K 頂点 target への補間 0x55a800/0x55a6f0）。chargen の 50/30 係数経路へ混ぜない。"}
   - {target: 0xa0, status: hypothesis, text: "2. 続きの RE が必要なら: (a) `RACE+0xa0/+0xa4` の ESM ローダ側と既定 3.0/5.0 の UI 分岐条件の解読、(b) `FUN_00557e60`/EGT の Tone 変位式、(c) TRI Md/Ms のラベル別頂点表と 55d1b0 の重み更新源（会話・瞬きタイマ）の確定。"}
+値表: claims.tsv#48636-48753, targets.tsv
 
 # v942 — FaceGen 適用経路（UI 値 → 係数コンテナ → EGM 変位・TRI 分離・左右対称）（Lane AI）
 

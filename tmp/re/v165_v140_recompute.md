@@ -7,6 +7,27 @@ targets: 0x9E27, 0x700A9A, 0x400C00, 0x700F06, 0x400E00, 0x401400, 0x9E27B0, 0x9
 evidence: 本文参照
 created: 2026-10-28
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 着手時 `probe_harness.py selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015）"}
+  - {target: -, status: hypothesis, text: "| `.text` | 0x400C00 | +0xC00 |"}
+  - {target: -, status: hypothesis, text: "| `.rdata` | 0x400E00 | **+0xE00**（IAT/ポインタ表が集中・影響大） |"}
+  - {target: -, status: hypothesis, text: "| `.data` | 0x401400 | +0x1400 |"}
+  - {target: -, status: hypothesis, text: "実測（本タスク再確認）: `call dword ptr [0xa28090]` @0x448E39 の値 = 正 **0x700A9A**（`pe.get_data` / const 系） vs 誤 **0x9E27F0**（`raw[va−img]`）。"}
+  - {target: -, status: hypothesis, text: "パターン: `raw[va − (0x400000|img|ImageBase)]` / `raw[rva]`（同ファイルに `rva = va − img` あり）/ `unpack*(…, raw, va−…)` / `int.from_bytes(raw[…])` / reader 関数本体の分類（`pe.get_data` / section const / va2off / delegate の別）。"}
+  - {target: -, status: hypothesis, text: "| v121 / v127 / v128 / v129 / v130 / v131 / v132 / v132x / v137 / v139 / v141 / v142 / v150–v153 / v160 / v161 | section const（0x400C00/0x400E00/0x401400 の三分岐）、`va2off`、`pe.get_data`、probe_harness `ctx.rd` のいずれか（本タスクで body 一件ずつ確認） |"}
+  - {target: -, status: hypothesis, text: "| `call_targets.json` | `cache/build_cache.py` `build_call_targets()` | `.text` スライス（0x400–+0x626E00）を capstone 線形走査して **E8 rel32 のみ**抽出（ポインタ間接解決なし） | **非影響** |"}
+  - {target: -, status: hypothesis, text: "| 未知帯（unknown band） | 0x9E27B0–0x9E4200（22 件） | **0x700A9A–0x700F06（3 件・IAT スロット 0xA28090/0xA28168/0xA282B0）** |"}
+  - {target: -, status: hypothesis, text: "- P2 対称差 **33 位置**、P3 対称差 **58 位置**（buggy のみ2件: 0x701882/0x7018B5、fixed のみ56件: 0x700E6E/0x700F06/0x9E2130…）"}
+  - {target: -, status: hypothesis, text: "- 誤読の機序: `call [abs]` の先が 0x9E27xx 帯（CRT 未ラベル領域）へ誤解決 → そこが flow 到達扱いになり P2/P3 で過剰除去 + call-origin へ誤帰属。"}
+  - {target: -, status: hypothesis, text: "2. **R3 残点の対象定義**（v140 L279）: 「call-origin 222 うち未知 22 件（0x9E27xx 帯）を imm32 ポインタ表で特定するパイプライン」→ **未知 22 はバグ由来の誤帰属**（正体は `.CRT$XCU` 7,402 エントリ、v162 R-l で同定済み）。実対象は **call-origin 150 件・未知 3 件（0x700A9A 帯 = IAT、R-m）**。"}
+  - {target: -, status: hypothesis, text: "| **`v155_label_ledger_union.md`（統合表 + V145 追記）** | **影響なし・再計算不要** | `v155_build_union.py` は `probe_harness CTX.va2off/CTX.rd`（セクション定数対応）＋ Ghidra 台帳・v86 scan・decompiled ヘッダ等の**テキスト入力のみ**。統合表の層サイズ/pairwise/membership（§8-1 の 61/61 PASS）はテキスト集合演算。§9 の「v140 66 件突合 55/66・未収録11」は **66 件リスト（バイト系・不変）** を入力とし cascade を参照しない。v155 md 全文を `222\\|0x9E27\\|call-origin\\|cascade\\|111,2\\|58,9\\|coverage` で grep → **0 件** |"}
+  - {target: -, status: hypothesis, text: "| §3-2 L264 | 40,724 件 / unreached 40,502 / call 222 / 147・53・22 / 未知22件 0x9E27B0–0x9E4200 | **40,778 / 40,628 / 150 / 147・0・3 / 未知3件 0x700A9A–0x700F06** |"}
+  - {target: -, status: hypothesis, text: "| §4 R3 L279 | call-origin 222 / 未知22（0x9E27xx 帯） | **call-origin 150 / 未知3（0x700A9A 帯・IAT）**。0x9E27xx は `.CRT$XCU` 登録配列（v162 R-l） |"}
+  - {target: -, status: hypothesis, text: "| Rs1 | v142_p5/p7/p8 `rd_u32` の2定数만（.data 未対応） | 低 | `RD_OFF+(va−RD_VA) if va>=RD_VA else TEXT_OFF+(va−TEXT_VA)` は 0xB02000+（.data）だと +0x600 誤読。**現行呼び出しは .data 範囲 0 件を実測**（機械チェック済）。防御的修正候補 |"}
+  - {target: -, status: hypothesis, text: "| Rs2 | v128_*/v138_11 の `b[va−0x400C00]` 系 rdt | 低 | .text 定数直書き。引数は全件 .text のみを実測（.rdata/.data 引数 0 件）だが共通 util 化時は要統一 |"}
+  - {target: -, status: hypothesis, text: "| Rs5 | v140d_out「66 not in R1+adj: 6」vs doc「非生成 5」 | 低 | v140d の P0 実装差（0x4672D0 の FF E0 経路の有無）。**doc の 5 が正**（v165 再計算で gen61/非生成5 を確認） |"}
+  - {target: -, status: hypothesis, text: "3. **判定が変わった項目**: ①§3-3 の「P2 差 = F2 誤実装」帰属 → **read_ptr バグ由来**に訂正、②R3「未知22件(0x9E27xx)特定パイプライン」→ 対象消滅（CRT 配列と同定済み）・実対象は未知3件(IAT)、③R-k のバグ範囲（5本/限定10項目）・coverage 78.10% は正。**変わらない**: P3 本命・GT ゼロ損失・A41/B15/C8・186 サイト・66件60/6・P0/P1/P4/P5・coverage（=3-2 全項目）。"}
+値表: claims.tsv#10234-10252, targets.tsv
 
 # V165 — read_ptr() セクション定数バグの波及全調査と v140 派生数値の全体再計算
 

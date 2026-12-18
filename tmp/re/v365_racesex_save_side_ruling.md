@@ -72,6 +72,7 @@ claims:
   - {target: 0xE8, status: hypothesis, text: "4. **local+0xE8 オブジェクトの identity**（低）: `0x5CDD59` の `[esp+0x18]`＝race form の保持主体（menu / chargen state）。"}
   - {target: 0x32, status: hypothesis, text: "5. **enum・FourCC 名**（低）: formType 0x32(50)/0x24(36)/0x23(35) の enum 名、`[npc+0x104]==4` の意味、`'INVI'/'CHML'`（0x5E91E0(0x1d,..)）の意味。"}
   - {target: 0x134, status: hypothesis, text: "- 妥当性チェック: call site の引数個数と impl の `ret N` が一致（A->vfunc+0x134(0)⇔`ret 4`、B->vfunc+0x5C()⇔0 引数、0x66A400⇔1 引数）＝vtable/impl 対応の裏付け。"}
+値表: claims.tsv#26657-26720, targets.tsv
 
 # v365 — RaceSexMenu で選択した種族/性別のエンジン側保存先の裁定（#134）
 

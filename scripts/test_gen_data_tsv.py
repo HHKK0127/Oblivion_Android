@@ -17,8 +17,8 @@ spec.loader.exec_module(mod)
 
 EXPECTED_COUNTS = {
     "corpus_index.tsv": 811,
-    "claims.tsv": 36684,
-    "targets.tsv": 36684,
+    "claims.tsv": 50757,
+    "targets.tsv": 50757,
     "evidence.tsv": 1939,
     "ids_ledger.tsv": 824,
     "open_questions.tsv": 8,

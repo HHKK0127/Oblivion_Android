@@ -33,6 +33,7 @@ claims:
   - {target: 005ABBC0, status: hypothesis, text: "| V-584-3 | `FUN_005ABBC0` の menu `0x416`(1046) の実名と通知 id 1..5 の意味、`[0xB3B3D9]` フラグ | 低 |"}
   - {target: 0x578D70, status: hypothesis, text: "| V-584-4 | `0x578D70` の応答値契約の差（v570 の cb は `al==2`、本件 `FUN_005B8DC0` は `al==1`）＝`0x579C10` の flag 引数依存か | 低 |"}
   - {target: 005B8DC0, status: hypothesis, text: "`v583_1`（4 callers の E8+E9 全列挙＝`FUN_005B8DC0` のみ NONE・発火文脈12件）／`v583_2`（`0x5791A0`/`0x578FE0` head・`FUN_00440C40` 全 decode＝`sLoadingArea`・`FUN_005B8DC0` の `.text` dword ref＝`0x5BB9B8`・`FUN_00440C40` callers・`0x5791A0` callers 5関数）／`v583_3`（`0x57ACC0` head＝**`[0xB38BF8]='Loading area...'`**・`[0xb386c0]`/`[0xb38bf0]`/`[0xb38cf0]` ラベル・`FUN_00444FB0`/`FUN_00671620` 文脈・7関数 head）／`v583_4`（**`FUN_00579CF0` head＝`0x572EC0([0xb3a6b0],1,2)`**・`0x5BB9B8` 周辺＝**`push 0x5b8dc0; call 0x579C10`**）／`v583_5`（**callback 登録文脈＝`'%s %s?'`+`sYes`/`sNo`**・`0x5BB880` head＋vptr ref・3薄ラッパの jmp 先・`FUN_00579CF0` 内の call 2件）／**`v583_6`（`FUN_005B8DC0` head＝`0x578D70()==1`→`0x589B70(0x3FF)` MapMenu・`[0xb38c60]=sTravelQuestion`・`FUN_005BB880` の `cmp edi,21`/`cmp edi,43`）**。全 6 本 EXIT=0（各 probe 冒頭 Test-Path assert）。"}
+値表: claims.tsv#33132-33156, targets.tsv
 
 # v583 — V-583-1（第3経路の実行時証拠＝発火タイミング全系統の確定）: **発火源はすべて「ゲーム内イベント」で、chargen フローには存在しない**（ai-todo #166 フォロー）
 

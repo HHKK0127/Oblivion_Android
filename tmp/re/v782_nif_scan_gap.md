@@ -40,6 +40,7 @@ claims:
   - {target: 0x28, status: hypothesis, text: "- **計器が生きた計器であること** `[確定(アドレス)]`: 計装 scan（`/tmp/opencode/v782_scan_gap.py`）は `None` に至る最初のステップを返す。壊れた入力を能動的に検出する（例: `marker_arrow.nif` を `0x28` B に切詰 = `short-buffer`、`0x20` B = `magic`）ため、`0/6` は「緑固定の計器」ではない。"}
   - {target: 0x05000001, status: hypothesis, text: "- **6 件は破損でなく形式差** `[確定(アドレス)]`: 同じ scan に pre-5.0.0.1 分岐（`version < 0x05000001` で `num_objects` のみ読む、`header.rs:128-136` 相当）を足した走査（`/tmp/opencode/v782_negctl.py`）→"}
   - {target: 0x28, status: hypothesis, text: "- **分岐は無条件受理ではない** `[確定(アドレス)]`: 同分岐で `marker_arrow.nif` を `0x28` B / `0x20` B に切詰 → どちらも失敗、`notnif`（magic 後に `num_objects=0`）→ 失敗、無改変 `marker_arrow.nif` → `ver=0x04000002 num=5` で成功。壊れた入力で落ちる。"}
+値表: claims.tsv#43141-43172, targets.tsv
 
 # v782 NIF scan の残差 6 件（walk 8032 / scan 8026）の原因特定
 

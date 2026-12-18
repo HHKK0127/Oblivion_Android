@@ -41,6 +41,7 @@ claims:
   - {target: 0x5AD980, status: hypothesis, text: "| V-587-4 | `0x5AD980`（end のみ直接 caller）の begin/execute 呼び出し箇所 | 低 |"}
   - {target: 0x583E60, status: hypothesis, text: "**Lane C**: `v601_1`〜`v601_10`（`0x583E60`/`0x583F40` の full decode＋3連呼実読／`0x416`=QuickKeysMenu（`0x587D20` case＋vtable `0xA6D1F4`）／`FUN_005ABBC0` id ブロック／`[0xB3B3D9]` writers／`0x578D70` full decode＋callers 30件の `al` 比較／`0x579C10` prologue＋callers の push 列／`FUN_005BC8B0` prologue）。全 EXIT=0。"}
   - {target: 0x587550, status: hypothesis, text: "**本レーン検証**: `v586_1`（`0x587550` 線形 decode＝35 命令で ret＝**アーティファクトの再現**）／**`v586_2`（size 付き逐語＝`0x5875B3`/`0x5875F7`/`0x58763B`/`0x58767F` の case 連鎖を確定＋`find_head` が全て 0x587550 を返すことを実測）**／`v586_3`（`0x587550` prologue・`0x579C10` prologue・`0x5BC8B0` prologue・**v570 Random サイトの 6 push 実測**）。全 EXIT=0。"}
+値表: claims.tsv#33204-33236, targets.tsv
 
 # v586 — Lane C 統合＋矛盾の解消: `0x587550` は多分岐 switch（Lane C の negative を [確定負] に訂正）・`0x416`=QuickKeysMenu・`0x578D70`/`0x579C10` の契約（ai-todo #166 フォロー）
 

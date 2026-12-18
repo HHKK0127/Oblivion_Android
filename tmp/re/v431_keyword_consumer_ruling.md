@@ -24,6 +24,7 @@ claims:
   - {target: 0x4FCA7A, status: hypothesis, text: "- **決定打の作り**: (i) **文字列リテラルの push を fn band 全体で列挙**（1件の 'Begin' から field 名群へ拡大）→ (ii) **format helper の decompiled 実読で dump family を接続**（F910/FAA0/FB90 の3系統）→ (iii) **xref census の否定（name2＝.text 0件）** → (iv) **alignment を head 起点 linear decode で再検証**（初回 window decode の誤りを訂正＝0x4FCA7A へ）。"}
   - {target: 0x4FCA7A, status: hypothesis, text: "- 妥当性チェック: ①'Begin'/'End' push⇔`%s = %g`⇔dump fn — ②name2 direct xref 0⇔index access 形（v427..430）— ③cell+73 ref 位置の再計算（5,229,178=0x4FCA7A）⇔ret4 位置 — **三方向矛盾なし**。"}
   - {target: 0x4FCA1A, status: hypothesis, text: "3. **xref 位置の decimal→hex 変換と head 起点 linear decode をセットで**（本件も0x4FCA1A→0x4FCA7A の計算誤りを decode で検出）。"}
+値表: claims.tsv#28615-28630, targets.tsv
 
 # v431 — キーワード/型レジストリの消費者と dump family 第3弾の裁定（V-431-1 部分解・派生残点第23弾）
 

@@ -88,6 +88,7 @@ claims:
   - {target: 0x24, status: hypothesis, text: "- 目的: v785 の残り（`57e958` の C = `[tile+0x24]` の実体断定、9 `<image>` の親かの判定、depth→y の 9 枚への波及の特定、含意 1 行）。"}
   - {target: 0x1c, status: hypothesis, text: "- 手順: objdump を Windows 側へ複製して実読（`56`/`57`/`58`/`59`/`70`/`71` 帯）。`[単体+0x1c]` の writer 全件列挙（陰性対照）。`FUN_581cc0`（`582160`→`5821cc`）でカーソル `TileImage` 生成を確定。文字列・vtable・RTTI はローカル `zword/samples/Oblivion.exe` の PE 直読（`/tmp/opencode/rev788/pe.py`, `vt.py`, `vt2.py`）。`5894d0`（親方向リンク）と `58e870`@`58f302`/`58f3e1`/`58f435`（子ノードへの depth-y 書込み）を実読。"}
   - {target: 0x1c, status: hypothesis, text: "- 主要アドレス: `582160`/`5821cc`（単体生成→初期化）／`FUN_581cc0`（`581d30` Menus Root `TileRect`, `581e7c` `ReadFile`, `581f80` カーソル `TileImage`, `5820fd` `[単体+0x1c]=カーソル`）／`70b780`（`NiNode` ctor, `70b7c1` vtable `0xa7e38c`＝`.?AVNiNode@@`）／`70af00`（`AttachChild`, vtable `+0x84`）／`5894d0`（祖先 node 取得）／`58e870`（`58e93a` slot2 呼出, `58f302`/`58f337`/`58f435` depth 分岐）／`591600`（`TileImage::render`, `591947` C 生成）／`591dc0`（`TileRect::render`, `5920ef`）／`592390`（`TileText::render`, `592764`）／`592a70`（`TileWindow::render`, `592d24`）／`560920`／`58fba0`（render walk, `58fc3e`）。"}
+値表: claims.tsv#43394-43473, targets.tsv
 
 # v788 — `57e958` の対象 C（`[tile+0x24]`）の実体断定と、9 `<image>` の親
 

@@ -58,6 +58,7 @@ claims:
   - {target: 0x599AD0, status: hypothesis, text: "- `0x599AD0` は音再生関数ではなく、関数 `0x5992c0` 内の `push 0xfbb`（user13 系 SetString の直前）で、既存 canon の `0x57de50` とは別物。`[確定(命令)]`"}
   - {target: 0x5992c0, status: hypothesis, text: "- `0x5992c0` 関数の正式な役割名（BookMenu のどの更新処理か。呼び出し元 `0x59a3c3` / `0x59a4b1` / `0x59a4c4` / `0x59aee0` / `0x59b2fd` / `0x59b441` / `0x5bd4ed` までは確認、名前未同定）。"}
   - {target: 0x6ade50, status: hypothesis, text: "- SNDX と wav 選択規則を確定するなら、SoundManager の SOUN 読み込み・再生側（`0x6ade50` から `0x6ab540` の先）を追加調査する。"}
+値表: claims.tsv#46824-46873, targets.tsv
 
 # v918 — BookMenu page-turn クリック音（#268）
 

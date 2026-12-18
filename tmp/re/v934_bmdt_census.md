@@ -197,6 +197,7 @@ claims:
   - {target: 0xffff, status: hypothesis, text: "2. `ClothingConverter::determineEquipSlot` の文字列ヒューリスティックを、CLOT の `bmdtFlags & 0xffff` のビットテストへ置換するか、少なくとも BMDT を優先する。現行は Tail/Shield/Hand の BMDT を無視する。"}
   - {target: 0x0004967B, status: hypothesis, text: "3. `0x0004967B` / `0x00049673` の Tail 異常をテスト fixture に固定し、`0x8004` / `0xA000` が slot 2+15 / 13+15 に展開されることを検証する。"}
   - {target: 0x468ff0, status: hypothesis, text: "4. `0x468ff0` の `[esp+8] != 0 && slot == 1` 特殊枝（Head の byte テスト）と、`0x469050` の ring/amulet 3 ビットの高水準用途を必要なら追加調査する。"}
+値表: claims.tsv#47907-48095, targets.tsv
 
 # v934 — BMDT 全数 census（Lane AD）
 

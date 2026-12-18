@@ -77,6 +77,7 @@ claims:
   - {target: 0x5F6D16, status: hypothesis, text: "4. **`iHairColor00..15` の値が実際にどこへ使われるか**（`0x5F6D16` 帯の init 以外の読み手）`[不確定]`。"}
   - {target: 0x51FFD0, status: hypothesis, text: "python tmp/disasm.py 0x51FFD0 0x51ED80   # 述語の逆アセンブル"}
   - {target: 0x5C7BA0, status: hypothesis, text: "python tmp/scan_traits.py 0x5C7BA0 6000  # min/max(user4/user5) の書き込み列挙"}
+値表: claims.tsv#35459-35526, targets.tsv
 
 # v638 — #210 の hair / eyes リストと hair color パレットの出所裁定
 

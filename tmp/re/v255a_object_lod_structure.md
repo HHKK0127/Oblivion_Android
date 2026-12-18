@@ -97,6 +97,7 @@ claims:
   - {target: 0xB2C35C, status: hypothesis, text: "- V-255-1 [低]: `iDistantLODGroupWidth`（既定 8・.data 0xB2C35C）の消費者（ストリーミング窓のグループ化?）未追跡。"}
   - {target: 0x4D45E2, status: hypothesis, text: "- V-255-2 [低]: fFadeDistance の適用点（shader/fog 側）未追跡。`0x4D45E2..` のフェード計算が ESM 系のみ確認。"}
   - {target: 0x787, status: hypothesis, text: "- V-255-5 [低]: BSA v103 per-file 圧縮ビット（0x787 flags と .lod レコードの対応）— 展開済み素材では不要だが、BSA 直読み実装時は要確認。"}
+値表: claims.tsv#17819-17906, targets.tsv
 
 # V255 — オブジェクト LOD（.lod / .cmp）構造解析（Oblivion.exe v1.2.0416 Steam）
 

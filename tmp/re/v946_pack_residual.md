@@ -283,6 +283,7 @@ claims:
   - {target: 0x649340, status: hypothesis, text: "3. bit14 消費の `0x649340` `[esp+0x20]` フラグの上流（どの呼出し元がどの条件で 1 にするか）の整理。"}
   - {target: 0x11d, status: hypothesis, text: "- **「状態値が 16 超の場合は全数表にして止まる」: 非該当。** 状態値は 0..10 の 11 値のみ（v944 §3.1 の setter/直接書込み全数、本調査の `+0x11d` 書込み 13 箇所の走査でも 16 超の定数なし）。"}
   - {target: 0x35, status: hypothesis, text: "- **「index 0x35 の関数が表引き不能なら探索範囲を書いて止まる」: 非該当。** condition function table `0xb0c8c0` の index 0x35 を直接読み、`GetScriptVariable`（fn `0x4f6710`、2 引数）を確定した。"}
+値表: claims.tsv#49193-49467, targets.tsv
 
 # v946 — PACK PKDT 残ビット（bit24 / bit11 / bit14 / bit15）・状態値 5・CTDA 関数 index 0x35
 

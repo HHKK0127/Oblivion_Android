@@ -29,6 +29,7 @@ claims:
   - {target: 0x5821F0, status: hypothesis, text: "| **V-591-1** | **`0x5821F0` 内 notify `0x5827D0` の id 計算の完全 decode**（`0xFA8`×11 と notify を併せ持つ唯一の「frame 更新」関数）＋「要素→親メニュー vtable[3]」の中央ループ本体。**id98 の実行時発生源の最終候補** | **中**（V-589-1 を再定義して継承） |"}
   - {target: 0x581390, status: hypothesis, text: "| V-591-2 | `0x581390`／`0x5894F0`（`0xFA8`＋notify）の identity | 低 |"}
   - {target: 0xFA8, status: hypothesis, text: "`v590_1`（候補 head の notify 走査・UI 変数 id notify 2009 サイト）／`v590_2`（UI head 変数 id notify 2009 サイト・head 別集計・文脈6件）／**`v590_3`（`push 0xFA8` 126件の head 別集計・`0xFA8`＋notify の4 head 抽出・`push 0x40C`＋notify の2 head 抽出）**／`v590_4`（`0x474070`/`0x474530` の decode＝TESAnimGroup 系と false positive 確定・`0x579970` の notify）。4本 EXIT=0。"}
+値表: claims.tsv#33307-33327, targets.tsv
 
 # v590 — V-589-1 追加調査: `0xFA8`（id trait）読取×notify の4 head と `push 0x40C`×notify の false positive 確定（ai-todo #161 フォロー）
 

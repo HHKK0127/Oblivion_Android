@@ -76,6 +76,7 @@ claims:
   - {target: 0x5C4630, status: hypothesis, text: "`0x5C4630` は toggle 生成器で **id を +1 消費**（spec §2）。生成順がそのまま id 順になるので **Style=214 / Hair Color=215**。`app/src/main/cpp/ui/race_sex_panel.cpp:148-149` の割当と一致。"}
   - {target: 0x870, status: hypothesis, text: "- 214/215 の**適用先**（`[+0x870]` = Style index、`[+0x88C]` = Hair Color index、`[+0x8F0]` = 色テーブル）に相当する port 側の構造体は無い。`Element` の `value/min/max` は slider 用で、toggle は `checked`（bool）しか持たない。"}
   - {target: 0x8F0, status: hypothesis, text: "- Hair Color の `[+0x8F0]` テーブル（色数と各要素の型）。`V-635-1`"}
+値表: claims.tsv#35167-35234, targets.tsv
 
 # v635 — 214 Style / 215 Hair Color の裁定: bool 反転ではなく index 巡回（wrap）（ai-todo #201）
 

@@ -23,6 +23,7 @@ claims:
   - {target: 0x6D0450, status: hypothesis, text: "- `0x6D0450`（未注記 fn）が `[0xB3CD7C]` の値を `FUN_0070F910` へ（v401 の「dump ヘッダ文字列出力」と同 fn）。"}
   - {target: 0xB3CD7C, status: hypothesis, text: "1. **【中】`0xB3CD7C` singleton の型** — `0x6D0450`（未注記）の identity と `FUN_0070F910` の arg 用途（文字列 or 数値）＋`FUN_0047C930` 帯の float set で何を set しているか（該当 node のフィールド）から型を確定。"}
   - {target: 0x30, status: hypothesis, text: "2. 【低】V-416-2/V-415-2 引継ぎ: `L498845` slot23 呼び出しと `manager[+0x30]` 正体。"}
+値表: claims.tsv#28305-28319, targets.tsv
 
 # v417 — global `0xB3CD7C` の使用形体系分類と getter thunk の同定（V-416-1 部分解・派生残点第9弾）
 

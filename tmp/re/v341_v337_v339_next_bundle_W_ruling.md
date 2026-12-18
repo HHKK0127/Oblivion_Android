@@ -63,6 +63,7 @@ claims:
   - {target: 0x4E4A10, status: hypothesis, text: "| 0x4E4A10/0x42BB90/0x65C620 の正式関数名・0xB13970 インスタンス宣言元 | 帯外浅層＋RTTI テンプレ引数対応の別レーン裁定 |"}
   - {target: 0x4CBE50, status: hypothesis, text: "| 0x4CBE50 上位 7 heads 正式クラス名 | #106 帯解除（協働依存） |"}
   - {target: 0x1000, status: hypothesis, text: "- 自己訂正 2 件（本束内・透明化）: probe1-I の vptr 書込ヒットは窓超過偽陽性（2.1-4/5）。probe1-F 初出の caller 列挙は `.text` 先頭 VA 基準 off-by-0x1000 を修正して再実行（2.3 が正）。"}
+値表: claims.tsv#25123-25177, targets.tsv
 
 # v341 — #114 次束W（v337 §7/v339 item1 限定残余2件＋付随）静的裁定
 

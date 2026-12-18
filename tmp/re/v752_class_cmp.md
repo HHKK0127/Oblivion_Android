@@ -112,6 +112,7 @@ claims:
   - {target: 0xB37D00, status: hypothesis, text: "- 2026-12-08 起票（item 4 新規 2 点のみ）。md5 再確認 → `0xB37D00` の LE 絶対 7 件を zword `search_bytes` で全列挙 → 5 site の前後 raw を objdump から引用 → 指示「片方だけ見て結論しない」に従い 5 件を独立に確認。"}
   - {target: 0x104, status: hypothesis, text: "- 結果: 5 site の比較相手は同一（`[[npcBase+0x104]+0xC]` = NPC の `TESClass` formID）。書き込み元の式 = `0x419AA3 mov DWORD PTR [esi],ecx`（static init `0x9EDEAF call 0x419A70`、`esi`=this=`0xB37D00`, `ecx`=`0x230E6`）。commit（`0x5C2986` 周辺）で `0xB37D00` への書込は無し。actor class 経路の xOBSE 照合 = `TESNPC::npcClass // 104` / `TESForm::refID // 00C`。"}
   - {target: 0xB37D00, status: hypothesis, text: "- 台帳追記用（1 行）: `v752 = iClassCharactergenClass(0xB37D00) の相比相手 5 site（0x51C097/0x522321/0x5C297F/0x66275D/0x663CB4）は全て [[npcBase+0x104]+0xC]（NPC の TESClass formID, xOBSE GameForms.h:2749 npcClass@104 / :450 refID@00C）で同一。npcBase 取得法のみ差（#2=[edi+0x104]直読み、#3/#4/#5=0x5E3320 戻り、#1=その helper 引数）。0xB37D00 の唯一の値書込 = 0x419AA3 mov [esi],ecx（esi=this=0xB37D00, ecx=arg2=0x230E6）、呼出 0x9EDEAA mov ecx,0xb37d00 / 0x9EDEAF call 0x419a70（name 0xa5b4a8=\"iClassCharactergenClass\"）。絶対ストア 0 件、commit 直前の書込なし [確定(命令)]`"}
+値表: claims.tsv#41496-41599, targets.tsv
 
 # v752 — `iClassCharactergenClass`（`0xB37D00`）の比較相手 5 件と書き込み元
 

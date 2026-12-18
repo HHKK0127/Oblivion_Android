@@ -7,6 +7,49 @@ targets: 0x40DF80, 0x66c580, 0x6A6A9B, 0x00405439, 0x00405440, 0x0040DF73, 0x004
 evidence: 本文参照
 created: 2026-10-27
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 前提: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。"}
+  - {target: -, status: hypothesis, text: "- 検証対象 EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B。VA = 0x400C00 + file_off (.text)、capstone 5.0.7）。"}
+  - {target: -, status: hypothesis, text: "- **L1 Ghidra 台帳 21,597: 0/10 収録**（全件が無名 gap）。**L2 dec_index 20,465: 0/10**。header-bisect はいずれも前の関数へ誤帰属する（例: `0x437600` → `FUN_00437590`、`0xA10EB0` → `FUN_00a10e50`、`0x40DF80` → `FUN_0040d4d0`）。※dec_index は `// FUN_* @ 0x` ヘッダのみの口径。名前付きヘッダ（V127 実測 767 / v090 記載 684 の乖離は V143 の対象）は含まず、全ヘッダ 21,232 = 20,465 + 767。"}
+  - {target: -, status: hypothesis, text: "- **L3 Copilot 全数列挙 V86: 10/10 収録**（A 節 1 = `0x40DF80` / B 節 9 = imm32 参照のみ）。したがって本節 (3) の「B 節は確定リストに含めない」方針のままでは、この 9 件は**確定扱いにならない**。"}
+  - {target: -, status: hypothesis, text: "| I1 | 0xA10EB0（call at 0xA10EB5） | `0x00A10EB0` | 12×CC | ret @`0x00A10EA3` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I2 | 0x40F5xx（gap [0x40DF74, 0x40F640) 内） | `0x0040DF80` | 12×CC | ret @`0x0040DF73` | ok | A |"}
+  - {target: -, status: hypothesis, text: "| I3 | 0x437600（call at 0x437658） | `0x00437600` | 1×CC | ret @`0x004375FE` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I4 | 0x656C82..（sites 0x656F80 / 0x656FAF） | `0x00656C90` | 14×CC | ret imm16 (c2 iw) @`0x00656C7F` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I5 | 0x6710A5..（site 0x6710DA） | `0x006710B0` | 11×CC | ret @`0x006710A4` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I6 | 0x7B14BE（FUN_007b13a0 ret@0x7B14BA + 3CC の後） | `0x007B14C0` | 3×CC | ret imm16 (c2 iw) @`0x007B14BA` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I7 | 0x7C53B0（FUN_007c5340 ret 8 @0x7C53AB の後） | `0x007C53B0` | 2×CC | ret imm16 (c2 iw) @`0x007C53AB` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I8 | 0x40543A..（FUN_004053e0 ret@0x405439 の後） | `0x00405440` | 6×CC | ret @`0x00405439` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I9 | 0x6A6A9B.. | `0x006A6AA0` | 5×CC | ret imm16 (c2 iw) @`0x006A6A98` | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I10 | 0x6A6A9B.. 系の第 2 読手（v081 本文 0x6A6D39） | `0x006A6D10` | 8×CC | ret imm16 (c2 iw) @`0x006A6D05` | ok | B |"}
+  - {target: -, status: hypothesis, text: "- **gap 内ブロックの独立性（V127 §3・v096 残点 2 の解消）**: **I1 = 140 個の独立スタブ**（.rdata `0xA2EFF0`–`0xA2F22C` の連続ポインタテーブル 1:1 登録。v081/v096 の「gap = 1 関数」仮定は I1 のみ不成立）/ **I3・I5・I6 = 単一独立関数**（各 1 ブロック）/ **I2・I4・I7・I8・I9・I10 = 同一関数の multi-block・multi-exit**（到達性 BFS で全ブロック到達または死コードと判定）。外部 E8/E9 が gap 中間・末尾ブロックを参照する例は **0/10**（唯一の外部 E8 は I2 の WinMain entry への CRT 呼出し `0x98780E` のみ）。"}
+  - {target: -, status: hypothesis, text: "- **V140（本節 (5)-4）との突合**: 新規 66 件は確定 60 / 保留 6 / 除外 0、A 節 214 件は site 検証 pass 150 / fail 64（うち A=41 / B=15 / C=8 はサイト検証の厳しさ起因でデータ由来 E8 は 0）。**I1–I10 は 66 件と重複 0/10**（`0x40DF80` は A 節 214 の pass 150 側）。V140 は「(2)(4b) の記述は独立再検証と一致・報告書改訂不要」と結論しており本節と矛盾しない。"}
+  - {target: -, status: hypothesis, text: "00a10eb0,FUN_00a10eb0"}
+  - {target: -, status: hypothesis, text: "0040df80,FUN_0040df80"}
+  - {target: -, status: hypothesis, text: "00437600,FUN_00437600"}
+  - {target: -, status: hypothesis, text: "00656c90,FUN_00656c90"}
+  - {target: -, status: hypothesis, text: "006710b0,FUN_006710b0"}
+  - {target: -, status: hypothesis, text: "007b14c0,FUN_007b14c0"}
+  - {target: -, status: hypothesis, text: "007c53b0,FUN_007c53b0"}
+  - {target: -, status: hypothesis, text: "00405440,FUN_00405440"}
+  - {target: -, status: hypothesis, text: "006a6aa0,FUN_006a6aa0"}
+  - {target: -, status: hypothesis, text: "006a6d10,FUN_006a6d10"}
+  - {target: -, status: hypothesis, text: "（表記規則は現行台帳に準拠: アドレス 8 桁ゼロ埋め小文字 hex（例末尾行 `00baf2ed,entry`）、名前 `FUN_` + 8 桁小文字 hex（例 `00401000,FUN_00401000`）。役割名が要る場合は B の拡張ラベル案を使う。）"}
+  - {target: -, status: hypothesis, text: "| I1 | `0x00A10EB0` | `FUN_00a10eb0__crt_init_stub` | 12×CC / ret @`0x00A10EA3` | `call 0x7b7250` @`0xA10EB5`（.rdata 登録表 `0xA2EFF0` 経由で起動）/ accept=ok / imm32 参照 1 | **本行のみ追記。残 139 スタブは別途（V148）** | B |"}
+  - {target: -, status: hypothesis, text: "| I2 | `0x0040DF80` | `FUN_0040df80__winmain`（**v096 案 `__gap_A` から補正**） | 12×CC / ret @`0x0040DF73` | `call 0x40c350` @`0x40F580`、外部唯一の E8 = CRT `0x98780E` → entry。V127 で「同一関数（WinMain）multi-block・28/30 到達、残 2 は死コード」と判定 | 不要（witness `0x40F488` は同一関数到達可能） | A |"}
+  - {target: -, status: hypothesis, text: "| I3 | `0x00437600` | `FUN_00437600__map_owner` | 1×CC / ret @`0x004375FE` | `call 0x7b4010` @`0x437658`（+0x0C map owner）/ accept=ok / 1 ブロック・独立 1 関数 | 必要（単一独立関数） | B |"}
+  - {target: -, status: hypothesis, text: "| I4 | `0x00656C90` | `FUN_00656c90__0x66c580_caller_A` | 14×CC / ret imm16 @`0x00656C7F` | `call 0x66c580` @`0x656F80` / `0x656FAF`。V127: スイッチテーブル `0x65731C` 内包で 1 関数仮定が正しい（8 コードブロック全到達） | 不要（witness `0x656F29` は同一関数の内部ブロック） | B |"}
+  - {target: -, status: hypothesis, text: "| I5 | `0x006710B0` | `FUN_006710b0__0x66c580_caller_B` | 11×CC / ret @`0x006710A4` | `call 0x66c580` @`0x6710DA` / accept=ok / 1 ブロック・独立 1 関数 | 必要（単一独立関数） | B |"}
+  - {target: -, status: hypothesis, text: "| I6 | `0x007B14C0` | `FUN_007b14c0__b43070_reader` | 3×CC / ret imm16 @`0x007B14BA` | `cmp byte ptr [0xb43070],0` disp32 @`0x7B1513`（命令先頭 `0x7B1511`）/ accept=ok / 1 ブロック | 必要（単一独立関数） | B |"}
+  - {target: -, status: hypothesis, text: "| I7 | `0x007C53B0` | `FUN_007c53b0__b43070_reader` | 2×CC / ret imm16 @`0x007C53AB` | 同上 disp32 @`0x7C53B2`。V127: 2 ブロック到達 = 同一関数 multi-exit | 必要（entry として登録） | B |"}
+  - {target: -, status: hypothesis, text: "| I8 | `0x00405440` | `FUN_00405440__b43070_reader` | 6×CC / ret @`0x00405439` | 同上 disp32 @`0x405588`。V127: head から 2/2 到達・head への imm32 参照 2 本は WinMain 内コード（`0x40E88A` / `0x40F5AF`） | 不要（witness `0x405550` は同一関数の内部ブロック） | B |"}
+  - {target: -, status: hypothesis, text: "| I9 | `0x006A6AA0` | `FUN_006a6aa0__b43070_reader` | 5×CC / ret imm16 @`0x006A6A98` | 同上 disp32 @`0x6A6AA2`。V127: 2/2 到達 = 同一関数 multi-exit（前台帳 `FUN_006a6920` の直後 gap） | 必要（entry として登録） | B |"}
+  - {target: -, status: hypothesis, text: "| I10 | `0x006A6D10` | `FUN_006a6d10__b43070_reader` | 8×CC / ret imm16 @`0x006A6D05` | 同上 disp32 @`0x6A6D39`。V127: 4/4 到達 = 同一関数 multi-exit 4 経路（前台帳 `FUN_006a6af0` の直後 gap。v081 の `0x6A6A9B..` 一括記載は別 gap の粒度不足） | 必要（entry として登録） | B |"}
+  - {target: -, status: hypothesis, text: "- v096 (d)-2 の末尾注記「追記時は witness ブロックの先頭も併記すること」は **V127 の独立性判定により不要化**（I2 `0x40F488` / I4 `0x656F29` / I8 `0x405550` の 3 件はいずれも同一関数の内部ブロック）。参考情報として記録する場合は「独立追記 = 不要」と明示すること。"}
+  - {target: -, status: hypothesis, text: "| `v140_e8_66_finalization.md`（新規 66 件 = 確定 60 / 保留 6 / 除外 0、A 節 64 件 = A41/B15/C8、報告書改訂不要） | (4c) と数値体系 | **矛盾なし** — 本タスクで 66 件リストと I1–I10 の重複 **0/10** を機械照合（`0x40DF80` は A 節 pass 150 側）。v140 自身が「(2)(4b) は独立再検証と一致」と宣言 | **V140 突合行を追加**（整合の明示） |"}
+  - {target: -, status: hypothesis, text: "| `v132_exception_dispatcher.md`（opcode table 533 行 / 第 2 センチネル opid `0x1171`） | §70.16 (4c) | **無関係（別トピック）・矛盾なし** — 同ファイルは全 361 行で「533 行」は opcode_table.json の行数を指す | 該当なし |"}
+  - {target: -, status: hypothesis, text: "5. **書込後検証（差分の局所化）**: (a) bare LF == 0、(b) `(4c)` 出現 == 1、(c) 行数増分 == 挿入行数（挿入前 12,318+1 行相当から +N、N は実挿入行数）、(d) old/new バイト差分が「anchor 直前の挿入テキストのみ」であること（前半一致 + 差分 + 後半一致の 3 分割で照合）、(e) SHA256 が事前 `1B9E3DFF…40627` から意図どおり変化していること。"}
+値表: claims.tsv#7958-7998, targets.tsv
 
 # V136: 台帳追記提案の適用ドラフト（RE_EXE_REPORT §70.16 (4c) 追加 + func_list 追記行別紙）
 

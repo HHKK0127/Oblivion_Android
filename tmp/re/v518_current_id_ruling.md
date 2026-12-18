@@ -34,6 +34,7 @@ claims:
   - {target: 0xFF000000, status: hypothesis, text: "1. **`0xFF000000` mask＋`+ 0x800` の1行が「FF byte＋2048 id 計算」の定番**（**v512 FF id set の getter 側**＝`FUN_00446B40`（set）⇔`FUN_00448D40`（get）の対が揃う）。"}
   - {target: 0x800, status: hypothesis, text: "2. **`0x800` の3義（bit11 mask／grid 半セル／id base）は census 分類で判別**（**同定数でも文脈で意味が変わる＝「`0x800` 単独では id と断定しない」**）。"}
   - {target: 00401f00, status: hypothesis, text: "3. **create-if-missing pattern（`get; if null -> alloc(size)`）が extra data setter の定番**（**`FUN_00401f00(0x14)`＝type10 の object size 20B**＝size alloc census に追加）。"}
+値表: claims.tsv#31070-31095, targets.tsv
 
 # v518 — `FUN_00448D40`＝current id（FF+2048）・type10 extra create-if-missing・`0x800` 3義の裁定（V-518-1..3 完遂・旧残点 V-406-3 継続第48弾）
 

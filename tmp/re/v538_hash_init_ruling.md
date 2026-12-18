@@ -49,6 +49,7 @@ claims:
   - {target: 0x7c, status: hypothesis, text: "- **topic リスト（+0x7c）は追加専用**とみなせる（exe に remove 不在）。移植側で unload 時に消したくなるが、元 exe は消さない——`FUN_0052F690` の検索が「居れば一致」で動作する前提。"}
   - {target: 0x54, status: hypothesis, text: "- **DataHandler のオフセット表が +=: `+0x54` referrers / `+0x6C` 最大リスト（ファイル） / `+0x7C` topic / `+0xAC` 小リスト / `+0xB4` ファイルチェーン（449040 検索） / `+0x8C4` 現ファイル / `+0xCD4` isCompiling / `+0xCDc` コンソール系バッファ**（移植側は構造体定義の一次資料にできる）。"}
   - {target: 0xA28400, status: hypothesis, text: "- CRT initializer 配列（`0xA28400` 近辺）を歩くと、**静的単一tons の初期化一覧**が機械列挙できる（`0x9DBF50→0xB06150` のような姉妹 init も同じ窓に出る）。"}
+値表: claims.tsv#31768-31808, targets.tsv
 
 # v538 — formID バケット配列の確保元確定（**CRT 静的 init `FUN_009DBF00`＝`alloc(131213*4)`→`[0xB06144]=ptr`＋`[0xB0613C]=0xA3BDD8` vtable 差替え（hash/compare は同一実装維持）**）・**v537 訂正: `0x597498` の削除先は `DataHandler+0x54`（topic リストではない＝topic リスト remove site は [確定負]・登録専用）**・ステージング clear/get ヘルパ（`FUN_0052ED10`/`FUN_0052ED50`）確定・**`mov ecx,[b33a98] + add ecx,imm` 包装サイトのリストオフセット表（`+0x6C`=43 push sites＝ファイルリスト最有力／`+0x7C`（topic）はラッパ `0x447530` のみ）**（V-538-1..3 完遂・旧残点 V-406-3 継続第68弾）
 

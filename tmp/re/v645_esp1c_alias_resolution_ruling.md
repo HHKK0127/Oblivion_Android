@@ -114,6 +114,7 @@ claims:
   - {target: 0x5CC200, status: hypothesis, text: "sh /mnt/d/re/r2q.sh -c \"e search.from=0x5CC200\" -c \"e search.to=0x5CDEF0\" -c \"/x 241c\" -c \"q\" /mnt/d/re/Oblivion.exe"}
   - {target: 0xa8, status: hypothesis, text: "sh /mnt/d/re/r2q.sh -c \"pD 0xa8 @ 0x5cc200\" -c \"q\" /mnt/d/re/Oblivion.exe"}
   - {target: 0x60, status: hypothesis, text: "sh /mnt/d/re/r2q.sh -c \"pD 0x60 @ 0x5cca77\" -c \"q\" /mnt/d/re/Oblivion.exe"}
+値表: claims.tsv#35791-35896, targets.tsv
 
 # v645 — V-643-1 解決: `[esp+0x1c]` は `[esp+0x20]` と同一スロット（esp +4 シフト）
 

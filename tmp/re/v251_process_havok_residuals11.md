@@ -7,6 +7,116 @@ targets: 0x68F970, 0x8BBA80, 0xA2F77C, 0x982D85, 0x981CB4, 0xA283D0, 0xB2EB0C, 0
 evidence: 本文参照
 created: 2026-11-12
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 環境: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（capstone 5.0.7、VA=off+0x400C00/.text、0x400E00/.rdata、0x401400/.data、bss=None）、Havok 帯 `0x84xxxx–0xA2xxxx`"}
+  - {target: -, status: hypothesis, text: "- selftest: 着手時 `probe_harness.py selftest` = **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl → ALL PASS）"}
+  - {target: -, status: hypothesis, text: "- 方針: 各件を「解明 / 部分解明 / 未解明」で裁定。**「確認できず（探索したが見つからない／取得失敗）」と「不存在証明（全数走査で 0 件＝構造上あり得ない）」を区別**。一次資料は Havok 5.1.0r1 公開ソース（`sigmaco/havok-v5.1.0r1-b2007.09.19`）。v249 既定の確定事項（map owner=遅延シングルトン・`0x34`/FLT_MAX/π は非 slot・'snap'=m_userTag・node2=hkWindowsSystemClock・node3=hkProcessFactory）は再検証せず前提として引用する。"}
+  - {target: -, status: hypothesis, text: "3. 静的登録ノード群（`0xA15980` 等）の CRT 初期化順（低）"}
+  - {target: -, status: hypothesis, text: "4. `0x34`/FLT_MAX/π が属するクラス（静的メンバ）の同定（低）"}
+  - {target: -, status: hypothesis, text: "- 本 EXE の writer B は version=2（5.1 は 4）の旧世代で、3 名 `__dataindex__`(0xA9C960)/`__classindex__`(0xA9C970)/`__classnames__`(0xA9C980) を書く。**標準 2 名（types/data）が B で 2 名（dataindex/classindex）に置換され、`__classnames__` だけ同名残存**という差分構造は不変。"}
+  - {target: -, status: hypothesis, text: "## §2 item2（V-249-11-2）descriptor `+8` フラグの意味 — **部分解明（機械面は確定）: descriptor `{+0 'snap', +4 'Snap', +8 u8=1}` は `0x90D960` が組む Options 構造（0x4C B）の先頭ポインタ経由で渡り、`+8` の読手は EXE 全体で `0x90E88C: mov al,[edx+8]`（0x90E860 内）の 1 箇所だけ。test→je が「エクスポートセット（`[0xBA8788]` 照合）収集ブロック（0x90E897..0x90EB9x）」の ON/OFF。意味名の SDK 対応は 5.1 Options と 1:1 にならないため推定どまり**"}
+  - {target: -, status: hypothesis, text: "0x8BC540（ゲーム側スナップショット入口）"}
+  - {target: -, status: hypothesis, text: "├─ 0x8BC5F3: mov byte [esp+0x14], 1 ; desc+8 = 1（u8）"}
+  - {target: -, status: hypothesis, text: "├─ desc = [esp+0xC..0x14] → push → call [edx+0x10]（B slot4 = 0x90EF80）"}
+  - {target: -, status: hypothesis, text: "├─ 0x90EF80: esi=[esp+0x6C]=desc → push desc → 0x90D960（temp 0x4C B 構築）"}
+  - {target: -, status: hypothesis, text: "│ 0x90D960: temp[0] = desc ptr"}
+  - {target: -, status: hypothesis, text: "│ 0x90D9A3: al = [desc+5]（'Snap' の 2 文字目 'n'）"}
+  - {target: -, status: hypothesis, text: "│ 0x90D9AC: cmp cl, al / setne dl ; cl = [0xB2FDE5]（グローバル key の byte+1）"}
+  - {target: -, status: hypothesis, text: "│ 0x90D9B2: temp[0x48] = dl ; 「key が前回と違う」差分フラグ"}
+  - {target: -, status: hypothesis, text: "├─ 0x90EF80 後続: 0x90D9C0（section テーブル書込）→ 0x90DA40（ヘッダ）→ 0x90DC60（0xFF padding）→"}
+  - {target: -, status: hypothesis, text: "└─ 0x90F02D: call 0x90E860 ← **temp を受ける唯一の e8 呼出し（e8 走査で 1 件确认）**"} # precheck: allow-cn
+  - {target: -, status: hypothesis, text: "0x90E872: al = [temp+0x48]（差分フラグ → 0x9183A0 の {vt 0xA9D1B8,+8,[+0xc]=flag} オブジェクトへ）"}
+  - {target: -, status: hypothesis, text: "0x90E88A: edx = [temp+0] = descriptor ptr"}
+  - {target: -, status: hypothesis, text: "0x90E88C: mov al, [edx+8] ← **descriptor+8 の全 EXE 唯一の読み出し**"}
+  - {target: -, status: hypothesis, text: "0x90E88F..: test al,al / je 0x90EBA1 ; 0 なら収集ブロック全体をスキップ"}
+  - {target: -, status: hypothesis, text: "- `0x9183A0` は `hkRef<0xA9D1B8>` ラッパ（+0xc に差分フラグ byte、+8 に `[temp+0x1C]`、refcnt++）。→ **`temp+0x48` の「差分フラグ」と `descriptor+8` は別物**（前者は `desc[5]` 対 `[0xB2FDE5]` の比較値、後者はゲームが常に 1 を置く u8）。v249 §4 の「`+8`=1 はフラグ/版（確度低）」が**どちらのフラグか**を分離した。"}
+  - {target: -, status: hypothesis, text: "- ON 分岐（`+8 != 0`＝本 EXE の実挙動）: `[ebp+8]` 配列（stride **0x18** のエントリ）を走査し、`[ebx+4]`（hkClass ptr）が **`0xBA8788`** と等しいものだけ、`temp[0x10]` の **stride 8 ペア配列** {ptr, size} を複製してローカル配列へ（`0x8A6E40`=reserve / `0x8B1550`=index 検索 push -1/-2）。OFF 分岐（0x90EBA1）は配列を素走査して別経路の索引を作る。"}
+  - {target: -, status: hypothesis, text: "- `0xBA8788` は hkClass グローバル（`0x9461CE` が `push 0` + `push 0xBA8788` で `0x918460` に渡す＝型索引系。v247 §3 の contents 型 `hkRootLevelContainer`/`hkPhysicsData` 帯と同群）。"}
+  - {target: -, status: hypothesis, text: "- → **`+8` の機能 = 「ルートコンテナ（0xBA8788 クラス）向けのエクスポートセット／ポインタサイズペア収集を有効化」**。値は常に 1 で、`0x90E860` の呼出し元は 1 箇所のみ（e8 全走査）＝**OFF 分岐は本 EXE の生成経路では到達しない死分岐**。"}
+  - {target: -, status: hypothesis, text: "### 証拠C: グローバル `0xB2FDE4`（key 格納）の系統（`v251_r2b_out.txt`(d)(e)）"}
+  - {target: -, status: hypothesis, text: "- `u32@0xB2FDE4 = 0x01000004`（初期 .data 値）、refs = dword 側 6 件 / byte+1 側 5 件。読手: `0x90BB90`（desc+4 の初期化）／`0x942D92-DC8`（`[0xB2FDE4]` の byte0..3 と候補 object の +0xc..0xf を逐 byte 比較）／`0x953251-64`（`0x90BBA0` で 2 回コピーして `0x953530` へ）／`0x9461DE..0x946205`（byte0..2 を順に `0x9181B0` へ push＝型索引書式）／`0x90EED9`／`0x95841C`（`[ecx+1]` 対 `[0xB2FDE5]` の setne ＝ temp+0x48 と同型パターン）。"}
+  - {target: -, status: hypothesis, text: "- → 「前回 key との差分検査」が **2 箇所（`0x90D960` と `0x95841C`）に反復**しており、descriptor+5 比較が**キャッシュ無効化判定**である構造と整合。"}
+  - {target: -, status: hypothesis, text: "> - **確定（高）**: descriptor+8 は意味を持たない定数ではなく、`0x90E88C` で読まれる**機能的 ON フラグ**（エクスポートセット収集ゲート）。v249 §6-2 が懸念した「temp+0x48 の差分フラグとの関係」は**別系統**と切り分け完了（temp+0x48 は比較結果の出力、descriptor+8 は入力側 u8）。"}
+  - {target: -, status: hypothesis, text: "> - **SDK 対応（低）**: 5.1 `hkPackfileWriter::Options` は {sectionDataAlignment, fileDataAlignment, floatFormat, compressFormat, typePtrAdjustment, userTag, …} で、**「u8=1 単独」のフィールドは存在しない**。本 temp（0x4C B）も 5.1 Options とサイズ・並びが一致しない。→ 4.0 期の Options 構造（未公開）由来の独自フラグと見るのが整合的で、意味は「exportSets／ルート変種収集 有効化（機能名）」どまり。**正式フィールド名の同定は未解明（4.0 ソース不在＝確認できず）**。"}
+  - {target: -, status: hypothesis, text: "> - 不存在証明（構造的 0 件）: descriptor+8 の読み出しは `0x90E88C` を含め**全 .text で他に 0 件**（0x90EF80 全 0x5D9 B・0x90D960・0x90D9C0・0x90DA40・0x942D70・0x953530 の全文字走査で [reg+8] 型 read のうち descriptor 由来は該当なし）。"}
+  - {target: -, status: hypothesis, text: "## §3 item3（V-249-11-3）静的登録ノード群（`0xA15980` 等）の CRT 初期化順 — **解明: 9 登録関数は .rdata の単一の `_initterm` 配列（`0xA283D0..0xA2F77C`、5,579 スロット）に昇順で並び、実登録順は「0xB2EB0C → 0xB2F1B4 → 0xB30064 → 0xB30118 → owner(0xB30598) → node2 → node3 → node4 → node5」。実行主体は VS6 CRT の `__DllMainCRTStartup` 相当（`0x981C6B..0x981CFC`、`0x981CB4` のインライン走査ループ）＝ WinMain 前。walker の呼出し元（`0x8BBB5F` の上位）は `0x8BBA80`（遅延 boot、guard=`[0xBA8040]`）→ 単一 caller `0x88B0F7`（in `FUN_0088B070`）→ `FUN_005350F0+0x39`**"}
+  - {target: -, status: hypothesis, text: "- 9 関数の実体はいずれも 15 B の同一定型（`mov eax,[0xBA8188] / mov [node+4],eax / mov [0xBA8188],node / ret`）で、入口は **0xA12340 / 0xA126E0 / 0xA13C60 / 0xA13D40 / 0xA15980 / 0xA159D0 / 0xA159F0 / 0xA15A10 / 0xA15A30**（先頭 4 つは v249 の表し書き 0xA12344 等ではなく命令先頭が 0xA12340 系＝imm 照合時に 4 B ずれていると参照を見逃す罠。本バッチで命令先頭を逆アセンブルで確定）。"}
+  - {target: -, status: hypothesis, text: "| 1 | `0xA2F218` | `0xA12340` | `0xB2EB0C` | `0xBA7DA0` |"}
+  - {target: -, status: hypothesis, text: "| 2 | `0xA2F27C` | `0xA126E0` | `0xB2F1B4` | `0xBA803C` |"}
+  - {target: -, status: hypothesis, text: "| 3 | `0xA2F400` | `0xA13C60` | `0xB30064` | `0xBA8450` |"}
+  - {target: -, status: hypothesis, text: "| 4 | `0xA2F414` | `0xA13D40` | `0xB30118` | `0xBA84F4` |"}
+  - {target: -, status: hypothesis, text: "| 5 | **`0xA2F63C`** | **`0xA15980`** | **`0xB30598`**（owner） | `0xBA94BC` |"}
+  - {target: -, status: hypothesis, text: "| 6 | **`0xA2F644`** | **`0xA159D0`** | **`0xB305A4`**（node2=hkWindowsSystemClock） | `0xBA94E8` |"}
+  - {target: -, status: hypothesis, text: "| 7 | **`0xA2F648`** | **`0xA159F0`** | **`0xB305B8`**（node3=hkProcessFactory） | `0xBA950C` |"}
+  - {target: -, status: hypothesis, text: "| 8 | **`0xA2F64C`** | **`0xA15A10`** | **`0xB305E8`**（node4） | `0xBA9510` |"}
+  - {target: -, status: hypothesis, text: "| 9 | **`0xA2F650`** | **`0xA15A30`** | **`0xB305F4`**（node5） | `0xBA9514` |"}
+  - {target: -, status: hypothesis, text: "- 5〜9 は**連続スロット**（0xA2F63C..0xA2F650）。隙間の 0xA2F640 は `0xA159A0`（この関数は `0x90D190` 系の別登録でノード登録ではない）。1〜4 と 5〜9 の間（0xA2F218→0xA2F63C で約 161 スロット）は同帯の他静的初期化子で、**同一リンカ領域（0xA12340〜0xA15A30 の関数アドレス順＝スロット順）**に並ぶ＝ Havok 帯の初期化子がリンク順どおり積まれた形。"}
+  - {target: -, status: hypothesis, text: "- 走査主体は **`0x981CB4..0x981CD2`** のインラインループ:"}
+  - {target: -, status: hypothesis, text: "0x981CB4 mov esi, 0xA283D0 ; __xi_a（imm32 だが refs 検出は命令内即値のみ）"}
+  - {target: -, status: hypothesis, text: "0x981CBB mov edi, 0xA2F77C ; __xi_z（imm32 refs = 0x981CBC の 1 件）"}
+  - {target: -, status: hypothesis, text: "0x981CC5 mov eax,[esi] / test eax,eax / je skip / call eax / add esi,4 / jb loop"}
+  - {target: -, status: hypothesis, text: "→ **NULL スロット（0）をスキップしつつ `[0xA283D0, 0xA2F77C)` を昇順に 1 周 = VS6 CRT `_initterm` のインライン化**。配列全長 22,316 B = **5,579 スロット**（0xA2D1DC と 0xA2F77C に NULL、両端も 0xA2F77C/0xA2F780 が NULL で閉じる＝`__xi_a..__xi_z` の単一セグメント）。"}
+  - {target: -, status: hypothesis, text: "- その直前（`0x981C93..0x981C9D`）に第 2 配列 `push 0xA2F7A4 / push 0xA2F780 / call 0x981BD8`＝ **`_initterm_e`（9 スロット、0xA2F780..0xA2F7A0）**。中身は `0x981F49/0x98524C/0x98BAF6/0x98C763/0x98FC88/0x99CB37/0x980E08/0x99286C` の 8 個（+終端 NULL）＝CRT ランタイム自身（`_initterm_e` 形式の dynamic init）で、**Havok ノードは含まれない**。"}
+  - {target: -, status: hypothesis, text: "- 外側の関数 `0x981C6B..0x981CFC` の構成（`call 0x98D805` → `_initterm_e` → `call 0x981FB4` → `_initterm` ループ → `[0xBABC18]`（DllMain ベクタ）呼出し）は **VS6 の `__DllMainCRTStartup`（attach パス）そのもの**。v247 §1 の起動鎖（`0xBB097D jmp eax` → `0x98787C` → `0x98769C WinMainCRTStartup`）との順序関係は **CRT attach（静的初期化＝本 9 件）→ WinMain → 本 walker**（後述）。"}
+  - {target: -, status: hypothesis, text: "- 9 ノードの**登録順＝スロット順**で、ノードの `next`（+4）連結は先頭挿しなので**リスト最終形は逆順**（head=0xB305F4→0xB305E8→0xB305B8→0xB305A4→0xB30598→…→0xB2EB0C）。walker は list 順に walk して各 slotptr を 0→実体へ満たすため、**生成順（初回 walker 実行時）= node5 → node4 → node3 → node2 → owner → 0xB30118 → 0xB30064 → 0xB2F1B4 → 0xB2EB0C**。依存: 各 create() は hk アロケータ `[0xBA7D98]` に依存するが、node1（`0xBA7DA0`）がそのアロケータ/ハブ系で先（9 番目）に生成される— walker 実行前に boot 関数（証拠C）がアロケータを別経路で初期化済みのため整合（順序は機能上不変）。"}
+  - {target: -, status: hypothesis, text: "- `e8(0x8BB420) = {0x8BBB5F}` の 1 件（v249 と再現一致）。`0x8BBB5F` を含む関数は **`0x8BBA80`**:"}
+  - {target: -, status: hypothesis, text: "- 先頭で guard `[0xBA8040] != 0` なら即 exit（単発 boot）。引数 esi（NULL なら exit、返り値 1）。"}
+  - {target: -, status: hypothesis, text: "- `call 0x8BA9C0`（状態取得）→ `0x8A70F0(esi)` → 0x330 B オブジェクト生成（`0x401F00`＝CRT new）→ `0x8A7260`（ハブ登録）→ **`[0xBA7D9C]` に 0x330 B 系を格納**（NULL なら 0）→ **`[0xBA7D98]` の hk アロケータ経由 alloc(8, tag0x15)**→ vptr `0xA98240` を持つ 8 B オブジェクトを `0x534070` へ → alloc(0x28, tag0x15)→ **`0x8BB560` ctor（引数 2 個保存）** → `0x534020`（登録）→ **`0x8BBB5F: call 0x8BB420`（＝walker 初回実行＝9 生成）** → `[0xBA803C]`（=1 ばん目の別系ノード singleton）の `call [vt+8]`（slot2）→ **`[0xBA8040]=1`** を書き return 0。"}
+  - {target: -, status: hypothesis, text: "- `[0xBA8040]` の書き手は **`0x8BBB6F` と `0x8BBC55` の 2 件だけ**（C6 走査。=1 は本 boot の成功、`0x8BBC55` 側は uninit/リセット経路と同一関数帯）。"}
+  - {target: -, status: hypothesis, text: "- `e8(0x8BBA80)` は **1 件（`0x88B0F7`、in `FUN_0088B070`＝ SEH プロローグ `push -1/push 0x9D62EB` のゲーム側関数。先頭で同じ `[0xBA8040]` を検査）**。その上流 `e8(0x88B070)` も **1 件（`0x535129` = `FUN_005350F0+0x39`）**。→ 起動鎖: **CRT attach（9 登録）→（ゲーム側）`FUN_005350F0` → `FUN_0088B070` → `0x8BBA80`（初回のみ walker 実行）**。"}
+  - {target: -, status: hypothesis, text: "> - **CRT 初期化順 = 確定（高）**: 9 登録関数は VS6 `_initterm`（インラインループ `0x981CB4`）で `.rdata 0xA283D0..0xA2F77C` 昇順に実行。表内位置は上表（連続 5 スロット 0xA2F63C..0xA2F650 に owner→node2→node3→node4→node5、その前に別系 4 ノード）。"}
+  - {target: -, status: hypothesis, text: "> - **呼出し元（上位鎖）= 確定（高）**: walker 起動は CRT Attach 時ではなく **ゲーム初期化の `0x8BBA80` 初回実行時**（guard `[0xBA8040]`）。`e8` 全走査で 1 件鎖（`0x535129→0x88B0F7→0x8BBB5F`）＝**到達経路は単一**。"}
+  - {target: -, status: hypothesis, text: "> - **順序の機能解析（中）**: 先頭挿しのリスト連結のため**生成順は登録順の逆**（node5→…→0xB2EB0C）。create 間にデータ依存は無く（各自 alloc+ctor のみ）、順序の可観測な影響は登録順の証明と同じくらいの実務的重要性（＝順序自体に意味はない／機構の帰結として確定）。"}
+  - {target: -, status: hypothesis, text: "> - 残（低）: 配列 0xA283D0..0xA2F77C の全 5,579 スロットのうち本帯に属さない多数はゲーム側 C++ 静的初期化子で、**Havok 関連スロットの全数列挙は未実施**（9 件は特定済み）。`0x8BBC55` の uninit 経路の呼び主（`0x8BB990` teardown の上位鎖）は本バッチでは未追跡（teardown walker の e8=1 件 `0x8BBB9D` まで確認）。"}
+  - {target: -, status: hypothesis, text: "## §4 item4（V-249-11-4）`0x34`/FLT_MAX/π が属するクラス（静的メンバ）の同定 — **部分解明（大幅進展）: 3 語は整数ではなく FLOAT の三つ組 `{FLT_EPSILON, FLT_MAX, π}`（+二つ組版×4）で、`hkDisplayGeometry` 家系（Visualize/Shape）の TU 帯に静的コンスタントとして並置と確定系。名前一つ（どのクラスのどのメンバか）は全地址 imm32 refs 0 のため機械的同定不能＝未解明（確認できず）**"}
+  - {target: -, status: hypothesis, text: "- `0x34000000` を float と読むと **1.19209e-07 = FLT_EPSILON**（v249 の「0x34=52」は整数読み。`0x7F7FFFFF`=FLT_MAX、`0x40490FDB`=π と並び「epsilon / 最大実数 / 円周率」の組）。"}
+  - {target: -, status: hypothesis, text: "- 帯 0xAA2A40..0xAA2C40 を全 dword 分類すると、三つ組/二つ組の出現は次の 6 箇所（**すべて vtable 同士の隙間**＝v249「実 slot 数 2、定数は slot ではない」を再確認・拡張）:"}
+  - {target: -, status: hypothesis, text: "| `0xAA2B94..B98` | {ε, π} | —（0x982D85 列の末尾） | hkProcessHandler 系 6 純粋仮想 vt（0xAA2B44 帯） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BC4..BCC` | {ε, MAX, π} | `0xAA2BD0`（node4/5 クラス） | `0x94A60B`（遅延 ctor） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BD8..BE0` | {ε, MAX, π} | `0xAA2BE4` | `0x94B85E`/`0x94A53E`（0x94B84x ctor、free tag **0x32**） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2BFC..C00` | {ε, π} | `0xAA2C04` | `0x94D2A7` |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2C24..C28` | {ε, π} | `0xAA2C2C` | （0x94D752/0x94D7C9 が `0xAA2C14` を書く帯） |"}
+  - {target: -, status: hypothesis, text: "| `0xAA2C3C..` | {ε, π} | 次帯 | — |"}
+  - {target: -, status: hypothesis, text: "- 隣接 vtable のスロット群は「D2 dtor（free tag 0x32/8）+ 0x68F970 + 0x94CD00/0x94D430/0x94D510/0x94D7F0/0x94DE80（hkArray を増やして `[obj+0x50]` のハンドラ配列へ push する幾何生成関数）」＝ **node4/node5 サーバ帯（0x94A630/0x94BE00 dispatcher の consumer 側）と同じ TU 群**。"}
+  - {target: -, status: hypothesis, text: "- `.rdata 0xAA2A60..0xAA2B0C` の 9 文字列は `HK_DISPLAY_PLANE/CONVEX/SEMICIRCLE/CONE/AABB/BOX/CAPSULE/SPHERE/RECTANGLE`（`v251_r456_out.txt`(a) で RECTANGLE を新規確認）、`.data 0xB305C4..0xB305E4` の 9 ポインタ配列は **RECTANGLE→SPHERE→CAPSULE→BOX→AABB→CONE→SEMICIRCLE→CONVEX→PLANE の逆順格納**（ポインタ列先頭 0xB305C4=0xAA2AF8=RECTANGLE）。"}
+  - {target: -, status: hypothesis, text: "＝ **EXE の 9 名は 5.1 enum の CYLINDER を除く 9 項と完全一致**（4.0 期 enum=9 項 → 5.1 で CYLINDER 追加の差分まで一致）。`Shape/hkDisplayGeometry.h`（同取得）は `class hkDisplayGeometry : public hkReferencedObject`、`HK_DECLARE_CLASS_ALLOCATOR(HK_MEMORY_CLASS_DISPLAY)`、純粋仮想 2（getWireframeGeometry/buildGeometry）＝ 帯内の隣接 vtable（{D2, 0x68F970, 実体, 実体…}）と同型。"}
+  - {target: -, status: hypothesis, text: "- ブロック全 10 語（`0xAA2B94/BC4/BC8/BCC/BD8/BDC/BE0/BFC/C00/C24/C28/C3C/C40`）の **imm32 参照は .text/.rdata/.data 全域で 0 件**（v249 §2 + 本バッチ r3(b)/r456 で再現）。x87/SSE の `fld/fmov [abs]` は imm32 を持つため、**参照が存在すれば imm32 走査で必ず捕捉される**——0 件＝コードからの绝对参照が本当に無い（**構造的負証拠＝存在しないことの証明ではなく「読手ゼロ」は確定**）。"} # precheck: allow-cn
+  - {target: -, status: hypothesis, text: "- `refs(0xBA9510) = {0x94B71A, 0x94B75A（node4 dispatcher の読取 2）, .data@0xB305F0（ノード slotptr）}`、`refs(0xBA9514) = {0x94CB86, 0x94CBCA（node5 dispatcher）, .data@0xB305FC}`。"}
+  - {target: -, status: hypothesis, text: "- → 実体（0x14 B クラス）へ到達可能なコードは **両 dispatcher の読取のみ**。walker（初回生成・§1/§3）以外に**生成経路なし**、かつ **hkArray（+8/+0xC）への書込みコードは 0 件**（appera 系 generic append は obj 指针を受け取れない＝到達経路が存在しない）。"}
+  - {target: -, status: hypothesis, text: "- `{vptr 0xAA2BD0（2 slot: D2 dtor 0x94BBC0 + 0x68F970）, u16 size=0x14, u16 refcount, hkArray<{fn,id}> +8..+0x10, flags 0x80000000}`、tag 0x15・遅延シングルトン（§1/§3）。"}
+  - {target: -, status: hypothesis, text: "メンバ列は `m_selectable, m_inStream, m_outStream, m_displayHandler, m_processHandler`（5×4 B ＋ vptr = 0x18）。"}
+  - {target: -, status: hypothesis, text: "- 17 本の `registerProcess`（`0x947C50`）呼出し直後すべて `mov [tag_世界], eax`（返り値=タグ保存。保存先 16 グローバル `0xBA8410..0xBA8460 / 0xBA9500..0xBA9508` を全数列挙）。"}
+  - {target: -, status: hypothesis, text: "| ObjectInspection（tag `0xBA9500`） | `0x946450` | `0xAA2938` | **slot1（+4）** |"}
+  - {target: -, status: hypothesis, text: "| Statistics（`0xBA9504`） | `0x946D70` | `0xAA2964` | **slot1** |"}
+  - {target: -, status: hypothesis, text: "| Phantoms（`0xBA8448`） | `0x91CDD0` | `0xA9D6F0`（ctor 格納 vt） | **slot1** |"}
+  - {target: -, status: hypothesis, text: "| ConvexRadius（`0xBA842C`） | `0x91B510` | sub-vt `0xA9D510`（ctor `[esi+8]`） | **slot1** |"}
+  - {target: -, status: hypothesis, text: "| WorldMemory 帯（`0xBA8410`） | `0x918CF0` | `0xA9D24C..0xA9D264`（run=7） | 中部（ゲーム側派生は仮想追加で下流） |"}
+  - {target: -, status: hypothesis, text: "| SweptTransforms（`0xBA8420`） | `0x91AA70` | `0xA9D3F8..` | 同上（ゲーム派生は slot 追加） |"}
+  - {target: -, status: hypothesis, text: "| Shapes（`0xBA8438`） | `0x91BE10` | `0xA9D5A0..` | 同上 |"}
+  - {target: -, status: hypothesis, text: "- hkProcess **base/中間** vt の並べ替え（`0xAA2BA4`＝ConvexRadius 系 base ctor `0x9491F0` が `[obj+8]` に書く副 bases vt）: `[0]=thunk→D2(0x9492A0)`, **`[1]=0x982D85=_purecall`（純粋 getProcessTag）**, **`[2]=0x918CD0`＝`mov [a1],0; mov [a2],0; ret 8`＝5.1 `getConsumableCommands` 空実装と完全一致**, `[3]=0x9266A0`（ret 4 空＝consumeCommand）, `[4]=0x918000`（ret＝isOk 4.0 版 `{}` と推定）, `[5]=0x9266A0`（ret 4 空＝step） — **dtor 1 slot + 5.1 宣言順**で全 slot が説明つく。"}
+  - {target: -, status: hypothesis, text: "- **`0x982D85 = _purecall 本体と確定**（`push [0xBAA5EC]; call 0x98BEEB; … push 0x19; call 0x98D5B8; _XMSG 形式; abort` の CRT purecall パターン。`v251_r6_out.txt`(c)）。hkProcessHandler の 6 純粋仮想（5.1 ヘッダで registerProcess〜deleteProcess の 6 本＋dtor、**取得済み**）に対し `0xAA2B5C..0xAA2B70` の**連続 6 スロット=0x982D85** が本数まで一致。"}
+  - {target: -, status: hypothesis, text: "- v249/v247 の「`0x68F970` slot1 = purecall 枠」表記は誤りで、**`0x68F970`=`ret 4` の共有空仮想実体、`0x982D85`=purecall** の二種併存が正（v249 §6-5 ドラフト 2 を補完）。"}
+  - {target: -, status: hypothesis, text: "- node4 dispatcher `0x94A630` 冒頭: `mov ebx,[ebp+8]`（=**第 1 引数オブジェクト**）→ `call [ebx_vt+8]` → `add eax,-2; cmp eax,0x17; ja default`。**push 0 個の thiscall で eax に整数を戻す slot2**。引数 2 本取り出しの getConsumableCommands（ret 8）や 1 本取り出し系ではスタック不整合となり、**呼出された側は必ず「引数なし int getter」**。"}
+  - {target: -, status: hypothesis, text: "- 呼び出し鎖: process の update（例 `0x91ADB0`）が第 1 引数 O（`[O+8]`=キー、`[O+0x14]` 等を持つ入力ストリーム系）をそのまま wrapper（`0x94B7E0/0x94CC50`）へ渡し、wrapper→dispatcher の arg1 = **O**。node5 も同型（`mov edi,[ebp+8]; call [edi_vt+8]`）。"}
+  - {target: -, status: hypothesis, text: "- → dispatcher の +8 = **O の「現在コマンド ID 取得」スロット**（2..25＝表示コマンド ID 空間。§5 の {handler,id} 表の id と同一空間）。**process の getProcessTag（+4）は呼出経路が有るが、それはサーバ登録側**（`0x946D71` 帯のように登録関数が tag を読む／`call [eax+4]` 系 thunk 群）。"}
+  - {target: -, status: hypothesis, text: "> - 残（低）: `[4]/[5]` の isOk/init/step の向きの完全割付（4.0 版の宣言順微差、`0x918000`=裸 ret を isOk と読む仮定）と、ゲーム側派生（0x91xxxx 帯）が vtable へ追加する仮想群の内訳は未追跡。4.0 と 5.1 で `isOk` の有無・並びが同じかは 4.0 ソース不在のまま（確認できず）。"}
+  - {target: -, status: hypothesis, text: "| §2 | descriptor `+8` フラグ | **部分解明**（読手 1 箇所 `0x90E88C`＝エクスポートセット収集ゲート・ON 固定で分岐到達性確定／正式フィールド名未証明） | 機構=高・名前=低 | `v251_r2/r2b/r2c` |"}
+  - {target: -, status: hypothesis, text: "| §3 | 静的登録ノード群の CRT 順 | **解明**（`_initterm` 配列 `0xA283D0..0xA2F77C` 昇順＝9 ノードの順序・`0x981CB4` 実体・起動鎖 `0x535129→0x88B0F7→0x8BBA80→walker`） | 高 | `v251_r3..r3f` |"}
+  - {target: -, status: hypothesis, text: "| §4 | 0x34/FLT_MAX/π のクラス | **部分解明**（float 三つ組 `{FLT_EPSILON,FLT_MAX,HK_PI}`×6 ブロックへ再分類、家系=hkDisplayGeometry/Shape（enum 9 名一致）。メンバ名は機械的に特定不能） | 家系=中・名前=不能 | `v251_r456`、SDK 5.1 Shape 2 本 |"}
+  - {target: -, status: hypothesis, text: "1. 9 ノード登録の CRT 鎖: `_initterm` インラインループ `0x981CB4`（`__DllMainCRTStartup` 相当 0x981C6B 内、WinMain 前）。スロット順 §3 表の通り、**node2→…→owner ではなく「owner, node2, node3, node4, node5 が連続 5 スロット、他 4 ノードが前席」**。生成（walker）は起動関数 `0x8BBA80` 内で一括・リスト逆順（§3）。"}
+  - {target: -, status: hypothesis, text: "2. descriptor `{snap, Snap, 1}` の 3 語目は「エクスポートセット（hkClass `0xBA8788` 照合）収集」の ON フラグで、読み出しは全 EXE で 1 命令のみ。temp+0x48 の「key 差分フラグ」（`desc[5]` vs `[0xB2FDE5]`）とは別物（§2）。"}
+  - {target: -, status: hypothesis, text: "5. `_purecall=0x982D85` 確定（連続 6 純粋仮想=hkProcessHandler の 6 本と一致）。`0x68F970` は共有の空仮想（`ret 4`）で purecall ではない二種併存（§6）。"}
+  - {target: -, status: hypothesis, text: "6. getProcessTag の実体は `mov eax,[tag 世界]; ret` 型で、17 登録のタグ保存先 16 グローバル（`0xBA8410..0xBA8460/0xBA9500..0xBA9508`）を全数列挙。vt 上の位置は**+4**（§6）。"}
+  - {target: -, status: hypothesis, text: "7. dispatcher の ID 空間 2..0x19 は**コマンド ID**（process タグではない）。ID 取得 = 引数ストリーム obj の slot2（§6）。"}
+  - {target: -, status: hypothesis, text: "2. **[残] hkDisplay 派生クラス 6 の vt↔クラス名対応**（低）: `0xAA2BE4/0xAA2BEC/0xAA2C04/0xAA2C14/0xAA2C2C` の ctor（`0x94B84x/0x94CCE9/0x94D2A7/0x94D752/…`）が生成する 0x54/0x3C 級オブジェクトの型名（ε/π/FLT_MAX を持つ静的群の帰属先）。4.0 ヘッダ素材待ち。"}
+  - {target: -, status: hypothesis, text: "3. **[残] vt 0xAA2BA4 の [4]/[5] は isOk/step のどちらか**（低）: 4.0 の宣言順微差（isOk 裸 ret と step ret4 の並び）未確定。"}
+  - {target: -, status: hypothesis, text: "4. **[残] ゲーム側派生（0x91xxxx 帯）process vt の追加仮想内訳**（低）: ST/Shapes/ConvexRadius/Phantoms が base の後に追加するスロット群の意味。"}
+  - {target: -, status: hypothesis, text: "5. **[残] teardown 鎖の上位**（低）: `0x8BB990`（逆順破棄 walker）呼出元 `0x8BBB9D` の属する関数とその起動条件（終了フック経路）。§3 で位置まで特定。"}
+  - {target: -, status: hypothesis, text: "6. **[残] 起動関数 `0x8BBA80` と別系 4 ノード（`0xB2EB0C/0xB2F1B4/0xB30064/0xB30118`）のクラス**（低）: §3 で表出。`[0xBA803C]` の slot2 呼出・`0x534020/0x534070` レジストリ帯を含む hkSystem 系初期化の一覧化。"}
+  - {target: -, status: hypothesis, text: "- **VA 換算**: 全て `vc.va2off()` / `imm32_refs3()`（セクション個別 raw）／`e8_callers`（.text raw 起点 0x400C00）。v245 §8 の raw/VA 混同罠は非踏襲。§3 で「命令先頭 vs int3 後方 1 バイト」の教訓 1 件（0xA12340 系 4 ノードは命令先頭で imm 照合が必要だった）を §3 証拠 A に明記。"}
+  - {target: -, status: hypothesis, text: "2. **v249 §2 証拠 C/裁定「0x34=52（整数）を含む 3 語組・表示既定値（頂点上限 52…）と推定」**: 3 語は **float `{FLT_EPSILON, FLT_MAX, HK_PI}`**（0x34000000=1.19209e-7）。整数 52 の読みは本バッチで置換（§4）。家系 hkDisplayGeometry/Shape の旁証は增强（9 名 enum 一致）。"}
+  - {target: -, status: hypothesis, text: "3. **v249 §6-5 ドラフト 2「`0x68F970` = purecall ではなく空スタブ」を補完**: purecall は **`0x982D85`**（_purecall 本体確定 §6 証拠B・hkProcessHandler の連続 6 純粋仮想 slot と一致）。`0x68F970`（ret 4 共有空仮想）との**二種併存**が正しい記述。"}
+値表: claims.tsv#17502-17609, targets.tsv
 
 # v251_process_havok_residuals11.md — process/Havok 残点第11束（V-249-11）
 

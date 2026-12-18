@@ -50,6 +50,7 @@ claims:
   - {target: 0x58f1ac, status: hypothesis, text: "- 主要アドレス: `0x58f1ac`（u0）`0x58f1c6`（du）`0x58f1be`（v0）`0x58f1d2`（dv）`0x58f092`/`0x58f0bb`（filewidth）`0x58eff6`/`0x58f006`（filewidth=width の分岐）`0x58ee9b`/`0x58eeab`/`0x58ee79`/`0x58ee8b`（cropx/cropy/width/height 取得）`0x581880`/`0x581882`（`[esi+0x40]=1.0f`）。"}
   - {target: 891bbe8b, status: hypothesis, text: "- **実装 commit**: `891bbe8b`（初版）。"}
   - {target: 0x40, status: hypothesis, text: "- **条件 3（`kGenericTileScale` = `[esi+0x40]` の妥当性）**: `[esi+0x40]` は TileImage ctor フィールド（`0x581882`、既定 `1.0f`、`v745` 事実 2）。`generic_background.xml` は `_tile_size=1`（別物＝border 反復長）以外にスケール設定を持たず、`[esi+0x40]` を上書きしない。→ `drawGenericBackground` の全 caller は `generic_background` スライスを使うため、**定数 `1.0f` で現行全 caller に一致**。将来 `[esi+0x40]` を変える caller が出たら引数化が要る（`[部分確定]`）。"}
+値表: claims.tsv#41153-41193, targets.tsv
 
 # v745 D10 — 9-slice (generic_background) crop 副矩形 UV パッチ設計
 

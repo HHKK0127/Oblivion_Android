@@ -30,6 +30,7 @@ claims:
   - {target: 0x5A, status: hypothesis, text: "2. extra 56 空間付録へ 0x5A/0x5B を追記した統合表の更新（v281 付録の差分反映）"}
   - {target: 0x5B, status: hypothesis, text: "3. 0x5B 以上 extra の 12B フレームの param2 個数上限（3 dword 固定の再確認は 1 サンプルのみ）"}
   - {target: 0x5B, status: hypothesis, text: "（件1/件2 ともに**既存成果物 v283 の該当[未確定]を解消**。docs 反映候选には本束 3 点—0x5B=ExtraSound 境界・452D60=extra flags クリア除去・5A/5B 追記—を追加、適用は承認待ち）"}
+値表: claims.tsv#49879-49898, targets.tsv
 
 # v962_tail_payload_bundle.md — serial 277（tail ペイロード末尾束・2件）
 

@@ -38,6 +38,7 @@ claims:
   - {target: 0x38, status: hypothesis, text: "- **決定打の作り**: (i) **global cache の refs census（読み手＋登録部の両方）** → (ii) **登録部 machine の `push key` 実読**で GMST 名確定 → (iii) 計算 decompiled の定数を PE セクション実測（float/double 両方） → (iv) **ICF getter の body 実読（`[x+0x38]`/`[x+0x3C]`）を v261 フィールド表と突合** → (v) SET 行（`[Player+0xEC+idx]`）を body 終端で特定。"}
   - {target: 0xA31E2C, status: hypothesis, text: "- 妥当性チェック: ①GMST 既定5⇔`fld [0xA31E2C]=5.0f` ⇔消費2箇所 — ②attr1/attr2 getter⇔v261 の +0x38/+0x3C 行 — ③major+25/spec+5/非 major×0.1+5 の定数⇔実測値 — ④byte 系/float 系の2配列⇔それぞれの SET/読取 fn — **四方向矛盾なし**。"}
   - {target: 0x38, status: hypothesis, text: "2. **2つの ICF one-liner getter（`[x+0x38]`/`[x+0x3C]`）は「呼び出し側の arg 経路」＋「既知フィールド表（v261）」の突合で型付け** — v406 の ICF 教訓を継続適用。"}
+値表: claims.tsv#28176-28205, targets.tsv
 
 # v411 — V-410-1【高】: `FUN_005222D0` の identity と attr/skill ボーナス計算の完全裁定（派生残点第3弾）
 

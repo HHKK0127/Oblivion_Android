@@ -29,6 +29,7 @@ claims:
   - {target: 0x30, status: hypothesis, text: "2. **【低】L498845 `[manager+0x30]->slot23(+0x5C)` 呼び出し**（`prereq==1` 時の本命処理）の identity — manager[+0x30] の正体（v406 の「Target/Node 候補 [部分確定]」）と slot23 の意味。"}
   - {target: 0xc, status: hypothesis, text: "- **決定打の作り**: (i) epilogue machine の `mov ecx,[esp+0xc]; push eax; call` を unfiltered で取得 → (ii) **decompiled signature（fastcall/1引数）と machine（stack1）の齟齬を「ecx 落ち」と判定** → (iii) **prologue 直後の spill（`mov [esp+0xc], esi`＝this）**を発見して ecx の正体を確定 → (iv) fun 内 `mov ecx,[esp+0x2c]`＝stack arg1 と decompiled 表示を突合。"}
   - {target: 0x1C, status: hypothesis, text: "- 妥当性チェック: ①fun 内 `edi=ecx` が sequence layout を読む観測（v405/v406）⇔ecx＝seq spill — ②`push eax`（Bip01[+0x1C]）⇔decompiled `FUN_006c6910(...)` の表示引数 — ③call balanced⇔epilogue esp 復帰 — **三方向矛盾なし**。"}
+値表: claims.tsv#28268-28288, targets.tsv
 
 # v415 — StoreTargets epilogue `FUN_006c6910` 呼び出しの引数構造の裁定（V-405-3 部分解・派生残点第7弾）
 

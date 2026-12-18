@@ -129,6 +129,7 @@ claims:
   - {target: 0x404EC0, status: hypothesis, text: "3. **ch0 wrapper `0x404EC0` の実挙動**: `ch0 → vtable[0] = 0x494390 → IAT ExitProcess` ＝整形メッセージ無出力・`ExitProcess(0)` 即終了（logger NULL/整形失敗時は return）[確定]。"}
   - {target: 0x44F0C0, status: hypothesis, text: "4. **`0x44F0C0` 戻り値契約**: 範囲 0x44F0C0..0x44F3A7・戻り値は `[esp+0x18]` の単方向フラグ（初期 1／`0x44DCF0` 失敗時のみ 0）＝**unknown 判定で再発抑制ではない** [確定]（0 条件の発生経路のみ [部分確定]）。"}
   - {target: 0x502500, status: hypothesis, text: "（v310 残点 1〜5 は 5/5 解消。新規残点 5 件＝①0x502500 ディスパッチ基址 ②[B33E9C]=195.06 の意味 ③0x44DCF0 の 0 条件 ④間接 call 595 ⑤fn-end walker 短 CC 境界改良 → #83。）"}
+値表: claims.tsv#22198-22318, targets.tsv
 
 # v310 — Warnings 経路残点の最終裁定（0x5723E0 flush 審査・0xA37B78/0xA52A98 全文確定）
 

@@ -7,6 +7,142 @@ targets: 0x00500820, 0x00501a60, 0x005087a0, 0x00500770, 0x0050d8c0, 0x005022D0,
 evidence: 本文参照
 created: 2026-10-25
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 対象: Oblivion.exe (Steam v1.2.0416, ImageBase 0x400000) のギャップ362行 = 357ユニークVA"}
+  - {target: -, status: hypothesis, text: "- 319行のうち重複VAが5件含まれる（`0x005007d0`, `0x00500890`, `0x00503e10`, `0x00503e90`, `0x0050d020` — gap_vas.txt の362行=357ユニーク+重複5の正体）。**重複5件は全て cc≥2側**のため、ユニークVAベースでは **cc≥2 = 314 / cc<2 = 43 / 計 357**。"}
+  - {target: -, status: hypothesis, text: "- `has_cf`: `if/else/while/for/switch/case/goto` の有無 — **文字列リテラル除去後**に判定（初期版は文言 \"…switch to COMBAT INFO page.\" 中の `switch` で誤検出し、0x00500770 等を誤分類した。修正済）。"}
+  - {target: -, status: hypothesis, text: "- `ctx.rd(0x504050, 8)` → `518b4c24188b5424`（期待値と一致 ✓。V5 表の OnHit prologue 先頭8B とも一致）"}
+  - {target: -, status: hypothesis, text: "class3（3件）: 0x00500820, 0x00501a60, 0x005087a0。"}
+  - {target: -, status: hypothesis, text: "- **骨格重複 = 13組 / 115件**。最大族は **47件**（すべて class2）で骨格は `func_0x@(param_3,0,0,in_stack_0000001c); return;` 型の単一呼び出しフォワーダ。ただし**呼出先 helper は一件ずつ全て別**（0x004f4640 / 0x004f46e0 / 0x004f6010 …）→ 同一コードの折り畳みではなく、オペコードハンドラの定型コード生成パターン。次いで20件族（class1）、12件（class1×2組）、10件（class2×2組）等。"}
+  - {target: -, status: hypothesis, text: "- **空間的集中**: class2+3 の101件は全て **0x00500770–0x0050d8c0** に収まる（ギャップ全体は 0x00500450–0x00514500）。薄片はスクリプト・オペコードハンドラ領域（0x50xxxx帯）の現象であり、EXE全域に散発する「誤分割データ」の挙動ではない。"}
+  - {target: -, status: hypothesis, text: "| 0x00500770 | FUN_00500770 | 2 | 127 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00500780 | FUN_00500780 | 2 | 116 | (0) | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x005007A0 | FUN_005007a0 | 2 | 110 | cc ×4 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x005007C0 | FUN_005007c0 | 2 | 72 | cc ×4 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00500820 | FUN_00500820 | **3** | 63 | (1) | trivial-garbage |"}
+  - {target: -, status: hypothesis, text: "| 0x00500C60 | FUN_00500c60 | 2 | 112 | cc ×3 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00500E30 | FUN_00500e30 | 2 | 72 | cc ×7 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00500E40 | FUN_00500e40 | 2 | 114 | cc ×2 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00500F60 | FUN_00500f60 | 2 | 70 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x005013E0 | FUN_005013e0 | 2 | 69 | (1) | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00501650 | FUN_00501650 | 2 | 72 | cc ×4 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00501660 | FUN_00501660 | 2 | 72 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x005019E0 | FUN_005019e0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00501A60 | FUN_00501a60 | **3** | 90 | cc ×7 | trivial-garbage |"}
+  - {target: -, status: hypothesis, text: "| 0x00501C00 | FUN_00501c00 | 2 | 124 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00501C20 | FUN_00501c20 | 2 | 173 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00501E20 | FUN_00501e20 | 2 | 182 | (0) | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005022D0 | FUN_005022d0 | 2 | 207 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502370 | FUN_00502370 | 2 | 236 | (1) | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502390 | FUN_00502390 | 2 | 236 | cc ×6 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005023B0 | FUN_005023b0 | 2 | 236 | cc ×6 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502630 | FUN_00502630 | 2 | 182 | (1) | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502650 | FUN_00502650 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502670 | FUN_00502670 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005027B0 | FUN_005027b0 | 2 | 190 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005027D0 | FUN_005027d0 | 2 | 190 | cc ×5 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005027F0 | FUN_005027f0 | 2 | 190 | cc ×5 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502870 | FUN_00502870 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005029C0 | FUN_005029c0 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005029E0 | FUN_005029e0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502A00 | FUN_00502a00 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502A20 | FUN_00502a20 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502B00 | FUN_00502b00 | 2 | 179 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502E90 | FUN_00502e90 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502EB0 | FUN_00502eb0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502ED0 | FUN_00502ed0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502EF0 | FUN_00502ef0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502F10 | FUN_00502f10 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502F30 | FUN_00502f30 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502F50 | FUN_00502f50 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502FD0 | FUN_00502fd0 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00502FF0 | FUN_00502ff0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005033F0 | FUN_005033f0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00503710 | FUN_00503710 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00503730 | FUN_00503730 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005039F0 | FUN_005039f0 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00503A10 | FUN_00503a10 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00503A30 | FUN_00503a30 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00503C40 | FUN_00503c40 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00504010 | FUN_00504010 | 2 | 374 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005047E0 | FUN_005047e0 | 2 | 70 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x005047F0 | FUN_005047f0 | 2 | 70 | (0) | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00504800 | FUN_00504800 | 2 | 132 | (0) | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005051D0 | FUN_005051d0 | 2 | 124 | cc ×5 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005051F0 | FUN_005051f0 | 2 | 124 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505210 | FUN_00505210 | 2 | 124 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505230 | FUN_00505230 | 2 | 124 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505460 | FUN_00505460 | 2 | 190 | cc ×4 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505660 | FUN_00505660 | 2 | 190 | cc ×5 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005056F0 | FUN_005056f0 | 2 | 104 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00505850 | FUN_00505850 | 2 | 104 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00505870 | FUN_00505870 | 2 | 107 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00505890 | FUN_00505890 | 2 | 107 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x005058B0 | FUN_005058b0 | 2 | 104 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00505930 | FUN_00505930 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505950 | FUN_00505950 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505970 | FUN_00505970 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005059F0 | FUN_005059f0 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505A10 | FUN_00505a10 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505B50 | FUN_00505b50 | 2 | 182 | cc ×6 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505C00 | FUN_00505c00 | 2 | 182 | cc ×6 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505C20 | FUN_00505c20 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505C40 | FUN_00505c40 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505C60 | FUN_00505c60 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505D10 | FUN_00505d10 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505D30 | FUN_00505d30 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505D50 | FUN_00505d50 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505D70 | FUN_00505d70 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505D90 | FUN_00505d90 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505DB0 | FUN_00505db0 | 2 | 179 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505EE0 | FUN_00505ee0 | 2 | 190 | cc ×3 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505F00 | FUN_00505f00 | 2 | 190 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505F20 | FUN_00505f20 | 2 | 190 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505F40 | FUN_00505f40 | 2 | 190 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00505FC0 | FUN_00505fc0 | 2 | 190 | cc ×5 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005062B0 | FUN_005062b0 | 2 | 156 | (0) | residual-thin |"}
+  - {target: -, status: hypothesis, text: "| 0x005062D0 | FUN_005062d0 | 2 | 156 | cc ×8 | residual-thin |"}
+  - {target: -, status: hypothesis, text: "| 0x005062F0 | FUN_005062f0 | 2 | 190 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00506370 | FUN_00506370 | 2 | 182 | cc ×5 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00506390 | FUN_00506390 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005063B0 | FUN_005063b0 | 2 | 182 | cc ×8 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005064A0 | FUN_005064a0 | 2 | 72 | cc ×2 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00506AD0 | FUN_00506ad0 | 2 | 110 | cc ×5 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00506DC0 | FUN_00506dc0 | 2 | 182 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x005077E0 | FUN_005077e0 | 2 | 104 | cc ×3 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x00507B90 | FUN_00507b90 | 2 | 133 | (1) | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x00508180 | FUN_00508180 | 2 | 180 | cc ×4 | residual-thin |"}
+  - {target: -, status: hypothesis, text: "| 0x005087A0 | FUN_005087a0 | **3** | 84 | cc ×2 | trivial-garbage |"}
+  - {target: -, status: hypothesis, text: "| 0x0050A3E0 | FUN_0050a3e0 | 2 | 107 | cc ×8 | tiny |"}
+  - {target: -, status: hypothesis, text: "| 0x0050BAA0 | FUN_0050baa0 | 2 | 221 | cc ×7 | call+return-forwarder |"}
+  - {target: -, status: hypothesis, text: "| 0x0050D8C0 | FUN_0050d8c0 | 2 | 101 | cc ×4 | tiny |"}
+  - {target: -, status: hypothesis, text: "### 例1: 0x00504050（OnHit）— class1 full-body / cc≥2(×2) / L=573"}
+  - {target: -, status: hypothesis, text: "cVar1 = FUN_004fb5f0(uStack_4,0x80);"}
+  - {target: -, status: hypothesis, text: "*param_7 = 0x3ff0000000000000;"}
+  - {target: -, status: hypothesis, text: "→ ゲート関数 FUN_004fae80 呼び出し + 入子条件分岐。完全な独立関数。（V66 のゲート0x004fae80 と同一の関数を呼ぶ）"}
+  - {target: -, status: hypothesis, text: "### 例2: 0x00503ce0 — class1 small-with-cf / cc≥2(×8) / L=183"}
+  - {target: -, status: hypothesis, text: "### 例3: 0x00506e90 — class1 straightline / cc≥2(×6) / L=182"}
+  - {target: -, status: hypothesis, text: "func_0x0054fe90();"}
+  - {target: -, status: hypothesis, text: "### 例4: 0x005022d0（GameMode）— class2 call+return-forwarder / cc≥2(×8) / L=207"}
+  - {target: -, status: hypothesis, text: "### 例5: 0x00502370 — class2 call+return-forwarder / **cc<2 (1)** / L=236"}
+  - {target: -, status: hypothesis, text: "func_0x004f60e0(param_3,param_6,0,param_7);"}
+  - {target: -, status: hypothesis, text: "→ 7引数の完全転送フォワーダ。本文は実質1呼び出し。ただし 0x00502390/0x005023b0 は同じ骨格で**別 helper（0x004f4760 / 0x004f47b0）**を呼ぶ → 折り畳みではなく定型ハンドラ族。"}
+  - {target: -, status: hypothesis, text: "### 例6: 0x005013e0 — class2 tiny / **cc<2 (1)** / L=69（全体最小）"}
+  - {target: -, status: hypothesis, text: "### 例7: 0x0050d8c0 — class2 tiny / cc≥2(×4) / L=101"}
+  - {target: -, status: hypothesis, text: "### 例8: 0x005062b0 — class2 residual-thin / **cc<2 (0)** / L=156"}
+  - {target: -, status: hypothesis, text: "func_0x004e51f0(param_3,1);"}
+  - {target: -, status: hypothesis, text: "→ ゼロガード+単一呼び出し。0x005062d0 は同一骨格で第2引数が 0（on/off 対）。境界判例だが薄い本としては自己完結。"}
+  - {target: -, status: hypothesis, text: "### 例9: 0x00500820 — **class3** / cc<2 (1) / L=63"}
+  - {target: -, status: hypothesis, text: "### 例10: 0x00501a60 — **class3** / cc≥2(×7) / L=90"}
+  - {target: -, status: hypothesis, text: "→ フラグ反転のみ。0x005087a0（`DAT_00b42f3c = DAT_00b42f3c != '\\x01';`）と同じ型。呼び出しゼロの最小関数群だが、直前/直後に同じ DAT を触る INI ハンドラ帯に並ぶため「実在する最小ハンドラ」と解するのが自然。"}
+  - {target: -, status: hypothesis, text: "4. class2+3 の101件はすべてオペコードハンドラ領域（0x00500770–0x0050d8c0）に収束し、EXE 全域のデータ境界に散在する誤分割パターンとは異なる。"}
+  - {target: -, status: hypothesis, text: "補足: クラス3 の3件（0x00500820 / 0x00501a60 / 0x005087a0）のみ「呼び出し0・定数/反転のみ」で、データ誤分割の可能性が完全には消えない。ただし cc<2 に1件・cc≥2 に2件と cc と無相関で、いずれも他の INI ハンドラと同一帯に並ぶため、現時点では「最小実装ハンドラ」と暫定する（バイナリ検証は §6-2）。"}
+  - {target: -, status: hypothesis, text: "2. **class3 3件のバイナリ確認**: 0x00500820 / 0x00501a60 / 0x005087a0 の実体サイズ、直前の int3 パディング、オペコードテーブル（0xB0AF48系）からの参照有無を確認し、「最小実装 vs データ誤分割」を決着。"}
+  - {target: -, status: hypothesis, text: "3. **境界判例の目視**: residual-thin 3件（0x005062b0 / 0x005062d0 / 0x00508180）と L≥200 の class2 6件（0x005022d0, 0x00502370/90/b0, 0x00504010, 0x0050baa0）は機械規則の境界にいる。手動で「完全関数」へ格上げすべきか要判断。"}
+  - {target: -, status: hypothesis, text: "4. **フォワーダ族の呼出先マップ**: 47件骨格族・20件族等の呼出先 helper（0x004f4xxx / 0x004f6xxx 系）を役割毎に一覧化し、V69/V70 のオペコードハンドラ表と接続する。"}
+  - {target: -, status: hypothesis, text: "5. **cc前置値の出典**: 本判定は V5 表の記載値を正として複写（バイナリからの再計算は行っていない）。再計算する場合は probe_harness の rd() を使うが、.rdata末/.data 開始の 0x600 ギャップ跨ぎで −0x600 シフトする既知バグ（→V77）に注意。"}
+  - {target: -, status: hypothesis, text: "6. **V5 表の重複5件**: 0x005007d0 / 0x00500890 / 0x00503e10 / 0x00503e90 / 0x0050d020 が opid を変えて2行登録されている原因（実装一覧側の重複）の確認。"}
+値表: claims.tsv#4122-4255, targets.tsv
 
 # V79: `absorbed_suspect`（cc前置≥2 / 319件）の V70 デコンパイル追跡
 

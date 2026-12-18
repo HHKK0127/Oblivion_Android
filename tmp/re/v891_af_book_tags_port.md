@@ -64,6 +64,7 @@ claims:
   - {target: 0x67ee16, status: hypothesis, text: "- 検査器の限界も確認: `TABLE` (file offset 0x67ee16) と `BODY` (0x69699c) は exe 内に文字列として存在するが、0x578138〜0x57884d の push 一覧に現れない。したがって「push 一覧に無い＝分岐に無い」は成立し、文字列がどこかにあるだけでは緑にならない。"}
   - {target: 0x412fa0, status: hypothesis, text: "- `<BR/>` 形式の自己閉じタグが実在するか（port は \"br/\" で不一致、原作も \"BR\" としか比較しないため、両者とも改行しないと推定。原作側の前段パーサ 0x412fa0 が末尾 '/' を落とすかは未確認）。"}
   - {target: 0x578160, status: hypothesis, text: "- 原作の画像配置（0x578160 のフラグ → 0x5783b1 の flush の先）と罫線描画の実体。今回はフラグを立てる箇所までしか見ていない。"}
+値表: claims.tsv#45737-45792, targets.tsv
 
 # v870 AF — port の book reader タグ処理 全数調査（read-only）
 

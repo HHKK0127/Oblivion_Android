@@ -49,6 +49,7 @@ claims:
   - {target: 0x26, status: hypothesis, text: "- 妥当性チェック: ①cluster-1 tag 0x26..0x2C⇔RTTI ExtraOriginalReference/Ownership/Count/Health/Uses（+28,+29 の Extra 系は window 未特定だが連番と整合）— ②switch 外 `{0x1C,0x23,0x24}`⇔`STAT/NPC/Creature`（inventory 非対象）— ③gate `{0x32,0x33}`⇔`Character/Creature`（reference）— ④`id` refs 0件⇔v439 で id consumer [未確定] の放置と整合 — ⑤minseg=0x10 extra 4749 > minseg=0x30 extra 1737（単調性）— **五方向矛盾なし**。"}
   - {target: 0x20, status: hypothesis, text: "3. **small ctor 群（`ret 4`・0x20 間隔・int3 padding）は type-tag 定数の供給元** — `mov byte [reg+4], imm` census で拾い vtable から RTTI を引けば、その byte offset の意味（ExtraType/FormType）が class 名で即決まる。"}
   - {target: 0x30, status: hypothesis, text: "5. **census の閾値感度は必ず2値で測る**（minseg 0x30→1737、0x10→4749）— 単一閾値の数値は引用時に感度を併記しないと誤解を招く。"}
+値表: claims.tsv#29053-29093, targets.tsv
 
 # v440 — byte[obj+4] の type-blob 検証・flag consumer 拡張・docs 欠落下限の裁定（V-440-1..3 完遂・派生残点第32弾）
 

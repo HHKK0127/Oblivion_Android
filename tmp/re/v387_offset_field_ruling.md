@@ -42,6 +42,7 @@ claims:
   - {target: 0x48, status: hypothesis, text: "- **決定打の作り**: (i) 定数実読（FLT_MAX）→ (ii) `[+0x48]` 読手 census で debug print site を検出 → (iii) **format 文字列を実読（'Offset'/'Weight'/'Start'/'End'）** → (iv) **decompiled.c の fn def（L499341=FUN_006ca440）と label 列挙で完全マップ確定**。"}
   - {target: 0x28, status: hypothesis, text: "- 妥当性チェック: ①label offsets ⇔ Activate/fade/Deactivate の store offsets（5/5 一致）— ②'Freq'(+0x28) ⇔ Deactivate の `fdiv [ecx+0x28]`（頻度で割る）— ③−FLT_MAX ⇔ 全「未設定」判定（`fucompp`+`jnp`）— **三方向で矛盾なし**。"}
   - {target: 0x48, status: hypothesis, text: "- docs との不整合: **v379/v380 の「s3=duration」を確定訂正（正＝Weight）**・v380 の `[esi+0x48]` は「ease out 時間 [推定]」と記載したが**正名＝Offset**（役割はオフセット加算で概ね整合・命名のみ訂正）。"}
+値表: claims.tsv#27428-27461, targets.tsv
 
 # v387 — `[seq+0x48]` のフィールド名と `0xA7DEB4` 定数の裁定（#152 ⑥・V-380-2・付随で V-382-1 解決）
 

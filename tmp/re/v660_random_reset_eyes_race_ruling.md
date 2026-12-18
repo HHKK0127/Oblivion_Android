@@ -55,6 +55,7 @@ claims:
   - {target: 0xB38FA0, status: hypothesis, text: "| V-660-B1 | **close（v662）**。Main \"Eyes\" トグル（id 204）／Complexion スライダー（id 207）は **family に無く、HandleClick にハンドラも無い**（`[0xB38FA0]` は HandleClick 内 0 参照）→ クリックしても何も起きない。family 全不一致は `0x5CDA11`（epilogue）で return（Main 復帰ではない） | `[確定(命令)(negative)]` |"}
   - {target: 0x43534544, status: hypothesis, text: "| V-660-C1 | Race 説明文本体の供給元。**DESC サブレコード（`0x43534544`）を `0x5C7BA0` が読み `0xFB4`(user6) へ SetString**（フォールバック `\" \"`=`0xA36430`）まで判明。残は受ける tile の実名と見出し/本体の割当 | `[部分確定]` |"}
   - {target: 0x5C9CD0, status: hypothesis, text: "- `docs/chargen_ui_spec.md` §10.2 の「commit `0x5C9CD0`」を訂正: **`0x5C9CD0` = Random 本体**（commit は `0x5C28F0`）。"}
+値表: claims.tsv#36113-36159, targets.tsv
 
 # v660 裁定書 — chargen Random/Reset 本体・Main "Eyes" トグル・Race 説明文
 

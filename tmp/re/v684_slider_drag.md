@@ -57,6 +57,7 @@ claims:
   - {target: 0x20, status: hypothesis, text: "| `v684_probe15.py` | `v684_15.txt` | `call [reg+0x20]` 57 site（別サブシステムのみ） |"}
   - {target: 005c3be0, status: hypothesis, text: "- 主要アドレス: **`FUN_005c3be0`(0x5C3BE0, RaceSexMenu vtable slot8)**、`FUN_005934f0`(0x5934F0, 汎用縦)、`0x588C50`(absX)/`0x588CF0`(absY)、`0x588BD0`(GetFloat)/`0x58CEB0`(SetFloat)、`0x58CA00`(store)、`0x58BEE0`(依存再評価)、演算子 dispatcher `0x58C411`/table `0x58C998`（`add 0x58C427`/`sub 0x58C438`/`mul 0x58C449`/`div 0x58C45A`/`min 0x58C5C3`/`max 0x58C5EB`/`gt 0x58C4DD`）。"}
   - {target: 0xA6B1F0, status: hypothesis, text: "- データ/即値: `0xA6B1F0`=float **-1e9**（`286b6ece`）、`0xA2FAA0`=double 0.5、`0xA2F928`=double 1.0、`0xA46E48`=20.0、`0xA3F3E8`=10.0、`0xA3F3F0`=5.0、RaceSex vtable base **`0xA6D38C`**、trait id `user8=0xFB6`/`user9=0xFB7`。"}
+値表: claims.tsv#38004-38052, targets.tsv
 
 # v684 裁定書 — chargen slider の「ドラッグ→値」対応（#227）
 

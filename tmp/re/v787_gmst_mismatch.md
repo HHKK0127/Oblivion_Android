@@ -9,6 +9,7 @@ created: 2026-12-09
 split: none
 claims:
   - {target: 0x400000, status: hypothesis, text: "- 対象: `/mnt/d/re/Oblivion.exe`（md5 **`cdd2f0c5eff198d4f26b7b5b54ce4930`**、ImageBase `0x400000`、PE 32-bit magic `0x10b`）。先頭で再確認済み（サンプル `/home/hirokikogarumai/zword/samples/Oblivion.exe` と同一 md5、Windows 側 `Get-FileHash` でも `CDD2F0C5EFF198D4F26B7B5B54CE4930`）。"}
+値表: claims.tsv#43393-43393, targets.tsv
 
 # v787 — GMST 不一致 226 件の名指し一覧（port 必須集合）
 

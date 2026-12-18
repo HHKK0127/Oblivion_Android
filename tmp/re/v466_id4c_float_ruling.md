@@ -34,6 +34,7 @@ claims:
   - {target: 0041E160, status: hypothesis, text: "- 妥当性チェック: ①`FUN_0041E160(0x4c)`⇔setter の `v==0` release（id 0x4C の対）— ②`FUN_00401F00(0x10)`⇔object size 0x10（`+0xC` float＋header）— ③vtable `0xA322A0`⇔`.?AVTESFullName@@`⇔`param_1[6]`（+0x18）— ④`FUN_0044DCF0` の `int*****`⇔5重ポインタ（stack 解析警告と整合）— ⑤E8 caller 各件⇔v466_1 の census — **五方向矛盾なし**。"}
   - {target: 0041e210, status: hypothesis, text: "1. **id 定数 lookup の docs grep が「consumer の全体」を即時に与える**（`FUN_0041e210(0x4c)`→2件＝get/set pair）— **id 定数呼び出しを grep するだけで系統が見える**。"}
   - {target: 0xA322A0, status: hypothesis, text: "3. **vtable store の imm32（`0xA322A0`）を RTTI で読めば init fn の class が即決**（`TESFullName`）— v441 法の応用。"}
+値表: claims.tsv#29760-29785, targets.tsv
 
 # v466 — id `0x4C` float get/set ペア・`TESFullName` init・flag writers caller の裁定（V-466-1..3 完遂・旧残点 V-406-3 継続第3弾）
 

@@ -26,6 +26,7 @@ claims:
   - {target: 0x5BC450, status: hypothesis, text: "| V-595-1 | `0x5BC450`（MessageMenu init）の全体と `[+0x60]` 以外の初期値（base が常に 1 かの確認） | 低 |"}
   - {target: 0x5894F0, status: hypothesis, text: "| V-595-2 | `0x5894F0`（id trait 検索）の callers と id98 解決への寄与（notify ではないが id98 の解決候補） | 低 |"}
   - {target: 0x60, status: hypothesis, text: "`v594_1`（`[reg+0x60]` byte 書込みの 0x5B-0x5C 全域走査＝`0x5BC48A`(imm=1) と `0x5BCB3F` の2件／`0x5BCCB0` の `0xFAE`/`0xFDE`→`0x4028D0`→文字列走査／`push 0x40C` 17 head の `[+8]` 書込み 0件／`0x581390`・`0x5894F0` head＝id trait 検索ヘルパ）。1本 EXIT=0。"}
+値表: claims.tsv#33412-33429, targets.tsv
 
 # v594 — 低優先残点の一括クローズ: V-594-1（base とボタン id）・V-594-2（`0x5BCCB0`＝入力欄テキスト確定）・V-585-1（chargen 中 `[+8]`）・V-591-2（`0x5894F0`＝id trait 検索）（ai-todo #166 フォロー）
 

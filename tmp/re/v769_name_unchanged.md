@@ -40,6 +40,7 @@ claims:
   - {target: 0x5A, status: hypothesis, text: "- id `0x5A` が Done 通知かは repo canon（Done=90）由来。本タスクで再測していない。"}
   - {target: 0x5CC8BA, status: hypothesis, text: "- 0x5CC8BA 路（id≠0x5A）と `0x5C9CD0`（Done 第二段 `5CCBE5`）に名前書込みが無いことは本関数内の `call 0x5C30C0` 2 件走査で確認済だが、`0x5C9CD0` 本体の網羅は部分。"}
   - {target: 0xA4, status: hypothesis, text: "- 先行 canon（repo `STATE.md` / `docs/chargen_ui_spec.md`）との照合: `5CCA77`=Done 名前検証・`5C30C0`=`+0xA4` 書出・既定名 `B39440`=\"Enter character name.\" は一致。`B39440` の「表示同期が書く」という v352 記述は本走査（読専用・定数）と矛盾し、v585/v753 の「ラベル/プレースホルダ」側を支持する。"}
+値表: claims.tsv#42413-42444, targets.tsv
 
 # v769 名前の「変更なし」判定 — chargen 名前確定
 

@@ -29,6 +29,7 @@ claims:
   - {target: 0x24, status: hypothesis, text: "- **決定打の作り**: (i) reset/ctor の **既定値実測（50/50/1）** → (ii) **increment 操作（`add ax,1`→set）の発見で \"level\" を機械確定** → (iii) setter の全 callers（E8＋data refs）で使用系3種（levelup/script/transfer）を分類 → (iv) **ctor が設定する vtable を RTTI で即同定**（Player[+0x24] のクラス）→ (v) setter family を線形 decode で全数化。"}
   - {target: 0x50, status: hypothesis, text: "- 妥当性チェック: ①`v+1` increment⇔`<1→1` clamp⇔既定1 — ②setter family 4本が同型（u16＋`virtual+0x50`）⇔dispatcher v413 の case9/10 — ③RTTI⇔ctor vptr⇔`lea ecx,[...+0x24]` 使用側 — **三方向矛盾なし**。"}
   - {target: 0x4672, status: hypothesis, text: "3. **u16 setter family は連番 fn 帯（0x4672xx）の線形 decode で全数化** — 同型構造（arg→store→notify）が family の存在証明。"}
+値表: claims.tsv#28247-28267, targets.tsv
 
 # v414 — `[TESActorBaseData+0xE]`＝**level [確定(命令)]** と `Player[+0x24]` クラス同定（V-413-1／V-412-1／V-412-3 一挙解決・派生残点第6弾）
 

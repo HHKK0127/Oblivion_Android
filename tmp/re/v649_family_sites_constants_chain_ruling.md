@@ -23,6 +23,7 @@ claims:
   - {target: 0x5ccfb7, status: hypothesis, text: "- **`[確定(命令)]`** ループではなく**直列チェーン**（`jp <次ブロック>` で連結、一致時のみ `0x5ccfb7`／`0x5cd9c5` へ脱出）。`[esp+0x3c]` の更新は各ブロックの一致分岐内で 1 回。"}
   - {target: 0x5c9650, status: hypothesis, text: "- **`[確定(命令)]`** `0x5c9650` は Main 以外のページでも到達（`0x5CCFCC` の到達元 = family ブロックの一致。Hair/Race/Shape/Tone/Face の各ページに存在）。"}
   - {target: 0x3c, status: hypothesis, text: "- **`[未確定]`** V-649-1: 定数 `[esp+0x3c]`/`[esp+0x48]` は HandleClick 内に読者 0（`24 3c`/`24 48` の全ヒットが `c74424xx imm` の書込のみ）。関数外（callers 側）か、未使用か。"}
+値表: claims.tsv#36098-36112, targets.tsv
 
 # v649 — family 28 サイト / 定数 / chain（最小記録）
 

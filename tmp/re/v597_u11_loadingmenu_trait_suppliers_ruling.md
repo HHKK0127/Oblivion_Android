@@ -77,6 +77,7 @@ claims:
   - {target: 0x5ADEC0, status: hypothesis, text: "- **V-597-3【低】**: `0x5ADEC0` の `[esi+0x28]`（セクション順序）と「LoadingMenu sections loading out of order」警告の順序規則。"}
   - {target: 0x57CAC0, status: hypothesis, text: "- **V-597-4【低】**: `0x57CAC0` の `0x1771` trait（`0x588BD0` で読み `0x9828C0`）の正体（v596 で `0x581CC0` が `0x1771` に `0xA68C00` を設定＝別用途）。"}
   - {target: 0x3EF, status: hypothesis, text: "- 主要生バイト: menu id `0x3EF`／ローダ `0x5ADCF0`（`0x590420('Data\\Menus\\loading_menu.xml')`）／vtable `0xA6C40C`／user0 書込 `0x5AD780`(`0x5AD939` +1.0)・`0x5AD440`(`0x5AD45C` =0)／user1 `0x5AD88E`（`'Menus\\Loading'`+名前）／user2 `0x5AD90B`（`'DESC'`）／user3 `0x5ADA8E`（`0xFB1`）／user5 `0x5ADE21`（`' '`）／INI `[LoadingBar]` GMST `0xB14138`〜（`fPercentageOfBar0..3`＝0.06/0.35/0.44/0.15・`fLoadingSlideDelay`＝15）。"}
+値表: claims.tsv#33535-33603, targets.tsv
 
 # v597 — U11 裁定: LoadingMenu の trait 供給元（user0〜user5）と 3 メニューの使い分け（ai-todo #96 フォロー）
 

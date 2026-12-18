@@ -98,6 +98,7 @@ claims:
   - {target: 0xFD7, status: hypothesis, text: "- `0xFD7`(pagenum) の最終 consumer は t#227 持ち越しのまま（本便の対象外）。"}
   - {target: 0x592390, status: hypothesis, text: "- 逆アセンブル: `/mnt/d/re/objdump_text.txt`、索引 `/mnt/d/re/addr_index.tsv`（`0x592390`→583016 / `0x576670`→544309 / `0x575B40`→543405 / `0x588D90`→569975 / `0x589390`→570543 / `0x57E7C0`→555978）。"}
   - {target: 0xFD4, status: hypothesis, text: "- 本便は B-2 以降（`0xFD4` の分割ループ接続）に進んでいない。"}
+値表: claims.tsv#40393-40482, targets.tsv
 
 # v735 — A-8 訂正（`0xFAB`=depth）・`+0x54/+0x58/+0x5c` 三欄・locus 鎖・B-1d base
 

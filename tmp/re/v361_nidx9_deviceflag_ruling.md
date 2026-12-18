@@ -54,6 +54,7 @@ claims:
   - {target: 0x7641A0, status: hypothesis, text: "- v361_3（RTTI range バグ修正版の前準備・E8 callers（0x7641A0←ctor/0x76B3F0←slot76 のみ）・0x76B3F0 tail・HRESULT 定数各1件）"}
   - {target: 0x66A740, status: hypothesis, text: "- v361_5（0x66A740 の RTTI 実名=.?AVPlayerCharacter@@・FF 形0件の確認）"}
   - {target: 0x130, status: hypothesis, text: "- v361_6（disp32=0x130 走査＝2命令 virtual 形11+ site・abs slot 参照0件）"}
+値表: claims.tsv#26412-26457, targets.tsv
 
 # V361: NiDX9Renderer `[this+0x6F0]` ゲートの実体 — #140（V-358-4）
 

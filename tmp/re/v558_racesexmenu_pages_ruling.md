@@ -59,6 +59,7 @@ claims:
   - {target: 0x5C1B80, status: hypothesis, text: "| V-558-2 | AddPane の index 引数の実値（0 始まりか 1 始まりか。`0x5C1B80` が `arg+1` を書くため ±1 のずれが有り得る） | 中 |"}
   - {target: 0x41B, status: hypothesis, text: "| V-558-3 | `Main` ページの内容（名前入力 `TextEditMenu`(0x41B) を開くか、性別トグルか） | 中 |"}
   - {target: 0xFAE, status: hypothesis, text: "`v558_1`〜`v558_6`（EXIT=0）: XML 構造抽出／`0xFAE` 全参照の文脈／user0 書き手 3 種／AddPane・AddButton 呼出元／ページ名グローバル→リテラル解決（`mov ecx, imm32` + 直後リテラル）／ページ名 String の全出現。"}
+値表: claims.tsv#32445-32495, targets.tsv
 
 # v558 — U2 裁定書: RaceSexMenu(0x40C) のページ構成・枚数・並び順・切替経路（ai-todo #162）
 

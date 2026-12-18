@@ -37,6 +37,7 @@ claims:
   - {target: 0056a3b0, status: hypothesis, text: "1. 【低】**`FUN_0056a3b0` の linear cmp chain から `0x56A464` の case index 判定**（cmp 値列挙）＋ **`[esp+0x5c]` branch 源**（`0x407CB4`/`0x407E47` への flow predicate）と **`global 0xB3340C` の identity**。"}
   - {target: 0x24, status: hypothesis, text: "- 妥当性チェック: ①index33→type0x24=Owner⇔許可 `{Faction,NPC}`（owner の型）— ②index34→type0x25=EffectShader ID⇔gate `FormType==0x43=TESEffectShader` — ③`FUN_0056ae00` の6-dword ゼロ化⇔`FUN_0056b2e0`（uint* 2本引数）の呼び出し整合 — ④table 直後45件≪non-ret 3171⇔v442 の histogram（FF/00 尾99%）— ⑤`[esp+0x5c] = eax−[0xB3340C]`⇔`test edx,edx` 直後の store — **五方向矛盾なし**。"}
   - {target: 0x4FB152, status: hypothesis, text: "3. **jump table dwords が見える段階で index 算出は完了している** — `table[33]=0x4FB152` が見えれば残りは bound（`type-3`）だけ。"}
+値表: claims.tsv#29193-29221, targets.tsv
 
 # v444 — 許可リスト case index 特定・write 供給・census 分離の裁定（V-444-1..3 完遂・派生残点第36弾）
 

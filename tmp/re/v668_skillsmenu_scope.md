@@ -70,6 +70,7 @@ claims:
   - {target: 005d6390, status: hypothesis, text: "- 関数: `FUN_005d6390`（builder, `0x5D6390`）、`FUN_005d6270`（行 builder, `0x5D6270`）、`0x585410`（テンプレート正引き＋実体化）、`0x98262d`（strcmp）、`FUN_005976b0`（ClassMenu ウィザード, `0x5976B0`）、`0x57A9B0`（SkillsMenu ラッパ）、`0x505870`（ShowBirthSignMenu impl）、`0x5D56B0`（`vt+0x34` = 0x408 を返す）、`0x5D5E50`（SkillsMenu ハンドラ vtable `0xA6D71C`+0x0C）、`0x59FF60`（EffectSettingMenu ハンドラ vtable `0xA6B92C`+0x0C）、`FUN_005ca010`（RaceSex builder, `0x5CA010`）。"}
   - {target: 0xA6D71C, status: hypothesis, text: "- vtable/RTTI: SkillsMenu `0xA6D71C`（TypeDesc `0xB1475C`）、SleepWaitMenu `0xA6D7C4`、ClassMenu `0xA6B49C`、EffectSettingMenu `0xA6B92C`（TypeDesc `0xB13FD0`）、RaceSexMenu `0xA6D38C`、StatsMenu `0xA6D9DC`。"}
   - {target: 0xA69718, status: hypothesis, text: "- データ/文字列: `0xA69718`（`Data\\Menus\\CharGen\\skills_menu.xml`）、`0xA6D758`（`chargen_skill_template`）、`0xA6D770`（失敗メッセージ）、`0xA6A758`（`&SkillsMenu;`）、`0xB333C4`（player シングルトン）、`0xB33A98`（データハンドラルート）。"}
+値表: claims.tsv#36881-36942, targets.tsv
 
 # v668 SkillsMenu スコープ確定（R2 の前提 / #217 C）
 

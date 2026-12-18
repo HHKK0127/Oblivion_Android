@@ -76,6 +76,7 @@ claims:
   - {target: 0x419A70, status: hypothesis, text: "- probe **u72_1**（dispatch 本体／登録関数 `0x419A70`）。"}
   - {target: 0x419A70, status: hypothesis, text: "- probe **u77_1**（登録バンド `call 0x419A70` 1312 件 → **173 名の global→name 全表**）。"}
   - {target: 0x5CC8BA, status: hypothesis, text: "- probe **u78_1**（アドレス検算: `0x5CC8BA` = `a1 f0 8f b3 00` = `[0xB38FF0]=sRandom`）。"}
+値表: claims.tsv#34622-34689, targets.tsv
 
 # v623 — RaceSexMenu slot 3 = HandleClick の実体・`race_sex_menu.xml` の `<id>` 全抽出・名前表・`0x5CE570` の mask
 

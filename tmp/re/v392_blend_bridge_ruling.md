@@ -36,6 +36,7 @@ claims:
   - {target: 0x474A2F, status: hypothesis, text: "3. **`0x474A2F` が属する path の条件**（Morph fn 内のどの分岐から来るか＝v391 の flag 経路に続く経路・`0xB333C4` グローバルチェック（`0x4749AA` 帯）との関係）【低】"}
   - {target: 0x6C9D30, status: hypothesis, text: "- **決定打の作り**: (i) 本体 unfiltered で **2段構え（lookup→0x6C9D30）と7引数配線を直接確認** → (ii) `0x6C5860` の E8=1 で専用lookup を証明 → (iii) callers のテーブル読み（`0xB102EC`＝prologue と同ファミリ）で Morph fn 内経路を接続 → (iv) decompiled の静的シグネチャと5引数呼び出し例を確認。"}
   - {target: 0x6C9D30, status: hypothesis, text: "- 妥当性チェック: ①`0x6C9D30`＝v379 の blend wrapper（state4/5）⇔7引数 — ②`ret 0x14`＝5 引数⇔decompiled 5 params — ③`cmp [eax+0xC],ecx`⇔v391 の controller count — **三方向で矛盾なし**。"}
+値表: claims.tsv#27585-27612, targets.tsv
 
 # v392 — `0x6C5C70`（lookup→blend wrapper ブリッジ）の identity の裁定（#153 ③・V-383-2）
 

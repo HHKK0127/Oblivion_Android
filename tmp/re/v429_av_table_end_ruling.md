@@ -19,6 +19,7 @@ claims:
   - {target: 0x27, status: hypothesis, text: "- `0x27` = 39 ＝ table `[39]Infamy` ✓（v427/v428 の index=id 証明と接続）。"}
   - {target: 0xA2F7EC, status: hypothesis, text: "1. 【低】`[72]'Begin'` の正体（隣接構造の用途＝`0xA2F7EC` 空文字列 ptr とセットで何の table か）。"}
   - {target: 0x25, status: hypothesis, text: "- **教訓**: **switch の case 範囲は「最後の case」でなく「regex 全抽出の集合」で見る**（本件は0x25..0x27 が 0x21..0x24 の前に並ぶため部分列挙だと上限を誤認する）／**table 終端は「空文字列 ptr」の出現で読む**（run break の2種類: 非 ptr と空文字列）。"}
+値表: claims.tsv#28586-28596, targets.tsv
 
 # v429 — AV name table の終端と dispatcher case 範囲の裁定（V-429-1 完遂・派生残点第21弾）
 

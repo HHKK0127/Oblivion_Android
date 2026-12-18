@@ -38,6 +38,7 @@ claims:
   - {target: 0x4944BC, status: hypothesis, text: "- **正**: 0x4944BC は **FUN_00494480（Warnings path getter・範囲 0x494480..0x4944E3・直前 CC padding 0x494474..0x49447F）** の体内であり、FUN_004941A0 のスパン外。v301 のスパン想定 0x4941A0..0x4944F0 は **CC/関数境界を跨いだ帯判定の誤り**。[確定]"}
   - {target: 0x4943A0, status: hypothesis, text: "- **帰結**: 「file sink 接続を確定」の結論は**破棄**。v306/v308 の証拠: vtable ch=1 → 0x4943A0 no-op、FUN_00494730 の Warnings 直接書出 call 0 件、path getter は 0xB34C80 に `<base>\\Warnings.txt` を構築するだけで書出者なし ＝ **Warnings.txt 出力は未確認（負）**。caller1=FUN_0045ADC0 は object+0x3C（セーブパス欄）+\".txt\" の別経路で Warnings.txt を書かない。"}
   - {target: 0x4A7A60, status: hypothesis, text: "- **不変（件2 の有効部分）**: 0x4A7A60 → `call 0x4941A0` の薄ラッパ関係、0x4941A0 の警告ロガー単例構造（`cmp [0xB34D90],0` ゲート・13KB スタック・_chkstk）、件2 の文言 3 点（0xA2FAB0/0xA32490/0xA2F864）は**そのまま有効**。"}
+値表: claims.tsv#21428-21457, targets.tsv
 
 # v301_micro_residuals_bundle.md — serial 284（残留微細束・3件）
 

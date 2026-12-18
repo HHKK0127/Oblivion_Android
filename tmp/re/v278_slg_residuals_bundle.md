@@ -66,6 +66,7 @@ claims:
   - {target: 0x45F1EA, status: hypothesis, text: "**判定: 解明 [確定]**（アンカー: `c7474400f0ff1f`@0x45F1EA・`2580f0ff1f`@0x45F1F6・`c7474400000060`@0x45F2B6・`2500000060`@0x45F2C4・`c7454400f0ff1f`@0x4664E0・`c7424400f0ff1f`@0x6633C3・`81e100f0ff1f`@0x6633CC・`c7414400000060`@0x663425・`8b4044`@0x425825（自己読形式）・`3d00f0ff1f`@0x425828・`3d00f0ff7f`@0x42582F・`894648`@0x441C6B（=生成窓の `mov [esi+0x48],eax`・eax=0x7FFFFFFF@0x441C5A・非 SLG）・CheckFlags 文字列 0xA3A70C）"}
   - {target: 0x60, status: hypothesis, text: "1. 属性 bit12..30 の個別意味（セッタ `vtbl+0x60` の実装先＝ファイルクラス特定とビット名）＝範囲外。"}
   - {target: 0x7FFFF000, status: hypothesis, text: "2. 0x7FFFF000 を受け付ける消費者述語の producer 不在（防御的/他ビルド）——現 build では到達不能と確認済みだが、実行時に他モジュール（プラグイン系 loader）が台帳を直接書かない保証は静的には取れない。"}
+値表: claims.tsv#20445-20502, targets.tsv
 
 # v278 — SLG 残点束（2件・低）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 

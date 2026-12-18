@@ -45,6 +45,7 @@ claims:
   - {target: 0x4CD960, status: hypothesis, text: "- **機械走査（全域・入出力のみ）**: callers()/find_dword()/find_pattern()（E8=0 复唱・0x4CD960 ptr 全数・GST call 166 sites）・RTTI COL/TD/cstr 読取・vtable スロット読取（0xA3636C/0xA39094 他）。"}
   - {target: 0x430050, status: hypothesis, text: "- **最小逸脱（帯外・宣言）**: 0x430050/0x430070 thunk 全文（6-7命令・v307 先例再確認）・0x4309B0-0x4309DA ctor 書込窓（v307_11 引用＋境界確認）・**0x444340..0x4445C5 命令窓（タスク指示どおり命令窓のみ、callee 非展開）**・0x4CD960 head 8命令＋境界バイト＋ptr 走査（#106 浅層留守）・0x579CF0 境界バイト（is_head 確認のみ）。"}
   - {target: 0x4C0000, status: hypothesis, text: "- **未踏**: 0x4C0000-0x4E0000 の上記例外以外（TESObjectCELL ctor 0x4D3260/0x4D32EF 内部未読）・0x57xxxx 帯 callee 内部・[0xB33398] オブジェクト内部。docs/TODO/STATE/MCP 台帳は本 subagent で無編集（成果物ファイルのみ新規作成）。"}
+値表: claims.tsv#25086-25122, targets.tsv
 
 # v340 — #113 次束P2: v329 §4 新規残件7件の裁定（バックグラウンド静的解析・L1 レポートのみ）
 

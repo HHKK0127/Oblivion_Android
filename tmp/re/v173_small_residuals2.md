@@ -139,6 +139,7 @@ claims:
   - {target: 0xA68834, status: hypothesis, text: "- item10: 'FloatingText' 0xA68834 ×2、0xE4 alloc ×2、singleton 0xB3A6A4（0x15F0/ctor 0x571E80）"}
   - {target: 0x10, status: hypothesis, text: "- item11: 34 callers、+0x10=素配列 `[base+idx*4]`、+0x14=u16、+0x1C=next、解決系 0x4806E0/0x8AFCE0/0x446A10"}
   - {target: 0xB333A0, status: hypothesis, text: "- item12: this=[0xB333A0]（557 refs）、arg2=[obj+0x40]（getter 0x6ECC80）、0x667BE0 refs=1（0xA73B58）"}
+値表: claims.tsv#10697-10827, targets.tsv
 
 # V173: renderer/INI/quest 小残点 第2束（13件）の裁定 — Oblivion.exe v1.2.0416 Steam
 

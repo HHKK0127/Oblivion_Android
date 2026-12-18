@@ -101,6 +101,7 @@ claims:
   - {target: 0x18, status: hypothesis, text: "| `v283_p1i.py` | opcode テーブル entry 型（+0x18/+0x1C）・`0x4FDE30` .data 参照528件の run 分析 |"}
   - {target: 0x1C, status: hypothesis, text: "| `v283_p1j.py` | decompiled の AV 参照帰属3件・テーブル162エントリ +0x1C 分布（162/162 = 0x4FDE30） |"}
   - {target: 0x66C580, status: hypothesis, text: "検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: ESM 382件 errors=0 / EXE 登録12/12 / abs32 消費者3件（v062 と一致）/ 0x66C580 caller 22件（v069 の \"~22件\" と一致）/ opcode +0x1C 162/162。"}
+値表: claims.tsv#49788-49878, targets.tsv
 
 # v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v062 残件4点（2026-11-04）
 

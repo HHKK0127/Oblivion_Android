@@ -39,6 +39,7 @@ claims:
   - {target: 006c9f10, status: hypothesis, text: "- **決定打の作り**: (i) imm/reg 両形式の全 .text censusで帯内0件を再確定 → (ii) **候補3件を layout/decompiled で否定** → (iii) 伝播2か所（`FUN_006c9f10` L499164＋`0x6CA0FA` ループ）を machine/decompiled で特定 → (iv) **setter/getter pair と値源 `byte[+0x69]` を特定**。"}
   - {target: 006c6300, status: hypothesis, text: "- 妥当性チェック: ①帯内0件⇔v386 の imm census — ②`FUN_006c6300` が0xFF 既定⇔setter 系は別ファミリ（Clear=0）— ③`0x6CA0FA` の stride16⇔container `[+0x14]` — ④setter E8=1⇔decompiled 呼び出し1件 — **四方向で矛盾なし**。"}
   - {target: 0xf8, status: hypothesis, text: "- **教訓**: **「stride16 へのストリーム格納」はピクセルデコーダ等の別構造と紛れやすい → bit-unpack パターン（`&0xf8`/`&0xfe`）と `local[3]=0xFF`（alpha）で識別して棄却**。"}
+値表: claims.tsv#27848-27878, targets.tsv
 
 # v400 — `[block+0xD]` の非0xFF供給元の裁定（#153 ⑥-6・V-386-1）
 

@@ -71,6 +71,7 @@ claims:
   - {target: 0xB33425, status: hypothesis, text: "- **V-598-3【低】**: `[0xB33425]`（前景ムービー判定の別フラグ）の書き手は未特定。"}
   - {target: 0x66F295, status: hypothesis, text: "- 主要生バイト: `0x66F295`(chargen)→`0x66F2D1`(movie)／`0x57B7E0`（`0x589B70(0x40C)`→`0x5CA010`）／`0x410BA0`→`0x410A70`→`0x4106C0`（`0x410390` ポンプ＋`0x40FA20` 全画面クアッド）／`0x410390`（`push 5`/`push 0x1D`）／`0x403520`（29×3 表 `[input+0x1B7E]` stride `0x1D`）／`0x9F6040`（action 表・action5=Activate）／`0x410310`（`_BinkSetSoundSystem`）／`0x40EADB`・`0x40EAE0`・`0x40F0BE`・`0x40F0C3`（起動順）／GMST `0xB03084`〜。"}
   - {target: 0039FFFF, status: hypothesis, text: "- 実物: `Oblivion_default.ini [Controls]`（`Activate=0039FFFF`＝Space）・`menus\\options\\controls_menu.xml`（`Oblivion - Misc.bsa` 抽出）。"}
+値表: claims.tsv#33604-33666, targets.tsv
 
 # v598 — U12 裁定: 導入ムービー `OblivionIntro.bik` の再生仕様（chargen との表示関係・入力・スキップ・音声・起動順）（ai-todo #164 フォロー）
 

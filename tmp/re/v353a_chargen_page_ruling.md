@@ -47,6 +47,7 @@ claims:
   - {target: 0xFB5, status: hypothesis, text: "- **[未確定2]** 各スライダーの user7（0xFB5=スライド対象 editor id）バインド値の一覧（spawn 時 SetTrait 列の追跡が途中）。s77 §1.3 INI 名→モーフ実適用の接続細部（v351 §1.3-3 の続）とセットで次回。"}
   - {target: 0xB39438, status: hypothesis, text: "- 名前検証メッセージ: `[0xB39438]` sNoNameCharacter = **\"You must first enter a valid name.\"**／`[0xB39440]` sEnterName = \"Enter character name.\" → v352 §0③ の 0x5CCA77 検証分岐が送るテキスト（Done 失敗時）。"}
   - {target: 0xB38F70, status: hypothesis, text: "- `[0xB38F70..0xB38FA8]` の label キー群は v352-28 の 0x5C3110 key→member 対応表（0xB38F70→[+0x40]/0xB38F78→[+0x44]/0xB38F88→[+0x48]…）と同一アドレス＝**対応表のキーはページラベル文字列**（Done 時「ラベル文字列→ページ handle」引く）。v352 §5[未確定3] の 0x5C3110 entry 意味は本稿で解消: key 0xB38F70='Main'/F78='Race'/F88='Hair'/F80='Face' → member = 各 pane handle フィールド。[確定]"}
+値表: claims.tsv#25712-25749, targets.tsv
 
 # v353 — #124 裁定: RaceSexMenu の page（user0）対応表とスライダー集合
 

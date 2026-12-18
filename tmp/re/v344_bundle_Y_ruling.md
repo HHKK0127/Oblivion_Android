@@ -30,6 +30,7 @@ claims:
   - {target: 0x468A40, status: hypothesis, text: "1. **N1 [未確定]** ① callee al 契約: 0x468A40/0x5239C0/0x4D7C50 のゼロ返却経路条件（3 者の ret 直前文脈・帯 0x46-0x52 深可）＋ 0x51C710/0x51A6F0/0x525380 の残 callee（call edx 仮想・0x9811e2 等 CRT）の bool 性切り分け。"}
   - {target: 0x6B6B90, status: hypothesis, text: "2. **N2 [未確定]** ⑤ 0x6B6B90 の owner クラス（callers 4 の head 0x6AB570/0x6AB720/0x6AE720/0x6AED70 の this 連鎖＋当該 heads の静的呼出元遡上・帯 0x6Axxxx 未割当）＋ 0x4FBB60 の Script 経路 this+0xD4 concrete 先（Script vftable 実体確定から引ける範囲）。"}
   - {target: 0x45F2E0, status: hypothesis, text: "3. **N3 [手法・任意]** 過去 census の境界再検証適用（GST 166・0x45F2E0 callers=8・v325 slot7 census 群）— v117_9 器で一括、優先低。"}
+値表: claims.tsv#25347-25368, targets.tsv
 
 # v344 — 次束Y（#117）: v342 §5 新規残件 5 件の裁定＋レビューラウンド（C-7 訂正）
 

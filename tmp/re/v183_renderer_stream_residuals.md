@@ -181,6 +181,7 @@ claims:
   - {target: 0xF4, status: hypothesis, text: "- pool 初期化: 0xF4×4MB / 0x100×8MB / 0x108×4MB / 0xD8×? （0x401F40 ×4）"}
   - {target: 00401E60, status: hypothesis, text: "- FUN_00401E60: align → 0x401AA0(1,size) → memcpy 0x9812C0 → 旧返却 0x401D40（callers 12）"}
   - {target: 0x110, status: hypothesis, text: "- CreateQuery idx68 (+0x110) 全形式 = 0 件"}
+値表: claims.tsv#11395-11567, targets.tsv
 
 # V183: 束C レンダラ/ストリーミング残件束 — O1 六項目・O2 残3 の裁定 — Oblivion.exe v1.2.0416 Steam
 

@@ -31,6 +31,7 @@ claims:
   - {target: 0x4D65D0, status: hypothesis, text: "- **決定打の作り**: (i) **vtable slot 値（`0x4D65D0`）を decompile すると `jmp 0x46a9e0`＝thunk** → v487「別値」を解消し**共通 impl に集約**（**slot 値は thunk のことがある**）→ (ii) **`mov ecx, 0xB37xxx` の imm 範囲 census＋`call 0x419A70` 併存判定**で entry 122件を機械抽出 → push arg の rdata 実読で key を一括 → (iii) **key 連続アドレス（`0xB370C0/C8/D0`）の stride 8**⇔`FUN_00419A70` 書き込み2 field で構造確定。"}
   - {target: 0x46a9e0, status: hypothesis, text: "- 妥当性チェック: ①thunk `jmp 0x46a9e0`⇔CELL slot `+0x8C`＝`0x46A9E0`（v487）— ②entry stride 8⇔`*param_1`（4B）＋`param_1[1]`（4B）— ③`i/f/s` prefix⇔value 型体系 [推定]— ④122件⇔`0xB37xxx` 1145 sites のうち `call 0x419A70` 併存のみ — ⑤docs keyword 0⇔docs 未収録（v487 実文字列 docs 0件と整合）— **五方向矛盾なし**。"}
   - {target: 0xB37, status: hypothesis, text: "2. **`mov ecx, imm32` の imm 範囲で singleton 群を census**（`0xB37xxx`＝1145→insert 122）— **imm 範囲＋特定 call の併存が機能で絞る**。"}
+値表: claims.tsv#30291-30313, targets.tsv
 
 # v488 — slot `+0x8C` 共通 thunk・GameSetting entry 122件 census・docs 文言 0件の裁定（V-488-1..3 完遂・旧残点 V-406-3 継続第18弾）
 

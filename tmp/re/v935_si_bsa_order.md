@@ -32,6 +32,7 @@ claims:
   - {target: 0x703, status: hypothesis, text: "- 条件4（検索経路が SI を引けるかと制約確認）: **PASS**（事実 4: 大小文字無視・区切り両対応を `path.rs`/`lib.rs` で確認、`Data\\` prefix は非対応、SI flags 0x703 の XOR 圧縮処理を確認）"}
   - {target: 0x42f610, status: hypothesis, text: "- exe の「最初にヒットした BSA が勝つ」優先方向と sticky の原典命令は、今回 `0x42f610` 内の `sArchiveList` コピー（0x42f734）・BSArchive 構築呼出（0x42f567）までしか objdump を再確認していない。優先方向は既存 `tmp/re/s60_io.md` / `docs/evidence/266` / `docs/evidence/272` の記述に基づく **[部分確定]**。また app が DLC を `sArchiveList` 末尾へ追記する順序は #266 でも port 側補完の仮定とされている。"}
   - {target: 0x703, status: hypothesis, text: "- app バイナリを実機または host で動かしての SI Textures（flags 0x703）展開・描画の実行確認は、本レーンが read-only・ビルド/adb 禁止のため未実施（コード経路と BSA ヘッダ/エントリ実測のみ）。`Data\\` prefix が実際に渡された場合の失敗はコードと probe の机上確認で、実機ログは未確認。"}
+値表: claims.tsv#48096-48119, targets.tsv
 
 # v935 — SI BSA の候補順・選択分岐（Lane Y）
 

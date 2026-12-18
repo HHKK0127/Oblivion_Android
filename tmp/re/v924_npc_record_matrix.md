@@ -48,6 +48,7 @@ claims:
   - {target: 4b321900, status: hypothesis, text: "18    HCLR  4     4b321900"}
   - {target: 0x8002, status: hypothesis, text: "- 内容の読み: `EDID=Maiqtheliar`、`FULL=M'aiq the Liar`、`MODL` は beast 用 `SkeletonBeast.NIF`、`ACBS` flags `0x8002`（bit0 Female なし / bit1 Essential / bit15）、Level=40（`0x0028`）、BaseSpell=250、Fatigue=333、`AIDT` は agg=5 / confidence=0 / energy=100 / responsibility=50、`RNAM=0x000223C7`（Khajiit）、`FNAM=0x5B54`（23380 = Khajiit の最多値）。 [部分確定]"}
   - {target: 0x1, status: hypothesis, text: "- ACBS flags のビット意味は UESP ページ（`https://en.m.uesp.net/wiki/Oblivion_Mod:Mod_File_Format/NPC`、取得）に依拠し、bit0=0x1 Female はコード（`esm_reader.h:271`）とも一致。bit1=0x2 Essential はデータ側（UrielSeptim/Baurus/Martin/Jauffre の既知必須 NPC が 0x2 を持つ）で裏取りしたが、EXE 命令での検証は未実施。"}
+値表: claims.tsv#47011-47050, targets.tsv
 
 # v924 — NPC_ / ACHR サブレコード網羅（Lane P）
 

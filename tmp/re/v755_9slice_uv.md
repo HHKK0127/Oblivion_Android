@@ -50,6 +50,7 @@ claims:
   - {target: 0x72A0F0, status: hypothesis, text: "- 最終 raster: `0x72A0F0`（node 構築、`0x58F25D` から呼ぶ）が UV と行列をどう合成するか未読。"}
   - {target: 0x58EEEC, status: hypothesis, text: "- 手順: `0x58EEEC`〜`0x58EF7D`（crop→matrix）を全読 → `fdiv/fmul` 不在を確認。`0x58F191`〜`0x58F1D6`（UV）で `cropx/filewidth` を確認。`0x58F072`/`0x58ED26`（filewidth/fileheight 計算）と `[esi+0x40]=1.0f`（ctor `0x581882`）を確認。PNG 実寸と alpha を実測。"}
   - {target: 0x58EE79, status: hypothesis, text: "- 主要アドレス: `0x58EE79` `width`(0xFCB) / `0x58EE8B` `height`(0xFCA) / `0x58EE9B` `cropx`(0xFDA) / `0x58EEAB` `cropy`(0xFD9) / `0x58ED26`・`0x58F072` filewidth/fileheight / `0x58F191` UV 正規化 / `0x58F1DA` texcoord quad / `0x581882` `[esi+0x40]=1.0f` / `0x58AAB6`・`0x58AAD8` trait 登録（`fileheight`/`filewidth`）。"}
+値表: claims.tsv#41721-41762, targets.tsv
 
 # v755 — 9-slice (generic_background) の crop → 描画矩形: 1:1 px か UV 伸縮か
 

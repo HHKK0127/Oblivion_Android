@@ -123,6 +123,7 @@ claims:
   - {target: 0x4662F0, status: hypothesis, text: "| v328_18 | P1/P11 | dispatch ¬bit1 後段 0x4662F0-0x466480 整列＋窓内 45BB00 site の push imm 全列挙 | **0x4662F0=44B rep movsd 再構成（ecx=0xb）**・push sizes={4,6,12,44,reg×3} |"}
   - {target: 0x14, status: hypothesis, text: "| v328_19 | P5 | FUN_45DBC0 の prologue/size read/return の再 dump（esp 独立再追跡） | dst=E0+0x14=返却 [esp+0x10]@E0+4 と严格一致 |"}
   - {target: 0x94, status: hypothesis, text: "- 残件 1（index 意味）→ P3+§5-8 で [部分確定]／残件 2（trailer）→ §6-1／残件 3（dir）→ P3+§5-9 で [部分確定]／残件 4（中間）→ P8／残件 5（global 2 表）→ P9／残件 6（F5）→ P7／残件 7（+0x94 更新）→ P6（ゲート命令確定・実効果待ち）／残件 10（二重書き意図）→ P10 [確定(命令)]／残件 11（Δ 内容）→ P11 [確定(命令)]／残件 8（RGB/BGR）→ P12 で「静的原理不可」と裁定（動的専用へ明確化）。残件 9（name2 語彙）と footer 8B のみ file 側追加サンプル待ちのまま。"}
+値表: claims.tsv#24546-24660, targets.tsv
 
 # v328_ess_phaseB_ruling.md — v320 Phase B 12 件（P1-P12）EXE 静的裁定（L1・日本語報告）
 

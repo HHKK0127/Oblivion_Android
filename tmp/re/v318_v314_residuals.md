@@ -93,6 +93,7 @@ claims:
   - {target: 0xB33E9C, status: hypothesis, text: "- 項目2: `refs(0xB33E9C)=164 (.text=164, other=0)`／分類 `fld74 fsub52 fadd21 fmul14 fdiv2 fstp1`（境界不一致 0）／`fileOff(0xB33E9C)=0x732A9C ∈ .rsrc raw 0x731A00..0x733200, bytes=0a104343`／`0x9DC2A0 call [0xa280d0]; fldz ... fstp [0xb33e9c]`／`.rdata 0xA2884C → 0x9DC2A0`／`0x47D241/0x47D24D fstp [ecx+0xc]`、`[0xB06704]=1.0f`"}
   - {target: 0x44DCF0, status: hypothesis, text: "- 項目3: `range 0x44DCF0..0x44E69E, insns=1430, ret は範囲内 1 本 (ret8@0x44E69B)`／`jmp [ecx*4+0x44e6a0]` 15 エントリ、マップ 68B@0x44E6DC／0x44e672 参照 7・0x44e674 参照 18／文字列 0xA385D8='Partial Form …' 0xA38598='Form … wrong type' 0xA384A0='PathGrid not associated with cell.' 0xA3847C='Unknown %s_ID in ConstructObject.' 0xA38450='NO_FORM trying to load in ConstructObject.'"}
   - {target: 0x45CC60, status: hypothesis, text: "- 項目5: `head 検証 14 件（old 不合格 3: 0x45CC60/0x571660/0x571820、new 全通過）`／`ラベル 16/16 OK, NG=0`／`sweep 303 head, old!=v3 うち 11 件検証すべて v3 正`／`callers(0x51BE50)=2, (0x44E720)=1, (0x450710)=1, (0x451A60)=4, (0x4040E0)=637`"}
+値表: claims.tsv#23548-23632, targets.tsv
 
 # v318 — v314 由来残点 5 件の裁定（次束H / ai-todo #83）
 

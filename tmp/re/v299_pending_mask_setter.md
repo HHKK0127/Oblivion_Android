@@ -30,6 +30,7 @@ claims:
   - {target: 0xB07BF0, status: hypothesis, text: "1. 0xB07BF0→0xB07CFC→0xB35574 の 3 層構造の最終確認（0x4040E0/0x419A70 の key 引数が 0xB07CFC ノードを指すかの命令突合）"}
   - {target: 0x40C3FB, status: hypothesis, text: "2. 0x40C3FB（teardown 帯）の所有クラス（0xB35574 の dtor 側・RTTI needle 帯 0xB05xxx TD の一覧化は v298 件(1) の隣接産物）"}
   - {target: 0xB35574, status: hypothesis, text: "`v282_i1..i3.py` 再実行 EXIT=0。数値整合: 0xB35574 参照 19 点（1+7+2+2+1+6）＝v282_i1 出力と一致。0x595190 ptr-refs 1 件（0xA6B2A0=AudioMenu vtable slot1）・0x5D335A 归属は ctor 内 vft store 実測。dispatch fn 0x4662C9 は v297 §件1 の 452D60/DF0 caller 一覧（0x466755/0x46684C）と整合。既存 tmp/re・docs・GT・ソース無編集、ESM/git 非接触。"}
+値表: claims.tsv#21379-21400, targets.tsv
 
 # v299_pending_mask_setter.md — serial 282（pending マスク最終決着束・4件）
 

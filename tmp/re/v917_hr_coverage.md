@@ -64,6 +64,7 @@ claims:
   - {target: 0x000C810E, status: hypothesis, text: "- `0x000C810E` / `0x00088935` など非 ASCII 文字を含む冊の幅は、oracle の `adv.get(cp, 0)`（Kingthings .fnt 外の文字幅 0）に従った。CJK フォールバック等の幅が実機で一致するかは未確認 [推測]。"}
   - {target: 0xC7B33, status: hypothesis, text: "- `docs/evidence/271/08_scroll_layout.md:21` の「35 冊に `<hr>` 0 冊」を、実データ（4 冊 / 4 個: `0xC7B33`・`0x8209A`・`0x3AA3`・`0x228F1`）に合わせて訂正するチケットを起票する（本 lane では docs を編集しない）。"}
   - {target: 0x58dbd0, status: hypothesis, text: "- book の `<text ishtml>` 経路と `0x58dbd0` / `0x58dd8f` の関係を関数単位で確定する RE を別チケットに委譲する。"}
+値表: claims.tsv#46768-46823, targets.tsv
 
 # v917 — `<hr>` 23 冊の被覆検証（Lane I）
 

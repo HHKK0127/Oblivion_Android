@@ -7,6 +7,147 @@ targets: 0xb43070, 0x0040DF80, 0x00437600, 0x006710B0, 0x006A6AA0, 0x006A6D10, 0
 evidence: 本文参照
 created: 2026-10-25
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 規約遵守: `rd()` はセクション対応（.text const 0x400C00 / .rdata 0x400E00 / .data 0x401400 / bss=None）、`dec_index` = **20,465 件**、`enclosing_fun()` 相当の header-bisect で VA→ラベル。"}
+  - {target: -, status: hypothesis, text: "| ground truth: Ghidra FunctionManager 台帳 | `%TEMP%\\opencode\\func_list_new.txt` | 477294 | **21,597 行** / 列 2 = `<addr>,<name>`（例 `00401000,FUN_00401000`） |"}
+  - {target: -, status: hypothesis, text: "| V85 prologue 走査（選別力不足で不採用） | `tmp/re/v85_unlabeled_scan.txt` | 919300 | 候補 18,947（E8 10,401 / 非 E8 8,546）/ 列 = `- 0xADDR pad= prev_ret= strict\\|loose` |"}
+  - {target: -, status: hypothesis, text: "| **V86 本体 = UNLABELED 全数 10,175** | `tmp/re/v86_unlabeled_scan.txt` | 413267 | A( E8 呼出し先 ) **214** / B( imm32 参照のみ ) **9,809** / C( 無参照 ) **152** / 列: A 節 `- 0xADDR pad= insns= first= prev_term=`、B・C 節 `- 0xADDR refs= insns= first=` |"}
+  - {target: -, status: hypothesis, text: "| V87 位置分類 | `tmp/re/v87_region_class.txt` | 738941 | gap 10,171 / interior 4 / beyond 0 / 列 = `- 0xADDR <V86 の節名>` |"}
+  - {target: -, status: hypothesis, text: "| V96 規則非依存 E8 全列挙 | `tmp/re/v96_e8_candidates.txt` | 159306 | E8 ターゲット 14,186 / 台帳外 565 / 「all rows」**565 行** / 列 = `0xADDR CLASS padclass accept insns= sites= good= ext= at= fall= host= \\| asm \\| sites` |"}
+  - {target: -, status: hypothesis, text: "| I1 | `0xA10EB0`（call at 0xA10EB5） | `0x00A10EB0` | **無** | **無** | **B** | 無 | 無 | 無 | 12×`CC` + ret | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I2 | `0x40F5xx`（gap [0x40DF74, 0x40F640) 内） | `0x0040DF80` | **無** | **無** | **A** | 有 | 有 | 有 | 12×`CC` + ret | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I3 | `0x437600`（call at 0x437658） | `0x00437600` | **無** | **無** | **B** | 有 | 無 | 無 | 1×`CC` + ret | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I4 | `0x656C82..`（sites 0x656F80 / 0x656FAF） | `0x00656C90` | **無** | **無** | **B** | 有 | 無 | 無 | 14×`CC` + ret imm16 (c2 iw) | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I5 | `0x6710A5..`（site 0x6710DA） | `0x006710B0` | **無** | **無** | **B** | 有 | 無 | 無 | 11×`CC` + ret | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I6 | `0x7B14BE`（FUN_007b13a0 ret@0x7B14BA + 3CC の後） | `0x007B14C0` | **無** | **無** | **B** | 有 | 無 | 無 | 3×`CC` + ret imm16 (c2 iw) | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I7 | `0x7C53B0`（FUN_007c5340 `ret 8` @0x7C53AB の後） | `0x007C53B0` | **無** | **無** | **B** | 無 | 無 | 無 | 2×`CC` + ret imm16 (c2 iw) | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I8 | `0x40543A..`（FUN_004053e0 ret@0x405439 の後） | `0x00405440` | **無** | **無** | **B** | 有 | 無 | 無 | 6×`CC` + ret | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I9 | `0x6A6A9B..` | `0x006A6AA0` | **無** | **無** | **B** | 無 | 無 | 無 | 5×`CC` + ret imm16 (c2 iw) | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I10 | `0x6A6A9B..` 系の第 2 読手（v081 本文 0x6A6D39） | `0x006A6D10` | **無** | **無** | **B** | 有 | 無 | 無 | 8×`CC` + ret imm16 (c2 iw) | ok | **カバー済** |"}
+  - {target: -, status: hypothesis, text: "| I1 | `0x00A10EB0` | 140 | `0x00A10EB0` | 12×`CC` + ret | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "| I2 | `0x0040DF80` | 30 | `0x0040F488` | パディングなし（直前 = jmp rel32 (e9) @`0x0040F483`） | **NG** | **無** | **別ブロック** |"}
+  - {target: -, status: hypothesis, text: "| I3 | `0x00437600` | 1 | `0x00437600` | 1×`CC` + ret | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "| I4 | `0x00656C90` | 9 | `0x00656F29` | パディングなし（直前 = jmp rel8 (eb) @`0x00656F27`） | **NG** | **無** | **別ブロック** |"}
+  - {target: -, status: hypothesis, text: "| I5 | `0x006710B0` | 1 | `0x006710B0` | 11×`CC` + ret | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "| I6 | `0x007B14C0` | 1 | `0x007B14C0` | 3×`CC` + ret imm16 (c2 iw) | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "| I7 | `0x007C53B0` | 2 | `0x007C53B0` | 2×`CC` + ret imm16 (c2 iw) | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "| I8 | `0x00405440` | 2 | `0x00405550` | パディングなし（直前 = ret @`0x0040554F`） | **NG** | **無** | **別ブロック** |"}
+  - {target: -, status: hypothesis, text: "| I9 | `0x006A6AA0` | 2 | `0x006A6AA0` | 5×`CC` + ret imm16 (c2 iw) | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "| I10 | `0x006A6D10` | 4 | `0x006A6D10` | 8×`CC` + ret imm16 (c2 iw) | OK | B | 同一 |"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0xA10EB0`（call at 0xA10EB5） ｜ witness: `call 0x7b7250` @0xA10EB5（.rdata 登録表 0xA2EFF0 経由で起動。E8 呼出し先としては未登録）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x00A10EA4`（前台帳 `FUN_00a10e50` @`0x00A10E50` の terminator 直後）→ gap 上端（次台帳開始）`0x00A12380` (`FUN_00a12380`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x00A10EB0`**: 直前に **12 B の `0xCC` パディング**、その直前 terminator = **ret @`0x00A10EA3`**。entry 直前 32 B = `ff83c4048b4c240464890d000000005983c40cc3cccccccccccccccccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 6 / 終端 `0x00A10EC5`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_00a10e50` @`0x00A10E50`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x00A10EB0 refs=1 insns=6 first=mov`"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x40F5xx`（gap [0x40DF74, 0x40F640) 内） ｜ witness: `call 0x40c350` @0x40F580（E8 cb cd ff ff）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x0040DF74`（前台帳 `FUN_0040d4d0` @`0x0040D4D0` の terminator 直後）→ gap 上端（次台帳開始）`0x0040F640` (`FUN_0040f640`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x0040DF80`**: 直前に **12 B の `0xCC` パディング**、その直前 terminator = **ret @`0x0040DF73`**。entry 直前 32 B = `0be80a9f0800881da74fb3005f5e5d5b83c410c3cccccccccccccccccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 55 / 終端 `0x0040E047`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_0040d4d0` @`0x0040D4D0`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x0040DF80 pad=12 insns=55 first=sub prev_term=0x0040DF74`"}
+  - {target: -, status: hypothesis, text: "- gap 内の E8 呼出し先（外部から呼ばれることの証拠）: `0x0040DF80`←0x0098780E"}
+  - {target: -, status: hypothesis, text: "- witness ブロック: 先頭 `0x0040F488`（gap 先頭 entry とは別）/ 117 命令 / 終端 `0x0040F637` / 直前 = パディングなし（直前 = jmp rel32 (e9) @`0x0040F483`）"}
+  - {target: -, status: hypothesis, text: "#### I3. FUN_007b4010 の第 2 呼出し（+0x0C map owner）"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x437600`（call at 0x437658） ｜ witness: `call 0x7b4010` @0x437658"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x004375FF`（前台帳 `FUN_00437590` @`0x00437590` の terminator 直後）→ gap 上端（次台帳開始）`0x004376A0` (`FUN_004376a0`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x00437600`**: 直前に **1 B の `0xCC` パディング**、その直前 terminator = **ret @`0x004375FE`**。entry 直前 32 B = `c7442418ffffffffe823fbffff8b4c241064890d00000000595f5e83c410c3cc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 55 / 終端 `0x00437691`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_00437590` @`0x00437590`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x00437600 refs=1 insns=55 first=sub`"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x656C82..`（sites 0x656F80 / 0x656FAF） ｜ witness: `call 0x66c580` @0x656F80 と @0x656FAF"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x00656C82`（前台帳 `FUN_006564c0` @`0x006564C0` の terminator 直後）→ gap 上端（次台帳開始）`0x00657340` (`FUN_00657340`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x00656C90`**: 直前に **14 B の `0xCC` パディング**、その直前 terminator = **ret imm16 (c2 iw) @`0x00656C7F`**。entry 直前 32 B = `64890d00000000595f5e5d5b83c44cc20c00cccccccccccccccccccccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 40 / 終端 `0x00656D02`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_006564c0` @`0x006564C0`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x00656C90 refs=2 insns=40 first=mov`"}
+  - {target: -, status: hypothesis, text: "- witness ブロック: 先頭 `0x00656F29`（gap 先頭 entry とは別）/ 35 命令 / 終端 `0x00656FB4` / 直前 = パディングなし（直前 = jmp rel8 (eb) @`0x00656F27`）"}
+  - {target: -, status: hypothesis, text: "- 第 2 witness `0x00656FAF`: 同一ブロック = **同一**"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x6710A5..`（site 0x6710DA） ｜ witness: `call 0x66c580` @0x6710DA"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x006710A5`（前台帳 `FUN_00670f50` @`0x00670F50` の terminator 直後）→ gap 上端（次台帳開始）`0x00671170` (`FUN_00671170`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x006710B0`**: 直前に **11 B の `0xCC` パディング**、その直前 terminator = **ret @`0x006710A4`**。entry 直前 32 B = `5cdaffff6a008bcfe8c37de6ff5f5e5d5b83c42cc3cccccccccccccccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 57 / 終端 `0x0067116C`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_00670f50` @`0x00670F50`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x006710B0 refs=1 insns=57 first=mov`"}
+  - {target: -, status: hypothesis, text: "#### I6. b43070 読手（0x7B1513）"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x7B14BE`（FUN_007b13a0 ret@0x7B14BA + 3CC の後） ｜ witness: `cmp byte ptr [0xb43070],0` の disp32 @0x7B1513（命令先頭 0x7B1511）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x007B14BD`（前台帳 `FUN_007b13a0` @`0x007B13A0` の terminator 直後）→ gap 上端（次台帳開始）`0x007B1670` (`FUN_007b1670`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x007B14C0`**: 直前に **3 B の `0xCC` パディング**、その直前 terminator = **ret imm16 (c2 iw) @`0x007B14BA`**。entry 直前 32 B = `20518bcfe8b795fcff8b4c241064890d00000000595f5e83c410c20400cccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 136 / 終端 `0x007B1667`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_007b13a0` @`0x007B13A0`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x007B14C0 refs=1 insns=136 first=sub`"}
+  - {target: -, status: hypothesis, text: "#### I7. b43070 読手（0x7C53B2）"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x7C53B0`（FUN_007c5340 `ret 8` @0x7C53AB の後） ｜ witness: `cmp byte ptr [0xb43070],0` の disp32 @0x7C53B2（命令先頭 0x7C53B0）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x007C53AE`（前台帳 `FUN_007c5340` @`0x007C5340` の terminator 直後）→ gap 上端（次台帳開始）`0x007C5440` (`FUN_007c5440`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x007C53B0`**: 直前に **2 B の `0xCC` パディング**、その直前 terminator = **ret imm16 (c2 iw) @`0x007C53AB`**。entry 直前 32 B = `d986800000005fd99b800000008b8e880000005e898b880000005bc20800cccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 58 / 終端 `0x007C5434`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_007c5340` @`0x007C5340`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x007C53B0 refs=1 insns=58 first=cmp`"}
+  - {target: -, status: hypothesis, text: "#### I8. b43070 読手（0x405588）"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x40543A..`（FUN_004053e0 ret@0x405439 の後） ｜ witness: `cmp byte ptr [0xb43070],0` の disp32 @0x405588（命令先頭 0x405586）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x0040543A`（前台帳 `FUN_004053e0` @`0x004053E0` の terminator 直後）→ gap 上端（次台帳開始）`0x004055E0` (`FUN_004055e0`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x00405440`**: 直前に **6 B の `0xCC` パディング**、その直前 terminator = **ret @`0x00405439`**。entry 直前 32 B = `da57008bf083c40885f675d85e8ac35bc35eb0015bc38ac35bc3cccccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 96 / 終端 `0x0040554F`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_004053e0` @`0x004053E0`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x00405440 refs=2 insns=96 first=push`"}
+  - {target: -, status: hypothesis, text: "- witness ブロック: 先頭 `0x00405550`（gap 先頭 entry とは別）/ 43 命令 / 終端 `0x004055D9` / 直前 = パディングなし（直前 = ret @`0x0040554F`）"}
+  - {target: -, status: hypothesis, text: "#### I9. b43070 読手（0x6A6AA2）"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x6A6A9B..` ｜ witness: `cmp byte ptr [0xb43070],0` の disp32 @0x6A6AA2（命令先頭 0x6A6AA0）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x006A6A9B`（前台帳 `FUN_006a6920` @`0x006A6920` の terminator 直後）→ gap 上端（次台帳開始）`0x006A6AF0` (`FUN_006a6af0`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x006A6AA0`**: 直前に **5 B の `0xCC` パディング**、その直前 terminator = **ret imm16 (c2 iw) @`0x006A6A98`**。entry 直前 32 B = `e8eb23fdff8b4c241464890d00000000595f5e5d5b83c40cc20400cccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 5 / 終端 `0x006A6AB1`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_006a6920` @`0x006A6920`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x006A6AA0 refs=1 insns=5 first=cmp`"}
+  - {target: -, status: hypothesis, text: "#### I10. b43070 読手（0x6A6D39）"}
+  - {target: -, status: hypothesis, text: "- v081 記載: `0x6A6A9B..` 系の第 2 読手（v081 本文 0x6A6D39） ｜ witness: `cmp byte ptr [0xb43070],0` の disp32 @0x6A6D39（命令先頭 0x6A6D37）"}
+  - {target: -, status: hypothesis, text: "- gap 下端 `0x006A6D08`（前台帳 `FUN_006a6af0` @`0x006A6AF0` の terminator 直後）→ gap 上端（次台帳開始）`0x006A6DE0` (`FUN_006a6de0`)"}
+  - {target: -, status: hypothesis, text: "- **実測 entry `0x006A6D10`**: 直前に **8 B の `0xCC` パディング**、その直前 terminator = **ret imm16 (c2 iw) @`0x006A6D05`**。entry 直前 32 B = `3bb30080797c71720b6a0483c63856e8ccc7daff5ec20400cccccccccccccccc`"}
+  - {target: -, status: hypothesis, text: "- capstone: accept(600B) = **ok** / 命令数 = 26 / 終端 `0x006A6D67`"}
+  - {target: -, status: hypothesis, text: "- `dec_index`（20,465 件）に entry のラベル: **無** ｜ header-bisect での帰属 = `FUN_006a6af0` @`0x006A6AF0`（= 誤帰属。entry は decompiled 未収録）"}
+  - {target: -, status: hypothesis, text: "- V86 台帳の行（原文）: `- 0x006A6D10 refs=1 insns=26 first=mov`"}
+  - {target: -, status: hypothesis, text: "`tmp/re/` の V85/V86/V92/V95/V96 の `.py` / `.txt` / `.md` 一括と `docs/RE_EXE_REPORT.md` §70.16 を全文走査した（パターン `ret+4×CC|4×0xCC|>= ?4 ?x ?0?CC` 等）。`ret+4×CC` 相当の記述・実装は **0 件**。唯一の出現は `tmp/re/v081_shader_ini_residual.md` L362（本検証の対象となった記述そのもの）のみ。実装は一貫して **pad 1..31**:"}
+  - {target: -, status: hypothesis, text: "| V85 `v85_unlabeled_funcs.py` | `ret`/`ret imm16` + **>=1 × 0xCC** + prologue | `- heuristic: ret ([0xC3] | [0xC2 iw]) + >=1 x 0xCC + prologue` |"}
+  - {target: -, status: hypothesis, text: "| V86 `v86_unlabeled_diff.py` | **0xCC x1..31** + 直前 terminator | コード: `if j < n and 1 <= j - i <= 31 and is_terminator(data, i)` / 出力: `- boundary rule: 0xCC x1..31 preceded by a terminator (ret/jmp/iret/hlt/ud2)` |"}
+  - {target: -, status: hypothesis, text: "| 正典 §70.16 (1) | 同上 | `0xCC ラン（長さ 1〜31）を検出し、その直前が terminator` |"}
+  - {target: -, status: hypothesis, text: "| I1 | `0x00A10EB0` | 12×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I2 | `0x0040DF80` | 12×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I3 | `0x00437600` | 1×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I4 | `0x00656C90` | 14×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I5 | `0x006710B0` | 11×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I6 | `0x007B14C0` | 3×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I7 | `0x007C53B0` | 2×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I8 | `0x00405440` | 6×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I9 | `0x006A6AA0` | 5×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| I10 | `0x006A6D10` | 8×`CC` | OK | ok | **カバー済** | ― |"}
+  - {target: -, status: hypothesis, text: "| L3': Copilot 確定扱い（V92 A 節 triage 214） | `v92_e8_214_triage.txt` | 214 | **1 / 10** | 0x40DF80 のみ確定扱い、他 9 件は B 節保留 |"}
+  - {target: -, status: hypothesis, text: "| L4: V96 規則非依存 E8 全列挙 | `v96_e8_candidates.txt` | 565 ターゲット | **1 / 10** | gap 内に E8 呼出し先があるのは 0x40DF80 のみ |"}
+  - {target: -, status: hypothesis, text: "header-bisect はいずれも前の関数へ誤帰属する（例: 0x437600 → FUN_00437590、0xA10EB0 → FUN_00a10e50）。"}
+  - {target: -, status: hypothesis, text: "- **L3 Copilot 全数列挙 V86: 10/10 収録**（A 節 1 = 0x40DF80 / B 節 9 = imm32 参照のみ）。"}
+  - {target: -, status: hypothesis, text: "| I1 | 0xA10EB0（call at 0xA10EB5） | `0x00A10EB0` | 12×CC | ret | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I2 | 0x40F5xx（gap [0x40DF74, 0x40F640) 内） | `0x0040DF80` | 12×CC | ret | ok | A |"}
+  - {target: -, status: hypothesis, text: "| I3 | 0x437600（call at 0x437658） | `0x00437600` | 1×CC | ret | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I4 | 0x656C82..（sites 0x656F80 / 0x656FAF） | `0x00656C90` | 14×CC | ret imm16 (c2 iw) | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I5 | 0x6710A5..（site 0x6710DA） | `0x006710B0` | 11×CC | ret | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I6 | 0x7B14BE（FUN_007b13a0 ret@0x7B14BA + 3CC の後） | `0x007B14C0` | 3×CC | ret imm16 (c2 iw) | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I7 | 0x7C53B0（FUN_007c5340 ret 8 @0x7C53AB の後） | `0x007C53B0` | 2×CC | ret imm16 (c2 iw) | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I8 | 0x40543A..（FUN_004053e0 ret@0x405439 の後） | `0x00405440` | 6×CC | ret | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I9 | 0x6A6A9B.. | `0x006A6AA0` | 5×CC | ret imm16 (c2 iw) | ok | B |"}
+  - {target: -, status: hypothesis, text: "| I10 | 0x6A6A9B.. 系の第 2 読手（v081 本文 0x6A6D39） | `0x006A6D10` | 8×CC | ret imm16 (c2 iw) | ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x00A10EB0` | `FUN_00a10eb0__crt_init_stub` | 12×CC | ret @`0x00A10EA3` | `call 0x7b7250` @0xA10EB5（.rdata 登録表 0xA2EFF0 経由で起動。E8 呼出し先としては未登録） / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x0040DF80` | `FUN_0040df80__gap_A (0x40c350 caller lives in a later block)` | 12×CC | ret @`0x0040DF73` | `call 0x40c350` @0x40F580（E8 cb cd ff ff） / accept=ok | A |"}
+  - {target: -, status: hypothesis, text: "| `0x00437600` | `FUN_00437600__map_owner` | 1×CC | ret @`0x004375FE` | `call 0x7b4010` @0x437658 / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x00656C90` | `FUN_00656c90__0x66c580_caller_A` | 14×CC | ret imm16 (c2 iw) @`0x00656C7F` | `call 0x66c580` @0x656F80 と @0x656FAF / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x006710B0` | `FUN_006710b0__0x66c580_caller_B` | 11×CC | ret @`0x006710A4` | `call 0x66c580` @0x6710DA / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x007B14C0` | `FUN_007b14c0__b43070_reader` | 3×CC | ret imm16 (c2 iw) @`0x007B14BA` | `cmp byte ptr [0xb43070],0` の disp32 @0x7B1513（命令先頭 0x7B1511） / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x007C53B0` | `FUN_007c53b0__b43070_reader` | 2×CC | ret imm16 (c2 iw) @`0x007C53AB` | `cmp byte ptr [0xb43070],0` の disp32 @0x7C53B2（命令先頭 0x7C53B0） / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x00405440` | `FUN_00405440__b43070_reader` | 6×CC | ret @`0x00405439` | `cmp byte ptr [0xb43070],0` の disp32 @0x405588（命令先頭 0x405586） / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x006A6AA0` | `FUN_006a6aa0__b43070_reader` | 5×CC | ret imm16 (c2 iw) @`0x006A6A98` | `cmp byte ptr [0xb43070],0` の disp32 @0x6A6AA2（命令先頭 0x6A6AA0） / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "| `0x006A6D10` | `FUN_006a6d10__b43070_reader` | 8×CC | ret imm16 (c2 iw) @`0x006A6D05` | `cmp byte ptr [0xb43070],0` の disp32 @0x6A6D39（命令先頭 0x6A6D37） / accept=ok | B |"}
+  - {target: -, status: hypothesis, text: "1. **v081 記載と実測のずれ**: `0x7B14BE` は実測 entry `0x7B14C0`（ret imm16 は 0x7B14BA-0x7B14BC + 3×CC = 0x7B14BD-0x7B14BF）で **2 B 差**。`0x40543A..` / `0x6A6A9B..` / `0x656C82..` / `0x6710A5..` は **gap 下端（最初の CC）**であり entry ではない（entry = 0x405440 / 0x6A6AA0 / 0x656C90 / 0x6710B0）。"}
+  - {target: -, status: hypothesis, text: "v081 の「無名 gap 関数 A = [0x656C82, 0x657340)」型の 1 関数仮定と、CC-pad 規則が gap 先頭 1 点しか可視化しない事実は両立しない。ブロックが同一関数の multi-exit か独立関数かは**未判定**（E8 呼出し先は gap 内に 0x40DF80 のみで、外部呼出し証拠が無い）。"}
+  - {target: -, status: hypothesis, text: "3. **I9 / I10 の前台帳**: I9 prev = `FUN_006a6920`、I10 prev = `FUN_006a6af0`。v081 は両者を `0x6A6A9B..` の一括記載にしているが、**間に台帳関数が存在する別 gap** である（v081 記載の粒度不足）。"}
+  - {target: -, status: hypothesis, text: "5. **b43070 読手の witness は disp32 位置**: `cmp byte ptr [0xb43070],0` の即値バイト位置のため、命令境界チェック（`site in bounds`）では検証できない。本突合は [entry, 終端] の範囲包含で判定した。"}
+値表: claims.tsv#5419-5557, targets.tsv
 
 # V96: 無名 gap 新实例と Copilot 全数列挙台帳の突合
 

@@ -186,6 +186,7 @@ claims:
   - {target: 0x583E30, status: hypothesis, text: "- `0x583E30` が vtable 経由で呼ばれる可能性（静的な data ポインタは 0 件だが、runtime に function pointer を組む可能性は否定できない）。"}
   - {target: 0x58beca, status: hypothesis, text: "- `0x58beca` の `0x58bdd0` が「どのイベントで」呼ばれるか（container 変更検出の駆動元）。"}
   - {target: 0xb13bc4, status: hypothesis, text: "- `0xb13bc4` の `'_'` 名が具体的に何か（`_alpha` 等の実名。trait 名表は `0x58a0a0` の通常バケット側にあり、`'_'` 側の実データは runtime 依存）。"}
+値表: claims.tsv#44186-44363, targets.tsv
 
 # ab_misc_130 — RE レーン AB（低優先）5 件
 

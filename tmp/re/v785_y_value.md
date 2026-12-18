@@ -89,6 +89,7 @@ claims:
   - {target: 0x58, status: hypothesis, text: "- 目的: `+0x58`（m_localTranslate.y）の供給元の断定（依頼 1）／`57e3f0`・`57e390`（±virtH/2 ヘルパ）の意味の断定（依頼 3）／depth→軸の突合（依頼 2）と整合（依頼 4）。"}
   - {target: 0x58, status: hypothesis, text: "- 手順: objdump を Windows 側へコピーして実読。`+0x58` store を直接形＋`add reg,0x54` イディオム形で全件列挙し、右辺を分類（事実 2）。本命 writer の命令逐語と esp 会計（事実 3）。定数は PE セクションマップで実読（事実 4）。`57e2d0/57e330/57e390/57e3f0` と `57d7f0` の本体比較（事実 5）。`fmul [a68fd0]` 9 サイトの追跡（陰性対照）。"}
   - {target: 0x58, status: hypothesis, text: "- 主要アドレス: `57e7c0`（入力/ortho 更新、writer `57e956/958/95b`）／`57e390`/`57e3f0`/`57e2d0`/`57e330`（±virt/2）／`57d7f0`（virtH）／`57d7a0`（virtW）／`592390`（TileText render、writer `592755/64/6f`）／`591dc0`（TileRect render、`5920ef`）／`592a70`（TileWindow render、`592d24`）／`591600`（TileImage render、`+0x58` なし）／`584980`（`584add`）／`58e870`（`58f435`）。vtable `a6910c`(IMGE)/`a69134`(RECT)/`a6aec0`(TEXT)/`a6af38`(WIND)。"}
+値表: claims.tsv#43261-43341, targets.tsv
 
 # v785 — `+0x58`（m_localTranslate.y）の供給元と `57e3f0`/`57e390`（±virtH/2）ヘルパの意味
 

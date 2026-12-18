@@ -123,6 +123,7 @@ claims:
   - {target: 0x1b20, status: hypothesis, text: "- v749: `+0x1b20`=マウス X / `+0x1b24`=マウス Y（DIMOUSESTATE2）。"}
   - {target: 0x57E330, status: hypothesis, text: "- 本便（v762）: `0x57E330`=`virtW/2`（×0.5 実値）／`0xA3D0C0`=2.0(double)／`0x57E7C0` が x と z の 2 クランプを持ち、`[esp+0x8]/[esp+0x18]/[esp+0x20]` はブロック間で再利用されると断定。z クランプ（`+0x5c`）の割当は **上限=`[esp+0x8]`(virtH/2+1.0) / 自己値=`[esp+0x20]`(z_new) / 中間値=`[esp+0x18]` / 下限=inline(−virtH/2+1.0)**。"}
   - {target: 0xA3D0C0, status: hypothesis, text: "- 検証: PE パースの file_offset が zword `resolve_data` と一致（`0xA3D0C0`=`0x63C2C0` ほか）、`0xA68D70`=960.0d 等が v596 と一致。zword `decompile 0x57E7C0` は call 順（`0x57E330`→`0x57E2D0`→`0x57E3F0`→`0x57D7F0`→`0x57E390`）と 2 つの分岐ブロック構造を再現（関数境界は objdump 正）。"}
+値表: claims.tsv#42127-42241, targets.tsv
 
 # v762 — `0x57E7C0` のクランプ上下限の由来（`0x57E330` の意味・`0xA3D0C0` の実値・3 スロットの役割割当）
 

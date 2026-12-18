@@ -23,6 +23,7 @@ claims:
   - {target: 00448d40, status: hypothesis, text: "- 妥当性チェック: ①`FUN_00448d40(1)`⇔v519 allocator（同 fn）— ②`FUN_0046c300(uVar6, 1)`⇔v511 set/replace（同 fn）— ③`FUN_0046b2c0()`⇔v514 reset（同 fn）— ④`param_2[2] >> 0xe & 1`⇔v512 bit14 gate family — ⑤`virtual[*param_2 + 0xd8]`⇔v474/v478 `+0xD8` SetName slot — ⑥`>> 0x12`＝bit18⇔v497 bit18 residual（**thread 依存 read で bit18 を観測**）— **六方向矛盾なし**。"}
   - {target: 0x12, status: hypothesis, text: "3. **thread 依存 read（同 thread＝byte／異 thread＝`>>0x12`）が bit18 を可視化**（**v497 bit18 residual に部分回答＝`param_1+0x18` bit18 は「異 thread 観測時の flag」[推定相当]**）。"}
   - {target: 00b33398, status: hypothesis, text: "4. **`GetCurrentThreadId()` 比較＋owner thread field（`DAT_00b33398+0x10`）が thread-gate pattern**（v493/v498/v499 に続く thread 系の反復）。"}
+値表: claims.tsv#31155-31169, targets.tsv
 
 # v524 — `FUN_0045C7A0`＝`DeleteForm()`（実文字列）・`FUN_007C2A40`＝bucket 解放・`FUN_0046ACB0` 構造の裁定（V-524-1..3 完遂・旧残点 V-406-3 継続第54弾）
 

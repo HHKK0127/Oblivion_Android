@@ -174,6 +174,7 @@ claims:
   - {target: 0x2C, status: hypothesis, text: "4. （低）HUDInfoMenu +0x2C/+0x4C インターフェース接続書手（XML 側 setter）／`0xB03E1C` キー名表全長。低。"}
   - {target: 0xDC, status: hypothesis, text: "5. （低）0xDC anim struct の `[process+0x17C]` 初期 link Exact 書込点（swap/clear 実測済み・割当窓未展開）・`FUN_004706E0` 再索引表の意味。低。"}
   - {target: 0xE8, status: hypothesis, text: "6. （低）vt[0xE8] ディスパッチ残り 6 窓の引数実体（disable 意味）と WEAP/ARMO/STAT 実装内容。低。"}
+値表: claims.tsv#18141-18306, targets.tsv
 
 # v257_opcode_gt_names13.md — opcode/GT 殘点 第13束（7件）
 

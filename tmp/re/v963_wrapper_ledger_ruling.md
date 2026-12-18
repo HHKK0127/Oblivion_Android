@@ -16,6 +16,7 @@ claims:
   - {target: 004D65D0, status: hypothesis, text: "chain: FUN_004D65D0 (thunk jmp 0x46a9e0) -> FUN_0046A9E0 (bit5 toggle + slot+0x40 call)"}
   - {target: 0xFFFF, status: hypothesis, text: "value: push imm（0..0xFFFF）／型 prefix i/f/s [推定相当]"}
   - {target: 0045B670, status: hypothesis, text: "1. 【中】**`FUN_0045B670`（notify 本体）本文 identity** → bit5（`0x20`）semantic と slot `+0x40` 機能が確定する（V-491-1 の残り）。"}
+値表: claims.tsv#49899-49904, targets.tsv
 
 # v491 — notify wrapper・GameSetting 台帳ファイル・`FUN_004CBA80` callsites の裁定（V-491-1..3 完遂・旧残点 V-406-3 継続第21弾）
 

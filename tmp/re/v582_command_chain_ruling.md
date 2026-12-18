@@ -16,6 +16,7 @@ claims:
   - {target: 0x57CFE0, status: hypothesis, text: "| V-583-2 | `0x57CFE0`/`0x583E60`（#3/#4 が通る2ヘルパ）と `0x599EE0`/`0x5B6040` 等の各生成/セットアップヘルパの identity（V-582-2 継承） | 低 |"}
   - {target: 0xFA1, status: hypothesis, text: "| V-583-3 | `push 0xFA1(4001)` ブロック（`0x586610`）の trait `0xFA1` の意味と type4001 の用途（v547 の type enum 系） | 低 |"}
   - {target: 00586000, status: hypothesis, text: "`v582_1`（`FUN_00586000` callers＝1関数・`'reload '` 文脈の `'&'` prepend と `';'` 付与を実測・`0x582160` head＝`malloc(0x134)` lazy 初期化）／**`v582_2`（`FUN_005821F0` の E8+E9 callers＝4関数と各文脈＝4本とも `0x582160(1,0)`→条件→`ecx=eax` で this 渡し）**／`v582_3`（9関数の named 備考取得＝全 `FUN_` 番号）。3本 EXIT=0。"}
+値表: claims.tsv#33124-33131, targets.tsv
 
 # v582 — V-582-1（第3経路の callers chain 4本まで確定）: `reload` コマンド→`&name` 解決の構造と `0x582160` の identity（ai-todo #166 フォロー）
 

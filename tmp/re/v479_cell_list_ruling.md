@@ -33,6 +33,7 @@ claims:
   - {target: 0x170, status: hypothesis, text: "2. **`[vt+slot]` が NULL（0）であることも情報** — self 側に slot が無い＝**その slot の call は相手（elem）側 vtable**と切り分けられる（walk の `+0x170` 判定）。"}
   - {target: 005E3320, status: hypothesis, text: "3. **同型比較の docs context を4件並べると trigger 構造が見える**（3件が `FUN_005E3320()+0xc` 比較＋1件が `FUN_005222d0(1)` 呼び出し＝**条件→起動のペア**）。"}
   - {target: 0x48, status: hypothesis, text: "4. **`+0x48` list offset が walk（`lea edi,[esi+0x48]`）と insert（`param_1+0x48`）で一致**＝field map の横断確認（同一 list と同時確定）。"}
+値表: claims.tsv#30089-30113, targets.tsv
 
 # v479 — list owning class＝`TESObjectCELL` の確定・`DAT_00B37D00` trigger・`FUN_004CBA80` signature の裁定（V-479-1..3 完遂・旧残点 V-406-3/V-406-4 継続第9弾）
 

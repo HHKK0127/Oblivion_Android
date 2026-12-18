@@ -172,6 +172,7 @@ claims:
   - {target: 0x14, status: hypothesis, text: "- **formatter の基準準値は「窓内の書き込み点を全列挙」で出所が特定できる**（[esp+0x14] 書き込み=2件のみ）。"}
   - {target: 0xB14914, status: hypothesis, text: "- **RTTI TD 名は TD+8 の読取で得られる**（0xB14914='.?AVActiveEffect@@'）。"}
   - {target: 0x464440, status: hypothesis, text: "- 主要裁定: ①fn0x464440=0x464440..0x464906・LOD land 初期化系 [推定]（LoadForm は fn0x464910 へ訂正）②45BB30/4DD4B0 名称は文字列なし [確定負]・分類補強 ③5F0310 分類は TD 名で [確定(命令)]・名称 [未確定] ④基準 word=getter(mask=0)・%i=差分バイト数・0x45a170=version∈[0x1F,0x5A) 述語 ⑤fill 源=0x465C94 の12B 間接 read（reader 正体は残）⑥投入の上位=fn0x462080（created base objects・bit9 dry 直後）⑦v318 矛盾なし・上位はコンソール系まで ⑧全 .text で bit7 リーダ0件＋第2サイト0x4CDA74/79 ⑨CC 不足型6例を体系化し rule v3 に E9/EB 拡張を提案 ⑩docs 反映=要反映1件＋新規不整合1件（無編集・候補のみ）"}
+値表: claims.tsv#23935-24098, targets.tsv
 
 # v323_v319_residuals_ruling.md — 次束K（ai-todo #87）: v319 新規残件 10 件の裁定（L1・静的解析）
 

@@ -29,6 +29,7 @@ claims:
   - {target: 004E4A10, status: hypothesis, text: "3. `FUN_004E4A10(0x33)`＝型 manager 取得 API の本体（type→manager テーブル）【低】"}
   - {target: 0xB13970, status: hypothesis, text: "- **移植側 UI**: メニュー窓は「ID 1001..1051 の switch ファクトリ＋窓ごとの ctor（サイズ指定 alloc）」で生成。本文（tile）配列は v542 の `NiTArray<Tile*>`（0xB13970）に **id−1001** インデックスで積まれる（両者は同一 ID 空間）。"}
   - {target: 0xB0, status: hypothesis, text: "- **582160(0,1) の +0xB0 pending バイト（v540）は 0x134 マネージャのフィールド**と判明（5802B0 窓で +0xdc byte 等を初期化しているレイアウトに含む）。"}
+値表: claims.tsv#31930-31950, targets.tsv
 
 # v543 — メニューシステム確定（**`FUN_00587B20`＝singleton `DAT_00b3a708` の lazy getter（alloc(1)+4E4A10(0x33)）**／**`FUN_00587D20`＝窓 ID 1001..1051 の巨大 switch メニューファクトリ（47 case・case ごと `alloc(size)`→専属 ctor 呼び＝登録テーブルは存在せず switch そのもの）**／**`DAT_00b3a6e0`（582160 singleton）＝`FUN_005802B0` が `alloc(0x134)` 後に ctor 実行する UI マネージャ lazy 生成**）・**v542 注記: AC20 の `call 55E000` は引数順 (0x1A, &arr) が見えており docs 2 引数仕様の bulk 解釈は [未確定] に格下げ（26 エントリ・受けた配列は [確定]）**（V-543-1..2 完遂・V-543-3 追跡継続・旧残点 V-406-3 継続第73弾）
 

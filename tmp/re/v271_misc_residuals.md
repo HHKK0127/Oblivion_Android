@@ -113,6 +113,7 @@ claims:
   - {target: 00579320, status: hypothesis, text: "| Z-3 | FUN_00579320 の呼び主 0x405370/0x5AF440 の意味（位置設定 API 表層。低優先） |"}
   - {target: 0x504050, status: hypothesis, text: "- **selftest**: 着手時 **ALL PASS (4/4)**（`probe_harness.py selftest`→bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015）。"}
   - {target: 0x592D55, status: hypothesis, text: "- **機械語アンカー（再現可能）**: 件4=`89 46 24`@0x592D55/0x59211E・`C7 06 54 FB A3 00`@0x4A15FA・`68 EC 00 00 00`@0x592CFC・`E9 6A FC FF FF`@0x5902E1・TD 0xB07308 名；件5=`DB 44 24 14`(fld [esp+0x14])@0x58B4F6・`57 / E8 BE 73 3F 00`@0x58B4FC/500・`89 46 18`@0x58B634；件6=`C6 86 B9 00 00 00 01`@0x57F75F・`DC 0D D0 8F A6 00`@0x57F743・`A1 E0 A6 B3 00`@0x582185・`68 34 01 00 00`@0x582190・push 文字列 `68 F0 91 A6 00`@0x581D41 系。"}
+値表: claims.tsv#19809-19913, targets.tsv
 
 # v271 — 雑多残点束（6件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 

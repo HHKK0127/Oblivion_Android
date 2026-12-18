@@ -71,6 +71,7 @@ claims:
   - {target: 0x8C, status: hypothesis, text: "- 前提: v739（E−0x8C read 2）、v737（ctor+0xc=高さ、trim）、v721 B 節。"}
   - {target: 0x5926A4, status: hypothesis, text: "- 本便: `0x5926A4..0x5926B6`（分岐条件）、`0x592714..0x59277F`（分岐 A）、`0x592784..0x592930`（分岐 B、`0x592822`/`0x592909`）、`0x592933..0x592956`（tail）、`0x58CEB0` 本体（`0x58CEB0..0x58CECD`）。"}
   - {target: 0xFCA, status: hypothesis, text: "- **結論: `wraplimit` は「layout をスキップする条件下でのみ」高さ（`0xFCA`）になる。通常経路では layout 高さが入る。**"}
+値表: claims.tsv#40910-40972, targets.tsv
 
 # v740 — 分岐条件と `0xFCA`/`0xFCB` の確定
 

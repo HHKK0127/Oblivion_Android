@@ -33,6 +33,7 @@ claims:
   - {target: 0x40DF80, status: hypothesis, text: "1. **docs 欠落 census は「code start（int3 run≥8 直後）×annotation 有無×owning 距離」の3次元で機械化できる** — 既知 gap（v437 `0x40DF80`）が samples に出れば手法自体が実証される（**サンプルに既知事例が混ざるかを必ず確認**）。"}
   - {target: 0x200, status: hypothesis, text: "2. **距離閾値（`d>0x200`）は SAFE 候補の下限を作る** — `d≤0x40`＝同 fn padding と切り分けられる（480件が同 fn 層として除外される）。"}
   - {target: 0x1C, status: hypothesis, text: "5. **否定側 census（0 hits）も「その fn は `+0x1C` 不使用」の形で残点の輪郭を絞る** — Player ctor 不使用は v451 書手未特定と整合し、調査経路を消す。"}
+値表: claims.tsv#29405-29429, targets.tsv
 
 # v452 — docs 欠落 fn 機械化 census と subobject 名の裁定（V-452-1..3 完遂・旧残点群移行第6弾）
 

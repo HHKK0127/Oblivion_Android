@@ -7,6 +7,35 @@ targets: 0x100, 0x4fbf90, 0x981F78, 0x981FB4, 0x154, 0x400000, 0x4B3750, 0x981C6
 evidence: 本文参照
 created: 2026-10-28
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 着手時儀式: `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。"}
+  - {target: -, status: hypothesis, text: "| D2 | §35.5 行 5798（コード内コメント） | 1 | `CALL 0x00981FB4 ; 初期化完了通知／登録` → `; atexit 登録（第1引数=終了時関数。V126 訂正）` | v126 §10-4 | OK |"}
+  - {target: -, status: hypothesis, text: "| D1 | §35.5 行 5817–5818（箇条書き 2 行） | 1 | `FUN_00981FB4 = **初期化完了通知／登録関数**（第1引数=動的初期化テーブル領域のエントリ VA…）` → **`atexit` ラッパ**（第1引数=終了時に呼ぶ関数/destructor thunk、戻り値 0=成功/-1=失敗、登録本体 `FUN_00981F78=_onexit`、引数領域 0x00A220E0〜0x00A22150）+ 「旧記述は誤り・初期化テーブル走査は FUN_00981C6B」の訂正注記 | v126 §6/§10-4 | OK |"}
+  - {target: -, status: hypothesis, text: "| D3a | §70.10 行 11987（一覧） | 1 | 項目「`0xA28860..0xA2D184` 初期化配列を走査する起動コード / 」を**除去**（V126 で決着: 走査者は 0x981C6B のインラインループ） | relmap C12/R4, v126 §5 | OK |"}
+  - {target: -, status: hypothesis, text: "| D3b | §70.10 行 11987（一覧） | 1 | 項目「`0x981FB4`・`0x981F78` の役割 / 」を**除去**（＝指定の「3 項目」= ①A28860 走査起動コード ②0x981FB4 ③0x981F78。docs 上は2 サラ区切りエントリ、本 2 操作で 3 問を除去） | relmap R4, v126 §10-4 | OK |"}
+  - {target: -, status: hypothesis, text: "| D4 | §70.15 (6)-3 行 12235 の直後（新行 12236） | 1 | 末尾へ「→ **V137 で解決（本項はクローズ）**: `FUN_0050FF70 → FUN_00441850` 経路は存在しない。実呼出しは `FUN_005101E0`（opid 0x118 `SetLightingPasses`）内の 0x5103EB。dec_index 欠落（1,132 の一例）による直前ヘッダ誤帰属が v080 の前提 = 帰属バイアスの誤り。svs 同定（+0x18=0x50FF70）自体は正しい」を**追記**（(6)-4 既存のクローズ表記に同型） | v137 §2 | OK |"}
+  - {target: -, status: hypothesis, text: "| D5 | §59.3 行 10120 | 1 | `obj+0x44 のフラグビットを直接 test/set` → **test=0x4D8260（→0x41F830、extra type 0x13 の node+0xC）/ clear=0x4D82E0（→0x423E50）、OnActivate は test→clear×2、set=0x4D8270（→0x423DF0、呼出しなし）、格納先は extra 0x13 ノード** の訂正注記付きに置換 | v138 §3 行260 | OK |"}
+  - {target: -, status: hypothesis, text: "- SHA256: 事前 `1B9E3DFF…40627` → **事後 `f7f09ffecb569898186eb943c07909f1c8948f0947e3d2195688cd3f3dbbb770`**（変更内容 = 上記 7 操作のみ。difflib 突合でハング 6 件以外の差分 0 を確認）。"}
+  - {target: -, status: hypothesis, text: "| B14-1 | `b14_slot_method_map.md` §1.2 行 99（0x154 行内） | 1 | `TESForm 系(30) → 0x4B3750（上記モデルパス系 [未同定]）` → 「**訂正: 0x4B3750 は +0x154 に不在**（登録は +0xEC のみ 30 件、+0x154 は 30 中 29 が oor。唯一 range 内の TESGrass = 0x4AED00 は既述）」 | b27 V-27b | OK |"}
+  - {target: -, status: hypothesis, text: "| B14-2 | 同 §5-6 行 269 | 1 | `静的キャスト（castType=1）の分布は未計測` → 「**訂正: castType=0 = 1,499 / castType=1 = 0 件 / 復元不能 320（母数 1,819）**。旧見立ては capstone 10 進表示 bug の錯覚。`call 0x9832E6` の 1,819 vs 1,818 も skipdata×チャンク境界で解明済」 | b27 V-27g/§9.1 | OK |"}
+  - {target: -, status: hypothesis, text: "| B04-1 | `b04_list_push_callers.md` §8-2 行 372 | 1 | `コンテナ入手経路が 45 件未特定` → 「**訂正: 45 は再現計測のない過大値、正 = 当時実測 33 件 → b15 再測で残 1 件（0x4B0906 OOM）。以降 45 は引用しない**」（後続の +0x40/ラッパ文は不変） | b28 §5 | OK |"}
+  - {target: -, status: hypothesis, text: "| B15-1 | `b15_push_datatype_flows.md` §7-4 行 196 | 1 | `no-local-def→param 判定 3 件は裏取り未実施` → 「**訂正: 1 件誤り・2 件は引数番号訂正** — 0x67D021=誤り（実体ローカル entry−4）/ 0x6802CA=正当・**arg4**（旧 arg17 は誤り）/ 0x4416C3=正当・**arg0**（旧 arg1 は誤り）。根因 = 別パスの ret で線形 esp 追跡が失効」 | b28 §2–3 | OK |"}
+  - {target: -, status: hypothesis, text: "| B12-4 | 同 未分類表 行 259 | 1 | `外部呼出の証拠が存在せず裏取り不可` → 「**外部呼出の証拠はないが実行時挙動は確定**（impl 0x977C50 = `mov al,1; ret` の no-op）。意味論未確定・b09「未分類」は維持。旧「裏取り不可」は撤回」 | b21 §5 | OK |"}
+  - {target: -, status: hypothesis, text: "| B13-1 | `b13_nonrtti_vtable_classes.md` §6-3（残留 3）行 730 | 1 | 「`I@` はレジストリ固有の接頭辞・suffix 共有の可能性で未確認」→「**訂正（b26 §4）: I@ = float π 定数（0x40490FDB の bytes `49 40`）混入の錯覚で実名は +2 偏移の plain name / Khk = float 0x4B800000 末尾 `4B` 混入で実名 `hkMoppBvTreeShape` / HK_DISPLAY_PLANE は実在の大文字リテラル。suffix 共有仮説は誤り**」 | b26 §4.1–4.2/§4.5 | OK |"}
+  - {target: -, status: hypothesis, text: "| B16-1 | `b16_alarm_masks.md` §2-4 行 149 | 1 | `0x41e920 はグローバル種別 0x12 のエントリを引く解決ルーチン` → 「**訂正: `BaseExtraList::GetExtraData(0x12)`（this=form+0x44、per-TLS キャッシュ + presence bitmap + リンクリスト）。グローバルレジストリではない**」+ wrapper 群注記 | v138 §3 行257 | OK |"}
+  - {target: -, status: hypothesis, text: "| B16-2 | 同 §2-5 行 157（asm コメント） | 1 | `push 0x100 ; ← vcall の第2引数` → `; 0x4fbf90 の arg3 = mask（訂正: vcall の引数ではない）` | v138 §3 行258 | OK |"}
+  - {target: -, status: hypothesis, text: "| B16-3 | 同 §2-5 行 158（asm コメント） | 1 | `push eax ; vcall の第1引数` → `; 0x4fbf90 の arg2 = container（訂正: vcall の引数ではない）` | v138 §3 行258 | OK |"}
+  - {target: -, status: hypothesis, text: "| B16-4 | 同 §2-5 行 165 | 1 | `push 0x100 が vcall を介してスタックに残り…` → 「**訂正: push 2 個は vcall より先に積む 0x4FBF90 の arg3/arg2、vcall 自体は 0 引数（add esp,0xc は emit の 3 引数分）。mask=0x100 結論は維持**」 | v138 §3 行258 | OK |"}
+  - {target: -, status: hypothesis, text: "| B16-5 | 同 §2-5 行 167 | 1 | `mask 0x100 は vcall +0x170 の第2引数としても共通` → `mask 0x100 は 0x4FBF90 の arg3 であり vcall の引数ではない（vcall は 0 引数）` | v138 §3 行258 | OK |"}
+  - {target: -, status: hypothesis, text: "| B16-6 | 同 §4-1 行 201 | 1 | `2..6 が「警報の関係種別」を指すと解される…local_10 の解釈未確定` → 「**訂正: arg1 = \"Crime Type\"（argdesc 実測）、2..6 = 実行時 crime type 0..5（1-based）。local_10 の 1/0x400000/0/0 は式 2^(22*(v+1)) の帰結（v=-1→1, v=0→0x400000, v≥1→u32 0）で v≥1 は構造上死**。残は enum 基底（V-138b）等」 | v138 §3 行259 | OK |"}
+  - {target: -, status: hypothesis, text: "| FT-3 | 同 行 78（表 #76） | 1 | 推定クラス `不明` → `` `hkBsdSocket` ``（確度 `中` → `中〜高`、vtable `0xaa28fc` = Y の primary） | b26 §4.5/§4-D | OK |"}
+  - {target: -, status: hypothesis, text: "1. **§70.10「3 項目の除去」の解釈**: relmap C12/R4 の「3 項目」を、V126 が決着させた **3 問** = ①`0xA28860..0xA2D184` 初期化配列を走査する起動コード（v126 §5: 走査者は 0x981C6B）②`0x981FB4`（=atexit）③`0x981F78`（=_onexit）と裁定。docs 上は②③が「`0x981FB4`・`0x981F78` の役割」の 1 エントリに合体しているため、**2 サラ区切りエントリを除去 = 3 問除去**（D3a+D3b）。V142 が言及する「AV コード名テーブル」は出典が v142/v094（本件の出典 v126 §10-4 の範囲外）のため**除外**。"}
+  - {target: -, status: hypothesis, text: "| S2 | R1: GT slot 5語（+8/0xA0/0x2D0/0x36C/0x190）→ GT §4.1 + RE_EXE_REPORT §17.2/§41.3 | GT_CHEATSHEET は**編集禁止（V143 担当）**。report 側（§17.2/§41.3）は V143 バッチ（TODO row 143「slot 5件」）の対象かつ、本タスクの指定ドラフト元（v121）に入力リストとして含まれない | V143（row 143） |"}
+  - {target: -, status: hypothesis, text: "| S5 | R13: GT §2 のラベル欠落に `0x5072B0` 不在 | 反映先 = GT_CHEATSHEET §2 = **編集禁止（V143 担当）** | V143 |"}
+  - {target: -, status: hypothesis, text: "| S6 | R14: v081 の `0x7B14BE`（2B 差）/ V5 表見出し `opid` / `cc×8` 飽和 | ドラフト元（v096 残1 / v094 §e R-f/R-g）が本タスクの指定ドラフトリスト外、対象ファイル（`v081_shader_ini_residual.md` / `v005_ghidra_gaps_report.md`）も B グループ対象外 → 「不明ならスキップ」に該当。**部分的カバー**: `0x7B14C0`（正値）は本タスクで docs へ挿入した (4c) 表 I6 行に反映済み | 親セッションで可否裁定（v096/v094 ドラフトを明示した再タスク） |"}
+  - {target: -, status: hypothesis, text: "| S8 | b16 §4-3（行 203）の「種別 0x12 の**グローバルレジストリ**（[0xba9de4]…）から引く」表現 | v138 §3 訂正表の対象は §2-4 / §2-5 / §4-1 の 3 行のみで §4-3 は明示されていない（訂正表外のため未編集） | 次ラウンドで v138 §3 の追記対象に含めるか裁定 |"}
+  - {target: -, status: hypothesis, text: "| docs SHA256 | `1B9E3DFF…40627` → **`f7f09ffecb569898186eb943c07909f1c8948f0947e3d2195688cd3f3dbbb770`**。bak16 との difflib 突合で **差分ハング = 予定 6 件のみ**（予定外差分 0） |"}
+値表: claims.tsv#10298-10324, targets.tsv
 
 # v167_v144_apply_log.md — V144【要承認】訂正束14件 + V136 (4c) の適用ログ
 

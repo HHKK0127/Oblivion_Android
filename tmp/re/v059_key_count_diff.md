@@ -7,6 +7,98 @@ targets: 0xB12880, 0x419A70, 0x41BAE0, 0xB12758, 0xB127F8, 0xB3A2BC, 0x565D30, 0
 evidence: 本文参照
 created: 2026-10-24
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "| ① | `bytes@0x504050` (8B) | `518b4c24188b5424` | `518b4c24188b5424` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| ② | `bytes@0x4FB580` (4B) | `578b7908` | `578b7908` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| ③ | `string@0xA7035C` | `.\\AI\\CombatController.cpp` | `.\\AI\\CombatController.cpp` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| ④ | オペコードテーブル opid `0x0015` impl==`0x504560` | impl一致 | idx21(VA `0xB0B290`) name=`OnLoad`、opid u32 @+0x08=`0x15`、impl @+0x18=`0x504560` | **PASS** |"}
+  - {target: -, status: hypothesis, text: "| `.rdata` 内の code-pointer 連続配列（CRT 初期化配列） | `0xA283D4` 〜 `0xA2D184`、**4,972 エントリ**（`0xA2885C` に 1 つの 0 で区切り、先頭 290 + 後続 4,682）。先頭セグメントは昇順でなく、先頭 7 件が `0xA1627A..0xA16310`、以降 `0x9D7E40..0x9DC350` |"}
+  - {target: -, status: hypothesis, text: "| 付随する別の code-pointer 配列 | `0xA2D1E0` 〜 `0xA2F778`（2,407 エントリ、`0xA086C0..0xA163C0` を指す。用途は本タスク未特定）。**setter 呼出を含む関数は 0 件** |"}
+  - {target: -, status: hypothesis, text: "| setter `0x419A70`（obj）への `E8 rel32` 呼出点 | **1,312** |"}
+  - {target: -, status: hypothesis, text: "| float setter `0x41BAE0` への `E8 rel32` 呼出点 | **992** |"}
+  - {target: -, status: hypothesis, text: "| 呼出点を内包する初期化関数 | **2,065 関数**（うち 9 関数が複数呼出＝計 248 呼出、最大 138 呼出 = `0x9F3400`）。残り 2,907 エントリは setter を含まない |"}
+  - {target: -, status: hypothesis, text: "**登録経路の網羅性（追加検証）**: 中央マップ `0xB35574` へ直接 `insert 0x412D30` を呼ぶ箇所は全 `.text` 中 **2 箇所のみ**（`0x419AF5` = obj setter `0x419A70` 内、`0x41BB65` = float setter `0x41BAE0` 内）。他の 45 呼出点は別マップ（`0xB06164` ほか）向け。→ **マップへの挿入は 2 種の setter に集約されており、本 2,304 件が登録の全数**。"}
+  - {target: -, status: hypothesis, text: "| obj `0x419A70` | `push <value>; push <key>; mov ecx,<obj>; call 0x419A70` | call 直前の `push imm32` |"}
+  - {target: -, status: hypothesis, text: "| obj（malloc 系） | `push <value>; push <key>; mov ecx,eax; call 0x419A70`（後続 `mov [bss_slot],eax`） | 同上 |"}
+  - {target: -, status: hypothesis, text: "| float `0x41BAE0` | `fld <src>; push ecx; fstp [esp]` **or** `mov ecx,<obj>` 並びの 2 形。末尾は `push <key>; call 0x41BAE0` | call 直前の `push imm32` |"}
+  - {target: -, status: hypothesis, text: "- value の内訳: obj setter 1,312 件 = 文字列 1,088 + 整数即値 224、float setter 992 件 = float 値 992（`fld` ソース `0xA468fc` 等から実読、`fld1`/`fldz` 含む）"}
+  - {target: -, status: hypothesis, text: "| 表A | `FUN_00565CC0` | `0xB12758` | **40** | `idx ≤ 0x27` | 0 | 40/40 が登録済 Setting* |"}
+  - {target: -, status: hypothesis, text: "| 表C（Desc） | `FUN_00565CF0` | `0xB127F8` | **33** | `idx ≤ 0x20` | 0 | 33/33 が登録済 Setting* |"}
+  - {target: -, status: hypothesis, text: "| 表Icon | `FUN_00565D10` | `0xB12880` | **33** | `idx ≤ 0x20` | 0 | 33/33 が登録済 Setting* |"}
+  - {target: -, status: hypothesis, text: "| 表B | `FUN_00565CC0`（第2枝） | `0xB12868 + 4*idx` → 実体 `0xB12908`..`0xB12984` | **32** | `0x27 < idx < 0x48` | 0 | .rdata `char*` 直返（登録マップ不使用） |"}
+  - {target: -, status: hypothesis, text: "| （小アイコン） | `FUN_00565D30` | ジャンプテーブル `0x565D78` | **8** | `idx ≤ 7` | — | bss `0xB3A2BC..0xB3A2F4` を直接参照 |"}
+  - {target: -, status: hypothesis, text: "00565CC0: cmp eax,0x27 / ja 0x565cd7 ; mov eax,[eax*4+0xb12758] ; test ; mov eax,[eax] ; ret"}
+  - {target: -, status: hypothesis, text: "00565CD7: cmp eax,0x48 / jge ret0 ; mov eax,[eax*4+0xb12868] ; ret ← deref なし＝char* 直返"}
+  - {target: -, status: hypothesis, text: "00565CF0: cmp eax,0x20 / ja ret0 ; mov eax,[eax*4+0xb127f8] ; mov eax,[eax] ; ret"}
+  - {target: -, status: hypothesis, text: "00565D10: cmp eax,0x20 / ja ret0 ; mov eax,[eax*4+0xb12880] ; mov eax,[eax] ; ret"}
+  - {target: -, status: hypothesis, text: "00565D30: cmp eax,0x20 / ja ret0 ; cmp eax,7 / ja ret0 ; jmp [eax*4+0x565d78]"}
+  - {target: -, status: hypothesis, text: "... 0x565d45: mov eax,[0xb3a2bc] ...（8本）"}
+  - {target: -, status: hypothesis, text: "> 補記（V49 の記述訂正）: V49 §5.4 は「表Icon `[0]` = `sHandToHandIcon`」とするが、実測では `0xB12880[0] = 0xB3A27C = sAttributeIconStrength`。**`sHandToHandIcon` は表Icon にスロットを持たない**（§4.3）。"}
+  - {target: -, status: hypothesis, text: "**表C 由来 33 件**（thunk `0x9F9B60+0x20i`, i=0..32、obj `0xB3A174`..`0xB3A274`、getter `FUN_00565CF0` の idx0..32 と 1:1）"}
+  - {target: -, status: hypothesis, text: "| 0–7 | `sAttributeDesc{Strength,Intelligence,Willpower,Agility,Speed,Endurance,Personality,Luck}` | `0x9F9B6F`..`0x9F9C4F` |"}
+  - {target: -, status: hypothesis, text: "| 8–11 | `sDerivedAttributeDesc{Health,Magicka,Fatigue,Encumbrance}` | `0x9F9C6F`..`0x9F9CCF` |"}
+  - {target: -, status: hypothesis, text: "| 12–32 | `sSkillDesc{Armorer,Athletics,Blade,Block,Blunt,HandToHand,HeavyArmor,Alchemy,Alteration,Conjuration,Destruction,Illusion,Mysticism,Restoration,Acrobatics,LightArmor,Marksman,Mercantile,Security,Sneak,Speechcraft}` | `0x9F9CEF`..`0x9F9F6F` |"}
+  - {target: -, status: hypothesis, text: "| 1 | `sStrengthDescription` | `Need a gamesetting description` | `0xB38590` | `0x9F0A90` (`0x9F0A9F`) |"}
+  - {target: -, status: hypothesis, text: "| 2 | `sIntellegenceDescription`（原文綴り） | 同上 | `0xB38598` | `0x9F0AB0` (`0x9F0ABF`) |"}
+  - {target: -, status: hypothesis, text: "| 3 | `sWillPowerDescription` | 同上 | `0xB385A0` | `0x9F0AD0` |"}
+  - {target: -, status: hypothesis, text: "| 4 | `sAgilityDescription` | 同上 | `0xB385A8` | `0x9F0AF0` |"}
+  - {target: -, status: hypothesis, text: "| 5 | `sSpeedDescription` | 同上 | `0xB385B0` | `0x9F0B10` |"}
+  - {target: -, status: hypothesis, text: "| 6 | `sEnduranceDescription` | 同上 | `0xB385B8` | `0x9F0B30` |"}
+  - {target: -, status: hypothesis, text: "| 7 | `sPersonalityDescription` | 同上 | `0xB385C0` | `0x9F0B50` |"}
+  - {target: -, status: hypothesis, text: "| 8 | `sLuckDescription` | 同上 | `0xB385C8` | `0x9F0B70` |"}
+  - {target: -, status: hypothesis, text: "| 9 | `sCombatDescription` | 同上 | `0xB385F0` | `0x9F0C10` (`0x9F0C1F`) |"}
+  - {target: -, status: hypothesis, text: "| 10 | `sMagicDescription` | 同上 | `0xB385F8` | `0x9F0C30` (`0x9F0C3F`) |"}
+  - {target: -, status: hypothesis, text: "| 11 | `sStealthDescription` | 同上 | `0xB38600` | `0x9F0C50` (`0x9F0C5F`) |"}
+  - {target: -, status: hypothesis, text: "| 12 | `sRaceDescription` | `Race Description` | `0xB38FB0` | `0x9F68F0` (`0x9F68FF`) |"}
+  - {target: -, status: hypothesis, text: "- 12 件の obj VA は **`.data` のどのテーブルにも 1 件も現れない**（`0xB127F8`/`0xB12880`/`0xB12758`/`0xB12908` を含む `.rdata`/`.data` 全走査で該当ポインタ 0 件）"}
+  - {target: -, status: hypothesis, text: "- 登録 thunk は表C 群（`0x9F9B60+0x20i`）とは**別の初期化関数**（`0x9F0A90` 系 / `0x9F0C10` 系 / `0x9F68F0`）"}
+  - {target: -, status: hypothesis, text: "- 読取元も別: `sCombatDescription`=`0x5D5CBA`、`sMagicDescription`=`0x5D5C57`、`sStealthDescription`=`0x5D5C8D`、`sRaceDescription`=6 箇所（`0x5C8205`/`0x5C8236`/`0x5CA5F2`/`0x5CDB72`/`0x5CDD87`/`0x5CDE19`）。属性8件（#1〜8）は `.text` 上の参照が**初期化 thunk と dtor thunk のみ**（`0xB38590..0xB385C8` を個別 xref 実測）＝**中央マップ lookup 経由**で読む GMST 系"}
+  - {target: -, status: hypothesis, text: "**表A 40 件の全実名**（thunk `0x9F9660+0x20i`, i=0..39 / getter `FUN_00565CC0` idx0..39 = `0xB12758` と 1:1、登録40 = テーブル40 = **集合完全一致**）"}
+  - {target: -, status: hypothesis, text: "| 属性 | 8 | `sAttributeName{Strength,Intelligence,Willpower,Agility,Speed,Endurance,Personality,Luck}` | `0x9F966F`..`0x9F974F` |"}
+  - {target: -, status: hypothesis, text: "| 派生属性 | **4** | `sDerivedAttributeName{Health,Magicka,Fatigue,Encumbrance}` | `0x9F976F`..`0x9F97CF` |"}
+  - {target: -, status: hypothesis, text: "| スキル | 21 | `sSkillName{Armorer,Athletics,Blade,Block,Blunt,HandToHand,HeavyArmor,Alchemy,Alteration,Conjuration,Destruction,Illusion,Mysticism,Restoration,Acrobatics,LightArmor,Marksman,Mercantile,Security,Sneak,Speechcraft}` | `0x9F97EF`..`0x9F9A6F` |"}
+  - {target: -, status: hypothesis, text: "| トレイツ | 4 | `sTraitName{Aggression,Confidence,Energy,Responsibility}` | `0x9F9A8F`..`0x9F9AEF` |"}
+  - {target: -, status: hypothesis, text: "| 徳目 | 3 | `sVirtueName{Bounty,Fame,Infamy}` | `0x9F9B0F`..`0x9F9B4F` |"}
+  - {target: -, status: hypothesis, text: "| 1 | `sDerivedAttributeNameHealth` | `Health`（表示名） | `0xB3A074` | `0x9F9760` (`0x9F976F`) | `other s*` | AV 表示名 |"}
+  - {target: -, status: hypothesis, text: "| 2 | `sDerivedAttributeNameMagicka` | `Magicka` | `0xB3A07C` | `0x9F9780` | `other s*` | AV 表示名 |"}
+  - {target: -, status: hypothesis, text: "| 3 | `sDerivedAttributeNameFatigue` | `Fatigue` | `0xB3A084` | `0x9F97A0` | `other s*` | AV 表示名 |"}
+  - {target: -, status: hypothesis, text: "| 4 | `sDerivedAttributeNameEncumbrance` | `Encumbrance` | `0xB3A08C` | `0x9F97C0` | `other s*` | AV 表示名 |"}
+  - {target: -, status: hypothesis, text: "- 表A getter は `idx ≤ 0x27` で **40 エントリ**、表A thunk は `0x9F9660+0x20i` で **40 個**、登録キーも **40 件**（3 者が集合として一致）。"}
+  - {target: -, status: hypothesis, text: "**表Icon 33 件の全実名**（thunk `0x9F9F80`..`0x9FA480`、getter `FUN_00565D10` idx0..32 = `0xB12880` と 1:1、null 0）"}
+  - {target: -, status: hypothesis, text: "| 属性アイコン | 8 | `sAttributeIcon{Strength..Luck}` | `0x9F9F80`..`0x9FA060` (`0x9F9F8F`..`0x9FA06F`) |"}
+  - {target: -, status: hypothesis, text: "| 派生属性アイコン | 4 | `sDerivedAttributeIcon{Health,Magicka,Fatigue,Encumbrance}` | `0x9FA180`..`0x9FA1E0` |"}
+  - {target: -, status: hypothesis, text: "| スキルアイコン | 21 | `sSkillIcon{Armorer..Speechcraft}` | `0x9FA200`..`0x9FA480` |"}
+  - {target: -, status: hypothesis, text: "| 1–8 | `sAttributeIconSmall{Strength,Intelligence,Willpower,Agility,Speed,Endurance,Personality,Luck}` | `Menus\\Level_up\\attributes_icons\\attributes_icon_<name>.dds` | `0xB3A2BC`..`0xB3A2F4` | `0x9FA080`..`0x9FA160` (`0x9FA08F`..`0x9FA16F`) | **別 getter `FUN_00565D30`**（ジャンプテーブル `0x565D78`、`mov eax,[0xb3a2bc]` 等 8 本） |"}
+  - {target: -, status: hypothesis, text: "| 9 | `sHandToHandIcon` | `Icons\\Weapons\\HandToHand.dds` | `0xB33D84` | `0x9DC1C0` (`0x9DC1CF`) | **静的テーブルに載らない**（.data 参照 0 件）。コード直接参照 3 箇所: `0x478890` / `0x5A6A57` / `0x5A6D55` |"}
+  - {target: -, status: hypothesis, text: "- **(iii) 併存（事実・根拠つき）**: 上記 9 件は表Icon thunk 群とは別経路（Small = `0x9FA080` 群だが getter が別 `0x565D30`、HandToHand = 遠隔 thunk `0x9DC1C0` でテーブル非掲載）。"}
+  - {target: -, status: hypothesis, text: "V49 の key 取得は「呼出点手前の 0x28 バイトを**生バイト走査**し、`68 xx xx xx xx`（`push imm32`）だけを候補にして、imm が `.rdata` 範囲 `0xA28000..0xB018D2` 内の最後の 1 件を key とする」方式だった。この貪欲走査（`68` を見つけたら **`j += 5`**）が、下記 14 件で**偽の `68` を消費して実の `push <key>` を読み飛ばす**ため key=null になっていた。"}
+  - {target: -, status: hypothesis, text: "**原因（実測・全14件で集合一致）**: V49 の走査が失敗するのは **(A) 並びが `fld1`/`fldz` 形（＝ `mov ecx, imm32` が key push の手前に来る形。float 992 件中 262 件）** かつ **(B) その `mov ecx` の即値＝bss Setting アドレスに `0x68` バイトを含む** 場合に限られる。条件 (A)∩(B) の集合が**実測 14 件と完全一致**（`{ordering A} ∩ {obj VA に 0x68} = 14 = 未分類14`）。"}
+  - {target: -, status: hypothesis, text: "理由: 窓 `call−0x28` 内で `mov ecx, <addr>` の即値が index 31〜34 にあり、そこに `68`（`0x00B35668` → LE `68 56 b3 00`、`0x00B36810` → LE `10 68 b3 00`）があると、V49 の貪欲走査がそれを `push` と誤認して `j += 5` し、index 35 に本物がある `push <key>` を飛ばして窓終端（`j < 36`）に到達して終了する。生成される偽 imm（例 `0x6800B356`）は `.rdata` 外なのでフィルタで脱落し key=null。並び B（`push key` が `mov ecx` の手前、730 件）では本物の push が先に来るため影響しない。"}
+  - {target: -, status: hypothesis, text: "| 1 | `fAIDefaultMaximumRangeMult` | `0x9E0BA0` | `0xB35668` | 1.0f | `0x6800B356` |"}
+  - {target: -, status: hypothesis, text: "| 2 | `fFurnitureMarker03DeltaY` | `0x9E13F0` | `0xB35868` | 0.0f | `0x6800B358` |"}
+  - {target: -, status: hypothesis, text: "| 3 | `fFurnitureMarker14DeltaX` | `0x9E19F0` | `0xB35968` | 0.0f | `0x6800B359` |"}
+  - {target: -, status: hypothesis, text: "| 4 | `fFurnitureMarker12HeadingDelta` | `0x9E1FF0` | `0xB35A68` | 0.0f | `0x6800B35A` |"}
+  - {target: -, status: hypothesis, text: "| 5 | `fDispTargetRaceMult` | `0x9E6A00` | `0xB36810` | 1.0f | `0x546800B3` |"}
+  - {target: -, status: hypothesis, text: "| 6 | `fDispTargetFactionMult` | `0x9E6A30` | `0xB36818` | 1.0f | `0x686800B3` |"}
+  - {target: -, status: hypothesis, text: "| 7 | `fDispTargetFactionRankBase` | `0x9E6A60` | `0xB36820` | 1.0f | `0x806800B3` |"}
+  - {target: -, status: hypothesis, text: "| 8 | `fFightAggrMult` | `0x9E6BB0` | `0xB36858` | 1.0f | `0x1C6800B3` |"}
+  - {target: -, status: hypothesis, text: "| 9 | `fFightDistanceBase` | `0x9E6BE0` | `0xB36860` | 1.0f | `0x2C6800B3` |"}
+  - {target: -, status: hypothesis, text: "| 10 | `fFightFriendDispMult` | `0x9E6C70` | `0xB36878` | 1.0f | `0x746800B3` |"}
+  - {target: -, status: hypothesis, text: "| 11 | `fAiAquireStealBase` | `0x9E6DA0` | `0xB368B0` | 0.0f | `0x1C6800B3` |"}
+  - {target: -, status: hypothesis, text: "| 12 | `fAiAquirePickBase` | `0x9E6E00` | `0xB368C0` | 0.0f | `0x446800B3` |"}
+  - {target: -, status: hypothesis, text: "| 13 | `fAIYieldDurationBase` | `0x9E88A0` | `0xB36D68` | 1.0f | `0x6800B36D` |"}
+  - {target: -, status: hypothesis, text: "| 14 | `fShockCoreColorB` | `0x9EF820` | `0xB38168` | 1.0f | `0x6800B381` |"}
+  - {target: -, status: hypothesis, text: "| ① Desc 45 vs 33（差12） | **(i)** | V49 クラシファイアが `'Desc' in k` 部分一致 → `s*Description` 12件が合流。prefix一致なら 33 | 不成立（重複0） | **併存**（12件は `0x9F0A90`/`0x9F0C10`/`0x9F68F0` 群に登録・表C非掲載） | 不成立（表C 33/33 解決） |"}
+  - {target: -, status: hypothesis, text: "| （付随）未分類 14 | **(i)**（抽出方式の癖） | V49 の生バイト `68` 走査が、並びA（`fld1`/`fldz` 形）× bss obj VA に `0x68` バイトの 14 件で偽 `68` を消費し実 key push をスキップ（条件 (A)∩(B) の集合が 14 件と一致）。全件 `f*` | — | — | — |"}
+  - {target: -, status: hypothesis, text: "- **(ii) 同名キーの二重登録は 3 差分すべてで不成立**（2,304 キー全一意。setter の重複警告 `0xA32490` が発火する挙動も、静的登録では起きない設計と整合）。"}
+  - {target: -, status: hypothesis, text: "| 表C 由来 `*Desc*` キー | 45 | **33** | 表C `0xB127F8` 33エントリと登録キー集合の完全一致（33/33、null0）。別系統 12 件を実名特定 | **確定** |"}
+  - {target: -, status: hypothesis, text: "| 表Icon 系キー | 17 | **33** | 表Icon `0xB12880` 33エントリと登録キー集合の完全一致（33/33、null0） | **確定** |"}
+  - {target: -, status: hypothesis, text: "| （付随）表Icon 外の別系統 Icon キー | 記載なし | **9**（Small 8 + `sHandToHandIcon` 1） | 専用 getter `0x565D30` 8件 / .data 非掲載＋コード3参照 1件 | **確定** |"}
+  - {target: -, status: hypothesis, text: "1. **`sHandToHandIcon` の読み元 3 箇所（`0x478890` / `0x5A6A57` / `0x5A6D55`）の UI 文脈** — 静的テーブル非掲載・コード直接参照であることは確定（`.data` に該当ポインタ 0 件）だが、各参照がどのメニュー/処理かは本タスクの範囲外で未調査。"}
+  - {target: -, status: hypothesis, text: "2. **`s*Description` 属性8件（`sStrengthDescription` 等）の実行時読取経路** — `.text` 上のオブジェクト直接参照は初期化 thunk と dtor thunk のみで、中央マップ `0xB35574` の lookup（key 経由）で読まれるとの推定が最も整合するが、**lookup 呼び出し元を 1 件ずつ突き合わせた証拠は未取得**。値 `Need a gamesetting description` がプレースホルダである点も未確認（INI/ESM で上書きされる想定）。"}
+  - {target: -, status: hypothesis, text: "3. **表B（`0xB12908`..`0xB12984`、32件）の .rdata 文字列実体と AV 名 40+32=72 の対応** — 「.rdata `char*` 直返・登録マップ不使用」であること（getter `0x565CD7` 枝に deref 無し）は確定。ただしその 32 文字列を 1 件ずつ列挙・AV idx 対応表化は本タスク対象外。"}
+  - {target: -, status: hypothesis, text: "4. **`sAttributeIconSmall*` 8 件が「表Icon」と「別テーブル」どちらに数えるべきか** — 機構としては表Icon（`0x565D10`）と別 getter（`0x565D30`）であることが確定したが、仕様上のカテゴリ名（V49 表記の「表Icon」に含めるか否か）は文書側の方針次第。件数事実は 33 / 8 の分離で確定。"}
+値表: claims.tsv#3059-3148, targets.tsv
 
 # V59 — 登録キー件数の差分3組（Desc 45/33・AV名 36/40・Icon 17/33）の実名列挙と原因分類
 

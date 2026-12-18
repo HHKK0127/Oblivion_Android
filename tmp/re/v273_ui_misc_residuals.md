@@ -122,6 +122,7 @@ claims:
   - {target: 0x3E7, status: hypothesis, text: "| W-3 | template(0x3E7/999) のパサ内部機構（TileTemplateItem 展開）は本束範囲外・未追跡 |"}
   - {target: 0x504050, status: hypothesis, text: "- **selftest**: 着手時 **ALL PASS (4/4)**（`probe_harness.py selftest`→bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015）。"}
   - {target: 0x58A368, status: hypothesis, text: "- **機械語アンカー（再現可能）**: 件1=`68 86 03 00 00 / 68 9C A9 A6 00`@0x58A368/36D・`68 88 03 00 00`@0x58A38A（3d）/0x58A39B（nif）・`C7 46 00 10 91 A6 00`@0x581873・`6A 4C`@0x590021・jmp table 0x590314=[0x5902B5, 0x5902C3, 0x5902E6, 0x5902D1, 0x5902F4, **0x590310**(NULL), 0x590302]・`33 C0 C3`@0x590310・49 サイト push パス文字列（例 `68 7C 8D A6 00`@0x57D9E4）；件2=`68 DC 00 00 00`@0x5926BC/0x592784・`89 46 24`@0x5926F3/0x5927AD・`E8 9F 90 17 00`@0x5926DC・`DC 0D D0 8F A6 00`@0x592739；件3=`A1 98 33 B3 00`@0x57E7C6・`80 3D 74 6C B0 00 00`@0x405393・`DA 35 50 6C B0 00`@0x4053A3・`DA 35 4C 6C B0 00`@0x4053B9・`D9 EE D9 14 24 51 D9 1C 24 E8 3D 9A FC FF`@0x5AF8D5..DE・IAT 0xA282B0=GetActiveWindow（import ディレクトリ自力解決）。"}
+値表: claims.tsv#20033-20146, targets.tsv
 
 # v273 — UI/杂多残点束（3件）（Oblivion.exe v1.2.0416 Steam・静的解析のみ）
 

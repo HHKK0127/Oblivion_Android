@@ -7,6 +7,120 @@ targets: 0x482080, 0x4D5600, 0x5103EB, 0xB39E08, 0xB430F0, 0x481E00, 0xB430DC, 0
 evidence: 本文参照
 created: 2026-10-26
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- 対象: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B / ImageBase 0x400000 / capstone 5.0.7 skipdata）"}
+  - {target: -, status: hypothesis, text: "| 1 | FUN_004D5600（0xB35C24 setter）の到達経路 | **解明** | E8 は本当に 0。経路は **E9 tail-jump（0x482080 ミニスンク）** → そのスンクは **`.?AVGridCellArray@@` vtable の slot +0x4** に格納され、**TES 構築関数 FUN_00441970 が仮想呼び出しして到達** |"}
+  - {target: -, status: hypothesis, text: "| 2 | 0xB4310C と ShowViewerStrings | **解明（v080 の前提は誤り＝帰属バイアスの産物）** | `FUN_0050FF70 → FUN_00441850` の経路は存在しない。実際の呼び出しは **`FUN_005101E0`（opcode 0x118 `SetLightingPasses`）** 内の 0x5103EB。この関数は **decompiled.c のヘッダ不在（dec_index 欠落）** のため v080 §1 記載の「直前ヘッダ誤帰属」で svs に着いた |"}
+  - {target: -, status: hypothesis, text: "| 3 | 0xB39E04 の参照元クラス／フェード時間か | **解明** | B39E04 は **ポインタ（float ではない）**。pointee は vtable 無しの樹木キャノーシャドウ状態構造体（+0x24 = `LockFreeMap<TESObjectREFR*, BSTreeNode*>`）。**フェード時間は隣接グローバル** `0xB39E08=fTreeNearDistanceBase` / `0xB39E10=fTreeFarDistanceBase` など **8B Setting 対** |"}
+  - {target: -, status: hypothesis, text: "| 4 | 0xB430DC と 0xB430F0 のペア意味（同一 puVar6 / alias か） | **解明: alias ではない（別値・別オブジェクト）** | 連続した独立ブロックで **別々のピクセル形式（RGB 3bpp vs RGBA 4bpp）→ 別々の `FUN_00701FC0` 呼出し（0x7B9637 / 0x7B971B）** を経て set。`puVar6` はデコンパイラの**変数名再利用**。読み手は `param_4[7] & 0x80` で選択（補足: 依頼文(4) の「B4310C と B430F0」は誤記。出典は DC/F0。B4310C と F0 に同時 set は**存在しない**） |"}
+  - {target: -, status: hypothesis, text: "## §1 0x4D5600（FUN_004D5600）到達経路 [解明]"}
+  - {target: -, status: hypothesis, text: "| 全ファイル raw 走査で imm32 `00 56 4d 00`（= 0x4D5600） | **0 件**（PE ヘッダ〜overlay 含む 7,898,624 B 全域。.text/.rdata/.data に限らない） |"}
+  - {target: -, status: hypothesis, text: "| E8 rel32 → 0x4D5600 | **0 件** |"}
+  - {target: -, status: hypothesis, text: "| E9 / EB / jcc rel8・rel32 → 0x4D5600 | **E9 = 1 件（0x482085）**、rel8/jcc = 0 |"}
+  - {target: -, status: hypothesis, text: "| 一般式 rel32（field+4+v / field+v / 0x400000+v が 0x4D5600） | 0 件（テーブル相対・imagebase 相対エンコードも無し） |"}
+  - {target: -, status: hypothesis, text: "| Ghidra 台帳 | `004d5600,FUN_004d5600` **あり**（ラベルは存在する＝呼出し有無とは無関係） |"}
+  - {target: -, status: hypothesis, text: "FUN_00441970 … RTTI 確定: .?AVTES@@ の構築/初期化関数（*param_1 = &PTR_LAB_00a37470、memset(param_1,0,0xAC)）"}
+  - {target: -, status: hypothesis, text: "│ decompiled L50835: piVar3 = (int *)FUN_00483350(); ← GridCellArray 構築（E8 @ 0x441AAA）"}
+  - {target: -, status: hypothesis, text: "│ decompiled L50839: (**(code **)(*piVar3 + 4))(); ← ★ slot +0x04 の仮想呼び出し"}
+  - {target: -, status: hypothesis, text: "│ decompiled L50846: piVar3 = FUN_004838f0(); ← GridDistantArray 構築（E8 @ 0x441ADD）"}
+  - {target: -, status: hypothesis, text: "│ decompiled L50850: (**(code **)(*piVar3 + 4))(); ← GridDistantArray の slot +0x04 も即時呼び出し"}
+  - {target: -, status: hypothesis, text: "[0xA3D79C] .?AVGridCellArray@@ の vtable（COL = 0xAB8D0C @ vt-4、TD = 0xB06A54）"}
+  - {target: -, status: hypothesis, text: "slot +0x00 = 0x483570 … 内部で GridCellArray 構築 B（FUN_00483460）を呼ぶ virtual Create 相当"}
+  - {target: -, status: hypothesis, text: "slot +0x04 = 0x482080 … ★ ミニスンク（Ghidra 台帳に無い = UNLABELED）"}
+  - {target: -, status: hypothesis, text: "slot +0x08 = 0x481E20 / +0x0C = 0x4821E0 / +0x10 = 0x482090 …（0x482090 も台帳外）"}
+  - {target: -, status: hypothesis, text: "0x482080: e8 7b fd ff ff call 0x481E00 ; thiscall: [ecx+4]=[ecx+8]=0xFFFFD8F0（= -10000、座標セントリネル再初期化）"}
+  - {target: -, status: hypothesis, text: "0x482085: e9 76 35 05 00 jmp 0x4D5600 ; ★ tail-jump（E8 が無い理由＝ここ）"}
+  - {target: -, status: hypothesis, text: "0x48208A: cc …"}
+  - {target: -, status: hypothesis, text: "FUN_004D5600 @0x4D5600:"}
+  - {target: -, status: hypothesis, text: "_DAT_00b35c14 = min(_DAT_00b35c14, 2048.0f) ; 0xA2FF44 = 2048.0f（= fTreeNearDistanceBase 既定値と共用定数）"}
+  - {target: -, status: hypothesis, text: "1. **スンク 0x482080 は台帳に無い（UNLABELED）**: 0x482050 の `ret 8`（0x48207C）→ int3 → **0x482080** → int3 ×6 → **0x482090**（別プロローグ）→ 台帳次の開始点は 0x4820F0。§70.16 の「Ghidra が gap に飲み込んだ実関数」と同型（本件は gap に **2** つ並存）。"}
+  - {target: -, status: hypothesis, text: "2. **スンクへの参照は vtable の 1 ダワードのみ**: imm32 `0x80 20 48 00` は全ファイル **1 件 = 0xA3D7A0**（= GridCellArray vtable slot +0x04）。直接分岐 0 件。→ **間接経路のみ**という v080 の推測（「未検出の間接経路」）を実証。"}
+  - {target: -, status: hypothesis, text: "3. **RTTI（新手法）**: `vtable-4` の値を COL とみなして pTypeDescriptor を辿ると `.?AVGridCellArray@@` / `.?AVGridArray@@`（0xA3D718、COL 0xAB8C6C、TD 0xB06A10）/ `.?AVGridDistantArray@@`（0xA3D7E0、COL 0xAB8D58、TD 0xB06A70）が**一発で確定**。※ v080 時点で「RTTI は無い（.rdata に .?AV 無し）」と思われていたが、タイプデスクリプタは 0xB01A08〜（.rdata 末尾）に 1,529 件あり、COL 位置（vt-4）さえ合えば読める。"}
+  - {target: -, status: hypothesis, text: "5. **ライフサイクル整合**: GridCellArray 構築 B（FUN_00483460、vtable slot+0 から呼ばれる Create 系）は **E8 @ 0x4834AF で FUN_004CA390 を呼び B35C24 を 0 化**（decompiled L158507 `DAT_00b35c24 = 0`）。つまり「生成時 = 無効化（clear）／slot+4 = 再構築（set）」という一貫したペア。"}
+  - {target: -, status: hypothesis, text: "6. **スンク以外の E8 呼出しは本当に無い**: `E8 → 0x482080` = 0 件、`E8 → 0x481E00` = **1 件（0x482080 のみ）**、imm32 参照 0x481E00 = 0xA3D71C / 0xA3D7E4（兄弟 vtable の slot+4）＝整合。"}
+  - {target: -, status: hypothesis, text: "**解明**。「デッドコードではない。E8/E9 直接到達は（E9 1 件を除き）無く、**`.?AVGridCellArray@@` vtable slot +0x04 → ミニスンク 0x482080 → E9 → FUN_004D5600** という仮想ディスパッチ経路のみで到達する、コンパイラが切り出した 2 段ジャンプ実装」。"}
+  - {target: -, status: hypothesis, text: "## §2 0xB4310C と ShowViewerStrings [解明 — v080 の前提自体が帰属バイアス]"}
+  - {target: -, status: hypothesis, text: "| FUN_00441850 の E8 呼出し（全 .text） | **4 件のみ**: 0x482CBD・0x483194（両方 FUN_004826F0 内）／**0x5103EB**／0x5DF258 |"}
+  - {target: -, status: hypothesis, text: "| FUN_0050FF70 の内部 call（capstone 全列挙） | `call 0x401F00`(alloc) / `call 0x579B60`(報告) ×3 / `call edx`（vtable +0x154, +8, +0x30, +4）**のみ。FUN_00441850 への経路なし** |"}
+  - {target: -, status: hypothesis, text: "| opcode entry 0xB0FE58 | opid **0x1157** name=`ShowViewerStrings`/`svs`、+0x18 = **0x50FF70**、+0x1C = 0x4FDE30（v080 の同定は正しい） |"}
+  - {target: -, status: hypothesis, text: "| **0x5103EB の真の宿主** | **FUN_005101E0** = opcode entry **0xB0B7E0 / opid 0x118 `SetLightingPasses`/`SLP`** のハンドラ（usage 文字列 `\"4 (0/1) values. amb\\|diff\\|tex\\|spec ex: 1010\"`、+0x1C も 0x4FDE30＝svs と共有の解析ヘルパ） |"}
+  - {target: -, status: hypothesis, text: "| dec_index（decompiled.c ヘッダ 20,465） | **`fun_00510150` = 不在、`fun_005101e0` = 不在**（本文中の出現も 0 件）。FUN_0050FF70 の次ヘッダは 0x510480 |"}
+  - {target: -, status: hypothesis, text: "「dec_index に無い関数のコードは**直前のヘッダ関数に誤帰属する**」。0x5103EB の直前の decompiled ヘッダは **FUN_0050FF70** なので、v080 の E8 辺スキャン＋ヘッダ帰属は「svs → FUN_00441850」と報告した。台帳（21,597）には `005101e0` が**存在する**のに decompiled.c（20,465 ヘッダ）には無い、という 1,132 関数ギャップに落ちた典型例。"}
+  - {target: -, status: hypothesis, text: "| 0x482CBD | FUN_004826F0 | `iVar10 = FUN_004a41e0()`（64×64 ランダムノイズテクスチャ singleton `DAT_00b35414` を遅延生成）→ `**(iVar10+0x20)` の先頭要素の `+8` を **SET** |"}
+  - {target: -, status: hypothesis, text: "| 0x483194 | FUN_004826F0 | `uVar11 = FUN_00405a30()`（`= *(this+0x20)` の汎用アクセサ、63 呼出し）を **SET** |"}
+  - {target: -, status: hypothesis, text: "| 0x5103EB | **FUN_005101E0 = SetLightingPasses** | `push 0; mov byte [0xb06cbc], bl; call 0x441850` → **CLEAR(0)** |"}
+  - {target: -, status: hypothesis, text: "| 0x5DF258 | **FUN_005DF160 = `.?AVVideoMenu@@` vtable slot +0x0C（COL 0xAC1A00）** | `switch(param_2)` case 1: `if (DAT_00b06cbc==0) { FUN_00441850(0); FUN_00482670(); B42F40 &= ~0x20; } else { FUN_004826f0(); B42F40 \\|= 0x20; }` |"}
+  - {target: -, status: hypothesis, text: "（FUN_004826F0 自身のもう 1 か所の set は 0x5103D2 経由: `mov eax,[0xb333a0]; mov byte [0xb06cbc],1; mov ecx,[eax+8]; call 0x4826f0`）"}
+  - {target: -, status: hypothesis, text: "**読手**: FUN_007E8E10（`FUN_0076c910(DAT_00b4310c)` = NiPointer 代入）と **0x83xxxx〜0x88xxxx のシェーダ/エフェクト群 約 50 関数**が B43108/B43110 とセットで比較。"}
+  - {target: -, status: hypothesis, text: "- 切替トリガは **INI ノード化されたブール `DAT_00b06cbc`**（FUN_009DCFA0 が `FUN_004040E0(&DAT_00b06cbc)` で登録）と、コンソールコマンド **`SetLightingPasses`(opid 0x118, SLP)**、および VideoMenu の更新（FUN_005DF160）。連動ビットは `DAT_00b42f40 & 0x20`。"}
+  - {target: -, status: hypothesis, text: "## §3 0xB39E04 の参照元クラス／フェード時間変数か [解明]"}
+  - {target: -, status: hypothesis, text: "| 唯一の実体代入 | `DAT_00b39e04 = FUN_0055e850()`（lazy init: FUN_0055F750 内 0x55F7C3 / FUN_0055FCB0 内 0x55FD63 / FUN_0055FDF0 内）、破棄は FUN_0055F550（`DAT_00b39e04 = 0`） |"}
+  - {target: -, status: hypothesis, text: "| imm32 参照 70 件の分類 | ほぼ全件が `mov/cmp [0xb39e04],…`（ポインタの読・比較）。**float 命令（fmul/fld）は 0 件** |"}
+  - {target: -, status: hypothesis, text: "| pointee の形 | **vtable 無し**（ctor が `*param_1 = 0`）、0x28 B の素の構造体 |"}
+  - {target: -, status: hypothesis, text: "+0x00 キュー/リスト オブジェクト … FUN_0055E720(2,0x25,0xc) で生成、vtable = 0xA651C4"}
+  - {target: -, status: hypothesis, text: "+0x04 refcounted テクスチャ（NiSourceTexture 系）"}
+  - {target: -, status: hypothesis, text: "または FUN_0070E560(0x10,0x10,&DAT_00b25e48,1,1) の 16×16 白 RGBA を FUN_00701FC0 でラップ"}
+  - {target: -, status: hypothesis, text: "└ FUN_0055E340(*(B39E04+4)) 経由で **0xB43108 へミラー**（B43108 の唯一 setter）"}
+  - {target: -, status: hypothesis, text: "+0x0c NiMaterialProperty 相当（0x5C B、FUN_007095A0。+0x1c/+0x20/+0x24 … を色として書換え、+0x54 カウンタ増加）"}
+  - {target: -, status: hypothesis, text: "+0x1c スカラー（FUN_0055FA50 が `*(B333A0+0x5c)+0xc0` から書込み／0 化）"}
+  - {target: -, status: hypothesis, text: "+0x21..0x23 フラグ類（+0x20=1, +0x21=1, +0x22=0, +0x23=DAT_00b125f0）"}
+  - {target: -, status: hypothesis, text: "+0x24 ★上記 LockFreeMap<TESObjectREFR*, BSTreeNode*>（FUN_0055F550 が vtable 復帰＋free）"}
+  - {target: -, status: hypothesis, text: "| 0xA2FDB4 | `.?AVNiZBufferProperty@@` |"}
+  - {target: -, status: hypothesis, text: "| 0xA2FD04 | `.?AVNiVertexColorProperty@@` |"}
+  - {target: -, status: hypothesis, text: "| 0xA3D604 | `.?AVNiAlphaProperty@@` |"}
+  - {target: -, status: hypothesis, text: "| 0xA7E1F4 | `.?AVNiMaterialProperty@@`（FUN_007095A0 の 0x5C B オブジェクト） |"}
+  - {target: -, status: hypothesis, text: "| 0xA7E624 | `.?AVNiPixelData@@`（FUN_0070E560 の 16×16 ピクセルデータ） |"}
+  - {target: -, status: hypothesis, text: "| 0xA38FB4 | `.?AV?$NiTArray@PAD@@`（svs の文字列コレクタ 0x10 B オブジェクト。§2 の傍証） |"}
+  - {target: -, status: hypothesis, text: "0xB39E08 以降は **8 バイト間隔で並ぶ Setting オブジェクト `{ float value@+0 ; char* name@+4 }`**。登録スタブ（0x9F8EF0 以降、各 0x30 B の小関数）:"}
+  - {target: -, status: hypothesis, text: "0x9F8EF0: fld [0xA2FF44](=2048.0f); push; push 0xA65228 \"fTreeNearDistanceBase\"; mov ecx, 0xB39E08; call FUN_0041BAE0; push 0xA23560; call 0x981FB4(atexit)"}
+  - {target: -, status: hypothesis, text: "0x9F8F20: fld [0xA65258](=16384.0f); push 0xA65240 \"fTreeFarDistanceBase\" ; mov ecx, 0xB39E10; call FUN_0041BAE0; push 0xA23570; call atexit"}
+  - {target: -, status: hypothesis, text: "0x9F8F50: fld [0xA31C80](=10.0f) ; push 0xA6525C \"fTreeSizeConversion\" ; mov ecx, 0xB39E18; call FUN_0041BAE0; push 0xA23580; call atexit"}
+  - {target: -, status: hypothesis, text: "0x9F8F80: fld [0xA43328] ; push 0xA65270 \"fTreeWindVariance\" ; mov ecx, 0xB39E20; …"}
+  - {target: -, status: hypothesis, text: "0x9F8FB0: fld [0xA379B4] ; push 0xA65284 \"fLeafRockTimeScale\" ; mov ecx, 0xB39E28; …"}
+  - {target: -, status: hypothesis, text: "0x9F8FE0: fld [0xA3D65C] ; push 0xA65298 \"fLeafRustleTimeScale\" ; mov ecx, 0xB39E30; …"}
+  - {target: -, status: hypothesis, text: "0x9F9010: fld1 ; push 0xA652B0 ; mov ecx, 0xB39E38; …"}
+  - {target: -, status: hypothesis, text: "0x… atexit スランク 0xA23560/0xA23570/…: `mov ecx, 0xB39E08/0xB39E10/…; jmp FUN_004055E0`"}
+  - {target: -, status: hypothesis, text: "0xA23550: `mov ecx, 0xB39E80; jmp FUN_00401010`(= DeleteCriticalSection) → 0xB39E80 = CRITICAL_SECTION"}
+  - {target: -, status: hypothesis, text: "- **裏付け**: `0xB39E0C` の imm32 参照は **0 件** → `+4`（name ポインタ）は base+disp でのみアクセスされる、という 8 B 構造と完全整合。"}
+  - {target: -, status: hypothesis, text: "- 読み手の実例: `fmul dword ptr [0xb39e08]`（FUN_0055FCB0 @0x55FDB3 / FUN_00560600 @0x56083E）＝ **value を float として乗算**。"}
+  - {target: -, status: hypothesis, text: "FUN_005DF160(.?AVVideoMenu@@ slot+0x0C) case 1:"}
+  - {target: -, status: hypothesis, text: "_DAT_00b0760c = *time + (Δt × FUN_00588bd0(0xfb5) / _DAT_00a309f0) … 時変積算値"}
+  - {target: -, status: hypothesis, text: "→ mov ecx,[ecx]; call FUN_007A24D0 → *(obj+0x44)=f1; *(obj+0x40)=f2 … 2 float を書込み"}
+  - {target: -, status: hypothesis, text: "- 樹木系: FUN_0055E390（CRITICAL_SECTION 0xA2F830 下の待機/ドレイン）、FUN_0055F550（破棄）、FUN_0055F750（lazy init、29 呼出し）、FUN_0055F7E0（getter）、FUN_0055F800、FUN_0055FA50（色/スカラー書換え）、FUN_0055FCB0、FUN_0055FDF0（DDS 読み込み）、FUN_00560110、FUN_00560600（leaf maps）"}
+  - {target: -, status: hypothesis, text: "- 汎用: FUN_004346A0（`mov ecx,[0xb39e04]` @0x4346AD → FUN_0055F800/FUN_0055DF70 呼出し）、**FUN_00439880（`.?AVQueuedTreeModel@@` / `.?AVQueuedFileEntry@@` の dtor 系 @0x4398E7 で pointee を this に載せる）** ＝ 非同期樹木モデル読込からの接続"}
+  - {target: -, status: hypothesis, text: "- 参考: 同一グループの `0x446864`（FUN_004466F0）は `\"ould not match desired fullscreen mode\"` リージョンに隣接。"}
+  - {target: -, status: hypothesis, text: "**解明**。「B39E04 = 樹木キャノーシャドウ状態へのポインタ（正式 RTTI は vtable 無しのため不可だが、+0x24 の `LockFreeMap<TESObjectREFR*, BSTreeNode*>` と Ni プロパティ群・CanopyShadow.dds・'Tree %s has too many leaf maps' 文字列で**木ロッド/キャノーシャドウ系と確定**）。フェード時間変数ではない。フェード距離は隣の `fTreeNearDistanceBase` / `fTreeFarDistanceBase`（0xB39E08 / 0xB39E10）」。"}
+  - {target: -, status: hypothesis, text: "## §4 0xB430DC と 0xB430F0（＋ B4310C との関係） [解明]"}
+  - {target: -, status: hypothesis, text: "> **注記**: 依頼文 (4) は「0xB4310C と 0xB430F0」だが、出典（v080 §5-6 / RE_EXE_REPORT §70.15(6)-6）は **0xB430DC と 0xB430F0**（同一 puVar6）。本項は両方について回答する（末尾に B4310C 側）。"}
+  - {target: -, status: hypothesis, text: "| 5 | `FUN_0070e560(0x80,0x80,local_1d8,…)` 球面手続きテクスチャ | — | 法線風（sqrt 正規化） | `FUN_00720a30(…,DAT_00b43104)` | **0xB430EC**（0x7B95A2 近傍） |"}
+  - {target: -, status: hypothesis, text: "| 6 | `FUN_0070e560(0x10,0x10,&DAT_00b25e48,1,1)` **16×16 RGB 3bpp** | `puVar10 += 3` | **(0x80,0x80,0xFF)** | **`FUN_00701fc0` @ 0x7B9637** | **0xB430DC**（store @ **0x7B966E**） |"}
+  - {target: -, status: hypothesis, text: "| 7 | `FUN_0070e560(0x10,0x10,&DAT_00b25e00,1,1)` **16×16 RGBA 4bpp** | `puVar10 += 4` | **(0x80,0x80,0xFF,0x40)** | **`FUN_00701fc0` @ 0x7B971B** | **0xB430F0**（store @ **0x7B9752**） |"}
+  - {target: -, status: hypothesis, text: "| 8 | `FUN_0070e560(0x10,0x10,&DAT_00b25e48,…)` | 3bpp | 同上 | `FUN_00701fc0`（以降 0x7B97F7/9A4B/9B2B/9FE9 も同族） | 次スロット |"}
+  - {target: -, status: hypothesis, text: "1. **別々の `FUN_00701FC0` 呼出しサイト**（0x7B9637 = DC 用 / 0x7B971B = F0 用。FUN 内で計 6 箇所）＝返り値は別ヒープオブジェクト。"}
+  - {target: -, status: hypothesis, text: "2. **別々のピクセル形式記述子**（`&DAT_00b25e48` = RGB 版 vs `&DAT_00b25e00` = RGBA 版）と**別々の塗りループ**（3 B/pixel vs 4 B/pixel、alpha 0x40）。"}
+  - {target: -, status: hypothesis, text: "iVar6 = (**(code **)(*param_4 + 0x8c))(i); // シェーダ側が自分のテクスチャを持っていればそれ"}
+  - {target: -, status: hypothesis, text: "if ((param_4[7] & 0x80U) == 0)"}
+  - {target: -, status: hypothesis, text: "→ **DC/F0 = 「シェーダがテクスチャを持たない場合のフォールバック既定テクスチャ対**、`param_4[7]` の bit0x80 で RGB 版 / RGBA 版（透過あり）を選択」。両者は同じ初期化パスで別々に生成される **対（pair）** であって同一値ではない。"}
+  - {target: -, status: hypothesis, text: "- B430F0（0xB430F0）と B4310C（0xB4310C）は BSS 上 0x14 離れた**独立 refcounted singleton スロット**であり、メモリ alias はしない（v080 §3-4 の「base+disp 相互参照 0 件」とも整合）。"}
+  - {target: -, status: hypothesis, text: "**解明**。「DC と F0 は同一パスの連続ブロックで **別形式・別オブジェクト**として生成・set される。`puVar6` はデコンパイラの名前再利用。読手は bit0x80 で使い分ける対」。"}
+  - {target: -, status: hypothesis, text: "1. **E8 のみでは到達不能な関数を倒す**: 全ファイル raw 走査で `E8/E9/EB/0F8x` の rel32/rel8 を解釈（VA 変換はセクション const、.text = off+0x400C00）。→ 本件は **E9 1 件が全てを決した**。"}
+  - {target: -, status: hypothesis, text: "2. **vtable 発見**: imm32 参照を拾い、連続コードポインタ列の **vtable-4 = COL** とみなして `pTypeDescriptor`（imagebase RVA）→ `.?AV...` を読む。`.?AV` は 0xB01A08〜 に 1,529 件（.rdata 末尾寄り）＝「RTTI なし」は誤り。"}
+  - {target: -, status: hypothesis, text: "4. **設定オブジェクトの見つけ方**: `mov ecx, <global>; call <fn>` + 直前の `push <name str>` + `push <atexit thunk>` の 3 連続パターン（本件 0x9F8Exx 群）。"}
+  - {target: -, status: hypothesis, text: "| 中 | **GridCellArray::slot+0x04 の全呼出し元**の特定（本件で特定できたのは TES 構築 FUN_00441970 の 2 箇所のみ。`call [reg+4]` 形式は .text に 196 件あり、GridCellArray 限定の絞り込みは未了）＋ FUN_00441970 を呼ぶ上位（TES の生成時期・他プレース） | 1 タスク（E8+仮想呼び出しセット走査） |"}
+  - {target: -, status: hypothesis, text: "| 中 | **`0xB430DC/F0/EC` の残りスロット**（0x7B97F7 以降で set される 3 つ）の形式・役割一覧と、`param_4[7]` bit0x80 の設定元 | 1 タスク |"}
+  - {target: -, status: hypothesis, text: "| 低 | `_DAT_00b0760c` の厳密意味（LOD フェード進行度か経過時間か）と `FUN_007871D0` の `this` 対象（`+0x40/+0x44` フィールドの所有クラス） | 1 タスク |"}
+  - {target: -, status: hypothesis, text: "| 低 | 0x9F8E00〜0x9F9050 の Setting 登録スタブ全数（B39E08..B39E38 の 7 件＋前後）と 0xA235xx atexit スランクの対応表 → Android 移植の INI/GMST 既定値テーブルに接続 | 1 タスク（§70.2 と接続） |"}
+  - {target: -, status: hypothesis, text: "- 全ファイル imm32 `00 56 4d 00` = 0 件 / E8→0x4D5600 = 0 / **E9→0x4D5600 = 1（site 0x482085、host 上は台帳 0x482050 だが実体は gap 内スンク 0x482080）**"}
+  - {target: -, status: hypothesis, text: "- imm32 参照: `0x482080` → **0xA3D7A0 のみ**、`0x482090` → 0xA3D7AC、`0x481E00` → 0xA3D71C・0xA3D7E4、`0x4D5600` → 0"}
+  - {target: -, status: hypothesis, text: "- E8 callers: FUN_00441850 = 4（0x482CBD / 0x483194 / 0x5103EB / 0x5DF258）、FUN_004826F0 = 3（0x40D650・0x5103D2・0x5DF248）、FUN_00483350 = 1（0x441AAA）、FUN_00483460 = 1（0x483573）、FUN_004838F0 = 1（0x441ADD）、FUN_004CA390 = 1（0x4834AF）、FUN_00481E00 = 1（0x482080）、FUN_0055E390 = 4、FUN_0055E850 = 5、FUN_0055F750 = 29、FUN_00701FC0 = 15（うち FUN_007b8990 内 6: 0x7B9637 / 0x7B971B / 0x7B97F7 / 0x7B9A4B / 0x7B9B2B / 0x7B9FE9）"}
+  - {target: -, status: hypothesis, text: "- 逆アセンブル: 0x482040-0x4820B0（スンクと int3 境界）、0x481E00（座標リセット）、0x5103C0-0x510410（SLP の set/clear）、0x9F8EF0-0x9F9010（Setting 登録）、0xA23540-0xA2357F（atexit スランク）、0x7871D0、0x55FDB3/0x56083E（fmul）"}
+  - {target: -, status: hypothesis, text: "- opcode テーブル: entry 0xB0FE58（opid 0x1157 `ShowViewerStrings`/`svs`, +0x18=0x50FF70, +0x1C=0x4FDE30）、entry 0xB0B7E0（opid 0x118 `SetLightingPasses`/`SLP`, +0x18=0x5101E0, +0x1C=0x4FDE30）、neighbors 0x116 `TogglePathLine` / 0x117 `PickRefByID` / 0x119 `ToggleLODLand` / 0x11A `ToggleGrassUpdate`"}
+  - {target: -, status: hypothesis, text: "- **RTTI（vtable-4 = COL 方式）**: `GridCellArray`(0xA3D79C/COL 0xAB8D0C/TD 0xB06A54) / `GridArray`(0xA3D718/0xAB8C6C/0xB06A10) / `GridDistantArray`(0xA3D7E0/0xAB8D58/0xB06A70) / `VideoMenu`(0xA6A09C/0xAC1A00/0xB13BA8) / `TES`(0xA37470) / `NiZBufferProperty`(0xA2FDB4) / `NiVertexColorProperty`(0xA2FD04) / `NiAlphaProperty`(0xA3D604) / `NiMaterialProperty`(0xA7E1F4) / `NiPixelData`(0xA7E624) / `NiTArray<char*>`(0xA38FB4) / `LockFreeMap<TESObjectREFR*,BSTreeNode*>`(0xA651C4) / `NiTMap<uint,VertexDist>`(0xA3D6C8) / `QueuedTreeModel`(0xA36C14) / `QueuedFileEntry`(0xA36B04) / `TESWindListener`(0xA4699C)"}
+  - {target: -, status: hypothesis, text: "- 文字列: `Data\\Textures\\Trees\\CanopyShadow.dds`(0xA65200) / `Trees`(0xA366C4) / `Tree %s has too many leaf maps (greater than six)…`(0xA65478) / `Textures\\Trees\\Branches\\`(0xA65504) / `Textures\\Trees\\Leaves\\`(0xA654EC) / `.\\BSShaderManager.cpp`(FUN_006F7070 アサート) / `fTreeNearDistanceBase`(0xA65228)・`fTreeFarDistanceBase`(0xA65240)・`fTreeSizeConversion`(0xA6525C)・`fTreeWindVariance`(0xA65270)・`fLeafRockTimeScale`(0xA65284)・`fLeafRustleTimeScale`(0xA65298) / `4 (0/1) values. amb|diff|tex|spec ex: 1010`"}
+  - {target: -, status: hypothesis, text: "- 浮動小数点定数: 0xA2FF44 = **2048.0f**、0xA65258 = 16384.0f、0xA31C80 = 10.0f"}
+  - {target: -, status: hypothesis, text: "- L204225-204350 FUN_0050ff70（svs 実装、call なし確認）／L204354 が次のヘッダ = FUN_00510480（**0x510150・0x5101E0 のヘッダ欠落**）"}
+  - {target: -, status: hypothesis, text: "- L757098+ FUN_0084abc0（`puVar7 = F0; if (!(param_4[7]&0x80)) puVar7 = DC`）"}
+値表: claims.tsv#7999-8110, targets.tsv
 
 # V137: v080/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
 

@@ -33,6 +33,7 @@ claims:
   - {target: 0x73A5E0, status: hypothesis, text: "1. **`0x73A5E0` の他システム側 callers のうち `sub [global],1` が直後にある3本（`0x56BB1F`/`0x6EBFDF`/`0x75E39F`・各 0xB3A67C/0xB3ECFC/0xB41DFC をデクリメンタ）の意味**（登録と同時にグローバル refcount を減らす文脈）【低】"}
   - {target: 0x4C, status: hypothesis, text: "- **決定打の作り**: (i) 本体 unfiltered（dedup＋grow＋append）→ (ii) E8 callers census（17本）→ (iii) **state 遷移3 site の unfiltered で `this=mgr+0x4C` を全件確認** → (iv) **container の array/count が 0x6C4200/0x6C4480 と一致することを3方向で突合**。"}
   - {target: 0x54, status: hypothesis, text: "- 妥当性チェック: ①`sete al` ガード⇔「新規 activate 時のみ」⇔v378 の新規遷移判定 — ②`[mgr+0x54]` count⇔0x6C4200/0x6C4480 — ③dedup⇔Add が二重登録しない — **三方向で矛盾なし**。"}
+値表: claims.tsv#27483-27507, targets.tsv
 
 # v389 — `0x73A5E0` の identity の裁定（#152 ⑧・V-376-2・束の最後の1件）
 

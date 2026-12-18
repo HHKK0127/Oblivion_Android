@@ -7,6 +7,40 @@ targets: 0x400, 0x693FE0, 0x401B00, 0x354, 0x401B20, 0x4AE900, 0x597540, 0x69500
 evidence: 部分確定
 created: 2026-10-23
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "# V3 報告 — 0x400-low 残存監査 (Oblivion.exe v1.2.0416)"}
+  - {target: -, status: hypothesis, text: "> マッピング: ImageBase=0x400000, .text RVA=0x1000, PointerToRawData=0x400"}
+  - {target: -, status: hypothesis, text: "> `VA = 0x400C00 + file_off` / .text 画像範囲 `0x401000`〜`0xA27C39`"}
+  - {target: -, status: hypothesis, text: "**新規の 0x400-low 誤りは 0 件。** 抽出された全候補 17 件は、生バイトの"}
+  - {target: -, status: hypothesis, text: "| 初版 | `e8(a)==0 ∧ e8(a+0x400)≥3 ∧ cc(a+0x400)` | 49 LOW / 8,878 AMBIG | **失敗**（大量のノイズ） |"}
+  - {target: -, status: hypothesis, text: "rref(a)==0 ∧ rref(a+0x400)≥1 ∧ e8(a)==0 ∧ is_funcstart(a+0x400)"}
+  - {target: -, status: hypothesis, text: "→ LOW（a が 0x400-low で、正しくは a+0x400）"}
+  - {target: -, status: hypothesis, text: "- **3 件は自前の訂正文書内**（`0x401B00` / `0x401B20` 等の旧値を「旧＝誤り」と記した箇所）→ 意図的、対象外"}
+  - {target: -, status: hypothesis, text: "| アドレス | E8呼出 (a) | E8呼出 (a+0x400) | 判定 |"}
+  - {target: -, status: hypothesis, text: "| `0x401B00`（既知の旧 0x400-low 値） | **0** | **4,826**（= `0x401F00` malloc） | **LOW として正しく検出** ✓ |"}
+  - {target: -, status: hypothesis, text: "| `0x597540` | e8(a)=0, a+0x400 が関数先頭 | `0x57AA7C` に **`jmp 0x597540`** が実在 → a は**ジャンプ先** | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "| `0x8B9500` | 同上 | `0x8B950A` が `call 0x889470` → ドキュメントの値は**呼出側のアドレス**（=0x8B9500 起点の文脈） | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "| `0x8B97A0` | 同上 | `0x88B3D4` に **`push 0x8b97a0`** が実在 | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "| `0x9ED790` | 同上 | 該当バイト列に `0xB37B88` が埋め込まれ、文脈と一致 | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "| `0x4AE990` | 同上 | `mov edx,[ecx]` → `mov eax,[edx+0x354]` → `call eax`。文書の「vt+0x354」と**完全一致** | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "`0x9FAF40`, `0x9FB000`, `0x9FB060`, `0x9FB0C0`, `0x9FB120`, `0x9FB180`, `0x9FB1E0`"}
+  - {target: -, status: hypothesis, text: "いずれも**直近に int3 のない開始点**（= `is_funcstart(a+0x400)` が成立する側）"}
+  - {target: -, status: hypothesis, text: "だが、実バイトを読むとそれぞれ `push 0xb13200` などの**シンボリック定数を積む"}
+  - {target: -, status: hypothesis, text: "### 3.3 MGEF クラステーブル（2件）— `0x693FE0` (INVI) / `0x6A6890` (SUDG)"}
+  - {target: -, status: hypothesis, text: "**INVI (`0x693FE0`) の直接証拠**:"}
+  - {target: -, status: hypothesis, text: "bytes@0x693FDC : 5e 59 c3 cc ← 直前の関数の末尾 `pop esi; pop ecx; ret` + int3 パディング"}
+  - {target: -, status: hypothesis, text: "bytes@0x693FE0 : 6a ff 68 eb 62 9d 00 64 a1 00 00 00 00 50 51 56"}
+  - {target: -, status: hypothesis, text: "push -1 / push 0x9d62eb / mov eax, fs:[0] / push eax ..."}
+  - {target: -, status: hypothesis, text: ".text imm32 参照 @ 0x9FEC10 : `push 0x693fe0`"}
+  - {target: -, status: hypothesis, text: "- `ret` + int3 が**直前に存在**し、その直後が `0x693FE0` → 実在の関数境界"}
+  - {target: -, status: hypothesis, text: "- コードから `push 0x693fe0` で**明示的に参照**されている"}
+  - {target: -, status: hypothesis, text: "→ **`0x693FE0` は正当な関数。ドキュメント正。**"}
+  - {target: -, status: hypothesis, text: "| `0x4AE900` | mid-code（`or eax,[edx]`） | 兄弟行が `0x4AE8C0` **先頭確定**（`cc` 前置、`sub esp,0x10; push esi; push edi`）。`0x4AE900` はその**関数内ダンプ開始位置**（=+0x40） | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "| `0x695000` | mid-code | 「効果クラスの ctor は `0x68C000`-`0x695000` に集中」という**範囲端**。範囲境界は関数先頭である必要なし | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "| `0x697280` | `enter`（デコード不正） | 文書は「Actor attack handler **(0x697280 area)**」＝**概略位置**と明記。`0x69BA90` の呼出元は `0x69730A`（**+0x8A**）で、まさにその area 内。セクション自体も `[部分確定]` | ドキュメント正 |"}
+  - {target: -, status: hypothesis, text: "- ポジティブコントロール `0x401B00` → 正しく LOW 検出（E8 0 vs 4,826）"}
+  - {target: -, status: hypothesis, text: "- `0x401B20` → 正しく LOW 検出（E8 0 vs 7,530 = `0x401F20` free）"}
+値表: claims.tsv#1-32, targets.tsv
 
 # V3 報告 — 0x400-low 残存監査 (Oblivion.exe v1.2.0416)
 

@@ -66,6 +66,7 @@ claims:
   - {target: 0x7FC, status: hypothesis, text: "(未確定): 配列A/B/C 役割名・idx8/9/10 リマップ理由・+0x7FC/800 と 0x7FA/7FB・0xB3CAC0 の帰属（C-7）・FUN_007b4010 の param_4 クラス（C-8）・"}
   - {target: 0x154B, status: hypothesis, text: "runtime count 厳密値（静的不可能・近似≤2,175〜6）・owner 0x154B と formType 0x21/22/1A の正式名・opcode +0x1C 残り366エントリの境界・"}
   - {target: 0066C580, status: hypothesis, text: "`FUN_0066C580` vcall+0x198 と時間系 float・fun_00530020 引数意味名・124/37 の来歴（喪失）。"}
+値表: claims.tsv#21263-21320, targets.tsv
 
 # v296_v283_v288_approval_materials.md — ai-todo #47 承認材料（v283〜v288 正典・台帳追記候補 before→after ドラフト）
 

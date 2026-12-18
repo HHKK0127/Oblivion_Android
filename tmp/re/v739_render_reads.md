@@ -125,6 +125,7 @@ claims:
   - {target: 0x5926EF, status: hypothesis, text: "- v738（`D:\\re\\v738_probe_readslots.py`, メイン試作）: capstone 線形逆アセンブルが `0x5926EF` の 1 バイト `push ecx` を落とし、`0x5926F6` を E−0x8C と誤認（±4 ずれ）。本稿は objdump のバイト列を正とし、496 命令の連続性（隙間 0）をバイト長で検算して排除。"}
   - {target: 0x8C, status: hypothesis, text: "- v739（本稿）: `[esp+X]` の値 read 41 / lea 9 / store 68 を全件化。E−0x8C は read 2 + lea 1、再 store 1。E−0x5C←0xFAD、E−0x70←−0xFAC、最終的に `edi+0x54`/`edi+0x5c`。"}
   - {target: 00592390, status: hypothesis, text: "台帳追記用: `v739 | FUN_00592390 render | D0=E−184(閉合0), read 41+lea 9, E−0x8C: read 2(0x592822 cmp / 0x592947 fild→0x58CEB0) + lea 1(0x5926FC=0x576670 arg3) + 再store 1(0x592909←E−0x2C), E−0x5C←0xFAD x(0x5923D4), E−0x70←fchs(0xFAC) y(0x5923EB)+malloc(0x592791), edi+0x54←E−0x5C / edi+0x5c←E−0x70, 検算 0x592441=E−0x84=0xFD1 / 0x592417=E−0x8C=0xFD5 / 0x5926F6=E−0x90 OK`"}
+値表: claims.tsv#40793-40909, targets.tsv
 
 # v739 — FUN_00592390（TileText render）の `[esp+X]` read 表と 0xFD5 消費判定
 

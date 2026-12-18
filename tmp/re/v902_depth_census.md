@@ -12,6 +12,7 @@ claims:
   - {target: 0xFA5, status: hypothesis, text: "6  tmp/re/v624_trait_ids_haircolor_array_pane_creator_ruling.md:29  stackingtype(0xFA5)→depth(0xFAB) の z オーダー後処理  生存（方向を明言していない）  なし"}
   - {target: 0x5c, status: hypothesis, text: "tmp/re/v744_e7c0_fidiv.md:61,73             depth の直接寄与の証拠なし、描画順は幾何 z（+0x5c）       否定 [部分確定]"}
   - {target: 0xFAB, status: hypothesis, text: "+ | depth（訂正 2026-12-14） | `0xFAB` は translate.y に `-0.008×depth` で入る（0x592764 / 0x57E8C3）。"}
+値表: claims.tsv#45894-45897, targets.tsv
 
 # v902 — depth の「手前」方向に依存する裁定の全数洗い出し（Lane 2・read-only）
 

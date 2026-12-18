@@ -149,6 +149,7 @@ claims:
   - {target: 0x980000, status: hypothesis, text: "| v184_g.txt | CRT 名台帳 0x980000-0x99B000、asin/acos/atan/tan 本体 head、fpatan/fldl2e スキャン、E8 一覧 |"}
   - {target: 0x42C798, status: hypothesis, text: "| v184_i.txt / v184_j.txt / v184_k.txt / v184_l.txt / v184_m.txt / v184_n.txt / v184_o.txt | exp 候補・BSA flags・0x42C798・mod BSA 呼出連鎖・initterm・E9 走査・matherr id スキャン・name-struct 入口（fmod/atan2/exp） |"}
   - {target: 0x42F610, status: hypothesis, text: "| v184_misc.txt / v184_misc2.txt | 0x42F610 入口検証、tan/asin/acos/atan/cos 各 wrapper のリニア逆断 |"}
+値表: claims.tsv#11722-11861, targets.tsv
 
 # v184 — 束D 音響・入力・CRT・I/O 少数残件束（F2 + O4 + s81 残9 の当該分）
 # =====================================================================================

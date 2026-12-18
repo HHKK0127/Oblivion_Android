@@ -50,6 +50,7 @@ claims:
   - {target: 0x408, status: hypothesis, text: "- port が SkillsMenu の行に `Name: 値` を描いているなら、それは**原作に対応物が無い**（原作 0x408 の行はラベル＋選択マーカーのみ）。値列を出すのは原作では StatsMenu（`stat_item_value`）であり、`#224` の SkillsMenu 移植に値列を含めるなら port 固有の追加になる。"}
   - {target: 0x408, status: hypothesis, text: "- 実装判断（値列を出すか／StatsMenu 側へ回すか）は人間が決める。本稿は「0x408 に行の値は無い」ことと「値列の正規実装＝StatsMenu `stat_item_value`」を提示するに留める。"}
   - {target: 0x408, status: hypothesis, text: "- 2026-12-04 起票（採番 v687）。依頼: SkillsMenu（`0x408`）の行の値要素と値の整形（`#224`）。"}
+値表: claims.tsv#38121-38162, targets.tsv
 
 # v687 SkillsMenu（`0x408`）の行の「値要素」（採番 v687 / 効くチケット: **#224**）
 

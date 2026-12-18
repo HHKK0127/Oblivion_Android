@@ -109,6 +109,7 @@ claims:
   - {target: 0x9EB5E0, status: hypothesis, text: "- `tmp/re/v262_gmst_register.txt`（0x9EB5E0-0x9EB880 GMST 登録窓）"}
   - {target: 0x548000, status: hypothesis, text: "- `tmp/re/v262_548_disasm.txt`（0x548000-0x548B00 生 disasm: 乗率3関数+DispositionMod）"}
   - {target: 0x5E1000, status: hypothesis, text: "- `tmp/re/v262_5e1000_disasm.txt`（0x5E1000-0x5E1400: ラッパ3+Negotiate補助）"}
+値表: claims.tsv#18791-18891, targets.tsv
 
 # V262: 原版 barter 価格式（買取り/販売）— TODO 258・依頼4（`kProvisionalSellRatio` 差し替え根拠）
 

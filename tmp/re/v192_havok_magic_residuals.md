@@ -131,6 +131,7 @@ claims:
   - {target: 0xA96D6C, status: hypothesis, text: "- vtable 0xA96D6C の直後には **\"broadphase\" / \"collectionFilter\" / \"StepUpStateOverlaps\" / \"StateAddAggs\" / \"LtUpStateFilterOnPhantoms\"** のプロファイル名群が埋め込みで隣接 [確定] → **FUN_0089A230 は hkpWorld の broadphase/フィルタ複合オブジェクトの ctor** であり、**O = hkpBroadPhase 系（W は hkpWorld）**が最有力 [推定]。"}
   - {target: 0x64, status: hypothesis, text: "- 本文の注意「+0x64 はクラス毎に意味が異なる（bhkWorld=type0x14 カウンタ vs W=オブジェクト ptr）」は追補でも維持: 0x89A230 の +0x64 は broadphase サブオブジェクトであり、bhkWorld の +0x64（0x88AF04 でゼロ）とは別物。混同しないこと。"}
   - {target: 0x400000, status: hypothesis, text: "- `probe_harness.py selftest` = **4/4 PASS**（本追補作成前）。走査は capstone 5.0.7 + pefile、VA→off = `pe.get_offset_from_rva(VA-0x400000)`。"}
+値表: claims.tsv#12865-12987, targets.tsv
 
 # v192_havok_magic_residuals.md — havok/magic/pathing 残点束（v186 R1-R10 / v188 R-1..R-7）
 

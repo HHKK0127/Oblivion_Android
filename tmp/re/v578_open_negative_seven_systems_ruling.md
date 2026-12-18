@@ -23,6 +23,7 @@ claims:
   - {target: 0x587B20, status: hypothesis, text: "| **V-579-1** | **矛盾解消の最終手**: `0x587B20` の decode（独自生成経路 or id 解決）＋ open の a2(float) 実体と float-id の byte 列走査 | **中**（V-577-1/V-576-1 を再定義して継承） |"}
   - {target: 0x53F4C0, status: hypothesis, text: "| V-579-2 | 2段形式 408対のうち UI heads（`0x53F4C0`/`0x5A3160`/`0x59ED30` 等）がどの vtable slot を叩くのかの分類（slot5=open 以外） | 低 |"}
   - {target: 0xFA2, status: hypothesis, text: "`v578_1`（282件の直前 push 即値 histogram＝0xFA2 0件・0x0C..0x32 系）／`v578_2`（push 種別分類＝**[mem] push 0件**）／**`v578_3`（2段形式408対の push histogram＝`0xFA2` 0件・UI 多数 head 一覧）**／`v578_4`（**dword `0x587D20` をファイル全体走査＝0件＝data-pointer/push-ret 経路不存在**）。全 4 本 EXIT=0（各 probe 冒頭に Test-Path assert）。"}
+値表: claims.tsv#33054-33068, targets.tsv
 
 # v578 — V-577-1 (c) の negative 完全化: 「open 成功呼び出し」が全7系統で不存在（矛盾の完全記録）（ai-todo #166 フォロー）
 

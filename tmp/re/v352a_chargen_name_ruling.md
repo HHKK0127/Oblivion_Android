@@ -49,6 +49,7 @@ claims:
   - {target: 0x5C30C0, status: hypothesis, text: "- v352_28: commit 本体 0x5C30C0 の保存先=player vtbl+0x170 obj+0xA4 [確定]"}
   - {target: 0x4028D0, status: hypothesis, text: "- v352_29: 0x4028D0=string assign・557 callers [確定]"}
   - {target: 0x438DB0, status: hypothesis, text: "- v352_30: 触发3経路 [確定]、0x438DB0=[editor+0x18] getter [確定]"}
+値表: claims.tsv#25541-25580, targets.tsv
 
 # v352 — #123 裁定: RaceSexMenu 名前入力（race_name / id=10）のエンジン側保存先
 

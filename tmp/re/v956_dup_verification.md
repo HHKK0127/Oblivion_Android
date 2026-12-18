@@ -9,6 +9,13 @@ alias_of: v184
 id_prev: v184
 created: 2026-10-29
 split: none
+claims:
+  - {target: -, status: hypothesis, text: "- `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl`。2026-10-29 12:19:28 実行）。"}
+  - {target: -, status: hypothesis, text: "- **call_targets.json キャッシュ照合 17 件**: `0x6AC210`=6（F2-7 呼出6件）/ `0x403520`=95（O4-1）/ inflate `0x7425A0`=2・`inflate_fast 0x745010`=1・`0x450550`=3（3-4）/ sin `0x986300`=69・cos `0x986000`=98・pow `0x985B70`=23・fmod `0x982BFA`=63・exp `0x9866BC`=13・tan `0x983AF0`=12・atan `0x9870A0`=9・atan2 `0x98598A`=24・asin `0x985870`=11・acos `0x986130`=18（3-3）+ GT サニティ `0x446CB0`=347・`0x401F20`=7,573。"}
+  - {target: -, status: hypothesis, text: "- **生バイト 6 件**: `call @0x65A9C6`/`@0x65AC82` → ともに `0x6AE0A0`（F2-6）/ `0x403B00` = `C6 81 D5 1B 00 00 0B`（O4-4 の mov byte [ecx+0x1BD5],0x0B）/ `0x58372F` = `push 1 / push 0x1E / mov ecx,ebx / call 0x403520`（O4-1）/ `0x6ACB14` = `cmp byte [edi+0xA6],0`（disp32 エンコード、F2-1）/ f64 `[0xA785E8]` = **1e-05**（F2-5）。"}
+  - {target: -, status: hypothesis, text: "- **disp32 全走査 4 件**: `0x1BD5` = .text 1 hit `@0x403B02` / `0xA785E8` = .text 1 hit `@0x6B6FA8`・.rdata 0・.data 0。"}
+  - {target: -, status: hypothesis, text: "- **capstone 2 件 + 既定表 1 件**: `0x6AD030..0x6ADE30` の `test ?,0x4` = **0**（F2-2）・同範囲 `[esi+0xDC]` 参照 = **24** / ResetBindings の `0x1BCA..0x1BD1` → `0x20..0x27` = 8/8（O4-6）。"}
+値表: claims.tsv#49587-49591, targets.tsv
 
 # v956_dup_verification — V172 重複実行セッションの検証記録（新規保存ファイル）
 

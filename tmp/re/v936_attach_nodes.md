@@ -89,6 +89,7 @@ claims:
   - {target: 0xb065c8, status: hypothesis, text: "- **#293 へ進んでよいか（AC ゲート判定）: 不可（停止）**。停止条件「骨格に無い slot が 3 つ超」に該当し、骨格に無い slot 名 11/16（`Head`, `Hair`, `UpperBody`, `LowerBody`, `Hand`, `Foot`, `RightRing`, `LeftRing`, `Amulet`, `Shield`, `Tail`）を一覧化した時点で停止する。`0xb065c8=-1` の 6 slot も同様に >3。"}
   - {target: 0xb065c8, status: hypothesis, text: "- 次工程に進む場合、まず上記 11 slot の扱い（別名ボーン写像 / -1 / Tail 鎖）を人間が裁定する必要がある。調査を続けるなら `0xb065c8=-1` の 6 slot の別経路を新規 RE チケットで追う。"}
   - {target: 0xb065c8, status: hypothesis, text: "**該当（停止）**。骨格（両方とも）に NiNode 名として存在しない biped slot 名は **11 個**（`Head`, `Hair`, `UpperBody`, `LowerBody`, `Hand`, `Foot`, `RightRing`, `LeftRing`, `Amulet`, `Shield`, `Tail`）で 3 つ超。加えて 0xb065c8=-1 の slot は 6 個で 3 つ超。全一覧を本節上部の陰性対照に示したため、ここで停止し先へ進まない。"}
+値表: claims.tsv#48120-48200, targets.tsv, attach_slots.tsv, biped_slots.tsv
 
 # v936 — 骨格 NIF のノード木・RACE 19 部品・ARMO biped slot のアタッチ先（Lane AC）
 
