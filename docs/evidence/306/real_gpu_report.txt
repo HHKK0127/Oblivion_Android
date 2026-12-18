@@ -57,3 +57,26 @@
 - 14:46 復元: `am force-stop`、`wm size reset`（Physical 1200x1920）、`screen_off_timeout=60000`、9 パッケージ `pm enable`、`lmkd` start、アプリ停止を確認。BSAs は残留。
 - 証跡: `retry14/retry_stop_full.log`、`retry_stop_events.log`、`startup_anr_excerpt.txt`、`round1_pre.txt`、`round1_resize.txt`、`round1_640x360.log`、`round1_afterresize_full.log`、`round1_after.txt`、`round1_kill3.txt`（なし）、`round1_now.png`、`cleanup.txt`。
 - 未確認: 裁定 14 の 3 往復は未完了。再開は起動時 ANR の扱いを含む指示待ち（#313 に起票）。
+
+## 追記 2026-12-18 15:06–15:46 — 裁定 17 改訂版の再試行（STOP: PID 変化 / 2 往復目）
+
+- 設定: 9 パッケージ disable-user、`stop lmkd`、`settings put global hide_error_dialogs 1`、`screen_off_timeout=2147483647`、`svc power stayon true`。
+- 起動〜HUD: PID **10644**。起動時 ANR なし（`round0_relevant.log` / `round0_startup.log` 相当は縮約、`startup` は確認済み）。起動後、native 1920x1200 で HUD 到達。
+  - コンソール: `settime 12` → `show1stperson` → `teleportcell 10 2` → `moverel 148 616`。`baseline_native.png`（1920x1200）と `baseline_book_native.png`（`readbook 0x00002DAB`、1920x1200）を保存。
+- **往復 1**:
+  - `wm size 640x360`（15:22:33 開始）: `MainActivity onDestroy` 15:22:34.282 → `onCreate` 15:22:34.676、`LauncherScreen initialized` 15:22:41.142、`RetroFilter::initialize(360, 640)` 15:22:41.182、`LoadingScreen hidden` 15:23:09.446。PID 10644 同一。
+  - 640x360 で Launcher `Play` → Title `New` → キャラ作成 `Done` → `Yes` → `OK` → HUD 再入場。`settime 12` / `show1stperson` / `teleportcell 10 2` / `moverel 148 616` / `readbook 0x00002DAB` / `closebook` をやり直し、`round1_640_npc.png` / `round1_640_book.png` を保存。
+  - `wm size reset`（15:36:17）: `onDestroy` 15:36:17.376 → `onCreate` 15:36:17.590、`RetroFilter::initialize(1200, 750)`、`LoadingScreen hidden` 15:36:53.214。PID 10644 同一だが回転 `ROTATION_0` の縦画面レターボックスになったため、初期 native 1920x1200 に戻すため `settings put system user_rotation 1` を実行。
+  - 回転（15:37:57）で追加の Activity 再生成（同一 PID 10644、`RetroFilter::initialize(1920, 1200)`）。native 1920x1200 で `Play` → `New` → `Done` → `Yes` → `OK` → HUD 再入場し、5 コマンド + `readbook` + `closebook` を再実施（`round1_up_npc.png` / `round1_up_book.png`）。
+  - 往復 1 全体: `0x501=0 / GL error=0 / Fatal signal=0 / FATAL EXCEPTION=0 / ANR=0`、PID 10644 同一。ただし `wm size reset` と回転で別々に 2 回 Activity 再生成が発生。
+- **往復 2（停止）**:
+  - `wm size 640x360` 実行。15:42:37.732 に最初の override config、15:42:39.893 に 640x360 override。15:42:45.826 に
+    `ANR in Window{460f987 u0 com.example.oblivion/...}. Reason:Input dispatching timed out ... Waited 5000ms for FocusEvent(hasFocus=true)`
+    （`am_anr` 15:42:45.853）。
+  - 最初の override から 8.094 秒、640x360 override から 5.933 秒。ANR 検知時に `kill -3 10644` を実行し main スタックを採取（3 つの ANR ログ行を別カウントしたため計 3 回 `kill -3`。完全版 trace は `retry17/round2_down_anr2_anr_2026-12-18-15-42-45-888.txt`、抽出は `round2_down_main_stack.txt`）。
+    - main スレッドは `android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789)` で `GLThreadManager` のロック待ち（`Object.wait`）。
+  - 15:42:48.987 `am_kill [0,10644,com.example.oblivion,0,user request after error,486928]`、15:42:52.152 `am_proc_died [0,10644,...]`。**PID 10644 が終了**したため停止条件「PID 変化」に該当し、検証を中断。
+  - `0x501=0 / GL error=0 / Fatal signal=0 / FATAL EXCEPTION=0`（停止時点）。`hide_error_dialogs=1` により ANR ダイアログが出ず自動終了（`user request after error`）した可能性があるが未確認。
+- **復元（15:46）**: `am force-stop`、`wm size reset`、`settings delete global hide_error_dialogs`（null）、`screen_off_timeout=60000`、`user_rotation=0`、`stay_on_while_plugged_in=15`、9 パッケージ enabled、`lmkd` start、アプリ停止を確認（`retry17/cleanup.txt`）。BSAs は残留。
+- 証跡: `docs/evidence/306/retry17/`（`baseline_native.png`、`baseline_book_native.png`、`round1_*_relevant.log`、`round1_640_npc.png`、`round1_640_book.png`、`round1_up_npc.png`、`round1_up_book.png`、`round2_down_relevant.log`、`round2_down_kill3.txt`、`round2_down_main_stack.txt`、ANR trace、`round2_down_summary.txt`、`cleanup.txt`、dumpsys 各回）。
+- 未実施: 往復 2 の復帰 / 往復 3 / after3_native.png / 画素比較。裁定 17 の 3 往復は未完了。

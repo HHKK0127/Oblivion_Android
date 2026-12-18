@@ -14,3 +14,6 @@
 - 再試行（裁定 14）: `retry14/`（`startup_anr_excerpt.txt`、`retry_stop_full.log`、`round1_now.png`、`cleanup.txt`）
 
 端末設定（一時無効化パッケージ・lmkd・wm size・screen_off_timeout）は停止後に復元済み。BSAs は `/sdcard/OblivionData` とアプリ `files/data` に残留。
+
+
+2026-12-18 追記（裁定 17）: 改訂版の再試行は往復 1（native 1920x1200 → 640x360 → native、PID 10644 同一、ANR=0、0x501=0）を完了後、往復 2 の `wm size 640x360` で入力ディスパッチ ANR（15:42:45.826、`Waited 5000ms for FocusEvent`）→ `am_kill ... user request after error`（15:42:48.987）→ PID 10644 終了（15:42:52.152）。停止条件「PID 変化」で停止。端末設定は復元済み。証跡は `retry17/` と `real_gpu_report.txt` 追記。

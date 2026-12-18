@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (8) — 裁定 15 push / CI 緑・#306 裁定 17 再試行 STOP（往復 2 で ANR→PID 消滅）
+
+- **push / CI**: `fd0d156a`（B 第3パス）と `d650f85b`（STATE・#306 証跡）を push。`origin==HEAD==d650f85b`、`tsumugi sync --apply` は `added=0`（max 313 / count 486）。**Android CI run 830 success / Real-data gates run 369 success**。B 第3パスの追加 2 変換（比較キーの直線引用符除去、v306 の埋め込み TSV 継続行切り離し）は裁定どおり保存 text 不変・残差同一ファイル限定で追認済み。
+- **#306 裁定 17 再試行（停止）**: 端末 `G0011K0602760BPN`、PID 10644、設定（9 パッケージ disable-user / `lmkd` stop / `hide_error_dialogs=1` / `screen_off_timeout=2147483647` / stayon true）。
+  - 起動時 ANR なし。native 1920x1200 で baseline 2 領域（`baseline_native.png` / `baseline_book_native.png`）を取得。
+  - 往復 1: `wm size 640x360`（15:22:33）で Activity 再生成・`RetroFilter::initialize(360,640)`、PID 10644 同一・ANR=0・0x501=0・GL error=0・Fatal=0。640x360 で HUD 再入場、5 コマンド・`readbook`・`closebook` 実施。`wm size reset` は縦画面（`RetroFilter::initialize(1200,750)`）になったため `settings put system user_rotation 1` で 1920x1200 に戻し（追加 Activity 再生成、PID 同一・ANR=0・0x501=0）、native で再入場・コマンド・`readbook`・`closebook` を実施。
+  - 往復 2: `wm size 640x360` 実行後、15:42:45.826 に `ANR in Window ... Input dispatching timed out ... Waited 5000ms for FocusEvent(hasFocus=true)`（最初の override 15:42:37.732 から 8.094 秒、640x360 override 15:42:39.893 から 5.933 秒）。検知時 `kill -3 10644` で main スタック採取（`GLSurfaceView$GLThread.onWindowResize` で `GLThreadManager` 待ち。ANR ログ 3 行を別カウントしたため 3 回送信）。15:42:48.987 `am_kill ... user request after error`、15:42:52.152 `am_proc_died` で **PID 10644 消滅**。停止条件「PID 変化」に該当し停止。
+  - 復元: `am force-stop`、`wm size reset`、`settings delete global hide_error_dialogs`、`screen_off_timeout=60000`、`user_rotation=0`、`stay_on_while_plugged_in=15`、9 パッケージ enabled、`lmkd` start。BSAs 残留。証跡 `docs/evidence/306/retry17/`、`real_gpu_report.txt` 追記。未実施: 往復 2 復帰・往復 3・after3_native / 画素比較。
+  - 未確認: `hide_error_dialogs=1` により ANR ダイアログが出ず `user request after error` で自動終了した可能性。
+
 ## 2026-12-18 (7) — 裁定 15 B 第3パス・P1 push・#313 起票・#306 再試行停止
 
 - **B 初期 push / P1 push**: `8c2b05dc`（B 初期: mapped 36,672 / backfill 14,085）を push し、`tsumugi sync --apply` は `added=0`（max 313 / count 485）。続けて `8a198641`（P1 `v1001_code_targets.tsv` 31,894 行、`v1001_refuted_detail.md`、`p1_extract.log`、`b_breakdown_check.log`）を commit/push。CI は `8a198641` で **Android CI run 829 success / Real-data gates run 368 success**。`docs/evidence/308/b_breakdown_check.log` で初期 B の 4 値（mapped 36,672 + target_missing 14,085 + duplicate 0 + malformed 0 = 50,757）と未消費 corpus claims 12 件を確認。

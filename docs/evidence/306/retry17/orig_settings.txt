@@ -1,0 +1,4 @@
+wm=Physical size: 1200x1920
+timeout=60000
+hide=null
+stayon=15

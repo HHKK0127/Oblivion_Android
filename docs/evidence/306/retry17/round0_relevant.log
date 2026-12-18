@@ -1,0 +1,5 @@
+### round0_closebook.log
+12-18 15:21:13.696 I/ConsoleInputBridge(10644): Debug console opened
+12-18 15:21:31.094 I/ConsoleInputBridge(10644): Console command: closebook
+12-18 15:21:31.094 I/JNI_Bridge(10644): nativeExecuteConsoleCommand: closebook
+12-18 15:21:33.353 I/ConsoleInputBridge(10644): Debug console closed

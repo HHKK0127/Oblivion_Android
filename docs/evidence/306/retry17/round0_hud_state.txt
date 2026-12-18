@@ -1,0 +1,3 @@
+10644
+  mCurrentFocus=Window{41657a6 u0 com.example.oblivion/com.example.oblivion.MainActivity}
+Failed to write while dumping service window: Broken pipe

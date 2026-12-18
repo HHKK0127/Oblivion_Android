@@ -1,0 +1,20 @@
+Deleted 1 rows
+lmkd         13376     1   10907444   4288 do_epoll_wait       0 S lmkd
+Physical size: 1200x1920
+null
+60000
+0
+app_stopped
+com.google.android.gms=enabled
+com.android.vending=enabled
+com.google.android.googlequicksearchbox=enabled
+com.google.android.apps.wellbeing=enabled
+com.google.android.setupwizard=disabled
+jp.snowlife01.android.rotationcontrolpro=enabled
+com.android.launcher3=enabled
+com.android.inputmethod.latin=enabled
+bitpit.launcher=enabled
+Package com.google.android.setupwizard new state: enabled
+rc=0
+stayon=15
+stayon_after=15

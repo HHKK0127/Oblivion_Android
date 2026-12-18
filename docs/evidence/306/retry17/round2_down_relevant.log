@@ -1,0 +1,24 @@
+### round2_down.log
+12-18 15:42:37.732 I/WindowManager( 1206): Override config changes=20000d80 {1.0 ?mcc0mnc [ja] ldltr sw240dp w240dp h427dp 240dpi smll port night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 360, 640) mAppBounds=Rect(0, 0 - 360, 640) mMaxBounds=Rect(0, 0 - 360, 640) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.283 fontWeightAdjustment=0} for displayId=0
+12-18 15:42:38.933 I/MainActivity(10644): onDestroy - cleaning up audio
+12-18 15:42:39.439 I/MainActivity(10644): === onCreate called ===
+12-18 15:42:39.848 I/RetroFilter(10644): RetroFilter cleanup complete
+12-18 15:42:39.849 I/RetroFilter(10644): RetroFilter cleanup complete
+12-18 15:42:39.860 I/WindowManager( 1206): Display id=0 rotation changed to 0 from 1, lastOrientation=0 userRotationMode=1 userRotation=1 lastSensorRotation=3
+12-18 15:42:39.893 I/WindowManager( 1206): Override config changes=20000480 {1.0 ?mcc0mnc [ja] ldltr sw240dp w427dp h240dp 240dpi smll land night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 640, 360) mAppBounds=Rect(0, 0 - 640, 360) mMaxBounds=Rect(0, 0 - 640, 360) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.298 fontWeightAdjustment=0} for displayId=0
+12-18 15:42:45.826 I/WindowManager( 1206): ANR in Window{460f987 u0 com.example.oblivion/com.example.oblivion.MainActivity}. Reason:Input dispatching timed out (460f987 com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+12-18 15:42:45.853 I/am_anr  ( 1206): [0,10644,com.example.oblivion,816430662,Input dispatching timed out (460f987 com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).]
+12-18 15:42:46.586 D/Audio3D (10644): Listener position set: (0.00, 1.70, 0.00)
+12-18 15:42:46.622 D/Renderer(10644): LauncherScreen created (Oblivion Authentic Launcher)
+12-18 15:42:46.622 I/Renderer(10644): LauncherScreen initialized
+12-18 15:42:46.622 I/Renderer(10644): LauncherScreen initialized
+12-18 15:42:46.662 I/RetroFilter(10644): ===== RetroFilter::initialize(360, 640) =====
+12-18 15:42:47.373 I/GameRenderer(10644): === onSurfaceChanged: 360x640 ===
+12-18 15:42:47.382 I/GameRenderer(10644): === onSurfaceChanged: 640x360 ===
+12-18 15:42:48.878 E/ActivityManager( 1206): ANR in com.example.oblivion (com.example.oblivion/.MainActivity)
+12-18 15:42:48.987 I/am_kill ( 1206): [0,10644,com.example.oblivion,0,user request after error,486928]
+12-18 15:42:49.119 D/WallpaperService( 1491): onSurfaceChanged(android.service.wallpaper.WallpaperService$Engine$1@8b5eeb2, 2, 1920, 1920): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@3dd0e03
+12-18 15:42:49.123 D/WallpaperService( 1491): onSurfaceChanged(android.service.wallpaper.WallpaperService$Engine$1@8b5eeb2, 2, 1920, 1920): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@3dd0e03
+12-18 15:42:52.152 I/am_proc_died( 1206): [0,10644,com.example.oblivion,0,2]
+12-18 15:42:55.509 I/WindowManager( 1206): Display id=0 rotation changed to 1 from 0, lastOrientation=-1 userRotationMode=1 userRotation=1 lastSensorRotation=3
+12-18 15:42:58.234 I/WindowManager( 1206): Override config changes=20000480 {1.0 ?mcc0mnc [ja] ldltr sw240dp w240dp h427dp 240dpi smll port night finger -keyb/h/h -nav/h winConfig={ mBounds=Rect(0, 0 - 360, 640) mAppBounds=Rect(0, 0 - 360, 640) mMaxBounds=Rect(0, 0 - 360, 640) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.313 fontWeightAdjustment=0} for displayId=0

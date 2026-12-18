@@ -21,3 +21,6 @@ result: reconnect was transient (adb devices briefly showed G0011K0602760BPN the
 
 === update 2026-12-18T15:00:09+09:00 ===
 retry14 (ruling 14): STOP at startup ANR PID 9285 14:38:40.657 am_anr FocusEvent 5020ms (not resize-origin). Erroneous follow-up PID 9445 wm size 640x360 had ANR=0, 0x501=0, Activity recreated (onDestroy/onCreate, PID same), excluded. Device restored: wm size reset 1200x1920, screen_off_timeout 60000, 9 packages enabled, lmkd running, app stopped. BSA data remains.
+
+=== update 2026-12-18T15:48:35+09:00 ===
+retry17 (ruling 17): round1 native->640x360->native completed (PID 10644 same; ANR=0; 0x501=0; GLerror=0; Fatal=0; readbook/closebook at both). Round2 wm size 640x360: allowed-window ANR 15:42:45.826 FocusEvent 5000ms; main stack captured (GLThread.onWindowResize wait); am_kill user request after error 15:42:48.987; PID 10644 died 15:42:52.152 -> STOP (PID change). Device restored (wm reset, hide_error_dialogs deleted, timeout 60000, user_rotation 0, 9 packages enabled, lmkd running, app stopped).

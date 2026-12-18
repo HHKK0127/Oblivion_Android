@@ -1,0 +1,12 @@
+  * Task{b3598ed #52 type=standard A=10168:com.example.oblivion U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{88312580 u0 com.example.oblivion/.MainActivity t52}
+    * Hist  #0: ActivityRecord{88312580 u0 com.example.oblivion/.MainActivity t52}
+      packageName=com.example.oblivion processName=com.example.oblivion
+      app=ProcessRecord{bf05370 10644:com.example.oblivion/u0a168}
+      Intent { flg=0x10000000 xflg=0x4 cmp=com.example.oblivion/.MainActivity }
+      rootOfTask=true task=Task{b3598ed #52 type=standard A=10168:com.example.oblivion}
+      taskAffinity=10168:com.example.oblivion
+      mActivityComponent=com.example.oblivion/.MainActivity
+      baseDir=/data/app/~~varvBMHPFoGyR9jkE01SDw==/com.example.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/base.apk
+      dataDir=/data/user/0/com.example.oblivion
+      windows=[Window{7ca4460 u0 com.example.oblivion/com.example.oblivion.MainActivity}]

@@ -1,0 +1,30 @@
+--- ANR 1 t=15:42:46
+12-18 15:42:45.826 I/WindowManager( 1206): ANR in Window{460f987 u0 com.example.oblivion/com.example.oblivion.MainActivity}. Reason:Input dispatching timed out (460f987 com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+Fri Dec 18 15:42:46 JST 2026
+KILL3_RC=0
+total 1484
+-rw------- 1 system system    385 2026-12-18 15:42 anr_2026-12-18-15-42-45-888
+-rw------- 1 system system    120 2026-12-18 15:42 temp_anr_6630197047022328446.txt
+-rw------- 1 system system 757200 2026-12-18 14:38 anr_2026-12-18-14-38-40-784
+-rw------- 1 system system 752761 2026-12-18 14:01 anr_2026-12-18-14-01-04-978
+
+--- ANR 2 t=15:42:49
+12-18 15:42:45.853 I/am_anr  ( 1206): [0,10644,com.example.oblivion,816430662,Input dispatching timed out (460f987 com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).]
+Fri Dec 18 15:42:48 JST 2026
+KILL3_RC=0
+total 2316
+-rw------- 1 system     system 753138 2026-12-18 15:42 anr_2026-12-18-15-42-45-888
+-rw-rw---- 1 tombstoned system 102836 2026-12-18 15:42 trace_00
+-rw------- 1 system     system 757200 2026-12-18 14:38 anr_2026-12-18-14-38-40-784
+-rw------- 1 system     system 752761 2026-12-18 14:01 anr_2026-12-18-14-01-04-978
+
+--- ANR 3 t=15:42:51
+12-18 15:42:48.878 E/ActivityManager( 1206): ANR in com.example.oblivion (com.example.oblivion/.MainActivity)
+Fri Dec 18 15:42:51 JST 2026
+KILL3_RC=1
+total 2316
+-rw------- 1 system     system 753138 2026-12-18 15:42 anr_2026-12-18-15-42-45-888
+-rw-rw---- 1 tombstoned system 102836 2026-12-18 15:42 trace_00
+-rw------- 1 system     system 757200 2026-12-18 14:38 anr_2026-12-18-14-38-40-784
+-rw------- 1 system     system 752761 2026-12-18 14:01 anr_2026-12-18-14-01-04-978
+
