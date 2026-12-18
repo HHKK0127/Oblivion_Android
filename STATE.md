@@ -2,6 +2,27 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (4) — 裁定 9/10: 第1/2層 子の 8 主張未満畳み込み（28→20）・台帳 alias_of/created 列
+
+- **前提 CI**: `51e55bcb` の Android CI run 825 success / Real-data gates run 364 success を確認済み（ゲート通過後に実施・commit）。
+- **裁定 9 併合（`dacfcd07`）**:
+  - 8 主張未満の子を直前兄弟へ 1 回転で併合。子 28 → 20、void 8。
+    - `v904`: 8→7, `v973`(4)→`v972` (`v972`=15)
+    - `v944`: 5→4, `v988`(6)→`v987` (`v987`=15)
+    - `v521`: 2→1, `v990`(1)→`v989` (`v989`=17)
+    - `v779`: 2→1, `v992`(3)→`v991` (`v991`=10)
+    - `v284`: 3→1, `v993`(0)/`v995`(1)→`v994` (`v994`=9; `v993` は先頭子で直前兄弟なし→後続 `v994` へ)
+    - `v347`: 2→1, `v997`(0)→`v996` (`v996`=9)
+    - `v349`: 2→1, `v999`(0)→`v998` (`v998`=8)
+    - `v928`: 4→4（対象なし）
+  - 裁定 9 列挙 6 件に加え同条件の `v973`(4)・`v988`(6) を追加検出して併合。`v991`(7) は `v992` を吸収して 10 主張。併合後 active 子は全件 >=8 主張、併合結果最大 17（<=60 の据え置き条件非該当）。
+  - void 8 ファイルは削除。hub `children` 更新・refuted 索引の子 id 張替（行数一致: v904=1/v928=1/v944=2/他0）。本文パーティション総バイト一致 8 hub 全件（9542/30227/53004/6745/8364/7874/3811/3644 B）。
+- **裁定 10 台帳**:
+  - `tmp/re/_ids/ledger.tsv` 列を `id, filename, kind, state, owner, alias_of, created` に拡張（824 行）。void 8 行は state=void / alias_of=併合先。`created` は current path の最初の commit 日時（ISO 8601、欠落 0）。
+  - `next.txt` は `v1000` / `x006` のまま（v1000 以降 4 桁、既存 3 桁維持）。
+- **検証**: `python3 scripts/precheck.py` EXIT=0（WARN は他レーン `renderer.cpp` のみ）、corpus 814 件 frontmatter failures 0、`scripts/test_precheck_v2.py` ALL PASS。証跡 `docs/evidence/308/ruling9_merge_partition.md` / `ruling9_merge_acceptance.log` / `ruling9_merge_precheck.log`。`v971_split_plan.tsv` の 8 行を最終子数（7/4/4/1/1/1/1/1）へ更新。
+- **未確認 / 次**: `dacfcd07` 等の最新 push 後 CI は未確認。§2a（`docs/data/` 6 TSV・値表行・冪等性/参照整合テスト）・§2b は未着手。
+
 ## 2026-12-18 (3) — 裁定 8: 第1層 3 件 + 第2層 5 件を H2 節分割（v904 単独試作 → 残り 7 件、子 28）
 
 - **裁定 / 方式**:
