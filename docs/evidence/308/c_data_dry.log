@@ -1,0 +1,87 @@
+# c_data_dry.log — C dry-run: scripts/gen_data_tsv.py (2026-12-18)
+$ python3 scripts/gen_data_tsv.py --dry-run --json
+{
+ "dest": "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/tmp/re/_data_dry",
+ "dry_run": true,
+ "files": {
+  "anim_groups.tsv": {
+   "bytes": 3504,
+   "lines": 44,
+   "sha256": "d07adc0130a50ad61882259364f29c2082b763eea6506c48797f65640a138662"
+  },
+  "attach_slots.tsv": {
+   "bytes": 1069,
+   "lines": 17,
+   "sha256": "8e96e7e027d2a481b5d337d19d0bc39915e79efe186173a75831770f3c1ba3a0"
+  },
+  "biped_slots.tsv": {
+   "bytes": 1230,
+   "lines": 17,
+   "sha256": "38e00969b6b325211d5755310e2db1671ef7f51963cfdd7e85b4956c62c81a30"
+  },
+  "facegen_sliders.tsv": {
+   "bytes": 5516,
+   "lines": 91,
+   "sha256": "e41c632852e4ced8e8b3b71c73a3e1d61422b7168db4f6c0d9d061c4b43ca2da"
+  },
+  "gmst_names.tsv": {
+   "bytes": 238759,
+   "lines": 2305,
+   "sha256": "717e53b919eb3b15573baf6559e4eb3b1577edf6183a1e92ae806fee39e04a3a"
+  },
+  "user_traits.tsv": {
+   "bytes": 946,
+   "lines": 11,
+   "sha256": "4438c276039bd30e1b7ffd695c3ab8d5620fe0cbe25fca7652c83379e6a8a433"
+  }
+ },
+ "limit_bytes": 20971520,
+ "total_bytes": 251024
+}
+$ python3 scripts/gen_data_tsv.py --check --out tmp/re/_data_dry
+gen_data_tsv: CHECK OK (tmp/re/_data_dry, 6 files, 251024 bytes)
+$ python3 scripts/gen_data_tsv.py --dry-run --json (second run)
+{
+ "dest": "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/tmp/re/_data_dry",
+ "dry_run": true,
+ "files": {
+  "anim_groups.tsv": {
+   "bytes": 3504,
+   "lines": 44,
+   "sha256": "d07adc0130a50ad61882259364f29c2082b763eea6506c48797f65640a138662"
+  },
+  "attach_slots.tsv": {
+   "bytes": 1069,
+   "lines": 17,
+   "sha256": "8e96e7e027d2a481b5d337d19d0bc39915e79efe186173a75831770f3c1ba3a0"
+  },
+  "biped_slots.tsv": {
+   "bytes": 1230,
+   "lines": 17,
+   "sha256": "38e00969b6b325211d5755310e2db1671ef7f51963cfdd7e85b4956c62c81a30"
+  },
+  "facegen_sliders.tsv": {
+   "bytes": 5516,
+   "lines": 91,
+   "sha256": "e41c632852e4ced8e8b3b71c73a3e1d61422b7168db4f6c0d9d061c4b43ca2da"
+  },
+  "gmst_names.tsv": {
+   "bytes": 238759,
+   "lines": 2305,
+   "sha256": "717e53b919eb3b15573baf6559e4eb3b1577edf6183a1e92ae806fee39e04a3a"
+  },
+  "user_traits.tsv": {
+   "bytes": 946,
+   "lines": 11,
+   "sha256": "4438c276039bd30e1b7ffd695c3ab8d5620fe0cbe25fca7652c83379e6a8a433"
+  }
+ },
+ "limit_bytes": 20971520,
+ "total_bytes": 251024
+}
+$ python3 scripts/test_gen_data_tsv.py
+PASS positive: counts={'biped_slots.tsv': 16, 'attach_slots.tsv': 16, 'anim_groups.tsv': 43, 'facegen_sliders.tsv': 90, 'user_traits.tsv': 10, 'gmst_names.tsv': 2304} total_bytes=251024
+PASS neg_missing_source: missing source file: /tmp/data_tsv_test_gqjyvk7i/s50_gmst_rows3.json
+PASS neg_row_count_mismatch: user_traits expected 10 rows, got 9
+PASS neg_size_limit: output size 251024 exceeds limit 1024
+DATA TSV NEGATIVE CONTROLS: ALL PASS
