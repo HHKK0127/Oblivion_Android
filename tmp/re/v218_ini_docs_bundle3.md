@@ -180,7 +180,7 @@ site-pattern 抽出では検出不能＝補遺対象。
 
 v208 §1.4 は `W/H/Screen/X/Y/Shaders`:Display `Joystick/Keyboard/Mouse`:Controls `Buffer/Enable`:General
 等の未参照（dword 参照 0）`Key:Section` リテラル 17 件を「INI ファイル解析時の動的マッチングに使われる可能性」
-として残点化した（v51/v160 系 INI パーサとの接続未調査）。
+として残点化した（v051/v160 系 INI パーサとの接続未調査）。
 
 ### 3-1 EXE 実測（`v218_3.py` / `v218_3b.py`）
 
@@ -190,7 +190,7 @@ v208 §1.4 は `W/H/Screen/X/Y/Shaders`:Display `Joystick/Keyboard/Mouse`:Contro
 | `GetPrivateProfileStringA`(IAT 0xA280B4) の呼出し（FF15 パターン） | **4 箇所すべて ReadOne 内**（0x4A88A7 / 0x4A894A / 0x4A8999 / 0x4A8A16） |
 | `GetPrivateProfileIntA`(0xA280E4) の呼出し | 5 箇所 = ReadOne 内 3（0x4A88D9 / 0x4A8A8D / 0x4A8AAD）＋ 0x40DFCE（INI バックエンド初期化）＋ 0x53AC86（パス読込: `push 0xA566D0` `push 0xA566C8` の固定リテラル） |
 | `WritePrivateProfileStringA`(0xA280B0) の呼出し | 2 箇所 = WriteOne(0x4A879D) ＋ パス書出(0x53AD9E、同じく固定リテラル） |
-| ReadOne(0x4A8800) の name 処理 | `call 0x4A78D0`(type 判定) → `call 0x4A8430`(section 抽出) → `call 0x4A8480`(key 抽出) → **登録済み entry->name を ':' 分割した (section,key) で GPP を叩く**（v51 §4.4 と一致） |
+| ReadOne(0x4A8800) の name 処理 | `call 0x4A78D0`(type 判定) → `call 0x4A8430`(section 抽出) → `call 0x4A8480`(key 抽出) → **登録済み entry->name を ':' 分割した (section,key) で GPP を叩く**（v051 §4.4 と一致） |
 | LoadAll(0x4A85A0) | `[edi+0x108]`(hkey/セッション) チェック → `lea esi,[edi+0x10C]` → **登録リスト走査**（`[esi]` entry → `vt+0x10`(ReadOne) thiscall → `[esi+4]` 次へ）。**ファイル側キー列挙は存在しない**（SectionNames 未インポートのため構造上不可能） |
 | 17 リテラルの imm32 参照 | 全 11 件代表で **0 件**（v208 の refs=0 と一致）。`W:Display` 等の実体は **`iSize W:Display`(0xA3E304) / `iSize H:Display`(0xA3E314) / `bFull Screen:Display`(0xA3E344) / `iLocation X:Display`(0xA3E35C) / `iLocation Y:Display`(0xA3E370) / `bUse Shaders:Display`(0xA3E3C8) 等の登録済み文字列の +N 先頭**（`.rdata` クラスタ 0xA3E2F0–0xA3E434 で実測）。`Joystick:Controls` = `bUse Joystick:Controls`(0xA2FB18)+5、`Keyboard:Controls` = `bBackground Keyboard:Controls`(0xA2FB30)+12、`Mouse:Controls` = `bBackground Mouse:Controls`(0xA2FB50)+12（Controls クラスタ 0xA2FAF8–0xA2FB6C 実測、`v218_4e.py`）。`Buffer:General`(0xA37857/0xA37877)・`Enable:General`(0xA388E5) も上位キーの部分列 |
 
@@ -205,7 +205,7 @@ GetPrivateProfile*(section,key,default=現行値) を叩く」登録駆動（reg
    エンジンには一切届かない**（ReadOne に来ない）— v210 §2.3 の結論を読込パス側からも裏固め。
 2. 17 件の「未参照リテラル」は独立したキーではなく、**登録済み `Key:Section` 文字列の部分列（+N スタート）**。
    INI ファイルのキー照合に関与しない**走査上の副産物**（v208 の `(c) 登録外` 分類は正しい）。
-3. フォールバックは **ファイル単位**（`Oblivion_default.ini` → `Oblivion.ini` への CopyFileA、v51 §3）
+3. フォールバックは **ファイル単位**（`Oblivion_default.ini` → `Oblivion.ini` への CopyFileA、v051 §3）
    であり、キー単位の動的フォールバックは無い。
 
 ## 項4. Controls 表記差 2 件の互換方針裁定（解明・エンジンは**空白なし**を正とする）
@@ -257,9 +257,9 @@ GetPrivateProfile*(section,key,default=現行値) を叩く」登録駆動（reg
 | `D:\Cargo\Ghidra\temp\OblivionStandalone.exe` と `Oblivion_Steam版\Oblivion.exe` の SHA-256 | **完全一致**（ともに `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`, 7,898,624 B）＝ **同一バイナリのリネームコピー**。母集団の実体差は**存在しない** |
 | `copilot_ini_crosscheck2.md` の "A nodes: 572 / 38 sections" | **単一コンテナ 0xB07BF0 のみ**のノード数。ヘッダ自体が `OblivionStandalone.exe registry 0x00B07BF0` と明記（crosscheck2 L5-8） |
 | `copilot_ini_registries.txt` ヘッダ（Standalone 側走査） | `registry 0x00B07BF0 : 557 nodes, 36 sections` ＋ `skipped: bad section: bLightAttenuatio 12` ＋ `skipped: unresolvable name 3` → **557+12+3 = 572**（crosscheck2 の 572 と一致） |
-| `v91_ini_defaults.csv`（Steam 側） | 635 行 = **0xB07BF0: 572 + 0xB11C40: 62 + 0xB07D28: 1**（3 コンテナ合計、40 セクション）。コンテナ 0xB07BF0 の 572 は Standalone と**同一数** |
+| `v091_ini_defaults.csv`（Steam 側） | 635 行 = **0xB07BF0: 572 + 0xB11C40: 62 + 0xB07D28: 1**（3 コンテナ合計、40 セクション）。コンテナ 0xB07BF0 の 572 は Standalone と**同一数** |
 | rel1 の "595 キー" | **635 行の bare キー名ユニーク数**。`fBlurRadius`/`sBody` 等 30 キーが複数セクション（BlurShader/HDR/HDRInterior、DEFAULT/HIT/QUADHIT）に重複出現し 40 行が重複 → 635−40 = **595**（`v218_5c.py` 実測: distinct bare = 595, dup keys = 30, extra rows = 40） |
-| 545 共通キーの node VA 突合（Standalone registries.txt vs Steam v91） | **不一致 0 件**（同一バイナリの必然） |
+| 545 共通キーの node VA 突合（Standalone registries.txt vs Steam v091） | **不一致 0 件**（同一バイナリの必然） |
 
 ### 5-2 判定（差分の性質）
 
@@ -267,7 +267,7 @@ GetPrivateProfile*(section,key,default=現行値) を叩く」登録駆動（reg
    - **572** = コンテナ 0xB07BF0 のノード数（＝crosscheck2/registries.txt の走査範囲。ヘッダの skipped 12+3 を含む総登録数）
    - **595** = 3 コンテナ 635 ノードから bare キー名のセクション跨り重複 40 行を除いたユニーク名数（rel1 のキー結合母集団）
    - 両者を並べるときは「635 ノード（3 コンテナ）/ 595 ユニーク bare 名 / うち 0xB07BF0=572」と**単位を明示**すること。
-2. **`fQuestScriptDelayTime` は Standalone にも登録済み**（registries.txt `[MAIN]` 行: `node=0x00B09E28 site=0x009E39F2`、Steam v91 と同一）。crosscheck2 に現れる「差分」の正体は**セクション帰属のずれ**である:
+2. **`fQuestScriptDelayTime` は Standalone にも登録済み**（registries.txt `[MAIN]` 行: `node=0x00B09E28 site=0x009E39F2`、Steam v091 と同一）。crosscheck2 に現れる「差分」の正体は**セクション帰属のずれ**である:
    - エンジン側 name = `fQuestScriptDelayTime`（**':' 無し** → ReadOne 分割ヘルパ 0x4A8430 の既定セクション **MAIN**(0xA404C4) 扱い）
    - 同梱 `Oblivion_default.ini` 側 = `[General]` セクション
    - → crosscheck2 のキー結合（セクション名一致が条件）では **only-in-A(MAIN) と only-in-B([General]) に同時に出現**（crosscheck2 L271 と L406）＝**同一キーが二重計上される結合アーティファクト**。
@@ -276,11 +276,11 @@ GetPrivateProfile*(section,key,default=現行値) を叩く」登録駆動（reg
 
 before:
 ```
-4. **母集団差の明문화**: `copilot_ini_crosscheck2.md` は `OblivionStandalone.exe`（572 node / 38 セクション）、`v91_ini_defaults.csv` は Steam 版（595 キー / 39 セクション）。`fQuestScriptDelayTime` が Steam では登録済み・Standalone では未登録であることなど、**2成果物の突合には母集団差の注記が要る**。
+4. **母集団差の明문화**: `copilot_ini_crosscheck2.md` は `OblivionStandalone.exe`（572 node / 38 セクション）、`v091_ini_defaults.csv` は Steam 版（595 キー / 39 セクション）。`fQuestScriptDelayTime` が Steam では登録済み・Standalone では未登録であることなど、**2成果物の突合には母集団差の注記が要る**。
 ```
 after:
 ```
-4. **母集団差の明一部（V218 訂正）**: Standalone と Steam の EXE は **SHA-256 完全一致の同一バイナリ**であり「fQuestScriptDelayTime が Steam では登録済み・Standalone では未登録」は**誤り**（同一 binary なので両側とも登録済み、node 0x00B09E28 / site 0x009E39F2）。数値差の正体は計測単位: crosscheck2 の **572 = 単一コンテナ 0xB07BF0**（557 listed + skipped 12 bLightAttenuation + 3 unresolvable）、v91 の **635 = 3 コンテナ**（572+62+1）、rel1 の **595 = 635 行の bare 名ユニーク数**（セクション跨り重複 40 行を除く）。crosscheck2 の fQuestScriptDelayTime が only-in-A(MAIN) と only-in-B([General]) に両出するのは、エンジン name が ':' 無しで既定 MAIN 扱い・ファイルは [General] 配置という**セクション帰属の結合アーティファクト**。2 成果物を突合するときは「コンテナ範囲」と「bare 名かどうか」の注記が必須。
+4. **母集団差の明一部（V218 訂正）**: Standalone と Steam の EXE は **SHA-256 完全一致の同一バイナリ**であり「fQuestScriptDelayTime が Steam では登録済み・Standalone では未登録」は**誤り**（同一 binary なので両側とも登録済み、node 0x00B09E28 / site 0x009E39F2）。数値差の正体は計測単位: crosscheck2 の **572 = 単一コンテナ 0xB07BF0**（557 listed + skipped 12 bLightAttenuation + 3 unresolvable）、v091 の **635 = 3 コンテナ**（572+62+1）、rel1 の **595 = 635 行の bare 名ユニーク数**（セクション跨り重複 40 行を除く）。crosscheck2 の fQuestScriptDelayTime が only-in-A(MAIN) と only-in-B([General]) に両出するのは、エンジン name が ':' 無しで既定 MAIN 扱い・ファイルは [General] 配置という**セクション帰属の結合アーティファクト**。2 成果物を突合するときは「コンテナ範囲」と「bare 名かどうか」の注記が必須。
 ```
 
 ## 項6. 文書不整合の訂正候補（ShockBolt/Absorb「デバッグ・演出用」記述）— 解明・ドラフト提示
@@ -291,8 +291,8 @@ after:
   ```
   - `[Pathfinding]`、`[HAVOK]`、`[Debug]`、`[ShockBolt]`、`[Absorb]` などはデバッグや演出用で、移植の優先度は低い。
   ```
-- v210 §2 の実測: `[ShockBolt]`/`[Absorb]` は **EXE にセクション文字列なし・INI レジストリ登録 0 件・混在名 0 件**（ShockBolt は GMST でも非該当、Absorb は 12 bare 名が GMST として登録済み＝INI セクションではない）。v91 セクション分布にも ShockBolt/Absorb は不在（登録 40 セクションに無い）。
-- 逆に `[Pathfinding]`(7) / `[HAVOK]`(23) / `[Debug]`(3) は **v91 に実登録セクションとして実在**（Steam 実測）。
+- v210 §2 の実測: `[ShockBolt]`/`[Absorb]` は **EXE にセクション文字列なし・INI レジストリ登録 0 件・混在名 0 件**（ShockBolt は GMST でも非該当、Absorb は 12 bare 名が GMST として登録済み＝INI セクションではない）。v091 セクション分布にも ShockBolt/Absorb は不在（登録 40 セクションに無い）。
+- 逆に `[Pathfinding]`(7) / `[HAVOK]`(23) / `[Debug]`(3) は **v091 に実登録セクションとして実在**（Steam 実測）。
 
 ### 6-2 判定
 
@@ -312,7 +312,7 @@ after:
 
 ## 項7. ESM 読込後の GameSetting map 実内容と 2,304 static の対応（仕様化・EXE 構造証拠のみ）
 
-### 7-1 仕様（証拠: v160 §2 / v55 §1-2 ＋ 本タスク再測 `v218_7.py`）
+### 7-1 仕様（証拠: v160 §2 / v055 §1-2 ＋ 本タスク再測 `v218_7.py`）
 
 **データ構造**
 - GameSetting map = GMST マネージャ `0xB35468` の埋め込みハッシュマップ `this+0x10C = 0xB35574`（401 bucket、hash=djb2 `0x4A80A0`、compare=`__stricmp`）。ノードは `{next, char* name, Setting*}`、Setting オブジェクトは **8B `{u32/f32 value, char* name}`・type フィールド無し**。
@@ -322,7 +322,7 @@ after:
 1. GMST レコードハンドラ `0x44E326` は EDID を取り `slot9 = 0x4A8040` を thiscall。
 2. `0x4A8040`（本タスク再測）: `lea ecx,[esi+0x10C]; call 0x55E000`(lookup) → **`cmp eax,ebx(0); je 0x4A8080`**（**未命中なら vtable+0x10 を呼ばずスキップ**）→ 命中時のみ `vtable+0x10 = 0x4A7D60`（値適用）→ 末尾常に `vtable+0x18 = 0x4A7CB0`（record ptr クリア）。**insert(0x412D30) 呼び出しは関数内に存在しない**。
 3. `0x4A7D60`: `[this+0x108]`(record) → 次サブレコード前進(`0x44FEA0`) → `cmp eax,"DATA"` → name 先頭文字で型判別(`0x4A78D0`, f→float/i→int/s→string) → int/float は **`0x4510E0` で DATA 4 バイトを Setting オブジェクト本体へ直接転送**、string は `0x450C20`+`0x4A7980`。
-4. これ以外の map への入口は CRT 初期化の 2 登録関数のみ（`0x412D30` の ecx=0xB35574 はその 2 サイト内のみ、v160 §2-2）。削除は shutdown ループ（`0x4524C0`, 8 箇所）と Setting dtor thunk のみ。コンソール Get/SetGameSetting(`0x513FC0`/`0x514100`) も lookup + 変数本体への直接書込で insert なし（v55 §3）。
+4. これ以外の map への入口は CRT 初期化の 2 登録関数のみ（`0x412D30` の ecx=0xB35574 はその 2 サイト内のみ、v160 §2-2）。削除は shutdown ループ（`0x4524C0`, 8 箇所）と Setting dtor thunk のみ。コンソール Get/SetGameSetting(`0x513FC0`/`0x514100`) も lookup + 変数本体への直接書込で insert なし（v055 §3）。
 
 **→ 仕様命題（ESM 読込後も成り立つ不変条件）**
 - **キー集合は 2,304 のまま不変。** ESM 由来の新規 GMST（ESM 独有 4 件 `fRegionGenTex*` 等、rel6 §2.1）は **lookup 未命中で無視され map に現れない**。ESM が持つ既存 378 キーは **value のみが上書き**される（同一 8B オブジェクトの value フィールドが ESM DATA で置換）。
@@ -332,13 +332,13 @@ after:
 
 ### 7-2 判定
 
-**仕様化として解明**（ESM 本体は再スキャン禁止を遵守し、EXE 構造証拠 v55/v160 ＋ 本タスクの 0x4A8040/0x4A7D60 再逆アセンブルで確定）。「2,304 static ↔ runtime map」は **キー集合は恒等、値は ESM 378 件のみ差分**という対応。
+**仕様化として解明**（ESM 本体は再スキャン禁止を遵守し、EXE 構造証拠 v055/v160 ＋ 本タスクの 0x4A8040/0x4A7D60 再逆アセンブルで確定）。「2,304 static ↔ runtime map」は **キー集合は恒等、値は ESM 378 件のみ差分**という対応。
 
 ---
 
 ## 8. 新規残点（本タスクで新たに発生）
 
-1. **wrapper 経由 INI ノードの全数化**（項2 補遺2）: `FUN_00404850`(float)/`FUN_00444060`(dword) の全 caller を辿って実行時生成ノードを列挙し、`copilot_ini_registries.txt` の補遺対象を `fAlpha:Water`/`uSurfaceTextureSize:Water` の 2 件以外にも拡げるか（v91 抽出漏れの全数確定）。優先度 中。
+1. **wrapper 経由 INI ノードの全数化**（項2 補遺2）: `FUN_00404850`(float)/`FUN_00444060`(dword) の全 caller を辿って実行時生成ノードを列挙し、`copilot_ini_registries.txt` の補遺対象を `fAlpha:Water`/`uSurfaceTextureSize:Water` の 2 件以外にも拡げるか（v091 抽出漏れの全数確定）。優先度 中。
 2. **未登録キーを読む外部ツールの所在**（項3 の残り): エンジンは未登録キーを読まないと確定したが、同梱 `Oblivion_default.ini` の `[ShockBolt]`/`[Absorb]`/Xenon 閾値等を消費するのは **GECK/CS 側バイナリ**（存在すれば）の可能性。GECK.exe の有無確認は別タスク。優先度 中。
 3. **Controls 表記差の製品判断**（項4）: RE 事実認定は完了（正=空白なし）。移植が「互換の完全再現（空白付き無視）」か「両表記許容（設定を実際に効かせる）」かは [PORT] 側の決定事項。優先度 中。
 4. **crosscheck2 §3 の二重計上**（項5）: `fQuestScriptDelayTime` が only-in-A(MAIN) と only-in-B([General]) に両出している結合アーティファクトは、他の ':' 無しキー（`sBasePath` 等 4 件）にも理論上起きうるが、同梱ファイルに載っていないため実害なし。crosscheck2 を再生成する場合はセクション正規化（':' 無し→MAIN）を結合キーに含めるべき。優先度 低。
@@ -350,6 +350,6 @@ after:
 - capstone 5.0.7（skipdata）、.text VA 0x401000/file 0x400、.rdata VA 0xA28000/file 0x627200、.data VA 0xB02000/file 0x700C00。
 - selftest: 着手時 **4/4 PASS**（`probe_harness.py selftest`、変更なし）。
 - スクリプト（新規のみ）: `%TEMP%\opencode\v218_1.py` `v218_1b.py` `v218_2.py` `v218_2b.py` `v218_2c.py` `v218_2d.py` `v218_3.py` `v218_3b.py` `v218_4.py` `v218_4b.py` `v218_4c.py` `v218_4d.py` `v218_4e.py` `v218_5.py` `v218_5b.py` `v218_5c.py` `v218_5d.py` `v218_5e.py` `v218_5f.py` `v218_5g.py` `v218_7.py` ＋ 各 `_out.txt`。
-- ESM 本体: **未アクセス**（禁止遵守）。項7 は EXE コードの構造証拠（v55/v160 成果物＋本タスク再逆アセンブル）のみ。
-- 読取のみ（無編集）: `docs/RE_EXE_REPORT.md`（§43・L816・§54.3 該当行のみ）/ `tmp/re/v208_gmst_mixed_names.md` / `v210_84keys_origin.md` / `v209_rdebugtextcolor.md` / `v130_ini_residuals.md` / `v137_v80_global_residuals.md` / `v160_ini_log_residuals.md` / `relcheck_20261029/rel6_gmst3way.md` / `copilot_ini_registries.txt` / `copilot_ini_crosscheck2.md` / `v91_ini_defaults.csv` / `v51_inisettings_spec.md` / `v55_gmst_override_path.md` / `tmp/re/RE_EXE_REPORT.md.pre80b/83/84` / `cache/named_funcs` `cache/call_targets`。
+- ESM 本体: **未アクセス**（禁止遵守）。項7 は EXE コードの構造証拠（v055/v160 成果物＋本タスク再逆アセンブル）のみ。
+- 読取のみ（無編集）: `docs/RE_EXE_REPORT.md`（§43・L816・§54.3 該当行のみ）/ `tmp/re/v208_gmst_mixed_names.md` / `v210_84keys_origin.md` / `v209_rdebugtextcolor.md` / `v130_ini_residuals.md` / `v137_v80_global_residuals.md` / `v160_ini_log_residuals.md` / `relcheck_20261029/rel6_gmst3way.md` / `copilot_ini_registries.txt` / `copilot_ini_crosscheck2.md` / `v091_ini_defaults.csv` / `v051_inisettings_spec.md` / `v055_gmst_override_path.md` / `tmp/re/RE_EXE_REPORT.md.pre80b/83/84` / `cache/named_funcs` `cache/call_targets`。
 - 編集禁止事項遵守: git / docs / GT / TODO / session-memory / plan / cache / ソース / 既存 tmp/re は一切変更せず。成果物は `tmp/re/v218_ini_docs_bundle3.md` **新規 1 ファイルのみ**（本ファイル）。

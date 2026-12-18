@@ -149,17 +149,17 @@ created: 2026-11-01
 
 ## §4 項目4: 移植 key_only_fallback のキー集合とエンジン bare 名4件の照合
 
-**判定: 不一致（3/4件）。移植既定表は ':' 無し（section=""）エントリを3件のみ登録し、`sBasePath` は不在。ただし sBasePath はエンジンでも Reg バックエンド起動読出1回のみの死にコード（v51）であるため機能差は実害なしレベル。**
+**判定: 不一致（3/4件）。移植既定表は ':' 無し（section=""）エントリを3件のみ登録し、`sBasePath` は不在。ただし sBasePath はエンジンでも Reg バックエンド起動読出1回のみの死にコード（v051）であるため機能差は実害なしレベル。**
 
 ### §4-1 エンジン側 bare 名4件（RE 確定分）
 
 | キー | エンジン値 | node / site | バックエンド | 出典 |
 |---|---|---|---|---|
-| `fLowPerfCombatantVoiceDistance` | 1000.0 (f32) | `0x00B14BAC` / `0x009FD542` | INI（0xB07BF0 系） | v91_ini_defaults.csv / crosscheck2:308（UNRESOLVED: no colon） |
+| `fLowPerfCombatantVoiceDistance` | 1000.0 (f32) | `0x00B14BAC` / `0x009FD542` | INI（0xB07BF0 系） | v091_ini_defaults.csv / crosscheck2:308（UNRESOLVED: no colon） |
 | `iDetectionHighNumPicks` | 40 (hex) | `0x00B14904` / `0x009FD272` | INI | crosscheck2:309 |
 | `iLastHDRSetting` | 4294967295 = -1 (hex) | `0x00B06F54` / `0x009DEEF2` | INI | crosscheck2:310 |
-| `sBasePath` | `.\`（.data 文字列 `0x00B04628`） | `0x00B0472C` / `0x009DAC82` | **Reg（0xB07D28）唯一ノード** | v91_ini_defaults.md:61,137,177 / v51 §3.3 |
-- v91_ini_defaults.md:137「`:` 無し（セクション MAIN 扱い）4件」＝エンジン bare 名集合の確定値。':' 無しは ReadOne 分割ヘルパ `0x4A8430` の既定セクション MAIN(0xA404C4) 扱い（v218 項5）。
+| `sBasePath` | `.\`（.data 文字列 `0x00B04628`） | `0x00B0472C` / `0x009DAC82` | **Reg（0xB07D28）唯一ノード** | v091_ini_defaults.md:61,137,177 / v051 §3.3 |
+- v091_ini_defaults.md:137「`:` 無し（セクション MAIN 扱い）4件」＝エンジン bare 名集合の確定値。':' 無しは ReadOne 分割ヘルパ `0x4A8430` の既定セクション MAIN(0xA404C4) 扱い（v218 項5）。
 
 ### §4-2 移植側の登録集合（読取実証）
 
@@ -172,7 +172,7 @@ created: 2026-11-01
 | `iLastHDRSetting` | `""` | "-1" | kInteger | 0x02 |
 | `sBasePath` | — | **不在（grep 全ソース0件）** | — | — |
 
-- ヘッダ自体も「Key-only fallback for the **three** compiled-in nodes…(iLastHDRSetting, iDetectionHighNumPicks, fLowPerfCombatantVoiceDistance)」と3件明記（`oblivion_ini_defaults.h:54-57`）＝sBasePath 欠落は**意図的選択**（Reg バックエンド起動読出のみ・以後死にコードという v51 判定に追随）。
+- ヘッダ自体も「Key-only fallback for the **three** compiled-in nodes…(iLastHDRSetting, iDetectionHighNumPicks, fLowPerfCombatantVoiceDistance)」と3件明記（`oblivion_ini_defaults.h:54-57`）＝sBasePath 欠落は**意図的選択**（Reg バックエンド起動読出のみ・以後死にコードという v051 判定に追随）。
 - 参考: `fQuestScriptDelayTime` は移植では `{"MAIN", ...}` として ':' 正規化後に登録（:633）＝crosscheck2 の「MAIN 正規化」と接続済み。
 
 ### §4-3 key_only_fallback 経路と crosscheck2 正規化の接続
@@ -189,7 +189,7 @@ created: 2026-11-01
 ### §4-4 判定文
 
 - 「移植 key_only（':' 無し）のキー集合がエンジン bare 名4件と一致するか」→ **不一致: 移植3件 / エンジン4件**。欠落1件は `sBasePath`（Reg バックエンド由来）。
-- 実害評価: `sBasePath` はエンジンでも起動 Triplet の1回読出のみで以後読取ゼロ（v51 §397-398・imm32 参照は初期化3箇所のみ）＝移植が Reg バックエンドを廃止方針（v57 §6: no-op スタブ推奨）である以上、**機能差はなし**。ただし「657エントリで bare 名4件を完全網羅」という記述を作る場合は3件と訂正すること。
+- 実害評価: `sBasePath` はエンジンでも起動 Triplet の1回読出のみで以後読取ゼロ（v051 §397-398・imm32 参照は初期化3箇所のみ）＝移植が Reg バックエンドを廃止方針（v057 §6: no-op スタブ推奨）である以上、**機能差はなし**。ただし「657エントリで bare 名4件を完全網羅」という記述を作る場合は3件と訂正すること。
 
 ---
 
@@ -212,4 +212,4 @@ created: 2026-11-01
 - スクリプト（新規のみ）: `%TEMP%\opencode\v230_1.py`（＋ `v230_1_out.txt`）。
 - ESM 本体: **未アクセス**（禁止遵守）。
 - 移植ソース: 読取のみ（gmst_defaults.h / spell.h / spell_manager.cpp / oblivion_ini.cpp / oblivion_ini_defaults.h / oblivion_ini_defaults.cpp / asset_manager.cpp / jni_bridge.cpp / ai_scheduler.cpp/.h / sky_weather_system.h / renderer.cpp / game_console.cpp / settings_manager.h / esm_reader.h、いずれも編集なし）。
-- RE 成果物（読取のみ）: v229 本体 / v218 §7・項5 / v216 §3.1（MagicType）/ v222 §3・§4（TimeScale）/ v91_ini_defaults.md / v51_inisettings_spec.md / copilot_ini_crosscheck2.md。
+- RE 成果物（読取のみ）: v229 本体 / v218 §7・項5 / v216 §3.1（MagicType）/ v222 §3・§4（TimeScale）/ v091_ini_defaults.md / v051_inisettings_spec.md / copilot_ini_crosscheck2.md。

@@ -83,28 +83,28 @@ created: 2026-10-27
 
 ---
 
-## (2) 名前付きヘッダ 767（v127/v133）vs 684（v90）の口径裁定
+## (2) 名前付きヘッダ 767（v127/v133）vs 684（v090）の口径裁定
 
 **裁定: 数え方差（正規表現の網の広さの差）。更新差ではない。docs の 684 表記は訂正要（実数 767）。**
 
-同一の `decompiled.c` に対し v90 と v127 の**両方のヘッダ正規表現を走らせた**:
+同一の `decompiled.c` に対し v090 と v127 の**両方のヘッダ正規表現を走らせた**:
 
 | 正規表現 | 名前付き（非 FUN）検出 | 出典 |
 |---|---:|---|
 | v127 catch-all `^// (.+?) @ 0x([0-9a-fA-F]+)\s*$` | **767** | `v127_scan.py` HDR（本タスク再現一致） |
-| v90 identifier-only `^// ([A-Za-z_][A-Za-z0-9_]*) @ 0x` | **684** | `v90_hdr2.py` ANY（本タスク再現一致） |
-| 差（v127 のみ / v90 のみ） | **+83 / 0** | ― |
+| v090 identifier-only `^// ([A-Za-z_][A-Za-z0-9_]*) @ 0x` | **684** | `v90_hdr2.py` ANY（本タスク再現一致） |
+| 差（v127 のみ / v090 のみ） | **+83 / 0** | ― |
 
-**+83 の実構成**（v90 の識別子専用正規表現 `[A-Za-z_][A-Za-z0-9_]*` が拾えなかった名前）:
+**+83 の実構成**（v090 の識別子専用正規表現 `[A-Za-z_][A-Za-z0-9_]*` が拾えなかった名前）:
 
-| サブタイプ | 件数 | 名前例（v90 漏れの原因文字） |
+| サブタイプ | 件数 | 名前例（v090 漏れの原因文字） |
 |---|---:|---|
 | RTTI `` `name' `` | 50 | `` `scalar_deleting_destructor' ``（`` ` `` `'`） |
 | `FID_conflict:*` | 20 | `FID_conflict:CreateContainer`（`:`） |
 | デコレータ/特殊文字つき plain | 13 | `operator*`（`*`）/ `operator==`（`=`）/ `~_Fac_node`・`~type_info`・`~exception`（`~`）/ `__CxxThrowException@8`・`__CallSettingFrame@12`・`_LanguageEnumProc@4` など stdcall 接尾辞（`@`）/ `$I10_OUTPUT`（`$`） |
 
-- **83 件すべてが識別子外文字を含む**ため、`[A-Za-z_][A-Za-z0-9_]*` 型の v90 正規表現は構造上一致しない。v90 の 684 は「名前が C 識別子として妥当なもの」の計数で、「名前付きヘッダ全数」ではない。
-- **更新差でない証跡**: FUN ヘッダ（dec_index）は **20,465** が v90 / v127 / v133 / 本タスク v155 の 4 回の独立カウントで完全一致。decompiled.c が再生成・差し替えされていれば FUN 数も動くはずだが不変 = **同一ファイル・同一行数 1,066,496**。よって +83 は純粋な計数口径の差。
+- **83 件すべてが識別子外文字を含む**ため、`[A-Za-z_][A-Za-z0-9_]*` 型の v090 正規表現は構造上一致しない。v090 の 684 は「名前が C 識別子として妥当なもの」の計数で、「名前付きヘッダ全数」ではない。
+- **更新差でない証跡**: FUN ヘッダ（dec_index）は **20,465** が v090 / v127 / v133 / 本タスク v155 の 4 回の独立カウントで完全一致。decompiled.c が再生成・差し替えされていれば FUN 数も動くはずだが不変 = **同一ファイル・同一行数 1,066,496**。よって +83 は純粋な計数口径の差。
 - **docs 訂正要否**: `docs/RE_EXE_REPORT.md` 等の「名前付きヘッダ 684 / 全ヘッダ 21,149」表記は**実数（767 / 21,232）へ訂正要**。dec_index 20,465・台帳 21,597 は正しいので波及は名前付き件数の記述のみ。**docs 編集は本タスクの禁止事項のため未実施**（親セッション承認制。v127 R1/V143 に対応）。
 
 ---
@@ -176,7 +176,7 @@ created: 2026-10-27
 | **統合 CSV（新規・全行）** | `%TEMP%\opencode\v155_union.csv`（31,905 行 + ヘッダ。列 = `VA,func_list_name,dec_header,V86,Cat3,Cat3b,seedB,I_no,notes`） |
 | スクリプト（新規・%TEMP%） | `v155_build_union.py`（本体パイプライン）/ `v155_named83.py`（767vs684 明細）/ `v155_locate47.py`（未収録 47 帯域） |
 | 中間出力 | `%TEMP%\opencode\v155_union_summary.txt` |
-| 読取のみの参照 | `func_list_new.txt`・`v133_dup_results.csv`（無改変）、`docs/Oblivion_decompiled.c`（ヘッダ 1 回走査のみ）、`tmp/re/v86_unlabeled_scan.txt`、`tmp/re/v127_labelless_cat3.md`、`tmp/re/v136_doc_append.md`、`tmp/re/v96_gap_instances_crosscheck.md`、`tmp/re/v137_v80_global_residuals.md`、`tmp/re/x001_data_relmap.md`（§F7）、`%TEMP%\opencode\v127_scan.py`（逐語参照）、`%TEMP%\opencode\probe_harness.py` |
+| 読取のみの参照 | `func_list_new.txt`・`v133_dup_results.csv`（無改変）、`docs/Oblivion_decompiled.c`（ヘッダ 1 回走査のみ）、`tmp/re/v86_unlabeled_scan.txt`、`tmp/re/v127_labelless_cat3.md`、`tmp/re/v136_doc_append.md`、`tmp/re/v096_gap_instances_crosscheck.md`、`tmp/re/v137_v80_global_residuals.md`、`tmp/re/x001_data_relmap.md`（§F7）、`%TEMP%\opencode\v127_scan.py`（逐語参照）、`%TEMP%\opencode\probe_harness.py` |
 | 検証 | seed A=33,098 / seed B=17,921 / raw union=38,375 / Cat-3=10,261（seed 9,761/367/133）/ Cat-3b=365 / V86=10,175 / I1–I10 L4=10/10 が v127 既知値と**完全一致** |
 | 未実施（禁止事項） | docs 本体編集、git、TODO/session-memory/plan/func_list/v133 CSV の編集、既存 tmp/re 上書き |
 
@@ -188,7 +188,7 @@ created: 2026-10-27
 
 | # | 提案 V-id | 優先 | 内容 |
 |---|---|---|---|
-| S1 | **V156: docs の名前付きヘッダ件数の訂正（684→767 / 21,149→21,232）** | 中 | 本タスクで数え方差と確定（v90 identifier-only 正規表現が backtick RTTI 50 + FID_conflict 20 + デコレータ 13 = 83 を漏れ）。`RE_EXE_REPORT.md` 等の該当表記を訂正。docs 編集を伴うため承認制（v127 R1/V143 と同根） |
+| S1 | **V156: docs の名前付きヘッダ件数の訂正（684→767 / 21,149→21,232）** | 中 | 本タスクで数え方差と確定（v090 identifier-only 正規表現が backtick RTTI 50 + FID_conflict 20 + デコレータ 13 = 83 を漏れ）。`RE_EXE_REPORT.md` 等の該当表記を訂正。docs 編集を伴うため承認制（v127 R1/V143 と同根） |
 | S2 | **V157: L1&~L2 = 1,132 の E8 宿主帰属シミュレーション** | 中 | Cat-3b 365 が enclosing 帰属を狂わせる実害を定量化（v137 典型例 0x5101E0 型。dec_index-only enclosing を使った E8 辺の誤帰属率を全 1,132 で測る）。統合表の `L1&~L2` フィルタが入力 |
 | S3 | **V158: 6 層統合テーブルを round_verify / 台帳クロスチェックへ接続** | 低 | 本テーブル（31,905 VA）を今後の func_list 追記候補（V136 §3・V140 66 件・seed-B 133・I1–I10）の単一ソース化。追記候補の VA が必ず本表に在ることを assert 化 |
 
@@ -226,7 +226,7 @@ created: 2026-10-27
 | named-only / ledger-only / 対称差 | 0 / 0 / **0** | 0 |
 | FUN ヘッダ ⊄ 台帳 | 0 | 0 |
 | 台帳 FUN でヘッダ全無し（L5） | **365** | 365 |
-| v90 identifier-only 正規表現の名前付き | **684** | 684 |
+| v090 identifier-only 正規表現の名前付き | **684** | 684 |
 
 → **767 vs 684 は本ラウンドでも独立再現**（§2 の裁定が再確認）。
 
@@ -293,7 +293,7 @@ created: 2026-10-27
 ## (12) 結論（3行）
 
 1. 6 層（func_list 21,597 / dec_index 20,465 / V86 10,175 / Cat-3 10,261 / Cat-3b 365 / seed-B 133）の統合住所テーブル **31,905 VA** を 1 本の CSV に確定し、本ラウンドの独立再計算 **61/61・ヘッダ再走査 11/11・V86 集合差 0** で全数値を再現した。
-2. 名前付きヘッダ **767 vs 684 は「数え方差」**（v90 の identifier-only 正規表現が backtick RTTI 50 + FID_conflict 20 + デコレータ 13 = 83 を漏れる）と、再走査でも確定。**v137 の欠落 1,132 件は「名前付き 767 + ヘッダ全無し 365」**として実ファイル列挙した。
+2. 名前付きヘッダ **767 vs 684 は「数え方差」**（v090 の identifier-only 正規表現が backtick RTTI 50 + FID_conflict 20 + デコレータ 13 = 83 を漏れる）と、再走査でも確定。**v137 の欠落 1,132 件は「名前付き 767 + ヘッダ全無し 365」**として実ファイル列挙した。
 3. V136 (4c) の 10 件（pad・V86 節・0/10 台帳）を 10/10 突合して提出。唯一の実質ギャップは **V96/V140 の E8 直接列挙系 11 件（確定 5 + 保留 6）が層として未統合**である点で、これは本タスクで初めて定量特定した。
 
 ## (13) 残留不明点

@@ -180,7 +180,7 @@ if (medt && medt->size() >= 20) {
 
 ```
 2. **`fQuestScriptDelayTime` は Standalone にも登録済み**（registries.txt `[MAIN]` 行:
-   `node=0x00B09E28 site=0x009E39F2`、Steam v91 と同一）。crosscheck2 に現れる「差分」の正体は
+   `node=0x00B09E28 site=0x009E39F2`、Steam v091 と同一）。crosscheck2 に現れる「差分」の正体は
    **セクション帰属のずれ**である:
    - エンジン側 name = `fQuestScriptDelayTime`（**':' 無し** → ReadOne 分割ヘルパ 0x4A8430 の
      既定セクション **MAIN**(0xA404C4) 扱い）
@@ -194,7 +194,7 @@ if (medt && medt->size() >= 20) {
 
 ```
 2. **`fQuestScriptDelayTime` は Standalone にも登録済み**（registries.txt `[MAIN]` 行:
-   `node=0x00B09E28 site=0x009E39F2`、Steam v91 と同一）。crosscheck2 に現れる「差分」の正体は
+   `node=0x00B09E28 site=0x009E39F2`、Steam v091 と同一）。crosscheck2 に現れる「差分」の正体は
    **セクション帰属のずれ**である:
    - エンジン側 name = **`fQuestScriptDelayTime:MAIN`**（EXE 実測: node 0x00B09E28 の name ptr
      0x00A4A07C が明示的に ':MAIN' を持つ＝v235 §3-3。**':' 無し→ReadOne 分割ヘルパ 0x4A8430 の

@@ -56,11 +56,11 @@
 | `tmp/re/v159_renderer_residuals.md` | 20 |
 | `tmp/re/v341_v337_v339_next_bundle_W_ruling.md` | 18 |
 | `docs/claims.md` | 18 |
-| `tmp/re/v42_register_thresholds.md` | 17 |
+| `tmp/re/v042_register_thresholds.md` | 17 |
 | `tmp/re/v343_bundle_X_ruling.md` | 17 |
 | `tmp/re/v323_v319_residuals_ruling.md` | 17 |
 | `tmp/re/v304_ref_change_state_evidence.md` | 17 |
-| `tmp/re/v95_tree_map_owner.md` | 16 |
+| `tmp/re/v095_tree_map_owner.md` | 16 |
 
 ## 3. 誤爆クラス（除外対象）
 

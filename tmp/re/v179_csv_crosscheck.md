@@ -12,7 +12,7 @@ created: 2026-10-28
 - **serial**: TODO 166 / V166 配下・中優先（`x002_data_relmap2.md` §3-③ a/c の未突合組合せを消化）
 - **実施日**: 2026-10-28
 - **方式**: 既存 CSV/md/台帳は**すべて読取専用**。突合スクリプトは `%TEMP%\opencode\v179_*.py`（新規）、出力は `%TEMP%\opencode\v179_*.txt` / `v179_diff.csv`。ESM 本体スキャンなし。
-- **入力**: `v166_eh_entries.csv` / `v170_ledger_append_candidates.csv` / `v155_union.csv` / `v174_xcu_entries.csv` / `v174_xcu_candidates.csv` / `v174_r_f_noterm_spans.csv` / `v174_noterm_list.csv` / `v158_map.csv` / `v91_ini_defaults.csv` / `tmp/re/s60_io_ini_keys.txt` / `%TEMP%\opencode\func_list_new.txt` / `tmp/re/copilot_archive/scda_opcode_table_out.txt` / `docs/RE_EXE_REPORT.md` §67.6（読取）/ `plan.md`（読取）/ `v130_ini_residuals.md` / `v176_esm_gate_spec2.md`（照合基準）
+- **入力**: `v166_eh_entries.csv` / `v170_ledger_append_candidates.csv` / `v155_union.csv` / `v174_xcu_entries.csv` / `v174_xcu_candidates.csv` / `v174_r_f_noterm_spans.csv` / `v174_noterm_list.csv` / `v158_map.csv` / `v091_ini_defaults.csv` / `tmp/re/s60_io_ini_keys.txt` / `%TEMP%\opencode\func_list_new.txt` / `tmp/re/copilot_archive/scda_opcode_table_out.txt` / `docs/RE_EXE_REPORT.md` §67.6（読取）/ `plan.md`（読取）/ `v130_ini_residuals.md` / `v176_esm_gate_spec2.md`（照合基準）
 
 ---
 
@@ -66,17 +66,17 @@ created: 2026-10-28
 
 ---
 
-## §2 v91×s60 キー差 20 の行レベル対応表
+## §2 v091×s60 キー差 20 の行レベル対応表
 
 ### 2.1 セット基礎（再突合）
 
 | 集合 | 件数 |
 |---|---|
-| v91 unique (key,section) | 635 |
+| v091 unique (key,section) | 635 |
 | s60 raw 行 | 615 |
 | s60 unique (case-insens) / セクション | 611 / 36 |
 | 突合（case-insens） | 604 |
-| v91 のみ / s60 のみ(unique) | 31 / 7 |
+| v091 のみ / s60 のみ(unique) | 31 / 7 |
 | 重複行（B-4） | `v:SW` ×5 → 追加 4 行 |
 
 **算術**: `31 − (7 + 4) = 20` ＝ `21+4+6−4−2−1−4` ✓（v130 §6.2 と一致）
@@ -96,7 +96,7 @@ created: 2026-10-28
 
 **A-1: セクションが s60 に無い（19 = bLightAttenuation 12 + MAIN 5 + OPENMP 2）**
 
-| キー | Section | v91 VA |
+| キー | Section | v091 VA |
 |---|---|---|
 | bOutQuadInLin / bUseConstant / bUseLinear / bUseQuadratic | bLightAttenuation | 0x00B08180 / 0x00B08138 / 0x00B08140 / 0x00B08148 |
 | fConstantValue / fFlickerMovement / fLinearRadiusMult / fLinearValue | bLightAttenuation | 0x00B08178 / 0x00B08150 / 0x00B08188 / 0x00B08168 |
@@ -104,9 +104,9 @@ created: 2026-10-28
 | fLowPerfCombatantVoiceDistance / fQuestScriptDelayTime / iDetectionHighNumPicks / iLastHDRSetting / sBasePath | MAIN | 0x00B14BAC / 0x00B09E28 / 0x00B14904 / 0x00B06F54 / 0x00B0472C |
 | iOpenMPLevel / iThreads | OPENMP | 0x00B0524C / 0x00B05254 |
 
-**A-2 ⇔ B-1: 境界汚染エイリアス 4 対（相殺）** — v91 側が正（EXE リテラル実在 = v130 §6.3 証跡）。s60 VA はリテラル所在、v91 VA はレジストリノード所在で**別アドレス空間**（VA 不一致は正常）:
+**A-2 ⇔ B-1: 境界汚染エイリアス 4 対（相殺）** — v091 側が正（EXE リテラル実在 = v130 §6.3 証跡）。s60 VA はリテラル所在、v091 VA はレジストリノード所在で**別アドレス空間**（VA 不一致は正常）:
 
-| v91（正） | v91 VA | s60（汚染） | s60 VA | 汚染源 |
+| v091（正） | v091 VA | s60（汚染） | s60 VA | 汚染源 |
 |---|---|---|---|---|
 | bDialogueSubtitles:GamePlay | 0x00B13200 | zDbDialogueSubtitles | 00A68C0E | float 1000.0f 末尾 `zD` |
 | bDisplayLODBuildings:LOD | 0x00B09AE8 | HbDisplayLODBuildings | 00A47B23 | 直前バイト `H` |
@@ -115,7 +115,7 @@ created: 2026-10-28
 
 **A-3: s60 の純漏れ（8 = v130 の 6 + 上記口径差 2）**
 
-| キー | Section | v91 VA | 備考 |
+| キー | Section | v091 VA | 備考 |
 |---|---|---|---|
 | bSoundEnabled / fHeadroomdB / fMinSoundVel | Audio | 0x00B16178 / 0x00B23C58 / 0x00B23C50 | v130 A-3 |
 | bInstantLevelUp | GamePlay | 0x00B14E88 | v130 A-3 |
@@ -124,7 +124,7 @@ created: 2026-10-28
 | bUseBackgroundPathing | PathFinding | 0x00B15800 | **口径差**（v130 は A-1） |
 | iHavokSkipFrameCountTEST | Havok | 0x00B14E44 | **口径差**（v130 は A-1） |
 
-**B-2: 実行時（動的）登録 2**（.bss ノード = v91 静的列挙に不在）: `fAlpha:Water` @00A3F43C / `uSurfaceTextureSize:Water` @00A3F4C4
+**B-2: 実行時（動的）登録 2**（.bss ノード = v091 静的列挙に不在）: `fAlpha:Water` @00A3F43C / `uSurfaceTextureSize:Water` @00A3F4C4
 **B-3: 偽キー 1**: `v:SW` @0079E1D2 ほか計 5 行（`.text` 内バイト走査誤検出）
 **B-4: 重複 4 行**: 上記 `v:SW` ×5 のうち 4 行（raw 615 − unique 611）
 
@@ -210,7 +210,7 @@ tail 数   = 2,393(SCPT) − 72(prologue-only) = 2,321
 | # | 内容 | 優先 |
 |---|---|---|
 | R1 | v170 の dup 4 VA（`009B055A` 等）は自己申告済みだが、台帳反映バッチ（relmap §4-#1）で **backlog 側を drop するか二重登録するか**の裁定が必要 | 中（反映バッチ時） |
-| R2 | v130 §6.2 の A-1=21 は case-sensitive セクション束ね。厳密値 19+口径差 2（`bUseBackgroundPathing` / `iHavokSkipFrameCountTEST`）を v130/v91 記述へ反映するかは人間判断（本タスクは編集禁止のため記録のみ） | 低 |
+| R2 | v130 §6.2 の A-1=21 は case-sensitive セクション束ね。厳密値 19+口径差 2（`bUseBackgroundPathing` / `iHavokSkipFrameCountTEST`）を v130/v091 記述へ反映するかは人間判断（本タスクは編集禁止のため記録のみ） | 低 |
 | R3 | scda 141 のうち §67.6 に無い 29 opid（台帳未登録の SCPT 実測 opcode 群）— V176-f と併せ台帳 join 副産物で確認 | 低 |
 | R4 | v158_map の target_va 54 unique 中 29 が u155 非収録（台帳外 thunk 先）— relmap §3-③b（v158×GT 突合）のスコープで扱われ想定 | 低 |
 | R5 | xcu_entries の `in_v170=1` の fn_va 1 件は個体特定未実施（x 系 CSV 上の唯一の v170 交点） | 低 |

@@ -1,5 +1,5 @@
 id: v958
-title: v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v93-bundle 2026-11-05）
+title: v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v093-bundle 2026-11-05）
 claim: 判定: [確定] — 378 が正。377 は反証。**
 status: confirmed
 kind: 確定
@@ -9,12 +9,12 @@ alias_of: v280
 id_prev: v280
 created: 2026-11-05
 
-# v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v93-bundle 2026-11-05）
+# v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v093-bundle 2026-11-05）
 
-- 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼1 [優先度 a]（出典 v81 §7-3）
+- 依頼元: `tmp/re/handoff_20261105_v93_residuals_bundle.md` 依頼1 [優先度 a]（出典 v081 §7-3）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / 7,898,624 B
 - **判定: [確定] — 378 が正。377 は反証。**
-- **注記: 本件は既に V93（`tmp/re/v93_gmst_gt_residuals.md` §a、2026-10-25 検証）で確定済み。本レポートは依頼対応として結論を再提示し、2026-11-04 に再検証（数値完全一致）したもの。再解析は行っていない。**
+- **注記: 本件は既に V93（`tmp/re/v093_gmst_gt_residuals.md` §a、2026-10-25 検証）で確定済み。本レポートは依頼対応として結論を再提示し、2026-11-04 に再検証（数値完全一致）したもの。再解析は行っていない。**
 
 ---
 
@@ -29,11 +29,11 @@ ESM `GMST` 382 レコード × EXE 全セクションの全数再計数:
 
 - **(1) と (2) の差 = 0**。両基準とも 378。
 - `sSpecialization` は (2) でもヒットする（下記 §2）。したがって**「直接 push 基準で 377」は成立しない**。
-- 377 は v81 が誤った .rdata VA（§3）を走査した結果で、**基準の差ではなく走査エラーに起因する過小計数**。
+- 377 は v081 が誤った .rdata VA（§3）を走査した結果で、**基準の差ではなく走査エラーに起因する過小計数**。
 
 ## 2. 登録経路（依頼の「間接参照経路の有無」への回答）
 
-**間接経路ではなく、直接 abs32 参照が実在する**（v81 の「全セクション 0 件」は誤 VA 走査の結果）。
+**間接経路ではなく、直接 abs32 参照が実在する**（v081 の「全セクション 0 件」は誤 VA 走査の結果）。
 
 ```
 0x009F0D50: 68 a8e1a500   push 0xa5e1a8   ; "You will gain +10 in all specialization skills. ..."
@@ -46,23 +46,23 @@ ESM `GMST` 382 レコード × EXE 全セクションの全数再計数:
 0x009F0D6F: c3            ret
 ```
 
-- この 0x20 ブロックは .rdata の関数ポインタ表スロット **0xA2A1BC = 0x9F0D50** に格納され、**起動時の初期化テーブル走査（v93 §c の 0x981C6B ループ）から呼ばれる**ため実行時に到達する。
+- この 0x20 ブロックは .rdata の関数ポインタ表スロット **0xA2A1BC = 0x9F0D50** に格納され、**起動時の初期化テーブル走査（v093 §c の 0x981C6B ループ）から呼ばれる**ため実行時に到達する。
 - 2026-11-04 再検証（`v280_spot.py`）:
   - `push@0x9F0D55` の imm32 = `0x00A5E194` ✓
   - `@0xA5E194` の実バイト列 = `b'sSpecialization\x00'` ✓
   - `abs32(0xA5E194)` = .text の **1 件のみ = 0x9F0D56** ✓（部分文字列 `0xA5D55D` は 0 件）
-- 事後処理: `FUN_004055e0`（erase + `name[0]=='S'` のみ free）は **プロセス終了時のみ**走る（v93 §b）ため、登録済み 378 は実行中保持される。
+- 事後処理: `FUN_004055e0`（erase + `name[0]=='S'` のみ free）は **プロセス終了時のみ**走る（v093 §b）ため、登録済み 378 は実行中保持される。
 
-## 3. v81 の前提に誤りがあったこと（本依頼が残った理由）
+## 3. v081 の前提に誤りがあったこと（本依頼が残った理由）
 
-| 項目 | v81 記載 | 実測（.rdata 定数 **0x400E00**） |
+| 項目 | v081 記載 | 実測（.rdata 定数 **0x400E00**） |
 |---|---|---|
 | .rdata 定数 | 0x4009D0（**誤り**、差 0x430） | **0x400E00** |
 | 「byte 0x73 長文字列の一部」 | 0xA5D12D | **0xA5D55D**（含む C 文字列 `sClassSpecialization` @0xA5D558） |
 | 「独立 null 終端」 | 0xA5DD64 | **0xA5E194**（`sSpecialization\0` 独立） |
 
-- v81 の 2 VA は file offset 0x65C32D / 0x65CF64 に相当し、どちらも無関係な英文（`b'- there are limits…'` / `b'est Items from your Inventory.\x00'`）。
-- → v81 の「絶対ポインタ参照 0 件」は**存在しない VA に対する走査結果**であり、前提が成立しない。
+- v081 の 2 VA は file offset 0x65C32D / 0x65CF64 に相当し、どちらも無関係な英文（`b'- there are limits…'` / `b'est Items from your Inventory.\x00'`）。
+- → v081 の「絶対ポインタ参照 0 件」は**存在しない VA に対する走査結果**であり、前提が成立しない。
 
 ## 4. 再検証（2026-11-04）
 
@@ -80,7 +80,7 @@ ESM `GMST` 382 レコード × EXE 全セクションの全数再計数:
 
 ## 5. 残点
 
-- なし（依頼1の範囲は完全に確定）。v81 が定数を 0x4009D0 とした原因の特定は v93 残点4のまま（軽微・記録のみ）。
+- なし（依頼1の範囲は完全に確定）。v081 が定数を 0x4009D0 とした原因の特定は v093 残点4のまま（軽微・記録のみ）。
 
 ## 6. 証跡
 
@@ -88,6 +88,6 @@ ESM `GMST` 382 レコード × EXE 全セクションの全数再計数:
 |---|---|
 | `%TEMP%\opencode\v93_final_verify.py` | ESM 382 × EXE 全数再計数（本日再実行） |
 | `%TEMP%\opencode\v280_spot.py` | push imm32 / 文字列実体 / abs32 のバイト確認（本日新規） |
-| `%TEMP%\opencode\v93_a_scan.py` 等 | V93 当時の走査群（`v93_gmst_gt_residuals.md` §証跡参照） |
+| `%TEMP%\opencode\v93_a_scan.py` 等 | V93 当時の走査群（`v093_gmst_gt_residuals.md` §証跡参照） |
 
-検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。正本 `tmp/re/v93_gmst_gt_residuals.md` §a と数値完全一致。
+検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。正本 `tmp/re/v093_gmst_gt_residuals.md` §a と数値完全一致。

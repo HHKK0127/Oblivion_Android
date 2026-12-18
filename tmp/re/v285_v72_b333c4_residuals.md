@@ -1,5 +1,5 @@
 id: v285
-title: v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v72 グローバル 0xB333C4 マップ残件5点（2026-11-04）
+title: v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v072 グローバル 0xB333C4 マップ残件5点（2026-11-04）
 claim: 判定: 5点中 3点 [確定] / 2点 [部分確定]**
 status: confirmed
 kind: 確定
@@ -7,16 +7,16 @@ targets: 0xB333C4, 0x7A4, 0x204, 0x7f8, 0x130, 0x7fc, 0x800, 0xB33B80, 0x324, 0x
 evidence: 確定, 部分確定
 created: 2026-11-04
 
-# v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v72 グローバル 0xB333C4 マップ残件5点（2026-11-04）
+# v285_v72_b333c4_residuals.md — v60v76-bundle 依頼3 [P3]: v072 グローバル 0xB333C4 マップ残件5点（2026-11-04）
 
-- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼3 [優先度 P3]（出典 `tmp/re/v72_global_b333c4_map.md` §7 残点番号 #2〜#6）
+- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼3 [優先度 P3]（出典 `tmp/re/v072_global_b333c4_map.md` §7 残点番号 #2〜#6）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / `DAT_00b333c4` = bss@0xB333C4 の int\* ポインタ1本・実体ヒープ 0x804 B
 - ハーネス: `probe_harness.py selftest` → **4/4 PASS**（本セッション実行）
 - **判定: 5点中 3点 [確定] / 2点 [部分確定]**
 
 ---
 
-## #2（v72 §7-2）: decompiled 欠落195 関数の理由分類 → **[確定] 195/195 が「this 引数（DAT ポインタ）のエリジョン」**
+## #2（v072 §7-2）: decompiled 欠落195 関数の理由分類 → **[確定] 195/195 が「this 引数（DAT ポインタ）のエリジョン」**
 
 ### 手法と結果
 
@@ -28,12 +28,12 @@ created: 2026-11-04
 | B: **decompiled 定義あり ＋ 本文に `DAT_00b333c4` 一切なし** | **195（100%）** |
 | C: decompiled 定義なし（未出力/未解析） | **0** |
 
-- **サンプル実証（v72 の例）**: `FUN_0040C830` — binary は `0040C92B mov ecx,[0xb333c4] … call 0x660110`、decompiled L67 は `iVar13 = FUN_00660110(1);`（**DAT 引数が出力に残らない**）。
+- **サンプル実証（v072 の例）**: `FUN_0040C830` — binary は `0040C92B mov ecx,[0xb333c4] … call 0x660110`、decompiled L67 は `iVar13 = FUN_00660110(1);`（**DAT 引数が出力に残らない**）。
 - → **「最適化」「データ誤分割」「未解析」のいずれでもない**。Ghidra デコンパイラが thiscall の this（DAT ポインタ）を省略した結果であり、参照数はバイナリ側（791）が正。
 
 ---
 
-## #3（v72 §7-3）: +0x200〜+0x56C 帯の中身 → **[部分確定] float 配列3本（各72要素）＋特殊 float 3本＋getter/setter。配列ごとの意味名は [推定]**
+## #3（v072 §7-3）: +0x200〜+0x56C 帯の中身 → **[部分確定] float 配列3本（各72要素）＋特殊 float 3本＋getter/setter。配列ごとの意味名は [推定]**
 
 ### 3-1. 構造（ctor `FUN_0066A740` の初期化で完全確定）
 
@@ -45,7 +45,7 @@ ctor の dword ゼロ埋めは **3 ループ＋3 個別ストア**で帯を全�
 | **+0x324..+0x443** | ループ2（idx 0xC9–0x110） | **float 72 本**（配列B） |
 | **+0x444 / +0x448 / +0x44C** | 個別 `param_1[0x111/0x112/0x113] = 0`（L75–78） | **特殊 float 3 本** |
 | **+0x450..+0x56F** | ループ3（idx 0x114–0x15B） | **float 72 本**（配列C） |
-| +0x200 | `param_1[0x80] = 0`（v72 既知の named 1件） | dword 1 本 |
+| +0x200 | `param_1[0x80] = 0`（v072 既知の named 1件） | dword 1 本 |
 
 → **72 × 3 ＋ 3 = 219 float（876 B）**。帯は「未同定のゴミ領域」ではなく**3×72 float の配列群**。
 
@@ -63,7 +63,7 @@ group==2: idx==8 -> +0x444 / idx==9 -> +0x448 / idx==10 -> +0x44C
 
 - 機械語実証: `0065D2F8 fld dword [ecx + edx*4 + 0x204]` / `0065D2E3 fld dword [ecx + eax*4 + 0x324]` / `0065D457 fld dword [esi + edi*4 + 0x204]`・`0065D466 fstp [esi+edi*4+0x204]`。
 - **`FUN_0065D270` の caller 20 件は全件 `ecx = [0xB333C4]`（グローバル渡し）**（`FUN_005A5B50`×6 / `FUN_005A6DE0`×6 / `FUN_005DA1A0`×3 / `FUN_005F2530`/`005F25F0`/`005F2720` 等）→ **この帯はグローバルのフィールドで確定**。
-- v72 の「`param_1` 引数経由アクセス群（統計対象外）」仮説を**実証**（グローバルを this として受け渡す関数内で `[this+idx*4+disp]` が走るため、v72 の named 統計には現れない）。
+- v072 の「`param_1` 引数経由アクセス群（統計対象外）」仮説を**実証**（グローバルを this として受け渡す関数内で `[this+idx*4+disp]` が走るため、v072 の named 統計には現れない）。
 - 補足（混同注意）: 帯の数値を含む `*obj + disp` 形（+0x208/+0x224/+0x284/+0x39C/+0x444…）の多くは **vtable スロット**であってフィールドではない（グローバルロード→`mov r2,[r]`→`[r2+disp]` の2段）。本判定は base が直接グローバルのものだけを数えた。
 
 ### 3-3. 意味づけ
@@ -74,7 +74,7 @@ group==2: idx==8 -> +0x444 / idx==9 -> +0x448 / idx==10 -> +0x44C
 
 ---
 
-## #4（v72 §7-4）: `FUN_006600D0` / `FUN_00660110` の this は常に DAT か → **[確定] 常に DAT（両関数とも 100%）**
+## #4（v072 §7-4）: `FUN_006600D0` / `FUN_00660110` の this は常に DAT か → **[確定] 常に DAT（両関数とも 100%）**
 
 E8 caller 全数を、call 直前の `mov ecx, …` で分岐追跡:
 
@@ -88,11 +88,11 @@ E8 caller 全数を、call 直前の `mov ecx, …` で分岐追跡:
 1. `0x6A0E0A`（`FUN_006A0D90`）: 線形走査では直前の `mov ecx,eax`（0x6A0DDF）が見えるが、これは `je 0x6A0DEB` の**非対称分岐**（該当パスは `jmp 0x6A0E0F` で call を素通過）。call に至るパスでは `0x6A0DD3 mov ecx,[0xb333c4]` が生きている → **DAT**。
 2. `0x67052B`（`FUN_006701B0` 内 `mov ecx,esi`）: `FUN_006701B0` は先頭で `mov esi,ecx`（this）を受け、**その caller 2件（`0x50B690` in `FUN_0050B3E0` / `0x5822A2` in `FUN_005821F0`）はいずれも直前に `mov ecx,[0xb333c4]`** → this = DAT → **DAT**。
 
-→ **v72 §7-4「全呼出し未確認」は解消。両関数の this は例外なくグローバル `0xB333C4`（＝シングルトン固定）**。
+→ **v072 §7-4「全呼出し未確認」は解消。両関数の this は例外なくグローバル `0xB333C4`（＝シングルトン固定）**。
 
 ---
 
-## #5（v72 §7-5）: 近傍 bss クラスタのラベル未同定分 → **[確定] 230 本中 177 本ラベルあり・53 本未同定（全数リスト）**
+## #5（v072 §7-5）: 近傍 bss クラスタのラベル未同定分 → **[確定] 230 本中 177 本ラベルあり・53 本未同定（全数リスト）**
 
 `v72_bin_refs.txt` の (b2) 近傍走査（`B333C4+offset`、正方向）から**正方向 230 アドレス**（`0xB333C8`..`0xB33B80`、R=3,848 / W=243 / IMM=283 / RW=17 サイト）を抽出し、`docs\Oblivion_decompiled.c` の `DAT_00b33xxx` ラベルと全数照合:
 
@@ -127,7 +127,7 @@ E8 caller 全数を、call 直前の `mov ecx, …` で分岐追跡:
 
 ---
 
-## #6（v72 §7-6）: 終端 byte +0x7A4〜+0x803 → **[部分確定] float 配列21要素（型別係数表）＋ byte フラグ2本＋ float 2本**
+## #6（v072 §7-6）: 終端 byte +0x7A4〜+0x803 → **[部分確定] float 配列21要素（型別係数表）＋ byte フラグ2本＋ float 2本**
 
 ### 6-1. ctor 初期化（機械語で全数確認）
 
@@ -184,6 +184,6 @@ E8 caller 全数を、call 直前の `mov ecx, …` で分岐追跡:
 | `v285_p3f.py` + `_out.txt` | **getter/setter 本体（FUN_0065D270/D310）と帯アクセス disasm** |
 | `v285_p3g.py` + `_out.txt` | ctor の 0x7A4..0x803 全ストア / .text disp32 188件（esp系除く実フィールド）/ FUN_005B5B70 caller |
 | `v285_p3h.py` + `_out.txt` | 帯 users 5関数の caller ecx 分類＋decompiled 先頭 |
-| `tmp\re\v72_global_b333c4_map.md` | 出典（読取のみ） |
+| `tmp\re\v072_global_b333c4_map.md` | 出典（読取のみ） |
 
-検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: binary-only 195 = 791−596 ✓ / 分類合計195 ✓ / this 分類 79+38 ✓ / 正方向230本 = v72 の「230」一致 ✓ / float 72×3+3 = 帯 0x204..0x56F と一致 ✓ / formType 21種 = 21要素 一致 ✓。
+検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: binary-only 195 = 791−596 ✓ / 分類合計195 ✓ / this 分類 79+38 ✓ / 正方向230本 = v072 の「230」一致 ✓ / float 72×3+3 = 帯 0x204..0x56F と一致 ✓ / formType 21種 = 21要素 一致 ✓。

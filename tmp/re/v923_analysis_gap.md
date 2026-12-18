@@ -48,7 +48,7 @@ created: 2026-12-15
 14  PACK AI パッケージ                    7       6       6       1   4  PACK.md
 15  QUST クエスト段階                     14      14      12       0   4  s58_quest.md / RE_EXE_REPORT §58.2 / decodeQuest
 16  DIAL と INFO 会話条件                19      19      13       0   4  s58_quest.md / RE_EXE_REPORT §58.2 / decodeDialog+decodeInfo
-17  CTDA 関数                        124     124     124       0   4  s58_qst_condtable.txt / s58_condfunctions_compact / v83_col14_meaning
+17  CTDA 関数                        124     124     124       0   4  s58_qst_condtable.txt / s58_condfunctions_compact / v083_col14_meaning
 18  スクリプト命令                        141     141     141       0   4  scda_opcode_table_out.txt / s59_svm_r7_bytecode / SCRIPT_OPCODE_TABLE.md
 19  魔法効果 MGEF                        8       8       8       0   4  MGEF.md / INDEX / v282
 20  呪文 SPEL                          6       6       6       0   4  SPEL.md / 02_probe_verdicts
@@ -95,7 +95,7 @@ created: 2026-12-15
 12  chargen 6 メニュー XML               0       6        6  100.00%   4  RE_EXE_REPORT §32.3 / v793 / v729
 13  QUST クエスト段階                      0      14       14  100.00%   4  s58_quest.md / RE_EXE_REPORT §58.2 / decodeQuest
 14  DIAL と INFO 会話条件                 0      19       19  100.00%   4  s58_quest.md / RE_EXE_REPORT §58.2 / decodeDialog+decodeInfo
-15  CTDA 関数                          0     124      124  100.00%   4  s58_qst_condtable.txt / s58_condfunctions_compact / v83_col14_meaning
+15  CTDA 関数                          0     124      124  100.00%   4  s58_qst_condtable.txt / s58_condfunctions_compact / v083_col14_meaning
 ```
 
 ## 依存深さの大きい順 上位15

@@ -23,7 +23,7 @@ created: 2026-10-31
 
 | 4 者 | 判定 |
 |---|---|
-| RE 登録値 `0xFFFBE9FF`（値そのもの） | **正しい**（.data 実読で一致）。ただし v91 の読み順注記 `0xAARRGGBB` は **誤り** → `0xRRGGBBAA`（R=255,G=251,B=233,A=255） |
+| RE 登録値 `0xFFFBE9FF`（値そのもの） | **正しい**（.data 実読で一致）。ただし v091 の読み順注記 `0xAARRGGBB` は **誤り** → `0xRRGGBBAA`（R=255,G=251,B=233,A=255） |
 | 移植実装 `oblivion_ini.cpp:555-557`（`>>16`=R…＝AARRGGBB） | **誤り**。正しくは `>>24`=R, `>>16`=G, `>>8`=B |
 | コメント `oblivion_ini.cpp:550`「packed 0xAABBGGRR」 | **誤り**（実装すら AABBGGRR ではない。正しくは `0xRRGGBBAA`） |
 | テスト `oblivion_ini_tests.cpp:601-604`（0x00RRGGBB 前提） | **誤り**。ただし現在「実装と誤りが同方向」なのでテストは偶然 green |
@@ -40,16 +40,16 @@ PE ヘッダ実読（image_base 0x400000、.text VA 0x401000/raw 0x400、.rdata 
 
 ```
 [0x00B12DA8] = 0x00000000          ; （前ノード尾/未使用）
-[0x00B12DAC] = 0xFFFBE9FF          ; ← value（raw signed = -267777 = v91 CSV と一致）
+[0x00B12DAC] = 0xFFFBE9FF          ; ← value（raw signed = -267777 = v091 CSV と一致）
 [0x00B12DB0] = 0x00A68844 → "rDebugTextColor:Menu"   ; name ptr（: 分割形式）
 [0x00B12DB4] = 0x00000003          ; 次ノード iDebugTextFont:Menu の value
 [0x00B12DB8] = 0x00A6885C → "iDebugTextFont:Menu"
 ```
 
-- ノードは `+0x00=value / +0x04=name`、**8 バイト間隔で連続**（v91 §1.1 のレイアウトを再確認）。
+- ノードは `+0x00=value / +0x04=name`、**8 バイト間隔で連続**（v091 §1.1 のレイアウトを再確認）。
 - 文字列 `"rDebugTextColor:Menu"` は VA 0xA68844（.rdata）に 1 箇所のみ。ファイル内出現も 1 件。
-- v91 CSV 行（`0xFFFBE9FF,rDebugTextColor,Menu,0x00B12DAC,... reg=FUN_009fac60@0x009FAC92`）の
-  **値・VA・名前はすべて実測一致**。（`copilot_ini_registries.txt` は今回の環境に不在。実体は v91 CSV。）
+- v091 CSV 行（`0xFFFBE9FF,rDebugTextColor,Menu,0x00B12DAC,... reg=FUN_009fac60@0x009FAC92`）の
+  **値・VA・名前はすべて実測一致**。（`copilot_ini_registries.txt` は今回の環境に不在。実体は v091 CSV。）
 
 ### 1.2 node 0xB12DAC への参照（.text 全域バイトパターン走査 → 4 件）
 
@@ -57,7 +57,7 @@ PE ヘッダ実読（image_base 0x400000、.text VA 0x401000/raw 0x400、.rdata 
 |---|---|---|
 | 0x009FAC80 | `push 0xb12dac; mov ecx,0xb07bf0; call 0x4040E0` | **登録**（AddSetting、container=RegSettingCollection。rel1 記載 site と一致） |
 | 0x009BDFE0 | `mov ecx,0xb12dac; jmp 0x403BC0` | getter サンク（0x403BC0 = name 先頭 'S' チェック + free 系ヘルパ） |
-| 0x00A24280 | `push 0xb12dac; mov ecx,0xb07cfc; call 0x65C620` | 破棄系（リスト除去ヘルパ。v91 §1.3 の vtable[4] 系と同系統） |
+| 0x00A24280 | `push 0xb12dac; mov ecx,0xb07cfc; call 0x65C620` | 破棄系（リスト除去ヘルパ。v091 §1.3 の vtable[4] 系と同系統） |
 | **0x005719F0** | `mov edx,dword ptr [0xb12dac]`（直前 `mov ax,word ptr [0xb12dae]`） | **唯一の実使用（色展開）** ← 本丸 |
 
 ### 1.3 色展開経路（ファンクション 0x571900、呼び出し元 0x0057273E）
@@ -128,11 +128,11 @@ NiColorA は {r,g,b,a}）。＝ **bits24-31 = R**。
 
 ### (a) RE 登録値 `0xFFFBE9FF` の正しい読み順
 
-- **値 `0xFFFBE9FF` は正しい**（.data 0xB12DAC 実読、v91 CSV と一致）。
+- **値 `0xFFFBE9FF` は正しい**（.data 0xB12DAC 実読、v091 CSV と一致）。
 - **正しい読み順 = `RRGGBBAA`** → (R,G,B,A) = (**255, 251, 233**, 255)。
 - これは移植既定テーブル文字列 `"255,251,233"` と**一致**（rel1 の RRGGBBAA 假說が確定）。
-- ⚠️ v91_ini_defaults.md:50 の色型注記 **`色 0xAARRGGBB` は誤り**（`RRGGBBAA` に訂正が必要）。
-  v91 CSV の `type=color(r)(7)` と値は正しい。誤りは「バイト順の説明テキスト」のみ。
+- ⚠️ v091_ini_defaults.md:50 の色型注記 **`色 0xAARRGGBB` は誤り**（`RRGGBBAA` に訂正が必要）。
+  v091 CSV の `type=color(r)(7)` と値は正しい。誤りは「バイト順の説明テキスト」のみ。
 
 ### (b) 移植実装 `oblivion_ini.cpp`（packed 経路）の正しい読み順
 
@@ -189,9 +189,9 @@ WriteOne で 4 ワード展開(0x4A83F0)。**type 7('r') は 3 数値＋alpha 0x
 
 **現状: `docs/RE_EXE_REPORT.md` に packed INI 色（AARRGGBB/RRGGBBAA 等）のバイト順記述は無し**
 （color 命中 25 件はすべてシェーダ/ Niagara/NiColor 系 float4、INI packed 色とは無関係）。
-→ **正本への訂正は不要**（該当記述が存在しない）。ただし v91_ini_defaults.md:50 の訂正は必要（下記 B）。
+→ **正本への訂正は不要**（該当記述が存在しない）。ただし v091_ini_defaults.md:50 の訂正は必要（下記 B）。
 
-### (B) v91_ini_defaults.md:50（RE 側記述）— 訂正案
+### (B) v091_ini_defaults.md:50（RE 側記述）— 訂正案
 
 before:
 ```
@@ -267,9 +267,9 @@ after（`nPacked=16711680`=0x00FF0000 を `RRGGBBAA` で読む → R=0,G=255,B=0
 
 1. **消費側 0x571900 の呼び出し元 0x0057273E がどのデバッグテキスト描画系かは未命名**
    （0xDC バイト生成物＋`[0xb12db4]`=iDebugTextFont 参照から「デバッグテキスト/フォント描画」と推定、[要命名]）。
-2. **type 8('a') 系キーの INI 実例が未収集**（'a' 型は登録ノード 0 件＝v91 §1.1。pack/expand ヘルパはあるが使用箇所が未特定）。
+2. **type 8('a') 系キーの INI 実例が未収集**（'a' 型は登録ノード 0 件＝v091 §1.1。pack/expand ヘルパはあるが使用箇所が未特定）。
 3. **`>>8` の B 桁＝alpha 強制 0xFF が常に成り立つかは ReadOne 経路のみで確認**（bare hex 6 桁経路＝移植の sHexColor 相当は EXE 側に存在しない。移植固有の拡張なので注意）。
-4. v91_ini_defaults.md:50 の訂正（§4B）は**未反映**（本タスクは分析専任・docs/RE 成果物編集禁止のため）。
+4. v091_ini_defaults.md:50 の訂正（§4B）は**未反映**（本タスクは分析専任・docs/RE 成果物編集禁止のため）。
 
 ---
 

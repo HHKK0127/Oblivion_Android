@@ -11,7 +11,7 @@ created: 2026-10-27
 
 - 日付: 2026-10-27（opencode サブエージェント・分析専任／docs 編集なし）
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（Steam v1.2.0416, ImageBase 0x400000）
-- 出典: `tmp/re/v97_forwarder_family_map.md` §6-4 残点4（V77 以来保留）+ V77/V78 GT + `tmp/re/b20_impl_5071d0.md`（V116）+ `tmp/re/v131_impl18_arrival.md`（V131）
+- 出典: `tmp/re/v097_forwarder_family_map.md` §6-4 残点4（V77 以来保留）+ V77/V78 GT + `tmp/re/b20_impl_5071d0.md`（V116）+ `tmp/re/v131_impl18_arrival.md`（V131）
 - 前提確認: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（着手時・完了時とも実行）
 - スコープ: 「`+0x1C` 列が 0x4FDE30 でない例外 4 件」= **0x500130×2（opid 0x1000 MessageBox / 0x114D EssentialDeathReload）・0x500150×1（0x1059 Message）・0×1（0x183 センチネル）** の非共有理由と実行時挙動差。b20 が調査済みの thunk 生バイト（push 1 @0x50013C / push 0 @0x50015C）は引用のみ（重複排除）。
 
@@ -34,7 +34,7 @@ created: 2026-10-27
 
 | パス | 用途 |
 |---|---|
-| `tmp/re/v97_forwarder_family_map.md` | §6-4 残点4 の定義、§4.1 +0x1C 消費者表（FF710 の 4 引数契約） |
+| `tmp/re/v097_forwarder_family_map.md` | §6-4 残点4 の定義、§4.1 +0x1C 消費者表（FF710 の 4 引数契約） |
 | `tmp/re/v131_impl18_arrival.md` | 実行時 executor の経路（FCA30→`[eax+0x18]`→`call ecx`）、+0x1C 未読取の確定、偽陽性クラス（N-i） |
 | `tmp/re/b20_impl_5071d0.md`（V116） | thunk 生バイト（push 1/0）、0x4FEF80 の flag 分岐 decompiled 引用、Essential tail=デッド、executor の 0x1000/0x1059 特別扱い=arg8≠0 経路、caller の arg8=0 |
 | `tmp/re/cache/opcode_table.json` | 533 行のキャッシュ（raw 再読と 533/533 一致を確認） |
@@ -140,7 +140,7 @@ decompiled L198435-198438 も同型: `if ((ppuVar7[5]==NULL) || (cVar3 = ((code*
 ```
 
 - **E8 直接呼出し = 0 件**（v132_xrefs.txt）。表経由の間接呼び出し（call ebx）のみで到達する。
-- .text 内 imm32 リテラル参照も 0 件（表本体は .rdata、.text からは FF710 の `lea eax,[ebx+0xb0af48]` 0x4FF906 経由のみ — v97 と一致）。
+- .text 内 imm32 リテラル参照も 0 件（表本体は .rdata、.text からは FF710 の `lea eax,[ebx+0xb0af48]` 0x4FF906 経由のみ — v097 と一致）。
 
 ### 2.3 thunk 0x500130 / 0x500150 — 0x4FEF80 への flag 束縛ラッパ（b20 の再確認）
 
@@ -227,11 +227,11 @@ executor `FUN_005169A0` の一般経路（arg8=0 = **リテール到達可能の
 - 0x1000 と 0x1059 の差 = **コンパイル時 flag（tail 形式）+ impl の tail 解釈**。0x1000 と 0x114D の差 = **コンパイル時は同一（同 thunk・同書式）、実行時は impl が tail を読むか否か**。
 - ボタン結果チャネル `DAT_00b09e24`（= b20 の 0xB09E24）を **MessageBox impl が使う**（0xFF にリセット→`FUN_00579c10` へ渡す）こと、Essential 侧では不使用 — b20 と整合。
 
-### 3.4 v94 の「+0x1C アンカー」2 件はバイト重なり偽陽性（V131 N-i の +0x1C 列解消）
+### 3.4 v094 の「+0x1C アンカー」2 件はバイト重なり偽陽性（V131 N-i の +0x1C 列解消）
 
 真の関数エントリから再デコード（`v132_anchors.txt`。旧 v132 試行の `v132_7_out.txt` でも独立に同結論）:
 
-| v94 アンカー | 所有関数 | 真の命令 | 判定 |
+| v094 アンカー | 所有関数 | 真の命令 | 判定 |
 |---|---|---|---|
 | 0x52DE21 | FUN_0052d800 | `0x52DE20 lea ecx,[ebx+eax*8+0xb0]` の**命令本体内バイト** | 偽陽性（8-bit disp 0xB0 周辺の偶然一致） |
 | 0x552B7A | FUN_00552990 | `0x552B77 fld dword [esp+0x1c]` の**スタック disp バイト 0x1C** | 偽陽性（テーブル無関係の x87 命令） |
@@ -262,7 +262,7 @@ executor `FUN_005169A0` の一般経路（arg8=0 = **リテール到達可能の
 | **P-a** | %変数レコードのバイト列仕様の完全トレース: コンパイル側 0x4FD7C0 出力（[tag 'G'/0x72][u16 id] + [type-char][u16] の生成条件 local_16f4/local_16f0）と、実行側 0x4FAB20 の消費形式の突合。現状は「両者が対であること」まで（0x4FAB20 側の引数契約 push 1 が CONCAT44(1,…) と一致）のみ。 | decompiled L197875-197915、L205807-205811、`v132_runtime.txt` 0x5171E6-0x517209 |
 | **P-b** | executor arg9（push 順で caller1 0x51754D=0 / caller2 0x5177C6=1）の意味論。到達不能 tail 経路が `[esp+0x780]`=arg9 を 0x1000/0x1059 セレクタとして読むこととの関係（旧来の別呼び出し契約の名残か）。 | `v132_lookup.txt` 両 caller の 9 push 実測 |
 | **P-c** | band2/3 の名前→opid 解決関数の帰属（FF710 冒頭走査は band1 のみ）。0x501555/0x501571/0x50158F/0x5015A7・0x4FCABA..0x4FCCE2 等の表歩行（旧試行 imm32 census）の役割分担。センチネル名が名前解決に届くか（届いても①④で無害）。 | 旧 `v132_7_out.txt` census、`v132_lookup.txt` |
-| **P-d** | v94 列アンカーの残存偽陽性: バイト重なりクラスは +0x18（0x5E8725, V131）・+0x1C（0x52DE21/0x552B7A, 本タスク）で計 3 件確定。+0x20/+0x10/+0x14 列の再検は未実施。 | `v132_anchors.txt`、V131 §1.3 |
+| **P-d** | v094 列アンカーの残存偽陽性: バイト重なりクラスは +0x18（0x5E8725, V131）・+0x1C（0x52DE21/0x552B7A, 本タスク）で計 3 件確定。+0x20/+0x10/+0x14 列の再検は未実施。 | `v132_anchors.txt`、V131 §1.3 |
 | **P-e** | （軽）0x4FEF80 の param_1/param_2 が本文中不参照であることを L197800-197987 全文で確認済。argn/argdesc は thunk 経由で受け取るが使用しない設計の明文化（移植時の assert 材料）。 | decompiled L197800-197987 |
 
 ## §6 自己検証
@@ -282,11 +282,11 @@ $ python "%TEMP%\opencode\probe_harness.py" selftest
 | executor 0x5169A0 の E8 呼出し | 2 件とも arg8=0 | 0x51754D(arg8=0) / 0x5177C6(arg8=0) | OK（tail 特別扱い=到達不能） |
 | thunk 本体 | push 1 @0x50013C / push 0 @0x50015C、とも call 0x4FEF80+add esp,0x14 | 同左 | OK（b20 と一致） |
 | FF710 の argdesc==NULL ゲート | dispatcher 非呼出し | 0x4FF953-0x4FF959 je 0x4ff9ff | OK |
-| v94 +0x1C アンカー 2 件 | テーブル参照 | 両者とも真境界再デコードで無関係 | 偽陽性と確定 |
+| v094 +0x1C アンカー 2 件 | テーブル参照 | 両者とも真境界再デコードで無関係 | 偽陽性と確定 |
 
 ## §7 使用証拠ファイル一覧
 
-- 読み取り: `tmp/re/v97_forwarder_family_map.md`(51,811B) / `tmp/re/v131_impl18_arrival.md`(26,466) / `tmp/re/b20_impl_5071d0.md`(41,353) / `tmp/re/cache/opcode_table.json`(129,379) / `%TEMP%\opencode\probe_harness.py`（selftest 4/4）/ `%TEMP%\opencode\func_list_new.txt` / `docs/Oblivion_decompiled.c`（L197796-197987 `FUN_004fef80`、L198350-198470 `FUN_004ff710` band/ dispatcher 呼出し、L205739-205965 `FUN_00513280`/`FUN_00513600` の部分走査のみ）/ 旧試行残骸 `v132_7_out.txt`・`v132_4_out.txt`（矛盾確認のみ）
+- 読み取り: `tmp/re/v097_forwarder_family_map.md`(51,811B) / `tmp/re/v131_impl18_arrival.md`(26,466) / `tmp/re/b20_impl_5071d0.md`(41,353) / `tmp/re/cache/opcode_table.json`(129,379) / `%TEMP%\opencode\probe_harness.py`（selftest 4/4）/ `%TEMP%\opencode\func_list_new.txt` / `docs/Oblivion_decompiled.c`（L197796-197987 `FUN_004fef80`、L198350-198470 `FUN_004ff710` band/ dispatcher 呼出し、L205739-205965 `FUN_00513280`/`FUN_00513600` の部分走査のみ）/ 旧試行残骸 `v132_7_out.txt`・`v132_4_out.txt`（矛盾確認のみ）
 - 本タスク生成: §0「生成物」の 14 件（%TEMP%\opencode）+ 本レポート 1 件
 
 ---

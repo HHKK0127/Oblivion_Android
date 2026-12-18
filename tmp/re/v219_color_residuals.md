@@ -11,7 +11,7 @@ created: 2026-11-01
 
 - 日付: 2026-11-01
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (Oblivion v1.2.0416 Steam)
-- 出典: `tmp/re/v209_rdebugtextcolor.md` §6（残点4件定義）、`tmp/re/v91_ini_defaults.md`（項目4 対象）
+- 出典: `tmp/re/v209_rdebugtextcolor.md` §6（残点4件定義）、`tmp/re/v091_ini_defaults.md`（項目4 対象）
 - 手法: capstone 5.0.7 (skipdata) による EXE 実バイナリ読解。VA↔fileoff: `.text` = VA-0x400C00 / `.rdata` = VA-0x400E00 / `.data` = VA-0x401400
 - selftest: `python "%TEMP%\opencode\probe_harness.py" selftest` → **ALL PASS (4/4)**
 
@@ -114,7 +114,7 @@ created: 2026-11-01
 ### 2-5. INI 登録実態（'a' キー = 0件）
 
 - `GetPrivateProfileStringA` 呼び出しは **`FUN_004a8800` (ReadOne) 内のみ4件**（`0x4a88a7` / `0x4a894a` / `0x4a8999` / `0x4a8a16`）。`GPPIntA` は5件（`0x40dfce` / `0x4a88d9` / `0x4a8a8d` / `0x4a8aad` / `0x53ac86`）。
-- v91 CSV 635件の型分布: **f238 / b173 / i103 / s99 / u21 / r1、type8 = 0件**。
+- v091 CSV 635件の型分布: **f238 / b173 / i103 / s99 / u21 / r1、type8 = 0件**。
 - `copilot_ini_registries.txt` に `^\s+a` 行なし、`.rdata` に `a*:Section` 文字列 0件。
 
 → **type 8 分岐は実装として存在するが、現行 INI 登録では使用されない（dead path）**。
@@ -149,17 +149,17 @@ created: 2026-11-01
 
 ---
 
-## 項目4 — v91:50 の 0xAARRGGBB 注記訂正ドラフト
+## 項目4 — v091:50 の 0xAARRGGBB 注記訂正ドラフト
 
-（v91 本体は**読取のみ**。以下は before → after のドラフト提示のみ）
+（v091 本体は**読取のみ**。以下は before → after のドラフト提示のみ）
 
-### before（現行 v91 行50）
+### before（現行 v091 行50）
 
 ```markdown
 | `r` | 7 | 1 | 色 0xAARRGGBB（`rDebugTextColor:Menu`=0xFFFBE9FF） |
 ```
 
-- 対象ファイル: `tmp/re/v91_ini_defaults.md:50`（handover コピー `tmp/re/handover_20261025/deliverables/v91_ini_defaults.md:50` も同文）
+- 対象ファイル: `tmp/re/v091_ini_defaults.md:50`（handover コピー `tmp/re/handover_20261025/deliverables/v091_ini_defaults.md:50` も同文）
 - 行51（参考・変更なし）: `| `a` | 8 | 0 | 同上 |`
 
 ### after（訂正案）
@@ -172,7 +172,7 @@ created: 2026-11-01
 
 - v209 §4B の既存 after 案（RRGGBBAA）と整合。
 - 項目2-2/2-3 の pack/expand 実装（`u1<<24|u2<<16|u3<<8|u4` = 最上位バイトが先頭グループ）および v209 本体の消費側 `0x571900` 実測と矛盾しない。
-- **訂正ドラフト件数: 1件**（v91:50 の1行のみ。行51 は「同上」のため訂正不要だが、行50 訂正後は文言追随を推奨）。
+- **訂正ドラフト件数: 1件**（v091:50 の1行のみ。行51 は「同上」のため訂正不要だが、行50 訂正後は文言追随を推奨）。
 
 ---
 
@@ -190,4 +190,4 @@ created: 2026-11-01
 - selftest: `python "%TEMP%\opencode\probe_harness.py" selftest` → **ALL PASS (4/4)**（着手時）
 - スクリプト: `%TEMP%\opencode\*.py`（capstone 5.0.7 skipdata、PE 実読）
 - 本成果物: `tmp/re/v219_color_residuals.md`（新規・UTF-8）
-- v91 本体 / v209 本体 / 既存 tmp/re 成果物: **読取のみ・上書きなし**
+- v091 本体 / v209 本体 / 既存 tmp/re 成果物: **読取のみ・上書きなし**

@@ -1,5 +1,5 @@
 id: v961
-title: v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v62 残件4点（2026-11-04）
+title: v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v062 残件4点（2026-11-04）
 claim: 判定: 4点とも [確定]**
 status: confirmed
 kind: 確定
@@ -9,9 +9,9 @@ alias_of: v283
 id_prev: v283
 created: 2026-11-04
 
-# v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v62 残件4点（2026-11-04）
+# v961_v62_residuals4.md — v60v76-bundle 依頼1 [P1]: v062 残件4点（2026-11-04）
 
-- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼1 [優先度 P1]（出典 `tmp/re/v62_v59_residuals.md` §6 残点）
+- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼1 [優先度 P1]（出典 `tmp/re/v062_v59_residuals.md` §6 残点）
 - 対象: Oblivion.exe v1.2.0416 (Steam) / 7,898,624 B
 - ハーネス: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**
 - **判定: 4点とも [確定]**
@@ -62,8 +62,8 @@ FUN_004a7d60: if (FUN_004510b0() == 'DATA') {
 
 - **ESM 置換 = あり**。12件中10件で ESM 値が EXE placeholder を上書き可能（登録済み鍵 × ESM 実在 × 転送ブランチ実在の3条件が揃う）。
 - `sSpeedDescription` / `sRaceDescription` は **ESM に無いため EXE 既定値が維持される**。
-- v62 §6-1 の残点「ESM 側の該当 GMST 有無は未検証」→ **解消**。
-- 注意（v62 の確定済み事実と接続）: 属性8件は **EXE 内に静的読者がいない**（v62 §3.4）ため、ESM に置換されても EXE の静的コードは読まない。読者が実在する4件（クラス3=sCombat/sMagic/sStealth → chargen 変数0xFAF、sRaceDescription → 変数0xFB4）のうち、**3件は ESM 置換の恩恵を受ける**（sRaceDescription は ESM に無し）。
+- v062 §6-1 の残点「ESM 側の該当 GMST 有無は未検証」→ **解消**。
+- 注意（v062 の確定済み事実と接続）: 属性8件は **EXE 内に静的読者がいない**（v062 §3.4）ため、ESM に置換されても EXE の静的コードは読まない。読者が実在する4件（クラス3=sCombat/sMagic/sStealth → chargen 変数0xFAF、sRaceDescription → 変数0xFB4）のうち、**3件は ESM 置換の恩恵を受ける**（sRaceDescription は ESM に無し）。
 
 ---
 
@@ -79,7 +79,7 @@ FUN_004a7d60: if (FUN_004510b0() == 'DATA') {
 | vtable | **なし**（ctor が vptr を書かない・owner band 0x478000-0x47C000 に `mov [reg], imm32(.rdata)` 0件）→ TESForm/TESObjectREFR 系ではない |
 | 中身 | +4.. にスケルトンボーンポインタ（`FUN_00478070` が `PTR_s_Bip01_Head_00B06550` テーブルを `FUN_006F94A0(node, name)` でルックアップ: **`Bip01 Head` / `Bip01 R Finger1` / `Bip01 L Finger1` / `Weapon` / `BackWeapon` / `SideWeapon` / `Quiver` / `Bip01 L ForearmTwist` / `Torch`** の9点）。**アタッチスロット15個 = +0x4C..+0x12C（0x10 stride）**、+0x28/+0x30 = 解放対象オブジェクト、+0x150 = 参照 |
 
-### 2-2. スロットの内容（v62 の slot clear 族と接続）
+### 2-2. スロットの内容（v062 の slot clear 族と接続）
 
 setter 群（`FUN_00478CA0`/`00478D70`/`00478DF0`/`00478E80` 等24 caller of `FUN_00478780`）は **TESForm を formType で振り分ける**:
 
@@ -96,7 +96,7 @@ setter 群（`FUN_00478CA0`/`00478D70`/`00478DF0`/`00478E80` 等24 caller of `FU
 
 ## 項目3: AV 名テーブル `0xB0A1A8` の消費者一覧 → **[確定] 直接消費者3件＋境界走査1件（文脈つき）**
 
-`.text` 内 abs32 は**全セクションで3件のみ**（再現・v62 と一致）。既知 `0x4FEA21`（L12180）は3件目の一部。
+`.text` 内 abs32 は**全セクションで3件のみ**（再現・v062 と一致）。既知 `0x4FEA21`（L12180）は3件目の一部。
 
 | # | 参照先 | 関数 | 文脈（実測） |
 |---|---|---|---|
@@ -104,13 +104,13 @@ setter 群（`FUN_00478CA0`/`00478D70`/`00478DF0`/`00478E80` 等24 caller of `FU
 | 2 | `0x4F60BC` | `FUN_004F6060` = **GetActorValue** | 同型: `FUN_00579B60("GetActorValue: %s >> %0.2f", name, *out)`、`[0xB361AC]` ゲート。vcall `+0x288` / `+0x12C`（`FUN_005E02E0(0)` 経由）で値取得。caller = `FUN_00501670` @0x5016BE（E8 1件） |
 | 3 | `0x4FEA26`（起点 `0x4FEA21` = `xor edi,edi`） | `FUN_004FDE30` | **`while (__stricmp((&PTR_s_Strength_00B0A1A8)[iVar4], local_218), …)`** — 512 B のトークンバッファ `local_218` を AV 名72件と照合する**名前解決ループ** |
 
-### 3-1. 【v62 訂正】`FUN_004FDE30` は「全AVダンプ」ではなく**スクリプトコンパイラの引数パーサ**
+### 3-1. 【v062 訂正】`FUN_004FDE30` は「全AVダンプ」ではなく**スクリプトコンパイラの引数パーサ**
 
 - `FUN_004FDE30(ushort opcode, int, int, int)` の本文: `param_3` = コンパイル文脈（`+0x40c` = バイトコード長、`+0x20c` = バイトコードバッファ、`+0x204/+0x208` = エラー管理）、`FUN_004FCE30(…, "Expected end of line.\r\nCompiled script not saved!", …)` = **コンパイルエラー出力**。
 - **opcode テーブル（base `0xB0AF48`、stride `0x28`、162 エントリ = `GameMode`…`ClearFaceGenModelData`）の `+0x1C` フィールドが全162件で `0x4FDE30`**。全体では stride-0x28 の複数テーブルにまたがり **528 エントリ**（連続 run 162+88+243+35）が `+0x1C = 0x4FDE30`。
 - エントリ実測（idx21 `OnLoad`）: `+0x00 name / +0x08 opid=0x15 / +0x18 impl=0x504560 / +0x1C=0x4FDE30`。
 - → **`+0x18` = 実行時 native impl、`+0x1C` = コンパイラ側の引数解析関数**。`FUN_004FDE30` は汎用パーサで、AV 名を取るコマンドでは AV 名表を走査してトークンを解決する（E8 caller 0件は**テーブル経由の間接呼び出し**のため当然）。
-- v62 の「edi を0..0x48で走査する全AVダンプ」は、この **stricmp ループの走査（0..71）をダンプと誤認**したもの → **訂正**。
+- v062 の「edi を0..0x48で走査する全AVダンプ」は、この **stricmp ループの走査（0..71）をダンプと誤認**したもの → **訂正**。
 
 ### 3-2. 境界走査（abs32 ではないが同一表に触れる）
 
@@ -119,7 +119,7 @@ setter 群（`FUN_00478CA0`/`00478D70`/`00478DF0`/`00478E80` 等24 caller of `FU
 
 ### 3-3. 判定
 
-**消費者一覧 = 直接3件（上表）＋ 境界走査1件。3件の正体（GetBaseActorValue / GetActorValue のデバッグログ、コンパイラの AV 名前解決）まで確定。** 依頼の「正式な呼び出し元」（v62 §6-3）も解消（`FUN_00501A00` / `FUN_00501670` / opcode テーブル +0x1C 経由）。
+**消費者一覧 = 直接3件（上表）＋ 境界走査1件。3件の正体（GetBaseActorValue / GetActorValue のデバッグログ、コンパイラの AV 名前解決）まで確定。** 依頼の「正式な呼び出し元」（v062 §6-3）も解消（`FUN_00501A00` / `FUN_00501670` / opcode テーブル +0x1C 経由）。
 
 ---
 
@@ -139,7 +139,7 @@ bool __thiscall FUN_0066c580(this, char x) {
 }
 ```
 
-`this` のクラスは `+0x588`（正典 L12040-41: コンソール実行フラグ）/ `+0x589` / `+0x58A` / `+0x5C8` / `+0x5D0` を持ち、**グローバル `[0xB333C4]` の指すオブジェクトと同型**（= v72 の対象クラス）。
+`this` のクラスは `+0x588`（正典 L12040-41: コンソール実行フラグ）/ `+0x589` / `+0x58A` / `+0x5C8` / `+0x5D0` を持ち、**グローバル `[0xB333C4]` の指すオブジェクトと同型**（= v072 の対象クラス）。
 
 ### 4-2. 呼出し22件の分類（全数・アドレス→文脈）
 
@@ -151,7 +151,7 @@ bool __thiscall FUN_0066c580(this, char x) {
 | 0x5294F0 | `FUN_00528D90` | `sete cl` → `push ecx`（条件反転値を渡す） |
 | 0x59E5F3 | `FUN_0059E580` | `ecx=[0xB333C4]` をヌルチェック後、`push sete([esi+0x7C]==0)` |
 | 0x5C2B36 | `FUN_005C28F0` | `push sete(...)` |
-| 0x5CC17A | `FUN_005CA010`（RaceSexMenu 初化、v62 と同一関数） | `mov byte [esi+0x894],al` 直後 `push ebp` |
+| 0x5CC17A | `FUN_005CA010`（RaceSexMenu 初化、v062 と同一関数） | `mov byte [esi+0x894],al` 直後 `push ebp` |
 | 0x600BCC | `FUN_006005F0` | **`cmp byte [ecx+0x588],0 / jne` でゲート** → `push 0`（フラグが立っている時だけ再設定） |
 | 0x6330F4 | `FUN_00633080` | `cmp esi,ecx(=global); jne skip; mov bl,[ecx+0x588]; test bl; jne skip; push 0` — **this==global かつ flag==0 のときのみ** |
 | 0x633123 | `FUN_00633080` | `push 1`（条件でスキップ） |
@@ -213,4 +213,4 @@ bool __thiscall FUN_0066c580(this, char x) {
 | `v283_p1k.py` | EXE 既定値（12件の value push 実測）・`gmst_group` が返すのは DATA サイズ |
 | `v283_p1l.py` | `FUN_004A7D60` の DATA 型分岐・`FUN_004A78D0`（'s'→6/'f'→5/'i'→3）・`FUN_00450C20` |
 
-検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: ESM 382件 errors=0 / EXE 登録12/12 / abs32 消費者3件（v62 と一致）/ 0x66C580 caller 22件（v69 の "~22件" と一致）/ opcode +0x1C 162/162。
+検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: ESM 382件 errors=0 / EXE 登録12/12 / abs32 消費者3件（v062 と一致）/ 0x66C580 caller 22件（v069 の "~22件" と一致）/ opcode +0x1C 162/162。

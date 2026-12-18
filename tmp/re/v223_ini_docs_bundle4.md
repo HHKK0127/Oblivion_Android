@@ -14,7 +14,7 @@ created: 2026-11-01
 - 手法: capstone 5.0.7（skipdata）＋ `probe_harness`（selftest 着手時 **4/4 PASS**・変更なし）＋ `v172_common`。ESM 本体不使用（禁止遵守）。既存 `tmp/re` 成果物・docs/GT/TODO/cache は読取のみ・無編集。
 - スクリプト: `%TEMP%\opencode\v223_1.py` `v223_1b.py` `v223_1c.py` `v223_3.py` `v223_4.py`（各 `_out.txt` 付き）
 - PE マップ: image_base 0x400000 / .text VA 0x401000 raw 0x400 / .rdata VA 0xA28000 raw 0x627200 / .data VA 0xB02000 raw 0x700C00（VA−file_off = 0x400C00(.text) / 0x400E00(.rdata) / 0x401400(.data)）。**.bss 領域（例 0xB3524C）は file 非 backed＝静的読取不可**（va2off が None を返す）
-- 環境注記: `copilot_ini_registries.txt` / `copilot_ini_crosscheck2.md` / `v91_ini_defaults.csv` は**本作業環境に不在**（プロジェクト内 glob 0 件。v209 が registries.txt の不在を既報）。v218 が引用する数値の裏取りは EXE 再測で行った。
+- 環境注記: `copilot_ini_registries.txt` / `copilot_ini_crosscheck2.md` / `v091_ini_defaults.csv` は**本作業環境に不在**（プロジェクト内 glob 0 件。v209 が registries.txt の不在を既報）。v218 が引用する数値の裏取りは EXE 再測で行った。
 
 ---
 
@@ -34,11 +34,11 @@ created: 2026-11-01
 
 | 分類 | 件数 | 内訳 |
 |---|---|---|
-| 静的 node（直前 `push imm32`(>=0xB00000)） | **635** | `mov ecx` 容器分布: **0xB07BF0=572 / 0xB11C40=62 / 0xB07D28=1**（v91 CSV の 635 行 = 572+62+1 と**一致**） |
+| 静的 node（直前 `push imm32`(>=0xB00000)） | **635** | `mov ecx` 容器分布: **0xB07BF0=572 / 0xB11C40=62 / 0xB07D28=1**（v091 CSV の 635 行 = 572+62+1 と**一致**） |
 | レジスタ経由（wrapper 内部 `push esi`） | **2** | 0x404893（FUN_00404850 内）/ 0x4440A3（FUN_00444060 内）— 上記 2 caller の到達点 |
 
 → **INI 既定値レジストリの総ノード数 = 637（635 静的 + 2 wrapper）**。wrapper 経由系統は **既知 2 件（fAlpha:Water / uSurfaceTextureSize:Water）以外に存在しない**。
-→ **v91 抽出漏れはこの 2 件で全数確定**（v210 §1-3 の指摘と一致）。`copilot_ini_registries.txt` への補遺は v218 補遺1（bLightAttenuation 12 件）＋補遺2（wrapper 2 件）の**現行構成のままで正当・拡張不要**。ただし補遺2の fAlpha 既定値は上記のとおり 0.5f に訂正すること。
+→ **v091 抽出漏れはこの 2 件で全数確定**（v210 §1-3 の指摘と一致）。`copilot_ini_registries.txt` への補遺は v218 補遺1（bLightAttenuation 12 件）＋補遺2（wrapper 2 件）の**現行構成のままで正当・拡張不要**。ただし補遺2の fAlpha 既定値は上記のとおり 0.5f に訂正すること。
 
 ### 1-3 既知 12 件（bLightAttenuation）との突合（`v223_1c.py`）
 
@@ -224,5 +224,5 @@ INI_REG_ADD 全 637 件の node name* を実読して分類した結果:
 - スクリプト（新規のみ）: `%TEMP%\opencode\v223_1.py` `v223_1b.py` `v223_1c.py` `v223_3.py` `v223_4.py` ＋ 各 `_out.txt`。
 - ESM 本体: **未アクセス**（禁止遵守）。
 - 読取のみ（無編集）: `tmp/re/v218_ini_docs_bundle3.md`（本体）/ `v210_84keys_origin.md` / `v208_gmst_mixed_names.md` / `cache/named_funcs.txt` / `cache/call_targets.json` / `docs/RE_EXE_REPORT.md`（参照のみ・該当節の再確認に使用せず v218 引用分で足够）/ Steam 配下 ini/exe。
-- 本環境で不在を確認: `copilot_ini_registries.txt` / `copilot_ini_crosscheck2.md` / `v91_ini_defaults.csv`（プロジェクト内 glob 0 件、Steam 配下・D:\Cargo 主要配下の探索でも未発見。数値引用は v218/v210 のものを出典付きで用い、EXE 再測で裏取り）。
+- 本環境で不在を確認: `copilot_ini_registries.txt` / `copilot_ini_crosscheck2.md` / `v091_ini_defaults.csv`（プロジェクト内 glob 0 件、Steam 配下・D:\Cargo 主要配下の探索でも未発見。数値引用は v218/v210 のものを出典付きで用い、EXE 再測で裏取り）。
 - 編集禁止事項遵守: git / docs / GT / TODO / session-memory / plan / cache / ソース / 既存 tmp/re は一切変更せず。成果物は `tmp/re/v223_ini_docs_bundle4.md` **新規 1 ファイルのみ**（本ファイル）。

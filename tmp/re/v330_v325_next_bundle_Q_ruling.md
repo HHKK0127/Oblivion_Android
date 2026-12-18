@@ -60,7 +60,7 @@ v325の再現値は `indirect=595`、初期分類 `slot=348 / slot0=179 / global
 
 - **IAT 45件 [確定]**: `InterlockedDecrement/Increment`、`ReleaseSemaphore`、`TlsGetValue`、`lstrcatA`、`InterlockedCompareExchange`等。vtable dispatchではない。
 - **member 1件 [確定]**: `0x5172C6 call ecx`、直前の `mov ecx,[eax+0x18]`。`FUN_005169A0`内のmember dispatch。
-- **既知impl列1件 [確定]**: `0x516AF3 call ecx`、`0xB0AF60 + index*0x28` のimpl列。既存v13/v159と整合。
+- **既知impl列1件 [確定]**: `0x516AF3 call ecx`、`0xB0AF60 + index*0x28` のimpl列。既存v013/v159と整合。
 
 ### 残分
 

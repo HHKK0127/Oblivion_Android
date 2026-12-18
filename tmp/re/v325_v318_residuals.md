@@ -92,7 +92,7 @@ created: 2026-11-08
 - **49 件の full-fn callee-saved deep trace → `{global:45, killed-by-call:3, member:1}`**:
   - **global 45 = IAT 経由の間接 call であって vtable dispatch ではない**（窓15 の初回探索では load が遠くて拾えなかった）。実例: `[0xA2807C] InterlockedDecrement`（0x5723E0/0x707610/0x559CE0/0x7205A0 等）、`[0xA28078] InterlockedIncrement`、`[0xA280C8] ReleaseSemaphore`（0x431FA0）、`[0xA28150] TlsGetValue`（0x43AB80）、`[0xA28160] lstrcatA`（0x450550×4）、`[0xA2813C] InterlockedCompareExchange`（0x559BA0/0x43A260）。
   - **member 1**: `0x5172C6 call ecx` ← `0x517299 mov ecx,[eax+0x18]`（FUN_005169A0 本体内＝vtable[+0x18] dispatch）。
-  - **killed-by-call 3**: `0x6B6D2D call edx`（fn 0x6B6B90）、`0x4FBC4C call eax`（fn 0x4FBB60）、`0x516AF3 call ecx`（fn 0x5169A0）。うち **0x516AF3 は既知 impl 列** `mov ecx,[eax+0xB0AF60]`@0x516A5D → `call ecx`（v13 stride 0x28・v159「impl 列 0xB0AF60 = 1 site」・v318 項目1 と完全一致）＝解決済。**静的に残るのは 2 件**（0x6B6D2D/0x4FBC4C）。
+  - **killed-by-call 3**: `0x6B6D2D call edx`（fn 0x6B6B90）、`0x4FBC4C call eax`（fn 0x4FBB60）、`0x516AF3 call ecx`（fn 0x5169A0）。うち **0x516AF3 は既知 impl 列** `mov ecx,[eax+0xB0AF60]`@0x516A5D → `call ecx`（v013 stride 0x28・v159「impl 列 0xB0AF60 = 1 site」・v318 項目1 と完全一致）＝解決済。**静的に残るのは 2 件**（0x6B6D2D/0x4FBC4C）。
 - v318 の「imm 解決 0 件」は維持（即値解決は依然 0）: 未解決だった 49 件は deep trace で IAT / member / impl 列へ分解され、**静的未解決は 2 件に縮小**。
 
 **(b) vtable slot 先の実体**
@@ -140,7 +140,7 @@ created: 2026-11-08
 
 - 本体（0x5169A0 head＋0x516A20..0x516B10 窓）: `[esp+0x764]==0x10` 経路で **`0x516A23 movsx ecx, word ptr [edi+eax]`** — edi＝スクリプト・バイトコード列（`mov edi,[ebp+0x30]`）、eax＝現在 PC（[esp+0x770]）。これが**エントリ index の供給元**。
 - 境界: `cmp ecx,0x1e; ja 0x516ACF` → **失敗経路 `0x516ACF xor al,al; jmp 0x5172D5`（al=0 返却）** [確定]。
-- index→テーブル（stride 0x28）: `lea eax,[ecx+ecx*4]`（×5）→ `add eax,eax`×2（×20＝0x14）→ `mov ecx,[eax+eax+0xB0AF5C]`（＝0xB0AF5C+idx×0x28＝argLen 列）→ `add eax,eax`（×40＝0x28）→ `0x516A5D mov ecx,[eax+0xB0AF60]`（impl 列）→ **`0x516AF3 call ecx`**（v13 行跨 0x28・v159 impl 列 1 site・v318 項目1 と整合）。
+- index→テーブル（stride 0x28）: `lea eax,[ecx+ecx*4]`（×5）→ `add eax,eax`×2（×20＝0x14）→ `mov ecx,[eax+eax+0xB0AF5C]`（＝0xB0AF5C+idx×0x28＝argLen 列）→ `add eax,eax`（×40＝0x28）→ `0x516A5D mov ecx,[eax+0xB0AF60]`（impl 列）→ **`0x516AF3 call ecx`**（v013 行跨 0x28・v159 impl 列 1 site・v318 項目1 と整合）。
 - ecx の二義性の解消: **外側 ecx＝this**（呼び手の `mov ecx,esi`、本体冒頭 `mov esi,ecx`）／**内側 ecx＝index（bytecode word）と impl ptr（テーブル読出し直後の call ecx）**。
 
 **(c) 役割の証拠（名称は [推定]）**
@@ -205,7 +205,7 @@ created: 2026-11-08
 |---|---|---|
 | 0x447050 callers | 3-5「callers 18 件」 | 18 件全数一致（内訳 14＋4 を特定） [一致] |
 | F7/F8 の al 判定 | 3-4g/3-4h [確定]（al==0 → 0x44E672/674 経由） | case 内 `test al,al` 経路を再確認、変更なし [一致] |
-| impl 列 | v159「0xB0AF60 = 1 site」／v318 項目1「0x516A5D→0x516AF3」 | 0x5169A0 本体内で同 site を再発見、stride 0x28（v13）とも整合 [一致] |
+| impl 列 | v159「0xB0AF60 = 1 site」／v318 項目1「0x516A5D→0x516AF3」 | 0x5169A0 本体内で同 site を再発見、stride 0x28（v013）とも整合 [一致] |
 | rule v3 ラベル | 5-3「ラベル 16/16」 | 再現 OK=16 NG=0 [一致] |
 | 595 分類 | 4-1「slot348/slot0 179/global19/未解決49」 | 完全一致 [一致] |
 | 帯内 sweep 数 | 5-6「303 head・56 差分・個別検証 11 件（残 45 同型推定）」 | 303/56 再現一致・本束で 56/56 証拠帰属（内訳は下記 C1 で訂正） [总数一致] |
@@ -224,7 +224,7 @@ created: 2026-11-08
 ### 4-C v321 ほか先行成果物との関係
 
 - `v321_v318_next_bundle_H.md` との不一致3 点（195.06・xor eax,eax 列挙・walker [部分確定]）は **v318 §5 で裁定済みのまま維持**。本束は新証拠なし。項6 の「runtime 単位=秒 [確定]」は `.rsrc` ファイルゴミ（fileOff 0x732A9C, bytes 0a104343）の 195.06 論点とは**別件**（v321(a)「raw f32・単位不明」の対象はファイル素値であり矛盾しない）。
-- `GT_CHEATSHEET.md` §3、v13（0xB0AF50 基底・stride 0x28）、v159（impl 列）、v228（GetTickCount・定数 0.001/166.66667/1.0）、v319（静的 lane 制約）、v323（E9/EB 提案）と**不整合 0 件**。
+- `GT_CHEATSHEET.md` §3、v013（0xB0AF50 基底・stride 0x28）、v159（impl 列）、v228（GetTickCount・定数 0.001/166.66667/1.0）、v319（静的 lane 制約）、v323（E9/EB 提案）と**不整合 0 件**。
 
 ---
 

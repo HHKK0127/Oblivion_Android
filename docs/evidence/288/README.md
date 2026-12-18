@@ -22,7 +22,7 @@
 - `=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) skipped) ===`
 - `FaceGenSidecarTests`: `Total: 39 | Pass: 39 | Fail: 0`
 - 実 ESM: FGGS/FGGA/FGTS を 2482/2482 で固定長保持、Abhuki/Amusei/Adamus の先頭 3 要素と FNAM を v928 実測値と照合。
-- 実 Meshes BSA: `EGM 141 / EGT 20 / TRI 85` 件、Imperial `headhuman` は EGM 1736/50/30、EGT 256×256/50/0 (v81)、TRI V=1275/T=2402/K=461/Md=36/Ms=6、Khajiit `headkhajiit` は EGM/TRI 双方 1820 頂点。
+- 実 Meshes BSA: `EGM 141 / EGT 20 / TRI 85` 件、Imperial `headhuman` は EGM 1736/50/30、EGT 256×256/50/0 (v081)、TRI V=1275/T=2402/K=461/Md=36/Ms=6、Khajiit `headkhajiit` は EGM/TRI 双方 1820 頂点。
 - 決定性: Adamus の実 FGGS/FGGA で Imperial TRI の 1736 頂点へ 2 回適用して完全一致。
 - スライダ 0: 全係数 0 で EGM 適用前の頂点と完全一致（EGT も全 0 で不変）。
 - 欠落サイドカー（存在しない NIF）はエラーにならない。

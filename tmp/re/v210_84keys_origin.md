@@ -21,7 +21,7 @@ created: 2026-10-30
 2. **26キー（Absorb 12 + ShockBolt 14）の内訳は系統が2つに割れる**:
    - `Absorb` 12 = **EXE の GameSetting(GMST) マップに bare 名で登録済み**（s50 台帳と12/12 同名・同既定値）。INI レジストリ混在名としては0件。→ **(b) GMST 由来と (c) ファイル由来の二重系統**（値は両者一致で識別不能）。
    - `ShockBolt` 14 = **EXE に文字列が1件も存在しない**（bare 名0件 / `ShockBolt` 独立文字列0件 / `[ShockBolt]` 0件 / 混在名0件）。GMST は `fShockBolt*` 5件＋`iShockDebug` 1件のみで名前も値も異なる。→ **(c) 同梱ファイル由来のみ**。
-3. **残り58件**は rel1 の分類がおおむね正しいが、例外が2件: `fAlpha`(Water) と `uSurfaceTextureSize`(Water) は **EXE に実登録あり（wrapper 経由）＝ v91 抽出漏れ**。Controls 33 の内訳は「キー割当29 + Xenon 閾値4」で、29件は EXE コードで読出/書出を**確定**。
+3. **残り58件**は rel1 の分類がおおむね正しいが、例外が2件: `fAlpha`(Water) と `uSurfaceTextureSize`(Water) は **EXE に実登録あり（wrapper 経由）＝ v091 抽出漏れ**。Controls 33 の内訳は「キー割当29 + Xenon 閾値4」で、29件は EXE コードで読出/書出を**確定**。
 4. 移植表の出所フラグ（`oblivion_ini_defaults.h` の `kFromFile=0x01 / kFromEngine=0x02 / kFromBoth=0x03`）を84件に機械照合した結果、**84/84 が `kFromFile`** = 移植側は既に「ファイル由来」と正しく分類済み（§3-4）。
 
 ---
@@ -43,7 +43,7 @@ rel1 はセクション内訳のみ記載のため、本タスクで全数を機
 | 9 | Display | 2 | `bHighQuality20Lighting fFarDistance` |
 | 10–15 | LOD / GamePlay / MESSAGES / HAVOK / SpeedTree / (空) | 各1 | `fLODNormalTextureBlend` / `iDifficultyLevel` / `iFileLogging` / `iResetCounter` / `iTreeClonesAllowed` / `bEnableBorderRegion` |
 
-**母集団の対応（重要）**: 同梱 `Oblivion_default.ini` のみキーは `copilot_ini_crosscheck2.md` §3 の **85件**。移植84件との突合結果は **交差84 / 移植のみ0 / ファイルのみ1**（差分は `fQuestScriptDelayTime`(General)）。これは Steam 版 v91 には `fQuestScriptDelayTime` が登録済み（`v91_ini_defaults.csv` 行: `MAIN, 0x00B09E28, reg=FUN_009e39c0@0x009E39F2`）＝移植表・RE 両側キーであるためで、**整合する**（crosscheck2 の母集団は `OblivionStandalone.exe` 572 node で v91＝Steam 595 と僅差、下記 §5-4）。
+**母集団の対応（重要）**: 同梱 `Oblivion_default.ini` のみキーは `copilot_ini_crosscheck2.md` §3 の **85件**。移植84件との突合結果は **交差84 / 移植のみ0 / ファイルのみ1**（差分は `fQuestScriptDelayTime`(General)）。これは Steam 版 v091 には `fQuestScriptDelayTime` が登録済み（`v091_ini_defaults.csv` 行: `MAIN, 0x00B09E28, reg=FUN_009e39c0@0x009E39F2`）＝移植表・RE 両側キーであるためで、**整合する**（crosscheck2 の母集団は `OblivionStandalone.exe` 572 node で v091＝Steam 595 と僅差、下記 §5-4）。
 
 ---
 
@@ -112,7 +112,7 @@ rel1 はセクション内訳のみ記載のため、本タスクで全数を機
 |---|---:|---|---|---|
 | **A. Controls バインディング** | **29** | `Forward Back Slide Left Slide Right Use Activate Block Cast Ready Item Crouch/Sneak Run Always Run Auto Move Jump Toggle POV Menu Mode Rest Quick Menu Quick1..8 QuickSave QuickLoad Grab` | **実行時の INI 読み書きキー（コード確定）** | 下記 3.2 |
 | **B. Controls Xenon 閾値** | 4 | `fXenonLookMult fXenonLookXYMult iXenonMenuStickThreshold iXenonMenuStickSpeedThreshold` | 同梱ファイルのみ（EXE 不在） | v210_exe84 exact=0 / substr=0 |
-| **C. Water（wrapper 登録）** | 2 | `fAlpha` `uSurfaceTextureSize` | **EXE 実登録あり ＝ v91 抽出漏れ** | 下記 3.3 |
+| **C. Water（wrapper 登録）** | 2 | `fAlpha` `uSurfaceTextureSize` | **EXE 実登録あり ＝ v091 抽出漏れ** | 下記 3.3 |
 | **D. 同梱ファイルのみ** | 23 | Archive 6 / `SNearWaterIndoorID` `SNearWaterOutdoorID` / General 3（`SMainMenuMusicTrack` `bNewAnimation` `bUseThreadedBlood`）/ Audio 2 / Pathfinding 2 / Display 2 / LOD 1 / GamePlay 1 / MESSAGES 1 / HAVOK 1 / SpeedTree 1 / (空)1（`bEnableBorderRegion`） | 同梱ファイルのみ（EXE 文字列不在） | exact=0 / substr=0 |
 
 ### 3.2 区分 A: Controls 29件は「読込・書出ともに EXE コードで特定」（rel1 の [推定] を確定）
@@ -141,10 +141,10 @@ rel1 はセクション内訳のみ記載のため、本タスクで全数を機
 - **一致範囲の内訳**: 移植の29キーのうち **27キー**は .data テーブルの登録名と**完全一致**（`Forward` … `Grab` で空白違いを除く）。
 - **表記差（要注意）**: エンジンテーブルは **`SlideLeft`/`SlideRight`（空白なし, 0xA2FA58/0xA2FA4C）**、同梱 `Oblivion_default.ini` と移植表は **`Slide Left`/`Slide Right`（空白あり, ファイル行133/134）**。空白付き文字列は 0xA6283C/0xA62820 に別系統（GMST `sUActnSldleft` 既定値）で存在し、.data テーブルには無い → **エンジンは空白付きキーを読み/書かない可能性が高い**（移植が空白付きを採用している点は要判断）。
 
-### 3.3 区分 C: `fAlpha` / `uSurfaceTextureSize` は EXE 登録あり（v91 抽出漏れ）
+### 3.3 区分 C: `fAlpha` / `uSurfaceTextureSize` は EXE 登録あり（v091 抽出漏れ）
 
 - v208 §2.2 の登録実確認: `fAlpha:Water`（0xA3F43C）= 0x49D534 `push 0xA3F43C; mov ecx,0xB3524C; call FUN_00404850`（float wrapper → registry 0xB07BF0 へ）、`uSurfaceTextureSize:Water`（0xA3F4C4）= 0x49DD5D `FUN_00444060`（dword wrapper → 同上）。本タスクの走査でも両混在名の実在を確認（`v210_bindtable.txt`）。
-- `v91_ini_defaults.csv`（637行）の `reg=` はすべて CRT 初期化スタブ系（`FUN_009Dxxxx`/`FUN_009Fxxxx`）で、**`FUN_00404850`・`FUN_00444060` 由来の行は0件** → v91 の抽出手法が wrapper 経由を取りこぼす（v208 §2.2 の指摘と同一機構）。
+- `v091_ini_defaults.csv`（637行）の `reg=` はすべて CRT 初期化スタブ系（`FUN_009Dxxxx`/`FUN_009Fxxxx`）で、**`FUN_00404850`・`FUN_00444060` 由来の行は0件** → v091 の抽出手法が wrapper 経由を取りこぼす（v208 §2.2 の指摘と同一機構）。
 - → rel1 §5-2「移植のみ84件は RE 登録既定値と系統が異なる」には **例外2件**（逆に言えば移植側が正しい）。
 
 ### 3.4 値照合と出所フラグ（84件全件）
@@ -172,7 +172,7 @@ rel1 はセクション内訳のみ記載のため、本タスクで全数を機
 | うち `Absorb` 12 | 12 | **保持 ＋ 注記「GMST としても登録済み（別系統）」** | EXE の GameSetting map に同名同値で存在（s50 12/12）。将来 ESM 読込による GMST オーバーライドを再現する場合、この12件は **INI 経路と GMST 経路の双方**を実装しないと上書きが再現できない → **要調査（優先度 中）** |
 | うち `ShockBolt` 14 | 14 | **保持 ＋ 注記「EXE 未使用（読込経路なし）」** | セクション名リテラルが EXE に存在せず、エンジンは読めない。既定テーブルに在るだけで副作用はないため**削除より保持**を推奨。ただし移植のロジックがこれを消費する設計にしない限り**機能しない**前提を明示 |
 | Controls 29 | 29 | **保持（正）＋ 表記差を要判断** | エンジンは `SlideLeft`/`SlideRight`（空白なし）で読出/書出する一方、移植と同梱ファイルは `Slide Left`/`Slide Right`。忠実再現するなら**両表記を許容する正規化**、またはエンジン名への統一を要判断（優先度 中） |
-| `fAlpha` / `uSurfaceTextureSize` | 2 | **保持（むしろ RE 側の補遺候補）** | EXE 実登録（wrapper 経由）＝ v91 抽出漏れ。移植側は正しい |
+| `fAlpha` / `uSurfaceTextureSize` | 2 | **保持（むしろ RE 側の補遺候補）** | EXE 実登録（wrapper 経由）＝ v091 抽出漏れ。移植側は正しい |
 | その他 D 区分23 + Xenon 4 | 27 | **保持**（EXE 非使用の可能性あり、要確認は任意） | 同梱ファイルに実在し値一致。EXE は文字列すら持たないため本体では未使用（レンダラ/オーディオ等の外部設定を除く） |
 | 「要調査」に残すもの | — | **(i) ShockBolt/Absorb の真の消費者（GECK/CS/その他）**(ii) `bDebug`(ShockBolt) と GMST `iShockDebug` の対応 (iii) Controls 表記差の扱い | 出所自体は特定済み。残るのは「誰が読むか」と表記整合 |
 
@@ -181,11 +181,11 @@ rel1 はセクション内訳のみ記載のため、本タスクで全数を機
 ## 5. 新規残点
 
 1. **`[ShockBolt]` / `[Absorb]` の消費者未特定**: EXE 本体は読まない（セクション文字列0件）と確定したが、**同梱ファイルに載っている理由**（GECK/CS が読む・旧版からの残骸・将来用）は未調査。GECK 側バイナリ（存在すれば）の確認は別タスク。ESM 本体の GMST レコードに Absorb 系が含まれるかも未確認（本タスクは ESM 禁止）。
-2. **v91 抽出漏れ（wrapper 経由）の全数化**: `fAlpha:Water` `uSurfaceTextureSize:Water` の2件を確認。v91 は CRT 初期化スタブ由来のみ抽出しているため、**他の wrapper 経由ノードも同様に漏れている可能性**がある（v208 §5-2 の提案「site-pattern ではなく node 参照 + call target で検出」の再実施が有効）。成果物編集は本タスク禁止のため未実施。
+2. **v091 抽出漏れ（wrapper 経由）の全数化**: `fAlpha:Water` `uSurfaceTextureSize:Water` の2件を確認。v091 は CRT 初期化スタブ由来のみ抽出しているため、**他の wrapper 経由ノードも同様に漏れている可能性**がある（v208 §5-2 の提案「site-pattern ではなく node 参照 + call target で検出」の再実施が有効）。成果物編集は本タスク禁止のため未実施。
 3. **Controls の表記差2件**（`Slide Left`/`SlideLeft`, `Slide Right`/`SlideRight`）: エンジン側は空白なし。移植の読込互換性方針が未決定。
-4. **母集団差の明文化**: `copilot_ini_crosscheck2.md` は `OblivionStandalone.exe`（572 node / 38 セクション）、`v91_ini_defaults.csv` は Steam 版（595 キー / 39 セクション）。`fQuestScriptDelayTime` が Steam では登録済み・Standalone では未登録であることなど、**2成果物の突合には母集団差の注記が要る**。
+4. **母集団差の明文化**: `copilot_ini_crosscheck2.md` は `OblivionStandalone.exe`（572 node / 38 セクション）、`v091_ini_defaults.csv` は Steam 版（595 キー / 39 セクション）。`fQuestScriptDelayTime` が Steam では登録済み・Standalone では未登録であることなど、**2成果物の突合には母集団差の注記が要る**。
 5. **rel1 の未対象残件（今回対象外）**: (a) `rDebugTextColor` の packed 色バイト順裏取り、(b) RE のみ39件の移植要否 — rel1 §6 の記述をそのまま引き継ぐ。
-6. 既存文書との不整合（AGENTS.md 指示による報告）: `RE_EXE_REPORT.md.pre80b/83/84` §「`[Pathfinding]`・`[ShockBolt]`・`[Absorb]` などはデバッグや演出用で、移植の優先度は低い」は **`[ShockBolt]`/`[Absorb]` が EXE 非使用である本調査結果と整合**するが、同段落がこれらを「INI 登録済みセクション」のごとく扱う点は `v91`/`v208` の実測（登録0件）と食い違う → 文書側の分類訂正候補（docs 編集は禁止のため未実施）。
+6. 既存文書との不整合（AGENTS.md 指示による報告）: `RE_EXE_REPORT.md.pre80b/83/84` §「`[Pathfinding]`・`[ShockBolt]`・`[Absorb]` などはデバッグや演出用で、移植の優先度は低い」は **`[ShockBolt]`/`[Absorb]` が EXE 非使用である本調査結果と整合**するが、同段落がこれらを「INI 登録済みセクション」のごとく扱う点は `v091`/`v208` の実測（登録0件）と食い違う → 文書側の分類訂正候補（docs 編集は禁止のため未実施）。
 
 ---
 

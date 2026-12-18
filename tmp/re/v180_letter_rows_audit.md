@@ -119,12 +119,12 @@ created: 2026-10-29
 
 | L | ID | 内容（要約） | 出典 | 判定 | 根拠（成果物・系列） |
 |---|---|---|---|---|---|
-| 115 | Q1 | ESM 全記録棚卸しの main レポート統合 — content_inventory.txt（1,167,017 件/64 種/0 error）を docs 化 | content_inventory.txt | **(c)** | 統合未了。土台: `copilot_archive/content_inventory.txt` + **v/b**: `v32_esm_efid_report.md`（同じ 1,167,017 件/0 error を V 系で再走査済）。→ 束A |
+| 115 | Q1 | ESM 全記録棚卸しの main レポート統合 — content_inventory.txt（1,167,017 件/64 種/0 error）を docs 化 | content_inventory.txt | **(c)** | 統合未了。土台: `copilot_archive/content_inventory.txt` + **v/b**: `v032_esm_efid_report.md`（同じ 1,167,017 件/0 error を V 系で再走査済）。→ 束A |
 | 116 | Q2 | WRLD 解析統合 — NAM0/NAM9/OFST/WNAM・84 worldspaces・14,770 cells | wrld_analysis.txt | **(c)** | 統合未了。土台(s): `s69_wrld.md` + `s69_wrld_a1..a16/b1`（16 プローブ）→ 束A |
 | 117 | Q3 | LAND/REFR/NAVM — cell class / decompression / REFR / CELL プローブ群の統合 | esm_*.py 群 | **(c)** | 統合未了。土台(s): `s73_land_refr_comp.md` + `s72_navm_*` → 束A |
 | 118 | Q4 | SCDA opcode 意味付け（141 opcodes）× script_disasm.cpp 連動 — scda_opcode_table_out.txt | scda_opcode_table_out.txt | **(c)** | **残小**: 表側は v/b 系で大半確定（V77–V84 → `docs/SCRIPT_OPCODE_TABLE.md` 638 行 + §67 MISS480 台帳 + §70.13/70.14）。未了=141 opcode の意味付け docs 統合 + **29 opid が §67.6 未登録（v179 R系）**。ESM 再スキャン禁止遵守 → 束A（低工数） |
-| 119 | Q5 | MGEF 全レコード解析 — mgef_probe.py（12 本）の統合 | mgef_probe.py 12 本 | **(c)** | 統合のみ。**実体は v/b 系で確定済**: `v24_mgef_codes` + `v32`（ESM EFID 150 種）+ `v35`（MGEF 145 件/登録 ctor 23 件、KPI 更新 2026-10-23）+ s90/s91 → 束A |
-| 120 | Q6 | WATR（水）/天候/GMST 解析 — dump_watr*.py の統合 | dump_watr*.py | **(c)** | 統合未了。土台(s): `s73_watr_dlc.md`。**GMST 側は v/b 系で完了**（v55/v91/v130/v160/v173: 登録 2,304 件・ESM insert 0 件）→ 束A |
+| 119 | Q5 | MGEF 全レコード解析 — mgef_probe.py（12 本）の統合 | mgef_probe.py 12 本 | **(c)** | 統合のみ。**実体は v/b 系で確定済**: `v024_mgef_codes` + `v032`（ESM EFID 150 種）+ `v035`（MGEF 145 件/登録 ctor 23 件、KPI 更新 2026-10-23）+ s90/s91 → 束A |
+| 120 | Q6 | WATR（水）/天候/GMST 解析 — dump_watr*.py の統合 | dump_watr*.py | **(c)** | 統合未了。土台(s): `s73_watr_dlc.md`。**GMST 側は v/b 系で完了**（v055/v091/v130/v160/v173: 登録 2,304 件・ESM insert 0 件）→ 束A |
 | 121 | Q7 | 圧縮レコード (zlib) + 異常 STAT size=0 の解消 | esm_inventory4.txt | **(c)** | **ESM 解禁待ち（relmap §5 G-D）**。土台: `esm_inventory4.txt`（STAT size=0 @7,984,486）+ `v164` §9（zlib/CTDA 走査仕様）→ 束A（解禁サブ項） |
 | 122 | Q8 | DLCShiveringIsles.esp parse 失敗の原因調査と修正 | esp_inventory.txt | **(c)** | **DLC 解禁待ち（G-D）**。土台: `esp_inventory.txt` + `v164` §9.3（`*.esp` 10 件・85 B スタブ 1 件を特定済）→ 束A（解禁サブ項） |
 | 125 | Q9 | BSA 全形式文書化（v103/v104、圧縮/非圧縮）の統合 | bsa_*.py + textures_bsa_index.txt | **(c)** | 統合未了。土台(s): `s76_bsa_v104.md` + `s76_file_hash_1..9.txt` + `s73_bsa_dds_tel.md`。**hash は docs 側化済**（`docs/BSA_HASH_ALGORITHM.md`）→ 束B |
@@ -149,7 +149,7 @@ created: 2026-10-29
 |---|---|---|---|---|---|
 | 156 | W3-1 | Alchemy crafting (INGR→ALCH) — AlchemyMenu=0x410 特定済み、メニューハンドラ探索 | TODO_magic Wave 3 | **(c)** | 未着手。土台: H5（AlchemyMenu=0x410 [確定]）+ `s96_magic_m13_alchemy_poison.md`。ロードマップ 1-2 残件「Alchemy/Enchanting crafting」と一致 → 束H |
 | 157 | W3-2 | Enchanting creation — EnchantMenu ID 特定 → ハンドラ探索 | TODO_magic Wave 3 | **(c)** | 未着手。土台: H5（EnchantmentMenu=0x412 [確定]）+ `s77_oth_4_enchant.py`（小）→ 束H |
-| 158 | W3-3 | SEFF スクリプト VM 実行経路 — 0x6A83D0 以降 | TODO_magic Wave 3 | **(c)** | 未着手（本項）。**土台(v/b): `v17_scripteffect_noop_report.md` §5.4**（opcode 側に SEFF 処理なし＝call 0 件、実行系は MGEF SEFF 側: SEFF 判定 0x6A2879 / dispatcher 0x6A2CF0 / apply 0x6A27F0 / tick 0x6A86F0 [確定]）+ `s98`（0x6A83D0 = SEFF tick と特定、ただし残件として再掲）。relmap §3-① も「v17/v172 系で短縮可能」と指摘 → 束H |
+| 158 | W3-3 | SEFF スクリプト VM 実行経路 — 0x6A83D0 以降 | TODO_magic Wave 3 | **(c)** | 未着手（本項）。**土台(v/b): `v017_scripteffect_noop_report.md` §5.4**（opcode 側に SEFF 処理なし＝call 0 件、実行系は MGEF SEFF 側: SEFF 判定 0x6A2879 / dispatcher 0x6A2CF0 / apply 0x6A27F0 / tick 0x6A86F0 [確定]）+ `s98`（0x6A83D0 = SEFF tick と特定、ただし残件として再掲）。relmap §3-① も「v017/v172 系で短縮可能」と指摘 → 束H |
 | 159 | W3-4 | MGEF+0x68 ESM ローダ — ESM パーサ内 MGEF レコード書き込み箇所 | TODO_magic Wave 3 | **(a)** | **TODO G2 行 2026-10-21 デコンパイル確定**: 「MGEF+0x68 = DATA ブロック+0x10（0x416100 MGEF_Reader で確定）」 |
 | 160 | W3-5 | Poison stack/期限 — 0x69BA90 以降の重ね合わせ・消滅条件 | TODO_magic Wave 3 | **(c)** | 未着手（本項）。土台: `TODO_magic` L190「Poison on-strike: 0x69BA90 効果適用/0x69AC50 ActiveEffect 生成 [確定]」+ `s96` + M6 ActiveEffect update（0x68E670: timer 積算→expire vt+0x3C）。※G2 行の「W3-5 毒」注記は面範囲ターゲット収集（0x69AC50）で **stack/期限とは別** → 束H |
 | 161 | W3-6 | Absorb Magicka 実装 — 回復量・上限 | TODO_magic Wave 3 | **(a)** | **TODO G2 行 2026-10-21 デコンパイル確定**: 「吸収 Magicka 回復 = max(1, round(コスト式 0x548B50))、skill 分岐は死コード」 |
@@ -163,14 +163,14 @@ created: 2026-10-29
 
 | 束 | 暫定名（成果物名案） | 対象 (c) 行 | (a) 行からの残点持ち越し | 優先度 | 推定工数 | 出典/土台 |
 |---|---|---|---|---|---|---|
-| **束A** | **ESM 統合ドキュメント化束** `v181_esm_integration.md` | Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8（8 件） | — | **中**（relmap §4-4「高効率」） | 1.5–2 人日（0.5×8 + 統合） | copilot_archive 群 + v32/v35/v164/v176 + s69_wrld/s73/s72。**Q7/Q8 のみ ESM/DLC 解禁（G-D）前提**。新規走査なし・ESM 再スキャン禁止遵守 |
+| **束A** | **ESM 統合ドキュメント化束** `v181_esm_integration.md` | Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8（8 件） | — | **中**（relmap §4-4「高効率」） | 1.5–2 人日（0.5×8 + 統合） | copilot_archive 群 + v032/v035/v164/v176 + s69_wrld/s73/s72。**Q7/Q8 のみ ESM/DLC 解禁（G-D）前提**。新規走査なし・ESM 再スキャン禁止遵守 |
 | **束B** | **アセット形式統合束** `v182a_asset_integration.md` | Q9, Q10, Q11, Q12（4 件） | — | 中 | 1–1.5 人日 | s76_bsa/nif/dds + copilot nif spec + s77_ft/s69_wrld_xtel。統合先 `docs/RE_ASSET_REPORT.md`（未開設） |
 | **束C** | **レンダラ/ストリーミング残件束** `v183_renderer_stream_residuals.md` | O1（1 件） | **O2 残 3**: NiNode ツリー NIF 組立経路・メモリプール拡張・LOD blend 経路詳細 | **高**（移植 renderer/streaming の根拠・relmap 優先順 5） | 1.5 人日 | s61_render/stream + v129/v159/v173（シェーダハンドルテーブル・DeviceWrapper 等で短縮）+ s81 Task A |
 | **束D** | **音響・入力・CRT・I/O 少数残件束** `v184a_engine_small_residuals.md` | F2, O4（2 件） | **O3 残 1**: GetState 戻り値 / **O5 残 2**: hypot・exp/tan/atan [PARTIAL] / **O6 残 3**: zlib inflate VA・CRT ラッパ・mod BSA 探索 | 低（relmap 優先順 11「実装時に随時」） | 1.5 人日 | s60_audio/input/crt/io §6・§8 + s81 Task B/C/D + s56_audio |
 | **束E** | **§56 ゲームプレイ残件束** `v185_gameplay_residuals56.md` | F3, F4, F5（3 件 = 20 項目） | —（F5 内「同一再オープン実機確認」1 項は (b) G8/H7 へ分離済み） | 中（Phase 1 §56 残件） | 1.5–2 人日 | s56_sleep/container/menu + s58 系 |
 | **束F** | **Havok RayCast/Pathing 継続束** `v186_havok_ray_pathing.md` | N4, N7（2 件） | — | 中 | 1–1.5 人日 | s63_h2/s65_havok_char/s61_havok（RayCast・前提矛盾 0x8A2650 を裁定）+ s72_navm（steering/障害物回避・Phase 3-3 連携） |
 | **束G** | **アニメーション残件束** `v187_anim_residuals.md` | R2（1 件） | — | 中（Phase 4A-3 KF/KFM・KPI「BSA/NIF/KF 形式」） | 1 人日 | s75_anim 残件 C1-C4（Activate 全読・update ループ・ブレンド重み・sneak/swim dispatch）+ s75_anim_7_blend 群 |
-| **束H** | **魔法 Wave3 残束** `v188_magic_wave3_residuals.md` | W3-1, W3-2, W3-3, W3-5（4 件） | — | 中（Phase 1 1-2 残件と 1:1・relmap 優先順 1 対） | 1–1.5 人日 | H5（menu ID）+ v17 §5.4（SEFF 短縮）+ s96/s98/s77_sm + TODO_magic Wave 3 正本 |
+| **束H** | **魔法 Wave3 残束** `v188_magic_wave3_residuals.md` | W3-1, W3-2, W3-3, W3-5（4 件） | — | 中（Phase 1 1-2 残件と 1:1・relmap 優先順 1 対） | 1–1.5 人日 | H5（menu ID）+ v017 §5.4（SEFF 短縮）+ s96/s98/s77_sm + TODO_magic Wave 3 正本 |
 
 - **合計**: (c) 25 行 = 8+4+1+2+3+2+1+4 ✓ / 工数合計 **9.5–13 人日**（+起票 0.5 人日は親セッション）。
 - **(b) 9 件は束化しない**: F7/F8/G6/I7/J6（移植差分・実装判断）+ G8/H7/I6（実機・.ess）+ P4（L2 実装）。既存の relmap §5 ゲート（G-D/G-F）と優先順 12 に集約。
@@ -196,7 +196,7 @@ created: 2026-10-29
 ### 4.2 判定がロードマップ KPI に影響する点（読取からの所見）
 
 - **KPI「シェーダ変種 176/224 → 224/224」**: R3 判定 (a) により、残 48 は**原作 EXE にも未実装**（OG でも SHADER ERROR）と `s75_shader.md` で同定済み → 「224/224」は到達不能であり、**KPI の再定義（例: 176 実装 + 48 フォールバック方針）が人間判断を要する**（§5-2）。
-- **KPI「ESM レコードタイプ 全 ~50 種」**: 束A が唯一の推進ルート。Q1/Q5 の実体は v32/v35 で既に計測済みのため、**統合のみで KPI が前進する**（relmap §4-4 の効率予測と一致）。
+- **KPI「ESM レコードタイプ 全 ~50 種」**: 束A が唯一の推進ルート。Q1/Q5 の実体は v032/v035 で既に計測済みのため、**統合のみで KPI が前進する**（relmap §4-4 の効率予測と一致）。
 - **KPI「Script VM ハンドラ 480/480」**: Q4 の残 29 opid（v179 R系）が未登録として残存 → 束A の Q4 サブ項が回収。
 - **Phase 0〜2 のチェックボックス**: J5（Wave 6b）は (a) 完了済みだがロードマップ側は 2-1〜2-3 が [~] のまま（残件層 = 束C/D が消化すれば前進）。letter-row 55 件はロードマップ §4〜§11 のどのチェックボックスにも直接紐付いておらず、**接続は Phase 1（F/G/H/I/W3）・Phase 2（J/N4/O/P1,P4,P5）・Phase 3（Q/N7）・Phase 4（Q9-12/R2/R3/R5）の 4 フェーズに分散**する（§4.1 表が対応表）。
 

@@ -11,14 +11,14 @@ created: 2026-10-27
 
 - 日付: 2026-10-27
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（Steam v1.2.0416 / ImageBase 0x400000 / 7,898,624 B）
-- 前文書: `tmp/re/v97_forwarder_family_map.md` §6-1 / §6-2 / §6-3 / §6-5（残課題）。
+- 前文書: `tmp/re/v097_forwarder_family_map.md` §6-1 / §6-2 / §6-3 / §6-5（残課題）。
   補助: `tmp/re/b21_speculative_backing.md`（D類裏取り＝StartQuest/ShowRaceMenu/ShowSpellMaking 等の **impl 側** は V117 で済。本稿は **R6 helper 本体側** の精査に限定）、`tmp/re/b22_getter_types.md`（+0x20 語義）、`tmp/re/cache/opcode_table.json`（533行）
 - 自己検証: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（着手時・完了時の2回）
 - 成果物: 本ファイル 1 件のみ（新規）。`docs/`・既存 tmp/re ファイルは無変更。中間スクリプトは `%TEMP%\opencode\v134_*.py`
 
 ## §0 結論サマリ（先出し）
 
-| # | 残件（v97 §6） | 判定 |
+| # | 残件（v097 §6） | 判定 |
 |---|---|---|
 | §6-1 | R6 アクション本体 16 件が叩くゲーム機構 | **解明**（§1）。16/16 すべて本文逆アセンブルで機構特定。うち 6 件は b21 で判明の impl 側証拠を本体側から再確認・拡張、7 件は本調査で初めて機構判明、StartQuest/CompleteQuest は「フラグ thunk」であることが判明し設計構造が更新された |
 | §6-2 | R1/R2 helper の a2/a3 読手 | **解明**（§2）。R1 89 件は **a2/a3 を読まない**（不読が正）。読手は **R2 実体 3 件（a2 のみ、a3 は全 111 件で読手 0）**。CTDA 経路と opcode 経路の値差は「R1 では無害な不読」「R2 ではスタブによる正規化」で解消 |
@@ -30,7 +30,7 @@ created: 2026-10-27
 ### 1.0 手法
 
 - 16 VA を capstone 5.0.7（skipdata）で完全逆アシンブル（`ret` + 直後 `CC CC`/`00 00` パディングで打ち切り）。E8/E9 先・push 文字列（.rdata 0xA28000–0xB018D2）・グローバル参照・vt 間接 call を全採取。
-- `docs/Oblivion_decompiled.c` を 1 回走査して索引構築（**7,251 関数**が本文定義として存在）。**R6 16 件はすべて ABSENT**（＝Ghidra 未登録＝v97 §5.1 の未登録 94 件に含まれる）。よって証拠は capstone 本文のみ。直接 callee についても decompiled 収録はごく一部（`FUN_009832E6` 等）で、他は asm の call 先列挙で代替。
+- `docs/Oblivion_decompiled.c` を 1 回走査して索引構築（**7,251 関数**が本文定義として存在）。**R6 16 件はすべて ABSENT**（＝Ghidra 未登録＝v097 §5.1 の未登録 94 件に含まれる）。よって証拠は capstone 本文のみ。直接 callee についても decompiled 収録はごく一部（`FUN_009832E6` 等）で、他は asm の call 先列挙で代替。
 - b21 と重複する点（XML パス・メニュー id・annotate_db 名）は「再確認」欄に留め、新情報（ thunk 構造・グローバル・深層機構）を主に記載。
 
 ### 1.1 16 件一覧（本体精査結果）
@@ -55,13 +55,13 @@ created: 2026-10-27
 | `0x005E8E60` | 0x10F3 | SetRestrained | **解明** | 引数真 → `0x005E6680`(5)（状態 5 = 拘束）＋ 3Dノード存在時 `vt+0x2C8` へ `[esp+4]=0` で尾ジャンプ。引数偽 → `[this+0xB0]==5` のときのみ `0x005E6680`(0) |
 | （共有先）`0x005E6680` | — | 両者/他21 caller の共有先 | **解明** | **汎用 SetActorState(state)**（E8 xref = **21**: `0x45C224`/`0x4DFA61`/`0x5EA042`/`0x5EB5D2`/`0x5F1E39` 等）。手順: グローバル `0xB14E98` ゲート → base form（vt+0x170）＋IsActor ガード → base+0x28 の bit1 が立つ対象は state 1/2 を **6 へ強制**（＝制限付き遷移）→ state 2 は 3D vt+0xE8 → vt+0x9C(1,1) と extra `+0x44`（`0x0041E6F0` GetExtraData → `0x004876C0`）で特別処理 → ノード vt+0x47C ∈ {3,4} のとき `0x00628630`(0, actor) → **状態フィールド = `[this+0xB0]`**、変化時は **vt+0x40 通知 mask 0x40**。状態値: 0=通常 / 3=気絶 / 5=拘束 / 6=強制系（意味は §6 残点） |
 
-### 1.2 v97 §6-1 への影響
+### 1.2 v097 §6-1 への影響
 
-- v97 §2.1 が「R6＝アクション本体 [仮説]」とした 16 件は、**16/16 で中身を確定**。うち PrintNPCDialog / TogglePathLine は「副作用すらデバッグ描画・ログのみ」であり、**移植時の実装優先度が最低**であることが本文で裏付けられた（b21 §6 の設計示唆と整合）。
-- **StartQuest/CompleteQuest の構造は v97 の記載を更新する**: v97 §1.1 は `FUN_00529820(1)` を「StartQuest 本体」と見なしていたが、実体は **`+0x3C` フラグ bit 操作 + vt+0x40 通知の thunk** である。クエスト開始の一連動作（スクリプト起動・CTDA 実行・参照/ダイアログ解決）は `0x00529860` にあり、こちらは **E8 呼出し 0 件**（vt 経由と推定）。
+- v097 §2.1 が「R6＝アクション本体 [仮説]」とした 16 件は、**16/16 で中身を確定**。うち PrintNPCDialog / TogglePathLine は「副作用すらデバッグ描画・ログのみ」であり、**移植時の実装優先度が最低**であることが本文で裏付けられた（b21 §6 の設計示唆と整合）。
+- **StartQuest/CompleteQuest の構造は v097 の記載を更新する**: v097 §1.1 は `FUN_00529820(1)` を「StartQuest 本体」と見なしていたが、実体は **`+0x3C` フラグ bit 操作 + vt+0x40 通知の thunk** である。クエスト開始の一連動作（スクリプト起動・CTDA 実行・参照/ダイアログ解決）は `0x00529860` にあり、こちらは **E8 呼出し 0 件**（vt 経由と推定）。
 - SetUnconscious/SetRestrained は **状態機械 `[this+0xB0]`（0/3/5/6）の操作**であり、b21 が D 類で扱った impl 側ゲート（`0x004FAE80`＋RTTI）と「3D ノード callback `0x005E02B0`」が噛み合う順序が確定した。
 
-## §2 R1/R2 helper の a2/a3 読手特定（v97 §6-2）
+## §2 R1/R2 helper の a2/a3 読手特定（v097 §6-2）
 
 ### 2.1 呼び出し契約（再整理）
 
@@ -72,7 +72,7 @@ created: 2026-10-27
 
 ### 2.2 手法
 
-- 対象: v97 helper 111 件のうち **R1 89 件**（v97_helper_rows.json の `cond==true`）＋ **R2 スタブ 3 件**（`0x4F8910/8930/8950`）＋ **R2 実体 3 件**（`0x4F61A0/62A0/6350`）。計 95 VA。
+- 対象: v097 helper 111 件のうち **R1 89 件**（v97_helper_rows.json の `cond==true`）＋ **R2 スタブ 3 件**（`0x4F8910/8930/8950`）＋ **R2 実体 3 件**（`0x4F61A0/62A0/6350`）。計 95 VA。
 - esp 相対アクセスを **2 モデル**で追跡: (std) call 直前の連続 push-run を callee pop とみなす／(cd) push を残存させる。`[esp+d]` を E0 基準の rel へ換算し rel==8(a2)/0xC(a3) の READ/WRITE を全採取（`lea` も address-taken として記録）。
 - 候補は人手で全文ディスアセンブルして確定（自動モデルは引数スタック再利用を誤検出しうるため）。
 
@@ -105,22 +105,22 @@ mov al,1 / ret
 ```
 
 - `SameRaceAsPC`(0x4F62A0) / `SameSexAsPC`(0x4F6350) も同型（`mov esi,[esp+0x14]` = a2 読み）。
-- **opcode 経路**では impl が `FUN_004f61a0(param_3, DAT_00b333c4, 0, out)` と **a2=g_thePlayer を直接渡す**（v97 §1.1 FAM-10 例）。**CTDA 経路**ではスタブが ref2 を捨てるように a2=g_thePlayer を強制。→ **a2 の語義は「比較相手」、両経路とも正規化されて PC**。a3 は 111 件全員で読手 0（スタブが 0 を書くだけ）。
+- **opcode 経路**では impl が `FUN_004f61a0(param_3, DAT_00b333c4, 0, out)` と **a2=g_thePlayer を直接渡す**（v097 §1.1 FAM-10 例）。**CTDA 経路**ではスタブが ref2 を捨てるように a2=g_thePlayer を強制。→ **a2 の語義は「比較相手」、両経路とも正規化されて PC**。a3 は 111 件全員で読手 0（スタブが 0 を書くだけ）。
 
-### 2.4 v97 §6-2 への裁定
+### 2.4 v097 §6-2 への裁定
 
 **「opcode 実行経路は 0・CTDA 経路は実値」という値差は、helper 側の意味論に影響しない**:
 - R1 89 件: a2/a3 不読 → 差は不可視（design上、単一 subject 型ゲッタ）。
 - R2 3 件: a2 は読むがスタブ/impl が常に PC を注入 → CTDA の ref2 は捨てられる（SameXxxAsPC の名の通り PC 固定比較）。
 - a3（param+0x10）を読むのは **+0x20 を持つ式ゲッタのうち本族外のもの**（例: b22 の GetScriptVariable 0x4F6710 等が param 列を読む型）であり、本族 111 件には該当なし。
 
-## §3 帯 A/B の +0x20 消費コード（v97 §6-3）
+## §3 帯 A/B の +0x20 消費コード（v097 §6-3）
 
 ### 3.1 表側の事実 [確定]
 
 - `opcode_table.json`（533 行、idx532 は sentinel `"ADD NEW FUNCTIONS BEFORE THIS ONE!!!"`）で帯別集計:
   - 行数: 帯 A(0x00–0x1E)=**31** / 帯 B(0x100–0x183)=**132** / 帯 C(0x1000–0x1170)=**369** / sentinel=1。
-  - **cond(+0x20)≠0 = 169 行は全員帯 C**。帯 A/B の cond≠0 は **0 行**（v97 §4.4 の「+0x20==0 は 23 件」を表全体へ拡張した形）。
+  - **cond(+0x20)≠0 = 169 行は全員帯 C**。帯 A/B の cond≠0 は **0 行**（v097 §4.4 の「+0x20==0 は 23 件」を表全体へ拡張した形）。
 
 ### 3.2 コード側の探索（3 系統）
 
@@ -152,7 +152,7 @@ mov al,1 / ret
 2. cond 列の絶対基底（`0xB0AF68`/`0xB0B440`）への参照が .text に 0 件、間接経路（.data ポインタ）も 0 件。
 3. entry 解決後の +0x20 読みは FUN_0056AC50/0056AE20 のみで、両者は帯 C 基底をハードコード。
 
-→ v97 §4.4「値を返すオペコードは +0x18 と +0x20 に同一 helper を置く」は**帯 C 専用の構造**である。帯 A（イベント帯）・帯 B（コンソールコマンド帯）は値を返さない命令帯であり、+0x20 列が構造的に未使用であることが**正**で確定した（バグや未実装ではなく設計上の排他）。
+→ v097 §4.4「値を返すオペコードは +0x18 と +0x20 に同一 helper を置く」は**帯 C 専用の構造**である。帯 A（イベント帯）・帯 B（コンソールコマンド帯）は値を返さない命令帯であり、+0x20 列が構造的に未使用であることが**正**で確定した（バグや未実装ではなく設計上の排他）。
 
 ## §4 新規残点（V143+ 粒度）
 
@@ -165,7 +165,7 @@ mov al,1 / ret
 | V143-e | `FUN_00501540`（opcode dump コマンド）のコンソールコマンド登録名と登録表（E8 0 件・表/VT 経由） | §3.2 |
 | V143-f | `0x004DA2A0`（PrintNPCDialog の名称化ヘルパ、RTTI 15 ins）の返す型（base form name? full name?） | §1.1 PrintNPCDialog 行 |
 | V143-g | +0x24 列（argflag）の消費者。本調査では FUN_004FF710 の `[edi+0x24]` が emit バッファであることを確認したのみ（列としての読者は未探索） | §3.2 |
-| V143-h | v97 §6-5 の残り: R1 でトレース文字列なし 3 件（`0x4F57D0`/`0x4F57F0`/`0x4F85E0`）の命名裏付け（本稿未着手） | v97 §6-5 |
+| V143-h | v097 §6-5 の残り: R1 でトレース文字列なし 3 件（`0x4F57D0`/`0x4F57F0`/`0x4F85E0`）の命名裏付け（本稿未着手） | v097 §6-5 |
 | V143-i | R1 helper の arg スロット再利用（`[esp+0x1c]` scratch 化）が MSVC の普遍規則かの確認（本稿は候補 2 件の人手切り分けのみ） | §2.3 |
 
 ## §5 証拠一覧（すべて `%TEMP%\opencode\`、既存ファイル非変更）
@@ -189,13 +189,13 @@ mov al,1 / ret
 
 | 検証項目 | 期待 | 実測 | 判定 |
 |---|---|---|---|
-| 行数・帯別 cond（cache/opcode_table.json） | cond≠0=169 全て帯 C | 169 全て帯 C（帯A 0/帯B 0） | OK（v97/b22 と一致） |
+| 行数・帯別 cond（cache/opcode_table.json） | cond≠0=169 全て帯 C | 169 全て帯 C（帯A 0/帯B 0） | OK（v097/b22 と一致） |
 | 帯A cond 基底 `0xB0AF68` / 帯B `0xB0B440` の .text 参照 | 0 | 0 / 0 | OK |
 | +0x20 消費者 | 0x56AC50 / 0x56AE20 のみ | 2 関数のみ（`0xB0C8E0` hit = 2） | OK（b22 と独立一致） |
 | R1 の a2/a3 読手 | 0（仮説） | 0（候補 2 件を全文で誤検出と証明） | OK |
 | R2 実体の a2 読手 | — | 3/3（`[esp+0x14]`=a2、a3=0） | 記録 |
 | R6 本文の decompiled 収録 | — | 16/16 ABSENT（capstone 代替） | 記録 |
-| `0x440510` の E8 xref | v97: 2 | 2（`0x500E36`/`0x500E4D`＝同一 impl） | OK |
+| `0x440510` の E8 xref | v097: 2 | 2（`0x500E36`/`0x500E4D`＝同一 impl） | OK |
 
 ### 5.2 制約・既知 limitation
 
@@ -206,7 +206,7 @@ mov al,1 / ret
 ## §6 継続セッション（V134-2 / 2026-10-27・残件 (4) 無トレース文字列3件の命名裏付け）
 
 - 状態: 著手中（§0〜§5 は前セッション完了分）。本節は TODO 行の (4) `0x004F57D0` / `0x004F57F0` / `0x004F85E0` の命名裏付けに专当する。
-- 手法: `tmp/re/cache/` の共有キャッシュを先に確認（再走査禁止）→ `opcode_table.json` の impl(+0x18)/cond(+0x20)/name(+0x00) 列から逆引き → 補助ヘルパ本文を capstone で精査 → v97/b22 の族ラベルと突合。
+- 手法: `tmp/re/cache/` の共有キャッシュを先に確認（再走査禁止）→ `opcode_table.json` の impl(+0x18)/cond(+0x20)/name(+0x00) 列から逆引き → 補助ヘルパ本文を capstone で精査 → v097/b22 の族ラベルと突合。
 - selftest: `python "%TEMP%\opencode\probe_harness.py" selftest` → 4/4 PASS（継続開始時）
 
 ### 6.1 無トレース3件の表側情報（cache 再利用・再走査なし）
@@ -219,9 +219,9 @@ mov al,1 / ret
 | 478 | 0x113B | GetTotalPersuasionNumber | '' | '' | 0 | 0 | 0x0 | `0x505950` | `0x4F57F0` | 0x0 |
 | 481 | 0x113E | GetIdleDoneOnce | '' | '' | 0 | 0 | 0x0 | `0x5063B0` | `0x4F85E0` | 0x0 |
 
-- `desc(+0x0C)` は3件とも**空**（共有空文字）。よって **命名の一次証拠は表側に存在しない**（v97 §6-5 の認識どおり）。
+- `desc(+0x0C)` は3件とも**空**（共有空文字）。よって **命名の一次証拠は表側に存在しない**（v097 §6-5 の認識どおり）。
 - Ghidra 台帳（`cache/named_funcs.txt`）: helper 3件は**未登録（absent）**、impl 3件は登録済（`FUN_00505930` / `FUN_00505950` / `FUN_005063b0`）。
-- `docs/Oblivion_decompiled.c`（7,251 関数索引）: **helper 3件・impl 3件とも ABSENT**（= R6 16件と同じく v97 §5.1 の未登録94件側。capstone 本文が唯一の証拠）。
+- `docs/Oblivion_decompiled.c`（7,251 関数索引）: **helper 3件・impl 3件とも ABSENT**（= R6 16件と同じく v097 §5.1 の未登録94件側。capstone 本文が唯一の証拠）。
 - **impl 3件はすべて9命令の forwarder** で、`[esp+0x1C]`(a4=out)・`[esp+0x0C]`(a1=subject) を読まずに `push a4 / push 0 / push 0 / push a1 / call helper / add esp,0x10` する → §2.1 の「opcode 実行経路は a2=0, a3=0」を **3/3 で impl 側から独立確認**（追加整合）。
 
 ### 6.2 helper 3件の本文（capstone・ret+パディング境界）
@@ -297,7 +297,7 @@ GetIdleDoneOnce          0x4F85E0  body=[0x4F85E0,0x4F8622) 32 ins
 ### 6.5 訂正（本稿 §1.1 および b21 の記述）
 
 - 本稿 §1.1 `0x005E02B0` 行および b21_speculative_backing.md:152 の **「`[this+0x58]`（3Dノード）」は誤り**。b08 の根拠（vt+0x430/0x434 は Process 系のみ実装）に従い **正: `[this+0x58]` = BaseProcess 系（プロセスオブジェクト）**。b21 の `vt+0x434`（SetAlpha）も Process family のスロット呼び出しとして読むべき（既存ファイルは編集禁止のため記録のみ）。
-- 帯に伴う影響: GetIdleDoneOnce の `vt+0x64` が Ni ノードではなく **Process slot25** であることが §6.4 で確定したことで、v97 §6-5「命名の裏付けがない」のうち2件（Persuasion 2件）は**裏付け済**、1件（GetIdleDoneOnce）は**構造整合まで確定・フィールド語義のみ残存**。
+- 帯に伴う影響: GetIdleDoneOnce の `vt+0x64` が Ni ノードではなく **Process slot25** であることが §6.4 で確定したことで、v097 §6-5「命名の裏付けがない」のうち2件（Persuasion 2件）は**裏付け済**、1件（GetIdleDoneOnce）は**構造整合まで確定・フィールド語義のみ残存**。
 
 ### 6.6 vt slot 調査の副次統計（追加 GT）
 

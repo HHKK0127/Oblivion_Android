@@ -1,6 +1,6 @@
 id: v183
 title: V183: 束C レンダラ/ストリーミング残件束 — O1 六項目・O2 残3 の裁定 — Oblivion.exe v1.2.0416 Steam
-claim: 表記: [確定] / [確定(観測)] / [推定] / [未解明]。重複排除: v92/v129/v159/v173 で解決済みの項目は当該節で明示して分析しない。
+claim: 表記: [確定] / [確定(観測)] / [推定] / [未解明]。重複排除: v092/v129/v159/v173 で解決済みの項目は当該節で明示して分析しない。
 status: confirmed
 kind: 裁定
 targets: 0x280, 0xB02020, 0x148, 0x14C, 0x448E20, 0x1AC, 0x42C8E0, 0xFF8, 0x400000, 0x401F40, 0x775DF0, 0xB42154
@@ -11,9 +11,9 @@ created: 2026-10-29
 
 - 作成日: 2026-10-29 / 担当: レンダラ/ストリーミング分析サブエージェント（TODO serial 171 / V171・高【移植直結】）
 - 編集範囲: **本新規 1 ファイルのみ**（docs/TODO/session-memory/plan/cache/既存 tmp/re は読取のみ）。git 不使用。ESM 再スキャンなし。
-- 入力（読取専用）: `tmp/re/TODO_re49.md` L99-L100（O1/O2 行）、`v180_letter_rows_audit.md` §2 O 節、`s61_render.md`、`s61_stream.md`、`s81_stream_audio_crt_io.md` Task A、`v92_shader_renderer_bundle.md`、`v129_shader_slot_residuals.md`、`v159_renderer_residuals.md`、`v173_small_residuals2.md`、`cache/{named_funcs,vtable_index,call_targets}`、`docs/Oblivion_decompiled.c`（部分検索）。
+- 入力（読取専用）: `tmp/re/TODO_re49.md` L99-L100（O1/O2 行）、`v180_letter_rows_audit.md` §2 O 節、`s61_render.md`、`s61_stream.md`、`s81_stream_audio_crt_io.md` Task A、`v092_shader_renderer_bundle.md`、`v129_shader_slot_residuals.md`、`v159_renderer_residuals.md`、`v173_small_residuals2.md`、`cache/{named_funcs,vtable_index,call_targets}`、`docs/Oblivion_decompiled.c`（部分検索）。
 - 手法: capstone 5.0.7（skipdata）+ バイトパターン/imm32 参照スキャン。中間スクリプトは `%TEMP%\opencode\v183_*.py`。
-- 表記: [確定] / [確定(観測)] / [推定] / [未解明]。重複排除: v92/v129/v159/v173 で解決済みの項目は当該節で明示して分析しない。
+- 表記: [確定] / [確定(観測)] / [推定] / [未解明]。重複排除: v092/v129/v159/v173 で解決済みの項目は当該節で明示して分析しない。
 
 ---
 
@@ -38,13 +38,13 @@ created: 2026-10-29
 | 既存解決項目 | 出典 |
 |---|---|
 | シェーダハンドルテーブル（FUN_007B4290 factory → slot=b42ec0+i / arg0=i の 28 クラス対応表） | v129 §2 [確定] |
-| NiDX9Renderer vtable = 0xA88EA4（98 スロット）/ [0xB42754] 同定 | v92 §b [確定] |
-| NiDX9RenderState vtable = 0xA8A9F4（67 スロット）/ [state+0x8AC] | v92 §b-4・付録A |
+| NiDX9Renderer vtable = 0xA88EA4（98 スロット）/ [0xB42754] 同定 | v092 §b [確定] |
+| NiDX9RenderState vtable = 0xA8A9F4（67 スロット）/ [state+0x8AC] | v092 §b-4・付録A |
 | renderer[+0x280] = IDirect3DDevice9* | v159 付録A [確定] |
 | renderer vtable[+0x54] getter 呼出し元 10 site / 残余 6 site | v159 付録B + v173 §2-1 |
 | [state+0xFF8] = DeviceWrapper（ポインタ同一性証明） | v129 §4 |
-| b42ec0..b42f2c 28 スロット実行時再初期化経路 / FUN_007B8530 役割分担 | v92 §c / v129 §7 |
-| RefreshShaders（opid 0x133）→ FUN_007B81A0 シェーダ再生成 | v92 §a |
+| b42ec0..b42f2c 28 スロット実行時再初期化経路 / FUN_007B8530 役割分担 | v092 §c / v129 §7 |
+| RefreshShaders（opid 0x133）→ FUN_007B81A0 シェーダ再生成 | v092 §a |
 | [0xB43110] = NiSourceTexture | v173 §2-5 [確定(RTTI)] |
 | renderer gap50 / state gap54 tiny getter ラベル化 | v129 §8 |
 | NiD3DShaderInterface/NiShader/SkinShader 型連鎖 | v159 付録E/F + v173 §2-2 |
@@ -84,7 +84,7 @@ created: 2026-10-29
 ### 1-3. 「代替機構」の意味論 [確定]
 
 - D3D9 固定機能ライト（SetLight / LightEnable）は **完全に未使用**。ライティングはシェーダベース（BSShaderPPLighting 系、§3）で行い、固定機能のライト経路はオフのまま。
-- s61_render §3.1「[推定]: 固定関数パイプライン (D3DRS_LIGHTING) の ON/O/OFF のみ」は**方向として正しいが実態はさらに一歩進む**: ライト設定はデバイスへ一切渡らず、**RenderState キャッシュ（D3DRS リマップ表 0xB427E0/0xB427B0 併用、v92 §b-4）のみが SetRenderState として inner へ転送**する。
+- s61_render §3.1「[推定]: 固定関数パイプライン (D3DRS_LIGHTING) の ON/O/OFF のみ」は**方向として正しいが実態はさらに一歩進む**: ライト設定はデバイスへ一切渡らず、**RenderState キャッシュ（D3DRS リマップ表 0xB427E0/0xB427B0 併用、v092 §b-4）のみが SetRenderState として inner へ転送**する。
 - 転送レイテンシ最適化: 変化時のみ転送（cmp → je skip）＝**ステートキャッシュラッパ設計**。これは Android 移植時に「SetRenderState 互換層」を再実装する根拠になる。
 
 ### 1-4. 残点（§1 系）
@@ -195,7 +195,7 @@ GetType(0x7D7710) が vtable slot1 に配置（v159 付録E の配置規則と�
 | 42+ | +0xA8 | — | — | vtable 終了。直後は SpeedTree パラメータ名テーブル（"Edge Falloff" "Edge Color A/G/R" "Fill Color ..."）＝**別テーブルであり vtable ではない** |
 
 - メンバレイアウト（slot 実測より）: **+0x58 データ先頭 / +0xBC・+0xC0・+0xC4 = 3 本のポインタ配列（各 idx アクセス、Release 付き差替え）/ +0xDC = モード (1..3) / +0x1C = 描画フラグビット**。
-- 基底共有: slot2-5/16-17 = 0x6F7070（報告スタブ）、slot13 = 0x68F970（共有スタブ、v92 §b-2 と同一）、slot19 = 0x73DAA0（NiShadeProperty 層）、slot7-11 = NiProperty 層。
+- 基底共有: slot2-5/16-17 = 0x6F7070（報告スタブ）、slot13 = 0x68F970（共有スタブ、v092 §b-2 と同一）、slot19 = 0x73DAA0（NiShadeProperty 層）、slot7-11 = NiProperty 層。
 
 ### 3-4. 実装結論（移植示唆を含む）
 
@@ -211,7 +211,7 @@ GetType(0x7D7710) が vtable slot1 に配置（v159 付録E の配置規則と�
 ## §4 O1-4 シェーダハンドルテーブル — **[重複排除]** v129 §2 で確定済み
 
 - FUN_007B4290 factory の 28 種クラス対応表（slot = 0xB42EC0+i、arg0 = i）が本項の実体（v180 §2 O1 判定も「= シェーダハンドルテーブル相当」と明記）。本束では再分析せず排除。
-- 補助: v92 §c（0xB42EC0..0xB42F2C 再初期化経路）+ v129 §5（slot +0x140/+0x144 行列更新）でテーブルのライフサイクルも確定済み。
+- 補助: v092 §c（0xB42EC0..0xB42F2C 再初期化経路）+ v129 §5（slot +0x140/+0x144 行列更新）でテーブルのライフサイクルも確定済み。
 
 ## §5 O1-5 天候ロード — **[確定]** 天候ロード関数群を特定（TESWeather ctor / Sky 構築 / Atmosphere・Clouds ロード）+ SkyShader クラス系統を同定
 
@@ -397,7 +397,7 @@ call 0x401F40(0xB02020, 0x400000=4MB, 0x108=264B, 0xA3101C)
 
 ### 11-2. 重複排除の遵守
 
-- v92（NiDX9Renderer vtable 0xA88EA4 / NiDX9RenderState 0xA8A9F4 / b42ec0 経路）、v129（28 クラス factory / +0x5E0 / [state+0xFF8] / gap getter）、v159（renderer+0x280 / +0x54 getter / 型連鎖根）、v173（+0x54 残余 / NiSourceTexture）で解決済みの項目は **§0-2 に明記し再分析していない**。本束の新規性: inner の D3D9 index 突合による「+0xE4=SetRenderState(+0x1AC=SetPixelShaderConstantF)」特定と v129 §4-2「raw ではない」判断の訂正（D3D9 は 119 スロットで +0x1AC は範囲内）。
+- v092（NiDX9Renderer vtable 0xA88EA4 / NiDX9RenderState 0xA8A9F4 / b42ec0 経路）、v129（28 クラス factory / +0x5E0 / [state+0xFF8] / gap getter）、v159（renderer+0x280 / +0x54 getter / 型連鎖根）、v173（+0x54 残余 / NiSourceTexture）で解決済みの項目は **§0-2 に明記し再分析していない**。本束の新規性: inner の D3D9 index 突合による「+0xE4=SetRenderState(+0x1AC=SetPixelShaderConstantF)」特定と v129 §4-2「raw ではない」判断の訂正（D3D9 は 119 スロットで +0x1AC は範囲内）。
 
 ### 11-3. 遵守事項
 

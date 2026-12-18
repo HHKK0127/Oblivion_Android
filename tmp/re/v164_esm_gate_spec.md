@@ -43,7 +43,7 @@ created: 2026-10-27
 | `tmp/re/plan.md`（読取のみ） | GRUP-aware walk の罠 3 点・SCHR オンディスク GT・corpus 規模・owner 別頻度 |
 | `tmp/re/copilot_archive/content_inventory_final.txt` / `esp_inventory.txt` | ESM/DLC レコード数 GT（**errs=0 の final 版を GT とする**） |
 | `tmp/re/copilot_archive/schr_field_probe3_out.txt` | SCHR 既知 GT（2,393/2,393 一致系） |
-| `tmp/re/s50_gmst_*.txt` / `s50_gmst.md` / `v60_esm_only_keys.md` / `v93_gmst_gt_residuals.md` | **GMST / INI キー専用**（CTDA・SCDA・SCHR は非カバー = §1.1 の判定根拠） |
+| `tmp/re/s50_gmst_*.txt` / `s50_gmst.md` / `v060_esm_only_keys.md` / `v093_gmst_gt_residuals.md` | **GMST / INI キー専用**（CTDA・SCDA・SCHR は非カバー = §1.1 の判定根拠） |
 
 ### 0.3 ファイル所在（メタデータ確認のみ・内容未読）
 
@@ -365,14 +365,14 @@ owner_tag  n_schr  size_ok  unused_zero  cl_eq_scda  cl_zero_no_scda  refcount_o
 ## §9 追記（2026-10-28 / V154 再試行）
 
 > 前回セッションの §0–§8（352 行）を維持し、本節のみ追記する（上書きしない）。
-> 追記の動機: スコープ記載のうち (i)「CTDA の s\*Description / Op 相当確認（v60/v93 再利用手順の具体化）」、(ii)「解禁後の正確なコマンド/スクリプト仕様」、(iii) 契約 §6 の必須 section（結論 3 行・Android 移植への示唆）が未記載だったため。
+> 追記の動機: スコープ記載のうち (i)「CTDA の s\*Description / Op 相当確認（v060/v093 再利用手順の具体化）」、(ii)「解禁後の正確なコマンド/スクリプト仕様」、(iii) 契約 §6 の必須 section（結論 3 行・Android 移植への示唆）が未記載だったため。
 
 ### 9.0 スコープ文言の分解（曖昧さの裁定）
 
 | スコープ記載 | 本節での担当 | 裁定 |
 |---|---|---|
 | CTDA の「Op 相当」確認 | §9.1 | CTDA payload の **byte0 = flags(低5) \| op<<5(高3)** の実測仕様。EXE 側で確定済みのレイアウトに突き合わせる |
-| `s*Description` 置換の v60/v93 再利用手順 | §9.2 | F2(d)（= TODO #142 / `v142`）の残り。既存 GMST キャッシュで **7/8 が既確認**、1 件のみ解禁時確認 |
+| `s*Description` 置換の v060/v093 再利用手順 | §9.2 | F2(d)（= TODO #142 / `v142`）の残り。既存 GMST キャッシュで **7/8 が既確認**、1 件のみ解禁時確認 |
 | TrapUpdate 22 件の所在特定手順 | 既存 §2 ＋ §9.4 | 既存節で確定済み。追記は実行コマンド形のみ |
 | SCDA 頻度 368 の再計測手順 | 既存 §3 ＋ §9.3 | 既存節で確定済み。追記は**解禁後の正確なコマンド仕様** |
 | SCHR 供給源（EXE 側確定）の ESM 突合 | 既存 §4 | 追加記述なし（突合仕様は §4.2 で確定済み） |
@@ -412,13 +412,13 @@ op = op_raw >> 5   /   flags = op_raw & 0x1F
 
 スコープ文言「s\*Description / Op 相当」は 2 件の統記と解釈した。`s*Description` は GMST キーであって CTDA フィールドではないため、§9.2 で扱う。
 
-### 9.2 仕様①補: `s*Description` 8 件の v60/v93 再利用手順
+### 9.2 仕様①補: `s*Description` 8 件の v060/v093 再利用手順
 
 #### 9.2.1 既存キャッシュで確定した 7/8（本回計測）
 
 `s50_gmst_esm2.txt`（既存 ESM キャッシュ）を本回パース:
 
-- **382 行 / 382 unique / 先頭文字 f=243, s=108, i=31** → `v60_esm_only_keys.md` §5（`GRUP @ file 0x2FC` / size `0x6B43` / 終端 `0x6E3F` / **382 = f243/s108/i31**）と**完全一致（3/3）**。→ esm2 のキー集合は **Oblivion.esm の GMST キー集合そのもの**と判断してよい。
+- **382 行 / 382 unique / 先頭文字 f=243, s=108, i=31** → `v060_esm_only_keys.md` §5（`GRUP @ file 0x2FC` / size `0x6B43` / 終端 `0x6E3F` / **382 = f243/s108/i31**）と**完全一致（3/3）**。→ esm2 のキー集合は **Oblivion.esm の GMST キー集合そのもの**と判断してよい。
 - 8 件のうち **7 件が実在**（行番号併記）: `sStrengthDescription` L228 / `sWillPowerDescription` L229 / `sPersonalityDescription` L230 / `sLuckDescription` L231 / `sIntellegenceDescription` L232 / `sEnduranceDescription` L233（値 `MESSAGE`）/ `sAgilityDescription` L246。残り 6 件の値は `YOU ARE USING WRONG GAMESETTING`。
 - **`sSpeedDescription` のみ esm2 に不在**（キー集合に `sSpeed` 始まり 0 件、部分文字列 `SpeedDesc` の esm2 内ヒット 0）。他キャッシュの `SpeedDesc` ヒット 11 件はすべて **EXE 側**（`s50_gmst_rows*.json` の registrar 行 = `value: "Need a gamesetting description."`、`s50_gmst_full.txt:1360` 等）で、**ESM 側の値を持つキャッシュは 0 件**。
 - → `v142_s7010_residuals.md` §1-3 の表は「8 件とも ESM 実在（値 junk）」としているが、**出典（esm2）で裏付けられるのは 7 件のみ**。残る 1 件は訂正候補（N10）。
@@ -427,7 +427,7 @@ op = op_raw >> 5   /   flags = op_raw & 0x1F
 
 1. `python "$env:TEMP\opencode\probe_harness.py" selftest` → 4/4 PASS。
 2. `Oblivion.esm` の先頭 **`0x2FC .. 0x6E3F`（GRUP GMST, size 0x6B43）** のみを読む（§5 の P0 全体 walk の先頭に同置できる。単独なら数 ms）。
-3. EDID 一覧（382）を `s50_gmst_esm2.txt` と join → **mismatch 0** を確認（= 既存キャッシュの妥当性ゲート D1、v60 の GRUP 実測の再現）。
+3. EDID 一覧（382）を `s50_gmst_esm2.txt` と join → **mismatch 0** を確認（= 既存キャッシュの妥当性ゲート D1、v060 の GRUP 実測の再現）。
 4. 8 キーの有無と DATA 値を v142 §1-3 の表と突合（D2）。特に **`sSpeedDescription` の在不在確定**（D3: 在 → esm2 が欠落＝キャッシュ側の欠落 / 不在 → vanilla が欠落＝v142 の 1 行訂正）。
 5. 出力 `v164_sdesc_gmst.tsv`: `key  in_esm  esm_value  exe_default  replaced  delta`。
 6. 本手順は §5 の P1 と**重複しない**（P1 は CTDA/SCDA/SCHR 軸、GMST 軸は本手順のみ）。
@@ -475,7 +475,7 @@ python "$env:TEMP\opencode\probe_harness.py" selftest
 
 1. 解禁時に打つ 4 発（CTDA 生バイト / TrapUpdate 22 件 / 頻度 368 再計測 / SCHR 突合）はいずれも判定式・受け入れ値・出力スキーマが揃っており、**1 本の walker（約 300 s）+ DLC 1 回**で完結する。
 2. 本追記で **CTDA の byte0（flags | op<<5）** という未カバーの計測軸を追加し、EXE 側（`0x56ACFC movzx eax,cl` → `shr eax,5` → `call 0x56A3B0`、生成側 `FUN_0056A9C0` のマスク）でレイアウトを確定した。既存キャッシュに byte0 を持つ成果物は 0 件。
-3. `s*Description` 8 件は**既存キャッシュで 7/8 が確定済み**（esm2 の 382 キー = v60 の GRUP 実測と一致）。残る `sSpeedDescription` は GMST GRUP 27.5 KB の単独読みで確定でき、v142 §1-3 の 1 行が訂正対象になる可能性を検出した。
+3. `s*Description` 8 件は**既存キャッシュで 7/8 が確定済み**（esm2 の 382 キー = v060 の GRUP 実測と一致）。残る `sSpeedDescription` は GMST GRUP 27.5 KB の単独読みで確定でき、v142 §1-3 の 1 行が訂正対象になる可能性を検出した。
 
 ### 9.6 Android 移植への示唆
 
@@ -490,7 +490,7 @@ python "$env:TEMP\opencode\probe_harness.py" selftest
 | 3 | `call` 先カウント vs `cache/call_targets.json` | `0x56A3B0`=1 / `0x56A9C0`=1 / `0x450C20`=239 / `0x56AC50`=3 → **4/4 一致** |
 | 4 | decompiled アンカー行番号（Select-String 実測） | 61751 / 269929 / 270357 / 270510 / 270547 / 270554 → **6/6** |
 | 5 | `FUN_0056A9C0` 本体の正規化パターン | `&0x1f\|0x80` / `&0x1f\|0x20` / `&0x1f` / `*(short*)(p+8)=X` / `param_2-0x1000<0x171` / `0x170<param_2` → **6/6 実在** |
-| 6 | `s50_gmst_esm2.txt` | 382 行 / 382 unique / f243+s108+i31 = **v60 §5 と 3/3 一致** |
+| 6 | `s50_gmst_esm2.txt` | 382 行 / 382 unique / f243+s108+i31 = **v060 §5 と 3/3 一致** |
 | 7 | 8 キーの esm2 実在 | **7/8**（不在 = `sSpeedDescription`、esm2 内 `SpeedDesc` ヒット 0） |
 | 8 | ESM/ESP 実体のメタデータ | ESM 3 パスとも 277,504,985 B、DLC `*.esp` 10 件 × 3 ディレクトリ = **3/3 一致**（内容未読 = 制約遵守） |
 

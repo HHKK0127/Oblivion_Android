@@ -14,7 +14,7 @@ created: 2026-10-28
 - 出典: `tmp/re/v159_renderer_residuals.md` §4 残点（5件）＋ `tmp/re/v160_ini_log_residuals.md` §10 R-N1..R-N4（4件）＋ `tmp/re/v161_quest_extra_residuals.md` §6-11 V-161j..m（4件）= **計13件**
 - ハーネス: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（着手時）
 - 中間スクリプト: `%TEMP%\opencode\v173r_1..5.py` ＋ 出力 `v173r_*_out.txt`（新規のみ）
-- 既存成果物（読取のみ）: v55_gmst_override_path.md / s56_gmst_loader.md / s50_gmst.md / v91 CSV / cache/vtable_index.tsv・named_funcs.txt / docs/Oblivion_decompiled.c（部分検索）
+- 既存成果物（読取のみ）: v055_gmst_override_path.md / s56_gmst_loader.md / s50_gmst.md / v091 CSV / cache/vtable_index.tsv・named_funcs.txt / docs/Oblivion_decompiled.c（部分検索）
 
 判定表記: **[確定]** = バイナリ実測で一意 / **[確定(機序)]** = 実測+機構論証 / **[観測]** / **[仮説(高)]** / **[未特定]**
 
@@ -30,7 +30,7 @@ created: 2026-10-28
 | 4 | 0xB42EB8 書手19 の値の厳密クラス（v159 §4-4） | **「28 スロット遅延テーブル由来の現在シェーダオブジェクト（NiD3DShaderInterface 系具象クラス）」に特定 [確定(観測)]** | 書手群は全員「index(u16)+object」ペアをセット（0x7A9820=arg1 / 0x7AAA30・0x7F6FC0 系=factory 結果）、object+4 = u16 index・+0x18 = byte フラグ（読手 `*(char*)(obj+0x18)`）、index は v129 §2 の 28 スロット表（0x7B4290、idx 0x15E-0x163 帯）（§2-4） |
 | 5 | [0xB43110] の指すクラス（v159 §4-5） | **NiSourceTexture（.?AVNiSourceTexture@@）[確定(RTTI)]** | 唯一の非ゼロ書手 = FUN_007B8990 内 `FUN_00701FC0(NiPixelData*)` 経由（decompiled L673633-63 → FUN_00701FC0 が ctor 0x701CD0 を呼ぶ）→ ctor が書く vtable = **0xA7D8CC（台帳行1107 NiSourceTexture）**。値はシェーダ初期化時に作る 128×128 グラデーション文理（FUN_0070E560 = NiPixelData）ラップ。レンダラ/シェーダマネージャ説は棄却（§2-5） |
 | 6 | bss パス読手の残余: 0x53AC60/0x53ADxx 無検査 byte コピー 2 箇所＋0x45D4xx クラスタ＋0x498A84（v160 R-N1） | **全サイト監査完了・追加 cookie abort なし [確定(観測)]** | ホスト/フレーム/cookie/呼出時期を個別実測: byte コピー 2 箇所のホストは cookie なしフレームだが**終端境界検査済・bss は NUL 終端済み**のため溢れない。0x45D4xx/0x498A84 はいずれも head(0x40E710) より後の安全系（§3） |
-| 7 | ESM GMST 適用経路の未検証（v160 R-N2） | **既存成果物 v55/s56 で解明済み＋独立軽確認 [確定]** | slot9 `0x4A8040` = **lookup のみ・未命中なら insert しない**（mod 追加 GMST 無視）→ **2,304 は実行時固定**。fDifficultyMinValue は ESM 同値（-1.0f、相違 0 = s50 実測）→ 上書きは発生するが値不変（§4） |
+| 7 | ESM GMST 適用経路の未検証（v160 R-N2） | **既存成果物 v055/s56 で解明済み＋独立軽確認 [確定]** | slot9 `0x4A8040` = **lookup のみ・未命中なら insert しない**（mod 追加 GMST 無視）→ **2,304 は実行時固定**。fDifficultyMinValue は ESM 同値（-1.0f、相違 0 = s50 実測）→ 上書きは発生するが値不変（§4） |
 | 8 | 'S' タグ機構の読み手挙動（v160 R-N3） | **解明（'S' は GameSetting 専用・INI へ流出なし）[確定(機序)]** | 0x4A7980 の 9 caller は全て Setting 対象（map 0xB35574 系）。INI ノード名は静的 .rdata 文字列で WriteOne/LoadAll/Dump(INI) は Setting+4 を触らない。GetGS/Dump(Setting) は name[0]='S'→type6（'s' と同一）・印字は 'S' 付きそのまま・dtor 0x403BC0 は 'S' のときだけ free（§5） |
 | 9 | FUN_0059C5E0 の実行時到達経路（v160 R-N4） | **到達経路なし＝登録データ不在 [確定(反証)]** | E8=0（既記）・abs32 1 件は文字列中の偶然（既記）・**台帳 vtable 1,715 行の全スロット走査で 0x59C5E0 = 0 件**・opid/opcode 表・CRT 初期化配列にも不在（§6） |
 | 10 | FUN_00572850（tag 終端・4 引数・唯一 caller）の実体（V-161j） | **「FloatingText デバッグ浮遊ラベル」の生成/取得＋NiNode へのラベル付与 [確定(観測)]** | 文字列 'FloatingText'(0xA68834) を 2 箇所で push、0xE4 バイトオブジェクト生成＋`0xB3A6A4` 単一トン（malloc 0x15F0/ctor 0x571E80）遅延構築、[list+0x15E4] リスト走査、唯一 caller = tag コマンド 0x586495（§7） |
@@ -45,7 +45,7 @@ created: 2026-10-28
 - `probe_harness.Ctx`（rd/cstr/dec_index/dec_body/dec_search/enclosing_fun）＋ capstone 5.0.7（skipdata / md.detail）。
 - 画像全体の abs32 / E8 センサス（bytes.find ベース全数）、`cache/vtable_index.tsv`（1,715 行）全 vtable を実読みして **func→(class,slot) 逆引きマップ**を構築（173r_5）。
 - `docs/Oblivion_decompiled.c`（20,465 FUN）を部分検索して assignment/call-site を突合。
-- ESM 本体は未アクセス（GMST は v55/s56/s50 既存成果物の引用＋EXE 側の軽確認のみ）。
+- ESM 本体は未アクセス（GMST は v055/s56/s50 既存成果物の引用＋EXE 側の軽確認のみ）。
 
 ---
 
@@ -146,9 +146,9 @@ v160 R-N1 の指摘 3 系統を個別監査（`v173r_6/7`）:
 
 **判定: R-N1 解消（追加 cookie abort 経路なし・head 先行結論の維持）。**
 
-### §3-2 (残点7 / R-N2) ESM GMST 適用経路 — **既存成果物 v55/s56 で解明済み＋EXE 側独立軽確認 [確定]**
+### §3-2 (残点7 / R-N2) ESM GMST 適用経路 — **既存成果物 v055/s56 で解明済み＋EXE 側独立軽確認 [確定]**
 
-- **経路（v55/s56 の既記＋本タスクの binary 独立確認）**: GMST レコードハンドラ 0x44E326 → manager 0xB35468 vtable slot9 = **`FUN_004A8040`**。本タスクがその本文を全文デコード（`v173r_6`）:
+- **経路（v055/s56 の既記＋本タスクの binary 独立確認）**: GMST レコードハンドラ 0x44E326 → manager 0xB35468 vtable slot9 = **`FUN_004A8040`**。本タスクがその本文を全文デコード（`v173r_6`）:
   - `[esi+0x108]=TESFile*`、`lea ecx,[esi+0x10C]`(=map 0xB35574)、`call 0x55E000`（**lookup**）→ `cmp eax,ebx(0); je 0x4A8080`（**未命中なら slot4 適用を飛ばす＝insert しない**）→ 命中時のみ vtable+0x10 = **`FUN_004A7D60`（値適用）** → vtable+0x18（record ptr クリア）→ `ret 8`。**insert 呼出しは関数内に 0 件**。
   - `FUN_004A7D60` 本文確認: `[this+0x108]`（TESFile*）→ `call 0x44FEA0`（サブレコード進行）→ `call 0x4510B0`（tag 取得）→ `cmp eax,'DATA'` → entry name[0] を `0x4A78D0` で kind 判定 → kind3/5 → **`0x4510E0`（DATA 4B を entry 本体へ直接転送）**、kind6 → strdup+`0x450C20`+`0x4A7980`。
 - → **ESM GMST は「lookup＋既存 entry の +0 上書き」のみ。未知 name は無視。マップへの insert は経路に存在しない** → **2,304 静的登録名が ESM によって拡張されることはない** [確定]。
@@ -252,7 +252,7 @@ next       = [x+0x1C]        ← コンテキスト鎖
   4. callers(0x4A7980) = **9**（v161 §2-15 の 9 と一致）／callers(0x572850) = **1**（v161 の唯一 caller と一致、site=0x586495）。
   5. callers(FUN_004dc270) = **34**（v161 §2-3 の 34 と一致）。
   6. imm32 0x667BE0 refs = **1**（v161 §2-13 の 1 件 = 0xA73B58 と一致）。
-  7. slot9 0x4A8040 の lookup-only 構造 = v55 §2 / s56 §1.4 の記述と binary で完全一致。
+  7. slot9 0x4A8040 の lookup-only 構造 = v055 §2 / s56 §1.4 の記述と binary で完全一致。
   8. TD 文字列 1,402 vs 台帳 mangled 1,482 → 差 373（テンプレート 311 / 非テンプレート 62、v161 の「65」≒ 62 と整合）。
 - **制約遵守**: 新規 = 本ノート 1 ファイル + `%TEMP%\opencode\v173r_1..10.py`・出力ログ のみ。docs/TODO/session-memory/plan/cache/既存 tmp/re は**編集 0 件**、git なし、**ESM 本体未アクセス**。
 

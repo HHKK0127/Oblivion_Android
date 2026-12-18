@@ -163,7 +163,7 @@ walk(head): decode linearly; collect direct jcc/jmp targets seen so far (B)
 | svm_495「0x502500 160B」→ v314「0x147」 | さらに **0x130** へ（融合範囲の縮小）。impl アドレス・callee 列は従来どおり一致 | 同上 |
 | **`v321_v318_next_bundle_H.md`（別成果物・非編集）との不一致**: (a) 195.06 を「raw f32 [部分確定]・単位不明」とする（ファイルゴミと断定できていない）、(b) 0x44DCF0 の 0 条件を `xor eax,eax`@0x44DEA6/0x44DF1A/0x44E2ED/0x44E4EF と列挙（これらは **SEH/取得失敗時の内部変数 esi 用で、ret に到達しない**。実際の return-0 は 0x44E672/0x44E674 経由の F1..F8）、(c) walker を「差分多数のまま [部分確定]」とする（ラベル 16/16 は未反映） | **裁定: 本束 v318_v314_residuals.md を正とする**（v321 は同一 #83 への別セッション出力とみられ、本束の probe 証拠＝fileOff・fldz・ret 到達性・ラベル検証が優先。v321 は削除・変更しない） | v318_02/03/05c |
 
-先行成果物との整合（不一致なし）: GT_CHEATSHEET §3（フェンス 0x4FCCE0）、v13（0xB0AF48 基底・コンパイラ fn）、v159（impl 列 0xB0AF60 = 1 site・FUN_005169A0@0x516A5D→0x516AF3）、v17（0x4FF4C0 はコンパイラで実行時 dispatcher ではない）、v228（書手 FUN_0047D170・GetTickCount・[0xB06704]）、svm_495（532 entries stride 0x28）。
+先行成果物との整合（不一致なし）: GT_CHEATSHEET §3（フェンス 0x4FCCE0）、v013（0xB0AF48 基底・コンパイラ fn）、v159（impl 列 0xB0AF60 = 1 site・FUN_005169A0@0x516A5D→0x516AF3）、v017（0x4FF4C0 はコンパイラで実行時 dispatcher ではない）、v228（書手 FUN_0047D170・GetTickCount・[0xB06704]）、svm_495（532 entries stride 0x28）。
 
 ---
 

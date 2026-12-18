@@ -121,5 +121,5 @@ EXE 全域の `:` について左右を [A-Za-z0-9_] で拡張し、前半が既
 
 1. **rel6 §6 / RE_EXE_REPORT §43 の訂正ドラフト**（GMST→INI レジストリノードへの再分類、「2,304+1」の撤回、「CALL 0x4000E0」誤記修正）— 本タスクは docs 編集禁止のため未着手。
 2. `copilot_ini_registries.txt` の補遺候補: bLightAttenuation 12 件（実登録 node 0xB08138–0xB08190）+ wrapper 経由登録（fAlpha:Water 等）。走査パターンの改善提案（site-pattern ではなく node 参照 + call target で検出）。
-3. `W/H/Screen/X/Y/Shaders:Display` 等の未参照リテラル 17 件は INI ファイル読込時の動的マッチングに使われる可能性（読込パス側でキー照合するか）— INI パーサ（v51/v160 系）との接続は未調査。
+3. `W/H/Screen/X/Y/Shaders:Display` 等の未参照リテラル 17 件は INI ファイル読込時の動的マッチングに使われる可能性（読込パス側でキー照合するか）— INI パーサ（v051/v160 系）との接続は未調査。
 4. GameSetting map 0xB35574 の実ランタイム内容（ESM 読込時の上書き後）と 2,304 static の対応は本タスク範囲外（s50 は static 登録表）。

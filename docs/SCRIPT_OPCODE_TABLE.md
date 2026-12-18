@@ -64,7 +64,7 @@ id は 3 帯域に分かれる: `0x00-0x1E`（block/イベント 31 件）/ `0x1
 消費側は共有 dispatcher **`0x4FDE30`**（528/532）で、コンパイラ `FUN_004ff710`（`0x4FF710`）が
 `argn = entry+0x12` / `argdesc = entry+0x14` / `dispatcher = entry+0x1C` を取り出して
 `(*dispatcher)(argn, argdesc, &argbuf, ctx)` を呼び、記述子列に従って引数をデコード・検証する。
-詳細な全数計測は `docs/RE_EXE_REPORT.md` §70.4 の (V83) 節、証跡は `tmp/re/v83_col14_meaning.md`（Git 管理外）。
+詳細な全数計測は `docs/RE_EXE_REPORT.md` §70.4 の (V83) 節、証跡は `tmp/re/v083_col14_meaning.md`（Git 管理外）。
 
 ### 型コード 38 種のコンパイル挙動（V84・実測）
 

@@ -160,7 +160,7 @@ created: 2026-12-18
 | `tmp/re/v722_showmessage.md` | v722 | 24 | 7 | YES |
 | `tmp/re/v915_book_mark.md` | v915 | 24 | 7 | YES |
 | `tmp/re/v372_nif_resolve_residuals_ruling.md` | v372 | 24 | 6 | YES |
-| `tmp/re/v92_shader_renderer_bundle.md` | v92 | 23 | 12 | YES |
+| `tmp/re/v092_shader_renderer_bundle.md` | v092 | 23 | 12 | YES |
 | `tmp/re/v324_crash_rootcause.md` | v324 | 23 | 10 | YES |
 | `tmp/re/v698_user13_writer.md` | v698 | 23 | 9 | YES |
 | `tmp/re/v782_nif_scan_gap.md` | v782 | 23 | 9 | YES |
@@ -298,7 +298,7 @@ created: 2026-12-18
 | `tmp/re/v539_staged_topic_ruling.md` | v539 | 14 | 1 | YES |
 | `tmp/re/v796_selectors.md` | v796 | 14 | 1 | YES |
 | `tmp/re/v566_u9_left_top_blocks_ruling.md` | v566 | 13 | 7 | YES |
-| `tmp/re/v95_tree_map_owner.md` | v95 | 13 | 7 | YES |
+| `tmp/re/v095_tree_map_owner.md` | v095 | 13 | 7 | YES |
 | `tmp/re/v198_opcode_gt_residuals2.md` | v198 | 13 | 6 | YES |
 | `tmp/re/v331_v327_residuals_ruling.md` | v331 | 13 | 6 | YES |
 | `tmp/re/v612_obvr_compendium_crosscheck_ruling.md` | v612 | 13 | 6 | YES |
@@ -353,7 +353,7 @@ created: 2026-12-18
 | `tmp/re/v541_stat_ctor_namemap_ruling.md` | v541 | 12 | 2 | YES |
 | `tmp/re/v574_hud_open_path_ruling.md` | v574 | 12 | 2 | YES |
 | `tmp/re/v599_u10_u11_u12_residuals_ruling.md` | v599 | 12 | 2 | YES |
-| `tmp/re/v97_forwarder_family_map.md` | v97 | 12 | 2 | YES |
+| `tmp/re/v097_forwarder_family_map.md` | v097 | 12 | 2 | YES |
 | `tmp/re/v438_type_consumer_ruling.md` | v438 | 12 | 1 | YES |
 | `tmp/re/v475_elem_class_byte69_ruling.md` | v475 | 12 | 1 | YES |
 | `tmp/re/v478_northmarker_ruling.md` | v478 | 12 | 1 | YES |
@@ -477,7 +477,7 @@ created: 2026-12-18
 | `tmp/re/v951_context_id_and_pixel.md` | v951 | 9 | 1 | YES |
 | `tmp/re/v935_si_bsa_order.md` | v935 | 8 | 7 | YES |
 | `tmp/re/v258b_docs_re_exe_report_draft2.md` | v258b | 8 | 6 | YES |
-| `tmp/re/v284_v61_headless_relabel.md` | v284 | 8 | 6 | YES |
+| `tmp/re/v284_v061_headless_relabel.md` | v284 | 8 | 6 | YES |
 | `tmp/re/v287_v76_data_map_residuals.md` | v287 | 8 | 6 | YES |
 | `tmp/re/v633_pane_slots_attribution_init_clear_ruling.md` | v633 | 8 | 6 | YES |
 | `tmp/re/v651_precheck_all_baseline_ruling.md` | v651 | 8 | 6 | YES |
@@ -586,7 +586,7 @@ created: 2026-12-18
 | `tmp/re/v628_v625_1_arg_mapping_ruling.md` | v628 | 5 | 3 | YES |
 | `tmp/re/v674_background_occlusion.md` | v674 | 5 | 3 | YES |
 | `tmp/re/v799_clicked_writers.md` | v799 | 5 | 3 | YES |
-| `tmp/re/v32_esm_efid_report.md` | v32 | 5 | 2 | YES |
+| `tmp/re/v032_esm_efid_report.md` | v032 | 5 | 2 | YES |
 | `tmp/re/v562_u6_u4_assets_topleft_ruling.md` | v562 | 5 | 2 | YES |
 | `tmp/re/v588_messagemenu_notify_ruling.md` | v588 | 5 | 2 | YES |
 | `tmp/re/v601_dinput_device_kinds_ruling.md` | v601 | 5 | 2 | YES |
@@ -615,10 +615,10 @@ created: 2026-12-18
 | `tmp/re/v577_fa2_jmp_and_ff2_complete_ruling.md` | v577 | 4 | 1 | YES |
 | `tmp/re/v176_esm_gate_spec2.md` | v176 | 3 | 3 | no |
 | `tmp/re/v262_barter_pricing.md` | v262 | 3 | 3 | no |
-| `tmp/re/v64_section7_remaining.md` | v64 | 3 | 3 | no |
-| `tmp/re/v81_shader_ini_residual.md` | v81 | 3 | 3 | no |
-| `tmp/re/v90_b350d8_triangle.md` | v90 | 3 | 3 | no |
-| `tmp/re/v93_gmst_gt_residuals.md` | v93 | 3 | 3 | no |
+| `tmp/re/v064_section7_remaining.md` | v064 | 3 | 3 | no |
+| `tmp/re/v081_shader_ini_residual.md` | v081 | 3 | 3 | no |
+| `tmp/re/v090_b350d8_triangle.md` | v090 | 3 | 3 | no |
+| `tmp/re/v093_gmst_gt_residuals.md` | v093 | 3 | 3 | no |
 | `tmp/re/v947_bsa_sticky_exe.md` | v947 | 3 | 3 | no |
 | `tmp/re/v300_ini_three_layer_bundle.md` | v300 | 3 | 2 | no |
 | `tmp/re/v590_id98_loop_survey_ruling.md` | v590 | 3 | 2 | no |

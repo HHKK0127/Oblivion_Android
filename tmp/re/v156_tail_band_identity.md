@@ -26,7 +26,7 @@ created: 2026-10-27
 | 参照走査 | 全セクション aligned dword スキャンで tail エントリ値を持つポインタ位置を全列挙（unaligned は v127 JSON の imm32 列で補完）。あらかじめ E8/E9 raw バイト走査（.text 全域）。
 | RTTI | vtable-4 = CompleteObjectLocator → pTypeDescriptor(+8) → name(+8) の MSVC x86 鎖でマッチ試行。
 | 台帳/ヘッダ | `func_list_new.txt` 21,597 行（CSV: va,name）＋ decompiled.c ヘッダ 1 回走査（`^// (.+?) @ 0x(HEX)$`）21,232 件。Cat-3b = 台帳 − ヘッダ = 365。
-| 突合集合 | v90 5 件 / v92 の 0x76・0x77xxxx 171 アドレス（doc 全文 regex）/ v137 の 2 件 / v133 本文なし 8 件。 |
+| 突合集合 | v090 5 件 / v092 の 0x76・0x77xxxx 171 アドレス（doc 全文 regex）/ v137 の 2 件 / v133 本文なし 8 件。 |
 
 ---
 
@@ -105,12 +105,12 @@ tail 6,874 エントリの **99.1%（6,812 件）を 4 系統 + CRT 残片に分
 
 ---
 
-## (3) 住所集合突合（v92 / v90 / v137 / v133）
+## (3) 住所集合突合（v092 / v090 / v137 / v133）
 
 | 集合 | 件数 | tail 帯域交差 | 突合結果 |
 |---|---:|---:|---|
-| **v92** renderer/state gap 系（doc 中 0x76/0x77xxxx 全アドレス） | 171 | **0** | 内訳: 台帳 45 / **Cat-3(mid) 71** / JSON F:noncode 17 / JSON 未収録 38。**renderer gap クラスタ 0x769F00–0x769F80 は JSON F:noncode（2 命令で data 判定）**、v127 公式 Cat-3 にも非採用。→ **F3 の核心「renderer gap × tail Cat-3」は住所集合的に交差なし = 帯域は別系統**と確定。Cat-3(mid) 71 件に state vtable ターゲット（0x77AFE0=+0x4C、0x77B280=+0xE0 等）が含まれ、**v92 の gap 関数群は Cat-3(mid) に大量収録されている**（＝F3 の突合自体は成立、ただ tail ではなかった） |
-| **v90** ラベルなし 5 件 | 5 | 1 | 0x4052F0/0x40DF80/0x497B50 = Cat-3(mid) 収録。0x40D800 = JSON **E:orphan**（公式 v127_scan は Cat-3 採用＝口径差）。**0x98769C は JSON 未収録**（公式は採用。CRT entry 経路 0x98787C→0x98769C は tail 帯域だが本 JSON 口径では不可視＝残点 R5）。0x98787C も JSON 未収録（v127 R4 と同じ既知 limitation） |
+| **v092** renderer/state gap 系（doc 中 0x76/0x77xxxx 全アドレス） | 171 | **0** | 内訳: 台帳 45 / **Cat-3(mid) 71** / JSON F:noncode 17 / JSON 未収録 38。**renderer gap クラスタ 0x769F00–0x769F80 は JSON F:noncode（2 命令で data 判定）**、v127 公式 Cat-3 にも非採用。→ **F3 の核心「renderer gap × tail Cat-3」は住所集合的に交差なし = 帯域は別系統**と確定。Cat-3(mid) 71 件に state vtable ターゲット（0x77AFE0=+0x4C、0x77B280=+0xE0 等）が含まれ、**v092 の gap 関数群は Cat-3(mid) に大量収録されている**（＝F3 の突合自体は成立、ただ tail ではなかった） |
+| **v090** ラベルなし 5 件 | 5 | 1 | 0x4052F0/0x40DF80/0x497B50 = Cat-3(mid) 収録。0x40D800 = JSON **E:orphan**（公式 v127_scan は Cat-3 採用＝口径差）。**0x98769C は JSON 未収録**（公式は採用。CRT entry 経路 0x98787C→0x98769C は tail 帯域だが本 JSON 口径では不可視＝残点 R5）。0x98787C も JSON 未収録（v127 R4 と同じ既知 limitation） |
 | **v137** 欠落関数 FUN_00510150 / FUN_005101E0 | 2 | **0** | ともに **Cat-3b（台帳あり・decompiled ヘッダなし、mid-band 0x51xxxx）**。v127 R2（V144）の対象であり tail と無関係 |
 | **v133** 本文なし 8 件（0x815DB0–0x884D50） | 8 | **0** | すべて Cat-3b（ledger(hdrless)）。tail 交差 0 |
 | Cat-3b 全体（台帳 21,597 − ヘッダ 21,232） | 365 | **0** | **Cat-3b は tail 帯域に一件も存在しない**（tail の欠落はすべて「台帳にも無い」Cat-3a であることが確認された） |
@@ -124,9 +124,9 @@ tail 6,874 エントリの **99.1%（6,812 件）を 4 系統 + CRT 残片に分
 | 種別 | パス |
 |---|---|
 | **本成果物** | `C:\Users\hiroki.kogarumai\Oblivion_Android\tmp\re\v156_tail_band_identity.md` |
-| スクリプト（すべて新規・%TEMP%\opencode） | `v156_tail_scan.py`（全体像: decode/パターン/参照/RTTI/E8E9/突合/スポットチェック）/ `v156_probe2.py`（参照テーブル特定・callee 同定・v92 口径突合）/ `v156_probe3.py`（IAT デコード・189KB 形状細分）/ `v156_probe4.py`（XCU 267 分類・ヘッダ存在・0x980EA4 深掘り）/ `v156_summary.py`（帯域集計）/ `v156_names.py`（台帳名前分布） |
+| スクリプト（すべて新規・%TEMP%\opencode） | `v156_tail_scan.py`（全体像: decode/パターン/参照/RTTI/E8E9/突合/スポットチェック）/ `v156_probe2.py`（参照テーブル特定・callee 同定・v092 口径突合）/ `v156_probe3.py`（IAT デコード・189KB 形状細分）/ `v156_probe4.py`（XCU 267 分類・ヘッダ存在・0x980EA4 深掘り）/ `v156_summary.py`（帯域集計）/ `v156_names.py`（台帳名前分布） |
 | 中間出力 | `%TEMP%\opencode\v156_tail_out.txt` / `v156_probe2_out.txt` / `v156_probe3_out.txt` / `v156_probe4_out.txt` / `v156_tail_entries.json`（6,874 エントリの分類表） |
-| 読取のみの参照 | `tmp/re/v127_labelless_cat3.md`、`x001_data_relmap.md`、`v92_shader_renderer_bundle.md`、`v90_b350d8_triangle.md`、`v137_v80_global_residuals.md`、`v133_full_dup_scan.md`、`v126_bind_crt_bootstrap.md`、`%TEMP%\opencode\v127_cat3_regions.json`、`v127_cat3_out.txt`、`v127_scan_out.txt`、`func_list_new.txt`、`probe_harness.py`、`docs/Oblivion_decompiled.c`（ヘッダ走査 1 回） |
+| 読取のみの参照 | `tmp/re/v127_labelless_cat3.md`、`x001_data_relmap.md`、`v092_shader_renderer_bundle.md`、`v090_b350d8_triangle.md`、`v137_v80_global_residuals.md`、`v133_full_dup_scan.md`、`v126_bind_crt_bootstrap.md`、`%TEMP%\opencode\v127_cat3_regions.json`、`v127_cat3_out.txt`、`v127_scan_out.txt`、`func_list_new.txt`、`probe_harness.py`、`docs/Oblivion_decompiled.c`（ヘッダ走査 1 回） |
 
 再現: `python "%TEMP%\opencode\v156_tail_scan.py"` → `v156_probe2.py` → `v156_probe3.py` → `v156_probe4.py` → `v156_summary.py`（前提: `probe_harness.py selftest` 4/4 PASS）。
 
@@ -138,7 +138,7 @@ tail 6,874 エントリの **99.1%（6,812 件）を 4 系統 + CRT 残片に分
 |---|---|---|---|
 | R1 | **V157: .CRT$XCU 267 ターゲットの登録不均一（台帳 45 / 未登録 221）の差分要因裁定** | 中 | 同一配列参照・同一 E8/E9 ゼロでも登録群は大 prologue 関数のみ。Ghidra 自動解析のどの機構（またはプロジェクト期スクリプト）が 45 件を作ったかの裁定。func_list 作成履歴の調査を含む。 |
 | R2 | **V158: 189KB EH funclet 665 件の一括台帳化（TryBlockMap 走査スクリプト）** | 高 | .rdata の EH テーブル（magic 0x19930522 隣接の handlerAddress 列）を走査し funclet 先頭を機械登録。catch（this 調整→member クリーンアップ）/ unwind（0x980EA4=_UnwindNestedFrames 内部エントリ tail-jmp）の機械分類を併せて実施。Cat-3 tail 最大ブロックの解消。 |
-| R3 | **V159: GameSetting 初期化帯 ~1,650 件の台帳化と f*/s* 名対応表生成** | 中 | 0x9E/0x9F 帯の全エントリから（初期化配列順 = テーブル index）で「Setting 名文字列 → 初期化関数 → グローバル」対応表を機械生成。`v91_ini_defaults.md` / `s51_inisettings_spec.md` への合流候補。 |
+| R3 | **V159: GameSetting 初期化帯 ~1,650 件の台帳化と f*/s* 名対応表生成** | 中 | 0x9E/0x9F 帯の全エントリから（初期化配列順 = テーブル index）で「Setting 名文字列 → 初期化関数 → グローバル」対応表を機械生成。`v091_ini_defaults.md` / `s51_inisettings_spec.md` への合流候補。 |
 | R4 | **V160: callstore/pushcall 初期化スタブ 3,744+ の global→初期化内容マップ** | 中 | 呼出し先ヘルパ群（0x6BB550 系テーブルクリア、0x70E220/0x90D190 構築、0x65C620+free 系）の同定と、B23D84–B42974 のグローバル配列（B42EC0 スロット表等の既知グローバルと連続）の意味づけ。V148（I1 140 スタブ）の「テーブルの読み手」は CRT `_initterm` 経路（v126）で確定済 → 本残点は「何を初期化しているか」の確定。 |
 | R5 | **V161: v127 両スクリプトの口径統一（scan vs cat3_scan）** | 低 | 0x98769C/0x98787C が cat3_scan JSON で未収録、0x40D800 は E:orphan、F:noncode 4,860 の扱い等の不一致。tail 件数 6,874 vs 6,875、Cat-3 全体 10,476 vs 10,261 の差分原因の特定と公式口径の確定。 |
 | R6 | **V162: CRT EH ランタイム断片 105 件（0x98–0x9A 帯）と 0x980EA4 内部エントリの整理** | 低 | 0x980EA4（_UnwindNestedFrames+0x52）等の内部エントリを台帳反映するかの裁定。0x990D10（E8×46 の浮動小数点除算ヘルパ）等の実用関数のラベル化。 |
@@ -151,20 +151,20 @@ tail 6,874 エントリの **99.1%（6,812 件）を 4 系統 + CRT 残片に分
 
 ---
 
-## (6) V146 追記: gap50/54 × v90 × v137 × RTTI 1,529 の独立住所集合突合（2026-10-27）
+## (6) V146 追記: gap50/54 × v090 × v137 × RTTI 1,529 の独立住所集合突合（2026-10-27）
 
 - 担当: V146（serial 146）。既存 §0〜§5 は読取のみ、本節を追記（上書き破棄なし）。
-- 手法・入力: `v92_shader_renderer_bundle.md` の 98 スロット表（L130–233）・付録 A 67 スロット表（L354–428）から gap ターゲットを機械抽出 → `%TEMP%\opencode\v127_cat3_regions.json`（Cat-3 口径 10,476）・`tmp/re/cache/named_funcs.txt`（21,597）・`docs/Oblivion_decompiled.c` ヘッダ（21,232）・`tmp/re/cache/call_targets.json`（E8）+ capstone skipdata 全域走査（E9）・`tmp/re/cache/vtable_index.tsv`（1,715 vtable）・.rdata/.data aligned dword 全走査 で突合。ESM 再スキャンなし・docs/TODO/台帳/git/Supermemory 編集なし。
+- 手法・入力: `v092_shader_renderer_bundle.md` の 98 スロット表（L130–233）・付録 A 67 スロット表（L354–428）から gap ターゲットを機械抽出 → `%TEMP%\opencode\v127_cat3_regions.json`（Cat-3 口径 10,476）・`tmp/re/cache/named_funcs.txt`（21,597）・`docs/Oblivion_decompiled.c` ヘッダ（21,232）・`tmp/re/cache/call_targets.json`（E8）+ capstone skipdata 全域走査（E9）・`tmp/re/cache/vtable_index.tsv`（1,715 vtable）・.rdata/.data aligned dword 全走査 で突合。ESM 再スキャンなし・docs/TODO/台帳/git/Supermemory 編集なし。
 - 中間スクリプト（すべて新規・%TEMP%\opencode）: `v146_inspect.py` / `v146_inspect2.py` / `v146_gap_rtti_cross.py`（突合本体）/ `v146_probe2.py`（巨大帯 Debug・E8/E9・gap 再突合）/ `v146_probe3.py`（tail vtable ターゲット同定・帯域別登録率）/ `v146_probe4.py`（0x982D85 深掘り・参照センサス裁定）/ `v146_probe5.py`（RTTI 名清点・__purecall 確定・帯域別表）/ `v146_probe6.py`（tail 台帳/ヘッダ清点・R6025 文字列）。出力: `v146_out.txt`, `v146_probe2_out.txt`〜`v146_probe6_out.txt`。
 
 ### 6-1 住所集合突合（厳密抽出版 — TODO 146 の指定4集合）
 
 | 集合 | 抽出 | 件数 | tail(0x980000+)交差 | 突合結果（本実測） |
 |---|---|---|---:|---|
-| **v92 renderer gap 50** | 98 スロット表の gap 列 | 50 slot / **48 distinct**（0x76B310 が #86/#87 で重複）range 0x4348A0–0x76BE00 | **0** | 台帳 0 / ヘッダ 0 / **E8=0・E9=0（48/48）** / Cat-3 収録 45（非該当 3 = 0x6FDFF0・0x700640・0x76B310） |
-| **v92 state gap 54** | 付録 A 67 スロット表 | **54 distinct** range 0x629290–0x780840 | **0** | 台帳 0 / ヘッダ 0 / E8=0・E9=0（54/54）/ Cat-3 53（非該当 1 = 0x77B7A0） |
+| **v092 renderer gap 50** | 98 スロット表の gap 列 | 50 slot / **48 distinct**（0x76B310 が #86/#87 で重複）range 0x4348A0–0x76BE00 | **0** | 台帳 0 / ヘッダ 0 / **E8=0・E9=0（48/48）** / Cat-3 収録 45（非該当 3 = 0x6FDFF0・0x700640・0x76B310） |
+| **v092 state gap 54** | 付録 A 67 スロット表 | **54 distinct** range 0x629290–0x780840 | **0** | 台帳 0 / ヘッダ 0 / E8=0・E9=0（54/54）/ Cat-3 53（非該当 1 = 0x77B7A0） |
 | 合計 union | — | **102 distinct** | **0** | Cat-3 **98/102**（C:v86-overlap 90 + D:imm32-only 8）。非該当 4 件はいずれも**次台帳開始点の 16B 手前 = 前関数 pad 内**（prev = FUN_006fdf70 / FUN_00700610 / FUN_0076b160 / FUN_0077b750、v127 の x-fun-header 除外と整合） |
-| **v90 ラベルなし 5 件** | — | 5 | **1** | 0x4052F0・0x40DF80・0x497B50・0x40D800 = mid Cat-3（cls C、E8 各 1）。**0x98769C = tail だが cat3_regions.json 未収録（contains=NONE）**、E9=1（site @0x987881 = CRT entry jmp）で公式 v127_scan は CAT3 採用 → **v156 §3/残点 R5 の口径差を維持・再確認**。0x40D800 は入口レコード E:orphan（v156 §3）と包含領域 C:[0x40D4D0,0x40F640) が併存 |
+| **v090 ラベルなし 5 件** | — | 5 | **1** | 0x4052F0・0x40DF80・0x497B50・0x40D800 = mid Cat-3（cls C、E8 各 1）。**0x98769C = tail だが cat3_regions.json 未収録（contains=NONE）**、E9=1（site @0x987881 = CRT entry jmp）で公式 v127_scan は CAT3 採用 → **v156 §3/残点 R5 の口径差を維持・再確認**。0x40D800 は入口レコード E:orphan（v156 §3）と包含領域 C:[0x40D4D0,0x40F640) が併存 |
 | **v137 欠落 2 件** | FUN_00510150 / FUN_005101E0 | 2 | **0** | 台帳あり・ヘッダなし = **Cat-3b**、E8=0・E9=0・mid 帯域 → v127 R2/V144 系で tail 無関係（v156 §3 と一致） |
 
 → **F3 の核心「renderer gap × tail Cat-3 は住所単位で未突合」は本抽出で解消: gap 全 102 件と tail の交差は 0。両者は別系統（gap=mid の data-only vtable 群 / tail=EH・初期化配列群）と確定。**
@@ -234,7 +234,7 @@ XCU 配列 `0xA2EFF0` の連続 .text ポインタは **実測 483**（終端は
 
 1. tail 帯域の正体は v156 §2-2 の結論（EH funclet / CRT 静的初期化スタブ / GameSetting 初期化 = 間接テーブル起動物）を維持し、本追記は t1 小帯域を「std/CRT 异常・type_info・`__purecall` クラスタ + Gamebryo NiD3D 実装群」に細分、**t2–t5 が RTTI vtable を一切持たないこと**を 1,715 vtable 全走査で確定した。
 2. Ghidra 欠落の機械的理由 = **①直接 E8/E9 17/6,874、②残り参照の 99.5% が配列型データでそれを関数化するアナライザが標準に不在、③int3 pad の線形遮断**。シグネチャ/リーフ/アライメント/命名規則説は帯域横断の登録率実測（44–58%）で**却下**。
-3. gap50/54（mid 102 件）・v90 4 件・v137 2 件は tail と住所交差ゼロ（tail 交差は v90 の 0x98769C のみ・口径差 R5）、**F3 の「renderer gap × tail Cat-3」統合仮説は不成立**。
+3. gap50/54（mid 102 件）・v090 4 件・v137 2 件は tail と住所交差ゼロ（tail 交差は v090 の 0x98769C のみ・口径差 R5）、**F3 の「renderer gap × tail Cat-3」統合仮説は不成立**。
 
 ### 6-7 残留不明点
 
@@ -246,7 +246,7 @@ XCU 配列 `0xA2EFF0` の連続 .text ポインタは **実測 483**（終端は
 ### 6-8 自己検証
 
 - `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。
-- 内部整合（一致した項目のみ列挙、13 件）: ①ヘッダ 21,232 = v127/GT ②台帳 21,597 = GT ③Cat-3 JSON 10,476・tail 6,874 = v156 §0 ④巨大帯 json_starts vs 公式 entries: 832/832・2,294/2,294・1,450/1,450・140/140（664/668 は 4 件差のみ） ⑤capstone E8 137,421 sites = cache 137,421、`call 0x446CB0`=347・`0x4FB5F0`=22 = GT ⑥v92 表 renderer 98 行/gap 50・state 67 行/gap 54 = v92 記載と一致 ⑦vtable 1,715 / slots 29,063 = GT、COL 不一致 0 ⑧`.?AV` 1,529 + `.?AU` 18 = 1,547 = GT TypeDescriptor 1,547 ⑨tail E8/E9 = 17 = v156 §1-5 の 17 ⑩tail 台帳 3,802 = v156 §2-1 ⑪vtable-slot 参照 28 ⊂ data 参照（28/28 一致） ⑫XCU 先頭 267 の台帳 45 = v156 §1-4 ⑬data-only 帯域別合計 6,633 = 全体センサスの code-edge=0 6,633。
+- 内部整合（一致した項目のみ列挙、13 件）: ①ヘッダ 21,232 = v127/GT ②台帳 21,597 = GT ③Cat-3 JSON 10,476・tail 6,874 = v156 §0 ④巨大帯 json_starts vs 公式 entries: 832/832・2,294/2,294・1,450/1,450・140/140（664/668 は 4 件差のみ） ⑤capstone E8 137,421 sites = cache 137,421、`call 0x446CB0`=347・`0x4FB5F0`=22 = GT ⑥v092 表 renderer 98 行/gap 50・state 67 行/gap 54 = v092 記載と一致 ⑦vtable 1,715 / slots 29,063 = GT、COL 不一致 0 ⑧`.?AV` 1,529 + `.?AU` 18 = 1,547 = GT TypeDescriptor 1,547 ⑨tail E8/E9 = 17 = v156 §1-5 の 17 ⑩tail 台帳 3,802 = v156 §2-1 ⑪vtable-slot 参照 28 ⊂ data 参照（28/28 一致） ⑫XCU 先頭 267 の台帳 45 = v156 §1-4 ⑬data-only 帯域別合計 6,633 = 全体センサスの code-edge=0 6,633。
 - 禁止事項の遵守: ESM 再スキャンなし、docs/TODO/台帳/git/Supermemory/sync 編集なし、既存 `tmp/re/*.md` は本節追記以外の読み取りのみ。
 
 ### 6-9 Android 移植への示唆

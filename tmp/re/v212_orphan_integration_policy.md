@@ -51,7 +51,7 @@ created: 2026-10-31
 
 ### §1.3 (a) 統合候補 上位20件と節番号案
 
-正本は現状 §1〜§70（§70 = v60〜v76 統合節、最終小節 §70.16 (5) 残作業 = L12342）。§71 以降は未整備。節番号案は「既存節への追記」か「新設 §70.x / §71」を明示する。
+正本は現状 §1〜§70（§70 = v060〜v076 統合節、最終小節 §70.16 (5) 残作業 = L12342）。§71 以降は未整備。節番号案は「既存節への追記」か「新設 §70.x / §71」を明示する。
 
 | # | ファイル | size(B) | mtime | 統合先 節番号案 | 備考（V168 管轄か） |
 |---|---|---|---|---|---|
@@ -80,7 +80,7 @@ created: 2026-10-31
 
 ### §1.4 (b) 一次資料 95件（現状維持・上位のみ）
 
-`v133_full_dup_scan.md`(71KB)・`v180_letter_rows_audit.md`(38KB)・`memory_inventory.md`(37KB)・`x001_data_relmap.md`/`x002_data_relmap2.md`(33/29KB)・`v189_esm_ledger_residuals.md`(32KB)・`GT_CHEATSHEET.md`(19KB)・`v170_ledger_granularity.md`(21KB)・`v166_eh_funclet_ledger.md`(20KB)・`v179_csv_crosscheck.md`(13KB)・`SUBAGENT_CONTRACT.md`・`ci_fail_analysis_20261028.md`・`x003_review_batch1_20261027.md`、および 10-26 以前の s49–s102 系統合ノート（`s69_hc92.md` 79KB ほか約45件）と v13–v97 系旧ノート（`v97_forwarder_family_map.md` 51KB ほか約30件）。
+`v133_full_dup_scan.md`(71KB)・`v180_letter_rows_audit.md`(38KB)・`memory_inventory.md`(37KB)・`x001_data_relmap.md`/`x002_data_relmap2.md`(33/29KB)・`v189_esm_ledger_residuals.md`(32KB)・`GT_CHEATSHEET.md`(19KB)・`v170_ledger_granularity.md`(21KB)・`v166_eh_funclet_ledger.md`(20KB)・`v179_csv_crosscheck.md`(13KB)・`SUBAGENT_CONTRACT.md`・`ci_fail_analysis_20261028.md`・`x003_review_batch1_20261027.md`、および 10-26 以前の s49–s102 系統合ノート（`s69_hc92.md` 79KB ほか約45件）と v013–v097 系旧ノート（`v097_forwarder_family_map.md` 51KB ほか約30件）。
 → **方針: 移動も削除もしない。正本からのリンクは増やさず、TODO_re49.md の各行が出典ポインタとして機能する現状を維持する。**（例外検討: `GT_CHEATSHEET.md` は正本 §70.11 証跡級の1行リンクを受ける価値あり＝次回 docs バッチの任意項目）
 
 ### §1.5 (c) アーカイブ化 14件（全数）
@@ -113,7 +113,7 @@ created: 2026-10-31
 ### §2.2 補足事実（rel3 §2 実測）
 
 - handover 41件のうち live と MD5 一致は 26件（63.4%）、陳腐化（不一致+対応先なし）15件（36.6%）。
-- **live に実体がない13件**: `MANIFEST.txt`（疑似対応・別用途ファイル）、`ledgers/v70_force_create.csv`、`ledgers/v79_bodies.json`、`ledgers/v79_classified.csv`、`scripts/probe_harness.py`、`scripts/probe_last_report.txt`、`scripts/round_verify.py`、`scripts/scan_new_artifacts.py`、`scripts/v_todo_round14.py`、`scripts/v_todo_round15.py`、`scripts/v_todo_round16.py`、`session_A_summary.md`、`session_B_summary.md`。
+- **live に実体がない13件**: `MANIFEST.txt`（疑似対応・別用途ファイル）、`ledgers/v070_force_create.csv`、`ledgers/v79_bodies.json`、`ledgers/v79_classified.csv`、`scripts/probe_harness.py`、`scripts/probe_last_report.txt`、`scripts/round_verify.py`、`scripts/scan_new_artifacts.py`、`scripts/v_todo_round14.py`、`scripts/v_todo_round15.py`、`scripts/v_todo_round16.py`、`session_A_summary.md`、`session_B_summary.md`。
 - うち **`scripts/probe_harness.py` は正本 L11923 が参照する手法資料**で、handover 配下にしか存在しない（真の dangling と同一の構造的欠落）。アーカイブ宣言と併せてこの1件の live への復元（handover→tmp/re 直下へのコピー、親承認後）を推奨する。
 - handover は静的スナップショットではない（`scripts/probe_last_report.txt` の handover 側 mtime が 10-27 に更新されている＝並行セッションの書き込み痕跡）。したがって README 文言は「凍結宣言」ではなく「**正本照合には live `tmp/re/` を直接参照せよ（照合基準: rel3 2026-10-29 14:22 スナップショット）**」とする。
 
@@ -128,7 +128,7 @@ created: 2026-10-31
   （rel3 / 2026-10-29 14:22 スナップショット）では 41件中 26件のみ一致（63.4%）。
   陳腐化 15件（36.6%）の内訳は `tmp/re/relcheck_20261029/rel3_reference_drift.md` §2。
 - 照合時点で **live に実体がない13件**（本ディレクトリのみに生存）:
-  MANIFEST.txt（※別用途の `lodnif/manifest.txt` とは無関係）/ ledgers: v70_force_create.csv,
+  MANIFEST.txt（※別用途の `lodnif/manifest.txt` とは無関係）/ ledgers: v070_force_create.csv,
   v79_bodies.json, v79_classified.csv / scripts: probe_harness.py, probe_last_report.txt,
   round_verify.py, scan_new_artifacts.py, v_todo_round14-16.py / session_A_summary.md,
   session_B_summary.md。

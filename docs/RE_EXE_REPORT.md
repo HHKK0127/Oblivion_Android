@@ -8500,8 +8500,8 @@ FUN_00465130(esi, "autosave", 0, 0);
 
 本報告書および `tmp\re\` の narrative に残っていたアドレス系統エラー（**0x400-low**）を
 一括訂正し、Script VM 台帳の「外部呼出」列を全行再生成した。本節はワークストリーム全体の
-総括であり、詳細証跡は `tmp\re\v3_audit_report.md` / `tmp\re\x005_x005_v4v9_unresolved_report.md` /
-`tmp\re\v5_ghidra_gaps_report.md` を参照。
+総括であり、詳細証跡は `tmp\re\v003_audit_report.md` / `tmp\re\x005_x005_v4v9_unresolved_report.md` /
+`tmp\re\v005_ghidra_gaps_report.md` を参照。
 
 **1. マッピング ground truth（PE ヘッダ実測・形式計算のみ）**
 
@@ -8554,16 +8554,16 @@ FUN_00465130(esi, "autosave", 0, 0);
   TrapUpdate / AddAchievement / Start・DumpMasterFileSeekData）。
 - **Ghidra デコンパイルのギャップ**: オペコードテーブル非ゼロ impl **527件中 362件が
   FUN_* ラベルとして存在しない**（プロローグhex・CC前置・前後ラベルの対応表は
-  `tmp\re\v5_ghidra_gaps_report.md`）。台帳 impl とデコンパイル本文の突合時は要注意。
+  `tmp\re\v005_ghidra_gaps_report.md`）。台帳 impl とデコンパイル本文の突合時は要注意。
 - **V3 監査結論**: 過去の[確定]値に新規の 0x400-low は **0件**（17候補すべてが
   ジャンプ先・呼出元・`push` オペランド・シンコール・範囲端の文脈誤読だった）。
-  判定ルールの教訓は    `tmp\re\v3_audit_report.md` §4。
+  判定ルールの教訓は    `tmp\re\v003_audit_report.md` §4。
 
 #### 49.0.2 【判定ルール】「正しい中断アドレス」と「0x400-low」の区別（weak / strong）
 
 TODO_re49 の **V6**。スキャンで抽出された未許可候補（TODO 記載で 3,012 件）を
 **関数先頭の誤り（0x400-low）** と **正当な非関数先頭アドレス** に振り分ける基準を明文化する。
-本ルールは +0x400 補正の**適用可否判定**に使う。証跡: `tmp\re\v3_audit_report.md`。
+本ルールは +0x400 補正の**適用可否判定**に使う。証跡: `tmp\re\v003_audit_report.md`。
 
 **Step 1: 主張の種類を特定する（これが最優先）**
 
@@ -11084,7 +11084,7 @@ if (mgef.flags & 0x100) duration *= factor; else magnitude *= factor;
 
 Android版 Script VM の移植率を定量化するため、`Oblivion.exe` の Script VM 関数テーブルを全数走査し、Android版で未実装のハンドラ（MISS）を **480 件** 特定・台帳化した。`tmp/re/annotate_db.json` に登録済みの 367 関数は除外している。
 
-非掲載関係の内訳（2026-10-24 V15 監査）: MISS 480 = テーブル impl≠0 527 − annotate_db 登録 25 − 共有スタブ impl `0x977C50` 7 − 理由未特定 15（`impl==0` の 5 件は母数外）。**非掲載 opid 全体は 52 件**（詳細は `tmp\re\v15_v20_v22_ledger_audit.md` §3）。
+非掲載関係の内訳（2026-10-24 V15 監査）: MISS 480 = テーブル impl≠0 527 − annotate_db 登録 25 − 共有スタブ impl `0x977C50` 7 − 理由未特定 15（`impl==0` の 5 件は母数外）。**非掲載 opid 全体は 52 件**（詳細は `tmp\re\v015_v20_v22_ledger_audit.md` §3）。
 
 - 対象: Script VM 関数テーブル `0xB0AF48`（532 エントリ、stride 0x28）
 - 判定: 各エントリの実装関数を capstone で逆アセンブルし、共通シグネチャ（gate `0x4FAE80` 呼出）を確認
@@ -11708,7 +11708,7 @@ mov al,1 / ret        ; return true
 | `in_decompile=no` + `cc_prefix=no` | **102** | int3 境界なし＝前関数に吸収の可能性（**V10 旧分類: CC前置≥4 閾値**）／ V61: NO_FUNCTION 102/102 |
 
 ⚠️ Ghidra ラベルは **hex 部分が小文字**（`FUN_00503c60`）で出力されるため、照合は必ず **lowercased** で行うこと（大文字小文字の不一致は本セッションで3回偽陰性を起こした）。
-※上表 260/102 は **V10 旧分類（CC前置≥4 閾値）**。推奨サブ分類は **319/43（V5・CC前置≥2 閾値）**。**「362」の集合自体は V5/V10 で impl 単位により完全一致**（差は cc×2〜3 の59件の小分類閾値のみ）。統一定義＝「ギャップ = テーブル由来 impl≠0（527）のうち decompiled.c に `FUN_` 定義が無いもの = 362」（出典 `tmp/re/v15_v20_v22_ledger_audit.md` §4、2026-10-24）。
+※上表 260/102 は **V10 旧分類（CC前置≥4 閾値）**。推奨サブ分類は **319/43（V5・CC前置≥2 閾値）**。**「362」の集合自体は V5/V10 で impl 単位により完全一致**（差は cc×2〜3 の59件の小分類閾値のみ）。統一定義＝「ギャップ = テーブル由来 impl≠0（527）のうち decompiled.c に `FUN_` 定義が無いもの = 362」（出典 `tmp/re/v015_v20_v22_ledger_audit.md` §4、2026-10-24）。
 
 **V61 実測（2026-10-24）**: 新解析の関数総数 **21,240** に対し `docs\Oblivion_decompiled.c`（1,066,496行）の lowercased `FUN_` 定義は **20,465**（`thunk_FUN_` 87 を含め 20,552、`FUN_` トークン全体 20,558、定義なし参照のみ6件）。差は **+775 / +688**。上表260件（`ghidra_missing`）は **V5 の cc前置≥4 セットと完全一致**（257ユニークVA・対称差0）。`absorbed_suspect` 102件は「V5=欠落（cc2〜3）59件」＋「V5=吸収（cc≤1）43件」の合算であり、**この59件のみ V5/V10 で小分類が逆**。**新解析では362件すべて `contained=0`** のため、`absorbed_suspect` の「前関数に統合されている」という機構説は V61 では 0/102 で観測されず＝**吸収説の弱化・再検討材料**（ただし前関数自体の新解析での存在有無は未照会のため決定的否定ではない）。
 
@@ -11762,7 +11762,7 @@ Ghidra 本体は `C:\Users\hiroki.kogarumai\.copilot\chats\2026-10-09\improved-w
 - Android 側（`script_functions.cpp` / `native_scda_bridge.cpp` / `script_opcodes.h`）にも15件の実装・マッピングは**無い**。
 - 台帳生成スクリププト未残存のため生成規則の盲点と推定（**未確定**）。V9 の未解決項「台帳非掲載8 opid」は本監査で 7件（スタブ）＋1件（0x101F＝UNDET15 内包）に分解でき、**残る未解決は UNDET15**。
 
-- 監査の全文: `tmp/re/v15_v20_v22_ledger_audit.md`（V15/V20/V22 併設）
+- 監査の全文: `tmp/re/v015_v20_v22_ledger_audit.md`（V15/V20/V22 併設）
 
 ---
 
@@ -12133,32 +12133,32 @@ call eax
 - `tmp/re/svm_495_miss_addrs.md`
 - 解析スクリプト: `%TEMP%\opencode\analyze_pop_final.py` / `analyze_container_owner.py` / `analyze_owner5.py` / `analyze_vt330b.py`（セッション作業領域のため非保全）
 
-## §70 opencode 解析ノート v60〜v76 の統合（2026-10-24）
+## §70 opencode 解析ノート v060〜v076 の統合（2026-10-24）
 
 ### §70.1 対象と検証状態
 
-`tmp/re/v60`〜`v76` の 12 本（2026-10-24 22:31〜23:54 生成、計約 208 KB）を全文レビューし本節へ統合した。各ノートの自己申告検証は下表のとおり。
+`tmp/re/v060`〜`v076` の 12 本（2026-10-24 22:31〜23:54 生成、計約 208 KB）を全文レビューし本節へ統合した。各ノートの自己申告検証は下表のとおり。
 
 | ノート | 主要主題 | 検証 |
 |---|---|---|
-| v60 | ESM GMST 専用キーと `sSpecialization` | 4/4 PASS |
-| v61 | Ghidra headless 再解析とギャップ 362 件 | 実測（§70.3） |
-| v62 | V59 残件（`sHandToHandIcon` / class・race description） | 4/4 PASS |
-| v63 | GMST map の vtable 帰属 | 4/4 PASS |
-| v64 | §7 残件（Water 実行時キー / BlendSettings / GameSettings） | 4/4 PASS |
-| v66・v68 | decoder/gate `0x4FAE80` と `0x66C580`、EVMP 516 の否定 | 実測 |
-| v67・v74 | Supermemory API の実測制約 | 実測 |
-| v69 | Show1stPerson リンク（opcode `0x113`） | 4/4 PASS |
-| v72 | `0xB333C4` グローバル状態オブジェクト | 4/4 PASS |
+| v060 | ESM GMST 専用キーと `sSpecialization` | 4/4 PASS |
+| v061 | Ghidra headless 再解析とギャップ 362 件 | 実測（§70.3） |
+| v062 | V59 残件（`sHandToHandIcon` / class・race description） | 4/4 PASS |
+| v063 | GMST map の vtable 帰属 | 4/4 PASS |
+| v064 | §7 残件（Water 実行時キー / BlendSettings / GameSettings） | 4/4 PASS |
+| v066・v68 | decoder/gate `0x4FAE80` と `0x66C580`、EVMP 516 の否定 | 実測 |
+| v067・v74 | Supermemory API の実測制約 | 実測 |
+| v069 | Show1stPerson リンク（opcode `0x113`） | 4/4 PASS |
+| v072 | `0xB333C4` グローバル状態オブジェクト | 4/4 PASS |
 | v075a | displacement 数・FunctionID・tick 関数 | PASS |
 | v075b | SetStage 単位・Topic_Resolve | 4/4 PASS |
-| v76 | 7 ハブのデータ関係マップ | 7/7 hub |
+| v076 | 7 ハブのデータ関係マップ | 7/7 hub |
 | v77 | オペコード表の実測（entry verify / id layout / field usage） | 実測（§70.4） |
-| v79 | ギャップ 357 VA の吸収仮説検証 | 実測（§70.12） |
-| v80・v81 | 薄片 101 件の `+0x18` 照合と正典表生成 | 101/101 一致（§70.12・§70.13） |
+| v079 | ギャップ 357 VA の吸収仮説検証 | 実測（§70.12） |
+| v080・v081 | 薄片 101 件の `+0x18` 照合と正典表生成 | 101/101 一致（§70.12・§70.13） |
 | v81b〜v81d | 移植ヘッダ ⟷ 正典表の突合と SCDA マーカー裏取り | 156 件分類 + 9 値裏取り（§70.14） |
 
-以降 `[確定]` はバイナリ証拠あり、`[要再導出]` は現行 doc と矛盾し未決着。v77・v79〜v81 の 5 本は 2026-10-25 に追加レビューした。v81b〜v81d は移植ヘッダとの突合専用の枝番（§70.14）で、opencode 側の V80〜V83 とは別系統。
+以降 `[確定]` はバイナリ証拠あり、`[要再導出]` は現行 doc と矛盾し未決着。v77・v079〜v081 の 5 本は 2026-10-25 に追加レビューした。v81b〜v81d は移植ヘッダとの突合専用の枝番（§70.14）で、opencode 側の V80〜V83 とは別系統。
 
 ### §70.2 GMST / GameSettings（V60・V63・V64）[確定]
 
@@ -12211,7 +12211,7 @@ call eax
 - 同一ハンドラを共有する別名オペコードが 7 組（例: `0x5007D0` = `ShowSubtitle` 0x0151 / `ShowDialogSubtitles` 0x1164、`0x503E10` = `OnEquip` 0x0004 / `OnActorEquip` 0x001C、`0x50D020` = `AdvancePCSkill` 0x10D4 / `ModPCSkill` 0x110F）。**V5 表の「重複 5 VA」はテーブル誤りではなく実在の別名共有である**（§70.13）。
 
 #### (V83) 表の列の実体 — 全 532 件の raw PE 再計測（`+0x10` のパック構造と `+0x14` = 引数記述子）
-- 証跡: `tmp/re/v83_col14_meaning.md`（生成器は `%TEMP%\opencode\v83_col14*.py`、いずれも Git 管理外）。手法は `tmp/re/handover_20261025/scripts/probe_harness.py`（同物が `%TEMP%\opencode\probe_harness.py`。selftest 4/4 PASS）による raw PE 読み取りのみで、Ghidra 非依存・`.data` の VA − `0x401400` 規約に準拠。
+- 証跡: `tmp/re/v083_col14_meaning.md`（生成器は `%TEMP%\opencode\v83_col14*.py`、いずれも Git 管理外）。手法は `tmp/re/handover_20261025/scripts/probe_harness.py`（同物が `%TEMP%\opencode\probe_harness.py`。selftest 4/4 PASS）による raw PE 読み取りのみで、Ghidra 非依存・`.data` の VA − `0x401400` 規約に準拠。
 - **`+0x10` は単一フィールドではない**。4 バイトのパック: byte0 = フラグ A（272 件が `1`）/ byte1 = **未使用（全 532 件 `0`）** / u16 `+0x12` = 引数個数（`0:251 / 1:195 / 2:65 / 3:12 / 4:5 / 5:3 / 6:1`、総スロット **402**）。u32 として読んだ「nonzero = 408」は byte0 フラグ（272）と argn>0（281）の**和集合**（重複 45）であり、計測値としては正しいが単一フィールドではない。u32 distinct は 11 種のみ（`0x1`×127 / `0x10001`×103 / `0x10000`×92 / `0x20000`×34 … 最大 `0x50001`）で、ポインタ相当（≥ `0x400000`）は 0 件。
 - `+0x18`（実装、527/532）と同様に `+0x14` も `.text` へ落ちる値は 0 件（281 件すべて `.data`、値域 `0xB0A11C`〜`0xB0AF30`）。したがって「alternate handler」説は棄却される。
 - **`+0x14` が指す先は 12 バイトの記述子レコード** `{ const char* name /* .rdata */; u32 type /* 0x00-0x25 = 38 種 */; u32 optional /* 0 or 1 */ }` で、これが引数個数ぶん連続する（全 281 エントリで `argn * 12` バイト分すべて有効な名前 ptr、検証 0 例外）。記述子プールは表基底直下の `[0xB0A11C, 0xB0AF48)` = 0xE2C バイト。共有が多く、実体レコードは **179 ユニーク**（例: `0xB0A6CC` = `{Integer, 1, 0}` を 42 コマンドが共用 / `0xB0ABAC` = `{Actor (optional), 6, 1}` を OnHit・OnActivate・OnDeath・OnStartCombat 等 12 件が共用 / `0xB0A11C` = `{String, 0, 0}` を MessageBox・Message・EssentialDeathReload 等 13 件が共用）。
@@ -12284,7 +12284,7 @@ attribute `s*Description` 8 件が ESM で置換されるか / `FUN_00478780` �
 
 ### §70.11 証跡
 
-- 一次資料: `tmp/re/v60_esm_only_keys.md` / `v61_headless_relabel.md` / `v62_v59_residuals.md` / `v63_settings_vtable_attribution.md` / `v64_section7_remaining.md` / `v66_v68_findings.md` / `v67_v74_memory_api_findings.md` / `v69_show1stperson_link.md` / `v72_global_b333c4_map.md` / `v075a_findings.md` / `v075b_findings.md` / `v76_data_relationship_map.md` / `v77b_opcode_entry_verify.txt` / `v77d_opcode_id_layout.txt` / `v77e_field_usage.txt` / `v79_absorbed_tracking.md` / `v80_gap_opcode_xref.txt`（すべて `tmp/` のため Git 管理外）
+- 一次資料: `tmp/re/v060_esm_only_keys.md` / `v061_headless_relabel.md` / `v062_v59_residuals.md` / `v063_settings_vtable_attribution.md` / `v064_section7_remaining.md` / `v066_v68_findings.md` / `v067_v74_memory_api_findings.md` / `v069_show1stperson_link.md` / `v072_global_b333c4_map.md` / `v075a_findings.md` / `v075b_findings.md` / `v076_data_relationship_map.md` / `v77b_opcode_entry_verify.txt` / `v77d_opcode_id_layout.txt` / `v77e_field_usage.txt` / `v079_absorbed_tracking.md` / `v80_gap_opcode_xref.txt`（すべて `tmp/` のため Git 管理外）
 - 生成物: `docs/SCRIPT_OPCODE_TABLE.md`（532 エントリ・597 行。生成器は `tmp/re/v81_gen_opcode_table.py`）
 - V61 生データ: `%TEMP%\opencode\gap_scan.csv`（セッション作業領域のため非保全）
 - 関連既存節: §67.6.1（V61 実測を反映済み）、§69.4（次の一手）
@@ -12374,7 +12374,7 @@ attribute `s*Description` 8 件が ESM で置換されるか / `FUN_00478780` �
 - **38 型 ↔ 移植側 `NativeTokenKind` 9 種**（`app/src/main/cpp/script/native_scda_decoder.h`）: alt 9 経路の**数**が移植側 9 種と一致し、idx 1 が書く `0x47`='G' は移植側 `isVariableTypeChar`（`f/s/r/l/G`）に含まれる。写像は **main 27 型（フォーム参照系）→ 同一形式 / `0x01` `0x02` `0x17` → `Integer`・`Double` / `0x00` `0x25` → `String` / `0x08` → `Axis` / `0x16` → バニラ実装なし**。移植側 `Variable` は `f/s/r/l/G` の型文字 + u16 という**別文法**（宣言済み変数の参照）で成立しており、コンパイラの "Variable Name" 引数型とは別物である。`+0x20C` に書かれる幅・先頭文字の**全量**は呼出し先（`0x9812C0` 等）に委譲される部分があり、多対一の詳細は [推定]。
 
 
-### §70.14 移植ヘッダ ⟷ 正典オペコード表の突合（`v81-opcode-table-integrate`）
+### §70.14 移植ヘッダ ⟷ 正典オペコード表の突合（`v081-opcode-table-integrate`）
 
 対象: `app/src/main/cpp/script/script_opcodes.h`（13,241 B / 371 行、3 enum）。
 手段: **名前ベース突合**。ヘッダ 171〜172 行が「FunctionID は合成 VM コール ID。native SCDA 値から remap してはならない」と明記しているため数値突合は不可。
@@ -12476,7 +12476,7 @@ RELATED 18 件の確度は一様ではない。
 
 ### §70.15 引用数上位グローバル 15 件の同定（V80 Part B・2026-10-25）[検証済]
 
-対象: `tmp/re/v76_data_relationship_map.md` Part B の未解析高参照グローバル 15 件。原資料は opencode の `tmp/re/v80_partB_globals.md`（2026-10-25、13,837 B / 138 行、Git 管理外）。
+対象: `tmp/re/v076_data_relationship_map.md` Part B の未解析高参照グローバル 15 件。原資料は opencode の `tmp/re/v080_partB_globals.md`（2026-10-25、13,837 B / 138 行、Git 管理外）。
 手法: ① `docs/Oblivion_decompiled.c` 全文走査（`0xVA` / `DAT_00VA`、行→関数帰属は dec_index 20,465 件の二分探索） ② **.text 直接 imm32 スキャン** + capstone で命令帰属し store/load を分類 ③ E8 rel32 呼出し辺（宛先が既知関数先頭のもののみ採用）。
 
 #### (1) 独立再現検証（本セッション実測）[確定]
@@ -12523,13 +12523,13 @@ Ghidra / decompiled.c のいずれにも本文がなく、§70.12 (V79) で議�
 #### (5) `0xB42754` = レンダラ実体説（証拠鎖）[確定追加]
 `FUN_00498340`（RendererInfo.txt 出力 / ATIMGPUD.dll・NVCPL.dll LoadLibrary / シェーダフラグ 0xB43070）→ `FUN_0076BD40` (0x498519) → 先頭で `DAT_00B42154 = Direct3DCreate9(0x20)` → 0x76BDDA `FUN_0076A1C0`（15 引数）→ 0x76A76A `FUN_00778F60` → **`FUN_00772060(renderer)` で `0xB42754` SET**。同年で `0xB42758 = *(renderer+0x8AC)`（描画ステート群）・`0xB428A8 = shader program factory`。clear は `FUN_0076B5D0 → FUN_00779010 → FUN_00772060(0)`。
 指し先のフィールド: +0x000 vtable（+0x54 で能力ビット &8/&4）/ +0x280 refcounted 子オブジェクト→0xB42750 / +0x8AC 描画ステート群（vtable +0xC8/0xD0/0xE0/0x104）→0xB42758・0xB42834 / +0x8B8 別 obj ptr / **+0xA00..+0xA3C = 4x4 float 行列**（fun_00771830、ビュー/プロジェクション変換）。
-結論: **D3D9 device + ビュー行列 + 描画ステートを保持するレンダラ/カメラ複合体**。v76 の「renderer object?」仮説を確定（高）へ格上げ。
+結論: **D3D9 device + ビュー行列 + 描画ステートを保持するレンダラ/カメラ複合体**。v076 の「renderer object?」仮説を確定（高）へ格上げ。
 
 #### (6) 残不明点（未確定のまま保留）
 1. **`0xB350D8`**（B43104 の供給元）: imm32 33 site（ 0x4061C3 / 0x4104EA / 0x41178D / 0x4816E1 他）。writer 未同定。
 2. **`FUN_004D5600`（B35C24 setter）の到達経路**: E8 呼出し 0 件、全セクション imm32 参照 0 件。デッドコードまたは未検出の間接経路。
 3. **B4310C と `ShowViewerStrings` (opid 0x1157)**: FUN_0050FF70 が FUN_00441850 経由で B4310C を set する意味論（ビューア表示がなぜ設定系 singleton を差し替えるのか）未解明。
-→ **V137 で解決（本項はクローズ）**: 経路 `FUN_0050FF70 → FUN_00441850` は**存在しない**。B4310C の実際の呼出しは **`FUN_005101E0`（opcode 0x118 `SetLightingPasses`/`SLP`）内の 0x5103EB**。この関数は decompiled.c のヘッダ不在（dec_index 欠落 1,132 の一例）のため、E8 site が「直前ヘッダ = FUN_0050FF70」へ**誤帰属**した結果として v80 は「svs → FUN_00441850 経路」を報告した = **v80 の前提自体が dec_index 欠落由来の帰属バイアスによる誤り**。svs（opid 0x1157、+0x18 = 0x50FF70）の同定自体は正しい（出典 `tmp/re/v137_v80_global_residuals.md` §2）。
+→ **V137 で解決（本項はクローズ）**: 経路 `FUN_0050FF70 → FUN_00441850` は**存在しない**。B4310C の実際の呼出しは **`FUN_005101E0`（opcode 0x118 `SetLightingPasses`/`SLP`）内の 0x5103EB**。この関数は decompiled.c のヘッダ不在（dec_index 欠落 1,132 の一例）のため、E8 site が「直前ヘッダ = FUN_0050FF70」へ**誤帰属**した結果として v080 は「svs → FUN_00441850 経路」を報告した = **v080 の前提自体が dec_index 欠落由来の帰属バイアスによる誤り**。svs（opid 0x1157、+0x18 = 0x50FF70）の同定自体は正しい（出典 `tmp/re/v137_v80_global_residuals.md` §2）。
 4. **FUN ラベルなし関数の系統**: `0x7B8530` / `0x50AA20` / `0x405150` の 3 例。「ret → int3 パディング → 次の prologue」を全 .text で走査すれば同種が増える見込み（§70.12 のギャップ分類と接続可能）。
 → **§70.16 で解決（本項はクローズ）**: 台帳差分方式で UNLABELED 10,175 を列挙し、うち E8 呼出し先である高信頼 214 件を確定。ただし 3 例のうち `0x50AA20` は台帳に `FUN_0050aa20` として**存在**し、FunctionManager 基準で真に未登録なのは `0x7B8530` と `0x405150` の 2 例である（本節 (4) の「FUN ラベルなし」は decompiled 本文での見え方に基づく記述）。
 5. **`0xB39E04` の厴密クラス名**: CanopyShadow.dds から樹木系と推定するがフィールド構造の完全な解釈は未了。
@@ -12550,7 +12550,7 @@ Ghidra / decompiled.c のいずれにも本文がなく、§70.12 (V79) で議�
 ### §70.16 FUN ラベルなし関数の全数列挙（V85〜V88・2026-10-25）[検証済]
 
 対象: §70.15 (6)-4 の残不明点「FUN ラベルなし関数の系統」と §70.15 (7) の高優先タスク。本節で**列挙手法を確立し全数を出力**した。
-ground truth: opencode の Ghidra 解析成果物 `%TEMP%\opencode\func_list_new.txt`（477,294 B / **21,597 行** / 形式 `<addr>,<name>` 例 `00401000,FUN_00401000` / 2026-10-24 23:59）。件数は §70.12 の V73 突合（`tmp/re/v73_func_list_diff.md`: Ghidra 21,597 / decompiled ヘッダ 20,465 / dec_index 19,593 / decompiled-only 0）の 21,597 と一致する。
+ground truth: opencode の Ghidra 解析成果物 `%TEMP%\opencode\func_list_new.txt`（477,294 B / **21,597 行** / 形式 `<addr>,<name>` 例 `00401000,FUN_00401000` / 2026-10-24 23:59）。件数は §70.12 の V73 突合（`tmp/re/v073_func_list_diff.md`: Ghidra 21,597 / decompiled ヘッダ 20,465 / dec_index 19,593 / decompiled-only 0）の 21,597 と一致する。
 本セッションの解析対象は `D:\Cargo\Ghidra\temp\OblivionStandalone.exe`（7,898,624 B / ImageBase 0x400000 / `.text` VA 0x401000・raw 0x400・size 6,450,233）。**アドレス体系の整合は probe 5 件で確認**（`0x50AA20` → `FUN_0050aa20` 一致、`0x7B84E0` / `0x497B20` 一致、`0x7B8530` / `0x405150` は欠落）。全数の同一性確認は未実施のため、台帳と PE の対応は「実測 5/5 で矛盾なし」の水準である。
 
 #### (1) 手法（境界走査 → capstone 検証 → 台帳差分 → 参照分類）[確定]
@@ -12605,14 +12605,14 @@ A 節 214 件は E8 呼出しという能動証拠を持つため確定として
 
 #### (4c) 無名 gap 新事例 10 件の台帳突合（V96・2026-10-25 / V136 補正 2026-10-27）[検証済]
 
-V81 §7-7 の残点 7 に挙がった無名 gap 関数の新事例 10 件（I1–I10）を probe_harness（capstone 5.0.7）で実測し、dec_index 20,465 / Ghidra 台帳 21,597 / V86 UNLABELED 10,175 / V85 18,947 / V92 214 / V96 565 と突合した（出典 `tmp/re/v96_gap_instances_crosscheck.md` (b)(c)(d)。V136 で V127/V140 の知見を反映して補正）。
+V81 §7-7 の残点 7 に挙がった無名 gap 関数の新事例 10 件（I1–I10）を probe_harness（capstone 5.0.7）で実測し、dec_index 20,465 / Ghidra 台帳 21,597 / V86 UNLABELED 10,175 / V85 18,947 / V92 214 / V96 565 と突合した（出典 `tmp/re/v096_gap_instances_crosscheck.md` (b)(c)(d)。V136 で V127/V140 の知見を反映して補正）。
 
-- **L1 Ghidra 台帳 21,597: 0/10 収録**（全件が無名 gap）。**L2 dec_index 20,465: 0/10**。header-bisect はいずれも前の関数へ誤帰属する（例: `0x437600` → `FUN_00437590`、`0xA10EB0` → `FUN_00a10e50`、`0x40DF80` → `FUN_0040d4d0`）。※dec_index は `// FUN_* @ 0x` ヘッダのみの口径。名前付きヘッダ（V127 実測 767 / v90 記載 684 の乖離は V143 の対象）は含まず、全ヘッダ 21,232 = 20,465 + 767。
+- **L1 Ghidra 台帳 21,597: 0/10 収録**（全件が無名 gap）。**L2 dec_index 20,465: 0/10**。header-bisect はいずれも前の関数へ誤帰属する（例: `0x437600` → `FUN_00437590`、`0xA10EB0` → `FUN_00a10e50`、`0x40DF80` → `FUN_0040d4d0`）。※dec_index は `// FUN_* @ 0x` ヘッダのみの口径。名前付きヘッダ（V127 実測 767 / v090 記載 684 の乖離は V143 の対象）は含まず、全ヘッダ 21,232 = 20,465 + 767。
 - **L3 Copilot 全数列挙 V86: 10/10 収録**（A 節 1 = `0x40DF80` / B 節 9 = imm32 参照のみ）。したがって本節 (3) の「B 節は確定リストに含めない」方針のままでは、この 9 件は**確定扱いにならない**。
 - **L4 Cat-3（V127）: 10/10 採用**（`start=YES acc=ok / led=0 / v86=1`）。10 件はいずれも「全ヘッダ 21,232 と台帳 21,597 の双方に不在」= Cat-3a（デコンパイル無領域のエントリ）である。
-- 実測 entry と直前境界（V136 で EXE から独立再検証 10/10 PASS。pad 長・terminator アドレスとも v96 実測と一致）:
+- 実測 entry と直前境界（V136 で EXE から独立再検証 10/10 PASS。pad 長・terminator アドレスとも v096 実測と一致）:
 
-  | id | v81 記載 | entry | pad | terminator | accept600 | V86 |
+  | id | v081 記載 | entry | pad | terminator | accept600 | V86 |
   |---|---|---|---:|---|---|---|
   | I1 | 0xA10EB0（call at 0xA10EB5） | `0x00A10EB0` | 12×CC | ret @`0x00A10EA3` | ok | B |
   | I2 | 0x40F5xx（gap [0x40DF74, 0x40F640) 内） | `0x0040DF80` | 12×CC | ret @`0x0040DF73` | ok | A |
@@ -12623,9 +12623,9 @@ V81 §7-7 の残点 7 に挙がった無名 gap 関数の新事例 10 件（I1�
   | I7 | 0x7C53B0（FUN_007c5340 ret 8 @0x7C53AB の後） | `0x007C53B0` | 2×CC | ret imm16 (c2 iw) @`0x007C53AB` | ok | B |
   | I8 | 0x40543A..（FUN_004053e0 ret@0x405439 の後） | `0x00405440` | 6×CC | ret @`0x00405439` | ok | B |
   | I9 | 0x6A6A9B.. | `0x006A6AA0` | 5×CC | ret imm16 (c2 iw) @`0x006A6A98` | ok | B |
-  | I10 | 0x6A6A9B.. 系の第 2 読手（v81 本文 0x6A6D39） | `0x006A6D10` | 8×CC | ret imm16 (c2 iw) @`0x006A6D05` | ok | B |
+  | I10 | 0x6A6A9B.. 系の第 2 読手（v081 本文 0x6A6D39） | `0x006A6D10` | 8×CC | ret imm16 (c2 iw) @`0x006A6D05` | ok | B |
 
-- **gap 内ブロックの独立性（V127 §3・v96 残点 2 の解消）**: **I1 = 140 個の独立スタブ**（.rdata `0xA2EFF0`–`0xA2F22C` の連続ポインタテーブル 1:1 登録。v81/v96 の「gap = 1 関数」仮定は I1 のみ不成立）/ **I3・I5・I6 = 単一独立関数**（各 1 ブロック）/ **I2・I4・I7・I8・I9・I10 = 同一関数の multi-block・multi-exit**（到達性 BFS で全ブロック到達または死コードと判定）。外部 E8/E9 が gap 中間・末尾ブロックを参照する例は **0/10**（唯一の外部 E8 は I2 の WinMain entry への CRT 呼出し `0x98780E` のみ）。
+- **gap 内ブロックの独立性（V127 §3・v096 残点 2 の解消）**: **I1 = 140 個の独立スタブ**（.rdata `0xA2EFF0`–`0xA2F22C` の連続ポインタテーブル 1:1 登録。v081/v096 の「gap = 1 関数」仮定は I1 のみ不成立）/ **I3・I5・I6 = 単一独立関数**（各 1 ブロック）/ **I2・I4・I7・I8・I9・I10 = 同一関数の multi-block・multi-exit**（到達性 BFS で全ブロック到達または死コードと判定）。外部 E8/E9 が gap 中間・末尾ブロックを参照する例は **0/10**（唯一の外部 E8 は I2 の WinMain entry への CRT 呼出し `0x98780E` のみ）。
 - **規則検証**: 成果物に `ret+4×CC` 規則は存在しない（実装は terminator + 1..31×CC）。`ret + 1..3×int3` の細境界で取り逃す事例は **0 件**（pad 1..3 は規則の範囲内）。実際の可視性損失は witness ブロックが adjacent / pad=0 である 3 件（**I2・I4・I8**）= v95b の `adjacent` クラスと同型。
 - **台帳追記の単位（V96 (d)-1 からの補正）**: 後続ブロックを別関数として併記すべきは **I1 のみ**（残り 139 スタブの扱いは V148 の対象）。**I2–I10 の 9 件は gap 先頭 entry の登録のみで足りる**（後続ブロックは同一関数の内部ブロックであり、独立追記は誤登録になる）。func_list 相当の追記行は別紙（`tmp/re/v136_doc_append.md` §3）を参照。
 - **V140（本節 (5)-4）との突合**: 新規 66 件は確定 60 / 保留 6 / 除外 0、A 節 214 件は site 検証 pass 150 / fail 64（うち A=41 / B=15 / C=8 はサイト検証の厳しさ起因でデータ由来 E8 は 0）。**I1–I10 は 66 件と重複 0/10**（`0x40DF80` は A 節 214 の pass 150 側）。V140 は「(2)(4b) の記述は独立再検証と一致・報告書改訂不要」と結論しており本節と矛盾しない。
@@ -12641,7 +12641,7 @@ V81 §7-7 の残点 7 に挙がった無名 gap 関数の新事例 10 件（I1�
 (本節の新規確定): ラベルなし関数の列挙手法（`ret + 0xCC` 境界 → capstone 検証 → 台帳 21,597 差分 → E8 分類）と高信頼 **214 件**。既知 3 例のうち真の FunctionManager 未登録は `0x7B8530` / `0x405150` の 2 例。派生 B（V95b / V96）で現行規則の再現率と弱点を実測し（再現 89.8% / 主因は `adjacent` 帯 / `adjacent` 追加で 97.3%）、規則に依存しない E8 全列挙から**外部 call を持つ新規エントリ 51 件**を確定した（新規候補 66 件 = GAP 54 / MID-INSN 12、うち宿主内からのみ call される 15 件は Ghidra のラベル扱いが妥当）。
 (未確定): `adjacent` 拡張時に増える偽陽性の抑制（E8 併用時は精度 97.7% / 再現 60.8%）、A 節 214 件のうちサイト検証を通らない 64 件の原因、同一 gap に複数候補が並ぶ構造（33 gap / 最大 22 件）の解釈、`0x50AA20` が decompiled 本文でヘッダを出さない理由（V73 の非 FUN 特殊名 775 件と同根と推定）。
 
-## 71. opencode v60〜v69 統合（v260〜v269 レポート群・2026-11-03/04）
+## 71. opencode v060〜v069 統合（v260〜v269 レポート群・2026-11-03/04）
 
 opencode「ReverseEngineering」セッションへの依頼バンドル（`tmp/re/handoff_20261103_re_request_bundle.md`、依頼4件・優先度 1>3>4>2）と、その後続の LOD/Havok/バウンティ残件解析（v265〜v269）の確定事項を統合する。生データ・証跡はすべて `tmp/re/`（Git 管理外）。
 
@@ -12676,9 +12676,9 @@ opencode「ReverseEngineering」セッションへの依頼バンドル（`tmp/r
 (本節の新規確定): BSA 圧縮 XOR 規則の 100% 実データ検証と、移植 Rust 実装（bsa-core）が正典規則に一致していることの両方向照合。動画設定 ID 9/10 のラベル正典。依頼バンドル 4 件のうち 3 件確定・1 件部分確定。
 (未確定): v261 の部分確定分（クラス/サービス フラグの残論点）、v267 の Havok 残件 14 件のうち移植影響の切り分け、v269 バンドルの細目反映。
 
-## 72. opencode v53〜v59 束（v253/v257/v258/v259 レポート・2026-11-03・round81 反映）
+## 72. opencode v53〜v059 束（v253/v257/v258/v259 レポート・2026-11-03・round81 反映）
 
-opencode 台帳 row 246/249/250/251（依頼 v53/v57/v58/v59 相当）で生成された 4 レポート（v253・v257・v258・v259）を round81 抽出により確定反映した。生データ・証跡はすべて `tmp/re/`（Git 管理外）。判定マーカーは原文の表記（[確定]/【解明】/部分解明/不存在証明/確認できず）を保持する。
+opencode 台帳 row 246/249/250/251（依頼 v53/v057/v058/v059 相当）で生成された 4 レポート（v253・v257・v258・v259）を round81 抽出により確定反映した。生データ・証跡はすべて `tmp/re/`（Git 管理外）。判定マーカーは原文の表記（[確定]/【解明】/部分解明/不存在証明/確認できず）を保持する。
 
 ### (1) 判定表
 

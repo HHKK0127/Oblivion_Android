@@ -26,8 +26,8 @@ created: 2026-11-23
 ## §2 CN 228 は実在 `[確定(データ)]`
 
 - 検出例 3 件の実物（簡体字は U+ で表記）:
-  - `tmp/re/v96_gap_instances_crosscheck.md:1` = `# V96: 無名 gap 新 U+5B9E U+4F8B と …`（U+5B9E U+4F8B。本来は「実例」）
-  - `tmp/re/v96_gap_instances_crosscheck.md:24` = `各 U+5B9E U+4F8B を 6 重で照合`
+  - `tmp/re/v096_gap_instances_crosscheck.md:1` = `# V96: 無名 gap 新 U+5B9E U+4F8B と …`（U+5B9E U+4F8B。本来は「実例」）
+  - `tmp/re/v096_gap_instances_crosscheck.md:24` = `各 U+5B9E U+4F8B を 6 重で照合`
   - `tmp/re/x001_data_relmap.md:254` = `V96 新 U+5B9E U+4F8B 10`
   - （他）`docs/RE_EXE_REPORT.md:12606` = `無名 gap 新 U+5B9E U+4F8B 10 件`
 - **U+5B9E = 「実」の簡体字**（日本語は「実」）。同様に U+636E=「拠」の簡体字(58)/U+8FD0=「運」(18)/U+8BA4=「認」(14)/U+8BDD=「話」(11) 等、**すべて簡体字専用字**。

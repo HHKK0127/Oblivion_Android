@@ -9,7 +9,7 @@ created: 2026-10-26
 
 # V130: INI 設定系の残点束（type c/h/a・lpDefault・動的ノード・0xB07AD8・path 衝突・s60 照合）
 
-- 作成日: 2026-10-26 / タスク: V130（優先度: 中） / 出典: `tmp/re/v91_ini_defaults.md` §8 残点 1〜5, 7（6 = `.data` スキャンの原理的限界は本タスク対象外）
+- 作成日: 2026-10-26 / タスク: V130（優先度: 中） / 出典: `tmp/re/v091_ini_defaults.md` §8 残点 1〜5, 7（6 = `.data` スキャンの原理的限界は本タスク対象外）
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416 Steam、ImageBase 0x400000）
 - 手法: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（作業前）。capstone 5.0.7 (skipdata=True) で逆アセンブル、PE インポート記述子を手動パースして IAT 解決、`.data`/`.rdata`/`.text` の imm32 xref は `re_util.find_dword`、EXE 文字列は生バイト直検索。
 - 成果物は **新規 1 ファイルのみ**（本ノート）。既存 docs / tmp/re / TODO / session-memory / plan.md の編集、git、ESM 再スキャンは一切なし。中間スクリプト・出力はすべて `%TEMP%\opencode\v130_*.py` / `v130_*.txt`。
@@ -105,7 +105,7 @@ int type(const char* name) {                 // cdecl, 1 arg
 - **`0xA280B0` = `KERNEL32!WritePrivateProfileStringA`**
 - **`0xA28000` = `ADVAPI32!RegSetValueExA` / `0xA28010` = `ADVAPI32!RegQueryValueExA`**
 
-> v91 §5.2 は「[0xA280B4] を 4 回呼出」としていたが、実際は **String(6 引数) と Int(4 引数) の 2 種の IAT エントリが分かれている**（v91 の精緻化）。
+> v091 §5.2 は「[0xA280B4] を 4 回呼出」としていたが、実際は **String(6 引数) と Int(4 引数) の 2 種の IAT エントリが分かれている**（v091 の精緻化）。
 
 ### 1.3 型の意味判定
 
@@ -150,7 +150,7 @@ int type(const char* name) {                 // cdecl, 1 arg
 
 ### 2.2 意味
 
-- **INI ファイルにキーが無い場合、`GetPrivateProfile*` は lpDefault（= 現行値）を返すため、`node->value` は一切変化しない** = `.data` の既定値（CRT 静的初期化時点の値）が保持される。v91 §5.2 の「初期値で置かれ LoadAll で上書きされる」を **キー有無のレベルで裏付け**。
+- **INI ファイルにキーが無い場合、`GetPrivateProfile*` は lpDefault（= 現行値）を返すため、`node->value` は一切変化しない** = `.data` の既定値（CRT 静的初期化時点の値）が保持される。v091 §5.2 の「初期値で置かれ LoadAll で上書きされる」を **キー有無のレベルで裏付け**。
 - type 6 の lpDefault は `.rdata` の既定文字列（読み取り専用）だが、**書き込み先は別バッファ**（`[esp+0x2a4]` → `0x4A7980`）なので `.rdata` は汚染されない。
 - **`0x4A7980` の実体**（`v130_09_str.txt`）: `malloc(len(node->name)+1 + len(src)+1)` → ブロック先頭に **name のコピー**、その直後に **src のコピー** を置き、`node->value = &block[len(name)+1]`。つまり **文字列値は必ずヒープへ複製**され、スタックバッファを指し続けることは無い（dangling 回避）。
 - 既定値を専用文字列にしている箇所は **1 もない**。type 5/7/8 の「現行値を書式化したローカルバッファ」も **現行値そのものの文字列化**であり、静的定数ではない（`0xA2F7EC = ""` は WriteOne の空既定に使われるが ReadOne では不使用）。
@@ -170,7 +170,7 @@ int type(const char* name) {                 // cdecl, 1 arg
 | 呼出しサイト | `FUN_00404850`（float ノード工場）= **1 件 `0x49D546`**（host `fun_0049d2a0`）、`FUN_00444060`（int ノード工場）= **1 件 `0x49DD72`**（host `fun_0049dd00`） |
 | host の呼出し回数 | `fun_0049d2a0` = 3 件（`0x49E07F`, `0x49E427`, `0x49E76F`）、`fun_0049dd00` = 1 件（`0x49E6EE`） |
 | **工場本体の実行回数** | **各 1 回 / プロセス**（**once-guard**）。float 側: `test byte[0xB35260],2; jne skip; or [0xB35260],2`。int 側: `test byte[0xB3526C],1; jne skip; or [0xB3526C],1` |
-| **ノードの格納先** | **ヒープではない**。`mov ecx, 0xB3524C` / `mov ecx, 0xB35264` = **`.bss` の静的 8 B オブジェクト**（`>= 0xB32C00` のため v91 の `.data` 形状スキャン範囲外だった） |
+| **ノードの格納先** | **ヒープではない**。`mov ecx, 0xB3524C` / `mov ecx, 0xB35264` = **`.bss` の静的 8 B オブジェクト**（`>= 0xB32C00` のため v091 の `.data` 形状スキャン範囲外だった） |
 | 登録先 | 両工場とも末尾で `mov ecx,0xB07BF0; call 0x4040E0`（AddSetting）→ **`INISettingCollection` に prepend** |
 
 ### 3.2 ヒープ内容の全数（＝生成物の中身）
@@ -182,7 +182,7 @@ int type(const char* name) {                 // cdecl, 1 arg
 | `0xB3524C` | `f` → type 5 | `0xA3F43C` → **`"fAlpha:Water"`** | `fld dword[0xA3D65C]` = **0.5**（生 `0000003F`） | 工場引数はスタック経由 `fstp dword[esp]` |
 | `0xB35264` | `u` → type 4 | `0xA3F4C4` → **`"uSurfaceTextureSize:Water"`** | `push 0x80` = **128** | 工場引数は即値 |
 
-- 両ノードは **v91 §7 で「孤立ではないがノード化されていない」と記録された 2 文字列の正体**である（`.rdata` に存在し `.data` からポインタ参照 0 件だった理由 = **参照元が `.bss`**）。
+- 両ノードは **v091 §7 で「孤立ではないがノード化されていない」と記録された 2 文字列の正体**である（`.rdata` に存在し `.data` からポインタ参照 0 件だった理由 = **参照元が `.bss`**）。
 - 工場は `ret 8`（2 引数）、呼び出し側は `push value; push name` の順で `ecx = ノード格納先` を渡す。**malloc はノードに対して行っていない**（直前の `push 0x30/0x20/0xC/0x40; call 0x401F00` は同一関数内の**別オブジェクト**（float 配列・行列・ワード列・0x47EA50 初期化ブロック）の確保であり、ノードには無関係）。
 - 工場直後の `push 0xA1A630 / 0xA1A660; call 0x981FB4` は **atexit 登録**（作成した別オブジェクトの dtor）で、ノード自体の寿命はプロセス全体。
 
@@ -196,7 +196,7 @@ int type(const char* name) {                 // cdecl, 1 arg
 | `0xB07AD8` `LipSynchroSettingCollection` | 0 | 0 | 0 |
 | **合計** | 635 | **+2** | **637** |
 
-（`E8→0x4040E0` 呼出し 637 件 = 静的 635 + 動的 2 と完全一致。v91 §2.2 の 637 件の内訳確定。）
+（`E8→0x4040E0` 呼出し 637 件 = 静的 635 + 動的 2 と完全一致。v091 §2.2 の 637 件の内訳確定。）
 
 ### 3.4 試行経路
 
@@ -225,12 +225,12 @@ int type(const char* name) {                 // cdecl, 1 arg
 | 0xA40590 (obj 0xB07D28) | 0xAB9E0C | 0xB07D04 | **`.?AVRegSettingCollection@@`** |
 | 0xA566A4 (obj 0xB11C40) | 0xABFB88 | 0xB11C14 | **`.?AVBlendSettingCollection@@`** |
 
-> **v91 §1.2 の訂正**: 「オブジェクト直後の TypeDescriptor をそのクラスの RTTI」とみなしていたが、**正しくは vtable[-1] の COL が指す TD**。`0xB07BF0 + 0x114 = 0xB07D04` の TD は *次の* オブジェクト `0xB07D28` のもの。
+> **v091 §1.2 の訂正**: 「オブジェクト直後の TypeDescriptor をそのクラスの RTTI」とみなしていたが、**正しくは vtable[-1] の COL が指す TD**。`0xB07BF0 + 0x114 = 0xB07D04` の TD は *次の* オブジェクト `0xB07D28` のもの。
 > - `0xB07BF0` = **`INISettingCollection`**（INI backend と整合）
 > - `0xB07D28` = **`RegSettingCollection`**（V51 の「レジストリ backend」`RegCreateKeyExA` 系と**完全整合**）
 > - `0xB11C40` = **`BlendSettingCollection`**（V51 の「BlendSettings.ini」と**完全整合**）
-> - オブジェクト占有サイズ `0x114 = 4(vptr) + 0x104(path) + 4(+0x108) + 4(+0x10C) + 4(+0x110)` で **レイアウトが厳密に一致**（v91 の 0x104 path が再確認できた副次効果）。
-> - v91 が記した `DefaultCombatStyle` / `Atmosphere` という名前は今回の TD 4 件に存在しない → **§8 新規残点 N-3**。
+> - オブジェクト占有サイズ `0x114 = 4(vptr) + 0x104(path) + 4(+0x108) + 4(+0x10C) + 4(+0x110)` で **レイアウトが厳密に一致**（v091 の 0x104 path が再確認できた副次効果）。
+> - v091 が記した `DefaultCombatStyle` / `Atmosphere` という名前は今回の TD 4 件に存在しない → **§8 新規残点 N-3**。
 
 **証拠 C — 参照は 1 件のみ**
 
@@ -269,7 +269,7 @@ void dtor(InsiCollection* self) {
 ### 4.2 結論
 
 **`0xB07AD8` は「LipSynchro（リップシンク）用 INI 設定コレクション」のプレースホルダ**であり、
-① 静的に vtable だけ敷かれ、② 終了時にのみ 1 回参照される（デストラクタ）、③ そこに設定が 1 件も登録されず、④ パス構築・Begin/LoadAll/SaveAll のどれも呼ばれない。**v91 の「未使用（死蔵候補）」は「未使用（確定）」に昇格**。
+① 静的に vtable だけ敷かれ、② 終了時にのみ 1 回参照される（デストラクタ）、③ そこに設定が 1 件も登録されず、④ パス構築・Begin/LoadAll/SaveAll のどれも呼ばれない。**v091 の「未使用（死蔵候補）」は「未使用（確定）」に昇格**。
 
 ### 4.3 試行経路
 
@@ -338,28 +338,28 @@ void dtor(InsiCollection* self) {
 
 | 集合 | 件数 | 出典 |
 |---|---|---|
-| v91 登録ノード（静的） | **635** | `v91_ini_defaults.csv` |
+| v091 登録ノード（静的） | **635** | `v091_ini_defaults.csv` |
 | s60 行数（raw） | **615** | `s60_io_ini_keys.txt` の `== [sec] ==` 配下の行を全数カウント（`v130_06b`） |
 | s60 ユニーク `(key, section)`（大文字小文字無視） | **611** | 同上（**重複 4 行 = `v:SW` が 5 行**） |
-| s60 セクション数 | **36** | 同上（v91 は 40） |
+| s60 セクション数 | **36** | 同上（v091 は 40） |
 | 突合（大文字小文字無視） | **604** | `v130_06_s60diff.py` |
-| v91 のみ | **31** | 同上 |
+| v091 のみ | **31** | 同上 |
 | s60 のみ（unique） | **7** | 同上 |
 
 ### 6.2 差 20 の内訳（完全分解）
 
 ```
 635 − 615 = 20
-           = [v91 のみ 31] − [s60 のみ 7 + 重複行 4]
+           = [v091 のみ 31] − [s60 のみ 7 + 重複行 4]
            = 31 − 11
 ```
 
-**A. v91 のみ 31 件 = 21 + 4 + 6**
+**A. v091 のみ 31 件 = 21 + 4 + 6**
 
 | 内訳 | 件数 | 内容 / 原因 |
 |---|---|---|
 | **A-1. セクションが s60 の 36 セクションに無い** | **21** | s60 が走査しない 5 セクションの全キー = `bLightAttenuation` 12（bOutQuadInLin / bUseLinear / bUseQuadratic / bUseConstant / fConstantValue / fFlickerMovement / fLinearRadiusMult / fLinearValue / fQuadraticRadiusMult / fQuadraticValue / uLinearMethod / uQuadraticMethod）+ `MAIN` 5（**`:` 無し 4**: sBasePath / iLastHDRSetting / iDetectionHighNumPicks / fLowPerfCombatantVoiceDistance + **`fQuestScriptDelayTime:MAIN`**）+ `OPENMP` 2（iOpenMPLevel / iThreads）+ `PathFinding` 1（bUseBackgroundPathing）+ `Havok` 1（iHavokSkipFrameCountTEST） |
-| **A-2. 文字列境界汚染エイリアス** | **4** | v91 名と s60 名が別表記で突合失敗。EXE 上の実文字列は v91 側が正しい（後述 6.3）: `bDialogueSubtitles:GamePlay`, `bDisplayLODBuildings:LOD`, `bUseMultiThreadedTrees:BackgroundLoad`, `fLandFriction:Landscape` |
+| **A-2. 文字列境界汚染エイリアス** | **4** | v091 名と s60 名が別表記で突合失敗。EXE 上の実文字列は v091 側が正しい（後述 6.3）: `bDialogueSubtitles:GamePlay`, `bDisplayLODBuildings:LOD`, `bUseMultiThreadedTrees:BackgroundLoad`, `fLandFriction:Landscape` |
 | **A-3. s60 の純漏れ** | **6** | `bSoundEnabled:Audio`, `fHeadroomdB:Audio`, `fMinSoundVel:Audio`, `bInstantLevelUp:GamePlay`, `bUse Joystick:Controls`, `fGlobalTimeMultiplier:General` |
 
 **B. s60 のみ 7 件 + 重複 4 行 = 11 件 = 4 + 2 + 1 + 4**
@@ -367,7 +367,7 @@ void dtor(InsiCollection* self) {
 | 内訳 | 件数 | 内容 |
 |---|---|---|
 | **B-1. A-2 のエイリアス側** | 4 | `zDbDialogueSubtitles`, `HbDisplayLODBuildings`, `AbUseMultiThreadedTrees`, `AfLandFriction`（`Section` は共通）→ **A-2 と対になって相殺** |
-| **B-2. 実行時（動的）登録ノード** | 2 | `fAlpha:Water`, `uSurfaceTextureSize:Water`（§3 で正体確定 = `.bss` ノード）→ v91 の静的列挙にのみ不在 |
+| **B-2. 実行時（動的）登録ノード** | 2 | `fAlpha:Water`, `uSurfaceTextureSize:Water`（§3 で正体確定 = `.bss` ノード）→ v091 の静的列挙にのみ不在 |
 | **B-3. 偽キー** | 1 | `v`（`== [SW] ==` 配下、VA `0x6EF5D2` 等 5 箇所 = **`.text` 内**）= 文字列走査の誤検出 |
 | **B-4. 重複行** | 4 | `v:SW` の 5 行中 4 行（raw 615 − unique 611） |
 
@@ -385,25 +385,25 @@ SW +1, Water +2                                                        = +3   (B
 
 ### 6.3 文字列境界汚染（A-2/B-1 の原因）の実証
 
-EXE 生バイト直検索（`v130_07_final.py`）で、**v91 の 31 キーすべてに `Key:Section` リテラル（または bare キー）が実在**することを確認:
+EXE 生バイト直検索（`v130_07_final.py`）で、**v091 の 31 キーすべてに `Key:Section` リテラル（または bare キー）が実在**することを確認:
 
-| v91 キー | VA | 直前の 4 バイト（s60 が先頭に吸い込んだもの） |
+| v091 キー | VA | 直前の 4 バイト（s60 が先頭に吸い込んだもの） |
 |---|---|---|
 | `bDialogueSubtitles:GamePlay` | `0xA68C10` | `00 80 7A 44` = **float 1000.0f** の下位 2 バイト `z D` |
 | `bDisplayLODBuildings:LOD` | `0xA47B24` | `00 00 00 48` → 末尾バイト `H` |
 | `bUseMultiThreadedTrees:BackgroundLoad` | `0xA379D0` | `00 00 C8 41` = **float 100.0f** の末尾バイト `A` |
 | `fLandFriction:Landscape` | `0xA56120` | `47 4E 92 41` の末尾バイト `A` |
 
-→ **s60 のキー名先頭の `zD`/`H`/`A`/`A` は隣接する float/整数のバイトであり、文字列境界の誤検出**。v91 側の表記が正しく、両者は同一キー。
+→ **s60 のキー名先頭の `zD`/`H`/`A`/`A` は隣接する float/整数のバイトであり、文字列境界の誤検出**。v091 側の表記が正しく、両者は同一キー。
 （A-3 の 6 キーもリテラルは実在 = `0xA77240` / `0xA785F0` / `0xA77C00` / `0xA73E88` / `0xA2FB18` / `0xA3D150`。s60 の `s60_io_2_strings_all.txt` とその参照スクリプト側の欠落。）
 
 ### 6.4 試行経路
 
-1. `v130_06b_s60count.py` → `s60_io_ini_keys.txt` の**raw 行数 615 / ユニーク 611 / セクション 36 / 重複 `v:SW` ×5** を確定（`v130_06_diff.txt` は 611 を使っており、v91 記載の 615 との 4 行差がこれで解消）。
+1. `v130_06b_s60count.py` → `s60_io_ini_keys.txt` の**raw 行数 615 / ユニーク 611 / セクション 36 / 重複 `v:SW` ×5** を確定（`v130_06_diff.txt` は 611 を使っており、v091 記載の 615 との 4 行差がこれで解消）。
 2. `v130_06_s60diff.py` → 突合 604 / 31 / 7、セクション別差分（既存スクリプトを再実行）。
 3. `v130_07_final.py` → **group A/B/C の全 21 キーを EXE 生バイトで直検索**し、旧分類（`s60_io_2_strings_all.txt` 依存の「literal 不在」判定 11 件）が**誤り**であることを訂正。prefixed variant 正規表現で 4 件の汚染エイリアスを特定。
 
-> **注意**: v91 §7 の「既知キー 33 件中 3 件未一致 = `fAlpha:Water` / `uSurfaceTextureSize:Water` / `fDifficultyMinValue:GamePlay`」のうち前 2 件は **本タスクで「動的登録ノード」と判明**（孤立でもノード化されないでもない）。残る `fDifficultyMinValue:GamePlay` は前処理どおり `.rdata` に接頭のみで真の孤立（本タスクでも変化なし）。
+> **注意**: v091 §7 の「既知キー 33 件中 3 件未一致 = `fAlpha:Water` / `uSurfaceTextureSize:Water` / `fDifficultyMinValue:GamePlay`」のうち前 2 件は **本タスクで「動的登録ノード」と判明**（孤立でもノード化されないでもない）。残る `fDifficultyMinValue:GamePlay` は前処理どおり `.rdata` に接頭のみで真の孤立（本タスクでも変化なし）。
 
 ---
 
@@ -431,8 +431,8 @@ EXE 生バイト直検索（`v130_07_final.py`）で、**v91 の 31 キーすべ
 |---|---|---|---|
 | **N-1** | **type 2 (`h`) の語源・用途**。挙動は type 4 (`u`) とほぼ同義（ReadOne: Int+dword、WriteOne: `%u`）だが Dump 整形のみ byte 読みで不整合。登録ノード 0 件のため実証不能 | 低 | `.rdata` に `h…:Section` 形の未登録文字列が無いことを `exe.find` で確認するだけ |
 | **N-2** | **`GameSetting` コンテナ `0xB35574`（lookup `0x55E000`、vtable 未調査）のノード全数と type 分布**。type 1/2/8 が存在しうる残る唯一の系統 | 中 | `callers(0x55E000)` と `mov ecx,0xB35574` の xref から登録スタブを列挙（`v137` の `FUN_00412D30` 系とは別物の可能性あり、重複注意） |
-| **N-3** | **v91 §1.2 のクラス名 2 件 `DefaultCombatStyle` / `Atmosphere` の出所**。COL 連鎖では `RegSettingCollection` / `BlendSettingCollection` に確定したが、別 TD 由来なら対象オブジェクトが別に存在する可能性 | 中 | `.data` 全域を `".?AV"` パターンで走査し TD 総数と対応表を作る |
-| **N-4** | **`fDifficultyMinValue:GamePlay`** は本タスクでも未解決（v91 §7 と同一。孤立文字列のまま） | 低 | `.rdata` の前後 64 B をダンプして隣接文字列の断定 |
+| **N-3** | **v091 §1.2 のクラス名 2 件 `DefaultCombatStyle` / `Atmosphere` の出所**。COL 連鎖では `RegSettingCollection` / `BlendSettingCollection` に確定したが、別 TD 由来なら対象オブジェクトが別に存在する可能性 | 中 | `.data` 全域を `".?AV"` パターンで走査し TD 総数と対応表を作る |
+| **N-4** | **`fDifficultyMinValue:GamePlay`** は本タスクでも未解決（v091 §7 と同一。孤立文字列のまま） | 低 | `.rdata` の前後 64 B をダンプして隣接文字列の断定 |
 | **N-5** | **path オーバーフローの実機検証**（folder ≥ 239/243 文字の仮想フォルダで head 破壊 or cookie abort が先か） | 中（移植時に重要） | 動的実行ではなくスタティックに「どの関数が最初に呼ばれるか」= `0x40E090` 経路の起動順（`FUN_0040d4d0` の呼出し元 5 件の呼び出し順）を `callers` で決定 |
 | **N-6** | **`s60_io_2_strings_all.txt` の欠落/ずれ**（6 キーが literal 在のに未収録）。s60 系スクリプトの VA 変換か文字列境界条件のバグ | 低 | 同ファイルの 6 VA（`0xA77240` 等）が存在するか目視 |
 | **N-7** | **atexit 系シンク `0xA1AAxx` / `0xA235xx` / `0x9E06xx` 初期化テーブルの全数対応表**（`0xB07AD8` 以外にも同型の死蔵オブジェクトがあるか） | 低 | `callers(atexit登録関数)` で全登録点を列挙 |
@@ -451,7 +451,7 @@ EXE 生バイト直検索（`v130_07_final.py`）で、**v91 の 31 キーすべ
 | `v130_03_dyn.py` | `v130_03_dyn.txt` | 動的ノード工場の host・once-guard・引数 push |
 | `v130_04_05.py` | `v130_04_05.txt` | `0xB07AD8` 生ダンパ・COL/TD・dtor、frame サイズ探索 |
 | `v130_recon.py` / `v130_recon2.py` | `v130_recon.txt` / (`.txt`) | xref / vtable 比較 / path コピー逆アセンブル |
-| `v130_06_s60diff.py` | `v130_06_diff.txt` | v91 ↔ s60 突合（604/31/7） |
+| `v130_06_s60diff.py` | `v130_06_diff.txt` | v091 ↔ s60 突合（604/31/7） |
 | `v130_06b_s60count.py` | `v130_06b_s60count.txt` | s60 raw 615 / unique 611 / 36 セクション / 重複 4 |
 | `v130_07_final.py` | `v130_07_final.txt` | TD 内蔵名、動的ノード文字列・既定値、残り type 消費者、**EXE 生バイト直検索** |
 | `v130_08_misc.py` | `v130_08_misc.txt` | Dump 整形 switch、メッセージ文字列、vtable 比較、CRT 初期化テーブル |
@@ -460,7 +460,7 @@ EXE 生バイト直検索（`v130_07_final.py`）で、**v91 の 31 キーすべ
 
 ### 9.2 参照した既存成果物
 
-- `tmp/re/v91_ini_defaults.md`（本体・§8 の残点出典）、`v91_ini_defaults.csv`（635 行）
+- `tmp/re/v091_ini_defaults.md`（本体・§8 の残点出典）、`v091_ini_defaults.csv`（635 行）
 - `tmp/re/s60_io.md`（§2「36 セクション・615 キー」）、`s60_io_ini_keys.txt`、`s60_io_2_strings_all.txt`
 - `tmp/re/v137_v80_global_residuals.md`（別系統 `FUN_0041BAE0` Setting 登録スタブ — **本タスクの `FUN_004040E0` 系とは別物**であることを確認、重複なし）
 - `tmp/re/s60_*`（path/CSIDL 記述、BlendSettings/Reg の backend 判定）
@@ -475,6 +475,6 @@ EXE 生バイト直検索（`v130_07_final.py`）で、**v91 の 31 キーすべ
   - V4: `s60 raw 615 = unique 611 + 重複 4` ✓
   - V5: `635 − 615 = 20 = 31 − 11` ✓
   - V6: セクション別差分合計 `−24 = 611 − 635`、`−24 + 4 = −20` ✓
-  - V7: v91-only 31 = A-1(21) + A-2(4) + A-3(6) ✓、s60-only+dup 11 = 4 + 2 + 1 + 4 ✓
+  - V7: v091-only 31 = A-1(21) + A-2(4) + A-3(6) ✓、s60-only+dup 11 = 4 + 2 + 1 + 4 ✓
   - V8: `0x114 = 4 + 0x104 + 4 + 4 + 4`（オブジェクトレイアウトと RTTI 帰属が整合）✓
 - バイナリ・`docs/`・既存 `tmp/re` ファイル・`TODO_re49.md`・`session-memory.json`・`plan.md` は**無変更**。新規作成は本ノート 1 ファイルのみ。

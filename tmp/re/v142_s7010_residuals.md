@@ -43,12 +43,12 @@ created: 2026-10-27
 | 7 | `sPersonalityDescription` | `0xB385C0` | `0x9F0B50` | 同上 |
 | 8 | `sLuckDescription` | `0xB385C8` | `0x9F0B70` | 同上 |
 
-出所: `v59_key_count_diff.md` §4.1 / `v62_v59_residuals.md` §3.1 / `tmp\re\s50_gmst_full.txt` L1356-1363（obj VA・thunk・refs(2) = 登録+dtor の全数一致を再確認）。
+出所: `v059_key_count_diff.md` §4.1 / `v062_v59_residuals.md` §3.1 / `tmp\re\s50_gmst_full.txt` L1356-1363（obj VA・thunk・refs(2) = 登録+dtor の全数一致を再確認）。
 
 ### 1-2. EXE 側: 中央マップ登録済み（lookup が必ず hit する）
 
-- 登録形: `push <default>; push <key>; mov ecx,<obj>; call 0x419A70`（FUN_00419A70 = Setting 登録 registrar: 重複検査 `0x55E000` 後に **マップ `0xB35574` へ insert**）。`0xB35574` は GMST マネージャ `0xB35468` の埋め込みマップ（`this+0x10C`）— `v55_gmst_override_path.md` §1。
-- 件数的整合: ESM GMST 382 件のうち **378 件が EXE 登録キーと名前一致**（不一致は `fRegionGenTex*` 4 件のみ）— `v93_gmst_gt_residuals.md` §a-3（abs32 参照基準でも 378/378・差 0）。**本 8 件は 378 の中に含まれる**（登録 thunk 実在が個別に確認できている）。
+- 登録形: `push <default>; push <key>; mov ecx,<obj>; call 0x419A70`（FUN_00419A70 = Setting 登録 registrar: 重複検査 `0x55E000` 後に **マップ `0xB35574` へ insert**）。`0xB35574` は GMST マネージャ `0xB35468` の埋め込みマップ（`this+0x10C`）— `v055_gmst_override_path.md` §1。
+- 件数的整合: ESM GMST 382 件のうち **378 件が EXE 登録キーと名前一致**（不一致は `fRegionGenTex*` 4 件のみ）— `v093_gmst_gt_residuals.md` §a-3（abs32 参照基準でも 378/378・差 0）。**本 8 件は 378 の中に含まれる**（登録 thunk 実在が個別に確認できている）。
 
 ### 1-3. ESM 側: 8 件すべて GMST レコードが実在（値は junk）
 
@@ -65,12 +65,12 @@ created: 2026-10-27
 | **sEnduranceDescription** | **`MESSAGE`**（別 junk） |
 | （参考）sCombat/sMagic/sStealthDescription | 実本文（"Allows you to progress more quickly in these skills as you use them: …"） |
 
-- ESM GMST グループ全体像（382 レコード = f243 / s108 / i31、GRUP@0x2FC size 0x6B43）は `v60_esm_only_keys.md` §5 の実測。本 8 件は s 型 108 件の内側。
+- ESM GMST グループ全体像（382 レコード = f243 / s108 / i31、GRUP@0x2FC size 0x6B43）は `v060_esm_only_keys.md` §5 の実測。本 8 件は s 型 108 件の内側。
 - **本タスクは ESM 本体を開いていない**（上記はすべて既存成果物の再利用）。
 
 ### 1-4. ESM ロード時の置換経路（generic・型ヒット確認済み）
 
-`v55_gmst_override_path.md` §2/§5 で確定済みの経路が本 8 件にもそのまま適用される:
+`v055_gmst_override_path.md` §2/§5 で確定済みの経路が本 8 件にもそのまま適用される:
 
 ```
 ESM ロード: GMST ハンドラ 0x44E326（"GMST" type table 0xB05E04 idx3）
@@ -85,21 +85,21 @@ ESM ロード: GMST ハンドラ 0x44E326（"GMST" type table 0xB05E04 idx3）
 - lookup は EDID 完全一致（compare = `__stricmp` 系 `0x584D10`、hash = djb2 `FUN_004A80A0`）。8 件は登録済みなので **ESM ロード時に placeholder → ESM junk 文字列へ確実に置換される**。
 - 逆方向の注意: ESM 側にしかないキーは無視される（insert 不要）— 本 8 件は「登録済み・ESM 実在」型なので置換が成立。
 
-### 1-5. 置換後の値を読むコード — [なし]（v62 の再確認結果を維持）
+### 1-5. 置換後の値を読むコード — [なし]（v062 の再確認結果を維持）
 
-- key 経由 lookup 読者: **0 件**（key VA は登録 thunk 以外どこからも参照されない — `v62_v59_residuals.md` §3.2）。
+- key 経由 lookup 読者: **0 件**（key VA は登録 thunk 以外どこからも参照されない — `v062_v59_residuals.md` §3.2）。
 - obj `0xB38590..0xB385C8` 直接参照: **登録 thunk + dtor thunk のみ**（各 2 件）。クラス 3 件（sCombat/sMagic/sStealthDescription = `0x5D5CBA/57/8D`）と sRaceDescription（6 箇所）にある「生 obj 直読みの読者」は属性 8 件には存在しない。
 - 動的キー構築（`%sDescription` 等の書式片）: EXE 全ファイル 0 件。
-- 唯一の観測者: コンソール **GetGS/SetGS**（`0x513FC0` / `0x514100` 系）— 同一マップの汎用 lookup 経由なので、`GetGS sStrengthDescription` を打てば置換後の junk 文字列が返る（`v55_gmst_override_path.md` §3）。ゲームプレイ上の消費者はゼロ。
+- 唯一の観測者: コンソール **GetGS/SetGS**（`0x513FC0` / `0x514100` 系）— 同一マップの汎用 lookup 経由なので、`GetGS sStrengthDescription` を打てば置換後の junk 文字列が返る（`v055_gmst_override_path.md` §3）。ゲームプレイ上の消費者はゼロ。
 
 ### 1-6. INI との対応 — [なし]
 
-- `v91_ini_defaults.csv`（INI 既定キー **637 行全数**）を全文走査: `Description` / `Desc` ヒット **0 件**（本タスク実測）。`v130_ini_residuals.md`（INI キー 637 ノード確定台帳）にも該当なし。
+- `v091_ini_defaults.csv`（INI 既定キー **637 行全数**）を全文走査: `Description` / `Desc` ヒット **0 件**（本タスク実測）。`v130_ini_residuals.md`（INI キー 637 ノード確定台帳）にも該当なし。
 - ⇒ INI 経由の上書き・観測経路は存在しない。本 8 件は「EXE 既定値 → ESM 上書き」の 2 段のみ。
 
 ### 1-7. §1 判定（移植示唆を含む）
 
-**[解明] ESM ロード時に置換される。** 登録済み（map hit）× ESM 実在（junk 値）× generic 適用経路 = placeholder `Need a gamesetting description` は ESM 値（6 件 `YOU ARE USING WRONG GAMESETTING` / sEnduranceDescription は `MESSAGE`）に上書きされる。ただしこの値を読む EXE コードは存在せず、UI が実際に使う属性説明文は表C の `sAttributeDesc*`（`0xB127F8` idx0..7 / thunks `0x9F9B60+0x20i`）側である（`v59` §4.1）。**移植側がこの 8 件を無視しても挙動差分は発生しない**（値の保存・参照実装は不要。監査目的で上書きする場合は上記 junk 値が正）。
+**[解明] ESM ロード時に置換される。** 登録済み（map hit）× ESM 実在（junk 値）× generic 適用経路 = placeholder `Need a gamesetting description` は ESM 値（6 件 `YOU ARE USING WRONG GAMESETTING` / sEnduranceDescription は `MESSAGE`）に上書きされる。ただしこの値を読む EXE コードは存在せず、UI が実際に使う属性説明文は表C の `sAttributeDesc*`（`0xB127F8` idx0..7 / thunks `0x9F9B60+0x20i`）側である（`v059` §4.1）。**移植側がこの 8 件を無視しても挙動差分は発生しない**（値の保存・参照実装は不要。監査目的で上書きする場合は上記 junk 値が正）。
 
 ---
 
@@ -107,7 +107,7 @@ ESM ロード: GMST ハンドラ 0x44E326（"GMST" type table 0xB05E04 idx3）
 
 ### 2-1. 問題の所在（V62 までの状態）
 
-`FUN_00478780`（0x478780）はアタッチスロット 1 本を解放する関数で、内部に ` [this+0x150] == DAT_00B333C4`（player）と `this == FUN_006600d0(player,0)（=[player+0x104]）` の条件を持つ。「`this` の型は HighProcess 系か TESObjectREFR 系か未特定」（`v62_v59_residuals.md` §6-2）— が本タスクの标的。
+`FUN_00478780`（0x478780）はアタッチスロット 1 本を解放する関数で、内部に ` [this+0x150] == DAT_00B333C4`（player）と `this == FUN_006600d0(player,0)（=[player+0x104]）` の条件を持つ。「`this` の型は HighProcess 系か TESObjectREFR 系か未特定」（`v062_v59_residuals.md` §6-2）— が本タスクの标的。
 
 ### 2-2. 決定的証拠链（すべてバイナリ/decompiled 実測）
 
@@ -184,16 +184,16 @@ ESM ロード: GMST ハンドラ 0x44E326（"GMST" type table 0xB05E04 idx3）
 | 資産 | 使用箇所 |
 |---|---|
 | `docs/RE_EXE_REPORT.md` §70.10 / §70.2（V62 節） | 問題文と背景（11875 / 11987 行） |
-| `tmp\re\v59_key_count_diff.md` §4.1 | 12 件キー族の実名・obj VA・thunk |
-| `tmp\re\v62_v59_residuals.md` §2-3, §3, §6 | 属性 8 件の「登録のみ・読取なし」、FUN_00478780 の条件式、未特定の問 |
-| `tmp\re\v55_gmst_override_path.md` §1, §2, §3, §5 | 中央マップ構造、ESM 適用経路（0x44E326→0x4A8040→0x4A7D60→'s'→0x4A7980）、GetGS/SetGS |
-| `tmp\re\v60_esm_only_keys.md` §4, §5 | 登録経路全体像、ESM GMST 382 件（f243/s108/i31） |
-| `tmp\re\v93_gmst_gt_residuals.md` §a-3 | ESM 382 × EXE 名前一致 378（未一致は fRegionGenTex\* 4 のみ） |
+| `tmp\re\v059_key_count_diff.md` §4.1 | 12 件キー族の実名・obj VA・thunk |
+| `tmp\re\v062_v59_residuals.md` §2-3, §3, §6 | 属性 8 件の「登録のみ・読取なし」、FUN_00478780 の条件式、未特定の問 |
+| `tmp\re\v055_gmst_override_path.md` §1, §2, §3, §5 | 中央マップ構造、ESM 適用経路（0x44E326→0x4A8040→0x4A7D60→'s'→0x4A7980）、GetGS/SetGS |
+| `tmp\re\v060_esm_only_keys.md` §4, §5 | 登録経路全体像、ESM GMST 382 件（f243/s108/i31） |
+| `tmp\re\v093_gmst_gt_residuals.md` §a-3 | ESM 382 × EXE 名前一致 378（未一致は fRegionGenTex\* 4 のみ） |
 | `tmp\re\s50_gmst_full.txt` L1356-1363 / `s50_gmst_rows.json` | 8 件の登録行（obj/thunk/dtor refs(2)）の再確認 |
 | `tmp\re\s50_gmst_esm2.txt` L228-233, L200-202 | **ESM 側 DATA 値の一次証拠**（junk 8 件＋クラス 3 件実本文） |
-| `tmp\re\v91_ini_defaults.csv`（637 行） | INI キー全数に Description 系 0 件（本タスクで全文走査） |
+| `tmp\re\v091_ini_defaults.csv`（637 行） | INI キー全数に Description 系 0 件（本タスクで全文走査） |
 | `tmp\re\v130_ini_residuals.md` | INI 637 ノード台帳との整合 |
-| `tmp\re\v72_global_b333c4_map.md` | 0xB333C4 = 0x804B ヒープオブジェクト（player）、+0x588/+0x738 フィールド地図 |
+| `tmp\re\v072_global_b333c4_map.md` | 0xB333C4 = 0x804B ヒープオブジェクト（player）、+0x588/+0x738 フィールド地図 |
 | `tmp\re\b07_vtable_index.md` L699, L809-812, L172-178 | Actor/Character vtable 基底・slot 数・Process 系 vtable |
 | `tmp\re\b13_nonrtti_vtable_classes.md` | 非 RTTI 断片（Character 0xA6FC1C/C4C/C94 等）の照合 |
 | `docs/Oblivion_decompiled.c`（部分検索のみ） | FUN_00478780 本体 L96301、FUN_00478730 L96286、ラッパ群 L96599-96736、FUN_00611B00 L378280、FUN_006600d0 L424197、FUN_004d8370 L169912、Actor 系 caller L173533-174081、TESNPC::InitWorn L217985 |

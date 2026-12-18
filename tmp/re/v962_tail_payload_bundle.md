@@ -14,7 +14,7 @@ created: 2026-11-05
 - 作成日: 2026-11-05 / 担当: 本セッション内実施（subagent 起動が 4 連続 upstream error のため手段変更。AGENTS.md ループガード「3回同じ結果なら手段を変える」準拠）
 - 出典: tmp/re/v283_slg_model_tail_bundle.md 残点①②。EXE=Oblivion.exe v1.2.0416 Steam（capstone 5.0.7・セクション個別 VA 換算）
 - 中間物: `%TEMP%\opencode\v277_i1..i6.py` / `v277_i1_out.txt`（本セッション規約。成果物・既存 tmp/re は v286 のみ新規）
-- 注記: 台帳 row277 の予定名 v284 は並行セッションの v61 relabel 束が先占のため v286 へ変更（row 側も round98 で更新済）
+- 注記: 台帳 row277 の予定名 v284 は並行セッションの v061 relabel 束が先占のため v286 へ変更（row 側も round98 で更新済）
 - 判定サマリ: **件1=確定（境界の意味）、件2=確定（メカニズム）＋bit 命名のみ推定**
 
 ## 件1 tail byte+3（0x5B ゲート）の語義 — **[確定]**

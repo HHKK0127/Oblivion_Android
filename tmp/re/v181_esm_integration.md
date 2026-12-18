@@ -12,7 +12,7 @@ created: 2026-10-29
 - **serial**: TODO 169 / V169・中（`v180_letter_rows_audit.md` 束A の実行）
 - **作成日**: 2026-10-29 / 担当: 成果物統合サブエージェント（分析専任）
 - **編集範囲**: **本新規 1 ファイルのみ**。docs/（RE_ESM_REPORT.md 等は未開設のまま）・TODO・GT・台帳・plan・session-memory・既存 tmp/re 成果物は一切変更していない（読取のみ）。git 不使用。**ESM/ESP/DLC 本体へのアクセス 0 回（再スキャン禁止遵守）**。Ghidra 呼出なし。
-- **入力（読取専用）**: `tmp/re/copilot_archive/` の content_inventory 群・wrld_analysis.txt・esm_*_probe.py・scda_opcode_table_out.txt・mgef_probe*.py・dump_watr*.py・esp_inventory.txt・esm_inventory4.txt / `tmp/re/` の v24・v32・v35・v164・v176・v179・s69_wrld・s72_navm・s73_land_refr_comp・s73_watr_dlc・s50_gmst 群 / `tmp/re/TODO_re49.md`（L115–L122・L582 serial 169 行）
+- **入力（読取専用）**: `tmp/re/copilot_archive/` の content_inventory 群・wrld_analysis.txt・esm_*_probe.py・scda_opcode_table_out.txt・mgef_probe*.py・dump_watr*.py・esp_inventory.txt・esm_inventory4.txt / `tmp/re/` の v024・v032・v035・v164・v176・v179・s69_wrld・s72_navm・s73_land_refr_comp・s73_watr_dlc・s50_gmst 群 / `tmp/re/TODO_re49.md`（L115–L122・L582 serial 169 行）
 - **方法**: 既存成果物の要約・数値突合・参照先明記による統合。Q1–Q6 は**統合文書化**（新規走査なし）、Q7/Q8 は**解禁待ちの調査仕様書**として v164/v176 の解禁仕様に接続。
 - **転記ポリシー**: `docs/RE_ESM_REPORT.md` への転記は要承認のため行わない。本ファイルは**ドラフト**であり、承認後に親セッションが docs へ転記する。
 
@@ -42,8 +42,8 @@ created: 2026-10-29
 | `tmp/re/copilot_archive/content_inventory.txt` | 2,067 B | 初期走査（BSA 17 本の棚卸し + ESM 走査の第 1 試行。TES4 ヘッダ後 [stop] implausible size で早期終了＝未完成） |
 | `tmp/re/copilot_archive/content_inventory_final.txt` | 4,722 B | **GT（Ground Truth）**。100% カバレッジ・0 error。GT として採用（v164 §0.2「errs=0 の final 版を GT とする」と一致） |
 | `tmp/re/copilot_archive/esm_inventory4.txt` | 2,396 B | 旧 walker v4 の出力（records=1,161,072 / errors=1 / distinct 63）。STAT size=0 エラーの証跡 |
-| （V系再走査）`tmp/re/v32_esm_efid_report.md` | 16,141 B | ESM EFID 150 種の V 系再走査（1,167,017 件 / 0 error で GT と一致） |
-| （V系再走査）`tmp/re/v35_mgef_code_report.md` §2 | — | ESM 走査統計（1,167,017 / 85,079 GRUP / 圧縮 41,789 / XXXX 例外 1 / エラー 0） |
+| （V系再走査）`tmp/re/v032_esm_efid_report.md` | 16,141 B | ESM EFID 150 種の V 系再走査（1,167,017 件 / 0 error で GT と一致） |
+| （V系再走査）`tmp/re/v035_mgef_code_report.md` §2 | — | ESM 走査統計（1,167,017 / 85,079 GRUP / 圧縮 41,789 / XXXX 例外 1 / エラー 0） |
 
 ### 1.2 主要数値（GT = content_inventory_final.txt）
 
@@ -60,7 +60,7 @@ created: 2026-10-29
 ### 1.3 口径差の注記（esm_inventory4 vs GT）
 
 - `esm_inventory4.txt` は **records=1,161,072 / errors=1 / distinct 63 / STAT=70**（不自然に小）。原因は walker が `STAT size 0 @7,984,486` エラーで再同期し、以降の STAT 約 5,945 件を脱落させたため（1,167,017 − 1,161,072 = 5,945）。**GT は final 版（0 error）**とし、inventory4 は STAT size=0 の証跡として §7 に使用する。
-- V 系再走査（v32/v35）は GT と**完全一致**（1,167,017 / 85,079 / 0 error）。v35 は圧縮レコード 41,789 件と XXXX 例外 1 件（WRLD 内、`tmp/re/v35_mgef_code_report.md` §2）を追加計測。
+- V 系再走査（v032/v035）は GT と**完全一致**（1,167,017 / 85,079 / 0 error）。v035 は圧縮レコード 41,789 件と XXXX 例外 1 件（WRLD 内、`tmp/re/v035_mgef_code_report.md` §2）を追加計測。
 
 ### 1.4 参照先
 
@@ -79,7 +79,7 @@ created: 2026-10-29
 | `tmp/re/copilot_archive/wrld_analysis.txt` | 12,437 B | 全 84 WRLD レコードの formID / name / keys / NAM0 値 |
 | `tmp/re/copilot_archive/probe_out.txt` | 33,985 B | worldspaces 84・cells with coords 14,770・原点近傍グリッドサンプル |
 | （s 系土台）`tmp/re/s69_wrld.md` + `s69_wrld_a1..a16` / `s69_wrld_b1_hierarchy.txt` | 16+1 プローブ | EXE ローダ/ctor/vtable/teleport 全容 |
-| （V 系補助）`tmp/re/v35_mgef_code_report.md` §2 | — | XXXX 例外 1 件（WRLD 内 @0x23880D9、XXXX size=4 real=70,200 → OFST @0x2388155） |
+| （V 系補助）`tmp/re/v035_mgef_code_report.md` §2 | — | XXXX 例外 1 件（WRLD 内 @0x23880D9、XXXX size=4 real=70,200 → OFST @0x2388155） |
 
 ### 2.2 主要知見
 
@@ -133,7 +133,7 @@ created: 2026-10-29
 - 3 信号（DATA bit0 = interior / XCLC 在否 / GRUP type1 在否）のクロスで C++ リーダの信頼できる判定子を選定するための計測。XCLC (0,0) の外装セル等のボーダーケースも計上。
 
 **圧縮（esm_decomp_probe.py + s73 §3）**
-- FLAG_COMPRESSED = 0x00040000（flags bit18）。ボディ先頭 u32 = decompressedSize、以降 zlib ストリーム（ヘッダ 0x789C、windowBits 15+32）。**400 件テストで解凍 100% 成功・declen 一致・失敗 0**。圧縮レコード総数 = **41,789 件**（v35 計測）。
+- FLAG_COMPRESSED = 0x00040000（flags bit18）。ボディ先頭 u32 = decompressedSize、以降 zlib ストリーム（ヘッダ 0x789C、windowBits 15+32）。**400 件テストで解凍 100% 成功・declen 一致・失敗 0**。圧縮レコード総数 = **41,789 件**（v035 計測）。
 - 圧縮対象: CELL/REFR/LAND/INFO 等の大規模型。詳細は §7（Q7 仕様）に接続。
 
 **NAVM（s72 土台・参照統合）**
@@ -200,17 +200,17 @@ created: 2026-10-29
 | ファイル | 種別 | 役割 |
 |---|---|---|
 | `tmp/re/copilot_archive/mgef_probe.py` + `mgef_probe2.py`〜`mgef_probe12.py`（計 12 本） | 1,291–3,074 B | ESM MGEF 走査群（EDID/FULL/DESC/DATA 構造・EFID 参照） |
-| （V 系正本）`tmp/re/v24_mgef_codes.md`（訂正付き） | 6,999 B | fourcc 名空間区分（訂正版: ESM EFID 150 種が正本） |
-| （V 系正本）`tmp/re/v32_esm_efid_report.md` | 16,141 B | ESM EFID 150 種の実測・EFID 参照 8 件 |
-| （V 系正本）`tmp/re/v35_mgef_code_report.md` + `v35_mgef_code_table.csv` | 16,966 B + CSV 145 行 | **MGEF 145 件 × 登録 ctor 23 組の対応表（KPI 更新 2026-10-23）** |
+| （V 系正本）`tmp/re/v024_mgef_codes.md`（訂正付き） | 6,999 B | fourcc 名空間区分（訂正版: ESM EFID 150 種が正本） |
+| （V 系正本）`tmp/re/v032_esm_efid_report.md` | 16,141 B | ESM EFID 150 種の実測・EFID 参照 8 件 |
+| （V 系正本）`tmp/re/v035_mgef_code_report.md` + `v35_mgef_code_table.csv` | 16,966 B + CSV 145 行 | **MGEF 145 件 × 登録 ctor 23 組の対応表（KPI 更新 2026-10-23）** |
 | （s 系土台）`tmp/re/s90_magic_m1_m2_pipeline.md` / `s91_magic_m3_mgef_dispatch.md` | — | MGEF dispatch・ActiveEffect パイプライン |
-| （関連）`tmp/re/v39_exe_only_codes.md` | — | EXE 側のみ存在する 16 コードの正体確定 |
+| （関連）`tmp/re/v039_exe_only_codes.md` | — | EXE 側のみ存在する 16 コードの正体確定 |
 
 ### 5.2 主要知見
 
 - **ESM 側**: MGEF レコード **145 件 / EDID distinct 145**（4 文字・重複なし）/ FULL 145/145 / DESC は 145/145 に存在するが実文字列は 1 件のみ（ABAT、他 144 件はサイズ 1 の空文字）/ DATA = **64 B × 144 件 + 36 B × 1 件（DARK）**。
 - DATA フィールド: off4 = baseCost float / off8 = actorValue u32 / off12 = school u32 / off16 = flags u32。flags 分布: 0xFFFFFFFF × 104 / 0x40 × 35 / その他 6 種各 1。
-- **EFID distinct 150 種**（v32）＝効果コード空間の正本（v24 訂正第 1 項）。
+- **EFID distinct 150 種**（v032）＝効果コード空間の正本（v024 訂正第 1 項）。
 - **EXE 登録 23 組**: `push <ctor>; push <fourcc>; call 0x68DA10`（ctor が fourcc の 5 B 前）。23/23 が s91 と完全一致（CALM→0x691CA0 / INVI→0x693FE0 / SUDG→0x6A6890 / LGHT・REAN・TELE は SEH 付き new-wrapper で本 ctor 別体 等）。
 - **登録 23 ⊂ ESM 145 = 100%**（不一致 0）。
 - **未登録 122 種の disposition**: cmp_branch 8（ABAT DGAT DRAT FOAT REAT ABSK DRSK FOSK、0x413A90 の分岐）+ default_path 114（reader テーブル F0–F4 登録あり・専用 ctor なし＝汎用 ActiveEffect 経由）+ undetermined 0。**全 145 code が EXE 内に参照を持つ**。
@@ -220,7 +220,7 @@ created: 2026-10-29
 
 ### 5.3 参照先
 
-- `tmp/re/v35_mgef_code_table.csv`（145 行対応表）/ `tmp/re/v32_esm_efid_report.md` / `tmp/re/s91_magic_m3_mgef_dispatch.md` / `tmp/re/v41_effect_display_name_spec.md`（表示名仕様）。
+- `tmp/re/v35_mgef_code_table.csv`（145 行対応表）/ `tmp/re/v032_esm_efid_report.md` / `tmp/re/s91_magic_m3_mgef_dispatch.md` / `tmp/re/v041_effect_display_name_spec.md`（表示名仕様）。
 - 統合先: `docs/RE_ESM_REPORT.md`（未開設・要承認）。
 
 ---
@@ -235,7 +235,7 @@ created: 2026-10-29
 | `tmp/re/copilot_archive/enum_watr.py` / `dump_short_watr.py` | 1,861 / 2,008 B | 全 23 レコードの DATA サイズ / ANAM 列挙 |
 | （s 系土台）`tmp/re/s73_watr_dlc.md` + `s73_watr_check_mnam.py` / `check_tnam.py` / `direct_scan.py` / `parse.py` / `exe_query1-4.py` | 13,082 B + 7 本 | WATR構造の EXE 側確定 + DLC SI 調査 + WTHR/CLMT 接続 |
 | （GMST 正本）`tmp/re/s50_gmst.md` + `s50_gmst_full.txt`（2,304 件生テーブル） | — | GMST 全数解析（Copilot 系） |
-| （GMST V 系）`tmp/re/v55_gmst_override_path.md` / `v91_ini_defaults.md` / `v130_ini_residuals.md` / `v160_ini_log_residuals.md` | — | GMST 側 V 系完了（登録 2,304・ESM insert 0 件） |
+| （GMST V 系）`tmp/re/v055_gmst_override_path.md` / `v091_ini_defaults.md` / `v130_ini_residuals.md` / `v160_ini_log_residuals.md` | — | GMST 側 V 系完了（登録 2,304・ESM insert 0 件） |
 
 ### 6.2 主要知見
 
@@ -253,12 +253,12 @@ created: 2026-10-29
 **GMST**
 - **fWater\* プレフィックスの GMST は 0 件** → 水レンダリングパラメータは WATR DATA で管理。水関連 GMST: `fUnderwaterFullDepth`=1000.0 / `sSplashParticles`="Effects\waterSplash.NIF" / `sCanNotSummonInWater`。fWeather\* も 0 件。
 - EXE 側 GMST 登録 = **2,304 件**（f 992 / s 1,085 / i 227、static 2,056 / dyn 248）。registrar: 0x41BAE0（float、992）+ 0x419A70（int/string、1,312）= 2,304 全数一致。slot 範囲 0x00B33460–0x00B3B7C8。
-- ESM 側 GMST レコード = **382 件**（Q1 GT 表）。**ESM insert 0 件**（V 系完了: v55/v91/v130/v160/v173 — エンジンは起動時に 2,304 件を登録するだけ、override 経路は別途 v55/v93）。
+- ESM 側 GMST レコード = **382 件**（Q1 GT 表）。**ESM insert 0 件**（V 系完了: v055/v091/v130/v160/v173 — エンジンは起動時に 2,304 件を登録するだけ、override 経路は別途 v055/v093）。
 - 移植示唆（s50_gmst.md）: GMST システム自体の再現は不要、`s50_gmst_full.txt` の既定値テーブルを移植側へ。
 
 ### 6.3 参照先
 
-- `tmp/re/s73_watr_dlc.md`（§1 WATR 全容・§3 WTHR/CLMT）/ `tmp/re/s50_gmst_full.txt`（2,304 件）/ `tmp/re/v91_ini_defaults.md`。
+- `tmp/re/s73_watr_dlc.md`（§1 WATR 全容・§3 WTHR/CLMT）/ `tmp/re/s50_gmst_full.txt`（2,304 件）/ `tmp/re/v091_ini_defaults.md`。
 - 統合先: `docs/RE_ESM_REPORT.md`（未開設・要承認）。
 
 ---
@@ -272,7 +272,7 @@ created: 2026-10-29
 **圧縮レコード（確定済み）**
 - FLAG_COMPRESSED = 0x00040000（flags bit18）。ボディ先頭 u32 = decompressedSize、以降 zlib ストリーム（標準ヘッダ 0x789C、windowBits 15+32）。
 - `esm_decomp_probe.py` 400 件テスト: 解凍 100% 成功 / declen 一致 / 失敗 0（`s73_land_refr_comp.md` §3.3）。
-- 圧縮レコード総数 = **41,789 件**（v35 計測・既知値と一致）。
+- 圧縮レコード総数 = **41,789 件**（v035 計測・既知値と一致）。
 - 対象型: CELL / REFR / LAND / INFO 等の大規模型（s73 §3.5）。
 
 **STAT size=0（未解消）**
@@ -289,7 +289,7 @@ created: 2026-10-29
 | 7-b | 圧縮レコード 41,789 の owner 別内訳 | v164 §1.2 walker（P0–P5）で owner（esm_scpt / esm_qust / esm_info / dlc_total）別に圧縮件数を再計測。esm_decomp_probe の 400 件サンプルを全数へ拡張 | `v164_esm_gate_spec.md` §1–§3 |
 | 7-c | CTDA Op（byte0）相当 | CTDA payload byte0 = flags(低 5) \| op<<5(高 3) の実測仕様を ESM 側で確認 | `v164` §9.1 |
 | 7-d | zlib inflate VA | s81 Task D の残件「zlib inflate 呼出 VA / CRT ラッパ同定」を ESM ローダ経路で裏取り | `v180` 束D O6 残 |
-| 7-e | WRLD 内 XXXX 例外の再確認 | WRLD@0x23880D9 の XXXX(size=4, real=70,200)→OFST が walker で再現するか | `v35` §2 |
+| 7-e | WRLD 内 XXXX 例外の再確認 | WRLD@0x23880D9 の XXXX(size=4, real=70,200)→OFST が walker で再現するか | `v035` §2 |
 
 **前提**: 本項の実行は relmap §5 **G-D**（serial 163 の仕様確定後、v164 walker 実行）の承認後。執行担当はサブエージェント。
 

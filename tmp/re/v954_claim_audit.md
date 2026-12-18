@@ -65,7 +65,7 @@ v141_b19_quest_residuals.md	1	v954-002924
 v156_tail_band_identity.md	2	v954-003136
 v157_runtime_residuals.md	18	v954-003211
 v159_renderer_residuals.md	4	v954-003654
-v15_v20_v22_ledger_audit.md	1	v954-003821
+v015_v20_v22_ledger_audit.md	1	v954-003821
 v160_ini_log_residuals.md	2	v954-003878
 v161_quest_extra_residuals.md	9	v954-004036
 v162_gap_residuals.md	3	v954-004301
@@ -81,7 +81,7 @@ v174_gap_residuals2.md	1	v954-005163
 v175_v144_skips.md	10	v954-005209
 v177_gt_slot_residuals2.md	8	v954-005287
 v178_runtime_residuals3.md	2	v954-005412
-v17_scripteffect_noop_report.md	1	v954-005596
+v017_scripteffect_noop_report.md	1	v954-005596
 v180_letter_rows_audit.md	2	v954-005838
 v183_renderer_stream_residuals.md	5	v954-005972
 v184a_engine_small_residuals.md	14	v954-006145
@@ -186,7 +186,7 @@ v325_v318_residuals.md	2	v954-019090
 v326_v322_residuals.md	1	v954-019203
 v328_ess_phaseB_ruling.md	3	v954-019380
 v329_v323_residuals.md	2	v954-019495
-v32_esm_efid_report.md	2	v954-019528
+v032_esm_efid_report.md	2	v954-019528
 v330_v325_next_bundle_Q_ruling.md	1	v954-019553
 v335_v317_stage2_static.md	2	v954-019629
 v336_next_bundle_U_ruling.md	4	v954-019660
@@ -202,7 +202,7 @@ v354_v350_residuals_ruling.md	7	v954-020697
 v356_pass2_tail0_loadside_ruling.md	4	v954-020877
 v358_bundle5_bss_nidx9_ruling.md	1	v954-021026
 v359_gridcellarray_ruling.md	3	v954-021138
-v35_mgef_code_report.md	1	v954-021218
+v035_mgef_code_report.md	1	v954-021218
 v360_writer_flags_tail_ruling.md	2	v954-021289
 v361_nidx9_deviceflag_ruling.md	2	v954-021342
 v362_lowresiduals_bundle_ruling.md	2	v954-021388
@@ -210,11 +210,11 @@ v364_stats_credits_supply_ruling.md	2	v954-021523
 v370_name_validation_ruling.md	2	v954-021774
 v383_activate_flag_trigger_ruling.md	3	v954-022225
 v387_offset_field_ruling.md	1	v954-022358
-v3_audit_report.md	1	v954-023124
+v003_audit_report.md	1	v954-023124
 v405_storetargets_resolve_ruling.md	2	v954-023302
 v406_clas_specialization_ruling.md	5	v954-023361
 v410_skill_writers_ruling.md	1	v954-023654
-v41_effect_display_name_spec.md	1	v954-023871
+v041_effect_display_name_spec.md	1	v954-023871
 v421_type_identity_ruling.md	1	v954-023941
 v424_ptr1c_setter_ruling.md	3	v954-024027
 v426_wrapper_ctor_ruling.md	5	v954-024075
@@ -239,7 +239,7 @@ v476_getter_predicate_ruling.md	6	v954-025751
 v477_form64_lineage_ruling.md	1	v954-025779
 v486_record_reader_ruling.md	4	v954-026083
 v487_gamesetting_refr_ruling.md	1	v954-026105
-v48_av_names_initializer.md	1	v954-026180
+v048_av_names_initializer.md	1	v954-026180
 v490_key_table_ruling.md	3	v954-026263
 v491_gamesettings_table.md	1	v954-026283
 v504_version_getextradata_ruling.md	4	v954-026749
@@ -249,7 +249,7 @@ v509_reset_verdict_ruling.md	7	v954-026878
 v510_iat_math_table_ruling.md	2	v954-027172
 v511_set_replace_iat_ruling.md	2	v954-027199
 v515_ctor_revival_ruling.md	1	v954-027289
-v51_inisettings_spec.md	2	v954-027391
+v051_inisettings_spec.md	2	v954-027391
 v520_removeextra_ruling.md	2	v954-027625
 v525_cell_cast_component_table_ruling.md	1	v954-027673
 v529_save_pipeline_ruling.md	3	v954-027809
@@ -268,16 +268,16 @@ v549_console_offset_ruling.md	2	v954-028570
 v554_tile_value_list_ruling.md	2	v954-028723
 v555_ninode_property_ruling.md	3	v954-028752
 v559_statsmenu_tabs_ruling.md	1	v954-028999
-v55_gmst_override_path.md	1	v954-029045
+v055_gmst_override_path.md	1	v954-029045
 v565_u8_name_validation_adjudication.md	1	v954-029170
 v567_u2_page_order_ruling.md	1	v954-029218
 v575_common_open_noop_ruling.md	2	v954-029569
 v586_laneC_reconcile_ruling.md	3	v954-029890
 v589_laneB_notify_dispatch_ruling.md	2	v954-029968
-v58_ledger_generator_recovery.md	1	v954-029993
+v058_ledger_generator_recovery.md	1	v954-029993
 v592_dialog_flag_origin_ruling.md	3	v954-030135
 v593_dialog_notify_earlyreturn_ruling.md	1	v954-030166
-v59_key_count_diff.md	1	v954-030507
+v059_key_count_diff.md	1	v954-030507
 v608_u_handoffB_loadingmenu_loader_ruling.md	3	v954-031312
 v609_u_handoffC_racesexmenu_input_ruling.md	4	v954-031350
 v613_v612_review_corrections_ruling.md	1	v954-031597
@@ -285,11 +285,11 @@ v615_builder_slot11_recount_projects_ruling.md	3	v954-031710
 v616_v615_self_correction_user0_read_ruling.md	4	v954-031769
 v617_v616_1_user0_writers_ruling.md	1	v954-031804
 v618_review_8points_fcomp_setter_names_ruling.md	1	v954-031843
-v61_headless_relabel.md	1	v954-031892
+v061_headless_relabel.md	1	v954-031892
 v631_v630_1_index_sources_94_readers_ruling.md	1	v954-032450
 v632_pane_attribution_arg1_94_readers_ruling.md	2	v954-032486
 v637_name_input_ruling.md	2	v954-032735
-v63_settings_vtable_attribution.md	5	v954-033048
+v063_settings_vtable_attribution.md	5	v954-033048
 v642_handleclick_arg1_trait_ruling.md	1	v954-033372
 v660_random_reset_eyes_race_ruling.md	2	v954-033864
 v664_label_color_and_scale.md	1	v954-034071
@@ -302,7 +302,7 @@ v677_toggle_value_text.md	3	v954-035291
 v679_wrap_rules.md	2	v954-035521
 v691_appearance_apply.md	2	v954-036123
 v696_commit_path.md	1	v954-036356
-v69_show1stperson_link.md	1	v954-036475
+v069_show1stperson_link.md	1	v954-036475
 v704_duplicate_triage.md	1	v954-036761
 v716_clas_bsgn.md	1	v954-036898
 v719_b37d00.md	1	v954-036983
@@ -324,28 +324,28 @@ v746b_xobse_ref.md	6	v954-039415
 v748_input_fields.md	3	v954-039481
 v749_input_names.md	1	v954-039531
 v762_clamp_bounds.md	1	v954-040247
-v76_data_relationship_map.md	5	v954-040565
+v076_data_relationship_map.md	5	v954-040565
 v788_depth_parent.md	2	v954-041614
 v789_canon_consistency.md	4	v954-041694
 v792_menu_cmd_clicked.md	2	v954-041787
 v798_xdefault.md	2	v954-042122
 v800_user3_persistence.md	3	v954-042356
-v83_col14_meaning.md	3	v954-042646
+v083_col14_meaning.md	3	v954-042646
 v863_ab_misc.md	2	v954-042799
 v883_aj_vertical_cap.md	2	v954-043326
 v886_am_font_face_persist.md	1	v954-043665
 v900_longrun_book_pilot.md	1	v954-044406
 v902_depth_census.md	1	v954-044507
 v906_img_run_y.md	1	v954-044652
-v90_b350d8_triangle.md	2	v954-045148
+v090_b350d8_triangle.md	2	v954-045148
 v917_hr_coverage.md	1	v954-045606
 v918_pageturn_sound.md	1	v954-045662
-v92_shader_renderer_bundle.md	1	v954-046561
+v092_shader_renderer_bundle.md	1	v954-046561
 v937_si_ctl.md	2	v954-047560
 v940_skin_struct.md	2	v954-047962
 v941_vertex_format.md	2	v954-048030
 v946_pack_residual.md	1	v954-049093
-v95_tree_map_owner.md	3	v954-049759
+v095_tree_map_owner.md	3	v954-049759
 v961_v62_residuals4.md	1	v954-049947
 v964_menu_field_slots_ruling.md	1	v954-050064
 v965_94_owner_main_setfield_ruling.md	1	v954-050132
@@ -372,7 +372,7 @@ v137_v80_global_residuals.md	112	0	0	112	0
 v139_b17_table2_residuals.md	175	0	0	166	9
 v158_slot_opcode_map.md	190	0	0	190	0
 v159_renderer_residuals.md	167	0	0	163	4
-v15_v20_v22_ledger_audit.md	57	0	0	56	1
+v015_v20_v22_ledger_audit.md	57	0	0	56	1
 v177_gt_slot_residuals2.md	125	0	0	117	8
 v193b_opid29_supplement.md	215	0	0	209	6
 v201_opcode_gt_residuals3.md	76	0	0	72	4
@@ -410,7 +410,7 @@ v269_lod_havok_bundle.md	112	0	0	105	7
 v275_ui_residuals2.md	75	0	0	70	5
 v281_slg_cleanup_bundle.md	57	0	0	52	5
 v283_slg_model_tail_bundle.md	60	0	0	59	1
-v284_v61_headless_relabel.md	9	0	0	9	0
+v284_v061_headless_relabel.md	9	0	0	9	0
 v285_v72_b333c4_residuals.md	65	0	0	65	0
 v286_v75_annotation_residuals.md	22	0	0	22	0
 v287_v76_data_map_residuals.md	83	0	0	83	0
@@ -441,7 +441,7 @@ v316_v313_residuals.md	274	0	0	267	7
 v317_v315_residuals.md	203	0	0	199	4
 v318_v314_residuals.md	85	0	0	78	7
 v319_v317_static_residuals.md	190	0	0	184	6
-v31_medt_deadcode.md	9	0	0	9	0
+v031_medt_deadcode.md	9	0	0	9	0
 v320_ess_dynamic_phaseA.md	51	0	0	50	1
 v321_v318_next_bundle_H.md	38	0	0	34	4
 v322_v316_v320_next_bundle_I.md	23	0	0	22	1
@@ -452,7 +452,7 @@ v326_v322_residuals.md	58	0	0	57	1
 v327_v324_residuals_ruling.md	119	0	0	119	0
 v328_ess_phaseB_ruling.md	115	0	0	112	3
 v329_v323_residuals.md	33	0	0	31	2
-v32_esm_efid_report.md	25	0	0	23	2
+v032_esm_efid_report.md	25	0	0	23	2
 v330_v325_next_bundle_Q_ruling.md	29	0	0	28	1
 v331_v327_residuals_ruling.md	26	0	0	26	0
 v334_ess_next_bundle_T_ruling.md	21	0	0	21	0
@@ -479,7 +479,7 @@ v356_pass2_tail0_loadside_ruling.md	62	0	0	58	4
 v357_named5_ruling.md	87	0	0	87	0
 v358_bundle5_bss_nidx9_ruling.md	112	0	0	111	1
 v359_gridcellarray_ruling.md	80	0	0	77	3
-v35_mgef_code_report.md	71	0	0	70	1
+v035_mgef_code_report.md	71	0	0	70	1
 v364_stats_credits_supply_ruling.md	64	0	0	62	2
 v365_racesex_save_side_ruling.md	64	0	0	64	0
 v366_credits_unlock_esc_ruling.md	43	0	0	43	0
@@ -493,33 +493,33 @@ v381_s1_priority_ruling.md	28	0	0	28	0
 v382_s3s4_weight_path_ruling.md	46	0	0	46	0
 v389_setadd_ruling.md	25	0	0	25	0
 v390_timeremap_ruling.md	40	0	0	40	0
-v42_register_thresholds.md	32	0	0	32	0
+v042_register_thresholds.md	32	0	0	32	0
 v561_u5_done_button_ruling.md	27	0	0	27	0
 v567_u2_page_order_ruling.md	27	0	0	26	1
 v570_racenotify_dispatch_ruling.md	85	0	0	85	0
-v57_settings_unified_spec.md	138	0	0	138	0
-v58_ledger_generator_recovery.md	94	0	0	93	1
+v057_settings_unified_spec.md	138	0	0	138	0
+v058_ledger_generator_recovery.md	94	0	0	93	1
 v598_u12_intro_movie_playback_ruling.md	63	0	0	63	0
-v59_key_count_diff.md	90	0	0	89	1
+v059_key_count_diff.md	90	0	0	89	1
 v607_u_handoffA_movie_fit_geometry_ruling.md	25	0	0	25	0
-v60_esm_only_keys.md	49	0	0	49	0
+v060_esm_only_keys.md	49	0	0	49	0
 v610_racesexmenu_page_rows_ruling.md	41	0	0	41	0
 v611_obng_crosscheck_ruling.md	65	0	0	65	0
 v612_obvr_compendium_crosscheck_ruling.md	57	0	0	57	0
 v613_v612_review_corrections_ruling.md	53	0	0	52	1
 v615_builder_slot11_recount_projects_ruling.md	59	0	0	56	3
-v61_headless_relabel.md	11	0	0	10	1
+v061_headless_relabel.md	11	0	0	10	1
 v623_user_handleclick_xmlids_nametable_ruling.md	68	0	0	68	0
 v629_v628_1_pane_id_ruling.md	41	0	0	41	0
-v62_v59_residuals.md	87	0	0	87	0
+v062_v59_residuals.md	87	0	0	87	0
 v631_v630_1_index_sources_94_readers_ruling.md	36	0	0	35	1
 v632_pane_attribution_arg1_94_readers_ruling.md	24	0	0	22	2
 v634_pane_names_global_ruling.md	103	0	0	103	0
 v635_style_haircolor_ruling.md	68	0	0	68	0
 v636_health_formula_ruling.md	11	0	0	11	0
-v63_settings_vtable_attribution.md	141	0	0	136	5
+v063_settings_vtable_attribution.md	141	0	0	136	5
 v649_family_sites_constants_chain_ruling.md	15	0	0	15	0
-v64_section7_remaining.md	121	0	0	121	0
+v064_section7_remaining.md	121	0	0	121	0
 v660_random_reset_eyes_race_ruling.md	47	0	0	45	2
 v661_attribute_skill_rows.md	66	0	0	66	0
 v662_toggle_slider_label_rect.md	75	0	0	75	0
@@ -527,14 +527,14 @@ v663_random_reset_impl_ruling.md	19	0	0	19	0
 v664_label_color_and_scale.md	94	2	0	91	1
 v666_hair_eye_apply_path.md	315	0	0	308	7
 v668_skillsmenu_scope.md	62	0	0	60	2
-v66_v68_findings.md	45	0	0	45	0
+v066_v68_findings.md	45	0	0	45	0
 v670_hair_list_build.md	104	0	0	103	1
 v672_scale_0439.md	23	0	0	23	0
 v674_background_occlusion.md	16	0	0	16	0
 v675_scaling_rule.md	104	0	0	104	0
 v676_toggle_parts.md	31	0	0	31	0
 v677_toggle_value_text.md	90	0	0	87	3
-v67_v74_memory_api_findings.md	9	0	0	9	0
+v067_v74_memory_api_findings.md	9	0	0	9	0
 v681_rect_alpha_border.md	5	0	0	5	0
 v684_slider_drag.md	49	0	0	49	0
 v686_button_feedback.md	34	0	0	34	0
@@ -542,7 +542,7 @@ v687_skill_value_column.md	42	0	0	42	0
 v690_disablefade_mouseover.md	81	0	0	81	0
 v691_appearance_apply.md	78	0	0	76	2
 v697_appearance_live_cancel.md	42	0	0	42	0
-v69_show1stperson_link.md	225	0	0	224	1
+v069_show1stperson_link.md	225	0	0	224	1
 v701_click_timing.md	60	0	0	60	0
 v702_done_rect_marker_clip.md	1	0	0	1	0
 v704_duplicate_triage.md	9	0	0	8	1
@@ -564,7 +564,7 @@ v725_clas_hair_eyes.md	165	0	0	163	2
 v726_race_strings.md	83	0	0	82	1
 v727_loadingmenu.md	53	0	0	53	0
 v729_random_reset.md	73	0	0	73	0
-v72_global_b333c4_map.md	83	0	0	83	0
+v072_global_b333c4_map.md	83	0	0	83	0
 v733_disasm_index.md	28	0	0	27	1
 v735_depth_and_fields.md	90	0	0	88	2
 v736_wrap_split.md	96	0	0	96	0
@@ -593,7 +593,7 @@ v766_taskid_manual.md	7	0	0	7	0
 v767_canvas_scale_impl.md	15	0	0	15	0
 v768_lastwriter_cond.md	69	0	0	69	0
 v769_name_unchanged.md	32	0	0	32	0
-v76_data_relationship_map.md	100	0	0	95	5
+v076_data_relationship_map.md	100	0	0	95	5
 v770_mag_null.md	9	0	0	9	0
 v771_bhk_table.md	13	0	0	13	0
 v772_research_gmst.md	2	0	0	2	0
@@ -624,11 +624,11 @@ v796_selectors.md	44	0	0	44	0
 v797_user_traits.md	13	0	0	13	0
 v798_xdefault.md	78	0	0	76	2
 v799_clicked_writers.md	22	0	0	22	0
-v79_absorbed_tracking.md	134	0	0	134	0
+v079_absorbed_tracking.md	134	0	0	134	0
 v800_user3_persistence.md	100	0	0	97	3
-v80_partB_globals.md	55	0	0	55	0
-v81_shader_ini_residual.md	135	0	0	135	0
-v83_col14_meaning.md	65	0	0	62	3
+v080_partB_globals.md	55	0	0	55	0
+v081_shader_ini_residual.md	135	0	0	135	0
+v083_col14_meaning.md	65	0	0	62	3
 v864_ac_ps3.md	20	0	0	20	0
 v880_ag_book_select_set.md	28	0	0	28	0
 v881_ah_book_flags_book_data_bits.md	61	0	0	61	0
@@ -645,7 +645,7 @@ v906_img_run_y.md	214	0	0	213	1
 v907_img_y_axis.md	123	0	0	123	0
 v908_row_z_store.md	14	0	0	14	0
 v909_elem_origin.md	145	0	0	145	0
-v90_b350d8_triangle.md	121	0	0	119	2
+v090_b350d8_triangle.md	121	0	0	119	2
 v910_scroll_layout.md	112	0	0	112	0
 v911_scroll_slider.md	96	0	0	96	0
 v912_glyph_h_metrics.md	49	0	0	49	0
@@ -666,7 +666,7 @@ v926_biped_slots.md	171	19	0	152	0
 v927_anim_struct.md	82	0	0	82	0
 v928_facegen_struct.md	113	4	1	108	0
 v929_bmdt_audit.md	99	19	0	80	0
-v92_shader_renderer_bundle.md	300	0	0	299	1
+v092_shader_renderer_bundle.md	300	0	0	299	1
 v930_asset_refs.md	59	0	0	59	0
 v931_achr_unread.md	180	0	0	180	0
 v932_pack_struct.md	115	3	0	112	0
@@ -677,7 +677,7 @@ v936_attach_nodes.md	81	0	0	81	0
 v937_si_ctl.md	198	0	0	196	2
 v938_egm_targets.md	14	4	0	10	0
 v939_crea_tag_triage.md	74	0	0	74	0
-v93_gmst_gt_residuals.md	116	0	0	116	0
+v093_gmst_gt_residuals.md	116	0	0	116	0
 v940_skin_struct.md	68	0	0	66	2
 v941_vertex_format.md	81	0	0	79	2
 v942_facegen_apply.md	118	0	0	118	0
@@ -696,7 +696,7 @@ v956_dup_verification.md	5	0	0	5	0
 v957_port_saveslot_residuals6.md	106	0	0	106	0
 v958_sSpecialization_gmst_count.md	20	0	0	20	0
 v959_gap_caller_winmain.md	27	0	0	27	0
-v95_tree_map_owner.md	145	0	0	142	3
+v095_tree_map_owner.md	145	0	0	142	3
 v960_crt_init_table_walker.md	43	0	0	43	0
 v961_v62_residuals4.md	91	0	0	90	1
 v962_tail_payload_bundle.md	20	0	0	20	0
@@ -705,7 +705,7 @@ v964_menu_field_slots_ruling.md	68	0	0	67	1
 v965_94_owner_main_setfield_ruling.md	52	0	0	51	1
 v966_generic_entity_idx21_ruling.md	23	0	0	23	0
 v967_menu_slot_usage_order_ruling.md	68	0	0	68	0
-v96_gap_instances_crosscheck.md	139	0	0	139	0
+v096_gap_instances_crosscheck.md	139	0	0	139	0
 ```
 
 - 優先対象外（433 ファイル / 24449 行）は全件 unverifiable（内訳: 所出不明 23924, 失効疑い 521）。行単位の全文は `v954_claim_audit.tsv` を参照。

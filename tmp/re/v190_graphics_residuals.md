@@ -63,7 +63,7 @@ created: 2026-10-29
 - **inner（renderer[+0x280]）= IDirect3D9::CreateDevice の出力**として Initialize 内 0x76A545 で直接生成 [確定(観測)]。v183 §2-4「CreateDevice 呼出し 0xB42154 参照 21 site 全走査で非検出」は `call [reg+imm]` 単発走査の盲点（本件は **`mov eax,[ecx+0x40]; call eax` の 2 段ロード形式**）であった。
 - 関数名証拠: 0xA893D8 = "NiDX9Renderer::Initialize> Invalid device ID specified - FAILING"（0x76A5FE 失敗パス）、0xA8941C = "Creation failed: Invalid 3D device type"。
 - FUN_0076A1C0 の callers = **1 件（0x76BDDA、= FUN_0076BD40 内）**。FUN_0076BD40 の callers = **1 件（0x498519）**。
-- 0x769BE0 ctor: `[esi]=0xA88EA4`（NiDX9Renderer vtable、v92 既記と一致）+ `[esi+0x604]=0xA88A3C→0xA88E04` サブ vtable 切替、0x25(37)要素×4B 配列確保（v129 §2 の 28 スロットテーブル系のホスト配列）。
+- 0x769BE0 ctor: `[esi]=0xA88EA4`（NiDX9Renderer vtable、v092 既記と一致）+ `[esi+0x604]=0xA88A3C→0xA88E04` サブ vtable 切替、0x25(37)要素×4B 配列確保（v129 §2 の 28 スロットテーブル系のホスト配列）。
 
 ### 1-2. s61 §1.1 の誤記再確認（本束での追加実測）
 

@@ -1,17 +1,17 @@
 id: v137
-title: V137: v80/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
-claim: V137: v80/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
+title: V137: v080/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
+claim: V137: v080/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
 status: confirmed
 kind: 確定
 targets: 0x482080, 0x4D5600, 0x5103EB, 0xB39E08, 0xB430F0, 0x481E00, 0xB430DC, 0x118, 0x482090, 0x4FDE30, 0x7B9637, 0x7B971B
 evidence: 本文参照
 created: 2026-10-26
 
-# V137: v80/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
+# V137: v080/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
 
 - 作成日: 2026-10-26 / 分析専任サブエージェント（本ファイル新規作成のみ。docs・既存成果物は無変更）
 - 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（7,898,624 B / ImageBase 0x400000 / capstone 5.0.7 skipdata）
-- 出典: `tmp/re/v80_partB_globals.md` §5（残不明点 2/3/5/6）＋ `docs/RE_EXE_REPORT.md` §70.15 (6)
+- 出典: `tmp/re/v080_partB_globals.md` §5（残不明点 2/3/5/6）＋ `docs/RE_EXE_REPORT.md` §70.15 (6)
 - 手法: ① 全ファイル raw バイト走査（imm32 / E8 / **E9** / jcc rel8 / rel32 一般式）② capstone 逆アセンブラ（宿主関数は Ghidra 台帳 `%TEMP%\opencode\func_list_new.txt` 21,597 件で帰属）③ `docs/Oblivion_decompiled.c` 部分走査（dec_index 20,465 ヘッダの二分探索）④ **MSVC RTTI 解像**（vtable-4 = COL → pTypeDescriptor → `.?AV...` 名。本セッションで新手法として確立）
 - 中間成果物（すべて `%TEMP%\opencode` 配下・Git 管理外）: `v137_p1_ctx.py`〜`v137_p11.py` と `v137_p2_bin.txt` / `v137_p3_dec.txt` / `v137_p4_bin.txt` / `v137_p4_dec.txt` / `v137_p5_bin.txt` / `v137_p6_bin.txt` / `v137_p6_dec.txt` / `v137_p7_bin.txt` / `v137_p8_bin.txt` / `v137_p8_dec.txt` / `v137_p9_bin.txt` / `v137_p10.txt` / `v137_p11.txt`
 
@@ -22,7 +22,7 @@ created: 2026-10-26
 | # | 残不明点 | 判定 | 一句话 |
 |---|---|---|---|
 | 1 | FUN_004D5600（0xB35C24 setter）の到達経路 | **解明** | E8 は本当に 0。経路は **E9 tail-jump（0x482080 ミニスンク）** → そのスンクは **`.?AVGridCellArray@@` vtable の slot +0x4** に格納され、**TES 構築関数 FUN_00441970 が仮想呼び出しして到達** |
-| 2 | 0xB4310C と ShowViewerStrings | **解明（v80 の前提は誤り＝帰属バイアスの産物）** | `FUN_0050FF70 → FUN_00441850` の経路は存在しない。実際の呼び出しは **`FUN_005101E0`（opcode 0x118 `SetLightingPasses`）** 内の 0x5103EB。この関数は **decompiled.c のヘッダ不在（dec_index 欠落）** のため v80 §1 記載の「直前ヘッダ誤帰属」で svs に着いた |
+| 2 | 0xB4310C と ShowViewerStrings | **解明（v080 の前提は誤り＝帰属バイアスの産物）** | `FUN_0050FF70 → FUN_00441850` の経路は存在しない。実際の呼び出しは **`FUN_005101E0`（opcode 0x118 `SetLightingPasses`）** 内の 0x5103EB。この関数は **decompiled.c のヘッダ不在（dec_index 欠落）** のため v080 §1 記載の「直前ヘッダ誤帰属」で svs に着いた |
 | 3 | 0xB39E04 の参照元クラス／フェード時間か | **解明** | B39E04 は **ポインタ（float ではない）**。pointee は vtable 無しの樹木キャノーシャドウ状態構造体（+0x24 = `LockFreeMap<TESObjectREFR*, BSTreeNode*>`）。**フェード時間は隣接グローバル** `0xB39E08=fTreeNearDistanceBase` / `0xB39E10=fTreeFarDistanceBase` など **8B Setting 対** |
 | 4 | 0xB430DC と 0xB430F0 のペア意味（同一 puVar6 / alias か） | **解明: alias ではない（別値・別オブジェクト）** | 連続した独立ブロックで **別々のピクセル形式（RGB 3bpp vs RGBA 4bpp）→ 別々の `FUN_00701FC0` 呼出し（0x7B9637 / 0x7B971B）** を経て set。`puVar6` はデコンパイラの**変数名再利用**。読み手は `param_4[7] & 0x80` で選択（補足: 依頼文(4) の「B4310C と B430F0」は誤記。出典は DC/F0。B4310C と F0 に同時 set は**存在しない**） |
 
@@ -30,7 +30,7 @@ created: 2026-10-26
 
 ## §1 0x4D5600（FUN_004D5600）到達経路 [解明]
 
-### 1-1 再確認した「無い」 things（v80 の記載は正しい）
+### 1-1 再確認した「無い」 things（v080 の記載は正しい）
 
 | 検査 | 結果 |
 |---|---|
@@ -40,7 +40,7 @@ created: 2026-10-26
 | 一般式 rel32（field+4+v / field+v / 0x400000+v が 0x4D5600） | 0 件（テーブル相対・imagebase 相対エンコードも無し） |
 | Ghidra 台帳 | `004d5600,FUN_004d5600` **あり**（ラベルは存在する＝呼出し有無とは無関係） |
 
-> **v80 の見落としは「E8 のみ走査した」こと**。間接経路（vtable）を疑っていなかったため、E9 を拾えなかった。
+> **v080 の見落としは「E8 のみ走査した」こと**。間接経路（vtable）を疑っていなかったため、E9 を拾えなかった。
 
 ### 1-2 発見した経路（証拠つきチェーン）
 
@@ -72,8 +72,8 @@ FUN_004D5600 @0x4D5600:
 ### 1-3 証拠の詳細
 
 1. **スンク 0x482080 は台帳に無い（UNLABELED）**: 0x482050 の `ret 8`（0x48207C）→ int3 → **0x482080** → int3 ×6 → **0x482090**（別プロローグ）→ 台帳次の開始点は 0x4820F0。§70.16 の「Ghidra が gap に飲み込んだ実関数」と同型（本件は gap に **2** つ並存）。
-2. **スンクへの参照は vtable の 1 ダワードのみ**: imm32 `0x80 20 48 00` は全ファイル **1 件 = 0xA3D7A0**（= GridCellArray vtable slot +0x04）。直接分岐 0 件。→ **間接経路のみ**という v80 の推測（「未検出の間接経路」）を実証。
-3. **RTTI（新手法）**: `vtable-4` の値を COL とみなして pTypeDescriptor を辿ると `.?AVGridCellArray@@` / `.?AVGridArray@@`（0xA3D718、COL 0xAB8C6C、TD 0xB06A10）/ `.?AVGridDistantArray@@`（0xA3D7E0、COL 0xAB8D58、TD 0xB06A70）が**一発で確定**。※ v80 時点で「RTTI は無い（.rdata に .?AV 無し）」と思われていたが、タイプデスクリプタは 0xB01A08〜（.rdata 末尾）に 1,529 件あり、COL 位置（vt-4）さえ合えば読める。
+2. **スンクへの参照は vtable の 1 ダワードのみ**: imm32 `0x80 20 48 00` は全ファイル **1 件 = 0xA3D7A0**（= GridCellArray vtable slot +0x04）。直接分岐 0 件。→ **間接経路のみ**という v080 の推測（「未検出の間接経路」）を実証。
+3. **RTTI（新手法）**: `vtable-4` の値を COL とみなして pTypeDescriptor を辿ると `.?AVGridCellArray@@` / `.?AVGridArray@@`（0xA3D718、COL 0xAB8C6C、TD 0xB06A10）/ `.?AVGridDistantArray@@`（0xA3D7E0、COL 0xAB8D58、TD 0xB06A70）が**一発で確定**。※ v080 時点で「RTTI は無い（.rdata に .?AV 無し）」と思われていたが、タイプデスクリプタは 0xB01A08〜（.rdata 末尾）に 1,529 件あり、COL 位置（vt-4）さえ合えば読める。
 4. **兄弟 vtable との差分が役割を語る**: GridArray / GridDistantArray の slot+4 は素の `FUN_00481E00`（座標リセットのみ）、**GridCellArray のみ**が「座標リセット → jmp FUN_004D5600（チェーン再構築）」スンクを持つ。＝ B35C24 の再構築は **外部グリッドセル配列の初期化時**にだけ発生する。
 5. **ライフサイクル整合**: GridCellArray 構築 B（FUN_00483460、vtable slot+0 から呼ばれる Create 系）は **E8 @ 0x4834AF で FUN_004CA390 を呼び B35C24 を 0 化**（decompiled L158507 `DAT_00b35c24 = 0`）。つまり「生成時 = 無効化（clear）／slot+4 = 再構築（set）」という一貫したペア。
 6. **スンク以外の E8 呼出しは本当に無い**: `E8 → 0x482080` = 0 件、`E8 → 0x481E00` = **1 件（0x482080 のみ）**、imm32 参照 0x481E00 = 0xA3D71C / 0xA3D7E4（兄弟 vtable の slot+4）＝整合。
@@ -84,23 +84,23 @@ FUN_004D5600 @0x4D5600:
 
 ---
 
-## §2 0xB4310C と ShowViewerStrings [解明 — v80 の前提自体が帰属バイアス]
+## §2 0xB4310C と ShowViewerStrings [解明 — v080 の前提自体が帰属バイアス]
 
 ### 2-1 主張の検証結果
 
-v80 §5-3 の主張「FUN_0050FF70（svs ハンドラ）が FUN_00441850 経由で B4310C を set」は **成立しない**。
+v080 §5-3 の主張「FUN_0050FF70（svs ハンドラ）が FUN_00441850 経由で B4310C を set」は **成立しない**。
 
 | 検査 | 結果 |
 |---|---|
 | FUN_00441850 の E8 呼出し（全 .text） | **4 件のみ**: 0x482CBD・0x483194（両方 FUN_004826F0 内）／**0x5103EB**／0x5DF258 |
 | FUN_00441850 の imm32 データ参照 | 0 件（vtable 登録なし＝純粋な内部ヘルパ） |
 | FUN_0050FF70 の内部 call（capstone 全列挙） | `call 0x401F00`(alloc) / `call 0x579B60`(報告) ×3 / `call edx`（vtable +0x154, +8, +0x30, +4）**のみ。FUN_00441850 への経路なし** |
-| opcode entry 0xB0FE58 | opid **0x1157** name=`ShowViewerStrings`/`svs`、+0x18 = **0x50FF70**、+0x1C = 0x4FDE30（v80 の同定は正しい） |
+| opcode entry 0xB0FE58 | opid **0x1157** name=`ShowViewerStrings`/`svs`、+0x18 = **0x50FF70**、+0x1C = 0x4FDE30（v080 の同定は正しい） |
 | **0x5103EB の真の宿主** | **FUN_005101E0** = opcode entry **0xB0B7E0 / opid 0x118 `SetLightingPasses`/`SLP`** のハンドラ（usage 文字列 `"4 (0/1) values. amb\|diff\|tex\|spec ex: 1010"`、+0x1C も 0x4FDE30＝svs と共有の解析ヘルパ） |
 | dec_index（decompiled.c ヘッダ 20,465） | **`fun_00510150` = 不在、`fun_005101e0` = 不在**（本文中の出現も 0 件）。FUN_0050FF70 の次ヘッダは 0x510480 |
 
-**→ 誤りの発生機構（v80 §1 に自ら記載した既知バイアスの実例）**:
-「dec_index に無い関数のコードは**直前のヘッダ関数に誤帰属する**」。0x5103EB の直前の decompiled ヘッダは **FUN_0050FF70** なので、v80 の E8 辺スキャン＋ヘッダ帰属は「svs → FUN_00441850」と報告した。台帳（21,597）には `005101e0` が**存在する**のに decompiled.c（20,465 ヘッダ）には無い、という 1,132 関数ギャップに落ちた典型例。
+**→ 誤りの発生機構（v080 §1 に自ら記載した既知バイアスの実例）**:
+「dec_index に無い関数のコードは**直前のヘッダ関数に誤帰属する**」。0x5103EB の直前の decompiled ヘッダは **FUN_0050FF70** なので、v080 の E8 辺スキャン＋ヘッダ帰属は「svs → FUN_00441850」と報告した。台帳（21,597）には `005101e0` が**存在する**のに decompiled.c（20,465 ヘッダ）には無い、という 1,132 関数ギャップに落ちた典型例。
 
 ### 2-2 実際の書き手（全数）
 
@@ -118,13 +118,13 @@ v80 §5-3 の主張「FUN_0050FF70（svs ハンドラ）が FUN_00441850 経由�
 
 ### 2-3 「なぜ singleton 化したのか」
 
-- FUN_00441850 は **「1 グローバルスロットに 1 オブジェクトだけ載せる」refcounted assign ヘルパ**（既存の `InterlockedDecrement → vtable[0] release → =p → InterlockedIncrement` パターン）。B43104/108/10C/110 の **4 スロット族の 1 つ**であり（v80 §3 の構造論）、`DAT_00b4310c + 1` は「指し先オブジェクトの refcount」を叩く。
+- FUN_00441850 は **「1 グローバルスロットに 1 オブジェクトだけ載せる」refcounted assign ヘルパ**（既存の `InterlockedDecrement → vtable[0] release → =p → InterlockedIncrement` パターン）。B43104/108/10C/110 の **4 スロット族の 1 つ**であり（v080 §3 の構造論）、`DAT_00b4310c + 1` は「指し先オブジェクトの refcount」を叩く。
 - singleton 化の理由は「ビューア文字列が特殊だから」ではなく、**B4310C に載る対象（lighting-pass 設定オブジェクト）が常時 1 つしか無く、下流のシェーダ群が 108/10C/110 の 3 点セット比較で「現行設定」を選び取る**ため。
 - 切替トリガは **INI ノード化されたブール `DAT_00b06cbc`**（FUN_009DCFA0 が `FUN_004040E0(&DAT_00b06cbc)` で登録）と、コンソールコマンド **`SetLightingPasses`(opid 0x118, SLP)**、および VideoMenu の更新（FUN_005DF160）。連動ビットは `DAT_00b42f40 & 0x20`。
 
 ### 2-4 判定
 
-**解明（前提の否定を含む）**。「svs → FUN_00441850 経路は無い。v80 の記載は dec_index 欠落関数（FUN_005101E0 = SetLightingPasses）への呼出しが『直前ヘッダ＝FUN_0050FF70』に誤帰属した結果」。
+**解明（前提の否定を含む）**。「svs → FUN_00441850 経路は無い。v080 の記載は dec_index 欠落関数（FUN_005101E0 = SetLightingPasses）への呼出しが『直前ヘッダ＝FUN_0050FF70』に誤帰属した結果」。
 
 ---
 
@@ -217,7 +217,7 @@ FUN_00560600 (tree leaf maps 生成):
 
 ## §4 0xB430DC と 0xB430F0（＋ B4310C との関係） [解明]
 
-> **注記**: 依頼文 (4) は「0xB4310C と 0xB430F0」だが、出典（v80 §5-6 / RE_EXE_REPORT §70.15(6)-6）は **0xB430DC と 0xB430F0**（同一 puVar6）。本項は両方について回答する（末尾に B4310C 側）。
+> **注記**: 依頼文 (4) は「0xB4310C と 0xB430F0」だが、出典（v080 §5-6 / RE_EXE_REPORT §70.15(6)-6）は **0xB430DC と 0xB430F0**（同一 puVar6）。本項は両方について回答する（末尾に B4310C 側）。
 
 ### 4-1 結論: alias ではない（別値・別オブジェクト）
 
@@ -234,7 +234,7 @@ FUN_007B8990（`.\BSShaderManager.cpp` アサート付き、shader init 本体�
 1. **別々の `FUN_00701FC0` 呼出しサイト**（0x7B9637 = DC 用 / 0x7B971B = F0 用。FUN 内で計 6 箇所）＝返り値は別ヒープオブジェクト。
 2. **別々のピクセル形式記述子**（`&DAT_00b25e48` = RGB 版 vs `&DAT_00b25e00` = RGBA 版）と**別々の塗りループ**（3 B/pixel vs 4 B/pixel、alpha 0x40）。
 3. 両 set は**同一パスの連続ブロック**（`local_44` 6→7）であり、片方だけが実行される分岐ではない → 「同じ値が 2 回 set される」状況は構造的に起きない。
-4. v80 の「同一 puVar6」は **Ghidra デコンパイラが別ブロックのローカルに同じ名前を付けた**もの（各ブロック先頭で `puVar6 = FUN_00701fc0(iVar13)` と**再代入**されている）。
+4. v080 の「同一 puVar6」は **Ghidra デコンパイラが別ブロックのローカルに同じ名前を付けた**もの（各ブロック先頭で `puVar6 = FUN_00701fc0(iVar13)` と**再代入**されている）。
 
 ### 4-2 読み手での使い分け（＝2 スロットの意味）
 
@@ -254,7 +254,7 @@ if (iVar6 == 0) {
 ### 4-3 B4310C と B430F0 の関係（依頼文の表記について）
 
 - **同一 puVar6 による両方への set は存在しない**: B4310C の書き手は FUN_00441850 とインライン clear 群のみ（§2-2）で、**FUN_007B8990 は B4310C を一切触らない**（decompiled 全走査で B4310C 出現 200 回に FUN_007b8990 は 0）。
-- B430F0（0xB430F0）と B4310C（0xB4310C）は BSS 上 0x14 離れた**独立 refcounted singleton スロット**であり、メモリ alias はしない（v80 §3-4 の「base+disp 相互参照 0 件」とも整合）。
+- B430F0（0xB430F0）と B4310C（0xB4310C）は BSS 上 0x14 離れた**独立 refcounted singleton スロット**であり、メモリ alias はしない（v080 §3-4 の「base+disp 相互参照 0 件」とも整合）。
 - したがって依頼文 (4) の「B4310C と B430F0」は **B430DC/F0 の誤記**と判定。本質の問い（同一 puVar6 / alias か）に対しては §4-1 の通り **alias ではない**。
 
 ### 4-4 判定
@@ -309,7 +309,7 @@ if (iVar6 == 0) {
 - B4310C 全出現 200 行（書手 7 関数＋読手約 50 関数）を L50694〜L1064638 で列挙
 
 **既存成果物（参照のみ）**
-- `tmp/re/v80_partB_globals.md` §1（帰属バイアスの自認）/ §2 判定表 / §3 COM 単例族 / §5 残不明点 2/3/5/6
+- `tmp/re/v080_partB_globals.md` §1（帰属バイアスの自認）/ §2 判定表 / §3 COM 単例族 / §5 残不明点 2/3/5/6
 - `docs/RE_EXE_REPORT.md` §70.15 (1)-(7)、§70.16（UNLABELED 列挙手法）
 - `%TEMP%\opencode\probe_harness.py`（Ctx: セクション VA 変換・dec_index・rd/cstr）、`%TEMP%\opencode\func_list_new.txt`（Ghidra 台帳 21,597 件）
 

@@ -34,7 +34,7 @@ created: 2026-10-29
 | 旧記述 | 出典 | 判定 |
 |---|---|---|
 | 「0x6A83D0 = SEFF tick」「→ 0x6A83A0 (SEFF handler) へ」 | `s98_magic_m15_misc.md` §2 | **誤り**。0x6A83D0 は **効果付与時の HUD メッセージ投稿関数**（下記 §1.4）。0x6A83A0 は **関数先頭でない**（`cache/named_funcs.txt` に無し。0x6A8350 の内部アドレス。0x6A8350=別系統 ctor） |
-| 「SEFF 実行系は MGEF SEFF 側: tick 0x6A86F0」 | `v17_scripteffect_noop_report.md` §5.4 | 部分的誤り。0x6A86F0 (baseTick) は magnitude 符号反転の共通前処理であって **VM 実行ではない** |
+| 「SEFF 実行系は MGEF SEFF 側: tick 0x6A86F0」 | `v017_scripteffect_noop_report.md` §5.4 | 部分的誤り。0x6A86F0 (baseTick) は magnitude 符号反転の共通前処理であって **VM 実行ではない** |
 
 ### 1.2 実際の SEFF 実行系（全新規・hex 証拠付き）
 
@@ -64,8 +64,8 @@ created: 2026-10-29
 - **ラッパ 3 処理**（decompile L193538-193602）: `FUN_00516970(...)`（準備）→ `FUN_00517810(...)`（ScriptRunner コンテキスト確保）。
 - **`FUN_00517810`**（L208502）: ScriptRunner 状態（0xA4 B）が無ければ確保、既に実行中（[runner+0x14]!=0）なら新規確保 → **`FUN_00517330`** へ。
 - **`FUN_00517330` = ScriptRunner::Run [確定]**（L208256、証拠: 内部文字列 `"Nested call to ScriptRunner::Run.  Script \'%s\' attempting to execute script \'%s\'."`）:
-  - script[8]=バイトコード長、script[0x29]=「ScriptEffect 状態あり」フラグ → 有効時 `alloc(8)` の SEFF 状態オブジェクトを ctx[0x10] に確保し `{[0]=start byte, [1]=finish byte, [4]=elapsed f32}` を書出し（**v17 §3 の {u8,u8,f32} 状態と一致**）。
-  - 実行ループ: **`FUN_00516830`**（statement/block 取得: blockId 初値 0xFFFF、offset、長さ）→ **`FUN_005169A0`**（statement ディスパッチ、v17 §5.2 の entry+0x18 間接 = 全オペコード impl 基盤）を `local_754 < script[8]` の間反復。
+  - script[8]=バイトコード長、script[0x29]=「ScriptEffect 状態あり」フラグ → 有効時 `alloc(8)` の SEFF 状態オブジェクトを ctx[0x10] に確保し `{[0]=start byte, [1]=finish byte, [4]=elapsed f32}` を書出し（**v017 §3 の {u8,u8,f32} 状態と一致**）。
+  - 実行ループ: **`FUN_00516830`**（statement/block 取得: blockId 初値 0xFFFF、offset、長さ）→ **`FUN_005169A0`**（statement ディスパッチ、v017 §5.2 の entry+0x18 間接 = 全オペコード impl 基盤）を `local_754 < script[8]` の間反復。
   - QueryPerformanceCounter で実行時間計測 → script[0xD] に加算（実行時間ガード）。
 - **毎フレーム駆動元**: **`FUN_0068E670` = ActiveEffect::Update(dt)**（L457304）— vt+0x08(dt) を毎フレーム呼出（L457418 `(**(code **)(*param_1 + 8))(param_2)`）。※**vt+0x38 は初回1回のみ**（started フラグ [0x14]==0 ブロック内 L457328）、vt+0x3C は expire 時1回（L457447）。**s92 の「vt+0x38=毎フレーム tick」は本調査で裏取りし、実際は「初回開始フック」**（vt+0x08 が毎フレーム）。
 - 0x68E670 の呼出元: 0x68EA21（=0x68EA10 remove-now ラッパ）/ **0x6A235D・0x6A245F（MagicTarget の効果リスト毎フレーム更新ループ）**/ 0x6A2C03。
@@ -100,7 +100,7 @@ created: 2026-10-29
 
 ### 1.5 移植への示唆
 
-- 移植対象は「opcode 側 impl」（v17 既出）+「SEFF 状態オブジェクト」（8B: start/finish/elapsed）+「ScriptRunner::Run ループ」（0x516830/0x5169A0 ペア）+「0x6A45F0/620/680 の3ドライバ」+「0x68E670 の tick 呼出順序（start→毎フレーム(dt)→finish）」。
+- 移植対象は「opcode 側 impl」（v017 既出）+「SEFF 状態オブジェクト」（8B: start/finish/elapsed）+「ScriptRunner::Run ループ」（0x516830/0x5169A0 ペア）+「0x6A45F0/620/680 の3ドライバ」+「0x68E670 の tick 呼出順序（start→毎フレーム(dt)→finish）」。
 - SEFF 状態は **script[0x29] フラグが立つスクリプトのみ**確保される。Run 時の ctx は FUN_004FBDC0（ctx[0x10] が SEFF 状態）。
 
 ---
@@ -287,7 +287,7 @@ param = **command ID**（タイル通知値）。入口ガード FUN_0057D2F0()�
 - `cache/vtable_index.tsv`（AlchemyMenu 0xA6B1B4 / EnchantmentMenu 0xA6BA0C / AlchemyItem 7 vtable+TD 0xB0320C / EnchantmentItem 0xA33C84）
 - `cache/named_funcs.txt`（0x6A83A0 が関数先頭でないこと・各 site の包含関数同定）
 - `tmp/re/re_util.py`（callers/find_dword/imm32 走査: 0x4F9F00←0x6A4611 等）
-- 既存成果物（読取）: `TODO_re49.md` W3 行(L156-162) / `v180_letter_rows_audit.md` 束H / `TODO_magic.md` Wave3 / `s92/s96/s98` / `v17_scripteffect_noop_report.md` §5.4 / `GT_CHEATSHEET.md` §1
+- 既存成果物（読取）: `TODO_re49.md` W3 行(L156-162) / `v180_letter_rows_audit.md` 束H / `TODO_magic.md` Wave3 / `s92/s96/s98` / `v017_scripteffect_noop_report.md` §5.4 / `GT_CHEATSHEET.md` §1
 - 中間物: `%TEMP%\opencode\v188_seff_rtti.py` / `v188_menu_scan.py` / `v188_menu_part2.py`
 
 （了 — 4 項目すべて判定完了）

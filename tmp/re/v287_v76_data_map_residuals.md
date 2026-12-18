@@ -1,5 +1,5 @@
 id: v287
-title: v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v76 データ関係マップ残件6点（2026-11-04）
+title: v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v076 データ関係マップ残件6点（2026-11-04）
 claim: 判定: 6点中 4点 [確定] / 2点 [部分確定]**
 status: confirmed
 kind: 確定
@@ -7,9 +7,9 @@ targets: 0x68F970, 0x6F7070, 0xB3CAC0, 0x1000, 0xA88EA4, 0xa27150, 0x188, 0x604,
 evidence: 確定, 部分確定
 created: 2026-11-04
 
-# v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v76 データ関係マップ残件6点（2026-11-04）
+# v287_v76_data_map_residuals.md — v60v76-bundle 依頼5 [P5]: v076 データ関係マップ残件6点（2026-11-04）
 
-- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼5 [優先度 P5]（出典 `tmp/re/v76_data_relationship_map.md` Part C）
+- 依頼元: `tmp/re/handoff_20261105_v60v76_residuals_bundle.md` 依頼5 [優先度 P5]（出典 `tmp/re/v076_data_relationship_map.md` Part C）
 - 対象: Oblivion.exe v1.2.0416 (Steam)
 - ハーネス: `probe_harness.py selftest` → **4/4 PASS**（本セッション実行）
 - **判定: 6点中 4点 [確定] / 2点 [部分確定]**
@@ -30,7 +30,7 @@ created: 2026-11-04
   → **「mgr のリンクリストが `key_addr` を含むか」の identity（ポインタ一致）照合**。
 - **呼び出し形はほぼ `FUN_00560920(&DAT_00b3cac0, container)`**（decompiled L6756/L6772/L92107/L93740/L102975/L141774/L144696/L171770/L175016/L175099/L176318…）＝**グローバル `0xB3CAC0` のアドレスをキーとして照合**。加えて直接比較 `puVar == &DAT_00b3cac0`（L92244/L120525/L171824）と `FUN_00700010(&DAT_00b3cac0)`（L102912）も実在。
 - **参照量**: `.text` abs32 = **53 サイト**（上位: `FUN_0069EB60`×4 / `FUN_004DA4F0`×3 / `FUN_004E2F70`×3 / `FUN_005107A0`×3 …。0x69xxxx 帯 = magic/MGEF 領域を含む）。
-- 判定: **`0xB3CAC0` = identity 照合の番兵（単一例グローバル・先頭ノード）**。所属クラス（NiControllerManager 系のグローバル实例か、純番兵か）と初期化元は未特定 → **部分確定**（v76 の「MGEF/FormID マップ候補」は、照合方式（アドレス=キー）の面では支持されるが、キー領域の実体は未確定）。
+- 判定: **`0xB3CAC0` = identity 照合の番兵（単一例グローバル・先頭ノード）**。所属クラス（NiControllerManager 系のグローバル实例か、純番兵か）と初期化元は未特定 → **部分確定**（v076 の「MGEF/FormID マップ候補」は、照合方式（アドレス=キー）の面では支持されるが、キー領域の実体は未確定）。
 
 ---
 
@@ -67,9 +67,9 @@ else    DAT_00b43070 = 1;  // → DAT_00b43073 = 0
 ```
 
 - `Usage 0x80000` = **`D3DUSAGE_QUERY_SRGBREAD`**、`Usage 0x20000` = **`D3DUSAGE_QUERY_WRAPANDMIP`**（D3D9 のクエリフラグ）。
-- **→ `b43070 = bDoHighDynamicRange:BlurShaderHDR ∧ bDoImageSpaceEffects:Display ∧ CheckDeviceFormat(SRGBREAD)成功`**（v81① の3項構成を確定）。
+- **→ `b43070 = bDoHighDynamicRange:BlurShaderHDR ∧ bDoImageSpaceEffects:Display ∧ CheckDeviceFormat(SRGBREAD)成功`**（v081① の3項構成を確定）。
 
-### 3-2. 鍵帰属の裏付け（v81① の根拠を今回確定）
+### 3-2. 鍵帰属の裏付け（v081① の根拠を今回確定）
 
 `bDoHighDynamicRange:BlurShaderHDR`（.rdata `0xA3E810`）と `bDoImageSpaceEffects:Display`（`0xA3E434`）は **.text に abs32 参照0件**（= runtime push 登録は無い）だが、**`.data` に鍵ポインタが格納されている**:
 
@@ -83,7 +83,7 @@ else    DAT_00b43070 = 1;  // → DAT_00b43073 = 0
 ### 3-3. `FUN_007B45F0`（GPU 検出）の入力と呼び出し元
 
 - **入力（実測）**: `FUN_007B45F0(DAT_00B06C44, DAT_00B06C48, DAT_00B06DB4, buf1, str, uVar5)` で **`0xB06C44 = 0x103` / `0xB06C48 = 0x101` / `0xB06DB4 = 0`**（.data の生 dword、Setting 対象外）。値の意味（caps/ID 候補）は**未特定=残点**。
-- **呼び出し元 = 2 件のみ**: `FUN_00498340` @`0x49885B` / `FUN_004980D0` @`0x4982BF`（いずれも D3D 初期化帯 `0x498xxx`）。v76 の「GPU 検出呼び出し元」→ **確定**。
+- **呼び出し元 = 2 件のみ**: `FUN_00498340` @`0x49885B` / `FUN_004980D0` @`0x4982BF`（いずれも D3D 初期化帯 `0x498xxx`）。v076 の「GPU 検出呼び出し元」→ **確定**。
 
 ---
 
@@ -98,9 +98,9 @@ else    DAT_00b43070 = 1;  // → DAT_00b43073 = 0
   00A10EBF  call 0x981fb4             ; atexit(0xA27150)
   00A10EC4  pop  ecx / ret
   ```
-- **`u32(0xA2EFF0) = 0x00A10EB0` を実測確認** → v93 で特定した CRT 初期化テーブル（走査範囲 `[0xA283D0, 0xA2F77C)`、ウォーカ `0x981C6B`）のエントリ → **起動時に呼ばれる初期化スタブ**（＝v81②の「起動時の既定化リセット」を確定）。
+- **`u32(0xA2EFF0) = 0x00A10EB0` を実測確認** → v093 で特定した CRT 初期化テーブル（走査範囲 `[0xA283D0, 0xA2F77C)`、ウォーカ `0x981C6B`）のエントリ → **起動時に呼ばれる初期化スタブ**（＝v081②の「起動時の既定化リセット」を確定）。
 - `atexit` 先 `0xA27150` の実体は **`ret`（空スタブ）**（`= 0` による終了時処理は行われない）。隣接 `0xA27160` は別シングルトン `0xB43104` の dtor スタブ。
-- → **L671929 の `DAT_00b42f48 = 0` はこの起動時リセットの一部。実行中/終了時に `FUN_007B7250` が呼ばれる経路は存在しない（v81②維持）。**
+- → **L671929 の `DAT_00b42f48 = 0` はこの起動時リセットの一部。実行中/終了時に `FUN_007B7250` が呼ばれる経路は存在しない（v081②維持）。**
 
 ---
 
@@ -162,7 +162,7 @@ else    DAT_00b43070 = 1;  // → DAT_00b43073 = 0
 
 | 項目 | 判定 | 根拠 |
 |---|---|---|
-| (a) `rd()` の .rdata/.data 0x600 シフト | **解消済み（V78）** | v76 追記のとおり .data 定数 = `0x401400`（file_off = VA − 0x401400）を確定済み。本セッションでも `.data` 参照を VMA = printed + 0x400000 で解決して全一致（P1/P4 でも同一換算を使用） |
+| (a) `rd()` の .rdata/.data 0x600 シフト | **解消済み（V78）** | v076 追記のとおり .data 定数 = `0x401400`（file_off = VA − 0x401400）を確定済み。本セッションでも `.data` 参照を VMA = printed + 0x400000 で解決して全一致（P1/P4 でも同一換算を使用） |
 | (b) `dec_index` ヘッダ正規表現 | **解消済み（V77）** | `probe_harness.Ctx.dec_index`（property）の実装を実読: `HDR = re.compile(r"^// (FUN_[0-9a-fA-F]+) @ 0x")` → **ヘッダコメント起点・lowercased・20,465 件**（docstring に明記）。旧「split-signature 型欠落872件」は解消 |
 | (c) entry162 マーカー前後の区分 | **確定** | opcode テーブル（base `0xB0AF48`, stride 0x28, 532 エントリ）を opid 実測: **idx0..30 = opid `0x0000..0x001E`（イベント/ブロック型 31件）／ idx31..162 = opid `0x0100..0x0183`（コンソールコマンド 132件、末尾 idx162 = マーカー `ADD NEW CONSOLE COMMANDS BEFORE THIS ONE!!!` @opid 0x0183）／ idx163..531 = opid `0x1000..0x1170`（スクリプト関数 369件）**。境界検証: idx0..161 の opid max = `0x0182`（≥0x1000 は **0 件**）、idx163..531 の min = `0x1000`（<0x1000 は **0 件**）→ **帯の分離は完全**（31+132+369 = 532 ✓）。マーカー名の指示「console commands をこの前に追加」は 0x01xx 帯=console と整合（v075a の「console 0x100-0x183」も一致）。 |
 
@@ -185,4 +185,4 @@ else    DAT_00b43070 = 1;  // → DAT_00b43073 = 0
 | `v287_p5d.py` + `_out.txt` | FUN_0077C0F0=`DAT_00B42898` getter / FUN_00778f60 caller / bDo* 鍵の .text 参照0件 / 0xB06xxx 定数ダンプ |
 | 追加 inline probe | `.data` 鍵ポインタ（0xB06DE8/0xB06CC8）/ FUN_00403BC0 後始末 / 生成経路（new(0xB00)→ctor `0x769BE0`）/ **RTTI `.?AVNiDX9Renderer@@`** / vtable 98スロット全ダンプ |
 
-検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: vtable 98スロット(+0x188=0 終端) / RTTI pTD 名解決 / opcode 帯 31+132+369=532 ✓ / `u32(0xA2EFF0)` = v93 記載一致 / bDo* 鍵 .data 归属 2/2。
+検証日: 2026-11-04。ハーネス: `probe_harness.py selftest` 4/4 PASS。内部整合: vtable 98スロット(+0x188=0 終端) / RTTI pTD 名解決 / opcode 帯 31+132+369=532 ✓ / `u32(0xA2EFF0)` = v093 記載一致 / bDo* 鍵 .data 归属 2/2。

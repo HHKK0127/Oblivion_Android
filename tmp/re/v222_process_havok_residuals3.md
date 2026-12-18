@@ -261,14 +261,14 @@ FUN_00899330 (ctor, this=ecx, 0x18B):
 - getter `FUN_006600D0(flag)` = `flag ? [this+0x5C8] : [this+0x104]`（既存確定）。本タスクで **caller 38 件**を実測（`v222_7c_out.txt`）:
   1. **flag = byte `[g_thePlayer+0x588]` の直接読取**: `0x4DCD34`（`mov ecx,[0xB333C4]; mov al,[ecx+0x588]; push eax; call 0x6600D0`）＝ v142 の decompiled L173563 と同一経路。
   2. **flag = 即値1**: アドオン系（`FUN_00478780`/`FUN_00478CE0`/`FUN_0047BC40` 帯）が `push 1` で「プレイヤーの第2ブロック」を直接参照（すべて `owner([+0x150])==ref` 検査を併走）。
-- **`[Player+0x588]` = Show1stPerson フラグ**（既存確定: `v69_show1stperson_link.md`/`v72_global_b333c4_map.md`/`s102_camera.md`: console `S1ST`（opid 0x113）ハンドラ `0x50A050` が 0/1 書込み、エンジン共通 setter `FUN_0066C580`（22 呼出）、`FUN_00671620` が xor トグル）。
+- **`[Player+0x588]` = Show1stPerson フラグ**（既存確定: `v069_show1stperson_link.md`/`v072_global_b333c4_map.md`/`s102_camera.md`: console `S1ST`（opid 0x113）ハンドラ `0x50A050` が 0/1 書込み、エンジン共通 setter `FUN_0066C580`（22 呼出）、`FUN_00671620` が xor トグル）。
 
 ### 裁定
 
 > - **+0x104 = 通常時（3人称/Show1stPerson=0）に使用される第1アタッチブロック**、**+0x5C8 = Show1stPerson=1（1人称モデル表示）時に使用される第2ブロック** — getter の flag 源が byte `[Player+0x588]` であることで**割当実証が確定**（v204 の「厳密な割当は未証明 [残]」への回答）。
 > - ただし両者が指すのは「process」ではなく **0x154B の非ポリモーフアドオン記録コンテナ**（v217 §1）。「1st/3rd person **process**」という通称は**誤り**（真正の process ヒエラルキーは [REFR+0x58] の Low(0x90)/MidLow(0xA8)/MidHigh(0x18C)/High 系）。
 
-**判定: 解明（前提訂正つき）**（証拠 `v222_7_out.txt` / `v222_7b_out.txt` / `v222_7c_out.txt` / `v222_8c_out.txt` / `v222_8d_out.txt`、既存 `v142_s7010_residuals.md` / `v69_show1stperson_link.md`）。
+**判定: 解明（前提訂正つき）**（証拠 `v222_7_out.txt` / `v222_7b_out.txt` / `v222_7c_out.txt` / `v222_8c_out.txt` / `v222_8d_out.txt`、既存 `v142_s7010_residuals.md` / `v069_show1stperson_link.md`）。
 
 ---
 

@@ -23,7 +23,7 @@ created: 2026-10-27
 | 2 | arg9（[esp+0x780]）: caller1=0 / caller2=1 の意味論 | **解明** | **arg9=0（caller1 0x517330）= 全文実行パス**（Begin ブロック＋通常文を両方処理）。**arg9=1（caller2 0x517640）= イベントディスパッチパス**（opcode≠0x10 は即 return、Begin ブロックのみ処理）。上位 caller: 0x517810（8 引数ラッパー「RunScript」→ caller1）と 0x517950（3 引数ラッパー「FireEvent」→ caller2）。 |
 | 3 | Begin ペイロードの後続 u32 と `add [eax],ecx` の加算先 | **解明** | u32 は `[codebase + PC + 2]`（i16 ブロック型の直後）。バイトコード実測: GameMode u32=219、OnActivate u32=275/280/95（**ブロック毎に可変＝行番号またはソースオフセット**）。加算先は `*arg4`（caller1 では saved ebx スロット）。band1 ハンドラの double 結果が **0.0（イベント成立）のときのみ加算**（arg9=0 時）。累積値は ebx レジスタで caller1 の呼び出し元に返る。 |
 | 4 | %変数レコードのバイト列仕様（0x4FD7C0 emit ⇔ 0x4FAB20 consume） | **解明** | **バイトレベル一致を確認**。emit（FUN_004FEF80 L197893-197915）: 'G' → `[0x47][u16 id]`（3B）／非 'G' → `[0x72][u16 id][type-char][u16 val]`（6B）。consume（0x4FAB20）: タグバイト読取 → 'G'(0x47) → u16 id 読取（3B）／'Z'(0x5A) → u16 id 読取（3B）／その他 → type-char + u16 val 読取。**両者が対であることがバイトレベルで確定**。 |
-| 5 | entry+0x24 バイト（+0x25=1 の 10 件 / +0x24=1 の condition 9 件）の消費者 | **解明** | **+0x25（argflag=256 の下位バイト）**: executor 0x517295 `cmp byte [eax+0x25],0` が唯一の実行時消費者（this+0xA1=1 を設定）。**+0x24（argflag=1 の下位バイト）**: .text の imm32 スキャンで **直接参照 0 件**（帯A/B/C すべて）。v94 アンカー 0x60D90F/0x7BF16A は**両方バイト重なり偽陽性**（0x60D90F=int3 パディング、0x7BF16A=`mov [ebp+esi*4+0xb0],eax` の disp バイト）。+0x24 列は**実行時・コンパイル時の消費者皆無＝デッドカラム**。 |
+| 5 | entry+0x24 バイト（+0x25=1 の 10 件 / +0x24=1 の condition 9 件）の消費者 | **解明** | **+0x25（argflag=256 の下位バイト）**: executor 0x517295 `cmp byte [eax+0x25],0` が唯一の実行時消費者（this+0xA1=1 を設定）。**+0x24（argflag=1 の下位バイト）**: .text の imm32 スキャンで **直接参照 0 件**（帯A/B/C すべて）。v094 アンカー 0x60D90F/0x7BF16A は**両方バイト重なり偽陽性**（0x60D90F=int3 パディング、0x7BF16A=`mov [ebp+esi*4+0xb0],eax` の disp バイト）。+0x24 列は**実行時・コンパイル時の消費者皆無＝デッドカラム**。 |
 | 6 | flagA(+0x10 下位)="requires reference" の正式確定 | **解明** | ebx = arg3 = **フェッチの ref 解決結果**（caller1 の [esp_orig+0x24]、ref==0 なら [esp_orig+0x2c] にフォールバック）。executor 0x5169E9 で ebx に格納、0x516AA8/0x5170DA で `test ebx,ebx` — flagA=1 かつ ebx==NULL ならエラー "Null for a required ref pointer." / "Function '%s' requires a reference."。**flagA=1 の命令は「暗黙の this 参照（ホストオブジェクト）」を必要とし、その参照解決結果が ebx に入る**。b03 の裁定（d）「参照必須」に執行時側からの完全裏付け。 |
 | 7 | R1 の arg スロット再利用規則の一般性 | **部分解明** | [esp+8]/[esp+0xC] の読取は**正当な引数読取**（arg1=subject / arg2=ref2）であり scratch ではない。GetGold/IsInCombat の [esp+0x1c] パターンは **int→f64 変換用のコンパイラ生成スクラッチ**（`mov [esp+0x1c],eax; fild`）で、**int 戻り値の R1 ヘルパに限定して適用**。float 戻り値の R1 ヘルパ（GetLocked, GetPos 等）にはこのパターンなし。**規則の適用範囲 = 「int 戻り値を持つ R1 ヘルパのうち、fild で double 変換するもの」に限定**。 |
 | 8 | 0x50D020 ループカウンタ=Amount の bytecode 実測 | **確定（列論拠）** | ループカウンタ [esp+0x10] は **FAE80 出力スロット A**（argdesc の 2 番目 "Amount" type=1 int）。初期化 0 → FAE80 が書き込み → 0x50D0D0 で `cmp dword [esp+0x10],0`（0 ならループスキップ）→ 0x50D1C0 で `sub dword [esp+0x10],1`（edi=1）で各イテレーションで減算 → 0 でループ終了。**列論拠: argdesc=("Actor Value" type5, "Amount" type1)、FAE80 は arg8=&outB(ActorValue=[esp+0x1C]) / arg9=&outA(Amount=[esp+0x10]) に書き出し**。s57 バイトコード成果物に ModPCSkill(0x110F)/AdvSkill(0x10D4) のサンプルなし（ESM 再スキャン禁止）。負値時は `sub` がアンダーフローし巨大ループになるが、コンパイラが整数検証するため実運用では発生しない。 |
@@ -256,7 +256,7 @@ executor 0x517295: `cmp byte [eax+0x25], 0 / je skip` → this+0xA1=1 を設定�
 - **間接経路**: .data/.rdata の dword スキャンでも該当なし。
 - **コンパイラ側**: FUN_004FF710 の [edi+0x24] は emit バッファ構造体（entry ではない）。FUN_004FDAF0 は +0x10/+0x12/+0x14/+0x1C のみ読み、+0x24 は不読。
 
-### 5.4 v94 アンカー 2 件の裁定 — **両方バイト重なり偽陽性**
+### 5.4 v094 アンカー 2 件の裁定 — **両方バイト重なり偽陽性**
 
 | アンカー | 真の命令 | 判定 |
 |---|---|---|
@@ -513,7 +513,7 @@ v131 N-b / 本ファイル §1.1 の「`0x5171AD mov eax,[esp+0x780]` ; eax = ar
 - **列アドレス全数スキャン（533 アドレス 0xB0AF6C+i×0x28 と +0x25 列）**:
   - .text capstone オペランド（mem disp / imm 含む）= **0 件**（+0x24/+0x25 両方）。
   - .rdata + .data 非整列 imm32 = **0 件**。
-  - .text 非整列 imm32 = **2 件のみ = 0x60D90F / 0x7BF16A** — これは v94 アンカー2件と**同値**であり、v157 §5.4 が偽陽性と裁定した 2 件が**列全体で唯一の byte 一致**であることを全数で再確認（int3 パディング / disp バイト）。
+  - .text 非整列 imm32 = **2 件のみ = 0x60D90F / 0x7BF16A** — これは v094 アンカー2件と**同値**であり、v157 §5.4 が偽陽性と裁定した 2 件が**列全体で唯一の byte 一致**であることを全数で再確認（int3 パディング / disp バイト）。
 - **disp8 相対形の全 .text 走査**（`cmp/test byte [reg+disp8∈{0x24,0x25}], imm`）= **158 件**。内訳: スクリプト系関数での該当は **executor の 3 件のみ**（FF710 / FDAF0 / FDE30 / 56AC50 / 56AE82 / FAE80 / FAB20 はいずれも 0 件）。残り 155 件は Ni/FILE 系（CRT の `test [eax+0x24],0x7f` 等）で別構造体。
   - executor の 2 件（0x516F2E / 0x516FDC）は **`[esi+idx*4+0x24]` = VM オブジェクト自身の dword フラグ配列**（stride 4 ≠ 0x28）。0x516F1E `or dword [esi+ecx*4+0x24],2` が書手、「評価済み bit2」フラグ。**オペコード表 +0x24 列とは無関係**（混同注意の新事実）。
   - 0x517295 `cmp byte [eax+0x25],0` のみが entry+0x25 の実行時消費者（→ 0x51729E `mov byte [esi+0xa1],1`）。
@@ -571,7 +571,7 @@ $ python "%TEMP%\opencode\probe_harness.py" selftest
 | 2 | 非 0 19 件の名称 | v157 §5.1 の 10+9 件 | 19/19 一致 | OK |
 | 3 | +0x24/+0x25 列の .text オペランド参照 | 0 | 0 件 | OK |
 | 4 | +0x24 列の .rdata/.data 非整列 imm32 | 0 | 0 件 | OK |
-| 5 | +0x24 列の .text 非整列 imm32 | v94 アンカー 2 件のみ | 0x60D90F / 0x7BF16A の 2 件 | OK（偽陽性 2/2 一致） |
+| 5 | +0x24 列の .text 非整列 imm32 | v094 アンカー 2 件のみ | 0x60D90F / 0x7BF16A の 2 件 | OK（偽陽性 2/2 一致） |
 | 6 | disp8 cmp/test（全 .text）のうちスクリプト系 | executor のみ | 0x516F2E/0x516FDC/0x517295 の 3 件、他関数 0 | OK |
 | 7 | E8 → executor / caller1 / caller2 | 2 / 2 / 2 | 0x51754D,0x5177C6 / 0x5178FA,0x51793C / 0x517A16,**0x517A3A** | OK（§9 の 0x517A3C を訂正） |
 | 8 | imm32 → executor/caller1/caller2（3 セクション） | 0/0/0 | 0/0/0 | OK |

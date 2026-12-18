@@ -21,10 +21,10 @@ created: 2026-10-26
 
 | # | 残点 | 判定 | 一句话 |
 |---|---|---|---|
-| 1 | type 2 (`h`) の語源・用途（v130 N-1） | **解明（死コード確定・語源はバイナリ証拠なし）** | `h…:Section` 形文字列は EXE 全域 **0 件**、v91 CSV の h キー **0 件**、GameSetting 登録名 2,304 件にも `h` **0 件** → 登録し得る name 自体が存在しない。Dump の byte 読みは type-1 ハンドラ共有（表付け間違い）。語源候補 hword/hex はいずれも実挙動（4 B・`%u` = type 4 と同一）と不整合 → 推定も立てず「証拠なし」でクローズ（§1） |
+| 1 | type 2 (`h`) の語源・用途（v130 N-1） | **解明（死コード確定・語源はバイナリ証拠なし）** | `h…:Section` 形文字列は EXE 全域 **0 件**、v091 CSV の h キー **0 件**、GameSetting 登録名 2,304 件にも `h` **0 件** → 登録し得る name 自体が存在しない。Dump の byte 読みは type-1 ハンドラ共有（表付け間違い）。語源候補 hword/hex はいずれも実挙動（4 B・`%u` = type 4 と同一）と不整合 → 推定も立てず「証拠なし」でクローズ（§1） |
 | 2 | GameSetting コンテナ 0xB35574 のノード全数と type 分布（v130 N-2） | **解明** | 正体 = **name→Setting\* ハッシュマップ**（8 B `{u32/f32 value, char\* name}`、**type フィールド無し**）。登録は CRT 初期化の**登録関数 2 系**のみ（FUN_0041BAE0=float 992 件 / FUN_00419A70=raw32 1,312 件）→ **静的 2,304 件・実行時 insert 経路 0 件**。name 先頭分布 **f=992 / s=1,085 / i=227（他 0）** → console は name[0] で type 判定するため **type 1/2/8 は構造上発生不可能**（§2） |
-| 3 | v91 §1.2 のクラス名 DefaultCombatStyle/Atmosphere の出所（v130 N-3） | **解明** | 出所 = **v91 自身の「obj+0x114 直後の TD」読み法**（§1.2 表に「(+0x114)」と自認）。実測で 4 行すべて一致（0xB07D28+0x114 = `.?AVDefaultCombatStyle@@`、0xB11C40+0x114 = `.?AVAtmosphere@@`、0xB07AD8+0x114 = ゼロ→「RTTI 無し」）。TD 直前配置規則（TD+0x24 = そのクラスの obj）により直後 TD は**隣接する別クラス**のもの。2 クラスは実在・vtable 付き（0xA4109C / 0xA56B40）・インスタンスあり（§3） |
-| 4 | `fDifficultyMinValue:GamePlay` の孤立（v130 N-4） | **解明（前提訂正）** | 「孤立 INI 文字列」では**なかった**。`fDifficultyMinValue:GamePlay` リテラルは EXE 内 0 件（docs マニフェスト由来のキー表記）。bare 名 0xA5B0E8 は GMST 名クラスタに実在し、**既に GameSetting 登録済み**（0x9ED6F0: `fld [0xA30634]=-1.0f` → push 名 → `mov ecx,0xB37B70; call 0x41BAE0`）。INI ノードではないため v91 の INI 照合から漏れたのは構造上の必然（§4） |
+| 3 | v091 §1.2 のクラス名 DefaultCombatStyle/Atmosphere の出所（v130 N-3） | **解明** | 出所 = **v091 自身の「obj+0x114 直後の TD」読み法**（§1.2 表に「(+0x114)」と自認）。実測で 4 行すべて一致（0xB07D28+0x114 = `.?AVDefaultCombatStyle@@`、0xB11C40+0x114 = `.?AVAtmosphere@@`、0xB07AD8+0x114 = ゼロ→「RTTI 無し」）。TD 直前配置規則（TD+0x24 = そのクラスの obj）により直後 TD は**隣接する別クラス**のもの。2 クラスは実在・vtable 付き（0xA4109C / 0xA56B40）・インスタンスあり（§3） |
+| 4 | `fDifficultyMinValue:GamePlay` の孤立（v130 N-4） | **解明（前提訂正）** | 「孤立 INI 文字列」では**なかった**。`fDifficultyMinValue:GamePlay` リテラルは EXE 内 0 件（docs マニフェスト由来のキー表記）。bare 名 0xA5B0E8 は GMST 名クラスタに実在し、**既に GameSetting 登録済み**（0x9ED6F0: `fld [0xA30634]=-1.0f` → push 名 → `mov ecx,0xB37B70; call 0x41BAE0`）。INI ノードではないため v091 の INI 照合から漏れたのは構造上の必然（§4） |
 | 5 | path オーバーフローの起動順: head 破壊 vs cookie abort（v130 N-5・移植重要） | **解明: head 破壊が先** | 3 つの構造証明: (a) 長 path の唯一の書手 bss 0xB3F280 = **FUN_0040D4D0 内 2 箇所のみ**（0x40E109・0x40E12E）; (b) cookie 経路 3 系（0x404400/0x404540/RefreshINI）の call site は **FUN_0040D4D0 内 0x40E826・0x40F580（head 後）＋ runtime 間接のみ**; (c) head 前のウィンドウ 0x40E180..0x40E710 の全 call 62 件に cookie 経路 0 件。→ folder ≥ 243 の起動では **0x40E710 で head(+0x10C) が先に破壊**され、その後 0x40E826 → FUN_00404A00 → FUN_00404540（frame 0x14C）が cookie abort。移植時は head 保護が必須で cookie abort に頼れない（§5） |
 | 6 | MessageHandler ライタ 0x494730 の [0xB34D8C]（b24 残点1） | **裏づけ（v158 裁定と矛盾なし）** | abs32 参照・`.text` raw disp32 とも**実測 1 件 = 0x494768（読手のみ）**、書手不在。bss 恒 NULL → 到達不能死コード。v158 §3-7 の裁定を独立再測で支持（§6） |
 | 7 | ctor が書く [0xB27E60]:=0x6F7070 / [0xB40608]:=0x60D0A0（b24 残点2） | **解明（b24 の crash 推定は誤り）** | 両方とも**フック関数ポインタ**。[0xB27E60] の**ファイル画像値 = 0x7485D0 = MessageBoxA ラッパ FUN_007485d0**（legacy 警告ダイアログ sink）で、ctor（唯一の呼出し元 = CRT 初期化 0x9DC337）が **no-op `xor eax,eax; ret`(0x6F7070) に上書き = retail で警告 sink を無効化**。[0xB40608] は bss NULL → ctor が `ret`(0x60D0A0) を設定（テーブル後処理フック、読手 1 件は NULL チェック付き）。crash/exception 系ではない（§7） |
@@ -40,7 +40,7 @@ created: 2026-10-26
 | 検査 | 結果 |
 |---|---|
 | EXE 全域 `h…:Section` 形 NUL 終端文字列（正規表現走査） | **0 件** |
-| `v91_ini_defaults.csv`（INI ノード 635）の h 始まりキー | **0 件** |
+| `v091_ini_defaults.csv`（INI ノード 635）の h 始まりキー | **0 件** |
 | GameSetting 登録名 2,304 件（§2 実測）の `h` | **0 件**（分布は f/s/i のみ） |
 
 ### 1-2 判定
@@ -102,11 +102,11 @@ Setting オブジェクト: +0x00 u32/f32 value / +0x04 char* name（8 B 固定�
 
 ## §3 残点3: DefaultCombatStyle / Atmosphere の出所
 
-### 3-1 v91 の読み法（v91 自身の注記で確定）
+### 3-1 v091 の読み法（v091 自身の注記で確定）
 
-`v91_ini_defaults.md` §1.2 行 60 は **`0xB07BF0 | .?AVRegSettingCollection@@（+0x114）`** と明記（行 73 にも「+0x114 直後から RTTI TypeDescriptor が続く」）。すなわち **v91 = 「オブジェクト +0x114 直後に続く TD をそのクラスの RTTI として読む」方法**。この方法を 4 行すべてに適用した結果が §1.2 の表:
+`v091_ini_defaults.md` §1.2 行 60 は **`0xB07BF0 | .?AVRegSettingCollection@@（+0x114）`** と明記（行 73 にも「+0x114 直後から RTTI TypeDescriptor が続く」）。すなわち **v091 = 「オブジェクト +0x114 直後に続く TD をそのクラスの RTTI として読む」方法**。この方法を 4 行すべてに適用した結果が §1.2 の表:
 
-| v91 行の obj | obj+0x114 の中身（本タスク実測） | v91 が記した RTTI | obj の実 RTTI（v130 の COL 連鎖） |
+| v091 行の obj | obj+0x114 の中身（本タスク実測） | v091 が記した RTTI | obj の実 RTTI（v130 の COL 連鎖） |
 |---|---|---|---|
 | 0xB07BF0 (0x114 B → 0xB07D04) | `.?AVRegSettingCollection@@` | RegSettingCollection | `.?AVINISettingCollection@@` |
 | 0xB07D28 (→ 0xB07E3C) | **`.?AVDefaultCombatStyle@@`** | DefaultCombatStyle | `.?AVRegSettingCollection@@` |
@@ -127,10 +127,10 @@ Setting オブジェクト: +0x00 u32/f32 value / +0x04 char* name（8 B 固定�
 | 隣接 TD（同じクラスタ） | — | 直後に `.?AVSkyObject…@@`（0xB11D70 帯 = sky クラスタ） |
 
 - b24 §6.2 の「`.text` 参照ゼロ vtable 10 行」に 0xA4109C/0xA56B40 は**不在**（＝参照あり）→ 孤立ではなく**通常クラス**。
-- v91 の vtable 列（0xA40590 / 0xA566A4）は COL 連鎖と一致する**正しい値** → v91 の誤りは name 列のみ。
+- v091 の vtable 列（0xA40590 / 0xA566A4）は COL 連鎖と一致する**正しい値** → v091 の誤りは name 列のみ。
 - 補足: `.?AVDefaultCombatStyle@@` は `.?AVTESCombatStyle@@`（0xB053E8、`__RTDynamicCast` の src/dst として .text 参照 10 件）とは別 TD。
 
-**判定: 解明。出所 = v91 の obj+0x114 読み法。対象オブジェクトは RegSettingCollection / BlendSettingCollection（v130 の訂正を支持）、2 クラス名は実在する隣接 TD 由来。**
+**判定: 解明。出所 = v091 の obj+0x114 読み法。対象オブジェクトは RegSettingCollection / BlendSettingCollection（v130 の訂正を支持）、2 クラス名は実在する隣接 TD 由来。**
 
 ---
 
@@ -156,11 +156,11 @@ Setting オブジェクト: +0x00 u32/f32 value / +0x04 char* name（8 B 固定�
 
 ### 4-2 `:GamePlay` 表記の出所
 
-v91 §7（行 164・293）: 既知キー 33 件は **docs（RE_EXE_REPORT / v80 / v81）を正規表現 `\b[fbisur]\w+:Section\b` で抽出したマニフェスト**との照合であり、`fDifficultyMinValue:GamePlay` は docs 由来のキー表記。v91 自も「連接文字列として不存在（bare 直接のみ）→ 既存登録ノードではない」と記載済み。本タスクでその正体を確定: **INI ノードではなく GameSetting 登録済み bare 名**。
+v091 §7（行 164・293）: 既知キー 33 件は **docs（RE_EXE_REPORT / v080 / v081）を正規表現 `\b[fbisur]\w+:Section\b` で抽出したマニフェスト**との照合であり、`fDifficultyMinValue:GamePlay` は docs 由来のキー表記。v091 自も「連接文字列として不存在（bare 直接のみ）→ 既存登録ノードではない」と記載済み。本タスクでその正体を確定: **INI ノードではなく GameSetting 登録済み bare 名**。
 
 ### 4-3 判定
 
-- INI ノードではない（v91 CSV 非一致を実測 ✓）ため INI 照合から漏れたのは構造上の必然。
+- INI ノードではない（v091 CSV 非一致を実測 ✓）ため INI 照合から漏れたのは構造上の必然。
 - Android 移植示唆: このキーは **INI 既定値テーブルに載せず GameSetting/GMST 側**へ（既定 -1.0f は EXE 静的値、ESM GMST が上書きする可能性は未検証）。
 - 既定値の生値: [0xA30634] = `00 00 80 bf` = **-1.0f**（実測。GMST 実行時値との関係は ESM 未検証のため保留）。
 
@@ -356,9 +356,9 @@ bss 設定後（0x40E100）から head コピー（0x40E710）まで — ウィ�
 
 ### 9-4 §70.2 の INI 既定値テーブルへの接続（判定）
 
-- 全 10 件は **FUN_0041BAE0 経由 = GameSetting map 0xB35574 の float 登録**（§2 の 992 件の一部）。**INI ノードではない** — 11 名すべて `v91_ini_defaults.csv`（635 ノード）に**非一致**を実測（`v160_6.txt`）。
+- 全 10 件は **FUN_0041BAE0 経由 = GameSetting map 0xB35574 の float 登録**（§2 の 992 件の一部）。**INI ノードではない** — 11 名すべて `v091_ini_defaults.csv`（635 ノード）に**非一致**を実測（`v160_6.txt`）。
 - → **§70.2 の INI 既定値テーブル（635）には入れない**。接続先は **GameSetting/GMST 既定値テーブル**（§2 の 2,304 件中の f 系サブセット）。ESM の同名 GMST が実行時に値を上書きする形式（推定、§10 R-N2）。
-- Android 移植示唆: INI 既定値 = v91 の 635、GameSetting 既定値 = 2,304（本ファミリ 10 件の既定値は上表）の**二層構造**として保持すること。
+- Android 移植示唆: INI 既定値 = v091 の 635、GameSetting 既定値 = 2,304（本ファミリ 10 件の既定値は上表）の**二層構造**として保持すること。
 
 ---
 
@@ -384,7 +384,7 @@ bss 設定後（0x40E100）から head コピー（0x40E710）まで — ウィ�
 | `v160_3.py` | `v160_3.txt` | R2-deep: remove 0x4524C0・登録関数 callers・FUN_0041BAE0 本体 / R3-deep: TD 周辺ダンパ / R4-deep: bare 参照 1 件 = 登録スタブ / R7 文字列・宿主 / R8 TD 画像・sev9/Confirm 逆アセンブル |
 | `v160_4.py` | `v160_4.txt` | R9 スタブ群（初回・統合 decode）/ R2-name 992 件 first-char 分布 / R4 既定値 / R5 callers 5 件 + cookie 系 census + range 0x40D4D0..0x40F640 |
 | `v160_5.py` | `v160_5.txt` | R9-precise: レンジ内 call site 10 件を個別分解 / R9b スランク表 / R2 insert 0x412D30 census（47 件・ecx 分類）/ R5 E9・宿主チェーン・FUN_0040C350/00404A00 呼出し元 |
-| `v160_6.py` | `v160_6.txt` | R5 E9 宿主 FUN_00440c40 と上位 / [0xB33398] decompiled 言及 / R2 登録系 B FUN_00419A70 本体（insert ecx=0xB35574 確認）/ v91 CSV 11 名非一致クロスチェック |
+| `v160_6.py` | `v160_6.txt` | R5 E9 宿主 FUN_00440c40 と上位 / [0xB33398] decompiled 言及 / R2 登録系 B FUN_00419A70 本体（insert ecx=0xB35574 確認）/ v091 CSV 11 名非一致クロスチェック |
 | `v160_7.py` | `v160_7.txt` + `v160_names2304.txt` | 登録系 A/B 全 callers の name 分布実測: f=992 / s=1,085 / i=227、overlap 0、h=0 |
 | `v160_8.py` | `v160_8.txt` | R5 流動実証: 0x40E6F0..0x40E840（head コピー → FUN_00404A00 call の直線フロー）/ 0x40F560..0x40F5A0 / FUN_00445A10 チェーン |
 | `v160_9.py` | `v160_9.txt` | 登録関数 callers の VA 範囲（全 CRT 初期化帯）/ 0x9B00xx スタブ正体（mov ecx,node; jmp 0x403BC0）/ スランク尾部 / site 0x9F9020 name 解決 / FUN_0059C5E0 callers=0 |
@@ -394,7 +394,7 @@ bss 設定後（0x40E100）から head コピー（0x40E710）まで — ウィ�
 | `v160_13.py` | `v160_13.txt` | sev3 ゲート先 0x494933 = epilogue 確定 / 0x4A7980 尾部（'S' 書込 0x4A7A11） |
 | `v160_14/15.py` | `v160_14/15.txt` | PE インポート記述子手動パース: 0xA28258=USER32!MessageBoxA / 0xA28074=LeaveCriticalSection / 0xA28068=DeleteCriticalSection / 0xA2808C=GetCurrentThreadId |
 | `v160_16..19.py` | `v160_16..19.txt` | セクション表（.rdata 0xA28000..0xB018D2、.data 0xB02000..・bss >0xB32C00）/ エントリ追跡（.bind 保護スタブで断念を記録）/ **head 前 call 62 件全列挙** / **bss 20 ref の store/load 全分類 + builder 0xB34C80 実体 + FUN_00404940 実体** |
-| shell inline | （出力は会話） | v91 §7 の出所確認（docs 正規抽出）、v158/v160 突合、IAT grep |
+| shell inline | （出力は会話） | v091 §7 の出所確認（docs 正規抽出）、v158/v160 突合、IAT grep |
 
 ### 11-2 主要実測値（抜粋）
 
@@ -416,7 +416,7 @@ bss 設定後（0x40E100）から head コピー（0x40E710）まで — ウィ�
 | 2,304 = 992 + 1,312・overlap 0 | — | **成立** |
 | xref 19 件の内訳合計 | 19 | 4 + 1 + 8 + 2 + 4 = **19** ✓ |
 | bss refs 20 件の分類 | store 2 + load/push 18 | **2 + 18 = 20** ✓ |
-| v91 §1.2 の obj+0x114 4 行 | 一致 | **4/4 一致**（0xB07BEC 全ゼロ = 「RTTI 無し」行含む） |
+| v091 §1.2 の obj+0x114 4 行 | 一致 | **4/4 一致**（0xB07BEC 全ゼロ = 「RTTI 無し」行含む） |
 | 既定値 6 種（2048/16384/10/0.05/2/0.5） | v137 と一致 | **一致** |
 | IAT 手動パース（5 VA） | 名前解決 | MessageBoxA / LeaveCriticalSection / DeleteCriticalSection / GetCurrentThreadId / **4/4+ 成功** |
 | 制約遵守 | 新規 = 本ノート + %TEMP% v160_* のみ | **遵守**（docs・TODO・session-memory・plan・cache・既存 tmp/re・git・ESM は未編集/未アクセス） |

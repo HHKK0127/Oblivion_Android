@@ -12,7 +12,7 @@ created: 2026-11-10
 - 日付: 2026-11-10
 - 依頼: ai-todo #97（解析依頼・高優先）／供与先: #101（キャラクター作成仕様の確定・人間裁定）
 - 関連: #123（RE レーン依頼＝NAME 保存先の残件）、#122（同レーン既存依頼・v350 予約）
-- 手法: 原本メニュー XML（BSA 抽出物）・ESM 読み取り実装・RE 正典（s58_chargen.md / s77_facegen_faction.md / v62_v59_residuals.md / RE_EXE_REPORT §46.1）との突合＋少量の新規 EXE プローブ（re_util.py）。
+- 手法: 原本メニュー XML（BSA 抽出物）・ESM 読み取り実装・RE 正典（s58_chargen.md / s77_facegen_faction.md / v062_v59_residuals.md / RE_EXE_REPORT §46.1）との突合＋少量の新規 EXE プローブ（re_util.py）。
 - 採番: v350 は #122 予約のため本メモは **v351**。
 
 ## 0. 結論サマリ
@@ -30,7 +30,7 @@ created: 2026-11-10
 
 ### 1.1 原本 UI = RaceSexMenu(0x40C) の中 [確定]
 
-- 初期化 `FUN_005CA010` が `Data\Menus\CharGen\race_sex_menu.xml` を読込（v62_v59_residuals.md L101 [確定]）。
+- 初期化 `FUN_005CA010` が `Data\Menus\CharGen\race_sex_menu.xml` を読込（v062_v59_residuals.md L101 [確定]）。
 - 実物 XML（BSA 抽出物）: **`D:\Cargo\Other\Oblivion\BSA\bsa_Extraction\menus\chargen\race_sex_menu.xml`**（705 行）。
 - 構成要素 [確定]:
   - `<text name="race_name"> <id>10</id> <target>true</target>` — 名前入力（§4 参照）
@@ -68,7 +68,7 @@ created: 2026-11-10
 ## 2. 種族表示名 [確定]
 
 - **ESM 側（実装済み）**: `RACE` レコードの `FULL` → `RaceData.fullName`（`app/src/main/cpp/assets/esm_reader.h` L692-697）。DESC・スキルボーナス 8 件・属性ボーナス 7 件・ボイス/モデルパス・种族スペルも同構造体に在り。
-- **原本のリスト構築 [確定]**: レース選択ハンドラ `FUN_005CDA30` が **TESRace リスト `DAT_00B33A98+0x44` を走査**（v62_v59_residuals.md L101）。選択レースの説明はメニュー変数 `0xFB4`（`sRaceDescription`）、レース固有 DESC は vtable `+0x10`（キー "DESC"）で取得。
+- **原本のリスト構築 [確定]**: レース選択ハンドラ `FUN_005CDA30` が **TESRace リスト `DAT_00B33A98+0x44` を走査**（v062_v59_residuals.md L101）。選択レースの説明はメニュー変数 `0xFB4`（`sRaceDescription`）、レース固有 DESC は vtable `+0x10`（キー "DESC"）で取得。
 - **ポート側**: `loadRacesFromESM()`（ui_character_creation.cpp L583-600）が `getAllRaces()` → `availableRaces_`、表示は `availableRaces_[i].fullName`（L364）。ESM 未読込時は "No races available" 表示。
 - 残りの小点 [未確認]: 原本のリスト順（ESM 登録順か別順か）。
 
@@ -143,7 +143,7 @@ Title MainMenu(0x414) New
 | 原本メニュー XML（BSA 抽出・104 ファイル） | `D:\Cargo\Other\Oblivion\BSA\bsa_Extraction\menus\`（`chargen\` = race_sex/class/skills/birthsign、`dialog\texteditmenu.xml`） |
 | 対象 EXE | `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe`（v1.2.0416） |
 | ESM | リポジトリ `oblivion_esm_pull\Oblivion.esm`、`D:\Cargo\Other\Oblivion\Oblivion_Steam版\Data\Oblivion.esm` |
-| RE 静的解析 | `tmp\re\s58_chargen.md`（40KB・本論点の骨格）、`s77_facegen_faction.md`（FaceGen/モーフ）、`v62_v59_residuals.md`（RaceSexMenu ハンドラ） |
+| RE 静的解析 | `tmp\re\s58_chargen.md`（40KB・本論点の骨格）、`s77_facegen_faction.md`（FaceGen/モーフ）、`v062_v59_residuals.md`（RaceSexMenu ハンドラ） |
 | 再実行ツール | `tmp\re\re_util.py`（`disasm_text` / `callers_text` / `cstr` / `save_text` …） |
 
 ## 6. 残件

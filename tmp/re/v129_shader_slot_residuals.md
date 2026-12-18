@@ -10,7 +10,7 @@ created: 2026-10-26
 # V129: シェーダ/レンダラ束の未特定 slot 束（child 28クラス・+0x5E0 flags・[state+0xFF8]）
 
 - 作成日: 2026-10-26 / 対象: `D:\Cargo\Ghidra\temp\Oblivion_Steam版\Oblivion.exe` (v1.2.0416 Steam / 7,898,624 B / SHA256 `A8F313845C1545E9A60E1E995961EEF4C033115DA9443F6D756341DF3C2B7DC6`)
-- 出典: `tmp/re/v92_shader_renderer_bundle.md` §a-5 / §b-7 / §c-5、`tmp/re/TODO_re49.md` serial 129（スコープ8点、追記(8)含む）
+- 出典: `tmp/re/v092_shader_renderer_bundle.md` §a-5 / §b-7 / §c-5、`tmp/re/TODO_re49.md` serial 129（スコープ8点、追記(8)含む）
 - ハーネス: `python "%TEMP%\opencode\probe_harness.py" selftest` → **4/4 PASS**（着手時実行）
 - 手法: probe_harness `Ctx.rd()` / `Ctx.cstr()`（.text const=0x400C00 / .rdata=0x400E00 / .data=0x401400、bss は None+警告）+ capstone 5.0.7（skipdata/md.detail）+ E8/E9 rel32 全数走査 + raw imm32 全数走査 + Ghidra 台帳 `tmp/re/cache/named_funcs.txt` (21,597行) 突合 + `docs/Oblivion_decompiled.c`（1,066,496行、`enumerate(f,1)` 部分検索）+ 共有キャッシュ `tmp/re/cache/{call_targets,vtable_index,opcode_table}.*`
 - 中間スクリプト（すべて `%TEMP%\opencode`、接頭辞 `v129_`）: 既存再利用 `v129_01_bodies / v129_02_factories / v129_03_factdis / v129_04_gates / v129_05_struct / v129_06_scan / v129_extract / v129_a_factories / v129_a2_factories / v129_a3_ctor / v129_a4_ctorclass / v129_b_scan / v129_c_dump / v129_d_probe / v129_e_probe / v129_f_caller / v129_g_ident`（先行セッション分）+ 本セッション `v129_g_verify / v129_h_probe / v129_i_probe / v129_j_probe / v129_k_probe`
@@ -73,7 +73,7 @@ created: 2026-10-26
 
 - 全 factory が共通の **0x7AED00**（MapShader 前提の共有初期化ヘルパ、vt 0xA8CCDC を先頭に書く 8B オブジェクト）と **0x771090**（NiDX9ShaderDeclaration ファクトリ、引数 = `[0xB43104]` オブジェクト/宣言番号等）を経由する（v129_a_factories 全 case の d1 パス）。= 28 クラスすべてが BSShader 系（NiD3DDefaultShader 派生）で、宣言キャッシュ（0xB43104 管理）を共有。
 - arg0=4 の自再帰は「ShadowLightShader（slot1）が SpeedTreeBranch の内部依存として先行確保される」依存関係 [確定]。
-- **v92 §a-5 の child クラス未特定问题は本表で解消**。vtable[1]（+0x04）= `mov eax, <静的型レコード>; ret` 型の **GetType()**（例 0x76C790 → &0xB4257C = NiD3DDefaultShader レコード、0x76D010 → &0xB42884 = NiD3DShader レコード）、vtable[0x8C] = FUN_007B81A0 が呼ぶ **再ロード系フック**（§9-a）[確定(機序)]。
+- **v092 §a-5 の child クラス未特定问题は本表で解消**。vtable[1]（+0x04）= `mov eax, <静的型レコード>; ret` 型の **GetType()**（例 0x76C790 → &0xB4257C = NiD3DDefaultShader レコード、0x76D010 → &0xB42884 = NiD3DShader レコード）、vtable[0x8C] = FUN_007B81A0 が呼ぶ **再ロード系フック**（§9-a）[確定(機序)]。
 
 ---
 
@@ -242,7 +242,7 @@ FUN_007B8530（台帳なし・無名、BSShaderManager 破棄ルーチン）先�
 
 ---
 
-## §9 (8) v92 残4件の解消
+## §9 (8) v092 残4件の解消
 
 ### 9-a. センチネル 0xB4257C の所有者（18 site / 4 関数）— **[確定]**
 
@@ -257,19 +257,19 @@ FUN_007B8530（台帳なし・無名、BSShaderManager 破棄ルーチン）先�
 | FUN_00A0A290 | 1 | CRT 静的初期化 stub: NiD3DDefaultShader レコード登録（0xA109F0） |
 | FUN_00A10E50 | 14 | CRT 静的初期化 stub 群: **親 = 0xB4257C の派生シェーダ型レコード登録**（SkyShader@0xB431D8 / ShadowLightShader@0xB44F90 / WaterShader@0xB45F38 ほか name 文字列実測、O8） |
 
-= 18 site は「レコード本体の初期化 stub + GetType getter + IsOfType 判定」の 3 種に完全収束。FUN_007B81A0 の `p==&0xB4257C` 検査は **「この shader は NiD3DDefaultShader 派生か」** を意味する [確定]。v92 の「低信頼 annotate」問題は解消。
+= 18 site は「レコード本体の初期化 stub + GetType getter + IsOfType 判定」の 3 種に完全収束。FUN_007B81A0 の `p==&0xB4257C` 検査は **「この shader は NiD3DDefaultShader 派生か」** を意味する [確定]。v092 の「低信頼 annotate」問題は解消。
 
 ### 9-b. FUN_004DC270 の lookup キー / FUN_004A7A60・0x4941A0 の出力先 — **[確定(機序)]**
 
 - **FUN_004DC270**: 本文実測（N9a）。引数オブジェクトの内側構造（`[arg+0x10]` 配列 / `[arg+0x14]` 個数、ループは後端から走査、`[0xB333C4]` グローバルから 0x660110 経由でベース取得）を歩き、各要素の `vtable[1]`（GetType）連鎖を **型レコード 0xB35ACC** まで辿って一致した要素を返す。0xB35ACC の登録 stub 実測: `push 0xA43C18; mov ecx,0xB35ACC; call 0x70E220`（0x9E26C5）→ **name = "TESObjectExtraData"** [確定]。
-  判定: **lookup キーはメッセージ文字列ではなくオブジェクト（TESObjectExtraData 型フィルタ付きグラフ探索）**。v92 §a-4 の「arg0 → FUN_004DC270(msg)」の解釈は訂正: arg0 は script/form 系オブジェクトで、NULL 返却 = 「対象コンテキストなし → 出力なし」[確定(反証)]。
+  判定: **lookup キーはメッセージ文字列ではなくオブジェクト（TESObjectExtraData 型フィルタ付きグラフ探索）**。v092 §a-4 の「arg0 → FUN_004DC270(msg)」の解釈は訂正: arg0 は script/form 系オブジェクトで、NULL 返却 = 「対象コンテキストなし → 出力なし」[確定(反証)]。
 - **FUN_004A7A60**: varargs フォワーダ `FUN_004941A0(1, fmt, va_list)` [確定]。
 - **FUN_004941A0**: `[0xB34D90] == 0` なら即 return（**ゲート**）→ `0x982820`（vsnprintf 系）でスタックバッファ整形 → CRLF 正規化ジャンプテーブル 0x494364（10 ケース、末尾に `\r\n` 0xA3D9B0 追記）→ **`mov ecx,[0xB34D90]; mov eax,[ecx]; mov eax,[eax]; call` = [0xB34D90] オブジェクトの vtable[0] 呼び出しで最終出力** [確定(機序)]。
-  判定: **出力先は「[0xB34D90] が指すコールバック/ロガー オブジェクト」経由**。ログファイル/OSM/コンソールのいずれかは [仮説(ロガー系)] で、0xB43104 との関係（= v92 §c-2 の shader declaration 管理オブジェクトと別物）[未特定 → 残点]。直接的な OS ファイル API 呼び出しは本関数内にない [確定]。
+  判定: **出力先は「[0xB34D90] が指すコールバック/ロガー オブジェクト」経由**。ログファイル/OSM/コンソールのいずれかは [仮説(ロガー系)] で、0xB43104 との関係（= v092 §c-2 の shader declaration 管理オブジェクトと別物）[未特定 → 残点]。直接的な OS ファイル API 呼び出しは本関数内にない [確定]。
 
 ### 9-c. opid 0x133 の実行時 dispatcher 走査 — **[確定(観測)] ／ trampoline→impl は [残点]**
 
-- entry82 @0xB0BC18 の raw ダンプ（N7b）= v92 a-1 表と**バイト一致**（+0x18 = 0x50AA20 impl / +0x1C = 0x4FDE30 shared dispatcher）。
+- entry82 @0xB0BC18 の raw ダンプ（N7b）= v092 a-1 表と**バイト一致**（+0x18 = 0x50AA20 impl / +0x1C = 0x4FDE30 shared dispatcher）。
 - 実行時経路（v129_e_probe K2 実測）: VM 取り出しループ（0x4FF904 `lea eax,[ebx + 0xB0AF48]` = テーブル base + idx*0x28）→ entry[+0x10] flag / [+0x12] argc チェック → **`mov ebx,[eax+0x1C]; call ebx` @0x4FF9B9** = entry[+0x1C] 共通 trampoline 呼び出し → FUN_004FDE30（本文 0x4FDE30..、バイトコード列 `[esi+0x40c]` から argc 個の引数を 0xB0A54C 記述子テーブル + 0x4FEEAC ジャンプテーブルでパース）。
   判定: **runtime は「entry → +0x1C trampoline」を必ず経由する**（impl への直接 E8 は存在しない）[確定]。ただし **trampoline 内部から entry[+0x18] impl（0x50AA20）への transfer 位置は未同定**（`call [reg+0x18]` パターン 9 種 + load→call 4 種を 0x4FDE30..0x4FED20 で全走査し 0 件）[未特定 → V143+ 残点]。
 
@@ -284,7 +284,7 @@ FUN_007B8530（台帳なし・無名、BSShaderManager 破棄ルーチン）先�
 | OTHER | 7 | base が別オブジェクト（[edi]/[esi]/[ebx+0x8A0]/0xA28074 等）由来 |
 | 未分類 | 2 | slot#37 (+0x094) / slot#49 (+0x0C4)、prov 未解決 |
 
-判定: v92 の懸念「誤検含み」は**妥当**。真の内部セルフ呼出は **2 スロットのみ** [確定]。
+判定: v092 の懸念「誤検含み」は**妥当**。真の内部セルフ呼出は **2 スロットのみ** [確定]。
 
 ### 9-e. FUN_007B4290 clear path の触发条件 — **[確定]**
 
@@ -308,14 +308,14 @@ FUN_007B8530（台帳なし・無名、BSShaderManager 破棄ルーチン）先�
 
 | # | 項目 | 判定 |
 |---|---|---|
-| (1) | factory→28 クラス対応表 | **[確定]**（§2、v92 §a-5 child 未特定問題を解消） |
+| (1) | factory→28 クラス対応表 | **[確定]**（§2、v092 §a-5 child 未特定問題を解消） |
 | (2) | +0x5E0 ビット &8/&4 | **[確定(機序)]**（8=FVFCaps.PALETTETEXTURES なし / 4=+DONOTSTRIPELEMENTS / 2=DevCaps2>=4）、名称 [仮説]、getter 呼び出し元 [未特定] |
 | (3) | [state+0xFF8] 正体 | **[確定]** = renderer[+0x280]（refcount 付き device 系 wrapper、DeviceWrapper 同一説をポインタ同一性で証明）、クラス名厳密同定 [未特定] |
 | (4) | +0x140/+0x144 呼び出し元・触发 | **[確定(観測)]** = レンダラ初期化 1 回 + シャドウパス中（[+0x200/204]==1 && [+0x20c]==1）限定 |
 | (5) | b42ea5 / case 0 | **[確定]** = Lighting30 許可フラグ（>255 条件で設定）/ case 0 は factory なしの NULL 返却 |
 | (6) | 0x7B8530 arg0=0 | **[確定(機序)]** = 0xB43104+0xB42EB8 のみ解放する軽量経路、静的 caller 0 件 |
 | (7) | renderer gap 50 / state gap 54 tiny getter | **[確定]**（§8 ラベル表、全分類は v129_e_probe (F)） |
-| (8) | v92 残4件 | sentinel 所有者 **[確定]**（静的型レコード系）/ lookup キー **[確定]**（TESObjectExtraData グラフ探索）/ 出力先 **[確定(機序)]**（[0xB34D90] オブジェクト vtable[0]、その正体は [仮説]）/ opid 0x133 runtime **[確定(観測)]**（+0x1C trampoline 経由を実測、trampoline→impl は [残点]）/ self-call 再検証 **[確定]**（真 SELF=2 件）/ clear path **[確定]**（case {8,11,21,24,26}） |
+| (8) | v092 残4件 | sentinel 所有者 **[確定]**（静的型レコード系）/ lookup キー **[確定]**（TESObjectExtraData グラフ探索）/ 出力先 **[確定(機序)]**（[0xB34D90] オブジェクト vtable[0]、その正体は [仮説]）/ opid 0x133 runtime **[確定(観測)]**（+0x1C trampoline 経由を実測、trampoline→impl は [残点]）/ self-call 再検証 **[確定]**（真 SELF=2 件）/ clear path **[確定]**（case {8,11,21,24,26}） |
 
 ### 10-2. Android 移植示唆
 
@@ -323,7 +323,7 @@ FUN_007B8530（台帳なし・無名、BSShaderManager 破棄ルーチン）先�
 2. **3 ゲートグローバル**（b42f48 shader level / b43070 HDR / b42ea5 Lighting30）は起動時のアダプタ能力判定一発で決まる静的設定 → Android では capability チェック 1 回に集約可能（FUN_007b45f0 の `_strnicmp("ati")` 分岐は不要化）。
 3. **[state+0xFF8] フォワーディング**（+0xE4/+0x104/+0x1AC の 3 メソッド群）はデバイス級 dispatch → Vulkan/GLES では device-level dispatch 層（VkDevice ラップ）に集約できる。AddRef/Release 付き wrapper 1 本の差し替えで済む構造。
 4. **+0x140/+0x144 の 2 段ゲート**（フレーム中 && シャドウパス中）は「シャドウ用カメラ切替」ロジックとして移植価値が高い。フラグ 3 本（+0x200/+0x204/+0x20c）の書き手（BeginFrame/EndFrame 系）まで対応表を切れば移植単位が確定する。
-5. **RefreshShaders 経路**（opid 0x133 → trampoline → impl 0x50AA20 → FUN_007B81A0）はホットリロード機構。Android では asset 再ロード + コールバック差替（0xB42E8C パターン、v92 §a-4）を対にすれば同等機能が得られる。
+5. **RefreshShaders 経路**（opid 0x133 → trampoline → impl 0x50AA20 → FUN_007B81A0）はホットリロード機構。Android では asset 再ロード + コールバック差替（0xB42E8C パターン、v092 §a-4）を対にすれば同等機能が得られる。
 6. **軽量 teardown（arg0=0）**: 「テーブル温存の部分解放」パスは設計上再利用可能（GPU device lost 時の再作成で 28 シェーダを守りつつ device wrapper だけ張り替える等）。フル teardown の leak 警告 + assert 出力はログ降格。
 7. **静的型レコード系（0xB4257C 等）**: Gamebryo の IsOfType 連鎖は、Android 版では C++ RTTI/dynamic_cast か独自 TypeId 1 本に置換可能（GetType() getter + 親リンクの 2 ワード構造は極小）。
 
@@ -350,7 +350,7 @@ FUN_007B8530（台帳なし・無名、BSShaderManager 破棄ルーチン）先�
 - **ハーネス**: `probe_harness.py selftest` → **4/4 PASS**（着手時 + 本セッション着手直後の 2 回実行、パス `tmp\re\handover_20261025\scripts\probe_harness.py`）。
 - **(1) の表**: 独立 2 手法（ctor vtable 追跡 v129_a3/a4 vs malloc→ctor→vt 連鎖 v129_03_factdis）が 28/28 一致。v129_a_factories の depth-0 誤帰属は §2-1 の通り解消済み。O1 のジャンプテーブル 27 エントリ全文展開が a4 の case 番号と全一致（case 12/13 のボディ順序がメモリ順と異なるのはテーブル間接のためで矛盾なし）。
 - **(3) の自己訂正**: 途中「state ctor 引数 = &renderer[+0x284]（caps）」という誤読を発見し、P8 で「factory は `push 0x1148` 残し中に `[esp+0x18]`=arg1=renderer を読む」ことを再測して訂正（誤読のままなら inner=[renderer+0x504] となり矛盾）。state サイズ 0x1148 = 0x1018（caps コピー位置）+ 0x130（sizeof D3DCAPS9）で整合。
-- **entry82**: raw ダンプ 40B が v92 a-1 のフィールド表とバイト一致。
+- **entry82**: raw ダンプ 40B が v092 a-1 のフィールド表とバイト一致。
 - **§9-a**: 0xB4257C/0xB42884 の両登録 stub を別関数（FUN_00A0A290）内で実測し、親子関係（NiD3DDefaultShader → NiD3DShader）を双方向から確認。
 - 成果物は本ノート 1 ファイルのみ。docs/・TODO・台帳・git 変更なし。
 

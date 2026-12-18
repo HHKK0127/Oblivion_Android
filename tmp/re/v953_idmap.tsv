@@ -14,7 +14,7 @@ v136	v136	tmp/re/v136_doc_append.md	tmp/re/v136_doc_append.md	keep					yes
 v137	v137	tmp/re/v137_v80_global_residuals.md	tmp/re/v137_v80_global_residuals.md	keep					yes
 v138	v138	tmp/re/v138_b16_alarm_residuals.md	tmp/re/v138_b16_alarm_residuals.md	keep					yes
 v139	v139	tmp/re/v139_b17_table2_residuals.md	tmp/re/v139_b17_table2_residuals.md	keep					yes
-v13	v13	tmp/re/v13_saveinifiles_basetype.md	tmp/re/v13_saveinifiles_basetype.md	keep					yes
+v13	v013	tmp/re/v13_saveinifiles_basetype.md	tmp/re/v013_saveinifiles_basetype.md	zero_pad				zero-pad v13 -> v013 (裁定6)	yes
 v140	v140	tmp/re/v140_e8_66_finalization.md	tmp/re/v140_e8_66_finalization.md	keep					yes
 v141	v141	tmp/re/v141_b19_quest_residuals.md	tmp/re/v141_b19_quest_residuals.md	keep					yes
 v142	v142	tmp/re/v142_s7010_residuals.md	tmp/re/v142_s7010_residuals.md	keep					yes
@@ -23,7 +23,7 @@ v156	v156	tmp/re/v156_tail_band_identity.md	tmp/re/v156_tail_band_identity.md	ke
 v157	v157	tmp/re/v157_runtime_residuals.md	tmp/re/v157_runtime_residuals.md	keep					yes
 v158	v158	tmp/re/v158_slot_opcode_map.md	tmp/re/v158_slot_opcode_map.md	keep					yes
 v159	v159	tmp/re/v159_renderer_residuals.md	tmp/re/v159_renderer_residuals.md	keep					yes
-v15	v15	tmp/re/v15_v20_v22_ledger_audit.md	tmp/re/v15_v20_v22_ledger_audit.md	keep					yes
+v15	v015	tmp/re/v15_v20_v22_ledger_audit.md	tmp/re/v015_v20_v22_ledger_audit.md	zero_pad				zero-pad v15 -> v015 (裁定6)	yes
 v160	v160	tmp/re/v160_ini_log_residuals.md	tmp/re/v160_ini_log_residuals.md	keep					yes
 v161	v161	tmp/re/v161_quest_extra_residuals.md	tmp/re/v161_quest_extra_residuals.md	keep					yes
 v162	v162	tmp/re/v162_gap_residuals.md	tmp/re/v162_gap_residuals.md	keep					yes
@@ -44,7 +44,7 @@ v176	v176	tmp/re/v176_esm_gate_spec2.md	tmp/re/v176_esm_gate_spec2.md	keep					y
 v177	v177	tmp/re/v177_gt_slot_residuals2.md	tmp/re/v177_gt_slot_residuals2.md	keep					yes
 v178	v178	tmp/re/v178_runtime_residuals3.md	tmp/re/v178_runtime_residuals3.md	keep					yes
 v179	v179	tmp/re/v179_csv_crosscheck.md	tmp/re/v179_csv_crosscheck.md	keep					yes
-v17	v17	tmp/re/v17_scripteffect_noop_report.md	tmp/re/v17_scripteffect_noop_report.md	keep					yes
+v17	v017	tmp/re/v17_scripteffect_noop_report.md	tmp/re/v017_scripteffect_noop_report.md	zero_pad				zero-pad v17 -> v017 (裁定6)	yes
 v180	v180	tmp/re/v180_letter_rows_audit.md	tmp/re/v180_letter_rows_audit.md	keep					yes
 v181	v181	tmp/re/v181_esm_integration.md	tmp/re/v181_esm_integration.md	keep					yes
 v182	v182b	tmp/re/v182_asset_integration.A_completed_0748.md	tmp/re/v182b_asset_integration_completed_0748.md	split	b			v182 duplicate group: identical-content pair split, A_completed copy	yes
@@ -59,7 +59,7 @@ v186	v186	tmp/re/v186_havok_ray_pathing.md	tmp/re/v186_havok_ray_pathing.md	keep
 v187	v187	tmp/re/v187_anim_residuals.md	tmp/re/v187_anim_residuals.md	keep					yes
 v188	v188	tmp/re/v188_magic_wave3_residuals.md	tmp/re/v188_magic_wave3_residuals.md	keep					yes
 v189	v189	tmp/re/v189_esm_ledger_residuals.md	tmp/re/v189_esm_ledger_residuals.md	keep					yes
-v18	v18	tmp/re/v18_indirect_report.md	tmp/re/v18_indirect_report.md	keep					yes
+v18	v018	tmp/re/v18_indirect_report.md	tmp/re/v018_indirect_report.md	zero_pad				zero-pad v18 -> v018 (裁定6)	yes
 v190	v190	tmp/re/v190_graphics_residuals.md	tmp/re/v190_graphics_residuals.md	keep					yes
 v191	v191	tmp/re/v191_engine_gameplay_residuals.md	tmp/re/v191_engine_gameplay_residuals.md	keep					yes
 v192	v192	tmp/re/v192_havok_magic_residuals.md	tmp/re/v192_havok_magic_residuals.md	keep					yes
@@ -119,7 +119,7 @@ v246	v246	tmp/re/v246_port_saveslot_residuals2.md	tmp/re/v246_port_saveslot_resi
 v247	v247	tmp/re/v247_process_havok_residuals9.md	tmp/re/v247_process_havok_residuals9.md	keep					yes
 v248	v248	tmp/re/v248_port_saveslot_residuals3.md	tmp/re/v248_port_saveslot_residuals3.md	keep					yes
 v249	v249	tmp/re/v249_process_havok_residuals10.md	tmp/re/v249_process_havok_residuals10.md	keep					yes
-v24	v24	tmp/re/v24_mgef_codes.md	tmp/re/v24_mgef_codes.md	keep					yes
+v24	v024	tmp/re/v24_mgef_codes.md	tmp/re/v024_mgef_codes.md	zero_pad				zero-pad v24 -> v024 (裁定6)	yes
 v250	v250	tmp/re/v250_port_saveslot_residuals4.md	tmp/re/v250_port_saveslot_residuals4.md	keep					yes
 v251	v251	tmp/re/v251_process_havok_residuals11.md	tmp/re/v251_process_havok_residuals11.md	keep					yes
 v253	v253	tmp/re/v253_port_saveslot_residuals5.md	tmp/re/v253_port_saveslot_residuals5.md	keep					yes
@@ -131,7 +131,7 @@ v257	v257	tmp/re/v257_opcode_gt_names13.md	tmp/re/v257_opcode_gt_names13.md	keep
 v258	v258b	tmp/re/v258_docs_re_exe_report_draft2.md	tmp/re/v258b_docs_re_exe_report_draft2.md	split	b			v258 shared targets(82)+topic LOD; doc draft2	yes
 v258	v258a	tmp/re/v258_object_lod_residuals.md	tmp/re/v258a_object_lod_residuals.md	split	a			v258 shared targets(82)+topic LOD; main analysis	yes
 v259	v259	tmp/re/v259_process_havok_residuals13.md	tmp/re/v259_process_havok_residuals13.md	keep					yes
-v25	v25	tmp/re/v25_shutdown_report.md	tmp/re/v25_shutdown_report.md	keep					yes
+v25	v025	tmp/re/v25_shutdown_report.md	tmp/re/v025_shutdown_report.md	zero_pad				zero-pad v25 -> v025 (裁定6)	yes
 v260	v260	tmp/re/v260_lod_matrix_consumer.md	tmp/re/v260_lod_matrix_consumer.md	keep					yes
 v261	v261	tmp/re/v261_clas_service_flags.md	tmp/re/v261_clas_service_flags.md	keep					yes
 v262	v262	tmp/re/v262_barter_pricing.md	tmp/re/v262_barter_pricing.md	keep					yes
@@ -176,7 +176,7 @@ v296	v296	tmp/re/v296_v283_v288_approval_materials.md	tmp/re/v296_v283_v288_appr
 v297	v297	tmp/re/v297_changeflags_ledger_bundle.md	tmp/re/v297_changeflags_ledger_bundle.md	keep					yes
 v298	v298	tmp/re/v298_ini_registration_bundle.md	tmp/re/v298_ini_registration_bundle.md	keep					yes
 v299	v299	tmp/re/v299_pending_mask_setter.md	tmp/re/v299_pending_mask_setter.md	keep					yes
-v29	v29	tmp/re/v29_iat_report.md	tmp/re/v29_iat_report.md	keep					yes
+v29	v029	tmp/re/v29_iat_report.md	tmp/re/v029_iat_report.md	zero_pad				zero-pad v29 -> v029 (裁定6)	yes
 v300	v300	tmp/re/v300_ini_three_layer_bundle.md	tmp/re/v300_ini_three_layer_bundle.md	keep					yes
 v301	v301	tmp/re/v301_micro_residuals_bundle.md	tmp/re/v301_micro_residuals_bundle.md	keep					yes
 v302	v302	tmp/re/v302_array_index_domain.md	tmp/re/v302_array_index_domain.md	keep					yes
@@ -197,7 +197,7 @@ v316	v316	tmp/re/v316_v313_residuals.md	tmp/re/v316_v313_residuals.md	keep					y
 v317	v317	tmp/re/v317_v315_residuals.md	tmp/re/v317_v315_residuals.md	keep					yes
 v318	v318	tmp/re/v318_v314_residuals.md	tmp/re/v318_v314_residuals.md	keep					yes
 v319	v319	tmp/re/v319_v317_static_residuals.md	tmp/re/v319_v317_static_residuals.md	keep					yes
-v31	v31	tmp/re/v31_medt_deadcode.md	tmp/re/v31_medt_deadcode.md	keep					yes
+v31	v031	tmp/re/v31_medt_deadcode.md	tmp/re/v031_medt_deadcode.md	zero_pad				zero-pad v31 -> v031 (裁定6)	yes
 v320	v320	tmp/re/v320_ess_dynamic_phaseA.md	tmp/re/v320_ess_dynamic_phaseA.md	keep					yes
 v321	v321	tmp/re/v321_v318_next_bundle_H.md	tmp/re/v321_v318_next_bundle_H.md	keep					yes
 v322	v322	tmp/re/v322_v316_v320_next_bundle_I.md	tmp/re/v322_v316_v320_next_bundle_I.md	keep					yes
@@ -208,7 +208,7 @@ v326	v326	tmp/re/v326_v322_residuals.md	tmp/re/v326_v322_residuals.md	keep					y
 v327	v327	tmp/re/v327_v324_residuals_ruling.md	tmp/re/v327_v324_residuals_ruling.md	keep					yes
 v328	v328	tmp/re/v328_ess_phaseB_ruling.md	tmp/re/v328_ess_phaseB_ruling.md	keep					yes
 v329	v329	tmp/re/v329_v323_residuals.md	tmp/re/v329_v323_residuals.md	keep					yes
-v32	v32	tmp/re/v32_esm_efid_report.md	tmp/re/v32_esm_efid_report.md	keep					yes
+v32	v032	tmp/re/v32_esm_efid_report.md	tmp/re/v032_esm_efid_report.md	zero_pad				zero-pad v32 -> v032 (裁定6)	yes
 v330	v330	tmp/re/v330_v325_next_bundle_Q_ruling.md	tmp/re/v330_v325_next_bundle_Q_ruling.md	keep					yes
 v331	v331	tmp/re/v331_v327_residuals_ruling.md	tmp/re/v331_v327_residuals_ruling.md	keep					yes
 v334	v334	tmp/re/v334_ess_next_bundle_T_ruling.md	tmp/re/v334_ess_next_bundle_T_ruling.md	keep					yes
@@ -239,7 +239,7 @@ v356	v356	tmp/re/v356_pass2_tail0_loadside_ruling.md	tmp/re/v356_pass2_tail0_loa
 v357	v357	tmp/re/v357_named5_ruling.md	tmp/re/v357_named5_ruling.md	keep					yes
 v358	v358	tmp/re/v358_bundle5_bss_nidx9_ruling.md	tmp/re/v358_bundle5_bss_nidx9_ruling.md	keep					yes
 v359	v359	tmp/re/v359_gridcellarray_ruling.md	tmp/re/v359_gridcellarray_ruling.md	keep					yes
-v35	v35	tmp/re/v35_mgef_code_report.md	tmp/re/v35_mgef_code_report.md	keep					yes
+v35	v035	tmp/re/v35_mgef_code_report.md	tmp/re/v035_mgef_code_report.md	zero_pad				zero-pad v35 -> v035 (裁定6)	yes
 v360	v360	tmp/re/v360_writer_flags_tail_ruling.md	tmp/re/v360_writer_flags_tail_ruling.md	keep					yes
 v361	v361	tmp/re/v361_nidx9_deviceflag_ruling.md	tmp/re/v361_nidx9_deviceflag_ruling.md	keep					yes
 v362	v362	tmp/re/v362_lowresiduals_bundle_ruling.md	tmp/re/v362_lowresiduals_bundle_ruling.md	keep					yes
@@ -270,7 +270,7 @@ v386	v386	tmp/re/v386_blockflag_priority_ruling.md	tmp/re/v386_blockflag_priorit
 v387	v387	tmp/re/v387_offset_field_ruling.md	tmp/re/v387_offset_field_ruling.md	keep					yes
 v388	v388	tmp/re/v388_seq_fields_ruling.md	tmp/re/v388_seq_fields_ruling.md	keep					yes
 v389	v389	tmp/re/v389_setadd_ruling.md	tmp/re/v389_setadd_ruling.md	keep					yes
-v38	v38	tmp/re/v38_413a90_branches.md	tmp/re/v38_413a90_branches.md	keep					yes
+v38	v038	tmp/re/v38_413a90_branches.md	tmp/re/v038_413a90_branches.md	zero_pad				zero-pad v38 -> v038 (裁定6)	yes
 v390	v390	tmp/re/v390_timeremap_ruling.md	tmp/re/v390_timeremap_ruling.md	keep					yes
 v391	v391	tmp/re/v391_morph_flag_ruling.md	tmp/re/v391_morph_flag_ruling.md	keep					yes
 v392	v392	tmp/re/v392_blend_bridge_ruling.md	tmp/re/v392_blend_bridge_ruling.md	keep					yes
@@ -281,8 +281,8 @@ v396	v396	tmp/re/v396_playgroup_ruling.md	tmp/re/v396_playgroup_ruling.md	keep		
 v397	v397	tmp/re/v397_sweep_this_ruling.md	tmp/re/v397_sweep_this_ruling.md	keep					yes
 v398	v398	tmp/re/v398_slot6_clone_ruling.md	tmp/re/v398_slot6_clone_ruling.md	keep					yes
 v399	v399	tmp/re/v399_base_copy_ruling.md	tmp/re/v399_base_copy_ruling.md	keep					yes
-v39	v39	tmp/re/v39_exe_only_codes.md	tmp/re/v39_exe_only_codes.md	keep					yes
-v3	v3	tmp/re/v3_audit_report.md	tmp/re/v3_audit_report.md	keep					yes
+v39	v039	tmp/re/v39_exe_only_codes.md	tmp/re/v039_exe_only_codes.md	zero_pad				zero-pad v39 -> v039 (裁定6)	yes
+v3	v003	tmp/re/v3_audit_report.md	tmp/re/v003_audit_report.md	zero_pad				zero-pad v3 -> v003 (裁定6)	yes
 v400	v400	tmp/re/v400_blockflag_supply_ruling.md	tmp/re/v400_blockflag_supply_ruling.md	keep					yes
 v401	v401	tmp/re/v401_block_ctor_ruling.md	tmp/re/v401_block_ctor_ruling.md	keep					yes
 v402	v402	tmp/re/v402_sequence_dump_ruling.md	tmp/re/v402_sequence_dump_ruling.md	keep					yes
@@ -293,7 +293,7 @@ v406	v406	tmp/re/v406_clas_specialization_ruling.md	tmp/re/v406_clas_specializat
 v407	v407	tmp/re/v407_st1_origin_ruling.md	tmp/re/v407_st1_origin_ruling.md	keep					yes
 v408	v408	tmp/re/v408_lockdepth_ruling.md	tmp/re/v408_lockdepth_ruling.md	keep					yes
 v409	v409	tmp/re/v409_increment_api_ruling.md	tmp/re/v409_increment_api_ruling.md	keep					yes
-v40	v40	tmp/re/v40_shader_level.md	tmp/re/v40_shader_level.md	keep					yes
+v40	v040	tmp/re/v40_shader_level.md	tmp/re/v040_shader_level.md	zero_pad				zero-pad v40 -> v040 (裁定6)	yes
 v410	v410	tmp/re/v410_skill_writers_ruling.md	tmp/re/v410_skill_writers_ruling.md	keep					yes
 v411	v411	tmp/re/v411_attr_bonus_ruling.md	tmp/re/v411_attr_bonus_ruling.md	keep					yes
 v412	v412	tmp/re/v412_iVar10_source_ruling.md	tmp/re/v412_iVar10_source_ruling.md	keep					yes
@@ -304,7 +304,7 @@ v416	v416	tmp/re/v416_map_lookup_ruling.md	tmp/re/v416_map_lookup_ruling.md	keep
 v417	v417	tmp/re/v417_b3cd7c_ruling.md	tmp/re/v417_b3cd7c_ruling.md	keep					yes
 v418	v418	tmp/re/v418_b3cd7c_type_ruling.md	tmp/re/v418_b3cd7c_type_ruling.md	keep					yes
 v419	v419	tmp/re/v419_b3cd7c_descriptor_ruling.md	tmp/re/v419_b3cd7c_descriptor_ruling.md	keep					yes
-v41	v41	tmp/re/v41_effect_display_name_spec.md	tmp/re/v41_effect_display_name_spec.md	keep					yes
+v41	v041	tmp/re/v41_effect_display_name_spec.md	tmp/re/v041_effect_display_name_spec.md	zero_pad				zero-pad v41 -> v041 (裁定6)	yes
 v420	v420	tmp/re/v420_palette_stream_ruling.md	tmp/re/v420_palette_stream_ruling.md	keep					yes
 v421	v421	tmp/re/v421_type_identity_ruling.md	tmp/re/v421_type_identity_ruling.md	keep					yes
 v422	v422	tmp/re/v422_property_reader_ruling.md	tmp/re/v422_property_reader_ruling.md	keep					yes
@@ -315,7 +315,7 @@ v426	v426	tmp/re/v426_wrapper_ctor_ruling.md	tmp/re/v426_wrapper_ctor_ruling.md	
 v427	v427	tmp/re/v427_av_table_ruling.md	tmp/re/v427_av_table_ruling.md	keep					yes
 v428	v428	tmp/re/v428_av_table_ext_ruling.md	tmp/re/v428_av_table_ext_ruling.md	keep					yes
 v429	v429	tmp/re/v429_av_table_end_ruling.md	tmp/re/v429_av_table_end_ruling.md	keep					yes
-v42	v42	tmp/re/v42_register_thresholds.md	tmp/re/v42_register_thresholds.md	keep					yes
+v42	v042	tmp/re/v42_register_thresholds.md	tmp/re/v042_register_thresholds.md	zero_pad				zero-pad v42 -> v042 (裁定6)	yes
 v430	v430	tmp/re/v430_keyword_table_ruling.md	tmp/re/v430_keyword_table_ruling.md	keep					yes
 v431	v431	tmp/re/v431_keyword_consumer_ruling.md	tmp/re/v431_keyword_consumer_ruling.md	keep					yes
 v432	v432	tmp/re/v432_keyword_lookup_ruling.md	tmp/re/v432_keyword_lookup_ruling.md	keep					yes
@@ -336,7 +336,7 @@ v446	v446	tmp/re/v446_ffsplit_ruling.md	tmp/re/v446_ffsplit_ruling.md	keep					y
 v447	v447	tmp/re/v447_av_level_ruling.md	tmp/re/v447_av_level_ruling.md	keep					yes
 v448	v448	tmp/re/v448_level_bonus_ruling.md	tmp/re/v448_level_bonus_ruling.md	keep					yes
 v449	v449	tmp/re/v449_player_writer_ruling.md	tmp/re/v449_player_writer_ruling.md	keep					yes
-v44	v44	tmp/re/v44_4028d0_memory_api.md	tmp/re/v44_4028d0_memory_api.md	keep					yes
+v44	v044	tmp/re/v44_4028d0_memory_api.md	tmp/re/v044_4028d0_memory_api.md	zero_pad				zero-pad v44 -> v044 (裁定6)	yes
 v450	v450	tmp/re/v450_loadgame_av_ruling.md	tmp/re/v450_loadgame_av_ruling.md	keep					yes
 v451	v451	tmp/re/v451_disp_census_ruling.md	tmp/re/v451_disp_census_ruling.md	keep					yes
 v452	v452	tmp/re/v452_gap_census_ruling.md	tmp/re/v452_gap_census_ruling.md	keep					yes
@@ -357,7 +357,7 @@ v466	v466	tmp/re/v466_id4c_float_ruling.md	tmp/re/v466_id4c_float_ruling.md	keep
 v467	v467	tmp/re/v467_id4c_consumer_ruling.md	tmp/re/v467_id4c_consumer_ruling.md	keep					yes
 v468	v468	tmp/re/v468_id4c_set_ruling.md	tmp/re/v468_id4c_set_ruling.md	keep					yes
 v469	v469	tmp/re/v469_coeff_singleton_ruling.md	tmp/re/v469_coeff_singleton_ruling.md	keep					yes
-v46	v46	tmp/re/v46_god_calls_only.md	tmp/re/v46_god_calls_only.md	keep					yes
+v46	v046	tmp/re/v46_god_calls_only.md	tmp/re/v046_god_calls_only.md	zero_pad				zero-pad v46 -> v046 (裁定6)	yes
 v470	v470	tmp/re/v470_stat_singleton_ruling.md	tmp/re/v470_stat_singleton_ruling.md	keep					yes
 v471	v471	tmp/re/v471_singletons_setter_ruling.md	tmp/re/v471_singletons_setter_ruling.md	keep					yes
 v472	v472	tmp/re/v472_bit11_flag_ruling.md	tmp/re/v472_bit11_flag_ruling.md	keep					yes
@@ -368,7 +368,7 @@ v476	v476	tmp/re/v476_getter_predicate_ruling.md	tmp/re/v476_getter_predicate_ru
 v477	v477	tmp/re/v477_form64_lineage_ruling.md	tmp/re/v477_form64_lineage_ruling.md	keep					yes
 v478	v478	tmp/re/v478_northmarker_ruling.md	tmp/re/v478_northmarker_ruling.md	keep					yes
 v479	v479	tmp/re/v479_cell_list_ruling.md	tmp/re/v479_cell_list_ruling.md	keep					yes
-v47	v47	tmp/re/v47_string_type_spec.md	tmp/re/v47_string_type_spec.md	keep					yes
+v47	v047	tmp/re/v47_string_type_spec.md	tmp/re/v047_string_type_spec.md	zero_pad				zero-pad v47 -> v047 (裁定6)	yes
 v480	v480	tmp/re/v480_slot170_getter_ruling.md	tmp/re/v480_slot170_getter_ruling.md	keep					yes
 v481	v481	tmp/re/v481_linked104_ruling.md	tmp/re/v481_linked104_ruling.md	keep					yes
 v482	v482	tmp/re/v482_validate_donor_ruling.md	tmp/re/v482_validate_donor_ruling.md	keep					yes
@@ -379,7 +379,7 @@ v486	v486	tmp/re/v486_record_reader_ruling.md	tmp/re/v486_record_reader_ruling.m
 v487	v487	tmp/re/v487_gamesetting_refr_ruling.md	tmp/re/v487_gamesetting_refr_ruling.md	keep					yes
 v488	v488	tmp/re/v488_thunk_census_ruling.md	tmp/re/v488_thunk_census_ruling.md	keep					yes
 v489	v489	tmp/re/v489_bit5_iclass_ruling.md	tmp/re/v489_bit5_iclass_ruling.md	keep					yes
-v48	v48	tmp/re/v48_av_names_initializer.md	tmp/re/v48_av_names_initializer.md	keep					yes
+v48	v048	tmp/re/v48_av_names_initializer.md	tmp/re/v048_av_names_initializer.md	zero_pad				zero-pad v48 -> v048 (裁定6)	yes
 v490	v490	tmp/re/v490_key_table_ruling.md	tmp/re/v490_key_table_ruling.md	keep					yes
 v491	v491	tmp/re/v491_gamesettings_table.md	tmp/re/v491_gamesettings_table.md	keep					yes
 v491	v963	tmp/re/v491_wrapper_ledger_ruling.md	tmp/re/v963_wrapper_ledger_ruling.md	collision		v491	v491	collision: 0 shared targets; keeper=v491_gamesettings_table	yes
@@ -391,7 +391,7 @@ v496	v496	tmp/re/v496_list_lookup_ruling.md	tmp/re/v496_list_lookup_ruling.md	ke
 v497	v497	tmp/re/v497_player_flags_ruling.md	tmp/re/v497_player_flags_ruling.md	keep					yes
 v498	v498	tmp/re/v498_bit24_lock_ruling.md	tmp/re/v498_bit24_lock_ruling.md	keep					yes
 v499	v499	tmp/re/v499_lock_pair_ruling.md	tmp/re/v499_lock_pair_ruling.md	keep					yes
-v49	v49	tmp/re/v49_registry_type.md	tmp/re/v49_registry_type.md	keep					yes
+v49	v049	tmp/re/v49_registry_type.md	tmp/re/v049_registry_type.md	zero_pad				zero-pad v49 -> v049 (裁定6)	yes
 -	x005	tmp/re/v4v9_unresolved_report.md	tmp/re/x005_v4v9_unresolved_report.md	legacy				legacy vNNN-less file renamed to x-series	yes
 v500	v500	tmp/re/v500_release_count_ruling.md	tmp/re/v500_release_count_ruling.md	keep					yes
 v501	v501	tmp/re/v501_havok_map_ruling.md	tmp/re/v501_havok_map_ruling.md	keep					yes
@@ -403,7 +403,7 @@ v506	v506	tmp/re/v506_node_layout_ruling.md	tmp/re/v506_node_layout_ruling.md	ke
 v507	v507	tmp/re/v507_node_bits_ruling.md	tmp/re/v507_node_bits_ruling.md	keep					yes
 v508	v508	tmp/re/v508_dtor_candidate_ruling.md	tmp/re/v508_dtor_candidate_ruling.md	keep					yes
 v509	v509	tmp/re/v509_reset_verdict_ruling.md	tmp/re/v509_reset_verdict_ruling.md	keep					yes
-v50	v50	tmp/re/v50_vampire_unregistered.md	tmp/re/v50_vampire_unregistered.md	keep					yes
+v50	v050	tmp/re/v50_vampire_unregistered.md	tmp/re/v050_vampire_unregistered.md	zero_pad				zero-pad v50 -> v050 (裁定6)	yes
 v510	v510	tmp/re/v510_iat_math_table_ruling.md	tmp/re/v510_iat_math_table_ruling.md	keep					yes
 v511	v511	tmp/re/v511_set_replace_iat_ruling.md	tmp/re/v511_set_replace_iat_ruling.md	keep					yes
 v512	v512	tmp/re/v512_ffid_bit14_ruling.md	tmp/re/v512_ffid_bit14_ruling.md	keep					yes
@@ -414,7 +414,7 @@ v516	v516	tmp/re/v516_tesform_once_ruling.md	tmp/re/v516_tesform_once_ruling.md	
 v517	v517	tmp/re/v517_ctor_complete_ruling.md	tmp/re/v517_ctor_complete_ruling.md	keep					yes
 v518	v518	tmp/re/v518_current_id_ruling.md	tmp/re/v518_current_id_ruling.md	keep					yes
 v519	v519	tmp/re/v519_allocator_mask_ruling.md	tmp/re/v519_allocator_mask_ruling.md	keep					yes
-v51	v51	tmp/re/v51_inisettings_spec.md	tmp/re/v51_inisettings_spec.md	keep					yes
+v51	v051	tmp/re/v51_inisettings_spec.md	tmp/re/v051_inisettings_spec.md	zero_pad				zero-pad v51 -> v051 (裁定6)	yes
 v520	v520	tmp/re/v520_removeextra_ruling.md	tmp/re/v520_removeextra_ruling.md	keep					yes
 v521	v521	tmp/re/v521_registry_map_ruling.md	tmp/re/v521_registry_map_ruling.md	keep					yes
 v522	v522	tmp/re/v522_hash_compare_ruling.md	tmp/re/v522_hash_compare_ruling.md	keep					yes
@@ -455,7 +455,7 @@ v556	v556	tmp/re/v556_stringclass_niarray_ruling.md	tmp/re/v556_stringclass_niar
 v557	v557	tmp/re/v557_title_video_ruling.md	tmp/re/v557_title_video_ruling.md	keep					yes
 v558	v558	tmp/re/v558_racesexmenu_pages_ruling.md	tmp/re/v558_racesexmenu_pages_ruling.md	keep					yes
 v559	v559	tmp/re/v559_statsmenu_tabs_ruling.md	tmp/re/v559_statsmenu_tabs_ruling.md	keep					yes
-v55	v55	tmp/re/v55_gmst_override_path.md	tmp/re/v55_gmst_override_path.md	keep					yes
+v55	v055	tmp/re/v55_gmst_override_path.md	tmp/re/v055_gmst_override_path.md	zero_pad				zero-pad v55 -> v055 (裁定6)	yes
 v560	v560	tmp/re/v560_u1_residuals_ruling.md	tmp/re/v560_u1_residuals_ruling.md	keep					yes
 v561	v561	tmp/re/v561_u5_done_button_ruling.md	tmp/re/v561_u5_done_button_ruling.md	keep					yes
 v562	v562	tmp/re/v562_u6_u4_assets_topleft_ruling.md	tmp/re/v562_u6_u4_assets_topleft_ruling.md	keep					yes
@@ -475,7 +475,7 @@ v576	v576	tmp/re/v576_entity_mechanism_and_open_contradiction_ruling.md	tmp/re/v
 v577	v577	tmp/re/v577_fa2_jmp_and_ff2_complete_ruling.md	tmp/re/v577_fa2_jmp_and_ff2_complete_ruling.md	keep					yes
 v578	v578	tmp/re/v578_open_negative_seven_systems_ruling.md	tmp/re/v578_open_negative_seven_systems_ruling.md	keep					yes
 v579	v579	tmp/re/v579_587b20_floatid_ruling.md	tmp/re/v579_587b20_floatid_ruling.md	keep					yes
-v57	v57	tmp/re/v57_settings_unified_spec.md	tmp/re/v57_settings_unified_spec.md	keep					yes
+v57	v057	tmp/re/v57_settings_unified_spec.md	tmp/re/v057_settings_unified_spec.md	zero_pad				zero-pad v57 -> v057 (裁定6)	yes
 v580	v580	tmp/re/v580_open_eighth_system_ruling.md	tmp/re/v580_open_eighth_system_ruling.md	keep					yes
 v581	v581	tmp/re/v581_third_path_ruling.md	tmp/re/v581_third_path_ruling.md	keep					yes
 v582	v582	tmp/re/v582_command_chain_ruling.md	tmp/re/v582_command_chain_ruling.md	keep					yes
@@ -486,7 +486,7 @@ v586	v586	tmp/re/v586_laneC_reconcile_ruling.md	tmp/re/v586_laneC_reconcile_ruli
 v587	v587	tmp/re/v587_dialog_response_writer_ruling.md	tmp/re/v587_dialog_response_writer_ruling.md	keep					yes
 v588	v588	tmp/re/v588_messagemenu_notify_ruling.md	tmp/re/v588_messagemenu_notify_ruling.md	keep					yes
 v589	v589	tmp/re/v589_laneB_notify_dispatch_ruling.md	tmp/re/v589_laneB_notify_dispatch_ruling.md	keep					yes
-v58	v58	tmp/re/v58_ledger_generator_recovery.md	tmp/re/v58_ledger_generator_recovery.md	keep					yes
+v58	v058	tmp/re/v58_ledger_generator_recovery.md	tmp/re/v058_ledger_generator_recovery.md	zero_pad				zero-pad v58 -> v058 (裁定6)	yes
 v590	v590	tmp/re/v590_id98_loop_survey_ruling.md	tmp/re/v590_id98_loop_survey_ruling.md	keep					yes
 v591	v591	tmp/re/v591_notify_heuristic_negative_ruling.md	tmp/re/v591_notify_heuristic_negative_ruling.md	keep					yes
 v592	v592	tmp/re/v592_dialog_flag_origin_ruling.md	tmp/re/v592_dialog_flag_origin_ruling.md	keep					yes
@@ -497,8 +497,8 @@ v596	v596	tmp/re/v596_u10_screen_virtual_resolution_ruling.md	tmp/re/v596_u10_sc
 v597	v597	tmp/re/v597_u11_loadingmenu_trait_suppliers_ruling.md	tmp/re/v597_u11_loadingmenu_trait_suppliers_ruling.md	keep					yes
 v598	v598	tmp/re/v598_u12_intro_movie_playback_ruling.md	tmp/re/v598_u12_intro_movie_playback_ruling.md	keep					yes
 v599	v599	tmp/re/v599_u10_u11_u12_residuals_ruling.md	tmp/re/v599_u10_u11_u12_residuals_ruling.md	keep					yes
-v59	v59	tmp/re/v59_key_count_diff.md	tmp/re/v59_key_count_diff.md	keep					yes
-v5	v5	tmp/re/v5_ghidra_gaps_report.md	tmp/re/v5_ghidra_gaps_report.md	keep					yes
+v59	v059	tmp/re/v59_key_count_diff.md	tmp/re/v059_key_count_diff.md	zero_pad				zero-pad v59 -> v059 (裁定6)	yes
+v5	v005	tmp/re/v5_ghidra_gaps_report.md	tmp/re/v005_ghidra_gaps_report.md	zero_pad				zero-pad v5 -> v005 (裁定6)	yes
 v600	v600	tmp/re/v600_input_state_mouse_renderbuf_ruling.md	tmp/re/v600_input_state_mouse_renderbuf_ruling.md	keep					yes
 v601	v601	tmp/re/v601_dinput_device_kinds_ruling.md	tmp/re/v601_dinput_device_kinds_ruling.md	keep					yes
 v602	v602	tmp/re/v602_mid_residuals_bundle_ruling.md	tmp/re/v602_mid_residuals_bundle_ruling.md	keep					yes
@@ -509,7 +509,7 @@ v606	v606	tmp/re/v606_menu_open_notify_residuals_ruling.md	tmp/re/v606_menu_open
 v607	v607	tmp/re/v607_u_handoffA_movie_fit_geometry_ruling.md	tmp/re/v607_u_handoffA_movie_fit_geometry_ruling.md	keep					yes
 v608	v608	tmp/re/v608_u_handoffB_loadingmenu_loader_ruling.md	tmp/re/v608_u_handoffB_loadingmenu_loader_ruling.md	keep					yes
 v609	v609	tmp/re/v609_u_handoffC_racesexmenu_input_ruling.md	tmp/re/v609_u_handoffC_racesexmenu_input_ruling.md	keep					yes
-v60	v60	tmp/re/v60_esm_only_keys.md	tmp/re/v60_esm_only_keys.md	keep					yes
+v60	v060	tmp/re/v60_esm_only_keys.md	tmp/re/v060_esm_only_keys.md	zero_pad				zero-pad v60 -> v060 (裁定6)	yes
 v610	v610	tmp/re/v610_racesexmenu_page_rows_ruling.md	tmp/re/v610_racesexmenu_page_rows_ruling.md	keep					yes
 v611	v611	tmp/re/v611_obng_crosscheck_ruling.md	tmp/re/v611_obng_crosscheck_ruling.md	keep					yes
 v612	v612	tmp/re/v612_obvr_compendium_crosscheck_ruling.md	tmp/re/v612_obvr_compendium_crosscheck_ruling.md	keep					yes
@@ -520,7 +520,7 @@ v616	v616	tmp/re/v616_v615_self_correction_user0_read_ruling.md	tmp/re/v616_v615
 v617	v617	tmp/re/v617_v616_1_user0_writers_ruling.md	tmp/re/v617_v616_1_user0_writers_ruling.md	keep					yes
 v618	v618	tmp/re/v618_review_8points_fcomp_setter_names_ruling.md	tmp/re/v618_review_8points_fcomp_setter_names_ruling.md	keep					yes
 v619	v619	tmp/re/v619_user0_writers_155_and_2p0_sites_ruling.md	tmp/re/v619_user0_writers_155_and_2p0_sites_ruling.md	keep					yes
-v61	v61	tmp/re/v61_headless_relabel.md	tmp/re/v61_headless_relabel.md	keep					yes
+v61	v061	tmp/re/v61_headless_relabel.md	tmp/re/v061_headless_relabel.md	zero_pad				zero-pad v61 -> v061 (裁定6)	yes
 v620	v620	tmp/re/v620_user0_155_confirmed_fld_form_ruling.md	tmp/re/v620_user0_155_confirmed_fld_form_ruling.md	keep					yes
 v621	v621	tmp/re/v621_589980_delete_and_5c3440_gettile_ruling.md	tmp/re/v621_589980_delete_and_5c3440_gettile_ruling.md	keep					yes
 v622	v622	tmp/re/v622_v621_1_to_5_and_v619_1_ruling.md	tmp/re/v622_v621_1_to_5_and_v619_1_ruling.md	keep					yes
@@ -531,7 +531,7 @@ v626	v626	tmp/re/v626_139_dynamic_depth_gate_counter200_ruling.md	tmp/re/v626_13
 v627	v627	tmp/re/v627_pane_index_names_items_ruling.md	tmp/re/v627_pane_index_names_items_ruling.md	keep					yes
 v628	v628	tmp/re/v628_v625_1_arg_mapping_ruling.md	tmp/re/v628_v625_1_arg_mapping_ruling.md	keep					yes
 v629	v629	tmp/re/v629_v628_1_pane_id_ruling.md	tmp/re/v629_v628_1_pane_id_ruling.md	keep					yes
-v62	v62	tmp/re/v62_v59_residuals.md	tmp/re/v62_v59_residuals.md	keep					yes
+v62	v062	tmp/re/v62_v59_residuals.md	tmp/re/v062_v59_residuals.md	zero_pad				zero-pad v62 -> v062 (裁定6)	yes
 v630	v630	tmp/re/v630_generator_increments_90_94_sweep_ruling.md	tmp/re/v630_generator_increments_90_94_sweep_ruling.md	keep					yes
 v631	v631	tmp/re/v631_v630_1_index_sources_94_readers_ruling.md	tmp/re/v631_v630_1_index_sources_94_readers_ruling.md	keep					yes
 v632	v632	tmp/re/v632_pane_attribution_arg1_94_readers_ruling.md	tmp/re/v632_pane_attribution_arg1_94_readers_ruling.md	keep					yes
@@ -547,7 +547,7 @@ v638	v638b	tmp/re/v638_hair_eye_esm_counts_supplement.md	tmp/re/v638b_hair_eye_e
 v638	v638a	tmp/re/v638_hair_eye_source_ruling.md	tmp/re/v638a_hair_eye_source_ruling.md	split	a			v638 hair/eye pair shared targets(4)+same topic; source ruling	yes
 v638	v967	tmp/re/v638_menu_slot_usage_order_ruling.md	tmp/re/v967_menu_slot_usage_order_ruling.md	collision		v638	v638	collision: different topic from v638 hair/eye pair	yes
 v639	v639	tmp/re/v639_id_semantics_text_labels_ruling.md	tmp/re/v639_id_semantics_text_labels_ruling.md	keep					yes
-v63	v63	tmp/re/v63_settings_vtable_attribution.md	tmp/re/v63_settings_vtable_attribution.md	keep					yes
+v63	v063	tmp/re/v63_settings_vtable_attribution.md	tmp/re/v063_settings_vtable_attribution.md	zero_pad				zero-pad v63 -> v063 (裁定6)	yes
 v640	v640a	tmp/re/v640_item_labels.md	tmp/re/v640a_item_labels.md	split	a			v640 shared targets(2)+topic 118 item labels; label table	yes
 v640	v640b	tmp/re/v640_registry_labels_text_ruling.md	tmp/re/v640b_registry_labels_text_ruling.md	split	b			v640 shared targets(2)+topic 118 item labels; registry ruling	yes
 v641	v641	tmp/re/v641_handleclick_sites_ruling.md	tmp/re/v641_handleclick_sites_ruling.md	keep					yes
@@ -559,7 +559,7 @@ v646	v646	tmp/re/v646_page_switch_commit_ruling.md	tmp/re/v646_page_switch_commi
 v647	v647	tmp/re/v647_commit_panex_group_ruling.md	tmp/re/v647_commit_panex_group_ruling.md	keep					yes
 v648	v648	tmp/re/v648_individual_handlers_family_ruling.md	tmp/re/v648_individual_handlers_family_ruling.md	keep					yes
 v649	v649	tmp/re/v649_family_sites_constants_chain_ruling.md	tmp/re/v649_family_sites_constants_chain_ruling.md	keep					yes
-v64	v64	tmp/re/v64_section7_remaining.md	tmp/re/v64_section7_remaining.md	keep					yes
+v64	v064	tmp/re/v64_section7_remaining.md	tmp/re/v064_section7_remaining.md	zero_pad				zero-pad v64 -> v064 (裁定6)	yes
 v651	v651	tmp/re/v651_precheck_all_baseline_ruling.md	tmp/re/v651_precheck_all_baseline_ruling.md	keep					yes
 v660	v660	tmp/re/v660_random_reset_eyes_race_ruling.md	tmp/re/v660_random_reset_eyes_race_ruling.md	keep					yes
 v661	v661	tmp/re/v661_attribute_skill_rows.md	tmp/re/v661_attribute_skill_rows.md	keep					yes
@@ -571,7 +571,7 @@ v666	v666	tmp/re/v666_hair_eye_apply_path.md	tmp/re/v666_hair_eye_apply_path.md	
 v667	v667	tmp/re/v667_wrap_break_rule.md	tmp/re/v667_wrap_break_rule.md	keep					yes
 v668	v668	tmp/re/v668_skillsmenu_scope.md	tmp/re/v668_skillsmenu_scope.md	keep					yes
 v669	v669	tmp/re/v669_race_dnam.md	tmp/re/v669_race_dnam.md	keep					yes
-v66	v66	tmp/re/v66_v68_findings.md	tmp/re/v66_v68_findings.md	keep					yes
+v66	v066	tmp/re/v66_v68_findings.md	tmp/re/v066_v68_findings.md	zero_pad				zero-pad v66 -> v066 (裁定6)	yes
 v670	v670	tmp/re/v670_hair_list_build.md	tmp/re/v670_hair_list_build.md	keep					yes
 v671	v671	tmp/re/v671_eye_default.md	tmp/re/v671_eye_default.md	keep					yes
 v672	v672	tmp/re/v672_scale_0439.md	tmp/re/v672_scale_0439.md	keep					yes
@@ -582,7 +582,7 @@ v676	v676	tmp/re/v676_toggle_parts.md	tmp/re/v676_toggle_parts.md	keep					yes
 v677	v677	tmp/re/v677_toggle_value_text.md	tmp/re/v677_toggle_value_text.md	keep					yes
 v678	v678	tmp/re/v678_skillsmenu_rows.md	tmp/re/v678_skillsmenu_rows.md	keep					yes
 v679	v679	tmp/re/v679_wrap_rules.md	tmp/re/v679_wrap_rules.md	keep					yes
-v67	v67	tmp/re/v67_v74_memory_api_findings.md	tmp/re/v67_v74_memory_api_findings.md	keep					yes
+v67	v067	tmp/re/v67_v74_memory_api_findings.md	tmp/re/v067_v74_memory_api_findings.md	zero_pad				zero-pad v67 -> v067 (裁定6)	yes
 v681	v681	tmp/re/v681_rect_alpha_border.md	tmp/re/v681_rect_alpha_border.md	keep					yes
 v683	v683	tmp/re/v683_mouseover_any.md	tmp/re/v683_mouseover_any.md	keep					yes
 v684	v684	tmp/re/v684_slider_drag.md	tmp/re/v684_slider_drag.md	keep					yes
@@ -599,7 +599,7 @@ v694	v694	tmp/re/v694_hud_buttons.md	tmp/re/v694_hud_buttons.md	keep					yes
 v696	v696	tmp/re/v696_commit_path.md	tmp/re/v696_commit_path.md	keep					yes
 v697	v697	tmp/re/v697_appearance_live_cancel.md	tmp/re/v697_appearance_live_cancel.md	keep					yes
 v698	v698	tmp/re/v698_user13_writer.md	tmp/re/v698_user13_writer.md	keep					yes
-v69	v69	tmp/re/v69_show1stperson_link.md	tmp/re/v69_show1stperson_link.md	keep					yes
+v69	v069	tmp/re/v69_show1stperson_link.md	tmp/re/v069_show1stperson_link.md	zero_pad				zero-pad v69 -> v069 (裁定6)	yes
 v701	v701	tmp/re/v701_click_timing.md	tmp/re/v701_click_timing.md	keep					yes
 v702	v702	tmp/re/v702_done_rect_marker_clip.md	tmp/re/v702_done_rect_marker_clip.md	keep					yes
 v704	v704	tmp/re/v704_duplicate_triage.md	tmp/re/v704_duplicate_triage.md	keep					yes
@@ -608,7 +608,7 @@ v706	v706	tmp/re/v706_button_long_on_crop.md	tmp/re/v706_button_long_on_crop.md	
 v708	v708a	tmp/re/v708_tail_frames.md	tmp/re/v708a_tail_frames.md	split	a			v708/v708b b-suffix follow-up pair on same marker topic	yes
 v708	v708b	tmp/re/v708b_marker_hold_check.md	tmp/re/v708b_marker_hold_check.md	split	b			v708/v708b b-suffix follow-up pair on same marker topic	yes
 v709	v709	tmp/re/v709_save_name_and_race0_guard.md	tmp/re/v709_save_name_and_race0_guard.md	keep					yes
-v70	v70	tmp/re/v70_force_create.md	tmp/re/v70_force_create.md	keep					yes
+v70	v070	tmp/re/v70_force_create.md	tmp/re/v070_force_create.md	zero_pad				zero-pad v70 -> v070 (裁定6)	yes
 v710	v710	tmp/re/v710_marker_vs_rowheight.md	tmp/re/v710_marker_vs_rowheight.md	keep					yes
 v711	v711	tmp/re/v711_walk_time_x86.md	tmp/re/v711_walk_time_x86.md	keep					yes
 v712	v712	tmp/re/v712_scroll_input.md	tmp/re/v712_scroll_input.md	keep					yes
@@ -628,7 +628,7 @@ v725	v725	tmp/re/v725_clas_hair_eyes.md	tmp/re/v725_clas_hair_eyes.md	keep					y
 v726	v726	tmp/re/v726_race_strings.md	tmp/re/v726_race_strings.md	keep					yes
 v727	v727	tmp/re/v727_loadingmenu.md	tmp/re/v727_loadingmenu.md	keep					yes
 v729	v729	tmp/re/v729_random_reset.md	tmp/re/v729_random_reset.md	keep					yes
-v72	v72	tmp/re/v72_global_b333c4_map.md	tmp/re/v72_global_b333c4_map.md	keep					yes
+v72	v072	tmp/re/v72_global_b333c4_map.md	tmp/re/v072_global_b333c4_map.md	zero_pad				zero-pad v72 -> v072 (裁定6)	yes
 v731	v731	tmp/re/v731_changecheck_guard.md	tmp/re/v731_changecheck_guard.md	keep					yes
 v733	v733	tmp/re/v733_disasm_index.md	tmp/re/v733_disasm_index.md	keep					yes
 v734	v734	tmp/re/v734_wraplimit_enforce.md	tmp/re/v734_wraplimit_enforce.md	keep					yes
@@ -637,7 +637,7 @@ v736	v736	tmp/re/v736_wrap_split.md	tmp/re/v736_wrap_split.md	keep					yes
 v737	v737	tmp/re/v737_wrap_stop_trim.md	tmp/re/v737_wrap_stop_trim.md	keep					yes
 v738	v738	tmp/re/v738_depth_apply.md	tmp/re/v738_depth_apply.md	keep					yes
 v739	v739	tmp/re/v739_render_reads.md	tmp/re/v739_render_reads.md	keep					yes
-v73	v73	tmp/re/v73_func_list_diff.md	tmp/re/v73_func_list_diff.md	keep					yes
+v73	v073	tmp/re/v73_func_list_diff.md	tmp/re/v073_func_list_diff.md	zero_pad				zero-pad v73 -> v073 (裁定6)	yes
 v740	v740	tmp/re/v740_fca_fcb.md	tmp/re/v740_fca_fcb.md	keep					yes
 v741	v741	tmp/re/v741_branch_closure.md	tmp/re/v741_branch_closure.md	keep					yes
 v742	v742	tmp/re/v742_residuals.md	tmp/re/v742_residuals.md	keep					yes
@@ -671,7 +671,7 @@ v766	v766	tmp/re/v766_taskid_manual.md	tmp/re/v766_taskid_manual.md	keep					yes
 v767	v767	tmp/re/v767_canvas_scale_impl.md	tmp/re/v767_canvas_scale_impl.md	keep					yes
 v768	v768	tmp/re/v768_lastwriter_cond.md	tmp/re/v768_lastwriter_cond.md	keep					yes
 v769	v769	tmp/re/v769_name_unchanged.md	tmp/re/v769_name_unchanged.md	keep					yes
-v76	v76	tmp/re/v76_data_relationship_map.md	tmp/re/v76_data_relationship_map.md	keep					yes
+v76	v076	tmp/re/v76_data_relationship_map.md	tmp/re/v076_data_relationship_map.md	zero_pad				zero-pad v76 -> v076 (裁定6)	yes
 v770	v770	tmp/re/v770_mag_null.md	tmp/re/v770_mag_null.md	keep					yes
 v771	v771	tmp/re/v771_bhk_table.md	tmp/re/v771_bhk_table.md	keep					yes
 v772	v772	tmp/re/v772_research_gmst.md	tmp/re/v772_research_gmst.md	keep					yes
@@ -702,12 +702,12 @@ v796	v796	tmp/re/v796_selectors.md	tmp/re/v796_selectors.md	keep					yes
 v797	v797	tmp/re/v797_user_traits.md	tmp/re/v797_user_traits.md	keep					yes
 v798	v798	tmp/re/v798_xdefault.md	tmp/re/v798_xdefault.md	keep					yes
 v799	v799	tmp/re/v799_clicked_writers.md	tmp/re/v799_clicked_writers.md	keep					yes
-v79	v79	tmp/re/v79_absorbed_tracking.md	tmp/re/v79_absorbed_tracking.md	keep					yes
+v79	v079	tmp/re/v79_absorbed_tracking.md	tmp/re/v079_absorbed_tracking.md	zero_pad				zero-pad v79 -> v079 (裁定6)	yes
 v800	v800	tmp/re/v800_user3_persistence.md	tmp/re/v800_user3_persistence.md	keep					yes
-v80	v80	tmp/re/v80_partB_globals.md	tmp/re/v80_partB_globals.md	keep					yes
-v81	v81	tmp/re/v81_shader_ini_residual.md	tmp/re/v81_shader_ini_residual.md	keep					yes
-v83	v83	tmp/re/v83_col14_meaning.md	tmp/re/v83_col14_meaning.md	keep					yes
-v84	v84	tmp/re/v84_sync_idempotency.md	tmp/re/v84_sync_idempotency.md	keep					yes
+v80	v080	tmp/re/v80_partB_globals.md	tmp/re/v080_partB_globals.md	zero_pad				zero-pad v80 -> v080 (裁定6)	yes
+v81	v081	tmp/re/v81_shader_ini_residual.md	tmp/re/v081_shader_ini_residual.md	zero_pad				zero-pad v81 -> v081 (裁定6)	yes
+v83	v083	tmp/re/v83_col14_meaning.md	tmp/re/v083_col14_meaning.md	zero_pad				zero-pad v83 -> v083 (裁定6)	yes
+v84	v084	tmp/re/v84_sync_idempotency.md	tmp/re/v084_sync_idempotency.md	zero_pad				zero-pad v84 -> v084 (裁定6)	yes
 v862	v862	tmp/re/v862_aa_book_wrap.md	tmp/re/v862_aa_book_wrap.md	keep					yes
 v863	v863	tmp/re/v863_ab_misc.md	tmp/re/v863_ab_misc.md	keep					yes
 v864	v864	tmp/re/v864_ac_ps3.md	tmp/re/v864_ac_ps3.md	keep					yes
@@ -734,7 +734,7 @@ v906	v906	tmp/re/v906_img_run_y.md	tmp/re/v906_img_run_y.md	keep					no
 v907	v907	tmp/re/v907_img_y_axis.md	tmp/re/v907_img_y_axis.md	keep					no
 v908	v908	tmp/re/v908_row_z_store.md	tmp/re/v908_row_z_store.md	keep					no
 v909	v909	tmp/re/v909_elem_origin.md	tmp/re/v909_elem_origin.md	keep					no
-v90	v90	tmp/re/v90_b350d8_triangle.md	tmp/re/v90_b350d8_triangle.md	keep					yes
+v90	v090	tmp/re/v90_b350d8_triangle.md	tmp/re/v090_b350d8_triangle.md	zero_pad				zero-pad v90 -> v090 (裁定6)	yes
 v910	v910	tmp/re/v910_scroll_layout.md	tmp/re/v910_scroll_layout.md	keep					no
 v911	v911	tmp/re/v911_scroll_slider.md	tmp/re/v911_scroll_slider.md	keep					no
 v912	v912	tmp/re/v912_glyph_h_metrics.md	tmp/re/v912_glyph_h_metrics.md	keep					no
@@ -745,7 +745,7 @@ v916	v916	tmp/re/v916_dlc_img3.md	tmp/re/v916_dlc_img3.md	keep					no
 v917	v917	tmp/re/v917_hr_coverage.md	tmp/re/v917_hr_coverage.md	keep					no
 v918	v918	tmp/re/v918_pageturn_sound.md	tmp/re/v918_pageturn_sound.md	keep					no
 v919	v919	tmp/re/v919_page_round.md	tmp/re/v919_page_round.md	keep					no
-v91	v91	tmp/re/v91_ini_defaults.md	tmp/re/v91_ini_defaults.md	keep					yes
+v91	v091	tmp/re/v91_ini_defaults.md	tmp/re/v091_ini_defaults.md	zero_pad				zero-pad v91 -> v091 (裁定6)	yes
 v920	v920	tmp/re/v920_book_outer_backlog.md	tmp/re/v920_book_outer_backlog.md	keep					no
 v921	v921	tmp/re/v921_scrollbar_9slice.md	tmp/re/v921_scrollbar_9slice.md	keep					no
 v922	v922	tmp/re/v922_hr_consecutive_collapse.md	tmp/re/v922_hr_consecutive_collapse.md	keep					no
@@ -756,7 +756,7 @@ v926	v926	tmp/re/v926_biped_slots.md	tmp/re/v926_biped_slots.md	keep					no
 v927	v927	tmp/re/v927_anim_struct.md	tmp/re/v927_anim_struct.md	keep					no
 v928	v928	tmp/re/v928_facegen_struct.md	tmp/re/v928_facegen_struct.md	keep					no
 v929	v929	tmp/re/v929_bmdt_audit.md	tmp/re/v929_bmdt_audit.md	keep					no
-v92	v92	tmp/re/v92_shader_renderer_bundle.md	tmp/re/v92_shader_renderer_bundle.md	keep					yes
+v92	v092	tmp/re/v92_shader_renderer_bundle.md	tmp/re/v092_shader_renderer_bundle.md	zero_pad				zero-pad v92 -> v092 (裁定6)	yes
 v930	v930	tmp/re/v930_asset_refs.md	tmp/re/v930_asset_refs.md	keep					no
 v931	v931	tmp/re/v931_achr_unread.md	tmp/re/v931_achr_unread.md	keep					no
 v932	v932	tmp/re/v932_pack_struct.md	tmp/re/v932_pack_struct.md	keep					no
@@ -767,7 +767,7 @@ v936	v936	tmp/re/v936_attach_nodes.md	tmp/re/v936_attach_nodes.md	keep					no
 v937	v937	tmp/re/v937_si_ctl.md	tmp/re/v937_si_ctl.md	keep					no
 v938	v938	tmp/re/v938_egm_targets.md	tmp/re/v938_egm_targets.md	keep					no
 v939	v939	tmp/re/v939_crea_tag_triage.md	tmp/re/v939_crea_tag_triage.md	keep					no
-v93	v93	tmp/re/v93_gmst_gt_residuals.md	tmp/re/v93_gmst_gt_residuals.md	keep					yes
+v93	v093	tmp/re/v93_gmst_gt_residuals.md	tmp/re/v093_gmst_gt_residuals.md	zero_pad				zero-pad v93 -> v093 (裁定6)	yes
 v940	v940	tmp/re/v940_skin_struct.md	tmp/re/v940_skin_struct.md	keep					no
 v941	v941	tmp/re/v941_vertex_format.md	tmp/re/v941_vertex_format.md	keep					no
 v942	v942	tmp/re/v942_facegen_apply.md	tmp/re/v942_facegen_apply.md	keep					no
@@ -778,13 +778,13 @@ v946	v946	tmp/re/v946_pack_residual.md	tmp/re/v946_pack_residual.md	keep					no
 v947	v947	tmp/re/v947_bsa_sticky_exe.md	tmp/re/v947_bsa_sticky_exe.md	keep					no
 v948	v948	tmp/re/v948_status_report.md	tmp/re/v948_status_report.md	keep					no
 v949	v949	tmp/re/v949_ci_recovery_side_effects.md	tmp/re/v949_ci_recovery_side_effects.md	keep					no
-v94	v94	tmp/re/v94_boundary_dups.md	tmp/re/v94_boundary_dups.md	keep					yes
+v94	v094	tmp/re/v94_boundary_dups.md	tmp/re/v094_boundary_dups.md	zero_pad				zero-pad v94 -> v094 (裁定6)	yes
 v950	v950	tmp/re/v950_followup_303.md	tmp/re/v950_followup_303.md	keep					no
 v951	v951	tmp/re/v951_context_id_and_pixel.md	tmp/re/v951_context_id_and_pixel.md	keep					no
 v952	v952	tmp/re/v952_corpus_prep_blockers.md	tmp/re/v952_corpus_prep_blockers.md	keep					no
-v95	v95	tmp/re/v95_tree_map_owner.md	tmp/re/v95_tree_map_owner.md	keep					yes
-v96	v96	tmp/re/v96_gap_instances_crosscheck.md	tmp/re/v96_gap_instances_crosscheck.md	keep					yes
-v97	v97	tmp/re/v97_forwarder_family_map.md	tmp/re/v97_forwarder_family_map.md	keep					yes
+v95	v095	tmp/re/v95_tree_map_owner.md	tmp/re/v095_tree_map_owner.md	zero_pad				zero-pad v95 -> v095 (裁定6)	yes
+v96	v096	tmp/re/v96_gap_instances_crosscheck.md	tmp/re/v096_gap_instances_crosscheck.md	zero_pad				zero-pad v96 -> v096 (裁定6)	yes
+v97	v097	tmp/re/v97_forwarder_family_map.md	tmp/re/v097_forwarder_family_map.md	zero_pad				zero-pad v97 -> v097 (裁定6)	yes
 -	x001	tmp/re/v_data_relmap.md	tmp/re/x001_data_relmap.md	legacy				legacy vNNN-less file renamed to x-series	yes
 -	x002	tmp/re/v_data_relmap2.md	tmp/re/x002_data_relmap2.md	legacy				legacy vNNN-less file renamed to x-series	yes
 -	x003	tmp/re/v_review_batch1_20261027.md	tmp/re/x003_review_batch1_20261027.md	legacy				legacy vNNN-less file renamed to x-series	yes
@@ -792,3 +792,5 @@ v97	v97	tmp/re/v97_forwarder_family_map.md	tmp/re/v97_forwarder_family_map.md	ke
 -	v953	-	tmp/re/v953_idmap.tsv	reserved				採番台帳/改名表（裁定指定名、非md）	no
 -	v954	-	tmp/re/v954_claim_audit.md	reserved				AJ 主張監査出力（並行レーン）	no
 -	v968	-	tmp/re/v968_multiclaim_list.md	reserved				multiclaim 一覧 (§1.1 step3 / §1.3 入力)	no
+-	v969	-	tmp/re/v969_nif_block_census.md	reserved				AK NIF ブロック型棚卸し出力（並行レーン）	no
+-	v970	-	tmp/re/v970_sound_paths.md	reserved				AL サウンド系解析出力（並行レーン）	no

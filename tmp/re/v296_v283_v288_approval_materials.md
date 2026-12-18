@@ -10,7 +10,7 @@ created: 2026-11-05
 # v296_v283_v288_approval_materials.md — ai-todo #47 承認材料（v283〜v288 正典・台帳追記候補 before→after ドラフト）
 
 - 作成: 2026-11-05（L1 ドラフト専用サブエージェント・**本ファイルは適用しない**）
-- 入力: `tmp/re/v961_v62_residuals4.md` / `v284_v61_headless_relabel.md` / `v285_v72_b333c4_residuals.md` / `v286_v75_annotation_residuals.md` / `v287_v76_data_map_residuals.md` / `v288_misc_residuals.md`（+ 参考 `v290_copilot_bundle_v2_proposal.md` §訂正候補）
+- 入力: `tmp/re/v961_v62_residuals4.md` / `v284_v061_headless_relabel.md` / `v285_v72_b333c4_residuals.md` / `v286_v75_annotation_residuals.md` / `v287_v76_data_map_residuals.md` / `v288_misc_residuals.md`（+ 参考 `v290_copilot_bundle_v2_proposal.md` §訂正候補）
 - 台帳: ai-todo **#47**（TODO.md L26-27）。#51 照合済み・#48/#50 は移植側の別タスク
 
 ## 0. 実測基準（陳腐化リスク注記）
@@ -20,9 +20,9 @@ created: 2026-11-05
 | ファイル | 実測状態 |
 |---|---|
 | `docs/RE_EXE_REPORT.md` | 全 12,564 行。末尾 =「## 73. SetStage 0x1039 頻度カノン」(L12555–12564)。**§74 は未使用**（L12459/L12494/L12555 に 71/72/73 を確認） |
-| `tmp/re/v5_ghidra_gaps_report.md` | 全 599 行。「## 9」なし・`V61` 語 0 件（v284 §6-1 と一致） |
+| `tmp/re/v005_ghidra_gaps_report.md` | 全 599 行。「## 9」なし・`V61` 語 0 件（v284 §6-1 と一致） |
 | `tmp/re/v10_impl_decompile_join.csv` | 全 528 行（ヘッダ1+データ527）・14 列・LF・`#` 行 0・`v61_status` 列なし。`in_decompile`: no 362 / yes 165。`gap_kind`: ghidra_missing 260 / present 165 / absorbed_suspect 102 |
-| `tmp/re/v62_v59_residuals.md` | 全 226 行。§6 未解決点 = L206–211（4項） |
+| `tmp/re/v062_v59_residuals.md` | 全 226 行。§6 未解決点 = L206–211（4項） |
 | `tmp/re/v261_clas_service_flags.md` | 全 121 行。L59 に opid 誤記・L94 に fame/infamy 記述（v290 §訂正候補と一致） |
 | `TODO.md` | #47 = L26–27（未クローズ） |
 | バックアップ番号 | `.bakNNN` の実測最大使用値 = **128**。次 = bak129〜（§6 の手順雛形参照） |
@@ -50,7 +50,7 @@ created: 2026-11-05
   > attribute `s*Description` 8 件が ESM で置換されるか / `FUN_00478780` のオブジェクト型 / AV コード名テーブル `0xB0A1A8` の消費者 / `0x66C580` の caller 数 21 vs 22 / …（全24項の単一行）
 - **after**（挿入案）:
   ```markdown
-  → **[2026-11-05 v283–v288 で解消]**：s*Description ESM置換=あり（12件中10件・sSpeed/sRace は ESM 無し）[v283-1] / FUN_00478780 の this = ref+0x104 の非多形 0x154 B 装備アタッチ管理オブジェクト [v283-2] / 0xB0A1A8 消費者 = 直接3件+境界走査1件（`FUN_004FDE30` は「全AVダンプ」ではなく**コンパイラ引数パーサ**＝v62 訂正・opcode 表 +0x1C の 162/162）[v283-3] / 0x66C580 callers = 22 件確定（21 vs 22 解消）[v283-4] / バイナリのみ 195 関数 = decompiler の this エリジョン（未解析ではない）[v285-2] / フラグ `+0x10`・`+0x11` の意味 = flagA（参照必須）+ `+0x11`=0 未使用 + `+0x12` argn [v288-9] / `B43070=0/1` の意味 = bDoHighDynamicRange∧bDoImageSpaceEffects∧CheckDeviceFormat(SRGBREAD) [v287-3] / `0xB42754` = **NiDX9Renderer**（vtable `0xA88EA4` 98スロット全列挙）[v287-5] / §70.8-2 ハーネス2件 = 解消済（(a) V78・(b) V77）[v287-6] / `DAT_00B36510` の所有経路 = Topic_Resolve `FUN_0052F010`（6 site）+ 解放 `FUN_00530050`（3 site）[v286-7] / `0x446CB0`=Push（既載 L11840）・`0x46CB60`=リスト空判定（96 callers）役割確定 [v286-5]。**継続未決**: `+0x588` の全意味 / 0x804 型付き状態オブジェクトの正式クラス名・配列A/B/C 役割名（構造は確定）/ `0xB3CAC0`(C-7) / `FUN_007B4010` 埋め込みマップの帰属(C-8) / runtime count（静的不可能）/ GMST map teardown 順序 / decompiled L324692 の SSA store / アロケータ `0x401F00` / EVMP 516 外部検証。
+  → **[2026-11-05 v283–v288 で解消]**：s*Description ESM置換=あり（12件中10件・sSpeed/sRace は ESM 無し）[v283-1] / FUN_00478780 の this = ref+0x104 の非多形 0x154 B 装備アタッチ管理オブジェクト [v283-2] / 0xB0A1A8 消費者 = 直接3件+境界走査1件（`FUN_004FDE30` は「全AVダンプ」ではなく**コンパイラ引数パーサ**＝v062 訂正・opcode 表 +0x1C の 162/162）[v283-3] / 0x66C580 callers = 22 件確定（21 vs 22 解消）[v283-4] / バイナリのみ 195 関数 = decompiler の this エリジョン（未解析ではない）[v285-2] / フラグ `+0x10`・`+0x11` の意味 = flagA（参照必須）+ `+0x11`=0 未使用 + `+0x12` argn [v288-9] / `B43070=0/1` の意味 = bDoHighDynamicRange∧bDoImageSpaceEffects∧CheckDeviceFormat(SRGBREAD) [v287-3] / `0xB42754` = **NiDX9Renderer**（vtable `0xA88EA4` 98スロット全列挙）[v287-5] / §70.8-2 ハーネス2件 = 解消済（(a) V78・(b) V77）[v287-6] / `DAT_00B36510` の所有経路 = Topic_Resolve `FUN_0052F010`（6 site）+ 解放 `FUN_00530050`（3 site）[v286-7] / `0x446CB0`=Push（既載 L11840）・`0x46CB60`=リスト空判定（96 callers）役割確定 [v286-5]。**継続未決**: `+0x588` の全意味 / 0x804 型付き状態オブジェクトの正式クラス名・配列A/B/C 役割名（構造は確定）/ `0xB3CAC0`(C-7) / `FUN_007B4010` 埋め込みマップの帰属(C-8) / runtime count（静的不可能）/ GMST map teardown 順序 / decompiled L324692 の SSA store / アロケータ `0x401F00` / EVMP 516 外部検証。
   ```
 - **出典**: v283 §1–4、v284 §1–5、v285 #2/#3/#6、v286 §5/§7、v287 §3/§5/§6、v288 §9
 - **形式リスク**: 低（行挿入のみ）。**L12098 自体の in-place 書き換えは非推奨**（24項単一行・破損時リカバリが重い）
@@ -91,7 +91,7 @@ created: 2026-11-05
 
 ---
 
-## 3. B — tmp/re/v5_ghidra_gaps_report.md（追記 2 候補・v284 §6-2 判定）
+## 3. B — tmp/re/v005_ghidra_gaps_report.md（追記 2 候補・v284 §6-2 判定）
 
 ### B1. 案A — §3 区分（L59–60）直後の1行追記 [確定]
 
@@ -146,7 +146,7 @@ created: 2026-11-05
 
 ### C2. 案A — `#v61_relabel` コメント行追記 → **適用不可**
 
-- **理由**: `#` 開始行は `csv.DictReader` にデータ行として読まれ 528→529 行となり後続解析を破壊する（v284 §6-2・v61 自身の留保）。**列追加（C1）で代替**。件数: 本ドラフトで唯一の明確「不可」判定
+- **理由**: `#` 開始行は `csv.DictReader` にデータ行として読まれ 528→529 行となり後続解析を破壊する（v284 §6-2・v061 自身の留保）。**列追加（C1）で代替**。件数: 本ドラフトで唯一の明確「不可」判定
 
 ### C3. `gap_kind` 列の in-place 書換え（absorbed_suspect→ghidra_missing）→ **非推奨**
 
@@ -156,7 +156,7 @@ created: 2026-11-05
 
 ## 5. D / E / F — 一次資料注記・参考・台帳
 
-### D1. tmp/re/v62_v59_residuals.md — §6 解消注の追記 [確定]
+### D1. tmp/re/v062_v59_residuals.md — §6 解消注の追記 [確定]
 
 - **追記先**: §6 未解決点（L206–211）の末尾・L211（4項）の直後、L213 `---` の前
 - **before**（L208・150字要約）:
@@ -171,7 +171,7 @@ created: 2026-11-05
   ```
 - **出典**: v283 §1–4、v288 §8
 - **形式リスク**: 低（章追記・既存4項は無編集）
-- **判定強度**: [確定]。注: v62 は tmp/re 一次資料（v2xx 成果物ではない）だが、**本サブエージェント契約では読み取りのみ**（適用は承認後セッション）
+- **判定強度**: [確定]。注: v062 は tmp/re 一次資料（v2xx 成果物ではない）だが、**本サブエージェント契約では読み取りのみ**（適用は承認後セッション）
 
 ### E1. tmp/re/v261_clas_service_flags.md L59 opid 誤記 → **参考・別承認**
 
@@ -189,10 +189,10 @@ created: 2026-11-05
 
 - **追記先**: L26–27 の #47 注ブロック直下
 - **before**（L27・150字）:
-  > `#47`「v283〜v288のRE正典・台帳追記（承認待ち）」注: `docs/RE_EXE_REPORT.md`、v5 gaps report、v10 join CSV等への追記候補。v284でCSV互換性を壊すコメント行追加は行わず…
+  > `#47`「v283〜v288のRE正典・台帳追記（承認待ち）」注: `docs/RE_EXE_REPORT.md`、v005 gaps report、v10 join CSV等への追記候補。v284でCSV互換性を壊すコメント行追加は行わず…
 - **after**（適用後に追記する行の雛形・角括弧は実測値へ）:
   ```markdown
-  > [2026-11-05 適用] v296 材料で A1–A4（RE_EXE §74 新設ほか）/ B1–B2（v5 §9）/ C1（CSV v61_status 列）/ D1（v62 §6.5）を適用。bak[129–133] 使用。C2（#行）不可・C3 非推奨で未実施。H1–H9 保留、E1/E2 は別承認。詳細は tmp/re/v296_…md と §74
+  > [2026-11-05 適用] v296 材料で A1–A4（RE_EXE §74 新設ほか）/ B1–B2（v005 §9）/ C1（CSV v61_status 列）/ D1（v062 §6.5）を適用。bak[129–133] 使用。C2（#行）不可・C3 非推奨で未実施。H1–H9 保留、E1/E2 は別承認。詳細は tmp/re/v296_…md と §74
   ```
 - **形式リスク**: ai-todo 経由なら `complete_task` + 直接編集なら `accept_tamper`（AGENTS.md の台帳運用）
 
@@ -201,7 +201,7 @@ created: 2026-11-05
 - before（L3・150字要約）:
   > `Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in-session after dispatch outages; …`
 - after 案（適用セッションが次走時に Last run を更新）:
-  > `Last run: 2026-11-05 (b) — v296 承認材料に基づく v283–v288 正典追記適用（RE_EXE 新§74・§70.8/10/15 注・v5 §9・v10 CSV v61_status・v62 §6.5・bak129〜）。STATE.md 追記はループ通常運用で実施`
+  > `Last run: 2026-11-05 (b) — v296 承認材料に基づく v283–v288 正典追記適用（RE_EXE 新§74・§70.8/10/15 注・v005 §9・v10 CSV v61_status・v062 §6.5・bak129〜）。STATE.md 追記はループ通常運用で実施`
 
 ---
 
@@ -209,12 +209,12 @@ created: 2026-11-05
 
 | ID | 内容 | 検証結果 | 出典 |
 |---|---|---|---|
-| G1 | RE_EXE §67.6.1 の v61 案A/B | **既適用**。現行 L11526–11530 に同一文面を確認（案由来番 +111 シフト）。追加適用不要（将来注は H9） | v284 §6-1 |
+| G1 | RE_EXE §67.6.1 の v061 案A/B | **既適用**。現行 L11526–11530 に同一文面を確認（案由来番 +111 シフト）。追加適用不要（将来注は H9） | v284 §6-1 |
 | G2 | band-6 vs total-7（§68） | **原典 L11602 が両方正しく変更不要**（7=新規 opcode・6=新規 FunctionID、StopQuest は既存 0x007A）。ROADMAP L256・STATE.md L87 とも整合 | v286 §2 |
 | G3 | Push `0x446CB0` の名前欠落 | 正典 §69.1 L11840 に「347 callers 汎用リスト挿入」と記載済み。欠落は annotate_db のみ → §74 で補記、正典表は不変 | v286 §5 |
-| G4 | v60(a) startup-init 走査コード | `0x981C6B` は V93 経由で正典化済み。**v60 が探した境界値（0xA28860/0xA2D184）が誤り**だった事実のみ §74 に記録 | v288 §1 |
-| G5 | v69#2（0x66C580 callers） | v283 項目4 へ統合済み（成果物 v288 §8）。単独追記なし | v288 §8 |
-| G6 | v63#1 の正式 FUN 名 | decompiled に定義なし → 正式 `FUN_*` 付与不可。命名案 `MapCompare_StrICase` は §74 でのみ記載可 | v288 §3 |
+| G4 | v060(a) startup-init 走査コード | `0x981C6B` は V93 経由で正典化済み。**v060 が探した境界値（0xA28860/0xA2D184）が誤り**だった事実のみ §74 に記録 | v288 §1 |
+| G5 | v069#2（0x66C580 callers） | v283 項目4 へ統合済み（成果物 v288 §8）。単独追記なし | v288 §8 |
+| G6 | v063#1 の正式 FUN 名 | decompiled に定義なし → 正式 `FUN_*` 付与不可。命名案 `MapCompare_StrICase` は §74 でのみ記載可 | v288 §3 |
 
 ## 7. H — 材料として保留（[部分確定]/[推定] — 適用候補に含めない）
 
@@ -226,7 +226,7 @@ created: 2026-11-05
 | H4 | `fun_00530020` の arg1/arg2 正式意味名（Topic_Resolve 側フィールド名依存） | [部分] | v286 §6 |
 | H5 | C-7 `0xB3CAC0` の所属クラス・初期化元（identity 番兵までは支持） | [部分] | v287 §1 |
 | H6 | C-8 `FUN_007b4010` 埋め込みマップ所有オブジェクト（`param_4`）のクラス名 | [部分] | v287 §2 |
-| H7 | v63#4 起動直後 runtime count の厳密値（静的不可能。近似 ≤2,175〜2,176） | [部分] | v288 §5 |
+| H7 | v063#4 起動直後 runtime count の厳密値（静的不可能。近似 ≤2,175〜2,176） | [部分] | v288 §5 |
 | H8 | v283 残点4件: owner（0x154 B）クラス正式名 / formType 0x21/0x22/0x1A クラス名 / opcode `+0x1C` 残り366エントリのテーブル境界 / `FUN_0066C580` の vcall `+0x198`・float 群の意味 | [推定/未了] | v283 残点 |
 | H9 | RE_EXE §67.6.1 の L11528/11530（V61 時点記述）に V70/V73/V79 後続結果が未反映。v284 §6-2 は「将来の追記候補」として in-place 編集を推奨せず → **新 §74 の追記で代替**（A4）。§70.10 への注（A1）とも整合 | 判断=保留 | v284 §6-2 |
 
@@ -241,13 +241,13 @@ created: 2026-11-05
 1. **バックアップ**（連番は実測最大 128 の次＝bak129〜。衝突時は空番号へ）:
    ```
    copy /Y docs\RE_EXE_REPORT.md                 docs\RE_EXE_REPORT.md.bak129
-   copy /Y tmp\re\v5_ghidra_gaps_report.md       tmp\re\v5_ghidra_gaps_report.md.bak130
+   copy /Y tmp\re\v005_ghidra_gaps_report.md       tmp\re\v005_ghidra_gaps_report.md.bak130
    copy /Y tmp\re\v10_impl_decompile_join.csv    tmp\re\v10_impl_decompile_join.csv.bak131
-   copy /Y tmp\re\v62_v59_residuals.md           tmp\re\v62_v59_residuals.md.bak132
+   copy /Y tmp\re\v062_v59_residuals.md           tmp\re\v062_v59_residuals.md.bak132
    copy /Y TODO.md                               TODO.md.bak133
    ```
 2. **RE_EXE_REPORT.md は下から適用**（先行編集が行番号を潰さない順）: A4（文末 §74 追記）→ A2（L12360 行置換）→ A1（L12098 の直後挿入）→ A3（L12074 語尾追記）。A2 after の「§74」参照は実際の採番に合わせる
-3. **v5_ghidra_gaps_report.md**: B2（文末 `## 9`）→ B1（L60 直後挿入）の順（同様に下から）
+3. **v005_ghidra_gaps_report.md**: B2（文末 `## 9`）→ B1（L60 直後挿入）の順（同様に下から）
 4. **v10 CSV（C1）**: 生行追記方式で実施（round-trip 再書出し禁止・C2/C3 は行わない）。例:
    ```python
    rows = open(p, newline='').read().split('\n')  # LF・528要素想定
@@ -255,7 +255,7 @@ created: 2026-11-05
    for r in data_rows: append ',NO_FUNCTION' if in_decompile=='no' else ',""'
    # 検証: 行数528不変・全行15列・#行0・gap_kind集計不変（260/165/102）
    ```
-5. **v62（D1）**: §6 末尾に 6.5 章を挿入
+5. **v062（D1）**: §6 末尾に 6.5 章を挿入
 6. **TODO.md（F1）**: #47 注に適用完了行。ai-todo 経由なら `complete_task` → supermemory に完了記録（方式: 要点+証拠+簡潔タグ）
 7. **STATE.md（F2）**: ループセッションの通常運用（「Update STATE.md after every loop run」）で更新。本テンプレの適用手順では触らない
 8. **事後検証**: `python -c` で行数照合（RE_EXE 12,564 → +追記行数）、grep マーカー（`## 74`・`6.5 解消状況`・`v61_status`・`[2026-11-05 v283–v288 で解消]`）、CSV は `csv.DictReader` で 15 列×527 行ラウンドトリップ、`git diff --stat` を人間に提示（**コミットは別承認**）。
@@ -277,12 +277,12 @@ created: 2026-11-05
 
 | 依頼 | 主題 | レポート | 判定 |
 |---|---|---|---|
-| 1 [P1] | v62 残件4点 | `v961_v62_residuals4.md` | **確定×4**（4/4） |
-| 2 [P2] | v61 headless relabel 残件6点 | `v284_v61_headless_relabel.md` | 確定×5＋部分×1（§5 relabels 適用判断） |
-| 3 [P3] | v72 0xB333C4 マップ残件5点 | `v285_v72_b333c4_residuals.md` | 確定×3＋部分×2 |
+| 1 [P1] | v062 残件4点 | `v961_v62_residuals4.md` | **確定×4**（4/4） |
+| 2 [P2] | v061 headless relabel 残件6点 | `v284_v061_headless_relabel.md` | 確定×5＋部分×1（§5 relabels 適用判断） |
+| 3 [P3] | v072 0xB333C4 マップ残件5点 | `v285_v72_b333c4_residuals.md` | 確定×3＋部分×2 |
 | 4 [P4] | v075a/v075b アノテーション・来歴7点 | `v286_v75_annotation_residuals.md` | 確定×5＋部分×2 |
-| 5 [P5] | v76 データ関係マップ残件6点 | `v287_v76_data_map_residuals.md` | 確定×4＋部分×2 |
-| 6 [P6] | 小物9点（v60/v63/v64/v69） | `v288_misc_residuals.md` | 確定×7＋部分×1＋統合×1（v283 へ） |
+| 5 [P5] | v076 データ関係マップ残件6点 | `v287_v76_data_map_residuals.md` | 確定×4＋部分×2 |
+| 6 [P6] | 小物9点（v060/v063/v064/v069） | `v288_misc_residuals.md` | 確定×7＋部分×1＋統合×1（v283 へ） |
 
 ### (2) 確定事項（正典新規）
 
@@ -295,7 +295,7 @@ created: 2026-11-05
 - **v284**: `prev_exists`=**362/362 true**（吸収機構説を決定否定）。21,240 内訳 = FUN_* 20,473/CRT 465/特殊152/thunk 100/dtor 50
   （V73 会計 20,465+775 と完全両立・`FUN_*` 差8と thunk 差13は名寄せ方式差）。362(opid)=357(VA)+5（エイリアス opcode 5組）。
   isExecute 362/362（`.text` 0x60000020）。cc2-3 59行（57U）最終分類=**V5「欠落」が正**（独立51/薄片5/ガベージ1）。
-  relabels 適用判断: v5 案A/B 適用可（案B は V70/V73/V79 併記に改訂）・**v10 案A（#行）不可**／案B（列追加）適用可。
+  relabels 適用判断: v005 案A/B 適用可（案B は V70/V73/V79 併記に改訂）・**v10 案A（#行）不可**／案B（列追加）適用可。
 - **v285**: binary-only 195 関数=**100% this エリジョン**（分類 B195/A0/C0）。`FUN_006600D0`(38)/`FUN_00660110`(79) の this=**常に `[0xB333C4]`**
   （分岐解析で境界2件解消）。帯 `+0x200..+0x56C` 構造確定 = **float 72×3 配列＋特殊 float 3（+0x444/448/44C）**・getter `FUN_0065D270`/
   setter `FUN_0065D310`（`FUN_0065BC70` 経由）。`+0x7A4..+0x7F4` = **formType 0x0C..0x20（21種）型別係数表**（索引 `FUN_00565C50(2,formType)`・
@@ -313,7 +313,7 @@ created: 2026-11-05
   `new(0xB00)`・主 vtable `0xA88EA4` **98スロット全列挙**・`+0x054`=フラグクエリ・埋め込み NiTMap vtable `0xA88A3C` 7スロット）。
   ハーネス: (a) 解消済 V78 / (b) 解消済 V77（dec_index 20,465・lowercased）。entry162 区分確定: idx0..30 イベント（0x0000–0x001E 31件）/
   idx31..162 console（0x0100–0x0183 132件・末尾マーカー）/ idx163..531 スクリプト関数（0x1000–0x1170 369件）＝**帯分離完全**（31+132+369=532）。
-- **v288**: v60(a) 走査コード=`0x981C6B` インラインループ（abs32 境界 2/2 実測・v60 の探索アドレス誤り）。v60(c) first-match 機構完全再現
+- **v288**: v060(a) 走査コード=`0x981C6B` インラインループ（abs32 境界 2/2 実測・v060 の探索アドレス誤り）。v060(c) first-match 機構完全再現
   （0xA5D55D 部分文字列→abs32 0件・独立文字列 **0xA5E194**・push imm32 `0x9F0D56`＝4非整列）。`0x584D10` = stricmp==0 ラッパ
   （vtable `0xA40454`+0x08・命名案 `MapCompare_StrICase`・decompiled 定義不在が NO HIT 理由）。`0xA3BF1C`/`0xA53920`/`0xA64800` =
   **3つとも vtable**（install: `FUN_0046C430`＋グローバル `0xB06164` 直書 / `FUN_00521450`（14 callers）/ `FUN_00551370` 系）。

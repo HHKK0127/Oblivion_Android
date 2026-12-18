@@ -22,7 +22,7 @@ created: 2026-10-26
   | .rsrc | 0xBAD000 | 0x731A00 | 0x1800 | 0x40000040 |
   | .bind | 0xBAF000 | 0x733200 | 0x55400 (vsz 0x56000→0xC05000) | 0x60000040 |
   - DataDir: import rva=0x700304(VA 0xB00304) / IAT rva=0x628000(VA 0xA28000, size 0x3D0) / TLS rva=0x6B34F0(VA 0xAB34F0) / debug rva=0x62F7D0
-- 前提資料: `tmp/re/v90_b350d8_triangle.md` §5-1・§5-2、`tmp/re/v93_gmst_gt_residuals.md`「未解決の残点」1・2、`docs/RE_EXE_REPORT.md` §70.10・§35.5
+- 前提資料: `tmp/re/v090_b350d8_triangle.md` §5-1・§5-2、`tmp/re/v093_gmst_gt_residuals.md`「未解決の残点」1・2、`docs/RE_EXE_REPORT.md` §70.10・§35.5
 - 本ノートは 1 ファイル新規作成のみ。`docs/`・`TODO_re49.md`・`session-memory.json`・`plan.md`・既存 tmp/re は無変更、git / memory / sync は未実施。
 
 ---
@@ -183,7 +183,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
 |---|---|---|
 | 全ファイル raw で imm32 = `0x98787C` | **0 件** | ファイル上は暗号文 `99 2c 7a 9a`（file off **0x787680** = 0xC03168+0x318 の暗号バイト） |
 | 全ファイル raw で imm32 = `0x98769C` / `0x987881` / `0x987886` / `0x40DF80` / `0xBAF2ED` | **各 0 件** | |
-| .text 等の E8/E9 rel32 → 0x98787C / 0x98769C | **0 件**（0x98769C への E9 は 0x987881 の内部 1 件のみ = v93 再現） | |
+| .text 等の E8/E9 rel32 → 0x98787C / 0x98769C | **0 件**（0x98769C への E9 は 0x987881 の内部 1 件のみ = v093 再現） | |
 | **.bind 内の E8/E9 → .text** | 3 件（0xBC5902→0x7B4697, 0xBDBE3F→0x4AFBBA, 0xBE2FB5→0x913274） | **3 件とも XTEA 暗号文領域 [0xBB1568,0xC03168) 内の偶然一致**。スタブ実行部 [0xBAF2ED,0xBB1204) には **0 件** |
 | .bind 内の imm32 で .text 範囲 | 632 件 | 全数がオペコード断片の偶然一致（例 0xBAF017 = `cmp eax,0x5A4D` の後続バイト）。**命令境界で operand として成立するものは 0** |
 | TLS コールバック（配列 0xA2F7AC） | 先頭 0 → **未実行** | |
@@ -214,7 +214,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
 
 ### 3-1. 問題だった 3 つの観測の説明
 
-| 観測（v90/v93） | 解決 |
+| 観測（v090/v093） | 解決 |
 |---|---|
 | `0x98769C` は prologue 無しで `[ebp-4]` を書くのに、入辺は `0x987881` の E9 のみ | **`0x98769C` が関数の開始点**。prologue は `push ebp;mov ebp,esp` ではなく **SEH prolog 形**: `push 0x60`（ローカル 0x60 B）`push 0xAFFAD8`（SEH スコープテーブル）`call 0x98C5A0`。`0x98C5A0 = __SEH_prolog` の本体を逆アスで確認: `push 0x988AB0 / push fs:[0] / mov eax,[esp+0x10] / mov [esp+0x10],ebp / lea ebp,[esp+0x10] / sub esp,eax / push ebx,esi,edi / cookie xor / fs:[0]=&frame / ret` → **呼び出し側は ebp を持ったままに戻る**ため `0x9876A8` からの `[ebp-4]` 書きが成立する。 |
 | `55 8B EC` は `0x98717A` / `0x987886` にしかない | どちらも **WinMainCRTStartup と別の CRT 関数**（§3-3）。 |
@@ -228,7 +228,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
                           → cmp [eax+0x400074],0xE (NumberOfRvaAndSizes>14)
                           → cmp [eax+0x4000E8],0 → setne
                           → 0x987696 mov eax,ecx / 0x987698 ret
-0x00987699      33 C0 C3  xor eax,eax ; ret     ← 同関数の early-fail 戻り（v90 の「混入」の正体）
+0x00987699      33 C0 C3  xor eax,eax ; ret     ← 同関数の early-fail 戻り（v090 の「混入」の正体）
 0x0098769C  [★ WinMainCRTStartup 開始]
             6A 60              push 0x60
             68 D8 FA AF 00     push 0xAFFAD8
@@ -241,7 +241,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
             … [0xBA9D94..0xBA9DA4] へ _osplatform/_osver/_winver 系を保存
             FF 15 C481A200 / A3 04BCBA00   GetCommandLineA → [0xBABC04] (_acmdln)
             E8 … call 0x997AAE / 0x9979F5 (jge なければ _amsg_exit(8)) /
-                   call 0x997782 (同 9)     ← cinit 系（v93 の記述どおり）
+                   call 0x997782 (同 9)     ← cinit 系（v093 の記述どおり）
             53 / E8 85A4FFFF  push ebx(=1) ; call 0x981C6B   ← §4
             E8 2EFF0000       call 0x997725   （argv0 除去 → lpCmdLine）
             51 / 50 / 6A00 / 68 00004000
@@ -307,7 +307,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
 0x00981CFC  C3                  ret
 ```
 
-- 関数範囲 `[0x981C6B, 0x981CFD)`（台帳 21,597 件に開始点なし = 無名 gap、v93 §c 再確認）。先行は `0x981C6A: ret` で落下不可 → 単独関数。
+- 関数範囲 `[0x981C6B, 0x981CFD)`（台帳 21,597 件に開始点なし = 無名 gap、v093 §c 再確認）。先行は `0x981C6A: ret` で落下不可 → 単独関数。
 - 戻り値 = 0（成功）または `__initterm` 失敗時のコード → 呼び出し元 `0x9877E7: test eax,eax; je; push eax; call 0x981B4F`（_amsg_exit）。
 
 ### 4-2. 第1引数（ebx）= **1** [確定]
@@ -377,8 +377,8 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
 | 全セクション imm32 = **0xA28860** | **0 件** |
 | 全セクション imm32 = **0xA2D184** | **0 件** |
 | 全セクション imm32 = 0xA283D0 / 0xA2F77C | **各 1 件（0x981CB5 / 0x981CBC）** |
-| 他の走査器（v93 §c-2 再現） | `0x981BD8` = `[0xA2F780,0xA2F7A4)` の 6 スロットのみ（0x981C9D から）、`0x981BC0` = `[0xA2F7B0,0xA2F7BC)` と `[0xA2F7C0,0xA2F7C8)` のみ |
-| ポインタテーブルとして 0xA28860..0xA2D184 を指す絶対ポインタ | .text 0 件（v93 の §c 再現どおり） |
+| 他の走査器（v093 §c-2 再現） | `0x981BD8` = `[0xA2F780,0xA2F7A4)` の 6 スロットのみ（0x981C9D から）、`0x981BC0` = `[0xA2F7B0,0xA2F7BC)` と `[0xA2F7C0,0xA2F7C8)` のみ |
+| ポインタテーブルとして 0xA28860..0xA2D184 を指す絶対ポインタ | .text 0 件（v093 の §c 再現どおり） |
 
 → **§70.10 の疑問は「0x981C6B（特に 0x981CC5..0x981CD4）」で決着**。到達時期 = `WinMainCRTStartup` が `push ebx(1); call 0x981C6B` する**起動時に 1 回**（`0x9877E1`、abs32/E9 からの入辺は 0 件、`0x981C6A: ret` 直後のため単独関数）。
 
@@ -405,7 +405,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
 ```
 
 - **`0x981F78` = `_onexit(fn)`（登録本体・SEH prolog 付き）**、**`0x981FB4` = `atexit(fn)`（戻り値 0=成功 / -1=失敗 のラッパ）** [確定]。
-- 呼び出し例: `0x981CAA: push 0x98D7E1; call 0x981FB4`（`0x98D7E1` = `[0xAD6E0C,0xAD6E0C)` を走る空レンジの終了時 walker）、GMST SLOT destructor 登録 `0x9F0D69: push 0xA213A0; call 0x981FB4`（v93 §a-2）。
+- 呼び出し例: `0x981CAA: push 0x98D7E1; call 0x981FB4`（`0x98D7E1` = `[0xAD6E0C,0xAD6E0C)` を走る空レンジの終了時 walker）、GMST SLOT destructor 登録 `0x9F0D69: push 0xA213A0; call 0x981FB4`（v093 §a-2）。
 - **訂正（docs 対応は本タスクでは行わない）**: `docs/RE_EXE_REPORT.md` §35.5 の「`FUN_00981FB4` = 初期化完了通知／登録関数（第1引数 = 動的初期化テーブル領域のエントリ VA）」は **誤り**。第1引数は**終了時に呼ぶ関数（destructor thunk）**であり、初期化テーブル走査とは無関係（走査は 0x981C6B）。→ V143 で docs 訂正タスクとして起票。
 
 ---
@@ -444,7 +444,7 @@ hdr[0xBE4] = 0x00000026   (start() が [0x10046D28] へ保持するフィール�
 | # | 試した経路 | 結果と証拠 |
 |---|---|---|
 | 1 | E8/E9 rel32 → 0x98787C（全セクション） | **0 件**（raw 全体スキャン） |
-| 2 | E8/E9 → 0x98769C / 0x987881 | E8 **0 件**、E9 は 0x987881 の 1 件（スタブ内部）のみ = v93 再現 |
+| 2 | E8/E9 → 0x98769C / 0x987881 | E8 **0 件**、E9 は 0x987881 の 1 件（スタブ内部）のみ = v093 再現 |
 | 3 | imm32 = 0x98787C / 0x98769C / 0x987886 / 0x987881 / 0x40DF80 / 0xBAF2ED / 0x981C6B（全ファイル raw） | **各 0 件** |
 | 4 | .bind 内の E8/E9 → .text | 3 件、**すべて XTEA 暗号文領域内**（0xBC5902 / 0xBDBE3F / 0xBE2FB5 ∈ [0xBB1568,0xC03168)）→ 実行経路上は 0 件 |
 | 5 | .bind 内の imm32 が .text 範囲 | 632 件、全数オペコード断片の偶然一致（命令境界で operand 成立 = 0） |
@@ -561,7 +561,7 @@ python "%TEMP%\opencode\v126_step16.py"   # export "start" / steamdrm.dll
 9. `steamdrm.dll!start` の戻り値 = **フッタ `+0x318` に格納された元エントリ `0x98787C`**
    （`0x1000415A mov edx,[eax+0x318] → [0x10046D2C]`、成功末尾 `0x100044C7 mov eax,[0x10046D2C]; ret 8`。失敗時は `0x54('T')`/`0x33`/`0x35`/`0x36`/`0x50`/`0x51`/`0x53` 等のコードを返し `<0xFF` 判定でエラー扱い）。
 
-### 2-4. v90 §5-1 / v93 未解決1への回答（経路確定）
+### 2-4. v090 §5-1 / v093 未解決1への回答（経路確定）
 
 ```
 PE entry 0xBAF2ED
@@ -578,7 +578,7 @@ PE entry 0xBAF2ED
 ```
 E8/E9/imm32/TLS/ポインタテーブルで 0 件だった理由: **転移先はフッタ `0xC03168+0x318` に暗号化され、実行時に初めて `[ebp-0x430]` へ展開される**ため静的走査では検出不能。
 
-### 2-5. CRT 側（エントリ境界と名称 — v90 §5-2 / 0x981C6B / §70.10 の解決）
+### 2-5. CRT 側（エントリ境界と名称 — v090 §5-2 / 0x981C6B / §70.10 の解決）
 
 #### (a) 元エントリ 0x98787C と WinMainCRTStartup の境界 [確定]
 
@@ -598,10 +598,10 @@ E8/E9/imm32/TLS/ポインタテーブルで 0 件だった理由: **転移先は
 0x98787C: (次の関数 = entry サンク)
 ```
 - **WinMainCRTStartup = [0x98769C, 0x98787C) = 480 B**。prologue はインライン `55 8B EC` ではなく
-  **`push 0x60; push scope; call __SEH_prolog4`**（= v90 の「prologue 所在不明」の正体）。
+  **`push 0x60; push scope; call __SEH_prolog4`**（= v090 の「prologue 所在不明」の正体）。
   epilogue は `call __SEH_epilog4; ret`（0x987876/0x98787B）。失敗経路は 0x987871 `mov eax,0xFF; ret`（= return 255）。
 - **0x98717A = `__mbsnbcat_l` / 0x987886 = `__vsnprintf_helper`（いずれも台帳 exact）** → どちらも
-  CRT 起動とは無関係な 4 引数の汎用関数で、v90 の「55 8B EC はこの2箇所にしかない」は**両者とも WinMainCRTStartup の prologue ではない**ことを意味する。
+  CRT 起動とは無関係な 4 引数の汎用関数で、v090 の「55 8B EC はこの2箇所にしかない」は**両者とも WinMainCRTStartup の prologue ではない**ことを意味する。
 - **0x987699 `xor eax,eax; ret` は独立関数ではなく直前関数の共有 false 終端ブロック**:
   直前関数は **0x98765B**（`ret` 0x98765A の直後開始）で `cmp word [0x400000],'MZ' / cmp [e_lfanew+0x400000],'PE' /
   cmp [e_lfanew+0x400018],0x10B / cmp NumberOfRvaAndSizes(=e_lfanew+0x74),0xE / cmp CLR dir RVA(e_lfanew+0xE8),0`
@@ -652,14 +652,14 @@ int walk_startup(void* arg1 /* = ebx = 1 */) {          // 0x981C6B .. 0x981CFC 
   §70.10 の [0xA28860,0xA2D184) はその**内側の部分区間**（4,681 スロット = (0xA2D184-0xA28860)/4）。
 - 内容（実測）: **4,681 件すべて .text ポインタ**（NULL 0）、値域 `0x9DC370..0xA08690`、**単調増加・全件 16B 整列**、
   unique=4,681。= 外周の 7,403 スロット（NULL/sync/バルク混在）の中で、**ブルク登録モジュール領域を指す連続ラン**として出現。
-  事実上の `.CRT$XCU` 系の初期化関数列（v93 の「バルク登録モジュール 0x9D9D00..0x9FD000」と同域）。
+  事実上の `.CRT$XCU` 系の初期化関数列（v093 の「バルク登録モジュール 0x9D9D00..0x9FD000」と同域）。
 
 #### (d) §70.10「0x981FB4・0x981F78 の役割」[確定]（台帳 exact）
 
 - **`0x981F78 __onexit`**: `__SEH_prolog4(0xC, 0xAFF920)` → `FUN_00981BAE`（ロック）→ `push func; call __onexit_nolock(0x981E9C)` →
   `FUN_00981FAE`(= `FUN_00981BB7` アンロック) → 登録結果（非0=成功）を返す。
 - **`0x981FB4 _atexit`**: `r = __onexit(fn); return (neg/sbb/neg) (r!=0) ? 0 : -1`（`dec eax` までで **0=成功 / -1=失敗**）。
-  = v93 の記述を裏付け。ワーカ内では `0x981CAA: push 0x98D7E1; call _atexit` の 1 箇所のみ使用。
+  = v093 の記述を裏付け。ワーカ内では `0x981CAA: push 0x98D7E1; call _atexit` の 1 箇所のみ使用。
 
 ### 2-6. 動作経路の最終形（本タスクの中心主張）
 
@@ -703,7 +703,7 @@ E8/E9/imm32/TLS/ポインタテーブルで 0 件とされた理由を定量で�
    `0x98D805` / `0x98D7E1` / `0x987637` / `0x98765B` / `0x982897` は**台帳・デコンパイルとも名称なし**（役割は呼び出し文脈から推定、確定名は未取得）。
 4. `[0xAA3E84]` 直後の .rdata 構造（`0x981E65`/`0x982897`/`0x98D90E`×2 と "mscoree.dll"/"CorExitProcess" 領域）の
    構造体としては未同定（本ワーカは 0xAA3E84 単体を読む）。
-5. 表 [0xA283D0,0xA2F77C) の 7,403 スロット全数の分類（v93 の 4 分類）に対し、本タスクは
+5. 表 [0xA283D0,0xA2F77C) の 7,403 スロット全数の分類（v093 の 4 分類）に対し、本タスクは
    [0xA28860,0xA2D184) の 4,681 件のみ監査（全 .text・単調・16B 整列）。残区間の個別監査は未実施。
 6. `0x98765B`（PE 画像判定）/ `0x987637`（fatal ラッパ）の**確定名**は未取得（Ghidra gap）。
 

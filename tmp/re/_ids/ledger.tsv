@@ -6,7 +6,7 @@ v126	tmp/re/v126_bind_crt_bootstrap.md	確定	active	corpus
 v127	tmp/re/v127_labelless_cat3.md	確定	active	corpus
 v128	tmp/re/v128_winmain_tail.md	確定	active	corpus
 v129	tmp/re/v129_shader_slot_residuals.md	確定	active	corpus
-v13	tmp/re/v13_saveinifiles_basetype.md	確定	active	corpus
+v013	tmp/re/v013_saveinifiles_basetype.md	確定	active	corpus
 v130	tmp/re/v130_ini_residuals.md	確定	active	corpus
 v131	tmp/re/v131_impl18_arrival.md	確定	active	corpus
 v132	tmp/re/v132_exception_dispatcher.md	確定	active	corpus
@@ -20,7 +20,7 @@ v139	tmp/re/v139_b17_table2_residuals.md	裁定	active	corpus
 v140	tmp/re/v140_e8_66_finalization.md	確定	active	corpus
 v141	tmp/re/v141_b19_quest_residuals.md	確定	active	corpus
 v142	tmp/re/v142_s7010_residuals.md	確定	active	corpus
-v15	tmp/re/v15_v20_v22_ledger_audit.md	推測	active	corpus
+v015	tmp/re/v015_v20_v22_ledger_audit.md	推測	active	corpus
 v155	tmp/re/v155_label_ledger_union.md	確定	active	corpus
 v156	tmp/re/v156_tail_band_identity.md	確定	active	corpus
 v157	tmp/re/v157_runtime_residuals.md	確定	active	corpus
@@ -36,7 +36,7 @@ v166	tmp/re/v166_eh_funclet_ledger.md	確定	active	corpus
 v167	tmp/re/v167_v144_apply_log.md	確定	active	corpus
 v168	tmp/re/v168_v143_apply_log.md	確定	active	corpus
 v169	tmp/re/v169_v140_correction_log.md	記録	active	corpus
-v17	tmp/re/v17_scripteffect_noop_report.md	確定	active	corpus
+v017	tmp/re/v017_scripteffect_noop_report.md	確定	active	corpus
 v170	tmp/re/v170_ledger_granularity.md	裁定	active	corpus
 v171	tmp/re/v171_gt_candidates.md	裁定	active	corpus
 v172	tmp/re/v172_runtime_residuals2.md	確定	active	corpus
@@ -47,7 +47,7 @@ v176	tmp/re/v176_esm_gate_spec2.md	確定	active	corpus
 v177	tmp/re/v177_gt_slot_residuals2.md	裁定	active	corpus
 v178	tmp/re/v178_runtime_residuals3.md	確定	active	corpus
 v179	tmp/re/v179_csv_crosscheck.md	記録	active	corpus
-v18	tmp/re/v18_indirect_report.md	記録	active	corpus
+v018	tmp/re/v018_indirect_report.md	記録	active	corpus
 v180	tmp/re/v180_letter_rows_audit.md	確定	active	corpus
 v181	tmp/re/v181_esm_integration.md	確定	active	corpus
 v182a	tmp/re/v182a_asset_integration.md	確定	active	corpus
@@ -109,7 +109,7 @@ v236	tmp/re/v236_port_mgef_settings_residuals2.md	確定	active	corpus
 v237	tmp/re/v237_port_mgef_settings_residuals3.md	確定	active	corpus
 v238	tmp/re/v238_port_mgef_residuals4.md	確定	active	corpus
 v239	tmp/re/v239_port_mgef_residuals5.md	裁定	active	corpus
-v24	tmp/re/v24_mgef_codes.md	確定	active	corpus
+v024	tmp/re/v024_mgef_codes.md	確定	active	corpus
 v240	tmp/re/v240_process_havok_residuals6.md	確定	active	corpus
 v241	tmp/re/v241_port_mgef_residuals6.md	裁定	active	corpus
 v242	tmp/re/v242_opcode_gt_names11.md	確定	active	corpus
@@ -120,7 +120,7 @@ v246	tmp/re/v246_port_saveslot_residuals2.md	裁定	active	corpus
 v247	tmp/re/v247_process_havok_residuals9.md	確定	active	corpus
 v248	tmp/re/v248_port_saveslot_residuals3.md	裁定	active	corpus
 v249	tmp/re/v249_process_havok_residuals10.md	確定	active	corpus
-v25	tmp/re/v25_shutdown_report.md	記録	active	corpus
+v025	tmp/re/v025_shutdown_report.md	記録	active	corpus
 v250	tmp/re/v250_port_saveslot_residuals4.md	裁定	active	corpus
 v251	tmp/re/v251_process_havok_residuals11.md	確定	active	corpus
 v253	tmp/re/v253_port_saveslot_residuals5.md	裁定	active	corpus
@@ -162,7 +162,7 @@ v286	tmp/re/v286_v75_annotation_residuals.md	確定	active	corpus
 v287	tmp/re/v287_v76_data_map_residuals.md	確定	active	corpus
 v288	tmp/re/v288_misc_residuals.md	確定	active	corpus
 v289	tmp/re/v289_extra_space_bundle.md	確定	active	corpus
-v29	tmp/re/v29_iat_report.md	推測	active	corpus
+v029	tmp/re/v029_iat_report.md	推測	active	corpus
 v290	tmp/re/v290_copilot_bundle_v2_proposal.md	確定	active	corpus
 v291	tmp/re/v291_getter_thunk_scope.md	確定	active	corpus
 v292	tmp/re/v292_v220_residual_check.md	確定	active	corpus
@@ -171,7 +171,7 @@ v296	tmp/re/v296_v283_v288_approval_materials.md	確定	active	corpus
 v297	tmp/re/v297_changeflags_ledger_bundle.md	確定	active	corpus
 v298	tmp/re/v298_ini_registration_bundle.md	確定	active	corpus
 v299	tmp/re/v299_pending_mask_setter.md	確定	active	corpus
-v3	tmp/re/v3_audit_report.md	確定	active	corpus
+v003	tmp/re/v003_audit_report.md	確定	active	corpus
 v300	tmp/re/v300_ini_three_layer_bundle.md	確定	active	corpus
 v301	tmp/re/v301_micro_residuals_bundle.md	確定	active	corpus
 v302	tmp/re/v302_array_index_domain.md	確定	active	corpus
@@ -182,7 +182,7 @@ v306	tmp/re/v306_warnings_path_evidence.md	確定	active	corpus
 v307	tmp/re/v307_saveheader_residuals.md	確定	active	corpus
 v308	tmp/re/v308_warnings_residuals.md	裁定	active	corpus
 v309	tmp/re/v309_saveheader_followup.md	確定	active	corpus
-v31	tmp/re/v31_medt_deadcode.md	確定	active	corpus
+v031	tmp/re/v031_medt_deadcode.md	確定	active	corpus
 v310	tmp/re/v310_warnings_flush_residuals.md	裁定	active	corpus
 v311	tmp/re/v311_label_dispatch_crosscheck.md	確定	active	corpus
 v312	tmp/re/v312_phase2_gate_verification.md	確定	active	corpus
@@ -193,7 +193,7 @@ v316	tmp/re/v316_v313_residuals.md	確定	active	corpus
 v317	tmp/re/v317_v315_residuals.md	確定	active	corpus
 v318	tmp/re/v318_v314_residuals.md	裁定	active	corpus
 v319	tmp/re/v319_v317_static_residuals.md	確定	active	corpus
-v32	tmp/re/v32_esm_efid_report.md	確定	active	corpus
+v032	tmp/re/v032_esm_efid_report.md	確定	active	corpus
 v320	tmp/re/v320_ess_dynamic_phaseA.md	確定	active	corpus
 v321	tmp/re/v321_v318_next_bundle_H.md	確定	active	corpus
 v322	tmp/re/v322_v316_v320_next_bundle_I.md	確定	active	corpus
@@ -222,7 +222,7 @@ v346	tmp/re/v346_bundle_AA_ruling.md	裁定	active	corpus
 v347	tmp/re/v347_bundle_BB_ruling.md	裁定	active	corpus
 v348	tmp/re/v348_n5b_recheck_ruling.md	裁定	active	corpus
 v349	tmp/re/v349_n5b_final_ruling.md	裁定	active	corpus
-v35	tmp/re/v35_mgef_code_report.md	確定	active	corpus
+v035	tmp/re/v035_mgef_code_report.md	確定	active	corpus
 v350	tmp/re/v350_n5b_load_ruling.md	裁定	active	corpus
 v351	tmp/re/v351_chargen_structure_survey.md	確定	active	corpus
 v352a	tmp/re/v352a_chargen_name_ruling.md	裁定	active	corpus
@@ -255,7 +255,7 @@ v376	tmp/re/v376_storetargets_residuals_ruling.md	裁定	active	corpus
 v377	tmp/re/v377_deactivate_state_ruling.md	裁定	active	corpus
 v378	tmp/re/v378_state25_activate_ruling.md	裁定	active	corpus
 v379	tmp/re/v379_activate_flag_ruling.md	裁定	active	corpus
-v38	tmp/re/v38_413a90_branches.md	確定	active	corpus
+v038	tmp/re/v038_413a90_branches.md	確定	active	corpus
 v380	tmp/re/v380_activate_s1s2_ruling.md	裁定	active	corpus
 v381	tmp/re/v381_s1_priority_ruling.md	裁定	active	corpus
 v382	tmp/re/v382_s3s4_weight_path_ruling.md	裁定	active	corpus
@@ -266,7 +266,7 @@ v386	tmp/re/v386_blockflag_priority_ruling.md	裁定	active	corpus
 v387	tmp/re/v387_offset_field_ruling.md	裁定	active	corpus
 v388	tmp/re/v388_seq_fields_ruling.md	裁定	active	corpus
 v389	tmp/re/v389_setadd_ruling.md	裁定	active	corpus
-v39	tmp/re/v39_exe_only_codes.md	確定	active	corpus
+v039	tmp/re/v039_exe_only_codes.md	確定	active	corpus
 v390	tmp/re/v390_timeremap_ruling.md	裁定	active	corpus
 v391	tmp/re/v391_morph_flag_ruling.md	裁定	active	corpus
 v392	tmp/re/v392_blend_bridge_ruling.md	裁定	active	corpus
@@ -277,7 +277,7 @@ v396	tmp/re/v396_playgroup_ruling.md	裁定	active	corpus
 v397	tmp/re/v397_sweep_this_ruling.md	裁定	active	corpus
 v398	tmp/re/v398_slot6_clone_ruling.md	裁定	active	corpus
 v399	tmp/re/v399_base_copy_ruling.md	裁定	active	corpus
-v40	tmp/re/v40_shader_level.md	確定	active	corpus
+v040	tmp/re/v040_shader_level.md	確定	active	corpus
 v400	tmp/re/v400_blockflag_supply_ruling.md	裁定	active	corpus
 v401	tmp/re/v401_block_ctor_ruling.md	裁定	active	corpus
 v402	tmp/re/v402_sequence_dump_ruling.md	裁定	active	corpus
@@ -288,7 +288,7 @@ v406	tmp/re/v406_clas_specialization_ruling.md	裁定	active	corpus
 v407	tmp/re/v407_st1_origin_ruling.md	裁定	active	corpus
 v408	tmp/re/v408_lockdepth_ruling.md	裁定	active	corpus
 v409	tmp/re/v409_increment_api_ruling.md	裁定	active	corpus
-v41	tmp/re/v41_effect_display_name_spec.md	確定	active	corpus
+v041	tmp/re/v041_effect_display_name_spec.md	確定	active	corpus
 v410	tmp/re/v410_skill_writers_ruling.md	裁定	active	corpus
 v411	tmp/re/v411_attr_bonus_ruling.md	裁定	active	corpus
 v412	tmp/re/v412_iVar10_source_ruling.md	裁定	active	corpus
@@ -299,7 +299,7 @@ v416	tmp/re/v416_map_lookup_ruling.md	裁定	active	corpus
 v417	tmp/re/v417_b3cd7c_ruling.md	裁定	active	corpus
 v418	tmp/re/v418_b3cd7c_type_ruling.md	裁定	active	corpus
 v419	tmp/re/v419_b3cd7c_descriptor_ruling.md	裁定	active	corpus
-v42	tmp/re/v42_register_thresholds.md	確定	active	corpus
+v042	tmp/re/v042_register_thresholds.md	確定	active	corpus
 v420	tmp/re/v420_palette_stream_ruling.md	裁定	active	corpus
 v421	tmp/re/v421_type_identity_ruling.md	裁定	active	corpus
 v422	tmp/re/v422_property_reader_ruling.md	裁定	active	corpus
@@ -320,7 +320,7 @@ v436	tmp/re/v436_flag_consumer_ruling.md	裁定	active	corpus
 v437	tmp/re/v437_type_table_ruling.md	裁定	active	corpus
 v438	tmp/re/v438_type_consumer_ruling.md	裁定	active	corpus
 v439	tmp/re/v439_handler_diff_ruling.md	裁定	active	corpus
-v44	tmp/re/v44_4028d0_memory_api.md	確定	active	corpus
+v044	tmp/re/v044_4028d0_memory_api.md	確定	active	corpus
 v440	tmp/re/v440_type_byte_ruling.md	裁定	active	corpus
 v441	tmp/re/v441_formtype_ruling.md	裁定	active	corpus
 v442	tmp/re/v442_allowlist_ruling.md	裁定	active	corpus
@@ -341,7 +341,7 @@ v456	tmp/re/v456_store_targets_ruling.md	裁定	active	corpus
 v457	tmp/re/v457_controller_vtable_ruling.md	裁定	active	corpus
 v458	tmp/re/v458_sequence_ptr_ruling.md	裁定	active	corpus
 v459	tmp/re/v459_singleton_spell_ruling.md	裁定	active	corpus
-v46	tmp/re/v46_god_calls_only.md	確定	active	corpus
+v046	tmp/re/v046_god_calls_only.md	確定	active	corpus
 v460	tmp/re/v460_stringmap_ruling.md	裁定	active	corpus
 v461	tmp/re/v461_palette_unreg_ruling.md	裁定	active	corpus
 v462	tmp/re/v462_derived_av_ruling.md	裁定	active	corpus
@@ -352,7 +352,7 @@ v466	tmp/re/v466_id4c_float_ruling.md	裁定	active	corpus
 v467	tmp/re/v467_id4c_consumer_ruling.md	裁定	active	corpus
 v468	tmp/re/v468_id4c_set_ruling.md	裁定	active	corpus
 v469	tmp/re/v469_coeff_singleton_ruling.md	裁定	active	corpus
-v47	tmp/re/v47_string_type_spec.md	確定	active	corpus
+v047	tmp/re/v047_string_type_spec.md	確定	active	corpus
 v470	tmp/re/v470_stat_singleton_ruling.md	裁定	active	corpus
 v471	tmp/re/v471_singletons_setter_ruling.md	裁定	active	corpus
 v472	tmp/re/v472_bit11_flag_ruling.md	裁定	active	corpus
@@ -363,7 +363,7 @@ v476	tmp/re/v476_getter_predicate_ruling.md	裁定	active	corpus
 v477	tmp/re/v477_form64_lineage_ruling.md	裁定	active	corpus
 v478	tmp/re/v478_northmarker_ruling.md	裁定	active	corpus
 v479	tmp/re/v479_cell_list_ruling.md	裁定	active	corpus
-v48	tmp/re/v48_av_names_initializer.md	確定	active	corpus
+v048	tmp/re/v048_av_names_initializer.md	確定	active	corpus
 v480	tmp/re/v480_slot170_getter_ruling.md	裁定	active	corpus
 v481	tmp/re/v481_linked104_ruling.md	裁定	active	corpus
 v482	tmp/re/v482_validate_donor_ruling.md	裁定	active	corpus
@@ -374,7 +374,7 @@ v486	tmp/re/v486_record_reader_ruling.md	裁定	active	corpus
 v487	tmp/re/v487_gamesetting_refr_ruling.md	裁定	active	corpus
 v488	tmp/re/v488_thunk_census_ruling.md	裁定	active	corpus
 v489	tmp/re/v489_bit5_iclass_ruling.md	裁定	active	corpus
-v49	tmp/re/v49_registry_type.md	確定	active	corpus
+v049	tmp/re/v049_registry_type.md	確定	active	corpus
 v490	tmp/re/v490_key_table_ruling.md	裁定	active	corpus
 v491	tmp/re/v491_gamesettings_table.md	推測	active	corpus
 v492	tmp/re/v492_gated_body_ruling.md	裁定	active	corpus
@@ -385,8 +385,8 @@ v496	tmp/re/v496_list_lookup_ruling.md	裁定	active	corpus
 v497	tmp/re/v497_player_flags_ruling.md	裁定	active	corpus
 v498	tmp/re/v498_bit24_lock_ruling.md	裁定	active	corpus
 v499	tmp/re/v499_lock_pair_ruling.md	裁定	active	corpus
-v5	tmp/re/v5_ghidra_gaps_report.md	記録	active	corpus
-v50	tmp/re/v50_vampire_unregistered.md	確定	active	corpus
+v005	tmp/re/v005_ghidra_gaps_report.md	記録	active	corpus
+v050	tmp/re/v050_vampire_unregistered.md	確定	active	corpus
 v500	tmp/re/v500_release_count_ruling.md	裁定	active	corpus
 v501	tmp/re/v501_havok_map_ruling.md	裁定	active	corpus
 v502	tmp/re/v502_rtti_writer_ruling.md	裁定	active	corpus
@@ -397,7 +397,7 @@ v506	tmp/re/v506_node_layout_ruling.md	裁定	active	corpus
 v507	tmp/re/v507_node_bits_ruling.md	裁定	active	corpus
 v508	tmp/re/v508_dtor_candidate_ruling.md	裁定	active	corpus
 v509	tmp/re/v509_reset_verdict_ruling.md	裁定	active	corpus
-v51	tmp/re/v51_inisettings_spec.md	確定	active	corpus
+v051	tmp/re/v051_inisettings_spec.md	確定	active	corpus
 v510	tmp/re/v510_iat_math_table_ruling.md	裁定	active	corpus
 v511	tmp/re/v511_set_replace_iat_ruling.md	裁定	active	corpus
 v512	tmp/re/v512_ffid_bit14_ruling.md	裁定	active	corpus
@@ -438,7 +438,7 @@ v546	tmp/re/v546_name_caches_ruling.md	裁定	active	corpus
 v547	tmp/re/v547_time_noop_typeenum_ruling.md	裁定	active	corpus
 v548	tmp/re/v548_ui_attr_table_ruling.md	裁定	active	corpus
 v549	tmp/re/v549_console_offset_ruling.md	裁定	active	corpus
-v55	tmp/re/v55_gmst_override_path.md	確定	active	corpus
+v055	tmp/re/v055_gmst_override_path.md	確定	active	corpus
 v550	tmp/re/v550_safezone_tilemenu_ruling.md	裁定	active	corpus
 v551	tmp/re/v551_attr_buckets_ruling.md	裁定	active	corpus
 v552	tmp/re/v552_bucket_map_ruling.md	裁定	active	corpus
@@ -458,7 +458,7 @@ v566	tmp/re/v566_u9_left_top_blocks_ruling.md	裁定	active	corpus
 v567	tmp/re/v567_u2_page_order_ruling.md	裁定	active	corpus
 v568	tmp/re/v568_bink_residuals_ruling.md	裁定	active	corpus
 v569	tmp/re/v569_p3_p5_rows_ruling.md	裁定	active	corpus
-v57	tmp/re/v57_settings_unified_spec.md	確定	active	corpus
+v057	tmp/re/v057_settings_unified_spec.md	確定	active	corpus
 v570	tmp/re/v570_racenotify_dispatch_ruling.md	裁定	active	corpus
 v571	tmp/re/v571_race_id_allocation_ruling.md	裁定	active	corpus
 v572	tmp/re/v572_skill_grouping_predicate_ruling.md	裁定	active	corpus
@@ -469,7 +469,7 @@ v576	tmp/re/v576_entity_mechanism_and_open_contradiction_ruling.md	裁定	active
 v577	tmp/re/v577_fa2_jmp_and_ff2_complete_ruling.md	裁定	active	corpus
 v578	tmp/re/v578_open_negative_seven_systems_ruling.md	裁定	active	corpus
 v579	tmp/re/v579_587b20_floatid_ruling.md	裁定	active	corpus
-v58	tmp/re/v58_ledger_generator_recovery.md	確定	active	corpus
+v058	tmp/re/v058_ledger_generator_recovery.md	確定	active	corpus
 v580	tmp/re/v580_open_eighth_system_ruling.md	裁定	active	corpus
 v581	tmp/re/v581_third_path_ruling.md	裁定	active	corpus
 v582	tmp/re/v582_command_chain_ruling.md	裁定	active	corpus
@@ -480,7 +480,7 @@ v586	tmp/re/v586_laneC_reconcile_ruling.md	裁定	active	corpus
 v587	tmp/re/v587_dialog_response_writer_ruling.md	裁定	active	corpus
 v588	tmp/re/v588_messagemenu_notify_ruling.md	裁定	active	corpus
 v589	tmp/re/v589_laneB_notify_dispatch_ruling.md	裁定	active	corpus
-v59	tmp/re/v59_key_count_diff.md	確定	active	corpus
+v059	tmp/re/v059_key_count_diff.md	確定	active	corpus
 v590	tmp/re/v590_id98_loop_survey_ruling.md	裁定	active	corpus
 v591	tmp/re/v591_notify_heuristic_negative_ruling.md	裁定	active	corpus
 v592	tmp/re/v592_dialog_flag_origin_ruling.md	裁定	active	corpus
@@ -491,7 +491,7 @@ v596	tmp/re/v596_u10_screen_virtual_resolution_ruling.md	裁定	active	corpus
 v597	tmp/re/v597_u11_loadingmenu_trait_suppliers_ruling.md	裁定	active	corpus
 v598	tmp/re/v598_u12_intro_movie_playback_ruling.md	裁定	active	corpus
 v599	tmp/re/v599_u10_u11_u12_residuals_ruling.md	裁定	active	corpus
-v60	tmp/re/v60_esm_only_keys.md	確定	active	corpus
+v060	tmp/re/v060_esm_only_keys.md	確定	active	corpus
 v600	tmp/re/v600_input_state_mouse_renderbuf_ruling.md	裁定	active	corpus
 v601	tmp/re/v601_dinput_device_kinds_ruling.md	裁定	active	corpus
 v602	tmp/re/v602_mid_residuals_bundle_ruling.md	裁定	active	corpus
@@ -502,7 +502,7 @@ v606	tmp/re/v606_menu_open_notify_residuals_ruling.md	裁定	active	corpus
 v607	tmp/re/v607_u_handoffA_movie_fit_geometry_ruling.md	裁定	active	corpus
 v608	tmp/re/v608_u_handoffB_loadingmenu_loader_ruling.md	裁定	active	corpus
 v609	tmp/re/v609_u_handoffC_racesexmenu_input_ruling.md	裁定	active	corpus
-v61	tmp/re/v61_headless_relabel.md	確定	active	corpus
+v061	tmp/re/v061_headless_relabel.md	確定	active	corpus
 v610	tmp/re/v610_racesexmenu_page_rows_ruling.md	裁定	active	corpus
 v611	tmp/re/v611_obng_crosscheck_ruling.md	裁定	active	corpus
 v612	tmp/re/v612_obvr_compendium_crosscheck_ruling.md	裁定	active	corpus
@@ -513,7 +513,7 @@ v616	tmp/re/v616_v615_self_correction_user0_read_ruling.md	裁定	active	corpus
 v617	tmp/re/v617_v616_1_user0_writers_ruling.md	裁定	active	corpus
 v618	tmp/re/v618_review_8points_fcomp_setter_names_ruling.md	裁定	active	corpus
 v619	tmp/re/v619_user0_writers_155_and_2p0_sites_ruling.md	裁定	active	corpus
-v62	tmp/re/v62_v59_residuals.md	確定	active	corpus
+v062	tmp/re/v062_v59_residuals.md	確定	active	corpus
 v620	tmp/re/v620_user0_155_confirmed_fld_form_ruling.md	裁定	active	corpus
 v621	tmp/re/v621_589980_delete_and_5c3440_gettile_ruling.md	裁定	active	corpus
 v622	tmp/re/v622_v621_1_to_5_and_v619_1_ruling.md	裁定	active	corpus
@@ -524,7 +524,7 @@ v626	tmp/re/v626_139_dynamic_depth_gate_counter200_ruling.md	裁定	active	corpu
 v627	tmp/re/v627_pane_index_names_items_ruling.md	裁定	active	corpus
 v628	tmp/re/v628_v625_1_arg_mapping_ruling.md	裁定	active	corpus
 v629	tmp/re/v629_v628_1_pane_id_ruling.md	裁定	active	corpus
-v63	tmp/re/v63_settings_vtable_attribution.md	確定	active	corpus
+v063	tmp/re/v063_settings_vtable_attribution.md	確定	active	corpus
 v630	tmp/re/v630_generator_increments_90_94_sweep_ruling.md	裁定	active	corpus
 v631	tmp/re/v631_v630_1_index_sources_94_readers_ruling.md	裁定	active	corpus
 v632	tmp/re/v632_pane_attribution_arg1_94_readers_ruling.md	裁定	active	corpus
@@ -536,7 +536,7 @@ v637	tmp/re/v637_name_input_ruling.md	裁定	active	corpus
 v638a	tmp/re/v638a_hair_eye_source_ruling.md	裁定	active	corpus
 v638b	tmp/re/v638b_hair_eye_esm_counts_supplement.md	裁定	active	corpus
 v639	tmp/re/v639_id_semantics_text_labels_ruling.md	裁定	active	corpus
-v64	tmp/re/v64_section7_remaining.md	確定	active	corpus
+v064	tmp/re/v064_section7_remaining.md	確定	active	corpus
 v640a	tmp/re/v640a_item_labels.md	記録	active	corpus
 v640b	tmp/re/v640b_registry_labels_text_ruling.md	裁定	active	corpus
 v641	tmp/re/v641_handleclick_sites_ruling.md	裁定	active	corpus
@@ -549,7 +549,7 @@ v647	tmp/re/v647_commit_panex_group_ruling.md	裁定	active	corpus
 v648	tmp/re/v648_individual_handlers_family_ruling.md	裁定	active	corpus
 v649	tmp/re/v649_family_sites_constants_chain_ruling.md	裁定	active	corpus
 v651	tmp/re/v651_precheck_all_baseline_ruling.md	裁定	active	corpus
-v66	tmp/re/v66_v68_findings.md	確定	active	corpus
+v066	tmp/re/v066_v68_findings.md	確定	active	corpus
 v660	tmp/re/v660_random_reset_eyes_race_ruling.md	裁定	active	corpus
 v661	tmp/re/v661_attribute_skill_rows.md	裁定	active	corpus
 v662	tmp/re/v662_toggle_slider_label_rect.md	裁定	active	corpus
@@ -560,7 +560,7 @@ v666	tmp/re/v666_hair_eye_apply_path.md	裁定	active	corpus
 v667	tmp/re/v667_wrap_break_rule.md	裁定	active	corpus
 v668	tmp/re/v668_skillsmenu_scope.md	確定	active	corpus
 v669	tmp/re/v669_race_dnam.md	裁定	active	corpus
-v67	tmp/re/v67_v74_memory_api_findings.md	記録	active	corpus
+v067	tmp/re/v067_v74_memory_api_findings.md	記録	active	corpus
 v670	tmp/re/v670_hair_list_build.md	裁定	active	corpus
 v671	tmp/re/v671_eye_default.md	確定	active	corpus
 v672	tmp/re/v672_scale_0439.md	確定	active	corpus
@@ -579,7 +579,7 @@ v686	tmp/re/v686_button_feedback.md	裁定	active	corpus
 v687	tmp/re/v687_skill_value_column.md	確定	active	corpus
 v688	tmp/re/v688_scroll_marker.md	裁定	active	corpus
 v689	tmp/re/v689_esm_special_chars.md	裁定	active	corpus
-v69	tmp/re/v69_show1stperson_link.md	確定	active	corpus
+v069	tmp/re/v069_show1stperson_link.md	確定	active	corpus
 v690	tmp/re/v690_disablefade_mouseover.md	裁定	active	corpus
 v691	tmp/re/v691_appearance_apply.md	確定	active	corpus
 v692	tmp/re/v692_classmenu_rows.md	確定	active	corpus
@@ -588,7 +588,7 @@ v694	tmp/re/v694_hud_buttons.md	確定	active	corpus
 v696	tmp/re/v696_commit_path.md	確定	active	corpus
 v697	tmp/re/v697_appearance_live_cancel.md	確定	active	corpus
 v698	tmp/re/v698_user13_writer.md	確定	active	corpus
-v70	tmp/re/v70_force_create.md	記録	active	corpus
+v070	tmp/re/v070_force_create.md	記録	active	corpus
 v701	tmp/re/v701_click_timing.md	確定	active	corpus
 v702	tmp/re/v702_done_rect_marker_clip.md	確定	active	corpus
 v704	tmp/re/v704_duplicate_triage.md	裁定	active	corpus
@@ -607,7 +607,7 @@ v716	tmp/re/v716_clas_bsgn.md	確定	active	corpus
 v717	tmp/re/v717_name_field.md	確定	active	corpus
 v718	tmp/re/v718_label_indent.md	確定	active	corpus
 v719	tmp/re/v719_b37d00.md	確定	active	corpus
-v72	tmp/re/v72_global_b333c4_map.md	確定	active	corpus
+v072	tmp/re/v072_global_b333c4_map.md	確定	active	corpus
 v720	tmp/re/v720_player_fields.md	確定	active	corpus
 v721	tmp/re/v721_text_draw_canon.md	確定	active	corpus
 v722	tmp/re/v722_showmessage.md	確定	active	corpus
@@ -617,7 +617,7 @@ v725	tmp/re/v725_clas_hair_eyes.md	確定	active	corpus
 v726	tmp/re/v726_race_strings.md	確定	active	corpus
 v727	tmp/re/v727_loadingmenu.md	確定	active	corpus
 v729	tmp/re/v729_random_reset.md	確定	active	corpus
-v73	tmp/re/v73_func_list_diff.md	記録	active	corpus
+v073	tmp/re/v073_func_list_diff.md	記録	active	corpus
 v731	tmp/re/v731_changecheck_guard.md	確定	active	corpus
 v733	tmp/re/v733_disasm_index.md	確定	active	corpus
 v734	tmp/re/v734_wraplimit_enforce.md	確定	active	corpus
@@ -649,7 +649,7 @@ v756	tmp/re/v756_pagenum.md	確定	active	corpus
 v757	tmp/re/v757_fc_fca_readback.md	確定	active	corpus
 v758	tmp/re/v758_pagecount.md	確定	active	corpus
 v759	tmp/re/v759_frame_loop.md	確定	active	corpus
-v76	tmp/re/v76_data_relationship_map.md	確定	active	corpus
+v076	tmp/re/v076_data_relationship_map.md	確定	active	corpus
 v762	tmp/re/v762_clamp_bounds.md	確定	active	corpus
 v763	tmp/re/v763_update_order.md	確定	active	corpus
 v764	tmp/re/v764_t235_patch.md	確定	active	corpus
@@ -678,7 +678,7 @@ v786	tmp/re/v786_tree_class.md	確定	active	corpus
 v787	tmp/re/v787_gmst_mismatch.md	確定	active	corpus
 v788	tmp/re/v788_depth_parent.md	確定	active	corpus
 v789	tmp/re/v789_canon_consistency.md	確定	active	corpus
-v79	tmp/re/v79_absorbed_tracking.md	確定	active	corpus
+v079	tmp/re/v079_absorbed_tracking.md	確定	active	corpus
 v790	tmp/re/v790_trait_consumer_paths.md	確定	active	corpus
 v791	tmp/re/v791_click_line_repeat.md	推測	active	corpus
 v792	tmp/re/v792_menu_cmd_clicked.md	確定	active	corpus
@@ -689,11 +689,11 @@ v796	tmp/re/v796_selectors.md	確定	active	corpus
 v797	tmp/re/v797_user_traits.md	確定	active	corpus
 v798	tmp/re/v798_xdefault.md	確定	active	corpus
 v799	tmp/re/v799_clicked_writers.md	確定	active	corpus
-v80	tmp/re/v80_partB_globals.md	確定	active	corpus
+v080	tmp/re/v080_partB_globals.md	確定	active	corpus
 v800	tmp/re/v800_user3_persistence.md	確定	active	corpus
-v81	tmp/re/v81_shader_ini_residual.md	確定	active	corpus
-v83	tmp/re/v83_col14_meaning.md	確定	active	corpus
-v84	tmp/re/v84_sync_idempotency.md	推測	active	corpus
+v081	tmp/re/v081_shader_ini_residual.md	確定	active	corpus
+v083	tmp/re/v083_col14_meaning.md	確定	active	corpus
+v084	tmp/re/v084_sync_idempotency.md	推測	active	corpus
 v862	tmp/re/v862_aa_book_wrap.md	確定	active	corpus
 v863	tmp/re/v863_ab_misc.md	確定	active	corpus
 v864	tmp/re/v864_ac_ps3.md	裁定	active	corpus
@@ -710,7 +710,7 @@ v887	tmp/re/v887_an_face_draw_scale.md	確定	active	corpus
 v888	tmp/re/v888_ao_page_split.md	確定	active	corpus
 v889	tmp/re/v889_ap_scissor_clip.md	裁定	active	corpus
 v891	tmp/re/v891_af_book_tags_port.md	確定	active	corpus
-v90	tmp/re/v90_b350d8_triangle.md	確定	active	corpus
+v090	tmp/re/v090_b350d8_triangle.md	確定	active	corpus
 v900	tmp/re/v900_longrun_book_pilot.md	確定	active	corpus
 v901	tmp/re/v901_img_census.md	記録	active	corpus
 v902	tmp/re/v902_depth_census.md	裁定	active	corpus
@@ -721,7 +721,7 @@ v906	tmp/re/v906_img_run_y.md	裁定	active	corpus
 v907	tmp/re/v907_img_y_axis.md	推測	active	corpus
 v908	tmp/re/v908_row_z_store.md	記録	active	corpus
 v909	tmp/re/v909_elem_origin.md	確定	active	corpus
-v91	tmp/re/v91_ini_defaults.md	確定	active	corpus
+v091	tmp/re/v091_ini_defaults.md	確定	active	corpus
 v910	tmp/re/v910_scroll_layout.md	確定	active	corpus
 v911	tmp/re/v911_scroll_slider.md	確定	active	corpus
 v912	tmp/re/v912_glyph_h_metrics.md	確定	active	corpus
@@ -732,7 +732,7 @@ v916	tmp/re/v916_dlc_img3.md	確定	active	corpus
 v917	tmp/re/v917_hr_coverage.md	確定	active	corpus
 v918	tmp/re/v918_pageturn_sound.md	確定	active	corpus
 v919	tmp/re/v919_page_round.md	確定	active	corpus
-v92	tmp/re/v92_shader_renderer_bundle.md	確定	active	corpus
+v092	tmp/re/v092_shader_renderer_bundle.md	確定	active	corpus
 v920	tmp/re/v920_book_outer_backlog.md	確定	active	corpus
 v921	tmp/re/v921_scrollbar_9slice.md	確定	active	corpus
 v922	tmp/re/v922_hr_consecutive_collapse.md	確定	active	corpus
@@ -743,7 +743,7 @@ v926	tmp/re/v926_biped_slots.md	確定	active	corpus
 v927	tmp/re/v927_anim_struct.md	確定	active	corpus
 v928	tmp/re/v928_facegen_struct.md	確定	active	corpus
 v929	tmp/re/v929_bmdt_audit.md	確定	active	corpus
-v93	tmp/re/v93_gmst_gt_residuals.md	確定	active	corpus
+v093	tmp/re/v093_gmst_gt_residuals.md	確定	active	corpus
 v930	tmp/re/v930_asset_refs.md	確定	active	corpus
 v931	tmp/re/v931_achr_unread.md	確定	active	corpus
 v932	tmp/re/v932_pack_struct.md	確定	active	corpus
@@ -754,7 +754,7 @@ v936	tmp/re/v936_attach_nodes.md	確定	active	corpus
 v937	tmp/re/v937_si_ctl.md	確定	active	corpus
 v938	tmp/re/v938_egm_targets.md	確定	active	corpus
 v939	tmp/re/v939_crea_tag_triage.md	確定	active	corpus
-v94	tmp/re/v94_boundary_dups.md	確定	active	corpus
+v094	tmp/re/v094_boundary_dups.md	確定	active	corpus
 v940	tmp/re/v940_skin_struct.md	確定	active	corpus
 v941	tmp/re/v941_vertex_format.md	確定	active	corpus
 v942	tmp/re/v942_facegen_apply.md	確定	active	corpus
@@ -765,7 +765,7 @@ v946	tmp/re/v946_pack_residual.md	確定	active	corpus
 v947	tmp/re/v947_bsa_sticky_exe.md	確定	active	corpus
 v948	tmp/re/v948_status_report.md	確定	active	corpus
 v949	tmp/re/v949_ci_recovery_side_effects.md	確定	active	corpus
-v95	tmp/re/v95_tree_map_owner.md	確定	active	corpus
+v095	tmp/re/v095_tree_map_owner.md	確定	active	corpus
 v950	tmp/re/v950_followup_303.md	確定	active	corpus
 v951	tmp/re/v951_context_id_and_pixel.md	確定	active	corpus
 v952	tmp/re/v952_corpus_prep_blockers.md	確定	active	corpus
@@ -774,7 +774,7 @@ v956	tmp/re/v956_dup_verification.md	記録	active	corpus
 v957	tmp/re/v957_port_saveslot_residuals6.md	裁定	active	corpus
 v958	tmp/re/v958_sSpecialization_gmst_count.md	確定	active	corpus
 v959	tmp/re/v959_gap_caller_winmain.md	確定	active	corpus
-v96	tmp/re/v96_gap_instances_crosscheck.md	確定	active	corpus
+v096	tmp/re/v096_gap_instances_crosscheck.md	確定	active	corpus
 v960	tmp/re/v960_crt_init_table_walker.md	確定	active	corpus
 v961	tmp/re/v961_v62_residuals4.md	確定	active	corpus
 v962	tmp/re/v962_tail_payload_bundle.md	確定	active	corpus
@@ -783,7 +783,7 @@ v964	tmp/re/v964_menu_field_slots_ruling.md	裁定	active	corpus
 v965	tmp/re/v965_94_owner_main_setfield_ruling.md	裁定	active	corpus
 v966	tmp/re/v966_generic_entity_idx21_ruling.md	裁定	active	corpus
 v967	tmp/re/v967_menu_slot_usage_order_ruling.md	裁定	active	corpus
-v97	tmp/re/v97_forwarder_family_map.md	確定	active	corpus
+v097	tmp/re/v097_forwarder_family_map.md	確定	active	corpus
 x001	tmp/re/x001_data_relmap.md	legacy	active	corpus
 x002	tmp/re/x002_data_relmap2.md	legacy	active	corpus
 x003	tmp/re/x003_review_batch1_20261027.md	legacy	active	corpus
@@ -792,3 +792,5 @@ x005	tmp/re/x005_v4v9_unresolved_report.md	legacy	active	corpus
 v953	tmp/re/v953_idmap.tsv	記録	active	infra
 v954	tmp/re/v954_claim_audit.md	記録	active	aj
 v968	tmp/re/v968_multiclaim_list.md	記録	active	corpus
+v969	tmp/re/v969_nif_block_census.md	記録	reserved	ak
+v970	tmp/re/v970_sound_paths.md	記録	reserved	al
