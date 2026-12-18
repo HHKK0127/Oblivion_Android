@@ -1,0 +1,105 @@
+# f_data_tables.log — F グローバルデータ表 5 本・README・precheck 検査（2026-12-18）
+
+## 1. 生成器と --check
+$ python3 scripts/gen_books_tsv.py --check
+books.tsv: CHECK OK rows=35 bytes=20506 sha256=65cdca572ad26b48588cf3f024905529b2ca58f4477003b4c02a64ab676286c9
+$ python3 scripts/gen_formids_tsv.py --check
+formids.tsv: CHECK OK rows=16 bytes=1244 sha256=9289a271b87391aa335964393d4a722186a97db2b873a489a86860878d5dbff9
+$ python3 scripts/gen_pixel_runs_tsv.py --check
+pixel_runs.tsv: CHECK OK rows=10 bytes=2049 sha256=a386db798543fe40cb25613cd7e3d2bacda6d70629e5b49e93683a7b098c4301
+$ python3 scripts/gen_sound_records_tsv.py --check
+sound_records.tsv: CHECK OK rows=4 bytes=733 sha256=f7712c987940a47c91ad051b590624b9efce403d580205a57957f8dcdaf1e90b
+
+## 2. 追加 5 ファイル（サイズ・sha256）
+20506 docs/data/books.tsv
+1244 docs/data/formids.tsv
+2049 docs/data/pixel_runs.tsv
+16853 docs/data/nif_blocks.tsv
+733 docs/data/sound_records.tsv
+65cdca572ad26b48588cf3f024905529b2ca58f4477003b4c02a64ab676286c9  docs/data/books.tsv
+9289a271b87391aa335964393d4a722186a97db2b873a489a86860878d5dbff9  docs/data/formids.tsv
+a386db798543fe40cb25613cd7e3d2bacda6d70629e5b49e93683a7b098c4301  docs/data/pixel_runs.tsv
+3edd82f23159745fb286b21b4f55cfe7a4336a83d973403ca306981cb3e4b3de  docs/data/nif_blocks.tsv
+f7712c987940a47c91ad051b590624b9efce403d580205a57957f8dcdaf1e90b  docs/data/sound_records.tsv
+5_files_total_bytes=41385
+
+## 3. books.tsv 既知回帰期待値（実測）
+rows 35 class {'provisional': 10, 'strict': 25} is_scroll 20
+hr [('00003aa3', '2'), ('000228f1', '2'), ('0008209a', '3'), ('000c7b33', '2')]
+650img_books [('00003aa3', '2', '2'), ('000228f1', '2', '2')]
+pages_gt1 [('00003aa3', '2'), ('000228f1', '2'), ('00022b05', '2'), ('0008209a', '3'), ('0008dccb', '2'), ('000c7b33', '2'), ('00185934', '2')]
+font_values ['Kingthings_Regular'] first_line_empty 6 evidence_empty 0
+
+## 4. pixel_runs.tsv（実測値そのまま）
+run_id	date	device	resolution	region	mean_abs_diff	pct_over_10	commit	note
+303-emu-1	2026-12-17	emulator	1920x1200	book_paper	0.000	0.000	c126d60c	baseline_book vs after3_book; 同一プロセス・再生成3回; full=0.218/0.143%
+303-emu-1	2026-12-17	emulator	1920x1200	npc_region	0.005	0.000	c126d60c	baseline_npc_10_2 vs after3_npc_10_2; 同一プロセス・再生成3回; full=0.027/0.017%; NavMesh歩行差なし
+306-real-retry17	2026-12-18	real	1920x1200	book_paper	0.490	0.623	452f42be	baseline_book_native.png (retry17) vs after3_book_native.png; 別プロセス（retry17 baseline vs retry18 after3）
+306-real-retry17	2026-12-18	real	1920x1200	book_full	20.332	43.220	452f42be	baseline_book_native.png (retry17) vs after3_book_native.png; 別プロセス（retry17 baseline vs retry18 after3）
+306-real-retry17	2026-12-18	real	1920x1200	native_full	2.056	3.575	452f42be	baseline_native.png (retry17) vs after3_native.png; 別プロセス（retry17 baseline vs retry18 after3）
+306-real-retry17	2026-12-18	real	1920x1200	npc_region	8.067	17.038	452f42be	baseline_native.png (retry17) vs after3_native.png; 別プロセス（retry17 baseline vs retry18 after3）; 屋外 NPC の NavMesh 歩行による位置差を含む
+306-real-retry18	2026-12-18	real	1920x1200	book_paper	0.000	0.000	452f42be	run2_baseline_book.png (retry18) vs after3_book_native.png; 同一プロセス（retry18 baseline_run2 vs after3）
+306-real-retry18	2026-12-18	real	1920x1200	book_full	0.105	0.095	452f42be	run2_baseline_book.png (retry18) vs after3_book_native.png; 同一プロセス（retry18 baseline_run2 vs after3）
+306-real-retry18	2026-12-18	real	1920x1200	native_full	1.729	3.461	452f42be	run2_baseline_native.png (retry18) vs after3_native.png; 同一プロセス（retry18 baseline_run2 vs after3）
+306-real-retry18	2026-12-18	real	1920x1200	npc_region	6.196	13.998	452f42be	run2_baseline_native.png (retry18) vs after3_native.png; 同一プロセス（retry18 baseline_run2 vs after3）; 屋外 NPC の NavMesh 歩行による位置差を含む
+
+## 5. formids.tsv と sound_records.tsv
+formid	record_type	editor_id	cell_or_worldspace	role	source_file
+000823be	NPC_	SEMdesi		reference	docs/evidence/293/README.md
+000823b6	ACHR	SEMdesiREF	SEWorld (-1,2)	reference	docs/evidence/293/README.md
+00018fda	NPC_	SE02OrcAdventurer2		reference	docs/evidence/293/README.md
+00018fee	ACHR	SE02OrcAdventurer2Ref	SETheFringe (-9,-1)	reference	docs/evidence/293/README.md
+000c47ec	NPC_	Maiqtheliar		reference	tmp/re/v924_npc_record_matrix.md
+0000aa5b	ACHR	MaiqREF		reference	tmp/re/v946_pack_residual.md
+00026b57	ACHR	VajhiraRef	Tamriel (10,2)	test_subject	docs/evidence/293/README.md
+0001ec5d	NPC_	Vajhira		test_subject	docs/evidence/293/README.md
+0009823c	ACHR	HuntingTailRef	Tamriel (10,2)	test_subject	docs/evidence/293/README.md
+00098295	NPC_	HuntingTail		test_subject	docs/evidence/293/README.md
+00023777	CELL		Tamriel persistent pseudo-cell	reference	docs/evidence/302/README.md
+000c535f	ACHR		Tamriel (14,7)	reference	docs/evidence/302/README.md
+000c5229	NPC_	BanditHighwayman03		reference	docs/evidence/302/README.md
+00002dab	BOOK	Dark11List		reference	docs/evidence/306/real_gpu_report.txt
+00088936	BOOK	TestQAScroll01		reference	docs/evidence/271/07_scroll_harness.md
+00001101	BOOK	MG05FingersBook		reference	tmp/re/v919_page_round.md
+
+formid	editor_id	record_type	sndx_size	sndd_size	flags	path	static_attenuation	stop_time	start_time
+0017d40a	UIMenuTabs	SOUN	12	0	0x0021	fx\ui\menu\tabs\	1542	0	0
+0005947d	ITMBookPageTurn	SOUN	12	0	0x0001	fx\itm\book\pageturn\	176	0	0
+00067d93	AMBRBirdManiaAM01	SOUN	12	0	0x0001	fx\ambient\regions\birds\mania\am\	1145	107	54
+00068b99	AMBRCricketsMania01	SOUN	12	0	0x0050	fx\ambient\regions\crickets\mania\	2599	243	225
+
+## 6. nif_blocks.tsv 移設コピー（元ファイルは v969 evidence 参照維持のため残置）
+3edd82f23159745fb286b21b4f55cfe7a4336a83d973403ca306981cb3e4b3de  tmp/re/v969_nif_block_census.tsv
+3edd82f23159745fb286b21b4f55cfe7a4336a83d973403ca306981cb3e4b3de  docs/data/nif_blocks.tsv
+lines=121 columns=9
+
+## 7. test_f_data_tables.py（正例・既知期待値・陰性対照 3 種）
+PASS books: rows=35 strict=25 provisional=10 scroll=20 hr=4 650img_pages2=2
+PASS formids: rows=16 unique=16 required=7
+PASS pixel_runs: rows=10 unique(run_id,region)=10 values=exact NavMesh_note=OK
+PASS sound_records: rows=4 evidence_nonempty=4
+PASS nif_blocks: sha256=3edd82f23159745fb286b21b4f55cfe7a4336a83d973403ca306981cb3e4b3de lines=121 columns=9 identical_to_v969=YES
+PASS README: listed_tsv=17
+PASS neg_value_mutation: exit=2 out=books.tsv: CHECK FAILED (/tmp/f_neg_hm3_jmkt/books_mutated.tsv)
+PASS neg_formid_duplicate: errors=2 first=books.tsv:37: duplicate key '00003aa3' (first at line 2)
+PASS neg_evidence_empty: errors=1 first=books.tsv:2: empty evidence
+F DATA TABLES: ALL PASS
+
+## 8. precheck（重複キー・出所列検査を含む）
+WARN: 共用ファイル: renderer.cpp — 触った関数をコミット本文に書いたか確認
+precheck: OK (1 warning(s))
+exit=0
+
+## 9. run_host_tests.sh 組み込み（E commit 後 1 回）
+511:python3 scripts/gen_books_tsv.py --check
+512:python3 scripts/gen_formids_tsv.py --check
+513:python3 scripts/gen_pixel_runs_tsv.py --check
+514:python3 scripts/gen_sound_records_tsv.py --check
+515:python3 scripts/test_f_data_tables.py
+bash -n: OK
+
+## 10. 補足・差分
+- 指示は「12 本へ追加して 16 本」だが、出力指定の追加 5 ファイル（books/formids/pixel_runs/nif_blocks/sound_records）により実数 17 本。README は 17 本として索引化。
+- P2 v1002 が corpus に追加されたため A 系を再生成: corpus_index 812 / evidence 1,942（claims 50,757 は不変）、A 6 本合計 11,550,904 bytes。test_data_tsv/test_gen_data_tsv の件数を追随。
+- docs/data/README.md に 17 ファイル名・列・供給元・生成コマンド・run_id 命名規則・空欄許容範囲を記載。
+- nif_blocks.tsv の元 tmp/re/v969_nif_block_census.tsv は残置（削除すると corpus v969 front-matter の evidence 解決と gen_data_tsv --check が壊れるため、バイト同一コピーで移設）。

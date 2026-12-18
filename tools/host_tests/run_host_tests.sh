@@ -508,6 +508,11 @@ python3 scripts/test_data_tsv.py
 python3 scripts/test_precheck_v2.py
 python3 scripts/test_precheck_frontmatter.py
 python3 scripts/test_code_ref_audit.py
+python3 scripts/gen_books_tsv.py --check
+python3 scripts/gen_formids_tsv.py --check
+python3 scripts/gen_pixel_runs_tsv.py --check
+python3 scripts/gen_sound_records_tsv.py --check
+python3 scripts/test_f_data_tables.py
 echo "::endgroup::" >&2
 
 # #215: compile each translation unit in its own process, then link the objects.

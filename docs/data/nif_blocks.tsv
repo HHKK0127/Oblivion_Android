@@ -1,0 +1,121 @@
+type	blocks	files	parent_types	child_types	classification	known_out_of_corpus	representative_path	note
+BSBound	43	43	NiExtraData		skipped	no	characters/_1stperson/skeleton.nif	walk_block_body only (no body decoder)
+BSFurnitureMarker	75	75	NiExtraData	BSFurnitureMarkerNode	skipped	no	architecture/anvil/anviltreebenchseat01.nif	walk_block_body only (no body decoder)
+BSKeyframeController	61	1	NiKeyframeController		skipped	no	creatures/minotaur/minotaurold.nif	walk_block_body only (no body decoder)
+BSPSysArrayEmitter	1	1	NiPSysVolumeEmitter		skipped	no	magiceffects/fireball.nif	walk_block_body only (no body decoder)
+BSParentVelocityModifier	11	2	NiPSysModifier		skipped	no	creatures/ghost/skeleton.nif	walk_block_body only (no body decoder)
+BSXFlags	6638	6638	NiIntegerExtraData		parsed	no	architecture/anvil/anvilaltar01.nif	walk.rs collects u32 value; lib.rs bsx_flags()/nif-ffi expose it
+NiAlphaController	27	21	NiFloatInterpController		skipped	no	creatures/endgame/battle.nif	walk_block_body only (no body decoder)
+NiAlphaProperty	1315	1184	NiProperty		skipped	no	architecture/anvil/anvilaltar01.nif	walk_block_body only (no body decoder)
+NiAmbientLight	17	17	NiLight		skipped	no	architecture/daedricstatues/daedricshrinesanguine01.nif	walk_block_body only (no body decoder)
+NiBSBoneLODController	36	36	NiBoneLODController		skipped	no	characters/_1stperson/skeleton.nif	walk only; lib.rs parse_object_array reads block 0 inline name only (LOD tree not decoded)
+NiBillboardNode	213	58	NiNode		skipped	no	dungeons/ayleidruins/exterior/arwellgrate01.nif	walk only; lib.rs parse_object_array reads block 0 inline name only (Billboard Mode not decoded)
+NiBinaryExtraData	31303	6341	NiExtraData		skipped	no	architecture/anvil/altarcloth01.nif	walk_block_body only (no body decoder)
+NiBlendBoolInterpolator	726	82	NiBlendInterpolator		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiBlendFloatInterpolator	684	96	NiBlendInterpolator		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiBlendPoint3Interpolator	123	100	NiBlendInterpolator		skipped	no	architecture/anvil/benirusdoor01.nif	walk_block_body only (no body decoder)
+NiBlendTransformInterpolator	124	96	NiBlendInterpolator		skipped	no	architecture/castleinterior/narrowsections/castleintnarrowsecretdoor02.nif	walk_block_body only (no body decoder)
+NiBoolData	986	141	NiObject		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiBoolInterpolator	2655	144	NiKeyBasedInterpolator	NiBoolTimelineInterpolator	skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiBoolTimelineInterpolator	187	17	NiBoolInterpolator		skipped	no	creatures/ghost/skeleton.nif	walk_block_body only (no body decoder)
+NiBooleanExtraData	15	6	NiExtraData		skipped	no	characters/imperial/female/hair01.nif	walk_block_body only (no body decoder)
+NiCamera	2	2	NiAVObject		skipped	no	magiceffects/illusion.nif	walk_block_body only (no body decoder)
+NiColorData	421	115	NiObject		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiControllerManager	423	423	NiTimeController		parsed	no	architecture/anvil/anvildoormcanim01.nif	block.rs parse_controller_manager
+NiControllerSequence	792	423	NiSequence		parsed	no	architecture/anvil/anvildoormcanim01.nif	block.rs parse_controller_sequence
+NiDefaultAVObjectPalette	423	423	NiAVObjectPalette		skipped	no	architecture/anvil/anvildoormcanim01.nif	walk_block_body only (no body decoder)
+NiDirectionalLight	95	48	NiLight		skipped	no	architecture/daedricstatues/daedricshrinehircine01.nif	walk_block_body only (no body decoder)
+NiDitherProperty	1	1	NiProperty		skipped	no	sky/snow.nif	walk_block_body only (no body decoder)
+NiFlipController	54	28	NiFloatInterpController		skipped	no	creatures/endgame/battle.nif	walk_block_body only (no body decoder)
+NiFloatData	965	148	NiObject		parsed	no	architecture/anvil/lorgrenskeleton01.nif	block.rs parse_float_data
+NiFloatInterpolator	2284	222	NiKeyBasedInterpolator		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiFogProperty	11	11	NiProperty		skipped	no	architecture/kvatch/kvanimations/beamshift01.nif	walk_block_body only (no body decoder)
+NiGeomMorpherController	96	62	NiInterpController		skipped	no	architecture/ships/mainmast02.nif	walk_block_body only (no body decoder)
+NiIntegerExtraData	15	6	NiExtraData	BSXFlags	skipped	no	characters/imperial/female/hair01.nif	walk_block_body only (no body decoder)
+NiKeyframeController	1	1	NiSingleInterpController	BSKeyframeController;NiTransformController	skipped	yes	marker_map.nif	walk only; listed in known_out_of_corpus but appears in pre-5 marker_map.nif (1 block); walker handles it
+NiKeyframeData	62	2	NiObject	NiTransformData	parsed	no	creatures/minotaur/minotaurold.nif	block.rs parse_keyframe_data
+NiMaterialColorController	177	127	NiPoint3InterpController		skipped	no	architecture/anvil/benirusdoor01.nif	walk_block_body only (no body decoder)
+NiMaterialProperty	30874	7898	NiProperty		skipped	no	architecture/anvil/altarcloth01.nif	walk only; geometry.rs records property ref index but does not read colors/glossiness/alpha
+NiMeshPSysData	4	2	NiPSysData		skipped	no	sky/rainheavy.nif	walk_block_body only (no body decoder)
+NiMeshParticleSystem	4	2	NiParticleSystem		skipped	no	sky/rainheavy.nif	walk_block_body only (no body decoder)
+NiMorphData	96	62	NiObject		skipped	no	architecture/ships/mainmast02.nif	walk_block_body only (no body decoder)
+NiMultiTargetTransformController	413	410	NiInterpController		skipped	no	architecture/anvil/anvildoormcanim01.nif	walk_block_body only (no body decoder)
+NiNode	25244	7922	NiAVObject	AvoidNode;BSFadeNode;BSLeafAnimNode;BSMasterParticleSystem;BSMultiBoundNode;BSOrderedNode;BSRangeNode;BSTreeNode;BSValueNode;CsNiNode;FxWidget;JPSJigsawNode;NiBSAnimationNode;NiBSParticleNode;NiBillboardNode;NiBone;NiCollisionSwitch;NiRoom;NiRoomGroup;NiSortAdjustNode;NiSwitchNode;NiWall;RootCollisionNode	skipped	no	architecture/anvil/altarcloth01.nif	walk only; lib.rs parse_object_array reads block 0 inline name only (transform/children not decoded)
+NiPSysAgeDeathModifier	547	141	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysBombModifier	1	1	NiPSysModifier		skipped	no	magiceffects/conjuration.nif	walk_block_body only (no body decoder)
+NiPSysBoundUpdateModifier	547	141	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysBoxEmitter	277	95	NiPSysVolumeEmitter		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysColliderManager	41	9	NiPSysModifier		skipped	no	creatures/endgame/battle.nif	walk_block_body only (no body decoder)
+NiPSysColorModifier	421	115	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysCylinderEmitter	80	32	NiPSysVolumeEmitter		skipped	no	architecture/bruma/brumabraiser01.nif	walk_block_body only (no body decoder)
+NiPSysData	543	140	NiParticlesData	BSStripPSysData;NiMeshPSysData	skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysDragModifier	116	14	NiPSysModifier		skipped	no	effects/bloodspray.nif	walk_block_body only (no body decoder)
+NiPSysEmitterCtlr	547	141	NiPSysModifierCtlr	BSPSysMultiTargetEmitterCtlr	skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysEmitterDeclinationCtlr	2	2	NiPSysModifierFloatCtlr		skipped	no	creatures/wraith/skeleton.nif	walk_block_body only (no body decoder)
+NiPSysEmitterInitialRadiusCtlr	31	12	NiPSysModifierFloatCtlr		skipped	no	creatures/ghost/skeleton.nif	walk_block_body only (no body decoder)
+NiPSysEmitterLifeSpanCtlr	16	5	NiPSysModifierFloatCtlr		skipped	no	creatures/willothewisp/skeleton.nif	walk_block_body only (no body decoder)
+NiPSysEmitterSpeedCtlr	48	22	NiPSysModifierFloatCtlr		skipped	no	creatures/ghost/skeleton.nif	walk_block_body only (no body decoder)
+NiPSysGravityModifier	299	95	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysGravityStrengthCtlr	26	15	NiPSysModifierFloatCtlr		skipped	no	magiceffects/binditem.nif	walk_block_body only (no body decoder)
+NiPSysGrowFadeModifier	449	114	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysMeshEmitter	84	29	NiPSysEmitter		skipped	no	creatures/ghost/skeleton.nif	walk_block_body only (no body decoder)
+NiPSysMeshUpdateModifier	4	2	NiPSysModifier	BSPSysHavokUpdateModifier	skipped	no	sky/rainheavy.nif	walk_block_body only (no body decoder)
+NiPSysModifierActiveCtlr	128	17	NiPSysModifierBoolCtlr		skipped	no	creatures/ghost/skeleton.nif	walk_block_body only (no body decoder)
+NiPSysPlanarCollider	44	9	NiPSysCollider		skipped	no	creatures/endgame/battle.nif	walk_block_body only (no body decoder)
+NiPSysPositionModifier	547	141	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysResetOnLoopCtlr	2	2	NiTimeController		skipped	no	architecture/leyawiin/blackwoodpump01.nif	walk_block_body only (no body decoder)
+NiPSysRotationModifier	181	67	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysSpawnModifier	547	141	NiPSysModifier		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPSysSphereEmitter	105	36	NiPSysVolumeEmitter	NiPSysTrailEmitter	skipped	no	clutter/davaerminorb.nif	walk_block_body only (no body decoder)
+NiPSysUpdateCtlr	547	141	NiTimeController		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiParticleSystem	543	140	NiParticles	BSStripParticleSystem;NiMeshParticleSystem	skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiPathInterpolator	82	9	NiKeyBasedInterpolator		skipped	no	landscape/miscbutterfly01.nif	walk_block_body only (no body decoder)
+NiPoint3Interpolator	231	127	NiKeyBasedInterpolator		skipped	no	architecture/anvil/benirusdoor01.nif	walk_block_body only (no body decoder)
+NiPosData	255	135	NiObject		parsed	no	architecture/anvil/benirusdoor01.nif	block.rs parse_pos_data
+NiSkinData	1596	731	NiObject		parsed	no	architecture/arena/arenaspectatorf01.nif	block.rs parse_skin_data
+NiSkinInstance	1596	731	NiObject	BSDismemberSkinInstance;NiClodSkinInstance	parsed	no	architecture/arena/arenaspectatorf01.nif	block.rs parse_skin_instance
+NiSkinPartition	1596	731	NiObject		parsed	no	architecture/arena/arenaspectatorf01.nif	block.rs parse_skin_partition
+NiSourceTexture	31276	7853	NiTexture	NiSourceCubeMap	parsed	no	architecture/anvil/altarcloth01.nif	geometry.rs read_source_texture_path (File Name)
+NiSpecularProperty	159	159	NiProperty		skipped	no	architecture/anvil/anvilbasementdoorframe01.nif	walk_block_body only (no body decoder)
+NiStencilProperty	699	695	NiProperty		skipped	no	architecture/anvil/altarcloth01.nif	walk_block_body only (no body decoder)
+NiStringExtraData	14361	6852	NiExtraData		skipped	no	architecture/anvil/altarcloth01.nif	walk_block_body only (no body decoder)
+NiStringPalette	410	410	NiObject		parsed	no	architecture/anvil/anvildoormcanim01.nif	block.rs parse_string_palette_at
+NiTextKeyExtraData	822	453	NiExtraData		parsed	no	architecture/anvil/anvildoormcanim01.nif	block.rs parse_controller_sequence_at -> parse_text_keys
+NiTextureTransformController	95	42	NiFloatInterpController		skipped	no	dungeons/fortruins/dungeon/sancretor/rfhubwaterfall.nif	walk_block_body only (no body decoder)
+NiTexturingProperty	30121	7853	NiProperty	NiMultiTextureProperty	parsed	no	architecture/anvil/altarcloth01.nif	geometry.rs resolve_texture_path (base texture source ref)
+NiTransformController	2645	164	NiKeyframeController		skipped	no	architecture/arena/arenaspectatorf01.nif	walk_block_body only (no body decoder)
+NiTransformData	4412	321	NiKeyframeData		parsed	no	architecture/anvil/anvildoormcanim01.nif	block.rs parse_keyframe_data
+NiTransformInterpolator	6907	464	NiKeyBasedInterpolator	BSRotAccumTransfInterpolator	skipped	no	architecture/anvil/anvildoormcanim01.nif	walk_block_body only (no body decoder)
+NiTriShape	2138	995	NiTriBasedGeom	BSSegmentedTriShape;NiScreenElements	parsed	no	architecture/anvil/anvilstatuestand01.nif	geometry.rs Decoder::run/parse_geometry_node/decode_shape
+NiTriShapeData	2136	995	NiTriBasedGeomData	NiEnvMappedTriShapeData;NiScreenElementsData	parsed	no	architecture/anvil/anvilstatuestand01.nif	geometry.rs read_geometry_data
+NiTriStrips	33778	7011	NiTriBasedGeom		parsed	no	architecture/anvil/altarcloth01.nif	geometry.rs Decoder::run/parse_geometry_node/decode_shape
+NiTriStripsData	40553	7055	NiTriBasedGeomData		parsed	no	architecture/anvil/altarcloth01.nif	geometry.rs read_geometry_data/decode_tri_strips_data
+NiVertexColorProperty	4968	4881	NiProperty		skipped	no	architecture/anvil/altarcloth01.nif	walk_block_body only (no body decoder)
+NiVisController	361	35	NiBoolInterpController		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+NiWireframeProperty	8	8	NiProperty		skipped	no	furnituremarker01.nif	walk_block_body only (no body decoder)
+NiZBufferProperty	177	174	NiProperty		skipped	no	architecture/anvil/lorgrenskeleton01.nif	walk_block_body only (no body decoder)
+bhkBlendCollisionObject	801	34	bhkCollisionObject		parsed	no	characters/_male/skeleton.nif	block.rs parse_collision_object
+bhkBlendController	850	34	NiTimeController		skipped	no	characters/_male/skeleton.nif	walk_block_body only (no body decoder)
+bhkBoxShape	1455	682	bhkConvexShape		parsed	no	architecture/anvil/anvildooruc01.nif	block.rs parse_shape_at -> read_box_shape
+bhkCapsuleShape	1167	209	bhkConvexShape		parsed	no	architecture/arena/arenacolumn01.nif	block.rs parse_shape_at -> read_capsule_shape
+bhkCollisionObject	7929	6401	bhkNiCollisionObject	bhkBlendCollisionObject	parsed	no	architecture/anvil/anvilaltar01.nif	block.rs parse_collision_object
+bhkConvexSweepShape	10	2	bhkConvexShapeBase		skipped	no	clutter/farm/handscythe01.nif	walk_block_body only (no body decoder)
+bhkConvexTransformShape	338	96	bhkConvexShapeBase		skipped	no	architecture/castle/skingrad/skcastleroof02upper.nif	walk_block_body only (no body decoder)
+bhkConvexVerticesShape	2091	1261	bhkConvexShape		parsed	no	architecture/anvil/anvildoormc01.nif	block.rs parse_shape_at -> read_convex_vertices_shape
+bhkHingeConstraint	6	5	bhkConstraint		skipped	no	architecture/ships/shipflag01.nif	walk_block_body only (no body decoder)
+bhkLimitedHingeConstraint	592	280	bhkConstraint		skipped	no	architecture/arena/chaindollarena01.nif	walk_block_body only (no body decoder)
+bhkListShape	185	180	bhkShapeCollection		parsed	no	architecture/castle/skingrad/skcastleroof02upper.nif	block.rs parse_shape_at -> read_list_shape
+bhkMalleableConstraint	163	21	bhkConstraint		skipped	no	architecture/ships/shipflag01.nif	walk_block_body only (no body decoder)
+bhkMeshShape	1	1	bhkShape		parsed	no	architecture/basementsections/ungrdltraphingedoor.nif	block.rs parse_shape_at -> read_mesh_shape
+bhkMoppBvTreeShape	4504	4451	bhkBvTreeShape		parsed	no	architecture/anvil/anvilaltar01.nif	block.rs parse_shape_at -> read_mopp_bv_tree_shape
+bhkMultiSphereShape	1	1	bhkSphereRepShape		parsed	no	clutter/magesguild/apparatusalembicnovice.nif	block.rs parse_shape_at -> read_multi_sphere_shape
+bhkNiTriStripsShape	4521	4466	bhkShapeCollection		parsed	no	architecture/anvil/anvilaltar01.nif	block.rs parse_shape_at -> read_ni_tri_strips_shape
+bhkPrismaticConstraint	10	10	bhkConstraint		skipped	no	weapons/daedric/arrow.nif	walk_block_body only (no body decoder)
+bhkRagdollConstraint	572	63	bhkConstraint		skipped	no	architecture/arena/arenacolumn01.nif	walk_block_body only (no body decoder)
+bhkRigidBody	5789	4045	bhkEntity	bhkRigidBodyT	parsed	no	architecture/anvil/anvilbasementdoorframe01.nif	block.rs parse_rigid_body
+bhkRigidBodyT	2941	2440	bhkRigidBody		parsed	no	architecture/anvil/anvilaltar01.nif	block.rs parse_rigid_body
+bhkSPCollisionObject	54	44	bhkPCollisionObject		skipped	no	architecture/bruma/brumabraiser01.nif	walk_block_body only (no body decoder)
+bhkSimpleShapePhantom	54	44	bhkShapePhantom		skipped	no	architecture/bruma/brumabraiser01.nif	walk_block_body only (no body decoder)
+bhkSphereShape	46	46	bhkConvexShape		parsed	no	architecture/arena/chaindollarena01.nif	block.rs parse_shape_at -> read_sphere_shape
+bhkStiffSpringConstraint	20	3	bhkConstraint		skipped	no	creatures/willothewisp/skeleton.nif	walk_block_body only (no body decoder)
+bhkTransformShape	31	14	bhkShape		parsed	no	clutter/farm/handscythe01.nif	block.rs parse_shape_at -> read_transform_shape

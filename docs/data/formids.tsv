@@ -1,0 +1,17 @@
+formid	record_type	editor_id	cell_or_worldspace	role	source_file
+000823be	NPC_	SEMdesi		reference	docs/evidence/293/README.md
+000823b6	ACHR	SEMdesiREF	SEWorld (-1,2)	reference	docs/evidence/293/README.md
+00018fda	NPC_	SE02OrcAdventurer2		reference	docs/evidence/293/README.md
+00018fee	ACHR	SE02OrcAdventurer2Ref	SETheFringe (-9,-1)	reference	docs/evidence/293/README.md
+000c47ec	NPC_	Maiqtheliar		reference	tmp/re/v924_npc_record_matrix.md
+0000aa5b	ACHR	MaiqREF		reference	tmp/re/v946_pack_residual.md
+00026b57	ACHR	VajhiraRef	Tamriel (10,2)	test_subject	docs/evidence/293/README.md
+0001ec5d	NPC_	Vajhira		test_subject	docs/evidence/293/README.md
+0009823c	ACHR	HuntingTailRef	Tamriel (10,2)	test_subject	docs/evidence/293/README.md
+00098295	NPC_	HuntingTail		test_subject	docs/evidence/293/README.md
+00023777	CELL		Tamriel persistent pseudo-cell	reference	docs/evidence/302/README.md
+000c535f	ACHR		Tamriel (14,7)	reference	docs/evidence/302/README.md
+000c5229	NPC_	BanditHighwayman03		reference	docs/evidence/302/README.md
+00002dab	BOOK	Dark11List		reference	docs/evidence/306/real_gpu_report.txt
+00088936	BOOK	TestQAScroll01		reference	docs/evidence/271/07_scroll_harness.md
+00001101	BOOK	MG05FingersBook		reference	tmp/re/v919_page_round.md

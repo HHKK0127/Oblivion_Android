@@ -1,0 +1,11 @@
+run_id	date	device	resolution	region	mean_abs_diff	pct_over_10	commit	note
+303-emu-1	2026-12-17	emulator	1920x1200	book_paper	0.000	0.000	c126d60c	baseline_book vs after3_book; 同一プロセス・再生成3回; full=0.218/0.143%
+303-emu-1	2026-12-17	emulator	1920x1200	npc_region	0.005	0.000	c126d60c	baseline_npc_10_2 vs after3_npc_10_2; 同一プロセス・再生成3回; full=0.027/0.017%; NavMesh歩行差なし
+306-real-retry17	2026-12-18	real	1920x1200	book_paper	0.490	0.623	452f42be	baseline_book_native.png (retry17) vs after3_book_native.png; 別プロセス（retry17 baseline vs retry18 after3）
+306-real-retry17	2026-12-18	real	1920x1200	book_full	20.332	43.220	452f42be	baseline_book_native.png (retry17) vs after3_book_native.png; 別プロセス（retry17 baseline vs retry18 after3）
+306-real-retry17	2026-12-18	real	1920x1200	native_full	2.056	3.575	452f42be	baseline_native.png (retry17) vs after3_native.png; 別プロセス（retry17 baseline vs retry18 after3）
+306-real-retry17	2026-12-18	real	1920x1200	npc_region	8.067	17.038	452f42be	baseline_native.png (retry17) vs after3_native.png; 別プロセス（retry17 baseline vs retry18 after3）; 屋外 NPC の NavMesh 歩行による位置差を含む
+306-real-retry18	2026-12-18	real	1920x1200	book_paper	0.000	0.000	452f42be	run2_baseline_book.png (retry18) vs after3_book_native.png; 同一プロセス（retry18 baseline_run2 vs after3）
+306-real-retry18	2026-12-18	real	1920x1200	book_full	0.105	0.095	452f42be	run2_baseline_book.png (retry18) vs after3_book_native.png; 同一プロセス（retry18 baseline_run2 vs after3）
+306-real-retry18	2026-12-18	real	1920x1200	native_full	1.729	3.461	452f42be	run2_baseline_native.png (retry18) vs after3_native.png; 同一プロセス（retry18 baseline_run2 vs after3）
+306-real-retry18	2026-12-18	real	1920x1200	npc_region	6.196	13.998	452f42be	run2_baseline_native.png (retry18) vs after3_native.png; 同一プロセス（retry18 baseline_run2 vs after3）; 屋外 NPC の NavMesh 歩行による位置差を含む

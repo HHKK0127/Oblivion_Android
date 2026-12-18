@@ -400,6 +400,58 @@ def _value_table_failures(rel, meta, expected_span, data_dir):
     return msgs
 
 
+DATA_TABLE_KEY_SPECS = {
+    "books.tsv": (("formid",), ("evidence",)),
+    "formids.tsv": (("formid",), ("source_file",)),
+    "pixel_runs.tsv": (("run_id", "region"), ("note",)),
+    "sound_records.tsv": (("formid",), ("evidence",)),
+}
+
+
+def data_table_failures(data_dir=None):
+    """検査 9: 追加データ表の重複キー・出所列（docs/data/）。"""
+    if data_dir is None:
+        data_dir = DATA_DIR
+    errors = []
+    for name, (key_cols, required_cols) in DATA_TABLE_KEY_SPECS.items():
+        path = os.path.join(str(data_dir), name)
+        if not os.path.isfile(path):
+            errors.append("%s: missing data table" % name)
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except OSError as exc:
+            errors.append("%s: cannot read: %s" % (name, exc))
+            continue
+        if not lines:
+            errors.append("%s: empty data table" % name)
+            continue
+        header = lines[0].split("\t")
+        missing = [c for c in list(key_cols) + list(required_cols) if c not in header]
+        if missing:
+            errors.append("%s: missing columns: %s" % (name, ", ".join(missing)))
+            continue
+        idx = {c: header.index(c) for c in header}
+        seen = {}
+        for lineno, line in enumerate(lines[1:], 2):
+            cells = line.split("\t")
+            if len(cells) != len(header):
+                errors.append("%s:%d: width %d != %d" % (name, lineno, len(cells), len(header)))
+                continue
+            key = tuple(cells[idx[c]] for c in key_cols)
+            key = key[0] if len(key) == 1 else key
+            if key in seen:
+                errors.append("%s:%d: duplicate key %r (first at line %d)"
+                              % (name, lineno, key, seen[key]))
+            else:
+                seen[key] = lineno
+            for col in required_cols:
+                if not cells[idx[col]].strip():
+                    errors.append("%s:%d: empty %s" % (name, lineno, col))
+    return errors
+
+
 def frontmatter_failures(paths, data_dir=None, check_value_tables=True):
     """検査 7+8: 指定ファイル群の front-matter v2・値表: 検証（cross-ref を含む）。"""
     msgs = []
@@ -558,6 +610,10 @@ def main(argv):
     # 検査 7 (front-matter) は全モードで corpus 全体を検証する。
     for msg in frontmatter_failures(frontmatter_corpus_files()):
         print("FAIL: front-matter: %s" % msg)
+        structural += 1
+    # 検査 9 (追加データ表): 重複キー・出所列。
+    for msg in data_table_failures():
+        print("FAIL: data-table: %s" % msg)
         structural += 1
     if not all_mode and files is None:  # 既定モード（コミット前）だけ構造検査を走らせる
         for p in intermediate_files():

@@ -2,6 +2,22 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (14) — P2 commit・#295 note・F グローバル表 5 本・precheck 重複キー検査
+
+- **P2（`5ea330f8`、local）**: `tmp/re/v1002_facegen_remaining.md` を commit（front-matter 付き、precheck OK）。tsumugi #295 は status `done`→`todo`（open）へ戻し version 5、note に確定 3 点（FNAM/SNAM、si.ctl tail 3 blocks、TRI Md/Ms・重み供給）と保留 4 点（(a) FUN_0052c870 高水準文脈 / (b) BSFaceGenAnimationData 重み配列更新経路 / (c) BlockB +0x34 / (d) BlockC 密度等）を追加。完了しない。
+- **app/ 保持確認**: 作業ツリーに他レーン未 commit hunk が残存（`app/src/main/cpp/engine/renderer.cpp` +12/-1、`.github/memory/session-memory.json` 変更、`rust/crates/bsa-core/examples/list_paths.rs` 未追跡）→ **まだ保持中**。#288 実装レーン開始前に解消が必要。
+- **F（local commit、未 push）**:
+  - `docs/data/books.tsv` 35 行（strict 25 / provisional 10、scroll 20、`<hr>` 4 = `000c7b33/0008209a/00003aa3/000228f1`、650 画像 2 冊 `00003aa3/000228f1` は pages=2、font 全冊 `Kingthings_Regular`、first_line は stripMarkup 最初の非空行で画像のみ 6 冊は空、evidence 非空）。
+  - `docs/data/formids.tsv` 16 行（8 桁小文字 formid、Vajhira/HuntingTail test_subject、M'desi/Adventurer/Maiq/0x23777/0x00002DAB 等 reference、source_file 非空）。
+  - `docs/data/pixel_runs.tsv` 10 行（303-emu-1 book_paper/npc_region、306-real-retry17・retry18 各 book_paper/book_full/native_full/npc_region、実測値そのまま・note に同一/別プロセス・NPC は NavMesh 歩行差記載）。
+  - `docs/data/nif_blocks.tsv`: `tmp/re/v969_nif_block_census.tsv` とバイト同一コピー（sha256 `3edd82f2…`、121 行 9 列）。元ファイルは corpus v969 evidence 参照維持のため残置。
+  - `docs/data/sound_records.tsv` 4 行: v970 §1-b 代表 SOUN 表から転記、17 列（基本 8 列 + sndx_hex/min/max/freq/unknown/static/stop/start/evidence）、evidence 非空、sndx_size=12/sndd_size=0。
+  - `docs/data/README.md`: 17 TSV の列・供給元・生成コマンド・run_id 命名規則・空欄許容範囲を索引化。指示の「16 本」は 12+4 の数え方だが出力指定 5 ファイル追加で実数 **17 本**（README に明記）。
+  - 生成器: `scripts/f_data_common.py`、`gen_books_tsv.py`、`gen_formids_tsv.py`、`gen_pixel_runs_tsv.py`、`gen_sound_records_tsv.py`（各 `--out`/`--check`）。常設テスト `scripts/test_f_data_tables.py`。`tools/host_tests/run_host_tests.sh` へ 4 生成器 `--check` と `test_f_data_tables.py` を E commit 後に 1 回だけ組み込み（`bash -n` OK）。
+  - `scripts/precheck.py` 検査 9 追加: `data_table_failures`（books/formids/pixel_runs の重複キー、books/sound の evidence 空、formids source_file 空、pixel note 空）。陰性対照実測: 値 1 個改変 `--check` exit=2 / formid 重複 errors=2 / evidence 空 errors=1。
+  - P2 v1002 追加に伴い A 系を再生成: `corpus_index` 811→812 / `evidence` 1,939→1,942（claims 50,757・ほか不変）、A 合計 11,550,904 bytes。`test_data_tsv.py`・`test_gen_data_tsv.py` 件数を更新し ALL PASS。F 4 生成器 `--check` PASS、`test_f_data_tables.py` ALL PASS、`precheck.py` OK（WARN renderer.cpp のみ）。追加 5 ファイル合計 41,385 bytes（20MB 未満）。証跡 `docs/evidence/308/f_data_tables.log`。
+- **未 push**: `5ea330f8`（P2）・F commit・本 STATE 節（`origin/master==f735ee66`）。
+
 ## 2026-12-18 (13) — 裁定21 E §2b 突合完了（gate unmatched 53.02%・refuted 1 allowlist）・P2 並行中
 
 - **E 改訂（裁定21）**: `tmp/re/v1001_code_targets.tsv` 31,894 行を `docs/data/claims.tsv` 50,757 行へ突合し、`tmp/re/v1003_code_ref_audit.tsv`（path/line/target/status/claim_uid/scope）を生成。正規化は小文字化・比較時 `0x` 除去・hex 8 桁ゼロ埋め、出力は原文。

@@ -1,0 +1,5 @@
+formid	editor_id	record_type	sndx_size	sndd_size	flags	path	sndx_hex	min_attenuation	max_attenuation	freq_adjust	unknown3	unknown6	static_attenuation	stop_time	start_time	evidence
+0017d40a	UIMenuTabs	SOUN	12	0	0x0021	fx\ui\menu\tabs\	000003002100000006060000	0	0	3	0	0	1542	0	0	tmp/re/v970_sound_paths.md#1-b
+0005947d	ITMBookPageTurn	SOUN	12	0	0x0001	fx\itm\book\pageturn\	0000020001000000b0000000	0	0	2			176	0	0	tmp/re/v970_sound_paths.md#1-b
+00067d93	AMBRBirdManiaAM01	SOUN	12	0	0x0001	fx\ambient\regions\birds\mania\am\	3c1404000100000079046b36	60	20	4			1145	107	54	tmp/re/v970_sound_paths.md#1-b
+00068b99	AMBRCricketsMania01	SOUN	12	0	0x0050	fx\ambient\regions\crickets\mania\							2599	243	225	tmp/re/v970_sound_paths.md#1-b
