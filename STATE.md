@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (10) — push/CI 緑・#306 受入クローズ／B 改名・D1 A 系索引 dry-run
+
+- **裁定 19（系分離）**: 値表は二系統。A 系（索引）= `corpus_index/claims/targets/evidence/ids_ledger/open_questions`（供給元 front-matter、`scripts/gen_data_tsv.py`）、B 系（値表）= 既存 C の 6 TSV（供給元 corpus 値表と ESM、`scripts/gen_value_tables.py`）。`値表:` 行は claims 側 `claims.tsv#<start>-<end>, targets.tsv` と値表側 `<table>.tsv` の 2 形式（両方なら 1 行併記）。D は D1（A 系生成器・dry-run）と D2（書き込み・backfill・値表行・precheck 検査）に分割。
+- **push / sync / CI**: `059ee1fe`・`f3ce65eb` を push。`origin==HEAD==f3ce65eb`。`tsumugi sync --apply` は `added=0 skipped_duplicate=0 skipped_tracked=0 removed=0 stale=0 truncated=0`。**Android CI run 832 success / Real-data gates run 371 success**。
+- **#306 受入クローズ（裁定 19）**: book paper 領域 `0.000 / 0.000%`（630,000 px）が決定的、同一 PID 14626・Activity 再生成 9 回・0x501=0 / GL error=0 / Fatal=0 / ANR=0。NPC region 6.196 は NavMesh 歩行による位置差で描画回帰指標に使わない。将来 NPC 体を静的に比べる場合は `tai` で AI を止めて撮り直す。往復 2 の `Exit requested` は画面端タッチが Launcher Exit に当たっただけで欠陥ではない。tsumugi #306 にノート追加（version 2）後 `complete_task`（status done / version 3）。
+- **B 系改名（`8d8d7eb6`、local）**: `scripts/gen_data_tsv.py` → `scripts/gen_value_tables.py`、`scripts/test_gen_data_tsv.py` → `scripts/test_gen_value_tables.py`。テスト ALL PASS・`--check --out tmp/re/_data_dry` OK・precheck OK。`tmp/re/_data_dry/` と `docs/evidence/308/c_data_dry.log` は不変。
+- **D1 A 系生成器（`5ca3bcfc`、local）**: `scripts/gen_data_tsv.py` を新規実装（precheck の front-matter 探索・検証を共用、`--out` / `--dry-run` / `--check`、`fold`・`claim_uid` 3 桁ゼロ埋め・999 超停止・`target_kind`（`-` は other）・`write_atomic`・`value_table_line`・`apply_value_table`）。dry-run 出力は `tmp/re/_data_dry_a/`（`docs/data` 未作成、corpus 無変更）。
+  - 行数: `corpus_index.tsv` 811 / `claims.tsv` 36,684 / `targets.tsv` 36,684 / `evidence.tsv` 1,939 / `ids_ledger.tsv` 824 / `open_questions.tsv` 8。claim_uid 総数 36,684 = corpus claims 要素総数。
+  - サイズ: 141,573 + 7,769,655 + 765,811 + 34,226 + 72,507 + 3,291 = **8,787,063 bytes**（上限 20,971,520 bytes、超過なし）。
+  - 整合: targets 孤立 0 / parent 不在 0 / void 混入 0 / fold 漏れ 0 / 行幅不一致 0 / パス列絶対パス 0 / workspace 絶対パス・生成時刻混入 0。dry-run 2 回同一 sha256、`--check --out tmp/re/_data_dry_a` OK。前後 `git status --porcelain`（25 行、sha256 `136c0927…`）完全一致。B 系ファイルは不変。
+  - 陰性対照（`scripts/test_gen_data_tsv.py`）: 正例 PASS、1 バイト破壊で `--check` exit=2、claim_uid 1 件削除で整合エラー 3、targets 1 行孤立で整合エラー 2。ALL PASS。証跡 `docs/evidence/308/d1_dryrun.log`。
+  - `open_questions.tsv` 8 行は refuted 8 件。reason は hub の `## refuted 索引` 反証理由 4 件、表を持たない standalone refuted 4 件は claim text を fallback。
+- **未 push**: `8d8d7eb6`・`5ca3bcfc` と本 STATE 節（`origin/master==f3ce65eb`）。push 承認後に D2 へ進む。
+
 ## 2026-12-18 (9) — #306 裁定 18 往復 2〜3 完走・after3 画素比較／C dry-run 6 TSV 生成
 
 - **push / CI**: `453d7995` を push（`origin==HEAD==453d7995`）、`tsumugi sync --apply` は `added=0`（max 313 / count 487）。**Android CI run 831 success / Real-data gates run 370 success**。
