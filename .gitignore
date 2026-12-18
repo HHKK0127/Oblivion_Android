@@ -81,6 +81,7 @@ app/src/main/assets/textures/ui/stat_skill_level_ribbon_slider.png
 /tmp/re/*
 !/tmp/re/v*.md
 !/tmp/re/v953_idmap.tsv
+!/tmp/re/v954_claim_audit.tsv
 !/tmp/re/_ids/
 !/tmp/re/_ids/**
 
