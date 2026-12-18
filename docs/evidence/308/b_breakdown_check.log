@@ -1,0 +1,25 @@
+=== B breakdown check ===
+v954 rows: 50757
+corpus claim elements: 36684 files with claims: 627
+mapped: 36672 target_missing/backfill: 14085 duplicate: 0 malformed: 0 file_unresolved: 0
+sum mapped+backfill+duplicate+malformed+file_unresolved = 50757
+backfill rows: 14085 backfill==target_missing: True
+corpus unconsumed claims: 12 (corpus_elements - mapped = 12 )
+  UNUSED v126#79 file=tmp/re/v126_bind_crt_bootstrap.md target=0x434 status=hypothesis
+  UNUSED v192#18 file=tmp/re/v192_havok_magic_residuals.md target=0x38 status=hypothesis
+  UNUSED v306#106 file=tmp/re/v306_warnings_path_evidence.md target=0x4943A0 status=hypothesis
+  UNUSED v402#12 file=tmp/re/v402_sequence_dump_ruling.md target=006c6140 status=hypothesis
+  UNUSED v402#13 file=tmp/re/v402_sequence_dump_ruling.md target=0070fb40 status=hypothesis
+  UNUSED v402#14 file=tmp/re/v402_sequence_dump_ruling.md target=0070fb90 status=hypothesis
+  UNUSED v402#15 file=tmp/re/v402_sequence_dump_ruling.md target=00715910 status=hypothesis
+  UNUSED v402#16 file=tmp/re/v402_sequence_dump_ruling.md target=0xA51C18 status=hypothesis
+  UNUSED v402#17 file=tmp/re/v402_sequence_dump_ruling.md target=0xA51C18 status=hypothesis
+  UNUSED v402#18 file=tmp/re/v402_sequence_dump_ruling.md target=0x38 status=hypothesis
+  UNUSED v504#8 file=tmp/re/v504_version_getextradata_ruling.md target=0xa4 status=hypothesis
+  UNUSED v555#70 file=tmp/re/v555_ninode_property_ruling.md target=0xFA2 status=hypothesis
+mapped uid missing in corpus: 0
+confirmed backfill:
+   v664 seq=9 00582029 d9059800a400 fld dword ptr [0xa40098] ; = 255.0f
+   v664 seq=19 - `0xA40098` = `00007f43` = **255.0f**。→ 既定は `red=green=blue=alpha=255.0`（不透明の白）。
+  ROW v954-034079 file=v664_label_color_and_scale.md line=40 resolved=target_missing
+  ROW v954-034089 file=v664_label_color_and_scale.md line=52 resolved=target_missing

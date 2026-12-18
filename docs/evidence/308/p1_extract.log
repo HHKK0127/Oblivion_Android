@@ -1,0 +1,138 @@
+# P1 抽出側（§2b 突合準備・read-only）実行ログ
+
+対象: app/ と rust/（app/build、rust/target、graphify-out、.cxx は生成物のため除外）
+出力: tmp/re/v1001_code_targets.tsv / tmp/re/v1001_refuted_detail.md
+取得スクリプト: /tmp/opencode/p1_extract.py（リポジトリ外・未コミット）
+原本 md5（指示書の前提値）: exe cdd2f0c5eff198d4f26b7b5b54ce4930 / esm 1d276c84cbefb66cb420150801f49f3d（本レーンでは原本を再計測していない）
+
+## 1. 実行コマンド
+
+```text
+python3 /tmp/opencode/p1_extract.py app rust \
+  --out tmp/re/v1001_code_targets.tsv \
+  --stats /tmp/opencode/p1_stats.json
+```
+
+## 2. 全行走査の件数（stats）
+
+```text
+files_scanned  : 2046
+lines_scanned  : 509978
+skipped_binary : 1768  (拡張子フィルタ＋NUL バイト検出)
+skipped_decode : 0
+```
+
+TSV: ヘッダ 1 行 + データ 31894 行（`wc -l` = 31895、全行 5 列で欠落 0）
+
+```text
+target種別   合計     code    comment  stringliteral
+--------------------------------------------------
+addr         3460     1772       537          1151
+formid      28434    28331        24            79
+--------------------------------------------------
+合計        31894    30103       561          1230
+```
+
+- `addr` = `0x` 付き 5〜8 桁 hex
+- `formid` = 8 桁 hex（`0x` 付き数値の末尾 8 桁や 9 桁以上の一部は境界条件で除外）
+- 種別列は `addr:code` / `addr:comment` / `addr:stringliteral` / `formid:code` / `formid:comment` / `formid:stringliteral`
+- コメント行・コメント内ヒットを種別で除外可能: `awk -F'\t' 'NR>1 && $4 !~ /:comment$/' tmp/re/v1001_code_targets.tsv | wc -l` = 31333 行
+- code のみ: 30103 行
+
+注記: 8 桁 hex の正規表現は純粋な 8 桁十進数にも一致する（例: `app/build.gradle:13` の `10909125`、`app/src/main/cpp/include/stb_image.h:203` コメントの `16777216`）。FormID かどうかの判定は種別・周辺コード列では行っていないため、後段の突合で `kind` と `surrounding` を見て除外する前提。
+
+## 3. 陰性対照（実測）
+
+### 3.1 合成フィクスチャ
+
+入力 `/tmp/opencode/p1_neg_fixture.cpp`:
+
+```cpp
+// comment line: valid 0x12345 and invalid 0xZZ
+int code_addr = 0x23456;
+const char* s1 = "0x34567";
+const char* s2 = "0xZZ";
+/* block comment 0xA1B2C3 */
+const char* fid = "000A1B2C";
+```
+
+実行:
+
+```text
+python3 /tmp/opencode/p1_extract.py /tmp/opencode/p1_neg_fixture.cpp \
+  --out /tmp/opencode/p1_neg_fixture.tsv --stats /tmp/opencode/p1_neg_fixture.json
+```
+
+出力（全 5 行）:
+
+```text
+path	line	target	kind	surrounding
+/tmp/opencode/p1_neg_fixture.cpp	1	0x12345	addr:comment	// comment line: valid 0x12345 and invalid 0xZZ
+/tmp/opencode/p1_neg_fixture.cpp	2	0x23456	addr:code	int code_addr = 0x23456;
+/tmp/opencode/p1_neg_fixture.cpp	3	0x34567	addr:stringliteral	const char* s1 = "0x34567";
+/tmp/opencode/p1_neg_fixture.cpp	5	0xA1B2C3	addr:comment	/* block comment 0xA1B2C3 */
+/tmp/opencode/p1_neg_fixture.cpp	6	000A1B2C	formid:stringliteral	const char* fid = "000A1B2C";
+```
+
+判定:
+- 条件A（`0x` を含むがアドレスでない `0xZZ` を除外）: PASS。フィクスチャ 1 行目（コメント）と 4 行目（文字列リテラル）の `0xZZ` は 0 件で TSV に現れない。
+- 条件B（コメント行・コメントを種別で落とせる）: PASS。1 行目と 5 行目は `addr:comment`、TSV から `:comment` を落とせば 2 行減る。
+- 文字列リテラルは `addr:stringliteral` / `formid:stringliteral` として code と区別される。
+
+### 3.2 実コーパスの陰性対照（種別で落とせること）
+
+```text
+addr:comment の例:
+app/src/main/cpp/CMakeLists.txt	448	0x00B12DC0	addr:comment	# RE 48.2: full-screen fader slot array (fader array @0x00B12DC0)
+app/src/main/cpp/jni_bridge.cpp	255	0x47D170	addr:comment	// delta. The EXE folds it only into the game clock at 0x47D170 (INI
+app/src/main/cpp/jni_bridge.cpp	256	0xB06704	addr:comment	// node 0xB06704, not a GMST), and it is a distinct mechanism from
+
+addr:stringliteral の例:
+app/src/main/cpp/tests/ai_package_tests.cpp	520	0x567C00	addr:stringliteral	ok ? "" : "weekday pattern table must match 0x567C00",
+app/src/main/cpp/tests/armo_subrecords_tests.cpp	143	0x000135CC	addr:stringliteral	record("head armor 0x000135CC bipedModelID 0x0003 -> Head",
+app/src/main/cpp/tests/armo_subrecords_tests.cpp	147	0x00008A76	addr:stringliteral	record("body armor 0x00008A76 bipedModelID 0x0004 -> UpperBody",
+```
+
+実コーパスでも comment 561 行・stringliteral 1230 行が種別列で分離でき、`kind` フィルタで落とせることを上の集計で確認した。
+
+## 4. refuted 8 件の現行実装 grep（詳細は tmp/re/v1001_refuted_detail.md）
+
+```text
+grep -rn -i -E "6C0B80|6C0BF0|6C1FC0|6C2980|6C2A06|6C13EB" app/src/main/cpp app/src/main/java app/src/main/res rust/crates --exclude-dir=graphify-out
+-> ヒット 0
+
+grep -rn -i -E "40D4D0|40DEFC|40D74A|40D762|40D76E|40D77C|977C50|TestCameraPath" ... 
+-> app/src/main/cpp/system/oblivion_ini_defaults.cpp:194 のみ（INI 既定値 CameraPath=sDirectoryName=TestCameraPath）
+
+grep -rn -i -E "56A3B0|56A464|56A3B4|56A3B9|56A438" ...
+-> app/src/main/cpp/game/condition_system.cpp:2,33 / condition_system.h:6,64 / tests/condition_tests.h:5 のみ（0x56A3B0 コメント、56A464/56A3B4/56A3B9/56A438 は 0 件）
+
+grep -rn -i -E "578144|57815A|578160|A68AF4" ...
+-> ヒット 0（IMG タグ処理本体は app/src/main/cpp/ui/ui_book_reader.cpp:256 と book_image_uv.h:1）
+
+grep -rn -i -E "5282DC|52838A|5283DA|5283F7|5283FA|52843D" ...
+-> ヒット 0（FGGS 解析は app/src/main/cpp/assets/esm_reader.cpp:692 と character/face_gen_data.h:250）
+
+grep -rn -i -E "655011|655E95|655E9F|655EA9|655EB3|655009|654D00|654F10" ...
+-> ヒット 0（process+0x11D ゲートは app/src/main/cpp/game/ai_package.h:141-145 と ai_scheduler.h:132-135 / ai_scheduler.cpp:239,278）
+```
+
+## 5. 停止条件の判定
+
+- 抽出件数 0: 該当なし（addr 3460 / formid 28434）。
+- 陰性対照が効かない: 該当なし（3.1 の合成フィクスチャで `0xZZ` 除外と comment/stringliteral 分離を実測）。
+- refuted 8 件で対象命令を特定できないもの: 該当なし（8 件すべて v954 の反証表に対象命令・反証命令・差分の記載があり、個別化した）。
+- 停止なしで完了。
+
+## 6. allowlist 形式の有無
+
+- 抽出対象（addr/formid）の既存 allowlist 形式: **なし**。
+- 参考: `scripts/precheck.py` にあるのは `CN_ALLOW = "precheck: allow-cn"`（行内 CN 許可マーカー）と `INTERMEDIATE_BASELINE` / `--all` の件数 baseline のみで、アドレス・FormID 抽出の allowlist ではない。`tmp/re/v442_allowlist_ruling.md` は RE の FormType 許可リスト（`{6, 0x23}`）で、本抽出とは無関係。
+- 常設テスト向けの形を既存に寄せる先は見つからなかったため、TSV は `path, line, target, kind, surrounding` の汎用形で出力した。
+
+## 7. 未確認
+
+- `Oblivion.exe` / `Oblivion.esm` の原本バイト・md5 は本レーンでは再計測していない（v954 監査の記録を出典として転記）。
+- refuted 8 件の反証命令の再 objdump は行っていない（v954_claim_audit.md の記載を転記）。
+- 8 桁 hex 正規表現の純十進数一致（10909125 等）は FormID と自動判定していない。
+- app/ の `app/build`、rust/ の `rust/target`、`graphify-out` は生成物として走査対象から除外した。
