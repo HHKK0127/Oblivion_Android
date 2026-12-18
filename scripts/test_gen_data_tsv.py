@@ -51,6 +51,9 @@ def main() -> int:
     )
     errors = mod.validate_rows(rows1)
     assert not errors, errors[:5]
+    open_map = {r[1]: r[3] for r in rows1["open_questions.tsv"]}
+    for fid in ("v423", "v435", "v444", "v891"):
+        assert open_map[fid].startswith("0x"), (fid, open_map[fid])
     total = sum(len(v) for v in files1.values())
     print(f"PASS positive: counts={counts} total_bytes={total}")
 

@@ -34,6 +34,7 @@ import precheck  # noqa: E402  shared front-matter discovery/validation
 
 TMP = ROOT / "tmp" / "re"
 LEDGER = TMP / "_ids" / "ledger.tsv"
+P1_DETAIL = TMP / "v1001_refuted_detail.md"
 DRY_DIR = TMP / "_data_dry_a"
 DEFAULT_OUT = ROOT / "docs" / "data"
 MAX_BYTES = 20 * 1024 * 1024
@@ -218,6 +219,50 @@ def _hub_refuted_reasons(records: list[dict]) -> dict[tuple[str, str], str]:
     return reasons
 
 
+def _p1_refuted_reasons(records: list[dict]) -> dict[str, str]:
+    """Parse v1001 refuted detail -> {file_id: '<anti-addr> <diff>'}."""
+    if not P1_DETAIL.is_file():
+        raise DataError(f"missing P1 detail: {P1_DETAIL}")
+    by_basename = {rec["path"].name: rec["file_id"] for rec in records}
+    refuted_counts = {
+        rec["file_id"]: sum(1 for c in rec["claims"] if c["status"] == "refuted")
+        for rec in records
+    }
+    lines = P1_DETAIL.read_text(encoding="utf-8", errors="replace").splitlines()
+    sections = []
+    cur = None
+    for line in lines:
+        if line.startswith("## v954-"):
+            m = re.search(r"`([^`:]+):(\d+)`", line)
+            if not m:
+                raise DataError(f"bad P1 section heading: {line[:80]}")
+            cur = {"basename": os.path.basename(m.group(1)), "anti": None, "diff": None}
+            sections.append(cur)
+        elif cur is not None:
+            if line.startswith("- 反証命令:"):
+                cur["anti"] = line.split(":", 1)[1].strip()
+            elif line.startswith("- 差分:"):
+                cur["diff"] = line.split(":", 1)[1].strip()
+    out: dict[str, str] = {}
+    for sec in sections:
+        fid = by_basename.get(sec["basename"])
+        if fid is None:
+            continue
+        if refuted_counts.get(fid, 0) == 0:
+            # P1 headings for split hubs point at the hub file; the refuted
+            # claims live in children and use the hub refuted index instead.
+            continue
+        m = re.search(r"0x[0-9A-Fa-f]+", sec["anti"] or "")
+        if not m or not sec["diff"]:
+            raise DataError(
+                f"P1 detail lacks refuting addr/diff: {sec['basename']}"
+            )
+        if fid in out:
+            raise DataError(f"duplicate P1 refuted reason for file: {fid}")
+        out[fid] = fold(f"{m.group(0)} {sec['diff']}")
+    return out
+
+
 def _read_ledger_rows() -> list[list[str]]:
     if not LEDGER.is_file():
         raise DataError(f"missing ledger: {LEDGER}")
@@ -373,6 +418,12 @@ def build_rows() -> dict[str, list[list[str]]]:
     """Build all A-system rows and validate integrity."""
     records = iter_corpus()
     hub_reasons = _hub_refuted_reasons(records)
+    p1_reasons = _p1_refuted_reasons(records)
+    refuted_by_file: dict[str, list[dict]] = {}
+    for rec in records:
+        refuted_by_file[rec["file_id"]] = [
+            c for c in rec["claims"] if c["status"] == "refuted"
+        ]
     corpus_rows: list[list[str]] = []
     claim_rows: list[list[str]] = []
     target_rows: list[list[str]] = []
@@ -402,7 +453,16 @@ def build_rows() -> dict[str, list[list[str]]]:
             if claim["status"] == "refuted":
                 reason = hub_reasons.get((fid, claim["target"].strip().lower()))
                 if not reason:
-                    reason = claim["text"]
+                    refuted_here = refuted_by_file.get(fid, [])
+                    if fid in p1_reasons and len(refuted_here) == 1:
+                        reason = p1_reasons[fid]
+                    elif fid in p1_reasons:
+                        raise DataError(
+                            f"P1 reason ambiguous for {fid}: {len(refuted_here)} refuted claims"
+                        )
+                    else:
+                        # Fallback only when P1 has no section for this file.
+                        reason = claim["text"]
                 open_rows.append([uid, fid, claim["target"], fold(reason)])
 
     ledger_rows = _read_ledger_rows()
