@@ -2,6 +2,19 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-18 (15) — F push/CI 緑・README 正本注記・R1/R2 read-only RE 完了
+
+- **push / CI**: `5ea330f8`・`e88f7bc6` を push。`origin/master == e88f7bc6`、`tsumugi sync --apply` は `added=0`。**Android CI run 836 success（Native C++ host tests 含む全 job green）/ Real-data gates run 375 success**。
+- **README 注記（`a8265e69`、local・未 push）**: `docs/data/README.md` に「v969 の正本は `tmp/re/v969_nif_block_census.tsv`、`docs/data/nif_blocks.tsv` は写し（コピー）」を明記。元 `tmp/re/v969...` は残置。
+- **R1 完了 `tmp/re/v1004_facegen_residual_ab.md`**（159 行、precheck OK、未 commit）:
+  - (a) `0x52c870` は TESRace vtable `0xa548fc` `+0xb8`（slot46）。`.text` 直接呼出 0、slot `+0xb8` 静的間接呼出 33 箇所も receiver 非 TESForm 系。SNAM 書込は ctor 0 `0x52b8d0` / ロード `0x52da69..7f` / セーブ `0x52c429..435` / 複製 `0x52c849..853`（`0x52c460` 内・slot `+0xb4`）のみ → SNAM 再生成は EXE 内で静的到達不能。**v1002 の「`0x52c849` は `FUN_0052bf20` 末尾」は関数境界の誤記**（v1002 は未編集、v1004 に訂正記載）。
+  - (b) ctor `0x54c4f0`→`0x54caf0` が `0x54ea00` 経由で 12 本の `BSFaceGenKeyframeMultiple` 配列を確保（expr 13×3 / modifier 17×3 / phoneme 16×3 / custom 1×3、564 B）。通常更新は `BSFaceGenNiNode vtable+0x60` override `0x55d4c0` → `animData vtable+0xdc` `0x54c090`（毎フレーム dt）→ `0x54ba90`/`0x54f170` → `0x54e630`/`0x54ec30` → setter `0x54a3e0`（`0x54a403 fstp [ecx]`）。getter 読み手は `0x55c850`/`0x55c900`/`0x55caa0`/`0x55cb50`/`0x55d1b0`/`0x55d8c0`/`0x54a0b0`。停止条件非該当。
+- **R2 完了 `tmp/re/v1005_sticky_bits.md`**（279 行、front-matter 先頭 `---` を除去後 precheck OK、未 commit）:
+  - `archive+0x174` は BSA header offset `0x20` の `file_flags` 下位 WORD（`0x42ef90` で `+0x154` へ 36 B 読込）。テスト 9 箇所 `test WORD PTR [reg+0x174], mask`。ビットは拡張子表 `0xB04368`（`0x42ba90`）: bit0 `0x1`=kf/nif/egm/egt/tri/cmp/lod、bit1 `0x2`=dds/tga/bmp、bit2 `0x4`=xml、bit3 `0x8`=wav、bit4 `0x10`=mp3/lip、bit5 `0x20`=vso/pso/vsh/psh/lsl/h、bit6 `0x40`=spt、bit7 `0x80`=fnt/tex、bit8 `0x100`=未知拡張子。Steam Data 17 BSA の実 `file_flags` と一致（Meshes `0x41`/Textures `0x2`/Sounds `0x8`/Voices `0x10`/Misc `0x1a4` 等）。
+  - sticky `0xB338E4` 更新は `0x42df29`/`0x42ea4d`/`0x42eb8f`、クリアは `0x42be27`/`0x42be58`（`0x42be10`, `+0x194` bit1 + refcount `+0x1a8==0`）のみ。DLC 複数 BSA は Plugins.txt `.esp`→`*.bsa`→`Data\`→`FindFirstFileA`/`FindNextFileA`（`0x9844ec`/`0x98461c`）列挙→カンマ区切り→`0x98349c`→`0x42f4c0` 順次ロード（辞書ではない）。停止条件非該当。
+- **app/ 保持**: `renderer.cpp` の他レーン hunk 残存のまま（R1/R2 は read-only で未接触）。
+- **未 push**: `a8265e69` と本 STATE 節（`origin/master==e88f7bc6`）。R1/R2 出力は指示の commit 禁止により untracked のまま。
+
 ## 2026-12-18 (14) — P2 commit・#295 note・F グローバル表 5 本・precheck 重複キー検査
 
 - **P2（`5ea330f8`、local）**: `tmp/re/v1002_facegen_remaining.md` を commit（front-matter 付き、precheck OK）。tsumugi #295 は status `done`→`todo`（open）へ戻し version 5、note に確定 3 点（FNAM/SNAM、si.ctl tail 3 blocks、TRI Md/Ms・重み供給）と保留 4 点（(a) FUN_0052c870 高水準文脈 / (b) BSFaceGenAnimationData 重み配列更新経路 / (c) BlockB +0x34 / (d) BlockC 密度等）を追加。完了しない。
