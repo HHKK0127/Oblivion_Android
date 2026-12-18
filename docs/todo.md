@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 80d1d2df23671b1c06a1b2a23bf6ec616ac2923b -->
+<!-- hash: e5380ad2dc6026f80ebcf3a7e31c33853db3ddb5 -->
 
 ## todo
 
@@ -129,14 +129,6 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
 - [ ] `      #306` 実機 G0011K0602760BPN（実 GPU）で EGL 再生成 3 回と 0x501/GL エラー・描画回帰を確認する
-- [ ] `      #309` 166 / V166 配下・中優先（\`x002_data_relmap2.md\` §3-③ a/c の未突合組合せを消化）
-  - tmp/re/v179_csv_crosscheck.md:3
-- [ ] `      #310` 行の状態（[ ] のまま）として正確**。ただし **内容面では 21 件が既存成果物で解決/包含**されており（行が更新されていないだけで成果物は存在）、起票前に (a) 分のクローズ判定（親セッションが行 [x] 化）を行う価値がある。
-  - tmp/re/v180_letter_rows_audit.md:19
-- [ ] `      #311` / session-memory / plan / cache / 台帳 / 既存 \`tmp/re\` の編集 | **0 件**。\`v193a_opcode_gt_residuals.md\` は親セッションが書いた既存物のため**未変更** |
-  - tmp/re/v193b_opid29_supplement.md:444
-- [ ] `      #312` へ転記された二次引用のみ。 |
-  - tmp/re/v286_v75_annotation_residuals.md:15
 
 ## in_progress
 
@@ -656,4 +648,12 @@
   > 2026-12-09（FUN_00548020 の 1 回確認）。FUN_00548020（0x548020-0x54802A）= `fild [esp+8]; fmul [0xB37720]; jmp 0x9828c0` の単一式で NewFormula 分岐なし。一方、直後の別関数 0x548030 は `cmp byte [esp+8],0; je→fld1 else fld [0xB37670]` ＋ `cmp byte [esp+0xc],0; je→fld [0xB37680] else fld [0xB37678]` で bool フラグにより異なる GMST 定数を選ぶ。続いて `fild [esp+4]; fmul [0xB37D98]; fld [0xB37D90]; call 0x985B70; fmul(...)…`。文書側の NewFormulaFatigueMult/NewFormulaAgilityMult/NewFormulaWillpowerMult（UESP Fatigue）と、FSkillUseFactor(0.35)/FSkillUseExp(1.5)/FSkillUseMinor(1.25)（UESP Increasing Skills）が候補。**v772（文書側の NewFormula 名）・v773（ESM 実値）と突合して、どの GMST がどの bool 分岐か（=疲労/マジカの新旧式か）を確定**し、port のフラグ分岐実装要否を決める。根拠: objdump 0x548030-0x548093。
 - [ ] `      #307` 化）。
   - docs/evidence/303/README.md:94
+- [ ] `      #309` 166 / V166 配下・中優先（\`x002_data_relmap2.md\` §3-③ a/c の未突合組合せを消化）
+  - tmp/re/v179_csv_crosscheck.md:3
+- [ ] `      #310` 行の状態（[ ] のまま）として正確**。ただし **内容面では 21 件が既存成果物で解決/包含**されており（行が更新されていないだけで成果物は存在）、起票前に (a) 分のクローズ判定（親セッションが行 [x] 化）を行う価値がある。
+  - tmp/re/v180_letter_rows_audit.md:19
+- [ ] `      #311` / session-memory / plan / cache / 台帳 / 既存 \`tmp/re\` の編集 | **0 件**。\`v193a_opcode_gt_residuals.md\` は親セッションが書いた既存物のため**未変更** |
+  - tmp/re/v193b_opid29_supplement.md:444
+- [ ] `      #312` へ転記された二次引用のみ。 |
+  - tmp/re/v286_v75_annotation_residuals.md:15
 
