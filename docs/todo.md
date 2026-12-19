@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: c32f9ebdad6536fb3d032012591e7a5a719a25a2 -->
+<!-- hash: 16e99f983cf20d5b8808a023c34e650c51e2e115 -->
 
 ## todo
 
@@ -133,6 +133,8 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
+- [ ] `      #316` 【実装・中】console の setai / setnpcspeed が no-op stub
+  > 2026-12-19 #288 裁定24 の方式1 撮り直しで判明。setai は両 APK で console 表示だけの no-op stub、settimescale 0 は歩行を止めず、setnpcspeed 0 は log を出すが legacy NPC::update の WANDER/PATROL 固定移動が moveSpeed を無視するため 3 秒後も NPC が移動（npcscene diff>10=4.25%）。
 
 ## in_progress
 
