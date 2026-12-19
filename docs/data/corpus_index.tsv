@@ -68,6 +68,9 @@ v1011	tmp/re/v1011_animation_flow.md	部分確定	v1011 — アニメーショ�
 v1012	tmp/re/v1012_facegen_stages.md	確定	v1012 — #288 残段の実命令確定: S2(si.ctl 更新)・S6(EGT テクスチャ)・S7(TRI Md/Ms)・RACE head[1..8] のメッシュ参照	none		2026-12-19
 v1013	tmp/re/v1013_script_vm.md	部分確定	v1013 — スクリプト VM の命令表・実行入口・オブジェクト紐づけ・変数格納	none		2026-12-19
 v1014	tmp/re/v1014_extract_rules.md	記録	addr:code 抽出ノイズの除外規則提案と未収載 7 件の claim 案	none		2026-12-19
+v1015	tmp/re/v1015_dialogue_ai.md	部分確定	v1015 — DIAL/INFO の構造と条件評価経路・会話の開始/選択/遷移・PACK 型別実行経路と状態機械	none		2026-12-19
+v1016	tmp/re/v1016_opcode_semantics.md	部分確定	v1016 — SCPT 全走査の命令コード頻度と v1013 未確定上位 20 命令のハンドラ実命令確定	none		2026-12-19
+v1018	tmp/re/v1018_blockbc_verdict.md	記録	v1018 — BlockB +0x34 と BlockC 密度の要否判定（#295 残差 (c)(d)、S2/S6/S7/head[1..8] には不要）	none		2026-12-19
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26
