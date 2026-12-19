@@ -20,7 +20,7 @@ double nowMs() {
 
 PackProcessInputs baseInputs() {
     PackProcessInputs in;
-    in.bl = false;
+    in.marker = 10;  // marker >= 10 => bl == 0
     in.actorFlag358 = false;
     in.packageType = 0;
     return in;
@@ -71,6 +71,7 @@ bool PackStateMachineTests::runAllTests() {
     testTypeHandlerVAs();
     testActionRowsAndHandlers();
     testState0Transitions();
+    testState0Completions();
     testAngleAndPostStateTransitions();
     testAction22GuardsAndNormalization();
     testAction23And24();
@@ -291,14 +292,14 @@ void PackStateMachineTests::testState0Transitions() {
     PackProcessInputs in = baseInputs();
     in.actorFlag358 = false;
     ok = ok && stepPackState(in, 0).after == 1;
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     ok = ok && stepPackState(in, 0).after == 6;
 
     // actor+0x358 != 0: bl==0 -> 2, bl!=0 -> 7.
     in.actorFlag358 = true;
-    in.bl = false;
+    in.marker = 10;  // marker >= 10 => bl == 0
     ok = ok && stepPackState(in, 0).after == 2;
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     ok = ok && stepPackState(in, 0).after == 7;
 
     // pkg+0x20 == 0x1B branch is not decomposed in v1015: left unchanged.
@@ -320,6 +321,58 @@ void PackStateMachineTests::testState0Transitions() {
            static_cast<float>(nowMs() - t0));
 }
 
+void PackStateMachineTests::testState0Completions() {
+    const double t0 = nowMs();
+    bool ok = true;
+
+    // 0x4AE5D0: bl = ([proc+0x136] < 10).
+    ok = ok && packMarkerBl(0) && packMarkerBl(9) && !packMarkerBl(10);
+
+    // 0x65016e-0x65019b completion lookup: actor+0x358=0, target ref present,
+    // index non-zero and 0x4d72c0(targetRef, index) != 0 -> state 0.
+    PackProcessInputs doneA = baseInputs();
+    doneA.actorFlag358 = false;
+    doneA.marker = 10;
+    doneA.targetRefPresent = true;
+    doneA.targetIndex = 5;
+    doneA.targetLookupNonZero = true;
+    const PackStateTransition tA = stepPackState(doneA, 0);
+    ok = ok && tA.after == 0 && tA.completed &&
+         tA.note.find("0x4d72c0") != std::string::npos;
+
+    // Same target fields with 0x4d72c0==0 do NOT complete.
+    PackProcessInputs notDone = doneA;
+    notDone.targetLookupNonZero = false;
+    const PackStateTransition tNotDone = stepPackState(notDone, 0);
+    ok = ok && tNotDone.after == 1 && !tNotDone.completed;
+
+    // 0x650279 completion: 0x521450(actor, targetRef) == 0 returns state 0
+    // directly regardless of the selected 1/6/2/7 branch.
+    PackProcessInputs doneB = baseInputs();
+    doneB.marker = 10;
+    doneB.targetRefPresent = true;
+    doneB.targetIndex = 5;
+    doneB.actorTargetCheckNonZero = false;
+    const PackStateTransition tB = stepPackState(doneB, 0);
+    ok = ok && tB.after == 0 && tB.completed &&
+         tB.note.find("0x650279") != std::string::npos;
+
+    // Actor vtable+0x384 == 0 keeps the transition and reports the missing
+    // dynamic idle log (0x6501f8-0x650214) in the note.
+    PackProcessInputs missingIdle = baseInputs();
+    missingIdle.actorFlag358 = false;
+    missingIdle.marker = 10;
+    missingIdle.actorVtable384NonZero = false;
+    const PackStateTransition tIdle = stepPackState(missingIdle, 0);
+    ok = ok && tIdle.after == 1 &&
+         tIdle.note.find("0x6501f8") != std::string::npos;
+
+    record("state0_completions", ok,
+           ok ? "0x4d72c0 / 0x521450 / 0x650279 completion gates"
+              : "state0 completion gate mismatch",
+           static_cast<float>(nowMs() - t0));
+}
+
 void PackStateMachineTests::testAngleAndPostStateTransitions() {
     const double t0 = nowMs();
     bool ok = true;
@@ -328,11 +381,11 @@ void PackStateMachineTests::testAngleAndPostStateTransitions() {
 
     // State 2: miss maintains state 2; hit -> 3 (bl==0) or 8 (bl!=0).
     in.angleAchieved = false;
-    in.bl = false;
+    in.marker = 10;  // marker >= 10 => bl == 0
     ok = ok && stepPackState(in, 2).after == 2;
     in.angleAchieved = true;
     ok = ok && stepPackState(in, 2).after == 3;
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     ok = ok && stepPackState(in, 2).after == 8;
 
     // State 7 is the bl!=0 form and hits state 8.
@@ -343,13 +396,13 @@ void PackStateMachineTests::testAngleAndPostStateTransitions() {
 
     // State 3/8: actor+0x358 true -> state 0; else bl 0->4, 1->9.
     in.actorFlag358 = true;
-    in.bl = false;
+    in.marker = 10;  // marker >= 10 => bl == 0
     ok = ok && stepPackState(in, 3).after == 0;
     ok = ok && stepPackState(in, 8).after == 0;
     in.actorFlag358 = false;
     ok = ok && stepPackState(in, 3).after == 4;
     ok = ok && stepPackState(in, 8).after == 4;
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     ok = ok && stepPackState(in, 3).after == 9;
     ok = ok && stepPackState(in, 8).after == 9;
 
@@ -374,12 +427,12 @@ void PackStateMachineTests::testAction22GuardsAndNormalization() {
     PackProcessInputs in = baseInputs();
 
     // state4 + bl!=0: guard returns 0 (state unchanged).
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     PackStateTransition t = applyAction22(in, 4);
     ok = ok && t.guardReturnedZero && t.after == 4 && !t.changed;
 
     // state4 + bl==0 -> state5.
-    in.bl = false;
+    in.marker = 10;  // marker >= 10 => bl == 0
     t = applyAction22(in, 4);
     ok = ok && !t.guardReturnedZero && t.after == 5 && t.changed;
 
@@ -394,17 +447,17 @@ void PackStateMachineTests::testAction22GuardsAndNormalization() {
     ok = ok && t.guardReturnedZero && t.after == 9 && !t.changed;
 
     // state9 + bl!=0 -> state10.
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     t = applyAction22(in, 9);
     ok = ok && !t.guardReturnedZero && t.after == 10 && t.changed;
 
     // Fallback normalization: bl==0 -> 4, bl!=0 -> 9.
     ok = ok && normalizeUnhandledAction22State(false) == 4;
     ok = ok && normalizeUnhandledAction22State(true) == 9;
-    in.bl = false;
+    in.marker = 10;  // marker >= 10 => bl == 0
     t = applyAction22(in, 2);
     ok = ok && t.normalized && t.after == 4;
-    in.bl = true;
+    in.marker = 0;   // marker < 10 => bl != 0
     t = applyAction22(in, 3);
     ok = ok && t.normalized && t.after == 9;
 

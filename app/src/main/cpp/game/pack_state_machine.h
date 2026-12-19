@@ -26,6 +26,22 @@ struct AIPackageData;
 
 namespace ai {
 
+// Entry point correspondence (v1015 §5.2 / §6.2):
+//  - 0x569020 first-match package selection (flags -> schedule -> CTDA) is
+//    implemented by ai::PackageStack::evaluate in game/ai_package.cpp. This
+//    module starts after selection, at the 0x5672A0 classification /
+//    0x63A210 action dispatch that consumes the selected package.
+//  - v1015 §6.2 events emitted by 0x569020: old package event 0x800
+//    (0x5692AD) and new package event 0x200 (0x5692C3) through
+//    0x4FBF90 -> 0x4FB580 -> 0x4FB5F0. THIS MODULE DOES NOT IMPLEMENT THAT
+//    EVENT FORWARDING (the port has no script event bus here); see summary.
+constexpr uint32_t kPackSelectionEntry = 0x569020;
+constexpr uint32_t kPackEventOldPackageDone = 0x800;   // 0x5692AD
+constexpr uint32_t kPackEventNewPackageStart = 0x200;  // 0x5692C3
+
+// 0x4AE5D0: bl = ([proc+0x136] < 10). State 0 and action 22 use this boolean.
+inline bool packMarkerBl(uint8_t marker) { return marker < 10; }
+
 // 0x5672A0 handler VAs for PKDT types 0..11.
 uint32_t packageTypeHandlerVA(uint8_t type);
 
@@ -66,22 +82,32 @@ uint32_t actionHandlerVA(int action);
 // itself lives in engine code not ported here, so the caller supplies the
 // already-computed bool.
 struct PackProcessInputs {
-    bool bl = false;
     bool actorFlag358 = false;            // actor vtable +0x358
     bool targetRefPresent = false;        // [proc+0x120] != 0
     uint16_t targetIndex = 0;             // [proc+0x124]
-    uint8_t marker = 0;                   // [proc+0x136]
+    uint8_t marker = 0;                   // [proc+0x136] -> bl = marker < 10
     bool pkgTypeIs0x1B = false;           // [pkg+0x20] == 0x1B
     bool angleAchieved = false;           // 0x650309 result
     bool packageDone = false;             // 0x472EA0 result (state 5/10)
     bool targetActorFlag380 = false;      // action 23 state 1 read
     uint8_t packageType = 0;              // action 23 state 1 compares 0x1E
+    // 0x4d72c0([proc+0x120], [proc+0x124]) != 0 (state 0 completion lookup,
+    // 0x65016e-0x65019b). v1015/v984 §3.2.
+    bool targetLookupNonZero = false;
+    // 0x521450(actor, [proc+0x120]) != 0 (0x65025e-0x650286). When false the
+    // function takes 0x650279 and sets state back to 0. Default true keeps
+    // the normal transition to 1/6/2/7.
+    bool actorTargetCheckNonZero = true;
+    // actor vtable +0x384(actor) != 0; false logs the missing-idle message and
+    // continues (0x6501f8-0x650214).
+    bool actorVtable384NonZero = true;
 };
 
 struct PackStateTransition {
     uint8_t before = 0;
     uint8_t after = 0;
     bool changed = false;
+    bool completed = false;               // 0x650185 or 0x650279 returned to state 0
     bool guardReturnedZero = false;       // 0x654F86 / 0x654F92 guard
     bool normalized = false;              // 0x6553AB fallback normalization
     bool targetProcessStateChanged = false; // action 24 sets target state 5

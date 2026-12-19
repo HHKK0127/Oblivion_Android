@@ -217,6 +217,7 @@ PackStateTransition stepPackState(PackProcessInputs& inputs, uint8_t currentStat
     PackStateTransition t;
     t.before = currentState;
     t.after = currentState;
+    const bool bl = packMarkerBl(inputs.marker);
 
     auto setState = [&](uint8_t next, const char* note) {
         t.after = next;
@@ -232,14 +233,57 @@ PackStateTransition stepPackState(PackProcessInputs& inputs, uint8_t currentStat
                 t.note = "pkg+0x20==0x1B branch not decomposed in v1015";
                 return t;
             }
+            // 0x65016e-0x65019b: with actor+0x358 == 0, target ref present,
+            // target index non-zero and 0x4d72c0(targetRef, index) != 0,
+            // setter(state=0, pkg=0, byte=0x7f) returns 1 immediately.
+            if (!inputs.actorFlag358 && inputs.targetRefPresent &&
+                inputs.targetIndex != 0 && inputs.targetLookupNonZero) {
+                setState(0, "state0 0x4d72c0 target match -> state0 (0x650185)");
+                t.completed = true;
+                return t;
+            }
+
+            uint8_t next;
+            bool missingDynamicIdle = false;
             if (!inputs.actorFlag358) {
-                setState(inputs.bl ? 6 : 1,
-                         inputs.bl ? "state0 actor+0x358=0 bl!=0 -> state6"
-                                   : "state0 actor+0x358=0 bl==0 -> state1");
+                // 0x6501a4 second actor+0x358 check; 0x6501e7/0x6501c7.
+                next = bl ? 6 : 1;
+                // 0x6501f8-0x650214: actor vtable+0x384(actor) == 0 logs
+                // "Missing furniture dynamic idle for marker %d...".
+                missingDynamicIdle = !inputs.actorVtable384NonZero;
             } else {
-                setState(inputs.bl ? 7 : 2,
-                         inputs.bl ? "state0 actor+0x358!=0 bl!=0 -> state7"
-                                   : "state0 actor+0x358!=0 bl==0 -> state2");
+                // 0x65024f/0x65022f.
+                next = bl ? 7 : 2;
+            }
+
+            // 0x65025e-0x650286: 0x521450(actor, targetRef) == 0 goes
+            // directly to state 0 via 0x650279 (mov [esi+0x11d], al=0).
+            if (!inputs.actorTargetCheckNonZero) {
+                t.after = 0;
+                t.changed = (currentState != 0);
+                t.completed = true;
+                t.note = "state0 0x521450==0 -> 0x650279 state0";
+                return t;
+            }
+
+            // 0x650289-0x6502e4 runs 0x520200/0x475300/0x65ac20(actor,1)
+            // and dispatches the new state through 0x6502e8. The state-2/7
+            // handler 0x650309 may immediately promote to 3/8.
+            const uint8_t selected = next;
+            if (next == 2 || next == 7) {
+                if (inputs.angleAchieved) {
+                    next = (next == 7) ? 8 : (bl ? 8 : 3);
+                }
+            }
+            setState(next,
+                     selected == 2 || selected == 7
+                         ? (inputs.angleAchieved
+                                ? "state0 -> 2/7; 0x650309 achieved -> 3/8"
+                                : "state0 -> 2/7; 0x650309 miss keeps state")
+                         : (bl ? "state0 bl!=0 (marker<10)"
+                               : "state0 bl==0 (marker>=10)"));
+            if (missingDynamicIdle) {
+                t.note += "; 0x6501f8 actor vtable+0x384==0 missing dynamic idle log";
             }
             return t;
         }
@@ -257,8 +301,8 @@ PackStateTransition stepPackState(PackProcessInputs& inputs, uint8_t currentStat
                 next = 8;
                 setState(next, "0x650309 state7 bl!=0 achieved -> state8");
             } else {
-                next = inputs.bl ? 8 : 3;
-                setState(next, inputs.bl
+                next = bl ? 8 : 3;
+                setState(next, bl
                                    ? "0x650309 state2 bl!=0 achieved -> state8"
                                    : "0x650309 state2 bl==0 achieved -> state3");
             }
@@ -268,7 +312,7 @@ PackStateTransition stepPackState(PackProcessInputs& inputs, uint8_t currentStat
         case 8: {
             if (inputs.actorFlag358) {
                 setState(0, "0x65042E actor+0x358 -> state0");
-            } else if (inputs.bl) {
+            } else if (bl) {
                 setState(9, "0x65042E bl!=0 -> state9");
             } else {
                 setState(4, "0x65042E bl==0 -> state4");
@@ -303,9 +347,10 @@ PackStateTransition applyAction22(PackProcessInputs& inputs, uint8_t currentStat
     PackStateTransition t;
     t.before = currentState;
     t.after = currentState;
+    const bool bl = packMarkerBl(inputs.marker);
 
     if (currentState == 4) {
-        if (inputs.bl) {
+        if (bl) {
             // 0x654F86 guard: state4 && bl!=0 returns 0.
             t.guardReturnedZero = true;
             t.note = "0x654F86 guard: state4 bl!=0 return 0";
@@ -320,7 +365,7 @@ PackStateTransition applyAction22(PackProcessInputs& inputs, uint8_t currentStat
         return t;
     }
     if (currentState == 9) {
-        if (!inputs.bl) {
+        if (!bl) {
             // 0x654F92 guard: state9 && bl==0 returns 0.
             t.guardReturnedZero = true;
             t.note = "0x654F92 guard: state9 bl==0 return 0";
@@ -336,12 +381,12 @@ PackStateTransition applyAction22(PackProcessInputs& inputs, uint8_t currentStat
     }
 
     // 0x6553AB fallback normalizes unhandled states to 4/9.
-    const uint8_t normalized = normalizeUnhandledAction22State(inputs.bl);
+    const uint8_t normalized = normalizeUnhandledAction22State(bl);
     t.after = normalized;
     t.changed = (normalized != currentState);
     t.normalized = true;
-    t.note = inputs.bl ? "0x6553AB fallback bl!=0 -> state9"
-                       : "0x6553AB fallback bl==0 -> state4";
+    t.note = bl ? "0x6553AB fallback bl!=0 -> state9"
+                : "0x6553AB fallback bl==0 -> state4";
     return t;
 }
 

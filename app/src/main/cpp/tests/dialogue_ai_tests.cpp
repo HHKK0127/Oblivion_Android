@@ -434,6 +434,14 @@ void DialogueAiTests::testTopicCandidatesAndConditions() {
         resolveTopicInfoCandidates(topic, 0x14, 0, rt, resolver);
     bool ok = sel.found && sel.groupIndex == 1 && sel.infoIndex == 1;
 
+    // 0x530830 NULL reference actor: even empty-condition INFOs cannot be used.
+    TopicResolveView nullRef = makeTopic(0x11);
+    QuestGroupView nullGroup = makeGroup(1, true);
+    nullGroup.infos.push_back(makeInfo(0x9001));
+    nullRef.groups.push_back(nullGroup);
+    ok = ok &&
+         !resolveTopicInfoCandidates(nullRef, 0, 0, rt, resolver).found;
+
     // DIAL+0x08 bit5 disables the container.
     TopicResolveView disabled = topic;
     disabled.dialFormFlags = (1u << 5);

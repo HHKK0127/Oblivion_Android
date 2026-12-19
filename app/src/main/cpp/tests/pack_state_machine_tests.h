@@ -25,6 +25,7 @@ public:
     std::string getSummary() const;
 
 private:
+    void testState0Completions();
     void testClassifyTypes0To11();
     void testTypeHandlerVAs();
     void testActionRowsAndHandlers();

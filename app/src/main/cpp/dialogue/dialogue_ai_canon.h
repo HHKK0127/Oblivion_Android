@@ -45,6 +45,10 @@ struct InfoCanUseResult {
 
 // 0x530830: early exits (null reference actor, Form flags bit5, bit2 &&
 // +0x22 != 0), then 0x56A510 list evaluation. Empty list passes.
+// Scope note (v1015 §2.2): the reference-actor condition lists at +0x50/+0x54
+// and the 0x5308A5/0x5308BD branch selection are NOT modeled. This helper only
+// evaluates the supplied INFO+0x18 list plus an optional secondary list.
+// referenceActorFormId == 0 is treated as the null reference actor.
 InfoCanUseResult evaluateInfoCanUse(
     const InfoCanUseContext& info,
     const std::vector<game::ConditionItem>& conditions,
@@ -216,6 +220,14 @@ struct TopicResolveView {
     bool recursionGuard = false;
     bool allowRecursivePass = false;
     std::vector<QuestGroupView> groups;
+    // Scope note (v1015 §4.1, 確定(命令)): the following confirmed filters are
+    // NOT implemented because v1015 does not state their field-by-field rules:
+    //  - 0x52F1A3-0x52F1F5: INFO+0x30 (TCLF side) previous-info/reference
+    //    match filter (TCLF entries are not carried here).
+    //  - 0x52F206-0x52F23A: additional match filter using INFO+0x30 element
+    //    +0xC and TESQuest+0x3c bit4.
+    // Also not modeled: reference-actor condition lists +0x50/+0x54 used by
+    // 0x5308A5/0x5308BD. Callers must not assume those filters ran.
 };
 
 struct ResolvedInfoCandidate {

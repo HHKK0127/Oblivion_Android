@@ -326,6 +326,15 @@ ResolvedInfoCandidate resolveTopicInfoCandidates(
     TopicResolveView& topic, uint32_t referenceActorFormId,
     uint32_t compareTargetFormId, game::ConditionRuntime& runtime,
     TopicResolver& resolver) {
+    // v1015 §4.1 未実装範囲 (no guessing):
+    //  - 0x52F1A3-0x52F1F5: INFO+0x30 (TCLF side) previous-info / reference
+    //    match filter is NOT applied here.
+    //  - 0x52F206-0x52F23A: additional match filter (INFO+0x30 element +0xC,
+    //    quest+0x3c bit4) is NOT applied here.
+    //  - 0x530830 0x5308A5/0x5308BD reference-actor condition lists (+0x50/
+    //    +0x54) are NOT modeled; only INFO+0x18 conditions are evaluated.
+    // The candidate order / quest-running check / TopicResolver bit1+bit5
+    // semantics are the implemented part of the scan.
     ResolvedInfoCandidate out;
 
     TopicResolveInput input;
@@ -341,7 +350,9 @@ ResolvedInfoCandidate resolveTopicInfoCandidates(
         for (size_t ii = 0; ii < group.infos.size(); ++ii) {
             const InfoCandidateView& info = group.infos[ii];
             InfoCanUseContext ctx;
-            ctx.referenceActorPresent = true;
+            // 0x530830 checks param_3 (reference actor) for NULL first; a zero
+            // FormID is the null reference in this port.
+            ctx.referenceActorPresent = (referenceActorFormId != 0);
             ctx.infoFormFlags = info.formFlags;
             ctx.infoFlags = info.infoFlags;
             ctx.resultScriptExecuted = info.resultScriptExecuted;
