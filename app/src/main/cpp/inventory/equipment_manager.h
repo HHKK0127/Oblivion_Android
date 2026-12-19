@@ -3,6 +3,7 @@
 #include "item_base.h"
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <vector>
 
 namespace inventory {
@@ -28,6 +29,13 @@ public:
     // Item entry point matching UnequipItem 0x5164C0 (object id): finds a worn
     // matching item and clears every slot it occupies.
     bool unequip(const Item& item);
+
+    // #304 console validation entry: checks isEquippable() before the caller
+    // touches InventoryGrid. A rejected item never calls addToGrid; on failure
+    // *failureReason is "unknown item", "not equippable", "no biped slot" or
+    // "cannot add to grid" (for the one-line console log).
+    // (Console equip/unequip is a validation-only entry absent from the
+    // original console table; see game_console.cpp / v1006.)
 
     // Queries
     const Item* getEquipped(EquipSlot slot) const;
@@ -57,5 +65,11 @@ private:
     std::array<bool, SLOT_COUNT> occupied{};
     std::vector<uint32_t> lastRemovedIds;
 };
+
+// See EquipmentManager comment above (#304 console validation entry).
+bool consoleEquipItem(const Item& item, bool alreadyInGrid,
+                      const std::function<bool(const Item&)>& addToGrid,
+                      EquipmentManager& equipment,
+                      const char** failureReason = nullptr);
 
 } // namespace inventory

@@ -20,6 +20,41 @@ constexpr uint32_t kRingBranchMask = (1u << 6) | (1u << 7);
 
 }  // namespace
 
+bool consoleEquipItem(const Item& item, bool alreadyInGrid,
+                      const std::function<bool(const Item&)>& addToGrid,
+                      EquipmentManager& equipment,
+                      const char** failureReason) {
+    if (failureReason) *failureReason = nullptr;
+    if (item.id == 0) {
+        if (failureReason) *failureReason = "unknown item";
+        return false;
+    }
+    // Pre-check before any grid mutation: non-equippable items (potions, etc.)
+    // and slotless items (Armor/Weapon with mask 0) must not be inserted into
+    // InventoryGrid by the console validation entry.
+    if (!item.isEquippable()) {
+        if (failureReason) {
+            *failureReason =
+                (item.category == ItemCategory::Armor ||
+                 item.category == ItemCategory::Weapon)
+                    ? "no biped slot"
+                    : "not equippable";
+        }
+        return false;
+    }
+    if (!alreadyInGrid) {
+        if (!addToGrid || !addToGrid(item)) {
+            if (failureReason) *failureReason = "cannot add to grid";
+            return false;
+        }
+    }
+    if (!equipment.equip(item)) {
+        if (failureReason) *failureReason = "no biped slot";
+        return false;
+    }
+    return true;
+}
+
 uint32_t EquipmentManager::occupiedMask() const {
     uint32_t mask = 0;
     for (uint32_t slot = 0; slot < SLOT_COUNT; ++slot) {

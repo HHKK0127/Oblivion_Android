@@ -1219,19 +1219,27 @@ bool Renderer::initGameSystems() {
         if (!equipmentManager || !inventoryGrid) return false;
         inventory::Item item =
             inventory::ItemFactory::getInstance().createItem(id, 1);
-        if (item.id == 0) {
-            LOGI("console equip failed: unknown item id=%u", id);
-            return false;
+        int existing = -1;
+        if (item.id != 0) {
+            existing = inventoryGrid->findFirstSlot(id);
+            if (existing >= 0) {
+                item = inventoryGrid->getSlot(static_cast<uint32_t>(existing)).item;
+            }
         }
-        const int existing = inventoryGrid->findFirstSlot(id);
-        if (existing >= 0) {
-            item = inventoryGrid->getSlot(static_cast<uint32_t>(existing)).item;
-        } else if (!inventoryGrid->addItem(item, 1)) {
-            LOGI("console equip failed: cannot add item id=%u to grid", id);
+        const char* reason = nullptr;
+        const bool ok = inventory::consoleEquipItem(
+            item, existing >= 0,
+            [this](const inventory::Item& itemToAdd) {
+                return inventoryGrid->addItem(itemToAdd, 1);
+            },
+            *equipmentManager, &reason);
+        if (!ok) {
+            LOGI("console equip failed: id=%u reason=%s", id,
+                 reason ? reason : "unknown item");
             return false;
         }
         if (uiInventoryPanel) uiInventoryPanel->invalidateRows();
-        return equipmentManager->equip(item);
+        return true;
     };
     refs.unequipItem = [this](uint32_t slotIndex) -> bool {
         if (!equipmentManager) return false;

@@ -432,6 +432,42 @@ bool ArmorBipedTests::runAllTests() {
                    eq2.getEquipped(EquipSlot::RightRing)->id == ringBody.id);
     }
 
+    // 5) #304 console validation entry: isEquippable pre-check must reject
+    //    non-equippable / slotless items before InventoryGrid::addItem.
+    {
+        inventory::EquipmentManager eq;
+        inventory::Item potion;
+        potion.id = 2001; // ItemFactory::ITEM_ID_HEALTH_POTION
+        potion.name = "Health Potion";
+        potion.category = inventory::ItemCategory::Consumable;
+        int addCalls = 0;
+        const char* reason = nullptr;
+        const bool potionOk = inventory::consoleEquipItem(
+            potion, false,
+            [&](const inventory::Item&) { ++addCalls; return true; },
+            eq, &reason);
+        const bool potionReason =
+            reason != nullptr && std::string(reason) == "not equippable";
+
+        inventory::Item slotlessArmor;
+        slotlessArmor.id = 0x00001234u;
+        slotlessArmor.name = "Slotless Armor";
+        slotlessArmor.category = inventory::ItemCategory::Armor;
+        int addCalls2 = 0;
+        const char* reason2 = nullptr;
+        const bool armorOk = inventory::consoleEquipItem(
+            slotlessArmor, false,
+            [&](const inventory::Item&) { ++addCalls2; return true; },
+            eq, &reason2);
+        const bool armorReason =
+            reason2 != nullptr && std::string(reason2) == "no biped slot";
+
+        record("304 console equip rejects non-equippable before grid add",
+               !potionOk && addCalls == 0 && potionReason &&
+                   !armorOk && addCalls2 == 0 && armorReason &&
+                   eq.getAllEquipped().empty());
+    }
+
     std::printf("[ArmorBipedTests] %d/%d passed\n", getPassCount(),
                 static_cast<int>(results.size()));
     return getFailCount() == 0;
