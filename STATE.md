@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-19 (19) — 裁定22 実データ0はFAIL・INCONCLUSIVE opt-in・M1/M2/L1/L2/L3 commit・A系再生成
+
+- **裁定22 修正（`f26bce84`、local）**:
+  - `tools/host_tests/host_runner_main.cpp`: skipped suite は既定で failed++ / FAILED（real data missing 案内）。`OBLIVION_ALLOW_NO_REAL_DATA=1` のときだけ INCONCLUSIVE として集計（最終行 `suite(s) inconclusive`）。
+  - `tests/facegen_sidecar_tests.cpp`: 実データ不在は合成テスト 12 件 + `real ESM/Meshes BSA present` 失敗で Total 13 / Pass 12 / Fail 1 の FAILED。フラグ時は skipped=true で Total 12 / Pass 12 / Fail 0 | INCONCLUSIVE。合成 S4 5 件（`normalizeNpcHeadPartPath` 3 ケース・`resolveNpcHeadPartPath` 欠落ガード 2 ケース）を追加。
+  - `facegen_sidecar.h/.cpp`: `appliedVertices` = meshVertices prefix visited（係数全 0 でも設定）をコメント明記。`npc_manager.h/.cpp`: `normalizeNpcHeadPartPath` を切り出し `resolveNpcHeadPartPath` から使用（#288 verifier (b)(c)）。
+  - `.github/workflows/android.yml`: Ubuntu host-tests は実データ無しのため `OBLIVION_ALLOW_NO_REAL_DATA: "1"` を明示（CI 設定変更、INCONCLUSIVE 集計は表示）。
+  - 実測: 実データあり host ALL GREEN（0 failed / 0 inconclusive、`FaceGenSidecarTests` 73/73、`precheck` OK、`gen_data_tsv --check` OK）。陰性対照は同じ binary を unshare で Data と `/mnt/d/re` を空 bind mount: フラグなし **FAILED (5 suites failed, 0 inconclusive) EXIT=1**（`FaceGenSidecarTests` 13/12/1）、フラグあり **ALL GREEN (0 failed, 5 inconclusive) EXIT=0**。証跡 `docs/evidence/288/ruling22_skip_policy.log`。
+- **#288 verifier (d)**: `f5dbf6ba` の commit 本文は amend せず、tsumugi #288 note と本 STATE に記載。**#288 は host 骨格 land 済み（`f5dbf6ba`）・実機未実施（NDK 実ビルド / 実機 logcat / Vajhira before-after / body 5 部位退行）・S2/S6/S7/head[1..8] はスコープ外**。tsumugi #288 は done→todo（open）へ戻す。
+- **解析 5 本を別 commit**: `20e62eb4` v1007 / `cad8b26f` v1008 / `0f246bc6` v1009（md+tsv）/ `11cd0b2a` v1010（md+tsv）/ `5d29dea0` v1011。
+- **A系再生成（`92574288`、local）**: `corpus_index` 815→820 rows、`evidence` 1951→1967 rows（16 行追加）、claims/targets 50757・ids_ledger 824・open_questions 8 不変、A 合計 11,552,841 bytes。`test_data_tsv.py` / `test_gen_data_tsv.py` 追随。`gen_data_tsv --check` / A-SYSTEM TSV CONTROLS ALL PASS。
+- **端末確認**: `adb devices` = 接続 0 台（daemon 起動のみ）。実機受入は端末接続待ち。
+- **push 対象（local、`origin/master == 914eaa07`）**: `31b7b6b4`・`91194fea`・`0dabd2eb`・`d6a32434`・`f5dbf6ba`・`92a4e866`・`f26bce84`・`20e62eb4`・`cad8b26f`・`0f246bc6`・`11cd0b2a`・`5d29dea0`・`92574288` と本 STATE 節。
+
 ## 2026-12-19 (18) — M1/M2/L1/L2/L3 読取解析完了・#288 FaceGen 骨格実装 f5dbf6ba（verifier APPROVE）
 
 - **M1 `tmp/re/v1007_288_design.md`**（207 行 + 訂正 1 行、precheck OK、未 commit・untracked）: FaceGen を S0〜S7 に段分解。現行 app は S0 NPC 配列・FNAM と S3 テスト済み副作用解析までで、RACE f32 化・係数合成・si.ctl・head 9 描画・CPU モーフ・描画結線が欠落。最小受入は Vajhira（NPC_ `0x0001EC5D`、Khajiit）`HeadKhajiit.NIF` 1501 頂点 + RACE+NPC FGGS/FGGA の EGM 変位、v0 期待 `[-0.140104, 0.164535, 0.136399]`。保留 4 件は S7 のみ必要、BlockB `+0x34` / BlockC 密度は読み手 0 で不要。**訂正: Khajiit RACE FGTS は全 50 要素 0（Imperial は全 50 非ゼロ）**。
