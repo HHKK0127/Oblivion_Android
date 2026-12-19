@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 16e99f983cf20d5b8808a023c34e650c51e2e115 -->
+<!-- hash: d59973748f5a099400182cd0ec20b32a74a71ae9 -->
 
 ## todo
 
@@ -143,6 +143,7 @@
 - [ ] `      #313` 実機 mt8183 で resize 時 main スレッド 5 秒超ブロックによる入力ディスパッチ ANR（#306 派生）
   > 裁定17/18 実機再試行の main スタック（docs/evidence/306/retry17/round2_down_main_stack.txt、PID 10644、ANR 15:42:45.826）: main tid=1 は android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789) で android.opengl.GLSurfaceView$GLThreadManager の Object.wait 待ち（surfaceChanged→SurfaceView.updateSurface→View.layout→Choreographer）。ANR 約 3.1 秒後に am_kill user request after error（hide_error_dialogs=1 の自動終了と推定）。直前に Activity onDestroy 15:42:38.933/onCreate 15:42:39.439、RetroFilter::initialize(360,640) 15:42:46.662。往復1でも onDestroy 34.282→onCreate 34.676→RetroFilter::initialize(360,640) 41.182 の約 6.5 秒。構造: resize の onWindowResize が GL スレッドのロックを待つ間 main が 5 秒超ブロックし入力ディスパッチ ANR。回避策は裁定18（ダイアログ Wait 自動タップ、窓10秒/復帰20秒）。
 - [ ] `      #314` 【RE・中】DIAL/INFO と PACK 実行時経路の確定（v1015、v1013 の続き）
+  > P2 完了（2026-12-19、session ses_d71f1e114ffestxY2CKq1p7kj7）: tmp/re/v1015_dialogue_ai.md（54.4KB、precheck OK）。DIAL/INFO 構造・INFO 条件評価 0x530830→0x56A510→0x56AC50（0xB0C8C0 条件関数直接 call）・会話開始4系統・選択肢生成/遷移・PACK 型0..11 全確定・状態 +0x11D 0..10 整理。未確定: TRDT 各フィールド意味、NAM2 消費先、INFO 埋め込み SCHR/SCDA ロード合流、自動挨拶起動元 vtable、Activate vtable 呼出元、PACK action 個別詳細。停止条件は 3 件中 2 件該当（分岐・経路段数）だが全段実命令で確定。app/・rust/ 未編集、commit なし。commit と A 系再生成は main で実施待ち。
 - [ ] `      #315` 【RE・低】オペコード頻度スキャンと未確定上位20命令の確定（v1016、v1013 の続き）
   > 技術的依存なし（opcode 頻度スキャンは v1013 だけで走る）。並行枠の都合で #314 の後。blocker は付けない（none=並行枠待ち）。
 
