@@ -163,6 +163,29 @@ bool SurfaceRebuildTests::runAllTests() {
                s.canConsumeTextureNow() && s.canConsumeTerrainCellNow());
     }
 
+    // --- 4b. Deferred UI layout category (same-context resize has real work) --
+    {
+        SurfaceRebuildScheduler s({1, 4, 1, 1});
+        s.begin(0, 0, 0, 2);
+        record("layout: pending counts make cycle rebuilding even with 0 shaders",
+               s.isRebuilding() && s.shadersReady() &&
+               s.texturesReady() && s.terrainReady() &&
+               !s.layoutReady() && s.pendingLayoutUpdates() == 2);
+        s.beginFrame();
+        record("layout: budget capped at 1 per frame",
+               s.shaderBudget() == 0 && s.textureBudget() == 0 &&
+               s.terrainBudget() == 0 && s.layoutUpdateBudget() == 1);
+        s.consumeLayoutUpdate();
+        record("layout: one pending layout remains, cycle not complete",
+               s.pendingLayoutUpdates() == 1 && s.isRebuilding());
+        s.beginFrame();
+        s.consumeLayoutUpdate();
+        record("layout: second frame completes cycle",
+               s.layoutReady() && s.fullyReady() &&
+               s.totalLayoutUpdatesConsumed() == 2 &&
+               s.state() == SurfaceRebuildScheduler::State::Complete);
+    }
+
     // --- 5. Negative control 1: deferral disabled stretches the sync work -----
     {
         constexpr int kShaders = 12;

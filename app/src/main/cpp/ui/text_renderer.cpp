@@ -214,24 +214,33 @@ bool TextRenderer::initialize(AAssetManager* assetMgr) {
         return false;
     }
 
-        // Bundled CJK faces: the game's original fonts are Latin-only, so any Japanese
-        // text falls back to SAIMOJI (all UI), with TKaisho kaisho used inside book
-        // panels (setBookStyle). Failure is non-fatal: Latin still renders.
-        if (loadCjkFontFromAssets("fonts/SAIMOJI_Hokkyoku.ttf",
-                                  &cjkFontInfo_, &cjkFontData_, &cjkFontScale_)) {
-            cjkFontReady_ = true;
-        } else {
-            LOGW("CJK font (SAIMOJI) unavailable; Japanese text will advance as spaces");
-        }
-        if (loadCjkFontFromAssets("fonts/TKaisho-GT01.ttc",
-                                  &cjkBookFontInfo_, &cjkBookFontData_, &cjkBookFontScale_)) {
-            cjkBookFontReady_ = true;
-        } else {
-            LOGW("Book style font (TKaisho) unavailable; books fall back to SAIMOJI");
-        }
-
-        LOGI("TextRenderer initialized successfully");
+        // #313: bundled CJK faces are parsed by loadCjkFonts(), which the
+        // renderer schedules either synchronously for a Japanese session or as a
+        // capped deferred startup frame for English. Latin text is usable
+        // immediately either way.
+        LOGI("TextRenderer initialized successfully (core; CJK fonts deferred)");
     return true;
+}
+
+void TextRenderer::loadCjkFonts() {
+    if (cjkFontsLoaded_) return;
+    cjkFontsLoaded_ = true;
+    // Bundled CJK faces: the game's original fonts are Latin-only, so any Japanese
+    // text falls back to SAIMOJI (all UI), with TKaisho kaisho used inside book
+    // panels (setBookStyle). Failure is non-fatal: Latin still renders.
+    if (loadCjkFontFromAssets("fonts/SAIMOJI_Hokkyoku.ttf",
+                              &cjkFontInfo_, &cjkFontData_, &cjkFontScale_)) {
+        cjkFontReady_ = true;
+    } else {
+        LOGW("CJK font (SAIMOJI) unavailable; Japanese text will advance as spaces");
+    }
+    if (loadCjkFontFromAssets("fonts/TKaisho-GT01.ttc",
+                              &cjkBookFontInfo_, &cjkBookFontData_, &cjkBookFontScale_)) {
+        cjkBookFontReady_ = true;
+    } else {
+        LOGW("Book style font (TKaisho) unavailable; books fall back to SAIMOJI");
+    }
+    LOGI("TextRenderer CJK fonts loaded (deferred)");
 }
 
 bool TextRenderer::loadFontFromAssets(const std::string& filename) {

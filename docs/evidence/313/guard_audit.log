@@ -1,41 +1,19 @@
 == app/src/main/cpp/engine/renderer.cpp ==
-glIsProgram: HEAD=9 NOW=8
-glIsFramebuffer: HEAD=0 NOW=0
-glIsRenderbuffer: HEAD=0 NOW=0
-glIsTexture: HEAD=1 NOW=0
-glIsVertexArray: HEAD=1 NOW=0
-glIsBuffer: HEAD=1 NOW=0
-glDeleteProgram: HEAD=9 NOW=9
-gl_safe:: guard call sites: NOW=4
+  glIsProgram: 8
+  glDeleteProgram: 9
+  gl_safe::: 4
 == app/src/main/cpp/engine/graphics/retro_filter.cpp ==
-glIsProgram: HEAD=0 NOW=0
-glIsFramebuffer: HEAD=1 NOW=0
-glIsRenderbuffer: HEAD=1 NOW=0
-glIsTexture: HEAD=1 NOW=0
-glIsVertexArray: HEAD=1 NOW=0
-glIsBuffer: HEAD=1 NOW=0
-glDeleteProgram: HEAD=0 NOW=0
-gl_safe:: guard call sites: NOW=5
-== app/src/main/cpp/engine/gl_safe_delete.h (new) ==
-glIs* predicates in gl_safe wrappers: 6
-11: // glIs*() before deleting and zero the cached name afterwards, even when the
-19: inline bool deleteIfValid(GLuint& id, IsObjectFn&& isObject, DeleteObjectFn&& deleteObject) {
-32: return deleteIfValid(id,
-33: [](GLuint x) { return glIsProgram(x) != GL_FALSE; },
-39: return deleteIfValid(id,
-40: [](GLuint x) { return glIsFramebuffer(x) != GL_FALSE; },
-46: return deleteIfValid(id,
-47: [](GLuint x) { return glIsRenderbuffer(x) != GL_FALSE; },
-53: return deleteIfValid(id,
-54: [](GLuint x) { return glIsTexture(x) != GL_FALSE; },
-60: return deleteIfValid(id,
-61: [](GLuint x) { return glIsVertexArray(x) != GL_FALSE; },
-67: return deleteIfValid(id,
-68: [](GLuint x) { return glIsBuffer(x) != GL_FALSE; },
-
-Note: renderer.cpp glIsProgram 9->8 and glIsTexture/VertexArray/Buffer 1->0 are the four
-resetRendererStaticGlCaches helper lambdas, now delegated to gl_safe_delete.h wrappers
-which keep the same glIs* predicate before glDelete* and always zero the cached id.
-retro_filter.cpp FBO/RBO/texture/VAO/VBO lambdas likewise delegate to gl_safe_delete.h.
-No guard was removed; resetRendererStaticGlCaches body/order is unchanged (only the
-lambda bodies moved to the helper, plus deferred queue clears after the call in cleanup).
+  gl_safe::: 5
+== app/src/main/cpp/engine/gl_safe_delete.h ==
+  glIsProgram: 1
+  glIsFramebuffer: 1
+  glIsRenderbuffer: 1
+  glIsTexture: 1
+  glIsVertexArray: 1
+  glIsBuffer: 1
+  glDeleteProgram: 1
+  deleteIfValid: 7
+== gl_safe_delete.h predicates ==
+  glIs* predicates in wrappers: 6 (Program/Framebuffer/Renderbuffer/Texture/VertexArray/Buffer)
+  deleteIfValid helper occurrences: 7
+No glIs* guard was removed; resetRendererStaticGlCaches and retro_filter FBO/RBO/Texture/VAO/VBO deletions delegate to gl_safe_delete.h wrappers that keep the glIs* predicate, delete, and id=0.

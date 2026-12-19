@@ -1,0 +1,17 @@
+# pixel comparison (Pure Python PNG decoder)
+baseline_1920x1200.png: 1920x1200 channels=4 mean_rgb=47.78 nonblack(>20)=100.00%
+trans1_firstframe_640x360.png: 640x360 channels=4 mean_rgb=49.16 nonblack(>20)=100.00%
+trans1_settled_640x360.png: 640x360 channels=4 mean_rgb=48.98 nonblack(>20)=100.00%
+trans2_firstframe_1920x1200.png: 1920x1200 channels=4 mean_rgb=47.76 nonblack(>20)=100.00%
+trans2_settled_1920x1200.png: 1920x1200 channels=4 mean_rgb=47.77 nonblack(>20)=100.00%
+trans3_firstframe_640x360.png: 640x360 channels=4 mean_rgb=49.15 nonblack(>20)=100.00%
+trans3_settled_640x360.png: 640x360 channels=4 mean_rgb=49.14 nonblack(>20)=100.00%
+trans4_settled_1920x1200.png: 1920x1200 channels=4 mean_rgb=47.76 nonblack(>20)=100.00%
+
+## settled / first-frame comparisons
+baseline_1920x1200.png vs trans2_settled_1920x1200.png: mean_rgb_sum_diff=0.209 pixels_diff_gt30=0.49%
+baseline_1920x1200.png vs trans4_settled_1920x1200.png: mean_rgb_sum_diff=0.320 pixels_diff_gt30=0.69%
+trans1_firstframe_640x360.png vs trans1_settled_640x360.png: mean_rgb_sum_diff=1.179 pixels_diff_gt30=2.20%
+trans2_firstframe_1920x1200.png vs trans2_settled_1920x1200.png: mean_rgb_sum_diff=0.696 pixels_diff_gt30=1.32%
+trans3_firstframe_640x360.png vs trans3_settled_640x360.png: mean_rgb_sum_diff=0.803 pixels_diff_gt30=1.76%
+trans4 firstframe excluded (captured between config-recreate cycles; see scan_summary.txt)

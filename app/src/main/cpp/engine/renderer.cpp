@@ -117,76 +117,87 @@ Renderer::Renderer()
 }
 
 Renderer::~Renderer() {
-    cleanup();
+    if (!destructorCleanupSuppressed_) {
+        cleanup();
+    }
     LOGD("Renderer destroyed");
 }
 
 bool Renderer::init(unsigned int width, unsigned int height) {
-    LOGI("===== Renderer::init() START with %ux%u =====", width, height);
-    __android_log_print(ANDROID_LOG_ERROR, "Renderer", "SYNC_CHECKPOINT_1: init() called");
-    initialized = false;  // Reset initialization flag
+    // Compatibility synchronous entry (native_activity.cpp): run the same two
+    // phases back to back and drain the deferred queue before returning.
+    if (!initSync(width, height)) {
+        return false;
+    }
+    while (deferredInitNext_ < deferredInitJobs_.size()) {
+        if (!runNextDeferredInitJob()) {
+            initialized = false;
+            return false;
+        }
+    }
+    initialized = true;
+    LOGI("Renderer initialized successfully (synchronous drain)");
+    return true;
+}
 
+bool Renderer::initSync(unsigned int width, unsigned int height) {
+    const auto syncStart = std::chrono::steady_clock::now();
+    LOGI("===== Renderer::initSync() START with %ux%u =====", width, height);
+    initialized = false;
+    syncInitialized_ = false;
+    deferredInitFailed_ = false;
+    deferredInitJobs_.clear();
+    deferredInitNext_ = 0;
+    deferredInitFrames_ = 0;
+    deferredInitFirstFrameSkipped_ = false;
+    cjkFontsLoadedSync_ = false;
+    startupLauncherAutoSkipChecked_ = false;
+    startupLauncherPathHasEsm_ = false;
     screenWidth = width;
     screenHeight = height;
 
-    LOGI("Renderer initializing: %ux%u", screenWidth, screenHeight);
-
     try {
-        // Initialize localization
-        LOGI("Step 1: Calling initLocalization()");
-        initLocalization();
-        LOGI("Step 1: initLocalization() completed");
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "SYNC_CHECKPOINT_2: localization done");
+        initLocalizationCore();
 
-        // Initialize game systems
-        LOGI("Step 2: Calling initGameSystems()");
-        if (!initGameSystems()) {
-            LOGE("Failed to initialize game systems");
-            __android_log_print(ANDROID_LOG_ERROR, "Renderer", "ERROR_INIT_GAME_SYSTEMS: failed");
+        if (!initGameSystemsSync()) {
+            LOGE("initSync: initGameSystemsSync() failed");
             return false;
         }
-        LOGI("Step 2: initGameSystems() completed");
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "SYNC_CHECKPOINT_3: game systems done");
 
-        // Initialize retro filter (post-processing)
-        LOGI("Step 3: Initializing RetroFilter");
+        // Synchronous essentials: RetroFilter FBO/RBO only. Its shaders/quad are
+        // queued as a deferred startup job (title/launcher rendering does not
+        // use RetroFilter).
+        LOGI("Step 3: Initializing RetroFilter FBO/RBO (sync)");
         retroFilter = std::make_unique<RetroFilter>();
-        if (!retroFilter->initialize(screenWidth, screenHeight)) {
-            LOGE("Failed to initialize RetroFilter");
-            __android_log_print(ANDROID_LOG_ERROR, "Renderer", "ERROR_RETROFILTER: initialization failed");
+        if (!retroFilter->initializeFramebuffers(screenWidth, screenHeight)) {
+            LOGE("initSync: RetroFilter framebuffer initialization failed");
             return false;
         }
-        LOGI("Step 3: RetroFilter initialized");
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "SYNC_CHECKPOINT_4: retrofilter done");
 
-        // Load game data registered by the Java side before the world is built,
-        // so the world reflects the real ESM data when it is available.
+        // World draw shader programs are compiled one per frame through the
+        // surface rebuild scheduler (initNextDeferredShader) during startup, and
+        // an uninitialized shader is initialized inline by its draw pass if hit.
+
+        // Apply only the registered path string; BSA/ESM loading is deferred.
         if (assetManager && !g_pendingDataPath.empty()) {
-            LOGI("Applying registered game data path: %s", g_pendingDataPath.c_str());
             assetManager->setDataPath(g_pendingDataPath);
-            loadBSAArchives();
         }
 
-        // Create the world scenario. Game data is loaded after init() (from
-        // nativeSetDataPath), so this defers until that load has been attempted.
-        LOGI("Step 4: Calling ensureScenarioBuilt()");
-        ensureScenarioBuilt();
-        LOGI("Step 4: ensureScenarioBuilt() completed");
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "SYNC_CHECKPOINT_5: test scenario done");
-
-        initialized = true;  // Mark as successfully initialized
-        LOGI("===== Renderer initialized successfully =====");
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "SYNC_CHECKPOINT_FINAL: SUCCESS");
+        syncInitialized_ = true;
+        queueStartupDeferredJobs();
+        const double syncMs = std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - syncStart).count();
+        LOGI("InitSync completed sync essentials in %.1f ms; deferred jobs=%zu "
+             "(FBO/RBO + essential shaders ready; cap=1 job/frame)",
+             syncMs, deferredInitJobs_.size());
         return true;
     } catch (const std::exception& e) {
-        LOGE("CRITICAL: Exception during Renderer::init(): %s", e.what());
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "EXCEPTION_CAUGHT: %s", e.what());
-        initialized = false;
+        LOGE("initSync exception: %s", e.what());
+        syncInitialized_ = false;
         return false;
     } catch (...) {
-        LOGE("CRITICAL: Unknown exception during Renderer::init()");
-        __android_log_print(ANDROID_LOG_ERROR, "Renderer", "UNKNOWN_EXCEPTION");
-        initialized = false;
+        LOGE("initSync unknown exception");
+        syncInitialized_ = false;
         return false;
     }
 }
@@ -226,6 +237,38 @@ void Renderer::resize(unsigned int width, unsigned int height) {
     PlaceholderAssets::setScreenSize(static_cast<int>(screenWidth),
                                      static_cast<int>(screenHeight));
 
+    // Update RetroFilter resolution
+    if (retroFilter) {
+        retroFilter->setNativeResolution(screenWidth, screenHeight);
+        LOGI("RetroFilter resolution updated to: %ux%u", screenWidth, screenHeight);
+    }
+
+    // #313: the remaining UI layout/button updates are staged for the next
+    // frame (always pending on resize, including same-context resizes) so the
+    // synchronous callback only does viewport/FBO/RBO + text projection.
+    deferredUiLayoutPending_ = true;
+    deferredUiLayoutWidth_ = width;
+    deferredUiLayoutHeight_ = height;
+
+    // #313: sync essentials above (viewport is set by GameRenderer.onSurfaceChanged,
+    // FBO/RBO are recreated synchronously by retroFilter->setNativeResolution above).
+    // Queue the remaining GL cache rebuild for one capped slice per render frame.
+    queueDeferredSurfaceWork();
+    const double resizeMs = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - resizeStart).count();
+    LOGI("surfaceChanged native sync completed: %ux%u in %.1f ms (target < 2000 ms) "
+         "deferred pending shaders=%d textures=%d terrainCells=%d layoutUpdates=%d",
+         width, height, resizeMs,
+         surfaceRebuild_.pendingShaders(), surfaceRebuild_.pendingTextures(),
+         surfaceRebuild_.pendingTerrainCells(), surfaceRebuild_.pendingLayoutUpdates());
+}
+
+void Renderer::applyDeferredUiLayoutResize(unsigned int width, unsigned int height) {
+    // #313: deferred half of resize(): UI panels, HUD and uiSystem/button layout.
+    // width/height are the latest surface size; screenWidth/screenHeight were
+    // already updated synchronously by resize().
+    (void)width;
+    (void)height;
     // Update DebugMenu screen size
     if (debugMenu) {
         debugMenu->setScreenSize(screenWidth, screenHeight);
@@ -291,29 +334,23 @@ void Renderer::resize(unsigned int width, unsigned int height) {
                                       (screenHeight - kCharacterSheetHeight) * 0.5f);
     }
 
-    // Update RetroFilter resolution
-    if (retroFilter) {
-        retroFilter->setNativeResolution(screenWidth, screenHeight);
-        LOGI("RetroFilter resolution updated to: %ux%u", screenWidth, screenHeight);
-    }
-
     // Update Phase 9 UI Framework screen size
     if (uiSystem) {
         uiSystem->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
         LOGI("UISystem screen size updated to: %ux%u", screenWidth, screenHeight);
-        
+
         // Get safe area adjusted positions
         float joystickRadius = 150.0f * uiScale;
         float joystickX = 200.0f * uiScale;
         float joystickY = screenHeight - 200.0f * uiScale;
-        
+
         // Apply safe area adjustments if available
         if (responsiveUIManager) {
             auto safeInsets = responsiveUIManager->GetSafeAreaInsets();
             joystickX += safeInsets.left;
             joystickY -= safeInsets.bottom;
         }
-        
+
         if (!joystick) {
             joystick = std::make_shared<UIJoystick>(joystickX, joystickY, joystickRadius);
             joystick->setVisible(false);
@@ -326,7 +363,7 @@ void Renderer::resize(unsigned int width, unsigned int height) {
         float btnSize = 120.0f * uiScale;
         float btnMargin = 20.0f * uiScale;
         float btnX = screenWidth - btnSize - btnMargin;
-        
+
         // Apply safe area adjustments
         if (responsiveUIManager) {
             auto safeInsets = responsiveUIManager->GetSafeAreaInsets();
@@ -578,17 +615,9 @@ void Renderer::resize(unsigned int width, unsigned int height) {
         uiMessageBox->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
     }
 
-    // #313: sync essentials above (viewport is set by GameRenderer.onSurfaceChanged,
-    // FBO/RBO are recreated synchronously by retroFilter->setNativeResolution above).
-    // Queue the remaining GL cache rebuild for one capped slice per render frame.
-    queueDeferredSurfaceWork();
-    const double resizeMs = std::chrono::duration<double, std::milli>(
-        std::chrono::steady_clock::now() - resizeStart).count();
-    LOGI("surfaceChanged native sync completed: %ux%u in %.1f ms (target < 2000 ms) "
-         "deferred pending shaders=%d textures=%d terrainCells=%d",
-         width, height, resizeMs,
-         surfaceRebuild_.pendingShaders(), surfaceRebuild_.pendingTextures(),
-         surfaceRebuild_.pendingTerrainCells());
+
+    deferredUiLayoutPending_ = false;
+    LOGI("Deferred UI layout resize applied: %ux%u", screenWidth, screenHeight);
 }
 
 void Renderer::setTargetFPS(int fps) {
@@ -603,15 +632,13 @@ void Renderer::setTargetFPS(int fps) {
     LOGI("Target FPS changed to: %d (%.2f ms per frame)", targetFPS, frameTimeThreshold);
 }
 
-void Renderer::initLocalization() {
+void Renderer::initLocalizationCore() {
     localizationManager = std::make_unique<LocalizationManager>();
-    if (!localizationManager->initialize()) {
-        LOGE("Failed to initialize LocalizationManager");
+    if (!localizationManager->initializeCore()) {
+        LOGE("Failed to initialize LocalizationManager core");
         return;
     }
-
-    LOGI("LocalizationManager initialized");
-    localizationManager->logTranslationStats();
+    LOGI("LocalizationManager core initialized (JPWiki TSV deferred)");
 }
 
 // TES FormIDs are conventionally shown in hex; the console output would be
@@ -622,8 +649,15 @@ static std::string formIDToHex(uint32_t formID) {
     return std::string(buffer);
 }
 
-bool Renderer::initGameSystems() {
-    LOGI("=== initGameSystems() called ===");
+// #313: synchronous startup essentials. On a new EGL context the renderer must
+// get to its first visible frame inside 2 s: this covers settings, the text
+// renderer core, the UI framework, the managers the title/launcher screens need,
+// the sky instance and the title/launcher/loading screens. Heavy UI panels,
+// options panels, audio/script/physics, map/inventory UI, late integrations,
+// the JPWiki TSV, CJK font faces and BSA/ESM loading are queued as deferred
+// jobs (see queueStartupDeferredJobs()) and advanced with a per-frame cap.
+bool Renderer::initGameSystemsSync() {
+    LOGI("=== initGameSystemsSync() called ===");
 
     // CRITICAL: Get actual viewport dimensions from OpenGL (not JNI parameters)
     // This handles timing issues where render thread starts before onSurfaceChanged
@@ -675,12 +709,19 @@ bool Renderer::initGameSystems() {
         LOGE("g_assetManager is null, cannot initialize TextRenderer");
         return false;
     }
+    // #313: initialize() now loads only the Latin atlas/shader; the CJK faces
+    // are deferred unless the session language is Japanese.
     if (!textRenderer->initialize(g_assetManager)) {
         LOGE("Failed to initialize TextRenderer");
         return false;
     }
     textRenderer->setScreenSize(screenWidth, screenHeight);
-    LOGI("TextRenderer initialized successfully with size %ux%u", screenWidth, screenHeight);
+    if (localizationManager && localizationManager->getLanguage() == Language::JAPANESE) {
+        textRenderer->loadCjkFonts();
+        cjkFontsLoadedSync_ = true;
+    }
+    LOGI("TextRenderer initialized successfully with size %ux%u (CJK sync=%d)",
+         screenWidth, screenHeight, cjkFontsLoadedSync_ ? 1 : 0);
 
     // Initialize Phase 9 UI Framework System
     LOGI("Creating UISystem...");
@@ -726,6 +767,236 @@ bool Renderer::initGameSystems() {
     audioSubscriber = std::make_unique<audio::AudioSubscriber>();
     LOGI("AudioSubscriber created successfully");
 
+    // Initialize Asset Manager (before WorldManager)
+    LOGI("Creating AssetManager...");
+    assetManager = std::make_unique<AssetManager>();
+    if (!assetManager->initialize()) {
+        LOGE("Failed to initialize AssetManager");
+        return false;
+    }
+    LOGI("AssetManager initialized successfully");
+
+    // BSA archives will be loaded after dataPath is set (via loadBSAArchives())
+
+    // Phase 47: Sky & Weather System (sync: needed by the sky shader compile).
+    initSkyWeatherSync();
+
+    // #313: with a usable data path startup goes straight to the title screen
+    // (matching launcher auto-skip), so the heavy LauncherScreen menu build is
+    // a deferred job. Without usable data the launcher is the first screen and
+    // is built synchronously.
+    const bool hasUsableDataPath =
+        !g_pendingDataPath.empty() &&
+        std::ifstream(g_pendingDataPath + "/Oblivion.esm").good();
+    if (hasUsableDataPath) {
+        showLauncher = false;
+        showTitleScreen = true;
+        LOGI("InitSync: usable data path; launcher deferred, title screen sync");
+    } else {
+        initDeferredLauncherScreen();
+        LOGI("InitSync: no usable data path; launcher screen built sync");
+    }
+
+        // Initialize Loading Screen (used during game data / world transitions)
+        loadingScreen = std::make_unique<LoadingScreen>();
+        loadingScreen->initialize(localizationManager.get(), textRenderer.get());
+        loadingScreen->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
+        LOGI("LoadingScreen initialized");
+
+        // Initialize Title Screen
+    titleScreen = std::make_unique<TitleScreen>();
+    titleScreen->initialize(localizationManager.get(), textRenderer.get());
+    // Auto-load Oblivion fonts for title screen
+    loadUiFonts();
+    LOGI("Oblivion fonts loaded for title screen");
+#ifdef AUDIO_SYSTEM_ENABLED
+    if (audioManager) {
+        titleScreen->setAudioManager(audioManager.get());
+    }
+#endif
+
+    LOGI("All game systems initialized");
+
+    LOGI("initGameSystemsSync() completed");
+    return true;
+}
+
+bool Renderer::initDeferredCoreManagers() {
+    LOGI("InitDeferred core.gameManagers start");
+    // Initialize NPC Manager (before WorldManager)
+    LOGI("Creating NpcManager...");
+    npcManager = std::make_unique<NpcManager>();
+    if (!npcManager->initialize()) {
+        LOGE("Failed to initialize NpcManager");
+        return false;
+    }
+    LOGI("NpcManager initialized successfully");
+    // Inject AssetManager so resolveNpcMeshPath can verify mesh existence and
+    // fall back to a deployed head mesh instead of a permanent unresolved cache.
+    npcManager->setAssetManager(assetManager.get());
+
+    // Initialize World Manager
+    LOGI("Creating WorldManager...");
+    worldManager = std::make_unique<WorldManager>();
+    LOGI("Calling WorldManager::initialize() with managers...");
+    if (!worldManager->initialize(npcManager.get(), assetManager.get())) {
+        LOGE("Failed to initialize WorldManager");
+        return false;
+    }
+    LOGI("WorldManager initialized successfully");
+
+    // Phase 66 P20: interior REFR -> WorldObject resolver
+    LOGI("Creating ObjectPlacer...");
+    objectPlacer = std::make_unique<ObjectPlacer>();
+    if (!objectPlacer->initialize(assetManager.get())) {
+        LOGE("Failed to initialize ObjectPlacer");
+        return false;
+    }
+    LOGI("ObjectPlacer initialized successfully");
+
+    // Connect WorldManager to DebugMenu's WorldViewer (deferred injection)
+    if (debugMenu) {
+        debugMenu->setWorldManager(worldManager.get());
+    }
+
+    // Initialize Quest Manager
+    questManager = std::make_unique<QuestManager>();
+    if (!questManager->initialize(worldManager->getNpcManager())) {
+        LOGE("Failed to initialize QuestManager");
+        return false;
+    }
+
+    // Initialize Spell Manager (before CombatManager)
+    spellManager = std::make_unique<SpellManager>();
+    if (!spellManager->initialize(worldManager->getNpcManager())) {
+        LOGE("Failed to initialize SpellManager");
+        return false;
+    }
+
+    // Initialize NavMesh Manager
+    navMeshManager = std::make_unique<oblivion::NavMeshManager>();
+
+    // Initialize AI Scheduler (Phase 35: Radiant AI)
+    aiScheduler = std::make_unique<ai::AIScheduler>();
+
+    // Initialize Combat Manager (with SpellManager)
+    combatManager = std::make_unique<CombatManager>();
+    if (!combatManager->initialize(worldManager.get(), worldManager->getNpcManager(),
+                                   spellManager.get())) {
+        LOGE("Failed to initialize CombatManager");
+        return false;
+    }
+
+    // Initialize PlayerController (Phase 3+)
+    playerController = std::make_unique<PlayerController>();
+    if (!playerController->initialize(worldManager.get())) {
+        LOGE("Failed to initialize PlayerController");
+        return false;
+    }
+    LOGI("PlayerController initialized successfully");
+    // CombatManager needs the Player for the NPC -> player damage path; it is
+    // created inside the PlayerController constructor above.
+    combatManager->setPlayer(playerController->getPlayer().get());
+
+    // Phase 31: Initialize WorldLoader
+    LOGI("Creating WorldLoader...");
+    worldLoader = std::make_unique<WorldLoader>();
+    worldLoader->init(assetManager.get(), nullptr);  // CollisionWorld will be set later if needed
+    LOGI("WorldLoader initialized successfully");
+
+    // Initialize Camera
+    camera = std::make_unique<Camera>();
+    LOGI("Camera initialized");
+
+    // Initialize InventoryManager (Phase 3+)
+    inventoryManager = std::make_unique<InventoryManager>();
+    if (!inventoryManager->initialize()) {
+        LOGE("Failed to initialize InventoryManager");
+        return false;
+    }
+    LOGI("InventoryManager initialized successfully");
+
+    // Initialize DialogueManager
+    dialogueManager = std::make_unique<DialogueManager>();
+    dialogueManager->setLocalizationManager(localizationManager.get());
+    alchemySystem = std::make_unique<oblivion::AlchemySystem>();
+    enchantingSystem = std::make_unique<game::EnchantingSystem>();
+    LOGI("DialogueManager initialized successfully");
+
+    // Initialize BookReader (JPWiki book bodies)
+    bookReader = std::make_unique<oblivion::BookReader>();
+    bookReader->setLocalizationManager(localizationManager.get());
+    LOGI("BookReader initialized successfully");
+
+    // Initialize QuestFlowController (JPWiki quest names)
+    questFlowController = std::make_unique<QuestFlowController>();
+    questFlowController->setLocalizationManager(localizationManager.get());
+    LOGI("QuestFlowController initialized successfully");
+
+
+    // Initialize AlchemySystem
+    alchemySystem->initialize(nullptr);  // ESMManager will be set later
+    LOGI("AlchemySystem initialized successfully");
+
+    // Initialize EnchantingSystem
+    enchantingSystem->initialize();
+    LOGI("EnchantingSystem initialized successfully");
+
+    // Initialize InventoryUI (Phase 3+)
+    inventoryUI = std::make_unique<InventoryUI>();
+    if (!inventoryUI->initialize(inventoryManager->getPlayerInventory(), textRenderer.get())) {
+        LOGE("Failed to initialize InventoryUI");
+        return false;
+    }
+    LOGI("InventoryUI initialized successfully");
+
+    // Initialize Performance Monitor
+    performanceMonitor = std::make_unique<PerformanceMonitor>();
+    performanceMonitor->initialize();
+    LOGI("PerformanceMonitor initialized");
+
+    // Initialize Save Manager
+    saveManager = std::make_unique<SaveManager>();
+    if (!saveManager->initialize()) {
+        LOGE("Failed to initialize SaveManager");
+    } else {
+        LOGI("SaveManager initialized");
+        // List available saves
+        auto saves = saveManager->getSaveSlots();
+        LOGI("Found %zu save slots", saves.size());
+        // Register system pointers for binary save
+        if (playerController) saveManager->setPlayerController(playerController.get());
+        if (inventoryManager) saveManager->setInventoryManager(inventoryManager.get());
+        if (spellManager) saveManager->setSpellManager(spellManager.get());
+        if (questManager) saveManager->setQuestManager(questManager.get());
+        if (worldManager) saveManager->setWorldManager(worldManager.get());
+        // Merchants are materialised lazily, so the save system needs the cache
+        // to restore purses and stock into merchants created after a load.
+        saveManager->setMerchantRegistry(&merchantCache);
+    }
+
+    // Autosave on cell transition (RE_EXE_REPORT §47.4). The original fires one
+    // save when a door moves the player, gated on bSaveOnTravel, plus
+    // bSaveOnInteriorExteriorSwitch when the move also crosses the
+    // interior/exterior boundary.
+    if (saveManager && worldManager) {
+        if (DoorManager* doors = worldManager->getDoorManager()) {
+            doors->setCellTransitionCallback(
+                [this](bool interiorExteriorSwitch) {
+                    if (!settingsManager) return;
+                    const GameplaySettings& opts = settingsManager->gameplaySettings();
+                    if (!opts.saveOnTravel) return;
+                    if (interiorExteriorSwitch && !opts.saveOnInteriorExteriorSwitch) return;
+                    saveManager->getAutoSave().triggerEventSave("travel");
+                });
+        }
+    }
+
+    return true;
+}
+
+bool Renderer::initDeferredUiPanelsA() {
+    LOGI("InitDeferred ui.panelsA start");
     // Initialize Spell Selection Panel
     LOGI("Creating SpellSelectionPanel...");
     spellSelectionPanel = std::make_shared<SpellSelectionPanel>();
@@ -877,6 +1148,11 @@ bool Renderer::initGameSystems() {
         LOGI("UIBookReader initialized successfully");
     }
 
+    return true;
+}
+
+bool Renderer::initDeferredUiPanelsB() {
+    LOGI("InitDeferred ui.panelsB start");
     // Initialize Container Menu (Phase 9 / p68)
     LOGI("Creating ContainerMenu...");
     containerMenuUI = std::make_unique<UIContainerMenu>();
@@ -1043,6 +1319,11 @@ bool Renderer::initGameSystems() {
         LOGI("UICharacterCreation initialized successfully");
     }
 
+    return true;
+}
+
+bool Renderer::initDeferredDebugUi() {
+    LOGI("InitDeferred ui.debug start");
     // Initialize Debug HUD
     LOGI("Creating DebugHUD...");
     debugHUD = std::make_unique<DebugHUD>();
@@ -1069,12 +1350,18 @@ bool Renderer::initGameSystems() {
     }
     debugMenu->setScreenSize(screenWidth, screenHeight);
     debugMenu->setOnStartGame([this]() { startGame(); });
+    if (worldManager) debugMenu->setWorldManager(worldManager.get());
     LOGI("DebugMenu initialized successfully");
 
     // Initialize unified DebugSystem (gesture-based toggling)
     DebugSystem::getInstance().initialize(debugHUD.get(), debugMenu.get(), gameConsole.get());
     LOGI("DebugSystem initialized successfully");
 
+    return true;
+}
+
+bool Renderer::initDeferredConsoleRefsAndDebugTools() {
+    LOGI("InitDeferred console.refs.debugTools start");
     // Connect GameConsole to game systems via GameSystemRefs
     GameConsole::GameSystemRefs refs;
     refs.getPlayerPos = [this]() -> glm::vec3 {
@@ -2451,186 +2738,11 @@ bool Renderer::initGameSystems() {
     // (will be fully initialized after SaveManager setup)
     LOGI("SaveLoadUI created (full initialization deferred)");
 
-    // Initialize Asset Manager (before WorldManager)
-    LOGI("Creating AssetManager...");
-    assetManager = std::make_unique<AssetManager>();
-    if (!assetManager->initialize()) {
-        LOGE("Failed to initialize AssetManager");
-        return false;
-    }
-    LOGI("AssetManager initialized successfully");
+    return true;
+}
 
-    // BSA archives will be loaded after dataPath is set (via loadBSAArchives())
-
-    // Initialize NPC Manager (before WorldManager)
-    LOGI("Creating NpcManager...");
-    npcManager = std::make_unique<NpcManager>();
-    if (!npcManager->initialize()) {
-        LOGE("Failed to initialize NpcManager");
-        return false;
-    }
-    LOGI("NpcManager initialized successfully");
-    // Inject AssetManager so resolveNpcMeshPath can verify mesh existence and
-    // fall back to a deployed head mesh instead of a permanent unresolved cache.
-    npcManager->setAssetManager(assetManager.get());
-
-    // Initialize World Manager
-    LOGI("Creating WorldManager...");
-    worldManager = std::make_unique<WorldManager>();
-    LOGI("Calling WorldManager::initialize() with managers...");
-    if (!worldManager->initialize(npcManager.get(), assetManager.get())) {
-        LOGE("Failed to initialize WorldManager");
-        return false;
-    }
-    LOGI("WorldManager initialized successfully");
-
-    // Phase 66 P20: interior REFR -> WorldObject resolver
-    LOGI("Creating ObjectPlacer...");
-    objectPlacer = std::make_unique<ObjectPlacer>();
-    if (!objectPlacer->initialize(assetManager.get())) {
-        LOGE("Failed to initialize ObjectPlacer");
-        return false;
-    }
-    LOGI("ObjectPlacer initialized successfully");
-
-    // Connect WorldManager to DebugMenu's WorldViewer (deferred injection)
-    if (debugMenu) {
-        debugMenu->setWorldManager(worldManager.get());
-    }
-
-    // Initialize Quest Manager
-    questManager = std::make_unique<QuestManager>();
-    if (!questManager->initialize(worldManager->getNpcManager())) {
-        LOGE("Failed to initialize QuestManager");
-        return false;
-    }
-
-    // Initialize Spell Manager (before CombatManager)
-    spellManager = std::make_unique<SpellManager>();
-    if (!spellManager->initialize(worldManager->getNpcManager())) {
-        LOGE("Failed to initialize SpellManager");
-        return false;
-    }
-
-    // Initialize NavMesh Manager
-    navMeshManager = std::make_unique<oblivion::NavMeshManager>();
-
-    // Initialize AI Scheduler (Phase 35: Radiant AI)
-    aiScheduler = std::make_unique<ai::AIScheduler>();
-
-    // Initialize Combat Manager (with SpellManager)
-    combatManager = std::make_unique<CombatManager>();
-    if (!combatManager->initialize(worldManager.get(), worldManager->getNpcManager(),
-                                   spellManager.get())) {
-        LOGE("Failed to initialize CombatManager");
-        return false;
-    }
-
-    // Initialize PlayerController (Phase 3+)
-    playerController = std::make_unique<PlayerController>();
-    if (!playerController->initialize(worldManager.get())) {
-        LOGE("Failed to initialize PlayerController");
-        return false;
-    }
-    LOGI("PlayerController initialized successfully");
-    // CombatManager needs the Player for the NPC -> player damage path; it is
-    // created inside the PlayerController constructor above.
-    combatManager->setPlayer(playerController->getPlayer().get());
-
-    // Phase 31: Initialize WorldLoader
-    LOGI("Creating WorldLoader...");
-    worldLoader = std::make_unique<WorldLoader>();
-    worldLoader->init(assetManager.get(), nullptr);  // CollisionWorld will be set later if needed
-    LOGI("WorldLoader initialized successfully");
-
-    // Initialize Camera
-    camera = std::make_unique<Camera>();
-    LOGI("Camera initialized");
-
-    // Initialize InventoryManager (Phase 3+)
-    inventoryManager = std::make_unique<InventoryManager>();
-    if (!inventoryManager->initialize()) {
-        LOGE("Failed to initialize InventoryManager");
-        return false;
-    }
-    LOGI("InventoryManager initialized successfully");
-
-    // Initialize DialogueManager
-    dialogueManager = std::make_unique<DialogueManager>();
-    dialogueManager->setLocalizationManager(localizationManager.get());
-    alchemySystem = std::make_unique<oblivion::AlchemySystem>();
-    enchantingSystem = std::make_unique<game::EnchantingSystem>();
-    LOGI("DialogueManager initialized successfully");
-
-    // Initialize BookReader (JPWiki book bodies)
-    bookReader = std::make_unique<oblivion::BookReader>();
-    bookReader->setLocalizationManager(localizationManager.get());
-    LOGI("BookReader initialized successfully");
-
-    // Initialize QuestFlowController (JPWiki quest names)
-    questFlowController = std::make_unique<QuestFlowController>();
-    questFlowController->setLocalizationManager(localizationManager.get());
-    LOGI("QuestFlowController initialized successfully");
-
-    
-    // Initialize AlchemySystem
-    alchemySystem->initialize(nullptr);  // ESMManager will be set later
-    LOGI("AlchemySystem initialized successfully");
-    
-    // Initialize EnchantingSystem
-    enchantingSystem->initialize();
-    LOGI("EnchantingSystem initialized successfully");
-    
-    // Initialize InventoryUI (Phase 3+)
-    inventoryUI = std::make_unique<InventoryUI>();
-    if (!inventoryUI->initialize(inventoryManager->getPlayerInventory(), textRenderer.get())) {
-        LOGE("Failed to initialize InventoryUI");
-        return false;
-    }
-    LOGI("InventoryUI initialized successfully");
-
-    // Initialize Performance Monitor
-    performanceMonitor = std::make_unique<PerformanceMonitor>();
-    performanceMonitor->initialize();
-    LOGI("PerformanceMonitor initialized");
-
-    // Initialize Save Manager
-    saveManager = std::make_unique<SaveManager>();
-    if (!saveManager->initialize()) {
-        LOGE("Failed to initialize SaveManager");
-    } else {
-        LOGI("SaveManager initialized");
-        // List available saves
-        auto saves = saveManager->getSaveSlots();
-        LOGI("Found %zu save slots", saves.size());
-        // Register system pointers for binary save
-        if (playerController) saveManager->setPlayerController(playerController.get());
-        if (inventoryManager) saveManager->setInventoryManager(inventoryManager.get());
-        if (spellManager) saveManager->setSpellManager(spellManager.get());
-        if (questManager) saveManager->setQuestManager(questManager.get());
-        if (worldManager) saveManager->setWorldManager(worldManager.get());
-        // Merchants are materialised lazily, so the save system needs the cache
-        // to restore purses and stock into merchants created after a load.
-        saveManager->setMerchantRegistry(&merchantCache);
-    }
-
-    // Autosave on cell transition (RE_EXE_REPORT §47.4). The original fires one
-    // save when a door moves the player, gated on bSaveOnTravel, plus
-    // bSaveOnInteriorExteriorSwitch when the move also crosses the
-    // interior/exterior boundary.
-    if (saveManager && worldManager) {
-        if (DoorManager* doors = worldManager->getDoorManager()) {
-            doors->setCellTransitionCallback(
-                [this](bool interiorExteriorSwitch) {
-                    if (!settingsManager) return;
-                    const GameplaySettings& opts = settingsManager->gameplaySettings();
-                    if (!opts.saveOnTravel) return;
-                    if (interiorExteriorSwitch && !opts.saveOnInteriorExteriorSwitch) return;
-                    saveManager->getAutoSave().triggerEventSave("travel");
-                });
-        }
-    }
-
+bool Renderer::initDeferredOptionsA() {
+    LOGI("InitDeferred optionsA start");
     // OptionsUI: layout follows the original OptionsMenu XML (PC values)
     optionsUI = std::make_unique<OptionsUI>();
     if (!optionsUI->initialize(textRenderer.get())) {
@@ -2669,6 +2781,11 @@ bool Renderer::initGameSystems() {
         }
     }
 
+    return true;
+}
+
+bool Renderer::initDeferredOptionsB() {
+    LOGI("InitDeferred optionsB start");
     // VideoOptionsUI: Options > Video sub-screen (900x600, original video_menu.xml layout)
     videoOptionsUI = std::make_unique<VideoOptionsUI>();
     if (!videoOptionsUI->initialize(textRenderer.get())) {
@@ -2720,6 +2837,11 @@ bool Renderer::initGameSystems() {
         uiMessageBox->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
     }
 
+    return true;
+}
+
+bool Renderer::initDeferredSaveLoadUi() {
+    LOGI("InitDeferred saveLoadUi start");
     // Complete SaveLoadUI initialization (now that SaveManager is ready)
     if (saveLoadUI && saveManager) {
         if (!saveLoadUI->initialize(textRenderer.get(), saveManager.get(), this)) {
@@ -2730,6 +2852,11 @@ bool Renderer::initGameSystems() {
         }
     }
 
+    return true;
+}
+
+bool Renderer::initDeferredAudioScriptPhysics() {
+    LOGI("InitDeferred audio.script.physics start");
     // Initialize Audio Manager (Phase 8+)
 #ifdef AUDIO_SYSTEM_ENABLED
     LOGI("Initializing AudioManager...");
@@ -2738,10 +2865,11 @@ bool Renderer::initGameSystems() {
         LOGE("Failed to initialize AudioManager");
     } else {
         LOGI("AudioManager initialized successfully");
+        if (titleScreen) titleScreen->setAudioManager(audioManager.get());
         audioManager->setListenerPosition(glm::vec3(0.0f, 1.7f, 0.0f));
         audioManager->setAssetManager(assetManager.get());
         LOGD("Audio listener positioned at world center");
-        
+
         // Load sound definitions from JSON
         LOGI("Loading sound definitions...");
         if (audioManager->loadSoundDefinitions("audio/sound_definitions.json")) {
@@ -2749,7 +2877,7 @@ bool Renderer::initGameSystems() {
         } else {
             LOGW("Failed to load sound definitions - audio will use manual clip loading");
         }
-        
+
         if (debugHUD) {
             debugHUD->setAudioManager(audioManager.get());
         }
@@ -2790,7 +2918,7 @@ bool Renderer::initGameSystems() {
         auto& physics = oblivion::PhysicsManager::getInstance();
         if (physics.init()) {
             LOGI("Jolt Physics initialized successfully");
-            
+
             // Create player physics character
             if (playerController && playerController->getPlayer()) {
                 glm::vec3 playerPos = playerController->getPlayerPosition();
@@ -2808,12 +2936,20 @@ bool Renderer::initGameSystems() {
         }
     }
 
+    return true;
+}
+
+void Renderer::initSkyWeatherSync() {
     // Phase 47: Sky & Weather System
     LOGI("Creating SkyWeatherSystem...");
     skyWeatherSystem = &engine::SkyWeatherSystem::instance();
     skyWeatherSystem->init();
     LOGI("SkyWeatherSystem initialized");
 
+}
+
+bool Renderer::initDeferredMapAndInventoryUi() {
+    LOGI("InitDeferred map.inventory start");
     // Initialize Phase 9.1 Map System
     LOGI("Creating MapSystem...");
     mapSystem = std::make_unique<map::MapSystem>();
@@ -2961,77 +3097,6 @@ bool Renderer::initGameSystems() {
         LOGI("UICharacterSheet created and registered in UISystem");
     }
 
-    // Initialize Launcher Screen (displayed before title screen)
-    launcherScreen = std::make_unique<LauncherScreen>();
-    launcherScreen->initialize(localizationManager.get(), textRenderer.get(),
-                                   settingsManager.get(), this, assetManager.get());
-    launcherScreen->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
-
-    // Launcher callbacks
-    launcherScreen->setOnPlayCallback([this]() {
-        LOGI("Launcher Play clicked - transitioning to title screen");
-
-            // Load enabled plugins from the launcher's Data Files list
-            if (assetManager && launcherScreen) {
-                std::vector<std::string> enabledPlugins;
-                const auto& plugins = launcherScreen->getPlugins();
-                for (const auto& p : plugins) {
-                    if (p.enabled) {
-                        enabledPlugins.push_back(p.name);
-                    }
-                }
-                if (!enabledPlugins.empty()) {
-                    LOGI("Loading %zu enabled plugins from launcher...", enabledPlugins.size());
-                    assetManager->loadPluginsFromList(enabledPlugins);
-
-                                    // Reorder BSA archives so that later-loaded plugins' BSAs
-                                    // are searched first (higher priority for asset resolution).
-                                    const auto& loadOrder = assetManager->getEsmManager().getPluginLoadOrder();
-                                    if (!loadOrder.empty()) {
-                                        assetManager->reorderArchivesByPluginOrder(loadOrder);
-                                    }
-                                }
-            }
-
-            showLauncher = false;
-            showTitleScreen = true;
-        // Initialize title screen
-        if (titleScreen) {
-            titleScreen->initialize(localizationManager.get(), textRenderer.get());
-            titleScreen->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
-#ifdef AUDIO_SYSTEM_ENABLED
-            if (audioManager) {
-                titleScreen->setAudioManager(audioManager.get());
-            }
-#endif
-        }
-    });
-
-    launcherScreen->setOnExitCallback([this]() {
-        LOGI("Launcher Exit clicked - requesting app exit");
-        shouldExit = true;
-    });
-
-    LOGI("LauncherScreen initialized");
-
-        // Initialize Loading Screen (used during game data / world transitions)
-        loadingScreen = std::make_unique<LoadingScreen>();
-        loadingScreen->initialize(localizationManager.get(), textRenderer.get());
-        loadingScreen->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
-        LOGI("LoadingScreen initialized");
-
-        // Initialize Title Screen
-    titleScreen = std::make_unique<TitleScreen>();
-    titleScreen->initialize(localizationManager.get(), textRenderer.get());
-    // Auto-load Oblivion fonts for title screen
-    loadUiFonts();
-    LOGI("Oblivion fonts loaded for title screen");
-#ifdef AUDIO_SYSTEM_ENABLED
-    if (audioManager) {
-        titleScreen->setAudioManager(audioManager.get());
-    }
-#endif
-
     // Initialize Quest UI
     questUI = std::make_unique<QuestUI>();
     questUI->initialize(questManager.get(), worldManager->getNpcManager(),
@@ -3039,8 +3104,11 @@ bool Renderer::initGameSystems() {
     questUI->setTextRenderer(textRenderer.get());
     questUI->setScreenSize(screenWidth, screenHeight);
 
-    LOGI("All game systems initialized");
+    return true;
+}
 
+bool Renderer::initDeferredLateIntegration() {
+    LOGI("InitDeferred lateIntegration start");
     // DistantLOD: the manager is a singleton, so the renderer hands the weave its
     // address instead of leaving the member null. The weave's RenderSubmit phase
     // gates on that member, so while it was null the entire LOD path - including
@@ -3170,6 +3238,7 @@ bool Renderer::initGameSystems() {
 
         LOGI("Imperial Weave initialized successfully");
 
+    return true;
     return true;
 }
 
@@ -3423,12 +3492,14 @@ void Renderer::queueDeferredSurfaceWork() {
     const int pendingShaders = countPendingDeferredShaders();
     const int pendingTextures = static_cast<int>(deferredLandscapeTextureIds_.size());
     const int pendingTerrain = static_cast<int>(deferredTerrainCells_.size());
-    surfaceRebuild_.begin(pendingShaders, pendingTextures, pendingTerrain);
-    LOGI("SurfaceRebuild queued: shaders=%d textures=%d terrainCells=%d caps=%d/%d/%d",
-         pendingShaders, pendingTextures, pendingTerrain,
+    const int pendingLayout = deferredUiLayoutPending_ ? 1 : 0;
+    surfaceRebuild_.begin(pendingShaders, pendingTextures, pendingTerrain, pendingLayout);
+    LOGI("SurfaceRebuild queued: shaders=%d textures=%d terrainCells=%d layoutUpdates=%d caps=%d/%d/%d/%d",
+         pendingShaders, pendingTextures, pendingTerrain, pendingLayout,
          surfaceRebuild_.limits().maxShadersPerFrame,
          surfaceRebuild_.limits().maxTexturesPerFrame,
-         surfaceRebuild_.limits().maxTerrainCellsPerFrame);
+         surfaceRebuild_.limits().maxTerrainCellsPerFrame,
+         surfaceRebuild_.limits().maxLayoutUpdatesPerFrame);
 }
 
 void Renderer::advanceSurfaceRebuild() {
@@ -3446,6 +3517,14 @@ void Renderer::advanceSurfaceRebuild() {
         ++shadersThisFrame;
         didWork = true;
         if (!hadJob) break;
+    }
+
+    if (surfaceRebuild_.layoutUpdateBudget() > 0) {
+        if (deferredUiLayoutPending_) {
+            applyDeferredUiLayoutResize(deferredUiLayoutWidth_, deferredUiLayoutHeight_);
+        }
+        surfaceRebuild_.consumeLayoutUpdate();
+        didWork = true;
     }
 
     const oblivion::ESMManager* esmMgr = assetManager ? &assetManager->getEsmManager() : nullptr;
@@ -3480,6 +3559,226 @@ void Renderer::advanceSurfaceRebuild() {
     if (!surfaceRebuild_.isRebuilding()) {
         LOGI("SurfaceRebuild complete after %d frame(s)", surfaceRebuild_.framesElapsed());
     }
+}
+
+// #313: deferred startup job queue. Each job runs on the GL thread with the
+// context current, at most one job per rendered frame. The first frame after
+// initSync() is reserved for the fast startup draw so onWindowResize returns.
+void Renderer::enqueueDeferredInitJob(const char* name, std::function<bool()> job) {
+    deferredInitJobs_.push_back({name ? std::string(name) : std::string("job"), std::move(job)});
+}
+
+void Renderer::queueStartupDeferredJobs() {
+    enqueueDeferredInitJob("localization.jpwiki", [this]() {
+        if (localizationManager) localizationManager->loadJpwikiDataDeferred();
+        return true;
+    });
+    if (!cjkFontsLoadedSync_) {
+        enqueueDeferredInitJob("text.cjkFonts", [this]() {
+            if (textRenderer) textRenderer->loadCjkFonts();
+            return true;
+        });
+    }
+    enqueueDeferredInitJob("ui.launcher", [this]() { return initDeferredLauncherScreen(); });
+    enqueueDeferredInitJob("retro.filterShaders", [this]() {
+        return retroFilter ? retroFilter->initializeShadersAndQuad() : false;
+    });
+    enqueueDeferredInitJob("ui.fontsA", [this]() {
+        loadRemainingUiFontsA();
+        return true;
+    });
+    enqueueDeferredInitJob("ui.fontsB", [this]() {
+        loadRemainingUiFontsB();
+        return true;
+    });
+    enqueueDeferredInitJob("core.gameManagers", [this]() {
+        return initDeferredCoreManagers();
+    });
+    enqueueDeferredInitJob("gameData.bsaAndScenario", [this]() {
+        loadBSAArchives();
+        ensureScenarioBuilt();
+        return true;
+    });
+    enqueueDeferredInitJob("ui.panelsA", [this]() { return initDeferredUiPanelsA(); });
+    enqueueDeferredInitJob("ui.panelsB", [this]() { return initDeferredUiPanelsB(); });
+    enqueueDeferredInitJob("ui.debug", [this]() { return initDeferredDebugUi(); });
+    enqueueDeferredInitJob("console.refs.debugTools", [this]() {
+        return initDeferredConsoleRefsAndDebugTools();
+    });
+    enqueueDeferredInitJob("options.A", [this]() { return initDeferredOptionsA(); });
+    enqueueDeferredInitJob("options.B", [this]() { return initDeferredOptionsB(); });
+    enqueueDeferredInitJob("saveLoadUI", [this]() { return initDeferredSaveLoadUi(); });
+    enqueueDeferredInitJob("audio.script.physics", [this]() {
+        return initDeferredAudioScriptPhysics();
+    });
+    enqueueDeferredInitJob("map.inventory", [this]() { return initDeferredMapAndInventoryUi(); });
+    enqueueDeferredInitJob("lateIntegration", [this]() { return initDeferredLateIntegration(); });
+    LOGI("StartupDeferred queued %zu job(s); cap=1 job/frame firstFrameSkipped=1",
+         deferredInitJobs_.size());
+}
+
+bool Renderer::runNextDeferredInitJob() {
+    if (deferredInitNext_ >= deferredInitJobs_.size()) return true;
+    DeferredInitJob& job = deferredInitJobs_[deferredInitNext_];
+    const auto jobStart = std::chrono::steady_clock::now();
+    bool ok = false;
+    try {
+        ok = job.run ? job.run() : true;
+    } catch (const std::exception& e) {
+        LOGE("InitDeferred job '%s' threw: %s", job.name.c_str(), e.what());
+        ok = false;
+    } catch (...) {
+        LOGE("InitDeferred job '%s' threw unknown", job.name.c_str());
+        ok = false;
+    }
+    const double jobMs = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - jobStart).count();
+    const size_t index = deferredInitNext_;
+    ++deferredInitNext_;
+    if (!ok) {
+        deferredInitFailed_ = true;
+        LOGE("InitDeferred job %zu/%zu '%s' FAILED in %.1f ms",
+             index + 1, deferredInitJobs_.size(), job.name.c_str(), jobMs);
+        return false;
+    }
+    LOGI("InitDeferred job %zu/%zu '%s' took %.1f ms",
+         index + 1, deferredInitJobs_.size(), job.name.c_str(), jobMs);
+    return true;
+}
+
+void Renderer::advanceDeferredInit() {
+    if (initialized || deferredInitFailed_ || !syncInitialized_) return;
+    if (!deferredInitFirstFrameSkipped_) {
+        // Frame 1 after initSync() only draws the startup screen; the UI thread
+        // is waiting for that first swap, so do not start a deferred job here.
+        deferredInitFirstFrameSkipped_ = true;
+        return;
+    }
+    if (deferredInitNext_ >= deferredInitJobs_.size()) {
+        initialized = true;
+        LOGI("InitDeferred complete: %zu job(s) in %d frame(s)",
+             deferredInitJobs_.size(), deferredInitFrames_);
+        return;
+    }
+    ++deferredInitFrames_;
+    const bool ok = runNextDeferredInitJob();
+    if (ok && deferredInitNext_ >= deferredInitJobs_.size()) {
+        initialized = true;
+        LOGI("InitDeferred complete: %zu job(s) in %d frame(s)",
+             deferredInitJobs_.size(), deferredInitFrames_);
+    }
+}
+
+// First-frame startup renderer: draws the synchronous launcher/loading/title
+// screens while deferred startup jobs finish, so the surface is never blank and
+// no world pass is skipped. World passes resume once initialized is true.
+void Renderer::renderStartupOnly(float deltaTime) {
+    glViewport(0, 0, static_cast<GLsizei>(screenWidth), static_cast<GLsizei>(screenHeight));
+    glClearColor(0.05f, 0.05f, 0.06f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    if (!syncInitialized_) return;
+
+    if (textRenderer) {
+        textRenderer->processPendingFontRequest();
+    }
+
+    if (showLauncher && launcherScreen) {
+        if (!startupLauncherAutoSkipChecked_) {
+            startupLauncherAutoSkipChecked_ = true;
+            const std::string dataPathNow =
+                assetManager ? assetManager->getDataPath() : std::string();
+            startupLauncherPathHasEsm_ =
+                !dataPathNow.empty() &&
+                std::ifstream(dataPathNow + "/Oblivion.esm").good();
+            if (startupLauncherPathHasEsm_) {
+                LOGI("Startup frame: auto-skipping launcher (data path valid)");
+                showLauncher = false;
+                showTitleScreen = true;
+                if (titleScreen) {
+                    titleScreen->initialize(localizationManager.get(), textRenderer.get());
+                    loadUiFonts();
+                    titleScreen->setScreenSize(static_cast<int>(screenWidth),
+                                              static_cast<int>(screenHeight));
+                    if (audioManager) titleScreen->setAudioManager(audioManager.get());
+                }
+            }
+        }
+        if (showLauncher) {
+            launcherScreen->update(deltaTime);
+            launcherScreen->render();
+            return;
+        }
+    }
+
+    if (loadingScreen && loadingScreen->isVisible()) {
+        loadingScreen->update(deltaTime);
+        loadingScreen->render();
+        return;
+    }
+
+    if (showTitleScreen && titleScreen) {
+        titleScreen->update(deltaTime);
+        titleScreen->render();
+        return;
+    }
+}
+
+bool Renderer::initDeferredLauncherScreen() {
+    if (launcherScreen) return true;
+    // Initialize Launcher Screen (displayed before title screen)
+    launcherScreen = std::make_unique<LauncherScreen>();
+    launcherScreen->initialize(localizationManager.get(), textRenderer.get(),
+                                   settingsManager.get(), this, assetManager.get());
+    launcherScreen->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
+
+    // Launcher callbacks
+    launcherScreen->setOnPlayCallback([this]() {
+        LOGI("Launcher Play clicked - transitioning to title screen");
+
+            // Load enabled plugins from the launcher's Data Files list
+            if (assetManager && launcherScreen) {
+                std::vector<std::string> enabledPlugins;
+                const auto& plugins = launcherScreen->getPlugins();
+                for (const auto& p : plugins) {
+                    if (p.enabled) {
+                        enabledPlugins.push_back(p.name);
+                    }
+                }
+                if (!enabledPlugins.empty()) {
+                    LOGI("Loading %zu enabled plugins from launcher...", enabledPlugins.size());
+                    assetManager->loadPluginsFromList(enabledPlugins);
+
+                                    // Reorder BSA archives so that later-loaded plugins' BSAs
+                                    // are searched first (higher priority for asset resolution).
+                                    const auto& loadOrder = assetManager->getEsmManager().getPluginLoadOrder();
+                                    if (!loadOrder.empty()) {
+                                        assetManager->reorderArchivesByPluginOrder(loadOrder);
+                                    }
+                                }
+            }
+
+            showLauncher = false;
+            showTitleScreen = true;
+        // Initialize title screen
+        if (titleScreen) {
+            titleScreen->initialize(localizationManager.get(), textRenderer.get());
+            titleScreen->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
+#ifdef AUDIO_SYSTEM_ENABLED
+            if (audioManager) {
+                titleScreen->setAudioManager(audioManager.get());
+            }
+#endif
+        }
+    });
+
+    launcherScreen->setOnExitCallback([this]() {
+        LOGI("Launcher Exit clicked - requesting app exit");
+        shouldExit = true;
+    });
+
+    LOGI("LauncherScreen initialized");
+
+    return true;
 }
 
 void Renderer::loadBSAArchives() {
@@ -4704,7 +5003,7 @@ void Renderer::ensureScenarioBuilt() {
 
     // Create test NPCs (always create at least basic test NPCs)
     NpcManager* npcMgr2 = npcMgr;  // reuse pointer
-    
+
     // Create NPCs using available data
     // Place enemy (Izar) in front of player, ally (Hellas) to the side
     auto izar = npcMgr2->createNPC("Izar", glm::vec3(10.0f, 0.0f, -5.0f));
@@ -5210,6 +5509,18 @@ void Renderer::loadQuestsFromESM() {
 }
 
 void Renderer::render(float deltaTime) {
+    // #313: until every deferred startup job is done, draw the sync launcher /
+    // title screens and advance at most one deferred job per frame. The first
+    // frame after initSync() skips deferred work so the UI thread unblocks fast.
+    if (!initialized) {
+        if (syncInitialized_ && !deferredInitFailed_) {
+            advanceDeferredInit();
+        }
+        advanceSurfaceRebuild();
+        renderStartupOnly(deltaTime);
+        return;
+    }
+
     // The background extraction can finish after the first (empty) load attempt,
     // and nothing re-calls nativeSetDataPath afterwards, so retry here.
     maybeRetryGameDataLoad();
@@ -6014,10 +6325,7 @@ void Renderer::render(float deltaTime) {
     renderPlaceholderEntities();
 
     // Phase 31: Render WorldEntities (skinned meshes with bone matrices)
-    // #313: while a deferred surface rebuild still has the skinning shader
-    // queued, skip this pass instead of compiling it inline.
-    if (!worldEntities.empty() &&
-        (!surfaceRebuild_.isRebuilding() || shaderInitialized)) {
+    if (!worldEntities.empty()) {
         // Create skinning shader if not exists (static for reuse)
         if (!shaderInitialized) {
             initSkinningShaderCache();
@@ -6711,9 +7019,6 @@ void Renderer::renderWater() {
 
     // Compile the water shader once (flat translucent surface).
     if (!waterShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initWaterShaderCache();
     }
     if (!waterShader) return;
@@ -7072,13 +7377,7 @@ void Renderer::updateDistantLodMeshes() {
 
             const std::shared_ptr<Cell> cell = worldManager->getCellByCoord(cellX, cellY);
             if (!cell || cell->cellType != CellType::EXTERIOR || !cell->hasTerrain) continue;
-            if (!cell->hasDenseTerrain()) {
-                // #313: share the per-frame dense terrain budget during a
-                // deferred surface rebuild instead of expanding the ring at once.
-                if (!surfaceRebuild_.canConsumeTerrainCellNow()) continue;
-                if (!expandCellTerrain(*cell, *esmMgrPtr)) continue;
-                if (surfaceRebuild_.isRebuilding()) surfaceRebuild_.consumeTerrainCell();
-            }
+            if (!cell->hasDenseTerrain() && !expandCellTerrain(*cell, *esmMgrPtr)) continue;
 
             LodMeshData mesh = lod.generateLodFromLand(cell->heightData, cellX, cellY, 0);
             lod.registerLodMesh(fallbackMeshId(key), mesh);
@@ -7113,9 +7412,6 @@ void Renderer::renderSkyDome() {
     }
 
     if (!skyInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initSkyShaderCache();
     }
     if (!skyProgram || !skyVao || skyIndexCount == 0) return;
@@ -7475,9 +7771,6 @@ void Renderer::renderInteriorObjects() {
 
     // Compile the interior shader once.
     if (!interiorShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initInteriorShaderCache();
     }
     if (!interiorShader) return;
@@ -7605,9 +7898,6 @@ void Renderer::renderStaticObjects() {
 
     // Compile once, mirroring renderInteriorObjects.
     if (!staticShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initStaticShaderCache();
     }
     if (!staticShader) return;
@@ -7745,9 +8035,6 @@ void Renderer::renderNpcMeshes() {
     if (!npcMgr) return;
 
     if (!npcShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initNpcShaderCache();
     }
     if (!npcShader) return;
@@ -7849,9 +8136,6 @@ void Renderer::renderDistantObjectLod(const glm::mat4& viewProj) {
     }
 
     if (!objLodShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initObjLodShaderCache();
     }
     if (!objLodShader) {
@@ -7972,20 +8256,9 @@ void Renderer::renderTerrainMeshes() {
     const auto& cells = worldManager->getActiveCells();
     if (cells.empty()) return;
 
-    // #313: while the deferred surface rebuild still has dense terrain cells or
-    // landscape textures queued, skip this pass; the scheduler advances them
-    // with per-frame caps and the pass resumes once both queues are drained.
-    if (surfaceRebuild_.isRebuilding() &&
-        (!surfaceRebuild_.terrainReady() || !surfaceRebuild_.texturesReady())) {
-        return;
-    }
-
     // Compile the terrain shader once. Unlike the placeholder shader it samples the
     // cell's LAND BTXT quadrant textures instead of drawing a flat colour.
     if (!terrainShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initTerrainShaderCache();
     }
     if (!terrainShader) return;
@@ -8010,12 +8283,8 @@ void Renderer::renderTerrainMeshes() {
         // A record that failed once is retried only after it is evicted from the
         // failure set, so the warning below is logged once instead of every frame.
         if (!esmMgrPtr || landscapeTextureFailures.count(ltexFormID)) return 0;
-        // #313: cap new texture loads per frame while the deferred surface
-        // rebuild is active; queued loads are advanced by advanceSurfaceRebuild().
-        if (surfaceRebuild_.isRebuilding()) {
-            if (!surfaceRebuild_.canConsumeTextureNow()) return 0;
-            surfaceRebuild_.consumeTexture();
-        }
+        // #313: draws never skip or fall back to untextured because of the
+        // deferred warmup; a missing cache entry is materialized here inline.
         return loadLandscapeTextureIntoCache(assetManager.get(), esmMgrPtr, ltexFormID);
     };
 
@@ -8029,14 +8298,10 @@ void Renderer::renderTerrainMeshes() {
     // The player's own cell needs dense heights for ground collision even when it
     // is not part of the drawn set.
     if (auto playerCell = worldManager->getCellAt(worldManager->getPlayerPosition())) {
-        if (playerCell->cellType == CellType::EXTERIOR && playerCell->hasTerrain) {
-            if (playerCell->hasDenseTerrain()) {
-                touchDenseTerrain(playerCell);
-            } else if (esmMgrPtr && surfaceRebuild_.canConsumeTerrainCellNow() &&
-                       expandCellTerrain(*playerCell, *esmMgrPtr)) {
-                if (surfaceRebuild_.isRebuilding()) surfaceRebuild_.consumeTerrainCell();
-                touchDenseTerrain(playerCell);
-            }
+        if (playerCell->cellType == CellType::EXTERIOR && playerCell->hasTerrain &&
+            (playerCell->hasDenseTerrain() ||
+             (esmMgrPtr && expandCellTerrain(*playerCell, *esmMgrPtr)))) {
+            touchDenseTerrain(playerCell);
         }
     }
 
@@ -8046,15 +8311,9 @@ void Renderer::renderTerrainMeshes() {
             skippedNonExterior++;
             continue;
         }
-        if (!cell->hasDenseTerrain()) {
-            // #313: cap dense terrain expansion per frame during a deferred
-            // surface rebuild; cells without a budget are retried next frame.
-            if (!esmMgrPtr || !surfaceRebuild_.canConsumeTerrainCellNow() ||
-                !expandCellTerrain(*cell, *esmMgrPtr)) {
-                skippedNoHeights++;
-                continue;
-            }
-            if (surfaceRebuild_.isRebuilding()) surfaceRebuild_.consumeTerrainCell();
+        if (!cell->hasDenseTerrain() && (!esmMgrPtr || !expandCellTerrain(*cell, *esmMgrPtr))) {
+            skippedNoHeights++;
+            continue;
         }
         touchDenseTerrain(cell);
         renderable.push_back(cell);
@@ -8441,9 +8700,6 @@ void Renderer::renderPlaceholderEntities() {
 
     // Compile placeholder shader once
     if (!phShaderInit) {
-        // #313: while the deferred surface rebuild is active, wait for
-        // this shader's slice instead of compiling inside the frame.
-        if (surfaceRebuild_.isRebuilding()) return;
         initPhShaderCache();
     }
 
@@ -8590,6 +8846,7 @@ enum class TitleChargenOwner { None, Title, ChargenPanel };
 static TitleChargenOwner titleChargenOwner = TitleChargenOwner::None;
 
 void Renderer::onScrollWheel(float delta) {
+    if (!initialized) return;  // #313 deferred startup; partial UI not interactive
     // Wheel events only reach the book reader (scroll books, #261.008). Other
     // panels have no wheel handling yet.
     if (bookReaderUI && bookReaderUI->isVisible()) {
@@ -8599,6 +8856,9 @@ void Renderer::onScrollWheel(float delta) {
 
 void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
     LOGI("=== Touch event detected === ID: %d, Action: %d, Coords: (%.1f, %.1f)", pointerId, action, x, y);
+    // #313 deferred startup creates the UI panels over several capped frames;
+    // ignore input until every system exists so callbacks never hit nulls.
+    if (!initialized) return;
 
     // Convert physical touch coordinates to GL viewport coordinates.
     // Physical screen (e.g., 1080x1920) differs from GL viewport (e.g., 1920x1017).
@@ -8884,7 +9144,7 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         } else if (action == 2) {
             uiHandled = uiSystem->onTouchMove(x, y, dx, dy, pointerId);
         }
-        
+
         if (uiHandled) {
             LOGI("Touch consumed by UISystem");
             return;
@@ -9037,7 +9297,7 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
     if (!showTitleScreen && worldManager) {
         if (action == 2 && playerController) {
             // Check if touch is on right side of screen (for camera rotation)
-            // Hardcoding a check assuming half screen width is around 1000px, 
+            // Hardcoding a check assuming half screen width is around 1000px,
             // but normally we should check real screen size. Let's just pass dx/dy for now
             // since Joystick will consume touches on the left side via UISystem.
             //
@@ -9540,20 +9800,55 @@ static void resetRendererStaticGlCaches() {
     g_denseTerrainLru.clear();
 }
 
+void Renderer::cleanupForContextSwitch() {
+    contextSwitchCleanupMode_ = true;
+    cleanup();
+    contextSwitchCleanupMode_ = false;
+}
+
+bool Renderer::isReadyForDeferredDelete() {
+    if (esmParseInFlight_.load(std::memory_order_acquire)) return false;
+    if (!asyncTasksReady) return true;
+    const auto stats = asyncTaskMgr_.getStats();
+    return stats.activeTasks == 0 && stats.pendingTasks == 0;
+}
+
 void Renderer::cleanup() {
     LOGI("Renderer cleaning up");
 
     // Join any worker still running (e.g. an async ESM parse) before tearing down
     // the systems it writes into.
     if (asyncTasksReady) {
-        asyncTaskMgr_.cleanup();
-        asyncTasksReady = false;
+        bool parseActive = esmParseInFlight_.load(std::memory_order_acquire);
+        if (!parseActive) {
+            const auto stats = asyncTaskMgr_.getStats();
+            parseActive = stats.activeTasks > 0 || stats.pendingTasks > 0;
+        }
+        if (parseActive) {
+            LOGI("Renderer::cleanup: async ESM parse still in flight; deferring worker join/delete");
+        } else {
+            asyncTaskMgr_.cleanup();
+            asyncTasksReady = false;
+        }
     }
 
     releaseTerrainMeshes();
     resetRendererStaticGlCaches();
     deferredLandscapeTextureIds_.clear();
     deferredTerrainCells_.clear();
+    deferredInitJobs_.clear();
+    deferredInitNext_ = 0;
+    deferredUiLayoutPending_ = false;
+    syncInitialized_ = false;
+    // These three screens were not cleaned explicitly before: drop them while
+    // the context is current so a deferred destructor cannot touch a later
+    // context's texture names.
+    if (launcherScreen) launcherScreen.reset();
+    if (titleScreen) titleScreen.reset();
+    if (loadingScreen) {
+        loadingScreen->cleanup();
+        loadingScreen.reset();
+    }
 
     // Phase 65: release the original landscape LOD blocks and their DDS textures
     // while the GL context is still current.
@@ -9709,11 +10004,17 @@ void Renderer::cleanup() {
     }
 
     if (assetManager) {
-        assetManager->cleanup();
+        // #313: only GPU-backed caches must be torn down while the old context
+        // is current; the slow BSA file closes run in the deferred destructor.
+        assetManager->cleanupForContextSwitch();
     }
 
     if (worldManager) {
-        worldManager->cleanup();
+        if (contextSwitchCleanupMode_) {
+            LOGI("Renderer::cleanup: deferring WorldManager cell teardown to retired destructor");
+        } else {
+            worldManager->cleanup();
+        }
     }
 
     if (localizationManager) {
@@ -10403,15 +10704,25 @@ void Renderer::loadUiFonts() {
         return;
     }
     uiFontsLoaded = true;
-    // Upload every Oblivion face the shipped menus can reference, not just the two
-    // the title screen draws with. A FontScope switch onto a face whose atlas was
-    // never uploaded silently draws nothing (drawOblivionText bails on textureId 0),
-    // which is how the pause menu's "Paused" banner lost its text: Tahoma Bold Small
-    // is only reachable from the console's `font` command, so it was never loaded.
-    // Roboto (index 0) has no Oblivion atlas and is always available.
-    for (int i = 1; i < static_cast<int>(FontType::COUNT); ++i) {
-        textRenderer->loadOblivionFont(static_cast<FontType>(i));
-    }
+    // #313: sync startup only uploads the active title/menu face (Kingthings
+    // Regular). The remaining faces are loaded in two capped deferred jobs so a
+    // cold start does not spend ~0.7 s uploading five atlases inside
+    // onSurfaceCreated.
+    textRenderer->loadOblivionFont(FontType::KingthingsRegular);
+    textRenderer->setActiveFont(FontType::KingthingsRegular);
+}
+
+void Renderer::loadRemainingUiFontsA() {
+    if (!textRenderer) return;
+    textRenderer->loadOblivionFont(FontType::Daedric);
+    textRenderer->loadOblivionFont(FontType::KingthingsShadowed);
+    textRenderer->setActiveFont(FontType::KingthingsRegular);
+}
+
+void Renderer::loadRemainingUiFontsB() {
+    if (!textRenderer) return;
+    textRenderer->loadOblivionFont(FontType::Handwritten);
+    textRenderer->loadOblivionFont(FontType::TahomaBoldSmall);
     textRenderer->setActiveFont(FontType::KingthingsRegular);
 }
 
@@ -10676,6 +10987,7 @@ bool Renderer::anyMenuOpen() const {
 }
 
 bool Renderer::handleBackKey() {
+    if (!initialized) return false;
         // Priority: DebugMenu > GameConsole > Title > Launcher > Exit dialog
 
         // 0. MessageMenu (0x3e9) is modal and is drawn above every other overlay.

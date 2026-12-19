@@ -31,43 +31,48 @@ RetroFilter::~RetroFilter() {
 
 // ========== Initialization ==========
 
-bool RetroFilter::initialize(unsigned int width, unsigned int height) {
-    LOGI("===== RetroFilter::initialize(%u, %u) =====", width, height);
-
+bool RetroFilter::initializeFramebuffers(unsigned int width, unsigned int height) {
+    LOGI("===== RetroFilter::initializeFramebuffers(%u, %u) =====", width, height);
     screenWidth = width;
     screenHeight = height;
-
-    // Start at full resolution
     computeSceneResolution(FULL_RES);
     lastScale = FULL_RES;
-
     LOGI("Screen resolution: %ux%u", screenWidth, screenHeight);
     LOGI("Scene resolution: %ux%u (initial: FULL_RES)", sceneWidth, sceneHeight);
-
     try {
-        // Create framebuffer objects
         LOGI("Creating framebuffers...");
         createFramebuffers();
+        return true;
+    } catch (const std::exception& e) {
+        LOGE("CRITICAL: Exception during RetroFilter::initializeFramebuffers(): %s", e.what());
+        return false;
+    } catch (...) {
+        LOGE("CRITICAL: Unknown exception during RetroFilter::initializeFramebuffers()");
+        return false;
+    }
+}
 
-        // Create shader programs
+bool RetroFilter::initializeShadersAndQuad() {
+    LOGI("===== RetroFilter::initializeShadersAndQuad() =====");
+    try {
         LOGI("Creating shaders...");
         createShaders();
-
-        // Create fullscreen quad mesh
         LOGI("Creating quad mesh...");
         createQuadMesh();
-
-        LOGI("===== RetroFilter initialized successfully =====");
+        LOGI("===== RetroFilter shaders/quad initialized successfully =====");
         return true;
-    }
-    catch (const std::exception& e) {
-        LOGE("CRITICAL: Exception during RetroFilter::initialize(): %s", e.what());
+    } catch (const std::exception& e) {
+        LOGE("CRITICAL: Exception during RetroFilter::initializeShadersAndQuad(): %s", e.what());
+        return false;
+    } catch (...) {
+        LOGE("CRITICAL: Unknown exception during RetroFilter::initializeShadersAndQuad()");
         return false;
     }
-    catch (...) {
-        LOGE("CRITICAL: Unknown exception during RetroFilter::initialize()");
-        return false;
-    }
+}
+
+bool RetroFilter::initialize(unsigned int width, unsigned int height) {
+    if (!initializeFramebuffers(width, height)) return false;
+    return initializeShadersAndQuad();
 }
 
 // ========== Framebuffer Management ==========

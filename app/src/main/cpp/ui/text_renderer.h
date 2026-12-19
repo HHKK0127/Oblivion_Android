@@ -34,6 +34,11 @@ public:
     ~TextRenderer();
 
     bool initialize(AAssetManager* assetMgr);
+    // #313: CJK font face parsing/loading is deferred out of the synchronous
+    // startup core so onSurfaceCreated stays under 2 s. Latin text works
+    // immediately; Japanese glyphs become available once this runs (idempotent).
+    void loadCjkFonts();
+    bool cjkFontsLoaded() const { return cjkFontsLoaded_; }
 
     void renderText(const std::string& text, float x, float y,
                     const glm::vec3& color = glm::vec3(1.0f, 1.0f, 1.0f),
@@ -227,6 +232,7 @@ private:
         unsigned char* cjkFontData_ = nullptr;
         stbtt_fontinfo cjkFontInfo_;
         bool cjkFontReady_ = false;
+        bool cjkFontsLoaded_ = false;
         float cjkFontScale_ = 0.0f;
         std::map<unsigned int, CjkGlyph> cjkGlyphs_;
         // TKaisho kaisho face, active only while bookStyle_ is set (book panels).

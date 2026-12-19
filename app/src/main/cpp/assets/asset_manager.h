@@ -24,6 +24,10 @@ public:
     bool initialize();
     void update(float deltaTime);
     void cleanup();
+    // #313: old-context teardown on the GL thread only clears GPU-backed caches;
+    // closing the open BSA file handles (slow on emulator storage) is left to
+    // the deferred Renderer destructor, which calls cleanup() later.
+    void cleanupForContextSwitch();
 
     // BSA Archive Management
     bool loadArchive(const std::string& bsaPath);

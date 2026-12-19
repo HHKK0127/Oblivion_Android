@@ -4,8 +4,10 @@
 #include <android/asset_manager_jni.h>
 #include <android/native_window_jni.h>
 #include <chrono>
+#include <thread>
 #include <vector>
 #include "engine/renderer.h"
+#include "engine/texture_loader.h"
 #include "system/display_modes.h"
 #include "system/scene_time_throttle.h"
 #include "ui/viewer_3d.h"
@@ -19,6 +21,13 @@
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
 static Renderer* g_renderer = nullptr;
+// #313: an old Renderer is cleaned synchronously (GL deletes must run before
+// the next renderer creates names in the same context) but its heavy CPU
+// destructor is deferred until after the first frame swap so onWindowResize
+// unblocks quickly. Destructor cleanups are suppressed because cleanup() has
+// already run on the old context's names.
+static std::vector<Renderer*> g_retiredRenderers;
+static int g_framesSinceInit = 0;
 AAssetManager* g_assetManager = nullptr;
 std::string g_pendingDataPath;
 
@@ -49,9 +58,14 @@ Java_com_example_oblivion_GameRenderer_nativeInitEngine(
 
     if (g_renderer != nullptr) {
         LOGI("Renderer already existed when new OpenGL context was created (app resume).");
-        LOGI("Cleaning up and deleting old Renderer to ensure all OpenGL resources are recreated on the new context...");
-        g_renderer->cleanup();
-        delete g_renderer;
+        LOGI("Cleaning up old Renderer synchronously; heavy destructor deferred (#313)...");
+        // #313: old texture names are invalid in this new EGL context; skip the
+        // raw glDeleteTextures calls (and their per-id logs) while zeroing IDs.
+        TextureLoader::setSuppressDeletesForContextSwitch(true);
+        g_renderer->cleanupForContextSwitch();
+        TextureLoader::setSuppressDeletesForContextSwitch(false);
+        g_renderer->suppressDestructorCleanup();
+        g_retiredRenderers.push_back(g_renderer);
         g_renderer = nullptr;
         // Phase 66 P19: the paused session's timestamp is meaningless for the new
         // renderer, so start its first frame from the 1/60 s fallback instead of
@@ -65,23 +79,26 @@ Java_com_example_oblivion_GameRenderer_nativeInitEngine(
         g_renderer = new Renderer();
         LOGI("STEP 1: SUCCESS - Renderer object allocated");
 
-        LOGI("STEP 2: Calling Renderer::init(1920, 1080)...");
-        bool initResult = g_renderer->init(1920, 1080);  // Default size, will be updated by onSurfaceChanged
+        LOGI("STEP 2: Calling Renderer::initSync(1920, 1080)...");
+        bool initResult = g_renderer->initSync(1920, 1080);  // Deferred rest finishes in frames
 
-        LOGI("STEP 2: init() returned %d", initResult ? 1 : 0);
+        LOGI("STEP 2: initSync() returned %d", initResult ? 1 : 0);
         __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "===== INIT RESULT: %s =====",
                             initResult ? "SUCCESS" : "FAILED");
 
         if (!initResult) {
-            LOGE("CRITICAL: Renderer::init() returned false - initialization failed");
+            LOGE("CRITICAL: Renderer::initSync() returned false - initialization failed");
             LOGE("Deleting Renderer instance...");
+            g_renderer->cleanup();
+            g_renderer->suppressDestructorCleanup();
             delete g_renderer;
             g_renderer = nullptr;
             LOGE("Renderer deleted, returning 0 to Java");
             return 0;
         }
 
-        LOGI("SUCCESS: Renderer initialized successfully");
+        g_framesSinceInit = 0;
+        LOGI("SUCCESS: Renderer sync essentials initialized; deferred jobs run per-frame");
         jlong handle = reinterpret_cast<jlong>(g_renderer);
         LOGI("Returning handle to Java: %p", g_renderer);
         return handle;
@@ -89,6 +106,8 @@ Java_com_example_oblivion_GameRenderer_nativeInitEngine(
         LOGE("EXCEPTION in nativeInitEngine: %s", e.what());
         LOGE("Exception type details: checking std::exception");
         if (g_renderer) {
+            g_renderer->cleanup();
+            g_renderer->suppressDestructorCleanup();
             delete g_renderer;
             g_renderer = nullptr;
         }
@@ -96,6 +115,8 @@ Java_com_example_oblivion_GameRenderer_nativeInitEngine(
     } catch (...) {
         LOGE("UNKNOWN EXCEPTION in nativeInitEngine");
         if (g_renderer) {
+            g_renderer->cleanup();
+            g_renderer->suppressDestructorCleanup();
             delete g_renderer;
             g_renderer = nullptr;
         }
@@ -232,6 +253,33 @@ Java_com_example_oblivion_GameRenderer_nativeRenderFrame(
         jlong handle) {
     Renderer* renderer = reinterpret_cast<Renderer*>(handle);
     if (renderer) {
+        ++g_framesSinceInit;
+        // #313: after the first frame swap (which unblocks onWindowResize),
+        // retire old Renderers whose GL resources were already cleaned.
+        if (g_framesSinceInit >= 2 && !g_retiredRenderers.empty()) {
+            std::vector<Renderer*> stillRunning;
+            int dispatched = 0;
+            for (Renderer* retired : g_retiredRenderers) {
+                if (!retired->isReadyForDeferredDelete()) {
+                    stillRunning.push_back(retired);
+                    continue;
+                }
+                // #313: remaining destructor work is CPU-only after the sync
+                // context-switch cleanup; run it off the GL thread so a slow
+                // cell/UI teardown cannot stall the next frame or next resize.
+                std::thread([retired]() {
+                    TextureLoader::setSuppressDeletesForContextSwitch(true);
+                    delete retired;
+                    TextureLoader::setSuppressDeletesForContextSwitch(false);
+                }).detach();
+                ++dispatched;
+            }
+            if (dispatched > 0) {
+                LOGI("Retired Renderer destructor dispatched to background (%d instance(s), %zu still parsing)",
+                     dispatched, stillRunning.size());
+            }
+            g_retiredRenderers.swap(stillRunning);
+        }
         // Phase 66 P19: see the g_lastFrameTime comment. The clamp below keeps a
         // stale timestamp harmless, but clearing it makes the first frame after
         // a fresh renderer exact rather than merely bounded.
@@ -278,9 +326,15 @@ Java_com_example_oblivion_GameRenderer_nativeCleanup(
 
     if (g_renderer) {
         g_renderer->cleanup();
+        g_renderer->suppressDestructorCleanup();
         delete g_renderer;
         g_renderer = nullptr;
     }
+    for (Renderer* retired : g_retiredRenderers) {
+        delete retired;
+    }
+    g_retiredRenderers.clear();
+    g_framesSinceInit = 0;
     // Phase 66 P19: drop the frame timestamp so the next renderer's first frame
     // measures from its own start rather than from the previous session.
     g_hasLastFrameTime = false;
@@ -377,27 +431,14 @@ Java_com_example_oblivion_GameRenderer_nativeSetDataPath(
     std::string path(pathStr ? pathStr : "");
     env->ReleaseStringUTFChars(dataPath, pathStr);
 
-    // The Java side registers the path before creating the renderer so that
-    // Renderer::init() can load game data before building the world.
+    // #313: this is called from onSurfaceCreated immediately before
+    // nativeInitEngine(). Store the path for the new renderer's initSync/deferred
+    // BSA job; never run loadBSAArchives() on the old renderer here (that was a
+    // hidden multi-second synchronous BSA/ESM scan during rapid recreations).
     g_pendingDataPath = path;
-
-    if (!g_renderer) {
-        LOGI("nativeSetDataPath: renderer not ready, path stored for init(): %s", path.c_str());
-        return;
-    }
-
-    AssetManager* am = g_renderer->getAssetManager();
-    if (!am) {
-        LOGE("nativeSetDataPath called but AssetManager is null");
-        return;
-    }
-
-    am->setDataPath(path.c_str());
-    LOGI("BSA data path set to: %s", path.c_str());
-
-    // Now that data path is set, load BSA archives and ESM
-    g_renderer->loadBSAArchives();
+    LOGI("nativeSetDataPath: stored path for next renderer init/deferred load: %s", path.c_str());
 }
+
 
 // Set the audio cache directory from Java (used to stage BSA audio for playback)
 extern "C" JNIEXPORT void JNICALL
@@ -418,7 +459,7 @@ Java_com_example_oblivion_GameRenderer_nativeOnKeyPress(
         [[maybe_unused]] JNIEnv* env,
         [[maybe_unused]] jobject obj,
         jint key) {
-    if (!g_renderer) {
+    if (!g_renderer || !g_renderer->isFullyInitialized()) {
         return;
     }
     if (g_renderer->handleOptionsKey(key)) {

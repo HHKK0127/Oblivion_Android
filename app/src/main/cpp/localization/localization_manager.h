@@ -49,6 +49,11 @@ public:
 
     // Lifecycle management
     bool initialize();
+    // #313: split for staged startup. initializeCore() loads the small
+    // translation table and language preference; loadJpwikiDataDeferred()
+    // loads the large JPWiki TSV later on a capped deferred frame.
+    bool initializeCore();
+    void loadJpwikiDataDeferred();
     void cleanup();
 
     // Language selection

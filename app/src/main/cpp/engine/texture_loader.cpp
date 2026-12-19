@@ -2,6 +2,7 @@
 #include <android/asset_manager.h>
 #include <android/log.h>
 #include <vector>
+#include <atomic>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -15,6 +16,11 @@ extern "C" AAssetManager* jni_audio_get_asset_manager();
 
 std::unordered_map<GLuint, std::pair<int, int>> TextureLoader::s_textureSizes;
 std::mutex TextureLoader::s_textureMutex;
+static thread_local bool s_suppressTextureDeletesForContextSwitch = false;
+
+void TextureLoader::setSuppressDeletesForContextSwitch(bool suppress) {
+    s_suppressTextureDeletesForContextSwitch = suppress;
+}
 
 GLuint TextureLoader::loadTextureFromAsset(const std::string& filename) {
     LOGD("Loading texture: %s", filename.c_str());
@@ -79,12 +85,15 @@ GLuint TextureLoader::loadTextureFromAsset(const std::string& filename) {
 }
 
 void TextureLoader::deleteTexture(GLuint textureId) {
-    if (textureId != 0) {
-        glDeleteTextures(1, &textureId);
-        std::lock_guard<std::mutex> lock(s_textureMutex);
-        s_textureSizes.erase(textureId);
-        LOGD("Texture deleted: id=%u", textureId);
-    }
+    if (textureId == 0) return;
+    // #313: on a context-switch cleanup / retired background destructor the old
+    // texture names are invalid in the new context; do not touch either the GL
+    // context or the size map (which now tracks new-context names).
+    if (s_suppressTextureDeletesForContextSwitch) return;
+    glDeleteTextures(1, &textureId);
+    std::lock_guard<std::mutex> lock(s_textureMutex);
+    s_textureSizes.erase(textureId);
+    LOGD("Texture deleted: id=%u", textureId);
 }
 
 bool TextureLoader::getTextureSize(GLuint textureId, int& width, int& height) {

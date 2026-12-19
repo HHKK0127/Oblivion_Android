@@ -1,1 +1,5 @@
+$ python3 scripts/precheck.py <touched source + evidence files>
 precheck: OK
+$ python3 scripts/precheck.py  # default staged-diff mode
+WARN: 共用ファイル: renderer.cpp — 触った関数をコミット本文に書いたか確認
+precheck: OK (1 warning(s))

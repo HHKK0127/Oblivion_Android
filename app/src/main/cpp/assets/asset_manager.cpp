@@ -125,6 +125,17 @@ void AssetManager::update(float deltaTime) {
     }
 }
 
+void AssetManager::cleanupForContextSwitch() {
+    LOGD("AssetManager context-switch cleanup (GPU caches only)...");
+    meshCache.clear();
+    textureCache.clear();
+    currentCacheSize = 0;
+    if (ddsLoader) {
+        ddsLoader->cleanup();
+    }
+    LOGD("AssetManager context-switch cleanup complete");
+}
+
 void AssetManager::cleanup() {
     LOGD("Cleaning up AssetManager...");
 

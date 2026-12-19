@@ -1,0 +1,907 @@
+12-19 15:23:29.603 I/WindowManager(  560): Using new display size: 640x360
+12-19 15:23:29.615 I/ActivityTaskManager(  560): Config changes=20000d00 {1.0 310mcc260mnc [en_US] ldltr sw240dp w427dp h156dp 240dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 640, 360) mAppBounds=Rect(0, 0 - 640, 270) mMaxBounds=Rect(0, 0 - 640, 360) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.1601 fontWeightAdjustment=0}
+12-19 15:23:29.637 I/WindowManager(  560): Override config changes=20000d00 {1.0 310mcc260mnc [en_US] ldltr sw240dp w427dp h156dp 240dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 640, 360) mAppBounds=Rect(0, 0 - 640, 270) mMaxBounds=Rect(0, 0 - 640, 360) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.1601 fontWeightAdjustment=0} for displayId=0
+12-19 15:23:29.833 I/MainActivity(19712): onPause
+12-19 15:23:29.929 I/MainActivity(19712): BGM paused
+12-19 15:23:30.011 I/MainActivity(19712): onDestroy - cleaning up audio
+12-19 15:23:30.218 I/MainActivity(19712): MediaPlayer released
+12-19 15:23:30.219 I/MainActivity(19712): SoundPool released
+12-19 15:23:30.377 I/MainActivity(19712): === onCreate called ===
+12-19 15:23:30.411 I/MainActivity(19712): Initializing game (asset extraction deferred)
+12-19 15:23:30.411 I/MainActivity(19712): Initializing audio system
+12-19 15:23:30.425 I/MainActivity(19712): MediaPlayer initialized for BGM
+12-19 15:23:30.435 I/MainActivity(19712): SoundPool initialized for SE (max 5 sounds)
+12-19 15:23:30.436 I/JNI_Bridge(19712): nativeInitAudioBridge called
+12-19 15:23:30.438 I/JNI_Bridge(19712): g_assetManager set successfully: 0x7c2a5261f290
+12-19 15:23:30.439 D/JNI_Bridge(19712): AAssetManager set for audio system
+12-19 15:23:30.440 D/JNI_Bridge(19712): JavaVM set
+12-19 15:23:30.441 D/JNI_Bridge(19712): MainActivity global reference set
+12-19 15:23:30.441 I/JNI_Bridge(19712): Asset manager bridge initialized successfully
+12-19 15:23:30.441 I/MainActivity(19712): Audio bridge initialized with AssetManager and MainActivity
+12-19 15:23:30.442 I/JNI_Bridge(19712): Audio cache dir set to: /data/user/0/com.example.oblivion/cache
+12-19 15:23:30.445 I/MainActivity(19712): Audio cache dir registered on native: /data/user/0/com.example.oblivion/cache
+12-19 15:23:30.448 I/MainActivity(19712): BSA data path stored: /data/user/0/com.example.oblivion/files/data (will be set on native after engine init)
+12-19 15:23:30.454 I/MainActivity(19712): Setting content view with debug overlay
+12-19 15:23:30.642 I/GameRenderer(19712): Application context set
+12-19 15:23:30.643 I/MainActivity(19712): GLSurfaceView setup complete
+12-19 15:23:30.645 I/MainActivity(19712): Debug buttons setup complete
+12-19 15:23:30.648 I/MainActivity(19712): Console input bridge ready
+12-19 15:23:30.651 I/MainActivity(19712): Character name input bridge ready
+12-19 15:23:30.674 I/MainActivity(19712): ContentView set successfully
+12-19 15:23:30.689 I/MainActivity(19712): onResume
+12-19 15:23:30.690 I/MainActivity(19712): Background: Assets already extracted
+12-19 15:23:30.720 I/Choreographer(19712): Skipped 48 frames!  The application may be doing too much work on its main thread.
+12-19 15:23:30.847 E/OpenGLRenderer(19712): Unable to match the desired swap behavior.
+12-19 15:23:31.147 E/GameRenderer(19712): ===== onSurfaceCreated CALLED - THIS SHOULD APPEAR IN LOGS =====
+12-19 15:23:31.152 I/GameRenderer(19712): === onSurfaceCreated called ===
+12-19 15:23:31.154 I/GameRenderer(19712): OpenGL Info - Vendor: Google (NVIDIA Corporation)
+12-19 15:23:31.154 I/GameRenderer(19712): OpenGL Info - Renderer: Android Emulator OpenGL ES Translator (NVIDIA RTX 500 Ada Generation Laptop GPU/PCIe/SSE2)
+12-19 15:23:31.155 I/GameRenderer(19712): OpenGL Info - Version: OpenGL ES 3.1 (4.5.0 NVIDIA 621.24)
+12-19 15:23:31.156 I/JNI_Bridge(19712): nativeSetDataPath: stored path for next renderer init/deferred load: /data/user/0/com.example.oblivion/files/data
+12-19 15:23:31.156 I/GameRenderer(19712): BSA data path registered on native (pre-init): /data/user/0/com.example.oblivion/files/data
+12-19 15:23:31.157 I/GameRenderer(19712): Calling nativeInitEngine()
+12-19 15:23:31.157 I/JNI_Bridge(19712): === nativeInitEngine called ===
+12-19 15:23:31.157 I/JNI_Bridge(19712): Renderer already existed when new OpenGL context was created (app resume).
+12-19 15:23:31.157 I/JNI_Bridge(19712): Cleaning up old Renderer synchronously; heavy destructor deferred (#313)...
+12-19 15:23:31.158 I/Renderer(19712): Renderer cleaning up
+12-19 15:23:31.167 D/Renderer(19712): LauncherScreen destroyed
+12-19 15:23:31.169 I/Renderer(19712): Imperial Weave shut down
+12-19 15:23:31.233 I/Renderer(19712): Jolt Physics shut down
+12-19 15:23:31.234 I/Renderer(19712): SkyWeatherSystem shut down
+12-19 15:23:31.234 I/Renderer(19712): CrimeReputationSystem shut down
+12-19 15:23:31.237 I/RetroFilter(19712): RetroFilter::cleanup() - cleaning up GPU resources
+12-19 15:23:31.254 I/RetroFilter(19712): RetroFilter cleanup complete
+12-19 15:23:31.254 I/RetroFilter(19712): RetroFilter destructor called
+12-19 15:23:31.254 I/RetroFilter(19712): RetroFilter::cleanup() - cleaning up GPU resources
+12-19 15:23:31.255 I/RetroFilter(19712): RetroFilter cleanup complete
+12-19 15:23:31.273 D/Renderer(19712): SettingsUI cleaned up
+12-19 15:23:31.279 D/TextRenderer(19712): TextRenderer cleaned up
+12-19 15:23:31.287 I/Renderer(19712): Renderer::cleanup: deferring WorldManager cell teardown to retired destructor
+12-19 15:23:31.288 D/LocalizationManager(19712): Language preference saved: English
+12-19 15:23:31.301 D/LocalizationManager(19712): LocalizationManager cleaned up
+12-19 15:23:31.302 D/Renderer(19712): Renderer cleaned up
+12-19 15:23:31.302 I/JNI_Bridge(19712): Creating new Renderer instance...
+12-19 15:23:31.302 I/JNI_Bridge(19712): STEP 1: Allocating Renderer object...
+12-19 15:23:31.303 D/Renderer(19712): Renderer created with target FPS: 60
+12-19 15:23:31.303 I/JNI_Bridge(19712): STEP 1: SUCCESS - Renderer object allocated
+12-19 15:23:31.303 I/JNI_Bridge(19712): STEP 2: Calling Renderer::initSync(1920, 1080)...
+12-19 15:23:31.304 I/Renderer(19712): ===== Renderer::initSync() START with 1920x1080 =====
+12-19 15:23:31.305 D/LocalizationManager(19712): LocalizationManager created
+12-19 15:23:31.305 I/LocalizationManager(19712): LocalizationManager initializing (core)
+12-19 15:23:31.306 I/LocalizationManager(19712): Loaded 98 translations into database
+12-19 15:23:31.306 D/LocalizationManager(19712): Language preference loaded: English
+12-19 15:23:31.306 I/LocalizationManager(19712): LocalizationManager core initialized with 98 translations
+12-19 15:23:31.307 I/Renderer(19712): LocalizationManager core initialized (JPWiki TSV deferred)
+12-19 15:23:31.307 I/Renderer(19712): === initGameSystemsSync() called ===
+12-19 15:23:31.311 I/Renderer(19712): Actual OpenGL viewport: 640x360
+12-19 15:23:31.311 I/Renderer(19712): Using actual viewport dimensions: 640x360 (instead of init 1920x1080)
+12-19 15:23:31.311 I/Renderer(19712): Creating SettingsManager...
+12-19 15:23:31.312 I/Renderer(19712): SettingsManager initialized successfully
+12-19 15:23:31.312 D/LocalizationManager(19712): Language preference saved: English
+12-19 15:23:31.312 I/LocalizationManager(19712): Language switched to: English
+12-19 15:23:31.312 I/Renderer(19712): LocalizationManager language synced from settings: en
+12-19 15:23:31.313 I/Renderer(19712): Target FPS changed to: 60 (16.67 ms per frame)
+12-19 15:23:31.313 I/Renderer(19712): Frame rate cap applied from settings: 60 fps
+12-19 15:23:31.313 I/Renderer(19712): Creating TextRenderer...
+12-19 15:23:31.313 D/TextRenderer(19712): TextRenderer created
+12-19 15:23:31.313 I/TextRenderer(19712): ===== TextRenderer::initialize() START =====
+12-19 15:23:31.315 I/TextRenderer(19712): AssetManager set: 0x7c2a5261f290
+12-19 15:23:31.315 D/TextRenderer(19712): Compiling text shaders
+12-19 15:23:31.316 E/OpenGLRenderer( 2565): Unable to match the desired swap behavior.
+12-19 15:23:31.369 I/Choreographer(19712): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-19 15:23:31.398 D/TextRenderer(19712): Shaders compiled and linked (program=3)
+12-19 15:23:31.418 I/TextRenderer(19712): Text shader program=3 compiled
+12-19 15:23:31.459 I/TextRenderer(19712): Loading font: fonts/KingthingsPetrockLight.ttf via AAssetManager
+12-19 15:23:31.468 I/TextRenderer(19712): Font asset opened successfully
+12-19 15:23:31.468 I/TextRenderer(19712): Font data size: 29416 bytes
+12-19 15:23:31.469 I/TextRenderer(19712): Font loaded successfully: 29416 bytes
+12-19 15:23:31.469 I/TextRenderer(19712): Creating font texture atlas (512 x 512)
+12-19 15:23:31.469 I/TextRenderer(19712): stb_truetype font initialized successfully
+12-19 15:23:31.518 I/TextRenderer(19712): Font texture atlas created successfully with 95 glyphs cached
+12-19 15:23:31.519 I/TextRenderer(19712): TextRenderer initialized successfully (core; CJK fonts deferred)
+12-19 15:23:31.520 D/TextRenderer(19712): TextRenderer screen size set to 640 x 360
+12-19 15:23:31.520 I/Renderer(19712): TextRenderer initialized successfully with size 640x360 (CJK sync=0)
+12-19 15:23:31.520 I/Renderer(19712): Creating UISystem...
+12-19 15:23:31.520 I/Renderer(19712): UISystem initialized successfully (Phase 9 UI Framework ready)
+12-19 15:23:31.520 I/Renderer(19712): Creating ResponsiveUIManager...
+12-19 15:23:31.520 I/Renderer(19712): ResponsiveUIManager initialized successfully
+12-19 15:23:31.521 I/Renderer(19712): Creating UIFloatingText...
+12-19 15:23:31.521 I/Renderer(19712): UIFloatingText initialized successfully
+12-19 15:23:31.522 I/Renderer(19712): SubtitleSystem initialized successfully
+12-19 15:23:31.522 I/Renderer(19712): Creating AnimationSubscriber...
+12-19 15:23:31.522 I/Renderer(19712): AnimationSubscriber created successfully
+12-19 15:23:31.522 I/Renderer(19712): Creating AudioSubscriber...
+12-19 15:23:31.522 I/Renderer(19712): AudioSubscriber created successfully
+12-19 15:23:31.523 I/Renderer(19712): Creating AssetManager...
+12-19 15:23:31.524 I/Renderer(19712): AssetManager initialized successfully
+12-19 15:23:31.524 I/Renderer(19712): Creating SkyWeatherSystem...
+12-19 15:23:31.524 E/OpenGLRenderer( 1034): Unable to match the desired swap behavior.
+12-19 15:23:31.524 I/Renderer(19712): SkyWeatherSystem initialized
+12-19 15:23:31.524 I/Renderer(19712): InitSync: usable data path; launcher deferred, title screen sync
+12-19 15:23:31.530 I/Renderer(19712): LoadingScreen initialized
+12-19 15:23:31.818 I/OpenGLRenderer( 2565): Davey! duration=1960ms; Flags=1, FrameTimelineVsyncId=522914, IntendedVsync=25024467185786, Vsync=25025767185734, InputEventId=0, HandleInputStart=25025777375700, AnimationStart=25025777410500, PerformTraversalsStart=25025777454600, DrawStart=25026364047400, FrameDeadline=25024483852452, FrameInterval=25025769435900, FrameStartTime=16666666, SyncQueued=25026364128800, SyncStart=25026508211900, IssueDrawCommandsStart=25026509173100, SwapBuffers=25026510409300, FrameCompleted=25026571894600, DequeueBufferDuration=39500, QueueBufferDuration=1633900, GpuCompleted=25026571894600, SwapBuffersCompleted=25026539559000, DisplayPresentTime=0, CommandSubmissionCompleted=25026510409300,
+12-19 15:23:31.923 I/OpenGLRenderer( 1034): Davey! duration=1721ms; Flags=0, FrameTimelineVsyncId=522997, IntendedVsync=25024883852436, Vsync=25026183852384, InputEventId=0, HandleInputStart=25026197861500, AnimationStart=25026197902800, PerformTraversalsStart=25026198046100, DrawStart=25026316068400, FrameDeadline=25024900519102, FrameInterval=25026190485300, FrameStartTime=16666666, SyncQueued=25026319783300, SyncStart=25026396305800, IssueDrawCommandsStart=25026396531500, SwapBuffers=25026541464900, FrameCompleted=25026682105000, DequeueBufferDuration=63927700, QueueBufferDuration=2724800, GpuCompleted=25026682105000, SwapBuffersCompleted=25026659370400, DisplayPresentTime=0, CommandSubmissionCompleted=25026541464900,
+12-19 15:23:32.080 E/OpenGLRenderer( 2565): Unable to match the desired swap behavior.
+12-19 15:23:32.176 I/TextRenderer(19712): Loading Oblivion font: fnt=fonts/kingthings_regular.fnt png=fonts/kingthings_regular_0_lod_a.png type=2
+12-19 15:23:32.176 I/TextRenderer(19712):   fontSize=28.0 texName='Kingthings_Regular_0_Lod_A'
+12-19 15:23:32.176 I/TextRenderer(19712):   Parsed 141 glyph records (offset 296, stride 56)
+12-19 15:23:32.177 I/TextRenderer(19712):   Loaded 142 glyphs
+12-19 15:23:32.186 I/TextRenderer(19712):   Atlas: 512x512 (requested RGBA8)
+12-19 15:23:32.186 I/TextRenderer(19712):   Ink: rgb=30643 alpha=30570 -> sample alpha
+12-19 15:23:32.187 I/TextRenderer(19712):   Baseline: cap rows=24 (141 glyphs measured)
+12-19 15:23:32.188 I/TextRenderer(19712): Oblivion font loaded: type=2 texId=2 glyphs=142
+12-19 15:23:32.188 D/TextRenderer(19712): Active font set to 2 (Kingthings Regular)
+12-19 15:23:32.189 I/Renderer(19712): Oblivion fonts loaded for title screen
+12-19 15:23:32.191 I/Renderer(19712): All game systems initialized
+12-19 15:23:32.191 I/Renderer(19712): initGameSystemsSync() completed
+12-19 15:23:32.192 I/Renderer(19712): Step 3: Initializing RetroFilter FBO/RBO (sync)
+12-19 15:23:32.193 I/RetroFilter(19712): RetroFilter constructor called
+12-19 15:23:32.194 I/RetroFilter(19712): ===== RetroFilter::initializeFramebuffers(640, 360) =====
+12-19 15:23:32.196 I/RetroFilter(19712): Resolution: FULL (640x360)
+12-19 15:23:32.196 I/RetroFilter(19712): Screen resolution: 640x360
+12-19 15:23:32.197 I/RetroFilter(19712): Scene resolution: 640x360 (initial: FULL_RES)
+12-19 15:23:32.197 I/RetroFilter(19712): Creating framebuffers...
+12-19 15:23:32.198 I/RetroFilter(19712): Creating framebuffers (scene: 640x360)
+12-19 15:23:32.209 I/OpenGLRenderer( 2565): Davey! duration=964ms; Flags=0, FrameTimelineVsyncId=523190, IntendedVsync=25025983852392, Vsync=25026683852364, InputEventId=0, HandleInputStart=25026693563700, AnimationStart=25026693603700, PerformTraversalsStart=25026693906200, DrawStart=25026874674500, FrameDeadline=25026600519034, FrameInterval=25026692220100, FrameStartTime=16666666, SyncQueued=25026874811100, SyncStart=25026882435800, IssueDrawCommandsStart=25026882661300, SwapBuffers=25026884438000, FrameCompleted=25026956378500, DequeueBufferDuration=49821100, QueueBufferDuration=16943500, GpuCompleted=25026904510800, SwapBuffersCompleted=25026956378500, DisplayPresentTime=0, CommandSubmissionCompleted=25026884438000,
+12-19 15:23:32.217 I/RetroFilter(19712): Scene FBO created successfully (ID: 1)
+12-19 15:23:32.228 I/RetroFilter(19712): Work FBO1 created successfully (ID: 3)
+12-19 15:23:32.247 I/RetroFilter(19712): Work FBO2 created successfully (ID: 4)
+12-19 15:23:32.247 I/Renderer(19712): StartupDeferred queued 18 job(s); cap=1 job/frame firstFrameSkipped=1
+12-19 15:23:32.247 I/Renderer(19712): InitSync completed sync essentials in 943.1 ms; deferred jobs=18 (FBO/RBO + essential shaders ready; cap=1 job/frame)
+12-19 15:23:32.247 I/JNI_Bridge(19712): STEP 2: initSync() returned 1
+12-19 15:23:32.248 I/JNI_Bridge(19712): ===== INIT RESULT: SUCCESS =====
+12-19 15:23:32.248 I/JNI_Bridge(19712): SUCCESS: Renderer sync essentials initialized; deferred jobs run per-frame
+12-19 15:23:32.248 I/JNI_Bridge(19712): Returning handle to Java: 0x7c29e26de660
+12-19 15:23:32.248 I/GameRenderer(19712): nativeInitEngine returned: handle=136519334356576
+12-19 15:23:32.248 I/GameRenderer(19712): SUCCESS: Native engine initialized with valid handle
+12-19 15:23:32.249 I/GameRenderer(19712): onSurfaceCreated returned in 1102 ms (target < 2000 ms)
+12-19 15:23:32.249 I/GameRenderer(19712): === onSurfaceChanged: 640x360 ===
+12-19 15:23:32.252 D/GameRenderer(19712): Viewport set
+12-19 15:23:32.253 D/GameRenderer(19712): Calling nativeSetViewport
+12-19 15:23:32.254 D/JNI_Bridge(19712): nativeSetViewport called: 640 x 360
+12-19 15:23:32.254 I/Renderer(19712): ===== Renderer::resize() called with 640x360 =====
+12-19 15:23:32.254 I/Renderer(19712): Renderer resized to: 640x360
+12-19 15:23:32.254 I/Renderer(19712): ResponsiveUIManager updated, UI Scale: 0.70
+12-19 15:23:32.254 I/Renderer(19712): UI Scale factor: 0.70
+12-19 15:23:32.254 I/Renderer(19712): TextRenderer exists, calling setScreenSize(640, 360)
+12-19 15:23:32.254 D/TextRenderer(19712): TextRenderer screen size set to 640 x 360
+12-19 15:23:32.254 I/Renderer(19712): TextRenderer screen size updated to: 640x360
+12-19 15:23:32.255 I/Renderer(19712): RetroFilter resolution updated to: 640x360
+12-19 15:23:32.255 I/Renderer(19712): SurfaceRebuild queued: shaders=9 textures=0 terrainCells=0 layoutUpdates=1 caps=1/4/1/1
+12-19 15:23:32.255 I/Renderer(19712): surfaceChanged native sync completed: 640x360 in 1.0 ms (target < 2000 ms) deferred pending shaders=9 textures=0 terrainCells=0 layoutUpdates=1
+12-19 15:23:32.255 D/GameRenderer(19712): nativeSetViewport completed
+12-19 15:23:32.255 D/JNI_Bridge(19712): nativeSetViewSize called: 640.0 x 360.0
+12-19 15:23:32.255 D/GameRenderer(19712): View size set: 640x360
+12-19 15:23:32.256 I/JNI_Bridge(19712): nativeSetDisplayModes: 1 mode(s) reported, 1 kept
+12-19 15:23:32.256 I/GameRenderer(19712): Pushed 1 display mode(s)
+12-19 15:23:32.256 D/GameRenderer(19712): initBinkVideo: gameSurfaceView is null (using XML GLSurfaceView), skipping BinkVideo init
+12-19 15:23:32.258 I/GameRenderer(19712): Title video check: appContext=true, titleVideoInitAttempted=false
+12-19 15:23:32.258 I/GameRenderer(19712): initTitleVideo called
+12-19 15:23:32.274 D/GameRenderer(19712): External files dir: /storage/emulated/0/Android/data/com.example.oblivion/files
+12-19 15:23:32.274 I/GameRenderer(19712): Title background selected: map_loop.mp4 (1% credits_menu easter egg)
+12-19 15:23:32.277 W/GameRenderer(19712): map_loop.mp4 not found at either oblivion_assets/videos/ or videos/ in /storage/emulated/0/Android/data/com.example.oblivion/files
+12-19 15:23:32.279 I/GameRenderer(19712): onSurfaceChanged 640x360 returned in 28 ms (target < 2000 ms, budget=OK)
+12-19 15:23:32.320 I/Renderer(19712): UISystem screen size updated to: 640x360
+12-19 15:23:32.325 I/Renderer(19712): TitleScreen screen size updated to: 640x360
+12-19 15:23:32.325 I/Renderer(19712): Deferred UI layout resize applied: 640x360
+12-19 15:23:32.325 I/Renderer(19712): SurfaceRebuild frame=1 consumed shaders=1 textures=0 terrainCells=0 pending=8/0/0
+12-19 15:23:32.325 I/TextRenderer(19712): Font size multiplier: 1.000
+12-19 15:23:32.325 I/TextRenderer(19712): Font alpha curve: lo=0.260 hi=0.700 enabled=1
+12-19 15:23:32.325 I/TextRenderer(19712): Font alpha curve enabled
+12-19 15:23:32.325 I/TextRenderer(19712): Font outline color: 0.46 0.23 0.13 0.85
+12-19 15:23:32.327 I/TextRenderer(19712): Font outline width: 0.45
+12-19 15:23:32.327 I/TextRenderer(19712): Font outline enabled
+12-19 15:23:32.350 I/GameRenderer(19712): first draw frame after surface change returned in 1203 ms (target < 2000 ms, budget=OK)
+12-19 15:23:32.422 I/JNI_Bridge(19712): Retired Renderer destructor dispatched to background (1 instance(s), 0 still parsing)
+12-19 15:23:32.423 D/Renderer(19712): Renderer destroyed
+12-19 15:23:32.451 I/HUDRenderer(19712): HUDRenderer cleaned up
+12-19 15:23:32.640 I/LocalizationManager(19712): Loaded 28686 JPWiki entries from localization/jpwiki_localization.tsv (gmst=723 book=640 info=19179 dial=3474 qst=249 full=4421)
+12-19 15:23:32.642 I/LocalizationManager(19712): LocalizationManager JPWiki data loaded (deferred): 723 game settings
+12-19 15:23:32.644 I/Renderer(19712): InitDeferred job 1/18 'localization.jpwiki' took 221.1 ms
+12-19 15:23:32.656 I/Renderer(19712): Water shader compiled (program=24)
+12-19 15:23:32.656 I/Renderer(19712): SurfaceRebuild frame=2 consumed shaders=1 textures=0 terrainCells=0 pending=7/0/0
+12-19 15:23:33.071 I/TextRenderer(19712): CJK font loaded: fonts/SAIMOJI_Hokkyoku.ttf (4380648 bytes)
+12-19 15:23:33.161 I/TextRenderer(19712): CJK font loaded: fonts/TKaisho-GT01.ttc (7983296 bytes)
+12-19 15:23:33.162 I/TextRenderer(19712): TextRenderer CJK fonts loaded (deferred)
+12-19 15:23:33.163 I/Renderer(19712): InitDeferred job 2/18 'text.cjkFonts' took 212.2 ms
+12-19 15:23:33.230 I/Renderer(19712): Sky dome shader compiled (program=42), indices=2304
+12-19 15:23:33.230 I/Renderer(19712): SurfaceRebuild frame=3 consumed shaders=1 textures=0 terrainCells=0 pending=6/0/0
+12-19 15:23:33.234 D/LocalizationManager(19712): Language preference saved: English
+12-19 15:23:33.235 D/LocalizationManager(19712): LocalizationManager cleaned up
+12-19 15:23:33.235 D/LocalizationManager(19712): LocalizationManager destroyed
+12-19 15:23:33.294 D/Renderer(19712): LauncherScreen created (Oblivion Authentic Launcher)
+12-19 15:23:33.295 I/Renderer(19712): Launcher textures loaded
+12-19 15:23:33.297 I/Renderer(19712): LauncherScreen initialized
+12-19 15:23:33.297 I/Renderer(19712): LauncherScreen initialized
+12-19 15:23:33.298 I/Renderer(19712): InitDeferred job 3/18 'ui.launcher' took 3.2 ms
+12-19 15:23:33.357 I/Renderer(19712): Interior shader compiled successfully
+12-19 15:23:33.357 I/Renderer(19712): SurfaceRebuild frame=4 consumed shaders=1 textures=0 terrainCells=0 pending=5/0/0
+12-19 15:23:33.408 I/RetroFilter(19712): ===== RetroFilter::initializeShadersAndQuad() =====
+12-19 15:23:33.409 I/RetroFilter(19712): Creating shaders...
+12-19 15:23:33.409 I/RetroFilter(19712): Creating retro filter shaders
+12-19 15:23:33.456 I/RetroFilter(19712): Scanline shader created
+12-19 15:23:33.476 I/RetroFilter(19712): Pixelation shader created
+12-19 15:23:33.489 I/RetroFilter(19712): Color reduction shader created
+12-19 15:23:33.514 I/RetroFilter(19712): Distortion shader created
+12-19 15:23:33.536 I/RetroFilter(19712): Grain shader created
+12-19 15:23:33.545 I/RetroFilter(19712): Composite shader created
+12-19 15:23:33.546 I/RetroFilter(19712): All shaders created successfully
+12-19 15:23:33.547 I/RetroFilter(19712): Creating quad mesh...
+12-19 15:23:33.547 I/RetroFilter(19712): Creating fullscreen quad mesh
+12-19 15:23:33.549 I/RetroFilter(19712): Quad mesh created (VAO: 5, VBO: 10)
+12-19 15:23:33.551 I/RetroFilter(19712): ===== RetroFilter shaders/quad initialized successfully =====
+12-19 15:23:33.553 I/Renderer(19712): InitDeferred job 4/18 'retro.filterShaders' took 145.4 ms
+12-19 15:23:33.586 I/Renderer(19712): Static shader compiled successfully
+12-19 15:23:33.601 I/Renderer(19712): SurfaceRebuild frame=5 consumed shaders=1 textures=0 terrainCells=0 pending=4/0/0
+12-19 15:23:33.702 I/TextRenderer(19712): Loading Oblivion font: fnt=fonts/daedric_font.fnt png=fonts/daedric_font_0_lod_a.png type=1
+12-19 15:23:33.703 I/TextRenderer(19712):   fontSize=55.0 texName='daedric_font_0_Lod_A'
+12-19 15:23:33.703 I/TextRenderer(19712):   Parsed 56 glyph records (offset 296, stride 56)
+12-19 15:23:33.703 I/TextRenderer(19712):   Loaded 57 glyphs
+12-19 15:23:33.711 I/TextRenderer(19712):   Atlas: 512x512 (requested RGBA8)
+12-19 15:23:33.714 I/TextRenderer(19712):   Ink: rgb=28894 alpha=30766 -> sample alpha
+12-19 15:23:33.715 I/TextRenderer(19712):   Baseline: cap rows=44 (48 glyphs measured)
+12-19 15:23:33.716 I/TextRenderer(19712): Oblivion font loaded: type=1 texId=6 glyphs=57
+12-19 15:23:33.716 I/TextRenderer(19712): Loading Oblivion font: fnt=fonts/kingthings_shadowed.fnt png=fonts/kingthings_shadowed_0_lod_a.png type=3
+12-19 15:23:33.721 I/TextRenderer(19712):   fontSize=35.0 texName='Kingthings_Shadowed_0_Lod_A'
+12-19 15:23:33.724 I/TextRenderer(19712):   Parsed 141 glyph records (offset 296, stride 56)
+12-19 15:23:33.726 I/TextRenderer(19712):   Loaded 142 glyphs
+12-19 15:23:33.731 I/TextRenderer(19712):   Atlas: 512x512 (requested RGBA8)
+12-19 15:23:33.731 I/TextRenderer(19712):   Ink: rgb=31418 alpha=82044 -> sample RGB
+12-19 15:23:33.732 I/TextRenderer(19712):   Baseline: cap rows=29 (141 glyphs measured)
+12-19 15:23:33.743 I/TextRenderer(19712): Oblivion font loaded: type=3 texId=7 glyphs=142
+12-19 15:23:33.743 I/Renderer(19712): InitDeferred job 5/18 'ui.fontsA' took 41.0 ms
+12-19 15:23:33.782 I/Renderer(19712): NPC bind-pose shader compiled successfully
+12-19 15:23:33.784 I/Renderer(19712): SurfaceRebuild frame=6 consumed shaders=1 textures=0 terrainCells=0 pending=3/0/0
+12-19 15:23:33.821 I/TextRenderer(19712): Loading Oblivion font: fnt=fonts/handwritten.fnt png=fonts/handwritten_0_lod_a.png type=4
+12-19 15:23:33.823 I/TextRenderer(19712):   fontSize=57.0 texName='Handwritten_0_Lod_A'
+12-19 15:23:33.823 I/TextRenderer(19712):   Parsed 140 glyph records (offset 296, stride 56)
+12-19 15:23:33.823 I/TextRenderer(19712):   Loaded 141 glyphs
+12-19 15:23:33.832 I/TextRenderer(19712):   Atlas: 512x512 (requested RGBA8)
+12-19 15:23:33.834 I/TextRenderer(19712):   Ink: rgb=43303 alpha=33988 -> sample alpha
+12-19 15:23:33.834 I/TextRenderer(19712):   Baseline: cap rows=34 (140 glyphs measured)
+12-19 15:23:33.857 I/TextRenderer(19712): Oblivion font loaded: type=4 texId=8 glyphs=141
+12-19 15:23:33.858 I/TextRenderer(19712): Loading Oblivion font: fnt=fonts/tahoma_bold_small.fnt png=fonts/tahoma_bold_small_0_lod_a.png type=5
+12-19 15:23:33.859 I/TextRenderer(19712):   fontSize=22.0 texName='Tahoma_Bold_Small_0_Lod_A'
+12-19 15:23:33.860 I/TextRenderer(19712):   Parsed 141 glyph records (offset 296, stride 56)
+12-19 15:23:33.863 I/TextRenderer(19712):   Loaded 142 glyphs
+12-19 15:23:33.865 I/TextRenderer(19712):   Atlas: 256x256 (requested RGBA8)
+12-19 15:23:33.865 I/TextRenderer(19712):   Ink: rgb=19667 alpha=19667 -> sample alpha
+12-19 15:23:33.865 I/TextRenderer(19712):   Baseline: cap rows=16 (141 glyphs measured)
+12-19 15:23:33.874 I/TextRenderer(19712): Oblivion font loaded: type=5 texId=9 glyphs=142
+12-19 15:23:33.876 I/Renderer(19712): InitDeferred job 6/18 'ui.fontsB' took 55.5 ms
+12-19 15:23:33.891 I/Renderer(19712): ObjLod shader compiled successfully
+12-19 15:23:33.891 I/Renderer(19712): SurfaceRebuild frame=7 consumed shaders=1 textures=0 terrainCells=0 pending=2/0/0
+12-19 15:23:33.925 I/Renderer(19712): InitDeferred core.gameManagers start
+12-19 15:23:33.925 I/Renderer(19712): Creating NpcManager...
+12-19 15:23:33.930 I/Renderer(19712): NpcManager initialized successfully
+12-19 15:23:33.931 I/Renderer(19712): Creating WorldManager...
+12-19 15:23:33.931 I/Renderer(19712): Calling WorldManager::initialize() with managers...
+12-19 15:23:33.938 I/Renderer(19712): WorldManager initialized successfully
+12-19 15:23:33.938 I/Renderer(19712): Creating ObjectPlacer...
+12-19 15:23:33.938 I/Renderer(19712): ObjectPlacer initialized successfully
+12-19 15:23:33.941 I/Renderer(19712): PlayerController initialized successfully
+12-19 15:23:33.941 I/Renderer(19712): Creating WorldLoader...
+12-19 15:23:33.942 I/Renderer(19712): WorldLoader initialized successfully
+12-19 15:23:33.942 I/Renderer(19712): Camera initialized
+12-19 15:23:33.948 I/Renderer(19712): InventoryManager initialized successfully
+12-19 15:23:33.949 I/Renderer(19712): DialogueManager initialized successfully
+12-19 15:23:33.949 I/Renderer(19712): BookReader initialized successfully
+12-19 15:23:33.951 I/Renderer(19712): QuestFlowController initialized successfully
+12-19 15:23:33.951 I/Renderer(19712): AlchemySystem initialized successfully
+12-19 15:23:33.952 I/Renderer(19712): EnchantingSystem initialized successfully
+12-19 15:23:33.954 I/Renderer(19712): InventoryUI initialized successfully
+12-19 15:23:33.956 I/Renderer(19712): PerformanceMonitor initialized
+12-19 15:23:33.957 I/Renderer(19712): SaveManager initialized
+12-19 15:23:33.957 I/Renderer(19712): Found 12 save slots
+12-19 15:23:33.959 I/Renderer(19712): InitDeferred job 7/18 'core.gameManagers' took 33.0 ms
+12-19 15:23:33.978 I/Renderer(19712): Terrain shader compiled (program=75)
+12-19 15:23:33.978 I/Renderer(19712): SurfaceRebuild frame=8 consumed shaders=1 textures=0 terrainCells=0 pending=1/0/0
+12-19 15:23:34.022 I/Renderer(19712): bInvalidateOlderFiles=1 (loose vs BSA priority)
+12-19 15:23:34.022 I/Renderer(19712): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 15:23:34.123 I/Renderer(19712):   [OK] Loaded BSA: Oblivion - Meshes.bsa
+12-19 15:23:34.206 I/Renderer(19712):   [OK] Loaded BSA: Oblivion - Textures - Compressed.bsa
+12-19 15:23:34.235 I/Renderer(19712):   [OK] Loaded BSA: Oblivion - Sounds.bsa
+12-19 15:23:34.360 D/Renderer(19712): SettingsUI cleaned up
+12-19 15:23:34.363 D/TextRenderer(19712): TextRenderer cleaned up
+12-19 15:23:34.464 I/Renderer(19712):   [OK] Loaded BSA: Oblivion - Voices1.bsa
+12-19 15:23:34.701 I/Renderer(19712):   [OK] Loaded BSA: Oblivion - Voices2.bsa
+12-19 15:23:34.707 I/Renderer(19712):   [OK] Loaded BSA: Oblivion - Misc.bsa
+12-19 15:23:34.717 I/Renderer(19712):   [OK] Loaded BSA: DLCShiveringIsles - Meshes.bsa
+12-19 15:23:34.724 I/Renderer(19712):   [OK] Loaded BSA: DLCShiveringIsles - Textures.bsa
+12-19 15:23:34.729 I/Renderer(19712):   [OK] Loaded BSA: DLCShiveringIsles - Sounds.bsa
+12-19 15:23:34.782 I/Renderer(19712):   [OK] Loaded BSA: DLCShiveringIsles - Voices.bsa
+12-19 15:23:34.799 I/Renderer(19712):   [OK] Loaded BSA: Knights.bsa
+12-19 15:23:34.807 I/Renderer(19712):   [OK] Loaded BSA: DLCBattlehornCastle.bsa
+12-19 15:23:34.809 I/Renderer(19712):   [OK] Loaded BSA: DLCFrostcrag.bsa
+12-19 15:23:34.816 I/Renderer(19712):   [OK] Loaded BSA: DLCHorseArmor.bsa
+12-19 15:23:34.820 I/Renderer(19712):   [OK] Loaded BSA: DLCOrrery.bsa
+12-19 15:23:34.826 I/Renderer(19712):   [OK] Loaded BSA: DLCThievesDen.bsa
+12-19 15:23:34.830 I/Renderer(19712):   [OK] Loaded BSA: DLCVileLair.bsa
+12-19 15:23:34.831 I/Renderer(19712): Loaded 17 / 17 BSA archives
+12-19 15:23:34.864 I/Renderer(19712): Loading ESM game data (fallback, no plugins.txt)...
+12-19 15:23:34.866 I/Renderer(19712): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-19 15:23:34.866 I/Renderer(19712): Scenario build deferred until game data load completes
+12-19 15:23:34.868 I/Renderer(19712): InitDeferred job 8/18 'gameData.bsaAndScenario' took 846.0 ms
+12-19 15:23:34.877 I/Renderer(19712): Placeholder entity shader compiled successfully
+12-19 15:23:34.878 I/Renderer(19712): SurfaceRebuild frame=9 consumed shaders=1 textures=0 terrainCells=0 pending=0/0/0
+12-19 15:23:34.878 I/Renderer(19712): SurfaceRebuild complete after 9 frame(s)
+12-19 15:23:34.914 I/Renderer(19712): InitDeferred ui.panelsA start
+12-19 15:23:34.914 I/Renderer(19712): Creating SpellSelectionPanel...
+12-19 15:23:34.916 I/Renderer(19712): SpellSelectionPanel initialized successfully
+12-19 15:23:34.916 I/Renderer(19712): Creating VirtualController...
+12-19 15:23:34.919 I/Renderer(19712): VirtualController initialized successfully
+12-19 15:23:34.920 I/Renderer(19712): Creating HUD System...
+12-19 15:23:34.922 D/HUDRenderer(19712): HUDRenderer created
+12-19 15:23:34.924 I/HUDRenderer(19712): HUDRenderer initialized (screen: 640x360)
+12-19 15:23:34.924 I/Renderer(19712): HUDRenderer initialized successfully
+12-19 15:23:34.924 I/Renderer(19712): UIHudCompass initialized successfully
+12-19 15:23:34.924 I/Renderer(19712): UIHudStatusDisplay initialized successfully
+12-19 15:23:34.926 I/Renderer(19712): Crosshair initialized successfully
+12-19 15:23:34.927 I/Renderer(19712): UITargetInfo initialized successfully
+12-19 15:23:34.927 I/Renderer(19712): UIActiveEffects initialized successfully
+12-19 15:23:35.049 I/Renderer(19712): UIDialogue initialized successfully
+12-19 15:23:35.050 I/Renderer(19712): UIBookReader initialized successfully
+12-19 15:23:35.050 I/Renderer(19712): InitDeferred job 9/18 'ui.panelsA' took 136.3 ms
+12-19 15:23:35.096 I/Renderer(19712): InitDeferred ui.panelsB start
+12-19 15:23:35.096 I/Renderer(19712): Creating ContainerMenu...
+12-19 15:23:35.332 I/Renderer(19712): UIContainerMenu initialized successfully
+12-19 15:23:35.332 I/Renderer(19712): Creating ShopMenu...
+12-19 15:23:35.334 I/Renderer(19712): UIShop initialized successfully
+12-19 15:23:35.339 I/Renderer(19712): Creating SleepWaitMenu...
+12-19 15:23:35.433 I/Renderer(19712): UISleepWaitMenu initialized successfully
+12-19 15:23:35.434 I/Renderer(19712): Creating LevelUpMenu...
+12-19 15:23:35.544 I/Renderer(19712): UILevelUpMenu initialized successfully
+12-19 15:23:35.544 I/Renderer(19712): Creating QuickKeysMenu...
+12-19 15:23:35.548 I/Renderer(19712): UIQuickKeysMenu initialized successfully
+12-19 15:23:35.550 I/Renderer(19712): Creating FastTravelController...
+12-19 15:23:35.550 I/Renderer(19712): FastTravelController created
+12-19 15:23:35.550 I/Renderer(19712): Creating CharacterCreation...
+12-19 15:23:35.552 I/Renderer(19712): UICharacterCreation initialized successfully
+12-19 15:23:35.552 I/Renderer(19712): InitDeferred job 10/18 'ui.panelsB' took 455.7 ms
+12-19 15:23:35.587 I/Renderer(19712): InitDeferred ui.debug start
+12-19 15:23:35.588 I/Renderer(19712): Creating DebugHUD...
+12-19 15:23:35.592 I/Renderer(19712): DebugHUD initialized successfully
+12-19 15:23:35.592 I/Renderer(19712): Creating GameConsole...
+12-19 15:23:35.595 I/Renderer(19712): GameConsole initialized successfully
+12-19 15:23:35.602 I/Renderer(19712): DebugMenu initialized successfully
+12-19 15:23:35.602 I/Renderer(19712): DebugSystem initialized successfully
+12-19 15:23:35.603 I/Renderer(19712): InitDeferred job 11/18 'ui.debug' took 15.1 ms
+12-19 15:23:35.630 I/Renderer(19712): InitDeferred console.refs.debugTools start
+12-19 15:23:35.630 I/Renderer(19712): GameSystemRefs connected to game systems
+12-19 15:23:35.631 I/Renderer(19712): Creating NpcDebugVisualizer...
+12-19 15:23:35.633 I/Renderer(19712): NpcDebugVisualizer initialized successfully
+12-19 15:23:35.634 I/Renderer(19712): Creating WorldDebugInfo...
+12-19 15:23:35.634 I/Renderer(19712): WorldDebugInfo initialized successfully
+12-19 15:23:35.634 I/Renderer(19712): Creating PerformanceGraph...
+12-19 15:23:35.635 I/Renderer(19712): PerformanceGraph initialized successfully
+12-19 15:23:35.636 I/Renderer(19712): Creating DebugDraw...
+12-19 15:23:35.675 I/Renderer(19712): DebugDraw initialized successfully
+12-19 15:23:35.675 I/Renderer(19712): Creating SettingsUI...
+12-19 15:23:35.676 D/Renderer(19712): SettingsUI created
+12-19 15:23:35.679 W/Renderer(19712): SettingsUI: Failed to load panel background texture
+12-19 15:23:35.679 D/Renderer(19712): SettingsUI initialized
+12-19 15:23:35.679 I/Renderer(19712): SettingsUI initialized successfully
+12-19 15:23:35.680 I/Renderer(19712): Creating SaveLoadUI...
+12-19 15:23:35.680 I/Renderer(19712): SaveLoadUI created (full initialization deferred)
+12-19 15:23:35.682 I/Renderer(19712): InitDeferred job 12/18 'console.refs.debugTools' took 52.0 ms
+12-19 15:23:35.719 I/Renderer(19712): InitDeferred optionsA start
+12-19 15:23:36.149 I/Renderer(19712): Gameplay settings applied: difficulty=50 (x1.000) crosshair=1 subtitles=0/1
+12-19 15:23:36.149 I/Renderer(19712): InitDeferred job 13/18 'options.A' took 429.6 ms
+12-19 15:23:36.199 I/Renderer(19712): InitDeferred optionsB start
+12-19 15:23:36.866 I/Renderer(19712): InitDeferred job 14/18 'options.B' took 666.7 ms
+12-19 15:23:36.914 I/Renderer(19712): InitDeferred saveLoadUi start
+12-19 15:23:37.059 I/Renderer(19712): SaveLoadUI initialized successfully (screen 640x360)
+12-19 15:23:37.060 I/Renderer(19712): InitDeferred job 15/18 'saveLoadUI' took 145.8 ms
+12-19 15:23:37.102 I/Renderer(19712): InitDeferred audio.script.physics start
+12-19 15:23:37.102 I/Renderer(19712): Initializing AudioManager...
+12-19 15:23:37.108 I/Renderer(19712): AudioManager initialized successfully
+12-19 15:23:37.108 D/Renderer(19712): Audio listener positioned at world center
+12-19 15:23:37.108 I/Renderer(19712): Loading sound definitions...
+12-19 15:23:37.112 I/Renderer(19712): Sound definitions loaded successfully
+12-19 15:23:37.114 I/Renderer(19712): Audio volumes applied from settings: master=1.00 music=0.30 effect=0.80 voice=0.80 foot=0.80
+12-19 15:23:37.115 I/Renderer(19712): Initializing ScriptManager...
+12-19 15:23:37.115 I/Renderer(19712): ScriptManager initialized successfully
+12-19 15:23:37.115 I/Renderer(19712): Initializing Jolt Physics...
+12-19 15:23:37.122 I/Renderer(19712): Jolt Physics initialized successfully
+12-19 15:23:37.123 I/Renderer(19712): Player physics character created at (0.00, 0.00, 0.00)
+12-19 15:23:37.124 I/Renderer(19712): InitDeferred job 16/18 'audio.script.physics' took 21.6 ms
+12-19 15:23:37.128 I/MainActivity(19712): Loading BGM: audio/music/Special/tes4title.mp3
+12-19 15:23:37.156 I/Renderer(19712): InitDeferred map.inventory start
+12-19 15:23:37.157 I/Renderer(19712): Creating MapSystem...
+12-19 15:23:37.159 I/Renderer(19712): MapSystem initialized
+12-19 15:23:37.159 I/Renderer(19712): MapUI created and registered in UISystem
+12-19 15:23:37.160 I/Renderer(19712): MiniMap created and registered in UISystem
+12-19 15:23:37.160 I/Renderer(19712): Creating InventoryGrid...
+12-19 15:23:37.160 I/Renderer(19712): InventoryGrid initialized (max weight 150.0 kg)
+12-19 15:23:37.160 I/Renderer(19712): EquipmentManager initialized
+12-19 15:23:37.160 I/Renderer(19712): EquipmentEffectSystem created (pending Player CharacterStatus integration)
+12-19 15:23:37.162 I/Renderer(19712): CrimeReputationSystem initialized
+12-19 15:23:37.162 I/Renderer(19712): Test items added to inventory
+12-19 15:23:37.162 I/Renderer(19712): UIInventoryPanel created and registered in UISystem
+12-19 15:23:37.162 I/Renderer(19712): UICharacterSheet created and registered in UISystem
+12-19 15:23:37.163 I/Renderer(19712): InitDeferred job 17/18 'map.inventory' took 6.8 ms
+12-19 15:23:37.197 I/Renderer(19712): InitDeferred lateIntegration start
+12-19 15:23:37.224 I/Renderer(19712): DistantLodManager initialized for the render path
+12-19 15:23:37.224 I/Renderer(19712): Initializing Imperial Weave...
+12-19 15:23:37.231 I/Renderer(19712): QuestFlowController initialized successfully
+12-19 15:23:37.231 I/Renderer(19712): CombatManager connected to Imperial Weave EventBus
+12-19 15:23:37.234 I/Renderer(19712): PlayerController connected to Imperial Weave EventBus
+12-19 15:23:37.234 I/Renderer(19712): WorldLoader connected to Imperial Weave EventBus
+12-19 15:23:37.236 I/Renderer(19712): UIFloatingText connected to Imperial Weave EventBus
+12-19 15:23:37.244 I/Renderer(19712): AnimationSubscriber connected to Imperial Weave EventBus
+12-19 15:23:37.245 I/Renderer(19712): AudioSubscriber connected to Imperial Weave EventBus
+12-19 15:23:37.247 I/Renderer(19712): Imperial Weave initialized successfully
+12-19 15:23:37.247 I/Renderer(19712): InitDeferred job 18/18 'lateIntegration' took 51.0 ms
+12-19 15:23:37.247 I/Renderer(19712): InitDeferred complete: 18 job(s) in 18 frame(s)
+12-19 15:23:37.261 I/MainActivity(19712): BGM playing: Special/tes4title.mp3
+12-19 15:23:37.276 I/Renderer(19712): Retrying game data load (1/300; data path present, archives not loaded)
+12-19 15:23:37.278 I/Renderer(19712): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 15:23:37.279 I/Renderer(19712): Loading ESM game data (fallback, no plugins.txt)...
+12-19 15:23:37.935 I/Renderer(19712):   [OK] Extracted Oblivion.esm (277504985 bytes)
+12-19 15:23:37.941 I/Renderer(19712): Parsing Oblivion.esm on a worker thread...
+12-19 15:23:50.046 I/Renderer(19712):   [OK] Loaded Oblivion.esm (async, accepted esm size=277504985)
+12-19 15:23:50.047 I/Renderer(19712): Record count: 1112136
+12-19 15:23:50.047 I/Renderer(19712): Plugin count: 1
+12-19 15:23:50.047 I/Renderer(19712): CELL records: 35494
+12-19 15:23:50.047 I/Renderer(19712): NPC_ records: 2482
+12-19 15:23:50.047 I/Renderer(19712): WEAP records: 1319
+12-19 15:23:50.118 I/Renderer(19712): === createTestScenario() START ===
+12-19 15:23:50.119 I/Renderer(19712): === Building world from ESM data ===
+12-19 15:23:50.122 I/Renderer(19712): SkyWeatherSystem: 21 WTHR records applied from ESM
+12-19 15:23:50.123 I/Renderer(19712): Loading 35494 cells from ESM data (84 worldspaces, main=0x0000003C with 14687 cells)
+12-19 15:23:50.135 I/Renderer(19712): Main worldspace 0x0000003C: per-cell XCLW water only (no WRLD default)
+12-19 15:23:50.135 I/Renderer(19712):   Cell: 0x00008175 '' () grid=[-1,-8]
+12-19 15:23:50.135 I/Renderer(19712):   Cell: 0x00008173 '' () grid=[-2,-8]
+12-19 15:23:50.135 I/Renderer(19712):   Cell: 0x00008172 '' () grid=[-3,-8]
+12-19 15:23:50.135 I/Renderer(19712):   Cell: 0x00008171 '' () grid=[-4,-8]
+12-19 15:23:50.136 I/Renderer(19712):   Cell: 0x00008170 '' () grid=[-5,-8]
+12-19 15:23:50.136 I/Renderer(19712):   Cell: 0x0000816F '' () grid=[-6,-8]
+12-19 15:23:50.136 I/Renderer(19712):   Cell: 0x0000816E '' () grid=[-7,-8]
+12-19 15:23:50.136 I/Renderer(19712):   Cell: 0x0000816D '' () grid=[-8,-8]
+12-19 15:23:50.160 I/Renderer(19712): Registered 14686 exterior cells (1855 interior skipped, 18952 other worldspaces skipped, 1 duplicate grid squares)
+12-19 15:23:50.331 I/Renderer(19712): Indexed 579849 exterior reference positions for AI package locations
+12-19 15:23:50.331 I/Renderer(19712): Processing 1029280 references from ESM data (ACHR=2190, ACRE=1473, REFR=1025617)
+12-19 15:23:50.339 I/Renderer(19712):   Placed NPC: 0x0001A118 'S'fara' at (89032.2, 566.9, -34488.9)
+12-19 15:23:50.342 I/Renderer(19712):   Placed NPC: 0x000133BB 'Gaius Prentus' at (88984.0, 592.4, -34302.7)
+12-19 15:23:50.345 I/Renderer(19712):   Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)
+12-19 15:23:50.346 I/Renderer(19712):   Placed NPC: 0x000C5746 'Agnar the Unwavering' at (145033.0, 31163.6, 139161.5)
+12-19 15:23:50.347 I/Renderer(19712):   Placed NPC: 0x000C5728 'Andre Labouche' at (131907.2, 20317.0, 138797.0)
+12-19 15:23:50.349 I/Renderer(19712):   Placed NPC: 0x000C47C8 'Camonna Tong Thug' at (129307.5, 16808.0, 124822.1)
+12-19 15:23:50.351 I/Renderer(19712):   Placed NPC: 0x000C47C7 'Camonna Tong Thug' at (129294.0, 16808.0, 124583.9)
+12-19 15:23:50.352 I/Renderer(19712):   Placed NPC: 0x000C45B8 'Shady Sam' at (20751.1, 3554.7, 69931.8)
+12-19 15:23:53.325 I/Renderer(19712): Placed 344 actors and 577715 object references (575155 resolved to a model, 391854 STAT, 2560 unresolvable; 449431 interior refs skipped, 0 unowned refs skipped)
+12-19 15:23:53.489 I/Renderer(19712): Door transitions: 4353 doors registered (6791 door REFRs, 2438 without XTEL, 0 target ref unresolved, 0 target cell unresolved)
+12-19 15:23:53.760 I/Renderer(19712): DialogueManager: 3817 dialogue trees loaded from ESM
+12-19 15:23:53.761 I/Renderer(19712): BookReader bound to ESMManager (887 books available)
+12-19 15:23:53.938 I/Renderer(19712): QuestFlowController: 390 quests registered from ESM
+12-19 15:23:53.938 I/Renderer(19712): Loading 31823 terrain records from ESM data
+12-19 15:23:53.942 I/Renderer(19712): Terrain assigned to 14686 cells (16103 records had no matching cell, 201082 ATXT/VTXT layers kept compact)
+12-19 15:23:53.943 I/Renderer(19712): Exterior cells with terrain: 14686
+12-19 15:23:53.949 I/Renderer(19712): Loaded 1319 weapons from ESM data
+12-19 15:23:53.949 I/Renderer(19712): Found 84 worldspaces
+12-19 15:23:53.958 I/Renderer(19712): Found 2386 leveled lists
+12-19 15:23:53.958 I/Renderer(19712):   LVLI=1996 LVLC=1 LVSP=389
+12-19 15:23:53.960 D/Renderer(19712):   Spawned from LVLC 'SE10LLOrderPriest100': NPC 'Priest of Order' (0x0008F114) level=4294967293
+12-19 15:23:53.963 D/Renderer(19712):   Spawned from LVLC 'SEPrisonBossDementia100': NPC 'Dark Seducer Turnkey' (0x0008DBF7) level=2
+12-19 15:23:53.964 D/Renderer(19712):   Spawned from LVLC 'SEPrisonBossMania100': NPC 'Golden Saint Turnkey' (0x0008DBF6) level=2
+12-19 15:23:53.964 D/Renderer(19712):   Spawned from LVLC 'SE10LLPinnacle05bKnight100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.965 D/Renderer(19712):   Spawned from LVLC 'SE10LLPinnacle05bKnight100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.967 D/Renderer(19712):   Spawned from LVLC 'SE10LLPinnacle04bKnight100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.968 D/Renderer(19712):   Spawned from LVLC 'SE10LLPinnacle04bKnight100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.969 D/Renderer(19712):   Spawned from LVLC 'SE10LLPinnacle04aKnight100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.972 D/Renderer(19712):   Spawned from LVLC 'SE10LLPinnacle04aKnight100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.973 D/Renderer(19712):   Spawned from LVLC 'SE10LLKnightSentry100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.976 D/Renderer(19712):   Spawned from LVLC 'SE10LLKnightSentry100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.976 D/Renderer(19712):   Spawned from LVLC 'SE10LLBrellach04bKnight100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.977 D/Renderer(19712):   Spawned from LVLC 'SE10LLBrellach04bKnight100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.977 D/Renderer(19712):   Spawned from LVLC 'SE10LLBrellach05bKnight100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.979 D/Renderer(19712):   Spawned from LVLC 'SE10LLBrellach05bKnight100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.979 D/Renderer(19712):   Spawned from LVLC 'SE08LL1KnightOfOrderInitial': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.980 D/Renderer(19712):   Spawned from LVLC 'SE08LL1KnightOfOrderInitial': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.980 D/Renderer(19712):   Spawned from LVLC 'SE08LL1KnightOfOrderBattle': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.981 D/Renderer(19712):   Spawned from LVLC 'SE08LL1KnightOfOrderBattle': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.981 D/Renderer(19712):   Spawned from LVLC 'SE45zLackey': NPC 'Zealot Neophyte' (0x00041199) level=4294967294
+12-19 15:23:53.981 D/Renderer(19712):   Spawned from LVLC 'SE45zLackey': NPC 'Zealot Neophyte' (0x00041194) level=4294967294
+12-19 15:23:53.984 D/Renderer(19712):   Spawned from LVLC 'SE45zLackey': NPC 'Zealot Neophyte' (0x00052844) level=4294967294
+12-19 15:23:53.986 D/Renderer(19712):   Spawned from LVLC 'SE45zLackey': NPC 'Zealot Neophyte' (0x00052845) level=4294967294
+12-19 15:23:53.986 D/Renderer(19712):   Spawned from LVLC 'SEXPXavaraPatrolList02': NPC 'Zealot Neophyte' (0x00041199) level=4294967294
+12-19 15:23:53.986 D/Renderer(19712):   Spawned from LVLC 'SEXPXavaraPatrolList01': NPC 'Zealot Neophyte' (0x00041199) level=4294967294
+12-19 15:23:53.987 D/Renderer(19712):   Spawned from LVLC 'SE03LL1KnightOfOrder100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.988 D/Renderer(19712):   Spawned from LVLC 'SE03LL1KnightOfOrder100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.989 D/Renderer(19712):   Spawned from LVLC 'SE08WalkToPassWallList': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.989 D/Renderer(19712):   Spawned from LVLC 'SE08WalkToPassWallList': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.990 D/Renderer(19712):   Spawned from LVLC 'SE32generidZealotMissile100': NPC 'Ghost Fanatic Archer' (0x00050C89) level=4294967294
+12-19 15:23:53.991 D/Renderer(19712):   Spawned from LVLC 'SE32generidZealotMissile100': NPC 'Ghost Fanatic Archer' (0x00050C8A) level=4294967292
+12-19 15:23:53.991 D/Renderer(19712):   Spawned from LVLC 'SE32generidZealotMissile100': NPC 'Ghost Fanatic Archer' (0x00050C8B) level=4294967292
+12-19 15:23:53.992 D/Renderer(19712):   Spawned from LVLC 'SE32genericDefenderMissile100': NPC 'Vitharn Ghost Archer' (0x00050C8D) level=0
+12-19 15:23:53.992 D/Renderer(19712):   Spawned from LVLC 'SE32genericDefenderMissile100': NPC 'Vitharn Ghost Archer' (0x00050C8E) level=0
+12-19 15:23:53.993 D/Renderer(19712):   Spawned from LVLC 'SE32genericDefenderMissile100': NPC 'Vitharn Ghost Archer' (0x00050C8F) level=0
+12-19 15:23:53.996 D/Renderer(19712):   Spawned from LVLC 'SE10LLBrellach04aKnight100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:53.997 D/Renderer(19712):   Spawned from LVLC 'SE10LLBrellach04aKnight100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:53.997 D/Renderer(19712):   Spawned from LVLC 'SELL1HereticMageLvl100': NPC 'Heretic Novitiate' (0x00041273) level=4294967294
+12-19 15:23:53.998 D/Renderer(19712):   Spawned from LVLC 'SELL1HereticMage100': NPC 'Heretic Novitiate' (0x00041273) level=4294967294
+12-19 15:23:53.999 D/Renderer(19712):   Spawned from LVLC 'SELL1HereticMage100': NPC 'Heretic Novitiate' (0x00041278) level=4294967294
+12-19 15:23:53.999 D/Renderer(19712):   Spawned from LVLC 'SELL1HereticMage100': NPC 'Heretic Novitiate' (0x0005282E) level=4294967294
+12-19 15:23:53.999 D/Renderer(19712):   Spawned from LVLC 'SELL1HereticMage100': NPC 'Heretic Novitiate' (0x0005282F) level=4294967294
+12-19 15:23:54.000 D/Renderer(19712):   Spawned from LVLC 'SELL1ZealotMageLvl100': NPC 'Zealot Neophyte' (0x00041199) level=4294967294
+12-19 15:23:54.002 D/Renderer(19712):   Spawned from LVLC 'SELL1ZealotMage100': NPC 'Zealot Neophyte' (0x00041199) level=4294967294
+12-19 15:23:54.002 D/Renderer(19712):   Spawned from LVLC 'SELL1ZealotMage100': NPC 'Zealot Neophyte' (0x00041194) level=4294967294
+12-19 15:23:54.003 D/Renderer(19712):   Spawned from LVLC 'SELL1ZealotMage100': NPC 'Zealot Neophyte' (0x00052844) level=4294967294
+12-19 15:23:54.004 D/Renderer(19712):   Spawned from LVLC 'SELL1ZealotMage100': NPC 'Zealot Neophyte' (0x00052845) level=4294967294
+12-19 15:23:54.004 D/Renderer(19712):   Spawned from LVLC 'SELL1HereticBossLvl100': NPC 'Heretic Novitiate' (0x0004127D) level=0
+12-19 15:23:54.005 D/Renderer(19712):   Spawned from LVLC 'SELL1ZealotBossLvl100': NPC 'Zealot Neophyte' (0x0004118F) level=0
+12-19 15:23:54.006 D/Renderer(19712):   Spawned from LVLC 'SE32genericZealotMelee100': NPC 'Ghost Fanatic' (0x0003DBAA) level=4294967294
+12-19 15:23:54.006 D/Renderer(19712):   Spawned from LVLC 'SE32genericZealotMelee100': NPC 'Ghost Fanatic' (0x00050C85) level=4294967292
+12-19 15:23:54.007 D/Renderer(19712):   Spawned from LVLC 'SE32genericZealotMelee100': NPC 'Ghost Fanatic' (0x00050C86) level=4294967290
+12-19 15:23:54.008 D/Renderer(19712):   Spawned from LVLC 'SE32genericDefenderMelee100': NPC 'Vitharn Ghost Soldier' (0x0003DBBC) level=0
+12-19 15:23:54.009 D/Renderer(19712):   Spawned from LVLC 'SE32genericDefenderMelee100': NPC 'Vitharn Ghost Soldier' (0x00050C87) level=0
+12-19 15:23:54.010 D/Renderer(19712):   Spawned from LVLC 'SE32genericDefenderMelee100': NPC 'Vitharn Ghost Soldier' (0x00050C88) level=0
+12-19 15:23:54.011 D/Renderer(19712):   Spawned from LVLC 'SE10LLKnightOfOrder100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:54.011 D/Renderer(19712):   Spawned from LVLC 'SE10LLKnightOfOrder100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:54.012 D/Renderer(19712):   Spawned from LVLC 'SE13LL1KnightOfOrderRespawn100': NPC 'Knight of Order' (0x00094A38) level=4294967291
+12-19 15:23:54.012 D/Renderer(19712):   Spawned from LVLC 'SELL1KnightOfOrderRespawn100': NPC 'Knight of Order' (0x00094A28) level=4294967292
+12-19 15:23:54.013 D/Renderer(19712):   Spawned from LVLC 'SELL1KnightOfOrderRespawn100': NPC 'Knight of Order' (0x00094A38) level=4294967291
+12-19 15:23:54.013 D/Renderer(19712):   Spawned from LVLC 'SELL1KnightOfOrder100': NPC 'Knight of Order' (0x00078C31) level=4294967292
+12-19 15:23:54.013 D/Renderer(19712):   Spawned from LVLC 'SELL1KnightOfOrder100': NPC 'Knight of Order' (0x0001445C) level=4294967292
+12-19 15:23:54.015 D/Renderer(19712):   Spawned from LVLC 'LL0VampireWitchhunter100': NPC 'Vampire Witchhunter' (0x00032652) level=4294967294
+12-19 15:23:54.016 D/Renderer(19712):   Spawned from LVLC 'LL0VampireWitchhunter100': NPC 'Vampire Witchhunter' (0x00069B06) level=4294967293
+12-19 15:23:54.017 D/Renderer(19712):   Spawned from LVLC 'LL0VampireWitchhunter100': NPC 'Vampire Witchhunter' (0x00069B07) level=4294967292
+12-19 15:23:54.017 D/Renderer(19712):   Spawned from LVLC 'LL0VampireWarrior100': NPC 'Vampire Warrior' (0x00032640) level=4294967294
+12-19 15:23:54.018 D/Renderer(19712):   Spawned from LVLC 'LL0VampireWarrior100': NPC 'Vampire Warrior' (0x00069B04) level=4294967293
+12-19 15:23:54.019 D/Renderer(19712):   Spawned from LVLC 'LL0VampireWarrior100': NPC 'Vampire Warrior' (0x00069B05) level=4294967292
+12-19 15:23:54.019 D/Renderer(19712):   Spawned from LVLC 'LL0VampireThief100': NPC 'Vampire Thief' (0x00032647) level=0
+12-19 15:23:54.020 D/Renderer(19712):   Spawned from LVLC 'LL0VampireThief100': NPC 'Vampire Thief' (0x00069B02) level=4294967295
+12-19 15:23:54.020 D/Renderer(19712):   Spawned from LVLC 'LL0VampireThief100': NPC 'Vampire Thief' (0x00069B03) level=4294967294
+12-19 15:23:54.020 D/Renderer(19712):   Spawned from LVLC 'LL0VampireSpellsword100': NPC 'Vampire Spellsword' (0x00032653) level=4294967294
+12-19 15:23:54.021 D/Renderer(19712):   Spawned from LVLC 'LL0VampireSpellsword100': NPC 'Vampire Spellsword' (0x00069B00) level=4294967293
+12-19 15:23:54.022 D/Renderer(19712):   Spawned from LVLC 'LL0VampireSpellsword100': NPC 'Vampire Spellsword' (0x00069B01) level=4294967292
+12-19 15:23:54.022 D/Renderer(19712):   Spawned from LVLC 'LL0VampireSorcerer100': NPC 'Vampire Sorcerer' (0x0003264F) level=4294967294
+12-19 15:23:54.023 D/Renderer(19712):   Spawned from LVLC 'LL0VampireSorcerer100': NPC 'Vampire Sorcerer' (0x00069AFE) level=4294967293
+12-19 15:23:54.024 D/Renderer(19712):   Spawned from LVLC 'LL0VampireSorcerer100': NPC 'Vampire Sorcerer' (0x00069AFF) level=4294967292
+12-19 15:23:54.024 D/Renderer(19712):   Spawned from LVLC 'LL0VampireScout100': NPC 'Vampire Scout' (0x00032644) level=4294967295
+12-19 15:23:54.025 D/Renderer(19712):   Spawned from LVLC 'LL0VampireScout100': NPC 'Vampire Scout' (0x00069AFC) level=4294967294
+12-19 15:23:54.026 D/Renderer(19712):   Spawned from LVLC 'LL0VampireScout100': NPC 'Vampire Scout' (0x00069AFD) level=4294967293
+12-19 15:23:54.027 D/Renderer(19712):   Spawned from LVLC 'LL0VampireRogue100': NPC 'Vampire Rogue' (0x00032646) level=4294967294
+12-19 15:23:54.028 D/Renderer(19712):   Spawned from LVLC 'LL0VampireRogue100': NPC 'Vampire Rogue' (0x00069AFA) level=4294967293
+12-19 15:23:54.029 D/Renderer(19712):   Spawned from LVLC 'LL0VampireRogue100': NPC 'Vampire Rogue' (0x00069AFB) level=4294967292
+12-19 15:23:54.029 D/Renderer(19712):   Spawned from LVLC 'LL0VampirePilgrim100': NPC 'Vampire Pilgrim' (0x0003264C) level=4294967295
+12-19 15:23:54.029 D/Renderer(19712):   Spawned from LVLC 'LL0VampirePilgrim100': NPC 'Vampire Pilgrim' (0x00069AF8) level=4294967294
+12-19 15:23:54.030 D/Renderer(19712):   Spawned from LVLC 'LL0VampirePilgrim100': NPC 'Vampire Pilgrim' (0x00069AF9) level=4294967293
+12-19 15:23:54.030 D/Renderer(19712):   Spawned from LVLC 'LL0VampireNightblade100': NPC 'Vampire Nightblade' (0x00032654) level=4294967294
+12-19 15:23:54.031 D/Renderer(19712):   Spawned from LVLC 'LL0VampireNightblade100': NPC 'Vampire Nightblade' (0x00069AF6) level=4294967293
+12-19 15:23:54.032 D/Renderer(19712):   Spawned from LVLC 'LL0VampireNightblade100': NPC 'Vampire Nightblade' (0x00069AF7) level=4294967292
+12-19 15:23:54.032 D/Renderer(19712):   Spawned from LVLC 'LL0VampireMonk100': NPC 'Vampire Monk' (0x0003264B) level=4294967295
+12-19 15:23:54.033 D/Renderer(19712):   Spawned from LVLC 'LL0VampireMonk100': NPC 'Vampire Monk' (0x00069AF4) level=4294967294
+12-19 15:23:54.034 D/Renderer(19712):   Spawned from LVLC 'LL0VampireMonk100': NPC 'Vampire Monk' (0x00069AF5) level=4294967293
+12-19 15:23:54.034 D/Renderer(19712):   Spawned from LVLC 'LL0VampireMage100': NPC 'Vampire Mage' (0x0003264E) level=4294967294
+12-19 15:23:54.035 D/Renderer(19712):   Spawned from LVLC 'LL0VampireMage100': NPC 'Vampire Mage' (0x00069AF2) level=4294967293
+12-19 15:23:54.035 D/Renderer(19712):   Spawned from LVLC 'LL0VampireMage100': NPC 'Vampire Mage' (0x00069AF3) level=4294967292
+12-19 15:23:54.035 D/Renderer(19712):   Spawned from LVLC 'LL0VampireKnight100': NPC 'Vampire Knight' (0x00032643) level=4294967294
+12-19 15:23:54.036 D/Renderer(19712):   Spawned from LVLC 'LL0VampireKnight100': NPC 'Vampire Knight' (0x00069AF0) level=4294967293
+12-19 15:23:54.036 D/Renderer(19712):   Spawned from LVLC 'LL0VampireKnight100': NPC 'Vampire Knight' (0x00069AF1) level=4294967292
+12-19 15:23:54.038 D/Renderer(19712):   Spawned from LVLC 'LL0VampireHealer100': NPC 'Vampire Sorcerer' (0x00032650) level=4294967294
+12-19 15:23:54.038 D/Renderer(19712):   Spawned from LVLC 'LL0VampireHealer100': NPC 'Vampire Sorcerer' (0x00069AEE) level=4294967293
+12-19 15:23:54.039 D/Renderer(19712):   Spawned from LVLC 'LL0VampireHealer100': NPC 'Vampire Sorcerer' (0x00069AEF) level=4294967292
+12-19 15:23:54.039 D/Renderer(19712):   Spawned from LVLC 'LL0VampireCrusader100': NPC 'Vampire Crusader' (0x00032642) level=4294967294
+12-19 15:23:54.040 D/Renderer(19712):   Spawned from LVLC 'LL0VampireCrusader100': NPC 'Vampire Crusader' (0x00069AEC) level=4294967293
+12-19 15:23:54.040 D/Renderer(19712):   Spawned from LVLC 'LL0VampireCrusader100': NPC 'Vampire Crusader' (0x00069AED) level=4294967292
+12-19 15:23:54.041 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBarbarian100': NPC 'Vampire Barbarian' (0x00032641) level=4294967294
+12-19 15:23:54.041 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBarbarian100': NPC 'Vampire Barbarian' (0x00069AE6) level=4294967293
+12-19 15:23:54.042 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBarbarian100': NPC 'Vampire Barbarian' (0x00069AE7) level=4294967292
+12-19 15:23:54.042 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBattlemage100': NPC 'Vampire Battlemage' (0x00032651) level=4294967294
+12-19 15:23:54.043 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBattlemage100': NPC 'Vampire Battlemage' (0x00069AEA) level=4294967293
+12-19 15:23:54.043 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBattlemage100': NPC 'Vampire Battlemage' (0x00069AEB) level=4294967292
+12-19 15:23:54.044 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBard100': NPC 'Vampire Bard' (0x0003264D) level=4294967295
+12-19 15:23:54.044 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBard100': NPC 'Vampire Bard' (0x00069AE8) level=4294967294
+12-19 15:23:54.044 D/Renderer(19712):   Spawned from LVLC 'LL0VampireBard100': NPC 'Vampire Bard' (0x00069AE9) level=4294967293
+12-19 15:23:54.047 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAssassin100': NPC 'Vampire Assassin' (0x00032649) level=0
+12-19 15:23:54.048 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAssassin100': NPC 'Vampire Assassin' (0x00069AE4) level=4294967293
+12-19 15:23:54.050 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAssassin100': NPC 'Vampire Assassin' (0x00069AE5) level=4294967294
+12-19 15:23:54.050 D/Renderer(19712):   Spawned from LVLC 'LL0VampireArcher100': NPC 'Vampire Archer' (0x00032645) level=0
+12-19 15:23:54.052 D/Renderer(19712):   Spawned from LVLC 'LL0VampireArcher100': NPC 'Vampire Archer' (0x00069AE2) level=4294967295
+12-19 15:23:54.052 D/Renderer(19712):   Spawned from LVLC 'LL0VampireArcher100': NPC 'Vampire Archer' (0x00069AE3) level=4294967294
+12-19 15:23:54.054 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAgent100': NPC 'Vampire Agent' (0x00032648) level=0
+12-19 15:23:54.055 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAgent100': NPC 'Vampire Agent' (0x00069AE0) level=4294967295
+12-19 15:23:54.056 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAgent100': NPC 'Vampire Agent' (0x00069AE1) level=4294967294
+12-19 15:23:54.056 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAcrobat100': NPC 'Vampire Acrobat' (0x0003264A) level=0
+12-19 15:23:54.056 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAcrobat100': NPC 'Vampire Acrobat' (0x00069ADE) level=4294967295
+12-19 15:23:54.057 D/Renderer(19712):   Spawned from LVLC 'LL0VampireAcrobat100': NPC 'Vampire Acrobat' (0x00069ADF) level=4294967294
+12-19 15:23:54.058 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005564) level=2
+12-19 15:23:54.060 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005565) level=3
+12-19 15:23:54.061 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005566) level=3
+12-19 15:23:54.061 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005567) level=4
+12-19 15:23:54.062 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005568) level=4
+12-19 15:23:54.062 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005563) level=2
+12-19 15:23:54.062 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005561) level=3
+12-19 15:23:54.063 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005562) level=3
+12-19 15:23:54.063 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005571) level=4
+12-19 15:23:54.063 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman100': NPC 'Argonian Tribesman' (0x00005560) level=4
+12-19 15:23:54.064 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveChieftain100': NPC 'Argonian Chieftain' (0x0000556F) level=6
+12-19 15:23:54.065 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveChieftain100': NPC 'Argonian Chieftain' (0x00005570) level=6
+12-19 15:23:54.065 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveChieftain100': NPC 'Argonian Chieftain' (0x0000556D) level=5
+12-19 15:23:54.066 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveChieftain100': NPC 'Argonian Chieftain' (0x0000556E) level=5
+12-19 15:23:54.067 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveShaman100': NPC 'Argonian Shaman' (0x0000556C) level=3
+12-19 15:23:54.068 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveShaman100': NPC 'Argonian Shaman' (0x0000556B) level=4
+12-19 15:23:54.069 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveShaman100': NPC 'Argonian Shaman' (0x0000556A) level=2
+12-19 15:23:54.069 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveShaman100': NPC 'Argonian Shaman' (0x00005569) level=3
+12-19 15:23:54.071 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005564) level=2
+12-19 15:23:54.072 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005565) level=3
+12-19 15:23:54.072 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005566) level=3
+12-19 15:23:54.072 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005567) level=4
+12-19 15:23:54.073 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005568) level=4
+12-19 15:23:54.073 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005563) level=2
+12-19 15:23:54.073 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005561) level=3
+12-19 15:23:54.074 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005562) level=3
+12-19 15:23:54.075 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005571) level=4
+12-19 15:23:54.075 D/Renderer(19712):   Spawned from LVLC 'LL0VeyondCaveTribesman75': NPC 'Argonian Tribesman' (0x00005560) level=4
+12-19 15:23:54.075 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora3Kynreeve100NOSUMMON': NPC 'Dremora Kynreeve' (0x00000FD6) level=12
+12-19 15:23:54.076 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora2Kynval100NOSUMMON': NPC 'Dremora Kynval' (0x00000FD3) level=9
+12-19 15:23:54.076 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora1Caitiff100NOSUMMON': NPC 'Dremora Caitiff' (0x00000FCF) level=6
+12-19 15:23:54.078 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora0Churl100NOSUMMON': NPC 'Dremora Churl' (0x00000FCC) level=4294967295
+12-19 15:23:54.078 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora6Valkynaz100NOSUMMON': NPC 'Dremora Valkynaz' (0x00000FC8) level=0
+12-19 15:23:54.079 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora5Markynaz100NOSUMMON': NPC 'Dremora Markynaz' (0x00000FDC) level=4294967293
+12-19 15:23:54.079 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora4Kynmarcher100NOSUMMON': NPC 'Dremora Kynmarcher' (0x00000FD9) level=15
+12-19 15:23:54.081 D/Renderer(19712):   Spawned from LVLC 'LL1BanditHighwayman100': NPC 'Highwayman' (0x000C5227) level=2
+12-19 15:23:54.081 D/Renderer(19712):   Spawned from LVLC 'LL1BanditHighwayman100': NPC 'Highwayman' (0x000C5228) level=2
+12-19 15:23:54.082 D/Renderer(19712):   Spawned from LVLC 'LL1BanditHighwayman100': NPC 'Highwayman' (0x000C5229) level=2
+12-19 15:23:54.084 D/Renderer(19712):   Spawned from LVLC 'LL1BanditHighwayman100': NPC 'Highwayman' (0x000C522A) level=2
+12-19 15:23:54.085 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMagic': NPC 'Bandit Hedge Wizard' (0x0003DC57) level=4294967294
+12-19 15:23:54.086 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMagic': NPC 'Bandit Hedge Wizard' (0x0003DC58) level=4294967293
+12-19 15:23:54.086 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMagic': NPC 'Bandit Hedge Wizard' (0x00069AD4) level=4294967293
+12-19 15:23:54.086 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMagic': NPC 'Bandit Hedge Wizard' (0x0003DC56) level=4294967295
+12-19 15:23:54.087 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMagic': NPC 'Bandit Hedge Wizard' (0x0003DC55) level=4294967294
+12-19 15:23:54.088 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x00069AD2) level=4294967293
+12-19 15:23:54.088 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC43) level=4294967295
+12-19 15:23:54.089 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC45) level=4294967294
+12-19 15:23:54.089 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC44) level=4294967294
+12-19 15:23:54.090 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC42) level=4294967293
+12-19 15:23:54.091 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x00069AD3) level=4294967293
+12-19 15:23:54.092 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC47) level=4294967295
+12-19 15:23:54.092 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC23) level=4294967294
+12-19 15:23:54.093 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC46) level=4294967294
+12-19 15:23:54.094 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMissile': NPC 'Bandit Bowman' (0x0003DC48) level=4294967293
+12-19 15:23:54.094 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x00069AD5) level=4294967293
+12-19 15:23:54.095 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB33) level=4294967295
+12-19 15:23:54.095 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB34) level=4294967294
+12-19 15:23:54.095 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB35) level=4294967294
+12-19 15:23:54.096 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB31) level=4294967293
+12-19 15:23:54.096 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x00069AD1) level=4294967293
+12-19 15:23:54.096 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB2B) level=4294967295
+12-19 15:23:54.097 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB2F) level=4294967294
+12-19 15:23:54.097 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB2D) level=4294967294
+12-19 15:23:54.099 D/Renderer(19712):   Spawned from LVLC 'LL1BanditCampMelee': NPC 'Bandit' (0x0003DB27) level=4294967293
+12-19 15:23:54.100 D/Renderer(19712):   Spawned from LVLC 'Dark07Mercenary100': NPC 'Mercenary' (0x0007BA7F) level=4294967292
+12-19 15:23:54.100 D/Renderer(19712):   Spawned from LVLC 'Dark07Mercenary100': NPC 'Mercenary' (0x0007BA7C) level=4294967286
+12-19 15:23:54.101 D/Renderer(19712):   Spawned from LVLC 'Dark07Mercenary100': NPC 'Mercenary' (0x0007BA80) level=4294967294
+12-19 15:23:54.104 D/Renderer(19712):   Spawned from LVLC 'Dark07Mercenary100': NPC 'Mercenary' (0x0007BA7E) level=4294967290
+12-19 15:23:54.104 D/Renderer(19712):   Spawned from LVLC 'Dark07Mercenary100': NPC 'Mercenary' (0x0007BA7D) level=4294967288
+12-19 15:23:54.105 D/Renderer(19712):   Spawned from LVLC 'KvatchTownBossCreature': NPC 'Dremora Caitiff' (0x00047389) level=6
+12-19 15:23:54.105 D/Renderer(19712):   Spawned from LVLC 'OrcAdventurerRandom10': NPC 'Adventurer' (0x0001F1A8) level=4294967294
+12-19 15:23:54.105 D/Renderer(19712):   Spawned from LVLC 'OrcAdventurerRandom50': NPC 'Adventurer' (0x0001F1A8) level=4294967294
+12-19 15:23:54.106 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossBlackBow100': NPC 'Black Bow Ringleader' (0x000908B6) level=4
+12-19 15:23:54.107 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissileBlackBow100': NPC 'Black Bow Bandit' (0x000908AC) level=4294967295
+12-19 15:23:54.107 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora6ValkynazMage100': NPC 'Dremora Valkynaz' (0x00092D9F) level=0
+12-19 15:23:54.108 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora5MarkynazMage100': NPC 'Dremora Markynaz' (0x00092D9E) level=4294967293
+12-19 15:23:54.108 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora4KynmarcherMage100': NPC 'Dremora Kynmarcher' (0x00092D9D) level=15
+12-19 15:23:54.108 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora3KynreeveMage100': NPC 'Dremora Kynreeve' (0x00092D9C) level=12
+12-19 15:23:54.109 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora2KynvalMage100': NPC 'Dremora Kynval' (0x00092D9B) level=9
+12-19 15:23:54.109 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora1CaitiffMage100': NPC 'Dremora Caitiff' (0x00092D9A) level=6
+12-19 15:23:54.111 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora0ChurlMage100': NPC 'Dremora Churl' (0x00092DA5) level=4294967295
+12-19 15:23:54.112 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora5MarkynazArcher100': NPC 'Dremora Markynaz' (0x000146C0) level=4294967293
+12-19 15:23:54.115 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora6ValkynazArcher100': NPC 'Dremora Valkynaz' (0x000146C9) level=0
+12-19 15:23:54.115 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora4KynmarcherArcher100': NPC 'Dremora Kynmarcher' (0x000146BD) level=15
+12-19 15:23:54.115 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora3KynreeveArcher100': NPC 'Dremora Kynreeve' (0x000146B8) level=12
+12-19 15:23:54.116 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora2KyvalArcher100': NPC 'Dremora Kynval' (0x000146B5) level=9
+12-19 15:23:54.116 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora2KyvalArcher100': NPC 'Dremora Kynval' (0x000146B6) level=9
+12-19 15:23:54.117 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora2KyvalArcher100': NPC 'Dremora Kynval' (0x000146B7) level=9
+12-19 15:23:54.117 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora1CaitiffArcher100': NPC 'Dremora Caitiff' (0x00014696) level=6
+12-19 15:23:54.118 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora0ChurlArcher100': NPC 'Dremora Churl' (0x00014692) level=4294967295
+12-19 15:23:54.118 D/Renderer(19712):   Spawned from LVLC 'MG13BloodcrustVampire100': NPC 'Bloodcrust Vampire' (0x00099A6A) level=0
+12-19 15:23:54.119 D/Renderer(19712):   Spawned from LVLC 'MQ06MythicDawnGuardRandom': NPC 'Mythic Dawn Guard' (0x00094E84) level=4294967294
+12-19 15:23:54.119 D/Renderer(19712):   Spawned from LVLC 'MQ06MythicDawnAcolyteRandom': NPC 'Mythic Dawn Acolyte' (0x00094E88) level=4294967291
+12-19 15:23:54.120 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora0Churl100': NPC 'Dremora Churl' (0x00092DA0) level=4294967295
+12-19 15:23:54.120 D/Renderer(19712):   Spawned from LVLC 'LL1VampireBossLvl100': NPC 'Vampire Matriarch' (0x00032BFC) level=2
+12-19 15:23:54.120 D/Renderer(19712):   Spawned from LVLC 'MG16LeveledMage': NPC 'Mage' (0x00032942) level=0
+12-19 15:23:54.122 D/Renderer(19712):   Spawned from LVLC 'LL1NecromancerBoss100': NPC 'Necromancer Adept' (0x0004B946) level=0
+12-19 15:23:54.122 D/Renderer(19712):   Spawned from LVLC 'LL1NecromancerBoss100': NPC 'Necromancer Adept' (0x0004B945) level=0
+12-19 15:23:54.122 D/Renderer(19712):   Spawned from LVLC 'LL1NecromancerBoss100': NPC 'Necromancer Adept' (0x0004B947) level=0
+12-19 15:23:54.123 D/Renderer(19712):   Spawned from LVLC 'LL1NecromancerBoss100': NPC 'Necromancer Adept' (0x0004B948) level=0
+12-19 15:23:54.123 D/Renderer(19712):   Spawned from LVLC 'LL1ConjurerBossLvl100': NPC 'Conjurer Adept' (0x0004B940) level=0
+12-19 15:23:54.123 D/Renderer(19712):   Spawned from LVLC 'LL1ConjurerBossLvl100': NPC 'Conjurer Adept' (0x0004B941) level=0
+12-19 15:23:54.125 D/Renderer(19712):   Spawned from LVLC 'LL1ConjurerBossLvl100': NPC 'Conjurer Adept' (0x0004B942) level=0
+12-19 15:23:54.125 D/Renderer(19712):   Spawned from LVLC 'LL1ConjurerBossLvl100': NPC 'Conjurer Adept' (0x0004B943) level=0
+12-19 15:23:54.127 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B939) level=4294967292
+12-19 15:23:54.128 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B93A) level=4294967294
+12-19 15:23:54.129 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B93B) level=4294967292
+12-19 15:23:54.129 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B93C) level=4294967293
+12-19 15:23:54.131 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0001E5E5) level=4294967293
+12-19 15:23:54.132 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B936) level=4294967292
+12-19 15:23:54.132 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B937) level=4294967294
+12-19 15:23:54.136 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x0004B938) level=4294967293
+12-19 15:23:54.137 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x00069ADC) level=4294967293
+12-19 15:23:54.138 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer50': NPC 'Necromancer' (0x00069ADD) level=4294967292
+12-19 15:23:54.138 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B939) level=4294967292
+12-19 15:23:54.139 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B93A) level=4294967294
+12-19 15:23:54.139 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B93B) level=4294967292
+12-19 15:23:54.140 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B93C) level=4294967293
+12-19 15:23:54.140 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0001E5E5) level=4294967293
+12-19 15:23:54.140 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B936) level=4294967292
+12-19 15:23:54.142 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B937) level=4294967294
+12-19 15:23:54.143 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x0004B938) level=4294967293
+12-19 15:23:54.144 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x00069ADC) level=4294967293
+12-19 15:23:54.144 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer75': NPC 'Necromancer' (0x00069ADD) level=4294967292
+12-19 15:23:54.144 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B92B) level=4294967293
+12-19 15:23:54.145 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B92C) level=4294967294
+12-19 15:23:54.146 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B92D) level=4294967292
+12-19 15:23:54.147 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B92E) level=4294967293
+12-19 15:23:54.149 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B928) level=4294967293
+12-19 15:23:54.149 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B929) level=4294967294
+12-19 15:23:54.150 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B909) level=4294967292
+12-19 15:23:54.152 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x0004B92A) level=4294967293
+12-19 15:23:54.152 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x00069ADB) level=4294967292
+12-19 15:23:54.153 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer50': NPC 'Conjurer' (0x00069ADA) level=4294967292
+12-19 15:23:54.154 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora6Valkynaz100': NPC 'Dremora Valkynaz' (0x0003E9CA) level=0
+12-19 15:23:54.155 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora5Markynaz100': NPC 'Dremora Markynaz' (0x0003EE79) level=4294967293
+12-19 15:23:54.156 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora4Kynmarcher100': NPC 'Dremora Kynmarcher' (0x0003E9C8) level=15
+12-19 15:23:54.157 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora3Kynreeve100': NPC 'Dremora Kynreeve' (0x0003EE7F) level=12
+12-19 15:23:54.158 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora2Kynval100': NPC 'Dremora Kynval' (0x0003E9C6) level=9
+12-19 15:23:54.158 D/Renderer(19712):   Spawned from LVLC 'LL0Dremora1Caitiff100': NPC 'Dremora Caitiff' (0x0003EE70) level=6
+12-19 15:23:54.159 D/Renderer(19712):   Spawned from LVLC 'MQ15MythicDawnLow100': NPC 'Ascended Immortal' (0x000998C4) level=4294967291
+12-19 15:23:54.159 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC42) level=4294967293
+12-19 15:23:54.160 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC43) level=4294967295
+12-19 15:23:54.160 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC44) level=4294967294
+12-19 15:23:54.161 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC45) level=4294967294
+12-19 15:23:54.162 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC46) level=4294967294
+12-19 15:23:54.163 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC47) level=4294967295
+12-19 15:23:54.163 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC48) level=4294967293
+12-19 15:23:54.164 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x0003DC23) level=4294967294
+12-19 15:23:54.165 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x00069AD2) level=4294967293
+12-19 15:23:54.165 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile75': NPC 'Bandit Bowman' (0x00069AD3) level=4294967293
+12-19 15:23:54.166 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile50': NPC 'Marauder Archer' (0x00035FD2) level=4294967293
+12-19 15:23:54.166 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile50': NPC 'Marauder Archer' (0x00035FD3) level=4294967292
+12-19 15:23:54.168 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile50': NPC 'Marauder Archer' (0x00035FD4) level=4294967293
+12-19 15:23:54.169 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile50': NPC 'Marauder Archer' (0x00035FD5) level=4294967294
+12-19 15:23:54.170 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile50': NPC 'Marauder Archer' (0x00069AD9) level=4294967292
+12-19 15:23:54.170 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage50': NPC 'Marauder Battlemage' (0x00035FDC) level=4294967293
+12-19 15:23:54.170 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage50': NPC 'Marauder Battlemage' (0x00035FDD) level=4294967294
+12-19 15:23:54.171 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage50': NPC 'Marauder Battlemage' (0x00035FD6) level=4294967293
+12-19 15:23:54.171 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage50': NPC 'Marauder Battlemage' (0x00035FD9) level=4294967292
+12-19 15:23:54.172 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage50': NPC 'Marauder Battlemage' (0x00069AD6) level=4294967292
+12-19 15:23:54.174 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage75': NPC 'Marauder Battlemage' (0x00035FDC) level=4294967293
+12-19 15:23:54.175 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage75': NPC 'Marauder Battlemage' (0x00035FDD) level=4294967294
+12-19 15:23:54.175 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage75': NPC 'Marauder Battlemage' (0x00035FD6) level=4294967293
+12-19 15:23:54.176 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage75': NPC 'Marauder Battlemage' (0x00035FD9) level=4294967292
+12-19 15:23:54.176 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage75': NPC 'Marauder Battlemage' (0x00069AD6) level=4294967292
+12-19 15:23:54.176 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC61) level=4294967293
+12-19 15:23:54.179 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC62) level=4294967294
+12-19 15:23:54.179 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC63) level=4294967292
+12-19 15:23:54.181 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC64) level=4294967293
+12-19 15:23:54.181 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC5D) level=4294967293
+12-19 15:23:54.182 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC5E) level=4294967294
+12-19 15:23:54.183 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC5F) level=4294967292
+12-19 15:23:54.184 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x0003DC60) level=4294967293
+12-19 15:23:54.184 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x00069AD7) level=4294967292
+12-19 15:23:54.186 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee75': NPC 'Marauder' (0x00069AD8) level=4294967292
+12-19 15:23:54.187 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard25': NPC 'Bandit Hedge Wizard' (0x0003DC57) level=4294967294
+12-19 15:23:54.189 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard25': NPC 'Bandit Hedge Wizard' (0x0003DC58) level=4294967293
+12-19 15:23:54.189 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard25': NPC 'Bandit Hedge Wizard' (0x0003DC55) level=4294967294
+12-19 15:23:54.190 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard25': NPC 'Bandit Hedge Wizard' (0x0003DC56) level=4294967295
+12-19 15:23:54.190 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard25': NPC 'Bandit Hedge Wizard' (0x00069AD4) level=4294967293
+12-19 15:23:54.190 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard75': NPC 'Bandit Hedge Wizard' (0x0003DC57) level=4294967294
+12-19 15:23:54.191 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard75': NPC 'Bandit Hedge Wizard' (0x0003DC58) level=4294967293
+12-19 15:23:54.191 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard75': NPC 'Bandit Hedge Wizard' (0x0003DC55) level=4294967294
+12-19 15:23:54.192 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard75': NPC 'Bandit Hedge Wizard' (0x0003DC56) level=4294967295
+12-19 15:23:54.192 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard75': NPC 'Bandit Hedge Wizard' (0x00069AD4) level=4294967293
+12-19 15:23:54.193 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B92B) level=4294967293
+12-19 15:23:54.193 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B92C) level=4294967294
+12-19 15:23:54.194 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B92D) level=4294967292
+12-19 15:23:54.195 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B92E) level=4294967293
+12-19 15:23:54.196 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B928) level=4294967293
+12-19 15:23:54.196 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B929) level=4294967294
+12-19 15:23:54.199 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B909) level=4294967292
+12-19 15:23:54.200 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x0004B92A) level=4294967293
+12-19 15:23:54.201 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x00069ADB) level=4294967292
+12-19 15:23:54.202 D/Renderer(19712):   Spawned from LVLC 'LL1Conjurer100': NPC 'Conjurer' (0x00069ADA) level=4294967292
+12-19 15:23:54.203 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B939) level=4294967292
+12-19 15:23:54.203 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B93A) level=4294967294
+12-19 15:23:54.204 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B93B) level=4294967292
+12-19 15:23:54.205 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B93C) level=4294967293
+12-19 15:23:54.205 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0001E5E5) level=4294967293
+12-19 15:23:54.205 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B936) level=4294967292
+12-19 15:23:54.206 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B937) level=4294967294
+12-19 15:23:54.207 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x0004B938) level=4294967293
+12-19 15:23:54.207 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x00069ADC) level=4294967293
+12-19 15:23:54.207 D/Renderer(19712):   Spawned from LVLC 'LL1Necromancer100': NPC 'Necromancer' (0x00069ADD) level=4294967292
+12-19 15:23:54.208 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage100': NPC 'Marauder Battlemage' (0x00035FDC) level=4294967293
+12-19 15:23:54.208 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage100': NPC 'Marauder Battlemage' (0x00035FDD) level=4294967294
+12-19 15:23:54.209 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage100': NPC 'Marauder Battlemage' (0x00035FD6) level=4294967293
+12-19 15:23:54.210 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage100': NPC 'Marauder Battlemage' (0x00035FD9) level=4294967292
+12-19 15:23:54.212 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBattlemage100': NPC 'Marauder Battlemage' (0x00069AD6) level=4294967292
+12-19 15:23:54.213 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBossLvl100': NPC 'Marauder Warlord' (0x00035FE0) level=0
+12-19 15:23:54.213 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBossLvl100': NPC 'Marauder Warlord' (0x00035FE1) level=0
+12-19 15:23:54.214 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBossLvl100': NPC 'Marauder Warlord' (0x00035FDE) level=0
+12-19 15:23:54.215 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderBossLvl100': NPC 'Marauder Warlord' (0x00035FDF) level=0
+12-19 15:23:54.215 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile100': NPC 'Marauder Archer' (0x00035FD2) level=4294967293
+12-19 15:23:54.216 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile100': NPC 'Marauder Archer' (0x00035FD3) level=4294967292
+12-19 15:23:54.217 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile100': NPC 'Marauder Archer' (0x00035FD4) level=4294967293
+12-19 15:23:54.217 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile100': NPC 'Marauder Archer' (0x00035FD5) level=4294967294
+12-19 15:23:54.217 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMissile100': NPC 'Marauder Archer' (0x00069AD9) level=4294967292
+12-19 15:23:54.218 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC61) level=4294967293
+12-19 15:23:54.220 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC62) level=4294967294
+12-19 15:23:54.221 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC63) level=4294967292
+12-19 15:23:54.221 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC64) level=4294967293
+12-19 15:23:54.222 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC5D) level=4294967293
+12-19 15:23:54.222 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC5E) level=4294967294
+12-19 15:23:54.222 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC5F) level=4294967292
+12-19 15:23:54.223 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x0003DC60) level=4294967293
+12-19 15:23:54.223 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x00069AD7) level=4294967292
+12-19 15:23:54.224 D/Renderer(19712):   Spawned from LVLC 'LL1MarauderMelee100': NPC 'Marauder' (0x00069AD8) level=4294967292
+12-19 15:23:54.225 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB31) level=4294967293
+12-19 15:23:54.225 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB33) level=4294967295
+12-19 15:23:54.226 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB34) level=4294967294
+12-19 15:23:54.226 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB35) level=4294967294
+12-19 15:23:54.227 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB27) level=4294967293
+12-19 15:23:54.227 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB2B) level=4294967295
+12-19 15:23:54.227 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB2D) level=4294967294
+12-19 15:23:54.228 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x0003DB2F) level=4294967294
+12-19 15:23:54.228 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x00069AD5) level=4294967293
+12-19 15:23:54.230 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee75': NPC 'Bandit' (0x00069AD1) level=4294967293
+12-19 15:23:54.230 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard100': NPC 'Bandit Hedge Wizard' (0x0003DC57) level=4294967294
+12-19 15:23:54.230 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard100': NPC 'Bandit Hedge Wizard' (0x0003DC58) level=4294967293
+12-19 15:23:54.231 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard100': NPC 'Bandit Hedge Wizard' (0x0003DC55) level=4294967294
+12-19 15:23:54.231 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard100': NPC 'Bandit Hedge Wizard' (0x0003DC56) level=4294967295
+12-19 15:23:54.232 D/Renderer(19712):   Spawned from LVLC 'LL1BanditWizard100': NPC 'Bandit Hedge Wizard' (0x00069AD4) level=4294967293
+12-19 15:23:54.232 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossLvl100': NPC 'Bandit Ringleader' (0x0003DC27) level=1
+12-19 15:23:54.233 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossLvl100': NPC 'Bandit Ringleader' (0x0003DC28) level=1
+12-19 15:23:54.234 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossLvl100': NPC 'Bandit Ringleader' (0x0003DC29) level=1
+12-19 15:23:54.234 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossLvl100': NPC 'Bandit Ringleader' (0x0003DC24) level=1
+12-19 15:23:54.235 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossLvl100': NPC 'Bandit Ringleader' (0x0003DC25) level=1
+12-19 15:23:54.236 D/Renderer(19712):   Spawned from LVLC 'LL1BanditBossLvl100': NPC 'Bandit Ringleader' (0x0003DC26) level=1
+12-19 15:23:54.236 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC42) level=4294967293
+12-19 15:23:54.236 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC43) level=4294967295
+12-19 15:23:54.238 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC44) level=4294967294
+12-19 15:23:54.238 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC45) level=4294967294
+12-19 15:23:54.239 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC46) level=4294967294
+12-19 15:23:54.239 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC47) level=4294967295
+12-19 15:23:54.240 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC48) level=4294967293
+12-19 15:23:54.240 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x0003DC23) level=4294967294
+12-19 15:23:54.241 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x00069AD2) level=4294967293
+12-19 15:23:54.243 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMissile100': NPC 'Bandit Bowman' (0x00069AD3) level=4294967293
+12-19 15:23:54.243 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB31) level=4294967293
+12-19 15:23:54.243 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB33) level=4294967295
+12-19 15:23:54.244 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB34) level=4294967294
+12-19 15:23:54.245 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB35) level=4294967294
+12-19 15:23:54.245 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB27) level=4294967293
+12-19 15:23:54.247 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB2B) level=4294967295
+12-19 15:23:54.248 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB2D) level=4294967294
+12-19 15:23:54.249 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x0003DB2F) level=4294967294
+12-19 15:23:54.250 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x00069AD5) level=4294967293
+12-19 15:23:54.250 D/Renderer(19712):   Spawned from LVLC 'LL1BanditMelee100': NPC 'Bandit' (0x00069AD1) level=4294967293
+12-19 15:23:54.253 D/Renderer(19712):   Spawned from LVLC 'MQ13BrumaMilitiaLeveled': NPC 'Bruma Militia' (0x000272C5) level=4294967291
+12-19 15:23:54.254 D/Renderer(19712):   Spawned from LVLC 'MythicDawnAcolyteLeveled': NPC 'Mythic Dawn Acolyte' (0x00022C84) level=4294967294
+12-19 15:23:54.254 D/Renderer(19712):   Spawned from LVLC 'MythicDawnGuardLeveled': NPC 'Mythic Dawn Guard' (0x00022C85) level=4294967294
+12-19 15:23:54.255 D/Renderer(19712):   Spawned from LVLC 'OrcAdventurerRandom100': NPC 'Adventurer' (0x0001F1A8) level=4294967294
+12-19 15:23:54.258 I/Renderer(19712): Spawned 400 NPCs from leveled creature lists
+12-19 15:23:54.258 I/Renderer(19712): Found 0 NavMesh records
+12-19 15:23:54.258 I/Renderer(19712):   Total: 0 vertices, 0 triangles
+12-19 15:23:54.259 I/Renderer(19712): AI Scheduler initialized with 744 registered NPCs
+12-19 15:23:54.259 I/Renderer(19712): Found 15 races
+12-19 15:23:54.261 I/Renderer(19712): Found 111 classes
+12-19 15:23:54.262 I/Renderer(19712): Found 887 books
+12-19 15:23:54.262 I/Renderer(19712):   Skill books: 110
+12-19 15:23:54.263 I/Renderer(19712): Found 604 clothing items
+12-19 15:23:54.263 I/Renderer(19712): Found 173 ingredients
+12-19 15:23:54.264 I/Renderer(19712): Found 253 alchemy items
+12-19 15:23:54.264 I/Renderer(19712): Found 407 misc items
+12-19 15:23:54.264 I/Renderer(19712): ESM-based world generation complete
+12-19 15:23:54.264 I/Renderer(19712): === Phase 31: Loading WorldEntities from NIF files ===
+12-19 15:23:54.273 I/Renderer(19712):   [OK] Loaded actor: meshes/characters/imperial/headhuman.nif (id=2)
+12-19 15:23:54.284 I/Renderer(19712):   [OK] Loaded actor: meshes/creatures/horse/horse.nif (id=4)
+12-19 15:23:54.288 I/Renderer(19712):   [OK] Loaded actor: meshes/architecture/farmhouse/farmhousedoor01.nif (id=6)
+12-19 15:23:54.294 I/Renderer(19712):   [OK] Loaded actor: meshes/furniture/middleclass/middlechair01.nif (id=8)
+12-19 15:23:54.302 I/Renderer(19712):   [OK] Loaded actor: meshes/architecture/castle/kvatch/kvatchcastledoor03.nif (id=10)
+12-19 15:23:54.302 I/Renderer(19712): Phase 31: Loaded 5 WorldEntities (cache size=5)
+12-19 15:23:54.363 I/Renderer(19712): LoadingScreen auto-hidden (scenario built)
+12-19 15:23:55.881 I/Renderer(19712): Title screen active (frame 840), titleStarted=0
+12-19 15:24:02.972 I/Renderer(19712): Title screen active (frame 960), titleStarted=0
+12-19 15:24:15.500 I/Renderer(19712): Title screen active (frame 1080), titleStarted=0

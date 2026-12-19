@@ -26,6 +26,27 @@ LocalizationManager::~LocalizationManager() {
     LOGD("LocalizationManager destroyed");
 }
 
+bool LocalizationManager::initializeCore() {
+    LOGI("LocalizationManager initializing (core)");
+
+    // Initialize translation database
+    initializeTranslationDatabase();
+
+    // Load language preference from persistent storage
+    loadLanguagePreference();
+
+    LOGI("LocalizationManager core initialized with %zu translations", translations.size());
+    return true;
+}
+
+void LocalizationManager::loadJpwikiDataDeferred() {
+    // Load the JPWiki game setting data from the APK assets. #313: this is the
+    // multi-megabyte TSV parse (~1.5 s on mt8183), deferred out of
+    // onSurfaceCreated onto a capped startup frame.
+    loadJpwikiData();
+    LOGI("LocalizationManager JPWiki data loaded (deferred): %zu game settings", gameSettings.size());
+}
+
 bool LocalizationManager::initialize() {
     LOGI("LocalizationManager initializing");
 

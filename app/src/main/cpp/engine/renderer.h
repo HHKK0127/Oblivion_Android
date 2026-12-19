@@ -359,7 +359,26 @@ private:
     engine::SurfaceRebuildScheduler surfaceRebuild_;
     std::vector<uint32_t> deferredLandscapeTextureIds_;
     std::vector<std::shared_ptr<Cell>> deferredTerrainCells_;
-    bool initialized = false;  // Track if initialization succeeded
+    bool deferredUiLayoutPending_ = false;
+    unsigned int deferredUiLayoutWidth_ = 0;
+    unsigned int deferredUiLayoutHeight_ = 0;
+    // #313: deferred startup jobs after initSync(). One job per rendered frame.
+    struct DeferredInitJob {
+        std::string name;
+        std::function<bool()> run;
+    };
+    std::vector<DeferredInitJob> deferredInitJobs_;
+    size_t deferredInitNext_ = 0;
+    int deferredInitFrames_ = 0;
+    bool syncInitialized_ = false;
+    bool deferredInitFirstFrameSkipped_ = false;
+    bool deferredInitFailed_ = false;
+    bool destructorCleanupSuppressed_ = false;
+    bool contextSwitchCleanupMode_ = false;
+    bool cjkFontsLoadedSync_ = false;
+    bool startupLauncherAutoSkipChecked_ = false;
+    bool startupLauncherPathHasEsm_ = false;
+    bool initialized = false;  // Track if initialization succeeded (all deferred jobs done)
     std::atomic<bool> scenarioBuilt{false};  // True once the world scenario has been built (ESM or fallback)
     // Written by the async ESM parse worker, read by the render thread each frame.
     std::atomic<bool> gameDataLoadAttempted{false};  // True once BSA/ESM loading has been attempted
@@ -411,6 +430,21 @@ public:
     ~Renderer();
 
     bool init(unsigned int width, unsigned int height);
+    // #313: two-phase startup. initSync() runs only the synchronous essentials
+    // (localization core/settings/text core/UI framework/managers/launcher/title,
+    // RetroFilter FBO/RBO+shaders, essential render shaders); the remaining
+    // asset/UI/audio/map/BSA work is queued and advanced one job per frame.
+    bool initSync(unsigned int width, unsigned int height);
+    bool isFullyInitialized() const { return initialized; }
+    // #313: an old Renderer whose async ESM parse is still running cannot be
+    // destroyed (the worker writes its AssetManager/ESM manager and flags), but
+    // its GL resources were already cleaned synchronously for the new context.
+    bool isReadyForDeferredDelete();
+    // Synchronous part of old-context teardown: frees GL-owned UI/static
+    // resources with guards but leaves heavy CPU teardown (world cells, BSA
+    // file closes) to the deferred destructor on a background thread.
+    void cleanupForContextSwitch();
+    void suppressDestructorCleanup() { destructorCleanupSuppressed_ = true; }
     void render(float deltaTime);
     void cleanup();
     void onTrimMemory(int level);
@@ -578,6 +612,10 @@ public:
     // thread only (allocates GL textures); call once the context is current.
     // Idempotent: the second caller (launcher auto-skip) must not upload again.
     void loadUiFonts();
+    // #313: only Kingthings Regular is loaded on the sync path; the other
+    // Oblivion faces are deferred in two capped startup frames.
+    void loadRemainingUiFontsA();
+    void loadRemainingUiFontsB();
     bool uiFontsLoaded = false;
     // Re-opens the pause menu after a sub-menu (Options / Save / Load) closes.
     void syncPauseMenuLifetime();
@@ -672,9 +710,29 @@ private:
     bool npcOverlay = false;
     bool touchTrail = false;
 
-    void initLocalization();
-    // #313 deferred surface-rebuild jobs (one slice per frame while rebuilding).
+    void initLocalizationCore();
+    // #313 deferred startup jobs + surface-rebuild slices.
+    void enqueueDeferredInitJob(const char* name, std::function<bool()> job);
+    void queueStartupDeferredJobs();
+    bool runNextDeferredInitJob();
+    void advanceDeferredInit();
+    void renderStartupOnly(float deltaTime);
+    bool initGameSystemsSync();
+    void initSkyWeatherSync();
+    bool initDeferredLauncherScreen();
+    bool initDeferredCoreManagers();
+    bool initDeferredUiPanelsA();
+    bool initDeferredUiPanelsB();
+    bool initDeferredDebugUi();
+    bool initDeferredConsoleRefsAndDebugTools();
+    bool initDeferredOptionsA();
+    bool initDeferredOptionsB();
+    bool initDeferredSaveLoadUi();
+    bool initDeferredAudioScriptPhysics();
+    bool initDeferredMapAndInventoryUi();
+    bool initDeferredLateIntegration();
     void queueDeferredSurfaceWork();
+    void applyDeferredUiLayoutResize(unsigned int width, unsigned int height);
     void advanceSurfaceRebuild();
     int countPendingDeferredShaders() const;
     bool initNextDeferredShader();
@@ -699,7 +757,6 @@ private:
     // setChargenUi(Panel) and the late-load path so a fallback list is replaced
     // once the real ESM arrives.
     void seedChargenRaces();
-    bool initGameSystems();
     void createTestScenario();
     void ensureScenarioBuilt();
 

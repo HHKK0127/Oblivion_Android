@@ -87,6 +87,10 @@ public:
      * @return true if initialization successful, false otherwise
      */
     bool initialize(unsigned int width, unsigned int height);
+    // #313 split: FBO/RBO regeneration is synchronous essential work;
+    // shader programs + fullscreen quad are deferred onto a capped startup frame.
+    bool initializeFramebuffers(unsigned int width, unsigned int height);
+    bool initializeShadersAndQuad();
 
     /**
      * Bind the scene framebuffer for rendering the main game content

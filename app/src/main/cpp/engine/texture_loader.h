@@ -39,6 +39,10 @@ public:
      *        reused texture id can never resolve to a stale size.
      */
     static void clearCache();
+    // #313: during old-context teardown (onSurfaceCreated for a new EGL context)
+    // old texture names are not valid in the new context; skip the raw
+    // glDeleteTextures calls while still clearing the size cache/IDs.
+    static void setSuppressDeletesForContextSwitch(bool suppress);
 
 private:
     static std::unordered_map<GLuint, std::pair<int, int>> s_textureSizes;
