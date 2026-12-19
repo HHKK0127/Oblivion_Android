@@ -348,6 +348,11 @@ void UIInventoryPanel::setInventory(inventory::InventoryGrid* inv) {
     refreshLayout();
 }
 
+void UIInventoryPanel::invalidateRows() {
+    rowsDirty = true;
+    refreshLayout();
+}
+
 void UIInventoryPanel::setGold(uint32_t value) {
     gold = value;
 }
@@ -558,6 +563,30 @@ void UIInventoryPanel::toggleSort(int column) {
         sortAscending = true;
     }
     rowsDirty = true;
+    refreshLayout();
+}
+
+// #304: UI entry point for the original EquipItem/UnequipItem core routine.
+// The row's InventoryGrid item goes straight to EquipmentManager, the same
+// core the validation console calls; the UI reads isEquipped/armorRating from
+// EquipmentManager on the next refreshLayout (rows do not change, only the
+// marker and armor value).
+void UIInventoryPanel::toggleEquipRow(int rowIndex) {
+    if (inventory == nullptr || equipment == nullptr) return;
+    if (rowIndex < 0 || rowIndex >= static_cast<int>(rows.size())) return;
+    const ListRow& row = rows[rowIndex];
+    if (row.isHeader || row.slotIndex < 0) return;
+    const inventory::GridSlot& slot =
+        inventory->getSlot(static_cast<uint32_t>(row.slotIndex));
+    if (slot.isEmpty()) return;
+    const inventory::Item& item = slot.item;
+    if (!item.isEquippable()) return;
+
+    if (equipment->isEquipped(item)) {
+        equipment->unequip(item);
+    } else {
+        equipment->equip(item);
+    }
     refreshLayout();
 }
 
@@ -1090,7 +1119,13 @@ bool UIInventoryPanel::onTouchDown(float x, float y, int pointerId) {
 
     const int row = hitTestRow(x, y);
     if (row >= 0) {
-        selectedRow = (selectedRow == row) ? -1 : row;
+        if (selectedRow == row) {
+            // Second tap on the selected row toggles equip/unequip (#304);
+            // selecting another row keeps the existing selection behaviour.
+            toggleEquipRow(row);
+        } else {
+            selectedRow = row;
+        }
         return true;
     }
 

@@ -33,6 +33,10 @@ public:
 
     void setInventory(inventory::InventoryGrid* inv);
     void setEquipment(inventory::EquipmentManager* eq) { equipment = eq; }
+    // Rebuild the row list after external InventoryGrid changes (console
+    // add/equip callbacks, #304). rowsDirty is otherwise only set by
+    // setInventory / setPage / toggleSort.
+    void invalidateRows();
     void setTextRenderer(TextRenderer* tr) { textRenderer = tr; }
 
     // InventoryMenu.user9. The original always draws the gold row; the game has no
@@ -100,6 +104,8 @@ private:
     int hitTestSortHeader(float x, float y) const;
     bool hitTestScrollBar(float x, float y) const;
     void toggleSort(int column);
+    // Second tap on the selected item row toggles equip/unequip (#304).
+    void toggleEquipRow(int rowIndex);
     void scrollBy(int rows);
     void setScrollFromMarkerY(float screenY);
 

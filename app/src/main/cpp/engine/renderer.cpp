@@ -1190,6 +1190,12 @@ bool Renderer::initGameSystems() {
     refs.toggleCombatDebug = []() {
         // Combat debug not implemented yet
     };
+    // #304: the console additem/equip/unequip path feeds the same
+    // InventoryGrid/ItemFactory/EquipmentManager stack as UIInventoryPanel,
+    // unlike the legacy InventoryManager path used by the other console
+    // inventory commands. ESM ARMO records are registered in ItemFactory by
+    // loadArmorsFromESM, so equip resolves the item there and adds it to the
+    // grid when absent before running the equip core routine.
     refs.addItem = [this](uint32_t id, uint32_t qty) {
         if (inventoryManager) {
             Item item;
@@ -1197,17 +1203,43 @@ bool Renderer::initGameSystems() {
             item.name = "DebugItem_" + std::to_string(id);
             inventoryManager->playerAddItem(item, qty);
         }
+        if (inventoryGrid) {
+            const inventory::Item resolved =
+                inventory::ItemFactory::getInstance().createItem(id, qty);
+            if (resolved.id != 0) {
+                inventoryGrid->addItem(resolved, qty);
+                if (uiInventoryPanel) uiInventoryPanel->invalidateRows();
+            }
+        }
     };
     refs.removeItem = [this](uint32_t id, uint32_t qty) {
         if (inventoryManager) inventoryManager->playerRemoveItem(id, qty);
     };
-    refs.equipItem = [](uint32_t id) {
-        (void)id;
-        // Equip not implemented in InventoryManager yet
+    refs.equipItem = [this](uint32_t id) -> bool {
+        if (!equipmentManager || !inventoryGrid) return false;
+        inventory::Item item =
+            inventory::ItemFactory::getInstance().createItem(id, 1);
+        if (item.id == 0) {
+            LOGI("console equip failed: unknown item id=%u", id);
+            return false;
+        }
+        const int existing = inventoryGrid->findFirstSlot(id);
+        if (existing >= 0) {
+            item = inventoryGrid->getSlot(static_cast<uint32_t>(existing)).item;
+        } else if (!inventoryGrid->addItem(item, 1)) {
+            LOGI("console equip failed: cannot add item id=%u to grid", id);
+            return false;
+        }
+        if (uiInventoryPanel) uiInventoryPanel->invalidateRows();
+        return equipmentManager->equip(item);
     };
-    refs.unequipItem = [](uint32_t id) {
-        (void)id;
-        // Unequip not implemented in InventoryManager yet
+    refs.unequipItem = [this](uint32_t slotIndex) -> bool {
+        if (!equipmentManager) return false;
+        if (slotIndex >= inventory::EquipmentManager::SLOT_COUNT) return false;
+        // Console unequip takes a raw slot index; map it explicitly to the
+        // global biped EquipSlot (slot == bit index, v926/v1008).
+        return equipmentManager->unequip(
+            static_cast<inventory::EquipSlot>(slotIndex));
     };
     refs.listInventory = []() -> std::string {
         return "Inventory items";

@@ -99,8 +99,10 @@ public:
         // Inventory
         std::function<void(uint32_t, uint32_t)> addItem;
         std::function<void(uint32_t, uint32_t)> removeItem;
-        std::function<void(uint32_t)> equipItem;
-        std::function<void(uint32_t)> unequipItem;
+        // bool result lets the validation console print failure instead of a
+        // false success (#304; the original has no console equip/unequip).
+        std::function<bool(uint32_t)> equipItem;
+        std::function<bool(uint32_t)> unequipItem;
         std::function<std::string()> listInventory;
         std::function<void()> clearInventory;
         std::function<void(float)> setCarryWeight;

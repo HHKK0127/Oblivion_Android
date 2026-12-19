@@ -2002,6 +2002,11 @@ void GameConsole::cmdRemoveItem(const std::vector<std::string>& args) {
     }
 }
 
+// Validation-only console commands (#304): the original console command table
+// has no equip/unequip. The original behaviour lives in the script functions
+// EquipItem (opcode 0x10EE, handler 0x5162B0) and UnequipItem (opcode 0x10EF,
+// handler 0x5164C0); this port has no script VM, so these commands call the
+// same EquipmentManager core routine for device acceptance.
 void GameConsole::cmdEquip(const std::vector<std::string>& args) {
     if (args.size() < 2) {
         appendOutput("Usage: equip <itemId>");
@@ -2010,8 +2015,11 @@ void GameConsole::cmdEquip(const std::vector<std::string>& args) {
     try {
         uint32_t itemId = static_cast<uint32_t>(std::stoi(args[1]));
         if (gameRefs.equipItem) {
-            gameRefs.equipItem(itemId);
-            appendOutput("Equipped item " + std::to_string(itemId));
+            if (gameRefs.equipItem(itemId)) {
+                appendOutput("Equipped item " + std::to_string(itemId));
+            } else {
+                appendOutput("Failed to equip item " + std::to_string(itemId));
+            }
         } else {
             appendOutput("Inventory system not connected");
         }
@@ -2028,8 +2036,11 @@ void GameConsole::cmdUnequip(const std::vector<std::string>& args) {
     try {
         uint32_t slot = static_cast<uint32_t>(std::stoi(args[1]));
         if (gameRefs.unequipItem) {
-            gameRefs.unequipItem(slot);
-            appendOutput("Unequipped slot " + std::to_string(slot));
+            if (gameRefs.unequipItem(slot)) {
+                appendOutput("Unequipped slot " + std::to_string(slot));
+            } else {
+                appendOutput("Failed to unequip slot " + std::to_string(slot));
+            }
         } else {
             appendOutput("Inventory system not connected");
         }
