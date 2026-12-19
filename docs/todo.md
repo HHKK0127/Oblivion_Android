@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: f901107cdb393545ecbea4f604c8dfbb17d3ee07 -->
+<!-- hash: ea9b332a49f25ca5bdcb100024987253a0132056 -->
 
 ## todo
 
@@ -140,10 +140,6 @@
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 - [ ] `      #313` 実機 mt8183 で resize 時 main スレッド 5 秒超ブロックによる入力ディスパッチ ANR（#306 派生）
   > 裁定17/18 実機再試行の main スタック（docs/evidence/306/retry17/round2_down_main_stack.txt、PID 10644、ANR 15:42:45.826）: main tid=1 は android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789) で android.opengl.GLSurfaceView$GLThreadManager の Object.wait 待ち（surfaceChanged→SurfaceView.updateSurface→View.layout→Choreographer）。ANR 約 3.1 秒後に am_kill user request after error（hide_error_dialogs=1 の自動終了と推定）。直前に Activity onDestroy 15:42:38.933/onCreate 15:42:39.439、RetroFilter::initialize(360,640) 15:42:46.662。往復1でも onDestroy 34.282→onCreate 34.676→RetroFilter::initialize(360,640) 41.182 の約 6.5 秒。構造: resize の onWindowResize が GL スレッドのロックを待つ間 main が 5 秒超ブロックし入力ディスパッチ ANR。回避策は裁定18（ダイアログ Wait 自動タップ、窓10秒/復帰20秒）。
-- [ ] `      #314` 【RE・中】DIAL/INFO と PACK 実行時経路の確定（v1015、v1013 の続き）
-  > P2 完了（2026-12-19、session ses_d71f1e114ffestxY2CKq1p7kj7）: tmp/re/v1015_dialogue_ai.md（54.4KB、precheck OK）。DIAL/INFO 構造・INFO 条件評価 0x530830→0x56A510→0x56AC50（0xB0C8C0 条件関数直接 call）・会話開始4系統・選択肢生成/遷移・PACK 型0..11 全確定・状態 +0x11D 0..10 整理。未確定: TRDT 各フィールド意味、NAM2 消費先、INFO 埋め込み SCHR/SCDA ロード合流、自動挨拶起動元 vtable、Activate vtable 呼出元、PACK action 個別詳細。停止条件は 3 件中 2 件該当（分岐・経路段数）だが全段実命令で確定。app/・rust/ 未編集、commit なし。commit と A 系再生成は main で実施待ち。
-- [ ] `      #315` 【RE・低】オペコード頻度スキャンと未確定上位20命令の確定（v1016、v1013 の続き）
-  > 技術的依存なし（opcode 頻度スキャンは v1013 だけで走る）。並行枠の都合で #314 の後。blocker は付けない（none=並行枠待ち）。
 
 ## blocked
 
@@ -265,6 +261,10 @@
   > 2026-12-17 完了: c126d60c で renderer.cpp の static GL キャッシュ（skinning/water/sky/interior/static/npc/objLod/terrain/placeholder の shader, VAO/VBO/IBO, meshCache, landscapeTextureCache, g_denseTerrainLru 等）を resetRendererStaticGlCaches() で全クリアし DistantLodManager::instance().cleanup() を追加。UIDrawHelper/TitleScreen/TextRenderer/DebugDraw/TextureLoader は既存 cleanup 確認。emulator-5554 で 3 回再生成（640x360<->1920x1200）0x501=0/GL error=0/Fatal=0/ANR=0、再生成後 readbook 0x00002DAB 紙面 mean_abs_diff=0.000、cell(10,2) NPC 体 mean_abs_diff=0.005（diff>10 0%）。証拠 docs/evidence/303/pixel_report.txt・baseline/after3 PNG。実 GPU は #306。
 - [x] `      #306` 実機 G0011K0602760BPN（実 GPU）で EGL 再生成 3 回と 0x501/GL エラー・描画回帰を確認する
   > 裁定19: #306 は受入で閉じる。book paper 領域 0.000/0.000%（630,000 px）が決定的。同一 PID 14626・Activity 再生成 9 回・0x501=0 / GL error=0 / Fatal=0 / ANR=0。NPC region 6.196 は NavMesh 歩行による位置差で描画回帰の指標には使わない。将来 NPC 体を静的に比べたくなったら tai で AI を止めて撮り直す。往復 2 の Exit requested は画面端タッチが Launcher Exit に当たっただけで欠陥ではない。
+- [x] `      #314` 【RE・中】DIAL/INFO と PACK 実行時経路の確定（v1015、v1013 の続き）
+  > P2 完了（2026-12-19、session ses_d71f1e114ffestxY2CKq1p7kj7）: tmp/re/v1015_dialogue_ai.md（54.4KB、precheck OK）。DIAL/INFO 構造・INFO 条件評価 0x530830→0x56A510→0x56AC50（0xB0C8C0 条件関数直接 call）・会話開始4系統・選択肢生成/遷移・PACK 型0..11 全確定・状態 +0x11D 0..10 整理。未確定: TRDT 各フィールド意味、NAM2 消費先、INFO 埋め込み SCHR/SCDA ロード合流、自動挨拶起動元 vtable、Activate vtable 呼出元、PACK action 個別詳細。停止条件は 3 件中 2 件該当（分岐・経路段数）だが全段実命令で確定。app/・rust/ 未編集、commit なし。commit と A 系再生成は main で実施待ち。
+- [x] `      #315` 【RE・低】オペコード頻度スキャンと未確定上位20命令の確定（v1016、v1013 の続き）
+  > 技術的依存なし（opcode 頻度スキャンは v1013 だけで走る）。並行枠の都合で #314 の後。blocker は付けない（none=並行枠待ち）。
 
 ## archived
 
