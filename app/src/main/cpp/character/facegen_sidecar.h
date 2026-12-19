@@ -143,10 +143,11 @@ bool applyEgm(const EgmData& egm,
 //   - a = ftol(x2[m] * 256), b = ftol(scale[m] * 256), f = a * b (i32)
 //   - acc[pixel][ch] += (int8)plane[ch][pixel] * f
 //   - v = (float)acc * (1.0 / 65536.0)
-//   - u8 = trunc((floor(clamp(v, -255, 255)) + 255) * 0.5)
-// The original does not write the 4th (alpha) component; this implementation
-// leaves it 0 (zero-initialized output), which is the only value we can state
-// without inventing data.
+//   - u8 = trunc((floor(clamp(v, -255, 255)) + 255) * 0.5) for all 4 comps
+// The accumulation loop does not write the 4th float component, but
+// FUN_00557e60 zero-initializes the float RGBA buffer (0x557fe2 fldz ->
+// [esp+0x54..0x63]), so FUN_0054da40 receives 0.0f there and outputs
+// trunc((floor(0)+255)*0.5)=127 for alpha.
 bool applyEgt(const EgtData& egt,
               const std::array<float, 50>& textureCoefficients,
               std::vector<uint8_t>& rgbaOut);

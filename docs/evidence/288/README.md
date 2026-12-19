@@ -27,3 +27,8 @@
 - スライダ 0: 全係数 0 で EGM 適用前の頂点と完全一致（EGT も全 0 で不変）。
 - 欠落サイドカー（存在しない NIF）はエラーにならない。
 - 注: TRI のラベル/テクスチャ座標/Md/Ms の本体適用は AI レーン（v942）の結果で別途精緻化する範囲。今回はヘッダ・頂点・トポロジの対象メッシュ適用まで。
+
+## 注記（v1012 残段以降との関係）
+
+- この README は初回実装時点（`FaceGenSidecarTests` 39 件、EGT RGB インターリーブ、全モード適用）の記録。現行実装は `tmp/re/v1012_facegen_stages.md` に従い、EGT 3 チャンネル平面・face 先頭 30 モード clamp・`ftol(*256)` i32 累積→`/65536`→4 成分 RGBA8（4 成分目 float=0→alpha 127）、TRI Md/Ms、S2 si.ctl 更新、head[1..8] スロット別サイドカーを実装済み。
+- 最新の検証結果は `docs/evidence/288/v1012_residual_report.md` と `v1012_residual_*.log` を参照。

@@ -122,6 +122,6 @@
 [DDSLoader] DDS texture cleaned up
 [AssetManager] AssetManager cleanup complete
 [DDSLoader] DDS texture cleaned up
-[FaceGenSidecarTests] finished in 70016.5 ms
+[FaceGenSidecarTests] finished in 34537.7 ms
 FaceGen Sidecar Test Results
-Total: 139 | Pass: 139 | Fail: 0
+Total: 140 | Pass: 140 | Fail: 0

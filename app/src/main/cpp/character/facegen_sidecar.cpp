@@ -335,22 +335,26 @@ bool applyEgt(const EgtData& egt,
         }
     }
     // 0x558351..0x558491: int32 accum * 1/65536 -> float, then FUN_0054da40
-    // clamp [-255,255] -> floor -> (+255)*0.5 -> trunc toward zero.
+    // converts all four components: clamp [-255,255] -> floor -> (+255)*0.5
+    // -> trunc toward zero. The 4th float component is not written by the
+    // accumulation loop, but FUN_00557e60 zero-initializes the float RGBA
+    // buffer (0x557fe2 fldz -> the four DWORDs at [esp+0x54..0x63]), so its
+    // input is 0.0f and FUN_0054da40 yields trunc((floor(0)+255)*0.5)=127.
+    auto quantizeU8 = [](float v) -> uint8_t {
+        if (v < -255.0f) v = -255.0f;
+        if (v > 255.0f) v = 255.0f;
+        const float floored = std::floor(v);
+        const int value = static_cast<int>((floored + 255.0f) * 0.5f);
+        return static_cast<uint8_t>(value < 0 ? 0 : (value > 255 ? 255 : value));
+    };
     for (size_t p = 0; p < pixelCount; ++p) {
         for (size_t ch = 0; ch < 3; ++ch) {
             const float v = static_cast<float>(
                 static_cast<double>(accum[p * 3 + ch]) *
                 (1.0 / 65536.0));
-            float clamped = v;
-            if (clamped < -255.0f) clamped = -255.0f;
-            if (clamped > 255.0f) clamped = 255.0f;
-            const float floored = std::floor(clamped);
-            const int value = static_cast<int>((floored + 255.0f) * 0.5f);
-            rgbaOut[p * 4 + ch] =
-                static_cast<uint8_t>(value < 0 ? 0 : (value > 255 ? 255 : value));
+            rgbaOut[p * 4 + ch] = quantizeU8(v);
         }
-        // rgbaOut[p*4 + 3] stays 0: v1012 S6 notes the 4th component is not
-        // written by 0x558351..0x558491.
+        rgbaOut[p * 4 + 3] = quantizeU8(0.0f);
     }
     return true;
 }

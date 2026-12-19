@@ -104,9 +104,9 @@
 [DDSLoader] DDS texture cleaned up
 [AssetManager] AssetManager cleanup complete
 [DDSLoader] DDS texture cleaned up
-[FaceGenSidecarTests] finished in 134785.9 ms
+[FaceGenSidecarTests] finished in 38516.8 ms
 FaceGen Sidecar Test Results
-Total: 139 | Pass: 113 | Fail: 26
+Total: 140 | Pass: 114 | Fail: 26
 FAILED: S7 Ms overrides Md for same label
 FAILED: S6 applyEgt mode0=1 pixel0 136/137/139 (n/a)
 FAILED: S6 applyEgt mode0=1 last pixel 135/137/139

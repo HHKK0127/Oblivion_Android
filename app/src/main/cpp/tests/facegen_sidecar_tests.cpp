@@ -722,10 +722,11 @@ bool FaceGenSidecarTests::runAllTests() {
                    facegen::applyEgt(sc.egt, zero50, zeroRgba) &&
                        zeroRgba.size() == pixels * 4 &&
                        zeroRgba[0] == 127 && zeroRgba[1] == 127 &&
-                       zeroRgba[2] == 127 && zeroRgba[3] == 0 &&
+                       zeroRgba[2] == 127 && zeroRgba[3] == 127 &&
                        zeroRgba[(pixels - 1) * 4] == 127 &&
                        zeroRgba[(pixels - 1) * 4 + 1] == 127 &&
-                       zeroRgba[(pixels - 1) * 4 + 2] == 127);
+                       zeroRgba[(pixels - 1) * 4 + 2] == 127 &&
+                       zeroRgba[(pixels - 1) * 4 + 3] == 127);
             std::array<float, 50> c0{};
             c0[0] = 1.0f;
             std::vector<uint8_t> rgba0;
@@ -740,6 +741,9 @@ bool FaceGenSidecarTests::runAllTests() {
                    rgba0[(pixels - 1) * 4] == 135 &&
                        rgba0[(pixels - 1) * 4 + 1] == 137 &&
                        rgba0[(pixels - 1) * 4 + 2] == 139);
+            record("S6 applyEgt 4th component float 0 -> alpha 127",
+                   rgba0.size() == pixels * 4 && rgba0[3] == 127 &&
+                       rgba0[(pixels - 1) * 4 + 3] == 127);
             record("S6 applyEgt nonzero changes pixels", rgba0 != zeroRgba);
             std::array<float, 50> c30{};
             c30[30] = 1.0f;

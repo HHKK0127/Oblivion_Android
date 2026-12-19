@@ -122,9 +122,9 @@
 [DDSLoader] DDS texture cleaned up
 [AssetManager] AssetManager cleanup complete
 [DDSLoader] DDS texture cleaned up
-[FaceGenSidecarTests] finished in 66001.7 ms
+[FaceGenSidecarTests] finished in 32974.5 ms
 FaceGen Sidecar Test Results
-Total: 139 | Pass: 120 | Fail: 19
+Total: 140 | Pass: 121 | Fail: 19
 FAILED: S3 applyEgm morphs first mesh vertex count
 FAILED: S3 applyEgm stats modes/applied/changed
 FAILED: S3 applyEgm rejects mesh longer than EGM V
