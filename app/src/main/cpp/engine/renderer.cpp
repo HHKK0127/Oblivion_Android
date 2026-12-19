@@ -26,6 +26,7 @@
 #include "../game/merchant_factory.h"
 #include "../game/player_character_state.h"
 #include "../character/facegen_sidecar.h"
+#include "../character/facegen_head.h"
 #include "../game/gmst_defaults.h"
 #include "../world/distant_lod/distant_lod_manager.h"
 #include "../world/distant_lod/original_lod_provider.h"
@@ -6174,15 +6175,106 @@ void Renderer::render(float deltaTime) {
                     continue;
                 }
 
-                // #288 S3/S4/S5: RACE headParts[0] (FaceGenFace) bind-pose
-                // mesh, EGM applied to the first mesh vertex count. Loaded
-                // independently so the body 5-part path is unchanged.
-                if (!npc->facegenHeadPath.empty() && !npc->facegenHeadLoaded) {
+                // #288 S3/S4/S5/head[1..8]: RACE headParts[0..8] bind-pose
+                // meshes with their own slot sidecars, EGM applied to the
+                // mesh vertex prefix. Loaded independently so the body 5-part
+                // path is unchanged; the S4 container side is preserved.
+                if (!npc->facegenHeadParts.empty()) {
+                    for (auto& part : npc->facegenHeadParts) {
+                        if (!part.spec.active || part.spec.modelPath.empty()) {
+                            continue;
+                        }
+                        if (!part.loaded) {
+                            part.loaded = true;
+                            if (facegen::loadNpcHeadPart(
+                                    *assetManager, part.spec,
+                                    npc->facegenCoefficients, part)) {
+                                loadedCount++;
+                                if (part.spec.slot == 0) {
+                                    npc->facegenHeadLoaded = true;
+                                    npc->facegenHeadMesh = part.mesh;
+                                }
+                                const size_t meshVerts =
+                                    part.basePositions.size();
+                                const facegen::EgmApplyStats& stats =
+                                    part.egmStats;
+                                if (part.spec.slot == 0) {
+                                    LOGI("facegen head: mesh=%zu egm=%u modes=%u "
+                                         "applied_verts=%u changed_verts=%u max_delta=%.6f path=%s",
+                                         meshVerts,
+                                         part.sidecars.hasEgm
+                                             ? part.sidecars.egm.vertexCount
+                                             : 0u,
+                                         stats.modesApplied,
+                                         stats.appliedVertices,
+                                         stats.verticesChanged, stats.maxDelta,
+                                         part.spec.modelPath.c_str());
+                                } else {
+                                    LOGI("facegen head part: slot=%d mesh=%zu "
+                                         "egm=%u modes=%u applied_verts=%u "
+                                         "changed_verts=%u max_delta=%.6f path=%s",
+                                         part.spec.slot, meshVerts,
+                                         part.sidecars.hasEgm
+                                             ? part.sidecars.egm.vertexCount
+                                             : 0u,
+                                         stats.modesApplied,
+                                         stats.appliedVertices,
+                                         stats.verticesChanged, stats.maxDelta,
+                                         part.spec.modelPath.c_str());
+                                }
+                            } else {
+                                failedCount++;
+                            }
+                        }
+                        // #288 S7: per-frame TRI Md/Ms application on the
+                        // slot's own TRI (never reads EGM/EGT). Weights come
+                        // from the animData C arrays; shipped static faces
+                        // have all-zero weights, which leaves the base mesh
+                        // untouched (v1004 §2.6).
+                        if (part.loaded && part.mesh &&
+                            part.sidecars.hasTri &&
+                            !part.basePositions.empty()) {
+                            std::vector<std::array<float, 3>> morphed;
+                            if (facegen::applyTriMorphs(
+                                    part.sidecars.tri,
+                                    npc->facegenAnimWeights,
+                                    part.basePositions, morphed) &&
+                                morphed.size() == part.basePositions.size()) {
+                                bool differs = false;
+                                const auto current =
+                                    part.mesh->getVertexPositions();
+                                if (current.size() != morphed.size()) {
+                                    differs = true;
+                                } else {
+                                    for (size_t i = 0;
+                                         i < morphed.size(); ++i) {
+                                        if (current[i].x != morphed[i][0] ||
+                                            current[i].y != morphed[i][1] ||
+                                            current[i].z != morphed[i][2]) {
+                                            differs = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                                if (differs) {
+                                    std::vector<glm::vec3> updated;
+                                    updated.reserve(morphed.size());
+                                    for (const auto& p : morphed) {
+                                        updated.emplace_back(p[0], p[1],
+                                                             p[2]);
+                                    }
+                                    part.mesh->setVertexPositions(updated);
+                                }
+                            }
+                        }
+                    }
+                } else if (!npc->facegenHeadPath.empty() &&
+                           !npc->facegenHeadLoaded) {
+                    // Legacy path for NPCs created before head[1..8] specs.
                     npc->facegenHeadLoaded = true;
-                    // Clone the cached bind-pose mesh so per-NPC EGM morphs do
-                    // not share one vertex buffer with other NPCs of the race.
                     if (auto cachedHead =
-                            assetManager->loadNifBindPoseMesh(npc->facegenHeadPath)) {
+                            assetManager->loadNifBindPoseMesh(
+                                npc->facegenHeadPath)) {
                         npc->facegenHeadMesh = cachedHead->clone();
                     }
                     if (npc->facegenHeadMesh) {
@@ -8073,11 +8165,22 @@ void Renderer::renderNpcMeshes() {
     for (const auto& npc : npcMgr->getAllNPCs()) {
         if (!npc) continue;
         const bool hasBody = !npc->bodyMeshes.empty();
-        const bool hasHead = npc->facegenHeadMesh &&
-                             npc->facegenHeadMesh->isReady() &&
-                             npc->facegenHeadMesh->getVAO() != 0;
+        bool hasHead = false;
+        for (const auto& part : npc->facegenHeadParts) {
+            if (part.spec.active && part.mesh && part.mesh->isReady() &&
+                part.mesh->getVAO() != 0) {
+                hasHead = true;
+                break;
+            }
+        }
+        const bool legacyHead = npc->facegenHeadParts.empty() &&
+                                npc->facegenHeadMesh &&
+                                npc->facegenHeadMesh->isReady() &&
+                                npc->facegenHeadMesh->getVAO() != 0;
+        if (legacyHead) hasHead = true;
         if (!hasBody && !hasHead && npc->bodyMeshPaths.empty() &&
-            npc->facegenHeadPath.empty()) continue;
+            npc->facegenHeadPath.empty() &&
+            npc->facegenHeadParts.empty()) continue;
         ++candidates;
         if (!hasBody && !hasHead) continue;
         const glm::vec3 delta = npc->position - playerPos;
@@ -8095,7 +8198,18 @@ void Renderer::renderNpcMeshes() {
             glBindVertexArray(0);
             ++drawnParts;
         }
-        if (hasHead) {
+        for (const auto& part : npc->facegenHeadParts) {
+            if (!part.spec.active || !part.mesh || !part.mesh->isReady() ||
+                part.mesh->getVAO() == 0) {
+                continue;
+            }
+            glBindVertexArray(part.mesh->getVAO());
+            glDrawElements(GL_TRIANGLES, part.mesh->getIndexCount(),
+                           GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+            ++drawnParts;
+        }
+        if (legacyHead) {
             glBindVertexArray(npc->facegenHeadMesh->getVAO());
             glDrawElements(GL_TRIANGLES, npc->facegenHeadMesh->getIndexCount(),
                            GL_UNSIGNED_INT, nullptr);

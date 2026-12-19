@@ -8,6 +8,7 @@
 #include <array>
 #include <glm/glm.hpp>
 #include "../character/facegen_coefficients.h"
+#include "../character/facegen_head.h"
 
 namespace oblivion {
     class NavMeshManager;  // Forward declaration
@@ -175,6 +176,11 @@ struct NPC {
     std::string facegenHeadPath;
     std::shared_ptr<Mesh> facegenHeadMesh;
     bool facegenHeadLoaded = false;
+    // #288 S6/S7/head[1..8]: head[0] ICON (face DDS base), all 9 RACE head
+    // slot specs/runtimes and the animData C arrays (13/17/16/1, zero-init).
+    std::string facegenHeadIconPath;
+    std::vector<facegen::HeadPartRuntime> facegenHeadParts;
+    facegen::FaceGenAnimationWeights facegenAnimWeights{};
 
     // Quest System
     std::vector<uint32_t> availableQuests;  // Quest IDs this NPC can give

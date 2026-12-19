@@ -11,9 +11,12 @@
 #include "../assets/esm_reader.h"
 #include "../assets/nif_parser.h"
 #include "../character/facegen_coefficients.h"
+#include "../character/facegen_head.h"
 #include "../character/facegen_sidecar.h"
+#include "../character/facegen_sictl.h"
 #include "../game/npc_manager.h"
 
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -23,6 +26,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <vector>
 
 namespace {
 
@@ -58,8 +62,29 @@ std::string resolveMeshesBsaPath() {
     return {};
 }
 
+std::string resolveMiscBsaPath() {
+    std::error_code ec;
+    if (const char* direct = std::getenv("OBLIVION_TEST_MISC_BSA")) {
+        if (*direct != '\0' && fs::exists(direct, ec)) return direct;
+    }
+    if (const char* dataDir = std::getenv("OBLIVION_DATA_DIR")) {
+        const fs::path candidate = fs::path(dataDir) / "Oblivion - Misc.bsa";
+        if (fs::exists(candidate, ec)) return candidate.string();
+    }
+    const fs::path steamDefault =
+        "/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa";
+    if (fs::exists(steamDefault, ec)) return steamDefault.string();
+    return {};
+}
+
 bool near(float a, float b, float eps = 1e-4f) {
     return std::fabs(a - b) <= eps;
+}
+
+bool near3(const std::array<float, 3>& value, float x, float y, float z,
+           float eps = 1e-4f) {
+    return near(value[0], x, eps) && near(value[1], y, eps) &&
+           near(value[2], z, eps);
 }
 
 bool allowNoRealData() {
@@ -189,6 +214,92 @@ bool FaceGenSidecarTests::runAllTests() {
         record("S3 applyEgm rejects mesh longer than EGM V",
                !facegen::applyEgm(egm, sym, asym, tooLong) &&
                    tooLong == tooLongBase);
+
+        // #288 S2 synthetic clamp / target / update checks.
+        record("S2 clamp match uses UNAM else 3.0",
+               facegen::resolveShapeClamp(true, 4.0f, 2.0f) == 2.0f &&
+                   facegen::resolveShapeClamp(true, 4.0f, 0.0f) == 3.0f);
+        record("S2 clamp mismatch uses PNAM else 5.0",
+               facegen::resolveShapeClamp(false, 4.0f, 2.0f) == 4.0f &&
+                   facegen::resolveShapeClamp(false, 0.0f, 2.0f) == 5.0f);
+        record("S2 slider target Shape/Tone",
+               near(facegen::sliderTargetValue(0, 0.25f, true, 0.0f, 0.0f),
+                    -1.5f) &&
+                   near(facegen::sliderTargetValue(1, 0.75f, false, 0.0f,
+                                                  0.0f),
+                        5.0f));
+
+        // #288 S6 face DDS path template/fallback (synthetic existence).
+        record("S6 faceDdsPath male exact",
+               facegen::faceDdsPath("Characters\\Khajiit\\HeadKhajiit.dds",
+                                    false, 30, nullptr) ==
+                   "Textures\\Characters\\Khajiit\\HeadKhajiitM30.dds");
+        record("S6 faceDdsPath female exact",
+               facegen::faceDdsPath("Characters\\Khajiit\\HeadKhajiit.dds",
+                                    true, 30, nullptr) ==
+                   "Textures\\Characters\\Khajiit\\HeadKhajiitF30.dds");
+        bool sawFallback = false;
+        const std::string fallback = facegen::faceDdsPath(
+            "Characters\\Khajiit\\HeadKhajiit.dds", false, 35,
+            [&](const std::string& path) {
+                if (path.find("HeadKhajiitM20.dds") != std::string::npos) {
+                    sawFallback = true;
+                    return true;
+                }
+                return false;
+            });
+        record("S6 faceDdsPath falls back in 10 steps",
+               sawFallback &&
+                   fallback ==
+                       "Textures\\Characters\\Khajiit\\HeadKhajiitM20.dds");
+        record("S6 faceDdsPath rejects age >100 / missing extension",
+               facegen::faceDdsPath("Characters\\Khajiit\\HeadKhajiit.dds",
+                                    false, 101, nullptr)
+                       .empty() &&
+                   facegen::faceDdsPath("Characters\\Khajiit\\HeadKhajiit",
+                                        false, 30, nullptr)
+                       .empty());
+
+        // #288 S7 synthetic Ms-over-Md precedence and weight range.
+        {
+            facegen::TriData tri;
+            tri.vertexCount = 2;
+            tri.kStatVertices = 1;
+            tri.morphDifferenceCount = 1;
+            tri.morphStatCount = 1;
+            tri.vertices = {{{0.0f, 0.0f, 0.0f},
+                             {1.0f, 0.0f, 0.0f},
+                             {5.0f, 0.0f, 0.0f}}};
+            facegen::TriMorphDifference md;
+            md.label = "BlinkLeft";
+            md.scale = 1.0f;
+            md.deltas = {{{100.0f, 0.0f, 0.0f}, {100.0f, 0.0f, 0.0f}}};
+            tri.differences.push_back(md);
+            facegen::TriMorphStat ms;
+            ms.label = "BlinkLeft";
+            ms.vertexIndices = {1};
+            ms.sourceVertexStart = 2;
+            tri.stats.push_back(ms);
+            std::vector<std::array<float, 3>> base = {
+                {0.0f, 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}};
+            facegen::FaceGenAnimationWeights weights;
+            weights.modifier[0] = 1.0f;
+            std::vector<std::array<float, 3>> out;
+            const bool applied =
+                facegen::applyTriMorphs(tri, weights, base, out);
+            record("S7 Ms overrides Md for same label",
+                   applied && near3(out[1], 5.0f, 0.0f, 0.0f));
+            weights.modifier[0] = 0.0f;
+            std::vector<std::array<float, 3>> zero;
+            record("S7 zero weight keeps base vertices",
+                   facegen::applyTriMorphs(tri, weights, base, zero) &&
+                       zero == base);
+            weights.modifier[0] = 1.5f;
+            std::vector<std::array<float, 3>> over;
+            record("S7 weight outside 0<w<=1 is skipped",
+                   facegen::applyTriMorphs(tri, weights, base, over) &&
+                       over == base);
+        }
     }
 
     // #288 S4 head[0] path normalization and missing guards (always run).
@@ -245,6 +356,10 @@ bool FaceGenSidecarTests::runAllTests() {
     bool haveVajhira = false;
     bool haveVajhiraCombined = false;
     facegen::FaceGenCoefficients vajhiraCombined{};
+    std::vector<facegen::HeadPartSpec> khajiitMaleHeadSpecs;
+    std::vector<facegen::HeadPartSpec> khajiitFemaleHeadSpecs;
+    float khajiitMainClamp = 0.0f;
+    float khajiitFaceClamp = 0.0f;
     {
         std::ifstream file(esmPath, std::ios::binary);
         std::vector<uint8_t> data((std::istreambuf_iterator<char>(file)),
@@ -365,6 +480,67 @@ bool FaceGenSidecarTests::runAllTests() {
                 // Real ESM probe 2026-12-19: Khajiit RACE FGTS payload is
                 // present (200 B) but all 50 values are 0.
                 record("Khajiit RACE FGTS all 50 zero", allZeroTs);
+                khajiitMainClamp = khajiitRace->facegenMainClamp;
+                khajiitFaceClamp = khajiitRace->facegenFaceClamp;
+                record("Khajiit RACE PNAM/UNAM absent -> default clamp",
+                       khajiitMainClamp == 0.0f &&
+                           khajiitFaceClamp == 0.0f &&
+                           near(facegen::resolveShapeClamp(true, khajiitMainClamp,
+                                                           khajiitFaceClamp),
+                                3.0f) &&
+                           near(facegen::resolveShapeClamp(false, khajiitMainClamp,
+                                                           khajiitFaceClamp),
+                                5.0f));
+                // #288 head[0..8]: RACE head section INDX + MODL + ICON.
+                khajiitMaleHeadSpecs =
+                    facegen::buildNpcHeadPartSpecs(*khajiitRace, false);
+                khajiitFemaleHeadSpecs =
+                    facegen::buildNpcHeadPartSpecs(*khajiitRace, true);
+                record("S4 head 9 specs", khajiitMaleHeadSpecs.size() == 9,
+                       std::to_string(khajiitMaleHeadSpecs.size()));
+                if (khajiitMaleHeadSpecs.size() == 9) {
+                    const auto& m = khajiitMaleHeadSpecs;
+                    record("head slot names 0..8",
+                           m[0].name == "FaceGenFace" &&
+                               m[1].name == "FaceGenEars" &&
+                               m[2].name == "FaceGenEars" &&
+                               m[3].name == "FaceGenMouth" &&
+                               m[4].name == "FaceGenTeethLower" &&
+                               m[5].name == "FaceGenTeethUpper" &&
+                               m[6].name == "FaceGenTongue" &&
+                               m[7].name == "FaceGenEyeLeft" &&
+                               m[8].name == "FaceGenEyeRight");
+                    record("head[1..8] MODL paths normalized",
+                           m[1].modelPath ==
+                                   "meshes/characters/khajiit/earskhajiit.nif" &&
+                               m[2].modelPath ==
+                                   "meshes/characters/khajiit/earskhajiit.nif" &&
+                               m[3].modelPath ==
+                                   "meshes/characters/khajiit/khajiitmouth.nif" &&
+                               m[4].modelPath ==
+                                   "meshes/characters/khajiit/khajiitteethlower.nif" &&
+                               m[5].modelPath ==
+                                   "meshes/characters/khajiit/khajiitteethupper.nif" &&
+                               m[6].modelPath ==
+                                   "meshes/characters/khajiit/khajiittongue.nif" &&
+                               m[7].modelPath ==
+                                   "meshes/characters/imperial/eyelefthuman.nif" &&
+                               m[8].modelPath ==
+                                   "meshes/characters/imperial/eyerighthuman.nif",
+                           m[3].modelPath);
+                    record("head ear slot gender selection",
+                           m[1].active && !m[2].active &&
+                               !khajiitFemaleHeadSpecs[1].active &&
+                               khajiitFemaleHeadSpecs[2].active);
+                    record("head[0] ICON and head[7/8] EyeDefault ICON",
+                           m[0].iconPath ==
+                                   "Characters\\Khajiit\\HeadKhajiit.dds" &&
+                               m[7].iconPath ==
+                                   "Textures\\Characters\\Eyes\\EyeDefault.dds" &&
+                               m[8].iconPath ==
+                                   "Textures\\Characters\\Eyes\\EyeDefault.dds",
+                           m[0].iconPath);
+                }
             }
             if (imperialRace) {
                 bool impAllZero = true;
@@ -407,9 +583,16 @@ bool FaceGenSidecarTests::runAllTests() {
 
     // 2. Meshes BSA sidecar lookup by NIF filename.
     AssetManager assets;
+    assets.initialize();
     const bool opened = assets.loadArchive(bsaPath);
     record("Meshes BSA opens", opened, bsaPath);
+    facegen::SiCtlData siCtl;
+    bool haveSiCtl = false;
     if (opened) {
+        const std::string miscPath = resolveMiscBsaPath();
+        record("Misc BSA opens",
+               !miscPath.empty() && assets.loadArchive(miscPath),
+               miscPath);
         std::error_code ec;
         const fs::path emptyDir = fs::temp_directory_path(ec) / "oblivion_facegen_no_loose";
         fs::create_directories(emptyDir, ec);
@@ -466,6 +649,204 @@ bool FaceGenSidecarTests::runAllTests() {
         record("Khajiit TRI Md/Ms 35/6",
                khajiit.tri.morphDifferenceCount == 35 &&
                    khajiit.tri.morphStatCount == 6);
+
+        // #288 S2: real si.ctl (Oblivion - Misc.bsa, FRCTL001).
+        {
+            const std::vector<uint8_t> siBytes =
+                assets.loadFileData("FaceGen\\si.ctl");
+            std::vector<uint8_t> truncated(siBytes.begin(),
+                                           siBytes.begin() +
+                                               std::min<size_t>(siBytes.size(), 32));
+            facegen::SiCtlData bad;
+            record("S2 si.ctl truncated parse rejected",
+                   !siBytes.empty() &&
+                       !facegen::parseSiCtl(truncated, bad));
+            haveSiCtl = !siBytes.empty() &&
+                        facegen::parseSiCtl(siBytes, siCtl);
+            record("S2 si.ctl FRCTL001 parsed and sized",
+                   haveSiCtl && siBytes.size() == 338421,
+                   std::to_string(siBytes.size()));
+            record("S2 si.ctl header 50/30/50/0 + versions",
+                   haveSiCtl &&
+                       siCtl.geometryBasisVersion == 2001060901u &&
+                       siCtl.textureBasisVersion == 81u &&
+                       siCtl.modeCounts[0] == 50 &&
+                       siCtl.modeCounts[1] == 30 &&
+                       siCtl.modeCounts[2] == 50 &&
+                       siCtl.modeCounts[3] == 0);
+            record("S2 si.ctl groups 56/26/33",
+                   haveSiCtl && siCtl.groups[0].size() == 56 &&
+                       siCtl.groups[1].size() == 26 &&
+                       siCtl.groups[2].size() == 33);
+            if (haveSiCtl && !siCtl.groups[0].empty() &&
+                !siCtl.groups[2].empty()) {
+                float norm2 = 0.0f;
+                for (float w : siCtl.groups[0][0].weights) norm2 += w * w;
+                record("S2 group0 rec0 weight row",
+                       siCtl.groups[0][0].label == "Brow Ridge - high / low" &&
+                           near(norm2, 1.0f, 1e-3f) &&
+                           near(siCtl.groups[0][0].weights[0], -0.006362934f,
+                                1e-6f),
+                       siCtl.groups[0][0].label);
+                record("S2 group2 rec0 weight row",
+                       siCtl.groups[2][0].label ==
+                               "Beard Flushed / Pale" &&
+                           near(siCtl.groups[2][0].weights[0], 0.060021061f,
+                                1e-6f),
+                       siCtl.groups[2][0].label);
+            }
+            facegen::SiCtlData loaded;
+            record("S2 loadSiCtl via AssetManager",
+                   facegen::loadSiCtl(assets, loaded) &&
+                       loaded.groups[0].size() == 56);
+        }
+
+        // #288 S6: real EGT is three channel planes per mode (not RGB
+        // interleaved) and the face path clamps to the first 30 modes.
+        record("Khajiit sidecars include EGT", khajiit.hasEgt);
+        if (khajiit.hasEgt) {
+            const size_t pixels = khajiit.egt.pixelCount();
+            record("S6 EGT planar ch0/ch1/ch2 first bytes 80/93/109",
+                   pixels == 256u * 256u &&
+                       static_cast<int>(khajiit.egt.deltas[0]) == 80 &&
+                       static_cast<int>(khajiit.egt.deltas[pixels]) == 93 &&
+                       static_cast<int>(khajiit.egt.deltas[2 * pixels]) == 109,
+                   std::to_string(static_cast<int>(khajiit.egt.deltas[0])));
+        }
+        if (sc.hasEgt) {
+            const size_t pixels =
+                static_cast<size_t>(sc.egt.width) * sc.egt.height;
+            std::array<float, 50> zero50{};
+            std::vector<uint8_t> zeroRgba;
+            record("S6 applyEgt zero coefficients -> neutral 127",
+                   facegen::applyEgt(sc.egt, zero50, zeroRgba) &&
+                       zeroRgba.size() == pixels * 4 &&
+                       zeroRgba[0] == 127 && zeroRgba[1] == 127 &&
+                       zeroRgba[2] == 127 && zeroRgba[3] == 0 &&
+                       zeroRgba[(pixels - 1) * 4] == 127 &&
+                       zeroRgba[(pixels - 1) * 4 + 1] == 127 &&
+                       zeroRgba[(pixels - 1) * 4 + 2] == 127);
+            std::array<float, 50> c0{};
+            c0[0] = 1.0f;
+            std::vector<uint8_t> rgba0;
+            record("S6 applyEgt mode0=1 pixel0 136/137/139",
+                   facegen::applyEgt(sc.egt, c0, rgba0) &&
+                       rgba0[0] == 136 && rgba0[1] == 137 &&
+                       rgba0[2] == 139,
+                   rgba0.size() >= 3 ? std::to_string(rgba0[0]) + "," +
+                       std::to_string(rgba0[1]) + "," +
+                       std::to_string(rgba0[2]) : std::string("n/a"));
+            record("S6 applyEgt mode0=1 last pixel 135/137/139",
+                   rgba0[(pixels - 1) * 4] == 135 &&
+                       rgba0[(pixels - 1) * 4 + 1] == 137 &&
+                       rgba0[(pixels - 1) * 4 + 2] == 139);
+            record("S6 applyEgt nonzero changes pixels", rgba0 != zeroRgba);
+            std::array<float, 50> c30{};
+            c30[30] = 1.0f;
+            std::vector<uint8_t> rgba30;
+            record("S6 applyEgt face path ignores mode >=30",
+                   facegen::applyEgt(sc.egt, c30, rgba30) &&
+                       rgba30 == zeroRgba);
+            std::vector<uint8_t> a, b;
+            record("S6 applyEgt deterministic",
+                   facegen::applyEgt(sc.egt, c0, a) &&
+                       facegen::applyEgt(sc.egt, c0, b) && a == b);
+        }
+
+        // #288 S7: real TRI Md/Ms parse + per-frame C-array application.
+        if (sc.hasTri) {
+            const facegen::TriData& tri = sc.tri;
+            record("S7 TRI Md 36 / Ms 6 with labels",
+                   tri.differences.size() == 36 &&
+                       tri.stats.size() == 6 &&
+                       !tri.differences.empty() &&
+                       tri.differences[0].label == "DispAnger1" &&
+                       near(tri.differences[0].scale, 1.5811167e-05f, 1e-9f),
+                   tri.differences.empty() ? "" : tri.differences[0].label);
+            record("S7 TRI Ms BlinkLeft L=34 start=1275 idx0=728",
+                   !tri.stats.empty() &&
+                       tri.stats[0].label == "BlinkLeft" &&
+                       tri.stats[0].vertexIndices.size() == 34 &&
+                       tri.stats[0].sourceVertexStart == 1275 &&
+                       tri.stats[0].vertexIndices[0] == 728,
+                   tri.stats.empty() ? "" : tri.stats[0].label);
+            uint64_t sumL = 0;
+            for (const auto& ms : tri.stats) sumL += ms.vertexIndices.size();
+            record("S7 TRI sum(Ms.L) == K 461", sumL == 461);
+            const size_t V = tri.vertexCount;
+            std::vector<std::array<float, 3>> base(
+                tri.vertices.begin(), tri.vertices.begin() + V);
+            facegen::FaceGenAnimationWeights weights;
+            std::vector<std::array<float, 3>> out;
+            record("S7 zero weights keep base vertices",
+                   facegen::applyTriMorphs(tri, weights, base, out) &&
+                       out == base);
+            weights.expression[5] = 0.5f;  // DispAnger1
+            std::array<float, 3> disp{};
+            record("S7 expression DispAnger1 w=0.5 apply",
+                   facegen::applyTriMorphs(tri, weights, base, out));
+            if (out.size() == base.size()) {
+                disp = {out[0][0] - base[0][0], out[0][1] - base[0][1],
+                        out[0][2] - base[0][2]};
+            }
+            record("S7 expression v0 displacement known",
+                   near3(disp, -7.9055835e-05f, -0.0010830649f,
+                         -0.0008221807f),
+                   std::to_string(disp[0]) + "," + std::to_string(disp[1]) +
+                       "," + std::to_string(disp[2]));
+            bool changed = false;
+            for (size_t i = 0; i < out.size() && i < base.size(); ++i) {
+                if (out[i] != base[i]) changed = true;
+            }
+            record("S7 expression changes vertices", changed);
+            // Negative control: dropping the weight returns the base face.
+            facegen::FaceGenAnimationWeights zeroWeights;
+            std::vector<std::array<float, 3>> dropped;
+            record("S7 dropped input (zero weight) equals before",
+                   facegen::applyTriMorphs(tri, zeroWeights, base, dropped) &&
+                       dropped == base);
+
+            weights = facegen::FaceGenAnimationWeights{};
+            weights.modifier[0] = 0.5f;  // BlinkLeft
+            std::vector<std::array<float, 3>> statOut;
+            record("S7 modifier BlinkLeft w=0.5 apply",
+                   facegen::applyTriMorphs(tri, weights, base, statOut) &&
+                       statOut.size() > 728);
+            if (statOut.size() > 728) {
+                record("S7 BlinkLeft vertex 728 expected",
+                       near3(statOut[728], -2.9876672f, 8.6584268f,
+                             6.2442765f),
+                       std::to_string(statOut[728][0]) + "," +
+                           std::to_string(statOut[728][1]) + "," +
+                           std::to_string(statOut[728][2]));
+            }
+            weights = facegen::FaceGenAnimationWeights{};
+            weights.phoneme[0] = 1.0f;  // Aah
+            std::vector<std::array<float, 3>> phonemeOut;
+            bool phonemeChanged = false;
+            record("S7 phoneme Aah apply",
+                   facegen::applyTriMorphs(tri, weights, base, phonemeOut));
+            for (size_t i = 0; i < phonemeOut.size() && i < base.size(); ++i) {
+                if (phonemeOut[i] != base[i]) phonemeChanged = true;
+            }
+            record("S7 phoneme changes vertices", phonemeChanged);
+            weights = facegen::FaceGenAnimationWeights{};
+            weights.custom[0] = 1.0f;  // VampireMorph
+            std::vector<std::array<float, 3>> customOut;
+            bool customChanged = false;
+            record("S7 custom VampireMorph apply",
+                   facegen::applyTriMorphs(tri, weights, base, customOut));
+            for (size_t i = 0; i < customOut.size() && i < base.size(); ++i) {
+                if (customOut[i] != base[i]) customChanged = true;
+            }
+            record("S7 custom changes vertices", customChanged);
+            weights = facegen::FaceGenAnimationWeights{};
+            weights.expression[5] = -0.5f;
+            std::vector<std::array<float, 3>> ignored;
+            record("S7 out-of-range weight skipped",
+                   facegen::applyTriMorphs(tri, weights, base, ignored) &&
+                       ignored == base);
+        }
 
         // 2b. #288 S3 acceptance: real HeadKhajiit.NIF (1501 vertices) vs
         // HeadKhajiit.egm (V=1820) with Vajhira's RACE+NPC coefficients.
@@ -538,7 +919,183 @@ bool FaceGenSidecarTests::runAllTests() {
                            near(ndz, 0.002723f, 1e-4f),
                        std::to_string(ndx) + "," + std::to_string(ndy) + "," +
                            std::to_string(ndz));
+
+                // #288 S2: Shape slider -> FGGS update -> EGM displacement.
+                if (haveSiCtl) {
+                    facegen::FaceGenCoefficients afterShape = vajhiraCombined;
+                    facegen::FaceGenCoefficients blockDelta;
+                    const float shapeTarget = facegen::sliderTargetValue(
+                        0, 1.0f, true, khajiitMainClamp, khajiitFaceClamp);
+                    record("S2 shape target uses default clamp 3.0",
+                           near(shapeTarget, 3.0f));
+                    record("S2 shape slider update returns delta block",
+                           facegen::applySictlSliderUpdate(
+                               siCtl, 0, 0, shapeTarget, afterShape,
+                               &blockDelta));
+                    std::array<float, 30> zeroAsym{};
+                    std::array<float, 50> zeroTs{};
+                    record("S2 shape keeps FGGA/FGTS and updates only FGGS",
+                           afterShape.geometryAsymmetric ==
+                                   vajhiraCombined.geometryAsymmetric &&
+                               afterShape.textureSymmetric ==
+                                   vajhiraCombined.textureSymmetric &&
+                               afterShape.geometrySymmetric !=
+                                   vajhiraCombined.geometrySymmetric &&
+                               blockDelta.geometryAsymmetric == zeroAsym &&
+                               blockDelta.textureSymmetric == zeroTs);
+                    auto shapeVerts = base;
+                    const bool shapeApplied = facegen::applyEgm(
+                        khajiit.egm, afterShape.geometrySymmetric,
+                        afterShape.geometryAsymmetric, shapeVerts);
+                    const float sdx = shapeVerts[0][0] - base[0][0];
+                    const float sdy = shapeVerts[0][1] - base[0][1];
+                    const float sdz = shapeVerts[0][2] - base[0][2];
+                    record("S2 shape EGM v0 displacement known",
+                           shapeApplied &&
+                               near(sdx, -0.1399886f) &&
+                               near(sdy, 0.1776958f) &&
+                               near(sdz, 0.1551480f),
+                           std::to_string(sdx) + "," + std::to_string(sdy) +
+                               "," + std::to_string(sdz));
+                    // Negative control: without the S2 input (base
+                    // coefficients) the displacement stays at the before
+                    // value, which differs from the updated one.
+                    record("S2 shape input dropped keeps before displacement",
+                           near(dx, -0.140104f) &&
+                               near(dy, 0.164535f) &&
+                               near(dz, 0.136399f) &&
+                               !near(sdy, dy, 1e-4f));
+                    // The original applies the delta block (BlockB) to the
+                    // current mesh; it must match recomputing from base.
+                    auto sequential = first;
+                    facegen::applyEgm(khajiit.egm,
+                                      blockDelta.geometrySymmetric,
+                                      blockDelta.geometryAsymmetric,
+                                      sequential);
+                    float maxSeqDiff = 0.0f;
+                    for (size_t i = 0;
+                         i < sequential.size() && i < shapeVerts.size(); ++i) {
+                        for (int c = 0; c < 3; ++c) {
+                            maxSeqDiff = std::max(
+                                maxSeqDiff,
+                                std::fabs(sequential[i][c] -
+                                          shapeVerts[i][c]));
+                        }
+                    }
+                    record("S2 EGM delta reapply matches full recompute",
+                           maxSeqDiff < 1e-3f, std::to_string(maxSeqDiff));
+                }
+
+                // #288 S2 Tone -> S6 EGT rebuild on the real Khajiit EGT.
+                if (haveSiCtl && khajiit.hasEgt) {
+                    facegen::FaceGenCoefficients afterTone = vajhiraCombined;
+                    facegen::FaceGenCoefficients toneDelta;
+                    const float toneTarget =
+                        facegen::sliderTargetValue(1, 0.75f, false, 0.0f,
+                                                   0.0f);
+                    record("S2 tone target 20*u-10",
+                           near(toneTarget, 5.0f));
+                    record("S2 tone slider update",
+                           facegen::applySictlSliderUpdate(
+                               siCtl, 1, 0, toneTarget, afterTone,
+                               &toneDelta) &&
+                               afterTone.textureSymmetric !=
+                                   vajhiraCombined.textureSymmetric &&
+                               afterTone.geometrySymmetric ==
+                                   vajhiraCombined.geometrySymmetric);
+                    std::vector<uint8_t> beforeEgt;
+                    std::vector<uint8_t> afterEgt;
+                    const bool beforeOk = facegen::applyEgt(
+                        khajiit.egt, vajhiraCombined.textureSymmetric,
+                        beforeEgt);
+                    const bool afterOk = facegen::applyEgt(
+                        khajiit.egt, afterTone.textureSymmetric, afterEgt);
+                    const size_t p = 29576;
+                    record("S6 EGT rebuild pixel 29576 before 130/130/132",
+                           beforeOk && beforeEgt.size() > p * 4 + 2 &&
+                               beforeEgt[p * 4] == 130 &&
+                               beforeEgt[p * 4 + 1] == 130 &&
+                               beforeEgt[p * 4 + 2] == 132,
+                           beforeOk && beforeEgt.size() > p * 4 + 2
+                               ? std::to_string(beforeEgt[p * 4]) + "," +
+                                     std::to_string(beforeEgt[p * 4 + 1]) +
+                                     "," +
+                                     std::to_string(beforeEgt[p * 4 + 2])
+                               : "n/a");
+                    record("S6 EGT rebuild pixel 29576 after 116/119/122",
+                           afterOk && afterEgt.size() > p * 4 + 2 &&
+                               afterEgt[p * 4] == 116 &&
+                               afterEgt[p * 4 + 1] == 119 &&
+                               afterEgt[p * 4 + 2] == 122,
+                           afterOk && afterEgt.size() > p * 4 + 2
+                               ? std::to_string(afterEgt[p * 4]) + "," +
+                                     std::to_string(afterEgt[p * 4 + 1]) +
+                                     "," +
+                                     std::to_string(afterEgt[p * 4 + 2])
+                               : "n/a");
+                    record("S6 tone changes EGT pixels",
+                           beforeOk && afterOk && beforeEgt != afterEgt);
+                }
             }
+        }
+
+        // #288 head[1..8]: slot-specific NIF + sidecar load/attach using the
+        // real Khajiit RACE head section and Meshes BSA.
+        if (khajiitMaleHeadSpecs.size() == 9 && haveVajhiraCombined) {
+            struct SlotExpect {
+                int slot;
+                bool hasEgm;
+                bool hasEgt;
+                bool hasTri;
+            };
+            const SlotExpect expected[] = {
+                {0, true, true, true},  {1, true, true, true},
+                {3, true, false, true}, {4, true, false, true},
+                {5, true, false, true}, {6, true, false, true},
+                {7, true, false, true}, {8, true, false, true}};
+            for (const auto& exp : expected) {
+                const facegen::HeadPartSpec& spec =
+                    khajiitMaleHeadSpecs[static_cast<size_t>(exp.slot)];
+                facegen::HeadPartRuntime rt;
+                const bool loaded = spec.active &&
+                                    facegen::loadNpcHeadPart(
+                                        assets, spec, vajhiraCombined, rt);
+                const std::string tag =
+                    "head slot " + std::to_string(exp.slot);
+                record(tag + " loaded with slot sidecars",
+                       loaded && rt.mesh &&
+                           rt.sidecars.hasEgm == exp.hasEgm &&
+                           rt.sidecars.hasEgt == exp.hasEgt &&
+                           rt.sidecars.hasTri == exp.hasTri,
+                       spec.modelPath);
+                if (exp.slot == 1 && loaded && rt.basePositions.size() > 0) {
+                    auto cached =
+                        assets.loadNifBindPoseMesh(spec.modelPath);
+                    if (cached) {
+                        const auto basePos = cached->getVertexPositions();
+                        if (!basePos.empty()) {
+                            const std::array<float, 3> d = {
+                                rt.basePositions[0][0] - basePos[0].x,
+                                rt.basePositions[0][1] - basePos[0].y,
+                                rt.basePositions[0][2] - basePos[0].z};
+                            record("head[1] Ears EGM v0 displacement known",
+                                   near3(d, 0.4278991f, -0.8112081f,
+                                         0.1364566f),
+                                   std::to_string(d[0]) + "," +
+                                       std::to_string(d[1]) + "," +
+                                       std::to_string(d[2]));
+                        }
+                    }
+                    record("head[1] Ears EGM stats applied mesh prefix",
+                           rt.egmStats.appliedVertices ==
+                                   rt.basePositions.size() &&
+                               rt.egmStats.verticesChanged > 0 &&
+                               rt.sidecars.egm.vertexCount == 594,
+                           std::to_string(rt.egmStats.appliedVertices));
+                }
+            }
+            record("head slot2 inactive for male not loaded",
+                   !khajiitMaleHeadSpecs[2].active);
         }
 
         facegen::FaceGenSidecars missing;
@@ -612,26 +1169,6 @@ bool FaceGenSidecarTests::runAllTests() {
             }
         }
 
-        if (sc.hasEgt) {
-            const size_t pixels =
-                static_cast<size_t>(sc.egt.width) * sc.egt.height;
-            std::array<float, 50> zero50{};
-            std::array<float, 30> zero30{};
-            std::vector<std::array<float, 3>> basePixels(
-                pixels, std::array<float, 3>{100.0f, 120.0f, 140.0f});
-            auto px = basePixels;
-            record("EGT all-zero coefficients keep base pixels",
-                   facegen::applyEgt(sc.egt, zero50, zero30, px) &&
-                       px == basePixels);
-            std::array<float, 50> sym{};
-            sym[0] = 1.0f;
-            auto a = basePixels;
-            auto b = basePixels;
-            record("EGT apply deterministic",
-                   facegen::applyEgt(sc.egt, sym, zero30, a) &&
-                       facegen::applyEgt(sc.egt, sym, zero30, b) && a == b);
-            record("EGT nonzero coefficient changes pixels", a != basePixels);
-        }
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

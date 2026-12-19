@@ -277,6 +277,23 @@ std::shared_ptr<NPC> NpcManager::createNPCFromESM(uint32_t formID, const glm::ve
         }
         npc->facegenCoefficients = facegen::combineRaceAndNpc(raceCoeffs, npcCoeffs);
         npc->facegenHeadPath = resolveNpcHeadPartPath(*npcData);
+        // #288 head[1..8]: all 9 RACE head slot specs (INDX + MODL + ICON);
+        // the original's ear gender rule is applied in the spec's active flag.
+        npc->facegenHeadIconPath.clear();
+        npc->facegenHeadParts.clear();
+        if (m_esm && npcData->raceID != 0) {
+            if (const oblivion::RaceData* race = m_esm->findRace(npcData->raceID)) {
+                if (!race->headParts[0].iconPath.empty()) {
+                    npc->facegenHeadIconPath = race->headParts[0].iconPath;
+                }
+                for (auto& spec :
+                     facegen::buildNpcHeadPartSpecs(*race, npc->isFemale)) {
+                    facegen::HeadPartRuntime runtime;
+                    runtime.spec = std::move(spec);
+                    npc->facegenHeadParts.push_back(std::move(runtime));
+                }
+            }
+        }
 
         npc->formID = formID;
         if (npcData->factionID != 0) {

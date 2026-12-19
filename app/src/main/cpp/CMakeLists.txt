@@ -605,6 +605,8 @@ add_library(native-lib SHARED
 
     # Phase 52: FaceGen System
     character/facegen_sidecar.cpp
+    character/facegen_sictl.cpp
+    character/facegen_head.cpp
     character/face_gen_morpher.cpp
     character/face_gen_cache.cpp
 

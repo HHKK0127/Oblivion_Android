@@ -1,0 +1,127 @@
+[ESMReader] Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs (85079 GRUPs)
+[ESMReader] ESM primary records: SCPT=2393 SPEL=1137 ENCH=1542 LVLI=2386 NAVM=0 ARMO=996 BOOK=887 FACT=476 RACE=15 CLAS=111 CLOT=604 INGR=173 ALCH=253 MISC=407 WRLD=84 ROAD=2
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] WATR colour fallback applied to 3 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[AssetManager] === AssetManager initialization ===
+[AssetManager] AssetManager initialized successfully
+[AssetManager] Cache limit: 500 MB
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa
+[BSAReader]   Version: 0x67, Folders: 524, Files: 20182
+[BSAReader]   ArchiveFlags: 0x00000787, Compressed: YES
+[BSAReader]   FolderNameLength: 15924, FileNameLength: 396723
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (20182 files, compressed=yes)
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa
+[BSAReader]   Version: 0x67, Folders: 10, Files: 115
+[BSAReader]   ArchiveFlags: 0x00000703, Compressed: NO
+[BSAReader]   FolderNameLength: 114, FileNameLength: 2084
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa (115 files, compressed=no)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.egm (833664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.tri (366644 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egm (873984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.tri (413625 bytes)
+[AssetManager] Loaded file from BSA: FaceGen/si.ctl (338421 bytes)
+[AssetManager] Loaded file from BSA: FaceGen/si.ctl (338421 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.nif (122921 bytes)
+[NIFParser] === Starting NIF parse from buffer (122921 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=14, blockTypes=9
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.nif (122921 bytes)
+[NIFParser] === Starting NIF parse from buffer (122921 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=14, blockTypes=9
+[Mesh] Uploading mesh to GPU: 1501 vertices, 7824 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/headkhajiit.nif (skin=1, verts=1501, indices=7824)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egm (873984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.tri (413625 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.nif (23070 bytes)
+[NIFParser] === Starting NIF parse from buffer (23070 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 594 vertices, 5076 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/earskhajiit.nif (skin=0, verts=594, indices=5076)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.egm (285504 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.tri (99106 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitmouth.nif (7141 bytes)
+[NIFParser] === Starting NIF parse from buffer (7141 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 171 vertices, 1455 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiitmouth.nif (skin=0, verts=171, indices=1455)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitmouth.egm (82464 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitmouth.tri (32767 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethlower.nif (8110 bytes)
+[NIFParser] === Starting NIF parse from buffer (8110 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 198 vertices, 1596 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiitteethlower.nif (skin=0, verts=198, indices=1596)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethlower.egm (95424 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethlower.tri (37189 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethupper.nif (8026 bytes)
+[NIFParser] === Starting NIF parse from buffer (8026 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 195 vertices, 1614 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiitteethupper.nif (skin=0, verts=195, indices=1614)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethupper.egm (93984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethupper.tri (16876 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiittongue.nif (2546 bytes)
+[NIFParser] === Starting NIF parse from buffer (2546 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 50 vertices, 366 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiittongue.nif (skin=0, verts=50, indices=366)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiittongue.egm (24384 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiittongue.tri (9293 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyelefthuman.nif (7559 bytes)
+[NIFParser] === Starting NIF parse from buffer (7559 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 186 vertices, 1395 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/imperial/eyelefthuman.nif (skin=0, verts=186, indices=1395)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyelefthuman.egm (446784 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyelefthuman.tri (26915 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyerighthuman.nif (7593 bytes)
+[NIFParser] === Starting NIF parse from buffer (7593 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 186 vertices, 1443 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/imperial/eyerighthuman.nif (skin=0, verts=186, indices=1443)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyerighthuman.egm (446784 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyerighthuman.tri (27299 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Cleaning up AssetManager...
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[AssetManager] Closing 2 BSA archives
+[DDSLoader] DDS texture cleaned up
+[AssetManager] AssetManager cleanup complete
+[DDSLoader] DDS texture cleaned up
+[FaceGenSidecarTests] finished in 70016.5 ms
+FaceGen Sidecar Test Results
+Total: 139 | Pass: 139 | Fail: 0

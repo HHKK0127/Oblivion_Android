@@ -2,7 +2,9 @@
 
 #include "../assets/asset_manager.h"
 
+#include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
 
 namespace facegen {
@@ -85,23 +87,25 @@ bool parseEgt(const std::vector<uint8_t>& bytes, EgtData& out) {
     out.textureBasisVersion = readU32(bytes.data() + 24);
     const uint64_t modes =
         static_cast<uint64_t>(out.symmetricModes) + out.asymmetricModes;
-    const uint64_t pixels =
-        static_cast<uint64_t>(out.width) * out.height * 3ull;
-    const uint64_t stride = 4ull + pixels;
+    const uint64_t pixels = static_cast<uint64_t>(out.width) * out.height;
+    const uint64_t stride = 4ull + pixels * 3ull;
     const uint64_t expected = 64ull + modes * stride;
     if (out.width == 0 || out.height == 0 || expected != bytes.size())
         return false;
     out.scales.resize(static_cast<size_t>(modes));
-    out.deltas.resize(static_cast<size_t>(modes * pixels));
+    out.deltas.resize(static_cast<size_t>(modes * pixels * 3ull));
     size_t off = 64;
-    size_t deltaPos = 0;
     for (uint64_t m = 0; m < modes; ++m) {
         out.scales[m] = readF32(bytes.data() + off);
         off += 4;
-        for (uint64_t p = 0; p < pixels; ++p) {
-            out.deltas[deltaPos++] =
-                static_cast<int8_t>(bytes[off]);  // two's-complement s8
-            ++off;
+        // v1012 S6: each mode stores three channel planes (r, g, b), each
+        // width*height signed bytes (not RGB interleaved).
+        for (uint64_t ch = 0; ch < 3; ++ch) {
+            const size_t base = static_cast<size_t>((m * 3ull + ch) * pixels);
+            for (uint64_t p = 0; p < pixels; ++p) {
+                out.deltas[base + static_cast<size_t>(p)] =
+                    static_cast<int8_t>(bytes[off++]);  // two's-complement s8
+            }
         }
     }
     return true;
@@ -148,8 +152,82 @@ bool parseTri(const std::vector<uint8_t>& bytes, TriData& out) {
             off += 4;
         }
     }
-    // Labels / texture coordinates / Md / Ms / ext blocks follow; they are
-    // kept out of the base mesh path (AI lane refines expression morphs).
+    // Label tables (LV / LS). All 85 shipped TRI sidecars have LV = LS = 0
+    // (v1012 S7 / v942 §5.1); refuse the unsupported non-zero layout instead
+    // of guessing its record size.
+    if (out.numLabels != 0 || out.labelSize != 0) return false;
+    if ((out.ext & 1u) != 0) {
+        if (out.numTexCoords == 0) {
+            const uint64_t uvBytes =
+                static_cast<uint64_t>(out.vertexCount) * 8ull;
+            if (off + uvBytes > bytes.size()) return false;
+            off += static_cast<size_t>(uvBytes);
+        } else {
+            const uint64_t uvBytes =
+                static_cast<uint64_t>(out.numTexCoords) * 8ull +
+                static_cast<uint64_t>(out.triangleCount) * 12ull +
+                static_cast<uint64_t>(out.quadCount) * 16ull;
+            if (off + uvBytes > bytes.size()) return false;
+            off += static_cast<size_t>(uvBytes);
+        }
+    }
+    // Md: u32 N + label[N incl. NUL] + f32 scale + V * (s16 x,y,z).
+    out.differences.resize(out.morphDifferenceCount);
+    for (uint32_t i = 0; i < out.morphDifferenceCount; ++i) {
+        if (off + 4 > bytes.size()) return false;
+        const uint32_t labelLen = readU32(bytes.data() + off);
+        off += 4;
+        if (off + labelLen + 4ull + static_cast<uint64_t>(out.vertexCount) * 6ull >
+            bytes.size()) {
+            return false;
+        }
+        std::string label(reinterpret_cast<const char*>(bytes.data() + off),
+                          labelLen);
+        while (!label.empty() && label.back() == '\0') label.pop_back();
+        off += labelLen;
+        TriMorphDifference& md = out.differences[i];
+        md.label = std::move(label);
+        md.scale = readF32(bytes.data() + off);
+        off += 4;
+        md.deltas.resize(out.vertexCount);
+        for (uint32_t v = 0; v < out.vertexCount; ++v) {
+            for (int k = 0; k < 3; ++k) {
+                md.deltas[v][k] =
+                    static_cast<float>(readI16(bytes.data() + off)) *
+                    md.scale;
+                off += 2;
+            }
+        }
+    }
+    // Ms: u32 N + label[N incl. NUL] + i32 L + L * i32 VtxIdxList. The
+    // cumulative target index starts at V and advances by L per record.
+    out.stats.resize(out.morphStatCount);
+    uint64_t cumulative = out.vertexCount;
+    for (uint32_t i = 0; i < out.morphStatCount; ++i) {
+        if (off + 4 > bytes.size()) return false;
+        const uint32_t labelLen = readU32(bytes.data() + off);
+        off += 4;
+        if (off + labelLen + 4ull > bytes.size()) return false;
+        std::string label(reinterpret_cast<const char*>(bytes.data() + off),
+                          labelLen);
+        while (!label.empty() && label.back() == '\0') label.pop_back();
+        off += labelLen;
+        const int32_t count = readI32(bytes.data() + off);
+        off += 4;
+        if (count < 0) return false;
+        if (off + static_cast<uint64_t>(count) * 4ull > bytes.size())
+            return false;
+        TriMorphStat& ms = out.stats[i];
+        ms.label = std::move(label);
+        ms.sourceVertexStart = static_cast<uint32_t>(cumulative);
+        ms.vertexIndices.resize(static_cast<size_t>(count));
+        for (int32_t k = 0; k < count; ++k) {
+            ms.vertexIndices[static_cast<size_t>(k)] =
+                readI32(bytes.data() + off);
+            off += 4;
+        }
+        cumulative += static_cast<uint64_t>(count);
+    }
     return true;
 }
 
@@ -222,29 +300,196 @@ bool applyEgm(const EgmData& egm,
 }
 
 bool applyEgt(const EgtData& egt,
-              const std::array<float, 50>& symmetricCoefficients,
-              const std::array<float, 30>& asymmetricCoefficients,
-              std::vector<std::array<float, 3>>& pixels) {
-    const size_t pixelCount =
-        static_cast<size_t>(egt.width) * static_cast<size_t>(egt.height);
-    if (pixels.size() != pixelCount) return false;
-    const size_t channels = pixelCount * 3;
-    for (uint32_t m = 0; m < egt.modeCount(); ++m) {
-        const float coeff =
-            m < egt.symmetricModes
-                ? symmetricCoefficients[m]
-                : asymmetricCoefficients[m - egt.symmetricModes];
-        if (coeff == 0.0f) continue;
-        const float factor = egt.scales[m] * coeff;
-        if (factor == 0.0f) continue;
-        const size_t base = static_cast<size_t>(m) * channels;
+              const std::array<float, 50>& textureCoefficients,
+              std::vector<uint8_t>& rgbaOut) {
+    const uint64_t pixelCount64 =
+        static_cast<uint64_t>(egt.width) * egt.height;
+    if (egt.width == 0 || egt.height == 0) return false;
+    const size_t pixelCount = static_cast<size_t>(pixelCount64);
+    const uint64_t modeCount = egt.modeCount();
+    if (egt.scales.size() < modeCount) return false;
+    if (egt.deltas.size() < modeCount * pixelCount * 3ull) return false;
+    rgbaOut.assign(pixelCount * 4, 0);
+    std::vector<int32_t> accum(pixelCount * 3, 0);
+    // v1012 S6: face path clamps the EGT mode count to 0x1e (30).
+    const uint32_t faceModeLimit =
+        modeCount < 30u ? static_cast<uint32_t>(modeCount) : 30u;
+    for (uint32_t m = 0; m < faceModeLimit; ++m) {
+        // 0x5581df..: ftol_i32(x2[m] * 256.0), skip when 0.
+        const int32_t ai = static_cast<int32_t>(
+            static_cast<double>(textureCoefficients[m]) * 256.0);
+        if (ai == 0) continue;
+        // 0x55826e..: ftol_i32(scale[m] * 256.0), f = a * b (i32).
+        const int32_t bi = static_cast<int32_t>(
+            static_cast<double>(egt.scales[m]) * 256.0);
+        const int32_t f = static_cast<int32_t>(
+            static_cast<uint32_t>(ai) * static_cast<uint32_t>(bi));
+        const size_t modeBase =
+            static_cast<size_t>(m) * 3ull * pixelCount;
         for (size_t p = 0; p < pixelCount; ++p) {
-            for (size_t k = 0; k < 3; ++k) {
-                pixels[p][k] +=
-                    static_cast<float>(
-                        egt.deltas[base + p * 3 + k]) * factor;
+            for (size_t ch = 0; ch < 3; ++ch) {
+                const int32_t d = static_cast<int32_t>(
+                    egt.deltas[modeBase + ch * pixelCount + p]);
+                accum[p * 3 + ch] += d * f;
             }
         }
+    }
+    // 0x558351..0x558491: int32 accum * 1/65536 -> float, then FUN_0054da40
+    // clamp [-255,255] -> floor -> (+255)*0.5 -> trunc toward zero.
+    for (size_t p = 0; p < pixelCount; ++p) {
+        for (size_t ch = 0; ch < 3; ++ch) {
+            const float v = static_cast<float>(
+                static_cast<double>(accum[p * 3 + ch]) *
+                (1.0 / 65536.0));
+            float clamped = v;
+            if (clamped < -255.0f) clamped = -255.0f;
+            if (clamped > 255.0f) clamped = 255.0f;
+            const float floored = std::floor(clamped);
+            const int value = static_cast<int>((floored + 255.0f) * 0.5f);
+            rgbaOut[p * 4 + ch] =
+                static_cast<uint8_t>(value < 0 ? 0 : (value > 255 ? 255 : value));
+        }
+        // rgbaOut[p*4 + 3] stays 0: v1012 S6 notes the 4th component is not
+        // written by 0x558351..0x558491.
+    }
+    return true;
+}
+
+std::string faceDdsPath(const std::string& headIconPath, bool isFemale, int age,
+                        const std::function<bool(const std::string&)>& exists) {
+    if (headIconPath.empty() || age < 0 || age > 100) return {};
+    const size_t dot = headIconPath.find_last_of('.');
+    if (dot == std::string::npos || dot == 0) return {};
+    const std::string base = headIconPath.substr(0, dot);
+    const char genderChar = isFemale ? 'F' : 'M';
+    auto makePath = [&](int value) {
+        char suffix[32];
+        std::snprintf(suffix, sizeof(suffix), "%c%d.dds", genderChar, value);
+        return "Textures\\" + base + suffix;
+    };
+    // Exact age first (FUN_00551a00 0x551a84..0x551aba).
+    const std::string exact = makePath(age);
+    if (!exists || exists(exact)) return exact;
+    // Fallback: floor(age/10)*10 down to 0 by -10 (0x551abe..0x551b07).
+    for (int value = (age / 10) * 10; value >= 0; value -= 10) {
+        const std::string candidate = makePath(value);
+        if (exists(candidate)) return candidate;
+    }
+    return {};
+}
+
+namespace {
+
+constexpr const char* kExpressionLabels[13] = {
+    "Anger", "Fear", "Happy", "Sad", "Surprise",
+    "DispAnger1", "DispAnger2", "DispAnger3", "DispAnger4",
+    "DispHappy1", "DispHappy2", "DispHappy3", "DispHappy4"};
+constexpr const char* kModifierLabels[17] = {
+    "BlinkLeft", "BlinkRight", "BrowDownLeft", "BrowDownRight",
+    "BrowInLeft", "BrowInRight", "BrowUpLeft", "BrowUpRight",
+    "LookDown", "LookLeft", "LookRight", "LookUp",
+    "SquintLeft", "SquintRight", "HeadPitch", "HeadRoll", "HeadYaw"};
+constexpr const char* kPhonemeLabels[16] = {
+    "Aah", "BigAah", "BMP", "ChJSh", "DST", "Eee", "Eh", "FV",
+    "I", "K", "N", "Oh", "OohQ", "R", "Th", "W"};
+constexpr const char* kCustomLabels[1] = {"VampireMorph"};
+
+const TriMorphDifference* findDifference(const TriData& tri,
+                                         const char* label) {
+    for (const auto& md : tri.differences) {
+        if (md.label == label) return &md;
+    }
+    return nullptr;
+}
+
+const TriMorphStat* findStat(const TriData& tri, const char* label) {
+    for (const auto& ms : tri.stats) {
+        if (ms.label == label) return &ms;
+    }
+    return nullptr;
+}
+
+bool applyMorphForLabel(const TriData& tri, const char* label, float weight,
+                        const std::vector<std::array<float, 3>>& baseVertices,
+                        std::vector<std::array<float, 3>>& outVertices) {
+    if (!(weight > 0.0f && weight <= 1.0f)) return true;  // skip
+    const TriMorphStat* ms = findStat(tri, label);
+    if (ms) {
+        // Ms wins over Md for the same label (v942 §5.1).
+        for (size_t k = 0; k < ms->vertexIndices.size(); ++k) {
+            const int32_t idx = ms->vertexIndices[k];
+            if (idx < 0 || static_cast<size_t>(idx) >= outVertices.size() ||
+                static_cast<size_t>(idx) >= baseVertices.size()) {
+                return false;
+            }
+            const size_t targetIdx = ms->sourceVertexStart + k;
+            if (targetIdx >= tri.vertices.size() &&
+                targetIdx >= baseVertices.size()) {
+                return false;
+            }
+            const auto& target =
+                targetIdx < baseVertices.size() ? baseVertices[targetIdx]
+                                                : tri.vertices[targetIdx];
+            const auto& src = baseVertices[static_cast<size_t>(idx)];
+            for (int c = 0; c < 3; ++c) {
+                outVertices[static_cast<size_t>(idx)][c] +=
+                    (target[c] - src[c]) * weight;
+            }
+        }
+        return true;
+    }
+    const TriMorphDifference* md = findDifference(tri, label);
+    if (!md) return true;  // label absent from this TRI: nothing to apply
+    const size_t vertexLimit =
+        std::min(outVertices.size(), static_cast<size_t>(tri.vertexCount));
+    if (md->deltas.size() < vertexLimit) return false;
+    for (size_t v = 0; v < vertexLimit; ++v) {
+        for (int c = 0; c < 3; ++c) {
+            outVertices[v][c] += md->deltas[v][c] * weight;
+        }
+    }
+    return true;
+}
+
+template <size_t N>
+bool applyCategory(const TriData& tri, const std::array<float, N>& weights,
+                   const char* const (&labels)[N],
+                   const std::vector<std::array<float, 3>>& baseVertices,
+                   std::vector<std::array<float, 3>>& outVertices) {
+    for (size_t i = 0; i < N; ++i) {
+        if (!applyMorphForLabel(tri, labels[i], weights[i], baseVertices,
+                                outVertices)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+}  // namespace
+
+bool applyTriMorphs(const TriData& tri,
+                    const FaceGenAnimationWeights& weights,
+                    const std::vector<std::array<float, 3>>& baseVertices,
+                    std::vector<std::array<float, 3>>& outVertices) {
+    outVertices = baseVertices;
+    if (baseVertices.empty()) return true;
+    // 0x55d1b0 call order: phoneme (0x55caa0), expression (0x55c850),
+    // modifier (0x55c900), custom (0x55cb50).
+    if (!applyCategory(tri, weights.phoneme, kPhonemeLabels, baseVertices,
+                       outVertices)) {
+        return false;
+    }
+    if (!applyCategory(tri, weights.expression, kExpressionLabels, baseVertices,
+                       outVertices)) {
+        return false;
+    }
+    if (!applyCategory(tri, weights.modifier, kModifierLabels, baseVertices,
+                       outVertices)) {
+        return false;
+    }
+    if (!applyCategory(tri, weights.custom, kCustomLabels, baseVertices,
+                       outVertices)) {
+        return false;
     }
     return true;
 }
