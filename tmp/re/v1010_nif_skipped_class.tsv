@@ -1,0 +1,89 @@
+型	出現数	親型	判定	根拠
+NiBinaryExtraData	31303	NiExtraData	影響なし	NiExtraData の任意バイナリメタデータ。5 要素（形状/マテリアル/スキン/テクスチャ/アニメ）を運ばず、walk.rs:1262 は Name と ByteArray を計測するだけ。
+NiMaterialProperty	30874	NiProperty	影響あり	マテリアル（4 色・Glossiness・Alpha）を運ぶ。walk.rs:1305 が本体を skip するのみで、geometry.rs:176 は ref index を記録するだけで色/光沢/アルファを読まない。
+NiNode	25244	NiAVObject	影響あり	形状階層とトランスフォーム（NiAVObject の Translation/Rotation/Scale と Children）を運ぶ。lib.rs:399-414 は block 0 の inline name だけ読み、walk.rs:1430 が transform/children を skip するのみで Node.child_indices は空のまま。
+NiStringExtraData	14361	NiExtraData	影響なし	NiExtraData の文字列メタデータ。5 要素を運ばず、walk.rs:1258 は Name と String Data を計測するだけ。
+NiTransformInterpolator	6907	NiKeyBasedInterpolator	影響あり	アニメ（Translation/Rotation/Scale の補間値と Data 参照）。walk.rs:1615 が 32B+Data ref を skip するのみで block.rs にデコーダがない。
+NiVertexColorProperty	4968	NiProperty	影響あり	マテリアル（Vertex Color Flags/Mode）を運ぶ。walk.rs:1316 が Flags/Mode を skip するのみで、geometry.rs に読み手がない。
+NiBoolInterpolator	2655	NiKeyBasedInterpolator	影響あり	アニメ（bool 補間値と Data 参照）。walk.rs:1625 が Value/Data を skip するのみで block.rs にデコーダがない。
+NiTransformController	2645	NiKeyframeController	影響あり	アニメ（KeyframeController の Interpolator 参照）。walk.rs:1513 が Interpolator ref を skip するのみで block.rs にデコーダがない。
+NiFloatInterpolator	2284	NiKeyBasedInterpolator	影響あり	アニメ（float 補間値と Data 参照）。walk.rs:1622 が Value/Data を skip するのみで block.rs にデコーダがない。
+NiAlphaProperty	1315	NiProperty	影響あり	マテリアル（Alpha Flags/Threshold）を運ぶ。walk.rs:1312 が Flags/Threshold を skip するのみで、geometry.rs に読み手がない。
+NiBoolData	986	NiObject	影響あり	アニメ（bool キーグループ）を運ぶ。walk.rs:1665 が skip_key_group("byte") のみで、block.rs は NiBoolData を読まない。
+bhkBlendController	850	NiTimeController	不明	NiTimeController 派生だが nif.xml は用途不明・Keys は常に 0 と記載。walk.rs:1609 は Keys を skip するのみで描画/アニメデータか判定不能。
+NiBlendBoolInterpolator	726	NiBlendInterpolator	影響あり	アニメ（bool ブレンド補間値）。walk.rs:1634 が skip_blend_interpolator(1) のみで block.rs にデコーダがない。
+NiStencilProperty	699	NiProperty	影響あり	マテリアル（Stencil 有効/関数/モード）を運ぶ。walk.rs:1335 が本体を skip するのみで、geometry.rs に読み手がない。
+NiBlendFloatInterpolator	684	NiBlendInterpolator	影響あり	アニメ（float ブレンド補間値）。walk.rs:1631 が skip_blend_interpolator(4) のみで block.rs にデコーダがない。
+bhkLimitedHingeConstraint	592	bhkConstraint	影響なし	Havok 物理の関節制約データ。描画データを運ばず、walk.rs:2055 は制約本体を skip するのみ。
+bhkRagdollConstraint	572	bhkConstraint	影響なし	Havok のラグドール関節制約。描画データを運ばず、walk.rs:2071 は制約本体を skip するのみ。
+NiPSysAgeDeathModifier	547	NiPSysModifier	影響あり	パーティクル挙動（Spawn on Death/Spawn Modifier）。walk.rs:1816 が本体を skip するのみで block.rs にデコーダがない。
+NiPSysBoundUpdateModifier	547	NiPSysModifier	影響あり	パーティクル挙動（Update Skip）。walk.rs:1820 が skip するのみで block.rs にデコーダがない。
+NiPSysEmitterCtlr	547	NiPSysModifierCtlr	影響あり	パーティクルアニメ（Interpolator/Visibility Interpolator）。walk.rs:1593 が本体を skip するのみで block.rs にデコーダがない。
+NiPSysPositionModifier	547	NiPSysModifier	影響あり	パーティクル挙動（位置更新モディファイア）。walk.rs:1828 が skip_ni_psys_modifier のみで block.rs にデコーダがない。
+NiPSysSpawnModifier	547	NiPSysModifier	影響あり	パーティクル挙動（スポーン世代数・割合・速度）。walk.rs:1831 が本体を skip するのみで block.rs にデコーダがない。
+NiPSysUpdateCtlr	547	NiTimeController	影響あり	パーティクルアニメ制御（NiTimeController）。walk.rs:1487 が time controller を skip するのみで block.rs にデコーダがない。
+NiPSysData	543	NiParticlesData	影響あり	パーティクル形状データ（粒子情報・回転速度）を運ぶ。walk.rs:1482 が skip_ni_geometry_data で計測するのみで、geometry.rs:51 のデコード対象外。
+NiParticleSystem	543	NiParticles	影響あり	パーティクル形状とモディファイア参照を運ぶ。walk.rs:1471 が NiGeometry/Modifiers を skip するのみで、geometry.rs:51 は NiTriShape/NiTriStrips だけをデコードし粒子ブロックを読まない。
+NiPSysGrowFadeModifier	449	NiPSysModifier	影響あり	パーティクル挙動（拡大/縮小の時間・世代）。walk.rs:1824 が本体を skip するのみで block.rs にデコーダがない。
+NiDefaultAVObjectPalette	423	NiAVObjectPalette	影響あり	アニメーション対象の名前→AVObject 対応表を運ぶ。walk.rs:1747 が Scene/Num Objs/Objs を skip するのみで、block.rs:1401 は object_palette_index を保持するだけで中身を読まない。
+NiColorData	421	NiObject	影響あり	アニメ（Color4 キーグループ）を運ぶ。walk.rs:1668 が skip_key_group("Color4") のみで block.rs にデコーダがない。
+NiPSysColorModifier	421	NiPSysModifier	影響あり	パーティクル色アニメ（色データ参照）。walk.rs:1835 が Data ref を skip するのみで block.rs にデコーダがない。
+NiMultiTargetTransformController	413	NiInterpController	影響あり	アニメ（Extra Targets の ptr 配列）を運ぶ。walk.rs:1569 が Num Extra Targets/refs を skip するのみで block.rs にデコーダがない。
+NiVisController	361	NiBoolInterpController	影響あり	アニメ（可視状態の Data 参照）を運ぶ。walk.rs:1513 が Interpolator ref を skip するのみで block.rs にデコーダがない。
+bhkConvexTransformShape	338	bhkConvexShapeBase	影響なし	Havok の衝突形状（凸形状+変換行列）。衝突判定用で描画形状を運ばず、walk.rs:1939 が skip するのみ。
+NiPSysGravityModifier	299	NiPSysModifier	影響あり	パーティクル挙動（重力軸・強度・乱流）。walk.rs:1843 が本体を skip するのみで block.rs にデコーダがない。
+NiPSysBoxEmitter	277	NiPSysVolumeEmitter	影響あり	パーティクル形状（放出箱の Width/Height/Depth）。walk.rs:1881 が本体を skip するのみで block.rs にデコーダがない。
+NiPoint3Interpolator	231	NiKeyBasedInterpolator	影響あり	アニメ（Vector3 補間値と Data 参照）。walk.rs:1628 が Value/Data を skip するのみで block.rs にデコーダがない。
+NiBillboardNode	213	NiNode	影響あり	NiNode の形状階層/トランスフォームと Billboard Mode を運ぶ。walk.rs:1430 が NiAVObject と children、walk.rs:1442 が Billboard Mode を skip するのみで、geometry.rs:51 は NiTriShape/NiTriStrips 以外を読まない。
+NiBoolTimelineInterpolator	187	NiBoolInterpolator	影響あり	アニメ（bool タイムライン補間）。walk.rs:1625 が NiBoolInterpolator と同じ Value/Data を skip するのみで block.rs にデコーダがない。
+NiPSysRotationModifier	181	NiPSysModifier	影響あり	パーティクル挙動（回転速度・軸）。walk.rs:1896 が本体を skip するのみで block.rs にデコーダがない。
+NiMaterialColorController	177	NiPoint3InterpController	影響あり	アニメ（マテリアル色の Target Color と Interpolator）。walk.rs:1527 が Interpolator/Target Color を skip するのみで block.rs にデコーダがない。
+NiZBufferProperty	177	NiProperty	影響あり	マテリアル（ZBuffer Flags/Function）を運ぶ。walk.rs:1320 が Flags/Function を skip するのみで、geometry.rs に読み手がない。
+bhkMalleableConstraint	163	bhkConstraint	影響なし	Havok の可変関節制約（型別テール）。描画データを運ばず、walk.rs:2075 が skip するのみ。
+NiSpecularProperty	159	NiProperty	影響あり	マテリアル（Specular Flags）を運ぶ。walk.rs:1327 が Flags を skip するのみで、geometry.rs に読み手がない。
+NiPSysModifierActiveCtlr	128	NiPSysModifierBoolCtlr	影響あり	パーティクルアニメ（modifier の補間値と Modifier Name）。walk.rs:1520 が Interpolator/Modifier Name を skip するのみで block.rs にデコーダがない。
+NiBlendTransformInterpolator	124	NiBlendInterpolator	影響あり	アニメ（NiQuatTransform ブレンド補間）。walk.rs:1637 が skip_blend_interpolator のみで block.rs にデコーダがない。
+NiBlendPoint3Interpolator	123	NiBlendInterpolator	影響あり	アニメ（Vector3 ブレンド補間）。walk.rs:1642 が skip_blend_interpolator(12) のみで block.rs にデコーダがない。
+NiPSysDragModifier	116	NiPSysModifier	影響あり	パーティクル挙動（抗力・範囲）。walk.rs:1851 が本体を skip するのみで block.rs にデコーダがない。
+NiPSysSphereEmitter	105	NiPSysVolumeEmitter	影響あり	パーティクル形状（放出球 Radius）。walk.rs:1867 が本体を skip するのみで block.rs にデコーダがない。
+NiGeomMorpherController	96	NiInterpController	影響あり	形状アニメ（モーフ制御と Data/Interpolators）。walk.rs:1544 が Flags/Data/Interpolators を skip するのみで block.rs にデコーダがない。
+NiMorphData	96	NiObject	影響あり	形状アニメ（モーフ対象の頂点差分）。walk.rs:1687 が Morph 配列を skip するのみで block.rs にデコーダがない。
+NiDirectionalLight	95	NiLight	不明	ライト色/強度を運び描画照明に寄与しうるが 5 分類（形状/マテリアル/スキン/テクスチャ/アニメ）の外。walk.rs:1446 が NiLight を skip するのみで現行描画に NIF ライトの消費がない。
+NiTextureTransformController	95	NiFloatInterpController	影響あり	テクスチャアニメ（UV 変換の Interpolator/Slot/Operation）。walk.rs:1531 が本体を skip するのみで geometry.rs は UV 変換を読まない。
+NiPSysMeshEmitter	84	NiPSysEmitter	影響あり	パーティクル形状（放出元 mesh 配列・速度/方向）。walk.rs:1886 が本体を skip するのみで block.rs にデコーダがない。
+NiPathInterpolator	82	NiKeyBasedInterpolator	影響あり	アニメ（経路・Bank・Percent の補間データ）。walk.rs:1648 が Flags/軸/Path/Percent を skip するのみで block.rs にデコーダがない。
+NiPSysCylinderEmitter	80	NiPSysVolumeEmitter	影響あり	パーティクル形状（放出円柱 Radius/Height）。walk.rs:1872 が本体を skip するのみで block.rs にデコーダがない。
+BSFurnitureMarker	75	NiExtraData	影響なし	家具の着席位置（Positions）のゲームプレイ用メタデータ。5 要素を運ばず、walk.rs:1287 は Positions を計測するだけ。
+BSKeyframeController	61	NiKeyframeController	影響あり	アニメ（第 2 キーフレーム Data 参照付き KeyframeController）。walk.rs:1502 が Interpolator/Data/Data2 を skip するのみで block.rs にデコーダがない。
+NiFlipController	54	NiFloatInterpController	影響あり	テクスチャアニメ（反転 Sources の ref 配列）。walk.rs:1535 が Interpolator/Slot/Sources を skip するのみで block.rs にデコーダがない。
+bhkSPCollisionObject	54	bhkPCollisionObject	影響なし	Havok の衝突オブジェクト（Target/Flags/Body）。描画データを運ばず、walk.rs:1907 が skip するのみ。
+bhkSimpleShapePhantom	54	bhkShapePhantom	影響なし	Havok のファントム衝突形状（Shape/Transform）。描画データを運ばず、walk.rs:1957 が skip するのみ。
+NiPSysEmitterSpeedCtlr	48	NiPSysModifierFloatCtlr	影響あり	パーティクルアニメ（modifier の補間値と Modifier Name）。walk.rs:1517 が Interpolator/Modifier Name を skip するのみで block.rs にデコーダがない。
+NiPSysPlanarCollider	44	NiPSysCollider	影響あり	パーティクル衝突挙動（平面の幅/高さ/軸）。walk.rs:1900 が本体を skip するのみで block.rs にデコーダがない。
+BSBound	43	NiExtraData	影響なし	NiExtraData のバウンディング箱メタデータ。5 要素を運ばず、walk.rs:1283 は Center/Dimensions を計測するだけ。
+NiPSysColliderManager	41	NiPSysModifier	影響あり	パーティクル衝突挙動（Collider ref）。walk.rs:1839 が skip するのみで block.rs にデコーダがない。
+NiBSBoneLODController	36	NiBoneLODController	影響あり	スキン/形状 LOD のボーングループ切替（Node Groups/Shape Groups）を運ぶ。walk.rs:1577 が LOD/Node Groups を skip するのみで block.rs にデコーダがなく、lib.rs:266 は block 0 の name 用に型名を列挙するだけ。
+NiPSysEmitterInitialRadiusCtlr	31	NiPSysModifierFloatCtlr	影響あり	パーティクルアニメ（modifier の補間値と Modifier Name）。walk.rs:1519 が Interpolator/Modifier Name を skip するのみで block.rs にデコーダがない。
+NiAlphaController	27	NiFloatInterpController	影響あり	アニメ（アルファ用 Interpolator と Data）。walk.rs:1513 が Interpolator ref を skip するのみで block.rs にデコーダがない。
+NiPSysGravityStrengthCtlr	26	NiPSysModifierFloatCtlr	影響あり	パーティクルアニメ（modifier の補間値と Modifier Name）。walk.rs:1521 が Interpolator/Modifier Name を skip するのみで block.rs にデコーダがない。
+bhkStiffSpringConstraint	20	bhkConstraint	影響なし	Havok のスティフスプリング制約。描画データを運ばず、walk.rs:2067 が skip するのみ。
+NiAmbientLight	17	NiLight	不明	ライト色/強度を運び描画照明に寄与しうるが 5 分類（形状/マテリアル/スキン/テクスチャ/アニメ）の外。walk.rs:1446 が NiLight を skip するのみで現行描画に NIF ライトの消費がない。
+NiPSysEmitterLifeSpanCtlr	16	NiPSysModifierFloatCtlr	影響あり	パーティクルアニメ（modifier の補間値と Modifier Name）。walk.rs:1522 が Interpolator/Modifier Name を skip するのみで block.rs にデコーダがない。
+NiBooleanExtraData	15	NiExtraData	影響なし	NiExtraData の bool メタデータ。5 要素を運ばず、walk.rs:1266 は Name と Boolean を計測するだけ。
+NiIntegerExtraData	15	NiExtraData	影響なし	NiExtraData の整数メタデータ。5 要素を運ばず、walk.rs:1270 は Name と Integer を計測するだけ。
+BSParentVelocityModifier	11	NiPSysModifier	影響あり	パーティクル挙動（Damping）。walk.rs:1863 が skip するのみで block.rs にデコーダがない。
+NiFogProperty	11	NiProperty	影響あり	マテリアル/描画状態（Fog Flags/Depth/Color）を運ぶ。walk.rs:1331 が本体を skip するのみで、geometry.rs に読み手がない。
+bhkConvexSweepShape	10	bhkConvexShapeBase	影響なし	Havok の衝突形状（掃引凸形状）。衝突判定用で描画形状を運ばず、walk.rs:1946 が skip するのみ。
+bhkPrismaticConstraint	10	bhkConstraint	影響なし	Havok のプリズマティック制約。描画データを運ばず、walk.rs:2063 が skip するのみ。
+NiWireframeProperty	8	NiProperty	影響あり	マテリアル（Wireframe Flags）を運ぶ。walk.rs:1327 が Flags を skip するのみで、geometry.rs に読み手がない。
+bhkHingeConstraint	6	bhkConstraint	影響なし	Havok のヒンジ制約。描画データを運ばず、walk.rs:2059 が skip するのみ。
+NiMeshPSysData	4	NiPSysData	影響あり	パーティクル形状データ（粒子情報・回転速度）を運ぶ。walk.rs:1482 が skip_ni_geometry_data で計測するのみで、geometry.rs:51 のデコード対象外。
+NiMeshParticleSystem	4	NiParticleSystem	影響あり	パーティクル形状とモディファイア参照を運ぶ。walk.rs:1471 が NiGeometry/Modifiers を skip するのみで、geometry.rs:51 は NiTriShape/NiTriStrips だけをデコードし粒子ブロックを読まない。
+NiPSysMeshUpdateModifier	4	NiPSysModifier	影響あり	パーティクル挙動（mesh ptr 配列）。walk.rs:1855 が本体を skip するのみで block.rs にデコーダがない。
+NiCamera	2	NiAVObject	影響なし	カメラ設定（Frustum/Viewport）のみで 5 要素を運ばない。walk.rs:1460 が skip するのみで、現行描画経路に NiCamera の読み手がない。
+NiPSysEmitterDeclinationCtlr	2	NiPSysModifierFloatCtlr	影響あり	パーティクルアニメ（modifier の補間値と Modifier Name）。walk.rs:1518 が Interpolator/Modifier Name を skip するのみで block.rs にデコーダがない。
+NiPSysResetOnLoopCtlr	2	NiTimeController	影響あり	パーティクルアニメ制御（NiTimeController）。walk.rs:1487 が time controller を skip するのみで block.rs にデコーダがない。
+BSPSysArrayEmitter	1	NiPSysVolumeEmitter	影響あり	パーティクル形状/放出（NiPSysVolumeEmitter 派生の配列放出）。walk.rs:1877 が skip するのみで block.rs にデコーダがない。
+NiDitherProperty	1	NiProperty	影響あり	マテリアル（Dither Flags）を運ぶ。walk.rs:1327 が Flags を skip するのみで、geometry.rs に読み手がない。
+NiKeyframeController	1	NiSingleInterpController	影響あり	アニメ（Keyframe Data 参照）。known_out_of_corpus 既存登録だが pre-5 marker_map に 1 件出現し、walk.rs:1490 が Interpolator/Data を skip するのみで block.rs にデコーダがない。
+NiPSysBombModifier	1	NiPSysModifier	影響あり	パーティクル挙動（爆弾 Object/Axis/Delta V）。walk.rs:1847 が本体を skip するのみで block.rs にデコーダがない。
