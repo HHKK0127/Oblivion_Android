@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: a23595873ec8fff1f669c77859338aba0604b557 -->
+<!-- hash: c32f9ebdad6536fb3d032012591e7a5a719a25a2 -->
 
 ## todo
 
@@ -133,8 +133,6 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
-- [ ] `      #315` 【RE・低】オペコード頻度スキャンと未確定上位20命令の確定（v1016、v1013 の続き）
-  > 技術的依存なし（opcode 頻度スキャンは v1013 だけで走る）。並行枠の都合で #314 の後。blocker は付けない（none=並行枠待ち）。
 
 ## in_progress
 
@@ -143,6 +141,8 @@
 - [ ] `      #313` 実機 mt8183 で resize 時 main スレッド 5 秒超ブロックによる入力ディスパッチ ANR（#306 派生）
   > 裁定17/18 実機再試行の main スタック（docs/evidence/306/retry17/round2_down_main_stack.txt、PID 10644、ANR 15:42:45.826）: main tid=1 は android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789) で android.opengl.GLSurfaceView$GLThreadManager の Object.wait 待ち（surfaceChanged→SurfaceView.updateSurface→View.layout→Choreographer）。ANR 約 3.1 秒後に am_kill user request after error（hide_error_dialogs=1 の自動終了と推定）。直前に Activity onDestroy 15:42:38.933/onCreate 15:42:39.439、RetroFilter::initialize(360,640) 15:42:46.662。往復1でも onDestroy 34.282→onCreate 34.676→RetroFilter::initialize(360,640) 41.182 の約 6.5 秒。構造: resize の onWindowResize が GL スレッドのロックを待つ間 main が 5 秒超ブロックし入力ディスパッチ ANR。回避策は裁定18（ダイアログ Wait 自動タップ、窓10秒/復帰20秒）。
 - [ ] `      #314` 【RE・中】DIAL/INFO と PACK 実行時経路の確定（v1015、v1013 の続き）
+- [ ] `      #315` 【RE・低】オペコード頻度スキャンと未確定上位20命令の確定（v1016、v1013 の続き）
+  > 技術的依存なし（opcode 頻度スキャンは v1013 だけで走る）。並行枠の都合で #314 の後。blocker は付けない（none=並行枠待ち）。
 
 ## blocked
 
