@@ -4,6 +4,7 @@
 #include "texture_loader.h"
 #include "imperial_weave.h"
 #include "gl_check.h"
+#include "gl_safe_delete.h"
 #include "../ui/ui_draw_helper.h"
 #include "../ui/placeholder_assets.h"
 #include "../ui/debug_draw.h"
@@ -191,6 +192,7 @@ bool Renderer::init(unsigned int width, unsigned int height) {
 }
 
 void Renderer::resize(unsigned int width, unsigned int height) {
+    const auto resizeStart = std::chrono::steady_clock::now();
     LOGI("===== Renderer::resize() called with %ux%u =====", width, height);
     screenWidth = width;
     screenHeight = height;
@@ -575,6 +577,18 @@ void Renderer::resize(unsigned int width, unsigned int height) {
     if (uiMessageBox) {
         uiMessageBox->setScreenSize(static_cast<int>(screenWidth), static_cast<int>(screenHeight));
     }
+
+    // #313: sync essentials above (viewport is set by GameRenderer.onSurfaceChanged,
+    // FBO/RBO are recreated synchronously by retroFilter->setNativeResolution above).
+    // Queue the remaining GL cache rebuild for one capped slice per render frame.
+    queueDeferredSurfaceWork();
+    const double resizeMs = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - resizeStart).count();
+    LOGI("surfaceChanged native sync completed: %ux%u in %.1f ms (target < 2000 ms) "
+         "deferred pending shaders=%d textures=%d terrainCells=%d",
+         width, height, resizeMs,
+         surfaceRebuild_.pendingShaders(), surfaceRebuild_.pendingTextures(),
+         surfaceRebuild_.pendingTerrainCells());
 }
 
 void Renderer::setTargetFPS(int fps) {
@@ -3305,6 +3319,169 @@ static void logEsmRecordCounts(AssetManager* am) {
     LOGI("WEAP records: %zu", esm.findRecordsByType("WEAP"));
 }
 
+// #313: load one LTEX DDS into the landscape cache (cache-miss path). Shared by
+// the deferred rebuild stepper and renderTerrainMeshes' acquire lambda so both
+// keep the same failure/eviction behavior.
+static GLuint loadLandscapeTextureIntoCache(AssetManager* am,
+                                             const oblivion::ESMManager* esmMgr,
+                                             uint32_t ltexFormID) {
+    if (ltexFormID == 0 || !am || !esmMgr) return 0;
+    auto cached = landscapeTextureCache.find(ltexFormID);
+    if (cached != landscapeTextureCache.end()) return cached->second;
+    if (landscapeTextureFailures.count(ltexFormID)) return 0;
+
+    const oblivion::LandscapeTextureData* ltex = esmMgr->findLandscapeTexture(ltexFormID);
+    GLuint textureId = 0;
+    if (ltex && !ltex->iconPath.empty()) {
+        auto material = am->loadDDSTexture(ltex->iconPath);
+        if (material && material->hasTexture()) {
+            textureId = material->getTextureId();
+        }
+    }
+    if (textureId == 0) {
+        landscapeTextureFailures.insert(ltexFormID);
+        LOGW("Landscape texture unresolved for LTEX %08X (%s)",
+             ltexFormID, ltex ? ltex->iconPath.c_str() : "no LTEX record");
+        return 0;
+    }
+
+    if (landscapeTextureCache.size() >= LANDSCAPE_TEXTURE_CACHE_LIMIT) {
+        auto victim = landscapeTextureUse.begin();
+        for (auto it = landscapeTextureUse.begin(); it != landscapeTextureUse.end(); ++it) {
+            if (it->second < victim->second) victim = it;
+        }
+        if (victim != landscapeTextureUse.end()) {
+            landscapeTextureCache.erase(victim->first);
+            landscapeTextureUse.erase(victim);
+        }
+    }
+    landscapeTextureCache.emplace(ltexFormID, textureId);
+    landscapeTextureUse[ltexFormID] = landscapeTextureFrame;
+    ++landscapeTexturesLoaded;
+    return textureId;
+}
+
+int Renderer::countPendingDeferredShaders() const {
+    int n = 0;
+    if (!shaderInitialized) ++n;
+    if (!waterShaderInit) ++n;
+    if (!skyInit) ++n;
+    if (!interiorShaderInit) ++n;
+    if (!staticShaderInit) ++n;
+    if (!npcShaderInit) ++n;
+    if (!objLodShaderInit) ++n;
+    if (!terrainShaderInit) ++n;
+    if (!phShaderInit) ++n;
+    return n;
+}
+
+bool Renderer::initNextDeferredShader() {
+    if (!shaderInitialized) { initSkinningShaderCache(); return true; }
+    if (!waterShaderInit) { initWaterShaderCache(); return true; }
+    if (!skyInit) { initSkyShaderCache(); return true; }
+    if (!interiorShaderInit) { initInteriorShaderCache(); return true; }
+    if (!staticShaderInit) { initStaticShaderCache(); return true; }
+    if (!npcShaderInit) { initNpcShaderCache(); return true; }
+    if (!objLodShaderInit) { initObjLodShaderCache(); return true; }
+    if (!terrainShaderInit) { initTerrainShaderCache(); return true; }
+    if (!phShaderInit) { initPhShaderCache(); return true; }
+    return false;
+}
+
+void Renderer::queueDeferredSurfaceWork() {
+    deferredLandscapeTextureIds_.clear();
+    deferredTerrainCells_.clear();
+    std::unordered_set<uint32_t> seenTextures;
+    std::unordered_set<uint32_t> seenTerrainCells;
+
+    auto queueTexture = [&](uint32_t ltexFormID) {
+        if (ltexFormID == 0) return;
+        if (landscapeTextureCache.count(ltexFormID)) return;
+        if (landscapeTextureFailures.count(ltexFormID)) return;
+        if (!seenTextures.insert(ltexFormID).second) return;
+        deferredLandscapeTextureIds_.push_back(ltexFormID);
+    };
+    auto queueCell = [&](const std::shared_ptr<Cell>& cell) {
+        if (!cell) return;
+        if (cell->cellType != CellType::EXTERIOR) return;
+        if (cell->hasTerrain && !cell->hasDenseTerrain()) {
+            if (seenTerrainCells.insert(cell->cellId).second) {
+                deferredTerrainCells_.push_back(cell);
+            }
+        }
+        for (int q = 0; q < 4; ++q) queueTexture(cell->landscapeTextures[q]);
+    };
+
+    if (worldManager) {
+        const auto& cells = worldManager->getActiveCells();
+        for (const auto& cell : cells) queueCell(cell);
+        if (auto playerCell = worldManager->getCellAt(worldManager->getPlayerPosition())) {
+            queueCell(playerCell);
+        }
+    }
+
+    const int pendingShaders = countPendingDeferredShaders();
+    const int pendingTextures = static_cast<int>(deferredLandscapeTextureIds_.size());
+    const int pendingTerrain = static_cast<int>(deferredTerrainCells_.size());
+    surfaceRebuild_.begin(pendingShaders, pendingTextures, pendingTerrain);
+    LOGI("SurfaceRebuild queued: shaders=%d textures=%d terrainCells=%d caps=%d/%d/%d",
+         pendingShaders, pendingTextures, pendingTerrain,
+         surfaceRebuild_.limits().maxShadersPerFrame,
+         surfaceRebuild_.limits().maxTexturesPerFrame,
+         surfaceRebuild_.limits().maxTerrainCellsPerFrame);
+}
+
+void Renderer::advanceSurfaceRebuild() {
+    if (!surfaceRebuild_.beginFrame()) return;
+    const int frame = surfaceRebuild_.framesElapsed();
+    bool didWork = false;
+    int shadersThisFrame = 0;
+    int texturesThisFrame = 0;
+    int terrainThisFrame = 0;
+
+    const int shaderBudget = surfaceRebuild_.shaderBudget();
+    for (int i = 0; i < shaderBudget; ++i) {
+        const bool hadJob = initNextDeferredShader();
+        surfaceRebuild_.consumeShader();
+        ++shadersThisFrame;
+        didWork = true;
+        if (!hadJob) break;
+    }
+
+    const oblivion::ESMManager* esmMgr = assetManager ? &assetManager->getEsmManager() : nullptr;
+    while (surfaceRebuild_.textureBudget() > 0 && !deferredLandscapeTextureIds_.empty()) {
+        const uint32_t ltexFormID = deferredLandscapeTextureIds_.back();
+        deferredLandscapeTextureIds_.pop_back();
+        loadLandscapeTextureIntoCache(assetManager.get(), esmMgr, ltexFormID);
+        surfaceRebuild_.consumeTexture();
+        ++texturesThisFrame;
+        didWork = true;
+    }
+
+    while (surfaceRebuild_.terrainBudget() > 0 && !deferredTerrainCells_.empty()) {
+        auto cell = deferredTerrainCells_.back();
+        deferredTerrainCells_.pop_back();
+        if (cell && esmMgr) {
+            if (!cell->hasDenseTerrain()) expandCellTerrain(*cell, *esmMgr);
+            touchDenseTerrain(cell);
+        }
+        surfaceRebuild_.consumeTerrainCell();
+        ++terrainThisFrame;
+        didWork = true;
+    }
+
+    if (didWork) {
+        LOGI("SurfaceRebuild frame=%d consumed shaders=%d textures=%d terrainCells=%d "
+             "pending=%d/%d/%d",
+             frame, shadersThisFrame, texturesThisFrame, terrainThisFrame,
+             surfaceRebuild_.pendingShaders(), surfaceRebuild_.pendingTextures(),
+             surfaceRebuild_.pendingTerrainCells());
+    }
+    if (!surfaceRebuild_.isRebuilding()) {
+        LOGI("SurfaceRebuild complete after %d frame(s)", surfaceRebuild_.framesElapsed());
+    }
+}
+
 void Renderer::loadBSAArchives() {
     if (!assetManager) {
         LOGE("loadBSAArchives: AssetManager not initialized");
@@ -5041,6 +5218,10 @@ void Renderer::render(float deltaTime) {
     // scenario is built from game data at the end of loadBSAArchives().
     ensureScenarioBuilt();
 
+    // #313: advance one capped slice of the deferred surface-rebuild jobs
+    // (shaders, landscape textures, dense terrain LRU) before world draws.
+    advanceSurfaceRebuild();
+
         // Auto-hide loading screen once the world scenario is built
         if (loadingScreen && loadingScreen->isVisible() && scenarioBuilt) {
             loadingScreen->setProgress(1.0f);
@@ -5833,11 +6014,13 @@ void Renderer::render(float deltaTime) {
     renderPlaceholderEntities();
 
     // Phase 31: Render WorldEntities (skinned meshes with bone matrices)
-    if (!worldEntities.empty()) {
+    // #313: while a deferred surface rebuild still has the skinning shader
+    // queued, skip this pass instead of compiling it inline.
+    if (!worldEntities.empty() &&
+        (!surfaceRebuild_.isRebuilding() || shaderInitialized)) {
         // Create skinning shader if not exists (static for reuse)
         if (!shaderInitialized) {
-            skinningShader.compile(SkinningShader::vertexSource, SkinningShader::fragmentSource);
-            shaderInitialized = true;
+            initSkinningShaderCache();
         }
 
         for (auto& entity : worldEntities) {
@@ -6528,50 +6711,10 @@ void Renderer::renderWater() {
 
     // Compile the water shader once (flat translucent surface).
     if (!waterShaderInit) {
-        waterShaderInit = true;
-
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &waterVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("Water vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &waterFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("Water fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-
-        waterShader = glCreateProgram();
-        glAttachShader(waterShader, vs);
-        glAttachShader(waterShader, fs);
-        glLinkProgram(waterShader);
-        glGetProgramiv(waterShader, GL_LINK_STATUS, &ok);
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(waterShader, sizeof(buf), nullptr, buf);
-            LOGE("Water shader link error: %s", buf);
-            if (waterShader != 0 && glIsProgram(waterShader)) glDeleteProgram(waterShader);
-            waterShader = 0;
-            return;
-        }
-        LOGI("Water shader compiled (program=%u)", waterShader);
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initWaterShaderCache();
     }
     if (!waterShader) return;
 
@@ -6929,7 +7072,13 @@ void Renderer::updateDistantLodMeshes() {
 
             const std::shared_ptr<Cell> cell = worldManager->getCellByCoord(cellX, cellY);
             if (!cell || cell->cellType != CellType::EXTERIOR || !cell->hasTerrain) continue;
-            if (!cell->hasDenseTerrain() && !expandCellTerrain(*cell, *esmMgrPtr)) continue;
+            if (!cell->hasDenseTerrain()) {
+                // #313: share the per-frame dense terrain budget during a
+                // deferred surface rebuild instead of expanding the ring at once.
+                if (!surfaceRebuild_.canConsumeTerrainCellNow()) continue;
+                if (!expandCellTerrain(*cell, *esmMgrPtr)) continue;
+                if (surfaceRebuild_.isRebuilding()) surfaceRebuild_.consumeTerrainCell();
+            }
 
             LodMeshData mesh = lod.generateLodFromLand(cell->heightData, cellX, cellY, 0);
             lod.registerLodMesh(fallbackMeshId(key), mesh);
@@ -6964,93 +7113,10 @@ void Renderer::renderSkyDome() {
     }
 
     if (!skyInit) {
-        skyInit = true;
-
-        const std::string fragSrc = skyWeatherSystem->generateSkyShader();
-        const char* vsSrc = kSkyVertexSrc;
-        const char* fsSrc = fragSrc.c_str();
-
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &vsSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("Sky vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &fsSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("Sky fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-
-        skyProgram = glCreateProgram();
-        glAttachShader(skyProgram, vs);
-        glAttachShader(skyProgram, fs);
-        glLinkProgram(skyProgram);
-        glGetProgramiv(skyProgram, GL_LINK_STATUS, &ok);
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(skyProgram, sizeof(buf), nullptr, buf);
-            LOGE("Sky shader link error: %s", buf);
-            if (skyProgram != 0 && glIsProgram(skyProgram)) glDeleteProgram(skyProgram);
-            skyProgram = 0;
-            return;
-        }
-
-        // Build an upper-hemisphere UV sphere (unit radius) as the dome.
-        const int stacks = 16;
-        const int slices = 24;
-        std::vector<float> verts;
-        verts.reserve(static_cast<size_t>((stacks + 1) * (slices + 1) * 3));
-        for (int i = 0; i <= stacks; ++i) {
-            float phi = static_cast<float>(i) / static_cast<float>(stacks) * 1.5707963f; // 0..90 deg
-            float cp = std::cos(phi), sp = std::sin(phi);
-            for (int j = 0; j <= slices; ++j) {
-                float theta = static_cast<float>(j) / static_cast<float>(slices) * 6.2831853f;
-                verts.push_back(std::cos(theta) * cp);
-                verts.push_back(sp);
-                verts.push_back(std::sin(theta) * cp);
-            }
-        }
-        std::vector<uint16_t> idx;
-        idx.reserve(static_cast<size_t>(stacks) * slices * 6);
-        for (int i = 0; i < stacks; ++i) {
-            for (int j = 0; j < slices; ++j) {
-                uint16_t a = static_cast<uint16_t>(i * (slices + 1) + j);
-                uint16_t b = static_cast<uint16_t>(a + slices + 1);
-                idx.push_back(a); idx.push_back(b); idx.push_back(a + 1);
-                idx.push_back(a + 1); idx.push_back(b); idx.push_back(b + 1);
-            }
-        }
-        skyIndexCount = static_cast<GLsizei>(idx.size());
-
-        glGenVertexArrays(1, &skyVao);
-        glGenBuffers(1, &skyVbo);
-        glGenBuffers(1, &skyIbo);
-        glBindVertexArray(skyVao);
-        glBindBuffer(GL_ARRAY_BUFFER, skyVbo);
-        glBufferData(GL_ARRAY_BUFFER, verts.size() * sizeof(float), verts.data(), GL_STATIC_DRAW);
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, skyIbo);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, idx.size() * sizeof(uint16_t), idx.data(), GL_STATIC_DRAW);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-        glEnableVertexAttribArray(0);
-        glBindVertexArray(0);
-        LOGI("Sky dome shader compiled (program=%u), indices=%d", skyProgram, skyIndexCount);
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initSkyShaderCache();
     }
     if (!skyProgram || !skyVao || skyIndexCount == 0) return;
 
@@ -7409,52 +7475,10 @@ void Renderer::renderInteriorObjects() {
 
     // Compile the interior shader once.
     if (!interiorShaderInit) {
-        interiorShaderInit = true;
-
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("Interior vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("Interior fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-
-        interiorShader = glCreateProgram();
-        glAttachShader(interiorShader, vs);
-        glAttachShader(interiorShader, fs);
-        glLinkProgram(interiorShader);
-        glGetProgramiv(interiorShader, GL_LINK_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(interiorShader, sizeof(buf), nullptr, buf);
-            LOGE("Interior shader link error: %s", buf);
-            if (interiorShader != 0 && glIsProgram(interiorShader)) glDeleteProgram(interiorShader);
-            interiorShader = 0;
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        LOGI("Interior shader compiled successfully");
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initInteriorShaderCache();
     }
     if (!interiorShader) return;
 
@@ -7581,49 +7605,10 @@ void Renderer::renderStaticObjects() {
 
     // Compile once, mirroring renderInteriorObjects.
     if (!staticShaderInit) {
-        staticShaderInit = true;
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("Static vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("Static fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        staticShader = glCreateProgram();
-        glAttachShader(staticShader, vs);
-        glAttachShader(staticShader, fs);
-        glLinkProgram(staticShader);
-        glGetProgramiv(staticShader, GL_LINK_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(staticShader, sizeof(buf), nullptr, buf);
-            LOGE("Static shader link error: %s", buf);
-            if (staticShader != 0 && glIsProgram(staticShader)) glDeleteProgram(staticShader);
-            staticShader = 0;
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        LOGI("Static shader compiled successfully");
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initStaticShaderCache();
     }
     if (!staticShader) return;
 
@@ -7760,49 +7745,10 @@ void Renderer::renderNpcMeshes() {
     if (!npcMgr) return;
 
     if (!npcShaderInit) {
-        npcShaderInit = true;
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("NPC vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("NPC fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        npcShader = glCreateProgram();
-        glAttachShader(npcShader, vs);
-        glAttachShader(npcShader, fs);
-        glLinkProgram(npcShader);
-        glGetProgramiv(npcShader, GL_LINK_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(npcShader, sizeof(buf), nullptr, buf);
-            LOGE("NPC shader link error: %s", buf);
-            if (npcShader != 0 && glIsProgram(npcShader)) glDeleteProgram(npcShader);
-            npcShader = 0;
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        LOGI("NPC bind-pose shader compiled successfully");
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initNpcShaderCache();
     }
     if (!npcShader) return;
 
@@ -7903,49 +7849,10 @@ void Renderer::renderDistantObjectLod(const glm::mat4& viewProj) {
     }
 
     if (!objLodShaderInit) {
-        objLodShaderInit = true;
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("ObjLod vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("ObjLod fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        objLodShader = glCreateProgram();
-        glAttachShader(objLodShader, vs);
-        glAttachShader(objLodShader, fs);
-        glLinkProgram(objLodShader);
-        glGetProgramiv(objLodShader, GL_LINK_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(objLodShader, sizeof(buf), nullptr, buf);
-            LOGE("ObjLod shader link error: %s", buf);
-            if (objLodShader != 0 && glIsProgram(objLodShader)) glDeleteProgram(objLodShader);
-            objLodShader = 0;
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        LOGI("ObjLod shader compiled successfully");
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initObjLodShaderCache();
     }
     if (!objLodShader) {
         return;
@@ -8065,53 +7972,21 @@ void Renderer::renderTerrainMeshes() {
     const auto& cells = worldManager->getActiveCells();
     if (cells.empty()) return;
 
+    // #313: while the deferred surface rebuild still has dense terrain cells or
+    // landscape textures queued, skip this pass; the scheduler advances them
+    // with per-frame caps and the pass resumes once both queues are drained.
+    if (surfaceRebuild_.isRebuilding() &&
+        (!surfaceRebuild_.terrainReady() || !surfaceRebuild_.texturesReady())) {
+        return;
+    }
+
     // Compile the terrain shader once. Unlike the placeholder shader it samples the
     // cell's LAND BTXT quadrant textures instead of drawing a flat colour.
     if (!terrainShaderInit) {
-        terrainShaderInit = true;
-
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &terrainVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("Terrain vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &terrainFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("Terrain fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-
-        terrainShader = glCreateProgram();
-        glAttachShader(terrainShader, vs);
-        glAttachShader(terrainShader, fs);
-        glLinkProgram(terrainShader);
-        glGetProgramiv(terrainShader, GL_LINK_STATUS, &ok);
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(terrainShader, sizeof(buf), nullptr, buf);
-            LOGE("Terrain shader link error: %s", buf);
-            if (terrainShader != 0 && glIsProgram(terrainShader)) glDeleteProgram(terrainShader);
-            terrainShader = 0;
-            return;
-        }
-        LOGI("Terrain shader compiled (program=%u)", terrainShader);
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initTerrainShaderCache();
     }
     if (!terrainShader) return;
 
@@ -8135,34 +8010,13 @@ void Renderer::renderTerrainMeshes() {
         // A record that failed once is retried only after it is evicted from the
         // failure set, so the warning below is logged once instead of every frame.
         if (!esmMgrPtr || landscapeTextureFailures.count(ltexFormID)) return 0;
-
-        const oblivion::LandscapeTextureData* ltex = esmMgrPtr->findLandscapeTexture(ltexFormID);
-        GLuint textureId = 0;
-        if (ltex && !ltex->iconPath.empty()) {
-            auto material = assetManager->loadDDSTexture(ltex->iconPath);
-            if (material && material->hasTexture()) {
-                textureId = material->getTextureId();
-            }
+        // #313: cap new texture loads per frame while the deferred surface
+        // rebuild is active; queued loads are advanced by advanceSurfaceRebuild().
+        if (surfaceRebuild_.isRebuilding()) {
+            if (!surfaceRebuild_.canConsumeTextureNow()) return 0;
+            surfaceRebuild_.consumeTexture();
         }
-        if (textureId == 0) {
-            landscapeTextureFailures.insert(ltexFormID);
-            LOGW("Landscape texture unresolved for LTEX %08X (%s)",
-                 ltexFormID, ltex ? ltex->iconPath.c_str() : "no LTEX record");
-            return 0;
-        }
-
-        if (landscapeTextureCache.size() >= LANDSCAPE_TEXTURE_CACHE_LIMIT) {
-            auto victim = landscapeTextureUse.begin();
-            for (auto it = landscapeTextureUse.begin(); it != landscapeTextureUse.end(); ++it) {
-                if (it->second < victim->second) victim = it;
-            }
-            landscapeTextureCache.erase(victim->first);
-            landscapeTextureUse.erase(victim);
-        }
-        landscapeTextureCache.emplace(ltexFormID, textureId);
-        landscapeTextureUse[ltexFormID] = landscapeTextureFrame;
-        ++landscapeTexturesLoaded;
-        return textureId;
+        return loadLandscapeTextureIntoCache(assetManager.get(), esmMgrPtr, ltexFormID);
     };
 
     const size_t expectedHeights = static_cast<size_t>(TERRAIN_MESH_GRID * TERRAIN_MESH_GRID);
@@ -8175,10 +8029,14 @@ void Renderer::renderTerrainMeshes() {
     // The player's own cell needs dense heights for ground collision even when it
     // is not part of the drawn set.
     if (auto playerCell = worldManager->getCellAt(worldManager->getPlayerPosition())) {
-        if (playerCell->cellType == CellType::EXTERIOR && playerCell->hasTerrain &&
-            (playerCell->hasDenseTerrain() ||
-             (esmMgrPtr && expandCellTerrain(*playerCell, *esmMgrPtr)))) {
-            touchDenseTerrain(playerCell);
+        if (playerCell->cellType == CellType::EXTERIOR && playerCell->hasTerrain) {
+            if (playerCell->hasDenseTerrain()) {
+                touchDenseTerrain(playerCell);
+            } else if (esmMgrPtr && surfaceRebuild_.canConsumeTerrainCellNow() &&
+                       expandCellTerrain(*playerCell, *esmMgrPtr)) {
+                if (surfaceRebuild_.isRebuilding()) surfaceRebuild_.consumeTerrainCell();
+                touchDenseTerrain(playerCell);
+            }
         }
     }
 
@@ -8188,9 +8046,15 @@ void Renderer::renderTerrainMeshes() {
             skippedNonExterior++;
             continue;
         }
-        if (!cell->hasDenseTerrain() && (!esmMgrPtr || !expandCellTerrain(*cell, *esmMgrPtr))) {
-            skippedNoHeights++;
-            continue;
+        if (!cell->hasDenseTerrain()) {
+            // #313: cap dense terrain expansion per frame during a deferred
+            // surface rebuild; cells without a budget are retried next frame.
+            if (!esmMgrPtr || !surfaceRebuild_.canConsumeTerrainCellNow() ||
+                !expandCellTerrain(*cell, *esmMgrPtr)) {
+                skippedNoHeights++;
+                continue;
+            }
+            if (surfaceRebuild_.isRebuilding()) surfaceRebuild_.consumeTerrainCell();
         }
         touchDenseTerrain(cell);
         renderable.push_back(cell);
@@ -8577,53 +8441,10 @@ void Renderer::renderPlaceholderEntities() {
 
     // Compile placeholder shader once
     if (!phShaderInit) {
-        // Compile vertex shader
-        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &placeholderVertexSrc, nullptr);
-        glCompileShader(vs);
-        GLint ok = 0;
-        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
-            LOGE("Placeholder vertex shader error: %s", buf);
-            glDeleteShader(vs);
-            return;
-        }
-
-        // Compile fragment shader
-        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &placeholderFragmentSrc, nullptr);
-        glCompileShader(fs);
-        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
-            LOGE("Placeholder fragment shader error: %s", buf);
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-
-        phShader = glCreateProgram();
-        glAttachShader(phShader, vs);
-        glAttachShader(phShader, fs);
-        glLinkProgram(phShader);
-        glGetProgramiv(phShader, GL_LINK_STATUS, &ok);
-        if (!ok) {
-            char buf[512];
-            glGetProgramInfoLog(phShader, sizeof(buf), nullptr, buf);
-            LOGE("Placeholder shader link error: %s", buf);
-            if (phShader != 0 && glIsProgram(phShader)) glDeleteProgram(phShader);
-            phShader = 0;
-            glDeleteShader(vs);
-            glDeleteShader(fs);
-            return;
-        }
-        glDeleteShader(vs);
-        glDeleteShader(fs);
-        phShaderInit = true;
-        LOGI("Placeholder entity shader compiled successfully");
+        // #313: while the deferred surface rebuild is active, wait for
+        // this shader's slice instead of compiling inside the frame.
+        if (surfaceRebuild_.isRebuilding()) return;
+        initPhShaderCache();
     }
 
     if (!phShader) return;
@@ -9230,20 +9051,454 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
         }
     }
 }
+void Renderer::initSkinningShaderCache() {
+    if (shaderInitialized) return;
+            skinningShader.compile(SkinningShader::vertexSource, SkinningShader::fragmentSource);
+            shaderInitialized = true;
+}
+
+void Renderer::initWaterShaderCache() {
+    if (waterShaderInit) return;
+        waterShaderInit = true;
+
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &waterVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("Water vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &waterFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("Water fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+
+        waterShader = glCreateProgram();
+        glAttachShader(waterShader, vs);
+        glAttachShader(waterShader, fs);
+        glLinkProgram(waterShader);
+        glGetProgramiv(waterShader, GL_LINK_STATUS, &ok);
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(waterShader, sizeof(buf), nullptr, buf);
+            LOGE("Water shader link error: %s", buf);
+            if (waterShader != 0 && glIsProgram(waterShader)) glDeleteProgram(waterShader);
+            waterShader = 0;
+            return;
+        }
+        LOGI("Water shader compiled (program=%u)", waterShader);
+}
+
+void Renderer::initSkyShaderCache() {
+    if (skyInit) return;
+        skyInit = true;
+        if (!skyWeatherSystem) return;
+
+        const std::string fragSrc = skyWeatherSystem->generateSkyShader();
+        const char* vsSrc = kSkyVertexSrc;
+        const char* fsSrc = fragSrc.c_str();
+
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &vsSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("Sky vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &fsSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("Sky fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+
+        skyProgram = glCreateProgram();
+        glAttachShader(skyProgram, vs);
+        glAttachShader(skyProgram, fs);
+        glLinkProgram(skyProgram);
+        glGetProgramiv(skyProgram, GL_LINK_STATUS, &ok);
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(skyProgram, sizeof(buf), nullptr, buf);
+            LOGE("Sky shader link error: %s", buf);
+            if (skyProgram != 0 && glIsProgram(skyProgram)) glDeleteProgram(skyProgram);
+            skyProgram = 0;
+            return;
+        }
+
+        // Build an upper-hemisphere UV sphere (unit radius) as the dome.
+        const int stacks = 16;
+        const int slices = 24;
+        std::vector<float> verts;
+        verts.reserve(static_cast<size_t>((stacks + 1) * (slices + 1) * 3));
+        for (int i = 0; i <= stacks; ++i) {
+            float phi = static_cast<float>(i) / static_cast<float>(stacks) * 1.5707963f; // 0..90 deg
+            float cp = std::cos(phi), sp = std::sin(phi);
+            for (int j = 0; j <= slices; ++j) {
+                float theta = static_cast<float>(j) / static_cast<float>(slices) * 6.2831853f;
+                verts.push_back(std::cos(theta) * cp);
+                verts.push_back(sp);
+                verts.push_back(std::sin(theta) * cp);
+            }
+        }
+        std::vector<uint16_t> idx;
+        idx.reserve(static_cast<size_t>(stacks) * slices * 6);
+        for (int i = 0; i < stacks; ++i) {
+            for (int j = 0; j < slices; ++j) {
+                uint16_t a = static_cast<uint16_t>(i * (slices + 1) + j);
+                uint16_t b = static_cast<uint16_t>(a + slices + 1);
+                idx.push_back(a); idx.push_back(b); idx.push_back(a + 1);
+                idx.push_back(a + 1); idx.push_back(b); idx.push_back(b + 1);
+            }
+        }
+        skyIndexCount = static_cast<GLsizei>(idx.size());
+
+        glGenVertexArrays(1, &skyVao);
+        glGenBuffers(1, &skyVbo);
+        glGenBuffers(1, &skyIbo);
+        glBindVertexArray(skyVao);
+        glBindBuffer(GL_ARRAY_BUFFER, skyVbo);
+        glBufferData(GL_ARRAY_BUFFER, verts.size() * sizeof(float), verts.data(), GL_STATIC_DRAW);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, skyIbo);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, idx.size() * sizeof(uint16_t), idx.data(), GL_STATIC_DRAW);
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+        glEnableVertexAttribArray(0);
+        glBindVertexArray(0);
+        LOGI("Sky dome shader compiled (program=%u), indices=%d", skyProgram, skyIndexCount);
+}
+
+void Renderer::initInteriorShaderCache() {
+    if (interiorShaderInit) return;
+        interiorShaderInit = true;
+
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("Interior vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("Interior fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+
+        interiorShader = glCreateProgram();
+        glAttachShader(interiorShader, vs);
+        glAttachShader(interiorShader, fs);
+        glLinkProgram(interiorShader);
+        glGetProgramiv(interiorShader, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(interiorShader, sizeof(buf), nullptr, buf);
+            LOGE("Interior shader link error: %s", buf);
+            if (interiorShader != 0 && glIsProgram(interiorShader)) glDeleteProgram(interiorShader);
+            interiorShader = 0;
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        LOGI("Interior shader compiled successfully");
+}
+
+void Renderer::initStaticShaderCache() {
+    if (staticShaderInit) return;
+        staticShaderInit = true;
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("Static vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("Static fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        staticShader = glCreateProgram();
+        glAttachShader(staticShader, vs);
+        glAttachShader(staticShader, fs);
+        glLinkProgram(staticShader);
+        glGetProgramiv(staticShader, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(staticShader, sizeof(buf), nullptr, buf);
+            LOGE("Static shader link error: %s", buf);
+            if (staticShader != 0 && glIsProgram(staticShader)) glDeleteProgram(staticShader);
+            staticShader = 0;
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        LOGI("Static shader compiled successfully");
+}
+
+void Renderer::initNpcShaderCache() {
+    if (npcShaderInit) return;
+        npcShaderInit = true;
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("NPC vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("NPC fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        npcShader = glCreateProgram();
+        glAttachShader(npcShader, vs);
+        glAttachShader(npcShader, fs);
+        glLinkProgram(npcShader);
+        glGetProgramiv(npcShader, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(npcShader, sizeof(buf), nullptr, buf);
+            LOGE("NPC shader link error: %s", buf);
+            if (npcShader != 0 && glIsProgram(npcShader)) glDeleteProgram(npcShader);
+            npcShader = 0;
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        LOGI("NPC bind-pose shader compiled successfully");
+}
+
+void Renderer::initObjLodShaderCache() {
+    if (objLodShaderInit) return;
+        objLodShaderInit = true;
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("ObjLod vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("ObjLod fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        objLodShader = glCreateProgram();
+        glAttachShader(objLodShader, vs);
+        glAttachShader(objLodShader, fs);
+        glLinkProgram(objLodShader);
+        glGetProgramiv(objLodShader, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(objLodShader, sizeof(buf), nullptr, buf);
+            LOGE("ObjLod shader link error: %s", buf);
+            if (objLodShader != 0 && glIsProgram(objLodShader)) glDeleteProgram(objLodShader);
+            objLodShader = 0;
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        LOGI("ObjLod shader compiled successfully");
+}
+
+void Renderer::initTerrainShaderCache() {
+    if (terrainShaderInit) return;
+        terrainShaderInit = true;
+
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &terrainVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("Terrain vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &terrainFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("Terrain fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+
+        terrainShader = glCreateProgram();
+        glAttachShader(terrainShader, vs);
+        glAttachShader(terrainShader, fs);
+        glLinkProgram(terrainShader);
+        glGetProgramiv(terrainShader, GL_LINK_STATUS, &ok);
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(terrainShader, sizeof(buf), nullptr, buf);
+            LOGE("Terrain shader link error: %s", buf);
+            if (terrainShader != 0 && glIsProgram(terrainShader)) glDeleteProgram(terrainShader);
+            terrainShader = 0;
+            return;
+        }
+        LOGI("Terrain shader compiled (program=%u)", terrainShader);
+}
+
+void Renderer::initPhShaderCache() {
+    if (phShaderInit) return;
+    phShaderInit = true;
+        // Compile vertex shader
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs, 1, &placeholderVertexSrc, nullptr);
+        glCompileShader(vs);
+        GLint ok = 0;
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(vs, sizeof(buf), nullptr, buf);
+            LOGE("Placeholder vertex shader error: %s", buf);
+            glDeleteShader(vs);
+            return;
+        }
+
+        // Compile fragment shader
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs, 1, &placeholderFragmentSrc, nullptr);
+        glCompileShader(fs);
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetShaderInfoLog(fs, sizeof(buf), nullptr, buf);
+            LOGE("Placeholder fragment shader error: %s", buf);
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+
+        phShader = glCreateProgram();
+        glAttachShader(phShader, vs);
+        glAttachShader(phShader, fs);
+        glLinkProgram(phShader);
+        glGetProgramiv(phShader, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char buf[512];
+            glGetProgramInfoLog(phShader, sizeof(buf), nullptr, buf);
+            LOGE("Placeholder shader link error: %s", buf);
+            if (phShader != 0 && glIsProgram(phShader)) glDeleteProgram(phShader);
+            phShader = 0;
+            glDeleteShader(vs);
+            glDeleteShader(fs);
+            return;
+        }
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        phShaderInit = true;
+        LOGI("Placeholder entity shader compiled successfully");
+}
+
 static void resetRendererStaticGlCaches() {
     skinningShader.cleanup();
     shaderInitialized = false;
     auto deleteProgram = [](GLuint& id) {
-        if (id != 0 && glIsProgram(id)) glDeleteProgram(id);
-        id = 0;
+        gl_safe::deleteProgram(id, [](GLuint x) { glDeleteProgram(x); });
     };
     auto deleteVertexArray = [](GLuint& id) {
-        if (id != 0 && glIsVertexArray(id)) glDeleteVertexArrays(1, &id);
-        id = 0;
+        gl_safe::deleteVertexArray(id, [](GLuint x) { glDeleteVertexArrays(1, &x); });
     };
     auto deleteBuffer = [](GLuint& id) {
-        if (id != 0 && glIsBuffer(id)) glDeleteBuffers(1, &id);
-        id = 0;
+        gl_safe::deleteBuffer(id, [](GLuint x) { glDeleteBuffers(1, &x); });
     };
     deleteProgram(waterShader);
     waterShaderInit = false;
@@ -9265,7 +9520,7 @@ static void resetRendererStaticGlCaches() {
     terrainShaderInit = false;
     for (const auto& entry : landscapeTextureCache) {
         GLuint texture = entry.second;
-        if (texture != 0 && glIsTexture(texture)) glDeleteTextures(1, &texture);
+        gl_safe::deleteTexture(texture, [](GLuint x) { glDeleteTextures(1, &x); });
     }
     landscapeTextureCache.clear();
     landscapeTextureUse.clear();
@@ -9297,6 +9552,8 @@ void Renderer::cleanup() {
 
     releaseTerrainMeshes();
     resetRendererStaticGlCaches();
+    deferredLandscapeTextureIds_.clear();
+    deferredTerrainCells_.clear();
 
     // Phase 65: release the original landscape LOD blocks and their DDS textures
     // while the GL context is still current.

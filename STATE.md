@@ -2,6 +2,13 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-19 (22) — #313 surface 再構築の段階化（branch 313-staged-resize・local・実機未実施）
+
+- **裁定**: #313（resize 時 main スレッド 5 秒超ブロック ANR）を isolated worktree `~/.local/share/opencode/worktree/a81be0/313-staged-resize` / branch `313-staged-resize` で実装。検証は host と陰性対照まで、実機受入は端末未接続のため未実施。
+- **実装**: surface (re)configuration を同期必須（viewport・RetroFilter FBO/RBO）と遅延分（shader 9 種・landscape texture・dense terrain LRU）に分離。`engine/surface_rebuild_scheduler.h`（1 frame 上限 shader=1 / texture=4 / terrainCell=1、状態 Idle/Rebuilding/Complete）を追加し、`Renderer::resize()` の同期末尾でキュー開始、`Renderer::render()` 先頭で `advanceSurfaceRebuild()` により上限付きで前進。rebuild 中は該当パスのみスキップ/予算消費し、`resetRendererStaticGlCaches()` のクリア順は不変。0x501 対策の `glIs*` guard は `engine/gl_safe_delete.h` に集約して維持。`GameRenderer.kt` に `onSurfaceCreated` / `onSurfaceChanged` / first draw frame の復帰時間ログ（target < 2000 ms）を追加。renderer.cpp の touched 関数: `Renderer::resize`、`Renderer::render`（advance 呼び出し・worldEntities gate・地形/water 等の deferred gate）、`queueDeferredSurfaceWork`、`advanceSurfaceRebuild`、`init*ShaderCache` 9 関数、`renderTerrainMeshes`、`updateDistantLodMeshes`、`renderWater`/`renderSkyDome`/`renderInteriorObjects`/`renderStaticObjects`/`renderNpcMeshes`/`renderDistantObjectLod`/`renderPlaceholderEntities`、`cleanup`、`resetRendererStaticGlCaches`（chargen 系には未接触）。
+- **検証**: `syntax_check_ui.sh` OK（6 device-only TU）。host tests `ALL GREEN`（58 suites、0 failed / 0 inconclusive、`SurfaceRebuildTests` 21/21）。`precheck` OK（対象ファイル列指定で `precheck: OK`、引数なしコミット前実行は共用 renderer.cpp の WARN 1 件のみ）。陰性対照 1（deferral off）: sync=35.20 ms / items=33 vs deferred max frame=6.52 ms / frames=12。陰性対照 2（guard off）: guarded_0x501=0 / unguarded_0x501=1（`s_glDeleteProgram: GL error 0x501 condition [!isShaderOrProgramObject]`）。証跡 `docs/evidence/313/`（README, host_tests.log, negative_controls.log, guard_audit.log, syntax_check.log, precheck.log, premise_check.txt）。
+- **未確認**: 実機 `G0011K0602760BPN` 未接続（`adb devices` は `emulator-5554` のみ）。実機での `surfaceChanged` 復帰時間・ANR 再発・0x501 再発は未実施。ANR トレース（`premise_check.txt`）では GL thread は `onSurfaceCreated → nativeInitEngine → Renderer::init → initGameSystems` にあり、旧 Renderer 破棄 + `initGameSystems` の同期区間は本差分で未変更のため、実機 2 秒未満は未保証（指示書前提との差分）。local commit・未 push。次: verifier 独立検証 → 実機 runbook でログ採取。
+
 ## 2026-12-19 (21) — #304 エミュレータ機能受入 3/3 一致・#288 は裁定待ち・N1〜N3 と A 系再生成
 
 - **裁定**: #304 はエミュレータ `emulator-5554` の機能検証として受入済み、実機は未実施（端末 `G0011K0602760BPN` 未接続）。#288 は実行時 EGM 切替手段が無く before/after 方式が裁定待ちのため、エミュレータでも未実施。

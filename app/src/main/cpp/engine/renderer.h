@@ -62,6 +62,7 @@
 #include "../save_system/save_manager.h"
 #include "../assets/asset_manager.h"
 #include "graphics/retro_filter.h"
+#include "surface_rebuild_scheduler.h"
 #include "../ui/ui_system.h"
 #include "../ui/ui_joystick.h"
 #include "../ui/ui_button.h"
@@ -351,6 +352,13 @@ private:
     // Set when the pause menu's Quit item was chosen; consumed by the frame loop,
     // which returns to the launcher exactly like the in-game back key used to.
     bool quitFromPauseMenu = false;
+    // #313: surface (re)configuration is staged. The synchronous callback keeps
+    // viewport + RetroFilter FBO/RBO regeneration; the deferred GL caches
+    // (shaders, landscape textures, dense terrain LRU/expansion) are queued in
+    // resize() and advanced with per-frame caps at the top of render().
+    engine::SurfaceRebuildScheduler surfaceRebuild_;
+    std::vector<uint32_t> deferredLandscapeTextureIds_;
+    std::vector<std::shared_ptr<Cell>> deferredTerrainCells_;
     bool initialized = false;  // Track if initialization succeeded
     std::atomic<bool> scenarioBuilt{false};  // True once the world scenario has been built (ESM or fallback)
     // Written by the async ESM parse worker, read by the render thread each frame.
@@ -665,6 +673,20 @@ private:
     bool touchTrail = false;
 
     void initLocalization();
+    // #313 deferred surface-rebuild jobs (one slice per frame while rebuilding).
+    void queueDeferredSurfaceWork();
+    void advanceSurfaceRebuild();
+    int countPendingDeferredShaders() const;
+    bool initNextDeferredShader();
+    void initSkinningShaderCache();
+    void initWaterShaderCache();
+    void initSkyShaderCache();
+    void initInteriorShaderCache();
+    void initStaticShaderCache();
+    void initNpcShaderCache();
+    void initObjLodShaderCache();
+    void initTerrainShaderCache();
+    void initPhShaderCache();
 public:
     void loadBSAArchives();
     void onGameDataLoaded();

@@ -60,6 +60,7 @@
 #include "tests/fader_slot_array_tests.h"
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
+#include "tests/surface_rebuild_tests.h"
 
 // Ruling 22: a suite that skipped its real-data work is not green evidence.
 // Without an explicit opt-in it is FAILED; OBLIVION_ALLOW_NO_REAL_DATA=1
@@ -455,6 +456,15 @@ int main() {
             RaceSexPanelTests t;
             const bool ok = t.runAllTests();
             runSuite("RaceSexPanelTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #313: deferred surface-rebuild scheduler state transitions and the
+            // two negative controls (deferral disabled -> sync work stretches;
+            // glIs* guard removed -> fake GL logs the 0x501 equivalent).
+            SurfaceRebuildTests t;
+            const bool ok = t.runAllTests();
+            runSuite("SurfaceRebuildTests", ok, t.getSummary(), failed);
         }
 
         std::printf("\n=== HOST RUNNER: %s (%d suite(s) failed, %d suite(s) inconclusive) ===\n",

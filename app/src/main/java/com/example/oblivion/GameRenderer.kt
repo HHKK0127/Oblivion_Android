@@ -44,6 +44,14 @@ class GameRenderer : GLSurfaceView.Renderer {
     private var titleVideoFrameCount: Int = 0
     private var titleVideoErrorCount: Int = 0
 
+    // #313: timing of the GL thread callbacks that GLSurfaceView invokes while the
+    // UI thread's surfaceChanged/onWindowResize waits for the first frame.
+    @Volatile
+    private var surfaceCycleStartNanos: Long = 0L
+    @Volatile
+    private var surfaceCycleLogPending: Boolean = false
+    private val RESIZE_BUDGET_MS = 2000L
+
     companion object {
         private const val TAG = "GameRenderer"
         var dataPath: String = ""
@@ -109,6 +117,8 @@ class GameRenderer : GLSurfaceView.Renderer {
     }
 
     override fun onSurfaceCreated(gl: GL10, config: EGLConfig) {
+        val surfaceCreatedStartNanos = System.nanoTime()
+        surfaceCycleStartNanos = surfaceCreatedStartNanos
         android.util.Log.wtf(TAG, "===== onSurfaceCreated CALLED - THIS SHOULD APPEAR IN LOGS =====")
         Log.i(TAG, "=== onSurfaceCreated called ===")
 
@@ -151,9 +161,18 @@ class GameRenderer : GLSurfaceView.Renderer {
         } catch (e: Exception) {
             Log.e(TAG, "Exception in onSurfaceCreated: ${e.message}", e)
         }
+        val elapsedMs = (System.nanoTime() - surfaceCreatedStartNanos) / 1_000_000L
+        Log.i(TAG, "onSurfaceCreated returned in ${elapsedMs} ms (target < ${RESIZE_BUDGET_MS} ms)")
+        surfaceCycleLogPending = true
     }
 
     override fun onSurfaceChanged(gl: GL10, width: Int, height: Int) {
+        val surfaceChangedStartNanos = System.nanoTime()
+        if (!surfaceCycleLogPending) {
+            // A resize without a preceding onSurfaceCreated (same EGL context):
+            // start the resize-cycle measurement here.
+            surfaceCycleStartNanos = surfaceChangedStartNanos
+        }
         Log.i(TAG, "=== onSurfaceChanged: ${width}x${height} ===")
 
         try {
@@ -198,6 +217,14 @@ class GameRenderer : GLSurfaceView.Renderer {
         } catch (e: Exception) {
             Log.e(TAG, "Exception in onSurfaceChanged: ${e.message}", e)
         }
+        // #313: this callback runs back-to-back with onSurfaceCreated and the
+        // first onDrawFrame while the UI thread's surfaceChanged waits for the
+        // GL thread to finish a frame. Keep the measured callback under 2 s.
+        val elapsedMs = (System.nanoTime() - surfaceChangedStartNanos) / 1_000_000L
+        val budget = if (elapsedMs < RESIZE_BUDGET_MS) "OK" else "OVER"
+        Log.i(TAG, "onSurfaceChanged ${width}x${height} returned in ${elapsedMs} ms " +
+            "(target < ${RESIZE_BUDGET_MS} ms, budget=${budget})")
+        surfaceCycleLogPending = true
     }
 
     // RE section 36: the original enumerates the adapter's display modes at
@@ -543,6 +570,14 @@ class GameRenderer : GLSurfaceView.Renderer {
                 }
 
                 nativeRenderFrame(nativeEngineHandle)
+                if (surfaceCycleLogPending) {
+                    surfaceCycleLogPending = false
+                    val frameMs = (System.nanoTime() - surfaceCycleStartNanos) / 1_000_000L
+                    val budget = if (frameMs < RESIZE_BUDGET_MS) "OK" else "OVER"
+                    Log.i(TAG, "first draw frame after surface change returned in ${frameMs} ms " +
+                        "(target < ${RESIZE_BUDGET_MS} ms, budget=${budget})")
+                    surfaceCycleStartNanos = 0L
+                }
                 frameCount++
 
                 // Retry BinkVideoPlayer init if it failed in onSurfaceChanged (with rate limiting)

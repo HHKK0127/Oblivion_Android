@@ -286,6 +286,7 @@ SOURCES=(
   app/src/main/cpp/tests/mesh_builder_tests.cpp
   app/src/main/cpp/tests/menu_xml_tests.cpp
   app/src/main/cpp/tests/menu_fade_tests.cpp
+  app/src/main/cpp/tests/surface_rebuild_tests.cpp
   app/src/main/cpp/tests/fader_slot_array_tests.cpp
   app/src/main/cpp/tests/input_router_tests.cpp
   app/src/main/cpp/tests/race_sex_panel_tests.cpp

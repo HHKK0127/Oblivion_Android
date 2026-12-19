@@ -1,0 +1,241 @@
+::group::syntax app/src/main/cpp/ui/race_sex_panel_instantiator.cpp
+::endgroup::
+::group::syntax app/src/main/cpp/ui/ui_character_creation.cpp
+In file included from app/src/main/cpp/ui/../assets/esm_reader.h:15,
+                 from app/src/main/cpp/ui/ui_character_creation.h:6,
+                 from app/src/main/cpp/ui/ui_character_creation.cpp:1:
+app/src/main/cpp/ui/../assets/../quest/quest_record.h:15: warning: "LOGD" redefined
+   15 | #define LOGD(...) do {} while(0)
+      | 
+In file included from app/src/main/cpp/ui/ui_panel.h:3,
+                 from app/src/main/cpp/ui/ui_character_creation.h:3:
+app/src/main/cpp/ui/ui_component.h:12: note: this is the location of the previous definition
+   12 | #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/ui/../assets/../quest/quest_record.h:17: warning: "LOGI" redefined
+   17 | #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/ui/ui_component.h:13: note: this is the location of the previous definition
+   13 | #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/ui/../assets/../quest/quest_record.h:18: warning: "LOGW" redefined
+   18 | #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/ui/ui_component.h:14: note: this is the location of the previous definition
+   14 | #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/ui/../assets/../quest/quest_record.h:19: warning: "LOGE" redefined
+   19 | #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/ui/ui_component.h:15: note: this is the location of the previous definition
+   15 | #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, UI_LOG_TAG, __VA_ARGS__)
+      | 
+::endgroup::
+::group::syntax app/src/main/cpp/ui/ui_slider.cpp
+::endgroup::
+::group::syntax app/src/main/cpp/ui/ui_toggle.cpp
+::endgroup::
+::group::syntax app/src/main/cpp/ui/game_console.cpp
+::endgroup::
+::group::syntax app/src/main/cpp/engine/renderer.cpp
+In file included from app/src/main/cpp/engine/../ui/ui_panel.h:3,
+                 from app/src/main/cpp/engine/../ui/settings_ui.h:10,
+                 from app/src/main/cpp/engine/../ui/title_screen.h:11,
+                 from app/src/main/cpp/engine/renderer.h:13,
+                 from app/src/main/cpp/engine/renderer.cpp:1:
+app/src/main/cpp/engine/../ui/ui_component.h:12: warning: "LOGD" redefined
+   12 | #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, UI_LOG_TAG, __VA_ARGS__)
+      | 
+In file included from app/src/main/cpp/engine/../ui/settings_ui.h:8:
+app/src/main/cpp/engine/../ui/../system/settings_manager.h:301: note: this is the location of the previous definition
+  301 |     #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/ui_component.h:14: warning: "LOGW" redefined
+   14 | #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/../system/settings_manager.h:302: note: this is the location of the previous definition
+  302 |     #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/settings_ui.h:102: warning: "LOGD" redefined
+  102 |     #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/ui_component.h:12: note: this is the location of the previous definition
+   12 | #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/title_screen.h:19: warning: "LOGI" redefined
+   19 | #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/ui_component.h:13: note: this is the location of the previous definition
+   13 | #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/title_screen.h:20: warning: "LOGW" redefined
+   20 | #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/ui_component.h:14: note: this is the location of the previous definition
+   14 | #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, UI_LOG_TAG, __VA_ARGS__)
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:14:
+app/src/main/cpp/engine/../ui/launcher_screen.h:12: warning: "LOG_TAG" redefined
+   12 | #define LOG_TAG "LauncherScreen"
+      | 
+app/src/main/cpp/engine/../ui/title_screen.h:17: note: this is the location of the previous definition
+   17 | #define LOG_TAG "TitleScreen"
+      | 
+In file included from app/src/main/cpp/engine/../ui/../game/../assets/esm_reader.h:15,
+                 from app/src/main/cpp/engine/../ui/../game/npc_manager.h:5,
+                 from app/src/main/cpp/engine/../ui/../game/quest_manager.h:4,
+                 from app/src/main/cpp/engine/../ui/quest_ui.h:3,
+                 from app/src/main/cpp/engine/renderer.h:16:
+app/src/main/cpp/engine/../ui/../game/../assets/../quest/quest_record.h:11: warning: "LOG_TAG" redefined
+   11 | #define LOG_TAG "QuestRecord"
+      | 
+app/src/main/cpp/engine/../ui/launcher_screen.h:12: note: this is the location of the previous definition
+   12 | #define LOG_TAG "LauncherScreen"
+      | 
+app/src/main/cpp/engine/../ui/../game/../assets/../quest/quest_record.h:15: warning: "LOGD" redefined
+   15 | #define LOGD(...) do {} while(0)
+      | 
+app/src/main/cpp/engine/../ui/launcher_screen.h:13: note: this is the location of the previous definition
+   13 | #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/../game/../assets/../quest/quest_record.h:19: warning: "LOGE" redefined
+   19 | #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/ui_component.h:15: note: this is the location of the previous definition
+   15 | #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, UI_LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/../game/npc_manager.h:13: warning: "LOG_TAG" redefined
+   13 | #define LOG_TAG "NpcManager"
+      | 
+app/src/main/cpp/engine/../ui/../game/../assets/../quest/quest_record.h:11: note: this is the location of the previous definition
+   11 | #define LOG_TAG "QuestRecord"
+      | 
+app/src/main/cpp/engine/../ui/../game/quest_manager.h:10: warning: "LOG_TAG" redefined
+   10 | #define LOG_TAG "QuestManager"
+      | 
+app/src/main/cpp/engine/../ui/../game/npc_manager.h:13: note: this is the location of the previous definition
+   13 | #define LOG_TAG "NpcManager"
+      | 
+app/src/main/cpp/engine/../ui/quest_ui.h:9: warning: "LOG_TAG" redefined
+    9 | #define LOG_TAG "QuestUI"
+      | 
+app/src/main/cpp/engine/../ui/../game/quest_manager.h:10: note: this is the location of the previous definition
+   10 | #define LOG_TAG "QuestManager"
+      | 
+app/src/main/cpp/engine/../ui/quest_ui.h:10: warning: "LOGD" redefined
+   10 | #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+      | 
+app/src/main/cpp/engine/../ui/../game/quest_manager.h:14: note: this is the location of the previous definition
+   14 | #define LOGD(...) do {} while(0)
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:21:
+app/src/main/cpp/engine/../ui/save_load_ui.h:20: warning: "LOG_TAG" redefined
+   20 | #define LOG_TAG "SaveLoadUI"
+      | 
+In file included from app/src/main/cpp/engine/../ui/save_load_ui.h:16:
+app/src/main/cpp/engine/../ui/../save_system/save_manager.h:19: note: this is the location of the previous definition
+   19 | #define LOG_TAG "SaveManager"
+      | 
+In file included from app/src/main/cpp/engine/../quest/quest_flow_controller.h:5,
+                 from app/src/main/cpp/engine/renderer.h:38:
+app/src/main/cpp/engine/../quest/quest_objective_tracker.h:12: warning: "LOG_TAG" redefined
+   12 | #define LOG_TAG "QuestObjTracker"
+      | 
+In file included from app/src/main/cpp/engine/../quest/quest_flow_controller.h:4:
+app/src/main/cpp/engine/../quest/quest_stage_manager.h:13: note: this is the location of the previous definition
+   13 | #define LOG_TAG "QuestStageMgr"
+      | 
+In file included from app/src/main/cpp/engine/../quest/quest_rewards.h:5,
+                 from app/src/main/cpp/engine/../quest/quest_flow_controller.h:6:
+app/src/main/cpp/engine/../quest/../game/inventory_manager.h:9: warning: "LOG_TAG" redefined
+    9 | #define LOG_TAG "InventoryManager"
+      | 
+app/src/main/cpp/engine/../quest/quest_objective_tracker.h:12: note: this is the location of the previous definition
+   12 | #define LOG_TAG "QuestObjTracker"
+      | 
+app/src/main/cpp/engine/../quest/quest_rewards.h:12: warning: "LOG_TAG" redefined
+   12 | #define LOG_TAG "QuestRewards"
+      | 
+app/src/main/cpp/engine/../quest/../game/inventory_manager.h:9: note: this is the location of the previous definition
+    9 | #define LOG_TAG "InventoryManager"
+      | 
+app/src/main/cpp/engine/../quest/quest_flow_controller.h:16: warning: "LOG_TAG" redefined
+   16 | #define LOG_TAG "QuestFlowCtrl"
+      | 
+app/src/main/cpp/engine/../quest/quest_rewards.h:12: note: this is the location of the previous definition
+   12 | #define LOG_TAG "QuestRewards"
+      | 
+In file included from app/src/main/cpp/engine/../game/combat_manager.h:5,
+                 from app/src/main/cpp/engine/renderer.h:41:
+app/src/main/cpp/engine/../game/navmesh_manager.h:10: warning: "LOG_TAG" redefined
+   10 | #define LOG_TAG "NavMeshManager"
+      | 
+app/src/main/cpp/engine/../quest/quest_flow_controller.h:16: note: this is the location of the previous definition
+   16 | #define LOG_TAG "QuestFlowCtrl"
+      | 
+app/src/main/cpp/engine/../game/combat_manager.h:17: warning: "LOG_TAG" redefined
+   17 | #define LOG_TAG "CombatManager"
+      | 
+app/src/main/cpp/engine/../game/navmesh_manager.h:10: note: this is the location of the previous definition
+   10 | #define LOG_TAG "NavMeshManager"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:42:
+app/src/main/cpp/engine/../game/spell_manager.h:12: warning: "LOG_TAG" redefined
+   12 | #define LOG_TAG "SpellManager"
+      | 
+app/src/main/cpp/engine/../game/combat_manager.h:17: note: this is the location of the previous definition
+   17 | #define LOG_TAG "CombatManager"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:44:
+app/src/main/cpp/engine/../game/ai_scheduler.h:21: warning: "LOG_TAG" redefined
+   21 | #define LOG_TAG "AIScheduler"
+      | 
+app/src/main/cpp/engine/../game/spell_manager.h:12: note: this is the location of the previous definition
+   12 | #define LOG_TAG "SpellManager"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:45:
+app/src/main/cpp/engine/../game/player_controller.h:15: warning: "LOG_TAG" redefined
+   15 | #define LOG_TAG "PlayerController"
+      | 
+app/src/main/cpp/engine/../game/ai_scheduler.h:21: note: this is the location of the previous definition
+   21 | #define LOG_TAG "AIScheduler"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:53:
+app/src/main/cpp/engine/../ui/inventory_ui.h:8: warning: "LOG_TAG" redefined
+    8 | #define LOG_TAG "InventoryUI"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:52:
+app/src/main/cpp/engine/../game/enchanting_system.h:18: note: this is the location of the previous definition
+   18 | #define LOG_TAG "EnchantSystem"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:60:
+app/src/main/cpp/engine/../profiling/performance_monitor.h:8: warning: "LOG_TAG" redefined
+    8 | #define LOG_TAG "PerformanceMonitor"
+      | 
+app/src/main/cpp/engine/../ui/inventory_ui.h:8: note: this is the location of the previous definition
+    8 | #define LOG_TAG "InventoryUI"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:90:
+app/src/main/cpp/engine/../animation/animation_subscriber.h:14: warning: "LOG_TAG" redefined
+   14 | #define LOG_TAG "AnimationSubscriber"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:64:
+app/src/main/cpp/engine/graphics/retro_filter.h:16: note: this is the location of the previous definition
+   16 | #define LOG_TAG "RetroFilter"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:91:
+app/src/main/cpp/engine/../audio/audio_subscriber.h:13: warning: "LOG_TAG" redefined
+   13 | #define LOG_TAG "AudioSubscriber"
+      | 
+app/src/main/cpp/engine/../animation/animation_subscriber.h:14: note: this is the location of the previous definition
+   14 | #define LOG_TAG "AnimationSubscriber"
+      | 
+In file included from app/src/main/cpp/engine/renderer.h:97:
+app/src/main/cpp/engine/../game/equipment_effect_system.h:9: warning: "LOG_TAG" redefined
+    9 | #define LOG_TAG "EquipmentEffectSystem"
+      | 
+app/src/main/cpp/engine/../audio/audio_subscriber.h:13: note: this is the location of the previous definition
+   13 | #define LOG_TAG "AudioSubscriber"
+      | 
+::endgroup::
+syntax_check_ui: OK (6 device-only TU(s))

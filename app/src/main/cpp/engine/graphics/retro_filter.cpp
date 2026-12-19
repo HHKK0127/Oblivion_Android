@@ -1,4 +1,5 @@
 #include "retro_filter.h"
+#include "../gl_safe_delete.h"
 #include <glm/gtc/type_ptr.hpp>
 
 #define RETRO_CHECK_GL(label)                                                  \
@@ -73,16 +74,13 @@ bool RetroFilter::initialize(unsigned int width, unsigned int height) {
 
 void RetroFilter::destroyFramebuffers() {
     auto deleteFramebuffer = [](GLuint& id) {
-        if (id != 0 && glIsFramebuffer(id)) glDeleteFramebuffers(1, &id);
-        id = 0;
+        gl_safe::deleteFramebuffer(id, [](GLuint x) { glDeleteFramebuffers(1, &x); });
     };
     auto deleteRenderbuffer = [](GLuint& id) {
-        if (id != 0 && glIsRenderbuffer(id)) glDeleteRenderbuffers(1, &id);
-        id = 0;
+        gl_safe::deleteRenderbuffer(id, [](GLuint x) { glDeleteRenderbuffers(1, &x); });
     };
     auto deleteTexture = [](GLuint& id) {
-        if (id != 0 && glIsTexture(id)) glDeleteTextures(1, &id);
-        id = 0;
+        gl_safe::deleteTexture(id, [](GLuint x) { glDeleteTextures(1, &x); });
     };
     deleteFramebuffer(sceneFBO);
     deleteFramebuffer(workFBO1);
@@ -710,12 +708,10 @@ void RetroFilter::cleanup() {
 
     // Delete quad mesh
     if (quadVAO) {
-        if (glIsVertexArray(quadVAO)) glDeleteVertexArrays(1, &quadVAO);
-        quadVAO = 0;
+        gl_safe::deleteVertexArray(quadVAO, [](GLuint x) { glDeleteVertexArrays(1, &x); });
     }
     if (quadVBO) {
-        if (glIsBuffer(quadVBO)) glDeleteBuffers(1, &quadVBO);
-        quadVBO = 0;
+        gl_safe::deleteBuffer(quadVBO, [](GLuint x) { glDeleteBuffers(1, &x); });
     }
 
     // Delete shaders

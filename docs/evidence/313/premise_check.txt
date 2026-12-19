@@ -1,0 +1,21 @@
+40:   at android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789)
+331:   native: #04 pc 005c8bf0  /data/app/~~varvBMHPFoGyR9jkE01SDw==/com.example.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/lib/arm64/libnative-lib.so (TextureLoader::loadTextureFromAsset+348) (BuildId: 1c10fcb175356e8cad307bc8922e575b2274ceb7)
+333:   native: #06 pc 0054dd2c  /data/app/~~varvBMHPFoGyR9jkE01SDw==/com.example.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/lib/arm64/libnative-lib.so (Renderer::initGameSystems+13896) (BuildId: 1c10fcb175356e8cad307bc8922e575b2274ceb7)
+341:   native: #14 pc 0000b0a0  [anon:dalvik-classes3.dex extract...xample.oblivion-2S-ReARBeNX4jLaPMjcBmQ==/base.apk] (com.example.oblivion.GameRenderer.onSurfaceCreated)
+345:   native: #18 pc 022a7818  /memfd:jit-cache (deleted) (offset 2000000) (android.opengl.GLSurfaceView$GLThread.guardedRun+2408)
+353:   at com.example.oblivion.GameRenderer.nativeInitEngine(Native method)
+354:   at com.example.oblivion.GameRenderer.onSurfaceCreated(GameRenderer.kt:136)
+355:   at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1541)
+
+12-18 15:42:38.933 I/MainActivity(10644): onDestroy - cleaning up audio
+12-18 15:42:39.439 I/MainActivity(10644): === onCreate called ===
+12-18 15:42:39.848 I/RetroFilter(10644): RetroFilter cleanup complete
+12-18 15:42:39.849 I/RetroFilter(10644): RetroFilter cleanup complete
+12-18 15:42:45.826 I/WindowManager( 1206): ANR in Window{460f987 u0 com.example.oblivion/com.example.oblivion.MainActivity}. Reason:Input dispatching timed out (460f987 com.example.oblivion/com.example.oblivion.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+12-18 15:42:46.662 I/RetroFilter(10644): ===== RetroFilter::initialize(360, 640) =====
+12-18 15:42:47.373 I/GameRenderer(10644): === onSurfaceChanged: 360x640 ===
+12-18 15:42:47.382 I/GameRenderer(10644): === onSurfaceChanged: 640x360 ===
+12-18 15:42:48.878 E/ActivityManager( 1206): ANR in com.example.oblivion (com.example.oblivion/.MainActivity)
+12-18 15:42:48.987 I/am_kill ( 1206): [0,10644,com.example.oblivion,0,user request after error,486928]
+12-18 15:42:49.119 D/WallpaperService( 1491): onSurfaceChanged(android.service.wallpaper.WallpaperService$Engine$1@8b5eeb2, 2, 1920, 1920): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@3dd0e03
+12-18 15:42:49.123 D/WallpaperService( 1491): onSurfaceChanged(android.service.wallpaper.WallpaperService$Engine$1@8b5eeb2, 2, 1920, 1920): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@3dd0e03

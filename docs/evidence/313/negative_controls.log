@@ -1,0 +1,6 @@
+[#313] negative control 1 (deferral off): sync=35.20 ms items=33 | deferred max frame=6.52 ms frames=12 items=33
+[#313] negative control 2 (guard off): guarded_0x501=0 unguarded_0x501=1 log="s_glDeleteProgram: GL error 0x501 condition [!isShaderOrProgramObject]
+--- SUITE: SurfaceRebuildTests ---
+--- SUITE RESULT: SurfaceRebuildTests PASSED ---
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===
+suite_results=58
