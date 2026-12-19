@@ -1628,10 +1628,11 @@ bool Renderer::initDeferredConsoleRefsAndDebugTools() {
         }
         return 0;
     };
-    refs.setNpcAiState = [](uint32_t id, const std::string& state) {
-        (void)id;
-        (void)state;
-        // AI state not directly settable
+    refs.setNpcAiState = [this](uint32_t id, const std::string& state) -> bool {
+        if (!npcManager) return false;
+        auto npc = npcManager->getNPC(id);
+        if (!npc) return false;
+        return npc->setAIStateByName(state);
     };
     refs.setNpcAggression = [this](uint32_t id, float val) {
         if (!npcManager) return;

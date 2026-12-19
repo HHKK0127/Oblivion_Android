@@ -210,6 +210,9 @@ struct NPC {
     void enterCombat(std::shared_ptr<NPC> opponent);
     void exitCombat();
     void setAIState(AIState newState);
+    // #316: console `setai <npcId> <state>` name mapping. Returns false and
+    // leaves aiState unchanged for an unknown/unsupported state name.
+    bool setAIStateByName(const std::string& name);
     void moveTo(const glm::vec3& target, const oblivion::NavMeshManager* navMesh = nullptr);
 
     void addQuestToOffer(uint32_t questId);

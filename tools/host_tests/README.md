@@ -12,7 +12,7 @@ The runner builds one binary that executes every wired suite in order:
 | Suite | Source | Tests | Notes |
 |-------|--------|-------|-------|
 | `ScriptVMTests` | `tests/script_vm_tests.cpp` | 22 | Script bytecode interpreter (`ExecutionContext`, `ScriptVM`, opcode execution) and the native game function registry (`ScriptFunctions`) |
-| `Phase45UnitTests` | `tests/phase45_unit_tests.cpp` | 41 | Combat/spell/NPC/dialogue/quest/save units plus `MemoryPool`, `AsyncTaskManager`, `CacheManager` |
+| `Phase45UnitTests` | `tests/phase45_unit_tests.cpp` | 47 | Combat/spell/NPC/dialogue/quest/save units plus `MemoryPool`, `AsyncTaskManager`, `CacheManager` |
 | `Phase48StressTest` | `tests/phase48_stress_test.cpp` | 5 | Concurrent task, object pool, cache, `EventBus` and `NpcManager` stress |
 | `Phase48IntegrationTest` | `tests/phase48_integration_test.cpp` | 7 | `StateManager` / `InputRouter` / `GameLoopCoordinator` / world / cell transition / combat / quest / save integration |
 | `WatrDecodeTests` | `tests/watr_decode_tests.cpp` | 11 | WATR record decoding from a synthetic ESM: the TES4 header, a WATR GRUP holding a full 102-byte `DefaultWater` DATA block plus two short records (42 / 2 bytes) that must inherit the default colours |

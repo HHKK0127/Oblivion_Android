@@ -646,7 +646,7 @@ void GameConsole::registerBuiltinCommands() {
 
     // === NPC commands ===
     registerCommand("spawnat", "Spawn NPC at position: spawnat <name> <x> <y> <z>", [this](const std::vector<std::string>& args) { cmdSpawnAt(args); });
-    registerCommand("setai", "Set NPC AI state: setai <npcId> <state>", [this](const std::vector<std::string>& args) { cmdSetAi(args); });
+    registerCommand("setai", "Set NPC AI state: setai <npcId> <idle|wander|patrol|follow|combat>", [this](const std::vector<std::string>& args) { cmdSetAi(args); });
     registerCommand("aggro", "Make NPC aggressive: aggro <npcId>", [this](const std::vector<std::string>& args) { cmdAggro(args); });
     registerCommand("calm", "Calm NPC: calm <npcId>", [this](const std::vector<std::string>& args) { cmdCalm(args); });
     registerCommand("listnpcs", "List all NPCs", [this](const std::vector<std::string>& args) { cmdListNpcs(args); });
@@ -2351,14 +2351,18 @@ void GameConsole::cmdSpawnAt(const std::vector<std::string>& args) {
 void GameConsole::cmdSetAi(const std::vector<std::string>& args) {
     if (args.size() < 3) {
         appendOutput("Usage: setai <npcId> <state>");
-        appendOutput("States: idle, patrol, follow, flee, combat, sleep");
+        appendOutput("States: idle, wander, patrol, follow, combat");
         return;
     }
     try {
         uint32_t npcId = static_cast<uint32_t>(std::stoi(args[1]));
         if (gameRefs.setNpcAiState) {
-            gameRefs.setNpcAiState(npcId, args[2]);
-            appendOutput("NPC " + std::to_string(npcId) + " AI set to " + args[2]);
+            if (gameRefs.setNpcAiState(npcId, args[2])) {
+                appendOutput("NPC " + std::to_string(npcId) + " AI set to " + args[2]);
+            } else {
+                appendOutput("Failed to set AI state for NPC " + std::to_string(npcId) +
+                             " (unknown NPC or unsupported state: " + args[2] + ")");
+            }
         } else {
             appendOutput("NPC system not connected");
         }

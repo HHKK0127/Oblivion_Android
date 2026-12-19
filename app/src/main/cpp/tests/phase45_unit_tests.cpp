@@ -389,6 +389,58 @@ void Phase45UnitTests::testNPC() {
                "AI state transitions work correctly", dt);
     }
 
+    // Test 3.2b: setai state-name mapping (console setai callback path)
+    {
+        float t0 = getTimeMs45();
+        NPC npc(250, "Console AI NPC");
+        bool okCombat = npc.setAIStateByName("combat") && npc.aiState == AIState::COMBAT;
+        bool okPatrol = npc.setAIStateByName("Patrol") && npc.aiState == AIState::PATROL;
+        bool okFollow = npc.setAIStateByName("follow") && npc.aiState == AIState::FOLLOW_PLAYER;
+        bool okWander = npc.setAIStateByName("wander") && npc.aiState == AIState::WANDER;
+        bool okIdle = npc.setAIStateByName("idle") && npc.aiState == AIState::IDLE;
+        // Unsupported state names must be rejected and leave the state unchanged.
+        bool okReject = !npc.setAIStateByName("flee") && npc.aiState == AIState::IDLE;
+        bool ok = okCombat && okPatrol && okFollow && okWander && okIdle && okReject;
+        float dt = getTimeMs45() - t0;
+        record("NPC_AIStateByName", ok,
+               "setai state names map to AIState and unknown states are rejected", dt);
+    }
+
+    // Test 3.2c: WANDER/PATROL honor moveSpeed (setnpcspeed path)
+    {
+        float t0 = getTimeMs45();
+        // WANDER at moveSpeed 0 must not move.
+        NPC wanderNpc(260, "WanderZero");
+        wanderNpc.aiState = AIState::WANDER;
+        wanderNpc.moveSpeed = 0.0f;
+        for (int i = 0; i < 120; i++) wanderNpc.update(1.0f / 60.0f);
+        bool wanderZero = wanderNpc.position.x == 0.0f && wanderNpc.position.z == 0.0f;
+
+        // PATROL at moveSpeed 0 must not move even with a waypoint ahead.
+        NPC patrolZero(261, "PatrolZero");
+        patrolZero.aiState = AIState::PATROL;
+        patrolZero.moveSpeed = 0.0f;
+        patrolZero.currentPath = { glm::vec3(100.0f, 0.0f, 0.0f) };
+        patrolZero.currentPathIndex = 0;
+        for (int i = 0; i < 120; i++) patrolZero.update(1.0f / 60.0f);
+        bool patrolZeroOk = patrolZero.position.x == 0.0f && patrolZero.position.z == 0.0f;
+
+        // Positive control: moveSpeed 5 over 1 second advances about 5 units.
+        NPC patrolMove(262, "PatrolMove");
+        patrolMove.aiState = AIState::PATROL;
+        patrolMove.moveSpeed = 5.0f;
+        patrolMove.currentPath = { glm::vec3(100.0f, 0.0f, 0.0f) };
+        patrolMove.currentPathIndex = 0;
+        for (int i = 0; i < 60; i++) patrolMove.update(1.0f / 60.0f);
+        float advanced = patrolMove.position.x;
+        bool positiveOk = advanced > 4.5f && advanced < 5.5f;
+
+        bool ok = wanderZero && patrolZeroOk && positiveOk;
+        float dt = getTimeMs45() - t0;
+        record("NPC_MoveSpeedRespected", ok,
+               "WANDER/PATROL obey moveSpeed (0 stops, 5 advances ~5/s)", dt);
+    }
+
     // Test 3.3: Animation state management
     {
         float t0 = getTimeMs45();

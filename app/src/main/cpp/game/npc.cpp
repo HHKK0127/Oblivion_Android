@@ -3,6 +3,7 @@
 #include <android/log.h>
 #include <cmath>
 #include <algorithm>
+#include <cctype>
 #include "../util/msvc_lcg.h"
 
 #define LOG_TAG "NPC"
@@ -163,8 +164,8 @@ void NPC::update(float deltaTime) {
             {
                 int dx = oblivion::rng::rand_range(0, 2) - 1;  // -1, 0, or 1
                 int dz = oblivion::rng::rand_range(0, 2) - 1;
-                position.x += dx * 0.01f;
-                position.z += dz * 0.01f;
+                position.x += dx * moveSpeed * deltaTime;
+                position.z += dz * moveSpeed * deltaTime;
             }
             break;
 
@@ -178,8 +179,8 @@ void NPC::update(float deltaTime) {
                     currentPathIndex = (currentPathIndex + 1) % currentPath.size();
                 } else {
                     float len = std::sqrt(distSq);
-                    position.x += (dir.x / len) * 0.02f;
-                    position.z += (dir.z / len) * 0.02f;
+                    position.x += (dir.x / len) * moveSpeed * deltaTime;
+                    position.z += (dir.z / len) * moveSpeed * deltaTime;
                 }
             }
             break;
@@ -384,6 +385,35 @@ void NPC::enterCombat(std::shared_ptr<NPC> opponent) {
         if (aiState != newState) {
             aiState = newState;
         }
+    }
+
+    bool NPC::setAIStateByName(const std::string& name) {
+        std::string key;
+        key.reserve(name.size());
+        for (unsigned char c : name) {
+            key.push_back(static_cast<char>(std::tolower(c)));
+        }
+        if (key == "idle") {
+            setAIState(AIState::IDLE);
+            return true;
+        }
+        if (key == "wander") {
+            setAIState(AIState::WANDER);
+            return true;
+        }
+        if (key == "patrol") {
+            setAIState(AIState::PATROL);
+            return true;
+        }
+        if (key == "follow" || key == "follow_player") {
+            setAIState(AIState::FOLLOW_PLAYER);
+            return true;
+        }
+        if (key == "combat") {
+            setAIState(AIState::COMBAT);
+            return true;
+        }
+        return false;
     }
 
 void NPC::moveTo(const glm::vec3& target, const oblivion::NavMeshManager* navMesh) {

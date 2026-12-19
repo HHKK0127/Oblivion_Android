@@ -127,7 +127,7 @@ public:
 
         // NPC
         std::function<uint32_t(const std::string&, float, float, float)> spawnNpcAt;
-        std::function<void(uint32_t, const std::string&)> setNpcAiState;
+        std::function<bool(uint32_t, const std::string&)> setNpcAiState;
         std::function<void(uint32_t, float)> setNpcAggression;
         std::function<void(uint32_t)> calmNpc;
         std::function<std::string()> listNpcs;
