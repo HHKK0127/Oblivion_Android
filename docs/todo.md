@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: ea9b332a49f25ca5bdcb100024987253a0132056 -->
+<!-- hash: 99f50409eecb23006afbae0be5984d40d0c82f7b -->
 
 ## todo
 
@@ -133,6 +133,14 @@
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
 - [ ] `      #316` 【実装・中】console の setai / setnpcspeed が no-op stub
   > 2026-12-19 #288 裁定24 の方式1 撮り直しで判明。setai は両 APK で console 表示だけの no-op stub、settimescale 0 は歩行を止めず、setnpcspeed 0 は log を出すが legacy NPC::update の WANDER/PATROL 固定移動が moveSpeed を無視するため 3 秒後も NPC が移動（npcscene diff>10=4.25%）。
+- [ ] `      #317` 【RE・中】天候・空・水の実行時経路（遷移規則・描画）と WTHR/CLMT 残 3 資産の確定（v1023 / W2）
+  > 【W2】型の網羅は済み、実行時経路は未読（v1021 TSV の解析残 0 はサブレコード型が列挙済みという意味であり、遷移規則・描画経路の読了ではない）。実装残 3 = WTHR/CLMT の MODL/MODB/GNAM（天候モデル参照・名前解決）。優先順位: W2 → W1、W3 は独立トラック。空き枠で起動予定。
+- [ ] `      #318` 【RE・中】クエスト・ジャーナルの実行時経路（段階遷移・ジャーナル更新）と QUST 残 2 資産の確定（v1022 / W1）
+  > 【W1】型の網羅は済み、実行時経路は未読（v1021 TSV の解析残 0 はサブレコード型が列挙済みという意味であり、段階遷移・ジャーナル更新の実行時経路の読了ではない）。実装残 2 = QUST の SCRI/ICON（クエストのスクリプト添付・アイコン）。SCRI の接続が分かれば実装可能。W2 の次に着手。
+- [ ] `      #319` 【RE・低】セーブ形式の独立解析（v1024 / W3、v923 母集団外）
+  > 【W3】母集団外（v923 の 40 部分系に含まれず、T4/v1021 TSV では数値なし）。『計測不能』ではなく母集団外として独立トラックで実施。優先順位: W2 / W1 の後、または実装レーンの埋め合わせ。
+- [ ] `      #320` 【RE・中】アニメーション KF 残 302 本の未実装ブロック型（NiBoolInterpolator 等）解析（V6 前提）
+  > V6 の前提タスク（データ側）。v1021 TSV で 302 = KF ファイル未解析本数（ブロック型未実装で walker 停止）と確認、再生側の実装残は別に 2457（実装済み 0）。W2/W1 の後または空き枠で起動する。
 
 ## in_progress
 
