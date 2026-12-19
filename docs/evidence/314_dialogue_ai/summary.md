@@ -59,8 +59,9 @@ ScriptVMTests / ScriptFnTests / 他既存 suite: failed なし
    ログ: `docs/evidence/314_dialogue_ai/negative_control_condition_inversion.log`
 2. 遷移 1 つ飛ばし: `pack_state_machine.cpp` の state0 `actor+0x358==0 & bl==0` の遷移先を
    1（state1）から 2（state1 を飛ばす）へ一時変更。
-   `PackStateMachineTests` 2 件 FAIL（state0_transitions / plan_package_action_row）、
-   `NEG2_EXIT=1`、他 suite は PASS。
+   `PackStateMachineTests` 3 件 FAIL（state0_transitions / state0_completions /
+   plan_package_action_row）、`NEG2_EXIT=1`、他 suite は PASS。
+   `grep -c "[PackStateMachineTests] FAIL" docs/evidence/314_dialogue_ai/negative_control_transition_skip.log` = 3。
    ログ: `docs/evidence/314_dialogue_ai/negative_control_transition_skip.log`
 3. 両方ともソースを元へ復元し、上記 RESTORE_EXIT=0 の全ホストテストを再実行して ALL GREEN。
 

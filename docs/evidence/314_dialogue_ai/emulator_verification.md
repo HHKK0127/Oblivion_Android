@@ -96,8 +96,16 @@ adb -s <serial> shell input keyevent 66
 ```
 
 期待: `choose id=100 handled=1 rebuilt=1 shown=0 fallback=0 flag88=1 globalB3B294=0x1234 globalB131F8=0`
-注: choose の検証メニューはプロセス内 static で 1 回だけ初期化される。100 実行後の再実行は
-選択行がリセット済みのため `flag88=0` になる。初期状態から測るならアプリを再起動する。
+注: choose の検証メニューはプロセス内 static で 1 回だけ初期化される。1 回目の 100 実行で
+選択行はリセットされるが、`menu.menuFlag88` と `globalB3B294` はリセットされない。
+同一プロセスで 2 回目を実行した実測は次のとおり（`flag88=1` のまま）:
+
+```text
+1st choose 100 => choose id=100 handled=1 rebuilt=1 shown=0 fallback=0 flag88=1 globalB3B294=0x1234 globalB131F8=0
+2nd choose 100 => choose id=100 handled=1 rebuilt=1 shown=0 fallback=0 flag88=1 globalB3B294=0x1234 globalB131F8=0
+```
+
+初期状態から測るならアプリを再起動する。
 
 8. DialogMenu ボタン 9（成功で 0xB131F8=2）:
 
@@ -106,8 +114,12 @@ adb -s <serial> shell input text 'dialogueai%schoose%s9'
 adb -s <serial> shell input keyevent 66
 ```
 
-期待: `choose id=9 handled=1 rebuilt=0 shown=1 fallback=0 flag88=0 globalB3B294=0x1234 globalB131F8=2`
-（アプリ再起動直後の場合。7 の直後なら `flag88=1 globalB3B294=0x1234` が残る）
+期待（7 の 100 を同一プロセスで先に実行しない再起動直後）:
+`choose id=9 handled=1 rebuilt=0 shown=1 fallback=0 flag88=0 globalB3B294=0x0 globalB131F8=2`
+
+実測: `fresh choose 9 => choose id=9 handled=1 rebuilt=0 shown=1 fallback=0 flag88=0 globalB3B294=0x0 globalB131F8=2`
+注: id 9 分岐は `globalB3B294` を設定しないため、`globalB3B294=0x1234` になるのは
+step 7 を同一プロセスで先に実行した場合のみ（その時は `flag88=1` も残る。`globalB131F8=2` は設定される）。
 
 9. DialogMenu ボタン 8 失敗 -> PersuasionMenu 0xFDD フォールバック:
 
@@ -116,7 +128,10 @@ adb -s <serial> shell input text 'dialogueai%schoose%s8%sfail'
 adb -s <serial> shell input keyevent 66
 ```
 
-期待: `choose id=8 handled=1 rebuilt=0 shown=0 fallback=1 flag88=... globalB3B294=0x1234 globalB131F8=...`
+期待（再起動直後）:
+`choose id=8 handled=1 rebuilt=0 shown=0 fallback=1 flag88=0 globalB3B294=0x0 globalB131F8=0`
+注: step 7 を同一プロセスで先に実行した場合のみ `flag88=1 globalB3B294=0x1234` が残る
+（`fallback=1` と `globalB131F8` は step 9 実行歴に依存）。
 
 10. console を閉じる:
 
