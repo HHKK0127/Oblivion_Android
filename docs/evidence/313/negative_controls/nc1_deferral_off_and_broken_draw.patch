@@ -1,0 +1,38 @@
+--- a/app/src/main/cpp/engine/renderer.cpp
++++ b/app/src/main/cpp/engine/renderer.cpp
+@@ -184,6 +184,18 @@
+
+         syncInitialized_ = true;
+         queueStartupDeferredJobs();
++        // NEGATIVE CONTROL NC1 (#313): deferral disabled - drain all startup
++        // jobs synchronously inside initSync(), so onSurfaceCreated pays the
++        // full cost again. Temporary verification build only; never committed.
++        while (deferredInitNext_ < deferredInitJobs_.size()) {
++            if (!runNextDeferredInitJob()) {
++                initialized = false;
++                return false;
++            }
++        }
++        initialized = true;
++        LOGI("NEGATIVE_CONTROL_NC1: startup deferral disabled; %zu job(s) drained synchronously",
++             deferredInitJobs_.size());
+         const double syncMs = std::chrono::duration<double, std::milli>(
+             std::chrono::steady_clock::now() - syncStart).count();
+         LOGI("InitSync completed sync essentials in %.1f ms; deferred jobs=%zu "
+@@ -5503,6 +5515,16 @@
+ }
+
+ void Renderer::render(float deltaTime) {
++    // NEGATIVE CONTROL NC1 (#313): skip every draw and clear the default
++    // framebuffer to magenta, to prove the pixel comparison detects a broken /
++    // missing frame on the real emulator path. Temporary verification build
++    // only; never committed.
++    glBindFramebuffer(GL_FRAMEBUFFER, 0);
++    glViewport(0, 0, static_cast<GLsizei>(screenWidth), static_cast<GLsizei>(screenHeight));
++    glClearColor(1.0f, 0.0f, 1.0f, 1.0f);
++    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
++    return;
++
+     // #313: until every deferred startup job is done, draw the sync launcher /
+     // title screens and advance at most one deferred job per frame. The first
+     // frame after initSync() skips deferred work so the UI thread unblocks fast.

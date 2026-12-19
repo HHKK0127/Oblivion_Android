@@ -94,11 +94,28 @@
 - guard 監査（`guard_audit.log`）: `gl_safe_delete.h` に 6 predicate +
   `deleteIfValid` 7 箇所、`renderer.cpp` に `glIsProgram` 8 / `gl_safe::` 4、
   `retro_filter.cpp` に `gl_safe::` 5。guard 除去なし。
-- 陰性対照（`negative_controls.log`、ホスト単体テスト実測）:
-  - 1（遅延 off）: `sync=35.72 ms items=33 | deferred max frame=6.61 ms frames=12 items=33`
-  - 2（guard off）: `guarded_0x501=0 unguarded_0x501=1`
-    （`s_glDeleteProgram: GL error 0x501 condition [!isShaderOrProgramObject]`）
-  - 復元後 `SurfaceRebuildTests` 25/25、全体 58 suites ALL GREEN。
+- 陰性対照（unit-level 補助は `negative_controls.log`、実測は
+  `negative_controls/README.md` と full log）:
+  - ホスト単体テスト（補助、実 GL 証跡ではない。`FakeGl` は 0x501 文字列を模擬）:
+    deferral off `sync=35.72 ms items=33 | deferred max frame=6.61 ms frames=12 items=33`、
+    guard off `guarded_0x501=0 unguarded_0x501=1`。復元後 25/25。
+  - 実経路 NC1（`negative_controls/nc1_deferral_off.log`、一時ビルド
+    md5 `5aa19e52adccdbbf596bf314fe6bb1ec`、patch `nc1_deferral_off_and_broken_draw.patch`）:
+    deferral off の実 `Renderer::initSync` で
+    `NEGATIVE_CONTROL_NC1: startup deferral disabled; 18 job(s) drained synchronously`、
+    `InitSync completed sync essentials in 5751.6 ms`、
+    `onSurfaceCreated returned in 5772 ms (target < 2000 ms)`（通常ビルドは最大 1572 ms）。
+  - 実 GL/エミュレータ 0x501 NC2（`negative_controls/nc2_guard_off.log`、一時ビルド
+    md5 `c90f3b3828f3a566f6e8685cb15a7ac5`、patch `nc2_guard_off.patch`）:
+    guard off で `wm size 640x360` 後、full log に
+    `emuglGLESv2_enc ... s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]`
+    8 行 + `RetroFilter: GL error after gen sceneFBO (line 103): 0x501`（計 9 行、`nc2_guard_off_grep.txt`）。
+    通常ビルドの full log は 0 行。
+  - 画面差分 NC3（`negative_controls/pixel_compare_negative_control.txt`）:
+    NC1 描画欠け注入フレーム（`nc1_broken_draw_magenta.png`、実 screencap）は
+    `mean_rgb_sum_diff=461.122` / `pixels_diff_gt30=100.00%`（baseline 比）、
+    実 emulator 黒フレーム捕獲は `143.966` / `99.99%` で検出可能。
+    通常ビルドの baseline vs settled は `0.209〜0.320` / `0.49〜0.69%`。
 - エミュレータ実測（`emulator/`、`emulator-5554`、x86_64 APK md5
   `26b085651a0a1a2a67c2d8ec1e936f30` / size 141444220、PID 19712）:
   - 使用 APK は `C:/Users/hiroki.kogarumai/tmp_head_build/app/build/intermediates/apk/debug/app-debug.apk`。
@@ -115,8 +132,10 @@
   - 全 cycle の最大 `onSurfaceCreated CALLED → onSurfaceChanged returned` = **1572 ms**（<2000 ms）。
   - 全 5 本の full log をスキャンし `0x501`=0、`GL error`=0、`GL Error`=0、
     `Fatal signal`=0、`FATAL EXCEPTION`=0、`ANR in`=0、`am_anr`=0、`am_kill`=0、
-    `CRITICAL`=0（`emulator/scan_summary.txt`、full log の md5/size も記載）。
-    ログ抜粋は `emulator/{startup,trans1_640x360,trans2_1920x1200,trans3_640x360,trans4_1920x1200}.log`。
+    `CRITICAL`=0（`emulator/scan_summary.txt`、full log の size/md5 も記載）。
+    full log は `emulator/{startup,trans1_640x360,trans2_1920x1200,trans3_640x360,trans4_1920x1200}.log`
+    に全文保存（git diff --check 用に trailing spaces/tabs のみ正規化し、size/md5 は保存後ファイルの値）。
+    独立再確認: `grep -c 0x501 docs/evidence/313/emulator/*.log` → 全 0。
   - 画素比較（`emulator/pixel_compare.txt`、Pure Python PNG decode）:
     baseline / settled はすべて 1920x1200 または 640x360 で nonblack(>20)=100.00%、
     mean_rgb 47.76〜49.16。baseline vs trans2 settled:
@@ -127,7 +146,7 @@
     screencap が入ったため黒画像となり描画観測に使わず除外（settled と baseline で比較）。
   - 画面差分スクショは `emulator/*.png`（baseline, trans1..4 settled, trans1..3 firstframe）。
   - エミュレータ 0x501=0 と画面差分は上記 full log / 画素比較の実測。陰性対照の
-    guard off 0x501=1 はホスト単体テスト実測（`negative_controls.log`）。
+    実経路・実 GL 0x501・画面差分は `negative_controls/`（NC1/NC2/NC3）参照。
 - master 最新 `9cc3301e`（少なくとも要求の `cbd387f5` を含む）へ rebase（衝突なし）。
   本 worktree の branch `313-staged-resize` はローカル commit のみで未 push。
 
@@ -135,6 +154,9 @@
 
 - 実機 `G0011K0602760BPN` は未接続。実機での `wm size` 往復、ANR 再発、0x501 再発、
   `onSurfaceCreated → onSurfaceChanged` 2 秒未満、画面差分は未実施・未確認。
+- 陰性対照 NC1/NC2 は一時ビルド（patch 適用）の実測であり、NC2 の
+  `onSurfaceCreated returned 3924 ms` は guard off 特有の遅延ではなく同時刻の
+  emulator 負荷を含むため時間基準には使用しない（時間基準は NC1 と positive final）。
 - 追加のエミュレータ反復 run は、長時間稼働 emulator の `adb exec-out screencap` が
   数十秒ブロックして GPU を止め、アプリ外要因で `InitSync` が数秒に伸びたため
   計測から除外した（上記 final 実測は screencap 完了前に取得した 1 周の full log）。

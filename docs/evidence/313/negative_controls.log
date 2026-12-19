@@ -1,6 +1,11 @@
+# host unit-level negative controls (SurfaceRebuildTests only; FakeGl records a synthesized 0x501 string, NOT real GL)
 [#313] negative control 1 (deferral off): sync=35.72 ms items=33 | deferred max frame=6.61 ms frames=12 items=33
 [#313] negative control 2 (guard off): guarded_0x501=0 unguarded_0x501=1 log="s_glDeleteProgram: GL error 0x501 condition [!isShaderOrProgramObject]
 --- SUITE: SurfaceRebuildTests ---
 Total: 25 | Pass: 25 | Fail: 0
 --- SUITE RESULT: SurfaceRebuildTests PASSED ---
 === HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===
+
+# Real-path / real-GL / pixel negative controls: see negative_controls/README.md,
+# negative_controls/nc1_deferral_off.log, negative_controls/nc2_guard_off.log,
+# negative_controls/pixel_compare_negative_control.txt

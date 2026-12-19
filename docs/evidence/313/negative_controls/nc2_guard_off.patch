@@ -1,0 +1,15 @@
+--- a/app/src/main/cpp/engine/gl_safe_delete.h
++++ b/app/src/main/cpp/engine/gl_safe_delete.h
+@@ -17,8 +17,11 @@
+ // removed) and the fake GL records the 0x501 log.
+ template <typename IsObjectFn, typename DeleteObjectFn>
+ inline bool deleteIfValid(GLuint& id, IsObjectFn&& isObject, DeleteObjectFn&& deleteObject) {
++    // NEGATIVE CONTROL NC2 (#313): guard removed - call delete unconditionally.
++    // Temporary verification build only; never committed.
++    (void)isObject;
+     bool deleted = false;
+-    if (id != 0 && isObject(id)) {
++    if (id != 0) {
+         deleteObject(id);
+         deleted = true;
+     }

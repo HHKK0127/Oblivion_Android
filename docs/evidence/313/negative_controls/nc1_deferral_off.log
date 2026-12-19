@@ -1,0 +1,1416 @@
+--------- beginning of main
+12-19 16:17:34.276 E/SurfaceSyncGroup( 3294): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[Acetone]#86) as ready
+12-19 16:17:34.277 E/SurfaceSyncGroup( 3294): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[Acetone]#87) as ready
+12-19 16:17:34.347 D/CarrierSvcBindHelper( 1002): onHandleForceStop: [com.example.oblivion]
+12-19 16:17:34.349 D/CarrierSvcBindHelper( 1002): No carrier app for: 0
+12-19 16:17:34.484 D/StylusManager( 2565): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-19 16:17:34.740 W/system_server(  560): Long monitor contention with owner binder:560_1F (2243) at void com.android.server.job.JobSchedulerService.onControllerStateChanged(android.util.ArraySet)(JobSchedulerService.java:3113) waiters=0 in void com.android.server.job.controllers.ConnectivityController$CcHandler.handleMessage(android.os.Message) for 929ms
+12-19 16:17:34.760 I/OpenGLRenderer( 1034): Davey! duration=1690ms; Flags=0, FrameTimelineVsyncId=562422, IntendedVsync=28267683722724, Vsync=28267767056054, InputEventId=0, HandleInputStart=28267780760600, AnimationStart=28267783898400, PerformTraversalsStart=28267788306500, DrawStart=28267846516300, FrameDeadline=28267700389390, FrameInterval=28267780504200, FrameStartTime=16666666, SyncQueued=28267846616700, SyncStart=28267932431600, IssueDrawCommandsStart=28267932645400, SwapBuffers=28267958506500, FrameCompleted=28269460036800, DequeueBufferDuration=1327244200, QueueBufferDuration=6087900, GpuCompleted=28268132151300, SwapBuffersCompleted=28269460036800, DisplayPresentTime=0, CommandSubmissionCompleted=28267958506500,
+12-19 16:17:34.771 D/EGL_emulation( 3294): app_time_stats: avg=3476.90ms min=1116.28ms max=5837.53ms count=2
+12-19 16:17:34.795 I/Choreographer( 1034): Skipped 107 frames!  The application may be doing too much work on its main thread.
+--------- beginning of system
+12-19 16:17:34.805 E/TaskPersister(  560): File error accessing recents directory (directory doesn't exist?).
+12-19 16:17:34.813 W/A       ( 3294): Didn't find the session (MAIN_FEED, true)
+12-19 16:17:34.832 I/InputDispatcher(  560): b4b3273 Acetone (server) spent 2011ms processing FocusEvent(hasFocus=false)
+12-19 16:17:34.857 D/StylusManager( 2565): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-19 16:17:34.901 W/A       ( 3294): Didn't find the session (MAIN_FEED, true)
+12-19 16:17:34.925 I/OpenGLRenderer( 3294): Davey! duration=6258ms; Flags=0, FrameTimelineVsyncId=561976, IntendedVsync=28263300389566, Vsync=28267450389400, InputEventId=0, HandleInputStart=28267479663400, AnimationStart=28267479818400, PerformTraversalsStart=28267481797300, DrawStart=28268084989400, FrameDeadline=28263833722878, FrameInterval=28267451419400, FrameStartTime=16666666, SyncQueued=28268125846200, SyncStart=28268131280900, IssueDrawCommandsStart=28268133254200, SwapBuffers=28268133791200, FrameCompleted=28269564390600, DequeueBufferDuration=99900, QueueBufferDuration=88032000, GpuCompleted=28269558076600, SwapBuffersCompleted=28269564390600, DisplayPresentTime=72057628414509145, CommandSubmissionCompleted=28268133791200,
+12-19 16:17:34.942 D/EGL_emulation( 2565): app_time_stats: avg=789.44ms min=235.22ms max=1590.81ms count=3
+12-19 16:17:35.033 I/InputReader(  560): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-19 16:17:35.100 D/EGL_emulation( 1034): app_time_stats: avg=2064.64ms min=2064.64ms max=2064.64ms count=1
+12-19 16:17:35.239 I/OpenGLRenderer( 1034): Davey! duration=2094ms; Flags=0, FrameTimelineVsyncId=562422, IntendedVsync=28267683722724, Vsync=28267767056054, InputEventId=0, HandleInputStart=28267780760600, AnimationStart=28267783898400, PerformTraversalsStart=28267788306500, DrawStart=28269468558100, FrameDeadline=28267817056052, FrameInterval=28267780504200, FrameStartTime=16666666, SyncQueued=28269469055300, SyncStart=28269585589200, IssueDrawCommandsStart=28269604671200, SwapBuffers=28269716913400, FrameCompleted=28269894460300, DequeueBufferDuration=56300, QueueBufferDuration=82727100, GpuCompleted=28269891222100, SwapBuffersCompleted=28269894460300, DisplayPresentTime=0, CommandSubmissionCompleted=28269716913400,
+12-19 16:17:35.250 I/OpenGLRenderer( 2565): Davey! duration=1678ms; Flags=0, FrameTimelineVsyncId=562484, IntendedVsync=28267950389380, Vsync=28268017056044, InputEventId=0, HandleInputStart=28268025076600, AnimationStart=28268025115700, PerformTraversalsStart=28268025183800, DrawStart=28268025278600, FrameDeadline=28268417056028, FrameInterval=28268024201200, FrameStartTime=16666666, SyncQueued=28268025401400, SyncStart=28268143301400, IssueDrawCommandsStart=28268143573500, SwapBuffers=28269597410800, FrameCompleted=28269746800500, DequeueBufferDuration=62000, QueueBufferDuration=6678000, GpuCompleted=28269733216700, SwapBuffersCompleted=28269746800500, DisplayPresentTime=0, CommandSubmissionCompleted=28269597410800,
+12-19 16:17:35.320 I/.apps.wellbeing(12747): Background concurrent copying GC freed 7118(548KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3766KB/7533KB, paused 179.581ms,126us total 1.754s
+12-19 16:17:35.321 W/.apps.wellbeing(12747): Reducing the number of considered missed Gc histogram windows from 336 to 100
+12-19 16:17:35.364 W/ndroid.systemui( 2565): Long monitor contention with owner SysUiBg (2782) at android.view.InputDevice android.hardware.input.InputManagerGlobal.getInputDevice(int)(InputManagerGlobal.java:195) waiters=0 in void android.hardware.input.InputManagerGlobal.onInputDevicesChanged(int[]) for 257ms
+12-19 16:17:35.395 I/Choreographer( 3294): Skipped 161 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:35.471 I/OpenGLRenderer( 1034): Davey! duration=2055ms; Flags=0, FrameTimelineVsyncId=562445, IntendedVsync=28267800389386, Vsync=28269583722648, InputEventId=0, HandleInputStart=28269593658000, AnimationStart=28269593746900, PerformTraversalsStart=28269594545200, DrawStart=28269595463900, FrameDeadline=28269917055968, FrameInterval=28269586717400, FrameStartTime=16666666, SyncQueued=28269595727100, SyncStart=28269895944400, IssueDrawCommandsStart=28269896160600, SwapBuffers=28269976876100, FrameCompleted=28270155953200, DequeueBufferDuration=187400, QueueBufferDuration=933400, GpuCompleted=28270155953200, SwapBuffersCompleted=28270061118300, DisplayPresentTime=0, CommandSubmissionCompleted=28269976876100,
+12-19 16:17:35.479 D/StylusManager( 2565): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-19 16:17:35.517 D/StylusManager( 2565): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-19 16:17:35.558 D/StylusManager( 2565): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-19 16:17:35.612 W/A       ( 3294): Can't get WAA status for Mavatar!
+12-19 16:17:35.612 W/A       ( 3294): java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.apps.tiktok.dataservice.z.b(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.apps.tiktok.dataservice.at.a(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.apps.tiktok.tracing.ec.a(PG:2)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.aj.a(PG:2)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.ac.apply(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.h.e(PG:2)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.j.run(PG:9)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.d.n(PG:2)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.i.f(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.common.util.concurrent.j.run(PG:12)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-19 16:17:35.612 W/A       ( 3294): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 16:17:35.612 W/A       ( 3294): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.android.libraries.i.k.run(PG:2)
+12-19 16:17:35.612 W/A       ( 3294): 	at com.google.android.libraries.i.p.run(PG:4)
+12-19 16:17:35.612 W/A       ( 3294): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 16:17:35.715 W/SearchServiceCore( 3294): Abort, client detached.
+12-19 16:17:35.716 W/SearchServiceCore( 3294): Abort, client detached.
+12-19 16:17:35.727 W/ActivityTaskManager(  560): callingPackage for (uid=2000, pid=22277) has no WPC
+12-19 16:17:35.731 D/CompatibilityChangeReporter(  560): Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-19 16:17:35.734 D/CompatibilityChangeReporter(  560): Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-19 16:17:35.742 D/CompatibilityChangeReporter(  560): Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-19 16:17:35.743 D/CompatibilityChangeReporter(  560): Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-19 16:17:35.769 D/CompatibilityChangeReporter(  560): Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-19 16:17:35.769 W/SearchServiceCore( 3294): Abort, client detached.
+12-19 16:17:35.774 D/CompatibilityChangeReporter(  560): Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-19 16:17:35.777 D/CompatibilityChangeReporter(  560): Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-19 16:17:35.778 D/StylusManager( 2565): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-19 16:17:35.783 D/CompatibilityChangeReporter(  560): Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-19 16:17:35.795 D/CompatibilityChangeReporter(  560): Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-19 16:17:35.796 D/CompatibilityChangeReporter(  560): Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-19 16:17:35.797 D/CompatibilityChangeReporter(  560): Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-19 16:17:35.817 D/CompatibilityChangeReporter(  560): Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-19 16:17:35.820 D/CompatibilityChangeReporter(  560): Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-19 16:17:35.830 D/CompatibilityChangeReporter(  560): Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-19 16:17:35.877 D/CompatibilityChangeReporter(  560): Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-19 16:17:35.879 D/CompatibilityChangeReporter(  560): Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-19 16:17:35.928 I/A       ( 3294): Created StreamSubTree successfully, items 5
+12-19 16:17:35.932 I/A       ( 3294): RenderableStreamDataSource#loadData - sessionStatus(SUCCESS)
+12-19 16:17:35.936 I/A       ( 3294): RenderableStreamDataSource#loadData - cacheHit
+12-19 16:17:35.939 I/A       ( 3294): RenderableStreamDataSource#loadData - succeed, cache status: Cache hit
+12-19 16:17:35.947 D/CompatibilityChangeReporter(  560): Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-19 16:17:36.029 I/A       ( 3294): StreamFragmentPeer#onNewData called, renderable slices 7
+12-19 16:17:36.205 W/system_server(  560): Long monitor contention with owner ActivityManager (597) at boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message)(BroadcastQueueModernImpl.java:295) waiters=0 in void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int) for 150ms
+12-19 16:17:36.272 I/ProximityAuth( 2588): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.example.oblivion
+12-19 16:17:36.308 V/SplashScreenExceptionList(  560): SplashScreen checking exception for package com.example.oblivion (target sdk:34) -> false
+12-19 16:17:36.311 D/StylusManager( 2565): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-19 16:17:36.321 D/StylusManager( 2565): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-19 16:17:36.335 D/CompatibilityChangeReporter(  560): Compat change id reported: 205907456; UID 10192; state: ENABLED
+12-19 16:17:36.346 D/StylusManager( 2565): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-19 16:17:36.364 D/SplashScreenView( 2565): Build android.window.SplashScreenView{c394cce V.E...... ......ID 0,0-0,0}
+12-19 16:17:36.364 D/SplashScreenView( 2565): Icon: view: android.widget.ImageView{f20a7ef V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@5ec82fc size: 288
+12-19 16:17:36.364 D/SplashScreenView( 2565): Branding: view: android.view.View{84bd85 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-19 16:17:36.382 D/StylusManager( 2565): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-19 16:17:36.407 I/Fitness ( 2588): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-19 16:17:36.425 D/StylusManager( 2565): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-19 16:17:36.445 V/WindowManagerShell( 2565): Transition requested: android.os.BinderProxy@42167da TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=606 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.example.oblivion/.MainActivity } baseActivity=ComponentInfo{com.example.oblivion/com.example.oblivion.MainActivity} topActivity=ComponentInfo{com.example.oblivion/com.example.oblivion.MainActivity} origActivity=null realActivity=ComponentInfo{com.example.oblivion/com.example.oblivion.MainActivity} numActivities=1 lastActiveTime=28271227 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c79d40b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{9fcd2e8 com.example.oblivion.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 16:17:36.445 I/ActivityTaskManager(  560): START u0 {flg=0x10000000 cmp=com.example.oblivion/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-19 16:17:36.449 W/system_server(  560): Long monitor contention with owner binder:560_1F (2243) at android.window.TaskSnapshot com.android.server.wm.SnapshotCache.getSnapshot(java.lang.Integer)(SnapshotCache.java:53) waiters=1 in void com.android.server.wm.RootWindowContainer$RankTaskLayersRunnable.run() for 389ms
+12-19 16:17:36.472 W/WindowMagnificationMgr(  560): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 16:17:36.484 W/Looper  ( 2565): Slow dispatch took 6299ms SysUiLng h=android.os.Handler c=com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine$$ExternalSyntheticLambda0@58ad01 m=0
+12-19 16:17:36.503 I/Auth    ( 1619): [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-19 16:17:36.516 W/system_server(  560): Long monitor contention with owner android.bg (596) at void com.android.server.accessibility.ProxyManager.updateTimeoutsIfNeeded(int, int)(ProxyManager.java:709) waiters=0 in void com.android.server.accessibility.AccessibilityManagerService.createImeSession(android.util.ArraySet) for 3.338s
+12-19 16:17:36.521 D/StylusManager( 2565): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-19 16:17:36.540 W/Looper  (  560): Slow dispatch took 3364ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@f16e6b2> m=0
+12-19 16:17:36.547 W/system_server(  560): Long monitor contention with owner binder:560_1F (2243) at android.window.TaskSnapshot com.android.server.wm.SnapshotCache.getSnapshot(java.lang.Integer)(SnapshotCache.java:53) waiters=2 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 407ms
+12-19 16:17:36.557 W/Looper  ( 2565): Slow dispatch took 117ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@a3e27a6 m=0
+12-19 16:17:36.557 W/Looper  ( 2565): Slow delivery took 111ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@cefa5e7 m=0
+12-19 16:17:36.597 I/BpBinder(  428): onLastStrongRef automatically unlinking death recipients:
+12-19 16:17:36.600 D/StylusManager( 2565): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-19 16:17:36.611 D/b/260135164( 1034): updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: true
+12-19 16:17:36.620 D/b/260135164( 1034): updateIconAlphaForHome - setIconsAlpha(1), isTaskbarPresent: true
+12-19 16:17:36.621 W/Looper  ( 2565): Drained
+12-19 16:17:36.737 D/StatusBarIconController( 2565): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-19 16:17:36.841 D/CompatibilityChangeReporter(  560): Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-19 16:17:36.891 D/CoreBackPreview(  560): Window{88a2b87 u0 Splash Screen com.example.oblivion}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9971252, mPriority=0, mIsAnimationCallback=false}
+12-19 16:17:36.959 D/CompatibilityChangeReporter(  560): Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-19 16:17:36.962 W/ActivityManager(  560): Slow operation: 199ms so far, now at startProcess: done starting proc!
+12-19 16:17:36.962 W/ActivityManager(  560): Slow operation: 193ms so far, now at startProcess: asking zygote to start proc
+12-19 16:17:36.963 D/CompatibilityChangeReporter(  560): Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-19 16:17:36.975 W/WindowMagnificationMgr(  560): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+--------- beginning of kernel
+12-19 16:17:37.004 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22309 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:37.086 D/Zygote  (  363): Forked child process 22312
+12-19 16:17:37.094 W/Looper  (  560): Slow dispatch took 537ms android.perm h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda2@15699aa m=0
+12-19 16:17:37.113 I/xample.oblivion(22312): Late-enabling -Xcheck:jni
+12-19 16:17:37.172 I/xample.oblivion(22312): Using CollectorTypeCC GC.
+12-19 16:17:37.179 W/xample.oblivion(22312): Unexpected CPU variant for x86: x86_64.
+12-19 16:17:37.179 W/xample.oblivion(22312): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 16:17:37.255 E/OpenGLRenderer( 2565): Unable to match the desired swap behavior.
+12-19 16:17:37.265 D/EGL_emulation( 1034): app_time_stats: avg=2017.39ms min=1437.87ms max=2596.90ms count=2
+12-19 16:17:37.387 I/FontLog ( 2588): Package com.example.oblivion has no metadata [CONTEXT service_id=132 ]
+12-19 16:17:37.395 D/BoundBrokerSvc( 1619): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-19 16:17:37.396 D/BoundBrokerSvc( 1619): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-19 16:17:37.439 I/PermissionControllerServiceImpl( 5786): Updating user sensitive for uid 10192
+12-19 16:17:37.459 W/ActivityManager(  560): Slow operation: 486ms so far, now at startProcess: returned from zygote!
+12-19 16:17:37.465 I/ActivityManager(  560): PendingStartActivityUids startActivity to updateOomAdj delay:1387ms, uid:10168
+12-19 16:17:37.502 I/adbd    (  443): jdwp connection from 22312
+12-19 16:17:37.515 W/ActivityManager(  560): Slow operation: 746ms so far, now at startProcess: done updating battery stats
+12-19 16:17:37.563 W/ActivityManager(  560): Slow operation: 794ms so far, now at startProcess: building log message
+12-19 16:17:37.565 I/ActivityManager(  560): Start proc 22312:com.example.oblivion/u0a192 for next-top-activity {com.example.oblivion/com.example.oblivion.MainActivity}
+12-19 16:17:37.567 W/ActivityManager(  560): Slow operation: 799ms so far, now at startProcess: starting to update pids map
+12-19 16:17:37.568 W/ActivityManager(  560): Slow operation: 799ms so far, now at startProcess: done updating pids map
+12-19 16:17:37.577 I/Choreographer( 2565): Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:37.645 V/WindowManagerShell( 2565): onTransitionReady android.os.BinderProxy@42167da: {id=102 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@d137b8a} m=OPEN f=NONE leash=Surface(name=Task=606)/@0xaf16adf sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7abd5fb} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xed4a32c sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0}]}
+12-19 16:17:37.649 V/WindowManagerShell( 2565): Playing animation for (#102)android.os.BinderProxy@42167da@0
+12-19 16:17:37.650 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.transition.DefaultMixedHandler@43cf863
+12-19 16:17:37.653 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@1361c60
+12-19 16:17:37.656 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@2ef8519
+12-19 16:17:37.657 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@4df79de
+12-19 16:17:37.661 V/ShellRecents( 2565): RecentsTransitionHandler.startAnimation: no controller found
+12-19 16:17:37.667 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.pip.PipTransition@9fcb7bf
+12-19 16:17:37.669 V/WindowManager(  560): Sent Transition #102 createdAt=12-19 16:17:35.996 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=606 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.example.oblivion/.MainActivity } baseActivity=ComponentInfo{com.example.oblivion/com.example.oblivion.MainActivity} topActivity=ComponentInfo{com.example.oblivion/com.example.oblivion.MainActivity} origActivity=null realActivity=ComponentInfo{com.example.oblivion/com.example.oblivion.MainActivity} numActivities=1 lastActiveTime=28271227 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8c314 Task{3946290 #606 type=standard A=10192:com.example.oblivion}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4a357bd com.example.oblivion.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 16:17:37.681 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.splitscreen.StageCoordinator@d509e8c
+12-19 16:17:37.682 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7ea59d5
+12-19 16:17:37.687 V/WindowManagerShell( 2565): Transition doesn't have explicit remote, search filters for match for {id=102 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@d137b8a} m=OPEN f=NONE leash=Surface(name=Task=606)/@0xaf16adf sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7abd5fb} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xed4a32c sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0}]}
+12-19 16:17:37.688 V/WindowManagerShell( 2565):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6181de, appThread = android.app.IApplicationThread$Stub$Proxy@eca1fbf, debugName = LauncherToDream }}
+12-19 16:17:37.688 V/WindowManagerShell( 2565):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@e75e68c, appThread = android.app.IApplicationThread$Stub$Proxy@ba01d5, debugName = QuickstepLaunchHome }}
+12-19 16:17:37.688 V/WindowManagerShell( 2565):  Delegate animation for #102 to null
+12-19 16:17:37.688 V/WindowManagerShell( 2565):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@5e555ea
+12-19 16:17:37.689 V/WindowManagerShell( 2565): start default transition animation, info = {id=102 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@d137b8a} m=OPEN f=NONE leash=Surface(name=Task=606)/@0xaf16adf sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7abd5fb} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xed4a32c sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0}]}
+12-19 16:17:37.693 V/WindowManager(  560):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-19 16:17:37.698 V/WindowManager(  560):     info={id=102 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8c314 Task{3946290 #606 type=standard A=10192:com.example.oblivion}}} m=OPEN f=NONE leash=Surface(name=Task=606)/@0x1eb8d05 sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0},{WCT{RemoteToken{64f53f9 Task{29eac06 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4a706b6 sb=Rect(0, 0 - 1920, 1200) eb=Rect(0, 0 - 1920, 1200) d=0}]}
+12-19 16:17:37.702 V/WindowManagerShell( 2565): loadAnimation: anim=android.view.animation.AnimationSet@35c656 animAttr=0x13 type=OPEN isEntrance=false
+12-19 16:17:37.709 D/CompatibilityChangeReporter(  560): Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-19 16:17:37.716 V/WindowManagerShell( 2565): loadAnimation: anim=android.view.animation.AnimationSet@bc4030 animAttr=0x12 type=OPEN isEntrance=true
+12-19 16:17:37.724 V/WindowManagerShell( 2565):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@5e555ea
+12-19 16:17:37.725 W/Looper  ( 2565): Slow dispatch took 80ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@e0f4a2e m=0
+12-19 16:17:37.725 W/Looper  (  560): Slow dispatch took 224ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c7b4029 m=0
+12-19 16:17:37.736 W/Looper  ( 2565): Slow delivery took 35ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda5@2b0c9cf m=0
+12-19 16:17:37.752 I/Choreographer( 1034): Skipped 61 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:37.804 D/EGL_emulation( 1034): app_time_stats: avg=867.75ms min=110.78ms max=2325.24ms count=3
+12-19 16:17:37.852 W/Looper  (  560): Slow delivery took 286ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c7b4029 m=0
+12-19 16:17:37.852 W/Looper  (  560): Slow dispatch took 103ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c7b4029 m=0
+12-19 16:17:37.857 W/ChimeraUtils( 2588): Module com.google.android.gms.nearby_en missing resource null(0)
+12-19 16:17:37.864 W/Looper  ( 2565): Drained
+12-19 16:17:37.907 D/b/260135164( 1034): updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: true
+12-19 16:17:37.951 I/OpenGLRenderer( 2565): Davey! duration=714ms; Flags=1, FrameTimelineVsyncId=562821, IntendedVsync=28271617055900, Vsync=28271650389232, InputEventId=0, HandleInputStart=28271660310600, AnimationStart=28271660355500, PerformTraversalsStart=28271660505700, DrawStart=28272050713300, FrameDeadline=28271633722566, FrameInterval=28271660275800, FrameStartTime=16666666, SyncQueued=28272051267800, SyncStart=28272086568700, IssueDrawCommandsStart=28272147581600, SwapBuffers=28272148600200, FrameCompleted=28272367352000, DequeueBufferDuration=126700, QueueBufferDuration=31447000, GpuCompleted=28272355063400, SwapBuffersCompleted=28272367352000, DisplayPresentTime=0, CommandSubmissionCompleted=28272148600200,
+12-19 16:17:37.983 W/ChimeraUtils( 2588): Module com.google.android.gms.nearby_en missing resource null(0)
+12-19 16:17:38.006 W/ProcessStats(  560): Tracking association SourceState{f238309 com.google.android.googlequicksearchbox:search/10132 BTop #15966} whose proc state 2 is better than process ProcessState{97a37 com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (208 skipped)
+12-19 16:17:38.048 W/Looper  ( 2565): Slow dispatch took 80ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@f0a4f1c m=0
+12-19 16:17:38.078 I/wpa_supplicant(  772): wlan0: CTRL-EVENT-BEACON-LOSS
+12-19 16:17:38.112 V/WindowManagerShell( 2565): Transition animation finished (aborted=false), notifying core (#102)android.os.BinderProxy@42167da@0
+12-19 16:17:38.113 D/EGL_emulation( 2565): app_time_stats: avg=3158.40ms min=3158.40ms max=3158.40ms count=1
+12-19 16:17:38.124 W/Looper  ( 2565): Slow dispatch took 37ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@f0a4f1c m=0
+12-19 16:17:38.149 V/WindowManagerShell( 2565): Track 0 became idle
+12-19 16:17:38.149 V/WindowManagerShell( 2565): All active transition animations finished
+12-19 16:17:38.149 W/Looper  ( 2565): Slow dispatch took 38ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@f8cbfe1 m=0
+12-19 16:17:38.197 V/WindowManager(  560): Finish Transition #102: created at 12-19 16:17:35.996 collect-started=0.146ms request-sent=438.353ms started=556.589ms ready=1603.287ms sent=1638.317ms finished=2119.811ms
+12-19 16:17:38.201 W/Looper  (  560): Drained
+12-19 16:17:38.209 V/BackupManagerConstants(  560): getFullBackupIntervalMilliseconds(...) returns 86400000
+12-19 16:17:38.220 V/BackupManagerConstants(  560): getFullBackupRequiredNetworkType(...) returns 2
+12-19 16:17:38.238 V/BackupManagerConstants(  560): getFullBackupRequireCharging(...) returns true
+12-19 16:17:38.395 I/.gms.persistent( 2588): Background young concurrent copying GC freed 134508(7157KB) AllocSpace objects, 0(0B) LOS objects, 21% free, 23MB/30MB, paused 5.428ms,192us total 1.994s
+12-19 16:17:38.358 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22330 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:38.521 D/CompatibilityChangeReporter(  560): Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-19 16:17:38.541 W/ActivityManager(  560): Slow operation: 79ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+12-19 16:17:38.551 W/ActivityManager(  560): Slow operation: 90ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+12-19 16:17:38.584 W/system_server(  560): Long monitor contention with owner main (560) at void com.android.server.backup.UserBackupManagerService.scheduleNextFullBackupJob(long)(UserBackupManagerService.java:2105) waiters=0 in void com.android.server.backup.UserBackupManagerService$1.run() for 370ms
+12-19 16:17:38.654 D/CompatibilityChangeReporter(22312): Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 16:17:38.655 D/CompatibilityChangeReporter(22312): Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 16:17:38.767 E/OpenGLRenderer( 1034): Unable to match the desired swap behavior.
+12-19 16:17:38.806 W/SQLiteLog( 1619): (28) double-quoted string literal: "com.example.oblivion"
+12-19 16:17:38.812 D/CompatibilityChangeReporter(  560): Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-19 16:17:38.889 W/Looper  (  560): Slow dispatch took 2324ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@44491fe m=0
+12-19 16:17:38.912 W/ziparchive(22312): Unable to open '/data/app/~~pvfhMRYLk7CyRMFDzuTDPQ==/com.example.oblivion-gQlqRZk_9Vnkh264FKbDSw==/base.dm': No such file or directory
+12-19 16:17:38.920 W/ziparchive(22312): Unable to open '/data/app/~~pvfhMRYLk7CyRMFDzuTDPQ==/com.example.oblivion-gQlqRZk_9Vnkh264FKbDSw==/base.dm': No such file or directory
+12-19 16:17:38.936 W/gle.android.gms( 1619): Long monitor contention with owner GoogleApiHandler (1984) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in void abnq.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 1.381s
+12-19 16:17:38.965 W/Looper  (  560): Slow dispatch took 210ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c7b4029 m=0
+12-19 16:17:39.114 W/View    ( 3294): requestLayout() improperly called by android.widget.FrameLayout{f70cc93 V.E...... ......ID 0,0-1920,300 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-19 16:17:39.212 E/SurfaceSyncGroup( 1034): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[Taskbar]#11) as ready
+12-19 16:17:39.516 W/system_server(  560): Long monitor contention with owner binder:560_8 (1143) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:13404) waiters=1 in void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int) for 306ms
+12-19 16:17:39.529 D/EGL_emulation( 2565): app_time_stats: avg=417.96ms min=258.06ms max=615.62ms count=3
+12-19 16:17:39.576 W/Looper  ( 2565): Slow dispatch took 35ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@a6a7106 m=0
+12-19 16:17:39.641 I/OpenGLRenderer( 1034): Davey! duration=2615ms; Flags=0, FrameTimelineVsyncId=562793, IntendedVsync=28271517055904, Vsync=28272533722530, InputEventId=0, HandleInputStart=28272572794300, AnimationStart=28272573043600, PerformTraversalsStart=28272699579300, DrawStart=28273569399300, FrameDeadline=28272067055882, FrameInterval=28272543237200, FrameStartTime=16666666, SyncQueued=28273570460800, SyncStart=28273742530900, IssueDrawCommandsStart=28273743439000, SwapBuffers=28273746631600, FrameCompleted=28274304402500, DequeueBufferDuration=496567100, QueueBufferDuration=3233200, GpuCompleted=28273806966500, SwapBuffersCompleted=28274304402500, DisplayPresentTime=71776119077928960, CommandSubmissionCompleted=28273746631600,
+12-19 16:17:39.641 D/EGL_emulation( 3294): app_time_stats: avg=4869.28ms min=4869.28ms max=4869.28ms count=1
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): <DWB> Call failed: get_actions
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 4 milliseconds, 632400 nanoseconds delay) for lki@3d44ecf[status=PENDING, info=[inputFuture=[lkh@482d05c[status=PENDING, setFuture=[ljp@a56ef65[status=PENDING, info=[inputFuture=[lki@112e43a[status=PENDING, info=[inputFuture=[lki@57108eb[status=PENDING, info=[inputFuture=[lld@29a9648[status=PENDING, info=[futures=[lki@94c1ce1[status=PENDING, info=[inputFuture=[lki@d3b0a06[status=PENDING, info=[inputFuture=[lmb@5d548c7[status=PENDING, info=[delegate=[lng@8e6cef4[status=PENDING, setFuture=[lki@20ca61d[status=PENDING, info=[inputFuture=[lkh@16dc092[status=PENDING, info=[inputFuture=[lmb@f53aa63[status=PENDING, info=[delegate=[lng@1be660[status=PENDING, setFuture=[lkh@a528719[status=PENDING, info=[function=[propagating=[cac@a353de]]]]]]]]]], function=[propagating=[bwd@4cc89bf]]]]], function=[propagating=[bwc@2f66545]]]]]]]]]], function=[propagating=[bvr@5c9088c]]]]], function=[propagating=[cur@f7b7bd5]]]]]]]], function=[propagating=[dce@4496da8]]]]], function=[propagating=[bvq@30ccfea]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[bwc@6412066]]]]]]], function=[propagating=[bvq@cca02db]]]]
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at lkf.get(PG:47)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at llt.get(PG:2)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.i(PG:1)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.call(PG:13)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at android.content.ContentProvider.call(ContentProvider.java:2679)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at android.content.ContentProvider$Transport.call(ContentProvider.java:628)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-19 16:17:39.672 W/WellbeingSettingsProvid(12747): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-19 16:17:39.661 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22335 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:39.716 I/Choreographer( 1034): Skipped 97 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:39.724 D/BoundBrokerSvc( 1619): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-19 16:17:39.728 W/SystemServiceRegistry( 2588): No service published for: persistent_data_block
+12-19 16:17:39.801 I/OpenGLRenderer( 2565): Davey! duration=767ms; Flags=0, FrameTimelineVsyncId=563058, IntendedVsync=28273467055826, Vsync=28273483722492, InputEventId=0, HandleInputStart=28273490502300, AnimationStart=28273490544200, PerformTraversalsStart=28273490604900, DrawStart=28273490697300, FrameDeadline=28273767055814, FrameInterval=28273490468600, FrameStartTime=16666666, SyncQueued=28273490832500, SyncStart=28273711574200, IssueDrawCommandsStart=28273712074200, SwapBuffers=28273847526900, FrameCompleted=28274455678800, DequeueBufferDuration=86300, QueueBufferDuration=4293200, GpuCompleted=28274455678800, SwapBuffersCompleted=28274323062600, DisplayPresentTime=0, CommandSubmissionCompleted=28273847526900,
+12-19 16:17:39.807 I/OpenGLRenderer( 3294): Davey! duration=3543ms; Flags=0, FrameTimelineVsyncId=562742, IntendedVsync=28270917055928, Vsync=28270917055928, InputEventId=0, HandleInputStart=28270919494700, AnimationStart=28270919570300, PerformTraversalsStart=28270919692700, DrawStart=28273908639200, FrameDeadline=28270933722594, FrameInterval=28270919431600, FrameStartTime=16666666, SyncQueued=28273908912400, SyncStart=28273919134500, IssueDrawCommandsStart=28273919328800, SwapBuffers=28273919490300, FrameCompleted=28274470981100, DequeueBufferDuration=78500, QueueBufferDuration=402800, GpuCompleted=28274455654200, SwapBuffersCompleted=28274470981100, DisplayPresentTime=0, CommandSubmissionCompleted=28273919490300,
+12-19 16:17:39.849 D/EGL_emulation( 1034): app_time_stats: avg=2033.53ms min=2033.53ms max=2033.53ms count=1
+12-19 16:17:39.909 D/nativeloader(22312): Configuring clns-6 for other apk /data/app/~~pvfhMRYLk7CyRMFDzuTDPQ==/com.example.oblivion-gQlqRZk_9Vnkh264FKbDSw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~pvfhMRYLk7CyRMFDzuTDPQ==/com.example.oblivion-gQlqRZk_9Vnkh264FKbDSw==/lib/x86_64:/data/app/~~pvfhMRYLk7CyRMFDzuTDPQ==/com.example.oblivion-gQlqRZk_9Vnkh264FKbDSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.oblivion
+12-19 16:17:40.060 V/GraphicsEnvironment(22312): Currently set values for:
+12-19 16:17:40.061 V/GraphicsEnvironment(22312):   angle_gl_driver_selection_pkgs=[]
+12-19 16:17:40.066 V/GraphicsEnvironment(22312):   angle_gl_driver_selection_values=[]
+12-19 16:17:40.079 V/GraphicsEnvironment(22312): ANGLE GameManagerService for com.example.oblivion: false
+12-19 16:17:40.086 V/GraphicsEnvironment(22312): com.example.oblivion is not listed in per-application setting
+12-19 16:17:40.089 V/GraphicsEnvironment(22312): Neither updatable production driver nor prerelease driver is supported.
+12-19 16:17:40.580 I/AiAiEcho( 1485): AppFetcherImpl onPackageChanged com.example.oblivion.
+12-19 16:17:40.588 I/AiAiEcho( 1485): AppIndexer Package:[com.example.oblivion] UserProfile:[0] Enabled:[true].
+12-19 16:17:40.589 I/AiAiEcho( 1485): AppFetcherImplV2 updateApps package:[com.example.oblivion], userId:[0], reason:[package is updated.].
+12-19 16:17:40.656 D/BoundBrokerSvc( 1619): onBind: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-19 16:17:40.657 D/BoundBrokerSvc( 1619): Loading bound service for intent: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-19 16:17:40.747 E/SurfaceSyncGroup( 1034): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[Taskbar]#14) as ready
+12-19 16:17:40.749 E/SurfaceSyncGroup( 1034): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[Taskbar]#15) as ready
+12-19 16:17:40.817 I/OpenGLRenderer( 1034): Davey! duration=2994ms; Flags=0, FrameTimelineVsyncId=562793, IntendedVsync=28271517055904, Vsync=28272533722530, InputEventId=0, HandleInputStart=28272572794300, AnimationStart=28272573043600, PerformTraversalsStart=28272699579300, DrawStart=28274323795700, FrameDeadline=28272783722520, FrameInterval=28272543237200, FrameStartTime=16666666, SyncQueued=28274323865300, SyncStart=28274455993700, IssueDrawCommandsStart=28274456345200, SwapBuffers=28274509255500, FrameCompleted=28274643419500, DequeueBufferDuration=45300, QueueBufferDuration=55470000, GpuCompleted=28274639974500, SwapBuffersCompleted=28274643419500, DisplayPresentTime=0, CommandSubmissionCompleted=28274509255500,
+12-19 16:17:41.072 I/ActivityManager(  560): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 22312
+12-19 16:17:41.100 I/Icing   ( 1619): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-19 16:17:41.132 D/libEGL  (22312): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 16:17:41.140 D/libEGL  (22312): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 16:17:41.173 D/libEGL  (22312): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 16:17:41.625 W/system_server(  560): Long monitor contention with owner appscheduling.default (642) at void com.android.server.job.JobSchedulerService$JobHandler.handleMessage(android.os.Message)(JobSchedulerService.java:3305) waiters=0 in void com.android.server.job.controllers.DeviceIdleJobsController$1.onReceive(android.content.Context, android.content.Intent) for 2.715s
+12-19 16:17:41.633 W/Looper  (  560): Slow dispatch took 2724ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@3ce9283 m=0
+12-19 16:17:41.754 I/OpenGLRenderer( 1034): Davey! duration=2639ms; Flags=0, FrameTimelineVsyncId=563005, IntendedVsync=28272883722516, Vsync=28274500389118, InputEventId=0, HandleInputStart=28274516642100, AnimationStart=28274516727800, PerformTraversalsStart=28274516796900, DrawStart=28274643795800, FrameDeadline=28273850389144, FrameInterval=28274507226100, FrameStartTime=16666666, SyncQueued=28274643826200, SyncStart=28275365058200, IssueDrawCommandsStart=28275365402000, SwapBuffers=28275369312400, FrameCompleted=28276244385100, DequeueBufferDuration=688668500, QueueBufferDuration=24212200, GpuCompleted=28275539712200, SwapBuffersCompleted=28276244385100, DisplayPresentTime=71776119077928960, CommandSubmissionCompleted=28275369312400,
+12-19 16:17:41.769 W/system_server(  560): Long monitor contention with owner binder:560_D (1670) at android.window.TaskSnapshot com.android.server.wm.ActivityTaskManagerService.takeTaskSnapshot(int, boolean)(ActivityTaskManagerService.java:3820) waiters=1 in void com.android.server.wm.TaskPersister$TaskWriteQueueItem.process() for 1.813s
+12-19 16:17:41.773 W/system_server(  560): Long monitor contention with owner binder:560_D (1670) at android.window.TaskSnapshot com.android.server.wm.ActivityTaskManagerService.takeTaskSnapshot(int, boolean)(ActivityTaskManagerService.java:3820) waiters=2 in void com.android.server.wm.ActivityRecord$2.run() for 1.620s
+12-19 16:17:41.775 W/system_server(  560): Long monitor contention with owner binder:560_D (1670) at android.window.TaskSnapshot com.android.server.wm.ActivityTaskManagerService.takeTaskSnapshot(int, boolean)(ActivityTaskManagerService.java:3820) waiters=3 in int com.android.server.wm.WindowManagerService.relayoutWindow(com.android.server.wm.Session, android.view.IWindow, android.view.WindowManager$LayoutParams, int, int, int, int, int, int, android.window.ClientWindowFrames, android.util.MergedConfiguration, android.view.SurfaceControl, android.view.InsetsState, android.view.InsetsSourceControl$Array, android.os.Bundle) for 1.558s
+12-19 16:17:41.765 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22344 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:41.820 D/EGL_emulation( 1034): app_time_stats: avg=1968.34ms min=1968.34ms max=1968.34ms count=1
+12-19 16:17:41.852 I/Choreographer( 1034): Skipped 119 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:41.959 I/OpenGLRenderer( 1034): Davey! duration=3448ms; Flags=0, FrameTimelineVsyncId=563005, IntendedVsync=28272883722516, Vsync=28274500389118, InputEventId=0, HandleInputStart=28274516642100, AnimationStart=28274516727800, PerformTraversalsStart=28274516796900, DrawStart=28276278867800, FrameDeadline=28274667055778, FrameInterval=28274507226100, FrameStartTime=16666666, SyncQueued=28276279536900, SyncStart=28276559927600, IssueDrawCommandsStart=28276591781900, SwapBuffers=28276592631900, FrameCompleted=28276612579800, DequeueBufferDuration=54500, QueueBufferDuration=10751100, GpuCompleted=28276611454000, SwapBuffersCompleted=28276612579800, DisplayPresentTime=0, CommandSubmissionCompleted=28276592631900,
+12-19 16:17:41.961 W/Looper  (  560): Slow dispatch took 193ms main h=com.android.server.media.MediaRouterService$UserHandler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@4ce80c4 m=0
+12-19 16:17:42.008 E/TaskPersister(  560): File error accessing recents directory (directory doesn't exist?).
+12-19 16:17:42.392 I/Icing   ( 1619): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-19 16:17:42.420 I/Icing   ( 1619): Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0
+12-19 16:17:42.429 I/A       ( 3294): GMSCore Auth returned 0 accounts.
+12-19 16:17:42.429 I/A       ( 3294): GoogleOwnersProvider returned 0 accounts.
+12-19 16:17:42.548 W/ogle.android.as( 1485): Long monitor contention with owner aiai-min-shared-0 (1991) at java.lang.Object erb.b()(PG:2) waiters=0 in java.lang.Object erb.b() for 3.942s
+12-19 16:17:42.749 I/Icing   ( 1619): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-19 16:17:42.796 I/Icing   ( 1619): Indexing com.google.android.gms-apps from com.google.android.gms
+12-19 16:17:42.795 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22349 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:42.899 I/Icing   ( 1619): Indexing done com.google.android.gms-apps
+12-19 16:17:42.924 W/Looper  (  560): Drained
+12-19 16:17:43.154 W/CpuMonitorService(  560): Current CPU frequency (1693369) is greater than maximum CPU frequency (2) for policy ID (0). Skipping CPU frequency policy
+12-19 16:17:43.155 W/CpuMonitorService(  560): Current CPU frequency (1705349) is greater than maximum CPU frequency (2) for policy ID (1). Skipping CPU frequency policy
+12-19 16:17:43.155 W/CpuMonitorService(  560): Current CPU frequency (1339640) is greater than maximum CPU frequency (2) for policy ID (2). Skipping CPU frequency policy
+12-19 16:17:43.156 W/CpuMonitorService(  560): Current CPU frequency (1547075) is greater than maximum CPU frequency (2) for policy ID (3). Skipping CPU frequency policy
+12-19 16:17:43.228 D/CompatibilityChangeReporter(  560): Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-19 16:17:43.243 I/MainActivity(22312): === onCreate called ===
+12-19 16:17:43.274 I/MainActivity(22312): Initializing game (asset extraction deferred)
+12-19 16:17:43.275 I/MainActivity(22312): Initializing audio system
+12-19 16:17:43.293 I/MainActivity(22312): MediaPlayer initialized for BGM
+12-19 16:17:43.296 I/MainActivity(22312): SoundPool initialized for SE (max 5 sounds)
+12-19 16:17:43.530 I/GameRenderer(22312): Native library loaded successfully
+12-19 16:17:43.531 I/JNI_Bridge(22312): nativeInitAudioBridge called
+12-19 16:17:43.533 I/JNI_Bridge(22312): g_assetManager set successfully: 0x7c2a52615650
+12-19 16:17:43.533 I/AudioJNI(22312): AAssetManager set for audio
+12-19 16:17:43.534 D/JNI_Bridge(22312): AAssetManager set for audio system
+12-19 16:17:43.536 I/AudioJNI(22312): JavaVM set for audio
+12-19 16:17:43.536 D/JNI_Bridge(22312): JavaVM set
+12-19 16:17:43.537 I/AudioJNI(22312): MainActivity reference set for audio
+12-19 16:17:43.539 I/AudioJNI(22312): Audio method IDs cached successfully
+12-19 16:17:43.541 D/JNI_Bridge(22312): MainActivity global reference set
+12-19 16:17:43.543 I/JNI_Bridge(22312): Asset manager bridge initialized successfully
+12-19 16:17:43.544 I/MainActivity(22312): Audio bridge initialized with AssetManager and MainActivity
+12-19 16:17:43.545 I/AudioJNI(22312): Audio cache dir set: /data/user/0/com.example.oblivion/cache
+12-19 16:17:43.545 I/JNI_Bridge(22312): Audio cache dir set to: /data/user/0/com.example.oblivion/cache
+12-19 16:17:43.546 I/MainActivity(22312): Audio cache dir registered on native: /data/user/0/com.example.oblivion/cache
+12-19 16:17:43.551 I/MainActivity(22312): BSA data path stored: /data/user/0/com.example.oblivion/files/data (will be set on native after engine init)
+12-19 16:17:43.551 I/MainActivity(22312): Setting content view with debug overlay
+12-19 16:17:43.566 D/CompatibilityChangeReporter(22312): Compat change id reported: 210923482; UID 10192; state: ENABLED
+12-19 16:17:43.631 D/CompatibilityChangeReporter(22312): Compat change id reported: 171228096; UID 10192; state: ENABLED
+12-19 16:17:43.771 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22353 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:43.887 I/GameRenderer(22312): Application context set
+12-19 16:17:43.893 I/MainActivity(22312): GLSurfaceView setup complete
+12-19 16:17:43.908 I/MainActivity(22312): Debug buttons setup complete
+12-19 16:17:43.932 I/MainActivity(22312): Console input bridge ready
+12-19 16:17:43.951 I/MainActivity(22312): Character name input bridge ready
+12-19 16:17:44.241 I/MainActivity(22312): ContentView set successfully
+12-19 16:17:44.295 I/MainActivity(22312): onResume
+12-19 16:17:44.296 W/WindowOnBackDispatcher(22312): OnBackInvokedCallback is not enabled for the application.
+12-19 16:17:44.296 W/WindowOnBackDispatcher(22312): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-19 16:17:44.300 D/StatusBarIconController( 2565): ignoring old pipeline callback because the new wifi icon is enabled
+12-19 16:17:44.316 D/CompatibilityChangeReporter(22312): Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 16:17:44.324 I/MainActivity(22312): Background: Assets already extracted
+12-19 16:17:44.327 W/OpenGLRenderer(22312): Unknown dataspace 0
+12-19 16:17:44.351 D/CompatibilityChangeReporter(  560): Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-19 16:17:44.355 D/CompatibilityChangeReporter(  560): Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-19 16:17:44.382 I/Choreographer(22312): Skipped 204 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:44.417 D/CoreBackPreview(  560): Window{64c4d3e u0 com.example.oblivion/com.example.oblivion.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@af64cb5, mPriority=0, mIsAnimationCallback=false}
+12-19 16:17:44.439 W/Looper  ( 2565): Drained
+12-19 16:17:44.519 W/Looper  ( 2565): Slow delivery took 30ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda5@e6623c7 m=0
+12-19 16:17:44.695 W/OpenGLRenderer(22312): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-19 16:17:44.704 W/OpenGLRenderer(22312): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 16:17:44.848 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22360 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:45.037 I/hwservicemanager(  162): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 16:17:44.993 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-19 16:17:45.042 I/Gralloc4(22312): mapper 4.x is not supported
+12-19 16:17:45.651 E/GameRenderer(22312): ===== onSurfaceCreated CALLED - THIS SHOULD APPEAR IN LOGS =====
+12-19 16:17:45.659 I/GameRenderer(22312): === onSurfaceCreated called ===
+12-19 16:17:45.661 I/GameRenderer(22312): OpenGL Info - Vendor: Google (NVIDIA Corporation)
+12-19 16:17:45.662 I/GameRenderer(22312): OpenGL Info - Renderer: Android Emulator OpenGL ES Translator (NVIDIA RTX 500 Ada Generation Laptop GPU/PCIe/SSE2)
+12-19 16:17:45.665 I/GameRenderer(22312): OpenGL Info - Version: OpenGL ES 3.1 (4.5.0 NVIDIA 621.24)
+12-19 16:17:45.666 I/JNI_Bridge(22312): nativeSetDataPath: stored path for next renderer init/deferred load: /data/user/0/com.example.oblivion/files/data
+12-19 16:17:45.666 I/GameRenderer(22312): BSA data path registered on native (pre-init): /data/user/0/com.example.oblivion/files/data
+12-19 16:17:45.666 I/GameRenderer(22312): Calling nativeInitEngine()
+12-19 16:17:45.666 I/JNI_Bridge(22312): === nativeInitEngine called ===
+12-19 16:17:45.667 I/JNI_Bridge(22312): Creating new Renderer instance...
+12-19 16:17:45.667 I/JNI_Bridge(22312): STEP 1: Allocating Renderer object...
+12-19 16:17:45.667 D/Renderer(22312): Renderer created with target FPS: 60
+12-19 16:17:45.667 I/JNI_Bridge(22312): STEP 1: SUCCESS - Renderer object allocated
+12-19 16:17:45.668 I/JNI_Bridge(22312): STEP 2: Calling Renderer::initSync(1920, 1080)...
+12-19 16:17:45.668 I/Renderer(22312): ===== Renderer::initSync() START with 1920x1080 =====
+12-19 16:17:45.668 D/LocalizationManager(22312): LocalizationManager created
+12-19 16:17:45.670 I/LocalizationManager(22312): LocalizationManager initializing (core)
+12-19 16:17:45.671 I/LocalizationManager(22312): Loaded 98 translations into database
+12-19 16:17:45.671 D/LocalizationManager(22312): Language preference loaded: English
+12-19 16:17:45.671 I/LocalizationManager(22312): LocalizationManager core initialized with 98 translations
+12-19 16:17:45.671 I/Renderer(22312): LocalizationManager core initialized (JPWiki TSV deferred)
+12-19 16:17:45.671 I/Renderer(22312): === initGameSystemsSync() called ===
+12-19 16:17:45.687 E/SurfaceSyncGroup(22312): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#1) as ready
+12-19 16:17:45.699 E/SurfaceSyncGroup(22312): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#2) as ready
+12-19 16:17:45.707 W/ziparchive(  560): Unable to open '/data/app/~~pvfhMRYLk7CyRMFDzuTDPQ==/com.example.oblivion-gQlqRZk_9Vnkh264FKbDSw==/base.dm': No such file or directory
+12-19 16:17:45.712 I/Renderer(22312): Actual OpenGL viewport: 1920x1200
+12-19 16:17:45.713 I/Renderer(22312): Using actual viewport dimensions: 1920x1200 (instead of init 1920x1080)
+12-19 16:17:45.713 I/Renderer(22312): Creating SettingsManager...
+12-19 16:17:45.713 D/SettingsManager(22312): SettingsManager created
+12-19 16:17:45.716 D/SettingsManager(22312): SettingsManager::initialize() called
+12-19 16:17:45.716 D/SettingsManager(22312): Settings reset to defaults
+12-19 16:17:45.717 D/SettingsManager(22312): Settings file not found, using defaults: /data/data/com.example.oblivion/settings.txt
+12-19 16:17:45.718 D/SettingsManager(22312): Settings: /data/user/0/com.example.oblivion/files/data/Oblivion.ini not readable, using built-in defaults
+12-19 16:17:45.719 D/SettingsManager(22312): SettingsManager initialized - Debug: ON, Lang: en
+12-19 16:17:45.719 I/Renderer(22312): SettingsManager initialized successfully
+12-19 16:17:45.720 D/LocalizationManager(22312): Language preference saved: English
+12-19 16:17:45.720 I/LocalizationManager(22312): Language switched to: English
+12-19 16:17:45.720 I/Renderer(22312): LocalizationManager language synced from settings: en
+12-19 16:17:45.720 I/Renderer(22312): Target FPS changed to: 60 (16.67 ms per frame)
+12-19 16:17:45.721 I/Renderer(22312): Frame rate cap applied from settings: 60 fps
+12-19 16:17:45.723 I/Renderer(22312): Creating TextRenderer...
+12-19 16:17:45.723 D/TextRenderer(22312): TextRenderer created
+12-19 16:17:45.724 I/TextRenderer(22312): ===== TextRenderer::initialize() START =====
+12-19 16:17:45.724 I/TextRenderer(22312): AssetManager set: 0x7c2a52615650
+12-19 16:17:45.724 D/TextRenderer(22312): Compiling text shaders
+12-19 16:17:45.816 I/ActivityTaskManager(  560): Displayed com.example.oblivion/.MainActivity for user 0: +10s7ms
+12-19 16:17:45.821 W/Looper  (  560): Slow dispatch took 114ms android.fg h=android.os.Handler c=com.android.server.wm.ActivityMetricsLogger$$ExternalSyntheticLambda0@8d49184 m=0
+12-19 16:17:45.855 W/Looper  ( 2565): Drained
+12-19 16:17:45.954 E/SurfaceSyncGroup(22312): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[com.example.oblivion/com.example.oblivion.MainActivity]#0) as ready
+12-19 16:17:45.991 E/OpenGLRenderer(22312): Unable to match the desired swap behavior.
+12-19 16:17:46.049 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22363 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:46.257 D/TextRenderer(22312): Shaders compiled and linked (program=3)
+12-19 16:17:46.259 I/TextRenderer(22312): Text shader program=3 compiled
+12-19 16:17:46.260 I/TextRenderer(22312): Loading font: fonts/KingthingsPetrockLight.ttf via AAssetManager
+12-19 16:17:46.268 I/wpa_supplicant(  772): wlan0: CTRL-EVENT-BEACON-LOSS
+12-19 16:17:46.273 I/TextRenderer(22312): Font asset opened successfully
+12-19 16:17:46.283 I/TextRenderer(22312): Font data size: 29416 bytes
+12-19 16:17:46.286 I/TextRenderer(22312): Font loaded successfully: 29416 bytes
+12-19 16:17:46.287 I/TextRenderer(22312): Creating font texture atlas (512 x 512)
+12-19 16:17:46.287 I/TextRenderer(22312): stb_truetype font initialized successfully
+12-19 16:17:46.371 I/TextRenderer(22312): Font texture atlas created successfully with 95 glyphs cached
+12-19 16:17:46.373 I/TextRenderer(22312): TextRenderer initialized successfully (core; CJK fonts deferred)
+12-19 16:17:46.373 D/TextRenderer(22312): TextRenderer screen size set to 1920 x 1200
+12-19 16:17:46.373 I/Renderer(22312): TextRenderer initialized successfully with size 1920x1200 (CJK sync=0)
+12-19 16:17:46.374 I/Renderer(22312): Creating UISystem...
+12-19 16:17:46.375 I/UISystem(22312): UISystem initialized
+12-19 16:17:46.376 I/UISystem(22312): UISystem screen size set to 1920x1200
+12-19 16:17:46.376 I/Renderer(22312): UISystem initialized successfully (Phase 9 UI Framework ready)
+12-19 16:17:46.376 I/Renderer(22312): Creating ResponsiveUIManager...
+12-19 16:17:46.380 I/Renderer(22312): ResponsiveUIManager initialized successfully
+12-19 16:17:46.380 I/Renderer(22312): Creating UIFloatingText...
+12-19 16:17:46.383 I/Renderer(22312): UIFloatingText initialized successfully
+12-19 16:17:46.383 I/Renderer(22312): SubtitleSystem initialized successfully
+12-19 16:17:46.383 I/Renderer(22312): Creating AnimationSubscriber...
+12-19 16:17:46.384 I/Renderer(22312): AnimationSubscriber created successfully
+12-19 16:17:46.384 I/Renderer(22312): Creating AudioSubscriber...
+12-19 16:17:46.385 I/Renderer(22312): AudioSubscriber created successfully
+12-19 16:17:46.385 I/Renderer(22312): Creating AssetManager...
+12-19 16:17:46.386 D/AssetManager(22312): === AssetManager initialization ===
+12-19 16:17:46.386 D/AssetManager(22312): AssetManager initialized successfully
+12-19 16:17:46.386 D/AssetManager(22312): Cache limit: 500 MB
+12-19 16:17:46.387 I/Renderer(22312): AssetManager initialized successfully
+12-19 16:17:46.387 I/Renderer(22312): Creating SkyWeatherSystem...
+12-19 16:17:46.387 I/SkyWeather(22312): SkyWeatherSystem initialized
+12-19 16:17:46.390 I/Renderer(22312): SkyWeatherSystem initialized
+12-19 16:17:46.390 I/Renderer(22312): InitSync: usable data path; launcher deferred, title screen sync
+12-19 16:17:46.391 D/LoadingScreen(22312): LoadingScreen created
+12-19 16:17:46.392 D/TextureLoader(22312): Loading texture: textures/ui/loading_background.png
+12-19 16:17:46.392 E/TextureLoader(22312): Failed to open asset: textures/ui/loading_background.png
+12-19 16:17:46.392 D/TextureLoader(22312): Loading texture: textures/ui/loading_symbol.png
+12-19 16:17:46.395 E/TextureLoader(22312): Failed to open asset: textures/ui/loading_symbol.png
+12-19 16:17:46.395 D/TextureLoader(22312): Loading texture: textures/ui/load_in_game_default.png
+12-19 16:17:46.395 E/TextureLoader(22312): Failed to open asset: textures/ui/load_in_game_default.png
+12-19 16:17:46.397 W/LoadingScreen(22312): loading_background.png not found - loading screen will use solid colour
+12-19 16:17:46.397 W/LoadingScreen(22312): loading_symbol.png not found - loading screen will skip symbol animation
+12-19 16:17:46.397 W/LoadingScreen(22312): load_in_game_default.png not found - loading screen will skip default overlay
+12-19 16:17:46.397 I/LoadingScreen(22312): LoadingScreen textures loaded (bg=0, symbol=0, default=0)
+12-19 16:17:46.397 I/LoadingScreen(22312): LoadingScreen initialized
+12-19 16:17:46.398 I/Renderer(22312): LoadingScreen initialized
+12-19 16:17:46.398 D/TitleScreen(22312): TitleScreen created (Oblivion Authentic Edition)
+12-19 16:17:46.417 D/StatusBarIconController( 2565): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-19 16:17:46.419 I/Choreographer( 2565): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:46.435 W/ActivityTaskManager(  560): Launch timeout has expired, giving up wake lock!
+12-19 16:17:46.574 D/EGL_emulation( 2565): app_time_stats: avg=7041.53ms min=7041.53ms max=7041.53ms count=1
+12-19 16:17:46.812 W/WindowOnBackDispatcher( 2565): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c151832
+12-19 16:17:46.820 W/InputManager-JNI(  560): Input channel object '88a2b87 Splash Screen com.example.oblivion (client)' was disposed without first being removed with the input manager!
+12-19 16:17:46.835 D/CoreBackPreview(  560): Window{88a2b87 u0 Splash Screen com.example.oblivion EXITING}: Setting back callback null
+12-19 16:17:46.862 D/OneSearchSuggestProvider( 1034): Shut down the binder channel
+12-19 16:17:46.964 I/ImeTracker( 1034): com.google.android.apps.nexuslauncher:37faef81: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 16:17:46.971 I/ImeTracker(  560): com.google.android.apps.nexuslauncher:37faef81: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 16:17:47.246 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22368 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:47.371 W/Looper  (  560): Slow dispatch took 363ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c7b4029 m=0
+12-19 16:17:47.381 W/Looper  (  560): Slow delivery took 275ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c7b4029 m=0
+12-19 16:17:47.867 I/InputDispatcher(  560): 64c4d3e com.example.oblivion/com.example.oblivion.MainActivity (server) spent 2096ms processing FocusEvent(hasFocus=true)
+12-19 16:17:47.878 I/Choreographer(22312): Skipped 208 frames!  The application may be doing too much work on its main thread.
+12-19 16:17:47.903 I/OpenGLRenderer(22312): Davey! duration=6766ms; Flags=1, FrameTimelineVsyncId=563139, IntendedVsync=28275767055734, Vsync=28279167055598, InputEventId=0, HandleInputStart=28279180235000, AnimationStart=28279180323600, PerformTraversalsStart=28279181018600, DrawStart=28280795299300, FrameDeadline=28275783722400, FrameInterval=28279173184900, FrameStartTime=16666666, SyncQueued=28280826914800, SyncStart=28280918917400, IssueDrawCommandsStart=28281022766300, SwapBuffers=28281968131500, FrameCompleted=28282625873200, DequeueBufferDuration=541971900, QueueBufferDuration=2319800, GpuCompleted=28282120263100, SwapBuffersCompleted=28282625873200, DisplayPresentTime=0, CommandSubmissionCompleted=28281968131500,
+12-19 16:17:47.963 D/CompatibilityChangeReporter(  560): Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-19 16:17:47.963 I/ImeTracker(  560): com.example.oblivion:697219ed: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 16:17:47.965 I/ImeTracker(  560): com.example.oblivion:697219ed: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 16:17:47.990 I/GoogleInputMethodService( 1314): GoogleInputMethodService.onFinishInput():3227
+12-19 16:17:47.995 I/GoogleInputMethodService( 1314): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-19 16:17:47.995 I/GoogleInputMethodService( 1314): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.oblivion fieldId=0 fieldName=null extras=null}, false)
+12-19 16:17:47.996 I/GoogleInputMethodService( 1314): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 16:17:48.007 I/GoogleInputMethodService( 1314): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 16:17:48.028 D/KeyguardService( 2565): setOccluded(true)
+12-19 16:17:48.029 D/KeyguardViewMediator( 2565): setOccluded(true)
+12-19 16:17:48.054 W/ProcessStats(  560): Tracking association SourceState{f5711e0 com.google.android.gms.persistent/10128 BFgs #16029} whose proc state 4 is better than process ProcessState{d07de8f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 8 (264 skipped)
+12-19 16:17:48.056 W/Looper  (  560): Drained
+12-19 16:17:48.060 D/KeyguardViewMediator( 2565): handleSetOccluded(true)
+12-19 16:17:48.072 D/CentralSurfaces( 2565): Received new disable state: enaihbcrso.qingr (unchanged)
+12-19 16:17:48.119 I/FontLog ( 2588): Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-19 16:17:48.120 I/FontLog ( 2588): Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-19 16:17:48.129 I/FontLog ( 2588): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-19 16:17:48.231 I/FontLog ( 2588): Pulling font file for id = 44, cache size = 5 [CONTEXT service_id=132 ]
+12-19 16:17:48.247 D/TitleScreen(22312): === rebuildMenuLayout called, buttons=6, screen=1920x1080 ===
+12-19 16:17:48.248 I/TitleScreen(22312): Menu hit layout (screen 1920x1080): startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-19 16:17:48.248 I/TitleScreen(22312): Menu hit rect [0] 'Continue': x=[436.8..595.5] y=[799.7..897.6]
+12-19 16:17:48.248 I/TitleScreen(22312): Menu hit rect [1] 'New': x=[676.6..751.4] y=[799.7..897.6]
+12-19 16:17:48.248 I/TitleScreen(22312): Menu hit rect [2] 'Load': x=[832.4..914.7] y=[799.7..897.6]
+12-19 16:17:48.250 I/TitleScreen(22312): Menu hit rect [3] 'Options': x=[995.7..1130.5] y=[799.7..897.6]
+12-19 16:17:48.252 I/TitleScreen(22312): Menu hit rect [4] 'Credits': x=[1211.5..1333.0] y=[799.7..897.6]
+12-19 16:17:48.253 I/TitleScreen(22312): Menu hit rect [5] 'Exit': x=[1414.0..1483.2] y=[799.7..897.6]
+12-19 16:17:48.254 D/TitleScreen(22312): Menu row: startX=436.8 baselineY=876.1 scale=1.6986 gap=81.0 cap=54.4
+12-19 16:17:48.256 I/FontLog ( 2588): Pulling font file for id = 44, cache size = 5 [CONTEXT service_id=132 ]
+12-19 16:17:48.257 D/TextureLoader(22312): Loading texture: textures/ui/loading_background.png
+12-19 16:17:48.258 E/TextureLoader(22312): Failed to open asset: textures/ui/loading_background.png
+12-19 16:17:48.258 D/TextureLoader(22312): Loading texture: textures/ui/tes_oblivion_logo_final.png
+12-19 16:17:48.261 E/TextureLoader(22312): Failed to open asset: textures/ui/tes_oblivion_logo_final.png
+12-19 16:17:48.261 D/TextureLoader(22312): Loading texture: textures/ui/tes_oblivion_logo_bink.png
+12-19 16:17:48.261 E/TextureLoader(22312): Failed to open asset: textures/ui/tes_oblivion_logo_bink.png
+12-19 16:17:48.262 D/TextureLoader(22312): Loading texture: textures/ui/load_in_game_default.png
+12-19 16:17:48.264 E/TextureLoader(22312): Failed to open asset: textures/ui/load_in_game_default.png
+12-19 16:17:48.265 D/TextureLoader(22312): Loading texture: textures/ui/dialog_selection_full.png
+12-19 16:17:48.265 E/TextureLoader(22312): Failed to open asset: textures/ui/dialog_selection_full.png
+12-19 16:17:48.265 D/TextureLoader(22312): Loading texture: textures/ui/dialog_selection_cut.png
+12-19 16:17:48.265 E/TextureLoader(22312): Failed to open asset: textures/ui/dialog_selection_cut.png
+12-19 16:17:48.268 I/TitleScreen(22312): TitleScreen textures: bg=0 logo=0 logoBink=0 vignette=0 selectBar=0 selectCut=0
+12-19 16:17:48.269 D/BinkVideoPlayer(22312): BinkVideoPlayer created
+12-19 16:17:48.271 I/TitleScreen(22312): BinkVideoPlayer not initialized, skipping intro video
+12-19 16:17:48.271 I/TitleScreen(22312): TitleScreen initialized (Oblivion Authentic) - skipping to MENU
+12-19 16:17:48.272 I/TextRenderer(22312): Loading Oblivion font: fnt=fonts/kingthings_regular.fnt png=fonts/kingthings_regular_0_lod_a.png type=2
+12-19 16:17:48.272 I/TextRenderer(22312):   fontSize=28.0 texName='Kingthings_Regular_0_Lod_A'
+12-19 16:17:48.272 I/TextRenderer(22312):   Parsed 141 glyph records (offset 296, stride 56)
+12-19 16:17:48.278 I/TextRenderer(22312):   Loaded 142 glyphs
+12-19 16:17:48.289 I/TextRenderer(22312):   Atlas: 512x512 (requested RGBA8)
+12-19 16:17:48.292 I/TextRenderer(22312):   Ink: rgb=30643 alpha=30570 -> sample alpha
+12-19 16:17:48.293 I/TextRenderer(22312):   Baseline: cap rows=24 (141 glyphs measured)
+12-19 16:17:48.316 I/TextRenderer(22312): Oblivion font loaded: type=2 texId=2 glyphs=142
+12-19 16:17:48.316 D/TextRenderer(22312): Active font set to 2 (Kingthings Regular)
+12-19 16:17:48.316 I/Renderer(22312): Oblivion fonts loaded for title screen
+12-19 16:17:48.317 I/Renderer(22312): All game systems initialized
+12-19 16:17:48.317 I/Renderer(22312): initGameSystemsSync() completed
+12-19 16:17:48.317 I/Renderer(22312): Step 3: Initializing RetroFilter FBO/RBO (sync)
+12-19 16:17:48.317 I/RetroFilter(22312): RetroFilter constructor called
+12-19 16:17:48.317 I/RetroFilter(22312): ===== RetroFilter::initializeFramebuffers(1920, 1200) =====
+12-19 16:17:48.317 I/RetroFilter(22312): Resolution: FULL (1920x1200)
+12-19 16:17:48.318 I/RetroFilter(22312): Screen resolution: 1920x1200
+12-19 16:17:48.319 I/RetroFilter(22312): Scene resolution: 1920x1200 (initial: FULL_RES)
+12-19 16:17:48.319 I/RetroFilter(22312): Creating framebuffers...
+12-19 16:17:48.319 I/RetroFilter(22312): Creating framebuffers (scene: 1920x1200)
+12-19 16:17:48.331 D/EGL_emulation( 2565): app_time_stats: avg=585.25ms min=94.84ms max=1468.08ms count=3
+12-19 16:17:48.416 I/RetroFilter(22312): Scene FBO created successfully (ID: 1)
+12-19 16:17:48.467 I/RetroFilter(22312): Work FBO1 created successfully (ID: 3)
+12-19 16:17:48.484 I/RetroFilter(22312): Work FBO2 created successfully (ID: 4)
+12-19 16:17:48.484 I/Renderer(22312): StartupDeferred queued 18 job(s); cap=1 job/frame firstFrameSkipped=1
+12-19 16:17:48.644 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22374 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:48.746 I/LocalizationManager(22312): Loaded 28686 JPWiki entries from localization/jpwiki_localization.tsv (gmst=723 book=640 info=19179 dial=3474 qst=249 full=4421)
+12-19 16:17:48.748 I/LocalizationManager(22312): LocalizationManager JPWiki data loaded (deferred): 723 game settings
+12-19 16:17:48.748 I/Renderer(22312): InitDeferred job 1/18 'localization.jpwiki' took 263.8 ms
+12-19 16:17:48.834 I/TextRenderer(22312): CJK font loaded: fonts/SAIMOJI_Hokkyoku.ttf (4380648 bytes)
+12-19 16:17:48.958 I/TextRenderer(22312): CJK font loaded: fonts/TKaisho-GT01.ttc (7983296 bytes)
+12-19 16:17:48.958 I/TextRenderer(22312): TextRenderer CJK fonts loaded (deferred)
+12-19 16:17:48.958 I/Renderer(22312): InitDeferred job 2/18 'text.cjkFonts' took 209.9 ms
+12-19 16:17:48.958 D/Renderer(22312): LauncherScreen created (Oblivion Authentic Launcher)
+12-19 16:17:48.959 D/TextureLoader(22312): Loading texture: textures/ui/loading_background.png
+12-19 16:17:48.959 E/TextureLoader(22312): Failed to open asset: textures/ui/loading_background.png
+12-19 16:17:48.959 D/TextureLoader(22312): Loading texture: textures/ui/tes_oblivion_logo_final.png
+12-19 16:17:48.960 E/TextureLoader(22312): Failed to open asset: textures/ui/tes_oblivion_logo_final.png
+12-19 16:17:48.960 I/Renderer(22312): Launcher textures loaded
+12-19 16:17:48.960 I/Renderer(22312): LauncherScreen initialized
+12-19 16:17:48.960 I/Renderer(22312): LauncherScreen initialized
+12-19 16:17:48.960 I/Renderer(22312): InitDeferred job 3/18 'ui.launcher' took 1.8 ms
+12-19 16:17:48.960 I/RetroFilter(22312): ===== RetroFilter::initializeShadersAndQuad() =====
+12-19 16:17:48.961 I/RetroFilter(22312): Creating shaders...
+12-19 16:17:48.961 I/RetroFilter(22312): Creating retro filter shaders
+12-19 16:17:48.961 D/ShaderProgram(22312): === Starting shader compilation ===
+12-19 16:17:48.977 D/ShaderProgram(22312): Created shader program: 21
+12-19 16:17:48.981 D/ShaderProgram(22312): Shader program linked successfully: 21
+12-19 16:17:48.983 I/RetroFilter(22312): Scanline shader created
+12-19 16:17:48.983 D/ShaderProgram(22312): === Starting shader compilation ===
+12-19 16:17:48.986 D/ShaderProgram(22312): Created shader program: 24
+12-19 16:17:48.989 D/ShaderProgram(22312): Shader program linked successfully: 24
+12-19 16:17:48.990 I/RetroFilter(22312): Pixelation shader created
+12-19 16:17:48.990 D/ShaderProgram(22312): === Starting shader compilation ===
+12-19 16:17:48.993 D/ShaderProgram(22312): Created shader program: 27
+12-19 16:17:48.998 D/ShaderProgram(22312): Shader program linked successfully: 27
+12-19 16:17:48.998 I/RetroFilter(22312): Color reduction shader created
+12-19 16:17:48.998 D/ShaderProgram(22312): === Starting shader compilation ===
+12-19 16:17:49.000 D/ShaderProgram(22312): Created shader program: 30
+12-19 16:17:49.006 D/ShaderProgram(22312): Shader program linked successfully: 30
+12-19 16:17:49.006 I/RetroFilter(22312): Distortion shader created
+12-19 16:17:49.006 D/ShaderProgram(22312): === Starting shader compilation ===
+12-19 16:17:49.008 D/ShaderProgram(22312): Created shader program: 33
+12-19 16:17:49.014 D/ShaderProgram(22312): Shader program linked successfully: 33
+12-19 16:17:49.014 I/RetroFilter(22312): Grain shader created
+12-19 16:17:49.014 D/ShaderProgram(22312): === Starting shader compilation ===
+12-19 16:17:49.016 D/ShaderProgram(22312): Created shader program: 36
+12-19 16:17:49.019 D/ShaderProgram(22312): Shader program linked successfully: 36
+12-19 16:17:49.019 I/RetroFilter(22312): Composite shader created
+12-19 16:17:49.020 I/RetroFilter(22312): All shaders created successfully
+12-19 16:17:49.020 I/RetroFilter(22312): Creating quad mesh...
+12-19 16:17:49.020 I/RetroFilter(22312): Creating fullscreen quad mesh
+12-19 16:17:49.021 I/RetroFilter(22312): Quad mesh created (VAO: 3, VBO: 5)
+12-19 16:17:49.021 I/RetroFilter(22312): ===== RetroFilter shaders/quad initialized successfully =====
+12-19 16:17:49.021 I/Renderer(22312): InitDeferred job 4/18 'retro.filterShaders' took 60.9 ms
+12-19 16:17:49.022 I/TextRenderer(22312): Loading Oblivion font: fnt=fonts/daedric_font.fnt png=fonts/daedric_font_0_lod_a.png type=1
+12-19 16:17:49.022 I/TextRenderer(22312):   fontSize=55.0 texName='daedric_font_0_Lod_A'
+12-19 16:17:49.024 I/TextRenderer(22312):   Parsed 56 glyph records (offset 296, stride 56)
+12-19 16:17:49.024 I/TextRenderer(22312):   Loaded 57 glyphs
+12-19 16:17:49.028 I/TextRenderer(22312):   Atlas: 512x512 (requested RGBA8)
+12-19 16:17:49.029 I/TextRenderer(22312):   Ink: rgb=28894 alpha=30766 -> sample alpha
+12-19 16:17:49.029 I/TextRenderer(22312):   Baseline: cap rows=44 (48 glyphs measured)
+12-19 16:17:49.031 I/TextRenderer(22312): Oblivion font loaded: type=1 texId=6 glyphs=57
+12-19 16:17:49.032 I/TextRenderer(22312): Loading Oblivion font: fnt=fonts/kingthings_shadowed.fnt png=fonts/kingthings_shadowed_0_lod_a.png type=3
+12-19 16:17:49.032 I/TextRenderer(22312):   fontSize=35.0 texName='Kingthings_Shadowed_0_Lod_A'
+12-19 16:17:49.032 I/TextRenderer(22312):   Parsed 141 glyph records (offset 296, stride 56)
+12-19 16:17:49.032 I/TextRenderer(22312):   Loaded 142 glyphs
+12-19 16:17:49.037 I/TextRenderer(22312):   Atlas: 512x512 (requested RGBA8)
+12-19 16:17:49.038 I/TextRenderer(22312):   Ink: rgb=31418 alpha=82044 -> sample RGB
+12-19 16:17:49.038 I/TextRenderer(22312):   Baseline: cap rows=29 (141 glyphs measured)
+12-19 16:17:49.043 I/TextRenderer(22312): Oblivion font loaded: type=3 texId=7 glyphs=142
+12-19 16:17:49.043 I/Renderer(22312): InitDeferred job 5/18 'ui.fontsA' took 21.2 ms
+12-19 16:17:49.043 I/TextRenderer(22312): Loading Oblivion font: fnt=fonts/handwritten.fnt png=fonts/handwritten_0_lod_a.png type=4
+12-19 16:17:49.043 I/TextRenderer(22312):   fontSize=57.0 texName='Handwritten_0_Lod_A'
+12-19 16:17:49.044 I/TextRenderer(22312):   Parsed 140 glyph records (offset 296, stride 56)
+12-19 16:17:49.045 I/TextRenderer(22312):   Loaded 141 glyphs
+12-19 16:17:49.050 I/TextRenderer(22312):   Atlas: 512x512 (requested RGBA8)
+12-19 16:17:49.051 I/TextRenderer(22312):   Ink: rgb=43303 alpha=33988 -> sample alpha
+12-19 16:17:49.051 I/TextRenderer(22312):   Baseline: cap rows=34 (140 glyphs measured)
+12-19 16:17:49.054 I/TextRenderer(22312): Oblivion font loaded: type=4 texId=8 glyphs=141
+12-19 16:17:49.055 I/TextRenderer(22312): Loading Oblivion font: fnt=fonts/tahoma_bold_small.fnt png=fonts/tahoma_bold_small_0_lod_a.png type=5
+12-19 16:17:49.055 I/TextRenderer(22312):   fontSize=22.0 texName='Tahoma_Bold_Small_0_Lod_A'
+12-19 16:17:49.056 I/TextRenderer(22312):   Parsed 141 glyph records (offset 296, stride 56)
+12-19 16:17:49.056 I/TextRenderer(22312):   Loaded 142 glyphs
+12-19 16:17:49.058 I/TextRenderer(22312):   Atlas: 256x256 (requested RGBA8)
+12-19 16:17:49.059 I/TextRenderer(22312):   Ink: rgb=19667 alpha=19667 -> sample alpha
+12-19 16:17:49.059 I/TextRenderer(22312):   Baseline: cap rows=16 (141 glyphs measured)
+12-19 16:17:49.063 I/TextRenderer(22312): Oblivion font loaded: type=5 texId=9 glyphs=142
+12-19 16:17:49.063 I/Renderer(22312): InitDeferred job 6/18 'ui.fontsB' took 20.2 ms
+12-19 16:17:49.063 I/Renderer(22312): InitDeferred core.gameManagers start
+12-19 16:17:49.064 I/Renderer(22312): Creating NpcManager...
+12-19 16:17:49.064 D/NpcManager(22312): NpcManager created
+12-19 16:17:49.065 I/NpcManager(22312): NpcManager initialized
+12-19 16:17:49.065 I/Renderer(22312): NpcManager initialized successfully
+12-19 16:17:49.065 I/Renderer(22312): Creating WorldManager...
+12-19 16:17:49.065 I/Renderer(22312): Calling WorldManager::initialize() with managers...
+12-19 16:17:49.065 I/WorldManager(22312): WorldManager initializing...
+12-19 16:17:49.065 D/Cell    (22312): CellManager initialized
+12-19 16:17:49.066 D/CellTransitionManager(22312): CellTransitionManager created
+12-19 16:17:49.066 I/CellTransitionManager(22312): CellTransitionManager initialized
+12-19 16:17:49.067 I/WorldManager(22312): CellTransitionManager initialized
+12-19 16:17:49.067 D/DoorManager(22312): DoorManager created
+12-19 16:17:49.067 I/DoorManager(22312): DoorManager initialized with WorldManager
+12-19 16:17:49.068 I/WorldManager(22312): DoorManager initialized
+12-19 16:17:49.068 I/Cell    (22312): Loading cell: TestCell_0_0 (ID: 5, Coord: 0,0)
+12-19 16:17:49.068 D/Cell    (22312): Flat terrain heightmap created for cell 5
+12-19 16:17:49.068 I/Cell    (22312): Cell loaded successfully: TestCell_0_0 (Memory: 1.00 MB)
+12-19 16:17:49.069 D/NpcManager(22312): getNpcsForCell: Cell=5 returned 0 NPCs
+12-19 16:17:49.069 D/WorldManager(22312): Cell 5 (0, 0) loaded with 0 NPCs
+12-19 16:17:49.069 D/DoorManager(22312): Door registered: ID=1000, Name=Door to East, Cell 0x00000000 -> 0x00000002
+12-19 16:17:49.069 D/DoorManager(22312): Door registered: ID=1001, Name=Door to North, Cell 0x00000000 -> 0x00000005
+12-19 16:17:49.071 D/DoorManager(22312): Door registered: ID=1002, Name=Door to South, Cell 0x00000000 -> 0x00000008
+12-19 16:17:49.072 I/WorldManager(22312): Test doors registered: 3 doors
+12-19 16:17:49.072 I/WorldManager(22312): Test cells initialized: 9 cells
+12-19 16:17:49.073 I/WorldManager(22312): WorldManager initialized: 9 cells created
+12-19 16:17:49.073 I/Renderer(22312): WorldManager initialized successfully
+12-19 16:17:49.073 I/Renderer(22312): Creating ObjectPlacer...
+12-19 16:17:49.073 I/ObjectPlacer(22312): ObjectPlacer initialized
+12-19 16:17:49.073 I/Renderer(22312): ObjectPlacer initialized successfully
+12-19 16:17:49.074 D/QuestManager(22312): QuestManager created
+12-19 16:17:49.074 I/QuestManager(22312): QuestManager initialized with NpcManager
+12-19 16:17:49.074 D/SpellManager(22312): SpellManager created
+12-19 16:17:49.076 I/SpellManager(22312): SpellManager initialized with NpcManager (CheatManager: not available)
+12-19 16:17:49.077 D/NavMeshManager(22312): NavMeshManager created
+12-19 16:17:49.077 D/NavMeshManager(22312): AIScheduler created
+12-19 16:17:49.077 D/PlayerController(22312): PlayerController created
+12-19 16:17:49.077 I/PlayerController(22312): PlayerController initialized (InventoryManager: not available)
+12-19 16:17:49.077 I/Renderer(22312): PlayerController initialized successfully
+12-19 16:17:49.077 I/Renderer(22312): Creating WorldLoader...
+12-19 16:17:49.077 I/WorldLoader(22312): WorldLoader initialized
+12-19 16:17:49.077 I/Renderer(22312): WorldLoader initialized successfully
+12-19 16:17:49.078 I/Renderer(22312): Camera initialized
+12-19 16:17:49.078 D/InventoryManager(22312): InventoryManager created
+12-19 16:17:49.078 D/Inventory(22312): Inventory created with 60 slots
+12-19 16:17:49.078 I/InventoryManager(22312): Test items created: 22 items registered (including 10 books)
+12-19 16:17:49.078 D/Inventory(22312): Added item Iron Sword to slot 0 (qty: 1)
+12-19 16:17:49.080 D/Inventory(22312): Added item Health Potion to slot 1 (qty: 5)
+12-19 16:17:49.082 D/Inventory(22312): Added item Lockpick to slot 2 (qty: 3)
+12-19 16:17:49.082 D/Inventory(22312): Added item The Elder Scrolls to slot 3 (qty: 1)
+12-19 16:17:49.082 D/Inventory(22312): Added item Nerevar Moon-and-Star to slot 4 (qty: 1)
+12-19 16:17:49.082 I/InventoryManager(22312): Test items added to player inventory (including 2 books)
+12-19 16:17:49.082 I/InventoryManager(22312): InventoryManager initialized
+12-19 16:17:49.082 I/Renderer(22312): InventoryManager initialized successfully
+12-19 16:17:49.083 D/DialogueManager(22312): DialogueManager created
+12-19 16:17:49.083 I/Renderer(22312): DialogueManager initialized successfully
+12-19 16:17:49.083 I/Renderer(22312): BookReader initialized successfully
+12-19 16:17:49.083 D/InventoryManager(22312): QuestStageManager created
+12-19 16:17:49.084 D/CombatManager(22312): QuestObjectiveTracker created
+12-19 16:17:49.084 D/QuestRewards(22312): QuestRewardManager created
+12-19 16:17:49.084 D/PlayerController(22312): QuestFlowController created
+12-19 16:17:49.084 I/Renderer(22312): QuestFlowController initialized successfully
+12-19 16:17:49.084 I/AlchemySystem(22312): AlchemySystem initialized
+12-19 16:17:49.084 I/Renderer(22312): AlchemySystem initialized successfully
+12-19 16:17:49.084 I/EnchantSystem(22312): === EnchantingSystem Initializing ===
+12-19 16:17:49.085 D/EnchantSystem(22312): EnchantingSystem state loaded
+12-19 16:17:49.085 I/EnchantSystem(22312): === EnchantingSystem Initialized ===
+12-19 16:17:49.086 I/Renderer(22312): EnchantingSystem initialized successfully
+12-19 16:17:49.086 D/InventoryUI(22312): InventoryUI created
+12-19 16:17:49.086 I/InventoryUI(22312): InventoryUI initialized
+12-19 16:17:49.086 I/Renderer(22312): InventoryUI initialized successfully
+12-19 16:17:49.086 D/PerformanceMonitor(22312): PerformanceMonitor created
+12-19 16:17:49.087 I/PerformanceMonitor(22312): PerformanceMonitor initializing
+12-19 16:17:49.087 D/PerformanceMonitor(22312): FrameTimer created
+12-19 16:17:49.087 D/PerformanceMonitor(22312): MemoryProfiler created
+12-19 16:17:49.088 I/PerformanceMonitor(22312): PerformanceMonitor initialized successfully
+12-19 16:17:49.088 I/Renderer(22312): PerformanceMonitor initialized
+12-19 16:17:49.088 I/SaveSlotManager(22312): SaveSlotManager initialized with 0 used slots
+12-19 16:17:49.088 I/AutoSave(22312): AutoSave initialized (event-only mode)
+12-19 16:17:49.088 I/QuestManager(22312): SaveManager initialized (binary format v5)
+12-19 16:17:49.089 I/Renderer(22312): SaveManager initialized
+12-19 16:17:49.089 I/Renderer(22312): Found 12 save slots
+12-19 16:17:49.089 I/Renderer(22312): InitDeferred job 7/18 'core.gameManagers' took 25.8 ms
+12-19 16:17:49.089 I/Renderer(22312): bInvalidateOlderFiles=1 (loose vs BSA priority)
+12-19 16:17:49.090 I/Renderer(22312): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 16:17:49.090 D/AssetManager(22312): Loading BSA archive: Oblivion - Meshes.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa)
+12-19 16:17:49.148 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa
+12-19 16:17:49.148 D/BSAReader(22312):   Version: 0x67, Folders: 524, Files: 20182
+12-19 16:17:49.148 D/BSAReader(22312):   ArchiveFlags: 0x00000787, Compressed: YES
+12-19 16:17:49.149 D/BSAReader(22312):   FolderNameLength: 15924, FileNameLength: 396723
+12-19 16:17:49.149 D/AssetManager(22312): BSA archive loaded: Oblivion - Meshes.bsa (20182 files, compressed=yes)
+12-19 16:17:49.149 I/Renderer(22312):   [OK] Loaded BSA: Oblivion - Meshes.bsa
+12-19 16:17:49.151 D/AssetManager(22312): Loading BSA archive: Oblivion - Textures - Compressed.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa)
+12-19 16:17:49.195 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa
+12-19 16:17:49.195 D/BSAReader(22312):   Version: 0x67, Folders: 1090, Files: 18040
+12-19 16:17:49.195 D/BSAReader(22312):   ArchiveFlags: 0x00000707, Compressed: YES
+12-19 16:17:49.195 D/BSAReader(22312):   FolderNameLength: 41054, FileNameLength: 338399
+12-19 16:17:49.196 D/AssetManager(22312): BSA archive loaded: Oblivion - Textures - Compressed.bsa (18040 files, compressed=yes)
+12-19 16:17:49.196 I/Renderer(22312):   [OK] Loaded BSA: Oblivion - Textures - Compressed.bsa
+12-19 16:17:49.196 D/AssetManager(22312): Loading BSA archive: Oblivion - Sounds.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa)
+12-19 16:17:49.202 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa
+12-19 16:17:49.202 D/BSAReader(22312):   Version: 0x67, Folders: 376, Files: 1533
+12-19 16:17:49.202 D/BSAReader(22312):   ArchiveFlags: 0x00000713, Compressed: NO
+12-19 16:17:49.203 D/BSAReader(22312):   FolderNameLength: 10996, FileNameLength: 36261
+12-19 16:17:49.203 D/AssetManager(22312): BSA archive loaded: Oblivion - Sounds.bsa (1533 files, compressed=no)
+12-19 16:17:49.203 I/Renderer(22312):   [OK] Loaded BSA: Oblivion - Sounds.bsa
+12-19 16:17:49.203 D/AssetManager(22312): Loading BSA archive: Oblivion - Voices1.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa)
+12-19 16:17:49.296 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa
+12-19 16:17:49.297 D/BSAReader(22312):   Version: 0x67, Folders: 6, Files: 33198
+12-19 16:17:49.297 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.298 D/BSAReader(22312):   FolderNameLength: 213, FileNameLength: 1271025
+12-19 16:17:49.298 D/AssetManager(22312): BSA archive loaded: Oblivion - Voices1.bsa (33198 files, compressed=no)
+12-19 16:17:49.298 I/Renderer(22312):   [OK] Loaded BSA: Oblivion - Voices1.bsa
+12-19 16:17:49.298 D/AssetManager(22312): Loading BSA archive: Oblivion - Voices2.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa)
+12-19 16:17:49.336 I/netd    (  362): setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.16ms>
+12-19 16:17:49.336 I/netd    (  362): setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.04ms>
+12-19 16:17:49.337 I/netd    (  362): setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.05ms>
+12-19 16:17:49.337 I/netd    (  362): setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.08ms>
+12-19 16:17:49.416 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa
+12-19 16:17:49.416 D/BSAReader(22312):   Version: 0x67, Folders: 6, Files: 44582
+12-19 16:17:49.416 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.417 D/BSAReader(22312):   FolderNameLength: 208, FileNameLength: 1695932
+12-19 16:17:49.417 D/AssetManager(22312): BSA archive loaded: Oblivion - Voices2.bsa (44582 files, compressed=no)
+12-19 16:17:49.419 I/Renderer(22312):   [OK] Loaded BSA: Oblivion - Voices2.bsa
+12-19 16:17:49.420 D/AssetManager(22312): Loading BSA archive: Oblivion - Misc.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa)
+12-19 16:17:49.421 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa
+12-19 16:17:49.423 D/BSAReader(22312):   Version: 0x67, Folders: 10, Files: 115
+12-19 16:17:49.423 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.423 D/BSAReader(22312):   FolderNameLength: 114, FileNameLength: 2084
+12-19 16:17:49.423 D/AssetManager(22312): BSA archive loaded: Oblivion - Misc.bsa (115 files, compressed=no)
+12-19 16:17:49.423 I/Renderer(22312):   [OK] Loaded BSA: Oblivion - Misc.bsa
+12-19 16:17:49.424 D/AssetManager(22312): Loading BSA archive: DLCShiveringIsles - Meshes.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Meshes.bsa)
+12-19 16:17:49.434 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Meshes.bsa
+12-19 16:17:49.434 D/BSAReader(22312):   Version: 0x67, Folders: 138, Files: 3017
+12-19 16:17:49.434 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.434 D/BSAReader(22312):   FolderNameLength: 3976, FileNameLength: 59326
+12-19 16:17:49.434 D/AssetManager(22312): BSA archive loaded: DLCShiveringIsles - Meshes.bsa (3017 files, compressed=no)
+12-19 16:17:49.435 I/Renderer(22312):   [OK] Loaded BSA: DLCShiveringIsles - Meshes.bsa
+12-19 16:17:49.435 D/AssetManager(22312): Loading BSA archive: DLCShiveringIsles - Textures.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Textures.bsa)
+12-19 16:17:49.441 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Textures.bsa
+12-19 16:17:49.445 D/BSAReader(22312):   Version: 0x67, Folders: 178, Files: 1869
+12-19 16:17:49.445 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.448 D/BSAReader(22312):   FolderNameLength: 5609, FileNameLength: 34099
+12-19 16:17:49.449 D/AssetManager(22312): BSA archive loaded: DLCShiveringIsles - Textures.bsa (1869 files, compressed=no)
+12-19 16:17:49.450 I/Renderer(22312):   [OK] Loaded BSA: DLCShiveringIsles - Textures.bsa
+12-19 16:17:49.450 D/AssetManager(22312): Loading BSA archive: DLCShiveringIsles - Sounds.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Sounds.bsa)
+12-19 16:17:49.452 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Sounds.bsa
+12-19 16:17:49.452 D/BSAReader(22312):   Version: 0x67, Folders: 116, Files: 499
+12-19 16:17:49.452 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.452 D/BSAReader(22312):   FolderNameLength: 3570, FileNameLength: 13385
+12-19 16:17:49.453 D/AssetManager(22312): BSA archive loaded: DLCShiveringIsles - Sounds.bsa (499 files, compressed=no)
+12-19 16:17:49.455 I/Renderer(22312):   [OK] Loaded BSA: DLCShiveringIsles - Sounds.bsa
+12-19 16:17:49.455 D/AssetManager(22312): Loading BSA archive: DLCShiveringIsles - Voices.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Voices.bsa)
+12-19 16:17:49.508 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Voices.bsa
+12-19 16:17:49.512 D/BSAReader(22312):   Version: 0x67, Folders: 15, Files: 19089
+12-19 16:17:49.513 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.513 D/BSAReader(22312):   FolderNameLength: 528, FileNameLength: 767317
+12-19 16:17:49.513 D/AssetManager(22312): BSA archive loaded: DLCShiveringIsles - Voices.bsa (19089 files, compressed=no)
+12-19 16:17:49.513 I/Renderer(22312):   [OK] Loaded BSA: DLCShiveringIsles - Voices.bsa
+12-19 16:17:49.515 D/AssetManager(22312): Loading BSA archive: Knights.bsa (full: /data/user/0/com.example.oblivion/files/data/Knights.bsa)
+12-19 16:17:49.535 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/Knights.bsa
+12-19 16:17:49.536 D/BSAReader(22312):   Version: 0x67, Folders: 66, Files: 4810
+12-19 16:17:49.538 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.538 D/BSAReader(22312):   FolderNameLength: 1901, FileNameLength: 179588
+12-19 16:17:49.538 D/AssetManager(22312): BSA archive loaded: Knights.bsa (4810 files, compressed=no)
+12-19 16:17:49.539 I/Renderer(22312):   [OK] Loaded BSA: Knights.bsa
+12-19 16:17:49.539 D/AssetManager(22312): Loading BSA archive: DLCBattlehornCastle.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCBattlehornCastle.bsa)
+12-19 16:17:49.542 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCBattlehornCastle.bsa
+12-19 16:17:49.545 D/BSAReader(22312):   Version: 0x67, Folders: 15, Files: 388
+12-19 16:17:49.545 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.545 D/BSAReader(22312):   FolderNameLength: 509, FileNameLength: 17451
+12-19 16:17:49.545 D/AssetManager(22312): BSA archive loaded: DLCBattlehornCastle.bsa (388 files, compressed=no)
+12-19 16:17:49.546 I/Renderer(22312):   [OK] Loaded BSA: DLCBattlehornCastle.bsa
+12-19 16:17:49.546 D/AssetManager(22312): Loading BSA archive: DLCFrostcrag.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCFrostcrag.bsa)
+12-19 16:17:49.546 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCFrostcrag.bsa
+12-19 16:17:49.547 D/BSAReader(22312):   Version: 0x67, Folders: 4, Files: 49
+12-19 16:17:49.548 D/BSAReader(22312):   ArchiveFlags: 0x00000707, Compressed: YES
+12-19 16:17:49.551 D/BSAReader(22312):   FolderNameLength: 99, FileNameLength: 1121
+12-19 16:17:49.552 D/AssetManager(22312): BSA archive loaded: DLCFrostcrag.bsa (49 files, compressed=yes)
+12-19 16:17:49.552 I/Renderer(22312):   [OK] Loaded BSA: DLCFrostcrag.bsa
+12-19 16:17:49.552 D/AssetManager(22312): Loading BSA archive: DLCHorseArmor.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCHorseArmor.bsa)
+12-19 16:17:49.555 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCHorseArmor.bsa
+12-19 16:17:49.556 D/BSAReader(22312):   Version: 0x67, Folders: 4, Files: 46
+12-19 16:17:49.556 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.559 D/BSAReader(22312):   FolderNameLength: 115, FileNameLength: 1975
+12-19 16:17:49.559 D/AssetManager(22312): BSA archive loaded: DLCHorseArmor.bsa (46 files, compressed=no)
+12-19 16:17:49.559 I/Renderer(22312):   [OK] Loaded BSA: DLCHorseArmor.bsa
+12-19 16:17:49.559 D/AssetManager(22312): Loading BSA archive: DLCOrrery.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCOrrery.bsa)
+12-19 16:17:49.560 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCOrrery.bsa
+12-19 16:17:49.560 D/BSAReader(22312):   Version: 0x67, Folders: 4, Files: 90
+12-19 16:17:49.562 D/BSAReader(22312):   ArchiveFlags: 0x00000707, Compressed: YES
+12-19 16:17:49.562 D/BSAReader(22312):   FolderNameLength: 97, FileNameLength: 1968
+12-19 16:17:49.562 D/AssetManager(22312): BSA archive loaded: DLCOrrery.bsa (90 files, compressed=yes)
+12-19 16:17:49.563 I/Renderer(22312):   [OK] Loaded BSA: DLCOrrery.bsa
+12-19 16:17:49.563 D/AssetManager(22312): Loading BSA archive: DLCThievesDen.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCThievesDen.bsa)
+12-19 16:17:49.564 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCThievesDen.bsa
+12-19 16:17:49.564 D/BSAReader(22312):   Version: 0x67, Folders: 7, Files: 65
+12-19 16:17:49.564 D/BSAReader(22312):   ArchiveFlags: 0x00000703, Compressed: NO
+12-19 16:17:49.564 D/BSAReader(22312):   FolderNameLength: 267, FileNameLength: 2806
+12-19 16:17:49.566 D/AssetManager(22312): BSA archive loaded: DLCThievesDen.bsa (65 files, compressed=no)
+12-19 16:17:49.567 I/Renderer(22312):   [OK] Loaded BSA: DLCThievesDen.bsa
+12-19 16:17:49.567 D/AssetManager(22312): Loading BSA archive: DLCVileLair.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCVileLair.bsa)
+12-19 16:17:49.567 D/BSAReader(22312): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCVileLair.bsa
+12-19 16:17:49.568 D/BSAReader(22312):   Version: 0x67, Folders: 8, Files: 57
+12-19 16:17:49.568 D/BSAReader(22312):   ArchiveFlags: 0x00000707, Compressed: YES
+12-19 16:17:49.568 D/BSAReader(22312):   FolderNameLength: 239, FileNameLength: 1331
+12-19 16:17:49.568 D/AssetManager(22312): BSA archive loaded: DLCVileLair.bsa (57 files, compressed=yes)
+12-19 16:17:49.568 I/Renderer(22312):   [OK] Loaded BSA: DLCVileLair.bsa
+12-19 16:17:49.569 I/Renderer(22312): Loaded 17 / 17 BSA archives
+12-19 16:17:49.598 I/AssetManager(22312): unsupported extension: .bat (1 files)
+12-19 16:17:49.599 I/AssetManager(22312): unsupported extension: .cmp (56 files)
+12-19 16:17:49.599 I/AssetManager(22312): unsupported extension: .ctl (1 files)
+12-19 16:17:49.599 I/AssetManager(22312): unsupported extension: .egm (154 files)
+12-19 16:17:49.600 I/AssetManager(22312): unsupported extension: .egt (20 files)
+12-19 16:17:49.601 I/AssetManager(22312): unsupported extension: .fim (1 files)
+12-19 16:17:49.601 I/AssetManager(22312): unsupported extension: .html (1 files)
+12-19 16:17:49.601 I/AssetManager(22312): unsupported extension: .ifl (2 files)
+12-19 16:17:49.601 I/AssetManager(22312): unsupported extension: .kf (2457 files)
+12-19 16:17:49.602 I/AssetManager(22312): unsupported extension: .kfm (2 files)
+12-19 16:17:49.602 I/AssetManager(22312): unsupported extension: .obj (3 files)
+12-19 16:17:49.602 I/AssetManager(22312): unsupported extension: .psd (1 files)
+12-19 16:17:49.602 I/AssetManager(22312): unsupported extension: .scc (7 files)
+12-19 16:17:49.603 I/AssetManager(22312): unsupported extension: .spt (139 files)
+12-19 16:17:49.603 I/AssetManager(22312): unsupported extension: .tex (5 files)
+12-19 16:17:49.603 I/AssetManager(22312): unsupported extension: .tri (86 files)
+12-19 16:17:49.603 I/AssetManager(22312): unsupported extension: .txt (72 files)
+12-19 16:17:49.604 I/Renderer(22312): Loading ESM game data (fallback, no plugins.txt)...
+12-19 16:17:49.606 I/AssetManager(22312): Loose plugin Oblivion.esm is 277504985 bytes; waiting 1500 ms for it to settle
+12-19 16:17:49.606 I/Renderer(22312): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-19 16:17:49.606 I/Renderer(22312): Scenario build deferred until game data load completes
+12-19 16:17:49.606 I/Renderer(22312): InitDeferred job 8/18 'gameData.bsaAndScenario' took 516.8 ms
+12-19 16:17:49.606 I/Renderer(22312): InitDeferred ui.panelsA start
+12-19 16:17:49.607 I/Renderer(22312): Creating SpellSelectionPanel...
+12-19 16:17:49.607 I/SpellSelectionPanel(22312): SpellSelectionPanel initialized
+12-19 16:17:49.607 D/SpellSelectionPanel(22312): Empty spell list: placeholder row will be drawn
+12-19 16:17:49.607 D/UISystem(22312): Registered UIComponent: SpellSelectionPanel (id=16) on layer 200
+12-19 16:17:49.608 I/Renderer(22312): SpellSelectionPanel initialized successfully
+12-19 16:17:49.611 I/Renderer(22312): Creating VirtualController...
+12-19 16:17:49.612 I/VirtualController(22312): Initializing virtual controller
+12-19 16:17:49.612 D/VirtualController(22312): Layout calculated: screen=1920x1200 scale=1.11
+12-19 16:17:49.614 I/VirtualController(22312): Virtual controller initialized successfully
+12-19 16:17:49.615 I/Renderer(22312): VirtualController initialized successfully
+12-19 16:17:49.615 I/Renderer(22312): Creating HUD System...
+12-19 16:17:49.616 D/HUDRenderer(22312): HUDRenderer created
+12-19 16:17:49.616 I/PlaceholderAssets(22312): PlaceholderAssets initialized
+12-19 16:17:49.616 I/HUDRenderer(22312): HUDRenderer initialized (screen: 1920x1200)
+12-19 16:17:49.616 I/Renderer(22312): HUDRenderer initialized successfully
+12-19 16:17:49.616 I/Renderer(22312): UIHudCompass initialized successfully
+12-19 16:17:49.617 I/Renderer(22312): UIHudStatusDisplay initialized successfully
+12-19 16:17:49.617 I/Renderer(22312): Crosshair initialized successfully
+12-19 16:17:49.617 I/Renderer(22312): UITargetInfo initialized successfully
+12-19 16:17:49.617 I/Renderer(22312): UIActiveEffects initialized successfully
+12-19 16:17:49.618 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:49.650 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22377 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:49.721 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=10
+12-19 16:17:49.722 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:49.738 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=11
+12-19 16:17:49.738 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:49.744 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=12
+12-19 16:17:49.745 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:49.749 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=13
+12-19 16:17:49.752 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:49.756 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=14
+12-19 16:17:49.757 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:49.758 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=15
+12-19 16:17:49.760 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:49.767 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=16
+12-19 16:17:49.768 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:49.770 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=17
+12-19 16:17:49.770 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:49.772 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=18
+12-19 16:17:49.774 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:49.780 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=19
+12-19 16:17:49.784 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:49.788 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=20
+12-19 16:17:49.788 I/Renderer(22312): UIDialogue initialized successfully
+12-19 16:17:49.788 I/Renderer(22312): UIBookReader initialized successfully
+12-19 16:17:49.788 I/Renderer(22312): InitDeferred job 9/18 'ui.panelsA' took 181.9 ms
+12-19 16:17:49.788 I/Renderer(22312): InitDeferred ui.panelsB start
+12-19 16:17:49.789 I/Renderer(22312): Creating ContainerMenu...
+12-19 16:17:49.789 D/TextureLoader(22312): Loading texture: textures/ui/menus/faders__black.png
+12-19 16:17:49.791 I/TextureLoader(22312): Texture loaded: textures/ui/menus/faders__black.png (16x16, 4 channels) -> id=21
+12-19 16:17:49.793 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:49.874 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=22
+12-19 16:17:49.874 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:49.876 D/ProfileInstaller(22312): Installing profile for com.example.oblivion
+12-19 16:17:49.889 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=23
+12-19 16:17:49.890 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:49.899 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=24
+12-19 16:17:49.899 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:49.904 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=25
+12-19 16:17:49.904 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:49.910 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=26
+12-19 16:17:49.910 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:49.916 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=27
+12-19 16:17:49.916 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:49.920 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=28
+12-19 16:17:49.920 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:49.922 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=29
+12-19 16:17:49.923 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:49.926 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=30
+12-19 16:17:49.927 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__general_tab_selection_on.png
+12-19 16:17:49.928 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__general_tab_selection_on.png (256x64, 4 channels) -> id=31
+12-19 16:17:49.929 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__general_tab_selection_off.png
+12-19 16:17:49.932 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__general_tab_selection_off.png (256x64, 4 channels) -> id=32
+12-19 16:17:49.932 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_off.png
+12-19 16:17:49.935 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_off.png (256x64, 4 channels) -> id=33
+12-19 16:17:49.935 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_on.png
+12-19 16:17:49.939 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_on.png (256x64, 4 channels) -> id=34
+12-19 16:17:49.939 D/TextureLoader(22312): Loading texture: textures/ui/menus/container__cont_button_long_off.png
+12-19 16:17:49.941 I/TextureLoader(22312): Texture loaded: textures/ui/menus/container__cont_button_long_off.png (256x64, 4 channels) -> id=35
+12-19 16:17:49.941 D/TextureLoader(22312): Loading texture: textures/ui/menus/container__cont_button_long_on.png
+12-19 16:17:49.944 I/TextureLoader(22312): Texture loaded: textures/ui/menus/container__cont_button_long_on.png (256x64, 4 channels) -> id=36
+12-19 16:17:49.945 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_weapon_header.png
+12-19 16:17:49.948 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_weapon_header.png (256x32, 4 channels) -> id=37
+12-19 16:17:49.950 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_armor_header.png
+12-19 16:17:49.952 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_armor_header.png (256x32, 4 channels) -> id=38
+12-19 16:17:49.952 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_alchemy_header.png
+12-19 16:17:49.955 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_alchemy_header.png (256x32, 4 channels) -> id=39
+12-19 16:17:49.955 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_misc_header.png
+12-19 16:17:49.958 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_misc_header.png (256x32, 4 channels) -> id=40
+12-19 16:17:49.958 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_icon_tab_all.png
+12-19 16:17:49.960 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_icon_tab_all.png (64x64, 4 channels) -> id=41
+12-19 16:17:49.961 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_icon_tab_weapons.png
+12-19 16:17:49.963 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_icon_tab_weapons.png (64x64, 4 channels) -> id=42
+12-19 16:17:49.963 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_icon_tab_apparel.png
+12-19 16:17:49.964 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_icon_tab_apparel.png (64x64, 4 channels) -> id=43
+12-19 16:17:49.965 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_icon_tab_alchemy.png
+12-19 16:17:49.966 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_icon_tab_alchemy.png (64x64, 4 channels) -> id=44
+12-19 16:17:49.966 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_icon_tab_misc.png
+12-19 16:17:49.967 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_icon_tab_misc.png (64x64, 4 channels) -> id=45
+12-19 16:17:49.968 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_center_x4.png
+12-19 16:17:49.969 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_center_x4.png (4x4, 4 channels) -> id=46
+12-19 16:17:49.971 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_top.png
+12-19 16:17:49.972 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_top.png (1024x16, 4 channels) -> id=47
+12-19 16:17:49.972 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_bottom.png
+12-19 16:17:49.974 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_bottom.png (1024x16, 4 channels) -> id=48
+12-19 16:17:49.974 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_left.png
+12-19 16:17:49.976 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_left.png (8x256, 4 channels) -> id=49
+12-19 16:17:49.976 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_right.png
+12-19 16:17:49.978 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_right.png (16x256, 4 channels) -> id=50
+12-19 16:17:49.978 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_top_left.png
+12-19 16:17:49.979 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_top_left.png (32x32, 4 channels) -> id=51
+12-19 16:17:49.979 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_top_right.png
+12-19 16:17:49.980 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_top_right.png (32x16, 4 channels) -> id=52
+12-19 16:17:49.981 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_bottom_left.png
+12-19 16:17:49.983 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_bottom_left.png (8x32, 4 channels) -> id=53
+12-19 16:17:49.984 D/TextureLoader(22312): Loading texture: textures/ui/menus/focus__focus_bottom_right.png
+12-19 16:17:49.985 I/TextureLoader(22312): Texture loaded: textures/ui/menus/focus__focus_bottom_right.png (16x16, 4 channels) -> id=54
+12-19 16:17:49.985 D/TextureLoader(22312): Loading texture: textures/ui/inventory/inv_icon_small_weight.png
+12-19 16:17:49.987 I/TextureLoader(22312): Texture loaded: textures/ui/inventory/inv_icon_small_weight.png (32x32, 4 channels) -> id=55
+12-19 16:17:49.987 D/UIContainerMenu(22312): ContainerMenu initialized with p68 original assets
+12-19 16:17:49.988 I/Renderer(22312): UIContainerMenu initialized successfully
+12-19 16:17:49.989 I/Renderer(22312): Creating ShopMenu...
+12-19 16:17:49.989 I/Renderer(22312): UIShop initialized successfully
+12-19 16:17:49.989 I/Renderer(22312): Creating SleepWaitMenu...
+12-19 16:17:49.989 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.062 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=56
+12-19 16:17:50.064 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:50.075 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=57
+12-19 16:17:50.075 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__slider_track.png
+12-19 16:17:50.076 E/TextureLoader(22312): Failed to open asset: textures/ui/menus/shared__slider_track.png
+12-19 16:17:50.076 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__slider_thumb.png
+12-19 16:17:50.077 E/TextureLoader(22312): Failed to open asset: textures/ui/menus/shared__slider_thumb.png
+12-19 16:17:50.080 I/UISleepWaitMenu(22312): UISleepWaitMenu initialized
+12-19 16:17:50.083 I/Renderer(22312): UISleepWaitMenu initialized successfully
+12-19 16:17:50.084 I/Renderer(22312): Creating LevelUpMenu...
+12-19 16:17:50.084 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.208 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=58
+12-19 16:17:50.209 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:50.217 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=59
+12-19 16:17:50.218 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:50.224 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=60
+12-19 16:17:50.224 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:50.230 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=61
+12-19 16:17:50.230 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:50.234 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=62
+12-19 16:17:50.235 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:50.236 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=63
+12-19 16:17:50.236 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:50.239 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=64
+12-19 16:17:50.239 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:50.240 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=65
+12-19 16:17:50.240 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:50.242 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=66
+12-19 16:17:50.242 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:50.247 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=67
+12-19 16:17:50.247 I/UILevelUpMenu(22312): UILevelUpMenu initialized
+12-19 16:17:50.247 I/Renderer(22312): UILevelUpMenu initialized successfully
+12-19 16:17:50.247 I/Renderer(22312): Creating QuickKeysMenu...
+12-19 16:17:50.248 D/TextureLoader(22312): Loading texture: textures/ui/quickkeys__menu_paper.png
+12-19 16:17:50.249 E/TextureLoader(22312): Failed to open asset: textures/ui/quickkeys__menu_paper.png
+12-19 16:17:50.249 D/TextureLoader(22312): Loading texture: textures/ui/quickkeys__menu_overlay.png
+12-19 16:17:50.252 E/TextureLoader(22312): Failed to open asset: textures/ui/quickkeys__menu_overlay.png
+12-19 16:17:50.252 I/QuickKeysMenu(22312): paper texture not found, continuing without it
+12-19 16:17:50.253 I/QuickKeysMenu(22312): overlay texture not found, continuing without it
+12-19 16:17:50.255 I/Renderer(22312): UIQuickKeysMenu initialized successfully
+12-19 16:17:50.255 I/Renderer(22312): Creating FastTravelController...
+12-19 16:17:50.255 I/Renderer(22312): FastTravelController created
+12-19 16:17:50.255 I/Renderer(22312): Creating CharacterCreation...
+12-19 16:17:50.255 I/Renderer(22312): UICharacterCreation initialized successfully
+12-19 16:17:50.255 I/Renderer(22312): InitDeferred job 10/18 'ui.panelsB' took 466.9 ms
+12-19 16:17:50.256 I/Renderer(22312): InitDeferred ui.debug start
+12-19 16:17:50.256 I/Renderer(22312): Creating DebugHUD...
+12-19 16:17:50.256 D/DebugHUD(22312): DebugHUD created
+12-19 16:17:50.256 D/DebugHUD(22312): DebugHUD initialized
+12-19 16:17:50.256 I/Renderer(22312): DebugHUD initialized successfully
+12-19 16:17:50.256 I/Renderer(22312): Creating GameConsole...
+12-19 16:17:50.257 I/GameConsole(22312): GameConsole initialized
+12-19 16:17:50.258 I/Renderer(22312): GameConsole initialized successfully
+12-19 16:17:50.261 D/WorldViewer(22312): WorldViewer initialized (worldManager=0x0)
+12-19 16:17:50.263 D/Viewer3D(22312): Viewer3D initialized
+12-19 16:17:50.263 I/DebugMenu(22312): DebugMenu initialized
+12-19 16:17:50.263 I/DebugMenu(22312): setScreenSize(1920,1200) s=1.111 safe=(155.6,14.4,48.0,96.0) density=2.00 minTouch=96.0
+12-19 16:17:50.263 I/DebugMenu(22312): WorldManager connected to WorldViewer
+12-19 16:17:50.263 I/Renderer(22312): DebugMenu initialized successfully
+12-19 16:17:50.264 I/DebugSystem(22312): DebugSystem initialized (HUD=0x7c2b32647e80, Menu=0x7c298262bef0, Console=0x7c2a8263b2d0)
+12-19 16:17:50.264 I/Renderer(22312): DebugSystem initialized successfully
+12-19 16:17:50.264 I/Renderer(22312): InitDeferred job 11/18 'ui.debug' took 8.5 ms
+12-19 16:17:50.264 I/Renderer(22312): InitDeferred console.refs.debugTools start
+12-19 16:17:50.264 I/Renderer(22312): GameSystemRefs connected to game systems
+12-19 16:17:50.267 I/Renderer(22312): Creating NpcDebugVisualizer...
+12-19 16:17:50.267 D/NpcDebugVisualizer(22312): NpcDebugVisualizer initialized
+12-19 16:17:50.268 I/Renderer(22312): NpcDebugVisualizer initialized successfully
+12-19 16:17:50.268 I/Renderer(22312): Creating WorldDebugInfo...
+12-19 16:17:50.269 D/WorldDebugInfo(22312): WorldDebugInfo initialized
+12-19 16:17:50.269 I/Renderer(22312): WorldDebugInfo initialized successfully
+12-19 16:17:50.269 I/Renderer(22312): Creating PerformanceGraph...
+12-19 16:17:50.269 D/PerformanceGraph(22312): PerformanceGraph initialized
+12-19 16:17:50.269 I/Renderer(22312): PerformanceGraph initialized successfully
+12-19 16:17:50.269 I/Renderer(22312): Creating DebugDraw...
+12-19 16:17:50.284 I/DebugDraw(22312): DebugDraw initialized (3D prog=39, 2D prog=42)
+12-19 16:17:50.284 I/Renderer(22312): DebugDraw initialized successfully
+12-19 16:17:50.284 I/Renderer(22312): Creating SettingsUI...
+12-19 16:17:50.284 D/Renderer(22312): SettingsUI created
+12-19 16:17:50.285 D/TextureLoader(22312): Loading texture: textures/ui/loading_background.png
+12-19 16:17:50.285 E/TextureLoader(22312): Failed to open asset: textures/ui/loading_background.png
+12-19 16:17:50.286 W/Renderer(22312): SettingsUI: Failed to load panel background texture
+12-19 16:17:50.286 D/Renderer(22312): SettingsUI initialized
+12-19 16:17:50.286 I/Renderer(22312): SettingsUI initialized successfully
+12-19 16:17:50.286 I/Renderer(22312): Creating SaveLoadUI...
+12-19 16:17:50.287 D/SaveLoadUI(22312): SaveLoadUI created
+12-19 16:17:50.287 I/Renderer(22312): SaveLoadUI created (full initialization deferred)
+12-19 16:17:50.287 I/Renderer(22312): InitDeferred job 12/18 'console.refs.debugTools' took 23.3 ms
+12-19 16:17:50.288 I/Renderer(22312): InitDeferred optionsA start
+12-19 16:17:50.288 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.358 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=68
+12-19 16:17:50.361 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:50.370 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=69
+12-19 16:17:50.370 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:50.375 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=70
+12-19 16:17:50.375 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:50.380 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=71
+12-19 16:17:50.380 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:50.384 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=72
+12-19 16:17:50.385 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:50.387 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=73
+12-19 16:17:50.388 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:50.391 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=74
+12-19 16:17:50.391 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:50.394 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=75
+12-19 16:17:50.396 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:50.399 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=76
+12-19 16:17:50.399 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:50.406 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=77
+12-19 16:17:50.406 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:50.415 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=78
+12-19 16:17:50.415 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_decor_blue_left.png
+12-19 16:17:50.417 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_decor_blue_left.png (64x32, 4 channels) -> id=79
+12-19 16:17:50.417 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_decor_blue_right.png
+12-19 16:17:50.419 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_decor_blue_right.png (64x32, 4 channels) -> id=80
+12-19 16:17:50.419 I/OptionsUI(22312): OptionsUI initialized
+12-19 16:17:50.419 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.498 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=81
+12-19 16:17:50.498 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:50.507 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=82
+12-19 16:17:50.507 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:50.512 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=83
+12-19 16:17:50.512 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:50.516 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=84
+12-19 16:17:50.516 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:50.520 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=85
+12-19 16:17:50.520 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:50.522 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=86
+12-19 16:17:50.522 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:50.526 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=87
+12-19 16:17:50.528 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:50.532 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=88
+12-19 16:17:50.532 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:50.535 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=89
+12-19 16:17:50.535 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:50.543 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=90
+12-19 16:17:50.543 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:50.546 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=91
+12-19 16:17:50.548 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_line.png
+12-19 16:17:50.551 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_line.png (1024x16, 4 channels) -> id=92
+12-19 16:17:50.555 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_parts.png
+12-19 16:17:50.558 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_parts.png (256x64, 4 channels) -> id=93
+12-19 16:17:50.559 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_off.png
+12-19 16:17:50.560 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_off.png (256x64, 4 channels) -> id=94
+12-19 16:17:50.560 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_on.png
+12-19 16:17:50.563 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_on.png (256x64, 4 channels) -> id=95
+12-19 16:17:50.563 I/AudioOptionsUI(22312): AudioOptionsUI initialized
+12-19 16:17:50.563 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.639 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=96
+12-19 16:17:50.640 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:50.651 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=97
+12-19 16:17:50.651 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:50.656 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=98
+12-19 16:17:50.656 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:50.661 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=99
+12-19 16:17:50.665 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:50.672 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=100
+12-19 16:17:50.672 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:50.674 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=101
+12-19 16:17:50.678 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:50.680 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=102
+12-19 16:17:50.681 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:50.683 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=103
+12-19 16:17:50.685 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:50.687 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=104
+12-19 16:17:50.688 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:50.695 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=105
+12-19 16:17:50.696 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:50.699 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=106
+12-19 16:17:50.699 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_line.png
+12-19 16:17:50.701 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_line.png (1024x16, 4 channels) -> id=107
+12-19 16:17:50.703 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_parts.png
+12-19 16:17:50.706 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_parts.png (256x64, 4 channels) -> id=108
+12-19 16:17:50.706 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_off.png
+12-19 16:17:50.709 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_off.png (256x64, 4 channels) -> id=109
+12-19 16:17:50.709 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_on.png
+12-19 16:17:50.684 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22381 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:50.714 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_on.png (256x64, 4 channels) -> id=110
+12-19 16:17:50.714 I/GameplayOptionsUI(22312): GameplayOptionsUI initialized
+12-19 16:17:50.714 I/Renderer(22312): Gameplay settings applied: difficulty=50 (x1.000) crosshair=1 subtitles=0/1
+12-19 16:17:50.715 I/Renderer(22312): InitDeferred job 13/18 'options.A' took 427.5 ms
+12-19 16:17:50.716 I/Renderer(22312): InitDeferred optionsB start
+12-19 16:17:50.716 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.808 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=111
+12-19 16:17:50.808 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:50.818 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=112
+12-19 16:17:50.822 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:50.831 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=113
+12-19 16:17:50.831 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:50.837 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=114
+12-19 16:17:50.838 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:50.841 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=115
+12-19 16:17:50.843 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:50.846 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=116
+12-19 16:17:50.847 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:50.848 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=117
+12-19 16:17:50.849 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:50.852 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=118
+12-19 16:17:50.854 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:50.857 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=119
+12-19 16:17:50.857 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:50.866 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=120
+12-19 16:17:50.867 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:50.869 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=121
+12-19 16:17:50.869 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_off.png
+12-19 16:17:50.871 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_off.png (256x64, 4 channels) -> id=122
+12-19 16:17:50.872 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_on.png
+12-19 16:17:50.873 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_on.png (256x64, 4 channels) -> id=123
+12-19 16:17:50.873 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_line.png
+12-19 16:17:50.877 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_line.png (16x1024, 4 channels) -> id=124
+12-19 16:17:50.877 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_up.png
+12-19 16:17:50.879 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_up.png (64x64, 4 channels) -> id=125
+12-19 16:17:50.879 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_down.png
+12-19 16:17:50.882 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_down.png (64x64, 4 channels) -> id=126
+12-19 16:17:50.882 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_marker.png
+12-19 16:17:50.884 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_marker.png (64x64, 4 channels) -> id=127
+12-19 16:17:50.884 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_parts.png
+12-19 16:17:50.887 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_parts.png (256x64, 4 channels) -> id=128
+12-19 16:17:50.888 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_arrow_left.png
+12-19 16:17:50.889 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_arrow_left.png (128x64, 4 channels) -> id=129
+12-19 16:17:50.889 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_arrow_right.png
+12-19 16:17:50.891 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_arrow_right.png (128x64, 4 channels) -> id=130
+12-19 16:17:50.892 I/VideoOptionsUI(22312): VideoOptionsUI initialized
+12-19 16:17:50.892 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__main_page_5.png
+12-19 16:17:50.923 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__main_page_5.png (1024x1024, 4 channels) -> id=131
+12-19 16:17:50.925 D/TextureLoader(22312): Loading texture: textures/ui/menus/container__cont_button_long_off.png
+12-19 16:17:50.932 I/TextureLoader(22312): Texture loaded: textures/ui/menus/container__cont_button_long_off.png (256x64, 4 channels) -> id=132
+12-19 16:17:50.932 D/TextureLoader(22312): Loading texture: textures/ui/menus/container__cont_button_long_on.png
+12-19 16:17:50.938 I/TextureLoader(22312): Texture loaded: textures/ui/menus/container__cont_button_long_on.png (256x64, 4 channels) -> id=133
+12-19 16:17:50.939 I/VideoDisplayUI(22312): initialize: ok
+12-19 16:17:50.940 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:50.995 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=134
+12-19 16:17:50.995 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:51.004 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=135
+12-19 16:17:51.005 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:51.012 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=136
+12-19 16:17:51.012 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:51.017 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=137
+12-19 16:17:51.017 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:51.023 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=138
+12-19 16:17:51.023 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:51.026 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=139
+12-19 16:17:51.026 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:51.027 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=140
+12-19 16:17:51.027 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:51.028 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=141
+12-19 16:17:51.028 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:51.029 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=142
+12-19 16:17:51.029 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:51.034 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=143
+12-19 16:17:51.035 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:51.039 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=144
+12-19 16:17:51.043 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_line.png
+12-19 16:17:51.046 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_line.png (1024x16, 4 channels) -> id=145
+12-19 16:17:51.046 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__horizontal_scrollbar_parts.png
+12-19 16:17:51.048 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__horizontal_scrollbar_parts.png (256x64, 4 channels) -> id=146
+12-19 16:17:51.048 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_up.png
+12-19 16:17:51.050 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_up.png (64x64, 4 channels) -> id=147
+12-19 16:17:51.051 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_down.png
+12-19 16:17:51.052 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_down.png (64x64, 4 channels) -> id=148
+12-19 16:17:51.052 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_line.png
+12-19 16:17:51.053 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_line.png (16x1024, 4 channels) -> id=149
+12-19 16:17:51.054 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_scrollbar_marker.png
+12-19 16:17:51.056 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_scrollbar_marker.png (64x64, 4 channels) -> id=150
+12-19 16:17:51.056 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_off.png
+12-19 16:17:51.058 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_off.png (256x64, 4 channels) -> id=151
+12-19 16:17:51.058 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_button_long_on.png
+12-19 16:17:51.060 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_button_long_on.png (256x64, 4 channels) -> id=152
+12-19 16:17:51.060 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_arrow_left.png
+12-19 16:17:51.062 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_arrow_left.png (128x64, 4 channels) -> id=153
+12-19 16:17:51.062 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_arrow_right.png
+12-19 16:17:51.066 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_arrow_right.png (128x64, 4 channels) -> id=154
+12-19 16:17:51.067 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_border_horizontal_1.png
+12-19 16:17:51.070 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_border_horizontal_1.png (1024x8, 4 channels) -> id=155
+12-19 16:17:51.070 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_border_vertical_2.png
+12-19 16:17:51.072 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_border_vertical_2.png (8x1024, 4 channels) -> id=156
+12-19 16:17:51.072 I/ControlsOptionsUI(22312): ControlsOptionsUI initialized
+12-19 16:17:51.072 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:51.131 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=157
+12-19 16:17:51.133 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:51.145 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=158
+12-19 16:17:51.145 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:51.152 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=159
+12-19 16:17:51.153 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:51.164 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=160
+12-19 16:17:51.164 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:51.168 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=161
+12-19 16:17:51.168 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:51.171 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=162
+12-19 16:17:51.171 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:51.172 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=163
+12-19 16:17:51.173 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:51.174 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=164
+12-19 16:17:51.174 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:51.175 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=165
+12-19 16:17:51.176 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_full.png
+12-19 16:17:51.180 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_full.png (2048x64, 4 channels) -> id=166
+12-19 16:17:51.181 D/TextureLoader(22312): Loading texture: textures/ui/menus/dialog__dialog_selection_cut.png
+12-19 16:17:51.184 I/TextureLoader(22312): Texture loaded: textures/ui/menus/dialog__dialog_selection_cut.png (128x64, 4 channels) -> id=167
+12-19 16:17:51.184 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_decor_blue_left.png
+12-19 16:17:51.185 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_decor_blue_left.png (64x32, 4 channels) -> id=168
+12-19 16:17:51.186 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_decor_blue_right.png
+12-19 16:17:51.188 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_decor_blue_right.png (64x32, 4 channels) -> id=169
+12-19 16:17:51.189 I/UIPauseMenu(22312): UIPauseMenu initialized
+12-19 16:17:51.189 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__center_background.png
+12-19 16:17:51.246 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__center_background.png (1024x1024, 4 channels) -> id=170
+12-19 16:17:51.247 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_top.png
+12-19 16:17:51.255 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_top.png (1024x64, 4 channels) -> id=171
+12-19 16:17:51.256 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_bottom.png
+12-19 16:17:51.260 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_bottom.png (1024x64, 4 channels) -> id=172
+12-19 16:17:51.260 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_left.png
+12-19 16:17:51.269 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_left.png (64x1024, 4 channels) -> id=173
+12-19 16:17:51.270 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__edge_right.png
+12-19 16:17:51.275 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__edge_right.png (64x1024, 4 channels) -> id=174
+12-19 16:17:51.276 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_left_corner.png
+12-19 16:17:51.279 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_left_corner.png (64x64, 4 channels) -> id=175
+12-19 16:17:51.279 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__top_right_corner.png
+12-19 16:17:51.282 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__top_right_corner.png (64x64, 4 channels) -> id=176
+12-19 16:17:51.282 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_left_corner.png
+12-19 16:17:51.284 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_left_corner.png (64x64, 4 channels) -> id=177
+12-19 16:17:51.284 D/TextureLoader(22312): Loading texture: textures/ui/menus/genericbackground__bottom_right_corner.png
+12-19 16:17:51.286 I/TextureLoader(22312): Texture loaded: textures/ui/menus/genericbackground__bottom_right_corner.png (64x64, 4 channels) -> id=178
+12-19 16:17:51.286 I/UIMessageBox(22312): UIMessageBox initialized
+12-19 16:17:51.287 I/Renderer(22312): InitDeferred job 14/18 'options.B' took 571.1 ms
+12-19 16:17:51.287 I/Renderer(22312): InitDeferred saveLoadUi start
+12-19 16:17:51.287 D/TextureLoader(22312): Loading texture: textures/ui/menus/level_up__level_up_background.png
+12-19 16:17:51.320 I/TextureLoader(22312): Texture loaded: textures/ui/menus/level_up__level_up_background.png (1024x1024, 4 channels) -> id=179
+12-19 16:17:51.320 D/TextureLoader(22312): Loading texture: textures/ui/menus/loading__loading_save_lines.png
+12-19 16:17:51.335 I/TextureLoader(22312): Texture loaded: textures/ui/menus/loading__loading_save_lines.png (512x512, 4 channels) -> id=180
+12-19 16:17:51.335 D/TextureLoader(22312): Loading texture: textures/ui/menus/loading__loading_save_center_fold.png
+12-19 16:17:51.341 I/TextureLoader(22312): Texture loaded: textures/ui/menus/loading__loading_save_center_fold.png (64x512, 4 channels) -> id=181
+12-19 16:17:51.342 D/TextureLoader(22312): Loading texture: textures/ui/menus/loading__loading_save_wide_frame.png
+12-19 16:17:51.351 I/TextureLoader(22312): Texture loaded: textures/ui/menus/loading__loading_save_wide_frame.png (512x256, 4 channels) -> id=182
+12-19 16:17:51.351 D/TextureLoader(22312): Loading texture: textures/ui/menus/shared__shared_empty_large.png
+12-19 16:17:51.354 I/TextureLoader(22312): Texture loaded: textures/ui/menus/shared__shared_empty_large.png (256x256, 4 channels) -> id=183
+12-19 16:17:51.354 I/SaveLoadUI(22312): SaveLoadUI: textures bg=179 lines=180 fold=181 frame=182 empty=183
+12-19 16:17:51.354 I/SaveLoadUI(22312): Refreshed 12 save slots
+12-19 16:17:51.355 I/SaveLoadUI(22312): SaveLoadUI initialized with 12 slots
+12-19 16:17:51.355 I/Renderer(22312): SaveLoadUI initialized successfully (screen 1920x1200)
+12-19 16:17:51.355 I/Renderer(22312): InitDeferred job 15/18 'saveLoadUI' took 68.0 ms
+12-19 16:17:51.355 I/Renderer(22312): InitDeferred audio.script.physics start
+12-19 16:17:51.355 I/Renderer(22312): Initializing AudioManager...
+12-19 16:17:51.355 D/AudioManager(22312): AudioManager constructed
+12-19 16:17:51.356 I/AudioManager(22312): AudioManager initializing...
+12-19 16:17:51.356 W/AudioManager(22312): OpenAL device unavailable - using Java MediaPlayer/SoundPool bridge only
+12-19 16:17:51.356 D/Audio3D (22312): Audio3D initialized
+12-19 16:17:51.361 D/Audio3D (22312): Distance model set: INVERSE_DISTANCE_CLAMPED
+12-19 16:17:51.362 D/AudioManager(22312): Audio3D system initialized
+12-19 16:17:51.362 I/AudioManager(22312): Audio cache dir adopted: /data/user/0/com.example.oblivion/cache
+12-19 16:17:51.364 I/AudioManager(22312): AudioManager initialization complete
+12-19 16:17:51.365 I/Renderer(22312): AudioManager initialized successfully
+12-19 16:17:51.365 D/Audio3D (22312): Listener position set: (0.00, 1.70, 0.00)
+12-19 16:17:51.365 D/Renderer(22312): Audio listener positioned at world center
+12-19 16:17:51.365 I/Renderer(22312): Loading sound definitions...
+12-19 16:17:51.366 I/AudioManager(22312): Loading sound definitions: audio/sound_definitions.json
+12-19 16:17:51.367 I/AudioManager(22312): Sound definitions loaded: 59 sounds
+12-19 16:17:51.368 I/Renderer(22312): Sound definitions loaded successfully
+12-19 16:17:51.368 D/AudioManager(22312): Master volume set: 1.00
+12-19 16:17:51.368 D/AudioManager(22312): SE volume set: 0.80
+12-19 16:17:51.368 D/AudioManager(22312): Voice volume set: 0.80
+12-19 16:17:51.369 D/AudioManager(22312): Footstep volume set: 0.80
+12-19 16:17:51.369 I/Renderer(22312): Audio volumes applied from settings: master=1.00 music=0.30 effect=0.80 voice=0.80 foot=0.80
+12-19 16:17:51.371 I/Renderer(22312): Initializing ScriptManager...
+12-19 16:17:51.372 I/ScriptManager(22312): Native SCDA bridge: 36 function mappings registered
+12-19 16:17:51.372 I/ScriptManager(22312): ScriptManager initialized
+12-19 16:17:51.372 I/Renderer(22312): ScriptManager initialized successfully
+12-19 16:17:51.372 I/Renderer(22312): Initializing Jolt Physics...
+12-19 16:17:51.374 I/PhysicsManager(22312): Initializing Jolt Physics...
+12-19 16:17:51.381 I/PhysicsManager(22312): Jolt Physics initialized successfully (bodies: 1024, pairs: 1024, constraints: 1024)
+12-19 16:17:51.383 I/Renderer(22312): Jolt Physics initialized successfully
+12-19 16:17:51.383 I/PhysicsManager(22312): CharacterVirtual created at (0.00, 0.00, 0.00)
+12-19 16:17:51.384 I/PlayerController(22312): Physics character initialized at (0.00, 0.00, 0.00)
+12-19 16:17:51.385 I/Renderer(22312): Player physics character created at (0.00, 0.00, 0.00)
+12-19 16:17:51.386 I/Renderer(22312): InitDeferred job 16/18 'audio.script.physics' took 31.0 ms
+12-19 16:17:51.386 I/Renderer(22312): InitDeferred map.inventory start
+12-19 16:17:51.387 I/Renderer(22312): Creating MapSystem...
+12-19 16:17:51.387 I/Renderer(22312): MapSystem initialized
+12-19 16:17:51.387 D/TextureLoader(22312): Loading texture: textures/ui/loading_background.png
+12-19 16:17:51.387 E/TextureLoader(22312): Failed to open asset: textures/ui/loading_background.png
+12-19 16:17:51.387 D/UISystem(22312): Registered UIComponent: World Map (id=33) on layer 10
+12-19 16:17:51.387 I/Renderer(22312): MapUI created and registered in UISystem
+12-19 16:17:51.387 D/UISystem(22312): Registered UIComponent: MiniMap (id=34) on layer 5
+12-19 16:17:51.388 I/Renderer(22312): MiniMap created and registered in UISystem
+12-19 16:17:51.388 I/Renderer(22312): Creating InventoryGrid...
+12-19 16:17:51.388 I/Renderer(22312): InventoryGrid initialized (max weight 150.0 kg)
+12-19 16:17:51.388 I/Renderer(22312): EquipmentManager initialized
+12-19 16:17:51.389 I/Renderer(22312): EquipmentEffectSystem created (pending Player CharacterStatus integration)
+12-19 16:17:51.389 I/CrimeSystem(22312): CrimeReputationSystem initialized
+12-19 16:17:51.389 I/Renderer(22312): CrimeReputationSystem initialized
+12-19 16:17:51.390 I/Renderer(22312): Test items added to inventory
+12-19 16:17:51.390 D/UISystem(22312): Registered UIComponent: Inventory (id=35) on layer 15
+12-19 16:17:51.390 I/Renderer(22312): UIInventoryPanel created and registered in UISystem
+12-19 16:17:51.390 D/UISystem(22312): Registered UIComponent: Character (id=36) on layer 16
+12-19 16:17:51.390 I/Renderer(22312): UICharacterSheet created and registered in UISystem
+12-19 16:17:51.390 D/QuestUI (22312): QuestUI created
+12-19 16:17:51.391 I/QuestUI (22312): QuestUI initialized
+12-19 16:17:51.391 I/Renderer(22312): InitDeferred job 17/18 'map.inventory' took 5.0 ms
+12-19 16:17:51.392 I/Renderer(22312): InitDeferred lateIntegration start
+12-19 16:17:51.403 I/DistantLodManager(22312): Distant LOD shader compiled and linked successfully
+12-19 16:17:51.404 I/HorizonRing(22312): Horizon ring generated: 260 vertices, 1152 indices, radius=4096
+12-19 16:17:51.405 I/DistantLodManager(22312): Horizon ring generated: 260 vertices, 1152 indices
+12-19 16:17:51.406 I/DistantLodManager(22312): DistantLodManager initialized successfully
+12-19 16:17:51.406 I/Renderer(22312): DistantLodManager initialized for the render path
+12-19 16:17:51.406 I/Renderer(22312): Initializing Imperial Weave...
+12-19 16:17:51.407 I/InventoryManager(22312): QuestStageManager initialized
+12-19 16:17:51.407 D/CombatManager(22312): Subscribed to EventBus events
+12-19 16:17:51.407 I/CombatManager(22312): QuestObjectiveTracker initialized
+12-19 16:17:51.407 I/QuestRewards(22312): QuestRewardManager initialized
+12-19 16:17:51.408 I/PlayerController(22312): QuestFlowController initialized
+12-19 16:17:51.409 I/Renderer(22312): QuestFlowController initialized successfully
+12-19 16:17:51.410 I/Renderer(22312): CombatManager connected to Imperial Weave EventBus
+12-19 16:17:51.410 I/PlayerController(22312): PlayerController subscribed to combat events
+12-19 16:17:51.411 I/Renderer(22312): PlayerController connected to Imperial Weave EventBus
+12-19 16:17:51.411 I/Renderer(22312): WorldLoader connected to Imperial Weave EventBus
+12-19 16:17:51.412 I/Renderer(22312): UIFloatingText connected to Imperial Weave EventBus
+12-19 16:17:51.415 I/AnimationSubscriber(22312): AnimationSubscriber initialized
+12-19 16:17:51.416 I/AnimationSubscriber(22312): AnimationSubscriber subscribed to events
+12-19 16:17:51.416 I/Renderer(22312): AnimationSubscriber connected to Imperial Weave EventBus
+12-19 16:17:51.416 I/AudioSubscriber(22312): AudioSubscriber initialized
+12-19 16:17:51.417 I/AudioSubscriber(22312): AudioSubscriber subscribed to events
+12-19 16:17:51.418 I/Renderer(22312): AudioSubscriber connected to Imperial Weave EventBus
+12-19 16:17:51.418 I/Renderer(22312): Imperial Weave initialized successfully
+12-19 16:17:51.419 I/Renderer(22312): InitDeferred job 18/18 'lateIntegration' took 27.0 ms
+12-19 16:17:51.419 I/Renderer(22312): NEGATIVE_CONTROL_NC1: startup deferral disabled; 18 job(s) drained synchronously
+12-19 16:17:51.420 I/Renderer(22312): InitSync completed sync essentials in 5751.6 ms; deferred jobs=18 (FBO/RBO + essential shaders ready; cap=1 job/frame)
+12-19 16:17:51.420 I/JNI_Bridge(22312): STEP 2: initSync() returned 1
+12-19 16:17:51.422 I/JNI_Bridge(22312): ===== INIT RESULT: SUCCESS =====
+12-19 16:17:51.422 I/JNI_Bridge(22312): SUCCESS: Renderer sync essentials initialized; deferred jobs run per-frame
+12-19 16:17:51.422 I/JNI_Bridge(22312): Returning handle to Java: 0x7c29e2616680
+12-19 16:17:51.422 I/GameRenderer(22312): nativeInitEngine returned: handle=136519333537408
+12-19 16:17:51.422 I/GameRenderer(22312): SUCCESS: Native engine initialized with valid handle
+12-19 16:17:51.423 I/GameRenderer(22312): onSurfaceCreated returned in 5772 ms (target < 2000 ms)
+12-19 16:17:51.423 I/GameRenderer(22312): === onSurfaceChanged: 1920x1200 ===
+12-19 16:17:51.423 D/GameRenderer(22312): Viewport set
+12-19 16:17:51.424 D/GameRenderer(22312): Calling nativeSetViewport
+12-19 16:17:51.424 D/JNI_Bridge(22312): nativeSetViewport called: 1920 x 1200
+12-19 16:17:51.427 I/Renderer(22312): ===== Renderer::resize() called with 1920x1200 =====
+12-19 16:17:51.427 I/Renderer(22312): Renderer resized to: 1920x1200
+12-19 16:17:51.427 I/Renderer(22312): ResponsiveUIManager updated, UI Scale: 1.11
+12-19 16:17:51.427 I/Renderer(22312): UI Scale factor: 1.11
+12-19 16:17:51.428 I/Renderer(22312): TextRenderer exists, calling setScreenSize(1920, 1200)
+12-19 16:17:51.428 D/TextRenderer(22312): TextRenderer screen size set to 1920 x 1200
+12-19 16:17:51.429 I/Renderer(22312): TextRenderer screen size updated to: 1920x1200
+12-19 16:17:51.430 I/Renderer(22312): RetroFilter resolution updated to: 1920x1200
+12-19 16:17:51.430 I/Renderer(22312): SurfaceRebuild queued: shaders=9 textures=0 terrainCells=0 layoutUpdates=1 caps=1/4/1/1
+12-19 16:17:51.430 I/Renderer(22312): surfaceChanged native sync completed: 1920x1200 in 3.8 ms (target < 2000 ms) deferred pending shaders=9 textures=0 terrainCells=0 layoutUpdates=1
+12-19 16:17:51.431 D/GameRenderer(22312): nativeSetViewport completed
+12-19 16:17:51.431 D/JNI_Bridge(22312): nativeSetViewSize called: 1920.0 x 1200.0
+12-19 16:17:51.432 D/GameRenderer(22312): View size set: 1920x1200
+12-19 16:17:51.435 I/JNI_Bridge(22312): nativeSetDisplayModes: 1 mode(s) reported, 1 kept
+12-19 16:17:51.435 I/GameRenderer(22312): Pushed 1 display mode(s)
+12-19 16:17:51.435 D/GameRenderer(22312): initBinkVideo: gameSurfaceView is null (using XML GLSurfaceView), skipping BinkVideo init
+12-19 16:17:51.436 I/GameRenderer(22312): Title video check: appContext=true, titleVideoInitAttempted=false
+12-19 16:17:51.436 I/GameRenderer(22312): initTitleVideo called
+12-19 16:17:51.440 D/GameRenderer(22312): External files dir: /storage/emulated/0/Android/data/com.example.oblivion/files
+12-19 16:17:51.452 I/GameRenderer(22312): Title background selected: map_loop.mp4 (1% credits_menu easter egg)
+12-19 16:17:51.459 W/GameRenderer(22312): map_loop.mp4 not found at either oblivion_assets/videos/ or videos/ in /storage/emulated/0/Android/data/com.example.oblivion/files
+12-19 16:17:51.460 I/GameRenderer(22312): onSurfaceChanged 1920x1200 returned in 36 ms (target < 2000 ms, budget=OK)
+12-19 16:17:51.461 I/GameRenderer(22312): first draw frame after surface change returned in 5810 ms (target < 2000 ms, budget=OVER)
+12-19 16:17:51.726 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22387 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 16:17:52.954 D/EGL_emulation(22312): app_time_stats: avg=33.14ms min=1.80ms max=190.38ms count=10
+12-19 16:17:53.384 D/StatusBarIconController( 2565): ignoring old pipeline callback because the new wifi icon is enabled
+12-19 16:17:54.092 D/EGL_emulation(22312): app_time_stats: avg=33.61ms min=2.16ms max=206.88ms count=7
+12-19 16:17:54.200 I/wpa_supplicant(  772): wlan0: CTRL-EVENT-BEACON-LOSS
+12-19 16:17:55.038 I/logd    (    0): logdr: UID=2000 GID=2000 PID=22391 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

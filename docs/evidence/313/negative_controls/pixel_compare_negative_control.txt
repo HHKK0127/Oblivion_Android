@@ -1,0 +1,10 @@
+# Pixel-comparison negative control (Pure Python PNG decoder, same code as positive pixel_compare.txt)
+
+baseline_1920x1200.png: 1920x1200 channels=4 mean_rgb=47.78 nonblack(>20)=100.00%
+NC1 broken-draw injected frame (emulator-5554, real GL path): 1920x1200 channels=4 mean_rgb=169.94 nonblack(>20)=100.00% (solid magenta RGBA 255,0,255,255)
+baseline vs NC1 broken-draw: mean_rgb_sum_diff=461.122 pixels_diff_gt30=100.00%
+=> detector rejects the deliberately broken frame.
+
+Real emulator blank capture (trans4 firstframe between Activity cycles): 1920x1200 channels=4 mean_rgb=0.05 nonblack(>20)=0.12%
+baseline vs real blank capture: mean_rgb_sum_diff=143.966 pixels_diff_gt30=99.99%
+=> detector also rejects a blank frame; this capture is not used as a positive observation.

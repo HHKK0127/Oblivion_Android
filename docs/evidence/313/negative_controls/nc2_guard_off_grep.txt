@@ -1,0 +1,11 @@
+$ grep -n "0x501" docs/evidence/313/negative_controls/nc2_guard_off.log
+408:12-19 16:22:32.240 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+409:12-19 16:22:32.240 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+411:12-19 16:22:32.241 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+412:12-19 16:22:32.246 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+413:12-19 16:22:32.247 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+414:12-19 16:22:32.248 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+415:12-19 16:22:32.248 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+416:12-19 16:22:32.248 E/emuglGLESv2_enc(22437): device/generic/goldfish-opengl/system/GLESv2_enc/GL2Encoder.cpp:s_glDeleteProgram:2026 GL error 0x501 condition [!isShaderOrProgramObject]
+686:12-19 16:22:35.600 E/RetroFilter(22437): RetroFilter: GL error after gen sceneFBO (line 103): 0x501
+0x501 line count = 9

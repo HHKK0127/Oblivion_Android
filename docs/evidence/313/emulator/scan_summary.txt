@@ -1,11 +1,15 @@
 full-log scan (emulator-5554, APK md5 26b085651a0a1a2a67c2d8ec1e936f30, PID 19712)
-startup.log size=794386 md5=86006a7969c519c1ba78d538d45fc744 counts=none
-trans1_640x360.log size=2260439 md5=7cbee6dac5a38ff027926e2cb94519fb counts=none
-trans2_1920x1200.log size=1964581 md5=053bea215b475dc1158ef38467856736 counts=none
-trans3_640x360.log size=2564312 md5=61ddd5da39722368d74df5646a07df49 counts=none
-trans4_1920x1200.log size=2061380 md5=2225f4d10877eb648e962ea7444c5ab4 counts=none
+Files in this directory are the full filtered-adb logcat dumps with trailing
+spaces/tabs stripped for git diff --check; size/md5 below are of the stored
+full logs, and grep counts were scanned over the stored full text.
+startup.log size=794374 md5=089504993463d5640d115701a73191bf counts=none
+trans1_640x360.log size=2260394 md5=6e1dc0de6875c8f11989f48d9448dfce counts=none
+trans2_1920x1200.log size=1964536 md5=e9a2431fc2b12e498d2a290ab1136043 counts=none
+trans3_640x360.log size=2564269 md5=f0ec01f8a03fd6899bc1e2ff824b90fe counts=none
+trans4_1920x1200.log size=2061330 md5=5f2563b4d0f5cef38a93c4ad77f2d8c7 counts=none
 
 Note: trans4_firstframe_1920x1200.png was captured between two Android Activity
 config-recreate cycles (trans4.log has 3 onSurfaceCreated cycles) and is black;
-it is not used as a render-completeness observation. trans4_settled is compared
-against baseline in pixel_compare.txt.
+it is kept in negative_controls/ as a real-capture blank frame for the pixel
+detector negative control and is not used as a render-completeness observation.
+trans4_settled is compared against baseline in pixel_compare.txt.

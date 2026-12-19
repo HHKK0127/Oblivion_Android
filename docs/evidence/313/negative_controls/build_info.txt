@@ -1,0 +1,17 @@
+Negative-control builds were made ONLY in the temporary Windows build tree
+C:/Users/hiroki.kogarumai/tmp_head_build (outside the repository) by applying
+the patches in this directory to the final source. The committed source keeps
+normal deferral and glIs* guards; no negative-control patch is committed.
+
+APKs:
+- positive final: md5 26b085651a0a1a2a67c2d8ec1e936f30 size 141444220
+- NC1 deferral-off + broken-draw: md5 5aa19e52adccdbbf596bf314fe6bb1ec size 133926435
+  patch: nc1_deferral_off_and_broken_draw.patch
+- NC2 guard-off: md5 c90f3b3828f3a566f6e8685cb15a7ac5 size 141444588
+  patch: nc2_guard_off.patch
+
+Build command (same for all variants):
+cmd.exe /c "cd /d C:\Users\hiroki.kogarumai\tmp_head_build && set ANDROID_HOME=C:\Users\hiroki.kogarumai\win-sdk-shim && gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_Android/rust -Poblivion.rust.offline=true --console=plain"
+
+Install command:
+adb.exe -s emulator-5554 install -r -t C:\Users\hiroki.kogarumai\tmp_head_build\app-ncN.apk

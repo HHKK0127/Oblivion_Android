@@ -1,5 +1,4 @@
-$ python3 scripts/precheck.py <touched source + evidence files>
+$ python3 scripts/precheck.py STATE.md docs/evidence/313/README.md docs/evidence/313/negative_controls.log docs/evidence/313/negative_controls/README.md docs/evidence/313/negative_controls/build_info.txt docs/evidence/313/negative_controls/pixel_compare_negative_control.txt docs/evidence/313/negative_controls/nc2_guard_off_grep.txt docs/evidence/313/negative_controls/*.patch docs/evidence/313/emulator/*.log docs/evidence/313/emulator/*.txt docs/evidence/313/negative_controls/*.log
 precheck: OK
 $ python3 scripts/precheck.py  # default staged-diff mode
-WARN: 共用ファイル: renderer.cpp — 触った関数をコミット本文に書いたか確認
-precheck: OK (1 warning(s))
+precheck: OK
