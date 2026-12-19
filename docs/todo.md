@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 558cdd381d6e110322cced4b3a8eb74214d20bf7 -->
+<!-- hash: 84dd75b8159d1fe2c85ba47104a1cc333e1d8579 -->
 
 ## todo
 
@@ -133,13 +133,14 @@
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
-- [ ] `      #313` 実機 mt8183 で resize 時 main スレッド 5 秒超ブロックによる入力ディスパッチ ANR（#306 派生）
-  > 裁定17/18 実機再試行の main スタック（docs/evidence/306/retry17/round2_down_main_stack.txt、PID 10644、ANR 15:42:45.826）: main tid=1 は android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789) で android.opengl.GLSurfaceView$GLThreadManager の Object.wait 待ち（surfaceChanged→SurfaceView.updateSurface→View.layout→Choreographer）。ANR 約 3.1 秒後に am_kill user request after error（hide_error_dialogs=1 の自動終了と推定）。直前に Activity onDestroy 15:42:38.933/onCreate 15:42:39.439、RetroFilter::initialize(360,640) 15:42:46.662。往復1でも onDestroy 34.282→onCreate 34.676→RetroFilter::initialize(360,640) 41.182 の約 6.5 秒。構造: resize の onWindowResize が GL スレッドのロックを待つ間 main が 5 秒超ブロックし入力ディスパッチ ANR。回避策は裁定18（ダイアログ Wait 自動タップ、窓10秒/復帰20秒）。
 
 ## in_progress
 
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
+- [ ] `      #313` 実機 mt8183 で resize 時 main スレッド 5 秒超ブロックによる入力ディスパッチ ANR（#306 派生）
+  > 裁定17/18 実機再試行の main スタック（docs/evidence/306/retry17/round2_down_main_stack.txt、PID 10644、ANR 15:42:45.826）: main tid=1 は android.opengl.GLSurfaceView$GLThread.onWindowResize(GLSurfaceView.java:1789) で android.opengl.GLSurfaceView$GLThreadManager の Object.wait 待ち（surfaceChanged→SurfaceView.updateSurface→View.layout→Choreographer）。ANR 約 3.1 秒後に am_kill user request after error（hide_error_dialogs=1 の自動終了と推定）。直前に Activity onDestroy 15:42:38.933/onCreate 15:42:39.439、RetroFilter::initialize(360,640) 15:42:46.662。往復1でも onDestroy 34.282→onCreate 34.676→RetroFilter::initialize(360,640) 41.182 の約 6.5 秒。構造: resize の onWindowResize が GL スレッドのロックを待つ間 main が 5 秒超ブロックし入力ディスパッチ ANR。回避策は裁定18（ダイアログ Wait 自動タップ、窓10秒/復帰20秒）。
+- [ ] `      #314` 【RE・中】DIAL/INFO と PACK 実行時経路の確定（v1015、v1013 の続き）
 
 ## blocked
 
@@ -152,6 +153,7 @@
   > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
   > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
+- [ ] `      #315` 【RE・低】オペコード頻度スキャンと未確定上位20命令の確定（v1016、v1013 の続き）
 
 ## done
 
