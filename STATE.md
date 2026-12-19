@@ -2,6 +2,19 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-19 (20) — #288 NDK ビルド成功・#304 実装 1c8fc66b（verifier APPROVE・ff-merge）・端末 60 分出現なし
+
+- **#288 NDK 実ビルド（`c010fb24`、端末なし）**: 一時 worktree `C:\Users\hiroki.kogarumai\tmp_288_build` で `gradlew.bat assembleDebug -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_Android/rust` → **BUILD SUCCESSFUL in 25m 28s**（43 tasks executed）。APK `148347987` bytes / md5 `c2f476f636eab93a52703b26088a994c` / sha256 `f884a978193b235aa25725b6a3ffd6bd76859ada331f583725e28c39f5a1c2f6`。FaceGen 関連（`facegen_sidecar` / `npc_manager`）の新規警告 **0**（`docs/evidence/306/build.log` 比較、included header の既存 glm/Jolt 警告のみ）。証跡 `docs/evidence/288/ndk_build.log`（初回は local.properties 不在で 34s 失敗、`tmp_306_build/local.properties` コピー後に再実行）。**APK は #304 merge 前の c010fb24 時点**。
+- **#304 実装（`1c8fc66b`、local・未 push）**: branch `304-equip`（worktree `~/.local/share/opencode/worktree/a81be0/304-equip`）を master へ ff-merge。8 files / +461 -32。変更: `equipment_manager.h/.cpp`、`game_console.h/.cpp`、`ui_inventory_panel.h/.cpp`、`renderer.cpp`（`Renderer::initGameSystems()` console callbacks のみ）、`tests/armor_biped_tests.cpp`。禁止対象・rust/ 変更なし。
+  - 原作差分をコメント・commit 本文に明記: 原作 console に equip/unequip は無く script 関数 `0x10EE`/`0x10EF`（handler `0x5162B0`/`0x5164C0`）。script 実行系が無いため中核を原作意味に合わせ、検証用 console から同ルーチンを呼ぶ。
+  - BMDT/bipedSlotMask 非書換。generic slot 0→15 昇順・process slot 表 16 件上限・衝突旧 item 全 slot 解除。ring 枝 bit7→Left / bit6→Right・両側時は新 item 側の旧 ring のみ解除・片側時は空き側へ反転。console は ItemFactory/InventoryGrid/EquipmentManager 接続＋成否 bool。UI は選択行再タップで toggle・armorRating/マーカー更新。状態ログ（id, mask, occupied 16-bit, getAllEquipped size, 旧 id）追加。
+  - verifier 独立検証 **APPROVE**（必須修正なし）: `ArmorBipedTests` 88/88（+17）、host ALL GREEN（0 failed / 0 inconclusive）、`precheck` OK、`gen_data_tsv --check` OK、`g++ -fsyntax-only` 4 TU RC=0。陰性対照は独立再現で衝突順逆転/BMDT 書換とも 87/88 FAIL、復元後 88/88。
+  - verifier 推奨（未修正・残差）: generic 内側走査の RTTI cast（非TESBipedModelForm skip）・RACE 0x09 除外はコメントのみ、console equip 失敗時の非装備 item が grid 追加され得る（isEquippable 事前チェック推奨）、replaced ログは複数衝突時最後の 1 件、UI 再タップは従来の選択解除を置換、`0x41DF40`/`0x45A500` は Item に状態が無く未実装、#304 commit 後の NDK ビルド未確認。
+  - tsumugi #304: todo 維持（version 3、notes 2）に実装 land・原作差分・検証・残差・実機未実施 note を追記。
+- **証跡 commit（`32aa1a7e`、local・未 push）**: `docs/evidence/288/ndk_build.log`（1.0 MB）と `docs/evidence/304/{host_tests,negative_controls,negative_control_reverse_order,negative_control_bmdt_rewrite}.log` を force add（`*.log` gitignore 対象）。`precheck` OK。
+- **端末待機 C**: 10:42:34〜11:40:49 の 12 回（5 分間隔、60 分）すべて `adb devices` 0 台、`G0011K0602760BPN` 出現なし。実機受入は未実施のまま。
+- **未 push**: `1c8fc66b`・`32aa1a7e` と本 STATE 節（`origin/master == c010fb24`）。
+
 ## 2026-12-19 (19) — 裁定22 実データ0はFAIL・INCONCLUSIVE opt-in・M1/M2/L1/L2/L3 commit・A系再生成
 
 - **裁定22 修正（`f26bce84`、local）**:
