@@ -130,8 +130,8 @@ adb -s <serial> shell input keyevent 66
 
 期待（再起動直後）:
 `choose id=8 handled=1 rebuilt=0 shown=0 fallback=1 flag88=0 globalB3B294=0x0 globalB131F8=0`
-注: step 7 を同一プロセスで先に実行した場合のみ `flag88=1 globalB3B294=0x1234` が残る
-（`fallback=1` と `globalB131F8` は step 9 実行歴に依存）。
+注: step 7 を同一プロセスで先に実行した場合のみ `flag88=1 globalB3B294=0x1234` が残る。
+注: `fallback=1` は `fail` 指定により常に 1。`globalB131F8` は同一プロセスで先に step 8（id 9）を実行した場合のみ 2 が残る（再起動直後は 0）。
 
 10. console を閉じる:
 
