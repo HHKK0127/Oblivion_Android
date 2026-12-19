@@ -3231,14 +3231,17 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
 
         for (const auto& sub : rec.subRecords) {
             if (std::memcmp(sub.tag, "PLDT", 4) == 0 && sub.size() >= 12) {
+                pack.hasPldt = true;
                 pack.locationType = readI32(sub.data.data());
                 pack.locationFormID = readU32(sub.data.data() + 4);
                 pack.locationRadius = readI32(sub.data.data() + 8);
             } else if (std::memcmp(sub.tag, "PTDT", 4) == 0 && sub.size() >= 12) {
+                pack.hasPtdt = true;
                 pack.targetKind = readI32(sub.data.data());
                 pack.targetFormID = readU32(sub.data.data() + 4);
                 pack.targetCount = readI32(sub.data.data() + 8);
             } else if (std::memcmp(sub.tag, "PSDT", 4) == 0 && sub.size() >= 8) {
+                pack.hasPsdt = true;
                 // xEdit PSDT: Month@0, DayOfWeek@1, Date@2, Time@3 (0xFF = any),
                 // Duration u32@4 (hours, 0 = unconstrained).
                 pack.scheduleMonth = sub.data[0];

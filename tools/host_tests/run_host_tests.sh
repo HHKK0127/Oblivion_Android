@@ -315,6 +315,10 @@ SOURCES=(
   app/src/main/cpp/game/condition_system.cpp
   app/src/main/cpp/tests/ai_package_tests.cpp
   app/src/main/cpp/game/ai_package.cpp
+  app/src/main/cpp/game/pack_state_machine.cpp
+  app/src/main/cpp/tests/pack_state_machine_tests.cpp
+  app/src/main/cpp/tests/dialogue_ai_tests.cpp
+  app/src/main/cpp/dialogue/dialogue_ai_canon.cpp
   app/src/main/cpp/tests/barter_price_tests.cpp
   app/src/main/cpp/tests/blend_settings_tests.cpp
   app/src/main/cpp/system/blend_settings.cpp

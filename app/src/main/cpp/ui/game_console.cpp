@@ -711,6 +711,20 @@ void GameConsole::registerBuiltinCommands() {
 
     // === Dialogue commands ===
     registerCommand("talk", "Start dialogue with NPC: talk [npcId] (nearest when omitted)", [this](const std::vector<std::string>& args) { cmdTalk(args); });
+    // Verification-only command (port addition; not in the original console
+    // table): exercises the v1015 DIAL/INFO start plans and DialogMenu logic.
+    registerCommand("dialogueai", "v1015 DIAL/INFO verification: dialogueai <activate|package|greet|script|choose|info> [args]", [this](const std::vector<std::string>& args) {
+        if (!gameRefs.dialogueAiCommand) {
+            appendOutput("Dialogue AI verifier not connected");
+            return;
+        }
+        std::string line;
+        for (size_t i = 1; i < args.size(); ++i) {
+            if (i > 1) line.push_back(' ');
+            line += args[i];
+        }
+        appendOutput(gameRefs.dialogueAiCommand(line));
+    });
     registerCommand("voicetest", "Verify NPC voice playback end to end", [this](const std::vector<std::string>&) { cmdVoiceTest(); });
     registerCommand("selecttopic", "Select dialogue topic: selecttopic <index>", [this](const std::vector<std::string>& args) { cmdSelectTopic(args); });
     registerCommand("selectchoice", "Select dialogue choice: selectchoice <index>", [this](const std::vector<std::string>& args) { cmdSelectChoice(args); });

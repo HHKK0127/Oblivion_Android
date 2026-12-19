@@ -140,6 +140,8 @@ public:
         std::function<void(int)> selectDialogueTopic;
         std::function<void(int)> selectDialogueChoice;
         std::function<void()> endDialogue;
+        // Verification-only v1015 DIAL/INFO + PACK console (port addition).
+        std::function<std::string(const std::string&)> dialogueAiCommand;
 
         // Books
         std::function<bool(uint32_t)> openBook;

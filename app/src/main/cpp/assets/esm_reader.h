@@ -220,6 +220,13 @@ struct AIPackageData {
     uint32_t targetFormID = 0;       // PTDT offset 4
     int32_t targetCount = 0;         // PTDT offset 8
 
+    // v1015 §5.1 presence bits for the 0x5672A0 classification (pkg+0x24 /
+    // pkg+0x28 are pointers in the original; decodePackage records whether
+    // the subrecord was present).
+    bool hasPldt = false;
+    bool hasPtdt = false;
+    bool hasPsdt = false;
+
     // Condition list size in the exe is both CTDA (24 B, 6172) and CTDT
     // (20 B old form, 18) appended through 0x56A7B0: total 6190. conditionCount
     // counts every parsed condition subrecord; ctdtCount is the CTDT subset.

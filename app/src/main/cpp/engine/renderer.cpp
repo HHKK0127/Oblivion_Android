@@ -18,6 +18,7 @@
 #include "../assets/dds_header.h"
 #include "../ui/book_image_path.h"
 #include "../ui/book_image_texture.h"
+#include "../dialogue/dialogue_ai_canon.h"
 #include "../world/door.h"
 #include "../game/container.h"
 #include "../game/encumbrance.h"
@@ -1377,6 +1378,11 @@ bool Renderer::initGameSystems() {
         };
         refs.endDialogue = [this]() {
             closeDialogue();
+        };
+        // Verification-only v1015 console command; the original console has
+        // no dialogueai command (port addition, documented in the commit).
+        refs.dialogueAiCommand = [](const std::string& cmd) -> std::string {
+            return oblivion::dialogue::runDialogueAiVerificationConsole(cmd);
         };
     refs.openBook = [this](uint32_t formID) -> bool {
         return openBook(formID);

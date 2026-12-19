@@ -314,6 +314,7 @@ add_library(native-lib SHARED
     game/spell_manager.cpp
     game/navmesh_manager.cpp
     game/ai_package.cpp
+    game/pack_state_machine.cpp
     game/ai_scheduler.cpp
     game/loot_generator.cpp
     game/book_reader.cpp
@@ -599,6 +600,7 @@ add_library(native-lib SHARED
     dialogue/dialogue_integration.cpp
         dialogue/voice_sound_db.cpp
     dialogue/topic_resolver.cpp
+    dialogue/dialogue_ai_canon.cpp
     game/player_character_state.cpp
 
     # Phase 52: FaceGen System

@@ -42,6 +42,8 @@
 #include "tests/merchant_persistence_tests.h"
 #include "tests/condition_tests.h"
 #include "tests/ai_package_tests.h"
+#include "tests/pack_state_machine_tests.h"
+#include "tests/dialogue_ai_tests.h"
 #include "tests/barter_price_tests.h"
 #include "tests/blend_settings_tests.h"
 #include "tests/gmst_string_tests.h"
@@ -315,6 +317,20 @@ int main() {
         AiPackageTests t;
         const bool ok = t.runAllTests();
         runSuite("AiPackageTests", ok, t.getSummary(), failed);
+    }
+    {
+        // PACK PKDT type 0..11 classification, action rows and +0x11D state
+        // machine (v1015 §5).
+        ai::PackStateMachineTests t;
+        const bool ok = t.runAllTests();
+        runSuite("PackStateMachineTests", ok, t.getSummary(), failed);
+    }
+    {
+        // DIAL/INFO condition evaluation, four conversation start paths,
+        // Topic_Resolve candidates, response chain and DialogMenu (v1015).
+        oblivion::dialogue::DialogueAiTests t;
+        const bool ok = t.runAllTests();
+        runSuite("DialogueAiTests", ok, t.getSummary(), failed);
     }
 
         {
