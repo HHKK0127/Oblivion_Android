@@ -1,0 +1,10 @@
+12-19 09:06:56.064 I/JNI_Bridge( 6067): nativeToggleDebugMenu called
+12-19 09:06:56.064 I/DebugMenu( 6067): DebugMenu opened
+12-19 09:06:56.064 I/Renderer( 6067): Debug Menu opened
+12-19 09:06:58.640 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:06:58.644 I/Renderer( 6067): Game Console opened
+12-19 09:06:58.645 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:07:02.570 I/ConsoleInputBridge( 6067): Console command: equip 300667
+12-19 09:07:02.571 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 300667
+12-19 09:07:02.572 I/EquipmentManager( 6067): equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+12-19 09:07:05.125 I/ConsoleInputBridge( 6067): Debug console closed

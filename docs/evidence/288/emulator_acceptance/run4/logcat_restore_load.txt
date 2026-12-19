@@ -1,0 +1,44 @@
+12-19 10:07:16.763 I/Renderer(10905): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 10:07:16.842 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:17.855 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:18.874 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:19.883 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:20.888 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:21.900 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:22.920 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:23.929 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:24.943 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:25.956 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:26.970 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:27.987 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:30.228 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:50.830 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:51.847 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:52.847 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:53.878 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:54.882 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:07:55.900 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:08:00.791 D/AssetManager(10905): Loaded ESM from file: /data/user/0/com.example.oblivion/files/data/Oblivion.esm (277504985 bytes)
+12-19 10:09:28.207 I/Renderer(10905): loadBSAArchives: game data already loaded, skipping
+12-19 10:09:30.550 I/Renderer(10905): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 10:09:30.585 I/Renderer(10905):   [OK] Loaded BSA: Oblivion - Meshes.bsa
+12-19 10:09:30.635 I/Renderer(10905):   [OK] Loaded BSA: Oblivion - Textures - Compressed.bsa
+12-19 10:09:30.645 I/Renderer(10905):   [OK] Loaded BSA: Oblivion - Sounds.bsa
+12-19 10:09:30.718 I/Renderer(10905):   [OK] Loaded BSA: Oblivion - Voices1.bsa
+12-19 10:09:30.812 I/Renderer(10905):   [OK] Loaded BSA: Oblivion - Voices2.bsa
+12-19 10:09:30.816 I/Renderer(10905):   [OK] Loaded BSA: Oblivion - Misc.bsa
+12-19 10:09:30.826 I/Renderer(10905):   [OK] Loaded BSA: DLCShiveringIsles - Meshes.bsa
+12-19 10:09:30.833 I/Renderer(10905):   [OK] Loaded BSA: DLCShiveringIsles - Textures.bsa
+12-19 10:09:30.839 I/Renderer(10905):   [OK] Loaded BSA: DLCShiveringIsles - Sounds.bsa
+12-19 10:09:30.880 I/Renderer(10905):   [OK] Loaded BSA: DLCShiveringIsles - Voices.bsa
+12-19 10:09:30.892 I/Renderer(10905):   [OK] Loaded BSA: Knights.bsa
+12-19 10:09:30.900 I/Renderer(10905):   [OK] Loaded BSA: DLCBattlehornCastle.bsa
+12-19 10:09:30.903 I/Renderer(10905):   [OK] Loaded BSA: DLCFrostcrag.bsa
+12-19 10:09:30.907 I/Renderer(10905):   [OK] Loaded BSA: DLCHorseArmor.bsa
+12-19 10:09:30.909 I/Renderer(10905):   [OK] Loaded BSA: DLCOrrery.bsa
+12-19 10:09:30.913 I/Renderer(10905):   [OK] Loaded BSA: DLCThievesDen.bsa
+12-19 10:09:30.917 I/Renderer(10905):   [OK] Loaded BSA: DLCVileLair.bsa
+12-19 10:09:30.962 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:09:31.977 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:09:32.992 I/Renderer(10905): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 10:09:34.641 D/AssetManager(10905): Loaded ESM from file: /data/user/0/com.example.oblivion/files/data/Oblivion.esm (277504985 bytes)

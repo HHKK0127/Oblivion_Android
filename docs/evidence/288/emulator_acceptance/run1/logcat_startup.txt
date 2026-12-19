@@ -1,0 +1,146 @@
+12-19 08:41:15.311 I/JNI_Bridge( 6067): nativeInitAudioBridge called
+12-19 08:41:15.311 I/JNI_Bridge( 6067): g_assetManager set successfully: 0x7c2a526197f0
+12-19 08:41:15.311 D/JNI_Bridge( 6067): AAssetManager set for audio system
+12-19 08:41:15.312 D/JNI_Bridge( 6067): JavaVM set
+12-19 08:41:15.312 D/JNI_Bridge( 6067): MainActivity global reference set
+12-19 08:41:15.312 I/JNI_Bridge( 6067): Asset manager bridge initialized successfully
+12-19 08:41:15.313 I/JNI_Bridge( 6067): Audio cache dir set to: /data/user/0/com.example.oblivion/cache
+12-19 08:41:15.315 I/MainActivity( 6067): Created data directory: /data/user/0/com.example.oblivion/files/data
+12-19 08:41:15.315 I/MainActivity( 6067): BSA data path stored: /data/user/0/com.example.oblivion/files/data (will be set on native after engine init)
+12-19 08:41:16.153 I/JNI_Bridge( 6067): nativeSetDataPath: renderer not ready, path stored for init(): /data/user/0/com.example.oblivion/files/data
+12-19 08:41:16.154 I/GameRenderer( 6067): BSA data path registered on native (pre-init): /data/user/0/com.example.oblivion/files/data
+12-19 08:41:16.155 I/JNI_Bridge( 6067): === nativeInitEngine called ===
+12-19 08:41:16.155 I/JNI_Bridge( 6067): Creating new Renderer instance...
+12-19 08:41:16.155 I/JNI_Bridge( 6067): STEP 1: Allocating Renderer object...
+12-19 08:41:16.156 I/JNI_Bridge( 6067): STEP 1: SUCCESS - Renderer object allocated
+12-19 08:41:16.156 I/JNI_Bridge( 6067): STEP 2: Calling Renderer::init(1920, 1080)...
+12-19 08:41:16.588 D/SettingsManager( 6067): Settings: /data/user/0/com.example.oblivion/files/data/Oblivion.ini not readable, using built-in defaults
+12-19 08:41:17.126 I/Renderer( 6067): Creating UISystem...
+12-19 08:41:17.126 I/UISystem( 6067): UISystem initialized
+12-19 08:41:17.126 I/UISystem( 6067): UISystem screen size set to 1920x1200
+12-19 08:41:17.126 I/Renderer( 6067): UISystem initialized successfully (Phase 9 UI Framework ready)
+12-19 08:41:17.155 D/UISystem( 6067): Registered UIComponent: SpellSelectionPanel (id=1) on layer 200
+12-19 08:41:18.302 D/UISystem( 6067): Registered UIComponent: World Map (id=18) on layer 10
+12-19 08:41:18.302 I/Renderer( 6067): MapUI created and registered in UISystem
+12-19 08:41:18.303 D/UISystem( 6067): Registered UIComponent: MiniMap (id=19) on layer 5
+12-19 08:41:18.303 I/Renderer( 6067): MiniMap created and registered in UISystem
+12-19 08:41:18.304 I/Renderer( 6067): Creating InventoryGrid...
+12-19 08:41:18.304 I/Renderer( 6067): InventoryGrid initialized (max weight 150.0 kg)
+12-19 08:41:18.305 D/UISystem( 6067): Registered UIComponent: Inventory (id=20) on layer 15
+12-19 08:41:18.305 I/Renderer( 6067): UIInventoryPanel created and registered in UISystem
+12-19 08:41:18.305 D/UISystem( 6067): Registered UIComponent: Character (id=21) on layer 16
+12-19 08:41:18.305 I/Renderer( 6067): UICharacterSheet created and registered in UISystem
+12-19 08:41:18.419 I/Renderer( 6067): Applying registered game data path: /data/user/0/com.example.oblivion/files/data
+12-19 08:41:18.420 I/Renderer( 6067): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 08:41:18.420 D/AssetManager( 6067): Loading BSA archive: Oblivion - Meshes.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa)
+12-19 08:41:18.420 E/BSAReader( 6067): Failed to open BSA '/data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa': archive file could not be read
+12-19 08:41:18.420 E/AssetManager( 6067): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa
+12-19 08:41:18.420 D/AssetManager( 6067): Loading BSA archive: Oblivion - Textures - Compressed.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa)
+12-19 08:41:18.421 E/BSAReader( 6067): Failed to open BSA '/data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa': archive file could not be read
+12-19 08:41:18.421 E/AssetManager( 6067): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa
+12-19 08:41:18.421 D/AssetManager( 6067): Loading BSA archive: Oblivion - Sounds.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa)
+12-19 08:41:18.421 E/BSAReader( 6067): Failed to open BSA '/data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa': archive file could not be read
+12-19 08:41:18.422 E/AssetManager( 6067): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa
+12-19 08:41:18.422 D/AssetManager( 6067): Loading BSA archive: Oblivion - Voices1.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa)
+12-19 08:41:18.422 E/BSAReader( 6067): Failed to open BSA '/data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa': archive file could not be read
+12-19 08:41:18.422 E/AssetManager( 6067): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa
+12-19 08:41:18.422 D/AssetManager( 6067): Loading BSA archive: Oblivion - Voices2.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa)
+12-19 08:41:18.422 E/BSAReader( 6067): Failed to open BSA '/data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa': archive file could not be read
+12-19 08:41:18.423 E/AssetManager( 6067): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa
+12-19 08:41:18.423 D/AssetManager( 6067): Loading BSA archive: Oblivion - Misc.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa)
+12-19 08:41:18.423 E/BSAReader( 6067): Failed to open BSA '/data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa': archive file could not be read
+12-19 08:41:18.423 E/AssetManager( 6067): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa
+12-19 08:41:18.424 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:18.424 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:18.455 I/JNI_Bridge( 6067): STEP 2: init() returned 1
+12-19 08:41:18.455 I/JNI_Bridge( 6067): ===== INIT RESULT: SUCCESS =====
+12-19 08:41:18.455 I/JNI_Bridge( 6067): SUCCESS: Renderer initialized successfully
+12-19 08:41:18.455 I/JNI_Bridge( 6067): Returning handle to Java: 0x7c29e2617aa0
+12-19 08:41:18.458 D/JNI_Bridge( 6067): nativeSetViewport called: 1920 x 1200
+12-19 08:41:18.466 I/UISystem( 6067): UISystem screen size set to 1920x1200
+12-19 08:41:18.466 I/Renderer( 6067): UISystem screen size updated to: 1920x1200
+12-19 08:41:18.467 D/UISystem( 6067): Registered UIComponent: Joystick (id=37) on layer 100
+12-19 08:41:18.467 D/UISystem( 6067): Registered UIComponent: AttackButton (id=38) on layer 100
+12-19 08:41:18.467 D/UISystem( 6067): Registered UIComponent: BlockButton (id=39) on layer 100
+12-19 08:41:18.468 D/UISystem( 6067): Registered UIComponent: CastSpellButton (id=40) on layer 100
+12-19 08:41:18.468 D/UISystem( 6067): Registered UIComponent: QuickSlot1 (id=41) on layer 90
+12-19 08:41:18.468 D/UISystem( 6067): Registered UIComponent: QuickSlot2 (id=42) on layer 90
+12-19 08:41:18.468 D/UISystem( 6067): Registered UIComponent: QuickSlot3 (id=43) on layer 90
+12-19 08:41:18.469 D/UISystem( 6067): Registered UIComponent: QuickSlot4 (id=44) on layer 90
+12-19 08:41:18.475 D/JNI_Bridge( 6067): nativeSetViewSize called: 1920.0 x 1200.0
+12-19 08:41:18.476 I/JNI_Bridge( 6067): nativeSetDisplayModes: 1 mode(s) reported, 1 kept
+12-19 08:41:18.492 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:18.492 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:18.495 I/Renderer( 6067): Launcher kept: no usable game data path (dataPath='/data/user/0/com.example.oblivion/files/data')
+12-19 08:41:19.495 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:19.495 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:20.508 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:20.508 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:21.524 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:21.525 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:22.562 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:22.563 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:23.601 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:23.602 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:24.606 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:24.606 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:25.621 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:25.621 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:26.629 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:26.630 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:27.638 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:27.638 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:28.658 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:28.659 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:29.676 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:29.676 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:30.687 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:30.687 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:31.704 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:31.704 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:32.720 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:32.720 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:33.722 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:33.722 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:34.738 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:34.739 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:35.759 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:35.759 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:36.778 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:36.779 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:37.795 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:37.796 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:38.803 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:38.804 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:39.813 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:39.814 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:40.820 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:40.820 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:41.828 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:41.828 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:42.837 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:42.837 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:43.837 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:43.838 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:44.838 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:44.838 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:45.847 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:45.847 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:46.854 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:46.854 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:47.861 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:47.861 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:48.872 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:48.873 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:49.879 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:49.880 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:50.892 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:50.893 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:51.893 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:51.894 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:52.905 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:52.905 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:53.906 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:53.906 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races
+12-19 08:41:54.909 E/AssetManager( 6067): ESM file not found: Oblivion.esm
+12-19 08:41:54.909 E/Renderer( 6067): Oblivion.esm not found - chargen will have NO races

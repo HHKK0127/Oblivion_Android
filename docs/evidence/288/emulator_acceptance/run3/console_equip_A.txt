@@ -1,0 +1,1 @@
+12-19 09:59:00.282 I/EquipmentManager( 9667): equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000

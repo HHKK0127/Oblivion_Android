@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-19 (21) — #304 エミュレータ機能受入 3/3 一致・#288 は裁定待ち・N1〜N3 と A 系再生成
+
+- **裁定**: #304 はエミュレータ `emulator-5554` の機能検証として受入済み、実機は未実施（端末 `G0011K0602760BPN` 未接続）。#288 は実行時 EGM 切替手段が無く before/after 方式が裁定待ちのため、エミュレータでも未実施。
+- **環境・反映**: 対象 APK は `e76504f1`（md5 `426a6a108020146b20f309610704a391`、size `148353823`、ホスト=端末一致）。`/sdcard/OblivionData` 18 件・md5 全一致。記録は `docs/evidence/288/emulator_acceptance.md` と `docs/evidence/304/emulator_acceptance.md`、証跡は `docs/evidence/288/emulator_acceptance/run{1,2,3,4}/`。
+- **実装**: N1〜N3 を個別 commit（`149347ac` v1012、`be9c31eb` v1013、`dc9a7ddc` v1014）。A 系再生成と件数テスト追随（`4e5c313b`、corpus_index 820→823、evidence 1967→1982、claims/targets 50757 不変）。`app/`・`rust/` 変更なし。
+- **検証**: 完全 run は run2/run3/run4 の 3 本（各 run とも `pm clear` → `files/data` 0 件 → 18 件復元 → HUD）。#304 console 6 行＋陰性対照 3 行が 3/3 同一（`run_consistency.txt`）、UI 経路も 3/3 同一で console と一致。BMDT は `mask=0x8004`/`0xA000` 不変。画面差分は `pixel_compare_304.txt` で 3 run の符号一致。`gen_data_tsv --check` OK、`test_data_tsv` / `test_gen_data_tsv` / `test_code_ref_audit` 全 PASS、`precheck` OK。
+- **未確認**: 実機受入（端末未接続）。#288 の Vajhira before/after・`facegen head:` ログ・body 5 部位退行比較（撮影方式の裁定待ち）。runbook との差分: `equip 3` は `unknown item`（Health Potion は `equip 2001` で `not equippable`）、復元ログは `[OK] Loaded BSA:`、`hide_error_dialogs=1`（期待 `null`、由来候補は `docs/evidence/306/real_gpu_report.txt:63`、設定者は未確認・未変更）。巨大 logcat は受入関連行の抜粋に置換。N1〜N3 と A 系再生成は local commit で未 push（push は人間承認）。
+
 ## 2026-12-19 (20) — #288 NDK ビルド成功・#304 実装 1c8fc66b（verifier APPROVE・ff-merge）・端末 60 分出現なし
 
 - **#288 NDK 実ビルド（`c010fb24`、端末なし）**: 一時 worktree `C:\Users\hiroki.kogarumai\tmp_288_build` で `gradlew.bat assembleDebug -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_Android/rust` → **BUILD SUCCESSFUL in 25m 28s**（43 tasks executed）。APK `148347987` bytes / md5 `c2f476f636eab93a52703b26088a994c` / sha256 `f884a978193b235aa25725b6a3ffd6bd76859ada331f583725e28c39f5a1c2f6`。FaceGen 関連（`facegen_sidecar` / `npc_manager`）の新規警告 **0**（`docs/evidence/306/build.log` 比較、included header の既存 glm/Jolt 警告のみ）。証跡 `docs/evidence/288/ndk_build.log`（初回は local.properties 不在で 34s 失敗、`tmp_306_build/local.properties` コピー後に再実行）。**APK は #304 merge 前の c010fb24 時点**。

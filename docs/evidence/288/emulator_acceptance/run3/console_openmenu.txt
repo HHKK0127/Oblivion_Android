@@ -1,0 +1,2 @@
+12-19 09:58:35.587 I/Renderer( 9667): Menu open requested: inventory
+12-19 09:58:35.587 I/Renderer( 9667): Inventory UI opened

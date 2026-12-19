@@ -1,0 +1,124 @@
+12-19 08:47:25.295 I/JNI_Bridge( 6067): nativeInitAudioBridge called
+12-19 08:47:25.296 I/JNI_Bridge( 6067): g_assetManager set successfully: 0x7c2a526197f0
+12-19 08:47:25.297 D/JNI_Bridge( 6067): AAssetManager set for audio system
+12-19 08:47:25.298 D/JNI_Bridge( 6067): JavaVM set
+12-19 08:47:25.303 D/JNI_Bridge( 6067): MainActivity global reference set
+12-19 08:47:25.303 I/JNI_Bridge( 6067): Asset manager bridge initialized successfully
+12-19 08:47:25.315 I/JNI_Bridge( 6067): Audio cache dir set to: /data/user/0/com.example.oblivion/cache
+12-19 08:47:25.316 I/MainActivity( 6067): BSA data path stored: /data/user/0/com.example.oblivion/files/data (will be set on native after engine init)
+12-19 08:47:25.904 I/JNI_Bridge( 6067): BSA data path set to: /data/user/0/com.example.oblivion/files/data
+12-19 08:47:25.908 I/GameRenderer( 6067): BSA data path registered on native (pre-init): /data/user/0/com.example.oblivion/files/data
+12-19 08:47:25.908 I/JNI_Bridge( 6067): === nativeInitEngine called ===
+12-19 08:47:25.909 I/JNI_Bridge( 6067): Renderer already existed when new OpenGL context was created (app resume).
+12-19 08:47:25.909 I/JNI_Bridge( 6067): Cleaning up and deleting old Renderer to ensure all OpenGL resources are recreated on the new context...
+12-19 08:47:26.124 I/UISystem( 6067): All UI components cleared
+12-19 08:47:26.125 I/UISystem( 6067): UISystem cleaned up
+12-19 08:47:26.125 I/UISystem( 6067): All UI components cleared
+12-19 08:47:26.126 I/UISystem( 6067): UISystem cleaned up
+12-19 08:47:27.427 I/JNI_Bridge( 6067): Creating new Renderer instance...
+12-19 08:47:27.427 I/JNI_Bridge( 6067): STEP 1: Allocating Renderer object...
+12-19 08:47:27.427 I/JNI_Bridge( 6067): STEP 1: SUCCESS - Renderer object allocated
+12-19 08:47:27.428 I/JNI_Bridge( 6067): STEP 2: Calling Renderer::init(1920, 1080)...
+12-19 08:47:27.556 D/SettingsManager( 6067): Settings: /data/user/0/com.example.oblivion/files/data/Oblivion.ini not readable, using built-in defaults
+12-19 08:47:27.743 I/Renderer( 6067): Creating UISystem...
+12-19 08:47:27.743 I/UISystem( 6067): UISystem initialized
+12-19 08:47:27.744 I/UISystem( 6067): UISystem screen size set to 1920x1200
+12-19 08:47:27.744 I/Renderer( 6067): UISystem initialized successfully (Phase 9 UI Framework ready)
+12-19 08:47:27.767 D/UISystem( 6067): Registered UIComponent: SpellSelectionPanel (id=52) on layer 200
+12-19 08:47:29.214 D/UISystem( 6067): Registered UIComponent: World Map (id=69) on layer 10
+12-19 08:47:29.215 I/Renderer( 6067): MapUI created and registered in UISystem
+12-19 08:47:29.215 D/UISystem( 6067): Registered UIComponent: MiniMap (id=70) on layer 5
+12-19 08:47:29.216 I/Renderer( 6067): MiniMap created and registered in UISystem
+12-19 08:47:29.216 I/Renderer( 6067): Creating InventoryGrid...
+12-19 08:47:29.217 I/Renderer( 6067): InventoryGrid initialized (max weight 150.0 kg)
+12-19 08:47:29.219 D/UISystem( 6067): Registered UIComponent: Inventory (id=71) on layer 15
+12-19 08:47:29.219 I/Renderer( 6067): UIInventoryPanel created and registered in UISystem
+12-19 08:47:29.219 D/UISystem( 6067): Registered UIComponent: Character (id=72) on layer 16
+12-19 08:47:29.219 I/Renderer( 6067): UICharacterSheet created and registered in UISystem
+12-19 08:47:29.346 I/Renderer( 6067): Applying registered game data path: /data/user/0/com.example.oblivion/files/data
+12-19 08:47:29.347 I/Renderer( 6067): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 08:47:29.347 D/AssetManager( 6067): Loading BSA archive: Oblivion - Meshes.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa)
+12-19 08:47:29.401 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa
+12-19 08:47:29.403 I/Renderer( 6067):   [OK] Loaded BSA: Oblivion - Meshes.bsa
+12-19 08:47:29.403 D/AssetManager( 6067): Loading BSA archive: Oblivion - Textures - Compressed.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa)
+12-19 08:47:29.452 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa
+12-19 08:47:29.453 I/Renderer( 6067):   [OK] Loaded BSA: Oblivion - Textures - Compressed.bsa
+12-19 08:47:29.454 D/AssetManager( 6067): Loading BSA archive: Oblivion - Sounds.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa)
+12-19 08:47:29.460 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa
+12-19 08:47:29.462 I/Renderer( 6067):   [OK] Loaded BSA: Oblivion - Sounds.bsa
+12-19 08:47:29.462 D/AssetManager( 6067): Loading BSA archive: Oblivion - Voices1.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa)
+12-19 08:47:29.546 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa
+12-19 08:47:29.548 I/Renderer( 6067):   [OK] Loaded BSA: Oblivion - Voices1.bsa
+12-19 08:47:29.548 D/AssetManager( 6067): Loading BSA archive: Oblivion - Voices2.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa)
+12-19 08:47:29.660 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa
+12-19 08:47:29.660 I/Renderer( 6067):   [OK] Loaded BSA: Oblivion - Voices2.bsa
+12-19 08:47:29.661 D/AssetManager( 6067): Loading BSA archive: Oblivion - Misc.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa)
+12-19 08:47:29.666 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa
+12-19 08:47:29.668 I/Renderer( 6067):   [OK] Loaded BSA: Oblivion - Misc.bsa
+12-19 08:47:29.668 D/AssetManager( 6067): Loading BSA archive: DLCShiveringIsles - Meshes.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Meshes.bsa)
+12-19 08:47:29.682 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Meshes.bsa
+12-19 08:47:29.682 I/Renderer( 6067):   [OK] Loaded BSA: DLCShiveringIsles - Meshes.bsa
+12-19 08:47:29.682 D/AssetManager( 6067): Loading BSA archive: DLCShiveringIsles - Textures.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Textures.bsa)
+12-19 08:47:29.694 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Textures.bsa
+12-19 08:47:29.695 I/Renderer( 6067):   [OK] Loaded BSA: DLCShiveringIsles - Textures.bsa
+12-19 08:47:29.695 D/AssetManager( 6067): Loading BSA archive: DLCShiveringIsles - Sounds.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Sounds.bsa)
+12-19 08:47:29.703 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Sounds.bsa
+12-19 08:47:29.704 I/Renderer( 6067):   [OK] Loaded BSA: DLCShiveringIsles - Sounds.bsa
+12-19 08:47:29.705 D/AssetManager( 6067): Loading BSA archive: DLCShiveringIsles - Voices.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Voices.bsa)
+12-19 08:47:29.759 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCShiveringIsles - Voices.bsa
+12-19 08:47:29.760 I/Renderer( 6067):   [OK] Loaded BSA: DLCShiveringIsles - Voices.bsa
+12-19 08:47:29.760 D/AssetManager( 6067): Loading BSA archive: Knights.bsa (full: /data/user/0/com.example.oblivion/files/data/Knights.bsa)
+12-19 08:47:29.778 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/Knights.bsa
+12-19 08:47:29.779 I/Renderer( 6067):   [OK] Loaded BSA: Knights.bsa
+12-19 08:47:29.779 D/AssetManager( 6067): Loading BSA archive: DLCBattlehornCastle.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCBattlehornCastle.bsa)
+12-19 08:47:29.784 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCBattlehornCastle.bsa
+12-19 08:47:29.786 I/Renderer( 6067):   [OK] Loaded BSA: DLCBattlehornCastle.bsa
+12-19 08:47:29.786 D/AssetManager( 6067): Loading BSA archive: DLCFrostcrag.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCFrostcrag.bsa)
+12-19 08:47:29.789 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCFrostcrag.bsa
+12-19 08:47:29.790 I/Renderer( 6067):   [OK] Loaded BSA: DLCFrostcrag.bsa
+12-19 08:47:29.790 D/AssetManager( 6067): Loading BSA archive: DLCHorseArmor.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCHorseArmor.bsa)
+12-19 08:47:29.793 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCHorseArmor.bsa
+12-19 08:47:29.794 I/Renderer( 6067):   [OK] Loaded BSA: DLCHorseArmor.bsa
+12-19 08:47:29.794 D/AssetManager( 6067): Loading BSA archive: DLCOrrery.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCOrrery.bsa)
+12-19 08:47:29.797 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCOrrery.bsa
+12-19 08:47:29.798 I/Renderer( 6067):   [OK] Loaded BSA: DLCOrrery.bsa
+12-19 08:47:29.799 D/AssetManager( 6067): Loading BSA archive: DLCThievesDen.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCThievesDen.bsa)
+12-19 08:47:29.801 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCThievesDen.bsa
+12-19 08:47:29.802 I/Renderer( 6067):   [OK] Loaded BSA: DLCThievesDen.bsa
+12-19 08:47:29.802 D/AssetManager( 6067): Loading BSA archive: DLCVileLair.bsa (full: /data/user/0/com.example.oblivion/files/data/DLCVileLair.bsa)
+12-19 08:47:29.806 D/BSAReader( 6067): BSA opened: /data/user/0/com.example.oblivion/files/data/DLCVileLair.bsa
+12-19 08:47:29.807 I/Renderer( 6067):   [OK] Loaded BSA: DLCVileLair.bsa
+12-19 08:47:29.831 I/AssetManager( 6067): Loose plugin Oblivion.esm is 277504985 bytes; waiting 1500 ms for it to settle
+12-19 08:47:29.831 I/Renderer( 6067): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-19 08:47:29.833 I/JNI_Bridge( 6067): STEP 2: init() returned 1
+12-19 08:47:29.834 I/JNI_Bridge( 6067): ===== INIT RESULT: SUCCESS =====
+12-19 08:47:29.834 I/JNI_Bridge( 6067): SUCCESS: Renderer initialized successfully
+12-19 08:47:29.834 I/JNI_Bridge( 6067): Returning handle to Java: 0x7c29e2617aa0
+12-19 08:47:29.836 D/JNI_Bridge( 6067): nativeSetViewport called: 1920 x 1200
+12-19 08:47:29.841 I/UISystem( 6067): UISystem screen size set to 1920x1200
+12-19 08:47:29.841 I/Renderer( 6067): UISystem screen size updated to: 1920x1200
+12-19 08:47:29.842 D/UISystem( 6067): Registered UIComponent: Joystick (id=88) on layer 100
+12-19 08:47:29.842 D/UISystem( 6067): Registered UIComponent: AttackButton (id=89) on layer 100
+12-19 08:47:29.842 D/UISystem( 6067): Registered UIComponent: BlockButton (id=90) on layer 100
+12-19 08:47:29.842 D/UISystem( 6067): Registered UIComponent: CastSpellButton (id=91) on layer 100
+12-19 08:47:29.842 D/UISystem( 6067): Registered UIComponent: QuickSlot1 (id=92) on layer 90
+12-19 08:47:29.843 D/UISystem( 6067): Registered UIComponent: QuickSlot2 (id=93) on layer 90
+12-19 08:47:29.843 D/UISystem( 6067): Registered UIComponent: QuickSlot3 (id=94) on layer 90
+12-19 08:47:29.844 D/UISystem( 6067): Registered UIComponent: QuickSlot4 (id=95) on layer 90
+12-19 08:47:29.847 D/JNI_Bridge( 6067): nativeSetViewSize called: 1920.0 x 1200.0
+12-19 08:47:29.848 I/JNI_Bridge( 6067): nativeSetDisplayModes: 1 mode(s) reported, 1 kept
+12-19 08:47:29.856 I/Renderer( 6067): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-19 08:47:30.879 I/Renderer( 6067): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-19 08:47:35.491 D/AssetManager( 6067): Loaded ESM from file: /data/user/0/com.example.oblivion/files/data/Oblivion.esm (277504985 bytes)
+12-19 08:47:35.492 I/Renderer( 6067):   [OK] Extracted Oblivion.esm (277504985 bytes)
+12-19 08:47:35.494 I/Renderer( 6067): Parsing Oblivion.esm on a worker thread...
+12-19 08:47:35.495 D/ESMReader( 6067): Loading plugin from memory: Oblivion.esm (277504985 bytes)
+12-19 08:47:35.495 D/ESMReader( 6067): Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+12-19 08:47:44.450 I/ESMReader( 6067): Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+12-19 08:47:44.454 I/ESMReader( 6067): AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+12-19 08:47:44.455 I/ESMReader( 6067): Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+12-19 08:47:44.586 D/ESMReader( 6067): FormIDs remapped for Oblivion.esm: 1 index(es)
+12-19 08:47:44.606 I/ESMReader( 6067): Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+12-19 08:47:44.609 I/ESMReader( 6067): AI package references resolved for Oblivion.esm: 0 links (0 unresolved), 7209 packages available
+12-19 08:47:44.611 I/ESMReader( 6067): Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+12-19 08:47:44.640 I/Renderer( 6067):   [OK] Loaded Oblivion.esm (async, accepted esm size=277504985)

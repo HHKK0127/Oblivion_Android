@@ -1,0 +1,81 @@
+--------- beginning of main
+12-19 10:01:46.796 I/Renderer( 9667): === Touch event detected === ID: 0, Action: 0, Coords: (900.0, 663.0)
+12-19 10:01:46.796 I/Renderer( 9667): Touch converted: (900.0, 663.0) -> (900.0, 663.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 10:01:46.796 I/Renderer( 9667): Renderer: dispatching to UISystem: action=0, x=900.0, y=663.0
+12-19 10:01:46.796 I/UISystem( 9667): UISystem::onTouchDown: x=900.0, y=663.0, id=0
+12-19 10:01:46.796 I/UISystem( 9667): UISystem::dispatchEvent: type=0, pos=(900.0, 663.0), layers=7, totalComponents=13
+12-19 10:01:46.796 I/UISystem( 9667):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 10:01:46.796 I/UISystem( 9667):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:46.796 I/UISystem( 9667):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:46.797 I/UISystem( 9667):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:46.797 I/UISystem( 9667):   - 'Joystick' at (222, 978) size (333x333) vis=0 en=1 hit=0
+12-19 10:01:46.797 I/UISystem( 9667):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.797 I/UISystem( 9667):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.797 I/UISystem( 9667):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.798 I/UISystem( 9667):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.798 I/UISystem( 9667):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 10:01:46.798 I/UISystem( 9667):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 10:01:46.798 I/UISystem( 9667): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 10:01:46.798 I/UISystem( 9667): UISystem::onTouchDown: dispatchEvent returned 1
+12-19 10:01:46.798 I/Renderer( 9667): Touch consumed by UISystem
+12-19 10:01:46.804 I/Renderer( 9667): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 663.0)
+12-19 10:01:46.805 I/Renderer( 9667): Touch converted: (900.0, 663.0) -> (900.0, 663.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 10:01:46.805 I/Renderer( 9667): Renderer: dispatching to UISystem: action=1, x=900.0, y=663.0
+12-19 10:01:46.805 I/UISystem( 9667): UISystem::onTouchUp: x=900.0, y=663.0, id=0
+12-19 10:01:46.806 I/UISystem( 9667): UISystem::dispatchEvent: type=1, pos=(900.0, 663.0), layers=7, totalComponents=13
+12-19 10:01:46.807 I/UISystem( 9667):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 10:01:46.807 I/UISystem( 9667):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:46.807 I/UISystem( 9667):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:46.807 I/UISystem( 9667):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:46.808 I/UISystem( 9667):   - 'Joystick' at (222, 978) size (333x333) vis=0 en=1 hit=0
+12-19 10:01:46.808 I/UISystem( 9667):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.809 I/UISystem( 9667):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.810 I/UISystem( 9667):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.810 I/UISystem( 9667):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:46.810 I/UISystem( 9667):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 10:01:46.810 I/UISystem( 9667):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 10:01:46.811 I/UISystem( 9667): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 10:01:46.812 I/UISystem( 9667): UISystem::onTouchUp: dispatchEvent returned 1
+12-19 10:01:46.812 I/Renderer( 9667): Touch consumed by UISystem
+12-19 10:01:48.076 I/Renderer( 9667): === Touch event detected === ID: 0, Action: 0, Coords: (900.0, 663.0)
+12-19 10:01:48.077 I/Renderer( 9667): Touch converted: (900.0, 663.0) -> (900.0, 663.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 10:01:48.077 I/Renderer( 9667): Renderer: dispatching to UISystem: action=0, x=900.0, y=663.0
+12-19 10:01:48.077 I/UISystem( 9667): UISystem::onTouchDown: x=900.0, y=663.0, id=0
+12-19 10:01:48.077 I/UISystem( 9667): UISystem::dispatchEvent: type=0, pos=(900.0, 663.0), layers=7, totalComponents=13
+12-19 10:01:48.077 I/UISystem( 9667):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 10:01:48.077 I/UISystem( 9667):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'Joystick' at (222, 978) size (333x333) vis=0 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 10:01:48.078 I/UISystem( 9667):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 10:01:48.079 I/UISystem( 9667): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 10:01:48.079 I/UISystem( 9667): UISystem::onTouchDown: dispatchEvent returned 1
+12-19 10:01:48.079 I/Renderer( 9667): Touch consumed by UISystem
+12-19 10:01:48.080 I/Renderer( 9667): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 663.0)
+12-19 10:01:48.081 I/Renderer( 9667): Touch converted: (900.0, 663.0) -> (900.0, 663.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 10:01:48.081 I/Renderer( 9667): Renderer: dispatching to UISystem: action=1, x=900.0, y=663.0
+12-19 10:01:48.081 I/UISystem( 9667): UISystem::onTouchUp: x=900.0, y=663.0, id=0
+12-19 10:01:48.081 I/UISystem( 9667): UISystem::dispatchEvent: type=1, pos=(900.0, 663.0), layers=7, totalComponents=13
+12-19 10:01:48.082 I/UISystem( 9667):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'Joystick' at (222, 978) size (333x333) vis=0 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 10:01:48.082 I/UISystem( 9667):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 10:01:48.083 I/UISystem( 9667):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 10:01:48.083 I/UISystem( 9667): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 10:01:48.083 I/UISystem( 9667): UISystem::onTouchUp: dispatchEvent returned 1
+12-19 10:01:48.083 I/Renderer( 9667): Touch consumed by UISystem
+12-19 10:01:49.155 I/Renderer( 9667): Terrain textured: 0 of 9 drawn cells, 0 texture bindings, 0 LTEX loaded
+12-19 10:01:49.155 I/Renderer( 9667): Terrain overlay: 9 cells with ATXT/VTXT layers, 0 overlay texture bindings
+12-19 10:01:49.155 I/Renderer( 9667): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-19 10:01:49.156 I/Renderer( 9667): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 

@@ -1,0 +1,84 @@
+--------- beginning of main
+12-19 09:51:42.199 I/Renderer( 8080): === Touch event detected === ID: 0, Action: 0, Coords: (900.0, 865.0)
+12-19 09:51:42.199 I/Renderer( 8080): Touch converted: (900.0, 865.0) -> (900.0, 865.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 09:51:42.200 I/Renderer( 8080): Renderer: dispatching to UISystem: action=0, x=900.0, y=865.0
+12-19 09:51:42.200 I/UISystem( 8080): UISystem::onTouchDown: x=900.0, y=865.0, id=0
+12-19 09:51:42.200 I/UISystem( 8080): UISystem::dispatchEvent: type=0, pos=(900.0, 865.0), layers=7, totalComponents=13
+12-19 09:51:42.201 I/UISystem( 8080):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 09:51:42.201 I/UISystem( 8080):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:42.201 I/UISystem( 8080):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:42.201 I/UISystem( 8080):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:42.201 I/UISystem( 8080):   - 'Joystick' at (56, 811) size (333x333) vis=0 en=1 hit=0
+12-19 09:51:42.201 I/UISystem( 8080):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.201 I/UISystem( 8080):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.202 I/UISystem( 8080):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.202 I/UISystem( 8080):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.202 I/UISystem( 8080):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 09:51:42.202 I/UISystem( 8080):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 09:51:42.203 I/UISystem( 8080): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 09:51:42.203 I/UISystem( 8080): UISystem::onTouchDown: dispatchEvent returned 1
+12-19 09:51:42.203 I/Renderer( 8080): Touch consumed by UISystem
+12-19 09:51:42.205 I/Renderer( 8080): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 865.0)
+12-19 09:51:42.205 I/Renderer( 8080): Touch converted: (900.0, 865.0) -> (900.0, 865.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 09:51:42.205 I/Renderer( 8080): Renderer: dispatching to UISystem: action=1, x=900.0, y=865.0
+12-19 09:51:42.205 I/UISystem( 8080): UISystem::onTouchUp: x=900.0, y=865.0, id=0
+12-19 09:51:42.205 I/UISystem( 8080): UISystem::dispatchEvent: type=1, pos=(900.0, 865.0), layers=7, totalComponents=13
+12-19 09:51:42.205 I/UISystem( 8080):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 09:51:42.205 I/UISystem( 8080):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:42.206 I/UISystem( 8080):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:42.206 I/UISystem( 8080):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'Joystick' at (56, 811) size (333x333) vis=0 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 09:51:42.207 I/UISystem( 8080):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 09:51:42.208 I/UISystem( 8080): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 09:51:42.208 I/UISystem( 8080): UISystem::onTouchUp: dispatchEvent returned 1
+12-19 09:51:42.208 I/Renderer( 8080): Touch consumed by UISystem
+12-19 09:51:43.197 I/Renderer( 8080): Static: placed=1666, meshes=0, drawn=853, cache=853 (pending=224, missing=0, radius=6000)
+12-19 09:51:43.200 I/Renderer( 8080): ObjLod: drawn=0, pending=0, missing=0, cells=121
+12-19 09:51:43.511 I/Renderer( 8080): === Touch event detected === ID: 0, Action: 0, Coords: (900.0, 865.0)
+12-19 09:51:43.511 I/Renderer( 8080): Touch converted: (900.0, 865.0) -> (900.0, 865.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 09:51:43.511 I/Renderer( 8080): Renderer: dispatching to UISystem: action=0, x=900.0, y=865.0
+12-19 09:51:43.511 I/UISystem( 8080): UISystem::onTouchDown: x=900.0, y=865.0, id=0
+12-19 09:51:43.511 I/UISystem( 8080): UISystem::dispatchEvent: type=0, pos=(900.0, 865.0), layers=7, totalComponents=13
+12-19 09:51:43.511 I/UISystem( 8080):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 09:51:43.511 I/UISystem( 8080):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:43.512 I/UISystem( 8080):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:43.512 I/UISystem( 8080):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:43.512 I/UISystem( 8080):   - 'Joystick' at (56, 811) size (333x333) vis=0 en=1 hit=0
+12-19 09:51:43.512 I/UISystem( 8080):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.512 I/UISystem( 8080):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.512 I/UISystem( 8080):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.514 I/UISystem( 8080):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.514 I/UISystem( 8080):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 09:51:43.514 I/UISystem( 8080):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 09:51:43.514 I/EquipmentManager( 8080): equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+12-19 09:51:43.514 I/UISystem( 8080): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 09:51:43.514 I/UISystem( 8080): UISystem::onTouchDown: dispatchEvent returned 1
+12-19 09:51:43.514 I/Renderer( 8080): Touch consumed by UISystem
+12-19 09:51:43.519 I/Renderer( 8080): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 865.0)
+12-19 09:51:43.519 I/Renderer( 8080): Touch converted: (900.0, 865.0) -> (900.0, 865.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-19 09:51:43.519 I/Renderer( 8080): Renderer: dispatching to UISystem: action=1, x=900.0, y=865.0
+12-19 09:51:43.519 I/UISystem( 8080): UISystem::onTouchUp: x=900.0, y=865.0, id=0
+12-19 09:51:43.519 I/UISystem( 8080): UISystem::dispatchEvent: type=1, pos=(900.0, 865.0), layers=7, totalComponents=13
+12-19 09:51:43.519 I/UISystem( 8080):   - 'SpellSelectionPanel' at (528, 240) size (864x720) vis=0 en=1 hit=0
+12-19 09:51:43.519 I/UISystem( 8080):   - 'CastSpellButton' at (1764, 733) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:43.519 I/UISystem( 8080):   - 'BlockButton' at (1764, 889) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:43.519 I/UISystem( 8080):   - 'AttackButton' at (1764, 1044) size (133x133) vis=1 en=1 hit=0
+12-19 09:51:43.520 I/UISystem( 8080):   - 'Joystick' at (56, 811) size (333x333) vis=0 en=1 hit=0
+12-19 09:51:43.520 I/UISystem( 8080):   - 'QuickSlot4' at (1820, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.520 I/UISystem( 8080):   - 'QuickSlot3' at (1736, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.520 I/UISystem( 8080):   - 'QuickSlot2' at (1651, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.521 I/UISystem( 8080):   - 'QuickSlot1' at (1567, 22) size (78x78) vis=1 en=1 hit=0
+12-19 09:51:43.521 I/UISystem( 8080):   - 'Character' at (760, 310) size (400x580) vis=0 en=1 hit=0
+12-19 09:51:43.522 I/UISystem( 8080):   - 'Inventory' at (0, 0) size (100x100) vis=1 en=1 hit=0
+12-19 09:51:43.522 I/UISystem( 8080): UISystem::dispatchEvent: event consumed by 'Inventory'
+12-19 09:51:43.522 I/UISystem( 8080): UISystem::onTouchUp: dispatchEvent returned 1
+12-19 09:51:43.522 I/Renderer( 8080): Touch consumed by UISystem
+12-19 09:51:46.487 I/Renderer( 8080): Terrain textured: 9 of 9 drawn cells, 36 texture bindings, 14 LTEX loaded
+12-19 09:51:46.487 I/Renderer( 8080): Terrain overlay: 9 cells with ATXT/VTXT layers, 36 overlay texture bindings
+12-19 09:51:46.489 I/Renderer( 8080): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-19 09:51:46.493 I/Renderer( 8080): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 

@@ -1,0 +1,64 @@
+12-19 09:53:28.136 I/Renderer( 9667): bInvalidateOlderFiles=1 (loose vs BSA priority)
+12-19 09:53:28.136 I/Renderer( 9667): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-19 09:53:28.136 D/AssetManager( 9667): Loading BSA archive: Oblivion - Meshes.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa)
+12-19 09:53:28.137 E/AssetManager( 9667): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Meshes.bsa
+12-19 09:53:28.137 W/Renderer( 9667):   [--] BSA listed but not found (skipped): Oblivion - Meshes.bsa
+12-19 09:53:28.137 D/AssetManager( 9667): Loading BSA archive: Oblivion - Textures - Compressed.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa)
+12-19 09:53:28.137 E/AssetManager( 9667): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Textures - Compressed.bsa
+12-19 09:53:28.138 W/Renderer( 9667):   [--] BSA listed but not found (skipped): Oblivion - Textures - Compressed.bsa
+12-19 09:53:28.138 D/AssetManager( 9667): Loading BSA archive: Oblivion - Sounds.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa)
+12-19 09:53:28.139 E/AssetManager( 9667): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Sounds.bsa
+12-19 09:53:28.139 W/Renderer( 9667):   [--] BSA listed but not found (skipped): Oblivion - Sounds.bsa
+12-19 09:53:28.139 D/AssetManager( 9667): Loading BSA archive: Oblivion - Voices1.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa)
+12-19 09:53:28.140 E/AssetManager( 9667): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices1.bsa
+12-19 09:53:28.140 W/Renderer( 9667):   [--] BSA listed but not found (skipped): Oblivion - Voices1.bsa
+12-19 09:53:28.140 D/AssetManager( 9667): Loading BSA archive: Oblivion - Voices2.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa)
+12-19 09:53:28.140 E/AssetManager( 9667): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Voices2.bsa
+12-19 09:53:28.140 W/Renderer( 9667):   [--] BSA listed but not found (skipped): Oblivion - Voices2.bsa
+12-19 09:53:28.140 D/AssetManager( 9667): Loading BSA archive: Oblivion - Misc.bsa (full: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa)
+12-19 09:53:28.141 E/AssetManager( 9667): Failed to open BSA archive: /data/user/0/com.example.oblivion/files/data/Oblivion - Misc.bsa
+12-19 09:53:28.141 W/Renderer( 9667):   [--] BSA listed but not found (skipped): Oblivion - Misc.bsa
+12-19 09:53:28.142 I/Renderer( 9667): Loaded 0 / 6 BSA archives
+12-19 09:53:28.202 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:29.202 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:30.210 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:31.211 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:32.215 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:33.250 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:34.278 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:35.306 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:36.326 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:37.344 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:38.354 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:39.355 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:40.362 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:41.387 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:42.388 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:43.403 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:44.406 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:45.422 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:46.436 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:47.441 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:48.455 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:49.455 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:50.467 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:51.472 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:52.475 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:53.484 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:54.504 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:55.511 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:56.515 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:57.542 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:58.547 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:53:59.547 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:00.577 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:01.597 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:02.609 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:03.658 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:04.705 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:28.591 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:29.600 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:30.623 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:31.624 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:32.635 I/Renderer( 9667): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-19 09:54:33.141 D/AssetManager( 9667): Loaded ESM from file: /data/user/0/com.example.oblivion/files/data/Oblivion.esm (277504985 bytes)

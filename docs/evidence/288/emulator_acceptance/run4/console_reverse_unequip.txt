@@ -1,0 +1,1 @@
+12-19 10:19:32.324 I/EquipmentManager(10905): unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0

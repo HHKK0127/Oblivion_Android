@@ -1,0 +1,33 @@
+# Emulator acceptance environment 2026-12-19 17:41:10 JST
+device: emulator-5554
+model: sdk_gphone64_x86_64
+android: 14
+abi: x86_64
+wm size: Physical size: 1920x1200
+wm density: Physical density: 240
+user_rotation: 0
+accelerometer_rotation: 1
+screen_off_timeout: 2147483647
+hide_error_dialogs: 1
+window_insets:
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+      ROTATION_180={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1920,1110], configFrame=[0,36][1920,1110]}
+      ROTATION_270={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1200,1830], configFrame=[0,36][1200,1830]}
+  WindowInsetsStateController
+    InsetsState
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+disk:
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-40  29G 9.2G   20G  32% /data/user/0
+/dev/fuse         29G 9.2G   20G  32% /storage/emulated
+OblivionData count: 18
+power:
+  mWakefulness=Awake
+Display Power: com.android.server.power.PowerManagerService$1@7fb5d11
+focus before:
+  mCurrentFocus=Window{39f829c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{cbd1f68 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t577}

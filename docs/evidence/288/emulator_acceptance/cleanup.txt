@@ -1,0 +1,11 @@
+# cleanup 2026-12-19 19:49:39 JST
+device: emulator-5554
+am force-stop com.example.oblivion: done (pid now: )
+foreground keyevent: HOME
+wm size: Physical size: 1920x1200
+wm density: Physical density: 240
+user_rotation: 0
+accelerometer_rotation: 1
+screen_off_timeout: 2147483647
+hide_error_dialogs: 1
+notes: settings were not modified during this acceptance; files/data (18 files) left in place.

@@ -1,0 +1,45 @@
+12-19 09:00:06.424 I/ConsoleInputBridge( 6067): Console command: openmenu inventory
+12-19 09:00:06.425 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: openmenu inventory
+12-19 09:00:06.426 I/Renderer( 6067): Menu open requested: inventory
+12-19 09:00:06.427 I/Renderer( 6067): Inventory UI opened
+12-19 09:00:09.000 I/ConsoleInputBridge( 6067): Debug console closed
+12-19 09:06:04.813 I/JNI_Bridge( 6067): nativeOnBackKey called
+12-19 09:06:56.064 I/JNI_Bridge( 6067): nativeToggleDebugMenu called
+12-19 09:06:56.064 I/DebugMenu( 6067): DebugMenu opened
+12-19 09:06:56.064 I/Renderer( 6067): Debug Menu opened
+12-19 09:06:58.640 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:06:58.644 I/Renderer( 6067): Game Console opened
+12-19 09:06:58.645 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:07:02.570 I/ConsoleInputBridge( 6067): Console command: equip 300667
+12-19 09:07:02.571 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 300667
+12-19 09:07:02.572 I/EquipmentManager( 6067): equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+12-19 09:07:05.125 I/ConsoleInputBridge( 6067): Debug console closed
+12-19 09:08:07.779 I/JNI_Bridge( 6067): nativeOnBackKey called
+12-19 09:09:36.246 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:09:36.258 I/Renderer( 6067): Game Console opened
+12-19 09:09:36.259 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:09:39.979 I/ConsoleInputBridge( 6067): Console command: equip 300659
+12-19 09:09:39.979 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 300659
+12-19 09:09:39.980 I/EquipmentManager( 6067): equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+12-19 09:09:42.424 I/ConsoleInputBridge( 6067): Debug console closed
+12-19 09:10:32.893 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:10:32.896 I/Renderer( 6067): Game Console opened
+12-19 09:10:32.897 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:10:37.038 I/ConsoleInputBridge( 6067): Console command: unequip 15
+12-19 09:10:37.041 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: unequip 15
+12-19 09:10:37.043 I/EquipmentManager( 6067): unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+12-19 09:10:39.602 I/ConsoleInputBridge( 6067): Debug console closed
+12-19 09:11:43.556 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:11:43.556 I/Renderer( 6067): Game Console opened
+12-19 09:11:43.557 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:11:47.324 I/ConsoleInputBridge( 6067): Console command: equip 300659
+12-19 09:11:47.325 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 300659
+12-19 09:11:47.326 I/EquipmentManager( 6067): equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+12-19 09:11:49.984 I/ConsoleInputBridge( 6067): Debug console closed
+12-19 09:11:55.168 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:11:55.168 I/Renderer( 6067): Game Console opened
+12-19 09:11:55.168 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:11:58.986 I/ConsoleInputBridge( 6067): Console command: equip 300667
+12-19 09:11:58.987 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 300667
+12-19 09:11:58.991 I/EquipmentManager( 6067): equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+12-19 09:12:01.558 I/ConsoleInputBridge( 6067): Debug console closed

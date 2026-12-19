@@ -1,0 +1,44 @@
+# emulator OblivionData MD5 verification 2026-12-19 17:36:28 JST
+device: emulator-5554
+host_dir: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data
+device_dir: /sdcard/OblivionData
+
+## host md5
+4ea35689e7d27963133fbe262b790c89  DLCBattlehornCastle.bsa
+d88d9925d8becb3b96c4283a4222f7ea  DLCFrostcrag.bsa
+3c9afad232aa35eca60720b3df937c0f  DLCHorseArmor.bsa
+54a66fbd4df04e0f4a2e202e79fdb28d  DLCOrrery.bsa
+143651188a4699fe05878c3be61a89f5  DLCShiveringIsles - Meshes.bsa
+79b63cac54fc9d50cab940777d1f9788  DLCShiveringIsles - Sounds.bsa
+7c4b2f6f38d914b713f63ac16f0fd522  DLCShiveringIsles - Textures.bsa
+380db8d164c3c06f2bcc4c5963941fcb  DLCShiveringIsles - Voices.bsa
+bb7abeb3b282492675550eae9de79a62  DLCThievesDen.bsa
+f930f727663a7d675c3069c56713d09d  DLCVileLair.bsa
+68f19dec3a9dab17d9f470a56a03853f  Knights.bsa
+284e8841d500e79b3eb395834c0a32e8  Oblivion - Meshes.bsa
+2f5761282fb50ebc22ee3166fe097bf3  Oblivion - Misc.bsa
+67ef4f487a6a1d7a46ccf75ccaf759c3  Oblivion - Sounds.bsa
+e667cccbaeab503548c2b31ae1c856b0  Oblivion - Textures - Compressed.bsa
+bb6e998dcea77954e3e547a56ed11240  Oblivion - Voices1.bsa
+a5a4ac74d56a52d95f3c71bb07725661  Oblivion - Voices2.bsa
+1d276c84cbefb66cb420150801f49f3d  Oblivion.esm
+
+## device md5
+4ea35689e7d27963133fbe262b790c89  DLCBattlehornCastle.bsa
+d88d9925d8becb3b96c4283a4222f7ea  DLCFrostcrag.bsa
+3c9afad232aa35eca60720b3df937c0f  DLCHorseArmor.bsa
+54a66fbd4df04e0f4a2e202e79fdb28d  DLCOrrery.bsa
+143651188a4699fe05878c3be61a89f5  DLCShiveringIsles - Meshes.bsa
+79b63cac54fc9d50cab940777d1f9788  DLCShiveringIsles - Sounds.bsa
+7c4b2f6f38d914b713f63ac16f0fd522  DLCShiveringIsles - Textures.bsa
+380db8d164c3c06f2bcc4c5963941fcb  DLCShiveringIsles - Voices.bsa
+bb7abeb3b282492675550eae9de79a62  DLCThievesDen.bsa
+f930f727663a7d675c3069c56713d09d  DLCVileLair.bsa
+68f19dec3a9dab17d9f470a56a03853f  Knights.bsa
+284e8841d500e79b3eb395834c0a32e8  Oblivion - Meshes.bsa
+2f5761282fb50ebc22ee3166fe097bf3  Oblivion - Misc.bsa
+67ef4f487a6a1d7a46ccf75ccaf759c3  Oblivion - Sounds.bsa
+e667cccbaeab503548c2b31ae1c856b0  Oblivion - Textures - Compressed.bsa
+bb6e998dcea77954e3e547a56ed11240  Oblivion - Voices1.bsa
+a5a4ac74d56a52d95f3c71bb07725661  Oblivion - Voices2.bsa
+1d276c84cbefb66cb420150801f49f3d  Oblivion.esm

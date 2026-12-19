@@ -1,0 +1,1 @@
+12-19 10:19:45.794 I/Renderer(10905): console equip failed: id=999999999 reason=unknown item

@@ -1,0 +1,10 @@
+12-19 09:15:05.750 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:15:05.751 I/Renderer( 6067): Game Console opened
+12-19 09:15:05.751 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:15:09.232 I/ConsoleInputBridge( 6067): Console command: equip 999999999
+12-19 09:15:09.232 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 999999999
+12-19 09:15:09.233 I/Renderer( 6067): console equip failed: id=999999999 reason=unknown item
+12-19 09:15:13.052 I/ConsoleInputBridge( 6067): Console command: equip 3
+12-19 09:15:13.052 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 3
+12-19 09:15:13.052 I/Renderer( 6067): console equip failed: id=3 reason=unknown item
+12-19 09:15:16.041 I/ConsoleInputBridge( 6067): Debug console closed

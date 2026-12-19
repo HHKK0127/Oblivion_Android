@@ -1,0 +1,7 @@
+12-19 09:16:26.797 I/JNI_Bridge( 6067): nativeToggleDebugConsole called
+12-19 09:16:26.797 I/Renderer( 6067): Game Console opened
+12-19 09:16:26.797 I/ConsoleInputBridge( 6067): Debug console opened
+12-19 09:16:30.258 I/ConsoleInputBridge( 6067): Console command: equip 2001
+12-19 09:16:30.258 I/JNI_Bridge( 6067): nativeExecuteConsoleCommand: equip 2001
+12-19 09:16:30.259 I/Renderer( 6067): console equip failed: id=2001 reason=not equippable
+12-19 09:16:33.755 I/ConsoleInputBridge( 6067): Debug console closed

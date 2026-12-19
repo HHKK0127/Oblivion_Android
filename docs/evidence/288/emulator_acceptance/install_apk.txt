@@ -1,0 +1,21 @@
+# APK install check 2026-12-19 17:40:08 JST
+device: emulator-5554
+host_apk: /mnt/c/Users/hiroki.kogarumai/tmp_head_build/app/build/outputs/apk/debug/app-debug.apk
+host_size: 148353823
+host_md5: 426a6a108020146b20f309610704a391
+host_sha256: 08a47170ca323f517d39898a4241ec72a737e1094791485561be0690c5385e76
+--- install ---
+Performing Streamed Install
+Success
+install_rc=0
+--- pm path ---
+package:/data/app/~~yj4W_yIaCYorJB-gv3REsA==/com.example.oblivion-HmFX_OaEk0896P9-RlvbYQ==/base.apk
+--- device base.apk md5/size ---
+-rw-r--r-- 1 system system 148353823 2026-12-19 08:40 /data/app/~~yj4W_yIaCYorJB-gv3REsA==/com.example.oblivion-HmFX_OaEk0896P9-RlvbYQ==/base.apk
+426a6a108020146b20f309610704a391  /data/app/~~yj4W_yIaCYorJB-gv3REsA==/com.example.oblivion-HmFX_OaEk0896P9-RlvbYQ==/base.apk
+08a47170ca323f517d39898a4241ec72a737e1094791485561be0690c5385e76  /data/app/~~yj4W_yIaCYorJB-gv3REsA==/com.example.oblivion-HmFX_OaEk0896P9-RlvbYQ==/base.apk
+--- dumpsys package version ---
+    versionCode=1000 minSdk=25 targetSdk=34
+    versionName=0.1.0
+    lastUpdateTime=2026-12-19 08:40:11
+      firstInstallTime=2026-10-08 08:56:55

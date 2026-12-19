@@ -1,0 +1,53 @@
+## run2
+09:47:46.258 [console] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+09:48:09.372 [console] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+09:48:31.806 [console] unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+09:48:54.932 [console] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+09:49:05.150 [console] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+09:49:30.765 [console] unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0
+09:49:56.948 [console] console equip failed: id=999999999 reason=unknown item
+09:50:10.300 [console] console equip failed: id=3 reason=unknown item
+09:50:23.664 [console] console equip failed: id=2001 reason=not equippable
+09:51:25.439 [ui] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+09:51:43.514 [ui] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+09:51:48.168 [ui] unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+09:52:03.929 [ui] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+09:52:07.592 [ui] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+09:52:12.246 [ui] unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0
+
+## run3
+09:59:00.282 [console] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+09:59:12.386 [console] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+09:59:24.563 [console] unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+09:59:37.431 [console] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+09:59:48.209 [console] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+10:00:00.636 [console] unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0
+10:00:25.341 [console] console equip failed: id=999999999 reason=unknown item
+10:00:37.847 [console] console equip failed: id=3 reason=unknown item
+10:00:49.853 [console] console equip failed: id=2001 reason=not equippable
+10:01:18.087 [ui] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+10:01:23.133 [ui] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+10:01:26.920 [ui] unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+10:01:30.956 [ui] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+10:01:34.695 [ui] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+10:01:38.834 [ui] unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0
+
+## run4
+10:18:09.114 [console] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+10:18:38.037 [console] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+10:18:52.416 [console] unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+10:19:07.857 [console] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+10:19:18.844 [console] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+10:19:32.324 [console] unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0
+10:19:45.794 [console] console equip failed: id=999999999 reason=unknown item
+10:19:59.230 [console] console equip failed: id=3 reason=unknown item
+10:20:13.019 [console] console equip failed: id=2001 reason=not equippable
+10:20:39.724 [ui] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+10:20:45.899 [ui] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+10:20:51.073 [ui] unequip id=0x00049673 mask=0xA000 occupied=0x0000 equipped=0
+10:20:56.012 [ui] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x00000000
+10:20:59.852 [ui] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00049673
+10:21:05.057 [ui] unequip id=0x0004967B mask=0x8004 occupied=0x0000 equipped=0
+
+## EQUALITY (tag + message ignoring timestamp, ordered)
+run2==run3: True run2==run4: True count: 15 15 15

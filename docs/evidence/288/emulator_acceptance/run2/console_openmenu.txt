@@ -1,0 +1,14 @@
+--------- beginning of main
+12-19 09:47:07.528 I/Renderer( 8080): Game Console opened
+12-19 09:47:09.762 I/Renderer( 8080): Static: placed=1666, meshes=0, drawn=853, cache=853 (pending=224, missing=0, radius=6000)
+12-19 09:47:09.764 I/Renderer( 8080): Terrain textured: 9 of 9 drawn cells, 36 texture bindings, 14 LTEX loaded
+12-19 09:47:09.765 I/Renderer( 8080): Terrain overlay: 9 cells with ATXT/VTXT layers, 36 overlay texture bindings
+12-19 09:47:09.765 I/Renderer( 8080): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-19 09:47:09.765 I/Renderer( 8080): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-19 09:47:09.767 I/Renderer( 8080): ObjLod: drawn=0, pending=0, missing=0, cells=121
+12-19 09:47:11.103 I/Renderer( 8080): Menu open requested: inventory
+12-19 09:47:11.104 I/Renderer( 8080): Inventory UI opened
+12-19 09:47:16.114 I/Renderer( 8080): Terrain textured: 9 of 9 drawn cells, 36 texture bindings, 14 LTEX loaded
+12-19 09:47:16.114 I/Renderer( 8080): Terrain overlay: 9 cells with ATXT/VTXT layers, 36 overlay texture bindings
+12-19 09:47:16.114 I/Renderer( 8080): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-19 09:47:16.115 I/Renderer( 8080): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
