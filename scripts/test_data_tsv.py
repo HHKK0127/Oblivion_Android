@@ -29,10 +29,10 @@ B_COUNTS = {
     "gmst_names.tsv": 2304,
 }
 EXPECTED_COUNTS = {
-    "corpus_index.tsv": 826,
+    "corpus_index.tsv": 828,
     "claims.tsv": 50757,
     "targets.tsv": 50757,
-    "evidence.tsv": 1995,
+    "evidence.tsv": 2003,
     "ids_ledger.tsv": 824,
     "open_questions.tsv": 8,
 }
@@ -111,7 +111,7 @@ def main() -> int:
             "backfill mismatch", br["file_id"], br["seq"])
 
     # evidence / ledger references
-    assert len(evidence) == 1995 and all(r[0] in file_ids for r in evidence)
+    assert len(evidence) == 2003 and all(r[0] in file_ids for r in evidence)
     assert len(ledger) == 824
     assert len({r[0] for r in ledger}) == 824
     void_ids = {r[0] for r in ledger if r[3] == "void"}
