@@ -24,3 +24,14 @@ mutant 2: rewrite BMDT on equip
   -> docs/evidence/304/negative_control_bmdt_rewrite.log
 
 Both mutants were reverted before the baseline re-run.
+
+## console equip isEquippable pre-check (2026-12-19, fix e76504f1)
+baseline (fixed source):
+  OBLIVION_HOST_JOBS=6 OBLIVION_RUST_DIR=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/rust OBLIVION_RUST_SKIP_BUILD=1 OBLIVION_ALLOW_WSL=1 OBLIVION_DATA_DIR="/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data" bash tools/host_tests/run_host_tests.sh
+  result: EXIT=0, ArmorBipedTests 89/89 passed, HOST RUNNER: ALL GREEN (0 failed / 0 inconclusive)
+  -> docs/evidence/304/host_tests_console_fix.log
+mutant: remove the isEquippable() pre-check block from equipment_manager.cpp consoleEquipItem()
+  result: EXIT=1, ArmorBipedTests 88/89 passed, FAILED: 304 console equip rejects non-equippable before grid add
+  HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive)
+  -> docs/evidence/304/negative_control_console_preguard.log
+fixed source was restored before commit e76504f1 (cmp verified; git diff matches committed fix).
