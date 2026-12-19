@@ -16,10 +16,10 @@ mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 EXPECTED_COUNTS = {
-    "corpus_index.tsv": 820,
+    "corpus_index.tsv": 823,
     "claims.tsv": 50757,
     "targets.tsv": 50757,
-    "evidence.tsv": 1967,
+    "evidence.tsv": 1982,
     "ids_ledger.tsv": 824,
     "open_questions.tsv": 8,
 }
