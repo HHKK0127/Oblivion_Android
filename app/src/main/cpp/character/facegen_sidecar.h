@@ -84,7 +84,7 @@ void loadSidecars(AssetManager& assets, const std::string& nifPath,
 // Optional per-apply statistics for the head[0] logcat line (#288).
 struct EgmApplyStats {
     uint32_t modesApplied = 0;     // modes with a nonzero coefficient * scale
-    uint32_t appliedVertices = 0;  // mesh vertices the loops touched
+    uint32_t appliedVertices = 0;  // meshVertices prefix visited by the mode loops (set even when all coefficients are 0)
     uint32_t verticesChanged = 0;  // vertices whose total displacement is nonzero
     float maxDelta = 0.0f;         // largest Euclidean vertex displacement
 };

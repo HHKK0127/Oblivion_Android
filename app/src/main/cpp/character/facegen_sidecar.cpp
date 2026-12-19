@@ -206,6 +206,8 @@ bool applyEgm(const EgmData& egm,
         }
     }
     if (stats) {
+        // Ruling 22 review: this counts the mesh prefix the loops visited, even
+        // when every coefficient is 0 (no vertex then moves; see verticesChanged).
         stats->appliedVertices = static_cast<uint32_t>(meshVertices);
         for (size_t v = 0; v < meshVertices; ++v) {
             const float dx = displacement[v][0];

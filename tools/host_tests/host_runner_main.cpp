@@ -1,5 +1,6 @@
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 #include "tests/script_vm_tests.h"
 #include "tests/phase30_integration_test.h"
@@ -58,18 +59,30 @@
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
 
-// Print a suite summary and report whether it passed. A suite that skipped its
-// real-data work still passes, but the skip is counted so "0 run / green" is
-// visible in the final tally.
-static int g_skippedSuites = 0;
+// Ruling 22: a suite that skipped its real-data work is not green evidence.
+// Without an explicit opt-in it is FAILED; OBLIVION_ALLOW_NO_REAL_DATA=1
+// permits the skip and reports it as INCONCLUSIVE in the result and tally.
+static bool allowNoRealData() {
+    const char* v = std::getenv("OBLIVION_ALLOW_NO_REAL_DATA");
+    return v != nullptr && std::strcmp(v, "1") == 0;
+}
+
+static int g_inconclusiveSuites = 0;
 
 static void runSuite(const char* name, bool ok, const std::string& summary, int& failed,
                      bool suiteSkipped = false) {
     std::printf("\n--- SUITE: %s ---\n", name);
     std::printf("%s\n", summary.c_str());
     if (suiteSkipped) {
-        g_skippedSuites++;
-        std::printf("--- SUITE RESULT: %s SKIPPED ---\n", name);
+        if (allowNoRealData()) {
+            g_inconclusiveSuites++;
+            std::printf("--- SUITE RESULT: %s INCONCLUSIVE ---\n", name);
+        } else {
+            failed++;
+            std::printf("--- SUITE RESULT: %s FAILED (real data missing / skipped; "
+                        "set OBLIVION_ALLOW_NO_REAL_DATA=1 to mark INCONCLUSIVE) ---\n",
+                        name);
+        }
         return;
     }
     if (!ok) {
@@ -428,7 +441,7 @@ int main() {
             runSuite("RaceSexPanelTests", ok, t.getSummary(), failed);
         }
 
-        std::printf("\n=== HOST RUNNER: %s (%d suite(s) failed, %d suite(s) skipped) ===\n",
-                    failed ? "FAILED" : "ALL GREEN", failed, g_skippedSuites);
+        std::printf("\n=== HOST RUNNER: %s (%d suite(s) failed, %d suite(s) inconclusive) ===\n",
+                    failed ? "FAILED" : "ALL GREEN", failed, g_inconclusiveSuites);
     return failed != 0 ? 1 : 0;
 }

@@ -23,6 +23,10 @@
 class AssetManager;
 struct Player;  // game/player.h — applied by applyRaceToPlayer
 
+// #288 S4: normalize RACE headParts[0] MODL to "meshes/<lowercase, slash>"
+// (empty input returns empty). Exposed for the host unit test.
+std::string normalizeNpcHeadPartPath(const std::string& modelPath);
+
 class NpcManager {
 private:
     std::unordered_map<uint32_t, std::shared_ptr<NPC>> npcs;

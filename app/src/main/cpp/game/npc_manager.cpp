@@ -429,6 +429,17 @@ std::vector<std::string> NpcManager::resolveNpcBodyPartPaths(
     return result;
 }
 
+std::string normalizeNpcHeadPartPath(const std::string& modelPath) {
+    if (modelPath.empty()) return {};
+    std::string norm = modelPath;
+    for (char& c : norm) {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    std::replace(norm.begin(), norm.end(), '\\', '/');
+    if (norm.rfind("meshes/", 0) != 0) norm = "meshes/" + norm;
+    return norm;
+}
+
 std::string NpcManager::resolveNpcHeadPartPath(
     const oblivion::NPCData& npcData) const {
     if (!m_esm || npcData.raceID == 0) return {};
@@ -436,12 +447,7 @@ std::string NpcManager::resolveNpcHeadPartPath(
     if (!race) return {};
     const auto& head = race->headParts[0];
     if (!head.present || head.modelPath.empty()) return {};
-    std::string norm = head.modelPath;
-    for (char& c : norm) {
-        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    }
-    std::replace(norm.begin(), norm.end(), '\\', '/');
-    if (norm.rfind("meshes/", 0) != 0) norm = "meshes/" + norm;
+    const std::string norm = normalizeNpcHeadPartPath(head.modelPath);
     if (m_assetMgr && !m_assetMgr->fileExists(norm)) {
         LOGW("resolveNpcHeadPartPath: head[0] not found: %s", norm.c_str());
         return {};

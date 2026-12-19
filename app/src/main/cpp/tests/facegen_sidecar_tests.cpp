@@ -1,8 +1,9 @@
 // #288 real-data/apply checks for FaceGen sidecars.
 //
 // Uses Oblivion.esm for the fixed FGGS/FGGA/FGTS arrays and Oblivion - Meshes.bsa
-// for EGM/EGT/TRI lookup by NIF path. Skips cleanly only when neither the ESM
-// nor the Meshes archive can be found.
+// for EGM/EGT/TRI lookup by NIF path. Ruling 22: when neither the ESM nor the
+// Meshes archive can be found the suite FAILs with counts; only
+// OBLIVION_ALLOW_NO_REAL_DATA=1 permits an INCONCLUSIVE skip.
 
 #include "facegen_sidecar_tests.h"
 
@@ -11,12 +12,14 @@
 #include "../assets/nif_parser.h"
 #include "../character/facegen_coefficients.h"
 #include "../character/facegen_sidecar.h"
+#include "../game/npc_manager.h"
 
 #include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -59,6 +62,11 @@ bool near(float a, float b, float eps = 1e-4f) {
     return std::fabs(a - b) <= eps;
 }
 
+bool allowNoRealData() {
+    const char* v = std::getenv("OBLIVION_ALLOW_NO_REAL_DATA");
+    return v != nullptr && std::strcmp(v, "1") == 0;
+}
+
 }  // namespace
 
 void FaceGenSidecarTests::record(const std::string& name, bool passed,
@@ -81,7 +89,10 @@ int FaceGenSidecarTests::getFailCount() const {
 std::string FaceGenSidecarTests::getSummary() const {
     if (skipped) {
         return "FaceGen Sidecar Test Results\n"
-               "Total: 0 | Pass: 0 | Fail: 0 | SKIPPED (no ESM/Meshes BSA found)";
+               "Total: " + std::to_string(results.size()) +
+               " | Pass: " + std::to_string(getPassCount()) +
+               " | Fail: " + std::to_string(getFailCount()) +
+               " | INCONCLUSIVE (no ESM/Meshes BSA found; OBLIVION_ALLOW_NO_REAL_DATA=1)";
     }
     std::string out = "FaceGen Sidecar Test Results\n"
                       "Total: " + std::to_string(results.size()) +
@@ -180,14 +191,44 @@ bool FaceGenSidecarTests::runAllTests() {
                    tooLong == tooLongBase);
     }
 
+    // #288 S4 head[0] path normalization and missing guards (always run).
+    {
+        record("S4 normalizeNpcHeadPartPath khajiit",
+               normalizeNpcHeadPartPath("Characters\\Khajiit\\HeadKhajiit.NIF") ==
+                   "meshes/characters/khajiit/headkhajiit.nif");
+        record("S4 normalizeNpcHeadPartPath keeps meshes prefix",
+               normalizeNpcHeadPartPath("meshes\\Characters\\X.NIF") ==
+                   "meshes/characters/x.nif");
+        record("S4 normalizeNpcHeadPartPath empty stays empty",
+               normalizeNpcHeadPartPath("").empty());
+        NpcManager mgr;
+        oblivion::NPCData npcData;
+        npcData.raceID = 0;
+        record("S4 resolveNpcHeadPartPath raceID 0 is empty",
+               mgr.resolveNpcHeadPartPath(npcData).empty());
+        oblivion::ESMManager emptyEsm;
+        mgr.setESMManager(&emptyEsm);
+        npcData.raceID = 0x000223C7;
+        record("S4 resolveNpcHeadPartPath missing race is empty",
+               mgr.resolveNpcHeadPartPath(npcData).empty());
+    }
+
     const std::string esmPath = resolveEsmPath();
     const std::string bsaPath = resolveMeshesBsaPath();
     const bool haveRealData = !esmPath.empty() && !bsaPath.empty();
     if (!haveRealData) {
-        std::printf("[FaceGenSidecarTests] real ESM/Meshes checks skipped "
-                    "(no ESM or Meshes BSA found)\n");
-    }
-    if (!haveRealData) {
+        if (allowNoRealData()) {
+            skipped = true;
+            std::printf("[FaceGenSidecarTests] real ESM/Meshes checks skipped: INCONCLUSIVE "
+                        "(no ESM or Meshes BSA found; OBLIVION_ALLOW_NO_REAL_DATA=1)\n");
+        } else {
+            record("real ESM/Meshes BSA present", false,
+                   "no ESM or Meshes BSA found; set OBLIVION_TEST_ESM/OBLIVION_DATA_DIR "
+                   "or OBLIVION_ALLOW_NO_REAL_DATA=1 for INCONCLUSIVE");
+            std::printf("[FaceGenSidecarTests] real ESM/Meshes checks FAILED: "
+                        "(no ESM or Meshes BSA found; set OBLIVION_ALLOW_NO_REAL_DATA=1 "
+                        "for INCONCLUSIVE)\n");
+        }
         const auto t1 = std::chrono::high_resolution_clock::now();
         const float totalMs =
             std::chrono::duration<float, std::milli>(t1 - t0).count();

@@ -1,0 +1,45 @@
+# Ruling 22: real-data-missing suites FAIL by default; OBLIVION_ALLOW_NO_REAL_DATA=1 -> INCONCLUSIVE
+# 2026-12-19, worktree /tmp/opencode/ruling22 (base 92a4e866)
+
+## 1. Positive run (real Steam Oblivion Data present, no opt-in flag)
+$ OBLIVION_HOST_JOBS=6 OBLIVION_RUST_DIR=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/rust \
+  OBLIVION_RUST_SKIP_BUILD=1 OBLIVION_ALLOW_WSL=1 \
+  OBLIVION_DATA_DIR="/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data" \
+  HOST_ARTIFACTS_DIR=/tmp/opencode/r22_host bash tools/host_tests/run_host_tests.sh
+FaceGen Sidecar Test Results
+Total: 73 | Pass: 73 | Fail: 0
+--- SUITE RESULT: FaceGenSidecarTests PASSED ---
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===
+R22_HOST_EXIT=0
+
+## 2. Negative control: real data hidden (empty bind mounts over Data/ and /mnt/d/re), no flag
+$ unshare -rm bash -c '
+  mount --bind /tmp/opencode/empty_data "/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data"
+  mount --bind /tmp/opencode/empty_data /mnt/d/re
+  unset OBLIVION_DATA_DIR OBLIVION_TEST_ESM OBLIVION_TEST_BSA OBLIVION_TEST_MESHES_BSA OBLIVION_ALLOW_NO_REAL_DATA
+  "$0" > /tmp/opencode/r22_neg_default.log 2>&1; echo "EXIT=$?" >> /tmp/opencode/r22_neg_default.log
+' /tmp/opencode/r22_host/tmp/host_tests/host_tests
+[FaceGenSidecarTests] real ESM/Meshes checks FAILED: (no ESM or Meshes BSA found; set OBLIVION_ALLOW_NO_REAL_DATA=1 for INCONCLUSIVE)
+FaceGen Sidecar Test Results
+Total: 13 | Pass: 12 | Fail: 1
+FAILED: real ESM/Meshes BSA present (no ESM or Meshes BSA found; set OBLIVION_TEST_ESM/OBLIVION_DATA_DIR or OBLIVION_ALLOW_NO_REAL_DATA=1 for INCONCLUSIVE)
+--- SUITE RESULT: FaceGenSidecarTests FAILED ---
+--- SUITE RESULT: EsmLayoutTests FAILED (real data missing / skipped; set OBLIVION_ALLOW_NO_REAL_DATA=1 to mark INCONCLUSIVE) ---
+--- SUITE RESULT: EsmBehaviorTests FAILED (real data missing / skipped; set OBLIVION_ALLOW_NO_REAL_DATA=1 to mark INCONCLUSIVE) ---
+=== HOST RUNNER: FAILED (5 suite(s) failed, 0 suite(s) inconclusive) ===
+EXIT=1
+
+## 3. Negative control: same hidden real data, OBLIVION_ALLOW_NO_REAL_DATA=1
+[FaceGenSidecarTests] real ESM/Meshes checks skipped: INCONCLUSIVE (no ESM or Meshes BSA found; OBLIVION_ALLOW_NO_REAL_DATA=1)
+FaceGen Sidecar Test Results
+Total: 12 | Pass: 12 | Fail: 0 | INCONCLUSIVE (no ESM/Meshes BSA found; OBLIVION_ALLOW_NO_REAL_DATA=1)
+--- SUITE RESULT: FaceGenSidecarTests INCONCLUSIVE ---
+--- SUITE RESULT: EsmLayoutTests INCONCLUSIVE ---
+--- SUITE RESULT: EsmBehaviorTests INCONCLUSIVE ---
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 5 suite(s) inconclusive) ===
+EXIT=0
+
+## 4. Notes
+- The 5 skipped suites are ArmoSubrecordTests, AssetPriorityBsaTests, EsmLayoutTests, EsmBehaviorTests, FaceGenSidecarTests.
+- FaceGenSidecarTests runs the always-on synthetic S1/S3/S4 checks (12) and without real data records an extra failure "real ESM/Meshes BSA present" -> 13 total / 12 pass / 1 fail.
+- CI ubuntu host-tests has no real Oblivion data and explicitly sets OBLIVION_ALLOW_NO_REAL_DATA=1 (INCONCLUSIVE tally stays visible).

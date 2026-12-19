@@ -159,6 +159,10 @@ jobs:
         run: cargo build --release -p assets-ffi -p bsa-ffi -p plugin-ffi -p esm-ffi -p nif-ffi -p dds-ffi
 
       - name: Run native host tests
+        env:
+          # Ruling 22: ubuntu runners have no Oblivion data. Opt in explicitly so
+          # real-data suites report INCONCLUSIVE instead of FAIL.
+          OBLIVION_ALLOW_NO_REAL_DATA: "1"
         run: bash tools/host_tests/run_host_tests.sh
 
   # V688a の代替（A 案）: エミュレータを捨て、host レベルの newgame smoke を
