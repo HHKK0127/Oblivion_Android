@@ -1,0 +1,60 @@
+layer	offset_or_va	length_or_size	unit	status	evidence	note
+header	0	12	magic	TES4SAVEGAME	確定(命令+データ)	ファイル先頭、rdata 0xA38FA0、参照は読 0x45DC6A と書 0x464B0D の2件
+header	12	1	byte	0x00	確定(命令+データ)	this+0x70。12B magic 直後の NUL に見えるが独立フィールド
+header	13	1	version_byte	0x7D	確定(命令+データ)	this+0x71→this+0x7C。現行 version=125
+header	14	16	SYSTEMTIME	(2026,11,6,7,5,20,22,318)	確定(命令+データ)	this+0x94。version>=0x52。GetSystemTime(UTC)
+header	30	4	u32_version	125	確定(命令+データ)	this+0xA4。version>=0x52。writer は +0xA4==0 時のみ更新
+header	34	4	u32_size	147521	確定(命令+データ)	0x24+len1+len2+thumb。38+size=147559=ヘッダ+thumb 終端
+header	38	4	u32_counter	1	確定(命令+データ)	F1=[SaveGame+0x88]。quicksave/autosave は 0 書出・非増加
+header	42	1	u8_len1	5	確定(命令+データ)	F2 name1 長(strlen+1)
+header	43	5	name1	None\0	確定(命令+データ)	F2 本体。FUN_4DA2A0 経由(TESFullName)
+header	48	2	u16_level	1	確定(命令+データ)	F3。version>=0x34、未満0
+header	50	1	u8_len2	16	確定(命令+データ)	F4 name2 長(strlen+1)
+header	51	16	name2	Imperial Prison\0	確定(命令+データ)	F4 本体。FUN_4DE8D0 経由。len0 は既定文字列
+header	67	4	f32_days	1.0423610	確定(命令+データ)	F5 経過ゲーム日数 float(時/24.0 由来)
+header	71	4	u32_playtime_ms	71015	確定(命令+データ)	F6。version>=0x1D、未満0。ファイル名 00.01.11 と一致
+header	75	16	SYSTEMTIME_local	(2026,11,6,7,14,20,22,318)	確定(命令+データ)	F7。ver>=0x38 はファイルから、未満は mtime 補完(0x4301A0)
+header	91	4	u32_thumb_size	147464	確定(命令+データ)	F8=8+256*192*3
+header	95	4	u32_width	256	確定(命令+データ)	thumb 幅
+header	99	4	u32_height	192	確定(命令+データ)	thumb 高さ
+header	103	147456	raw_pixels	256x192x3	確定(データ)	RGB24 候補。RGB/BGR 順は未確定
+header	147559	-	block_end	ヘッダ+thumb 終端	確定(データ)	38+u32@34
+payload	147559	194	masters	list 11件	確定(データ)	u8 count=11 + 11x(u8 len + 名)。Oblivion.esm + DLC 10
+payload	147753	8	dir	(822982,5527)	確定(命令+データ)	dir0=index 開始、dir1=record 数。writer 0x462290/0x4622D2
+payload	147761	32	middle_block	00 08 00 FF / 60 / 0 / -1 / formID 0x0001FBB9 / f32x3	部分確定	FUN_462280 冒頭。f32x3 は位置候補、変数意味は未確定
+payload	147793	762	table1	u16 count=95 + 95x8B	確定(データ)	id 1..95 連続。45E220 ではなく 462280 連鎖。GLOB/GMST 名は未確定
+payload	148555	111	intermediate	u32 8 / f32 / u16 16 / misc	部分確定	FUN_462280 セクション連鎖途中。個別値の意味は未確定
+payload	148666	1698	table2	u16 count=212 + 212x8B	確定(データ)	id 97..308 連続。終端 150364=change 起点。正式名は未確定
+payload	150364	672612	change_chain	5527 records	確定(データ+命令)	[formID4][formType1][flags4][+9 1][tailSize2][payload tailSize B]
+payload	150364	-	record_types	0x23=1680 0x30=186 0x31=1015 0x32=2038 0x33=334 0x3B=274	確定(データ)	0xB05E04 名表: 0x23=NPC_ 0x30=CELL 0x31=REFR 0x32=ACHR 0x33=ACRE。0x3B は quest(v320)
+payload	150364	-	record_byte9	0x7D x5527	確定(データ)	version byte 候補。loader は型分岐に使わず pass-through
+payload	822976	6	trailer	u32 2 + u16 0	確定(命令+データ)	679480 size=2 + 679630 count=0(空リスト時)
+payload	822982	13752	array1	Numeric ID Array count=3437 + 3437xu32	確定(命令+データ)	45E220 第1配列。dir0=822982 と一致
+payload	836734	8	array2	WorldSpace ID Array count=1 + entry 0	確定(命令+データ)	45E220 第2配列。旧 footer 8B の正体
+gate	0x45DCD0 / 0x45DD38	-	version>=0x52	拡張ヘッダ有無	確定(命令)	FUN_45DBC0。14..33 の 16B+4B を読む。未満は -1 埋め
+gate	0x45D67E/699/7B6/7DB	-	version>=0x38	F1 counter と F7	確定(命令)	FUN_45D5F0。未満は F1=0、F7 は mtime 補完
+gate	0x45D6DF	-	version>=0x34	F3 level	確定(命令)	FUN_45D5F0。未満は 0
+gate	0x45D791	-	version>=0x1D	F6 playtime	確定(命令)	FUN_45D5F0。docs の "> 0x1c" と同境界
+gate	0x45D84A	-	version>=0x2E	F9/F10 thumb 経路	確定(命令)	ver<0x2E は +0x24 skip
+gate	0x465DE4/0x465DEE	-	version>=0x5B	load payload/cell cursor	確定(命令)	4/6/12 B 分岐。他に 459AF0/460BC0/45BB00 caller
+gate	0x462B20	-	version 0x21/0x53/0x79	Quick Keys/HUD/Interface	確定(命令)	版差分岐
+gate	0x45FC60	-	version 0x25/0x27/0x5E	Temp Effects List	確定(命令)	版差分岐
+gate	0x465860	-	version 0x7E/0x7D	ロード版数検査	部分確定	0x7E エラー、0x7D 超は版数差メッセージ(s58/v319)
+compression	sample	-	uncompressed	zlib 0/raw deflate 0	確定(データ)	zlib 1.2.1 は EXE に静的リンク。COMP/DECOMP 等のマジック不在
+container	0x45DBC0 / 0x45E6A0	-	CON path	seek 0xD000	確定(命令)	CON 先頭なら seek 0xD000。XBoxSaves→ess 変換は別経路
+pass2	0x461680	-	gate bit27	bit3 単独→削除、bit3+他→bit11 翻訳	確定(命令)	tail==0 探索失敗は entry 生存。Δ0x1C load 側直接対応なし
+pass2	0x45BB00 callers	-	payload sizes	4/6/12/36/44/variable	確定(命令)	load 側に 28B 固定読取なし。created 44B 再構成
+app	magic	4	OBLV	0x4F424C56	確定(ソース)	save_format_version.h。TES4SAVEGAME 不在
+app	header	72	SaveHeader	formatVersion 1..5	確定(ソース)	save_format_version.h。可変ヘッダ/thumb なし
+app	sections	-	tags	PLYR/INVT/SPLL/QSTS/WLDS/SCRP/CNTR/MERC	確定(ソース)	save_manager.cpp。.ess 互換層なし
+app	slot path	-	extension	.sav / autosave quicksave slot_N	確定(ソース)	save_slot_manager.cpp
+app	change form	-	REF change state	未実装	確定(ソース)	v303 の評価のまま。formID 変更台帳なし
+app	thumb/compression	-	-	thumb 未保存、payload 無圧縮	確定(ソース)	.ess と非互換
+residual	-	-	save#2	+0x94 固定・counter・F7	未確定	外部サンプル待ち
+residual	-	-	別セル/進行後	0x3B/0x23/0x30 payload・Δ0x1C/0x2C・Temp Effects	未確定	外部サンプル待ち
+residual	-	-	旧 version	0x52/0x38/0x34/0x1D/0x2E 実分岐	部分確定	旧版サンプル待ち
+residual	-	-	CON	0xD000/0x4000/0x2000 実照合	未確定	CON サンプル待ち
+residual	-	-	thumb order	RGB/BGR	未確定	実機画素比較待ち
+residual	-	-	+9 byte 命名	version byte 候補	部分確定	全経路の命名は未確定
+residual	-	-	payload 内訳	changeFlags bit と tail バイト対応	未確定	formatter 66 ラベルが手掛かり
+residual	-	-	docs gate 0x51	命令根拠なし	部分確定	#40 の docs 反映待ち
