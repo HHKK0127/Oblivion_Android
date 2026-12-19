@@ -1,0 +1,462 @@
+target	claim_uid	旧 status	新 status	根拠 addr	差分 1 行
+0xffffffff	v434-059	hypothesis	unverifiable	-	定数 0xffffffff の EventTable レコード値主張だが、テーブル先頭/レコード境界の実測前提が不足
+0x80000000	v193a-053	hypothesis	confirmed	0x4AE5A0	0x4AE5A0 test dword [ecx+0x58],0x80000000; 0x4AE5A7 setne al; 0x4AE5AA ret の3命令が一致
+0x7fffffff	v266-069	hypothesis	confirmed	0x42E0CE,0x42E0DE	0x42E0CE shr eax,0x1f と 0x42E0DE and ebx,0x7fffffff が bit31 抽出/無効化と一致
+0x000000ff	v092-037	hypothesis	confirmed	0x4051D4,0x4051DB,0x4051EA	0x4051D4 cmp eax,0xff の後 0x4051DB push 0x475 / 0x4051E0 push 0xa2fcb8 / 0x4051E5 push 0xa2fc94 / 0x4051EA call 0x6f7070 が一致
+0x569020	v932-046	hypothesis	confirmed	0x5690D5,0x5690E0,0x5690E4	0x5690D5 lea esi,[edi+0x2c]; 0x5690E0 movsx edx,byte [esi+3]; 0x5690E4 add edx,[esi+4] が一致
+0xff000000	v126-156	hypothesis	unverifiable	-	定数マスク 0xff000000 の主張で命令アドレスが無く、失敗時コードの文脈前提が不足
+0x00001000	v126-082	hypothesis	unverifiable	-	命令断片 add esp,0x1000 のアドレスが無く、対象呼出文脈の前提が不足
+0x40000000	v216-045	hypothesis	unverifiable	-	FUN_004AE590 の bit30 test は 0x4AE590 で確認できるが、FUN_004de980 の {0,3,5} 戻りと意味づけの実行時文脈が不足
+0x10000	v126-223	hypothesis	unverifiable	-	定数 0x10000 の _controlfp 主張で対象命令アドレスが未指定; CRT 初期化文脈の前提が不足
+0x0000000f	v188-087	hypothesis	unverifiable	-	小定数 0xF の表セルで命令アドレスでなく、FUN_005932B0 との対応表先頭が不足
+0x00001001	v941-063	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00001002	v193a-065	hypothesis	confirmed	0x507320	0x507320 6a ff / 0x507322 push 0x9b6dc8 / 0x507327 fs:[0] の SEH cookie 型で一致
+0x0000ff00	v945-126	hypothesis	confirmed	0x5FDD51	0x5FDD51 bytes f7 c3 00 ff 00 00 = test ebx,0xff00 が一致
+0x00000907	v638b-016	hypothesis	unverifiable	-	表セル数値のみで対象テーブル先頭/列定義が未指定
+0x0000FFFF	v350-048	hypothesis	confirmed	0x6E221F,0x6E2228,0xA7B534	0xA7B534 警告文字列と 0x6E221F push 0xA7B534 / 0x6E2228 call 0x60D0A0 が一致
+0x230E6	v487-008	hypothesis	confirmed	0x9EDEA0,0x9EDEAF	0x9EDEA0 push 0x230e6 / 0x9EDEA5 push 0xa5b4a8 / 0x9EDEAA mov ecx,0xb37d00 / 0x9EDEAF call 0x419a70 が一致
+0011FFFF	v598-041	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x3f800000	v288-023	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x5C2730	v352a-009	hypothesis	confirmed	0x5CC8AE	E8 直接 call 走査で 0x5C2730 の呼出は 0x5CC8AE のみ、0x5C3DD0 直接呼出 0 件が一致
+0x00000001	v177-063	hypothesis	unverifiable	-	小定数 1 のビットマスク/命名主張で、意味づけの仕様と対象命令の前提が不足
+0x00020000	v081-017	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x20000000	v304-043	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x4FDE30	v097-341	hypothesis	unverifiable	-	オペコード表の数値行だがテーブル先頭/opcode 行が未指定で照合前提が不足
+0xaa3e80	v180-008	hypothesis	unverifiable	-	RTTI vtable 同定は ClassHierarchyDescriptor/型名表の走査文脈が未提示で不足
+0x000223C7	v638b-011	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00023FE9	v638b-007	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00040000	v032-005	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00B0A1A8	v279-008	hypothesis	confirmed	0xB0A1A8+0x1C,0xB0A1A8+0x74	0xB0A1A8+0x1C -> 0xA51EA8 Luck / +0x74 -> 0xA51E20 Mercantile が一致
+0x10000000	v126-067	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x50AF90	v081-122	hypothesis	confirmed	0x50AF90	0x50AF90 に実関数先頭（mov eax,[esp+0xc]; call 0x9832e6 を含む本体）が存在
+0x568EB0	v984-138	hypothesis	confirmed	0x568EB0,0x568EF1,0xA675E4,0xA2F920	0x568EB0-0x568F17 の関数範囲、0xA675E4=23.0f、0xA2F920=24.0(double)、0x568EF1 fsub [0xA2F920] が一致
+0x977c50	v121-064	hypothesis	confirmed	0x977C50	0x977C50 bytes b0 01 c3 = mov al,1; ret が一致
+0xB3B4C8	v570-045	hypothesis	confirmed	0x5CC93E,0x5CC945,0x5CCBE5	0x5CC93E cmp byte [0xB3B4C8],0 / 0x5CC945 jne 0x5CCBE5 / 0x5CCBE5 call 0x5C9CD0 の経路が一致
+0x00000018	v032-012	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00000030	v092-079	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00004000	v093-074	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00010000	v126-223	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x0004967B	v929-097	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0009661A	v927-004	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x4FAE80	v097-039	hypothesis	confirmed	0x4FAE80	0x4FAE80 が関数先頭で E8 直接 call 走査の xref 数 278 が主張と一致
+0x51C090	v489-011	hypothesis	confirmed	0x51C095,0x51C09D	0x51C095 cmp edx,[0xb37d00]; 0x51C09B jne; 0x51C09D ret 4 が一致
+0x55555555	v126-461	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x569E60	v984-142	hypothesis	confirmed	0x5691D2,0x569E60	0x5691D2 call 0x569E60; 0x569E60 は byte[ecx]==0 の時 dword[ecx+4] 返却・非0で0 が一致
+0x577120	v891-001	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x649340	v932-074	hypothesis	confirmed	0x649417,0x649433,0x649509	0x649417 cmp dword [ebp+0x18],-1 / 0x649433 mov eax,[ebp+0x1c]; shr eax,2; test al,1 / 0x649509 同 bit1 判定が一致
+0x671620	v871-001	hypothesis	unverifiable	-	0x671620 の直接 call 先に 0x699190 は無く（E8 走査）、間接/vtable 経由を含む到達経路の前提が不足
+0x8000000	v265-209	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0xB3B4C9	v370-021	hypothesis	confirmed	0x5CD9CA,0x5CD9ED,0x5CDA0C	0x5CD9CA mov byte [0xB3B4C9],0 / 0x5CD9ED call 0x7B4280 / 0x5CD9F7 call 0x7C5E70 / 0x5CDA0C call 0x7C7EB0 が一致
+0x0000001f	v184a-041	hypothesis	confirmed	0x402FC8,0x402FD8,0x402FE3,0x403054	0x402FC8 lea eax,[eax+eax*4]; shl eax,5 (stride 0xA0) / 0x402FD8 jmp dword [edx*4+0x403054] / 0x402FE3,0x402FF9 の +0x60/+0xB0 と 0x80 test が一致
+0x000000f0	v092-127	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00000200	v129-068	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00002001	v266-048	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00003000	v932-082	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00023777	v949-011	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00049673	v934-149	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0047DF80	v608-011	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x00B07BF0	v064-113	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x00B0C8C0	v216-010	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x567C00	v932-049	hypothesis	confirmed	0x567C08,0x567C1A,0x567C26,0x567C74	0x567C08 call 0x402c40 / 0x567C1A movsx edx,byte [esi+0x2d] / 0x567C26 jmp dword [edx*4+0x567c74] と 11 cases 表が一致
+0x573f10	v368-006	hypothesis	confirmed	0x573F14,0x573F1B,0x573F2B	0x573F14 fld [ecx+0x2c]; 0x573F1B fadd [edx]; 0x573F2B fstp [edx] が一致
+0x58f1ac	v723-012	hypothesis	unverifiable	-	0x58F1AC 付近の FP 命令列は存在するが、UV 0..1 経路なしの全域 dataflow と描画文脈が不足
+0x5ADB40	v597-047	hypothesis	confirmed	0x5ADB96,0x5ADBA4,0x5AE03E	0x5ADB96 cmp [esi+0x60],edi(100) / 0x5ADBA4 call 0x5AD980 ループ / 0x5AE03E call 0x5AD440 が一致
+0x5F4880	v097-045	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x5FAAE0	v186-134	hypothesis	unverifiable	-	0x5FAAE0 は関数先頭だが主張自身が配線未確認; actor 移動経路への呼出文脈が不足
+0x629B70	v121-055	hypothesis	confirmed	0x629B70,0x629B80	0x629B70 mov eax,[esi]; mov edx,[eax+0x36c]; call edx; test eax,eax; 0x629B80 je 0x629bab が一致
+0xB11C40	v064-022	hypothesis	confirmed	0x9E44D0,0x9E44D5,0x9E44E2	0x9E44D0 push 0xB11A24; 0x9E44D5 mov ecx,0xB11C40; 0x9E44E2 call 0x4040E0 のパターンが一致
+0xffff0000	v498-008	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0000000F	v188-087	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000AC	v092-110	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000AE	v889-029	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000B0	v092-111	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000B2	v889-003	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000B3	v722-052	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+000000B4	v092-112	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000B6	v260-078	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000B8	v092-113	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000B9	v271-085	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000BA	v556-010	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000BB	v638b-038	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000BC	v092-114	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000C8	v092-117	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000D4	v092-036	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000DC	v092-122	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000DE	v934-125	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000E0	v092-123	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000E4	v092-124	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000000E8	v092-125	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00000104	v092-132	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00000107	v097-013	hypothesis	confirmed	0x5007C0	0x5007C0 bytes b9 00 bd b3 00 e8 c6 65 17 00 = mov ecx,0xb3bd00; call 0x676d90 が claim のバイト列と一致
+00000110	v092-135	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00000114	v092-136	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00000118	v092-137	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0000011C	v092-138	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000008A0	v129-127	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00002DAB	v951-006	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00017D0C	v940-004	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001C162	v910-112	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001D9CC	v671-003	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0001F3C6	v916-003	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001F4C2	v916-001	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+00024566	v917-008	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002456A	v917-009	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002456B	v917-010	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002456D	v917-011	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002456F	v917-012	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002457B	v917-013	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002458D	v917-014	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0006987F	v917-015	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0006BD47	v979-004	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0006DDA1	v917-016	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+00071D50	v910-070	hypothesis	unverifiable	-	実機画面での未確認事項で、exe 命令ではなく実機描画データの前提が不足
+00082099	v917-017	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0008209A	v917-018	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0008DCCB	v917-050	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+00093F26	v862-021	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+00093F36	v862-020	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+00093F39	v689-038	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000982EF	v972-013	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000AA07D	v917-022	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000AA288	v917-023	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000C7B33	v917-002	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+00185377	v917-026	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+01000CE7	v328-112	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00000044	v092-084	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00000400	v253-045	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00000f00	v913-009	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00001005	v097-017	hypothesis	confirmed	0x502370	0x502370 先頭バイト 8b 44 24 1c 8b 4c 24 18 8b 54 が claim と一致し call 0x4f60e0
+0x00008A76	v934-169	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00017442	v931-112	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00019204	v638b-014	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x0001FD9C	v716-019	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x000223C8	v638b-010	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x000224FC	v638b-009	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00023C08	v487-006	hypothesis	confirmed	0x9EDE80,0x9EDE8F	0x9EDE80 push 0x23c08 / 0x9EDE85 push 0xa5b494 / 0x9EDE8A mov ecx,0xb37cf8 / 0x9EDE8F call 0x419a70 が一致
+0x0005E496	v943-187	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0006371E	v924-027	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x0006F38D	v943-201	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x000700	v358-102	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00070F51	v943-200	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00094C2B	v933-031	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x000972BB	v934-174	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0009FD74	v943-191	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0057ACC0	v185-088	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x00b13978	v341-027	hypothesis	confirmed	0x589B7A	0x589B7A bytes 83 f9 32 = cmp ecx,0x32 が主張の上限確認と一致
+0x08000000	v265-209	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x14000005	v771-009	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x3fffffff	v913-004	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x40000	v032-005	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x4040E0	v064-018	hypothesis	confirmed	0x4040E0	E8 call 0x4040E0 は 637 件中、直前20Bに mov ecx,0xB11C40 を持つサイト 62 件が主張と一致
+0x419a70	v093-091	hypothesis	confirmed	0x419A70	E8 direct call 走査で 0x419A70 の呼出 1312 サイトが主張と一致
+0x465130	v198-033	hypothesis	unverifiable	-	0x465130 は関数先頭だが SaveGame 同定はラベル/呼出文脈依存で、名前を結ぶ命令根拠が不足
+0x465860	v202-045	hypothesis	confirmed	0x465860,0x466AC3,0xA3AFA0	0x465860 関数先頭、size 0x1270 終端 0x466AC3 ret 0xc、文字列 0xA3AFA0/0xA3B1C0/0xA3B1A0/0xA3B144 が一致
+0x502D30	v097-034	hypothesis	confirmed	0x502d60	target 先頭付近の実命令 0x502d60 が 0x4fae80 を call/jmp し、claim の impl と一致
+0x502DD0	v097-169	hypothesis	confirmed	0x502e00	target 先頭付近の実命令 0x502e00 が 0x4fae80 を call/jmp し、claim の impl と一致
+0x50d020	v220-035	hypothesis	unverifiable	-	0x50D020 の argdesc Amount 対応は VM 引数記述子データ/呼出文脈が不足
+0x5107A0	v396-021	hypothesis	unverifiable	-	0x5107A0 の関数シグネチャ/引数数は decompiled ラベル依存で、ret/呼出規約の直接根拠が不足
+0x547B90	v262-026	hypothesis	refuted	0x547B94,0x547BA2	claim の slot 0xB3738C/0xB37394 は実命令不一致: 0x547B94 fmul [0xB37390] / 0x547BA2 fiadd [0xB37388]（各 +4 ずれ; 両アドレス実参照 0 件）
+0x56A3B0	v442-006	hypothesis	confirmed	0x56A3B4,0x56A3B9,0x56A464	0x56A3B4 cmp eax,5 / 0x56A3B9 jmp [eax*4+0x56a438] 6 cases / 0x56A464 call 0x56ad60 が唯一 caller で一致
+0x56A7B0	v176-027	hypothesis	confirmed	0x56A7E6,0x56A7F4,0x56A813,0x56A9AD	0x56A7E6 cmp eax,0x54445443 (CTDT) / 0x56A7F4 cmp eax,0x41445443 (CTDA) / 0x56A813 call 0x56ae00 / 0x56A9AD call 0x450c20 が一致
+0x56AC50	v097-333	hypothesis	unverifiable	-	主張自身が引数意味論の未判定; 条件パラメータ供給経路データが不足
+0x57715C	v891-004	hypothesis	unverifiable	-	book text band 全域の比較不在（全域否定）には走査範囲/完全性の前提が不足
+0x577c10	v863-123	hypothesis	unverifiable	-	line height は per-font リソース依存で、フォント資源データが前提（exe 即値では不足）
+0x5898F0	v134-102	hypothesis	unverifiable	-	0x5898F0 に実関数はあるが呼出元アドレスと menu object 取得の呼出文脈が不足
+0x595da0	v910-025	hypothesis	unverifiable	-	0x595DA0 は関数だが BookMenu slot10 の同定には vtable 基底/登録データが不足
+0x5CC25D	v352a-003	hypothesis	confirmed	0x5CC25D,0x5CC263,0x5CC270	0x5CC25D je 0x5CC8A3 / 0x5CC263 mov ecx,[esi+0x8ec] / 0x5CC26B call 0x57dd90 / 0x5CC272 call 0x5C30C0 が一致
+0x5CC277	v352b-005	hypothesis	confirmed	0x5CC277,0x5CC27A,0x5CC280	0x5CC277 cmp ebx,0x5a / 0x5CC27A jne 0x5CC8BA / 0x5CC280 mov eax,[0xB38F70] が一致
+0x5CCA77	v352b-088	hypothesis	unverifiable	-	0x5CCA77 の見出し句のみで判定対象の命令条件が不足
+0x5E496	v943-187	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x6AE0A0	v184a-032	hypothesis	confirmed	0x65A9C6,0x65AC82	0x65A9C6 e8 d5 36 05 00 = call 0x6AE0A0 / 0x65AC82 e8 19 34 05 00 = call 0x6AE0A0 が一致
+0x6B7190	v918-028	hypothesis	confirmed	0x57E0A9,0x6B71A4	0x57E0A9 call 0x6B7190 / 0x6B71A4 call 0x6AB540 が一致
+0xA29084	v064-021	hypothesis	confirmed	0xA29084	0xA29084 から 62 dword = 0x9E44B0+n*0x60 (n=0..61) が全件一致
+0xa2f7ec	v224-031	hypothesis	unverifiable	-	句点断片で主語/述語が欠落; 照合対象の命令またはデータ値が未指定
+0xa6d2d8	v800-047	hypothesis	confirmed	0x5C4590	0xA6D2D8 の file 内 abs32 出現は 19 件すべて直前 bytes d9 05 の fld dword ptr [0xa6d2d8]（例 0x5C4590）で cmp/comisd 0 が一致
+0xb10ca8	v926-008	hypothesis	confirmed	0xB10CA8	0xB10CA8 の 9 dword が FaceGenFace/FaceGenEars/../FaceGenEyeRight の FaceGen パーツ名文字列を指すことが一致
+0xB11A24	v064-019	hypothesis	confirmed	0xB11A24	0xB11A24+8n (n=0..61) の 62 エントリが {f32 値, .rdata 文字列 ptr} で全件 .rdata の名前（fGetUpTime:HIT 等）に解決でき一致
+0xffffff	v519-007	hypothesis	unverifiable	-	decompiled の 24-bit full? 断片で対象命令アドレスが未指定
+60710678	v279-037	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000008F0	v624-003	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00000907	v638b-016	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00000D43	v638b-015	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00002001	v266-048	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00003000	v932-082	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+00003928	v368-002	hypothesis	confirmed	0x57455D,0x574562	0x57455D push 0x3928 / 0x574562 call 0x401f00 (new) が parser 0x5744E0 内で一致
+0000392C	v937-139	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+000191C0	v638b-013	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000191C1	v638b-012	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+00019204	v638b-014	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD91	v716-008	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD92	v716-010	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD93	v716-013	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD94	v716-018	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD95	v716-009	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD96	v716-011	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD97	v716-012	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD98	v716-014	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD99	v716-015	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD9A	v716-016	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD9B	v716-017	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD9C	v716-019	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0001FD9D	v716-020	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0002008D	v272-076	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000223C7	v638b-011	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000223C8	v638b-010	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000224FC	v638b-009	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+000224FD	v638b-008	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+00023C08	v487-006	hypothesis	confirmed	0x9EDE80,0x9EDE8F	0x9EDE80 push 0x23c08 / 0x9EDE85 push 0xa5b494 / 0x9EDE8A mov ecx,0xb37cf8 / 0x9EDE8F call 0x419a70 が一致
+00023FE9	v638b-007	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+00038B34	v918-036	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0039FFFF	v598-042	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00000011	v176-006	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00000064	v092-092	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00000224	v262-027	hypothesis	confirmed	0x5E11D7,0x5E122C,0x5E1240	0x5E11D7 push esi; mov ecx,esi と 0x5E122C mov ecx,[0xB333C4] の後 0x5E123D push ecx; 0x5E1240 call [eax+0x224] の非対称が一致
+0x00000800	v095-047	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00000894	v931-149	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00001	v177-063	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00001101	v919-023	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00002DAB	v951-006	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00006	v265-051	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x0000f000	v941-006	hypothesis	unverifiable	-	target は小さい即値/オフセット/テーブル値で命令アドレスでなく、対応する命令アドレスまたはテーブル先頭が未指定
+0x00027306	v671-059	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x000274C9	v945-214	hypothesis	unverifiable	-	exe の ctor 0x5201E0 の mov byte [esi+0x38],4 は確認できるが、ANAM=04/MODL の ESM レコード実体が不足
+0x0002FB2B	v980-003	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x0003291A	v931-104	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0003563B	v980-005	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00037C30	v931-096	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x000389B8	v980-004	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00080000	v268-103	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00086E39	v933-046	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x00088935	v916-004	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x000C4821	v691-012	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x0011FFFF	v598-041	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x00401000	v090-008	hypothesis	confirmed	0x401000	PE section header: .text VA 0x401000 / raw 0x400 / VirtualSize 0x626C39 (6,450,233) / chars 0x60000020 が一致
+0x00800000	v216-044	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x00A404F8	v276-015	hypothesis	confirmed	0xA404F8	0xA404F8 vtbl dwords +0x00=0x4040E0, +0x04=0x403C20(add ecx,0x10c;jmp 0x65C620), +0x08=0x4A8B10 .. +0x20=0x4A85A0 と 0x403C20/0x4A83B0/0x4A7CB0 命令が一致
+0x00b06c4c	v273-097	hypothesis	confirmed	0x40539C,0x4053B5,0x4053CA	0x40539C fild [esp+0xc]; fidiv [0xB06C50=480]; 0x4053B5 fild [esp+0x10]; fidiv [0xB06C4C=640]; 0x4053CA call 0x579320 が一致
+0x00b06c50	v549-013	hypothesis	confirmed	0x57D330,0x57D344	0x57D330 fild [0xB06C50=480]; fidiv [0xB06C4C=640]; fcomp qword [0xA68D08=0.74] が一致
+0x00b06c5c	v191-119	hypothesis	unverifiable	-	解像度 consumer が未特定との主張で、実際の D3D リセット経路データが不足
+0x00b06c64	v275-009	hypothesis	confirmed	0xB06C64,0xA3E314	0xB06C64=480 と 0xA3E314 文字列 iSize H:Display が一致
+0x00B11C40	v064-022	hypothesis	confirmed	0x9E44D0,0x9E44D5,0x9E44E2	0x9E44D0 push 0xB11A24; 0x9E44D5 mov ecx,0xB11C40; 0x9E44E2 call 0x4040E0 のパターンが一致
+0x00B13238	v256-060	hypothesis	unverifiable	-	target は実在するが主張は挙動/命名/推定またはデータ構造の意味論で、参照命令アドレス・実行時または全域 dataflow の前提が不足
+0x00B38B68	v925-045	hypothesis	unverifiable	-	BSS slot 0xB38B68/0xB38B70 の実行時登録先は静的 file になく、文字列自体は file offset 6683040/6683073 で一致するが slot 束縛の実行時前提が不足
+0x0A000100	v771-003	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x0A01006A	v771-006	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x14000004	v771-008	hypothesis	unverifiable	-	target は定数/フラグ/オフセット値で命令アドレスでなく、主張の参照命令またはデータ表の基底部が未指定
+0x274C9	v945-214	hypothesis	unverifiable	-	exe の ctor 0x5201E0 の mov byte [esi+0x38],4 は確認できるが、ANAM=04/MODL の ESM レコード実体が不足
+0x3291A	v931-104	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x37C30	v931-096	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0x400000	v097-001	hypothesis	confirmed	0x400000	PE OptionalHeader ImageBase=0x400000 が一致
+0x4200C0	v984-117	hypothesis	confirmed	0x5690A7	0x5690A7 call 0x4200C0 が一致
+0x420340	v943-039	hypothesis	unverifiable	-	見出し句のみ; getter の引数/返却条件を定める命令アドレスが不足
+0x420380	v931-062	hypothesis	confirmed	0x4260F1	0x4260F1 bytes e8 8a a2 ff ff = call 0x420380 が一致
+0x446CB0	v128-185	hypothesis	unverifiable	-	GT スポット数値の集計定義（何を数えたか）が主張に無く、照合定義が不足
+0x44E326	v081-078	hypothesis	unverifiable	-	0x44E326 の EDID 比較と call は確認できるが lookup-only/insert 不在の全域 dataflow が前提
+0x46db00	v933-051	hypothesis	unverifiable	-	将来 RE チケットの記述で、検証対象の命令断言が不足
+0x47D170	v318-030	hypothesis	confirmed	0x47D23E,0x47D241,0x47D247,0x47D24D	0x47D23E mov [ecx+0x10],edx / 0x47D241 fstp [ecx+0xc] / 0x47D244 fld [ecx+0xc] / 0x47D247 fmul [0xB06704] / 0x47D24D fstp [ecx+0xc] / 0x47D253 ret 4 が一致
+0x47DF80	v608-011	hypothesis	unverifiable	-	0x47DF80 は乱数 wrapper だが 各分類から1件選び [this+0x4C] は呼出側文脈が不足
+0x484370	v262-097	hypothesis	refuted	0x48439E,0x484370	0x484370 は trunc+条件付き+1.0 (0x48439E fadd [0xA2F928]=1.0, 0x484391 fcomp [0xA2FC68]=0.0) で正の非整数は ceil、std::floor ではない
+0x4A8040	v173-008	hypothesis	unverifiable	-	0x4A8040 の lookup-only・未命中 insert なし・ESM 同値の証明には manager 全 dataflow と ESM 実体が不足
+0x4D414E45	v638a-010	hypothesis	unverifiable	-	target は FOURCC 定数で命令アドレスでなく、decompiled 行のみで命令アドレスが未指定
+0x4D414E52	v933-015	hypothesis	unverifiable	-	target は FOURCC 定数で命令アドレスでなく、decompiled 行のみで命令アドレスが未指定
+0x500450	v284-006	hypothesis	unverifiable	-	PE セクション境界/属性は一致するが 全362件 の列挙対象リストが主張に無く、362 件の照合前提が不足
+0x5007d0	v284-004	hypothesis	unverifiable	-	テーブル行の値のみで、ShowSubtitle/ShowDialogSubtitles の対応表先頭と opcode 対応データが不足
+0x5019e0	v097-024	hypothesis	confirmed	0x5019ee	target 先頭付近の実命令 0x5019ee が 0x4f4640 を call/jmp し、claim の impl と一致
+0x501a00	v961-041	hypothesis	unverifiable	-	0x501A00 は関数だが消費者 3 件+境界1件の列挙対象呼出データが主張に含まれず不足
+0x501c00	v097-030	hypothesis	confirmed	0x501c0b	target 先頭付近の実命令 0x501c0b が 0x4f46e0 を call/jmp し、claim の impl と一致
+0x501c40	v396-036	hypothesis	unverifiable	-	隣接 entry の呼出先/テーブル並びを定める opcode 表データが不足
+0x501e20	v097-053	hypothesis	confirmed	0x501e2e	target 先頭付近の実命令 0x501e2e が 0x4f4720 を call/jmp し、claim の impl と一致
+0x502370	v097-032	hypothesis	confirmed	0x502381	target 先頭付近の実命令 0x502381 が 0x4f60e0 を call/jmp し、claim の impl と一致
+0x502390	v097-162	hypothesis	confirmed	0x5023a1	target 先頭付近の実命令 0x5023a1 が 0x4f4760 を call/jmp し、claim の impl と一致
+0x5023b0	v097-163	hypothesis	confirmed	0x5023c1	target 先頭付近の実命令 0x5023c1 が 0x4f47b0 を call/jmp し、claim の impl と一致
+0x502630	v097-054	hypothesis	confirmed	0x50263e	target 先頭付近の実命令 0x50263e が 0x4f4800 を call/jmp し、claim の impl と一致
+0x502650	v097-055	hypothesis	confirmed	0x50265e	target 先頭付近の実命令 0x50265e が 0x4f4830 を call/jmp し、claim の impl と一致
+0x502670	v097-056	hypothesis	confirmed	0x50267e	target 先頭付近の実命令 0x50267e が 0x4f6150 を call/jmp し、claim の impl と一致
+0x5027b0	v097-033	hypothesis	confirmed	0x5027c2	target 先頭付近の実命令 0x5027c2 が 0x4f61a0 を call/jmp し、claim の impl と一致
+0x5027d0	v097-165	hypothesis	confirmed	0x5027e2	target 先頭付近の実命令 0x5027e2 が 0x4f62a0 を call/jmp し、claim の impl と一致
+0x5027f0	v097-166	hypothesis	confirmed	0x502802	target 先頭付近の実命令 0x502802 が 0x4f6350 を call/jmp し、claim の impl と一致
+0x502870	v097-057	hypothesis	confirmed	0x50287e	target 先頭付近の実命令 0x50287e が 0x4f4890 を call/jmp し、claim の impl と一致
+0x5029c0	v097-058	hypothesis	confirmed	0x5029ce	target 先頭付近の実命令 0x5029ce が 0x4f4a00 を call/jmp し、claim の impl と一致
+0x5029e0	v097-059	hypothesis	confirmed	0x5029ee	target 先頭付近の実命令 0x5029ee が 0x4f4a80 を call/jmp し、claim の impl と一致
+0x502a00	v097-060	hypothesis	confirmed	0x502a0e	target 先頭付近の実命令 0x502a0e が 0x4f64e0 を call/jmp し、claim の impl と一致
+0x502a20	v097-061	hypothesis	confirmed	0x502a2e	target 先頭付近の実命令 0x502a2e が 0x4f65b0 を call/jmp し、claim の impl と一致
+0x502b00	v097-062	hypothesis	confirmed	0x502b0e	target 先頭付近の実命令 0x502b0e が 0x4f4b10 を call/jmp し、claim の impl と一致
+0x502e90	v097-063	hypothesis	confirmed	0x502e9e	target 先頭付近の実命令 0x502e9e が 0x4f4c10 を call/jmp し、claim の impl と一致
+0x502eb0	v097-064	hypothesis	confirmed	0x502ebe	target 先頭付近の実命令 0x502ebe が 0x4f68f0 を call/jmp し、claim の impl と一致
+0x502ed0	v097-065	hypothesis	confirmed	0x502ede	target 先頭付近の実命令 0x502ede が 0x4f6960 を call/jmp し、claim の impl と一致
+0x502ef0	v097-066	hypothesis	confirmed	0x502efe	target 先頭付近の実命令 0x502efe が 0x4f69d0 を call/jmp し、claim の impl と一致
+0x502f10	v097-067	hypothesis	confirmed	0x502f1e	target 先頭付近の実命令 0x502f1e が 0x4f6a20 を call/jmp し、claim の impl と一致
+0x502f30	v097-068	hypothesis	confirmed	0x502f3e	target 先頭付近の実命令 0x502f3e が 0x4f7f50 を call/jmp し、claim の impl と一致
+0x502f50	v097-069	hypothesis	confirmed	0x502f5e	target 先頭付近の実命令 0x502f5e が 0x4f6a70 を call/jmp し、claim の impl と一致
+0x502fd0	v097-070	hypothesis	confirmed	0x502fde	target 先頭付近の実命令 0x502fde が 0x4f4c80 を call/jmp し、claim の impl と一致
+0x502ff0	v097-071	hypothesis	confirmed	0x502ffe	target 先頭付近の実命令 0x502ffe が 0x4f6b00 を call/jmp し、claim の impl と一致
+0x5033f0	v097-072	hypothesis	confirmed	0x5033fe	target 先頭付近の実命令 0x5033fe が 0x4f7030 を call/jmp し、claim の impl と一致
+0x503710	v097-073	hypothesis	confirmed	0x50371e	target 先頭付近の実命令 0x50371e が 0x4f4da0 を call/jmp し、claim の impl と一致
+0x503730	v097-074	hypothesis	confirmed	0x50373e	target 先頭付近の実命令 0x50373e が 0x4f4de0 を call/jmp し、claim の impl と一致
+0x5039f0	v097-075	hypothesis	confirmed	0x5039fe	target 先頭付近の実命令 0x5039fe が 0x4f4ef0 を call/jmp し、claim の impl と一致
+0x503a10	v097-076	hypothesis	confirmed	0x503a1e	target 先頭付近の実命令 0x503a1e が 0x4f4f50 を call/jmp し、claim の impl と一致
+0x503a30	v097-077	hypothesis	confirmed	0x503a3e	target 先頭付近の実命令 0x503a3e が 0x4f4fb0 を call/jmp し、claim の impl と一致
+0x503c40	v097-078	hypothesis	confirmed	0x503c4e	target 先頭付近の実命令 0x503c4e が 0x4f5060 を call/jmp し、claim の impl と一致
+0x504890	v097-025	hypothesis	confirmed	0x5048a2	target 先頭付近の実命令 0x5048a2 が 0x4f50c0 を call/jmp し、claim の impl と一致
+0x5048b0	v097-100	hypothesis	confirmed	0x5048c2	target 先頭付近の実命令 0x5048c2 が 0x4f75f0 を call/jmp し、claim の impl と一致
+0x5048d0	v097-101	hypothesis	confirmed	0x5048e2	target 先頭付近の実命令 0x5048e2 が 0x4f7650 を call/jmp し、claim の impl と一致
+0x5048f0	v097-102	hypothesis	confirmed	0x504902	target 先頭付近の実命令 0x504902 が 0x4f5120 を call/jmp し、claim の impl と一致
+0x504910	v097-103	hypothesis	confirmed	0x504922	target 先頭付近の実命令 0x504922 が 0x4f8970 を call/jmp し、claim の impl と一致
+0x504930	v097-104	hypothesis	confirmed	0x504942	target 先頭付近の実命令 0x504942 が 0x4f89e0 を call/jmp し、claim の impl と一致
+0x504950	v097-105	hypothesis	confirmed	0x504962	target 先頭付近の実命令 0x504962 が 0x4f76b0 を call/jmp し、claim の impl と一致
+0x504970	v097-106	hypothesis	confirmed	0x504982	target 先頭付近の実命令 0x504982 が 0x4f7750 を call/jmp し、claim の impl と一致
+0x504990	v097-107	hypothesis	confirmed	0x5049a2	target 先頭付近の実命令 0x5049a2 が 0x4f7800 を call/jmp し、claim の impl と一致
+0x5049b0	v097-108	hypothesis	confirmed	0x5049c2	target 先頭付近の実命令 0x5049c2 が 0x4f78b0 を call/jmp し、claim の impl と一致
+0x5049d0	v097-109	hypothesis	confirmed	0x5049e2	target 先頭付近の実命令 0x5049e2 が 0x4f5180 を call/jmp し、claim の impl と一致
+0x5049f0	v097-110	hypothesis	confirmed	0x504a02	target 先頭付近の実命令 0x504a02 が 0x4f51e0 を call/jmp し、claim の impl と一致
+0x504ce0	v097-027	hypothesis	confirmed	0x504cf5	target 先頭付近の実命令 0x504cf5 が 0x4f5230 を call/jmp し、claim の impl と一致
+0x504e10	v097-128	hypothesis	confirmed	0x504e25	target 先頭付近の実命令 0x504e25 が 0x4f7b90 を call/jmp し、claim の impl と一致
+0x504e30	v097-129	hypothesis	confirmed	0x504e45	target 先頭付近の実命令 0x504e45 が 0x4f5290 を call/jmp し、claim の impl と一致
+0x504e50	v097-130	hypothesis	confirmed	0x504e65	target 先頭付近の実命令 0x504e65 が 0x4f5310 を call/jmp し、claim の impl と一致
+0x504e70	v097-131	hypothesis	confirmed	0x504e85	target 先頭付近の実命令 0x504e85 が 0x4f4690 を call/jmp し、claim の impl と一致
+0x504e90	v097-111	hypothesis	confirmed	0x504ea2	target 先頭付近の実命令 0x504ea2 が 0x4f7c00 を call/jmp し、claim の impl と一致
+0x504eb0	v097-112	hypothesis	confirmed	0x504ec2	target 先頭付近の実命令 0x504ec2 が 0x4f7ef0 を call/jmp し、claim の impl と一致
+0x504ed0	v097-113	hypothesis	confirmed	0x504ee2	target 先頭付近の実命令 0x504ee2 が 0x4f5370 を call/jmp し、claim の impl と一致
+0x504ef0	v097-114	hypothesis	confirmed	0x504f02	target 先頭付近の実命令 0x504f02 が 0x4f53d0 を call/jmp し、claim の impl と一致
+0x504f10	v097-115	hypothesis	confirmed	0x504f22	target 先頭付近の実命令 0x504f22 が 0x4f5440 を call/jmp し、claim の impl と一致
+0x504f30	v097-116	hypothesis	confirmed	0x504f42	target 先頭付近の実命令 0x504f42 が 0x4f8a50 を call/jmp し、claim の impl と一致
+0x504f50	v097-117	hypothesis	confirmed	0x504f62	target 先頭付近の実命令 0x504f62 が 0x4f54a0 を call/jmp し、claim の impl と一致
+0x505090	v097-118	hypothesis	confirmed	0x5050a2	target 先頭付近の実命令 0x5050a2 が 0x4f5520 を call/jmp し、claim の impl と一致
+0x5051d0	v097-152	hypothesis	confirmed	0x5051db	target 先頭付近の実命令 0x5051db が 0x4f5570 を call/jmp し、claim の impl と一致
+0x5051f0	v097-153	hypothesis	confirmed	0x5051fb	target 先頭付近の実命令 0x5051fb が 0x4f55c0 を call/jmp し、claim の impl と一致
+0x505210	v097-154	hypothesis	confirmed	0x50521b	target 先頭付近の実命令 0x50521b が 0x4f8050 を call/jmp し、claim の impl と一致
+0x505230	v097-155	hypothesis	confirmed	0x50523b	target 先頭付近の実命令 0x50523b が 0x4f5600 を call/jmp し、claim の impl と一致
+0x5053b0	v097-132	hypothesis	confirmed	0x5053c5	target 先頭付近の実命令 0x5053c5 が 0x4f56d0 を call/jmp し、claim の impl と一致
+0x505460	v097-026	hypothesis	confirmed	0x50546e	target 先頭付近の実命令 0x50546e が 0x4f80a0 を call/jmp し、claim の impl と一致
+0x505660	v097-120	hypothesis	confirmed	0x50566e	target 先頭付近の実命令 0x50566e が 0x4f82c0 を call/jmp し、claim の impl と一致
+0x5056f0	v097-031	hypothesis	confirmed	0x5056f9	target 先頭付近の実命令 0x5056f9 が 0x5ace20 を call/jmp し、claim の impl と一致
+0x505810	v725-014	hypothesis	unverifiable	-	見出し句/代表 raw のみ; 判定対象の命令条件が不足
+0x505850	v097-157	hypothesis	confirmed	0x505859	target 先頭付近の実命令 0x505859 が 0x57b7e0 を call/jmp し、claim の impl と一致
+0x505870	v097-158	hypothesis	confirmed	0x505879	target 先頭付近の実命令 0x505879 が 0x57a9b0 を call/jmp し、claim の impl と一致
+0x505890	v097-159	hypothesis	confirmed	0x505899	target 先頭付近の実命令 0x505899 が 0x5d86c0 を call/jmp し、claim の impl と一致
+0x5058b0	v097-160	hypothesis	confirmed	0x5058b9	target 先頭付近の実命令 0x5058b9 が 0x5a1ec0 を call/jmp し、claim の impl と一致
+0x505930	v097-079	hypothesis	confirmed	0x50593e	target 先頭付近の実命令 0x50593e が 0x4f57d0 を call/jmp し、claim の impl と一致
+0x505950	v097-080	hypothesis	confirmed	0x50595e	target 先頭付近の実命令 0x50595e が 0x4f57f0 を call/jmp し、claim の impl と一致
+0x505970	v097-081	hypothesis	confirmed	0x50597e	target 先頭付近の実命令 0x50597e が 0x4f5810 を call/jmp し、claim の impl と一致
+0x5059f0	v097-082	hypothesis	confirmed	0x5059fe	target 先頭付近の実命令 0x5059fe が 0x4f5880 を call/jmp し、claim の impl と一致
+0x505a10	v097-083	hypothesis	confirmed	0x505a1e	target 先頭付近の実命令 0x505a1e が 0x4f5900 を call/jmp し、claim の impl と一致
+0x505ac0	v097-035	hypothesis	confirmed	0x505af2	target 先頭付近の実命令 0x505af2 が 0x4fae80 を call/jmp し、claim の impl と一致
+0x505b50	v097-084	hypothesis	confirmed	0x505b5e	target 先頭付近の実命令 0x505b5e が 0x4f7370 を call/jmp し、claim の impl と一致
+0x505b70	v097-175	hypothesis	confirmed	0x505ba2	target 先頭付近の実命令 0x505ba2 が 0x4fae80 を call/jmp し、claim の impl と一致
+0x505c00	v097-085	hypothesis	confirmed	0x505c0e	target 先頭付近の実命令 0x505c0e が 0x4f73f0 を call/jmp し、claim の impl と一致
+0x505c20	v097-086	hypothesis	confirmed	0x505c2e	target 先頭付近の実命令 0x505c2e が 0x4f5960 を call/jmp し、claim の impl と一致
+0x505c40	v097-087	hypothesis	confirmed	0x505c4e	target 先頭付近の実命令 0x505c4e が 0x4f59b0 を call/jmp し、claim の impl と一致
+0x505c60	v097-088	hypothesis	confirmed	0x505c6e	target 先頭付近の実命令 0x505c6e が 0x4f5a00 を call/jmp し、claim の impl と一致
+0x505d10	v097-089	hypothesis	confirmed	0x505d1e	target 先頭付近の実命令 0x505d1e が 0x4f5a80 を call/jmp し、claim の impl と一致
+0x505d30	v097-090	hypothesis	confirmed	0x505d3e	target 先頭付近の実命令 0x505d3e が 0x4f5d80 を call/jmp し、claim の impl と一致
+0x505d50	v097-091	hypothesis	confirmed	0x505d5e	target 先頭付近の実命令 0x505d5e が 0x4f8420 を call/jmp し、claim の impl と一致
+0x505d70	v097-092	hypothesis	confirmed	0x505d7e	target 先頭付近の実命令 0x505d7e が 0x4f8480 を call/jmp し、claim の impl と一致
+0x505d90	v097-093	hypothesis	confirmed	0x505d9e	target 先頭付近の実命令 0x505d9e が 0x4f5ae0 を call/jmp し、claim の impl と一致
+0x505db0	v097-094	hypothesis	confirmed	0x505dbe	target 先頭付近の実命令 0x505dbe が 0x4f84f0 を call/jmp し、claim の impl と一致
+0x505ee0	v097-121	hypothesis	confirmed	0x505eee	target 先頭付近の実命令 0x505eee が 0x4f8c20 を call/jmp し、claim の impl と一致
+0x505f00	v097-122	hypothesis	confirmed	0x505f0e	target 先頭付近の実命令 0x505f0e が 0x4f8630 を call/jmp し、claim の impl と一致
+0x505f20	v097-123	hypothesis	confirmed	0x505f2e	target 先頭付近の実命令 0x505f2e が 0x4f8cf0 を call/jmp し、claim の impl と一致
+0x505f40	v097-124	hypothesis	confirmed	0x505f4e	target 先頭付近の実命令 0x505f4e が 0x4f8db0 を call/jmp し、claim の impl と一致
+0x505fc0	v097-125	hypothesis	confirmed	0x505fce	target 先頭付近の実命令 0x505fce が 0x4f8f30 を call/jmp し、claim の impl と一致
+0x5062f0	v097-126	hypothesis	confirmed	0x5062fe	target 先頭付近の実命令 0x5062fe が 0x4f9010 を call/jmp し、claim の impl と一致
+0x506370	v097-095	hypothesis	confirmed	0x50637e	target 先頭付近の実命令 0x50637e が 0x4f5b30 を call/jmp し、claim の impl と一致
+0x506390	v097-096	hypothesis	confirmed	0x50639e	target 先頭付近の実命令 0x50639e が 0x4f5bb0 を call/jmp し、claim の impl と一致
+0x5063b0	v097-097	hypothesis	confirmed	0x5063be	target 先頭付近の実命令 0x5063be が 0x4f85e0 を call/jmp し、claim の impl と一致
+0x5064a0	v097-138	hypothesis	confirmed	0x5064a0	target 先頭付近の実命令 0x5064a0 が 0x59f970 を call/jmp し、claim の impl と一致
+0x506dc0	v097-098	hypothesis	confirmed	0x506dce	target 先頭付近の実命令 0x506dce が 0x4f87f0 を call/jmp し、claim の impl と一致
+0x5071d0	v224-001	hypothesis	unverifiable	-	b20_impl の追記記録で、検証対象の命令断言が不足
+0x5072b0	v224-009	hypothesis	unverifiable	-	GT 非編集の記録で、検証対象の命令断言が不足
+0x50aaa0	v414-011	hypothesis	confirmed	0x50AB52,0x50AB5E,0x50AB61,0x50AB6A,0x50AB73	0x50AB52 mov ecx,[eax+0x104]; 0x50AB58 mov [esi+0x104],ecx; 0x50AB5E lea ecx,[eax+0x24]; 0x50AB61 call 0x4677F0; 0x50AB6A call 0x467270; 0x50AB73 call 0x5222D0 が一致
+0x50cd30	v414-010	hypothesis	confirmed	0x50CE03,0x50CE09	0x50CE03 add esi,0x24 (esi=[esp+0x20]); 0x50CE09 call 0x467270 が一致
+0x510E60	v161-117	hypothesis	confirmed	0x510E60	0x510E60 bytes 55 8b ec = push ebp; mov ebp,esp が claim の prologue バイト列と一致
+0x511570	v192-088	hypothesis	unverifiable	-	script/console 経路候補 [推定] で、呼出元データと確定条件が不足
+0x512ca0	v134-129	hypothesis	confirmed	0x512E74,0x512EB3,0x55DA59	0x512E74 push 0xA4D620 SpecialIdle_HitEffect; 0x512EB3 push 0xA4D5F8 Visual effect has been applied to %s; 0x55DA59 ref 0xA65120 bAnimationUpdate = %s が一致
+0x513fc0	v161-171	hypothesis	confirmed	0x514030,0x514057,0x514068,0x514088	0x514030 call 0x4FAE80; 0x514057 call 0x55E000; 0x514068 call 0x4A78D0; 0x514088 call 0x579B60 が一致
+0x517300	v330-019	hypothesis	confirmed	0x517330	0x517300..0x51732F は pointer 列データ、0x517330 は push -1/push 0x9b735b/fs:[0] の SEH head で一致
+0x51AC70	v190-006	hypothesis	confirmed	0x51AC70	0x51AC70 bytes 0f b6 41 08 c3 = movzx eax,byte [ecx+8]; ret、E8 直接呼出は 29 件で一致
+0x51e03b	v939-026	hypothesis	confirmed	0x51E03B,0x51DEB5,0x46DB47	0x51E03B cmp eax,0x54444f4d (MODT) / 0x51E046 je 0x51DEA5 / 0x51DEB5 call 0x46DB00 内 0x46DB47 call 0x46D940 の経路が一致
+0x5222D0	v351-015	hypothesis	unverifiable	-	節見出しのみで判定対象の命令条件が不足
+0x5273A0	v660-044	hypothesis	unverifiable	-	主張自身が [未確定]; 乱数源 consumer の実行時データが不足
+0x52A570	v176-034	hypothesis	unverifiable	-	テーブル行の断片で、FUN_0052A570 と RTTI/型名の対応命令が未指定
+0x52F010	v286-018	hypothesis	unverifiable	-	関数は在るが呼出し6箇所・malloc8/clear の意味付けは列挙データと VM 文脈が不足
+0x52F330	v536-010	hypothesis	unverifiable	-	ソート挙動の主張はループ全体の dataflow と要素型/呼出文脈が不足
+0x567280	v984-126	hypothesis	confirmed	0x567280,0x5690C8	0x5690C8 call 0x567280、0x567280 は [ecx+0x58]->vtable+0xc0 を call する実命令が一致
+0x569080	v932-060	hypothesis	confirmed	0x569080,0x56908B,0x56909D	0x569080 call 0x5660E0 / 0x56908B call 0x565DF0 / 0x56909D je 0x5691E5 が一致
+0x5690B4	v932-061	hypothesis	confirmed	0x5690B4,0x5690BD	0x5690B4 mov ecx,[edi+0x1c]; shr ecx,2; test cl,1; je が一致
+0x5691C9	v932-062	hypothesis	confirmed	0x5691C9,0x5691D2,0x5691DC	0x5691C9 mov ecx,[edi+0x28]; 0x5691D2 call 0x569E60; 0x5691DC call 0x56A950; 0x5691E3 jne 0x569217 が一致
+0x56A300	v262-017	hypothesis	confirmed	0x56A300,0x56A33B	0x56A300 は閾値 [0xB3A4F8/0xB3A500/0xB3A508/0xB3A510] と比較し 0..4 の tier を返す実命令で一致
+0x575F6F	v679-056	hypothesis	confirmed	0x575F6F,0x575F82	0x575F6F mov eax,0x1b4e81b5 / 0x575F82 imul ebx,ebx,0x4b (75) を含む命令列が一致
+0x577b40	v891-002	hypothesis	unverifiable	-	コードコメント断片のみで判定対象の命令断言が不足
+0x577f05	v922-024	hypothesis	unverifiable	-	見出し句のみで判定対象の命令断言が不足
+0x5787eb	v891-028	hypothesis	confirmed	0x5787EB	0x5787EB add dword [esp+0x18],2 が break 数 +2 と一致
+0x578807	v891-026	hypothesis	confirmed	0x578807,0x57881D	0x578807 mov edx,[ebp+0xc]; cmp [edx+0x20],0x7fffffff; jne / 0x57881D mov byte [esp+0x34],1 が一致
+0x57881d	v911-082	hypothesis	confirmed	0x578811,0x57881D	0x578811 jne 0x57881d と分岐条件 cmp [edx+0x20],0x7fffffff が一致
+0x578D70	v363-028	hypothesis	unverifiable	-	0x578D70 は [eax+0xB0] を読んで 0xFF に戻すだけ; phase==1 処理は呼出元（別関数）が未指定で不足
+0x57dd90	v570-009	hypothesis	unverifiable	-	呼出側スニペットの意味論で、対象命令アドレスと入力反映経路の前提が不足
+0x581882	v745a-028	hypothesis	confirmed	0x581880,0x581882	0x581880 fld1 / 0x581882 fstp dword [esi+0x40] (既定 1.0f) が一致
+0x583DD5	v667-053	hypothesis	confirmed	0x583DD5	0x583DD5 bytes 8b f1 = mov esi,ecx が一致
+0x58B84B	v800-033	hypothesis	confirmed	0x58B84B,0x58B852	0x58B84B mov ecx,esi; 0x58B84D call 0x5898F0; 0x58B852 mov eax,[eax+0x10] が一致
+0x58F092	v745a-010	hypothesis	confirmed	0x58F018,0x58F092,0xA2FE7C	0x58F018 fld [0xA2FE7C=100.0]; 0x58F092 fdiv qword [0xA309F0=100.0]; 0x58F0BB fdiv [esp+0x34] と [esi+0x40] 参照が一致
+0x58F1C6	v745a-006	hypothesis	confirmed	0x58F1C6,0x58F1CA,0x58F1CE	0x58F1C6 fld [esp+0x20]; 0x58F1CA fdivrp st(2),st; 0x58F1CE fstp [esp+0x20] が一致
+0x595c70	v910-094	hypothesis	confirmed	0x595C73,0x595CD3	0x595C73/0x595CD3 cmp dword [esp+0xc],0xC とし、両関数への E8 direct call は 0 件で一致
+0x595cd0	v910-098	hypothesis	unverifiable	-	slot8 ラベルのみで判定条件/対応 vtable が不足
+0x596067	v191-092	hypothesis	refuted	0x596067,0x59604D	0x596067 は 68 ae 0f 00 00 push 0xfae; 主張の test byte [ebp+0x88],1 は 0x59604D（対象 -0x1A）で fld 2.0 は 0x59605E ([0xA379B4]=2.0f)
+0x5C9C70	v570-053	hypothesis	confirmed	0x5C9FA8,0x5C9FAC,0x5C9FB1	0x5C9FA8 cmp al,2; 0x5C9FAC jmp 0x5C9C70; 0x5C9FB1 mov byte [0xB3B4C9],0 が一致
+0x5C9CD0	v570-055	hypothesis	refuted	0x5C9F54,0x5C9FF3,0x5CA001	0x5C9CD0 内に call 0x578D70 と [0xB3B4C8] 書込みは無く 0x5C9F54..0x5C9F6D で ret; 該当は 0x5C9FF3 call 0x578D70 / 0x5C9FC0 側 0x5CA001 mov byte [0xB3B4C8],0
+0x5C9F70	v363-042	hypothesis	confirmed	0x5C9FAC,0x5C9CB8,0x5C9CBF,0x5C9CC8	0x5C9FAC jmp 0x5C9C70; 0x5C9C70 本体に 0x521E40/0x5C91E0/0x5C7BA0 の call が一致
+0x5C9FC0	v363-041	hypothesis	confirmed	0x5C9FFC,0x5C9D4E,0x5C9D55	0x5C9FFC jmp 0x5C9CD0; 0x5C9CD0 本体に 0x5273A0/0x5C91E0 call が一致
+0x5CC263	v645-042	hypothesis	confirmed	0x5CC263	0x5CC263 bytes 8b 8e ec 08 00 00 = mov ecx,[esi+0x8ec] が一致
+0x5CC8AE	v637-023	hypothesis	confirmed	0x5CC8AE	0x5CC8AE bytes e8 7d 5e ff ff = call 0x5C2730 が一致
+0x5CC966	v646-038	hypothesis	confirmed	0x5CC966	0x5CC966 bytes e8 a5 d2 fa ff = call 0x579C10 が一致
+0x5CCBE5	v660-028	hypothesis	confirmed	0x5C9FC0,0x5CCBE5	0x5C9FC0 は 0x5C9FFC jmp 0x5C9CD0、0x5CCBE5 は call 0x5C9CD0 が一致
+0x5CCCC8	v729-029	hypothesis	confirmed	0x5CCC96,0x5CCCC8	0x5CCC96 jne 0x5CCCC8; 0x5CCCC8 call 0x5C9C70 が一致
+0x5E3320	v406-016	hypothesis	confirmed	0x5E3320,0x5E3336,0x5E333C	0x5E3323 call 0x4D7F80; 0x5E3336 call [eax+0x170]; 0x5E333C mov eax,[eax+0x104] が一致
+0x6B73E0	v274-011	hypothesis	confirmed	0x6B73E0,0x6B73F3,0x6B73FF,0x6B7406	0x6B73E0 ゲート [0xB33A98] と [eax+0xCD4]; 0x6B73F3 call 0x57B050 / 0x6B73FF call 0x57AF10 / 0x6B7406 call 0x57B0F0、3者とも 0x582160/0x588BD0 呼出が一致
+0x6D9F90	v348-005	hypothesis	unverifiable	-	型別オフセットと vtable の対応を証明する RTTI/呼出データが不足; 主張自身も配列 stride 未確定
+0x702000	v419-025	hypothesis	confirmed	0x702000	PE .data header: RVA 0x702000 / vsize 0xA9C1C / raw 0x700C00 / rawsz 0x30C00; 0xB3CD7C は raw 外 0x3AD7C で BSS が一致
+0x800000	v216-044	hypothesis	unverifiable	-	定数 0x00800000 のフラグ意味主張で命令アドレスが無く、ESM/フラグ表の前提が不足
+0x9828C0	v221-084	hypothesis	confirmed	0x9828D5	0x9828D5 bytes f2 0f 2c 04 24 = cvttsd2si eax,qword [esp] の整数化で rand LCG ではない、が一致
+0x9859DD	v663-010	hypothesis	confirmed	0x9859E5,0x9859EB,0x9859F6,0x9859F9,0x47DF89,0x47DF98	0x9859E5 imul ecx,ecx,0x343fd / 0x9859EB add ecx,0x269ec3 / 0x9859F6 shr eax,0x10 / 0x9859F9 and eax,0x7fff、0x47DF89 call 0x9859D0(seed) / 0x47DF98 jmp 0x9859DD が一致
+0x9e3779b9	v126-255	hypothesis	unverifiable	-	XTEA 定数 0x9E3779B9 の意味はアルゴリズム仕様依存; 対象 exe 命令/実装の指定が不足
+0x9E44B0	v064-020	hypothesis	confirmed	0xA29084,0x9E44B0	0xA29084 配列 62 本が 0x9E44B0+n*0x60、各 init 62/62 が 0x4040E0 を call する実命令で一致
+0x9F7B1A	v565-029	hypothesis	confirmed	0x9F7B1A	0x9F7B1A mov ecx,0xB39438; call 0x419A70 が一致
+0x9F7B30	v565-030	hypothesis	confirmed	0x9F7B30,0xA63B00	0x9F7B30 push 0xA63B00 と 0xA63B00 Enter character name. が一致
+0x9FD74	v943-191	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0xA30634	v256-150	hypothesis	unverifiable	-	意味未裁定（持続/強度候補）で、値を用いるデータフローが不足
+0xa5261c	v945-199	hypothesis	unverifiable	-	文字列 Idle は 0xA5261C で一致するが +04 等のフィールド基準となる構造体先頭アドレスが主張に無く不足
+0xa544b8	v926-076	hypothesis	confirmed	0xA544B8	0xA544B8 文字列 Characters\Imperial\Male\HandMale.dds が一致
+0xa545cc	v926-065	hypothesis	confirmed	0xA545CC	0xA545CC 文字列 Characters\Imperial\EarsHuman.dds が一致
+0xa546fc	v926-055	hypothesis	confirmed	0xA546FC	0xA546FC 文字列 Characters\Imperial\EarsHuman.nif が一致
+0xa5478c	v936-045	hypothesis	confirmed	0xA5478C	0xA5478C 文字列 FaceGenFace が一致
+0xA5E194	v093-007	hypothesis	confirmed	0x9F0D56	abs32 0xA5E194 は file 内 1 件のみ VA 0x9F0D56、0xA5D55D は 0 件で一致
+0xA63AD0	v722-006	hypothesis	confirmed	0x9F7B10,0xA63AD0	0x9F7B10 bytes 68 d0 3a a6 00 = push 0xA63AD0; 0xA63AD0 You must first enter a valid name. が一致
+0xA6AEC4	v612-016	hypothesis	unverifiable	-	クラス名と vtable アドレスの対応は RTTI/登録データの照合が前提で不足
+0xB06704	v277-032	hypothesis	confirmed	0xB06704,0x47D247	0xB06704 初期値 3f800000=1.0f、0x47D247 fmul dword [0xB06704] の乗算は確認（他 abs32 出現は address 渡し/登録で fmul なし）
+0xb10280	v945-006	hypothesis	unverifiable	-	コマンド列挙のみで判定対象の命令断言が不足
+0xb102a8	v435-054	hypothesis	confirmed	0xB102A8,0xB102D0	0xB102A8 -> 0xA5260C Attack; 0xB102D0 -> 0xA529A8 OneHand が一致
+0xb102d0	v945-014	hypothesis	confirmed	0xB102D0	0xB102D0 bytes a8 29 a5 00 a0 29 a5 00 f8 48 a3 00 f8 51 a4 00 が一致
+0xb10370	v945-020	hypothesis	confirmed	0xB10370	0xB10370 dwords: ptr 0xA5297C Backward, 0,0,1,[0,1,-1,0,0] が一致
+0xb104d8	v945-030	hypothesis	confirmed	0xB104D8	0xB104D8 dwords: ptr 0xA52904 DodgeRight, 0,0,0,[0,1,-1,0,0] が一致
+0xb10640	v945-040	hypothesis	confirmed	0xB10640	0xB10640 dwords: ptr 0xA52890 AttackBackPower, 0,3,5,[0,1,2,-1,0] が一致
+0xb107a8	v945-050	hypothesis	confirmed	0xB107A8	0xB107A8 dwords: ptr 0xA52820 CastSelf, 1,1,5,[0,1,2,-1,0] が一致
+0xB12E08	v911-088	hypothesis	confirmed	0xB12E08	0xB12E08 dwords = 35,35,30,60,60 (0x23,0x23,0x1e,0x3c,0x3c) が一致
+0xB33A98	v095-046	hypothesis	unverifiable	-	BSS/実行時グローバルが主張の対象で静的 file に初期値がなく、書込み/実行時登録の前提が不足
+0xB33E90	v318-017	hypothesis	unverifiable	-	BSS/実行時グローバルが主張の対象で静的 file に初期値がなく、書込み/実行時登録の前提が不足
+0xB33E9C	v193a-024	hypothesis	unverifiable	-	BSS/実行時グローバルが主張の対象で静的 file に初期値がなく、書込み/実行時登録の前提が不足
+0xb364f8	v471-010	hypothesis	unverifiable	-	BSS target 0xB364F8 と thunk 0xA1C4C0 の対応は実行時登録/呼出文脈が不足
+0xB36FD0	v277-037	hypothesis	unverifiable	-	BSS GMST slot 0xB36FD0 の登録/consumer 0 件は静的 file になく、実行時登録データが不足
+0xB38640	v678-118	hypothesis	unverifiable	-	BSS 0xB38640 は [未確定] で、実行時登録先/意味データが不足
+0xB38660	v352b-094	hypothesis	unverifiable	-	BSS 0xB38660/0xB38668 の実文字列は登録 code の実行時文脈が必要で不足
+0xB38668	v370-034	hypothesis	unverifiable	-	BSS 0xB38668 は [低] の登録 push のみで、実文字列の実行時文脈が不足
+0xB38B68	v925-045	hypothesis	unverifiable	-	BSS slot 0xB38B68/0xB38B70 の実行時登録先は静的 file になく、文字列自体は file offset 6683040/6683073 で一致するが slot 束縛の実行時前提が不足
+0xB39448	v585-005	hypothesis	confirmed	0x9F7B50,0x9F7B70,0x9F7B90	0x9F7B50 push 0xA63B24 Reset face? + mov ecx,0xB39448 / 0x9F7B70 push 0xA63B40 Randomize face? + mov ecx,0xB39450 / 0x9F7B90 push 0xA63B64 Active Quest + mov ecx,0xB39458 が一致
+0xB39450	v623-043	hypothesis	unverifiable	-	0xB39450 の thunk/文字列は 0x9F7B70 で確認できるが 0xB39330/Color 列の意味と対応データが不足
+0xC0000000	v306-019	hypothesis	confirmed	0x45AE4E,0x45AE5D	0x45AE41 push 0xC0000000; 0x45AE4E call dword [0xA28090]=CreateFileA; 0x45AE5D je 0x45B2E6 (h==-1) が一致
+0xC4821	v691-012	hypothesis	unverifiable	-	target は FormID/定数で命令アドレスでなく、Oblivion.esm 等のレコード実体が照合前提で不足
+0xffffff00	v540-008	hypothesis	unverifiable	-	decompiled 断片で対象命令アドレスが未指定
+0xffffff01	v943-057	hypothesis	confirmed	0x4DA2F9	0x4DA2F9 bytes 25 01 ff ff ff = and eax,0xffffff01 が一致
+0xfffffffc	v725-104	hypothesis	confirmed	0x44D967	0x44D967 bytes 83 c0 fc = add eax,0xfffffffc が一致
+10000000	v126-067	hypothesis	unverifiable	-	定数 0x10000000 の VirtualAlloc 主張で命令アドレスが未指定; 実行時メモリ文脈が不足
+80000000	v193a-053	hypothesis	confirmed	0x4AE5A0	0x4AE5A0 test dword [ecx+0x58],0x80000000; 0x4AE5A7 setne al; 0x4AE5AA ret の3命令が一致
+FF000000	v126-156	hypothesis	unverifiable	-	定数マスク 0xFF000000 の主張で命令アドレスが無く、失敗時コードの文脈前提が不足
+FFFFFFFF	v434-059	hypothesis	unverifiable	-	定数 0xffffffff の EventTable レコード値主張だが、テーブル先頭/レコード境界の実測前提が不足
