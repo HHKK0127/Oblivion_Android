@@ -1,0 +1,4 @@
+12-19 11:20:46.917 I/Renderer(13923): facegen head: mesh=1501 egm=1820 modes=80 applied_verts=1501 changed_verts=1469 max_delta=1.945457 path=meshes/characters/khajiit/headkhajiit.nif
+12-19 11:20:47.028 I/Renderer(13923): facegen head: mesh=1275 egm=1736 modes=80 applied_verts=1275 changed_verts=1243 max_delta=0.738497 path=meshes/characters/imperial/headhuman.nif
+12-19 11:20:47.115 I/Renderer(13923): facegen head: mesh=1918 egm=2940 modes=80 applied_verts=1918 changed_verts=1886 max_delta=1.148703 path=meshes/characters/argonian/headargonian.nif
+12-19 11:20:47.232 I/Renderer(13923): facegen head: mesh=1275 egm=1736 modes=80 applied_verts=1275 changed_verts=1243 max_delta=0.785067 path=meshes/characters/imperial/headhuman.nif

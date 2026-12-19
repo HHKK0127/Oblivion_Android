@@ -1,0 +1,10 @@
+12-19 11:16:50.727 I/ConsoleInputBridge(13621): Console command: settime 12
+12-19 11:16:55.167 I/ConsoleInputBridge(13621): Console command: show1stperson
+12-19 11:16:59.665 I/ConsoleInputBridge(13621): Console command: teleportcell 10 2
+12-19 11:17:05.416 I/ConsoleInputBridge(13621): Console command: moverel 148 616
+12-19 11:17:10.938 I/ConsoleInputBridge(13621): Console command: readbook 0x00002DAB
+12-19 11:17:11.024 I/Renderer(13621): Book opened: 0x00002DAB 'Draconis Gift List' (3327 chars)
+12-19 11:17:15.663 I/ConsoleInputBridge(13621): Console command: closebook
+12-19 11:17:20.993 I/ConsoleInputBridge(13621): Console command: readbook 0x00002DAB
+12-19 11:17:21.134 I/Renderer(13621): Book opened: 0x00002DAB 'Draconis Gift List' (3327 chars)
+12-19 11:17:26.099 I/ConsoleInputBridge(13621): Console command: closebook

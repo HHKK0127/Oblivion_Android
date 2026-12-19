@@ -1,0 +1,6 @@
+pm_path: /data/app/~~neXD9ngiYRmTdzulxJkOqA==/com.example.oblivion-NL50B4TSY_MaMna8LnfSkw==/base.apk
+device_md5: 627f50fdb7a0421f724e1d7958977675  /data/app/~~neXD9ngiYRmTdzulxJkOqA==/com.example.oblivion-NL50B4TSY_MaMna8LnfSkw==/base.apk
+device_sha256: aa33f678b1e648cb04d8b9cc05dd25328f0aa28bcabf43ef2b73fd3a81d05667  /data/app/~~neXD9ngiYRmTdzulxJkOqA==/com.example.oblivion-NL50B4TSY_MaMna8LnfSkw==/base.apk
+    versionCode=1000 minSdk=25 targetSdk=34
+    versionName=0.1.0
+    lastUpdateTime=2026-12-19 10:58:10

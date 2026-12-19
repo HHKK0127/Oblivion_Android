@@ -1,0 +1,17 @@
+BACKGROUND (10_old_before vs 20_new_after)
+sky_far_right: n=90000 mean_abs_diff=0.0000 diff>10=0.0000% max=0
+hill_far_right: n=75000 mean_abs_diff=0.0004 diff>10=0.0000% max=8
+ground_right: n=100000 mean_abs_diff=0.0210 diff>10=0.0000% max=9
+left_hill: n=10500 mean_abs_diff=0.0882 diff>10=0.0000% max=9
+NPC_CLUSTERS (area,x0,y0,x1,y1)
+old_before [[12183, 329, 477, 603, 742], [11367, 712, 484, 952, 734]]
+old_drift3s [[10707, 368, 484, 626, 734], [10260, 692, 499, 924, 728]]
+new_after [[53310, 381, 380, 832, 859]]
+new_drift3s [[45801, 425, 380, 881, 835]]
+DRIFT (bbox center dx,dy between before and 3s-later, per nearest center)
+old_before[0] center=(466.0,609.5) -> old_drift3s center=(497.0,609.0) delta=(+31.0,-0.5)
+old_before[1] center=(832.0,609.0) -> old_drift3s center=(808.0,613.5) delta=(-24.0,+4.5)
+new_after[0] center=(606.5,619.5) -> new_drift3s center=(653.0,607.5) delta=(+46.5,-12.0)
+REFERENCE_HEAD_BAND (top 25% of bbox, normalized 96x48 nearest, old cluster vs new cluster)
+old_cluster0 vs new_cluster0: n=9216 mean_abs_diff=16.3414 diff>10=39.8980% max=140
+old_cluster1 vs new_cluster0: n=9216 mean_abs_diff=16.6251 diff>10=41.6558% max=116

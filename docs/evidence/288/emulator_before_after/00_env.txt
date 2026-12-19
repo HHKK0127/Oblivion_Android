@@ -1,0 +1,17 @@
+# #288 方式3 A/B environment (before old APK install)
+device: emulator-5554
+wm_size: Physical size: 1920x1200
+wm_density: Physical density: 240
+user_rotation: 0
+accelerometer_rotation: 1
+screen_off_timeout: 2147483647
+hide_error_dialogs: 1
+files_data_count: 18
+old_apk_host: /mnt/c/Users/hiroki.kogarumai/tmp_306_build/app/build/outputs/apk/debug/app-debug.apk
+old_apk_host_md5: 627f50fdb7a0421f724e1d7958977675
+old_apk_host_size: 148324695
+old_apk_host_sha256: aa33f678b1e648cb04d8b9cc05dd25328f0aa28bcabf43ef2b73fd3a81d05667
+new_apk_host: /mnt/c/Users/hiroki.kogarumai/tmp_head_build/app/build/outputs/apk/debug/app-debug.apk
+new_apk_host_md5: 426a6a108020146b20f309610704a391
+new_apk_host_size: 148353823
+new_apk_host_sha256: 08a47170ca323f517d39898a4241ec72a737e1094791485561be0690c5385e76
