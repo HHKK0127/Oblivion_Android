@@ -1,0 +1,26 @@
+#304 negative controls (measured 2026-12-19)
+Command (all runs):
+OBLIVION_HOST_JOBS=6 OBLIVION_RUST_DIR=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/rust OBLIVION_RUST_SKIP_BUILD=1 OBLIVION_ALLOW_WSL=1 OBLIVION_DATA_DIR="/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data" bash tools/host_tests/run_host_tests.sh
+
+baseline (final code): EXIT=0, ArmorBipedTests 88/88 passed, HOST RUNNER: ALL GREEN
+  -> docs/evidence/304/host_tests.log
+
+mutant 1: reverse generic collision slot loop 0..15 -> 15..0
+  edit app/src/main/cpp/inventory/equipment_manager.cpp:
+  - for (uint32_t slot = 0; slot < SLOT_COUNT; ++slot) {
+  + for (uint32_t slot = SLOT_COUNT; slot-- > 0;) {
+  result: EXIT=1, ArmorBipedTests 87/88 passed, FAILED: 304 collision removal order is slot 0..15 ascending
+  HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive)
+  -> docs/evidence/304/negative_control_reverse_order.log
+
+mutant 2: rewrite BMDT on equip
+  edit app/src/main/cpp/inventory/equipment_manager.cpp:
+  - equipped[slot] = item;
+  + Item stored = item;
+  + stored.bipedSlotMask |= 0x0001u;
+  + equipped[slot] = stored;
+  result: EXIT=1, ArmorBipedTests 87/88 passed, FAILED: 304 stored item keeps BMDT after equip
+  HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive)
+  -> docs/evidence/304/negative_control_bmdt_rewrite.log
+
+Both mutants were reverted before the baseline re-run.

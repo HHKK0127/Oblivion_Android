@@ -1,0 +1,2334 @@
+Rust FFI lib dir: /mnt/c/Users/hiroki.kogarumai/Oblivion_Android/rust/target/release
+::group::Build host tests
+host_tests log: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/host_logs/host_tests-20261219-112942-170053.log
+::group::Data TSV checks
+gen_data_tsv: CHECK OK (/home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/docs/data, 6 files, 11552841 bytes)
+gen_value_tables: CHECK OK (/home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/docs/data, 6 files, 251024 bytes)
+PASS gen_data_tsv.py --check: gen_data_tsv: CHECK OK (/home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/docs/data, 6 files, 11552841 bytes)
+PASS gen_value_tables.py --check: gen_value_tables: CHECK OK (/home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/docs/data, 6 files, 251024 bytes)
+PASS integrity: A_rows=105133 A_bytes=11552841 B_rows=2479 B_bytes=251024 value_line_files=789 referenced_tables=6 v954_sha256=872e6de45582627dce7f1d7173e7731cd37bdef5fa4d66a4b463e25a3560b5d4
+DATA TSV INTEGRITY: ALL PASS
+PASS positive_valid           failures=0 none
+PASS positive_hub_child       failures=0 none
+PASS positive_dash_target     failures=0 none
+PASS neg_claims_target_missing failures=2 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_claims_target_missing/v903_bad.md:11: claims 要素に target 欠落
+PASS neg_claims_target_dash_empty failures=2 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_claims_target_dash_empty/v912_bad.md:11: claims 要素に target 欠落
+PASS neg_hub_child_missing    failures=1 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_hub_child_missing/v904_hub.md: hub の children が実在しない: v905
+PASS neg_parent_reverse       failures=1 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_parent_reverse/v906_orphan.md: parent 逆参照不一致（parent=v905 の children に v906 なし）
+PASS neg_split_done_nonhub    failures=1 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_split_done_nonhub/v908_bad.md: split と実体の不一致（split=done だが kind=確定）
+PASS neg_hub_split_none       failures=1 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_hub_split_none/v909_hub.md: split と実体の不一致（kind=hub だが split=none）
+PASS neg_value_table_range    failures=1 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_value_table_range/v913_bad.md: 値表: claims 範囲不一致: #1-2 != 期待 (1, 1)
+PASS neg_value_table_missing  failures=1 artifacts/run_20261219-112942_170053/tmp/fm_v2_test_refimku8/neg_value_table_missing/v914_bad.md: 値表: 参照先が不存在: missing_table.tsv
+V2 NEGATIVE CONTROLS: ALL PASS
+PASS positive_valid         failures=0 none
+PASS neg_missing            failures=1 artifacts/run_20261219-112942_170053/tmp/fm_test_6gpea6i5/neg_missing/v902_nofm.md:1: front-matter 欠落（先頭が id: でない）
+PASS neg_id_mismatch        failures=1 artifacts/run_20261219-112942_170053/tmp/fm_test_6gpea6i5/neg_id_mismatch/v903_wrong.md:1: id とファイル名が不一致: id=v999 file=v903_wrong.md
+PASS neg_unknown_key        failures=1 artifacts/run_20261219-112942_170053/tmp/fm_test_6gpea6i5/neg_unknown_key/v904_unknown.md:8: 未知キー: foo
+PASS neg_duplicate_id       failures=1 重複 id: v905 (artifacts/run_20261219-112942_170053/tmp/fm_test_6gpea6i5/neg_duplicate_id/v905_a.md, artifacts/run_20261219-112942_170053/tmp/fm_test_6gpea6i5/neg_duplicate_id/v905_b.md)
+PASS neg_kind_invalid       failures=1 artifacts/run_20261219-112942_170053/tmp/fm_test_6gpea6i5/neg_kind_invalid/v906_badkind.md:1: kind が既知 7 値以外: unknown
+FRONTMATTER NEGATIVE CONTROLS: ALL PASS
+audit rows=31894 gate_total=298 gate_unmatched=158 (53.02%) addr_code_total=1772 addr_code_unmatched=730 (41.20%)
+status_by_scope={'info': {'unmatched': 30055, 'hypothesis': 1240, 'confirmed': 300, 'refuted': 1}, 'gate': {'hypothesis': 111, 'confirmed': 29, 'unmatched': 158}} unverifiable_rows=1351 refuted_rows=1 refuted_unallowed=0
+refuted: app/src/main/cpp/game/condition_system.h:7 target=0x56AD60 claim_uid=v444-005 scope=info
+CODE REF AUDIT: ALL PASS
+books.tsv: CHECK OK rows=35 bytes=20506 sha256=65cdca572ad26b48588cf3f024905529b2ca58f4477003b4c02a64ab676286c9
+formids.tsv: CHECK OK rows=16 bytes=1244 sha256=9289a271b87391aa335964393d4a722186a97db2b873a489a86860878d5dbff9
+pixel_runs.tsv: CHECK OK rows=10 bytes=2049 sha256=a386db798543fe40cb25613cd7e3d2bacda6d70629e5b49e93683a7b098c4301
+sound_records.tsv: CHECK OK rows=4 bytes=733 sha256=f7712c987940a47c91ad051b590624b9efce403d580205a57957f8dcdaf1e90b
+PASS books: rows=35 strict=25 provisional=10 scroll=20 hr=4 650img_pages2=2
+PASS formids: rows=16 unique=16 required=7
+PASS pixel_runs: rows=10 unique(run_id,region)=10 values=exact NavMesh_note=OK
+PASS sound_records: rows=4 evidence_nonempty=4
+PASS nif_blocks: sha256=3edd82f23159745fb286b21b4f55cfe7a4336a83d973403ca306981cb3e4b3de lines=121 columns=9 identical_to_v969=YES
+PASS README: listed_tsv=17
+PASS neg_value_mutation: exit=2 out=books.tsv: CHECK FAILED (/home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/f_neg_5ds333_b/books_mutated.tsv)
+PASS neg_formid_duplicate: errors=2 first=books.tsv:37: duplicate key '00003aa3' (first at line 2)
+PASS neg_evidence_empty: errors=1 first=books.tsv:2: empty evidence
+F DATA TABLES: ALL PASS
+::endgroup::
+Compiling 157 TU(s) with -j6
+Linking host tests
+::endgroup::
+::group::Run host tests
+[ScriptVM] Stack overflow at PC=0, stack depth=256 (max=256)
+[ScriptVM] Unknown opcode 0x1d at PC=0
+[InventoryManager] QuestStageManager initialized
+[CombatManager] QuestObjectiveTracker initialized
+[QuestRewards] QuestRewardManager initialized
+[PlayerController] QuestFlowController initialized
+[PlayerController] Quest 0x0100ABCF not active, cannot stop
+[InventoryManager] Quest 0x0100ABCF: Stage changed from 0 to 10
+[PlayerController] Quest activated: FormID=0x0100ABCF, Name=Script VM StopQuest
+[PlayerController] Quest stopped: FormID=0x0100ABCF, Name=Script VM StopQuest
+[PlayerController] Quest 0x0100ABCF not active, cannot stop
+[PlayerController] Quest activated: FormID=0x0100ABCF, Name=Script VM StopQuest
+[NPC] NPC defeated: ID=1000, Name=RE 68 Actor
+[NPC] NPC resurrected: ID=1000, Name=RE 68 Actor
+[InventoryManager] Quest 0x0100ABCE: Stage changed from 0 to 10
+[PlayerController] Quest activated: FormID=0x0100ABCE, Name=Script VM Quest
+[CombatManager] Objective 1 completed for quest 0x0100ABCE
+[CombatManager] All required objectives complete for quest 0x0100ABCE
+[QuestRewards] Granting rewards for quest 0x0100ABCE
+[QuestRewards] Rewards granted for quest 0x0100ABCE: 2 entries
+[PlayerController] Quest completed: FormID=0x0100ABCE, Name=Script VM Quest
+[InventoryManager] Quest 0x0100ABCD: Stage changed from 0 to 20
+[InventoryManager] Test items created: 22 items registered (including 10 books)
+[InventoryManager] Test items added to player inventory (including 2 books)
+[InventoryManager] InventoryManager initialized
+[InventoryManager] Item 195948557 not found in database
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[InventoryManager] QuestStageManager initialized
+[InventoryManager] Quest 0x0100ABCD: Stage changed from 0 to 10
+[InventoryManager] Quest 0x0100ABCD: Completion stage 10 reached
+[QuestManager] Quest ID 16821197 not found
+[InventoryManager] Quest 0x0100ABCD: Stage changed from 10 to 20
+[InventoryManager] Quest 0x0100ABCD: Stage changed from 20 to 10
+[InventoryManager] Quest 0x0100ABCD: Completion stage 10 reached
+[QuestManager] Quest ID 16821197 not found
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptManager] Script 0x0100BEEF on 0x00000014 hit breakpoint at PC=0x10 (paused)
+========================================Phase 38: Script VM Unit Tests========================================--- Testing ExecutionContext ---[PASS] ExecutionContext: Stack push/pop (0.01 ms) Push/pop int and float values[PASS] ExecutionContext: Stack overflow protection (0.09 ms) Max stack size enforced[PASS] ExecutionContext: Local variables (0.01 ms) Set/get int, float, string locals[PASS] ExecutionContext: Reference table (0.01 ms) Add/get references, self/target refs[PASS] ExecutionContext: Program counter (0.00 ms) Set/advance PC--- Testing ScriptVM ---[PASS] ScriptVM: STOP opcode (0.00 ms) Execute STOP terminates script[PASS] ScriptVM: PUSH_INT + STOP (0.00 ms) Push integer and verify stack[PASS] ScriptVM: ADD opcode (0.00 ms) 10 + 20 = 30[PASS] ScriptVM: CMP_LT opcode (0.00 ms) 5 < 10 = true[PASS] ScriptVM: Frame budget (0.02 ms) Exceeds instruction limit[PASS] ScriptVM: Unknown opcode diagnostic (0.06 ms) Unknown opcode values are reported in hexadecimal--- Testing Opcodes ---[PASS] Opcode: PUSH_FLOAT (0.00 ms) Push float 3.14[PASS] Opcode: NEG (0.00 ms) -42[PASS] Opcode: AND (0.00 ms) 1 AND 0 = 0[PASS] Opcode: DUP (0.00 ms) Duplicate stack top[PASS] Opcode: JUMP_Z (0.00 ms) Jump when zero[PASS] Opcode: SCDA marker length (0.01 ms) Opcode 0x001C advances by its four-byte header--- Testing ScriptFunctions ---[PASS] ScriptFunctions: Registration (0.10 ms) Tier 1+2 functions registered[PASS] ScriptFunctions: Name lookup (0.07 ms) FunctionID to name conversion[PASS] ScriptFunctions: Tier 5 registration (0.07 ms) Tier 5 functions registered and named[PASS] ScriptFunctions: Tier 5 position round trip (0.21 ms) GetPos/SetPos/GetAngle/SetAngle on the player[PASS] ScriptFunctions: Tier 5 NPC functions (0.22 ms) AI package, alert and scale on an NPC[PASS] ScriptFunctions: Tier 5 cell queries (0.12 ms) GetInSameCell and GetLineOfSight across cells[PASS] ScriptFunctions: Tier 5 used item (0.07 ms) GetIsUsedItem compares the activation target[PASS] ScriptFunctions: RE 68 registration (0.07 ms) Quest, package, sound, crime and lifecycle commands resolve under their native names[PASS] ScriptFunctions: StopQuest round trip (0.19 ms) StopQuest deactivates without completing and allows reactivation[PASS] ScriptFunctions: RE 68 actor lifecycle (0.11 ms) Evp keeps combat, KillActor kills and ResurrectActor restores health[PASS] ScriptFunctions: crime gold round trip (0.08 ms) SetCrimeGold and ModCrimeGold read back through the bounty[PASS] ScriptFunctions: Unknown function (0.07 ms) Unknown FunctionID returns false[PASS] ScriptFunctions: Quest flow (0.15 ms) Start, complete objective, and complete quest[PASS] ScriptFunctions: SetStage/GetStage (0.09 ms) Persist stages and reject duplicate transitions[PASS] ScriptFunctions: Inventory (0.18 ms) Add, remove, count, and reject invalid items[PASS] ScriptFunctions: Actor resolution (0.10 ms) Read and modify NPC state while rejecting unresolved references--- Testing ScriptManager ---[PASS] ScriptManager: Initialization (0.12 ms) Init and update without crash[PASS] ScriptManager: Script loading (0.12 ms) Load script by FormID[PASS] ScriptManager: Global variables (0.11 ms) Set/get global variables[PASS] ScriptManager: Script stop (0.11 ms) Stop script by FormID[PASS] ScriptManager: Inline script (0.11 ms) Own inline data and reject duplicate stage scripts[PASS] ScriptManager: Quest stage index (0.00 ms) Parse u16 INDX stage indices[PASS] ScriptManager: Run-once quest block (0.24 ms) Suppress QSDT run-once blocks while repeating other blocks[PASS] ScriptManager: Quest record layout (0.03 ms) Parse INDX/QSDT/CNAM/CTDA owners from the on-disk QUST shape[PASS] ScriptManager: INFO record layout (0.02 ms) Read DATA/TRDT/CTDA from the on-disk INFO shape and keep NAM2 out of player text--- Testing ScriptVM debugger ---[PASS] ScriptVM debugger: breakpoint (0.01 ms) Stop before the breakpoint instruction, resume cleanly[PASS] ScriptDisasm: instruction walk (0.01 ms) Marker length word and PC-marked range output[PASS] ScriptManager debugger: break -> step -> resume (0.17 ms) Pause on breakpoint, sing[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+[ScriptVM] Arithmetic: stack underflow
+[ScriptManager] Native SCDA bridge: 36 function mappings registered
+[ScriptManager] ScriptManager initialized
+le-step, resume past it[PASS] ScriptManager debugger: vars/globals (0.28 ms) Named locals, global get/set and validation[PASS] ScriptVM debugger: fault PC and run (0.15 ms) Error PC points at the faulting instruction; scriptrun guards[PASS] NativeScda: call ref selector (0.03 ms) The selector index is read and its 4 bytes are always consumed[PASS] NativeScda: Begin block (0.01 ms) Begin payload exposes block type and body length[PASS] NativeScda: six byte Begin payload (0.01 ms) Begin accepts the minimal blockType and bodyLength payload[PASS] NativeScda: If expression (0.01 ms) If payload splits into metadata and expression bytes[PASS] NativeScda: Else is 2 bytes (0.00 ms) Else carries a single metadata word[PASS] NativeScda: SetStage tokens (0.01 ms) SetStage decodes as a reference and an integer literal[PASS] NativeScda: reference property operand (0.01 ms) A reference and its member fold into one operand[PASS] NativeScda: bare u16 actor value (0.01 ms) Actor value codes above 0x20 must decode as bare u16 tokens[PASS] NativeScda: MoveTo single reference (0.00 ms) MoveTo payload is a single reference token[PASS] NativeScda: MoveTo offset shapes (0.03 ms) MoveTo accepts the four emitted shapes and reads offsets as x, y, z[PASS] NativeScda: bare commands (0.01 ms) Enable, Disable and Evp carry no payload[PASS] NativeScda: MessageBox framing (0.01 ms) MessageBox splits into text, format arguments and button labels[PASS] NativeScda: Message framing (0.00 ms) Message splits into text, format arguments and a zero word[PASS] NativeScda: Message nonzero tail (0.01 ms) A message with a nonzero tail word still frames exactly[PASS] NativeScda: Message format count undercount (0.01 ms) A message whose count word undercounts still frames exactly[PASS] NativeScda: MessageBox tombstone (0.01 ms) A real two-button tombstone message frames exactly[PASS] NativeScda: rename with reference (0.01 ms) A rename command reads its reference before the new name[PASS] NativeScda: unframed string payload kept (0.01 ms) A string payload that does not frame keeps its raw bytes[PASS] NativeScda: truncated payload (0.01 ms) Truncation reports the failing opcode and offset[PASS] NativeScda: prologue optional (0.01 ms) Prologue decodes without being required by the decoder[PASS] NativeScda: argc mismatch (0.01 ms) An argument count mismatch falls back to the raw payload[PASS] NativeScda: opcode names (0.00 ms) Confirmed opcodes resolve and unknown ones stay unnamed[PASS] NativeScda: expression function names (0.00 ms) The expression side function ids resolve to their command names[PASS] NativeScda: opcode aliases (0.00 ms) Short and long spellings resolve to the same opcode[PASS] NativeScda: block type names (0.00 ms) Begin block types map to their source keywords in their own namespace[PASS] NativeScda: reference slot (0.00 ms) Slots number SCRV/SCRO subrecords in file order; out-of-range slots are errors[PASS] NativeScda: call target space (0.00 ms) Call selectors number first-appearance order, not the r/Z slot table[PASS] NativeScda: naming batch (0.00 ms) CompleteQuest and the later command names resolve, StopQuest stays distinct[PASS] NativeScda: elimination names (0.02 ms) The five vote-settled names carry the payload shape their source argument implies[PASS] NativeScda: unused slot names (0.01 ms) The nine unemitted opcode slots resolve and ForceFlee carries its two reference arguments[PASS] NativeScda: remote Set target (0.01 ms) Set resolves a remote variable target and its expression[PASS] NativeScda: Set two token target (0.01 ms) Set resolves a reference member target and its expression[PASS] NativeScda: reference literal (0.01 ms) The reference literal decodes as a 1-based SCRO index[PASS] NativeScda: expression tokenizer (0.00 ms) Expressions keep postfix ASCII operators and nested call arguments[PASS] NativeScda: axis selector (0.01 ms) A one byte axis selector is preferred over a bare u16 reading[PASS] NativeScda: unframed Set kept (0.01 ms) A Set payload that does not frame keeps its raw bytes[PASS] NativeScda: angle and reload names (0[InventoryManager] Quest 0x00001234: Stage changed from 0 to 4660
+.00 ms) GetAngle, SetAngle and EssentialDeathReload resolve[PASS] NativeVm: block runs to End (0.02 ms) A gamemode block executes its commands and stops at End[PASS] NativeVm: short Begin payload (0.02 ms) A six byte Begin payload ends at its own End, not eight bytes on[PASS] NativeVm: missing block type (0.01 ms) A block type the program does not contain reports NotRunning[PASS] NativeVm: if true branch (0.03 ms) A true condition runs the if body and skips the else body[PASS] NativeVm: if false branch (0.04 ms) A false condition skips the if body and runs the else body[PASS] NativeVm: elseif chain (0.04 ms) The first true branch wins and later branches are skipped[PASS] NativeVm: stray endif is a no-op (0.02 ms) An EndIf with an empty block stack is ignored and execution continues[PASS] NativeVm: stray else is a no-op (0.01 ms) An Else with an empty block stack is ignored and execution continues[PASS] NativeVm: Set local (0.02 ms) Set stores the expression result in the target local variable[PASS] NativeVm: operator set (0.13 ms) All thirteen measured operators evaluate in postfix order[PASS] NativeVm: decimal literals (0.02 ms) Leading-dot and dotted literals parse and keep float precision[PASS] NativeVm: division by zero (0.01 ms) Dividing by zero reports an error instead of trapping[PASS] NativeVm: expression function (0.03 ms) An expression function receives evaluated arguments and returns a value[PASS] NativeVm: unknown expression function (0.02 ms) An expression function with no handler reports an error[PASS] NativeVm: unhandled command (0.01 ms) A command with no handler is counted and the block keeps running[PASS] NativeVm: selector reference (0.02 ms) The marker before a command resolves to the call target it names[PASS] NativeVm: selector out of range (0.02 ms) A selector past the call target table reports an error[PASS] NativeVm: instruction budget (0.03 ms) A budgeted run stops and resumes where it left off[PASS] NativeVm: Return stops the block (0.02 ms) Return ends the run before the remaining instructions execute[PASS] NativeVm: handler failure (0.01 ms) A failing handler reports its message and the failing opcode[PASS] NativeVm: reference literal (0.02 ms) A reference literal resolves to the SCRO FormID it indexes[PASS] NativeVm: global variable (0.04 ms) Set writes a global variable addressed by its FormID[PASS] NativeDecoder: remote Set (0.02 ms) A 0x72 Set payload frames as [refSlot][type][varIndex][elen][expr][PASS] NativeDecoder: remote Set wins (0.01 ms) A 0x72 Set payload reads as the remote form, not a local target pair[PASS] NativeDecoder: adjacent operands (0.01 ms) A reference and a local variable stay two operands when argc says two[PASS] NativeDecoder: reference property folds (0.02 ms) A reference and member fold into one operand when argc says one[PASS] NativeVm: nested if skipped (0.04 ms) A false outer condition skips a nested if without running its body[PASS] NativeBridge: opcodes registered (0.13 ms) Every mapped native opcode with a handler has a forwarding handler[PASS] NativeBridge: unmapped opcode (0.00 ms) An opcode without a FunctionID counterpart is not bridged[PASS] NativeBridge: command forwarded (0.16 ms) A bridged command runs through the native VM without error[PASS] NativeBridge: token conversion (0.00 ms) The selector becomes a Ref argument and literals keep their kind[PASS] NativeBridge: variable token (0.00 ms) A variable token resolves to its stored value, not its slot index[PASS] NativeBridge: mapping bijection (0.01 ms) The native-to-FunctionID table is a bijection and both name spaces agree========================================Results: 117 passed, 0 failed, 117 total========================================
+--- SUITE: ScriptVMTests ---
+=== Phase 38 Script VM Test Results ===
+Total: 117 | Pass: 117 | Fail: 0
+
+[PASS] ExecutionContext: Stack push/pop (0.010661 ms) - Push/pop int and float values
+[PASS] ExecutionContext: Stack overflow protection (0.089019 ms) - Max stack size enforced
+[PASS] ExecutionContext: Local variables (0.010674 ms) - Set/get int, float, string locals
+[PASS] ExecutionContext: Reference table (0.013688 ms) - Add/get references, self/target refs
+[PASS] ExecutionContext: Program counter (0.000365987 ms) - Set/advance PC
+[PASS] ScriptVM: STOP opcode (0.003801 ms) - Execute STOP terminates script
+[PASS] ScriptVM: PUSH_INT + STOP (0.00395401 ms) - Push integer and verify stack
+[PASS] ScriptVM: ADD opcode (0.00363901 ms) - 10 + 20 = 30
+[PASS] ScriptVM: CMP_LT opcode (0.002819 ms) - 5 < 10 = true
+[PASS] ScriptVM: Frame budget (0.020507 ms) - Exceeds instruction limit
+[PASS] ScriptVM: Unknown opcode diagnostic (0.056059 ms) - Unknown opcode values are reported in hexadecimal
+[PASS] Opcode: PUSH_FLOAT (0.00334102 ms) - Push float 3.14
+[PASS] Opcode: NEG (0.00296 ms) - -42
+[PASS] Opcode: AND (0.00349301 ms) - 1 AND 0 = 0
+[PASS] Opcode: DUP (0.00311899 ms) - Duplicate stack top
+[PASS] Opcode: JUMP_Z (0.00214198 ms) - Jump when zero
+[PASS] Opcode: SCDA marker length (0.012098 ms) - Opcode 0x001C advances by its four-byte header
+[PASS] ScriptFunctions: Registration (0.098076 ms) - Tier 1+2 functions registered
+[PASS] ScriptFunctions: Name lookup (0.0721 ms) - FunctionID to name conversion
+[PASS] ScriptFunctions: Tier 5 registration (0.073468 ms) - Tier 5 functions registered and named
+[PASS] ScriptFunctions: Tier 5 position round trip (0.214252 ms) - GetPos/SetPos/GetAngle/SetAngle on the player
+[PASS] ScriptFunctions: Tier 5 NPC functions (0.222961 ms) - AI package, alert and scale on an NPC
+[PASS] ScriptFunctions: Tier 5 cell queries (0.115169 ms) - GetInSameCell and GetLineOfSight across cells
+[PASS] ScriptFunctions: Tier 5 used item (0.068664 ms) - GetIsUsedItem compares the activation target
+[PASS] ScriptFunctions: RE 68 registration (0.0699611 ms) - Quest, package, sound, crime and lifecycle commands resolve under their native names
+[PASS] ScriptFunctions: StopQuest round trip (0.187899 ms) - StopQuest deactivates without completing and allows reactivation
+[PASS] ScriptFunctions: RE 68 actor lifecycle (0.113812 ms) - Evp keeps combat, KillActor kills and ResurrectActor restores health
+[PASS] ScriptFunctions: crime gold round trip (0.079381 ms) - SetCrimeGold and ModCrimeGold read back through the bounty
+[PASS] ScriptFunctions: Unknown function (0.06591 ms) - Unknown FunctionID returns false
+[PASS] ScriptFunctions: Quest flow (0.150127 ms) - Start, complete objective, and complete quest
+[PASS] ScriptFunctions: SetStage/GetStage (0.0927489 ms) - Persist stages and reject duplicate transitions
+[PASS] ScriptFunctions: Inventory (0.180319 ms) - Add, remove, count, and reject invalid items
+[PASS] ScriptFunctions: Actor resolution (0.104996 ms) - Read and modify NPC state while rejecting unresolved references
+[PASS] ScriptManager: Initialization (0.115119 ms) - Init and update without crash
+[PASS] ScriptManager: Script loading (0.116344 ms) - Load script by FormID
+[PASS] ScriptManager: Global variables (0.110744 ms) - Set/get global variables
+[PASS] ScriptManager: Script stop (0.10796 ms) - Stop script by FormID
+[PASS] ScriptManager: Inline script (0.114453 ms) - Own inline data and reject duplicate stage scripts
+[PASS] ScriptManager: Quest stage index (0.0006001 ms) - Parse u16 INDX stage indices
+[PASS] ScriptManager: Run-once quest block (0.238097 ms) - Suppress QSDT run-once blocks while repeating other blocks
+[PASS] ScriptManager: Quest record layout (0.0265582 ms) - Parse INDX/QSDT/CNAM/CTDA owners from the on-disk QUST shape
+[PASS] ScriptManager: INFO record layout (0.022094 ms) - Read DATA/TRDT/CTDA from the on-disk INFO shape and keep NAM2 out of player text
+[PASS] ScriptVM debugger: breakpoint (0.00652599 ms) - Stop before the breakpoint instruction, resume cleanly
+[PASS] ScriptDisasm: instruction walk (0.0103471 ms) - Marker length word and PC-marked range output
+[PASS] ScriptManager debugger: break -> step -> resume (0.174928 ms) - Pause on breakpoint, single-step, resume past it
+[PASS] ScriptManager debugger: vars/globals (0.275911 ms) - Named locals, global get/set and validation
+[PASS] ScriptVM debugger: fault PC and run (0.149104 ms) - Error PC points at the faulting instruction; scriptrun guards
+[PASS] NativeScda: call ref selector (0.030046 ms) - The selector index is read and its 4 bytes are always consumed
+[PASS] NativeScda: Begin block (0.00793886 ms) - Begin payload exposes block type and body length
+[PASS] NativeScda: six byte Begin payload (0.00647116 ms) - Begin accepts the minimal blockType and bodyLength payload
+[PASS] NativeScda: If expression (0.0082469 ms) - If payload splits into metadata and expression bytes
+[PASS] NativeScda: Else is 2 bytes (0.00334597 ms) - Else carries a single metadata word
+[PASS] NativeScda: SetStage tokens (0.00858259 ms) - SetStage decodes as a reference and an integer literal
+[PASS] NativeScda: reference property operand (0.0111418 ms) - A reference and its member fold into one operand
+[PASS] NativeScda: bare u16 actor value (0.00568581 ms) - Actor value codes above 0x20 must decode as bare u16 tokens
+[PASS] NativeScda: MoveTo single reference (0.004251 ms) - MoveTo payload is a single reference token
+[PASS] NativeScda: MoveTo offset shapes (0.0346227 ms) - MoveTo accepts the four emitted shapes and reads offsets as x, y, z
+[PASS] NativeScda: bare commands (0.00807428 ms) - Enable, Disable and Evp carry no payload
+[PASS] NativeScda: MessageBox framing (0.00918818 ms) - MessageBox splits into text, format arguments and button labels
+[PASS] NativeScda: Message framing (0.00460386 ms) - Message splits into text, format arguments and a zero word
+[PASS] NativeScda: Message nonzero tail (0.00662041 ms) - A message with a nonzero tail word still frames exactly
+[PASS] NativeScda: Message format count undercount (0.00826979 ms) - A message whose count word undercounts still frames exactly
+[PASS] NativeScda: MessageBox tombstone (0.0118899 ms) - A real two-button tombstone message frames exactly
+[PASS] NativeScda: rename with reference (0.00507641 ms) - A rename command reads its reference before the new name
+[PASS] NativeScda: unframed string payload kept (0.0066123 ms) - A string payload that does not frame keeps its raw bytes
+[PASS] NativeScda: truncated payload (0.00658798 ms) - Truncation reports the failing opcode and offset
+[PASS] NativeScda: prologue optional (0.00673914 ms) - Prologue decodes without being required by the decoder
+[PASS] NativeScda: argc mismatch (0.00770712 ms) - An argument count mismatch falls back to the raw payload
+[PASS] NativeScda: opcode names (0.00496578 ms) - Confirmed opcodes resolve and unknown ones stay unnamed
+[PASS] NativeScda: expression function names (0.00414705 ms) - The expression side function ids resolve to their command names
+[PASS] NativeScda: opcode aliases (0.00319195 ms) - Short and long spellings resolve to the same opcode
+[PASS] NativeScda: block type names (0.00274324 ms) - Begin block types map to their source keywords in their own namespace
+[PASS] NativeScda: reference slot (0.00400496 ms) - Slots number SCRV/SCRO subrecords in file order; out-of-range slots are errors
+[PASS] NativeScda: call target space (0.00247192 ms) - Call selectors number first-appearance order, not the r/Z slot table
+[PASS] NativeScda: naming batch (0.00282621 ms) - CompleteQuest and the later command names resolve, StopQuest stays distinct
+[PASS] NativeScda: elimination names (0.0211158 ms) - The five vote-settled names carry the payload shape their source argument implies
+[PASS] NativeScda: unused slot names (0.00767517 ms) - The nine unemitted opcode slots resolve and ForceFlee carries its two reference arguments
+[PASS] NativeScda: remote Set target (0.00680637 ms) - Set resolves a remote variable target and its expression
+[PASS] NativeScda: Set two token target (0.00674772 ms) - Set resolves a reference member target and its expression
+[PASS] NativeScda: reference literal (0.00726032 ms) - The reference literal decodes as a 1-based SCRO index
+[PASS] NativeScda: expression tokenizer (0.00486898 ms) - Expressions keep postfix ASCII operators and nested call arguments
+[PASS] NativeScda: axis selector (0.00597811 ms) - A one byte axis selector is preferred over a bare u16 reading
+[PASS] NativeScda: unframed Set kept (0.00665569 ms) - A Set payload that does not frame keeps its raw bytes
+[PASS] NativeScda: angle and reload names (0.00148106 ms) - GetAngle, SetAngle and EssentialDeathReload resolve
+[PASS] NativeVm: block runs to End (0.0225925 ms) - A gamemode block executes its commands and stops at End
+[PASS] NativeVm: short Begin payload (0.0151429 ms) - A six byte Begin payload ends at its own End, not eight bytes on
+[PASS] NativeVm: missing block type (0.00842381 ms) - A block type the program does not contain reports NotRunning
+[PASS] NativeVm: if true branch (0.032311 ms) - A true condition runs the if body and skips the else body
+[PASS] NativeVm: if false branch (0.0374169 ms) - A false condition skips the if body and runs the else body
+[PASS] NativeVm: elseif chain (0.0419841 ms) - The first true branch wins and later branches are skipped
+[PASS] NativeVm: stray endif is a no-op (0.0198078 ms) - An EndIf with an empty block stack is ignored and execution continues
+[PASS] NativeVm: stray else is a no-op (0.0140929 ms) - An Else with an empty block stack is ignored and execution continues
+[PASS] NativeVm: Set local (0.0204148 ms) - Set stores the expression result in the target local variable
+[PASS] NativeVm: operator set (0.129797 ms) - All thirteen measured operators evaluate in postfix order
+[PASS] NativeVm: decimal literals (0.0219536 ms) - Leading-dot and dotted literals parse and keep float precision
+[PASS] NativeVm: division by zero (0.00731897 ms) - Dividing by zero reports an error instead of trapping
+[PASS] NativeVm: expression function (0.0309749 ms) - An expression function receives evaluated arguments and returns a value
+[PASS] NativeVm: unknown expression function (0.0191112 ms) - An expression function with no handler reports an error
+[PASS] NativeVm: unhandled command (0.0149808 ms) - A command with no handler is counted and the block keeps running
+[PASS] NativeVm: selector reference (0.0152059 ms) - The marker before a command resolves to the call target it names
+[PASS] NativeVm: selector out of range (0.0163493 ms) - A selector past the call target table reports an error
+[PASS] NativeVm: instruction budget (0.0322433 ms) - A budgeted run stops and resumes where it left off
+[PASS] NativeVm: Return stops the block (0.0168042 ms) - Return ends the run before the remaining instructions execute
+[PASS] NativeVm: handler failure (0.0137091 ms) - A failing handler reports its message and the failing opcode
+[PASS] NativeVm: reference literal (0.0234232 ms) - A reference literal resolves to the SCRO FormID it indexes
+[PASS] NativeVm: global variable (0.0446033 ms) - Set writes a global variable addressed by its FormID
+[PASS] NativeDecoder: remote Set (0.0168252 ms) - A 0x72 Set payload frames as [refSlot][type][varIndex][elen][expr]
+[PASS] NativeDecoder: remote Set wins (0.0140996 ms) - A 0x72 Set payload reads as the remote form, not a local target pair
+[PASS] NativeDecoder: adjacent operands (0.0130029 ms) - A reference and a local variable stay two operands when argc says two
+[PASS] NativeDecoder: reference property folds (0.0164099 ms) - A reference and member fold into one operand when argc says one
+[PASS] NativeVm: nested if skipped (0.0357327 ms) - A false outer condition skips a nested if without running its body
+[PASS] NativeBridge: opcodes registered (0.134779 ms) - Every mapped native opcode with a handler has a forwarding handler
+[PASS] NativeBridge: unmapped opcode (0.000236988 ms) - An opcode without a FunctionID counterpart is not bridged
+[PASS] NativeBridge: command forwarded (0.164486 ms) - A bridged command runs through the native VM without error
+[PASS] NativeBridge: token conversion (0.00377417 ms) - The selector becomes a Ref argument and literals keep their kind
+[PASS] NativeBridge: variable token (0.00172234 ms) - A variable token resolves to its stored value, not its slot index
+[PASS] NativeBridge: mapping bijection (0.0146232 ms) - The native-to-FunctionID table is a bijection and both name spaces agree
+
+--- SUITE RESULT: ScriptVMTests PASSED ---
+========================================Phase 45 [SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[PlayerController] PlayerController initialized (InventoryManager: not available)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game saved to slot 11 (301 bytes payload)
+[QuestManager] Game loaded from slot 11
+[SaveSlotManager] Deleted save slot 11
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[PlayerController] PlayerController initialized (InventoryManager: not available)
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[PlayerController] PlayerController initialized (InventoryManager: not available)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game saved to slot 11 (301 bytes payload)
+[QuestManager] Game loaded from slot 11
+[QuestManager] Game saved to slot 11 (301 bytes payload)
+[QuestManager] Game loaded from slot 11
+[SaveSlotManager] Deleted save slot 11
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[MemoryPool] ObjectPool pre-allocated 5 objects (max=10)
+[MemoryPool] ObjectPool destroyed: peak=2, total=5
+[MemoryPool] ObjectPool pre-allocated 1 objects (max=3)
+[MemoryPool] ObjectPool: pool exhausted (max=3)
+[MemoryPool] ObjectPool destroyed: peak=3, total=3
+[MemoryPool] ObjectPool pre-allocated 5 objects (max=10)
+[MemoryPool] ObjectPool destroyed: peak=3, total=5
+[MemoryPool] Initializing MemoryPoolManager...
+[MemoryPool] ObjectPool pre-allocated 50 objects (max=100)
+[MemoryPool] ObjectPool pre-allocated 25 objects (max=50)
+[MemoryPool] TextureCachePool initialized: maxEntries=256, maxMemory=64MB
+[MemoryPool] MemoryPoolManager initialized successfully
+[MemoryPool] Cleaning up MemoryPoolManager...
+[MemoryPool] TextureCachePool cleaned up
+[MemoryPool] TextureCachePool cleaned up
+[MemoryPool] ObjectPool destroyed: peak=1, total=25
+[MemoryPool] ObjectPool destroyed: peak=1, total=50
+[MemoryPool] MemoryPoolManager cleaned up
+[AsyncTaskManager] Initializing AsyncTaskManager with 2 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=0, cancelled=0, failed=0)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=0, cancelled=0, failed=0)
+[AsyncTaskManager] Initializing AsyncTaskManager with 2 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=1, cancelled=0, failed=0)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=1, cancelled=0, failed=0)
+[AsyncTaskManager] Initializing AsyncTaskManager with 1 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=3, cancelled=0, failed=0)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=3, cancelled=0, failed=0)
+[AsyncTaskManager] Initializing AsyncTaskManager with 2 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=2, cancelled=0, failed=0)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=2, cancelled=0, failed=0)
+[AsyncTaskManager] Initializing AsyncTaskManager with 2 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=3, cancelled=0, failed=0)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=3, cancelled=0, failed=0)
+[AsyncTaskManager] Initializing AsyncTaskManager with 2 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] Task 'unnamed' (id=1) failed
+[AsyncTaskManager] Task 'unnamed' (id=2) failed
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=1, cancelled=0, failed=2)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=1, cancelled=0, failed=2)
+[CacheManager] Initializing CacheManager:
+[CacheManager]   L1: 1MB, max 64 entries
+[CacheManager]   L2: 4MB, max 256 entries
+[CacheManager]   Disk path: /tmp/phase45_cache_test
+[CacheManager] CacheManager cleaned up
+[CacheManager] Initializing CacheManager:
+[CacheManager]   L1: 1MB, max 64 entries
+[CacheManager]   L2: 4MB, max 256 entries
+[CacheManager]   Disk path: /tmp/phase45_cache_test2
+[CacheManager] CacheManager cleaned up
+[CacheManager] Initializing CacheManager:
+[CacheManager]   L1: 1MB, max 64 entries
+[CacheManager]   L2: 4MB, max 256 entries
+[CacheManager]   Disk path: /tmp/phase45_cache_test3
+[CacheManager] CacheManager cleaned up
+[CacheManager] Initializing CacheManager:
+[CacheManager]   L1: 1MB, max 64 entries
+[CacheManager]   L2: 4MB, max 256 entries
+[CacheManager]   Disk path: /tmp/phase45_cache_test4
+[CacheManager] CacheManager cleaned up
+[CacheManager] Initializing CacheManager:
+[CacheManager]   L1: 1MB, max 64 entries
+[CacheManager]   L2: 4MB, max 256 entries
+[CacheManager]   Disk path: /tmp/phase45_cache_test5
+[CacheManager] CacheManager cleaned up
+Unit Test Suite========================================--- Test Group: CombatManager ---[PASS] Combat_WeaponDefaults (0.00 ms) WeaponProperties default values correct[PASS] Combat_WeaponTypeCount (0.00 ms) 10 weapon types defined[PASS] Combat_EventCreation (0.00 ms) CombatEvent fields set correctly[PASS] Combat_HitboxStructure (0.00 ms) Hitbox fields set correctly[PASS] Combat_WeaponBalance (0.00 ms) Weapon balance properties correct--- Test Group: SpellManager ---[PASS] Spell_Creation (0.00 ms) Spell created with correct properties[PASS] Spell_ManaCheck (0.00 ms) isAvailable correctly checks mana cost[PASS] Spell_Effects (0.00 ms) SpellEffect types and magnitudes correct[PASS] Spell_SchoolNames (0.00 ms) All 6 magic school names correct[PASS] Spell_EffectTypeCount (0.00 ms) 8 spell effect types defined--- Test Group: NPC ---[PASS] NPC_Creation (0.01 ms) NPC created with correct defaults[PASS] NPC_StateTransitions (0.01 ms) AI state transitions work correctly[PASS] NPC_AnimStates (0.00 ms) Animation state triggers work correctly[PASS] NPC_CharacterStatus (0.00 ms) CharacterStatus init/damage/heal correct[PASS] NPC_GetActorValue (0.01 ms) CharacterStatus AV accessor + Health ratio guard correct[PASS] NPC_QuestOffering (0.01 ms) Quest offering works correctly--- Test Group: QuestManager ---[PASS] Quest_Creation (0.00 ms) Quest created with PENDING state[PASS] Quest_StateMachine (0.00 ms) Quest state transitions correct[PASS] Quest_ObjectiveTracking (0.00 ms) Objective progress and completion correct[PASS] Quest_RewardStructure (0.00 ms) QuestReward fields set correctly[PASS] Quest_ObjectiveStates (0.00 ms) All 4 objective states accessible--- Test Group: SaveManager ---[PASS] Save_GameStateDefaults (0.00 ms) GameState default values correct[PASS] Save_GameStatePopulation (0.01 ms) GameState data population correct[PASS] Save_InventorySlotData (0.00 ms) InventorySlotData constructors correct[PASS] Save_EquippedItemData (0.00 ms) EquippedItemData constructors correct[PASS] Save_ManagerInit (0.13 ms) SaveManager::initialize() succeeds[PASS] Save_MagickaRoundTrip (0.34 ms) magicka/maxMagicka restored from save[PASS] Save_GameStateMagicka (0.03 ms) captureGameState/restoreGameState keep magicka separate from stamina[PASS] Save_197HealthRederived (2.82 ms) load re-derives maxHealth and keeps saved health (12/12, 80/50)--- Test Group: MemoryPool ---[PASS] Pool_AcquireRelease (0.01 ms) ObjectPool acquire/release works correctly[PASS] Pool_Exhaustion (0.01 ms) Pool returns nullptr when exhausted[PASS] Pool_ResetAll (0.00 ms) ObjectPool resetAll returns all objects[PASS] Pool_ManagerInit (0.21 ms) MemoryPoolManager init and pool access works[PASS] Pool_PooledStructReset (0.00 ms) PooledNPC/PooledEffect reset clears fields--- Test Group: AsyncTaskManager ---[PASS] Async_Init (0.46 ms) AsyncTaskManager initializes with 2 threads[PASS] Async_SubmitComplete (0.33 ms) Task submitted and executed correctly[PASS] Async_PriorityOrder (0.34 ms) CRITICAL priority executes before LOW[PASS] Async_Statistics (0.25 ms) Task stats track submitted/completed counts[PASS] Async_Categories (0.28 ms) Cell/Texture/ESM task categories work[PASS] Async_FailureAccounting (0.43 ms) throwing tasks count as failed and rethrow via future::get--- Test Group: CacheManager ---[PASS] Cache_Init (0.03 ms) CacheManager initializes with config[PASS] Cache_L1PutGet (0.05 ms) L1 cache put/get works correctly[PASS] Cache_Miss (0.04 ms) Cache miss returns false correctly[PASS] Cache_ContainsRemove (0.04 ms) Cache contains/remove works correctly[PASS] Cache_Statistics (0.04 ms) Cache stats track hits/misses correctly========================================Results: 45 passed, 0 failed, 45 total========================================
+--- SUITE: Phase45UnitTests ---
+Phase 45 Unit Test Results
+================================
+[PASS] Combat_WeaponDefaults - WeaponProperties default values correct
+[PASS] Combat_WeaponTypeCount - 10 weapon types defined
+[PASS] Combat_EventCreation - CombatEvent fields set correctly
+[PASS] Combat_HitboxStructure - Hitbox fields set correctly
+[PA[MemoryPool] ObjectPool pre-allocated 5000 objects (max=10000)
+[MemoryPool] ObjectPool destroyed: peak=10000, total=10000
+[AsyncTaskManager] Initializing AsyncTaskManager with 4 threads
+[AsyncTaskManager] AsyncTaskManager initialized successfully
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=100, cancelled=0, failed=0)
+[AsyncTaskManager] AsyncTaskManager cleaned up (completed=100, cancelled=0, failed=0)
+[NpcManager] NpcManager initialized
+[MemoryPool] TextureCachePool initialized: maxEntries=128, maxMemory=32MB
+[MemoryPool] TextureCachePool cleaned up
+[MemoryPool] TextureCachePool cleaned up
+[StateManager] StateManager initialized in TITLE_SCREEN state
+[StateManager] State transition: TITLE_SCREEN -> MAIN_MENU
+[StateManager] State transition: MAIN_MENU -> CHARACTER_CREATION
+[StateManager] State transition: CHARACTER_CREATION -> GAMEPLAY
+[StateManager] State transition: GAMEPLAY -> PAUSED
+[StateManager] State transition: PAUSED -> GAMEPLAY
+[NpcManager] NpcManager initialized
+[CellTransitionManager] CellTransitionManager created
+[CellTransitionManager] CellTransitionManager cleaned up
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[NpcManager] NpcManager initialized
+SS] Combat_WeaponBalance - Weapon balance properties correct
+[PASS] Spell_Creation - Spell created with correct properties
+[PASS] Spell_ManaCheck - isAvailable correctly checks mana cost
+[PASS] Spell_Effects - SpellEffect types and magnitudes correct
+[PASS] Spell_SchoolNames - All 6 magic school names correct
+[PASS] Spell_EffectTypeCount - 8 spell effect types defined
+[PASS] NPC_Creation - NPC created with correct defaults
+[PASS] NPC_StateTransitions - AI state transitions work correctly
+[PASS] NPC_AnimStates - Animation state triggers work correctly
+[PASS] NPC_CharacterStatus - CharacterStatus init/damage/heal correct
+[PASS] NPC_GetActorValue - CharacterStatus AV accessor + Health ratio guard correct
+[PASS] NPC_QuestOffering - Quest offering works correctly
+[PASS] Quest_Creation - Quest created with PENDING state
+[PASS] Quest_StateMachine - Quest state transitions correct
+[PASS] Quest_ObjectiveTracking - Objective progress and completion correct
+[PASS] Quest_RewardStructure - QuestReward fields set correctly
+[PASS] Quest_ObjectiveStates - All 4 objective states accessible
+[PASS] Save_GameStateDefaults - GameState default values correct
+[PASS] Save_GameStatePopulation - GameState data population correct
+[PASS] Save_InventorySlotData - InventorySlotData constructors correct
+[PASS] Save_EquippedItemData - EquippedItemData constructors correct
+[PASS] Save_ManagerInit - SaveManager::initialize() succeeds
+[PASS] Save_MagickaRoundTrip - magicka/maxMagicka restored from save
+[PASS] Save_GameStateMagicka - captureGameState/restoreGameState keep magicka separate from stamina
+[PASS] Save_197HealthRederived - load re-derives maxHealth and keeps saved health (12/12, 80/50)
+[PASS] Pool_AcquireRelease - ObjectPool acquire/release works correctly
+[PASS] Pool_Exhaustion - Pool returns nullptr when exhausted
+[PASS] Pool_ResetAll - ObjectPool resetAll returns all objects
+[PASS] Pool_ManagerInit - MemoryPoolManager init and pool access works
+[PASS] Pool_PooledStructReset - PooledNPC/PooledEffect reset clears fields
+[PASS] Async_Init - AsyncTaskManager initializes with 2 threads
+[PASS] Async_SubmitComplete - Task submitted and executed correctly
+[PASS] Async_PriorityOrder - CRITICAL priority executes before LOW
+[PASS] Async_Statistics - Task stats track submitted/completed counts
+[PASS] Async_Categories - Cell/Texture/ESM task categories work
+[PASS] Async_FailureAccounting - throwing tasks count as failed and rethrow via future::get
+[PASS] Cache_Init - CacheManager initializes with config
+[PASS] Cache_L1PutGet - L1 cache put/get works correctly
+[PASS] Cache_Miss - Cache miss returns false correctly
+[PASS] Cache_ContainsRemove - Cache contains/remove works correctly
+[PASS] Cache_Statistics - Cache stats track hits/misses correctly
+
+45/45 passed (0 failed)
+
+--- SUITE RESULT: Phase45UnitTests PASSED ---
+=== Phase 48 Stress Test START ===[PASS] MemoryStress (3.49 ms) acquired=10000, peak=10000, recycled=10000[PASS] ConcurrentTaskStress (3.87 ms) submitted=100, completed=100, valid=100, totalSubmitted=100[PASS] EntityStress (74.18 ms) spawned=500, alive=500, update60f=71.3712ms, nearby=25[PASS] TextureStress (0.10 ms) loaded=100, hits=100, memory=0B[PASS] EventBusStress (2.00 ms) immediate=10000 in 1.78335ms, deferred=1000, handled=10000=== Phase 48 Stress Test END: 5 pass, 0 fail ===
+--- SUITE: Phase48StressTest ---
+=== Phase 48 Stress Test Results ===
+Total: 5 | Pass: 5 | Fail: 0
+
+[PASS] MemoryStress (3.48653 ms) - acquired=10000, peak=10000, recycled=10000
+[PASS] ConcurrentTaskStress (3.87066 ms) - submitted=100, completed=100, valid=100, totalSubmitted=100
+[PASS] EntityStress (74.1779 ms) - spawned=500, alive=500, update60f=71.3712ms, nearby=25
+[PASS] TextureStress (0.0979385 ms) - loaded=100, hits=100, memory=0B
+[PASS] EventBusStress (2.00378 ms) - immediate=10000 in 1.78335ms, deferred=1000, handled=10000
+
+--- SUITE RESULT: Phase48StressTest PASSED ---
+=== Phase 48 Integration Test START ===[PASS] GameLoop_Simulation (0.02 ms) State machine lifecycle OK[PASS] CellTransition (0.03 ms) Cell A->B transition OK[PASS] NpcSpawnDespawn (1.92 ms) [NpcManager] NpcManager initialized
+[NPC] NPC defeated: ID=1001, Name=Enemy
+[NpcManager] NpcManager initialized
+[QuestManager] QuestManager initialized with NpcManager
+[QuestManager] Quest accepted: ID=1000, Title=Test Quest
+[QuestManager] Quest completed: ID=1000, Title=Test Quest, Reward Gold=100
+[QuestManager] Quest completed: ID=1001, Title=Direct Completion Quest, Reward Gold=0
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[StateManager] StateManager initialized in TITLE_SCREEN state
+[StateManager] Invalid transition: TITLE_SCREEN -> GAMEPLAY
+[NpcManager] NpcManager initialized
+[NPC] NPC defeated: ID=1019, Name=BenchNPC_19
+[ESMReader] Parsing ESM from memory: synthetic.esm (master=yes, 334 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=3 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] WATR colour fallback applied to 2 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for synthetic.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] Parsing ESM from memory: synthetic.esm (master=yes, 280 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for synthetic.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] Parsing ESM from memory: synthetic.esm (master=yes, 474 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=5 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for synthetic.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] Parsing ESM from memory: truncated.esm (master=yes, 473 bytes)
+[ESMReader] Invalid ESM from memory: truncated.esm (truncated: 453 bytes after the last complete record)
+[ESMReader] Parsing ESM from memory: synthetic.esm (master=yes, 1919 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=7 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for synthetic.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[SkyWeather] SkyWeatherSystem initialized
+[SkyWeather] Weather transition to 1 in 30.0 seconds
+[SkyWeather] Weather transition to 1 in 30.0 seconds
+[WorldManager] Entered interior cell 1 (0x0001D1F0) 'Chorrol Fighters Guild'
+[WorldManager] Entered interior cell 2 (0x0001D1F1) 'Bruma Mages Guild'
+[WorldManager] Entered interior cell 3 (0x0001D1F2) 'SomeEditorID'
+[WorldManager] Left interior cell 1, resumed exterior cell 0
+[WorldManager] Entered interior cell 1 (0x0001D1F0) 'Chorrol Fighters Guild'
+[WorldManager] Interior 0x0001D1F0 'Chorrol Fighters Guild': placed 2 objects (1 without a model)
+[WorldManager] placeInteriorObjects: no cell for 0x00DEAD00
+[WorldManager] Entered interior cell 2 (0x0001D1F1) 'Bruma Mages Guild'
+[WorldManager] Interior 0x0001D1F1 'Bruma Mages Guild': placed 0 objects (0 without a model)
+[WorldManager] Interior 0x0001D1F1 'Bruma Mages Guild': placed 2 objects (1 without a model)
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[AssetManager] Loading BSA archive: A.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: A.bsa (1 files, compressed=no)
+[AssetManager] Loading BSA archive: NotInstalled.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/NotInstalled.bsa)
+[BSAReader] Failed to open BSA '/home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/NotInstalled.bsa': archive file could not be read
+[AssetManager] Failed to open BSA archive: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/NotInstalled.bsa
+[AssetManager] Loading BSA archive: B.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: B.bsa (1 files, compressed=no)
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 2 BSA archives
+[AssetManager] AssetManager cleanup complete
+[AssetManager] Loading BSA archive: A.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: A.bsa (1 files, compressed=no)
+[AssetManager] Loading BSA archive: B.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: B.bsa (1 files, compressed=no)
+[AssetManager] BSA archives reordered by plugin priority (2 archives)
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 2 BSA archives
+[AssetManager] AssetManager cleanup complete
+[AssetManager] Loading BSA archive: A.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: A.bsa (1 files, compressed=no)
+[AssetManager] Loading BSA archive: B.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: B.bsa (1 files, compressed=no)
+[AssetManager] BSA archives reordered by plugin priority (2 archives)
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 2 BSA archives
+[AssetManager] AssetManager cleanup complete
+[AssetManager] Loading BSA archive: A.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: A.bsa (1 files, compressed=no)
+[AssetManager] Loading BSA archive: B.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: B.bsa (1 files, compressed=no)
+[AssetManager] Loaded file from BSA: meshes/test.nif (400 bytes)
+[AssetManager] Loaded file from BSA: meshes/test.nif (400 bytes)
+[AssetManager] Loading BSA archive: A.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/A.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: A.bsa (1 files, compressed=no)
+[AssetManager] Loading BSA archive: B.bsa (full: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa)
+[BSAReader] BSA opened: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_archive_list/B.bsa
+[BSAReader]   Version: 0x67, Folders: 1, Files: 1
+[BSAReader]   ArchiveFlags: 0x00000003, Compressed: NO
+[BSAReader]   FolderNameLength: 8, FileNameLength: 9
+[AssetManager] BSA archive loaded: B.bsa (1 files, compressed=no)
+[AssetManager] Loaded file from BSA: meshes/test.nif (400 bytes)
+[AssetManager] Loaded file from BSA: meshes/test.nif (400 bytes)
+[AssetManager] Closing 2 BSA archives
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 0 BSA archives
+[AssetManager] AssetManager cleanup complete
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 2 BSA archives
+[AssetManager] AssetManager cleanup complete
+[ESMReader] Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs (85079 GRUPs)
+[ESMReader] ESM primary records: SCPT=2393 SPEL=1137 ENCH=1542 LVLI=2386 NAVM=0 ARMO=996 BOOK=887 FACT=476 RACE=15 CLAS=111 CLOT=604 INGR=173 ALCH=253 MISC=407 WRLD=84 ROAD=2
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] WATR colour fallback applied to 3 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa
+[BSAReader]   Version: 0x67, Folders: 10, Files: 115
+[BSAReader]   ArchiveFlags: 0x00000703, Compressed: NO
+[BSAReader]   FolderNameLength: 114, FileNameLength: 2084
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa (115 files, compressed=no)
+[AssetManager] Loaded file from BSA: menus/book_menu.xml (13900 bytes)
+[AssetManager] Loaded file from disk (loose wins): /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_asset_priority_bsa/menus/book_menu.xml (13 bytes)
+[AssetManager] Loaded file from BSA: menus/book_menu.xml (13900 bytes)
+[AssetManager] Loaded file from BSA: menus/book_menu.xml (13900 bytes)
+[AssetManager] Loaded file from BSA: menus/book_menu.xml (13900 bytes)
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 1 BSA archives
+[AssetManager] AssetManager cleanup complete
+[MenuFade] Fade begin: id=pause phase=open duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=open
+[MenuFade] Fade begin: id=pause phase=close duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=close
+[MenuFade] Fade begin: id=pause phase=close duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=close
+[MenuFade] Fade begin: id=pause phase=close duration=0.250 s
+[MenuFade] Fade replace: id=pause (close dropped)
+[MenuFade] Fade begin: id=pause phase=close duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=close
+[MenuFade] Fade begin: id=pause phase=open duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=open
+[MenuFade] Fade begin: id=pause phase=close duration=0.250 s
+[MenuFade] Fade replace: id=pause (close dropped)
+[MenuFade] Fade begin: id=pause phase=open duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=open
+[MenuFade] Fade begin: id=pause phase=open duration=0.001 s
+[MenuFade] Fade complete: id=pause phase=open
+[MenuFade] Fade begin: id=pause phase=close duration=0.001 s
+[MenuFade] Fade complete: id=pause phase=close
+[MenuFade] Fade begin: id=pause phase=open duration=0.500 s
+[MenuFade] Fade begin: id=pause phase=open duration=0.250 s
+[MenuFade] Fade begin: id=options phase=close duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=open
+[MenuFade] Fade complete: id=options phase=close
+[MenuFade] Fade begin: id=pause phase=close duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=close
+[MenuFade] Fade begin: id=pause phase=open duration=0.250 s
+[MenuFade] Fade complete: id=pause phase=open
+[StateManager] StateManager initialized in TITLE_SCREEN state
+[StateManager] State transition: TITLE_SCREEN -> MAIN_MENU
+[StateManager] State transition: MAIN_MENU -> CHARACTER_CREATION
+[StateManager] State transition: CHARACTER_CREATION -> GAMEPLAY
+[InputRouter] InputRouter initialized
+[InputRouter] InputRouter screen size: 1000 x 1000
+[InputRouter] Joystick zone: center=(100, 900) radius=100
+[InputRouterTests] [PASS] gameplay ACTION_DOWN updates joystick
+[StateManager] StateManager initialized in TITLE_SCREEN state
+[StateManager] State transition: TITLE_SCREEN -> MAIN_MENU
+[StateManager] State transition: MAIN_MENU -> CHARACTER_CREATION
+[StateManager] State transition: CHARACTER_CREATION -> GAMEPLAY
+[InputRouter] InputRouter initialized
+[StateManager] State transition: GAMEPLAY -> PAUSED
+[InputRouter] InputRouter screen size: 1000 x 1000
+[InputRouter] Joystick zone: center=(100, 900) radius=100
+[InputRouterTests] [PASS] PAUSED ACTION_MOVE does not update joystick
+[StateManager] StateManager initialized in TITLE_SCREEN state
+[StateManager] State transition: TITLE_SCREEN -> MAIN_MENU
+[StateManager] State transition: MAIN_MENU -> CHARACTER_CREATION
+[StateManager] State transition: CHARACTER_CREATION -> GAMEPLAY
+[InputRouter] InputRouter initialized
+[StateManager] State transition: GAMEPLAY -> INVENTORY
+[InputRouter] InputRouter screen size: 1000 x 1000
+[InputRouter] Joystick zone: center=(100, 900) radius=100
+[InputRouterTests] [PASS] INVENTORY ACTION_MOVE does not update joystick
+[StateManager] StateManager initialized in TITLE_SCREEN state
+[StateManager] State transition: TITLE_SCREEN -> MAIN_MENU
+[StateManager] State transition: MAIN_MENU -> CHARACTER_CREATION
+[StateManager] State transition: CHARACTER_CREATION -> GAMEPLAY
+[InputRouter] InputRouter initialized
+[StateManager] State transition: GAMEPLAY -> SAVE_MENU
+[InputRouter] InputRouter screen size: 1000 x 1000
+[InputRouter] Joystick zone: center=(100, 900) radius=100
+[InputRouterTests] [PASS] SAVE_MENU ACTION_MOVE does not update joystick
+NPC lifecycle OK[PASS] CombatFlow (0.04 ms) Combat flow OK[PASS] QuestFlow (0.25 ms) Quest lifecycle OK[PASS] SaveLoadRoundtrip (0.13 ms) Save/Load state integrity OK[PASS] PerformanceBenchmark (54.39 ms) avg=0.0540752ms, p99=0.119542ms, max=0.50458ms, min=0.0352478ms (1000 frames)=== Phase 48 Integration Test END: 7 pass, 0 fail ===
+--- SUITE: Phase48IntegrationTest ---
+=== Phase 48 Integration Test Results ===
+Total: 7 | Pass: 7 | Fail: 0
+
+[PASS] GameLoop_Simulation (0.019524 ms) - State machine lifecycle OK
+[PASS] CellTransition (0.032109 ms) - Cell A->B transition OK
+[PASS] NpcSpawnDespawn (1.91651 ms) - NPC lifecycle OK
+[PASS] CombatFlow (0.0434191 ms) - Combat flow OK
+[PASS] QuestFlow (0.247385 ms) - Quest lifecycle OK
+[PASS] SaveLoadRoundtrip (0.12661 ms) - Save/Load state integrity OK
+[PASS] PerformanceBenchmark (54.3905 ms) - avg=0.0540752ms, p99=0.119542ms, max=0.50458ms, min=0.0352478ms (1000 frames)
+
+--- SUITE RESULT: Phase48IntegrationTest PASSED ---
+
+--- SUITE: WatrDecodeTests ---
+WATR Decode Test Results
+Total: 11 | Pass: 11 | Fail: 0
+--- SUITE RESULT: WatrDecodeTests PASSED ---
+
+--- SUITE: XtelDecodeTests ---
+XTEL Decode Test Results
+Total: 15 | Pass: 15 | Fail: 0
+--- SUITE RESULT: XtelDecodeTests PASSED ---
+
+--- SUITE: ClasDecodeTests ---
+CLAS Decode Test Results
+Total: 21 | Pass: 21 | Fail: 0
+--- SUITE RESULT: ClasDecodeTests PASSED ---
+
+--- SUITE: RaceDecodeTests ---
+RACE Decode Test Results
+Total: 39 | Pass: 39 | Fail: 0
+--- SUITE RESULT: RaceDecodeTests PASSED ---
+
+--- SUITE: WeatherTransitionTests ---
+Weather Transition Test Results
+Total: 14 | Pass: 14 | Fail: 0
+--- SUITE RESULT: WeatherTransitionTests PASSED ---
+
+--- SUITE: InteriorCellTests ---
+Interior Cell Test Results
+Total: 47 | Pass: 47 | Fail: 0
+--- SUITE RESULT: InteriorCellTests PASSED ---
+
+--- SUITE: GameStateReportTests ---
+Game State Report Test Results
+Total: 30 | Pass: 30 | Fail: 0
+--- SUITE RESULT: GameStateReportTests PASSED ---
+
+--- SUITE: AssetPathTests ---
+Asset Path Test Results
+Total: 30 | Pass: 30 | Fail: 0
+--- SUITE RESULT: AssetPathTests PASSED ---
+
+--- SUITE: ArchiveListTests ---
+Archive List Test Results
+Total: 33 | Pass: 33 | Fail: 0
+--- SUITE RESULT: ArchiveListTests PASSED ---
+
+--- SUITE: AssetExtensionTests ---
+Asset Extension Test Results
+Total: 35 | Pass: 35 | Fail: 0
+--- SUITE RESULT: AssetExtensionTests PASSED ---
+
+--- SUITE: BookImageTokenTests ---
+Book Image Token Test Results
+Total: 31 | Pass: 31 | Fail: 0
+--- SUITE RESULT: BookImageTokenTests PASSED ---
+
+--- SUITE: DdsDecodeTests ---
+DdsDecodeTests: Total: 16 | Pass: 16 | Fail: 0
+--- SUITE RESULT: DdsDecodeTests PASSED ---
+
+--- SUITE: BookImageCacheTests ---
+BookImageCacheTests: Total: 10 | Pass: 10 | Fail: 0
+--- SUITE RESULT: BookImageCacheTests PASSED ---
+[ArmoSubrecordTests] finished in 31579.0 ms
+
+--- SUITE: ArmoSubrecordTests ---
+ARMO Subrecord Test Results
+Total: 20 | Pass: 20 | Fail: 0
+--- SUITE RESULT: ArmoSubrecordTests PASSED ---
+[AssetPriorityBsaTests] finished in 17.0 ms
+
+--- SUITE: AssetPriorityBsaTests ---
+Asset Priority BSA Test Results
+Total: 7 | Pass: 7 | Fail: 0
+--- SUITE RESULT: AssetPriorityBsaTests PASSED ---
+
+--- SUITE: MeshBuilderTests ---
+Mesh Builder Test Results
+Total: 29 | Pass: 29 | Fail: 0
+--- SUITE RESULT: MeshBuilderTests PASSED ---
+
+--- SUITE: MenuXmlTests ---
+Menu XML Test Results
+Total: 232 | Pass: 232 | Fail: 0
+--- SUITE RESULT: MenuXmlTests PASSED ---
+
+--- SUITE: MenuFadeTests ---
+Menu Fade Test Results
+Total: 40 | Pass: 40 | Fail: 0
+--- SUITE RESULT: MenuFadeTests PASSED ---
+
+--- SUITE: FaderSlotArrayTests ---
+Fader Slot Array Test Results
+Total: 43 | Pass: 43 | Fail: 0
+--- SUITE RESULT: FaderSlotArrayTests PASSED ---
+
+--- SUITE: InputRouterTests ---
+InputRouter Test Results
+Total: 4 | Pass: 4 | Fail: 0
+--- SUITE RESULT: InputRouterTests PASSED ---
+[PASS] kFatigueBase == 1.25
+[PASS] kFatigueMult == 0.5
+[PASS] kReturnBase == 10.0
+[PASS] kReturnMult == 0.0
+[PASS] kAttackWeaponBase == 8.0
+[PASS] kAttackWeaponMult == 0.1
+[PASS] kPowerAttackPenalty == 5.0
+[PASS] kBlockSkillBase == 5.0
+[PASS] kBlockSkillMult == -0.04
+[PASS] kBlockMult == 1.0
+[PASS] kBlockBase == 0.0
+[PASS] kCastBase == 15.0
+[PASS] kCastMult == 0.0
+[PASS] kRunBase == 8.0
+[PASS] kJumpBase == 4.0
+[PASS] kJumpMult == 4.0
+[PASS] ratio(50, 100) == 0.5
+[PASS] ratio(0, 100) == 0.0
+[PASS] ratio(100, 100) == 1.0
+[PASS] ratio(x, 0) == 1.0
+[PASS] ratio(negative, max) clamps via caller; raw is negative
+[PASS] damageMult(1.0) == 1.25 (full)
+[PASS] damageMult(0.5) == 1.00 (half)
+[PASS] damageMult(0.0) == 0.75 (empty)
+[PASS] damageMult(0.75) == 1.125
+[PASS] meleeDamageMult(1.0) == 1.0 (exact-full quirk)
+[PASS] meleeDamageMult(0.999) uses the curve
+[PASS] recoverPerSecond(End 0) == 10
+[PASS] recoverPerSecond(End 100) == 10 (Mult=0)
+[PASS] attackCost(dmg 10, normal) == 9.0
+[PASS] attackCost(dmg 10, power) == 45.0 (x5)
+[PASS] attackCost(dmg 0, normal) == 8.0 (base only)
+[PASS] attackCost(dmg 20, power) == 50.0
+[PASS] blockCost(skill 50, amount 1) == 4.0
+[PASS] blockCost(skill 100, amount 1) == 2.0
+[PASS] blockCost(skill 0, amount 1) == 6.0
+[PASS] castCost(0) == 15
+[PASS] castCost(100) == 15 (Mult=0)
+[PASS] runAthleticsBand(0) == 1.0
+[PASS] runAthleticsBand(19) == 1.0
+[PASS] runAthleticsBand(20) == 0.75
+[PASS] runAthleticsBand(40) == 0.5
+[PASS] runAthleticsBand(60) == 0.25
+[PASS] runAthleticsBand(80) == 0.0
+[PASS] runAthleticsBand(100) == 0.0
+[PASS] runCostPerSecond(0) == 8.0
+[PASS] runCostPerSecond(45) == 4.0
+[PASS] runCostPerSecond(85) == 0.0 (free run)
+[PASS] jumpCost(0) == 4.0
+[PASS] jumpCost(0.5) == 6.0
+[PASS] jumpCost(1) == 8.0
+[PASS] clampValue(-5, 100) == 0
+[PASS] clampValue(50, 100) == 50
+[PASS] clampValue(150, 100) == 100
+[PASS] fresh attacker melee mult == 1.0
+[PASS] half-fatigue melee mult == 1.0 (curve midpoint)
+[PASS] 20 fatigue - 9 cost clamps to 11
+[PASS] 5 fatigue - 9 cost clamps to 0
+[PASS] 45 fatigue - power cost 45 clamps to 0
+
+--- SUITE: FatigueSystemTests ---
+Fatigue System Test Results
+Total: 59 | Pass: 59 | Fail: 0
+--- SUITE RESULT: FatigueSystemTests PASSED ---
+[PASS] kBlockReduceSkillBase == 0.0
+[PASS] kBlockReduceSkillMult == 1.0
+[PASS] kBlockMax == 0.75
+[PASS] kBlockAmountWeapon == 0.5
+[PASS] kBlockAmountHandToHand == 0.25
+[PASS] kArmorRatingMax == 1.0
+[PASS] luckAdjustedSkill(50, 50) == 50
+[PASS] luckAdjustedSkill(0, 0) == 0 (clamped)
+[PASS] luckAdjustedSkill(100, 100) == 100 (clamped)
+[PASS] luckAdjustedSkill(10, 50) == 10
+[PASS] luckAdjustedSkill(30, 75) == 40
+[PASS] blockAmount(50, 50, 1) == 0.625 (RE pin)
+[PASS] blockAmount weapon == 0.3125 (RE pin)
+[PASS] blockAmount hand-to-hand == 0.15625 (RE pin)
+[PASS] blockAmount caps at kBlockMax
+[PASS] blockAmount(50, 50, 0.5) == 0.5 (curve midpoint)
+[PASS] blockAmount(0, 0, 1) == 0
+[PASS] neutral style uses M = 1.0
+[PASS] armorFactor(0) == 0
+[PASS] armorFactor(40) == 0.4
+[PASS] armorFactor(100) == 1.0
+[PASS] armorFactor(137) caps at 1.0
+[PASS] armorFactor(-5) == 0
+[PASS] 100 dmg * (1 - 0.4) == 60
+[PASS] 100 dmg blocked (0.3125) == 68.75
+[PASS] 100 dmg * (1 - 0.5) * (1 - 0.625) == 18.75
+[PASS] empty-fatigue defender block == 0.375
+[PASS] sneak melee novice == 4.0
+[PASS] sneak melee apprentice == 6.0
+[PASS] sneak melee master == 6.0
+[PASS] sneak weaponType -1 uses melee table
+[PASS] sneak weaponType 2 uses melee table
+[PASS] sneak bow novice == 6.0
+[PASS] sneak bow apprentice == 8.0
+[PASS] sneak bow master == 8.0
+[PASS] sneak weaponType 1 returns 1.0
+[PASS] sneak weaponType 3 returns 1.0
+[PASS] sneak weaponType 4 returns 1.0
+[PASS] sneak rank > 4 returns 1.0
+[PASS] sneak bow rank > 4 returns 1.0
+[PASS] sneak negative rank returns 1.0
+[PASS] kKnockbackDamageMult == 10.0
+[PASS] kKnockbackDamageBase == 50.0
+[PASS] kKnockbackAgilBase == 1.0
+[PASS] kKnockbackAgilMult == -0.008
+[PASS] kKnockbackForceMax == 512.0
+[PASS] knockback(10, 50, 50, 1) == 102
+[PASS] knockback(0, 50, 50, 1) == 34
+[PASS] knockback(10, 50, 50, 0.5) == 90
+[PASS] knockback(10, 0, 0, 1) == 150
+[PASS] knockback(100, 50, 50, 1) == 714 (raw)
+[PASS] minKnockbackForce clamps 714 to 512
+[PASS] minKnockbackForce keeps 102
+[PASS] gmst table has 40 entries
+[PASS] gmst has fFatigueBase
+[PASS] gmst has fBlockMax
+[PASS] gmst has fKnockbackForceMax
+[PASS] gmst has fPerkSneakA[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[WorldManager] Container registered: formID=0x0001A2B3
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game saved to slot 90 (195 bytes payload)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 90
+[WorldManager] Container registered: formID=0x0001A2B4
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game saved to slot 91 (122 bytes payload)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 91
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 90
+[QuestManager] Game saved to slot 91 (195 bytes payload)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 91
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+[WorldManager] WorldManager cleaning up...
+[WorldManager] WorldManager cleanup complete
+ttackMeleeNoviceMult
+[PASS] gmst get(fBlockMax) == 0.75
+[PASS] gmst get(unknown) == 0.0 sentinel
+[PASS] gmst has(noSuchKey) == false
+[PASS] fatigue kFatigueBase == table 1.25
+[PASS] combat kArmorRatingMax == table 1.0
+[PASS] getLive(fBlockMax) defaults to 0.75
+[PASS] !hasOverride(fBlockMax)
+[PASS] getLive(fBlockMax) reads override 0.5
+[PASS] hasOverride(fBlockMax)
+[PASS] blockAmount caps at getLive(fBlockMax)=0.5
+[PASS] getLive(fBlockMax) reverts to 0.75
+[PASS] !hasOverride(fBlockMax) after clear
+[PASS] getLive(unknown) == 0.0 sentinel
+[PASS] armorFactor(60) == 0.6 after override clear
+
+--- SUITE: CombatFormulasTests ---
+Combat Formulas Test Results
+Total: 72 | Pass: 72 | Fail: 0
+--- SUITE RESULT: CombatFormulasTests PASSED ---
+[PASS] lcg_known_sequence_seed1 - 10 values match reference LCG
+[PASS] lcg_seed0_treated_as_seed1 - seed 0 == seed 1 stream
+[PASS] rand_range_within_bounds - all 256 rolls in [3,9]
+[PASS] rand_range_degenerate - returns min
+[PASS] rand_range_reaches_both_ends - saw 0..3 in 2000 rolls
+[PASS] rand_range_index_last_element_reachable - index n-1 reachable
+[PASS] rand_bool_reaches_max - kRandMax observed
+[PASS] rand_bool_zero_threshold_semantics - (0/32767.0f) <= 0.0f is true
+[PASS] rand_bool_threshold1_always_true - all 64 rolls true
+[PASS] rand_bool_zero_threshold_matches_rand0 - helper == (v == 0) for 40000 draws
+[PASS] rand_with_seed_nonzero_reseeds - same seed -> same first value
+[PASS] rand_with_seed0_keeps_stream - seed 0 did not reseed
+[PASS] save_state_restore_state_round_trips - same next two draws
+[PASS] round_half_up_cases - -2.5->-2, 2.5->3, -0.4->0, 0.5->1, 1.5->2, 2.4->2, -1.5->-1
+[PASS] round_half_up_identity - integers unchanged
+
+--- SUITE: MsvcLcgTests ---
+Total: 15 | Pass: 15 | Fail: 0
+--- SUITE RESULT: MsvcLcgTests PASSED ---
+
+--- SUITE: Phase69PersistenceTests ---
+Phase 69 Persistence Test Results
+Total: 30 | Pass: 30 | Fail: 0
+--- SUITE RESULT: Phase69PersistenceTests PASSED ---
+
+--- SUITE: PluginListTests ---
+PluginListTest Results
+Total: 23 | Pass: 23 | Fail: 0
+[PASS] plain list keeps every plugin active - Oblivion.esm, Unofficial Oblivion Patch.esp
+[PASS] marked list disables unmarked lines - ok
+[PASS] comments and blank lines are skipped - Oblivion.esm
+[PASS] carriage returns are trimmed - Oblivion.esm, Mod.esp
+[PASS] utf-8 bom is trimmed - Oblivion.esm
+[PASS] marker and surrounding blanks are trimmed - Mod.esp
+[PASS] duplicate names are dropped case-insensitively - Mod.esp
+[PASS] a bare marker is not a plugin - 0 entries
+[PASS] empty input yields nothing - 0 entries
+[PASS] comment-only file yields nothing - 0 entries
+[PASS] active names keep their file order - Oblivion.esm, B.esp
+[PASS] active entries are written with a marker - *Oblivion.esm
+Mod.esp
+
+[PASS] an empty selection serialises to an empty file - 0 bytes
+[PASS] round trip preserves a marked list - Oblivion.esm, Mod.esp
+[PASS] round trip preserves a plain list - Oblivion.esm, Mod.esp
+[PASS] every line of a full selection is marked - *A.esp
+*B.esp
+*C.esp
+
+[PASS] Oblivion.esm sorts first - Oblivion.esm
+[PASS] masters sort before plugins - Oblivion.esm, DLCBattlehornCastle.esp, Knights.esp, Mod.esp, Unofficial Oblivion Patch.esp
+[PASS] plugins sort alphabetically ignoring case - Alpha.esp, beta.esp, zeta.esp
+[PASS] masters sort alphabetically among themselves - Oblivion.esm, DLCShiveringIsles.esp, Knights.esp
+[PASS] sort keeps the incoming order for equal names - Mod.esp, MOD.ESP
+[PASS] isMasterFileName accepts .esm in any case - ok
+[PASS] isMasterFileName rejects plugins - ok
+
+--- SUITE RESULT: PluginListTests PASSED ---
+
+--- SUITE: FormIDIndexTests ---
+FormIDIndexTest Results
+Total: 15 | Pass: 15 | Fail: 0
+[PASS] plugin names compare case-insensitively - ok
+[PASS] plugin names of different length or spelling differ - ok
+[PASS] the base file maps onto itself - [0]
+[PASS] masters resolve to their load-order position - [0, 2, 3]
+[PASS] an absent master is marked unresolved - [unresolved, 1]
+[PASS] masters match loaded files case-insensitively - [1, 1]
+[PASS] a plugin keeps its own index and its master references - own=0x0100ABCD master=0x0000ABCD
+[PASS] a plugin's own index follows its load position - own=0x0200ABCD master=0x0000ABCD
+[PASS] a reordered master is followed to its load-order index - master=0x0200BEEF own=0x0300BEEF
+[PASS] an unresolved master leaves its FormIDs alone - master=0x0000ABCD missing=0x0100ABCD own=0x0100ABCD
+[PASS] the base file's FormIDs are not touched - 0x00001234
+[PASS] an index outside the plugin's space is left as it is - 0x01000001
+[PASS] a null FormID stays null - 0x00000000
+[PASS] the low 24 bits survive the rebase - 0x03FFFFFF
+[PASS] repeating the base file's translation is harmless - 0x0000BEEF
+
+--- SUITE RESULT: FormIDIndexTests PASSED ---
+[EnchantingSystemTests] PASS EnumShape - COUNT=88 (88 named enumerators), UNKNOWN=0, 145 codes (0 ms)
+[EnchantingSystemTests] PASS EffectCodeMapping - 145 codes mapped, 87 families reachable (0 ms)
+[EnchantingSystemTests] PASS RejectedEffectCodes - 21 invented codes resolve to UNKNOWN (0 ms)
+[EnchantingSystemTests] PASS MalformedEffectCodes - 8 malformed codes rejected (0 ms)
+[EnchantingSystemTests] PASS EffectNameTable - 88 names aligned with the enumerators (0 ms)
+[EnchantingSystemTests] PASS EnchantmentDefaults - defaults are zeroed with effect UNKNOWN (0 ms)
+[EnchantingSystemTests] PASS CreateEnchantment - name from effect table, magnitude/duration/type stored (0 ms)
+[EnchantingSystemTests] PASS EffectMagnitude - 13 magnitudes as expected (0 ms)
+[EnchantingSystemTests] PASS EffectDuration - 9 durations as expected (0 ms)
+[EnchantingSystemTests] PASS EnchantCost - 7 costs as expected, skill 100 halves the cost (0 ms)
+[ESMReader] Loading plugin from memory: test_enchanting.esm (288 bytes)
+[ESMReader] Parsing ESM from memory: test_enchanting.esm (master=yes, 288 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (0 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=2 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for test_enchanting.esm: 0 effect links (3 unresolved), 0/0 spells have a school
+[ESMReader] FormIDs remapped for test_enchanting.esm: 1 index(es)
+[ESMReader] Plugin loaded from memory. Total: 1
+[EnchantSystem]   Enchant[1]: 0x00000100 'Test Enchantment' type=2 charges=100 cost=250
+[EnchantSystem]   Enchant[2]: 0x00000200 'OnlyEditorID' type=0 charges=0 cost=0
+[EnchantSystem] EnchantingSystem: 1 of 2 enchantments have 2+ effects; only the first effect is applied
+[EnchantSystem] EnchantingSystem: 1 of 2 enchantments use an unrecognised first effect code
+[EnchantSystem] EnchantingSystem: Loaded 2 enchantments from ESM data
+[EnchantingSystemTests] PASS EnchantmentsFromEsm - 2 enchantments loaded; FOAT actorValue 0 preserved (4 ms)
+
+--- SUITE: EnchantingSystemTests ---
+Enchanting System Test Results
+Total: 11 | Pass: 11 | Fail: 0
+--- SUITE RESULT: EnchantingSystemTests PASSED ---
+[OblivionIniTests] PASS default table has 657 entries - got 657, want 657 (0.0 ms)
+[OblivionIniTests] PASS 342 Integer entries - got 342, want 342 (0.0 ms)
+[OblivionIniTests] PASS 253 Float entries - got 253, want 253 (0.0 ms)
+[OblivionIniTests] PASS 62 String entries - got 62, want 62 (0.0 ms)
+[OblivionIniTests] PASS 404 entries from both sources - got 404, want 404 (0.0 ms)
+[OblivionIniTests] PASS 85 entries only in the shipped file - got 85, want 85 (0.0 ms)
+[OblivionIniTests] PASS 168 entries only in the compiled-in registry - got 168, want 168 (0.0 ms)
+[OblivionIniTests] PASS no entry has a null field - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS no entry has an empty key - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS table is sorted by lowercase section then key - got 0, want 0 (0.4 ms)
+[OblivionIniTests] PASS no duplicate (section, key) - got 0, want 0 (0.3 ms)
+[OblivionIniTests] PASS every entry is found by find() - got 0, want 0 (1.3 ms)
+[OblivionIniTests] PASS find([Controls] Forward) (0.0 ms)
+[OblivionIniTests] PASS [Controls] Forward is the scan code - got "0011FFFF", want "0011FFFF" (0.0 ms)
+[OblivionIniTests] PASS [Controls] Forward is an Integer (0.0 ms)
+[OblivionIniTests] PASS find([Archive] sArchiveList) (0.0 ms)
+[OblivionIniTests] PASS the BSA list is not truncated (0.0 ms)
+[OblivionIniTests] PASS find() ignores the case of the section (0.0 ms)
+[OblivionIniTests] PASS find() ignores the case of the key (0.0 ms)
+[OblivionIniTests] PASS find([HAVOK] ...) reaches a registry-spelled entry (0.0 ms)
+[OblivionIniTests] PASS find([Havok] ...) reaches a file-spelled entry (0.0 ms)
+[OblivionIniTests] PASS find([PathFinding] ...) reaches a file-spelled entry (0.0 ms)
+[OblivionIniTests] PASS find([Pathfinding] ...) reaches a registry-spelled entry (0.0 ms)
+[OblivionIniTests] PASS find([Archive] sArchiveList) is String (0.0 ms)
+[OblivionIniTests] PASS find([Audio] fDefaultMasterVolume) is Float (0.0 ms)
+[OblivionIniTests] PASS find([General] iNumHavokThreads) is unknown to the table (0.0 ms)
+[OblivionIniTests] PASS find() returns null for an unknown key (0.0 ms)
+[OblivionIniTests] PASS find() returns null for a null key (0.0 ms)
+[OblivionIniTests] PASS find() returns null for an empty key (0.0 ms)
+[OblivionIniTests] PASS find_by_key() reaches the section-less iLastHDRSetting (0.0 ms)
+[OblivionIniTests] PASS iLastHDRSetting has an empty section - got "", want "" (0.0 ms)
+[OblivionIniTests] PASS find_by_key() is case-insensitive (0.0 ms)
+[OblivionIniTests] PASS find_by_key() reaches iDetectionHighNumPicks (0.0 ms)
+[OblivionIniTests] PASS find_by_key() reaches fLowPerfCombatantVoiceDistance (0.0 ms)
+[OblivionIniTests] PASS find_by_key() returns null when the key is unknown (0.1 ms)
+[OblivionIniTests] PASS load_from_string accepts the sample (0.0 ms)
+[OblivionIniTests] PASS sample accepted 3 keys - got 3, want 3 (0.0 ms)
+[OblivionIniTests] PASS sample declared 2 sections - got 2, want 2 (0.0 ms)
+[OblivionIniTests] PASS sample parsed 9 lines - got 9, want 9 (0.0 ms)
+[OblivionIniTests] PASS sample skipped 4 lines - got 4, want 4 (0.0 ms)
+[OblivionIniTests] PASS last malformed line is 10 - got 10, want 10 (0.0 ms)
+[OblivionIniTests] PASS last duplicate line is 5 - got 5, want 5 (0.0 ms)
+[OblivionIniTests] PASS sections are lowercase and in file order (0.0 ms)
+[OblivionIniTests] PASS keys_of() is lowercase and in file order (0.0 ms)
+[OblivionIniTests] PASS keys_of() ignores the case of the section (0.0 ms)
+[OblivionIniTests] PASS keys_of() of an unknown section is empty (0.0 ms)
+[OblivionIniTests] PASS the first duplicate wins - got "", want "" (0.0 ms)
+[OblivionIniTests] PASS a file value is reported as kFile (0.0 ms)
+[OblivionIniTests] PASS has_file_entry() sees file keys (0.0 ms)
+[OblivionIniTests] PASS a malformed line does not become a key (0.1 ms)
+[OblivionIniTests] PASS a section header with junk after ']' is malformed (0.1 ms)
+[OblivionIniTests] PASS an empty key is not stored (0.0 ms)
+[OblivionIniTests] PASS load_from_string accepts CR-only text (0.0 ms)
+[OblivionIniTests] PASS CR-only text parsed 2 keys - got 2, want 2 (0.0 ms)
+[OblivionIniTests] PASS CR-only first key - got "1", want "1" (0.1 ms)
+[OblivionIniTests] PASS CR-only keys land in the empty section - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS load_from_string skips the UTF-8 BOM (0.0 ms)
+[OblivionIniTests] PASS the BOM does not corrupt the first section - got "scolor", want "scolor" (0.0 ms)
+[OblivionIniTests] PASS an inline comment stays in the value - got "1 ; not a comment", want "1 ; not a comment" (0.1 ms)
+[OblivionIniTests] PASS a comment-only file yields no keys - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS comments still count as parsed lines - got 2, want 2 (0.0 ms)
+[OblivionIniTests] PASS load_from_string reports failure without keys (0.0 ms)
+[OblivionIniTests] PASS surrounding whitespace is trimmed (0.0 ms)
+[OblivionIniTests] PASS a padded section header registers once - got 1, want 1 (0.0 ms)
+[OblivionIniTests] PASS the default table answers with no file loaded (0.0 ms)
+[OblivionIniTests] PASS the default resolution is the shipped value - got 640, want 640 (0.0 ms)
+[OblivionIniTests] PASS a default Float converts to double - got 1.000000, want 1.000000 (0.0 ms)
+[OblivionIniTests] PASS an unknown key has no value (0.1 ms)
+[OblivionIniTests] PASS the file wins over the default table (0.0 ms)
+[OblivionIniTests] PASS the file value is used - got 1.600000, want 1.600000 (0.0 ms)
+[OblivionIniTests] PASS the untouched sibling still comes from the table - got 1.000000, want 1.000000 (0.0 ms)
+[OblivionIniTests] PASS shipped master volume - got 1.000000, want 1.000000 (0.0 ms)
+[OblivionIniTests] PASS shipped voice volume - got 0.800000, want 0.800000 (0.0 ms)
+[OblivionIniTests] PASS shipped foot volume - got 0.800000, want 0.800000 (0.0 ms)
+[OblivionIniTests] PASS shipped music volume - got 0.300000, want 0.300000 (0.0 ms)
+[OblivionIniTests] PASS shipped bGeneralSubtitles is off (0.0 ms)
+[OblivionIniTests] PASS a key the table knows by section keeps the table's answer (0.0 ms)
+[OblivionIniTests] PASS a misplaced copy does not override the table - got 640, want 640 (0.0 ms)
+[OblivionIniTests] PASS the misplaced copy is still visible in its own section (0.0 ms)
+[OblivionIniTests] PASS a misplaced section-less key answers from the file (0.0 ms)
+[OblivionIniTests] PASS the file value beats the section-less default - got 7, want 7 (0.0 ms)
+[OblivionIniTests] PASS has_file_entry() covers the key-only step (0.0 ms)
+[OblivionIniTests] PASS the fallback flag round-trips - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS with the fallback off the key is unknown (0.0 ms)
+[OblivionIniTests] PASS with the fallback off the caller's fallback answers - got -999, want -999 (0.0 ms)
+[OblivionIniTests] PASS a section-less default is reachable by key alone (0.0 ms)
+[OblivionIniTests] PASS a section-less default is unreachable without the fallback (0.0 ms)
+[OblivionIniTests] PASS a bare hex scan code is hex, not decimal - got 1179647, want 1179647 (0.0 ms)
+[OblivionIniTests] PASS an explicit 0x prefix is hex - got 1179647, want 1179647 (0.0 ms)
+[OblivionIniTests] PASS a pure decimal stays decimal - got 640, want 640 (0.0 ms)
+[OblivionIniTests] PASS a float rounds half up - got 3, want 3 (0.1 ms)
+[OblivionIniTests] PASS a float below the half rounds down - got 2, want 2 (0.1 ms)
+[OblivionIniTests] PASS a negative float rounds away from zero - got -2, want -2 (0.1 ms)
+[OblivionIniTests] PASS a 32-bit unsigned value saturates to INT_MAX - got 2147483647, want 2147483647 (0.1 ms)
+[OblivionIniTests] PASS an out-of-range value falls back through the double path - got 2147483647, want 2147483647 (0.1 ms)
+[OblivionIniTests] PASS a non-numeric value returns the fallback - got -7, want -7 (0.1 ms)
+[OblivionIniTests] PASS an empty value returns the fallback - got -8, want -8 (0.1 ms)
+[OblivionIniTests] PASS get_double reads an integer value - got 4294967295.000000, want 4294967295.000000 (0.1 ms)
+[OblivionIniTests] PASS get_double reads a f[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/defaults/settings.txt
+[SettingsManager] Settings: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/defaults/Oblivion.ini not readable, using built-in defaults
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+loat value - got 2.500000, want 2.500000 (0.1 ms)
+[OblivionIniTests] PASS get_string returns the raw text - got "hello", want "hello" (0.1 ms)
+[OblivionIniTests] PASS true is true (0.1 ms)
+[OblivionIniTests] PASS yes is true (0.1 ms)
+[OblivionIniTests] PASS on is true (0.1 ms)
+[OblivionIniTests] PASS false is false (0.1 ms)
+[OblivionIniTests] PASS no is false (0.1 ms)
+[OblivionIniTests] PASS off is false (0.1 ms)
+[OblivionIniTests] PASS a non-zero integer is true (0.1 ms)
+[OblivionIniTests] PASS zero is false (0.1 ms)
+[OblivionIniTests] PASS a negative integer is true (0.1 ms)
+[OblivionIniTests] PASS a non-zero float is true (0.1 ms)
+[OblivionIniTests] PASS an unparsable word returns the fallback (0.1 ms)
+[OblivionIniTests] PASS an unknown key returns the fallback (0.1 ms)
+[OblivionIniTests] PASS the table declares iSize W as Integer (0.0 ms)
+[OblivionIniTests] PASS the table declares fDefaultMasterVolume as Float (0.0 ms)
+[OblivionIniTests] PASS the table declares an empty string key as String (0.0 ms)
+[OblivionIniTests] PASS an unknown key reports Integer (0.1 ms)
+[OblivionIniTests] PASS bare hex wins over the leading letter (0.1 ms)
+[OblivionIniTests] PASS an 's' key is a String even with a hex-looking value (0.1 ms)
+[OblivionIniTests] PASS a 'u' key with a hex value is an Integer (0.1 ms)
+[OblivionIniTests] PASS an 's' key is a String (0.1 ms)
+[OblivionIniTests] PASS an 'f' key with a real value is a Float (0.1 ms)
+[OblivionIniTests] PASS an 'i' key with an integer value is an Integer (0.1 ms)
+[OblivionIniTests] PASS an unknown key letter with a word value is a String (0.1 ms)
+[OblivionIniTests] PASS a key this table knows keeps the table's type (0.0 ms)
+[OblivionIniTests] PASS the triplet colour parses (0.0 ms)
+[OblivionIniTests] PASS triplet red - got 255, want 255 (0.0 ms)
+[OblivionIniTests] PASS triplet green - got 251, want 251 (0.0 ms)
+[OblivionIniTests] PASS triplet blue - got 233, want 233 (0.0 ms)
+[OblivionIniTests] PASS a six digit hex colour parses (0.1 ms)
+[OblivionIniTests] PASS hex red - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS hex green - got 255, want 255 (0.0 ms)
+[OblivionIniTests] PASS hex blue - got 128, want 128 (0.0 ms)
+[OblivionIniTests] PASS a packed integer colour parses (0.1 ms)
+[OblivionIniTests] PASS packed red - got 255, want 255 (0.0 ms)
+[OblivionIniTests] PASS packed green - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS packed blue - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS a non-colour value is rejected (0.1 ms)
+[OblivionIniTests] PASS a rejected colour leaves the outputs untouched (0.0 ms)
+[OblivionIniTests] PASS a two-field triplet is rejected (0.1 ms)
+[OblivionIniTests] PASS a four-field triplet is rejected (0.1 ms)
+[OblivionIniTests] PASS an unknown key is rejected (0.1 ms)
+[OblivionIniTests] PASS a channel above 255 clamps (0.1 ms)
+[OblivionIniTests] PASS clamped red - got 255, want 255 (0.0 ms)
+[OblivionIniTests] PASS an empty default is still a value (0.0 ms)
+[OblivionIniTests] PASS an empty default reads as an empty string - got "", want "" (0.0 ms)
+[OblivionIniTests] PASS an empty string falls back for get_int (0.0 ms)
+[OblivionIniTests] PASS an empty string falls back for get_bool (0.0 ms)
+[OblivionIniTests] PASS the loaded value is used - got 800, want 800 (0.0 ms)
+[OblivionIniTests] PASS clear() drops the file keys - got 0, want 0 (0.0 ms)
+[OblivionIniTests] PASS clear() keeps the default fallback - got 640, want 640 (0.0 ms)
+[OblivionIniTests] PASS load_file() on a missing path fails (0.0 ms)
+[OblivionIniTests] PASS load_file() on an empty path fails (0.0 ms)
+[OblivionIniTests] PASS a failed load leaves the defaults usable - got 640, want 640 (0.0 ms)
+
+--- SUITE: OblivionIniTests ---
+Oblivion INI Test Results
+Total: 153 | Pass: 153 | Fail: 0
+--- SUITE RESULT: OblivionIniTests PASSED ---
+[SettingsManagerTests] PASS initialize() succeeds (0.1 ms)
+[SettingsManagerTests] PASS debug mode is on by default (0.1 ms)
+[SettingsManagerTests] PASS language is en by default (0.1 ms)
+[SettingsManagerTests] PASS fps cap is 60 by default (0.1 ms)
+[SettingsManagerTests] PASS ma[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_all_keys/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 14 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_all_keys/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_survives_a_later_save/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 14 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_survives_a_later_save/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] FPS cap set to: 90
+[SettingsManager] Settings saved to: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_survives_a_later_save/settings.txt
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings loaded from: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_survives_a_later_save/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 14 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_survives_a_later_save/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings loaded from: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/settings_txt_wins/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 12 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/settings_txt_wins/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: OFF, Lang: ja
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Invalid AUDIO_MASTER value: abc
+[SettingsManager] Invalid GAMEPLAY_DIFFICULTY value: abc
+[SettingsManager] Settings loaded from: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/unusable_settings_value/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 14 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/unusable_settings_value/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_out_of_range/settings.txt
+[SettingsManager] Settings: Oblivion.ini AUDIO_MASTER ignored (fDefaultMasterVolume=5)
+[SettingsManager] Settings: Oblivion.ini AUDIO_VOICE ignored (fDefaultVoiceVolume=-1)
+[SettingsManager] Settings: Oblivion.ini GAMEPLAY_DIFFICULTY ignored (iDifficultyLevel=200)
+[SettingsManager] Settings: Oblivion.ini applied 0 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_out_of_range/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_for_another_data_path/settings.txt
+[SettingsManager] Settings: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/some_other_data_path/Oblivion.ini not readable, using built-in defaults
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings loaded from: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/legacy_settings_owns_everything/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 0 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/legacy_settings_owns_everything/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+ster volume defaults to 1.0 (0.1 ms)
+[SettingsManagerTests] PASS voice volume defaults to 0.8 (0.1 ms)
+[SettingsManagerTests] PASS effects volume defaults to 0.8 (0.1 ms)
+[SettingsManagerTests] PASS foot volume defaults to 0.8 (0.1 ms)
+[SettingsManagerTests] PASS music volume defaults to 0.3 (0.1 ms)
+[SettingsManagerTests] PASS difficulty defaults to 50 (0.1 ms)
+[SettingsManagerTests] PASS general subtitles are off by default (0.1 ms)
+[SettingsManagerTests] PASS dialogue subtitles are on by default (0.1 ms)
+[SettingsManagerTests] PASS the crosshair is on by default (0.1 ms)
+[SettingsManagerTests] PASS save on rest defaults to on (0.1 ms)
+[SettingsManagerTests] PASS save on wait defaults to on (0.1 ms)
+[SettingsManagerTests] PASS save on travel defaults to on (0.1 ms)
+[SettingsManagerTests] PASS save on interior/exterior switch defaults to on (0.1 ms)
+[SettingsManagerTests] PASS the dynamic crosshair is not disabled by default (0.1 ms)
+[SettingsManagerTests] PASS the first resolution is selected by default (0.1 ms)
+[SettingsManagerTests] PASS initialize() writes no settings.txt of its own (0.1 ms)
+[SettingsManagerTests] PASS initialize() succeeds with an INI present (0.3 ms)
+[SettingsManagerTests] PASS fDefaultMasterVolume feeds AUDIO_MASTER (0.3 ms)
+[SettingsManagerTests] PASS fDefaultVoiceVolume feeds AUDIO_VOICE (0.3 ms)
+[SettingsManagerTests] PASS fDefaultEffectsVolume feeds AUDIO_EFFECT (0.3 ms)
+[SettingsManagerTests] PASS fDefaultFootVolume feeds AUDIO_FOOT (0.3 ms)
+[SettingsManagerTests] PASS fDefaultMusicVolume feeds AUDIO_MUSIC (0.3 ms)
+[SettingsManagerTests] PASS iDifficultyLevel feeds GAMEPLAY_DIFFICULTY (0.3 ms)
+[SettingsManagerTests] PASS bGeneralSubtitles feeds GAMEPLAY_GENERAL_SUBTITLES (0.3 ms)
+[SettingsManagerTests] PASS bDialogueSubtitles feeds GAMEPLAY_DIALOGUE_SUBTITLES (0.3 ms)
+[SettingsManagerTests] PASS bCrossHair feeds GAMEPLAY_CROSSHAIR (0.3 ms)
+[SettingsManagerTests] PASS bSaveOnRest feeds GAMEPLAY_SAVE_ON_REST (0.3 ms)
+[SettingsManagerTests] PASS bSaveOnWait feeds GAMEPLAY_SAVE_ON_WAIT (0.3 ms)
+[SettingsManagerTests] PASS bSaveOnTravel feeds GAMEPLAY_SAVE_ON_TRAVEL (0.3 ms)
+[SettingsManagerTests] PASS bSaveOnInteriorExteriorSwitch overrides the compiled-in default (0.3 ms)
+[SettingsManagerTests] PASS bDisableDynamicCrosshair feeds GAMEPLAY_DISABLE_DYNAMIC_CROSSHAIR (0.3 ms)
+[SettingsManagerTests] PASS reading the INI writes no settings.txt (0.3 ms)
+[SettingsManagerTests] PASS settings.txt holds only the key the player changed (0.3 ms)
+[SettingsManagerTests] PASS the INI audio values were not copied into settings.txt (0.3 ms)
+[SettingsManagerTests] PASS the INI gameplay values were not copied into settings.txt (0.3 ms)
+[SettingsManagerTests] PASS the INI still answers after a restart (0.5 ms)
+[SettingsManagerTests] PASS the INI still answers for gameplay after a restart (0.5 ms)
+[SettingsManagerTests] PASS settings.txt keeps the key it owns (0.5 ms)
+[SettingsManagerTests] PASS DEBUG_MODE from settings.txt shadows the default (0.3 ms)
+[SettingsManagerTests] PASS LANGUAGE from settings.txt shadows the default (0.3 ms)
+[SettingsManagerTests] PASS AUDIO_MASTER from settings.txt shadows the INI (0.3 ms)
+[SettingsManagerTests] PASS GAMEPLAY_CROSSHAIR from settings.txt shadows the INI (0.3 ms)
+[SettingsManagerTests] PASS a key settings.txt does not hold still comes from the INI (0.3 ms)
+[SettingsManagerTests] PASS gameplay keys settings.txt does not hold still come from the INI (0.3 ms)
+[SettingsManagerTests] PASS an unreadable AUDIO_MASTER falls through to the INI (0.3 ms)
+[SettingsManagerTests] PASS an unreadable GAMEPLAY_DIFFICULTY falls through to the INI (0.3 ms)
+[SettingsManagerTests] PASS an out-of-range FPS_CAP keeps its default (0.3 ms)
+[SettingsManagerTests] PASS a master volume above 1.0 is refused (0.2 ms)
+[SettingsManagerTests] PASS a negative voice volume is refused (0.2 ms)
+[SettingsManagerTests] PASS a difficulty above 100 is refused (0.2 ms)
+[SettingsManagerTests] PASS an INI outside the data path is not read (0.2 ms)
+[SettingsManagerTests] PASS a legacy settings.txt takes priority over[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/setters_claim_their_keys/settings.txt
+[SettingsManager] Settings: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/setters_claim_their_keys/Oblivion.ini not readable, using built-in defaults
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] Debug mode set to: OFF
+[SettingsManager] Settings saved to: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/setters_claim_their_keys/settings.txt
+[SettingsManager] Language set to: ja
+[SettingsManager] Settings saved to: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/setters_claim_their_keys/settings.txt
+[SettingsManager] Settings saved to: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/setters_claim_their_keys/settings.txt
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/audio_setter_claims_five/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 14 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/audio_setter_claims_five/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] Settings saved to: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/audio_setter_claims_five/settings.txt
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings loaded from: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/audio_setter_claims_five/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 9 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/audio_setter_claims_five/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[SettingsManager] SettingsManager created
+[SettingsManager] SettingsManager::initialize() called
+[SettingsManager] Settings reset to defaults
+[SettingsManager] Settings file not found, using defaults: /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_partial/settings.txt
+[SettingsManager] Settings: Oblivion.ini applied 1 option(s) from /home/hirokikogarumai/.local/share/opencode/worktree/a81be0/304-equip/artifacts/run_20261219-112942_170053/tmp/oblivion_settings_manager_cases_50721425094552/ini_partial/Oblivion.ini
+[SettingsManager] SettingsManager initialized - Debug: ON, Lang: en
+[SettingsManager] SettingsManager cleaned up
+[ESMReader] Parsing ESM from memory: synthetic.esm (master=yes, 819 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 9 NPCs, 0 weapons, 0 quests, 0 dialogs (0 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=2 CLOT=0 INGR=0 ALCH=0 MISC=2 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for synthetic.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] Class references resolved for synthetic.esm: 2 links (1 unresolved), 2 classes available
+[ESMReader] Loading plugin from memory: synthetic.esm (819 bytes)
+[ESMReader] Parsing ESM from memory: synthetic.esm (master=yes, 819 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 9 NPCs, 0 weapons, 0 quests, 0 dialogs (0 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=2 CLOT=0 INGR=0 ALCH=0 MISC=2 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for synthetic.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] Class references resolved for synthetic.esm: 2 links (1 unresolved), 2 classes available
+[ESMReader] FormIDs remapped for synthetic.esm: 1 index(es)
+[ESMReader] Class references resolved for synthetic.esm: 2 links (1 unresolved), 2 classes available
+[ESMReader] Classes linked across plugins: 2
+[ESMReader] Plugin loaded from memory. Total: 1
+[ESMReader] Parsing ESM from memory: plugin.esp (master=no, 73 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 1 NPCs, 0 weapons, 0 quests, 0 dialogs (0 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for plugin.esp: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] Class references resolved for plugin.esp: 0 links (1 unresolved), 0 classes available
+[ESMReader] Class references resolved for plugin.esp: 1 links (0 unresolved), 0 classes available
+ the INI (0.2 ms)
+[SettingsManagerTests] PASS ... for gameplay too (0.2 ms)
+[SettingsManagerTests] PASS ... and for video (0.2 ms)
+[SettingsManagerTests] PASS setDebugMode() writes DEBUG_MODE alone (0.2 ms)
+[SettingsManagerTests] PASS setLanguage() adds LANGUAGE (0.3 ms)
+[SettingsManagerTests] PASS setVideoSettings() adds VIDEO_RESOLUTION_INDEX (0.8 ms)
+[SettingsManagerTests] PASS setAudioVolumes() writes all five AUDIO_ keys (0.7 ms)
+[SettingsManagerTests] PASS setAudioVolumes() leaves the gameplay keys to the INI (0.7 ms)
+[SettingsManagerTests] PASS the volume the player set survives a restart (0.9 ms)
+[SettingsManagerTests] PASS the gameplay options still come from the INI (0.9 ms)
+[SettingsManagerTests] PASS the one key the file spells is applied (0.3 ms)
+[SettingsManagerTests] PASS a key the file omits keeps the shipped default (0.3 ms)
+[SettingsManagerTests] PASS gameplay keeps its shipped defaults (0.3 ms)
+
+SettingsManager Test Results
+Total: 68 | Pass: 68 | Fail: 0
+
+--- SUITE: SettingsManagerTests ---
+SettingsManager Test Results
+Total: 68 | Pass: 68 | Fail: 0
+--- SUITE RESULT: SettingsManagerTests PASSED ---
+[MerchantTests] PASS ParseSyntheticEsm - ESMFile::parseFromMemory ok (0.0 ms)
+[MerchantTests] PASS AllNpcRecordsDecoded - npcs=9 (0.0 ms)
+[MerchantTests] PASS LoadSyntheticEsm - ESMManager::loadPluginFromMemory ok (0.0 ms)
+[MerchantTests] PASS NpcFullNameDecoded - Collected Goods (0.0 ms)
+[MerchantTests] PASS NpcCntoStockDecoded - cnto=4 (0.0 ms)
+[MerchantTests] PASS NpcBarterGoldDecoded - 120 (0.0 ms)
+[MerchantTests] PASS NpcCntoZeroCountDropped - cnto=1 (0.0 ms)
+[MerchantTests] PASS NpcCntoEmptyList - cnto=0 (0.0 ms)
+[MerchantTests] PASS NpcCnamReadAsFormId - classFormID=16384 (0.0 ms)
+[MerchantTests] PASS NpcClassNameResolvedFromClas - Warrior (0.0 ms)
+[MerchantTests] PASS NpcClassNameFallsBackToEditorID - TestOnlyEdid (0.0 ms)
+[MerchantTests] PASS NpcShortCnamKeptAsString - class=AB (0.0 ms)
+[MerchantTests] PASS NpcMissingClassKeepsFormId - classFormID=28672 (0.0 ms)
+[MerchantTests] PASS ParsePluginWithoutClas - plugin parsed (0.0 ms)
+[MerchantTests] PASS NpcClassUnresolvedWithoutMaster (0.0 ms)
+[MerchantTests] PASS NpcClassLinkedFromMasterFile - linked=1 (0.0 ms)
+[MerchantTests] PASS ItemIdFromFormID - 00003000 (0.0 ms)
+[MerchantTests] PASS ItemIdRoundTrip - 00002001 (0.0 ms)
+[MerchantTests] PASS ItemIdFromLowercaseHex - 0000200a (0.0 ms)
+[MerchantTests] PASS ItemIdEmptyRejected - empty -> 0 (0.0 ms)
+[MerchantTests] PASS ItemIdTooLongRejected - 9 digits -> 0 (0.0 ms)
+[MerchantTests] PASS ItemIdNonHexRejected - non hex -> 0 (0.0 ms)
+[MerchantTests] PASS ItemIdShortHexAccepted - F -> 0x0F (0.0 ms)
+[MerchantTests] PASS ResolveGoldRecord - name=Gold (0.0 ms)
+[MerchantTests] PASS ResolveNamedMisc - name=Test Apple value=5 (0.0 ms)
+[MerchantTests] PASS ResolveFallsBackToEditorId - name=TestGem (0.0 ms)
+[MerchantTests] PASS ResolveAbsentRecordIsPlaceholder - name=Item_00003000 (0.0 ms)
+[MerchantTests] PASS ResolveNullFormIDIsNoItem - formID=0 -> no item (0.0 ms)
+[MerchantTests] PASS NpcIsMerchantWithBarterGold - ACBS barterGold 250 (0.0 ms)
+[MerchantTests] PASS NpcIsNotMerchantWithoutGold - CNTO Gold 0, no ACBS (0.0 ms)
+[MerchantTests] PASS NpcIsMerchantWhenBarterGoldOnly - ACBS barterGold 120 (0.0 ms)
+[MerchantTests] PASS NpcIsNotMerchantWithCntoPurseOnly - bandit CNTO 250, no ACBS (0.0 ms)
+[MerchantTests] PASS NpcIsNotMerchantWhenAbsent - 0x0000BEEF (0.0 ms)
+[MerchantTests] PASS MissingNpcBuildsNothing - 0x0000BEEF -> null (0.0 ms)
+[MerchantTests] PASS MerchantBuiltFromNpc - built (0.0 ms)
+[MerchantTests] PASS MerchantShopNamePrefersFullName - Collected Goods (0.0 ms)
+[MerchantTests] PASS MerchantPurseFromBarterGold - 250.000000 (0.0 ms)
+[MerchantTests] PASS MerchantPursePrefersBarterGold - 120.000000 (0.0 ms)
+[MerchantTests] PASS MerchantPurseFallsBackToCnto - 250.000000 (0.0 ms)
+[MerchantTests] PASS MerchantStockIsCntoMinusGold - rows=3 (0.0 ms)
+[MerchantTests] PASS MerchantStockKeepsRecordData - apple row carries EDID/FULL and DATA (0.0 ms)
+[MerchantTests] PASS MerchantUnknownStockRow - placeholder row flagged (0.0 ms)
+[MerchantTests] PASS ShopNameFallsBackToEditorId - EdidOnlyTrader (0.0 ms)
+[MerchantTests] PASS ZeroCountGoldKeepsDefaultPurse - 5000.000000 (0.0 ms)
+[MerchantTests] PASS EmptyTraderKeepsDefaultPurse - 5000.000000 (0.0 ms)
+[MerchantTests] PASS PlayerGoldStackCreated - gold=1000 (0.0 ms)
+[MerchantTests] PASS BuySucceeds - gold=16 (0.0 ms)
+[MerchantTests] PASS BuyDebitsPlayerPurse - 984 (0.0 ms)
+[MerchantTests] PASS BuyCreditsMerchantPurse - 266.000000 (0.0 ms)
+[MerchantTests] PASS BuyAddsItemsToPlayer - qty=2 value=5 (0.0 ms)
+[MerchantTests] PASS BuyDecrementsStock - qty=1 (0.0 ms)
+[MerchantTests] PASS BuyLastUnitSucceeds - gold=8 (0.0 ms)
+[MerchantTests] PASS BuyLastUnitDropsStockRow - row removed (0.0 ms)
+[MerchantTests] PASS BuyLastUnitAddsToPlayer - 3 (0.0 ms)
+[MerchantTests] PASS BuyRejectedWithoutStock - row sold out (0.0 ms)
+[MerchantTests] PASS BuyRejectedForUnknownItemId - 976 (0.0 ms)
+[MerchantTests] PASS BuyRejectedForZeroCount - 976 (0.0 ms)
+[MerchantTests] PASS BuyHaggleOffsetFloorsAtBaseValue - gold=250 (0.0 ms)
+[MerchantTests] PASS BuyDiscountDebitsPlayerPurse - 726 (0.0 ms)
+[MerchantTests] PASS BuyHaggleNeverDropsBelowBaseValue - 100 -> 250.000000, 500 -> 250.000000 (0.0 ms)
+[MerchantTests] PASS BuyRejectedWithoutGold - 4 (0.0 ms)
+[MerchantTests] PASS BuyRejectionKeepsStock - purse=250.000000 (0.0 ms)
+[MerchantTests] PASS PurseMergesAcrossDeposits - rows=1 (0.0 ms)
+[MerchantTests] PASS BuyFromSplitPurseSucceeds - gold=16 (0.0 ms)
+[MerchantTests] PASS BuyFromSplitPurseLeavesNoGold - 0 (0.0 ms)
+[MerchantTests] PASS BuyFromSplitPurseAddsGoods - 2 (0.0 ms)
+[MerchantTests] PASS TradeGoldRejectsNonPositive - bad inputs never charge (0.0 ms)
+[MerchantTests] PASS TradeGoldNeverQuotesZeroForARealItem - 0.4 x 1 -> 1 (0.0 ms)
+[MerchantTests] PASS TradeGoldMultipliesAndRounds - 2.5 x 2 -> 5 (0.0 ms)
+[MerchantTests] PASS TradeGoldMatchesBuyCharge - quote=16 charge=16 (0.0 ms)
+[MerchantTests] PASS TradeGoldMatchesSellCredit - quote=152 credit=152 (0.0 ms)
+[MerchantTests] PASS BuyRefusalsExplainThemselves - out of stock: The merchant does not stock that (0.0 ms)
+[MerchantTests] PASS SellRefusalsExplainThemselves - unheld: You are not carrying that many (0.0 ms)
+[MerchantTests] PASS SuccessfulTradesClearReason - buy=8 sell=4 (0.0 ms)
+[MerchantTests] PASS SellShopBuilt - EmptyTrader (0.0 ms)
+[MerchantTests] PASS SellWholeStackSucceeds - gold=4 (0.0 ms)
+[MerchantTests] PASS SellCreditsPlayerPurse - 14 (0.0 ms)
+[MerchantTests] PASS SellDropsEmptiedSlot - rows=1 (0.0 ms)
+[MerchantTests] PASS SellDebitsMerchantPurse - 4996.000000 (0.0 ms)
+[MerchantTests] PASS SoldRowBuiltFromRecordValue - row rebuilt from the sold stack (0.0 ms)
+[MerchantTests] PASS SoldRowCostsBuyerFullValue - buy=5.000000 sell=4.000000 (0.0 ms)
+[MerchantTests] PASS SellPartOfStackSucceeds - gold=8 (0.0 ms)
+[MerchantTests] PASS SellPartOfStackKeepsRemainder - left=1 (0.0 ms)
+[MerchantTests] PASS SellPartOfStackCreditsPurse - 18 (0.0 ms)
+[MerchantTests] PASS SellMergesIntoStockedRow - qty=5 purse=242.000000 (0.0 ms)
+[MerchantTests] PASS SellRejectsGold - purse is not tradable (0.0 ms)
+[MerchantTests] PASS SellRejectsNullFormID - formID 0 (0.0 ms)
+[MerchantTests] PASS SellRejectsZeroCount - count 0 (0.0 ms)
+[MerchantTests] PASS SellRejectsShortStack - holds 1 (0.0 ms)
+[MerchantTests] PASS SellRejectsUnheldItem - holds no gem (0.0 ms)
+[MerchantTests] PASS SellRejectionKeepsPlayerPurse - 10 (0.0 ms)
+[MerchantTests] PASS SellRejectionLeavesShopStockEmpty - shop untouched (0.0 ms)
+[MerchantTests] PASS SellRejectedByBrokeMerchant - purse 1, price 4 (0.0 ms)
+[MerchantTests] PASS SellRejectionKeepsMerchantPurse - 1.000000 (0.0 ms)
+[MerchantTests] PASS SellRejectionKeepsPlayerItem - 1 (0.0 ms)
+[MerchantTests] PASS SellUsesCanonicalFormula - gold=152 (0.0 ms)
+[MerchantTests] PASS SellAppliesMercantileBonus - gold=250 (0.0 ms)
+[MerchantTests] PASS SellPriceClampsMercantile - 250 @ 100 and @ 900 both 100 (0.0 ms)
+[MerchantTests] PASS SellOfCheapItemPaysAtLeastOneGold - gold=1 (0.0 ms)
+[MerchantTests] PASS RoundTripTradesSucceed - sold for 4, bought for 8 (0[Inventory] Not enough items to remove (have: 3, need: 4)
+[Inventory] Item 8193 not found in inventory
+[Inventory] Not enough items to remove (have: 50, need: 51)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game saved to slot 92 (249 bytes payload)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 92
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 92
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game saved to slot 93 (174 bytes payload)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 93
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 92
+[QuestManager] Game saved to slot 93 (249 bytes payload)
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 93
+[SaveSlotManager] SaveSlotManager initialized with 0 used slots
+[AutoSave] AutoSave initialized (event-only mode)
+[QuestManager] SaveManager initialized (binary format v5)
+[QuestManager] Game loaded from slot 92
+.0 ms)
+[MerchantTests] PASS RoundTripPlayerPurseNet - 96 (0.0 ms)
+[MerchantTests] PASS RoundTripMerchantPurseNet - 5004.000000 (0.0 ms)
+[MerchantTests] PASS RoundTripReturnsItemWithRecordValue - value=5 (0.0 ms)
+[MerchantTests] PASS RoundTripEmptiesShopRow - row removed after the buy back (0.0 ms)
+[MerchantTests] PASS EmptyPlayerGoldIsZero - no rows (0.0 ms)
+[MerchantTests] PASS AddMergesEqualFormIDs - rows=1 (0.0 ms)
+[MerchantTests] PASS AddKeepsStackSizeInSync - qty=5 (0.0 ms)
+[MerchantTests] PASS CountPlayerItemMergesSlots - 5 (0.0 ms)
+[MerchantTests] PASS AddIgnoresNonPositiveCount - no rows (0.0 ms)
+[MerchantTests] PASS GoldStaysOneStack - rows=2 (0.0 ms)
+[MerchantTests] PASS RemovePartialKeepsSlot - 5 (0.0 ms)
+[MerchantTests] PASS RemoveKeepsStackSizeInSync - stackSize=3 (0.0 ms)
+[MerchantTests] PASS RemoveMoreThanCarriedFails - nothing taken (0.0 ms)
+[MerchantTests] PASS RemoveZeroFails - count 0 (0.0 ms)
+[MerchantTests] PASS RemoveUncarriedFails - holds no gem (0.0 ms)
+[MerchantTests] PASS RemoveWholeStackDropsSlot - rows=1 (0.0 ms)
+[MerchantTests] PASS SlotsAreAppended - rows=3 (0.0 ms)
+[MerchantTests] PASS RemovingARowLeavesTheOthersInPlace - rows=2 (0.0 ms)
+[MerchantTests] PASS RemoveWholeGoldStackDropsSlot - rows=1 (0.0 ms)
+[MerchantTests] PASS SplitPurseCountsAsOneStack - 100 (0.0 ms)
+[MerchantTests] PASS RemoveSpansSplitSlots - takes 50 of 100 (0.0 ms)
+[MerchantTests] PASS RemoveSpansSplitSlotsResult - rows=1 (0.0 ms)
+[MerchantTests] PASS RemoveMoreThanSplitTotalFails - nothing taken (0.0 ms)
+[MerchantTests] PASS RemoveWholeSplitTotalDropsEverySlot - rows=1 (0.0 ms)
+[MerchantTests] PASS GoldItemInfo - name=Gold (0.0 ms)
+[MerchantTests] PASS RefilledPurseStartsOnOneRow - rows=1 (0.0 ms)
+[MerchantTests] PASS RefilledPurseKeepsSingleRow - rows=1 (0.0 ms)
+
+--- SUITE: MerchantTests ---
+Merchant Test Results
+Total: 127 | Pass: 127 | Fail: 0
+--- SUITE RESULT: MerchantTests PASSED ---
+
+--- SUITE: MerchantPersistenceTests ---
+Merchant Persistence Test Results
+Total: 39 | Pass: 39 | Fail: 0
+--- SUITE RESULT: MerchantPersistenceTests PASSED ---
+========================================Phase 30 Integration Test SuiteAsset base: ========================================SKIPPED: assets not available (asset base '', missing '/meshes/characters/_1stperson/skeleton.nif')[PASS] SKIP_Assets_Unavailable (0.00 ms) SKIPPED: assets not available
+--- SUITE: Phase30IntegrationTest ---
+Phase 30 Integration Test Results
+================================
+[PASS] SKIP_Assets_Unavailable - SKIPPED: assets not available
+
+1/1 passed (0 failed)
+
+--- SUITE RESULT: Phase30IntegrationTest PASSED ---
+[LodBlockTests] PASS BlockNameGrammar - 15 names classified as expected (0 ms)
+[LodBlockTests] PASS BlockVertexPacking (0 ms)
+[LodBlockTests] PASS BlockPackingRejections (8 ms)
+[LodBlockTests] 0 landscape LOD files found, 0 sampled (limit 100)
+[LodBlockTests] PASS SKIP_Assets_Unavailable - SKIPPED: assets not available - extracted meshes\landscape\lod NIF files are required (set OBLIVION_LOD_NIF_DIR or OBLIVION_ASSET_BASE) (0 ms)
+
+--- SUITE: LodBlockTests ---
+LOD Block Test Results
+Total: 4 | Pass: 4 | Fail: 0
+--- SUITE RESULT: LodBlockTests PASSED ---
+[ObjectLodTests] Running object LOD invariant tests...
+[ObjectLodTests] PASS RejectsUndersizedBuffer (0.003654 ms)
+[ObjectLodTests] PASS RecordLayoutRoundTrip (0.007479 ms)
+[ObjectLodTests] PASS EofWalkAdoptsTrailingRecords (0.004411 ms)
+[ObjectLodTests] PASS PartialTailIsTrailingBytes (0.004243 ms)
+[ObjectLodTests] PASS InstanceCountBounds (0.683996 ms)
+[ObjectLodTests] PASS MalformedTailStopsWalk (0.005059 ms)
+[ObjectLodTests] PASS MultiRecordFile (0.015051 ms)
+[ObjectLodTests] PASS CellNameGrammar (0.004763 ms)
+[ObjectLodTests] PASS CellNameRejections (0.030283 ms)
+[ObjectLodTests] Completed: 9 passed, 0 failed
+
+--- SUITE: ObjectLodTests ---
+Object LOD Test Results
+Total: 9 | Pass: 9 | Fail: 0
+--- SUITE RESULT: ObjectLodTests PASSED ---
+[ConditionTests] Running condition system tests...
+[ConditionTests] PASS ConditionItem::parse layout (0.001238 ms)
+[ConditionTests] PASS compare_conditions ops 0-7 (0.000844 ms)
+[ConditionTests] PASS evaluate_single pass / hard fail (0.003746 ms)
+[ConditionTests] PASS runtime query failure maps to skip (0.001506 ms)
+[ConditionTests] PASS unknown function index skips without query (0.000944 ms)
+[ConditionTests] PASS swapped condition feeds compare_target as operand (0.00067 ms)
+[ConditionTests] PASS null param1 falls back to operand form id (0.000635 ms)
+[ConditionTests] PASS needs_ref function with null operand hard-fails (0.000525 ms)
+[ConditionTests] PASS uses_global sources right side from global_value (0.002044 ms)
+[ConditionTests] PASS GetDisposition greater ops fail as skip (0.001011 ms)
+[ConditionTests] PASS empty / null condition list passes (0.000352 ms)
+[ConditionTests] PASS AND list short-circuits on hard fail (0.002738 ms)
+[ConditionTests] PASS OR group passes via closing member (0.001011 ms)
+[ConditionTests] PASS OR group hard-fails when closer fails (0.000966 ms)
+[ConditionTests] PASS OR group of skipped items results in skip (0.000961 ms)
+[ConditionTests] PASS OR group skipped start with passing closer passes (0.001129 ms)
+[ConditionTests] PASS secondary list adopted once after primary (0.001354 ms)
+[ConditionTests] PASS context_override replaces compare target (0.000768 ms)
+[ConditionTests] PASS kCondFunctions table metadata (0.005778 ms)
+[ConditionTests] Completed: 19 passed, 0 failed
+
+--- SUITE: ConditionTests ---
+Condition System Test Results
+Total: 19 | Pass: 19 | Fail: 0
+--- SUITE RESULT: ConditionTests PASSED ---
+[AiPackageTests] Running AI package selection tests...
+[AiPackageTests] PASS first_match_scan_order (0.008362 ms)
+[AiPackageTests] PASS no_eligible_package_returns_nullptr (0.000857 ms)
+[AiPackageTests] PASS schedule_window_midnight_wrap (0.000159 ms)
+[AiPackageTests] PASS schedule_day_mask (0.0002 ms)
+[AiPackageTests] PASS schedule_zero_duration_point_window (0.000241 ms)
+[AiPackageTests] PASS disabled_schedule_always_matches (8.8e-05 ms)
+[AiPackageTests] PASS schedule_calendar_direct_and_wrap (0.000386 ms)
+[AiPackageTests] PASS schedule_dow_patterns (0.000624 ms)
+[AiPackageTests] PASS flag_predicates (0.002583 ms)
+[AiPackageTests] PASS ctda_target_formid (0.001935 ms)
+[AiPackageTests] PASS process_state_gate (0.000184 ms)
+[AiPackageTests] PASS ctda_and_pass_and_fail (0.002945 ms)
+[AiPackageTests] PASS ctda_skip_is_accepted (0.001585 ms)
+[AiPackageTests] PASS ctda_empty_list_passes (0.000842 ms)
+[AiPackageTests] PASS ctda_without_runtime_passes (0.000879 ms)
+[AiPackageTests] PASS chain_blocks_downstream_stage (0.002713 ms)
+[AiPackageTests] Completed: 16 passed, 0 failed
+
+--- SUITE: AiPackageTests ---
+AI Package Test Results
+Total: 16 | Pass: 16 | Fail: 0
+--- SUITE RESULT: AiPackageTests PASSED ---
+[BarterPriceTests] Running barter pricing known-value tests...
+[BarterPriceTests] PASS effective_skill_clamps (0.000552 ms)
+[BarterPriceTests] PASS buy_coefficient_known_values (0.00054 ms)
+[BarterPriceTests] PASS sell_coefficient_known_values (0.000141 ms)
+[BarterPriceTests] PASS disposition_term_truncates_toward_zero (8.6e-05 ms)
+[BarterPriceTests] PASS round_price_ceils (0.000464 ms)
+[BarterPriceTests] PASS stolen_discount_and_sentinel (9.4e-05 ms)
+[BarterPriceTests] PASS haggle_acceptance (9.7e-05 ms)
+[BarterPriceTests] PASS buy_price_defaults (0.000364 ms)
+[BarterPriceTests] PASS buy_price_haggle_floor (0.000147 ms)
+[BarterPriceTests] PASS sell_price_defaults (0.000146 ms)
+[BarterPriceTests] PASS sell_price_haggle_cap_and_skill_clamp (0.000212 ms)
+[BarterPriceTests] PASS buy_sell_spread (0.000197 ms)
+[BarterPriceTests] Completed: 12 passed, 0 failed
+[NPC] NPC defeated: ID=1000, Name=Tier 5 Actor
+[NPC] NPC defeated: ID=1000, Name=Tier 5 Actor
+[NPC] NPC resurrected: ID=1000, Name=Tier 5 Actor
+[DDSLoader] === Loading DDS file: tmp/dds_upload_tests_synthetic.dds ===
+[DDSLoader] DDS Info: 16x16, 1 mipmaps, format: 1
+[DDSLoader] DDS file loaded successfully (128 bytes)
+[DDSLoader] DDS texture cleaned up
+[DDSLoader] DDS texture cleaned up
+[DDSLoader] === Loading DDS file: tmp/dds_upload_tests_synthetic.dds ===
+[DDSLoader] DDS Info: 16x16, 1 mipmaps, format: 1
+[DDSLoader] DDS file loaded successfully (128 bytes)
+[DDSLoader] S3TC not supported by driver; using decompress path
+[DDSLoader] DDS texture cleaned up
+[DDSLoader] DDS texture cleaned up
+[DDSLoader] DDS texture cleaned up
+[DDSLoader] DDS texture cleaned up
+[DDSLoader] DDS texture cleaned up
+[ESMReader] Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs (85079 GRUPs)
+[ESMReader] ESM primary records: SCPT=2393 SPEL=1137 ENCH=1542 LVLI=2386 NAVM=0 ARMO=996 BOOK=887 FACT=476 RACE=15 CLAS=111 CLOT=604 INGR=173 ALCH=253 MISC=407 WRLD=84 ROAD=2
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] WATR colour fallback applied to 3 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[ESMReader] Opening ESM file: Oblivion.esm (master=yes)
+[ESMReader] TES4 header parsed. masters=0
+[ESMReader] ESM index built: 1167016 records, 41789 compressed, 85079 GRUPs
+[ESMReader]   Decoded 5000 records...
+[ESMReader]   Decoded 10000 records...
+[ESMReader]   Decoded 15000 records...
+[ESMReader]   Decoded 20000 records...
+[ESMReader]   Decoded 25000 records...
+[ESMReader]   Decoded 30000 records...
+[ESMReader]   Decoded 35000 records...
+[ESMReader]   Decoded 40000 records...
+[ESMReader]   Decoded 45000 records...
+[ESMReader]   Decoded 50000 records...
+[ESMReader]   Decoded 55000 records...
+[ESMReader]   Decoded 60000 records...
+[ESMReader]   Decoded 65000 records...
+[ESMReader]   Decoded 70000 records...
+[ESMReader]   Decoded 75000 records...
+[ESMReader]   Decoded 80000 records...
+[ESMReader]   Decoded 85000 records...
+[ESMReader]   Decoded 90000 records...
+[ESMReader]   Decoded 95000 records...
+[ESMReader]   Decoded 100000 records...
+[ESMReader]   Decoded 105000 records...
+[ESMReader]   Decoded 110000 records...
+[ESMReader]   Decoded 115000 records...
+[ESMReader]   Decoded 120000 records...
+[ESMReader]   Decoded 125000 records...
+[ESMReader]   Decoded 130000 records...
+[ESMReader]   Decoded 135000 records...
+[ESMReader]   Decoded 140000 records...
+[ESMReader]   Decoded 145000 records...
+[ESMReader]   Decoded 150000 records...
+[ESMReader]   Decoded 155000 records...
+[ESMReader]   Decoded 160000 records...
+[ESMReader]   Decoded 165000 records...
+[ESMReader]   Decoded 170000 records...
+[ESMReader]   Decoded 175000 records...
+[ESMReader]   Decoded 180000 records...
+[ESMReader]   Decoded 185000 records...
+[ESMReader]   Decoded 190000 records...
+[ESMReader]   Decoded 195000 records...
+[ESMReader]   Decoded 200000 records...
+[ESMReader]   Decoded 205000 records...
+[ESMReader]   Decoded 210000 records...
+[ESMReader]   Decoded 215000 records...
+[ESMReader]   Decoded 220000 records...
+[ESMReader]   Decoded 225000 records...
+[ESMReader]   Decoded 230000 records...
+[ESMReader]   Decoded 235000 records...
+[ESMReader]   Decoded 240000 records...
+[ESMReader]   Decoded 245000 records...
+[ESMReader]   Decoded 250000 records...
+[ESMReader]   Decoded 255000 records...
+[ESMReader]   Decoded 260000 records...
+[ESMReader]   Decoded 265000 records...
+[ESMReader]   Decoded 270000 records...
+[ESMReader]   Decoded 275000 records...
+[ESMReader]   Decoded 280000 records...
+[ESMReader]   Decoded 285000 records...
+[ESMReader]   Decoded 290000 records...
+[ESMReader]   Decoded 295000 records...
+[ESMReader]   Decoded 300000 records...
+[ESMReader]   Decoded 305000 records...
+[ESMReader]   Decoded 310000 records...
+[ESMReader]   Decoded 315000 records...
+[ESMReader]   Decoded 320000 records...
+[ESMReader]   Decoded 325000 records...
+[ESMReader]   Decoded 330000 records...
+[ESMReader]   Decoded 335000 records...
+[ESMReader]   Decoded 340000 records...
+[ESMReader]   Decoded 345000 records...
+[ESMReader]   Decoded 350000 records...
+[ESMReader]   Decoded 355000 records...
+[ESMReader]   Decoded 360000 records...
+[ESMReader]   Decoded 365000 records...
+[ESMReader]   Decoded 370000 records...
+[ESMReader]   Decoded 375000 records...
+[ESMReader]   Decoded 380000 records...
+[ESMReader]   Decoded 385000 records...
+[ESMReader]   Decoded 390000 records...
+[ESMReader]   Decoded 395000 records...
+[ESMReader]   Decoded 400000 records...
+[ESMReader]   Decoded 405000 records...
+[ESMReader]   Decoded 410000 records...
+[ESMReader]   Decoded 415000 records...
+[ESMReader]   Decoded 420000 records...
+[ESMReader]   Decoded 425000 records...
+[ESMReader]   Decoded 430000 records...
+[ESMReader]   Decoded 435000 records...
+[ESMReader]   Decoded 440000 records...
+[ESMReader]   Decoded 445000 records...
+[ESMReader]   Decoded 450000 records...
+[ESMReader]   Decoded 455000 records...
+[ESMReader]   Decoded 460000 records...
+[ESMReader]   Decoded 465000 records...
+[ESMReader]   Decoded 470000 records...
+[ESMReader]   Decoded 475000 records...
+[ESMReader]   Decoded 480000 records...
+[ESMReader]   Decoded 485000 records...
+[ESMReader]   Decoded 490000 records...
+[ESMReader]   Decoded 495000 records...
+[ESMReader]   Decoded 500000 records...
+[ESMReader]   Decoded 505000 records...
+[ESMReader]   Decoded 510000 records...
+[ESMReader]   Decoded 515000 records...
+[ESMReader]   Decoded 520000 records...
+[ESMReader]   Decoded 525000 records...
+[ESMReader]   Decoded 530000 records...
+[ESMReader]   Decoded 535000 records...
+[ESMReader]   Decoded 540000 records...
+[ESMReader]   Decoded 545000 records...
+[ESMReader]   Decoded 550000 records...
+[ESMReader]   Decoded 555000 records...
+[ESMReader]   Decoded 560000 records...
+[ESMReader]   Decoded 565000 records...
+[ESMReader]   Decoded 570000 records...
+[ESMReader]   Decoded 575000 records...
+[ESMReader]   Decoded 580000 records...
+[ESMReader]   Decoded 585000 records...
+[ESMReader]   Decoded 590000 records...
+[ESMReader]   Decoded 595000 records...
+[ESMReader]   Decoded 600000 records...
+[ESMReader]   Decoded 605000 records...
+[ESMReader]   Decoded 610000 records...
+[ESMReader]   Decoded 615000 records...
+[ESMReader]   Decoded 620000 records...
+[ESMReader]   Decoded 625000 records...
+[ESMReader]   Decoded 630000 records...
+[ESMReader]   Decoded 635000 records...
+[ESMReader]   Decoded 640000 records...
+[ESMReader]   Decoded 645000 records...
+[ESMReader]   Decoded 650000 records...
+[ESMReader]   Decoded 655000 records...
+[ESMReader]   Decoded 660000 records...
+[ESMReader]   Decoded 665000 records...
+[ESMReader]   Decoded 670000 records...
+[ESMReader]   Decoded 675000 records...
+[ESMReader]   Decoded 680000 records...
+[ESMReader]   Decoded 685000 records...
+[ESMReader]   Decoded 690000 records...
+[ESMReader]   Decoded 695000 records...
+[ESMReader]   Decoded 700000 records...
+[ESMReader]   Decoded 705000 records...
+[ESMReader]   Decoded 710000 records...
+[ESMReader]   Decoded 715000 records...
+[ESMReader]   Decoded 720000 records...
+[ESMReader]   Decoded 725000 records...
+[ESMReader]   Decoded 730000 records...
+[ESMReader]   Decoded 735000 records...
+[ESMReader]   Decoded 740000 records...
+[ESMReader]   Decoded 745000 records...
+[ESMReader]   Decoded 750000 records...
+[ESMReader]   Decoded 755000 records...
+[ESMReader]   Decoded 760000 records...
+[ESMReader]   Decoded 765000 records...
+[ESMReader]   Decoded 770000 records...
+[ESMReader]   Decoded 775000 records...
+[ESMReader]   Decoded 780000 records...
+[ESMReader]   Decoded 785000 records...
+[ESMReader]   Decoded 790000 records...
+[ESMReader]   Decoded 795000 records...
+[ESMReader]   Decoded 800000 records...
+[ESMReader]   Decoded 805000 records...
+[ESMReader]   Decoded 810000 records...
+[ESMReader]   Decoded 815000 records...
+[ESMReader]   Decoded 820000 records...
+[ESMReader]   Decoded 825000 records...
+[ESMReader]   Decoded 830000 records...
+[ESMReader]   Decoded 835000 records...
+[ESMReader]   Decoded 840000 records...
+[ESMReader]   Decoded 845000 records...
+[ESMReader]   Decoded 850000 records...
+[ESMReader]   Decoded 855000 records...
+[ESMReader]   Decoded 860000 records...
+[ESMReader]   Decoded 865000 records...
+[ESMReader]   Decoded 870000 records...
+[ESMReader]   Decoded 875000 records...
+[ESMReader]   Decoded 880000 records...
+[ESMReader]   Decoded 885000 records...
+[ESMReader]   Decoded 890000 records...
+[ESMReader]   Decoded 895000 records...
+[ESMReader]   Decoded 900000 records...
+[ESMReader]   Decoded 905000 records...
+[ESMReader]   Decoded 910000 records...
+[ESMReader]   Decoded 915000 records...
+[ESMReader]   Decoded 920000 records...
+[ESMReader]   Decoded 925000 records...
+[ESMReader]   Decoded 930000 records...
+[ESMReader]   Decoded 935000 records...
+[ESMReader]   Decoded 940000 records...
+[ESMReader]   Decoded 945000 records...
+[ESMReader]   Decoded 950000 records...
+[ESMReader]   Decoded 955000 records...
+[ESMReader]   Decoded 960000 records...
+[ESMReader]   Decoded 965000 records...
+[ESMReader]   Decoded 970000 records...
+[ESMReader]   Decoded 975000 records...
+[ESMReader]   Decoded 980000 records...
+[ESMReader]   Decoded 985000 records...
+[ESMReader]   Decoded 990000 records...
+[ESMReader]   Decoded 995000 records...
+[ESMReader]   Decoded 1000000 records...
+[ESMReader]   Decoded 1005000 records...
+[ESMReader]   Decoded 1010000 records...
+[ESMReader]   Decoded 1015000 records...
+[ESMReader]   Decoded 1020000 records...
+[ESMReader]   Decoded 1025000 records...
+[ESMReader]   Decoded 1030000 records...
+[ESMReader]   Decoded 1035000 records...
+[ESMReader]   Decoded 1040000 records...
+[ESMReader]   Decoded 1045000 records...
+[ESMReader]   Decoded 1050000 records...
+[ESMReader]   Decoded 1055000 records...
+[ESMReader]   Decoded 1060000 records...
+[ESMReader]   Decoded 1065000 records...
+[ESMReader]   Decoded 1070000 records...
+[ESMReader]   Decoded 1075000 records...
+[ESMReader]   Decoded 1080000 records...
+[ESMReader]   Decoded 1085000 records...
+[ESMReader]   Decoded 1090000 records...
+[ESMReader]   Decoded 1095000 records...
+[ESMReader]   Decoded 1100000 records...
+[ESMReader]   Decoded 1105000 records...
+[ESMReader]   Decoded 1110000 records...
+[ESMReader]   Decoded 1115000 records...
+[ESMReader]   Decoded 1120000 records...
+[ESMReader]   Decoded 1125000 records...
+[ESMReader]   Decoded 1130000 records...
+[ESMReader]   Decoded 1135000 records...
+[ESMReader]   Decoded 1140000 records...
+[ESMReader]   Decoded 1145000 records...
+[ESMReader]   Decoded 1150000 records...
+[ESMReader]   Decoded 1155000 records...
+[ESMReader]   Decoded 1160000 records...
+[ESMReader]   Decoded 1165000 records...
+[ESMReader] ESM file parsed: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs, 1029280 refs, 31823 terrains
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] ESM terrain: 31823 LAND records, 30789 with 33x33 heights, sample range -376.0 .. 512.0
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] FormIDs remapped for Oblivion.esm: 1 index(es)
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] AI packages linked across plugins: 12119
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[ESMReader] Classes linked across plugins: 2482
+[ESMReader] Plugin loaded. Total: 1
+[FactionManager] FactionManager initialized
+[InventoryManager] Quest 0x12345678: Stage changed from 0 to 10
+[QuestRecord] LockpickSystem initialized
+[QuestRecord] Started lockpick: lockId=414752 difficulty=2 tumblers=3
+[QuestRecord] Lockpick cancelled
+[QuestRecord] Lock 0x12345679 opened with key 0x0000ABCD
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[UIDrawHelper] Shader compile error: 
+[ESMReader] Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs (85079 GRUPs)
+[ESMReader] ESM primary records: SCPT=2393 SPEL=1137 ENCH=1542 LVLI=2386 NAVM=0 ARMO=996 BOOK=887 FACT=476 RACE=15 CLAS=111 CLOT=604 INGR=173 ALCH=253 MISC=407 WRLD=84 ROAD=2
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] WATR colour fallback applied to 3 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa
+[BSAReader]   Version: 0x67, Folders: 524, Files: 20182
+[BSAReader]   ArchiveFlags: 0x00000787, Compressed: YES
+[BSAReader]   FolderNameLength: 15924, FileNameLength: 396723
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (20182 files, compressed=yes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.egm (833664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.tri (366644 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egm (873984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.tri (413625 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.nif (122921 bytes)
+[NIFParser] === Starting NIF parse from buffer (122921 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=14, blockTypes=9
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 1 BSA archives
+[AssetManager] AssetManager cleanup complete
+[EquipmentManager] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+[EquipmentManager] unequip id=0x0004967B mask=0x8005 occupied=0x0000 equipped=0
+[EquipmentManager] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+[EquipmentManager] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+[EquipmentManager] equip id=0x00000064 mask=0x0200 occupied=0x0200 equipped=1 replaced=0x00000000
+[EquipmentManager] unequip id=0x00000064 mask=0x0001 occupied=0x0000 equipped=0
+[EquipmentManager] equip id=0x0004967B mask=0x8004 occupied=0x8004 equipped=1 replaced=0x00000000
+[EquipmentManager] equip id=0x00049673 mask=0xA000 occupied=0xA000 equipped=1 replaced=0x0004967B
+[EquipmentManager] unequip id=0x00049673 mask=0xA001 occupied=0x0000 equipped=0
+[EquipmentManager] equip id=0x00000011 mask=0x0004 occupied=0x0004 equipped=1 replaced=0x00000000
+[EquipmentManager] equip id=0x00000022 mask=0x2000 occupied=0x2004 equipped=2 replaced=0x00000000
+[EquipmentManager] equip id=0x00000033 mask=0x2004 occupied=0x2004 equipped=1 replaced=0x00000022
+[EquipmentManager] equip id=0x00000044 mask=0xFF3F occupied=0xFF3F equipped=1 replaced=0x00000000
+[EquipmentManager] equip id=0x00000045 mask=0x8000 occupied=0x8000 equipped=1 replaced=0x00000044
+[EquipmentManager] equip id=0x00000046 mask=0xFF3F occupied=0xFF3F equipped=1 replaced=0x00000045
+[EquipmentManager] unequip id=0x00000046 mask=0xFF3F occupied=0x0000 equipped=0
+[EquipmentManager] equip id=0x00000051 mask=0x0080 occupied=0x0080 equipped=1 replaced=0x00000000
+[EquipmentManager] equip id=0x00000052 mask=0x0080 occupied=0x00C0 equipped=2 replaced=0x00000000
+[EquipmentManager] equip id=0x00000053 mask=0x0080 occupied=0x00C0 equipped=2 replaced=0x00000051
+[EquipmentManager] equip id=0x00000054 mask=0x0040 occupied=0x00C0 equipped=2 replaced=0x00000052
+[EquipmentManager] unequip id=0x00000053 mask=0x0080 occupied=0x0040 equipped=1
+[EquipmentManager] equip id=0x00000055 mask=0x0040 occupied=0x00C0 equipped=2 replaced=0x00000000
+[EquipmentManager] equip id=0x00000056 mask=0x0004 occupied=0x0004 equipped=1 replaced=0x00000000
+[EquipmentManager] equip id=0x00000057 mask=0x0044 occupied=0x0044 equipped=2 replaced=0x00000000
+[RaceSexPanelTests] [PASS] init() succeeds
+[RaceSexPanelTests] [PASS] 118 items built
+[RaceSexPanelTests] [PASS] 21 pane ids match spec §2
+[RaceSexPanelTests] [PASS] per-page counts and type mix match spec §2
+[RaceSexPanelTests] [PASS] every item has id + label; slider user0 = id+1
+[RaceSexPanelTests] [PASS] +0x94 lookup resolves ids and user0 slots
+[RaceSexPanelTests] [PASS] Main six items (id 201-208) match spec §2 #1
+[RaceSexPanelTests] [PASS] distinctive labels present
+[RaceSexPanelTests] [PASS] descriptor state (spec §5) + widget null pre-instantiate
+[RaceSexPanelTests] [PASS] widgetForId(known id) returns that element's widget
+[RaceSexPanelTests] [PASS] widgetForId(unknown id) == nullptr
+[RaceSexPanelTests] [PASS] hitTest(Done rect)==DONE_ID and widgetForId(DONE_ID) is the Done widget
+[RaceSexPanelTests] [PASS] chain table walks to hub/leaf (spec §6.2)
+[RaceSexPanelTests] [PASS] family table walks 28 tab transitions (spec §6.3)
+[RaceSexPanelTests] [PASS] UISlider clamps setValue to [min,max]
+[RaceSexPanelTests] [PASS] UISlider stepValue moves by step (0.04) and clamps
+[RaceSexPanelTests] [PASS] UIToggle flips checked on operation
+[RaceSexPanelTests] [PASS] toggle: Gender (210) flips on tap (V-631-1b)
+[RaceSexPanelTests] [PASS] toggle: Eyes (204) is consumed, checked/index unchanged
+[RaceSexPanelTests] [PASS] toggle: index cyclers (204/211/214/215) do not flip (claims.md)
+[RaceSexPanelTests] [PASS] toggle: Gender flips the panel value (OFF=Male, ON=Female)
+[NpcManager] chargen commit: gender 0 -> 1
+[NpcManager] chargen commit applied: race=0x00000000 class=0x000230E6 hp=80/80 str=40 end=40 gender=1
+[RaceSexPanelTests] [PASS] chargen::commit writes Player::gender (V-631-1b)
+[NpcManager] chargen commit applied: race=0x00000000 class=0x000230E6 hp=80/80 str=40 end=40 gender=1
+[RaceSexPanelTests] [PASS] chargen::commit leaves gender alone when unchanged
+[RaceSexPanelTests] [PASS] Player defaults to CharactergenClass 0x230E6
+[NpcManager] chargen commit applied: race=0x00000000 class=0x00012345 hp=80/80 str=40 end=40 gender=0
+[RaceSexPanelTests] [PASS] chargen::commit carries classFormID
+[RaceSexPanelTests] [PASS] age value 0 shows 15
+[RaceSexPanelTests] [PASS] age value 1 shows 65
+[RaceSexPanelTests] [PASS] age value 0.5 shows 40
+[RaceSexPanelTests] [PASS] age clamps out-of-range input
+[ESMReader] Loading plugin from memory: attr.esm (139 bytes)
+[ESMReader] Parsing ESM from memory: attr.esm (master=yes, 139 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=1 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for attr.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] FormIDs remapped for attr.esm: 1 index(es)
+[ESMReader] Plugin loaded from memory. Total: 1
+[NpcManager] Race applied to player:  (skillBonuses=7, spells=0, attrs=ATTR)
+[NpcManager] chargen commit applied: race=0x00000010 class=0x000230E6 hp=12/12 str=1 end=6 gender=0
+[NpcManager] chargen commit: gender 0 -> 1
+[NpcManager] Race applied to player:  (skillBonuses=7, spells=0, attrs=ATTR)
+[NpcManager] chargen commit applied: race=0x00000010 class=0x000230E6 hp=32/32 str=11 end=16 gender=1
+[RaceSexPanelTests] [PASS] chargen::commit: gender-only change re-applies the ATTR row
+[RaceSexPanelTests] [PASS] handleClick: leaf Done -> Shape
+[RaceSexPanelTests] [PASS] handleClick: Main Done runs the commit flow
+[RaceSexPanelTests] [PASS] handleClick: family target -1 keeps page
+[RaceSexPanelTests] [PASS] handleClick: unmatched Done -> Main
+[RaceSexPanelTests] [PASS] handleClick(204 consumes / 207 unconsumed), page stays Main
+[RaceSexPanelTests] [PASS] done: unchanged name -> notify, no commit
+[RaceSexPanelTests] [PASS] done: name with a space -> notify, no commit
+[RaceSexPanelTests] [PASS] done: empty name -> notify, no commit
+[RaceSexPanelTests] [PASS] done: valid name -> confirm -> Yes commits
+[RaceSexPanelTests] [PASS] done: confirm No -> no commit
+[RaceSexPanelTests] [PASS] articleFor: vowel -> an, consonant -> a
+[RaceSexPanelTests] [PASS] race toggle: -1/+1 wrap at the ends
+[RaceSexPanelTests] [PASS] race: same as current -> no-op, different -> changed
+[RaceSexPanelTests] [PASS] race tap: left -1 / right +1, wrapping
+[RaceSexPanelTests] [PASS] handleClick(211): consumed, no page change, no cycle
+[RaceSexPanelTests] [PASS] index cyclers (204/214/215): left/right step and wrap, checked unchanged
+[RaceSexPanelTests] [PASS] index cycler display: 211 follows the race state, 214 the descriptor
+[RaceSexPanelTests] [PASS] range (#210): 215 Hair Color 0..15 wraps 15->0; 214 Style 0..0 with no race
+[RaceSexPanelTests] [PASS] range initial: setAvailableRaces seeds Style 0..2 / Eyes 0..4 (male)
+[RaceSexPanelTests] [PASS] range gender flip: Style 3 -> 2 (female), Eyes stays 5
+[RaceSexPanelTests] [PASS] range race change: Style/Eyes follow the race, index clamps 4 -> 1
+[RaceSexPanelTests] [PASS] range single-entry: Style 0..0 stays at index 0
+[RaceSexPanelTests] [PASS] range cycleRace: the ranges follow the cycled race
+[RaceSexPanelTests] [PASS] random/reset: sliderCount == 90
+[RaceSexPanelTests] [PASS] random: first click -> confirm once, values unchanged
+[RaceSexPanelTests] [PASS] random: Yes -> values change, page stays Face
+[RaceSexPanelTests] [PASS] random: second click -> no dialog, immediate change
+[RaceSexPanelTests] [PASS] random: flag set before the dialog (2nd click skips it)
+[RaceSexPanelTests] [PASS] random: No -> values unchanged, flag cleared
+[RaceSexPanelTests] [PASS] random: after No the next click asks again
+[RaceSexPanelTests] [PASS] random: 90 values in [0,1], fixed seed reproducible
+[RaceSexPanelTests] [PASS] random: user3 3-writes only on (Main,Age)/(Main,Complexion)
+[RaceSexPanelTests] [PASS] reset: Yes -> all 90 sliders 0.0, page stays Face
+[RaceSexPanelTests] [PASS] reset: Yes returns the Eyes index cycler to 0 (#199)
+[RaceSexPanelTests] [PASS] race: skill bonuses applied on the base
+[RaceSexPanelTests] [PASS] race: same race re-apply -> no double bonus / no dup spells
+[RaceSexPanelTests] [PASS] race: switch -> previous bonus/spells gone, new applied
+[RaceSexPanelTests] [PASS] race: 0xFF / out-of-window AV ignored
+[RaceSexPanelTests] [PASS] race: attributes/vitals revert to the base
+[RaceSexPanelTests] [PASS] race: ATTR present -> 8 attributes assigned (not added)
+[RaceSexPanelTests] [PASS] race: ATTR re-apply -> still 1..8 (no accumulation)
+[RaceSexPanelTests] [PASS] race: ATTR absent -> falls back to BASE_ATTRIBUTE
+[RaceSexPanelTests] [PASS] race: ATTR switch -> previous values gone (11..18 -> 1..8)
+[RaceSexPanelTests] [PASS] health: base Endurance 40 -> maxHealth 80
+[RaceSexPanelTests] [PASS] health: race ATTR Endurance 6 -> maxHealth 12
+[RaceSexPanelTests] [PASS] health: no ATTR -> maxHealth 80 (BASE_MAX_HEALTH)
+[RaceSexPanelTests] [PASS] health: Endurance 50 -> 30 refills health to the new max
+[RaceSexPanelTests] [PASS] health: re-apply -> maxHealth stays 12 (no growth)
+[RaceSexPanelTests] [PASS] health: Endurance 30 -> 50 raises maxHealth and health (60 -> 100)
+[RaceSexPanelTests] [PASS] health: refill=false clamps health to the new max (80 -> 40)
+[RaceSexPanelTests] [PASS] health: Endurance 0 and negative floor to maxHealth 0 / health 0
+[RaceSexPanelTests] [PASS] Player::isFemale maps gender 0/1
+[RaceSexPanelTests] [PASS] paneWidth: 500 without gutter, 460 with (Main/Shape/Nose)
+[RaceSexPanelTests] [PASS] elementIdAt: Main row 0/5
+[RaceSexPanelTests] [PASS] hitTest: row 0 -> first item id
+[RaceSexPanelTests] [PASS] hitTest: row == count -> -1
+[RaceSexPanelTests] [PASS] hitTest: scroll_rows 2 -> row 2
+[RaceSexPanelTests] [PASS] hitTest: y above scrolled viewport -> -1
+[RaceSexPanelTests] [PASS] hitTest: x >= pane_w -> -1 (gutter only with >6 items)
+[RaceSexPanelTests] [PASS] hitTest: Done rect -> 90
+[RaceSexPanelTests] [PASS] hitTest: outside Done rect -> not 90
+[RaceSexPanelTests] [PASS] hitTest: hidden panel -> -1
+[RaceSexPanelTests] [PASS] hitTestScreen: 1280x960 scale 1, origin (100,195)
+[RaceSexPanelTests] [PASS] hitTestScreen: 1920x1080 no x offset, origin (112.5,219.375)
+[RaceSexPanelTests] [PASS] canvasOriginX: 0 at 4:3 (1280x960) and 16:9 (1920x1080) (#237)
+[RaceSexPanelTests] [PASS] itemRectCanvas: item 0 y=0, item 5 y=465
+[RaceSexPanelTests] [PASS] itemRectCanvas: scroll=2 -> item 0 y=-186
+[RaceSexPanelTests] [PASS] itemRectDevice: 1280x960 item 0 (100,195,500,93), item 5 y=660
+[RaceSexPanelTests] [PASS] itemRectDevice: scroll=2 -> device y=9
+[RaceSexPanelTests] [PASS] itemRectDevice: 1920x1080 item 0 (112.5,219.375,562.5,104.625)
+[RaceSexPanelTests] [PASS] item width reflects paneWidth (500 Main / 460 Shape)
+[RaceSexPanelTests] [PASS] visibleRows = 6 (558/93 == race_scroll_bar.user8)
+[RaceSexPanelTests] [PASS] culling: scroll=0 keeps rows 0..5, hides row 6
+[RaceSexPanelTests] [PASS] culling: scroll=2 hides rows 0/1, keeps 2..7, hides 8
+[RaceSexPanelTests] [PASS] culling: non-current page is hidden
+[RaceSexPanelTests] [PASS] rowOfElement: Main Race=0, Complexion=5
+[RaceSexPanelTests] [PASS] doneRectDevice center -> hitTestScreen == 90
+[RaceSexPanelTests] [PASS] scrollBarRectDevice center -> hitTestScreen == -1 (gutter)
+[RaceSexPanelTests] [PASS] setScrollRows: count<=6 stays 0
+[RaceSexPanelTests] [PASS] setScrollRows: Shape clamps to [0,3]
+[RaceSexPanelTests] [PASS] setScrollRows: re-layout only on change
+[RaceSexPanelTests] [PASS] isScrollBarHit: bar centre captured
+[RaceSexPanelTests] [PASS] isScrollBarHit: a pane row is not the bar
+[RaceSexPanelTests] [PASS] isScrollBarHit: 6-item page has no bar
+[RaceSexPanelTests] [PASS] drag: +93px -> +1 row, back -> 0
+[RaceSexPanelTests] [PASS] drag: -93px -> -1 row
+[RaceSexPanelTests] [PASS] beginScrollDrag: off-bar -> false
+[RaceSexPanelTests] [PASS] drag: 1.125 scale (104.625px / 93px) -> +1
+[RaceSexPanelTests] [PASS] drag: half a row rounds away from zero (+1/-1)
+[RaceSexPanelTests] [PASS] drag re-culls rows
+[RaceSexPanelTests] [PASS] page switch resets scroll to 0
+[RaceSexPanelTests] [PASS] bar tap: captured, Done(90) not fired
+[RaceSexPanelTests] [PASS] setPlayerName stores the name
+[RaceSexPanelTests] [PASS] nameRectDevice: 1280x960 (137.5,130,425,30)
+[RaceSexPanelTests] [PASS] hitTest: race_name centre -> id 10
+[RaceSexPanelTests] [PASS] hitTest: just left of the race_name rect -> not the name
+[RaceSexPanelTests] [PASS] backgroundRectDevice: 1280x960 (70,110,560,740)
+[RaceSexPanelTests] [PASS] backgroundRectDevice: 1920x1080 (78.75,123.75,630,832.5)
+[RaceSexPanelTests] [PASS] backgroundRectDevice: 1920x1200 (87.5,137.5,700,925)
+[RaceSexPanelTests] [PASS] hasBackgroundSlices: default is false
+[RaceSexPanelTests] [PASS] hasBackgroundSlices: all non-zero -> true
+[RaceSexPanelTests] [PASS] hasBackgroundSlices: one zero -> false (fallback)
+[RaceSexPanelTests] [PASS] visibleRows defaults to 6 (user8)
+[RaceSexPanelTests] [PASS] setVisibleRows drives the culling
+[RaceSexPanelTests] [PASS] name input: a hidden panel is not active
+[RaceSexPanelTests] [PASS] handleClick(10): consumes, arms, and clears the name (0x5C2730)
+[RaceSexPanelTests] [PASS] handleClick(10) while armed and empty: inactive, still empty
+[RaceSexPanelTests] [PASS] handleClick(10) re-arm after an empty re-tap: arms and clears
+[RaceSexPanelTests] [PASS] handleClick(10) while armed: disarms, keeps the typed name
+[RaceSexPanelTests] [PASS] handleClick(10) after disarming: re-arms and clears
+[RaceSexPanelTests] [PASS] handleClick(other): disarms the name field
+[RaceSexPanelTests] [PASS] stepToggleFromTap: disarms the name field
+[RaceSexPanelTests] [PASS] cycleRaceFromTap: disarms the name field
+[RaceSexPanelTests] [PASS] setPlayerName updates playerName()
+[RaceSexPanelTests] [PASS] hidden panel: isNameInputActive() false even when armed
+[RaceSexPanelTests] [PASS] width clamp: 419 is accepted
+[RaceSexPanelTests] [PASS] width clamp: exactly 420 is accepted (the limit is inclusive)
+[RaceSexPanelTests] [PASS] width clamp: 421 is rejected, previous kept
+[RaceSexPanelTests] [PASS] width clamp: a rejected name keeps the field armed
+[RaceSexPanelTests] [PASS] width clamp: width 0 (font not loaded) accepts a non-empty name
+[RaceSexPanelTests] [PASS] caret: a disarmed field paints the name alone
+[RaceSexPanelTests] [PASS] caret: an armed field appends one caret at the end
+[RaceSexPanelTests] [PASS] caret: an armed empty field paints only the caret
+[RaceSexPanelTests] [PASS] caret: the caret is not part of the measured string
+[RaceSexPanelTests] [PASS] hitTest: a Text row returns -1 (non-interactive)
+[RaceSexPanelTests] [PASS] hitTest: the Toggle rows on the same page still hit
+[RaceSexPanelTests] [PASS] toggle arrows: default stays 0.8*row / centred / 0.6*h
+[RaceSexPanelTests] [PASS] toggle arrows: setArrowGeometry overrides exactly
+[RaceSexPanelTests] [PASS] arrow textures: default false
+[RaceSexPanelTests] [PASS] arrow textures: both set -> true
+[RaceSexPanelTests] [PASS] arrow textures: one zero -> false (quad fallback)
+[RaceSexPanelTests] [PASS] addChild: a child added after setScreenSize inherits the size
+[RaceSexPanelTests] [PASS] onScreenResize: an attached child follows a later resize
+[RaceSexPanelTests] [PASS] addChild: a grandchild inherits through the subtree
+
+--- SUITE: BarterPriceTests ---
+Barter Price Test Results
+Total: 12 | Pass: 12 | Fail: 0
+--- SUITE RESULT: BarterPriceTests PASSED ---
+
+--- SUITE: BlendSettingsTests ---
+11/11 passed
+--- SUITE RESULT: BlendSettingsTests PASSED ---
+
+--- SUITE: GmstStringTests ---
+11/11 passed
+--- SUITE RESULT: GmstStringTests PASSED ---
+
+--- SUITE: ScriptFnTests ---
+11/11 passed
+--- SUITE RESULT: ScriptFnTests PASSED ---
+
+--- SUITE: TopicResolveTests ---
+14/14 passed
+--- SUITE RESULT: TopicResolveTests PASSED ---
+  [PASS] SizeIs804 (0.00 ms) - sizeof=2052 expected=0x804
+  [PASS] InitSetsCtorBytes (0.00 ms)
+  [PASS] DoubleInitIdempotent (0.00 ms)
+  [PASS] DestroyClearsGlobal (0.00 ms)
+  [PASS] NullSafetyBeforeCreate (0.00 ms)
+  [PASS] LifecycleIsValid (0.00 ms)
+  [PASS] RecursionGuardRoundTrip (0.00 ms)
+  [PASS] PositionFloatsRoundTrip (0.00 ms)
+  [PASS] InCombatFlagByte (0.00 ms)
+  [PASS] DifficultyDefault (0.00 ms)
+  [PASS] TimeCounterIncrement (0.00 ms)
+  [PASS] DynamicBandRoundTrip (0.00 ms)
+  [PASS] DynamicBandOutOfRangeRejected (0.00 ms)
+  [PASS] ViewStateFlagDefaultThirdPerson (0.00 ms)
+  [PASS] ViewStateFlagRoundTrip (0.00 ms)
+
+--- SUITE: PlayerCharacterStateTests ---
+PlayerCharacterStateTests: 15 passed, 0 failed, 15 total
+--- SUITE RESULT: PlayerCharacterStateTests PASSED ---
+
+--- SUITE: DdsUploadTests ---
+DdsUploadTests: 3 passed, 0 failed
+--- SUITE RESULT: DdsUploadTests PASSED ---
+
+--- SUITE: EsmIntegrityTests ---
+ESM Integrity Test Results
+Total: 19 | Pass: 19 | Fail: 0
+--- SUITE RESULT: EsmIntegrityTests PASSED ---
+[EsmLayoutTests] finished in 31982.5 ms
+
+--- SUITE: EsmLayoutTests ---
+ESM Layout Test Results
+Total: 396 | Pass: 396 | Fail: 0
+--- SUITE RESULT: EsmLayoutTests PASSED ---
+[EsmBehaviorTests] finished in 9416.6 ms
+
+--- SUITE: EsmBehaviorTests ---
+ESM Behavior Test Results
+Total: 32 | Pass: 32 | Fail: 0
+--- SUITE RESULT: EsmBehaviorTests PASSED ---
+
+--- SUITE: UIButtonTests ---
+UIButtonTests: Total: 7 | Pass: 7 | Fail: 0
+--- SUITE RESULT: UIButtonTests PASSED ---
+
+--- SUITE: UIComponentTests ---
+UIComponentTests: Total: 4 | Pass: 4 | Fail: 0
+--- SUITE RESULT: UIComponentTests PASSED ---
+[FaceGenSidecarTests] finished in 31531.5 ms
+
+--- SUITE: FaceGenSidecarTests ---
+FaceGen Sidecar Test Results
+Total: 73 | Pass: 73 | Fail: 0
+--- SUITE RESULT: FaceGenSidecarTests PASSED ---
+[ArmorBipedTests] 87/88 passed
+
+--- SUITE: ArmorBipedTests ---
+Armor Biped Test Results
+Total: 88 | Pass: 87 | Fail: 1
+FAILED: 304 stored item keeps BMDT after equip
+--- SUITE RESULT: ArmorBipedTests FAILED ---
+
+--- SUITE: UISliderTests ---
+UISliderTests: Total: 5 | Pass: 5 | Fail: 0
+--- SUITE RESULT: UISliderTests PASSED ---
+
+--- SUITE: UIToggleTests ---
+UIToggleTests: Total: 2 | Pass: 2 | Fail: 0
+--- SUITE RESULT: UIToggleTests PASSED ---
+
+--- SUITE: RaceSexPanelTests ---
+RaceSexPanel Test Results
+Total: 164 | Pass: 164 | Fail: 0
+--- SUITE RESULT: RaceSexPanelTests PASSED ---
+
+=== HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive) ===
+::endgroup::
