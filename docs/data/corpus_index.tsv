@@ -73,6 +73,8 @@ v1016	tmp/re/v1016_opcode_semantics.md	部分確定	v1016 — SCPT 全走査の�
 v1018	tmp/re/v1018_blockbc_verdict.md	記録	v1018 — BlockB +0x34 と BlockC 密度の要否判定（#295 残差 (c)(d)、S2/S6/S7/head[1..8] には不要）	none		2026-12-19
 v1019	tmp/re/v1019_animation_design.md	部分確定	v1019 — アニメーション再生 実装設計メモ（v1011 段分解の app 現状差分・欠落段・最小受入）	none		2026-12-19
 v1021	tmp/re/v1021_coverage_recheck.md	記録	v1021 — 解析残量の再計測（v923 と同一分母）と人物関連内訳	none		2026-12-19
+v1025	tmp/re/v1025_racesexmenu.md	部分確定	v1025 — RaceSexMenu 三点の整理（#23 説明文・#24 Random/Reset・#27 tile 木実測の環境待ち）	none		2026-12-19
+v1026	tmp/re/v1026_loadingmenu_engine.md	部分確定	v1026 — LoadingMenu エンジン層の残点確定（#25: fPercentage 読み手・RefreshScreen・進捗供給・開閉・強制完了）	none		2026-12-19
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26
