@@ -2073,6 +2073,12 @@ void ESMFile::decodeClimate(const ESMRecord& rec) {
         clmt.moons = tnam->data[5];
     }
 
+    clmt.sunTexturePath = rec.getString("FNAM");
+    clmt.glareTexturePath = rec.getString("GNAM");
+    clmt.starsModelPath = rec.getString("MODL");
+    // MODB: 0x4BECF0 has no MODB branch (0x4BED55 compares only MODL), so
+    // the TESModel +0xC float is not read. Keep it unparsed per v1023.
+
     m_climates.push_back(std::move(clmt));
 }
 
@@ -3634,6 +3640,10 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         weather.editorID = rec.getString("EDID");
         weather.cloudTextureUpper = rec.getString("DNAM");
         weather.cloudTextureLower = rec.getString("CNAM");
+        weather.precipitationModelPath = rec.getString("MODL");
+        if (auto* modb = rec.findSubRecord("MODB"); modb && modb->size() >= 4) {
+            weather.precipitationBoundRadius = readF32(modb->data.data());
+        }
 
         // NAM0: 160 bytes, field-major. Oblivion stores 10 fields, each as
                 // 4 x uint32 (Sunrise, Day, Sunset, Night). Colours are packed
@@ -3691,6 +3701,12 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
                 weather.lightningColor[0] = d[12];
                 weather.lightningColor[1] = d[13];
                 weather.lightningColor[2] = d[14];
+            } else if (n >= 12) {
+                // v1023: the old 12-byte DATA layout leaves lightningColor
+                // (+0x54 word / +0x56 byte) filled with 0xFF.
+                weather.lightningColor[0] = 0xFF;
+                weather.lightningColor[1] = 0xFF;
+                weather.lightningColor[2] = 0xFF;
             }
         }
 

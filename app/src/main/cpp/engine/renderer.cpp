@@ -4532,7 +4532,9 @@ void Renderer::ensureScenarioBuilt() {
         // hardcoded fallbacks.
         if (skyWeatherSystem) {
             const int wthrApplied = skyWeatherSystem->loadFromESM(esmMgr.getAllWeathers());
-            LOGI("SkyWeatherSystem: %d WTHR records applied from ESM", wthrApplied);
+            skyWeatherSystem->loadClimatesFromESM(esmMgr.getAllClimates());
+            LOGI("SkyWeatherSystem: %d WTHR records applied from ESM (%zu CLMT)",
+                 wthrApplied, esmMgr.getAllClimates().size());
         }
 
         // Wire the ESM manager into the NPC manager so actors can be created
@@ -4565,6 +4567,47 @@ void Renderer::ensureScenarioBuilt() {
         worldManager->setCurrentWorldspace(mainWorldspace);
         LOGI("Loading %zu cells from ESM data (%zu worldspaces, main=0x%08X with %zu cells)",
              esmCells.size(), worldspaceCellCounts.size(), mainWorldspace, mainWorldspaceCells);
+
+        // v1023: select the main worldspace's climate (0 / absent -> engine
+        // DefaultClimate 0x0000015F) so the CLMT WLST transition drives the sky,
+        // and resolve the decoded WTHR MODL / CLMT MODL / CLMT GNAM assets.
+        if (skyWeatherSystem) {
+            uint32_t climateFormID = 0;
+            if (const auto* ws = esmMgr.findWorld(mainWorldspace)) {
+                climateFormID = ws->climateFormID;
+            }
+            if (climateFormID == 0) {
+                climateFormID = engine::SkyWeatherSystem::kDefaultClimateFormID;
+            }
+            const bool climateOk = skyWeatherSystem->setClimate(climateFormID);
+            size_t wthrModlPaths = 0, wthrModlFound = 0;
+            size_t clmtModlPaths = 0, clmtModlFound = 0;
+            size_t clmtGnamPaths = 0, clmtGnamFound = 0;
+            if (assetManager) {
+                for (const auto& w : esmMgr.getAllWeathers()) {
+                    if (w.precipitationModelPath.empty()) continue;
+                    ++wthrModlPaths;
+                    if (assetManager->fileExists(w.precipitationModelPath)) ++wthrModlFound;
+                }
+                for (const auto& c : esmMgr.getAllClimates()) {
+                    if (!c.starsModelPath.empty()) {
+                        ++clmtModlPaths;
+                        if (assetManager->fileExists(c.starsModelPath)) ++clmtModlFound;
+                    }
+                    if (!c.glareTexturePath.empty()) {
+                        ++clmtGnamPaths;
+                        if (assetManager->fileExists(c.glareTexturePath)) ++clmtGnamFound;
+                    }
+                }
+            }
+            LOGI("SkyWeatherSystem: climate 0x%08X %s weather=0x%08X MODB=%.2f "
+                 "WTHR_MODL=%zu/%zu CLMT_MODL=%zu/%zu CLMT_GNAM=%zu/%zu",
+                 climateFormID, climateOk ? "applied" : "missing",
+                 skyWeatherSystem->getWeatherFormID(),
+                 skyWeatherSystem->getCurrentPrecipitationBoundRadius(),
+                 wthrModlFound, wthrModlPaths, clmtModlFound, clmtModlPaths,
+                 clmtGnamFound, clmtGnamPaths);
+        }
 
         size_t interiorCells = 0;
         size_t otherWorldspaceCells = 0;
@@ -7330,9 +7373,15 @@ void Renderer::renderWater() {
         // WATR type or the record is too short.
         float waterColor[4] = {0.15f, 0.35f, 0.40f, 0.55f};
         float reflectionColor[3] = {0.55f, 0.67f, 0.78f};
-        if (cell->waterTypeFormID != 0 && assetManager) {
+        if (assetManager) {
             const auto& esmMgr = assetManager->getEsmManager();
-            const oblivion::WaterData* watr = esmMgr.findWater(cell->waterTypeFormID);
+            // v1023: cells without XCWT use the engine's DefaultWater record
+            // (formID 0x00000018, created in 0x44AC20). Resolve it through the
+            // same WATR lookup instead of keeping the hardcoded placeholder.
+            const oblivion::WaterData* watr = cell->waterTypeFormID != 0
+                ? esmMgr.findWater(cell->waterTypeFormID)
+                : nullptr;
+            if (!watr) watr = esmMgr.findWater(0x00000018);
             if (watr) {
                 waterColor[0] = watr->deepColor[0];
                 waterColor[1] = watr->deepColor[1];

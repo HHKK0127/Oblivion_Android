@@ -10,6 +10,7 @@
 // loadFromESM() consumes WTHR records, so the NAM0 field indices it indexes
 // with come from the ESM reader's WeatherData layout.
 #include "../assets/esm_reader.h"
+#include "../util/msvc_lcg.h"
 
 #define LOG_TAG_SKY "SkyWeather"
 #ifdef ENABLE_DEBUG_LOGS
@@ -136,6 +137,24 @@ public:
         // Initialize default weather states
         initWeatherPresets();
 
+        // v1023: a fresh init clears the CLMT/WTHR runtime tables and climate
+        // transition state. Renderer calls init() before loading ESM data, and
+        // host suites reuse the singleton across suites.
+        climateRecords_.clear();
+        weatherRecords_.clear();
+        climateActive_ = false;
+        activeClimateFormID_ = 0;
+        clmtCurrentWeatherID_ = 0;
+        clmtPreviousWeatherID_ = 0;
+        clmtCandidateWeatherID_ = 0;
+        clmtForcedWeatherID_ = 0;
+        clmtFlags_ = 0;
+        clmtCurrentTime_ = 0.0f;
+        clmtLastChangeTime_ = 0.0f;
+        clmtProgress_ = 1.0f;
+        clmtAccelBaseline_ = 0.0f;
+        fixedRoll_ = -1;
+
         // Set initial state
         currentWeather_ = weatherPresets_[static_cast<size_t>(WeatherType::CLEAR)];
         targetWeather_ = currentWeather_;
@@ -182,7 +201,13 @@ public:
         updateTimeOfDay();
 
         // Weather transition
-        if (transitionProgress_ < 1.0f) {
+        if (climateActive_) {
+            // v1023: CLMT/WTHR transition driven by game time (0x5422F0).
+            // progress is recomputed from the clock delta, not accumulated from
+            // dt, so timeScale/the console clock stays the single source.
+            updateClimateWeatherLocked();
+            interpolateWeather();
+        } else if (transitionProgress_ < 1.0f) {
             transitionProgress_ += dt / currentWeather_.transitionTime;
             transitionProgress_ = std::min(1.0f, transitionProgress_);
             interpolateWeather();
@@ -210,6 +235,20 @@ public:
 
     void setWeather(WeatherType type, float transitionTime = 30.0f) {
         std::lock_guard<std::mutex> lock(mutex_);
+        if (climateActive_) {
+            // v1023: a script console type maps onto the first loaded WTHR of
+            // that bucket and becomes the forced override (+0x1C). The natural
+            // CLMT transition (threshold + transDelta duration) still runs.
+            const uint32_t id = findWeatherIDForTypeLocked(type);
+            if (id != 0) {
+                clmtForcedWeatherID_ = id;
+                clmtCandidateWeatherID_ = id;
+                clmtFlags_ &= ~1u;
+                LOGI_SKY("Climate forced weather type %d -> 0x%08X",
+                         static_cast<int>(type), id);
+                return;
+            }
+        }
         // Snapshot the current state so the transition interpolates from a fixed
         // origin. Lerping currentWeather_ toward targetWeather_ in place would
         // converge geometrically and finish in a fraction of transitionTime.
@@ -223,6 +262,22 @@ public:
 
     void setWeatherImmediate(WeatherType type) {
         std::lock_guard<std::mutex> lock(mutex_);
+        if (climateActive_) {
+            const uint32_t id = findWeatherIDForTypeLocked(type);
+            if (id != 0) {
+                clmtForcedWeatherID_ = id;
+                clmtCandidateWeatherID_ = id;
+                clmtCurrentWeatherID_ = id;
+                clmtPreviousWeatherID_ = 0;
+                clmtProgress_ = 1.0f;
+                clmtCurrentTime_ = gameTime_;
+                clmtLastChangeTime_ = gameTime_;
+                clmtFlags_ &= ~(1u | 8u);
+                applyWeatherIDImmediateLocked(id);
+                updateSkyFromTimeOfDay();
+                return;
+            }
+        }
         currentWeather_ = weatherPresets_[static_cast<size_t>(type)];
         targetWeather_ = currentWeather_;
         startWeather_ = currentWeather_;
@@ -247,6 +302,10 @@ public:
         // Apply immediately rather than waiting for the next update(), so the
         // console's "settime" changes the world on the same frame it is typed.
         updateTimeOfDay();
+        if (climateActive_) {
+            updateClimateWeatherLocked();
+            interpolateWeather();
+        }
         updateSunPosition();
         updateMoonPosition();
         updateSkyFromTimeOfDay();
@@ -334,6 +393,11 @@ public:
     template <typename WeatherList>
     int loadFromESM(const WeatherList& weathers) {
         std::lock_guard<std::mutex> lock(mutex_);
+
+        // Keep the full records so the v1023 climate transition can read DATA
+        // transDelta and MODL/MODB/DNAM/CNAM for the selected weather.
+        weatherRecords_.clear();
+        for (const auto& w : weathers) weatherRecords_.push_back(w);
 
         int applied = 0;
         for (const auto& w : weathers) {
@@ -434,6 +498,169 @@ public:
         return src;
     }
 
+    // ========================================================================
+    // v1023: CLMT/WTHR runtime transition (0x4EECE0 / 0x5422F0 / 0x542F20)
+    // ========================================================================
+    static constexpr uint32_t kDefaultWeatherFormID = 0x0000015E;
+    static constexpr uint32_t kDefaultClimateFormID = 0x0000015F;
+    static constexpr float kWeatherTransMin = 0.01f;
+    static constexpr float kWeatherTransMax = 0.99f;
+    static constexpr float kWeatherTransAccel = 4.0f;
+
+    // 0x5422F0 interval: 1.0 + (255 - volatility) * 22.0 / 255 (hours).
+    static float selectionIntervalHours(uint8_t volatility) {
+        return 1.0f + static_cast<float>(255u - volatility) * 22.0f * (1.0f / 255.0f);
+    }
+
+    // 0x5422F0 progress:
+    // deltaHours / (fWeatherTransMin + transDelta/255 * (Max - Min))
+    static float transitionProgressHours(float deltaHours, uint8_t transDelta) {
+        const float span = kWeatherTransMin +
+            (static_cast<float>(transDelta) * (1.0f / 255.0f)) *
+                (kWeatherTransMax - kWeatherTransMin);
+        return span > 0.0f ? deltaHours / span : 0.0f;
+    }
+
+    // flag bit3 acceleration:
+    // (fWeatherTransAccel + 1) * (progress - f4) + f4
+    static float applyAcceleration(float progress, float baseline) {
+        return (kWeatherTransAccel + 1.0f) * (progress - baseline) + baseline;
+    }
+
+    // 0x4EECE0 weighted pick: upper = lower + chance per node, roll = rand %
+    // sum, select the node with lower <= roll < upper (the original compares
+    // roll against the inclusive upper edge of the same partition). Sum 0
+    // returns 0; 0x5422F0 then substitutes DefaultWeather 0x0000015E.
+    static uint32_t pickWeatherFormID(const oblivion::ClimateData& climate,
+                                      uint32_t randRoll) {
+        uint32_t total = 0;
+        for (const auto& entry : climate.weathers) {
+            total += static_cast<uint32_t>(entry.chance);
+        }
+        if (total == 0) return 0;
+        const uint32_t roll = randRoll % total;
+        uint32_t lower = 0;
+        for (const auto& entry : climate.weathers) {
+            const uint32_t chance = static_cast<uint32_t>(entry.chance);
+            const uint32_t upper = lower + chance;
+            if (roll >= lower && roll < upper) return entry.weatherFormID;
+            lower = upper;
+        }
+        return 0;
+    }
+
+    void loadClimatesFromESM(const std::vector<oblivion::ClimateData>& climates) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        climateRecords_ = climates;
+        LOGI_SKY("SkyWeatherSystem: loaded %zu CLMT records", climateRecords_.size());
+    }
+
+    // Apply a climate (0 selects DefaultClimate 0x0000015F). This resets the
+    // transition state and performs the initial weighted pick immediately.
+    bool setClimate(uint32_t climateFormID) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (climateFormID == 0) climateFormID = kDefaultClimateFormID;
+        const oblivion::ClimateData* climate = findClimateRecordLocked(climateFormID);
+        if (!climate) return false;
+        climateActive_ = true;
+        activeClimateFormID_ = climateFormID;
+        clmtCurrentWeatherID_ = 0;
+        clmtPreviousWeatherID_ = 0;
+        clmtCandidateWeatherID_ = 0;
+        clmtForcedWeatherID_ = 0;
+        clmtFlags_ = 0;
+        clmtCurrentTime_ = gameTime_;
+        clmtLastChangeTime_ = gameTime_;
+        clmtProgress_ = 1.0f;
+        clmtAccelBaseline_ = 0.0f;
+        uint32_t picked = pickWeatherFormID(*climate, nextRollLocked());
+        if (picked == 0) picked = kDefaultWeatherFormID;
+        clmtCandidateWeatherID_ = picked;
+        clmtCurrentWeatherID_ = picked;
+        applyWeatherIDImmediateLocked(picked);
+        updateSkyFromTimeOfDay();
+        LOGI_SKY("Climate 0x%08X applied (weather 0x%08X)",
+                 climateFormID, picked);
+        return true;
+    }
+
+    bool isClimateActive() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return climateActive_;
+    }
+    uint32_t getCurrentClimateFormID() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return activeClimateFormID_;
+    }
+    uint32_t getWeatherFormID() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return climateActive_ ? clmtCurrentWeatherID_ : 0;
+    }
+    uint32_t getPreviousWeatherFormID() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return climateActive_ ? clmtPreviousWeatherID_ : 0;
+    }
+    uint32_t getCandidateWeatherFormID() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return climateActive_ ? clmtCandidateWeatherID_ : 0;
+    }
+    uint32_t getForcedWeatherFormID() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return climateActive_ ? clmtForcedWeatherID_ : 0;
+    }
+    float getWeatherTransitionProgress() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return climateActive_ ? clmtProgress_ : transitionProgress_;
+    }
+
+    // Host-test / console hooks. fixedRoll >= 0 replaces Rand() for selection
+    // (so a test can pin which WLST slot wins); -1 uses the MSVC LCG stream.
+    void setRollSource(int64_t fixedRoll) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        fixedRoll_ = fixedRoll;
+    }
+    void setForcedWeather(uint32_t weatherFormID) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        clmtForcedWeatherID_ = weatherFormID;
+    }
+    void requestWeather(uint32_t weatherFormID) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        clmtCandidateWeatherID_ = weatherFormID;
+    }
+    void setWeatherAcceleration(bool enabled, float baseline = 0.0f) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (enabled) clmtFlags_ |= 8u;
+        else clmtFlags_ &= ~8u;
+        clmtAccelBaseline_ = baseline;
+    }
+
+    // Resolved MODL/MODB/GNAM assets for the active weather/climate.
+    std::string getCurrentPrecipitationModelPath() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto* rec = findWeatherRecordLocked(clmtCurrentWeatherID_);
+        return rec ? rec->precipitationModelPath : std::string();
+    }
+    float getCurrentPrecipitationBoundRadius() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto* rec = findWeatherRecordLocked(clmtCurrentWeatherID_);
+        return rec ? rec->precipitationBoundRadius : 0.0f;
+    }
+    std::string getActiveStarsModelPath() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto* rec = findClimateRecordLocked(activeClimateFormID_);
+        return rec ? rec->starsModelPath : std::string();
+    }
+    std::string getActiveSunTexturePath() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto* rec = findClimateRecordLocked(activeClimateFormID_);
+        return rec ? rec->sunTexturePath : std::string();
+    }
+    std::string getActiveGlareTexturePath() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto* rec = findClimateRecordLocked(activeClimateFormID_);
+        return rec ? rec->glareTexturePath : std::string();
+    }
+
 private:
     SkyWeatherSystem() = default;
 
@@ -457,7 +684,168 @@ private:
     // Fraction of the day's light reaching the ground: 1 at noon, 0 after dark.
     float daylight_ = 1.0f;
 
+    // v1023 CLMT/WTHR runtime state (mirrors Sky weather manager fields:
+    // +0x10 current, +0x14 previous, +0x18 candidate, +0x1C forced,
+    // +0xD0 clock, +0xD4 last change, +0xD8 progress, +0xFC flags, +0xF4 accel base).
+    std::vector<oblivion::WeatherData> weatherRecords_;
+    std::vector<oblivion::ClimateData> climateRecords_;
+    bool climateActive_ = false;
+    uint32_t activeClimateFormID_ = 0;
+    uint32_t clmtCurrentWeatherID_ = 0;
+    uint32_t clmtPreviousWeatherID_ = 0;
+    uint32_t clmtCandidateWeatherID_ = 0;
+    uint32_t clmtForcedWeatherID_ = 0;
+    uint32_t clmtFlags_ = 0;
+    float clmtCurrentTime_ = 0.0f;
+    float clmtLastChangeTime_ = 0.0f;
+    float clmtProgress_ = 1.0f;
+    float clmtAccelBaseline_ = 0.0f;
+    int64_t fixedRoll_ = -1;
+
     mutable std::mutex mutex_;
+
+    const oblivion::WeatherData* findWeatherRecordLocked(uint32_t formID) const {
+        if (formID == 0) return nullptr;
+        for (const auto& w : weatherRecords_) {
+            if (w.formID == formID) return &w;
+        }
+        return nullptr;
+    }
+
+    const oblivion::ClimateData* findClimateRecordLocked(uint32_t formID) const {
+        if (formID == 0) return nullptr;
+        for (const auto& c : climateRecords_) {
+            if (c.formID == formID) return &c;
+        }
+        return nullptr;
+    }
+
+    uint32_t nextRollLocked() const {
+        if (fixedRoll_ >= 0) return static_cast<uint32_t>(fixedRoll_);
+        return static_cast<uint32_t>(oblivion::rng::rand());
+    }
+
+    // Clock delta with the 24-hour wrap used by 0x5422F0 (+24 if last > now).
+    static float wrapTimeDelta(float now, float last) {
+        float d = now - last;
+        if (d < 0.0f) d += 24.0f;
+        return d;
+    }
+
+    WeatherType weatherTypeForRecordLocked(uint32_t formID) const {
+        const oblivion::WeatherData* rec = findWeatherRecordLocked(formID);
+        if (!rec) return WeatherType::COUNT;
+        return classifyWeather(rec->editorID);
+    }
+
+    uint32_t findWeatherIDForTypeLocked(WeatherType type) const {
+        for (const auto& w : weatherRecords_) {
+            if (classifyWeather(w.editorID) == type) return w.formID;
+        }
+        return 0;
+    }
+
+    void applyWeatherIDImmediateLocked(uint32_t formID) {
+        const WeatherType type = weatherTypeForRecordLocked(formID);
+        if (type != WeatherType::COUNT) {
+            currentWeather_ = weatherPresets_[static_cast<size_t>(type)];
+            currentWeather_.type = type;
+        }
+        startWeather_ = currentWeather_;
+        targetWeather_ = currentWeather_;
+        transitionProgress_ = 1.0f;
+    }
+
+    // Called when 0x5422F0 swaps +0x10 to a new weather. previous == 0 means
+    // snap (flag bit4 / first application), otherwise ramp from the current sky.
+    void beginClimateVisualTransitionLocked(uint32_t previousID, uint32_t newID) {
+        if (previousID == 0) {
+            applyWeatherIDImmediateLocked(newID);
+            return;
+        }
+        const WeatherType prevType = weatherTypeForRecordLocked(previousID);
+        startWeather_ = currentWeather_;
+        if (prevType != WeatherType::COUNT) startWeather_.type = prevType;
+        const WeatherType newType = weatherTypeForRecordLocked(newID);
+        if (newType != WeatherType::COUNT) {
+            targetWeather_ = weatherPresets_[static_cast<size_t>(newType)];
+            targetWeather_.type = newType;
+        } else {
+            targetWeather_ = startWeather_;
+        }
+        transitionProgress_ = 0.0f;
+    }
+
+    // 0x5422F0 weather selection and transition progress.
+    void updateClimateWeatherLocked() {
+        const oblivion::ClimateData* climate = findClimateRecordLocked(activeClimateFormID_);
+        if (!climate) return;
+        clmtCurrentTime_ = gameTime_;
+
+        // Re-roll condition (0x542302..0x542370): reroll unless we already have
+        // a candidate, flag bit0 is clear, and the elapsed time has not passed
+        // the volatility-derived threshold while no transition is in flight.
+        bool reroll = true;
+        if ((clmtFlags_ & 1u) == 0 && clmtCandidateWeatherID_ != 0) {
+            const float delta = wrapTimeDelta(clmtCurrentTime_, clmtLastChangeTime_);
+            const float threshold = selectionIntervalHours(climate->volatility);
+            if (!(threshold < delta && clmtPreviousWeatherID_ == 0)) {
+                reroll = false;
+            }
+        }
+        if (reroll) {
+            uint32_t picked = pickWeatherFormID(*climate, nextRollLocked());
+            if (picked == 0) picked = kDefaultWeatherFormID;
+            clmtCandidateWeatherID_ = picked;
+        }
+
+        // Desired = forced override (+0x1C) else candidate (+0x18).
+        const uint32_t desired = clmtForcedWeatherID_ != 0
+                                     ? clmtForcedWeatherID_
+                                     : clmtCandidateWeatherID_;
+
+        if (desired == 0 ||
+            (clmtPreviousWeatherID_ != 0 && (clmtFlags_ & 0x10u) == 0) ||
+            desired == clmtCurrentWeatherID_) {
+            clmtFlags_ &= ~1u;
+        } else {
+            if ((clmtFlags_ & 0x10u) == 0) {
+                clmtPreviousWeatherID_ = clmtCurrentWeatherID_;
+            } else {
+                clmtPreviousWeatherID_ = 0;  // snap
+            }
+            clmtCurrentWeatherID_ = desired;
+            clmtLastChangeTime_ = clmtCurrentTime_;
+            clmtFlags_ |= 1u;
+            beginClimateVisualTransitionLocked(clmtPreviousWeatherID_,
+                                               clmtCurrentWeatherID_);
+        }
+
+        float progress;
+        if (clmtCurrentWeatherID_ == 0) {
+            progress = 0.0f;
+        } else if (clmtPreviousWeatherID_ == 0) {
+            progress = 1.0f;
+        } else {
+            const float delta = wrapTimeDelta(clmtCurrentTime_, clmtLastChangeTime_);
+            uint8_t transDelta = 0;
+            if (const auto* rec = findWeatherRecordLocked(clmtCurrentWeatherID_)) {
+                transDelta = rec->transDelta;
+            }
+            progress = transitionProgressHours(delta, transDelta);
+        }
+        if (clmtFlags_ & 8u) {
+            progress = applyAcceleration(progress, clmtAccelBaseline_);
+        }
+        if (progress > 1.0f) {
+            clmtFlags_ &= ~8u;
+            progress = 1.0f;
+            clmtPreviousWeatherID_ = 0;
+            clmtAccelBaseline_ = 0.0f;
+        }
+        clmtProgress_ = progress;
+        transitionProgress_ = progress;
+    }
 
     void updateTimeOfDay() {
         if (gameTime_ >= 5.0f && gameTime_ < 7.0f)

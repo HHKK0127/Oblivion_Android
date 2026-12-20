@@ -271,6 +271,7 @@ SOURCES=(
   app/src/main/cpp/tests/clas_decode_tests.cpp
   app/src/main/cpp/tests/race_decode_tests.cpp
   app/src/main/cpp/tests/weather_transition_tests.cpp
+  app/src/main/cpp/tests/weather_water_v1023_tests.cpp
   app/src/main/cpp/tests/interior_cell_tests.cpp
   app/src/main/cpp/tests/gamestate_report_tests.cpp
   app/src/main/cpp/tests/asset_path_tests.cpp

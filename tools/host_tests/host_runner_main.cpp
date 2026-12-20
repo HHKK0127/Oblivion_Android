@@ -13,6 +13,7 @@
 #include "tests/clas_decode_tests.h"
 #include "tests/race_decode_tests.h"
 #include "tests/weather_transition_tests.h"
+#include "tests/weather_water_v1023_tests.h"
 #include "tests/interior_cell_tests.h"
 #include "tests/gamestate_report_tests.h"
 #include "tests/asset_path_tests.h"
@@ -143,6 +144,11 @@ int main() {
         WeatherTransitionTests t;
         const bool ok = t.runAllTests();
         runSuite("WeatherTransitionTests", ok, t.getSummary(), failed);
+    }
+    {
+        WeatherWaterV1023Tests t;
+        const bool ok = t.runAllTests();
+        runSuite("WeatherWaterV1023Tests", ok, t.getSummary(), failed);
     }
     {
         InteriorCellTests t;

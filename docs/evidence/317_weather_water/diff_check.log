@@ -1,0 +1,3 @@
+$ git diff --check f17ddb0f..HEAD
+exit: 0
+output: (no output; measured after commit on 2026-12-20)

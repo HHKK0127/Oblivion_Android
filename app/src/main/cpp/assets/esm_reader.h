@@ -921,15 +921,22 @@ struct ClimateData {
     };
     std::vector<WeatherEntry> weathers;
     // TNAM 6 B (19/19): sunrise begin/end, sunset begin/end (10-minute units),
-    // volatility u8, moons bit flags (0x01 Masser, 0x02 Secunda).
+    // volatility u8, moon bits/phase u8. v1023 (0x5422F0 / 0x543200 / 0x53C5E0):
+    // bit7 (0x80) = Masser, bit6 (0x40) = Secunda, low 6 bits = moon phase
+    // period (TamrielClimate TNAM[5]=0xC3). The old 0x01/0x02 comment was wrong.
     uint8_t sunriseBegin = 0;
     uint8_t sunriseEnd = 0;
     uint8_t sunsetBegin = 0;
     uint8_t sunsetEnd = 0;
-    uint8_t volatility = 0;    // 0-100
-    uint8_t moons = 0;         // Bit flags: 0x01 = masser, 0x02 = secunda
-    // FNAM/GNAM sun & glare texture paths and MODL/MODB model data are not
-    // decoded yet (recorded in CLMT.md).
+    uint8_t volatility = 0;    // 0-255 (v1023 loader byte / 0x5422F0 threshold)
+    uint8_t moons = 0;         // bit7 Masser, bit6 Secunda, low6 phase period
+    // v1023 CLMT loader 0x4BECF0: FNAM (+0x38 TESTexture, sun), GNAM (+0x44
+    // TESTexture, sun glare), MODL (+0x18 TESModel, stars NIF). MODB is present
+    // in the ESM data (15/15, 0.0) but 0x4BECF0 has no MODB branch and never
+    // reads it, so it is intentionally not decoded here.
+    std::string sunTexturePath;    // FNAM
+    std::string glareTexturePath;  // GNAM
+    std::string starsModelPath;    // MODL
 };
 
 /// Region (REGN) data
@@ -1820,8 +1827,15 @@ struct WeatherSound {
 struct WeatherData {
     uint32_t formID = 0;
     std::string editorID;
+    // v1023 WTHR loader 0x4EDF20: DNAM = TESTexture +0x18 (upper cloud layer),
+    // CNAM = TESTexture +0x24 (lower cloud layer).
     std::string cloudTextureUpper;  // DNAM = upper cloud layer
     std::string cloudTextureLower;  // CNAM = lower cloud layer
+    // MODL = TESModel +0x30 (precipitation NIF, e.g. Sky\RainHeavy.NIF) and
+    // MODB = TESModel +0xC float bound radius (0x46DB98). All 7 corpus MODB
+    // values are 0.0.
+    std::string precipitationModelPath;   // MODL
+    float precipitationBoundRadius = 0.0f; // MODB
     // NAM0: 10 colour fields, each across the Sunrise/Day/Sunset/Night slots
     WeatherNam0Field nam0[NAM0_FIELD_COUNT];
     float fogDayNear = 0.0f;        // FNAM offset 0

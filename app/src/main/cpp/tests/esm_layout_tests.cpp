@@ -1536,6 +1536,55 @@ bool EsmLayoutTests::runAllTests() {
                    sew->volatility == 0 && sew->moons == 3,
                    std::to_string(sew->weathers.size()));
         }
+
+        // v1023: CLMT FNAM/GNAM/MODL decoded (MODB intentionally ignored by
+        // 0x4BECF0). 17 FNAM, 17 GNAM, 15 MODL in the shipped ESM.
+        size_t fnamCount = 0, gnamCount = 0, modlCount = 0;
+        const ClimateData* mq16 = nullptr;
+        const ClimateData* noStars = nullptr;
+        const ClimateData* tamrielClmt = nullptr;
+        const ClimateData* sigilClmt = nullptr;
+        for (const auto& c : climates) {
+            if (!c.sunTexturePath.empty()) fnamCount++;
+            if (!c.glareTexturePath.empty()) gnamCount++;
+            if (!c.starsModelPath.empty()) modlCount++;
+            if (c.formID == 0x0006BC8C) mq16 = &c;
+            if (c.formID == 0x00068F45) noStars = &c;
+            if (c.formID == 0x000688E2) tamrielClmt = &c;
+            if (c.formID == 0x000C099A) sigilClmt = &c;
+        }
+        record("CLMT FNAM/GNAM/MODL 17/17/15",
+               fnamCount == 17 && gnamCount == 17 && modlCount == 15,
+               std::to_string(fnamCount) + "/" + std::to_string(gnamCount) + "/" +
+                   std::to_string(modlCount));
+        record("CLMT 0x00044F57 SEWorldClimate FNAM/GNAM/MODL",
+               sew && sew->starsModelPath == "Sky\\SEStars.NIF" &&
+               sew->sunTexturePath == "Sky\\Sun.dds" &&
+               sew->glareTexturePath == "Sky\\SunGlare.dds",
+               sew ? sew->starsModelPath : "missing");
+        record("CLMT 0x0006BC8C MQ16Oblivionclimate Void assets",
+               mq16 && mq16->starsModelPath == "Sky\\Stars.nif" &&
+               mq16->sunTexturePath == "Sky\\Void.dds" &&
+               mq16->glareTexturePath == "Sky\\VoidGlare.dds",
+               mq16 ? mq16->sunTexturePath : "missing");
+        record("CLMT 0x00068F45 SEOrderedFringeClimate empty MODL",
+               noStars && noStars->starsModelPath.empty() &&
+               noStars->sunTexturePath == "Sky\\Sun.dds" &&
+               noStars->glareTexturePath == "Sky\\SunGlare.dds",
+               noStars ? noStars->starsModelPath : "missing");
+        record("CLMT 0x000688E2 TamrielClimate TNAM volatility 174 moons 0xC3",
+               tamrielClmt && tamrielClmt->volatility == 0xAE &&
+               tamrielClmt->moons == 0xC3 &&
+               tamrielClmt->sunriseBegin == 0x24 &&
+               tamrielClmt->sunriseEnd == 0x3C &&
+               tamrielClmt->sunsetBegin == 0x60 &&
+               tamrielClmt->sunsetEnd == 0x78,
+               tamrielClmt ? std::to_string(tamrielClmt->volatility) : "missing");
+        record("CLMT 0x000C099A ClimateSigil no FNAM/GNAM/MODL",
+               sigilClmt && sigilClmt->sunTexturePath.empty() &&
+               sigilClmt->glareTexturePath.empty() &&
+               sigilClmt->starsModelPath.empty(),
+               sigilClmt ? sigilClmt->starsModelPath : "missing");
     }
 
     // EYES (13) / HAIR (57): DATA 1 B flags; RACE HNAM/ENAM resolve fully.
@@ -1980,6 +2029,36 @@ bool EsmLayoutTests::runAllTests() {
                clear->sounds[0].formID == 0x00067748 &&
                clear->sounds[0].type == 2,
                clear ? std::to_string(clear->flags) : "missing");
+
+        // v1023: WTHR MODL (precipitation NIF) / MODB (TESModel +0xC float).
+        size_t wthrModlCount = 0, wthrModbNonZero = 0;
+        size_t dnamCount = 0, cnamCount = 0;
+        const WeatherData* thunder = nullptr;
+        const WeatherData* rain = nullptr;
+        const WeatherData* snow = nullptr;
+        for (const auto& w : weathers) {
+            if (!w.precipitationModelPath.empty()) {
+                wthrModlCount++;
+                if (w.precipitationBoundRadius != 0.0f) wthrModbNonZero++;
+            }
+            if (!w.cloudTextureUpper.empty()) dnamCount++;
+            if (!w.cloudTextureLower.empty()) cnamCount++;
+            if (w.formID == 0x00038EF1) thunder = &w;
+            if (w.formID == 0x00038EF2) rain = &w;
+            if (w.formID == 0x00038EED) snow = &w;
+        }
+        record("WTHR MODL 7 / MODB all 0.0",
+               wthrModlCount == 7 && wthrModbNonZero == 0,
+               std::to_string(wthrModlCount) + "/" + std::to_string(wthrModbNonZero));
+        record("WTHR DNAM/CNAM 35/36",
+               dnamCount == 35 && cnamCount == 36,
+               std::to_string(dnamCount) + "/" + std::to_string(cnamCount));
+        record("WTHR MODL RainHeavy/RainLight/Snow",
+               thunder && thunder->precipitationModelPath == "Sky\\RainHeavy.NIF" &&
+               thunder->precipitationBoundRadius == 0.0f &&
+               rain && rain->precipitationModelPath == "Sky\\RainLight.NIF" &&
+               snow && snow->precipitationModelPath == "Sky\\Snow.NIF",
+               thunder ? thunder->precipitationModelPath : "missing");
 
         const auto& roads = esm.getRoads();
         record("ROAD count 2", roads.size() == 2,
