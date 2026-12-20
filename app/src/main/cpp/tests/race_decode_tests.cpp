@@ -437,6 +437,12 @@ bool RaceDecodeTests::runAllTests() {
                spellList(*imperial));
         record("ImperialFlagsAfterAttr", imperial->flags == 1u,
                "flags=" + std::to_string(imperial->flags));
+        // V-664-3: level-1 starting health = 2 x Endurance (never a RACE field).
+        record("ImperialStartingHealth", imperial->startingHealthFor(false) == 80 &&
+                                             imperial->startingHealth == 0 &&
+                                             imperial->startingHealthFor(true) == 80,
+               std::to_string(imperial->startingHealthFor(false)) + "/" +
+                   std::to_string(imperial->startingHealthFor(true)));
         record("ImperialFaceGenF32Decode",
                imperial->hasFggs && imperial->hasFgga && imperial->hasFgts &&
                    imperial->fggs[0] == 0.5f && imperial->fggs[49] == -2.0f &&
@@ -453,6 +459,10 @@ bool RaceDecodeTests::runAllTests() {
                attrsOf(*argonian, false));
         record("ArgonianFemaleAttrs", attrsAre(*argonian, true, {40, 50, 40, 40, 40, 30, 30, 50}),
                attrsOf(*argonian, true));
+        record("ArgonianStartingHealth60",
+               argonian->startingHealthFor(false) == 60 &&
+                   argonian->startingHealthFor(true) == 60,
+               std::to_string(argonian->startingHealthFor(false)));
     } else {
         record("ArgonianFound", false, "missing");
     }
@@ -471,6 +481,12 @@ bool RaceDecodeTests::runAllTests() {
                spellList(*distinct));
         record("DistinctFlagsAfterAttr", distinct->flags == 1u,
                "flags=" + std::to_string(distinct->flags));
+        // Sex rows differ: male Endurance 6 -> 12, female Endurance 16 -> 32.
+        record("DistinctStartingHealthSexRows",
+               distinct->startingHealthFor(false) == 12 &&
+                   distinct->startingHealthFor(true) == 32,
+               std::to_string(distinct->startingHealthFor(false)) + "/" +
+                   std::to_string(distinct->startingHealthFor(true)));
         record("DistinctShortFggsNotDecoded", !distinct->hasFggs);
     } else {
         record("DistinctFound", false, "missing");
@@ -507,6 +523,9 @@ bool RaceDecodeTests::runAllTests() {
         record("NoAttrFemaleStaysDefault", attrsAllZero(*noAttr, true), attrsOf(*noAttr, true));
         record("NoAttrFullNameAfterAttr", noAttr->fullName == "NoAttr", noAttr->fullName);
         record("NoAttrDescAfterAttr", noAttr->description == "no-attr-desc", noAttr->description);
+        record("NoAttrStartingHealthZero",
+               noAttr->startingHealthFor(false) == 0 &&
+                   noAttr->startingHealthFor(true) == 0);
     } else {
         record("NoAttrFound", false, "missing");
     }

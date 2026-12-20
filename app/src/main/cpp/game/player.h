@@ -30,6 +30,13 @@ struct Player {
     // iClassCharactergenClass (0x230E6) at commit (v752); the port has no class
     // menu yet, so the default stays. #016 stage 1: field only, no gating.
     uint32_t classFormID = 0x230E6;
+    // RACE DATA +16..+31 physique multipliers for the player's sex (#016
+    // stage 2a): NpcManager::applyRaceToPlayer picks male/female from
+    // RaceData.maleHeight/femaleHeight and maleWeight/femaleWeight. 1.0 is
+    // neutral; a non-positive value is unset and falls back to 1.0 (a zero
+    // scale would collapse the body).
+    float raceHeight = 1.0f;
+    float raceWeight = 1.0f;
 
     // Position & Rotation
     glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f);
@@ -188,7 +195,7 @@ struct Player {
 
     // The race-derived inputs applyRace() needs, kept free of the ESM reader so
     // the pure logic stays host-testable; the owner (NpcManager) maps RaceData
-    // onto it. Health is not filled yet (V-664-3).
+    // onto it. Health is derived from Endurance (V-664-3) inside applyRace().
     struct RaceBonus {
         std::vector<std::pair<uint8_t, int8_t>> skillBonuses;  // AV 0x0C..0x20, bonus
         std::vector<uint32_t> spells;                          // SPLO formIDs
@@ -198,6 +205,12 @@ struct Player {
         // race without ATTR) leaves the BASE_ATTRIBUTE fallback in place.
         bool hasAttr = false;
         std::array<uint8_t, 8> attrs{};
+        // RACE DATA physique multipliers for the player's sex (#016 stage 2a).
+        // The owner picks the male/female row (height = maleHeight/femaleHeight,
+        // weight = maleWeight/femaleWeight); <= 0 is unset and applyRace()
+        // falls back to 1.0.
+        float height = 1.0f;
+        float weight = 1.0f;
     };
     // Revert to the chargen base, then apply the race. Idempotent: re-applying
     // the same race does not double a bonus, and a different race leaves nothing

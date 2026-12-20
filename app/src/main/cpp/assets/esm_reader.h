@@ -1224,7 +1224,14 @@ struct RaceData {
     bool hasFggs = false;
     bool hasFgga = false;
     bool hasFgts = false;
+    // V-664-3: RACE stores no starting-health field. Level-1 max health is
+    // 2 x Endurance (fPCBaseHealthMult 2.0), derived per sex from ATTR; the
+    // decoder leaves this at 0 and callers use startingHealthFor(). Kept for
+    // callers (ui_character_creation) that copy the derived value into it.
     uint32_t startingHealth = 0;
+    uint32_t startingHealthFor(bool female) const {
+        return static_cast<uint32_t>(attr(kEndurance, female)) * 2u;
+    }
     // HNAM / ENAM (RE v638): the race's hair and eye form IDs, each a 4-byte
     // array. Kept for #211, which applies the selected hair/eye to the actor.
     std::vector<uint32_t> hairFormIDs;

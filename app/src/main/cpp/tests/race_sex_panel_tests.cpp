@@ -12,6 +12,7 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -32,7 +33,11 @@ using ElemType = RaceSexPanel::ElemType;
 // of the same record/GRUP/sub builder (race_decode_tests.cpp has the second);
 // if the ESM record layout changes, update all of them. Extracting a shared
 // header is deliberately out of scope for this unit.
-std::vector<uint8_t> buildAttrRaceEsm(uint32_t formID) {
+std::vector<uint8_t> buildAttrRaceEsm(uint32_t formID,
+                                      float maleHeight = 0.0f,
+                                      float femaleHeight = 0.0f,
+                                      float maleWeight = 0.0f,
+                                      float femaleWeight = 0.0f) {
     auto u32 = [](std::vector<uint8_t>& v, uint32_t x) {
         v.push_back(static_cast<uint8_t>(x & 0xFF));
         v.push_back(static_cast<uint8_t>((x >> 8) & 0xFF));
@@ -57,6 +62,16 @@ std::vector<uint8_t> buildAttrRaceEsm(uint32_t formID) {
     {
         std::vector<uint8_t> data(36, 0);
         data[32] = 0x01;  // DATA flags bit0 = playable
+        // DATA +16..+31: male/female height/weight (RACE physique 4 floats).
+        const float physique[4] = {maleHeight, femaleHeight, maleWeight, femaleWeight};
+        for (int i = 0; i < 4; ++i) {
+            uint32_t bits = 0;
+            std::memcpy(&bits, &physique[i], sizeof(bits));
+            data[16 + i * 4 + 0] = static_cast<uint8_t>(bits & 0xFF);
+            data[16 + i * 4 + 1] = static_cast<uint8_t>((bits >> 8) & 0xFF);
+            data[16 + i * 4 + 2] = static_cast<uint8_t>((bits >> 16) & 0xFF);
+            data[16 + i * 4 + 3] = static_cast<uint8_t>((bits >> 24) & 0xFF);
+        }
         sub(payload, "DATA", data);
     }
 
@@ -610,6 +625,68 @@ bool RaceSexPanelTests::runAllTests() {
                maleRow && femaleRow && p.gender == 1,
                "maleRow=" + std::to_string(maleRow) +
                    " femaleRow=" + std::to_string(femaleRow));
+    }
+    {
+        // #016 stage 2a: RACE DATA +16..+31 4 floats (male/female height and
+        // weight) are selected by sex in applyRaceToPlayer. All four values are
+        // distinct so a swap or a missing field is visible.
+        oblivion::ESMManager esm;
+        std::vector<uint8_t> bytes =
+            buildAttrRaceEsm(0x00000011, 1.10f, 0.95f, 1.20f, 0.80f);
+        esm.loadPluginFromMemory("physique.esm", bytes.data(), bytes.size());
+
+        NpcManager npcMgr;
+        npcMgr.setESMManager(&esm);
+
+        Player p;
+        chargen::CommitInput inMale;
+        inMale.raceChanged = true;
+        inMale.raceFormID = 0x00000011;
+        inMale.gender = 0;  // Male -> maleHeight / maleWeight
+        chargen::commit(&npcMgr, p, inMale);
+        const bool maleOk = std::fabs(p.raceHeight - 1.10f) < 1e-5f &&
+                            std::fabs(p.raceWeight - 1.20f) < 1e-5f;
+
+        chargen::CommitInput inFemale;
+        inFemale.raceChanged = false;  // gender-only change must re-pick the rows
+        inFemale.gender = 1;           // Female -> femaleHeight / femaleWeight
+        chargen::commit(&npcMgr, p, inFemale);
+        const bool femaleOk = std::fabs(p.raceHeight - 0.95f) < 1e-5f &&
+                              std::fabs(p.raceWeight - 0.80f) < 1e-5f;
+        record("race physique: 4 floats applied by sex (M 1.10/1.20, F 0.95/0.80)",
+               maleOk && femaleOk,
+               "M=" + std::to_string(maleOk) + " F=" + std::to_string(femaleOk) +
+                   " now=" + std::to_string(p.raceHeight) + "/" +
+                   std::to_string(p.raceWeight));
+
+        // Re-applying the same race must not accumulate, and a zero value is
+        // "unset": fall back to 1.0 rather than collapsing the body scale.
+        Player z;
+        Player::RaceBonus zero;
+        zero.height = 0.0f;
+        zero.weight = 0.0f;
+        z.applyRace(zero);
+        record("race physique: zero/negative falls back to 1.0",
+               z.raceHeight == 1.0f && z.raceWeight == 1.0f,
+               "h=" + std::to_string(z.raceHeight) + " w=" + std::to_string(z.raceWeight));
+
+        Player::RaceBonus neg;
+        neg.height = -0.5f;
+        neg.weight = -2.0f;
+        z.applyRace(neg);
+        const bool negFallback = z.raceHeight == 1.0f && z.raceWeight == 1.0f;
+
+        Player::RaceBonus phys;
+        phys.height = 1.25f;
+        phys.weight = 0.75f;
+        z.applyRace(phys);
+        const bool applied = z.raceHeight == 1.25f && z.raceWeight == 0.75f;
+        z.applyRace(Player::RaceBonus{});  // no race -> revert to neutral 1.0
+        const bool reverted = z.raceHeight == 1.0f && z.raceWeight == 1.0f;
+        record("race physique: negative fallback / apply / base revert",
+               negFallback && applied && reverted,
+               "neg=" + std::to_string(negFallback) + " applied=" +
+                   std::to_string(applied) + " reverted=" + std::to_string(reverted));
     }
 
     // --- handleClick transition engine (spec §6; pure logic) ---

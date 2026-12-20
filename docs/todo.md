@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 6952e9e937e87713b2c5b37967613c0a60a644a7 -->
+<!-- hash: 363d7e19cdc3f1c968d30d3b64c0b083d0e14ff9 -->
 
 ## todo
 
@@ -289,6 +289,8 @@
 - [x] `      #322` 【実装・中〜長】L-b KF パーサ拡張（残 302 本・Python walker→app 型付き decode/FFI）
 - [x] `      #324` 【インフラ】T-7 原本アーティファクト md5/size 検証ゲート
   > 2026-12-20 T-7 commit d9b5342c で実装・master へ ff-merge・push 済み。実原本 3/3 一致、陰性対照 3 種と CI 相当ログは docs/evidence/t7_original_artifacts/、host suite ALL GREEN。.github/workflows/android.yml host-tests ジョブに OBLIVION_ALLOW_NO_REAL_DATA="1" が入っていることを確認済み。CI 緑を確認後に done にする。
+- [x] `      #329` 【RE・中】ESM decider 残 4 点を exe ローダ・消費命令で確定（LIGH 24B末尾 / CLAS flags幅 / Value符号 / RACE SNAM）
+  > v1028 解析・文書化を実施中。対象 EXE md5 cdd2f0c5eff198d4f26b7b5b54ce4930、ESM md5 1d276c84cbefb66cb420150801f49f3d。
 
 ## archived
 

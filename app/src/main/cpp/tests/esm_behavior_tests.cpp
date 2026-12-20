@@ -12,10 +12,13 @@
 #include "../game/crime_reputation_system.h"
 #include "../game/faction_manager.h"
 #include "../game/lockpick_system.h"
+#include "../game/npc_manager.h"
+#include "../game/player.h"
 #include "../quest/quest_flow_controller.h"
 #include "../util/msvc_lcg.h"
 
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -240,6 +243,32 @@ bool EsmBehaviorTests::runAllTests() {
     if (mgr.getAllLeveledLists().empty() || mgr.getAllQuests().empty()) {
         record("ESM manager has data", false);
         return getFailCount() == 0;
+    }
+
+    // ---- RACE physique 4 floats: real ESM pin through applyRaceToPlayer ----
+    {
+        NpcManager npcMgr;
+        npcMgr.setESMManager(&mgr);
+        // Argonian 0x00023FE9: maleHeight 1.03 / maleWeight 1.05.
+        // Breton   0x000224FC: femaleHeight 0.95 / femaleWeight 0.90.
+        Player argon;
+        argon.gender = 0;
+        const bool okA = npcMgr.applyRaceToPlayer(argon, 0x00023FE9);
+        Player breton;
+        breton.gender = 1;
+        const bool okB = npcMgr.applyRaceToPlayer(breton, 0x000224FC);
+        const bool ok =
+            okA && okB &&
+            std::fabs(argon.raceHeight - 1.03f) < 0.002f &&
+            std::fabs(argon.raceWeight - 1.05f) < 0.002f &&
+            std::fabs(breton.raceHeight - 0.95f) < 0.002f &&
+            std::fabs(breton.raceWeight - 0.90f) < 0.002f;
+        record("RACE physique male Argonian 1.03/1.05 + female Breton 0.95/0.90",
+               ok,
+               "A=" + std::to_string(argon.raceHeight) + "/" +
+                   std::to_string(argon.raceWeight) + " B=" +
+                   std::to_string(breton.raceHeight) + "/" +
+                   std::to_string(breton.raceWeight));
     }
 
     // ---- LVLO: references resolve, count is read, level filters the draw ----

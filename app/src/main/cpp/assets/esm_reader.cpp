@@ -2630,7 +2630,8 @@ void ESMFile::decodeRace(const ESMRecord& rec) {
     // partial fill would leave a real-looking male half with a zero female
     // half. A longer subrecord reads the first 16 bytes and drops the rest.
     // startingHealth stays 0: its source is V-664-3 (level-1 health is
-    // 2 x Endurance) and belongs to the caller, not the decoder.
+    // 2 x Endurance) and belongs to the caller, not the decoder. Callers use
+    // RaceData::startingHealthFor(female) (2 x the sex's ATTR Endurance).
     auto* attr = rec.findSubRecord("ATTR");
     if (attr && attr->size() >= 16) {
         for (int i = 0; i < RaceData::kAttrCount; ++i) {

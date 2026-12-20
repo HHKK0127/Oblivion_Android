@@ -743,6 +743,10 @@ void UICharacterCreation::loadRacesFromESM() {
         if (displayRace.fullName.empty()) {
             displayRace.fullName = displayRace.editorID;
         }
+        // V-664-3: RACE has no starting-health field; level-1 max health is
+        // 2 x Endurance. The Legacy creation panel has no gender toggle and
+        // Player defaults to male (gender 0), so derive from the male ATTR row.
+        displayRace.startingHealth = displayRace.startingHealthFor(false);
         availableRaces_.push_back(std::move(displayRace));
     }
 

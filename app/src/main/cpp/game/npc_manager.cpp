@@ -548,9 +548,11 @@ bool NpcManager::applyRaceToPlayer(Player& player, uint32_t raceFormID) const {
         return false;
     }
     // V-664: the skill bonuses (RACE DATA, 7 x (AV index, bonus)) and the racial
-    // spells (SPLO) are mapped here; health is not wired yet (V-664-3). The base
-    // attributes come from RACE ATTR (V-664-2) - the male/female row is picked
-    // once, here, from the player's sex, so applyRace() itself stays sex-free.
+    // spells (SPLO) are mapped here; health is derived in Player::applyRace from
+    // Endurance (2 x Endurance, V-664-3). The base attributes come from RACE ATTR
+    // (V-664-2), and the physique multipliers from RACE DATA +16..+31 (#016
+    // stage 2a); both pick the male/female row once, here, from the player's sex.
+    const bool female = player.isFemale();
     Player::RaceBonus rb;
     rb.skillBonuses = race->skillBonuses;
     rb.spells = race->spellFormIDs;
@@ -558,13 +560,15 @@ bool NpcManager::applyRaceToPlayer(Player& player, uint32_t raceFormID) const {
     if (rb.hasAttr) {
         for (int i = 0; i < oblivion::RaceData::kAttrCount; ++i) {
             rb.attrs[i] = race->attr(static_cast<oblivion::RaceData::AttrIndex>(i),
-                                     player.isFemale());
+                                     female);
         }
     }
+    rb.height = female ? race->femaleHeight : race->maleHeight;
+    rb.weight = female ? race->femaleWeight : race->maleWeight;
     player.applyRace(rb);
-    LOGI("Race applied to player: %s (skillBonuses=%zu, spells=%zu, attrs=%s)",
+    LOGI("Race applied to player: %s (skillBonuses=%zu, spells=%zu, attrs=%s, height=%.3f, weight=%.3f)",
          race->fullName.c_str(), rb.skillBonuses.size(), rb.spells.size(),
-         rb.hasAttr ? "ATTR" : "base");
+         rb.hasAttr ? "ATTR" : "base", player.raceHeight, player.raceWeight);
     return true;
 }
 

@@ -224,6 +224,11 @@ void Player::applyRace(const RaceBonus& rb) {
     // 1c. Health follows Endurance (v636/#197): the ATTR row may have changed it,
     //     so derive maxHealth again and refill the current health to it.
     recomputeMaxHealth(true);
+    // 1d. Race physique multipliers for the player's sex (#016 stage 2a). The
+    //     owner selected male/female; a non-positive value is unset and falls
+    //     back to 1.0 (a zero scale would collapse the body).
+    raceHeight = (rb.height > 0.0f) ? rb.height : 1.0f;
+    raceWeight = (rb.weight > 0.0f) ? rb.weight : 1.0f;
     // 2. Drop the previous race's spells so a race switch leaves nothing behind.
     for (uint32_t s : race_granted_spells_) {
         auto it = std::find(knownSpells.begin(), knownSpells.end(), s);
