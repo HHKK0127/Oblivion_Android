@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: a9aea9dafe8067d2331e288d2bb6ad29c40dbf86 -->
+<!-- hash: da13fe55e8c6b7586aa7b6b94c77771185ad77ae -->
 
 ## todo
 
@@ -134,7 +134,6 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #330` 【実装・中】LIGH の 24 B 末尾 8 B を Falloff / FOV として読む（@16/@20、既定 1.0/90.0）
 - [ ] `      #331` 【実装・中】INGR / ALCH / KEYM の Value を s32 として扱う
-- [ ] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
 
 ## in_progress
 
@@ -142,6 +141,7 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
+- [ ] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
 
 ## blocked
 
