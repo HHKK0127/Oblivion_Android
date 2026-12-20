@@ -267,6 +267,7 @@ SOURCES=(
   app/src/main/cpp/tests/phase30_integration_test.cpp
   app/src/main/cpp/tests/animation_u1_tests.cpp
   app/src/main/cpp/tests/animation_s234_tests.cpp
+  app/src/main/cpp/tests/animation_s7810_tests.cpp
   app/src/main/cpp/tests/watr_decode_tests.cpp
   app/src/main/cpp/tests/xtel_decode_tests.cpp
   app/src/main/cpp/tests/clas_decode_tests.cpp
@@ -404,6 +405,8 @@ SOURCES=(
   app/src/main/cpp/animation/animation_player.cpp
   app/src/main/cpp/animation/anim_group.cpp
   app/src/main/cpp/animation/anim_controller.cpp
+  app/src/main/cpp/animation/animation_blend.cpp
+  app/src/main/cpp/animation/animation_actor_events.cpp
   app/src/main/cpp/assets/nif_parser.cpp
   app/src/main/cpp/assets/nif_block_type_map.cpp
   app/src/main/cpp/assets/mesh_builder.cpp

@@ -23,6 +23,10 @@ void AnimationPlayer::initialize(Skeleton* skel,
     skeleton = skel;
     sequences = seqs;
     activeSequences.clear();
+    trackSources.clear();
+    boneBlendTargets.assign(
+        skeleton ? static_cast<size_t>(skeleton->getBoneCount()) : 0,
+        BlendInterpolator());
     globalTime = 0.0f;
     LOGD("AnimationPlayer initialized with %zu sequences",
          sequences ? sequences->size() : 0);
@@ -56,6 +60,7 @@ void AnimationPlayer::play(uint32_t sequenceIndex, bool loop, float speed) {
     state.blendWeight = 1.0f;
 
     buildTracks(state);
+    registerSequenceBindings(state);
     activeSequences.push_back(state);
 
     LOGD("Playing sequence %u ('%s'), loop=%d, speed=%.2f",
@@ -67,6 +72,7 @@ void AnimationPlayer::stop(uint32_t sequenceIndex) {
     for (auto& state : activeSequences) {
         if (state.sequenceIndex == sequenceIndex) {
             state.active = false;
+            removeSequenceBindings(state);
             LOGD("Stopped sequence %u", sequenceIndex);
             return;
         }
@@ -76,6 +82,7 @@ void AnimationPlayer::stop(uint32_t sequenceIndex) {
 void AnimationPlayer::stopAll() {
     for (auto& state : activeSequences) {
         state.active = false;
+        removeSequenceBindings(state);
     }
     LOGD("Stopped all sequences");
 }
@@ -144,6 +151,7 @@ void AnimationPlayer::buildTracks(SequenceState& state) {
 
         BoneTrack track;
         track.boneIndex = boneIndex;
+        track.priority = resolvePriorityByte(cb.priority, 0);
 
         // Use the clip's keyframes
         if (!cb.clip.keyframes.empty()) {
@@ -305,6 +313,84 @@ void AnimationPlayer::emitTextKeyToEventBus(const std::string& key) {
     eventBus->emit(event);
 }
 
+void AnimationPlayer::registerSequenceBindings(SequenceState& state) {
+    state.blendBindings.clear();
+    for (const auto& track : state.tracks) {
+        if (track.boneIndex < 0 ||
+            static_cast<size_t>(track.boneIndex) >= boneBlendTargets.size()) {
+            continue;
+        }
+        BlendInterpolator& target = boneBlendTargets[static_cast<size_t>(track.boneIndex)];
+        // Our manager owns each unit's phase (S7 writes it every frame); the
+        // original flag initializer is unconfirmed (v1019 §5).
+        target.flags |= kBlendFlagManagerControlled;
+
+        TrackSource source;
+        source.sequenceIndex = state.sequenceIndex;
+        source.track = track;
+        const int32_t sourceId = static_cast<int32_t>(trackSources.size());
+        trackSources.push_back(source);
+
+        const uint8_t unitIndex = target.addInterpolator(sourceId, 0.0f,
+                                                         track.priority, 1.0f);
+        if (unitIndex != kBlendNoUnit) {
+            state.blendBindings.push_back(BlendBinding{&target, unitIndex});
+        }
+    }
+}
+
+void AnimationPlayer::removeSequenceBindings(SequenceState& state) {
+    for (const auto& binding : state.blendBindings) {
+        if (binding.target) {
+            binding.target->removeInterpolator(binding.unitIndex);
+        }
+    }
+    state.blendBindings.clear();
+}
+
+void AnimationPlayer::applyBlendedPose() {
+    if (!skeleton) return;
+    for (size_t boneIndex = 0; boneIndex < boneBlendTargets.size(); ++boneIndex) {
+        BlendInterpolator& target = boneBlendTargets[boneIndex];
+        if (target.interpCount == 0) continue;
+
+        normalizeBlend(target);
+
+        std::vector<BlendTransformSample> samples;
+        std::vector<float> weights;
+        for (const auto& unit : target.units) {
+            if (unit.sourceId < 0) continue;
+            if (!(unit.normalizedWeight > 0.0f)) continue;
+            if (static_cast<size_t>(unit.sourceId) >= trackSources.size()) continue;
+            const TrackSource& source = trackSources[static_cast<size_t>(unit.sourceId)];
+
+            float evalTime = 0.0f;
+            if ((target.flags & kBlendFlagManagerControlled) != 0) {
+                evalTime = (target.interpCount == 1) ? target.singlePhase : unit.phase;
+            } else {
+                evalTime = unit.phase;
+            }
+
+            glm::vec3 pos;
+            glm::quat rot;
+            float scale;
+            sampleTrack(source.track, evalTime, pos, rot, scale);
+            BlendTransformSample sample;
+            sample.translation = pos;
+            sample.rotation = rot;
+            sample.scale = scale;
+            samples.push_back(sample);
+            weights.push_back(unit.normalizedWeight);
+        }
+        if (samples.empty()) continue;
+
+        const BlendTransformSample blended = composeBlendTransform(samples, weights);
+        skeleton->setBoneLocalTransform(
+            static_cast<int>(boneIndex),
+            glm::trsMatrix(blended.translation, blended.rotation, blended.scale));
+    }
+}
+
 void AnimationPlayer::update(float deltaTime) {
     if (!skeleton || !sequences) return;
 
@@ -328,6 +414,8 @@ void AnimationPlayer::update(float deltaTime) {
             stop(crossfadeFromSeq);
         }
     }
+
+    std::vector<SequenceState*> finishedStates;
 
     // Update each active sequence
     for (auto& state : activeSequences) {
@@ -353,6 +441,7 @@ void AnimationPlayer::update(float deltaTime) {
             if (newTime >= seq.stopTime) {
                 newTime = seq.stopTime;
                 state.active = false;
+                finishedStates.push_back(&state);
             }
         }
 
@@ -362,21 +451,19 @@ void AnimationPlayer::update(float deltaTime) {
         // Emit text key events
         emitTextKeys(state, seq, oldTime, newTime);
 
-        // Sample and apply bone transforms
-        for (const auto& track : state.tracks) {
-            if (track.boneIndex < 0) continue;
+        // S7: propagate sequence weight * ramp (1.0 here; crossfade folds the
+        // ramp into blendWeight), ease and phase to this sequence's units.
+        propagateBlendWeights(state.blendBindings, state.blendWeight, 1.0f,
+                              1.0f, newTime);
+    }
 
-            glm::vec3 pos;
-            glm::quat rot;
-            float scale;
-            sampleTrack(track, newTime, pos, rot, scale);
+    // S8 + S9: normalize all blend targets and apply the composed pose.
+    applyBlendedPose();
 
-            // Build local transform matrix
-            glm::mat4 localTransform = glm::trsMatrix(pos, rot, scale);
-
-            // Apply to skeleton bone
-            skeleton->setBoneLocalTransform(track.boneIndex, localTransform);
-        }
+    // Sequences that reached their stop time this frame contributed their
+    // final pose; release their blend units after the frame.
+    for (SequenceState* state : finishedStates) {
+        if (state) removeSequenceBindings(*state);
     }
 
     // Update skeleton world transforms

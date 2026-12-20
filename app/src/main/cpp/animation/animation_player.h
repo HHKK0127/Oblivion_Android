@@ -10,6 +10,7 @@
 #include <glm/glm.hpp>
 #include "../assets/nif_types.h"
 #include "../engine/imperial_weave.h"
+#include "animation_blend.h"
 
 class Skeleton;
 
@@ -24,6 +25,9 @@ struct BoneTrack {
 
     // Interpolation type
     enum InterpType : uint8_t { LINEAR, BEZIER, TCB } interpType = LINEAR;
+
+    // ControlledBlock priority byte resolved at 0x6C6A50 (0xFF -> 0).
+    uint8_t priority = 0;
 };
 
 // Per-sequence playback state
@@ -41,6 +45,9 @@ struct SequenceState {
 
     // Pre-resolved bone tracks
     std::vector<BoneTrack> tracks;
+
+    // S7/S8: this sequence's unit in each target's blend interpolator.
+    std::vector<BlendBinding> blendBindings;
 };
 
 class AnimationPlayer {
@@ -107,6 +114,20 @@ private:
     const std::vector<NIFControllerSequence>* sequences = nullptr;
     std::vector<SequenceState> activeSequences;
     float globalTime = 0.0f;
+
+    // S7/S8 per-bone blend targets (blend interpolators) and per-sequence
+    // track sample sources. boneBlendTargets is sized in initialize() so the
+    // BlendBinding pointers stay valid for the lifetime of the player.
+    struct TrackSource {
+        uint32_t sequenceIndex = 0;
+        BoneTrack track;
+    };
+    std::vector<TrackSource> trackSources;
+    std::vector<BlendInterpolator> boneBlendTargets;
+
+    void registerSequenceBindings(SequenceState& state);
+    void removeSequenceBindings(SequenceState& state);
+    void applyBlendedPose();
 
     TextKeyCallback textKeyCallback;
 

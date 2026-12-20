@@ -271,6 +271,8 @@ add_library(native-lib SHARED
     animation/animation_player.cpp
     animation/anim_group.cpp
     animation/anim_controller.cpp
+    animation/animation_blend.cpp
+    animation/animation_actor_events.cpp
     collision/aabb_tree.cpp
     collision/collision_world.cpp
     collision/character_controller.cpp
@@ -522,6 +524,9 @@ add_library(native-lib SHARED
 
     # Tests (U1: horse.nif + idle.kf single-sequence playback)
     tests/animation_u1_tests.cpp
+
+    # Tests (v1019 S7/S8/S10: blend weights/normalization and actor events)
+    tests/animation_s7810_tests.cpp
 
     # Tests (Phase 38: Script VM)
     tests/script_vm_tests.cpp

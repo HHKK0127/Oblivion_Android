@@ -6,6 +6,7 @@
 #include "tests/phase30_integration_test.h"
 #include "tests/animation_u1_tests.h"
 #include "tests/animation_s234_tests.h"
+#include "tests/animation_s7810_tests.h"
 #include "tests/phase45_unit_tests.h"
 #include "tests/phase48_stress_test.h"
 #include "tests/phase48_integration_test.h"
@@ -190,6 +191,11 @@ int main() {
         AnimationS234Tests t;
         const bool ok = t.runAllTests();
         runSuite("AnimationS234Tests", ok, t.getSummary(), failed, t.wasSkipped());
+    }
+    {
+        AnimationS7810Tests t;
+        const bool ok = t.runAllTests();
+        runSuite("AnimationS7810Tests", ok, t.getSummary(), failed);
     }
     {
         BookImageTokenTests t;

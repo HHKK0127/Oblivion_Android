@@ -1,0 +1,20 @@
+[PASS] S7_PropagateWeightTimesRampAndPhase weight=0.200000 ease=0.750000 phase=1.250000
+[PASS] S7_SinglePathStoresPhaseOnly weight=0.250000 ease=0.500000 singlePhase=2.500000
+[PASS] S8_AddRemoveInterpolatorSlotsAndPriority reused=1 count=3
+[PASS] S8_NormalizeSingleUnit normalized=1.000000
+[PASS] S8_NormalizeTwoEqualPriority n0=0.750000 n1=0.250000
+[PASS] S8_NormalizeTwoHigherFirstPriorityEase high=0.333333 low=0.666667
+[PASS] S8_NormalizeTwoSecondHigherPriorityEase first=0.500000 second=0.500000
+[PASS] S8_NormalizeTwoOnlyHighestWeight n0=1.000000 n1=0.000000
+[PASS] S8_NormalizeMultiHighSuppressesLow a=0.800000 b=0.200000 mid=0.000000 low=0.000000
+[PASS] S8_NormalizeMultiLowContributes high=0.333333 low=0.666667 mid=0.000000
+[PASS] S8_NormalizeThresholdRenormalize a=0.000000 b=0.081633 c=0.918367
+[PASS] S8_NormalizeMultiOnlyHighestWeight a=0.000000 b=1.000000 c=0.000000
+[PASS] S8_ComposeTransformAndFloat trans=(3.000000,5.000000,7.000000) scale=3.500000 float=-5.000000
+[PASS] S10_ActionTimeGetterBoundsAndNaN count=4 get(2)=1.250000 nan=0.000000
+[PASS] S10_SlotActionIndexProgressAndDue cats=8 terminalActions=1/2/3/4
+[PASS] S10_SoundEnumIntervalAndPayload events=1 prevExcluded=1
+[PASS] S10_SoundEnumIntervalWrap events=2
+[PASS] S10_RootMotionSpeedFromActorSpeed single=292.593994 secondary=1560.501221
+Animation S7/S8/S10 Test Results
+Total: 18 | Pass: 18 | Fail: 0
