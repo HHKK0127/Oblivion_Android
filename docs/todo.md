@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: e20a7469cbbe2babb6c13d346e541f43057c6cec -->
+<!-- hash: 462abffef0c572e044cd04939f340e409a120c97 -->
 
 ## todo
 
@@ -97,6 +97,7 @@
 - [ ] `      #256` 【RE】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
   > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
 - [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
@@ -104,15 +105,20 @@
 - [ ] `#261.2.007` 【端末待ち】実機 app=1128 で book footer の nav 遮蔽を判定
   > 端末待ちの手順を docs/evidence/device_queue/2026-12-13_plan.md にまとめた。使う前後に mCurrentFocus を確認し、APK sha と inset を控える。手順と期待ログは同ファイル §3。
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
 - [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [ ] `      #275` 【作製・中】chargen 再表示で init()/状態を初期化する（current_page_/scroll_rows_ 持ち越し）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #276` 【作製・低】Done ラベルを user5 で Return に切り替え、scale を統一する
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #277` の lane 軸
   - AGENTS.md:5
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #278` 【作製・中】テキスト縦メトリクス: g34/g28 と行 z の関係、画像下端の基準（#274 仮）
   > 起票の経緯（2026-12-15）: #273 の y 上向き land（be9fbb17）の際、行 z の store を命令で確認。0x576c4b..0x576c66 は描画前に z -= ([line+0x20]+[line+0x18]) = 35 で、acc + 35 の枝。よって本文・画像の位置は現状維持。詳細は tmp/re/v908_row_z_store.md と docs/evidence/273/05_img_y_anchor.md §6。既存 #274（IMG 属性欠落の既定幅）は #273 に吸収済みのため tsumugi id は 278。
 - [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
@@ -122,6 +128,7 @@
 - [ ] `      #288` 【作製・中】FaceGen 頭部メッシュ（FGGS/FGGA/FGTS/FNAM + EGM/EGT/TRI）の保持とスライダ適用
   > 根拠: tmp/re/v928_facegen_struct.md（2026-12-16）。 - 全 2482 NPC_ で FGGS=f32[50]/200B、FGGA=f32[30]/120B、FGTS=f32[50]/200B、FNAM=u16/2B。FCLR は ESM 全走査 0 件。 - EXE 読み手 FUN_00527e40（FGGS→NPC+0x108, FGGA→+0x120, FGTS→+0x138, FNAM→+0x1e0）、FUN_005528f0 で NPC+0x168 へ複製。 - Oblivion - Meshes.bsa に EGM 141 / EGT 20 / TRI 85（SI は EGM 13 / TRI 1）。Imperial EGM V=1736 S=50 A=30、EGT 256x256 S=50 A=0、TRI V=1275 T=2402 Md=36 Ms=6 K=461。Khajiit/Argonian も S=50 A=30。 - スライダ: ラベルは GMST、selector は FUN_005ca010 の 90 呼出即値、重み/control 数は FaceGen\si.ctl（FUN_00553140→global DAT_00b39b80）。UI スライダ 90 本（Shape 55 + Tone 29 + 非モーフ 6）。 - 変位段: FUN_005cdef0→FUN_005c9ba0/FUN_005c9ab0→FUN_005c6390→FUN_005539e0→FUN_00558840。TRI は FUN_00559330、EGT は FUN_00557e60。 - 残 RE は別チケット（v928 の「次」1-3）。
 - [ ] `      #301` 【作製・低】assets/ と game/ の重複ドメイン型を一本化する
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
 - [ ] `      #325` 【インフラ】T-1 content guard（混入検査 allowlist と履歴走査）
@@ -133,7 +140,11 @@
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #330` 【実装・中】LIGH の 24 B 末尾 8 B を Falloff / FOV として読む（@16/@20、既定 1.0/90.0）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #331` 【実装・中】INGR / ALCH / KEYM の Value を s32 として扱う
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
+- [ ] `      #336` 【インフラ・低】裁定30 WIP退避の処遇確認（merge対象差分0・stash未作成）
+  > 裁定30確認: merge対象未コミット WIP は WSL git で 0 件（tracked diff は .github/memory/session-memory.json のみで未接触）。stash名: なし（未作成）。patch: なし（tmp/re/_scratch/wip_preserve_20261220.patch は対象差分0のため未作成）。対象ファイル: なし。確認した mtime: app/src/main/cpp/engine/sky_weather_system.h 2026-09-26 23:52:03、app/src/main/cpp/ui/race_sex_panel.cpp 2026-12-14 17:02:56、app/src/main/cpp/ui/race_sex_panel.h 2026-12-14 17:02:22（いずれも24時間超、かつ WSL git で差分0）。Windows git は CRLF 設定により約870ファイル modified と誤検出したため WSL git を正として確認。復元対象なし。
 
 ## in_progress
 
@@ -141,8 +152,6 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
-- [ ] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
-  > 【2026-12-20 #332 実装・検証】 - tools/nif_oracle/dump.cpp のみ修正（commit 1e2eddec）。nif-core は未変更（parse_node_name は KF target 用に維持）。 - oracleDumpName: 元 parser の可視範囲（block 0 と NiTriShape/NiTriStrips）だけ node[N] name= を出し、NiNode/NiBillboardNode の新規解決名は node[N] name= と collision target_name= に出さない。 - 検証: python3 scripts/nif_oracle_check.py → 104 same / 0 diff / 0 missing。cargo test --offline --workspace → 0 failed。host tests ALL GREEN（AnimationU1Tests 11/11）。precheck OK、git diff --check RC=0。docs/evidence/fixtures/nif/oracle は未変更。 - 未push（push 承認待ち）。CI 緑確認後に #332 を done にし、#016 段2b へ戻る。
 
 ## blocked
 
@@ -153,6 +162,7 @@
 - [ ] `      #237` 【作製・低】disablefade のフェード除外と _mouseover_any の供給を port に反映する（v690）
   > 【zword で FUN_0057EA20 を確認（2026-12-08）】instructions_at で命令単位は完全一致（0x57ea7c `push 0FA9h` → 0x57ea83 call 0x588BD0(GetTraitF) → 0x57ea88 `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h` → `jp 0x57EAE5` → 0x57ea99 `fld [esp+1Ch]`(=param_2) → `fabs` → `fld1`/`fcom` → `test ah,41h` → `jne`）。decompile の疑似コードは 32-bit x86 の operand が未モデル（__opaque 多発）で低忠実度 → 32-bit では instructions_at を使う。実装は凍結解除後。
 - [ ] `      #248` 【作製】メニューの click を vtable スロット経由ハンドラ＋clicked 数値パルスへ
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #266` 【作製・中】[Archive] sArchiveList を INI から読む経路（BSA Redirection 対応）
   > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
@@ -297,6 +307,14 @@
   > 2026-12-20 T-7 commit d9b5342c で実装・master へ ff-merge・push 済み。実原本 3/3 一致、陰性対照 3 種と CI 相当ログは docs/evidence/t7_original_artifacts/、host suite ALL GREEN。.github/workflows/android.yml host-tests ジョブに OBLIVION_ALLOW_NO_REAL_DATA="1" が入っていることを確認済み。CI 緑を確認後に done にする。
 - [x] `      #329` 【RE・中】ESM decider 残 4 点を exe ローダ・消費命令で確定（LIGH 24B末尾 / CLAS flags幅 / Value符号 / RACE SNAM）
   > v1028 解析・文書化を実施中。対象 EXE md5 cdd2f0c5eff198d4f26b7b5b54ce4930、ESM md5 1d276c84cbefb66cb420150801f49f3d。
+- [x] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
+  > 【2026-12-20 #332 実装・検証】 - tools/nif_oracle/dump.cpp のみ修正（commit 1e2eddec）。nif-core は未変更（parse_node_name は KF target 用に維持）。 - oracleDumpName: 元 parser の可視範囲（block 0 と NiTriShape/NiTriStrips）だけ node[N] name= を出し、NiNode/NiBillboardNode の新規解決名は node[N] name= と collision target_name= に出さない。 - 検証: python3 scripts/nif_oracle_check.py → 104 same / 0 diff / 0 missing。cargo test --offline --workspace → 0 failed。host tests ALL GREEN（AnimationU1Tests 11/11）。precheck OK、git diff --check RC=0。docs/evidence/fixtures/nif/oracle は未変更。 - 未push（push 承認待ち）。CI 緑確認後に #332 を done にし、#016 段2b へ戻る。
+- [x] `      #333` 【実装・長時間】LT-1 クエスト実装（v1022: 段階遷移・ジャーナル更新・SCRI/ICON）
+  > 2026-12-20 完了: LT-1 クエスト実装（v1022）。commit 819f90e5 + 395d462c、verifier APPROVE 後 master 18189bf8 へ ff-merge。host ALL GREEN（61 suites、ScriptVMTests 139/139、EsmLayoutTests 396/396、EsmBehaviorTests 34/34）、陰性対照2種実効。実機・エミュレータ未実施、手順 docs/evidence/lt1-quest/acceptance_runbook.md。
+- [x] `      #334` 【実装・長時間】LT-2 天候・空・水実装（v1023: WTHR/CLMT遷移・資産解決・描画接続）
+  > 2026-12-20 完了: LT-2 天候・空・水実装（v1023）。commit d46812ca、verifier APPROVE 後 master へ ff-merge。host ALL GREEN（WeatherWaterV1023Tests 19/19、WeatherTransitionTests 14/14、EsmLayoutTests 405/405、WatrDecodeTests 11/11）、陰性対照2種実効。実機・エミュレータ未実施、手順 docs/evidence/317_weather_water/summary.md。
+- [x] `      #335` 【実装・長時間】LT-3a FaceGen 残結線（S2 UI スライダ + S7 外部重み）
+  > 2026-12-20 完了: LT-3a FaceGen S2 UI + S7 外部重み。commit 165afef0 + 18189bf8、verifier APPROVE 後 master へ ff-merge。FaceGenSidecarTests 156/156、RaceSexPanelTests 167/167、host ALL GREEN、陰性対照2種実効。実機・NDK 未実施、確認手順 docs/evidence/288/lt3a_confirmation_procedure.md。
 
 ## archived
 

@@ -55,14 +55,18 @@
 - 並行で進めた項目は、コミット本文か報告に「ビルド待ちの間に実施」と書く
 - 濁った測定値は「同時ビルドあり」を添える。比較に使うなら取り直す
 
-## レーン分担（2026-12-08 現在）
+## レーン分担（2026-12-20 更新）
 
 複数セッションが同じ本体ツリーで作業する。**編集域を分けて衝突を避ける。**
 
-| レーン | 担当 | 占有する編集域 |
+- tsumugi の assignee は全 open タスクを `agent:main`（本セッション）に集約した。旧 `lane:<name>` は `area:<name>` タグへ退避し、領域はタグで辿る。
+- 領域タグ: `area:assets` / `area:book` / `area:chargen` / `area:hud` / `area:infra` / `area:menu` / `area:re`。
+- `agent:main` が全領域を担当する。編集域の占有は従来どおり分けて衝突を避ける。
+
+| 担当 | 領域 | 占有する編集域 |
 |---|---|---|
-| RE セッション（`ses_e55f5e1e…`）| NIF パーサ／chargen の RE 裁定 | `crates/nif-core` / `crates/nif-ffi` / `app/src/main/cpp/assets/nif_parser.*` / `tools/nif_oracle/*` / `docs/evidence/fixtures/nif/oracle/*` / `tmp/re/*`（裁定ノート・`00_numbering_ledger.md`）|
-| 作製・テストレーン（当方）| host テスト・docs 転記・回帰撮影 | `app/src/main/cpp/tests/*` / `tools/host_tests/*` / `docs/*` / `docs/evidence/*` / `STATE.md` |
+| `agent:main` | RE（`area:re`） | `crates/nif-core` / `crates/nif-ffi` / `app/src/main/cpp/assets/nif_parser.*` / `tools/nif_oracle/*` / `docs/evidence/fixtures/nif/oracle/*` / `tmp/re/*`（裁定ノート・`00_numbering_ledger.md`）|
+| `agent:main` | 作製・テスト（全 `area:*`） | `app/src/main/cpp/tests/*` / `tools/host_tests/*` / `docs/*` / `docs/evidence/*` / `STATE.md` |
 
 - **RE セッションは master を直接 push する。** ビルドを始める前に `git pull --rebase origin master` で追随する。
 - **`tmp/re/00_numbering_ledger.md` は RE が live 編集**。追記したい内容は `tmp/re/00_ledger_gaps.md`（別ファイル）へ退避し、RE が idle になったら台帳へ畳む。
