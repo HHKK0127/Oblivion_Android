@@ -14,6 +14,8 @@
 #include "../ui/launcher_screen.h"
 #include "../ui/loading_screen.h"
 #include "../ui/quest_ui.h"
+#include "../ui/ui_quest_log.h"
+#include "../ui/ui_toast.h"
 #include "../ui/text_renderer.h"
 #include "../ui/debug_hud.h"
 #include "../system/debug_system.h"
@@ -135,6 +137,9 @@ private:
     std::unique_ptr<TitleScreen> titleScreen;
         std::unique_ptr<LoadingScreen> loadingScreen;
     std::unique_ptr<QuestUI> questUI;
+    // v1022: journal panel (map_menu log page equivalent) and HUD toast.
+    std::shared_ptr<UIQuestLog> questLogUI;
+    std::unique_ptr<UIToast> uiToast;
     std::unique_ptr<InventoryUI> inventoryUI;
     std::unique_ptr<TextRenderer> textRenderer;
     // Spec-faithful RaceSexMenu (docs/chargen_ui_spec.md) reconstruction. Declared
@@ -464,6 +469,7 @@ public:
     TitleScreen* getTitleScreen() { return titleScreen.get(); }
         LoadingScreen* getLoadingScreen() { return loadingScreen.get(); }
     QuestUI* getQuestUI() { return questUI.get(); }
+    UIQuestLog* getQuestLogUI() { return questLogUI.get(); }
     TextRenderer* getTextRenderer() { return textRenderer.get(); }
     DebugHUD* getDebugHUD() { return debugHUD.get(); }
     SettingsUI* getSettingsUI() { return settingsUI.get(); }

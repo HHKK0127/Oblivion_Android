@@ -47,6 +47,8 @@ SOURCES=(
   app/src/main/cpp/ui/ui_slider.cpp
   app/src/main/cpp/ui/ui_toggle.cpp
   app/src/main/cpp/ui/game_console.cpp
+  app/src/main/cpp/ui/ui_quest_log.cpp
+  app/src/main/cpp/ui/ui_toast.cpp
   app/src/main/cpp/engine/renderer.cpp
 )
 

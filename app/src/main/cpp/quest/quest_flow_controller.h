@@ -8,6 +8,7 @@
 #include "../engine/imperial_weave.h"
 #include "../localization/localization_manager.h"
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 #include <memory>
 #include <string>
@@ -71,6 +72,32 @@ struct QuestFlowEntry {
 
     // Reward tracking
     bool rewardsGranted = false;
+
+    // QuestManager key when the manager allocates sequential IDs (v1022 §5).
+    uint32_t questManagerId = 0;
+};
+
+// ============================================================================
+// Journal entry (0x52A8A0 output, 0x52AF40 body, 0x6697A0 notification)
+// ============================================================================
+enum class QuestJournalUpdateType : uint8_t {
+    NEW_QUEST = 0,  // UIQuestNew
+    UPDATE = 1,     // UIQuestUpdate
+    COMPLETED = 2   // UIQuestUpdate with completion message
+};
+
+struct QuestJournalEntry {
+    uint32_t questFormID = 0;
+    int32_t stageIndex = 0;
+    uint16_t blockIndex = 0;       // record-wide QSDT ordinal (block+0x60)
+    std::string questName;         // quest+0x34
+    std::string logText;           // 0x52AF40 CNAM body
+    std::string dateText;          // 0x47D400 formatted date
+    std::string iconPath;          // quest+0x28 raw ICON zstring
+    std::string iconFullPath;      // "Icons\" + iconPath (0x5BACB0/0x6697A0)
+    uint32_t journalDate = 0;      // block+0x64 packed (day, year)
+    bool completed = false;        // quest+0x3c bit1
+    QuestJournalUpdateType updateType = QuestJournalUpdateType::UPDATE;
 };
 
 // ============================================================================
@@ -148,6 +175,29 @@ public:
     std::vector<uint32_t> getFailedQuests() const;
     size_t getRegisteredQuestCount() const { return quests_.size(); }
 
+    // v1022 runtime flags and journal.
+    bool isQuestRunning(uint32_t questFormID) const;
+    bool isQuestCompleted(uint32_t questFormID) const;
+    uint32_t getSelectedQuest() const { return selectedQuestFormID_; }
+    void setSelectedQuest(uint32_t questFormID);
+    // 0x52AF40: CNAM body for the block's record-wide QSDT ordinal.
+    const std::string* getJournalText(uint32_t questFormID,
+                                      uint16_t blockOrdinal) const;
+    // 0x52A8A0: journal list filtered by selected quest / completed flag.
+    std::vector<QuestJournalEntry> collectJournal(uint32_t selectedQuest,
+                                                   bool completedFlag,
+                                                   bool appendMode = false) const;
+    std::vector<QuestJournalEntry> getJournalList(
+        uint32_t selectedQuest = 0, bool completedFlag = false,
+        bool appendMode = false) const {
+        return collectJournal(selectedQuest, completedFlag, appendMode);
+    }
+    // 0x6697A0: notification sink for UI (HUD/quest_added equivalent).
+    void setJournalUpdateCallback(
+        std::function<void(const QuestJournalEntry&)> callback) {
+        journalUpdateCallback_ = std::move(callback);
+    }
+
     // Sub-system access
     QuestStageManager* getStageManager() { return &stageManager_; }
     QuestObjectiveTracker* getObjectiveTracker() { return &objectiveTracker_; }
@@ -187,10 +237,29 @@ private:
 
     // Callback
     QuestFlowCallback flowCallback_;
+    std::function<void(const QuestJournalEntry&)> journalUpdateCallback_;
+
+    // player+0x5ec journal history and player+0x5f4 selected quest.
+    struct JournalBlockRef {
+        uint32_t questFormID = 0;
+        int32_t stageIndex = 0;
+        uint16_t blockOrdinal = 0;
+        bool completion = false;
+    };
+    std::vector<JournalBlockRef> playerJournal_;
+    uint32_t selectedQuestFormID_ = 0;
 
     // Internal state management
     void changeState(uint32_t questFormID, QuestFlowState newState);
     void onStageTransition(const StageTransition& transition);
+    void onQuestRuntimeChanged(uint32_t questFormID, bool running, bool completed);
+    void onJournalBlock(uint32_t questFormID, int32_t stageIndex,
+                        uint16_t blockOrdinal, bool completion);
+    void tryStartQuestScript(QuestFlowEntry& entry);
+    uint32_t currentJournalDate() const;
+    static std::string formatJournalDate(uint32_t packedDate);
+    QuestJournalEntry buildJournalEntry(const JournalBlockRef& ref,
+                                        QuestJournalUpdateType type) const;
     void onObjectiveCompleted(uint32_t questFormID, uint32_t objectiveIndex, bool success);
     void onRewardsGranted(uint32_t questFormID, const QuestRewardPackage& rewards);
 

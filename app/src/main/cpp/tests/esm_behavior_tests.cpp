@@ -146,8 +146,8 @@ bool sameScript(const oblivion::script::ScriptData& a,
 
 bool sameQuestRecord(const QuestRecord& a, const QuestRecord& b) {
     if (a.editorID != b.editorID || a.fullName != b.fullName ||
-        a.iconPath != b.iconPath || a.questFlags != b.questFlags ||
-        a.priority != b.priority) return false;
+        a.iconPath != b.iconPath || a.scriptFormID != b.scriptFormID ||
+        a.questFlags != b.questFlags || a.priority != b.priority) return false;
     if (a.conditions.size() != b.conditions.size()) return false;
     for (size_t i = 0; i < a.conditions.size(); ++i) {
         if (!sameCondition(a.conditions[i], b.conditions[i])) return false;
@@ -167,6 +167,7 @@ bool sameQuestRecord(const QuestRecord& a, const QuestRecord& b) {
             const auto& bb = sb.blocks[j];
             if (ba.scriptIndex != bb.scriptIndex ||
                 ba.qsdtFlags != bb.qsdtFlags ||
+                ba.hasCnam != bb.hasCnam ||
                 ba.logText != bb.logText ||
                 ba.conditions.size() != bb.conditions.size() ||
                 !sameScript(ba.script, bb.script)) return false;
@@ -416,6 +417,30 @@ bool EsmBehaviorTests::runAllTests() {
                q->questRecord.targets[0].conditions[0].functionIndex == 79 &&
                q->questRecord.targets[0].conditions[1].functionIndex == 58,
                q ? std::to_string(q->questRecord.targets[0].conditions.size()) : "missing");
+
+        // v1022: SCRI lands in QuestRecord.scriptFormID, CNAM sets
+        // block.hasCnam and QSDT ordinals are record-wide.
+        size_t scriCount = 0, iconCount = 0, totalBlocks = 0, cnamBlockCount = 0;
+        bool ordinalsOk = true;
+        for (const auto& quest : mgr.getAllQuests()) {
+            if (quest.questRecord.scriptFormID != 0) ++scriCount;
+            if (!quest.questRecord.iconPath.empty()) ++iconCount;
+            uint16_t expectedOrdinal = 0;
+            for (const auto& st : quest.questRecord.stages) {
+                for (const auto& bl : st.blocks) {
+                    ++totalBlocks;
+                    if (bl.hasCnam) ++cnamBlockCount;
+                    if (bl.scriptIndex != expectedOrdinal++) ordinalsOk = false;
+                }
+            }
+        }
+        record("QUST SCRI/CNAM/QSDT ordinal mapping (255/2338/2978)",
+               scriCount == 255 && iconCount == 283 && totalBlocks == 2978 &&
+               cnamBlockCount == 2338 && ordinalsOk &&
+               q && q->questRecord.scriptFormID == 0x00081F5B &&
+               q->questRecord.iconPath == "Quests\\iconSEMisc.dds",
+               std::to_string(scriCount) + "/" + std::to_string(iconCount) + "/" +
+                   std::to_string(cnamBlockCount) + "/" + std::to_string(totalBlocks));
     }
 
     // ---- INFO: nextSpeaker and infoFlags separated, TRDT 3 fields ----
@@ -631,7 +656,7 @@ bool EsmBehaviorTests::runAllTests() {
                                "/condQuest=" + (withConditions ? "yes" : "no")
                          : "missing");
 
-            // Guard: empty stage conditions must not auto-jump to the last stage.
+            // v1022 §5: the EXE has no per-frame stage auto-advance scan.
             QuestStageManager stages;
             QuestRecord rec;
             rec.formID = 0x12345678;
@@ -643,9 +668,9 @@ bool EsmBehaviorTests::runAllTests() {
             rec.stages.push_back(s20);
             stages.registerQuest(rec);
             stages.setStage(rec.formID, 10);
-            const bool advanced = stages.evaluateStageConditions(rec.formID);
-            record("QuestStageManager skips empty-condition stages",
-                   !advanced && stages.getCurrentStage(rec.formID) == 10,
+            stages.update(0.016f);
+            record("QuestStageManager does not auto-advance stages",
+                   stages.getCurrentStage(rec.formID) == 10,
                    std::to_string(stages.getCurrentStage(rec.formID)));
         }
         oblivion::setActiveESMManager(previousEsm);

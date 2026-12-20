@@ -1065,6 +1065,14 @@ void ScriptVMTests::testScriptFunctions() {
 
         FunctionResult startResult = funcs.execute(FunctionID::StartQuest, ctx, questArgs);
         FunctionResult startedResult = funcs.execute(FunctionID::GetQuestStarted, ctx, questArgs);
+        FunctionResult stageBeforeResult = funcs.execute(
+            FunctionID::GetStageDone,
+            ctx,
+            {ScriptValue::makeRef(questRecord.formID), ScriptValue::makeInt(10)});
+        FunctionResult setStageResult = funcs.execute(
+            FunctionID::SetStage,
+            ctx,
+            {ScriptValue::makeRef(questRecord.formID), ScriptValue::makeInt(10)});
         FunctionResult stageResult = funcs.execute(
             FunctionID::IsQuestStageDone,
             ctx,
@@ -1086,6 +1094,9 @@ void ScriptVMTests::testScriptFunctions() {
 
         ok = ok && startResult.success && startResult.returnValue.intVal == 1;
         ok = ok && startedResult.success && startedResult.returnValue.intVal == 1;
+        // StartQuest 0x529820 only sets running bit0; no initial stage (v1022).
+        ok = ok && stageBeforeResult.success && stageBeforeResult.returnValue.intVal == 0;
+        ok = ok && setStageResult.success && setStageResult.returnValue.intVal == 1;
         ok = ok && stageResult.success && stageResult.returnValue.intVal == 1;
         ok = ok && getStageDoneResult.success && getStageDoneResult.returnValue.intVal == 1;
         ok = ok && setObjectiveResult.success && setObjectiveResult.returnValue.intVal == 1;
@@ -1094,7 +1105,8 @@ void ScriptVMTests::testScriptFunctions() {
         ok = ok && completedResult.success && completedResult.returnValue.intVal == 1;
 
         record("ScriptFunctions: Quest flow", ok,
-               "Start, complete objective, and complete quest", getTimeMs38() - start);
+               "Start, SetStage exact GetStageDone, complete objective, and complete quest",
+               getTimeMs38() - start);
     }
 
     // Test 5: Quest stage round trip
@@ -1108,6 +1120,12 @@ void ScriptVMTests::testScriptFunctions() {
         funcs.init(nullptr, nullptr, nullptr, nullptr, &questFlowController);
 
         const uint32_t questFormID = 0x0100ABCD;
+        QuestRecord questRecord;
+        questRecord.formID = questFormID;
+        QuestStageEntry s20;
+        s20.stageIndex = 20;
+        questRecord.stages.push_back(s20);
+        questFlowController.registerQuest(questRecord);
         FunctionResult setResult = funcs.execute(
             FunctionID::SetStage,
             ctx,
@@ -1116,17 +1134,24 @@ void ScriptVMTests::testScriptFunctions() {
             FunctionID::GetStage,
             ctx,
             {ScriptValue::makeRef(questFormID)});
+        // 0x529AC0 returns al=1 whenever an entry matches, even when entry+1
+        // already suppresses re-resolution (v1022 §2.2/2.3).
         FunctionResult repeatedSetResult = funcs.execute(
             FunctionID::SetStage,
             ctx,
             {ScriptValue::makeRef(questFormID), ScriptValue::makeInt(20)});
+        FunctionResult missingSetResult = funcs.execute(
+            FunctionID::SetStage,
+            ctx,
+            {ScriptValue::makeRef(questFormID), ScriptValue::makeInt(99)});
 
         ok = ok && setResult.success && setResult.returnValue.intVal == 1;
         ok = ok && getResult.success && getResult.returnValue.intVal == 20;
-        ok = ok && !repeatedSetResult.success && repeatedSetResult.returnValue.intVal == 0;
+        ok = ok && repeatedSetResult.success && repeatedSetResult.returnValue.intVal == 1;
+        ok = ok && !missingSetResult.success && missingSetResult.returnValue.intVal == 0;
 
         record("ScriptFunctions: SetStage/GetStage", ok,
-               "Persist stages and reject duplicate transitions", getTimeMs38() - start);
+               "Persist monotonic stage and reject unmatched stage", getTimeMs38() - start);
     }
 
     // Test 6: Inventory function round trip and input validation
@@ -1353,7 +1378,8 @@ void ScriptVMTests::testScriptManager() {
                "Parse u16 INDX stage indices", getTimeMs38() - start);
     }
 
-    // Test 7: Run-once quest blocks do not run after returning to their stage.
+    // Test 7: 0x52B080 resolves a stage entry once (entry+1); unmatched stages
+    // are rejected. 0x52ADF0 date guard and block CTDA run only after SetStage.
     {
         float start = getTimeMs38();
         QuestManager questManager;
@@ -1380,14 +1406,14 @@ void ScriptVMTests::testScriptManager() {
 
         const bool firstTransition = stageManager.setStage(quest.formID, 10);
         const bool firstStarted = scriptManager.getActiveScriptCount() == 2;
-        scriptManager.update(0.0f);
         const bool movedAway = stageManager.setStage(quest.formID, 20);
         const bool returned = stageManager.setStage(quest.formID, 10);
+        const bool noDuplicate = scriptManager.getActiveScriptCount() == 2;
 
-        const bool ok = firstTransition && firstStarted && movedAway && returned &&
-                        scriptManager.getActiveScriptCount() == 1;
-        record("ScriptManager: Run-once quest block", ok,
-               "Suppress QSDT run-once blocks while repeating other blocks",
+        const bool ok = firstTransition && firstStarted && !movedAway && returned &&
+                        noDuplicate;
+        record("QuestStageManager: entry+1 resolve gate", ok,
+               "Resolve stage blocks once; reject unmatched stages and repeats",
                getTimeMs38() - start);
     }
 
@@ -4627,10 +4653,10 @@ void ScriptVMTests::testNativeScdaBridge() {
         std::vector<uint8_t> body;
         appendMarker(body, 1);  // selector slot 1
 
-        // SetStage <ref> 10 -> [2][<r1>][n 10]
+        // The marker selector supplies the quest reference; the bridged
+        // command only carries the stage token (nativeTokensToArguments
+        // prepends the selector reference).
         std::vector<uint8_t> payload;
-        appendU16(payload, 2);
-        payload.push_back('r');
         appendU16(payload, 1);
         payload.push_back('n');
         appendU32(payload, 10);
@@ -4658,7 +4684,8 @@ void ScriptVMTests::testNativeScdaBridge() {
         vm.variables().set(1, ScriptValue::makeRef(0x1234));
 
         const NativeVmResult result = vm.run(program, 0x0000, 0x1234);
-        const bool ok = result == NativeVmResult::Success;
+        const bool ok = result == NativeVmResult::Success &&
+                        questFlowController.getCurrentStage(0x1234) == 10;
         record("NativeBridge: command forwarded", ok,
                "A bridged command runs through the native VM without error",
                getTimeMs38() - start);
@@ -4750,6 +4777,413 @@ void ScriptVMTests::testNativeScdaBridge() {
 // ============================================
 // Run all tests
 // ============================================
+// ============================================
+// Quest stage transition / journal / SCRI (v1022)
+// ============================================
+void ScriptVMTests::testQuestJournalRuntime() {
+    auto makeCondition = [](uint16_t fn, uint8_t flags, float value,
+                            uint32_t p1, uint32_t p2) {
+        QuestCondition c;
+        c.functionIndex = fn;
+        c.flags = flags;
+        c.comparisonOp = static_cast<uint8_t>(flags >> 5);
+        c.comparisonValue = value;
+        c.param1 = p1;
+        c.param2 = p2;
+        return c;
+    };
+    auto makeBlock = [](uint16_t ordinal, uint8_t qsdt, const char* text,
+                        bool hasCnam) {
+        QuestStageBlock b;
+        b.scriptIndex = ordinal;
+        b.qsdtFlags = qsdt;
+        b.hasCnam = hasCnam;
+        if (text) b.logText = text;
+        return b;
+    };
+
+    // Test 1: SCRI/ICON/CNAM parse and record-wide QSDT ordinal.
+    {
+        const float start = getTimeMs38();
+        auto appendSub = [](std::vector<uint8_t>& out, const char* type,
+                            const std::vector<uint8_t>& body) {
+            out.insert(out.end(), type, type + 4);
+            const uint16_t size = static_cast<uint16_t>(body.size());
+            out.push_back(static_cast<uint8_t>(size & 0xFF));
+            out.push_back(static_cast<uint8_t>((size >> 8) & 0xFF));
+            out.insert(out.end(), body.begin(), body.end());
+        };
+        auto ascii = [](const char* text) {
+            return std::vector<uint8_t>(text, text + std::strlen(text));
+        };
+        std::vector<uint8_t> bytes;
+        appendSub(bytes, "EDID", ascii("TestQuest"));
+        appendSub(bytes, "ICON", ascii("Quests\\iconSEMisc.dds"));
+        std::vector<uint8_t> scri;
+        appendU32(scri, 0x00081F5B);
+        appendSub(bytes, "SCRI", scri);
+        appendSub(bytes, "INDX", {0x0A, 0x00});
+        appendSub(bytes, "QSDT", {0x00});
+        appendSub(bytes, "CNAM", ascii("ten"));
+        appendSub(bytes, "QSDT", {0x00});
+        appendSub(bytes, "CNAM", ascii("ten-b"));
+        appendSub(bytes, "INDX", {0x14, 0x00});
+        appendSub(bytes, "QSDT", {0x01});
+        appendSub(bytes, "CNAM", ascii("twenty"));
+
+        QuestRecord rec;
+        const bool parsed = QuestRecordParser::parse(bytes.data(), bytes.size(), rec);
+        const std::string* body2 = rec.findJournalText(2);
+        const bool ok = parsed && rec.scriptFormID == 0x00081F5B &&
+                        rec.iconPath == "Quests\\iconSEMisc.dds" &&
+                        rec.stages.size() == 2 &&
+                        rec.stages[0].blocks.size() == 2 &&
+                        rec.stages[0].blocks[0].scriptIndex == 0 &&
+                        rec.stages[0].blocks[1].scriptIndex == 1 &&
+                        rec.stages[1].blocks.size() == 1 &&
+                        rec.stages[1].blocks[0].scriptIndex == 2 &&
+                        rec.stages[0].blocks[0].hasCnam &&
+                        rec.stages[1].blocks[0].hasCnam &&
+                        body2 != nullptr && *body2 == "twenty" &&
+                        rec.findJournalText(99) == nullptr;
+        record("QuestJournal: SCRI/ICON/CNAM/record-wide ordinal", ok,
+               "QuestRecordParser stores scriptFormID, iconPath and QSDT ordinals",
+               getTimeMs38() - start);
+    }
+
+    // Test 2: 0x529AC0 SetStage / 0x529750 GetStage / 0x529B30 GetStageDone
+    // and block CTDA (0x56A950) gating.
+    {
+        const float start = getTimeMs38();
+        QuestFlowController flow;
+        const uint32_t qMain = 0x00081DD5;
+        const uint32_t qGate = 0x00081DD6;
+
+        QuestRecord gate;
+        gate.formID = qGate;
+        QuestStageEntry gate10;
+        gate10.stageIndex = 10;
+        gate.stages.push_back(gate10);
+
+        QuestRecord rec;
+        rec.formID = qMain;
+        rec.fullName = "Journal Quest";
+        rec.iconPath = "Quests\\iconSEMisc.dds";
+        QuestStageEntry s10;
+        s10.stageIndex = 10;
+        s10.blocks.push_back(makeBlock(0, 0x00, "Stage ten", true));
+        QuestStageEntry s20;
+        s20.stageIndex = 20;
+        QuestStageBlock blocked20 = makeBlock(1, 0x01, "Blocked twenty", true);
+        blocked20.conditions.push_back(
+            makeCondition(59, 0x00, 1.0f, qGate, 10));  // GetStageDone(qGate,10)==1
+        s20.blocks.push_back(blocked20);
+        QuestStageEntry s30;
+        s30.stageIndex = 30;
+        QuestStageBlock open30 = makeBlock(2, 0x01, "Open thirty", true);
+        open30.conditions.push_back(
+            makeCondition(59, 0x00, 1.0f, qGate, 10));
+        s30.blocks.push_back(open30);
+        rec.stages.push_back(s10);
+        rec.stages.push_back(s20);
+        rec.stages.push_back(s30);
+
+        flow.registerQuest(gate);
+        flow.registerQuest(rec);
+
+        QuestJournalUpdateType lastType = QuestJournalUpdateType::UPDATE;
+        int notifications = 0;
+        flow.setJournalUpdateCallback(
+            [&](const QuestJournalEntry& e) { ++notifications; lastType = e.updateType; });
+
+        const bool unmatchedRejected = !flow.setStage(qMain, 99);
+        const bool set10 = flow.setStage(qMain, 10);
+        const bool stage10 = flow.getCurrentStage(qMain) == 10;
+        const bool done10 = flow.getStageManager()->isStageDone(qMain, 10);
+        const bool notDone20 = !flow.getStageManager()->isStageDone(qMain, 20);
+        const bool newNotified = notifications == 1 &&
+                                 lastType == QuestJournalUpdateType::NEW_QUEST;
+
+        // Stage 20 entry is resolved (entry+1=1) even when its CTDA fails,
+        // but the dated/journal/completion side effects do not happen.
+        const bool set20 = flow.setStage(qMain, 20);
+        const bool stage20 = flow.getCurrentStage(qMain) == 20;
+        const bool done20 = flow.getStageManager()->isStageDone(qMain, 20);
+        const bool blockedNoJournal = notifications == 1 &&
+                                      !flow.isQuestCompleted(qMain);
+        const bool noDate = [&]() {
+            uint32_t d = 0;
+            return !flow.getStageManager()->getBlockJournalDate(qMain, 20, 1, d);
+        }();
+
+        // Lower SetStage does not reduce byte[quest+0x5c] and does not re-run
+        // stage 10's blocks because entry+1 is already set.
+        const bool set10again = flow.setStage(qMain, 10);
+        const bool maxKept = flow.getCurrentStage(qMain) == 20;
+        const bool noDupNotification = notifications == 1;
+
+        // Opening the gate makes the stage 30 condition pass and completes.
+        const bool gateSet = flow.setStage(qGate, 10);
+        const bool set30 = flow.setStage(qMain, 30);
+        const bool stage30 = flow.getCurrentStage(qMain) == 30;
+        const bool completed = flow.isQuestCompleted(qMain);
+        const bool completeNotified =
+            notifications == 2 && lastType == QuestJournalUpdateType::COMPLETED;
+
+        const bool ok = unmatchedRejected && set10 && stage10 && done10 &&
+                        notDone20 && newNotified && set20 && stage20 && done20 &&
+                        blockedNoJournal && noDate && set10again && maxKept &&
+                        noDupNotification && gateSet && set30 && stage30 &&
+                        completed && completeNotified;
+        record("QuestJournal: SetStage/GetStage/GetStageDone + block CTDA", ok,
+               "0x529AC0/0x529B30 semantics and 0x56A950 block gate",
+               getTimeMs38() - start);
+    }
+
+    // Test 3: 0x52AF40 CNAM body list, 0x52A8A0 filters, 0x6697A0 notification
+    // types, selected quest, and ICON path (quest+0x28).
+    {
+        const float start = getTimeMs38();
+        QuestFlowController flow;
+        const uint32_t q = 0x00081DD7;
+        QuestRecord rec;
+        rec.formID = q;
+        rec.fullName = "The Great Divide";
+        rec.iconPath = "Quests\\iconSEMisc.dds";
+        QuestStageEntry s10;
+        s10.stageIndex = 10;
+        s10.blocks.push_back(makeBlock(0, 0x00, "Stage ten journal", true));
+        QuestStageEntry s20;
+        s20.stageIndex = 20;
+        s20.blocks.push_back(makeBlock(1, 0x00, "Stage twenty journal", true));
+        QuestStageEntry s30;
+        s30.stageIndex = 30;
+        s30.blocks.push_back(makeBlock(2, 0x01, "Stage thirty complete", true));
+        rec.stages.push_back(s10);
+        rec.stages.push_back(s20);
+        rec.stages.push_back(s30);
+        flow.registerQuest(rec);
+
+        std::vector<QuestJournalEntry> notes;
+        flow.setJournalUpdateCallback(
+            [&](const QuestJournalEntry& e) { notes.push_back(e); });
+
+        flow.setStage(q, 10);
+        const auto selected1 = flow.collectJournal(q, false);
+        const auto active1 = flow.collectJournal(0, false);
+        const auto completed1 = flow.collectJournal(0, true);
+        const std::string* body = flow.getJournalText(q, 0);
+        const bool first = notes.size() == 1 &&
+            notes[0].updateType == QuestJournalUpdateType::NEW_QUEST &&
+            notes[0].questName == "The Great Divide" &&
+            notes[0].logText == "Stage ten journal" &&
+            notes[0].iconPath == "Quests\\iconSEMisc.dds" &&
+            notes[0].iconFullPath == "Icons\\Quests\\iconSEMisc.dds" &&
+            !notes[0].dateText.empty() && notes[0].journalDate != 0 &&
+            flow.getSelectedQuest() == q &&
+            selected1.size() == 1 && active1.size() == 1 &&
+            completed1.empty() && body != nullptr && *body == "Stage ten journal" &&
+            active1[0].iconFullPath == "Icons\\Quests\\iconSEMisc.dds";
+
+        flow.setStage(q, 20);
+        const auto selected2 = flow.collectJournal(q, false);
+        const auto active2 = flow.collectJournal(0, false);
+        const bool second = notes.size() == 2 &&
+            notes[1].updateType == QuestJournalUpdateType::UPDATE &&
+            notes[1].logText == "Stage twenty journal" &&
+            selected2.size() == 2 &&
+            selected2[0].logText == "Stage ten journal" &&
+            selected2[1].logText == "Stage twenty journal" &&
+            active2.size() == 1 && flow.getSelectedQuest() == q;
+
+        flow.setStage(q, 30);
+        const auto active3 = flow.collectJournal(0, false);
+        const auto completed3 = flow.collectJournal(0, true);
+        const auto selected3 = flow.collectJournal(q, false);
+        const bool third = notes.size() == 3 &&
+            notes[2].updateType == QuestJournalUpdateType::COMPLETED &&
+            flow.getSelectedQuest() == 0 && flow.isQuestCompleted(q) &&
+            active3.empty() && completed3.size() == 1 &&
+            completed3[0].questFormID == q && completed3[0].completed &&
+            selected3.size() == 3;
+
+        const bool ok = first && second && third;
+        record("QuestJournal: 0x52AF40/0x52A8A0 journal list + notification + ICON",
+               ok,
+               "Journal body lazy lookup, filters, selected quest and icon path",
+               getTimeMs38() - start);
+    }
+
+    // Test 4: blocks without CNAM still date/complete/run scripts but do not
+    // notify or enter the journal.
+    {
+        const float start = getTimeMs38();
+        QuestFlowController flow;
+        const uint32_t q = 0x00081DD8;
+        QuestRecord rec;
+        rec.formID = q;
+        rec.fullName = "No Journal";
+        QuestStageEntry s10;
+        s10.stageIndex = 10;
+        s10.blocks.push_back(makeBlock(0, 0x01, nullptr, false));
+        rec.stages.push_back(s10);
+        flow.registerQuest(rec);
+        int notes = 0;
+        flow.setJournalUpdateCallback([&](const QuestJournalEntry&) { ++notes; });
+        flow.setStage(q, 10);
+        uint32_t date = 0;
+        const bool dated = flow.getStageManager()->getBlockJournalDate(q, 10, 0, date);
+        const bool ok = dated && date != 0 && flow.isQuestCompleted(q) &&
+                        notes == 0 && flow.collectJournal(q, false).empty() &&
+                        flow.collectJournal(0, true).empty();
+        record("QuestJournal: block without CNAM", ok,
+               "No CNAM = no notification/journal; date and completion still apply",
+               getTimeMs38() - start);
+    }
+
+    // Test 4b: quest bit3 (0x08) re-opens the entry+1 and block date gates.
+    {
+        const float start = getTimeMs38();
+        QuestFlowController flow;
+        const uint32_t q = 0x00081DDC;
+        QuestRecord rec;
+        rec.formID = q;
+        rec.fullName = "ReResolve Quest";
+        QuestStageEntry s10;
+        s10.stageIndex = 10;
+        s10.blocks.push_back(makeBlock(0, 0x00, "Repeat journal", true));
+        rec.stages.push_back(s10);
+        flow.registerQuest(rec);
+        int notes = 0;
+        flow.setJournalUpdateCallback([&](const QuestJournalEntry&) { ++notes; });
+        flow.setStage(q, 10);
+        flow.setStage(q, 10);
+        const bool once = notes == 1;
+        flow.getStageManager()->setQuestReResolve(q, true);
+        flow.setStage(q, 10);
+        const bool reopened = notes == 2;
+        const bool ok = once && reopened;
+        record("QuestJournal: bit3 re-resolve gate", ok,
+               "bit3 re-allows entry+1 and block date resolution",
+               getTimeMs38() - start);
+    }
+
+    // Test 5: block scripts run only after the block CTDA passes.
+    {
+        const float start = getTimeMs38();
+        NpcManager npcManager;
+        npcManager.initialize();
+        QuestManager questManager;
+        questManager.initialize(&npcManager);
+        Player player;
+        QuestFlowController flow;
+        ScriptManager scriptManager;
+        scriptManager.init(&questManager, nullptr, &npcManager, nullptr, &flow);
+        flow.initialize(&questManager, nullptr, &scriptManager, &player,
+                        nullptr, nullptr, &npcManager, nullptr, nullptr);
+
+        const uint32_t q = 0x00081DD9;
+        const uint32_t gate = 0x00081DDA;
+        QuestRecord gateRec;
+        gateRec.formID = gate;
+        QuestStageEntry gate10;
+        gate10.stageIndex = 10;
+        gateRec.stages.push_back(gate10);
+
+        QuestRecord rec;
+        rec.formID = q;
+        rec.fullName = "Block Script";
+        QuestStageEntry s10;
+        s10.stageIndex = 10;
+        QuestStageBlock blocked = makeBlock(0, 0x00, nullptr, false);
+        blocked.script.bytecode = {0x00, 0x00, 0x00, 0x00};
+        blocked.conditions.push_back(makeCondition(59, 0x00, 1.0f, gate, 10));
+        s10.blocks.push_back(blocked);
+        QuestStageEntry s20;
+        s20.stageIndex = 20;
+        QuestStageBlock open = makeBlock(1, 0x00, nullptr, false);
+        open.script.bytecode = {0x00, 0x00, 0x00, 0x00};
+        open.conditions.push_back(makeCondition(59, 0x00, 1.0f, gate, 10));
+        s20.blocks.push_back(open);
+        rec.stages.push_back(s10);
+        rec.stages.push_back(s20);
+
+        flow.registerQuest(gateRec);
+        flow.registerQuest(rec);
+        flow.setStage(q, 10);
+        const bool noScriptBeforeGate = scriptManager.getActiveScriptCount() == 0;
+        flow.setStage(gate, 10);
+        flow.setStage(q, 20);
+        const bool scriptAfterGate = scriptManager.getActiveScriptCount() == 1;
+        const bool ok = noScriptBeforeGate && scriptAfterGate;
+        record("QuestJournal: block script after CTDA", ok,
+               "Failed CTDA skips script; passing CTDA starts inline script",
+               getTimeMs38() - start);
+    }
+
+    // Test 6: SCRI quest script is started from QuestRecord::scriptFormID and
+    // runs only while the quest is running (0x529AA0 -> 0x4FBE00).
+    {
+        const float start = getTimeMs38();
+        NpcManager npcManager;
+        npcManager.initialize();
+        QuestManager questManager;
+        questManager.initialize(&npcManager);
+        Player player;
+        QuestFlowController flow;
+        ScriptManager scriptManager;
+        scriptManager.init(&questManager, nullptr, &npcManager, nullptr, &flow);
+        flow.initialize(&questManager, nullptr, &scriptManager, &player,
+                        nullptr, nullptr, &npcManager, nullptr, nullptr);
+
+        const uint32_t q = 0x00081DDB;
+        const uint32_t scriptFormID = 0x00081F5B;
+        std::vector<uint8_t> body;
+        std::vector<uint8_t> payload;
+        appendU16(payload, 2);
+        payload.push_back('n');
+        appendU32(payload, q);
+        payload.push_back('n');
+        appendU32(payload, 20);
+        appendInstruction(body, 0x1039, payload);  // SetStage(q, 20)
+        // SCPT compiled scripts begin with Prologue (0x001D, length 0).
+        std::vector<uint8_t> code = {0x1D, 0x00, 0x00, 0x00};
+        appendBeginBlock(code, 0x0000, body);
+
+        ScriptData script;
+        script.formID = scriptFormID;
+        script.editorID = "QuestStageDriver";
+        script.scriptType = ScriptType::Quest;
+        script.bytecode = code;
+        scriptManager.loadScripts({script});
+
+        QuestRecord rec;
+        rec.formID = q;
+        rec.fullName = "SCRI Quest";
+        rec.scriptFormID = scriptFormID;
+        QuestStageEntry s20;
+        s20.stageIndex = 20;
+        rec.stages.push_back(s20);
+        flow.registerQuest(rec);
+
+        const bool scriptStarted = scriptManager.isScriptRunning(scriptFormID, q);
+        scriptManager.update(10.0f);
+        const bool notRunningSkips = flow.getCurrentStage(q) == 0;
+
+        const bool activated = flow.activateQuest(q);
+        scriptManager.update(4.0f);
+        const bool beforeDelay = flow.getCurrentStage(q) == 0;
+        scriptManager.update(2.0f);
+        const bool ranWhenRunning = flow.getCurrentStage(q) == 20;
+
+        const bool ok = scriptStarted && notRunningSkips && activated &&
+                        beforeDelay && ranWhenRunning;
+        record("QuestJournal: SCRI quest script running gate", ok,
+               "SCRI starts from record.scriptFormID and 0x4FBE00 runs only when running",
+               getTimeMs38() - start);
+    }
+}
+
 bool ScriptVMTests::runAllTests() {
     results.clear();
 
@@ -4767,6 +5201,7 @@ bool ScriptVMTests::runAllTests() {
     testNativeScdaVm();
     testNativeScdaDispatch();
     testNativeScdaBridge();
+    testQuestJournalRuntime();
 
     TEST_LOGI("========================================");
     TEST_LOGI("Results: %d passed, %d failed, %zu total",

@@ -578,6 +578,14 @@ void Renderer::applyDeferredUiLayoutResize(unsigned int width, unsigned int heig
     if (questUI) {
         questUI->setScreenSize(screenWidth, screenHeight);
     }
+    if (questLogUI) {
+        questLogUI->setScreenSize(static_cast<int>(screenWidth),
+                                  static_cast<int>(screenHeight));
+    }
+    if (uiToast) {
+        uiToast->setScreenSize(static_cast<int>(screenWidth),
+                               static_cast<int>(screenHeight));
+    }
 
     // Update SettingsUI layout
     if (settingsUI) {
@@ -2407,6 +2415,13 @@ bool Renderer::initDeferredConsoleRefsAndDebugTools() {
                 // wired, so this follows the same console/debug-menu route the
                 // inventory panel already uses.
                 toggleCharacterSheet();
+            } else if (menu == "journal" || menu == "quests" || menu == "questlog") {
+                if (questLogUI) {
+                    if (!questLogUI->isVisible()) {
+                        questLogUI->refreshQuests();
+                    }
+                    questLogUI->setVisible(!questLogUI->isVisible());
+                }
             }
         };
     refs.closeMenu = []() {
@@ -2912,6 +2927,16 @@ bool Renderer::initDeferredAudioScriptPhysics() {
         inventoryManager.get(),
         questFlowController.get(),
         assetManager ? &assetManager->getEsmManager() : nullptr);
+    // v1022 §4.1: SCPT records must be in ScriptManager for QUST SCRI to
+    // resolve. The world/ESM job can run before this deferred job, so load
+    // here when the ESM is already available (loadQuestsFromESM covers the
+    // opposite order).
+    if (assetManager && assetManager->getEsmManager().getPluginCount() > 0 &&
+        scriptManager->getLoadedScriptCount() == 0) {
+        scriptManager->loadScripts(assetManager->getEsmManager().getAllScripts());
+        LOGI("ScriptManager loaded %zu SCPT scripts from ESM",
+             assetManager->getEsmManager().getAllScripts().size());
+    }
     LOGI("ScriptManager initialized successfully");
 
         // Initialize Phase 36 Jolt Physics
@@ -3105,6 +3130,56 @@ bool Renderer::initDeferredMapAndInventoryUi() {
                         localizationManager.get());
     questUI->setTextRenderer(textRenderer.get());
     questUI->setScreenSize(screenWidth, screenHeight);
+
+    // v1022: wire the journal UI (UIQuestLog) to QuestFlowController's
+    // 0x52A8A0 list / 0x52AF40 CNAM body, and show 0x6697A0 notifications
+    // through UIToast (0x57ADD0 HUD notification equivalent).
+    if (uiSystem && textRenderer) {
+        questLogUI = std::make_shared<UIQuestLog>("Quest Log");
+        if (questLogUI->initialize(questManager.get(), textRenderer.get())) {
+            questLogUI->setQuestFlowController(questFlowController.get());
+            questLogUI->setScreenSize(static_cast<int>(screenWidth),
+                                      static_cast<int>(screenHeight));
+            questLogUI->setPosition(screenWidth * 0.1f, screenHeight * 0.1f);
+            questLogUI->setSize(screenWidth * 0.8f, screenHeight * 0.8f);
+            questLogUI->setVisible(false);
+            uiSystem->registerComponent(questLogUI, 17);
+            LOGI("UIQuestLog connected to QuestFlowController journal");
+        } else {
+            questLogUI.reset();
+        }
+
+        uiToast = std::make_unique<UIToast>();
+        if (uiToast->initialize(textRenderer.get(),
+                                static_cast<int>(screenWidth),
+                                static_cast<int>(screenHeight))) {
+            LOGI("UIToast initialized for quest journal notifications");
+        } else {
+            uiToast.reset();
+        }
+    }
+    if (questFlowController) {
+        questFlowController->setJournalUpdateCallback([this](const QuestJournalEntry& entry) {
+            LOGI("Quest journal update: type=%d quest=0x%08X name=%s date=%s icon=%s body=%s",
+                 static_cast<int>(entry.updateType), entry.questFormID,
+                 entry.questName.c_str(), entry.dateText.c_str(),
+                 entry.iconFullPath.c_str(), entry.logText.c_str());
+            if (questLogUI) {
+                questLogUI->refreshQuests();
+            }
+            if (uiToast) {
+                const char* prefix = "Quest Updated: ";
+                if (entry.updateType == QuestJournalUpdateType::NEW_QUEST) {
+                    prefix = "New Quest: ";
+                } else if (entry.updateType == QuestJournalUpdateType::COMPLETED) {
+                    prefix = "Quest Completed: ";
+                }
+                uiToast->showToast(UIToast::Toast(
+                    std::string(prefix) + entry.questName,
+                    UIToast::QUEST_UPDATED, 10.0f));
+            }
+        });
+    }
 
     return true;
 }
@@ -5489,6 +5564,14 @@ void Renderer::loadQuestsFromESM() {
         return;
     }
 
+    // v1022 §4.1: load SCPT scripts so QuestRecord::scriptFormID (SCRI) can
+    // resolve to a Script* and run for running quests (0x529860/0x529AA0).
+    if (scriptManager && scriptManager->getLoadedScriptCount() == 0) {
+        scriptManager->loadScripts(esmMgr.getAllScripts());
+        LOGI("ScriptManager loaded %zu SCPT scripts from ESM",
+             esmMgr.getAllScripts().size());
+    }
+
     const auto& quests = esmMgr.getAllQuests();
     std::vector<QuestRecord> records;
     records.reserve(quests.size());
@@ -5980,6 +6063,9 @@ void Renderer::render(float deltaTime) {
     // Update Phase 9 UI Framework
     if (uiSystem) {
         uiSystem->update(deltaTime);
+    }
+    if (uiToast) {
+        uiToast->update(deltaTime);
     }
 
     // Update Floating Combat Text
@@ -6489,6 +6575,9 @@ void Renderer::render(float deltaTime) {
     // Render UI
     if (questUI) {
         questUI->render();
+    }
+    if (uiToast) {
+        uiToast->render();
     }
 
     // Render Inventory UI
@@ -10095,6 +10184,11 @@ void Renderer::cleanup() {
     if (questUI) {
         questUI->cleanup();
     }
+    if (questLogUI) {
+        questLogUI->cleanup();
+        questLogUI.reset();
+    }
+    uiToast.reset();
 
     if (questManager) {
         questManager->cleanup();
@@ -11090,6 +11184,7 @@ bool Renderer::anyMenuOpen() const {
     if (isChargenUiActive()) return true;
     if (saveLoadUI && saveLoadUI->isVisible()) return true;
     if (questUI && questUI->getVisibility()) return true;
+    if (questLogUI && questLogUI->isVisible()) return true;
     if (inventoryUI && inventoryUI->isVisible()) return true;
     if (uiInventoryPanel && uiInventoryPanel->isVisible()) return true;
     if (characterSheetUI && characterSheetUI->isVisible()) return true;
@@ -11254,6 +11349,11 @@ bool Renderer::handleBackKey() {
         if (quickKeysMenuUI && quickKeysMenuUI->isVisible()) {
             quickKeysMenuUI->handleBack();
             LOGI("handleBackKey: Closed QuickKeysMenu");
+            return true;
+        }
+        if (questLogUI && questLogUI->isVisible()) {
+            questLogUI->setVisible(false);
+            LOGI("handleBackKey: Closed UIQuestLog");
             return true;
         }
         if (questUI && questUI->getVisibility()) {

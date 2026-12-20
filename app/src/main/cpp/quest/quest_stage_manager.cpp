@@ -3,163 +3,31 @@
 #include "../game/inventory_manager.h"
 #include "../world/world_manager.h"
 #include <algorithm>
-
-// ============================================================================
-// StageConditionEvaluator
-// ============================================================================
-
-bool StageConditionEvaluator::evaluate(const QuestCondition& cond,
-                                        uint32_t questFormID,
-                                        int32_t currentStage,
-                                        QuestManager* questMgr,
-                                        NpcManager* npcMgr,
-                                        WorldManager* worldMgr,
-                                        InventoryManager* invMgr) {
-    // Function indices are the real CTDA condition table indices
-    // (docs/RE_EXE_REPORT.md section 58.1), not the old dense list.
-    switch (cond.functionIndex) {
-        case 56: // GetQuestRunning
-            return evalGetQuestRunning(cond, questMgr);
-        case 58: // GetStage
-            return evalGetStage(cond, questFormID, questMgr);
-        case 59: // GetStageDone
-            return evalGetStageDone(cond, questFormID, questMgr);
-        case 46: // GetDead
-            return evalGetDead(cond, npcMgr);
-        case 47: // GetItemCount
-            return evalGetItemCount(cond, invMgr);
-        case 67: // GetInCell
-            return evalGetInCell(cond, worldMgr);
-        case 1:  // GetDistance
-            return evalGetDistance(cond, worldMgr);
-        // GetQuestCompleted is absent from the real condition function table;
-        // evalGetQuestCompleted is retained for reference but not dispatched.
-        default:
-            LOGD("Unhandled condition function: %u (%s)",
-                 cond.functionIndex, QuestCondition::getFunctionName(cond.functionIndex));
-            return false;
-    }
-}
-
-bool StageConditionEvaluator::evaluateAll(const std::vector<QuestCondition>& conditions,
-                                            uint32_t questFormID,
-                                            int32_t currentStage,
-                                            QuestManager* questMgr,
-                                            NpcManager* npcMgr,
-                                            WorldManager* worldMgr,
-                                            InventoryManager* invMgr) {
-    if (conditions.empty()) return true;
-
-    bool hasOrFlag = false;
-    bool anyTrue = false;
-
-    for (const auto& cond : conditions) {
-        bool result = evaluate(cond, questFormID, currentStage, questMgr, npcMgr, worldMgr, invMgr);
-
-        if (cond.flags & 0x01) {
-            // OR condition
-            hasOrFlag = true;
-            anyTrue = anyTrue || result;
-        } else {
-            // AND condition - if any AND condition fails, whole thing fails
-            if (!result) return false;
-        }
-    }
-
-    return hasOrFlag ? anyTrue : true;
-}
-
-bool StageConditionEvaluator::evalGetStage(const QuestCondition& cond,
-                                            uint32_t questFormID,
-                                            QuestManager* questMgr) {
-    if (!questMgr) return false;
-    auto quest = questMgr->getQuest(questFormID);
-    if (!quest) return false;
-
-    // Compare current stage with condition value
-    int32_t targetStage = static_cast<int32_t>(cond.comparisonValue);
-    // We need to get the current stage from the quest manager
-    // For now, check if the quest is in the expected state
-    switch (cond.comparisonOp) {
-        case 0: return quest->state == QuestState::IN_PROGRESS; // Equal
-        case 1: return quest->state != QuestState::IN_PROGRESS; // Not equal
-        default: return false;
-    }
-}
-
-bool StageConditionEvaluator::evalGetStageDone(const QuestCondition& cond,
-                                                uint32_t questFormID,
-                                                QuestManager* questMgr) {
-    if (!questMgr) return false;
-    auto quest = questMgr->getQuest(questFormID);
-    if (!quest) return false;
-
-    // Check if the quest has reached a certain stage
-    // This is a simplified check - in full implementation, we'd track stage history
-    return quest->state == QuestState::COMPLETED;
-}
-
-bool StageConditionEvaluator::evalGetQuestRunning(const QuestCondition& cond,
-                                                   QuestManager* questMgr) {
-    if (!questMgr) return false;
-    uint32_t targetQuest = cond.param1;
-    return questMgr->isQuestActive(targetQuest);
-}
-
-bool StageConditionEvaluator::evalGetQuestCompleted(const QuestCondition& cond,
-                                                     QuestManager* questMgr) {
-    if (!questMgr) return false;
-    uint32_t targetQuest = cond.param1;
-    return questMgr->isQuestCompleted(targetQuest);
-}
-
-bool StageConditionEvaluator::evalGetDead(const QuestCondition& cond,
-                                           NpcManager* npcMgr) {
-    if (!npcMgr) return false;
-    uint32_t npcFormID = cond.param1;
-    auto npc = npcMgr->getNPC(npcFormID);
-    if (!npc) return false;
-    return npc->status.currentHealth <= 0;
-}
-
-bool StageConditionEvaluator::evalGetItemCount(const QuestCondition& cond,
-                                                InventoryManager* invMgr) {
-    // Check player inventory for item count
-    if (!invMgr || !invMgr->getPlayerInventory()) return false;
-    uint32_t count = invMgr->getPlayerInventory()->getItemQuantity(cond.param1);
-    uint32_t required = static_cast<uint32_t>(cond.comparisonValue);
-    
-    // Compare based on comparisonOp
-    switch (cond.comparisonOp) {
-        case 0: return count == required;  // Equal
-        case 1: return count != required;  // Not equal
-        case 2: return count > required;   // Greater than
-        case 3: return count >= required;  // Greater or equal
-        case 4: return count < required;   // Less than
-        case 5: return count <= required;  // Less or equal
-        default: return count >= required; // Default: >=
-    }
-}
-
-bool StageConditionEvaluator::evalGetInCell(const QuestCondition& cond,
-                                             WorldManager* worldMgr) {
-    if (!worldMgr) return false;
-    // Check if player is in the specified cell
-    // This is a simplified check
-    return false;
-}
-
-bool StageConditionEvaluator::evalGetDistance(const QuestCondition& cond,
-                                               WorldManager* worldMgr) {
-    if (!worldMgr) return false;
-    // Check distance between player and target
-    // This is a simplified check
-    return false;
-}
+#include <cstring>
 
 // ============================================================================
 // QuestStageManager
 // ============================================================================
+
+class QuestStageManager::ConditionRuntimeAdapter : public game::ConditionRuntime {
+public:
+    ConditionRuntimeAdapter(const QuestStageManager& manager, uint32_t questFormID)
+        : manager_(manager), questFormID_(questFormID) {}
+
+    bool query(uint16_t index, uint32_t subject, uint32_t param1,
+               uint32_t param2, float& result) override {
+        return manager_.queryCondition(questFormID_, index, subject,
+                                       param1, param2, result);
+    }
+
+    float global_value(uint32_t globalFormID) override {
+        return manager_.globalValue(globalFormID);
+    }
+
+private:
+    const QuestStageManager& manager_;
+    uint32_t questFormID_ = 0;
+};
 
 QuestStageManager::QuestStageManager() {
     LOGD("QuestStageManager created");
@@ -193,29 +61,34 @@ bool QuestStageManager::initialize(QuestManager* questMgr,
 void QuestStageManager::cleanup() {
     questRecords_.clear();
     currentStages_.clear();
-    executedRunOnceBlocks_.clear();
+    runtimeFlags_.clear();
+    resolvedStages_.clear();
+    blockStates_.clear();
     questManager_ = nullptr;
     scriptManager_ = nullptr;
     npcManager_ = nullptr;
     worldManager_ = nullptr;
+    inventoryManager_ = nullptr;
     LOGD("QuestStageManager cleaned up");
 }
 
 void QuestStageManager::update(float deltaTime) {
-    // Evaluate stage conditions for all active quests
-    for (auto& [formID, stage] : currentStages_) {
-        evaluateStageConditions(formID);
-    }
+    // v1022 §5: the original has no per-frame stage condition scan. Stages
+    // only resolve through SetStage (0x529AC0) or caqs (0x52B080).
+    (void)deltaTime;
 }
 
 void QuestStageManager::registerQuest(const QuestRecord& record) {
     questRecords_[record.formID] = record;
 
-    // Initialize stage to 0 if not already set
+    // Byte[quest+0x5c] starts at 0.
     if (currentStages_.find(record.formID) == currentStages_.end()) {
-            currentStages_[record.formID] = 0;
-        }
+        currentStages_[record.formID] = 0;
     }
+    if (runtimeFlags_.find(record.formID) == runtimeFlags_.end()) {
+        runtimeFlags_[record.formID] = 0;
+    }
+}
 
 bool QuestStageManager::advanceStage(uint32_t questFormID, int32_t newStage) {
     auto it = currentStages_.find(questFormID);
@@ -234,40 +107,67 @@ bool QuestStageManager::advanceStage(uint32_t questFormID, int32_t newStage) {
     return setStage(questFormID, newStage);
 }
 
-bool QuestStageManager::setStage(uint32_t questFormID, int32_t stage) {
-    auto it = currentStages_.find(questFormID);
-    if (it == currentStages_.end()) {
-        it = currentStages_.emplace(questFormID, 0).first;
-        LOGD("Quest 0x%08X has no record; tracking stage state only", questFormID);
+const QuestStageEntry* QuestStageManager::findStageEntry(uint32_t questFormID,
+                                                         int32_t stage) const {
+    auto it = questRecords_.find(questFormID);
+    if (it == questRecords_.end()) return nullptr;
+    const uint8_t wanted = static_cast<uint8_t>(stage & 0xFF);
+    for (const auto& entry : it->second.stages) {
+        if (static_cast<uint8_t>(entry.stageIndex & 0xFF) == wanted) {
+            return &entry;
+        }
     }
+    return nullptr;
+}
 
-    int32_t oldStage = it->second;
-    if (oldStage == stage) {
-        LOGD("Quest 0x%08X: Stage %d is already active", questFormID, stage);
+bool QuestStageManager::setStage(uint32_t questFormID, int32_t stage) {
+    auto recordIt = questRecords_.find(questFormID);
+    if (recordIt == questRecords_.end()) {
+        LOGD("Quest 0x%08X has no record; SetStage cannot resolve", questFormID);
         return false;
     }
 
-    it->second = stage;
+    // 0x529AC0: linear scan for the first stage entry whose byte equals stage.
+    const QuestStageEntry* entry = findStageEntry(questFormID, stage);
+    if (!entry) {
+        LOGD("Quest 0x%08X: stage %d not found", questFormID, stage);
+        return false;
+    }
 
-    LOGI("Quest 0x%08X: Stage changed from %d to %d", questFormID, oldStage, stage);
+    auto& flags = runtimeFlags_[questFormID];
+    bool runtimeChanged = false;
 
-    // Create transition event
-    StageTransition transition;
-    transition.questFormID = questFormID;
-    transition.fromStage = oldStage;
-    transition.toStage = stage;
-
-    // Check if this is a completion or failure stage
-    auto recordIt = questRecords_.find(questFormID);
-    if (recordIt != questRecords_.end()) {
-        const auto* stageEntry = recordIt->second.findStage(stage);
-        if (stageEntry) {
-            transition.logText = stageEntry->logText;
-            transition.isCompletion = stageEntry->isCompletionStage();
+    // 0x529AEF..0x529B07: bit1==0 OR bit3!=0 sets running bit0.
+    if ((flags & 0x02) == 0 || (flags & 0x08) != 0) {
+        if ((flags & 0x01) == 0) {
+            flags |= 0x01;
+            runtimeChanged = true;
         }
     }
 
-    onStageTransition(transition);
+    // 0x529B09..0x529B0E: current stage is the monotonic maximum byte.
+    int32_t oldStage = currentStages_[questFormID];
+    const uint8_t oldByte = static_cast<uint8_t>(oldStage & 0xFF);
+    const uint8_t newByte = static_cast<uint8_t>(stage & 0xFF);
+    if (newByte > oldByte) {
+        currentStages_[questFormID] = static_cast<int32_t>(newByte);
+        StageTransition transition;
+        transition.questFormID = questFormID;
+        transition.fromStage = oldStage;
+        transition.toStage = static_cast<int32_t>(newByte);
+        transition.logText = entry->logText;
+        onStageTransition(transition);
+    }
+
+    if (runtimeChanged) {
+        notifyRuntimeChange(questFormID);
+    }
+
+    // 0x529B11..0x529B14: resolve the matching entry (0x52B080).
+    resolveStageEntry(questFormID, *entry);
+
+    // 0x529B19..0x529B25: vtable+0x40(0x10000000) SaveManager notify; the app
+    // has no SaveManager notification hook for quest flags.
     return true;
 }
 
@@ -277,55 +177,212 @@ int32_t QuestStageManager::getCurrentStage(uint32_t questFormID) const {
     return it->second;
 }
 
-bool QuestStageManager::evaluateStageConditions(uint32_t questFormID) {
-    auto recordIt = questRecords_.find(questFormID);
-    if (recordIt == questRecords_.end()) return false;
-
-    const auto& record = recordIt->second;
-    int32_t currentStage = currentStages_[questFormID];
-
-    // Check all stages that are ahead of current stage. A stage with no CTDA
-    // list is advanced by scripts/SetStage, not by the automatic condition
-    // scan: evaluateAll(empty) is vacuously true, so without this guard an
-    // active quest would jump straight to its final stage.
-    for (const auto& stage : record.stages) {
-        if (stage.stageIndex <= currentStage) continue;
-        if (stage.conditions.empty()) continue;
-
-        // Evaluate conditions for this stage
-        if (StageConditionEvaluator::evaluateAll(
-                stage.conditions, questFormID, currentStage,
-                questManager_, npcManager_, worldManager_, inventoryManager_)) {
-            // Conditions met - advance to this stage
-            LOGD("Quest 0x%08X: Stage %d conditions met, advancing",
-                 questFormID, stage.stageIndex);
-            setStage(questFormID, stage.stageIndex);
-            return true;
-        }
-    }
-
-    return false;
+bool QuestStageManager::isStageDone(uint32_t questFormID, int32_t stage) const {
+    const QuestStageEntry* entry = findStageEntry(questFormID, stage);
+    if (!entry) return false;
+    auto it = resolvedStages_.find(questFormID);
+    if (it == resolvedStages_.end()) return false;
+    return it->second.find(entry->stageIndex) != it->second.end();
 }
 
-bool QuestStageManager::tryAdvanceToStage(uint32_t questFormID, int32_t targetStage) {
-    auto recordIt = questRecords_.find(questFormID);
-    if (recordIt == questRecords_.end()) return false;
+bool QuestStageManager::isQuestRunning(uint32_t questFormID) const {
+    auto it = runtimeFlags_.find(questFormID);
+    return it != runtimeFlags_.end() && (it->second & 0x01) != 0;
+}
 
-    const auto& record = recordIt->second;
-    const auto* stageEntry = record.findStage(targetStage);
-    if (!stageEntry) {
-        LOGW("Quest 0x%08X: Stage %d not found", questFormID, targetStage);
-        return false;
+bool QuestStageManager::isQuestCompleted(uint32_t questFormID) const {
+    auto it = runtimeFlags_.find(questFormID);
+    return it != runtimeFlags_.end() && (it->second & 0x02) != 0;
+}
+
+bool QuestStageManager::canReResolve(uint32_t questFormID) const {
+    auto it = runtimeFlags_.find(questFormID);
+    return it != runtimeFlags_.end() && (it->second & 0x08) != 0;
+}
+
+void QuestStageManager::setQuestRunning(uint32_t questFormID, bool running) {
+    auto& flags = runtimeFlags_[questFormID];
+    const uint8_t before = flags;
+    if (running) {
+        flags |= 0x01;
+    } else {
+        flags &= static_cast<uint8_t>(~0x01);
+    }
+    if (flags != before) {
+        notifyRuntimeChange(questFormID);
+    }
+}
+
+void QuestStageManager::setQuestCompleted(uint32_t questFormID, bool completed) {
+    auto& flags = runtimeFlags_[questFormID];
+    const uint8_t before = flags;
+    if (completed) {
+        flags |= 0x02;
+    } else {
+        flags &= static_cast<uint8_t>(~0x02);
+    }
+    if (flags != before) {
+        notifyRuntimeChange(questFormID);
+    }
+}
+
+void QuestStageManager::setQuestReResolve(uint32_t questFormID, bool enabled) {
+    auto& flags = runtimeFlags_[questFormID];
+    if (enabled) {
+        flags |= 0x08;
+    } else {
+        flags &= static_cast<uint8_t>(~0x08);
+    }
+}
+
+bool QuestStageManager::getBlockJournalDate(uint32_t questFormID, int32_t stageIndex,
+                                            uint16_t blockOrdinal,
+                                            uint32_t& outDate) const {
+    auto it = blockStates_.find(makeBlockStateKey(questFormID, stageIndex, blockOrdinal));
+    if (it == blockStates_.end() || !it->second.hasLogDate) return false;
+    outDate = it->second.logDate;
+    return true;
+}
+
+void QuestStageManager::resolveStageEntry(uint32_t questFormID,
+                                          const QuestStageEntry& entry) {
+    auto& resolved = resolvedStages_[questFormID];
+    const bool alreadyResolved = resolved.find(entry.stageIndex) != resolved.end();
+    // 0x52B080: skip when entry+1 != 0 and quest bit3 is clear.
+    if (alreadyResolved && !canReResolve(questFormID)) {
+        return;
+    }
+    // entry+1 is set even when the block CTDA fails.
+    resolved.insert(entry.stageIndex);
+
+    for (const QuestStageBlock& block : entry.blocks) {
+        resolveBlock(questFormID, entry.stageIndex, block);
+    }
+}
+
+void QuestStageManager::resolveBlock(uint32_t questFormID, int32_t stageIndex,
+                                     const QuestStageBlock& block) {
+    const uint64_t key = makeBlockStateKey(questFormID, stageIndex, block.scriptIndex);
+    BlockRuntimeState& state = blockStates_[key];
+
+    // 0x52ADF0 step 1: block+0x64 already set is a duplicate date unless bit3.
+    if (state.hasLogDate && !canReResolve(questFormID)) {
+        LOGW("Trying to resolve a quest stage item that already has a log date. "
+             "quest=0x%08X stage=%d block=%u",
+             questFormID, stageIndex, block.scriptIndex);
+        return;
     }
 
-    // Evaluate conditions for the target stage
-    if (StageConditionEvaluator::evaluateAll(
-            stageEntry->conditions, questFormID, currentStages_[questFormID],
-            questManager_, npcManager_, worldManager_, inventoryManager_)) {
-        return setStage(questFormID, targetStage);
+    // 0x52ADF0 step 2: block CTDA (0x56A950). A failed list aborts all
+    // side effects below (date, completion, journal notification, script).
+    if (!evaluateBlockConditions(questFormID, block)) {
+        return;
     }
 
-    return false;
+    // 0x52ADF0 step 3a: date object at block+0x64 (0x47D390).
+    uint32_t journalDate = journalDateProvider_ ? journalDateProvider_() : 1;
+    state.hasLogDate = true;
+    state.logDate = journalDate;
+
+    // 0x52ADF0 step 3b: QSDT bit0 completes the quest (0x529840(quest,1)).
+    const bool completion = (block.qsdtFlags & 0x01) != 0;
+    if (completion) {
+        setQuestCompleted(questFormID, true);
+    }
+
+    // 0x52ADF0 step 3c: CNAM present -> 0x6697A0 journal registration/notify.
+    if (block.hasCnam && journalBlockCallback_) {
+        journalBlockCallback_(questFormID, stageIndex, block.scriptIndex, completion);
+    }
+
+    // 0x52ADF0 step 3d: block script (SCHR/SCDA) via 0x4FBE00.
+    startBlockScript(questFormID, stageIndex, block);
+}
+
+bool QuestStageManager::evaluateBlockConditions(uint32_t questFormID,
+                                                const QuestStageBlock& block) const {
+    if (block.conditions.empty()) return true;
+
+    std::vector<game::ConditionItem> items;
+    items.reserve(block.conditions.size());
+    for (const QuestCondition& condition : block.conditions) {
+        game::ConditionItem item;
+        item.flag = condition.flags;
+        std::memcpy(&item.comparison_value, &condition.comparisonValue,
+                    sizeof(float));
+        item.function_index = condition.functionIndex;
+        item.param1 = condition.param1;
+        item.param2 = condition.param2;
+        items.push_back(item);
+    }
+
+    ConditionRuntimeAdapter runtime(*this, questFormID);
+    // 0x52ADF0 calls 0x56A950(block+4, player, 0).
+    const game::EvalResult result =
+        game::evaluate_list(&items, 0x00000014u, 0, runtime);
+    return result.passed;
+}
+
+bool QuestStageManager::queryCondition(uint32_t questFormID, uint16_t index,
+                                       uint32_t subject, uint32_t param1,
+                                       uint32_t param2, float& out) const {
+    auto questFor = [&](uint32_t p1) {
+        return p1 != 0 ? p1 : questFormID;
+    };
+    switch (index) {
+        case 46: {  // GetDead
+            if (!npcManager_) return false;
+            auto npc = npcManager_->getNPC(param1);
+            if (!npc) { out = 0.0f; return true; }
+            out = npc->status.currentHealth <= 0.0f ? 1.0f : 0.0f;
+            return true;
+        }
+        case 47: {  // GetItemCount
+            if (!inventoryManager_ || !inventoryManager_->getPlayerInventory())
+                return false;
+            out = static_cast<float>(
+                inventoryManager_->getPlayerInventory()->getItemQuantity(param1));
+            return true;
+        }
+        case 56: {  // GetQuestRunning
+            out = isQuestRunning(questFor(param1)) ? 1.0f : 0.0f;
+            return true;
+        }
+        case 58: {  // GetStage
+            const int32_t stage = getCurrentStage(questFor(param1));
+            out = stage < 0 ? 0.0f : static_cast<float>(stage);
+            return true;
+        }
+        case 59: {  // GetStageDone
+            out = isStageDone(questFor(param1), static_cast<int32_t>(param2))
+                      ? 1.0f : 0.0f;
+            return true;
+        }
+        case 74: {  // GetGlobalValue
+            out = globalValue(param1);
+            return true;
+        }
+        case 79: {  // GetQuestVariable
+            if (!scriptManager_) return false;
+            return scriptManager_->getQuestVariable(questFor(param1), param2, out);
+        }
+        default:
+            (void)subject;
+            return false;
+    }
+}
+
+float QuestStageManager::globalValue(uint32_t globalFormID) const {
+    if (!scriptManager_) return 0.0f;
+    return scriptManager_->getGlobalVariable(globalFormID).toFloat();
+}
+
+void QuestStageManager::startBlockScript(uint32_t questFormID, int32_t stageIndex,
+                                         const QuestStageBlock& block) {
+    if (!scriptManager_ || !block.hasBytecode()) return;
+    const oblivion::script::InlineScriptKey key{
+        questFormID, static_cast<uint16_t>(stageIndex), block.scriptIndex};
+    scriptManager_->startInlineScript(block.script, key, questFormID);
 }
 
 const QuestRecord* QuestStageManager::getQuestRecord(uint32_t questFormID) const {
@@ -350,79 +407,22 @@ void QuestStageManager::importStageStates(const std::unordered_map<uint32_t, int
 }
 
 void QuestStageManager::onStageTransition(const StageTransition& transition) {
-    // Trigger scripts for the new stage
-    triggerStageScripts(transition.questFormID, transition.toStage);
-
-    // Check for quest completion
-    if (transition.isCompletion) {
-        checkCompletionStage(transition.questFormID, transition.toStage);
-    }
-
-    // Check for quest failure
-    if (transition.isFailure) {
-        checkFailStage(transition.questFormID, transition.toStage);
-    }
-
-    // Notify callback
     if (transitionCallback_) {
         transitionCallback_(transition);
     }
 }
 
-void QuestStageManager::triggerStageScripts(uint32_t questFormID, int32_t stageIndex) {
-    if (!scriptManager_) return;
-
-    auto recordIt = questRecords_.find(questFormID);
-    if (recordIt == questRecords_.end()) return;
-
-    const QuestStageEntry* stage = recordIt->second.findStage(stageIndex);
-    if (!stage) return;
-
-    for (const QuestStageBlock& block : stage->blocks) {
-        if (!block.hasBytecode()) {
-            continue;
-        }
-
-        if (!StageConditionEvaluator::evaluateAll(
-                block.conditions, questFormID, stageIndex, questManager_,
-                npcManager_, worldManager_, inventoryManager_)) {
-            continue;
-        }
-
-        const auto key = oblivion::script::InlineScriptKey{
-            questFormID, static_cast<uint16_t>(stageIndex), block.scriptIndex};
-        const uint64_t runOnceKey = makeRunOnceBlockKey(
-            questFormID, key.stageIndex, key.scriptIndex);
-        if (block.runsOnce() &&
-            executedRunOnceBlocks_.find(runOnceKey) != executedRunOnceBlocks_.end()) {
-            continue;
-        }
-
-        if (scriptManager_->startInlineScript(block.script, key, questFormID) >= 0 &&
-            block.runsOnce()) {
-            executedRunOnceBlocks_.insert(runOnceKey);
-        }
-    }
+void QuestStageManager::notifyRuntimeChange(uint32_t questFormID) {
+    if (!runtimeChangeCallback_) return;
+    auto it = runtimeFlags_.find(questFormID);
+    const uint8_t flags = (it != runtimeFlags_.end()) ? it->second : 0;
+    runtimeChangeCallback_(questFormID, (flags & 0x01) != 0, (flags & 0x02) != 0);
 }
 
-uint64_t QuestStageManager::makeRunOnceBlockKey(uint32_t questFormID,
-                                                 uint16_t stageIndex,
-                                                 uint16_t scriptIndex) {
+uint64_t QuestStageManager::makeBlockStateKey(uint32_t questFormID,
+                                              int32_t stageIndex,
+                                              uint16_t blockOrdinal) {
     return (static_cast<uint64_t>(questFormID) << 32) |
-           (static_cast<uint64_t>(stageIndex) << 16) |
-           scriptIndex;
-}
-
-bool QuestStageManager::checkCompletionStage(uint32_t questFormID, int32_t stageIndex) {
-    if (!questManager_) return false;
-
-    LOGI("Quest 0x%08X: Completion stage %d reached", questFormID, stageIndex);
-    return questManager_->completeQuest(questFormID);
-}
-
-bool QuestStageManager::checkFailStage(uint32_t questFormID, int32_t stageIndex) {
-    if (!questManager_) return false;
-
-    LOGI("Quest 0x%08X: Failure stage %d reached", questFormID, stageIndex);
-    return questManager_->failQuest(questFormID);
+           (static_cast<uint64_t>(static_cast<uint16_t>(stageIndex)) << 16) |
+           static_cast<uint64_t>(blockOrdinal);
 }

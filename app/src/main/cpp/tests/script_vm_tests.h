@@ -45,6 +45,7 @@ private:
     void testNativeScdaVm();
     void testNativeScdaDispatch();
     void testNativeScdaBridge();
+    void testQuestJournalRuntime();
 
     // Helper
     void record(const std::string& name, bool passed,

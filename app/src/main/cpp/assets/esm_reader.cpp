@@ -997,6 +997,8 @@ void ESMFile::decodeQuest(const ESMRecord& rec) {
     }
     QuestRecordParser::parse(raw.data(), raw.size(), qst.questRecord);
 
+    // SCRI is parsed by QuestRecordParser so both decoders share one source.
+    qst.scriptFormID = qst.questRecord.scriptFormID;
     qst.editorID = qst.questRecord.editorID;
     qst.fullName = qst.questRecord.fullName;
     qst.iconPath = qst.questRecord.iconPath;

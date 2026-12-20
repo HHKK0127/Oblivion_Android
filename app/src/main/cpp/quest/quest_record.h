@@ -36,10 +36,10 @@ enum class QuestFlag : uint8_t {
     UNKNOWN_80     = 0x80
 };
 
-// Quest stage flags. The on-disk QSDT byte is a per-block run-once flag, not a
-// stage flag, so it lives on QuestStageBlock::qsdtFlags. A stage carries no
-// flag byte of its own in the file; the only values that occur are 0x00 and
-// 0x01, and 0x01 marks the block that terminates the quest.
+// Quest stage flags. The on-disk QSDT byte belongs to a block, not a stage,
+// so it lives on QuestStageBlock::qsdtFlags. v1022 §2.3: bit0=1 asks 0x52ADF0
+// to call CompleteQuest (0x529840) after that block's CTDA passes. The legacy
+// enum/accessor names (RUN_ONCE / runsOnce) are kept for existing callers.
 enum class StageFlag : uint8_t {
     NONE     = 0x00,
     RUN_ONCE = 0x01
@@ -67,14 +67,18 @@ struct QuestCondition {
 // Quest Stage Entry (per-stage data)
 // ============================================================================
 struct QuestStageBlock {
-    uint16_t scriptIndex = 0;  // QSDT/SCHR block ordinal within the stage
-    uint8_t qsdtFlags = 0;     // Bit 0: run once
+    // EXE TESQuest block item +0x60: record-wide QSDT ordinal (not per-stage).
+    uint16_t scriptIndex = 0;
+    // EXE block+0x61: CNAM present. Journal body is read lazily by 0x52AF40.
+    bool hasCnam = false;
+    uint8_t qsdtFlags = 0;     // Bit 0: CompleteQuest after CTDA passes
     std::vector<QuestCondition> conditions;
     std::string logText;
     oblivion::script::ScriptData script;
 
     bool hasBytecode() const { return !script.bytecode.empty(); }
     bool runsOnce() const { return (qsdtFlags & 0x01) != 0; }
+    bool completesQuest() const { return (qsdtFlags & 0x01) != 0; }
 };
 
 struct QuestStageEntry {
@@ -85,14 +89,12 @@ struct QuestStageEntry {
     uint32_t nextQuestFormID = 0;
     std::vector<QuestStageBlock> blocks;
 
-    // A stage completes its quest when one of its blocks is a run-once block.
-    // The measurement over all 390 QUST records shows QSDT bit 0 predicts
-    // StopQuest far more strongly than position does (67% of flagged blocks
-    // below the highest stage call it against 1% of unflagged ones), so the
-    // flag is the completion signal and there is no separate stage flag byte.
+    // Prediction helper from ESM data: a stage has a completion block when
+    // any of its blocks has QSDT bit0 (the 0x52ADF0 CompleteQuest signal).
+    // Completion itself is applied per block only after its CTDA passes.
     bool isCompletionStage() const {
         for (const auto& block : blocks) {
-            if (block.runsOnce()) return true;
+            if (block.completesQuest()) return true;
         }
         return false;
     }
@@ -142,6 +144,8 @@ struct QuestRecord {
     std::string fullName;
     std::string description;
     std::string iconPath;
+    // SCRI: 4-byte attached quest script FormID (TESQuest+0x1c after 0x46F020).
+    uint32_t scriptFormID = 0;
     uint8_t questFlags = 0;
     uint8_t priority = 0;
 
@@ -158,6 +162,9 @@ struct QuestRecord {
     std::string altName;
 
     const QuestStageEntry* findStage(int32_t stageIndex) const;
+    // 0x52AF40: locate the CNAM text belonging to the record-wide QSDT
+    // ordinal. Returns nullptr when that block has no CNAM.
+    const std::string* findJournalText(uint16_t qsdtOrdinal) const;
     const QuestObjectiveEntry* findObjective(uint32_t objectiveIndex) const;
     bool hasCompletionStage() const;
     int32_t getCompletionStageIndex() const;

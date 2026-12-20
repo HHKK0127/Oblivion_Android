@@ -3,6 +3,7 @@
 #include "ui_panel.h"
 #include "text_renderer.h"
 #include "../game/quest_manager.h"
+#include "../quest/quest_flow_controller.h"
 #include <memory>
 #include <vector>
 #include <unordered_map>
@@ -16,6 +17,11 @@ public:
     ~UIQuestLog() override = default;
 
     bool initialize(QuestManager* questMgr, TextRenderer* textRenderer);
+    // v1022: journal list comes from QuestFlowController 0x52A8A0.
+    void setQuestFlowController(QuestFlowController* flow);
+    const std::vector<QuestJournalEntry>& getDisplayedEntries() const {
+        return displayedEntries;
+    }
 
     void update(float deltaTime) override;
     bool onTouchDown(float x, float y, int pointerId) override;
@@ -26,6 +32,7 @@ public:
 
 private:
     QuestManager* questManager = nullptr;
+    QuestFlowController* questFlowController = nullptr;
     TextRenderer* textRenderer = nullptr;
 
     int screenWidth = 1080;
@@ -36,6 +43,7 @@ private:
     int scrollOffset = 0;
 
     std::vector<std::shared_ptr<Quest>> displayedQuests;
+    std::vector<QuestJournalEntry> displayedEntries;
 
     static constexpr float ROW_H = 52.0f;
     static constexpr float ROW_GAP = 4.0f;
@@ -52,6 +60,8 @@ private:
     void renderFilterTabs();
     void renderQuestList();
     void renderQuestDetail();
+    void renderJournalList();
+    void renderJournalDetail();
     void renderScrollButtons();
 
     int  hitTestFilterTab(float x, float y) const;

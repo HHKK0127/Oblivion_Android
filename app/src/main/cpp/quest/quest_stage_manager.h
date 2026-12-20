@@ -3,6 +3,7 @@
 #include "quest_record.h"
 #include "../game/quest_manager.h"
 #include "../script/script_manager.h"
+#include "../game/condition_system.h"
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -22,8 +23,9 @@
 
 // ============================================================================
 // Quest Stage Manager
-// Phase 39: Manages quest stage transitions, condition evaluation,
-//           and script integration
+// Phase 39: Manages quest stage transitions, block CTDA and stage scripts.
+// Runtime semantics follow v1022 (tmp/re/v1022_quest_journal.md):
+//   SetStage 0x529AC0 -> resolve entry 0x52B080 -> block 0x52ADF0.
 // ============================================================================
 
 // Forward declarations
@@ -43,51 +45,21 @@ struct StageTransition {
 };
 
 // ============================================================================
-// Stage Condition Evaluator
-// ============================================================================
-class StageConditionEvaluator {
-public:
-    // Evaluate a single condition against current game state
-    static bool evaluate(const QuestCondition& cond,
-                         uint32_t questFormID,
-                         int32_t currentStage,
-                         class QuestManager* questMgr,
-                         class NpcManager* npcMgr,
-                         class WorldManager* worldMgr,
-                         class InventoryManager* invMgr = nullptr);
-
-    // Evaluate all conditions for a stage (AND logic, unless OR flag set)
-    static bool evaluateAll(const std::vector<QuestCondition>& conditions,
-                            uint32_t questFormID,
-                            int32_t currentStage,
-                            class QuestManager* questMgr,
-                            class NpcManager* npcMgr,
-                            class WorldManager* worldMgr,
-                            class InventoryManager* invMgr = nullptr);
-
-private:
-    // Individual condition evaluators
-    static bool evalGetStage(const QuestCondition& cond, uint32_t questFormID,
-                             class QuestManager* questMgr);
-    static bool evalGetStageDone(const QuestCondition& cond, uint32_t questFormID,
-                                 class QuestManager* questMgr);
-    static bool evalGetQuestRunning(const QuestCondition& cond,
-                                    class QuestManager* questMgr);
-    static bool evalGetQuestCompleted(const QuestCondition& cond,
-                                      class QuestManager* questMgr);
-    static bool evalGetDead(const QuestCondition& cond, class NpcManager* npcMgr);
-    static bool evalGetItemCount(const QuestCondition& cond,
-                                 class InventoryManager* invMgr);
-    static bool evalGetInCell(const QuestCondition& cond, class WorldManager* worldMgr);
-    static bool evalGetDistance(const QuestCondition& cond, class WorldManager* worldMgr);
-};
-
-// ============================================================================
 // Quest Stage Manager
 // ============================================================================
 class QuestStageManager {
 public:
     using StageTransitionCallback = std::function<void(const StageTransition&)>;
+    // 0x529820 / 0x529840: running bit0 and completed bit1 changed.
+    using RuntimeChangeCallback =
+        std::function<void(uint32_t questFormID, bool running, bool completed)>;
+    // 0x52ADF0 -> 0x6697A0: a CNAM block passed its CTDA and is now journaled.
+    using JournalBlockCallback = std::function<void(uint32_t questFormID,
+                                                    int32_t stageIndex,
+                                                    uint16_t blockOrdinal,
+                                                    bool completion)>;
+    // 0x47D390: current game date packed as two u16 (day, year).
+    using JournalDateProvider = std::function<uint32_t()>;
 
     QuestStageManager();
     ~QuestStageManager();
@@ -107,12 +79,25 @@ public:
 
     // Stage operations
     bool advanceStage(uint32_t questFormID, int32_t newStage);
+    // 0x529AC0: find first entry whose low byte equals stage (1 byte).
     bool setStage(uint32_t questFormID, int32_t stage);
+    // 0x529750: byte[quest+0x5c], monotonic maximum stage.
     int32_t getCurrentStage(uint32_t questFormID) const;
+    // 0x529B30: entry+1 resolved flag for the first entry matching stage.
+    bool isStageDone(uint32_t questFormID, int32_t stage) const;
 
-    // Stage evaluation (check if conditions are met to advance)
-    bool evaluateStageConditions(uint32_t questFormID);
-    bool tryAdvanceToStage(uint32_t questFormID, int32_t targetStage);
+    // 0x529820 / 0x529840 runtime flags (bit0 running, bit1 completed, bit3 re-resolve).
+    bool isQuestRunning(uint32_t questFormID) const;
+    bool isQuestCompleted(uint32_t questFormID) const;
+    bool canReResolve(uint32_t questFormID) const;
+    void setQuestRunning(uint32_t questFormID, bool running);
+    void setQuestCompleted(uint32_t questFormID, bool completed);
+    // bit3 (0x08): v1022 gate that permits re-resolving an already resolved entry.
+    void setQuestReResolve(uint32_t questFormID, bool enabled);
+
+    // Per-block journal date (block+0x64). Returns false when not dated yet.
+    bool getBlockJournalDate(uint32_t questFormID, int32_t stageIndex,
+                             uint16_t blockOrdinal, uint32_t& outDate) const;
 
     // Get quest record
     const QuestRecord* getQuestRecord(uint32_t questFormID) const;
@@ -120,6 +105,15 @@ public:
     // Callbacks
     void setStageTransitionCallback(StageTransitionCallback callback) {
         transitionCallback_ = std::move(callback);
+    }
+    void setRuntimeChangeCallback(RuntimeChangeCallback callback) {
+        runtimeChangeCallback_ = std::move(callback);
+    }
+    void setJournalBlockCallback(JournalBlockCallback callback) {
+        journalBlockCallback_ = std::move(callback);
+    }
+    void setJournalDateProvider(JournalDateProvider provider) {
+        journalDateProvider_ = std::move(provider);
     }
 
     // Query
@@ -131,14 +125,28 @@ public:
     void importStageStates(const std::unordered_map<uint32_t, int32_t>& states);
 
 private:
+    struct BlockRuntimeState {
+        bool hasLogDate = false;
+        uint32_t logDate = 0;
+    };
+
+    // CondFuncRuntime adapter for 0x56A950 -> 0x56A510/0x56AC50.
+    class ConditionRuntimeAdapter;
+
     // Quest records (FormID -> QuestRecord)
     std::unordered_map<uint32_t, QuestRecord> questRecords_;
 
-    // Current stage per quest (FormID -> stage index)
+    // Current stage per quest (FormID -> byte[quest+0x5c])
     std::unordered_map<uint32_t, int32_t> currentStages_;
 
-    // QSDT run-once blocks that have been scheduled during this quest runtime.
-    std::unordered_set<uint64_t> executedRunOnceBlocks_;
+    // TESQuest+0x3c runtime flag byte per quest.
+    std::unordered_map<uint32_t, uint8_t> runtimeFlags_;
+
+    // Entry+1 executed flags keyed by formID -> first matching stage index.
+    std::unordered_map<uint32_t, std::unordered_set<int32_t>> resolvedStages_;
+
+    // Block runtime dates keyed by (questFormID, stageIndex, blockOrdinal).
+    std::unordered_map<uint64_t, BlockRuntimeState> blockStates_;
 
     // Game system pointers
     QuestManager* questManager_ = nullptr;
@@ -147,15 +155,27 @@ private:
     WorldManager* worldManager_ = nullptr;
     InventoryManager* inventoryManager_ = nullptr;
 
-    // Callback
+    // Callbacks
     StageTransitionCallback transitionCallback_;
+    RuntimeChangeCallback runtimeChangeCallback_;
+    JournalBlockCallback journalBlockCallback_;
+    JournalDateProvider journalDateProvider_;
 
     // Internal
     void onStageTransition(const StageTransition& transition);
-    void triggerStageScripts(uint32_t questFormID, int32_t stageIndex);
-    bool checkCompletionStage(uint32_t questFormID, int32_t stageIndex);
-    bool checkFailStage(uint32_t questFormID, int32_t stageIndex);
-    static uint64_t makeRunOnceBlockKey(uint32_t questFormID,
-                                        uint16_t stageIndex,
-                                        uint16_t scriptIndex);
+    void notifyRuntimeChange(uint32_t questFormID);
+    const QuestStageEntry* findStageEntry(uint32_t questFormID, int32_t stage) const;
+    void resolveStageEntry(uint32_t questFormID, const QuestStageEntry& entry);
+    void resolveBlock(uint32_t questFormID, int32_t stageIndex,
+                      const QuestStageBlock& block);
+    bool evaluateBlockConditions(uint32_t questFormID,
+                                 const QuestStageBlock& block) const;
+    bool queryCondition(uint32_t questFormID, uint16_t index,
+                        uint32_t subject, uint32_t param1, uint32_t param2,
+                        float& out) const;
+    float globalValue(uint32_t globalFormID) const;
+    void startBlockScript(uint32_t questFormID, int32_t stageIndex,
+                          const QuestStageBlock& block);
+    static uint64_t makeBlockStateKey(uint32_t questFormID, int32_t stageIndex,
+                                      uint16_t blockOrdinal);
 };

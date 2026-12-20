@@ -31,6 +31,17 @@ const QuestStageEntry* QuestRecord::findStage(int32_t stageIndex) const {
     return nullptr;
 }
 
+const std::string* QuestRecord::findJournalText(uint16_t qsdtOrdinal) const {
+    for (const auto& stage : stages) {
+        for (const auto& block : stage.blocks) {
+            if (block.scriptIndex == qsdtOrdinal && block.hasCnam) {
+                return &block.logText;
+            }
+        }
+    }
+    return nullptr;
+}
+
 const QuestObjectiveEntry* QuestRecord::findObjective(uint32_t objectiveIndex) const {
     for (const auto& obj : objectives) {
         if (obj.objectiveIndex == objectiveIndex) return &obj;
@@ -104,6 +115,7 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
     QuestStageEntry* currentStage = nullptr;
     QuestStageBlock* currentBlock = nullptr;
     QuestTarget* currentTarget = nullptr;
+    // EXE block+0x60 is the record-wide QSDT ordinal (v1022 §1).
     uint16_t blockIndex = 0;
 
     size_t offset = 0;
@@ -154,13 +166,13 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
                 currentStage = &outRecord.stages.back();
                 currentBlock = nullptr;
                 currentTarget = nullptr;
-                blockIndex = 0;
             }
         } else if (std::memcmp(recType, "QSDT", 4) == 0) {
-            // QSDT opens a script block. Its byte is a run-once flag, and the
-            // block index must be the QSDT ordinal rather than the ordinal of
-            // the blocks that happen to carry SCDA, because 1,277 blocks
-            // declare a header with neither bytecode nor source.
+            // QSDT opens a script block. Its byte bit0 is the 0x52ADF0
+            // CompleteQuest signal (v1022 §2.3), and the block index must be
+            // the record-wide QSDT ordinal rather than the ordinal of blocks
+            // that happen to carry SCDA because 1,277 blocks declare a header
+            // with neither bytecode nor source.
             if (currentStage && recSize >= 1) {
                 QuestStageBlock block;
                 block.scriptIndex = blockIndex++;
@@ -215,12 +227,15 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
             // 194 multi-block stages carrying more than one CNAM have texts
             // that all differ, so a single per-stage logText cannot represent
             // real data.
-            if (currentBlock && recSize > 0) {
-                size_t len = recSize;
-                while (len > 0 && recData[len - 1] == '\0') --len;
-                currentBlock->logText.assign(reinterpret_cast<const char*>(recData), len);
-                if (currentStage->logText.empty()) {
-                    currentStage->logText = currentBlock->logText;
+            if (currentBlock) {
+                currentBlock->hasCnam = true;
+                if (recSize > 0) {
+                    size_t len = recSize;
+                    while (len > 0 && recData[len - 1] == '\0') --len;
+                    currentBlock->logText.assign(reinterpret_cast<const char*>(recData), len);
+                    if (currentStage->logText.empty()) {
+                        currentStage->logText = currentBlock->logText;
+                    }
                 }
             }
         } else if (std::memcmp(recType, "QSTA", 4) == 0) {
@@ -253,6 +268,11 @@ bool QuestRecordParser::parse(const uint8_t* data, size_t dataSize, QuestRecord&
                     // stage; they gate the quest itself.
                     outRecord.conditions.push_back(cond);
                 }
+            }
+        } else if (std::memcmp(recType, "SCRI", 4) == 0) {
+            // SCRI is a 4-byte FormID (255/390 QUST records in Oblivion.esm).
+            if (recSize >= 4) {
+                std::memcpy(&outRecord.scriptFormID, recData, 4);
             }
         } else if (std::memcmp(recType, "ICON", 4) == 0 ||
                    std::memcmp(recType, "SCRN", 4) == 0) {

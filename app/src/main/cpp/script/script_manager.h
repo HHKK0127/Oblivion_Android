@@ -68,6 +68,7 @@ struct ActiveScript {
     bool nativeInitialRunDone = false;
     uint32_t pendingNativeEvents = 0;
     bool nativeIsQuest = false;
+    bool isQuestScript = false;
     float nativeQuestElapsed = 0.0f;
     float nativeQuestDelay = kQuestScriptDelayTimeDefault;
 };
@@ -124,6 +125,9 @@ public:
     // Query
     const ScriptData* getScript(uint32_t formID) const;
     bool isScriptRunning(uint32_t scriptFormID, uint32_t selfRefFormID) const;
+    // v1022 §4.1: quest script local variable lookup (GetQuestVariable 79).
+    bool getQuestVariable(uint32_t questFormID, uint32_t variableIndex,
+                          float& outValue) const;
     size_t getActiveScriptCount() const { return activeScripts_.size(); }
     size_t getLoadedScriptCount() const { return scripts_.size(); }
 

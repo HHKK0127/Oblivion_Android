@@ -1929,8 +1929,11 @@ FunctionResult ScriptFunctions::fnIsQuestStageDone(
     uint32_t questFormID = static_cast<uint32_t>(args[0].toInt());
     int32_t stage = args[1].toInt();
     result.success = true;
+    // v1022 §2.2: 0x529B30 returns entry+1 for the matching stage (not the
+    // current stage >= stage approximation used before).
     result.returnValue = ScriptValue::makeInt(
-        questFlowController_->getCurrentStage(questFormID) >= stage ? 1 : 0);
+        questFlowController_->getStageManager()->isStageDone(questFormID, stage)
+            ? 1 : 0);
     return result;
 }
 

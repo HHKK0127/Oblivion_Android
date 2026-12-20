@@ -128,6 +128,7 @@ int ScriptManager::startScript(uint32_t scriptFormID, uint32_t selfRefFormID, ui
     active.context.setTargetRef(targetRefFormID);
     active.waitingForFrame = false;
     active.waitTimer = 0.0f;
+    active.isQuestScript = (it->second.scriptType == ScriptType::Quest);
 
     // Link native SCDA program if available
     auto nativeIt = nativePrograms_.find(scriptFormID);
@@ -272,19 +273,23 @@ void ScriptManager::update(float deltaTime) {
             active.waitTimer = 0.0f;
         }
 
+        // v1022 §4.1: quest scripts only execute for running quests
+        // (0x4402F0 checks quest+0x3c bit0 before 0x529AA0 -> 0x4FBE00).
+        if (active.isQuestScript) {
+            const bool running =
+                questFlowController_ != nullptr &&
+                questFlowController_->isQuestRunning(active.selfRefFormID);
+            if (!running) {
+                continue;
+            }
+        }
+
         // Execute script: native SCDA VM for compiled scripts, synthetic VM
         // for scripts in the Opcode/FunctionID encoding.
         if (active.nativeProgram) {
             if (active.nativeIsQuest) {
                 // 0x4402F0 -> 0x529AA0 -> 0x4FBE00: running quests only,
                 // periodic with fQuestScriptDelayTime (default 5.0 s).
-                const bool running =
-                    questFlowController_ != nullptr &&
-                    questFlowController_->getQuestState(active.selfRefFormID) ==
-                        QuestFlowState::ACTIVE;
-                if (!running) {
-                    continue;
-                }
                 active.nativeQuestElapsed += deltaTime;
                 if (active.nativeQuestElapsed < active.nativeQuestDelay) {
                     continue;
@@ -442,6 +447,23 @@ const ScriptData* ScriptManager::getScript(uint32_t formID) const {
         return &it->second;
     }
     return nullptr;
+}
+
+bool ScriptManager::getQuestVariable(uint32_t questFormID, uint32_t variableIndex,
+                                     float& outValue) const {
+    for (const auto& active : activeScripts_) {
+        if (active.isInlineScript || active.selfRefFormID != questFormID ||
+            !active.isQuestScript) {
+            continue;
+        }
+        if (!active.eventList.variables().contains(variableIndex)) {
+            return false;
+        }
+        outValue = static_cast<float>(
+            active.eventList.variables().getDouble(variableIndex));
+        return true;
+    }
+    return false;
 }
 
 bool ScriptManager::isScriptRunning(uint32_t scriptFormID, uint32_t selfRefFormID) const {

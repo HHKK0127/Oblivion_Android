@@ -24,6 +24,11 @@ UIQuestLog::UIQuestLog(const std::string& title)
     setVisible(false);
 }
 
+void UIQuestLog::setQuestFlowController(QuestFlowController* flow) {
+    questFlowController = flow;
+    refreshQuests();
+}
+
 bool UIQuestLog::initialize(QuestManager* qm, TextRenderer* tr) {
     if (!qm || !tr) return false;
     questManager = qm;
@@ -67,8 +72,37 @@ void UIQuestLog::renderGenericBackground(float x, float y, float w, float h, flo
 }
 
 void UIQuestLog::refreshQuests() {
-    if (!questManager) return;
     displayedQuests.clear();
+    displayedEntries.clear();
+    if (questFlowController) {
+        // 0x52A8A0: selectedQuest != 0 lists every journal block of that quest;
+        // selectedQuest == 0 filters by completed bit1 and dedupes quests.
+        switch (currentFilter) {
+            case QuestFilter::ACTIVE: {
+                const uint32_t selected = questFlowController->getSelectedQuest();
+                if (selected != 0) {
+                    displayedEntries = questFlowController->collectJournal(selected, false);
+                } else {
+                    displayedEntries = questFlowController->collectJournal(0, false);
+                }
+                break;
+            }
+            case QuestFilter::COMPLETED:
+                displayedEntries = questFlowController->collectJournal(0, true);
+                break;
+            case QuestFilter::ALL:
+                displayedEntries = questFlowController->collectJournal(0, false);
+                {
+                    auto done = questFlowController->collectJournal(0, true);
+                    displayedEntries.insert(displayedEntries.end(), done.begin(), done.end());
+                }
+                break;
+        }
+        selectedQuestIndex = -1;
+        scrollOffset = 0;
+        return;
+    }
+    if (!questManager) return;
     auto active = questManager->getActiveQuests();
     auto completed = questManager->getCompletedQuests();
     switch (currentFilter) {
@@ -94,13 +128,16 @@ bool UIQuestLog::onTouchDown(float x, float y, int pointerId) {
     int tab = hitTestFilterTab(x, y);
     if (tab >= 0) { currentFilter = (QuestFilter)tab; refreshQuests(); return true; }
     if (hitTestScrollUp(x, y)) { if (scrollOffset > 0) --scrollOffset; return true; }
+    const int itemCount = questFlowController
+        ? static_cast<int>(displayedEntries.size())
+        : static_cast<int>(displayedQuests.size());
     if (hitTestScrollDown(x, y)) {
-        int maxOff = std::max(0, (int)displayedQuests.size() - MAX_VISIBLE);
+        int maxOff = std::max(0, itemCount - MAX_VISIBLE);
         if (scrollOffset < maxOff) ++scrollOffset;
         return true;
     }
     int row = hitTestQuestRow(x, y);
-    if (row >= 0 && scrollOffset + row < (int)displayedQuests.size()) {
+    if (row >= 0 && scrollOffset + row < itemCount) {
         selectedQuestIndex = scrollOffset + row;
         return true;
     }
@@ -119,10 +156,19 @@ void UIQuestLog::render() {
     glm::vec2 cs = getContentSize();
     renderGenericBackground(cp.x, cp.y, cs.x, cs.y);
     renderFilterTabs();
-    renderQuestList();
-    renderScrollButtons();
-    if (selectedQuestIndex >= 0 && selectedQuestIndex < (int)displayedQuests.size())
-        renderQuestDetail();
+    if (questFlowController) {
+        renderJournalList();
+        renderScrollButtons();
+        if (selectedQuestIndex >= 0 &&
+            selectedQuestIndex < (int)displayedEntries.size())
+            renderJournalDetail();
+    } else {
+        renderQuestList();
+        renderScrollButtons();
+        if (selectedQuestIndex >= 0 &&
+            selectedQuestIndex < (int)displayedQuests.size())
+            renderQuestDetail();
+    }
 
     if (depthTestEnabled) glEnable(GL_DEPTH_TEST);
 }
@@ -287,6 +333,97 @@ void UIQuestLog::renderQuestDetail() {
             snprintf(buf2, sizeof(buf2), "  %.0f XP", q->reward.experiencePoints);
             textRenderer->renderText(buf2, tx, ty, glm::vec3(0.4f, 0.7f, 0.3f), 0.65f);
         }
+    }
+}
+
+void UIQuestLog::renderJournalList() {
+    glm::vec2 cp = getContentPosition();
+    glm::vec2 cs = getContentSize();
+    float listW = cs.x - 220.0f;
+    float y = cp.y + 30.0f;
+    int visEnd = std::min(scrollOffset + MAX_VISIBLE, (int)displayedEntries.size());
+    for (int i = scrollOffset; i < visEnd; ++i) {
+        const auto& e = displayedEntries[i];
+        bool sel = (i == selectedQuestIndex);
+        float ry = y + (float)(i - scrollOffset) * (ROW_H + ROW_GAP);
+
+        GLuint t = tex(std::string("menus/") +
+            (sel ? "dialog__dialog_selection_full" : "dialog__dialog_selection_cut"));
+        if (t != 0) {
+            glm::vec4 tint = sel
+                ? glm::vec4(0.55f, 0.45f, 0.33f, 1.0f)
+                : glm::vec4(0.68f, 0.58f, 0.48f, 0.85f);
+            UIDrawHelper::drawTexturedQuad(cp.x, ry, listW, ROW_H, t, tint,
+                                           screenWidth, screenHeight);
+        }
+        glm::vec3 sc = e.completed ? glm::vec3(0.4f, 0.7f, 0.3f)
+                                   : glm::vec3(0.85f, 0.65f, 0.13f);
+        UIDrawHelper::drawColoredQuad(cp.x, ry, 5.0f, ROW_H,
+                                      glm::vec4(sc.x, sc.y, sc.z, 1.0f),
+                                      screenWidth, screenHeight);
+        if (textRenderer) {
+            textRenderer->renderText(e.questName, cp.x + 10.0f, ry + 4.0f,
+                                     glm::vec3(0.1f, 0.1f, 0.1f), 0.8f);
+            textRenderer->renderText(e.dateText, cp.x + 10.0f, ry + 22.0f,
+                                     glm::vec3(0.36f, 0.25f, 0.20f), 0.65f);
+            textRenderer->renderText(e.completed ? "Completed" : "In Progress",
+                                     cp.x + listW - 80.0f, ry + 12.0f,
+                                     sc, 0.65f);
+        }
+    }
+    if (displayedEntries.empty() && textRenderer) {
+        GLuint t = tex("menus/dialog__dialog_selection_cut");
+        if (t != 0) {
+            UIDrawHelper::drawTexturedQuad(cp.x, y, listW, 50.0f, t,
+                                           glm::vec4(0.65f, 0.55f, 0.45f, 0.85f),
+                                           screenWidth, screenHeight);
+        }
+        textRenderer->renderText("No quests to display",
+            cp.x + 10.0f, y + 16.0f, glm::vec3(0.4f, 0.3f, 0.2f), 0.8f);
+    }
+}
+
+void UIQuestLog::renderJournalDetail() {
+    if (selectedQuestIndex < 0 ||
+        selectedQuestIndex >= (int)displayedEntries.size()) return;
+    const auto& e = displayedEntries[selectedQuestIndex];
+    glm::vec2 cp = getContentPosition();
+    glm::vec2 cs = getContentSize();
+    float detailX = cp.x + cs.x - 215.0f;
+    float detailY = cp.y + 30.0f;
+    float detailW = 210.0f;
+    float detailH = cs.y - 34.0f;
+
+    GLuint t = tex("menus/dialog__dialog_selection_cut");
+    if (t != 0) {
+        UIDrawHelper::drawTexturedQuad(detailX, detailY, detailW, detailH, t,
+                                       glm::vec4(0.7f, 0.6f, 0.5f, 0.95f),
+                                       screenWidth, screenHeight);
+    }
+    if (!textRenderer) return;
+
+    float tx = detailX + 6.0f;
+    float ty = detailY + 6.0f;
+    textRenderer->renderText(e.questName, tx, ty,
+                             glm::vec3(0.1f, 0.1f, 0.1f), 0.78f);
+    ty += 18.0f;
+    textRenderer->renderText(e.dateText, tx, ty,
+                             glm::vec3(0.36f, 0.25f, 0.20f), 0.62f);
+    ty += 18.0f;
+    if (!e.iconFullPath.empty()) {
+        textRenderer->renderText(e.iconFullPath, tx, ty,
+                                 glm::vec3(0.36f, 0.25f, 0.20f), 0.55f);
+        ty += 16.0f;
+    }
+    // Render the CNAM journal body in short lines bounded by the panel.
+    std::string body = e.logText;
+    const size_t lineChars = 32;
+    while (!body.empty() && ty < detailY + detailH - 12.0f) {
+        std::string line = body.substr(0, lineChars);
+        body = body.size() > lineChars ? body.substr(lineChars) : std::string();
+        textRenderer->renderText(line, tx, ty,
+                                 glm::vec3(0.15f, 0.12f, 0.10f), 0.58f);
+        ty += 13.0f;
     }
 }
 
