@@ -6,6 +6,41 @@ v1019 の最小受入 U1 を通す。対象は既存 testNifs の
 `meshes/creatures/horse/horse.nif` と companion
 `meshes/creatures/horse/idle.kf`（same-directory 規約）の単一シーケンス再生。
 
+## rebase 後の状態（master `55da0b6e`）
+
+- rebase 後の A1 コード commit: `03b7ad7c1bfc3c5f4db1e9334282918d8722c14a`
+  （base: `55da0b6ec0c901575b08201a2f9e52d076976434`、未 push / 未 merge）。
+- 競合解消（A2 `f6b4d354` と A1 を両立）:
+  - `rust/crates/nif-core/src/block.rs`: A2 の 5 型 decoder / レガシー sequence 分岐を保持し、
+    A1 の `parse_interpolator_at` / quaternion w,x,y,z 補正を追加。
+  - `rust/crates/nif-core/src/lib.rs`: A2 の `BSplineCompFloatInterpolator` /
+    `BSplineTransformInterpolator` / `BoolInterpolator` / `BoolKey` / `BoolKeyGroup` /
+    `Point3Interpolator` と A1 の `BSplineCompTransformInterpolator` / `FloatInterpolator` /
+    `Interpolator` / `TransformInterpolator` を両方 re-export。A2 の公開 API を保持。
+  - `rust/crates/nif-ffi/{include/nif_ffi.h,src/lib.rs}`: A2 の 5 FFI
+    （bool / bool data / point3 / bspline transform / bspline comp float）と A1 の
+    3 FFI（`nif_parse_keyframe_data_at` / `nif_parse_interpolator` /
+    `nif_string_palette_name`）を両方宣言・実装。POD レコードと静的 assert も両方保持。
+  - `tools/host_tests/run_host_tests.sh`: T-7 の `Original artifacts` ブロックを保持し、
+    SOURCES に `animation_u1_tests.cpp` を追加。T-7 / A2 の変更は不変。
+- 再検証（rebase 後コード）:
+  - host suite: exit 0、`HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive)`、
+    60 suite PASSED。`Original artifacts: OK: original artifacts verified (3/3)`。
+    `AnimationU1Tests` 11/11 PASS（`host_tests_full.log`）。
+  - `cd rust && OBLIVION_KF_CORPUS=/tmp/opencode/v1027_kf cargo test --offline --workspace`:
+    exit 0、31 suites / 215 passed / 0 failed（nif-core 61 tests、retail KF corpus の
+    `retail_kf_expansion_walks_all_and_decodes_every_new_type` と
+    `retail_kf_representative_values_match_walker` を含む）。
+    `OBLIVION_KF_CORPUS` なしも 31 suites / 215 passed / 0 failed
+    （`rust_cargo_test.log` / `rust_cargo_test_corpus.log`）。
+  - C ABI check（`gcc -std=c11 ... rust/crates/nif-ffi/tests/c_abi_check.c`）:
+    `nif-ffi C ABI check: all assertions passed`（`c_abi_check.log`）。
+  - 陰性対照 2 種も rebase 後コードで再実測し、復元後に host suite ALL GREEN を再確認
+    （下記「陰性対照」、ログは rebase 後の実行で更新）。
+  - `python3 scripts/precheck.py <変更ファイル>`: `precheck: OK`
+  - `bash scripts/syntax_check_ui.sh`: `syntax_check_ui: OK (6 device-only TU(s))`
+  - `git diff --check 55da0b6e..HEAD`: exit 0
+
 ## 実装した段 / 未実装段（v1019 の S0–S10）
 
 ```text
@@ -41,10 +76,9 @@ S10  未実装 action times / Sound・Enum / root motion 速度。
 実行コマンド（worktree ルート）:
 
 ```sh
-OBLIVION_RUST_DIR="$PWD/rust" OBLIVION_RUST_SKIP_BUILD=1 \
-OBLIVION_HOST_JOBS=12 \
 OBLIVION_DATA_DIR="/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data" \
-bash tools/host_tests/run_host_tests.sh
+OBLIVION_RUST_DIR=$PWD/rust OBLIVION_RUST_SKIP_BUILD=1 \
+OBLIVION_HOST_JOBS=12 bash tools/host_tests/run_host_tests.sh
 ```
 
 結果: exit 0、`HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive)`、
@@ -84,7 +118,9 @@ INCONCLUSIVE として集計される（summary に `INCONCLUSIVE` を明記）�
 復元後の再実行結果は `host_tests_full.log`（ALL GREEN、exit 0）。
 
 Rust workspace ゲート: `rust/` で `cargo test --offline --workspace` を実行し
-0 failed（`rust_cargo_test.log`）。
+31 suites / 215 passed / 0 failed（`rust_cargo_test.log`）。実データ付きは
+`OBLIVION_KF_CORPUS=/tmp/opencode/v1027_kf` で再実行し 31 suites / 215 passed /
+0 failed（`rust_cargo_test_corpus.log`）。C ABI check は `c_abi_check.log`。
 
 ## エミュレータ確認手順（実機は未実施）
 

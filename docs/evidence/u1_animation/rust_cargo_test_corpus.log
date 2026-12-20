@@ -1,0 +1,419 @@
+warning: unused workspace dependency `scroll`
+  --> Cargo.toml:34:1
+   |
+34 | scroll = "0.12"
+   | ^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `scroll`
+warning: workspace (manifest) generated 1 warning
+warning: unused dependency `serde_json`
+  --> crates/vm-handlers/Cargo.toml:12:1
+   |
+12 | serde_json.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde_json`
+warning: `vm-handlers` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/build/assets-core/99ffb192bfead5da/out/assets_core-99ffb192bfead5da)
+
+running 28 tests
+test asset_path::tests::a_bare_file_name_is_still_expandable ... ok
+test asset_path::tests::a_separator_only_path_keeps_its_original_spelling ... ok
+test asset_path::tests::an_already_rooted_path_is_returned_untouched ... ok
+test asset_path::tests::a_separator_only_path_yields_no_empty_candidate ... ok
+test asset_path::tests::candidates_are_never_empty_and_never_duplicated ... ok
+test asset_path::tests::a_leading_separator_is_stripped_from_the_prefixed_spelling ... ok
+test asset_path::tests::every_known_root_is_offered_for_a_mesh ... ok
+test asset_path::tests::extensionless_paths_still_offer_the_meshes_root ... ok
+test asset_path::tests::high_bytes_are_left_alone ... ok
+test asset_path::tests::meshes_is_the_preferred_nif_root ... ok
+test asset_path::tests::nif_gains_the_meshes_root ... ok
+test asset_path::tests::root_detection_is_case_insensitive ... ok
+test asset_path::tests::nif_keeps_the_original_spelling_as_first_candidate ... ok
+test asset_path::tests::sound_files_live_under_sound ... ok
+test asset_path::tests::speedtree_files_live_under_trees_and_not_under_meshes ... ok
+test asset_path::tests::the_original_spelling_always_precedes_prefixed_variants ... ok
+test asset_path::tests::textures_resolve_the_same_way ... ok
+test mesh_builder::tests::a_degenerate_triangle_is_kept_as_written ... ok
+test asset_path::tests::uppercase_extensions_still_prefer_meshes ... ok
+test mesh_builder::tests::a_later_geometry_reads_its_own_attributes ... ok
+test mesh_builder::tests::a_scene_of_quads_never_duplicates_a_vertex_slot ... ok
+test mesh_builder::tests::a_position_only_geometry_keeps_the_vertex_defaults ... ok
+test mesh_builder::tests::a_scene_of_several_shapes_merges_instead_of_collapsing_to_the_first ... ok
+test mesh_builder::tests::a_usable_triangle_survives_next_to_an_unusable_one ... ok
+test mesh_builder::tests::an_empty_scene_is_reported_as_empty_rather_than_as_one_blank_shape ... ok
+test mesh_builder::tests::every_merged_index_is_inside_the_merged_vertex_array ... ok
+test mesh_builder::tests::unusable_geometry_is_skipped_and_leaves_no_orphan_vertices ... ok
+test mesh_builder::tests::supplied_attributes_are_copied_through ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/assets-ffi/e4489b26c523c7a0/out/assets_ffi-e4489b26c523c7a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/bsa-core/764f9a4aad3ec452/out/bsa_core-764f9a4aad3ec452)
+
+running 31 tests
+test format::tests::folder_and_file_records_decode ... ok
+test format::tests::header_round_trips_field_order ... ok
+test hash::tests::build_hash_lowercases_boundary_characters ... ok
+test hash::tests::build_hash_lowercases_letters_only ... ok
+test hash::tests::build_hash_encodes_length_in_third_byte ... ok
+test hash::tests::compute_file_hash_accepts_both_separators ... ok
+test hash::tests::build_hash_stops_at_nul ... ok
+test hash::tests::compute_file_hash_ignores_dots_in_folder ... ok
+test hash::tests::build_hash_positions_boundary_characters ... ok
+test hash::tests::compute_file_hash_of_empty_name ... ok
+test hash::tests::compute_file_hash_ignores_the_folder ... ok
+test hash::tests::compute_file_hash_splits_the_extension_without_a_separator ... ok
+test hash::tests::extension_tweak_changes_the_hash ... ok
+test hash::tests::extension_tweak_recognizes_engine_extensions ... ok
+test hash::tests::file_hash_matches_hashes_stored_in_shipped_archives ... ok
+test hash::tests::hash32_folds_only_ascii_letters ... ok
+test hash::tests::hash32_matches_hand_computed_sequence ... ok
+test path::tests::extension_drops_the_dot_and_lowercases ... ok
+test path::tests::extension_of_a_name_without_dot_is_empty ... ok
+test path::tests::extension_of_a_trailing_dot_is_empty ... ok
+test path::tests::file_name_uses_last_separator ... ok
+test path::tests::join_adds_a_separator_only_when_needed ... ok
+test path::tests::normalize_preserves_non_ascii_bytes ... ok
+test tests::closed_archive_reports_no_state ... ok
+test tests::open_of_a_missing_file_fails ... ok
+test path::tests::file_name_of_trailing_separator_is_empty ... ok
+test path::tests::normalize_is_idempotent ... ok
+test path::tests::normalize_leaves_slashes_alone ... ok
+test tests::inflate_rejects_garbage ... ok
+test path::tests::normalize_replaces_separators ... ok
+test tests::find_file_resolves_same_name_across_folders ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parse.rs (target/debug/build/bsa-core/307a7a3aafab5731/out/parse-307a7a3aafab5731)
+
+running 8 tests
+test duplicate_path_in_one_archive_returns_the_first_entry_in_the_bucket ... ok
+test rejects_files_that_are_not_archives ... ok
+test rejects_files_shorter_than_a_header ... ok
+test synthesizes_names_when_the_archive_has_no_name_table ... ok
+test same_file_name_in_two_folders_shares_a_hash_but_resolves_both_paths ... ok
+test reports_truncated_tables ... ok
+test folders_without_names_leave_a_gap_the_reader_skips ... ok
+test parses_headers_entries_and_lookups ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/real_archive.rs (target/debug/build/bsa-core/3047e3f0d3218276/out/real_archive-3047e3f0d3218276)
+
+running 2 tests
+test every_entry_extracts ... ok
+test stored_hashes_match_the_engine_hash ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/bsa-ffi/92d45b80eabbe8d2/out/bsa_ffi-92d45b80eabbe8d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/cli/7fe8f0ed09536890/out/oblivion_re-7fe8f0ed09536890)
+
+running 4 tests
+test tests::form_id_accepts_decimal_and_hex ... ok
+test tests::hex_preview_truncates_long_payloads ... ok
+test tests::rec_type_requires_four_printable_characters ... ok
+test tests::printable_string_ignores_binary_payloads ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/dds-core/18bd97b9ef870782/out/dds_core-18bd97b9ef870782)
+
+running 7 tests
+test tests::dxt1_empty_data_is_error ... ok
+test tests::maps_four_cc ... ok
+test tests::rejects_missing_dimensions ... ok
+test tests::rejects_bad_magic ... ok
+test tests::uncompressed_24bpp_bgr_no_masks ... ok
+test tests::uncompressed_32bpp_bgra_no_masks ... ok
+test tests::uncompressed_32bpp_with_masks ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/dds-ffi/ff6f9966329a39eb/out/dds_ffi-ff6f9966329a39eb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/esm-ffi/d64b23fd52401267/out/esm_ffi-d64b23fd52401267)
+
+running 10 tests
+test tests::abi_sizes_match_the_header_assertions ... ok
+test tests::invalid_input_is_reported_without_crashing ... ok
+test tests::file_name_is_truncated_but_reports_the_full_length ... ok
+test tests::real_oblivion_esm_round_trips_through_the_abi ... ok
+test tests::compressed_records_inflate_across_the_abi ... ok
+test tests::plugin_metadata_matches_the_index ... ok
+test tests::subrecord_views_and_accessors_read_the_payload ... ok
+test tests::type_counts_come_back_in_descending_order ... ok
+test tests::open_reads_the_file_and_reports_its_base_name ... ok
+test tests::record_info_carries_group_attribution ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/esm-parser/1091026d049c4c16/out/esm_parser-1091026d049c4c16)
+
+running 15 tests
+test tests::a_truncated_retail_plugin_parses_but_reports_a_tail ... ok
+test tests::a_complete_plugin_has_no_unindexed_tail ... ok
+test tests::empty_file_yields_no_records ... ok
+test tests::master_detection_uses_extension_case_insensitively ... ok
+test tests::compressed_record_round_trips ... ok
+test tests::parse_subrecords_reads_tag_and_payload ... ok
+test tests::parse_subrecords_stops_on_truncated_payload ... ok
+test tests::plugin_parse_attributes_cell_and_worldspace_groups ... ok
+test tests::plugin_parse_reads_header_and_masters ... ok
+test tests::real_oblivion_esm_indexes_records ... ok
+test tests::rejects_non_plugin_data ... ok
+test tests::record_body_beyond_buffer_is_not_indexed ... ok
+test tests::tag_name_and_group_types_are_stable ... ok
+test tests::trailing_bytes_are_reported_as_unindexed_tail ... ok
+test tests::subrecord_accessors_handle_short_payloads ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/ess-parser/3c32a3b07b973f7f/out/ess_parser-3c32a3b07b973f7f)
+
+running 1 test
+test tests::rejects_bad_magic ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nif-core/9c1b2dc1af2e5359/out/nif_core-9c1b2dc1af2e5359)
+
+running 61 tests
+test tests::collision_objects_opt_out_of_the_ten_bit_prefix ... ok
+test tests::bool_and_point3_and_spline_interpolators_decode_their_layouts ... ok
+test tests::controller_manager_is_absent_without_the_block ... ok
+test tests::controller_sequence_reads_legacy_10_1_106_layout_with_prefix_and_strings ... ok
+test tests::controller_manager_over_the_sequence_limit_is_rejected ... ok
+test tests::cylinder_shape_reads_the_nifxml_layout ... ok
+test tests::controller_sequence_reads_legacy_10_2_layout_with_phase ... ok
+test tests::controller_manager_resolves_sequences_and_text_keys ... ok
+test tests::empty_buffer_is_rejected ... ok
+test tests::diffuse_texture_resolves_through_the_texturing_property ... ok
+test tests::float_data_zero_keys_skips_the_interpolation_word ... ok
+test tests::float_data_reads_interleaved_keys_and_stays_in_step_with_the_walker ... ok
+test tests::gamebryo_10_1_prefixes_every_body_and_is_skipped_by_locate ... ok
+test tests::gamebryo_10_2_header_has_no_endian_byte_and_no_prefix ... ok
+test tests::key_data_interpolation_3_reads_the_tbc_triple ... ok
+test tests::gamebryo_20_header_and_block_walk ... ok
+test tests::keyframe_data_reads_quaternion_rotation_and_channels ... ok
+test tests::keyframe_data_rotation_type_3_appends_tbc_to_quaternion_keys ... ok
+test tests::keyframe_data_rotation_type_4_switches_to_euler_channels ... ok
+test tests::keyframe_data_to_clip_merge_epsilon_is_strict ... ok
+test tests::keyframe_data_to_clip_merges_by_time_and_sorts ... ok
+test tests::legacy_collision_body_is_delivered_when_the_read_stops_partway ... ok
+test tests::keyframe_data_to_clip_of_empty_data_is_an_empty_clip ... ok
+test tests::mesh_shape_reads_the_ten_bit_layout_and_keeps_the_strips_refs ... ok
+test tests::mesh_shape_is_rejected_on_modern_headers ... ok
+test tests::multi_sphere_shape_keeps_every_bound_center_and_the_largest_radius ... ok
+test tests::netimmerse_10_0_1_2_carries_the_bethesda_stream_header ... ok
+test tests::non_nif_magic_is_rejected ... ok
+test tests::out_of_range_block_type_index_is_rejected ... ok
+test tests::netimmerse_header_reads_the_block_count_straight_after_the_version ... ok
+test tests::packed_ni_tri_strips_blocks_walk_but_their_shape_is_not_read ... ok
+test tests::resolve_controller_references_fills_in_range_references ... ok
+test tests::resolve_controller_references_on_empty_inputs_is_a_no_op ... ok
+test tests::resolve_controller_references_keeps_out_of_range_blocks_untouched ... ok
+test tests::pos_data_reads_vector_values_and_tangents ... ok
+test tests::parse_keyframe_data_picks_the_earlier_of_the_two_names ... ok
+test tests::retail_float_data_reader_stays_in_range ... ok
+test tests::retail_animation_readers_stay_in_range ... ok
+test tests::retail_skin_and_collision_readers_stay_in_range ... ok
+test tests::standalone_key_data_absent_reports_none ... ok
+test tests::trailer_without_repeated_terminator_fails_the_walk ... ok
+test tests::shape_data_decodes_vertices_colors_uvs_and_triangles ... ok
+test tests::pre_five_header_builds_its_type_table_from_inline_names ... ok
+test tests::retail_pos_data_reader_stays_in_range ... ok
+test tests::strip_expansion_winds_every_other_triangle_backwards ... ok
+test tests::tri_strips_expand_into_alternately_wound_triangles ... ok
+test tests::transform_shape_keeps_the_prefix_material_width_on_10_1_0_x ... ok
+test tests::truncated_header_is_rejected ... ok
+test tests::texture_resolution_is_skipped_when_the_property_has_no_base_slot ... ok
+test tests::unknown_block_type_stops_the_walk_but_not_the_parse ... ok
+test tests::zero_block_count_is_rejected ... ok
+test tests::walking_a_second_file_clears_the_first_files_ranges ... ok
+test tests::tri_strips_data_decodes_the_raw_payload_before_expansion ... ok
+test tests::tri_strips_data_keeps_the_sixty_four_and_sixty_five_element_arrays ... ok
+test tests::trailer_with_repeated_terminator_accepts_trailing_tool_data ... ok
+test tests::transform_shape_reads_the_ref_from_the_prefix_on_legacy_headers ... ok
+test tests::string_palette_reads_retail_names_by_offset ... ok
+test tests::transform_shape_reads_the_ref_inline_on_modern_headers ... ok
+test tests::sequence_over_the_controlled_block_limit_is_dropped_not_fatal ... ok
+test tests::retail_kf_representative_values_match_walker ... ok
+test tests::retail_kf_expansion_walks_all_and_decodes_every_new_type ... ok
+
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+     Running unittests src/lib.rs (target/debug/build/nif-ffi/a93ab09fd78f0959/out/nif_ffi-a93ab09fd78f0959)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/plugin-ffi/3f2807c0d76a1a8d/out/plugin_ffi-3f2807c0d76a1a8d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/plugin-parser/933affa929bb2d75/out/plugin_parser-933affa929bb2d75)
+
+running 45 tests
+test formid_index::tests::a_null_formid_stays_null ... ok
+test formid_index::tests::a_plugin_keeps_its_own_index_and_its_master_references ... ok
+test formid_index::tests::a_plugins_own_index_follows_its_load_position ... ok
+test formid_index::tests::a_reordered_master_is_followed_to_its_load_order_index ... ok
+test formid_index::tests::an_absent_master_is_marked_unresolved ... ok
+test formid_index::tests::an_unresolved_master_leaves_its_formids_alone ... ok
+test formid_index::tests::masters_resolve_to_their_load_order_position ... ok
+test formid_index::tests::masters_match_loaded_files_case_insensitively ... ok
+test formid_index::tests::an_index_outside_the_plugins_space_is_left_as_it_is ... ok
+test formid_index::tests::names_are_compared_as_bytes_not_as_utf8 ... ok
+test formid_index::tests::plugin_names_compare_case_insensitively ... ok
+test formid_index::tests::plugin_names_of_different_length_or_spelling_differ ... ok
+test formid_index::tests::repeating_the_base_files_translation_is_harmless ... ok
+test formid_index::tests::the_base_files_formids_are_not_touched ... ok
+test formid_index::tests::the_low_24_bits_survive_the_rebase ... ok
+test formid_index::tests::the_base_file_maps_onto_itself ... ok
+test plugin_list::tests::a_bare_marker_is_not_a_plugin ... ok
+test plugin_list::tests::a_line_without_a_trailing_newline_is_parsed ... ok
+test plugin_list::tests::active_entries_are_written_with_a_marker ... ok
+test plugin_list::tests::active_names_keep_their_file_order ... ok
+test plugin_list::tests::active_names_skip_empty_and_inactive_entries ... ok
+test plugin_list::tests::an_empty_selection_serialises_to_an_empty_file ... ok
+test plugin_list::tests::carriage_returns_are_trimmed ... ok
+test plugin_list::tests::empty_input_yields_nothing ... ok
+test plugin_list::tests::comment_only_file_yields_nothing ... ok
+test plugin_list::tests::every_line_of_a_full_selection_is_marked ... ok
+test plugin_list::tests::is_master_file_name_rejects_plugins ... ok
+test plugin_list::tests::duplicate_names_are_dropped_case_insensitively ... ok
+test plugin_list::tests::marker_and_surrounding_blanks_are_trimmed ... ok
+test plugin_list::tests::plugins_sort_alphabetically_ignoring_case ... ok
+test plugin_list::tests::round_trip_preserves_a_plain_list ... ok
+test plugin_list::tests::rank_groups_names_and_folding_ignores_case ... ok
+test plugin_list::tests::folding_orders_a_prefix_before_a_longer_name ... ok
+test plugin_list::tests::masters_sort_alphabetically_among_themselves ... ok
+test plugin_list::tests::names_that_are_not_utf8_survive_a_round_trip ... ok
+test plugin_list::tests::round_trip_preserves_a_marked_list ... ok
+test plugin_list::tests::utf8_bom_is_trimmed ... ok
+test plugin_list::tests::entries_locate_their_names_inside_the_buffer ... ok
+test plugin_list::tests::is_master_file_name_accepts_esm_in_any_case ... ok
+test plugin_list::tests::marked_list_disables_unmarked_lines ... ok
+test plugin_list::tests::oblivion_esm_sorts_first ... ok
+test plugin_list::tests::plain_list_keeps_every_plugin_active ... ok
+test plugin_list::tests::comments_and_blank_lines_are_skipped ... ok
+test plugin_list::tests::masters_sort_before_plugins ... ok
+test plugin_list::tests::sort_keeps_the_incoming_order_for_equal_names ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/vm-handlers/e1bd9fb67c70001b/out/vm_handlers-e1bd9fb67c70001b)
+
+running 2 tests
+test tests::known_addresses_are_stable ... ok
+test tests::table_walk_recovers_real_exe ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests assets_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests assets_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests bsa_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests bsa_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests dds_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests dds_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests esm_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests esm_parser
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ess_parser
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nif_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nif_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests plugin_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests plugin_parser
+
+running 1 test
+test crates/plugin-parser/src/formid_index.rs - formid_index::plugin_name_equals (line 24) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+
+   Doc-tests vm_handlers
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
