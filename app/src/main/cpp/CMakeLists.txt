@@ -621,6 +621,7 @@ add_library(native-lib SHARED
     character/facegen_chargen.cpp
     character/facegen_animation.cpp
     character/facegen_head.cpp
+    character/facegen_texture.cpp
     character/face_gen_morpher.cpp
     character/face_gen_cache.cpp
 

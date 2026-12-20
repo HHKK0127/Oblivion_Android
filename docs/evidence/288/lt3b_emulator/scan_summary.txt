@@ -1,0 +1,54 @@
+full-log scan (emulator-5554, APK md5 1000dd27efc53f2fdbdfd1af2929c56c, PID 1989)
+method: #313 measurement procedure (startup + wm size 640x360/1920x1200/640x360/reset)
+full logcat -d -v time dumps; only trailing spaces/tabs and CRLF normalized for git diff --check
+note: emulator had unrelated system-app ANRs/bt crashes (not com.example.oblivion);
+      app PID 1989 survived all 4 transitions and 0x501/GL error = 0 in every log.
+startup first=[12-20 14:32:05.201] last=[12-20 14:33:27.843] size=991221 md5=5232898aad329545e70b7ea555e35e37 0x501=0 GLerror=0 FATAL_EXCEPTION=0 FatalSignal=0 ANR=12 appANR=0
+trans1_640x360 first=[12-20 14:39:35.645] last=[12-20 14:40:07.662] size=457424 md5=eb4d8307627ec9b86aad005ac9eb69c1 0x501=0 GLerror=0 FATAL_EXCEPTION=1 FatalSignal=1 ANR=3 appANR=0
+trans2_1920x1200 first=[12-20 14:40:53.078] last=[12-20 14:41:28.063] size=339522 md5=673e02943c4a2b08161061bc3e0d10bb 0x501=0 GLerror=0 FATAL_EXCEPTION=0 FatalSignal=1 ANR=2 appANR=0
+trans3_640x360 first=[12-20 14:41:29.537] last=[12-20 14:42:07.491] size=489789 md5=5bb53c7e914d326ae50cd6b911126ff8 0x501=0 GLerror=0 FATAL_EXCEPTION=0 FatalSignal=2 ANR=2 appANR=0
+trans4_1920x1200 first=[12-20 14:42:08.981] last=[12-20 14:42:38.160] size=383185 md5=2f92c5fd56e2e86974d10363c5dacca4 0x501=0 GLerror=0 FATAL_EXCEPTION=0 FatalSignal=0 ANR=1 appANR=0
+
+unrelated system ANR packages (not com.example.oblivion):
+      6 com.android.phone
+      4 com.google.android.gms.persistent
+      2 com.android.systemui
+      2 com.google.android.apps.messaging:rcs
+      2 com.google.android.as
+      1 com.google.android.apps.nexuslauncher
+      1 com.google.android.gms
+      1 com.google.android.googlequicksearchbox:interactor
+      1 com.google.android.settings.intelligence
+
+unrelated Fatal signal processes:
+12-20 14:39:48.014 F/libc    ( 4954): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5065 (bt_stack_manage), pid 4954 (droid.bluetooth)
+12-20 14:40:57.209 F/libc    ( 5447): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5639 (bt_stack_manage), pid 5447 (droid.bluetooth)
+12-20 14:41:31.356 F/libc    ( 5843): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5944 (bt_stack_manage), pid 5843 (droid.bluetooth)
+12-20 14:42:06.315 F/libc    ( 6151): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6222 (bt_stack_manage), pid 6151 (droid.bluetooth)
+
+oblivion PID lines (must be 1989 in all transition logs):
+trans1_640x360: has_1989=1004
+trans2_1920x1200: has_1989=717
+trans3_640x360: has_1989=1648
+trans4_1920x1200: has_1989=1151
+
+0x501 grep over all logs:
+(no matches)
+(total=0)
+
+key surface lines:
+14:32:37.834 I/GameRenderer( 1989): onSurfaceCreated returned in 4145 ms (target < 2000 ms)
+14:32:38.193 I/GameRenderer( 1989): onSurfaceChanged 1920x1200 returned in 358 ms (target < 2000 ms, budget=OK)
+14:32:56.885 I/Renderer( 1989): SurfaceRebuild frame=9 consumed shaders=1 textures=0 terrainCells=0 pending=0/0/0
+14:33:17.782 I/Renderer( 1989): InitDeferred complete: 18 job(s) in 18 frame(s)
+14:39:50.516 I/GameRenderer( 1989): onSurfaceCreated returned in 4457 ms (target < 2000 ms)
+14:39:50.610 I/GameRenderer( 1989): onSurfaceChanged 640x360 returned in 89 ms (target < 2000 ms, budget=OK)
+14:41:10.977 I/GameRenderer( 1989): onSurfaceCreated returned in 4270 ms (target < 2000 ms)
+14:41:11.617 I/GameRenderer( 1989): onSurfaceChanged 1920x1200 returned in 506 ms (target < 2000 ms, budget=OK)
+14:41:25.925 I/Renderer( 1989): SurfaceRebuild frame=9 consumed shaders=1 textures=0 terrainCells=0 pending=0/0/0
+14:41:52.035 I/GameRenderer( 1989): onSurfaceCreated returned in 7971 ms (target < 2000 ms)
+14:41:52.519 I/GameRenderer( 1989): onSurfaceChanged 640x360 returned in 484 ms (target < 2000 ms, budget=OK)
+14:42:02.945 I/Renderer( 1989): SurfaceRebuild frame=9 consumed shaders=1 textures=0 terrainCells=0 pending=0/0/0
+14:42:23.777 I/GameRenderer( 1989): onSurfaceCreated returned in 1970 ms (target < 2000 ms)
+14:42:23.913 I/GameRenderer( 1989): onSurfaceChanged 1920x1200 returned in 135 ms (target < 2000 ms, budget=OK)
+14:42:32.803 I/Renderer( 1989): SurfaceRebuild frame=9 consumed shaders=1 textures=0 terrainCells=0 pending=0/0/0

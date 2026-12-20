@@ -3340,6 +3340,10 @@ static GLuint staticShader = 0;
 static bool staticShaderInit = false;
 static GLuint npcShader = 0;
 static bool npcShaderInit = false;
+// #288 LT-3b S6: fallback EGT texture and every uploaded per-part EGT texture
+// id, tracked at file scope so context cleanup can release them (#303/#313).
+static facegen::FaceGenTexture facegenDefaultTexture;
+static std::vector<GLuint> facegenEgtTextureIds;
 static GLuint objLodShader = 0;
 static bool objLodShaderInit = false;
 static std::unordered_map<std::string, std::shared_ptr<Mesh>> meshCache;
@@ -6377,6 +6381,37 @@ void Renderer::render(float deltaTime) {
                                     npc->facegenHeadLoaded = true;
                                     npc->facegenHeadMesh = part.mesh;
                                 }
+                                // #288 LT-3b S6: upload the slot's EGT sidecar
+                                // through S3 applyEgt (v1012 §4 face path,
+                                // 30-mode clamp, width x height RGBA8) as a
+                                // GL texture. Missing/failed upload leaves
+                                // egtTexture unloaded so renderNpcMeshes binds
+                                // the default fallback texture for this part.
+                                if (part.sidecars.hasEgt) {
+                                    if (facegen::uploadEgtTexture(
+                                            part.sidecars.egt,
+                                            npc->facegenCoefficients
+                                                .textureSymmetric,
+                                            part.egtTexture)) {
+                                        facegenEgtTextureIds.push_back(
+                                            part.egtTexture.glTextureId);
+                                        LOGI("facegen texture: egt=%ux%u id=%u "
+                                             "bytes=%zu path=%s",
+                                             part.egtTexture.width,
+                                             part.egtTexture.height,
+                                             part.egtTexture.glTextureId,
+                                             part.egtTexture.rgba.size(),
+                                             part.spec.modelPath.c_str());
+                                    } else {
+                                        LOGW("facegen texture: egt upload "
+                                             "failed path=%s (fallback default)",
+                                             part.spec.modelPath.c_str());
+                                    }
+                                } else {
+                                    LOGI("facegen texture: no egt path=%s "
+                                         "(fallback default)",
+                                         part.spec.modelPath.c_str());
+                                }
                                 const size_t meshVerts =
                                     part.basePositions.size();
                                 const facegen::EgmApplyStats& stats =
@@ -7792,6 +7827,58 @@ static const char* interiorFragmentSrc =
 "    fragColor = vec4(color, uColor.a);\n"
 "}\n";
 
+// #288 LT-3b S6: NPC shader adds the EGT face texture sampler. renderNpcMeshes
+// binds either the part's uploaded EGT RGBA8 texture or the default white
+// fallback, so the sampler always references a valid 2D texture. aTexCoord is
+// Mesh attribute 2 (geometry/mesh.cpp setupVertexAttributes).
+static const char* npcVertexSrc =
+"#version 300 es\n"
+"layout(location = 0) in vec3 aPosition;\n"
+"layout(location = 1) in vec3 aNormal;\n"
+"layout(location = 2) in vec2 aTexCoord;\n"
+"uniform mat4 uMVP;\n"
+"uniform mat4 uModel;\n"
+"out vec3 vNormal;\n"
+"out vec3 vWorldPos;\n"
+"out vec2 vTexCoord;\n"
+"void main() {\n"
+"    gl_Position = uMVP * vec4(aPosition, 1.0);\n"
+"    vNormal = mat3(uModel) * aNormal;\n"
+"    vWorldPos = (uModel * vec4(aPosition, 1.0)).xyz;\n"
+"    vTexCoord = aTexCoord;\n"
+"}\n";
+
+static const char* npcFragmentSrc =
+"#version 300 es\n"
+"precision mediump float;\n"
+"uniform vec4 uColor;\n"
+"uniform vec3 uLightDir;\n"
+"uniform vec3 uFogColor;\n"
+"uniform vec2 uFogRange;\n"
+"uniform vec3 uCameraPos;\n"
+"uniform float uFogEnabled;\n"
+"uniform sampler2D uFaceTexture;\n"
+"uniform float uUseFaceTexture;\n"
+"in vec3 vNormal;\n"
+"in vec3 vWorldPos;\n"
+"in vec2 vTexCoord;\n"
+"out vec4 fragColor;\n"
+"void main() {\n"
+"    vec3 n = normalize(vNormal);\n"
+"    float NdotL = abs(dot(n, normalize(uLightDir)));\n"
+"    vec3 baseColor = uColor.rgb;\n"
+"    if (uUseFaceTexture > 0.5) {\n"
+"        baseColor *= texture(uFaceTexture, vTexCoord).rgb;\n"
+"    }\n"
+"    vec3 color = baseColor * (0.35 + 0.65 * NdotL);\n"
+"    if (uFogEnabled > 0.5) {\n"
+"        float fogDist = length(vWorldPos - uCameraPos);\n"
+"        float fogFactor = clamp((fogDist - uFogRange.x) / max(uFogRange.y - uFogRange.x, 1.0), 0.0, 1.0);\n"
+"        color = mix(color, uFogColor, fogFactor);\n"
+"    }\n"
+"    fragColor = vec4(color, uColor.a);\n"
+"}\n";
+
 // Interior statics are authored Z-up, the engine renders Y-up. Rotating -90
 // degrees about X maps the authored +Z to the engine's +Y.
 static glm::mat4 interiorAxisFix() {
@@ -8344,6 +8431,15 @@ void Renderer::renderNpcMeshes() {
     float sunX = 0.5f, sunY = 1.0f, sunZ = 0.3f;
     if (skyWeatherSystem) skyWeatherSystem->getSunDirection(sunX, sunY, sunZ);
 
+    if (!facegenDefaultTexture.isUploaded()) {
+        if (facegen::uploadDefaultFaceTexture(facegenDefaultTexture)) {
+            LOGI("facegen texture: default fallback id=%u 1x1 RGBA8 white",
+                 facegenDefaultTexture.glTextureId);
+        } else {
+            LOGW("facegen texture: default fallback upload failed");
+        }
+    }
+
     glUseProgram(npcShader);
     const GLint locMVP = glGetUniformLocation(npcShader, "uMVP");
     const GLint locModel = glGetUniformLocation(npcShader, "uModel");
@@ -8351,10 +8447,26 @@ void Renderer::renderNpcMeshes() {
     const GLint locLight = glGetUniformLocation(npcShader, "uLightDir");
     glUniform3f(locLight, sunX, sunY, sunZ);
     glUniform1f(glGetUniformLocation(npcShader, "uFogEnabled"), 0.0f);
+    const GLint locFaceTexture =
+        glGetUniformLocation(npcShader, facegen::kFaceTextureUniform);
+    const GLint locUseFaceTexture =
+        glGetUniformLocation(npcShader, facegen::kUseFaceTextureUniform);
+    glUniform1i(locFaceTexture, facegen::kFaceTextureUnit);
+    const facegen::FaceGenGlApi& faceGenGl = facegen::defaultFaceGenGl();
+    auto bindNpcFaceTexture =
+        [&](const facegen::FaceGenTexture& egtTexture,
+            bool* usedFallback) -> uint32_t {
+        const uint32_t id = facegen::bindFaceTexture(
+            egtTexture, facegenDefaultTexture, faceGenGl, usedFallback);
+        glUniform1f(locUseFaceTexture, id != 0 ? 1.0f : 0.0f);
+        return id;
+    };
 
     size_t drawnActors = 0;
     size_t drawnParts = 0;
     size_t candidates = 0;
+    size_t egtTexturedParts = 0;
+    size_t fallbackTexturedParts = 0;
     for (const auto& npc : npcMgr->getAllNPCs()) {
         if (!npc) continue;
         const bool hasBody = !npc->bodyMeshes.empty();
@@ -8384,6 +8496,9 @@ void Renderer::renderNpcMeshes() {
         glUniformMatrix4fv(locMVP, 1, GL_FALSE, mvp.value_ptr());
         glUniformMatrix4fv(locModel, 1, GL_FALSE, model.value_ptr());
         glUniform4f(locColor, 0.62f, 0.58f, 0.52f, 1.0f);
+        // #288 LT-3b S6: body and legacy draws use the neutral default
+        // fallback so the sampler always references a valid 2D texture.
+        bindNpcFaceTexture(facegen::FaceGenTexture{}, nullptr);
         for (const auto& part : npc->bodyMeshes) {
             if (!part || !part->isReady() || part->getVAO() == 0) continue;
             glBindVertexArray(part->getVAO());
@@ -8396,6 +8511,13 @@ void Renderer::renderNpcMeshes() {
                 part.mesh->getVAO() == 0) {
                 continue;
             }
+            bool usedFallback = false;
+            bindNpcFaceTexture(part.egtTexture, &usedFallback);
+            if (usedFallback) {
+                ++fallbackTexturedParts;
+            } else if (part.egtTexture.isUploaded()) {
+                ++egtTexturedParts;
+            }
             glBindVertexArray(part.mesh->getVAO());
             glDrawElements(GL_TRIANGLES, part.mesh->getIndexCount(),
                            GL_UNSIGNED_INT, nullptr);
@@ -8403,6 +8525,7 @@ void Renderer::renderNpcMeshes() {
             ++drawnParts;
         }
         if (legacyHead) {
+            bindNpcFaceTexture(facegen::FaceGenTexture{}, nullptr);
             glBindVertexArray(npc->facegenHeadMesh->getVAO());
             glDrawElements(GL_TRIANGLES, npc->facegenHeadMesh->getIndexCount(),
                            GL_UNSIGNED_INT, nullptr);
@@ -8412,19 +8535,28 @@ void Renderer::renderNpcMeshes() {
         ++drawnActors;
     }
     glUseProgram(0);
+    glBindTexture(GL_TEXTURE_2D, 0);
 
     // Log on change instead of only every 300 frames so distance culling is
     // observable: a far cell reports candidates=N drawn=0 (#303).
     static size_t lastCandidates = static_cast<size_t>(-1);
     static size_t lastDrawnActors = static_cast<size_t>(-1);
     static size_t lastDrawnParts = static_cast<size_t>(-1);
+    static size_t lastEgtTexturedParts = static_cast<size_t>(-1);
+    static size_t lastFallbackTexturedParts = static_cast<size_t>(-1);
     if (candidates != lastCandidates || drawnActors != lastDrawnActors ||
-        drawnParts != lastDrawnParts) {
-        LOGI("renderNpcMeshes: candidates=%zu drawn=%zu parts=%zu",
-             candidates, drawnActors, drawnParts);
+        drawnParts != lastDrawnParts ||
+        egtTexturedParts != lastEgtTexturedParts ||
+        fallbackTexturedParts != lastFallbackTexturedParts) {
+        LOGI("renderNpcMeshes: candidates=%zu drawn=%zu parts=%zu "
+             "egt_tex_parts=%zu fallback_tex_parts=%zu",
+             candidates, drawnActors, drawnParts, egtTexturedParts,
+             fallbackTexturedParts);
         lastCandidates = candidates;
         lastDrawnActors = drawnActors;
         lastDrawnParts = drawnParts;
+        lastEgtTexturedParts = egtTexturedParts;
+        lastFallbackTexturedParts = fallbackTexturedParts;
     }
 }
 
@@ -9890,7 +10022,7 @@ void Renderer::initNpcShaderCache() {
     if (npcShaderInit) return;
         npcShaderInit = true;
         GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vs, 1, &interiorVertexSrc, nullptr);
+        glShaderSource(vs, 1, &npcVertexSrc, nullptr);
         glCompileShader(vs);
         GLint ok = 0;
         glGetShaderiv(vs, GL_COMPILE_STATUS, &ok);
@@ -9902,7 +10034,7 @@ void Renderer::initNpcShaderCache() {
             return;
         }
         GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(fs, 1, &interiorFragmentSrc, nullptr);
+        glShaderSource(fs, 1, &npcFragmentSrc, nullptr);
         glCompileShader(fs);
         glGetShaderiv(fs, GL_COMPILE_STATUS, &ok);
         if (!ok) {
@@ -10115,6 +10247,19 @@ static void resetRendererStaticGlCaches() {
         gl_safe::deleteTexture(texture, [](GLuint x) { glDeleteTextures(1, &x); });
     }
     landscapeTextureCache.clear();
+    // #288 LT-3b S6: release the FaceGen EGT textures with the same glIsTexture
+    // guard so a stale name from a previous context cannot raise 0x501 (#303).
+    {
+        GLuint fallbackId = facegenDefaultTexture.glTextureId;
+        gl_safe::deleteTexture(fallbackId,
+                               [](GLuint x) { glDeleteTextures(1, &x); });
+        facegenDefaultTexture = facegen::FaceGenTexture{};
+        for (GLuint egtId : facegenEgtTextureIds) {
+            gl_safe::deleteTexture(egtId,
+                                   [](GLuint x) { glDeleteTextures(1, &x); });
+        }
+        facegenEgtTextureIds.clear();
+    }
     landscapeTextureUse.clear();
     landscapeTextureFailures.clear();
     landscapeTextureFrame = 0;

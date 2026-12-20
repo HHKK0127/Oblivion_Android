@@ -1,0 +1,8 @@
+APK: C:/Users/hiroki.kogarumai/tmp_lt3b_build/app/build/intermediates/apk/debug/app-debug.apk
+size=134092067
+1000dd27efc53f2fdbdfd1af2929c56c  /mnt/c/Users/hiroki.kogarumai/tmp_lt3b_build/app/build/intermediates/apk/debug/app-debug.apk
+c2dbb0d8b82c19ea85038920addd2b87d9ac2df13d03688fea3a97edcc98f49d  /mnt/c/Users/hiroki.kogarumai/tmp_lt3b_build/app/build/intermediates/apk/debug/app-debug.apk
+ABI= x86_64 (lib/x86_64/libnative-lib.so)
+Build command: gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_Android/rust -Poblivion.rust.offline=true --console=plain
+Build tree: C:\Users\hiroki.kogarumai\tmp_lt3b_build (copy of worktree lt3b-facegen-s6)
+Build result: BUILD SUCCESSFUL in 17m 56s

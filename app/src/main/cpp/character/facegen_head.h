@@ -15,6 +15,7 @@
 
 #include "facegen_coefficients.h"
 #include "facegen_sidecar.h"
+#include "facegen_texture.h"
 
 class AssetManager;
 class Mesh;
@@ -39,6 +40,11 @@ struct HeadPartRuntime {
     std::shared_ptr<Mesh> mesh;
     std::vector<std::array<float, 3>> basePositions;  // after EGM, before TRI
     EgmApplyStats egmStats{};
+    // #288 LT-3b S6: uploaded EGT texture (valid only in the EGL context that
+    // uploaded it; resetRendererStaticGlCaches releases the GL names on context
+    // cleanup). Not uploaded means renderNpcMeshes binds the default fallback
+    // texture instead.
+    FaceGenTexture egtTexture;
     bool loaded = false;
 };
 

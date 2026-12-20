@@ -1,0 +1,10 @@
+$ wm size
+Physical size: 1920x1200
+$ wm density
+Physical density: 240
+$ user_rotation
+0
+$ accelerometer_rotation
+0
+$ hide_error_dialogs
+1

@@ -16,8 +16,11 @@
 #include "../character/facegen_head.h"
 #include "../character/facegen_sidecar.h"
 #include "../character/facegen_sictl.h"
+#include "../character/facegen_texture.h"
 #include "../game/npc_manager.h"
 #include "../ui/race_sex_panel.h"
+
+#include <GLES3/gl3.h>
 
 #include <algorithm>
 #include <array>
@@ -93,6 +96,85 @@ bool near3(const std::array<float, 3>& value, float x, float y, float z,
 bool allowNoRealData() {
     const char* v = std::getenv("OBLIVION_ALLOW_NO_REAL_DATA");
     return v != nullptr && std::strcmp(v, "1") == 0;
+}
+
+// #288 LT-3b S6: instrumented fake GL so the EGT texture upload and fallback
+// selection are asserted on the actual GL calls (the host GL stubs are no-ops).
+struct FakeFaceGenGlState {
+    uint32_t nextId = 100;
+    int genCalls = 0;
+    int activeTextureCalls = 0;
+    uint32_t lastActiveTexture = 0;
+    int bindCalls = 0;
+    uint32_t lastBindTarget = 0;
+    uint32_t lastBoundTexture = 0;
+    int texImageCalls = 0;
+    int32_t lastInternalFormat = 0;
+    int32_t lastWidth = 0;
+    int32_t lastHeight = 0;
+    int32_t lastBorder = -1;
+    uint32_t lastFormat = 0;
+    uint32_t lastType = 0;
+    std::vector<uint8_t> lastPixels;
+    int texParameterCalls = 0;
+    int generateMipmapCalls = 0;
+};
+FakeFaceGenGlState g_fakeGl;
+
+void fakeGenTextures(int32_t count, uint32_t* ids) {
+    ++g_fakeGl.genCalls;
+    for (int32_t i = 0; i < count; ++i) {
+        ids[i] = g_fakeGl.nextId++;
+    }
+}
+
+void fakeActiveTexture(uint32_t unit) {
+    ++g_fakeGl.activeTextureCalls;
+    g_fakeGl.lastActiveTexture = unit;
+}
+
+void fakeBindTexture(uint32_t target, uint32_t texture) {
+    ++g_fakeGl.bindCalls;
+    g_fakeGl.lastBindTarget = target;
+    g_fakeGl.lastBoundTexture = texture;
+}
+
+void fakeTexImage2D(uint32_t /*target*/, int32_t /*level*/,
+                     int32_t internalFormat, int32_t width, int32_t height,
+                     int32_t border, uint32_t format, uint32_t type,
+                     const void* pixels) {
+    ++g_fakeGl.texImageCalls;
+    g_fakeGl.lastInternalFormat = internalFormat;
+    g_fakeGl.lastWidth = width;
+    g_fakeGl.lastHeight = height;
+    g_fakeGl.lastBorder = border;
+    g_fakeGl.lastFormat = format;
+    g_fakeGl.lastType = type;
+    g_fakeGl.lastPixels.clear();
+    if (pixels && width > 0 && height > 0 &&
+        format == GL_RGBA && type == GL_UNSIGNED_BYTE) {
+        const size_t bytes =
+            static_cast<size_t>(width) * static_cast<size_t>(height) * 4u;
+        const auto* src = static_cast<const uint8_t*>(pixels);
+        g_fakeGl.lastPixels.assign(src, src + bytes);
+    }
+}
+
+void fakeTexParameteri(uint32_t, uint32_t, int32_t) {
+    ++g_fakeGl.texParameterCalls;
+}
+
+void fakeGenerateMipmap(uint32_t) { ++g_fakeGl.generateMipmapCalls; }
+
+void fakeDeleteTextures(int32_t, const uint32_t*) {}
+
+facegen::FaceGenGlApi makeFakeGlApi() {
+    return {
+        &fakeGenTextures,       &fakeActiveTexture,
+        &fakeBindTexture,       &fakeTexImage2D,
+        &fakeTexParameteri,     &fakeGenerateMipmap,
+        &fakeDeleteTextures,
+    };
 }
 
 }  // namespace
@@ -512,6 +594,105 @@ bool FaceGenSidecarTests::runAllTests() {
         npcData.raceID = 0x000223C7;
         record("S4 resolveNpcHeadPartPath missing race is empty",
                mgr.resolveNpcHeadPartPath(npcData).empty());
+    }
+
+    // #288 LT-3b S6: GPU texture upload / shader selection / default fallback.
+    // Always-run synthetic checks with an instrumented fake GL.
+    {
+        const facegen::FaceGenGlApi api = makeFakeGlApi();
+
+        g_fakeGl = FakeFaceGenGlState{};
+        facegen::FaceGenTexture def;
+        record("S6 GPU default fallback upload 1x1 RGBA8 white",
+               facegen::uploadDefaultFaceTexture(def, api) &&
+                   def.isUploaded() && def.glTextureId == 100 &&
+                   def.width == 1 && def.height == 1 &&
+                   def.rgba.size() == 4 && def.rgba[0] == 255 &&
+                   def.rgba[1] == 255 && def.rgba[2] == 255 &&
+                   def.rgba[3] == 255 && g_fakeGl.genCalls == 1 &&
+                   g_fakeGl.texImageCalls == 1 &&
+                   g_fakeGl.lastInternalFormat == GL_RGBA &&
+                   g_fakeGl.lastFormat == GL_RGBA &&
+                   g_fakeGl.lastType == GL_UNSIGNED_BYTE &&
+                   g_fakeGl.lastWidth == 1 && g_fakeGl.lastHeight == 1 &&
+                   g_fakeGl.lastBorder == 0 &&
+                   g_fakeGl.lastPixels == def.rgba &&
+                   g_fakeGl.texParameterCalls == 4 &&
+                   g_fakeGl.lastBoundTexture == 0);
+
+        // Unloaded EGT (default-constructed HeadPartRuntime::egtTexture) must
+        // select and bind the default fallback, not texture 0.
+        g_fakeGl = FakeFaceGenGlState{};
+        facegen::FaceGenTexture def2;
+        facegen::uploadDefaultFaceTexture(def2, api);
+        const facegen::FaceGenTexture unloadedEgt;
+        bool usedFallback = false;
+        record("S6 GPU fallback selects default when EGT unloaded",
+               facegen::selectFaceTextureId(unloadedEgt, def2,
+                                            &usedFallback) ==
+                       def2.glTextureId &&
+                   usedFallback);
+        g_fakeGl.lastActiveTexture = 0;
+        g_fakeGl.lastBoundTexture = 0;
+        const uint32_t fallbackBound =
+            facegen::bindFaceTexture(unloadedEgt, def2, api, &usedFallback);
+        record("S6 GPU fallback binds default on shader unit 0",
+               fallbackBound == def2.glTextureId && usedFallback &&
+                   g_fakeGl.lastActiveTexture == GL_TEXTURE0 &&
+                   g_fakeGl.lastBindTarget == GL_TEXTURE_2D &&
+                   g_fakeGl.lastBoundTexture == def2.glTextureId);
+
+        facegen::FaceGenTexture uploadedEgt;
+        uploadedEgt.uploaded = true;
+        uploadedEgt.glTextureId = 777;
+        uploadedEgt.width = 8;
+        uploadedEgt.height = 8;
+        usedFallback = true;
+        record("S6 GPU uploaded EGT is preferred over fallback",
+               facegen::selectFaceTextureId(uploadedEgt, def2,
+                                            &usedFallback) == 777 &&
+                   !usedFallback);
+        record("S6 GPU bind uses uploaded EGT on shader unit 0",
+               facegen::bindFaceTexture(uploadedEgt, def2, api,
+                                        &usedFallback) == 777 &&
+                   !usedFallback && g_fakeGl.lastActiveTexture == GL_TEXTURE0 &&
+                   g_fakeGl.lastBindTarget == GL_TEXTURE_2D &&
+                   g_fakeGl.lastBoundTexture == 777);
+
+        const facegen::FaceGenTexture noTextures;
+        usedFallback = true;
+        record("S6 GPU no textures returns 0 when both unuploaded",
+               facegen::selectFaceTextureId(noTextures, noTextures,
+                                            &usedFallback) == 0 &&
+                   !usedFallback);
+
+        // Header dimensions drive the GL upload (not a hardcoded 256x256).
+        g_fakeGl = FakeFaceGenGlState{};
+        facegen::EgtData smallEgt;
+        smallEgt.width = 4;
+        smallEgt.height = 2;
+        smallEgt.symmetricModes = 1;
+        smallEgt.scales = {1.0f};
+        smallEgt.deltas.assign(1u * 3u * 4u * 2u, 0);
+        std::array<float, 50> zeroCoefs{};
+        facegen::FaceGenTexture smallTex;
+        record("S6 GPU EGT upload uses EGT header dimensions 4x2",
+               facegen::uploadEgtTexture(smallEgt, zeroCoefs, smallTex,
+                                         api) &&
+                   smallTex.isUploaded() && smallTex.width == 4 &&
+                   smallTex.height == 2 && smallTex.rgba.size() == 4 * 2 * 4 &&
+                   smallTex.rgba[0] == 127 && smallTex.rgba[1] == 127 &&
+                   smallTex.rgba[2] == 127 && smallTex.rgba[3] == 127 &&
+                   g_fakeGl.texImageCalls == 1 && g_fakeGl.lastWidth == 4 &&
+                   g_fakeGl.lastHeight == 2 &&
+                   g_fakeGl.lastInternalFormat == GL_RGBA &&
+                   g_fakeGl.lastFormat == GL_RGBA &&
+                   g_fakeGl.lastType == GL_UNSIGNED_BYTE &&
+                   g_fakeGl.lastPixels == smallTex.rgba &&
+                   g_fakeGl.generateMipmapCalls == 1 &&
+                   g_fakeGl.lastBoundTexture == 0,
+               std::to_string(smallTex.width) + "x" +
+                   std::to_string(smallTex.height));
     }
 
     const std::string esmPath = resolveEsmPath();
@@ -945,6 +1126,62 @@ bool FaceGenSidecarTests::runAllTests() {
             record("S6 applyEgt deterministic",
                    facegen::applyEgt(sc.egt, c0, a) &&
                        facegen::applyEgt(sc.egt, c0, b) && a == b);
+
+            // #288 LT-3b S6: real Imperial EGT -> RGBA8 GPU texture.
+            {
+                g_fakeGl = FakeFaceGenGlState{};
+                const facegen::FaceGenGlApi api = makeFakeGlApi();
+                facegen::FaceGenTexture egtTex;
+                const bool uploaded =
+                    facegen::uploadEgtTexture(sc.egt, c0, egtTex, api);
+                record("S6 GPU EGT upload 256x256 RGBA8 matches applyEgt",
+                       uploaded && egtTex.isUploaded() &&
+                           egtTex.width == 256 && egtTex.height == 256 &&
+                           egtTex.rgba.size() == pixels * 4 &&
+                           egtTex.rgba == rgba0 && egtTex.rgba[0] == 136 &&
+                           egtTex.rgba[1] == 137 && egtTex.rgba[2] == 139 &&
+                           egtTex.rgba[3] == 127,
+                       std::to_string(egtTex.width) + "x" +
+                           std::to_string(egtTex.height));
+                record("S6 GPU EGT upload GL width/height/format RGBA8",
+                       g_fakeGl.genCalls == 1 &&
+                           g_fakeGl.texImageCalls == 1 &&
+                           g_fakeGl.lastWidth == 256 &&
+                           g_fakeGl.lastHeight == 256 &&
+                           g_fakeGl.lastBorder == 0 &&
+                           g_fakeGl.lastInternalFormat == GL_RGBA &&
+                           g_fakeGl.lastFormat == GL_RGBA &&
+                           g_fakeGl.lastType == GL_UNSIGNED_BYTE &&
+                           g_fakeGl.lastPixels == rgba0 &&
+                           g_fakeGl.texParameterCalls == 4 &&
+                           g_fakeGl.generateMipmapCalls == 1 &&
+                           g_fakeGl.lastBoundTexture == 0,
+                       std::to_string(g_fakeGl.lastWidth) + "x" +
+                           std::to_string(g_fakeGl.lastHeight));
+                facegen::FaceGenTexture def;
+                facegen::uploadDefaultFaceTexture(def, api);
+                bool usedFallback = true;
+                record("S6 GPU loaded EGT preferred over fallback",
+                       facegen::selectFaceTextureId(egtTex, def,
+                                                    &usedFallback) ==
+                               egtTex.glTextureId &&
+                           !usedFallback);
+                record("S6 GPU shader bind uses loaded EGT on unit 0",
+                       facegen::bindFaceTexture(egtTex, def, api,
+                                                &usedFallback) ==
+                               egtTex.glTextureId &&
+                           !usedFallback &&
+                           g_fakeGl.lastActiveTexture == GL_TEXTURE0 &&
+                           g_fakeGl.lastBindTarget == GL_TEXTURE_2D &&
+                           g_fakeGl.lastBoundTexture == egtTex.glTextureId);
+                // Invalid EGT (zero dimensions) must not upload a texture.
+                facegen::EgtData badEgt;
+                facegen::FaceGenTexture badTex;
+                record("S6 GPU EGT upload rejects zero-dimension EGT",
+                       !facegen::uploadEgtTexture(badEgt, zero50, badTex,
+                                                  api) &&
+                           !badTex.isUploaded());
+            }
         }
 
         // #288 S7: real TRI Md/Ms parse + per-frame C-array application.

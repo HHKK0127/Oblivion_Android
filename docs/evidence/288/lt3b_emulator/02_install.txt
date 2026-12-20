@@ -1,0 +1,9 @@
+install:
+Performing Streamed Install
+Success
+pm path: /data/app/~~15pLASlt6Oe_TjZeqnmX_w==/com.example.oblivion-cqB2S3GnN5xV_OJqREVMDg==/base.apk
+device md5sum: 1000dd27efc53f2fdbdfd1af2929c56c  /data/app/~~15pLASlt6Oe_TjZeqnmX_w==/com.example.oblivion-cqB2S3GnN5xV_OJqREVMDg==/base.apk
+host md5sum: 1000dd27efc53f2fdbdfd1af2929c56c  /mnt/c/Users/hiroki.kogarumai/tmp_lt3b_build/app/build/intermediates/apk/debug/app-debug.apk
+version:
+    versionCode=1000 minSdk=25 targetSdk=34
+    versionName=0.1.0

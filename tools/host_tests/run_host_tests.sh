@@ -292,6 +292,7 @@ SOURCES=(
   app/src/main/cpp/character/facegen_chargen.cpp
   app/src/main/cpp/character/facegen_animation.cpp
   app/src/main/cpp/character/facegen_head.cpp
+  app/src/main/cpp/character/facegen_texture.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
   app/src/main/cpp/tests/menu_xml_tests.cpp
   app/src/main/cpp/tests/menu_fade_tests.cpp
