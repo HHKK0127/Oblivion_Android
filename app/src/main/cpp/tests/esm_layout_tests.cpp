@@ -92,6 +92,63 @@ std::string resolveEsmPath() {
     return {};
 }
 
+void putTag(std::vector<uint8_t>& v, const char* tag) {
+    v.insert(v.end(), tag, tag + 4);
+}
+
+void putU32(std::vector<uint8_t>& v, uint32_t x) {
+    v.push_back(static_cast<uint8_t>(x & 0xFF));
+    v.push_back(static_cast<uint8_t>((x >> 8) & 0xFF));
+    v.push_back(static_cast<uint8_t>((x >> 16) & 0xFF));
+    v.push_back(static_cast<uint8_t>((x >> 24) & 0xFF));
+}
+
+// A minimal ESM with one 24 B LIGH record whose DATA is the leading 24 bytes
+// of 0x000948E5 (v1028 negative control: Falloff 0.6f @16, FOV 100.0f @20).
+// The fixed 24 B branch keeps those values; the old Value/Weight branch reads
+// value=0x3f19999a / weight=100.0 and leaves Falloff/FOV at 1.0/90.0.
+std::vector<uint8_t> buildTruncatedLightEsm() {
+    const uint8_t data24[24] = {
+        0xff, 0xff, 0xff, 0xff,  // Time s32 = -1
+        0x8a, 0x02, 0x00, 0x00,  // Radius u32 = 650
+        0x36, 0x74, 0x66, 0x00,  // Color u32 = 0x00667436
+        0x00, 0x04, 0x00, 0x00,  // Flags u32 = 0x400
+        0x9a, 0x99, 0x19, 0x3f,  // Falloff f32 = 0.6
+        0x00, 0x00, 0xc8, 0x42   // FOV f32 = 100.0
+    };
+    std::vector<uint8_t> payload;
+    putTag(payload, "DATA");
+    payload.push_back(24);
+    payload.push_back(0);
+    payload.insert(payload.end(), data24, data24 + 24);
+
+    std::vector<uint8_t> body;
+    putTag(body, "LIGH");
+    putU32(body, static_cast<uint32_t>(payload.size()));
+    putU32(body, 0);            // flags: uncompressed
+    putU32(body, 0x00001000);   // formID
+    putU32(body, 0);            // version + unknown
+    body.insert(body.end(), payload.begin(), payload.end());
+
+    std::vector<uint8_t> esm;
+    putTag(esm, "GRUP");
+    putU32(esm, static_cast<uint32_t>(body.size() + 20));
+    putTag(esm, "LIGH");
+    putU32(esm, 0);             // groupType 0 = top level
+    esm.push_back(0); esm.push_back(0);
+    esm.push_back(0); esm.push_back(0);
+    esm.insert(esm.end(), body.begin(), body.end());
+
+    std::vector<uint8_t> out;
+    putTag(out, "TES4");
+    putU32(out, 0);             // empty payload
+    putU32(out, 0);
+    putU32(out, 0);
+    putU32(out, 0);
+    out.insert(out.end(), esm.begin(), esm.end());
+    return out;
+}
+
 }  // namespace
 
 void EsmLayoutTests::record(const std::string& name, bool passed,
@@ -581,7 +638,8 @@ bool EsmLayoutTests::runAllTests() {
     }
 
     // LIGH: DATA 32 B (1064) or 24 B (561); Time s32, Radius u32;
-    // Falloff/FOV/Value/Weight at 16/20/24/28 for 32 B; FNAM/SNAM/SCRI.
+    // Falloff/FOV at 16/20 for both sizes (0 -> 1.0/90.0 on 24 B); Value/Weight
+    // at 24/28 for 32 B only; FNAM/SNAM/SCRI.
     {
         record("LIGH count 1625", esm.getLights().size() == 1625,
                "got " + std::to_string(esm.getLights().size()));
@@ -642,6 +700,30 @@ bool EsmLayoutTests::runAllTests() {
                    agnon->radius == 384 && agnon->flags == 0x19 &&
                    agnon->fov > 89.9f && agnon->fov < 90.1f,
                    std::to_string(agnon->radius));
+        }
+
+        // 24 B DATA with a non-zero tail: the loader reads @16/@20 as
+        // Falloff/FOV (v1028), so those values survive and Value/Weight stay 0.
+        const std::vector<uint8_t> synEsm = buildTruncatedLightEsm();
+        ESMFile synthetic;
+        const bool synParsed =
+            synthetic.parseFromMemory("synthetic_ligh24.esm", synEsm.data(),
+                                      synEsm.size());
+        record("LIGH synthetic 24B parses", synParsed);
+        if (synParsed) {
+            const LightData* syn =
+                synthetic.getLights().empty() ? nullptr : &synthetic.getLights()[0];
+            record("LIGH synthetic 24B record found", syn != nullptr);
+            if (syn) {
+                record("LIGH 24B tail reads Falloff/FOV, not Value/Weight",
+                       syn->falloff > 0.59f && syn->falloff < 0.61f &&
+                       syn->fov > 99.9f && syn->fov < 100.1f &&
+                       syn->value == 0 && syn->weight == 0.0f,
+                       std::to_string(syn->falloff) + "/" +
+                       std::to_string(syn->fov) + " value=" +
+                       std::to_string(syn->value) + " weight=" +
+                       std::to_string(syn->weight));
+            }
         }
     }
 

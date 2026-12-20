@@ -1,0 +1,43 @@
+[ESMReader] Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs (85079 GRUPs)
+[ESMReader] ESM primary records: SCPT=2393 SPEL=1137 ENCH=1542 LVLI=2386 NAVM=0 ARMO=996 BOOK=887 FACT=476 RACE=15 CLAS=111 CLOT=604 INGR=173 ALCH=253 MISC=407 WRLD=84 ROAD=2
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] WATR colour fallback applied to 3 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[ESMReader] Parsing ESM from memory: synthetic_ligh24.esm (master=yes, 90 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=0 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for synthetic_ligh24.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[EsmLayoutTests] finished in 94748.5 ms
+PASS LIGH count 1625 got 1625
+PASS LIGH SNAM on 75 records 75
+PASS LIGH SCRI on 42 records 42
+PASS LIGH 0x000948E5 found
+PASS LIGH Time s32 at DATA+0 -1
+PASS LIGH Radius u32 at DATA+4 650
+PASS LIGH Color at DATA+8 6714422
+PASS LIGH Flags at DATA+12 1024
+PASS LIGH Falloff at DATA+16 0.600000
+PASS LIGH FOV at DATA+20 100.000000
+PASS LIGH Value at DATA+24 0
+PASS LIGH Weight at DATA+28 0.000000
+PASS LIGH FNAM fade 1.000000
+PASS LIGH 0x000CA213 found
+PASS LIGH 24B Time/Radius/Color/Flags 420
+PASS LIGH 24B Value/Weight + default Falloff/FOV 1.000000/90.000000
+PASS LIGH 0x0007FF56 found
+PASS LIGH SNAM/SCRI/FNAM 384
+PASS LIGH synthetic 24B parses
+PASS LIGH synthetic 24B record found
+PASS LIGH 24B tail reads Falloff/FOV, not Value/Weight 0.600000/100.000000 value=0 weight=0.000000
+ESM Layout Test Results
+Total: 408 | Pass: 408 | Fail: 0

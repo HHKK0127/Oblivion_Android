@@ -769,20 +769,19 @@ struct LightData {
     //   32 B (xEdit + UESP agree): Time s32 @0 (usually -1 = infinite),
     //   Radius u32 @4 (not float), Color u32 @8, Flags u32 @12,
     //   Falloff f32 @16, FOV f32 @20, Value u32 @24, Weight f32 @28.
-    //   24 B (#279 recheck 2026-12-16) [inferred; xEdit and UESP disagree]:
-    //   UESP says Falloff/FOV are skipped (defaults 1 / 90) and @16/@20 are
-    //   Value/Weight. All 561 records have zero tail, matching Value=Weight=0
-    //   like every 32 B record, while no 32 B record has falloff/fov 0 -> read
-    //   @16/@20 as Value/Weight and keep the 1/90 defaults for Falloff/FOV.
-    //   The 1.0 / 90.0 defaults are UESP defaults, not directly observed.
+    //   24 B (#279; v1028 loader 0x4B0D10 -> 0x46BDA0 -> 0x4B0EA0..0x4B0ECA):
+    //   @16 Falloff f32 (obj+0x80), @20 FOV f32 (obj+0x84), the same as 32 B,
+    //   with 0 replaced by 1.0 / 90.0. Only 32 B carries Value @24 / Weight @28;
+    //   the 24 B branch reads neither. (0x000CA213 is 24 B and all-zero tail ->
+    //   1.0 / 90.0; Value/Weight stay 0.)
     //   FNAM: fade value f32 (1559 records; 66 missing, xEdit default 1.0).
     //   SNAM 75 (4 B SOUN), SCRI 42 (4 B FormID).
     int32_t duration = 0;        // Time in seconds (-1 = infinite)
     uint32_t radius = 0;
     uint32_t color = 0;          // RGBA color bytes
     uint32_t flags = 0;          // 0x0001 = dynamic, 0x0002 = can carry, 0x0004 = negative, 0x0008 = flicker, etc.
-    float falloff = 1.0f;        // [inferred] UESP default 1 when 24 B skips it
-    float fov = 90.0f;           // [inferred] UESP default 90 when 24 B skips it
+    float falloff = 1.0f;        // DATA @16; 0 in DATA loads as 1.0 (loader 0x4B0EC8 fld1)
+    float fov = 90.0f;           // DATA @20; 0 in DATA loads as 90.0 (loader 0xA430CC)
     float weight = 0;
     uint32_t value = 0;
     float fadeValue = 1.0f;      // FNAM
