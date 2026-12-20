@@ -26,6 +26,9 @@
 #include "topic_resolver.h"
 
 namespace oblivion {
+namespace script {
+class NativeScdaVm;
+}
 namespace dialogue {
 
 // ----------------------------------------------------------------------------
@@ -60,17 +63,21 @@ InfoCanUseResult evaluateInfoCanUse(
 // Minimal VM bridge for the condition function table (169 rows). A CTDA
 // function index is looked up in game::kCondFunctions; when the row's name
 // matches an implemented script::FunctionID the call is forwarded through
-// ScriptFunctions (the same registry the native bridge uses). Rows whose name
-// has no FunctionID or whose handler is not registered return false, which the
-// condition evaluator reports as skip. Coverage is deliberately limited to the
-// 34 exact-name rows and the implemented handlers; this is not a full VM.
+// ScriptFunctions (the same registry the native bridge uses). When a
+// NativeScdaVm is supplied, a matching native opcode whose expression handler
+// is registered on that VM is invoked through the VM's expression dispatch
+// first, and globals read the VM's GLOB +0x24 table. Rows whose name has no
+// FunctionID or whose handler is not registered return false, which the
+// condition evaluator reports as skip. Coverage is deliberately limited to
+// the 34 exact-name rows and the registered handlers; this is not a full VM.
 class ScriptFunctionConditionRuntime : public game::ConditionRuntime {
 public:
     using GlobalLookup = std::function<float(uint32_t)>;
 
     explicit ScriptFunctionConditionRuntime(
         script::ScriptFunctions& functions,
-        GlobalLookup globalLookup = {});
+        GlobalLookup globalLookup = {},
+        script::NativeScdaVm* vm = nullptr);
 
     bool query(uint16_t index, uint32_t subject, uint32_t param1,
                uint32_t param2, float& result) override;
@@ -87,6 +94,7 @@ public:
 private:
     script::ScriptFunctions* functions_ = nullptr;
     GlobalLookup globalLookup_;
+    script::NativeScdaVm* vm_ = nullptr;
     int successfulQueries_ = 0;
     int unsupportedQueries_ = 0;
 };

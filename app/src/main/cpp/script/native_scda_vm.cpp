@@ -1,12 +1,21 @@
 #include "native_scda_vm.h"
 
+#include "script_context.h"
+
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 
 namespace oblivion {
 namespace script {
 
 namespace {
+
+std::string hexOpcode(uint16_t opcode) {
+    char buf[8];
+    std::snprintf(buf, sizeof(buf), "%04X", opcode);
+    return buf;
+}
 
 // The operator set is closed: it was measured over every expression in the
 // vanilla corpus and these thirteen spellings are all of them.
@@ -59,6 +68,208 @@ bool parseNumber(const std::string& text, ScriptValue& out) {
 
 } // namespace
 
+// ============================================================================
+// NativeVariableStore / ScriptEventList (v1013 §3.2/§3.3/§4)
+// ============================================================================
+
+ScriptVariableRecord* NativeVariableStore::find(uint32_t index) {
+    for (ScriptVariableRecord& record : values_) {
+        if (record.index == index) {
+            return &record;
+        }
+    }
+    return nullptr;
+}
+
+const ScriptVariableRecord* NativeVariableStore::find(uint32_t index) const {
+    for (const ScriptVariableRecord& record : values_) {
+        if (record.index == index) {
+            return &record;
+        }
+    }
+    return nullptr;
+}
+
+void NativeVariableStore::setDouble(uint32_t index, double value, uint8_t type) {
+    ScriptVariableRecord* record = find(index);
+    if (record == nullptr) {
+        ScriptVariableRecord created;
+        created.index = index;
+        created.value = value;
+        created.type = type;
+        values_.push_back(created);
+        return;
+    }
+    record->value = value;
+    record->type = type;
+}
+
+void NativeVariableStore::set(uint32_t index, const ScriptValue& value) {
+    double stored = 0.0;
+    switch (value.type) {
+        case ScriptValue::Type::Float:
+            stored = static_cast<double>(value.floatVal);
+            break;
+        case ScriptValue::Type::Ref:
+            stored = static_cast<double>(value.refVal);
+            break;
+        case ScriptValue::Type::Integer:
+            stored = static_cast<double>(value.intVal);
+            break;
+        case ScriptValue::Type::String:
+            // Native local variables are numeric (double + type byte, v1013);
+            // the type start stays tagged so callers can see the mismatch.
+            stored = 0.0;
+            break;
+    }
+    setDouble(index, stored, static_cast<uint8_t>(value.type));
+}
+
+ScriptValue NativeVariableStore::get(uint32_t index) const {
+    const ScriptVariableRecord* record = find(index);
+    if (record == nullptr) {
+        return ScriptValue::makeInt(0);
+    }
+    switch (static_cast<ScriptValue::Type>(record->type)) {
+        case ScriptValue::Type::Float:
+            return ScriptValue::makeFloat(static_cast<float>(record->value));
+        case ScriptValue::Type::Ref:
+            return ScriptValue::makeRef(static_cast<uint32_t>(record->value));
+        case ScriptValue::Type::String:
+        case ScriptValue::Type::Integer:
+        default:
+            return ScriptValue::makeInt(static_cast<int32_t>(record->value));
+    }
+}
+
+double NativeVariableStore::getDouble(uint32_t index) const {
+    const ScriptVariableRecord* record = find(index);
+    return record == nullptr ? 0.0 : record->value;
+}
+
+uint8_t NativeVariableStore::getType(uint32_t index) const {
+    const ScriptVariableRecord* record = find(index);
+    return record == nullptr ? 0 : record->type;
+}
+
+bool NativeVariableStore::contains(uint32_t index) const {
+    return find(index) != nullptr;
+}
+
+void ScriptEventList::clear() {
+    scriptFormID_ = 0;
+    events_.clear();
+    variables_.clear();
+}
+
+void ScriptEventList::addEvent(uint32_t formId, uint32_t bit) {
+    // 0x4FB580: walk the +0x08 list, OR the bit into the matching form node,
+    // or add a new node when the form has no node yet.
+    for (ScriptEventNode& node : events_) {
+        if (node.formId == formId) {
+            node.bitmask |= bit;
+            return;
+        }
+    }
+    ScriptEventNode node;
+    node.formId = formId;
+    node.bitmask = bit;
+    events_.push_back(node);
+}
+
+bool ScriptEventList::testEvent(uint32_t formId, uint32_t bit) const {
+    // 0x4FB5F0: test the bit on the matching form node.
+    for (const ScriptEventNode& node : events_) {
+        if (node.formId == formId) {
+            return (node.bitmask & bit) != 0;
+        }
+    }
+    return false;
+}
+
+uint32_t ScriptEventList::eventMask(uint32_t formId) const {
+    for (const ScriptEventNode& node : events_) {
+        if (node.formId == formId) {
+            return node.bitmask;
+        }
+    }
+    return 0;
+}
+
+void ScriptEventList::initializeLocals(const ScriptData& script) {
+    // 0x4FA910 copies each Script+0x48 descriptor (SLSD index, double default,
+    // type byte) into the instance list at ScriptEventList+0x0C.
+    for (const ScriptVariable& variable : script.variables) {
+        double value = 0.0;
+        switch (variable.type) {
+            case ScriptValue::Type::Float:
+                value = static_cast<double>(variable.defaultValue.floatVal);
+                break;
+            case ScriptValue::Type::Ref:
+                value = static_cast<double>(variable.defaultValue.refVal);
+                break;
+            case ScriptValue::Type::Integer:
+            case ScriptValue::Type::String:
+            default:
+                value = static_cast<double>(variable.defaultValue.intVal);
+                break;
+        }
+        variables_.setDouble(variable.index, value,
+                             static_cast<uint8_t>(variable.type));
+    }
+}
+
+// ============================================================================
+// Event-block mapping (s57 §5.1 event bit table)
+// ============================================================================
+
+bool nativeBlockEventBit(uint16_t blockType, uint32_t& outBit) {
+    switch (blockType) {
+        case 0x0003: outBit = 0x00000001u; return true; // onadd
+        case 0x0004: outBit = 0x00000002u; return true; // onequip
+        case 0x0006: outBit = 0x00000004u; return true; // ondrop
+        case 0x0005: outBit = 0x00000008u; return true; // onunequip
+        case 0x000A: outBit = 0x00000010u; return true; // ondeath
+        case 0x0008: outBit = 0x00000080u; return true; // onhit
+        case 0x0009: outBit = 0x00000100u; return true; // onhitwith
+        case 0x000F: outBit = 0x00000200u; return true; // onpackagestart
+        case 0x0010: outBit = 0x00000400u; return true; // onpackagedone
+        case 0x0014: outBit = 0x00000800u; return true; // onpackagechange
+        case 0x0015: outBit = 0x00001000u; return true; // onload
+        case 0x001E: outBit = 0x80000000u; return true; // onreset
+        default:
+            // gamemode/menumode are state predicates; scripteffect blocks are
+            // driven by the magic effect system; onactivate uses the extra
+            // type 0x13 latch (v1013 §3.3 / s57 §5.1); onalarm has a jump
+            // table of type bits that is not reduced to one confirmed bit.
+            return false;
+    }
+}
+
+std::vector<uint16_t> collectNativeBlockTypes(const NativeDecodeResult& program) {
+    std::vector<uint16_t> types;
+    for (const NativeInstruction& instruction : program.instructions) {
+        if (instruction.opcode ==
+            static_cast<uint16_t>(NativeStructuralOpcode::Begin)) {
+            bool seen = false;
+            for (uint16_t existing : types) {
+                if (existing == instruction.blockType) {
+                    seen = true;
+                    break;
+                }
+            }
+            if (!seen) {
+                types.push_back(instruction.blockType);
+            }
+        }
+    }
+    return types;
+}
+
+// ============================================================================
+// NativeScdaVm
+// ============================================================================
+
 NativeScdaVm::NativeScdaVm() = default;
 
 void NativeScdaVm::registerCommand(uint16_t opcode, NativeCommandHandler handler) {
@@ -86,8 +297,20 @@ void NativeScdaVm::setReferences(const std::vector<NativeReferenceEntry>& entrie
     referenceEntries_ = entries;
 }
 
+void NativeScdaVm::setGlobalFloat(uint32_t formId, float value) {
+    globals_[formId] = value;  // GLOB form +0x24 float (v1013 §4)
+}
+
 void NativeScdaVm::setGlobal(uint32_t formId, const ScriptValue& value) {
-    globals_[formId] = value;
+    setGlobalFloat(formId, value.toFloat());
+}
+
+float NativeScdaVm::getGlobalFloat(uint32_t formId) const {
+    auto it = globals_.find(formId);
+    if (it == globals_.end()) {
+        return 0.0f;
+    }
+    return it->second;
 }
 
 ScriptValue NativeScdaVm::getGlobal(uint32_t formId) const {
@@ -95,7 +318,7 @@ ScriptValue NativeScdaVm::getGlobal(uint32_t formId) const {
     if (it == globals_.end()) {
         return ScriptValue::makeInt(0);
     }
-    return it->second;
+    return ScriptValue::makeFloat(it->second);
 }
 
 bool NativeScdaVm::resolveReference(uint16_t slot, NativeReferenceSlot& out,
@@ -110,6 +333,11 @@ void NativeScdaVm::setCallTargets(const std::vector<uint32_t>& callTargets) {
 bool NativeScdaVm::resolveCallTarget(uint16_t selector, uint32_t& out,
                                      std::string& error) const {
     return resolveNativeCallTarget(selector, callTargets_, out, error);
+}
+
+int NativeScdaVm::getOpcodeExecutionCount(uint16_t opcode) const {
+    auto it = opcodeCounts_.find(opcode);
+    return it == opcodeCounts_.end() ? 0 : it->second;
 }
 
 void NativeScdaVm::setError(const std::string& message, uint32_t offset,
@@ -138,6 +366,38 @@ bool NativeScdaVm::popValue(ScriptValue& out, std::string& error) {
     return true;
 }
 
+bool NativeScdaVm::invokeExpressionFunction(uint16_t opcode,
+                                            uint32_t selfRef,
+                                            uint32_t targetRef,
+                                            const std::vector<ScriptValue>& args,
+                                            ScriptValue& out,
+                                            std::string& error) {
+    auto it = expressionFunctions_.find(opcode);
+    if (it == expressionFunctions_.end()) {
+        error = "no handler for expression function 0x" + hexOpcode(opcode);
+        return false;
+    }
+
+    NativeCommandContext context;
+    context.selfRef = selfRef;
+    context.targetRef = targetRef;
+    context.opcode = opcode;
+    context.offset = 0;
+    context.variables = &eventList_.variables();
+    context.vm = this;
+
+    ScriptValue returnValue = ScriptValue::makeInt(0);
+    std::string handlerError;
+    if (!it->second(context, args, returnValue, handlerError)) {
+        error = handlerError.empty()
+                    ? "expression function 0x" + hexOpcode(opcode) + " failed"
+                    : handlerError;
+        return false;
+    }
+    out = returnValue;
+    return true;
+}
+
 bool NativeScdaVm::evaluateToken(const NativeToken& token, ScriptValue& out,
                                  std::string& error) {
     switch (token.kind) {
@@ -158,16 +418,16 @@ bool NativeScdaVm::evaluateToken(const NativeToken& token, ScriptValue& out,
                 case 'f':
                 case 's':
                 case 'l':
-                    out = variables_.get(token.index);
+                    out = eventList_.variables().get(token.index);
                     return true;
                 case 'r': {
                     // A local ref variable holds a FormID.
-                    const ScriptValue value = variables_.get(token.index);
+                    const ScriptValue value = eventList_.variables().get(token.index);
                     out = ScriptValue::makeRef(static_cast<uint32_t>(value.toInt()));
                     return true;
                 }
                 case 'G':
-                    out = getGlobal(token.index);
+                    out = ScriptValue::makeFloat(getGlobalFloat(token.index));
                     return true;
                 case static_cast<char>(NATIVE_SCDA_REFERENCE_LITERAL_CHAR): {
                     NativeReferenceSlot slot;
@@ -179,7 +439,8 @@ bool NativeScdaVm::evaluateToken(const NativeToken& token, ScriptValue& out,
                     if (slot.kind == NativeReferenceKind::Scro) {
                         out = ScriptValue::makeRef(slot.formId);
                     } else {
-                        const ScriptValue value = variables_.get(slot.localOrdinal);
+                        const ScriptValue value =
+                            eventList_.variables().get(slot.localOrdinal);
                         out = ScriptValue::makeRef(static_cast<uint32_t>(value.toInt()));
                     }
                     return true;
@@ -195,13 +456,6 @@ bool NativeScdaVm::evaluateToken(const NativeToken& token, ScriptValue& out,
             // A condition-only function such as GetStage or IsActionRef. It
             // shares the opcode number space with the command opcodes, so the
             // same handler table serves both.
-            auto it = expressionFunctions_.find(token.index);
-            if (it == expressionFunctions_.end()) {
-                error = "no handler for expression function 0x" +
-                        std::to_string(token.index);
-                return false;
-            }
-
             std::vector<ScriptValue> args;
             args.reserve(token.arguments.size());
             for (const NativeToken& argument : token.arguments) {
@@ -212,17 +466,12 @@ bool NativeScdaVm::evaluateToken(const NativeToken& token, ScriptValue& out,
                 args.push_back(value);
             }
 
-            NativeCommandContext context;
-            context.selfRef = selfRef_;
-            context.targetRef = targetRef_;
-            context.opcode = token.index;
-            context.offset = token.offset;
-
             ScriptValue returnValue = ScriptValue::makeInt(0);
             std::string handlerError;
-            if (!it->second(context, args, returnValue, handlerError)) {
+            if (!invokeExpressionFunction(token.index, selfRef_, targetRef_, args,
+                                          returnValue, handlerError)) {
                 error = handlerError.empty()
-                            ? "expression function 0x" + std::to_string(token.index) +
+                            ? "expression function 0x" + hexOpcode(token.index) +
                                   " failed"
                             : handlerError;
                 return false;
@@ -465,10 +714,10 @@ bool NativeScdaVm::executeSet(const NativeInstruction& instruction,
         case 's':
         case 'l':
         case 'r':
-            variables_.set(target.index, value);
+            eventList_.variables().set(target.index, value);
             return true;
         case 'G':
-            setGlobal(target.index, value);
+            setGlobalFloat(target.index, value.toFloat());
             return true;
         default:
             error = std::string("unsupported Set target type char '") +
@@ -481,11 +730,16 @@ bool NativeScdaVm::executeCommand(const NativeInstruction& instruction,
                                   std::string& error) {
     auto it = commands_.find(instruction.opcode);
     if (it == commands_.end()) {
-        // An unregistered command is reported once per occurrence and does not
-        // stop the run: a script that calls a command this build does not model
-        // yet must still execute the rest of its block.
+        // Unimplemented opcodes are explicit errors. The VM never guesses at a
+        // meaning: the v1013/v1016 confirmed dispatch registers every opcode
+        // this build supports, and anything else stops with the opcode named.
         ++unhandledCommands_;
-        return true;
+        const std::string name = getNativeOpcodeName(instruction.opcode);
+        error = "unimplemented opcode 0x" + hexOpcode(instruction.opcode);
+        if (!name.empty()) {
+            error += " (" + name + ")";
+        }
+        return false;
     }
 
     NativeCommandContext context;
@@ -493,7 +747,9 @@ bool NativeScdaVm::executeCommand(const NativeInstruction& instruction,
     context.targetRef = targetRef_;
     context.opcode = instruction.opcode;
     context.offset = instruction.offset;
-    context.variables = &variables_;
+    context.variables = &eventList_.variables();
+    context.vm = this;
+    context.instruction = &instruction;
 
     // The selector marker that precedes a command names the reference the
     // command acts on. A command without one acts on the script's self.
@@ -517,7 +773,7 @@ bool NativeScdaVm::executeCommand(const NativeInstruction& instruction,
     std::string handlerError;
     if (!it->second(context, instruction.tokens, returnValue, handlerError)) {
         error = handlerError.empty()
-                    ? "command 0x" + std::to_string(instruction.opcode) + " failed"
+                    ? "command 0x" + hexOpcode(instruction.opcode) + " failed"
                     : handlerError;
         return false;
     }
@@ -527,6 +783,7 @@ bool NativeScdaVm::executeCommand(const NativeInstruction& instruction,
 bool NativeScdaVm::executeInstruction(const NativeInstruction& instruction,
                                       bool& stopped, std::string& error) {
     stopped = false;
+    ++opcodeCounts_[instruction.opcode];
 
     switch (instruction.opcode) {
         case static_cast<uint16_t>(NativeStructuralOpcode::Begin):
@@ -657,8 +914,10 @@ NativeVmResult NativeScdaVm::run(const NativeDecodeResult& program,
     lastErrorOpcode_ = 0;
     executedInstructions_ = 0;
     unhandledCommands_ = 0;
+    lastRunSkippedByEvent_ = false;
     ifStack_.clear();
     stack_.clear();
+    pendingReferenceIndex_ = 0;
 
     program_ = &program;
     blockType_ = blockType;
@@ -687,6 +946,16 @@ NativeVmResult NativeScdaVm::run(const NativeDecodeResult& program,
     if (beginIndex >= program.instructions.size()) {
         setError("no Begin block of type " + std::to_string(blockType), 0, 0);
         return NativeVmResult::NotRunning;
+    }
+
+    // Event-backed blocks test their own bit through 0x4FB5F0 before running
+    // their body. When the bit is not set the handler returns without running
+    // the body, which is a successful no-op for this block.
+    uint32_t eventBit = 0;
+    if (nativeBlockEventBit(blockType, eventBit) &&
+        !eventList_.testEvent(selfRef, eventBit)) {
+        lastRunSkippedByEvent_ = true;
+        return NativeVmResult::Success;
     }
 
     const NativeInstruction& begin = program.instructions[beginIndex];

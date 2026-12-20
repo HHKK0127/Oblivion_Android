@@ -583,6 +583,7 @@ add_library(native-lib SHARED
     script/native_scda_decoder.cpp
     script/native_scda_vm.cpp
     script/native_scda_bridge.cpp
+    script/script_vm_trigger.cpp
 
     # Quest System (Phase 39 - Quest Flow)
     quest/quest_record.cpp

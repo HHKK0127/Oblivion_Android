@@ -2,6 +2,9 @@
 // (v1015 §2..§4). Pure logic; no engine state is invented.
 #include "dialogue_ai_canon.h"
 
+#include "../script/native_scda_bridge.h"
+#include "../script/native_scda_vm.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -97,8 +100,9 @@ bool ScriptFunctionConditionRuntime::conditionNameToFunctionId(
 }
 
 ScriptFunctionConditionRuntime::ScriptFunctionConditionRuntime(
-    script::ScriptFunctions& functions, GlobalLookup globalLookup)
-    : functions_(&functions), globalLookup_(std::move(globalLookup)) {}
+    script::ScriptFunctions& functions, GlobalLookup globalLookup,
+    script::NativeScdaVm* vm)
+    : functions_(&functions), globalLookup_(std::move(globalLookup)), vm_(vm) {}
 
 bool ScriptFunctionConditionRuntime::query(uint16_t index, uint32_t subject,
                                            uint32_t param1, uint32_t param2,
@@ -109,8 +113,7 @@ bool ScriptFunctionConditionRuntime::query(uint16_t index, uint32_t subject,
         return false;
     }
     script::FunctionID id;
-    if (!conditionNameToFunctionId(entry->name, id) ||
-        !functions_->hasFunction(id)) {
+    if (!conditionNameToFunctionId(entry->name, id)) {
         ++unsupportedQueries_;
         return false;
     }
@@ -121,6 +124,28 @@ bool ScriptFunctionConditionRuntime::query(uint16_t index, uint32_t subject,
     }
     if (entry->param_count >= 2) {
         args.push_back(script::ScriptValue::makeInt(static_cast<int32_t>(param2)));
+    }
+
+    // VM connection: when the bridge's native opcode has an expression
+    // handler registered on the supplied VM, evaluate through the VM first.
+    if (vm_ != nullptr) {
+        uint16_t opcode = 0;
+        if ((script::mapFunctionIdToNativeOpcode(id, opcode) ||
+             script::mapConditionFunctionToNativeOpcode(id, opcode)) &&
+            vm_->hasExpressionFunction(opcode)) {
+            script::ScriptValue out;
+            std::string error;
+            if (vm_->invokeExpressionFunction(opcode, subject, 0, args, out, error)) {
+                result = out.toFloat();
+                ++successfulQueries_;
+                return true;
+            }
+        }
+    }
+
+    if (!functions_->hasFunction(id)) {
+        ++unsupportedQueries_;
+        return false;
     }
 
     script::ExecutionContext ctx;
@@ -136,6 +161,7 @@ bool ScriptFunctionConditionRuntime::query(uint16_t index, uint32_t subject,
 }
 
 float ScriptFunctionConditionRuntime::global_value(uint32_t global_form_id) {
+    if (vm_ != nullptr) return vm_->getGlobalFloat(global_form_id);
     if (globalLookup_) return globalLookup_(global_form_id);
     return 0.0f;
 }

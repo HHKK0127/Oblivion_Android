@@ -13,6 +13,9 @@
 #include "../script/native_scda_decoder.h"
 #include "../script/native_scda_vm.h"
 #include "../script/native_scda_bridge.h"
+#include "../script/script_vm_trigger.h"
+#include "../dialogue/dialogue_ai_canon.h"
+#include "../game/condition_system.h"
 #include "../quest/quest_flow_controller.h"
 #include "../game/inventory_manager.h"
 #include "../game/npc.h"
@@ -3456,12 +3459,12 @@ void ScriptVMTests::testNativeScdaVm() {
                getTimeMs38() - start);
     }
 
-    // Test 14: an unregistered command is counted and does not stop the run
+    // Test 14: an unregistered command is an explicit unimplemented error
     {
         const float start = getTimeMs38();
         std::vector<uint8_t> body;
-        appendInstruction(body, 0x10B8, {});  // unnamed opcode
-        appendInstruction(body, 0x1021, {});  // Enable
+        appendInstruction(body, 0x10B8, {});  // valid opid, no confirmed semantics
+        appendInstruction(body, 0x1021, {});  // Enable, never reached
 
         std::vector<uint8_t> code;
         appendBeginBlock(code, 0x0000, body);
@@ -3476,10 +3479,12 @@ void ScriptVMTests::testNativeScdaVm() {
         });
 
         const NativeVmResult result = vm.run(program, 0x0000, 0x1234);
-        const bool ok = result == NativeVmResult::Success && enabled == 1 &&
-                        vm.getUnhandledCommandCount() == 1;
-        record("NativeVm: unhandled command", ok,
-               "A command with no handler is counted and the block keeps running",
+        const bool ok = result == NativeVmResult::Error && enabled == 0 &&
+                        vm.getUnhandledCommandCount() == 1 &&
+                        vm.getLastError().find("unimplemented opcode 0x10B8") !=
+                            std::string::npos;
+        record("NativeVm: unimplemented command is an error", ok,
+               "An opcode without a confirmed handler fails explicitly and names the opcode",
                getTimeMs38() - start);
     }
 
@@ -3854,6 +3859,528 @@ void ScriptVMTests::testNativeScdaVm() {
     }
 }
 
+void ScriptVMTests::testNativeScdaDispatch() {
+    // Test 1: ScriptEventList (form, bitmask) OR accumulation and test
+    {
+        const float start = getTimeMs38();
+        ScriptEventList list;
+        list.addEvent(0x200, 0x10);
+        list.addEvent(0x200, 0x80);
+        list.addEvent(0x300, 0x04);
+        const bool ok = list.events().size() == 2 &&
+                        list.eventMask(0x200) == 0x90 &&
+                        list.testEvent(0x200, 0x10) &&
+                        list.testEvent(0x200, 0x80) &&
+                        !list.testEvent(0x200, 0x04) &&
+                        list.testEvent(0x300, 0x04);
+        record("NativeVm: ScriptEventList OR accumulation", ok,
+               "0x4FB580 ORs event bits per form and 0x4FB5F0 tests them",
+               getTimeMs38() - start);
+    }
+
+    // Test 2: local variable records are double values plus a type byte
+    {
+        const float start = getTimeMs38();
+        ScriptEventList list;
+        list.variables().setDouble(3, 2.5, 1);
+        ScriptData script;
+        ScriptVariable descriptor;
+        descriptor.index = 2;
+        descriptor.name = "fQuestDelayTime";
+        descriptor.type = ScriptValue::Type::Float;
+        descriptor.defaultValue = ScriptValue::makeFloat(2.5f);
+        script.variables.push_back(descriptor);
+        list.initializeLocals(script);
+
+        const bool ok = list.variables().contains(3) &&
+                        list.variables().getDouble(3) == 2.5 &&
+                        list.variables().getType(3) == 1 &&
+                        list.variables().get(3).toFloat() == 2.5f &&
+                        list.variables().contains(2) &&
+                        list.variables().getDouble(2) == 2.5 &&
+                        list.variables().getType(2) == 1;
+        record("NativeVm: ScriptEventList locals", ok,
+               "Locals are ScriptEventList+0x0C double records with a type flag",
+               getTimeMs38() - start);
+    }
+
+    // Test 3: event-backed blocks run only when their event bit is set
+    {
+        const float start = getTimeMs38();
+        std::vector<uint8_t> code;
+        std::vector<uint8_t> modeBody;
+        appendInstruction(modeBody, 0x1021, {});  // Enable
+        appendBeginBlock(code, 0x0000, modeBody);
+        std::vector<uint8_t> deathBody;
+        appendInstruction(deathBody, 0x1022, {});  // Disable
+        appendBeginBlock(code, 0x000A, deathBody); // ondeath
+
+        const NativeDecodeResult program = decodeNativeScda(code);
+        NativeScdaVm vm;
+        int enabled = 0;
+        int disabled = 0;
+        vm.registerCommand(0x1021, [&enabled](NativeCommandContext&,
+                                              const std::vector<NativeToken>&,
+                                              ScriptValue&, std::string&) {
+            ++enabled;
+            return true;
+        });
+        vm.registerCommand(0x1022, [&disabled](NativeCommandContext&,
+                                               const std::vector<NativeToken>&,
+                                               ScriptValue&, std::string&) {
+            ++disabled;
+            return true;
+        });
+
+        const NativeVmResult skipped =
+            vm.run(program, 0x000A, 0x200, 0, 1000);
+        const bool skippedOk = skipped == NativeVmResult::Success &&
+                               vm.wasLastRunSkippedByEvent() && disabled == 0;
+        vm.eventList().addEvent(0x200, 0x10);
+        const NativeVmResult fired =
+            vm.run(program, 0x000A, 0x200, 0, 1000);
+        const bool firedOk = fired == NativeVmResult::Success &&
+                             !vm.wasLastRunSkippedByEvent() && disabled == 1;
+        const NativeVmResult mode = vm.run(program, 0x0000, 0x200, 0, 1000);
+        const bool modeOk = mode == NativeVmResult::Success && enabled == 1;
+        record("NativeVm: event block gating", skippedOk && firedOk && modeOk,
+               "OnDeath runs only after its event bit is ORed into ScriptEventList",
+               getTimeMs38() - start);
+    }
+
+    // Test 4: opcode 0 is rejected at decode; unused control slots are
+    // explicit unimplemented errors at run
+    {
+        const float start = getTimeMs38();
+        const NativeDecodeResult invalid = decodeNativeScda({0x00, 0x00, 0x00, 0x00});
+        const bool decodeRejected = !invalid.success &&
+                                    invalid.error.find("invalid opcode 0x0000") !=
+                                        std::string::npos;
+
+        std::vector<uint8_t> body;
+        appendInstruction(body, 0x0012, {});  // Unused12
+        std::vector<uint8_t> code;
+        appendBeginBlock(code, 0x0000, body);
+        const NativeDecodeResult program = decodeNativeScda(code);
+        NativeScdaVm vm;
+        const NativeVmResult result = vm.run(program, 0x0000, 0x200, 0, 1000);
+        const bool unusedRejected =
+            result == NativeVmResult::Error &&
+            vm.getLastError().find("unimplemented opcode 0x0012") !=
+                std::string::npos;
+        record("NativeVm: invalid and unused opcodes", decodeRejected && unusedRejected,
+               "0x0000 fails decode and unused control slots fail as unimplemented",
+               getTimeMs38() - start);
+    }
+
+    // Test 5: the v1013 top-30 frequency opcodes are all covered by the
+    // structural switch or the confirmed dispatch table
+    {
+        const float start = getTimeMs38();
+        const uint16_t top30[] = {
+            0x0015, 0x0019, 0x0016, 0x001C, 0x0010, 0x0011, 0x001D, 0x0018,
+            0x1039, 0x0017, 0x100D, 0x1013, 0x101D, 0x105E, 0x1021, 0x1000,
+            0x109E, 0x1022, 0x1002, 0x1052, 0x101E, 0x100F, 0x101C, 0x1033,
+            0x1059, 0x1097, 0x001E, 0x1016, 0x1089, 0x1034,
+        };
+        size_t specCount = 0;
+        const ConfirmedNativeCommandSpec* specs = confirmedNativeCommandSpecs(specCount);
+        auto isControl = [](uint16_t opcode) {
+            return opcode == 0x0010 || opcode == 0x0011 || opcode == 0x0015 ||
+                   opcode == 0x0016 || opcode == 0x0017 || opcode == 0x0018 ||
+                   opcode == 0x0019 || opcode == 0x001C || opcode == 0x001D ||
+                   opcode == 0x001E;
+        };
+        bool allCovered = true;
+        for (uint16_t opcode : top30) {
+            if (isControl(opcode)) continue;
+            bool found = false;
+            for (size_t i = 0; i < specCount; ++i) {
+                if (specs[i].opcode == opcode) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) allCovered = false;
+        }
+        record("NativeVm: top-30 opcode coverage", allCovered && specCount == 40,
+               "All 30 top-frequency opcodes are in the control switch or confirmed dispatch",
+               getTimeMs38() - start);
+    }
+
+    // Test 6: every confirmed dispatch opcode evaluates its arguments and
+    // reaches its handler
+    {
+        const float start = getTimeMs38();
+        size_t specCount = 0;
+        const ConfirmedNativeCommandSpec* specs = confirmedNativeCommandSpecs(specCount);
+        bool allOk = specCount == 40;
+        int v1016Count = 0;
+        std::string failure;
+        for (size_t i = 0; i < specCount; ++i) {
+            const ConfirmedNativeCommandSpec& spec = specs[i];
+            if (spec.v1016Confirmed) ++v1016Count;
+
+            std::vector<uint8_t> payload;
+            size_t expectedArgs = 0;
+            if (spec.textCommand) {
+                appendU16(payload, 1);  // argc: text only, no reference token
+                const std::string text = "hello";
+                appendU16(payload, static_cast<uint16_t>(text.size()));
+                payload.insert(payload.end(), text.begin(), text.end());
+                if (spec.opcode == 0x1000) {
+                    appendU16(payload, 0);  // format argument count
+                    appendU16(payload, 0);  // button count
+                } else {
+                    appendU16(payload, 0);  // format count word (under-countable)
+                    appendU16(payload, 0);  // value word
+                    appendU16(payload, 0);  // zero tail word
+                }
+                expectedArgs = 1;
+            } else {
+                const size_t tokenCount = spec.maxArgs > 0
+                                              ? static_cast<size_t>(spec.maxArgs)
+                                              : 0;
+                appendU16(payload, static_cast<uint16_t>(tokenCount));
+                for (size_t t = 0; t < tokenCount; ++t) {
+                    payload.push_back('n');
+                    appendU32(payload, static_cast<uint32_t>(t + 1));
+                }
+                expectedArgs = tokenCount;
+            }
+
+            std::vector<uint8_t> body;
+            appendInstruction(body, spec.opcode, payload);
+            std::vector<uint8_t> code;
+            appendBeginBlock(code, 0x0000, body);
+            const NativeDecodeResult program = decodeNativeScda(code);
+
+            NativeScdaVm vm;
+            bool sinkCalled = false;
+            uint16_t seenOpcode = 0;
+            uint32_t seenSelf = 0;
+            std::vector<ScriptValue> seenArgs;
+            registerConfirmedNativeDispatch(
+                vm, nullptr,
+                [&sinkCalled, &seenOpcode, &seenSelf, &seenArgs](
+                    const ConfirmedNativeCommandSpec& seenSpec,
+                    NativeCommandContext& context,
+                    const std::vector<ScriptValue>& args,
+                    ScriptValue& returnValue, std::string&) {
+                    sinkCalled = true;
+                    seenOpcode = seenSpec.opcode;
+                    seenSelf = context.selfRef;
+                    seenArgs = args;
+                    returnValue = ScriptValue::makeInt(1);
+                    return true;
+                });
+
+            const NativeVmResult result = vm.run(program, 0x0000, 0x1234, 0, 1000);
+            bool ok = program.success && result == NativeVmResult::Success &&
+                      sinkCalled && seenOpcode == spec.opcode &&
+                      seenSelf == 0x1234 && seenArgs.size() == expectedArgs &&
+                      vm.getOpcodeExecutionCount(spec.opcode) == 1;
+            if (ok && spec.textCommand) {
+                ok = seenArgs.size() == 1 &&
+                     seenArgs[0].type == ScriptValue::Type::String &&
+                     seenArgs[0].strVal == "hello";
+            } else if (ok) {
+                for (size_t t = 0; t < seenArgs.size(); ++t) {
+                    if (seenArgs[t].toInt() != static_cast<int32_t>(t + 1)) {
+                        ok = false;
+                        break;
+                    }
+                }
+            }
+            if (!ok && failure.empty()) {
+                failure = std::string("opcode 0x") + std::to_string(spec.opcode) +
+                          " (" + spec.name + ")";
+            }
+            allOk = allOk && ok;
+        }
+        allOk = allOk && v1016Count == 20;
+        record("NativeVm: confirmed 40 opcode dispatch", allOk,
+               failure.empty() ? "All 40 confirmed opcodes decode, validate args and dispatch"
+                               : ("failed: " + failure),
+               getTimeMs38() - start);
+    }
+
+    // Test 7: SetStage (top-frequency 0x1039) updates the quest stage
+    {
+        const float start = getTimeMs38();
+        std::vector<uint8_t> payload;
+        appendU16(payload, 2);
+        payload.push_back('n');
+        appendU32(payload, 0x1234);  // quest form ID
+        payload.push_back('n');
+        appendU32(payload, 10);      // stage
+
+        std::vector<uint8_t> body;
+        appendInstruction(body, 0x1039, payload);
+        std::vector<uint8_t> code;
+        appendBeginBlock(code, 0x0000, body);
+        const NativeDecodeResult program = decodeNativeScda(code);
+
+        QuestFlowController questFlowController;
+        QuestRecord questRecord;
+        questRecord.formID = 0x1234;
+        questRecord.fullName = "Stage Quest";
+        questRecord.stages.push_back({10});
+        questFlowController.registerQuest(questRecord);
+        ScriptFunctions functions;
+        functions.init(nullptr, nullptr, nullptr, nullptr, &questFlowController);
+
+        NativeScdaVm vm;
+        registerConfirmedNativeDispatch(vm, &functions);
+        const NativeVmResult result = vm.run(program, 0x0000, 0x1234, 0, 1000);
+        const bool ok = result == NativeVmResult::Success &&
+                        questFlowController.getCurrentStage(0x1234) == 10;
+        record("NativeVm: SetStage dispatch effect", ok,
+               "SetStage evaluates its two arguments and advances the quest stage",
+               getTimeMs38() - start);
+    }
+
+    // Test 8: Set + expression stack keep local and global scopes separate
+    {
+        const float start = getTimeMs38();
+        auto localTarget = [](char type, uint16_t index) {
+            std::vector<uint8_t> target;
+            target.push_back(type);
+            appendU16(target, index);
+            return target;
+        };
+        std::vector<uint8_t> body;
+        appendSet(body, localTarget('f', 1), textExpression({"10"}));
+        appendSet(body, localTarget('G', 0x2345), textExpression({"20"}));
+
+        // f2 = f1 + G 0x2345
+        std::vector<uint8_t> expr;
+        expr.push_back(0x20);
+        expr.push_back('f');
+        appendU16(expr, 1);
+        expr.push_back(0x20);
+        expr.push_back('G');
+        appendU16(expr, 0x2345);
+        expr.push_back(0x20);
+        expr.push_back('+');
+        appendSet(body, localTarget('f', 2), expr);
+
+        std::vector<uint8_t> code;
+        appendBeginBlock(code, 0x0000, body);
+        const NativeDecodeResult program = decodeNativeScda(code);
+        NativeScdaVm vm;
+        const NativeVmResult result = vm.run(program, 0x0000, 0x200, 0, 1000);
+        const bool ok = result == NativeVmResult::Success &&
+                        vm.variables().getDouble(1) == 10.0 &&
+                        vm.getGlobalFloat(0x2345) == 20.0f &&
+                        vm.variables().getDouble(2) == 30.0 &&
+                        vm.variables().getType(2) ==
+                            static_cast<uint8_t>(ScriptValue::Type::Float);
+        record("NativeVm: local and global scopes", ok,
+               "Set writes local ScriptEventList doubles and GLOB float globals separately",
+               getTimeMs38() - start);
+    }
+
+    // Test 9: the condition runtime bridge reaches the VM expression dispatch
+    // and reads the VM GLOB +0x24 table when a VM is supplied
+    {
+        const float start = getTimeMs38();
+        NativeScdaVm vm;
+        bool expressionCalled = false;
+        int seenParam = -1;
+        vm.registerExpressionFunction(
+            0x103A,  // GetStage
+            [&expressionCalled, &seenParam](NativeCommandContext&,
+                                            const std::vector<ScriptValue>& args,
+                                            ScriptValue& returnValue,
+                                            std::string&) {
+                expressionCalled = true;
+                seenParam = args.empty() ? -1 : args[0].toInt();
+                returnValue = ScriptValue::makeInt(7);
+                return true;
+            });
+        vm.setGlobalFloat(0x0200, 42.0f);
+
+        ScriptFunctions functions;
+        dialogue::ScriptFunctionConditionRuntime runtime(functions, {}, &vm);
+        float result = 0.0f;
+        const bool queried = runtime.query(58, 0x1234, 99, 0, result);
+        const bool globalOk = runtime.global_value(0x0200) == 42.0f;
+        const bool ok = queried && expressionCalled && seenParam == 99 &&
+                        result == 7.0f && globalOk;
+        record("NativeVm: condition bridge connection", ok,
+               "Condition queries use the VM expression handler and global float table",
+               getTimeMs38() - start);
+    }
+
+    // Test 10: quest trigger runs only running quests on the 5.0 s period
+    {
+        const float start = getTimeMs38();
+        std::vector<uint8_t> body;
+        appendInstruction(body, 0x1021, {});
+        std::vector<uint8_t> code;
+        appendBeginBlock(code, 0x0000, body);
+        const NativeDecodeResult program = decodeNativeScda(code);
+
+        int enabled = 0;
+        NativeScdaVm vm;
+        vm.registerCommand(0x1021, [&enabled](NativeCommandContext&,
+                                              const std::vector<NativeToken>&,
+                                              ScriptValue&, std::string&) {
+            ++enabled;
+            return true;
+        });
+
+        ScriptExecutionTrigger trigger;
+        trigger.addQuestScript(program, 0x500, 0x600);
+        trigger.setQuestRunning(0x600, false);
+        const int notRunning = trigger.update(10.0f, vm);
+        trigger.setQuestRunning(0x600, true);
+        const int beforeDelay = trigger.update(4.9f, vm);
+        const int atDelay = trigger.update(0.2f, vm);
+        const bool periodStarted = enabled == 1 && atDelay == 1;
+        const int beforeSecond = trigger.update(4.8f, vm);
+        const int atSecond = trigger.update(0.2f, vm);
+        const bool ok = notRunning == 0 && beforeDelay == 0 && periodStarted &&
+                        beforeSecond == 0 && atSecond == 1 && enabled == 2 &&
+                        trigger.getQuestRunCount() == 2;
+        record("NativeVm: quest trigger period", ok,
+               "Quest scripts run only when running and after fQuestScriptDelayTime (5.0 s)",
+               getTimeMs38() - start);
+    }
+
+    // Test 11: fQuestDelayTime overrides the default quest period
+    {
+        const float start = getTimeMs38();
+        std::vector<uint8_t> body;
+        appendInstruction(body, 0x1021, {});
+        std::vector<uint8_t> code;
+        appendBeginBlock(code, 0x0000, body);
+        const NativeDecodeResult program = decodeNativeScda(code);
+
+        ScriptData script;
+        ScriptVariable delayVar;
+        delayVar.index = 1;
+        delayVar.name = "fQuestDelayTime";
+        delayVar.type = ScriptValue::Type::Float;
+        delayVar.defaultValue = ScriptValue::makeFloat(2.5f);
+        script.variables.push_back(delayVar);
+
+        int enabled = 0;
+        NativeScdaVm vm;
+        vm.registerCommand(0x1021, [&enabled](NativeCommandContext&,
+                                              const std::vector<NativeToken>&,
+                                              ScriptValue&, std::string&) {
+            ++enabled;
+            return true;
+        });
+
+        ScriptExecutionTrigger trigger;
+        trigger.addQuestScript(program, 0x501, 0x601, &script);
+        trigger.setQuestRunning(0x601, true);
+        const int before = trigger.update(2.4f, vm);
+        const int at = trigger.update(0.2f, vm);
+        const bool delayOk =
+            questScriptDelayForScript(script, trigger.instance(0)->eventList) == 2.5f;
+        const bool ok = before == 0 && at == 1 && enabled == 1 && delayOk;
+        record("NativeVm: fQuestDelayTime override", ok,
+               "A script fQuestDelayTime variable sets the quest period",
+               getTimeMs38() - start);
+    }
+
+    // Test 12: object trigger is event driven, not per frame; queued bits run
+    // the matching event blocks and the initial run comes from the empty list
+    {
+        const float start = getTimeMs38();
+        std::vector<uint8_t> code;
+        std::vector<uint8_t> modeBody;
+        appendInstruction(modeBody, 0x1021, {});  // Enable
+        appendBeginBlock(code, 0x0000, modeBody);
+        std::vector<uint8_t> deathBody;
+        appendInstruction(deathBody, 0x1022, {});  // Disable
+        appendBeginBlock(code, 0x000A, deathBody); // ondeath
+        std::vector<uint8_t> hitBody;
+        appendInstruction(hitBody, 0x105E, {});    // Evp
+        appendBeginBlock(code, 0x0008, hitBody);   // onhit
+        const NativeDecodeResult program = decodeNativeScda(code);
+
+        int enabled = 0;
+        int disabled = 0;
+        int hitRuns = 0;
+        NativeScdaVm vm;
+        vm.registerCommand(0x1021, [&enabled](NativeCommandContext&,
+                                              const std::vector<NativeToken>&,
+                                              ScriptValue&, std::string&) {
+            ++enabled;
+            return true;
+        });
+        vm.registerCommand(0x1022, [&disabled](NativeCommandContext&,
+                                               const std::vector<NativeToken>&,
+                                               ScriptValue&, std::string&) {
+            ++disabled;
+            return true;
+        });
+        vm.registerCommand(0x105E, [&hitRuns](NativeCommandContext&,
+                                              const std::vector<NativeToken>&,
+                                              ScriptValue&, std::string&) {
+            ++hitRuns;
+            return true;
+        });
+
+        ScriptExecutionTrigger trigger;
+        trigger.addObjectScript(program, 0x700, 0x701);
+        const int initial = trigger.update(0.016f, vm);
+        const int idle = trigger.update(0.016f, vm);
+        const bool initialOk = initial == 1 && idle == 0 && enabled == 1 &&
+                               disabled == 0 && hitRuns == 0;
+
+        const int notified1 = trigger.fireEvent(0x701, 0x10);
+        const int notified2 = trigger.fireEvent(0x701, 0x80);
+        const uint32_t mask = trigger.instance(0)->eventList.eventMask(0x701);
+        const int eventRun = trigger.update(0.016f, vm);
+        const bool eventOk = notified1 == 1 && notified2 == 1 && mask == 0x90 &&
+                             eventRun == 1 && enabled == 2 && disabled == 1 &&
+                             hitRuns == 1;
+        const int afterEvent = trigger.update(0.016f, vm);
+        const bool noRepeat = afterEvent == 0 && disabled == 1 && hitRuns == 1;
+        record("NativeVm: object event trigger", initialOk && eventOk && noRepeat,
+               "Object scripts run on the empty-list launch and on accumulated event bits only",
+               getTimeMs38() - start);
+    }
+
+    // Test 13: ScriptManager isolated event path notifies active object
+    // scripts and keeps the persistent script alive across runs
+    {
+        const float start = getTimeMs38();
+        ScriptManager mgr;
+        mgr.init(nullptr, nullptr, nullptr, nullptr);
+
+        ScriptData script;
+        script.formID = 0x4000;
+        script.editorID = "NativeEventProbe";
+        script.scriptType = ScriptType::Object;
+        // SCPT Prologue (0x001D, length 0) followed by a gamemode Enable block.
+        script.bytecode.push_back(0x1D);
+        script.bytecode.push_back(0x00);
+        script.bytecode.push_back(0x00);
+        script.bytecode.push_back(0x00);
+        std::vector<uint8_t> body;
+        appendInstruction(body, 0x1021, {});
+        appendBeginBlock(script.bytecode, 0x0000, body);
+        mgr.addScript(script);
+
+        const int started = mgr.startScript(0x4000, 0x5000);
+        mgr.update(0.016f);
+        const int notified = mgr.fireEvent(0x5000, 0x10);
+        mgr.update(0.016f);
+        const bool ok = started >= 0 && notified == 1 &&
+                        mgr.getActiveScriptCount() == 1;
+        record("NativeVm: ScriptManager event path", ok,
+               "fireEvent queues an object script and the script persists after its run",
+               getTimeMs38() - start);
+    }
+}
+
 void ScriptVMTests::testNativeScdaBridge() {
     // Test 1: every bridged opcode maps to a FunctionID and is registered
     {
@@ -4042,6 +4569,7 @@ bool ScriptVMTests::runAllTests() {
     testScriptDebugger();
     testNativeScdaDecoder();
     testNativeScdaVm();
+    testNativeScdaDispatch();
     testNativeScdaBridge();
 
     TEST_LOGI("========================================");

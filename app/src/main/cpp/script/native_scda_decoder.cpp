@@ -974,6 +974,13 @@ bool decodeNativeInstruction(const uint8_t* data, size_t size, uint32_t offset,
     out.opcode = readU16(data + offset);
     const uint16_t lengthWord = readU16(data + offset + 2);
 
+    if (out.opcode == 0) {
+        // v1016 §3 negative control: opcode 0 is outside the valid set
+        // (control 0x10..0x1E and function-table opids) and is rejected.
+        error = "invalid opcode 0x0000";
+        return false;
+    }
+
     if (out.opcode == NATIVE_SCDA_MARKER_OPCODE) {
         // Call reference selector: the second u16 is a reference index, not a
         // payload length. The 4 bytes are always consumed.

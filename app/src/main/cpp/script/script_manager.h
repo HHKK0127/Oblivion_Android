@@ -6,6 +6,7 @@
 #include "native_scda_vm.h"
 #include "native_scda_bridge.h"
 #include "native_scda_decoder.h"
+#include "script_vm_trigger.h"
 #include <unordered_map>
 #include <vector>
 #include <memory>
@@ -58,9 +59,17 @@ struct ActiveScript {
     float waitTimer = 0.0f;             // For Wait() function
     // Native SCDA VM state. Valid when nativeProgram is non-null.
     const NativeDecodeResult* nativeProgram = nullptr;
-    NativeVariableStore nativeVarStore;
+    // Per-object/quest ScriptEventList: event nodes (+0x08) and local
+    // variable records (+0x0C) per v1013. This replaces the old standalone
+    // NativeVariableStore copy so locals and events live in one place.
+    ScriptEventList eventList;
     bool nativeRunning = false;
     bool nativeFrameBudget = false;
+    bool nativeInitialRunDone = false;
+    uint32_t pendingNativeEvents = 0;
+    bool nativeIsQuest = false;
+    float nativeQuestElapsed = 0.0f;
+    float nativeQuestDelay = kQuestScriptDelayTimeDefault;
 };
 
 // ============================================================================
@@ -100,6 +109,11 @@ public:
 
     // Stop a running script
     void stopScript(uint32_t scriptFormID, uint32_t selfRefFormID);
+
+    // 0x4FBF90 -> 0x4FB580: OR an event bit into the ScriptEventList of the
+    // active object scripts attached to formID. Returns the number of scripts
+    // notified; the next update() runs them (isolated minimal event path).
+    int fireEvent(uint32_t formID, uint32_t eventBit);
 
     // Stop all scripts for a given object
     void stopScriptsForObject(uint32_t selfRefFormID);

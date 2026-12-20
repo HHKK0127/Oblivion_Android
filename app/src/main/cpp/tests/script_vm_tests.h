@@ -43,6 +43,7 @@ private:
     void testScriptDebugger();
     void testNativeScdaDecoder();
     void testNativeScdaVm();
+    void testNativeScdaDispatch();
     void testNativeScdaBridge();
 
     // Helper

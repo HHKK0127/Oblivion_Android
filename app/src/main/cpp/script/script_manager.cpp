@@ -1,6 +1,7 @@
 #include "script_manager.h"
 #include "script_disasm.h"
 #include "native_scda_decoder.h"
+#include "../quest/quest_flow_controller.h"
 #include <algorithm>
 #include <cstddef>
 #include <cstdio>
@@ -34,7 +35,12 @@ ScriptManager::ScriptManager() {
     // Register the native SCDA-to-FunctionID bridge so native compiled scripts
     // can call the same game logic functions the synthetic VM uses.
     const size_t nBridged = registerNativeFunctionBridge(nativeVm_, functions_);
-    SCM_LOGI("Native SCDA bridge: %zu function mappings registered", nBridged);
+    // Confirmed v1013/v1016 dispatch overlays the generic bridge for the 40
+    // top-frequency opcodes with argument bounds and token evaluation.
+    const size_t nConfirmed =
+        registerConfirmedNativeDispatch(nativeVm_, &functions_);
+    SCM_LOGI("Native SCDA bridge: %zu function mappings registered, %zu confirmed opcodes",
+             nBridged, nConfirmed);
 }
 
 void ScriptManager::init(
@@ -129,6 +135,13 @@ int ScriptManager::startScript(uint32_t scriptFormID, uint32_t selfRefFormID, ui
         active.nativeProgram = &nativeIt->second;
         active.nativeRunning = true;
         active.nativeFrameBudget = false;
+        active.eventList.setScriptFormID(scriptFormID);
+        active.eventList.initializeLocals(it->second);
+        active.nativeIsQuest = it->second.scriptType == ScriptType::Quest;
+        active.nativeQuestDelay = questScriptDelayForScript(it->second, active.eventList);
+        active.nativeQuestElapsed = 0.0f;
+        active.nativeInitialRunDone = false;
+        active.pendingNativeEvents = 0;
     }
 
     activeScripts_.push_back(std::move(active));
@@ -183,6 +196,24 @@ int ScriptManager::startInlineScript(
     SCM_LOGD("Started inline script for quest 0x%08X stage %u index %u on 0x%08X",
              key.questFormID, key.stageIndex, key.scriptIndex, selfRefFormID);
     return static_cast<int>(activeScripts_.size() - 1);
+}
+
+int ScriptManager::fireEvent(uint32_t formID, uint32_t eventBit) {
+    // 0x4FBF90 -> 0x41E920 -> 0x4FB580: OR the bit into the object script's
+    // ScriptEventList. Execution waits for update() (0x4FBE00 entry).
+    int notified = 0;
+    for (ActiveScript& active : activeScripts_) {
+        if (!active.nativeProgram || active.nativeIsQuest) {
+            continue;
+        }
+        if (active.selfRefFormID != formID) {
+            continue;
+        }
+        active.eventList.addEvent(formID, eventBit);
+        active.pendingNativeEvents |= eventBit;
+        ++notified;
+    }
+    return notified;
 }
 
 void ScriptManager::stopScript(uint32_t scriptFormID, uint32_t selfRefFormID) {
@@ -244,7 +275,33 @@ void ScriptManager::update(float deltaTime) {
         // Execute script: native SCDA VM for compiled scripts, synthetic VM
         // for scripts in the Opcode/FunctionID encoding.
         if (active.nativeProgram) {
-            runNativeScript(active, i);
+            if (active.nativeIsQuest) {
+                // 0x4402F0 -> 0x529AA0 -> 0x4FBE00: running quests only,
+                // periodic with fQuestScriptDelayTime (default 5.0 s).
+                const bool running =
+                    questFlowController_ != nullptr &&
+                    questFlowController_->getQuestState(active.selfRefFormID) ==
+                        QuestFlowState::ACTIVE;
+                if (!running) {
+                    continue;
+                }
+                active.nativeQuestElapsed += deltaTime;
+                if (active.nativeQuestElapsed < active.nativeQuestDelay) {
+                    continue;
+                }
+                active.nativeQuestElapsed = std::max(
+                    0.0f, active.nativeQuestElapsed - active.nativeQuestDelay);
+                runNativeScript(active, i);
+            } else if (active.nativeFrameBudget) {
+                runNativeScript(active, i);
+            } else if (!active.nativeInitialRunDone &&
+                       !active.eventList.hasAnyEvent()) {
+                // 0x4F9EC0: event list empty, start the object VM once.
+                runNativeScript(active, i);
+            } else if (active.pendingNativeEvents != 0) {
+                // 0x4FBE00: event-driven run, not per frame.
+                runNativeScript(active, i);
+            }
         } else {
             runSyntheticScript(active, i);
         }
@@ -298,29 +355,47 @@ void ScriptManager::runSyntheticScript(ActiveScript& active, int index) {
 void ScriptManager::runNativeScript(ActiveScript& active, int index) {
     constexpr int kMaxNativeInstructions = 10000;
 
-    NativeVmResult result;
+    NativeVmResult result = NativeVmResult::Success;
+    // Per-instance ScriptEventList: locals and event bits ride with the run.
+    nativeVm_.eventList() = active.eventList;
     if (active.nativeFrameBudget) {
-        // Resume a previously budgeted run
-        active.nativeVarStore = nativeVm_.variables();
         result = nativeVm_.resume(kMaxNativeInstructions);
     } else {
-        // First run: share variable store, run the gamemode block (type 0)
-        nativeVm_.variables() = active.nativeVarStore;
-        result = nativeVm_.run(*active.nativeProgram, 0,
-                               active.selfRefFormID,
-                               active.context.getTargetRef(),
-                               kMaxNativeInstructions);
+        const std::vector<uint16_t> blockTypes =
+            collectNativeBlockTypes(*active.nativeProgram);
+        if (blockTypes.empty()) {
+            result = NativeVmResult::NotRunning;
+        } else {
+            for (uint16_t blockType : blockTypes) {
+                const NativeVmResult blockResult = nativeVm_.run(
+                    *active.nativeProgram, blockType,
+                    active.selfRefFormID,
+                    active.context.getTargetRef(),
+                    kMaxNativeInstructions);
+                if (blockResult == NativeVmResult::Error ||
+                    blockResult == NativeVmResult::FrameBudget) {
+                    result = blockResult;
+                    break;
+                }
+            }
+        }
     }
 
-    // Capture variable store after run so script state persists
-    active.nativeVarStore = nativeVm_.variables();
+    // Capture the ScriptEventList after the run so script state persists.
+    active.eventList = nativeVm_.eventList();
 
     switch (result) {
         case NativeVmResult::Success:
             SCM_LOGD("Native script 0x%08X completed on 0x%08X",
                      active.scriptFormID, active.selfRefFormID);
-            releaseInlineScript(active);
-            activeScripts_.erase(activeScripts_.begin() + index);
+            active.nativeFrameBudget = false;
+            active.waitingForFrame = false;
+            active.nativeInitialRunDone = true;
+            if (!active.nativeIsQuest) {
+                active.pendingNativeEvents = 0;
+                // Consume the event queue after the event-driven run.
+                active.eventList.clearEvents();
+            }
             break;
 
         case NativeVmResult::FrameBudget:
