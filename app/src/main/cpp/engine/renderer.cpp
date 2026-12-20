@@ -34,6 +34,7 @@
 #include "../world/distant_lod/original_object_lod_provider.h"
 #include "../util/msvc_lcg.h"
 #include "../game/chargen_commit.h"
+#include "../game/chargen_live_apply.h"
 // #include "../jni_audio_bridge.h"  // Deferred - requires Java MainActivity
 
 #include <glm/glm.hpp>
@@ -9340,7 +9341,32 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                     const float pane_w = static_cast<float>(
                         raceSexPanel->paneWidth(raceSexPanel->currentPage()));
                     if (id == RaceSexPanel::RACE_TOGGLE_ID) {
+                        // #016 stage 2b: live-apply the race when (and only
+                        // when) the Race toggle actually changes the selection.
+                        // Not on frame ticks or slider edits: a re-apply resets
+                        // the Player's race-derived base attributes/skills/HP
+                        // and physique (v714/v719).
+                        const uint32_t raceBefore =
+                            raceSexPanel->selectedRaceFormID();
                         raceSexPanel->cycleRaceFromTap(pane_x, pane_w);
+                        const uint32_t raceAfter =
+                            raceSexPanel->selectedRaceFormID();
+                        if (raceAfter != raceBefore &&
+                            npcManager && playerController &&
+                            playerController->getPlayer()) {
+                            Player* player = playerController->getPlayer().get();
+                            if (chargen::applyRaceLiveOnChange(
+                                    npcManager.get(), *player, raceBefore,
+                                    raceAfter)) {
+                                LOGI("chargen race live apply: race=0x%08X "
+                                     "str=%d end=%d hp=%.0f/%.0f "
+                                     "height=%.3f weight=%.3f",
+                                     raceAfter, player->attributes.Strength,
+                                     player->attributes.Endurance,
+                                     player->health, player->maxHealth,
+                                     player->raceHeight, player->raceWeight);
+                            }
+                        }
                     } else {
                         raceSexPanel->stepToggleFromTap(id, pane_x, pane_w);
                     }

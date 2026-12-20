@@ -2,6 +2,17 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-20 (25) — #016 段2b: Race トグル変更時のみの live apply 配線
+
+- **裁定**: RaceSexPanel の Race トグルで選択 race が変わった時だけ `applyRaceToPlayer` を呼ぶ。発火は `RACE_TOGGLE_ID` のタップ経路に限定し、毎フレーム・スライダー操作・他トグルでは再適用しない（属性編集とスライダー値を保持）。race 変更時は v714（RACE ATTR 16 B = male/female 8 属性デルタ、level-1 HP = 2×Endurance）と v719（`[0xB37D00]` = `iClassCharactergenClass` = `0x230E6`、race formID 比較は確定負）を根拠に、段2a の `applyRaceToPlayer` で属性基礎値・skill・spell・HP・体格をフル上書きする。class guard（`classFormID == 0x230E6` で commit の再適用を skip）は段3として実機確認後に回す。
+- **実装**:
+  - `app/src/main/cpp/game/chargen_live_apply.h`（新規）: `applyRaceLiveOnChange`。race 未選択（0）または前回と同じ race なら false、変化時のみ `applyRaceToPlayer` を呼び `player.raceFormID` を更新。
+  - `app/src/main/cpp/engine/renderer.cpp`: `Renderer::onTouchEvent` の `RaceSexPanel::RACE_TOGGLE_ID` 経路で `cycleRaceFromTap` の前後に `selectedRaceFormID()` を比較し、変化時のみ live apply して `chargen race live apply:` をログ出力。毎フレーム経路・スライダー経路には配線していない。
+  - `app/src/main/cpp/tests/race_sex_panel_tests.cpp`: host pin 4 件を追加（変化時のフル適用、同値/0 の非再適用、race 変更による属性上書き、Race サイクルで 90 スライダー値が不変）。
+- **検証**: `OBLIVION_HOST_JOBS=6 OBLIVION_RUST_SKIP_BUILD=1 OBLIVION_DATA_DIR=... OBLIVION_ALLOW_WSL=1 bash tools/host_tests/run_host_tests.sh` → 62 suites ALL GREEN（0 failed / 0 inconclusive、`HOST_RC=0`）。`RaceSexPanelTests 171/171`、`EsmLayoutTests 405/405`、`EsmBehaviorTests 34/34`、`RaceDecodeTests 43/43`。新規 PASS: `race live: changed race applies full race (base attrs/HP/physique)`、`race live: same race / zero selection does not re-apply`、`race live: race change overwrites prior attribute edit`、`race live: race toggle keeps slider values unchanged`。`scripts/syntax_check_ui.sh` OK（8 device-only TU）、`precheck` OK、`git diff --check` exit 0。証跡: `docs/evidence/016/stage2b.md`。
+- **未確認**: 実機受入（端末未接続・`#003` と同梱で `chargen race live apply:` とスライダー保持を確認）。段3（class guard）は未着手。`#016` は `in_progress` のまま。
+- **次**: 端末復帰後に段2b の実機確認 → 段3。その後 `#016` 完了、または `#284` 残り・device queue。
+
 ## 2026-12-20 (24) — LT-1 v1022 verifier REJECT 対応（docs/証跡/STATE 追記・実機未実施）
 
 - **裁定**: LT-1 branch `lt1-quest` HEAD `819f90e5` の verifier REJECT 指摘 1〜4 を、ドキュメント・証跡・STATE の追記のみで解消した（コード変更なし）。実機 `G0011K0602760BPN` と `emulator-5554` の受入操作は未実施、UI の before/after 画面差分は「見えない」として扱い、ホストテストの代替証跡と受入手順を追加した。merge / push / verifier 起動はしていない。

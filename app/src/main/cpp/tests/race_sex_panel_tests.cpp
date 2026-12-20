@@ -4,6 +4,7 @@
 #include "../ui/ui_slider.h"
 #include "../ui/ui_toggle.h"
 #include "../game/chargen_commit.h"
+#include "../game/chargen_live_apply.h"
 #include "../game/player.h"
 #include "../game/npc_manager.h"
 #include "../assets/esm_reader.h"
@@ -687,6 +688,92 @@ bool RaceSexPanelTests::runAllTests() {
                negFallback && applied && reverted,
                "neg=" + std::to_string(negFallback) + " applied=" +
                    std::to_string(applied) + " reverted=" + std::to_string(reverted));
+    }
+
+    // --- #016 stage 2b: Race toggle live apply (renderer callback helper) ---
+    {
+        // v714: RACE ATTR is the sex's attribute base and level-1 HP is
+        // 2 x Endurance; v719/v752: the commit skip means the race was already
+        // live-applied. So a real selection change applies the full race.
+        oblivion::ESMManager esm;
+        std::vector<uint8_t> bytes =
+            buildAttrRaceEsm(0x00000011, 1.10f, 0.95f, 1.20f, 0.80f);
+        esm.loadPluginFromMemory("live.esm", bytes.data(), bytes.size());
+        NpcManager npcMgr;
+        npcMgr.setESMManager(&esm);
+
+        Player p;
+        p.gender = 0;  // Male
+        p.attributes.Strength = 99;
+        p.health = 1.0f;
+        p.maxHealth = 1.0f;
+        const bool applied = chargen::applyRaceLiveOnChange(
+            &npcMgr, p, 0x00000010, 0x00000011);
+        const bool appliedOk =
+            applied && p.raceFormID == 0x00000011 &&
+            p.attributes.Strength == 1 && p.attributes.Endurance == 6 &&
+            p.maxHealth == 12.0f && p.health == 12.0f &&
+            std::fabs(p.raceHeight - 1.10f) < 1e-5f &&
+            std::fabs(p.raceWeight - 1.20f) < 1e-5f;
+        record("race live: changed race applies full race (base attrs/HP/physique)",
+               appliedOk,
+               "applied=" + std::to_string(applied) +
+                   " str=" + std::to_string(p.attributes.Strength) +
+                   " hp=" + std::to_string(static_cast<int>(p.maxHealth)));
+
+        // Unchanged selection must NOT re-apply (would wipe the base attrs).
+        p.attributes.Strength = 77;
+        const bool sameSkipped =
+            !chargen::applyRaceLiveOnChange(&npcMgr, p, 0x00000011, 0x00000011) &&
+            p.attributes.Strength == 77 && p.raceFormID == 0x00000011;
+        const bool zeroSkipped =
+            !chargen::applyRaceLiveOnChange(&npcMgr, p, 0x00000011, 0) &&
+            p.attributes.Strength == 77;
+        record("race live: same race / zero selection does not re-apply",
+               sameSkipped && zeroSkipped,
+               "same=" + std::to_string(sameSkipped) + " zero=" +
+                   std::to_string(zeroSkipped));
+
+        // An actual race change overwrites the previous base (v714), not adds.
+        const bool changed = chargen::applyRaceLiveOnChange(
+            &npcMgr, p, 0x00000010, 0x00000011);
+        record("race live: race change overwrites prior attribute edit",
+               changed && p.attributes.Strength == 1 && p.raceFormID == 0x00000011,
+               "changed=" + std::to_string(changed) +
+                   " str=" + std::to_string(p.attributes.Strength));
+
+        // The toggle must not touch the FaceGen slider values (panel state).
+        RaceSexPanel panel;
+        panel.init();
+        panel.setAvailableRaces({{0x100, "Imperial", "d"}, {0x101, "Orc", "d"}});
+        panel.setSeed(2026);
+        panel.setCurrentPage(Page::PAGE_FACE);
+        std::function<void(bool)> pending;
+        panel.setOnConfirm([&pending](const std::string&,
+                                      std::function<void(bool)> done) {
+            pending = std::move(done);
+        });
+        panel.handleClick(RaceSexPanel::RANDOM_BUTTON_ID);
+        if (pending) pending(true);
+        auto snapshotSliders = [](const RaceSexPanel& rp) {
+            std::vector<float> v;
+            for (const auto& e : rp.elements()) {
+                if (e.type == ElemType::Slider) v.push_back(e.value);
+            }
+            return v;
+        };
+        const auto before = snapshotSliders(panel);
+        const uint32_t raceBefore = panel.selectedRaceFormID();
+        panel.cycleRaceFromTap(400.0f, 500.0f);  // right half -> next race
+        const auto after = snapshotSliders(panel);
+        bool anyNonZero = false;
+        for (float v : before) if (v != 0.0f) anyNonZero = true;
+        record("race live: race toggle keeps slider values unchanged",
+               raceBefore == 0x100 && panel.selectedRaceFormID() == 0x101 &&
+                   before == after && anyNonZero && before.size() == 90,
+               "race=" + std::to_string(raceBefore) + "->" +
+                   std::to_string(panel.selectedRaceFormID()) +
+                   " n=" + std::to_string(before.size()));
     }
 
     // --- handleClick transition engine (spec §6; pure logic) ---
