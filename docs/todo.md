@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 1175a8bedffb9a68ecfd58e6d578046f74496090 -->
+<!-- hash: a9aea9dafe8067d2331e288d2bb6ad29c40dbf86 -->
 
 ## todo
 
@@ -134,6 +134,7 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #330` 【実装・中】LIGH の 24 B 末尾 8 B を Falloff / FOV として読む（@16/@20、既定 1.0/90.0）
 - [ ] `      #331` 【実装・中】INGR / ALCH / KEYM の Value を s32 として扱う
+- [ ] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
 
 ## in_progress
 
@@ -141,7 +142,6 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
-- [ ] `      #321` 【実装・長時間】L-a アニメーション再生 U1（horse.nif + idle.kf 単一シーケンス）
 
 ## blocked
 
@@ -287,6 +287,8 @@
   > 【W3】母集団外（v923 の 40 部分系に含まれず、T4/v1021 TSV では数値なし）。『計測不能』ではなく母集団外として独立トラックで実施。優先順位: W2 / W1 の後、または実装レーンの埋め合わせ。
 - [x] `      #320` 【RE・中】アニメーション KF 残 302 本の未実装ブロック型（NiBoolInterpolator 等）解析（V6 前提）
   > V6 の前提タスク（データ側）。v1021 TSV で 302 = KF ファイル未解析本数（ブロック型未実装で walker 停止）と確認、再生側の実装残は別に 2457（実装済み 0）。W2/W1 の後または空き枠で起動する。
+- [x] `      #321` 【実装・長時間】L-a アニメーション再生 U1（horse.nif + idle.kf 単一シーケンス）
+  > 2026-12-20: verifier APPROVE（A2 の KF 型分岐・T-7 Original artifacts ブロック保持、AnimationU1Tests 11/11、Rust 215 passed、陰性対照2種、precheck/syntax/diff --check OK）。docs/todo.md conflict は master 版採用で rebase。A3 取込後の master へ再 rebase・ff-merge 済み（464b08d7）。A3+A1 統合ホストテスト ALL GREEN（/tmp/opencode/a3_a1_combined_host_tests.log）。
 - [x] `      #322` 【実装・中〜長】L-b KF パーサ拡張（残 302 本・Python walker→app 型付き decode/FFI）
 - [x] `      #323` 【実装・最大】M-a スクリプト VM 本体（dispatch・stack・変数・ScriptEventList・実行トリガ）
   > 2026-12-20: verifier APPROVE（StartConversation minArgs=1..2 / OnMurder 0x20・OnKnockout 0x40、ScriptVMTests 132/132・60 suites ALL GREEN、陰性対照2種）。rebase で docs/todo.md の hook 由来 commit を drop（--skip）、master へ ff-merge 済み（ebeda9cc）。ローカル master は後続に v1028/A系/他レーン #016 があるため A3 単体の push は最終 push で origin==HEAD 確認後に CI 緑を確認する。
