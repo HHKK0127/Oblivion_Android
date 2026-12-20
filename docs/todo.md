@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: da13fe55e8c6b7586aa7b6b94c77771185ad77ae -->
+<!-- hash: e20a7469cbbe2babb6c13d346e541f43057c6cec -->
 
 ## todo
 
@@ -142,6 +142,7 @@
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 - [ ] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
+  > 【2026-12-20 #332 実装・検証】 - tools/nif_oracle/dump.cpp のみ修正（commit 1e2eddec）。nif-core は未変更（parse_node_name は KF target 用に維持）。 - oracleDumpName: 元 parser の可視範囲（block 0 と NiTriShape/NiTriStrips）だけ node[N] name= を出し、NiNode/NiBillboardNode の新規解決名は node[N] name= と collision target_name= に出さない。 - 検証: python3 scripts/nif_oracle_check.py → 104 same / 0 diff / 0 missing。cargo test --offline --workspace → 0 failed。host tests ALL GREEN（AnimationU1Tests 11/11）。precheck OK、git diff --check RC=0。docs/evidence/fixtures/nif/oracle は未変更。 - 未push（push 承認待ち）。CI 緑確認後に #332 を done にし、#016 段2b へ戻る。
 
 ## blocked
 
