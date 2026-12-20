@@ -11,6 +11,7 @@
 #include "tests/watr_decode_tests.h"
 #include "tests/xtel_decode_tests.h"
 #include "tests/clas_decode_tests.h"
+#include "tests/value_s32_decode_tests.h"
 #include "tests/race_decode_tests.h"
 #include "tests/weather_transition_tests.h"
 #include "tests/weather_water_v1023_tests.h"
@@ -134,6 +135,11 @@ int main() {
         ClasDecodeTests t;
         const bool ok = t.runAllTests();
         runSuite("ClasDecodeTests", ok, t.getSummary(), failed);
+    }
+    {
+        ValueS32DecodeTests t;
+        const bool ok = t.runAllTests();
+        runSuite("ValueS32DecodeTests", ok, t.getSummary(), failed);
     }
     {
         RaceDecodeTests t;

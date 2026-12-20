@@ -2806,7 +2806,7 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         }
         auto* enit = rec.findSubRecord("ENIT");
         if (enit && enit->size() >= 4) {
-            ingr.value = readU32(enit->data.data());
+            ingr.value = readI32(enit->data.data());
         }
         if (enit && enit->size() >= 5) {
             ingr.enitFlags = enit->data[4];
@@ -2885,7 +2885,7 @@ void ESMFile::decodeClass(const ESMRecord& rec) {
         }
         auto* enit = rec.findSubRecord("ENIT");
         if (enit && enit->size() >= 4) {
-            alch.value = readU32(enit->data.data());
+            alch.value = readI32(enit->data.data());
         }
         if (enit && enit->size() >= 5) {
             alch.enitFlags = enit->data[4];

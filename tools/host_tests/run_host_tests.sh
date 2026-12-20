@@ -269,6 +269,7 @@ SOURCES=(
   app/src/main/cpp/tests/watr_decode_tests.cpp
   app/src/main/cpp/tests/xtel_decode_tests.cpp
   app/src/main/cpp/tests/clas_decode_tests.cpp
+  app/src/main/cpp/tests/value_s32_decode_tests.cpp
   app/src/main/cpp/tests/race_decode_tests.cpp
   app/src/main/cpp/tests/weather_transition_tests.cpp
   app/src/main/cpp/tests/weather_water_v1023_tests.cpp

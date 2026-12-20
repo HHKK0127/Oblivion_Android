@@ -1487,7 +1487,7 @@ struct IngredientData {
         uint32_t formID = 0;
         std::string editorID;
         std::string fullName;
-        uint32_t value = 0;
+        int32_t value = 0;
         float weight = 0.0f;
         std::string modelPath;
         // 2026-12-15 probe (INGR 173 records):
@@ -1521,7 +1521,7 @@ struct AlchemyData {
         uint32_t formID = 0;
         std::string editorID;
         std::string fullName;
-        uint32_t value = 0;
+        int32_t value = 0;
         float weight = 0.0f;
         std::string modelPath;
         // 2026-12-15 probe (ALCH 253 records): DATA = 4 B float weight;
@@ -1651,9 +1651,9 @@ struct KeyData {
     std::string fullName;
     std::string modelPath;
     std::string iconPath;
-    uint32_t value = 0;
+    int32_t value = 0;
     float weight = 0.0f;
-    // 2026-12-15 probe (KEYM 464 records): DATA 8 B (464/464) = Value @0,
+    // 2026-12-15 probe (KEYM 464 records): DATA 8 B (464/464) = Value s32 @0,
     // Weight f32 @4 (all values 0, weights 0..1.0); ICON 463; SCRI 11 (4 B).
     uint32_t scriptFormID = 0;  // SCRI
 };
