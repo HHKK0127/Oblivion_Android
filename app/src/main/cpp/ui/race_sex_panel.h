@@ -158,6 +158,9 @@ public:
         // Slider / toggle state. Slider defaults are the template values
         // (spec §5): range 0..1, step 0.04, jump 0.1. Toggles use `checked`.
         float value = 0.0f;
+        // Last value processed by the slider-change tick (0x5c9ab0 compares
+        // user0 0xFAE against the stored applied value, 0xFB8).
+        float slider_applied_value = 0.0f;
         float min = 0.0f;
         float max = 1.0f;
         float step = 0.04f;
@@ -242,6 +245,19 @@ public:
     // All sliders, builder order: value = 0.0. Re-lays out via the layout hook.
     void doReset();
     int sliderCount() const;
+    // #288 LT-3a S2 slider-change supply (v1012 §3.1 / FUN_005c9ab0):
+    // setSliderValue clamps to the element's [min,max] (UI template 0..1),
+    // updates the descriptor and its UISlider widget, and the value becomes
+    // visible to the callback on the next update() tick when it changed (once
+    // per change). sliderOrdinal is the builder-order slider index (0..89,
+    // same order as docs/data/facegen_sliders.tsv); -1 for non-slider ids.
+    bool setSliderValue(int id, float value);
+    int sliderOrdinalForId(int id) const;
+    void setOnSliderChanged(
+        std::function<void(int sliderOrdinal, float value)> cb) {
+        on_slider_changed_ = std::move(cb);
+    }
+    void flushSliderChanges();
     // First click shows the confirm dialog and arms; an armed click runs the
     // body directly (the original's [0xB3B4C8]/[0xB3B4C9] flags). A No answer
     // clears the flag (the original's cb); a page change never does (the flags
@@ -566,6 +582,9 @@ public:
 
     // Build the panel: create the 21 pages and wire the transitions.
     bool init();
+    // Per-frame tick: flushes slider changes before the UI children update
+    // (FUN_005c9ab0 runs each tick and calls FUN_005c6390 on changed sliders).
+    void update(float deltaTime) override;
 
     // Build one page. 21-branch switch; the default throws so an unimplemented
     // page can never be silently skipped.
@@ -655,6 +674,9 @@ private:
     uint32_t rng_seed_ = 0;
     bool random_armed_ = false;
     bool reset_armed_ = false;
+
+    // Slider-change callback (facegen supply wiring, LT-3a S2).
+    std::function<void(int sliderOrdinal, float value)> on_slider_changed_;
 
     // First click shows the confirm dialog and arms; an armed click runs the
     // body. Both keep the page on Face.

@@ -1,6 +1,7 @@
 #include "race_sex_panel.h"
 
 #include "ui_draw_helper.h"
+#include "ui_slider.h"
 #include "ui_toggle.h"
 
 #include <algorithm>
@@ -1093,6 +1094,51 @@ int RaceSexPanel::sliderCount() const {
     return n;
 }
 
+// ---------------------------------------------------------------------------
+// #288 LT-3a S2: slider value change supply (FUN_005c9ab0 tick).
+// ---------------------------------------------------------------------------
+
+void RaceSexPanel::update(float deltaTime) {
+    // The original's tick detects a changed slider value (user0 0xFAE !=
+    // stored 0xFB8) and calls FUN_005c6390 before the frame's UI update.
+    flushSliderChanges();
+    UIPanel::update(deltaTime);
+}
+
+bool RaceSexPanel::setSliderValue(int id, float value) {
+    Element* e = find_element_mutable(id);
+    if (!e || e->type != ElemType::Slider) return false;
+    // Slider value range is the existing template range [min,max] = [0,1].
+    const float clamped = std::max(e->min, std::min(e->max, value));
+    e->value = clamped;
+    if (auto* slider = dynamic_cast<UISlider*>(e->widget.get())) {
+        slider->setValue(clamped);
+    }
+    return true;
+}
+
+int RaceSexPanel::sliderOrdinalForId(int id) const {
+    int ordinal = 0;
+    for (const Element& e : elements_) {
+        if (e.type != ElemType::Slider) continue;
+        if (e.id == id || e.user0_id == id) return ordinal;
+        ++ordinal;
+    }
+    return -1;
+}
+
+void RaceSexPanel::flushSliderChanges() {
+    int ordinal = 0;
+    for (Element& e : elements_) {
+        if (e.type != ElemType::Slider) continue;
+        if (e.value != e.slider_applied_value) {
+            e.slider_applied_value = e.value;
+            if (on_slider_changed_) on_slider_changed_(ordinal, e.value);
+        }
+        ++ordinal;
+    }
+}
+
 int RaceSexPanel::rngNext() {
     // MSVC CRT rand() ported verbatim (0x9859DD): the LCG state wraps in 32 bits.
     //   seed = seed * 214013 + 2531011; return (seed >> 16) & 0x7FFF
@@ -1110,6 +1156,9 @@ void RaceSexPanel::doRandom() {
     for (Element& e : elements_) {
         if (e.type != ElemType::Slider) continue;
         e.value = static_cast<float>(rngNext()) / 32767.0f;
+        if (auto* slider = dynamic_cast<UISlider*>(e.widget.get())) {
+            slider->setValue(e.value);
+        }
     }
     // user3 (0xFB1) 3-write on (Main, Age)/(Main, Complexion) only: the original
     // writes 2 tiles x 3 (sentinel -> value -> 0.0). The port records the final
@@ -1130,6 +1179,9 @@ void RaceSexPanel::doReset() {
     for (Element& e : elements_) {
         if (e.type != ElemType::Slider) continue;
         e.value = 0.0f;
+        if (auto* slider = dynamic_cast<UISlider*>(e.widget.get())) {
+            slider->setValue(0.0f);
+        }
     }
     // Reset also returns the Eyes index cycler to 0: FUN_005c7ba0 writes
     // [+0x87C] = 0 in three places (the revert), so the selection returns to the

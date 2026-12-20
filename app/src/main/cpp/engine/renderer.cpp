@@ -27,6 +27,7 @@
 #include "../game/player_character_state.h"
 #include "../character/facegen_sidecar.h"
 #include "../character/facegen_head.h"
+#include "../character/facegen_chargen.h"
 #include "../game/gmst_defaults.h"
 #include "../world/distant_lod/distant_lod_manager.h"
 #include "../world/distant_lod/original_lod_provider.h"
@@ -4175,6 +4176,51 @@ void Renderer::seedChargenRaces() {
     raceSexPanel->setAvailableRaces(std::move(playable));
 }
 
+// #288 LT-3a S2: chargen slider -> FaceGen coefficient input (v1012 §3).
+// The initial block is the selected RACE's FGGS/FGGA/FGTS (the chargen actor
+// has no NPC_ arrays yet); PNAM/UNAM (RACE+0xa0/+0xa4) are the Shape clamps.
+void Renderer::ensureChargenFaceGenInput() {
+    if (!raceSexPanel || !assetManager) return;
+    const uint32_t raceID = raceSexPanel->selectedRaceFormID();
+    if (raceID == 0) return;
+    if (chargenFaceGenReady_ && chargenFaceGenRaceID_ == raceID) return;
+    if (chargenSiCtl_.groups[0].empty()) {
+        if (!facegen::loadSiCtl(*assetManager, chargenSiCtl_)) return;
+    }
+    const oblivion::RaceData* race =
+        assetManager->getEsmManager().findRace(raceID);
+    if (!race) return;
+    facegen::FaceGenCoefficients base;
+    base.geometrySymmetric = race->fggs;
+    base.geometryAsymmetric = race->fgga;
+    base.textureSymmetric = race->fgts;
+    chargenFaceGenReady_ = chargenFaceGenInput_.initialize(
+        chargenSiCtl_, base, race->facegenMainClamp, race->facegenFaceClamp);
+    chargenFaceGenRaceID_ = raceID;
+    if (chargenFaceGenReady_) {
+        LOGI("facegen chargen input: race=0x%08X clamp=%.3f/%.3f groups=%zu/%zu/%zu",
+             raceID, race->facegenMainClamp, race->facegenFaceClamp,
+             chargenSiCtl_.groups[0].size(), chargenSiCtl_.groups[1].size(),
+             chargenSiCtl_.groups[2].size());
+    }
+}
+
+void Renderer::onChargenSliderChanged(int sliderOrdinal, float uiValue) {
+    ensureChargenFaceGenInput();
+    if (!chargenFaceGenReady_) return;
+    const facegen::ChargenSliderUpdate update =
+        chargenFaceGenInput_.onSliderChanged(sliderOrdinal, uiValue);
+    if (update.kind == facegen::ChargenSliderKind::None) return;
+    const char* kind = update.kind == facegen::ChargenSliderKind::Shape
+                           ? "shape"
+                           : "tone";
+    LOGI("facegen chargen slider: ordinal=%d kind=%s selector=%d control=%d "
+         "u=%.4f target=%.4f delta0=%.6f/%.6f/%.6f",
+         sliderOrdinal, kind, update.selector, update.controlIndex, uiValue,
+         update.target, update.delta.geometrySymmetric[0],
+         update.delta.geometryAsymmetric[0], update.delta.textureSymmetric[0]);
+}
+
 void Renderer::onGameDataLoaded() {
     // Load game systems from ESM data (called after ESM parse completes)
     if (inventoryManager && assetManager) {
@@ -6310,6 +6356,12 @@ void Renderer::render(float deltaTime) {
                 // mesh vertex prefix. Loaded independently so the body 5-part
                 // path is unchanged; the S4 container side is preserved.
                 if (!npc->facegenHeadParts.empty()) {
+                    // #288 LT-3a S7: per-frame BSFaceGenAnimationData update
+                    // (v1004 0x55d4c0 -> 0x54c090) publishes the external
+                    // weights into the getter arrays before 0x55d1b0 applies
+                    // TRI Md/Ms. No external weights = zero defaults.
+                    npc->facegenAnimData.updatePerFrame(
+                        deltaTime, &npc->facegenAnimWeights);
                     for (auto& part : npc->facegenHeadParts) {
                         if (!part.spec.active || part.spec.modelPath.empty()) {
                             continue;
@@ -6358,16 +6410,17 @@ void Renderer::render(float deltaTime) {
                         }
                         // #288 S7: per-frame TRI Md/Ms application on the
                         // slot's own TRI (never reads EGM/EGT). Weights come
-                        // from the animData C arrays; shipped static faces
-                        // have all-zero weights, which leaves the base mesh
-                        // untouched (v1004 §2.6).
+                        // from the animData getter arrays (v1004 0x54c090
+                        // path above); shipped static faces have all-zero
+                        // weights, which leaves the base mesh untouched
+                        // (v1004 §2.6).
                         if (part.loaded && part.mesh &&
                             part.sidecars.hasTri &&
                             !part.basePositions.empty()) {
                             std::vector<std::array<float, 3>> morphed;
                             if (facegen::applyTriMorphs(
                                     part.sidecars.tri,
-                                    npc->facegenAnimWeights,
+                                    npc->facegenAnimData.getterWeights(),
                                     part.basePositions, morphed) &&
                                 morphed.size() == part.basePositions.size()) {
                                 bool differs = false;
@@ -10614,6 +10667,12 @@ void Renderer::setChargenUi(ChargenUi ui) {
                 // hidden (only Legacy's onConfirm reached it) (#161).
                 startGame();
             });
+            // #288 LT-3a S2: slider changes are supplied on the panel's
+            // per-frame update tick through to the FaceGen input state.
+            raceSexPanel->setOnSliderChanged(
+                [this](int sliderOrdinal, float uiValue) {
+                    onChargenSliderChanged(sliderOrdinal, uiValue);
+                });
         }
         // hitTestScreen() maps device pixels through this size (spec §9.5), so
         // refresh it on every switch in case the surface resized.
@@ -10639,6 +10698,8 @@ void Renderer::setChargenUi(ChargenUi ui) {
             // V-631-1b: seed the Gender toggle from the player (0=Male/1=Female).
             raceSexPanel->setGenderFemale(player->gender != 0);
         }
+        // #288 LT-3a S2: prepare the FaceGen input state (si.ctl + race block).
+        ensureChargenFaceGenInput();
         if (textRenderer) {
             raceSexPanel->instantiate(textRenderer.get());
         }

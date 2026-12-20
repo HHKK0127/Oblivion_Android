@@ -9,6 +9,7 @@
 #include <glm/glm.hpp>
 #include "../character/facegen_coefficients.h"
 #include "../character/facegen_head.h"
+#include "../character/facegen_animation.h"
 
 namespace oblivion {
     class NavMeshManager;  // Forward declaration
@@ -180,7 +181,11 @@ struct NPC {
     // slot specs/runtimes and the animData C arrays (13/17/16/1, zero-init).
     std::string facegenHeadIconPath;
     std::vector<facegen::HeadPartRuntime> facegenHeadParts;
+    // #288 LT-3a S7: external weight input for the next per-frame update
+    // (default zero = static face) and the BSFaceGenAnimationData runtime whose
+    // per-frame update (v1004 0x54c090 path) publishes the getter weights.
     facegen::FaceGenAnimationWeights facegenAnimWeights{};
+    facegen::FaceGenAnimationData facegenAnimData;
 
     // Quest System
     std::vector<uint32_t> availableQuests;  // Quest IDs this NPC can give

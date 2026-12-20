@@ -10,11 +10,14 @@
 #include "../assets/asset_manager.h"
 #include "../assets/esm_reader.h"
 #include "../assets/nif_parser.h"
+#include "../character/facegen_animation.h"
+#include "../character/facegen_chargen.h"
 #include "../character/facegen_coefficients.h"
 #include "../character/facegen_head.h"
 #include "../character/facegen_sidecar.h"
 #include "../character/facegen_sictl.h"
 #include "../game/npc_manager.h"
+#include "../ui/race_sex_panel.h"
 
 #include <algorithm>
 #include <array>
@@ -228,6 +231,193 @@ bool FaceGenSidecarTests::runAllTests() {
                    near(facegen::sliderTargetValue(1, 0.75f, false, 0.0f,
                                                   0.0f),
                         5.0f));
+
+        // #288 LT-3a S2: slider binding table + ChargenFaceGenInput wiring.
+        {
+            const auto& bindings = facegen::chargenSliderBindings();
+            int nonMorph = 0, shapeCount = 0, toneCount = 0;
+            bool shapeSeen[55] = {};
+            bool toneSeen[32] = {};
+            bool bindingShape = true;
+            for (const auto& b : bindings) {
+                if (b.selector < 0) {
+                    ++nonMorph;
+                    if (b.controlIndex != -1) bindingShape = false;
+                } else if (b.selector == 0) {
+                    ++shapeCount;
+                    if (b.controlIndex < 0 || b.controlIndex > 54) {
+                        bindingShape = false;
+                    } else {
+                        shapeSeen[b.controlIndex] = true;
+                    }
+                } else if (b.selector == 1) {
+                    ++toneCount;
+                    if (b.controlIndex < 0 || b.controlIndex > 31) {
+                        bindingShape = false;
+                    } else {
+                        toneSeen[b.controlIndex] = true;
+                    }
+                } else {
+                    bindingShape = false;
+                }
+            }
+            int coveredShape = 0, coveredTone = 0;
+            for (bool seen : shapeSeen) if (seen) ++coveredShape;
+            for (bool seen : toneSeen) if (seen) ++coveredTone;
+            record("S2 wiring bindings 6 non-morph / 55 Shape / 29 Tone",
+                   bindings.size() == 90 && nonMorph == 6 &&
+                       shapeCount == 55 && toneCount == 29 && bindingShape,
+                   std::to_string(nonMorph) + "/" + std::to_string(shapeCount) +
+                       "/" + std::to_string(toneCount));
+            record("S2 wiring bindings cover Shape 0..54 and Tone 29 controls",
+                   coveredShape == 55 && coveredTone == 29 &&
+                       bindings[0].selector == -1 &&
+                       bindings[11].selector == 0 &&
+                       bindings[11].controlIndex == 0 &&
+                       bindings[61].selector == 1 &&
+                       bindings[61].controlIndex == 6 &&
+                       bindings[66].selector == 1 &&
+                       bindings[66].controlIndex == 0 &&
+                       bindings[89].selector == 1 &&
+                       bindings[89].controlIndex == 26);
+
+            facegen::SiCtlData synth;
+            synth.modeCounts = {50, 30, 50, 0};
+            synth.groups[0].resize(1);
+            synth.groups[0][0].weights.assign(50, 0.0f);
+            synth.groups[0][0].weights[0] = 1.0f;
+            synth.groups[2].resize(1);
+            synth.groups[2][0].weights.assign(50, 0.0f);
+            synth.groups[2][0].weights[2] = 1.0f;
+            facegen::FaceGenCoefficients init;
+            init.geometrySymmetric[0] = 0.5f;
+            init.geometryAsymmetric[0] = 0.25f;
+            init.textureSymmetric[2] = 1.0f;
+            facegen::ChargenFaceGenInput input;
+            const bool initOk =
+                input.initialize(synth, init, 0.0f, 0.0f) && input.ready();
+            const facegen::ChargenSliderUpdate non =
+                input.onSliderChanged(0, 0.5f);
+            record("S2 wiring non-morph slider leaves coefficients unchanged",
+                   initOk && non.kind == facegen::ChargenSliderKind::None &&
+                       input.coefficients().geometrySymmetric ==
+                           init.geometrySymmetric &&
+                       input.coefficients().geometryAsymmetric ==
+                           init.geometryAsymmetric &&
+                       input.coefficients().textureSymmetric ==
+                           init.textureSymmetric);
+            const facegen::ChargenSliderUpdate shapeUpdate =
+                input.onSliderChanged(11, 1.0f);
+            record("S2 wiring Shape ordinal 11 -> control 0 target 3.0",
+                   shapeUpdate.kind == facegen::ChargenSliderKind::Shape &&
+                       shapeUpdate.selector == 0 &&
+                       shapeUpdate.controlIndex == 0 &&
+                       near(shapeUpdate.target, 3.0f) &&
+                       near(input.coefficients().geometrySymmetric[0], 3.0f) &&
+                       near(shapeUpdate.delta.geometrySymmetric[0], 2.5f) &&
+                       input.coefficients().geometryAsymmetric ==
+                           init.geometryAsymmetric &&
+                       input.coefficients().textureSymmetric ==
+                           init.textureSymmetric);
+            const facegen::ChargenSliderUpdate toneUpdate =
+                input.onSliderChanged(66, 0.75f);
+            record("S2 wiring Tone ordinal 66 -> control 0 target 5.0 (FGTS only)",
+                   toneUpdate.kind == facegen::ChargenSliderKind::Tone &&
+                       toneUpdate.selector == 1 &&
+                       toneUpdate.controlIndex == 0 &&
+                       near(toneUpdate.target, 5.0f) &&
+                       near(input.coefficients().textureSymmetric[2], 5.0f) &&
+                       near(toneUpdate.delta.textureSymmetric[2], 4.0f) &&
+                       near(input.coefficients().geometrySymmetric[0], 3.0f));
+            const facegen::ChargenSliderUpdate clampUpdate =
+                input.onSliderChanged(11, -1.0f);
+            record("S2 wiring clamps UI value to [0,1]",
+                   clampUpdate.kind == facegen::ChargenSliderKind::Shape &&
+                       near(clampUpdate.target, -3.0f) &&
+                       near(input.coefficients().geometrySymmetric[0], -3.0f));
+        }
+
+        // #288 LT-3a S2: RaceSexPanel slider change tick wiring.
+        {
+            RaceSexPanel panel;
+            panel.init();
+            std::vector<int> sliderIds;
+            for (const auto& e : panel.elements()) {
+                if (e.type == RaceSexPanel::ElemType::Slider) {
+                    sliderIds.push_back(e.id);
+                }
+            }
+            struct SliderCall {
+                int ordinal;
+                float value;
+            };
+            std::vector<SliderCall> calls;
+            panel.setOnSliderChanged([&calls](int ordinal, float value) {
+                calls.push_back({ordinal, value});
+            });
+            const bool idOk = sliderIds.size() == 90 &&
+                              panel.sliderOrdinalForId(sliderIds[11]) == 11 &&
+                              panel.sliderOrdinalForId(sliderIds[0]) == 0;
+            const bool setOk = panel.setSliderValue(sliderIds[11], 1.0f);
+            const bool deferred = calls.empty();
+            panel.update(0.0f);
+            const bool firedOnce =
+                calls.size() == 1 && calls[0].ordinal == 11 &&
+                calls[0].value == 1.0f;
+            panel.update(0.0f);
+            const bool noRepeat = calls.size() == 1;
+            panel.setSliderValue(sliderIds[11], 5.0f);
+            const bool rangeClamp =
+                panel.find_element(sliderIds[11])->value == 1.0f;
+            panel.update(0.0f);
+            const bool clampedNoChange = calls.size() == 1;
+            panel.setSliderValue(sliderIds[11], -2.0f);
+            const bool lowClamp =
+                panel.find_element(sliderIds[11])->value == 0.0f;
+            panel.update(0.0f);
+            const bool clampedZero = calls.size() == 2 &&
+                                     calls[1].ordinal == 11 &&
+                                     calls[1].value == 0.0f;
+            record("S2 wiring panel tick defers callback once, clamps [0,1]",
+                   idOk && setOk && deferred && firedOnce && noRepeat &&
+                       rangeClamp && clampedNoChange && lowClamp &&
+                       clampedZero);
+        }
+
+        // #288 LT-3a S7: BSFaceGenAnimationData per-frame publish + default.
+        {
+            facegen::FaceGenAnimationData anim;
+            const facegen::FaceGenAnimationWeights zero;
+            const bool ctorZero =
+                anim.getterWeights().expression == zero.expression &&
+                anim.getterWeights().modifier == zero.modifier &&
+                anim.getterWeights().phoneme == zero.phoneme &&
+                anim.getterWeights().custom == zero.custom;
+            anim.updatePerFrame(0.016f, nullptr);
+            const bool nullZero =
+                anim.getterWeights().expression == zero.expression &&
+                anim.getterWeights().modifier == zero.modifier &&
+                anim.getterWeights().phoneme == zero.phoneme &&
+                anim.getterWeights().custom == zero.custom &&
+                anim.frameCount() == 1 && !anim.hasExternalWeights();
+            facegen::FaceGenAnimationWeights ext;
+            ext.expression[5] = 0.5f;
+            ext.modifier[0] = 0.25f;
+            anim.updatePerFrame(0.016f, &ext);
+            const bool published =
+                anim.getterWeights().expression[5] == 0.5f &&
+                anim.getterWeights().modifier[0] == 0.25f &&
+                anim.getterWeights().phoneme == zero.phoneme &&
+                anim.getterWeights().custom == zero.custom &&
+                anim.frameCount() == 2 && anim.hasExternalWeights();
+            anim.updatePerFrame(0.016f, nullptr);
+            const bool cleared =
+                anim.getterWeights().expression == zero.expression &&
+                anim.getterWeights().modifier == zero.modifier &&
+                anim.frameCount() == 3 && !anim.hasExternalWeights();
+            record("S7 wiring per-frame update publishes external weights / defaults zero",
+                   ctorZero && nullZero && published && cleared);
+        }
 
         // #288 S6 face DDS path template/fallback (synthetic existence).
         record("S6 faceDdsPath male exact",
@@ -847,9 +1037,79 @@ bool FaceGenSidecarTests::runAllTests() {
             weights = facegen::FaceGenAnimationWeights{};
             weights.expression[5] = -0.5f;
             std::vector<std::array<float, 3>> ignored;
-            record("S7 out-of-range weight skipped",
-                   facegen::applyTriMorphs(tri, weights, base, ignored) &&
-                       ignored == base);
+                    record("S7 out-of-range weight skipped",
+                           facegen::applyTriMorphs(tri, weights, base, ignored) &&
+                               ignored == base);
+
+            // #288 LT-3a S7 wiring: BSFaceGenAnimationData per-frame path.
+            {
+                facegen::FaceGenAnimationData animData;
+                const facegen::FaceGenAnimationWeights zeroWeights;
+                const bool startZero =
+                    animData.getterWeights().expression ==
+                        zeroWeights.expression &&
+                    animData.getterWeights().modifier == zeroWeights.modifier &&
+                    animData.getterWeights().phoneme == zeroWeights.phoneme &&
+                    animData.getterWeights().custom == zeroWeights.custom;
+                facegen::FaceGenAnimationWeights external;
+                external.expression[5] = 0.5f;
+                std::vector<std::array<float, 3>> preUpdate;
+                const bool preUsesDefault =
+                    facegen::applyTriMorphs(tri, animData.getterWeights(),
+                                            base, preUpdate) &&
+                    preUpdate == base;
+                animData.updatePerFrame(0.016f, &external);
+                std::vector<std::array<float, 3>> animOut;
+                const bool animApplied = facegen::applyTriMorphs(
+                    tri, animData.getterWeights(), base, animOut);
+                std::array<float, 3> animDisp{};
+                if (animOut.size() == base.size()) {
+                    animDisp = {animOut[0][0] - base[0][0],
+                                animOut[0][1] - base[0][1],
+                                animOut[0][2] - base[0][2]};
+                }
+                record("S7 wiring per-frame update supplies DispAnger1 w=0.5",
+                       startZero && preUsesDefault && animApplied &&
+                           near3(animDisp, -7.9055835e-05f, -0.0010830649f,
+                                 -0.0008221807f),
+                       std::to_string(animDisp[0]) + "," +
+                           std::to_string(animDisp[1]) + "," +
+                           std::to_string(animDisp[2]));
+                animData.updatePerFrame(0.016f, nullptr);
+                std::vector<std::array<float, 3>> defaultOut;
+                record("S7 wiring no external weights keeps zero default",
+                       facegen::applyTriMorphs(
+                           tri, animData.getterWeights(), base, defaultOut) &&
+                           defaultOut == base &&
+                           !animData.hasExternalWeights());
+                NPC npc(1, "lt3a-s7");
+                npc.facegenAnimData.updatePerFrame(
+                    0.016f, &npc.facegenAnimWeights);
+                std::vector<std::array<float, 3>> npcDefault;
+                const bool npcZero = facegen::applyTriMorphs(
+                    tri, npc.facegenAnimData.getterWeights(), base,
+                    npcDefault) && npcDefault == base;
+                npc.facegenAnimWeights.expression[5] = 0.5f;
+                npc.facegenAnimData.updatePerFrame(
+                    0.016f, &npc.facegenAnimWeights);
+                std::vector<std::array<float, 3>> npcSupplied;
+                const bool npcApplied = facegen::applyTriMorphs(
+                    tri, npc.facegenAnimData.getterWeights(), base,
+                    npcSupplied);
+                std::array<float, 3> npcDisp{};
+                if (npcSupplied.size() == base.size()) {
+                    npcDisp = {npcSupplied[0][0] - base[0][0],
+                               npcSupplied[0][1] - base[0][1],
+                               npcSupplied[0][2] - base[0][2]};
+                }
+                record("S7 wiring NPC default zero / supplied weight path",
+                       npcZero && npcApplied &&
+                           near3(npcDisp, -7.9055835e-05f, -0.0010830649f,
+                                 -0.0008221807f),
+                       std::to_string(npcDisp[0]) + "," +
+                           std::to_string(npcDisp[1]) + "," +
+                           std::to_string(npcDisp[2]));
+            }
         }
 
         // 2b. #288 S3 acceptance: real HeadKhajiit.NIF (1501 vertices) vs
@@ -1039,6 +1299,91 @@ bool FaceGenSidecarTests::runAllTests() {
                                : "n/a");
                     record("S6 tone changes EGT pixels",
                            beforeOk && afterOk && beforeEgt != afterEgt);
+                }
+
+                // #288 LT-3a S2 wiring: panel ordinal -> ChargenFaceGenInput
+                // -> real Khajiit/Vajhira EGM increment and EGT rebuild.
+                if (haveSiCtl) {
+                    facegen::ChargenFaceGenInput wiringInput;
+                    const bool wireInit = wiringInput.initialize(
+                        siCtl, vajhiraCombined, khajiitMainClamp,
+                        khajiitFaceClamp);
+                    const facegen::ChargenSliderUpdate shapeWire =
+                        wiringInput.onSliderChanged(11, 1.0f);
+                    record("S2 wiring ordinal 11 Shape target 3.0 on Khajiit",
+                           wireInit &&
+                               shapeWire.kind ==
+                                   facegen::ChargenSliderKind::Shape &&
+                               shapeWire.selector == 0 &&
+                               shapeWire.controlIndex == 0 &&
+                               near(shapeWire.target, 3.0f),
+                           std::to_string(shapeWire.target));
+                    auto shapeWireVerts = base;
+                    const bool shapeWireApplied = facegen::applyEgm(
+                        khajiit.egm,
+                        wiringInput.coefficients().geometrySymmetric,
+                        wiringInput.coefficients().geometryAsymmetric,
+                        shapeWireVerts);
+                    const float wsdx = shapeWireVerts[0][0] - base[0][0];
+                    const float wsdy = shapeWireVerts[0][1] - base[0][1];
+                    const float wsdz = shapeWireVerts[0][2] - base[0][2];
+                    record("S2 wiring shape EGM v0 displacement known",
+                           shapeWireApplied && near(wsdx, -0.1399886f) &&
+                               near(wsdy, 0.1776958f) &&
+                               near(wsdz, 0.1551480f),
+                           std::to_string(wsdx) + "," + std::to_string(wsdy) +
+                               "," + std::to_string(wsdz));
+                    auto shapeWireSeq = first;
+                    facegen::applyEgm(khajiit.egm,
+                                      shapeWire.delta.geometrySymmetric,
+                                      shapeWire.delta.geometryAsymmetric,
+                                      shapeWireSeq);
+                    float maxWireDiff = 0.0f;
+                    for (size_t i = 0; i < shapeWireSeq.size() &&
+                                       i < shapeWireVerts.size(); ++i) {
+                        for (int c = 0; c < 3; ++c) {
+                            maxWireDiff = std::max(
+                                maxWireDiff,
+                                std::fabs(shapeWireSeq[i][c] -
+                                          shapeWireVerts[i][c]));
+                        }
+                    }
+                    record("S2 wiring delta reapply matches full recompute",
+                           maxWireDiff < 1e-3f, std::to_string(maxWireDiff));
+                    if (khajiit.hasEgt) {
+                        facegen::ChargenFaceGenInput toneInput;
+                        const bool toneInit = toneInput.initialize(
+                            siCtl, vajhiraCombined, khajiitMainClamp,
+                            khajiitFaceClamp);
+                        const facegen::ChargenSliderUpdate toneWire =
+                            toneInput.onSliderChanged(66, 0.75f);
+                        record("S2 wiring ordinal 66 Tone target 5.0 on Khajiit",
+                               toneInit &&
+                                   toneWire.kind ==
+                                       facegen::ChargenSliderKind::Tone &&
+                                   toneWire.selector == 1 &&
+                                   toneWire.controlIndex == 0 &&
+                                   near(toneWire.target, 5.0f));
+                        std::vector<uint8_t> toneWireRgba;
+                        const bool toneEgtOk = facegen::applyEgt(
+                            khajiit.egt,
+                            toneInput.coefficients().textureSymmetric,
+                            toneWireRgba);
+                        const size_t p = 29576;
+                        record("S2 wiring tone rebuild pixel 29576 116/119/122",
+                               toneEgtOk && toneWireRgba.size() > p * 4 + 2 &&
+                                   toneWireRgba[p * 4] == 116 &&
+                                   toneWireRgba[p * 4 + 1] == 119 &&
+                                   toneWireRgba[p * 4 + 2] == 122,
+                               toneEgtOk && toneWireRgba.size() > p * 4 + 2
+                                   ? std::to_string(toneWireRgba[p * 4]) + "," +
+                                         std::to_string(
+                                             toneWireRgba[p * 4 + 1]) +
+                                         "," +
+                                         std::to_string(
+                                             toneWireRgba[p * 4 + 2])
+                                   : "n/a");
+                    }
                 }
             }
         }

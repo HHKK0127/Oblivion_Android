@@ -286,6 +286,8 @@ SOURCES=(
   app/src/main/cpp/tests/facegen_sidecar_tests.cpp
   app/src/main/cpp/character/facegen_sidecar.cpp
   app/src/main/cpp/character/facegen_sictl.cpp
+  app/src/main/cpp/character/facegen_chargen.cpp
+  app/src/main/cpp/character/facegen_animation.cpp
   app/src/main/cpp/character/facegen_head.cpp
   app/src/main/cpp/tests/mesh_builder_tests.cpp
   app/src/main/cpp/tests/menu_xml_tests.cpp

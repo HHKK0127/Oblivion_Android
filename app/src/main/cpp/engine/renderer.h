@@ -92,6 +92,7 @@
 #include "../animation/animation_subscriber.h"
 #include "../audio/audio_subscriber.h"
 #include "../character/face_expression_system.h"
+#include "../character/facegen_chargen.h"
 #include "../character/lip_sync_decoder.h"
 #include "../map/map_system.h"
 #include "../inventory/inventory_grid.h"
@@ -763,6 +764,14 @@ private:
     // setChargenUi(Panel) and the late-load path so a fallback list is replaced
     // once the real ESM arrives.
     void seedChargenRaces();
+    // #288 LT-3a S2: supply RaceSexPanel slider values to the FaceGen
+    // coefficient input (si.ctl + RACE clamps + RACE base block).
+    facegen::SiCtlData chargenSiCtl_{};
+    facegen::ChargenFaceGenInput chargenFaceGenInput_{};
+    uint32_t chargenFaceGenRaceID_ = 0;
+    bool chargenFaceGenReady_ = false;
+    void ensureChargenFaceGenInput();
+    void onChargenSliderChanged(int sliderOrdinal, float uiValue);
     void createTestScenario();
     void ensureScenarioBuilt();
 

@@ -1,0 +1,340 @@
+[ESMReader] Parsing ESM from memory: Oblivion.esm (master=yes, 277504985 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 35494 cells, 2482 NPCs, 1319 weapons, 390 quests, 3817 dialogs (85079 GRUPs)
+[ESMReader] ESM primary records: SCPT=2393 SPEL=1137 ENCH=1542 LVLI=2386 NAVM=0 ARMO=996 BOOK=887 FACT=476 RACE=15 CLAS=111 CLOT=604 INGR=173 ALCH=253 MISC=407 WRLD=84 ROAD=2
+[ESMReader] ESM secondary types: GMST=382 GLOB=94 DOOR=501 PACK=7209 PGRD=8228 IDLE=650 KEYM=464 AMMO=128 SGST=150 SLGM=29 FURN=186 LTEX=229 GRAS=108 WATR=23 WTHR=37 CSTY=126 LSCR=337 EFSH=102 ANIO=34 SBSP=33
+[ESMReader] SCPT variable types: scripts=2393 vars=7266 int=5100 float=1170 ref=996
+[ESMReader] WaterCensus exterior cells: water=263 no_water_sentinel=200 no_xclw=33176 total=33639
+[ESMReader] WATR colour fallback applied to 3 short record(s) from DefaultWater
+[ESMReader] Magic references resolved for Oblivion.esm: 5530 effect links (23 unresolved), 1131/1137 spells have a school
+[ESMReader] AI package references resolved for Oblivion.esm: 12119 links (0 unresolved), 7209 packages available
+[ESMReader] Class references resolved for Oblivion.esm: 2482 links (0 unresolved), 111 classes available
+[AssetManager] === AssetManager initialization ===
+[AssetManager] AssetManager initialized successfully
+[AssetManager] Cache limit: 500 MB
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa
+[BSAReader]   Version: 0x67, Folders: 524, Files: 20182
+[BSAReader]   ArchiveFlags: 0x00000787, Compressed: YES
+[BSAReader]   FolderNameLength: 15924, FileNameLength: 396723
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (20182 files, compressed=yes)
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa
+[BSAReader]   Version: 0x67, Folders: 10, Files: 115
+[BSAReader]   ArchiveFlags: 0x00000703, Compressed: NO
+[BSAReader]   FolderNameLength: 114, FileNameLength: 2084
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Misc.bsa (115 files, compressed=no)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.egm (833664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/headhuman.tri (366644 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egm (873984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.tri (413625 bytes)
+[AssetManager] Loaded file from BSA: FaceGen/si.ctl (338421 bytes)
+[AssetManager] Loaded file from BSA: FaceGen/si.ctl (338421 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.nif (122921 bytes)
+[NIFParser] === Starting NIF parse from buffer (122921 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=14, blockTypes=9
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.nif (122921 bytes)
+[NIFParser] === Starting NIF parse from buffer (122921 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=14, blockTypes=9
+[Mesh] Uploading mesh to GPU: 1501 vertices, 7824 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/headkhajiit.nif (skin=1, verts=1501, indices=7824)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egm (873984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/headkhajiit.tri (413625 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.nif (23070 bytes)
+[NIFParser] === Starting NIF parse from buffer (23070 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 594 vertices, 5076 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/earskhajiit.nif (skin=0, verts=594, indices=5076)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.egm (285504 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.egt (9830664 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/earskhajiit.tri (99106 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitmouth.nif (7141 bytes)
+[NIFParser] === Starting NIF parse from buffer (7141 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 171 vertices, 1455 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiitmouth.nif (skin=0, verts=171, indices=1455)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitmouth.egm (82464 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitmouth.tri (32767 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethlower.nif (8110 bytes)
+[NIFParser] === Starting NIF parse from buffer (8110 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 198 vertices, 1596 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiitteethlower.nif (skin=0, verts=198, indices=1596)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethlower.egm (95424 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethlower.tri (37189 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethupper.nif (8026 bytes)
+[NIFParser] === Starting NIF parse from buffer (8026 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 195 vertices, 1614 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiitteethupper.nif (skin=0, verts=195, indices=1614)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethupper.egm (93984 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiitteethupper.tri (16876 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiittongue.nif (2546 bytes)
+[NIFParser] === Starting NIF parse from buffer (2546 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 50 vertices, 366 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/khajiit/khajiittongue.nif (skin=0, verts=50, indices=366)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiittongue.egm (24384 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/khajiit/khajiittongue.tri (9293 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyelefthuman.nif (7559 bytes)
+[NIFParser] === Starting NIF parse from buffer (7559 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 186 vertices, 1395 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/imperial/eyelefthuman.nif (skin=0, verts=186, indices=1395)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyelefthuman.egm (446784 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyelefthuman.tri (26915 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyerighthuman.nif (7593 bytes)
+[NIFParser] === Starting NIF parse from buffer (7593 bytes) ===
+[NIFParser] NIF cache synced: version=0x0A020000, userVersion=10, numBlocks=6, blockTypes=6
+[Mesh] Uploading mesh to GPU: 186 vertices, 1443 indices
+[Mesh] Mesh uploaded successfully: VAO=0, VBO=0, EBO=0
+[AssetManager] Bind-pose mesh loaded: meshes/characters/imperial/eyerighthuman.nif (skin=0, verts=186, indices=1443)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyerighthuman.egm (446784 bytes)
+[AssetManager] Loaded file from BSA: meshes/characters/imperial/eyerighthuman.tri (27299 bytes)
+[Mesh] Mesh cleaned up
+[AssetManager] Cleaning up AssetManager...
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[Mesh] Mesh cleaned up
+[AssetManager] Closing 2 BSA archives
+[DDSLoader] DDS texture cleaned up
+[AssetManager] AssetManager cleanup complete
+[DDSLoader] DDS texture cleaned up
+[RaceSexPanelTests] [PASS] init() succeeds
+[RaceSexPanelTests] [PASS] 118 items built
+[RaceSexPanelTests] [PASS] 21 pane ids match spec §2
+[RaceSexPanelTests] [PASS] per-page counts and type mix match spec §2
+[RaceSexPanelTests] [PASS] every item has id + label; slider user0 = id+1
+[RaceSexPanelTests] [PASS] +0x94 lookup resolves ids and user0 slots
+[RaceSexPanelTests] [PASS] Main six items (id 201-208) match spec §2 #1
+[RaceSexPanelTests] [PASS] distinctive labels present
+[RaceSexPanelTests] [PASS] descriptor state (spec §5) + widget null pre-instantiate
+[RaceSexPanelTests] [PASS] widgetForId(known id) returns that element's widget
+[RaceSexPanelTests] [PASS] widgetForId(unknown id) == nullptr
+[RaceSexPanelTests] [PASS] hitTest(Done rect)==DONE_ID and widgetForId(DONE_ID) is the Done widget
+[RaceSexPanelTests] [PASS] chain table walks to hub/leaf (spec §6.2)
+[RaceSexPanelTests] [PASS] family table walks 28 tab transitions (spec §6.3)
+[RaceSexPanelTests] [PASS] UISlider clamps setValue to [min,max]
+[RaceSexPanelTests] [PASS] UISlider stepValue moves by step (0.04) and clamps
+[RaceSexPanelTests] [PASS] UIToggle flips checked on operation
+[RaceSexPanelTests] [PASS] toggle: Gender (210) flips on tap (V-631-1b)
+[RaceSexPanelTests] [PASS] toggle: Eyes (204) is consumed, checked/index unchanged
+[RaceSexPanelTests] [PASS] toggle: index cyclers (204/211/214/215) do not flip (claims.md)
+[RaceSexPanelTests] [PASS] toggle: Gender flips the panel value (OFF=Male, ON=Female)
+[NpcManager] chargen commit: gender 0 -> 1
+[NpcManager] chargen commit applied: race=0x00000000 class=0x000230E6 hp=80/80 str=40 end=40 gender=1
+[RaceSexPanelTests] [PASS] chargen::commit writes Player::gender (V-631-1b)
+[NpcManager] chargen commit applied: race=0x00000000 class=0x000230E6 hp=80/80 str=40 end=40 gender=1
+[RaceSexPanelTests] [PASS] chargen::commit leaves gender alone when unchanged
+[RaceSexPanelTests] [PASS] Player defaults to CharactergenClass 0x230E6
+[NpcManager] chargen commit applied: race=0x00000000 class=0x00012345 hp=80/80 str=40 end=40 gender=0
+[RaceSexPanelTests] [PASS] chargen::commit carries classFormID
+[RaceSexPanelTests] [PASS] age value 0 shows 15
+[RaceSexPanelTests] [PASS] age value 1 shows 65
+[RaceSexPanelTests] [PASS] age value 0.5 shows 40
+[RaceSexPanelTests] [PASS] age clamps out-of-range input
+[ESMReader] Loading plugin from memory: attr.esm (139 bytes)
+[ESMReader] Parsing ESM from memory: attr.esm (master=yes, 139 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=1 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for attr.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] FormIDs remapped for attr.esm: 1 index(es)
+[ESMReader] Plugin loaded from memory. Total: 1
+[NpcManager] Race applied to player:  (skillBonuses=7, spells=0, attrs=ATTR, height=1.000, weight=1.000)
+[NpcManager] chargen commit applied: race=0x00000010 class=0x000230E6 hp=12/12 str=1 end=6 gender=0
+[NpcManager] chargen commit: gender 0 -> 1
+[NpcManager] Race applied to player:  (skillBonuses=7, spells=0, attrs=ATTR, height=1.000, weight=1.000)
+[NpcManager] chargen commit applied: race=0x00000010 class=0x000230E6 hp=32/32 str=11 end=16 gender=1
+[RaceSexPanelTests] [PASS] chargen::commit: gender-only change re-applies the ATTR row
+[ESMReader] Loading plugin from memory: physique.esm (139 bytes)
+[ESMReader] Parsing ESM from memory: physique.esm (master=yes, 139 bytes)
+[ESMReader]   Masters from memory: 0
+[ESMReader] ESM parsed from memory: 0 cells, 0 NPCs, 0 weapons, 0 quests, 0 dialogs (1 GRUPs)
+[ESMReader] ESM primary records: SCPT=0 SPEL=0 ENCH=0 LVLI=0 NAVM=0 ARMO=0 BOOK=0 FACT=0 RACE=1 CLAS=0 CLOT=0 INGR=0 ALCH=0 MISC=0 WRLD=0 ROAD=0
+[ESMReader] ESM secondary types: GMST=0 GLOB=0 DOOR=0 PACK=0 PGRD=0 IDLE=0 KEYM=0 AMMO=0 SGST=0 SLGM=0 FURN=0 LTEX=0 GRAS=0 WATR=0 WTHR=0 CSTY=0 LSCR=0 EFSH=0 ANIO=0 SBSP=0
+[ESMReader] SCPT variable types: scripts=0 vars=0 int=0 float=0 ref=0
+[ESMReader] WaterCensus exterior cells: water=0 no_water_sentinel=0 no_xclw=0 total=0
+[ESMReader] Magic references resolved for physique.esm: 0 effect links (0 unresolved), 0/0 spells have a school
+[ESMReader] FormIDs remapped for physique.esm: 1 index(es)
+[ESMReader] Plugin loaded from memory. Total: 1
+[NpcManager] Race applied to player:  (skillBonuses=7, spells=0, attrs=ATTR, height=1.100, weight=1.200)
+[NpcManager] chargen commit applied: race=0x00000011 class=0x000230E6 hp=12/12 str=1 end=6 gender=0
+[NpcManager] chargen commit: gender 0 -> 1
+[NpcManager] Race applied to player:  (skillBonuses=7, spells=0, attrs=ATTR, height=0.950, weight=0.800)
+[NpcManager] chargen commit applied: race=0x00000011 class=0x000230E6 hp=32/32 str=11 end=16 gender=1
+[RaceSexPanelTests] [PASS] race physique: 4 floats applied by sex (M 1.10/1.20, F 0.95/0.80)
+[RaceSexPanelTests] [PASS] race physique: zero/negative falls back to 1.0
+[RaceSexPanelTests] [PASS] race physique: negative fallback / apply / base revert
+[RaceSexPanelTests] [PASS] handleClick: leaf Done -> Shape
+[RaceSexPanelTests] [PASS] handleClick: Main Done runs the commit flow
+[RaceSexPanelTests] [PASS] handleClick: family target -1 keeps page
+[RaceSexPanelTests] [PASS] handleClick: unmatched Done -> Main
+[RaceSexPanelTests] [PASS] handleClick(204 consumes / 207 unconsumed), page stays Main
+[RaceSexPanelTests] [PASS] done: unchanged name -> notify, no commit
+[RaceSexPanelTests] [PASS] done: name with a space -> notify, no commit
+[RaceSexPanelTests] [PASS] done: empty name -> notify, no commit
+[RaceSexPanelTests] [PASS] done: valid name -> confirm -> Yes commits
+[RaceSexPanelTests] [PASS] done: confirm No -> no commit
+[RaceSexPanelTests] [PASS] articleFor: vowel -> an, consonant -> a
+[RaceSexPanelTests] [PASS] race toggle: -1/+1 wrap at the ends
+[RaceSexPanelTests] [PASS] race: same as current -> no-op, different -> changed
+[RaceSexPanelTests] [PASS] race tap: left -1 / right +1, wrapping
+[RaceSexPanelTests] [PASS] handleClick(211): consumed, no page change, no cycle
+[RaceSexPanelTests] [PASS] index cyclers (204/214/215): left/right step and wrap, checked unchanged
+[RaceSexPanelTests] [PASS] index cycler display: 211 follows the race state, 214 the descriptor
+[RaceSexPanelTests] [PASS] range (#210): 215 Hair Color 0..15 wraps 15->0; 214 Style 0..0 with no race
+[RaceSexPanelTests] [PASS] range initial: setAvailableRaces seeds Style 0..2 / Eyes 0..4 (male)
+[RaceSexPanelTests] [PASS] range gender flip: Style 3 -> 2 (female), Eyes stays 5
+[RaceSexPanelTests] [PASS] range race change: Style/Eyes follow the race, index clamps 4 -> 1
+[RaceSexPanelTests] [PASS] range single-entry: Style 0..0 stays at index 0
+[RaceSexPanelTests] [PASS] range cycleRace: the ranges follow the cycled race
+[RaceSexPanelTests] [PASS] random/reset: sliderCount == 90
+[RaceSexPanelTests] [PASS] random: first click -> confirm once, values unchanged
+[RaceSexPanelTests] [PASS] random: Yes -> values change, page stays Face
+[RaceSexPanelTests] [PASS] random: second click -> no dialog, immediate change
+[RaceSexPanelTests] [PASS] random: flag set before the dialog (2nd click skips it)
+[RaceSexPanelTests] [PASS] random: No -> values unchanged, flag cleared
+[RaceSexPanelTests] [PASS] random: after No the next click asks again
+[RaceSexPanelTests] [PASS] random: 90 values in [0,1], fixed seed reproducible
+[RaceSexPanelTests] [PASS] random: user3 3-writes only on (Main,Age)/(Main,Complexion)
+[RaceSexPanelTests] [PASS] reset: Yes -> all 90 sliders 0.0, page stays Face
+[RaceSexPanelTests] [PASS] reset: Yes returns the Eyes index cycler to 0 (#199)
+[RaceSexPanelTests] [PASS] race: skill bonuses applied on the base
+[RaceSexPanelTests] [PASS] race: same race re-apply -> no double bonus / no dup spells
+[RaceSexPanelTests] [PASS] race: switch -> previous bonus/spells gone, new applied
+[RaceSexPanelTests] [PASS] race: 0xFF / out-of-window AV ignored
+[RaceSexPanelTests] [PASS] race: attributes/vitals revert to the base
+[RaceSexPanelTests] [PASS] race: ATTR present -> 8 attributes assigned (not added)
+[RaceSexPanelTests] [PASS] race: ATTR re-apply -> still 1..8 (no accumulation)
+[RaceSexPanelTests] [PASS] race: ATTR absent -> falls back to BASE_ATTRIBUTE
+[RaceSexPanelTests] [PASS] race: ATTR switch -> previous values gone (11..18 -> 1..8)
+[RaceSexPanelTests] [PASS] health: base Endurance 40 -> maxHealth 80
+[RaceSexPanelTests] [PASS] health: race ATTR Endurance 6 -> maxHealth 12
+[RaceSexPanelTests] [PASS] health: no ATTR -> maxHealth 80 (BASE_MAX_HEALTH)
+[RaceSexPanelTests] [PASS] health: Endurance 50 -> 30 refills health to the new max
+[RaceSexPanelTests] [PASS] health: re-apply -> maxHealth stays 12 (no growth)
+[RaceSexPanelTests] [PASS] health: Endurance 30 -> 50 raises maxHealth and health (60 -> 100)
+[RaceSexPanelTests] [PASS] health: refill=false clamps health to the new max (80 -> 40)
+[RaceSexPanelTests] [PASS] health: Endurance 0 and negative floor to maxHealth 0 / health 0
+[RaceSexPanelTests] [PASS] Player::isFemale maps gender 0/1
+[RaceSexPanelTests] [PASS] paneWidth: 500 without gutter, 460 with (Main/Shape/Nose)
+[RaceSexPanelTests] [PASS] elementIdAt: Main row 0/5
+[RaceSexPanelTests] [PASS] hitTest: row 0 -> first item id
+[RaceSexPanelTests] [PASS] hitTest: row == count -> -1
+[RaceSexPanelTests] [PASS] hitTest: scroll_rows 2 -> row 2
+[RaceSexPanelTests] [PASS] hitTest: y above scrolled viewport -> -1
+[RaceSexPanelTests] [PASS] hitTest: x >= pane_w -> -1 (gutter only with >6 items)
+[RaceSexPanelTests] [PASS] hitTest: Done rect -> 90
+[RaceSexPanelTests] [PASS] hitTest: outside Done rect -> not 90
+[RaceSexPanelTests] [PASS] hitTest: hidden panel -> -1
+[RaceSexPanelTests] [PASS] hitTestScreen: 1280x960 scale 1, origin (100,195)
+[RaceSexPanelTests] [PASS] hitTestScreen: 1920x1080 no x offset, origin (112.5,219.375)
+[RaceSexPanelTests] [PASS] canvasOriginX: 0 at 4:3 (1280x960) and 16:9 (1920x1080) (#237)
+[RaceSexPanelTests] [PASS] itemRectCanvas: item 0 y=0, item 5 y=465
+[RaceSexPanelTests] [PASS] itemRectCanvas: scroll=2 -> item 0 y=-186
+[RaceSexPanelTests] [PASS] itemRectDevice: 1280x960 item 0 (100,195,500,93), item 5 y=660
+[RaceSexPanelTests] [PASS] itemRectDevice: scroll=2 -> device y=9
+[RaceSexPanelTests] [PASS] itemRectDevice: 1920x1080 item 0 (112.5,219.375,562.5,104.625)
+[RaceSexPanelTests] [PASS] item width reflects paneWidth (500 Main / 460 Shape)
+[RaceSexPanelTests] [PASS] visibleRows = 6 (558/93 == race_scroll_bar.user8)
+[RaceSexPanelTests] [PASS] culling: scroll=0 keeps rows 0..5, hides row 6
+[RaceSexPanelTests] [PASS] culling: scroll=2 hides rows 0/1, keeps 2..7, hides 8
+[RaceSexPanelTests] [PASS] culling: non-current page is hidden
+[RaceSexPanelTests] [PASS] rowOfElement: Main Race=0, Complexion=5
+[RaceSexPanelTests] [PASS] doneRectDevice center -> hitTestScreen == 90
+[RaceSexPanelTests] [PASS] scrollBarRectDevice center -> hitTestScreen == -1 (gutter)
+[RaceSexPanelTests] [PASS] setScrollRows: count<=6 stays 0
+[RaceSexPanelTests] [PASS] setScrollRows: Shape clamps to [0,3]
+[RaceSexPanelTests] [PASS] setScrollRows: re-layout only on change
+[RaceSexPanelTests] [PASS] isScrollBarHit: bar centre captured
+[RaceSexPanelTests] [PASS] isScrollBarHit: a pane row is not the bar
+[RaceSexPanelTests] [PASS] isScrollBarHit: 6-item page has no bar
+[RaceSexPanelTests] [PASS] drag: +93px -> +1 row, back -> 0
+[RaceSexPanelTests] [PASS] drag: -93px -> -1 row
+[RaceSexPanelTests] [PASS] beginScrollDrag: off-bar -> false
+[RaceSexPanelTests] [PASS] drag: 1.125 scale (104.625px / 93px) -> +1
+[RaceSexPanelTests] [PASS] drag: half a row rounds away from zero (+1/-1)
+[RaceSexPanelTests] [PASS] drag re-culls rows
+[RaceSexPanelTests] [PASS] page switch resets scroll to 0
+[RaceSexPanelTests] [PASS] bar tap: captured, Done(90) not fired
+[RaceSexPanelTests] [PASS] setPlayerName stores the name
+[RaceSexPanelTests] [PASS] nameRectDevice: 1280x960 (137.5,130,425,30)
+[RaceSexPanelTests] [PASS] hitTest: race_name centre -> id 10
+[RaceSexPanelTests] [PASS] hitTest: just left of the race_name rect -> not the name
+[RaceSexPanelTests] [PASS] backgroundRectDevice: 1280x960 (70,110,560,740)
+[RaceSexPanelTests] [PASS] backgroundRectDevice: 1920x1080 (78.75,123.75,630,832.5)
+[RaceSexPanelTests] [PASS] backgroundRectDevice: 1920x1200 (87.5,137.5,700,925)
+[RaceSexPanelTests] [PASS] hasBackgroundSlices: default is false
+[RaceSexPanelTests] [PASS] hasBackgroundSlices: all non-zero -> true
+[RaceSexPanelTests] [PASS] hasBackgroundSlices: one zero -> false (fallback)
+[RaceSexPanelTests] [PASS] visibleRows defaults to 6 (user8)
+[RaceSexPanelTests] [PASS] setVisibleRows drives the culling
+[RaceSexPanelTests] [PASS] name input: a hidden panel is not active
+[RaceSexPanelTests] [PASS] handleClick(10): consumes, arms, and clears the name (0x5C2730)
+[RaceSexPanelTests] [PASS] handleClick(10) while armed and empty: inactive, still empty
+[RaceSexPanelTests] [PASS] handleClick(10) re-arm after an empty re-tap: arms and clears
+[RaceSexPanelTests] [PASS] handleClick(10) while armed: disarms, keeps the typed name
+[RaceSexPanelTests] [PASS] handleClick(10) after disarming: re-arms and clears
+[RaceSexPanelTests] [PASS] handleClick(other): disarms the name field
+[RaceSexPanelTests] [PASS] stepToggleFromTap: disarms the name field
+[RaceSexPanelTests] [PASS] cycleRaceFromTap: disarms the name field
+[RaceSexPanelTests] [PASS] setPlayerName updates playerName()
+[RaceSexPanelTests] [PASS] hidden panel: isNameInputActive() false even when armed
+[RaceSexPanelTests] [PASS] width clamp: 419 is accepted
+[RaceSexPanelTests] [PASS] width clamp: exactly 420 is accepted (the limit is inclusive)
+[RaceSexPanelTests] [PASS] width clamp: 421 is rejected, previous kept
+[RaceSexPanelTests] [PASS] width clamp: a rejected name keeps the field armed
+[RaceSexPanelTests] [PASS] width clamp: width 0 (font not loaded) accepts a non-empty name
+[RaceSexPanelTests] [PASS] caret: a disarmed field paints the name alone
+[RaceSexPanelTests] [PASS] caret: an armed field appends one caret at the end
+[RaceSexPanelTests] [PASS] caret: an armed empty field paints only the caret
+[RaceSexPanelTests] [PASS] caret: the caret is not part of the measured string
+[RaceSexPanelTests] [PASS] hitTest: a Text row returns -1 (non-interactive)
+[RaceSexPanelTests] [PASS] hitTest: the Toggle rows on the same page still hit
+[RaceSexPanelTests] [PASS] toggle arrows: default stays 0.8*row / centred / 0.6*h
+[RaceSexPanelTests] [PASS] toggle arrows: setArrowGeometry overrides exactly
+[RaceSexPanelTests] [PASS] arrow textures: default false
+[RaceSexPanelTests] [PASS] arrow textures: both set -> true
+[RaceSexPanelTests] [PASS] arrow textures: one zero -> false (quad fallback)
+[RaceSexPanelTests] [PASS] addChild: a child added after setScreenSize inherits the size
+[RaceSexPanelTests] [PASS] onScreenResize: an attached child follows a later resize
+[RaceSexPanelTests] [PASS] addChild: a grandchild inherits through the subtree
+[FaceGenSidecarTests] finished in 97900.1 ms
+
+--- SUITE: FaceGenSidecarTests ---
+FaceGen Sidecar Test Results
+Total: 156 | Pass: 156 | Fail: 0
+--- SUITE RESULT: FaceGenSidecarTests PASSED ---
+
+--- SUITE: RaceSexPanelTests ---
+RaceSexPanel Test Results
+Total: 167 | Pass: 167 | Fail: 0
+--- SUITE RESULT: RaceSexPanelTests PASSED ---
+
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed) ===
