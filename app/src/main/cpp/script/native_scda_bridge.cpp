@@ -166,7 +166,7 @@ constexpr ConfirmedNativeCommandSpec kConfirmedNativeCommands[] = {
     {0x1097, "AddScriptPackage", 1, 1, false, false},
     {0x109E, "MoveToMarker", 1, 4, false, false},
     // v1016 §2 top-20 previously-unconfirmed opcodes
-    {0x1056, "StartConversation", 2, 2, false, true},
+    {0x1056, "StartConversation", 1, 2, false, true},
     {0x1123, "PlayMagicShaderVisuals", 1, 2, false, true},
     {0x1064, "PickIdle", 0, 0, false, true},
     {0x112B, "DisableLinkedPathPoints", 0, 0, false, true},

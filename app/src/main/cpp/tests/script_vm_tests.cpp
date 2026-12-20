@@ -3948,6 +3948,73 @@ void ScriptVMTests::testNativeScdaDispatch() {
                getTimeMs38() - start);
     }
 
+    // Test 3b: OnMurder (0x000B, bit 0x20) and OnKnockout (0x000C, bit 0x40)
+    // use the same event-list gating as OnDeath.
+    {
+        const float start = getTimeMs38();
+        uint32_t murderBit = 0;
+        uint32_t knockoutBit = 0;
+        const bool bitsOk = nativeBlockEventBit(0x000B, murderBit) &&
+                            nativeBlockEventBit(0x000C, knockoutBit) &&
+                            murderBit == 0x20u && knockoutBit == 0x40u;
+
+        std::vector<uint8_t> code;
+        std::vector<uint8_t> murderBody;
+        appendInstruction(murderBody, 0x1021, {});  // Enable
+        appendBeginBlock(code, 0x000B, murderBody);
+        std::vector<uint8_t> knockoutBody;
+        appendInstruction(knockoutBody, 0x1022, {});  // Disable
+        appendBeginBlock(code, 0x000C, knockoutBody);
+        const NativeDecodeResult program = decodeNativeScda(code);
+
+        NativeScdaVm vm;
+        int murderRuns = 0;
+        int knockoutRuns = 0;
+        vm.registerCommand(0x1021, [&murderRuns](NativeCommandContext&,
+                                                 const std::vector<NativeToken>&,
+                                                 ScriptValue&, std::string&) {
+            ++murderRuns;
+            return true;
+        });
+        vm.registerCommand(0x1022, [&knockoutRuns](NativeCommandContext&,
+                                                   const std::vector<NativeToken>&,
+                                                   ScriptValue&, std::string&) {
+            ++knockoutRuns;
+            return true;
+        });
+
+        const NativeVmResult murderSkipped = vm.run(program, 0x000B, 0x200, 0, 1000);
+        const bool murderSkippedFlag = vm.wasLastRunSkippedByEvent();
+        const NativeVmResult knockoutSkipped = vm.run(program, 0x000C, 0x200, 0, 1000);
+        const bool knockoutSkippedFlag = vm.wasLastRunSkippedByEvent();
+        const bool unsetOk =
+            murderSkipped == NativeVmResult::Success && murderSkippedFlag &&
+            knockoutSkipped == NativeVmResult::Success && knockoutSkippedFlag &&
+            murderRuns == 0 && knockoutRuns == 0;
+
+        vm.eventList().addEvent(0x200, 0x20);
+        const NativeVmResult murderFired = vm.run(program, 0x000B, 0x200, 0, 1000);
+        const bool murderFiredFlag = vm.wasLastRunSkippedByEvent();
+        const NativeVmResult knockoutStillSkipped =
+            vm.run(program, 0x000C, 0x200, 0, 1000);
+        const bool knockoutStillSkippedFlag = vm.wasLastRunSkippedByEvent();
+        const bool murderOk = murderFired == NativeVmResult::Success &&
+                              !murderFiredFlag && murderRuns == 1 &&
+                              knockoutStillSkipped == NativeVmResult::Success &&
+                              knockoutStillSkippedFlag && knockoutRuns == 0;
+
+        vm.eventList().addEvent(0x200, 0x40);
+        const NativeVmResult knockoutFired = vm.run(program, 0x000C, 0x200, 0, 1000);
+        const bool knockoutFiredFlag = vm.wasLastRunSkippedByEvent();
+        const bool knockoutOk = knockoutFired == NativeVmResult::Success &&
+                                !knockoutFiredFlag && knockoutRuns == 1;
+
+        record("NativeVm: OnMurder and OnKnockout event gating",
+               bitsOk && unsetOk && murderOk && knockoutOk,
+               "OnMurder (0x20) and OnKnockout (0x40) blocks run only on their event bits",
+               getTimeMs38() - start);
+    }
+
     // Test 4: opcode 0 is rejected at decode; unused control slots are
     // explicit unimplemented errors at run
     {
@@ -4009,7 +4076,8 @@ void ScriptVMTests::testNativeScdaDispatch() {
     }
 
     // Test 6: every confirmed dispatch opcode evaluates its arguments and
-    // reaches its handler
+    // reaches its handler. Every token count in minArgs..maxArgs must succeed,
+    // and one token below minArgs must fail.
     {
         const float start = getTimeMs38();
         size_t specCount = 0;
@@ -4017,13 +4085,76 @@ void ScriptVMTests::testNativeScdaDispatch() {
         bool allOk = specCount == 40;
         int v1016Count = 0;
         std::string failure;
+
+        struct RunObservation {
+            bool decodeOk = false;
+            NativeVmResult result = NativeVmResult::Error;
+            bool sinkCalled = false;
+            uint16_t opcode = 0;
+            uint32_t self = 0;
+            int opcodeCount = 0;
+            std::vector<ScriptValue> args;
+            std::string error;
+        };
+
+        auto runTokenCount = [](const ConfirmedNativeCommandSpec& spec,
+                                size_t tokenCount) {
+            RunObservation obs;
+            std::vector<uint8_t> payload;
+            appendU16(payload, static_cast<uint16_t>(tokenCount));
+            for (size_t t = 0; t < tokenCount; ++t) {
+                payload.push_back('n');
+                appendU32(payload, static_cast<uint32_t>(t + 1));
+            }
+            std::vector<uint8_t> body;
+            appendInstruction(body, spec.opcode, payload);
+            std::vector<uint8_t> code;
+            appendBeginBlock(code, 0x0000, body);
+            const NativeDecodeResult program = decodeNativeScda(code);
+            obs.decodeOk = program.success;
+            if (!program.success) return obs;
+
+            NativeScdaVm vm;
+            registerConfirmedNativeDispatch(
+                vm, nullptr,
+                [&obs](const ConfirmedNativeCommandSpec& seenSpec,
+                       NativeCommandContext& context,
+                       const std::vector<ScriptValue>& args,
+                       ScriptValue& returnValue, std::string&) {
+                    obs.sinkCalled = true;
+                    obs.opcode = seenSpec.opcode;
+                    obs.self = context.selfRef;
+                    obs.args = args;
+                    returnValue = ScriptValue::makeInt(1);
+                    return true;
+                });
+            obs.result = vm.run(program, 0x0000, 0x1234, 0, 1000);
+            obs.opcodeCount = vm.getOpcodeExecutionCount(spec.opcode);
+            obs.error = vm.getLastError();
+            return obs;
+        };
+
+        auto argsOk = [](const RunObservation& obs, const ConfirmedNativeCommandSpec& spec,
+                         size_t tokenCount) {
+            if (!obs.decodeOk || obs.result != NativeVmResult::Success ||
+                !obs.sinkCalled || obs.opcode != spec.opcode || obs.self != 0x1234 ||
+                obs.args.size() != tokenCount || obs.opcodeCount != 1) {
+                return false;
+            }
+            for (size_t t = 0; t < obs.args.size(); ++t) {
+                if (obs.args[t].toInt() != static_cast<int32_t>(t + 1)) {
+                    return false;
+                }
+            }
+            return true;
+        };
+
         for (size_t i = 0; i < specCount; ++i) {
             const ConfirmedNativeCommandSpec& spec = specs[i];
             if (spec.v1016Confirmed) ++v1016Count;
 
-            std::vector<uint8_t> payload;
-            size_t expectedArgs = 0;
             if (spec.textCommand) {
+                std::vector<uint8_t> payload;
                 appendU16(payload, 1);  // argc: text only, no reference token
                 const std::string text = "hello";
                 appendU16(payload, static_cast<uint16_t>(text.size()));
@@ -4036,72 +4167,137 @@ void ScriptVMTests::testNativeScdaDispatch() {
                     appendU16(payload, 0);  // value word
                     appendU16(payload, 0);  // zero tail word
                 }
-                expectedArgs = 1;
-            } else {
-                const size_t tokenCount = spec.maxArgs > 0
-                                              ? static_cast<size_t>(spec.maxArgs)
-                                              : 0;
-                appendU16(payload, static_cast<uint16_t>(tokenCount));
-                for (size_t t = 0; t < tokenCount; ++t) {
-                    payload.push_back('n');
-                    appendU32(payload, static_cast<uint32_t>(t + 1));
+                std::vector<uint8_t> body;
+                appendInstruction(body, spec.opcode, payload);
+                std::vector<uint8_t> code;
+                appendBeginBlock(code, 0x0000, body);
+                const NativeDecodeResult program = decodeNativeScda(code);
+
+                NativeScdaVm vm;
+                bool sinkCalled = false;
+                uint16_t seenOpcode = 0;
+                uint32_t seenSelf = 0;
+                std::vector<ScriptValue> seenArgs;
+                registerConfirmedNativeDispatch(
+                    vm, nullptr,
+                    [&sinkCalled, &seenOpcode, &seenSelf, &seenArgs](
+                        const ConfirmedNativeCommandSpec& seenSpec,
+                        NativeCommandContext& context,
+                        const std::vector<ScriptValue>& args,
+                        ScriptValue& returnValue, std::string&) {
+                        sinkCalled = true;
+                        seenOpcode = seenSpec.opcode;
+                        seenSelf = context.selfRef;
+                        seenArgs = args;
+                        returnValue = ScriptValue::makeInt(1);
+                        return true;
+                    });
+                const NativeVmResult result = vm.run(program, 0x0000, 0x1234, 0, 1000);
+                bool ok = program.success && result == NativeVmResult::Success &&
+                          sinkCalled && seenOpcode == spec.opcode &&
+                          seenSelf == 0x1234 && seenArgs.size() == 1 &&
+                          seenArgs[0].type == ScriptValue::Type::String &&
+                          seenArgs[0].strVal == "hello" &&
+                          vm.getOpcodeExecutionCount(spec.opcode) == 1;
+                if (!ok && failure.empty()) {
+                    failure = std::string("opcode 0x") + std::to_string(spec.opcode) +
+                              " (" + spec.name + ") text";
                 }
-                expectedArgs = tokenCount;
+                allOk = allOk && ok;
+                continue;
             }
 
-            std::vector<uint8_t> body;
-            appendInstruction(body, spec.opcode, payload);
-            std::vector<uint8_t> code;
-            appendBeginBlock(code, 0x0000, body);
-            const NativeDecodeResult program = decodeNativeScda(code);
-
-            NativeScdaVm vm;
-            bool sinkCalled = false;
-            uint16_t seenOpcode = 0;
-            uint32_t seenSelf = 0;
-            std::vector<ScriptValue> seenArgs;
-            registerConfirmedNativeDispatch(
-                vm, nullptr,
-                [&sinkCalled, &seenOpcode, &seenSelf, &seenArgs](
-                    const ConfirmedNativeCommandSpec& seenSpec,
-                    NativeCommandContext& context,
-                    const std::vector<ScriptValue>& args,
-                    ScriptValue& returnValue, std::string&) {
-                    sinkCalled = true;
-                    seenOpcode = seenSpec.opcode;
-                    seenSelf = context.selfRef;
-                    seenArgs = args;
-                    returnValue = ScriptValue::makeInt(1);
-                    return true;
-                });
-
-            const NativeVmResult result = vm.run(program, 0x0000, 0x1234, 0, 1000);
-            bool ok = program.success && result == NativeVmResult::Success &&
-                      sinkCalled && seenOpcode == spec.opcode &&
-                      seenSelf == 0x1234 && seenArgs.size() == expectedArgs &&
-                      vm.getOpcodeExecutionCount(spec.opcode) == 1;
-            if (ok && spec.textCommand) {
-                ok = seenArgs.size() == 1 &&
-                     seenArgs[0].type == ScriptValue::Type::String &&
-                     seenArgs[0].strVal == "hello";
-            } else if (ok) {
-                for (size_t t = 0; t < seenArgs.size(); ++t) {
-                    if (seenArgs[t].toInt() != static_cast<int32_t>(t + 1)) {
-                        ok = false;
-                        break;
-                    }
+            for (size_t tokenCount = spec.minArgs; tokenCount <= spec.maxArgs;
+                 ++tokenCount) {
+                const RunObservation obs = runTokenCount(spec, tokenCount);
+                const bool ok = argsOk(obs, spec, tokenCount);
+                if (!ok && failure.empty()) {
+                    failure = std::string("opcode 0x") + std::to_string(spec.opcode) +
+                              " (" + spec.name + ") argc=" +
+                              std::to_string(tokenCount) + " error=" + obs.error;
                 }
+                allOk = allOk && ok;
             }
-            if (!ok && failure.empty()) {
-                failure = std::string("opcode 0x") + std::to_string(spec.opcode) +
-                          " (" + spec.name + ")";
+
+            if (spec.minArgs > 0) {
+                const size_t belowMin = static_cast<size_t>(spec.minArgs) - 1;
+                const RunObservation obs = runTokenCount(spec, belowMin);
+                const bool ok =
+                    obs.decodeOk && obs.result == NativeVmResult::Error &&
+                    !obs.sinkCalled &&
+                    obs.error.find("expects") != std::string::npos;
+                if (!ok && failure.empty()) {
+                    failure = std::string("opcode 0x") + std::to_string(spec.opcode) +
+                              " (" + spec.name + ") below-min argc=" +
+                              std::to_string(belowMin) + " error=" + obs.error;
+                }
+                allOk = allOk && ok;
             }
-            allOk = allOk && ok;
         }
         allOk = allOk && v1016Count == 20;
         record("NativeVm: confirmed 40 opcode dispatch", allOk,
-               failure.empty() ? "All 40 confirmed opcodes decode, validate args and dispatch"
-                               : ("failed: " + failure),
+               failure.empty()
+                   ? "All 40 confirmed opcodes accept minArgs..maxArgs and reject below minArgs"
+                   : ("failed: " + failure),
+               getTimeMs38() - start);
+    }
+
+    // Test 6b: StartConversation's Topic argument is optional (v1016 §2):
+    // argc=1 succeeds with one argument, argc=0 is rejected.
+    {
+        const float start = getTimeMs38();
+        auto execute = [](size_t tokenCount, bool& sinkCalled, size_t& argCount,
+                          NativeVmResult& result, std::string& error) {
+            std::vector<uint8_t> payload;
+            appendU16(payload, static_cast<uint16_t>(tokenCount));
+            for (size_t t = 0; t < tokenCount; ++t) {
+                payload.push_back('n');
+                appendU32(payload, static_cast<uint32_t>(0x1234 + t));
+            }
+            std::vector<uint8_t> body;
+            appendInstruction(body, 0x1056, payload);
+            std::vector<uint8_t> code;
+            appendBeginBlock(code, 0x0000, body);
+            const NativeDecodeResult program = decodeNativeScda(code);
+            NativeScdaVm vm;
+            sinkCalled = false;
+            argCount = 0;
+            registerConfirmedNativeDispatch(
+                vm, nullptr,
+                [&sinkCalled, &argCount](
+                    const ConfirmedNativeCommandSpec&,
+                    NativeCommandContext&,
+                    const std::vector<ScriptValue>& args,
+                    ScriptValue& returnValue, std::string&) {
+                    sinkCalled = true;
+                    argCount = args.size();
+                    returnValue = ScriptValue::makeInt(1);
+                    return true;
+                });
+            result = program.success ? vm.run(program, 0x0000, 0x1234, 0, 1000)
+                                     : NativeVmResult::Error;
+            error = vm.getLastError();
+        };
+
+        bool argc1Sink = false;
+        size_t argc1Args = 0;
+        NativeVmResult argc1Result = NativeVmResult::Error;
+        std::string argc1Error;
+        execute(1, argc1Sink, argc1Args, argc1Result, argc1Error);
+
+        bool argc0Sink = false;
+        size_t argc0Args = 0;
+        NativeVmResult argc0Result = NativeVmResult::Success;
+        std::string argc0Error;
+        execute(0, argc0Sink, argc0Args, argc0Result, argc0Error);
+
+        const bool ok = argc1Result == NativeVmResult::Success && argc1Sink &&
+                        argc1Args == 1 && !argc0Sink && argc0Args == 0 &&
+                        argc0Result == NativeVmResult::Error &&
+                        argc0Error.find("StartConversation expects 1..2 arguments, got 0") !=
+                            std::string::npos;
+        record("NativeVm: StartConversation optional Topic boundary", ok,
+               "StartConversation accepts argc=1 (optional Topic) and rejects argc=0",
                getTimeMs38() - start);
     }
 

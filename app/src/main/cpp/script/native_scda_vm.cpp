@@ -230,6 +230,8 @@ bool nativeBlockEventBit(uint16_t blockType, uint32_t& outBit) {
         case 0x0006: outBit = 0x00000004u; return true; // ondrop
         case 0x0005: outBit = 0x00000008u; return true; // onunequip
         case 0x000A: outBit = 0x00000010u; return true; // ondeath
+        case 0x000B: outBit = 0x00000020u; return true; // onmurder
+        case 0x000C: outBit = 0x00000040u; return true; // onknockout
         case 0x0008: outBit = 0x00000080u; return true; // onhit
         case 0x0009: outBit = 0x00000100u; return true; // onhitwith
         case 0x000F: outBit = 0x00000200u; return true; // onpackagestart

@@ -32,6 +32,8 @@
   - v1016 上位 20 種の引数は argn と optional フラグに従い、`evaluateNativeTokens` が
     トークンを評価（`f/s/l/r` ローカル、`G` GLOB、`Z` 参照リテラル、`X` 式関数、
     `MessageBox`/`Message` は文字列ペイロードの本文と format token）。
+    `0x1056 StartConversation` は `Topic(13,1)` が optional（v1016 §2、v1013 TSV arglen_min=5）のため
+    `minArgs=1, maxArgs=2` とし、`argc=1` を成功、`argc=0` を Error にする。
 - スタック・変数（v1013 §4）
   - 式評価スタックは RPN 式評価の一時スタック（既存）。if 状態は `NativeIfFrame` の深度スタック
     （frame+0x20 / +0x24 相当）。
@@ -46,10 +48,13 @@
     `ScriptEventList` に OR し、`update` で `0x4FBE00` 相当として実行。
     `0x4F9EC0` 相当のイベントリスト空時の初回起動を実装。毎フレーム実行しない。
   - イベント付き Begin ブロックは `nativeBlockEventBit` でビット照合し、
-    未設定なら本体を実行せず `wasLastRunSkippedByEvent()` を立てる（s57 §5.1 の確定ビット:
-    onadd/onequip/ondrop/onunequip/ondeath/onhit/onhitwith/onpackagestart/onpackagedone/
-    onpackagechange/onload/onreset）。OnActivate（extra type 0x13 latch）、OnAlarm
-    （種別ビット）、gamemode/menumode/scripteffect はイベントリスト外として未ゲート。
+    未設定なら本体を実行せず `wasLastRunSkippedByEvent()` を立てる（確定ビット 14 種:
+    onadd 0x01 / onequip 0x02 / ondrop 0x04 / onunequip 0x08 / ondeath 0x10 /
+    onmurder 0x20 / onknockout 0x40 / onhit 0x80 / onhitwith 0x100 /
+    onpackagestart 0x200 / onpackagedone 0x400 / onpackagechange 0x800 / onload 0x1000 /
+    onreset 0x80000000。s57 §5.1 および `docs/RE_EXE_REPORT.md:10411,11342-11343`）。
+    OnActivate（extra type 0x13 latch）、OnAlarm（種別ビット）、gamemode/menumode/scripteffect は
+    イベントリスト外として未ゲート。
   - クエストスクリプトは `running`（`QuestFlowController::getQuestState == ACTIVE`）のみ実行。
     周期は `fQuestScriptDelayTime` 既定 5.0 s（0xB09E28）、スクリプト変数 `fQuestDelayTime` で上書き。
     実行入口は `0x529AA0 -> 0x4FBE00` 相当。
@@ -69,8 +74,8 @@ $ OBLIVION_RUST_DIR=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/rust \
   OBLIVION_RUST_SKIP_BUILD=1 OBLIVION_HOST_JOBS=12 \
   bash tools/host_tests/run_host_tests.sh
 EXIT=0
-ScriptVMTests: Total 130 | Pass 130 | Fail 0
-Phase 38 Script VM Test Results: 130 passed, 0 failed
+ScriptVMTests: Total 132 | Pass 132 | Fail 0
+Phase 38 Script VM Test Results: 132 passed, 0 failed
 Conditions/Pack/Dialogue: ConditionTests 19 passed / PackStateMachineTests 10 passed /
   DialogueAiTests 14 passed
 SUITE RESULT: 60 suites PASSED, 0 FAILED, 0 INCONCLUSIVE
@@ -82,7 +87,7 @@ SUITE RESULT: 60 suites PASSED, 0 FAILED, 0 INCONCLUSIVE
   - ログ: `docs/evidence/323/syntax_check.log`
 - `python3 scripts/precheck.py <変更ファイル一覧>` → `precheck: OK`（exit 0）
   - ログ: `docs/evidence/323/precheck.log`
-- `git diff --check 9ca342bc`（commit 後は `9ca342bc..HEAD`）→ exit 0（差分なし）
+- `git diff --check f6b4d354..HEAD` → exit 0（出力なし）。コマンドと exit を記録:
   - ログ: `docs/evidence/323/diff_check.log`
 
 ## 陰性対照
@@ -101,11 +106,27 @@ SUITE RESULT: 60 suites PASSED, 0 FAILED, 0 INCONCLUSIVE
    - ログ: `docs/evidence/323/negative_control_scope_swap.log`
 3. 両方ともソースを元へ復元し、上記 `EXIT=0` の全ホストテストを再実行して ALL GREEN。
 
+## verifier 指摘への修正（再提出）
+
+1. dispatch 引数境界: `0x1056 StartConversation` を `minArgs=1, maxArgs=2` に修正。
+   `NativeVm: confirmed 40 opcode dispatch` を `minArgs..maxArgs` の全 token 数と
+   `minArgs-1` の Error を検証するよう拡張し、`NativeVm: StartConversation optional Topic boundary` で
+   `argc=1` 成功（sink `args.size()==1`）と `argc=0` Error を明示確認。
+2. イベントビット: `nativeBlockEventBit` に `0x000B OnMurder -> 0x20` と
+   `0x000C OnKnockout -> 0x40` を追加。`NativeVm: OnMurder and OnKnockout event gating` で
+   未設定時スキップ、0x20/0x40 設定時のみ各自が実行されることを確認。
+3. 陰性対照 2 種を再測定し、ログを更新（下記「陰性対照」）。復元後 ALL GREEN を再確認。
+
 ## 未確認・範囲外
 
 - 実機・エミュレータ未実施（スクリプト VM はロード未接続のため画面経路なし）。
 - エンジン側イベント送出元 77 箇所 (`0x4FBF90` caller) と SCPT/QUST ローダ接続は未接続。
-- `fQuestDelayTime` 変数の実行時更新値の反映は `ScriptEventList` 登録時の値を読む最小経路。
+- `fQuestDelayTime` 変数の実行時更新値の反映は `ScriptEventList` 登録時の値を読む最小経路
+  （実行時更新の再読は未実装）。
+- `0x001E Return` は既存どおり無条件停止として実装しており、v1013 の「条件付き return」は未検証。
+- OnActivate / OnAlarm / gamemode / menumode / scripteffect はイベントビットで未ゲート
+  （OnActivate は extra type 0x13 latch、OnAlarm は種別ビット、gamemode/menumode は状態述語、
+  scripteffect は魔法効果系のため範囲外）。
 - 未実装観測 opcode 80 種は明示エラー。確定 40 種のうち既存 `ScriptFunctions` に
   対応が無い命令は、引数評価・引数数検証・sink 呼び出し後に戻り値 1 を返す
   （エンジン副作用は `ConfirmedCommandSink` に委譲、既定 sink なしでは成功扱い）。
