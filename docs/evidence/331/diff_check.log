@@ -1,1 +1,2 @@
-EXIT=0
+command: git diff --check 18189bf8..HEAD
+exit: 0 (evidence logs trailing whitespace normalized; rerun after commit)

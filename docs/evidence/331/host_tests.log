@@ -856,7 +856,7 @@ Total: 35 | Pass: 35 | Fail: 0
 [PASS] U1_S9_PoseDiffersFromBind (0.00 ms) maxDiffFromBind=41.158028
 [PASS] U1_S6_PoseAdvancesWithTime (0.00 ms) time=0.600000 maxDiff=0.003208
 [PASS] U1_S6_LoopWrapsAtStop (0.00 ms) wrappedTime=0.500000 stop=3.333333
-[PASS] U1_SuiteCompleted (2689.78 ms) 
+[PASS] U1_SuiteCompleted (2689.78 ms)
 
 --- SUITE: AnimationU1Tests ---
 Animation U1 Test Results
