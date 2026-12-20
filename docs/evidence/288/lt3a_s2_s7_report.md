@@ -68,7 +68,7 @@
 
 ## 未確認・残課題
 
-- 実機受入は未実施（端末未接続）。Android NDK ビルドも本ブランチでは未実行（host + `syntax_check_ui` のみ）。
+- 実機受入は未実施（端末未接続）。Android NDK ビルドも本ブランチでは未実行（host + `syntax_check_ui` のみ）。実機 `G0011K0602760BPN` / エミュレータ `emulator-5554` の確認手順は `docs/evidence/288/lt3a_confirmation_procedure.md` に記載。
 - RaceSexPanel のスライダードラッグ操作（UISlider のタッチ処理）は既存構造に無く、本レーンでは未実装。値変更は既存の `doRandom` / `doReset` と追加した `setSliderValue` API、および毎フレームの `update()` tick 経由で供給される。
 - chargen 画面には FaceGen プレビュー用の head メッシュ / EGT テクスチャ描画先が app に無いため、Shape の EGM 差分と Tone の EGT 再構築は `ChargenFaceGenInput` の係数/差分出力までを結線し、S3/S6 の計算適用は実データ host テストで検証した（プレビュー描画結線は別途）。
 - S7 の外部重み供給元（ゲーム状態→animData 入力の呼出元）は v1004 §3 のとおり [部分確定] のまま。本実装は `NPC::facegenAnimWeights`（既定 0）を外部入力とし、毎フレームの `FaceGenAnimationData::updatePerFrame` 経由で getter 配列へ供給する。
