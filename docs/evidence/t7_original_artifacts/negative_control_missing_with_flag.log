@@ -1,0 +1,10 @@
+# T-7 negative control 3: missing file, OBLIVION_ALLOW_NO_REAL_DATA=1
+$ OBLIVION_ALLOW_NO_REAL_DATA=1 OBLIVION_ORIGINAL_EXE=/tmp/opencode/t7_nc/missing.exe python3 scripts/check_original_artifacts.py
+check Oblivion.exe -> /tmp/opencode/t7_nc/missing.exe (OBLIVION_ORIGINAL_EXE=/tmp/opencode/t7_nc/missing.exe)
+MISSING Oblivion.exe: expected /tmp/opencode/t7_nc/missing.exe (OBLIVION_ORIGINAL_EXE=/tmp/opencode/t7_nc/missing.exe)
+check Oblivion.esm -> /mnt/d/re/Oblivion.esm (default=/mnt/d/re/Oblivion.esm)
+OK Oblivion.esm: md5=1d276c84cbefb66cb420150801f49f3d size=277504985
+check objdump_text.txt -> /mnt/d/re/objdump_text.txt (default=/mnt/d/re/objdump_text.txt)
+OK objdump_text.txt: md5=e32d8669108dab85c334ce1a8d6f9f7c size=112544890
+INCONCLUSIVE: original artifacts missing: Oblivion.exe (/tmp/opencode/t7_nc/missing.exe) (OBLIVION_ALLOW_NO_REAL_DATA=1)
+EXIT=0

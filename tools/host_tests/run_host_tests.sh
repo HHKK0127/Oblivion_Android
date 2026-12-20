@@ -522,6 +522,14 @@ python3 scripts/gen_sound_records_tsv.py --check
 python3 scripts/test_f_data_tables.py
 echo "::endgroup::" >&2
 
+# T-7: verify original EXE / ESM / dump md5 against scripts/data/original_artifacts.tsv.
+# Missing real data is INCONCLUSIVE only with OBLIVION_ALLOW_NO_REAL_DATA=1
+# (Ruling 22); an existing file with a mismatched md5 is always FAIL.
+echo "::group::Original artifacts" >&2
+python3 scripts/check_original_artifacts.py
+python3 scripts/test_check_original_artifacts.py
+echo "::endgroup::" >&2
+
 # #215: compile each translation unit in its own process, then link the objects.
 # A single g++ invocation over ~135 TUs is serial: on a 22-core host it took
 # ~20 minutes at load average ~1.1 (measured 2026-11-30). The flags, include

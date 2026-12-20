@@ -1,0 +1,11 @@
+# T-7 negative control 1: copy of Oblivion.exe, 1 byte flipped at EOF
+$ cp /mnt/d/re/Oblivion.exe /tmp/.../Oblivion.exe.copy && flip last byte
+$ OBLIVION_ORIGINAL_EXE=/tmp/opencode/t7_nc/Oblivion.exe.copy python3 scripts/check_original_artifacts.py
+FAIL: original artifact mismatch: Oblivion.exe
+check Oblivion.exe -> /tmp/opencode/t7_nc/Oblivion.exe.copy (OBLIVION_ORIGINAL_EXE=/tmp/opencode/t7_nc/Oblivion.exe.copy)
+FAIL Oblivion.exe: md5 expected=cdd2f0c5eff198d4f26b7b5b54ce4930 got=489813d947cf55bc82c40536ea393f6d / size expected=7898624 got=7898624
+check Oblivion.esm -> /mnt/d/re/Oblivion.esm (default=/mnt/d/re/Oblivion.esm)
+OK Oblivion.esm: md5=1d276c84cbefb66cb420150801f49f3d size=277504985
+check objdump_text.txt -> /mnt/d/re/objdump_text.txt (default=/mnt/d/re/objdump_text.txt)
+OK objdump_text.txt: md5=e32d8669108dab85c334ce1a8d6f9f7c size=112544890
+EXIT=1

@@ -1,0 +1,4 @@
+name	env_path	md5	size_bytes	note
+Oblivion.exe	OBLIVION_ORIGINAL_EXE	cdd2f0c5eff198d4f26b7b5b54ce4930	7898624	original 1.2.0.416 exe; env override OBLIVION_ORIGINAL_EXE (default /mnt/d/re/Oblivion.exe)
+Oblivion.esm	OBLIVION_ORIGINAL_ESM	1d276c84cbefb66cb420150801f49f3d	277504985	vanilla master ESM; env override OBLIVION_ORIGINAL_ESM (default /mnt/d/re/Oblivion.esm)
+objdump_text.txt	OBLIVION_ORIGINAL_OBJDUMP	e32d8669108dab85c334ce1a8d6f9f7c	112544890	static objdump text (not runtime memory); env override OBLIVION_ORIGINAL_OBJDUMP (default /mnt/d/re/objdump_text.txt)

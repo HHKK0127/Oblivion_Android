@@ -1,0 +1,21 @@
+# T-7 CI simulation: all original artifacts absent, OBLIVION_ALLOW_NO_REAL_DATA=1
+$ OBLIVION_ALLOW_NO_REAL_DATA=1 OBLIVION_ORIGINAL_EXE=/nonexistent/Oblivion.exe OBLIVION_ORIGINAL_ESM=/nonexistent/Oblivion.esm OBLIVION_ORIGINAL_OBJDUMP=/nonexistent/objdump_text.txt python3 scripts/check_original_artifacts.py
+check Oblivion.exe -> /nonexistent/Oblivion.exe (OBLIVION_ORIGINAL_EXE=/nonexistent/Oblivion.exe)
+MISSING Oblivion.exe: expected /nonexistent/Oblivion.exe (OBLIVION_ORIGINAL_EXE=/nonexistent/Oblivion.exe)
+check Oblivion.esm -> /nonexistent/Oblivion.esm (OBLIVION_ORIGINAL_ESM=/nonexistent/Oblivion.esm)
+MISSING Oblivion.esm: expected /nonexistent/Oblivion.esm (OBLIVION_ORIGINAL_ESM=/nonexistent/Oblivion.esm)
+check objdump_text.txt -> /nonexistent/objdump_text.txt (OBLIVION_ORIGINAL_OBJDUMP=/nonexistent/objdump_text.txt)
+MISSING objdump_text.txt: expected /nonexistent/objdump_text.txt (OBLIVION_ORIGINAL_OBJDUMP=/nonexistent/objdump_text.txt)
+INCONCLUSIVE: original artifacts missing: Oblivion.exe (/nonexistent/Oblivion.exe), Oblivion.esm (/nonexistent/Oblivion.esm), objdump_text.txt (/nonexistent/objdump_text.txt) (OBLIVION_ALLOW_NO_REAL_DATA=1)
+EXIT=0
+
+# T-7 CI simulation negative: same but flag unset -> must FAIL
+$ env -u OBLIVION_ALLOW_NO_REAL_DATA ... python3 scripts/check_original_artifacts.py
+FAIL: original artifacts missing: Oblivion.exe (/nonexistent/Oblivion.exe), Oblivion.esm (/nonexistent/Oblivion.esm), objdump_text.txt (/nonexistent/objdump_text.txt) (set OBLIVION_ALLOW_NO_REAL_DATA=1 only when real data is intentionally unavailable)
+check Oblivion.exe -> /nonexistent/Oblivion.exe (OBLIVION_ORIGINAL_EXE=/nonexistent/Oblivion.exe)
+MISSING Oblivion.exe: expected /nonexistent/Oblivion.exe (OBLIVION_ORIGINAL_EXE=/nonexistent/Oblivion.exe)
+check Oblivion.esm -> /nonexistent/Oblivion.esm (OBLIVION_ORIGINAL_ESM=/nonexistent/Oblivion.esm)
+MISSING Oblivion.esm: expected /nonexistent/Oblivion.esm (OBLIVION_ORIGINAL_ESM=/nonexistent/Oblivion.esm)
+check objdump_text.txt -> /nonexistent/objdump_text.txt (OBLIVION_ORIGINAL_OBJDUMP=/nonexistent/objdump_text.txt)
+MISSING objdump_text.txt: expected /nonexistent/objdump_text.txt (OBLIVION_ORIGINAL_OBJDUMP=/nonexistent/objdump_text.txt)
+EXIT=1
