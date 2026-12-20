@@ -19,6 +19,7 @@ These rules are loaded by opencode before loop work.
 ## Safety
 
 - Never push or merge without human approval.
+- push 実行後は、対象 commit の CI（`Android CI` / `Real-data gates` 等）を完了まで確認する。`gh run list --branch master` で push した commit の run を特定し、success を確認するまで完了報告しない。赤なら失敗ジョブのログを確認して報告し、docs のみの commit でも確認を省略しない。
 - Never edit `.env`, `.env.*`, `auth/`, `payments/`, `secrets/`, or `credentials/`.
 - Use a git worktree for every code-changing attempt.
 - Max 3 fix attempts per item; escalate after that.
