@@ -1,0 +1,2 @@
+$ git diff --check f6b4d354..HEAD
+EXIT=0
