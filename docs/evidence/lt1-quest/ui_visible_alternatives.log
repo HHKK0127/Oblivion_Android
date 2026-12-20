@@ -1,0 +1,39 @@
+$ grep -n "^\[PASS\] QuestJournal:" docs/evidence/lt1-quest/host_tests.log
+308:[PASS] QuestJournal: SCRI/ICON/CNAM/record-wide ordinal (0.0322056 ms) - QuestRecordParser stores scriptFormID, iconPath and QSDT ordinals
+309:[PASS] QuestJournal: SetStage/GetStage/GetStageDone + block CTDA (0.352571 ms) - 0x529AC0/0x529B30 semantics and 0x56A950 block gate
+310:[PASS] QuestJournal: 0x52AF40/0x52A8A0 journal list + notification + ICON (0.326736 ms) - Journal body lazy lookup, filters, selected quest and icon path
+311:[PASS] QuestJournal: block without CNAM (0.118203 ms) - No CNAM = no notification/journal; date and completion still apply
+312:[PASS] QuestJournal: bit3 re-resolve gate (0.127853 ms) - bit3 re-allows entry+1 and block date resolution
+313:[PASS] QuestJournal: block script after CTDA (0.405635 ms) - Failed CTDA skips script; passing CTDA starts inline script
+314:[PASS] QuestJournal: SCRI quest script running gate (0.580708 ms) - SCRI starts from record.scriptFormID and 0x4FBE00 runs only when running
+
+$ grep -n "ui/ui_quest_log.cpp\|ui/ui_toast.cpp\|syntax_check_ui: OK" docs/evidence/lt1-quest/syntax_check.log
+40:::group::syntax app/src/main/cpp/ui/ui_quest_log.cpp
+45:                 from app/src/main/cpp/ui/ui_quest_log.cpp:1:
+120:::group::syntax app/src/main/cpp/ui/ui_toast.cpp
+330:syntax_check_ui: OK (8 device-only TU(s))
+
+# app/src/main/cpp/ui/ui_quest_log.cpp:339-429 (display fields used by journal panel)
+339:void UIQuestLog::renderJournalList() {
+359:        glm::vec3 sc = e.completed ? glm::vec3(0.4f, 0.7f, 0.3f)
+365:            textRenderer->renderText(e.questName, cp.x + 10.0f, ry + 4.0f,
+367:            textRenderer->renderText(e.dateText, cp.x + 10.0f, ry + 22.0f,
+369:            textRenderer->renderText(e.completed ? "Completed" : "In Progress",
+381:        textRenderer->renderText("No quests to display",
+386:void UIQuestLog::renderJournalDetail() {
+407:    textRenderer->renderText(e.questName, tx, ty,
+410:    textRenderer->renderText(e.dateText, tx, ty,
+413:    if (!e.iconFullPath.empty()) {
+414:        textRenderer->renderText(e.iconFullPath, tx, ty,
+419:    std::string body = e.logText;
+424:        textRenderer->renderText(line, tx, ty,
+
+$ grep -n "UIQuestLog connected\|UIToast initialized\|Quest journal update\|menu == \"journal\"\|New Quest\|Quest Updated\|Quest Completed\|Closed UIQuestLog" app/src/main/cpp/engine/renderer.cpp
+2418:            } else if (menu == "journal" || menu == "quests" || menu == "questlog") {
+3147:            LOGI("UIQuestLog connected to QuestFlowController journal");
+3156:            LOGI("UIToast initialized for quest journal notifications");
+3163:            LOGI("Quest journal update: type=%d quest=0x%08X name=%s date=%s icon=%s body=%s",
+3171:                const char* prefix = "Quest Updated: ";
+3173:                    prefix = "New Quest: ";
+3175:                    prefix = "Quest Completed: ";
+11356:            LOGI("handleBackKey: Closed UIQuestLog");

@@ -2,6 +2,17 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-20 (24) — LT-1 v1022 verifier REJECT 対応（docs/証跡/STATE 追記・実機未実施）
+
+- **裁定**: LT-1 branch `lt1-quest` HEAD `819f90e5` の verifier REJECT 指摘 1〜4 を、ドキュメント・証跡・STATE の追記のみで解消した（コード変更なし）。実機 `G0011K0602760BPN` と `emulator-5554` の受入操作は未実施、UI の before/after 画面差分は「見えない」として扱い、ホストテストの代替証跡と受入手順を追加した。merge / push / verifier 起動はしていない。
+- **反映**:
+  - `docs/evidence/lt1-quest/acceptance_runbook.md`: APK ビルド/install・ESM/BSA 配置（`/sdcard/OblivionData` 18 件 → `files/data` 18 件復元）・`pm clear` 3 run・emulator 固定条件（1280x960 / 240dpi / rotation 1）・`wm size`/density/inset の一次資料保存・起動から chargen → HUD・`openmenu journal|quests|questlog` 操作・期待 logcat 行・before/after 撮影観点（一覧・詳細・日付・ICON パス・UIToast）・実機 `G0011K0602760BPN` と `emulator-5554` の手順・停止条件・後始末を記載（共通手順は `docs/agent/device_testing.md` / `docs/evidence/288/acceptance_runbook.md` / `docs/evidence/306/runbook.md` を参照）。
+  - `docs/evidence/lt1-quest/ui_visible_alternatives.md` / `.log`: 実機/エミュレータ未実施で画面差分は未取得（「見えない」）と明記し、代替として `QuestJournal: 0x52AF40/0x52A8A0 journal list + notification + ICON` の既存 PASS 出力（quest 名・CNAM 本文・日付・ICON raw/`Icons\` パス・通知種別）、`ui_quest_log.cpp` / `ui_toast.cpp` の `syntax_check_ui` 通過、表示フィールドの source 結線を保存。既存テストは弱めていない（新規 UI テスト追加は不要と判断）。
+  - `docs/evidence/lt1-quest/summary.md`: UI 見える進捗の「見えない宣言＋代替証跡」を追記し、残課題へ `UIQuestLog` 行選択がローカル `selectedQuestIndex` のみで `setSelectedQuest`（`0x5BB880`→`0x660450`）未接続、`0x5BACB0` page 3/4/5 相当フィルタが近似（page trait `0xFae` / `0x5B8FC0` の GMST タイトル等と未一致）、未設定時 QuestManager フォールバックを追記。
+- **実装**: コード変更なし（`819f90e5` の実装を維持）。`docs/evidence/lt1-quest/` と `STATE.md` のみ更新。
+- **検証**: 直前の実装検証（`819f90e5`）: ホスト全 61 suites ALL GREEN（`ScriptVMTests 139/139`, `EsmLayoutTests 396/396`, `EsmBehaviorTests 34/34`、`docs/evidence/lt1-quest/host_tests.log`）、陰性対照 2 種（遷移飛ばし: ScriptVMTests 132/139・7 FAIL / SCRI 未実行: 138/139・1 FAIL、各ログは `docs/evidence/lt1-quest/negative_control_*.log`）、`syntax_check_ui: OK (8 device-only TU(s))`。docs/STATE 追記後に precheck・`git diff --check f17ddb0f..HEAD` を再実行して確認（結果は本作業の commit に含める）。実機/エミュレータ受入は未実施。再作業時点の `adb devices` は `emulator-5554 device` のみ表示（実機 `G0011K0602760BPN` は表示なし）。
+- **未確認**: 実機/エミュレータの画面 before/after 差分・撮影・logcat 実機行・UIQuestLog 描画・UIToast 表示・ICON 画像描画は未実施。`UIQuestLog` の行選択の `setSelectedQuest` 未接続、page 3/4/5 相当フィルタ近似、日付暦の近似、`0x52AF40` の生バイト再シーク未実装（パース済みレコード参照で代替）、`quest_added.xml` GenericMenu 未実装（UIToast/UIQuestLog 代替）、quest-level / QSTA target CTDA 未接続は残課題。実機 `G0011K0602760BPN` 受入は端末接続後に `acceptance_runbook.md` で実施し、エミュレータ受入も別途実施する。
+
 ## 2026-12-20 (23) — #016 段2a: RACE 体格 4 floats の player 適用と startingHealth caller 接続
 
 - **裁定**: `renderer.cpp` の未コミット M は `60e31dba` で解消済み（`git status --short app/src/main/cpp/engine/renderer.cpp` 空、`55da0b6e` 時点）のため `#016` 段2 を段2a（`renderer.cpp` 不要）から着手。段2b（race トグル変更時のみの live apply、`renderer.cpp`）は競合確認後、段3（class guard `classFormID == 0x230E6` で skip）は段2 の実機確認後（端末復帰時に `#003` と同梱）。

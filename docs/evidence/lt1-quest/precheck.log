@@ -1,1 +1,3 @@
+$ python3 scripts/precheck.py STATE.md docs/evidence/lt1-quest/summary.md docs/evidence/lt1-quest/acceptance_runbook.md docs/evidence/lt1-quest/ui_visible_alternatives.md docs/evidence/lt1-quest/ui_visible_alternatives.log
 precheck: OK
+(exit 0)
