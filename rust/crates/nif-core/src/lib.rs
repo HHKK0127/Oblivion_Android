@@ -29,10 +29,12 @@ mod reader;
 mod walk;
 
 pub use block::{
-    AnimationClip, AnimationKeyframe, BoneData, CollisionObject, CollisionShape, ControllerManager,
-    ControllerSequence, FloatKey, FloatKeyGroup, KeyframeController, KeyframeData, PackedWeight,
-    Partition, QuaternionKey, RigidBodyInfo, RigidBodyRead, ShapeType, SkinData, SkinInstance,
-    SkinPartition, StringPalette, TextKey, TriStripsData, Vector3Key, Vector3KeyGroup, VertexWeight,
+    AnimationClip, AnimationKeyframe, BSplineCompFloatInterpolator, BSplineTransformInterpolator,
+    BoneData, BoolInterpolator, BoolKey, BoolKeyGroup, CollisionObject, CollisionShape,
+    ControllerManager, ControllerSequence, FloatKey, FloatKeyGroup, KeyframeController,
+    KeyframeData, PackedWeight, Partition, Point3Interpolator, QuaternionKey, RigidBodyInfo,
+    RigidBodyRead, ShapeType, SkinData, SkinInstance, SkinPartition, StringPalette, TextKey,
+    TriStripsData, Vector3Key, Vector3KeyGroup, VertexWeight,
 };
 
 use std::fmt;
@@ -578,6 +580,38 @@ impl NifParser {
     pub fn parse_pos_data(&self) -> Option<Vector3KeyGroup> {
         block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
             .parse_pos_data()
+    }
+
+    /// The first `NiBoolInterpolator` block of the file: pose value and data ref.
+    pub fn parse_bool_interpolator(&self) -> Option<BoolInterpolator> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_bool_interpolator()
+    }
+
+    /// The first `NiBoolData` block of the file: one byte KeyGroup.
+    pub fn parse_bool_data(&self) -> Option<BoolKeyGroup> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_bool_data()
+    }
+
+    /// The first `NiPoint3Interpolator` block of the file: pose value and data ref.
+    pub fn parse_point3_interpolator(&self) -> Option<Point3Interpolator> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_point3_interpolator()
+    }
+
+    /// The first `NiBSplineTransformInterpolator` block of the file. Layout
+    /// only: the stored pose and handles, no B-spline evaluation.
+    pub fn parse_spline_transform_interpolator(&self) -> Option<BSplineTransformInterpolator> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_spline_transform_interpolator()
+    }
+
+    /// The first `NiBSplineCompFloatInterpolator` block of the file. Layout
+    /// only: the stored value/handle/compact range, no B-spline evaluation.
+    pub fn parse_spline_comp_float_interpolator(&self) -> Option<BSplineCompFloatInterpolator> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_spline_comp_float_interpolator()
     }
 
     /// Block count of the object array.
@@ -2756,6 +2790,353 @@ mod tests {
         body
     }
 
+    fn bool_interpolator_body(value: u8, data_index: u32) -> Vec<u8> {
+        let mut body = vec![value];
+        push_u32(&mut body, data_index);
+        body
+    }
+
+    fn bool_data_body(interpolation: u32, keys: &[(f32, u8)]) -> Vec<u8> {
+        let mut body = Vec::new();
+        push_u32(&mut body, keys.len() as u32);
+        if !keys.is_empty() {
+            push_u32(&mut body, interpolation);
+        }
+        for (time, value) in keys {
+            push_f32(&mut body, *time);
+            body.push(*value);
+            if interpolation == 2 {
+                body.extend_from_slice(&[0x11, 0x22]); // forward/backward byte tangents
+            }
+            if interpolation == 3 {
+                push_f32(&mut body, 1.0);
+                push_f32(&mut body, 2.0);
+                push_f32(&mut body, 3.0);
+            }
+        }
+        body
+    }
+
+    fn point3_interpolator_body(value: [f32; 3], data_index: u32) -> Vec<u8> {
+        let mut body = Vec::new();
+        for component in value {
+            push_f32(&mut body, component);
+        }
+        push_u32(&mut body, data_index);
+        body
+    }
+
+    fn bspline_transform_interpolator_body(
+        start_time: f32,
+        stop_time: f32,
+        spline_data_index: u32,
+        basis_data_index: u32,
+        translation: [f32; 3],
+        rotation: [f32; 4],
+        scale: f32,
+        handles: [u32; 3],
+    ) -> Vec<u8> {
+        let mut body = Vec::new();
+        push_f32(&mut body, start_time);
+        push_f32(&mut body, stop_time);
+        push_u32(&mut body, spline_data_index);
+        push_u32(&mut body, basis_data_index);
+        for component in translation {
+            push_f32(&mut body, component);
+        }
+        for component in rotation {
+            push_f32(&mut body, component);
+        }
+        push_f32(&mut body, scale);
+        for handle in handles {
+            push_u32(&mut body, handle);
+        }
+        body
+    }
+
+    fn bspline_comp_float_interpolator_body(
+        start_time: f32,
+        stop_time: f32,
+        spline_data_index: u32,
+        basis_data_index: u32,
+        value: f32,
+        handle: u32,
+        float_offset: f32,
+        float_half_range: f32,
+    ) -> Vec<u8> {
+        let mut body = Vec::new();
+        push_f32(&mut body, start_time);
+        push_f32(&mut body, stop_time);
+        push_u32(&mut body, spline_data_index);
+        push_u32(&mut body, basis_data_index);
+        push_f32(&mut body, value);
+        push_u32(&mut body, handle);
+        push_f32(&mut body, float_offset);
+        push_f32(&mut body, float_half_range);
+        body
+    }
+
+    #[test]
+    fn bool_and_point3_and_spline_interpolators_decode_their_layouts() {
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 20.0.0.4",
+            0x1400_0004,
+            11,
+            11,
+            &[
+                "NiNode",
+                "NiBoolInterpolator",
+                "NiBoolData",
+                "NiPoint3Interpolator",
+                "NiBSplineTransformInterpolator",
+                "NiBSplineCompFloatInterpolator",
+            ],
+            &[0, 1, 2, 3, 4, 5],
+        );
+        let mut built = Built::with_header(header);
+        built.block(ninode_table("Root"));
+        built.block(bool_interpolator_body(2, 0xFFFF_FFFF));
+        built.block(bool_data_body(5, &[(0.0, 1), (1.25, 0)]));
+        built.block(point3_interpolator_body([1.0, -2.0, 3.5], 0xFFFF_FFFF));
+        built.block(bspline_transform_interpolator_body(
+            0.25,
+            3.5,
+            4,
+            5,
+            [1.0, 2.0, 3.0],
+            [0.0, 0.0, 0.0, 1.0],
+            2.0,
+            [6, 7, 0xFFFF],
+        ));
+        built.block(bspline_comp_float_interpolator_body(
+            0.0, 2.0, 8, 9, -1.5, 10, 11.0, 0.5,
+        ));
+        let (bytes, ranges) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        for index in 1usize..=5 {
+            assert_eq!(
+                (parser.block_body_offset(index as u32), parser.block_body_end(index as u32)),
+                ranges[index],
+                "block {index} consumes exactly what the walker measured"
+            );
+        }
+
+        let bool_interpolator = parser
+            .parse_bool_interpolator()
+            .expect("the bool interpolator exists");
+        assert_eq!(bool_interpolator.value, 2);
+        assert_eq!(bool_interpolator.data_index, 0xFFFF_FFFF);
+
+        let bool_data = parser.parse_bool_data().expect("the bool data exists");
+        assert_eq!(bool_data.interpolation, 5);
+        assert_eq!(bool_data.keys.len(), 2);
+        assert_eq!(bool_data.keys[0], BoolKey { time: 0.0, value: 1 });
+        assert_eq!(bool_data.keys[1], BoolKey { time: 1.25, value: 0 });
+
+        let point3 = parser
+            .parse_point3_interpolator()
+            .expect("the point3 interpolator exists");
+        assert_eq!(
+            point3.value,
+            Vector3 {
+                x: 1.0,
+                y: -2.0,
+                z: 3.5
+            }
+        );
+        assert_eq!(point3.data_index, 0xFFFF_FFFF);
+
+        let transform = parser
+            .parse_spline_transform_interpolator()
+            .expect("the bspline transform interpolator exists");
+        assert_eq!(transform.start_time, 0.25);
+        assert_eq!(transform.stop_time, 3.5);
+        assert_eq!(transform.spline_data_index, 4);
+        assert_eq!(transform.basis_data_index, 5);
+        assert_eq!(
+            transform.translation,
+            Vector3 {
+                x: 1.0,
+                y: 2.0,
+                z: 3.0
+            }
+        );
+        assert_eq!(
+            transform.rotation,
+            Vector4 {
+                x: 0.0,
+                y: 0.0,
+                z: 0.0,
+                w: 1.0
+            }
+        );
+        assert_eq!(transform.scale, 2.0);
+        assert_eq!(transform.translation_handle, 6);
+        assert_eq!(transform.rotation_handle, 7);
+        assert_eq!(transform.scale_handle, 0xFFFF);
+
+        let comp_float = parser
+            .parse_spline_comp_float_interpolator()
+            .expect("the bspline comp float interpolator exists");
+        assert_eq!(comp_float.start_time, 0.0);
+        assert_eq!(comp_float.stop_time, 2.0);
+        assert_eq!(comp_float.spline_data_index, 8);
+        assert_eq!(comp_float.basis_data_index, 9);
+        assert_eq!(comp_float.value, -1.5);
+        assert_eq!(comp_float.handle, 10);
+        assert_eq!(comp_float.float_offset, 11.0);
+        assert_eq!(comp_float.float_half_range, 0.5);
+    }
+
+    #[test]
+    fn controller_sequence_reads_legacy_10_2_layout_with_phase() {
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 10.2.0.0",
+            0x0A02_0000,
+            10,
+            9,
+            &["NiControllerSequence", "NiTextKeyExtraData"],
+            &[0, 1],
+        );
+        let mut body = sized("SpecialIdle_Graze");
+        push_u32(&mut body, 1); // num controlled blocks
+        push_u32(&mut body, 1); // array grow by
+        body.extend_from_slice(&controlled_block_body(
+            1,
+            0xFFFF_FFFF,
+            34,
+            2,
+            [0, 0xFFFF_FFFF, 6, 0xFFFF_FFFF, 0xFFFF_FFFF],
+        ));
+        push_f32(&mut body, 1.0); // weight
+        push_u32(&mut body, 1); // text keys block
+        push_u32(&mut body, 0); // cycle type: loop
+        push_f32(&mut body, 1.0); // frequency
+        push_f32(&mut body, 0.125); // phase
+        push_f32(&mut body, 0.0); // start time
+        push_f32(&mut body, 3.5); // stop time
+        push_u32(&mut body, 0xFFFF_FFFF); // manager
+        body.extend_from_slice(&sized("Bip01")); // accum root name
+        push_u32(&mut body, 2); // string palette
+
+        let mut built = Built::with_header(header);
+        built.block(body);
+        built.block(text_key_body(&[(0.0, "start")]));
+        let (bytes, ranges) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(
+            (parser.block_body_offset(0), parser.block_body_end(0)),
+            ranges[0]
+        );
+        let sequence = parser
+            .parse_controller_sequence()
+            .expect("the legacy 10.2 sequence exists");
+        assert_eq!(sequence.name, "SpecialIdle_Graze");
+        assert_eq!(sequence.target_name, "Bip01");
+        assert_eq!(sequence.controlled_blocks.len(), 1);
+        assert_eq!(sequence.frequency, 1.0);
+        assert_eq!(sequence.phase, 0.125);
+        assert_eq!(sequence.start_time, 0.0);
+        assert_eq!(sequence.stop_time, 3.5);
+        assert_eq!(sequence.duration, 3.5);
+        assert!(sequence.is_loop);
+        let block = &sequence.controlled_blocks[0];
+        assert_eq!(block.interpolator_index, 1);
+        assert_eq!(block.controller_index, 0xFFFF_FFFF);
+        assert_eq!(block.priority, 34);
+        assert_eq!(block.string_palette_index, 2);
+        assert_eq!(
+            [
+                block.node_name_offset,
+                block.property_type_offset,
+                block.controller_type_offset,
+                block.controller_id_offset,
+                block.interpolator_id_offset,
+            ],
+            [0, 0xFFFF_FFFF, 6, 0xFFFF_FFFF, 0xFFFF_FFFF]
+        );
+        assert_eq!(sequence.text_keys.len(), 1);
+    }
+
+    #[test]
+    fn controller_sequence_reads_legacy_10_1_106_layout_with_prefix_and_strings() {
+        let header = gamebryo_header(
+            "Gamebryo File Format, Version 10.1.0.106",
+            0x0A01_006A,
+            10,
+            5,
+            &["NiControllerSequence", "NiTextKeyExtraData"],
+            &[0, 1],
+        );
+        let mut body = sized("SpecialIdle");
+        push_u32(&mut body, 1); // num controlled blocks
+        push_u32(&mut body, 1); // array grow by
+        push_u32(&mut body, 1); // interpolator
+        push_u32(&mut body, 0xFFFF_FFFF); // controller
+        push_u32(&mut body, 0xFFFF_FFFF); // blend interpolator
+        push_u16(&mut body, 0xFFFF); // blend index
+        body.push(0); // priority
+        for name in ["Bip01", "", "NiTransformController", "", ""] {
+            body.extend_from_slice(&sized(name));
+        }
+        push_f32(&mut body, 1.0); // weight
+        push_u32(&mut body, 1); // text keys block
+        push_u32(&mut body, 2); // cycle type: clamp
+        push_f32(&mut body, 1.0); // frequency
+        push_f32(&mut body, 0.25); // phase
+        push_f32(&mut body, 0.0); // start time
+        push_f32(&mut body, 10.0); // stop time
+        body.push(1); // play backwards
+        push_u32(&mut body, 0xFFFF_FFFF); // manager
+        body.extend_from_slice(&sized("Bip01")); // accum root name
+
+        let mut built = Built::with_header(header);
+        built.block(prefixed(body));
+        built.block(prefixed(text_key_body(&[(0.0, "start")])));
+        let (bytes, ranges) = built.trailer(&[0]);
+
+        let parser = parse(&bytes);
+        assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+        assert_eq!(
+            (parser.block_body_offset(0), parser.block_body_end(0)),
+            ranges[0]
+        );
+        let sequence = parser
+            .parse_controller_sequence()
+            .expect("the legacy 10.1.0.106 sequence exists");
+        assert_eq!(sequence.name, "SpecialIdle");
+        assert_eq!(sequence.target_name, "Bip01");
+        assert_eq!(sequence.controlled_blocks.len(), 1);
+        assert_eq!(sequence.frequency, 1.0);
+        assert_eq!(sequence.phase, 0.25);
+        assert_eq!(sequence.start_time, 0.0);
+        assert_eq!(sequence.stop_time, 10.0);
+        assert_eq!(sequence.duration, 10.0);
+        assert!(!sequence.is_loop);
+        let block = &sequence.controlled_blocks[0];
+        assert_eq!(block.interpolator_index, 1);
+        assert_eq!(block.controller_index, 0xFFFF_FFFF);
+        assert_eq!(block.priority, 0);
+        // The legacy layout stores literal strings and no palette; the typed
+        // struct carries the sentinel in the offset fields.
+        assert_eq!(block.string_palette_index, 0xFFFF_FFFF);
+        assert_eq!(
+            [
+                block.node_name_offset,
+                block.property_type_offset,
+                block.controller_type_offset,
+                block.controller_id_offset,
+                block.interpolator_id_offset,
+            ],
+            [0xFFFF_FFFF; 5]
+        );
+        assert_eq!(sequence.text_keys.len(), 1);
+    }
+
     #[test]
     fn float_data_reads_interleaved_keys_and_stays_in_step_with_the_walker() {
         let header = gamebryo_header(
@@ -3046,6 +3427,473 @@ mod tests {
             start,
             end
         );
+    }
+
+    fn retail_kf_root() -> Option<std::path::PathBuf> {
+        if let Ok(root) = std::env::var("OBLIVION_KF_CORPUS") {
+            let path = std::path::PathBuf::from(&root);
+            assert!(
+                path.exists(),
+                "OBLIVION_KF_CORPUS is set but does not exist: {root}"
+            );
+            return Some(path);
+        }
+        let default_windows =
+            String::from(r"C:\Users\hiroki.kogarumai\Oblivion_Android\meshes_extracted");
+        for candidate in [std::env::var("OBLIVION_MESHES").ok(), Some(default_windows)] {
+            if let Some(text) = candidate {
+                let path = std::path::PathBuf::from(text);
+                if path.exists() {
+                    return Some(path);
+                }
+            }
+        }
+        eprintln!("skipping: KF corpus not available (set OBLIVION_KF_CORPUS)");
+        None
+    }
+
+    fn collect_kf_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
+        let mut entries: Vec<_> = match std::fs::read_dir(dir) {
+            Ok(iter) => iter.filter_map(Result::ok).collect(),
+            Err(_) => return,
+        };
+        entries.sort_by_key(|entry| entry.path());
+        for entry in entries {
+            let path = entry.path();
+            if path.is_dir() {
+                collect_kf_files(&path, out);
+            } else if path
+                .extension()
+                .and_then(|ext| ext.to_str())
+                .map(|ext| ext.eq_ignore_ascii_case("kf"))
+                .unwrap_or(false)
+            {
+                out.push(path);
+            }
+        }
+    }
+
+    fn find_kf_by_suffix(
+        files: &[std::path::PathBuf],
+        suffix: &str,
+    ) -> Option<std::path::PathBuf> {
+        let wanted = suffix.to_ascii_lowercase();
+        files
+            .iter()
+            .find(|path| {
+                path.to_string_lossy()
+                    .replace('\\', "/")
+                    .to_ascii_lowercase()
+                    .ends_with(&wanted)
+            })
+            .cloned()
+    }
+
+    /// Every .kf of the corpus walks, and every file the v1027 expansion
+    /// targets (the 6 new block types or the 10.2.0.0 / 10.1.0.106 legacy
+    /// versions) also decodes through the typed readers. With the full 2457-entry
+    /// corpus (`OBLIVION_KF_CORPUS` pointing at the extracted archives) the
+    /// counts are pinned to v1027: 2448 / 8 / 1 versions, 207 / 89 / 17 / 1 / 3 / 3
+    /// files for the six types, and 302 previously failing entries.
+    #[test]
+    fn retail_kf_expansion_walks_all_and_decodes_every_new_type() {
+        let Some(root) = retail_kf_root() else {
+            return;
+        };
+        let mut files = Vec::new();
+        collect_kf_files(&root, &mut files);
+        assert!(
+            !files.is_empty(),
+            "KF corpus {} contains no .kf files",
+            root.display()
+        );
+
+        let mut version_20_0_0_4 = 0usize;
+        let mut version_10_2_0_0 = 0usize;
+        let mut version_10_1_0_106 = 0usize;
+        let mut other_versions = 0usize;
+        let mut legacy_files = 0usize;
+        let mut new_type_files = 0usize;
+        let mut previously_failing = 0usize;
+        // NiBSplineCompFloatInterpolator, NiBoolInterpolator, NiBoolData,
+        // NiBSplineTransformInterpolator, NiPoint3Interpolator, NiPosData.
+        let mut type_files = [0usize; 6];
+
+        for path in &files {
+            let mut parser = NifParser::new();
+            parser
+                .parse_file(path)
+                .unwrap_or_else(|error| panic!("{}: NIF parse failed: {error}", path.display()));
+            assert!(
+                parser.are_blocks_walked(),
+                "{}: walk failed: {}",
+                path.display(),
+                parser.walk_error()
+            );
+            let version = parser.header().version;
+            match version {
+                0x1400_0004 => version_20_0_0_4 += 1,
+                0x0A02_0000 => version_10_2_0_0 += 1,
+                0x0A01_006A => version_10_1_0_106 += 1,
+                _ => other_versions += 1,
+            }
+            let legacy = version != 0x1400_0004;
+            if legacy {
+                legacy_files += 1;
+                assert!(
+                    parser.has_block_type("NiControllerSequence"),
+                    "{}: legacy .kf has no NiControllerSequence",
+                    path.display()
+                );
+                assert!(
+                    parser.parse_controller_sequence().is_some(),
+                    "{}: legacy NiControllerSequence did not decode",
+                    path.display()
+                );
+            }
+
+            let mut has_new_type = false;
+            if parser.has_block_type("NiBSplineCompFloatInterpolator") {
+                has_new_type = true;
+                type_files[0] += 1;
+                assert!(
+                    parser.parse_spline_comp_float_interpolator().is_some(),
+                    "{}: NiBSplineCompFloatInterpolator did not decode",
+                    path.display()
+                );
+            }
+            if parser.has_block_type("NiBoolInterpolator") {
+                has_new_type = true;
+                type_files[1] += 1;
+                assert!(
+                    parser.parse_bool_interpolator().is_some(),
+                    "{}: NiBoolInterpolator did not decode",
+                    path.display()
+                );
+            }
+            if parser.has_block_type("NiBoolData") {
+                has_new_type = true;
+                type_files[2] += 1;
+                let group = parser.parse_bool_data().unwrap_or_else(|| {
+                    panic!("{}: NiBoolData did not decode", path.display())
+                });
+                assert!(
+                    !group.keys.is_empty(),
+                    "{}: NiBoolData has no keys",
+                    path.display()
+                );
+                assert_eq!(group.interpolation, 5, "{}", path.display());
+            }
+            if parser.has_block_type("NiBSplineTransformInterpolator") {
+                has_new_type = true;
+                type_files[3] += 1;
+                assert!(
+                    parser.parse_spline_transform_interpolator().is_some(),
+                    "{}: NiBSplineTransformInterpolator did not decode",
+                    path.display()
+                );
+            }
+            if parser.has_block_type("NiPoint3Interpolator") {
+                has_new_type = true;
+                type_files[4] += 1;
+                assert!(
+                    parser.parse_point3_interpolator().is_some(),
+                    "{}: NiPoint3Interpolator did not decode",
+                    path.display()
+                );
+            }
+            if parser.has_block_type("NiPosData") {
+                has_new_type = true;
+                type_files[5] += 1;
+                let group = parser.parse_pos_data().unwrap_or_else(|| {
+                    panic!("{}: NiPosData did not decode", path.display())
+                });
+                assert!(!group.keys.is_empty(), "{}: NiPosData has no keys", path.display());
+                assert_eq!(group.interpolation, 2, "{}", path.display());
+            }
+            if has_new_type {
+                new_type_files += 1;
+            }
+            if legacy || has_new_type {
+                previously_failing += 1;
+                assert!(
+                    !(legacy && has_new_type),
+                    "{}: legacy version and new block type overlap",
+                    path.display()
+                );
+            }
+        }
+
+        eprintln!(
+            "retail KF corpus: files={} v20.0.0.4={} v10.2.0.0={} v10.1.0.106={} other={} \
+             new_type_files={} legacy_files={} previously_failing={} type_files={:?}",
+            files.len(),
+            version_20_0_0_4,
+            version_10_2_0_0,
+            version_10_1_0_106,
+            other_versions,
+            new_type_files,
+            legacy_files,
+            previously_failing,
+            type_files
+        );
+
+        if files.len() == 2457 {
+            assert_eq!(version_20_0_0_4, 2448);
+            assert_eq!(version_10_2_0_0, 8);
+            assert_eq!(version_10_1_0_106, 1);
+            assert_eq!(other_versions, 0);
+            assert_eq!(type_files, [207, 89, 17, 1, 3, 3]);
+            assert_eq!(new_type_files, 293);
+            assert_eq!(legacy_files, 9);
+            assert_eq!(previously_failing, 302);
+        }
+        assert!(
+            previously_failing > 0,
+            "no v1027 target files were exercised in {}",
+            root.display()
+        );
+    }
+
+    /// The independent Python walker (`tools/kf_walker.py --values`) and the
+    /// typed Rust readers agree on five representative files: the Bool /
+    /// Point3 / PosData cluster, the compact float spline, the transform
+    /// spline, and the two legacy sequence layouts.
+    #[test]
+    fn retail_kf_representative_values_match_walker() {
+        let Some(root) = retail_kf_root() else {
+            return;
+        };
+        let mut files = Vec::new();
+        collect_kf_files(&root, &mut files);
+        let full_corpus = files.len() == 2457;
+        let mut exercised = 0usize;
+
+        if let Some(path) = find_kf_by_suffix(&files, "creatures/wraith/death.kf") {
+            let mut parser = NifParser::new();
+            parser.parse_file(&path).expect("wraith/death.kf parses");
+            assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+            let interpolator = parser
+                .parse_bool_interpolator()
+                .expect("NiBoolInterpolator exists");
+            assert_eq!(interpolator.value, 1);
+            assert_eq!(interpolator.data_index, 20);
+            let bool_data = parser.parse_bool_data().expect("NiBoolData exists");
+            assert_eq!(bool_data.interpolation, 5);
+            assert_eq!(bool_data.keys.len(), 63);
+            assert_eq!(
+                bool_data.keys[0],
+                BoolKey {
+                    time: 0.0,
+                    value: 1
+                }
+            );
+            assert_eq!(bool_data.keys[1].value, 1);
+            assert!((bool_data.keys[1].time - 0.033333335).abs() < 1e-6);
+            let last = bool_data.keys.last().expect("keys are non-empty");
+            assert_eq!(last.value, 0);
+            assert!((last.time - 3.6666667).abs() < 1e-5);
+            let point3 = parser
+                .parse_point3_interpolator()
+                .expect("NiPoint3Interpolator exists");
+            assert_eq!(point3.value, Vector3::default());
+            assert_eq!(point3.data_index, 44);
+            let pos_data = parser.parse_pos_data().expect("NiPosData exists");
+            assert_eq!(pos_data.interpolation, 2);
+            assert_eq!(pos_data.keys.len(), 2);
+            assert_eq!(pos_data.keys[0].time, 0.0);
+            assert_eq!(pos_data.keys[0].value, Vector3::default());
+            assert_eq!(pos_data.keys[1].value, Vector3::default());
+            eprintln!(
+                "representative wraith/death.kf: bool_interp=({},{}) bool_data={}x{} \
+                 point3={:?}/{} pos_data={}x{}",
+                interpolator.value,
+                interpolator.data_index,
+                bool_data.keys.len(),
+                bool_data.interpolation,
+                point3.value,
+                point3.data_index,
+                pos_data.keys.len(),
+                pos_data.interpolation
+            );
+            exercised += 1;
+        }
+
+        if let Some(path) =
+            find_kf_by_suffix(&files, "creatures/bear/handtohandattackrightpower.kf")
+        {
+            let mut parser = NifParser::new();
+            parser
+                .parse_file(&path)
+                .expect("bear/handtohandattackrightpower.kf parses");
+            assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+            let spline = parser
+                .parse_spline_comp_float_interpolator()
+                .expect("NiBSplineCompFloatInterpolator exists");
+            assert_eq!(spline.start_time, 0.0);
+            assert!((spline.stop_time - 1.3333334).abs() < 1e-6);
+            assert_eq!(spline.spline_data_index, 4);
+            assert_eq!(spline.basis_data_index, 5);
+            assert_eq!(
+                spline.value.to_bits(),
+                (-1.343974316306879e20_f32).to_bits()
+            );
+            assert_eq!(spline.handle, 903);
+            assert!((spline.float_offset - 0.509523).abs() < 1e-6);
+            assert!((spline.float_half_range - 0.595617).abs() < 1e-6);
+            eprintln!(
+                "representative bear/handtohandattackrightpower.kf: spline=({:?},{:?}, \
+                 spline={}, basis={}, value={}, handle={}, offset={}, half={})",
+                spline.start_time,
+                spline.stop_time,
+                spline.spline_data_index,
+                spline.basis_data_index,
+                spline.value,
+                spline.handle,
+                spline.float_offset,
+                spline.float_half_range
+            );
+            exercised += 1;
+        }
+
+        if let Some(path) =
+            find_kf_by_suffix(&files, "creatures/baliwog/swimhandtohandattackbackpower.kf")
+        {
+            let mut parser = NifParser::new();
+            parser
+                .parse_file(&path)
+                .expect("baliwog/swimhandtohandattackbackpower.kf parses");
+            assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+            let spline = parser
+                .parse_spline_transform_interpolator()
+                .expect("NiBSplineTransformInterpolator exists");
+            assert_eq!(spline.start_time, 0.0);
+            assert!((spline.stop_time - 1.3333334).abs() < 1e-6);
+            assert_eq!(spline.spline_data_index, 6);
+            assert_eq!(spline.basis_data_index, 7);
+            assert_eq!(
+                spline.translation,
+                Vector3 {
+                    x: -f32::MAX,
+                    y: -f32::MAX,
+                    z: -f32::MAX,
+                }
+            );
+            assert_eq!(
+                spline.rotation,
+                Vector4 {
+                    x: -f32::MAX,
+                    y: -f32::MAX,
+                    z: -f32::MAX,
+                    w: -f32::MAX,
+                }
+            );
+            assert_eq!(spline.scale, -f32::MAX);
+            assert_eq!(spline.translation_handle, 0);
+            assert_eq!(spline.rotation_handle, 63);
+            assert_eq!(spline.scale_handle, 0xFFFF);
+            eprintln!(
+                "representative baliwog/swimhandtohandattackbackpower.kf: transform=({:?},{:?}, \
+                 spline={}, basis={}, handles=({},{},{}))",
+                spline.start_time,
+                spline.stop_time,
+                spline.spline_data_index,
+                spline.basis_data_index,
+                spline.translation_handle,
+                spline.rotation_handle,
+                spline.scale_handle
+            );
+            exercised += 1;
+        }
+
+        if let Some(path) = find_kf_by_suffix(&files, "creatures/deer/idleanims/graze.kf") {
+            let mut parser = NifParser::new();
+            parser.parse_file(&path).expect("deer graze.kf parses");
+            assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+            let sequence = parser
+                .parse_controller_sequence()
+                .expect("legacy 10.2 NiControllerSequence decodes");
+            assert_eq!(sequence.name, "SpecialIdle_Graze");
+            assert_eq!(sequence.target_name, "Bip01");
+            assert_eq!(sequence.controlled_blocks.len(), 40);
+            assert_eq!(sequence.phase, 0.0);
+            assert_eq!(sequence.start_time, 0.0);
+            assert!((sequence.stop_time - 3.3333335).abs() < 1e-6);
+            assert_eq!(sequence.frequency, 1.0);
+            assert!(sequence.is_loop);
+            let block = &sequence.controlled_blocks[0];
+            assert_eq!(block.interpolator_index, 1);
+            assert_eq!(block.controller_index, 0xFFFF_FFFF);
+            assert_eq!(block.priority, 34);
+            assert_eq!(block.string_palette_index, 2);
+            assert_eq!(
+                [
+                    block.node_name_offset,
+                    block.property_type_offset,
+                    block.controller_type_offset,
+                    block.controller_id_offset,
+                    block.interpolator_id_offset,
+                ],
+                [0, 0xFFFF_FFFF, 6, 0xFFFF_FFFF, 0xFFFF_FFFF]
+            );
+            eprintln!(
+                "representative deer/idleanims/graze.kf: name={} ncb={} accum={} stop={}",
+                sequence.name,
+                sequence.controlled_blocks.len(),
+                sequence.target_name,
+                sequence.stop_time
+            );
+            exercised += 1;
+        }
+
+        if let Some(path) = find_kf_by_suffix(&files, "creatures/sheep/idleanims/sleep.kf") {
+            let mut parser = NifParser::new();
+            parser.parse_file(&path).expect("sheep sleep.kf parses");
+            assert!(parser.are_blocks_walked(), "{}", parser.walk_error());
+            let sequence = parser
+                .parse_controller_sequence()
+                .expect("legacy 10.1.0.106 NiControllerSequence decodes");
+            assert_eq!(sequence.name, "SpecialIdle");
+            assert_eq!(sequence.target_name, "Bip01");
+            assert_eq!(sequence.controlled_blocks.len(), 45);
+            assert_eq!(sequence.phase, 0.0);
+            assert_eq!(sequence.start_time, 0.0);
+            assert_eq!(sequence.stop_time, 10.0);
+            assert_eq!(sequence.frequency, 1.0);
+            assert!(!sequence.is_loop);
+            let block = &sequence.controlled_blocks[0];
+            assert_eq!(block.interpolator_index, 1);
+            assert_eq!(block.controller_index, 0xFFFF_FFFF);
+            assert_eq!(block.priority, 0);
+            assert_eq!(block.string_palette_index, 0xFFFF_FFFF);
+            assert_eq!(
+                [
+                    block.node_name_offset,
+                    block.property_type_offset,
+                    block.controller_type_offset,
+                    block.controller_id_offset,
+                    block.interpolator_id_offset,
+                ],
+                [0xFFFF_FFFF; 5]
+            );
+            eprintln!(
+                "representative sheep/idleanims/sleep.kf: name={} ncb={} accum={} stop={}",
+                sequence.name,
+                sequence.controlled_blocks.len(),
+                sequence.target_name,
+                sequence.stop_time
+            );
+            exercised += 1;
+        }
+
+        if full_corpus {
+            assert_eq!(exercised, 5, "full corpus must exercise all five files");
+        } else {
+            assert!(
+                exercised >= 4,
+                "expected at least the four Oblivion representative files, got {exercised}"
+            );
+        }
     }
 
     #[test]

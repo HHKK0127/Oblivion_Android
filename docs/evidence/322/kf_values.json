@@ -1,0 +1,183 @@
+[
+  {
+    "blocks": 189,
+    "first": {
+      "NiBoolData": {
+        "count": 63,
+        "first_keys": [
+          [
+            0.0,
+            1
+          ],
+          [
+            0.033333,
+            1
+          ],
+          [
+            0.066667,
+            1
+          ]
+        ],
+        "interpolation": 5,
+        "last_key": [
+          3.666667,
+          0
+        ]
+      },
+      "NiBoolInterpolator": {
+        "data_index": 20,
+        "value": 1
+      },
+      "NiPoint3Interpolator": {
+        "data_index": 44,
+        "value": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "NiPosData": {
+        "count": 2,
+        "first_keys": [
+          [
+            0.0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            3.666667,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "interpolation": 2
+      }
+    },
+    "path": "/tmp/opencode/v1027_kf/Oblivion/meshes/meshes/creatures/wraith/death.kf",
+    "version": 335544324
+  },
+  {
+    "blocks": 43,
+    "first": {
+      "NiBSplineCompFloatInterpolator": {
+        "basis_data_index": 5,
+        "float_half_range": 0.595617,
+        "float_offset": 0.509523,
+        "handle": 903,
+        "spline_data_index": 4,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "value": -1.343974316306879e+20
+      }
+    },
+    "path": "/tmp/opencode/v1027_kf/Oblivion/meshes/meshes/creatures/bear/handtohandattackrightpower.kf",
+    "version": 335544324
+  },
+  {
+    "blocks": 70,
+    "first": {
+      "NiBSplineTransformInterpolator": {
+        "basis_data_index": 7,
+        "rotation": [
+          -3.4028234663852886e+38,
+          -3.4028234663852886e+38,
+          -3.4028234663852886e+38,
+          -3.4028234663852886e+38
+        ],
+        "rotation_handle": 63,
+        "scale": -3.4028234663852886e+38,
+        "scale_handle": 65535,
+        "spline_data_index": 6,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "translation": [
+          -3.4028234663852886e+38,
+          -3.4028234663852886e+38,
+          -3.4028234663852886e+38
+        ],
+        "translation_handle": 0
+      }
+    },
+    "path": "/tmp/opencode/v1027_kf/DLCShiveringIsles/meshes/meshes/creatures/baliwog/swimhandtohandattackbackpower.kf",
+    "version": 335544324
+  },
+  {
+    "blocks": 73,
+    "first": {
+      "NiControllerSequence": {
+        "array_grow_by": 1,
+        "controlled_block_count": 40,
+        "cycle_type": 0,
+        "first_controlled_block": {
+          "controller_index": 4294967295,
+          "interpolator_index": 1,
+          "offsets": [
+            0,
+            4294967295,
+            6,
+            4294967295,
+            4294967295
+          ],
+          "priority": 34,
+          "string_palette_index": 2
+        },
+        "frequency": 1.0,
+        "manager_index": 4294967295,
+        "name": "SpecialIdle_Graze",
+        "phase": 0.0,
+        "play_backwards": null,
+        "start_time": 0.0,
+        "stop_time": 3.333333,
+        "string_palette_index": 2,
+        "target_name": "Bip01",
+        "text_key_block": 72,
+        "weight": 1.0
+      }
+    },
+    "path": "/tmp/opencode/v1027_kf/Oblivion/meshes/meshes/creatures/deer/idleanims/graze.kf",
+    "version": 167903232
+  },
+  {
+    "blocks": 86,
+    "first": {
+      "NiControllerSequence": {
+        "array_grow_by": 1,
+        "controlled_block_count": 45,
+        "cycle_type": 2,
+        "first_controlled_block": {
+          "blend_index": 65535,
+          "blend_interpolator_index": 4294967295,
+          "controller_index": 4294967295,
+          "interpolator_index": 1,
+          "legacy_strings": [
+            "Bip01",
+            "",
+            "NiTransformController",
+            "",
+            ""
+          ],
+          "priority": 0
+        },
+        "frequency": 1.0,
+        "manager_index": 4294967295,
+        "name": "SpecialIdle",
+        "phase": 0.0,
+        "play_backwards": 0,
+        "start_time": 0.0,
+        "stop_time": 10.0,
+        "string_palette_index": null,
+        "target_name": "Bip01",
+        "text_key_block": 85,
+        "weight": 1.0
+      }
+    },
+    "path": "/tmp/opencode/v1027_kf/Oblivion/meshes/meshes/creatures/sheep/idleanims/sleep.kf",
+    "version": 167837802
+  }
+]

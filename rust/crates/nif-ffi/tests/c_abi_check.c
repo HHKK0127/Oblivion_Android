@@ -416,6 +416,11 @@ static void check_animation_abi(void)
     nif_keyframe_data keyframe;
     nif_float_key_group float_group;
     nif_vector3_key_group pos_group;
+    nif_bool_interpolator bool_interp;
+    nif_bool_key_group bool_group;
+    nif_point3_interpolator point3_interp;
+    nif_bspline_transform_interpolator bspline_transform;
+    nif_bspline_comp_float_interpolator bspline_comp_float;
 
     CHECK(handle != NULL);
 
@@ -448,6 +453,19 @@ static void check_animation_abi(void)
     CHECK(sizeof(nif_float_key) == 28);
     CHECK(sizeof(nif_vector3_key) == 52);
     CHECK(sizeof(nif_quaternion_key) == 32);
+    CHECK(sizeof(nif_bool_key) == 8);
+    CHECK(offsetof(nif_bool_key, value) == 4);
+    CHECK(sizeof(nif_bool_interpolator) == 8);
+    CHECK(offsetof(nif_bool_interpolator, data_index) == 4);
+    CHECK(sizeof(nif_point3_interpolator) == 16);
+    CHECK(offsetof(nif_point3_interpolator, data_index) == 12);
+    CHECK(sizeof(nif_bspline_transform_interpolator) == 60);
+    CHECK(sizeof(nif_bspline_comp_float_interpolator) == 32);
+#if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
+    CHECK(sizeof(nif_bool_key_group) == 16);
+#else
+    CHECK(sizeof(nif_bool_key_group) == 12);
+#endif
 
     /* NULL and misaligned out-records are rejected before anything is read. */
     CHECK(nif_parse_controller_manager(handle, NULL) == NIF_ERROR_INVALID_ARGUMENT);
@@ -467,6 +485,29 @@ static void check_animation_abi(void)
     CHECK(nif_parse_pos_data(
               handle, (nif_vector3_key_group *)((char *)&pos_group + 1)) ==
           NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bool_interpolator(handle, NULL) == NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bool_interpolator(
+              handle, (nif_bool_interpolator *)((char *)&bool_interp + 1)) ==
+          NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bool_data(handle, NULL) == NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bool_data(
+              handle, (nif_bool_key_group *)((char *)&bool_group + 1)) ==
+          NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_point3_interpolator(handle, NULL) == NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_point3_interpolator(
+              handle, (nif_point3_interpolator *)((char *)&point3_interp + 1)) ==
+          NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bspline_transform_interpolator(handle, NULL) ==
+          NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bspline_transform_interpolator(
+              handle, (nif_bspline_transform_interpolator *)((char *)&bspline_transform + 1)) ==
+          NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bspline_comp_float_interpolator(handle, NULL) ==
+          NIF_ERROR_INVALID_ARGUMENT);
+    CHECK(nif_parse_bspline_comp_float_interpolator(
+              handle,
+              (nif_bspline_comp_float_interpolator *)((char *)&bspline_comp_float + 1)) ==
+          NIF_ERROR_INVALID_ARGUMENT);
 
     /* The fixture carries no animation blocks. */
     CHECK(nif_parse_controller_manager(handle, &manager) == NIF_ERROR_NO_BLOCK);
@@ -474,6 +515,13 @@ static void check_animation_abi(void)
     CHECK(nif_parse_keyframe_data(handle, &keyframe) == NIF_ERROR_NO_BLOCK);
     CHECK(nif_parse_float_data(handle, &float_group) == NIF_ERROR_NO_BLOCK);
     CHECK(nif_parse_pos_data(handle, &pos_group) == NIF_ERROR_NO_BLOCK);
+    CHECK(nif_parse_bool_interpolator(handle, &bool_interp) == NIF_ERROR_NO_BLOCK);
+    CHECK(nif_parse_bool_data(handle, &bool_group) == NIF_ERROR_NO_BLOCK);
+    CHECK(nif_parse_point3_interpolator(handle, &point3_interp) == NIF_ERROR_NO_BLOCK);
+    CHECK(nif_parse_bspline_transform_interpolator(handle, &bspline_transform) ==
+          NIF_ERROR_NO_BLOCK);
+    CHECK(nif_parse_bspline_comp_float_interpolator(handle, &bspline_comp_float) ==
+          NIF_ERROR_NO_BLOCK);
     CHECK(nif_last_error(handle)[0] != '\0');
 
     nif_destroy(handle);

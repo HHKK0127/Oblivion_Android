@@ -21,7 +21,10 @@ use std::mem::{offset_of, size_of};
 
 use crate::header::Header;
 use crate::reader::Reader;
-use crate::walk::{block_body_prefix, locate_block, WalkState};
+use crate::walk::{
+    block_body_prefix, locate_block, WalkState, VERSION_10_1_0_106, VERSION_10_1_0_110,
+    VERSION_10_1_0_113, VERSION_10_4_0_1, VERSION_20_1_0_0,
+};
 use crate::{Matrix3x3, Node, Transform, Vector3, Vector4};
 
 // The C ABI points at these two directly, so their layouts are part of the
@@ -1480,14 +1483,22 @@ impl<'a> BlockReader<'a> {
     ) -> Option<ControllerSequence> {
         let offset = self.locate(index)?;
         self.r.set_pos(offset);
+        let version = self.header.version;
 
-        // NiControllerSequence layout (version 20.0.0.4):
+        // The nine legacy .kf files v1027 measured are 10.2.0.0 and
+        // 10.1.0.106. The older NiSequence layout (< 10.1.0.106) is not part
+        // of that set and is left unread rather than guessed from other
+        // versions' defaults.
+        if version < VERSION_10_1_0_106 {
+            return None;
+        }
+
+        // NiControllerSequence layout:
         //   Name:SizedString | Num Controlled Blocks | Array Grow By |
         //   ControlledBlocks[N] | Weight | Text Keys | Cycle Type | Frequency |
-        //   Start Time | Stop Time | Manager | Accum Root Name | String Palette.
-        // Play Backwards only exists in 10.1.0.106 and Phase only up to
-        // 10.4.0.1, so neither is present here — as in the original, which
-        // reads the 20.0.0.4 layout unconditionally.
+        //   [Phase, 10.1.0.106..=10.4.0.1] | Start Time | Stop Time |
+        //   [Play Backwards, 10.1.0.106 only] | Manager | Accum Root Name |
+        //   [String Palette, 10.1.0.113..=20.1.0.0].
         let name = self.r.string().ok()?;
         let num_controlled_blocks = self.r.u32();
         self.r.skip(4); // Array Grow By
@@ -1501,16 +1512,49 @@ impl<'a> BlockReader<'a> {
 
         let mut controlled_blocks = Vec::with_capacity(num_controlled_blocks as usize);
         for _ in 0..num_controlled_blocks {
+            let interpolator_index = self.r.u32();
+            let controller_index = self.r.u32();
+            if version <= VERSION_10_1_0_110 {
+                self.r.u32(); // Blend Interpolator
+                self.r.u16(); // Blend Index
+            }
+            let priority = self.r.u8();
+            let (string_palette_index, offsets) = if version <= VERSION_10_1_0_113 {
+                // 10.1.0.106 and 10.1.0.x store five literal SizedStrings here.
+                // They are consumed to stay aligned; the offset fields do not
+                // exist in that layout and carry the no-offset sentinel.
+                for _ in 0..5 {
+                    self.r.string().ok()?;
+                }
+                (0xFFFF_FFFF, [0xFFFF_FFFF; 5])
+            } else if version <= VERSION_20_1_0_0 {
+                let palette = self.r.u32();
+                let offsets = [
+                    self.r.u32(),
+                    self.r.u32(),
+                    self.r.u32(),
+                    self.r.u32(),
+                    self.r.u32(),
+                ];
+                (palette, offsets)
+            } else {
+                // 20.1.0.1+ stores the five strings again; not in the shipped
+                // .kf corpus, mirrored from walk.rs.
+                for _ in 0..5 {
+                    self.r.string().ok()?;
+                }
+                (0xFFFF_FFFF, [0xFFFF_FFFF; 5])
+            };
             let mut block = KeyframeController {
-                interpolator_index: self.r.u32(),
-                controller_index: self.r.u32(),
-                priority: self.r.u8(),
-                string_palette_index: self.r.u32(),
-                node_name_offset: self.r.u32(),
-                property_type_offset: self.r.u32(),
-                controller_type_offset: self.r.u32(),
-                controller_id_offset: self.r.u32(),
-                interpolator_id_offset: self.r.u32(),
+                interpolator_index,
+                controller_index,
+                priority,
+                string_palette_index,
+                node_name_offset: offsets[0],
+                property_type_offset: offsets[1],
+                controller_type_offset: offsets[2],
+                controller_id_offset: offsets[3],
+                interpolator_id_offset: offsets[4],
                 ..KeyframeController::default()
             };
             // AnimationPlayer consumes keyframeDataIndex as an index into the
@@ -1525,11 +1569,21 @@ impl<'a> BlockReader<'a> {
         let text_key_block = self.r.u32();
         let cycle_type = self.r.u32();
         let frequency = self.r.f32();
+        let phase = if (VERSION_10_1_0_106..=VERSION_10_4_0_1).contains(&version) {
+            self.r.f32()
+        } else {
+            0.0
+        };
         let start_time = self.r.f32();
         let stop_time = self.r.f32();
+        if version == VERSION_10_1_0_106 {
+            self.r.u8(); // Play Backwards
+        }
         let controller_manager_index = self.r.u32();
         let target_name = self.r.string().ok()?;
-        let _string_palette = self.r.u32();
+        if (VERSION_10_1_0_113..=VERSION_20_1_0_0).contains(&version) {
+            self.r.u32(); // String Palette
+        }
         if self.r.has_error() {
             return None;
         }
@@ -1553,7 +1607,7 @@ impl<'a> BlockReader<'a> {
             target_name,
             duration: stop_time - start_time,
             frequency,
-            phase: 0.0, // Phase is absent in 20.0.0.4
+            phase,
             start_time,
             stop_time,
             is_loop: cycle_type == 0,
@@ -1623,6 +1677,129 @@ impl<'a> BlockReader<'a> {
     pub(crate) fn parse_pos_data(&mut self) -> Option<Vector3KeyGroup> {
         self.seek_to_block_of_type("NiPosData")?;
         self.read_vector3_key_group()
+    }
+
+    /// The first `NiBoolInterpolator` block: `Value` (bool byte) | `Data` ref.
+    pub(crate) fn parse_bool_interpolator(&mut self) -> Option<BoolInterpolator> {
+        self.seek_to_block_of_type("NiBoolInterpolator")?;
+        let value = self.r.u8();
+        let data_index = self.r.u32();
+        if self.r.has_error() {
+            return None;
+        }
+        Some(BoolInterpolator { value, data_index })
+    }
+
+    /// The first `NiBoolData` block: one byte KeyGroup. The walker measures
+    /// the same head plus a 5-byte key (time + bool byte), with interpolation
+    /// 2 appending two byte tangents and 3 the 12-byte TBC triple.
+    pub(crate) fn parse_bool_data(&mut self) -> Option<BoolKeyGroup> {
+        self.seek_to_block_of_type("NiBoolData")?;
+        let (num_keys, interpolation) = self.read_key_group_head()?;
+        let stride = 5 + usize::from(interpolation == 2) * 2 + usize::from(interpolation == 3) * 12;
+        if !self.keys_fit(num_keys, stride) {
+            return None;
+        }
+        let mut keys = Vec::with_capacity(num_keys as usize);
+        for _ in 0..num_keys {
+            let time = self.r.f32();
+            let value = self.r.u8();
+            if interpolation == 2 {
+                self.r.skip(2); // forward/backward byte tangents
+            }
+            if interpolation == 3 {
+                self.r.skip(12); // TBC triple
+            }
+            keys.push(BoolKey { time, value });
+        }
+        if self.r.has_error() {
+            return None;
+        }
+        Some(BoolKeyGroup {
+            interpolation,
+            keys,
+        })
+    }
+
+    /// The first `NiPoint3Interpolator` block: `Value` vec3 | `Data` ref.
+    pub(crate) fn parse_point3_interpolator(&mut self) -> Option<Point3Interpolator> {
+        self.seek_to_block_of_type("NiPoint3Interpolator")?;
+        let value = self.vector3();
+        let data_index = self.r.u32();
+        if self.r.has_error() {
+            return None;
+        }
+        Some(Point3Interpolator { value, data_index })
+    }
+
+    /// The first `NiBSplineTransformInterpolator` block: the four
+    /// `NiBSplineInterpolator` fields, the NiQuatTransform pose, and the
+    /// translation / rotation / scale handles (60 bytes total).
+    pub(crate) fn parse_spline_transform_interpolator(
+        &mut self,
+    ) -> Option<BSplineTransformInterpolator> {
+        self.seek_to_block_of_type("NiBSplineTransformInterpolator")?;
+        let start_time = self.r.f32();
+        let stop_time = self.r.f32();
+        let spline_data_index = self.r.u32();
+        let basis_data_index = self.r.u32();
+        let translation = self.vector3();
+        let rotation = Vector4 {
+            x: self.r.f32(),
+            y: self.r.f32(),
+            z: self.r.f32(),
+            w: self.r.f32(),
+        };
+        let scale = self.r.f32();
+        let translation_handle = self.r.u32();
+        let rotation_handle = self.r.u32();
+        let scale_handle = self.r.u32();
+        if self.r.has_error() {
+            return None;
+        }
+        Some(BSplineTransformInterpolator {
+            start_time,
+            stop_time,
+            spline_data_index,
+            basis_data_index,
+            translation,
+            rotation,
+            scale,
+            translation_handle,
+            rotation_handle,
+            scale_handle,
+        })
+    }
+
+    /// The first `NiBSplineCompFloatInterpolator` block: the four
+    /// `NiBSplineInterpolator` fields, the float value/handle, and the compact
+    /// offset / half-range pair (32 bytes total). This is layout only; the
+    /// compact-to-float curve evaluation is not part of the decoder.
+    pub(crate) fn parse_spline_comp_float_interpolator(
+        &mut self,
+    ) -> Option<BSplineCompFloatInterpolator> {
+        self.seek_to_block_of_type("NiBSplineCompFloatInterpolator")?;
+        let start_time = self.r.f32();
+        let stop_time = self.r.f32();
+        let spline_data_index = self.r.u32();
+        let basis_data_index = self.r.u32();
+        let value = self.r.f32();
+        let handle = self.r.u32();
+        let float_offset = self.r.f32();
+        let float_half_range = self.r.f32();
+        if self.r.has_error() {
+            return None;
+        }
+        Some(BSplineCompFloatInterpolator {
+            start_time,
+            stop_time,
+            spline_data_index,
+            basis_data_index,
+            value,
+            handle,
+            float_offset,
+            float_half_range,
+        })
     }
 
     /// The keyframe data block at `index`, field for field against the
@@ -2112,6 +2289,85 @@ pub struct FloatKeyGroup {
 pub struct Vector3KeyGroup {
     pub interpolation: u32,
     pub keys: Vec<Vector3Key>,
+}
+
+/// One key of a `NiBoolData` byte channel: time plus the on-disk bool byte.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct BoolKey {
+    pub time: f32,
+    pub value: u8,
+}
+
+/// One byte KeyGroup: a `NiBoolData` body. Interpolation 5 is the step
+/// function (`CONST_KEY`) the shipped visibility tracks use.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct BoolKeyGroup {
+    pub interpolation: u32,
+    pub keys: Vec<BoolKey>,
+}
+
+/// One `NiBoolInterpolator` block: the pose value and its `NiBoolData` ref.
+/// A ref of `0xFFFF_FFFF` means no data block.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct BoolInterpolator {
+    pub value: u8,
+    pub data_index: u32,
+}
+
+/// One `NiPoint3Interpolator` block: the pose vector and its `NiPosData` ref.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Point3Interpolator {
+    pub value: Vector3,
+    pub data_index: u32,
+}
+
+/// One `NiBSplineTransformInterpolator` block: the spline/basis refs, the
+/// stored `NiQuatTransform`, and the translation / rotation / scale handles.
+/// Curve evaluation is deliberately not part of this decode.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BSplineTransformInterpolator {
+    pub start_time: f32,
+    pub stop_time: f32,
+    pub spline_data_index: u32,
+    pub basis_data_index: u32,
+    pub translation: Vector3,
+    pub rotation: Vector4,
+    pub scale: f32,
+    pub translation_handle: u32,
+    pub rotation_handle: u32,
+    pub scale_handle: u32,
+}
+
+impl Default for BSplineTransformInterpolator {
+    fn default() -> Self {
+        Self {
+            start_time: 0.0,
+            stop_time: 0.0,
+            spline_data_index: 0,
+            basis_data_index: 0,
+            translation: Vector3::default(),
+            rotation: Vector4::default(),
+            scale: 1.0,
+            translation_handle: 0,
+            rotation_handle: 0,
+            scale_handle: 0,
+        }
+    }
+}
+
+/// One `NiBSplineCompFloatInterpolator` block: the spline/basis refs, the
+/// float value / handle, and the compact offset and half range. Curve
+/// evaluation is deliberately not part of this decode.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct BSplineCompFloatInterpolator {
+    pub start_time: f32,
+    pub stop_time: f32,
+    pub spline_data_index: u32,
+    pub basis_data_index: u32,
+    pub value: f32,
+    pub handle: u32,
+    pub float_offset: f32,
+    pub float_half_range: f32,
 }
 
 /// One parsed keyframe data block — `NiKeyframeData` on the .nif streams,

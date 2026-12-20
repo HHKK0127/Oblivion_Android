@@ -608,9 +608,94 @@ pub struct NifKeyframeData {
     pub scales: NifFloatKeyGroup,
 }
 
+/// One key of a `NiBoolData` byte channel: time plus the on-disk bool byte.
+/// 8 bytes on both pointer widths (3 bytes of padding after the value).
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifBoolKey {
+    pub time: f32,
+    pub value: u8,
+}
+
+/// A byte KeyGroup (`NiBoolData`): interpolation + keys. The keys pointer
+/// borrows from the handle; a zero count makes it meaningless.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifBoolKeyGroup {
+    pub interpolation: u32,
+    pub key_count: u32,
+    pub keys: *const NifBoolKey,
+}
+
+/// The first `NiBoolInterpolator` block: pose value byte and data ref.
+/// `data_index == 0xFFFF_FFFF` means no data block.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifBoolInterpolator {
+    pub value: u8,
+    pub data_index: u32,
+}
+
+/// The first `NiPoint3Interpolator` block: pose vector and `NiPosData` ref.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifPoint3Interpolator {
+    pub value: [f32; 3],
+    pub data_index: u32,
+}
+
+/// The first `NiBSplineTransformInterpolator` block: spline/basis refs, the
+/// stored `NiQuatTransform` and the three handles. Layout only; no B-spline
+/// evaluation. 60 bytes.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifBSplineTransformInterpolator {
+    pub start_time: f32,
+    pub stop_time: f32,
+    pub spline_data_index: u32,
+    pub basis_data_index: u32,
+    pub translation: [f32; 3],
+    pub rotation: [f32; 4],
+    pub scale: f32,
+    pub translation_handle: u32,
+    pub rotation_handle: u32,
+    pub scale_handle: u32,
+}
+
+/// The first `NiBSplineCompFloatInterpolator` block: spline/basis refs,
+/// value/handle and the compact offset / half range. Layout only; no B-spline
+/// evaluation. 32 bytes.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifBSplineCompFloatInterpolator {
+    pub start_time: f32,
+    pub stop_time: f32,
+    pub spline_data_index: u32,
+    pub basis_data_index: u32,
+    pub value: f32,
+    pub handle: u32,
+    pub float_offset: f32,
+    pub float_half_range: f32,
+}
+
 const _: () = assert!(size_of::<NifFloatKey>() == 28);
 const _: () = assert!(size_of::<NifVector3Key>() == 52);
 const _: () = assert!(size_of::<NifQuaternionKey>() == 32);
+const _: () = assert!(size_of::<NifBoolKey>() == 8);
+const _: () = assert!(offset_of!(NifBoolKey, value) == 4);
+const _: () = assert!(
+    size_of::<NifBoolKeyGroup>()
+        == match size_of::<*const u8>() {
+            8 => 16,
+            _ => 12,
+        }
+);
+const _: () = assert!(size_of::<NifBoolInterpolator>() == 8);
+const _: () = assert!(offset_of!(NifBoolInterpolator, data_index) == 4);
+const _: () = assert!(size_of::<NifPoint3Interpolator>() == 16);
+const _: () = assert!(offset_of!(NifPoint3Interpolator, data_index) == 12);
+const _: () = assert!(size_of::<NifBSplineTransformInterpolator>() == 60);
+const _: () = assert!(size_of::<NifBSplineCompFloatInterpolator>() == 32);
 const _: () = assert!(
     size_of::<NifFloatKeyGroup>()
         == match size_of::<*const u8>() {
@@ -679,6 +764,9 @@ pub struct Handle {
     /// other's pointers.
     float_data_keys: Vec<NifFloatKey>,
     pos_data_keys: Vec<NifVector3Key>,
+    /// POD mirror of the last `NiBoolData` body, separate from the keyframe
+    /// arena for the same reason.
+    bool_data_keys: Vec<NifBoolKey>,
 }
 
 /// Marker written into a live handle, so a stale or wrong pointer fails the
@@ -990,6 +1078,7 @@ pub extern "C" fn nif_create() -> *mut Handle {
             keyframe_vector3_keys: Vec::new(),
             float_data_keys: Vec::new(),
             pos_data_keys: Vec::new(),
+            bool_data_keys: Vec::new(),
         });
         Box::into_raw(handle)
     })
@@ -1916,6 +2005,182 @@ pub unsafe extern "C" fn nif_parse_pos_data(
         };
         borrowed.pos_data_keys = keys;
         *out = record;
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the first `NiBoolInterpolator` block of the file: the
+/// pose value byte and its `NiBoolData` ref.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_bool_interpolator(
+    handle: *mut Handle,
+    out: *mut NifBoolInterpolator,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "bool interpolator") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_bool_interpolator() {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiBoolInterpolator"),
+        };
+        *out = NifBoolInterpolator {
+            value: parsed.value,
+            data_index: parsed.data_index,
+        };
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the first `NiBoolData` block of the file: one byte
+/// KeyGroup. The keys pointer borrows from the handle, so a caller copies
+/// before parsing again; a zero count makes it meaningless.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_bool_data(
+    handle: *mut Handle,
+    out: *mut NifBoolKeyGroup,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "bool data") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_bool_data() {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiBoolData"),
+        };
+        let keys: Vec<NifBoolKey> = parsed
+            .keys
+            .iter()
+            .map(|key| NifBoolKey {
+                time: key.time,
+                value: key.value,
+            })
+            .collect();
+        let record = NifBoolKeyGroup {
+            interpolation: parsed.interpolation,
+            key_count: keys.len() as u32,
+            keys: keys.as_ptr(),
+        };
+        borrowed.bool_data_keys = keys;
+        *out = record;
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the first `NiPoint3Interpolator` block of the file: the
+/// pose vector and its `NiPosData` ref.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_point3_interpolator(
+    handle: *mut Handle,
+    out: *mut NifPoint3Interpolator,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "point3 interpolator") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_point3_interpolator() {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiPoint3Interpolator"),
+        };
+        *out = NifPoint3Interpolator {
+            value: [parsed.value.x, parsed.value.y, parsed.value.z],
+            data_index: parsed.data_index,
+        };
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the first `NiBSplineTransformInterpolator` block of the
+/// file. Layout only: the stored pose and handles, no B-spline evaluation.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_bspline_transform_interpolator(
+    handle: *mut Handle,
+    out: *mut NifBSplineTransformInterpolator,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "bspline transform interpolator") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_spline_transform_interpolator() {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiBSplineTransformInterpolator"),
+        };
+        *out = NifBSplineTransformInterpolator {
+            start_time: parsed.start_time,
+            stop_time: parsed.stop_time,
+            spline_data_index: parsed.spline_data_index,
+            basis_data_index: parsed.basis_data_index,
+            translation: [
+                parsed.translation.x,
+                parsed.translation.y,
+                parsed.translation.z,
+            ],
+            rotation: [
+                parsed.rotation.x,
+                parsed.rotation.y,
+                parsed.rotation.z,
+                parsed.rotation.w,
+            ],
+            scale: parsed.scale,
+            translation_handle: parsed.translation_handle,
+            rotation_handle: parsed.rotation_handle,
+            scale_handle: parsed.scale_handle,
+        };
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the first `NiBSplineCompFloatInterpolator` block of the
+/// file. Layout only: the stored value/handle/compact range, no B-spline
+/// evaluation.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_bspline_comp_float_interpolator(
+    handle: *mut Handle,
+    out: *mut NifBSplineCompFloatInterpolator,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "bspline comp float interpolator") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_spline_comp_float_interpolator() {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiBSplineCompFloatInterpolator"),
+        };
+        *out = NifBSplineCompFloatInterpolator {
+            start_time: parsed.start_time,
+            stop_time: parsed.stop_time,
+            spline_data_index: parsed.spline_data_index,
+            basis_data_index: parsed.basis_data_index,
+            value: parsed.value,
+            handle: parsed.handle,
+            float_offset: parsed.float_offset,
+            float_half_range: parsed.float_half_range,
+        };
         succeed(borrowed)
     })
 }

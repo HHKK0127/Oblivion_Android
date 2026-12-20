@@ -1,0 +1,1 @@
+nif-ffi C ABI check: all assertions passed

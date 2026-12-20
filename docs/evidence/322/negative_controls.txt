@@ -1,0 +1,34 @@
+=== Python walker negative controls and restore ===
+=== negative control A: drop NiBoolInterpolator (Python walker) ===
+exit=1
+mode=full files=2457 ok=2368 fail=89
+  unsupported_type:NiBoolInterpolator 89
+=== restored after A ===
+exit=0
+mode=full files=2457 ok=2457 fail=0
+=== negative control B: force 20.0.0.4 layout / drop legacy version branch (Python walker) ===
+exit=1
+mode=full files=2457 ok=2448 fail=9
+  eof:NiControllerSequence 9
+=== restored after B ===
+exit=0
+mode=full files=2457 ok=2457 fail=0
+
+=== Rust host negative control A: drop NiBoolInterpolator walk arm ===
+test tests::retail_kf_expansion_walks_all_and_decodes_every_new_type ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.02s
+thread 'tests::retail_kf_expansion_walks_all_and_decodes_every_new_type' (463210) panicked at crates/nif-core/src/lib.rs:3531:13:
+/tmp/opencode/v1027_kf/DLCShiveringIsles/meshes/meshes/characters/_male/idleanims/ascension.kf: walk failed: cannot measure block 102 (NiBoolInterpolator)
+
+=== Rust host negative control B: typed sequence version fixed to 20.0.0.4 ===
+test tests::retail_kf_expansion_walks_all_and_decodes_every_new_type ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.30s
+thread 'tests::retail_kf_expansion_walks_all_and_decodes_every_new_type' (463797) panicked at crates/nif-core/src/lib.rs:3552:17:
+/tmp/opencode/v1027_kf/Oblivion/meshes/meshes/creatures/boxtest/idle.kf: legacy NiControllerSequence did not decode
+
+=== Restored after negative controls (single targeted test) ===
+
+running 1 test
+test tests::retail_kf_expansion_walks_all_and_decodes_every_new_type ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.49s

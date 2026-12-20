@@ -546,6 +546,66 @@ typedef struct nif_keyframe_data {
     nif_float_key_group scales;
 } nif_keyframe_data;
 
+/* One key of a NiBoolData byte channel: time plus the on-disk bool byte.
+ * 8 bytes on both pointer widths (3 bytes of padding after the value). */
+typedef struct nif_bool_key {
+    float time;
+    uint8_t value;
+} nif_bool_key;
+
+/* A byte KeyGroup (NiBoolData): interpolation + keys. The keys pointer
+ * borrows from the handle; a zero count makes it meaningless. 16 bytes on
+ * 64-bit, 12 on 32-bit. */
+typedef struct nif_bool_key_group {
+    uint32_t interpolation;
+    uint32_t key_count;
+    const nif_bool_key *keys;
+} nif_bool_key_group;
+
+/* The first NiBoolInterpolator block: pose value byte and data ref.
+ * data_index == 0xFFFFFFFF means no data block. 8 bytes. */
+typedef struct nif_bool_interpolator {
+    uint8_t value;
+    uint32_t data_index;
+} nif_bool_interpolator;
+
+/* The first NiPoint3Interpolator block: pose vector and NiPosData ref.
+ * 16 bytes. */
+typedef struct nif_point3_interpolator {
+    float value[3];
+    uint32_t data_index;
+} nif_point3_interpolator;
+
+/* The first NiBSplineTransformInterpolator block: spline/basis refs, the
+ * stored NiQuatTransform and the three handles. Layout only; no B-spline
+ * evaluation. 60 bytes. */
+typedef struct nif_bspline_transform_interpolator {
+    float start_time;
+    float stop_time;
+    uint32_t spline_data_index;
+    uint32_t basis_data_index;
+    float translation[3];
+    float rotation[4];
+    float scale;
+    uint32_t translation_handle;
+    uint32_t rotation_handle;
+    uint32_t scale_handle;
+} nif_bspline_transform_interpolator;
+
+/* The first NiBSplineCompFloatInterpolator block: spline/basis refs,
+ * value/handle and the compact offset / half range. Layout only; no B-spline
+ * evaluation. 32 bytes. */
+typedef struct nif_bspline_comp_float_interpolator {
+    float start_time;
+    float stop_time;
+    uint32_t spline_data_index;
+    uint32_t basis_data_index;
+    float value;
+    uint32_t handle;
+    float float_offset;
+    float float_half_range;
+} nif_bspline_comp_float_interpolator;
+
 /* Animation layout checks against the Rust definitions. */
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
 NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key) == 16, nif_ffi_text_key_size);
@@ -568,6 +628,19 @@ NIF_FFI_STATIC_ASSERT(offsetof(nif_keyframe_data, rotation_keys) == 16,
                       nif_ffi_keyframe_rotation_keys_offset);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_keyframe_data, translations) == 72,
                       nif_ffi_keyframe_translations_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bool_key) == 8, nif_ffi_bool_key_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_bool_key, value) == 4, nif_ffi_bool_key_value_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bool_key_group) == 16, nif_ffi_bool_group_size);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bool_interpolator) == 8, nif_ffi_bool_interp_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_bool_interpolator, data_index) == 4,
+                      nif_ffi_bool_interp_data_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_point3_interpolator) == 16, nif_ffi_point3_interp_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_point3_interpolator, data_index) == 12,
+                      nif_ffi_point3_interp_data_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bspline_transform_interpolator) == 60,
+                      nif_ffi_bspline_transform_interp_size);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bspline_comp_float_interpolator) == 32,
+                      nif_ffi_bspline_comp_float_interp_size);
 #else
 NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key) == 8, nif_ffi_text_key_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key, value) == 4, nif_ffi_text_key_value_offset);
@@ -589,6 +662,19 @@ NIF_FFI_STATIC_ASSERT(offsetof(nif_keyframe_data, rotation_keys) == 12,
                       nif_ffi_keyframe_rotation_keys_offset);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_keyframe_data, translations) == 52,
                       nif_ffi_keyframe_translations_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bool_key) == 8, nif_ffi_bool_key_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_bool_key, value) == 4, nif_ffi_bool_key_value_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bool_key_group) == 12, nif_ffi_bool_group_size);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bool_interpolator) == 8, nif_ffi_bool_interp_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_bool_interpolator, data_index) == 4,
+                      nif_ffi_bool_interp_data_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_point3_interpolator) == 16, nif_ffi_point3_interp_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_point3_interpolator, data_index) == 12,
+                      nif_ffi_point3_interp_data_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bspline_transform_interpolator) == 60,
+                      nif_ffi_bspline_transform_interp_size);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bspline_comp_float_interpolator) == 32,
+                      nif_ffi_bspline_comp_float_interp_size);
 #endif
 
 /* Fills `out` with the first NiControllerManager of the file, or
@@ -620,6 +706,28 @@ int nif_parse_float_data(void *handle, nif_float_key_group *out);
 /* Fills `out` with the first NiPosData block of the file — the same rules as
  * nif_parse_float_data, with a 12-byte value per key. */
 int nif_parse_pos_data(void *handle, nif_vector3_key_group *out);
+
+/* Fills `out` with the first NiBoolInterpolator block of the file, or
+ * NIF_ERROR_NO_BLOCK when none is readable. */
+int nif_parse_bool_interpolator(void *handle, nif_bool_interpolator *out);
+
+/* Fills `out` with the first NiBoolData block of the file: a byte KeyGroup.
+ * Its keys pointer borrows from the handle under the same rules as
+ * nif_parse_float_data. */
+int nif_parse_bool_data(void *handle, nif_bool_key_group *out);
+
+/* Fills `out` with the first NiPoint3Interpolator block of the file. */
+int nif_parse_point3_interpolator(void *handle, nif_point3_interpolator *out);
+
+/* Fills `out` with the first NiBSplineTransformInterpolator block of the
+ * file. Layout only; no B-spline evaluation. */
+int nif_parse_bspline_transform_interpolator(
+    void *handle, nif_bspline_transform_interpolator *out);
+
+/* Fills `out` with the first NiBSplineCompFloatInterpolator block of the
+ * file. Layout only; no B-spline evaluation. */
+int nif_parse_bspline_comp_float_interpolator(
+    void *handle, nif_bspline_comp_float_interpolator *out);
 
 /* ---------------------------------------------------------------------------
  * Scene nodes and header

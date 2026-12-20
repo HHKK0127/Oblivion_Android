@@ -26,14 +26,14 @@ const MAX_SPLINE_CONTROL_POINTS: u32 = 1 << 20;
 // animations are 20.0.0.4, but the shipped archives still carry a handful of
 // legacy 10.1.0.106 / 10.2.0.0 creature idle files whose sequence and
 // controlled block records differ in exactly these ranges.
-const VERSION_10_1_0_104: u32 = 0x0A01_0068;
-const VERSION_10_1_0_106: u32 = 0x0A01_006A;
-const VERSION_10_1_0_110: u32 = 0x0A01_006E;
-const VERSION_10_1_0_113: u32 = 0x0A01_0071;
-const VERSION_10_2_0_0: u32 = 0x0A02_0000;
-const VERSION_10_4_0_1: u32 = 0x0A04_0001;
-const VERSION_20_0_0_5: u32 = 0x1400_0005;
-const VERSION_20_1_0_0: u32 = 0x1401_0000;
+pub(crate) const VERSION_10_1_0_104: u32 = 0x0A01_0068;
+pub(crate) const VERSION_10_1_0_106: u32 = 0x0A01_006A;
+pub(crate) const VERSION_10_1_0_110: u32 = 0x0A01_006E;
+pub(crate) const VERSION_10_1_0_113: u32 = 0x0A01_0071;
+pub(crate) const VERSION_10_2_0_0: u32 = 0x0A02_0000;
+pub(crate) const VERSION_10_4_0_1: u32 = 0x0A04_0001;
+pub(crate) const VERSION_20_0_0_5: u32 = 0x1400_0005;
+pub(crate) const VERSION_20_1_0_0: u32 = 0x1401_0000;
 
 /// Everything one walk produces. Held separately from [`Header`] so the walker
 /// can borrow the header, the node table and this state at the same time.

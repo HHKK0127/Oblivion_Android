@@ -1,0 +1,5 @@
+mode=base10 files=2457 ok=2155 fail=302
+  unsupported_type:NiBSplineCompFloatInterpolator 207
+  unsupported_type:NiBoolInterpolator 85
+  legacy_version:NiControllerSequence 9
+  unsupported_type:NiBSplineTransformInterpolator 1

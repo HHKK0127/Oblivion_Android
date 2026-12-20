@@ -14,11 +14,11 @@ decides what moves.
 
 | Crate | Lines | What it holds |
 | --- | ---: | --- |
-| `nif-core` | 8,377 | Gamebryo/NetImmerse NIF container parser (header, object array, block walker, geometry, skin, keyframe data) |
-| `nif-ffi` | 2,292 | C ABI for `nif-core`, so the C++ `NIFParser` shim can decode meshes through Rust |
-| `bsa-core` | 1,770 | Oblivion `.bsa` archive reader (header, folder/file records, name table, zlib extraction) |
-| `esm-ffi` | 1,598 | C ABI for `esm-parser`, so the C++ Android layer can index Oblivion ESM/ESP plugins from Rust |
-| `esm-parser` | 899 | Oblivion ESM record parser (MGEF, Race, Class, BirthSign, WTHR, CLMT, etc.) |
+| `nif-core` | 10,276 | Gamebryo/NetImmerse NIF container parser (header, object array, block walker, geometry, skin, keyframe data) |
+| `nif-ffi` | 2,714 | C ABI for `nif-core`, so the C++ `NIFParser` shim can decode meshes through Rust |
+| `bsa-core` | 1,884 | Oblivion `.bsa` archive reader (header, folder/file records, name table, zlib extraction) |
+| `esm-ffi` | 1,619 | C ABI for `esm-parser`, so the C++ Android layer can index Oblivion ESM/ESP plugins from Rust |
+| `esm-parser` | 968 | Oblivion ESM record parser (MGEF, Race, Class, BirthSign, WTHR, CLMT, etc.) |
 | `plugin-parser` | 829 | Oblivion plugin load-order handling: the `plugins.txt` grammar and FormID translation into load-order space |
 | `bsa-ffi` | 711 | C ABI for `bsa-core`, so the C++ `BSArchive` wrapper can read Bethesda archives through Rust |
 | `assets-core` | 672 | Oblivion Data-folder path expansion and NIF geometry merging, with no device or renderer dependency |
@@ -30,7 +30,7 @@ decides what moves.
 | `cli` | 286 | Unified CLI for Oblivion RE tools |
 | `ess-parser` | 39 | Oblivion `.ess` SaveGame parser (SaveGame `0x465130` / LoadGame `0x465860` layout) |
 
-Totals: **19,867 lines across 29 `.rs` files.** Counted as `src/` + `tests/` +
+Totals: **22,392 lines across 29 `.rs` files.** Counted as `src/` + `tests/` +
 `benches/` under each crate, so a crate that grew tests grows with it.
 
 ## The six C ABIs
@@ -59,7 +59,7 @@ Before touching anything here, run from `rust/`:
 cargo test --offline --workspace
 ```
 
-Baseline **194 passed / 31 suites / 0 failed** — the same command CI runs for
+Baseline **215 passed / 31 suites / 0 failed** — the same command CI runs for
 the host archives. An empty suite is still a suite; the count is 31, not the
 number of non-zero lines.
 
