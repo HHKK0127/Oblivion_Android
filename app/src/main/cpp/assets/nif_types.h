@@ -445,7 +445,12 @@ struct NIFControllerSequence {
     float stopTime = 0.0f;
     bool loop = false;
     std::vector<NIFKeyframeController> controlledBlocks;
+    // Placeholder values from the original reader's readStringRef path
+    // ("string_<n>"). Kept as-is so existing consumers stay unchanged.
     std::vector<NIFTextKey> textKeys;
+    // S2: the real SizedString note values stored in NiTextKeyExtraData
+    // (filled by parseKFData through nif_parse_controller_sequence_real_text_keys).
+    std::vector<NIFTextKey> realTextKeys;
 };
 
 struct NIFControllerManager {

@@ -432,6 +432,16 @@ pub struct NifControllerSequence {
     pub text_key_count: u32,
 }
 
+/// The real `NiTextKeyExtraData` entries of the first sequence (S2): the
+/// stored SizedStrings rather than the sequence record's `string_<n>`
+/// placeholder values. `keys` borrows from the handle until the next parse.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NifTextKeyList {
+    pub keys: *const NifTextKey,
+    pub count: u32,
+}
+
 /// The first `NiControllerManager` of the file. `controller_sequence_count`
 /// is what the file declares; `sequence_count` is how many sequences were
 /// actually read and sit behind `sequences` — the original logs a sequence
@@ -446,6 +456,7 @@ pub struct NifControllerManager {
     pub sequences: *const NifControllerSequence,
 }
 
+const _: () = assert!(size_of::<NifTextKeyList>() == if size_of::<*const NifTextKey>() == 8 { 16 } else { 8 });
 const _: () = assert!(size_of::<NifSkinVertexWeight>() == 8);
 const _: () = assert!(offset_of!(NifSkinVertexWeight, weight) == 4);
 const _: () = assert!(size_of::<NifPackedWeight>() == 24);
@@ -773,6 +784,10 @@ pub struct Handle {
     controller_text_keys: Vec<NifTextKey>,
     /// NUL-terminated copies of every animation string the records expose.
     controller_strings: Vec<Vec<u8>>,
+    /// Real SizedString text keys (S2), kept apart from the sequence
+    /// record's placeholder `controller_text_keys`.
+    real_text_keys: Vec<NifTextKey>,
+    real_text_key_strings: Vec<Vec<u8>>,
     /// POD mirrors of the last parsed keyframe data block: the key arrays its
     /// record's pointers borrow from.
     keyframe_rotation_keys: Vec<NifQuaternionKey>,
@@ -1092,6 +1107,8 @@ pub extern "C" fn nif_create() -> *mut Handle {
             controller_blocks: Vec::new(),
             controller_text_keys: Vec::new(),
             controller_strings: Vec::new(),
+            real_text_keys: Vec::new(),
+            real_text_key_strings: Vec::new(),
             keyframe_rotation_keys: Vec::new(),
             keyframe_float_keys: Vec::new(),
             keyframe_vector3_keys: Vec::new(),
@@ -2405,6 +2422,52 @@ pub unsafe extern "C" fn nif_parse_controller_sequence(
                     "the stored controller sequence record is missing",
                 )
             }
+        };
+        *out = record;
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the real SizedString text keys (S2) of the first
+/// `NiControllerSequence`'s `NiTextKeyExtraData` block. The values are
+/// NUL-terminated copies borrowing from the handle until the next parse.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_controller_sequence_real_text_keys(
+    handle: *mut Handle,
+    out: *mut NifTextKeyList,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "text key list") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_controller_sequence_real_text_keys() {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiControllerSequence"),
+        };
+
+        let mut strings: Vec<Vec<u8>> = Vec::new();
+        let mut records: Vec<NifTextKey> = Vec::with_capacity(parsed.len());
+        for key in &parsed {
+            let value = push_string(&mut strings, &key.value);
+            records.push(NifTextKey {
+                time: key.time,
+                value,
+            });
+        }
+        borrowed.real_text_key_strings = strings;
+        borrowed.real_text_keys = records;
+        let record = NifTextKeyList {
+            keys: if borrowed.real_text_keys.is_empty() {
+                core::ptr::null()
+            } else {
+                borrowed.real_text_keys.as_ptr()
+            },
+            count: borrowed.real_text_keys.len() as u32,
         };
         *out = record;
         succeed(borrowed)

@@ -550,6 +550,24 @@ impl NifParser {
             .parse_controller_sequence()
     }
 
+    /// The real SizedString values of the first `NiControllerSequence`'s
+    /// `NiTextKeyExtraData` block (S2 TESAnimGroup note compiler).
+    ///
+    /// Kept separate from [`Self::parse_controller_sequence`]'s `text_keys`,
+    /// which carries the original's `readStringRef` placeholder quirk that
+    /// the differential oracle pins. Returns an empty list when the sequence
+    /// names no text-key block.
+    pub fn parse_controller_sequence_real_text_keys(&self) -> Option<Vec<TextKey>> {
+        let sequence =
+            block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+                .parse_controller_sequence()?;
+        if sequence.text_key_block == 0xFFFF_FFFF || sequence.text_key_block == 0 {
+            return Some(Vec::new());
+        }
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_text_keys_sized_at(sequence.text_key_block)
+    }
+
     /// The `NiStringPalette` block at `index`: the name blob whose offsets the
     /// controlled blocks carry. [`KeyframeController::string_palette_index`]
     /// names the block and [`StringPalette::name_at`] turns one of the five
@@ -3987,6 +4005,16 @@ mod tests {
         assert_eq!(sequence.text_keys[0].value, "string_0");
         assert_eq!(sequence.text_keys[1].time.to_bits(), 1.25f32.to_bits());
         assert_eq!(sequence.text_keys[1].value, "string_5");
+
+        // The S2 reader resolves the stored SizedStrings without touching the
+        // placeholder path above.
+        let real = parser
+            .parse_controller_sequence_real_text_keys()
+            .expect("the text key block is readable as SizedStrings");
+        assert_eq!(real.len(), 2);
+        assert_eq!(real[0].value, "");
+        assert_eq!(real[1].time.to_bits(), 1.25f32.to_bits());
+        assert_eq!(real[1].value, "start");
 
         // The standalone entry point finds the same block.
         let standalone = parser

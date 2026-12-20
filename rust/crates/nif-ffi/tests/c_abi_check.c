@@ -430,6 +430,8 @@ static void check_animation_abi(void)
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
     CHECK(sizeof(nif_text_key) == 16);
     CHECK(offsetof(nif_text_key, value) == 8);
+    CHECK(sizeof(nif_text_key_list) == 16);
+    CHECK(offsetof(nif_text_key_list, count) == 8);
     CHECK(sizeof(nif_controller_sequence) == 72);
     CHECK(offsetof(nif_controller_sequence, controller_manager_index) == 32);
     CHECK(sizeof(nif_controller_manager) == 24);
@@ -441,6 +443,8 @@ static void check_animation_abi(void)
 #else
     CHECK(sizeof(nif_text_key) == 8);
     CHECK(offsetof(nif_text_key, value) == 4);
+    CHECK(sizeof(nif_text_key_list) == 8);
+    CHECK(offsetof(nif_text_key_list, count) == 4);
     CHECK(sizeof(nif_controller_sequence) == 52);
     CHECK(offsetof(nif_controller_sequence, controller_manager_index) == 16);
     CHECK(sizeof(nif_controller_manager) == 20);

@@ -760,6 +760,22 @@ bool NIFParser::parseKFData(const std::vector<uint8_t>& data,
     NIFControllerSequence seq;
     if (!parseNiControllerSequence(seq)) return false;
 
+    // S2: resolve the stored text key strings separately; seq.textKeys keeps
+    // the original reader's placeholder values.
+    nif_text_key_list realKeys;
+    std::memset(&realKeys, 0, sizeof(realKeys));
+    if (m_handle &&
+        nif_parse_controller_sequence_real_text_keys(m_handle, &realKeys) == NIF_OK &&
+        realKeys.keys && realKeys.count) {
+        seq.realTextKeys.reserve(realKeys.count);
+        for (uint32_t i = 0; i < realKeys.count; ++i) {
+            NIFTextKey key;
+            key.time = realKeys.keys[i].time;
+            key.value = realKeys.keys[i].value ? realKeys.keys[i].value : "";
+            seq.realTextKeys.push_back(key);
+        }
+    }
+
     for (auto& cb : seq.controlledBlocks) {
         if (cb.interpolatorIndex == 0xFFFFFFFF || !m_handle) continue;
         nif_interpolator interp;

@@ -437,6 +437,14 @@ typedef struct nif_text_key {
     const char *value;
 } nif_text_key;
 
+/* The real SizedString text keys of the first sequence (S2). The sequence
+ * record above keeps the original reader's string_<n> placeholder values;
+ * this list carries what the block actually stores. */
+typedef struct nif_text_key_list {
+    const nif_text_key *keys;
+    uint32_t count;
+} nif_text_key_list;
+
 /* One entry of a sequence's ControlledBlock array (version 20.0.0.4), plus
  * the two fields the original seeds while reading: keyframe_data_index from
  * the controller reference, resolved_bone_index at -1. No pointers, so the
@@ -633,6 +641,9 @@ NIF_FFI_STATIC_ASSERT(sizeof(nif_interpolator) == 44, nif_ffi_interpolator_size)
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
 NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key) == 16, nif_ffi_text_key_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key, value) == 8, nif_ffi_text_key_value_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key_list) == 16, nif_ffi_text_key_list_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key_list, count) == 8,
+                      nif_ffi_text_key_list_count_offset);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_controlled_block) == 44, nif_ffi_controlled_block_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_controlled_block, keyframe_data_index) == 36,
                       nif_ffi_controlled_block_keyframe_offset);
@@ -667,6 +678,9 @@ NIF_FFI_STATIC_ASSERT(sizeof(nif_bspline_comp_float_interpolator) == 32,
 #else
 NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key) == 8, nif_ffi_text_key_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key, value) == 4, nif_ffi_text_key_value_offset);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key_list) == 8, nif_ffi_text_key_list_size);
+NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key_list, count) == 4,
+                      nif_ffi_text_key_list_count_offset);
 NIF_FFI_STATIC_ASSERT(sizeof(nif_controlled_block) == 44, nif_ffi_controlled_block_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_controlled_block, keyframe_data_index) == 36,
                       nif_ffi_controlled_block_keyframe_offset);
@@ -711,6 +725,12 @@ int nif_parse_controller_manager(void *handle, nif_controller_manager *out);
 /* Fills `out` with the first NiControllerSequence of the file, without the
  * manager around it, under the same rules. */
 int nif_parse_controller_sequence(void *handle, nif_controller_sequence *out);
+
+/* Fills `out` with the real SizedString text keys of the first sequence's
+ * NiTextKeyExtraData block (S2). The sequence record above still carries the
+ * original's string_<n> placeholders. */
+int nif_parse_controller_sequence_real_text_keys(void *handle,
+                                                 nif_text_key_list *out);
 
 /* Fills `out` with the first keyframe data block of the file, whichever of
  * the two names it carries (NiKeyframeData / NiTransformData), or

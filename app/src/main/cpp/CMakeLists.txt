@@ -269,6 +269,8 @@ add_library(native-lib SHARED
     geometry/material.cpp
     animation/skeleton.cpp
     animation/animation_player.cpp
+    animation/anim_group.cpp
+    animation/anim_controller.cpp
     collision/aabb_tree.cpp
     collision/collision_world.cpp
     collision/character_controller.cpp

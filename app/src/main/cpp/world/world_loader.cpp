@@ -176,6 +176,7 @@ std::shared_ptr<NIFCache> WorldLoader::getOrParseNIF(const std::string& nifPath)
             if (kfParser.parseKFData(kfData, cache->controllerManager.sequences) &&
                 !cache->controllerManager.sequences.empty()) {
                 cache->hasAnimation = true;
+                cache->animationPath = kfPath;
                 cache->controllerManager.controllerSequenceCount =
                     static_cast<uint32_t>(cache->controllerManager.sequences.size());
                 const auto& seq = cache->controllerManager.sequences.front();
@@ -286,6 +287,7 @@ WorldEntity WorldLoader::loadDynamic(const std::string& nifPath, const glm::vec3
         entity.skeleton = buildSkeleton(*cache);
         if (entity.skeleton && cache->hasAnimation) {
             entity.animator = buildAnimator(*cache, entity.skeleton.get());
+            entity.animController = buildAnimController(*cache);
         }
     }
 
@@ -324,6 +326,7 @@ WorldEntity WorldLoader::loadActor(const std::string& nifPath, const glm::vec3& 
 
         if (entity.skeleton && cache->hasAnimation) {
             entity.animator = buildAnimator(*cache, entity.skeleton.get());
+            entity.animController = buildAnimController(*cache);
         }
     } else if (!cache->geometries.empty()) {
         // Fallback to static mesh if no skin data
@@ -670,4 +673,42 @@ std::unique_ptr<animation::AnimationPlayer> WorldLoader::buildAnimator(
     }
 
     return animator;
+}
+
+// ----------------------------------------------------------------------------
+// S2/S3: TESAnimGroup compiler + AnimController registration
+// ----------------------------------------------------------------------------
+
+std::unique_ptr<animation::AnimController> WorldLoader::buildAnimController(
+    const NIFCache& cache) {
+    if (!cache.hasAnimation || cache.controllerManager.sequences.empty()) return nullptr;
+
+    auto controller = std::make_unique<animation::AnimController>();
+    size_t registered = 0;
+    size_t failed = 0;
+    size_t badNotes = 0;
+    const std::string& kfPath =
+        cache.animationPath.empty() ? cache.filePath : cache.animationPath;
+    for (size_t i = 0; i < cache.controllerManager.sequences.size(); ++i) {
+        const auto& seq = cache.controllerManager.sequences[i];
+        // S2: No SOUN editor-id resolver is wired at load time yet; a Sound:
+        // note is counted as a bad note until one is supplied.
+        const animation::AnimGroupCompileResult compiled =
+            animation::compileAnimGroupFromSequence(seq, kfPath);
+        badNotes += static_cast<size_t>(compiled.badNotes);
+        if (!compiled.ok) {
+            ++failed;
+            continue;
+        }
+        if (controller->registerSequence(compiled.group, &seq,
+                                         static_cast<int>(i))) {
+            ++registered;
+        } else {
+            ++failed;
+        }
+    }
+    LOGI_WL("S2/S3 AnimController path=%s groups=%zu/%zu failed=%zu badNotes=%zu",
+            kfPath.c_str(), registered, cache.controllerManager.sequences.size(),
+            failed, badNotes);
+    return controller;
 }

@@ -1613,6 +1613,7 @@ impl<'a> BlockReader<'a> {
             is_loop: cycle_type == 0,
             controlled_blocks,
             text_keys,
+            text_key_block,
         })
     }
 
@@ -1645,6 +1646,34 @@ impl<'a> BlockReader<'a> {
             let value = self.r.string_ref().unwrap_or_default();
             text_keys.push(TextKey { time, value });
         }
+    }
+
+    /// The stored `NiTextKeyExtraData` strings at block `index` (S2):
+    /// `Name` and every key's value are SizedStrings on disk. The sequence
+    /// reader above keeps the original's `readStringRef` placeholder quirk
+    /// (`string_<n>`) because the differential oracle pins it; S2's
+    /// TESAnimGroup note compiler needs the actual text, so this reads the
+    /// block a second time without touching `text_keys`.
+    pub(crate) fn parse_text_keys_sized_at(&mut self, index: u32) -> Option<Vec<TextKey>> {
+        let offset = self.locate(index)?;
+        self.r.set_pos(offset);
+        self.r.clear_error();
+        self.r.string().ok()?; // Name
+        let num_keys = self.r.u32();
+        if self.r.has_error() {
+            return None;
+        }
+        let remaining = self.r.len().saturating_sub(self.r.pos()) / 8;
+        if num_keys as usize > remaining {
+            return None;
+        }
+        let mut text_keys = Vec::with_capacity(num_keys as usize);
+        for _ in 0..num_keys {
+            let time = self.r.f32();
+            let value = self.r.string().ok()?;
+            text_keys.push(TextKey { time, value });
+        }
+        Some(text_keys)
     }
 
     /// The first keyframe data block of the file.
@@ -2245,6 +2274,9 @@ pub struct ControllerSequence {
     pub is_loop: bool,
     pub controlled_blocks: Vec<KeyframeController>,
     pub text_keys: Vec<TextKey>,
+    /// The `Text Keys` block reference read from the sequence, kept so S2 can
+    /// read the real SizedString note values (see `parse_text_keys_sized_at`).
+    pub text_key_block: u32,
 }
 
 impl Default for ControllerSequence {
@@ -2262,6 +2294,7 @@ impl Default for ControllerSequence {
             is_loop: false,
             controlled_blocks: Vec::new(),
             text_keys: Vec::new(),
+            text_key_block: 0xFFFF_FFFF,
         }
     }
 }

@@ -10,6 +10,7 @@
 #include "../collision/collision_world.h"
 #include "../animation/skeleton.h"
 #include "../animation/animation_player.h"
+#include "../animation/anim_controller.h"
 #include "../assets/nif_types.h"
 #include "../engine/imperial_weave.h"
 
@@ -31,6 +32,9 @@ struct NIFCache {
 
     NIFControllerManager controllerManager;
     bool hasAnimation = false;
+    // Path of the companion .kf actually parsed by S0 (empty for NIF-internal
+    // sequences). S2 reads the state/weapon prefixes from this basename.
+    std::string animationPath;
 
     CollisionObject collisionObject;
     bool hasCollision = false;
@@ -69,6 +73,8 @@ struct WorldEntity {
     // Skeleton & Animation (nullptr for static objects)
     std::unique_ptr<Skeleton> skeleton;
     std::unique_ptr<animation::AnimationPlayer> animator;
+    // S2/S3: TESAnimGroup compiler + packed-word registered AnimController.
+    std::unique_ptr<animation::AnimController> animController;
 
     // State
     bool isActive = true;
@@ -164,4 +170,7 @@ private:
     // Build animation player from NIF data
     std::unique_ptr<animation::AnimationPlayer> buildAnimator(
         const NIFCache& cache, Skeleton* skeleton);
+
+    // S2/S3: compile TESAnimGroup per sequence and register it by packed word.
+    std::unique_ptr<animation::AnimController> buildAnimController(const NIFCache& cache);
 };

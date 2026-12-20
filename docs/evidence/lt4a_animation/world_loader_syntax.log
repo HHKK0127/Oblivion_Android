@@ -1,0 +1,2 @@
+command: g++ -std=c++17 -fsyntax-only <syntax_check_ui と同じ DEFINES/INCLUDES> app/src/main/cpp/world/world_loader.cpp
+exit: 0

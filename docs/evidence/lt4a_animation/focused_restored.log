@@ -1,0 +1,75 @@
+[AssetManager] === AssetManager initialization ===
+[AssetManager] AssetManager initialized successfully
+[AssetManager] Cache limit: 500 MB
+[AssetManager] Loading BSA archive: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (full: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa)
+[BSAReader] BSA opened: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa
+[BSAReader]   Version: 0x67, Folders: 524, Files: 20182
+[BSAReader]   ArchiveFlags: 0x00000787, Compressed: YES
+[BSAReader]   FolderNameLength: 15924, FileNameLength: 396723
+[AssetManager] BSA archive loaded: /mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/Oblivion - Meshes.bsa (20182 files, compressed=yes)
+[AssetManager] Loaded file from BSA: meshes/creatures/horse/idle.kf (59433 bytes)
+[NIFParser] === Starting NIF parse from buffer (59433 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=160, blockTypes=10
+[NIFParser] KF parsed: seq=Idle blocks=127 stop=3.333333 loop=1
+[AssetManager] Loaded file from BSA: meshes/characters/_male/idle.kf (25817 bytes)
+[NIFParser] === Starting NIF parse from buffer (25817 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=84, blockTypes=10
+[NIFParser] KF parsed: seq=Idle blocks=75 stop=6.000000 loop=1
+[AssetManager] Loaded file from BSA: meshes/characters/_male/sneakidle.kf (30174 bytes)
+[NIFParser] === Starting NIF parse from buffer (30174 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=145, blockTypes=7
+[NIFParser] KF parsed: seq=Idle blocks=75 stop=1.500000 loop=1
+[AssetManager] Loaded file from BSA: meshes/characters/_male/bowattack.kf (72722 bytes)
+[NIFParser] === Starting NIF parse from buffer (72722 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=131, blockTypes=7
+[NIFParser] KF parsed: seq=AttackBow blocks=77 stop=1.966667 loop=0
+[AssetManager] Loaded file from BSA: meshes/characters/_male/handtohandattackleft.kf (20734 bytes)
+[NIFParser] === Starting NIF parse from buffer (20734 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=111, blockTypes=5
+[NIFParser] KF parsed: seq=AttackLeft blocks=73 stop=0.666667 loop=0
+[AssetManager] Loaded file from BSA: meshes/characters/_male/casttargetalt.kf (45480 bytes)
+[NIFParser] === Starting NIF parse from buffer (45480 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=144, blockTypes=5
+[NIFParser] KF parsed: seq=CastTargetAlt blocks=74 stop=0.900000 loop=0
+[AssetManager] Loaded file from BSA: meshes/characters/_male/twohandattackbackpower.kf (18574 bytes)
+[NIFParser] === Starting NIF parse from buffer (18574 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=88, blockTypes=8
+[NIFParser] KF parsed: seq=AttackBackPower blocks=73 stop=1.666667 loop=0
+[AssetManager] Loaded file from BSA: meshes/characters/_male/swimonehandfastbackward.kf (15822 bytes)
+[NIFParser] === Starting NIF parse from buffer (15822 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=118, blockTypes=8
+[NIFParser] KF parsed: seq=FastBackward blocks=73 stop=1.400000 loop=1
+[AssetManager] Loaded file from BSA: meshes/characters/_male/onehandattackleft_chop.kf (34145 bytes)
+[NIFParser] === Starting NIF parse from buffer (34145 bytes) ===
+[NIFParser] NIF cache synced: version=0x14000004, userVersion=11, numBlocks=140, blockTypes=5
+[NIFParser] KF parsed: seq=AttackLeft_Chop blocks=73 stop=0.933333 loop=0
+[AssetManager] Cleaning up AssetManager...
+[AssetManager] Closing 1 BSA archives
+[DDSLoader] DDS texture cleaned up
+[AssetManager] AssetManager cleanup complete
+[DDSLoader] DDS texture cleaned up
+[PASS] S2_TableMatchesCanonicalTsv (0.38 ms) 43 rows equal docs/data/anim_groups.tsv
+[PASS] S2_HorseIdle (0.03 ms) word=0x0000 group=0 cat=1 times=2 [0]=0.0000 [1]=3.3333 realKeys=start,end
+[PASS] S2_MaleIdle (0.01 ms) word=0x0000 times=2
+[PASS] S2_SneakIdlePrefix (0.01 ms) state=1 weapon=0 word=0x1000
+[PASS] S2_AttackBowWeaponAndSound (0.03 ms) word=0x0513 cat=7 times=5 events=2 noResolverBad=2
+[PASS] S2_HandToHandAttackLeft (0.01 ms) word=0x0114 group=20 cat=4 times=4
+[PASS] S2_CastTargetAltBlend (0.01 ms) word=0x0027 slot=1 blend=6 times=3
+[PASS] S2_AttackBackPowerEnum (0.02 ms) word=0x0318 events=5 first(b=1 valBits=0x1)
+[PASS] S2_SwimOneHandFastBackward (0.03 ms) state=2 weapon=2 word=0x2208 events=1
+[PASS] S2_TruncateAtUnderscore (0.01 ms) groupName=AttackLeft word=0x0214
+[PASS] S2_SpecialIdleException (0.01 ms) word=0x2 state=1 weapon=5
+[PASS] S2_UnknownGroupProducesNoGroup (0.01 ms) ok=0 warnings=1
+[PASS] S2_BlendMSoundEnumNotes (0.03 ms) m=82 blend=12 events=4 bad=0
+[PASS] S2_UnmatchedTimesBadNotesBlendNoSpace (0.06 ms) times=[0.50,0.00] blend=44 bad=2 events=0
+[PASS] S2_CaseInsensitiveGroupAndPrefix (0.01 ms) word=0x1000 state=1
+[PASS] S3_RegisterRealGroups (0.06 ms) registered=4 idle=1 bow=1 reject=1
+[PASS] S3_ReplaceClearsSlots (0.01 ms) slot0Seq=7
+[PASS] S4_PlayGroupImmediatePendingSlots (0.04 ms) s0=(0x0000,0) s3=(0x0114,2) pending=102/0
+[PASS] S4_PlayByNamePath (0.09 ms) slot3=0x0114 slot1=0x0027 chop=0x0214
+[PASS] S4_IdleLow7SlotNormalization (0.03 ms) slots map 0/1/2/3/4/5->0/6->3; s0=0x0020 s4pending=0x0002
+[PASS] S234_SuiteCompleted (3827.33 ms)
+
+Animation S2/S3/S4 Test Results
+Total: 21 | Pass: 21 | Fail: 0
+FOCUS RESULT: PASSED
