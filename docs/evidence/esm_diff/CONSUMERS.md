@@ -33,6 +33,15 @@
   `game/ai_scheduler.cpp::applyEsmPackageConditions` が runtime `AIPackage.ctdaConditions` へ遅延反映し
   `PackageStack::evaluate` の選択条件に使用。
 
+## 2026-12-20 接続済み（#016 段2a）
+
+- `RaceData.maleHeight/femaleHeight/maleWeight/femaleWeight` → `game/npc_manager.cpp::applyRaceToPlayer` が
+  `player.isFemale()` で male/female を選び `Player::RaceBonus.height/weight` へ渡し、
+  `game/player.cpp::applyRace` が `Player::raceHeight/raceWeight` に設定（<=0 は未設定として 1.0 へフォールバック）。
+- `RaceData.startingHealth` → `RaceData::startingHealthFor(bool)`（2×Endurance、V-664-3）を追加し、
+  `ui/ui_character_creation.cpp::loadRacesFromESM` が `displayRace.startingHealth` を設定
+  （Legacy UI は性別トグル無しのため男性行）。
+
 ## 読み手 0 件のうちゲーム挙動に効く候補（#284 用）
 
 | 分類 | 構造体.フィールド | 追加 | メモ |

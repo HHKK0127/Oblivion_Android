@@ -2,6 +2,18 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-20 (23) — #016 段2a: RACE 体格 4 floats の player 適用と startingHealth caller 接続
+
+- **裁定**: `renderer.cpp` の未コミット M は `60e31dba` で解消済み（`git status --short app/src/main/cpp/engine/renderer.cpp` 空、`55da0b6e` 時点）のため `#016` 段2 を段2a（`renderer.cpp` 不要）から着手。段2b（race トグル変更時のみの live apply、`renderer.cpp`）は競合確認後、段3（class guard `classFormID == 0x230E6` で skip）は段2 の実機確認後（端末復帰時に `#003` と同梱）。
+- **実装（commit `8261e9c6`、local）**:
+  - `game/player.h` / `player.cpp`: `Player::raceHeight/raceWeight`（既定 1.0）と `Player::RaceBonus.height/weight` を追加。`Player::applyRace` が設定し、`<= 0` は未設定として 1.0 にフォールバック（0 scale 防止）。health は従来どおり `recomputeMaxHealth(true)`（2×Endurance、V-664-3）。
+  - `game/npc_manager.cpp::applyRaceToPlayer`: `player.isFemale()` で `RaceData` の `maleHeight/femaleHeight/maleWeight/femaleWeight` を選択して `RaceBonus` へ渡し、ログに height/weight を追加（4 floats 適用）。
+  - `assets/esm_reader.h`: `RaceData::startingHealthFor(bool female)` = `2 × attr(kEndurance, female)` を追加（RACE に startingHealth フィールドは無く decoder は 0 のまま）。
+  - `ui/ui_character_creation.cpp::loadRacesFromESM`: `displayRace.startingHealth = displayRace.startingHealthFor(false)` を設定（Legacy UI に性別トグルが無く Player 既定 gender=0 のため男性行）。`:484` の HP 表示が非 0 になる。
+- **検証**: 実 ESM 実測 RACE 15/15 が DATA 36B、体格 4 floats は値域 0.9〜1.1・0 値 0 件（Argonian male 1.03/1.05、Breton female 0.95/0.90）。`OBLIVION_HOST_JOBS=16 OBLIVION_RUST_SKIP_BUILD=1 OBLIVION_DATA_DIR=... OBLIVION_ALLOW_WSL=1 bash tools/host_tests/run_host_tests.sh` → `HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive)`（`RaceDecodeTests 43/43`、`EsmLayoutTests 396/396`、`EsmBehaviorTests 33/33`、`RaceSexPanelTests 167/167`）。新規 pin: `race physique: 4 floats applied by sex (M 1.10/1.20, F 0.95/0.80)`、`zero/negative falls back to 1.0`、`RACE physique male Argonian 1.03/1.05 + female Breton 0.95/0.90`、`DistinctStartingHealthSexRows`（12/32）、`ImperialStartingHealth`（80）、`ArgonianStartingHealth60`、`NoAttrStartingHealthZero`。`scripts/syntax_check_ui.sh` OK（6 TU）、`python3 scripts/precheck.py <変更ファイル>` OK、`git diff --check` RC=0。証跡: `docs/evidence/016/stage2a.md`。
+- **未確認**: 実機受入は未実施（端末未接続）。段2b（`renderer.cpp` の Race トグルコールバック、race 変更で属性基礎値を上書きするか原作確認）と段3（class guard）は未着手。Legacy UI の `applyRaceBonuses` は従来どおり属性/HP の `createdCharacter_` 適用を変えておらず、今回の startingHealth は表示用導出のみ。
+- **次**: 段2a を push → 段2b は `renderer.cpp` の競合確認後。v1022 段1（SCRI/ICON 引き渡し・SCPT ロード）。
+
 ## 2026-12-19 (22) — #313 surface 再構築の段階化（branch 313-staged-resize・local・実機未実施）
 
 - **裁定**: #313（resize 時 main スレッド 5 秒超ブロック ANR）を isolated worktree `~/.local/share/opencode/worktree/a81be0/313-staged-resize` / branch `313-staged-resize` で実装。master `9cc3301e` へ rebase（衝突なし）。実機 `G0011K0602760BPN` 未接続のため実機受入は未実施。

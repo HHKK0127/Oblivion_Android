@@ -21,10 +21,10 @@ UESP MFF の RACE ページは 404 のため、xEdit と実 ESM を根拠とす�
 | eyeFormIDs | ENAM 4B 配列 | 設定 | `esm_reader.cpp` (`resolveRaceAppearanceCounts`) |
 | maleHairCount/femaleHairCount/eyeCount | resolveRaceAppearanceCounts の事後計算 | 設定 | `renderer.cpp:3522-3524` (RaceEntry), `race_sex_panel.cpp:888-890` |
 | maleVoiceFormID/femaleVoiceFormID | VNAM 8B（未読） | **0 のまま** | 消費箇所なし（grep 0 件） |
-| startingHealth | 未読（V-664-3 で caller 側） | **0 のまま** | `ui_character_creation.cpp:484-485`（>0 のときだけ HP+ 表示） |
+| startingHealth | RACE にフィールド無し（V-664-3 で caller 側） | decoder は **0 のまま**。`startingHealthFor(bool)` = 2×Endurance を追加 | `ui_character_creation.cpp` (`loadRacesFromESM` が `startingHealthFor(false)` を設定), `:484-485`（>0 のときだけ HP+ 表示） |
+| maleHeight/femaleHeight/maleWeight/femaleWeight | DATA +16..+31 4 floats | 設定（15/15、値域 0.9〜1.1、0 値 0） | `npc_manager.cpp` (`applyRaceToPlayer` が `player.isFemale()` で選択) → `player.cpp` (`applyRace`、<=0 は 1.0 fallback) → `Player::raceHeight/raceWeight`。実 ESM pin: Argonian male 1.03/1.05、Breton female 0.95/0.90 |
 
-将来フィールド（未実装）: DATA の高さ/重み 4 floats、DNAM Default Hair 8B、CNAM Default Hair Color u8、
-PNAM/UNAM FaceGen clamp 4B float。いずれも消費箇所なし。
+将来フィールド（未実装）: なし（DATA +16..+31 4 floats は 2026-12-20 #016 段 2a、DNAM/CNAM/PNAM/UNAM は 2026-12-15 に実装済み）。
 
 ## 2. 実 ESM 実測（15 件）
 
@@ -64,16 +64,17 @@ MNAM/FNAM: 全 15 件 0 バイトのマーカー（モデルパスではない�
 - PNAM/UNAM: 未実装 → facegenMainClamp / facegenFaceClamp (f32) を追加。xEdit の required と実データ 7/15 の食い違いは記録のみ。
   PNAM 実装済み（実 ESM pin: Breton=5.0）。
   UNAM 実装済み（実 ESM pin: Breton=3.0）。
-- DATA +16..31: 未実装 → maleHeight/femaleHeight/maleWeight/femaleWeight を追加（消費なし）。
-  maleHeight 実装済み（実 ESM pin: Argonian≈1.03）。
-  femaleHeight 実装済み（実 ESM pin: Breton≈0.95）。
-  maleWeight 実装済み（実 ESM pin: Argonian≈1.05）。
-  femaleWeight 実装済み（実 ESM pin: Breton≈0.90）。
+- DATA +16..31: 実装済み maleHeight/femaleHeight/maleWeight/femaleWeight（実 ESM pin: Argonian≈1.03、Breton≈0.95 等）。
+  - 2026-12-20 #016 段 2a: 消費側を接続。`NpcManager::applyRaceToPlayer` が `player.isFemale()` で
+    male/female を選び `Player::RaceBonus.height/weight` に載せ、`Player::applyRace` が
+    `Player::raceHeight/raceWeight` へ設定（<=0 は未設定として 1.0 にフォールバック）。
 - MNAM/FNAM モデルパス扱い: 実体は 0B マーカーで、現行は先頭 2 個の MODL へ fallback している。
   `npc_manager.cpp:284` が NPC メッシュ解決に使うため、変更は実機確認（#003 とまとめる）まで保留。
   本ファイルでは「実データでは MNAM/FNAM は空マーカー」と記録のみ。
-- startingHealth: 引き続き 0（V-664-3 の caller 側）。`#016` 段 2 に「体格 4 floats の
-  applyRaceToPlayer 適用」と「startingHealth caller 側」をまとめて紐付け済み（2026-12-15）。
+- startingHealth: RACE に供給元フィールド無し（V-664-3）。`RaceData::startingHealthFor(bool)` を追加し
+  2×Endurance（level 1、fPCBaseHealthMult 2.0）を返す。`ui_character_creation.cpp::loadRacesFromESM` が
+  `displayRace.startingHealth` に caller 側で代入する（Legacy UI に性別トグルが無いため男性行 false）。
+  `Player::applyRace` は従来どおり Endurance から `recomputeMaxHealth(true)` で HP を再計算する。
 - 2026-12-16 #284: XNAM（34 件 / 9 レース、8B = 対象レース FormID u32 + 関係値 s32;
   例 Khajiit 0x223C7 自己 +5、DarkElf 0x191C1 に 8 件）を `RaceData::relations` に保持。
   SNAM 2B（15/15、例 Imperial 0x358E / Khajiit 0x5B54）を `RaceData::snam` に raw 保持
