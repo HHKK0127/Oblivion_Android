@@ -543,6 +543,14 @@ python3 scripts/check_original_artifacts.py
 python3 scripts/test_check_original_artifacts.py
 echo "::endgroup::" >&2
 
+# #325 T-1: content guard for tracked/staged evidence images and forbidden game
+# data extensions. The full-history scan is heavy and stays behind --history
+# (manual invocation): python3 scripts/content_guard.py --history
+echo "::group::Content guard" >&2
+python3 scripts/content_guard.py
+python3 scripts/test_content_guard.py
+echo "::endgroup::" >&2
+
 # #215: compile each translation unit in its own process, then link the objects.
 # A single g++ invocation over ~135 TUs is serial: on a 22-core host it took
 # ~20 minutes at load average ~1.1 (measured 2026-11-30). The flags, include
