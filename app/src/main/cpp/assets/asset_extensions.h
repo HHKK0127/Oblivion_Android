@@ -22,9 +22,10 @@
 //   mp3/wav - AudioManager BSA extraction (sound_definitions.json only lists these)
 //   lip  - LipSyncDecoder (renderer dialogue path)
 //   lod  - original object LOD (distantlod/*.lod)
+//   kf   - NIFParser::parseKFData (U1 companion animation sequence)
 //
 // Known but unread:
-//   kf/egm/spt/tri/cmp/egt/scc/obj/kfm/ifl/fim/html/bat/ctl/psd - no loader path
+//   egm/spt/tri/cmp/egt/scc/obj/kfm/ifl/fim/html/bat/ctl/psd - no loader path
 //   tex  - Bethesda font texture (pairs with .fnt; cs-extra-fonts-menuque.md:12).
 //          The font work is still evolving, so keep it visible.
 //   txt  - BSA text assets; plugins.txt lives on disk, not in an archive.
@@ -39,11 +40,11 @@
 namespace oblivion {
 
 inline constexpr const char* const kSupportedAssetExtensions[] = {
-    "nif", "dds", "xml", "fnt", "mp3", "wav", "lip", "lod",
+    "nif", "dds", "xml", "fnt", "mp3", "wav", "lip", "lod", "kf",
 };
 
 inline constexpr const char* const kKnownUnimplementedExtensions[] = {
-    "kf", "egm", "spt", "tri", "cmp", "egt", "scc", "tex", "txt",
+    "egm", "spt", "tri", "cmp", "egt", "scc", "tex", "txt",
     "obj", "kfm", "ifl", "fim", "html", "bat", "ctl", "psd",
 };
 

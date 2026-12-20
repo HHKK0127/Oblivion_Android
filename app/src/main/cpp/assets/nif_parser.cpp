@@ -9,6 +9,8 @@
 #include "nif_ffi.h"
 
 #include <android/log.h>
+#include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <fstream>
 
@@ -202,6 +204,112 @@ NIFControllerSequence convertSequence(const nif_controller_sequence& src) {
         }
     }
     return seq;
+}
+
+// Resolve one ControlledBlock's Node Name offset through the sequence's
+// NiStringPalette. 0xFFFF and unresolvable offsets yield an empty string.
+std::string copyPaletteName(void* handle, uint32_t paletteIndex, uint32_t offset) {
+    if (!handle || offset == 0xFFFF) return {};
+    const int need = nif_string_palette_name(handle, paletteIndex, offset, nullptr, 0);
+    if (need <= 1) return {};
+    std::vector<char> buf(static_cast<size_t>(need));
+    if (nif_string_palette_name(handle, paletteIndex, offset, buf.data(), buf.size()) < 0) {
+        return {};
+    }
+    return std::string(buf.data());
+}
+
+void resolveSequenceTargetNames(void* handle, NIFControllerSequence& seq) {
+    for (auto& cb : seq.controlledBlocks) {
+        cb.targetName = copyPaletteName(handle, cb.stringPaletteIndex, cb.nodeNameOffset);
+    }
+}
+
+bool isInvalidComponent(float value) {
+    return !std::isfinite(value) || std::fabs(value) > 1e30f;
+}
+
+// NiQuatTransform fields that are not authored carry the -FLT_MAX sentinel
+// in the 20.x streams (100/102 horse idle interpolators store it in Scale).
+// Fall back to the nif.xml defaults: translation 0, rotation identity, scale 1.
+NIFVector3 staticTranslation(const float value[3]) {
+    for (int i = 0; i < 3; ++i) {
+        if (isInvalidComponent(value[i])) return NIFVector3(0.0f, 0.0f, 0.0f);
+    }
+    return NIFVector3(value[0], value[1], value[2]);
+}
+
+NIFVector4 staticRotation(const float value[4]) {
+    for (int i = 0; i < 4; ++i) {
+        if (isInvalidComponent(value[i])) return NIFVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+    return NIFVector4(value[0], value[1], value[2], value[3]);
+}
+
+float staticScale(float value) {
+    return isInvalidComponent(value) ? 1.0f : value;
+}
+
+// Convert a Rust keyframe-data record into the flat NIFAnimationClip shape:
+// rotation keys first, then translation / scale keys merged on a 0.001 time
+// match (the same rule KeyframeData::to_clip uses).
+void keyframeDataToClip(const nif_keyframe_data& rec, NIFAnimationClip& clip) {
+    clip = NIFAnimationClip();
+    for (uint32_t i = 0; i < rec.rotation_key_count; ++i) {
+        const nif_quaternion_key& key = rec.rotation_keys[i];
+        NIFKeyframe kf;
+        kf.time = key.time;
+        kf.rotation = NIFVector4(key.value[0], key.value[1], key.value[2], key.value[3]);
+        clip.keyframes.push_back(kf);
+    }
+
+    auto mergeTranslation = [&clip](const nif_vector3_key& key) {
+        auto it = std::find_if(clip.keyframes.begin(), clip.keyframes.end(),
+                               [&](const NIFKeyframe& kf) {
+                                   return std::fabs(kf.time - key.time) < 0.001f;
+                               });
+        if (it != clip.keyframes.end()) {
+            it->translation = NIFVector3(key.value[0], key.value[1], key.value[2]);
+        } else {
+            NIFKeyframe kf;
+            kf.time = key.time;
+            kf.translation = NIFVector3(key.value[0], key.value[1], key.value[2]);
+            clip.keyframes.push_back(kf);
+        }
+    };
+    if (rec.translations.keys) {
+        for (uint32_t i = 0; i < rec.translations.key_count; ++i) {
+            mergeTranslation(rec.translations.keys[i]);
+        }
+    }
+
+    auto mergeScale = [&clip](const nif_float_key& key) {
+        auto it = std::find_if(clip.keyframes.begin(), clip.keyframes.end(),
+                               [&](const NIFKeyframe& kf) {
+                                   return std::fabs(kf.time - key.time) < 0.001f;
+                               });
+        if (it != clip.keyframes.end()) {
+            it->scale = key.value;
+        } else {
+            NIFKeyframe kf;
+            kf.time = key.time;
+            kf.scale = key.value;
+            clip.keyframes.push_back(kf);
+        }
+    };
+    if (rec.scales.keys) {
+        for (uint32_t i = 0; i < rec.scales.key_count; ++i) {
+            mergeScale(rec.scales.keys[i]);
+        }
+    }
+
+    std::stable_sort(clip.keyframes.begin(), clip.keyframes.end(),
+                     [](const NIFKeyframe& a, const NIFKeyframe& b) {
+                         return a.time < b.time;
+                     });
+    if (!clip.keyframes.empty()) {
+        clip.duration = clip.keyframes.back().time;
+    }
 }
 
 }  // namespace
@@ -600,7 +708,9 @@ bool NIFParser::parseNiControllerManager(NIFControllerManager& manager) {
     if (rec.sequences && rec.sequence_count) {
         manager.sequences.reserve(rec.sequence_count);
         for (uint32_t i = 0; i < rec.sequence_count; i++) {
-            manager.sequences.push_back(convertSequence(rec.sequences[i]));
+            NIFControllerSequence seq = convertSequence(rec.sequences[i]);
+            resolveSequenceTargetNames(m_handle, seq);
+            manager.sequences.push_back(std::move(seq));
         }
     }
     return true;
@@ -613,6 +723,7 @@ bool NIFParser::parseNiControllerSequence(NIFControllerSequence& sequence) {
         return false;
     }
     sequence = convertSequence(rec);
+    resolveSequenceTargetNames(m_handle, sequence);
     return true;
 }
 
@@ -623,8 +734,69 @@ bool NIFParser::parseNiKeyframeController(NIFKeyframeController& /*controller*/)
     return false;
 }
 
-bool NIFParser::parseNiKeyframeData(NIFAnimationClip& /*clip*/) {
-    return false;
+bool NIFParser::parseNiKeyframeData(NIFAnimationClip& clip) {
+    if (!m_handle) return false;
+    nif_keyframe_data rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_keyframe_data(m_handle, &rec) != NIF_OK) return false;
+    keyframeDataToClip(rec, clip);
+    return true;
+}
+
+bool NIFParser::parseNiKeyframeDataAt(uint32_t blockIndex, NIFAnimationClip& clip) {
+    if (!m_handle) return false;
+    nif_keyframe_data rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_keyframe_data_at(m_handle, blockIndex, &rec) != NIF_OK) return false;
+    keyframeDataToClip(rec, clip);
+    return true;
+}
+
+bool NIFParser::parseKFData(const std::vector<uint8_t>& data,
+                            std::vector<NIFControllerSequence>& outSequences) {
+    outSequences.clear();
+    if (!parseFromData(data)) return false;
+
+    NIFControllerSequence seq;
+    if (!parseNiControllerSequence(seq)) return false;
+
+    for (auto& cb : seq.controlledBlocks) {
+        if (cb.interpolatorIndex == 0xFFFFFFFF || !m_handle) continue;
+        nif_interpolator interp;
+        std::memset(&interp, 0, sizeof(interp));
+        if (nif_parse_interpolator(m_handle, cb.interpolatorIndex, &interp) != NIF_OK) {
+            continue;
+        }
+        if (interp.kind == NIF_INTERPOLATOR_KIND_TRANSFORM) {
+            if (interp.data_index != 0xFFFFFFFF) {
+                NIFAnimationClip clip;
+                if (parseNiKeyframeDataAt(interp.data_index, clip) &&
+                    !clip.keyframes.empty()) {
+                    clip.frequency = seq.frequency;
+                    cb.clip = std::move(clip);
+                }
+            } else {
+                NIFAnimationClip clip;
+                clip.frequency = seq.frequency;
+                NIFKeyframe kf;
+                kf.time = 0.0f;
+                kf.translation = staticTranslation(interp.translation);
+                kf.rotation = staticRotation(interp.rotation);
+                kf.scale = staticScale(interp.scale);
+                clip.keyframes.push_back(kf);
+                clip.duration = 0.0f;
+                cb.clip = std::move(clip);
+            }
+        }
+        // U1: NiFloatInterpolator morph targets and NiBSplineCompTransform
+        // spline evaluation (formula unconfirmed, v1011/v1019) are not applied.
+    }
+
+    outSequences.push_back(std::move(seq));
+    LOGD("KF parsed: seq=%s blocks=%zu stop=%.6f loop=%d",
+         outSequences.back().name.c_str(), outSequences.back().controlledBlocks.size(),
+         outSequences.back().stopTime, outSequences.back().loop ? 1 : 0);
+    return true;
 }
 
 bool NIFParser::parseNiTextKeyExtraData(std::vector<NIFTextKey>& /*textKeys*/) {

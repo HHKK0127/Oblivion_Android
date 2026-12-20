@@ -415,6 +415,10 @@ struct NIFKeyframeController {
     NIFAnimationClip clip;
     // Phase 30: resolved bone index for fast lookup
     int32_t resolvedBoneIndex = -1;
+    // Name resolved from the sequence's NiStringPalette Node Name offset.
+    // Empty when nodeNameOffset is the 0xFFFF sentinel or the palette lookup
+    // did not resolve.
+    std::string targetName;
 
     // Raw NiControllerSequence::ControlledBlock fields (version 20.0.0.4).
     // Node and controller names are not stored inline; they live in the

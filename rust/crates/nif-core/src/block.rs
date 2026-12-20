@@ -1660,6 +1660,92 @@ impl<'a> BlockReader<'a> {
         self.parse_keyframe_data_at(index)
     }
 
+    /// An interpolator block at `index` for the KF animation path (U1).
+    ///
+    /// Only the interpolator types the 20.0.0.4 `.kf` streams in U1 carry are
+    /// decoded, with the same layouts the walker measures:
+    /// `NiTransformInterpolator`, `NiFloatInterpolator` and
+    /// `NiBSplineCompTransformInterpolator`. The compact spline evaluation
+    /// formula is still not decoded (v1011/v1019); its `Transform` field is
+    /// returned as stored.
+    pub(crate) fn parse_interpolator_at(&mut self, index: u32) -> Option<Interpolator> {
+        let type_name = self.block_type_name(index);
+        let offset = self.locate(index)?;
+        self.r.set_pos(offset);
+        self.r.clear_error();
+        match type_name.as_str() {
+            "NiTransformInterpolator" => {
+                let translation = self.vector3();
+                let rotation = self.quaternion();
+                let scale = self.r.f32();
+                if self.header.version <= 0x0A01_006D {
+                    self.r.skip(3); // TRS Valid
+                }
+                let data_index = self.r.u32();
+                if self.r.has_error() {
+                    return None;
+                }
+                Some(Interpolator::Transform(TransformInterpolator {
+                    translation,
+                    rotation,
+                    scale,
+                    data_index,
+                }))
+            }
+            "NiFloatInterpolator" => {
+                let value = self.r.f32();
+                let data_index = self.r.u32();
+                if self.r.has_error() {
+                    return None;
+                }
+                Some(Interpolator::Float(FloatInterpolator {
+                    value,
+                    data_index,
+                }))
+            }
+            "NiBSplineCompTransformInterpolator" => {
+                let _start_time = self.r.f32();
+                let _stop_time = self.r.f32();
+                let spline_data = self.r.u32();
+                let basis_data = self.r.u32();
+                let translation = self.vector3();
+                let rotation = self.quaternion();
+                let scale = self.r.f32();
+                let handles = [self.r.u32(), self.r.u32(), self.r.u32()];
+                let mut offsets = [0.0f32; 6];
+                for value in offsets.iter_mut() {
+                    *value = self.r.f32();
+                }
+                if self.r.has_error() {
+                    return None;
+                }
+                Some(Interpolator::BSplineCompTransform(
+                    BSplineCompTransformInterpolator {
+                        translation,
+                        rotation,
+                        scale,
+                        spline_data,
+                        basis_data,
+                        handles,
+                        offsets,
+                    },
+                ))
+            }
+            _ => None,
+        }
+    }
+
+    /// One quaternion (4 little-endian floats). The stream stores the
+    /// `Quaternion` fields in declaration order w, x, y, z (nif.xml), so map
+    /// them back into `Vector4` x/y/z/w.
+    fn quaternion(&mut self) -> Vector4 {
+        let w = self.r.f32();
+        let x = self.r.f32();
+        let y = self.r.f32();
+        let z = self.r.f32();
+        Vector4 { x, y, z, w }
+    }
+
     /// The first `NiFloatData` block of the file.
     ///
     /// The walker dispatches this type to `skip_key_group("float")`, and the
@@ -1920,12 +2006,12 @@ impl<'a> BlockReader<'a> {
         let mut keys = Vec::with_capacity(count as usize);
         for _ in 0..count {
             let time = self.r.f32();
-            let value = Vector4 {
-                x: self.r.f32(),
-                y: self.r.f32(),
-                z: self.r.f32(),
-                w: self.r.f32(),
-            };
+            // Quaternion stream field order is w, x, y, z (nif.xml).
+            let w = self.r.f32();
+            let x = self.r.f32();
+            let y = self.r.f32();
+            let z = self.r.f32();
+            let value = Vector4 { x, y, z, w };
             let mut tbc = [0.0; 3];
             if rotation_type == 3 {
                 for component in tbc.iter_mut() {
@@ -2452,4 +2538,43 @@ impl KeyframeData {
         }
         clip
     }
+}
+
+/// A decoded `NiTransformInterpolator`: the base TRS and the `Data` ref
+/// (`u32::MAX` when the interpolator holds a static transform).
+#[derive(Clone, Debug, PartialEq)]
+pub struct TransformInterpolator {
+    pub translation: Vector3,
+    pub rotation: Vector4,
+    pub scale: f32,
+    pub data_index: u32,
+}
+
+/// A decoded `NiFloatInterpolator`: the base value and the `Data` ref.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FloatInterpolator {
+    pub value: f32,
+    pub data_index: u32,
+}
+
+/// A decoded `NiBSplineCompTransformInterpolator`. The fields are stored
+/// exactly as the file carries them; the compact spline evaluation itself is
+/// not implemented here (v1011/v1019).
+#[derive(Clone, Debug, PartialEq)]
+pub struct BSplineCompTransformInterpolator {
+    pub translation: Vector3,
+    pub rotation: Vector4,
+    pub scale: f32,
+    pub spline_data: u32,
+    pub basis_data: u32,
+    pub handles: [u32; 3],
+    pub offsets: [f32; 6],
+}
+
+/// One interpolator block returned by [`BlockReader::parse_interpolator_at`].
+#[derive(Clone, Debug, PartialEq)]
+pub enum Interpolator {
+    Transform(TransformInterpolator),
+    Float(FloatInterpolator),
+    BSplineCompTransform(BSplineCompTransformInterpolator),
 }

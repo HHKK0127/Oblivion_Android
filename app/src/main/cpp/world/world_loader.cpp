@@ -4,7 +4,9 @@
 #include "../assets/mesh_builder.h"
 #include "../geometry/skin_partition_packer.h"
 #include <android/log.h>
+#include <algorithm>
 #include <cmath>
+#include <fstream>
 
 #define LOG_TAG_WL "WorldLoader"
 #ifdef ENABLE_DEBUG_LOGS
@@ -15,6 +17,34 @@
 #define LOGI_WL(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG_WL, __VA_ARGS__)
 #define LOGW_WL(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG_WL, __VA_ARGS__)
 #define LOGE_WL(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG_WL, __VA_ARGS__)
+
+namespace {
+
+// U1 S0: the default animation lives next to the model (same-directory
+// convention <MODL dir>/Idle.KF; AssetManager/BSA lookup is case-insensitive).
+std::string companionIdleKfPath(const std::string& nifPath) {
+    std::string normalized = nifPath;
+    std::replace(normalized.begin(), normalized.end(), '\\', '/');
+    const size_t slash = normalized.find_last_of('/');
+    const std::string dir = (slash == std::string::npos)
+                                ? std::string()
+                                : normalized.substr(0, slash + 1);
+    return dir + "idle.kf";
+}
+
+std::vector<uint8_t> readLooseFile(const std::string& path) {
+    std::ifstream file(path, std::ios::binary | std::ios::ate);
+    if (!file.is_open()) return {};
+    const std::streamoff size = file.tellg();
+    if (size <= 0) return {};
+    std::vector<uint8_t> data(static_cast<size_t>(size));
+    file.seekg(0, std::ios::beg);
+    file.read(reinterpret_cast<char*>(data.data()), size);
+    if (!file.good() && !file.eof()) return {};
+    return data;
+}
+
+}  // namespace
 
 // ============================================================================
 // WorldEntity
@@ -128,6 +158,34 @@ std::shared_ptr<NIFCache> WorldLoader::getOrParseNIF(const std::string& nifPath)
     if (cache->hasAnimation) {
         LOGD_WL("NIF has animation: %u sequences",
                 cache->controllerManager.controllerSequenceCount);
+    }
+
+    // U1 S0: skinned actors whose NIF carries no NiControllerManager play the
+    // companion idle.kf in the model directory.
+    if (!cache->hasAnimation && cache->hasSkin) {
+        const std::string kfPath = companionIdleKfPath(nifPath);
+        std::vector<uint8_t> kfData;
+        if (assetManager) {
+            kfData = assetManager->loadFileData(kfPath);
+        }
+        if (kfData.empty()) {
+            kfData = readLooseFile(kfPath);
+        }
+        if (!kfData.empty()) {
+            NIFParser kfParser;
+            if (kfParser.parseKFData(kfData, cache->controllerManager.sequences) &&
+                !cache->controllerManager.sequences.empty()) {
+                cache->hasAnimation = true;
+                cache->controllerManager.controllerSequenceCount =
+                    static_cast<uint32_t>(cache->controllerManager.sequences.size());
+                const auto& seq = cache->controllerManager.sequences.front();
+                LOGI_WL("KF loaded path=%s bytes=%zu seq=%s blocks=%zu stop=%.6f",
+                        kfPath.c_str(), kfData.size(), seq.name.c_str(),
+                        seq.controlledBlocks.size(), seq.stopTime);
+            } else {
+                LOGW_WL("Failed to parse KF: %s (%zu bytes)", kfPath.c_str(), kfData.size());
+            }
+        }
     }
 
     // Try to parse collision data

@@ -29,9 +29,9 @@ use std::ffi::{c_char, c_int, CStr};
 use std::panic::catch_unwind;
 
 use nif_core::{
-    CollisionObject, CollisionShape, ControllerSequence, FloatKey, Geometry, KeyframeData,
-    Matrix3x3, NifError, NifParser, RigidBodyInfo, SkinData, SkinInstance, SkinPartition,
-    Transform, TriStripsData,
+    CollisionObject, CollisionShape, ControllerSequence, FloatKey, Geometry, Interpolator,
+    KeyframeData, Matrix3x3, NifError, NifParser, RigidBodyInfo, SkinData, SkinInstance,
+    SkinPartition, Transform, TriStripsData,
 };
 
 /// The call succeeded.
@@ -61,6 +61,12 @@ pub const NIF_ERROR_INCOMPLETE: c_int = -9;
 /// Field selector for [`nif_collision_text`]: the name of the node the
 /// collision object targets.
 pub const NIF_COLL_FIELD_TARGET_NAME: c_int = 0;
+
+/// Interpolator kind tags for [`NifInterpolator::kind`].
+pub const NIF_INTERPOLATOR_KIND_NONE: u32 = 0;
+pub const NIF_INTERPOLATOR_KIND_TRANSFORM: u32 = 1;
+pub const NIF_INTERPOLATOR_KIND_FLOAT: u32 = 2;
+pub const NIF_INTERPOLATOR_KIND_BSPLINE_COMP_TRANSFORM: u32 = 3;
 
 /// Field selector for [`nif_geometry_text`]: the shape's object name.
 pub const NIF_GEOM_FIELD_NAME: c_int = 0;
@@ -724,6 +730,19 @@ const _: () = assert!(
             _ => 52,
         }
 );
+
+/// One interpolator block of a `.kf` stream, mirroring `nif_interpolator`.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct NifInterpolator {
+    pub kind: u32,
+    pub data_index: u32,
+    pub translation: [f32; 3],
+    pub rotation: [f32; 4],
+    pub scale: f32,
+    pub float_value: f32,
+}
+const _: () = assert!(size_of::<NifInterpolator>() == 44);
 
 /// What a handle points at: a magic marker in front of the parser itself, plus
 /// the last parsed skin/collision/animation blocks — their records borrow out
@@ -2182,6 +2201,136 @@ pub unsafe extern "C" fn nif_parse_bspline_comp_float_interpolator(
             float_half_range: parsed.float_half_range,
         };
         succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the keyframe data block at block-table `index`.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_keyframe_data_at(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifKeyframeData,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "keyframe data") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_keyframe_data_at(index) {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiKeyframeData/NiTransformData"),
+        };
+        let record = store_keyframe_data(borrowed, &parsed);
+        *out = record;
+        succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the interpolator block at block-table `index`.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or one
+/// writable, correctly aligned record.
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_interpolator(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifInterpolator,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "interpolator") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_interpolator_at(index) {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "interpolator"),
+        };
+        let record = match parsed {
+            Interpolator::Transform(transform) => NifInterpolator {
+                kind: NIF_INTERPOLATOR_KIND_TRANSFORM,
+                data_index: transform.data_index,
+                translation: [
+                    transform.translation.x,
+                    transform.translation.y,
+                    transform.translation.z,
+                ],
+                rotation: [
+                    transform.rotation.x,
+                    transform.rotation.y,
+                    transform.rotation.z,
+                    transform.rotation.w,
+                ],
+                scale: transform.scale,
+                float_value: 0.0,
+            },
+            Interpolator::Float(float) => NifInterpolator {
+                kind: NIF_INTERPOLATOR_KIND_FLOAT,
+                data_index: float.data_index,
+                translation: [0.0; 3],
+                rotation: [0.0, 0.0, 0.0, 1.0],
+                scale: 1.0,
+                float_value: float.value,
+            },
+            Interpolator::BSplineCompTransform(spline) => NifInterpolator {
+                kind: NIF_INTERPOLATOR_KIND_BSPLINE_COMP_TRANSFORM,
+                data_index: spline.spline_data,
+                translation: [
+                    spline.translation.x,
+                    spline.translation.y,
+                    spline.translation.z,
+                ],
+                rotation: [
+                    spline.rotation.x,
+                    spline.rotation.y,
+                    spline.rotation.z,
+                    spline.rotation.w,
+                ],
+                scale: spline.scale,
+                float_value: 0.0,
+            },
+        };
+        *out = record;
+        succeed(borrowed)
+    })
+}
+
+/// Copies the name at `offset` of the `NiStringPalette` block at
+/// `palette_index` into `out` (snprintf style). Returns 0 for the `0xFFFF`
+/// sentinel or when the palette / offset does not resolve.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out` must be NULL or at
+/// least `capacity` writable bytes when `capacity` is non-zero.
+#[no_mangle]
+pub unsafe extern "C" fn nif_string_palette_name(
+    handle: *mut Handle,
+    palette_index: u32,
+    offset: u32,
+    out: *mut c_char,
+    capacity: usize,
+) -> c_int {
+    guard(0, handle, |borrowed| {
+        let name = borrowed
+            .parser
+            .parse_string_palette(palette_index)
+            .and_then(|palette| palette.name_at(offset).map(str::to_owned));
+        match name {
+            Some(name) => {
+                let needed = write_c_string(name.as_bytes(), out, capacity);
+                set_message(borrowed, "");
+                needed
+            }
+            None => {
+                let needed = write_c_string(b"", out, capacity);
+                set_message(borrowed, "");
+                needed
+            }
+        }
     })
 }
 

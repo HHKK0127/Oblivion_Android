@@ -265,6 +265,7 @@ SOURCES=(
   app/src/main/cpp/tests/phase48_stress_test.cpp
   app/src/main/cpp/tests/phase48_integration_test.cpp
   app/src/main/cpp/tests/phase30_integration_test.cpp
+  app/src/main/cpp/tests/animation_u1_tests.cpp
   app/src/main/cpp/tests/watr_decode_tests.cpp
   app/src/main/cpp/tests/xtel_decode_tests.cpp
   app/src/main/cpp/tests/clas_decode_tests.cpp

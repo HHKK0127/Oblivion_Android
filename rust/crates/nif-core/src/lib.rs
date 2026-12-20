@@ -29,12 +29,13 @@ mod reader;
 mod walk;
 
 pub use block::{
-    AnimationClip, AnimationKeyframe, BSplineCompFloatInterpolator, BSplineTransformInterpolator,
-    BoneData, BoolInterpolator, BoolKey, BoolKeyGroup, CollisionObject, CollisionShape,
-    ControllerManager, ControllerSequence, FloatKey, FloatKeyGroup, KeyframeController,
-    KeyframeData, PackedWeight, Partition, Point3Interpolator, QuaternionKey, RigidBodyInfo,
-    RigidBodyRead, ShapeType, SkinData, SkinInstance, SkinPartition, StringPalette, TextKey,
-    TriStripsData, Vector3Key, Vector3KeyGroup, VertexWeight,
+    AnimationClip, AnimationKeyframe, BSplineCompFloatInterpolator,
+    BSplineCompTransformInterpolator, BSplineTransformInterpolator, BoneData, BoolInterpolator,
+    BoolKey, BoolKeyGroup, CollisionObject, CollisionShape, ControllerManager, ControllerSequence,
+    FloatInterpolator, FloatKey, FloatKeyGroup, Interpolator, KeyframeController, KeyframeData,
+    PackedWeight, Partition, Point3Interpolator, QuaternionKey, RigidBodyInfo, RigidBodyRead,
+    ShapeType, SkinData, SkinInstance, SkinPartition, StringPalette, TextKey,
+    TransformInterpolator, TriStripsData, Vector3Key, Vector3KeyGroup, VertexWeight,
 };
 
 use std::fmt;
@@ -567,6 +568,20 @@ impl NifParser {
     pub fn parse_keyframe_data(&self) -> Option<KeyframeData> {
         block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
             .parse_keyframe_data()
+    }
+
+    /// The keyframe data block at block-table `index` (the `.kf` stream has one
+    /// `NiTransformData` per animated channel group).
+    pub fn parse_keyframe_data_at(&self, index: u32) -> Option<KeyframeData> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_keyframe_data_at(index)
+    }
+
+    /// The interpolator block at block-table `index` (U1 KF path: transform,
+    /// float and compact BSpline transform interpolators).
+    pub fn parse_interpolator_at(&self, index: u32) -> Option<Interpolator> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_interpolator_at(index)
     }
 
     /// The first `NiFloatData` block of the file: one float KeyGroup as the
@@ -2562,7 +2577,7 @@ mod tests {
         built.block(ninode_table("Root"));
         built.block(keyframe_data_body(
             1,
-            &[(0.5, [0.0, 0.0, 0.0, 1.0]), (1.0, [0.0, 0.0, 0.5, 0.5])],
+            &[(0.5, [1.0, 0.0, 0.0, 0.0]), (1.0, [0.5, 0.0, 0.0, 0.5])],
             &[(0.25, [1.0, 2.0, 3.0])],
             &[],
         ));

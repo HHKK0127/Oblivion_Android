@@ -67,10 +67,19 @@ public:
     bool parseNiControllerSequence(NIFControllerSequence& sequence);
     bool parseNiKeyframeController(NIFKeyframeController& controller);
     bool parseNiKeyframeData(NIFAnimationClip& clip);
+    bool parseNiKeyframeDataAt(uint32_t blockIndex, NIFAnimationClip& clip);
     bool parseNiTextKeyExtraData(std::vector<NIFTextKey>& textKeys);
     bool parseNiTransformController(NIFTransformController& controller);
     bool resolveControllerReferences(NIFControllerManager& manager,
                                      const std::vector<NIFKeyframeData>& keyframeDataArray);
+
+    // U1: load a standalone .kf stream (NiControllerSequence + interpolators).
+    // Resolves each ControlledBlock's target name through the sequence's
+    // NiStringPalette and fills cb.clip from the referenced NiTransformData
+    // (or a single static keyframe for a Data=-1 transform interpolator).
+    // NiBSplineComp* evaluation and morph float targets are out of U1 scope.
+    bool parseKFData(const std::vector<uint8_t>& data,
+                     std::vector<NIFControllerSequence>& outSequences);
 
     // --- Phase 30: Physics (Havok) ---
     bool parseBhkCollisionObject(CollisionObject& obj);

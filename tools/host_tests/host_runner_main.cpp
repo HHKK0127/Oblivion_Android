@@ -4,6 +4,7 @@
 #include <string>
 #include "tests/script_vm_tests.h"
 #include "tests/phase30_integration_test.h"
+#include "tests/animation_u1_tests.h"
 #include "tests/phase45_unit_tests.h"
 #include "tests/phase48_stress_test.h"
 #include "tests/phase48_integration_test.h"
@@ -166,7 +167,13 @@ int main() {
         AssetExtensionTests t;
         const bool ok = t.runAllTests();
         runSuite("AssetExtensionTests", ok, t.getSummary(), failed);
-    }    {
+    }
+    {
+        AnimationU1Tests t;
+        const bool ok = t.runAllTests();
+        runSuite("AnimationU1Tests", ok, t.getSummary(), failed, t.wasSkipped());
+    }
+    {
         BookImageTokenTests t;
         const bool ok = t.runAllTests();
         runSuite("BookImageTokenTests", ok, t.getSummary(), failed);

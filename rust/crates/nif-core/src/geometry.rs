@@ -48,10 +48,14 @@ impl<'a> Decoder<'a> {
         let mut mesh_count = 0;
         for index in 0..block_count {
             let type_name = self.block_type_name(index as u32);
-            if type_name != "NiTriShape" && type_name != "NiTriStrips" {
+            if index >= self.nodes.len() {
                 continue;
             }
-            if index >= self.nodes.len() {
+            if type_name == "NiNode" || type_name == "NiBillboardNode" {
+                self.parse_node_name(index);
+                continue;
+            }
+            if type_name != "NiTriShape" && type_name != "NiTriStrips" {
                 continue;
             }
             if self.parse_geometry_node(index) {
@@ -59,6 +63,29 @@ impl<'a> Decoder<'a> {
             }
         }
         mesh_count
+    }
+
+    /// NiNode / NiBillboardNode: only the inline NiObjectNET object name is
+    /// needed by the animation target lookup (KF target names match skeleton
+    /// node names). The scene graph parent pointers stay unwired, matching
+    /// `parseObjectArray`.
+    fn parse_node_name(&mut self, index: usize) {
+        // Only the 20.x streams use this pass. The legacy formats keep the
+        // original parseObjectArray name behavior pinned by the tests (the
+        // prefixed 10.x streams read an empty root name; pre-5.0.0.1 reads the
+        // inline type name before the object name).
+        if self.header.version < 0x1400_0000 {
+            return;
+        }
+        let body_offset = match self.locate(index as u32) {
+            Some(offset) => offset,
+            None => return,
+        };
+        self.r.set_pos(body_offset);
+        self.r.clear_error();
+        if let Ok(name) = self.r.string() {
+            self.nodes[index].name = name;
+        }
     }
 
     /// Resolved type name of one block, empty when the index is out of range.

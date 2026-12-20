@@ -49,7 +49,8 @@ bool AssetExtensionTests::runAllTests() {
 
     // 1. Readable: a loader exists, so no report line may be produced.
     {
-        for (const char* ext : {"nif", "dds", "xml", "fnt", "mp3", "wav", "lip", "lod"}) {
+        for (const char* ext : {"nif", "dds", "xml", "fnt", "mp3", "wav", "lip", "lod",
+                                "kf"}) {
             record(std::string("supported: ") + ext,
                    oblivion::classifyAssetExtension(ext) ==
                        oblivion::AssetExtensionKind::kSupported);
@@ -58,7 +59,7 @@ bool AssetExtensionTests::runAllTests() {
 
     // 2. Known but unread: reported, and .tex stays visible for the font work.
     {
-        for (const char* ext : {"kf", "egm", "spt", "tri", "cmp", "egt", "scc", "tex",
+        for (const char* ext : {"egm", "spt", "tri", "cmp", "egt", "scc", "tex",
                                 "txt", "obj", "kfm", "ifl", "fim", "html", "bat",
                                 "ctl", "psd"}) {
             record(std::string("known but unread: ") + ext,
@@ -88,18 +89,17 @@ bool AssetExtensionTests::runAllTests() {
             "nif", "kf", "KF", ".egm", "kf", "", "lod", "tex", "tex", "xyz",
         };
         const auto counts = oblivion::countUnsupportedExtensions(input);
-        record("only unread extensions are counted", counts.size() == 4);
+        record("only unread extensions are counted", counts.size() == 3);
         record("counts are per extension and sorted",
-               counts.size() == 4 && counts[0].extension == "egm" && counts[0].files == 1 &&
-               counts[1].extension == "kf" && counts[1].files == 3 &&
-               counts[2].extension == "tex" && counts[2].files == 2 &&
-               counts[3].extension == "xyz" && counts[3].files == 1);
+               counts.size() == 3 && counts[0].extension == "egm" && counts[0].files == 1 &&
+               counts[1].extension == "tex" && counts[1].files == 2 &&
+               counts[2].extension == "xyz" && counts[2].files == 1);
         record("known-but-unread keeps its kind",
-               counts.size() == 4 && counts[1].kind ==
+               counts.size() == 3 && counts[0].kind ==
                    oblivion::AssetExtensionKind::kKnownUnimplemented);
         record("unknown keeps its kind",
-               counts.size() == 4 &&
-                   counts[3].kind == oblivion::AssetExtensionKind::kUnknown);
+               counts.size() == 3 &&
+                   counts[2].kind == oblivion::AssetExtensionKind::kUnknown);
     }
 
     // 6. Readable-only input: no report lines.

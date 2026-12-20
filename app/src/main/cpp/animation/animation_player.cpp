@@ -110,10 +110,40 @@ void AnimationPlayer::buildTracks(SequenceState& state) {
     const auto& seq = (*sequences)[state.sequenceIndex];
     state.tracks.clear();
 
-    // Build tracks from controlled blocks
+    size_t resolved = 0;
+    size_t unresolved = 0;
+    size_t fallback = 0;
+    size_t emptyTarget = 0;
+
+    // Build tracks from controlled blocks. KF targets are matched by the
+    // Node Name string resolved from the sequence's string palette; v405
+    // rules StoreTargets does not write a bone index, so resolvedBoneIndex
+    // stays -1 for .kf streams.
     for (const auto& cb : seq.controlledBlocks) {
+        int boneIndex = cb.resolvedBoneIndex;
+        const bool empty = (cb.nodeNameOffset == 0xFFFF) || cb.targetName.empty();
+        if (boneIndex < 0 && !empty && skeleton) {
+            boneIndex = skeleton->getBoneIndex(cb.targetName);
+            if (boneIndex < 0 && cb.targetName == "Bip01") {
+                // StoreTargets epilogue: an exact "Bip01" target falls back to
+                // "Bip02" when the skeleton carries that node (v405).
+                const int fallbackIndex = skeleton->getBoneIndex("Bip02");
+                if (fallbackIndex >= 0) {
+                    boneIndex = fallbackIndex;
+                    ++fallback;
+                }
+            }
+        }
+        if (empty) {
+            ++emptyTarget;
+        } else if (boneIndex >= 0) {
+            ++resolved;
+        } else {
+            ++unresolved;
+        }
+
         BoneTrack track;
-        track.boneIndex = cb.resolvedBoneIndex;
+        track.boneIndex = boneIndex;
 
         // Use the clip's keyframes
         if (!cb.clip.keyframes.empty()) {
@@ -125,8 +155,9 @@ void AnimationPlayer::buildTracks(SequenceState& state) {
         }
     }
 
-    LOGD("Built %zu tracks for sequence '%s'",
-         state.tracks.size(), seq.name.c_str());
+    LOGD("Built %zu tracks for sequence '%s' (targets resolved=%zu/%zu unresolved=%zu fallback=%zu empty=%zu)",
+         state.tracks.size(), seq.name.c_str(), resolved, seq.controlledBlocks.size(),
+         unresolved, fallback, emptyTarget);
 }
 
 int AnimationPlayer::findKeyIndex(const std::vector<NIFKeyframe>& keys, float time) {
@@ -326,6 +357,7 @@ void AnimationPlayer::update(float deltaTime) {
         }
 
         state.currentTime = newTime;
+        LOGD("seq=%s time=%.4f", seq.name.c_str(), newTime);
 
         // Emit text key events
         emitTextKeys(state, seq, oldTime, newTime);
@@ -349,6 +381,26 @@ void AnimationPlayer::update(float deltaTime) {
 
     // Update skeleton world transforms
     skeleton->update();
+
+    // U1 log condition: report at least one bone's world transform delta from
+    // its bind pose (identity skinning at bind). inverseBindMatrix is the
+    // inverse of the bind world transform (setBindPose).
+    for (const auto& state : activeSequences) {
+        if (!state.active || state.tracks.empty()) continue;
+        const int boneIndex = state.tracks.front().boneIndex;
+        if (boneIndex < 0) continue;
+        const auto& bone = skeleton->getBone(boneIndex);
+        const glm::mat4 bindWorld = glm::inverse(bone.inverseBindMatrix);
+        float maxDelta = 0.0f;
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                const float d = std::fabs(bone.worldTransform[i][j] - bindWorld[i][j]);
+                if (d > maxDelta) maxDelta = d;
+            }
+        }
+        LOGD("bone=%s delta=%.4f", bone.name.c_str(), maxDelta);
+        break;
+    }
 }
 
 void AnimationPlayer::getBoneMatrices(std::vector<glm::mat4>& outMatrices) const {

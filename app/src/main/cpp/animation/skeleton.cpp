@@ -53,14 +53,20 @@ bool Skeleton::buildFromNIF(const std::vector<NIFNode>& nodes,
         bone.firstChildIndex = -1;
         bone.childCount = 0;
 
-        // Try to find matching NiNode by index
-        if (i < nodes.size()) {
-            bone.name = nodes[i].name;
+        // BoneData[i] is parallel to NiSkinInstance.Bones[i] (v940): the
+        // block-table index of the NiNode whose name the bone carries, not
+        // the object-array position i. Fall back to i when the list is absent.
+        uint32_t nodeIndex = (i < skinInstance.boneNodeIndices.size())
+                                 ? skinInstance.boneNodeIndices[i]
+                                 : i;
+        if (nodeIndex < nodes.size()) {
+            bone.name = nodes[nodeIndex].name;
             nameToIndex[bone.name] = static_cast<int>(i);
 
             // Resolve parent from NiNode hierarchy
-            if (nodes[i].parentIndex >= 0 && nodes[i].parentIndex < static_cast<int32_t>(numBones)) {
-                bone.parentIndex = nodes[i].parentIndex;
+            if (nodes[nodeIndex].parentIndex >= 0 &&
+                nodes[nodeIndex].parentIndex < static_cast<int32_t>(numBones)) {
+                bone.parentIndex = nodes[nodeIndex].parentIndex;
             }
         } else {
             bone.name = "bone_" + std::to_string(i);

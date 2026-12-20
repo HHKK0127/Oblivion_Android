@@ -606,7 +606,30 @@ typedef struct nif_bspline_comp_float_interpolator {
     float float_half_range;
 } nif_bspline_comp_float_interpolator;
 
+/* Interpolator kind tags for nif_interpolator.kind. */
+#define NIF_INTERPOLATOR_KIND_NONE 0
+#define NIF_INTERPOLATOR_KIND_TRANSFORM 1
+#define NIF_INTERPOLATOR_KIND_FLOAT 2
+#define NIF_INTERPOLATOR_KIND_BSPLINE_COMP_TRANSFORM 3
+
+/* One interpolator block of a .kf stream (U1 KF path). For a transform
+ * interpolator, `data_index` is the NiTransformData / NiKeyframeData block
+ * reference, or 0xFFFFFFFF when the transform is static. For a float
+ * interpolator, `data_index` is the NiFloatData reference and `float_value`
+ * is the stored value. The BSpline compact transform carries the file's
+ * stored Transform fields; its spline evaluation formula is not decoded
+ * here (v1011/v1019). 44 bytes at either pointer width. */
+typedef struct nif_interpolator {
+    uint32_t kind;
+    uint32_t data_index;
+    float translation[3];
+    float rotation[4];
+    float scale;
+    float float_value;
+} nif_interpolator;
+
 /* Animation layout checks against the Rust definitions. */
+NIF_FFI_STATIC_ASSERT(sizeof(nif_interpolator) == 44, nif_ffi_interpolator_size);
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
 NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key) == 16, nif_ffi_text_key_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key, value) == 8, nif_ffi_text_key_value_offset);
@@ -728,6 +751,28 @@ int nif_parse_bspline_transform_interpolator(
  * file. Layout only; no B-spline evaluation. */
 int nif_parse_bspline_comp_float_interpolator(
     void *handle, nif_bspline_comp_float_interpolator *out);
+
+/* Fills `out` with the keyframe data block at block-table `index`, or
+ * NIF_ERROR_NO_BLOCK when the index is out of range, names another block
+ * type, or the block could not be read. Its pointers borrow from the
+ * handle's key arrays, so a caller copies what it needs before the next
+ * call. */
+int nif_parse_keyframe_data_at(void *handle, uint32_t index,
+                               nif_keyframe_data *out);
+
+/* Fills `out` with the interpolator block at block-table `index`
+ * (NiTransformInterpolator / NiFloatInterpolator /
+ * NiBSplineCompTransformInterpolator), or NIF_ERROR_NO_BLOCK when the index
+ * is out of range or names another type. */
+int nif_parse_interpolator(void *handle, uint32_t index,
+                           nif_interpolator *out);
+
+/* Copies the NUL-terminated name at `offset` of the NiStringPalette block at
+ * `palette_index` into `out` (snprintf style). Returns 0 when the offset is
+ * the 0xFFFF sentinel, the block is not a palette, or the offset is past
+ * the blob. */
+int nif_string_palette_name(void *handle, uint32_t palette_index,
+                            uint32_t offset, char *out, size_t capacity);
 
 /* ---------------------------------------------------------------------------
  * Scene nodes and header
