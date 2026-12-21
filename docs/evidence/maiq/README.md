@@ -99,3 +99,9 @@
 - 確認できた: APK 最新化・install・md5 一致、`emulator-5554` 環境、ムアイクの ACHR `0xAA5B` 配置、NPC_ `0xC47EC` の `ID:1002` 生成、ボディメッシュ描画、AI パッケージによる移動、異常クラッシュなし。
 - できなかった / 未確認: FaceGen 頭部の描画、待機アニメーション再生、ムアイクとの会話開始、ムアイクの DIAL/INFO トピック一覧生成、INFO 条件評価の採用/不採用理由、トピック選択・応答、スクリプト実行、クエスト段階変化。
 - 実機 `G0011K0602760BPN` での受入は未実施（本ファイルは `device: emulator` の検証記録であり実機受入ではない）。
+
+## #341（#A）FaceGen 頭部未描画の切り分け・修正（2026-12-21 追記）
+
+- 原因は `Renderer` が `loadNpcHeadPart(assets, part.spec, coeffs, part)` と `out.spec` に別名になる引数を渡していたこと。`out = HeadPartRuntime{}` のリセットで `spec` が空になり全 head part が失敗していた。
+- 修正は `d027239d`（`loadNpcHeadPart` 冒頭で `spec` をコピーしてから `out` をリセット + 別名呼び出しの回帰テスト）。
+- 切り分け・修正後エミュレータ検証の詳細は `30_facegen_head_fix.md`、ログは `30_facegen_head_fix_log.txt`、after 画像は `31_after_fix_maiq_head.png` / `32_after_fix_cell10_heads.png` を参照。
