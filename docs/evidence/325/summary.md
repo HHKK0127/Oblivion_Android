@@ -28,3 +28,9 @@
 - 履歴混入 2161 件の扱い（削除不要 / 履歴書き換え禁止のため裁定待ち）。
 - ホストテスト全体の CI 結果は push 後に確認する（#325 は未 merge・未 push）。
 - 実機・エミュレータ確認は対象外（スクリプト検査のみ）。
+
+## 裁定31 分類結果（停止）
+
+- 2161 件を分類: fixture 1（`test_cube.nif`）、extracted 2160（NIF 1546 / KF 609 / DDS 5、合計 270,833,558 B）、other 0。
+- extracted 2160 件のパス・blob_sha256・導入 commit・削除 commit は `docs/evidence/325/history_extracted.md` に保存。
+- 停止条件「extracted 1 件以上・処遇未定」に該当したため、baseline TSV / content_guard.py --history の変更・merge・push は未実施で停止。
