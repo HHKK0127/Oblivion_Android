@@ -8,7 +8,9 @@ Ruling 29 (2026-12-20): the allowlist is two-tier.
 
 Default mode checks tracked files and staged blobs. --history checks every
 reachable git object (git rev-list --objects --all) instead. History is never
-rewritten; the scan only reports counts and paths.
+rewritten; forbidden-extension blobs found in history must be a subset of the
+frozen history baseline (scripts/data/content_guard_history_baseline.tsv,
+Ruling 32). Any forbidden blob not in the baseline fails.
 """
 from __future__ import annotations
 
@@ -24,6 +26,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ALLOWLIST = ROOT / "scripts" / "data" / "content_guard_allowlist.tsv"
+DEFAULT_HISTORY_BASELINE = (
+    ROOT / "scripts" / "data" / "content_guard_history_baseline.tsv"
+)
 
 COLUMNS = [
     "path",
@@ -36,6 +41,14 @@ COLUMNS = [
     "reason",
     "approved_by",
 ]
+BASELINE_COLUMNS = [
+    "path",
+    "blob_sha256",
+    "first_commit",
+    "delete_commit",
+    "category",
+]
+BASELINE_CATEGORIES = {"fixture", "extracted"}
 FORBIDDEN_EXTS = {
     ".bsa", ".esm", ".esp", ".nif", ".dds", ".kf",
     ".wav", ".mp3", ".ogg", ".lip", ".ess",
@@ -173,6 +186,53 @@ def load_allowlist(path: Path) -> tuple[dict[str, dict], list[str]]:
                 rows[p] = row
     except OSError as exc:
         return {}, ["cannot read allowlist %s: %s" % (path, exc)]
+    return rows, errors
+
+
+def load_history_baseline(path: Path) -> tuple[dict[tuple[str, str], dict], list[str]]:
+    errors: list[str] = []
+    rows: dict[tuple[str, str], dict] = {}
+    try:
+        with path.open("r", encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh, delimiter="\t")
+            if reader.fieldnames != BASELINE_COLUMNS:
+                return {}, [
+                    "history baseline header mismatch: %r (expected %r)"
+                    % (reader.fieldnames, BASELINE_COLUMNS)
+                ]
+            for line_no, raw in enumerate(reader, 2):
+                if None in raw or any(v is None for v in raw.values()):
+                    errors.append("line %d: wrong column count" % line_no)
+                    continue
+                row = {k: (raw.get(k) or "").strip() for k in BASELINE_COLUMNS}
+                p = row["path"]
+                if not p or p.startswith("/") or ".." in Path(p).parts:
+                    errors.append("line %d: invalid path %r" % (line_no, p))
+                    continue
+                if not re.fullmatch(r"[0-9a-f]{64}", row["blob_sha256"]):
+                    errors.append("line %d: invalid blob_sha256 for %s" % (line_no, p))
+                    continue
+                if not re.fullmatch(r"[0-9a-f]{7,40}", row["first_commit"]):
+                    errors.append("line %d: invalid first_commit for %s" % (line_no, p))
+                    continue
+                if not re.fullmatch(r"[0-9a-f]{7,40}", row["delete_commit"]):
+                    errors.append("line %d: invalid delete_commit for %s" % (line_no, p))
+                    continue
+                if row["category"] not in BASELINE_CATEGORIES:
+                    errors.append(
+                        "line %d: invalid category %r for %s"
+                        % (line_no, row["category"], p)
+                    )
+                    continue
+                key = (p, row["blob_sha256"])
+                if key in rows:
+                    errors.append(
+                        "line %d: duplicate baseline row for %s" % (line_no, p)
+                    )
+                    continue
+                rows[key] = row
+    except OSError as exc:
+        return {}, ["cannot read history baseline %s: %s" % (path, exc)]
     return rows, errors
 
 
@@ -344,7 +404,11 @@ def batch_check(root: Path, oids: list[str]) -> dict[str, tuple[str, int]]:
     return meta
 
 
-def check_history(root: Path, allowlist: dict[str, dict]) -> int:
+def check_history(
+    root: Path,
+    allowlist: dict[str, dict],
+    baseline: dict[tuple[str, str], dict],
+) -> int:
     raw = run_git(root, ["rev-list", "--objects", "--all"])
     entries: list[tuple[str, str]] = []
     for line in raw.splitlines():
@@ -356,10 +420,11 @@ def check_history(root: Path, allowlist: dict[str, dict]) -> int:
         if path:
             entries.append((oid, path))
 
-    # Stop condition: if history contains non-allowlisted forbidden-extension
-    # blobs, report counts and paths and stop without rewriting history. Check
-    # this cheap path filter first so a large historical tree does not require
-    # decompressing every >2 MB blob.
+    # Ruling 32: history forbidden-extension blobs must be a subset of the
+    # frozen baseline (path, blob_sha256). History is never rewritten; a blob
+    # outside the baseline fails. Check this cheap path filter first so a large
+    # historical tree does not require decompressing every >2 MB blob.
+    violations: dict[str, set[str]] = {}
     forbidden_candidates = []
     for oid, path in entries:
         ext = Path(path).suffix.lower()
@@ -367,25 +432,40 @@ def check_history(root: Path, allowlist: dict[str, dict]) -> int:
             forbidden_candidates.append((oid, path, ext))
     if forbidden_candidates:
         fmeta = batch_check(root, sorted({oid for oid, _, _ in forbidden_candidates}))
-        hits: dict[str, str] = {}
+        baseline_paths = {path for path, _ in baseline}
+        need_forbidden_sha: dict[str, list[str]] = {}
+        forbidden_ext: dict[str, str] = {}
         for oid, path, ext in forbidden_candidates:
             info = fmeta.get(oid)
-            if info is not None and info[0] == "blob":
-                hits[path] = ext
-        if hits:
-            for path in sorted(hits):
-                print("FAIL(history): %s: history forbidden extension %s" % (path, hits[path]))
-            print(
-                "content_guard --history: FAILED: %d forbidden-extension path(s) in history "
-                "(stopped; history not rewritten)"
-                % len(hits)
-            )
-            return 1
+            if info is None or info[0] != "blob":
+                continue
+            if path not in baseline_paths:
+                add_violation(
+                    violations,
+                    path,
+                    ["history forbidden extension %s not in baseline" % ext],
+                )
+                continue
+            need_forbidden_sha.setdefault(oid, []).append(path)
+            forbidden_ext[path] = ext
+
+        def on_forbidden_sha(oid: str, data: bytes) -> None:
+            sha = sha256_bytes(data)
+            for path in need_forbidden_sha.get(oid, []):
+                if (path, sha) not in baseline:
+                    add_violation(
+                        violations,
+                        path,
+                        ["history forbidden extension %s not in baseline (sha256=%s)"
+                         % (forbidden_ext[path], sha)],
+                    )
+
+        if need_forbidden_sha:
+            batch_cat_blobs(root, sorted(need_forbidden_sha), on_forbidden_sha)
 
     oids = sorted({oid for oid, _ in entries})
     meta = batch_check(root, oids)
 
-    violations: dict[str, set[str]] = {}
     need_sha: list[str] = []
     sha_paths: dict[str, list[str]] = {}
     need_bin: list[str] = []
@@ -414,7 +494,7 @@ def check_history(root: Path, allowlist: dict[str, dict]) -> int:
             sha_paths.setdefault(oid, []).append(path)
             continue
         if ext in FORBIDDEN_EXTS and not is_forbidden_exempt(path):
-            add_violation(violations, path, ["history forbidden extension %s" % ext])
+            # Checked against the frozen baseline above; skip binary check.
             continue
         if size > BIG_BYTES and not is_big_binary_exempt(path):
             need_bin.append(oid)
@@ -454,8 +534,8 @@ def check_history(root: Path, allowlist: dict[str, dict]) -> int:
         )
         return 1
     print(
-        "content_guard --history: OK (%d reachable object entries, %d blob(s))"
-        % (len(entries), len(meta))
+        "content_guard --history: OK (%d reachable object entries, %d blob(s), %d baseline row(s))"
+        % (len(entries), len(meta), len(baseline))
     )
     return 0
 
@@ -468,14 +548,22 @@ def main(argv=None) -> int:
         help="allowlist TSV (default scripts/data/content_guard_allowlist.tsv)",
     )
     ap.add_argument(
+        "--baseline", type=Path, default=DEFAULT_HISTORY_BASELINE,
+        help="frozen history baseline TSV "
+             "(default scripts/data/content_guard_history_baseline.tsv)",
+    )
+    ap.add_argument(
         "--history", action="store_true",
-        help="scan all reachable git history (heavy; separate from default gate)",
+        help="scan all reachable git history against the frozen baseline (heavy; separate from default gate)",
     )
     args = ap.parse_args(argv)
     root = args.root.resolve()
     allowlist_path = args.allowlist
     if not allowlist_path.is_absolute():
         allowlist_path = (root / allowlist_path).resolve()
+    baseline_path = args.baseline
+    if not baseline_path.is_absolute():
+        baseline_path = (root / baseline_path).resolve()
     rows, errors = load_allowlist(allowlist_path)
     if errors:
         for err in errors:
@@ -484,7 +572,16 @@ def main(argv=None) -> int:
         return 1
     try:
         if args.history:
-            return check_history(root, rows)
+            baseline, baseline_errors = load_history_baseline(baseline_path)
+            if baseline_errors:
+                for err in baseline_errors:
+                    print("FAIL: history baseline: %s" % err)
+                print(
+                    "content_guard --history: baseline FAILED: %d error(s)"
+                    % len(baseline_errors)
+                )
+                return 1
+            return check_history(root, rows, baseline)
         return check_working_tree(root, rows)
     except RuntimeError as exc:
         print("FAIL: content_guard: %s" % exc)

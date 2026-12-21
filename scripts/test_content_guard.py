@@ -10,6 +10,7 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent / "content_guard.py"
 HEADER = "path\tsha256\tsize_bytes\ttier\tcommit_added\tdevice\tapk_md5\treason\tapproved_by\n"
+BASELINE_HEADER = "path\tblob_sha256\tfirst_commit\tdelete_commit\tcategory\n"
 
 
 def git(repo: Path, *args: str) -> None:
@@ -51,9 +52,25 @@ def row(path: str, data: bytes, tier: str = "verified", commit_added: str = "abc
                       device, apk_md5, reason, approved_by]) + "\n"
 
 
+def baseline_row(path: str, data: bytes, category: str = "extracted") -> str:
+    return "\t".join([
+        path, hashlib.sha256(data).hexdigest(), "abcdef1", "abcdef2", category,
+    ]) + "\n"
+
+
 def run_guard(repo: Path, allowlist: Path):
     return subprocess.run(
         [sys.executable, str(SCRIPT), "--root", str(repo), "--allowlist", str(allowlist)],
+        capture_output=True, text=True,
+    )
+
+
+def run_guard_history(repo: Path, allowlist: Path, baseline: Path):
+    return subprocess.run(
+        [
+            sys.executable, str(SCRIPT), "--root", str(repo),
+            "--allowlist", str(allowlist), "--baseline", str(baseline), "--history",
+        ],
         capture_output=True, text=True,
     )
 
@@ -140,6 +157,56 @@ def main() -> int:
         ok = (r.returncode != 0 and "tier=verified" in r.stdout
               and "apk_md5" in r.stdout and "allowlist FAILED" in r.stdout)
         print(("PASS" if ok else "FAIL"), "negative_verified_md5_empty", "rc=%d" % r.returncode)
+        fails += 0 if ok else 1
+
+        # 5. --history: forbidden blob covered by frozen baseline -> passes
+        repo, al = make_clean("history_baseline_ok")
+        old_nif = b"Gamebryo File Format, Version 20.0.0.5\nhistory-old\n"
+        add_file(repo, "app/src/main/assets/meshes/old.nif", old_nif)
+        commit(repo, "old nif")
+        bl = base / "bl_history_baseline_ok.tsv"
+        bl.write_text(
+            BASELINE_HEADER
+            + baseline_row("app/src/main/assets/meshes/old.nif", old_nif),
+            encoding="utf-8",
+        )
+        r = run_guard_history(repo, al, bl)
+        ok = (r.returncode == 0 and "content_guard --history: OK" in r.stdout
+              and "1 baseline row(s)" in r.stdout)
+        print(("PASS" if ok else "FAIL"), "history_baseline_covered", "rc=%d" % r.returncode)
+        fails += 0 if ok else 1
+
+        # 6. --history: forbidden blob not in baseline -> detected
+        repo, al = make_clean("history_neg_unlisted")
+        add_file(repo, "app/src/main/assets/meshes/extra.nif", b"Gamebryo File Format, Version 20.0.0.5\nnew\n")
+        commit(repo, "unlisted nif")
+        bl = base / "bl_history_neg_unlisted.tsv"
+        bl.write_text(BASELINE_HEADER, encoding="utf-8")
+        r = run_guard_history(repo, al, bl)
+        ok = (r.returncode != 0 and "extra.nif" in r.stdout
+              and "history forbidden extension .nif not in baseline" in r.stdout)
+        print(("PASS" if ok else "FAIL"), "history_negative_unlisted_nif", "rc=%d" % r.returncode)
+        fails += 0 if ok else 1
+
+        # 7. --history: same path but new blob sha not in baseline -> detected
+        repo, al = make_clean("history_neg_blob_changed")
+        add_file(repo, "app/src/main/assets/meshes/old.nif", old_nif)
+        commit(repo, "old nif")
+        new_nif = b"Gamebryo File Format, Version 20.0.0.5\nhistory-new\n"
+        add_file(repo, "app/src/main/assets/meshes/old.nif", new_nif)
+        commit(repo, "new nif body")
+        bl = base / "bl_history_neg_blob_changed.tsv"
+        bl.write_text(
+            BASELINE_HEADER
+            + baseline_row("app/src/main/assets/meshes/old.nif", old_nif),
+            encoding="utf-8",
+        )
+        r = run_guard_history(repo, al, bl)
+        new_sha = hashlib.sha256(new_nif).hexdigest()
+        ok = (r.returncode != 0 and "old.nif" in r.stdout
+              and "not in baseline (sha256=" in r.stdout
+              and new_sha in r.stdout)
+        print(("PASS" if ok else "FAIL"), "history_negative_blob_changed", "rc=%d" % r.returncode)
         fails += 0 if ok else 1
 
     print("CONTENT GUARD CONTROLS: %s" % ("ALL PASS" if fails == 0 else "FAILED (%d)" % fails))
