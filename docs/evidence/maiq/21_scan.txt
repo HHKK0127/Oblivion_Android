@@ -1,0 +1,15 @@
+source_logcat=/tmp/opencode/maiq_run/run2_logcat.txt
+lines=1214601 bytes=99012900 first=12-21 01:42:26.393 last=12-21 02:02:15.894
+FATAL EXCEPTION_count=0
+Fatal signal_count=0
+ANR in_count=0
+GL error 0x501_count=0
+E/AndroidRuntime_count=0
+Evaluated_count=0
+DialogueFilterEngine_count=0
+DFE__count=0
+openDialogueWithNpc_no_dialogue_0x000C47EC_count=1
+Dialogue_opened_Wine_0x0018D923_5_topics_count=1
+Placed_NPC_0x0000AA5B_count=1
+emulator_alive_pid=11938
+emulator_boot_completed=1

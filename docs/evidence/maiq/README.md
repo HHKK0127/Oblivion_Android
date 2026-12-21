@@ -1,0 +1,101 @@
+# ムアイク通し検体（device: emulator、2026-12-21）
+
+- `device: emulator`（`emulator-5554`）でのみ実施。実機 `G0011K0602760BPN` は `adb devices` に表示されていたが未使用。実機受入の代替ではない。
+- 状態: **停止（停止条件該当）**。ムアイクを対象にした会話が開かず、トピック一覧・INFO 条件評価・トピック選択・スクリプト実行へ到達できなかった。
+- 対象: master `e249be3d7fc66ae9d394bf7994b80a8078c257de`、x86_64 debug APK（md5 `a8d6fcf92bb7487b4bfccdafd8b8d70e`）。
+- `app/` は編集していない。確認は console と画面・logcat のみで行った。
+
+## 環境（一次記録: `00_env.txt`, `00_inset.txt`）
+
+| 項目 | 値 |
+|---|---|
+| serial | `emulator-5554` |
+| AVD / model | `Pixel_API34` / `sdk_gphone64_x86_64` |
+| Android / ABI | 14 / `x86_64` |
+| `wm size` | `1920x1200`（起動時のまま。寸法変更なし） |
+| `wm density` | `240` |
+| `user_rotation` / `accelerometer_rotation` | `0` / `0` |
+| `/sdcard/OblivionData` | 18 件 |
+| アプリ `files/data` | 18 件 |
+| boot / PID | `sys.boot_completed=1`、`pidof com.example.oblivion=11938` |
+
+注: AGENTS.md の固定条件は 1280x960 / 240dpi / rotation 1 だが、今回は起動時状態（1920x1200 / 240dpi / rotation 0）を変更せず記録して実施した。
+
+## ビルド・install（`01_build_install.txt`）
+
+- ビルド: Windows 側で `gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_Android/rust -Poblivion.rust.offline=true --console=plain`
+- 結果: `BUILD SUCCESSFUL in 14m 10s`（39 actionable tasks: 9 executed, 30 up-to-date）
+- APK: `app/build/intermediates/apk/debug/app-debug.apk`（231,682,201 B、md5 `a8d6fcf92bb7487b4bfccdafd8b8d70e`、sha256 `d73b6d9b557396f7509761b63565971c90eb652dfec1828aa4bb6a918d6eb634`）
+  - `app/build/outputs/apk/debug/app-debug.apk` は 2026-12-17 の古い成果物（md5 `b4b0aa51...`）だったため、既存の #288/#313 と同じく最新の `intermediates` APK を install した。
+- install: `adb -s emulator-5554 install -r -t <最新 x86_64 APK>` → `Success`
+- 端末側 md5: `package:/data/app/.../base.apk` = `a8d6fcf92bb7487b4bfccdafd8b8d70e`（ホストと一致）、`versionCode=1000` / `versionName=0.1.0`
+
+## 結果
+
+### 2. ムアイクの配置・外見
+
+- 配置ログ（`20_logcat_maiq.txt`）:
+  `Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)`
+- `npcinfo 1002`（`11_npcinfo_1002.png`）: `ID: 1002` / `Name: M'aiq the Liar` / `Race: Khajiit` / `Class: Savant` / `HP: 246/246` / `Mana: 250/250` / `Stamina: 333/333` / `Position: (133148.343750, 6468.457031, 12984.554688)` / `AI State: 0` / `In Combat: No` / `Move Speed: 5.000000`
+- **確認できた**: ボディメッシュ（胴・両腕・両脚・尻尾）が正面に描画される（`10_maiq_body_headless_tpose.png`）。
+- **確認できなかった**: 頭部（FaceGen）が描画されない。首から上が無い状態で、腕を左右一直線に伸ばした T ポーズ（バインド姿勢）のまま。
+- 待機アニメーション（手順 5）: 複数時点の撮影（`10`, `12`, `15`）で T ポーズのまま。待機アニメーションの再生は確認できなかった。
+
+### 3. 話しかけ・トピック一覧・INFO 条件評価
+
+- 1 回目（ムアイクが 200 ユニットより遠い位置に移動していたとき、`talk`）:
+  - `openDialogueWithNearestNpc: no NPC within 200 units`
+  - `openDialogueWithAnyNpc: no spawned NPC has dialogue, using 0x0018D923`
+  - `Dialogue opened with NPC 0x0018D923 'Wine' (5 topics)`
+  - ムアイクではなく先頭の DIAL `0x0018D923 'Wine'` が開き、画面左上に小型のダイアログ UI（既存不具合のレイアウト）が出た（`12_dialogue_fallback_wine.png`）。
+- 2 回目（ムアイク近傍へ移動後、`talk`）:
+  - プレイヤー `Player Pos: X=133121 Y=6472 Z=12960`
+  - ムアイク `npcinfo 1002`: `Position: (133115.453125, 6468.457031, 13150.538086)`（距離 190.65 < 200、`13_talk_failed_console.png`）
+  - ログ: `openDialogueWithNpc: no dialogue for NPC 0x000C47EC`
+  - ダイアログは開かず、**ムアイクのトピック一覧は空（生成されない）**。`talk` を実行したコンソールには `Started dialogue with nearest NPC` と出るが、実際にはダイアログ未生成（`15_no_dialogue_after_talk.png` にダイアログ UI なし）。
+- INFO 条件評価（手順 3 の後半）: 実行されなかった。実行ログなし（`21_scan.txt`: `DialogueFilterEngine_count=0`, `Evaluated_count=0`）。該当経路のコードは DIAL/INFO を全件トピック化し、ダイアログ検索キーに DIAL の FormID を使う一方、最寄り NPC からは NPC_ の FormID `0x000C47EC` を渡している（読取り確認: `app/src/main/cpp/game/dialogue.cpp:132`、`app/src/main/cpp/engine/renderer.cpp:5496`、フォールバック `renderer.cpp:5516-5523`）。
+- 手順 4（トピック選択→応答→スクリプト→クエスト段階）: ムアイクのダイアログが開かないため**未実行**。スクリプト・クエスト段階の変化は確認できていない（停止条件により中止）。
+
+### 6. AI パッケージによる移動
+
+- 観察できた（`11_npcinfo_1002.png`, `14_maiq_moved_state1.png`, `13_talk_failed_console.png`）:
+  - 01:45:04 `(133148.343750, 6468.457031, 12984.554688)`、AI State 0
+  - 01:59:52 `(133120.656250, 6468.457031, 13109.728516)`、AI State 1
+  - 02:00:27 `(133115.453125, 6468.457031, 13150.538086)`、AI State 1
+- 01:59:52.581 → 02:00:27.018（34.437 s）の水平移動: dx `-5.203125`、dz `+40.809570`、距離 `41.14`。AI パッケージによる移動は確認できた。
+
+## 停止条件と判定
+
+| 項目 | 判定 | 根拠 |
+|---|---|---|
+| APK ビルド・install・md5 一致 | PASS | `01_build_install.txt`（md5 一致） |
+| ムアイク配置・ボディ視認 | PASS | `10`, `11`, `20` |
+| 頭部（FaceGen）視認 | FAIL | `10`, `15`（頭部なし） |
+| 待機アニメーション | FAIL（確認できず） | `10`, `12`, `15`（T ポーズのまま） |
+| ムアイクのトピック一覧 | **停止条件該当（空）** | `13`, `20`（`no dialogue for NPC 0x000C47EC`） |
+| INFO 条件評価 | 未実行 | `21_scan.txt`（評価ログ 0 件） |
+| トピック選択・応答・スクリプト・クエスト段階 | 未実行（停止） | ダイアログ未生成のため |
+| AI パッケージ移動 | PASS | 位置変化 41.14 単位/34.437 s |
+| エミュレータ安定性 | PASS | `21_scan.txt`: FATAL / Fatal signal / ANR / GL error 0x501 / E/AndroidRuntime すべて 0、PID 11938 生存 |
+
+## 証跡ファイル
+
+| ファイル | 内容 |
+|---|---|
+| `00_env.txt` | adb devices・model・Android・abi・wm size/density/rotation・OblivionData/files/data 件数・PID |
+| `00_inset.txt` | `dumpsys window \| grep -i inset` 出力 |
+| `01_build_install.txt` | git HEAD・build コマンド/結果・APK md5/sha256/size・端末 md5・version |
+| `10_maiq_body_headless_tpose.png` | ムアイクの全身（頭部なし・T ポーズ） |
+| `11_npcinfo_1002.png` | `npcinfo 1000/1001/1002`（1002 の名前・種族・クラス・HP/MP/ST・位置・AI State） |
+| `12_dialogue_fallback_wine.png` | 200 ユニット外での誤フォールバック（`Wine` ダイアログ、左上小型表示） |
+| `13_talk_failed_console.png` | 近傍移動後の `playerpos` / `npcinfo 1002` / `talk` 実行画面（`Started dialogue with nearest NPC` 表示） |
+| `14_maiq_moved_state1.png` | 後続時刻の `npcinfo 1002`（移動後、AI State 1、nearby 0） |
+| `15_no_dialogue_after_talk.png` | `talk` 後の画面（ダイアログ UI なし、ムアイクの頭部なし T ポーズ） |
+| `20_logcat_maiq.txt` | logcat 抜粋（配置・DialogueManager 読込・console コマンド・openDialogue ログ） |
+| `21_scan.txt` | logcat 全体の異常件数・評価ログ件数・PID/起動状態 |
+
+## 確認できた / できなかった項目
+
+- 確認できた: APK 最新化・install・md5 一致、`emulator-5554` 環境、ムアイクの ACHR `0xAA5B` 配置、NPC_ `0xC47EC` の `ID:1002` 生成、ボディメッシュ描画、AI パッケージによる移動、異常クラッシュなし。
+- できなかった / 未確認: FaceGen 頭部の描画、待機アニメーション再生、ムアイクとの会話開始、ムアイクの DIAL/INFO トピック一覧生成、INFO 条件評価の採用/不採用理由、トピック選択・応答、スクリプト実行、クエスト段階変化。
+- 実機 `G0011K0602760BPN` での受入は未実施（本ファイルは `device: emulator` の検証記録であり実機受入ではない）。

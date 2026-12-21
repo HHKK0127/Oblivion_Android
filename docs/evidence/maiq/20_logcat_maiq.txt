@@ -1,0 +1,47 @@
+# excerpt from run2_logcat.txt (device: emulator-5554, PID 11938)
+# filtered patterns: Placed NPC: 0x0000AA5B, DialogueManager: Loaded, DialogueManager: 3817, Console command:, openDialogueWithNearestNpc: no NPC within, openDialogueWithAnyNpc: no spawned NPC, Dialogue opened with NPC, openDialogueWithNpc: no dialogue, chargen commit applied, Game started! Opening character creation, NpcManager initialized, UIDialogue initialized successfully, DialogueManager initialized successfully
+12-21 01:42:32.521 I/NpcManager(11938): NpcManager initialized
+12-21 01:42:32.521 I/Renderer(11938): NpcManager initialized successfully
+12-21 01:42:32.538 I/Renderer(11938): DialogueManager initialized successfully
+12-21 01:42:34.539 I/Renderer(11938): UIDialogue initialized successfully
+12-21 01:42:46.889 I/Renderer(11938):   Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)
+12-21 01:42:49.157 I/DialogueManager(11938): DialogueManager: Loaded 3817 dialogues, 19278 topics, 2846 faction-gated, 0 localized from ESM
+12-21 01:42:49.157 I/Renderer(11938): DialogueManager: 3817 dialogue trees loaded from ESM
+12-21 01:43:03.920 I/Renderer(11938): Game started! Opening character creation (Panel, experimental).
+12-21 01:43:08.544 I/NpcManager(11938): chargen commit applied: race=0x00023FE9 class=0x000230E6 hp=60/60 str=40 end=30 gender=0
+12-21 01:43:55.655 I/ConsoleInputBridge(11938): Console command: npcinfo 1
+12-21 01:43:58.062 I/ConsoleInputBridge(11938): Console command: npcinfo 2
+12-21 01:43:59.905 I/ConsoleInputBridge(11938): Console command: npcinfo 3
+12-21 01:44:01.935 I/ConsoleInputBridge(11938): Console command: npccount
+12-21 01:45:00.871 I/ConsoleInputBridge(11938): Console command: npcinfo 1000
+12-21 01:45:02.530 I/ConsoleInputBridge(11938): Console command: npcinfo 1001
+12-21 01:45:04.818 I/ConsoleInputBridge(11938): Console command: npcinfo 1002
+12-21 01:45:45.944 I/ConsoleInputBridge(11938): Console command: moverel 131100 10937
+12-21 01:45:48.441 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 01:45:51.096 I/ConsoleInputBridge(11938): Console command: nearby 500
+12-21 01:45:53.823 I/ConsoleInputBridge(11938): Console command: npcinfo 1002
+12-21 01:47:08.962 I/ConsoleInputBridge(11938): Console command: moverel 160 0
+12-21 01:47:10.943 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 01:51:44.003 I/ConsoleInputBridge(11938): Console command: moverel -160 -180
+12-21 01:51:45.807 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 01:54:16.356 I/ConsoleInputBridge(11938): Console command: show1stperson
+12-21 01:55:36.151 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 01:55:37.482 I/ConsoleInputBridge(11938): Console command: npcinfo 1002
+12-21 01:57:56.311 I/ConsoleInputBridge(11938): Console command: talk
+12-21 01:57:56.312 I/Renderer(11938): openDialogueWithNearestNpc: no NPC within 200 units
+12-21 01:57:56.313 I/Renderer(11938): openDialogueWithAnyNpc: no spawned NPC has dialogue, using 0x0018D923
+12-21 01:57:56.313 I/Renderer(11938): Dialogue opened with NPC 0x0018D923 'Wine' (5 topics)
+12-21 01:58:31.716 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 01:58:33.401 I/ConsoleInputBridge(11938): Console command: npcinfo 1002
+12-21 01:58:35.539 I/ConsoleInputBridge(11938): Console command: npccount
+12-21 01:59:49.684 I/ConsoleInputBridge(11938): Console command: clear
+12-21 01:59:51.104 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 01:59:52.581 I/ConsoleInputBridge(11938): Console command: npcinfo 1002
+12-21 01:59:53.954 I/ConsoleInputBridge(11938): Console command: nearby 500
+12-21 02:00:22.376 I/ConsoleInputBridge(11938): Console command: clear
+12-21 02:00:23.457 I/ConsoleInputBridge(11938): Console command: endtalk
+12-21 02:00:24.711 I/ConsoleInputBridge(11938): Console command: moverel -27 155
+12-21 02:00:25.830 I/ConsoleInputBridge(11938): Console command: playerpos
+12-21 02:00:27.018 I/ConsoleInputBridge(11938): Console command: npcinfo 1002
+12-21 02:00:28.010 I/ConsoleInputBridge(11938): Console command: talk
+12-21 02:00:28.011 W/Renderer(11938): openDialogueWithNpc: no dialogue for NPC 0x000C47EC

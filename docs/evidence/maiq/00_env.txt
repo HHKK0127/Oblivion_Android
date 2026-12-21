@@ -1,0 +1,17 @@
+date_utc=2026-12-21T02:03:02Z
+device_scope=device: emulator (emulator-5554 only; real device G0011K0602760BPN listed by adb devices but not used)
+List of devices attached
+G0011K0602760BPN       device product:maverick model:KFMAWI device:maverick transport_id:1
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+
+model=sdk_gphone64_x86_64
+release=14
+abi=x86_64
+wm_size=Physical size: 1920x1200
+wm_density=Physical density: 240
+user_rotation=0
+accelerometer_rotation=0
+obliviondata_count=18
+files_data_count=18
+pid=11938
+boot_completed=1

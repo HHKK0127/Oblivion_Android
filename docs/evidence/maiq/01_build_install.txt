@@ -1,0 +1,17 @@
+git_head=e249be3d7fc66ae9d394bf7994b80a8078c257de
+build_command=gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_Android/rust -Poblivion.rust.offline=true --console=plain
+build_result=BUILD SUCCESSFUL in 14m 10s
+build_tasks=39 actionable tasks: 9 executed, 30 up-to-date
+apk_path_windows=C:\Users\hiroki.kogarumai\Oblivion_Android\app\build\intermediates\apk\debug\app-debug.apk
+apk_path_wsl=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/app/build/intermediates/apk/debug/app-debug.apk
+apk_size=231682201
+apk_mtime=2026-12-21 10:19:28.430623600 +0900
+apk_md5=a8d6fcf92bb7487b4bfccdafd8b8d70e
+apk_sha256=d73b6d9b557396f7509761b63565971c90eb652dfec1828aa4bb6a918d6eb634
+host_pm_path=package:/data/app/~~w94V2WwVeAWZPxM1DngyGA==/com.example.oblivion-L-vIla46IUv1gQIMdJC_ag==/base.apk
+device_apk_path=/data/app/~~w94V2WwVeAWZPxM1DngyGA==/com.example.oblivion-L-vIla46IUv1gQIMdJC_ag==/base.apk
+device_md5=a8d6fcf92bb7487b4bfccdafd8b8d70e
+    versionCode=1000 minSdk=25 targetSdk=34
+    versionName=0.1.0
+    lastUpdateTime=2026-12-21 01:21:48
+outputs_apk_note=app/build/outputs/apk/debug/app-debug.apk was stale (2026-12-17 md5 b4b0aa51...); installed the fresh intermediates x86_64 APK as in prior #288/#313 emulator runs
