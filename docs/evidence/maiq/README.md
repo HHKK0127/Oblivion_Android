@@ -105,3 +105,8 @@
 - 原因は `Renderer` が `loadNpcHeadPart(assets, part.spec, coeffs, part)` と `out.spec` に別名になる引数を渡していたこと。`out = HeadPartRuntime{}` のリセットで `spec` が空になり全 head part が失敗していた。
 - 修正は `d027239d`（`loadNpcHeadPart` 冒頭で `spec` をコピーしてから `out` をリセット + 別名呼び出しの回帰テスト）。
 - 切り分け・修正後エミュレータ検証の詳細は `30_facegen_head_fix.md`、ログは `30_facegen_head_fix_log.txt`、after 画像は `31_after_fix_maiq_head.png` / `32_after_fix_cell10_heads.png` を参照。
+
+## #342（#B）DIAL/INFO 検索キー・先頭 DIAL 誤フォールバック修正（2026-12-21 追記）
+
+- `DialogueManager::resolveDialogueForNpc` が ESM の NPC/種族/派閥/クエスト条件を評価して候補 DIAL を解決。0 件なら `nullptr`、Renderer はダイアログを開かず `talk` は失敗を返す。
+- 詳細・負の対照（遠距離 talk / talk 1）・陽性（M'aiq ダイアログ開閉）は `33_dialogue_query_fix.md`、ログ `33_dialogue_query_fix_log.txt`、画像 `34`〜`37` を参照。

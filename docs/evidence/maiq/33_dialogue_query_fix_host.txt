@@ -1,0 +1,23 @@
+# #342 (#B) host test excerpt (manual relink of changed TUs from host_325_tmp objects)
+# command: cd worktree && OBLIVION_DATA_DIR=<Oblivion Data> host_tests > host342_run.log
+
+[DialogueAiTests] PASS info_can_use_early_exits - empty list + 0x530830 early exits (0.00635 ms)
+[DialogueAiTests] PASS script_runtime_condition - GetCurrentTime via ScriptFunctions (0.244604 ms)
+[DialogueAiTests] PASS script_runtime_unsupported_skip - unmapped condition row reports skip (0.184451 ms)
+[DialogueAiTests] PASS script_runtime_global_compare - uses_global + Greater comparison (0.209571 ms)
+[DialogueAiTests] PASS start_activate_paths - 0x524660 -> 0x57AB00 -> 0x59ED30 plan (0.005341 ms)
+[DialogueAiTests] PASS start_ai_package_paths - 0x60EEE0 -> 0x6B7420 plan (0.003017 ms)
+[DialogueAiTests] PASS start_auto_greeting - fAIMinGreetingDistance thresholds (0.000963 ms)
+[DialogueAiTests] PASS start_script_paths - 0x1056 -> 0x50AE10 -> 0x5F1590 plan (0.004211 ms)
+[DialogueAiTests] PASS topic_candidates_and_conditions - quest-group scan + 0x530830 conditions (0.156205 ms)
+[DialogueAiTests] PASS topic_candidates_deferred_and_stop - bit1 lottery + bit5 scan stop (0.117416 ms)
+[DialogueAiTests] PASS npc_dialogue_candidate_query - NPC/race/faction/quest candidates + 0-match negative control (0.260176 ms)
+[DialogueAiTests] PASS conversation_chain_tclt_speaker_script - 0x52F830 TCLT chain + swap + 0x531470 (0.188005 ms)
+[DialogueAiTests] PASS conversation_chain_goodbye_fallback - 0x52F92C GOODBYE 0xD4 fallback (0.09512 ms)
+[DialogueAiTests] PASS dialog_menu_state_and_buttons - 0x59ED30/0x59EAA0/0x59EB90/0x59F010 (0.019624 ms)
+[DialogueAiTests] PASS verification_console - dialogueai verification command outputs (0.68481 ms)
+[DialogueAiTests] Completed: 15 passed, 0 failed
+--- SUITE: DialogueAiTests ---
+--- SUITE RESULT: DialogueAiTests PASSED ---
+--- SUITE RESULT: SurfaceRebuildTests FAILED ---
+=== HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive) ===

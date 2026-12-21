@@ -1,0 +1,18 @@
+# #342 (#B) DIAL/INFO query fix - emulator-5554 log excerpt
+# APK md5 8ddd83dff4023616f3fe6956f84aba55  size 141894220
+# run: 2026-12-21 16:02-16:12 JST (logcat timestamps are UTC)
+
+12-21 07:04:06.027 I/DialogueManager(16279): DialogueManager: Loaded 3817 dialogues, 19278 topics, 2846 faction-gated, 0 localized from ESM
+12-21 07:04:06.027 I/Renderer(16279): DialogueManager: 3817 dialogue trees loaded from ESM
+12-21 07:06:08.225 I/Renderer(16279): Game started! Opening character creation (Panel, experimental).
+12-21 07:06:22.162 I/ConsoleInputBridge(16279): Console command: playerpos
+12-21 07:06:24.814 I/ConsoleInputBridge(16279): Console command: talk
+12-21 07:06:24.815 I/Renderer(16279): openDialogueWithNearestNpc: no NPC within 200 units
+12-21 07:07:22.702 I/ConsoleInputBridge(16279): Console command: moverel 131100 10937
+12-21 07:07:31.186 I/ConsoleInputBridge(16279): Console command: playerpos
+12-21 07:07:35.617 I/ConsoleInputBridge(16279): Console command: talk
+12-21 07:07:35.684 I/DialogueManager(16279): resolveDialogueForNpc: NPC 0x000C47EC 'M'aiq the Liar' matched=21 topics=20 greeting=M'aiq knows much, tells some. M'aiq knows many things others do not.
+12-21 07:07:35.697 I/Renderer(16279): Dialogue opened with NPC 0x000C47EC 'M'aiq the Liar' (20 topics)
+12-21 07:10:51.367 I/ConsoleInputBridge(16279): Console command: endtalk
+12-21 07:10:53.219 I/ConsoleInputBridge(16279): Console command: talk 1
+12-21 07:10:53.220 W/Renderer(16279): openDialogueWithNpc: no dialogue for NPC 0x00000001
