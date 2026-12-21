@@ -4,4 +4,7 @@ PASS negative_unknown_png rc=1
 PASS negative_unknown_png_staged rc=1
 PASS negative_allowlisted_png_modified rc=1
 PASS negative_verified_md5_empty rc=1
+PASS history_baseline_covered rc=0
+PASS history_negative_unlisted_nif rc=1
+PASS history_negative_blob_changed rc=1
 CONTENT GUARD CONTROLS: ALL PASS

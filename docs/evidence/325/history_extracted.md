@@ -1,5 +1,13 @@
 # #325 履歴混入 2161 件の分類（裁定31）
 
+## 裁定32: private 化と履歴の扱い（2026-12-21）
+
+- 2026-12-21: GitHub `HHKK0127/Oblivion_Android` を private へ変更し、`visibility=PRIVATE` / `isPrivate=true` を確認（`docs/evidence/325/private_visibility.log`）。
+- 履歴の書き換えは行わない（裁定32）。2160 件の extracted は履歴に残っているが、非公開化で公開露出は停止した。書き換えると 2026-08-21 の `38254575` 以降の全 commit SHA が変わり、evidence / vNNN 文書の SHA 参照が広範囲に失効するため。
+- 公開に戻す場合は先に履歴から除去（purge）が必要。手順は `docs/evidence/325/README.md` の runbook を参照。
+- README の法的注意書き（No commercial distribution / Not licensed for commercial use or redistribution / 商業的配布は行いません / 商業使用または再配布のライセンスはありません）と、履歴に Bethesda 実データ 2160 件（270,833,558 B）が残っている実態は一致しない。
+- 凍結ベースライン: `scripts/data/content_guard_history_baseline.tsv`（extracted 2160 + fixture 1 `test_cube.nif` = 2161 行）。`--history` はこのベースラインの部分集合判定とし、未登録 blob が出たら FAIL、履歴は書き換えない。
+
 ## 分類結果
 
 - 対象: `git rev-list --objects --all` で検出した禁止拡張子 blob（既存除外 `docs/evidence/fixtures/**`・`app/src/main/assets/audio/**`・`docs/evidence/*/fixture*.esm` を除く）**2161 件**（path/blob 一意、blob sha256 2161 種）。
