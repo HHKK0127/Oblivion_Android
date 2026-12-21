@@ -1,5 +1,8 @@
 #include "dialogue.h"
+#include "../dialogue/dialogue_ai_canon.h"
+#include "../quest/quest_flow_controller.h"
 #include <android/log.h>
+#include <cstring>
 
 #define LOG_TAG "DialogueManager"
 #ifdef ENABLE_DEBUG_LOGS
@@ -44,6 +47,138 @@ std::shared_ptr<Dialogue> DialogueManager::getDialogue(uint32_t npcId) {
         return it->second;
     }
     return nullptr;
+}
+
+namespace {
+
+game::ConditionItem toConditionItem(const QuestCondition& source) {
+    game::ConditionItem item;
+    item.flag = source.flags;
+    std::memcpy(&item.comparison_value, &source.comparisonValue,
+                sizeof(item.comparison_value));
+    item.function_index = source.functionIndex;
+    item.param1 = source.param1;
+    item.param2 = source.param2;
+    return item;
+}
+
+}  // namespace
+
+std::shared_ptr<Dialogue> DialogueManager::resolveDialogueForNpc(
+    uint32_t npcFormID, const std::string& npcName) {
+    if (!m_esm || npcFormID == 0) return nullptr;
+    const oblivion::NPCData* npcData = m_esm->findNPC(npcFormID);
+    if (!npcData) return nullptr;
+
+    oblivion::dialogue::NpcDialogueQueryContext ctx;
+    ctx.npcFormID = npcFormID;
+    ctx.raceFormID = npcData->raceID;
+    if (!npcData->factions.empty()) {
+        for (const auto& entry : npcData->factions) {
+            ctx.factions.emplace_back(entry.factionFormID,
+                                      static_cast<int32_t>(entry.rank));
+        }
+    } else if (npcData->factionID != 0) {
+        ctx.factions.emplace_back(npcData->factionID, 0);
+    }
+    if (m_questFlowController) {
+        ctx.isQuestRunning = [this](uint32_t questFormID) {
+            return m_questFlowController->isQuestRunning(questFormID);
+        };
+        ctx.questStage = [this](uint32_t questFormID) {
+            return m_questFlowController->getCurrentStage(questFormID);
+        };
+        ctx.isStageDone = [this](uint32_t questFormID, int32_t stage) {
+            const QuestStageManager* stages =
+                m_questFlowController->getStageManager();
+            return stages && stages->isStageDone(questFormID, stage);
+        };
+    }
+
+    std::vector<oblivion::dialogue::NpcDialogueTopicInput> topics;
+    const auto& dialogs = m_esm->getAllDialogs();
+    topics.reserve(dialogs.size());
+    for (const auto& dia : dialogs) {
+        if (dia.formID == 0 || dia.dialogType != 0) continue;
+        oblivion::dialogue::NpcDialogueTopicInput topic;
+        topic.dialFormID = dia.formID;
+        topic.editorID = dia.editorID;
+        topic.fullName = dia.fullName;
+        topic.dialogType = dia.dialogType;
+        topic.questFormIDs = dia.questFormIDs;
+        topic.infos.reserve(dia.infos.size());
+        for (const auto& info : dia.infos) {
+            oblivion::dialogue::NpcDialogueInfoInput input;
+            input.infoFormID = info.formID;
+            input.responseText = info.responseText;
+            input.infoFlags = info.infoFlags;
+            input.responseNumber = info.responseNumber;
+            input.questFormID = info.questFormID;
+            input.conditions.reserve(info.conditions.size());
+            for (const auto& condition : info.conditions) {
+                input.conditions.push_back(toConditionItem(condition));
+            }
+            topic.infos.push_back(std::move(input));
+        }
+        topics.push_back(std::move(topic));
+    }
+
+    const oblivion::dialogue::NpcDialogueQueryResult matched =
+        oblivion::dialogue::matchNpcDialogueCandidates(topics, ctx);
+    if (!matched.matched()) {
+        LOGI("resolveDialogueForNpc: NPC 0x%08X has no matching DIAL",
+             npcFormID);
+        return nullptr;
+    }
+
+    auto result = std::make_shared<Dialogue>();
+    result->npcId = npcFormID;
+    if (!npcName.empty()) {
+        result->npcName = npcName;
+    } else if (!npcData->fullName.empty()) {
+        result->npcName = npcData->fullName;
+    } else {
+        result->npcName = npcData->editorID;
+    }
+
+    bool hasGreeting = false;
+    for (const auto& match : matched.matches) {
+        const oblivion::dialogue::NpcDialogueTopicInput& topic = topics[match.topicIndex];
+        const oblivion::dialogue::NpcDialogueInfoInput& info = topic.infos[match.infoIndex];
+        if (topic.dialFormID == 0x000000C8) {  // GREETING
+            if (!hasGreeting) {
+                result->greeting = info.responseText;
+                hasGreeting = true;
+            }
+            continue;
+        }
+        std::string topicText =
+            topic.fullName.empty() ? topic.editorID : topic.fullName;
+        if (m_localization && !topicText.empty()) {
+            topicText = m_localization->getDialogText(topic.dialFormID, topicText);
+        }
+        std::string responseText = info.responseText;
+        if (m_localization) {
+            responseText =
+                m_localization->getInfoText(info.infoFormID, responseText);
+        }
+        const std::string topicId =
+            topic.editorID.empty() ? topicText : topic.editorID;
+        DialogueTopic dialogueTopic(topicId, topicText, responseText,
+                                    info.questFormID != 0);
+        dialogueTopic.infoFormID = info.infoFormID;
+        dialogueTopic.soundResponseNumber = info.responseNumber;
+        result->addTopic(dialogueTopic);
+    }
+    if (!hasGreeting && !result->topics.empty()) {
+        result->greeting = result->topics.front().responseText;
+    }
+
+    LOGI("resolveDialogueForNpc: NPC 0x%08X '%s' matched=%zu topics=%zu "
+         "greeting=%s",
+         npcFormID, result->npcName.c_str(), matched.matches.size(),
+         result->topics.size(), result->greeting.c_str());
+    return result;
 }
 
 uint32_t DialogueManager::getFirstDialogueFormID() const {
@@ -119,6 +254,7 @@ void DialogueManager::loadDialoguesFromESM(const oblivion::ESMManager& esmMgr,
     if (!localization) {
         localization = m_localization;
     }
+    m_esm = &esmMgr;
     const auto& esmDialogs = esmMgr.getAllDialogs();
     size_t loaded = 0;
     size_t topicCount = 0;

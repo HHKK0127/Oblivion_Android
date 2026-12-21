@@ -134,8 +134,8 @@ public:
         std::function<std::string()> listNearbyNpcs;
 
         // Dialogue
-        std::function<void(uint32_t)> startDialogueWith;
-        std::function<void()> startDialogueWithNearest;
+        std::function<bool(uint32_t)> startDialogueWith;
+        std::function<bool()> startDialogueWithNearest;
         std::function<std::string()> runVoiceTest;
         std::function<void(int)> selectDialogueTopic;
         std::function<void(int)> selectDialogueChoice;

@@ -131,6 +131,7 @@ bool DialogueAiTests::runAllTests() {
     testStartScriptPaths();
     testTopicCandidatesAndConditions();
     testTopicCandidatesDeferredAndStop();
+    testNpcDialogueCandidateQuery();
     testConversationChainTcltSpeakerScript();
     testConversationChainGoodbyeFallback();
     testDialogMenuStateAndButtons();
@@ -682,6 +683,138 @@ void DialogueAiTests::testDialogMenuStateAndButtons() {
     record("dialog_menu_state_and_buttons", ok,
            ok ? "0x59ED30/0x59EAA0/0x59EB90/0x59F010"
               : "DialogMenu state or button handling mismatch",
+           static_cast<float>(nowMs() - t0));
+}
+
+void DialogueAiTests::testNpcDialogueCandidateQuery() {
+    const double t0 = nowMs();
+
+    auto makeCond = [](uint16_t fn, uint32_t p1, uint32_t p2, float cmp,
+                       uint8_t flags = 0) {
+        ConditionItem item;
+        item.function_index = fn;
+        item.param1 = p1;
+        item.param2 = p2;
+        item.comparison_value = floatBits(cmp);
+        item.flag = flags;
+        return item;
+    };
+    auto makeTopic = [](uint32_t dialId, uint8_t type,
+                        std::vector<ConditionItem> conds) {
+        NpcDialogueTopicInput topic;
+        topic.dialFormID = dialId;
+        topic.dialogType = type;
+        topic.fullName = "TestTopic" + std::to_string(dialId);
+        NpcDialogueInfoInput info;
+        info.infoFormID = dialId | 0x10000;
+        info.responseText = "line";
+        info.conditions = std::move(conds);
+        topic.infos.push_back(std::move(info));
+        return topic;
+    };
+
+    bool ok = true;
+
+    // NPC (GetIsID).
+    {
+        NpcDialogueQueryContext ctx;
+        ctx.npcFormID = 0xABC;
+        const auto hit = matchNpcDialogueCandidates(
+            {makeTopic(0x100, 0, {makeCond(72, 0xABC, 0, 1.0f)})}, ctx);
+        const auto miss = matchNpcDialogueCandidates(
+            {makeTopic(0x101, 0, {makeCond(72, 0xDEF, 0, 1.0f)})}, ctx);
+        ok = ok && hit.matched() && hit.matches.size() == 1 &&
+             hit.matches[0].topicIndex == 0 && !miss.matched();
+    }
+
+    // Race (GetIsRace NPC-subject and swapped player-subject; GetPCIsRace).
+    {
+        NpcDialogueQueryContext ctx;
+        ctx.npcFormID = 0xABC;
+        ctx.raceFormID = 0x111;
+        ctx.playerFormID = 0x14;
+        ctx.playerRaceFormID = 0x555;
+        const auto npcHit = matchNpcDialogueCandidates(
+            {makeTopic(0x200, 0, {makeCond(69, 0x111, 0, 1.0f)})}, ctx);
+        const auto npcMiss = matchNpcDialogueCandidates(
+            {makeTopic(0x201, 0, {makeCond(69, 0x222, 0, 1.0f)})}, ctx);
+        const auto playerHit = matchNpcDialogueCandidates(
+            {makeTopic(0x202, 0, {makeCond(69, 0x555, 0, 1.0f, 0x02)})}, ctx);
+        const auto pcHit = matchNpcDialogueCandidates(
+            {makeTopic(0x203, 0, {makeCond(130, 0x555, 0, 1.0f)})}, ctx);
+        ok = ok && npcHit.matched() && !npcMiss.matched() &&
+             playerHit.matched() && pcHit.matched();
+    }
+
+    // Faction (GetInFaction / GetFactionRank).
+    {
+        NpcDialogueQueryContext ctx;
+        ctx.npcFormID = 0xABC;
+        ctx.factions = {{0x222, 2}, {0x333, 0}};
+        const auto member = matchNpcDialogueCandidates(
+            {makeTopic(0x300, 0, {makeCond(71, 0x222, 0, 1.0f)})}, ctx);
+        const auto notMember = matchNpcDialogueCandidates(
+            {makeTopic(0x301, 0, {makeCond(71, 0x999, 0, 1.0f)})}, ctx);
+        const auto rankHit = matchNpcDialogueCandidates(
+            {makeTopic(0x302, 0, {makeCond(73, 0x222, 0, 2.0f)})}, ctx);
+        const auto rankMiss = matchNpcDialogueCandidates(
+            {makeTopic(0x303, 0, {makeCond(73, 0x222, 0, 3.0f)})}, ctx);
+        ok = ok && member.matched() && !notMember.matched() &&
+             rankHit.matched() && !rankMiss.matched();
+    }
+
+    // Quest (GetStage / GetStageDone / GetQuestRunning).
+    {
+        NpcDialogueQueryContext ctx;
+        ctx.npcFormID = 0xABC;
+        ctx.playerFormID = 0x14;
+        ctx.isQuestRunning = [](uint32_t q) { return q == 0x444; };
+        ctx.questStage = [](uint32_t q) { return q == 0x444 ? 10 : 0; };
+        ctx.isStageDone = [](uint32_t q, int32_t stage) {
+            return q == 0x444 && stage == 20;
+        };
+        const auto stageHit = matchNpcDialogueCandidates(
+            {makeTopic(0x400, 0, {makeCond(58, 0x444, 0, 10.0f)})}, ctx);
+        const auto stageMiss = matchNpcDialogueCandidates(
+            {makeTopic(0x401, 0, {makeCond(58, 0x444, 0, 11.0f)})}, ctx);
+        const auto doneHit = matchNpcDialogueCandidates(
+            {makeTopic(0x402, 0, {makeCond(59, 0x444, 20, 1.0f)})}, ctx);
+        const auto doneMiss = matchNpcDialogueCandidates(
+            {makeTopic(0x403, 0, {makeCond(59, 0x444, 21, 1.0f)})}, ctx);
+        const auto runHit = matchNpcDialogueCandidates(
+            {makeTopic(0x404, 0, {makeCond(56, 0x444, 0, 1.0f)})}, ctx);
+        const auto runMiss = matchNpcDialogueCandidates(
+            {makeTopic(0x405, 0, {makeCond(56, 0x555, 0, 1.0f)})}, ctx);
+        ok = ok && stageHit.matched() && !stageMiss.matched() &&
+             doneHit.matched() && !doneMiss.matched() && runHit.matched() &&
+             !runMiss.matched();
+    }
+
+    // Negative control for the removed fallback: no matching candidates must
+    // return an empty result (caller opens nothing and talk fails).
+    {
+        NpcDialogueQueryContext ctx;
+        ctx.npcFormID = 0xABC;
+        ctx.raceFormID = 0x111;
+        ctx.factions = {{0x222, 1}};
+        ctx.playerFormID = 0x14;
+        ctx.playerRaceFormID = 0x555;
+        const std::vector<NpcDialogueTopicInput> topics = {
+            makeTopic(0x500, 0, {makeCond(72, 0x999, 0, 1.0f)}),
+            makeTopic(0x501, 0, {makeCond(69, 0x999, 0, 1.0f)}),
+            makeTopic(0x502, 0, {makeCond(71, 0x999, 0, 1.0f)}),
+            makeTopic(0x503, 0, {makeCond(58, 0x999, 0, 1.0f)}),
+            // Unsupported condition: skip conservatively, never match.
+            makeTopic(0x504, 0, {makeCond(76, 0, 0, 50.0f)}),
+            // Non-topic DIAL type: never a topic candidate.
+            makeTopic(0x505, 1, {})};
+        const auto res = matchNpcDialogueCandidates(topics, ctx);
+        ok = ok && !res.matched() && res.matches.empty();
+    }
+
+    record("npc_dialogue_candidate_query", ok,
+           ok ? "NPC/race/faction/quest candidates + 0-match negative control"
+              : "candidate query mismatch",
            static_cast<float>(nowMs() - t0));
 }
 

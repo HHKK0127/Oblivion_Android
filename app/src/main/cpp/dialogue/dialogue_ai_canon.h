@@ -19,6 +19,7 @@
 #include <random>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include "../game/condition_system.h"
@@ -98,6 +99,74 @@ private:
     int successfulQueries_ = 0;
     int unsupportedQueries_ = 0;
 };
+
+// ----------------------------------------------------------------------------
+// §2.3 NPC dialogue candidate query (NPC / race / faction / quest)
+// ----------------------------------------------------------------------------
+// Dialogue topics are DIAL records whose INFO children carry CTDA conditions.
+// v1015 §2.1/§2.2 condition evaluation is reused through game::evaluate_list;
+// this runtime supplies the four condition categories needed to pick candidate
+// DIALs for a spawned NPC:
+//   * NPC       GetIsID (72)
+//   * race      GetIsRace (69), GetPCIsRace (130)
+//   * faction   GetInFaction (71), GetFactionRank (73), GetPCInFaction (132)
+//   * quest     GetStage (58), GetStageDone (59), GetQuestRunning (56)
+// Conditions outside those rows are unsupported and fail conservatively
+// (game::evaluate_list skip semantics). Global comparisons use globalValue
+// when supplied, otherwise 0.
+struct NpcDialogueQueryContext {
+    uint32_t npcFormID = 0;
+    uint32_t raceFormID = 0;
+    std::vector<std::pair<uint32_t, int32_t>> factions;  // formID, rank
+    uint32_t playerFormID = 0;
+    uint32_t playerRaceFormID = 0;
+    std::vector<std::pair<uint32_t, int32_t>> playerFactions;  // formID, rank
+    std::function<float(uint32_t)> globalValue;
+    std::function<bool(uint32_t)> isQuestRunning;
+    std::function<int32_t(uint32_t)> questStage;
+    std::function<bool(uint32_t, int32_t)> isStageDone;
+};
+
+struct NpcDialogueInfoInput {
+    uint32_t infoFormID = 0;
+    std::string responseText;
+    uint8_t infoFlags = 0;
+    uint8_t responseNumber = 0;
+    uint32_t questFormID = 0;
+    std::vector<game::ConditionItem> conditions;
+};
+
+struct NpcDialogueTopicInput {
+    uint32_t dialFormID = 0;
+    std::string editorID;
+    std::string fullName;
+    uint8_t dialogType = 0;  // 0 = Topic
+    std::vector<uint32_t> questFormIDs;
+    std::vector<NpcDialogueInfoInput> infos;
+};
+
+struct NpcDialogueMatch {
+    size_t topicIndex = 0;
+    size_t infoIndex = 0;
+};
+
+struct NpcDialogueQueryResult {
+    // One entry per candidate DIAL (first passing INFO in native scan order).
+    std::vector<NpcDialogueMatch> matches;
+    bool matched() const { return !matches.empty(); }
+};
+
+// Evaluate one INFO condition list against the supplied NPC context.
+bool evaluateNpcDialogueInfoConditions(
+    const std::vector<game::ConditionItem>& conditions,
+    const NpcDialogueQueryContext& context);
+
+// Candidate DIAL list. Only dialogType 0 (Topic) records are considered. A
+// DIAL is a candidate when at least one INFO condition list passes. An empty
+// result means the caller must NOT open a dialogue (no fallback DIAL).
+NpcDialogueQueryResult matchNpcDialogueCandidates(
+    const std::vector<NpcDialogueTopicInput>& topics,
+    const NpcDialogueQueryContext& context);
 
 // ----------------------------------------------------------------------------
 // §3.1 Activate -> 0x57AB00 -> 0x59ED30 (DialogMenu 0x3F1)

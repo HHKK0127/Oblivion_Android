@@ -59,6 +59,133 @@ InfoCanUseResult evaluateInfoCanUse(
     return out;
 }
 
+// ----------------------------------------------------------------------------
+// §2.3 NPC dialogue candidate query (NPC / race / faction / quest)
+// ----------------------------------------------------------------------------
+
+namespace {
+
+class NpcDialogueConditionRuntime : public game::ConditionRuntime {
+public:
+    explicit NpcDialogueConditionRuntime(const NpcDialogueQueryContext& context)
+        : context_(context) {}
+
+    bool query(uint16_t index, uint32_t subject, uint32_t param1,
+               uint32_t param2, float& result) override {
+        const bool isNpc =
+            context_.npcFormID != 0 && subject == context_.npcFormID;
+        const bool isPlayer =
+            context_.playerFormID != 0 && subject == context_.playerFormID;
+
+        switch (index) {
+        case 72:  // GetIsID
+            result = (subject != 0 && subject == param1) ? 1.0f : 0.0f;
+            return true;
+        case 69:  // GetIsRace
+            if (isNpc) {
+                result = context_.raceFormID == param1 ? 1.0f : 0.0f;
+                return true;
+            }
+            if (isPlayer) {
+                result = context_.playerRaceFormID == param1 ? 1.0f : 0.0f;
+                return true;
+            }
+            return false;
+        case 130:  // GetPCIsRace
+            if (context_.playerRaceFormID == 0) return false;
+            result = context_.playerRaceFormID == param1 ? 1.0f : 0.0f;
+            return true;
+        case 71:  // GetInFaction
+            if (isNpc) {
+                result = factionRank(context_.factions, param1) >= 0 ? 1.0f : 0.0f;
+                return true;
+            }
+            if (isPlayer) {
+                result = factionRank(context_.playerFactions, param1) >= 0 ? 1.0f : 0.0f;
+                return true;
+            }
+            return false;
+        case 132:  // GetPCInFaction
+            result = factionRank(context_.playerFactions, param1) >= 0 ? 1.0f : 0.0f;
+            return true;
+        case 73:  // GetFactionRank
+            if (isNpc) {
+                result = static_cast<float>(factionRank(context_.factions, param1));
+                return true;
+            }
+            if (isPlayer) {
+                result = static_cast<float>(
+                    factionRank(context_.playerFactions, param1));
+                return true;
+            }
+            return false;
+        case 58:  // GetStage
+            if (param1 == 0 || !context_.questStage) return false;
+            result = static_cast<float>(context_.questStage(param1));
+            return true;
+        case 59:  // GetStageDone
+            if (param1 == 0 || !context_.isStageDone) return false;
+            result = context_.isStageDone(param1, static_cast<int32_t>(param2))
+                         ? 1.0f
+                         : 0.0f;
+            return true;
+        case 56:  // GetQuestRunning
+            if (param1 == 0 || !context_.isQuestRunning) return false;
+            result = context_.isQuestRunning(param1) ? 1.0f : 0.0f;
+            return true;
+        default:
+            return false;
+        }
+    }
+
+    float global_value(uint32_t id) override {
+        return context_.globalValue ? context_.globalValue(id) : 0.0f;
+    }
+
+private:
+    static int32_t factionRank(
+        const std::vector<std::pair<uint32_t, int32_t>>& list,
+        uint32_t formID) {
+        for (const auto& entry : list) {
+            if (entry.first == formID) return entry.second;
+        }
+        return -1;
+    }
+
+    const NpcDialogueQueryContext& context_;
+};
+
+}  // namespace
+
+bool evaluateNpcDialogueInfoConditions(
+    const std::vector<game::ConditionItem>& conditions,
+    const NpcDialogueQueryContext& context) {
+    NpcDialogueConditionRuntime runtime(context);
+    return game::evaluate_list(&conditions, context.npcFormID,
+                               context.playerFormID, runtime)
+        .passed;
+}
+
+NpcDialogueQueryResult matchNpcDialogueCandidates(
+    const std::vector<NpcDialogueTopicInput>& topics,
+    const NpcDialogueQueryContext& context) {
+    NpcDialogueQueryResult out;
+    for (size_t ti = 0; ti < topics.size(); ++ti) {
+        const NpcDialogueTopicInput& topic = topics[ti];
+        // Dialogue menu topics are DIAL type 0 records; other DIAL types are
+        // conversation/combat/persuasion/service streams started elsewhere.
+        if (topic.dialogType != 0) continue;
+        for (size_t ii = 0; ii < topic.infos.size(); ++ii) {
+            if (evaluateNpcDialogueInfoConditions(topic.infos[ii].conditions,
+                                                  context)) {
+                out.matches.push_back({ti, ii});
+                break;
+            }
+        }
+    }
+    return out;
+}
+
 bool ScriptFunctionConditionRuntime::conditionNameToFunctionId(
     const char* name, script::FunctionID& out) {
     const std::string n = trimName(name);

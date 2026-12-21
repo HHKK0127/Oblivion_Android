@@ -8,6 +8,8 @@
 #include "../assets/esm_reader.h"
 #include "../localization/localization_manager.h"
 
+class QuestFlowController;
+
 /**
  * Dialogue Topic - A single conversation topic
  */
@@ -99,6 +101,16 @@ public:
     // Get dialogue
     std::shared_ptr<Dialogue> getDialogue(uint32_t npcId);
 
+    // #342: resolve candidate DIALs for a spawned NPC using the four condition
+    // categories (NPC / race / faction / quest). Returns nullptr when no INFO
+    // matches; callers must not open the first unrelated DIAL in that case.
+    std::shared_ptr<Dialogue> resolveDialogueForNpc(
+        uint32_t npcFormID, const std::string& npcName = std::string());
+
+    void setQuestFlowController(QuestFlowController* controller) {
+        m_questFlowController = controller;
+    }
+
     // Start dialogue
     bool startDialogue(uint32_t npcId);
 
@@ -158,6 +170,8 @@ private:
     std::shared_ptr<Dialogue> currentDialogue;  // Currently active dialogue
     FactionRankProvider m_factionRankProvider;  // Returns true if NPC has faction rank
     const LocalizationManager* m_localization = nullptr;  // Optional JPWiki text source
+    const oblivion::ESMManager* m_esm = nullptr;  // Source DIAL/INFO records
+    QuestFlowController* m_questFlowController = nullptr;  // Quest stage/state source
 
     void logDialogueStats() const;
 };
