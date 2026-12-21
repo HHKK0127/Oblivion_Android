@@ -406,7 +406,7 @@ def batch_check(root: Path, oids: list[str]) -> dict[str, tuple[str, int]]:
 
 def check_history(
     root: Path,
-    allowlist: dict[str, dict],
+    _allowlist: dict[str, dict],
     baseline: dict[tuple[str, str], dict],
 ) -> int:
     raw = run_git(root, ["rev-list", "--objects", "--all"])
@@ -420,16 +420,18 @@ def check_history(
         if path:
             entries.append((oid, path))
 
-    # Ruling 32: history forbidden-extension blobs must be a subset of the
-    # frozen baseline (path, blob_sha256). History is never rewritten; a blob
-    # outside the baseline fails. Check this cheap path filter first so a large
-    # historical tree does not require decompressing every >2 MB blob.
+    # Ruling 32: --history judges only whether reachable history
+    # forbidden-extension blobs are a subset of the frozen baseline
+    # (path, blob_sha256). History is never rewritten; a blob outside the
+    # baseline fails. Current-tree/staged image and >2 MB binary checks stay in
+    # default mode (check_working_tree).
     violations: dict[str, set[str]] = {}
     forbidden_candidates = []
     for oid, path in entries:
         ext = Path(path).suffix.lower()
         if ext in FORBIDDEN_EXTS and not is_forbidden_exempt(path):
             forbidden_candidates.append((oid, path, ext))
+    checked = 0
     if forbidden_candidates:
         fmeta = batch_check(root, sorted({oid for oid, _, _ in forbidden_candidates}))
         baseline_paths = {path for path, _ in baseline}
@@ -439,6 +441,7 @@ def check_history(
             info = fmeta.get(oid)
             if info is None or info[0] != "blob":
                 continue
+            checked += 1
             if path not in baseline_paths:
                 add_violation(
                     violations,
@@ -463,67 +466,6 @@ def check_history(
         if need_forbidden_sha:
             batch_cat_blobs(root, sorted(need_forbidden_sha), on_forbidden_sha)
 
-    oids = sorted({oid for oid, _ in entries})
-    meta = batch_check(root, oids)
-
-    need_sha: list[str] = []
-    sha_paths: dict[str, list[str]] = {}
-    need_bin: list[str] = []
-    bin_paths: dict[str, list[str]] = {}
-    for oid, path in entries:
-        info = meta.get(oid)
-        if info is None or info[0] != "blob":
-            continue
-        _, size = info
-        ext = Path(path).suffix.lower()
-        if ext in IMAGE_EXTS:
-            if is_production_image(path):
-                continue
-            row = allowlist.get(path)
-            if row is None:
-                add_violation(violations, path, ["history image not in allowlist"])
-                continue
-            if size != row["size_int"]:
-                add_violation(
-                    violations, path,
-                    ["history image allowlist mismatch (expected size=%d, got size=%d)"
-                     % (row["size_int"], size)],
-                )
-                continue
-            need_sha.append(oid)
-            sha_paths.setdefault(oid, []).append(path)
-            continue
-        if ext in FORBIDDEN_EXTS and not is_forbidden_exempt(path):
-            # Checked against the frozen baseline above; skip binary check.
-            continue
-        if size > BIG_BYTES and not is_big_binary_exempt(path):
-            need_bin.append(oid)
-            bin_paths.setdefault(oid, []).append(path)
-
-    def on_sha(oid: str, data: bytes) -> None:
-        sha = sha256_bytes(data)
-        for path in sha_paths.get(oid, []):
-            row = allowlist[path]
-            if sha != row["sha256"] or len(data) != row["size_int"]:
-                add_violation(
-                    violations, path,
-                    ["history image allowlist mismatch (expected sha256=%s size=%d, got sha256=%s size=%d)"
-                     % (row["sha256"][:12], row["size_int"], sha[:12], len(data))],
-                )
-
-    def on_bin(oid: str, data: bytes) -> None:
-        if len(data) > BIG_BYTES and is_binary_bytes(data):
-            for path in bin_paths.get(oid, []):
-                add_violation(
-                    violations, path,
-                    ["history binary over 2 MB (%d bytes)" % len(data)],
-                )
-
-    if need_sha:
-        batch_cat_blobs(root, sorted(set(need_sha)), on_sha)
-    if need_bin:
-        batch_cat_blobs(root, sorted(set(need_bin)), on_bin)
-
     for path in sorted(violations):
         for reason in sorted(violations[path]):
             print("FAIL(history): %s: %s" % (path, reason))
@@ -534,8 +476,8 @@ def check_history(
         )
         return 1
     print(
-        "content_guard --history: OK (%d reachable object entries, %d blob(s), %d baseline row(s))"
-        % (len(entries), len(meta), len(baseline))
+        "content_guard --history: OK (%d reachable object entries, %d forbidden-extension blob(s), %d baseline row(s))"
+        % (len(entries), checked, len(baseline))
     )
     return 0
 
