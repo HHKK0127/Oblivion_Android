@@ -49,4 +49,4 @@
 - `python3 scripts/test_content_guard.py` → `CONTENT GUARD CONTROLS: ALL PASS`（`test_content_guard.log`。既存 4 種 + staged PNG、履歴 3 種: baseline covered / unlisted `.nif` / same-path new blob）
 - `python3 scripts/content_guard.py --history`（Windows Python + Windows Git で main リポジトリ全 refs 走査）→ `content_guard --history: OK (47182 reachable object entries, 2161 forbidden-extension blob(s), 2161 baseline row(s))`（`history_baseline.log`）
 - `python3 scripts/precheck.py`（変更ファイル）→ OK、`git diff --check` → rc=0
-- ホストテスト: 実行中（merge 前に結果を追記）
+- ホストテスト: branch worktree で `tools/host_tests/run_host_tests.sh` を実行 → `=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===`（65 suites PASSED / 0 FAILED、Content guard `content_guard: OK (6235 tracked path(s), 0 staged path(s), 434 allowlist row(s))`、`CONTENT GUARD CONTROLS: ALL PASS`）
