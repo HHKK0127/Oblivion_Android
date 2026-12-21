@@ -776,6 +776,58 @@ bool RaceSexPanelTests::runAllTests() {
                    " n=" + std::to_string(before.size()));
     }
 
+    // --- #016 stage 3: commit class guard (v731/v752) ---
+    {
+        oblivion::ESMManager esm;
+        std::vector<uint8_t> bytes = buildAttrRaceEsm(0x00000010);
+        esm.loadPluginFromMemory("classguard.esm", bytes.data(), bytes.size());
+        NpcManager npcMgr;
+        npcMgr.setESMManager(&esm);
+
+        // Stage 2b live apply already put the race on the player; the commit
+        // guard (class == iClassCharactergenClass 0x230E6) must skip a second
+        // apply so a slider/attribute edit survives the commit.
+        Player p;
+        p.gender = 0;
+        const bool live = chargen::applyRaceLiveOnChange(&npcMgr, p, 0, 0x00000010);
+        p.attributes.Strength = 77;
+        chargen::CommitInput in;
+        in.raceChanged = true;
+        in.raceFormID = 0x00000010;
+        in.name = "Guarded";
+        const chargen::CommitResult r = chargen::commit(&npcMgr, p, in);
+        record("commit class guard: class==0x230E6 skips re-apply of live-applied race",
+               live && !r.raceApplied && p.attributes.Strength == 77 &&
+                   p.raceFormID == 0x00000010 && p.name == "Guarded",
+               "live=" + std::to_string(live) + " applied=" +
+                   std::to_string(r.raceApplied) + " str=" +
+                   std::to_string(p.attributes.Strength));
+
+        // Any class other than the chargen base keeps the heavy re-apply.
+        chargen::CommitInput inClass = in;
+        inClass.classFormID = 0x00012345;
+        const chargen::CommitResult rc = chargen::commit(&npcMgr, p, inClass);
+        record("commit class guard: class != 0x230E6 re-applies the race",
+               rc.raceApplied && p.attributes.Strength == 1 &&
+                   p.classFormID == 0x00012345,
+               "applied=" + std::to_string(rc.raceApplied) + " str=" +
+                   std::to_string(p.attributes.Strength));
+
+        // Panel opened without a Race toggle: live apply never ran, so the
+        // class guard must not drop the race (first apply still runs).
+        Player fresh;
+        fresh.gender = 0;
+        chargen::CommitInput inFirst;
+        inFirst.raceChanged = true;
+        inFirst.raceFormID = 0x00000010;
+        const chargen::CommitResult rf = chargen::commit(&npcMgr, fresh, inFirst);
+        record("commit class guard: first apply still runs when not live-applied",
+               rf.raceApplied && fresh.attributes.Strength == 1 &&
+                   fresh.maxHealth == 12.0f,
+               "applied=" + std::to_string(rf.raceApplied) + " str=" +
+                   std::to_string(fresh.attributes.Strength));
+    }
+
     // --- handleClick transition engine (spec §6; pure logic) ---
     {
         RaceSexPanel panel2;

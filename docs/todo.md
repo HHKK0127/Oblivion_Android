@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 462abffef0c572e044cd04939f340e409a120c97 -->
+<!-- hash: b3284e596498a19ef9436c1c4fcd807d020c97d9 -->
 
 ## todo
 
@@ -131,20 +131,13 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
-- [ ] `      #325` 【インフラ】T-1 content guard（混入検査 allowlist と履歴走査）
-  > T-7 完了後に着手（T-7 の original_artifacts.tsv 形式と check スクリプトの構造を流用）。履歴書き換え禁止。
 - [ ] `      #326` 【RE】B スプライン評価式の確定（NiBSplineCompFloatInterpolator / NiBSplineTransformInterpolator）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A2 #322 の後段 RE 依頼。
 - [ ] `      #327` 【RE】スクリプト残り 80 観測 opcode と未使用制御 5 種の意味の確定（v1013/v1016 続き）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
-- [ ] `      #330` 【実装・中】LIGH の 24 B 末尾 8 B を Falloff / FOV として読む（@16/@20、既定 1.0/90.0）
-  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
-- [ ] `      #331` 【実装・中】INGR / ALCH / KEYM の Value を s32 として扱う
-  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
-- [ ] `      #336` 【インフラ・低】裁定30 WIP退避の処遇確認（merge対象差分0・stash未作成）
-  > 裁定30確認: merge対象未コミット WIP は WSL git で 0 件（tracked diff は .github/memory/session-memory.json のみで未接触）。stash名: なし（未作成）。patch: なし（tmp/re/_scratch/wip_preserve_20261220.patch は対象差分0のため未作成）。対象ファイル: なし。確認した mtime: app/src/main/cpp/engine/sky_weather_system.h 2026-09-26 23:52:03、app/src/main/cpp/ui/race_sex_panel.cpp 2026-12-14 17:02:56、app/src/main/cpp/ui/race_sex_panel.h 2026-12-14 17:02:22（いずれも24時間超、かつ WSL git で差分0）。Windows git は CRLF 設定により約870ファイル modified と誤検出したため WSL git を正として確認。復元対象なし。
+- [ ] `      #343` 【修正】スポーン NPC の待機アニメーションが再生されない（T ポーズ）
 
 ## in_progress
 
@@ -152,6 +145,11 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
+- [ ] `      #340` 【検証】ムアイク通し検体（エミュレータ）
+  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
+- [ ] `      #341` 【修正・回帰】FaceGen 頭部が描画されない（ムアイク検体 / LT-3b・LT-3a 疑い）
+  > 2026-12-21 #A切り分け・修正完了（local commit、master未merge）。原因: Renderer::render が loadNpcHeadPart(assets, part.spec, coeffs, part) と out.spec に別名引数を渡し、out = HeadPartRuntime{} のリセットで spec が空になり全head partが false。修正 d027239d: facegen_head.cpp で outリセット前に const HeadPartSpec specCopy = spec; をコピーし out.spec=specCopy。回帰テスト追加: facegen_sidecar_tests.cpp の aliased 呼出し（#341 head slot0 loads with aliased spec/out）。ホスト FaceGenSidecarTests 169/169 PASS（168→169）、precheck OK。SurfaceRebuildTests 1件FAILは既存タイミングフレーク（deferred max frame <=7.0ms、未変更ソース単体で5回中4回再現 7.21-9.98ms）として記録・ALL GREENと書かず。エミュレータ after APK md5 e7b1b0b5a30034c0b50126ac1df8b527: M'aiq facegen head headkhajiit.nif / renderNpcMeshes drawn=1 parts=13、teleportcell 10 2 で Khajiit/Imperial/Argonian の facegen head 4件・drawn=4 parts=49。証跡 docs/evidence/maiq/30_facegen_head_fix.md, 30_*_log.txt, 30_*_env.txt, 31_after_fix_maiq_head.png, 32_after_fix_cell10_heads.png（allowlist 396508eb）。注: d027239d に worktree hook の docs/todo.md 空exportが混入したが 129cfae1 で base へ復元（正味差分0）。commit: d027239d, cdeb6787, 396508eb, 129cfae1, 7ea8e59b。verifier APPROVE（2026-12-21）。merge/push は未承認。
+- [ ] `      #342` 【修正】DIAL/INFO 検索キー不一致と先頭 DIAL への誤フォールバック
 
 ## blocked
 
@@ -305,8 +303,14 @@
   > 2026-12-20: verifier APPROVE（StartConversation minArgs=1..2 / OnMurder 0x20・OnKnockout 0x40、ScriptVMTests 132/132・60 suites ALL GREEN、陰性対照2種）。rebase で docs/todo.md の hook 由来 commit を drop（--skip）、master へ ff-merge 済み（ebeda9cc）。ローカル master は後続に v1028/A系/他レーン #016 があるため A3 単体の push は最終 push で origin==HEAD 確認後に CI 緑を確認する。
 - [x] `      #324` 【インフラ】T-7 原本アーティファクト md5/size 検証ゲート
   > 2026-12-20 T-7 commit d9b5342c で実装・master へ ff-merge・push 済み。実原本 3/3 一致、陰性対照 3 種と CI 相当ログは docs/evidence/t7_original_artifacts/、host suite ALL GREEN。.github/workflows/android.yml host-tests ジョブに OBLIVION_ALLOW_NO_REAL_DATA="1" が入っていることを確認済み。CI 緑を確認後に done にする。
+- [x] `      #325` 【インフラ】T-1 content guard（混入検査 allowlist と履歴走査）
+  > T-7 完了後に着手（T-7 の original_artifacts.tsv 形式と check スクリプトの構造を流用）。履歴書き換え禁止。
 - [x] `      #329` 【RE・中】ESM decider 残 4 点を exe ローダ・消費命令で確定（LIGH 24B末尾 / CLAS flags幅 / Value符号 / RACE SNAM）
   > v1028 解析・文書化を実施中。対象 EXE md5 cdd2f0c5eff198d4f26b7b5b54ce4930、ESM md5 1d276c84cbefb66cb420150801f49f3d。
+- [x] `      #330` 【実装・中】LIGH の 24 B 末尾 8 B を Falloff / FOV として読む（@16/@20、既定 1.0/90.0）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
+- [x] `      #331` 【実装・中】INGR / ALCH / KEYM の Value を s32 として扱う
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [x] `      #332` 【修正・高】NIF oracle 赤: A1 の NiNode 名解決で dump の name=/target_name= が変化（49/104 diff、orig_src はローカル専用）
   > 【2026-12-20 #332 実装・検証】 - tools/nif_oracle/dump.cpp のみ修正（commit 1e2eddec）。nif-core は未変更（parse_node_name は KF target 用に維持）。 - oracleDumpName: 元 parser の可視範囲（block 0 と NiTriShape/NiTriStrips）だけ node[N] name= を出し、NiNode/NiBillboardNode の新規解決名は node[N] name= と collision target_name= に出さない。 - 検証: python3 scripts/nif_oracle_check.py → 104 same / 0 diff / 0 missing。cargo test --offline --workspace → 0 failed。host tests ALL GREEN（AnimationU1Tests 11/11）。precheck OK、git diff --check RC=0。docs/evidence/fixtures/nif/oracle は未変更。 - 未push（push 承認待ち）。CI 緑確認後に #332 を done にし、#016 段2b へ戻る。
 - [x] `      #333` 【実装・長時間】LT-1 クエスト実装（v1022: 段階遷移・ジャーナル更新・SCRI/ICON）
@@ -315,6 +319,14 @@
   > 2026-12-20 完了: LT-2 天候・空・水実装（v1023）。commit d46812ca、verifier APPROVE 後 master へ ff-merge。host ALL GREEN（WeatherWaterV1023Tests 19/19、WeatherTransitionTests 14/14、EsmLayoutTests 405/405、WatrDecodeTests 11/11）、陰性対照2種実効。実機・エミュレータ未実施、手順 docs/evidence/317_weather_water/summary.md。
 - [x] `      #335` 【実装・長時間】LT-3a FaceGen 残結線（S2 UI スライダ + S7 外部重み）
   > 2026-12-20 完了: LT-3a FaceGen S2 UI + S7 外部重み。commit 165afef0 + 18189bf8、verifier APPROVE 後 master へ ff-merge。FaceGenSidecarTests 156/156、RaceSexPanelTests 167/167、host ALL GREEN、陰性対照2種実効。実機・NDK 未実施、確認手順 docs/evidence/288/lt3a_confirmation_procedure.md。
+- [x] `      #336` 【インフラ・低】裁定30 WIP退避の処遇確認（merge対象差分0・stash未作成）
+  > 裁定30確認: merge対象未コミット WIP は WSL git で 0 件（tracked diff は .github/memory/session-memory.json のみで未接触）。stash名: なし（未作成）。patch: なし（tmp/re/_scratch/wip_preserve_20261220.patch は対象差分0のため未作成）。対象ファイル: なし。確認した mtime: app/src/main/cpp/engine/sky_weather_system.h 2026-09-26 23:52:03、app/src/main/cpp/ui/race_sex_panel.cpp 2026-12-14 17:02:56、app/src/main/cpp/ui/race_sex_panel.h 2026-12-14 17:02:22（いずれも24時間超、かつ WSL git で差分0）。Windows git は CRLF 設定により約870ファイル modified と誤検出したため WSL git を正として確認。復元対象なし。
+- [x] `      #337` 【実装・長時間】LT-4a アニメーション残段 S2/S3/S4（TESAnimGroup・AnimController・5スロット）
+  > 2026-12-20 完了: LT-4a アニメ S2/S3/S4。commit 7daf7e56→rebase 04ca3383、verifier APPROVE（NIF oracle 104 same/0 diff）、master 06bf003b へ ff-merge・push。AnimationU1Tests 11/11、AnimationS234Tests 21/21、Rust 215 passed、host 64 suites ALL GREEN、陰性対照 A 18 fail/B 3 fail。CI Android 50642490475 / Real-data 50642490387 success、origin==HEAD。実機/エミュレータ未実施。
+- [x] `      #338` 【実装・長時間】LT-4b アニメーション残段 S7/S8/S10（blend weights・normalize・actor events）
+  > 2026-12-20 完了: LT-4b アニメ S7/S8/S10。commit 7ab1a7c6→rebase 530f7db7（CMakeLists/host_runner_main/run_host_tests の登録競合を両テスト保持で解消）、verifier APPROVE、master 06bf003b へ ff-merge・push。AnimationS7810Tests 18/18、U1 11/11、host 64 suites ALL GREEN、陰性対照 A 1 fail/B 8 fail。CI Android 50642490475 / Real-data 50642490387 success、origin==HEAD。実機/エミュレータ未実施。
+- [x] `      #339` 【実装・長時間】LT-3b FaceGen 残結線 S6 EGT GPU テクスチャ
+  > 2026-12-20 完了: LT-3b FaceGen S6。commit 320392a8→rebase 06bf003b、verifier APPROVE（FaceGenSidecarTests 168/168、RaceSexPanelTests 167/167、エミュレータ 0x501=0/GL error=0/PID生存）、master へ ff-merge・push。host 64 suites ALL GREEN、陰性対照 no_texture 5 fail/no_fallback 2 fail。CI Android 50642490475 / Real-data 50642490387 success、origin==HEAD。実機 G0011K0602760BPN 未実施、スクショ timeout 未取得。
 
 ## archived
 

@@ -14,6 +14,10 @@ struct Player;
 
 namespace chargen {
 
+// iClassCharactergenClass (v719/v752): the chargen base class formID. The
+// original's commit guard compares the actor class against this value.
+inline constexpr uint32_t kCharactergenClassFormID = 0x230E6;
+
 // The chargen state the commit consumes (spec §10.2/§10.4).
 struct CommitInput {
     // The original's 0x51C090 no-op guard: the race is applied only when the
@@ -28,11 +32,11 @@ struct CommitInput {
     // OFF/ON meaning is the port's choice (the original's is not measured, #199):
     // OFF = Male (0), ON = Female (1), which matches the Player default.
     uint8_t gender = 0;
-    // #016 stage 1: the actor class the commit should carry. Default is the
+    // #016 stage 1/3: the actor class the commit carries. Default is the
     // chargen base class (iClassCharactergenClass = 0x230E6, v752). Stage 3
-    // will gate the race re-apply on class != this value; stage 1 only carries
-    // it so the field and its tests exist before behavior changes.
-    uint32_t classFormID = 0x230E6;
+    // (v731) keeps the race re-apply off while the class is still this base
+    // and the race is already live-applied; a different class re-applies.
+    uint32_t classFormID = kCharactergenClassFormID;
 };
 
 struct CommitResult {
