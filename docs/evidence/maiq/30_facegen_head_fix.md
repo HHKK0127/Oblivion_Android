@@ -19,7 +19,7 @@
 
 ## 修正
 
-- commit `d027239d` `fix(facegen): #341 copy HeadPartSpec before clearing runtime`（2 files changed, 20 insertions(+), 4 deletions(-)）
+- commit `d027239d` `fix(facegen): #341 copy HeadPartSpec before clearing runtime`（コード差分: 2 files changed, 20 insertions(+), 4 deletions(-)）。なお worktree の pre-commit hook が `docs/todo.md` を空 export して混入したため、続く commit `129cfae1` で base `bde02ea1` の内容へ復元した。ブランチ正味差分 `bde02ea1..HEAD` の `docs/todo.md` 差分は 0。
 - `app/src/main/cpp/character/facegen_head.cpp`: `loadNpcHeadPart` 冒頭で `const HeadPartSpec specCopy = spec;` を **`out` リセット前**にコピーし、`out.spec = specCopy;` として以後は `out.spec` を参照する。
 - `app/src/main/cpp/tests/facegen_sidecar_tests.cpp`: 別名呼び出しの回帰テストを追加。
   `facegen::HeadPartRuntime aliased; aliased.spec = khajiitMaleHeadSpecs[0]; loadNpcHeadPart(assets, aliased.spec, vajhiraCombined, aliased);`
