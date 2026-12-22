@@ -110,3 +110,9 @@
 
 - `DialogueManager::resolveDialogueForNpc` が ESM の NPC/種族/派閥/クエスト条件を評価して候補 DIAL を解決。0 件なら `nullptr`、Renderer はダイアログを開かず `talk` は失敗を返す。
 - 詳細・負の対照（遠距離 talk / talk 1）・陽性（M'aiq ダイアログ開閉）は `33_dialogue_query_fix.md`、ログ `33_dialogue_query_fix_log.txt`、画像 `34`〜`37` を参照。
+
+## #343（#C）スポーン NPC の待機アニメーション T ポーズ修正（2026-12-21 追記）
+
+- `NpcAnimationRuntime` を追加し、スポーン NPC の body/head パーツを骨格 rest・`skeletonbeast.nif` 80 ノード（human 71 ノード）で CPU スキニングし、`meshes/characters/_male/idle.kf` を `AnimController` の Idle slot 0（word `0x0000`）+ `AnimationPlayer` で再生するようにした。
+- 併せて `keyframeDataToClip` の疎な回転キー（`Bip01 NonAccum` rotation 124 / translation 181）で identity を挿入していた問題と、`NiBSplineCompTransformInterpolator` 未評価（compact カーブの De Boor サンプル + `validMask`）を修正。
+- 詳細は `38_idle_animation_fix.md`、ログ `38_idle_animation_fix_log.txt`、環境 `38_idle_animation_fix_env.txt`、after 画像 `38_after_fix_idle_pose_a.png` / `39_after_fix_idle_pose_b.png` を参照（待機で腕が下り、ログは `seq=Idle time=...` が 6 秒で wrap）。
