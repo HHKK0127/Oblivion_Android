@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 3dc042d28f57eb88f2c31136472e86674f859b95 -->
+<!-- hash: 697c0856e3c397301f2dd93285a87a2538a31d3d -->
 
 ## todo
 
@@ -137,6 +137,8 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
+- [ ] `      #344` SurfaceRebuildTests の負の対照 deferred max frame &lt;= 7.0ms の CI フレークを安定化
+  > 2026-12-22 Android CI 51018507077 (a176608c) Native C++ host tests で再現: SurfaceRebuildTests 24/25、negative control 1 (deferral off): deferred max frame=7.68 ms frames=12 (<=7.0ms)。ローカル host runner (merge tree 2a242765) は 65 suites ALL GREEN だった。
 
 ## in_progress
 
