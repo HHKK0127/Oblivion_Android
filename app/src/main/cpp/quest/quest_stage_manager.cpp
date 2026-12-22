@@ -86,7 +86,9 @@ void QuestStageManager::registerQuest(const QuestRecord& record) {
         currentStages_[record.formID] = 0;
     }
     if (runtimeFlags_.find(record.formID) == runtimeFlags_.end()) {
-        runtimeFlags_[record.formID] = 0;
+        // 0x52A570 QUST DATA copies byte 0 straight to TESQuest+0x3C; its
+        // bit0 (Start Game Enabled) is the running flag before any SetStage.
+        runtimeFlags_[record.formID] = record.questFlags;
     }
 }
 

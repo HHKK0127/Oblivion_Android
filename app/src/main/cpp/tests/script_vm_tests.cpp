@@ -1417,6 +1417,39 @@ void ScriptVMTests::testScriptManager() {
                getTimeMs38() - start);
     }
 
+    // Test 7b: QUST DATA byte 0 is copied to TESQuest+0x3C at load, so bit0
+    // (Start Game Enabled) is already the running flag before any SetStage.
+    {
+        float start = getTimeMs38();
+        QuestManager questManager;
+        QuestStageManager stageManager;
+        bool ok = stageManager.initialize(&questManager, nullptr, nullptr, nullptr);
+
+        QuestRecord enabled;
+        enabled.formID = 0x0100B001;
+        enabled.questFlags = 0x01;
+        stageManager.registerQuest(enabled);
+
+        QuestRecord disabled;
+        disabled.formID = 0x0100B002;
+        disabled.questFlags = 0x00;
+        stageManager.registerQuest(disabled);
+
+        QuestRecord repeated;
+        repeated.formID = 0x0100B003;
+        repeated.questFlags = 0x09;  // bit0 running + bit3 repeated stages
+        stageManager.registerQuest(repeated);
+
+        ok = ok && stageManager.isQuestRunning(enabled.formID) &&
+             !stageManager.isQuestRunning(disabled.formID) &&
+             stageManager.isQuestRunning(repeated.formID) &&
+             stageManager.canReResolve(repeated.formID) &&
+             !stageManager.canReResolve(enabled.formID);
+        record("QuestStageManager: DATA bit0 initial running", ok,
+               "QUST DATA flags initialise running bit before SetStage",
+               getTimeMs38() - start);
+    }
+
     // Test 8: QUST subrecords follow the on-disk layout, not the old
     // QSTN/QSTF/QSTR shape. INDX is a u16 stage, QSDT opens a block, CNAM is
     // block-level journal text, and CTDA belongs to the nearest preceding
