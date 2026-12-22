@@ -62,7 +62,7 @@
   - 周期ログで `seq=Idle time=1.000` … `6.000` → `1.000` と 6.0 秒で wrap し、`maxVertexDelta=61.2487..61.4144` を継続（最終ビルド実行）。
   - `[AnimPlayer] seq=Idle time=...` / `bone=Bip01 delta=67.4140` も継続。
 - 画像:
-  - 最終ビルドの証跡: `40_final_idle_pose_a.png`（ムアイクが腕を下ろした待機姿勢、頭部・胴・両腕・両脚・尻尾）と `41_final_idle_pose_b.png`（2 秒後の同カメラ）。最終ログは `seq=Idle time=1.000 ... 6.000` を複数回 wrap。
+  - 最終ビルドの証跡: `40_final_idle_pose_a.png`（ムアイクが腕を下ろした待機姿勢、頭部・胴・両腕・両脚・尻尾）と `41_final_idle_pose_b.png`（2 秒後の同カメラ）。最終ログは `seq=Idle time=1.000 ... 6.000` を複数回 wrap。 なお画像内の頭部描画は `#341` の `d027239d`（`loadNpcHeadPart` の spec コピー修正）で解消済みであり、`#343` の idle 修正によるものではない。
   - 参考（レビュー前の初回ビルド md5 `50e6a43f4180d35ae011e566df79ee7f` の同等証跡）: `38_after_fix_idle_pose_a.png` / `39_after_fix_idle_pose_b.png`。
   - 比較: 修正前 `10_maiq_body_headless_tpose.png`（頭部なし T ポーズ）、`#341` after `31_after_fix_maiq_head.png`（頭部あり T ポーズ）。本修正後は腕が体側へ下り、待機ポーズになる。
 
