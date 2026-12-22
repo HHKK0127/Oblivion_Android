@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-22 (27) — #016 段3 直後: 初期表示の既定 race live apply で class guard 逸脱を解消
+
+- **裁定**: 段3 が残した port 固有の逸脱（skip 条件の `previousRaceFormID == in.raceFormID`）は、原因（パネル初期表示で既定 race の live apply が走らない）を直して解消する。ガードに例外を足さない。原作文どおりパネルを開いた時点で既定 race を適用し、commit の class guard は `class == 0x230E6` のみを見て race は見ない。
+- **実装（commit `2077080c`、master・local）**: `chargen::applyInitialRaceOnOpen()`（`player.raceFormID == 0` のときのみ作用）を追加。`Renderer::applyInitialChargenRace()`（新規）を `setChargenUi(Panel)` と `onGameDataLoaded()` から呼ぶ。`chargen_commit.cpp` の skip を `class == 0x230E6 && !genderApplied` に純化。`race_sex_panel_tests.cpp` を更新・pin 追加（174→175）。`newgame_smoke.cpp` はパネル表示時の初期適用を再現。renderer.cpp の触った関数: `setChargenUi` / `onGameDataLoaded` / `applyInitialChargenRace`（新規）。
+- **検証**: host 62 suites ALL GREEN（`RaceSexPanelTests` 175/175、新規 pin `commit class guard: class==0x230E6 skips without race look`・`race initial: panel open applies default race once`）。陰性対照（`applyInitialRaceOnOpen` を `return false;` に固定）→ `RaceSexPanelTests` 172/175 で初期適用系 3 pin FAIL（gender-only ATTR 行・体格 male 行・初期適用）。`syntax_check_ui` OK (8 device-only TU)、`precheck` OK（WARN 2）、`git diff --check`（変更 7 ファイル）exit 0。newgame smoke は landed commit `2077080c` で `raceChanged`/`raceApplied` が `true`→`false`（golden `09debe7b` で理由付き更新、属性/HP/spell は不変）。証跡 `docs/evidence/016/stage3-initial.md`。
+- **未確認**: 実機受入（端末未接続・`#003` と同梱で `chargen race initial apply:` ログと初期適用の属性/HP を確認）。段4（class 選択）未実装。`#016` は `in_progress` のまま。
+- **次**: push 承認 → 端末復帰後に段2b/段3/初期適用の実機受入 → `#016` close → `#9`。
+
 ## 2026-12-21 (26) — #016 段3: commit の class guard（CharactergenClass 0x230E6）
 
 - **裁定**: commit の race 再適用を v731/v752 の class guard で gating する。skip 条件は `in.raceChanged && in.classFormID == 0x230E6 && previousRaceFormID == in.raceFormID`（stage 2b の live apply で同じ race が既に player に載っている時のみ skip）。`classFormID != 0x230E6`・first apply（Race トグル未操作で live apply 未実行）・gender-only（V-664-2）は従来どおり再適用。受入文「race は見ない」は原作どおりだが、既定 New Game 経路（`renderer.cpp:10868` / `newgame_smoke.cpp:128,139` が panel current race を `player->raceFormID`=0 で seed し、Race トグル未操作でも `raceChanged=true`・live apply 未実行）で race 属性が一切適用されなくなるため等値判定を残す（port 固有の意図的逸脱。tsumugi #016 description と `docs/evidence/016/stage3.md` に明記）。

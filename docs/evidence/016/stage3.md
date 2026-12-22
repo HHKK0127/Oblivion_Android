@@ -6,8 +6,8 @@
   - `chargen::kCharactergenClassFormID = 0x230E6`（iClassCharactergenClass, v719/v752）を追加。
   - `CommitInput::classFormID` の既定値をこの定数にし、コメントを段3 後の意味へ更新。
 - `app/src/main/cpp/game/chargen_commit.cpp`
-  - commit の race 再適用に class guard を追加。
-  - `classFormID == 0x230E6` かつ `previousRaceFormID == in.raceFormID`（段2b の live apply が既に同じ race を載せている）なら `applyRaceToPlayer` を呼ばない。
+  - commit の race 再適用に class guard を追加（初回 land `677d6dd8` は `previousRaceFormID == in.raceFormID` も条件に含めた。この等値判定は段3 直後の初期適用コミット `2077080c` で削除済み → 「逸脱の解消」節）。
+  - `classFormID == 0x230E6` なら `applyRaceToPlayer` を呼ばない（race は見ない）。
   - `classFormID != 0x230E6` は従来どおり再適用する（クラス変更時の再構築）。
   - race 未選択（`raceFormID == 0`）は従来どおり適用しない。
   - gender-only 変更（`raceChanged == false`）は V-664-2 の再適用を維持（port の Gender トグルには live apply が無い）。
@@ -25,25 +25,27 @@
 ## class guard の条件（段3 の設計）
 
 原作の「クラス == CharactergenClass なら revert 塊を飛ばす」は、live apply 済みの race を commit で二重適用しないためのガードである。
-port は原作の live apply と同じく `player.raceFormID` を印として使い、次の条件で commit の `applyRaceToPlayer` を skip する。
+port は原作どおり **class だけ**を見て commit の `applyRaceToPlayer` を skip する。
 
 ```text
-skip = in.raceChanged && (in.classFormID == 0x230E6) && (previousRaceFormID == in.raceFormID)
+skip = (in.classFormID == 0x230E6) && !genderApplied
 ```
 
-- Race トグルで live apply 済み → skip（二重適用なし、属性編集も残る）。
-- パネルを開いただけで Race トグルを触っていない（`previousRaceFormID == 0`）→ 適用する（live apply が走っていないため）。
+- Race トグルで live apply 済み、またはパネルを開いた時点の初期適用済み → skip（二重適用なし、属性編集も残る）。
 - `classFormID != 0x230E6` → 適用する（クラス側の派生値を再計算する経路、段4 で意味を持つ）。
 - gender-only → 適用する（V-664-2、port に Gender の live apply は無い）。
-
-### 受入文との差分（port 固有の意図的逸脱）
-
-`#016` の受入文は「適用条件は class が 0x230E6 のときのみ（race は見ない）」「race=0 挙動は class 判定へ置き換えて解消する」と書くが、port は skip 条件に `previousRaceFormID == in.raceFormID` を残す。理由:
-
-- 原作はパネル表示中に race の live apply が済んでいるため、commit の class 比較だけで二重適用を防げる。
-- port は Race トグルを触らずに Done を押す既定経路（`renderer.cpp` は panel の current race を `player->raceFormID`=0 で seed する。`newgame_smoke.cpp` も同じ）で live apply が走らない。class だけで skip すると、この経路で race 属性が一切適用されない。
 - `player.raceFormID &&` は残置（`raceFormID == 0` では `applyRaceToPlayer` が race 不在で false を返すだけで、適用先が無い）。
-- 受入文の文言は段4（class 選択）実装時にチケット側で更新する。
+
+### 逸脱の解消（段3 直後の初期適用）
+
+段3 の初回 land（`677d6dd8`）は skip 条件に `previousRaceFormID == in.raceFormID` を残していた（port 固有の意図的逸脱）。理由は「パネルを開いただけの既定 New Game 経路では live apply が走らないため、class だけで skip すると race 属性が一切適用されない」ことだった。
+
+段3 直後の小さな 1 コミット（`2077080c`）で、**原因側**（初期表示の race live apply が無いこと）を直して逸脱を解消した:
+
+- `Renderer::applyInitialChargenRace()`（新規）が `chargen::applyInitialRaceOnOpen()` を呼び、パネル表示時（`setChargenUi(Panel)`）と遅延 game-data ロード時（`onGameDataLoaded()`）に既定 race を 1 回だけ `applyRaceToPlayer` で適用し、`player.raceFormID == 0` のときのみ作用する（再表示・再 seed では上書きしない）。適用後 `setCurrentRaceFormID()` を既定 race に合わせる。
+- これにより既定経路でもパネル表示時点で race が載り、commit の class guard は原作どおり race を見ずに skip できる。
+
+詳細は `docs/evidence/016/stage3-initial.md`。
 
 ## 検証
 
@@ -99,6 +101,8 @@ SMOKE_GOLDEN_IDENTICAL
 ```
 
 smoke は `setCurrentRaceFormID(0)` から commit する（`raceChanged=true`・`player.raceFormID==0`）ため、first apply 経路で race が適用され、golden は不変。
+
+注記（段3 直後）: 初期適用コミット `2077080c` で smoke もパネル表示時の初期適用を再現するようにし、`raceChanged`/`raceApplied` が `true` → `false` に変わった（既定 race はパネル表示時に適用済み）。golden は `docs/evidence/016/stage3-initial.md` の手順で理由付き更新した。
 
 ## 未確認
 
