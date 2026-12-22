@@ -1,4 +1,5 @@
 #include "skeleton.h"
+#include "npc_skeleton_data.h"
 #include <queue>
 #include <algorithm>
 #include <cstring>
@@ -87,6 +88,41 @@ bool Skeleton::buildFromNIF(const std::vector<NIFNode>& nodes,
 
     LOGD("Skeleton built: %u bones, %zu roots, %zu update order",
          numBones, rootIndices.size(), updateOrder.size());
+    return true;
+}
+
+bool Skeleton::buildFromNodeDefs(const NpcSkeletonNodeDef* defs, int count) {
+    if (!defs || count <= 0) return false;
+    bones.assign(static_cast<size_t>(count), Bone{});
+    skinningMatrices.assign(static_cast<size_t>(count), glm::mat4());
+    nameToIndex.clear();
+    rootIndices.clear();
+
+    for (int i = 0; i < count; ++i) {
+        Bone& bone = bones[static_cast<size_t>(i)];
+        bone.name = defs[i].name;
+        bone.parentIndex = (defs[i].parent >= 0 && defs[i].parent < i)
+                               ? defs[i].parent
+                               : -1;
+        glm::mat4 m;
+        for (int r = 0; r < 3; ++r) {
+            for (int c = 0; c < 3; ++c) {
+                m[c][r] = defs[i].rotation[r * 3 + c] * defs[i].scale;
+            }
+        }
+        m[3][0] = defs[i].translation[0];
+        m[3][1] = defs[i].translation[1];
+        m[3][2] = defs[i].translation[2];
+        bone.localTransform = m;
+        nameToIndex[bone.name] = i;
+        if (bone.parentIndex < 0) rootIndices.push_back(i);
+    }
+
+    rebuildChildInfo();
+    buildUpdateOrder();
+    setBindPose();
+    LOGD("Skeleton built from node table: %d bones, %zu roots", count,
+         rootIndices.size());
     return true;
 }
 

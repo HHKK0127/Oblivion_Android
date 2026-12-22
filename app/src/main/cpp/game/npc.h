@@ -14,6 +14,9 @@
 namespace oblivion {
     class NavMeshManager;  // Forward declaration
 }
+namespace animation {
+    class NpcAnimationRuntime;
+}
 class Mesh;
 
 enum class AIState {
@@ -116,6 +119,8 @@ struct NPC {
     std::vector<std::string> bodyMeshPaths;
     std::vector<std::shared_ptr<Mesh>> bodyMeshes;
     bool bodyMeshesLoaded = false;
+    // #343: per-NPC idle skeleton/animator + CPU skinning for bodyMeshes.
+    std::shared_ptr<animation::NpcAnimationRuntime> npcAnimation;
     glm::mat4 modelMatrix;                      // Model matrix (computed from position/rotation)
 
     // AI & Behavior

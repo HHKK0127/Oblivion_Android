@@ -389,6 +389,10 @@ struct NIFKeyframe {
     float scale = 1.0f;
     NIFVector4 forwardTangent;
     NIFVector4 backwardTangent;
+    // Bit 0 / 1 / 2 = translation / rotation / scale supplied (spline or a
+    // finite static value). A compact B-spline channel that carries neither
+    // leaves its bit clear so the NPC runtime fills the skeleton rest value.
+    uint8_t validMask = 0x07;
 };
 
 struct NIFTextKey {

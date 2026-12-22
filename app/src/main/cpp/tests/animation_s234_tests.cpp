@@ -11,6 +11,9 @@
 
 #include "../animation/anim_controller.h"
 #include "../animation/anim_group.h"
+#include "../animation/animation_player.h"
+#include "../animation/npc_skeleton_data.h"
+#include "../animation/skeleton.h"
 #include "../assets/asset_manager.h"
 #include "../assets/nif_parser.h"
 
@@ -695,6 +698,94 @@ bool AnimationS234Tests::runAllTests() {
         std::snprintf(buf, sizeof(buf), "slots map 0/1/2/3/4/5->0/6->3; s0=0x%04x s4pending=0x%04x",
                       c.slot(0).groupWord, c.slot(4).pendingWord);
         record("S4_IdleLow7SlotNormalization", ok, buf, elapsedMs(t0));
+    }
+
+    {
+        auto t0 = now();
+        // #343: the shipped character idle.kf lowers the arms from the bind
+        // T-pose (BSplineComp transform tracks + sparse rotation keys) and
+        // advances subtly over time on the beast skeleton graph.
+        const auto& idleSpecimen = specimens[realIdle].seq;
+        Skeleton sk;
+        bool ok = sk.buildFromNodeDefs(kNpcBeastSkeletonNodes,
+                                       kNpcBeastSkeletonNodeCount);
+        const int handBone = sk.getBoneIndex("Bip01 L Hand");
+        const int tailRoot = sk.getBoneIndex("Bip01 TailRoot");
+        glm::vec3 handBind(0.0f);
+        if (handBone >= 0) {
+            const auto& w = sk.getBone(handBone).worldTransform;
+            handBind = glm::vec3(w[3][0], w[3][1], w[3][2]);
+        }
+
+        std::vector<NIFControllerSequence> seqs;
+        seqs.push_back(idleSpecimen);
+        // Compact spline tracks that omit translation carry validMask bit 0
+        // clear; fill the rest translation like NpcAnimationRuntime does.
+        for (auto& cb : seqs[0].controlledBlocks) {
+            if (cb.clip.keyframes.empty()) continue;
+            const int bone = sk.getBoneIndex(cb.targetName);
+            if (bone < 0) continue;
+            const glm::mat4& rest = sk.getBone(bone).localTransform;
+            for (auto& kf : cb.clip.keyframes) {
+                if ((kf.validMask & 1u) == 0) {
+                    kf.translation = NIFVector3(rest[3][0], rest[3][1], rest[3][2]);
+                }
+                if ((kf.validMask & 2u) == 0) {
+                    kf.rotation = NIFVector4(0.0f, 0.0f, 0.0f, 1.0f);
+                }
+                if ((kf.validMask & 4u) == 0) kf.scale = 1.0f;
+                kf.validMask = 0x07;
+            }
+        }
+        // Sparse rotation keys must be interpolated instead of inserting
+        // identity keys at translation timestamps (NonAccum's second key).
+        const NIFKeyframeController* nonAccum = nullptr;
+        for (const auto& cb : seqs[0].controlledBlocks) {
+            if (cb.targetName == "Bip01 NonAccum") {
+                nonAccum = &cb;
+                break;
+            }
+        }
+        ok = ok && nonAccum && nonAccum->clip.keyframes.size() > 2 &&
+             std::fabs(nonAccum->clip.keyframes[1].rotation.w) > 0.7f;
+
+        animation::AnimationPlayer player;
+        player.initialize(&sk, &seqs);
+        player.play(0, true, 1.0f);
+        player.update(0.0f);
+        glm::vec3 handIdle(0.0f);
+        std::vector<glm::mat4> worldAtT0;
+        if (handBone >= 0) {
+            const auto& w = sk.getBone(handBone).worldTransform;
+            handIdle = glm::vec3(w[3][0], w[3][1], w[3][2]);
+        }
+        for (const auto& bone : sk.getBones()) worldAtT0.push_back(bone.worldTransform);
+        player.update(1.0f);
+        float poseDelta = 0.0f;
+        for (size_t i = 0; i < sk.getBones().size() && i < worldAtT0.size(); ++i) {
+            const auto& a = worldAtT0[i];
+            const auto& b = sk.getBones()[i].worldTransform;
+            for (int r = 0; r < 4; ++r) {
+                for (int c = 0; c < 4; ++c) {
+                    const float d = std::fabs(a[r][c] - b[r][c]);
+                    if (d > poseDelta) poseDelta = d;
+                }
+            }
+        }
+        const float lowered = glm::length(handIdle - handBind);
+        ok = ok && handBone >= 0 && tailRoot >= 0 && lowered > 10.0f &&
+             poseDelta > 1e-4f;
+        size_t keyedBlocks = 0;
+        for (const auto& cb : seqs[0].controlledBlocks) {
+            if (!cb.clip.keyframes.empty()) ++keyedBlocks;
+        }
+        const bool keyedOk = keyedBlocks == 73;
+        ok = ok && keyedOk;
+        char buf[220];
+        std::snprintf(buf, sizeof(buf),
+                      "idle blocks=%zu keyed=%zu handLowered=%.2f poseDelta=%.5f",
+                      seqs[0].controlledBlocks.size(), keyedBlocks, lowered, poseDelta);
+        record("S343_NpcIdlePoseLoweredAndAdvances", ok, buf, elapsedMs(t0));
     }
 
     record("S234_SuiteCompleted", true, "", elapsedMs(started));

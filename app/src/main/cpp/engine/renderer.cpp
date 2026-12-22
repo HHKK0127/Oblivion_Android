@@ -28,6 +28,7 @@
 #include "../character/facegen_sidecar.h"
 #include "../character/facegen_head.h"
 #include "../character/facegen_chargen.h"
+#include "../animation/npc_animation.h"
 #include "../game/gmst_defaults.h"
 #include "../world/distant_lod/distant_lod_manager.h"
 #include "../world/distant_lod/original_lod_provider.h"
@@ -6546,9 +6547,27 @@ void Renderer::render(float deltaTime) {
                     if (!npc->bodyMeshesLoaded) {
                         npc->bodyMeshesLoaded = true;
                         npc->bodyMeshes.clear();
+                        std::vector<std::string> loadedPartPaths;
+                        std::vector<std::shared_ptr<Mesh>> loadedPartMeshes;
+                        // #343: the facegen head parts (owned per-NPC meshes)
+                        // are skinned by the same idle skeleton. They were
+                        // loaded above in this stream pass.
+                        for (auto& headPart : npc->facegenHeadParts) {
+                            if (!headPart.spec.active || !headPart.loaded ||
+                                !headPart.mesh || headPart.spec.modelPath.empty()) {
+                                continue;
+                            }
+                            loadedPartPaths.push_back(headPart.spec.modelPath);
+                            loadedPartMeshes.push_back(headPart.mesh);
+                        }
                         for (const std::string& partPath : npc->bodyMeshPaths) {
                             if (auto part = assetManager->loadNifBindPoseMesh(partPath)) {
-                                npc->bodyMeshes.push_back(part);
+                                // Each NPC needs its own vertex buffer because
+                                // the idle skinning writes posed positions.
+                                auto ownedPart = part->clone();
+                                npc->bodyMeshes.push_back(ownedPart);
+                                loadedPartPaths.push_back(partPath);
+                                loadedPartMeshes.push_back(ownedPart);
                                 loadedCount++;
                             } else {
                                 failedCount++;
@@ -6558,7 +6577,27 @@ void Renderer::render(float deltaTime) {
                             LOGI("NPC %u bind-pose parts: %zu/%zu loaded from %zu paths",
                                  npc->npcId, npc->bodyMeshes.size(),
                                  npc->bodyMeshPaths.size(), npc->bodyMeshPaths.size());
+                            // #343: connect the spawned NPC to the idle KF and
+                            // its skeleton so waiting animates instead of
+                            // staying in bind pose.
+                            auto runtime = std::make_shared<animation::NpcAnimationRuntime>();
+                            if (runtime->initialize(*assetManager, npc->npcId,
+                                                    npc->meshAssetPath,
+                                                    loadedPartPaths,
+                                                    loadedPartMeshes)) {
+                                npc->npcAnimation = runtime;
+                                LOGI("NPC %u idle animation runtime attached parts=%zu slot=%d",
+                                     npc->npcId, loadedPartMeshes.size(),
+                                     runtime->idleSlot());
+                            } else {
+                                LOGW("NPC %u idle animation runtime unavailable",
+                                     npc->npcId);
+                            }
                         }
+                    }
+                    if (npc->npcAnimation) {
+                        npc->npcAnimation->update(deltaTime,
+                                                  npc->aiState == AIState::IDLE);
                     }
                 } else if (!npc->mesh && !npc->meshAssetPath.empty() &&
                     unresolvedNpcMeshes.find(npc->meshAssetPath) == unresolvedNpcMeshes.end()) {

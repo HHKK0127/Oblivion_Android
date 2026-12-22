@@ -755,6 +755,20 @@ pub struct NifInterpolator {
 }
 const _: () = assert!(size_of::<NifInterpolator>() == 44);
 
+/// One sampled key of a compact B-spline transform track, mirroring
+/// `nif_bspline_comp_sample`. `rotation` is x, y, z, w; `valid_mask` bit 0 /
+/// 1 / 2 selects translation / rotation / scale.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct NifBSplineCompSample {
+    pub time: f32,
+    pub translation: [f32; 3],
+    pub rotation: [f32; 4],
+    pub scale: f32,
+    pub valid_mask: u32,
+}
+const _: () = assert!(size_of::<NifBSplineCompSample>() == 40);
+
 /// What a handle points at: a magic marker in front of the parser itself, plus
 /// the last parsed skin/collision/animation blocks — their records borrow out
 /// of these fields, so they must outlive the caller's copy.
@@ -1454,19 +1468,92 @@ pub unsafe extern "C" fn nif_parse_skin_instance(
             Some(parsed) => parsed,
             None => return no_block(borrowed, "NiSkinInstance"),
         };
-
-        let record = NifSkinInstance {
-            skin_data_index: parsed.skin_data_index,
-            skin_partition_index: parsed.skin_partition_index,
-            skeleton_root_index: parsed.skeleton_root_index,
-            bone_count: parsed.bone_node_indices.len() as u32,
-            bone_node_indices: parsed.bone_node_indices.as_ptr(),
-        };
-        // Moving the struct leaves its vector buffers where they are, so the
-        // pointer above stays valid for as long as the handle holds it.
-        borrowed.skin_instance = Some(parsed);
-        *out = record;
+        *out = install_skin_instance(borrowed, parsed);
         succeed(borrowed)
+    })
+}
+
+/// Fills `out` with the `NiSkinInstance` at block-table `index`.
+///
+/// # Safety
+/// Same contract as [`nif_parse_skin_instance`].
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_skin_instance_at(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifSkinInstance,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "skin instance") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_skin_instance_at(index) {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiSkinInstance"),
+        };
+        *out = install_skin_instance(borrowed, parsed);
+        succeed(borrowed)
+    })
+}
+
+fn install_skin_instance(borrowed: &mut Handle, parsed: SkinInstance) -> NifSkinInstance {
+    borrowed.skin_instance = Some(parsed);
+    // Reading the pointers only after the store keeps them aimed at the
+    // handle-owned buffers rather than a temporary that moved above.
+    let stored = borrowed.skin_instance.as_ref();
+    match stored {
+        Some(instance) => NifSkinInstance {
+            skin_data_index: instance.skin_data_index,
+            skin_partition_index: instance.skin_partition_index,
+            skeleton_root_index: instance.skeleton_root_index,
+            bone_count: instance.bone_node_indices.len() as u32,
+            bone_node_indices: instance.bone_node_indices.as_ptr(),
+        },
+        None => NifSkinInstance {
+            skin_data_index: 0,
+            skin_partition_index: 0,
+            skeleton_root_index: 0,
+            bone_count: 0,
+            bone_node_indices: core::ptr::null(),
+        },
+    }
+}
+
+/// Writes the skin-instance block index of the `geometry_index`-th decoded
+/// mesh to `out_index` (`0xFFFF_FFFF` when the shape carries none).
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract; `out_index` must be NULL
+/// or point to one writable `uint32_t`.
+#[no_mangle]
+pub unsafe extern "C" fn nif_geometry_skin_instance_index(
+    handle: *mut Handle,
+    geometry_index: u32,
+    out_index: *mut u32,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        if out_index.is_null() {
+            return fail(
+                borrowed,
+                NIF_ERROR_INVALID_ARGUMENT,
+                "the skin instance index out-parameter is NULL",
+            );
+        }
+        match borrowed
+            .parser
+            .parse_geometry_skin_instance_index(geometry_index as usize)
+        {
+            Some(index) => {
+                *out_index = index;
+                succeed(borrowed)
+            }
+            None => fail(
+                borrowed,
+                NIF_ERROR_INVALID_ARGUMENT,
+                format!("geometry index {geometry_index} has no readable skin instance"),
+            ),
+        }
     })
 }
 
@@ -1486,8 +1573,55 @@ pub unsafe extern "C" fn nif_parse_skin_data(handle: *mut Handle, out: *mut NifS
             Some(parsed) => parsed,
             None => return no_block(borrowed, "NiSkinData"),
         };
+        *out = install_skin_data(borrowed, parsed);
+        succeed(borrowed)
+    })
+}
 
-        let records: Vec<NifBoneData> = parsed
+/// Fills `out` with the `NiSkinData` at block-table `index`.
+///
+/// # Safety
+/// Same contract as [`nif_parse_skin_data`].
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_skin_data_at(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifSkinData,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "skin data") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_skin_data_at(index) {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiSkinData"),
+        };
+        *out = install_skin_data(borrowed, parsed);
+        succeed(borrowed)
+    })
+}
+
+fn install_skin_data(borrowed: &mut Handle, parsed: SkinData) -> NifSkinData {
+    borrowed.skin_data = Some(parsed);
+    let (root_rotation, root_translation, root_scale, num_bones) = {
+        let stored = borrowed.skin_data.as_ref();
+        match stored {
+            Some(data) => (
+                flatten_rotation(&data.root_rotation),
+                [
+                    data.root_translation.x,
+                    data.root_translation.y,
+                    data.root_translation.z,
+                ],
+                data.root_scale,
+                data.num_bones,
+            ),
+            None => ([0.0; 9], [0.0; 3], 1.0, 0),
+        }
+    };
+    let records: Vec<NifBoneData> = match borrowed.skin_data.as_ref() {
+        Some(data) => data
             .bone_data
             .iter()
             .map(|bone| NifBoneData {
@@ -1495,26 +1629,17 @@ pub unsafe extern "C" fn nif_parse_skin_data(handle: *mut Handle, out: *mut NifS
                 vertex_weight_count: bone.vertex_weights.len() as u32,
                 vertex_weights: bone.vertex_weights.as_ptr().cast::<NifSkinVertexWeight>(),
             })
-            .collect();
-        let record = NifSkinData {
-            root_rotation: flatten_rotation(&parsed.root_rotation),
-            root_translation: [
-                parsed.root_translation.x,
-                parsed.root_translation.y,
-                parsed.root_translation.z,
-            ],
-            root_scale: parsed.root_scale,
-            num_bones: parsed.num_bones,
-            bone_data: records.as_ptr(),
-        };
-
-        // The record points into `records`, and every `vertex_weights` pointer
-        // into `parsed`; storing both keeps all of them alive together.
-        borrowed.skin_data = Some(parsed);
-        borrowed.skin_data_records = records;
-        *out = record;
-        succeed(borrowed)
-    })
+            .collect(),
+        None => Vec::new(),
+    };
+    borrowed.skin_data_records = records;
+    NifSkinData {
+        root_rotation,
+        root_translation,
+        root_scale,
+        num_bones,
+        bone_data: borrowed.skin_data_records.as_ptr(),
+    }
 }
 
 /// Fills `out` with the first `NiSkinPartition` of the file.
@@ -2313,6 +2438,53 @@ pub unsafe extern "C" fn nif_parse_interpolator(
         };
         *out = record;
         succeed(borrowed)
+    })
+}
+
+/// Samples the `NiBSplineCompTransformInterpolator` at block-table `index`
+/// over its own time span. With `out` NULL or `capacity` zero this is a
+/// length query returning the key count; otherwise up to `capacity` records
+/// are written and the total count is returned. Returns a negative NIF error
+/// when the block is absent or not a compact B-spline transform.
+///
+/// # Safety
+/// `handle` must satisfy [`nif_create`]'s contract. `out` is NULL or points
+/// at `capacity` writable, correctly aligned `nif_bspline_comp_sample`
+/// records.
+#[no_mangle]
+pub unsafe extern "C" fn nif_sample_bspline_comp_transform_keys(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifBSplineCompSample,
+    capacity: usize,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let samples = match borrowed.parser.sample_bspline_comp_transform_keys(index) {
+            Some(samples) => samples,
+            None => return no_block(borrowed, "NiBSplineCompTransformInterpolator"),
+        };
+        let count = samples.len();
+        if !out.is_null() && capacity > 0 {
+            if (out as usize) % align_of::<NifBSplineCompSample>() != 0 {
+                return fail(
+                    borrowed,
+                    NIF_ERROR_INVALID_ARGUMENT,
+                    "the BSpline sample out-parameter is misaligned",
+                );
+            }
+            let fill = count.min(capacity);
+            for (slot, sample) in samples.iter().take(fill).enumerate() {
+                *out.add(slot) = NifBSplineCompSample {
+                    time: sample.time,
+                    translation: sample.translation,
+                    rotation: sample.rotation,
+                    scale: sample.scale,
+                    valid_mask: sample.valid_mask,
+                };
+            }
+        }
+        set_message(borrowed, "");
+        count as c_int
     })
 }
 

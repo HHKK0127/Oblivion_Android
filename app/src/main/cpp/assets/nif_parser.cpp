@@ -255,58 +255,121 @@ float staticScale(float value) {
 // match (the same rule KeyframeData::to_clip uses).
 void keyframeDataToClip(const nif_keyframe_data& rec, NIFAnimationClip& clip) {
     clip = NIFAnimationClip();
-    for (uint32_t i = 0; i < rec.rotation_key_count; ++i) {
-        const nif_quaternion_key& key = rec.rotation_keys[i];
-        NIFKeyframe kf;
-        kf.time = key.time;
-        kf.rotation = NIFVector4(key.value[0], key.value[1], key.value[2], key.value[3]);
-        clip.keyframes.push_back(kf);
-    }
+    constexpr float kTimeEps = 0.001f;
 
-    auto mergeTranslation = [&clip](const nif_vector3_key& key) {
-        auto it = std::find_if(clip.keyframes.begin(), clip.keyframes.end(),
-                               [&](const NIFKeyframe& kf) {
-                                   return std::fabs(kf.time - key.time) < 0.001f;
-                               });
-        if (it != clip.keyframes.end()) {
-            it->translation = NIFVector3(key.value[0], key.value[1], key.value[2]);
-        } else {
-            NIFKeyframe kf;
-            kf.time = key.time;
-            kf.translation = NIFVector3(key.value[0], key.value[1], key.value[2]);
-            clip.keyframes.push_back(kf);
-        }
-    };
+    // Translation, rotation and scale are independent key groups with
+    // different key counts (e.g. NonAccum in idle.kf has 124 rotation keys
+    // and 181 translation keys). Unify them on one timeline: at each key time
+    // of any channel, use that channel's value or interpolate it between its
+    // surrounding keys. Missing channels keep the neutral default.
+    std::vector<float> times;
+    times.reserve(rec.rotation_key_count + rec.translations.key_count +
+                  rec.scales.key_count);
+    for (uint32_t i = 0; i < rec.rotation_key_count; ++i) {
+        times.push_back(rec.rotation_keys[i].time);
+    }
     if (rec.translations.keys) {
         for (uint32_t i = 0; i < rec.translations.key_count; ++i) {
-            mergeTranslation(rec.translations.keys[i]);
+            times.push_back(rec.translations.keys[i].time);
         }
     }
-
-    auto mergeScale = [&clip](const nif_float_key& key) {
-        auto it = std::find_if(clip.keyframes.begin(), clip.keyframes.end(),
-                               [&](const NIFKeyframe& kf) {
-                                   return std::fabs(kf.time - key.time) < 0.001f;
-                               });
-        if (it != clip.keyframes.end()) {
-            it->scale = key.value;
-        } else {
-            NIFKeyframe kf;
-            kf.time = key.time;
-            kf.scale = key.value;
-            clip.keyframes.push_back(kf);
-        }
-    };
     if (rec.scales.keys) {
         for (uint32_t i = 0; i < rec.scales.key_count; ++i) {
-            mergeScale(rec.scales.keys[i]);
+            times.push_back(rec.scales.keys[i].time);
+        }
+    }
+    if (times.empty()) return;
+    std::sort(times.begin(), times.end());
+    std::vector<float> uniqueTimes;
+    uniqueTimes.reserve(times.size());
+    for (float t : times) {
+        if (uniqueTimes.empty() || t - uniqueTimes.back() > kTimeEps) {
+            uniqueTimes.push_back(t);
         }
     }
 
-    std::stable_sort(clip.keyframes.begin(), clip.keyframes.end(),
-                     [](const NIFKeyframe& a, const NIFKeyframe& b) {
-                         return a.time < b.time;
-                     });
+    auto sampleRotation = [&](float t) -> NIFVector4 {
+        if (rec.rotation_key_count == 0) return NIFVector4(0, 0, 0, 1);
+        auto keyQuat = [&](uint32_t i) {
+            const auto& v = rec.rotation_keys[i].value;
+            return glm::quat(v[0], v[1], v[2], v[3]);
+        };
+        if (t <= rec.rotation_keys[0].time) return NIFVector4(
+            rec.rotation_keys[0].value[0], rec.rotation_keys[0].value[1],
+            rec.rotation_keys[0].value[2], rec.rotation_keys[0].value[3]);
+        const uint32_t last = rec.rotation_key_count - 1;
+        if (t >= rec.rotation_keys[last].time) return NIFVector4(
+            rec.rotation_keys[last].value[0], rec.rotation_keys[last].value[1],
+            rec.rotation_keys[last].value[2], rec.rotation_keys[last].value[3]);
+        uint32_t lo = 0;
+        while (lo + 1 < rec.rotation_key_count &&
+               rec.rotation_keys[lo + 1].time <= t) {
+            ++lo;
+        }
+        const uint32_t hi = std::min(lo + 1, last);
+        const float t0 = rec.rotation_keys[lo].time;
+        const float t1 = rec.rotation_keys[hi].time;
+        if (std::fabs(t - t0) <= kTimeEps || t1 <= t0) {
+            const auto& v = rec.rotation_keys[lo].value;
+            return NIFVector4(v[0], v[1], v[2], v[3]);
+        }
+        const float w = (t - t0) / (t1 - t0);
+        const glm::quat q = glm::slerp(keyQuat(lo), keyQuat(hi), w);
+        return NIFVector4(q.x, q.y, q.z, q.w);
+    };
+    auto sampleTranslation = [&](float t) -> NIFVector3 {
+        if (!rec.translations.keys || rec.translations.key_count == 0) {
+            return NIFVector3(0, 0, 0);
+        }
+        const nif_vector3_key* keys = rec.translations.keys;
+        const uint32_t count = rec.translations.key_count;
+        if (t <= keys[0].time) {
+            return NIFVector3(keys[0].value[0], keys[0].value[1], keys[0].value[2]);
+        }
+        const uint32_t last = count - 1;
+        if (t >= keys[last].time) {
+            return NIFVector3(keys[last].value[0], keys[last].value[1], keys[last].value[2]);
+        }
+        uint32_t lo = 0;
+        while (lo + 1 < count && keys[lo + 1].time <= t) ++lo;
+        const uint32_t hi = std::min(lo + 1, last);
+        const float t0 = keys[lo].time;
+        const float t1 = keys[hi].time;
+        if (std::fabs(t - t0) <= kTimeEps || t1 <= t0) {
+            return NIFVector3(keys[lo].value[0], keys[lo].value[1], keys[lo].value[2]);
+        }
+        const float w = (t - t0) / (t1 - t0);
+        return NIFVector3(
+            keys[lo].value[0] + (keys[hi].value[0] - keys[lo].value[0]) * w,
+            keys[lo].value[1] + (keys[hi].value[1] - keys[lo].value[1]) * w,
+            keys[lo].value[2] + (keys[hi].value[2] - keys[lo].value[2]) * w);
+    };
+    auto sampleScale = [&](float t) -> float {
+        if (!rec.scales.keys || rec.scales.key_count == 0) return 1.0f;
+        const nif_float_key* keys = rec.scales.keys;
+        const uint32_t count = rec.scales.key_count;
+        if (t <= keys[0].time) return keys[0].value;
+        const uint32_t last = count - 1;
+        if (t >= keys[last].time) return keys[last].value;
+        uint32_t lo = 0;
+        while (lo + 1 < count && keys[lo + 1].time <= t) ++lo;
+        const uint32_t hi = std::min(lo + 1, last);
+        const float t0 = keys[lo].time;
+        const float t1 = keys[hi].time;
+        if (std::fabs(t - t0) <= kTimeEps || t1 <= t0) return keys[lo].value;
+        const float w = (t - t0) / (t1 - t0);
+        return keys[lo].value + (keys[hi].value - keys[lo].value) * w;
+    };
+
+    clip.keyframes.reserve(uniqueTimes.size());
+    for (float t : uniqueTimes) {
+        NIFKeyframe kf;
+        kf.time = t;
+        kf.rotation = sampleRotation(t);
+        kf.translation = sampleTranslation(t);
+        kf.scale = sampleScale(t);
+        clip.keyframes.push_back(kf);
+    }
     if (!clip.keyframes.empty()) {
         clip.duration = clip.keyframes.back().time;
     }
@@ -591,12 +654,9 @@ bool NIFParser::hasBlockType(const std::string& typeName) const {
 // Skinning
 // ============================================================
 
-bool NIFParser::parseNiSkinInstance(NIFSkinInstance& skin) {
-    nif_skin_instance rec;
-    std::memset(&rec, 0, sizeof(rec));
-    if (nif_parse_skin_instance(m_handle, &rec) != NIF_OK) {
-        return false;
-    }
+namespace {
+
+void fillSkinInstance(const nif_skin_instance& rec, NIFSkinInstance& skin) {
     skin.skinDataIndex = rec.skin_data_index;
     skin.skinPartitionIndex = rec.skin_partition_index;
     skin.skeletonRootIndex = rec.skeleton_root_index;
@@ -605,15 +665,9 @@ bool NIFParser::parseNiSkinInstance(NIFSkinInstance& skin) {
         skin.boneNodeIndices.assign(rec.bone_node_indices,
                                     rec.bone_node_indices + rec.bone_count);
     }
-    return true;
 }
 
-bool NIFParser::parseNiSkinData(NIFSkinData& skinData) {
-    nif_skin_data rec;
-    std::memset(&rec, 0, sizeof(rec));
-    if (nif_parse_skin_data(m_handle, &rec) != NIF_OK) {
-        return false;
-    }
+void fillSkinData(const nif_skin_data& rec, NIFSkinData& skinData) {
     skinData.rootRotation = makeMatrix3x3(rec.root_rotation);
     skinData.rootTranslation = NIFVector3(rec.root_translation[0], rec.root_translation[1],
                                           rec.root_translation[2]);
@@ -639,6 +693,56 @@ bool NIFParser::parseNiSkinData(NIFSkinData& skinData) {
             skinData.boneData.push_back(std::move(bone));
         }
     }
+}
+
+}  // namespace
+
+bool NIFParser::parseNiSkinInstance(NIFSkinInstance& skin) {
+    nif_skin_instance rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_skin_instance(m_handle, &rec) != NIF_OK) {
+        return false;
+    }
+    fillSkinInstance(rec, skin);
+    return true;
+}
+
+bool NIFParser::parseNiSkinInstanceAt(uint32_t blockIndex, NIFSkinInstance& skin) {
+    nif_skin_instance rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_skin_instance_at(m_handle, blockIndex, &rec) != NIF_OK) {
+        return false;
+    }
+    fillSkinInstance(rec, skin);
+    return true;
+}
+
+bool NIFParser::geometrySkinInstanceIndex(uint32_t geometryIndex,
+                                          uint32_t& skinInstanceIndex) const {
+    if (nif_geometry_skin_instance_index(m_handle, geometryIndex, &skinInstanceIndex) !=
+        NIF_OK) {
+        return false;
+    }
+    return skinInstanceIndex != 0xFFFFFFFFu;
+}
+
+bool NIFParser::parseNiSkinData(NIFSkinData& skinData) {
+    nif_skin_data rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_skin_data(m_handle, &rec) != NIF_OK) {
+        return false;
+    }
+    fillSkinData(rec, skinData);
+    return true;
+}
+
+bool NIFParser::parseNiSkinDataAt(uint32_t blockIndex, NIFSkinData& skinData) {
+    nif_skin_data rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_skin_data_at(m_handle, blockIndex, &rec) != NIF_OK) {
+        return false;
+    }
+    fillSkinData(rec, skinData);
     return true;
 }
 
@@ -803,9 +907,44 @@ bool NIFParser::parseKFData(const std::vector<uint8_t>& data,
                 clip.duration = 0.0f;
                 cb.clip = std::move(clip);
             }
+        } else if (interp.kind == NIF_INTERPOLATOR_KIND_BSPLINE_COMP_TRANSFORM) {
+            // Compact B-spline transform: sample the curve into keys so the
+            // existing AnimationPlayer linear/slerp sampler replays it. The
+            // curve convention follows external NIF tools (data validation:
+            // decoded quaternions have unit norm); the original binary body
+            // is still v1019 §5 out-of-corpus.
+            const int sampleCount = nif_sample_bspline_comp_transform_keys(
+                m_handle, cb.interpolatorIndex, nullptr, 0);
+            if (sampleCount > 0) {
+                std::vector<nif_bspline_comp_sample> samples(
+                    static_cast<size_t>(sampleCount));
+                const int filled = nif_sample_bspline_comp_transform_keys(
+                    m_handle, cb.interpolatorIndex, samples.data(),
+                    samples.size());
+                if (filled == sampleCount) {
+                    NIFAnimationClip clip;
+                    clip.frequency = seq.frequency;
+                    clip.keyframes.reserve(samples.size());
+                    for (const nif_bspline_comp_sample& sample : samples) {
+                        NIFKeyframe kf;
+                        kf.time = sample.time;
+                        kf.translation = NIFVector3(sample.translation[0],
+                                                    sample.translation[1],
+                                                    sample.translation[2]);
+                        kf.rotation = NIFVector4(sample.rotation[0],
+                                                 sample.rotation[1],
+                                                 sample.rotation[2],
+                                                 sample.rotation[3]);
+                        kf.scale = sample.scale;
+                        kf.validMask = static_cast<uint8_t>(sample.valid_mask);
+                        clip.keyframes.push_back(kf);
+                    }
+                    clip.duration = clip.keyframes.back().time;
+                    cb.clip = std::move(clip);
+                }
+            }
         }
-        // U1: NiFloatInterpolator morph targets and NiBSplineCompTransform
-        // spline evaluation (formula unconfirmed, v1011/v1019) are not applied.
+        // U1: NiFloatInterpolator morph targets are still not applied.
     }
 
     outSequences.push_back(std::move(seq));

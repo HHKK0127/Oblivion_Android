@@ -266,6 +266,95 @@ pub struct RigidBodyRead {
     pub complete: bool,
 }
 
+/// Dequantizes one compact channel and evaluates its open uniform cubic
+/// B-spline at `ratio` in [0, 1].
+fn eval_comp_channel(
+    raw: &[i16],
+    handle: u32,
+    nctrl: usize,
+    stride: usize,
+    bias: f32,
+    multiplier: f32,
+    ratio: f32,
+) -> Option<Vec<f32>> {
+    if handle == 0xFFFF || nctrl == 0 || !bias.is_finite() || !multiplier.is_finite() {
+        return None;
+    }
+    let start = handle as usize;
+    let needed = nctrl.checked_mul(stride)?;
+    let end = start.checked_add(needed)?;
+    if end > raw.len() {
+        return None;
+    }
+    let mut control = Vec::with_capacity(needed);
+    for &short in &raw[start..end] {
+        control.push(bias + (short as f32 / 32767.0) * multiplier);
+    }
+    let degree = 3.min(nctrl.saturating_sub(1));
+    let u_max = (nctrl - degree) as f32;
+    let u = ratio.clamp(0.0, 1.0) * u_max;
+    Some(deboor_curve(&control, nctrl, stride, degree, u))
+}
+
+/// Open uniform clamped B-spline evaluated with De Boor's algorithm.
+fn deboor_curve(
+    control: &[f32],
+    nctrl: usize,
+    stride: usize,
+    degree: usize,
+    u: f32,
+) -> Vec<f32> {
+    if nctrl == 0 || stride == 0 {
+        return vec![0.0; stride];
+    }
+    if degree == 0 || nctrl == 1 {
+        return control[0..stride].to_vec();
+    }
+    let d = degree.min(nctrl - 1);
+    let u_max = (nctrl - d) as f32;
+    let u = u.clamp(0.0, u_max);
+    let knot = |idx: isize| -> f32 {
+        let di = d as isize;
+        let n_d = (nctrl - d) as isize;
+        if idx <= di {
+            0.0
+        } else {
+            (idx - di).min(n_d) as f32
+        }
+    };
+    let mut k = (u.floor() as usize) + d;
+    if k >= nctrl {
+        k = nctrl - 1;
+    }
+    if k < d {
+        k = d;
+    }
+    let mut pts: Vec<Vec<f32>> = Vec::with_capacity(d + 1);
+    for j in 0..=d {
+        let cp = (k + j).saturating_sub(d).min(nctrl - 1);
+        pts.push(control[cp * stride..(cp + 1) * stride].to_vec());
+    }
+    for r in 1..=d {
+        for j in (r..=d).rev() {
+            let i = (k + j) as isize - d as isize;
+            let left = knot(i);
+            let right = knot(i + 1 + d as isize - r as isize);
+            let span = right - left;
+            let alpha = if span.abs() > f32::EPSILON {
+                (u - left) / span
+            } else {
+                0.0
+            };
+            let mut next = vec![0.0f32; stride];
+            for s in 0..stride {
+                next[s] = (1.0 - alpha) * pts[j - 1][s] + alpha * pts[j][s];
+            }
+            pts[j] = next;
+        }
+    }
+    pts[d].clone()
+}
+
 /// Reads the skin and collision blocks of one already-walked file.
 pub(crate) struct BlockReader<'a> {
     r: Reader<'a>,
@@ -404,6 +493,21 @@ impl<'a> BlockReader<'a> {
     /// Skeleton Root:Ptr | Num Bones | Bones:Ptr[Num Bones].
     pub(crate) fn parse_skin_instance(&mut self) -> Option<SkinInstance> {
         self.seek_to_block_of_type("NiSkinInstance")?;
+        self.read_skin_instance()
+    }
+
+    /// `NiSkinInstance` at a known block-table index.
+    pub(crate) fn parse_skin_instance_at(&mut self, index: u32) -> Option<SkinInstance> {
+        if self.block_type_name(index) != "NiSkinInstance" {
+            return None;
+        }
+        let offset = self.locate(index)?;
+        self.r.set_pos(offset);
+        self.r.clear_error();
+        self.read_skin_instance()
+    }
+
+    fn read_skin_instance(&mut self) -> Option<SkinInstance> {
         let mut skin = SkinInstance {
             skin_data_index: self.r.u32(),
             ..SkinInstance::default()
@@ -431,6 +535,47 @@ impl<'a> BlockReader<'a> {
         Some(skin)
     }
 
+    /// Skin Instance reference of a `NiTriShape` / `NiTriStrips` block at
+    /// `index`, past the NiObjectNET / NiAVObject / Data fields. Returns
+    /// `0xFFFF_FFFF` when the geometry has no skin instance attached.
+    ///
+    /// Versions whose layout differs from the shipped 20.0.0.x line are
+    /// rejected rather than guessed at: the caller then treats the geometry as
+    /// unskinned.
+    pub(crate) fn parse_geometry_skin_instance_index(&mut self, index: u32) -> Option<u32> {
+        if self.header.version < 0x0303_000D {
+            return None;
+        }
+        let type_name = self.block_type_name(index);
+        if type_name != "NiTriShape" && type_name != "NiTriStrips" {
+            return None;
+        }
+        let offset = self.locate(index)?;
+        self.r.set_pos(offset);
+        self.r.clear_error();
+        self.r.skip_ni_object_net(self.header.has_block_type_table);
+        if !self.header.has_block_type_table {
+            return None;
+        }
+        // NiAVObject: Flags | Translation | Rotation | Scale | Properties |
+        // Collision Object. The flags are a full u32 only in the legacy line
+        // the walker's read_bool_field covers; shipped files are 20.0.0.x.
+        self.r.skip(2);
+        self.r.skip(12);
+        self.r.skip(36);
+        self.r.skip(4);
+        let property_count = self.r.u32();
+        self.r.skip_ref_array(property_count);
+        self.r.skip(4); // collision object
+        // NiGeometry: Data | Skin Instance.
+        self.r.skip(4);
+        let skin_index = self.r.u32();
+        if self.r.has_error() {
+            return None;
+        }
+        Some(skin_index)
+    }
+
     /// `NiSkinData` at the first block of that type.
     pub(crate) fn parse_skin_data(&mut self) -> Option<SkinData> {
         let index = self.seek_to_block_of_type("NiSkinData")?;
@@ -440,8 +585,12 @@ impl<'a> BlockReader<'a> {
     /// `NiSkinData` at a known block: Skin Transform | [Skin Partition] | Num
     /// Bones | Has Vertex Weights | BoneData[Num Bones].
     pub(crate) fn parse_skin_data_at(&mut self, index: u32) -> Option<SkinData> {
+        if self.block_type_name(index) != "NiSkinData" {
+            return None;
+        }
         let offset = self.locate(index)?;
         self.r.set_pos(offset);
+        self.r.clear_error();
         let block_end = self.block_end(index);
 
         let root_rotation = self.matrix3x3();
@@ -1733,8 +1882,8 @@ impl<'a> BlockReader<'a> {
                 }))
             }
             "NiBSplineCompTransformInterpolator" => {
-                let _start_time = self.r.f32();
-                let _stop_time = self.r.f32();
+                let start_time = self.r.f32();
+                let stop_time = self.r.f32();
                 let spline_data = self.r.u32();
                 let basis_data = self.r.u32();
                 let translation = self.vector3();
@@ -1750,6 +1899,8 @@ impl<'a> BlockReader<'a> {
                 }
                 Some(Interpolator::BSplineCompTransform(
                     BSplineCompTransformInterpolator {
+                        start_time,
+                        stop_time,
                         translation,
                         rotation,
                         scale,
@@ -1762,6 +1913,168 @@ impl<'a> BlockReader<'a> {
             }
             _ => None,
         }
+    }
+
+    /// Reads `NiBSplineBasisData` at `index` (Num Control Points).
+    pub(crate) fn parse_bspline_basis_at(&mut self, index: u32) -> Option<u32> {
+        if self.block_type_name(index) != "NiBSplineBasisData" {
+            return None;
+        }
+        let offset = self.locate(index)?;
+        self.r.set_pos(offset);
+        self.r.clear_error();
+        let nctrl = self.r.u32();
+        if self.r.has_error() || nctrl == 0 || nctrl > 1 << 20 {
+            return None;
+        }
+        Some(nctrl)
+    }
+
+    /// Reads `NiBSplineData` at `index`: the float control points and the
+    /// compact i16 control points the compact interpolators dequantize.
+    pub(crate) fn parse_bspline_data_at(&mut self, index: u32) -> Option<(Vec<f32>, Vec<i16>)> {
+        if self.block_type_name(index) != "NiBSplineData" {
+            return None;
+        }
+        let offset = self.locate(index)?;
+        self.r.set_pos(offset);
+        self.r.clear_error();
+        const MAX_POINTS: usize = 1 << 20;
+        let float_count = self.r.u32() as usize;
+        if self.r.has_error() || float_count > MAX_POINTS {
+            return None;
+        }
+        let mut floats = Vec::with_capacity(float_count);
+        for _ in 0..float_count {
+            floats.push(self.r.f32());
+        }
+        let compact_count = self.r.u32() as usize;
+        if self.r.has_error() || compact_count > MAX_POINTS {
+            return None;
+        }
+        let mut compact = Vec::with_capacity(compact_count);
+        for _ in 0..compact_count {
+            compact.push(self.r.u16() as i16);
+        }
+        if self.r.has_error() {
+            return None;
+        }
+        Some((floats, compact))
+    }
+
+    /// Samples a `NiBSplineCompTransformInterpolator` over its own
+    /// `[start_time, stop_time]` at 30 Hz (clamped to 2..=240 keys). The
+    /// compact curves are decoded per the NIF layout: the `offsets` pair is
+    /// `bias, multiplier` and a short decodes to `bias + raw / 32767 *
+    /// multiplier`; the control curve is an open uniform cubic B-spline
+    /// evaluated with De Boor. This is the external-tool convention, not a
+    /// claim that the original binary's evaluation body was RE'd (v1019 §5).
+    pub(crate) fn sample_bspline_comp_transform_keys(
+        &mut self,
+        index: u32,
+    ) -> Option<Vec<BSplineCompTransformSample>> {
+        let interp = match self.parse_interpolator_at(index)? {
+            Interpolator::BSplineCompTransform(interp) => interp,
+            _ => return None,
+        };
+        let nctrl = self.parse_bspline_basis_at(interp.basis_data)? as usize;
+        let (_, compact) = self.parse_bspline_data_at(interp.spline_data)?;
+        let duration = interp.stop_time - interp.start_time;
+        let npoints = if duration.is_finite() && duration > 1e-6 {
+            ((duration * 30.0).ceil() as usize).clamp(2, 240)
+        } else {
+            1
+        };
+        let usable = |v: f32| v.is_finite() && v != f32::MIN;
+        let mut out = Vec::with_capacity(npoints);
+        for i in 0..npoints {
+            let time = if npoints == 1 {
+                interp.start_time
+            } else {
+                interp.start_time + duration * (i as f32 / (npoints - 1) as f32)
+            };
+            let mut sample = BSplineCompTransformSample {
+                time,
+                translation: [0.0; 3],
+                rotation: [0.0, 0.0, 0.0, 1.0],
+                scale: 1.0,
+                valid_mask: 0,
+            };
+            let ratio = if duration.is_finite() && duration > 1e-6 {
+                ((time - interp.start_time) / duration).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            // Translation channel.
+            if interp.handles[0] != 0xFFFF {
+                if let Some(vals) = eval_comp_channel(
+                    &compact, interp.handles[0], nctrl, 3, interp.offsets[0],
+                    interp.offsets[1], ratio,
+                ) {
+                    sample.translation = [vals[0], vals[1], vals[2]];
+                    sample.valid_mask |= 1;
+                }
+            } else if usable(interp.translation.x)
+                && usable(interp.translation.y)
+                && usable(interp.translation.z)
+            {
+                sample.translation = [
+                    interp.translation.x,
+                    interp.translation.y,
+                    interp.translation.z,
+                ];
+                sample.valid_mask |= 1;
+            }
+            // Rotation channel: the compact curve stores w, x, y, z.
+            if interp.handles[1] != 0xFFFF {
+                if let Some(vals) = eval_comp_channel(
+                    &compact, interp.handles[1], nctrl, 4, interp.offsets[2],
+                    interp.offsets[3], ratio,
+                ) {
+                    let len = (vals[0] * vals[0] + vals[1] * vals[1]
+                        + vals[2] * vals[2]
+                        + vals[3] * vals[3])
+                        .sqrt();
+                    let (w, x, y, z) = if len > 1e-8 {
+                        (vals[0] / len, vals[1] / len, vals[2] / len, vals[3] / len)
+                    } else {
+                        (1.0, 0.0, 0.0, 0.0)
+                    };
+                    sample.rotation = [x, y, z, w];
+                    sample.valid_mask |= 2;
+                }
+            } else if usable(interp.rotation.x)
+                && usable(interp.rotation.y)
+                && usable(interp.rotation.z)
+                && usable(interp.rotation.w)
+            {
+                sample.rotation = [
+                    interp.rotation.x,
+                    interp.rotation.y,
+                    interp.rotation.z,
+                    interp.rotation.w,
+                ];
+                sample.valid_mask |= 2;
+            }
+            // Scale channel.
+            if interp.handles[2] != 0xFFFF {
+                if let Some(vals) = eval_comp_channel(
+                    &compact, interp.handles[2], nctrl, 1, interp.offsets[4],
+                    interp.offsets[5], ratio,
+                ) {
+                    sample.scale = vals[0];
+                    sample.valid_mask |= 4;
+                }
+            } else if usable(interp.scale) {
+                sample.scale = interp.scale;
+                sample.valid_mask |= 4;
+            } else {
+                sample.scale = 1.0;
+                sample.valid_mask |= 4;
+            }
+            out.push(sample);
+        }
+        Some(out)
     }
 
     /// One quaternion (4 little-endian floats). The stream stores the
@@ -2595,6 +2908,8 @@ pub struct FloatInterpolator {
 /// not implemented here (v1011/v1019).
 #[derive(Clone, Debug, PartialEq)]
 pub struct BSplineCompTransformInterpolator {
+    pub start_time: f32,
+    pub stop_time: f32,
     pub translation: Vector3,
     pub rotation: Vector4,
     pub scale: f32,
@@ -2602,6 +2917,19 @@ pub struct BSplineCompTransformInterpolator {
     pub basis_data: u32,
     pub handles: [u32; 3],
     pub offsets: [f32; 6],
+}
+
+/// One sampled pose from a `NiBSplineCompTransformInterpolator`.
+///
+/// `rotation` is stored x, y, z, w. `valid_mask` bit 0 = translation came
+/// from the curve or a finite static value, bit 1 = rotation, bit 2 = scale.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct BSplineCompTransformSample {
+    pub time: f32,
+    pub translation: [f32; 3],
+    pub rotation: [f32; 4],
+    pub scale: f32,
+    pub valid_mask: u32,
 }
 
 /// One interpolator block returned by [`BlockReader::parse_interpolator_at`].

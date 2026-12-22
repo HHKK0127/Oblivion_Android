@@ -61,6 +61,13 @@ public:
     bool parseNiSkinInstance(NIFSkinInstance& skin);
     bool parseNiSkinData(NIFSkinData& skinData);
     bool parseNiSkinPartition(NIFSkinPartition& partition);
+    // Shape-local skin reads: a body part with two NiTriShapes carries two
+    // NiSkinInstance / NiSkinData blocks; these follow the shape's own ref so
+    // each geometry gets its own bone list and weights.
+    bool geometrySkinInstanceIndex(uint32_t geometryIndex,
+                                   uint32_t& skinInstanceIndex) const;
+    bool parseNiSkinInstanceAt(uint32_t blockIndex, NIFSkinInstance& skin);
+    bool parseNiSkinDataAt(uint32_t blockIndex, NIFSkinData& skinData);
 
     // --- Phase 30: Animation ---
     bool parseNiControllerManager(NIFControllerManager& manager);

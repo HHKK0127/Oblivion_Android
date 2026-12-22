@@ -18,12 +18,18 @@ struct Bone {
     glm::mat4 skinningMatrix;       // world × inverseBind
 };
 
+struct NpcSkeletonNodeDef;
+
 class Skeleton {
 public:
     // Build from NIF data
     bool buildFromNIF(const std::vector<NIFNode>& nodes,
                       const NIFSkinInstance& skinInstance,
                       const NIFSkinData& skinData);
+
+    // Build the full rest hierarchy from the shipped skeleton scene graph
+    // (names, parent links, local TRS) generated into npc_skeleton_data.h.
+    bool buildFromNodeDefs(const NpcSkeletonNodeDef* defs, int count);
 
     // Bone access
     int getBoneIndex(const std::string& name) const;
