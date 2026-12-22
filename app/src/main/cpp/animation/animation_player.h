@@ -137,9 +137,12 @@ private:
     // Build bone tracks for a sequence
     void buildTracks(SequenceState& state);
 
-    // Sample a single track at given time
+    // Sample a single track at given time. A missing channel (validMask bit
+    // clear, e.g. a compact B-spline track without translation) falls back to
+    // the bone's rest local TRS so generic actor paths keep their bind value.
     void sampleTrack(const BoneTrack& track, float time,
-                     glm::vec3& outPos, glm::quat& outRot, float& outScale) const;
+                     glm::vec3& outPos, glm::quat& outRot, float& outScale,
+                     uint8_t& outValidMask) const;
 
     // Emit text keys in time range
     void emitTextKeys(SequenceState& state, const NIFControllerSequence& seq,

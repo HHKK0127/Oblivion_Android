@@ -120,11 +120,12 @@ jobs:
           echo "APK size: $(( $(stat -c%s "$APK") / 1024 / 1024 )) MiB"
 
       - name: Upload debug APK
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+          retention-days: 1
   host-tests:
     name: Native C++ host tests
     runs-on: ubuntu-latest
@@ -220,11 +221,12 @@ jobs:
         run: cat "$RUNNER_TEMP/out1.json"
 
       - name: Upload smoke output
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: newgame-smoke-json
           path: ${{ runner.temp }}/out1.json
-          retention-days: 14
+          retention-days: 2
 
       - name: Compare against the golden
         shell: bash
@@ -390,6 +392,7 @@ jobs:
             --require --diff artifacts/smoke-newgame.diff.png
 
       - name: Upload smoke artifacts
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -398,4 +401,4 @@ jobs:
             artifacts/smoke-newgame.png
             artifacts/smoke-newgame.log
             artifacts/smoke-newgame.diff.png
-          retention-days: 14
+          retention-days: 2

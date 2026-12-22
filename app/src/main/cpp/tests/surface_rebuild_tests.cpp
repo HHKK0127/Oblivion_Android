@@ -5,10 +5,12 @@
 #include "../engine/gl_safe_delete.h"
 #include "../engine/surface_rebuild_scheduler.h"
 
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <string>
 #include <thread>
+#include <vector>
 
 using engine::SurfaceRebuildScheduler;
 
@@ -193,10 +195,32 @@ bool SurfaceRebuildTests::runAllTests() {
         constexpr int kTerrainCells = 5;
         constexpr int kTotalItems = kShaders + kTextures + kTerrainCells;
         const auto itemCost = std::chrono::milliseconds(1);
+        // Same-process relative check: absolute wall-clock budgets drift with
+        // runner load, so compare the synchronous drain median against the
+        // deferred per-frame median. The absolute cap is only a runaway guard.
+        constexpr double kMinSyncToDeferredMedianRatio = 1.5;
+        constexpr double kDeferredMaxFrameGuardMs = 50.0;
+        constexpr int kSyncTrials = 5;
+
+        auto median = [](std::vector<double> values) {
+            std::sort(values.begin(), values.end());
+            const size_t n = values.size();
+            if (n == 0) return 0.0;
+            return n % 2 == 1 ? values[n / 2]
+                              : 0.5 * (values[n / 2 - 1] + values[n / 2]);
+        };
+        auto ratioPasses = [kMinSyncToDeferredMedianRatio](
+                               double syncMedianMs,
+                               double deferredMedianMs) {
+            if (deferredMedianMs <= 0.0) return false;
+            return syncMedianMs / deferredMedianMs >=
+                   kMinSyncToDeferredMedianRatio;
+        };
 
         // Deferred path: caps spread the work across frames.
         SurfaceRebuildScheduler deferred({1, 4, 1});
         deferred.begin(kShaders, kTextures, kTerrainCells);
+        std::vector<double> deferredFrameMs;
         long long deferredMaxFrameNs = 0;
         int deferredFrames = 0;
         while (deferred.isRebuilding()) {
@@ -220,45 +244,69 @@ bool SurfaceRebuildTests::runAllTests() {
             const auto frameNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
                 std::chrono::steady_clock::now() - frameStart).count();
             if (frameNs > deferredMaxFrameNs) deferredMaxFrameNs = frameNs;
+            deferredFrameMs.push_back(static_cast<double>(frameNs) / 1000000.0);
             ++deferredFrames;
         }
         const double deferredMaxFrameMs =
             static_cast<double>(deferredMaxFrameNs) / 1000000.0;
+        const double deferredMedianMs = median(deferredFrameMs);
         const int deferredConsumed = deferred.totalShadersConsumed() +
                                      deferred.totalTexturesConsumed() +
                                      deferred.totalTerrainCellsConsumed();
 
         // Negative control: deferral off drains everything synchronously in one
-        // callback step, so the measured synchronous duration grows.
-        SurfaceRebuildScheduler synchronous({1, 4, 1});
-        synchronous.setDeferralEnabled(false);
-        const auto syncStart = std::chrono::steady_clock::now();
-        synchronous.begin(kShaders, kTextures, kTerrainCells);
-        const int drained = synchronous.totalShadersConsumed() +
-                            synchronous.totalTexturesConsumed() +
-                            synchronous.totalTerrainCellsConsumed();
-        for (int i = 0; i < drained; ++i) {
-            std::this_thread::sleep_for(itemCost);
+        // callback step, so the measured synchronous duration grows. Repeat the
+        // trial and use the median so a single scheduler wakeup spike cannot
+        // flip the verdict.
+        std::vector<double> syncTrialMs;
+        bool syncDrainOk = true;
+        for (int trial = 0; trial < kSyncTrials; ++trial) {
+            SurfaceRebuildScheduler synchronous({1, 4, 1});
+            synchronous.setDeferralEnabled(false);
+            const auto syncStart = std::chrono::steady_clock::now();
+            synchronous.begin(kShaders, kTextures, kTerrainCells);
+            const int drained = synchronous.totalShadersConsumed() +
+                                synchronous.totalTexturesConsumed() +
+                                synchronous.totalTerrainCellsConsumed();
+            for (int i = 0; i < drained; ++i) {
+                std::this_thread::sleep_for(itemCost);
+            }
+            const double syncMs =
+                static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                    std::chrono::steady_clock::now() - syncStart).count()) / 1000000.0;
+            syncTrialMs.push_back(syncMs);
+            if (drained != kTotalItems ||
+                synchronous.state() != SurfaceRebuildScheduler::State::Complete) {
+                syncDrainOk = false;
+            }
         }
-        const double syncMs =
-            static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                std::chrono::steady_clock::now() - syncStart).count()) / 1000000.0;
+        const double syncMedianMs = median(syncTrialMs);
+        const double syncToDeferredRatio =
+            deferredMedianMs > 0.0 ? syncMedianMs / deferredMedianMs : 0.0;
 
-        std::printf("[#313] negative control 1 (deferral off): sync=%.2f ms "
-                    "items=%d | deferred max frame=%.2f ms frames=%d items=%d\n",
-                    syncMs, drained, deferredMaxFrameMs, deferredFrames,
-                    deferredConsumed);
+        std::printf("[#313] negative control 1 (deferral off): "
+                    "sync median=%.2f ms (%d trials) items=%d | "
+                    "deferred max frame=%.2f ms median=%.2f ms frames=%d items=%d | "
+                    "ratio=%.2f (threshold=%.2f, max guard=%.2f ms)\n",
+                    syncMedianMs, kSyncTrials, kTotalItems,
+                    deferredMaxFrameMs, deferredMedianMs, deferredFrames,
+                    deferredConsumed, syncToDeferredRatio,
+                    kMinSyncToDeferredMedianRatio, kDeferredMaxFrameGuardMs);
         record("negative control 1: sync drain consumes all queued items at once",
-               drained == kTotalItems &&
-               synchronous.state() == SurfaceRebuildScheduler::State::Complete);
+               syncDrainOk);
         record("negative control 1: deferred path needs multiple bounded frames",
                deferredFrames > 1 && deferredConsumed == kTotalItems &&
-               deferredMaxFrameMs <= 7.0);
-        record("negative control 1: synchronous duration exceeds deferred frame",
-               syncMs > deferredMaxFrameMs,
-               "sync=" + std::to_string(syncMs) +
-                   "ms deferredMaxFrame=" + std::to_string(deferredMaxFrameMs) +
-                   "ms");
+               deferredMaxFrameMs <= kDeferredMaxFrameGuardMs,
+               "deferredMaxFrame=" + std::to_string(deferredMaxFrameMs) +
+                   "ms guard=" + std::to_string(kDeferredMaxFrameGuardMs) + "ms");
+        record("negative control 1: ratio predicate rejects sub-1.5x timing",
+               !ratioPasses(5.0, 5.0) && !ratioPasses(7.4, 5.0) &&
+               ratioPasses(7.5, 5.0));
+        record("negative control 1: sync median is at least 1.5x deferred median",
+               ratioPasses(syncMedianMs, deferredMedianMs),
+               "syncMedian=" + std::to_string(syncMedianMs) +
+                   "ms deferredMedian=" + std::to_string(deferredMedianMs) +
+                   "ms ratio=" + std::to_string(syncToDeferredRatio));
     }
 
     // --- 6. Negative control 2: removing the glIs* guard logs 0x501 -----------

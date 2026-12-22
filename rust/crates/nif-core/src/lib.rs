@@ -30,7 +30,8 @@ mod walk;
 
 pub use block::{
     AnimationClip, AnimationKeyframe, BSplineCompFloatInterpolator,
-    BSplineCompTransformInterpolator, BSplineTransformInterpolator, BoneData, BoolInterpolator,
+    BSplineCompTransformInterpolator, BSplineCompTransformSample,
+    BSplineTransformInterpolator, BoneData, BoolInterpolator,
     BoolKey, BoolKeyGroup, CollisionObject, CollisionShape, ControllerManager, ControllerSequence,
     FloatInterpolator, FloatKey, FloatKeyGroup, Interpolator, KeyframeController, KeyframeData,
     PackedWeight, Partition, Point3Interpolator, QuaternionKey, RigidBodyInfo, RigidBodyRead,
@@ -501,9 +502,44 @@ impl NifParser {
             .parse_skin_instance()
     }
 
+    /// `NiSkinInstance` at block-table `index`. `None` when the block names
+    /// another type or cannot be read.
+    pub fn parse_skin_instance_at(&self, index: u32) -> Option<SkinInstance> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_skin_instance_at(index)
+    }
+
+    /// Skin Instance reference of the `geometry_index`-th decoded mesh
+    /// (`NiTriShape` / `NiTriStrips`). Returns `0xFFFF_FFFF` when the shape
+    /// carries none.
+    pub fn parse_geometry_skin_instance_index(&self, geometry_index: usize) -> Option<u32> {
+        let (block_index, _) = self.geometry_nodes().nth(geometry_index)?;
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_geometry_skin_instance_index(block_index)
+    }
+
     /// `NiSkinData` of the first block of that type.
     pub fn parse_skin_data(&self) -> Option<SkinData> {
         block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes).parse_skin_data()
+    }
+
+    /// Samples a `NiBSplineCompTransformInterpolator` block at `index` over
+    /// its own time span (30 Hz, 2..=240 keys). See
+    /// [`BlockReader::sample_bspline_comp_transform_keys`] for the decoding
+    /// convention.
+    pub fn sample_bspline_comp_transform_keys(
+        &self,
+        index: u32,
+    ) -> Option<Vec<BSplineCompTransformSample>> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .sample_bspline_comp_transform_keys(index)
+    }
+
+    /// `NiSkinData` at block-table `index`, so one mesh's shapes each read
+    /// their own bone list instead of collapsing to the first block.
+    pub fn parse_skin_data_at(&self, index: u32) -> Option<SkinData> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_skin_data_at(index)
     }
 
     /// `NiSkinPartition` of the first block of that type.
@@ -2324,6 +2360,108 @@ mod tests {
             .expect("the mesh carries a rigid body block");
         assert!(!read.complete, "the layout stops before the constraints");
         assert_eq!(read.info.mass.to_bits(), 0x3E99_999A);
+    }
+
+    /// Compact BSplineComp transform tracks decode to unit quaternions with a
+    /// monotone time span on the shipped idle.kf.
+    #[test]
+    fn bspline_comp_idle_keys_decode_to_unit_quaternions() {
+        let path = std::env::var("OBLIVION_IDLE_KF").unwrap_or_else(|_| {
+            String::from(
+                "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/tools/BSAFileExtractor/extracted/meshes/characters/_male/idle.kf",
+            )
+        });
+        let Ok(bytes) = std::fs::read(&path) else {
+            eprintln!("skipping: idle.kf fixture not available at {path}");
+            return;
+        };
+        let mut parser = NifParser::new();
+        parser.parse_from_data(&bytes).expect("idle.kf parses");
+        let sequence = parser
+            .parse_controller_sequence()
+            .expect("idle.kf carries a sequence");
+        let mut sampled = 0usize;
+        for block in &sequence.controlled_blocks {
+            if block.interpolator_index == 0xFFFF_FFFF {
+                continue;
+            }
+            let keys = match parser.sample_bspline_comp_transform_keys(block.interpolator_index) {
+                Some(keys) => keys,
+                None => continue,
+            };
+            assert!(keys.len() >= 2, "sampled track has keys");
+            assert!(keys[0].time < keys[keys.len() - 1].time);
+            for key in &keys {
+                assert!(key.time.is_finite());
+                assert!(key.translation.iter().all(|v| v.is_finite()));
+                assert!(key.scale.is_finite());
+                let norm = (key.rotation[0] * key.rotation[0]
+                    + key.rotation[1] * key.rotation[1]
+                    + key.rotation[2] * key.rotation[2]
+                    + key.rotation[3] * key.rotation[3])
+                    .sqrt();
+                assert!((norm - 1.0).abs() < 0.02, "quaternion norm {norm}");
+                assert_ne!(key.valid_mask & 2, 0, "rotation channel is valid");
+            }
+            sampled += 1;
+        }
+        assert!(sampled >= 20, "idle.kf carries the compact transform tracks");
+    }
+
+    /// Shape-local skin blocks: a multi-shape body part carries one
+    /// `NiSkinInstance` / `NiSkinData` per shape, and each shape's weights
+    /// index only its own vertex array.
+    #[test]
+    fn geometry_skin_reads_follow_each_shapes_own_block() {
+        let path = std::env::var("OBLIVION_UPPERBODY_NIF").unwrap_or_else(|_| {
+            String::from(
+                "/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/tools/BSAFileExtractor/extracted/meshes/characters/_male/upperbody.nif",
+            )
+        });
+        let mut parser = NifParser::new();
+        if parser.parse_file(&path).is_err() {
+            eprintln!("skipping: upperbody fixture not available at {path}");
+            return;
+        }
+        let geometry_count = parser.geometry_nodes().count();
+        assert!(geometry_count >= 2, "upperbody carries two shapes");
+        let mut seen = std::collections::HashSet::new();
+        for index in 0..geometry_count {
+            let skin_index = parser
+                .parse_geometry_skin_instance_index(index)
+                .expect("shape names a skin instance");
+            assert_ne!(skin_index, 0xFFFF_FFFF);
+            let instance = parser
+                .parse_skin_instance_at(skin_index)
+                .expect("skin instance block reads");
+            let data = parser
+                .parse_skin_data_at(instance.skin_data_index)
+                .expect("shape-local skin data reads");
+            assert_eq!(data.num_bones as usize, data.bone_data.len());
+            assert!(!data.bone_data.is_empty());
+            seen.insert(instance.skin_data_index);
+            let vertex_count = parser
+                .geometry_nodes()
+                .nth(index)
+                .expect("geometry exists")
+                .1
+                .vertices
+                .len();
+            for bone in &data.bone_data {
+                for weight in &bone.vertex_weights {
+                    assert!(
+                        (weight.vertex_index as usize) < vertex_count,
+                        "shape {index} weight index {} outside {vertex_count}",
+                        weight.vertex_index
+                    );
+                }
+            }
+        }
+        assert_eq!(
+            seen.len(),
+            geometry_count,
+            "each shape owns a distinct skin-data block"
+        );
     }
 
     /// Retail coverage for the skin and collision readers: shipped bytes and

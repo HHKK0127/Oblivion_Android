@@ -1,0 +1,98 @@
+# #341 (#A) FaceGen head fix - emulator-5554 log excerpt
+# APK md5 e7b1b0b5a30034c0b50126ac1df8b527  size 134148967
+# run: 2026-12-21 14:55-15:08 JST (logcat timestamps are UTC)
+
+12-21 05:56:37.612 I/Renderer(15066):   Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)
+12-21 05:58:54.527 I/Renderer(15066): facegen chargen input: race=0x00023FE9 clamp=0.000/0.000 groups=56/26/33
+12-21 05:58:54.647 I/Renderer(15066): Game started! Opening character creation (Panel, experimental).
+12-21 05:58:56.106 I/Renderer(15066): facegen texture: default fallback id=206 1x1 RGBA8 white
+12-21 05:58:56.107 I/Renderer(15066): renderNpcMeshes: candidates=163 drawn=0 parts=0 egt_tex_parts=0 fallback_tex_parts=0
+12-21 05:59:08.844 I/ConsoleInputBridge(15066): Console command: moverel 131100 10937
+12-21 05:59:09.252 I/Renderer(15066): facegen texture: egt=256x256 id=221 bytes=262144 path=meshes/characters/khajiit/headkhajiit.nif
+12-21 05:59:09.253 I/Renderer(15066): facegen head: mesh=1501 egm=1820 modes=50 applied_verts=1501 changed_verts=1469 max_delta=1.861477 path=meshes/characters/khajiit/headkhajiit.nif
+12-21 05:59:09.359 I/Renderer(15066): facegen texture: egt=256x256 id=222 bytes=262144 path=meshes/characters/khajiit/earskhajiit.nif
+12-21 05:59:09.359 I/Renderer(15066): facegen head part: slot=1 mesh=594 egm=594 modes=50 applied_verts=594 changed_verts=594 max_delta=1.243319 path=meshes/characters/khajiit/earskhajiit.nif
+12-21 05:59:09.374 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiitmouth.nif (fallback default)
+12-21 05:59:09.375 I/Renderer(15066): facegen head part: slot=3 mesh=171 egm=171 modes=50 applied_verts=171 changed_verts=171 max_delta=1.055926 path=meshes/characters/khajiit/khajiitmouth.nif
+12-21 05:59:09.390 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiitteethlower.nif (fallback default)
+12-21 05:59:09.390 I/Renderer(15066): facegen head part: slot=4 mesh=198 egm=198 modes=50 applied_verts=198 changed_verts=198 max_delta=1.155806 path=meshes/characters/khajiit/khajiitteethlower.nif
+12-21 05:59:09.404 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiitteethupper.nif (fallback default)
+12-21 05:59:09.404 I/Renderer(15066): facegen head part: slot=5 mesh=195 egm=195 modes=50 applied_verts=195 changed_verts=195 max_delta=1.186801 path=meshes/characters/khajiit/khajiitteethupper.nif
+12-21 05:59:09.415 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiittongue.nif (fallback default)
+12-21 05:59:09.416 I/Renderer(15066): facegen head part: slot=6 mesh=50 egm=50 modes=50 applied_verts=50 changed_verts=50 max_delta=1.167856 path=meshes/characters/khajiit/khajiittongue.nif
+12-21 05:59:09.440 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyelefthuman.nif (fallback default)
+12-21 05:59:09.440 I/Renderer(15066): facegen head part: slot=7 mesh=186 egm=930 modes=50 applied_verts=186 changed_verts=186 max_delta=0.435929 path=meshes/characters/imperial/eyelefthuman.nif
+12-21 05:59:09.460 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyerighthuman.nif (fallback default)
+12-21 05:59:09.461 I/Renderer(15066): facegen head part: slot=8 mesh=186 egm=930 modes=50 applied_verts=186 changed_verts=186 max_delta=0.444948 path=meshes/characters/imperial/eyerighthuman.nif
+12-21 05:59:09.502 I/Renderer(15066): renderNpcMeshes: candidates=163 drawn=1 parts=13 egt_tex_parts=2 fallback_tex_parts=6
+12-21 05:59:44.896 I/ConsoleInputBridge(15066): Console command: playerpos
+12-21 06:00:14.832 I/ConsoleInputBridge(15066): Console command: moverel 0 -120
+12-21 06:01:23.452 I/ConsoleInputBridge(15066): Console command: moverel 0 -200
+12-21 06:04:09.685 I/ConsoleInputBridge(15066): Console command: teleportcell 10 2
+12-21 06:04:10.400 I/Renderer(15066): facegen texture: egt=256x256 id=228 bytes=262144 path=meshes/characters/khajiit/headkhajiit.nif
+12-21 06:04:10.400 I/Renderer(15066): facegen head: mesh=1501 egm=1820 modes=80 applied_verts=1501 changed_verts=1469 max_delta=1.945457 path=meshes/characters/khajiit/headkhajiit.nif
+12-21 06:04:10.634 I/Renderer(15066): facegen texture: egt=256x256 id=229 bytes=262144 path=meshes/characters/khajiit/earskhajiit.nif
+12-21 06:04:10.634 I/Renderer(15066): facegen head part: slot=2 mesh=594 egm=594 modes=80 applied_verts=594 changed_verts=594 max_delta=0.995678 path=meshes/characters/khajiit/earskhajiit.nif
+12-21 06:04:10.646 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiitmouth.nif (fallback default)
+12-21 06:04:10.650 I/Renderer(15066): facegen head part: slot=3 mesh=171 egm=171 modes=80 applied_verts=171 changed_verts=171 max_delta=0.797475 path=meshes/characters/khajiit/khajiitmouth.nif
+12-21 06:04:10.661 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiitteethlower.nif (fallback default)
+12-21 06:04:10.661 I/Renderer(15066): facegen head part: slot=4 mesh=198 egm=198 modes=80 applied_verts=198 changed_verts=198 max_delta=0.865522 path=meshes/characters/khajiit/khajiitteethlower.nif
+12-21 06:04:10.668 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiitteethupper.nif (fallback default)
+12-21 06:04:10.668 I/Renderer(15066): facegen head part: slot=5 mesh=195 egm=195 modes=80 applied_verts=195 changed_verts=195 max_delta=0.866728 path=meshes/characters/khajiit/khajiitteethupper.nif
+12-21 06:04:10.674 I/Renderer(15066): facegen texture: no egt path=meshes/characters/khajiit/khajiittongue.nif (fallback default)
+12-21 06:04:10.674 I/Renderer(15066): facegen head part: slot=6 mesh=50 egm=50 modes=80 applied_verts=50 changed_verts=50 max_delta=0.852888 path=meshes/characters/khajiit/khajiittongue.nif
+12-21 06:04:10.689 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyelefthuman.nif (fallback default)
+12-21 06:04:10.689 I/Renderer(15066): facegen head part: slot=7 mesh=186 egm=930 modes=80 applied_verts=186 changed_verts=186 max_delta=0.412693 path=meshes/characters/imperial/eyelefthuman.nif
+12-21 06:04:10.708 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyerighthuman.nif (fallback default)
+12-21 06:04:10.708 I/Renderer(15066): facegen head part: slot=8 mesh=186 egm=930 modes=80 applied_verts=186 changed_verts=186 max_delta=0.394031 path=meshes/characters/imperial/eyerighthuman.nif
+12-21 06:04:11.177 I/Renderer(15066): facegen texture: egt=256x256 id=230 bytes=262144 path=meshes/characters/imperial/headhuman.nif
+12-21 06:04:11.178 I/Renderer(15066): facegen head: mesh=1275 egm=1736 modes=80 applied_verts=1275 changed_verts=1243 max_delta=0.738497 path=meshes/characters/imperial/headhuman.nif
+12-21 06:04:11.232 I/Renderer(15066): facegen texture: egt=32x32 id=231 bytes=4096 path=meshes/characters/woodelf/earswoodelf.nif
+12-21 06:04:11.233 I/Renderer(15066): facegen head part: slot=2 mesh=742 egm=742 modes=80 applied_verts=742 changed_verts=742 max_delta=0.487410 path=meshes/characters/woodelf/earswoodelf.nif
+12-21 06:04:11.283 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/mouthhuman.nif (fallback default)
+12-21 06:04:11.284 I/Renderer(15066): facegen head part: slot=3 mesh=45 egm=45 modes=80 applied_verts=45 changed_verts=45 max_delta=0.370467 path=meshes/characters/imperial/mouthhuman.nif
+12-21 06:04:11.307 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/teethlowerhuman.nif (fallback default)
+12-21 06:04:11.308 I/Renderer(15066): facegen head part: slot=4 mesh=22 egm=22 modes=80 applied_verts=22 changed_verts=22 max_delta=0.233770 path=meshes/characters/imperial/teethlowerhuman.nif
+12-21 06:04:11.332 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/teethupperhuman.nif (fallback default)
+12-21 06:04:11.332 I/Renderer(15066): facegen head part: slot=5 mesh=280 egm=280 modes=80 applied_verts=280 changed_verts=280 max_delta=0.262649 path=meshes/characters/imperial/teethupperhuman.nif
+12-21 06:04:11.345 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/tonguehuman.nif (fallback default)
+12-21 06:04:11.346 I/Renderer(15066): facegen head part: slot=6 mesh=44 egm=44 modes=80 applied_verts=44 changed_verts=44 max_delta=0.198944 path=meshes/characters/imperial/tonguehuman.nif
+12-21 06:04:11.361 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyelefthuman.nif (fallback default)
+12-21 06:04:11.361 I/Renderer(15066): facegen head part: slot=7 mesh=186 egm=930 modes=80 applied_verts=186 changed_verts=186 max_delta=0.545941 path=meshes/characters/imperial/eyelefthuman.nif
+12-21 06:04:11.375 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyerighthuman.nif (fallback default)
+12-21 06:04:11.377 I/Renderer(15066): facegen head part: slot=8 mesh=186 egm=930 modes=80 applied_verts=186 changed_verts=186 max_delta=0.537004 path=meshes/characters/imperial/eyerighthuman.nif
+12-21 06:04:11.687 I/Renderer(15066): facegen texture: egt=256x256 id=232 bytes=262144 path=meshes/characters/argonian/headargonian.nif
+12-21 06:04:11.687 I/Renderer(15066): facegen head: mesh=1918 egm=2940 modes=80 applied_verts=1918 changed_verts=1886 max_delta=1.148703 path=meshes/characters/argonian/headargonian.nif
+12-21 06:04:11.710 I/Renderer(15066): facegen texture: no egt path=meshes/characters/argonian/mouthargonian.nif (fallback default)
+12-21 06:04:11.710 I/Renderer(15066): facegen head part: slot=3 mesh=157 egm=157 modes=80 applied_verts=157 changed_verts=157 max_delta=0.962768 path=meshes/characters/argonian/mouthargonian.nif
+12-21 06:04:11.742 I/Renderer(15066): facegen texture: no egt path=meshes/characters/argonian/teethlowerargonian.nif (fallback default)
+12-21 06:04:11.742 I/Renderer(15066): facegen head part: slot=4 mesh=585 egm=585 modes=80 applied_verts=585 changed_verts=585 max_delta=0.807889 path=meshes/characters/argonian/teethlowerargonian.nif
+12-21 06:04:11.767 I/Renderer(15066): facegen texture: no egt path=meshes/characters/argonian/teethupperargonian.nif (fallback default)
+12-21 06:04:11.770 I/Renderer(15066): facegen head part: slot=5 mesh=365 egm=365 modes=80 applied_verts=365 changed_verts=365 max_delta=0.941482 path=meshes/characters/argonian/teethupperargonian.nif
+12-21 06:04:11.797 I/Renderer(15066): facegen texture: no egt path=meshes/characters/argonian/tongueargonian.nif (fallback default)
+12-21 06:04:11.798 I/Renderer(15066): facegen head part: slot=6 mesh=87 egm=87 modes=80 applied_verts=87 changed_verts=87 max_delta=0.925427 path=meshes/characters/argonian/tongueargonian.nif
+12-21 06:04:11.845 I/Renderer(15066): facegen texture: no egt path=meshes/characters/argonian/eyeleftargonian.nif (fallback default)
+12-21 06:04:11.845 I/Renderer(15066): facegen head part: slot=7 mesh=162 egm=809 modes=80 applied_verts=162 changed_verts=162 max_delta=0.489503 path=meshes/characters/argonian/eyeleftargonian.nif
+12-21 06:04:11.872 I/Renderer(15066): facegen texture: no egt path=meshes/characters/argonian/eyerightargonian.nif (fallback default)
+12-21 06:04:11.873 I/Renderer(15066): facegen head part: slot=8 mesh=162 egm=810 modes=80 applied_verts=162 changed_verts=162 max_delta=0.484198 path=meshes/characters/argonian/eyerightargonian.nif
+12-21 06:04:12.029 I/Renderer(15066): facegen texture: egt=256x256 id=233 bytes=262144 path=meshes/characters/imperial/headhuman.nif
+12-21 06:04:12.029 I/Renderer(15066): facegen head: mesh=1275 egm=1736 modes=80 applied_verts=1275 changed_verts=1243 max_delta=0.785067 path=meshes/characters/imperial/headhuman.nif
+12-21 06:04:12.070 I/Renderer(15066): facegen texture: egt=32x32 id=234 bytes=4096 path=meshes/characters/imperial/earshuman.nif
+12-21 06:04:12.070 I/Renderer(15066): facegen head part: slot=1 mesh=742 egm=742 modes=80 applied_verts=742 changed_verts=742 max_delta=0.270161 path=meshes/characters/imperial/earshuman.nif
+12-21 06:04:12.078 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/mouthhuman.nif (fallback default)
+12-21 06:04:12.078 I/Renderer(15066): facegen head part: slot=3 mesh=45 egm=45 modes=80 applied_verts=45 changed_verts=45 max_delta=0.322780 path=meshes/characters/imperial/mouthhuman.nif
+12-21 06:04:12.084 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/teethlowerhuman.nif (fallback default)
+12-21 06:04:12.085 I/Renderer(15066): facegen head part: slot=4 mesh=22 egm=22 modes=80 applied_verts=22 changed_verts=22 max_delta=0.285677 path=meshes/characters/imperial/teethlowerhuman.nif
+12-21 06:04:12.093 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/teethupperhuman.nif (fallback default)
+12-21 06:04:12.093 I/Renderer(15066): facegen head part: slot=5 mesh=280 egm=280 modes=80 applied_verts=280 changed_verts=280 max_delta=0.320245 path=meshes/characters/imperial/teethupperhuman.nif
+12-21 06:04:12.098 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/tonguehuman.nif (fallback default)
+12-21 06:04:12.098 I/Renderer(15066): facegen head part: slot=6 mesh=44 egm=44 modes=80 applied_verts=44 changed_verts=44 max_delta=0.270287 path=meshes/characters/imperial/tonguehuman.nif
+12-21 06:04:12.108 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyelefthuman.nif (fallback default)
+12-21 06:04:12.109 I/Renderer(15066): facegen head part: slot=7 mesh=186 egm=930 modes=80 applied_verts=186 changed_verts=186 max_delta=0.202398 path=meshes/characters/imperial/eyelefthuman.nif
+12-21 06:04:12.116 I/Renderer(15066): facegen texture: no egt path=meshes/characters/imperial/eyerighthuman.nif (fallback default)
+12-21 06:04:12.116 I/Renderer(15066): facegen head part: slot=8 mesh=186 egm=930 modes=80 applied_verts=186 changed_verts=186 max_delta=0.279127 path=meshes/characters/imperial/eyerighthuman.nif
+12-21 06:04:12.498 I/Renderer(15066): renderNpcMeshes: candidates=163 drawn=4 parts=49 egt_tex_parts=7 fallback_tex_parts=24
+12-21 06:05:13.524 I/ConsoleInputBridge(15066): Console command: moverel 148 616
+12-21 06:06:10.664 I/ConsoleInputBridge(15066): Console command: teleportcell 10 2
+12-21 06:06:15.943 I/ConsoleInputBridge(15066): Console command: moverel 0 -300
+12-21 06:06:58.553 I/ConsoleInputBridge(15066): Console command: moverel 0 -250

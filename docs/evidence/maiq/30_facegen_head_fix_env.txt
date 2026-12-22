@@ -1,0 +1,17 @@
+== adb devices ==
+List of devices attached
+G0011K0602760BPN	device
+emulator-5554	device
+
+== wm size ==
+Physical size: 1920x1200
+== wm density ==
+Physical density: 240
+== rotation ==
+0
+0
+== package md5 ==
+e7b1b0b5a30034c0b50126ac1df8b527  /data/app/~~iBHV17lEoNiew5O6QEr60A==/com.example.oblivion-GXv5tbD4G6PfhctFpjNoqg==/base.apk
+== image sizes ==
+/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/31_after_fix_maiq_head.png:    PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced
+/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/32_after_fix_cell10_heads.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced

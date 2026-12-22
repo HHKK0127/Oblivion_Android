@@ -362,6 +362,12 @@ int nif_get_geometries(void *handle, nif_geometry_info *out, size_t capacity);
  * holding its own node table can map the mesh back onto the right block. */
 int nif_geometry_block_index(void *handle, uint32_t geometry_index, uint32_t *out_index);
 
+/* Writes the skin-instance block index of mesh `geometry_index` to
+ * `out_index` (`0xFFFF_FFFF` when the shape carries none). An out-of-range
+ * index is a NIF_ERROR_INVALID_ARGUMENT. */
+int nif_geometry_skin_instance_index(void *handle, uint32_t geometry_index,
+                                     uint32_t *out_index);
+
 /* Copies one mesh's string into `out` (snprintf style). `field` is one of the
  * NIF_GEOM_FIELD_* constants. An index past the end or an unknown field is a
  * NIF_ERROR_INVALID_ARGUMENT. */
@@ -380,8 +386,16 @@ int nif_geometry_text(void *handle, uint32_t geometry_index, int field, char *ou
  * reproduce bit for bit. */
 int nif_parse_skin_instance(void *handle, nif_skin_instance *out);
 
+/* Fills `out` with the NiSkinInstance at block-table `index`, so a mesh whose
+ * shapes each own one reads the right bone list. */
+int nif_parse_skin_instance_at(void *handle, uint32_t index, nif_skin_instance *out);
+
 /* Fills `out` with the first NiSkinData of the file, under the same rules. */
 int nif_parse_skin_data(void *handle, nif_skin_data *out);
+
+/* Fills `out` with the NiSkinData at block-table `index`, under the same
+ * rules. */
+int nif_parse_skin_data_at(void *handle, uint32_t index, nif_skin_data *out);
 
 /* Fills `out` with the first NiSkinPartition of the file, under the same
  * rules. */
@@ -636,8 +650,21 @@ typedef struct nif_interpolator {
     float float_value;
 } nif_interpolator;
 
+/* One sampled key of a NiBSplineCompTransformInterpolator. `rotation` is
+ * x, y, z, w; `valid_mask` bit 0 / 1 / 2 selects translation / rotation /
+ * scale. 40 bytes. */
+typedef struct nif_bspline_comp_sample {
+    float time;
+    float translation[3];
+    float rotation[4];
+    float scale;
+    uint32_t valid_mask;
+} nif_bspline_comp_sample;
+
 /* Animation layout checks against the Rust definitions. */
 NIF_FFI_STATIC_ASSERT(sizeof(nif_interpolator) == 44, nif_ffi_interpolator_size);
+NIF_FFI_STATIC_ASSERT(sizeof(nif_bspline_comp_sample) == 40,
+                      nif_ffi_bspline_comp_sample_size);
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
 NIF_FFI_STATIC_ASSERT(sizeof(nif_text_key) == 16, nif_ffi_text_key_size);
 NIF_FFI_STATIC_ASSERT(offsetof(nif_text_key, value) == 8, nif_ffi_text_key_value_offset);
@@ -786,6 +813,15 @@ int nif_parse_keyframe_data_at(void *handle, uint32_t index,
  * is out of range or names another type. */
 int nif_parse_interpolator(void *handle, uint32_t index,
                            nif_interpolator *out);
+
+/* Samples the compact B-spline transform interpolator at block-table `index`
+ * over its own time span. With `out` NULL or `capacity` zero this is a length
+ * query returning the key count; otherwise up to `capacity` records are
+ * written and the total count is returned. A negative error code means the
+ * block is absent or not a compact B-spline transform. */
+int nif_sample_bspline_comp_transform_keys(void *handle, uint32_t index,
+                                           nif_bspline_comp_sample *out,
+                                           size_t capacity);
 
 /* Copies the NUL-terminated name at `offset` of the NiStringPalette block at
  * `palette_index` into `out` (snprintf style). Returns 0 when the offset is

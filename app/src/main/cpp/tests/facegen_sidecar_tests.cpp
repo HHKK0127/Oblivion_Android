@@ -1682,6 +1682,18 @@ bool FaceGenSidecarTests::runAllTests() {
             }
             record("head slot2 inactive for male not loaded",
                    !khajiitMaleHeadSpecs[2].active);
+            // #341 regression: Renderer passes part.spec and part (the same
+            // runtime object) to loadNpcHeadPart. Clearing `out` must not
+            // erase the spec that is read from the alias.
+            facegen::HeadPartRuntime aliased;
+            aliased.spec = khajiitMaleHeadSpecs[0];
+            const bool aliasedLoaded = facegen::loadNpcHeadPart(
+                assets, aliased.spec, vajhiraCombined, aliased);
+            record("#341 head slot0 loads with aliased spec/out",
+                   aliasedLoaded && aliased.loaded && aliased.mesh &&
+                       aliased.spec.modelPath ==
+                           khajiitMaleHeadSpecs[0].modelPath,
+                   aliasedLoaded ? aliased.spec.modelPath : "load_failed");
         }
 
         facegen::FaceGenSidecars missing;

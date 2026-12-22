@@ -1,0 +1,40 @@
+== cargo test --offline --workspace (rust/) ==
+217 passed (31 suites, 0 failed) [new: geometry_skin_reads_follow_each_shapes_own_block, bspline_comp_idle_keys_decode_to_unit_quaternions]
+
+== nif-ffi C ABI check ==
+nif-ffi C ABI check: all assertions passed
+
+== host runner (OBLIVION_DATA_DIR real Data, OBLIVION_HOST_JOBS=6; final 8539c1a6 code) ==
+passed suites: 64 (0 failed, 0 inconclusive; HOST RUNNER: ALL GREEN)
+--- SUITE RESULT: AnimationU1Tests PASSED ---
+[PASS] S343_NpcIdlePoseLoweredAndAdvances (1.58 ms) idle blocks=75 keyed=73 handLowered=44.51 poseDelta=1.49580 twistRestDelta=0.00000
+--- SUITE RESULT: AnimationS234Tests PASSED ---
+--- SUITE RESULT: SurfaceRebuildTests PASSED ---
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===
+
+== host diagnostic (real idle.kf + body/head parts; changed TUs recompiled) ==
+[AnimPlayer] Built 73 tracks for sequence 'Idle' (targets resolved=73/75 unresolved=2 fallback=0 empty=0)
+[NpcAnim] npc=1002 idle ready model=Characters\_Male\SkeletonBeast.NIF skeleton=skeletonbeast bones=80 kf=Characters/_Male/idle.kf bytes=25817 seq=Idle blocks=75 stop=6.000 word=0x0000 slot=0 seqIndex=0
+[NpcAnim] npc=1002 part meshes/characters/_male/upperbody.nif: verts=885 shapes=2 weighted=885 unweightedShapes=0 bones=25
+[NpcAnim] npc=1002 part meshes/characters/_male/lowerbody.nif: verts=760 shapes=2 weighted=760 unweightedShapes=0 bones=11
+[NpcAnim] npc=1002 part meshes/characters/_male/hand.nif: verts=1646 shapes=1 weighted=1646 unweightedShapes=0 bones=36
+[NpcAnim] npc=1002 part meshes/characters/_male/foot.nif: verts=440 shapes=1 weighted=440 unweightedShapes=0 bones=6
+[NpcAnim] npc=1002 part meshes/characters/khajiit/khajiittail.nif: verts=145 shapes=1 weighted=145 unweightedShapes=0 bones=9
+[NpcAnim] npc=1002 part meshes/characters/khajiit/headkhajiit.nif: verts=1501 shapes=1 weighted=1501 unweightedShapes=0 bones=5
+[NpcAnim] npc=1002 ready parts=6 totalVerts=5377
+[NpcAnim] npc=1002 aiState=IDLE slot=0 group=0x0000 slotSeq=0
+[NpcAnim] npc=1002 seq=Idle time=1.017 frame=61 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2553
+frame=60 changed=5377 maxDelta=61.257423
+  part0 bind[-46.9..46.9,74.3..112.5,-9.3..7.8] cur[-20.4..19.6,67.0..113.4,-9.3..9.2] maxd=45.3 v67
+  part1 bind[-13.2..13.2,9.9..78.4,-8.9..10.7] cur[-13.3..13.6,9.9..78.4,-9.6..11.0] maxd=6.0 v198
+  part2 bind[-59.0..59.0,95.6..102.5,-5.6..2.2] cur[-18.7..19.6,53.7..70.1,-13.5..1.1] maxd=61.3 v1588
+  part3 bind[-11.0..11.0,0.1..9.9,-10.3..7.9] cur[-13.6..16.2,0.4..10.2,-15.7..9.9] maxd=8.4 v421
+  part4 bind[-2.4..2.4,13.3..73.8,5.3..60.5] cur[-7.1..1.3,13.4..73.7,5.8..60.3] maxd=5.4 v144
+  part5 bind[-5.5..5.5,106.8..124.8,-10.2..4.9] cur[-5.1..5.9,106.8..124.8,-10.2..4.9] maxd=0.9 v440
+frame=120 changed=5377 maxDelta=61.248692
+  part0 bind[-46.9..46.9,74.3..112.5,-9.3..7.8] cur[-20.3..19.6,66.9..113.5,-9.2..9.2] maxd=45.3 v67
+  part1 bind[-13.2..13.2,9.9..78.4,-8.9..10.7] cur[-13.3..13.6,9.9..78.4,-9.6..11.0] maxd=5.9 v198
+  part2 bind[-59.0..59.0,95.6..102.5,-5.6..2.2] cur[-18.7..19.6,53.6..70.2,-13.5..1.1] maxd=61.2 v1588
+  part3 bind[-11.0..11.0,0.1..9.9,-10.3..7.9] cur[-13.6..16.2,0.4..10.3,-15.7..9.9] maxd=8.4 v421
+  part4 bind[-2.4..2.4,13.3..73.8,5.3..60.5] cur[-8.7..1.3,13.3..73.7,5.9..60.4] maxd=6.8 v144
+  part5 bind[-5.5..5.5,106.8..124.8,-10.2..4.9] cur[-4.9..6.1,106.8..124.8,-10.2..5.0] maxd=1.0 v440

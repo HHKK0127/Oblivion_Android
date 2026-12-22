@@ -2450,8 +2450,11 @@ void GameConsole::cmdTalk(const std::vector<std::string>& args) {
     // which is what the debug menu's "Talk NPC" button wants.
     if (args.size() < 2 || args[1] == "0") {
         if (gameRefs.startDialogueWithNearest) {
-            gameRefs.startDialogueWithNearest();
-            appendOutput("Started dialogue with nearest NPC");
+            if (gameRefs.startDialogueWithNearest()) {
+                appendOutput("Started dialogue with nearest NPC");
+            } else {
+                appendOutput("Failed to start dialogue: no matching dialogue for nearest NPC");
+            }
         } else {
             appendOutput("Dialogue system not connected");
         }
@@ -2460,8 +2463,12 @@ void GameConsole::cmdTalk(const std::vector<std::string>& args) {
     try {
         uint32_t npcId = static_cast<uint32_t>(std::stoi(args[1]));
         if (gameRefs.startDialogueWith) {
-            gameRefs.startDialogueWith(npcId);
-            appendOutput("Started dialogue with NPC " + std::to_string(npcId));
+            if (gameRefs.startDialogueWith(npcId)) {
+                appendOutput("Started dialogue with NPC " + std::to_string(npcId));
+            } else {
+                appendOutput("Failed to start dialogue with NPC " +
+                             std::to_string(npcId));
+            }
         } else {
             appendOutput("Dialogue system not connected");
         }

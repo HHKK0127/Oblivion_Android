@@ -16,7 +16,13 @@ struct Bone {
     glm::mat4 worldTransform;       // root-relative
     glm::mat4 inverseBindMatrix;    // (bind pose world)^-1
     glm::mat4 skinningMatrix;       // world × inverseBind
+    // Rest local TRS (used when a sampled clip omits a channel).
+    glm::vec3 bindLocalTranslation;
+    glm::quat bindLocalRotation;
+    float bindLocalScale = 1.0f;
 };
+
+struct NpcSkeletonNodeDef;
 
 class Skeleton {
 public:
@@ -24,6 +30,10 @@ public:
     bool buildFromNIF(const std::vector<NIFNode>& nodes,
                       const NIFSkinInstance& skinInstance,
                       const NIFSkinData& skinData);
+
+    // Build the full rest hierarchy from the shipped skeleton scene graph
+    // (names, parent links, local TRS) generated into npc_skeleton_data.h.
+    bool buildFromNodeDefs(const NpcSkeletonNodeDef* defs, int count);
 
     // Bone access
     int getBoneIndex(const std::string& name) const;

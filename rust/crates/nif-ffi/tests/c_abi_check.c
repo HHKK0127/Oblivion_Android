@@ -362,6 +362,9 @@ static void check_skin_and_collision_abi(void)
     const char *message;
 
     CHECK(handle != NULL);
+    /* Parse the fixture so geometry lookups have a walked block table; it
+     * still carries no skin or collision block. */
+    CHECK(nif_parse_memory(handle, fixture, fixture_pos) == NIF_OK);
     CHECK(NIF_ERROR_NO_BLOCK == -8);
     CHECK(NIF_ERROR_INCOMPLETE == -9);
     CHECK(NIF_COLL_FIELD_TARGET_NAME == 0);
@@ -395,6 +398,28 @@ static void check_skin_and_collision_abi(void)
     CHECK(nif_parse_collision(handle, &object) == NIF_ERROR_NO_BLOCK);
     message = nif_last_error(handle);
     CHECK(message != NULL && message[0] != '\0');
+
+    /* Block-anchored skin reads: the fixture's NiTriShape names no skin
+     * instance, and a NiTriShape block is not a skin block. */
+    {
+        uint32_t skin_index = 0;
+        CHECK(nif_geometry_skin_instance_index(handle, 0, NULL) ==
+              NIF_ERROR_INVALID_ARGUMENT);
+        CHECK(nif_geometry_skin_instance_index(handle, 0, &skin_index) == NIF_OK);
+        CHECK(skin_index == 0xFFFFFFFFu);
+        CHECK(nif_geometry_skin_instance_index(handle, 99, &skin_index) ==
+              NIF_ERROR_INVALID_ARGUMENT);
+        CHECK(nif_parse_skin_instance_at(handle, 0, NULL) ==
+              NIF_ERROR_INVALID_ARGUMENT);
+        CHECK(nif_parse_skin_instance_at(
+                  handle, 0, (nif_skin_instance *)((char *)&instance + 1)) ==
+              NIF_ERROR_INVALID_ARGUMENT);
+        CHECK(nif_parse_skin_instance_at(handle, 0, &instance) ==
+              NIF_ERROR_NO_BLOCK);
+        CHECK(nif_parse_skin_data_at(handle, 0, NULL) ==
+              NIF_ERROR_INVALID_ARGUMENT);
+        CHECK(nif_parse_skin_data_at(handle, 0, &data) == NIF_ERROR_NO_BLOCK);
+    }
 
     /* A collision string before any collision parse is a no-block; an unknown
      * field is rejected on its own. */
@@ -465,6 +490,7 @@ static void check_animation_abi(void)
     CHECK(offsetof(nif_point3_interpolator, data_index) == 12);
     CHECK(sizeof(nif_bspline_transform_interpolator) == 60);
     CHECK(sizeof(nif_bspline_comp_float_interpolator) == 32);
+    CHECK(sizeof(nif_bspline_comp_sample) == 40);
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFull
     CHECK(sizeof(nif_bool_key_group) == 16);
 #else
@@ -525,6 +551,8 @@ static void check_animation_abi(void)
     CHECK(nif_parse_bspline_transform_interpolator(handle, &bspline_transform) ==
           NIF_ERROR_NO_BLOCK);
     CHECK(nif_parse_bspline_comp_float_interpolator(handle, &bspline_comp_float) ==
+          NIF_ERROR_NO_BLOCK);
+    CHECK(nif_sample_bspline_comp_transform_keys(handle, 0, NULL, 0) ==
           NIF_ERROR_NO_BLOCK);
     CHECK(nif_last_error(handle)[0] != '\0');
 

@@ -273,6 +273,7 @@ add_library(native-lib SHARED
     animation/anim_controller.cpp
     animation/animation_blend.cpp
     animation/animation_actor_events.cpp
+    animation/npc_animation.cpp
     collision/aabb_tree.cpp
     collision/collision_world.cpp
     collision/character_controller.cpp

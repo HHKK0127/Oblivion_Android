@@ -99,3 +99,22 @@
 - 確認できた: APK 最新化・install・md5 一致、`emulator-5554` 環境、ムアイクの ACHR `0xAA5B` 配置、NPC_ `0xC47EC` の `ID:1002` 生成、ボディメッシュ描画、AI パッケージによる移動、異常クラッシュなし。
 - できなかった / 未確認: FaceGen 頭部の描画、待機アニメーション再生、ムアイクとの会話開始、ムアイクの DIAL/INFO トピック一覧生成、INFO 条件評価の採用/不採用理由、トピック選択・応答、スクリプト実行、クエスト段階変化。
 - 実機 `G0011K0602760BPN` での受入は未実施（本ファイルは `device: emulator` の検証記録であり実機受入ではない）。
+
+## #341（#A）FaceGen 頭部未描画の切り分け・修正（2026-12-21 追記）
+
+- 原因は `Renderer` が `loadNpcHeadPart(assets, part.spec, coeffs, part)` と `out.spec` に別名になる引数を渡していたこと。`out = HeadPartRuntime{}` のリセットで `spec` が空になり全 head part が失敗していた。
+- 修正は `d027239d`（`loadNpcHeadPart` 冒頭で `spec` をコピーしてから `out` をリセット + 別名呼び出しの回帰テスト）。
+- 切り分け・修正後エミュレータ検証の詳細は `30_facegen_head_fix.md`、ログは `30_facegen_head_fix_log.txt`、after 画像は `31_after_fix_maiq_head.png` / `32_after_fix_cell10_heads.png` を参照。
+
+## #342（#B）DIAL/INFO 検索キー・先頭 DIAL 誤フォールバック修正（2026-12-21 追記）
+
+- `DialogueManager::resolveDialogueForNpc` が ESM の NPC/種族/派閥/クエスト条件を評価して候補 DIAL を解決。0 件なら `nullptr`、Renderer はダイアログを開かず `talk` は失敗を返す。
+- 詳細・負の対照（遠距離 talk / talk 1）・陽性（M'aiq ダイアログ開閉）は `33_dialogue_query_fix.md`、ログ `33_dialogue_query_fix_log.txt`、画像 `34`〜`37` を参照。
+
+## #343（#C）スポーン NPC の待機アニメーション T ポーズ修正（2026-12-21 追記）
+
+- `NpcAnimationRuntime` を追加し、スポーン NPC の body/head パーツを骨格 rest・`skeletonbeast.nif` 80 ノード（human 71 ノード）で CPU スキニングし、`meshes/characters/_male/idle.kf` を `AnimController` の Idle slot 0（word `0x0000`）+ `AnimationPlayer` で再生するようにした。
+- 併せて `keyframeDataToClip` の疎な回転キー（`Bip01 NonAccum` rotation 124 / translation 181）で identity を挿入していた問題と、`NiBSplineCompTransformInterpolator` 未評価（compact カーブの De Boor サンプル + `validMask`）を修正。
+- 詳細は `38_idle_animation_fix.md`、ログ `38_idle_animation_fix_log.txt`、環境 `38_idle_animation_fix_env.txt`、最終 after 画像 `40_final_idle_pose_a.png` / `41_final_idle_pose_b.png`（参考: 初回ビルド `38`/`39`）を参照（待機で腕が下り、ログは `seq=Idle time=...` が 6 秒で wrap）。
+- `40_final_idle_pose_a.png` の頭部描画は `#341` の `d027239d`（`loadNpcHeadPart` の spec コピー修正）で解消済みであり、`#343` の idle 修正によるものではない（`#343` は T ポーズ→待機姿勢の修正）。
+- CI 赤は artifact quota 由来（`Android CI` run `51008573435` の upload 失敗）。artifact の保持期間短縮（14→1/2 日）で quota を抑えた。成功時アップロードは維持し、Release と PR smoke の依存を壊さない。

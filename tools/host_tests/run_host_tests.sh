@@ -408,6 +408,7 @@ SOURCES=(
   app/src/main/cpp/animation/anim_controller.cpp
   app/src/main/cpp/animation/animation_blend.cpp
   app/src/main/cpp/animation/animation_actor_events.cpp
+  app/src/main/cpp/animation/npc_animation.cpp
   app/src/main/cpp/assets/nif_parser.cpp
   app/src/main/cpp/assets/nif_block_type_map.cpp
   app/src/main/cpp/assets/mesh_builder.cpp

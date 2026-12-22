@@ -61,14 +61,18 @@ std::vector<HeadPartSpec> buildNpcHeadPartSpecs(const oblivion::RaceData& race,
 bool loadNpcHeadPart(AssetManager& assets, const HeadPartSpec& spec,
                      const FaceGenCoefficients& coefficients,
                      HeadPartRuntime& out) {
+    // #341: `spec` may alias `out.spec` (Renderer passes part.spec and part
+    // as the same object). Copy it before clearing `out`, otherwise
+    // `out = HeadPartRuntime{}` empties the model path and every slot fails.
+    const HeadPartSpec specCopy = spec;
     out = HeadPartRuntime{};
-    out.spec = spec;
-    if (spec.modelPath.empty()) return false;
-    auto cached = assets.loadNifBindPoseMesh(spec.modelPath);
+    out.spec = specCopy;
+    if (out.spec.modelPath.empty()) return false;
+    auto cached = assets.loadNifBindPoseMesh(out.spec.modelPath);
     if (!cached) return false;
     out.mesh = cached->clone();
     if (!out.mesh) return false;
-    loadSidecars(assets, spec.modelPath, out.sidecars);
+    loadSidecars(assets, out.spec.modelPath, out.sidecars);
     const std::vector<glm::vec3> positions = out.mesh->getVertexPositions();
     std::vector<std::array<float, 3>> morphed;
     morphed.reserve(positions.size());

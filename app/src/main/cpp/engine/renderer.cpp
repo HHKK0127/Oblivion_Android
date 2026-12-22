@@ -28,6 +28,7 @@
 #include "../character/facegen_sidecar.h"
 #include "../character/facegen_head.h"
 #include "../character/facegen_chargen.h"
+#include "../animation/npc_animation.h"
 #include "../game/gmst_defaults.h"
 #include "../world/distant_lod/distant_lod_manager.h"
 #include "../world/distant_lod/original_lod_provider.h"
@@ -1672,10 +1673,10 @@ bool Renderer::initDeferredConsoleRefsAndDebugTools() {
         return "No nearby NPCs";
     };
     refs.startDialogueWith = [this](uint32_t id) {
-            openDialogueWithNpc(id);
+            return openDialogueWithNpc(id);
         };
         refs.startDialogueWithNearest = [this]() {
-            openDialogueWithNearestNpc();
+            return openDialogueWithNearestNpc();
         };
         refs.runVoiceTest = [this]() -> std::string {
             return runVoiceTest();
@@ -5383,6 +5384,8 @@ void Renderer::loadDialoguesFromESM() {
         };
     }
 
+    // #342: the resolver reads ESMManager DIAL/INFO records and quest states.
+    dialogueManager->setQuestFlowController(questFlowController.get());
     dialogueManager->loadDialoguesFromESM(esmMgr, factionLookup,
                                           localizationManager.get());
     LOGI("DialogueManager: %zu dialogue trees loaded from ESM",
@@ -5395,7 +5398,10 @@ bool Renderer::openDialogueWithNpc(uint32_t npcFormID) {
         return false;
     }
 
-    auto dialogue = dialogueManager->getDialogue(npcFormID);
+    const auto npc = npcManager ? npcManager->getNpcByFormID(npcFormID)
+                                : std::shared_ptr<NPC>();
+    auto dialogue = dialogueManager->resolveDialogueForNpc(
+        npcFormID, npc ? npc->name : std::string());
     if (!dialogue) {
         LOGW("openDialogueWithNpc: no dialogue for NPC 0x%08X", npcFormID);
         return false;
@@ -5511,7 +5517,9 @@ bool Renderer::openDialogueWithNearestNpc() {
 
     if (nearestFormID == 0) {
         LOGI("openDialogueWithNearestNpc: no NPC within %.0f units", kActivationRange);
-        return openDialogueWithAnyNpc();
+        // #342: do not fall back to an arbitrary spawn or the first DIAL when
+        // no actor is in range; talk reports failure instead.
+        return false;
     }
 
     return openDialogueWithNpc(nearestFormID);
@@ -5523,25 +5531,21 @@ bool Renderer::openDialogueWithAnyNpc() {
         return false;
     }
 
-    // Prefer an NPC that is actually spawned in the world so the UI has a
-    // matching actor; fall back to any dialogue tree if none match.
+    // Prefer a spawned NPC that resolves at least one matching DIAL for its
+    // own NPC/race/faction/quest conditions.
     for (const auto& npc : npcManager->getAllNPCs()) {
         if (!npc || npc->formID == 0) continue;
-        if (dialogueManager->getDialogue(npc->formID)) {
+        if (openDialogueWithNpc(npc->formID)) {
             LOGI("openDialogueWithAnyNpc: using spawned NPC 0x%08X '%s'",
                  npc->formID, npc->name.c_str());
-            return openDialogueWithNpc(npc->formID);
+            return true;
         }
     }
 
-    const uint32_t firstFormID = dialogueManager->getFirstDialogueFormID();
-    if (firstFormID == 0) {
-        LOGW("openDialogueWithAnyNpc: no dialogue trees available");
-        return false;
-    }
-    LOGI("openDialogueWithAnyNpc: no spawned NPC has dialogue, using 0x%08X",
-         firstFormID);
-    return openDialogueWithNpc(firstFormID);
+    // #342: never fall back to the first loaded DIAL (the old Wine 0x18D923
+    // mis-open). No matching candidate means no dialogue.
+    LOGW("openDialogueWithAnyNpc: no spawned NPC has matching dialogue");
+    return false;
 }
 
 bool Renderer::isDialogueOpen() const {
@@ -6564,9 +6568,27 @@ void Renderer::render(float deltaTime) {
                     if (!npc->bodyMeshesLoaded) {
                         npc->bodyMeshesLoaded = true;
                         npc->bodyMeshes.clear();
+                        std::vector<std::string> loadedPartPaths;
+                        std::vector<std::shared_ptr<Mesh>> loadedPartMeshes;
+                        // #343: the facegen head parts (owned per-NPC meshes)
+                        // are skinned by the same idle skeleton. They were
+                        // loaded above in this stream pass.
+                        for (auto& headPart : npc->facegenHeadParts) {
+                            if (!headPart.spec.active || !headPart.loaded ||
+                                !headPart.mesh || headPart.spec.modelPath.empty()) {
+                                continue;
+                            }
+                            loadedPartPaths.push_back(headPart.spec.modelPath);
+                            loadedPartMeshes.push_back(headPart.mesh);
+                        }
                         for (const std::string& partPath : npc->bodyMeshPaths) {
                             if (auto part = assetManager->loadNifBindPoseMesh(partPath)) {
-                                npc->bodyMeshes.push_back(part);
+                                // Each NPC needs its own vertex buffer because
+                                // the idle skinning writes posed positions.
+                                auto ownedPart = part->clone();
+                                npc->bodyMeshes.push_back(ownedPart);
+                                loadedPartPaths.push_back(partPath);
+                                loadedPartMeshes.push_back(ownedPart);
                                 loadedCount++;
                             } else {
                                 failedCount++;
@@ -6576,7 +6598,27 @@ void Renderer::render(float deltaTime) {
                             LOGI("NPC %u bind-pose parts: %zu/%zu loaded from %zu paths",
                                  npc->npcId, npc->bodyMeshes.size(),
                                  npc->bodyMeshPaths.size(), npc->bodyMeshPaths.size());
+                            // #343: connect the spawned NPC to the idle KF and
+                            // its skeleton so waiting animates instead of
+                            // staying in bind pose.
+                            auto runtime = std::make_shared<animation::NpcAnimationRuntime>();
+                            if (runtime->initialize(*assetManager, npc->npcId,
+                                                    npc->meshAssetPath,
+                                                    loadedPartPaths,
+                                                    loadedPartMeshes)) {
+                                npc->npcAnimation = runtime;
+                                LOGI("NPC %u idle animation runtime attached parts=%zu slot=%d",
+                                     npc->npcId, loadedPartMeshes.size(),
+                                     runtime->idleSlot());
+                            } else {
+                                LOGW("NPC %u idle animation runtime unavailable",
+                                     npc->npcId);
+                            }
                         }
+                    }
+                    if (npc->npcAnimation) {
+                        npc->npcAnimation->update(deltaTime,
+                                                  npc->aiState == AIState::IDLE);
                     }
                 } else if (!npc->mesh && !npc->meshAssetPath.empty() &&
                     unresolvedNpcMeshes.find(npc->meshAssetPath) == unresolvedNpcMeshes.end()) {

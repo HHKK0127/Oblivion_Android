@@ -37,6 +37,7 @@ private:
     void testStartScriptPaths();
     void testTopicCandidatesAndConditions();
     void testTopicCandidatesDeferredAndStop();
+    void testNpcDialogueCandidateQuery();
     void testConversationChainTcltSpeakerScript();
     void testConversationChainGoodbyeFallback();
     void testDialogMenuStateAndButtons();

@@ -1,0 +1,32 @@
+== adb devices -l ==
+List of devices attached
+G0011K0602760BPN       device product:maverick model:KFMAWI device:maverick transport_id:4
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+
+== emulator-5554 props ==
+model=sdk_gphone64_x86_64
+android=14
+abi=x86_64
+boot_completed=1
+== wm ==
+Physical size: 1920x1200
+Physical density: 240
+rotation=0 accelerometer=0
+== data ==
+sdcard_OblivionData_count=18
+files_data_count=18
+pid=27485
+== package ==
+path=/data/app/~~V3co2QnKzj0kNydI94bjqA==/com.example.oblivion-IVLE-T9m16_j-Tsk4N40dQ==/base.apk
+34fa201aeeb0cc80105ec5d6d74f8cfe  /data/app/~~V3co2QnKzj0kNydI94bjqA==/com.example.oblivion-IVLE-T9m16_j-Tsk4N40dQ==/base.apk
+== built apk (final) ==
+141922736 /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+34fa201aeeb0cc80105ec5d6d74f8cfe  /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+a51af14a3296ac621b75f826d7f6ea2be96a72b962e6fa32ed6a3ec7ad61a489  /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+== build logs ==
+/tmp/opencode/build343b.log:BUILD SUCCESSFUL in 7m 14s
+/tmp/opencode/build343c.log:BUILD SUCCESSFUL in 14s
+/tmp/opencode/build343d.log:BUILD SUCCESSFUL in 6m 5s
+== images ==
+/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/40_final_idle_pose_a.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced
+/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/41_final_idle_pose_b.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced
