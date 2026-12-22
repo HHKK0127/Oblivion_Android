@@ -702,6 +702,51 @@ bool AnimationS234Tests::runAllTests() {
 
     {
         auto t0 = now();
+        // #343 follow-up: bone local rotation must be extracted from R, not
+        // scale * R (rotationFromLocalMatrix normalizes the matrix columns).
+        const float angle = 0.5235987756f;  // 30 degrees
+        const float c = std::cos(angle);
+        const float s = std::sin(angle);
+        NpcSkeletonNodeDef unitDefs[2] = {
+            {"Root", -1, {0.0f, 0.0f, 0.0f},
+             {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f}, 1.0f},
+            {"ScaledBone", 0, {1.0f, 2.0f, 3.0f},
+             {c, -s, 0.0f, s, c, 0.0f, 0.0f, 0.0f, 1.0f}, 1.0f},
+        };
+        NpcSkeletonNodeDef scaledDefs[2] = {unitDefs[0], unitDefs[1]};
+        scaledDefs[0].scale = 1.0f;
+        scaledDefs[1].scale = 2.5f;
+        Skeleton unitSk;
+        Skeleton scaledSk;
+        bool ok = unitSk.buildFromNodeDefs(unitDefs, 2) &&
+                  scaledSk.buildFromNodeDefs(scaledDefs, 2);
+        const int unitBone = unitSk.getBoneIndex("ScaledBone");
+        const int scaledBone = scaledSk.getBoneIndex("ScaledBone");
+        const glm::quat expected(0.0f, 0.0f, std::sin(angle * 0.5f),
+                                 std::cos(angle * 0.5f));
+        float unitDot = 0.0f;
+        float scaledDot = 0.0f;
+        float readScale = 0.0f;
+        if (ok && unitBone >= 0 && scaledBone >= 0) {
+            unitDot = std::fabs(glm::dot(
+                unitSk.getBone(unitBone).bindLocalRotation, expected));
+            scaledDot = std::fabs(glm::dot(
+                scaledSk.getBone(scaledBone).bindLocalRotation, expected));
+            readScale = scaledSk.getBone(scaledBone).bindLocalScale;
+        }
+        ok = ok && unitBone >= 0 && scaledBone >= 0 &&
+             std::fabs(unitDot - 1.0f) < 1e-4f &&
+             std::fabs(scaledDot - 1.0f) < 1e-4f &&
+             std::fabs(readScale - 2.5f) < 1e-4f;
+        char buf[180];
+        std::snprintf(buf, sizeof(buf),
+                      "unitDot=%.5f scaledDot=%.5f bindScale=%.2f",
+                      unitDot, scaledDot, readScale);
+        record("S343_ScaledBoneRotationNormalized", ok, buf, elapsedMs(t0));
+    }
+
+    {
+        auto t0 = now();
         // #343: the shipped character idle.kf lowers the arms from the bind
         // T-pose (BSplineComp transform tracks + sparse rotation keys) and
         // advances subtly over time on the beast skeleton graph.

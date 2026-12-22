@@ -14,10 +14,25 @@
 namespace {
 
 glm::quat rotationFromLocalMatrix(const glm::mat4& m) {
+    // NIF local matrices store rotation columns scaled by the local scale
+    // (localToMatrix / buildFromNodeDefs multiply by scale). Normalize each
+    // column so the quaternion comes from the pure rotation, not scale*R.
+    auto normalizedColumn = [&m](int column) -> glm::vec3 {
+        const glm::vec3 value(m[column][0], m[column][1], m[column][2]);
+        const float len =
+            std::sqrt(value.x * value.x + value.y * value.y + value.z * value.z);
+        if (len > 1e-8f) return value / len;
+        if (column == 0) return glm::vec3(1.0f, 0.0f, 0.0f);
+        if (column == 1) return glm::vec3(0.0f, 1.0f, 0.0f);
+        return glm::vec3(0.0f, 0.0f, 1.0f);
+    };
+    const glm::vec3 c0 = normalizedColumn(0);
+    const glm::vec3 c1 = normalizedColumn(1);
+    const glm::vec3 c2 = normalizedColumn(2);
     // custom glm stores column c at m[c]; recover row-major R(row, col).
-    const float r00 = m[0][0], r01 = m[1][0], r02 = m[2][0];
-    const float r10 = m[0][1], r11 = m[1][1], r12 = m[2][1];
-    const float r20 = m[0][2], r21 = m[1][2], r22 = m[2][2];
+    const float r00 = c0.x, r01 = c1.x, r02 = c2.x;
+    const float r10 = c0.y, r11 = c1.y, r12 = c2.y;
+    const float r20 = c0.z, r21 = c1.z, r22 = c2.z;
     const float trace = r00 + r11 + r22;
     glm::quat q;
     if (trace > 0.0f) {
@@ -45,7 +60,7 @@ glm::quat rotationFromLocalMatrix(const glm::mat4& m) {
         q.y = (r12 + r21) / s;
         q.z = 0.25f * s;
     }
-    return q;
+    return glm::normalize(q);
 }
 
 }  // namespace
