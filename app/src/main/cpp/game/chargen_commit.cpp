@@ -37,22 +37,19 @@ CommitResult commit(NpcManager* npcMgr, Player& player, const CommitInput& in) {
     // #016 stage 3 (v731/v752): the original's commit change guard compares
     // the actor class against iClassCharactergenClass (0x230E6) and skips the
     // revert block while the class is still the chargen base, because the race
-    // was already applied live (stage 2b). The port's live apply (stage 2b)
-    // marks player.raceFormID, so a race change is skipped only when the class
-    // is still the base AND the same race is already on the player. A different
-    // class re-applies (class-derived attributes change), and a first apply
-    // (panel opened without a Race toggle) still applies. A gender-only change
-    // keeps its V-664-2 re-apply: the port's Gender toggle has no live apply.
-    const uint32_t previousRaceFormID = player.raceFormID;
+    // was already applied live (initial panel display, stage 2b/initial apply,
+    // then every Race toggle). The guard looks at the class only — never at the
+    // race. A different class re-applies (class-derived attributes change).
+    // A gender change still re-applies even at the base class: the port's
+    // Gender toggle has no live apply (V-664-2).
     if (in.raceChanged || r.genderApplied) {
         if (in.raceChanged) {
             player.raceFormID = in.raceFormID;
         }
         const bool classIsChargenBase =
             (in.classFormID == kCharactergenClassFormID);
-        const bool alreadyLiveApplied = in.raceChanged && classIsChargenBase &&
-                                        previousRaceFormID == in.raceFormID;
-        if (npcMgr && player.raceFormID && !alreadyLiveApplied) {
+        const bool skipRaceApply = classIsChargenBase && !r.genderApplied;
+        if (npcMgr && player.raceFormID && !skipRaceApply) {
             npcMgr->applyRaceToPlayer(player, player.raceFormID);
             r.raceApplied = true;
         }

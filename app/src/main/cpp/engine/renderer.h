@@ -764,6 +764,10 @@ private:
     // setChargenUi(Panel) and the late-load path so a fallback list is replaced
     // once the real ESM arrives.
     void seedChargenRaces();
+    // #016: apply the panel's default race live once when the panel opens (or
+    // when a late game-data load seeds the list), so the commit class guard can
+    // skip without inspecting the race.
+    void applyInitialChargenRace();
     // #288 LT-3a S2: supply RaceSexPanel slider values to the FaceGen
     // coefficient input (si.ctl + RACE clamps + RACE base block).
     facegen::SiCtlData chargenSiCtl_{};

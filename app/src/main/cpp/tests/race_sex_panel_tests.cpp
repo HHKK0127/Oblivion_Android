@@ -609,12 +609,12 @@ bool RaceSexPanelTests::runAllTests() {
         npcMgr.setESMManager(&esm);
 
         Player p;
-        chargen::CommitInput inRace;
-        inRace.raceChanged = true;
-        inRace.raceFormID = 0x00000010;
-        inRace.gender = 0;  // Male
-        chargen::commit(&npcMgr, p, inRace);
-        const bool maleRow = p.attributes.Strength == 1 && p.attributes.Luck == 8;
+        // #016: the panel applies the default race live when it opens, so the
+        // player already has the male row before the commit runs.
+        const bool initialMale = chargen::applyInitialRaceOnOpen(
+            &npcMgr, p, 0x00000010);
+        const bool maleRow = initialMale && p.attributes.Strength == 1 &&
+                             p.attributes.Luck == 8;
 
         chargen::CommitInput inSex;
         inSex.raceChanged = false;  // race unchanged: only Gender flips
@@ -640,12 +640,11 @@ bool RaceSexPanelTests::runAllTests() {
         npcMgr.setESMManager(&esm);
 
         Player p;
-        chargen::CommitInput inMale;
-        inMale.raceChanged = true;
-        inMale.raceFormID = 0x00000011;
-        inMale.gender = 0;  // Male -> maleHeight / maleWeight
-        chargen::commit(&npcMgr, p, inMale);
-        const bool maleOk = std::fabs(p.raceHeight - 1.10f) < 1e-5f &&
+        // #016: the panel opens on the default race and applies it live.
+        const bool initialMale = chargen::applyInitialRaceOnOpen(
+            &npcMgr, p, 0x00000011);
+        const bool maleOk = initialMale &&
+                            std::fabs(p.raceHeight - 1.10f) < 1e-5f &&
                             std::fabs(p.raceWeight - 1.20f) < 1e-5f;
 
         chargen::CommitInput inFemale;
@@ -813,19 +812,38 @@ bool RaceSexPanelTests::runAllTests() {
                "applied=" + std::to_string(rc.raceApplied) + " str=" +
                    std::to_string(p.attributes.Strength));
 
-        // Panel opened without a Race toggle: live apply never ran, so the
-        // class guard must not drop the race (first apply still runs).
+        // The class guard compares only the class, never the race: a fresh
+        // player whose race was never applied still skips the commit re-apply
+        // while class == 0x230E6 (the panel's initial apply puts the race on
+        // the player; commit does not do a first apply).
         Player fresh;
         fresh.gender = 0;
         chargen::CommitInput inFirst;
         inFirst.raceChanged = true;
         inFirst.raceFormID = 0x00000010;
         const chargen::CommitResult rf = chargen::commit(&npcMgr, fresh, inFirst);
-        record("commit class guard: first apply still runs when not live-applied",
-               rf.raceApplied && fresh.attributes.Strength == 1 &&
-                   fresh.maxHealth == 12.0f,
+        record("commit class guard: class==0x230E6 skips without race look",
+               !rf.raceApplied && fresh.raceFormID == 0x00000010 &&
+                   fresh.attributes.Strength == 40 && fresh.maxHealth == 80.0f,
                "applied=" + std::to_string(rf.raceApplied) + " str=" +
                    std::to_string(fresh.attributes.Strength));
+
+        // #016 initial apply: panel open applies the default race once; a
+        // reopen (player already has a race) must not re-apply and wipe edits.
+        Player opened;
+        opened.gender = 0;
+        const bool once =
+            chargen::applyInitialRaceOnOpen(&npcMgr, opened, 0x00000010);
+        opened.attributes.Strength = 77;
+        const bool again =
+            chargen::applyInitialRaceOnOpen(&npcMgr, opened, 0x00000010);
+        record("race initial: panel open applies default race once",
+               once && !again && opened.raceFormID == 0x00000010 &&
+                   opened.attributes.Strength == 77 &&
+                   opened.maxHealth == 12.0f,
+               "once=" + std::to_string(once) + " again=" +
+                   std::to_string(again) + " str=" +
+                   std::to_string(opened.attributes.Strength));
     }
 
     // --- handleClick transition engine (spec §6; pure logic) ---

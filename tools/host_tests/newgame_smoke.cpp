@@ -28,6 +28,7 @@
 
 #include "assets/esm_reader.h"
 #include "game/chargen_commit.h"
+#include "game/chargen_live_apply.h"
 #include "game/npc_manager.h"
 #include "game/player.h"
 #include "ui/race_sex_panel.h"
@@ -121,6 +122,10 @@ int main(int argc, char** argv) {
     }
 
     // --- Chargen session (mirrors the renderer's panel setup) ----------------
+    NpcManager npcMgr;
+    npcMgr.setESMManager(&esm);
+    Player player;  // default ctor = chargen base (player.h)
+
     RaceSexPanel panel;
     panel.init();
     panel.setSeed(kRandomSeed);          // deterministic Random
@@ -128,13 +133,18 @@ int main(int argc, char** argv) {
     panel.setCurrentRaceFormID(0);       // new game: no current race
     panel.setCurrentName("");
     panel.setPlayerName("SmokeHero");
+
+    // #016: Renderer::setChargenUi(Panel) applies the default race live when the
+    // panel opens and records it as the current race; the commit class guard
+    // (class == 0x230E6) then skips the race re-apply.
+    if (chargen::applyInitialRaceOnOpen(&npcMgr, player,
+                                        panel.selectedRaceFormID())) {
+        panel.setCurrentRaceFormID(player.raceFormID);
+    }
+
     panel.doRandom();                    // the Random button's "Yes" body
 
     // --- Commit (the SAME function the renderer's onCommit calls) -----------
-    NpcManager npcMgr;
-    npcMgr.setESMManager(&esm);
-
-    Player player;  // default ctor = chargen base (player.h)
     chargen::CommitInput in;
     in.raceChanged = panel.raceChanged();
     in.raceFormID = panel.selectedRaceFormID();

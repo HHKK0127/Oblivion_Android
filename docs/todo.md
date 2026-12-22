@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: b3284e596498a19ef9436c1c4fcd807d020c97d9 -->
+<!-- hash: 3dc042d28f57eb88f2c31136472e86674f859b95 -->
 
 ## todo
 
@@ -137,7 +137,6 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
-- [ ] `      #343` 【修正】スポーン NPC の待機アニメーションが再生されない（T ポーズ）
 
 ## in_progress
 
@@ -150,6 +149,9 @@
 - [ ] `      #341` 【修正・回帰】FaceGen 頭部が描画されない（ムアイク検体 / LT-3b・LT-3a 疑い）
   > 2026-12-21 #A切り分け・修正完了（local commit、master未merge）。原因: Renderer::render が loadNpcHeadPart(assets, part.spec, coeffs, part) と out.spec に別名引数を渡し、out = HeadPartRuntime{} のリセットで spec が空になり全head partが false。修正 d027239d: facegen_head.cpp で outリセット前に const HeadPartSpec specCopy = spec; をコピーし out.spec=specCopy。回帰テスト追加: facegen_sidecar_tests.cpp の aliased 呼出し（#341 head slot0 loads with aliased spec/out）。ホスト FaceGenSidecarTests 169/169 PASS（168→169）、precheck OK。SurfaceRebuildTests 1件FAILは既存タイミングフレーク（deferred max frame <=7.0ms、未変更ソース単体で5回中4回再現 7.21-9.98ms）として記録・ALL GREENと書かず。エミュレータ after APK md5 e7b1b0b5a30034c0b50126ac1df8b527: M'aiq facegen head headkhajiit.nif / renderNpcMeshes drawn=1 parts=13、teleportcell 10 2 で Khajiit/Imperial/Argonian の facegen head 4件・drawn=4 parts=49。証跡 docs/evidence/maiq/30_facegen_head_fix.md, 30_*_log.txt, 30_*_env.txt, 31_after_fix_maiq_head.png, 32_after_fix_cell10_heads.png（allowlist 396508eb）。注: d027239d に worktree hook の docs/todo.md 空exportが混入したが 129cfae1 で base へ復元（正味差分0）。commit: d027239d, cdeb6787, 396508eb, 129cfae1, 7ea8e59b。verifier APPROVE（2026-12-21）。merge/push は未承認。
 - [ ] `      #342` 【修正】DIAL/INFO 検索キー不一致と先頭 DIAL への誤フォールバック
+  > 2026-12-21 #342 (#B) 修正・検証完了（local commits、master未merge）。原因: loadDialoguesFromESM が DIAL FormID をキーにし、Renderer は NPC_ FormID で取得。openDialogueWithNearestNpc/AnyNpc が先頭 DIAL 0x0018D923 Wine を開く誤フォールバックを持ち、cmdTalk は成否無視で成功表示。修正 31bd8334: dialogue_ai_canon に NpcDialogueQueryContext/NpcDialogueConditionRuntime（GetIsID72, GetIsRace69, GetPCIsRace130, GetInFaction71, GetPCInFaction132, GetFactionRank73, GetStage58, GetStageDone59, GetQuestRunning56; 他は skip）と matchNpcDialogueCandidates（type0 DIAL の INFO 条件一致、0件は空）。DialogueManager::resolveDialogueForNpc が ESM の raceID/factions と QuestFlowController で調停し 0件なら nullptr。Renderer は openDialogueWithNpc で resolver を使用、openDialogueWithNearestNpc は範囲内NPC無しで false（AnyNpcフォールバック削除）、openDialogueWithAnyNpc は先頭DIALフォールバック削除、cmdTalk は bool を受けて失敗文表示。host DialogueAiTests 15/15 PASS（新規 npc_dialogue_candidate_query に NPC/種族/派閥/クエスト一致・不一致・unsupported・0件陰性対照）。SurfaceRebuildTests は既知タイミングフレークで ALL GREEN とは記載せず。emulator APK md5 8ddd83dff4023616f3fe6956f84aba55: 遠距離 talk は no NPC within 200 units で失敗・ダイアログなし、talk 1 は no dialogue for NPC 0x00000001 で失敗・ダイアログなし、M'aiq近傍は resolveDialogueForNpc matched=21 topics=20 greeting=M'aiq knows much... → Dialogue opened with NPC 0x000C47EC (20 topics) でダイアログ表示。証跡 docs/evidence/maiq/33_dialogue_query_fix.md, 33_*_log.txt, 33_*_env.txt, 33_*_host.txt, 34〜37 PNG（allowlist 669ba8ed）。範囲外: v1015 §4.1 quest group running gate / TCLF 前情報一致フィルタ未実装のため空条件 INFO の topic が候補に含まれる旨を証跡に明記。commit: 31bd8334, e5c99392, 669ba8ed。verifier APPROVE（2026-12-21）。
+- [ ] `      #343` 【修正】スポーン NPC の待機アニメーションが再生されない（T ポーズ）
+  > #343 実装・検証（未 merge/push、verifier レビュー依頼中） - commits: 8a5dc7ae (code), fcb91907 (evidence), de397332 (allowlist), branch 343-npc-idle - 実装: NpcAnimationRuntime（skeletonbeast 80 / skeleton 71 rest table、idle.kf 73 tracks、AnimController slot0 word 0x0000 requestPendingIdle、per-shape NiSkinData CPU skinning）を renderer NPC streaming ループで clone メッシュに適用。Rust nif-core/nif-ffi に shape-local skin 読みと BSplineComp De Boor sampling/validMask、nif_parser に BSplineComp サンプル + keyframeDataToClip 独立チャンネル補間（NonAccum 疎回転の identity 挿入修正）。 - 検証: cargo test --offline --workspace 217 passed/31 suites; nif C ABI all assertions passed; host runner 64 suites ALL GREEN（S343_NpcIdlePoseLoweredAndAdvances PASS: idle blocks=75 keyed=73 handLowered=44.51 poseDelta=1.49580）; emulator-5554 APK md5 50e6a43f4180d35ae011e566df79ee7f, logs seq=Idle time が 6s で wrap、38_after_fix_idle_pose_a.png / 39_after_fix_idle_pose_b.png。実機 G0011K0602760BPN は未使用。 - 未確認/範囲外: BSplineComp 評価は外部 NIF ツール慣例（De Boor cubic）で原典 RE 未確認（v1019 §5、原典一致は主張しない）。AI IDLE のみ slot 結線、WANDER/PATROL/COMBAT 未実装。FaceGen 補助パーツ（ears/mouth/teeth/eyes/tongue）は NiSkinData 無しで bind 位置のまま。 - 次: verifier 結果確認、merge/push は人間承認待ち。
 
 ## blocked
 

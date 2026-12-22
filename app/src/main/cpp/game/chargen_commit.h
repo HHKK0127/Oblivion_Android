@@ -34,8 +34,9 @@ struct CommitInput {
     uint8_t gender = 0;
     // #016 stage 1/3: the actor class the commit carries. Default is the
     // chargen base class (iClassCharactergenClass = 0x230E6, v752). Stage 3
-    // (v731) keeps the race re-apply off while the class is still this base
-    // and the race is already live-applied; a different class re-applies.
+    // (v731) skips the commit race re-apply while the class is still this base
+    // (the panel applies the race live at open and on every Race toggle); a
+    // different class re-applies. A Gender change still re-applies (V-664-2).
     uint32_t classFormID = kCharactergenClassFormID;
 };
 
