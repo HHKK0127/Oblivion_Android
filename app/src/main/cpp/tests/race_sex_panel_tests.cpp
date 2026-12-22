@@ -609,12 +609,12 @@ bool RaceSexPanelTests::runAllTests() {
         npcMgr.setESMManager(&esm);
 
         Player p;
-        chargen::CommitInput inRace;
-        inRace.raceChanged = true;
-        inRace.raceFormID = 0x00000010;
-        inRace.gender = 0;  // Male
-        chargen::commit(&npcMgr, p, inRace);
-        const bool maleRow = p.attributes.Strength == 1 && p.attributes.Luck == 8;
+        // #016: the panel applies the default race live when it opens, so the
+        // player already has the male row before the commit runs.
+        const bool initialMale = chargen::applyInitialRaceOnOpen(
+            &npcMgr, p, 0x00000010);
+        const bool maleRow = initialMale && p.attributes.Strength == 1 &&
+                             p.attributes.Luck == 8;
 
         chargen::CommitInput inSex;
         inSex.raceChanged = false;  // race unchanged: only Gender flips
@@ -640,12 +640,11 @@ bool RaceSexPanelTests::runAllTests() {
         npcMgr.setESMManager(&esm);
 
         Player p;
-        chargen::CommitInput inMale;
-        inMale.raceChanged = true;
-        inMale.raceFormID = 0x00000011;
-        inMale.gender = 0;  // Male -> maleHeight / maleWeight
-        chargen::commit(&npcMgr, p, inMale);
-        const bool maleOk = std::fabs(p.raceHeight - 1.10f) < 1e-5f &&
+        // #016: the panel opens on the default race and applies it live.
+        const bool initialMale = chargen::applyInitialRaceOnOpen(
+            &npcMgr, p, 0x00000011);
+        const bool maleOk = initialMale &&
+                            std::fabs(p.raceHeight - 1.10f) < 1e-5f &&
                             std::fabs(p.raceWeight - 1.20f) < 1e-5f;
 
         chargen::CommitInput inFemale;
@@ -774,6 +773,77 @@ bool RaceSexPanelTests::runAllTests() {
                "race=" + std::to_string(raceBefore) + "->" +
                    std::to_string(panel.selectedRaceFormID()) +
                    " n=" + std::to_string(before.size()));
+    }
+
+    // --- #016 stage 3: commit class guard (v731/v752) ---
+    {
+        oblivion::ESMManager esm;
+        std::vector<uint8_t> bytes = buildAttrRaceEsm(0x00000010);
+        esm.loadPluginFromMemory("classguard.esm", bytes.data(), bytes.size());
+        NpcManager npcMgr;
+        npcMgr.setESMManager(&esm);
+
+        // Stage 2b live apply already put the race on the player; the commit
+        // guard (class == iClassCharactergenClass 0x230E6) must skip a second
+        // apply so a slider/attribute edit survives the commit.
+        Player p;
+        p.gender = 0;
+        const bool live = chargen::applyRaceLiveOnChange(&npcMgr, p, 0, 0x00000010);
+        p.attributes.Strength = 77;
+        chargen::CommitInput in;
+        in.raceChanged = true;
+        in.raceFormID = 0x00000010;
+        in.name = "Guarded";
+        const chargen::CommitResult r = chargen::commit(&npcMgr, p, in);
+        record("commit class guard: class==0x230E6 skips re-apply of live-applied race",
+               live && !r.raceApplied && p.attributes.Strength == 77 &&
+                   p.raceFormID == 0x00000010 && p.name == "Guarded",
+               "live=" + std::to_string(live) + " applied=" +
+                   std::to_string(r.raceApplied) + " str=" +
+                   std::to_string(p.attributes.Strength));
+
+        // Any class other than the chargen base keeps the heavy re-apply.
+        chargen::CommitInput inClass = in;
+        inClass.classFormID = 0x00012345;
+        const chargen::CommitResult rc = chargen::commit(&npcMgr, p, inClass);
+        record("commit class guard: class != 0x230E6 re-applies the race",
+               rc.raceApplied && p.attributes.Strength == 1 &&
+                   p.classFormID == 0x00012345,
+               "applied=" + std::to_string(rc.raceApplied) + " str=" +
+                   std::to_string(p.attributes.Strength));
+
+        // The class guard compares only the class, never the race: a fresh
+        // player whose race was never applied still skips the commit re-apply
+        // while class == 0x230E6 (the panel's initial apply puts the race on
+        // the player; commit does not do a first apply).
+        Player fresh;
+        fresh.gender = 0;
+        chargen::CommitInput inFirst;
+        inFirst.raceChanged = true;
+        inFirst.raceFormID = 0x00000010;
+        const chargen::CommitResult rf = chargen::commit(&npcMgr, fresh, inFirst);
+        record("commit class guard: class==0x230E6 skips without race look",
+               !rf.raceApplied && fresh.raceFormID == 0x00000010 &&
+                   fresh.attributes.Strength == 40 && fresh.maxHealth == 80.0f,
+               "applied=" + std::to_string(rf.raceApplied) + " str=" +
+                   std::to_string(fresh.attributes.Strength));
+
+        // #016 initial apply: panel open applies the default race once; a
+        // reopen (player already has a race) must not re-apply and wipe edits.
+        Player opened;
+        opened.gender = 0;
+        const bool once =
+            chargen::applyInitialRaceOnOpen(&npcMgr, opened, 0x00000010);
+        opened.attributes.Strength = 77;
+        const bool again =
+            chargen::applyInitialRaceOnOpen(&npcMgr, opened, 0x00000010);
+        record("race initial: panel open applies default race once",
+               once && !again && opened.raceFormID == 0x00000010 &&
+                   opened.attributes.Strength == 77 &&
+                   opened.maxHealth == 12.0f,
+               "once=" + std::to_string(once) + " again=" +
+                   std::to_string(again) + " str=" +
+                   std::to_string(opened.attributes.Strength));
     }
 
     // --- handleClick transition engine (spec §6; pure logic) ---

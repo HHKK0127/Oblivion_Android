@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-21 (26) — #016 段3: commit の class guard（CharactergenClass 0x230E6）
+
+- **裁定**: commit の race 再適用を v731/v752 の class guard で gating する。skip 条件は `in.raceChanged && in.classFormID == 0x230E6 && previousRaceFormID == in.raceFormID`（stage 2b の live apply で同じ race が既に player に載っている時のみ skip）。`classFormID != 0x230E6`・first apply（Race トグル未操作で live apply 未実行）・gender-only（V-664-2）は従来どおり再適用。受入文「race は見ない」は原作どおりだが、既定 New Game 経路（`renderer.cpp:10868` / `newgame_smoke.cpp:128,139` が panel current race を `player->raceFormID`=0 で seed し、Race トグル未操作でも `raceChanged=true`・live apply 未実行）で race 属性が一切適用されなくなるため等値判定を残す（port 固有の意図的逸脱。tsumugi #016 description と `docs/evidence/016/stage3.md` に明記）。
+- **実装**: commit `677d6dd8`（master・local）。`chargen_commit.h`: `chargen::kCharactergenClassFormID = 0x230E6` 追加、`CommitInput::classFormID` 既定値を定数化。`chargen_commit.cpp`: class guard 追加（skip 時も `player.raceFormID` 書込は実施）。`race_sex_panel_tests.cpp`: 段3 host pin 3 件追加（`RaceSexPanelTests` 171 → 174）。
+- **検証**: host 62 suites ALL GREEN（`RaceSexPanelTests` 174/174、新規 3 pin PASS、V-664-2 gender-only pin 緑）。陰性対照（`alreadyLiveApplied` 除去）→ `RaceSexPanelTests` 173/174 で新規 skip pin のみ FAIL（同 run の `SurfaceRebuildTests` 24/25 FAIL は計測・sleep ベースの #313 suite で本差分をリンクせず、実装状態 run は 25/25）。verifier `APPROVE`（必須修正なし・非ブロッキング注記 2 点は `stage3.md` に反映）。`bash scripts/syntax_check_ui.sh` OK (8 device-only TU)、`python3 scripts/precheck.py` OK（Panel レーン WARN 1 のみ）、`git diff --check` exit 0。`run_smoke.sh` RC=0、`docs/evidence/golden/newgame-no-esm.json` と byte-identical（golden 不変）。
+- **未確認**: 実機受入は端末未接続（`#003` と同梱で段2b の `chargen race live apply:` とスライダー保持、段3 の commit 後 Endurance/HP で二重適用なしを確認）。v720 の `[player+0x184]`/`[player+0x1DC]` リセットは `Player` に対応フィールドが無く未実装。段4（class 選択）は未実装で `classFormID != 0x230E6` 枝は合成値のみ。local commit のみ・push は人間承認待ち。`#016` は `in_progress` のまま。
+- **次**: push 承認（今回の push は要承認）→ 端末復帰後に段2b/段3 の実機受入 → `#016` close → `#9`。
+
 ## 2026-12-20 (25) — #016 段2b: Race トグル変更時のみの live apply 配線
 
 - **裁定**: RaceSexPanel の Race トグルで選択 race が変わった時だけ `applyRaceToPlayer` を呼ぶ。発火は `RACE_TOGGLE_ID` のタップ経路に限定し、毎フレーム・スライダー操作・他トグルでは再適用しない（属性編集とスライダー値を保持）。race 変更時は v714（RACE ATTR 16 B = male/female 8 属性デルタ、level-1 HP = 2×Endurance）と v719（`[0xB37D00]` = `iClassCharactergenClass` = `0x230E6`、race formID 比較は確定負）を根拠に、段2a の `applyRaceToPlayer` で属性基礎値・skill・spell・HP・体格をフル上書きする。class guard（`classFormID == 0x230E6` で commit の再適用を skip）は段3として実機確認後に回す。

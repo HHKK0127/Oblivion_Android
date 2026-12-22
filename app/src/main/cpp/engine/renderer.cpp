@@ -4182,6 +4182,26 @@ void Renderer::seedChargenRaces() {
     raceSexPanel->setAvailableRaces(std::move(playable));
 }
 
+// #016: the original applies the initially displayed race live when the chargen
+// panel opens. Apply the panel's default race once (player with no race yet) so
+// the commit class guard (class == CharactergenClass 0x230E6) can skip the
+// commit re-apply without inspecting the race.
+void Renderer::applyInitialChargenRace() {
+    if (!raceSexPanel || !npcManager || !playerController) return;
+    if (!playerController->getPlayer()) return;
+    Player* player = playerController->getPlayer().get();
+    const uint32_t raceID = raceSexPanel->selectedRaceFormID();
+    if (!chargen::applyInitialRaceOnOpen(npcManager.get(), *player, raceID)) {
+        return;
+    }
+    raceSexPanel->setCurrentRaceFormID(player->raceFormID);
+    LOGI("chargen race initial apply: race=0x%08X str=%d end=%d "
+         "hp=%.0f/%.0f height=%.3f weight=%.3f",
+         player->raceFormID, player->attributes.Strength,
+         player->attributes.Endurance, player->health, player->maxHealth,
+         player->raceHeight, player->raceWeight);
+}
+
 // #288 LT-3a S2: chargen slider -> FaceGen coefficient input (v1012 §3).
 // The initial block is the selected RACE's FGGS/FGGA/FGTS (the chargen actor
 // has no NPC_ arrays yet); PNAM/UNAM (RACE+0xa0/+0xa4) are the Shape clamps.
@@ -4251,6 +4271,7 @@ void Renderer::onGameDataLoaded() {
     // when the panel opens instead.
     if (isPanelChargenActive() && !gameDataMissing_) {
         seedChargenRaces();
+        applyInitialChargenRace();
     }
 }
 
@@ -10911,6 +10932,8 @@ void Renderer::setChargenUi(ChargenUi ui) {
             // V-631-1b: seed the Gender toggle from the player (0=Male/1=Female).
             raceSexPanel->setGenderFemale(player->gender != 0);
         }
+        // #016: apply the default race live once when the panel opens.
+        applyInitialChargenRace();
         // #288 LT-3a S2: prepare the FaceGen input state (si.ctl + race block).
         ensureChargenFaceGenInput();
         if (textRenderer) {
