@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: b7671bc294cf8a53056d4316fce8ecaaccf6448a -->
+<!-- hash: 58b3bc8a0173fc5dab6b68bbca609b1b3de0542b -->
 
 ## todo
 
@@ -135,6 +135,8 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
+- [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
+  > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
 
 ## in_progress
 
@@ -339,6 +341,12 @@
   > 2026-12-22 解析結果を tmp/re/v1033_player_184_1dc.md に作成（precheck OK、未コミット）。FUN_0050D020: 0x50D1AC isClassSkill(0x51C090) が真のときだけ 0x50D1BA が [player+0x184]+=edi。0x50D201 が +0x184 を読み、旧値と異なり 0x50D20F cmp eax,0xa を満たすと 0x50D2B1 が byte [player+0x1DC]=1。リセットは chargen commit 0x5C28F0 (0x5C29F1/0x5C2A01) と ClassMenu Done 0x596A00 (0x596AF0/0x596AFF) の2系統。player-base 読み手: 0x50D201、0x5A6E34 (trait 0xFA1 を levelUpReady で 2.0/1.0)、0x5D7200 (guard 0xB3B72B==0 && 0xB14E88==0 で [0xB3A6D1]=1)、0x666DD5。port 最小要件: majorSkillAdvanceCount:uint32 + levelUpReady:uint8、isClassSkill ゲート増分、>=10 かつ旧値差分で ready=1、クラス確定/chargen commit で両方0。rollover(ApplyLevelUp の -=10 site) は未確定のため要裁定。
 - [x] `      #348` 【RE・中】v1029/v1030 の解析正典を commit（または本リポジトリ tmp/re/ へ移動）する
   > 2026-12-22 #348 対応: ユーザーの「コミットはまだいい」指示があるため commit はせず、本リポジトリ Oblivion_Android/tmp/re/_scratch/ に一時退避を作成した。v1029_bspline_eval.md sha256=a4c9e87d7f74ddccc6409879c42767de82022a7865e2239d2a21fb46f5bea9a4 (11.7K)、v1030_topic_resolve_gate.md sha256=0882ff41500debc70b122deda00a011d54a66a5ab3d2f4fb36fa30833cbff43e (13.9K)。worktree Oblivion_wt_341/tmp/re/ の元ファイルも維持。commit 可否は人間指示待ち。
+- [x] `      #349` 【RE・低】FUN_0050D020 / 0x662750 / 0x5222D0 の正式名・役割を確定する
+  > 2026-12-23 解析完了（v1034、commit 75fb4a23）。0x50D020 は script 関数 AdvancePCSkill/AdvSkill(0x10D4, entry 0xB0E9E0) と ModPCSkill/ModPCS(0x110F, entry 0xB0F318) の共通 impl。0x662750 は script table に無い内部関数で、GetIsClassDefault(0x4F83D0)/GetClassDefaultMatch(0x4F5880)/ShowClassMenu(0x505810) から呼ばれ CharactergenClass 時の既定クラスを算出（xOBSE wtfClass）。0x5222D0 も script table に無い内部関数で class→derived 属性・技能の初期値再計算（SetClass 0x50C6E0, RaceSex, ClassMenu Done, chargen commit から呼出）。
+- [x] `      #350` 【RE・低】FUN_00407AE0 の switch case 10 に対応するデバッグ表示コマンド・ページ名を確定する
+  > 2026-12-23 解析完了（v1034、commit 75fb4a23）。FUN_00407AE0 はメインループ 0x40DEFC から呼ばれるデバッグテキスト HUD、ページ選択は INI iDebugText:Display (0xB02E0C, 既定2)。sdt (SetDebugText, 0x0166, 0x5081F0) が 0xB02E0C を書き、TDT (ToggleDebugText, 0x010E, 0x501000) は 0x57C200 経由で menu+0x50 をトグル。case 10 は 0x40A94B call 0x666BB0 で PLAYER CHARACTER / Skill Usage ページ（Major Skills Advanced: %d/%d, Ready to Level Up）。DAT_00B3BD9A (tds) が立つと HUD は早期 return。
+- [x] `      #351` 【RE・低】[player+0x654] (xOBSE unk654) の読み手・用途・保存形式を確定する
+  > 2026-12-23 解析完了（v1034、commit 75fb4a23）。[player+0x654] は xOBSE unk654 の TESClass*。ctor 0x66A94D で 0 初期化、ClassMenu wizard confirm 0x5973FD が [ClassMenu+0x3C] を保存（その後 [ClassMenu+0x3C] は iPlayerCustomClass form 0xB37C88 の [ClassMenu+0x40] に置換）。StatsMenu FUN_005DBBD0 の 0x5DC128 が、現在クラス == 0x4473A0(iPlayerCustomClass) のとき [player+0x654] をクラスアイコン参照として読む（v1032 の read 0 件を訂正）。PlayerCharacter save FUN_00661540 の 0x662287 と load 0x666475 が Version>=0x45 で formID を保存/復元。
 
 ## archived
 
