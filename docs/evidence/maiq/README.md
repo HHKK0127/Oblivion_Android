@@ -117,3 +117,4 @@
 - 併せて `keyframeDataToClip` の疎な回転キー（`Bip01 NonAccum` rotation 124 / translation 181）で identity を挿入していた問題と、`NiBSplineCompTransformInterpolator` 未評価（compact カーブの De Boor サンプル + `validMask`）を修正。
 - 詳細は `38_idle_animation_fix.md`、ログ `38_idle_animation_fix_log.txt`、環境 `38_idle_animation_fix_env.txt`、最終 after 画像 `40_final_idle_pose_a.png` / `41_final_idle_pose_b.png`（参考: 初回ビルド `38`/`39`）を参照（待機で腕が下り、ログは `seq=Idle time=...` が 6 秒で wrap）。
 - `40_final_idle_pose_a.png` の頭部描画は `#341` の `d027239d`（`loadNpcHeadPart` の spec コピー修正）で解消済みであり、`#343` の idle 修正によるものではない（`#343` は T ポーズ→待機姿勢の修正）。
+- CI 赤は artifact quota 由来（`Android CI` run `51008573435` の upload 失敗）。artifact の保持期間短縮（14→1/2 日）で quota を抑えた。成功時アップロードは維持し、Release と PR smoke の依存を壊さない。

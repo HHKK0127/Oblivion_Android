@@ -124,7 +124,7 @@ jobs:
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+          retention-days: 1
   host-tests:
     name: Native C++ host tests
     runs-on: ubuntu-latest
@@ -224,7 +224,7 @@ jobs:
         with:
           name: newgame-smoke-json
           path: ${{ runner.temp }}/out1.json
-          retention-days: 14
+          retention-days: 2
 
       - name: Compare against the golden
         shell: bash
@@ -398,4 +398,4 @@ jobs:
             artifacts/smoke-newgame.png
             artifacts/smoke-newgame.log
             artifacts/smoke-newgame.diff.png
-          retention-days: 14
+          retention-days: 2
