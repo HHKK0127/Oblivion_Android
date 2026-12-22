@@ -2,6 +2,7 @@
 #include "npc_skeleton_data.h"
 #include <queue>
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <android/log.h>
 
@@ -9,6 +10,45 @@
 #undef LOGD
 #define LOG_TAG "Skeleton"
 #define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
+
+namespace {
+
+glm::quat rotationFromLocalMatrix(const glm::mat4& m) {
+    // custom glm stores column c at m[c]; recover row-major R(row, col).
+    const float r00 = m[0][0], r01 = m[1][0], r02 = m[2][0];
+    const float r10 = m[0][1], r11 = m[1][1], r12 = m[2][1];
+    const float r20 = m[0][2], r21 = m[1][2], r22 = m[2][2];
+    const float trace = r00 + r11 + r22;
+    glm::quat q;
+    if (trace > 0.0f) {
+        const float s = std::sqrt(trace + 1.0f) * 2.0f;
+        q.w = 0.25f * s;
+        q.x = (r21 - r12) / s;
+        q.y = (r02 - r20) / s;
+        q.z = (r10 - r01) / s;
+    } else if (r00 > r11 && r00 > r22) {
+        const float s = std::sqrt(1.0f + r00 - r11 - r22) * 2.0f;
+        q.w = (r21 - r12) / s;
+        q.x = 0.25f * s;
+        q.y = (r01 + r10) / s;
+        q.z = (r02 + r20) / s;
+    } else if (r11 > r22) {
+        const float s = std::sqrt(1.0f + r11 - r00 - r22) * 2.0f;
+        q.w = (r02 - r20) / s;
+        q.x = (r01 + r10) / s;
+        q.y = 0.25f * s;
+        q.z = (r12 + r21) / s;
+    } else {
+        const float s = std::sqrt(1.0f + r22 - r00 - r11) * 2.0f;
+        q.w = (r10 - r01) / s;
+        q.x = (r02 + r20) / s;
+        q.y = (r12 + r21) / s;
+        q.z = 0.25f * s;
+    }
+    return q;
+}
+
+}  // namespace
 
 glm::mat4 Skeleton::localToMatrix(const NIFTransform& t) const {
     glm::mat4 m;
@@ -50,6 +90,11 @@ bool Skeleton::buildFromNIF(const std::vector<NIFNode>& nodes,
         bone.worldTransform = glm::mat4();
         bone.inverseBindMatrix = glm::inverse(bone.localTransform);
         bone.skinningMatrix = glm::mat4();
+        bone.bindLocalTranslation = glm::vec3(bone.localTransform[3][0],
+                                              bone.localTransform[3][1],
+                                              bone.localTransform[3][2]);
+        bone.bindLocalRotation = rotationFromLocalMatrix(bone.localTransform);
+        bone.bindLocalScale = skinData.boneData[i].skinTransform.scale;
         bone.parentIndex = -1;
         bone.firstChildIndex = -1;
         bone.childCount = 0;
@@ -114,6 +159,11 @@ bool Skeleton::buildFromNodeDefs(const NpcSkeletonNodeDef* defs, int count) {
         m[3][1] = defs[i].translation[1];
         m[3][2] = defs[i].translation[2];
         bone.localTransform = m;
+        bone.bindLocalTranslation = glm::vec3(defs[i].translation[0],
+                                              defs[i].translation[1],
+                                              defs[i].translation[2]);
+        bone.bindLocalRotation = rotationFromLocalMatrix(m);
+        bone.bindLocalScale = defs[i].scale;
         nameToIndex[bone.name] = i;
         if (bone.parentIndex < 0) rootIndices.push_back(i);
     }

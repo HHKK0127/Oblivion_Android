@@ -16,6 +16,10 @@ struct Bone {
     glm::mat4 worldTransform;       // root-relative
     glm::mat4 inverseBindMatrix;    // (bind pose world)^-1
     glm::mat4 skinningMatrix;       // world × inverseBind
+    // Rest local TRS (used when a sampled clip omits a channel).
+    glm::vec3 bindLocalTranslation;
+    glm::quat bindLocalRotation;
+    float bindLocalScale = 1.0f;
 };
 
 struct NpcSkeletonNodeDef;

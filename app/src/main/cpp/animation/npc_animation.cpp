@@ -5,11 +5,11 @@
 //     npc_skeleton_data.h (names, parents, local TRS).
 //   - Each body-part NIF carries one NiSkinInstance / NiSkinData per
 //     NiTriShape; weights are read per shape so multi-shape parts animate.
-//   - The companion idle.kf is parsed by NIFParser::parseKFData and placed at
-//     AnimController slot 0 through requestPendingIdle (packed Idle word 0).
-//     NiBSplineCompTransformInterpolator blocks remain unevaluated (v1019);
-//     the linear/static tracks drive forearms, hands, fingers, UpperArmTwist
-//     and NonAccum.
+//   - The companion idle.kf is parsed by NIFParser::parseKFData (compact
+//     BSplineComp tracks sampled into keyframes with validMask; omitted
+//     channels fall back to the skeleton rest in AnimationPlayer::sampleTrack)
+//     and placed at AnimController slot 0 through requestPendingIdle (packed
+//     Idle word 0).
 
 #include "npc_animation.h"
 #include "npc_skeleton_data.h"
@@ -246,24 +246,6 @@ bool NpcAnimationRuntime::loadIdleAnimation(
         return false;
     }
     NIFControllerSequence& idleSeq = sequences_.front();
-    // Compact B-spline tracks may omit a translation channel (sentinel static
-    // value); the bone then keeps its skeleton rest translation for those keys.
-    for (auto& cb : idleSeq.controlledBlocks) {
-        if (cb.clip.keyframes.empty()) continue;
-        const int boneIndex = skeleton_.getBoneIndex(cb.targetName);
-        if (boneIndex < 0) continue;
-        const glm::mat4& rest = skeleton_.getBone(boneIndex).localTransform;
-        for (auto& kf : cb.clip.keyframes) {
-            if ((kf.validMask & 1u) == 0) {
-                kf.translation = NIFVector3(rest[3][0], rest[3][1], rest[3][2]);
-            }
-            if ((kf.validMask & 2u) == 0) {
-                kf.rotation = NIFVector4(0.0f, 0.0f, 0.0f, 1.0f);
-            }
-            if ((kf.validMask & 4u) == 0) kf.scale = 1.0f;
-            kf.validMask = 0x07;
-        }
-    }
 
     player_.initialize(&skeleton_, &sequences_);
     const AnimGroupCompileResult compiled =

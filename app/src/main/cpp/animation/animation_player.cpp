@@ -191,59 +191,72 @@ int AnimationPlayer::findKeyIndex(const std::vector<NIFKeyframe>& keys, float ti
 
 void AnimationPlayer::sampleTrack(const BoneTrack& track, float time,
                                     glm::vec3& outPos, glm::quat& outRot,
-                                    float& outScale) const {
+                                    float& outScale, uint8_t& outValidMask) const {
+    outPos = glm::vec3(0.0f, 0.0f, 0.0f);
+    outRot = glm::quat();
+    outScale = 1.0f;
+    outValidMask = 0x07;
     if (!track.keyframes || track.keyframes->empty()) {
-        outPos = glm::vec3(0, 0, 0);
-        outRot = glm::quat();
-        outScale = 1.0f;
         return;
     }
 
     const auto& keys = *track.keyframes;
+    uint8_t mask = 0x07;
 
     if (keys.size() == 1) {
+        mask = keys[0].validMask;
         outPos = glm::vec3(keys[0].translation.x, keys[0].translation.y,
                            keys[0].translation.z);
         outRot = glm::quat(keys[0].rotation.x, keys[0].rotation.y,
                            keys[0].rotation.z, keys[0].rotation.w);
         outScale = keys[0].scale;
-        return;
+    } else {
+        int idx = findKeyIndex(keys, time);
+        int nextIdx = std::min(idx + 1, static_cast<int>(keys.size()) - 1);
+
+        if (idx == nextIdx) {
+            mask = keys[idx].validMask;
+            outPos = glm::vec3(keys[idx].translation.x, keys[idx].translation.y,
+                               keys[idx].translation.z);
+            outRot = glm::quat(keys[idx].rotation.x, keys[idx].rotation.y,
+                               keys[idx].rotation.z, keys[idx].rotation.w);
+            outScale = keys[idx].scale;
+        } else {
+            mask = keys[idx].validMask & keys[nextIdx].validMask;
+            // Compute interpolation factor
+            float t0 = keys[idx].time;
+            float t1 = keys[nextIdx].time;
+            float t = (t1 > t0) ? (time - t0) / (t1 - t0) : 0.0f;
+            t = std::max(0.0f, std::min(1.0f, t));
+
+            // Linear interpolation for position
+            const auto& p0 = keys[idx].translation;
+            const auto& p1 = keys[nextIdx].translation;
+            outPos = glm::vec3(p0.x + (p1.x - p0.x) * t,
+                               p0.y + (p1.y - p0.y) * t,
+                               p0.z + (p1.z - p0.z) * t);
+
+            // Slerp for rotation
+            glm::quat q0(keys[idx].rotation.x, keys[idx].rotation.y,
+                          keys[idx].rotation.z, keys[idx].rotation.w);
+            glm::quat q1(keys[nextIdx].rotation.x, keys[nextIdx].rotation.y,
+                          keys[nextIdx].rotation.z, keys[nextIdx].rotation.w);
+            outRot = glm::slerp(q0, q1, t);
+
+            // Linear interpolation for scale
+            outScale = keys[idx].scale + (keys[nextIdx].scale - keys[idx].scale) * t;
+        }
     }
 
-    int idx = findKeyIndex(keys, time);
-    int nextIdx = std::min(idx + 1, static_cast<int>(keys.size()) - 1);
-
-    if (idx == nextIdx) {
-        outPos = glm::vec3(keys[idx].translation.x, keys[idx].translation.y,
-                           keys[idx].translation.z);
-        outRot = glm::quat(keys[idx].rotation.x, keys[idx].rotation.y,
-                           keys[idx].rotation.z, keys[idx].rotation.w);
-        outScale = keys[idx].scale;
+    outValidMask = mask;
+    if (!skeleton || track.boneIndex < 0 ||
+        track.boneIndex >= skeleton->getBoneCount()) {
         return;
     }
-
-    // Compute interpolation factor
-    float t0 = keys[idx].time;
-    float t1 = keys[nextIdx].time;
-    float t = (t1 > t0) ? (time - t0) / (t1 - t0) : 0.0f;
-    t = std::max(0.0f, std::min(1.0f, t));
-
-    // Linear interpolation for position
-    const auto& p0 = keys[idx].translation;
-    const auto& p1 = keys[nextIdx].translation;
-    outPos = glm::vec3(p0.x + (p1.x - p0.x) * t,
-                       p0.y + (p1.y - p0.y) * t,
-                       p0.z + (p1.z - p0.z) * t);
-
-    // Slerp for rotation
-    glm::quat q0(keys[idx].rotation.x, keys[idx].rotation.y,
-                  keys[idx].rotation.z, keys[idx].rotation.w);
-    glm::quat q1(keys[nextIdx].rotation.x, keys[nextIdx].rotation.y,
-                  keys[nextIdx].rotation.z, keys[nextIdx].rotation.w);
-    outRot = glm::slerp(q0, q1, t);
-
-    // Linear interpolation for scale
-    outScale = keys[idx].scale + (keys[nextIdx].scale - keys[idx].scale) * t;
+    const Bone& bone = skeleton->getBone(track.boneIndex);
+    if ((mask & 1u) == 0) outPos = bone.bindLocalTranslation;
+    if ((mask & 2u) == 0) outRot = bone.bindLocalRotation;
+    if ((mask & 4u) == 0) outScale = bone.bindLocalScale;
 }
 
 void AnimationPlayer::emitTextKeys(SequenceState& state,
@@ -374,7 +387,8 @@ void AnimationPlayer::applyBlendedPose() {
             glm::vec3 pos;
             glm::quat rot;
             float scale;
-            sampleTrack(source.track, evalTime, pos, rot, scale);
+            uint8_t validMask = 0x07;
+            sampleTrack(source.track, evalTime, pos, rot, scale, validMask);
             BlendTransformSample sample;
             sample.translation = pos;
             sample.rotation = rot;
