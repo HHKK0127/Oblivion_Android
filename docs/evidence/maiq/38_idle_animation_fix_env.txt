@@ -15,17 +15,18 @@ rotation=0 accelerometer=0
 == data ==
 sdcard_OblivionData_count=18
 files_data_count=18
-pid=18996
+pid=27485
 == package ==
-path=/data/app/~~Jx9HjPnoW6V-VlHrtdqusQ==/com.example.oblivion-vsaOYq-0EgSLfti0CpNEZQ==/base.apk
-50e6a43f4180d35ae011e566df79ee7f  /data/app/~~Jx9HjPnoW6V-VlHrtdqusQ==/com.example.oblivion-vsaOYq-0EgSLfti0CpNEZQ==/base.apk
-== built apk ==
-141921880 /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
-50e6a43f4180d35ae011e566df79ee7f  /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
-0669396c09dba764cdde440d32437f4c8a5261c6537bcf37a4d59869468752b7  /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+path=/data/app/~~V3co2QnKzj0kNydI94bjqA==/com.example.oblivion-IVLE-T9m16_j-Tsk4N40dQ==/base.apk
+34fa201aeeb0cc80105ec5d6d74f8cfe  /data/app/~~V3co2QnKzj0kNydI94bjqA==/com.example.oblivion-IVLE-T9m16_j-Tsk4N40dQ==/base.apk
+== built apk (final) ==
+141922736 /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+34fa201aeeb0cc80105ec5d6d74f8cfe  /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+a51af14a3296ac621b75f826d7f6ea2be96a72b962e6fa32ed6a3ec7ad61a489  /mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
 == build logs ==
 /tmp/opencode/build343b.log:BUILD SUCCESSFUL in 7m 14s
 /tmp/opencode/build343c.log:BUILD SUCCESSFUL in 14s
+/tmp/opencode/build343d.log:BUILD SUCCESSFUL in 6m 5s
 == images ==
-/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/38_after_fix_idle_pose_a.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced
-/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/39_after_fix_idle_pose_b.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced
+/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/40_final_idle_pose_a.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced
+/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/docs/evidence/maiq/41_final_idle_pose_b.png: PNG image data, 1920 x 1200, 8-bit/color RGBA, non-interlaced

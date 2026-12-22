@@ -115,4 +115,4 @@
 
 - `NpcAnimationRuntime` を追加し、スポーン NPC の body/head パーツを骨格 rest・`skeletonbeast.nif` 80 ノード（human 71 ノード）で CPU スキニングし、`meshes/characters/_male/idle.kf` を `AnimController` の Idle slot 0（word `0x0000`）+ `AnimationPlayer` で再生するようにした。
 - 併せて `keyframeDataToClip` の疎な回転キー（`Bip01 NonAccum` rotation 124 / translation 181）で identity を挿入していた問題と、`NiBSplineCompTransformInterpolator` 未評価（compact カーブの De Boor サンプル + `validMask`）を修正。
-- 詳細は `38_idle_animation_fix.md`、ログ `38_idle_animation_fix_log.txt`、環境 `38_idle_animation_fix_env.txt`、after 画像 `38_after_fix_idle_pose_a.png` / `39_after_fix_idle_pose_b.png` を参照（待機で腕が下り、ログは `seq=Idle time=...` が 6 秒で wrap）。
+- 詳細は `38_idle_animation_fix.md`、ログ `38_idle_animation_fix_log.txt`、環境 `38_idle_animation_fix_env.txt`、最終 after 画像 `40_final_idle_pose_a.png` / `41_final_idle_pose_b.png`（参考: 初回ビルド `38`/`39`）を参照（待機で腕が下り、ログは `seq=Idle time=...` が 6 秒で wrap）。

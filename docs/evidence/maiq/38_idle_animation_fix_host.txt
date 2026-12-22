@@ -1,13 +1,13 @@
-== cargo test --offline --workspace (rust/ 2026-12-21) ==
+== cargo test --offline --workspace (rust/) ==
 217 passed (31 suites, 0 failed) [new: geometry_skin_reads_follow_each_shapes_own_block, bspline_comp_idle_keys_decode_to_unit_quaternions]
 
 == nif-ffi C ABI check ==
 nif-ffi C ABI check: all assertions passed
 
-== host runner (OBLIVION_DATA_DIR real Data, OBLIVION_HOST_JOBS=6) ==
-passed suites: 64 (0 failed, 0 inconclusive)
+== host runner (OBLIVION_DATA_DIR real Data, OBLIVION_HOST_JOBS=6; final 8539c1a6 code) ==
+passed suites: 64 (0 failed, 0 inconclusive; HOST RUNNER: ALL GREEN)
 --- SUITE RESULT: AnimationU1Tests PASSED ---
-[PASS] S343_NpcIdlePoseLoweredAndAdvances (1.81 ms) idle blocks=75 keyed=73 handLowered=44.51 poseDelta=1.49580
+[PASS] S343_NpcIdlePoseLoweredAndAdvances (1.58 ms) idle blocks=75 keyed=73 handLowered=44.51 poseDelta=1.49580 twistRestDelta=0.00000
 --- SUITE RESULT: AnimationS234Tests PASSED ---
 --- SUITE RESULT: SurfaceRebuildTests PASSED ---
 === HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===

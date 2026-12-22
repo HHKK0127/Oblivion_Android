@@ -1,83 +1,64 @@
-== NpcAnim / Console / Renderer (12-21 10:15:31..10:16:29) ==
-12-21 10:15:31.676 I/ConsoleInputBridge(18996): Console command: moverel 131100 10937
-12-21 10:15:32.083 I/Renderer(18996): NPC 1002 bind-pose parts: 5/5 loaded from 5 paths
-12-21 10:15:32.103 I/NpcAnim (18996): npc=1002 idle ready model=meshes/characters/_male/skeletonbeast.nif skeleton=skeletonbeast bones=80 kf=meshes/characters/_male/idle.kf bytes=25817 seq=Idle blocks=75 stop=6.000 word=0x0000 slot=0 seqIndex=0
-12-21 10:15:32.105 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/headkhajiit.nif: verts=1501 shapes=1 weighted=1501 unweightedShapes=0 bones=5
-12-21 10:15:32.111 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/earskhajiit.nif: verts=594 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.112 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/khajiitmouth.nif: verts=171 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.114 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/khajiitteethlower.nif: verts=198 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.121 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/khajiitteethupper.nif: verts=195 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.125 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/khajiittongue.nif: verts=50 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.129 I/NpcAnim (18996): npc=1002 part meshes/characters/imperial/eyelefthuman.nif: verts=186 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.133 I/NpcAnim (18996): npc=1002 part meshes/characters/imperial/eyerighthuman.nif: verts=186 shapes=1 weighted=0 unweightedShapes=1 bones=0
-12-21 10:15:32.137 I/NpcAnim (18996): npc=1002 part meshes/characters/_male/upperbody.nif: verts=885 shapes=2 weighted=885 unweightedShapes=0 bones=25
-12-21 10:15:32.143 I/NpcAnim (18996): npc=1002 part meshes/characters/_male/lowerbody.nif: verts=760 shapes=2 weighted=760 unweightedShapes=0 bones=11
-12-21 10:15:32.148 I/NpcAnim (18996): npc=1002 part meshes/characters/_male/hand.nif: verts=1646 shapes=1 weighted=1646 unweightedShapes=0 bones=36
-12-21 10:15:32.154 I/NpcAnim (18996): npc=1002 part meshes/characters/_male/foot.nif: verts=440 shapes=1 weighted=440 unweightedShapes=0 bones=6
-12-21 10:15:32.158 I/NpcAnim (18996): npc=1002 part meshes/characters/khajiit/khajiittail.nif: verts=145 shapes=1 weighted=145 unweightedShapes=0 bones=9
-12-21 10:15:32.158 I/NpcAnim (18996): npc=1002 ready parts=6 totalVerts=5377
-12-21 10:15:32.158 I/Renderer(18996): NPC 1002 idle animation runtime attached parts=13 slot=0
-12-21 10:15:32.158 I/NpcAnim (18996): npc=1002 aiState=IDLE slot=0 group=0x0000 slotSeq=0
-12-21 10:15:34.106 I/NpcAnim (18996): npc=1002 seq=Idle time=1.071 frame=14 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2484
-12-21 10:15:35.229 I/NpcAnim (18996): npc=1002 seq=Idle time=2.098 frame=27 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2592
-12-21 10:15:36.314 I/NpcAnim (18996): npc=1002 seq=Idle time=3.188 frame=41 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3630
-12-21 10:15:37.385 I/NpcAnim (18996): npc=1002 seq=Idle time=4.257 frame=56 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2527
-12-21 10:15:38.446 I/NpcAnim (18996): npc=1002 seq=Idle time=5.295 frame=70 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3167
-12-21 10:15:39.489 I/NpcAnim (18996): npc=1002 seq=Idle time=0.317 frame=83 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3618
-12-21 10:15:40.530 I/NpcAnim (18996): npc=1002 seq=Idle time=1.336 frame=101 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2274
-12-21 10:15:41.744 I/NpcAnim (18996): npc=1002 seq=Idle time=2.426 frame=114 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3082
-12-21 10:15:42.745 I/NpcAnim (18996): npc=1002 seq=Idle time=3.436 frame=127 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3643
-12-21 10:15:43.800 I/NpcAnim (18996): npc=1002 seq=Idle time=4.441 frame=141 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2541
-12-21 10:15:44.880 I/NpcAnim (18996): npc=1002 seq=Idle time=5.500 frame=155 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3459
-12-21 10:15:46.011 I/NpcAnim (18996): npc=1002 seq=Idle time=0.534 frame=169 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3313
-12-21 10:15:46.507 I/ConsoleInputBridge(18996): Console command: moverel -250 0
-12-21 10:15:47.083 I/NpcAnim (18996): npc=1002 seq=Idle time=1.561 frame=183 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2360
-12-21 10:15:48.145 I/NpcAnim (18996): npc=1002 seq=Idle time=2.577 frame=198 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3292
-12-21 10:15:49.256 I/NpcAnim (18996): npc=1002 seq=Idle time=3.641 frame=211 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3416
-12-21 10:15:50.259 I/NpcAnim (18996): npc=1002 seq=Idle time=4.673 frame=226 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2538
-12-21 10:15:51.310 I/NpcAnim (18996): npc=1002 seq=Idle time=5.693 frame=243 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3702
-12-21 10:15:52.770 I/NpcAnim (18996): npc=1002 seq=Idle time=0.751 frame=256 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2944
-12-21 10:15:53.834 I/NpcAnim (18996): npc=1002 seq=Idle time=1.798 frame=269 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2289
-12-21 10:15:54.882 I/NpcAnim (18996): npc=1002 seq=Idle time=2.826 frame=285 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3598
-12-21 10:15:55.939 I/NpcAnim (18996): npc=1002 seq=Idle time=3.882 frame=304 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3021
-12-21 10:15:56.963 I/NpcAnim (18996): npc=1002 seq=Idle time=4.919 frame=317 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2617
-12-21 10:15:57.250 I/ConsoleInputBridge(18996): Console command: moverel 0 -300
-12-21 10:15:58.087 I/NpcAnim (18996): npc=1002 seq=Idle time=5.966 frame=331 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4030
-12-21 10:15:59.138 I/NpcAnim (18996): npc=1002 seq=Idle time=0.986 frame=345 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2592
-12-21 10:16:00.208 I/NpcAnim (18996): npc=1002 seq=Idle time=2.009 frame=358 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2497
-12-21 10:16:01.223 I/NpcAnim (18996): npc=1002 seq=Idle time=3.014 frame=372 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3710
-12-21 10:16:02.315 I/NpcAnim (18996): npc=1002 seq=Idle time=4.083 frame=390 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2707
-12-21 10:16:03.823 I/NpcAnim (18996): npc=1002 seq=Idle time=5.155 frame=404 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2947
-12-21 10:16:04.864 I/NpcAnim (18996): npc=1002 seq=Idle time=0.206 frame=421 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3745
-12-21 10:16:05.926 I/NpcAnim (18996): npc=1002 seq=Idle time=1.256 frame=439 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2301
-12-21 10:16:07.156 I/NpcAnim (18996): npc=1002 seq=Idle time=2.327 frame=455 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2927
-12-21 10:16:08.095 I/ConsoleInputBridge(18996): Console command: moverel 180 170
-12-21 10:16:08.131 I/NpcAnim (18996): npc=1002 seq=Idle time=3.335 frame=472 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3687
-12-21 10:16:09.164 I/NpcAnim (18996): npc=1002 seq=Idle time=4.338 frame=487 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2478
-12-21 10:16:10.213 I/NpcAnim (18996): npc=1002 seq=Idle time=5.387 frame=503 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3302
-12-21 10:16:12.706 I/NpcAnim (18996): npc=1002 seq=Idle time=0.401 frame=514 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3508
-12-21 10:16:13.920 I/NpcAnim (18996): npc=1002 seq=Idle time=1.436 frame=525 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2298
-12-21 10:16:15.010 I/NpcAnim (18996): npc=1002 seq=Idle time=2.468 frame=536 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3143
-12-21 10:16:16.457 I/NpcAnim (18996): npc=1002 seq=Idle time=3.530 frame=547 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3554
-12-21 10:16:17.602 I/NpcAnim (18996): npc=1002 seq=Idle time=4.564 frame=558 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2572
-12-21 10:16:18.680 I/NpcAnim (18996): npc=1002 seq=Idle time=5.598 frame=570 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3590
-12-21 10:16:19.733 I/NpcAnim (18996): npc=1002 seq=Idle time=0.633 frame=583 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3150
-12-21 10:16:20.741 I/NpcAnim (18996): npc=1002 seq=Idle time=1.649 frame=597 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2336
-12-21 10:16:21.867 I/NpcAnim (18996): npc=1002 seq=Idle time=2.693 frame=609 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3447
-12-21 10:16:22.960 I/NpcAnim (18996): npc=1002 seq=Idle time=3.767 frame=621 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3221
-12-21 10:16:24.091 I/NpcAnim (18996): npc=1002 seq=Idle time=4.784 frame=633 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2518
-12-21 10:16:25.362 I/NpcAnim (18996): npc=1002 seq=Idle time=5.784 frame=643 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3786
-12-21 10:16:26.573 I/NpcAnim (18996): npc=1002 seq=Idle time=0.784 frame=653 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2887
-12-21 10:16:27.847 I/NpcAnim (18996): npc=1002 seq=Idle time=1.857 frame=664 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2335
+== final run log excerpt (APK md5 34fa201aeeb0cc80105ec5d6d74f8cfe, emulator-5554) ==
+12-22 06:29:02.992 I/ConsoleInputBridge(27485): Console command: moverel 131100 10937
+12-22 06:29:13.468 I/Renderer(27485): NPC 1002 bind-pose parts: 5/5 loaded from 5 paths
+12-22 06:29:14.112 I/NpcAnim (27485): npc=1002 idle ready model=meshes/characters/_male/skeletonbeast.nif skeleton=skeletonbeast bones=80 kf=meshes/characters/_male/idle.kf bytes=25817 seq=Idle blocks=75 stop=6.000 word=0x0000 slot=0 seqIndex=0
+12-22 06:29:14.258 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/headkhajiit.nif: verts=1501 shapes=1 weighted=1501 unweightedShapes=0 bones=5
+12-22 06:29:14.356 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/earskhajiit.nif: verts=594 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.512 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/khajiitmouth.nif: verts=171 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.562 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/khajiitteethlower.nif: verts=198 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.604 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/khajiitteethupper.nif: verts=195 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.619 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/khajiittongue.nif: verts=50 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.663 I/NpcAnim (27485): npc=1002 part meshes/characters/imperial/eyelefthuman.nif: verts=186 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.666 I/NpcAnim (27485): npc=1002 part meshes/characters/imperial/eyerighthuman.nif: verts=186 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-22 06:29:14.710 I/NpcAnim (27485): npc=1002 part meshes/characters/_male/upperbody.nif: verts=885 shapes=2 weighted=885 unweightedShapes=0 bones=25
+12-22 06:29:14.743 I/NpcAnim (27485): npc=1002 part meshes/characters/_male/lowerbody.nif: verts=760 shapes=2 weighted=760 unweightedShapes=0 bones=11
+12-22 06:29:14.798 I/NpcAnim (27485): npc=1002 part meshes/characters/_male/hand.nif: verts=1646 shapes=1 weighted=1646 unweightedShapes=0 bones=36
+12-22 06:29:14.808 I/NpcAnim (27485): npc=1002 part meshes/characters/_male/foot.nif: verts=440 shapes=1 weighted=440 unweightedShapes=0 bones=6
+12-22 06:29:14.817 I/NpcAnim (27485): npc=1002 part meshes/characters/khajiit/khajiittail.nif: verts=145 shapes=1 weighted=145 unweightedShapes=0 bones=9
+12-22 06:29:14.828 I/NpcAnim (27485): npc=1002 ready parts=6 totalVerts=5377
+12-22 06:29:14.828 I/Renderer(27485): NPC 1002 idle animation runtime attached parts=13 slot=0
+12-22 06:29:14.867 I/NpcAnim (27485): npc=1002 aiState=IDLE slot=0 group=0x0000 slotSeq=0
+12-22 06:29:15.018 I/Renderer(27485): renderNpcMeshes: candidates=163 drawn=1 parts=13 egt_tex_parts=2 fallback_tex_parts=6
+12-22 06:29:38.614 I/ConsoleInputBridge(27485): Console command: moverel -250 0
 
-== AnimPlayer sample (12-21 10:15:32, first 24 lines; M'aiq lines carry bone=Bip01 delta=67.4140) ==
-12-21 10:15:32.158 D/AnimPlayer(18996): seq=Idle time=0.0792
-12-21 10:15:32.158 D/AnimPlayer(18996): bone=Bip01 delta=67.4140
-12-21 10:15:32.259 D/AnimPlayer(18996): seq=Idle time=3.2767
-12-21 10:15:32.259 D/AnimPlayer(18996): bone=Bip02 Pelvis delta=37.6312
-12-21 10:15:32.278 D/AnimPlayer(18996): seq=Idle time=0.1792
-12-21 10:15:32.278 D/AnimPlayer(18996): bone=Bip01 delta=67.4140
-12-21 10:15:32.458 D/AnimPlayer(18996): seq=Idle time=0.1100
-12-21 10:15:32.458 D/AnimPlayer(18996): bone=Bip02 Pelvis delta=37.6312
-12-21 10:15:32.504 D/AnimPlayer(18996): seq=Idle time=0.2792
-12-21 10:15:32.506 D/AnimPlayer(18996): bone=Bip01 delta=67.4140
+== periodic idle after final navigation (logcat buffer query 06:30-06:36 UTC) ==
+12-22 06:29:14.828 I/NpcAnim (27485): npc=1002 ready parts=6 totalVerts=5377
+12-22 06:29:14.828 I/Renderer(27485): NPC 1002 idle animation runtime attached parts=13 slot=0
+12-22 06:29:14.867 I/NpcAnim (27485): npc=1002 aiState=IDLE slot=0 group=0x0000 slotSeq=0
+12-22 06:29:38.614 I/ConsoleInputBridge(27485): Console command: moverel -250 0
+12-22 06:30:03.312 I/NpcAnim (27485): npc=1002 seq=Idle time=1.000 frame=10 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-22 06:30:06.191 I/ConsoleInputBridge(27485): Console command: moverel 0 -300
+12-22 06:30:17.388 I/NpcAnim (27485): npc=1002 seq=Idle time=2.000 frame=20 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-22 06:30:32.548 I/ConsoleInputBridge(27485): Console command: moverel 180 170
+12-22 06:30:43.380 I/NpcAnim (27485): npc=1002 seq=Idle time=3.000 frame=30 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-22 06:30:57.815 I/NpcAnim (27485): npc=1002 seq=Idle time=4.000 frame=40 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-22 06:31:14.784 I/NpcAnim (27485): npc=1002 seq=Idle time=5.000 frame=50 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-22 06:31:25.354 I/NpcAnim (27485): npc=1002 seq=Idle time=6.000 frame=60 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-22 06:31:34.054 I/NpcAnim (27485): npc=1002 seq=Idle time=1.000 frame=70 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-22 06:31:43.155 I/NpcAnim (27485): npc=1002 seq=Idle time=2.000 frame=80 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-22 06:31:49.611 I/NpcAnim (27485): npc=1002 seq=Idle time=3.000 frame=90 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-22 06:31:58.451 I/NpcAnim (27485): npc=1002 seq=Idle time=4.000 frame=100 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-22 06:32:08.427 I/NpcAnim (27485): npc=1002 seq=Idle time=5.000 frame=110 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-22 06:32:17.652 I/NpcAnim (27485): npc=1002 seq=Idle time=6.000 frame=120 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-22 06:32:24.911 I/NpcAnim (27485): npc=1002 seq=Idle time=1.000 frame=130 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-22 06:32:39.095 I/NpcAnim (27485): npc=1002 seq=Idle time=2.000 frame=140 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-22 06:32:48.966 I/NpcAnim (27485): npc=1002 seq=Idle time=3.000 frame=150 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-22 06:33:02.359 I/NpcAnim (27485): npc=1002 seq=Idle time=4.000 frame=160 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-22 06:33:11.382 I/NpcAnim (27485): npc=1002 seq=Idle time=5.000 frame=170 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-22 06:33:19.041 I/NpcAnim (27485): npc=1002 seq=Idle time=6.000 frame=180 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-22 06:33:28.906 I/NpcAnim (27485): npc=1002 seq=Idle time=1.000 frame=190 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-22 06:33:35.495 I/NpcAnim (27485): npc=1002 seq=Idle time=2.000 frame=200 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-22 06:33:43.598 I/NpcAnim (27485): npc=1002 seq=Idle time=3.000 frame=210 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-22 06:33:50.698 I/NpcAnim (27485): npc=1002 seq=Idle time=4.000 frame=220 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-22 06:34:05.858 I/NpcAnim (27485): npc=1002 seq=Idle time=5.000 frame=230 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-22 06:34:17.236 I/NpcAnim (27485): npc=1002 seq=Idle time=6.000 frame=240 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-22 06:34:30.085 I/NpcAnim (27485): npc=1002 seq=Idle time=1.000 frame=250 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-22 06:34:40.287 I/NpcAnim (27485): npc=1002 seq=Idle time=2.000 frame=260 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-22 06:34:55.210 I/NpcAnim (27485): npc=1002 seq=Idle time=3.000 frame=270 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-22 06:35:18.236 I/NpcAnim (27485): npc=1002 seq=Idle time=4.000 frame=280 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-22 06:35:43.658 I/NpcAnim (27485): npc=1002 seq=Idle time=5.000 frame=290 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-22 06:35:54.305 I/NpcAnim (27485): npc=1002 seq=Idle time=6.000 frame=300 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-22 06:36:04.793 I/NpcAnim (27485): npc=1002 seq=Idle time=1.000 frame=310 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-22 06:36:15.880 I/NpcAnim (27485): npc=1002 seq=Idle time=2.000 frame=320 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-22 06:36:24.971 I/NpcAnim (27485): npc=1002 seq=Idle time=3.000 frame=330 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-22 06:36:33.059 I/NpcAnim (27485): npc=1002 seq=Idle time=4.000 frame=340 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824

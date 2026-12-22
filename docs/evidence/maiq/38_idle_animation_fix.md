@@ -2,9 +2,9 @@
 
 - 環境: `emulator-5554`（`Pixel_API34` / x86_64 / `wm size` 1920x1200 / density 240 / rotation 0）。実機 `G0011K0602760BPN` は `adb devices` に表示されていたが未使用（実機受入の代替ではない）。
 - 対象ブランチ: `343-npc-idle`（`#342` の `669ba8ed` 上）。
-- APK: `app/build/intermediates/apk/debug/app-debug.apk`（md5 `50e6a43f4180d35ae011e566df79ee7f`、141,921,880 B、sha256 `0669396c09dba764cdde440d32437f4c8a5261c6537bcf37a4d59869468752b7`）。
-  - ビルド: `gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_wt_341/rust -Poblivion.rust.offline=true --console=plain` → `BUILD SUCCESSFUL in 14s`（Rust/NIF 変更を含む APK は同 worktree でビルド。最終の C++ 差分は 14s の増分ビルド）。
-  - install: `adb -s emulator-5554 install -r -t <app-debug.apk>` → `Success`。端末側 `base.apk` md5 も `50e6a43f4180d35ae011e566df79ee7f`（`38_idle_animation_fix_env.txt`）。
+- APK（最終）: `app/build/intermediates/apk/debug/app-debug.apk`（md5 `34fa201aeeb0cc80105ec5d6d74f8cfe`、141,922,736 B、sha256 `a51af14a3296ac621b75f826d7f6ea2be96a72b962e6fa32ed6a3ec7ad61a489`）。
+  - ビルド: `gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_wt_341/rust -Poblivion.rust.offline=true --console=plain` → `BUILD SUCCESSFUL in 6m 5s`（verifier 指摘の `AnimationPlayer::sampleTrack` fallback 修正後の最終ビルド）。
+  - install: `adb -s emulator-5554 install -r -t <app-debug.apk>` → `Success`。端末側 `base.apk` md5 も `34fa201aeeb0cc80105ec5d6d74f8cfe`（`38_idle_animation_fix_env.txt`）。
 
 ## 原因
 
@@ -47,7 +47,8 @@
   - 60 フレーム後: `frame=60 changed=5377 maxDelta=61.257423`、120 フレーム後: `frame=120 changed=5377 maxDelta=61.248692`
   - 上体 X 範囲 bind `[-46.9..46.9]` → 待機 `[-20.4..19.6]`、手の Y 範囲 bind `[95.6..102.5]` → 待機 `[53.7..70.1]`（腕が下りた待機姿勢）。
   - `Bip01 NonAccum` の 2 番目キー回転 w は補間後 `0.760`（修正前は identity `1.0`）。
-- host runner（`OBLIVION_DATA_DIR` 実データ、`OBLIVION_HOST_JOBS=6`）: 64 suites PASSED / 0 failed / 0 inconclusive、`HOST RUNNER: ALL GREEN`。`S343_NpcIdlePoseLoweredAndAdvances` PASS（`idle blocks=75 keyed=73 handLowered=44.51 poseDelta=1.49580`）。`AnimationU1Tests` / `AnimationS234Tests` / `SurfaceRebuildTests` も PASS。抜粋は `38_idle_animation_fix_host.txt`。
+- verifier 指摘（既存 `world_loader` 経路の BSpline 欠落チャンネル回帰）を修正: `Bone` に rest の `bindLocalTranslation/Rotation/Scale` を保持し、`AnimationPlayer::sampleTrack` が `validMask` の欠落チャンネルを骨格 rest にフォールバック。NPC 固有の事前パッチを削除し、`S343_NpcIdlePoseLoweredAndAdvances` は `Bip01 R UpperArmTwist`（translation 欠落 track）の rest 保持も検査（`twistRestDelta < 1e-3`）。
+- host runner（`OBLIVION_DATA_DIR` 実データ、`OBLIVION_HOST_JOBS=6`、最終コード）: 64 suites PASSED / 0 failed / 0 inconclusive、`HOST RUNNER: ALL GREEN`。`S343_NpcIdlePoseLoweredAndAdvances` PASS（`idle blocks=75 keyed=73 handLowered=44.51 poseDelta=1.49580 twistRestDelta=0.00000`）。抜粋は `38_idle_animation_fix_host.txt`。
 
 ### エミュレータ（`device: emulator`）
 
@@ -58,11 +59,11 @@
   - `[NpcAnim] npc=1002 part meshes/characters/_male/upperbody.nif: verts=885 shapes=2 weighted=885 unweightedShapes=0` ほか lowerbody 760 / hand 1646 / foot 440 / tail 145 / headkhajiit 1501
   - `[Renderer] NPC 1002 idle animation runtime attached parts=13 slot=0`
   - `[NpcAnim] npc=1002 aiState=IDLE slot=0 group=0x0000 slotSeq=0`
-  - 周期ログで `seq=Idle time=0.401`, `1.436`, `2.468`, … `5.966` → `0.986` と 6.0 秒で wrap し、`maxVertexDelta=61.2298..61.4030` を継続。
+  - 周期ログで `seq=Idle time=1.000` … `6.000` → `1.000` と 6.0 秒で wrap し、`maxVertexDelta=61.2487..61.4144` を継続（最終ビルド実行）。
   - `[AnimPlayer] seq=Idle time=...` / `bone=Bip01 delta=67.4140` も継続。
 - 画像:
-  - `38_after_fix_idle_pose_a.png`: ムアイクが腕を下ろした待機姿勢で描画（頭部・胴・両腕・両脚・尻尾）。
-  - `39_after_fix_idle_pose_b.png`: 2 秒後の同カメラ。待機中もシーケンスが継続している（ポーズは大きく崩れず T ポーズに戻らない）。
+  - 最終ビルドの証跡: `40_final_idle_pose_a.png`（ムアイクが腕を下ろした待機姿勢、頭部・胴・両腕・両脚・尻尾）と `41_final_idle_pose_b.png`（2 秒後の同カメラ）。最終ログは `seq=Idle time=1.000 ... 6.000` を複数回 wrap。
+  - 参考（レビュー前の初回ビルド md5 `50e6a43f4180d35ae011e566df79ee7f` の同等証跡）: `38_after_fix_idle_pose_a.png` / `39_after_fix_idle_pose_b.png`。
   - 比較: 修正前 `10_maiq_body_headless_tpose.png`（頭部なし T ポーズ）、`#341` after `31_after_fix_maiq_head.png`（頭部あり T ポーズ）。本修正後は腕が体側へ下り、待機ポーズになる。
 
 ## 未確認・範囲外（正直な記録）
