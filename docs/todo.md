@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 4727c430d9449b9a23c101ef1a95ab990c55e8a9 -->
+<!-- hash: 2389b1ec541dd0739f9893f17267383b7cdab2ea -->
 
 ## todo
 
@@ -133,6 +133,8 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
+- [ ] `      #340` 【検証】ムアイク通し検体（エミュレータ）
+  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
 - [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
 
@@ -144,8 +146,6 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
-- [ ] `      #353` 【修正】endtalk で UIDialogue::renderTopicList が SIGSEGV（#340 再実行で発見）
-- [ ] `      #354` 【作製】会話トピック選択からスクリプト実行・クエスト段階更新へ接続する
 
 ## blocked
 
@@ -161,8 +161,6 @@
   > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
   > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
-- [ ] `      #340` 【検証】ムアイク通し検体（エミュレータ）
-  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
 
 ## done
 
@@ -349,6 +347,10 @@
   > 2026-12-23 解析完了（v1034、commit 75fb4a23）。FUN_00407AE0 はメインループ 0x40DEFC から呼ばれるデバッグテキスト HUD、ページ選択は INI iDebugText:Display (0xB02E0C, 既定2)。sdt (SetDebugText, 0x0166, 0x5081F0) が 0xB02E0C を書き、TDT (ToggleDebugText, 0x010E, 0x501000) は 0x57C200 経由で menu+0x50 をトグル。case 10 は 0x40A94B call 0x666BB0 で PLAYER CHARACTER / Skill Usage ページ（Major Skills Advanced: %d/%d, Ready to Level Up）。DAT_00B3BD9A (tds) が立つと HUD は早期 return。
 - [x] `      #351` 【RE・低】[player+0x654] (xOBSE unk654) の読み手・用途・保存形式を確定する
   > 2026-12-23 解析完了（v1034、commit 75fb4a23）。[player+0x654] は xOBSE unk654 の TESClass*。ctor 0x66A94D で 0 初期化、ClassMenu wizard confirm 0x5973FD が [ClassMenu+0x3C] を保存（その後 [ClassMenu+0x3C] は iPlayerCustomClass form 0xB37C88 の [ClassMenu+0x40] に置換）。StatsMenu FUN_005DBBD0 の 0x5DC128 が、現在クラス == 0x4473A0(iPlayerCustomClass) のとき [player+0x654] をクラスアイコン参照として読む（v1032 の read 0 件を訂正）。PlayerCharacter save FUN_00661540 の 0x662287 と load 0x666475 が Version>=0x45 で formID を保存/復元。
+- [x] `      #353` 【修正】endtalk で UIDialogue::renderTopicList が SIGSEGV（#340 再実行で発見）
+  > endtalk 後 UIDialogue::renderTopicList SIGSEGV を修正。canRenderDialogueState 明示ガード+recursive_mutex で破棄済み会話の描画を遮断。UIComponentTests 5/5（live TextRenderer で closeDialogue→render）、HOST RUNNER ALL GREEN、陰性対照はガード除去で SIGSEGV exit139。emulator-5554 で talk→selecttopic 5→endtalk 后再現なし・PID 4590 生存・crash buffer 0。verifier APPROVE。commit 8d6e3401 / 8024feaf / b15c1851、master CI 51264493387 success。 commit: 8d6e3401 commit: 8024feaf commit: b15c1851
+- [x] `      #354` 【作製】会話トピック選択からスクリプト実行・クエスト段階更新へ接続する
+  > トピック選択後に INFO result script → INFO flag → quest flag/stage → journal/CNAM を v1015/v1022 順で実行。Jauffre topic 13 (MQ07SpiesResponse / INFO 0x00020076) で emulator-5554 実測: run result script → Quest flag update running=1 → Quest stage changed 0→20 → Quest journal update / CNAM notify、INFO+0x22=1、応答/voice/lip 回帰なし、PID 8148 生存 crash0。host 68 suites ALL GREEN、DialogueAiTests 19/19（陰性対照2種含む）、verifier APPROVE。commit e7d311b5 / e5371249 / 9a4d4d11、CI 51297219772 success。 commit: e7d311b5 commit: e5371249 commit: 9a4d4d11
 
 ## archived
 
