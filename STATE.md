@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-23 (29) — #354 エミュレータ検証: トピック選択 → result script → クエスト段階 → ジャーナル
+
+- **裁定**: 前段 `c66e54c` の `INFO+0x25 bit3` gate は選択可能トピックの result script を実行しない。ESM 全走査では選択可能な DIAL type 0（GREETING 以外）の SetStage SCDA INFO 1,303 件がすべて bit3=0、bit3=1 の 12 件は DIAL type 1（HELLO/INFOGENERAL/DANocturnalConvo1）で `resolveDialogueForNpc` の選択対象外。元 EXE の response-line 側 `FUN_006b7c30` は bit3==0 で `0x531470` を呼ぶ（0x52F830 chain は bit3==1、v1015 §3.2）。よって port の one-shot 選択経路は SCDA bytecode がある INFO を実行する。
+- **実装**: commit `e5371249`（branch `354-dialogue-result`・local、`e7d311b5` 上）。`dialogue_topic_result.{cpp,h}` の gate を bytecode 有無へ変更（bit3=0 の実トピック対応）、host test の scripted flow を実データ同様 bit3=0 にし、negative control は runner 未接続で result script 未実行を検証。`ui_dialogue.cpp` 未変更。
+- **エミュレータ検証（device: emulator-5554、実機 G0011K0602760BPN 未使用）**: 最終 APK `141,984,183 B` / md5 `32dd20d6d49bf83e4ac4d4fa05570315` / sha256 `46490efc...f312c`、install 成功・端末 `base.apk` md5 一致。`talk 145817`（Jauffre、52 topics）→ `selecttopic 13`（DIAL `MQ07SpiesResponse` / INFO `0x00020076`、SCTX `setstage MQ07 20`、14 B SCDA）。ログ順: `DialogueTopicResult: run result script info=0x00020076 bytes=14` → `Quest flag update: quest=0x0001E729 running=1 completed=0` → `Quest stage changed: quest=0x0001E729 from=0 to=20` → `Selected quest: 0x0001E729` → `Quest journal update: ... stage=20 block=3 type=0 ...` → `CNAM notify: ...` → `DialogueTopicResult: result script done ... ok=1` → `flag update info=0x00020076 INFO+0x22=1` → `quest state ... stage=0->20 changed=1`。`Voice resolved` / `Lip-sync started` も継続、`pidof` 8148 生存、`logcat -b crash` 0 行、Fatal/SIGSEGV 0。ムアイクは 20 topics 全件 SCDA bytes=0 のため対象外とし、段階変更トピックを持つ Jauffre を選択（理由は evidence に記録）。
+- **検証**: host **ALL GREEN 68 suites**（`DialogueAiTests` 19/19、新規 4 pin PASS、陰性対照 2 種 PASS）。`scripts/test_content_guard.py` ALL PASS（PNG 追加なし）、`precheck.py` OK、`git diff --check` exit 0。証跡 `docs/evidence/maiq/47_dialogue_topic_result.md` / `47_dialogue_topic_result_log.txt`。
+- **未確認**: 実機 `G0011K0602760BPN` での受入は未実施（device: emulator のみ）。push/merge は未実施。
+- **次**: 親セッションで push 承認・CI 確認・実機受入。
+
 ## 2026-12-23 (28) — #354 会話トピック選択から INFO result script・クエスト段階・ジャーナルへ接続
 
 - **裁定**: トピック選択後の順序は v1015 §3.2/§4.3 の `INFO+0x25 bit3` → `0x531470` → `0x4FBE00`（INFO 埋め込み result script）→ `0x5314AC-0x5314C8` の `INFO+0x22=1`/vtable+0x40(0x10000000) を先頭に、result script 内の `SetStage 0x502CB0 -> 0x529AC0` が v1022 §2.2 step2 のクエスト running flag 更新（`quest+0x3c bit0`）→ step3 の stage byte 更新（`quest+0x5c`）→ step4/§2.3 の `0x52B080 -> 0x52ADF0`、§3.2 のジャーナル登録・CNAM 通知（`0x6697A0`）を回す順。result script が無いトピックでもフラグ更新とクエストフラグ/段階の処理ステップは呼ぶ（早期 return しない）。不正な追加挙動は入れない。

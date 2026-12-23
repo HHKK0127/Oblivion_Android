@@ -1,0 +1,25 @@
+# #354 emulator log excerpt (device: emulator-5554, 2026-12-23)
+# final APK md5 32dd20d6d49bf83e4ac4d4fa05570315; old pre-fix APK md5 66edabaad98631952d38e8c194acb2d9
+# [pre-fix c66e54c observation: INFO bit3=0 result script was skipped]
+12-23 07:52:13.384  5973  5973 I ConsoleInputBridge: Console command: selecttopic 13
+12-23 07:52:13.384  5973  5973 I DialogueTopicResult: no result script info=0x00020076 bit3=0 bytes=14
+# [post-fix run: talk 145817 (Jauffre) -> selecttopic 13 (MQ07SpiesResponse / INFO 0x00020076)]
+12-23 08:08:28.279  8148  8148 I ConsoleInputBridge: Console command: talk 145817
+12-23 08:08:28.354  8148  8148 I DialogueManager: resolveDialogueForNpc: NPC 0x00023999 'Jauffre' matched=53 topics=52 greeting=I'm Brother Jauffre. What do you want?
+12-23 08:08:28.368  8148  8148 I Renderer: Dialogue opened with NPC 0x00023999 'Jauffre' (52 topics)
+12-23 08:08:32.064  8148  8148 I ConsoleInputBridge: Console command: selecttopic 13
+12-23 08:08:32.065  8148  8148 I DialogueTopicResult: run result script info=0x00020076 bytes=14
+12-23 08:08:32.066  8148  8148 I PlayerController: Quest flag update: quest=0x0001E729 running=1 completed=0
+12-23 08:08:32.069  8148  8148 I PlayerController: Quest stage changed: quest=0x0001E729 from=0 to=20
+12-23 08:08:32.069  8148  8148 I PlayerController: Selected quest: 0x0001E729
+12-23 08:08:32.069  8148  8148 I PlayerController: Quest journal update: quest=0x0001E729 stage=20 block=3 type=0 date=1st of Morning Star, 3E427 icon=Icons\Quest\icon_bruma.dds body=Jauffre told me that strangers have been sighted near Cloud Ruler Temple. He suspects they are Mythic Dawn spies based out of Bruma. He suggested that Captain Burd of the Bruma Guard might know of any strangers in town. Steffan of the Blades can tell me where he has seen the suspected spies.
+12-23 08:08:32.069  8148  8148 I PlayerController: CNAM notify: quest=0x0001E729 stage=20 block=3 text=Jauffre told me that strangers have been sighted near Cloud Ruler Temple. He suspects they are Mythic Dawn spies based out of Bruma. He suggested that Captain Burd of the Bruma Guard might know of any strangers in town. Steffan of the Blades can tell me where he has seen the suspected spies.
+12-23 08:08:32.069  8148  8148 I Renderer: Quest journal update: type=0 quest=0x0001E729 name=Spies date=1st of Morning Star, 3E427 icon=Icons\Quest\icon_bruma.dds body=Jauffre told me that strangers have been sighted near Cloud Ruler Temple. He suspects they are Mythic Dawn spies based out of Bruma. He suggested that Captain Burd of the Bruma Guard might know of any strangers in town. Steffan of the Blades can tell me where he has seen the suspected spies.
+12-23 08:08:32.071  8148  8148 I DialogueTopicResult: result script done info=0x00020076 ok=1
+12-23 08:08:32.071  8148  8148 I DialogueTopicResult: flag update info=0x00020076 INFO+0x22=1
+12-23 08:08:32.071  8148  8148 I DialogueManager: DialogueTopicResult: INFO+0x22=0x01 info=0x00020076 vtable+0x40(0x10000000)
+12-23 08:08:32.073  8148  8148 I DialogueTopicResult: quest state quest=0x0001E729 running=1 completed=0 stage=0->20 changed=1
+12-23 08:08:32.073  8148  8148 I DialogueManager: DialogueTopicResult: journal step info=0x00020076 quest=0x0001E729 stage=0->20 changed=1
+12-23 08:08:32.074  8148  8148 I DialogueManager: DialogueTopicResult: done info=0x00020076 script=1/1 flag=1 stage=0->20 journal_step=1
+12-23 08:08:32.077  8148  8148 I Renderer: Voice resolved for topic 'MQ07SpiesResponse': sound\voice\oblivion.esm\breton\m\mq07_mq07spiesresponse_00020076_1.mp3
+12-23 08:08:32.084  8148  8148 I Renderer: Lip-sync started for topic 'MQ07SpiesResponse' (0 frames, 4554 bytes)
