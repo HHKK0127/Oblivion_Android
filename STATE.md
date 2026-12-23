@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-23 (30) — #340 ムアイク通し検体 再実行（device: emulator、1280x960、master 86752581）
+
+- **裁定**: #353（endtalk crash ガード）と #354（トピック選択 → result script → フラグ → クエスト段階 → ジャーナル）の land 後、#340 を `device: emulator`（`emulator-5554`）で通し再実行する。実機 `G0011K0602760BPN` は `adb devices` に表示されたが使用しない。ムアイクの 20 topics は SCDA 0 のため、result script とクエスト段階は同一セッションの Jauffre topic 13 で確認する。
+- **実装**: コード変更なし。APK md5 `32dd20d6d49bf83e4ac4d4fa05570315`（host/端末 `base.apk` 一致、`versionCode=1000` / `versionName=0.1.0`）。証跡 commit `0adec877`: `docs/evidence/maiq/48_maiq_full_run.{md,env.txt,log.txt}`、`docs/evidence/340/{wm_size,inset}.txt`、PNG 7 枚、`docs/evidence/maiq/README.md` 追記。allowlist 7 行を次 commit で追加。
+- **検証（device: emulator）**: `wm size` Override 1280x960 / 240dpi、activity landscape 固定のため実行中の実測は `user_rotation=0` / `ROTATION_0`（起動前に 1 を設定）。`/sdcard/OblivionData` 18 件 / `files/data` 18 件（`pm clear` 後に復元）。New Game → キャラ作成 Done/Yes → 開始メッセージ OK → HUD。`Placed NPC: 0x0000AA5B 'M'aiq the Liar'`、`talk` で `resolveDialogueForNpc matched=21 topics=20` / `Dialogue opened ... (20 topics)`、`selecttopic 5` で `no result script ... bytes=0` → `flag update INFO+0x22=1` → `Voice resolved` / `Lip-sync started`（contract）。Jauffre `talk 145817` → `selecttopic 13` で `run result script info=0x00020076 bytes=14` → `Quest flag update running=1` → `Quest stage changed 0->20` → `Quest journal update` / `CNAM notify` → `result script done ok=1`。待機アニメは `NpcAnim` の `idle.kf` `seq=Idle time=1.000..6.000` wrap、`maxVertexDelta=61.2574..61.4144`（517 行）。AI 移動は `npcinfo 1002` 2 回（15.152 s）で X `132997.812500 -> 133013.437500`（`+15.625`、Y 同値）。`endtalk` 後も PID `14965` 生存、`logcat -b crash` 0 行、Fatal/SIGSEGV/FATAL EXCEPTION 0。
+- **チェック**: `python3 scripts/precheck.py` OK、`git diff --check` exit 0、`python3 scripts/test_content_guard.py` ALL PASS。内容ガードの allowlist は `scripts/data/content_guard_allowlist.tsv` に 7 行追加。
+- **未確認**: 実機 `G0011K0602760BPN` 受入は未実施（`device: emulator` のみ）。1280 幅で console 出力の右端が切れ、AI 移動の Z と AI State/Move Speed の全桁は今回の画面で未確認。emulator run は 1 回（`pm clear` から 3 run は実機条件）。push/CI は別途確認。
+- **次**: allowlist commit を push → CI 緑を確認 → tsumugi `#340` を `done` に更新（理由に上記の範囲と 1 run を明記）。
+
 ## 2026-12-23 (29) — #354 エミュレータ検証: トピック選択 → result script → クエスト段階 → ジャーナル
 
 - **裁定**: 前段 `c66e54c` の `INFO+0x25 bit3` gate は選択可能トピックの result script を実行しない。ESM 全走査では選択可能な DIAL type 0（GREETING 以外）の SetStage SCDA INFO 1,303 件がすべて bit3=0、bit3=1 の 12 件は DIAL type 1（HELLO/INFOGENERAL/DANocturnalConvo1）で `resolveDialogueForNpc` の選択対象外。元 EXE の response-line 側 `FUN_006b7c30` は bit3==0 で `0x531470` を呼ぶ（0x52F830 chain は bit3==1、v1015 §3.2）。よって port の one-shot 選択経路は SCDA bytecode がある INFO を実行する。
