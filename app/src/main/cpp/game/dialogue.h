@@ -10,6 +10,12 @@
 
 class QuestFlowController;
 
+namespace oblivion {
+namespace script {
+class ScriptManager;
+}
+}  // namespace oblivion
+
 /**
  * Dialogue Topic - A single conversation topic
  */
@@ -111,6 +117,16 @@ public:
         m_questFlowController = controller;
     }
 
+    // #354: wire the dialogue selection path to the INFO result script VM.
+    void setScriptManager(oblivion::script::ScriptManager* scriptManager) {
+        m_scriptManager = scriptManager;
+    }
+
+    // #354: process the selected topic's INFO result script and quest update
+    // after the UI has selected it (v1015 §3.2/§4.3, v1022 §2.2/§2.3).
+    void applySelectedTopicResult(uint32_t speakerFormID,
+                                  uint32_t targetFormID = 0x00000014u);
+
     // Start dialogue
     bool startDialogue(uint32_t npcId);
 
@@ -172,6 +188,12 @@ private:
     const LocalizationManager* m_localization = nullptr;  // Optional JPWiki text source
     const oblivion::ESMManager* m_esm = nullptr;  // Source DIAL/INFO records
     QuestFlowController* m_questFlowController = nullptr;  // Quest stage/state source
+    oblivion::script::ScriptManager* m_scriptManager = nullptr;  // INFO result scripts
+    // #354: INFO records by FormID (pointers stay valid while m_esm lives).
+    std::unordered_map<uint32_t, const oblivion::InfoData*> m_infoByFormID;
+    // Runtime INFO+0x22 (result script executed) flag per INFO FormID.
+    std::unordered_map<uint32_t, uint8_t> m_infoResultScriptExecuted;
 
+    const oblivion::InfoData* findInfoRecord(uint32_t infoFormID) const;
     void logDialogueStats() const;
 };

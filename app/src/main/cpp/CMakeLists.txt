@@ -614,6 +614,7 @@ add_library(native-lib SHARED
         dialogue/voice_sound_db.cpp
     dialogue/topic_resolver.cpp
     dialogue/dialogue_ai_canon.cpp
+    dialogue/dialogue_topic_result.cpp
     game/player_character_state.cpp
 
     # Phase 52: FaceGen System

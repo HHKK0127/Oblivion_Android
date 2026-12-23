@@ -147,6 +147,13 @@ bool QuestStageManager::setStage(uint32_t questFormID, int32_t stage) {
         }
     }
 
+    // 0x529B00..0x529B07: vtable+0x40(4) SaveManager notification happens
+    // right after the running flag update, before the stage byte (v1022 §2.2
+    // step 2 precedes step 3).
+    if (runtimeChanged) {
+        notifyRuntimeChange(questFormID);
+    }
+
     // 0x529B09..0x529B0E: current stage is the monotonic maximum byte.
     int32_t oldStage = currentStages_[questFormID];
     const uint8_t oldByte = static_cast<uint8_t>(oldStage & 0xFF);
@@ -159,10 +166,6 @@ bool QuestStageManager::setStage(uint32_t questFormID, int32_t stage) {
         transition.toStage = static_cast<int32_t>(newByte);
         transition.logText = entry->logText;
         onStageTransition(transition);
-    }
-
-    if (runtimeChanged) {
-        notifyRuntimeChange(questFormID);
     }
 
     // 0x529B11..0x529B14: resolve the matching entry (0x52B080).

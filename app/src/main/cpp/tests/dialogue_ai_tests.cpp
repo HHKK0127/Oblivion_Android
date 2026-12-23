@@ -1,6 +1,12 @@
 #include "dialogue_ai_tests.h"
 
 #include "../dialogue/dialogue_ai_canon.h"
+#include "../dialogue/dialogue_topic_result.h"
+#include "../game/npc_manager.h"
+#include "../game/player.h"
+#include "../game/quest_manager.h"
+#include "../quest/quest_flow_controller.h"
+#include "../script/script_manager.h"
 
 #include <chrono>
 #include <cmath>
@@ -87,6 +93,69 @@ QuestGroupView makeGroup(uint32_t questFormID, bool running) {
     return g;
 }
 
+void appendU16le(std::vector<uint8_t>& out, uint16_t value) {
+    out.push_back(static_cast<uint8_t>(value & 0xFF));
+    out.push_back(static_cast<uint8_t>((value >> 8) & 0xFF));
+}
+
+void appendU32le(std::vector<uint8_t>& out, uint32_t value) {
+    for (int i = 0; i < 4; ++i) {
+        out.push_back(static_cast<uint8_t>((value >> (8 * i)) & 0xFF));
+    }
+}
+
+void appendNativeInstruction(std::vector<uint8_t>& out, uint16_t opcode,
+                             const std::vector<uint8_t>& payload) {
+    appendU16le(out, opcode);
+    appendU16le(out, static_cast<uint16_t>(payload.size()));
+    out.insert(out.end(), payload.begin(), payload.end());
+}
+
+// Real INFO result scripts address their SCRO references with 1-based 'r'
+// tokens (v1013 §3.1/§4): SetStage SE32 190 = [0x1039]['r' 1]['n' 190].
+std::vector<uint8_t> makeResultScriptSetStage(uint32_t stage) {
+    std::vector<uint8_t> payload;
+    appendU16le(payload, 2);  // argc
+    payload.push_back('r');
+    appendU16le(payload, 1);  // SCRO slot 1
+    payload.push_back('n');
+    appendU32le(payload, stage);
+    std::vector<uint8_t> code;
+    appendNativeInstruction(code, 0x1039, payload);
+    return code;
+}
+
+// A successful result script that never calls SetStage (negative control).
+std::vector<uint8_t> makeResultScriptSetLocal() {
+    std::vector<uint8_t> payload;
+    payload.push_back('f');
+    appendU16le(payload, 1);
+    appendU16le(payload, 3);  // expression length: 0x20 separator + "10"
+    payload.push_back(0x20);
+    payload.push_back('1');
+    payload.push_back('0');
+    std::vector<uint8_t> code;
+    appendNativeInstruction(code, 0x0015, payload);
+    return code;
+}
+
+QuestRecord makeTopicResultQuestRecord(uint32_t questFormID) {
+    QuestRecord rec;
+    rec.formID = questFormID;
+    rec.fullName = "Topic Result Quest";
+    rec.iconPath = "Quests\\iconSEMisc.dds";
+    QuestStageEntry stage;
+    stage.stageIndex = 10;
+    QuestStageBlock block;
+    block.scriptIndex = 0;
+    block.qsdtFlags = 0x00;
+    block.hasCnam = true;
+    block.logText = "Stage ten journal";
+    stage.blocks.push_back(block);
+    rec.stages.push_back(stage);
+    return rec;
+}
+
 }  // namespace
 
 int DialogueAiTests::getPassCount() const {
@@ -136,6 +205,9 @@ bool DialogueAiTests::runAllTests() {
     testConversationChainGoodbyeFallback();
     testDialogMenuStateAndButtons();
     testVerificationConsole();
+    testDialogueTopicResultScriptedFlow();
+    testDialogueTopicResultWithoutScript();
+    testDialogueTopicResultNegativeControls();
     std::cout << "[DialogueAiTests] Completed: " << getPassCount() << " passed, "
               << getFailCount() << " failed" << std::endl;
     return getFailCount() == 0;
@@ -840,6 +912,286 @@ void DialogueAiTests::testVerificationConsole() {
            ok ? "dialogueai verification command outputs"
               : "verification console output mismatch",
            static_cast<float>(nowMs() - t0));
+}
+
+void DialogueAiTests::testDialogueTopicResultScriptedFlow() {
+    const double t0 = nowMs();
+    NpcManager npcManager;
+    npcManager.initialize();
+    QuestManager questManager;
+    questManager.initialize(&npcManager);
+    Player player;
+    QuestFlowController flow;
+    script::ScriptManager scriptManager;
+    scriptManager.init(&questManager, nullptr, &npcManager, nullptr, &flow);
+    flow.initialize(&questManager, nullptr, &scriptManager, &player,
+                    nullptr, nullptr, &npcManager, nullptr, nullptr);
+
+    const uint32_t questFormID = 0x00081DEE;
+    const uint32_t infoFormID = 0x00020001;
+    flow.registerQuest(makeTopicResultQuestRecord(questFormID));
+
+    std::vector<std::string> order;
+    int32_t stageAtFlag = -1;
+    int32_t stageAtJournal = -1;
+    bool runningAtFlag = false;
+    flow.setQuestFlowCallback([&](uint32_t id, QuestFlowState) {
+        if (id != questFormID) return;
+        order.push_back("quest_flag");
+        runningAtFlag = flow.isQuestRunning(questFormID);
+        stageAtFlag = flow.getCurrentStage(questFormID);
+    });
+    std::vector<QuestJournalEntry> entries;
+    flow.setJournalUpdateCallback([&](const QuestJournalEntry& entry) {
+        order.push_back("journal");
+        entries.push_back(entry);
+        stageAtJournal = flow.getCurrentStage(questFormID);
+    });
+
+    script::ScriptData script;
+    script.formID = infoFormID;
+    script.editorID = "TopicResultSetStage";
+    script.references = {questFormID};
+    script.bytecode = makeResultScriptSetStage(10);
+
+    uint8_t runtimeFlag = 0;
+    DialogueTopicResultInput input;
+    input.infoFormID = infoFormID;
+    input.questFormID = questFormID;
+    input.infoFlags = kInfoFlagRunResultScript;
+    input.resultScript = &script;
+    input.resultScriptExecuted = &runtimeFlag;
+    input.stageBefore = flow.getCurrentStage(questFormID);
+
+    DialogueTopicResultHooks hooks;
+    hooks.runResultScript = [&](const script::ScriptData& s) {
+        order.push_back("result_script");
+        return scriptManager.runResultScript(s, 0x00020002, 0x14);
+    };
+    hooks.onInfoFlagUpdated = [&](uint32_t, uint8_t) {
+        order.push_back("info_flag");
+    };
+    hooks.sampleQuestState =
+        [&](uint32_t qid, bool& running, bool& completed, int32_t& stage) {
+            order.push_back("quest_state");
+            running = flow.isQuestRunning(qid);
+            completed = flow.isQuestCompleted(qid);
+            stage = flow.getCurrentStage(qid);
+        };
+    hooks.onJournalStep = [&](uint32_t, uint32_t, bool, int32_t, int32_t) {
+        order.push_back("journal_step");
+    };
+
+    const DialogueTopicResultOutcome out =
+        applyDialogueTopicResult(input, hooks);
+    const std::vector<std::string> expected = {
+        "result_script", "quest_flag", "journal",
+        "info_flag", "quest_state", "journal_step"};
+
+    const bool ok =
+        order == expected && out.resultScriptRequested && out.resultScriptRan &&
+        out.resultScriptSucceeded && out.infoFlagUpdated && runtimeFlag == 1 &&
+        out.questStateSampled && out.questRunning && !out.questCompleted &&
+        out.stageBefore == 0 && out.stageAfter == 10 && out.stageChanged &&
+        runningAtFlag && stageAtFlag == 0 && stageAtJournal == 10 &&
+        entries.size() == 1 && entries[0].questFormID == questFormID &&
+        entries[0].stageIndex == 10 && entries[0].logText == "Stage ten journal" &&
+        entries[0].updateType == QuestJournalUpdateType::NEW_QUEST &&
+        out.journalStepRan;
+    record("dialogue_topic_result_scripted_flow", ok,
+           ok ? "selection -> result script -> flag -> stage -> journal"
+              : ("pipeline mismatch: order=" + [&]() {
+                    std::string s;
+                    for (const auto& v : order) s += v + ",";
+                    return s;
+                 }() + " entries=" + std::to_string(entries.size())),
+           static_cast<float>(nowMs() - t0));
+}
+
+void DialogueAiTests::testDialogueTopicResultWithoutScript() {
+    const double t0 = nowMs();
+    NpcManager npcManager;
+    npcManager.initialize();
+    QuestManager questManager;
+    questManager.initialize(&npcManager);
+    Player player;
+    QuestFlowController flow;
+    script::ScriptManager scriptManager;
+    scriptManager.init(&questManager, nullptr, &npcManager, nullptr, &flow);
+    flow.initialize(&questManager, nullptr, &scriptManager, &player,
+                    nullptr, nullptr, &npcManager, nullptr, nullptr);
+
+    const uint32_t questFormID = 0x00081DEF;
+    const uint32_t infoFormID = 0x00020002;
+    flow.registerQuest(makeTopicResultQuestRecord(questFormID));
+    int journalCount = 0;
+    flow.setJournalUpdateCallback([&](const QuestJournalEntry&) { ++journalCount; });
+
+    uint8_t runtimeFlag = 0;
+    DialogueTopicResultInput input;
+    input.infoFormID = infoFormID;
+    input.questFormID = questFormID;
+    input.infoFlags = 0;  // INFO+0x25 bit3 clear: no result script
+    input.resultScript = nullptr;
+    input.resultScriptExecuted = &runtimeFlag;
+    input.stageBefore = flow.getCurrentStage(questFormID);
+
+    std::vector<std::string> order;
+    DialogueTopicResultHooks hooks;
+    hooks.runResultScript = [&](const script::ScriptData&) {
+        order.push_back("result_script");
+        return true;
+    };
+    hooks.onInfoFlagUpdated = [&](uint32_t, uint8_t) {
+        order.push_back("info_flag");
+    };
+    hooks.sampleQuestState =
+        [&](uint32_t qid, bool& running, bool& completed, int32_t& stage) {
+            order.push_back("quest_state");
+            running = flow.isQuestRunning(qid);
+            completed = flow.isQuestCompleted(qid);
+            stage = flow.getCurrentStage(qid);
+        };
+    hooks.onJournalStep = [&](uint32_t, uint32_t, bool, int32_t, int32_t) {
+        order.push_back("journal_step");
+    };
+
+    const DialogueTopicResultOutcome out =
+        applyDialogueTopicResult(input, hooks);
+    const std::vector<std::string> expected = {
+        "info_flag", "quest_state", "journal_step"};
+    const bool ok =
+        order == expected && !out.resultScriptRequested && !out.resultScriptRan &&
+        out.infoFlagUpdated && runtimeFlag == 1 && out.questStateSampled &&
+        !out.questRunning && out.stageBefore == 0 && out.stageAfter == 0 &&
+        !out.stageChanged && journalCount == 0 && out.journalStepRan;
+    record("dialogue_topic_result_no_script", ok,
+           ok ? "flag and quest state still processed without result script"
+              : "no-script topic skipped flag/state processing",
+           static_cast<float>(nowMs() - t0));
+}
+
+void DialogueAiTests::testDialogueTopicResultNegativeControls() {
+    // Control 1: result script not executed (INFO bit3 clear) leaves the stage
+    // and journal untouched while flag/state steps still run.
+    {
+        const double t0 = nowMs();
+        NpcManager npcManager;
+        npcManager.initialize();
+        QuestManager questManager;
+        questManager.initialize(&npcManager);
+        Player player;
+        QuestFlowController flow;
+        script::ScriptManager scriptManager;
+        scriptManager.init(&questManager, nullptr, &npcManager, nullptr, &flow);
+        flow.initialize(&questManager, nullptr, &scriptManager, &player,
+                        nullptr, nullptr, &npcManager, nullptr, nullptr);
+
+        const uint32_t questFormID = 0x00081DF0;
+        const uint32_t infoFormID = 0x00020003;
+        flow.registerQuest(makeTopicResultQuestRecord(questFormID));
+        int journalCount = 0;
+        flow.setJournalUpdateCallback(
+            [&](const QuestJournalEntry&) { ++journalCount; });
+
+        script::ScriptData script;
+        script.formID = infoFormID;
+        script.references = {questFormID};
+        script.bytecode = makeResultScriptSetStage(10);
+
+        uint8_t runtimeFlag = 0;
+        DialogueTopicResultInput input;
+        input.infoFormID = infoFormID;
+        input.questFormID = questFormID;
+        input.infoFlags = 0;  // negative control: bit3 clear => script skipped
+        input.resultScript = &script;
+        input.resultScriptExecuted = &runtimeFlag;
+        input.stageBefore = flow.getCurrentStage(questFormID);
+
+        bool scriptCalled = false;
+        DialogueTopicResultHooks hooks;
+        hooks.runResultScript = [&](const script::ScriptData& s) {
+            scriptCalled = true;
+            return scriptManager.runResultScript(s, 0x00020002, 0x14);
+        };
+        hooks.sampleQuestState =
+            [&](uint32_t qid, bool& running, bool& completed, int32_t& stage) {
+                running = flow.isQuestRunning(qid);
+                completed = flow.isQuestCompleted(qid);
+                stage = flow.getCurrentStage(qid);
+            };
+
+        const DialogueTopicResultOutcome out =
+            applyDialogueTopicResult(input, hooks);
+        const bool ok = !scriptCalled && !out.resultScriptRan &&
+                        !out.resultScriptSucceeded && out.infoFlagUpdated &&
+                        runtimeFlag == 1 && out.stageBefore == 0 &&
+                        out.stageAfter == 0 && !out.stageChanged &&
+                        journalCount == 0;
+        record("dialogue_topic_result_negative_script_skipped", ok,
+               ok ? "negative control: result script skipped -> stage 0, no journal"
+                  : "result-script-skipped control did not suppress stage/journal",
+               static_cast<float>(nowMs() - t0));
+    }
+
+    // Control 2: result script runs but has no SetStage, so the stage update
+    // step is skipped and the journal notification must not fire.
+    {
+        const double t0 = nowMs();
+        NpcManager npcManager;
+        npcManager.initialize();
+        QuestManager questManager;
+        questManager.initialize(&npcManager);
+        Player player;
+        QuestFlowController flow;
+        script::ScriptManager scriptManager;
+        scriptManager.init(&questManager, nullptr, &npcManager, nullptr, &flow);
+        flow.initialize(&questManager, nullptr, &scriptManager, &player,
+                        nullptr, nullptr, &npcManager, nullptr, nullptr);
+
+        const uint32_t questFormID = 0x00081DF1;
+        const uint32_t infoFormID = 0x00020004;
+        flow.registerQuest(makeTopicResultQuestRecord(questFormID));
+        int journalCount = 0;
+        flow.setJournalUpdateCallback(
+            [&](const QuestJournalEntry&) { ++journalCount; });
+
+        script::ScriptData script;
+        script.formID = infoFormID;
+        script.editorID = "TopicResultSetLocal";
+        script.bytecode = makeResultScriptSetLocal();
+
+        uint8_t runtimeFlag = 0;
+        DialogueTopicResultInput input;
+        input.infoFormID = infoFormID;
+        input.questFormID = questFormID;
+        input.infoFlags = kInfoFlagRunResultScript;
+        input.resultScript = &script;
+        input.resultScriptExecuted = &runtimeFlag;
+        input.stageBefore = flow.getCurrentStage(questFormID);
+
+        DialogueTopicResultHooks hooks;
+        hooks.runResultScript = [&](const script::ScriptData& s) {
+            return scriptManager.runResultScript(s, 0x00020002, 0x14);
+        };
+        hooks.sampleQuestState =
+            [&](uint32_t qid, bool& running, bool& completed, int32_t& stage) {
+                running = flow.isQuestRunning(qid);
+                completed = flow.isQuestCompleted(qid);
+                stage = flow.getCurrentStage(qid);
+            };
+
+        const DialogueTopicResultOutcome out =
+            applyDialogueTopicResult(input, hooks);
+        const bool ok = out.resultScriptRan && out.resultScriptSucceeded &&
+                        out.infoFlagUpdated && runtimeFlag == 1 &&
+                        out.stageBefore == 0 && out.stageAfter == 0 &&
+                        !out.stageChanged && journalCount == 0;
+        record("dialogue_topic_result_negative_stage_skipped", ok,
+               ok ? "negative control: script without SetStage -> stage 0, no journal"
+                  : "stage-skipped control did not suppress stage/journal",
+               static_cast<float>(nowMs() - t0));
+    }
 }
 
 }  // namespace dialogue

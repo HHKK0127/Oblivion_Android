@@ -39,6 +39,10 @@ ScriptManager::ScriptManager() {
     // top-frequency opcodes with argument bounds and token evaluation.
     const size_t nConfirmed =
         registerConfirmedNativeDispatch(nativeVm_, &functions_);
+    // #354: the one-shot INFO result-script VM dispatches through the same
+    // bridge tables so SetStage and the other script functions behave alike.
+    registerNativeFunctionBridge(resultScriptVm_, functions_);
+    registerConfirmedNativeDispatch(resultScriptVm_, &functions_);
     SCM_LOGI("Native SCDA bridge: %zu function mappings registered, %zu confirmed opcodes",
              nBridged, nConfirmed);
 }
@@ -215,6 +219,85 @@ int ScriptManager::fireEvent(uint32_t formID, uint32_t eventBit) {
         ++notified;
     }
     return notified;
+}
+
+bool ScriptManager::runResultScript(const ScriptData& script,
+                                    uint32_t selfRefFormID,
+                                    uint32_t targetRefFormID) {
+    // #354: v1013 §3.1: INFO result scripts are bare native SCDA command
+    // streams (opcode 0x1039 SetStage etc), with no Begin/Prologue wrapper.
+    if (script.bytecode.empty()) {
+        SCM_LOGW("Result script 0x%08X has no bytecode", script.formID);
+        return false;
+    }
+
+    NativeDecodeResult program =
+        oblivion::script::decodeNativeScda(script.bytecode);
+    if (!program.success) {
+        SCM_LOGW("Result script 0x%08X decode failed at 0x%X opcode 0x%04X: %s",
+                 script.formID, program.errorOffset, program.errorOpcode,
+                 program.error.c_str());
+        return false;
+    }
+
+    // NativeScdaVm::run selects a Begin block. A result script has none, so
+    // prepend a synthetic block-type-0 entry whose body covers the whole
+    // command stream; the VM then executes every decoded instruction.
+    NativeDecodeResult wrapped;
+    wrapped.success = true;
+    wrapped.instructions.reserve(program.instructions.size() + 1);
+    NativeInstruction syntheticBegin;
+    syntheticBegin.opcode =
+        static_cast<uint16_t>(NativeStructuralOpcode::Begin);
+    syntheticBegin.blockType = 0;  // gamemode (not event-gated)
+    syntheticBegin.offset = 0;
+    syntheticBegin.payloadLength = 0;
+    syntheticBegin.bodyLength =
+        static_cast<uint32_t>(script.bytecode.size() + 16);
+    wrapped.instructions.push_back(syntheticBegin);
+    wrapped.instructions.insert(wrapped.instructions.end(),
+                                program.instructions.begin(),
+                                program.instructions.end());
+
+    // v1013 §3.1/§4: SCRO subrecords feed Script+0x40's reference list, and
+    // INFO SCDA addresses them as 1-based 'r' tokens (e.g. SetStage SE32 190
+    // = 0x1039 / 'r' slot 1 / 'n' 190). Seed the reference table and the
+    // VM's local 'r' lookup from the same SCRO order.
+    resultScriptVm_.eventList().clear();
+    std::vector<NativeReferenceEntry> referenceEntries;
+    referenceEntries.reserve(script.references.size());
+    for (size_t i = 0; i < script.references.size(); ++i) {
+        NativeReferenceEntry entry;
+        entry.kind = NativeReferenceKind::Scro;
+        entry.formId = script.references[i];
+        referenceEntries.push_back(entry);
+        resultScriptVm_.variables().set(
+            static_cast<uint32_t>(i + 1),
+            ScriptValue::makeRef(script.references[i]));
+    }
+    resultScriptVm_.setReferences(referenceEntries);
+    resultScriptVm_.setCallTargets(script.references);
+    if (!script.variables.empty()) {
+        resultScriptVm_.eventList().initializeLocals(script);
+    }
+    for (const auto& [formID, value] : globalVariables_) {
+        resultScriptVm_.setGlobal(formID, value);
+    }
+
+    const NativeVmResult result = resultScriptVm_.run(
+        wrapped, 0, selfRefFormID, targetRefFormID, 100000);
+    if (result != NativeVmResult::Success) {
+        SCM_LOGW("Result script 0x%08X failed at 0x%X opcode 0x%04X: %s",
+                 script.formID, resultScriptVm_.getLastErrorOffset(),
+                 resultScriptVm_.getLastErrorOpcode(),
+                 resultScriptVm_.getLastError().c_str());
+        return false;
+    }
+
+    for (auto& [formID, value] : globalVariables_) {
+        value = resultScriptVm_.getGlobal(formID);
+    }
+    return true;
 }
 
 void ScriptManager::stopScript(uint32_t scriptFormID, uint32_t selfRefFormID) {

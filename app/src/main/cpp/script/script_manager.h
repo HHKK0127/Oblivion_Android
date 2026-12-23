@@ -116,6 +116,15 @@ public:
     // notified; the next update() runs them (isolated minimal event path).
     int fireEvent(uint32_t formID, uint32_t eventBit);
 
+    // #354: execute an INFO result-script SCDA stream synchronously once
+    // (v1015 §3.2/§4.3: 0x531470 -> 0x4FBE00). INFO scripts are bare command
+    // streams without a Begin/Prologue wrapper (v1013 §3.1), and their SCRO
+    // references are addressed as 1-based 'r' tokens. Commands dispatch
+    // through the same ScriptFunctions registry as quest/object scripts, so
+    // SetStage reaches QuestFlowController synchronously.
+    bool runResultScript(const ScriptData& script, uint32_t selfRefFormID,
+                         uint32_t targetRefFormID = 0);
+
     // Stop all scripts for a given object
     void stopScriptsForObject(uint32_t selfRefFormID);
 
@@ -179,6 +188,9 @@ private:
 
     // Native SCDA VM for compiled quest/object scripts
     NativeScdaVm nativeVm_;
+    // #354: separate VM instance for one-shot INFO result scripts so their
+    // reference table/local seeds never overwrite a running SCPT's state.
+    NativeScdaVm resultScriptVm_;
     std::unordered_map<uint32_t, NativeDecodeResult> nativePrograms_; // scriptFormID -> decoded program
     NativeDecodeResult decodeNativeScda(const ScriptData& script);
 

@@ -1,6 +1,8 @@
 #include "dialogue.h"
 #include "../dialogue/dialogue_ai_canon.h"
+#include "../dialogue/dialogue_topic_result.h"
 #include "../quest/quest_flow_controller.h"
+#include "../script/script_manager.h"
 #include <android/log.h>
 #include <cstring>
 
@@ -255,7 +257,15 @@ void DialogueManager::loadDialoguesFromESM(const oblivion::ESMManager& esmMgr,
         localization = m_localization;
     }
     m_esm = &esmMgr;
+    // #354: index INFO records so a selected topic can resolve its result
+    // script, INFO+0x25 flags and QSTI quest link.
+    m_infoByFormID.clear();
     const auto& esmDialogs = esmMgr.getAllDialogs();
+    for (const auto& dia : esmDialogs) {
+        for (const auto& info : dia.infos) {
+            if (info.formID != 0) m_infoByFormID[info.formID] = &info;
+        }
+    }
     size_t loaded = 0;
     size_t topicCount = 0;
     size_t factionGated = 0;
@@ -315,6 +325,97 @@ void DialogueManager::loadDialoguesFromESM(const oblivion::ESMManager& esmMgr,
 
     LOGI("DialogueManager: Loaded %zu dialogues, %zu topics, %zu faction-gated, %zu localized from ESM",
          loaded, topicCount, factionGated, localized);
+}
+
+const oblivion::InfoData* DialogueManager::findInfoRecord(
+    uint32_t infoFormID) const {
+    if (infoFormID == 0) return nullptr;
+    auto it = m_infoByFormID.find(infoFormID);
+    if (it != m_infoByFormID.end()) return it->second;
+    if (!m_esm) return nullptr;
+    for (const auto& dia : m_esm->getAllDialogs()) {
+        for (const auto& info : dia.infos) {
+            if (info.formID == infoFormID) return &info;
+        }
+    }
+    return nullptr;
+}
+
+void DialogueManager::applySelectedTopicResult(uint32_t speakerFormID,
+                                               uint32_t targetFormID) {
+    if (!currentDialogue) {
+        LOGW("applySelectedTopicResult: no active dialogue");
+        return;
+    }
+    DialogueTopic* topic = currentDialogue->getSelectedTopic();
+    if (!topic) {
+        LOGW("applySelectedTopicResult: no selected topic");
+        return;
+    }
+
+    const oblivion::InfoData* info = findInfoRecord(topic->infoFormID);
+    oblivion::dialogue::DialogueTopicResultInput input;
+    input.infoFormID = topic->infoFormID;
+    input.questFormID = info ? info->questFormID : 0;
+    input.infoFlags = info ? info->infoFlags : 0;
+    input.resultScript = info ? &info->resultScript : nullptr;
+    input.resultScriptExecuted = &m_infoResultScriptExecuted[topic->infoFormID];
+    input.stageBefore =
+        (m_questFlowController && input.questFormID != 0)
+            ? m_questFlowController->getCurrentStage(input.questFormID)
+            : -1;
+    if (!info) {
+        LOGW("applySelectedTopicResult: INFO 0x%08X not in ESM "
+             "(result script/flags unavailable)",
+             topic->infoFormID);
+    }
+
+    const uint32_t selfRef =
+        speakerFormID != 0 ? speakerFormID : currentDialogue->npcId;
+    const uint32_t targetRef = targetFormID;
+    oblivion::dialogue::DialogueTopicResultHooks hooks;
+    hooks.runResultScript =
+        [this, selfRef, targetRef](const oblivion::script::ScriptData& script) {
+            if (!m_scriptManager) {
+                LOGW("applySelectedTopicResult: ScriptManager not set");
+                return false;
+            }
+            return m_scriptManager->runResultScript(script, selfRef, targetRef);
+        };
+    hooks.onInfoFlagUpdated = [](uint32_t infoFormID, uint8_t flag) {
+        LOGI("DialogueTopicResult: INFO+0x22=0x%02X info=0x%08X "
+             "vtable+0x40(0x10000000)",
+             flag, infoFormID);
+    };
+    hooks.sampleQuestState =
+        [this](uint32_t questFormID, bool& running, bool& completed,
+               int32_t& stage) {
+            if (!m_questFlowController) {
+                running = false;
+                completed = false;
+                stage = -1;
+                return;
+            }
+            running = m_questFlowController->isQuestRunning(questFormID);
+            completed = m_questFlowController->isQuestCompleted(questFormID);
+            stage = m_questFlowController->getCurrentStage(questFormID);
+        };
+    hooks.onJournalStep = [](uint32_t infoFormID, uint32_t questFormID,
+                             bool stageChanged, int32_t before,
+                             int32_t after) {
+        LOGI("DialogueTopicResult: journal step info=0x%08X quest=0x%08X "
+             "stage=%d->%d changed=%d",
+             infoFormID, questFormID, before, after, stageChanged ? 1 : 0);
+    };
+
+    const oblivion::dialogue::DialogueTopicResultOutcome outcome =
+        oblivion::dialogue::applyDialogueTopicResult(input, hooks);
+    LOGI("DialogueTopicResult: done info=0x%08X script=%d/%d flag=%d "
+         "stage=%d->%d journal_step=%d",
+         input.infoFormID, outcome.resultScriptRan ? 1 : 0,
+         outcome.resultScriptSucceeded ? 1 : 0,
+         outcome.infoFlagUpdated ? 1 : 0, outcome.stageBefore,
+         outcome.stageAfter, outcome.journalStepRan ? 1 : 0);
 }
 
 std::vector<int> DialogueManager::getAvailableTopics() const {

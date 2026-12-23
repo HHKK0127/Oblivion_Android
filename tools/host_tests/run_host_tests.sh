@@ -339,6 +339,7 @@ SOURCES=(
   app/src/main/cpp/tests/pack_state_machine_tests.cpp
   app/src/main/cpp/tests/dialogue_ai_tests.cpp
   app/src/main/cpp/dialogue/dialogue_ai_canon.cpp
+  app/src/main/cpp/dialogue/dialogue_topic_result.cpp
   app/src/main/cpp/tests/barter_price_tests.cpp
   app/src/main/cpp/tests/blend_settings_tests.cpp
   app/src/main/cpp/system/blend_settings.cpp

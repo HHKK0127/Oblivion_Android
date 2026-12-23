@@ -42,6 +42,9 @@ private:
     void testConversationChainGoodbyeFallback();
     void testDialogMenuStateAndButtons();
     void testVerificationConsole();
+    void testDialogueTopicResultScriptedFlow();
+    void testDialogueTopicResultWithoutScript();
+    void testDialogueTopicResultNegativeControls();
 
     void record(const std::string& name, bool passed, const std::string& msg = "",
                 float ms = 0.0f);

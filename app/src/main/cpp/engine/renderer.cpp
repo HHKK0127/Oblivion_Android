@@ -2930,6 +2930,10 @@ bool Renderer::initDeferredAudioScriptPhysics() {
         inventoryManager.get(),
         questFlowController.get(),
         assetManager ? &assetManager->getEsmManager() : nullptr);
+    // #354: INFO result scripts run through ScriptManager on topic selection.
+    if (dialogueManager) {
+        dialogueManager->setScriptManager(scriptManager.get());
+    }
     // v1022 §4.1: SCPT records must be in ScriptManager for QUST SCRI to
     // resolve. The world/ESM job can run before this deferred job, so load
     // here when the ESM is already available (loadQuestsFromESM covers the
@@ -5386,6 +5390,7 @@ void Renderer::loadDialoguesFromESM() {
 
     // #342: the resolver reads ESMManager DIAL/INFO records and quest states.
     dialogueManager->setQuestFlowController(questFlowController.get());
+    dialogueManager->setScriptManager(scriptManager.get());
     dialogueManager->loadDialoguesFromESM(esmMgr, factionLookup,
                                           localizationManager.get());
     LOGI("DialogueManager: %zu dialogue trees loaded from ESM",
@@ -5417,6 +5422,12 @@ bool Renderer::openDialogueWithNpc(uint32_t npcFormID) {
         // Wire voice playback: resolving a topic's sound and playing it through the
         // audio manager. Missing voices degrade to silent dialogue (log only).
         dialogueUI->setOnTopicSelected([this, npcFormID](const std::string& topicId) {
+            // #354: selected INFO result script -> quest flag/stage -> journal,
+            // in v1015/v1022 order. Runs even without voice assets.
+            if (dialogueManager) {
+                dialogueManager->applySelectedTopicResult(
+                    npcFormID, 0x00000014u);
+            }
             if (!voiceSoundDatabase || !dialogueManager) {
                 return;
             }

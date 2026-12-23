@@ -449,6 +449,8 @@ void QuestFlowController::onStageTransition(const StageTransition& transition) {
     auto it = quests_.find(transition.questFormID);
     if (it == quests_.end()) return;
     it->second.currentStage = transition.toStage;
+    LOGI("Quest stage changed: quest=0x%08X from=%d to=%d",
+         transition.questFormID, transition.fromStage, transition.toStage);
     // Completion is driven by a QSDT bit0 block passing its CTDA (0x52ADF0),
     // not by reaching a stage index (v1022 §2.4).
 }
@@ -675,6 +677,10 @@ void QuestFlowController::onQuestRuntimeChanged(uint32_t questFormID,
     if (it == quests_.end()) return;
 
     QuestFlowEntry& entry = it->second;
+    // Flag update step (v1022 §2.2 step 2 / §2.3 step 3b): logged before the
+    // stage transition/journal steps so the post-selection order is visible.
+    LOGI("Quest flag update: quest=0x%08X running=%d completed=%d",
+         questFormID, running ? 1 : 0, completed ? 1 : 0);
     entry.currentStage = stageManager_.getCurrentStage(questFormID);
 
     const bool newlyCompleted =
@@ -756,6 +762,13 @@ void QuestFlowController::onJournalBlock(uint32_t questFormID, int32_t stageInde
     }
 
     QuestJournalEntry entry = buildJournalEntry(ref, type);
+    LOGI("Quest journal update: quest=0x%08X stage=%d block=%u type=%d "
+         "date=%s icon=%s body=%s",
+         questFormID, stageIndex, blockOrdinal, static_cast<int>(type),
+         entry.dateText.c_str(), entry.iconFullPath.c_str(),
+         entry.logText.c_str());
+    LOGI("CNAM notify: quest=0x%08X stage=%d block=%u text=%s",
+         questFormID, stageIndex, blockOrdinal, entry.logText.c_str());
     if (journalUpdateCallback_) {
         journalUpdateCallback_(entry);
     }
