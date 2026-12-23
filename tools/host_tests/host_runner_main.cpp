@@ -68,6 +68,7 @@
 #include "tests/skills_menu_rows_tests.h"
 #include "tests/skills_menu_layout_tests.h"
 #include "tests/class_menu_rows_tests.h"
+#include "tests/class_menu_wizard_tests.h"
 #include "tests/surface_rebuild_tests.h"
 
 // Ruling 22: a suite that skipped its real-data work is not green evidence.
@@ -515,6 +516,15 @@ int main() {
             ClassMenuRowsTests t;
             const bool ok = t.runAllTests();
             runSuite("ClassMenuRowsTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #9 stage 5: pure-logic ClassMenu create-wizard state machine
+            // (step transitions, name-entry branch, per-step row mode).
+            // Header-only, no GL.
+            ClassMenuWizardTests t;
+            const bool ok = t.runAllTests();
+            runSuite("ClassMenuWizardTests", ok, t.getSummary(), failed);
         }
 
         {
