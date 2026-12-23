@@ -66,6 +66,7 @@
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
 #include "tests/skills_menu_rows_tests.h"
+#include "tests/skills_menu_layout_tests.h"
 #include "tests/class_menu_rows_tests.h"
 #include "tests/surface_rebuild_tests.h"
 
@@ -497,6 +498,14 @@ int main() {
             SkillsMenuRowsTests t;
             const bool ok = t.runAllTests();
             runSuite("SkillsMenuRowsTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #9 stage 4: pure-logic SkillsMenu list layout (row geometry,
+            // row y formula, row hit-test). Header-only, no GL.
+            SkillsMenuLayoutTests t;
+            const bool ok = t.runAllTests();
+            runSuite("SkillsMenuLayoutTests", ok, t.getSummary(), failed);
         }
 
         {
