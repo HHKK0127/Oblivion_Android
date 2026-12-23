@@ -69,6 +69,7 @@
 #include "tests/skills_menu_layout_tests.h"
 #include "tests/class_menu_rows_tests.h"
 #include "tests/class_menu_wizard_tests.h"
+#include "tests/menu_controller_tests.h"
 #include "tests/surface_rebuild_tests.h"
 
 // Ruling 22: a suite that skipped its real-data work is not green evidence.
@@ -525,6 +526,15 @@ int main() {
             ClassMenuWizardTests t;
             const bool ok = t.runAllTests();
             runSuite("ClassMenuWizardTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #9 stage 6: pure-logic SkillsMenu / ClassMenu tap -> model
+            // controllers composing the stage 1-5 pieces (row hit-test ->
+            // selection toggle / single selection). Header-only, no GL.
+            MenuControllerTests t;
+            const bool ok = t.runAllTests();
+            runSuite("MenuControllerTests", ok, t.getSummary(), failed);
         }
 
         {
