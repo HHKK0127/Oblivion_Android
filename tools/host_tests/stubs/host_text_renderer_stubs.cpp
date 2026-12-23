@@ -6,6 +6,12 @@
 // Keep these signatures identical to text_renderer.h - the linker matches on
 // the mangled name, and a const mismatch silently leaves the symbol undefined.
 
+// ui_dialogue.cpp takes a TextRenderer pointer and only calls renderText on the
+// draw path; one stack instance lets the #353 closed-dialogue render test run
+// the real render guards without a GL/shader initialisation.
+TextRenderer::TextRenderer() {}
+TextRenderer::~TextRenderer() {}
+
 float TextRenderer::getTextWidth(const std::string& text, float scale) {
     return static_cast<float>(text.size()) * 8.0f * scale;
 }

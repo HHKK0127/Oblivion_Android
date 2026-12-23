@@ -101,6 +101,8 @@ bool UIComponentTests::runAllTests() {
     // null-pointer check.
     {
         UIDialogue ui("dialogue");
+        TextRenderer textRenderer;
+        ui.initialize(&textRenderer);
         auto dialogue = std::make_shared<Dialogue>();
         dialogue->npcName = "M'aiq the Liar";
         dialogue->addTopic(DialogueTopic("topic", "Topic", "Response"));
@@ -111,7 +113,7 @@ bool UIComponentTests::runAllTests() {
             !canRenderDialogueState(true, true, dialogue->isActive);
         ui.closeDialogue();
         const bool closed = !ui.hasDialogue();
-        ui.render();  // must return before touching the discarded dialogue
+        ui.render();  // with a live textRenderer: must return before dereferencing currentDialogue
         record("closed dialogue render returns safely",
                active && inactiveRejected && closed,
                std::string("active=") + (active ? "true" : "false") +
