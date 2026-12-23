@@ -66,6 +66,7 @@
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
 #include "tests/skills_menu_rows_tests.h"
+#include "tests/class_menu_rows_tests.h"
 #include "tests/surface_rebuild_tests.h"
 
 // Ruling 22: a suite that skipped its real-data work is not green evidence.
@@ -496,6 +497,15 @@ int main() {
             SkillsMenuRowsTests t;
             const bool ok = t.runAllTests();
             runSuite("SkillsMenuRowsTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #9 stage 3: pure-logic ClassMenu row model (playable filter,
+            // name sort, rect geometry, traits) and single-selection model.
+            // Header-only, no GL.
+            ClassMenuRowsTests t;
+            const bool ok = t.runAllTests();
+            runSuite("ClassMenuRowsTests", ok, t.getSummary(), failed);
         }
 
         {

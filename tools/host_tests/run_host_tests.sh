@@ -301,6 +301,7 @@ SOURCES=(
   app/src/main/cpp/tests/input_router_tests.cpp
   app/src/main/cpp/tests/race_sex_panel_tests.cpp
   app/src/main/cpp/tests/skills_menu_rows_tests.cpp
+  app/src/main/cpp/tests/class_menu_rows_tests.cpp
   app/src/main/cpp/ui/race_sex_panel.cpp
   app/src/main/cpp/ui/ui_panel.cpp
   app/src/main/cpp/ui/ui_component.cpp
