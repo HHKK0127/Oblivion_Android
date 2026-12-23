@@ -80,6 +80,12 @@ v1025	tmp/re/v1025_racesexmenu.md	部分確定	v1025 — RaceSexMenu 三点の�
 v1026	tmp/re/v1026_loadingmenu_engine.md	部分確定	v1026 — LoadingMenu エンジン層の残点確定（#25: fPercentage 読み手・RefreshScreen・進捗供給・開閉・強制完了）	none		2026-12-19
 v1027	tmp/re/v1027_kf_unparsed.md	記録	v1027 — アニメーション KF 未解析 302 本の停止ブロック型特定とパーサ拡張工数見積もり	none		2026-12-20
 v1028	tmp/re/v1028_esm_decider_loader.md	確定	v1028 — ESM decider 残 4 点のローダ／消費命令確定（LIGH 24B末尾・CLAS flags幅・INGR/ALCH/KEYM Value符号・RACE SNAM）	none		2026-12-20
+v1029	tmp/re/v1029_bspline_eval.md	確定	v1029 — KF B スプライン評価式の確定（NiBSpline 基底・compact 復号・CompFloat/CompTransform/Transform）	none		2026-12-22
+v1030	tmp/re/v1030_topic_resolve_gate.md	部分確定	v1030 — 会話候補生成 0x52F010 の quest group gate・INFO bit1/bit5・TCLF/重複フィルタと 0x52F830 連鎖	none		2026-12-22
+v1031	tmp/re/v1031_skillsmenu_wizard.md	部分確定	v1031 — SkillsMenu 行テンプレート不一致（v668 U-1）と ClassMenu ウィザード遷移・クラス確定先	none		2026-12-22
+v1032	tmp/re/v1032_chargen_class.md	部分確定	v1032 — chargen クラス一覧の供給元とクラス確定時の player 書き込み	none		2026-12-22
+v1033	tmp/re/v1033_player_184_1dc.md	部分確定	v1033 — `[player+0x184]` / `[player+0x1DC]` の増分経路・読み手と port 最小要件	none		2026-12-22
+v1034	tmp/re/v1034_re_task_residuals.md	部分確定	v1034 — #349/#350/#351 解析残件: script handler 名・debug text page 10・[player+0x654]	none		2026-12-23
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26
