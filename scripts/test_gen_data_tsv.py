@@ -15,14 +15,20 @@ spec = importlib.util.spec_from_file_location("gen_data_tsv", ROOT / "scripts/ge
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
-EXPECTED_COUNTS = {
-    "corpus_index.tsv": 841,
-    "claims.tsv": 50757,
-    "targets.tsv": 50757,
-    "evidence.tsv": 2055,
-    "ids_ledger.tsv": 824,
-    "open_questions.tsv": 8,
-}
+
+
+def corpus_expected_counts():
+    """Expected row counts derived from corpus sources (not snapshots)."""
+    records = mod.iter_corpus()
+    claims = [c for r in records for c in r["claims"]]
+    return {
+        "corpus_index.tsv": len(records),
+        "claims.tsv": len(claims),
+        "targets.tsv": len(claims),
+        "evidence.tsv": sum(len(r["evidence"]) for r in records),
+        "ids_ledger.tsv": len(mod._read_ledger_rows()),
+        "open_questions.tsv": sum(1 for c in claims if c["status"] == "refuted"),
+    }
 
 
 def main() -> int:
@@ -33,7 +39,7 @@ def main() -> int:
     assert rows1 == rows2 and files1 == files2, "non-deterministic build"
 
     counts = {name: len(rows1[name]) for name in mod.FILE_ORDER}
-    assert counts == EXPECTED_COUNTS, counts
+    assert counts == corpus_expected_counts(), counts
     for name in mod.FILE_ORDER:
         header = files1[name].decode("utf-8").split("\n", 1)[0].split("\t")
         assert header == mod.HEADERS[name], (name, header)

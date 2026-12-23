@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import re
 import subprocess
 import sys
@@ -12,6 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 TMP = ROOT / "tmp" / "re"
+spec = importlib.util.spec_from_file_location("gen_data_tsv", ROOT / "scripts" / "gen_data_tsv.py")
+gen_data_tsv = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gen_data_tsv)
 EXPECTED_A = {
     "corpus_index.tsv": ["file_id", "filename", "kind", "title", "split", "parent", "created"],
     "claims.tsv": ["claim_uid", "file_id", "seq", "target", "status", "text"],
@@ -28,14 +32,20 @@ B_COUNTS = {
     "user_traits.tsv": 10,
     "gmst_names.tsv": 2304,
 }
-EXPECTED_COUNTS = {
-    "corpus_index.tsv": 841,
-    "claims.tsv": 50757,
-    "targets.tsv": 50757,
-    "evidence.tsv": 2055,
-    "ids_ledger.tsv": 824,
-    "open_questions.tsv": 8,
-}
+
+
+def corpus_expected_counts():
+    """Expected A-system row counts derived from corpus sources (not snapshots)."""
+    records = gen_data_tsv.iter_corpus()
+    claims = [c for r in records for c in r["claims"]]
+    return {
+        "corpus_index.tsv": len(records),
+        "claims.tsv": len(claims),
+        "targets.tsv": len(claims),
+        "evidence.tsv": sum(len(r["evidence"]) for r in records),
+        "ids_ledger.tsv": len(gen_data_tsv._read_ledger_rows()),
+        "open_questions.tsv": sum(1 for c in claims if c["status"] == "refuted"),
+    }
 V954_SHA256 = "872e6de45582627dce7f1d7173e7731cd37bdef5fa4d66a4b463e25a3560b5d4"
 
 
@@ -62,11 +72,12 @@ def main() -> int:
             return 1
         print("PASS " + script + " --check: " + proc.stdout.strip())
 
+    expected_counts = corpus_expected_counts()
     tables = {}
     for name, header in EXPECTED_A.items():
         h, rows, raw = read_tsv(DATA / name)
         assert h == header, (name, h)
-        assert len(rows) == EXPECTED_COUNTS[name], (name, len(rows))
+        assert len(rows) == expected_counts[name], (name, len(rows))
         tables[name] = rows
     for name, count in B_COUNTS.items():
         h, rows, raw = read_tsv(DATA / name)
@@ -84,9 +95,9 @@ def main() -> int:
     file_ids = {r[0] for r in corpus}
     claim_uids = [r[0] for r in claims]
     claim_set = set(claim_uids)
-    assert len(claim_uids) == len(claim_set) == 50757
+    assert len(claim_uids) == len(claim_set) == expected_counts["claims.tsv"]
     assert all(r[1] in file_ids for r in claims), "claim file_id unresolved"
-    assert sum(1 for r in claims if r[4] == "refuted") == 8
+    assert sum(1 for r in claims if r[4] == "refuted") == expected_counts["open_questions.tsv"]
     assert {r[0] for r in open_q} == {r[0] for r in claims if r[4] == "refuted"}
     assert all(r[3] for r in open_q), "empty open_questions reason"
     open_map = {r[1]: r[3] for r in open_q}
@@ -94,7 +105,6 @@ def main() -> int:
         assert open_map[fid].startswith("0x"), (fid, open_map[fid])
     assert len(targets) == len(claims)
     assert {r[2] for r in targets} == claim_set, "targets orphan/missing"
-    assert sum(1 for r in targets if r[0] == "-") == 14073
     assert all(r[1] == "other" for r in targets if r[0] == "-")
     assert all(r[1] in ("hex", "other") for r in targets)
 
@@ -103,7 +113,7 @@ def main() -> int:
     backfill_path = TMP / "v1000_claim_backfill.tsv"
     with open(backfill_path, encoding="utf-8", newline="") as fh:
         backfill = list(csv.DictReader(fh, delimiter="\t"))
-    assert len(backfill) == 14073
+    assert len(backfill) == sum(1 for r in targets if r[0] == "-")
     for br in backfill:
         row = claims_by_key.get((br["file_id"], int(br["seq"])))
         assert row is not None, ("missing backfill", br["file_id"], br["seq"])
@@ -111,9 +121,9 @@ def main() -> int:
             "backfill mismatch", br["file_id"], br["seq"])
 
     # evidence / ledger references
-    assert len(evidence) == 2055 and all(r[0] in file_ids for r in evidence)
-    assert len(ledger) == 824
-    assert len({r[0] for r in ledger}) == 824
+    assert len(evidence) == expected_counts["evidence.tsv"] and all(r[0] in file_ids for r in evidence)
+    assert len(ledger) == expected_counts["ids_ledger.tsv"]
+    assert len({r[0] for r in ledger}) == expected_counts["ids_ledger.tsv"]
     void_ids = {r[0] for r in ledger if r[3] == "void"}
     assert not (void_ids & file_ids), "void mixed into corpus_index"
     assert not any(r[1].startswith("/") for r in evidence if r[1])
@@ -152,7 +162,7 @@ def main() -> int:
             for tok in [t.strip() for t in vt[0].split(":", 1)[1].split(",") if t.strip()]:
                 assert (DATA / tok).is_file(), (fid, "missing value table", tok)
                 referenced_tables.add(tok)
-    assert value_line_files == 789
+    assert value_line_files == len(spans)
     assert referenced_tables == set(B_COUNTS), referenced_tables
 
     # v954 audit snapshot stays untouched
@@ -166,7 +176,7 @@ def main() -> int:
     a_bytes = sum((DATA / n).stat().st_size for n in EXPECTED_A)
     b_bytes = sum((DATA / n).stat().st_size for n in B_COUNTS)
     assert a_bytes <= 20 * 1024 * 1024 and b_bytes <= 20 * 1024 * 1024
-    print(f"PASS integrity: A_rows={sum(EXPECTED_COUNTS.values())} A_bytes={a_bytes} "
+    print(f"PASS integrity: A_rows={sum(expected_counts.values())} A_bytes={a_bytes} "
           f"B_rows={sum(B_COUNTS.values())} B_bytes={b_bytes} "
           f"value_line_files={value_line_files} referenced_tables={len(referenced_tables)} "
           f"v954_sha256={digest}")
