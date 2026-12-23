@@ -43,3 +43,9 @@ logcat_crash_lines=0
     InsetsState
       mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
         InsetsSource id=d53a0001 type=navigationBars frame=[0,870][1280,960] visible=false flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=true
+
+=== restored files/data owner (post-run recheck) ===
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-23 10:53 files/data
+drwx------ 2 u0_a192 u0_a192 u:object_r:app_data_file:s0:c192,c256,c512,c768 4096 2026-12-23 10:53 files/data
+u:object_r:app_data_file:s0 DLCBattlehornCastle.bsa
+u:object_r:app_data_file:s0 DLCFrostcrag.bsa

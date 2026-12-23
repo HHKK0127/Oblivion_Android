@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 2389b1ec541dd0739f9893f17267383b7cdab2ea -->
+<!-- hash: 2695b74c7d36abd670bdf6f2cbb860d29cdada0e -->
 
 ## todo
 
@@ -133,8 +133,6 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
-- [ ] `      #340` 【検証】ムアイク通し検体（エミュレータ）
-  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
 - [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
 
@@ -325,6 +323,8 @@
   > 2026-12-20 完了: LT-4b アニメ S7/S8/S10。commit 7ab1a7c6→rebase 530f7db7（CMakeLists/host_runner_main/run_host_tests の登録競合を両テスト保持で解消）、verifier APPROVE、master 06bf003b へ ff-merge・push。AnimationS7810Tests 18/18、U1 11/11、host 64 suites ALL GREEN、陰性対照 A 1 fail/B 8 fail。CI Android 50642490475 / Real-data 50642490387 success、origin==HEAD。実機/エミュレータ未実施。
 - [x] `      #339` 【実装・長時間】LT-3b FaceGen 残結線 S6 EGT GPU テクスチャ
   > 2026-12-20 完了: LT-3b FaceGen S6。commit 320392a8→rebase 06bf003b、verifier APPROVE（FaceGenSidecarTests 168/168、RaceSexPanelTests 167/167、エミュレータ 0x501=0/GL error=0/PID生存）、master へ ff-merge・push。host 64 suites ALL GREEN、陰性対照 no_texture 5 fail/no_fallback 2 fail。CI Android 50642490475 / Real-data 50642490387 success、origin==HEAD。実機 G0011K0602760BPN 未実施、スクショ timeout 未取得。
+- [x] `      #340` 【検証】ムアイク通し検体（エミュレータ）
+  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
 - [x] `      #341` 【修正・回帰】FaceGen 頭部が描画されない（ムアイク検体 / LT-3b・LT-3a 疑い）
   > 2026-12-21 #A切り分け・修正完了（local commit、master未merge）。原因: Renderer::render が loadNpcHeadPart(assets, part.spec, coeffs, part) と out.spec に別名引数を渡し、out = HeadPartRuntime{} のリセットで spec が空になり全head partが false。修正 d027239d: facegen_head.cpp で outリセット前に const HeadPartSpec specCopy = spec; をコピーし out.spec=specCopy。回帰テスト追加: facegen_sidecar_tests.cpp の aliased 呼出し（#341 head slot0 loads with aliased spec/out）。ホスト FaceGenSidecarTests 169/169 PASS（168→169）、precheck OK。SurfaceRebuildTests 1件FAILは既存タイミングフレーク（deferred max frame <=7.0ms、未変更ソース単体で5回中4回再現 7.21-9.98ms）として記録・ALL GREENと書かず。エミュレータ after APK md5 e7b1b0b5a30034c0b50126ac1df8b527: M'aiq facegen head headkhajiit.nif / renderNpcMeshes drawn=1 parts=13、teleportcell 10 2 で Khajiit/Imperial/Argonian の facegen head 4件・drawn=4 parts=49。証跡 docs/evidence/maiq/30_facegen_head_fix.md, 30_*_log.txt, 30_*_env.txt, 31_after_fix_maiq_head.png, 32_after_fix_cell10_heads.png（allowlist 396508eb）。注: d027239d に worktree hook の docs/todo.md 空exportが混入したが 129cfae1 で base へ復元（正味差分0）。commit: d027239d, cdeb6787, 396508eb, 129cfae1, 7ea8e59b。verifier APPROVE（2026-12-21）。merge/push は未承認。
 - [x] `      #342` 【修正】DIAL/INFO 検索キー不一致と先頭 DIAL への誤フォールバック

@@ -1,6 +1,6 @@
 # 340 Maiq full run (device: emulator-5554), filtered from logcat -v time capture + final logcat -d
 # Raw capture 76,739,126 bytes; source lines CRLF-normalized to LF; key events only
-# NpcAnim npc=1002 seq=Idle occurrences in raw capture: 517; first 12 shown
+# NpcAnim lines containing npc=1002 and seq=Idle in raw capture: 517 (516 with time=); first 12 shown
 12-23 10:54:17.065 I/Renderer(14965):   Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)
 12-23 10:54:19.500 I/DialogueManager(14965): DialogueManager: Loaded 3817 dialogues, 19278 topics, 2846 faction-gated, 0 localized from ESM
 12-23 10:55:28.309 I/Renderer(14965): Game started! Opening character creation (Panel, experimental).
