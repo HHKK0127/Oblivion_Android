@@ -2,6 +2,20 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-23 (31) — #9 stage 2〜6: SkillsMenu/ClassMenu の純ロジック層（stage 5/6 は push 待ち）
+
+- **裁定**: `#9` は U-1（`tmp/re/v1031_skillsmenu_wizard.md` §1）の裁定（行テンプレは `skills_template` 主・`chargen_skill_template` フォールバック）に従い、描画・`renderer.cpp` 配線の前に純ロジック層を段階的に land する。各段は host pin で固定し、RE 未接地は 未確認 として明記（推測をピン化しない）。
+- **実装（master・local）**:
+  - stage 2 `fd965ef6`: `ui/skills_menu_selection.h`（`requiredSelectionCount` 7/2/1、`Selection`）。`SkillsMenuRowsTests` 24→52。
+  - stage 3 `356f043b`: `ui/class_menu_rows.h`（playable=CLAS bit0 フィルタ + 名前昇順、`ClassSelection`）。新 `ClassMenuRowsTests` 34。
+  - stage 4 `eee12246`: `ui/skills_menu_layout.h`（XML 接地: 行 h55/w270/stride55、list 10/75/270/550、可視 10、`hitTestRow`）。新 `SkillsMenuLayoutTests` 32。
+  - stage 5 `13951dab`: `ui/class_menu_wizard.h`（step 0..5、`modeForStep`、`onNameEntered`、`stepForward`）。新 `ClassMenuWizardTests` 43。
+  - stage 6 `ac39501e`: `ui/skills_menu_controller.h` / `ui/class_menu_controller.h`（tap→モデル）。新 `MenuControllerTests` 43。
+- **検証**: 各 stage で host ALL GREEN（#9 5 スイート計 204 pin）、verifier APPROVE（7/7、変異試験で pin 実効を確認）、`precheck` OK、`syntax_check_ui` OK (8 device-only TU)、`git diff --check` 0。push 済みは stage 1〜4（`b8efb8d4` まで）、stage 5/6 は未 push。
+- **未確認**: 実機表示、ClassMenu 行ヒットテストの原点（(0,0) 固定）、スクロールオフセット非モデル、required-count 非強制、wizard の `advance()` 0→1/4→5 と `param==4`/`param==7` の区別、retail の SkillsMenu 表示。
+- **環境**: 2026-12-23 に C: が 100% 満杯（残 2.8M）で host が I/O エラー（`error writing to ... 入力/出力エラー`）。`artifacts` + `app/build` + `rust/target`（約 8G）を人間承認のうえ削除して復旧。
+- **次**: stage 7（描画配線、`renderer.cpp` 接触）。push 承認時に stage 5/6 を push。
+
 ## 2026-12-23 (30) — #340 ムアイク通し検体 再実行（device: emulator、1280x960、master 86752581）
 
 - **裁定**: #353（endtalk crash ガード）と #354（トピック選択 → result script → フラグ → クエスト段階 → ジャーナル）の land 後、#340 を `device: emulator`（`emulator-5554`）で通し再実行する。実機 `G0011K0602760BPN` は `adb devices` に表示されたが使用しない。ムアイクの 20 topics は SCDA 0 のため、result script とクエスト段階は同一セッションの Jauffre topic 13 で確認する。
