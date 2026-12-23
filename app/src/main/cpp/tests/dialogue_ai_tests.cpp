@@ -958,7 +958,8 @@ void DialogueAiTests::testDialogueTopicResultScriptedFlow() {
     DialogueTopicResultInput input;
     input.infoFormID = infoFormID;
     input.questFormID = questFormID;
-    input.infoFlags = kInfoFlagRunResultScript;
+    // Real selectable DIAL type-0 topics carry INFO+0x25 bit3 clear.
+    input.infoFlags = 0;
     input.resultScript = &script;
     input.resultScriptExecuted = &runtimeFlag;
     input.stageBefore = flow.getCurrentStage(questFormID);
@@ -1103,17 +1104,14 @@ void DialogueAiTests::testDialogueTopicResultNegativeControls() {
         DialogueTopicResultInput input;
         input.infoFormID = infoFormID;
         input.questFormID = questFormID;
-        input.infoFlags = 0;  // negative control: bit3 clear => script skipped
+        input.infoFlags = 0;
         input.resultScript = &script;
         input.resultScriptExecuted = &runtimeFlag;
         input.stageBefore = flow.getCurrentStage(questFormID);
 
-        bool scriptCalled = false;
+        // Negative control: the result script runner is not wired (script
+        // never executes) even though the INFO carries SCDA bytecode.
         DialogueTopicResultHooks hooks;
-        hooks.runResultScript = [&](const script::ScriptData& s) {
-            scriptCalled = true;
-            return scriptManager.runResultScript(s, 0x00020002, 0x14);
-        };
         hooks.sampleQuestState =
             [&](uint32_t qid, bool& running, bool& completed, int32_t& stage) {
                 running = flow.isQuestRunning(qid);
@@ -1123,7 +1121,7 @@ void DialogueAiTests::testDialogueTopicResultNegativeControls() {
 
         const DialogueTopicResultOutcome out =
             applyDialogueTopicResult(input, hooks);
-        const bool ok = !scriptCalled && !out.resultScriptRan &&
+        const bool ok = out.resultScriptRequested && !out.resultScriptRan &&
                         !out.resultScriptSucceeded && out.infoFlagUpdated &&
                         runtimeFlag == 1 && out.stageBefore == 0 &&
                         out.stageAfter == 0 && !out.stageChanged &&
@@ -1165,7 +1163,7 @@ void DialogueAiTests::testDialogueTopicResultNegativeControls() {
         DialogueTopicResultInput input;
         input.infoFormID = infoFormID;
         input.questFormID = questFormID;
-        input.infoFlags = kInfoFlagRunResultScript;
+        input.infoFlags = 0;
         input.resultScript = &script;
         input.resultScriptExecuted = &runtimeFlag;
         input.stageBefore = flow.getCurrentStage(questFormID);

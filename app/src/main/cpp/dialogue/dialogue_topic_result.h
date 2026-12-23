@@ -10,7 +10,9 @@ namespace dialogue {
 
 // #354: post-selection processing for a conversation topic (INFO).
 // Canonical order (v1015 §3.2/§4.3 and v1022 §2.2/§2.3):
-//   1. INFO result script: 0x531470 -> 0x4FBE00 (INFO+0x25 bit3, SCDA bytes).
+//   1. INFO result script: 0x531470 -> 0x4FBE00 when the INFO carries SCDA
+//      bytecode (the one-shot selection path covers both the bit3 response
+//      chain and the bit3-clear 0x6B7C30 response-line path).
 //      A SetStage command inside the script runs 0x502CB0 -> 0x529AC0:
 //      quest runtime flag update (step 2) -> stage byte update (step 3) ->
 //      0x52B080/0x52ADF0 journal + CNAM notification (step 4, §3.2).

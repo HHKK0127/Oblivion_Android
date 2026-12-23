@@ -16,14 +16,18 @@ DialogueTopicResultOutcome applyDialogueTopicResult(
     out.stageBefore = input.stageBefore;
     out.stageAfter = input.stageBefore;
 
-    // 1. Result script: 0x531470 -> 0x4FBE00 (v1015 §3.2/§4.3). Only the
-    // INFO+0x25 bit3 path runs the embedded result script; a topic without
-    // the flag or without SCDA bytecode skips only this phase.
-    const bool wantsScript =
-        (input.infoFlags & kInfoFlagRunResultScript) != 0;
+    // 1. Result script: 0x531470 -> 0x4FBE00 (v1015 §3.2/§4.3). The UI
+    // selection path in this port is one-shot (no separate 0x52F830 chain),
+    // so any selected INFO that carries SCDA bytecode runs its result script.
+    // This matches both gates in the original: the response chain executes on
+    // INFO+0x25 bit3 (v1015 §3.2), while the response-line handler 0x6B7C30
+    // executes when bit3 is clear. Selectable DIAL type-0 topics in
+    // Oblivion.esm all carry bit3=0 (1,303 SetStage INFOs), so a bit3-only
+    // gate would never execute them. Topics without bytecode skip only this
+    // phase and still run the flag/quest-step phases below.
     const bool hasScript =
         input.resultScript != nullptr && !input.resultScript->bytecode.empty();
-    if (wantsScript && hasScript) {
+    if (hasScript) {
         out.resultScriptRequested = true;
         if (hooks.runResultScript) {
             DTR_LOGI("run result script info=0x%08X bytes=%zu",
@@ -38,7 +42,8 @@ DialogueTopicResultOutcome applyDialogueTopicResult(
         }
     } else {
         DTR_LOGI("no result script info=0x%08X bit3=%d bytes=%zu",
-                 input.infoFormID, wantsScript ? 1 : 0,
+                 input.infoFormID,
+                 (input.infoFlags & kInfoFlagRunResultScript) != 0 ? 1 : 0,
                  input.resultScript ? input.resultScript->bytecode.size() : 0);
     }
 
