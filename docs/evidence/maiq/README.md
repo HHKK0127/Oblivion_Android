@@ -118,3 +118,15 @@
 - 詳細は `38_idle_animation_fix.md`、ログ `38_idle_animation_fix_log.txt`、環境 `38_idle_animation_fix_env.txt`、最終 after 画像 `40_final_idle_pose_a.png` / `41_final_idle_pose_b.png`（参考: 初回ビルド `38`/`39`）を参照（待機で腕が下り、ログは `seq=Idle time=...` が 6 秒で wrap）。
 - `40_final_idle_pose_a.png` の頭部描画は `#341` の `d027239d`（`loadNpcHeadPart` の spec コピー修正）で解消済みであり、`#343` の idle 修正によるものではない（`#343` は T ポーズ→待機姿勢の修正）。
 - CI 赤は artifact quota 由来（`Android CI` run `51008573435` の upload 失敗）。artifact の保持期間短縮（14→1/2 日）で quota を抑えた。成功時アップロードは維持し、Release と PR smoke の依存を壊さない。
+
+## 2026-12-23 再実行（master 97d797d4、device: emulator）
+
+- `device: emulator`（`emulator-5554`、`wm size` 1920x1200 / density 240 / rotation 0）。実機 `G0011K0602760BPN` は未使用。
+- 詳細: `42_maiq_rerun.md`、環境: `42_maiq_rerun_env.txt`、logcat: `42_maiq_rerun_log.txt`、crash: `42_maiq_rerun_crash.txt`。
+- 前回失敗項目の 1 対 1:
+  - 頭部未描画 → ログで FaceGen head part 適用と `parts=13` 描画を確認（新規正面画像はカメラ画角外、既存 `40_final_idle_pose_a.png` と同一実装）。
+  - 会話不成立 → `resolveDialogueForNpc` matched=21 / 20 topics、`Dialogue opened`、画面にトピック一覧を確認。
+  - T ポーズ → `NpcAnim` の `seq=Idle time=1.000..6.000` wrap と `maxVertexDelta=61.25..61.41`、腕が体側に下りた姿勢を確認。
+- トピック選択（`selecttopic 0` / `selecttopic 5`）で応答文表示・音声解決・lip-sync を確認。
+- **未確認/FAIL**: スクリプト実行・クエスト段階はトピック選択経路に未接続。`endtalk` で `UIDialogue::renderTopicList()` の SIGSEGV を新たに確認（`42_maiq_rerun_crash.txt`）。
+- 証跡画像: `42_rerun_maiq_topics_idle.png`（トピック一覧・待機姿勢）、`43_rerun_maiq_topic5_response.png`（contract 応答）、`44_rerun_maiq_console_talk.png`（talk 実行 console）、`45_rerun_maiq_topic0_response.png`（topic 0 応答）。

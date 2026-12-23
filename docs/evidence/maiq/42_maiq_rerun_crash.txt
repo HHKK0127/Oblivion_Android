@@ -1,0 +1,35 @@
+--------- beginning of crash
+12-23 02:20:19.110 F/libc    ( 7506): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x38 in tid 7570 (GLThread 57), pid 7506 (xample.oblivion)
+12-23 02:20:26.151 F/DEBUG   ( 9421): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-23 02:20:26.151 F/DEBUG   ( 9421): Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-23 02:20:26.153 F/DEBUG   ( 9421): Revision: '0'
+12-23 02:20:26.157 F/DEBUG   ( 9421): ABI: 'x86_64'
+12-23 02:20:26.195 F/DEBUG   ( 9421): Timestamp: 2026-12-23 02:20:21.731331700+0000
+12-23 02:20:26.196 F/DEBUG   ( 9421): Process uptime: 2275s
+12-23 02:20:26.220 F/DEBUG   ( 9421): Cmdline: com.example.oblivion
+12-23 02:20:26.220 F/DEBUG   ( 9421): pid: 7506, tid: 7570, name: GLThread 57  >>> com.example.oblivion <<<
+12-23 02:20:26.220 F/DEBUG   ( 9421): uid: 10192
+12-23 02:20:26.220 F/DEBUG   ( 9421): signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000038
+12-23 02:20:26.220 F/DEBUG   ( 9421): Cause: null pointer dereference
+12-23 02:20:26.221 F/DEBUG   ( 9421):     rax 0000000000000000  rbx 00007419f6b8b3b0  rcx 0000000000000050  rdx 000000000000000d
+12-23 02:20:26.221 F/DEBUG   ( 9421):     r8  7d38000000034004  r9  0000741bcc06cc50  r10 0000000000000000  r11 0000000000000213
+12-23 02:20:26.221 F/DEBUG   ( 9421):     r12 0000000000000005  r13 0000000000000003  r14 0000000000000168  r15 0000741adc1f5c20
+12-23 02:20:26.221 F/DEBUG   ( 9421):     rdi 0000741d10cff904  rsi 0000000000000300
+12-23 02:20:26.222 F/DEBUG   ( 9421):     rbp 0000741b5c079380  rsp 00007419f6b8b310  rip 00007419efa155c7
+12-23 02:20:26.265 F/DEBUG   ( 9421): 15 total frames
+12-23 02:20:26.277 F/DEBUG   ( 9421): backtrace:
+12-23 02:20:26.278 F/DEBUG   ( 9421):       #00 pc 00000000007d75c7  /data/app/~~uU5e55xhbLS55Fwy5k21bA==/com.example.oblivion-BJgLI8uRqT9pqsSy36on1A==/lib/x86_64/libnative-lib.so (UIDialogue::renderTopicList()+919) (BuildId: 830297b1274288a3d0f609164a29b237baba59c1)
+12-23 02:20:26.318 F/DEBUG   ( 9421):       #01 pc 00000000007d69a8  /data/app/~~uU5e55xhbLS55Fwy5k21bA==/com.example.oblivion-BJgLI8uRqT9pqsSy36on1A==/lib/x86_64/libnative-lib.so (UIDialogue::render()+184) (BuildId: 830297b1274288a3d0f609164a29b237baba59c1)
+12-23 02:20:26.319 F/DEBUG   ( 9421):       #02 pc 0000000000581108  /data/app/~~uU5e55xhbLS55Fwy5k21bA==/com.example.oblivion-BJgLI8uRqT9pqsSy36on1A==/lib/x86_64/libnative-lib.so (Renderer::render(float)+16600) (BuildId: 830297b1274288a3d0f609164a29b237baba59c1)
+12-23 02:20:26.320 F/DEBUG   ( 9421):       #03 pc 0000000000accd70  /data/app/~~uU5e55xhbLS55Fwy5k21bA==/com.example.oblivion-BJgLI8uRqT9pqsSy36on1A==/lib/x86_64/libnative-lib.so (Java_com_example_oblivion_GameRenderer_nativeRenderFrame+1120) (BuildId: 830297b1274288a3d0f609164a29b237baba59c1)
+12-23 02:20:26.320 F/DEBUG   ( 9421):       #04 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-23 02:20:26.320 F/DEBUG   ( 9421):       #05 pc 0000000002003ac8  /memfd:jit-cache (deleted) (offset 0x2000000) (com.example.oblivion.GameRenderer.onDrawFrame+1112)
+12-23 02:20:26.321 F/DEBUG   ( 9421):       #06 pc 00000000003708a1  /apex/com.android.art/lib64/libart.so (nterp_helper+7345) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-23 02:20:26.321 F/DEBUG   ( 9421):       #07 pc 00000000004dfed0  /system/framework/framework.jar (android.opengl.GLSurfaceView$GLThread.guardedRun+1096)
+12-23 02:20:26.331 F/DEBUG   ( 9421):       #08 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-23 02:20:26.331 F/DEBUG   ( 9421):       #09 pc 00000000004e0508  /system/framework/framework.jar (android.opengl.GLSurfaceView$GLThread.run+52)
+12-23 02:20:26.331 F/DEBUG   ( 9421):       #10 pc 00000000003784c4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-23 02:20:26.332 F/DEBUG   ( 9421):       #11 pc 00000000003c535c  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+204) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-23 02:20:26.334 F/DEBUG   ( 9421):       #12 pc 0000000000853176  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1510) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-23 02:20:26.335 F/DEBUG   ( 9421):       #13 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-23 02:20:26.335 F/DEBUG   ( 9421):       #14 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)

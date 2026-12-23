@@ -1,0 +1,25 @@
+date_utc=2026-12-23T01:41-02:20Z
+device_scope=device: emulator (emulator-5554 only; real device G0011K0602760BPN listed by adb devices but not used)
+model=sdk_gphone64_x86_64
+release=14
+abi=x86_64
+wm_size=Physical size: 1920x1200
+wm_density=Physical density: 240
+user_rotation=0
+accelerometer_rotation=0
+sdcard_OblivionData_count=18
+files_data_count=18
+boot_completed=1
+git_head=97d797d4fbc27f34120f6be4f381c60506333a49
+build_command=gradlew.bat :app:assembleDebug -Pandroid.injected.build.abi=x86_64 -Poblivion.rust.dir=C:/Users/hiroki.kogarumai/Oblivion_wt_341/rust -Poblivion.rust.offline=true --console=plain
+build_result=BUILD SUCCESSFUL in 6m 12s
+build_tasks=39 actionable tasks: 6 executed, 33 up-to-date
+apk_path_wsl=/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_341/app/build/intermediates/apk/debug/app-debug.apk
+apk_size=141923345
+apk_md5=d52e7effb7f532590280c2dc6a6ba133
+apk_sha256=c6f798e73aa36963c3443230c499258a380cac5e336e5992ce8f4c6618a2a159
+device_package_path=/data/app/~~uU5e55xhbLS55Fwy5k21bA==/com.example.oblivion-BJgLI8uRqT9pqsSy36on1A==/base.apk
+device_md5=d52e7effb7f532590280c2dc6a6ba133
+versionCode=1000 minSdk=25 targetSdk=34
+versionName=0.1.0
+install_result=Success (adb -s emulator-5554 install -r -t)

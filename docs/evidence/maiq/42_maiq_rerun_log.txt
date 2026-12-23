@@ -1,0 +1,513 @@
+--------- beginning of main
+12-23 01:43:15.214 I/Renderer( 7506): ===== Renderer::initSync() START with 1920x1080 =====
+12-23 01:43:16.076 I/Renderer( 7506): LocalizationManager core initialized (JPWiki TSV deferred)
+12-23 01:43:16.199 I/Renderer( 7506): === initGameSystemsSync() called ===
+12-23 01:43:16.250 I/Renderer( 7506): Actual OpenGL viewport: 1920x1200
+12-23 01:43:16.251 I/Renderer( 7506): Using actual viewport dimensions: 1920x1200 (instead of init 1920x1080)
+12-23 01:43:16.251 I/Renderer( 7506): Creating SettingsManager...
+12-23 01:43:16.465 I/Renderer( 7506): SettingsManager initialized successfully
+12-23 01:43:16.588 I/Renderer( 7506): LocalizationManager language synced from settings: en
+12-23 01:43:16.589 I/Renderer( 7506): Target FPS changed to: 60 (16.67 ms per frame)
+12-23 01:43:16.590 I/Renderer( 7506): Frame rate cap applied from settings: 60 fps
+12-23 01:43:16.590 I/Renderer( 7506): Creating TextRenderer...
+12-23 01:43:19.166 I/Renderer( 7506): TextRenderer initialized successfully with size 1920x1200 (CJK sync=0)
+12-23 01:43:19.166 I/Renderer( 7506): Creating UISystem...
+12-23 01:43:19.532 I/Renderer( 7506): UISystem initialized successfully (Phase 9 UI Framework ready)
+12-23 01:43:19.555 I/Renderer( 7506): Creating ResponsiveUIManager...
+12-23 01:43:19.556 I/Renderer( 7506): ResponsiveUIManager initialized successfully
+12-23 01:43:19.556 I/Renderer( 7506): Creating UIFloatingText...
+12-23 01:43:19.556 I/Renderer( 7506): UIFloatingText initialized successfully
+12-23 01:43:19.556 I/Renderer( 7506): SubtitleSystem initialized successfully
+12-23 01:43:19.556 I/Renderer( 7506): Creating AnimationSubscriber...
+12-23 01:43:19.703 I/Renderer( 7506): AnimationSubscriber created successfully
+12-23 01:43:19.703 I/Renderer( 7506): Creating AudioSubscriber...
+12-23 01:43:19.907 I/Renderer( 7506): AudioSubscriber created successfully
+12-23 01:43:19.915 I/Renderer( 7506): Creating AssetManager...
+12-23 01:43:19.917 I/Renderer( 7506): AssetManager initialized successfully
+12-23 01:43:19.917 I/Renderer( 7506): Creating SkyWeatherSystem...
+12-23 01:43:20.254 I/Renderer( 7506): SkyWeatherSystem initialized
+12-23 01:43:20.256 I/Renderer( 7506): InitSync: usable data path; launcher deferred, title screen sync
+12-23 01:43:20.360 I/Renderer( 7506): LoadingScreen initialized
+12-23 01:43:23.007 I/Renderer( 7506): Oblivion fonts loaded for title screen
+12-23 01:43:23.019 I/Renderer( 7506): All game systems initialized
+12-23 01:43:23.019 I/Renderer( 7506): initGameSystemsSync() completed
+12-23 01:43:23.019 I/Renderer( 7506): Step 3: Initializing RetroFilter FBO/RBO (sync)
+12-23 01:43:23.158 I/Renderer( 7506): StartupDeferred queued 18 job(s); cap=1 job/frame firstFrameSkipped=1
+12-23 01:43:23.202 I/Renderer( 7506): InitSync completed sync essentials in 7987.9 ms; deferred jobs=18 (FBO/RBO + essential shaders ready; cap=1 job/frame)
+12-23 01:43:23.227 I/Renderer( 7506): ===== Renderer::resize() called with 1920x1200 =====
+12-23 01:43:23.227 I/Renderer( 7506): Renderer resized to: 1920x1200
+12-23 01:43:23.228 I/Renderer( 7506): ResponsiveUIManager updated, UI Scale: 1.11
+12-23 01:43:23.252 I/Renderer( 7506): UI Scale factor: 1.11
+12-23 01:43:23.252 I/Renderer( 7506): TextRenderer exists, calling setScreenSize(1920, 1200)
+12-23 01:43:23.254 I/Renderer( 7506): TextRenderer screen size updated to: 1920x1200
+12-23 01:43:23.270 I/Renderer( 7506): RetroFilter resolution updated to: 1920x1200
+12-23 01:43:23.271 I/Renderer( 7506): SurfaceRebuild queued: shaders=9 textures=0 terrainCells=0 layoutUpdates=1 caps=1/4/1/1
+12-23 01:43:23.271 I/Renderer( 7506): surfaceChanged native sync completed: 1920x1200 in 44.0 ms (target < 2000 ms) deferred pending shaders=9 textures=0 terrainCells=0 layoutUpdates=1
+12-23 01:43:23.990 I/Renderer( 7506): UISystem screen size updated to: 1920x1200
+12-23 01:43:24.302 I/Renderer( 7506): TitleScreen screen size updated to: 1920x1200
+12-23 01:43:24.311 I/Renderer( 7506): Deferred UI layout resize applied: 1920x1200
+12-23 01:43:24.312 I/Renderer( 7506): SurfaceRebuild frame=1 consumed shaders=1 textures=0 terrainCells=0 pending=8/0/0
+12-23 01:43:29.664 I/Renderer( 7506): InitDeferred job 1/18 'localization.jpwiki' took 4234.7 ms
+12-23 01:43:29.870 I/Renderer( 7506): Water shader compiled (program=24)
+12-23 01:43:29.870 I/Renderer( 7506): SurfaceRebuild frame=2 consumed shaders=1 textures=0 terrainCells=0 pending=7/0/0
+12-23 01:43:32.400 I/Renderer( 7506): InitDeferred job 2/18 'text.cjkFonts' took 1990.4 ms
+12-23 01:43:32.471 I/Renderer( 7506): Sky dome shader compiled (program=27), indices=2304
+12-23 01:43:32.475 I/Renderer( 7506): SurfaceRebuild frame=3 consumed shaders=1 textures=0 terrainCells=0 pending=6/0/0
+12-23 01:43:32.640 I/Renderer( 7506): Launcher textures loaded
+12-23 01:43:32.645 I/Renderer( 7506): LauncherScreen initialized
+12-23 01:43:32.648 I/Renderer( 7506): LauncherScreen initialized
+12-23 01:43:32.648 I/Renderer( 7506): InitDeferred job 3/18 'ui.launcher' took 17.7 ms
+12-23 01:43:32.725 I/Renderer( 7506): Interior shader compiled successfully
+12-23 01:43:32.726 I/Renderer( 7506): SurfaceRebuild frame=4 consumed shaders=1 textures=0 terrainCells=0 pending=5/0/0
+12-23 01:43:33.448 I/Renderer( 7506): InitDeferred job 4/18 'retro.filterShaders' took 569.5 ms
+12-23 01:43:33.529 I/Renderer( 7506): Static shader compiled successfully
+12-23 01:43:33.529 I/Renderer( 7506): SurfaceRebuild frame=5 consumed shaders=1 textures=0 terrainCells=0 pending=4/0/0
+12-23 01:43:34.128 I/Renderer( 7506): InitDeferred job 5/18 'ui.fontsA' took 322.6 ms
+12-23 01:43:34.343 I/Renderer( 7506): NPC bind-pose shader compiled successfully
+12-23 01:43:34.343 I/Renderer( 7506): SurfaceRebuild frame=6 consumed shaders=1 textures=0 terrainCells=0 pending=3/0/0
+12-23 01:43:34.906 I/Renderer( 7506): InitDeferred job 6/18 'ui.fontsB' took 313.8 ms
+12-23 01:43:35.063 I/Renderer( 7506): ObjLod shader compiled successfully
+12-23 01:43:35.063 I/Renderer( 7506): SurfaceRebuild frame=7 consumed shaders=1 textures=0 terrainCells=0 pending=2/0/0
+12-23 01:43:35.383 I/Renderer( 7506): InitDeferred core.gameManagers start
+12-23 01:43:35.383 I/Renderer( 7506): Creating NpcManager...
+12-23 01:43:35.391 I/Renderer( 7506): NpcManager initialized successfully
+12-23 01:43:35.391 I/Renderer( 7506): Creating WorldManager...
+12-23 01:43:35.392 I/Renderer( 7506): Calling WorldManager::initialize() with managers...
+12-23 01:43:35.510 I/Renderer( 7506): WorldManager initialized successfully
+12-23 01:43:35.510 I/Renderer( 7506): Creating ObjectPlacer...
+12-23 01:43:35.557 I/Renderer( 7506): ObjectPlacer initialized successfully
+12-23 01:43:35.612 I/Renderer( 7506): PlayerController initialized successfully
+12-23 01:43:35.614 I/Renderer( 7506): Creating WorldLoader...
+12-23 01:43:35.655 I/Renderer( 7506): WorldLoader initialized successfully
+12-23 01:43:35.656 I/Renderer( 7506): Camera initialized
+12-23 01:43:35.827 I/Renderer( 7506): InventoryManager initialized successfully
+12-23 01:43:35.847 I/Renderer( 7506): DialogueManager initialized successfully
+12-23 01:43:35.848 I/Renderer( 7506): BookReader initialized successfully
+12-23 01:43:35.903 I/Renderer( 7506): QuestFlowController initialized successfully
+12-23 01:43:35.904 I/Renderer( 7506): AlchemySystem initialized successfully
+12-23 01:43:35.949 I/Renderer( 7506): EnchantingSystem initialized successfully
+12-23 01:43:35.950 I/Renderer( 7506): InventoryUI initialized successfully
+12-23 01:43:35.962 I/Renderer( 7506): PerformanceMonitor initialized
+12-23 01:43:36.078 I/Renderer( 7506): SaveManager initialized
+12-23 01:43:36.079 I/Renderer( 7506): Found 12 save slots
+12-23 01:43:36.095 I/Renderer( 7506): InitDeferred job 7/18 'core.gameManagers' took 712.0 ms
+12-23 01:43:36.290 I/Renderer( 7506): Terrain shader compiled (program=60)
+12-23 01:43:36.291 I/Renderer( 7506): SurfaceRebuild frame=8 consumed shaders=1 textures=0 terrainCells=0 pending=1/0/0
+12-23 01:43:36.727 I/Renderer( 7506): bInvalidateOlderFiles=1 (loose vs BSA priority)
+12-23 01:43:36.729 I/Renderer( 7506): Loading BSA archives (dataPath: /data/user/0/com.example.oblivion/files/data, sArchiveList: built-in defaults)...
+12-23 01:43:37.753 I/Renderer( 7506):   [OK] Loaded BSA: Oblivion - Meshes.bsa
+12-23 01:43:38.584 I/Renderer( 7506):   [OK] Loaded BSA: Oblivion - Textures - Compressed.bsa
+12-23 01:43:38.671 I/Renderer( 7506):   [OK] Loaded BSA: Oblivion - Sounds.bsa
+12-23 01:43:42.317 I/Renderer( 7506):   [OK] Loaded BSA: Oblivion - Voices1.bsa
+12-23 01:43:46.547 I/Renderer( 7506):   [OK] Loaded BSA: Oblivion - Voices2.bsa
+12-23 01:43:46.970 I/Renderer( 7506):   [OK] Loaded BSA: Oblivion - Misc.bsa
+12-23 01:43:47.286 I/Renderer( 7506):   [OK] Loaded BSA: DLCShiveringIsles - Meshes.bsa
+12-23 01:43:47.585 I/Renderer( 7506):   [OK] Loaded BSA: DLCShiveringIsles - Textures.bsa
+12-23 01:43:47.757 I/Renderer( 7506):   [OK] Loaded BSA: DLCShiveringIsles - Sounds.bsa
+12-23 01:43:50.812 I/Renderer( 7506):   [OK] Loaded BSA: DLCShiveringIsles - Voices.bsa
+12-23 01:43:52.351 I/Renderer( 7506):   [OK] Loaded BSA: Knights.bsa
+12-23 01:43:52.638 I/Renderer( 7506):   [OK] Loaded BSA: DLCBattlehornCastle.bsa
+12-23 01:43:52.706 I/Renderer( 7506):   [OK] Loaded BSA: DLCFrostcrag.bsa
+12-23 01:43:52.946 I/Renderer( 7506):   [OK] Loaded BSA: DLCHorseArmor.bsa
+12-23 01:43:53.133 I/Renderer( 7506):   [OK] Loaded BSA: DLCOrrery.bsa
+12-23 01:43:53.353 I/Renderer( 7506):   [OK] Loaded BSA: DLCThievesDen.bsa
+12-23 01:43:53.421 I/Renderer( 7506):   [OK] Loaded BSA: DLCVileLair.bsa
+12-23 01:43:53.422 I/Renderer( 7506): Loaded 17 / 17 BSA archives
+12-23 01:43:55.159 I/Renderer( 7506): Loading ESM game data (fallback, no plugins.txt)...
+12-23 01:43:55.160 I/Renderer( 7506): Oblivion.esm is present but not ready yet (copy in progress) - retrying
+12-23 01:43:55.160 I/Renderer( 7506): Scenario build deferred until game data load completes
+12-23 01:43:55.187 I/Renderer( 7506): InitDeferred job 8/18 'gameData.bsaAndScenario' took 18460.2 ms
+12-23 01:43:55.283 I/Renderer( 7506): Placeholder entity shader compiled successfully
+12-23 01:43:55.283 I/Renderer( 7506): SurfaceRebuild frame=9 consumed shaders=1 textures=0 terrainCells=0 pending=0/0/0
+12-23 01:43:55.286 I/Renderer( 7506): SurfaceRebuild complete after 9 frame(s)
+12-23 01:43:55.572 I/Renderer( 7506): InitDeferred ui.panelsA start
+12-23 01:43:55.572 I/Renderer( 7506): Creating SpellSelectionPanel...
+12-23 01:43:55.573 I/Renderer( 7506): SpellSelectionPanel initialized successfully
+12-23 01:43:55.573 I/Renderer( 7506): Creating VirtualController...
+12-23 01:43:55.585 I/Renderer( 7506): VirtualController initialized successfully
+12-23 01:43:55.586 I/Renderer( 7506): Creating HUD System...
+12-23 01:43:55.590 I/Renderer( 7506): HUDRenderer initialized successfully
+12-23 01:43:55.590 I/Renderer( 7506): UIHudCompass initialized successfully
+12-23 01:43:55.590 I/Renderer( 7506): UIHudStatusDisplay initialized successfully
+12-23 01:43:55.591 I/Renderer( 7506): Crosshair initialized successfully
+12-23 01:43:55.591 I/Renderer( 7506): UITargetInfo initialized successfully
+12-23 01:43:55.598 I/Renderer( 7506): UIActiveEffects initialized successfully
+12-23 01:43:57.129 I/Renderer( 7506): UIDialogue initialized successfully
+12-23 01:43:57.129 I/Renderer( 7506): UIBookReader initialized successfully
+12-23 01:43:57.149 I/Renderer( 7506): InitDeferred job 9/18 'ui.panelsA' took 1576.9 ms
+12-23 01:43:57.412 I/Renderer( 7506): InitDeferred ui.panelsB start
+12-23 01:43:57.413 I/Renderer( 7506): Creating ContainerMenu...
+12-23 01:44:00.129 I/Renderer( 7506): UIContainerMenu initialized successfully
+12-23 01:44:00.129 I/Renderer( 7506): Creating ShopMenu...
+12-23 01:44:00.130 I/Renderer( 7506): UIShop initialized successfully
+12-23 01:44:00.156 I/Renderer( 7506): Creating SleepWaitMenu...
+12-23 01:44:02.425 I/Renderer( 7506): UISleepWaitMenu initialized successfully
+12-23 01:44:02.425 I/Renderer( 7506): Creating LevelUpMenu...
+12-23 01:44:03.355 I/Renderer( 7506): UILevelUpMenu initialized successfully
+12-23 01:44:03.355 I/Renderer( 7506): Creating QuickKeysMenu...
+12-23 01:44:03.356 I/Renderer( 7506): UIQuickKeysMenu initialized successfully
+12-23 01:44:03.356 I/Renderer( 7506): Creating FastTravelController...
+12-23 01:44:03.357 I/Renderer( 7506): FastTravelController created
+12-23 01:44:03.357 I/Renderer( 7506): Creating CharacterCreation...
+12-23 01:44:03.380 I/Renderer( 7506): UICharacterCreation initialized successfully
+12-23 01:44:03.380 I/Renderer( 7506): InitDeferred job 10/18 'ui.panelsB' took 5967.6 ms
+12-23 01:44:03.586 I/Renderer( 7506): InitDeferred ui.debug start
+12-23 01:44:03.623 I/Renderer( 7506): Creating DebugHUD...
+12-23 01:44:03.624 I/Renderer( 7506): DebugHUD initialized successfully
+12-23 01:44:03.625 I/Renderer( 7506): Creating GameConsole...
+12-23 01:44:03.683 I/Renderer( 7506): GameConsole initialized successfully
+12-23 01:44:03.720 I/DebugMenu( 7506): DebugMenu initialized
+12-23 01:44:03.720 I/DebugMenu( 7506): setScreenSize(1920,1200) s=1.111 safe=(155.6,14.4,48.0,96.0) density=2.00 minTouch=96.0
+12-23 01:44:03.733 I/DebugMenu( 7506): WorldManager connected to WorldViewer
+12-23 01:44:03.757 I/Renderer( 7506): DebugMenu initialized successfully
+12-23 01:44:03.757 I/Renderer( 7506): DebugSystem initialized successfully
+12-23 01:44:03.758 I/Renderer( 7506): InitDeferred job 11/18 'ui.debug' took 182.9 ms
+12-23 01:44:04.071 I/Renderer( 7506): InitDeferred console.refs.debugTools start
+12-23 01:44:04.096 I/Renderer( 7506): GameSystemRefs connected to game systems
+12-23 01:44:04.096 I/Renderer( 7506): Creating NpcDebugVisualizer...
+12-23 01:44:04.098 I/Renderer( 7506): NpcDebugVisualizer initialized successfully
+12-23 01:44:04.098 I/Renderer( 7506): Creating WorldDebugInfo...
+12-23 01:44:04.148 I/Renderer( 7506): WorldDebugInfo initialized successfully
+12-23 01:44:04.148 I/Renderer( 7506): Creating PerformanceGraph...
+12-23 01:44:04.215 I/Renderer( 7506): PerformanceGraph initialized successfully
+12-23 01:44:04.216 I/Renderer( 7506): Creating DebugDraw...
+12-23 01:44:04.444 I/Renderer( 7506): DebugDraw initialized successfully
+12-23 01:44:04.445 I/Renderer( 7506): Creating SettingsUI...
+12-23 01:44:04.532 W/Renderer( 7506): SettingsUI: Failed to load panel background texture
+12-23 01:44:04.560 I/Renderer( 7506): SettingsUI initialized successfully
+12-23 01:44:04.560 I/Renderer( 7506): Creating SaveLoadUI...
+12-23 01:44:04.560 I/Renderer( 7506): SaveLoadUI created (full initialization deferred)
+12-23 01:44:04.602 I/Renderer( 7506): InitDeferred job 12/18 'console.refs.debugTools' took 512.6 ms
+12-23 01:44:04.976 I/Renderer( 7506): InitDeferred optionsA start
+12-23 01:44:09.287 I/Renderer( 7506): Gameplay settings applied: difficulty=50 (x1.000) crosshair=1 subtitles=0/1
+12-23 01:44:09.302 I/Renderer( 7506): InitDeferred job 13/18 'options.A' took 4325.6 ms
+12-23 01:44:09.684 I/Renderer( 7506): InitDeferred optionsB start
+12-23 01:44:14.495 I/Renderer( 7506): InitDeferred job 14/18 'options.B' took 4810.4 ms
+12-23 01:44:14.845 I/Renderer( 7506): InitDeferred saveLoadUi start
+12-23 01:44:15.251 I/Renderer( 7506): SaveLoadUI initialized successfully (screen 1920x1200)
+12-23 01:44:15.252 I/Renderer( 7506): InitDeferred job 15/18 'saveLoadUI' took 407.0 ms
+12-23 01:44:15.478 I/Renderer( 7506): InitDeferred audio.script.physics start
+12-23 01:44:15.478 I/Renderer( 7506): Initializing AudioManager...
+12-23 01:44:15.703 I/Renderer( 7506): AudioManager initialized successfully
+12-23 01:44:15.704 I/Renderer( 7506): Loading sound definitions...
+12-23 01:44:15.746 I/Renderer( 7506): Sound definitions loaded successfully
+12-23 01:44:15.756 I/Renderer( 7506): Audio volumes applied from settings: master=1.00 music=0.30 effect=0.80 voice=0.80 foot=0.80
+12-23 01:44:15.779 I/Renderer( 7506): Initializing ScriptManager...
+12-23 01:44:15.814 I/Renderer( 7506): ScriptManager initialized successfully
+12-23 01:44:15.815 I/Renderer( 7506): Initializing Jolt Physics...
+12-23 01:44:15.927 I/Renderer( 7506): Jolt Physics initialized successfully
+12-23 01:44:15.929 I/Renderer( 7506): Player physics character created at (0.00, 0.00, 0.00)
+12-23 01:44:15.939 I/Renderer( 7506): InitDeferred job 16/18 'audio.script.physics' took 460.5 ms
+12-23 01:44:16.189 I/Renderer( 7506): InitDeferred map.inventory start
+12-23 01:44:16.189 I/Renderer( 7506): Creating MapSystem...
+12-23 01:44:16.189 I/Renderer( 7506): MapSystem initialized
+12-23 01:44:16.190 I/Renderer( 7506): MapUI created and registered in UISystem
+12-23 01:44:16.202 I/Renderer( 7506): MiniMap created and registered in UISystem
+12-23 01:44:16.202 I/Renderer( 7506): Creating InventoryGrid...
+12-23 01:44:16.227 I/Renderer( 7506): InventoryGrid initialized (max weight 150.0 kg)
+12-23 01:44:16.228 I/Renderer( 7506): EquipmentManager initialized
+12-23 01:44:16.228 I/Renderer( 7506): EquipmentEffectSystem created (pending Player CharacterStatus integration)
+12-23 01:44:16.230 I/Renderer( 7506): CrimeReputationSystem initialized
+12-23 01:44:16.230 I/Renderer( 7506): Test items added to inventory
+12-23 01:44:16.231 I/Renderer( 7506): UIInventoryPanel created and registered in UISystem
+12-23 01:44:16.235 I/Renderer( 7506): UICharacterSheet created and registered in UISystem
+12-23 01:44:17.114 I/Renderer( 7506): UIQuestLog connected to QuestFlowController journal
+12-23 01:44:17.115 I/Renderer( 7506): UIToast initialized for quest journal notifications
+12-23 01:44:17.115 I/Renderer( 7506): InitDeferred job 17/18 'map.inventory' took 925.7 ms
+12-23 01:44:17.309 I/Renderer( 7506): InitDeferred lateIntegration start
+12-23 01:44:17.432 I/Renderer( 7506): DistantLodManager initialized for the render path
+12-23 01:44:17.433 I/Renderer( 7506): Initializing Imperial Weave...
+12-23 01:44:17.451 I/Renderer( 7506): QuestFlowController initialized successfully
+12-23 01:44:17.451 I/Renderer( 7506): CombatManager connected to Imperial Weave EventBus
+12-23 01:44:17.462 I/Renderer( 7506): PlayerController connected to Imperial Weave EventBus
+12-23 01:44:17.462 I/Renderer( 7506): WorldLoader connected to Imperial Weave EventBus
+12-23 01:44:17.462 I/Renderer( 7506): UIFloatingText connected to Imperial Weave EventBus
+12-23 01:44:17.465 I/Renderer( 7506): AnimationSubscriber connected to Imperial Weave EventBus
+12-23 01:44:17.482 I/Renderer( 7506): AudioSubscriber connected to Imperial Weave EventBus
+12-23 01:44:17.482 I/Renderer( 7506): Imperial Weave initialized successfully
+12-23 01:44:17.482 I/Renderer( 7506): InitDeferred job 18/18 'lateIntegration' took 173.4 ms
+12-23 01:44:17.482 I/Renderer( 7506): InitDeferred complete: 18 job(s) in 18 frame(s)
+12-23 01:44:17.615 I/Renderer( 7506): Retrying game data load (1/300; data path present, archives not loaded)
+12-23 01:44:17.615 I/Renderer( 7506): loadBSAArchives: BSA scan already done, retrying the ESM load
+12-23 01:44:17.616 I/Renderer( 7506): Loading ESM game data (fallback, no plugins.txt)...
+12-23 01:45:32.475 I/Renderer( 7506):   [OK] Extracted Oblivion.esm (277504985 bytes)
+12-23 01:45:32.479 I/Renderer( 7506): Parsing Oblivion.esm on a worker thread...
+12-23 01:46:01.859 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 0, Coords: (716.0, 955.0)
+12-23 01:46:01.859 I/Renderer( 7506): Touch converted: (716.0, 955.0) -> (716.0, 955.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:46:02.506 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 1, Coords: (716.0, 955.0)
+12-23 01:46:02.508 I/Renderer( 7506): Touch converted: (716.0, 955.0) -> (716.0, 955.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:47:35.036 I/Renderer( 7506):   [OK] Loaded Oblivion.esm (async, accepted esm size=277504985)
+12-23 01:47:35.075 I/Renderer( 7506): Record count: 1112136
+12-23 01:47:35.075 I/Renderer( 7506): Plugin count: 1
+12-23 01:47:35.079 I/Renderer( 7506): CELL records: 35494
+12-23 01:47:35.099 I/Renderer( 7506): NPC_ records: 2482
+12-23 01:47:35.115 I/Renderer( 7506): WEAP records: 1319
+12-23 01:47:35.504 I/Renderer( 7506): === createTestScenario() START ===
+12-23 01:47:35.504 I/Renderer( 7506): === Building world from ESM data ===
+12-23 01:47:35.535 I/Renderer( 7506): SkyWeatherSystem: 21 WTHR records applied from ESM (19 CLMT)
+12-23 01:47:35.566 I/Renderer( 7506): Loading 35494 cells from ESM data (84 worldspaces, main=0x0000003C with 14687 cells)
+12-23 01:47:35.591 I/Renderer( 7506): SkyWeatherSystem: climate 0x0000015F applied weather=0x00038EEE MODB=0.00 WTHR_MODL=7/7 CLMT_MODL=15/15 CLMT_GNAM=17/17
+12-23 01:47:35.746 I/Renderer( 7506): Main worldspace 0x0000003C: per-cell XCLW water only (no WRLD default)
+12-23 01:47:35.758 I/Renderer( 7506):   Cell: 0x00008175 '' () grid=[-1,-8]
+12-23 01:47:35.779 I/Renderer( 7506):   Cell: 0x00008173 '' () grid=[-2,-8]
+12-23 01:47:35.786 I/Renderer( 7506):   Cell: 0x00008172 '' () grid=[-3,-8]
+12-23 01:47:35.787 I/Renderer( 7506):   Cell: 0x00008171 '' () grid=[-4,-8]
+12-23 01:47:35.821 I/Renderer( 7506):   Cell: 0x00008170 '' () grid=[-5,-8]
+12-23 01:47:35.822 I/Renderer( 7506):   Cell: 0x0000816F '' () grid=[-6,-8]
+12-23 01:47:35.822 I/Renderer( 7506):   Cell: 0x0000816E '' () grid=[-7,-8]
+12-23 01:47:35.822 I/Renderer( 7506):   Cell: 0x0000816D '' () grid=[-8,-8]
+12-23 01:47:35.937 I/Renderer( 7506): Registered 14686 exterior cells (1855 interior skipped, 18952 other worldspaces skipped, 1 duplicate grid squares)
+12-23 01:47:36.626 I/Renderer( 7506): Indexed 579849 exterior reference positions for AI package locations
+12-23 01:47:36.666 I/Renderer( 7506): Processing 1029280 references from ESM data (ACHR=2190, ACRE=1473, REFR=1025617)
+12-23 01:47:36.883 I/Renderer( 7506):   Placed NPC: 0x0001A118 'S'fara' at (89032.2, 566.9, -34488.9)
+12-23 01:47:36.929 I/Renderer( 7506):   Placed NPC: 0x000133BB 'Gaius Prentus' at (88984.0, 592.4, -34302.7)
+12-23 01:47:36.935 I/Renderer( 7506):   Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)
+12-23 01:47:37.055 I/Renderer( 7506):   Placed NPC: 0x000C5746 'Agnar the Unwavering' at (145033.0, 31163.6, 139161.5)
+12-23 01:47:37.065 I/Renderer( 7506):   Placed NPC: 0x000C5728 'Andre Labouche' at (131907.2, 20317.0, 138797.0)
+12-23 01:47:37.110 I/Renderer( 7506):   Placed NPC: 0x000C47C8 'Camonna Tong Thug' at (129307.5, 16808.0, 124822.1)
+12-23 01:47:37.156 I/Renderer( 7506):   Placed NPC: 0x000C47C7 'Camonna Tong Thug' at (129294.0, 16808.0, 124583.9)
+12-23 01:47:37.157 I/Renderer( 7506):   Placed NPC: 0x000C45B8 'Shady Sam' at (20751.1, 3554.7, 69931.8)
+12-23 01:47:59.693 I/Renderer( 7506): Placed 344 actors and 577715 object references (575155 resolved to a model, 391854 STAT, 2560 unresolvable; 449431 interior refs skipped, 0 unowned refs skipped)
+12-23 01:48:01.180 I/Renderer( 7506): Door transitions: 4353 doors registered (6791 door REFRs, 2438 without XTEL, 0 target ref unresolved, 0 target cell unresolved)
+12-23 01:48:02.745 I/DialogueManager( 7506): DialogueManager: Loaded 3817 dialogues, 19278 topics, 2846 faction-gated, 0 localized from ESM
+12-23 01:48:02.745 I/Renderer( 7506): DialogueManager: 3817 dialogue trees loaded from ESM
+12-23 01:48:02.780 I/Renderer( 7506): BookReader bound to ESMManager (887 books available)
+12-23 01:48:32.495 I/Renderer( 7506): ScriptManager loaded 2393 SCPT scripts from ESM
+12-23 01:48:40.954 I/Renderer( 7506): QuestFlowController: 390 quests registered from ESM
+12-23 01:48:40.964 I/Renderer( 7506): Loading 31823 terrain records from ESM data
+12-23 01:48:41.023 I/Renderer( 7506): Terrain assigned to 14686 cells (16103 records had no matching cell, 201082 ATXT/VTXT layers kept compact)
+12-23 01:48:41.028 I/Renderer( 7506): Exterior cells with terrain: 14686
+12-23 01:48:41.040 I/Renderer( 7506): Loaded 1319 weapons from ESM data
+12-23 01:48:41.043 I/Renderer( 7506): Found 84 worldspaces
+12-23 01:48:41.254 I/Renderer( 7506): Found 2386 leveled lists
+12-23 01:48:41.272 I/Renderer( 7506):   LVLI=1996 LVLC=1 LVSP=389
+12-23 01:48:56.707 I/Renderer( 7506): Spawned 404 NPCs from leveled creature lists
+12-23 01:48:56.707 I/Renderer( 7506): Found 0 NavMesh records
+12-23 01:48:56.742 I/Renderer( 7506):   Total: 0 vertices, 0 triangles
+12-23 01:48:56.745 I/Renderer( 7506): AI Scheduler initialized with 748 registered NPCs
+12-23 01:48:56.786 I/Renderer( 7506): Found 15 races
+12-23 01:48:56.788 I/Renderer( 7506): Found 111 classes
+12-23 01:48:56.828 I/Renderer( 7506): Found 887 books
+12-23 01:48:56.828 I/Renderer( 7506):   Skill books: 110
+12-23 01:48:56.828 I/Renderer( 7506): Found 604 clothing items
+12-23 01:48:56.828 I/Renderer( 7506): Found 173 ingredients
+12-23 01:48:56.841 I/Renderer( 7506): Found 253 alchemy items
+12-23 01:48:56.841 I/Renderer( 7506): Found 407 misc items
+12-23 01:48:56.841 I/Renderer( 7506): ESM-based world generation complete
+12-23 01:48:56.841 I/Renderer( 7506): === Phase 31: Loading WorldEntities from NIF files ===
+12-23 01:48:57.329 I/Renderer( 7506):   [OK] Loaded actor: meshes/characters/imperial/headhuman.nif (id=2)
+12-23 01:48:57.962 I/Renderer( 7506):   [OK] Loaded actor: meshes/creatures/horse/horse.nif (id=4)
+12-23 01:48:58.178 I/Renderer( 7506):   [OK] Loaded actor: meshes/architecture/farmhouse/farmhousedoor01.nif (id=6)
+12-23 01:48:58.346 I/Renderer( 7506):   [OK] Loaded actor: meshes/furniture/middleclass/middlechair01.nif (id=8)
+12-23 01:48:58.545 I/Renderer( 7506):   [OK] Loaded actor: meshes/architecture/castle/kvatch/kvatchcastledoor03.nif (id=10)
+12-23 01:48:58.545 I/Renderer( 7506):   PlayerController wired to entity 4 skeleton/animation
+12-23 01:48:58.545 I/Renderer( 7506): Phase 31: Loaded 5 WorldEntities (cache size=5)
+12-23 01:48:58.815 I/Renderer( 7506): LoadingScreen auto-hidden (scenario built)
+12-23 01:49:02.129 I/Renderer( 7506): chargen race initial apply: race=0x00023FE9 str=40 end=30 hp=60/60 height=1.030 weight=1.050
+12-23 01:49:02.321 I/Renderer( 7506): facegen chargen input: race=0x00023FE9 clamp=0.000/0.000 groups=56/26/33
+12-23 01:49:05.027 I/Renderer( 7506): Game started! Opening character creation (Panel, experimental).
+12-23 01:49:05.439 I/Renderer( 7506): BGM switch: category=explore key=music/explore_08 (combatChanged=0 cellChanged=1)
+12-23 01:49:21.159 I/Renderer( 7506): Static: placed=1666, meshes=853, drawn=853, cache=853 (pending=224, missing=22, radius=6000)
+12-23 01:49:21.160 I/Renderer( 7506): facegen texture: default fallback id=206 1x1 RGBA8 white
+12-23 01:49:21.285 I/Renderer( 7506): renderNpcMeshes: candidates=163 drawn=0 parts=0 egt_tex_parts=0 fallback_tex_parts=0
+12-23 01:49:21.383 I/Renderer( 7506): Terrain mesh built for cell 12950 grid=(0,0) heights 2720.0..4464.0
+12-23 01:49:21.447 I/Renderer( 7506): Terrain mesh built for cell 57 grid=(-1,-1) heights 3192.0..4784.0
+12-23 01:49:21.518 I/Renderer( 7506): Terrain mesh built for cell 5998 grid=(-1,0) heights 2184.0..3976.0
+12-23 01:49:21.568 I/Renderer( 7506): Terrain mesh built for cell 6017 grid=(-1,1) heights 1200.0..2936.0
+12-23 01:49:21.611 I/Renderer( 7506): Terrain mesh built for cell 12904 grid=(0,-1) heights 3976.0..6128.0
+12-23 01:49:21.711 I/Renderer( 7506): Terrain mesh built for cell 4082 grid=(0,1) heights 512.0..3008.0
+12-23 01:49:21.752 I/Renderer( 7506): Terrain mesh built for cell 12840 grid=(1,-1) heights 4192.0..6176.0
+12-23 01:49:21.859 I/Renderer( 7506): Terrain mesh built for cell 12941 grid=(1,0) heights 2560.0..4560.0
+12-23 01:49:22.099 I/Renderer( 7506): Terrain mesh built for cell 4086 grid=(1,1) heights 928.0..3376.0
+12-23 01:49:24.495 I/Renderer( 7506): Terrain textured: 9 of 9 drawn cells, 36 texture bindings, 14 LTEX loaded
+12-23 01:49:24.495 I/Renderer( 7506): Terrain overlay: 9 cells with ATXT/VTXT layers, 36 overlay texture bindings
+12-23 01:49:24.495 I/Renderer( 7506): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-23 01:49:24.530 I/Renderer( 7506): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-23 01:49:25.970 I/Renderer( 7506): ObjLod: drawn=0, pending=0, missing=0, cells=16
+12-23 01:50:06.040 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 0, Coords: (646.0, 995.0)
+12-23 01:50:06.040 I/Renderer( 7506): Touch converted: (646.0, 995.0) -> (646.0, 995.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:50:06.582 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 1, Coords: (646.0, 995.0)
+12-23 01:50:06.588 I/Renderer( 7506): Touch converted: (646.0, 995.0) -> (646.0, 995.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:50:48.978 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 0, Coords: (963.0, 636.0)
+12-23 01:50:48.981 I/Renderer( 7506): Touch converted: (963.0, 636.0) -> (963.0, 636.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:50:48.982 I/Renderer( 7506): MessageMenu: option 1 selected
+12-23 01:50:49.082 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 1, Coords: (963.0, 636.0)
+12-23 01:50:49.083 I/Renderer( 7506): Touch converted: (963.0, 636.0) -> (963.0, 636.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:53:08.284 I/Renderer( 7506): Terrain textured: 9 of 9 drawn cells, 36 texture bindings, 14 LTEX loaded
+12-23 01:53:08.289 I/Renderer( 7506): Terrain overlay: 9 cells with ATXT/VTXT layers, 36 overlay texture bindings
+12-23 01:53:08.289 I/Renderer( 7506): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-23 01:53:08.380 I/Renderer( 7506): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-23 01:54:17.326 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 0, Coords: (646.0, 995.0)
+12-23 01:54:17.456 I/Renderer( 7506): Touch converted: (646.0, 995.0) -> (646.0, 995.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:54:17.723 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 1, Coords: (646.0, 995.0)
+12-23 01:54:17.743 I/Renderer( 7506): Touch converted: (646.0, 995.0) -> (646.0, 995.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:54:48.979 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 0, Coords: (963.0, 620.0)
+12-23 01:54:48.980 I/Renderer( 7506): Touch converted: (963.0, 620.0) -> (963.0, 620.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:54:49.031 I/Renderer( 7506): startGame() called - skipping launcher and title screen
+12-23 01:54:49.864 I/Renderer( 7506): startGame: Game world should now be visible
+12-23 01:54:49.865 I/Renderer( 7506): MessageMenu: option 0 selected
+12-23 01:54:50.023 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 1, Coords: (963.0, 620.0)
+12-23 01:54:50.026 I/Renderer( 7506): Touch converted: (963.0, 620.0) -> (963.0, 620.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 01:56:30.979 I/Renderer( 7506): Game Console opened
+12-23 01:56:30.980 I/ConsoleInputBridge( 7506): Debug console opened
+12-23 01:56:49.995 I/ConsoleInputBridge( 7506): Console command: play
+12-23 01:58:02.486 I/ConsoleInputBridge( 7506): Console command: playerpos
+12-23 01:58:43.750 I/Renderer( 7506): Terrain textured: 9 of 9 drawn cells, 36 texture bindings, 14 LTEX loaded
+12-23 01:58:43.782 I/Renderer( 7506): Terrain overlay: 9 cells with ATXT/VTXT layers, 36 overlay texture bindings
+12-23 01:58:43.795 I/Renderer( 7506): Terrain rendered: 9 exterior cells with heightmap, 9 drawn, cache=9
+12-23 01:58:43.825 I/Renderer( 7506): Water: 1 active cells with water, 1 drawn (no app-side culling), cache=1, level range=3500.0..3500.0 | cells=-;  | coords=[-1,-1@3500] 
+12-23 02:01:23.643 I/ConsoleInputBridge( 7506): Console command: moverel 131100 10937
+12-23 02:01:29.081 I/Renderer( 7506): facegen texture: egt=256x256 id=221 bytes=262144 path=meshes/characters/khajiit/headkhajiit.nif
+12-23 02:01:29.082 I/Renderer( 7506): facegen head: mesh=1501 egm=1820 modes=50 applied_verts=1501 changed_verts=1469 max_delta=1.861477 path=meshes/characters/khajiit/headkhajiit.nif
+12-23 02:01:30.289 I/Renderer( 7506): facegen texture: egt=256x256 id=222 bytes=262144 path=meshes/characters/khajiit/earskhajiit.nif
+12-23 02:01:30.289 I/Renderer( 7506): facegen head part: slot=1 mesh=594 egm=594 modes=50 applied_verts=594 changed_verts=594 max_delta=1.243319 path=meshes/characters/khajiit/earskhajiit.nif
+12-23 02:01:30.787 I/Renderer( 7506): facegen texture: no egt path=meshes/characters/khajiit/khajiitmouth.nif (fallback default)
+12-23 02:01:30.789 I/Renderer( 7506): facegen head part: slot=3 mesh=171 egm=171 modes=50 applied_verts=171 changed_verts=171 max_delta=1.055926 path=meshes/characters/khajiit/khajiitmouth.nif
+12-23 02:01:31.296 I/Renderer( 7506): facegen texture: no egt path=meshes/characters/khajiit/khajiitteethlower.nif (fallback default)
+12-23 02:01:31.297 I/Renderer( 7506): facegen head part: slot=4 mesh=198 egm=198 modes=50 applied_verts=198 changed_verts=198 max_delta=1.155806 path=meshes/characters/khajiit/khajiitteethlower.nif
+12-23 02:01:31.461 I/Renderer( 7506): facegen texture: no egt path=meshes/characters/khajiit/khajiitteethupper.nif (fallback default)
+12-23 02:01:31.472 I/Renderer( 7506): facegen head part: slot=5 mesh=195 egm=195 modes=50 applied_verts=195 changed_verts=195 max_delta=1.186801 path=meshes/characters/khajiit/khajiitteethupper.nif
+12-23 02:01:31.812 I/Renderer( 7506): facegen texture: no egt path=meshes/characters/khajiit/khajiittongue.nif (fallback default)
+12-23 02:01:31.812 I/Renderer( 7506): facegen head part: slot=6 mesh=50 egm=50 modes=50 applied_verts=50 changed_verts=50 max_delta=1.167856 path=meshes/characters/khajiit/khajiittongue.nif
+12-23 02:01:32.558 I/Renderer( 7506): facegen texture: no egt path=meshes/characters/imperial/eyelefthuman.nif (fallback default)
+12-23 02:01:32.579 I/Renderer( 7506): facegen head part: slot=7 mesh=186 egm=930 modes=50 applied_verts=186 changed_verts=186 max_delta=0.435929 path=meshes/characters/imperial/eyelefthuman.nif
+12-23 02:01:33.132 I/Renderer( 7506): facegen texture: no egt path=meshes/characters/imperial/eyerighthuman.nif (fallback default)
+12-23 02:01:33.132 I/Renderer( 7506): facegen head part: slot=8 mesh=186 egm=930 modes=50 applied_verts=186 changed_verts=186 max_delta=0.444948 path=meshes/characters/imperial/eyerighthuman.nif
+12-23 02:01:34.870 I/Renderer( 7506): NPC 1002 bind-pose parts: 5/5 loaded from 5 paths
+12-23 02:01:35.266 I/NpcAnim ( 7506): npc=1002 idle ready model=meshes/characters/_male/skeletonbeast.nif skeleton=skeletonbeast bones=80 kf=meshes/characters/_male/idle.kf bytes=25817 seq=Idle blocks=75 stop=6.000 word=0x0000 slot=0 seqIndex=0
+12-23 02:01:35.442 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/headkhajiit.nif: verts=1501 shapes=1 weighted=1501 unweightedShapes=0 bones=5
+12-23 02:01:35.555 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/earskhajiit.nif: verts=594 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:35.730 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/khajiitmouth.nif: verts=171 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:35.842 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/khajiitteethlower.nif: verts=198 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:35.853 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/khajiitteethupper.nif: verts=195 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:35.924 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/khajiittongue.nif: verts=50 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:36.046 I/NpcAnim ( 7506): npc=1002 part meshes/characters/imperial/eyelefthuman.nif: verts=186 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:36.132 I/NpcAnim ( 7506): npc=1002 part meshes/characters/imperial/eyerighthuman.nif: verts=186 shapes=1 weighted=0 unweightedShapes=1 bones=0
+12-23 02:01:36.383 I/NpcAnim ( 7506): npc=1002 part meshes/characters/_male/upperbody.nif: verts=885 shapes=2 weighted=885 unweightedShapes=0 bones=25
+12-23 02:01:36.533 I/NpcAnim ( 7506): npc=1002 part meshes/characters/_male/lowerbody.nif: verts=760 shapes=2 weighted=760 unweightedShapes=0 bones=11
+12-23 02:01:36.613 I/NpcAnim ( 7506): npc=1002 part meshes/characters/_male/hand.nif: verts=1646 shapes=1 weighted=1646 unweightedShapes=0 bones=36
+12-23 02:01:36.673 I/NpcAnim ( 7506): npc=1002 part meshes/characters/_male/foot.nif: verts=440 shapes=1 weighted=440 unweightedShapes=0 bones=6
+12-23 02:01:36.696 I/NpcAnim ( 7506): npc=1002 part meshes/characters/khajiit/khajiittail.nif: verts=145 shapes=1 weighted=145 unweightedShapes=0 bones=9
+12-23 02:01:36.762 I/NpcAnim ( 7506): npc=1002 ready parts=6 totalVerts=5377
+12-23 02:01:36.771 I/Renderer( 7506): NPC 1002 idle animation runtime attached parts=13 slot=0
+12-23 02:01:36.815 I/NpcAnim ( 7506): npc=1002 aiState=IDLE slot=0 group=0x0000 slotSeq=0
+12-23 02:01:37.038 I/Renderer( 7506): renderNpcMeshes: candidates=163 drawn=1 parts=13 egt_tex_parts=2 fallback_tex_parts=6
+12-23 02:01:41.889 I/Renderer( 7506): BGM switch: category=explore key=music/explore_07 (combatChanged=0 cellChanged=1)
+12-23 02:01:57.319 I/Renderer( 7506): Terrain mesh built for cell 13207 grid=(31,2) heights 3704.0..6056.0
+12-23 02:01:57.367 I/Renderer( 7506): Terrain mesh built for cell 13242 grid=(31,3) heights 4552.0..6696.0
+12-23 02:01:57.370 I/Renderer( 7506): Terrain mesh built for cell 14662 grid=(32,2) heights 5152.0..6944.0
+12-23 02:01:57.399 I/Renderer( 7506): Terrain mesh built for cell 14300 grid=(32,3) heights 6040.0..7480.0
+12-23 02:01:57.528 I/Renderer( 7506): Terrain mesh built for cell 14329 grid=(32,4) heights 6088.0..7624.0
+12-23 02:01:57.555 I/Renderer( 7506): Terrain mesh built for cell 14684 grid=(33,2) heights 3624.0..6904.0
+12-23 02:01:57.631 I/Renderer( 7506): Terrain mesh built for cell 14296 grid=(33,3) heights 4664.0..7376.0
+12-23 02:02:29.270 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=10 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:03:10.917 I/ConsoleInputBridge( 7506): Console command: talk
+12-23 02:03:11.039 I/DialogueManager( 7506): resolveDialogueForNpc: NPC 0x000C47EC 'M'aiq the Liar' matched=21 topics=20 greeting=M'aiq knows much, tells some. M'aiq knows many things others do not.
+12-23 02:03:11.046 I/Renderer( 7506): Dialogue opened with NPC 0x000C47EC 'M'aiq the Liar' (20 topics)
+12-23 02:03:13.473 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=20 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:03:36.219 I/Renderer( 7506): Static: placed=961, meshes=0, drawn=622, cache=622 (pending=109, missing=0, radius=6000)
+12-23 02:03:36.333 I/Renderer( 7506): ObjLod: drawn=0, pending=0, missing=0, cells=121
+12-23 02:03:41.989 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=30 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:04:03.246 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=40 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:04:23.530 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 0, Coords: (960.0, 748.0)
+12-23 02:04:23.530 I/Renderer( 7506): Touch converted: (960.0, 748.0) -> (960.0, 748.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 02:04:23.549 I/Renderer( 7506): MessageMenu: option 0 selected
+12-23 02:04:23.679 I/Renderer( 7506): === Touch event detected === ID: 0, Action: 1, Coords: (960.0, 748.0)
+12-23 02:04:23.695 I/Renderer( 7506): Touch converted: (960.0, 748.0) -> (960.0, 748.0) scale=1.000 view=(1920,1200) gl=(1920,1200)
+12-23 02:04:24.527 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=50 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:04:41.375 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=60 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:04:56.370 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=70 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:05:00.424 I/Renderer( 7506): handleBackKey: Closed GameConsole
+12-23 02:05:00.584 I/ConsoleInputBridge( 7506): Debug console closed
+12-23 02:05:10.430 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=80 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:05:19.859 I/Renderer( 7506): Terrain textured: 7 of 7 drawn cells, 28 texture bindings, 18 LTEX loaded
+12-23 02:05:19.860 I/Renderer( 7506): Terrain overlay: 7 cells with ATXT/VTXT layers, 28 overlay texture bindings
+12-23 02:05:19.861 I/Renderer( 7506): Terrain rendered: 7 exterior cells with heightmap, 7 drawn, cache=16
+12-23 02:05:19.941 I/Renderer( 7506): Water: 0 active cells with water, 0 drawn (no app-side culling), cache=0, level range=0.0..0.0
+12-23 02:05:23.440 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=90 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:05:45.739 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=100 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:06:05.791 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=110 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:06:31.412 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=120 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:06:56.645 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=130 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:07:16.511 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=140 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:07:35.290 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=150 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:08:01.613 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=160 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:08:28.918 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=170 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:08:44.793 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=180 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:08:54.444 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=190 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:09:06.618 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=200 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:09:15.685 I/Renderer( 7506): Terrain textured: 7 of 7 drawn cells, 28 texture bindings, 18 LTEX loaded
+12-23 02:09:15.685 I/Renderer( 7506): Terrain overlay: 7 cells with ATXT/VTXT layers, 28 overlay texture bindings
+12-23 02:09:15.685 I/Renderer( 7506): Terrain rendered: 7 exterior cells with heightmap, 7 drawn, cache=16
+12-23 02:09:15.691 I/Renderer( 7506): Water: 0 active cells with water, 0 drawn (no app-side culling), cache=0, level range=0.0..0.0
+12-23 02:09:17.942 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=210 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:09:28.649 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=220 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:09:40.923 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=230 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:09:51.131 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=240 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:09:59.862 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=250 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:10:10.779 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=260 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:10:14.158 I/Renderer( 7506): Game Console opened
+12-23 02:10:14.163 I/ConsoleInputBridge( 7506): Debug console opened
+12-23 02:10:31.068 I/ConsoleInputBridge( 7506): Console command: selecttopic 0
+12-23 02:10:31.072 I/Renderer( 7506): Voice resolved for topic 'TGAboutThievesGuild': sound\voice\oblivion.esm\high elf\f\tginfo_tgaboutthievesguild_00017c60_1.mp3
+12-23 02:10:31.356 I/Renderer( 7506): Lip-sync started for topic 'TGAboutThievesGuild' (0 frames, 1359 bytes)
+12-23 02:10:31.842 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=270 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:10:52.440 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=280 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:11:06.858 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=290 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:11:21.975 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=300 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:11:56.429 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=310 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:12:14.459 I/Renderer( 7506): handleBackKey: Closed GameConsole
+12-23 02:12:14.592 I/ConsoleInputBridge( 7506): Debug console closed
+12-23 02:12:18.339 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=320 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:12:23.083 I/Renderer( 7506): Static: placed=961, meshes=0, drawn=622, cache=622 (pending=109, missing=0, radius=6000)
+12-23 02:12:23.112 I/Renderer( 7506): Terrain textured: 7 of 7 drawn cells, 28 texture bindings, 18 LTEX loaded
+12-23 02:12:23.112 I/Renderer( 7506): Terrain overlay: 7 cells with ATXT/VTXT layers, 28 overlay texture bindings
+12-23 02:12:23.112 I/Renderer( 7506): Terrain rendered: 7 exterior cells with heightmap, 7 drawn, cache=16
+12-23 02:12:23.112 I/Renderer( 7506): Water: 0 active cells with water, 0 drawn (no app-side culling), cache=0, level range=0.0..0.0
+12-23 02:12:23.113 I/Renderer( 7506): ObjLod: drawn=0, pending=0, missing=0, cells=121
+12-23 02:12:24.779 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=330 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:12:35.174 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=340 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:12:44.364 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=350 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:12:54.301 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=360 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:13:10.643 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=370 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:13:20.984 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=380 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:13:31.163 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=390 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:13:45.175 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=400 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:13:59.191 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=410 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:14:13.599 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=420 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:14:28.471 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=430 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:14:43.628 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=440 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:14:53.799 I/Renderer( 7506): Terrain textured: 7 of 7 drawn cells, 28 texture bindings, 18 LTEX loaded
+12-23 02:14:53.800 I/Renderer( 7506): Terrain overlay: 7 cells with ATXT/VTXT layers, 28 overlay texture bindings
+12-23 02:14:53.804 I/Renderer( 7506): Terrain rendered: 7 exterior cells with heightmap, 7 drawn, cache=16
+12-23 02:14:53.804 I/Renderer( 7506): Water: 0 active cells with water, 0 drawn (no app-side culling), cache=0, level range=0.0..0.0
+12-23 02:14:56.481 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=450 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:15:09.283 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=460 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:15:21.483 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=470 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:15:33.513 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=480 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:15:48.483 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=490 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:16:03.308 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=500 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:16:17.898 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=510 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:16:32.199 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=520 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:16:36.656 I/Renderer( 7506): Game Console opened
+12-23 02:16:36.656 I/ConsoleInputBridge( 7506): Debug console opened
+12-23 02:16:56.511 I/ConsoleInputBridge( 7506): Console command: selecttopic 5
+12-23 02:16:56.514 I/Renderer( 7506): Voice resolved for topic 'contract': sound\voice\oblivion.esm\imperial\f\dark08whodunit_contract_0002798a_1.mp3
+12-23 02:16:56.713 I/Renderer( 7506): Lip-sync started for topic 'contract' (0 frames, 9976 bytes)
+12-23 02:17:17.769 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=530 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:17:46.816 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=540 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:18:12.143 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=550 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:18:23.446 I/ConsoleInputBridge( 7506): Debug console closed
+12-23 02:18:24.736 I/NpcAnim ( 7506): npc=1002 seq=Idle time=2.000 frame=560 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 02:18:37.784 I/Renderer( 7506): Terrain textured: 7 of 7 drawn cells, 28 texture bindings, 18 LTEX loaded
+12-23 02:18:37.785 I/Renderer( 7506): Terrain overlay: 7 cells with ATXT/VTXT layers, 28 overlay texture bindings
+12-23 02:18:37.807 I/Renderer( 7506): Terrain rendered: 7 exterior cells with heightmap, 7 drawn, cache=16
+12-23 02:18:37.807 I/Renderer( 7506): Water: 0 active cells with water, 0 drawn (no app-side culling), cache=0, level range=0.0..0.0
+12-23 02:18:40.051 I/NpcAnim ( 7506): npc=1002 seq=Idle time=3.000 frame=570 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 02:18:53.447 I/NpcAnim ( 7506): npc=1002 seq=Idle time=4.000 frame=580 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 02:19:06.400 I/NpcAnim ( 7506): npc=1002 seq=Idle time=5.000 frame=590 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 02:19:17.045 I/NpcAnim ( 7506): npc=1002 seq=Idle time=6.000 frame=600 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 02:19:39.308 I/NpcAnim ( 7506): npc=1002 seq=Idle time=1.000 frame=610 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 02:19:59.073 I/Renderer( 7506): Game Console opened
+12-23 02:19:59.079 I/ConsoleInputBridge( 7506): Debug console opened
+12-23 02:20:19.066 I/ConsoleInputBridge( 7506): Console command: endtalk
