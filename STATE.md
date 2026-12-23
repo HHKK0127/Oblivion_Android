@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-23 (28) — #9 stage 1: SkillsMenu 行モデルと行テンプレ名解決（land b0a69232）
+
+- **裁定**: `#9`（SkillsMenu + ClassMenu ウィザード移植）の stage 1 を、純ロジックの行モデルと行テンプレ名解決に限定して land する。U-1（`tmp/re/v1031_skillsmenu_wizard.md` §1）は「出荷 EXE は `chargen_skill_template`(0xA6D758)、出荷 `skills_menu.xml` は `skills_template` のみ、`0x585410` は `_stricmp` 完全一致」で、retail では必ず行が出るため、行テンプレは `skills_template` 主・`chargen_skill_template` フォールバックの両名対応とする（人間裁定 2026-12-23）。
+- **実装（commit `b0a69232`、master・local、親 `c3bb079e`）**: `app/src/main/cpp/ui/skills_menu_rows.h`（新規・header-only）: `RowMode` / `rowCount`（21 / 8 / 3 / 0=data-driven）/ `avIndexForRow`（技能 `0x0C+row`、属性 `row`、範囲外 `-1`）/ `specializationLabel`（Combat / Magic / Stealth）/ trait id `0xFAA`(listindex)・`0xFAF`(user1)・`0xFB0`(user2)・`0xFB1`(user3)・`0xFB3`(user5) / `resolveRowTemplateName`（主 `skills_template`・フォールバック `chargen_skill_template`）。`app/src/main/cpp/tests/skills_menu_rows_tests.{h,cpp}`（新スイート `SkillsMenuRowsTests` 24 pin）、`tools/host_tests/host_runner_main.cpp` / `run_host_tests.sh` 配線、`docs/evidence/009/stage1.md`。
+- **検証**: host ALL GREEN（`SkillsMenuRowsTests` 24/24）。verifier 独立検証 **APPROVE**（6/6 PASS、変異試験で pin 実効を確認）。`precheck` OK、`syntax_check_ui` OK (8 device-only TU)、`git show --check b0a69232` 問題なし。land 後の host は `rust/target/release` stale でリンク失敗（`undefined reference to nif_sample_bspline_comp_transform_keys`）→ `OBLIVION_ALLOW_WSL=1 bash scripts/build_host_rust.sh` 後に ALL GREEN。罠を `docs/gotchas.md` §26 に記録。
+- **未確認**: retail での SkillsMenu 表示（U-1 の static mismatch の見え方）。stage 2 以降（パネル構造・描画 / ClassMenu 行・選択 / ウィザード step1..5・確定配線）は未着手。push は人間承認待ち。
+- **次**: stage 2 へ。push 承認時に `b0a69232` を push し CI を確認。
+
 ## 2026-12-22 (27) — #016 段3 直後: 初期表示の既定 race live apply で class guard 逸脱を解消
 
 - **裁定**: 段3 が残した port 固有の逸脱（skip 条件の `previousRaceFormID == in.raceFormID`）は、原因（パネル初期表示で既定 race の live apply が走らない）を直して解消する。ガードに例外を足さない。原作文どおりパネルを開いた時点で既定 race を適用し、commit の class guard は `class == 0x230E6` のみを見て race は見ない。

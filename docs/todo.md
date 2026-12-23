@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 2842ec78c2a2e1f9d0418752bd0fc988c6a7ecbd -->
+<!-- hash: 4727c430d9449b9a23c101ef1a95ab990c55e8a9 -->
 
 ## todo
 
@@ -135,8 +135,6 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
-- [ ] `      #353` 【修正】endtalk で UIDialogue::renderTopicList が SIGSEGV（#340 再実行で発見）
-- [ ] `      #354` 【作製】会話トピック選択からスクリプト実行・クエスト段階更新へ接続する
 
 ## in_progress
 
@@ -146,6 +144,8 @@
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
+- [ ] `      #353` 【修正】endtalk で UIDialogue::renderTopicList が SIGSEGV（#340 再実行で発見）
+- [ ] `      #354` 【作製】会話トピック選択からスクリプト実行・クエスト段階更新へ接続する
 
 ## blocked
 

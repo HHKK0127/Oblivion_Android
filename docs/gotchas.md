@@ -373,3 +373,17 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
 - **正しい手順**: **実データ（LF）に従う**。台帳を書き換えるときは既存の行末に合わせる（CRLF で書くと全行差分になる）。
   判定は `python3 -c "d=open(p,'rb').read(); print(d.count(b'\r\n'), d.count(b'\n'))"`。
 
+## 26. `OBLIVION_RUST_SKIP_BUILD=1` は `rust/target/release` の stale を見逃す（新 FFI シンボルでリンク失敗）
+
+- **症状**: host テストのリンクで `undefined reference to nif_sample_bspline_comp_transform_keys` など、`rust/crates/*-ffi` に新しく足したシンボルが見つからない。
+- **原因**: `OBLIVION_RUST_SKIP_BUILD=1` はホスト Rust アーカイブの再ビルドを飛ばす。`rust/` のソースが他セッションの commit で進んでも `rust/target/release` は古いままで、そのアーカイブをリンクする。
+- **正しい手順**: 先に `OBLIVION_ALLOW_WSL=1 bash scripts/build_host_rust.sh` を実行してから host テストを回す（`OBLIVION_RUST_SKIP_BUILD=1` はそのまま使える）。または `OBLIVION_RUST_DIR` を作業 worktree 内の `rust/` に向けてそこで一度ビルドする。
+- **見分け方**: `HOST_RC=1` かつ suite 出力が 1 行も出ず、`Compiling ... / Linking host tests` の直後で `collect2: error: ld returned 1 exit status`。データ TSV ゲートは PASS している。
+
+
+## 27. `edit` ツールが CRLF を書き込むことがある（書き換えで全行差分）
+
+- **症状**: `edit` ツールで 1 箇所直しただけなのに `git diff` が全行差分（`+N/-N` が同数）になる。
+- **原因**: 作業ツリーのファイルが LF でも、`edit` が CRLF で書き戻すことがある（2026-12-23 実測: `docs/gotchas.md` が 0→382 CRLF）。
+- **正しい手順**: `python3 -c "p='docs/gotchas.md'; d=open(p,'rb').read().replace(b'\r\n',b'\n'); open(p,'wb').write(d)"` で LF に戻してから `git diff --stat` を確認する。全行差分なら CRLF 化を疑う。
+- **確認方法**: `python3 -c "d=open('docs/gotchas.md','rb').read(); print(d.count(b'\r\n'))"` が 0。
