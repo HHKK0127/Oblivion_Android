@@ -16,6 +16,8 @@
      front-matter があるか（欠落・id/ファイル名不一致・未知キー・重複 id・
      kind/status 値・claims target。target: - は backfill 用プレースホルダとして有効）。
      陰性対照は scripts/test_precheck_frontmatter.py。
+  8. A 系 TSV: tmp/re/*.md の変更時に gen_data_tsv.py --check で
+     docs/data/corpus_index.tsv・evidence.tsv などの再生成漏れを検出する。
 
 使い方:
   python scripts/precheck.py                 # 変更ファイルの「追加行」＋構造検査（コミット対象）
@@ -408,6 +410,32 @@ DATA_TABLE_KEY_SPECS = {
 }
 
 
+def data_tsv_check_failures(files):
+    """検査 8: tmp/re/*.md の変更時だけ A 系 TSV の再生成漏れを検査する。"""
+    changed_corpus = False
+    for path in files:
+        try:
+            rel = os.path.relpath(path, REPO)
+        except ValueError:
+            rel = path
+        rel = rel.replace("\\", "/")
+        if rel.startswith("tmp/re/") and rel.endswith(".md"):
+            changed_corpus = True
+            break
+    if not changed_corpus:
+        return []
+    script = os.path.join(REPO, "scripts", "gen_data_tsv.py")
+    proc = subprocess.run(
+        [sys.executable, script, "--check"],
+        cwd=REPO, capture_output=True, text=True,
+        encoding="utf-8", errors="replace",
+    )
+    if proc.returncode == 0:
+        return []
+    lines = (proc.stderr or proc.stdout).strip().splitlines()
+    return [lines[-1] if lines else "gen_data_tsv.py --check failed"]
+
+
 def data_table_failures(data_dir=None):
     """検査 9: 追加データ表の重複キー・出所列（docs/data/）。"""
     if data_dir is None:
@@ -615,6 +643,11 @@ def main(argv):
     for msg in data_table_failures():
         print("FAIL: data-table: %s" % msg)
         structural += 1
+    if not all_mode:
+        corpus_targets = files if files is not None else changed_files()
+        for msg in data_tsv_check_failures(corpus_targets):
+            print("FAIL: data-tsv: %s" % msg)
+            structural += 1
     if not all_mode and files is None:  # 既定モード（コミット前）だけ構造検査を走らせる
         for p in intermediate_files():
             print("FAIL: 中間ファイルが残っています: %s（削除するか .gitignore へ）" % p)
