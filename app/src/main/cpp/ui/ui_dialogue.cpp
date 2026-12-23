@@ -64,6 +64,7 @@ void UIDialogue::renderGenericBackground(float x, float y, float w, float h, flo
 }
 
 void UIDialogue::openDialogue(std::shared_ptr<Dialogue> dlg) {
+    std::lock_guard<std::recursive_mutex> lock(dialogueMutex_);
     currentDialogue = dlg;
     if (currentDialogue) {
         currentDialogue->isActive = true;
@@ -77,12 +78,14 @@ void UIDialogue::openDialogue(std::shared_ptr<Dialogue> dlg) {
 }
 
 void UIDialogue::closeDialogue() {
+    std::lock_guard<std::recursive_mutex> lock(dialogueMutex_);
     if (currentDialogue) currentDialogue->end();
     currentDialogue = nullptr;
     setVisible(false);
 }
 
 void UIDialogue::selectTopic(int index) {
+    std::lock_guard<std::recursive_mutex> lock(dialogueMutex_);
     if (!currentDialogue) return;
     if (index < 0 || index >= (int)currentDialogue->topics.size()) return;
     currentDialogue->selectTopic(index);
@@ -101,6 +104,7 @@ void UIDialogue::update(float deltaTime) {
 }
 
 bool UIDialogue::onTouchDown(float x, float y, int pointerId) {
+    std::lock_guard<std::recursive_mutex> lock(dialogueMutex_);
     if (!isVisible() || !isEnabled()) return false;
     if (isInsideCloseButton(x, y)) { closeDialogue(); return true; }
     if (!currentDialogue) return false;
@@ -120,7 +124,11 @@ bool UIDialogue::onTouchDown(float x, float y, int pointerId) {
 }
 
 void UIDialogue::render() {
-    if (!isVisible() || !currentDialogue) return;
+    std::lock_guard<std::recursive_mutex> lock(dialogueMutex_);
+    if (!canRenderDialogueState(isVisible(), currentDialogue != nullptr,
+                                currentDialogue && currentDialogue->isActive)) {
+        return;
+    }
     GLboolean depthTestEnabled;
     glGetBooleanv(GL_DEPTH_TEST, &depthTestEnabled);
     glDisable(GL_DEPTH_TEST);
@@ -189,7 +197,11 @@ void UIDialogue::renderResponse() {
 }
 
 void UIDialogue::renderTopicList() {
-    if (!textRenderer || !currentDialogue) return;
+    if (!textRenderer ||
+        !canRenderDialogueState(isVisible(), currentDialogue != nullptr,
+                                currentDialogue && currentDialogue->isActive)) {
+        return;
+    }
     glm::vec2 cp = getContentPosition();
     float ty = getTopicListY();
     float rowW = getContentSize().x;

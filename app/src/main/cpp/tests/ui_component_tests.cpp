@@ -1,6 +1,7 @@
 #include "ui_component_tests.h"
 
 #include "ui/ui_component.h"
+#include "ui/ui_dialogue.h"
 
 #include <memory>
 
@@ -93,6 +94,29 @@ bool UIComponentTests::runAllTests() {
         record("child absolute position includes the parent",
                offset,
                "abs=" + std::to_string(abs.x) + "," + std::to_string(abs.y));
+    }
+
+    // #353: closing a dialogue must stop rendering before any topic-list
+    // dereference; the guard is an explicit closed-state check, not only a
+    // null-pointer check.
+    {
+        UIDialogue ui("dialogue");
+        auto dialogue = std::make_shared<Dialogue>();
+        dialogue->npcName = "M'aiq the Liar";
+        dialogue->addTopic(DialogueTopic("topic", "Topic", "Response"));
+        ui.openDialogue(dialogue);
+        const bool active = ui.hasDialogue();
+        dialogue->end();
+        const bool inactiveRejected =
+            !canRenderDialogueState(true, true, dialogue->isActive);
+        ui.closeDialogue();
+        const bool closed = !ui.hasDialogue();
+        ui.render();  // must return before touching the discarded dialogue
+        record("closed dialogue render returns safely",
+               active && inactiveRejected && closed,
+               std::string("active=") + (active ? "true" : "false") +
+                   " inactiveRejected=" + (inactiveRejected ? "true" : "false") +
+                   " closed=" + (closed ? "true" : "false"));
     }
 
     return getFailCount() == 0;

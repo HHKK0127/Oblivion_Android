@@ -303,6 +303,7 @@ SOURCES=(
   app/src/main/cpp/ui/race_sex_panel.cpp
   app/src/main/cpp/ui/ui_panel.cpp
   app/src/main/cpp/ui/ui_component.cpp
+  app/src/main/cpp/ui/ui_dialogue.cpp
   app/src/main/cpp/ui/ui_button.cpp
   app/src/main/cpp/ui/ui_draw_helper.cpp
   app/src/main/cpp/ui/ui_slider.cpp

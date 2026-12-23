@@ -5,8 +5,17 @@
 #include "../game/dialogue.h"
 #include <memory>
 #include <functional>
+#include <mutex>
 #include <unordered_map>
 #include <GLES3/gl3.h>
+
+// The render guard requires an open dialogue state in addition to a non-null
+// pointer: closing flips Dialogue::isActive before the UI drops its pointer,
+// so drawing must stop as soon as the conversation is no longer active.
+inline bool canRenderDialogueState(bool uiVisible, bool hasDialogue,
+                                   bool dialogueActive) {
+    return uiVisible && hasDialogue && dialogueActive;
+}
 
 /**
  * @brief NPC dialogue UI
@@ -31,7 +40,10 @@ public:
     // Programmatic topic selection
     void selectTopic(int index);
 
-    bool hasDialogue() const { return currentDialogue != nullptr; }
+    bool hasDialogue() const {
+        std::lock_guard<std::recursive_mutex> lock(dialogueMutex_);
+        return currentDialogue != nullptr;
+    }
 
     void update(float deltaTime) override;
     bool onTouchDown(float x, float y, int pointerId) override;
@@ -45,6 +57,7 @@ private:
     TextRenderer* textRenderer = nullptr;
     std::shared_ptr<Dialogue> currentDialogue;
     TopicCallback onTopicSelected;
+    mutable std::recursive_mutex dialogueMutex_;
 
     int hoveredTopicIndex = -1;
     int scrollOffset = 0;
