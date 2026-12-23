@@ -114,6 +114,11 @@ if [ -z "${OBLIVION_RUST_SKIP_BUILD:-}" ]; then
   }
 fi
 
+# NOTE (docs/gotchas.md §26): with OBLIVION_RUST_SKIP_BUILD=1 the archives above are
+# NOT rebuilt. If rust/crates/*-ffi changed (e.g. nif-*) but rust/target/release is
+# stale, the link fails with `undefined reference to <new symbol>`. Run
+# `OBLIVION_ALLOW_WSL=1 bash scripts/build_host_rust.sh` once, then re-run this suite.
+
 # The archives must match the compiler that will link them. Derive the expected
 # Rust triple from the C++ compiler rather than hardcoding MinGW (#219): a scoop
 # rustc reports an msvc host triple while g++ -dumpmachine reports
