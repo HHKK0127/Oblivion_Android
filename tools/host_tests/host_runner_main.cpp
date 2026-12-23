@@ -65,6 +65,7 @@
 #include "tests/fader_slot_array_tests.h"
 #include "tests/input_router_tests.h"
 #include "tests/race_sex_panel_tests.h"
+#include "tests/skills_menu_rows_tests.h"
 #include "tests/surface_rebuild_tests.h"
 
 // Ruling 22: a suite that skipped its real-data work is not green evidence.
@@ -487,6 +488,14 @@ int main() {
             RaceSexPanelTests t;
             const bool ok = t.runAllTests();
             runSuite("RaceSexPanelTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #9 stage 1: pure-logic SkillsMenu row model (row sets, AV
+            // indices, row-template name resolution). Header-only, no GL.
+            SkillsMenuRowsTests t;
+            const bool ok = t.runAllTests();
+            runSuite("SkillsMenuRowsTests", ok, t.getSummary(), failed);
         }
 
         {
