@@ -1,6 +1,7 @@
 #include "skills_menu_rows_tests.h"
 
 #include "../ui/skills_menu_rows.h"
+#include "../ui/skills_menu_selection.h"
 
 #include <android/log.h>
 #include <cstdint>
@@ -138,6 +139,116 @@ bool SkillsMenuRowsTests::runAllTests() {
            "got " + std::to_string(kSelectedTrait));
     record("kHeadingTrait==0xFB3", kHeadingTrait == 0xFB3u,
            "got " + std::to_string(kHeadingTrait));
+
+    // Selection model (ui/skills_menu_selection.h). Canon: v678 §7
+    // ([SkillsMenu+0x44] required count 7/2), v692 (特化 1 + 得意属性 2 +
+    // 主要技能 7), v687 §4 (handler 0x5D5E50 toggles 0xFB1). The max is NOT
+    // enforced here (see the header; 未確認 in docs/evidence/009/stage2.md).
+    record("requiredSelectionCount(MajorSkills)==7",
+           requiredSelectionCount(RowMode::MajorSkills) == 7,
+           "got " + std::to_string(requiredSelectionCount(RowMode::MajorSkills)));
+    record("requiredSelectionCount(FavoredAttributes)==2",
+           requiredSelectionCount(RowMode::FavoredAttributes) == 2,
+           "got " + std::to_string(requiredSelectionCount(RowMode::FavoredAttributes)));
+    record("requiredSelectionCount(Specialization)==1",
+           requiredSelectionCount(RowMode::Specialization) == 1,
+           "got " + std::to_string(requiredSelectionCount(RowMode::Specialization)));
+    record("requiredSelectionCount(BirthSign)==0",
+           requiredSelectionCount(RowMode::BirthSign) == 0,
+           "got " + std::to_string(requiredSelectionCount(RowMode::BirthSign)));
+
+    // Toggle lifecycle in the default mode.
+    {
+        Selection sel(RowMode::MajorSkills);
+        record("Selection(MajorSkills).rowCount()==21", sel.rowCount() == 21,
+               "got " + std::to_string(sel.rowCount()));
+        record("Selection(MajorSkills).selectedCount()==0", sel.selectedCount() == 0,
+               "got " + std::to_string(sel.selectedCount()));
+        record("Selection(MajorSkills).!isComplete()", !sel.isComplete(),
+               "isComplete() true with 0 selected");
+
+        record("Selection.toggle(3) returns true", sel.toggle(3) == true,
+               "toggle(3) returned false");
+        record("Selection.toggle(3) selects row 3", sel.isSelected(3),
+               "row 3 not selected");
+        record("Selection.toggle(3) selectedCount()==1", sel.selectedCount() == 1,
+               "got " + std::to_string(sel.selectedCount()));
+
+        record("Selection.toggle(3) again returns true", sel.toggle(3) == true,
+               "second toggle(3) returned false");
+        record("Selection.toggle(3) again deselects", !sel.isSelected(3),
+               "row 3 still selected");
+        record("Selection.toggle(3) twice selectedCount()==0", sel.selectedCount() == 0,
+               "got " + std::to_string(sel.selectedCount()));
+    }
+
+    // setMode resets the selection and follows the new mode's row count.
+    {
+        Selection sel(RowMode::MajorSkills);
+        sel.toggle(5);
+        sel.setMode(RowMode::FavoredAttributes);
+        record("Selection.setMode resets selectedCount()==0", sel.selectedCount() == 0,
+               "got " + std::to_string(sel.selectedCount()));
+        record("Selection.setMode follows rowCount()==8", sel.rowCount() == 8,
+               "got " + std::to_string(sel.rowCount()));
+        record("Selection.setMode changes mode()", sel.mode() == RowMode::FavoredAttributes,
+               "mode() mismatch");
+    }
+
+    // Out-of-range access is inert (no change).
+    {
+        Selection sel(RowMode::MajorSkills);
+        sel.toggle(2);
+        const int before = sel.selectedCount();
+        record("Selection.toggle(-1)==false", sel.toggle(-1) == false,
+               "toggle(-1) returned true");
+        record("Selection.toggle(-1) no change", sel.selectedCount() == before,
+               "selectedCount changed to " + std::to_string(sel.selectedCount()));
+        record("Selection.toggle(rowCount())==false", sel.toggle(sel.rowCount()) == false,
+               "toggle(rowCount()) returned true");
+        record("Selection.toggle(rowCount()) no change", sel.selectedCount() == before,
+               "selectedCount changed to " + std::to_string(sel.selectedCount()));
+        record("Selection.isSelected(999)==false", !sel.isSelected(999),
+               "isSelected(999) true");
+    }
+
+    // isComplete() only when the required count is reached.
+    {
+        Selection spec(RowMode::Specialization);
+        record("Selection(Specialization) not complete at 0", !spec.isComplete(),
+               "complete with 0 selected");
+        spec.toggle(0);
+        record("Selection(Specialization) complete at 1", spec.isComplete(),
+               "not complete at 1 selected");
+
+        Selection fav(RowMode::FavoredAttributes);
+        fav.toggle(0);
+        record("Selection(FavoredAttributes) not complete at 1", !fav.isComplete(),
+               "complete at 1 selected");
+        fav.toggle(1);
+        record("Selection(FavoredAttributes) complete at 2", fav.isComplete(),
+               "not complete at 2 selected");
+
+        Selection major(RowMode::MajorSkills);
+        for (int i = 0; i < 6; ++i) major.toggle(i);
+        record("Selection(MajorSkills) not complete at 6", !major.isComplete(),
+               "complete at 6 selected");
+        major.toggle(6);
+        record("Selection(MajorSkills) complete at 7", major.isComplete(),
+               "not complete at 7 selected");
+    }
+
+    // selectedRows() returns ascending indices.
+    {
+        Selection sel(RowMode::MajorSkills);
+        sel.toggle(20);
+        sel.toggle(0);
+        sel.toggle(7);
+        const std::vector<int> rows = sel.selectedRows();
+        const std::vector<int> expected{0, 7, 20};
+        record("Selection.selectedRows() ascending", rows == expected,
+               "got " + std::to_string(rows.size()) + " row(s)");
+    }
 
     return getFailCount() == 0;
 }
