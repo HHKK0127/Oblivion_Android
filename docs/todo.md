@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 7d56a4add0a851af5cf1b26e46227e477b1deebb -->
+<!-- hash: 2842ec78c2a2e1f9d0418752bd0fc988c6a7ecbd -->
 
 ## todo
 
@@ -14,8 +14,6 @@
   > ai-todo:#229  （commit 6e0c7848）で**矢印**は landed、背景 9 スライスも 061e5515 で landed。**残は checkbox のみ**。checkbox は XML に無い発明（原作 template 101 は無地）なので、 の裁定（残す/撤去）に従う。
 - [ ] `      #008` 【作製・中優先】toggle/slider 行の「マーカー/値テキスト/トラック」を正典 XML に合わせる（#225 の矢印とは別）。
   > ai-todo:#227  正典（race_sex_menu.xml）: `race_template_toggle_marker` = `dialog_selection_full.dds` w=**parent.width** h=64 x=−10 y=25、alpha=`copy 255; mul parent._mouseover_any`（**行幅いっぱいの hover ハイライト**）／`race_template_toggle_marker_2` = `dialog_selection_cut.dds` w=104 h=64 x=parent.width+15−104 y=25（alpha=sibling(marker)）／`race_template_toggle_value` text = x=parent.width/2, y=(H−me.h)/2+5, justify center, wrap 250（user6）／`race_template_slider_bar` = x=child(horizontal_scroll_left).w, **y=45**, w=parent.w−left−right／`race_template_slider_marker(_2)` = 同型。現状: port の動く青セル（`UIToggle::renderIndex` の `track/count` 幅セル）は XML に根拠が無く、値テキスト（`toggle_value`）も描いていない。`UISlider::render` のトラックは縦中央・全幅で XML（y=45・左右 inset）と不一致。やること: 位置指標を XML の値テキスト / hover ハイライトに置換、スライダトラックの y・inset を XML に合わせる。`ui_toggle.*` は #225 が claim 中、`ui_slider.*` は要 claim。根拠: 2026-12-03 の XML 実測（本文の表）。
-- [ ] `      #009` SkillsMenu + ClassMenu ウィザードの移植（旧 #217 C から分離）。
-  > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #010` UIButton のラベル計量を activeFont に追従させる（getGlyphBearingX/getGlyphHeight/getGlyphOffsetY が常に Roboto）
   > ai-todo:#220
 - [ ] `      #011` probe_race_counts.py の出力行順が実機の巡回順と違うため、CSV/TSV の行番号でタップ数を決めると外す。
@@ -137,15 +135,17 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
+- [ ] `      #353` 【修正】endtalk で UIDialogue::renderTopicList が SIGSEGV（#340 再実行で発見）
+- [ ] `      #354` 【作製】会話トピック選択からスクリプト実行・クエスト段階更新へ接続する
 
 ## in_progress
 
+- [ ] `      #009` SkillsMenu + ClassMenu ウィザードの移植（旧 #217 C から分離）。
+  > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
-- [ ] `      #340` 【検証】ムアイク通し検体（エミュレータ）
-  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
 
 ## blocked
 
@@ -161,6 +161,8 @@
   > 【実装・host 検証済み（2026-12-13, commit eb010217, push 済み）】  確定: - INI: `<dataPath>/Oblivion.ini`（SettingsManager と同じ）。無ければ既定値表の 6 本へフォールバック。 - 存在しない BSA: スキップし、スキャン 1 回につき警告 1 回。起動は失敗させない。 - 255 文字: 切り詰め + 警告。カンマ位置で切れた場合は半端な末尾エントリを捨てる。 - 優先方向: `AssetManager` の設定値 `ArchivePriority`（既定 kFirstListed = 原作どおり先頭勝ち）。   INI キーではなく renderer は設定しない。テスト/将来の切替フック。 - DLC 末尾追記は **仮定**（原作ランチャの実測なし）。実在する分だけ追記。  テスト: ArchiveListTests 23/23（分割・255 境界・既定値・ロード順・同一 A/B 集合での 先頭勝ち/末尾勝ち・存在しない BSA 混在）。HOST RUNNER ALL GREEN。 初回 1 件失敗は競合（ビルド中のヘッダ編集）。run_host_tests.sh は毎回 OBJ_DIR を消すため 依存の欠落ではない（run_host_tests.sh:439-442）。  未確認: 実機で INI の sArchiveList を書き換えたログ（エミュレータ emulator-5554 は他セッション pid 5103 が使用中）。 空いたら `files/data/Oblivion.ini` に 1 本だけ書いて起動し、`Loading BSA archives (... sArchiveList: ...)` とロード本数を確認して close する。
 - [ ] `      #269` 【作製・低】未対応 BSA 拡張子を 1 拡張子 1 行で報告する（実装済み・実機確認待ち）
   > 【実装（2026-12-13, 未 commit）】 - 前提を訂正: .lip は renderer.cpp:4611 で読み LipSyncDecoder が解釈、.lod は object LOD provider が読む。未対応扱いを撤回。 - 一覧を 2 分類に: kSupported(nif dds xml fnt mp3 wav lip lod) / kKnownUnimplemented(kf egm spt tri cmp egt scc tex txt obj kfm ifl fim html bat ctl psd)。どちらにも無いものは unknown として別行で報告。 - 実装したら known → supported へ移す（行を消さない）。移せば報告は自動停止。 - tex は cs-extra-fonts-menuque.md:12 の通り .fnt と対。フォント作業中は見え続けるのが正しく、優先度を上げる候補。 - 出力: `unsupported extension: .kf (2457 files)` / 未知は `unknown extension: .xyz (N files) - add it to asset_extensions.h`。 - AssetExtensionTests 35/35。HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/269/01_unsupported_extensions.md。
+- [ ] `      #340` 【検証】ムアイク通し検体（エミュレータ）
+  > 2026-12-21 ムアイク通し検体（device: emulator / emulator-5554、master e249be3d、APK md5 a8d6fcf9... install・md5一致）結果: 停止条件該当。埋め込み確認: Placed NPC 0x0000AA5B 'M'aiq the Liar' at (133148.3,6468.5,12984.6)、NPC 1002 M'aiq the Liar/Khajiit/Savant/HP246/Manа250/Stamina333。①外見=ボディメッシュ可視だが FaceGen頭部が描画されず、Tポーズのまま（待機アニメなし）②talk: 近傍(距離190.65<200)で openDialogueWithNpc: no dialogue for NPC 0x000C47EC → ダイアログ未生成・トピック一覧なし（UIは 'Started dialogue with nearest NPC' を誤表示）。200外では openDialogueWithAnyNpc が先頭DIAL 0x0018D923 'Wine'(5 topics) を誤フォールバック。③INFO条件評価ログ0（DialogueFilterEngine/Evaluted 0）。④トピック選択・応答・スクリプト・クエスト段階は未実行で停止。⑤AI移動=確認（AI State0->1; 01:45 (133148.34,6468.46,12984.55) → 01:59 (133120.66,6468.46,13109.73) → 02:00 (133115.45,6468.46,13150.54); 34.437sで41.14）。⑥FATAL/ANR/0x501/AndroidRuntime 0。コード読取根拠: game/dialogue.cpp:132 は DIAL formID キー、renderer.cpp:5496 は nearest NPC formID 0xC47EC を渡す、fallback renderer.cpp:5516-5523。app/編集なし。証跡 docs/evidence/maiq/（README, 6 PNG, logcat抜粋, scan）、branch maiq-emulator commit 7f682452 + allowlist commit（content_guard OK 6247 tracked/440 rows, precheck OK）。停止条件のため merge/push なし。
 
 ## done
 
