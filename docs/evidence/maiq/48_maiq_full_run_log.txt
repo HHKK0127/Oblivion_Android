@@ -1,0 +1,66 @@
+# 340 Maiq full run (device: emulator-5554), filtered from logcat -v time capture + final logcat -d
+# Raw capture 76,739,126 bytes; source lines CRLF-normalized to LF; key events only
+# NpcAnim npc=1002 seq=Idle occurrences in raw capture: 517; first 12 shown
+12-23 10:54:17.065 I/Renderer(14965):   Placed NPC: 0x0000AA5B 'M'aiq the Liar' at (133148.3, 6468.5, 12984.6)
+12-23 10:54:19.500 I/DialogueManager(14965): DialogueManager: Loaded 3817 dialogues, 19278 topics, 2846 faction-gated, 0 localized from ESM
+12-23 10:55:28.309 I/Renderer(14965): Game started! Opening character creation (Panel, experimental).
+12-23 10:57:23.972 I/NpcManager(14965): chargen commit applied: race=0x00023FE9 class=0x000230E6 hp=60/60 str=40 end=30 gender=0
+12-23 10:59:33.252 I/ConsoleInputBridge(14965): Console command: moverel 131100 10937
+12-23 10:59:33.666 I/Renderer(14965): facegen head part: slot=1 mesh=594 egm=594 modes=50 applied_verts=594 changed_verts=594 max_delta=1.243319 path=meshes/characters/khajiit/earskhajiit.nif
+12-23 10:59:33.678 I/Renderer(14965): facegen head part: slot=3 mesh=171 egm=171 modes=50 applied_verts=171 changed_verts=171 max_delta=1.055926 path=meshes/characters/khajiit/khajiitmouth.nif
+12-23 10:59:33.689 I/Renderer(14965): facegen head part: slot=4 mesh=198 egm=198 modes=50 applied_verts=198 changed_verts=198 max_delta=1.155806 path=meshes/characters/khajiit/khajiitteethlower.nif
+12-23 10:59:33.697 I/Renderer(14965): facegen head part: slot=5 mesh=195 egm=195 modes=50 applied_verts=195 changed_verts=195 max_delta=1.186801 path=meshes/characters/khajiit/khajiitteethupper.nif
+12-23 10:59:33.702 I/Renderer(14965): facegen head part: slot=6 mesh=50 egm=50 modes=50 applied_verts=50 changed_verts=50 max_delta=1.167856 path=meshes/characters/khajiit/khajiittongue.nif
+12-23 10:59:33.725 I/Renderer(14965): facegen head part: slot=7 mesh=186 egm=930 modes=50 applied_verts=186 changed_verts=186 max_delta=0.435929 path=meshes/characters/imperial/eyelefthuman.nif
+12-23 10:59:33.749 I/Renderer(14965): facegen head part: slot=8 mesh=186 egm=930 modes=50 applied_verts=186 changed_verts=186 max_delta=0.444948 path=meshes/characters/imperial/eyerighthuman.nif
+12-23 10:59:33.850 I/NpcAnim (14965): npc=1002 idle ready model=meshes/characters/_male/skeletonbeast.nif skeleton=skeletonbeast bones=80 kf=meshes/characters/_male/idle.kf bytes=25817 seq=Idle blocks=75 stop=6.000 word=0x0000 slot=0 seqIndex=0
+12-23 10:59:37.012 I/NpcAnim (14965): npc=1002 seq=Idle time=1.000 frame=10 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 10:59:38.685 I/NpcAnim (14965): npc=1002 seq=Idle time=2.000 frame=20 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 10:59:40.324 I/NpcAnim (14965): npc=1002 seq=Idle time=3.000 frame=30 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 10:59:42.147 I/NpcAnim (14965): npc=1002 seq=Idle time=4.000 frame=40 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 10:59:43.838 I/NpcAnim (14965): npc=1002 seq=Idle time=5.000 frame=50 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 10:59:45.375 I/NpcAnim (14965): npc=1002 seq=Idle time=6.000 frame=60 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.4144
+12-23 10:59:46.836 I/NpcAnim (14965): npc=1002 seq=Idle time=1.000 frame=70 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2574
+12-23 10:59:48.320 I/NpcAnim (14965): npc=1002 seq=Idle time=2.000 frame=80 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2487
+12-23 10:59:49.761 I/NpcAnim (14965): npc=1002 seq=Idle time=3.000 frame=90 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.3705
+12-23 10:59:51.236 I/NpcAnim (14965): npc=1002 seq=Idle time=4.000 frame=100 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2824
+12-23 10:59:52.664 I/NpcAnim (14965): npc=1002 seq=Idle time=5.000 frame=110 slot=0 group=0x0000 slotSeq=0 maxVertexDelta=61.2720
+12-23 11:05:03.368 I/ConsoleInputBridge(14965): Console command: moverel -250 0
+12-23 11:05:05.574 I/ConsoleInputBridge(14965): Console command: moverel 0 -300
+12-23 11:05:07.862 I/ConsoleInputBridge(14965): Console command: moverel 180 170
+12-23 11:06:49.927 I/ConsoleInputBridge(14965): Console command: npcinfo 1002
+12-23 11:07:05.079 I/ConsoleInputBridge(14965): Console command: npcinfo 1002
+12-23 11:10:21.618 I/ConsoleInputBridge(14965): Console command: talk
+12-23 11:10:21.647 I/DialogueManager(14965): resolveDialogueForNpc: NPC 0x000C47EC 'M'aiq the Liar' matched=21 topics=20 greeting=M'aiq knows much, tells some. M'aiq knows many things others do not.
+12-23 11:10:21.652 I/Renderer(14965): Dialogue opened with NPC 0x000C47EC 'M'aiq the Liar' (20 topics)
+12-23 11:12:21.982 I/ConsoleInputBridge(14965): Console command: selecttopic 5
+12-23 11:12:21.983 I/DialogueTopicResult(14965): no result script info=0x0002798A bit3=0 bytes=0
+12-23 11:12:21.983 I/DialogueTopicResult(14965): flag update info=0x0002798A INFO+0x22=1
+12-23 11:12:21.983 I/DialogueManager(14965): DialogueTopicResult: INFO+0x22=0x01 info=0x0002798A vtable+0x40(0x10000000)
+12-23 11:12:21.983 I/DialogueTopicResult(14965): quest state quest=0x000253BF running=0 completed=0 stage=0->0 changed=0
+12-23 11:12:21.983 I/DialogueManager(14965): DialogueTopicResult: journal step info=0x0002798A quest=0x000253BF stage=0->0 changed=0
+12-23 11:12:21.986 I/DialogueManager(14965): DialogueTopicResult: done info=0x0002798A script=0/0 flag=1 stage=0->0 journal_step=1
+12-23 11:12:21.987 I/Renderer(14965): Voice resolved for topic 'contract': sound\voice\oblivion.esm\imperial\f\dark08whodunit_contract_0002798a_1.mp3
+12-23 11:12:22.024 I/Renderer(14965): Lip-sync started for topic 'contract' (0 frames, 9976 bytes)
+12-23 11:13:21.360 I/ConsoleInputBridge(14965): Console command: endtalk
+12-23 11:13:21.361 D/DialogueManager(14965): Dialogue ended with M'aiq the Liar
+12-23 11:13:53.316 I/ConsoleInputBridge(14965): Console command: talk 145817
+12-23 11:13:53.338 I/DialogueManager(14965): resolveDialogueForNpc: NPC 0x00023999 'Jauffre' matched=53 topics=52 greeting=I'm Brother Jauffre. What do you want?
+12-23 11:13:53.348 I/Renderer(14965): Dialogue opened with NPC 0x00023999 'Jauffre' (52 topics)
+12-23 11:13:56.762 I/ConsoleInputBridge(14965): Console command: selecttopic 13
+12-23 11:13:56.762 I/DialogueTopicResult(14965): run result script info=0x00020076 bytes=14
+12-23 11:13:56.762 I/PlayerController(14965): Quest flag update: quest=0x0001E729 running=1 completed=0
+12-23 11:13:56.763 I/PlayerController(14965): Quest stage changed: quest=0x0001E729 from=0 to=20
+12-23 11:13:56.763 I/PlayerController(14965): Selected quest: 0x0001E729
+12-23 11:13:56.764 I/PlayerController(14965): Quest journal update: quest=0x0001E729 stage=20 block=3 type=0 date=1st of Morning Star, 3E427 icon=Icons\Quest\icon_bruma.dds body=Jauffre told me that strangers have been sighted near Cloud Ruler Temple. He suspects they are Mythic Dawn spies based out of Bruma. He suggested that Captain Burd of the Bruma Guard might know of any strangers in town. Steffan of the Blades can tell me where he has seen the suspected spies.
+12-23 11:13:56.764 I/PlayerController(14965): CNAM notify: quest=0x0001E729 stage=20 block=3 text=Jauffre told me that strangers have been sighted near Cloud Ruler Temple. He suspects they are Mythic Dawn spies based out of Bruma. He suggested that Captain Burd of the Bruma Guard might know of any strangers in town. Steffan of the Blades can tell me where he has seen the suspected spies.
+12-23 11:13:56.764 I/Renderer(14965): Quest journal update: type=0 quest=0x0001E729 name=Spies date=1st of Morning Star, 3E427 icon=Icons\Quest\icon_bruma.dds body=Jauffre told me that strangers have been sighted near Cloud Ruler Temple. He suspects they are Mythic Dawn spies based out of Bruma. He suggested that Captain Burd of the Bruma Guard might know of any strangers in town. Steffan of the Blades can tell me where he has seen the suspected spies.
+12-23 11:13:56.765 I/DialogueTopicResult(14965): result script done info=0x00020076 ok=1
+12-23 11:13:56.765 I/DialogueTopicResult(14965): flag update info=0x00020076 INFO+0x22=1
+12-23 11:13:56.765 I/DialogueManager(14965): DialogueTopicResult: INFO+0x22=0x01 info=0x00020076 vtable+0x40(0x10000000)
+12-23 11:13:56.765 I/DialogueTopicResult(14965): quest state quest=0x0001E729 running=1 completed=0 stage=0->20 changed=1
+12-23 11:13:56.765 I/DialogueManager(14965): DialogueTopicResult: journal step info=0x00020076 quest=0x0001E729 stage=0->20 changed=1
+12-23 11:13:56.765 I/DialogueManager(14965): DialogueTopicResult: done info=0x00020076 script=1/1 flag=1 stage=0->20 journal_step=1
+12-23 11:13:56.765 I/Renderer(14965): Voice resolved for topic 'MQ07SpiesResponse': sound\voice\oblivion.esm\breton\m\mq07_mq07spiesresponse_00020076_1.mp3
+12-23 11:13:56.778 I/Renderer(14965): Lip-sync started for topic 'MQ07SpiesResponse' (0 frames, 4554 bytes)
+12-23 11:15:04.854 D/DialogueManager(14965): Dialogue ended with Jauffre

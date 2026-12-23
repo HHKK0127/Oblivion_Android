@@ -130,3 +130,14 @@
 - トピック選択（`selecttopic 0` / `selecttopic 5`）で応答文表示・音声解決・lip-sync を確認。
 - **未確認/FAIL**: スクリプト実行・クエスト段階はトピック選択経路に未接続。`endtalk` で `UIDialogue::renderTopicList()` の SIGSEGV を新たに確認（`42_maiq_rerun_crash.txt`）。
 - 証跡画像: `42_rerun_maiq_topics_idle.png`（トピック一覧・待機姿勢）、`43_rerun_maiq_topic5_response.png`（contract 応答）、`44_rerun_maiq_console_talk.png`（talk 実行 console）、`45_rerun_maiq_topic0_response.png`（topic 0 応答）。
+
+## 2026-12-23 #340 通し検体 再実行（master 86752581、device: emulator）
+
+- `device: emulator`（`emulator-5554`、`wm size` Override 1280x960 / density 240、activity landscape 固定のため実測 rotation 0）。実機 `G0011K0602760BPN` は未使用（実機受入の代替ではない）。
+- 詳細: `48_maiq_full_run.md`、環境: `48_maiq_full_run_env.txt`、主要ログ: `48_maiq_full_run_log.txt`。APK md5 `32dd20d6d49bf83e4ac4d4fa05570315`（ホスト/端末一致、`versionCode=1000` / `versionName=0.1.0`）。一次寸法資料: `../340/wm_size.txt` / `../340/inset.txt`。
+- クリーン起動: `pm clear` 後、`/sdcard/OblivionData`（18 件）を `files/data` へ復元。New Game → キャラ作成 Done/Yes → 開始メッセージ OK → HUD。
+- ムアイク: `talk` で `resolveDialogueForNpc matched=21 topics=20` / `Dialogue opened ... (20 topics)`、トピック一覧表示（`48_maiq_topics.png`）。`selecttopic 5`（contract）で `no result script ... bytes=0` → `flag update INFO+0x22=1` → `quest state ... changed=0`、`Voice resolved` / `Lip-sync started` と応答表示（`48_maiq_topic5_response.png`）。
+- ムアイクの 20 トピックは SCDA 0 のため result script とクエスト段階変化を持たない。同一セッションの Jauffre（`talk 145817` → `selecttopic 13`）で `run result script info=0x00020076 bytes=14` → `Quest flag update running=1` → `Quest stage changed 0->20` → `Quest journal update` / `CNAM notify` → `result script done ok=1` を確認し、`New Quest: Spies` を表示（`48_jauffre_quest_response.png`）。
+- 待機アニメ: `NpcAnim` の `idle ready ... skeletonbeast bones=80 kf=idle.kf blocks=75 stop=6.000`、`seq=Idle time=1.000..6.000` wrap、`maxVertexDelta=61.2574..61.4144`（517 行）。
+- AI 移動: `npcinfo 1002` 2 回（15.152 s、11:06:49.927 → 11:07:05.079）で Position X `132997.812500 -> 133013.437500`（`+15.625`）。1280 幅で行右端が切れ、Z 以降は未確認（`48_maiq_npcinfo_positions.png`）。
+- 安定性: `endtalk`（M'aiq / Jauffre）後も PID `14965` 生存、`logcat -b crash` 0 行、Fatal/SIGSEGV/FATAL EXCEPTION 0。実機受入は未実施。

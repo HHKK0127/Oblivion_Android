@@ -1,0 +1,11 @@
+=== inset ===
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1280,870], configFrame=[0,36][1280,870]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][960,1190], configFrame=[0,36][960,1190]}
+      ROTATION_180={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1280,870], configFrame=[0,36][1280,870]}
+      ROTATION_270={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][960,1190], configFrame=[0,36][960,1190]}
+  WindowInsetsStateController
+    InsetsState
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+        InsetsSource id=d53a0001 type=navigationBars frame=[0,870][1280,960] visible=false flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=true
