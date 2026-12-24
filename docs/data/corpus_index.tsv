@@ -89,6 +89,7 @@ v1034	tmp/re/v1034_re_task_residuals.md	部分確定	v1034 — #349/#350/#351 �
 v1035	tmp/re/v1035_script_event_residuals.md	部分確定	v1035 — #328 スクリプトイベント残件: OnActivate extra 0x13 ラッチ、OnAlarm 種別ビット、イベントリストクリア、無ゲート種別、0x001E Return、fQuestDelayTime 再読	none		2026-12-24
 v1036	tmp/re/v1036_opcode_semantics_80.md	部分確定	v1036 — #327 スクリプト残り 80 function/console opcode と未使用制御 5 種のハンドラ裁定	none		2026-12-24
 v1037	tmp/re/v1037_spell_select_menu.md	部分確定	v1037 — #252 SpellSelectMenu（原作 MagicMenu 0x3FE）の仕様 4 点確定: menu id・layout XML・item 供給元・cast 呼び先	none		2026-12-24
+v1038	tmp/re/v1038_book_lineheight_and_z.md	確定	v1038 — #270 BookMenu.user7=32 (lineheight) の消費者不在と 0x576AB0 位置構造体 F-0x58 (z) の供給元	none		2026-12-24
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26
