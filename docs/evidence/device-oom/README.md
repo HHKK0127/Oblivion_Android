@@ -63,3 +63,19 @@ emulator-5554: sdk_gphone64_x86_64, MemTotal 4,016,096 kB (4 GB), Override 1280x
 - ESM パース／ワールド構築のピーク計測（`dumpsys meminfo` の内訳、massif 相当）。
 - 低 RAM 端末向けの低減（遅延ロード・セル単位の解放・オブジェクトの縮小）。
 - 必要 RAM の明示（README / 起動時チェック）。
+
+## ピークの内訳（エミュレータ dumpsys meminfo, pid 19002）
+
+```text
+Native Heap   Pss  970,466 kB / Rss  973,644 kB   ← TOTAL PSS の 95%
+Dalvik Heap   Pss    3,551 kB
+Java Heap     Pss    9,116 kB (App Summary)
+Code          Pss   16,472 kB
+Stack         Pss    1,144 kB
+TOTAL PSS        1,021,454 kB
+TOTAL RSS        1,132,408 kB
+TOTAL SWAP               0 kB
+```
+
+→ メモリはほぼ全部が **native heap**（C++ の ESM パース＋ワールド構築）。Java は 9 MB で無視できる。
+低減対象は native 側（ESM パース／ワールドデータ構造）に限られる。
