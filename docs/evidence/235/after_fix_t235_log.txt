@@ -1,0 +1,16 @@
+# t#235 after-fix emulator log (device: emulator-5554, 1280x960/240dpi)
+# filtered from /tmp/opencode/235_logcat.txt; key events only
+12-24 00:31:10.518 I/ConsoleInputBridge(19002): Console command: chargenpanel
+12-24 00:31:35.804 I/Renderer(19002): Title screen active (frame 240), titleStarted=0
+12-24 00:31:43.897 I/Renderer(19002): Title screen active (frame 360), titleStarted=0
+12-24 00:32:22.502 I/Renderer(19002): === Touch event detected === ID: 0, Action: 0, Coords: (350.0, 320.0)
+12-24 00:32:24.590 I/Renderer(19002): === Touch event detected === ID: 0, Action: 1, Coords: (350.0, 320.0)
+12-24 00:33:26.841 I/Renderer(19002): === Touch event detected === ID: 0, Action: 0, Coords: (900.0, 300.0)
+12-24 00:33:26.841 I/TitleScreen(19002): Menu touch DOWN at (900.0, 300.0), panel pos=(0.0, 0.0), panel size=(1280.0, 960.0)
+12-24 00:33:27.653 I/Renderer(19002): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 300.0)
+12-24 00:33:28.412 I/Renderer(19002): === Touch event detected === ID: 0, Action: 0, Coords: (350.0, 320.0)
+12-24 00:33:29.036 I/Renderer(19002): === Touch event detected === ID: 0, Action: 2, Coords: (900.0, 300.0)
+12-24 00:33:29.610 I/Renderer(19002): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 300.0)
+12-24 00:33:30.413 I/Renderer(19002): === Touch event detected === ID: 0, Action: 0, Coords: (900.0, 300.0)
+12-24 00:33:30.413 I/TitleScreen(19002): Menu touch DOWN at (900.0, 300.0), panel pos=(0.0, 0.0), panel size=(1280.0, 960.0)
+12-24 00:33:31.002 I/Renderer(19002): === Touch event detected === ID: 0, Action: 1, Coords: (900.0, 300.0)

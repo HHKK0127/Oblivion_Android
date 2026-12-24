@@ -142,3 +142,7 @@ adb -s emulator-5554 shell input tap 1878 42      # デバッグパネルを閉�
 - 画面条件が既定の 1280x960 / rotation 1 ではなく 1920x1200 / rotation 0。入力分岐の結論は解像度に依存しないが、矩形値はこの条件のもの。
 - 修正（title 枝の前にパネル矩形判定を置き、DOWN で gesture owner をラッチする案）は L1 のため未実装。したがって「修正後に marker が出る」「パネル外タップが title に落ちる」は未確認（本ファイルは修正前の再現のみ）。
 - `showTitleScreen` 真のまま `chargenpanel` を重ねた状態は開発用の合成状態であり、通常の New Game 経路（title 無効）では発生しない。
+
+## 修正後検証（2026-12-24 追記）
+
+- 修正 commit `454d3c5f` の後、`emulator-5554`（1280x960 / 240dpi）で受入 3 点を確認した。詳細は `after_fix_t235.md`、ログ `after_fix_t235_log.txt`、画像 `after_fix_before_face.png` / `after_fix_hold_face.png` / `after_fix_panel.png`。

@@ -1,0 +1,10 @@
+=== wm size ===
+Physical size: 1920x1200
+Override size: 1280x960
+=== wm density ===
+Physical density: 240
+=== rotation settings ===
+user_rotation=1
+accelerometer_rotation=0
+    init=1920x1200 240dpi mMinSizeOfResizeableTaskDp=220 base=1280x960 240dpi cur=1280x960 app=1280x870 rng=960x834-1280x1154
+      mCurrentRotation=ROTATION_0

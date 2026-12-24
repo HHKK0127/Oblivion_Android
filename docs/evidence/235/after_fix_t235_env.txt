@@ -1,0 +1,27 @@
+=== device ===
+List of devices attached
+G0011K0602760BPN	device
+emulator-5554	device
+
+=== model / Android / ABI ===
+sdk_gphone64_x86_64
+14
+x86_64
+=== wm size ===
+Physical size: 1920x1200
+Override size: 1280x960
+=== wm density ===
+Physical density: 240
+=== rotation settings ===
+user_rotation=1
+accelerometer_rotation=0
+    init=1920x1200 240dpi mMinSizeOfResizeableTaskDp=220 base=1280x960 240dpi cur=1280x960 app=1280x870 rng=960x834-1280x1154
+      mCurrentRotation=ROTATION_0
+=== package / APK ===
+package:/data/app/~~lhckInQ2Z461E2qVRg23hQ==/com.example.oblivion-t_dIu8J2Y4X1ZIU8lVZxnA==/base.apk
+32dd20d6d49bf83e4ac4d4fa05570315  /data/app/~~lhckInQ2Z461E2qVRg23hQ==/com.example.oblivion-t_dIu8J2Y4X1ZIU8lVZxnA==/base.apk
+    versionCode=1000 minSdk=25 targetSdk=34
+    versionName=0.1.0
+=== pid / crash ===
+pid=19002
+logcat_crash_lines=0

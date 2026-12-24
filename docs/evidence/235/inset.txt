@@ -1,0 +1,8 @@
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1280,870], configFrame=[0,36][1280,870]}
+      ROTATION_90={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][960,1190], configFrame=[0,36][960,1190]}
+      ROTATION_180={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][1280,870], configFrame=[0,36][1280,870]}
+      ROTATION_270={nonDecorInsets=[0,0][0,90], configInsets=[0,36][0,90], nonDecorFrame=[0,0][960,1190], configFrame=[0,36][960,1190]}
+  WindowInsetsStateController
+    InsetsState
