@@ -70,6 +70,7 @@
 #include "tests/class_menu_rows_tests.h"
 #include "tests/class_menu_wizard_tests.h"
 #include "tests/menu_controller_tests.h"
+#include "tests/skills_menu_panel_tests.h"
 #include "tests/surface_rebuild_tests.h"
 
 // Ruling 22: a suite that skipped its real-data work is not green evidence.
@@ -535,6 +536,17 @@ int main() {
             MenuControllerTests t;
             const bool ok = t.runAllTests();
             runSuite("MenuControllerTests", ok, t.getSummary(), failed);
+        }
+
+        {
+            // #9 stage 7a: SkillsMenu panel component (ui/skills_menu_panel).
+            // GL-free parts only: row-model delegation to the stage 6
+            // controller, caller-supplied label provider, pane-local tap routing
+            // and the stage-4 row hit-test. render() is not called (no GL on the
+            // host).
+            SkillsMenuPanelTests t;
+            const bool ok = t.runAllTests();
+            runSuite("SkillsMenuPanelTests", ok, t.getSummary(), failed);
         }
 
         {
