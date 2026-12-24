@@ -461,3 +461,96 @@ TSV の出現数 0 は 370 行（スクリプト数 0）。制御 5 件: `0x0012
 - 自己検証: `python3 /tmp/opencode/v1016_dis.py` と `/tmp/opencode/v1016_dump20.py`（`/mnt/d/re/objdump_text.txt` から実命令抽出）。上位 20 件すべてで `0x4FAE80` 呼出（0 引数 5 件を除く）または引数なし処理を確認し、argn と argdesc の型を EXE テーブル `0xB0AF48` から読み出した。
 - 未確認: 呼出先エンジン関数（`0x44A7D0`、`0x69E4F0`、`0x5713F0`、`0x521450`、`0x477DB0` 等）の内部処理そのもの。本ファイルではハンドラの実命令から確認できる引数・型・書込み・呼出関係までを確定とし、呼出先内部のゲーム内効果名は部分確定に留めた。
 - 停止条件: 該当なし（全 2,393 スクリプト完走・例外 0、上位 20 件すべての引数/型/副作用呼出を確定）。
+
+## 6. v1036 続編（#327）: 残り 80 function/console opcode と未使用制御 5 種の確定
+
+v1013 TSV で `confidence=確定(表)` のままだった観測 80 opcode（観測 function/console 131 種のうち、確定 40 種（v1013 `確定(表+命令)` 20 種 + §2 の上位 20 種）+ 既存 bridge 37 種の union 52 種（重複 25）のうち観測済み 51 種を除く 80 種）を、関数表 `0xB0AF48` の argdesc と各 impl の実命令から確定した。`tmp/re/v1013_script_opcodes.tsv` は本 80 行を `確定(表+命令)` に更新し、未使用制御 5 種の意味も確定した。詳細な handler 根拠・呼出先・文字列は `tmp/re/v1036_opcode_semantics_80.md`。
+
+- 引数形: 引数数は関数表 entry の argn（`table_args`）、min..max は argdesc の optional flag（各 12 B descriptor の `flag & 1`）から「必須数..argn」で確定。argdesc は `名前(type, opt|req)`。
+- 戻り値: VM の通常 function/console 実行では handler の AL が成否（1=成功、0=失敗/停止）。個別に結果 double を書く handler は動作欄に明記した。
+- 特別例: `0x10A5 RemoveMe` は除去実行経路で AL=0、`0x1168 DeleteFullActorCopy` も削除実行経路で AL=0（いずれもスクリプト停止方向）。`0x110C TrapUpdate` と `0x114A AddAchievement` は共有 no-op stub `0x977C50`（`mov al,1; ret`、引数評価なし）。`0x110F ModPCSkill` は v1034 で確定済みの `0x50D020` 共通 impl（AdvancePCSkill/ModPCSkill）。
+
+| opcode | name | impl | argn | min..max | argdesc (name, type, optional) | 動作 / 戻り値 |
+|---|---|---|---|---:|---|---|
+| 0x1004 | Rotate | 0x00510620 | 2 | 2..2 | Axis(8, req), Speed(1, req) | 0x4FAE80 で Axis, Speed を評価。暗黙参照の vtable+0x154 から取得した回転対象で、Axis 文字 (X/Y/Z) に応じ現在角 [obj+0x20/24/28] を選び、Speed*[0xA31C78]*[0xB33E9C] (フレーム dt) を加算して 0x4D89D0/0x4D89F0/0x4D8A10 で設定。0x4D7AF0 の 9 dword を [内部+0x30] へコピーし、vtable+0x164 が 0 なら 0x707370 を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。結果 double は書かない。 |
+| 0x1009 | SetAngle | 0x00509110 | 2 | 2..2 | Axis(8, req), Float(2, req) | 0x4FAE80 で Axis, Float を評価。Axis 文字 (X/Y/Z) に応じ Float*[0xA31C78] を 0x4D89D0/0x4D89F0/0x4D8A10 で設定し、0x4D7AF0 の 9 dword コピー、0x897A20、vtable+0x164 未成立時の 0x707370 を実行。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1010 | ModActorValue | 0x005017E0 | 2 | 2..2 | Actor Value(5, req), Amount(1, req) | 0x4FAE80 で Actor Value, Amount を評価。暗黙参照 (param_3) を 0x9832E6 で解決し、actor の vtable+0x2A0(ActorValue, Amount, 0)（デバッグ時 vtable+0x2A8）を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗または解決失敗時は AL=0。 |
+| 0x1055 | ShowMap | 0x0050AD00 | 2 | 1..2 | Map Marker(24, req), Integer (Optional)(1, opt) | 0x4FAE80 で Map Marker と任意 Integer を評価。Marker を 0x4D7730 で取得し 0x42B310/0x42B320 で発見状態を操作、vtable+0x40 に 0x400 を通知。任意引数が非 0 なら 0x42B340/0x42B350 も実行。変化があれば 0x57ADD0([0xB394E0],0,0,[0xA30634]) を呼び、結果 double に 1.0 を書く。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1057 | Drop | 0x00500650 | 2 | 2..2 | ObjectID(3, req), Count(1, req) | 0x4FAE80 で ObjectID, Count を評価。暗黙参照が非 0 なら vtable+0x100 を (ObjectID, Count を含む 10 引数) で呼びドロップ処理を委譲。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x105D | StopLook | 0x0050B070 | 0 | 0..0 | - | 引数なし。param_3 (暗黙参照) を 0x9832E6 で解決し、非 0 なら BaseExtraList (+0x44) に 0x423970(0) を適用し、[ref+0x58] が非 0 なら vtable+0x4A0 を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x1060 | EnablePlayerControls | 0x005047E0 | 0 | 0..0 | - | 引数なし。player ([0xB333C4]) を ecx に 0x663070(player, 0) を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x1061 | DisablePlayerControls | 0x005047F0 | 0 | 0..0 | - | 引数なし。player ([0xB333C4]) を ecx に 0x663070(player, 1) を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x1098 | RemoveScriptPackage | 0x0050B6A0 | 0 | 0..0 | - | 引数なし。param_3 を 0x9832E6 で解決し、0x5E03A0(ref) (現在パッケージ) が非 0 なら 0x4FBF90(ref+0x44, pkg, 0x400) で OnPackageDone ビットを送信。[ref+0x58]+8=0 と vtable+0x18(1, ref) を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x10A5 | RemoveMe | 0x00500450 | 1 | 0..1 | Container (optional)(26, opt) | 0x4FAE80 で任意 Container を評価。暗黙参照と引数 Container が非 0 なら 0x9832E6 で Container を解決し、0x4D8880/0x5E02E0/0x485E00/0x485FA0 でインベントリから除去、vtable 呼出しと 0x665260(player, self) を実行、self が player なら 0x57A3B0 を呼ぶ。 戻り値: 除去実行経路は AL=0 (スクリプト停止方向)。ref/引数欠如時は AL=1。 |
+| 0x10A8 | SetFactionReaction | 0x00503810 | 3 | 3..3 | Faction(17, req), Faction(17, req), Value(1, req) | 0x4FAE80 で Faction A, Faction B, Value を評価。両 Faction 非 0 なら 0x51F0C0 を (this=Faction A, Faction B, Value) で呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10A9 | ModFactionReaction | 0x005038A0 | 3 | 3..3 | Faction(17, req), Faction(17, req), Value(1, req) | 0x4FAE80 で Faction A, Faction B, Value を評価。両 Faction 非 0 なら 0x51F0F0 を (this=Faction A, Faction B, Value) で呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10AD | RemoveAllItems | 0x005074F0 | 2 | 0..2 | Container (optional)(26, opt), Ownership Added (optional)(1, opt) | 0x4FAE80 で任意 Container, 任意 Ownership Added を評価。暗黙参照の +0x44 で 0x41E6F0 の返すコンテナを取得し、非 0 なら 0x492E70 を呼び、最後に 0x665260(player, ref) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10AE | WakeUpPC | 0x0050B700 | 1 | 0..1 | Integer (Optional)(1, opt) | 0x4FAE80 で任意 Integer を評価。player の [0x594] が非 0 のとき、負値は 0 に丸めて [0x590]=値, [0x594]=1 とし、値が 0 なら 0x57B4C0 を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10B1 | SetCombatStyle | 0x00505250 | 1 | 0..1 | Combat Style (optional)(30, opt) | 0x4FAE80 で任意 Combat Style を評価。暗黙参照を 0x9832E6 で解決し、非 0 なら 0x5E0FB0(style) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10B2 | PlaySound3D | 0x00509520 | 1 | 1..1 | Sound(12, req) | 0x4FAE80 で Sound を評価。[sound+0xC] と [0xB33398]+0x24 を使って 0x6AE0A0(sound, 0x102, 0) で再生オブジェクトを得て、暗黙参照の vtable+0x174 が返す位置ベクトルで 0x6B7360/0x6AC3E0/0x6B7190/0x6B73E0 を呼び、temp を解放する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10B7 | Wait | 0x0050B810 | 1 | 1..1 | Package(29, req) | 0x4FAE80 で Package を評価。暗黙参照を 0x9832E6 で解決し、現在パッケージ 0x5E03A0 と比較。パッケージ種別 byte [pkg+0x20] が 2 なら 0x5668E0(1) と vtable+0x17C(2)、7 または 1 なら 0x5668E0(1) を呼ぶ。不適時は 0x4A7A60 で警告文字列を出力。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10BB | SetCellPublicFlag | 0x005031A0 | 2 | 2..2 | Cell(9, req), Flag(1, req) | 0x4FAE80 で Cell, Flag を評価。Cell が非 0 なら 0x4C9840(Cell, Flag > 0) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10C0 | CloseCurrentOblivionGate | 0x00515D20 | 1 | 0..1 | Integer (Optional)(1, opt) | 0x4FAE80 で任意 Integer を評価。player の vtable+0x198(0) が偽のとき 0x4D8E40 で取得したゲートを 0x4B8420(0x25) に続く 0x4CC070/0x4F2770/0x7C2A40/0x4B7DB0/0x4B8470 のシーケンスで閉じ、player 側カウンタ [0xB333C4+0x68C] を +1 する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10C2 | SetPCExpelled | 0x0050BB70 | 2 | 2..2 | Faction(17, req), Value(1, req) | 0x4FAE80 で Faction, Value を評価。Faction の byte+0x34 bit3 (0x8) を Value の真偽で clear/set し vtable+0x40 を呼ぶ。Value 非 0 時は追加で player の faction 追放・犯罪状態を 0x6ECC80/0x4CA970/0x675D50/0x67F0A0..D0/0x68A9F0/0x68B030 等で更新する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10C4 | SetPCFactionMurder | 0x0050BD80 | 2 | 2..2 | Faction(17, req), Value(1, req) | 0x4FAE80 で Faction, Value を評価。Faction の byte+0x34 bit6 (0x40) を Value の真偽で set/clear し、直後に vtable+0x40 を引数 4 で呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10C6 | SetPCFactionSteal | 0x0050BE00 | 2 | 2..2 | Faction(17, req), Value(1, req) | 0x4FAE80 で Faction, Value を評価。Faction の byte+0x34 bit4 (0x10) を Value の真偽で set/clear し、直後に vtable+0x40 を引数 4 で呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10C8 | SetPCFactionAttack | 0x0050BE80 | 2 | 2..2 | Faction(17, req), Value(1, req) | 0x4FAE80 で Faction, Value を評価。Faction の byte+0x34 bit5 (0x20) を Value の真偽で set/clear し、直後に vtable+0x40 を引数 4 で呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10CC | SetDestroyed | 0x00505680 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。暗黙参照が非 0 なら 0x46AA50(ref, Value != 0 の bool) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10D1 | SetForceRun | 0x0050C290 | 1 | 1..1 | Integer(1, req) | 暗黙参照を 0x9832E6 で解決して結果 double に 1.0 を設定後、0x4FAE80 で Integer を評価。[ref+0xC8] = (Value != 0)。デバッグ時 "SetForceRun >> %0.2f"。 戻り値: 成功時 AL=1。解決/引数評価失敗時は AL=0。 |
+| 0x10D3 | SetForceSneak | 0x0050C390 | 1 | 1..1 | Integer(1, req) | 暗黙参照を 0x9832E6 で解決して結果 double に 1.0 を設定後、0x4FAE80 で Integer を評価。[ref+0xC9] = (Value != 0)。デバッグ時 "SetForceSneak >> %0.2f"。 戻り値: 成功時 AL=1。解決/引数評価失敗時は AL=0。 |
+| 0x10D8 | SetDoorDefaultOpen | 0x0050C430 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。extra type 0x13 の bit3 (0x8) を 0x4D82E0/0x4D8270(8) で clear/set し、form flags 0x40000/0x80000 と vtable+0x44/+0x40、0x4533F0/0x4212F0/0x420FF0/0x4D6E60 を実行する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10D9 | ShowClassMenu | 0x00505810 | 0 | 0..0 | - | 引数なし。player が非 0 なら 0x5E3320 で現在クラスを取得し 0x51BEC0 で有効判定。無効なら player の 0x662750 で既定クラスを取得し、0x57AA20(menu, class) を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x10DA | ShowRaceMenu | 0x00505850 | 0 | 0..0 | - | 引数なし。player ([0xB333C4]) が非 0 なら 0x57B7E0 を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x10DB | ShowBirthSignMenu | 0x00505870 | 0 | 0..0 | - | 引数なし。player ([0xB333C4]) が非 0 なら 0x57A9B0 を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x10DD | SetOpenState | 0x0050C560 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。暗黙参照が非 0 のとき、Value 非 0 なら 0x4DE660 の結果 >2 を条件に 0x4DD260 を呼び 0x4D90D0("Open") と 0x4212F0 を実行。Value 0 なら 0x4DE660 の結果 <3 を条件に 0x4DD260 を呼び 0x4D90D0("Close") と 0x4212F0 を実行。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10EA | ShowSpellMaking | 0x00505890 | 0 | 0..0 | - | 引数なし。player ([0xB333C4]) が非 0 なら 0x5D86C0 を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x10EB | ShowEnchantment | 0x005058B0 | 0 | 0..0 | - | 引数なし。player ([0xB333C4]) が非 0 なら 0x5A1EC0 を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x10EF | UnequipItem | 0x005164C0 | 2 | 1..2 | ObjectID(3, req), Flag(1, opt) | 0x4FAE80 で ObjectID, 任意 Flag を評価。暗黙参照を 0x9832E6 で解決し、0x5E02E0/0x485E00/0x485FA0 で所持品を特定して 0x41F370/0x5F2E70/0x469CD0/0x668CC0/0x5E7230/0x422EE0 等の装備解除処理を実行。デバッグ表示 "%s %s."。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10F0 | SetClass | 0x0050C6E0 | 1 | 1..1 | Class(16, req) | 0x4FAE80 で Class を評価。暗黙参照側のクラスを解決し [obj+0x104] に Class を設定、0x5222D0(obj, 0) で属性・技能の初期値を再計算。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10F3 | SetRestrained | 0x00505B70 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。暗黙参照を 0x9832E6 で解決し非 0 なら 0x5E8E60(Value != 0) と 0x5E02B0 を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10F8 | ModPCFame | 0x0050C980 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。player の現 Fame (vtable+0x204) に Value を加算し [player+0x6F4] へ書く。デバッグ "Player Fame is %d"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10FC | SetPCFame | 0x0050CA10 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [player+0x6F4] = Value を書く。デバッグ "Player Fame is %d"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x10FD | SetPCInfamy | 0x0050CB20 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。現 Infamy (vtable+0x208) との差を計算して [player+0x6F8] に加算し [player+0x6FC]=0 にする。デバッグ "Player infamy is %d"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1101 | StopCombatAlarmOnActor | 0x00501D80 | 0 | 0..0 | - | 引数なし。param_3 を 0x9832E6 で解決し非 0 なら 0x675D50(0, resolved) を呼び、actor の vtable+0x340(0) を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x1104 | SetWeather | 0x00507AE0 | 2 | 1..2 | Weather ID(34, req), Integer (Optional)(1, opt) | 0x4FAE80 で Weather ID, 任意 Integer を評価。0x542EA0() の weather オブジェクトを取得し、[+0x10]==0 なら 0x542260(weather, 任意引数!=0)、非 0 なら任意引数 0 のとき [+0x18]=weather と [player+0x6E8]=0、任意引数非 0 のとき [+0x1C]=weather を設定し 0x53FB60(1) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x110C | TrapUpdate | 0x00977C50 | 0 | 0..0 | - | impl 0x977C50 は mov al,1; ret の共有 no-op スタブ。引数評価を行わず、AL=1 を返すのみ。 戻り値: 常に AL=1。 |
+| 0x110D | SetQuestObject | 0x005052D0 | 2 | 2..2 | Object(21, req), Integer(1, req) | 0x4FAE80 で Object, Integer を評価し結果 double を 0.0 に初期化。Object が非 0 ならその vtable+0x94(Value > 0) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x110E | ForceActorValue | 0x00501890 | 2 | 2..2 | Actor Value(5, req), Amount(1, req) | 0x4FAE80 で Actor Value, Amount を評価。暗黙参照を 0x9832E6 で解決し、actor の vtable+0x288(ActorValue) が返す現在値との差 (Amount - 現在) を計算して vtable+0x29C（デバッグ時 +0x2A4）へ渡す。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x110F | ModPCSkill | 0x0050D020 | 2 | 2..2 | Actor Value(5, req), Amount(1, req) | impl 0x50D020 は v1034 の確定どおり AdvancePCSkill/AdvSkill と ModPCSkill/ModPCS の共通 impl。0x4FAE80 で Actor Value(t=5), Amount を評価し、isClassSkill ゲートに従って player 技能の進捗・しきい値判定を更新する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1111 | EnableFastTravel | 0x0050D460 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [player+0x5A9] = (Value != 0)。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x111C | SetActorFullName | 0x00512BB0 | 1 | 1..1 | String(0, req) | 0x4FAE80 で String を評価。暗黙参照を 0x9832E6 で解決後、0x5E02E0 の指す名前領域 (+0xA0/+4) へ 0x4028D0 で文字列をコピーし 0x46ABF0 を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1122 | SetPackDuration | 0x0050D5E0 | 1 | 1..1 | Float(2, req) | 0x4FAE80 で Float を評価。暗黙参照を 0x9832E6 で解決し、[ref+0x58] のオブジェクトの vtable+0x3E0(Float) を呼ぶ。デバッグ "Package duration is set to %.02f"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1126 | StopMagicEffectVisuals | 0x00512FA0 | 1 | 1..1 | Magic Effect(31, req) | 0x4FAE80 で Magic Effect を評価。暗黙参照（無ければ player）を対象に、Magic Effect の名前 ([effect+0x18] の vtable+0x14) を取得し 0x678F50([0xB3BD00], ref, 名前) で視覚効果を停止。デバッグ "Visual effect has been removed from %s"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1129 | SetActorAlpha | 0x0050D680 | 1 | 1..1 | Float(2, req) | 0x4FAE80 で Float を評価。暗黙参照（無ければ player）の生存と描画オブジェクト (+0x58) を確認し、[0xA2FC68]..[0xA2F928] にクランプした値を +0x58 の vtable+0x434(Float) へ渡し 0x5EE1B0 を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x112D | ForceWeather | 0x00500D90 | 2 | 1..2 | Weather ID(34, req), Integer (Optional)(1, opt) | 0x4FAE80 で Weather ID, 任意 Integer を評価。0x542EA0() と 0x542260(weather, 任意引数 != 0) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1134 | ResetFallDamageTimer | 0x0050CFB0 | 0 | 0..0 | - | 引数なし。param_3 を 0x9832E6 で解決し、0x65A2C0 が返すオブジェクトの [obj+0x320] を 0 にクリア。デバッグ " Actor's fall timer is %.02f"。 戻り値: 常に AL=1。 |
+| 0x1137 | ModPCMiscStat | 0x0050D740 | 2 | 2..2 | Integer(1, req), Integer(1, req) | 0x4FAE80 で Integer, Integer を評価。[player + 0x658 + arg1*4] に arg2 を加算する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x113C | SetScale | 0x005093B0 | 1 | 1..1 | Float(2, req) | 0x4FAE80 で Float を評価。値を [0xA379B4]..[0xA3D65C] にクランプして 0x4DB520(ref, Float) を呼び、0x9832E6 系列で得た 0x65A2C0 オブジェクトの +0x334 を更新、vtable+0x90(1) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1141 | SetNoRumors | 0x0050D7B0 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。暗黙参照を 0x9832E6 → 0x5E02E0 で解決し、[obj+0x28] bit13 (>>13 &1) と Value の真偽を比較。不一致なら 0x420920(extraList, Value)、一致なら 0x4209C0(extraList) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1142 | Dispel | 0x00502140 | 1 | 1..1 | Magic Item(11, req) | 0x4FAE80 で Magic Item を評価。暗黙参照を 0x9832E6 で解決し 0x6A1F70(対象+0x68, MagicItem, 0) と 0x414F80 を呼ぶ。 戻り値: 0x414F80 が非 0 なら AL=0。0 または解決失敗時は AL=1。引数評価失敗時は AL=0。 |
+| 0x1144 | TriggerHitShader | 0x00506450 | 1 | 0..1 | Float (Optional)(2, opt) | 0x4FAE80 で任意 Float (既定 1.0) を評価し、その値を 0x7EB080(Float) へ渡す。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1145 | RefreshTopicList | 0x005064A0 | 0 | 0..0 | - | 引数なし。0x59F970() を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x114A | AddAchievement | 0x00977C50 | 1 | 1..1 | Integer(1, req) | impl 0x977C50 は mov al,1; ret の共有 no-op スタブ。引数評価を行わず（Integer 引数は無視）、AL=1 を返すのみ。 戻り値: 常に AL=1。 |
+| 0x114D | EssentialDeathReload | 0x005071D0 | 1 | 1..1 | String(0, req) | 0x4FAE80 で String を評価。0x579C10 へ String と、[0xB33B00]+0x1C0 と [0xB38CF0] に応じた関数ポインタ (0x662ED0 または 0x65DC00)・引数 1 を渡す。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0 相当（早期 return）。 |
+| 0x114E | SetShowQuestItems | 0x0050AA40 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [player+0x200] = (Value > 0)。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1150 | ResetHealth | 0x005028F0 | 0 | 0..0 | - | 引数なし。param_3 が非 0 かつ生存なら、現在 Health (vtable+0x288 に 8) と最大 Health (0x5F1910(ref, 8)) の差を計算し、vtable+0x2A4(8, 差, 0) を呼んで全回復する。 戻り値: 常に AL=1。 |
+| 0x1151 | SetIgnoreFriendlyHits | 0x00506750 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。値が -1 なら何もせず、それ以外は 0x46AB20(ref, Value != 0) を呼び vtable+0x40(1) を呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1154 | SetActorRefraction | 0x0050E340 | 1 | 1..1 | Float(2, req) | 0x4FAE80 で Float を評価。値を [0xA31C80] の範囲にクランプして暗黙参照（無ければ player）を解決し、actor の視覚/魔法効果コンポーネント (+0x16 経由) の vtable+0x43C を呼ぶ。状態により +0x288/+0x270/+0x324 等の補正も実行。デバッグ "%s refraction has been set to %f"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1155 | SetItemValue | 0x00506810 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価。暗黙参照の vtable+0x170 から基底フォームを取得し 0x9832E6 で解決、0x4703C0(item, Value) を呼ぶ。デバッグ "%s has been set to a VALUE of %i"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1156 | SetRigidBodyMass | 0x005131F0 | 1 | 1..1 | Float(2, req) | 0x4FAE80 で Float を評価。暗黙参照が非 0 なら vtable+0x154 で取得した対象の剛体質量を、スタックに組んだ構造体と 0x88BBE0 で設定する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1158 | ReleaseWeatherOverride | 0x00507B90 | 0 | 0..0 | - | 引数なし。0x542EA0() が返す weather オブジェクトの [+0x1C] を 0 にクリア。 戻り値: 常に AL=1。 |
+| 0x1159 | SetAllReachable | 0x005012F0 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [0xB3C089] = (Value != 0)。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x115A | SetAllVisible | 0x00501340 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [0xB3B77C] = (Value != 0)。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x115B | SetNoAvoidance | 0x00501390 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [0xBA7A04] = (Value != 0)。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x115C | SendTrespassAlarm | 0x00506AF0 | 1 | 1..1 | Actor(6, req) | 0x4FAE80 で Actor を評価。暗黙参照を 0x9832E6 で解決し、Actor 引数（ecx）の vtable+0x248 を (解決済み参照, baseForm, -1) で呼ぶ。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x115E | Autosave | 0x0050A3E0 | 0 | 0..0 | - | 引数なし。[0xB05BA4] が非 0 のとき、[0xB33B00] を ecx に 0x466B70 を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x1164 | ShowDialogSubtitles | 0x005007D0 | 1 | 0..1 | Integer (Optional)(1, opt) | 0x4FAE80 で任意 Integer を評価し [0xB3BDA5] = (Value != 0)。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1165 | ForceCloseOblivionGate | 0x005160D0 | 1 | 0..1 | Integer (Optional)(1, opt) | 0x4FAE80 で任意 Integer を評価。暗黙参照の vtable+0x170 からゲート form を取得して 0x9832E6 で解決し、0x4B6CF0/0x4D7630/0x4B8420(0x25)/0x4CC070/0x4F2770/0x7C2A40/0x4B7DB0/0x4B8470 で強制クローズする。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1168 | DeleteFullActorCopy | 0x0050A340 | 0 | 0..0 | - | 引数なし。結果 double を 0.0 に初期化。param_3 の生存確認 (vtable+0x190)、0x446B80 によるコピー判定、vtable+0x10(1) と 0x449D20 でフルアクターコピーを削除する。 戻り値: 実行経路は AL=0、対象外/失敗経路は AL=1。 |
+| 0x116B | PurgeCellBuffers | 0x00500C60 | 0 | 0..0 | - | 引数なし。0x442630([0xB333A0], 1, 0)、0x43FC20([0xB333A0], 0)、0x404C60([0xB33398], 1) を呼ぶ。 戻り値: 常に AL=1。 |
+| 0x116C | SetPlayerInSEWorld | 0x0050EA30 | 1 | 1..1 | Integer(1, req) | 0x4FAE80 で Integer を評価し [player+0x116] = (Value != 0)。デバッグ "The player %s in the SE world"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x116E | PushActorAway | 0x0050EAB0 | 2 | 2..2 | ObjectReferenceID(4, req), Integer(1, req) | 0x4FAE80 で ObjectReferenceID, Integer を評価。暗黙参照と対象の有効性を確認し、0x5F4880(Value) の値を vtable+0x284(7/3) 経由で 0x547690 に渡す押し出し処理を実行する。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x116F | SetActorsAI | 0x00506DE0 | 1 | 1..1 | Integer(1, req) | param_3 の生存確認後 0x4FAE80 で Integer を評価。0x9832E6 で解決した actor の [actor+0x78] = (Value != 0)。デバッグ "%s processing is  %s"。 戻り値: 成功時 AL=1。引数評価失敗時は AL=0。 |
+| 0x1170 | ClearOwnership | 0x00507620 | 0 | 0..0 | - | 引数なし。param_3 が非 0 なら BaseExtraList (+0x44) に 0x41F600 を呼び、vtable+0x40(0x80) を呼ぶ。 戻り値: 常に AL=1。 |
+
+未使用制御 5 種（`0x0012`, `0x0013`, `0x0014`, `0x001A`, `0x001B`）: `0x516B76` の class 表で class 7（default）→ `0x517036` のコマンド ID 経路へ入る。関数表 `0x4FCA30` は `0x100..0x182` と `0x1000..0x1170` のみを引くためこれらは 0 を返し、「Unable to find function definition for command %d in script '%s'.」のエラー経路（`0x5170C2 xor al,al`）で AL=0 終了になる。vanilla SCDA 出現 0（`tmp/re/v1016_opcode_freq.tsv`）。
