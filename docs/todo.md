@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 6fcb1ffa893650468a4ce65bfa7b2ef644bca0e4 -->
+<!-- hash: 69ac0fefd218f61422e714b73bbf0ecb485480a4 -->
 
 ## todo
 
@@ -26,7 +26,7 @@
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [ ] `      #026` 【人間承認待ち・中優先】docs/RE_EXE_REPORT.md の Menu vtable slot 3 の誤ラベル訂正（RE v623 §0・§2 が指摘）。
   > ai-todo:#173  現状は slot 3 を『init』、slot 11 を『handler』と記述しているが、xOBSE 一次資料＋我々の実読で正しくは slot3=HandleClick（例 RaceSexMenu=0x5CC200）／slot11=Update 相当（例 RaceSexMenu=0x5CE570）／slot12=HandleKeyboardInput（0x5C3DD0）。該当箇所: 2977行（列ヘッダ `[0] dtor | [3] init | [11] handler`）／3040行（`[3]=FUN_005cc200（大規模キャラクタ生成初期化）`）／3123行 §29.4（`**[3] init FUN_005cc200**: 1586 行の大規模初期化`）／3078行 §29.2 HUDMainMenu（`[3] init FUN_005a68c0`）／3097行 §29.3 DialogMenu（`[3] init FUN_0059f010`）。正しくは RaceSexMenu の構築＝non-virtual builder FUN_005ca010（chargen 専用・0x40C 直値。v615）で、FUN_005cc200 は buttonID を `GetTile(elem,page).user0` と比較して分岐するクリックハンドラ（v623 §3）。#104 により docs/RE_EXE_REPORT.md は自動コミット対象外のため承認が必要。訂正は他メニュー（HUDMain/Dialog 等）の slot3 記述にも波及するため、§29 全体の整合を取る。根拠: tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md §0/§2/§3。
-- [ ] `      #028` 【RE 連携・中優先（v611 V-611-1）】OBNG (Naragorn/OBNG) の re/symbols/xobse.csv（実名 2004 件）を我々の tmp/re/cache/named_funcs.txt へ取り込むか方
+- [ ] `      #028` 【解析連携・中優先（v611 V-611-1）】OBNG (Naragorn/OBNG) の re/symbols/xobse.csv（実名 2004 件）を我々の tmp/re/cache/named_funcs.txt へ取り込むか方
   > ai-todo:#169  針決定する。xOBSE は GPL-3.0 のため、ライセンス確認のうえ判断（事実＝アドレス・名前の参照は可、リポジトリへの一括コピーは別途）。対象: UI/Tile/Interface 系の実名（0x58CEB0 Tile::UpdateFloat 等）。成果物は v611_obng_crosscheck_ruling.md を参照。  `#在庫:RE` `#連携`
 - [ ] `      #029` 【作製・低優先（#164 verifier 残 nit）】導入ムービー C-1 コミット 5292aa37 の verifier APPROVE 時に残った nit 4件を整理する。
   > ai-todo:#168  ①LOGO_DISPLAY（title_screen.h:24・cpp:402/442/1051/1111）が到達不能化（transitionToLogo 削除で代入元ゼロ）＝enum と未到達ハンドラ＋renderLogoDisplay（cpp:624・呼び出し cpp:443 のみ）と logoFadeAlpha 系が同種の残骸。削除するか「press any key」待ちを残すかは v598(e)（splash→iv ロゴ→メインメニューのみ）と整合させて判断。②New Game 経路で setIntroMovieActive(false) が無条件で music/tes4title を再生（title_screen.cpp:546）。原版 0x6A9C00 は音楽システム再開でありタイトルテーマ限定ではないため、chargen 突入時は移植側の付加。実測では同フレームで updateAreaBgm が上書きするため実害軽微。③startIntroMovie 先頭の finishIntroMovie() が資源ゼロ時に early return し introMovieCompleted をクリアしないため、release 後に完了コールバックが配送された場合のみ次回 New Game が1フレームで終了し得る（MediaPlayer は release 後コールバックを配送しないため確率極小）。④renderIntroMovieOverlay が GL_DEPTH_TEST 無効・ブレンド有効のまま戻る（title_screen.cpp:585-587）。描画パス先頭で深度再設定のため実害なし。
@@ -82,19 +82,19 @@
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる。長い解析。
-- [ ] `      #252` 【RE】SpellSelectMenu の原作仕様（4 点限定）
+- [ ] `      #252` 【解析】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
-- [ ] `      #253` 【RE/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
+- [ ] `      #253` 【解析/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
   > 現在地: SI の 10.1.0.x は 0 件で決着、packed は 762 検体。残るのは 10.0.2.0 の 88B/4B 確定のみで、258 の裁定後に短く閉じる。優先を low に下げる。
 - [ ] `      #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 bhkPackedNiTriStripsShape の engine 生成経路。fixture 待ちの場合はその旨を維持。
 - [ ] `      #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
   > D9 文言訂正: 原作 OK は stats を再計算しない（0x5C2F20 は見た目適用のみ、stats/name writer 0）。port が stats 再計算しているなら『削除』が正しい。D9 は『原作に合わせ stats 再計算を外す』と読み替える。
-- [ ] `      #256` 【RE】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
+- [ ] `      #256` 【解析】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
   > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
 - [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
-- [ ] `      #258` 【RE/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
+- [ ] `      #258` 【解析/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
   > 現状（2026-12-12）: 1a は commit 02eea8c9 / c132377a、evidence は docs/evidence/pilot_1a/（00_provenance, 02_condition1, 03_1a_wrap, 04_device_log, 05_crlf_ruling, oracle_wrap.py）。幅の根拠は book_menu.xml:15-19 の user4=510（user0=true）＋ exe 0x596067。canvasScale は 1.25（screen=1920x1200）。残: LF/<br> のモデル（t#261.4/261.5）、端末復帰待ち（t#261.6/261.7）。
@@ -102,11 +102,11 @@
   > 端末待ちの手順を docs/evidence/device_queue/2026-12-13_plan.md にまとめた。使う前後に mCurrentFocus を確認し、APK sha と inset を控える。手順と期待ログは同ファイル §3。
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
-- [ ] `      #263` 【RE・低】#259 残件: 空の呪文リストの原作文言を取得
+- [ ] `      #263` 【解析・低】#259 残件: 空の呪文リストの原作文言を取得
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
-- [ ] `      #270` 【RE】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
+- [ ] `      #270` 【解析】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
   > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [ ] `      #275` 【作製・中】chargen 再表示で init()/状態を初期化する（current_page_/scroll_rows_ 持ち越し）
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
@@ -117,7 +117,7 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #278` 【作製・中】テキスト縦メトリクス: g34/g28 と行 z の関係、画像下端の基準（#274 仮）
   > 起票の経緯（2026-12-15）: #273 の y 上向き land（be9fbb17）の際、行 z の store を命令で確認。0x576c4b..0x576c66 は描画前に z -= ([line+0x20]+[line+0x18]) = 35 で、acc + 35 の枝。よって本文・画像の位置は現状維持。詳細は tmp/re/v908_row_z_store.md と docs/evidence/273/05_img_y_anchor.md §6。既存 #274（IMG 属性欠落の既定幅）は #273 に吸収済みのため tsumugi id は 278。
-- [ ] `      #282` 【RE・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
+- [ ] `      #282` 【解析・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 MGEF assoc@8 の actorValue / FormID 分岐の確定。
 - [ ] `      #284` 【ESM・バックログ】レコード未実装フィールドの棚卸し（docs/evidence/esm_diff/INDEX.md 参照）
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
@@ -127,9 +127,9 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
-- [ ] `      #327` 【RE】スクリプト残り 80 観測 opcode と未使用制御 5 種の意味の確定（v1013/v1016 続き）
+- [ ] `      #327` 【解析】スクリプト残り 80 観測 opcode と未使用制御 5 種の意味の確定（v1013/v1016 続き）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
-- [ ] `      #328` 【RE】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
+- [ ] `      #328` 【解析】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
@@ -147,7 +147,7 @@
 
 - [ ] `      #022` 【作製・高優先（既定経路のクラッシュ・実機で 2 回再現）】New Game を押すとアプリが必ず落ちる（master・既定 \`ChargenUi::Panel\`）。
   > ai-todo:#178  【証拠】emulator-5554 で `docs/smoke-tests/newgame.sh` を実行。タイトルの `Menu hit rect [1] 'New'` 中央 (485,682) をタップ → `Menu selection: New Game` 確認 → 約 13 秒後に `Process com.example.oblivion (pid 7948) has died: fg TOP`。【tombstone_24（15:30:20）】`signal 6 (SIGABRT)` / `Abort message: terminating due to uncaught exception of type std::__ndk1::bad_weak_ptr`。backtrace: `Renderer::render` → `Renderer::setChargenUi(ChargenUi::Panel)` → `RaceSexPanel::instantiate(TextRenderer*)+953` → `UIComponent::addChild(std::shared_ptr<UIComponent>)+242` → `__cxa_throw` → `abort`。tombstone_23（15:23）も同一。【原因】`UIComponent : public std::enable_shared_from_this<UIComponent>`（ui_component.h:80）で、`addChild` が `child->setParent(shared_from_this())` を呼ぶが、`RaceSexPanel` は `std::unique_ptr<RaceSexPanel> raceSexPanel;`（renderer.h:143）＋`std::make_unique<RaceSexPanel>()`（renderer.cpp:8943）で所有されているため `shared_from_this()` が `std::bad_weak_ptr` を投げ、未捕捉で abort。【修正案】(a) 直ちに解消: `raceSexPanel` を `std::shared_ptr` にし `std::make_shared<RaceSexPanel>()` で作る（2 行）。(b) 本質: `UIComponent` の親を非所有ポインタ（`UIComponent* parent_`）へ変え、`enable_shared_from_this` 依存を外す（renderer.h は 17 個の UI を unique_ptr で持つため同型の罠が残る）。【影響】chargen が描画されないため golden 採取は不能（`--update` を実行していたら Android ランチャー画面を golden に焼いていた）。
-- [ ] `      #027` 【RE レーン依頼・中優先】RaceSexMenu の tile 木を実機走査し、各 tile の user* 実値を採取する（RE v612 §8 / v613 §8 V-612-1・V-613-1）。
+- [ ] `      #027` 【解析依頼・中優先】RaceSexMenu の tile 木を実機走査し、各 tile の user* 実値を採取する（RE v612 §8 / v613 §8 V-612-1・V-613-1）。
   > ai-todo:#172  背景: 『UI は XML データ、C++ は user trait を埋めるだけ』が確定（v612 §9・v613 §5）＝chargen の意味は vtable でなく各 tile の user* 実値にある。手段: ①RE probe u47_1.py --pid <Oblivion.exe> --menu-id 0x40C で g_TileMenuArray(0x00B13970, index=menuId-0x3E9) から tile 木を DFS 走査（name/id/x/y/w/h/visible/alpha/locus を表化。NiTArray は firstFreeEntry=0xB1397A で境界・numObjs=0xB1397C を併記・null スロット注意・子リストは parent==tile で選別・差分検出で停止）。②代替＝Menu::RegisterTile 0x584880 に menuId==0x40C フィルタのブレークポイント。取得したいもの: 21ページ各 tile の user0..user8 実値（特にスライダー行の user7=顔モーフ軸 ID / user8=geometry flag＝v610 の残点 V-610-D2）。制約: 配列は runtime 構築のため静的ファイルからは辿れない（data ptr=0）。根拠: tmp/re/v612 §5-8、v613 §2/§4/§8。      `#在庫:RE`
 - [ ] `      #237` 【作製・低】disablefade のフェード除外と _mouseover_any の供給を port に反映する（v690）
   > 【zword で FUN_0057EA20 を確認（2026-12-08）】instructions_at で命令単位は完全一致（0x57ea7c `push 0FA9h` → 0x57ea83 call 0x588BD0(GetTraitF) → 0x57ea88 `fld [0xA379B4]`(=2.0) → `fucom` → `test ah,44h` → `jp 0x57EAE5` → 0x57ea99 `fld [esp+1Ch]`(=param_2) → `fabs` → `fld1`/`fcom` → `test ah,41h` → `jne`）。decompile の疑似コードは 32-bit x86 の operand が未モデル（__opaque 多発）で低忠実度 → 32-bit では instructions_at を使う。実装は凍結解除後。
