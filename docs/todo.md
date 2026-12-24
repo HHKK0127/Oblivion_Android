@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 69ac0fefd218f61422e714b73bbf0ecb485480a4 -->
+<!-- hash: c0d7ef518e8b7882a2b7a0c7bee99bc60d1ca911 -->
 
 ## todo
 
@@ -82,8 +82,6 @@
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる。長い解析。
-- [ ] `      #252` 【解析】SpellSelectMenu の原作仕様（4 点限定）
-  > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [ ] `      #253` 【解析/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
   > 現在地: SI の 10.1.0.x は 0 件で決着、packed は 762 検体。残るのは 10.0.2.0 の 88B/4B 確定のみで、258 の裁定後に短く閉じる。優先を low に下げる。
 - [ ] `      #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
@@ -106,8 +104,6 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
-- [ ] `      #270` 【解析】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
-  > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [ ] `      #275` 【作製・中】chargen 再表示で init()/状態を初期化する（current_page_/scroll_rows_ 持ち越し）
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #276` 【作製・低】Done ラベルを user5 で Return に切り替え、scale を統一する
@@ -127,12 +123,10 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #304` #299 受入経路: console equip/unequip callback 実装 + UIInventoryPanel からの equip 呼出し + 2 スロット ARMO 実機検証
   > 2026-12-19 前提訂正（v1006、commit 31b7b6b4）。 - exe の console コマンド表 131 件に equip/unequip は無く、原作の実体は script 関数 EquipItem 0x10EE（handler 0x5162B0）/ UnequipItem 0x10EF（handler 0x5164C0）。チケット題名と範囲を「script 関数 equip/unequip の実装と UIInventoryPanel 経路、2 スロット ARMO 実機受入」に読み替える（旧称の console equip/unequip は原作 console には存在しない）。 - renderer.cpp:1203-1210 の stub は app 独自の debug console コマンド cmdEquip/cmdUnequip（ui/game_console.cpp:2005-2039 の equip <itemId>/unequip <slotIndex>）の callback で、exe の script 関数 0x10EE/0x10EF とは無関係に置かれている。stub の配線先は UI と同じ EquipmentManager（InventoryGrid/ItemFactory）だが、原作 script 関数の再現ではない。 - 原作 script 関数の効果（v1006 §1）: ARMO/CLOT の BMDT low16 を 0x468FF0 で global biped slot 0..15 として読み、0x5F3140 が slot 0..15 昇順 + process slot 表 [+0x4c] 16 件走査で衝突旧 item を 0x5F2E70 で解除して 0x489C30 で装着する（装備時に BMDT は更新しない）。受入は ESM 実データ 0x0004967B（low16 0x8004 = {2,15}）と 0x00049673（0xa000 = {13,15}）で Tail bit15 共有の置換を確認する。 - 根拠: tmp/re/v1006_304_design.md（31b7b6b4）。
-- [ ] `      #327` 【解析】スクリプト残り 80 観測 opcode と未使用制御 5 種の意味の確定（v1013/v1016 続き）
-  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
-- [ ] `      #328` 【解析】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
-  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [ ] `      #352` 【検証・低】SkillsMenu の chargen_skill_template 不一致の原典実機表示を確認する
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
+- [ ] `      #355` 【調査・高】実機 G0011K0602760BPN で ESM ロード中に lowmemorykiller が kill（ピーク RSS 約 1.2GB > MemTotal 1.8GB）
+  > 【2026-12-24 ピーク内訳の実測（エミュレータ dumpsys meminfo, pid 19002）】 - Native Heap: Pss 970,466 kB / Rss 973,644 kB ← TOTAL PSS の 95%。 - Dalvik Heap 3,551 kB / Java Heap 9,116 kB / Code 16,472 kB / Stack 1,144 kB。 - TOTAL PSS 1,021,454 kB / TOTAL RSS 1,132,408 kB / Swap 0 kB。 - 結論: メモリはほぼ全部が native heap（C++ の ESM パース＋ワールド構築）。低減対象は native 側に限られる。 - 証跡: docs/evidence/device-oom/README.md（commit 935ddc2f）。 - 次: ESM パース／ワールド構築のどの構造が 970MB を占めるかの内訳（ホストで massif/heaptrack 相当、またはセル/レコード単位の概算）。
 
 ## in_progress
 
@@ -140,6 +134,8 @@
   > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
+- [ ] `      #270` 【解析】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
+  > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 
@@ -183,6 +179,8 @@
   > 【関連・2026-12-10】HUD 側の症状票 #249「HUD の MAG ボタンが VC 右スティック円に覆われ、左半分がタップ不能」が別途ある。 実測: MAG 矩形 (1764,733)-(1897,866)、右スティック円 中心(1735,840) r=115.6 → x1619..1850 を覆う。tap (1845,785)/(1845,800) は UISystem 未到達、tap (1885,745) は 'event consumed by CastSpellButton'。VC は非表示なのにヒットだけ残る。 本 #250 でヒット矩形を実測に合わせれば #249 も解ける見込み。
 - [x] `      #251` 【RE・#246 本体】HUD magic アイコンのクリック/詠唱キーを分離し 0 件時分岐を確定
   > 呪文状態の操作はコンソール `clearspells`（known/equipped を空にする test hook）を使える。使い捨てではない。
+- [x] `      #252` 【解析】SpellSelectMenu の原作仕様（4 点限定）
+  > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
 - [x] `      #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
   > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
@@ -301,6 +299,10 @@
   > T-7 完了後に着手（T-7 の original_artifacts.tsv 形式と check スクリプトの構造を流用）。履歴書き換え禁止。
 - [x] `      #326` 【RE】B スプライン評価式の確定（NiBSplineCompFloatInterpolator / NiBSplineTransformInterpolator）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A2 #322 の後段 RE 依頼。
+- [x] `      #327` 【解析】スクリプト残り 80 観測 opcode と未使用制御 5 種の意味の確定（v1013/v1016 続き）
+  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
+- [x] `      #328` 【解析】スクリプトイベント・トリガの未確定仕様（OnActivate extra 0x13、OnAlarm 種別ビット、イベントリストクリア、未ゲート種別、0x001E Return、fQuestDelayTime 再読）
+  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI。A3 #323 の後段 RE 依頼。
 - [x] `      #329` 【RE・中】ESM decider 残 4 点を exe ローダ・消費命令で確定（LIGH 24B末尾 / CLAS flags幅 / Value符号 / RACE SNAM）
   > v1028 解析・文書化を実施中。対象 EXE md5 cdd2f0c5eff198d4f26b7b5b54ce4930、ESM md5 1d276c84cbefb66cb420150801f49f3d。
 - [x] `      #330` 【実装・中】LIGH の 24 B 末尾 8 B を Falloff / FOV として読む（@16/@20、既定 1.0/90.0）
