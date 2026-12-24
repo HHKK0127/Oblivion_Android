@@ -15,6 +15,14 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **未確認**: 実機表示、ClassMenu 行ヒットテストの原点（(0,0) 固定）、スクロールオフセット非モデル、required-count 非強制、wizard の `advance()` 0→1/4→5 と `param==4`/`param==7` の区別、retail の SkillsMenu 表示。
 - **環境**: 2026-12-23 に C: が 100% 満杯（残 2.8M）で host が I/O エラー（`error writing to ... 入力/出力エラー`）。`artifacts` + `app/build` + `rust/target`（約 8G）を人間承認のうえ削除して復旧。
 - **次**: stage 7（描画配線、`renderer.cpp` 接触）。push 承認時に stage 5/6 を push。
+## 2026-12-24 (32) — t#235 title/chargen gesture owner の修正後エミュレータ検証と #235 close
+
+- **裁定**: t#235（title 上に重ねた chargen panel のタッチ所有）は commit `454d3c5f` で master に land 済みだったが、L2 適用時に emulator が無く受入 3 点が未確認のまま `todo` だった。master `adfda00f` 上で `emulator-5554` / 1280x960 / 240dpi の after 検証を行い受入 3 点を確認して `#235` を close する。コード変更なし。
+- **反映**: commit `2bdc2c5c`: `docs/evidence/235/after_fix_t235.{md,env.txt,log.txt}`、PNG 3 枚（panel / before face / hold face）、`wm_size.txt` / `inset.txt`、`repro_t235.md` に after 参照追記。allowlist 3 行を追加。
+- **検証（device: emulator）**: title active（`Title screen active (frame 240/360), titleStarted=0`）＋ `chargenpanel` 上書きで Face 行 `(350,320)` を DOWN→hold→UP: 画素差 `28335/28884`（>16、最大 26）、`TitleScreen: Menu touch DOWN` なし。パネル外 `(900,300)` DOWN は `TitleScreen: Menu touch DOWN at (900.0, 300.0)`。パネル DOWN→外 MOVE/UP 中は title イベントなし、UP 後の外 DOWN で再び `Menu touch DOWN`（ラッチ解除）。`pidof=19002`、`logcat -b crash` 0 行、Fatal/SIGSEGV なし。
+- **チェック**: `python3 scripts/precheck.py` OK、`git diff --check` exit 0、`python3 scripts/content_guard.py` OK。
+- **未確認**: 実機 `G0011K0602760BPN` 未使用（`device: emulator` のみ）。after は 1280x960 / 240dpi、before 再現（`repro_t235.md`）は 1920x1200。`user_rotation=1` / `accelerometer_rotation=0` 設定だが activity の landscape 固定で実測 `mCurrentRotation=ROTATION_0`。push/CI は別途確認。
+- **台帳**: tsumugi `#235` を `done`（version 9）に更新し、`docs/todo.md` export を追加。
 
 ## 2026-12-23 (30) — #340 ムアイク通し検体 再実行（device: emulator、1280x960、master 86752581）
 
