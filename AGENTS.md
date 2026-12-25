@@ -109,6 +109,17 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 - 長い出力はファイルに落として slice で読む。全文を文脈に貼らない。
 - 訂正時は旧記述を削除せず `[確定(命令)(negative)]` として残す（既存規則の再掲）。
 
+## 解析主張の JSONL 派生レイヤー（AI 読み取り用・2026-12-25 追加）
+
+- **原文は不変の正本**。`tmp/re/v*.md`・`docs/evidence/**` は削除・上書き・要約置換しない。JSONL は原文から生成する派生索引であり、原文に戻れることを必須とする。
+- 置き場: `knowledge/<topic>/claims.jsonl`（現行 RE コーパスは `knowledge/re/claims.jsonl`）。1 行 = 1 JSON = 1 主張。
+- スキーマ: `knowledge/README.md`。固定キーは `id` / `source_file` / `source_line` / `source_kind` / `status` / `statement` / `targets` / `certainty` / `kind` / `title` / `tickets` / `created`。
+- `source_line` は原文の実際の行番号だけを書く。推測で埋めない。`status` は原文 front-matter の 3 値（`confirmed` / `hypothesis` / `refuted`）をそのまま使う。
+- 生成: `python3 scripts/gen_claims_jsonl.py`。`tmp/re` の front-matter を読む（`claims:` 配列があれば 1 要素 = 1 レコード、無い旧ファイルは `claim:` から集約 1 レコードで `source_kind=claim_scalar`）。生成物を手で編集しない。
+- **新規の解析成果物は** 原文 Markdown の front-matter に `claims:` 配列を追加して 1 主張ずつに分ける（または同じスキーマの JSONL レコードを追加する）。原文になければ JSONL に事実を足さない。
+- 検証: コミット前に `python3 scripts/gen_claims_jsonl.py --check` と `python3 scripts/precheck.py` を通す。原文を直したら JSONL を再生成し、差分を確認する。
+- JSONL と原文が食い違ったら原文が勝つ。JSONL の誤りは生成し直す。原文の誤りは原文を訂正してから再生成する。
+
 ## 作業ディレクトリ（probe/抽出物・再発防止）
 
 - probe ハーネス（`v307_common.py`）・抽出 XML・裁定書は **`%TEMP%` に置かない**（掃除で消える。2026-11-22 に `%TEMP%\opencode` の `v307_common.py` と `bsa_chargen\*.xml` が消失）。`D:\re\` を使い、`D:\re\MANIFEST.sha256` で sha256 検証する。消えたら BSA（`Oblivion - Misc.bsa`）から再抽出し sha256 照合する。

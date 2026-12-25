@@ -1,206 +1,219 @@
 #!/usr/bin/env python3
-"""gen_claims_jsonl.py — tmp/re/*.md の front-matter から解析主張の JSONL 索引を作る。
+"""Generate the derived AI-readable JSONL claim log from the RE corpus.
 
-原文（tmp/re/v*.md）は不変の正本。本スクリプトは原文から **派生索引** を生成するだけで、
-原文を書き換えない。生成物（既定 knowledge/re/claims.jsonl）は手で編集しない。
+The Markdown corpus under tmp/re/ stays canonical (immutable evidence).  This
+script projects each front-matter claim into one JSON object per line so an
+agent can search, quote and filter without parsing prose.  Files that carry a
+`claims:` list yield one record per list element; legacy files that only carry
+the scalar `claim:` yield one aggregate record (`source_kind=claim_scalar`).
 
-スキーマ（1 行 = 1 JSON = 1 主張。詳細は knowledge/README.md）:
-  id / source_file / source_line / source_kind / status / statement /
-  targets / certainty / kind / title / tickets / created
-
-  - source_kind = "claims_array": front-matter の `claims:` 配列の 1 要素 = 1 レコード。
-      statement = 要素の `text`、status = 要素の `status`（無ければファイルの `status`）、
-      targets = [要素の `target`]、source_line = その要素 `- {...}` の行番号。
-  - source_kind = "claim_scalar": `claims:` を持たない旧ファイルを 1 レコードに集約。
-      statement = ファイルの `claim`、targets = ファイルの `targets`（カンマ区切り）、
-      source_line = `claim:` の行番号。
-  - certainty = ファイル front-matter の `status`（confirmed / hypothesis / refuted）。
-  - kind / title / created / tickets = ファイル front-matter の同名キー（tickets は無ければ []）。
-
-注意: tmp/re の front-matter は厳密な YAML ではない（`claim:` の値に `: ` を含むため
-yaml.safe_load が落ちる）。そこで front-matter は行単位で手動パースし、`claims:` の要素だけを
-`- { ... }` から正規表現で取り出す（値の 16 進表記を保つため YAML の int 変換を避ける）。
-
-使い方:
-  python3 scripts/gen_claims_jsonl.py            # knowledge/re/claims.jsonl を書く
-  python3 scripts/gen_claims_jsonl.py --check     # 生成物が最新か検査（差分で exit 1）
-  python3 scripts/gen_claims_jsonl.py --out PATH  # 出力先を変える
+Usage:
+  python3 scripts/gen_claims_jsonl.py
+  python3 scripts/gen_claims_jsonl.py --check
+  python3 scripts/gen_claims_jsonl.py --out /tmp/opencode/claims.jsonl --dry-run
 """
 from __future__ import annotations
 
 import argparse
-import glob
+import hashlib
 import json
 import os
 import re
 import sys
+from pathlib import Path
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RE_DIR = os.path.join(REPO, "tmp", "re")
-DEFAULT_OUT = os.path.join(REPO, "knowledge", "re", "claims.jsonl")
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
 
-KEY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*):\s?(.*)$")
-ELEM_RE = re.compile(r"^\s*-\s*\{(.*)\}\s*$")
-STATUS_VALUES = ("confirmed", "hypothesis", "refuted")
+import gen_data_tsv  # noqa: E402
+import precheck  # noqa: E402
+
+DEFAULT_OUT = ROOT / "knowledge" / "re" / "claims.jsonl"
+TICKET_RE = re.compile(r"#[0-9]+")
 
 
-def read_front_matter(path):
-    """(key->value の dict, claims 要素の (line, raw_body) の list, 全行) を返す。
+class JsonlError(RuntimeError):
+    pass
 
-    front-matter = 先頭から最初の空行までの連続した `key: value` / 継続行。
-    先頭行が `key:` でなければ front-matter 無しとみなす。
-    """
-    with open(path, encoding="utf-8", errors="replace") as fh:
-        raw = fh.read().split("\n")
-    scalars = {}
-    elements = []
-    started = False
-    for i, line in enumerate(raw, start=1):
-        if line.strip() == "":
-            if started:
-                break
-            else:
-                continue
-        m = KEY_RE.match(line)
-        if m:
-            started = True
-            scalars[m.group(1)] = m.group(2)
+
+def _tickets(*texts: str) -> list[str]:
+    found: list[str] = []
+    for text in texts:
+        for m in TICKET_RE.findall(text or ""):
+            if m not in found:
+                found.append(m)
+    return found
+
+
+def _split_field(raw: str) -> list[str]:
+    return [x.strip() for x in (raw or "").split(",") if x.strip()]
+
+
+def _parse_frontmatter(path: Path) -> tuple[dict[str, str], list[tuple[int, str]], int | None]:
+    """Return (kv, [(lineno, claim_line), ...], scalar_claim_lineno)."""
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    kv: dict[str, str] = {}
+    claim_lines: list[tuple[int, str]] = []
+    scalar_claim_line: int | None = None
+    in_claims = False
+    for lineno, line in enumerate(lines, 1):
+        if not line.strip():
+            break
+        if line.startswith("  - "):
+            if not in_claims:
+                raise JsonlError(f"claim outside claims block: {path}:{lineno}")
+            claim_lines.append((lineno, line))
             continue
-        e = ELEM_RE.match(line)
-        if e and started:
-            elements.append((i, e.group(1)))
+        if line.startswith("値表:"):
+            in_claims = False
+            kv["値表"] = line.split(":", 1)[1].strip()
             continue
-        if started:
-            # 継続行（前の値の折返し等）は原文のまま捨てる（事実を足さない）。
-            continue
-        # 先頭が key: でない → front-matter ではない。
-        return {}, [], raw
-    return scalars, elements, raw
+        in_claims = False
+        m = re.match(r"^([a-z_]+):\s?(.*)$", line)
+        if not m:
+            raise JsonlError(f"bad front-matter line: {path}:{lineno}")
+        key, value = m.group(1), m.group(2).strip()
+        kv[key] = value
+        if key == "claims" and value == "":
+            in_claims = True
+        if key == "claim":
+            scalar_claim_line = lineno
+    return kv, claim_lines, scalar_claim_line
 
 
-def parse_element(body):
-    """`- {target: X, status: Y, text: "..."}` の本体を (target, status, text) にする。"""
-    target = ""
-    status = ""
-    text = ""
-    m = re.match(r"\s*target:\s*(.*?)\s*,\s*status:", body)
-    if m:
-        target = m.group(1).strip()
-    m = re.search(r"status:\s*([A-Za-z_]+)\s*,\s*text:", body)
-    if m:
-        status = m.group(1)
-    m = re.search(r'text:\s*"(.*)"\s*$', body)
-    if m:
-        text = m.group(1).replace('\\"', '"').replace("\\\\", "\\")
-    return target, status, text
+def build_records() -> tuple[list[dict], int]:
+    paths = precheck.frontmatter_corpus_files()
+    if not paths:
+        raise JsonlError("no corpus files found")
+    cross_fails = precheck.frontmatter_failures(paths, check_value_tables=False)
+    if cross_fails:
+        raise JsonlError("precheck front-matter failures: " + "; ".join(cross_fails[:3]))
 
+    records: list[dict] = []
+    seen_ids: set[str] = set()
+    for raw_path in paths:
+        path = Path(raw_path)
+        fails, meta = precheck.parse_frontmatter_file(str(path))
+        if fails or meta is None:
+            raise JsonlError(f"front-matter parse failed: {path}: {fails[:2]}")
+        file_id = meta["id"]
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        kv, claim_lines, scalar_claim_line = _parse_frontmatter(path)
+        kind = kv.get("kind", "")
+        title = gen_data_tsv.fold(kv.get("title", ""))
+        created = kv.get("created", "")
+        certainty = _split_field(kv.get("evidence", ""))
+        targets = [t for t in _split_field(kv.get("targets", "")) if t != "-"]
 
-def split_targets(value):
-    if not value:
-        return []
-    return [t.strip() for t in value.split(",") if t.strip() and t.strip().lower() != "none"]
+        if claim_lines:
+            for seq, (lineno, line) in enumerate(claim_lines, 1):
+                claim = gen_data_tsv._parse_claim_line(file_id, seq, line)
+                target = claim["target"]
+                rec = {
+                    "id": gen_data_tsv.claim_uid(file_id, seq),
+                    "source_file": rel,
+                    "source_line": lineno,
+                    "source_kind": "claims_array",
+                    "status": claim["status"],
+                    "statement": claim["text"],
+                    "targets": [] if target in ("", "-") else [target],
+                    "certainty": certainty,
+                    "kind": kind,
+                    "title": title,
+                    "tickets": _tickets(title, claim["text"]),
+                    "created": created,
+                }
+                _append(records, seen_ids, rec)
+        else:
+            statement = gen_data_tsv.fold(kv.get("claim", ""))
+            if not statement:
+                raise JsonlError(f"neither claims nor claim found: {rel}")
+            rec = {
+                "id": f"{file_id}-claim",
+                "source_file": rel,
+                "source_line": scalar_claim_line if scalar_claim_line is not None else 1,
+                "source_kind": "claim_scalar",
+                "status": kv.get("status", ""),
+                "statement": statement,
+                "targets": targets,
+                "certainty": certainty,
+                "kind": kind,
+                "title": title,
+                "tickets": _tickets(title, statement),
+                "created": created,
+            }
+            _append(records, seen_ids, rec)
 
-
-def records_for_file(path):
-    scalars, elements, _ = read_front_matter(path)
-    if not scalars:
-        return []
-    rel = os.path.relpath(path, REPO).replace(os.sep, "/")
-    file_id = scalars.get("id") or os.path.splitext(os.path.basename(path))[0]
-    file_status = scalars.get("status", "")
-    common = {
-        "source_file": rel,
-        "certainty": file_status,
-        "kind": scalars.get("kind", ""),
-        "title": scalars.get("title", ""),
-        "tickets": [],
-        "created": scalars.get("created", ""),
-    }
-    out = []
-    if elements:
-        for n, (line, body) in enumerate(elements, start=1):
-            target, status, text = parse_element(body)
-            out.append({
-                "id": f"{file_id}#{n}",
-                "source_file": common["source_file"],
-                "source_line": line,
-                "source_kind": "claims_array",
-                "status": status if status in STATUS_VALUES else file_status,
-                "statement": text,
-                "targets": [target] if target and target != "-" else [],
-                "certainty": common["certainty"],
-                "kind": common["kind"],
-                "title": common["title"],
-                "tickets": list(common["tickets"]),
-                "created": common["created"],
-            })
-        return out
-    claim = scalars.get("claim")
-    if isinstance(claim, str) and claim:
-        claim_line = next(
-            (i for i, l in enumerate(open(path, encoding="utf-8", errors="replace").read().split("\n"), 1)
-             if l.startswith("claim:")), 0)
-        out.append({
-            "id": file_id,
-            "source_file": common["source_file"],
-            "source_line": claim_line,
-            "source_kind": "claim_scalar",
-            "status": file_status,
-            "statement": claim,
-            "targets": split_targets(scalars.get("targets", "")),
-            "certainty": common["certainty"],
-            "kind": common["kind"],
-            "title": common["title"],
-            "tickets": list(common["tickets"]),
-            "created": common["created"],
-        })
-    return out
-
-
-KEY_ORDER = ["id", "source_file", "source_line", "source_kind", "status", "statement",
-             "targets", "certainty", "kind", "title", "tickets", "created"]
-
-
-def build_lines():
-    files = sorted(glob.glob(os.path.join(RE_DIR, "*.md")))
-    records = []
-    for path in files:
-        records.extend(records_for_file(path))
     records.sort(key=lambda r: (r["source_file"], r["source_line"], r["id"]))
-    lines = []
-    for r in records:
-        ordered = {k: r[k] for k in KEY_ORDER}
-        lines.append(json.dumps(ordered, ensure_ascii=False))
-    return lines
+    return records, len(paths)
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="tmp/re front-matter -> claims JSONL")
-    ap.add_argument("--check", action="store_true", help="生成物が最新か検査（差分で exit 1）")
-    ap.add_argument("--out", default=DEFAULT_OUT, help="出力先（既定 knowledge/re/claims.jsonl）")
-    args = ap.parse_args()
+def _append(records: list[dict], seen: set[str], rec: dict) -> None:
+    required = ("id", "source_file", "source_line", "source_kind", "status",
+                "statement", "targets", "certainty", "kind", "title",
+                "tickets", "created")
+    for key in required:
+        if key not in rec:
+            raise JsonlError(f"missing required key {key}: {rec.get('id')}")
+    if rec["id"] in seen:
+        raise JsonlError(f"duplicate id: {rec['id']}")
+    if not rec["statement"]:
+        raise JsonlError(f"empty statement: {rec['id']}")
+    seen.add(rec["id"])
+    records.append(rec)
 
-    lines = build_lines()
-    payload = "".join(line + "\n" for line in lines)
 
+def render(records: list[dict]) -> bytes:
+    lines = [
+        json.dumps(rec, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        for rec in records
+    ]
+    return ("\n".join(lines) + ("\n" if lines else "")).encode("utf-8")
+
+
+def _write_atomic(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Generate knowledge/re/claims.jsonl")
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--check", action="store_true", help="compare with existing output")
+    ap.add_argument("--dry-run", action="store_true", help="print stats without writing")
+    args = ap.parse_args(argv)
+
+    try:
+        records, files = build_records()
+        data = render(records)
+    except (JsonlError, OSError) as exc:
+        print(f"gen_claims_jsonl: ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    digest = hashlib.sha256(data).hexdigest()
     if args.check:
-        if not os.path.exists(args.out):
-            print(f"::error:: {args.out} がありません（gen_claims_jsonl.py を実行して生成）")
-            return 1
-        with open(args.out, encoding="utf-8") as fh:
-            current = fh.read()
-        if current != payload:
-            print(f"::error:: {args.out} が最新ではありません（gen_claims_jsonl.py を再実行）")
-            return 1
-        print(f"claims JSONL up to date: {args.out} ({len(lines)} records)")
+        if not args.out.is_file() or args.out.read_bytes() != data:
+            print(f"gen_claims_jsonl: CHECK FAILED: {args.out}", file=sys.stderr)
+            return 2
+        print(f"gen_claims_jsonl: CHECK OK ({args.out}, records={len(records)}, bytes={len(data)}, sha256={digest})")
         return 0
 
-    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(payload)
-    print(f"wrote {args.out} ({len(lines)} records)")
+    if not args.dry_run:
+        try:
+            _write_atomic(args.out, data)
+        except OSError as exc:
+            print(f"gen_claims_jsonl: ERROR: {exc}", file=sys.stderr)
+            return 2
+        where = args.out
+    else:
+        where = f"dry-run({args.out})"
+    print(f"gen_claims_jsonl: wrote {where} files={files} records={len(records)} bytes={len(data)} sha256={digest}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
