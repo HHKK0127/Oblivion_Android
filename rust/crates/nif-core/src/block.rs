@@ -682,6 +682,9 @@ impl<'a> BlockReader<'a> {
     /// measured against the block end before it is read, so a corrupt count
     /// stops the read instead of walking off the block.
     pub(crate) fn parse_skin_partition_at(&mut self, index: u32) -> Option<SkinPartition> {
+        if self.block_type_name(index) != "NiSkinPartition" {
+            return None;
+        }
         let offset = self.locate(index)?;
         self.r.set_pos(offset);
         let block_end = self.block_end(index);

@@ -548,6 +548,12 @@ impl NifParser {
             .parse_skin_partition()
     }
 
+    /// `NiSkinPartition` at block-table `index`.
+    pub fn parse_skin_partition_at(&self, index: u32) -> Option<SkinPartition> {
+        block::BlockReader::new(&self.data, &self.header, &self.walk, &self.nodes)
+            .parse_skin_partition_at(index)
+    }
+
     /// The first `bhkCollisionObject` / `bhkBlendCollisionObject` with its body
     /// and shape resolved. A body or shape that cannot be read stays at its
     /// default and the object still comes back, which is what the original does.

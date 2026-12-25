@@ -68,6 +68,7 @@ public:
                                    uint32_t& skinInstanceIndex) const;
     bool parseNiSkinInstanceAt(uint32_t blockIndex, NIFSkinInstance& skin);
     bool parseNiSkinDataAt(uint32_t blockIndex, NIFSkinData& skinData);
+    bool parseNiSkinPartitionAt(uint32_t blockIndex, NIFSkinPartition& partition);
 
     // --- Phase 30: Animation ---
     bool parseNiControllerManager(NIFControllerManager& manager);
