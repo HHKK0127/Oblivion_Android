@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: c0d7ef518e8b7882a2b7a0c7bee99bc60d1ca911 -->
+<!-- hash: 1fae808c2060df8a7944992ae625371dc99a7b48 -->
 
 ## todo
 
@@ -46,8 +46,6 @@
   > ai-todo:#66  は完全 .ess パーサでない』注記、未解決域（圧縮ペイロード位置・change forms/globals/quests/cells/AI の完全境界）の docs/RE_EXE_REPORT.md 追記案は承認待ち — #47/#20 の一括適用時に合算（単独では編集しない）。移植側 OBLV フォーマット（save_format_version.h・タグ PLYR/INVT/SPLL/QSTS/WLDS/SCRP/CNTR/MERC・REF 変更表なし）との差分表も素材化    `#在庫:承認待ち`
 - [ ] `      #041` B13型実機ダンプ要求: table1/table2（[0xB33398]+0x20 経由・+0x1B9B/+0x1B7E の 29B カテゴリ→index 表）と 9/238 スロット配列の実データ値域取得 — slot0/index0
   > ai-todo:#63  不変条件の最終裁定に必要（ユーザー実行待ち・根拠 tmp/re/v302 §件1/残点1）    `#在庫:RE`
-- [ ] `      #042` [PORT] GMST/Settings 検索コピー形の移植注意: エンジン 0x57C240/0x59BE50 の node null 経路は素の strlen(NULL) 形（je→xor ecx,ecx→mov al,[ecx]=[0
-  > ai-todo:#62  x0] 読出し）＝移植では空文字短絡を明示的に持つべき（根拠: tmp/re/v302 §件1・docs候補1）     `#在庫:低優先`
 - [ ] `      #043` v283〜v288のRE正典・台帳追記（承認待ち）    \`#在庫:承認待ち\`
   > ai-todo:#47
 - [ ] `      #044` [PORT] L2承認待ち3件: V194 AddTopic・V197 TimeScale・V198 SetActorValue ブリッジ（起票のみ）    \`#在庫:承認待ち\`
@@ -74,22 +72,16 @@
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
 - [ ] `      #232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
-- [ ] `      #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
-  > 2026-12-08 BSXFlags 増分 landed（commit 88bde3e3）。実装: nif-core の WalkState.bsx_flags（BSXFlags 腕で u32 を保持）、nif-ffi の nif_bsxflags_count / nif_bsxflags_value（追加のみ）、app NIFParser の bsxFlagsCount/bsxFlagValue、dump.cpp の bsxflags 行（10進+16進）、orig_src（ローカル専用）にも同じ収集。検証: fixture で BSXFlags を含む 75 本のうち 75 本すべて dump_orig=dump_rust（値は 0x2 の非ゼロ）、nif_oracle_check 104 same / 0 diff、assembleDebug BUILD SUCCESSFUL 37m55s。罠: scripts/nif_oracle_check.py --update の find_exe は path+'.exe' を先に見るため、古い Windows 版 dump_orig.exe があると 104 本が parse=0 で焼き直される。今回は .exe を退避して ELF 版で再生成し、amend した。次は bhkCollisionObject の 1 参照で序数規約（ordinal.h）を入れる。
 - [ ] `      #241` 【作製・中優先】9-slice の UV を crop 副矩形へ（v723/v755, #240 裁定）＋ filewidth/fileheight 保持
   > port は現在テクスチャ全体 0..1。原作は u0=cropx/filewidth, du=width/filewidth（crop 副矩形を filewidth(0xFE7)/fileheight(0xFE8) で正規化、0x58F1AC, v755）。port を crop 副矩形 UV へ直し filewidth/fileheight を保持。bottom/right span=52/51、center に zoom-1/depth2、clamp 無し。根拠 tmp/re/v723_9slice_consumer.md / tmp/re/v755_9slice_uv.md。実装は Part B（L2）。
 - [ ] `      #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
-- [ ] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
-  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる。長い解析。
 - [ ] `      #253` 【解析/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
   > 現在地: SI の 10.1.0.x は 0 件で決着、packed は 762 検体。残るのは 10.0.2.0 の 88B/4B 確定のみで、258 の裁定後に短く閉じる。優先を low に下げる。
 - [ ] `      #254` 【保留・blocked_on_fixture】bhkPackedNiTriStripsShape の engine 生成経路
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 bhkPackedNiTriStripsShape の engine 生成経路。fixture 待ちの場合はその旨を維持。
 - [ ] `      #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
   > D9 文言訂正: 原作 OK は stats を再計算しない（0x5C2F20 は見た目適用のみ、stats/name writer 0）。port が stats 再計算しているなら『削除』が正しい。D9 は『原作に合わせ stats 再計算を外す』と読み替える。
-- [ ] `      #256` 【解析】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
-  > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
 - [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #258` 【解析/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
@@ -99,8 +91,6 @@
 - [ ] `#261.2.007` 【端末待ち】実機 app=1128 で book footer の nav 遮蔽を判定
   > 端末待ちの手順を docs/evidence/device_queue/2026-12-13_plan.md にまとめた。使う前後に mCurrentFocus を確認し、APK sha と inset を控える。手順と期待ログは同ファイル §3。
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
-  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
-- [ ] `      #263` 【解析・低】#259 残件: 空の呪文リストの原作文言を取得
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
@@ -113,8 +103,6 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #278` 【作製・中】テキスト縦メトリクス: g34/g28 と行 z の関係、画像下端の基準（#274 仮）
   > 起票の経緯（2026-12-15）: #273 の y 上向き land（be9fbb17）の際、行 z の store を命令で確認。0x576c4b..0x576c66 は描画前に z -= ([line+0x20]+[line+0x18]) = 35 で、acc + 35 の枝。よって本文・画像の位置は現状維持。詳細は tmp/re/v908_row_z_store.md と docs/evidence/273/05_img_y_anchor.md §6。既存 #274（IMG 属性欠落の既定幅）は #273 に吸収済みのため tsumugi id は 278。
-- [ ] `      #282` 【解析・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
-  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 MGEF assoc@8 の actorValue / FormID 分岐の確定。
 - [ ] `      #284` 【ESM・バックログ】レコード未実装フィールドの棚卸し（docs/evidence/esm_diff/INDEX.md 参照）
   > 高優先（挙動に効く / 消費側が近い）: 1. NPC_/CREA: PC level offset 負値の実解決（NpcManager は clamp 1 のまま）、CREA NIFZ/NIFT/MOD*/CSDT/CSDC/CSDI モデル・サウンド列挙、FaceGen blobs (FGGS/FGGA/FGTS) / KFFZ / 複数 SNAM、NAM0/NAM1 blood strings。 2. RACE: MNAM/FNAM が実体 0B マーカーで先頭 2 MODL へ fallback 中（npc_manager の NPC メッシュ解決に影響、#003 実機とまとめて変更）、startingHealth caller 側（#016 段 2、体格4floats適用と一緒）。 3. REFR/ACHR/ACRE: 残り約 20 サブレコード（XLOC/XESP/XOWN/XRNK/XGLB/XMRK/FNAM/TNAM/XLOD/XLCM/XRTM/XACT/XTRG/XCNT/XPCI/XSED/ONAM/FULL）、ACHR/ACRE の XESP/XRGD/XMRC/XHRS（1M 件メモリ・45 分上限で記録のみ）。 4. PACK: CTDT 20B 18 件（旧条件形式）。 5. WEAP: ignores/speed/reach を struct に保持（#236/#245 側）。  中〜低（実コーパス少数・判別不能・消費側未接続）: - RACE: XNAM faction relations (34件 8B)、INDX+MODL+MODB+ICON body/face part 構造、SNAM 2B。 - ALCH/INGR: EFIT type@16 未実装。SGST: SCIT/SCRI は実コーパス 0 件。 - BOOK/DOOR/WEAP: MODT 未実装（消費側未接続）、DOOR MODB。 - CLAS flags u8/u32 判別不能 (#279)、MISC DATA union 判別不能 (#279)、KEYM/INGR/ALCH Value 符号 判別不能 (#279)、LIGH 24B 末尾 8B 判別不能 (#279)、SPEL cost 高位異常。 - MGEF assoc@8 の av<=200 境界は #282 (lane:re) で RE 依頼中。  実機未確認（device queue 2026-12-13_plan.md §6/§7）: NPC_/CREA 3点、REFR/PACK/屋外セル 3点、RACE MNAM/FNAM (#003)。 詳細と各証拠 md への参照は INDEX.md。
 - [ ] `      #288` 【作製・中】FaceGen 頭部メッシュ（FGGS/FGGA/FGTS/FNAM + EGM/EGT/TRI）の保持とスライダ適用
@@ -134,8 +122,6 @@
   > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
-- [ ] `      #270` 【解析】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
-  > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 
@@ -166,8 +152,14 @@
   > ai-todo:#174  #170 の (B) として port 実装が見送られた項目。質問3点: ①`0xB14120..0xB1412C`（fPercentageOfBar0..3 = 0.06/0.35/0.44/0.15）の**読み手が未同定**（tmp/re 全走査で v611 §4.2 の定義1箇所のみ）。ctor の合計検証以外に、どの関数がこの4値を読み、何を制御するのか（スライド滞留時間の配分か、4枚のスライド画像の選択比率か）を xref で確定してほしい。②`0x5AD780`（RefreshScreen）が step ごとに `user1`(0xFAF, 背景画像パス) へ何を書き込むか。4段階のスライド画像が存在するのか、`load_in_game_default.dds` 固定なのか。③`user3`(0xFB1) の書き手は LoadingMenu Tick（shownStep, 0..99 のステップ番号）だけか、それとも loader `0x5AD440` が実ロード進捗（0..100）も書くのか。XML 側は `width = user3/user4*180`（user4=100）なので、user3 が『ステップ番号』か『実進捗』かで port の setProgress の意味が変わる。根拠: tmp/re/v611_obng_crosscheck_ruling.md §4.2-4.4、tools/BSAFileExtractor/extracted/menus/loading_menu.xml:129-141。port 側は現状『外部 setProgress(0..1) の連続バー』で、正典の step 駆動には未移行（#170 の (A) 視覚層のみ実装済み）。     `#在庫:RE`
 - [x] `      #037` 【人間判断待ち・高優先】キャラクター作成仕様の確定: オリジナルのNAME/RACE/ATTRIBUTES/SKILLS/APPEARANCE各画面について、正式な表示名、入力方式、増減規則、確定条件、キャンセル時の状態復元を解析セッション
   > ai-todo:#101  の証拠で裁定する。推測実装は禁止。未知構造は解析依頼へ送る。完了条件: 解析成果物と採用/保留判断が `STATE.md` と `plan.md` に記録される。    `#在庫:承認待ち`
+- [x] `      #042` [PORT] GMST/Settings 検索コピー形の移植注意: エンジン 0x57C240/0x59BE50 の node null 経路は素の strlen(NULL) 形（je→xor ecx,ecx→mov al,[ecx]=[0
+  > ai-todo:#62  x0] 読出し）＝移植では空文字短絡を明示的に持つべき（根拠: tmp/re/v302 §件1・docs候補1）     `#在庫:低優先`
 - [x] `      #235` chargen パネルが title 上に描画されているのに、タッチは title 枝が消費する
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
+- [x] `      #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
+  > 2026-12-08 BSXFlags 増分 landed（commit 88bde3e3）。実装: nif-core の WalkState.bsx_flags（BSXFlags 腕で u32 を保持）、nif-ffi の nif_bsxflags_count / nif_bsxflags_value（追加のみ）、app NIFParser の bsxFlagsCount/bsxFlagValue、dump.cpp の bsxflags 行（10進+16進）、orig_src（ローカル専用）にも同じ収集。検証: fixture で BSXFlags を含む 75 本のうち 75 本すべて dump_orig=dump_rust（値は 0x2 の非ゼロ）、nif_oracle_check 104 same / 0 diff、assembleDebug BUILD SUCCESSFUL 37m55s。罠: scripts/nif_oracle_check.py --update の find_exe は path+'.exe' を先に見るため、古い Windows 版 dump_orig.exe があると 104 本が parse=0 で焼き直される。今回は .exe を退避して ELF 版で再生成し、amend した。次は bhkCollisionObject の 1 参照で序数規約（ordinal.h）を入れる。
+- [x] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
+  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる。長い解析。
 - [x] `      #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
   > [スコープ 2026-12-09] 「MAG パネルが 0 件でも開く」と「開始呪文を与えて 1 件以上にする」は別の症状・別の修正。前者は開閉経路（playerSpells.empty() 早期 return / spellSelectionPanel null）、後者は呪文付与（ゲームデータ初期化）。一次原因を実機ログで特定するまで、どちらの修正にも入らない。
 - [x] `      #247` .md\` 869）。→ **除外は効いている**。
@@ -181,6 +173,8 @@
   > 呪文状態の操作はコンソール `clearspells`（known/equipped を空にする test hook）を使える。使い捨てではない。
 - [x] `      #252` 【解析】SpellSelectMenu の原作仕様（4 点限定）
   > 呪文状態の操作はコンソール `clearspells` を使える（0 件経路の再現に必要）。
+- [x] `      #256` 【解析】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
+  > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
 - [x] `      #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
   > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
@@ -212,12 +206,16 @@
   > 結論: ADB_PATH は未対応。android-mcp-server の discoverPath()（dist/adb.js:9-24）は ANDROID_HOME → macOS SDK → PATH の順でしか探さず、ADB_PATH を読まない。Windows adb.exe を指しても Linux SDK の adb が使われる。エミュレータを立てても android:list_devices は No devices のまま（restart 後も同じ）。android upstream は quarantine に戻した。エミュレータ操作は adb.exe -s emulator-5554 を直接使う。
 - [x] `  #261.008` 【作製・中】scroll レイアウトの移植（990x740 下端基準、take x50 / exit x845、y=roller.y+72、prev/next 無し）
   > 2026-12-14 棚卸し: #261 の本文チェックリストへ畳んだ（子としては close）。
+- [x] `      #263` 【解析・低】#259 残件: 空の呪文リストの原作文言を取得
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [x] `      #264` 【作製・中】BSA アーカイブの読み込み（ArchiveFlags / ハッシュ / 優先順位）
   > 【実データ所在（2026-12-13）】`/mnt/d/re/*.bsa` は **0 件**。ただし Steam の Data に本編 BSA が揃っている（read-only で使う）。  パス: `/mnt/c/Program Files (x86)/Steam/steamapps/common/Oblivion/Data/`  ``` ファイル                             サイズ(B)       ver    folders  files   flags   md5 Oblivion - Meshes.bsa                 671,405,897  0x67    524   20,182  0x787  284e8841d500e79b3eb395834c0a32e8 Oblivion - Misc.bsa                     7,229,551  0x67     10      115  0x703  2f5761282fb50ebc22ee3166fe097bf3 Oblivion - Sounds.bsa                 330,432,865  0x67    376    1,533  0x713  67ef4f487a6a1d7a46ccf75ccaf759c3 Oblivion - Textures - Compressed.bsa 1,217,817,848  0x67  1,090   18,040  0x707  e667cccbaeab503548c2b31ae1c856b0 Oblivion - Voices1.bsa                787,373,673  0x67      6   33,198  0x703  bb6e998dcea77954e3e547a56ed11240 Oblivion - Voices2.bsa              1,005,007,382  0x67      6   44,582  0x703  a5a4ac74d56a52d95f3c71bb077256661 ```  DLC も同ディレクトリにある（`DLCShiveringIsles - Meshes/Sounds/Textures/Voices.bsa`、`DLCBattlehornCastle.bsa` 等）。  含意: - 版 0x67 の実データで、フォルダ/ファイルの列挙とハッシュ照合を検証できる（合成のみにしない）。 - `flags` はファイルごとに異なる（0x787 / 0x703 / 0x713 / 0x707）。ArchiveFlags のビット意味のテストに 4 種使える。 - `Oblivion - Misc.bsa` は 7.2 MB で最小。最初の走査検証はこれで行うのが速い。 - 実装は `app/src/main/cpp/assets/` 配下（#264 の占有）。本チケット外では read のみ。
 - [x] `      #265` 【修正・中】ARMO の DATA/BMDT レイアウトを UESP/xEdit に合わせる
   > 型修正は済（commit e2c24a5c）: - DATA を 14B（u16 armor/100, u32 value+2, u32 health+6, float weight+10）で読む。 - BMDT は生値 `bmdtFlags` を保持し、heavy は general flags bit7（0x80）。bits 4-5 の armorType 判定は削除。 - 実 ESM 先頭 3 件で armor 5.75 / 5.25 / 4.75、heavy=True を確認。  未実装サブレコード（SCRI / ANAM / MOD2 / MOD3 / MOD4 / MODB・MO2B・MO3B・MO4B / MODT 系 / ICON / ICO2 / record flag 0x400）は別増分（#267）。
 - [x] `      #267` 【作製・低】ARMO の未実装サブレコード（SCRI/ANAM/MOD*/ICON/flags）
   > 【実装（2026-12-13, 未 commit）】 - SCRI / ANAM / ICON / ICO2 / MOD2-4 / MOD*B / MOD*T / record flag 0x400 を decodeArmor に追加。 - *B は float（実例 0x41684DFC = 14.52）、*T は用途不明のため生バイト。0.0 の実値があるので存在フラグも保持。 - 実 ESM 全 996 件: SCRI 80 / ICON 987 / MOD2 994 / MO2B 994 / MODT 660 / flag 0x400 = 23。 - ArmoSubrecordTests（実 ESM 条件付き）13/13、HOST RUNNER ALL GREEN。 - 証拠: docs/evidence/armo_diff/02_subrecords.md。
+- [x] `      #270` 【解析】本の行送り 32（user7）を消費する命令と、縦位置 F-0x58 の供給元
+  > AO (v888) で行高は確定: 行高 HL = 0xB12E08[font] = {35,35,30,60,60}（book は 35）。0x577946 cmp eax,[edi+0x1c](680) / jle で、加算前・厳密 > のとき改ページ。積算は「論理行（明示改行で始まる行）」だけで、幅折返し行（0x5772A0）は page+0x14 を触らない。したがって残る未確定は user7=32 の用途（フォールバックか最小値か未使用か）と、0x573F10 の位置構造体 3 番目 F-0x58 の供給元のみ。裁定: 描画も改ページも 35 に統一（32 は #270 が解決するまで値を根拠にしない）。
 - [x] `      #271` 【作製・中】book 本文の &lt;IMG> を折返しに反映する（現状タグごと破棄）
   > 【ランディング条件（2026-12-13）】 - 887 冊の実測: 181 冊 / 299 枚に <IMG>（docs/evidence/271/02_img_census.md）。35 冊サンプルは 10 冊 / 20 枚。 - 幅予約はページ数を変え得るため、35 冊のログで IMG / IMG_UNRESOLVED の件数（images/resolved/fallback/pages）を確認するまで landing しない。 - 実装は 1 冊 1 行の件数ログにし、画像ごとの警告は出さない。
 - [x] `      #272` 【作製・低】BSA sticky キャッシュ（最後にヒットしたアーカイブを次回先に調べる）
@@ -232,6 +230,8 @@
   > 起票の経緯（2026-12-15）: #278 の縦位置変更（d3cb7391）で基準が baseline に揃い、非大文字の縦差が相対的に目立つようになったため分離。実測値は /tmp/opencode/kingthings_regular.fnt（Misc BSA 抽出）と tmp/re/v908_row_z_store.md §2。
 - [x] `      #281` 【修正・中】AMMO/KEYM/SLGM/SGST/ENCH/MGEF のレイアウトを xEdit/UESP/実 ESM に合わせる
   > 【2026-12-15 6 レコード実 ESM 実測・実装 完了】 - 証拠: docs/evidence/esm_diff/{AMMO,KEYM,SLGM,SGST,ENCH,MGEF}.md と probe_batch2.py。EsmLayoutTests 206/206、HOST RUNNER ALL GREEN。 - 1 レコード 1 コミット: 0394d931(AMMO), e55d19d1(KEYM), 6b65ac3f(SLGM), dab661a7(SGST), 7057c23c(ENCH), 918ccc00(MGEF), f4e5d315(probe)。push 済み。 - 実バグ: SGST DATA は Uses u8@0 / Value u32@1 / Weight f32@5（旧コードは Value を @0 から読み Uses が混入）。MGEF DATA は Flags u32@0 が正で、旧コードは @16 (Resist) を Flags として読んでいた。ENCH ENIT flags は u8@12（@13..15 は 0xCD 等のゴミで旧 u32 読みが汚染）。 - 追加実装: AMMO flag u8 読み + ANAM u16、KEYM SCRI、SLGM readU32 統一、SGST uses、ENCH SCIT 40 件 (4/12/16B) と flags u8、MGEF 36/64B 全必須・任意フィールド + ESCE counterEffects。 - 実データ判別不能/記録のみ: KEYM Value の符号 (s32 vs dword、全件 0)、SGST の SCIT/SCRI は実コーパス 0 件、ENCH FULL は 40/40 が SCIT 直後（トップレベル FULL は 0 件、fullName は現行維持）、MGEF assoc@8 の actorValue/FormID 判別は av<=200 の既存規則維持（wbMGEFFAssocItemDecider 境界は未検証）。
+- [x] `      #282` 【解析・低】MGEF assoc@8 の actorValue/FormID 分岐（wbMGEFFAssocItemDecider 相当）を確定する
+  > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 MGEF assoc@8 の actorValue / FormID 分岐の確定。
 - [x] `      #283` 【修正・中】RACE/NPC_ のレイアウトを xEdit/実 ESM に合わせる（RACE は 1 フィールドずつ・NPC_ class 検証込み）
   > 【2026-12-15 RACE フィールド追加 + NPC_ class 検証】 - 先に docs/evidence/esm_diff/RACE.md へ現行 RACE デコードの全フィールド一覧・消費箇所 grep・実 ESM 15 件の実測を記録。 - RACE は 1 フィールドずつ追加（既存フィールドの意味は不変・消費箇所なし）: VNAM 4ee6e490, DNAM 7bceac77, CNAM 6b6e1b12, PNAM 90a7e383, UNAM b686913d, maleHeight 4806e9d3, femaleHeight 457baadf, maleWeight 877e2244, femaleWeight ec323cc3。 - MNAM/FNAM は実体 0B マーカーで現行は先頭 MODL 2 個へ fallback。npc_manager の NPC メッシュ解決に影響するため変更保留（実機 #003 とまとめる）。XNAM/FaceGen blobs/body part 構造/SNAM は未実装として記録。 - NPC_ class 検証: docs/evidence/esm_diff/NPC_class.md。実 ESM NPC_ 2482 件（全件圧縮 0x40000）、CNAM 全件 4B FormID、unique 106 種すべて CLAS に存在、resolveClassReferences 2482/2482 解決。0x00096765 -> 0x00081E0B / className='Knight of Order' を pin（07ca35cb）。 - 検証: EsmLayoutTests 229/229、RaceDecodeTests 35/35、HOST RUNNER ALL GREEN。push 済み。
 - [x] `      #285` 【作製・中】ESM の QUST / INFO パーサの二重実装を一本化する
