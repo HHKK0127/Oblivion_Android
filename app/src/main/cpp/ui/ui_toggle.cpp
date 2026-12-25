@@ -7,26 +7,14 @@ UIToggle::UIToggle(const std::string& name) : UIComponent(name) {}
 void UIToggle::render() {
     if (!isVisible()) return;
 
-    const glm::vec4 boxColor(0.20f, 0.20f, 0.22f, 0.9f);
-    const glm::vec4 markColor(0.70f, 0.60f, 0.30f, 1.0f);
-    const glm::vec4 borderColor(0.80f, 0.75f, 0.55f, 1.0f);
-
-    // Absolute (screen) coordinates, matching UIButton/MenuTextComponent, so the
-    // widget is placed correctly under a parent with a non-(0,0) origin.
-    const glm::vec2 abs = getAbsolutePosition();
-
-    const float box = size.y * 0.8f;
-    const float boxX = abs.x;
-    const float boxY = abs.y + (size.y - box) * 0.5f;
-
-    UIDrawHelper::drawColoredQuad(boxX, boxY, box, box, boxColor, screenWidth, screenHeight);
-    if (checked_) {
-        const float inset = box * 0.25f;
-        UIDrawHelper::drawColoredQuad(boxX + inset, boxY + inset, box - inset * 2.0f,
-                                      box - inset * 2.0f, markColor, screenWidth, screenHeight);
-    }
-    UIDrawHelper::drawBorder(boxX, boxY, box, box, 2.0f, borderColor, screenWidth, screenHeight);
-
+    // #8 (v676 §1): the XML toggle template (race_sex_menu.xml id 102) has NO
+    // checkbox. Its six children are label / toggle_left / toggle_value /
+    // toggle_right / toggle_marker / toggle_marker_2, and the toggle builder
+    // FUN_005c4630 creates no child tile either [確定(XML)+確定(命令)]. The port
+    // used to draw an invented checkbox box here (boxColor/markColor/borderColor
+    // quads at size.y*0.8), which overlapped the row label at (0,0). Removed: the
+    // row now draws only the arrows (renderIndex) - the canon state indicator is
+    // the value text (toggle_value, user6), which is a separate step.
     renderChildren();
 }
 

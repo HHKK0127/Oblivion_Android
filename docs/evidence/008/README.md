@@ -1,0 +1,64 @@
+# #8（= ai-todo #227）toggle/slider 行を正典 XML へ — stage 1（トラック）/ stage 2（checkbox）
+
+`#8`（toggle/slider 行の「マーカー/値テキスト/トラック」を正典 XML に合わせる）を、
+人間裁定の順序 **トラック → checkbox → 値テキスト → マーカー（1 項目 1 コミット）** に従って進めた記録。
+本ファイルは stage 1 と stage 2 の before/after をまとめる。
+
+## 裁定（recall: supermemory `21638f33aea547df3c9df5` / tsumugi `#8` note）
+
+- 順序は トラック → checkbox → 値テキスト → マーカー。**1 項目 1 コミット**。
+- **青セルは値テキストが入るまで残す**（本 2 段では撤去しない）。
+- Gender（bool 210）は checkbox が状態表示なのでセル撤去の影響なし。
+- **`ui_slider` 既定は変えず seam を切る**。
+- マーカー段（alpha=mul `_mouseover_any`、touch に hover 無し）の裁定は人間が決める（推測実装しない）。
+- 各段 before/after は同条件 **1920x1200**。
+
+## 条件
+
+- `device: emulator`（`emulator-5554` / `Pixel_API34` / `sdk_gphone64_x86_64` / Android 14 / x86_64）。
+  実機は `#355` の OOM で chargen に到達不可のため未使用。
+- 画面: `wm size` **1920x1200**（physical, override なし）/ `240dpi`。
+  `nonDecorFrame=[0,0][1920,1110]`（bottom nav bar 90）。一次資料: `inset.txt`。
+- 経路: `am force-stop` → `IntroVideoActivity` → title `New` → chargen（`ChargenUi::Panel`）。
+- APK: worktree ビルド（host md5 `1e5ab93fb667b2c32ac633626909e7de`、`install -r` Success）。
+  before は master の導入済み APK。
+- 正典: `tmp/re/v676_toggle_parts.md` §1/§2、`tmp/re/v677_toggle_value_text.md`、`tmp/re/v662_toggle_slider_label_rect.md`。
+
+## 段と実装
+
+| 段 | 内容 | 実装 |
+|---|---|---|
+| 1 | slider トラックを `race_template_slider_bar` へ | `UISlider::setCanonTrack(texture, layoutScale)`（seam、既定 render() は不変）。canon = x=50, y=45, w=parent.width-101, h=16, texture `horizontal_scrollbar_line.dds`, alpha 128, RGB tint なし |
+| 2 | toggle の発明 checkbox 箱を撤去 | `UIToggle::render()` の 3 quad（boxColor/markColor/borderColor, size.y*0.8）を削除。XML toggle template に checkbox は無い（v676 §1） |
+
+## before / after（1920x1200、同一条件）
+
+| ファイル | 内容 |
+|---|---|
+| `before_main_1920x1200.png` / `after_main_1920x1200.png` | chargen Main 全体 |
+| `before_toggle.png` / `after_toggle.png` | Eyes 行（stage 2） |
+| `before_slider.png` / `after_slider.png` | Age / ComPlexion 行（stage 1） |
+
+見える変化:
+
+- **stage 2**: Eyes 行の左端にあった暗灰の checkbox 箱（`Eyes` ラベルと重なっていた）が消え、
+  ラベル・左右矢印・青セルだけになった。
+- **stage 1**: Age / ComPlexion 行のトラックが、縦中央・全幅の暗灰バーから、
+  `y=45`（行中央より下）・左右 inset（50/51 canvas）・`h=16` の細いテクスチャバーへ変わった。
+
+## 画素差分（パネル内 x100-680。before は背後の title、after はゲーム世界で背景が違うため背景は除外）
+
+```text
+rows  (x100-680, y200-810): changed(>8)=35889/353800 ratio=0.1014 max=255 mean=11.461
+slider(x100-680, y560-800): changed(>8)=22347/139200 ratio=0.1605 max=176 mean=19.120
+toggle(x100-680, y455-585): changed(>8)= 4208/ 75400 ratio=0.0558 max=255 mean=5.592
+```
+
+## 未確認 / 残
+
+- **位置指標（青セル / slider の淡色ハンドル）は未変更**（裁定どおり、値テキスト段まで残す）。
+  Age / ComPlexion 行の左端の淡色の縦帯は stage 1 では消えていない。
+- 値テキスト（user6）とマーカー（押下中のみ alpha 255）は後段。
+- トラックの `repeathorizontal` は再現していない（TextureLoader は `GL_CLAMP_TO_EDGE` のため
+  UV>1 は端が伸びる）。抽出 PNG の不透明部（x0..722 / 1024）だけを canon 矩形へ写している。
+- 実機 `G0011K0602760BPN` での受入（`#355` の OOM で不可）。
