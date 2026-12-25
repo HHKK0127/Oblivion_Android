@@ -3,7 +3,7 @@ title: v1043 — #245 戦闘・魔法・アーマー・疲労の計算式突合�
 claim: UESP の式は EXE 実装と ESM 実値で一致する。武器ダメージは FUN_00547070 が fDamageWeaponMult / fDamageStrength{Base,Mult} / fDamageSkill{Base,Mult} / fDamageWeaponCondition{Base,Mult} の積（ESM 実値 0.5/0.75/0.5/0.2/1.5/0.5/0.5）で、Luck 補正 FUN_00547b90（0.4·Luck−20, clamp 0..100）と合わせ UESP の Modifiable Settings 式に一致。疲労倍率 FUN_00547f00 は ESM 実値 fFatigueBase=1.0 / fFatigueMult=0.5 で (x+1)/2（UESP 一致、EXE 既定 1.25 のままだと不一致）。防具は FUN_00547370 が fArmorRatingBase=0.35・fArmorRatingMax=1.0 から 0.35+0.0065·Skill を作り条件項 fArmorRatingCondition{Base,Mult}=0/1 を掛け、FUN_0060e580 が合計を fMaxArmorRating=85.0（ESM）で clamp、FUN_005FEBF0 が /100・fArmorRatingMax clamp 後 (1−factor) を乗算。最大マジカ FUN_005482b0 は attr+attr·fPCBaseMagickaMult（ESM=1.0→2×Int）、マジカ回復 FUN_00548d60 は (Willpower·0.02+0.75)·(MaxMagicka/100)。最大疲労 FUN_005479d0 は Strength+Endurance+Willpower+Agility の 4 属性和。移植の calculateDamage / calculateSpellDamage / 固定 100 上限 / NPC 10%/s 回復はこれらと乖離する。呪文作成コスト式は UESP 一次資料のみで EXE 未確認。
 status: confirmed
 kind: 確定
-targets: 0x547070, 0x547b90, 0x547f00, 0x547370, 0x60e580, 0x5febf0, 0x5e46c0, 0x5482b0, 0x548d60, 0x5479d0, 0x5226b3, 0x547260
+targets: 0x547070, 0x547b90, 0x547f00, 0x547f20, 0x547370, 0x60e580, 0x5febf0, 0x5e46c0, 0x5482b0, 0x548d60, 0x5479d0, 0x5226b3, 0x547260
 evidence: 確定(命令), 確定(データ), 部分確定, 未確認
 created: 2026-12-25
 split: none
@@ -58,13 +58,13 @@ fVar1 = skill + luck * fActorLuckSkillMult(0.4) + iActorLuckSkillBase(-20);
 clamp(fVar1, 0.0f, 100.0f);
 ```
 
-`0x5225e9-0x5226f5` の caller 系は ESM の実値でこの式を呼ぶ。ESM 実値（v787:137-142）と UESP の既定値（uesp-complete-damage-formula.md:135-146）は一致する:
+式中の `_DAT_00b36dd8` 等は下表の GMST 実体アドレスで、ESM ロード後の実値は次表のとおり（v787/v772）。ESM 実値（v787:137-142）と UESP の既定値（uesp-complete-damage-formula.md:135-146）は一致する:
 
 | GMST | アドレス | ESM 実値 | EXE 登録既定 | 出所 |
 |---|---|---|---|---|
 | `fDamageWeaponMult` | `0xB36DD8` | 0.5 | 1.0 | v787:137 |
 | `fDamageSkillBase` | `0xB36DE0` | 0.2 | 0.2 | v787 不一致一覧に無し / v772:482 |
-| `fDamageSkillMult` | `0xB36DE8` | 1.5 | 1.8 | v787:138 |
+| `fDamageSkillMult` | `0xB36DE8` | 1.5 | 1.7999999523162842 | v787:138 |
 | `fDamageWeaponConditionBase` | `0xB36DF0` | 0.5 | 0.0 | v787:139 |
 | `fDamageWeaponConditionMult` | `0xB36DF8` | 0.5 | 1.0 | v787:140 |
 | `fDamageStrengthBase` | `0xB36E00` | 0.75 | 0.5 | v787:141 |
@@ -84,26 +84,26 @@ return fFatigueBase(0xB37530) - (1.0 - x) * fFatigueMult(0xB37538);
 
 ESM 実値（v787:177 と v772:561）は `fFatigueBase=1.0`, `fFatigueMult=0.5`。よって `1.0 - (1-x)*0.5 = (x+1)/2` で、UESP fatigue:65 と一致。EXE 登録既定の `fFatigueBase=1.25` のままだと `1.25 - 0.5(1-x) = 0.75+0.5x` になり、UESP とずれる（既定と実値の差に注意）。`[確定(命令)][確定(データ)]`
 
-`0x547f20`（fatigue regen）は `(float)x * fFatigueReturnMult + fFatigueReturnBase`（`:244037-244041`）。ESM 0.0/10.0 で 10/s（UESP fatigue:45 一致）。`[確定(命令)]`
+`0x547f20`（fatigue regen）は `(float)x * fFatigueReturnMult + fFatigueReturnBase`（`:244033-244041`）。ESM 0.0/10.0 で 10/s（UESP fatigue:45 一致）。`[確定(命令)]`
 
 ### 2.3 防具
 
 1. 1 点のスキル係数: `0x54738d` が `fArmorRatingMax`（0xB36EA0=1.0）、`0x547398` が `fArmorRatingBase`（0xB36E98=0.35）をロードし、`0x5473b3-0x5473bd` で `(100.0 で割った skill) × (max-base) + base` を計算する。`0.35 + (1.0-0.35)*skill/100 = 0.35 + 0.0065*skill`。UESP armor:59 と一致。`[確定(命令)]`
 2. 条件項: `0x54746e-0x547486` が `fArmorRatingConditionMult`（0xB36EB0=1.0）× 引数 + `fArmorRatingConditionBase`（0xB36EA8=0.0）を掛ける。ESM 実値（v772:353-356）で係数 1/0。UESP の `ArmorHealth%` に一致する形。`[部分確定]`（引数が装備 health% であることは UESP 由来。EXE の引数供給元は未追跡）
-3. 合計上限: `FUN_0060e580`（`:376303-376398`）は装備スロットを走査して `FUN_00488cb0` の合計を取り、`0x60e765` / `:376394-376398` で `fMaxArmorRating`（0xB37D20）と比較して clamp する。ESM 実値は 85.0（v787:209）、EXE 登録既定は 90.0。UESP armor:57 の「85% 上限」は ESM 実値と一致。`[確定(命令)][確定(データ)]`
-4. 軽減への利用: `FUN_005FEBF0`（`:365712-365825`、`0x5ff712-0x5ff7b9`）は `vtable+0x348` の値を 100.0 で割り、`fArmorRatingMax`（0xB36EA0=1.0）で clamp し、`0x5ff7b5` で running damage に `(1 - factor)` を乗算する。`fMaxArmorRating` の 85 上限は前段で既にかかるため、通常は factor ≤ 0.85。`0x5ff794` の `call 0x547260` は `fDamageToArmorPercentage`（ESM 9.0）を使う**防具耐久ダメージ側**で、軽減係数ではない。`[確定(命令)]`
+3. 合計上限: `FUN_0060e580`（`:376303-376403`）は装備スロットを走査して `FUN_00488cb0` の合計を取り、`0x60e765` / `:376394-376398` で `fMaxArmorRating`（0xB37D20）と比較して clamp する。ESM 実値は 85.0（v787:209）、EXE 登録既定は 90.0。UESP armor:57 の「85% 上限」は ESM 実値と一致。`[確定(命令)][確定(データ)]`
+4. 軽減への利用: `FUN_005FEBF0`（`:365712-365825`、`0x5ff712-0x5ff7b9`）は `vtable+0x348` の値を 100.0 で割り、`fArmorRatingMax`（0xB36EA0=1.0）で clamp し、`0x5ff7b5` で running damage に `(1 - factor)` を乗算する。`fMaxArmorRating` の 85 上限は前段で既にかかるため、通常は factor ≤ 0.85。`0x5ff79b` の `call 0x547260` は `fDamageToArmorPercentage`（ESM 9.0）を使う**防具耐久ダメージ側**で、軽減係数ではない。`[確定(命令)]`
 5. 魔法には適用されない（§2.4）。
 
 ### 2.4 魔法効果適用 `FUN_005E46C0`（0x5e46c0）
 
-`docs/Oblivion_decompiled.c:348906-349010`。効果値は `FUN_004849c0`（効果 magnitude 系 getter）から取得し、`FUN_00488aa0(... fVar1 - fVar2 ...)` でアクター値へ適用する。関数内に `FUN_00547260`/`0x5ff7b5` の防具係数乗算は無い。防具軽減は `FUN_005FEBF0` の物理経路に限定される。UESP armor:63「防具は武器ダメージから守るが魔法ダメージからは守らない」と整合。`[確定(命令)]`
+`docs/Oblivion_decompiled.c:348906-349021`。効果値は `FUN_004849c0`（効果 magnitude 系 getter）から取得し、`FUN_00488aa0(... fVar1 - fVar2 ...)` でアクター値へ適用する。関数内に `FUN_00547260`/`0x5ff7b5` の防具係数乗算は無い。防具軽減は `FUN_005FEBF0` の物理経路に限定される。UESP armor:63「防具は武器ダメージから守るが魔法ダメージからは守らない」と整合。`[確定(命令)]`
 UESP complete:116 の耐性式 `OriginalEffectMagnitude * (100 - MagicResistance + MagicWeakness) / 100` の EXE 側の完全一致は本票で追い切っていない（§4）。
 
 ### 2.5 最大マジカ・マジカ回復
 
 - 最大マジカ `FUN_005482b0`（`0x5482b0-0x5482e8`）:
   `0x5482b0 cmp byte [esp+8],0; je 0x5482d2`。真なら `0x5482b7 fld [0xB37710]`（`fPCBaseMagickaMult`）、偽なら `0x5482d2 fld [0xB37718]`（`fNPCBaseMagickaMult`）。続けて `fild [esp+4]`（属性値）、`fmul mem`、`fiadd [esp+4]` → `attr + attr * mult`。ESM 実値: `fPCBaseMagickaMult=1.0`（v787:186）、`fNPCBaseMagickaMult=1.5`（v787:187）。よってプレイヤーは `Int + Int*1.0 = 2×Int`、NPC は `2.5×Int`。UESP magicka:39 と一致。`[確定(命令)][確定(データ)]`
-- マジカ回復 `FUN_00548d60`（`:244807-244819`、`0x548d60-0x548d96`）:
+- マジカ回復 `FUN_00548d60`（`:244807-244821`、`0x548d60-0x548d96`）:
   `if (param_2 > 0) return 0; else return (param_3/100.0) * ((float)param_1 * fMagickaReturnMult(0xB37F38) + fMagickaReturnBase(0xB37F30))`。ESM 実値 `fMagickaReturnMult=0.02`, `fMagickaReturnBase=0.75`（v772:824-825）。UESP magicka:43 と一致。`param_2` の意味（詠唱/スタン等の停止条件）は未確認。`[確定(命令)][確定(データ)]`
 
 ### 2.6 最大疲労 `FUN_005479D0`（0x5479d0）
@@ -114,9 +114,9 @@ UESP complete:116 の耐性式 `OriginalEffectMagnitude * (100 - MagicResistance
 int FUN_005479d0(int a, int b, int c, int d) { return b + a + c + d; }
 ```
 
-caller は `0x5226b3-0x5226fd`: `FUN_00468ad0(2)`(Agility), `(3)`(Willpower), `(5)`(Endurance), `(0)`(Strength) を読み、`FUN_005479d0(Strength, Endurance, Willpower, Agility)` を呼んで `FUN_004672b0` に保存する。UESP fatigue:41 の 4 属性和と一致。`[確定(命令)]`
+caller は `0x5226b3-0x5226fd`: AV 2(Willpower), 3(Agility), 5(Endurance), 0(Strength) を読み、`FUN_005479d0(Strength, Endurance, Agility, Willpower)` を呼んで `FUN_004672b0` に保存する（`:216906-216911`）。UESP fatigue:41 の 4 属性和と一致。`[確定(命令)]`
 
-> 注: 属性 AV インデックスは移植側 `npc.cpp:72-79` の定数（0 Strength, 1 Intelligence, 2 Willpower, 3 Agility, 5 Endurance, 7 Luck）と一致する。ただし `0x5226b3` の第 1 引数は 3(Agility), 第 2 は 2(Willpower), 第 3 は 5(Endurance), 第 4 は 0(Strength) の順で、加算なので順序は影響しない。
+> 注: 属性 AV インデックスは移植側 `npc.h:72-83` の定数と `npc.cpp:90-93` の属性名配列（0 Strength, 1 Intelligence, 2 Willpower, 3 Agility, 5 Endurance, 7 Luck）と一致する。引数順は Strength, Endurance, Agility, Willpower で、加算なので順序は結果に影響しない。
 
 ## 3. 移植側との乖離（現行コード、読取のみ）
 
