@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-25 (33) — #8 stage 1/2: slider トラックと toggle checkbox を正典 XML へ（worktree・local・未 push）
+
+- **裁定**: `#8`（= ai-todo `#227`）は supermemory（`21638f33aea547df3c9df5`）と tsumugi `#8` note の人間裁定に従い、順序 **トラック → checkbox → 値テキスト → マーカー（1 項目 1 コミット）**。`ui_slider` 既定は変えず seam、before/after は同条件 **1920x1200**。青セルは値テキスト段まで残す。マーカー段は人間裁定。
+- **実装（worktree `/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_008`・local）**:
+  - stage 1 `aed3c7fb`: `UISlider::setCanonTrack(texture, layoutScale)`（seam、既定 `render()` は不変）。canon = `race_template_slider_bar` x=50, y=45, w=parent.width-101, h=16, `horizontal_scrollbar_line.dds`, alpha 128, RGB tint なし。`sliderTrackTexture()` が 1 回 load、`applyLayout` で canvas→device scale を注入。位置指標（ハンドル）は不変。
+  - stage 2 `095433e8`: `UIToggle::render()` の発明 checkbox 箱（boxColor/markColor/borderColor の 3 quad, size.y*0.8）を撤去。XML toggle template に checkbox は無い（v676 §1）。
+- **検証**: host **ALL GREEN 71 suites / 0 failed**（`OBLIVION_RUST_DIR=<main>/rust OBLIVION_RUST_SKIP_BUILD=1`）、`precheck` OK（Panel レーン WARN 1）。`device: emulator`（`emulator-5554` / `Pixel_API34` / 1920x1200 / 240dpi / `nonDecorFrame=[0,0][1920,1110]`）で before/after 取得（`docs/evidence/008/`）。画素差分（パネル内 x100-680、背景除外）: slider 行 changed(>8)=22347/139200 (16.05%) max176 / toggle 行 4208/75400 (5.58%) max255。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355` の OOM で chargen 到達不可）。位置指標（青セル / slider ハンドル）は値テキスト段まで残置。`repeathorizontal` 未再現（抽出 PNG の不透明部 x0..722 / 1024 のみ写す）。
+- **次**: stage 3 値テキスト（user6、ESM FULL 名供給）、stage 4 マーカー（押下中のみ alpha 255）。push は未実施（承認待ち）。
+
 ## 2026-12-23 (31) — #9 stage 2〜6: SkillsMenu/ClassMenu の純ロジック層（stage 5/6 は push 待ち）
 
 - **裁定**: `#9` は U-1（`tmp/re/v1031_skillsmenu_wizard.md` §1）の裁定（行テンプレは `skills_template` 主・`chargen_skill_template` フォールバック）に従い、描画・`renderer.cpp` 配線の前に純ロジック層を段階的に land する。各段は host pin で固定し、RE 未接地は 未確認 として明記（推測をピン化しない）。
