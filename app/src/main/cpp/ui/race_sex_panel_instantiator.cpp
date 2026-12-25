@@ -42,6 +42,16 @@ void setWidgetScale(UIComponent* widget, float scale) {
     }
 }
 
+// #8 stage 1: the canon slider track is race_template_slider_bar =
+// \Menus\Shared\horizontal_scrollbar_line.dds (race_sex_menu.xml L624, include
+// horiz_floating_scroll.xml). Loaded ONCE per process; a zero id leaves the
+// slider on its coloured-quad fallback (the #235 arrow pattern).
+unsigned int sliderTrackTexture() {
+    static const unsigned int id = TextureLoader::loadTextureFromAsset(
+        "textures/ui/menus/shared__horizontal_scrollbar_line.png");
+    return id;
+}
+
 }  // namespace
 
 void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
@@ -271,6 +281,12 @@ void RaceSexPanel::applyLayout() {
         e.widget->setSize(r.w, r.h);
         e.widget->setVisible(isElementVisible(e.page_slot, row));
         setWidgetScale(e.widget.get(), s);
+        // #8 stage 1: opt the slider into the canon track (setCanonTrack seam).
+        // The canon rect is canvas px, so hand over the canvas->device scale here,
+        // where layoutScale() is known for this screen.
+        if (auto* slider = dynamic_cast<UISlider*>(e.widget.get())) {
+            slider->setCanonTrack(sliderTrackTexture(), s);
+        }
         // #217 A: the label sits at the row rect's origin (XML offset (0, 0)), so it
         // shares the row's rect and visibility.
         if (e.label_widget) {
