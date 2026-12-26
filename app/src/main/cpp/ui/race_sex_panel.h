@@ -194,6 +194,14 @@ public:
         // Button rows draw their own label, so only Toggle/Slider get one here. Kept out of
         // elements_ so hit testing never sees it (the <text> template is non-interactive).
         std::shared_ptr<UIComponent> label_widget;
+
+        // #8 stage 3: value widget for Toggle rows (race_template_toggle_value, user6).
+        // The XML puts it at centre (x = parent.width/2, justify centre) with
+        // y = (parent.height - me.height)/2 + 5 (race_sex_menu.xml L490; v677). The value
+        // string comes from the ESM FULL name (Race/Hair/Style/Eyes), the HairColor colour
+        // name, or Male/Female for Gender. Like label_widget it stays out of elements_ so
+        // hit testing never sees it.
+        std::shared_ptr<UIComponent> value_widget;
     };
 
     // +0x40: page id per slot (Main=0, others = ++counter at build time).
@@ -329,6 +337,12 @@ public:
     // A toggle's checked state by runtime id (false for non-toggles). Lets the
     // host suite pin the flip without the device-only widget.
     bool toggleChecked(int id) const;
+
+    // #8 stage 3: the value string a Toggle row shows (race_template_toggle_value,
+    // user6; v677). Race = the selected race's FULL name; Gender = "Male"/"Female".
+    // The other toggles return "" until their ESM name supply lands (Eyes/Style need
+    // the eye/hair FULL names, HairColor the colour name). Pure logic, host-testable.
+    std::string toggleValueText(int id) const;
 
     // --- Name + confirm + commit (spec §10.1/§10.3) ---
     // The original rejects a name that is empty, contains a space, or is

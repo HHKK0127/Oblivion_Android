@@ -40,6 +40,15 @@ bool RaceSexPanel::toggleChecked(int id) const {
     return e != nullptr && e->type == ElemType::Toggle && e->checked;
 }
 
+std::string RaceSexPanel::toggleValueText(int id) const {
+    // #8 stage 3 (v677): the value slot (user6) of a Toggle row. Race shows the
+    // selected race's FULL name; Gender shows Male/Female. The other toggles have no
+    // name supply yet, so they return "" (their value text is a later increment).
+    if (id == RACE_TOGGLE_ID) return selectedRaceName();
+    if (id == GENDER_TOGGLE_ID) return gender_female_ ? "Female" : "Male";
+    return std::string();
+}
+
 int RaceSexPanel::add_element(int page_slot, ElemType type, const std::string& label) {
     Element e;
     e.id = alloc_id();
@@ -953,6 +962,12 @@ void RaceSexPanel::render() {
     for (const Element& e : elements_) {
         if (!e.label_widget || !e.label_widget->isVisible()) continue;
         e.label_widget->render();
+    }
+    // #8 stage 3: the Toggle value text (race_template_toggle_value, user6) is drawn after
+    // the labels, for the same reason (it sits at the row centre, over the arrows' track).
+    for (const Element& e : elements_) {
+        if (!e.value_widget || !e.value_widget->isVisible()) continue;
+        e.value_widget->render();
     }
     // #003 [推測]: Age numeric label drawn last (same reason as the row labels).
     if (age_value_widget_ && age_value_widget_->isVisible()) {

@@ -165,6 +165,19 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
             // left arrow (the XML puts the label at the row origin (0,0), the same x as the
             // arrow). Rendering it after the arrows keeps it visible at the authored spot.
         }
+        // #8 stage 3: Toggle rows also carry the value text (race_template_toggle_value,
+        // user6; v677): centre-justified at x = parent.width/2, y = (93 - h)/2 + 5 (canvas
+        // px). Drawn after the arrows like the label, and kept out of elements_ so hit
+        // testing never sees it.
+        if (widget && e.type == ElemType::Toggle) {
+            auto value =
+                std::make_shared<oblivion::ui::MenuTextComponent>(e.label, text_renderer);
+            value->setFont(FontType::TahomaBoldSmall);  // XML has no <font> on the value
+            value->setJustify("center");
+            value->setTextColor(kLabelColor);
+            value->initialize();
+            e.value_widget = value;
+        }
     }
 
     // #003 [推測]: Age row numeric label. The original shows no value text on a
@@ -294,6 +307,20 @@ void RaceSexPanel::applyLayout() {
             e.label_widget->setSize(r.w, r.h);
             e.label_widget->setVisible(isElementVisible(e.page_slot, row));
             setWidgetScale(e.label_widget.get(), s);
+        }
+        // #8 stage 3: the value text (user6) is centre-justified at the row centre with
+        // y = (parent.height - me.height)/2 + 5 canvas px (v677). MenuTextComponent centres
+        // on the widget's x, so place the widget at the row centre.
+        if (e.value_widget) {
+            e.value_widget->setPosition(r.x + r.w * 0.5f,
+                                        r.y + ((ROW_HEIGHT - 22.0f) * 0.5f + 5.0f) * s);
+            e.value_widget->setSize(r.w, 22.0f * s);  // font 3 em size (v662b)
+            e.value_widget->setVisible(isElementVisible(e.page_slot, row));
+            setWidgetScale(e.value_widget.get(), s);
+            if (auto* text =
+                    dynamic_cast<oblivion::ui::MenuTextComponent*>(e.value_widget.get())) {
+                text->setText(toggleValueText(e.id));
+            }
         }
         // §10.4: the race toggle shows the selected race name; the description
         // text shows the selected race's description.

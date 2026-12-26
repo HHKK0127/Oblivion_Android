@@ -30,6 +30,7 @@
 |---|---|---|
 | 1 | slider トラックを `race_template_slider_bar` へ | `UISlider::setCanonTrack(texture, layoutScale)`（seam、既定 render() は不変）。canon = x=50, y=45, w=parent.width-101, h=16, texture `horizontal_scrollbar_line.dds`, alpha 128, RGB tint なし |
 | 2 | toggle の発明 checkbox 箱を撤去 | `UIToggle::render()` の 3 quad（boxColor/markColor/borderColor, size.y*0.8）を削除。XML toggle template に checkbox は無い（v676 §1） |
+| 3 | toggle の値テキスト（user6） | Toggle 行に値テキスト widget（`MenuTextComponent`, justify center）を追加。canon = x=parent.width/2, y=(parent.height-me.height)/2+5（v677）。Race=選択 race の FULL 名、Gender=Male/Female。Eyes/Style/HairColor は未供給で ""（後続） |
 
 ## before / after（1920x1200、同一条件）
 
@@ -62,3 +63,26 @@ toggle(x100-680, y455-585): changed(>8)= 4208/ 75400 ratio=0.0558 max=255 mean=5
 - トラックの `repeathorizontal` は再現していない（TextureLoader は `GL_CLAMP_TO_EDGE` のため
   UV>1 は端が伸びる）。抽出 PNG の不透明部（x0..722 / 1024）だけを canon 矩形へ写している。
 - 実機 `G0011K0602760BPN` での受入（`#355` の OOM で不可）。
+
+## stage 3（値テキスト user6）
+
+| ファイル | 内容 |
+|---|---|
+| `before_stage3_race_1920x1200.png` | Race ページ（stage-2 APK、値テキスト無し） |
+| `after_stage3_race_1920x1200.png` | Race ページ（stage-3 APK、値テキスト有り） |
+
+見える変化: Gender 行の中央に `Male`、Race 行の中央（左右矢印の間）に `Argonian` が出る。
+値テキストは行ラベルの下（canon `y=(parent.height-me.height)/2+5`）で、ラベルと重ならない。
+
+画素差分（before=stage-2 APK md5 `1e5ab93fb667b2c32ac633626909e7de` /
+after=stage-3 APK md5 `7eb5032058efd230ff10367198d4db84`、1920x1200、パネル内）:
+
+```text
+gender 値 (x100-720, y280-325): changed(>8)=1620/27900 max=241
+race 値   (x100-720, y395-440): changed(>8)=2870/27900 max=248
+rows_all  (x100-720, y180-480): changed(>8)=4490/186000 max=248
+```
+
+未確認: Eyes(204)/Style(214)/HairColor(215) の値テキストは未供給（`toggleValueText` が "" を返す）。
+次: `ESMManager::getAllEyes()` / `getAllHairs()` の FULL 名を `seedChargenRaces()` から panel へ渡す。
+

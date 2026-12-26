@@ -507,6 +507,26 @@ bool RaceSexPanelTests::runAllTests() {
         record("UIToggle flips checked on operation", start && on && off);
     }
 
+    // --- #8 stage 3: the Toggle value text (race_template_toggle_value, user6) ---
+    // The value string comes from the ESM FULL name (Race), Male/Female (Gender); the
+    // other toggles have no supply yet and return "".
+    {
+        RaceSexPanel panel;
+        panel.setAvailableRaces({{0x100, "Imperial", "desc"}, {0x200, "Nord", "desc"}});
+        panel.setSelectedRaceIndex(1);
+        const bool raceVal = (panel.toggleValueText(RaceSexPanel::RACE_TOGGLE_ID) == "Nord");
+        panel.setGenderFemale(false);
+        const bool male = (panel.toggleValueText(RaceSexPanel::GENDER_TOGGLE_ID) == "Male");
+        panel.setGenderFemale(true);
+        const bool female = (panel.toggleValueText(RaceSexPanel::GENDER_TOGGLE_ID) == "Female");
+        const bool eyesEmpty = panel.toggleValueText(RaceSexPanel::EYES_TOGGLE_ID).empty();
+        record("toggleValueText: Race=name, Gender=Male/Female, Eyes empty",
+               raceVal && male && female && eyesEmpty,
+               "race=" + std::to_string(raceVal) + " male=" + std::to_string(male) +
+                   " female=" + std::to_string(female) + " eyesEmpty=" +
+                   std::to_string(eyesEmpty));
+    }
+
     // --- V-631-1b: only Gender flips; the rest are index cyclers (#199) ---
     // claims.md splits the five toggles: one bool flip (210 Gender) vs four index
     // cyclers (204 Eyes, 211 Race, 214 Style, 215 Hair Color). Eyes is an index
