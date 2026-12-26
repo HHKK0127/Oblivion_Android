@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-26 (34) — 解析主張の JSONL 派生レイヤー（knowledge/re/claims.jsonl）
+
+- **裁定**: AGENTS.md の「解析主張の JSONL 派生レイヤー」節に従い、`tmp/re/*.md` の front-matter から派生索引 `knowledge/re/claims.jsonl` を生成する。原文は不変の正本、JSONL は再生成のみ、食い違えば原文が勝つ。
+- **実装（commit `854ca629`、main・local）**: `scripts/gen_claims_jsonl.py`（生成 + `--check`）、`knowledge/README.md`（固定キー 12 のスキーマ）、`knowledge/re/claims.jsonl`（50,742 records / 26.5 MB）、`tools/host_tests/run_host_tests.sh` の Data TSV checks に `--check` を配線。
+- **解析（in-session）**: `tmp/re` 1012 件中 841 が front-matter を持ち 800 が `claims:` 配列。front-matter は厳密な YAML ではない（`claim:`/`title:` の値に `: ` を含むため `yaml.safe_load` が 687 件で失敗）→ 行単位の手動パース + `- { ... }` 正規表現抽出に切替。claims 配列は `#308` の corpus 整備（`687794c6` / `cceecf26` / `cdceb3c7`）が機械付与したもので、要素 `status` は有意（§1.3 で confirmed 125 / refuted 8 / hypothesis 36,551）。
+- **検証**: `gen_claims_jsonl.py --check` 一致、JSONL 50,742 行すべて有効な JSON、`precheck` OK。
+- **未確認**: `certainty` は front-matter の `evidence` ではなく文書 `status` を採る判断（12 固定キーに evidence が無い）。`tickets` は原文に供給元が無く空配列固定。26.5 MB の生成物を git に置く判断。
+- **次**: 原文 front-matter に task/ticket キーが入れば `tickets` を供給。push は未実施（承認待ち）。
+
 ## 2026-12-25 (33) — #8 stage 1/2: slider トラックと toggle checkbox を正典 XML へ（worktree・local・未 push）
 
 - **裁定**: `#8`（= ai-todo `#227`）は supermemory（`21638f33aea547df3c9df5`）と tsumugi `#8` note の人間裁定に従い、順序 **トラック → checkbox → 値テキスト → マーカー（1 項目 1 コミット）**。`ui_slider` 既定は変えず seam、before/after は同条件 **1920x1200**。青セルは値テキスト段まで残す。マーカー段は人間裁定。
