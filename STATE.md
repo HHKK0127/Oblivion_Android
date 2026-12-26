@@ -2,6 +2,15 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-26 (36) — #8 stage 3b: Eyes/Style/HairColor の値テキスト供給（worktree・local・未 push）
+
+- **実装（worktree `/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_008`・local）**:
+  - `b487ed1c` stage 3b: `RaceEntry` に `eyeNames` / `maleHairNames` / `femaleHairNames`、`setHairColorNames`。`toggleValueText` が Eyes=eyeNames[idx] / Style=性別の hairNames[idx] / HairColor=hairColorNames[idx]。`renderer.cpp` の `seedChargenRaces`（共用ファイル・関数宣言済み）で `ESMManager::findEyes`/`findHair` の FULL 名を供給（playable フィルタ: EYES flags&1、HAIR flags&1 + not-male 0x02 / not-female 0x04）、`sHairColor0..15` は `findGameSetting` から。
+  - `109da789`: 証跡 PNG 4 枚を `scripts/data/content_guard_allowlist.tsv` へ追加。
+- **検証**: host **ALL GREEN**（stage 3b pin: `init()` 未呼び出しで FAIL → `panel.init()` 追加で PASS）。`syntax_check_ui` OK (8 TU、renderer.cpp 含む)。APK `BUILD SUCCESSFUL in 9m 21s`。`device: emulator` 1920x1200: Main の Eyes 行 = `Argonian`（実 ESM 確認: ENAM 0x3e91e → EYES FULL "Argonian"、正しい値）、Hair の Style = `Fins`、Hair Color = `Bright Grey`。画素差分: main_eyes 2845/49800、hair_style 1263/48140、hair_color 3696/48140。
+- **未確認**: 実機（`#355`）。HairColor の RGB 手動時 "Custom color" 分岐は未供給。
+- **次**: stage 4 マーカー（押下中のみ alpha 255、人間裁定）。push は未実施（承認待ち）。
+
 ## 2026-12-26 (35) — #8 stage 3: toggle 値テキスト（user6）＋ stage 1/2 の allowlist 修正（worktree・local・未 push）
 
 - **裁定**: `#8`（= ai-todo `#227`）の順序 3 番目（トラック → checkbox → **値テキスト** → マーカー、1 項目 1 コミット）。
