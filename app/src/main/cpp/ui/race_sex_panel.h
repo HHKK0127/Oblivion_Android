@@ -288,9 +288,22 @@ public:
         int maleHairCount = 0;
         int femaleHairCount = 0;
         int eyeCount = 0;
+        // #8 stage 3b (v677): the FULL names behind the counts, in the same
+        // playable-filtered order the ESM counts use (EYES flags&1; HAIR flags&1
+        // and, for the male list, flags&2 == 0 / for the female list flags&4 == 0).
+        // The value text (user6) of Eyes (204) / Style (214) indexes these lists.
+        std::vector<std::string> eyeNames;
+        std::vector<std::string> maleHairNames;
+        std::vector<std::string> femaleHairNames;
     };
 
     void setAvailableRaces(std::vector<RaceEntry> races);
+    // #8 stage 3b (v677): the HairColor (215) value text is the GMST colour name
+    // (sHairColor0..15, ESM values; "Custom color" when the RGB sliders are used -
+    // that branch is not supplied yet). Index = the Hair Color toggle's index.
+    void setHairColorNames(std::vector<std::string> names) {
+        hair_color_names_ = std::move(names);
+    }
     int raceCount() const { return static_cast<int>(races_.size()); }
     int selectedRaceIndex() const { return selected_race_index_; }
     void setSelectedRaceIndex(int index);  // clamped to [0, count-1]
@@ -676,6 +689,7 @@ private:
 
     // Race selection + confirm state (spec §10.2/§10.4).
     std::vector<RaceEntry> races_;
+    std::vector<std::string> hair_color_names_;  // #8 stage 3b (GMST sHairColorN)
     int selected_race_index_ = 0;
     uint32_t current_race_form_id_ = 0;
     bool confirmed_ = false;

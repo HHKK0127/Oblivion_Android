@@ -42,10 +42,35 @@ bool RaceSexPanel::toggleChecked(int id) const {
 
 std::string RaceSexPanel::toggleValueText(int id) const {
     // #8 stage 3 (v677): the value slot (user6) of a Toggle row. Race shows the
-    // selected race's FULL name; Gender shows Male/Female. The other toggles have no
-    // name supply yet, so they return "" (their value text is a later increment).
+    // selected race's FULL name; Gender shows Male/Female. Stage 3b adds the ESM
+    // name lists: Eyes (204) indexes the race's playable eyeNames, Style (214) the
+    // gender's hair names, Hair Color (215) the GMST colour names.
     if (id == RACE_TOGGLE_ID) return selectedRaceName();
     if (id == GENDER_TOGGLE_ID) return gender_female_ ? "Female" : "Male";
+    const Element* e = find_element(id);
+    if (!e || e->type != ElemType::Toggle) return std::string();
+    const int idx = e->index < 0 ? 0 : e->index;
+    if (id == HAIR_COLOR_TOGGLE_ID) {
+        return idx < static_cast<int>(hair_color_names_.size())
+                   ? hair_color_names_[static_cast<size_t>(idx)]
+                   : std::string();
+    }
+    if (selected_race_index_ < 0 ||
+        selected_race_index_ >= static_cast<int>(races_.size())) {
+        return std::string();
+    }
+    const RaceEntry& race = races_[static_cast<size_t>(selected_race_index_)];
+    if (id == EYES_TOGGLE_ID) {
+        return idx < static_cast<int>(race.eyeNames.size())
+                   ? race.eyeNames[static_cast<size_t>(idx)]
+                   : std::string();
+    }
+    if (id == STYLE_TOGGLE_ID) {
+        const std::vector<std::string>& names =
+            gender_female_ ? race.femaleHairNames : race.maleHairNames;
+        return idx < static_cast<int>(names.size()) ? names[static_cast<size_t>(idx)]
+                                                     : std::string();
+    }
     return std::string();
 }
 

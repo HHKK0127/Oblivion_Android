@@ -526,6 +526,46 @@ bool RaceSexPanelTests::runAllTests() {
                    " female=" + std::to_string(female) + " eyesEmpty=" +
                    std::to_string(eyesEmpty));
     }
+    // --- #8 stage 3b: ESM name lists behind the counts (Eyes/Style/Hair Color) ---
+    {
+        RaceSexPanel panel;
+        panel.init();  // builds the elements (204 Eyes / 214 Style / 215 Hair Color)
+        RaceSexPanel::RaceEntry e;
+        e.form_id = 0x100;
+        e.name = "Imperial";
+        e.description = "d";
+        e.eyeCount = 2;
+        e.maleHairCount = 1;
+        e.femaleHairCount = 2;
+        e.eyeNames = {"Blue", "Green"};
+        e.maleHairNames = {"Short"};
+        e.femaleHairNames = {"Long", "Ponytail"};
+        panel.setAvailableRaces({e});
+        panel.setHairColorNames({"Bright Grey", "Charcoal", "Black"});
+        panel.setSelectedRaceIndex(0);
+        panel.setToggleRange(RaceSexPanel::EYES_TOGGLE_ID, 0, 1);
+        panel.setToggleRange(RaceSexPanel::STYLE_TOGGLE_ID, 0, 0);
+        panel.setToggleRange(RaceSexPanel::HAIR_COLOR_TOGGLE_ID, 0, 2);
+        // Eyes at index 1
+        RaceSexPanel::Element* eye = panel.find_element_mutable(RaceSexPanel::EYES_TOGGLE_ID);
+        if (eye) eye->index = 1;
+        RaceSexPanel::Element* style = panel.find_element_mutable(RaceSexPanel::STYLE_TOGGLE_ID);
+        if (style) style->index = 0;
+        RaceSexPanel::Element* hc = panel.find_element_mutable(RaceSexPanel::HAIR_COLOR_TOGGLE_ID);
+        if (hc) hc->index = 2;
+        panel.setGenderFemale(false);
+        const bool eyeOk = panel.toggleValueText(RaceSexPanel::EYES_TOGGLE_ID) == "Green";
+        const bool styleMale = panel.toggleValueText(RaceSexPanel::STYLE_TOGGLE_ID) == "Short";
+        const bool hcOk = panel.toggleValueText(RaceSexPanel::HAIR_COLOR_TOGGLE_ID) == "Black";
+        panel.setGenderFemale(true);
+        if (style) style->index = 1;
+        panel.refreshIndexRanges();
+        const bool styleFemale = panel.toggleValueText(RaceSexPanel::STYLE_TOGGLE_ID) == "Ponytail";
+        record("toggleValueText: Eyes/Style/HairColor from ESM name lists",
+               eyeOk && styleMale && styleFemale && hcOk,
+               "eye=" + std::to_string(eyeOk) + " styleMale=" + std::to_string(styleMale) +
+                   " styleFemale=" + std::to_string(styleFemale) + " hc=" + std::to_string(hcOk));
+    }
 
     // --- V-631-1b: only Gender flips; the rest are index cyclers (#199) ---
     // claims.md splits the five toggles: one bool flip (210 Gender) vs four index

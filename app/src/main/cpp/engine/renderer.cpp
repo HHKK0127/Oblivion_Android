@@ -4156,7 +4156,8 @@ void Renderer::seedChargenRaces() {
     if (!assetManager || !raceSexPanel) {
         return;
     }
-    const auto& all = assetManager->getEsmManager().getAllRaces();
+    const auto& esm = assetManager->getEsmManager();
+    const auto& all = esm.getAllRaces();
     std::vector<RaceSexPanel::RaceEntry> playable;
     playable.reserve(all.size());
     for (const auto& race : all) {
@@ -4164,12 +4165,29 @@ void Renderer::seedChargenRaces() {
         // (DATA byte32 bit0, RE v369).
         if ((race.flags & 1u) == 0) continue;
         if (race.fullName.empty() && race.editorID.empty()) continue;
-        playable.push_back({race.formID,
-                            race.fullName.empty() ? race.editorID : race.fullName,
-                            race.description,
-                            static_cast<int>(race.maleHairCount),
-                            static_cast<int>(race.femaleHairCount),
-                            static_cast<int>(race.eyeCount)});
+        RaceSexPanel::RaceEntry entry;
+        entry.form_id = race.formID;
+        entry.name = race.fullName.empty() ? race.editorID : race.fullName;
+        entry.description = race.description;
+        entry.maleHairCount = static_cast<int>(race.maleHairCount);
+        entry.femaleHairCount = static_cast<int>(race.femaleHairCount);
+        entry.eyeCount = static_cast<int>(race.eyeCount);
+        // #8 stage 3b (v677): the FULL names behind the counts, in the same
+        // playable-filtered order the ESM counts use (EYES flags&1; HAIR flags&1
+        // and, per gender, not-male 0x02 / not-female 0x04). The value text
+        // (user6) of Eyes (204) / Style (214) indexes these lists.
+        for (uint32_t id : race.eyeFormIDs) {
+            const auto* eye = esm.findEyes(id);
+            if (!eye || (eye->flags & 1u) == 0) continue;
+            entry.eyeNames.push_back(eye->fullName);
+        }
+        for (uint32_t id : race.hairFormIDs) {
+            const auto* hair = esm.findHair(id);
+            if (!hair || (hair->flags & 1u) == 0) continue;
+            if ((hair->flags & 0x02u) == 0) entry.maleHairNames.push_back(hair->fullName);
+            if ((hair->flags & 0x04u) == 0) entry.femaleHairNames.push_back(hair->fullName);
+        }
+        playable.push_back(std::move(entry));
     }
     if (playable.empty()) {
         LOGE("chargen: 0 playable races seeded (ESM missing or unparsed) - "
@@ -4184,6 +4202,15 @@ void Renderer::seedChargenRaces() {
     // (game data arriving while the panel is open) drops the current selection.
     // Acceptable: the list was empty before the re-seed, so nothing is lost.
     raceSexPanel->setAvailableRaces(std::move(playable));
+    // #8 stage 3b (v677 §4): Hair Color (215) value text = the GMST colour names
+    // sHairColor0..15, which the ESM overrides (the EXE defaults are placeholders).
+    std::vector<std::string> hairColors;
+    hairColors.reserve(16);
+    for (int i = 0; i < 16; ++i) {
+        const auto* gs = esm.findGameSetting("sHairColor" + std::to_string(i));
+        hairColors.push_back(gs ? gs->stringValue : std::string());
+    }
+    raceSexPanel->setHairColorNames(std::move(hairColors));
 }
 
 // #016: the original applies the initially displayed race live when the chargen

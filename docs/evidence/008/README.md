@@ -86,3 +86,28 @@ rows_all  (x100-720, y180-480): changed(>8)=4490/186000 max=248
 未確認: Eyes(204)/Style(214)/HairColor(215) の値テキストは未供給（`toggleValueText` が "" を返す）。
 次: `ESMManager::getAllEyes()` / `getAllHairs()` の FULL 名を `seedChargenRaces()` から panel へ渡す。
 
+## stage 3b（Eyes/Style/HairColor の値テキスト供給）
+
+| ファイル | 内容 |
+|---|---|
+| `before_stage3b_main_1920x1200.png` / `after_stage3b_main_1920x1200.png` | Main ページ（Eyes 行） |
+| `before_stage3b_hair_1920x1200.png` / `after_stage3b_hair_1920x1200.png` | Hair ページ（Style / Hair Color 行） |
+
+before = stage-3 APK（md5 `7eb5032058efd230ff10367198d4db84`）、
+after = stage-3b APK（md5 `4a32dedcb61d2d5bbf796ef505823376`）。
+
+見える変化:
+- Main の Eyes 行の中央に `Argonian`（この既定 race = Argonian の ENAM 0x3e91e が指す
+  EYES レコードの FULL 名。実 ESM で確認済み）。
+- Hair ページの Style 行に `Fins`、Hair Color 行に `Bright Grey`
+  （HAIR FULL 名 / GMST `sHairColor0`）。
+
+画素差分（1920x1200、パネル内 x285-700）:
+
+```text
+main_eyes_row  (y592-712): changed(>8)=2845/49800 max=124
+hair_style_row (y292-408): changed(>8)=1263/48140 max=241
+hair_color_row (y408-524): changed(>8)=3696/48140 max=248
+```
+
+
