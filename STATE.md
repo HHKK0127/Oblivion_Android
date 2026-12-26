@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-26 (35) — #8 stage 3: toggle 値テキスト（user6）＋ stage 1/2 の allowlist 修正（worktree・local・未 push）
+
+- **裁定**: `#8`（= ai-todo `#227`）の順序 3 番目（トラック → checkbox → **値テキスト** → マーカー、1 項目 1 コミット）。
+- **実装（worktree `/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_008`・local）**:
+  - `9380813a` stage 3: Toggle 行に値テキスト widget（`MenuTextComponent`, justify center）。canon = x=parent.width/2, y=(parent.height-me.height)/2+5（v677）。`Element::value_widget` / `instantiate` 生成 / `applyLayout` 配置 / `render()` は label の後に描画。供給は `RaceSexPanel::toggleValueText(int)`（Race=選択 race の FULL 名、Gender=Male/Female、Eyes/Style/HairColor は ""）。
+  - `92012682` / `08b3bbc9`: 証跡 PNG を `scripts/data/content_guard_allowlist.tsv` へ追加（stage 1/2 の allowlist 漏れで host の content_guard が落ちていた）。
+- **検証**: host **ALL GREEN**（`RaceSexPanelTests` に `toggleValueText` の pin 追加）。`syntax_check_ui` OK (8 device-only TU)。APK `BUILD SUCCESSFUL in 8m 11s`。`device: emulator`（`emulator-5554` / 1920x1200 / 240dpi）で before/after（`docs/evidence/008/`）。Gender 行に `Male`、Race 行に `Argonian`。画素差分（パネル内）: gender 値 1620/27900 max241、race 値 2870/27900 max248。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355` の OOM）。Eyes/Style/HairColor の値テキスト（`ESMManager::getAllEyes()`/`getAllHairs()` の FULL 名を `seedChargenRaces()` から渡す後続）。HairColor の色名供給元。
+- **次**: stage 4 マーカー（押下中のみ alpha 255、人間裁定）。push は未実施（承認待ち）。
+
 ## 2026-12-26 (34) — 解析主張の JSONL 派生レイヤー（knowledge/re/claims.jsonl）
 
 - **裁定**: AGENTS.md の「解析主張の JSONL 派生レイヤー」節に従い、`tmp/re/*.md` の front-matter から派生索引 `knowledge/re/claims.jsonl` を生成する。原文は不変の正本、JSONL は再生成のみ、食い違えば原文が勝つ。
