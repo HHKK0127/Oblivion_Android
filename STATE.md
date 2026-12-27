@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-26 (37) — #8 ブランチを main master へ rebase（push 承認待ち・local）
+
+- **裁定**: `#8`（stage 1〜3b）の 7 コミットは detached HEAD で `5e55fc58` 上に積んでいたが、`origin/master` が `15219fe4` へ進み、main master が `82a27725`（JSONL + STATE 4 集）になった。push 前の一直線化として worktree を `82a27725` へ rebase する（local のみ、push なし）。
+- **反映**: worktree `/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_008` を `git rebase 82a27725`（衝突なし、7 コミット）。旧→新: `aed3c7fb`→`35ead123`（stage1）/ `095433e8`→`120db9a8`（stage2）/ `92012682`→`5bd2762a`（allowlist1）/ `9380813a`→`1aba78ae`（stage3）/ `08b3bbc9`→`c4d8ea72`（allowlist2）/ `b487ed1c`→`858b66a1`（stage3b）/ `109da789`→`7b54330e`（allowlist3）。`fe8c7492`: rebase で変わった `commit_added` を `scripts/data/content_guard_allowlist.tsv` の #8 14 行（commit_added + legacy reason）で新ハッシュへ更新。
+- **検証**: `content_guard` OK（478 rows）、`precheck` OK。rebase は履歴の再配置のみ（内容差分なし、allowlist のハッシュ列以外）。
+- **未確認**: 実機（`#355`）。push は未実施（承認待ち）。
+- **次**: push 承認 → `origin/master` へ rebase/ff → push → CI success 確認。stage 4 マーカーは人間裁定待ち。
+
 ## 2026-12-26 (36) — #8 stage 3b: Eyes/Style/HairColor の値テキスト供給（worktree・local・未 push）
 
 - **実装（worktree `/mnt/c/Users/hiroki.kogarumai/Oblivion_wt_008`・local）**:
