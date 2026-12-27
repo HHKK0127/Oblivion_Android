@@ -120,6 +120,7 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 - **新規の解析成果物は** 原文 Markdown の front-matter に `claims:` 配列を追加して 1 主張ずつに分ける（または同じスキーマの JSONL レコードを追加する）。原文になければ JSONL に事実を足さない。
 - 検証: コミット前に `python3 scripts/gen_claims_jsonl.py --check` と `python3 scripts/precheck.py` を通す。原文を直したら JSONL を再生成し、差分を確認する。
 - JSONL と原文が食い違ったら原文が勝つ。JSONL の誤りは生成し直す。原文の誤りは原文を訂正してから再生成する。
+- 信頼基底・仮定・陰性対照の運用: `docs/agent/trust_and_negative_controls.md`。
 
 ## 作業ディレクトリ（probe/抽出物・再発防止）
 
