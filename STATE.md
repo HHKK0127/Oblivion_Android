@@ -10,6 +10,8 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 - **CI**: `3fa58142` の Android CI `52121575915` / Real-data `52121575975`。**先行 `54b08cce` の CI `52120131065` は push により concurrency で cancelled**（docs のみ、実害なし）。
 - **未確認**: 実機 `G0011K0602760BPN`（`#355` OOM）。#8 stage 4 マーカー（押下中のみ alpha 255）は人間裁定待ち。
 - **触った関数**: `Renderer::seedChargenRaces`（EYES 空時の EyeDefault 供給、`RaceEntry` の hair bit3 収集）、`RaceSexPanel::toggleValueText`。`UISlider` 無変更、`UIToggle` はヘッダのコメントのみ（`ui_toggle.h` の checkbox 記述修正）。
+- 11ed3a69 の CI: 52124442715 / 52124442704 = success（pin 49 行、host ALL GREEN 確認済み）
+- (38) の未確認 2 項目は stage 3c で解消: Eyes 空は EyeDefault fallback（EYES 0x27308 / FULL "Blue"）、HairColor "Custom color" は bit3（0x8）全件 pin で実装済み。挙動は stage 3c の evidence と race_sex_panel_tests.cpp を参照
 - **次**: `#014`/`#228`/`#038` の close 裁定、`#355` のメモリ削減。
 
 ## 2026-12-27 (39) — loop-triage L1（report-only）: High Priority / Watch List 更新
