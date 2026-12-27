@@ -37,7 +37,7 @@ python3 scripts/gen_claims_jsonl.py --check
 gen_claims_jsonl: CHECK OK (.../knowledge/re/claims.jsonl, records=50818, bytes=27809249, sha256=9ee6ec683fa9e1d963a8c270eff7a9865440d13cdf31241406a0c986c70f7e88)
 ```
 
-## 未確認
+## 補足
 
-- `--out` を使わない通常の `--check` 経路は再生成同士の比較になるため、ここでは
-  `--out` に壊したコピーを渡して比較側の検出だけを確認した。
+- 通常の `--check` は `--out`（既定 `knowledge/re/claims.jsonl`）の既存バイトと再生成バイトを比較する。
+  上の陰性対照は、同じ比較経路に壊したコピーを `--out` で渡して検出を確認した。

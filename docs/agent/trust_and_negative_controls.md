@@ -33,7 +33,7 @@ RE 解析と移植で「確信」をどう積み、どこまでを確信と呼�
 ## 仮定の書き方
 
 - 実データ・バイナリ由来の事実と、推測・未確認を分ける。判定は既存の 5 段階のまま。
-  根拠の種別は front-matter の `evidence` に書く（`[確定(命令)]` / `[確定(データ)]` / `[部分確定]` / `[未確認]`）。
+  根拠の種別は front-matter の `evidence` に書く（`確定(命令)` / `確定(データ)` / `部分確定` / `未確定`。原文の表記のまま、括弧は付けない）。
 - **実機未確認は「実機未確認」と書く。** ホストテスト緑・oracle 一致は原作一致ではない
   （`docs/agent/parallel_work.md` 冒頭の注意）。
 - 新規の解析成果物は `claims:` 配列で 1 主張 = 1 検証可能文に分ける（`knowledge/README.md`）。
@@ -76,7 +76,7 @@ python3 scripts/gen_claims_jsonl.py --check --out /tmp/opencode/claims_broken.js
 
 - 既存の実例: `#236` で `shirt_gnd.nif` のコピー（`/tmp/opencode/shirt_weight_mut.nif`、リポジトリ外）の
   `NiSkinData[20]` の重み `0.556403458`（offset `0x1192` の f32）を `0.25` に書き換え、
-  `dump_rust` の出力を比較。8 行差分（削除 2 + 追加 2 の内容）で `weights_sha1` と weight 値が変化
+  `dump_rust` の出力を比較し差分が出た（`weights_sha1` と weight 値が変化）
   → `docs/evidence/236/02_skin_payload_oracle.md`
 - 測れない計測器は 0 件で緑になる。落ちることを見ていない緑は根拠にしない。
 
@@ -104,7 +104,7 @@ git diff --check
 ## 出典（rattle 側の対応箇所）
 
 - `skills/rattle/SKILL.md`: The loop（検査器の exit code で完了）、`Never guess a name: copy it`、
-  `Never get a pass by weakening a contract...`、`break the body on purpose and check that the build refuses it`
+  `Never get a pass by weakening a contract...`、`break the body on purpose and check that the build refuses it`（最後にバグを仕込む）
 - `rattle/docs/THREAT_MODEL.md`: 信頼基底・保証・仮定・既知の穴の列挙
-- `skills/rattle/references/large.md`: 主張確定 → 未検証ビルドで試験 → 素直な版 → 速い版 → 最後にバグを仕込む
+- `skills/rattle/references/large.md`: 主張確定 → 未検証ビルドで試験 → 素直な版 → 速い版
 - `antt/docs/soundness-record.md` / `antt/docs/soundness-ledger.md`: 見つかった誤りを分類して残す
