@@ -1,0 +1,12 @@
+date_utc=2026-12-27T12:33:04Z
+serial=emulator-5554
+model=sdk_gphone64_x86_64
+android=14
+abi=x86_64
+Physical size: 1920x1200
+Override size: 1280x960
+Physical density: 240
+apk_md5=fd9ecacd78f1fb8825df504b58389321
+apk_bytes=134209783
+    versionCode=1000 minSdk=25 targetSdk=34
+    versionName=0.1.0

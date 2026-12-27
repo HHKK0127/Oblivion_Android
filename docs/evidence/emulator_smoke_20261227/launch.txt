@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.example.oblivion/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.example.oblivion/.MainActivity
+TotalTime: 2511
+WaitTime: 2542
+Complete
