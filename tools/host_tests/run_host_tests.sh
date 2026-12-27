@@ -551,6 +551,7 @@ python3 scripts/test_f_data_tables.py
 # AI 読み取り用の派生索引（knowledge/<topic>/claims.jsonl）。原文 tmp/re/*.md から生成し、
 # 生成物が最新かを検査する。原文を直したら gen_claims_jsonl.py を再実行する。
 python3 scripts/gen_claims_jsonl.py --check
+python3 scripts/test_claims_jsonl.py
 echo "::endgroup::" >&2
 
 # T-7: verify original EXE / ESM / dump md5 against scripts/data/original_artifacts.tsv.

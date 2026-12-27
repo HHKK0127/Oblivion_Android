@@ -3,6 +3,7 @@
 - 実施日: 2026-12-27
 - 目的: `#28`（OBNG の `re/symbols/xobse.csv` を我々の `tmp/re/cache/named_funcs.txt` へ取り込むか）の判断材料として、現物の件数・内訳・一致率・衝突・ライセンスを読み取り専用で実測する。**取込・ファイル更新は行っていない。**
 - 対象タスク: `#358`（親: `#28`）
+- **数値の正本**: `docs/evidence/028/obng_xobse_stats.json`（`scripts/obng_xobse_stats.py` が生成。`--check` で再計算と完全一致を検査できる。下表はその JSON の抜粋）。
 
 ## 入力（実測）
 

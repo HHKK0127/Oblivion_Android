@@ -35,6 +35,8 @@ python3 scripts/query_claims.py show v1043-claim             # レコード全�
 
 ## スキーマ（固定キー 12）
 
+機械可読版: `knowledge/claims.schema.json`（JSON Schema draft 2020-12。354 側の意味論を正典案として記述）。
+
 | キー | 型 | 供給元 | 意味 |
 |---|---|---|---|
 | `id` | string | 生成器 | `claims:` 配列は `<file_id>-<n>`（n は 1 始まり）、`claim:` スカラは `<file_id>-claim` |
