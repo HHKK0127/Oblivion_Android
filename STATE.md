@@ -2,6 +2,13 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (43) — #308 §2b app 参照一致テスト（biped_slots / FaceGen ラベル）
+
+- **裁定**: §2b「app/ 参照（item_factory ビット / EquipSlot 並び / anim グループ表 / FaceGen ラベル、enum は残し一致テスト）」の残りは、app 側の enum / 表を変えず `docs/data/*.tsv` と突合する純ロジックのホストテストで閉じる。Panel レーンの `race_sex_panel*` は編集しない（新規 suite `AppRefConsistencyTests`）。
+- **実装**: `app/src/main/cpp/tests/app_ref_consistency_tests.{h,cpp}` を新設し、`biped_slots.tsv`（16 行の slot/name/bmdt_bit/body_local_index と `EquipSlot::Head`..`Tail` の列挙子名・順序・`armorBipedToSlot(1<<slot)`）と `facegen_sliders.tsv`（90 slider の builder 順・pane_slot/pane_name・selector/control_index と `chargenSliderBindings()`・non_morph ラベルと `RaceSexPanel`）を突合。`host_runner_main.cpp` / `run_host_tests.sh` に suite 登録、`docs/data/README.md` に一致テスト索引（`anim_groups.tsv` は既存 `S2_TableMatchesCanonicalTsv`）。
+- **検証**: verifier 1 回目 REJECT の 2 点（EquipSlot 比較が `static_cast<EquipSlot>(slot)` で同値 / `pane_slot` 未検査）を修正。host **ALL GREEN 72 suites**（`HOST_ARTIFACTS_DIR=/tmp/opencode/host_art_308c`、`OBLIVION_HOST_JOBS=8`）。`AppRefConsistencyTests: Total 2 | Pass 2 | Fail 0`。陰性対照 3 種（`biped_slots.tsv` slot 2 name 改変 → row 2 mismatch / `facegen_sliders.tsv` slider 0 label 改変 → row 0 mismatch / slider 6 pane_slot `0x58`→`0x59` → row 6 mismatch）とも `HOST RUNNER: FAILED (1 suite(s) failed)`、改変後はバックアップから復元。`precheck` OK（WARN 0）。証跡 `docs/evidence/308/g_app_refs.log`。
+- **未確認**: 実機不要（値表突合）。#308 残点の v1014 抽出ノイズ 5 規則適用・未収載 7 件の claim 追加は未適用のまま。
+- **次**: #308 の完了条件確認（残点の扱いを裁定）→ 必要なら v1014 規則の適用と claim 追加。Xiaomi 実機は MIUI の「USB経由でインストール」「USBデバッグ（セキュリティ設定）」待ち（`INSTALL_FAILED_USER_RESTRICTED`）。
 ## 2026-12-28 (42) — loop-triage L1（report-only）: PR #9 merge 後の High Priority / Watch List 更新
 
 - **裁定**: L1 report-only（week 1 自動修正なし）。PR #9 の merge とブランチ/worktree 整理を反映し、`## High Priority` / `## Watch List` を現況へ差し替える。コード変更なし。

@@ -27,6 +27,7 @@
 #include "tests/book_image_cache_tests.h"
 #include "tests/facegen_sidecar_tests.h"
 #include "tests/armor_biped_tests.h"
+#include "tests/app_ref_consistency_tests.h"
 #include "tests/armo_subrecords_tests.h"
 #include "tests/asset_priority_bsa_tests.h"
 #include "tests/mesh_builder_tests.h"
@@ -470,6 +471,12 @@ int main() {
             ArmorBipedTests t;
             const bool ok = t.runAllTests();
             runSuite("ArmorBipedTests", ok, t.getSummary(), failed);
+        }
+        {
+            // #308 §2b: app enums/tables vs docs/data canonical TSVs.
+            AppRefConsistencyTests t;
+            const bool ok = t.runAllTests();
+            runSuite("AppRefConsistencyTests", ok, t.getSummary(), failed);
         }
 
         {

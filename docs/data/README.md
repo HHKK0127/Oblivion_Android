@@ -74,3 +74,15 @@
 
 - `00023777` は ESM 上 `CELL`（CellChild GRUP label `0x00023777` の疑似 persistent cell、配下に persistent ACHR 224 体）。個々の persistent ACHR は `role` に従い ACHR 行で登録する。
 - `role=test_subject` は現行の有効な被験体（VajhiraRef / HuntingTailRef と各 base NPC_）、`reference` は旧候補・参照先・BOOK/CELL/M'aiq などの検証参照。
+
+## app 参照の一致テスト（#308 §2b）
+
+B 系値表のうち app が参照する 3 本は、enum / 表を app 側に残したまま、ホストテストが `docs/data/*.tsv` を実行時に読み、app の値と一致することを検証する。テストは repo root を cwd にして実行する（`tools/host_tests/run_host_tests.sh` は `cd` 後に実行する）。TSV の行順・名前・ビットを変えると対応テストが落ちる。
+
+| TSV | 一致テスト（`app/src/main/cpp/tests/`） | 突合内容 |
+|---|---|---|
+| `biped_slots.tsv` | `app_ref_consistency_tests.cpp`「biped_slots.tsv matches EquipSlot enum order and BMDT bits」 | 16 行の `slot` / `name` / `bmdt_bit` / `body_local_index` と `EquipSlot` 列挙順、`armorBipedToSlot(1<<slot)` |
+| `anim_groups.tsv` | `animation_s234_tests.cpp` `S2_TableMatchesCanonicalTsv` | 43 行の `name` / `action_class` / `slot_index` / `category` / `note0..4` と `animGroupTable()` |
+| `facegen_sliders.tsv` | `app_ref_consistency_tests.cpp`「facegen_sliders.tsv matches 90 slider bindings/panes/labels」 | 90 slider の builder 順、`pane_slot` / `pane_name`、`selector` / `control_index`（`chargenSliderBindings()`）、`non_morph` のラベル |
+
+`item_factory` の BMDT ビットは `armorBipedToSlot` 経由なので `biped_slots.tsv` テストが同じマッピングを守る。

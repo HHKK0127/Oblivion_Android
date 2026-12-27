@@ -289,6 +289,7 @@ SOURCES=(
   app/src/main/cpp/tests/dds_decode_tests.cpp
   app/src/main/cpp/tests/book_image_cache_tests.cpp
   app/src/main/cpp/tests/armor_biped_tests.cpp
+  app/src/main/cpp/tests/app_ref_consistency_tests.cpp
   app/src/main/cpp/tests/armo_subrecords_tests.cpp
   app/src/main/cpp/tests/asset_priority_bsa_tests.cpp
   app/src/main/cpp/tests/facegen_sidecar_tests.cpp

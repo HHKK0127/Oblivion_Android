@@ -1,0 +1,97 @@
+# g_app_refs.log — G #308 §2b app 参照一致テスト（biped_slots / FaceGen ラベル）
+
+- 実施日: 2026-12-28
+- 基準 commit: `88104659`（`origin/master`）＋本 commit
+- 目的: §2b「app/ 参照（item_factory ビット / EquipSlot 並び / anim グループ表 / FaceGen ラベル、enum は残し一致テスト）」のうち、app 側に enum / 表を残したまま `docs/data/*.tsv` と一致することを検証するホストテストを追加する。
+- 新規 suite `AppRefConsistencyTests` を追加（Panel レーンの `race_sex_panel*` は編集しない）。`anim_groups.tsv` は既存の `AnimationS234Tests` `S2_TableMatchesCanonicalTsv` が 43 行を突合しており、本 run でも PASS。
+- `item_factory` の BMDT ビットは `armorBipedToSlot`（`inventory/armor_biped.h`）経由なので、`biped_slots.tsv` 一致テストが同じマッピングを守る。
+- verifier 1 回目の指摘（EquipSlot 並びが `static_cast<EquipSlot>(slot)` との同値比較でトートロジー / `facegen_sliders.tsv` の `pane_slot` 未検査）を修正済み: `EquipSlot::Head`..`Tail` の列挙子を名前付きで参照する `kSlots[16]` と、`pane_slot == 0x40 + page_slot * 4` の検査を追加。
+
+## 1. 変更ファイル
+
+| ファイル | 内容 |
+|---|---|
+| `app/src/main/cpp/tests/app_ref_consistency_tests.h` | 新規 suite の宣言 |
+| `app/src/main/cpp/tests/app_ref_consistency_tests.cpp` | 2 テスト: `biped_slots.tsv matches EquipSlot enum order and BMDT bits` / `facegen_sliders.tsv matches 90 slider bindings/panes/labels` |
+| `tools/host_tests/host_runner_main.cpp` | `AppRefConsistencyTests` を suite 登録 |
+| `tools/host_tests/run_host_tests.sh` | `app_ref_consistency_tests.cpp` を SOURCES へ追加 |
+| `docs/data/README.md` | 「app 参照の一致テスト（#308 §2b）」節で 3 表と対応テストを索引化 |
+
+```
+sha256:
+6c0101f88ef89147672e01f8dc6b7432bdc8d1000bc2fffef4bb6163efc04a67  app/src/main/cpp/tests/app_ref_consistency_tests.cpp
+c25728b38213160a9dfd44bd50db95aeacb74eeea4d9a77d372cd543cdc1ca2a  app/src/main/cpp/tests/app_ref_consistency_tests.h
+3a7be657747f14b710d2c938b0a574eaf435a0ffa174588c02f9c5d5b69857d4  tools/host_tests/host_runner_main.cpp
+2592e025606ebfde5ab5d3726cb92246eeee56446b56338cb5330dc4421f0559  tools/host_tests/run_host_tests.sh
+2776a728f0d78ae57901416e1d5bdb04bdab8f1475555edc6cb9195856890893  docs/data/README.md
+```
+
+## 2. 正例（ホストテスト全体）
+
+```
+$ cd <worktree 308-app-refs>
+$ OBLIVION_RUST_DIR=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android/rust \
+  OBLIVION_RUST_SKIP_BUILD=1 HOST_ARTIFACTS_DIR=/tmp/opencode/host_art_308c \
+  OBLIVION_HOST_JOBS=8 bash tools/host_tests/run_host_tests.sh
+EXIT=0
+=== HOST RUNNER: ALL GREEN (0 suite(s) failed, 0 suite(s) inconclusive) ===
+```
+
+- ログ: `/tmp/opencode/host_art_308c/host_logs/host_tests-20261228-055927-566495.log`
+- PASS suite 数: `72`（追加前 71 + 新規 1）、FAILED/INCONCLUSIVE: `0`
+- 追加 suite:
+  - `--- SUITE: AppRefConsistencyTests ---`
+  - `AppRefConsistency Test Results` / `Total: 2 | Pass: 2 | Fail: 0`
+  - `--- SUITE RESULT: AppRefConsistencyTests PASSED ---`
+- 既存 anim 一致: `[PASS] S2_TableMatchesCanonicalTsv (0.42 ms) 43 rows equal docs/data/anim_groups.tsv`
+
+## 3. 陰性対照（docs/data を一時改変し、同じホストテストバイナリで実行）
+
+### 3.1 biped_slots.tsv 改変（slot 2 の name `UpperBody` → `UpperBodyX`）
+
+```
+[AppRefConsistencyTests] 1/2 passed
+
+--- SUITE: AppRefConsistencyTests ---
+AppRefConsistency Test Results
+Total: 2 | Pass: 1 | Fail: 1
+FAILED: biped_slots.tsv matches EquipSlot enum order and BMDT bits (row 2 mismatch)
+--- SUITE RESULT: AppRefConsistencyTests FAILED ---
+=== HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive) ===
+```
+
+### 3.2 facegen_sliders.tsv 改変（slider 0 の label `Age` → `AgeX`）
+
+```
+[AppRefConsistencyTests] 1/2 passed
+
+--- SUITE: AppRefConsistencyTests ---
+AppRefConsistency Test Results
+Total: 2 | Pass: 1 | Fail: 1
+FAILED: facegen_sliders.tsv matches 90 slider bindings/panes/labels (row 0 mismatch)
+--- SUITE RESULT: AppRefConsistencyTests FAILED ---
+=== HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive) ===
+```
+
+### 3.3 facegen_sliders.tsv 改変（slider 6 の `pane_slot` `0x58` → `0x59`）
+
+```
+[AppRefConsistencyTests] 1/2 passed
+
+--- SUITE: AppRefConsistencyTests ---
+AppRefConsistency Test Results
+Total: 2 | Pass: 1 | Fail: 1
+FAILED: facegen_sliders.tsv matches 90 slider bindings/panes/labels (row 6 mismatch)
+--- SUITE RESULT: AppRefConsistencyTests FAILED ---
+=== HOST RUNNER: FAILED (1 suite(s) failed, 0 suite(s) inconclusive) ===
+```
+
+- 3 陰性対照とも、落ちた suite は `AppRefConsistencyTests` の 1 suite のみ。実行後に TSV をバックアップから復元し、`git status --short` に TSV 差分なし。
+- ログ: `/tmp/opencode/neg_biped3.log` / `/tmp/opencode/neg_facegen3_label.log` / `/tmp/opencode/neg_facegen3_pane.log`
+- EquipSlot の値・順序を入れ替えた場合の検出は、名前付き列挙子 `kSlots[slot].slot` の `static_cast<uint32_t>(...) != slot` 比較で行う（enum を書き換えるとコンパイル済みテストが FAIL する。この改変はヘッダ広域再コンパイルになるため実行陰性対照は省略）。
+- `python3 scripts/precheck.py <変更ファイル>` → `precheck: OK`（WARN 0）。
+
+## 4. 未確認・残点
+
+- 実機/エミュレータでの表示確認は不要（値表突合のホストテストのみ）。UI の見た目は #8 / #38 側の証跡を参照。
+- `#308` の残点（`v1014_extract_rules.md` の抽出ノイズ 5 規則の適用、未収載 7 件の claim 追加）は本作業では未適用のまま（E 監査は既存 `test_code_ref_audit.py` が PASS）。
