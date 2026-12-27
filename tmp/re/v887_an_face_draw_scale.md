@@ -526,3 +526,13 @@ run ごと:
   (b) ページ矩形での切り取りの有無（見た目の重なり）。→ (a) は #RE で起票する。
 - v886 の F9 の 3 = Tahoma_Bold_Small は本レーンの命令でも矛盾しない
   （face 3 だけ +6 の補正が入る経路がある）。
+
+## 追記（2026-12-24, v1038 / #270）
+
+- 上記「`F-0x58` を書く命令がこの関数内に 0 個」は S 基準のオフセット取り違え。
+  `0x576CEA: mov [esp+0x48],ebx`（5 push 後 esp=S-0x14 → S+0x34 = 構造体+8 = `F-0x58`）が書く。
+  ebx は `0x576C70: mov ebx,[esp+0x28]` の行 z（`0x576C62 fisub` で (line+0x18)+(line+0x20) を減算、
+  初期値 `0x576BDC` ← ds:0xB3F9B0=0）。詳細 `tmp/re/v1038_book_lineheight_and_z.md`。`[確定(命令)]`
+- 上記「32 の消費命令は未確認」は、`BookMenu` root `user7`(0xFB5)=32 の XML consumer 0 / BookMenu C++ consumer 0
+  で確定（`0x595DA0` の 0xFB5 読みは bar `[esi+0x28]` の user7）。実経路は `0xB12E08[font]=35` + glyph 実寸。
+  `[確定(命令)(negative)]`＋`[確定(XML)]`（v1038 §1）。

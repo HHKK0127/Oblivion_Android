@@ -1,0 +1,205 @@
+{
+  "inputs": {
+    "named_funcs_sha256": "2313708b915fcc6e33098a732f13b35501501c3235c86d1f9c4d6cee99eddf27",
+    "obng_csv_sha256": "441929d97b31d57f57a6559cca2161b300c1fa3f7e7961eef1e45afe49766999",
+    "vtable_index_sha256": "53942729ee50a3572450a703c952e0d1ec313e62a68d52d262e4f0dd98c9e7c4"
+  },
+  "match": {
+    "by_kind_rows": {
+      "code_ref": 1,
+      "function": 227,
+      "hook_site": 10
+    },
+    "by_kind_unique": {
+      "code_ref": 1,
+      "function": 212,
+      "hook_site": 10
+    },
+    "coverage_named_funcs_pct": 1.01,
+    "coverage_obng_unique_pct": 11.06,
+    "existing_nonfun_conflicts": [
+      {
+        "address": "0x00588890",
+        "confidence": "inferred",
+        "existing": "thunk_FUN_00584980",
+        "kind": "function",
+        "name": "InterfaceManager::GetDepth"
+      },
+      {
+        "address": "0x00748100",
+        "confidence": "named",
+        "existing": "thunk_FUN_00748110",
+        "kind": "function",
+        "name": "kLoadFile_CallAddr"
+      }
+    ],
+    "function_rows": 227,
+    "function_unique": 212,
+    "function_unique_both": 2,
+    "function_unique_inferred": 93,
+    "function_unique_named": 121,
+    "rows": 238,
+    "unique_addresses": 219,
+    "unmatched_function_unique": 18,
+    "unmatched_functions": [
+      {
+        "address": "0x00401AA7",
+        "confidence": "named",
+        "name": "kMemoryHeap_Allocate_Addr",
+        "source": "obse/obse/Hooks_Memory.cpp:30"
+      },
+      {
+        "address": "0x00401D46",
+        "confidence": "named",
+        "name": "kMemoryHeap_Free_Addr",
+        "source": "obse/obse/Hooks_Memory.cpp:31"
+      },
+      {
+        "address": "0x0042BD20",
+        "confidence": "named",
+        "name": "BSAEntry::Constructor",
+        "source": "obse/obse/GameData.h:117"
+      },
+      {
+        "address": "0x004447F0",
+        "confidence": "named",
+        "name": "ToggleGlobalCollision",
+        "source": "obse/obse/Commands_Game.cpp:326"
+      },
+      {
+        "address": "0x004FBB30",
+        "confidence": "named",
+        "name": "DisableRef",
+        "source": "obse/obse/GameObjects.cpp:365"
+      },
+      {
+        "address": "0x005003E0",
+        "confidence": "named",
+        "name": "ShowMessageBox_Callback",
+        "source": "obse/obse/GameAPI.cpp:116"
+      },
+      {
+        "address": "0x0051757B",
+        "confidence": "named",
+        "name": "kScriptRunner_CommandResult",
+        "source": "obse/obse/Hooks_Script.cpp:43"
+      },
+      {
+        "address": "0x00578DC0",
+        "confidence": "named",
+        "name": "MissingContentCallback",
+        "source": "obse/obse/Commands_Menu.cpp:27"
+      },
+      {
+        "address": "0x00579B9B",
+        "confidence": "named",
+        "name": "Console_Print",
+        "source": "obse/obse/GameAPI.cpp:107"
+      },
+      {
+        "address": "0x0057C200",
+        "confidence": "inferred",
+        "name": "InterfaceManager::ToggleDebugText",
+        "source": "obse/obse/GameAPI.cpp:1446"
+      },
+      {
+        "address": "0x00597B10",
+        "confidence": "named",
+        "name": "ContainerMenuCallback",
+        "source": "obse/obse/Commands_Menu.cpp:22"
+      },
+      {
+        "address": "0x005AE190",
+        "confidence": "named",
+        "name": "LoadGameCallback",
+        "source": "obse/obse/Commands_Menu.cpp:26"
+      },
+      {
+        "address": "0x005D3390",
+        "confidence": "named",
+        "name": "OverwriteSaveGameCallback",
+        "source": "obse/obse/Commands_Menu.cpp:25"
+      },
+      {
+        "address": "0x005D9730",
+        "confidence": "named",
+        "name": "SpellPurchaseCallback",
+        "source": "obse/obse/Commands_Menu.cpp:23"
+      },
+      {
+        "address": "0x005E0E30",
+        "confidence": "inferred",
+        "name": "Actor::IsAlerted",
+        "source": "obse/obse/GameObjects.cpp:582"
+      },
+      {
+        "address": "0x00666890",
+        "confidence": "named",
+        "name": "PoisonConfirmCallback",
+        "source": "obse/obse/Commands_Menu.cpp:24"
+      },
+      {
+        "address": "0x0066B120",
+        "confidence": "named",
+        "name": "EventManager::s_PlayerCharacter_SetVampireHasFed_OriginalFn",
+        "source": "obse/obse/EventManager.cpp:162"
+      },
+      {
+        "address": "0x00B33800",
+        "confidence": "named",
+        "name": "BSExtraDataSection",
+        "source": "obse/obse/GameBSExtraData.cpp:5"
+      }
+    ]
+  },
+  "named_funcs": {
+    "non_fun_names": 767,
+    "rows": 21597
+  },
+  "obng": {
+    "confidence_rows": {
+      "inferred": 202,
+      "named": 1802
+    },
+    "conflict1_rows": 46,
+    "conflict1_rows_by_kind": {
+      "function": 34,
+      "global": 5,
+      "hook_site": 7
+    },
+    "duplicate_addresses": 22,
+    "duplicate_extra_rows": 24,
+    "kinds_rows": {
+      "code_ref": 88,
+      "function": 245,
+      "global": 77,
+      "hook_site": 162,
+      "ni_rtti": 404,
+      "rtti_type_descriptor": 999,
+      "vtable": 29
+    },
+    "kinds_unique_addresses": {
+      "code_ref": 88,
+      "function": 230,
+      "global": 75,
+      "hook_site": 160,
+      "ni_rtti": 404,
+      "rtti_type_descriptor": 999,
+      "vtable": 29
+    },
+    "rows": 2004,
+    "unique_addresses": 1980,
+    "unique_names": 2004,
+    "xobse_commits": [
+      "5ad9b4a287a27801e6d01f22769e84d851509595"
+    ]
+  },
+  "vtable_index": {
+    "ni_rtti_match": 0,
+    "rows": 1715,
+    "rtti_type_descriptor_match": 952,
+    "rtti_type_descriptor_total": 999,
+    "vtable_match": 29,
+    "vtable_total": 29
+  }
+}

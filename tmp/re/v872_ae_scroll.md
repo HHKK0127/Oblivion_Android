@@ -572,3 +572,8 @@ grep -c "push   0xfe1" objdump_text.txt -> 11
 1. `0x58BEE0`（評価器）の参照走査を実測し、「`clicked` 1.0 書き込み → `_value_scrolled_to` 再評価」の到達を確認する（本レーン最大の残点）。
 2. `&generic;`(-1) のタイル生成時に id を採番するコードがあるか（`SetFloat(0xFA8)` の writer を `0xFA8` 直後が `0xFFFFFFFF` 比較の site で洗う）。
 3. `0x5934F0` の番兵値 `0xA6B1F0` と `_value_scrolled_to` の `<add me().user9>` の相互作用を、`0x58CA00` の同値 skip 条件と合わせて机上検算する。
+
+## 追記（2026-12-24, v1039 / #256）
+
+- `0x5934F0` / `0x5935C0` のクラスは **AlchemyMenu**（vtable `0xA6B1B4`、COL `0xAC1E34` → TD `0xB13E28` = `.?AVAlchemyMenu@@`）。`0x5934F0` = slot8 `+0x20`（`0xA6B1D4`、msg 0xC drag）、`0x5935C0` = slot10 `+0x28`（`0xA6B1DC`）。上記「`0xA6B1C0` は関数ポインタ表・クラス不明」はオフセットずれ（`0xA6B1C0` は slot3 = `0x595080`、`0xA6B1BC` は slot2 stub `0x60CF60`）。`[確定(命令)]`
+- clicked pulse の評価順は `SetFloat` 内 `0x58CA40 call 0x58BEE0(1)` の同期呼び出しで確定（1.0 書込で Δ 1 回、直後の 0.0 書込は Δ=0）。評価器は `0x58BF74 fld [esi+4]` で現在値を acc 初期値にする（v1039 §1-a）。

@@ -194,3 +194,9 @@ canon 訂正要否: `docs/chargen_ui_spec.md:546-547` の
 - `0x5C6390` の section global（`0xB39000`）名を ctor/初期化側で解決。
 - `visible` 極性（`<eq>`→1.0 と表示 2.0 の食い違い）を fade `0x57EA20`／hit-test `0x581390` で再確認。
 - MapMenu の `[+0x5c]`/`[+0x4c]` 表示タイルを builder（`0x5C5xxx`）で同定。
+
+## 追記（2026-12-24, v1039 / #256）
+
+- MapMenu `[+0x5c]` = `map_world_icon_paper`（id 42、`map_menu.xml:165-166`）、`[+0x4c]` = `map_focusBox`（id 23、`:156-158`）。SetElement `0x5B6670` の byte/jump table（`0x5B67AC`/`0x5B6758`）で id42→+0x5c（case `0x5B6710`）、id23→+0x4c（case `0x5B66E8`）。
+- pane.listindex(`0xFAA`):=childcount-1 は RaceSex XML/C++ に consumer 0（pane template は listindex 非参照、RaceSex C++ の GetFloat(0xFAA) 0 site）。
+- `visible` 極性は **1.0(`&false;`)=非表示 / 2.0(`&true;`)=表示**（`0x579172` は 0xFA1 が `[0xA2F948]=1.0f` に等しければ 0、他は 1。比較演算子は真=2/偽=1）。上記 §未確認の「成立=1.0」は逆。`[確定(命令)]`

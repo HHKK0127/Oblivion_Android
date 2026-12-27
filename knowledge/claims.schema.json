@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oblivion_Android derived RE claim record",
+  "description": "Canonical proposal for one line of knowledge/<topic>/claims.jsonl. The canonical source is tmp/re/*.md; this JSONL is a derived index.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source_file",
+    "source_line",
+    "source_kind",
+    "status",
+    "statement",
+    "targets",
+    "certainty",
+    "kind",
+    "title",
+    "tickets",
+    "created"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+      "description": "<file_id>-<n> for claims_array elements, <file_id>-claim for legacy scalar claims."
+    },
+    "source_file": {
+      "type": "string",
+      "pattern": "^tmp/re/[^\\s]+\\.md$",
+      "description": "Repository-relative Markdown source path."
+    },
+    "source_line": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based line of the claims element or scalar claim in the source file."
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": ["claims_array", "claim_scalar"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["confirmed", "hypothesis", "refuted"],
+      "description": "Claim-level status copied from the source front-matter."
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Claim text from the source; whitespace is folded to one line."
+    },
+    "targets": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Addresses or identifiers. '-' and 'none' normalize to an empty array."
+    },
+    "certainty": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Evidence tokens from the source front-matter evidence field (e.g. 確定(命令))."
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Document-level kind from the source front-matter (e.g. 確定, 裁定, 推測, 記録, 部分確定, legacy, hub)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tickets": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^#[0-9]+$"},
+      "description": "Unique #NNN tokens found in the title and statement (first-appearance order)."
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Creation date from the source front-matter."
+    }
+  }
+}

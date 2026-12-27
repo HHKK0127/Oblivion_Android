@@ -419,6 +419,10 @@ static void check_skin_and_collision_abi(void)
         CHECK(nif_parse_skin_data_at(handle, 0, NULL) ==
               NIF_ERROR_INVALID_ARGUMENT);
         CHECK(nif_parse_skin_data_at(handle, 0, &data) == NIF_ERROR_NO_BLOCK);
+        CHECK(nif_parse_skin_partition_at(handle, 0, NULL) ==
+              NIF_ERROR_INVALID_ARGUMENT);
+        CHECK(nif_parse_skin_partition_at(handle, 0, &partition) ==
+              NIF_ERROR_NO_BLOCK);
     }
 
     /* A collision string before any collision parse is a no-block; an unknown

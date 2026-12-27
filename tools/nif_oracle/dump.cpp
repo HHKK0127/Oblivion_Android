@@ -115,6 +115,203 @@ void print_tri_strips_data(uint32_t index, const NIFTriStripsData& data) {
                     data.stripPoints.size() * sizeof(uint16_t)).c_str());
 }
 
+// #236: skinning blocks. The block-table references are printed as an index
+// plus the type it resolves to (0xFFFFFFFF -> none); the arrays are bounded
+// with first/last windows plus a SHA-1 over the canonical little-endian bytes
+// so a value change in the middle of a weight/indices stream still shows up.
+std::string describe_block_ref(const NIFParser& parser, uint32_t index) {
+    if (index == 0xFFFFFFFFu) return "none";
+    const std::string type = parser.getBlockTypeName(index);
+    char buf[64];
+    snprintf(buf, sizeof(buf), "%u(%s)", index,
+             type.empty() ? "?" : type.c_str());
+    return buf;
+}
+
+void append_u16_le(std::vector<unsigned char>& out, uint16_t value) {
+    out.push_back(static_cast<unsigned char>(value & 0xFF));
+    out.push_back(static_cast<unsigned char>((value >> 8) & 0xFF));
+}
+
+void append_u32_le(std::vector<unsigned char>& out, uint32_t value) {
+    for (int i = 0; i < 4; ++i) {
+        out.push_back(static_cast<unsigned char>((value >> (i * 8)) & 0xFF));
+    }
+}
+
+void append_f32_le(std::vector<unsigned char>& out, float value) {
+    uint32_t bits = 0;
+    memcpy(&bits, &value, sizeof(bits));
+    append_u32_le(out, bits);
+}
+
+void print_skin_instance(const NIFParser& parser, uint32_t block,
+                         const NIFSkinInstance& skin) {
+    printf("skininst[%u] data=%s partition=%s skeleton=%s bones=%zu\n", block,
+           describe_block_ref(parser, skin.skinDataIndex).c_str(),
+           describe_block_ref(parser, skin.skinPartitionIndex).c_str(),
+           describe_block_ref(parser, skin.skeletonRootIndex).c_str(),
+           skin.boneNodeIndices.size());
+    const size_t LIMIT = 16;
+    const size_t WINDOW = 64;
+    const size_t n = skin.boneNodeIndices.size();
+    auto emit = [&](size_t begin, size_t end) {
+        for (size_t k = begin; k < end; ++k) {
+            printf("  skininst_bone[%u][%zu]=%s\n", block, k,
+                   describe_block_ref(parser, skin.boneNodeIndices[k]).c_str());
+        }
+    };
+    if (n <= WINDOW) {
+        emit(0, n);
+    } else {
+        emit(0, LIMIT);
+        printf("  skininst_bones_middle=%zu\n", n - 2 * LIMIT);
+        emit(n - LIMIT, n);
+        std::vector<unsigned char> bytes;
+        bytes.reserve(n * 4);
+        for (uint32_t index : skin.boneNodeIndices) append_u32_le(bytes, index);
+        printf("  skininst_bones_sha1=%s\n",
+               sha1_hex(bytes.data(), bytes.size()).c_str());
+    }
+}
+
+void print_skin_data(uint32_t block, const NIFSkinData& data) {
+    printf("skindata[%u] root_rotation=", block);
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            printf("%.9g ", data.rootRotation.m[i][j]);
+        }
+    }
+    printf("root_translation=%.9g %.9g %.9g root_scale=%.9g bones=%u\n",
+           data.rootTranslation.x, data.rootTranslation.y, data.rootTranslation.z,
+           data.rootScale, data.numBones);
+    for (size_t b = 0; b < data.boneData.size(); ++b) {
+        const NIFBoneData& bone = data.boneData[b];
+        std::vector<unsigned char> bytes;
+        bytes.reserve(bone.vertexWeights.size() * 6);
+        for (const NIFVertexWeight& w : bone.vertexWeights) {
+            append_u16_le(bytes, w.vertexIndex);
+            append_f32_le(bytes, w.weight);
+        }
+        printf("  skindata_bone[%u][%zu] rotation=", block, b);
+        for (int i = 0; i < 3; ++i) {
+            for (int j = 0; j < 3; ++j) {
+                printf("%.9g ", bone.skinTransform.rotation.m[i][j]);
+            }
+        }
+        printf("translation=%.9g %.9g %.9g scale=%.9g weights=%zu weights_sha1=%s\n",
+               bone.skinTransform.translation.x, bone.skinTransform.translation.y,
+               bone.skinTransform.translation.z, bone.skinTransform.scale,
+               bone.vertexWeights.size(),
+               sha1_hex(bytes.data(), bytes.size()).c_str());
+        const size_t LIMIT = 8;
+        const size_t n = bone.vertexWeights.size();
+        auto emit = [&](size_t begin, size_t end) {
+            for (size_t k = begin; k < end; ++k) {
+                const NIFVertexWeight& w = bone.vertexWeights[k];
+                printf("    skindata_weight[%u][%zu][%zu]=%u %.9g\n", block, b, k,
+                       static_cast<unsigned>(w.vertexIndex), w.weight);
+            }
+        };
+        if (n <= 2 * LIMIT) {
+            emit(0, n);
+        } else {
+            emit(0, LIMIT);
+            printf("    skindata_weights_middle[%u][%zu]=%zu\n", block, b,
+                   n - 2 * LIMIT);
+            emit(n - LIMIT, n);
+        }
+    }
+}
+
+void print_skin_partition(uint32_t block, const NIFSkinPartition& partition) {
+    printf("skinpart[%u] partitions=%zu max_bones_per_partition=%u max_bones_per_vertex=%u\n",
+           block, partition.partitions.size(), partition.maxBonesPerPartition,
+           partition.maxBonesPerVertex);
+    for (size_t p = 0; p < partition.partitions.size(); ++p) {
+        const NIFSkinPartition::Partition& part = partition.partitions[p];
+        printf("  skinpart_entry[%u][%zu] vertices=%u triangles=%u palette=%zu packed=%zu indices=%zu\n",
+               block, p, part.numVertices, part.numTriangles,
+               part.bonePalette.bones.size(), part.packedWeights.size(),
+               part.indices.size());
+
+        const size_t LIMIT = 16;
+        const size_t WINDOW = 64;
+        {
+            const auto& bones = part.bonePalette.bones;
+            const size_t n = bones.size();
+            auto emit = [&](size_t begin, size_t end) {
+                for (size_t k = begin; k < end; ++k) {
+                    printf("    skinpart_palette[%u][%zu][%zu]=%u\n", block, p, k,
+                           static_cast<unsigned>(bones[k]));
+                }
+            };
+            if (n <= WINDOW) {
+                emit(0, n);
+            } else {
+                emit(0, LIMIT);
+                printf("    skinpart_palette_middle[%u][%zu]=%zu\n", block, p,
+                       n - 2 * LIMIT);
+                emit(n - LIMIT, n);
+            }
+        }
+        {
+            const auto& weights = part.packedWeights;
+            std::vector<unsigned char> bytes;
+            bytes.reserve(weights.size() * 24);
+            for (const GPUVertexWeight& w : weights) {
+                for (int k = 0; k < 4; ++k) append_u16_le(bytes, w.boneIndices[k]);
+                for (int k = 0; k < 4; ++k) append_f32_le(bytes, w.weights[k]);
+            }
+            printf("    skinpart_packed_sha1[%u][%zu]=%s\n", block, p,
+                   sha1_hex(bytes.data(), bytes.size()).c_str());
+            const size_t n = weights.size();
+            auto emit = [&](size_t begin, size_t end) {
+                for (size_t k = begin; k < end; ++k) {
+                    const GPUVertexWeight& w = weights[k];
+                    printf("    skinpart_packed[%u][%zu][%zu]=%u %u %u %u %.9g %.9g %.9g %.9g\n",
+                           block, p, k, static_cast<unsigned>(w.boneIndices[0]),
+                           static_cast<unsigned>(w.boneIndices[1]),
+                           static_cast<unsigned>(w.boneIndices[2]),
+                           static_cast<unsigned>(w.boneIndices[3]),
+                           w.weights[0], w.weights[1], w.weights[2], w.weights[3]);
+                }
+            };
+            if (n <= 2 * LIMIT) {
+                emit(0, n);
+            } else {
+                emit(0, LIMIT);
+                printf("    skinpart_packed_middle[%u][%zu]=%zu\n", block, p,
+                       n - 2 * LIMIT);
+                emit(n - LIMIT, n);
+            }
+        }
+        {
+            const auto& indices = part.indices;
+            std::vector<unsigned char> bytes;
+            bytes.reserve(indices.size() * 2);
+            for (uint16_t index : indices) append_u16_le(bytes, index);
+            printf("    skinpart_indices_sha1[%u][%zu]=%s\n", block, p,
+                   sha1_hex(bytes.data(), bytes.size()).c_str());
+            const size_t n = indices.size();
+            auto emit = [&](size_t begin, size_t end) {
+                for (size_t k = begin; k < end; ++k) {
+                    printf("    skinpart_index[%u][%zu][%zu]=%u\n", block, p, k,
+                           static_cast<unsigned>(indices[k]));
+                }
+            };
+            if (n <= 2 * LIMIT) {
+                emit(0, n);
+            } else {
+                emit(0, LIMIT);
+                printf("    skinpart_indices_middle[%u][%zu]=%zu\n", block, p,
+                       n - 2 * LIMIT);
+                emit(n - LIMIT, n);
+            }
+        }
+    }
+}
+
 // Minimal SHA-1, used for the large variable-length payloads (#236) where the
 // first/last few elements would hide a shift in the middle. The bytes hashed are
 // the raw little-endian floats, so the digest is over what is on disk.
@@ -123,7 +320,8 @@ std::string sha1_hex(const void* data, size_t size) {
     uint32_t h[5] = {0x67452301u, 0xEFCDAB89u, 0x98BADCFEu, 0x10325476u, 0xC3D2E1F0u};
     auto rol = [](uint32_t x, int n) { return (x << n) | (x >> (32 - n)); };
 
-    std::vector<unsigned char> msg(p, p + size);
+    std::vector<unsigned char> msg;
+    if (size != 0) msg.assign(p, p + size);
     const uint64_t bitLen = static_cast<uint64_t>(size) * 8;
     msg.push_back(0x80);
     while (msg.size() % 64 != 56) msg.push_back(0x00);
@@ -272,6 +470,37 @@ int main(int argc, char** argv) {
             continue;
         }
         print_tri_strips_data(i, data);
+    }
+
+    // #236: NiSkinInstance / NiSkinData / NiSkinPartition payloads, one block
+    // at a time so files with several skinned shapes cover each block's refs,
+    // transforms, weights and indices.
+    for (uint32_t i = 0; i < parser.getBlockCount(); ++i) {
+        if (parser.getBlockTypeName(i) != "NiSkinInstance") continue;
+        NIFSkinInstance skin;
+        if (parser.parseNiSkinInstanceAt(i, skin)) {
+            print_skin_instance(parser, i, skin);
+        } else {
+            printf("skininst[%u]=none\n", i);
+        }
+    }
+    for (uint32_t i = 0; i < parser.getBlockCount(); ++i) {
+        if (parser.getBlockTypeName(i) != "NiSkinData") continue;
+        NIFSkinData data;
+        if (parser.parseNiSkinDataAt(i, data)) {
+            print_skin_data(i, data);
+        } else {
+            printf("skindata[%u]=none\n", i);
+        }
+    }
+    for (uint32_t i = 0; i < parser.getBlockCount(); ++i) {
+        if (parser.getBlockTypeName(i) != "NiSkinPartition") continue;
+        NIFSkinPartition partition;
+        if (parser.parseNiSkinPartitionAt(i, partition)) {
+            print_skin_partition(i, partition);
+        } else {
+            printf("skinpart[%u]=none\n", i);
+        }
     }
 
     // #332: nif-core resolves NiNode/NiBillboardNode inline names for the KF

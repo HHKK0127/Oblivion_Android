@@ -401,6 +401,10 @@ int nif_parse_skin_data_at(void *handle, uint32_t index, nif_skin_data *out);
  * rules. */
 int nif_parse_skin_partition(void *handle, nif_skin_partition *out);
 
+/* Fills `out` with the NiSkinPartition at block-table `index`. */
+int nif_parse_skin_partition_at(void *handle, uint32_t index,
+                                nif_skin_partition *out);
+
 /* Fills `out` with the first bhkRigidBody / bhkRigidBodyT of the file. This
  * record carries no pointer, so nothing borrows from the handle here. Returns
  * NIF_ERROR_INCOMPLETE — and still fills `out` — when the block's layout runs

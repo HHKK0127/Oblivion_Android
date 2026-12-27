@@ -1690,6 +1690,54 @@ pub unsafe extern "C" fn nif_parse_skin_partition(
     })
 }
 
+/// Fills `out` with the `NiSkinPartition` at block-table `index`.
+///
+/// # Safety
+/// Same contract as [`nif_parse_skin_partition`].
+#[no_mangle]
+pub unsafe extern "C" fn nif_parse_skin_partition_at(
+    handle: *mut Handle,
+    index: u32,
+    out: *mut NifSkinPartition,
+) -> c_int {
+    guard(NIF_ERROR_INVALID_ARGUMENT, handle, |borrowed| {
+        let out = match out_record(borrowed, out, "skin partition") {
+            Ok(out) => out,
+            Err(code) => return code,
+        };
+        let parsed = match borrowed.parser.parse_skin_partition_at(index) {
+            Some(parsed) => parsed,
+            None => return no_block(borrowed, "NiSkinPartition"),
+        };
+
+        let records: Vec<NifPartition> = parsed
+            .partitions
+            .iter()
+            .map(|part| NifPartition {
+                num_vertices: part.num_vertices,
+                num_triangles: part.num_triangles,
+                bone_count: part.bone_palette.len() as u32,
+                bone_palette: part.bone_palette.as_ptr(),
+                packed_weight_count: part.packed_weights.len() as u32,
+                packed_weights: part.packed_weights.as_ptr().cast::<NifPackedWeight>(),
+                index_count: part.indices.len() as u32,
+                indices: part.indices.as_ptr(),
+            })
+            .collect();
+        let record = NifSkinPartition {
+            partition_count: records.len() as u32,
+            partitions: records.as_ptr(),
+            max_bones_per_partition: parsed.max_bones_per_partition,
+            max_bones_per_vertex: parsed.max_bones_per_vertex,
+        };
+
+        borrowed.skin_partition = Some(parsed);
+        borrowed.skin_partition_records = records;
+        *out = record;
+        succeed(borrowed)
+    })
+}
+
 /// Fills `out` with the first `bhkRigidBody` / `bhkRigidBodyT` of the file.
 ///
 /// # Safety

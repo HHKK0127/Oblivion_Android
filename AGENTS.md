@@ -18,8 +18,8 @@ These rules are loaded by opencode before loop work.
 
 ## Safety
 
-- Never push or merge without human approval.
-- push 実行後は、対象 commit の CI（`Android CI` / `Real-data gates` 等）を完了まで確認する。`gh run list --branch master` で push した commit の run を特定し、success を確認するまで完了報告しない。赤なら失敗ジョブのログを確認して報告し、docs のみの commit でも確認を省略しない。
+- **Push は人間の承認なしで実行してよい。** merge と PR 作成は従来どおり人間の承認を必要とする。
+- **push は必ず CI の完了確認までを1セットとする。** push 実行後、対象 commit の CI（`Android CI` / `Real-data gates` 等）を完了まで確認し、success を確認するまで完了報告しない。`master` / `main` 以外への push では push だけでは CI が起動しないので、`gh workflow run android.yml --ref <branch>` 等で起動してでも確認する。赤なら失敗ジョブのログを確認して報告し、docs のみの commit でも確認を省略しない。
 - Never edit `.env`, `.env.*`, `auth/`, `payments/`, `secrets/`, or `credentials/`.
 - Use a git worktree for every code-changing attempt.
 - Max 3 fix attempts per item; escalate after that.
@@ -108,6 +108,19 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
   - （注意）この「知り方」は**判定列には使わない**。5 段階判定の列は不変とし、「知り方」は判定に至る**散文の中だけ**で使う（2 つの語彙を混ぜない）。
 - 長い出力はファイルに落として slice で読む。全文を文脈に貼らない。
 - 訂正時は旧記述を削除せず `[確定(命令)(negative)]` として残す（既存規則の再掲）。
+
+## 解析主張の JSONL 派生レイヤー（AI 読み取り用・2026-12-25 追加）
+
+- **原文は不変の正本**。`tmp/re/v*.md`・`docs/evidence/**` は削除・上書き・要約置換しない。JSONL は原文から生成する派生索引であり、原文に戻れることを必須とする。
+- 置き場: `knowledge/<topic>/claims.jsonl`（現行 RE コーパスは `knowledge/re/claims.jsonl`）。1 行 = 1 JSON = 1 主張。
+- スキーマ: `knowledge/README.md`。固定キーは `id` / `source_file` / `source_line` / `source_kind` / `status` / `statement` / `targets` / `certainty` / `kind` / `title` / `tickets` / `created`。
+- `source_line` は原文の実際の行番号だけを書く。推測で埋めない。`status` は原文 front-matter の 3 値（`confirmed` / `hypothesis` / `refuted`）をそのまま使う。
+- 生成: `python3 scripts/gen_claims_jsonl.py`。`tmp/re` の front-matter を読む（`claims:` 配列があれば 1 要素 = 1 レコード、無い旧ファイルは `claim:` から集約 1 レコードで `source_kind=claim_scalar`）。生成物を手で編集しない。
+- 閲覧は `python3 scripts/query_claims.py`（`stats` / `files` / `search` / `show`）。26.5MB の JSONL 全文を読む・貼るのは禁止。`show <id>` で原文の該当行へ戻れる。
+- **新規の解析成果物は** 原文 Markdown の front-matter に `claims:` 配列を追加して 1 主張ずつに分ける（または同じスキーマの JSONL レコードを追加する）。原文になければ JSONL に事実を足さない。
+- 検証: コミット前に `python3 scripts/gen_claims_jsonl.py --check` と `python3 scripts/precheck.py` を通す。原文を直したら JSONL を再生成し、差分を確認する。
+- JSONL と原文が食い違ったら原文が勝つ。JSONL の誤りは生成し直す。原文の誤りは原文を訂正してから再生成する。
+- 信頼基底・仮定・陰性対照の運用: `docs/agent/trust_and_negative_controls.md`。
 
 ## 作業ディレクトリ（probe/抽出物・再発防止）
 

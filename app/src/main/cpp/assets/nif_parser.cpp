@@ -695,6 +695,47 @@ void fillSkinData(const nif_skin_data& rec, NIFSkinData& skinData) {
     }
 }
 
+void fillSkinPartition(const nif_skin_partition& rec, NIFSkinPartition& partition) {
+    partition.maxBonesPerPartition = rec.max_bones_per_partition;
+    partition.maxBonesPerVertex = rec.max_bones_per_vertex;
+    partition.partitions.clear();
+    if (rec.partitions && rec.partition_count) {
+        partition.partitions.reserve(rec.partition_count);
+        for (uint32_t i = 0; i < rec.partition_count; i++) {
+            const nif_partition& p = rec.partitions[i];
+            NIFSkinPartition::Partition part;
+            part.numVertices = p.num_vertices;
+            part.numTriangles = p.num_triangles;
+            if (p.bone_palette && p.bone_count) {
+                part.bonePalette.bones.assign(p.bone_palette, p.bone_palette + p.bone_count);
+            }
+            if (p.packed_weights && p.packed_weight_count) {
+                part.packedWeights.reserve(p.packed_weight_count);
+                for (uint32_t j = 0; j < p.packed_weight_count; j++) {
+                    GPUVertexWeight gw;
+                    for (int k = 0; k < 4; k++) {
+                        gw.boneIndices[k] = p.packed_weights[j].bone_indices[k];
+                        gw.weights[k] = p.packed_weights[j].weights[k];
+                    }
+                    part.packedWeights.push_back(gw);
+                }
+            }
+            if (p.indices && p.index_count) {
+                part.indices.assign(p.indices, p.indices + p.index_count);
+                // Triangles are three consecutive indices each.
+                for (uint32_t t = 0; t + 2 < p.index_count; t += 3) {
+                    NIFTriangle tri;
+                    tri.v0 = p.indices[t + 0];
+                    tri.v1 = p.indices[t + 1];
+                    tri.v2 = p.indices[t + 2];
+                    part.triangles.push_back(tri);
+                }
+            }
+            partition.partitions.push_back(std::move(part));
+        }
+    }
+}
+
 }  // namespace
 
 bool NIFParser::parseNiSkinInstance(NIFSkinInstance& skin) {
@@ -752,45 +793,17 @@ bool NIFParser::parseNiSkinPartition(NIFSkinPartition& partition) {
     if (nif_parse_skin_partition(m_handle, &rec) != NIF_OK) {
         return false;
     }
-    partition.maxBonesPerPartition = rec.max_bones_per_partition;
-    partition.maxBonesPerVertex = rec.max_bones_per_vertex;
+    fillSkinPartition(rec, partition);
+    return true;
+}
 
-    partition.partitions.clear();
-    if (rec.partitions && rec.partition_count) {
-        partition.partitions.reserve(rec.partition_count);
-        for (uint32_t i = 0; i < rec.partition_count; i++) {
-            const nif_partition& p = rec.partitions[i];
-            NIFSkinPartition::Partition part;
-            part.numVertices = p.num_vertices;
-            part.numTriangles = p.num_triangles;
-            if (p.bone_palette && p.bone_count) {
-                part.bonePalette.bones.assign(p.bone_palette, p.bone_palette + p.bone_count);
-            }
-            if (p.packed_weights && p.packed_weight_count) {
-                part.packedWeights.reserve(p.packed_weight_count);
-                for (uint32_t j = 0; j < p.packed_weight_count; j++) {
-                    GPUVertexWeight gw;
-                    for (int k = 0; k < 4; k++) {
-                        gw.boneIndices[k] = p.packed_weights[j].bone_indices[k];
-                        gw.weights[k] = p.packed_weights[j].weights[k];
-                    }
-                    part.packedWeights.push_back(gw);
-                }
-            }
-            if (p.indices && p.index_count) {
-                part.indices.assign(p.indices, p.indices + p.index_count);
-                // Triangles are three consecutive indices each.
-                for (uint32_t t = 0; t + 2 < p.index_count; t += 3) {
-                    NIFTriangle tri;
-                    tri.v0 = p.indices[t + 0];
-                    tri.v1 = p.indices[t + 1];
-                    tri.v2 = p.indices[t + 2];
-                    part.triangles.push_back(tri);
-                }
-            }
-            partition.partitions.push_back(std::move(part));
-        }
+bool NIFParser::parseNiSkinPartitionAt(uint32_t blockIndex, NIFSkinPartition& partition) {
+    nif_skin_partition rec;
+    std::memset(&rec, 0, sizeof(rec));
+    if (nif_parse_skin_partition_at(m_handle, blockIndex, &rec) != NIF_OK) {
+        return false;
     }
+    fillSkinPartition(rec, partition);
     return true;
 }
 
