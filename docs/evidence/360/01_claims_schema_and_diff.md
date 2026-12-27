@@ -22,6 +22,7 @@
 | 354 のみのファイル | 9 ファイル / 9 レコード | `v1035`〜`v1043`（各 1 の `claim_scalar`） |
 | 共通ファイルの追加レコード | 48 ファイル / +67 レコード | すべて `claims:` 行末に `"} # precheck: allow-cn` の注釈が付く行（例: `v047_string_type_spec.md:97`）。master の `ELEM_RE` は `...\}$` のため取りこぼす |
 | `statement` の差 | 1 レコード | `v306#106` / `v306-106`: master は `\t` をリテラル保持、354 は空白へ畳む |
+| `title` の差 | 157 レコード | 全て末尾空白のみ差（master が保持、354 の `_parse_frontmatter` が `.strip()` で除去。`.strip()` 後は全件一致） |
 | `status` / `source_kind` / `targets` | 0（共通キーで） | 共通の 50,742 `(source_file, source_line)` で一致 |
 | `id` 形式 | 全件 | master: `v003#1`（scalar は `v046` 等）、354: `v003-001`（scalar は `v046-claim` 等） |
 | `certainty` の意味 | 全件 | master: 文字列（ファイル status。`confirmed` 49,139 / `hypothesis` 1,603）、354: 配列（front-matter `evidence` トークン） |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""OBNG re/symbols/xobse.csv と named_funcs.txt の比較集計（#358 / #360 の証拠）。
+"""OBNG re/symbols/xobse.csv と named_funcs.txt の比較集計（#358 の証拠）。
 
 入力ファイルはリポジトリ外でもよい。--out で JSON を書き、--check で
 既存 JSON と再計算結果の完全一致を検査する（証拠 doc の数値の drift 防止）。

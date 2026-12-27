@@ -30,4 +30,5 @@ $ bash -n tools/host_tests/run_host_tests.sh
 ```
 
 - テストは `build_records` を 1 レコードへ差し替えて `main(["--check", "--out", ...])` の判定経路だけを高速に検証する。実データの 50,818 レコードの最新性は host test 側の `gen_claims_jsonl.py --check` が担保する。
+- 上の抜粋では陰性対照 3 件の実行時に stderr へ出る `gen_claims_jsonl: CHECK FAILED: /tmp/...`（各 exit 2、期待どおり）は省略した。
 - 対象外: CI の `ubuntu-latest` 実機実行は未確認（push 後に CI で確認する）。`precheck.py` は OK、`git diff --check` はクリーン。
