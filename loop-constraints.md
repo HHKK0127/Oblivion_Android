@@ -5,9 +5,9 @@
 > Constraints here are **binding** — the agent MUST follow them.
 
 ## Push & Merge
-- Don't push before telling me
-- Never auto-merge to main without human approval
-- Always create a draft PR first; let me review before marking ready
+- Push is allowed without human approval (AGENTS.md rule, updated 2026-12-27). Push always comes as ONE SET with CI verification: after pushing, confirm the CI runs for the pushed commit (`Android CI` / `Real-data gates`) complete with success. Even a docs-only commit must be verified; on red, read the failing job log and report.
+- Never auto-merge to main without human approval. Creating a PR also requires human approval (this repo's normal flow is a direct push to master, not a PR).
+- Before pushing, fetch and rebase onto origin/master (report results in Japanese; never skip the CI check above).
 
 ## Paths
 - Never edit .env, .env.*, auth/, payments/, secrets/, credentials/
