@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-27 (38) — #8 stage 1〜3b と JSONL 派生索引・#014/#228 emulator 検証を push（e3429654、CI 緑）
+
+- **裁定**: ルール更新（push は人間承認不要、CI 完了確認までを 1 セット、結果報告は第三者視点レビュー）に従い、local に積んでいた 18 コミットを push する。
+- **反映（`15219fe4..e3429654`）**: `854ca629` claims JSONL 派生索引、`35ead123` #8 stage1、`120db9a8` stage2、`1aba78ae` stage3、`858b66a1` stage3b、allowlist 各段（`5bd2762a` / `c4d8ea72` / `7b54330e` / `fe8c7492`）、STATE 記録（`a67f8e9f` / `82a27725` / `21795159`）、`a160b05c` #014 emulator 検証、`e469e7dc` #228 emulator 検証、`2fb750d5` allowlist #228、`7169015c` device_queue 記録、`e3429654` todo export。
+- **検証**: host **ALL GREEN 71 suites**（`HOST_ARTIFACTS_DIR=/tmp/opencode/host_art`、`e3429654`）。`syntax_check_ui` OK。**verifier APPROVE**（受入 8/8、blocking なし）。**CI: `Android CI 52086727445` success / `Real-data gates 52086727489` success**。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355` の OOM）。verifier の非阻害ノート（値テキスト me.height=22 固定、Eyes 空の EyeDefault 未実装、Race FULL 空で EDID、HairColor "Custom color"/bit3 空、Hair 空 "Bald" 未実装、遅延ロード後の値更新、Gender 反転経路なし、古いコメント残存）。
+- **次**: stage 4 マーカー（人間裁定）。#014/#228/#038 の close 裁定。`#241` は D10 仕様ファイル不在。
+
 ## 2026-12-26 (37) — #8 ブランチを main master へ rebase（push 承認待ち・local）
 
 - **裁定**: `#8`（stage 1〜3b）の 7 コミットは detached HEAD で `5e55fc58` 上に積んでいたが、`origin/master` が `15219fe4` へ進み、main master が `82a27725`（JSONL + STATE 4 集）になった。push 前の一直線化として worktree を `82a27725` へ rebase する（local のみ、push なし）。
