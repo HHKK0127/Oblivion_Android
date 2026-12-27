@@ -566,6 +566,46 @@ bool RaceSexPanelTests::runAllTests() {
                "eye=" + std::to_string(eyeOk) + " styleMale=" + std::to_string(styleMale) +
                    " styleFemale=" + std::to_string(styleFemale) + " hc=" + std::to_string(hcOk));
     }
+    // --- #8 stage 3c: Hair Color blanked by the current hair's DATA bit3 (v677 §4)
+    // and the EyeDefault fallback for an empty eyes list (v677 §5, rendered by
+    // seedChargenRaces as eyeNames={"Blue"}; the panel indexes it). ---
+    {
+        RaceSexPanel panel;
+        panel.init();
+        RaceSexPanel::RaceEntry e;
+        e.form_id = 0x101;
+        e.name = "Khajiit";
+        e.description = "d";
+        e.eyeCount = 0;
+        e.eyeNames = {"Blue"};  // EyeDefault fallback supplied by seedChargenRaces
+        e.maleHairCount = 2;
+        e.femaleHairCount = 2;
+        e.maleHairNames = {"Wisps", "Topknot"};
+        e.maleHairBit3 = {1, 0};  // KhajiitWisps has DATA bit3 (0x8)
+        e.femaleHairNames = {"Wisps", "Topknot"};
+        e.femaleHairBit3 = {1, 0};
+        panel.setAvailableRaces({e});
+        panel.setHairColorNames({"Bright Grey", "Charcoal"});
+        panel.setSelectedRaceIndex(0);
+        panel.setGenderFemale(false);
+        auto setIdx = [&](int id, int v) {
+            if (auto* el = panel.find_element_mutable(id)) el->index = v;
+        };
+        panel.setToggleRange(RaceSexPanel::HAIR_COLOR_TOGGLE_ID, 0, 1);
+        setIdx(RaceSexPanel::EYES_TOGGLE_ID, 0);
+        setIdx(RaceSexPanel::STYLE_TOGGLE_ID, 0);
+        setIdx(RaceSexPanel::HAIR_COLOR_TOGGLE_ID, 1);
+        const bool eyedef = panel.toggleValueText(RaceSexPanel::EYES_TOGGLE_ID) == "Blue";
+        const bool hcBlanked =
+            panel.toggleValueText(RaceSexPanel::HAIR_COLOR_TOGGLE_ID).empty();
+        setIdx(RaceSexPanel::STYLE_TOGGLE_ID, 1);  // bit3 clear -> colour name shows
+        const bool hcShown = panel.toggleValueText(RaceSexPanel::HAIR_COLOR_TOGGLE_ID) ==
+                             "Charcoal";
+        record("toggleValueText: EyeDefault fallback and hair bit3 blanking",
+               eyedef && hcBlanked && hcShown,
+               "eyedef=" + std::to_string(eyedef) + " blanked=" + std::to_string(hcBlanked) +
+                   " shown=" + std::to_string(hcShown));
+    }
 
     // --- V-631-1b: only Gender flips; the rest are index cyclers (#199) ---
     // claims.md splits the five toggles: one bool flip (210 Gender) vs four index

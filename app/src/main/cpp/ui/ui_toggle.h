@@ -5,7 +5,11 @@
 #include <string>
 
 /**
- * @brief Toggle widget (checkbox with a checked flag).
+ * @brief Toggle widget (index cycler: arrows + position cell; no checkbox).
+ *
+ * The canon toggle template (race_sex_menu.xml id 102) has no checkbox: the
+ * child art is the two arrows and the value / marker texts (#8, v676). The
+ * checked flag remains as plain state for callers.
  *
  * Like UISlider, the codebase has no generic toggle widget (toggles elsewhere
  * are panel-local immediate-mode rows). This follows UIButton's base and naming

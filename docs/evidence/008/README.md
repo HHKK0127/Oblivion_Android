@@ -111,3 +111,27 @@ hair_color_row (y408-524): changed(>8)=3696/48140 max=248
 ```
 
 
+
+## stage 3c（EyeDefault フォールバック・HairColor の bit3 空・古いコメント）
+
+- 実装: v677 §5 の空 EYES リスト → EyeDefault（EYES 0x27308, FULL "Blue"）フォールバックを
+  `seedChargenRaces` に追加。v677 §4 の「現在の髪の DATA bit3 (0x8) で Hair Color 値テキストが空」を
+  `toggleValueText` に追加（Argonian/Khajiit の male 髪は実 ESM 走査で全て bit3 付き）。
+  `race_sex_panel.cpp` の古い "toggle boxes" コメントと `ui_toggle.h` の checkbox 説明を更新。
+- 再現: emulator-5554 / 1920x1200 / stage 3c APK（md5 `96710ecb234aaf5a5e492a43adea61cf`）。
+  before = stage-3b APK（`after_stage3b_hair_1920x1200.png`）、after = `after_stage3c_hair_1920x1200.png`。
+
+| ファイル | 内容 |
+|---|---|
+| `after_stage3c_hair_1920x1200.png` | Hair ページ（Style=`Fins` は残り、Hair Color の値テキストが空） |
+| `after_stage3c_main_1920x1200.png` | Main ページ（stage 3b と差分 0、Argonian は眼リスト非空のため変わらない） |
+
+画素差分（before stage-3b → after stage-3c、1920x1200、パネル内 x285-700）:
+
+```text
+hair_color_row (y408-524): changed(>8)=3696/48140 max=248   （"Bright Grey" が消えた）
+style_row      (y292-408): changed(>8)=0/48140 max=0
+main           全体        : changed(>8)=0 max=5
+EyeDefault フォールバック（Sheogorath 等の空眼リスト）は実機/エミュレータで到達可能な既定 race に無く、
+host pin（eyeNames={"Blue"}）のみで検証（emulator 未確認）。
+```

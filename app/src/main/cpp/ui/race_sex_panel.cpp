@@ -51,6 +51,20 @@ std::string RaceSexPanel::toggleValueText(int id) const {
     if (!e || e->type != ElemType::Toggle) return std::string();
     const int idx = e->index < 0 ? 0 : e->index;
     if (id == HAIR_COLOR_TOGGLE_ID) {
+        // v677 §4: FUN_005c5f00 writes an empty value text when the current
+        // hair's DATA bit3 (0x8) is set. The panel's current hair is the Style
+        // index (same filtered list order); no race -> the colour name stands.
+        if (selected_race_index_ >= 0 &&
+            selected_race_index_ < static_cast<int>(races_.size())) {
+            const Element* style = find_element(STYLE_TOGGLE_ID);
+            const int si = (style && style->index > 0) ? style->index : 0;
+            const RaceEntry& race = races_[static_cast<size_t>(selected_race_index_)];
+            const std::vector<uint8_t>& bits =
+                gender_female_ ? race.femaleHairBit3 : race.maleHairBit3;
+            if (si < static_cast<int>(bits.size()) && bits[static_cast<size_t>(si)] != 0) {
+                return std::string();
+            }
+        }
         return idx < static_cast<int>(hair_color_names_.size())
                    ? hair_color_names_[static_cast<size_t>(idx)]
                    : std::string();
@@ -966,9 +980,10 @@ void RaceSexPanel::render() {
         UIDrawHelper::drawGenericBackground(bg_slices_.data(), bg.x, bg.y, bg.w, bg.h,
                                             screenWidth, screenHeight);
     }
-    // Generic pass: the panel background and every child widget (including the
-    // toggle boxes). Then the index cyclers draw their arrows/marker on top from
-    // the Element descriptor (211 Race, 214 Style, 215 Hair Color, 204 Eyes).
+    // Generic pass: the panel background and every child widget. Then the
+    // index cyclers draw their arrows/marker on top from the Element descriptor
+    // (211 Race, 214 Style, 215 Hair Color, 204 Eyes; the #8 stage 2 removal of
+    // the invented checkbox leaves only the arrows/cell).
     UIPanel::render();
     for (const Element& e : elements_) {
         if (e.type != ElemType::Toggle) continue;

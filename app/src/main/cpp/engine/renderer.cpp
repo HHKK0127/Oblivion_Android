@@ -4181,11 +4181,27 @@ void Renderer::seedChargenRaces() {
             if (!eye || (eye->flags & 1u) == 0) continue;
             entry.eyeNames.push_back(eye->fullName);
         }
+        if (entry.eyeNames.empty()) {
+            // #8 stage 3c (v677 §5): empty eyes list -> the global EyeDefault
+            // fallback (EYES 0x27308, FULL "Blue"). No EyeDefault -> stays empty.
+            if (const auto* eyeDefault = esm.findEyes(0x27308u)) {
+                entry.eyeNames.push_back(eyeDefault->fullName);
+            }
+        }
         for (uint32_t id : race.hairFormIDs) {
             const auto* hair = esm.findHair(id);
             if (!hair || (hair->flags & 1u) == 0) continue;
-            if ((hair->flags & 0x02u) == 0) entry.maleHairNames.push_back(hair->fullName);
-            if ((hair->flags & 0x04u) == 0) entry.femaleHairNames.push_back(hair->fullName);
+            // #8 stage 3c (v677 §4): HAIR DATA bit3 (0x8) blanks the Hair Color
+            // value text for that hair (KhajiitWisps etc., v666 §8).
+            const uint8_t bit3 = (hair->flags & 0x08u) != 0 ? 1 : 0;
+            if ((hair->flags & 0x02u) == 0) {
+                entry.maleHairNames.push_back(hair->fullName);
+                entry.maleHairBit3.push_back(bit3);
+            }
+            if ((hair->flags & 0x04u) == 0) {
+                entry.femaleHairNames.push_back(hair->fullName);
+                entry.femaleHairBit3.push_back(bit3);
+            }
         }
         playable.push_back(std::move(entry));
     }

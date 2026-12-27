@@ -295,6 +295,11 @@ public:
         std::vector<std::string> eyeNames;
         std::vector<std::string> maleHairNames;
         std::vector<std::string> femaleHairNames;
+        // #8 stage 3c (v677 §4): the HAIR DATA bit3 (0x8) of each hair, in the
+        // same order as the name lists. When the current hair has bit3 set the
+        // Hair Color value text is empty (FUN_005c5f00 0x5C624A writes 0xA2F7EC).
+        std::vector<uint8_t> maleHairBit3;
+        std::vector<uint8_t> femaleHairBit3;
     };
 
     void setAvailableRaces(std::vector<RaceEntry> races);
