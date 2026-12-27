@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-27 (39) — loop-triage L1（report-only）: High Priority / Watch List 更新
+
+- **裁定**: L1 report-only（week 1 自動修正なし）。直近の commit・CI・issue・tsumugi open から `## High Priority` / `## Watch List` を現況へ差し替える。[I] 前回記入（2026-10〜11）は解消済みの古い項目のため置き換え。
+- **反映**: `STATE.md` の `## High Priority` / `## Watch List` を更新（本節を先頭に追記）。
+- **検証**: HEAD `f17c457e` = `origin/master`（`git status -sb`）。`Android CI` 52118566716 は in_progress / `Real-data gates` 52118566593 success。open issue は `#8` のみ（`gh issue list`）。tsumugi total 56（high 4: `#038`/`#261`/`#308`/`#355`、in_progress: `#308`/`#009`/`#016`）。working tree dirty 23 件（tracked 2: `AGENTS.md`、`.github/memory/session-memory.json`）。
+- **未確認**: `Android CI` 52118566716 の最終結果。実機 `G0011K0602760BPN`（`#355`）。
+- **次**: CI 結果の確認（赤なら失敗ジョブのログ）。人間裁定待ち（`#8` stage 4、`#014`/`#228`/`#038` close、`#355` 実機）。
+
 ## 2026-12-27 (38) — #8 stage 1〜3b と JSONL 派生索引・#014/#228 emulator 検証を push（e3429654、CI 緑）
 
 - **裁定**: ルール更新（push は人間承認不要、CI 完了確認までを 1 セット、結果報告は第三者視点レビュー）に従い、local に積んでいた 18 コミットを push する。
@@ -1274,13 +1282,19 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 ## High Priority (loop is acting or waiting on human)
 
-- **Android CI: debug APK build failed** on `master` commit `85a057c7` (2026-10-25): `oblivion_ini_defaults.cpp` references missing `IniValueType::Float` / `Integer`. Impact: the published commit did not produce a debug APK. Next: human review of [run 40164723857](https://github.com/HHKK0127/Oblivion_Android/actions/runs/40164723857) and decide how to validate the current working tree; no fix in L1. Estimate: investigation 30–60 min; fix unknown. **[Freshness fix 2026-11-01, per V212 entrust]** Root cause already resolved in HEAD `19fafb7f` (local commit, not yet pushed): `oblivion_ini_defaults.cpp` renamed `IniValueType::Float`/`Integer` to `kFloat`/`kInteger` (595 occurrences; old-spelling count in HEAD and worktree = 0; enum definition `oblivion_ini_defaults.h:25-28` consistent). Remaining work: human approval to push `19fafb7f` (same gate as V193) and confirm CI green — then close this item.
-- **Android CI: native host tests failed to compile** in the same run: `tools/host_tests/msvc_compat.h` includes unavailable `windows.h` through `stubs/dirent.h`. Impact: host test results unavailable for that commit. Next: human review the Linux host-test include path and CI log; no fix in L1. Estimate: investigation 30–60 min; fix unknown.
+- **Android CI in_progress on HEAD `f17c457e`** (`run 52118566716`; `Real-data gates 52118566593` は success、2026-12-27). Impact: push は CI success 確認までを 1 セットとするため、完了報告はまだ出せない。Next: 結果を確認し、赤なら `gh run view 52118566716 --log-failed` を読む。L1 は待つのみ（コード修正なし）。Estimate: 待ち時間のみ。
+- **Working tree dirty（tracked 2 + untracked 21）**: `AGENTS.md`（+13/-2、push ルールと JSONL 派生レイヤー節）、`.github/memory/session-memory.json` が未コミット。Impact: HEAD と working tree が一致せず、他セッション/レーンの未コミット作業の可能性がある。Next: オーナーが内容確認して commit 判断。L1 では触らない。Estimate: review 15分。
+- **[Issue #8](https://github.com/HHKK0127/Oblivion_Android/issues/8)** open（2026-12-14 作成、未アサイン）: `VideoDecoderJNI::createDecoder leaks its JNI global ref`。Impact: JNI global ref リークの指摘。Next: 人間が triage し、必要なら tsumugi 起票。L1 は着手しない（week 1 自動修正なし）。Estimate: 調査 30–60分。
+- **tsumugi `#355`（high・todo）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB）**。Impact: 実機受入が全停止。Next: 人間が実機検証を許可（2026-12-27 時点で 装置待ち）。Estimate: 人間アクション待ち。
 
 ## Watch List
 
-- **Substantial pre-existing working-tree changes**, including source, tests, docs and untracked files; 2026-11-01 ~16:50 local snapshot: dirty = `app/src/main/cpp/CMakeLists.txt` + `app/src/main/cpp/assets/esm_reader.cpp` only (`oblivion_ini_defaults.cpp` committed in `19fafb7f`; `git status --short -- app/src/main/cpp/system/` is empty). Impact: commit CI results do not establish current local build status. Next: preserve changes and have their owner review/validate them before any future code attempt. Estimate: review 30–60 min, depending on scope.
-- **[Issue #5](https://github.com/HHKK0127/Oblivion_Android/issues/5)** remains open and unassigned; user reports build/install trouble, last updated 2026-09-06. Impact: unresolved user assistance request; current reproducibility unknown. Next: monitor and request current reproduction details when appropriate. Estimate: initial review 15–30 min.
+- **Android CI の headless emulator smoke が一時失敗**: `fe9fa8cd` の `Android CI` `52109658067` は `Default path smoke (headless emulator)` ジョブで `Timeout waiting for emulator to boot` により failure（2026-12-27）。次の `5f2d73a7` は `Android CI 52115680478` success のため transient の可能性が高い。Impact: CI 赤の機会コスト。Next: 再発率を監視し、再発時に emulator boot ログを確認。Estimate: 監視のみ。
+- **tsumugi high・todo**: `#038`（chargen UI 視覚品質、`docs/evidence/038/` 未追跡あり）、`#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
+- **tsumugi in_progress**: `#308`（corpus 整備、high）、`#009`（SkillsMenu/ClassMenu ウィザード、stage 7a `7308acf0` は `origin/master` にあり）、`#016`（chargen commit class guard、low）。Next: 他レーン/セッションの進捗を監視。
+- **人間裁定待ち**: `#8` stage 4 マーカー（押下中のみ alpha 255）、`#014`/`#228`/`#038` の close 裁定、`#241` は D10 仕様ファイル不在。Next: 裁定が出たら反映。
+- **Untracked 証跡・調査物（削除・コミットしない）**: `docs/evidence/038/`、`docs/evidence/230/before_dx0_*`、`docs/evidence/234/15..16`、`docs/evidence/273/01_book_path_resolution.md`、`docs/evidence/corpus_sweep/*`、`docs/evidence/pilot_1a/*`、`tools/survey/`、`docs/claims.md.bak-20261206`、`.opencode/.cursor/`。Next: オーナー確認まで保持。
+- **旧 Watch 項目の解消**: Issue `#5` は 2026-11-09 に CLOSED（`gh issue view 5`）。2026-10-25 の `85a057c7` CI 失敗は `19fafb7f` で修正済み。
 
 ## L2 Runs (Rust migration, `oblivion-re-tools`)
 

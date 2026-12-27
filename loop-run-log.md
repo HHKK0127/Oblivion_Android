@@ -34,3 +34,17 @@ Append one entry per run. Prune entries older than 30 days.
 }
 ```
 - 2026-10-28 初回手動 L1（`opencode run --auto --agent loop-triage`）。STATE.md 更新のみ・ソース編集0（git dirty は既存変更と照合して確認）。High Priority = CI debug APK ビルド失敗（IniValueType::Float/Integer）＋ host tests コンパイル失敗の2件を人間へエスカレーション。
+
+```json
+{
+  "run_id": "2026-12-27T23:04:00+09:00",
+  "pattern": "daily-triage",
+  "duration_s": 90,
+  "items_found": 4,
+  "actions_taken": 1,
+  "escalations": 0,
+  "tokens_estimate": 60000,
+  "outcome": "report-only"
+}
+```
+- 2026-12-27 手動 L1（`opencode run --agent loop-triage --title "Daily Triage L1 (2026-12-27)" --auto`）。STATE.md の High Priority（Android CI in_progress、dirty working tree、issue #8、tsumugi #355）と Watch List（headless emulator smoke 一過性失敗、high/in_progress 一覧、裁定待ち、未追跡物）を更新。ソース変更 0・自動修正なし（HOOK は STATE.md のみ +18/-4）。
