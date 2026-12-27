@@ -44,7 +44,7 @@
 - カバー率: `named_funcs.txt` 21,597 アドレスに対して **1.01%**（219/21,597）。OBNG 側一意アドレス 1,980 に対して **11.06%**。
 - `named_funcs.txt` は全 21,597 行のうち **767 行が既に非 `FUN_` 名**（他ソース由来の名前）。OBNG 名との文字列完全一致は **0**。
 - 既存名と衝突する一致（使用者確認が必要）:
-  - `0x00588890` — OBNG `InterfaceManager::GetDepth`（function, named） / 既存 `thunk_FUN_00584980`
+  - `0x00588890` — OBNG `InterfaceManager::GetDepth`（function, inferred） / 既存 `thunk_FUN_00584980`
   - `0x00748100` — OBNG `kLoadFile_CallAddr`（function, named） / 既存 `thunk_FUN_00748110`
   - どちらも既存は `thunk_...` なので、同名衝突ではなく「既存 thunk 名を上書きしてよいか」の確認事項。
 - OBNG `function` のうち `named_funcs.txt` に無い一意アドレス: **18**（自動追加はしない。関数先頭かフック/データ混在かの確認が要る）:
@@ -81,18 +81,18 @@
 | `llde/xOBSE` | **明示ライセンスを確認できず** | GitHub API license = null。ルートに `LICENSE` / `COPYING` なし（API contents とローカル `~/xobse` で確認）。README にライセンス節なし。`~/xobse` は shallow かつ HEAD `99930e1`（`5ad9b4a2` はローカルに無い） |
 | `xobse.csv` の `source` | xOBSE のファイルパス:行（例 `obse/obse/GameTiles.cpp:126`） | CSV 全 2004 行。`xobse_commit` は全行 `5ad9b4a2…` |
 
-- 注意: 既存裁定 `v611` / `v612` は「xOBSE は GPL」と記録しているが、今回の直接確認では xOBSE リポジトリ自体に明示ライセンス表示を確認できなかった。**OBNG リポジトリのファイルとしての配布条件は GPL-3.0**。xOBSE 由来部分の再配布条件は人間の法務確認事項として残す。
+- 注意: 既存裁定 `v611` は「xOBSE は GPL」と記録している（`v612` は Naragorn/OBVR を GPL-3.0 と記載）。今回の直接確認では xOBSE リポジトリ自体に明示ライセンス表示を確認できなかった。**OBNG リポジトリのファイルとしての配布条件は GPL-3.0**。xOBSE 由来部分の再配布条件は人間の法務確認事項として残す。
 - `xobse.csv` を我々のリポジトリへ一括コピーするかは未決。`tmp/re/cache/` は gitignore された内部キャッシュ（`v612` の既存整理と同じ扱い）。
 
 ## #28 の取込方針（候補）
 
 | 案 | 内容 | 量 | 長所 | 短所 / 条件 |
 |---|---|---:|---|---|
-| **A（限定取込）** | `kind=function` かつ `named_funcs.txt` に既存のアドレスのみ、`FUN_` 名を OBNG 名へ差し替え。衝突 2 件と `inferred` は別扱い | 212 一意（named 121 / inferred 93、重複 2） | 既存の関数台帳に矛盾なく載る。`inferred` を除くなら 121 件 | GPL-3.0 の内部利用条件を人間が確認する必要。名前の正しさは未検証（read-only の参考名） |
+| **A（限定取込）** | `kind=function` かつ `named_funcs.txt` に既存のアドレスのみ、`FUN_` 名を OBNG 名へ差し替え。衝突 2 件（named 1・inferred 1）と `inferred` は別扱い | 212 一意（named 121 / inferred 93、重複 2。このうち衝突 2 件を除き、`inferred` を除いた named は **120**） | 既存の関数台帳に矛盾なく載る。`named` 120 件から開始 | GPL-3.0 の内部利用条件を人間が確認する必要。名前の正しさは未検証（read-only の参考名） |
 | **B（広めに取込）** | A に加え、`hook_site` 等や `named_funcs` 未登録の `function` 18 件も別索引として持つ | 219 一意 + 未登録 18 | フック地点・別名も引ける | `named_funcs.txt` は「関数先頭」台帳なので kind 混在は別ファイルへ分離が必要。18 件は関数先頭か要確認 |
 | **C（参照のみ）** | ファイルはリポジトリへ取り込まず、必要な名前だけを都度 `sources/` の OBNG 一次資料・`~/research/re-analysis-methods/` から引く | 0 | ライセンス・汚染リスク最小 | 検索性は低い。既に v611 で 353 件（全 symbols）を参照した実績あり |
 
-- 推奨（提案）: **A を基本線、`inferred` は別扱い（`named` 121 件から開始）**。ただし実行前に「xOBSE 由来部分のライセンス」と「`tmp/re/cache` への取込可否」を人間が決める。衝突 2 件は上書きせず保留、未登録 18 件はバイト確認の別タスク。
+- 推奨（提案）: **A を基本線。`named` 121 件のうち既存名と衝突する 1 件（`0x00748100`）を保留した 120 件から開始し、`inferred` 93 件は別扱い**。ただし実行前に「xOBSE 由来部分のライセンス」と「`tmp/re/cache` への取込可否」を人間が決める。衝突 2 件は上書きせず保留、未登録 18 件はバイト確認の別タスク。
 - 取り込む場合も、値（名前）は「参考名」であり `[確定(命令)]` の根拠にはしない（xOBSE 単独では証拠にしない、`v746b` の方針）。アドレス→名前は逆アセンブル/使用箇所で裏取りする。
 
 ## 未確認
