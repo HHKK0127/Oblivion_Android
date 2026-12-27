@@ -48,3 +48,17 @@ Append one entry per run. Prune entries older than 30 days.
 }
 ```
 - 2026-12-27 手動 L1（`opencode run --agent loop-triage --title "Daily Triage L1 (2026-12-27)" --auto`）。STATE.md の High Priority（Android CI in_progress、dirty working tree、issue #8、tsumugi #355）と Watch List（headless emulator smoke 一過性失敗、high/in_progress 一覧、裁定待ち、未追跡物）を更新。ソース変更 0・自動修正なし（HOOK は STATE.md のみ +18/-4）。
+
+```json
+{
+  "run_id": "2026-12-28T01:18:00+09:00",
+  "pattern": "daily-triage",
+  "duration_s": 120,
+  "items_found": 5,
+  "actions_taken": 1,
+  "escalations": 1,
+  "tokens_estimate": 60000,
+  "outcome": "report-only"
+}
+```
+- 2026-12-28 L1 2 回目（`opencode run --agent loop-triage --title "Daily Triage L1 (2026-12-28)" --auto`）。master `1b94b219` CI success、PR #9（draft, 354→master）merge 承認待ち、smoke fail 再発、tsumugi high/in_progress、未追跡 20 件を High Priority / Watch List に反映。ソース変更 0・STATE.md のみ +15/-6。
