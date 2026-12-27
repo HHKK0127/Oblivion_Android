@@ -48,6 +48,16 @@ def _flat(text: str) -> str:
     return " ".join((text or "").split())
 
 
+def _non_negative_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an integer: {value!r}")
+    if number < 0:
+        raise argparse.ArgumentTypeError(f"must be >= 0: {number}")
+    return number
+
+
 def _truncate(text: str, max_chars: int) -> str:
     if max_chars and len(text) > max_chars:
         return text[: max_chars - 1].rstrip() + "…"
@@ -238,8 +248,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_files = sub.add_parser("files", parents=[common], help="list source files with claim counts")
     p_files.add_argument("pattern", nargs="?", default="", help="substring match on path or title")
-    p_files.add_argument("--limit", type=int, default=50)
-    p_files.add_argument("--max-chars", type=int, default=100)
+    p_files.add_argument("--limit", type=_non_negative_int, default=50)
+    p_files.add_argument("--max-chars", type=_non_negative_int, default=100)
 
     p_search = sub.add_parser("search", parents=[common], help="search claims (compact TSV)")
     p_search.add_argument("terms", nargs="*", help="all terms must match (case-insensitive)")
@@ -254,9 +264,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_search.add_argument("--ticket", default="", help="e.g. 245 or #245")
     p_search.add_argument("--target", default="", help="substring of targets, e.g. 0x547070")
     p_search.add_argument("--certainty", action="append", help="substring of certainty tokens")
-    p_search.add_argument("--limit", type=int, default=20, help="0 = no limit")
     p_search.add_argument(
-        "--max-chars", type=int, default=200, help="statement truncation; 0 = full"
+        "--limit", type=_non_negative_int, default=20, help="0 = no limit"
+    )
+    p_search.add_argument(
+        "--max-chars",
+        type=_non_negative_int,
+        default=200,
+        help="statement truncation; 0 = full",
     )
     p_search.add_argument("--json", action="store_true", help="emit full records as JSONL")
 
@@ -265,7 +280,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_show.add_argument("id")
     p_show.add_argument(
-        "-C", "--context", type=int, default=3, help="lines of context around source_line"
+        "-C", "--context", type=_non_negative_int, default=3,
+        help="lines of context around source_line",
     )
     return parser
 

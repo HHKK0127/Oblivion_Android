@@ -120,7 +120,7 @@ def build_records() -> tuple[list[dict], int]:
                     "source_kind": "claims_array",
                     "status": claim["status"],
                     "statement": claim["text"],
-                    "targets": [] if target in ("", "-") else [target],
+                    "targets": [] if target.lower() in ("", "-", "none") else [target],
                     "certainty": certainty,
                     "kind": kind,
                     "title": title,

@@ -22,7 +22,7 @@ python3 scripts/query_claims.py files v1043                 # ファイル一覧
 python3 scripts/query_claims.py search 0x547070 --limit 5   # 語句検索（TSV 5 列、statement は 200 文字で切る）
 python3 scripts/query_claims.py search --ticket 245 --status confirmed
 python3 scripts/query_claims.py search --kind 確定 --file v1043
-python3 scripts/query_claims.py show v1043-001              # レコード全文 + 原文の前後行（-C N で行数）
+python3 scripts/query_claims.py show v1043-claim             # レコード全文 + 原文の前後行（-C N で行数）
 ```
 
 - 検索語は AND（すべて含むレコードだけ）。大文字小文字は無視。`--json` で 12 キーの完全レコードを JSONL で出す。
