@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 1fae808c2060df8a7944992ae625371dc99a7b48 -->
+<!-- hash: 7d6247d9636f36a50d8a211f3221b51924d38575 -->
 
 ## todo
 
@@ -26,8 +26,6 @@
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [ ] `      #026` 【人間承認待ち・中優先】docs/RE_EXE_REPORT.md の Menu vtable slot 3 の誤ラベル訂正（RE v623 §0・§2 が指摘）。
   > ai-todo:#173  現状は slot 3 を『init』、slot 11 を『handler』と記述しているが、xOBSE 一次資料＋我々の実読で正しくは slot3=HandleClick（例 RaceSexMenu=0x5CC200）／slot11=Update 相当（例 RaceSexMenu=0x5CE570）／slot12=HandleKeyboardInput（0x5C3DD0）。該当箇所: 2977行（列ヘッダ `[0] dtor | [3] init | [11] handler`）／3040行（`[3]=FUN_005cc200（大規模キャラクタ生成初期化）`）／3123行 §29.4（`**[3] init FUN_005cc200**: 1586 行の大規模初期化`）／3078行 §29.2 HUDMainMenu（`[3] init FUN_005a68c0`）／3097行 §29.3 DialogMenu（`[3] init FUN_0059f010`）。正しくは RaceSexMenu の構築＝non-virtual builder FUN_005ca010（chargen 専用・0x40C 直値。v615）で、FUN_005cc200 は buttonID を `GetTile(elem,page).user0` と比較して分岐するクリックハンドラ（v623 §3）。#104 により docs/RE_EXE_REPORT.md は自動コミット対象外のため承認が必要。訂正は他メニュー（HUDMain/Dialog 等）の slot3 記述にも波及するため、§29 全体の整合を取る。根拠: tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md §0/§2/§3。
-- [ ] `      #028` 【解析連携・中優先（v611 V-611-1）】OBNG (Naragorn/OBNG) の re/symbols/xobse.csv（実名 2004 件）を我々の tmp/re/cache/named_funcs.txt へ取り込むか方
-  > ai-todo:#169  針決定する。xOBSE は GPL-3.0 のため、ライセンス確認のうえ判断（事実＝アドレス・名前の参照は可、リポジトリへの一括コピーは別途）。対象: UI/Tile/Interface 系の実名（0x58CEB0 Tile::UpdateFloat 等）。成果物は v611_obng_crosscheck_ruling.md を参照。  `#在庫:RE` `#連携`
 - [ ] `      #029` 【作製・低優先（#164 verifier 残 nit）】導入ムービー C-1 コミット 5292aa37 の verifier APPROVE 時に残った nit 4件を整理する。
   > ai-todo:#168  ①LOGO_DISPLAY（title_screen.h:24・cpp:402/442/1051/1111）が到達不能化（transitionToLogo 削除で代入元ゼロ）＝enum と未到達ハンドラ＋renderLogoDisplay（cpp:624・呼び出し cpp:443 のみ）と logoFadeAlpha 系が同種の残骸。削除するか「press any key」待ちを残すかは v598(e)（splash→iv ロゴ→メインメニューのみ）と整合させて判断。②New Game 経路で setIntroMovieActive(false) が無条件で music/tes4title を再生（title_screen.cpp:546）。原版 0x6A9C00 は音楽システム再開でありタイトルテーマ限定ではないため、chargen 突入時は移植側の付加。実測では同フレームで updateAreaBgm が上書きするため実害軽微。③startIntroMovie 先頭の finishIntroMovie() が資源ゼロ時に early return し introMovieCompleted をクリアしないため、release 後に完了コールバックが配送された場合のみ次回 New Game が1フレームで終了し得る（MediaPlayer は release 後コールバックを配送しないため確率極小）。④renderIntroMovieOverlay が GL_DEPTH_TEST 無効・ブレンド有効のまま戻る（title_screen.cpp:585-587）。描画パス先頭で深度再設定のため実害なし。
 - [ ] `      #030` 【未再現・診断追加済み】タイトル画面の背景動画（map_loop.mp4）が流れず静止画フォールバックになる（再発時にこのログを見る）
@@ -150,6 +148,8 @@
   > ai-todo:#175  #96 で「確認ダイアログ未移植」として止めた箇所の解消。既知（v570 §4）: Random=`0x579C10(text=[0xB39450]="Randomize face?", yes=[0xB38CF8], no=[0xB38D00], flag=1, cb=0x5C9FC0)`＋flg `[0xB3B4C8]`／Reset=`0x579C10(text=[0xB39448]="Reset face?", flag=1, cb=0x5C9F70)`＋flg `[0xB3B4C9]`。cb は al==2(Yes) で実行本体へ jmp。`FUN_00579C10`=message_menu.xml 汎用ダイアログ（b20 §）。未確定: (1)Random 本体 `0x5C9CD0`／Reset 本体 `0x5C9C70` が触る trait（顔モーフ軸 user7=0xFB5 等）の列挙と書込値の範囲/分布（一様乱数か軸別既定値表か）(2)Reset が戻す既定値の実体（0.5 固定か軸別テーブルか・性別/種族依存か、テーブルならアドレスと要素数）(3)乱数源関数とスケール (4)終端の再確認ループ（0x578D70()==2）の意図とキャンセル時に状態が不変であることの確認 (5)yes/no ボタン id と message_menu.xml 対応（al==2=Yes の根拠）＋文字列2件の完全形。根拠: tmp/re/v570_racenotify_dispatch_ruling.md §4、b20_impl_5071d0.md。対象 md5 cdd2f0c5eff198d4f26b7b5b54ce4930。     `#在庫:RE`
 - [x] `      #025` 【RE レーン依頼・中優先】LoadingMenu のエンジン層（v611 §4.3-4.4 の残点）を確定する。
   > ai-todo:#174  #170 の (B) として port 実装が見送られた項目。質問3点: ①`0xB14120..0xB1412C`（fPercentageOfBar0..3 = 0.06/0.35/0.44/0.15）の**読み手が未同定**（tmp/re 全走査で v611 §4.2 の定義1箇所のみ）。ctor の合計検証以外に、どの関数がこの4値を読み、何を制御するのか（スライド滞留時間の配分か、4枚のスライド画像の選択比率か）を xref で確定してほしい。②`0x5AD780`（RefreshScreen）が step ごとに `user1`(0xFAF, 背景画像パス) へ何を書き込むか。4段階のスライド画像が存在するのか、`load_in_game_default.dds` 固定なのか。③`user3`(0xFB1) の書き手は LoadingMenu Tick（shownStep, 0..99 のステップ番号）だけか、それとも loader `0x5AD440` が実ロード進捗（0..100）も書くのか。XML 側は `width = user3/user4*180`（user4=100）なので、user3 が『ステップ番号』か『実進捗』かで port の setProgress の意味が変わる。根拠: tmp/re/v611_obng_crosscheck_ruling.md §4.2-4.4、tools/BSAFileExtractor/extracted/menus/loading_menu.xml:129-141。port 側は現状『外部 setProgress(0..1) の連続バー』で、正典の step 駆動には未移行（#170 の (A) 視覚層のみ実装済み）。     `#在庫:RE`
+- [x] `      #028` 【解析連携・中優先（v611 V-611-1）】OBNG (Naragorn/OBNG) の re/symbols/xobse.csv（実名 2004 件）を我々の tmp/re/cache/named_funcs.txt へ取り込むか方
+  > ai-todo:#169  針決定する。xOBSE は GPL-3.0 のため、ライセンス確認のうえ判断（事実＝アドレス・名前の参照は可、リポジトリへの一括コピーは別途）。対象: UI/Tile/Interface 系の実名（0x58CEB0 Tile::UpdateFloat 等）。成果物は v611_obng_crosscheck_ruling.md を参照。  `#在庫:RE` `#連携`
 - [x] `      #037` 【人間判断待ち・高優先】キャラクター作成仕様の確定: オリジナルのNAME/RACE/ATTRIBUTES/SKILLS/APPEARANCE各画面について、正式な表示名、入力方式、増減規則、確定条件、キャンセル時の状態復元を解析セッション
   > ai-todo:#101  の証拠で裁定する。推測実装は禁止。未知構造は解析依頼へ送る。完了条件: 解析成果物と採用/保留判断が `STATE.md` と `plan.md` に記録される。    `#在庫:承認待ち`
 - [x] `      #042` [PORT] GMST/Settings 検索コピー形の移植注意: エンジン 0x57C240/0x59BE50 の node null 経路は素の strlen(NULL) 形（je→xor ecx,ecx→mov al,[ecx]=[0
@@ -359,6 +359,10 @@
   > 【背景・根拠】2026-12-27 imozuru 調査 (~/research/re-analysis-methods/report.html, extracts 31主張/50引用照合OK)。OBNG の re/README.md:7-10 に re/symbols/xobse.csv と obvr.csv の仕様（列 address,name,kind,confidence,conflict,source,...、tools/ghidra/apply-symbols.sh で Ghidra に適用）。OBNG AGENTS.md:58-66 に証拠規律（4印、疑似コードは証拠にしない）。 【やること（読み取りのみ）】(1) OBNG raw の re/symbols/xobse.csv と我々の xobse.csv を比較（件数・列・アドレス一致率・名前衝突）。(2) xOBSE 側ライセンス・出所を確認。(3) 取込方針の候補（そのまま取込 / confidence・conflict だけ参考 / 保留）を材料付きで #28 に追記し人間判断へ。 【受入条件】比較表と一次資料引用を docs/evidence/028/ 等に保存、未確認を明記、precheck OK。取込・schema 変更は人間承認後。
 - [x] `      #359` 【docs・中優先】証拠4印と3レンズ反証を docs/agent/trust_and_negative_controls.md に追記（schema 不変）
   > 【背景・根拠】OBNG 一次資料: sources/obng-agents.md:58-66（read/measured/derived/unverified の4印、Ghidra 疑似コードは証拠にせず命令が優先、アドレスは逆アセンブル+独立資料の一致）、obng-re-workflow.md:3-20,81-99（スライス単位、3レンズ反証 instruction fidelity/consistency/behaviour）。 【やること】docs/agent/trust_and_negative_controls.md にチェックリストとして追記し AGENTS.md に1行ポインタ。既存 evidence トークン（確定(命令)/確定(データ)/部分確定/未確定）との対応案を表にする（語彙統合が要るなら別途承認）。固定12キー・schema は変えない。 【受入条件】doc diff、precheck OK、verifier APPROVE、JSONL 再生成不要（原文・schema 不変）。
+- [x] `      #360` 【解析・中優先】master と 354 の claims.jsonl スキーマ差分を整理し統一案を作る（merge は人間承認）
+  > 【結果 2026-12-27】commit cb0404bb: knowledge/claims.schema.json (draft 2020-12) + docs/evidence/360/01_claims_schema_and_diff.md。354 50,818/0 errors、master 50,742/50,742 errors (id pattern + certainty type)。差分: +9 files v1035-v1043(9 records), 48 files/67 records trailing # precheck: allow-cn 取りこぼし, statement 1件差, tickets 11,192 vs 0、certainty semantics、id形式。統一案は 354 意味論を正典、merge は人間承認待ち。verifier 確認中。
+- [x] `      #361` 【CI・中優先】354 側 host test に gen_claims_jsonl.py --check を追加（ゲート変更・承認依頼）
+  > 【結果 2026-12-27】commit cb0404bb: tools/host_tests/run_host_tests.sh の Data TSV checks に gen_claims_jsonl.py --check と test_claims_jsonl.py を追加 (ゲート変更はユーザー指示)。scripts/test_claims_jsonl.py は build_records を1レコードに差し替え --check 判定経路を高速検証 (standalone ALL PASS / pytest 4 passed in 2.17s)。実データ --check OK (64.25s WSL)。precheck OK。verifier 確認中、push 済みで CI 52084383225/52084390173 確認中。
 
 ## archived
 

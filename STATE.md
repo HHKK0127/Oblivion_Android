@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (42) — loop-triage L1（report-only）: PR #9 merge 後の High Priority / Watch List 更新
+
+- **裁定**: L1 report-only（week 1 自動修正なし）。PR #9 の merge とブランチ/worktree 整理を反映し、`## High Priority` / `## Watch List` を現況へ差し替える。コード変更なし。
+- **反映**: `STATE.md` の `## High Priority` / `## Watch List` を更新（本節を先頭に追記）。
+- **検証**: HEAD `0a22689e` = `origin/master`（`git status -sb`）。GitHub API `/pulls/9` = merged / `merge_commit_sha=0a22689e58ca72678e002d78d3b1775f0c2bcdd6` / `merged_at=2026-12-27T19:36:00Z`。Actions API: `Android CI 52160718676` success / `Real-data gates (synthetic fixtures) 52160718680` success（head `0a22689e`、`2026-12-27T19:36:04Z`）。check-runs は 8 件中 7 success + `Default path smoke (headless emulator)` skipped。`git ls-remote --heads origin refs/heads/354-dialogue-result refs/heads/backup/354_prerebase` は空（削除確認）、`git worktree list` に `Oblivion_wt_354` / `Oblivion_wt_008c` なし。open issue は `#8` のみ、open PR 0。tsumugi open: high/todo `#038`/`#261`/`#355`、in_progress `#308`/`#009`/`#016`。working tree は 22 件（tracked `M .github/memory/session-memory.json` + untracked 21）。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355`）。`Default path smoke (headless emulator)` は merge commit で skipped のため、同 smoke の実走結果は未確認。
+- **次**: 人間の `#8` stage 4・`#014`/`#228`/`#038` close 裁定、`#355` 実機検証の指示待ち。week 1 のため自動修正なし。
+
 ## 2026-12-28 (41) — loop-triage L1（report-only）: High Priority / Watch List 更新
 
 - **裁定**: L1 report-only（week 1 自動修正なし）。前回 (39) の High Priority / Watch List を現況（`master` と PR #9 の状態）に差し替える。コード変更なし。
@@ -1302,20 +1310,19 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 ## High Priority (loop is acting or waiting on human)
 
-- **PR #9（`354-dialogue-result`、draft）が人間の merge 承認待ち**（`gh pr view 9`: OPEN / draft / `mergeStateStatus=UNSTABLE`）。CI は run `52130353267` success（Android CI）/ `52130353268` success（Real-data gates、2026-12-27T15:29:19Z）。Impact: #354 の対話結果取り込みが master に未 merge。Next: 人間が merge 可否を裁定（Loop Mode は merge を実行しない）。L1 は待機のみ。Estimate: 人間アクション待ち。
-- **`master` = `1b94b219`、CI success 確認済み**（`Android CI 52133632518` / `Real-data gates 52133632603`、2026-12-27T15:55:51Z）。STATE (40) 追記済み（本節 (41) を先頭追加）。Impact: 現在の master は緑・未処理の CI 赤なし。Next: なし（監視のみ）。
-- **Working tree dirty**: tracked `M .github/memory/session-memory.json`、untracked は `docs/evidence/*`・`docs/claims.md.bak-20261206`・`tools/survey/`・`.opencode/.cursor/`（計 21 件）。Impact: HEAD と working tree が一致しない。Next: オーナーが内容確認して commit 判断。L1 では触らない。Estimate: review 15分。
+- **`master` = `0a22689e`（PR #9 merge 済み）、CI success 確認済み**（`Android CI 52160718676` / `Real-data gates (synthetic fixtures) 52160718680`、head `0a22689e`、2026-12-27T19:36:04Z）。PR #9 の branch `354-dialogue-result` と `backup/354_prerebase` は削除済み、worktree `Oblivion_wt_354` / `Oblivion_wt_008c` は削除済み、open PR 0。Impact: 現在の master は緑・未処理の PR なし。Next: なし（監視のみ）。
+- **Working tree dirty（22 件）**: tracked `M .github/memory/session-memory.json`、untracked 21 件は `docs/evidence/038/`・`docs/evidence/230/before_dx0_*`・`docs/evidence/234/15..16`・`docs/evidence/273/01_book_path_resolution.md`・`docs/evidence/corpus_sweep/*`・`docs/evidence/pilot_1a/*`・`docs/claims.md.bak-20261206`・`.opencode/.cursor/`・`tools/survey/`。Impact: HEAD と working tree が一致しない。Next: オーナーが内容確認して commit 判断。L1 では触らない。Estimate: review 15分。
 - **[Issue #8](https://github.com/HHKK0127/Oblivion_Android/issues/8)** open（2026-12-14 作成、未アサイン）: `VideoDecoderJNI::createDecoder leaks its JNI global ref`。Impact: JNI global ref リークの指摘。Next: 人間が triage し、必要なら tsumugi 起票。L1 は着手しない（week 1 自動修正なし）。Estimate: 調査 30–60分。
 - **tsumugi `#355`（high・todo）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB）**。Impact: 実機受入が全停止。Next: 人間が実機検証を許可（装置待ち）。Estimate: 人間アクション待ち。
 
 ## Watch List
 
-- **PR #9 の check で `Default path smoke (headless emulator)` が fail**（`gh pr checks 9`、run `52130353267`。他 8 チェックは pass、workflow run 自体は success）。前回 (39) でも `fe9fa8cd` の同ジョブが `Timeout waiting for emulator to boot` で一時失敗しており、再発。Impact: PR merge 判定や CI 赤の機会コスト。Next: 人間裁定または再実行時に emulator boot ログを確認（今回はログ未取得）。Estimate: 監視のみ。
 - **tsumugi high・todo**: `#038`（chargen UI 視覚品質、`docs/evidence/038/` 未追跡あり）、`#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
 - **tsumugi in_progress**: `#308`（corpus 整備、high）、`#009`（SkillsMenu/ClassMenu ウィザード）、`#016`（chargen commit class guard、low）。Next: 他レーン/セッションの進捗を監視。
 - **人間裁定待ち**: `#8` stage 4 マーカー（押下中のみ alpha 255）、`#014`/`#228`/`#038` の close 裁定、`#241` は D10 仕様ファイル不在。Next: 裁定が出たら反映。
-- **Untracked 証跡・調査物（削除・コミットしない）**: `docs/evidence/038/`、`docs/evidence/230/before_dx0_*`、`docs/evidence/234/15..16`、`docs/evidence/273/01_book_path_resolution.md`、`docs/evidence/corpus_sweep/*`、`docs/evidence/pilot_1a/*`、`tools/survey/`、`docs/claims.md.bak-20261206`、`.opencode/.cursor/`。Next: オーナー確認まで保持。
-- **旧 Watch 項目の解消**: Issue `#5` は 2026-11-09 に CLOSED（`gh issue view 5`）。2026-10-25 の `85a057c7` CI 失敗は `19fafb7f` で修正済み。前回 (39) の「Android CI in_progress on HEAD `f17c457e`」は `1b94b219` の CI success で解消。
+- **Untracked 証跡・調査物（削除・コミットしない）**: `docs/evidence/038/`、`docs/evidence/230/before_dx0_*`、`docs/evidence/234/15..16`、`docs/evidence/273/01_book_path_resolution.md`、`docs/evidence/corpus_sweep/*`、`docs/evidence/pilot_1a/*`、`tools/survey/`、`docs/claims.md.bak-20261206`、`.opencode/.cursor/`（21 件）。Next: オーナー確認まで保持。
+- **`Default path smoke (headless emulator)`**: merge commit `0a22689e` の check は skipped（fail ではない）。PR #9 の fail は merge により解消。Next: 再発時のみ emulator boot ログを確認。Estimate: 監視のみ。
+- **解消済み（今回更新）**: PR #9 は merge 済み（`0a22689e`）で merge 承認待ちを解消。`354-dialogue-result` / `backup/354_prerebase` 削除と `Oblivion_wt_354` / `Oblivion_wt_008c` 削除を確認。Issue `#5` は 2026-11-09 に CLOSED、2026-10-25 の `85a057c7` CI 失敗は `19fafb7f` で修正済み、前回 (39) の `f17c457e` CI in_progress は `1b94b219` の CI success で解消。
 
 ## L2 Runs (Rust migration, `oblivion-re-tools`)
 
