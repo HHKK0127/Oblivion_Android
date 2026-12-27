@@ -105,7 +105,9 @@ def build_records() -> tuple[list[dict], int]:
         title = gen_data_tsv.fold(kv.get("title", ""))
         created = kv.get("created", "")
         certainty = _split_field(kv.get("evidence", ""))
-        targets = [t for t in _split_field(kv.get("targets", "")) if t != "-"]
+        targets = [
+            t for t in _split_field(kv.get("targets", "")) if t.lower() not in ("-", "none")
+        ]
 
         if claim_lines:
             for seq, (lineno, line) in enumerate(claim_lines, 1):

@@ -116,6 +116,7 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 - スキーマ: `knowledge/README.md`。固定キーは `id` / `source_file` / `source_line` / `source_kind` / `status` / `statement` / `targets` / `certainty` / `kind` / `title` / `tickets` / `created`。
 - `source_line` は原文の実際の行番号だけを書く。推測で埋めない。`status` は原文 front-matter の 3 値（`confirmed` / `hypothesis` / `refuted`）をそのまま使う。
 - 生成: `python3 scripts/gen_claims_jsonl.py`。`tmp/re` の front-matter を読む（`claims:` 配列があれば 1 要素 = 1 レコード、無い旧ファイルは `claim:` から集約 1 レコードで `source_kind=claim_scalar`）。生成物を手で編集しない。
+- 閲覧は `python3 scripts/query_claims.py`（`stats` / `files` / `search` / `show`）。26.5MB の JSONL 全文を読む・貼るのは禁止。`show <id>` で原文の該当行へ戻れる。
 - **新規の解析成果物は** 原文 Markdown の front-matter に `claims:` 配列を追加して 1 主張ずつに分ける（または同じスキーマの JSONL レコードを追加する）。原文になければ JSONL に事実を足さない。
 - 検証: コミット前に `python3 scripts/gen_claims_jsonl.py --check` と `python3 scripts/precheck.py` を通す。原文を直したら JSONL を再生成し、差分を確認する。
 - JSONL と原文が食い違ったら原文が勝つ。JSONL の誤りは生成し直す。原文の誤りは原文を訂正してから再生成する。
