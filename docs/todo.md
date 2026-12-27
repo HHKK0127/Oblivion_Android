@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 1fae808c2060df8a7944992ae625371dc99a7b48 -->
+<!-- hash: e66ca6a65d5e343eec84e41fa372fcbf5309ac36 -->
 
 ## todo
 
@@ -353,6 +353,12 @@
   > endtalk 後 UIDialogue::renderTopicList SIGSEGV を修正。canRenderDialogueState 明示ガード+recursive_mutex で破棄済み会話の描画を遮断。UIComponentTests 5/5（live TextRenderer で closeDialogue→render）、HOST RUNNER ALL GREEN、陰性対照はガード除去で SIGSEGV exit139。emulator-5554 で talk→selecttopic 5→endtalk 后再現なし・PID 4590 生存・crash buffer 0。verifier APPROVE。commit 8d6e3401 / 8024feaf / b15c1851、master CI 51264493387 success。 commit: 8d6e3401 commit: 8024feaf commit: b15c1851
 - [x] `      #354` 【作製】会話トピック選択からスクリプト実行・クエスト段階更新へ接続する
   > トピック選択後に INFO result script → INFO flag → quest flag/stage → journal/CNAM を v1015/v1022 順で実行。Jauffre topic 13 (MQ07SpiesResponse / INFO 0x00020076) で emulator-5554 実測: run result script → Quest flag update running=1 → Quest stage changed 0→20 → Quest journal update / CNAM notify、INFO+0x22=1、応答/voice/lip 回帰なし、PID 8148 生存 crash0。host 68 suites ALL GREEN、DialogueAiTests 19/19（陰性対照2種含む）、verifier APPROVE。commit e7d311b5 / e5371249 / 9a4d4d11、CI 51297219772 success。 commit: e7d311b5 commit: e5371249 commit: 9a4d4d11
+- [x] `      #356` 解析 JSONL を AI が読みやすくする（query_claims.py・knowledge/README 更新）
+- [x] `      #357` docs: 信頼基底・仮定・陰性対照の運用ページを追加
+- [x] `      #358` 【解析・中優先】#28 の判断材料: OBNG re/symbols/xobse.csv と既存 xobse.csv を比較し取込方針の候補を提示
+  > 【背景・根拠】2026-12-27 imozuru 調査 (~/research/re-analysis-methods/report.html, extracts 31主張/50引用照合OK)。OBNG の re/README.md:7-10 に re/symbols/xobse.csv と obvr.csv の仕様（列 address,name,kind,confidence,conflict,source,...、tools/ghidra/apply-symbols.sh で Ghidra に適用）。OBNG AGENTS.md:58-66 に証拠規律（4印、疑似コードは証拠にしない）。 【やること（読み取りのみ）】(1) OBNG raw の re/symbols/xobse.csv と我々の xobse.csv を比較（件数・列・アドレス一致率・名前衝突）。(2) xOBSE 側ライセンス・出所を確認。(3) 取込方針の候補（そのまま取込 / confidence・conflict だけ参考 / 保留）を材料付きで #28 に追記し人間判断へ。 【受入条件】比較表と一次資料引用を docs/evidence/028/ 等に保存、未確認を明記、precheck OK。取込・schema 変更は人間承認後。
+- [x] `      #359` 【docs・中優先】証拠4印と3レンズ反証を docs/agent/trust_and_negative_controls.md に追記（schema 不変）
+  > 【背景・根拠】OBNG 一次資料: sources/obng-agents.md:58-66（read/measured/derived/unverified の4印、Ghidra 疑似コードは証拠にせず命令が優先、アドレスは逆アセンブル+独立資料の一致）、obng-re-workflow.md:3-20,81-99（スライス単位、3レンズ反証 instruction fidelity/consistency/behaviour）。 【やること】docs/agent/trust_and_negative_controls.md にチェックリストとして追記し AGENTS.md に1行ポインタ。既存 evidence トークン（確定(命令)/確定(データ)/部分確定/未確定）との対応案を表にする（語彙統合が要るなら別途承認）。固定12キー・schema は変えない。 【受入条件】doc diff、precheck OK、verifier APPROVE、JSONL 再生成不要（原文・schema 不変）。
 
 ## archived
 
