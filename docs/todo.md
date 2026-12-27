@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 7d6247d9636f36a50d8a211f3221b51924d38575 -->
+<!-- hash: 3187b4b35f0c5198bc0feffd80848f3ce2da27dd -->
 
 ## todo
 
@@ -113,6 +113,8 @@
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
 - [ ] `      #355` 【調査・高】実機 G0011K0602760BPN で ESM ロード中に lowmemorykiller が kill（ピーク RSS 約 1.2GB > MemTotal 1.8GB）
   > 【2026-12-24 ピーク内訳の実測（エミュレータ dumpsys meminfo, pid 19002）】 - Native Heap: Pss 970,466 kB / Rss 973,644 kB ← TOTAL PSS の 95%。 - Dalvik Heap 3,551 kB / Java Heap 9,116 kB / Code 16,472 kB / Stack 1,144 kB。 - TOTAL PSS 1,021,454 kB / TOTAL RSS 1,132,408 kB / Swap 0 kB。 - 結論: メモリはほぼ全部が native heap（C++ の ESM パース＋ワールド構築）。低減対象は native 側に限られる。 - 証跡: docs/evidence/device-oom/README.md（commit 935ddc2f）。 - 次: ESM パース／ワールド構築のどの構造が 970MB を占めるかの内訳（ホストで massif/heaptrack 相当、またはセル/レコード単位の概算）。
+- [ ] `      #362` 【CI・中優先】Default path smoke (headless emulator) の warn-only 運用を明文化（self-hosted runner 導入まで）
+  > Default path smoke (headless emulator) は self-hosted runner 導入まで warn-only。PR の mergeStateStatus が UNSTABLE でも blocking 7 チェックが SUCCESS なら merge 可。run 全体の conclusion が success でも本ジョブのみ failure になる（master の fe9fa8cd / PR #9 で再現）。
 
 ## in_progress
 
