@@ -606,6 +606,45 @@ bool RaceSexPanelTests::runAllTests() {
                "eyedef=" + std::to_string(eyedef) + " blanked=" + std::to_string(hcBlanked) +
                    " shown=" + std::to_string(hcShown));
     }
+    // --- #8 stage 3c: a race whose hairs ALL carry DATA bit3 (Argonian, Khajiit)
+    // keeps the Hair Color text empty at every index. The mixed case above pins
+    // one blanked and one shown index only, so a regression that blanks index 0
+    // alone would still pass it.
+    {
+        RaceSexPanel panel;
+        panel.init();
+        RaceSexPanel::RaceEntry e;
+        e.form_id = 0x102;
+        e.name = "Argonian";
+        e.description = "d";
+        e.eyeCount = 1;
+        e.eyeNames = {"Argonian"};
+        e.maleHairCount = 2;
+        e.femaleHairCount = 2;
+        e.maleHairNames = {"Fins", "Spikes"};
+        e.maleHairBit3 = {1, 1};
+        e.femaleHairNames = {"Fins", "Spikes"};
+        e.femaleHairBit3 = {1, 1};
+        panel.setAvailableRaces({e});
+        panel.setHairColorNames({"Bright Grey", "Charcoal"});
+        panel.setSelectedRaceIndex(0);
+        panel.setGenderFemale(false);
+        auto setIdx = [&](int id, int v) {
+            if (auto* el = panel.find_element_mutable(id)) el->index = v;
+        };
+        panel.setToggleRange(RaceSexPanel::HAIR_COLOR_TOGGLE_ID, 0, 1);
+        setIdx(RaceSexPanel::EYES_TOGGLE_ID, 0);
+        setIdx(RaceSexPanel::STYLE_TOGGLE_ID, 0);
+        setIdx(RaceSexPanel::HAIR_COLOR_TOGGLE_ID, 1);
+        const bool blankAt0 =
+            panel.toggleValueText(RaceSexPanel::HAIR_COLOR_TOGGLE_ID).empty();
+        setIdx(RaceSexPanel::STYLE_TOGGLE_ID, 1);
+        const bool blankAt1 =
+            panel.toggleValueText(RaceSexPanel::HAIR_COLOR_TOGGLE_ID).empty();
+        record("toggleValueText: all-bit3 hair keeps HairColor blank at every index",
+               blankAt0 && blankAt1,
+               "at0=" + std::to_string(blankAt0) + " at1=" + std::to_string(blankAt1));
+    }
 
     // --- V-631-1b: only Gender flips; the rest are index cyclers (#199) ---
     // claims.md splits the five toggles: one bool flip (210 Gender) vs four index

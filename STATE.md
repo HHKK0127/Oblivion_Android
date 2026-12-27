@@ -2,6 +2,16 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-27 (40) — #8 stage 3c（EyeDefault フォールバック / HairColor bit3 空）push
+
+- **裁定**: verifier 非阻害ノートのうち正典根拠のある 2 点（v677 §5 EyeDefault、§4 HAIR DATA bit3）と古いコメントを stage 3c として実装。裁定不要の範囲。
+- **実装**: `seedChargenRaces` で EYES 空時に EyeDefault 0x27308 の FULL を供給、`RaceEntry` に `maleHairBit3`/`femaleHairBit3` を追加し、`toggleValueText(HAIR_COLOR)` が該当髪の bit3 で空文字を返す。`ui_toggle.h` の「checkbox」記述を index cycler に修正。
+- **検証**: host ALL GREEN（新 pin 2 本: 混在 bit3 / 全件 bit3）。emulator-5554 1920x1200 で before(stage3b)/after(stage3c) を撮影、Hair ページで Style=`Fins` / Hair Color=空、画素差分は hair_color 行のみ 3696/48140・style 行 0・main 画面 max 5。
+- **CI**: `3fa58142` の Android CI `52121575915` / Real-data `52121575975`。**先行 `54b08cce` の CI `52120131065` は push により concurrency で cancelled**（docs のみ、実害なし）。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355` OOM）。#8 stage 4 マーカー（押下中のみ alpha 255）は人間裁定待ち。
+- **触った関数**: `Renderer::seedChargenRaces`（EYES 空時の EyeDefault 供給、`RaceEntry` の hair bit3 収集）、`RaceSexPanel::toggleValueText`。`UISlider` 無変更、`UIToggle` はヘッダのコメントのみ（`ui_toggle.h` の checkbox 記述修正）。
+- **次**: `#014`/`#228`/`#038` の close 裁定、`#355` のメモリ削減。
+
 ## 2026-12-27 (39) — loop-triage L1（report-only）: High Priority / Watch List 更新
 
 - **裁定**: L1 report-only（week 1 自動修正なし）。直近の commit・CI・issue・tsumugi open から `## High Priority` / `## Watch List` を現況へ差し替える。[I] 前回記入（2026-10〜11）は解消済みの古い項目のため置き換え。
