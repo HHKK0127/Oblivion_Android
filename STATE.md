@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (47) — loop-triage L1（report-only）: High Priority / Watch List 更新（#8 stage 4 push / close 整理後）
+
+- **裁定**: L1 report-only（week 1 自動修正なし）。#8 stage 4 の push（`14693c37` / `8d2d4ba6` / `55153bd6`）、`#038` / `#014` / `#228` / `#241` / `#7` の close、`#8` の in_progress 継続（stage 4 done、close は人間裁定待ち）、`#355.1` 隔離 PSS 記録、`#362` close 条件、`#363` 回避策を反映し `## High Priority` / `## Watch List` を現況へ差し替える。コード変更なし。
+- **反映**: `STATE.md` の `## High Priority` / `## Watch List` を更新（本節を先頭に追記）。
+- **検証**: HEAD `3011b479` = `origin/master`（`git status -sb`）。Actions: `Real-data gates (synthetic fixtures)` `52242780951` success / `Android CI` `52242780958` in_progress（`3011b479`、2026-12-28T06:50:57Z）。tsumugi open（project）: high todo `#261` / `#355` / `#355.1`、medium todo `#362` / `#363`、in_progress `#308` / `#008` / `#009` / `#016`。`#355.1` 隔離 PSS 中央値: title 1,017,402 / Main 1,051,515 / Hair 1,044,854 kB（最終 APK md5 `9a68ed9139cf0019eefafd1ed673829b`、title_ok=1 の 3 run）。working tree: tracked `M .github/memory/session-memory.json`、untracked なし。
+- **未確認**: `Android CI` `52242780958` の最終結果（in_progress）。実機 `G0011K0602760BPN`（`#355`）。`#8` close 裁定。
+- **次**: `3011b479` の CI 完走確認。人間の `#8` close 裁定、`#355` 実機再測。week 1 のため自動修正なし。
+
 ## 2026-12-28 (46) — #241 close（D10 実装済み確認）と #355.1 確定
 
 - **裁定**: `#241` は既に master へ landed 済みのため新規実装せず close。`#355.1` は隔離再測値を確定（(45) に反映済み、`9cd8ed9e`）。
@@ -1340,16 +1348,17 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 ## High Priority (loop is acting or waiting on human)
 
-- **[Issue #8](https://github.com/HHKK0127/Oblivion_Android/issues/8)** open（2026-12-14 作成、未アサイン）: `VideoDecoderJNI::createDecoder leaks its JNI global ref`。Impact: JNI global ref リークの指摘。Next: 人間が triage し、必要なら tsumugi 起票。L1 は着手しない（week 1 自動修正なし）。Estimate: 調査 30–60分。
-- **tsumugi `#355`（high・todo）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB）**。Impact: 実機受入が全停止。Next: 計測トラックで emulator PSS を取得して削減候補を絞る（実機到着待ちで止まらない）。Estimate: 計測 30-60分。
+- **master `3011b479` の CI 確認中**: `Real-data gates (synthetic fixtures)` `52242780951` success / `Android CI` `52242780958` in_progress（2026-12-28T06:50:57Z、docs loop rules の commit）。Next: CI 完走を確認し、赤なら失敗ジョブのログを読む。Estimate: 確認のみ。
+- **tsumugi `#355`（high・todo・lane:infra）/ `#355.1`（high・todo・lane:infra）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB > MemTotal 1.8GB）**。`#355.1` は隔離再測を記録済み（emulator 代理指標・最終 APK md5 `9a68ed9139cf0019eefafd1ed673829b`・3 run 中央値: title 1,017,402 / Main 1,051,515 / Hair 1,044,854 kB）。Next: 実機到着後に同手順で再測、native heap 削減候補の絞り込み。実機は未確認。
+- **tsumugi `#8`（medium・in_progress）: stage 4 は実装・push 済み（`14693c37` / `8d2d4ba6` / `55153bd6`）**。Next: close は人間裁定待ち。L1 は着手しない。
+- **tsumugi `#362`（medium・todo）: `Default path smoke (headless emulator)` は warn-only 運用（`88104659` で明文化）**。close 条件: self-hosted runner 導入まで close せず `[ ]` のまま維持。Next: 監視のみ。
 
 ## Watch List
 
 - **tsumugi high・todo**: `#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
 - **tsumugi in_progress**: `#308`（corpus 整備、high）、`#009`（SkillsMenu/ClassMenu ウィザード）、`#016`（chargen commit class guard、low）。Next: 他レーン/セッションの進捗を監視。
-- **#241 close**: D10 9-slice crop sub-rect UV は master に landed 済み（`891bbe8b` ほか、evidence `docs/evidence/234/d10_9slice_uv.diff`）のため close。Next: なし。
-- **close 済み（superseded）**: `#7` は #8 stage 2 の checkbox 撤去 + stage 4 の行マーカー実装により close。
-- **close 済み・実機は `#355`**: `#014` / `#228` / `#038` は close 済み（emulator 証跡あり、実機 `G0011K0602760BPN` は `#355` OOM のため未確認。実機確認は `#355` 側で担保する）。`#8 stage 4` は裁定済みで着手可。
+- **close 済み（今回更新）**: `#038` / `#014` / `#228` / `#241` / `#7` は close 済み。`#241` は D10 実装が master に landed 済み（`891bbe8b` ほか、evidence `docs/evidence/234/d10_9slice_uv.diff`）、`#7` は #8 stage 2/4 で superseded、`#014`/`#228` は emulator 証跡あり（実機 `G0011K0602760BPN` は `#355` OOM のため未確認。実機確認は `#355` 側で担保）。
+- **tsumugi `#363`（medium・todo）**: `complete_task` の `plan_token` は引数込みでハッシュされるため、dry-run/apply に同一引数を渡すか `--expected-version` のみで実行する回避策を `loop-constraints.md` へ追記（`2ea6e45e`）。Next: なし（運用で回避）。
 - **Working tree**: tracked dirty は `.github/memory/session-memory.json` のみ、untracked なし（038/230/234/273 証跡・corpus_sweep・.gitignore を整理済み、`docs/claims.md.bak-20261206` 削除済み）。
 - **`Default path smoke (headless emulator)`**: merge commit `0a22689e` の check は skipped（fail ではない）。PR #9 の fail は merge により解消。Next: 再発時のみ emulator boot ログを確認。Estimate: 監視のみ。
 - **解消済み（今回更新）**: PR #9 は merge 済み（`0a22689e`）で merge 承認待ちを解消。`354-dialogue-result` / `backup/354_prerebase` 削除と `Oblivion_wt_354` / `Oblivion_wt_008c` 削除を確認。Issue `#5` は 2026-11-09 に CLOSED、2026-10-25 の `85a057c7` CI 失敗は `19fafb7f` で修正済み、前回 (39) の `f17c457e` CI in_progress は `1b94b219` の CI success で解消。

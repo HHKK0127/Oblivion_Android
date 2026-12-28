@@ -76,3 +76,17 @@ Append one entry per run. Prune entries older than 30 days.
 }
 ```
 - 2026-12-28 L1 3 回目（server restart 後の継続）。PR #9 merge（master `0a22689e`）と CI success（Android CI `52160718676` / Real-data gates `52160718680`）、`354-dialogue-result` / `backup/354_prerebase` 削除、`Oblivion_wt_354` / `Oblivion_wt_008c` 削除を High Priority / Watch List に反映。ソース変更 0・自動修正なし。
+
+```json
+{
+  "run_id": "2026-12-28T16:00:00+09:00",
+  "pattern": "daily-triage",
+  "duration_s": 120,
+  "items_found": 4,
+  "actions_taken": 1,
+  "escalations": 0,
+  "tokens_estimate": 60000,
+  "outcome": "report-only"
+}
+```
+- 2026-12-28 L1 4 回目（`opencode run --agent loop-triage --title "Daily Triage L1 (2026-12-28 16:00)" --auto`）。master `3011b479`（stage 4 push / #241 close / loop rules）、#355.1 隔離 PSS、#362/#363、#8 close 裁定待ちを High Priority / Watch List に反映。git add/commit/push は親側で実施（CI キャンセル防止）。ソース変更 0・STATE.md のみ +14/-5。
