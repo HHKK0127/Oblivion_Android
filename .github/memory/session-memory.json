@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-28T13:00:51Z",
+  "lastUpdated": "2026-12-28T13:55:04Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17465,15 +17465,31 @@
         "arm64"
       ],
       "content": "2026-12-28 #288 実機不要検証: HEAD 964f53e4 で gradlew.bat assembleDebug BUILD SUCCESSFUL in 11m46s、APK md5 7bf27813a19bed0dc854c3f4b227193a size 239182165、lib/arm64-v8a/libnative-lib.so 17953344（+armeabi-v7a/x86_64）。実データ host 再実行 ALL GREEN、FaceGenSidecarTests 169/169（ログ /tmp/opencode/host_288.log、証跡 docs/evidence/288/ndk_build_2026-12-28.md）。残 RE は #365（S7 外部重み、0x54f5e0、顔DDS age、head[0] _50.NIF、BSNiNodeBiped）、#255 残 RE は #364。実機 G0011K0602760BPN 受入は未実施（未接続）。"
+    },
+    {
+      "id": "opencode-title-font-366-fixed-20261228",
+      "timestamp": "2026-12-28T13:55:04Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "366",
+        "367",
+        "title-screen",
+        "font",
+        "kingthings",
+        "emulator",
+        "evidence"
+      ],
+      "content": "2026-12-28 #366 修正確定（上記 opencode-title-bg-and-font-20261228 の fe38e886 途中報告を置換）。真因は (1) fontStyleReleased が title 再入で true 残留、(2) title が activeFont を明示せず game/chargen の TahomaBoldSmall が残留（loadUiFonts は uiFontsLoaded で early return）。修正 commit 2923b967: TitleScreen::initialize で fontStyleApplied なら restoreSavedFontStyle()、fontStyleReleased=false、textRenderer->setActiveFont(FontType::KingthingsRegular)。D: worktree で APK ae8f49a88826c525e27086457a1fe3e1、emulator-5554 1920x1200 で before 7bf27813/after ae8f49a8 の Quit→title2 差分 20549px bbox(437,913)-(1486,979)・menu 行外 0、dark ink before 19770→after 15225（初回 title1 14190）。証跡 docs/evidence/366/（README/MANIFEST/PNG、allowlist commit_added=8f96c6bd）、STATE (52)。残: 2回目 chargen Race/Face/Hair 白文字は #367（UIButton labelColor/outline）に分離、title2 が loading_background になるのは title video 未再初期化で #30 note。"
     }
   ],
   "metadata": {
-    "totalEntries": 1176,
+    "totalEntries": 1177,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-28T13:00:51Z",
-    "entry_count": 1176,
-    "last_updated": "2026-12-28T13:00:51Z"
+    "lastUpdated": "2026-12-28T13:55:04Z",
+    "entry_count": 1177,
+    "last_updated": "2026-12-28T13:55:04Z"
   },
-  "last_updated": "2026-12-28T13:00:51Z"
+  "last_updated": "2026-12-28T13:55:04Z"
 }
