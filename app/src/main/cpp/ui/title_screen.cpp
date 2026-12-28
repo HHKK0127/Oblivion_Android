@@ -127,6 +127,22 @@ void TitleScreen::initialize(LocalizationManager* lm, TextRenderer* tr) {
     selectedIndex = 0;
     gameStarted = false;
 
+    // #366: every title entry must re-apply the plain ink/outline font style and
+    // select the title's canon face. Leaving title on New Game calls
+    // releasePlainFontStyle(), which sets fontStyleReleased=true permanently,
+    // and other screens (chargen/menu labels) switch textRenderer's active font
+    // to TahomaBoldSmall. On a later return to title (Pause Quit -> launcher
+    // auto-skip -> title) render() skipped applyPlainFontStyle() and the active
+    // font stayed on the previous screen's face, so the second title menu and
+    // the chargen opened from it rendered with the wrong face/outline.
+    if (fontStyleApplied) {
+        restoreSavedFontStyle();
+    }
+    fontStyleReleased = false;
+    if (textRenderer) {
+        textRenderer->setActiveFont(FontType::KingthingsRegular);
+    }
+
     buildGraphicalMenu();
     initParticles();
 
