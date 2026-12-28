@@ -2,6 +2,22 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-29 (55) — #365 FaceGen 残RE canon v1046
+
+- **裁定**: S7 外部重み供給元は会話ボイス `FUN_005F7310`→`FUN_00493D50`（animData +0x7c/+0xa0/+0xa4/+0xa8）と AI/actor 群 `FUN_006282B0`(+0x80)・`FUN_00601790`/`FUN_00603500`(+0xc8/+0xd0/+0x78)・+0x9c 群に限定。+0xac/+0xb0/+0xc4/+0xcc の外部呼出は 0 件。`553FEE` は animData +0xc4 ではなく BSFaceGenNiNode +0xc4 (`55D090`) と訂正。修飾 8/11・9/10 は `54F5E0` で `max(0,差)` に分離し `0<w<=1` のみ適用（i=8:max(0,w8-w11), 11:max(0,w11-w8), 9:max(0,w9-w10), 10:max(0,w10-w9)、14..16 skip）。顔 DDS age は `5551C0` の `6EDD30(T,0,0,0,F)`→floor→ftol 下位 byte で、`551A00` は `Textures\%s%c%d.dds`（0..100、10 刻み fallback）。BlockA は T+0x25C の 20×0x20（+0=1,+4=50,+0xC data 50f32,+0x18 scale,+0x1C offset）。`0xB120B0` は .data の読取専用 `0xFFFFFFFF`（参照は `52d01e` の読取のみ、INI 表は 0xB120B4 起点）、F+0xC0 は常に -1 で `555c2c` の `cmp`,0; jne により `_50.NIF` 分岐は到達不能。`52DED0` は容器 2 個と animData のみでメッシュ手続き生成なし。
+- **反映**: `tmp/re/v1046_facegen_residuals.md`（19 claims。branch `365-facegen-residuals`、commit `7dd66678` + `40b73fd8`、push 済み）。`docs/data/*`・`knowledge/re/claims.jsonl` 再生成（値表シフト含む）。
+- **検証**: `gen_data_tsv.py --check` / `gen_value_tables.py --check` / `gen_claims_jsonl.py --check` OK、`test_data_tsv.py` / `test_precheck_v2.py` / `test_precheck_frontmatter.py` / `test_claims_jsonl.py` / `test_code_ref_audit.py` ALL PASS、`precheck.py` OK。CI: Android CI run `52351659358` success、Real-data gates run `52351665351` success（head `40b73fd8`）。
+- **未確認**: F 先頭 0x30B コンテナを埋める `5221C0`/`552880`/`552990` 経路のデータ由来（部分確定）、`551A00` のアーカイブ vtable+4 引数の意味名、各 API のゲーム的意味名。branch は未マージ（PR 未作成、人間承認待ち）。
+- **次**: merge 裁定。
+
+## 2026-12-29 (54) — #254 bhkPackedNiTriStripsShape collection path canon v1045
+
+- **裁定**: 20.0.0.5 実検体 `ruinsroomfloora01`/`ruinshallnxfloora01` で engine の `hkPackedNiTriStripsData` read（slot7 `8C4ED0`）は Triangles→Vertices→SubParts を読み data 110B、`bhkPackedNiTriStripsShape` read（slot7 `8C57E0`）は helper 0x30B を作り RadiusCopy/ScaleCopy/DataRef を読む shape 56B。nif.xml/walker の data 96B + shape 70B とは帰属が異なるが合計 166B・次ブロック境界は一致。post-load `8C56E0`→base `89D6C0`→slot28 `8C5340` が inner `hkPackedNiTriStripsShape`（vtable `0xA9940C`, 0x40B）を生成し `[shape+8]` に設定、helper を解放。save `8C5860` の helper 生 0x20B 漏出は fixture の Unused01/Unused02 と整合（部分確定）。
+- **反映**: `tmp/re/v1045_bhk_packed_shape_collection_path.md`（29 claims、`claims.tsv#5909-5937`）commit `e5dfbbc2`。`Android CI` の code ref audit 失敗を受け `tmp/re/v1003_code_ref_audit.tsv` を再生成 commit `0d7392d4`。branch `254-bhk-packed-collection` push 済み。
+- **検証**: `gen_data_tsv.py --check` / `gen_value_tables.py --check` / `gen_claims_jsonl.py --check` OK、`test_code_ref_audit.py` ALL PASS、`precheck.py` OK。CI: Real-data gates run `52346139500` success、Android CI run `52346134312` success（head `0d7392d4`）。初回 Android CI run `52341443333` は audit 不一致 + emulator boot timeout で failure。
+- **未確認**: 実行時 save の直接観測（helper 漏出は部分確定）。branch は未マージ（PR 未作成、人間承認待ち）。
+- **次**: merge 裁定（`#254` は tsumugi done 済み）。
+
 ## 2026-12-29 (53) — #367 RaceSexPanel ボタン行ラベルを ink 色に
 
 - **裁定**: `#367` は `UIButton` 既定の白 `labelColor` を engine default ink `RGB(117,59,33)`（`#230` / `v686`: template 101 の text は色未指定、TileText default）へ合わせる。色のみの修正で、ボタン行のラベル位置/フォント（XML user2/user6）と `Done`/`Player` の色は対象外。
