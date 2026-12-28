@@ -36,3 +36,7 @@
 - In parallel, map **relationships between data/artifacts** and analyze areas not yet analyzed; include the relationship analysis in the same parallel batch.
 - After a batch completes, run a **Review**; if it surfaces new tasks, queue them and execute them in **recommended (priority) order**.
 - Report batch status concisely: done / in-progress / new tasks found / next recommended order.
+
+## tsumugi complete_task (added 2026-12-28, user directive)
+- If `complete_task` returns `PLAN_TOKEN_MISMATCH` at apply time, pass the SAME arguments to dry-run and apply (including `--reason`): the plan token hashes state AND arguments.
+- Workaround: run `complete_task <id> --expected-version <v>` explicitly without `--plan-token` (verified with tsumugi 0.3.0).
