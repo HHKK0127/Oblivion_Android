@@ -23,9 +23,10 @@ public:
     void render() override;
 
     // Index cycler drawing (spec §10.9): the toggles that step through a list
-    // (211 Race, 214 Style, 215 Hair Color) draw a left arrow, a right arrow and
-    // a position marker. The value lives in the panel's Element descriptor and is
-    // passed in at draw time, so UIToggle keeps no index state (#195).
+    // (211 Race, 214 Style, 215 Hair Color, 204 Eyes) draw the pressed markers
+    // (#8 stage 4) and left/right arrows. The value lives in the panel's
+    // Element descriptor and is passed in at draw time, so UIToggle keeps no
+    // index state (#195).
     void renderIndex(int index, int count);
 
     void setChecked(bool checked) { checked_ = checked; }
@@ -60,6 +61,24 @@ public:
     }
     bool hasArrowTextures() const { return arrowTexLeft_ != 0 && arrowTexRight_ != 0; }
 
+    // #8 stage 4: the canon row markers (race_template_toggle_marker /
+    // _marker_2, v676 section 4). The original gates both on the dynamic
+    // _mouseover_any trait (alpha = 255 on hover, 0 otherwise); touch has no
+    // hover, so the port shows them while the row is pressed. Geometry is
+    // canvas px (x=-10/y=25/w=parent.width/h=64 for the full bar, 104x64 for
+    // the cut cap), so the instantiator hands over layoutScale().
+    void setMarkerTextures(unsigned int full, unsigned int cut) {
+        markerTexFull_ = full;
+        markerTexCut_ = cut;
+    }
+    bool hasMarkerTextures() const { return markerTexFull_ != 0 && markerTexCut_ != 0; }
+    void setMarkerScale(float scale) { markerScale_ = scale; }
+    void setPressed(bool pressed) { pressed_ = pressed; }
+    bool isPressed() const { return pressed_; }
+    // Marker alpha in 0..255: 255 while held, 0 otherwise (the touch
+    // counterpart of the canon mouseover alpha). Pinned by the host suite.
+    int markerAlpha() const { return pressed_ ? 255 : 0; }
+
     // Effective index-cycler arrow geometry (device px); `y` is relative to the
     // row top. Used by renderIndex() and pinned by the host suite: with no
     // override it is the historical default (0.8*row height, vertically centred,
@@ -82,4 +101,8 @@ private:
     float arrowY_ = 0.0f;
     unsigned int arrowTexLeft_ = 0;
     unsigned int arrowTexRight_ = 0;
+    unsigned int markerTexFull_ = 0;
+    unsigned int markerTexCut_ = 0;
+    float markerScale_ = 0.0f;
+    bool pressed_ = false;
 };

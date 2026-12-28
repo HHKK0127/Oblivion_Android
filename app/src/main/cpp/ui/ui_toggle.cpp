@@ -50,6 +50,30 @@ void UIToggle::renderIndex(int index, int count) {
     const float awL = g.leftW;
     const float awR = g.rightW;
 
+    // #8 stage 4: row markers (race_template_toggle_marker / _marker_2, v676
+    // section 4). Touched: alpha is 255 only while the row is pressed (the
+    // touch substitute for the canon mouseover alpha); non-pressed draws
+    // nothing. Depth 1/2 sits below the arrows (depth 4) and value (depth 5).
+    if (markerAlpha() == 255 && hasMarkerTextures()) {
+        const float ms = markerScale_ > 0.0f ? markerScale_ : 1.0f;
+        const float mh = 64.0f * ms;
+        const float my = abs.y + 25.0f * ms;
+        const glm::vec4 white(1.0f, 1.0f, 1.0f, 1.0f);
+        // marker: dialog_selection_full.dds (atlas 2048x64, painted left 1053px)
+        // at x=-10, w=parent.width.
+        const float fullU1 = 1053.0f / 2048.0f;
+        UIDrawHelper::drawTexturedQuad(abs.x - 10.0f * ms, my,
+                                       w, mh, markerTexFull_, white, screenWidth, screenHeight,
+                                       0.0f, 0.0f, fullU1, 1.0f);
+        // marker_2: dialog_selection_cut.dds (128x64, painted left 104px) at
+        // x=parent.width+15-104 with w=104.
+        const float cutW = 104.0f * ms;
+        const float cutU1 = 104.0f / 128.0f;
+        UIDrawHelper::drawTexturedQuad(abs.x + w + (15.0f - 104.0f) * ms, my,
+                                       cutW, mh, markerTexCut_, white, screenWidth, screenHeight,
+                                       0.0f, 0.0f, cutU1, 1.0f);
+    }
+
     // Left / right arrows (race_template_toggle_left/_right, spec §10.9).
     if (hasArrowTextures()) {
         // #235: draw the extracted shared_arrow_left/right art. The PNG is 128x64
@@ -70,16 +94,9 @@ void UIToggle::renderIndex(int index, int count) {
                                       screenHeight);
     }
 
-    // Position marker: cell `index` of `count` between the arrows. `count` is the
-    // descriptor's index span (index_max - index_min + 1); `index` is the value
-    // the panel holds.
-    if (count > 0) {
-        const float track = w - awL - awR;
-        if (track > 0.0f) {
-            const float cell = track / static_cast<float>(count);
-            const glm::vec4 markColor(0.30f, 0.45f, 0.70f, 0.9f);
-            UIDrawHelper::drawColoredQuad(abs.x + awL + cell * static_cast<float>(index), y, cell,
-                                          h, markColor, screenWidth, screenHeight);
-        }
-    }
+    // #8 stage 4: the invented blue index cell (stage 1 placeholder) is gone;
+    // the canon position feedback is the value text (stage 3) plus the pressed
+    // marker above.
+    (void)index;
+    (void)count;
 }

@@ -135,3 +135,32 @@ main           全体        : changed(>8)=0 max=5
 EyeDefault フォールバック（Sheogorath 等の空眼リスト）は実機/エミュレータで到達可能な既定 race に無く、
 host pin（eyeNames={"Blue"}）のみで検証（emulator 未確認）。
 ```
+
+## stage 4（押下中のみ marker alpha 255・青セル撤去）
+
+- 実装: v676 §4 の toggle marker を touch 用に押下連動させる。
+  `race_template_toggle_marker` = dialog_selection_full.dds（2048x64、左 1053px 描画）: x=-10, y=25,
+  w=parent.width, h=64。`race_template_toggle_marker_2` = dialog_selection_cut.dds（128x64、左 104px 描画）:
+  104x64, x=parent.width+15-104, y=25。alpha は押下中のみ 255（非押下 0、canon の mouseover の touch 代替）。
+  `UIToggle` に pressed 状態 / marker textures / marker scale を追加し、`renderIndex` から青セルを撤去。
+  押下は `Renderer::onTouchEvent`（共用ファイル、触った関数として宣言）が DOWN で setPressedToggle、
+  UP/CANCEL と `RaceSexPanel::setVisible(false)` で clearPressedToggle。
+- 再現: emulator-5554 / 1920x1200 / 240dpi / stage 4 APK（md5 `9a68ed9139cf0019eefafd1ed673829b`）。
+  テクスチャロード確認（logcat）: `dialog__dialog_selection_cut.png` id=196 / `dialog__dialog_selection_full.png` id=197。
+  押下: Hair ページの Style 行 (450,302) を `input motionevent DOWN 450 302` で保持 → 離上。
+  保存: 1920x1200 の生キャプチャを 1280x800・256 色（Pillow, dither=NONE, optimize）に縮小して保存
+  （std hold=62.0 / released=62.4）。下の画素差分は 1920x1200 生キャプチャで計測した値。
+
+| ファイル | 内容 |
+|---|---|
+| `after_stage4_hold_1920x1200.png` | Style 行押下中（押下 marker 表示、値は DOWN で Fins→Dorsal Ridge に変化） |
+| `after_stage4_released_1920x1200.png` | 離上後（marker なし、値 Dorsal Ridge） |
+
+画素差分（押下前の同一 Hair ページ → hold / released、閾値 >8）:
+
+```text
+hold vs pre-press : changed=31925 max=246 bbox=(112,275)-(766,354)   （marker: x=-10*s..右 cut 端）
+released vs hold  : changed=27925 max=236 bbox=(112,275)-(766,354)   （marker 消滅）
+released vs pre   : changed=4111  max=241 bbox=(340,294)-(536,322)   （値テキスト Fins→Dorsal Ridge のみ）
+marker の左端 112 / 右端 766 は画面・パネル内で欠けなし（パネル背景 x63..835、pane x125..750、cut は右へ 104*s）。
+```

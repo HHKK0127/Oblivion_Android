@@ -72,6 +72,16 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
     static const unsigned int arrowTexRight =
         TextureLoader::loadTextureFromAsset("textures/ui/menus/shared__shared_arrow_right.png");
 
+    // #8 stage 4: the canon toggle row markers (v676 section 4):
+    // race_template_toggle_marker = dialog_selection_full.dds (2048x64 atlas,
+    // painted left 1053px) and race_template_toggle_marker_2 =
+    // dialog_selection_cut.dds (128x64, painted left 104px). Loaded ONCE per
+    // process; a zero id leaves the widgets with no marker.
+    static const unsigned int toggleMarkerFull = TextureLoader::loadTextureFromAsset(
+        "textures/ui/menus/dialog__dialog_selection_full.png");
+    static const unsigned int toggleMarkerCut = TextureLoader::loadTextureFromAsset(
+        "textures/ui/menus/dialog__dialog_selection_cut.png");
+
     // #234 item 3: the chargen button row's canon feedback is
     // race_template_button_marker = Menus\Shared\dialog_selection_full.dds
     // (race_sex_menu.xml L360-394), extracted to PNG (2048x64, painted in the
@@ -123,6 +133,9 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
                                          36.0f * arrowScale, 35.0f * arrowScale);
                 // #235: texture the arrows (falls back to quads if a load failed).
                 toggle->setArrowTextures(arrowTexLeft, arrowTexRight);
+                // #8 stage 4: canon row markers drawn while the row is pressed.
+                toggle->setMarkerTextures(toggleMarkerFull, toggleMarkerCut);
+                toggle->setMarkerScale(arrowScale);
                 widget = toggle;
                 break;
             }
@@ -299,6 +312,11 @@ void RaceSexPanel::applyLayout() {
         // where layoutScale() is known for this screen.
         if (auto* slider = dynamic_cast<UISlider*>(e.widget.get())) {
             slider->setCanonTrack(sliderTrackTexture(), s);
+        }
+        // #8 stage 4: marker geometry is canvas px too; keep its scale in sync
+        // with the current screen layout.
+        if (auto* toggle = dynamic_cast<UIToggle*>(e.widget.get())) {
+            toggle->setMarkerScale(s);
         }
         // #217 A: the label sits at the row rect's origin (XML offset (0, 0)), so it
         // shares the row's rect and visibility.

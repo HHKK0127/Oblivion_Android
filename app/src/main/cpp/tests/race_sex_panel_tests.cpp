@@ -2446,6 +2446,37 @@ bool RaceSexPanelTests::runAllTests() {
         record("arrow textures: one zero -> false (quad fallback)", !t.hasArrowTextures());
     }
 
+    // #8 stage 4: the canon row marker (dialog_selection_full / _cut) is gated
+    // on mouseover (v676 section 4); touch has no hover, so the port draws it
+    // only while the row is pressed: alpha 255 when held and 0 otherwise.
+    {
+        UIToggle t;
+        const int idle = t.markerAlpha();
+        t.setPressed(true);
+        const int pressed = t.markerAlpha();
+        t.setPressed(false);
+        const int released = t.markerAlpha();
+        record("toggle marker: pressed alpha 255, non-pressed 0",
+               idle == 0 && pressed == 255 && released == 0,
+               "idle=" + std::to_string(idle) + " pressed=" + std::to_string(pressed) +
+                   " released=" + std::to_string(released));
+    }
+
+    // #8 stage 4: the renderer clears the pressed toggle on TOUCH_UP / CANCEL
+    // (and on panel hide); the panel-side clear must reset the stored id so no
+    // marker survives a cancelled gesture.
+    {
+        RaceSexPanel panel;
+        panel.init();
+        panel.setPressedToggle(RaceSexPanel::STYLE_TOGGLE_ID);
+        const int held = panel.pressedToggleId();
+        panel.clearPressedToggle();
+        const int cleared = panel.pressedToggleId();
+        record("pressed toggle: CANCEL clear resets to -1",
+               held == RaceSexPanel::STYLE_TOGGLE_ID && cleared == -1,
+               "held=" + std::to_string(held) + " cleared=" + std::to_string(cleared));
+    }
+
     // --- #222: a child added after the parent's setScreenSize() inherits the size ---
     // UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is handed,
     // so a child that kept UIComponent's 1920x1080 default would draw every quad at the

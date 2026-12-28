@@ -981,9 +981,10 @@ void RaceSexPanel::render() {
                                             screenWidth, screenHeight);
     }
     // Generic pass: the panel background and every child widget. Then the
-    // index cyclers draw their arrows/marker on top from the Element descriptor
-    // (211 Race, 214 Style, 215 Hair Color, 204 Eyes; the #8 stage 2 removal of
-    // the invented checkbox leaves only the arrows/cell).
+    // index cyclers draw their pressed marker / arrows on top from the Element
+    // descriptor (211 Race, 214 Style, 215 Hair Color, 204 Eyes; #8 stage 4
+    // replaced the invented checkbox, blue cell and value-less row with the
+    // canon markers, arrows and value text).
     UIPanel::render();
     for (const Element& e : elements_) {
         if (e.type != ElemType::Toggle) continue;
@@ -993,6 +994,7 @@ void RaceSexPanel::render() {
         }
         if (!e.widget || !e.widget->isVisible()) continue;
         if (auto* toggle = dynamic_cast<UIToggle*>(e.widget.get())) {
+            toggle->setPressed(e.id == pressed_toggle_id_);
             toggle->renderIndex(toggleDisplayIndex(e), toggleDisplayCount(e));
         }
     }

@@ -9576,12 +9576,16 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
             // scroll-drag case, so no marker lingers while the list is dragged).
             chargenPressedButton = nullptr;
             chargenPressedId = -1;
+            raceSexPanel->clearPressedToggle();  // #8 stage 4: no press survives a gesture
             if (!raceSexPanel->beginScrollDrag(x, y)) {
                 const int id = raceSexPanel->hitTestScreen(x, y);
                 if (id == RaceSexPanel::RACE_TOGGLE_ID ||
                     id == RaceSexPanel::STYLE_TOGGLE_ID ||
                     id == RaceSexPanel::HAIR_COLOR_TOGGLE_ID ||
                     id == RaceSexPanel::EYES_TOGGLE_ID) {
+                    // #8 stage 4: touch substitute for the canon hover marker;
+                    // the marker alpha is 255 while the row is held.
+                    raceSexPanel->setPressedToggle(id);
                     // spec §10.4/§10.9: the panel owns the left/right decision
                     // from the tapped half of the row. 211 cycles the race; 204
                     // Eyes / 214 Style / 215 Hair Color step their index cycler.
@@ -9656,6 +9660,8 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                 chargenPressedId = -1;
             }
             raceSexPanel->endScrollDrag();
+            // #8 stage 4: release the toggle press marker on UP/CANCEL.
+            raceSexPanel->clearPressedToggle();
             // t#235: the gesture is finished - drop the owner latch.
             titleChargenOwner = TitleChargenOwner::None;
         }

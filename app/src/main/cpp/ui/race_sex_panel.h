@@ -362,6 +362,21 @@ public:
     // the eye/hair FULL names, HairColor the colour name). Pure logic, host-testable.
     std::string toggleValueText(int id) const;
 
+    // #8 stage 4: the index-cycler toggle currently held (id, or -1). The
+    // renderer drives this on TOUCH_DOWN/UP/CANCEL; render() pushes it into the
+    // UIToggle pressed state so the canon marker alpha is 255 while held, 0
+    // otherwise (touch substitute for mouseover, v676 section 4).
+    void setPressedToggle(int id) { pressed_toggle_id_ = id; }
+    void clearPressedToggle() { pressed_toggle_id_ = -1; }
+    int pressedToggleId() const { return pressed_toggle_id_; }
+    // Hiding/discarding the panel must drop any held toggle so the marker can
+    // never stick when no TOUCH_UP arrives (the renderer hides the panel via
+    // RaceSexPanel*; this shadows UIComponent::setVisible non-virtually).
+    void setVisible(bool visible) {
+        if (!visible) clearPressedToggle();
+        UIComponent::setVisible(visible);
+    }
+
     // --- Name + confirm + commit (spec §10.1/§10.3) ---
     // The original rejects a name that is empty, contains a space, or is
     // unchanged from the current one (0x5CCA77). `player_name_` is the entered /
@@ -691,6 +706,8 @@ private:
     // V-631-1b: the Gender toggle's value (false = Male, true = Female). Seeded
     // from Player::gender on open and read back by the renderer's commit.
     bool gender_female_ = false;
+    // #8 stage 4: id of the index-cycler toggle currently held (or -1).
+    int pressed_toggle_id_ = -1;
 
     // Race selection + confirm state (spec §10.2/§10.4).
     std::vector<RaceEntry> races_;
