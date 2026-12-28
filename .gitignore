@@ -185,3 +185,11 @@ rust/target/
 
 # Havok fixture (lane W / v1070). *.nif は 22 行目で無視されるため再包含。
 !docs/evidence/fixtures/havok/**
+
+# Local opencode workspace and duplicate Cursor config (not project source)
+.opencode/node_modules/
+.opencode/.cursor/
+
+# Local pilot_1a analysis artifacts (untracked outputs; tracked inputs stay)
+docs/evidence/pilot_1a/dds_pixels_*.py
+docs/evidence/pilot_1a/v905_*.png
