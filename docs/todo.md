@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 60cf8d0afd5b8bcfb00c3d48d1034ceba6e8e316 -->
+<!-- hash: efaaf8bcc671cb7c000bbd7735a43a12b6a0acc4 -->
 
 ## todo
 
@@ -22,8 +22,6 @@
   > ai-todo:#214  現状は commit ログに名前が無く、名前を描く画面も無いため、ダイアログの名前長（accepted 長と一致）からしか推論できない。触る: game/chargen_commit.cpp の LOGI 1 行（#181 の受け入れ後に追加）。#181 の未確認項目として保持。
 - [ ] `      #013` #206 の適用先: actor 側の受け皿を作る。
   > ai-todo:#211  [+0x870]（hair mesh 選択、FUN_005c5b00）/ [+0x88C]（HairColor 値、FUN_005cdef0 が user0 をキャッシュ）+ [+0x8F0+idx*4]（16 件の色パレット、FUN_005c5f00 が user0 で添字）。#199 の Eyes [+0x87C] と同じ設計なので相互参照を張る。片方で決めたフィールド形をもう片方が使う。
-- [ ] `      #014` 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。
-  > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [ ] `      #026` 【人間承認待ち・中優先】docs/RE_EXE_REPORT.md の Menu vtable slot 3 の誤ラベル訂正（RE v623 §0・§2 が指摘）。
   > ai-todo:#173  現状は slot 3 を『init』、slot 11 を『handler』と記述しているが、xOBSE 一次資料＋我々の実読で正しくは slot3=HandleClick（例 RaceSexMenu=0x5CC200）／slot11=Update 相当（例 RaceSexMenu=0x5CE570）／slot12=HandleKeyboardInput（0x5C3DD0）。該当箇所: 2977行（列ヘッダ `[0] dtor | [3] init | [11] handler`）／3040行（`[3]=FUN_005cc200（大規模キャラクタ生成初期化）`）／3123行 §29.4（`**[3] init FUN_005cc200**: 1586 行の大規模初期化`）／3078行 §29.2 HUDMainMenu（`[3] init FUN_005a68c0`）／3097行 §29.3 DialogMenu（`[3] init FUN_0059f010`）。正しくは RaceSexMenu の構築＝non-virtual builder FUN_005ca010（chargen 専用・0x40C 直値。v615）で、FUN_005cc200 は buttonID を `GetTile(elem,page).user0` と比較して分岐するクリックハンドラ（v623 §3）。#104 により docs/RE_EXE_REPORT.md は自動コミット対象外のため承認が必要。訂正は他メニュー（HUDMain/Dialog 等）の slot3 記述にも波及するため、§29 全体の整合を取る。根拠: tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md §0/§2/§3。
 - [ ] `      #029` 【作製・低優先（#164 verifier 残 nit）】導入ムービー C-1 コミット 5292aa37 の verifier APPROVE 時に残った nit 4件を整理する。
@@ -140,6 +138,8 @@
 
 ## done
 
+- [x] `      #014` 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。
+  > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [x] `      #015` host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_ta
   > ai-todo:#208  il 等）で host ビルドが落ちる（2026-11-28 実測）。他マシンや CI でも静かに再現する。恒久対応: 既定を repo 相対の rust/ にし、解決後に必須シンボル（esm_plugin_unindexed_tail 等）の存在を検証して落とす。対象は tools/host_tests/run_host_tests.sh と run_host_tests_msvc.ps1（CMakeLists 側は既に ${CMAKE_CURRENT_SOURCE_DIR}/../../../../rust で正しい）。回避は OBLIVION_RUST_DIR=<repo>/rust。
 - [x] `      #023` 【RE レーン依頼・中優先】Race ページの説明文本体（選択種族の DESC）の供給元と流し込み先 trait。
