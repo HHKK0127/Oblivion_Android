@@ -104,6 +104,11 @@ void RaceSexPanel::instantiate(TextRenderer* text_renderer) {
                 auto button = std::make_shared<UIButton>(e.label);
                 button->setLabel(e.label);
                 button->setTextRenderer(text_renderer);
+                // #367: the button row's TileText uses the engine default ink
+                // (RGB 117,59,33, #230) like the toggle/slider labels. UIButton's
+                // default white label washed out on the parchment once the
+                // title's plain outline stopped leaking into chargen.
+                button->setLabelColor(glm::vec3(kLabelColor.x, kLabelColor.y, kLabelColor.z));
                 // #234 item 3: blank row + press marker (the touch substitute for
                 // the original's hover marker). The marker geometry is canvas px,
                 // so hand the button the row's layout scale.
