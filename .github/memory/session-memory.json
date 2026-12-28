@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-28T15:10:54Z",
+  "lastUpdated": "2026-12-28T18:30:48Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17514,15 +17514,51 @@
         "emulator"
       ],
       "content": "2026-12-29 #367 RaceSexPanel の Race/Face/Hair ボタン行ラベル色修正: commit b9278e9e。UIButton の labelColor 既定白 (1,1,1) を、toggle/slider 行ラベルと同じ engine default ink RGB(117,59,33)（kLabelColor、#230/v686: race_template_button の text は色未指定で TileText default）に setLabelColor(glm::vec3(kLabelColor.x,y,z)) で変更。D: worktree 367-button-label で x86_64 単一 ABI build（gradlew assembleDebug -Pandroid.injected.build.abi=x86_64、APK は app/build/intermediates/apk/debug/app-debug.apk、md5 95a3db1c136ce4e5ab0d41ae153fd44e、6m37s）。emulator-5554 の2回目 chargen で before ae8f49a8 / after 95a3db1c: changed=2018px bbox(407,289)-(467,546) のボタン文字のみ、bright>215 5654→3944、inklike 0→526、証跡 docs/evidence/367/。Done/Player 色とボタン位置/フォントは対象外、実機未確認。"
+    },
+    {
+      "id": "opencode-254-bhk-packed-canon-20261229",
+      "timestamp": "2026-12-28T18:30:48Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "254",
+        "re",
+        "havok",
+        "bhkPackedNiTriStripsShape",
+        "hkPackedNiTriStripsData",
+        "canon",
+        "v1045"
+      ],
+      "content": "#254 bhkPackedNiTriStripsShape collection path canon v1045 (tmp/re/v1045_bhk_packed_shape_collection_path.md, 29 claims, branch 254-bhk-packed-collection, commits e5dfbbc2 + 0d7392d4). 20.0.0.5 実検体 ruinsroomfloora01/ruinshallnxfloora01: engine hkPackedNiTriStripsData read slot7 0x8C4ED0 は Triangles→Vertices→SubParts を版ゲートなしで読み data 110B、bhkPackedNiTriStripsShape read slot7 0x8C57E0 は helper 0x30B を作り RadiusCopy/ScaleCopy/DataRef を読む shape 56B。nif.xml/walker の data 96B + shape 70B とは帰属差だが合計 166B と次ブロック境界は同じ。post-load 8C56E0→base 89D6C0→slot28 8C5340 が inner hkPackedNiTriStripsShape (vtable 0xA9940C) を 0x8C48A0 で作り [shape+8] に設定、helper を解放。save 8C5860 の helper 生 0x20B 漏出 (+4 Data ptr, +0xC 未初期化 0xCDCDCDCD) は fixture の Unused01/Unused02 と整合（部分確定）。CI Android 52346134312 success / Real-data 52346139500 success (head 0d7392d4)。"
+    },
+    {
+      "id": "opencode-365-facegen-residuals-20261229",
+      "timestamp": "2026-12-28T18:30:48Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "365",
+        "288",
+        "facegen",
+        "re",
+        "animData",
+        "54f5e0",
+        "551a00",
+        "6edd30",
+        "b120b0",
+        "canon",
+        "v1046"
+      ],
+      "content": "#365 FaceGen 残RE canon v1046 (tmp/re/v1046_facegen_residuals.md, 19 claims, branch 365-facegen-residuals, commits 7dd66678 + 40b73fd8). 確定: BSFaceGenAnimationData vtable 0xA6424C。外部重み供給元は会話ボイス FUN_005F7310→FUN_00493D50 (animData +0x7c/+0xa0/+0xa4/+0xa8) と AI/actor 群 FUN_006282B0(+0x80)・FUN_00601790/FUN_00603500(+0xc8/+0xd0/+0x78)・+0x9c 群。+0xac/+0xb0/+0xc4/+0xcc の外部呼出は 0 件。553FEE は animData +0xc4 ではなく BSFaceGenNiNode +0xc4 (55D090) と訂正。修飾 8/11・9/10 は 0x54F5E0 で out1=max(0,-x)/out2=max(0,x) (x=b-a) に分離し 0<w<=1 のみ適用 (i=8:max(0,w8-w11), 11:max(0,w11-w8), 9:max(0,w9-w10), 10:max(0,w10-w9), 14..16 skip)。顔DDS age は 5551C0 の 6EDD30(T,0,0,0,F)→floor→ftol 下位 byte を slot0 のみ 551A00 へ渡す。551A00 は Textures\\%s%c%d.dds (0..100、gender 0=M/1=F、末尾拡張子を切る、不在は (age/10)*10 から 10 刻み fallback、全滅で空文字)。BlockA は T+0x25C の 20×0x20 (+0=1,+4=50,+0xC data 50f32,+0x18 scale,+0x1C offset)、6EE270 が si.ctl tail を読む。0xB120B0 は .data の 0xFFFFFFFF で参照は 52d01e の読取のみ、INI 表は 0xB120B4 起点。F+0xC0 は 527e1b と 52cd50 で -1、555c2c の cmp,0; jne で _50.NIF 分岐は到達不能。52DED0 は容器 2 個と animData のみでメッシュ手続き生成なし。部分確定: F 先頭 0x30B コンテナを埋める 5221C0 経路のデータ由来。CI Android 52351659358 success / Real-data 52351665351 success (head 40b73fd8)。"
     }
   ],
   "metadata": {
-    "totalEntries": 1179,
+    "totalEntries": 1181,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-28T15:10:54Z",
-    "entry_count": 1179,
-    "last_updated": "2026-12-28T15:10:54Z"
+    "lastUpdated": "2026-12-28T18:30:48Z",
+    "entry_count": 1181,
+    "last_updated": "2026-12-28T18:30:48Z"
   },
   "last_updated": "2026-12-28T15:10:54Z"
 }
