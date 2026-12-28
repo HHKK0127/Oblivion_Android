@@ -1325,17 +1325,16 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 ## High Priority (loop is acting or waiting on human)
 
-- **`master` = `0a22689e`（PR #9 merge 済み）、CI success 確認済み**（`Android CI 52160718676` / `Real-data gates (synthetic fixtures) 52160718680`、head `0a22689e`、2026-12-27T19:36:04Z）。PR #9 の branch `354-dialogue-result` と `backup/354_prerebase` は削除済み、worktree `Oblivion_wt_354` / `Oblivion_wt_008c` は削除済み、open PR 0。Impact: 現在の master は緑・未処理の PR なし。Next: なし（監視のみ）。
-- **Working tree dirty（22 件）**: tracked `M .github/memory/session-memory.json`、untracked 21 件は `docs/evidence/038/`・`docs/evidence/230/before_dx0_*`・`docs/evidence/234/15..16`・`docs/evidence/273/01_book_path_resolution.md`・`docs/evidence/corpus_sweep/*`・`docs/evidence/pilot_1a/*`・`docs/claims.md.bak-20261206`・`.opencode/.cursor/`・`tools/survey/`。Impact: HEAD と working tree が一致しない。Next: オーナーが内容確認して commit 判断。L1 では触らない。Estimate: review 15分。
 - **[Issue #8](https://github.com/HHKK0127/Oblivion_Android/issues/8)** open（2026-12-14 作成、未アサイン）: `VideoDecoderJNI::createDecoder leaks its JNI global ref`。Impact: JNI global ref リークの指摘。Next: 人間が triage し、必要なら tsumugi 起票。L1 は着手しない（week 1 自動修正なし）。Estimate: 調査 30–60分。
-- **tsumugi `#355`（high・todo）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB）**。Impact: 実機受入が全停止。Next: 人間が実機検証を許可（装置待ち）。Estimate: 人間アクション待ち。
+- **tsumugi `#355`（high・todo）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB）**。Impact: 実機受入が全停止。Next: 計測トラックで emulator PSS を取得して削減候補を絞る（実機到着待ちで止まらない）。Estimate: 計測 30-60分。
 
 ## Watch List
 
-- **tsumugi high・todo**: `#038`（chargen UI 視覚品質、`docs/evidence/038/` 未追跡あり）、`#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
+- **tsumugi high・todo**: `#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
 - **tsumugi in_progress**: `#308`（corpus 整備、high）、`#009`（SkillsMenu/ClassMenu ウィザード）、`#016`（chargen commit class guard、low）。Next: 他レーン/セッションの進捗を監視。
-- **人間裁定待ち**: `#8` stage 4 マーカー（押下中のみ alpha 255）、`#014`/`#228`/`#038` の close 裁定、`#241` は D10 仕様ファイル不在。Next: 裁定が出たら反映。
-- **Untracked 証跡・調査物（削除・コミットしない）**: `docs/evidence/038/`、`docs/evidence/230/before_dx0_*`、`docs/evidence/234/15..16`、`docs/evidence/273/01_book_path_resolution.md`、`docs/evidence/corpus_sweep/*`、`docs/evidence/pilot_1a/*`、`tools/survey/`、`docs/claims.md.bak-20261206`、`.opencode/.cursor/`（21 件）。Next: オーナー確認まで保持。
+- **人間裁定待ち**: `#241` は D10 仕様ファイル不在、`#7` は checkbox 撤去済みで要見直し。Next: 裁定が出たら反映。
+- **close 済み・実機は `#355`**: `#014` / `#228` / `#038` は close 済み（emulator 証跡あり、実機 `G0011K0602760BPN` は `#355` OOM のため未確認。実機確認は `#355` 側で担保する）。`#8 stage 4` は裁定済みで着手可。
+- **Working tree**: tracked dirty は `.github/memory/session-memory.json` のみ、untracked なし（038/230/234/273 証跡・corpus_sweep・.gitignore を整理済み、`docs/claims.md.bak-20261206` 削除済み）。
 - **`Default path smoke (headless emulator)`**: merge commit `0a22689e` の check は skipped（fail ではない）。PR #9 の fail は merge により解消。Next: 再発時のみ emulator boot ログを確認。Estimate: 監視のみ。
 - **解消済み（今回更新）**: PR #9 は merge 済み（`0a22689e`）で merge 承認待ちを解消。`354-dialogue-result` / `backup/354_prerebase` 削除と `Oblivion_wt_354` / `Oblivion_wt_008c` 削除を確認。Issue `#5` は 2026-11-09 に CLOSED、2026-10-25 の `85a057c7` CI 失敗は `19fafb7f` で修正済み、前回 (39) の `f17c457e` CI in_progress は `1b94b219` の CI success で解消。
 
