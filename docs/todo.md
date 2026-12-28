@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: d387bf078ba1ca388b65952d19d1788cc6117d92 -->
+<!-- hash: d117ea1fa76f62f18bdf91c76feb7e2af9eede9c -->
 
 ## todo
 
@@ -12,8 +12,6 @@
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
 - [ ] `      #010` UIButton のラベル計量を activeFont に追従させる（getGlyphBearingX/getGlyphHeight/getGlyphOffsetY が常に Roboto）
   > ai-todo:#220
-- [ ] `      #011` probe_race_counts.py の出力行順が実機の巡回順と違うため、CSV/TSV の行番号でタップ数を決めると外す。
-  > ai-todo:#216  CSV は `rows.sort(key=lambda x: (x["male"], x["female"], x["formid"]))`（probe_race_counts.py:150）で並べ替えており、UI は getAllRaces() の ESM レコード順。対策はどちらか 1 つ: (a) `--esm-order` を足して出力順を ESM 順に切り替えられるようにする、(b) CSV/TSV に `esm_index` 列（playable のみ 0..N-1、非 playable は空）を足す。作業場所は D:\re（リポジトリ外）なので、変更後は MANIFEST.sha256 を更新し、#210 の実機表（Argonian 0 / Nord 1 / Breton 2 / WoodElf 3 / Khajiit 4 / DarkElf 5 / Orc 6 / HighElf 7 / Redguard 8 / Imperial 9）と一致することを 1 回確認する。 #210 の検証には含めない。
 - [ ] `      #012` #181 の未確認を解消する観測手段: \`chargen commit applied\` のログ行に \`name=%s\`（player.name）を足し、実機で受理名が player.name に乗ったことを直接観測できるようにする。
   > ai-todo:#214  現状は commit ログに名前が無く、名前を描く画面も無いため、ダイアログの名前長（accepted 長と一致）からしか推論できない。触る: game/chargen_commit.cpp の LOGI 1 行（#181 の受け入れ後に追加）。#181 の未確認項目として保持。
 - [ ] `      #013` #206 の適用先: actor 側の受け皿を作る。
@@ -144,6 +142,8 @@
 
 - [x] `      #007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
   > ai-todo:#229  （commit 6e0c7848）で**矢印**は landed、背景 9 スライスも 061e5515 で landed。**残は checkbox のみ**。checkbox は XML に無い発明（原作 template 101 は無地）なので、 の裁定（残す/撤去）に従う。
+- [x] `      #011` probe_race_counts.py の出力行順が実機の巡回順と違うため、CSV/TSV の行番号でタップ数を決めると外す。
+  > ai-todo:#216  CSV は `rows.sort(key=lambda x: (x["male"], x["female"], x["formid"]))`（probe_race_counts.py:150）で並べ替えており、UI は getAllRaces() の ESM レコード順。対策はどちらか 1 つ: (a) `--esm-order` を足して出力順を ESM 順に切り替えられるようにする、(b) CSV/TSV に `esm_index` 列（playable のみ 0..N-1、非 playable は空）を足す。作業場所は D:\re（リポジトリ外）なので、変更後は MANIFEST.sha256 を更新し、#210 の実機表（Argonian 0 / Nord 1 / Breton 2 / WoodElf 3 / Khajiit 4 / DarkElf 5 / Orc 6 / HighElf 7 / Redguard 8 / Imperial 9）と一致することを 1 回確認する。 #210 の検証には含めない。
 - [x] `      #014` 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [x] `      #015` host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_ta
