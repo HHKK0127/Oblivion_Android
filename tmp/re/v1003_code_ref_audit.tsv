@@ -31800,13 +31800,13 @@ rust/crates/nif-core/src/header.rs	29	0x10000	hypothesis	v126-223	gate
 rust/crates/nif-core/src/lib.rs	234	0xFFFFFFFF	hypothesis	v434-059	info
 rust/crates/nif-ffi/include/nif_ffi.h	85	0xFFFFFFFF	hypothesis	v434-059	gate
 rust/crates/nif-ffi/include/nif_ffi.h	149	0xFFFFFFFF	hypothesis	v434-059	gate
-rust/crates/nif-ffi/tests/c_abi_check.c	103	0x14000005	hypothesis	v771-009	info
+rust/crates/nif-ffi/tests/c_abi_check.c	103	0x14000005	hypothesis	v1045-004	info
 rust/crates/nif-ffi/tests/c_abi_check.c	135	0xFFFFFFFF	hypothesis	v434-059	info
 rust/crates/nif-ffi/tests/c_abi_check.c	145	0xFFFFFFFF	hypothesis	v434-059	info
 rust/crates/nif-ffi/tests/c_abi_check.c	147	0xFFFFFFFF	hypothesis	v434-059	info
 rust/crates/nif-ffi/tests/c_abi_check.c	301	0xFFFFFFFF	hypothesis	v434-059	info
 rust/crates/nif-ffi/tests/c_abi_check.c	302	0xFFFFFFFF	hypothesis	v434-059	info
-rust/crates/nif-ffi/tests/c_abi_check.c	571	0x14000005	hypothesis	v771-009	info
+rust/crates/nif-ffi/tests/c_abi_check.c	571	0x14000005	hypothesis	v1045-004	info
 rust/crates/plugin-ffi/tests/c_abi_check.c	33	0xFFFFFFFF	hypothesis	v434-059	info
 rust/crates/plugin-ffi/tests/c_abi_check.c	114	0xDEADBEEF	unmatched	-	info
 rust/crates/plugin-ffi/tests/c_abi_check.c	118	0xDEADBEEF	unmatched	-	info
