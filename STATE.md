@@ -2,6 +2,13 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (46) — #241 close（D10 実装済み確認）と #355.1 確定
+
+- **裁定**: `#241` は既に master へ landed 済みのため新規実装せず close。`#355.1` は隔離再測値を確定（(45) に反映済み、`9cd8ed9e`）。
+- **検証**: `#241` = 891bbe8b / 222aecbb / 6c8e32a4 / 6aed94b6 / cbfac3ca / a0aaa208、evidence `docs/evidence/234/d10_9slice_uv.diff`。隔離 PSS 中央値: title 1,017,402 / Main 1,051,515 / Hair 1,044,854 kB（最終 APK 9a68…、title_ok=1 の 3 run）。
+- **未確認**: 実機 `#355`。`#362`/`#363`。
+- **次**: `#362`（smoke warn-only 運用）、`#363`（tooling）、#355 実機到着待ち。
+
 ## 2026-12-28 (45) — #8 stage 4 押下中 marker / #355.1 代理計測 / close 整理
 
 - **裁定**: #8 stage 4 は押下中のみ marker alpha 255（touch 代替）、青セル撤去。tracked 証跡は不変。close は #038/#014/#228/#7（実機は #355 側で担保）。
@@ -1340,7 +1347,7 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 - **tsumugi high・todo**: `#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
 - **tsumugi in_progress**: `#308`（corpus 整備、high）、`#009`（SkillsMenu/ClassMenu ウィザード）、`#016`（chargen commit class guard、low）。Next: 他レーン/セッションの進捗を監視。
-- **人間裁定待ち**: `#241` は D10 仕様ファイル存在確認済み（`tmp/re/v745a_d10_9slice_uv.md`）で実装可（stage 4 CI 後に着手）。Next: 実装。
+- **#241 close**: D10 9-slice crop sub-rect UV は master に landed 済み（`891bbe8b` ほか、evidence `docs/evidence/234/d10_9slice_uv.diff`）のため close。Next: なし。
 - **close 済み（superseded）**: `#7` は #8 stage 2 の checkbox 撤去 + stage 4 の行マーカー実装により close。
 - **close 済み・実機は `#355`**: `#014` / `#228` / `#038` は close 済み（emulator 証跡あり、実機 `G0011K0602760BPN` は `#355` OOM のため未確認。実機確認は `#355` 側で担保する）。`#8 stage 4` は裁定済みで着手可。
 - **Working tree**: tracked dirty は `.github/memory/session-memory.json` のみ、untracked なし（038/230/234/273 証跡・corpus_sweep・.gitignore を整理済み、`docs/claims.md.bak-20261206` 削除済み）。

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 218338aeb86bc51565f81c08256c4025da6c58ea -->
+<!-- hash: 0d6f979b79df8335d2cbcf24d85c46e007d51d27 -->
 
 ## todo
 
@@ -60,8 +60,6 @@
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
 - [ ] `      #232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
   > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
-- [ ] `      #241` 【作製・中優先】9-slice の UV を crop 副矩形へ（v723/v755, #240 裁定）＋ filewidth/fileheight 保持
-  > port は現在テクスチャ全体 0..1。原作は u0=cropx/filewidth, du=width/filewidth（crop 副矩形を filewidth(0xFE7)/fileheight(0xFE8) で正規化、0x58F1AC, v755）。port を crop 副矩形 UV へ直し filewidth/fileheight を保持。bottom/right span=52/51、center に zoom-1/depth2、clamp 無し。根拠 tmp/re/v723_9slice_consumer.md / tmp/re/v755_9slice_uv.md。実装は Part B（L2）。
 - [ ] `      #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #253` 【解析/fixture】HavokMaterial 版境界と SI BSA からの検体抽出
@@ -164,6 +162,8 @@
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
 - [x] `      #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
   > 2026-12-08 BSXFlags 増分 landed（commit 88bde3e3）。実装: nif-core の WalkState.bsx_flags（BSXFlags 腕で u32 を保持）、nif-ffi の nif_bsxflags_count / nif_bsxflags_value（追加のみ）、app NIFParser の bsxFlagsCount/bsxFlagValue、dump.cpp の bsxflags 行（10進+16進）、orig_src（ローカル専用）にも同じ収集。検証: fixture で BSXFlags を含む 75 本のうち 75 本すべて dump_orig=dump_rust（値は 0x2 の非ゼロ）、nif_oracle_check 104 same / 0 diff、assembleDebug BUILD SUCCESSFUL 37m55s。罠: scripts/nif_oracle_check.py --update の find_exe は path+'.exe' を先に見るため、古い Windows 版 dump_orig.exe があると 104 本が parse=0 で焼き直される。今回は .exe を退避して ELF 版で再生成し、amend した。次は bhkCollisionObject の 1 参照で序数規約（ordinal.h）を入れる。
+- [x] `      #241` 【作製・中優先】9-slice の UV を crop 副矩形へ（v723/v755, #240 裁定）＋ filewidth/fileheight 保持
+  > port は現在テクスチャ全体 0..1。原作は u0=cropx/filewidth, du=width/filewidth（crop 副矩形を filewidth(0xFE7)/fileheight(0xFE8) で正規化、0x58F1AC, v755）。port を crop 副矩形 UV へ直し filewidth/fileheight を保持。bottom/right span=52/51、center に zoom-1/depth2、clamp 無し。根拠 tmp/re/v723_9slice_consumer.md / tmp/re/v755_9slice_uv.md。実装は Part B（L2）。
 - [x] `      #245` 【解析・低】戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる（port は独自式）
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 戦闘・魔法・アーマー・疲労の計算式を一次資料と突き合わせる。長い解析。
 - [x] `      #246` 【作製・低】MAG（CastSpellButton）が「何も起きない」実症状の一次原因を特定・修正する（v770）
