@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (44) — evidence 整理（038 close / 230 / 234 / 273）と untracked 仕分け
+
+- **裁定**: untracked 証跡は A 案（untracked のみ量子化して commit、tracked は不変）。#038 は子チケット（#8/#14/#7/#241/#228）へ分割済みのため before 証跡と同時に close。
+- **反映**: `cb4ce787` #038（4 PNG 量子化 + MANIFEST + txt、tsumugi #038 done v746、docs/todo.md [x]）、`b60076bc` #230（before_dx0 3 PNG + txt + MANIFEST）、`bc20bf9b` #234（2 PNG + MANIFEST）、`b3c2b14c` #273（md + MANIFEST）、`66d0f6c0` allowlist 9 行（legacy tier）。`corpus_sweep` 2 TSV / `tools/survey/v923_analysis_gap.py` / `.gitignore`（.opencode/node_modules・.opencode/.cursor・pilot_1a 未追跡出力）/ `.opencode/package*.json` も整理。
+- **検証**: 圧縮後の untracked 9 枚合計 2,931 KiB（038 1,730 / 230 699 / 234 502、全 28 枚 std>=39.0）、content_guard OK（494 rows）、precheck OK、CI `52196343870` / `52196343944` success。`git gc` 後: garbage 0、.git 実サイズ 2.1G（旧 pack 1.46G + loose 1.24G から減少）。
+- **未確認**: `claims.md.bak-20261206` の破棄（#NNN→t#N 書換前の旧スナップショットで吸収不要と判断、削除は承認待ち）、`#014`/`#228` close、実機 `#355`。
+- **次**: `#014`/`#228` close 裁定、`#8 stage 4`、`#355` 実機 OOM、`#241`/`#7`。
+
 ## 2026-12-28 (43) — #308 §2b app 参照一致テスト（biped_slots / FaceGen ラベル）
 
 - **裁定**: §2b「app/ 参照（item_factory ビット / EquipSlot 並び / anim グループ表 / FaceGen ラベル、enum は残し一致テスト）」の残りは、app 側の enum / 表を変えず `docs/data/*.tsv` と突合する純ロジックのホストテストで閉じる。Panel レーンの `race_sex_panel*` は編集しない（新規 suite `AppRefConsistencyTests`）。
