@@ -40,3 +40,8 @@
 ## tsumugi complete_task (added 2026-12-28, user directive)
 - If `complete_task` returns `PLAN_TOKEN_MISMATCH` at apply time, pass the SAME arguments to dry-run and apply (including `--reason`): the plan token hashes state AND arguments.
 - Workaround: run `complete_task <id> --expected-version <v>` explicitly without `--plan-token` (verified with tsumugi 0.3.0).
+
+## External hypotheses (added 2026-12-28, user directive)
+- Never copy code or data from external projects; only concept-level hypotheses may be referenced.
+- Mark external hypotheses as "外部 PR 由来の未検証仮説" and do NOT turn them into claims until verified by tmp/re measurements.
+- If the corresponding layer does not exist in this port, record N/A and stop instead of force-fitting a bug.
