@@ -128,7 +128,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 19 | MouthLips | 115 | slider | 122 | Lipstick dark blue/light red | 0x5CBAFF |"}
   - {target: -, status: hypothesis, text: "| 20 | NoseTex | 116 | slider | 123 | Naso labial lines light/dark | 0x5CBB50 |"}
   - {target: -, status: hypothesis, text: "| 20 | NoseTex | 117 | slider | 124 | Nares small/large | 0x5CBB79 |"}
-値表: claims.tsv#35566-35684, targets.tsv
+値表: claims.tsv#35595-35713, targets.tsv
 
 # v640 — RaceSexMenu 全 118 item ラベル表
 

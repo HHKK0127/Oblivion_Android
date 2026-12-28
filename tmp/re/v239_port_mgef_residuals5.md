@@ -51,7 +51,7 @@ claims:
   - {target: -, status: hypothesis, text: "| N-22 | トークン `0xB33A35`（スチューブ 0x9DAE90 帯）の個別ラベル未特定（隣接 {name,parent} 記述子スチューブなし・0x9DAE30 帯は別系統） | 低 |"}
   - {target: -, status: hypothesis, text: "- **EXE**: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（PE 手動解析: ImageBase 0x400000。.text VA 0x401000 raw 0x400 / .rdata VA 0xA28000 raw 0x627200 / .data VA 0xB02000 raw 0x700C00 rawsize 0x30C00）。capstone 5.0.7（skipdata＋detail）。"}
   - {target: -, status: hypothesis, text: "- **本タスクの走査規模**: .text 線形 225.8 万命令を7系統（scanA: 保存系 direct 呼出し＋dirty 書手呼出し元＋エディタ文字列／scanB: 0x749280 全63サイト＋トークン参照全数／scanC: vtable/RTTI 復号＋ペア記述子消費者／scanD: vtable start 特定＋dirty サイト ECX 実測＋formType 書手／scanE: formType sig 表＋レジスタ間接ディスパッチ列挙＋call 0x70E220 全数／scanF: トークン個別ラベル＋親記述子＋基底 vtable／scanG: ディスパッチャ候補文字列）。"}
-値表: claims.tsv#16081-16123, targets.tsv
+値表: claims.tsv#16110-16152, targets.tsv
 
 # v239_port_mgef_residuals5.md — 移植 MGEF 残点第5束（N-18 対象外記録・N-19/N-20 裁定）
 

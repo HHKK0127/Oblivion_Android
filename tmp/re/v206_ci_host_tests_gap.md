@@ -10,7 +10,7 @@ split: none
 claims:
   - {target: -, status: hypothesis, text: "- 参照 git 状態（read-only）: HEAD = `19fafb7f` \"Save uncommitted changes\"（調査時点）。"}
   - {target: -, status: hypothesis, text: "- run 40164723857（10-25, `85a057c7`）時点の CI 失敗は msvc_compat が先に出たが、**C++ 側は既に Rust ヘッダ依存**。したがって CI の host tests job を緑にするには **(1) msvc_compat ガード修正 ＋ (2) Rust 対応 `.sh` のコミット ＋ (3) workflow に oblivion-re-tools checkout ＋ Rust ビルド ＋ `OBLIVION_RUST_DIR` export の 3 点が揃う必要**がある。どれか 1 つでも欠ければ再び失敗する。"}
-値表: claims.tsv#14180-14181, targets.tsv
+値表: claims.tsv#14209-14210, targets.tsv
 
 # V206 — CI host tests 残障害調査（msvc_compat.h / OBLIVION_RUST_DIR）
 

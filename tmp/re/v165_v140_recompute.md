@@ -27,7 +27,7 @@ claims:
   - {target: -, status: hypothesis, text: "| Rs2 | v128_*/v138_11 の `b[va−0x400C00]` 系 rdt | 低 | .text 定数直書き。引数は全件 .text のみを実測（.rdata/.data 引数 0 件）だが共通 util 化時は要統一 |"}
   - {target: -, status: hypothesis, text: "| Rs5 | v140d_out「66 not in R1+adj: 6」vs doc「非生成 5」 | 低 | v140d の P0 実装差（0x4672D0 の FF E0 経路の有無）。**doc の 5 が正**（v165 再計算で gen61/非生成5 を確認） |"}
   - {target: -, status: hypothesis, text: "3. **判定が変わった項目**: ①§3-3 の「P2 差 = F2 誤実装」帰属 → **read_ptr バグ由来**に訂正、②R3「未知22件(0x9E27xx)特定パイプライン」→ 対象消滅（CRT 配列と同定済み）・実対象は未知3件(IAT)、③R-k のバグ範囲（5本/限定10項目）・coverage 78.10% は正。**変わらない**: P3 本命・GT ゼロ損失・A41/B15/C8・186 サイト・66件60/6・P0/P1/P4/P5・coverage（=3-2 全項目）。"}
-値表: claims.tsv#10241-10259, targets.tsv
+値表: claims.tsv#10270-10288, targets.tsv
 
 # V165 — read_ptr() セクション定数バグの波及全調査と v140 派生数値の全体再計算
 

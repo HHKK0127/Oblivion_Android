@@ -124,7 +124,7 @@ claims:
   - {target: 0x6CB990, status: hypothesis, text: "- **`v354_4`（0x6CB990 全文・NiBoolData 0x6E8A30 全文・walk.rs L1653）**"}
   - {target: 0x6CBA80, status: hypothesis, text: "- **`v354_5`（0x6CBA80=即 return・walk.rs NiBoolData arm・0x6E88C0 全文）**"}
   - {target: 0x6D42D0, status: hypothesis, text: "- **`v354_6`（0x6D42D0/4300 全文・0xB3FA80 の TD 登録 thunk 群＝V-350-3 訂正）**"}
-値表: claims.tsv#25845-25960, targets.tsv
+値表: claims.tsv#25874-25989, targets.tsv
 
 # V354: v350 残点6件（V-350-1..6）の裁定 — #128 束①
 

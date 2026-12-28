@@ -22,7 +22,7 @@ claims:
   - {target: -, status: hypothesis, text: "4. band membership: unwind / seh_thunk / xcu_stub / unref は全行帯域 `[0x9A9D50, 0x9D8020)` 内、catch のみ全行帯域外（= 1-2 の物理分離根拠）。"}
   - {target: -, status: hypothesis, text: "5. 宿主付与 10,709 / 10,742、catch 144/144（v166 §2-2 と一致）。multi-host 347 行 / distinct FI 150 / max 253（2 行、FI `0xAF2E8C`）。"}
   - {target: -, status: hypothesis, text: "7. 出力 CSV: 10,870 行 / 1,396,565 B、VA 跨層重複 **4**（seedB ∩ EH region_start: `009b055a` `009b319a` `009b36ff` `009b7dff`、いずれも EH 行が `dup_cat3_backlog` フラグ持ち）。"}
-値表: claims.tsv#10358-10371, targets.tsv
+値表: claims.tsv#10387-10400, targets.tsv
 
 # V170: 台帳追記粒度の統合裁定（EH funclet / Cat-3 三層 / 共有 FI / 追記候補 CSV）
 

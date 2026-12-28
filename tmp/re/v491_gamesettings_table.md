@@ -132,7 +132,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 0xB37D68 | iRemoveExcessDeadComplexTotalActorCount | 0x14 |"}
   - {target: -, status: hypothesis, text: "| 0xB37D80 | iMerchantRespawnDay1 | |"}
   - {target: -, status: hypothesis, text: "| 0xB37D88 | iMerchantRespawnDay2 | |"}
-値表: claims.tsv#30362-30485, targets.tsv
+値表: claims.tsv#30391-30514, targets.tsv
 
 # v491 — GameSetting static entry table（122件・nearest-push 正確版）
 

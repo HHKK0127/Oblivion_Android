@@ -93,7 +93,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **read_ptr バグの実測**: `call dword ptr [0xa28090]` @0x448E39 → 正 **0x700A9A** / 誤 **0x9E27F0**（+0xE00）。セクション定数 `.text 0x400C00` / `.rdata 0x400E00` / `.data 0x401400`。"}
   - {target: -, status: hypothesis, text: "- **CRT 登録配列**: `0xA283D4–0xA2F77C` = **29,608 B / 7,402 エントリ**、ループ `mov esi,0xa283d0` / `mov edi,0xa2f77c` / `call eax` @**0x981CCB**。`.text` 線形逆アセンブル 2,257,850 命令で `.rdata 0xA28000–0xA2A000` の実参照 **231 アドレス＝すべて 0xA28000–0xA283FF**（表本体への直接参照 0）、`.bind`（X=1・136,115 命令）からも 0。"}
   - {target: -, status: hypothesis, text: "移植側では「ラベル無し = 未実装」ではなく **(a) 実在証明済みの未ラベル wrapper（C 群 18 個・`mov/push/call/pop/ret` 型）→ 先にスタブ化、(b) ラベル済み台帳から呼出される未登録実体（保留 6 件）→ 統合表への追記候補（V159 L7）を優先して実体を移植、(c) CRT 初期化ループ 0x981CCB が `.rdata 0xA283D4–0xA2F77C`（7,402 エントリの `.CRT$XCU`）から `call eax` で起動する動的初期化関数群（0x9E27xx 帯を含む未ラベル領域）→ **移植時はこれらを「初期化フック」として一括登録し、`unimplemented(name, va)` ログは表エントリ単位で落とす**（従来の「FF15 表経由」という想定は §3-3 訂正により誤り）、(d) IAT スロット 0xA28090/0xA28168/0xA282B0 の未知 3 件 → 未登録のままなので先に名前付きスタブ化、の 4 層で未実装ログを分類できる。terminator の FF E0-E7 修正は境界生成ツール側の話で移植コードには影響しないが、**移植リポジトリでエントリ境界を再生成するツールを書く場合は本修正（§3-4）を最初から取り込む**こと（候補差 0.12%、ground truth 不変）。**ポインタ解決を再実装するツール（テーブル走査・間接 call 解決）では VA→file offset を必ずセクション定数（`.rdata` const = 0x400E00 等）で行い、`va − ImageBase` は使わないこと**（§3-3 の +0xE00 ズレ）。MinHash の near-dup クラスタ（1,386 / 8,778 成員）は「同じ実装を別名で数回移植する」事故の予防に使える——特に gap⇔gap外 13 クラスタ・4,347 ペアは Ghidra 未登録と登録済みで同一実装が並ぶ箇所であり、stub 実装レビューで二重実装しやすい地点を指す。本文なし 8 件（Cat-3b）は**デコンパイル本文すら無い**ため移植時の参照元は `v155_label_ledger_union.csv` の `Cat3b` 列をマーカーにする（実装は行わない）。"}
-値表: claims.tsv#9973-10057, targets.tsv
+値表: claims.tsv#10002-10086, targets.tsv
 
 # V152 / 成果物: E8・台帳ギャップ残点束の裁定（tmp/re/v162_gap_residuals.md）
 

@@ -58,7 +58,7 @@ claims:
   - {target: -, status: hypothesis, text: "- web 資料（読取のみ）: **cs.uesp.net/wiki/Magic_Effects_List（oldid=40309・取得成功・v233 と同一版）** ＝ 45 コード全数突合の根拠（FISH=Fire Shield 等の即応値解決） / **cs.uesp.net/wiki/Category:Actor_Values（oldid=2221・取得成功）** ＝ 61=ResistFire / 62=ResistFrost / 68=ResistShock / 64=ResistMagic / 71=ResistWaterDamage（DATA+0x10・ctor 既定 72 の解明） / 取得失敗: en.uesp.net/wiki/Oblivion_Mod:MGEF(404)・en.uesp.net/wiki/Oblivion_Mod:Mod_File_Format(404)・geckwiki.com/index.php?title=MGEF(403)・cs.uesp.net/wiki/MGEF(404)・en.uesp.net/wiki/Oblivion:Actor_Value(404)。"}
   - {target: -, status: hypothesis, text: "| N-4 | **MGEF DATA の flags 読み位置が port と engine で不一致**（b-2 実測で縮小・確定）: engine は **DATA+0x00 = mgefFlags**（obj+0x58、ロード時 bit21 クローズ＋OBME 表マージ）。port は DATA+0x00 を \"unknown0\" として**破棄**し、**DATA+0x10（実体＝Resist AV: 61/62/68/64）を \"flags\" と誤ラベル**して読む。school(+0x0C)/baseCost(+0x04)/av(+0x08) の位置は engine と一致（正しい）。**現状 flags の消費者は grep ゼロ＝実害なし**が、将来 hostile(bit0)/bit22(bit Disabled) など flags を使う機能を作る際はドラフト C の訂正が前提。（＋ DATA+0x14..+0x3F の残り 36B は未解明） | 低〜中（消費者実在化のとき中） |"}
   - {target: -, status: hypothesis, text: "| N-8 | **Data +0x14..+0x3F（36B）と ctor 既定 +0x74=1.0f / +0x90=float(0xB33704) の正体未解明**: 生成経路の related-effects 配列（+0x6C..?）を除き未使用疑い。UESP の MGEF DATA 仕様書（Mod_File_Format 系）が本タスクでは 404/403 で取得できず、EXE 実測のみ | 低 |"}
-値表: claims.tsv#15755-15804, targets.tsv
+値表: claims.tsv#15784-15833, targets.tsv
 
 # v235_port_alchemy_settings_residuals.md — 移植設定・alchemy 残点束（3件）
 
