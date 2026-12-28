@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 67c295a48fd647eb3d6d73f4fabfec60c5ec424f -->
+<!-- hash: 22ea580bd21c4ea2b2fdc6a0b8b79d868e67f758 -->
 
 ## todo
 
@@ -10,8 +10,6 @@
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `      #004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
-- [ ] `      #007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
-  > ai-todo:#229  （commit 6e0c7848）で**矢印**は landed、背景 9 スライスも 061e5515 で landed。**残は checkbox のみ**。checkbox は XML に無い発明（原作 template 101 は無地）なので、 の裁定（残す/撤去）に従う。
 - [ ] `      #008` 【作製・中優先】toggle/slider 行の「マーカー/値テキスト/トラック」を正典 XML に合わせる（#225 の矢印とは別）。
   > ai-todo:#227  正典（race_sex_menu.xml）: `race_template_toggle_marker` = `dialog_selection_full.dds` w=**parent.width** h=64 x=−10 y=25、alpha=`copy 255; mul parent._mouseover_any`（**行幅いっぱいの hover ハイライト**）／`race_template_toggle_marker_2` = `dialog_selection_cut.dds` w=104 h=64 x=parent.width+15−104 y=25（alpha=sibling(marker)）／`race_template_toggle_value` text = x=parent.width/2, y=(H−me.h)/2+5, justify center, wrap 250（user6）／`race_template_slider_bar` = x=child(horizontal_scroll_left).w, **y=45**, w=parent.w−left−right／`race_template_slider_marker(_2)` = 同型。現状: port の動く青セル（`UIToggle::renderIndex` の `track/count` 幅セル）は XML に根拠が無く、値テキスト（`toggle_value`）も描いていない。`UISlider::render` のトラックは縦中央・全幅で XML（y=45・左右 inset）と不一致。やること: 位置指標を XML の値テキスト / hover ハイライトに置換、スライダトラックの y・inset を XML に合わせる。`ui_toggle.*` は #225 が claim 中、`ui_slider.*` は要 claim。根拠: 2026-12-03 の XML 実測（本文の表）。
 - [ ] `      #010` UIButton のラベル計量を activeFont に追従させる（getGlyphBearingX/getGlyphHeight/getGlyphOffsetY が常に Roboto）
@@ -107,8 +105,12 @@
   > 2026-12-23: v1034 §4 に確認手順を記録。v1031 の静的結論（EXE chargen_skill_template / 出荷 XML skills_template、0x585410 は strcmp 完全一致、別名登録0件）は不変。原典実機クライアントをこの環境で起動できないため、SkillsMenu 実表示の確認は未実行。原典で New Game→SkillsMenu を開き行 tile の表示有無をスクショ/log で確認する必要あり。
 - [ ] `      #355` 【調査・高】実機 G0011K0602760BPN で ESM ロード中に lowmemorykiller が kill（ピーク RSS 約 1.2GB > MemTotal 1.8GB）
   > 【2026-12-24 ピーク内訳の実測（エミュレータ dumpsys meminfo, pid 19002）】 - Native Heap: Pss 970,466 kB / Rss 973,644 kB ← TOTAL PSS の 95%。 - Dalvik Heap 3,551 kB / Java Heap 9,116 kB / Code 16,472 kB / Stack 1,144 kB。 - TOTAL PSS 1,021,454 kB / TOTAL RSS 1,132,408 kB / Swap 0 kB。 - 結論: メモリはほぼ全部が native heap（C++ の ESM パース＋ワールド構築）。低減対象は native 側に限られる。 - 証跡: docs/evidence/device-oom/README.md（commit 935ddc2f）。 - 次: ESM パース／ワールド構築のどの構造が 970MB を占めるかの内訳（ホストで massif/heaptrack 相当、またはセル/レコード単位の概算）。
+- [ ] `  #355.001` 【計測・高】emulator で chargen 各 stage の PSS を 3 回ずつ計測し #355 の削減候補を絞る
+  > 計測計画（2026-12-28）: emulator-5554 で chargen 到達可能な stage ごと（title / chargen Main / Hair / Face 等）に adb shell dumpsys meminfo <pid> の TOTAL PSS を 3 回ずつ取り中央値で比較する。候補: (a) chargen のテクスチャ常駐数、(b) seedChargenRaces の再実行回数、(c) race/sex パネルの再生成。実機到着時に同じ手順で再測して差を見る。注意: エミュレータ計測は代理指標であり実機 OOM（MemTotal 1.8GB）の再現条件ではない。
 - [ ] `      #362` 【CI・中優先】Default path smoke (headless emulator) の warn-only 運用を明文化（self-hosted runner 導入まで）
   > Default path smoke (headless emulator) は self-hosted runner 導入まで warn-only。PR の mergeStateStatus が UNSTABLE でも blocking 7 チェックが SUCCESS なら merge 可。run 全体の conclusion が success でも本ジョブのみ failure になる（master の fe9fa8cd / PR #9 で再現）。
+- [ ] `      #363` 【tooling・中優先】tsumugi complete_task の plan_token は引数込みでハッシュされる旨を明記（dry-run と apply の引数差で PLAN_TOKEN_MISMATCH）
+  > 再現（tsumugi 0.2.14 / 0.3.0 で確認）: complete_task <id> --expected-version <v> --dry-run --json（--reason なし）で plan_token を取得し、同じ token を --reason 付き apply に渡すと PLAN_TOKEN_MISMATCH。0.2.14 は『state changed since the dry run』、0.3.0 は『state or arguments changed since the dry-run』と表示。実体は plan_token が引数込みでハッシュされるためで、バグではなく仕様。回避: dry-run と apply に同一の引数（--reason を含む）を渡す、または --expected-version のみで --plan-token を付けずに実行。要望: 0.2.14 の誤解を招く文言改善（0.3.0 で改善済み）と help に『plan_token は引数込み』の明記。
 
 ## in_progress
 
@@ -136,6 +138,8 @@
 
 ## done
 
+- [x] `      #007` 【作製・中優先】checkbox を色クワッドから **DDS 描画**へ（#227 の前段）。
+  > ai-todo:#229  （commit 6e0c7848）で**矢印**は landed、背景 9 スライスも 061e5515 で landed。**残は checkbox のみ**。checkbox は XML に無い発明（原作 template 101 は無地）なので、 の裁定（残す/撤去）に従う。
 - [x] `      #014` 【作製・中優先】toggle widget の描画矩形が item 矩形と一致しない（描画のみ・当たり判定は正しい）。
   > ai-todo:#209  実測（emulator-5554 / wm 1280x960 / s=0.90625 / origin=(150.625,176.719)）: Hair の 214/215（UIToggle + renderIndex）は x≈100..401（w≈301）・矢印高≈53 に描かれるが、itemRectDevice の計算は x=150.6・w=453・h=84。hitTestScreen は item 矩形側で正しく row を返すのでタップは効く。原因未特定: UIToggle の size / getAbsolutePosition() のどこでずれるか。UIToggle::size/getAbsolutePosition は 204/210（bool トグル）の見た目も巻き込むためブラインドで触らない（bool トグルの描画を壊す）。#207（左右ヒットを矢印矩形に合わせる）の前提: まず描画矩形が item と一致している必要がある。実測は docs/evidence/195/device.md。
 - [x] `      #015` host テストランナーの OBLIVION_RUST_DIR 既定が古い兄弟チェックアウト（..\oblivion-re-tools）を指し、vendored rust/ にしか無いシンボル（esm_plugin_unindexed_ta

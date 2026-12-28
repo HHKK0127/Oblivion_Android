@@ -1332,7 +1332,8 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 - **tsumugi high・todo**: `#261`（book reader ページ分割パイロット、端末待ち `#261.2.7` を含む）。Next: 着手は人間裁定/レーン割当待ち。
 - **tsumugi in_progress**: `#308`（corpus 整備、high）、`#009`（SkillsMenu/ClassMenu ウィザード）、`#016`（chargen commit class guard、low）。Next: 他レーン/セッションの進捗を監視。
-- **人間裁定待ち**: `#241` は D10 仕様ファイル不在、`#7` は checkbox 撤去済みで要見直し。Next: 裁定が出たら反映。
+- **人間裁定待ち**: `#241` は D10 仕様ファイル存在確認済み（`tmp/re/v745a_d10_9slice_uv.md`）で実装可（stage 4 CI 後に着手）。Next: 実装。
+- **close 済み（superseded）**: `#7` は #8 stage 2 の checkbox 撤去 + stage 4 の行マーカー実装により close。
 - **close 済み・実機は `#355`**: `#014` / `#228` / `#038` は close 済み（emulator 証跡あり、実機 `G0011K0602760BPN` は `#355` OOM のため未確認。実機確認は `#355` 側で担保する）。`#8 stage 4` は裁定済みで着手可。
 - **Working tree**: tracked dirty は `.github/memory/session-memory.json` のみ、untracked なし（038/230/234/273 証跡・corpus_sweep・.gitignore を整理済み、`docs/claims.md.bak-20261206` 削除済み）。
 - **`Default path smoke (headless emulator)`**: merge commit `0a22689e` の check は skipped（fail ではない）。PR #9 の fail は merge により解消。Next: 再発時のみ emulator boot ログを確認。Estimate: 監視のみ。
