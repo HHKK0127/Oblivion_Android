@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 3c3db59fdcd92da62c5f960b0a4ae0e9e15569c2 -->
+<!-- hash: f945aa573add1e22883dba074c6724979353f9ac -->
 
 ## todo
 
@@ -113,6 +113,8 @@
   > #288 残差の RE 依頼（tmp/re/v1012_facegen_stages.md の部分確定/未確定を確定へ）。(1) S7 外部アニメ重み供給元（v1012:435 [部分確定]）と修飾 8/11・9/10 連動 (0x54f5e0)。(2) 顔DDS age %d 意味と BlockA 読み込み（v1012:432、facegen_sidecar.cpp:362 は純関数のみ）。(3) head[0] LOD _50.NIF の +0xc0 条件（v1012:437 [未確定]）。(4) BSNiNodeBiped 手続き生成の要否。確定後に #288 の S6/S7 を実装。
 - [ ] `      #366` 【作製・低】title 復帰時に TitleScreen の fontStyleReleased / フォント状態を初期化する
   > 2026-12-28 #275 エミュレータ検証で発見（#275/#255 の差分とは無関係の既存挙動）。Pause Quit→title 復帰時、TitleScreen::fontStyleReleased が true のまま initialize() されないため applyPlainFontStyle が再実行されず title menu が太字ブラックアウトラインになる。さらに同じ状態で New Game すると chargen の Race/Face/Hair (UIButton) ラベルが白く薄いまま（初回は dark/outline 付きで見える）。title 背景の loading_background.png フォールバックは emulator の外部 oblivion_assets が videos/ を含まない古い展開だったためで別件（再展開で map_loop.mp4 動画背景が再生）。再現: emulator-5554, after APK 7bf27813a19bed0dc854c3f4b227193a。証跡 raw /tmp/opencode/emu_18_quit.png, /tmp/opencode/emu_19_second_newgame_after.png（画素: emu_13 と emu_18_quit の差分は menu 行 y=913..979 の 20549px のみ）。
+- [ ] `      #367` 【作製・低】RaceSexPanel の Race/Face/Hair ボタンラベルの色・outline を正典化する（2回目 chargen で白く薄い）
+  > 2026-12-28 #366 emulator 検証で発見: 2 回目 chargen の Race/Face/Hair (UIButton) ラベルが白文字のみで背景のパーチメントに溶けて読めない。初回 chargen は title の plain style outline が漏れて白+黒 outline で見えるが、title 復帰修正後は outline が外れ白のみになる。UIButton は labelColor 既定 (1,1,1)、RaceSexPanel instantiator はボタンに setLabelColor していない。正典でボタン行の文字色を確認し RaceSexPanel 側で設定する。
 
 ## in_progress
 

@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (52) — #366 title 復帰フォント修正（emulator before/after）
+
+- **裁定**: `#366` は `TitleScreen::initialize()` で title の plain style と active font を毎回復元する。原因は `fontStyleReleased=true` の残留に加え、`loadUiFonts()` が `uiFontsLoaded` で早期 return し game/chargen の `TahomaBoldSmall` が activeFont に残っていたこと。2 回目 chargen の Race/Face/Hair 白文字は別問題として `#367` に分離。title2 背景が loading_background になるのは title video 未再初期化（`#30` note）。
+- **実装**: `2923b967` `fix(title): restore title font face and plain style on every entry (#366)`（`app/src/main/cpp/ui/title_screen.cpp` のみ。`fontStyleApplied` なら `restoreSavedFontStyle()`、`fontStyleReleased=false`、`setActiveFont(KingthingsRegular)`）。D: worktree `D:\Oblivion_work\worktrees\366-title-font` で APK build（md5 `ae8f49a88826c525e27086457a1fe3e1`、size 239180697）。
+- **検証**: emulator-5554 1920x1200 / Pixel_API34、before APK `7bf27813a19bed0dc854c3f4b227193a`（964f53e4）vs after APK `ae8f49a8…`。Quit→title2 の menu 行差分 before vs after = 20549 px / bbox (437,913)-(1486,979)、行外 0。dark ink: before title2=19770、after title2=15225、初回 title1=14190。証跡 `docs/evidence/366/`（README+MANIFEST+before/after 圧縮 PNG、std 38.5/37.4）。
+- **未確認**: 実機 `G0011K0602760BPN` での同確認は未実施。2回目 chargen の Race/Face/Hair 白文字（`#367`）と title2 の loading_background は未修正。
+- **次**: 証跡 allowlist 行（commit_added=本証跡 commit）→ push → CI。#367 は RaceSexPanel のボタン文字色を正典確認して修正。`#364`/`#365` の RE 待ち。
+
 ## 2026-12-28 (51) — #308 v1014 未収載 7 claim の適用
 
 - **裁定**: `#308` の残点のうち、`v1014` §4 の未収載 7 claim（`Oblivion.exe` .text 実命令確認済み・status confirmed）を corpus へ適用する。抽出ノイズ 5 規則は抽出器 `/tmp/opencode/p1_extract.py` が現存せず後段フィルタ提案のままのため未適用。

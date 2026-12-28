@@ -1,0 +1,4 @@
+size_bytes	path	sha256	status	reason
+3189	docs/evidence/366/README.md	4e0097ba9bea992e1560585fc70ae94fc048d7e797a5aca855241c765dd62b8b	kept	新規追加
+776599	docs/evidence/366/before_return_title_1920x1200.png	19e93c704cbe90c4ee8ba55758f17b547b4f4090b6b76337fbb41d7c6bfc2e6b	kept	量子化 1280px/256色/optimize
+776485	docs/evidence/366/after_return_title_1920x1200.png	c5d5d4212f87b65c207e6be2898f8fe2aa3a30b91185b25f191139d1c1d0de11	kept	量子化 1280px/256色/optimize
