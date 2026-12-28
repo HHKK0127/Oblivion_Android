@@ -10915,7 +10915,6 @@ void Renderer::setChargenUi(ChargenUi ui) {
             // 実機確認は人間ゲート（本 commit 時点で未実施。2026-11-23 の
             // tombstone_24 由来の修正。ai-todo #178）。
             raceSexPanel->initialize();
-            raceSexPanel->init();
             // spec §10.3: Done(Main) validates the name, then either notifies
             // (bad name) or asks for confirmation. Yes applies the state and
             // closes chargen. Renderer outlives the panel (both are members), so
@@ -10968,6 +10967,11 @@ void Renderer::setChargenUi(ChargenUi ui) {
                     onChargenSliderChanged(sliderOrdinal, uiValue);
                 });
         }
+        // #275 / spec §7-3: rebuild the 21 panes and reset per-open UI state
+        // (current_page_, scroll_rows_, name edit, pressed toggle) on every
+        // open, not only on the first creation. initialize() stays inside the
+        // !raceSexPanel block above (GL init is device-only and once).
+        raceSexPanel->init();
         // hitTestScreen() maps device pixels through this size (spec §9.5), so
         // refresh it on every switch in case the surface resized.
         raceSexPanel->setScreenSize(static_cast<int>(screenWidth),

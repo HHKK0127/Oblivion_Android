@@ -2477,6 +2477,38 @@ bool RaceSexPanelTests::runAllTests() {
                "held=" + std::to_string(held) + " cleared=" + std::to_string(cleared));
     }
 
+    // #275: chargen re-open must reset per-open UI state. setChargenUi(Panel)
+    // now calls init() on every open; init() resets the page, scroll offset,
+    // name edit and held toggle instead of carrying them into the next run.
+    {
+        RaceSexPanel p;
+        p.init();
+        p.setVisibleRows(2);
+        p.setCurrentPage(RaceSexPanel::PAGE_MAIN);
+        p.setScrollRows(3);
+        p.setCurrentPage(RaceSexPanel::PAGE_NOSE);  // non-Main: page reset is observable
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);  // arm the name edit
+        p.setPressedToggle(RaceSexPanel::STYLE_TOGGLE_ID);
+        const int page_before = p.currentPage();
+        const int scroll_before = p.scrollRows();
+        const bool name_before = p.isNameInputActive();
+        const int toggle_before = p.pressedToggleId();
+        p.init();
+        record("#275 reopen: init() resets page/scroll/name/pressed toggle",
+               page_before == RaceSexPanel::PAGE_NOSE && scroll_before == 3 &&
+                   name_before && toggle_before == RaceSexPanel::STYLE_TOGGLE_ID &&
+                   p.currentPage() == RaceSexPanel::PAGE_MAIN && p.scrollRows() == 0 &&
+                   !p.isNameInputActive() && p.pressedToggleId() == -1,
+               "before page=" + std::to_string(page_before) + " scroll=" +
+                   std::to_string(scroll_before) + " name=" +
+                   std::to_string(name_before) + " toggle=" +
+                   std::to_string(toggle_before) + " | after page=" +
+                   std::to_string(p.currentPage()) + " scroll=" +
+                   std::to_string(p.scrollRows()) + " name=" +
+                   std::to_string(p.isNameInputActive()) + " toggle=" +
+                   std::to_string(p.pressedToggleId()));
+    }
+
     // --- #222: a child added after the parent's setScreenSize() inherits the size ---
     // UIDrawHelper::drawColoredQuad builds its ortho projection from the size it is handed,
     // so a child that kept UIComponent's 1920x1080 default would draw every quad at the

@@ -111,6 +111,17 @@ bool RaceSexPanel::init() {
     // device-only path. The renderer calls initialize() before init() in
     // setChargenUi().
 
+    // #275: init() now runs on every open (setChargenUi(Panel)), not only when
+    // the panel is created. Detach the widgets owned by the previous element
+    // vector first, otherwise clearing elements_ would orphan them as live
+    // children and instantiate() would add a second set.
+    for (Element& e : elements_) {
+        if (e.widget) {
+            removeChild(e.widget);
+            e.widget.reset();
+        }
+    }
+
     // spec §3: clear the 21 pane slots and the id table on open. The original's
     // Init only clears +0x94; clearing +0x40 too is the safe-side deviation the
     // spec requires.
@@ -119,6 +130,16 @@ bool RaceSexPanel::init() {
     elements_.clear();
     counter_ = 200;
     current_page_ = PAGE_MAIN;
+    // #275: per-open UI state must not carry into the next chargen. The page
+    // knock-ons (scroll offset, scroll drag, name edit, held toggle) are
+    // cleared here so a second New Game starts on Main / top / disarmed.
+    scroll_rows_ = 0;
+    scroll_dragging_ = false;
+    scroll_drag_last_y_ = 0.0f;
+    scroll_drag_accum_px_ = 0.0f;
+    scroll_drag_start_rows_ = 0;
+    name_input_active_ = false;
+    pressed_toggle_id_ = -1;
     // spec §10.7: seed the RNG from the clock on open (the original's arg==0
     // path through 0x47DF80, which calls _srand(__time64())). setSeed()
     // overrides it for tests. The two "dialog shown" flags are NOT reset here:
