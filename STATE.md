@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (45) — #8 stage 4 押下中 marker / #355.1 代理計測 / close 整理
+
+- **裁定**: #8 stage 4 は押下中のみ marker alpha 255（touch 代替）、青セル撤去。tracked 証跡は不変。close は #038/#014/#228/#7（実機は #355 側で担保）。
+- **実装**: `14693c37` stage 4（UIToggle pressed/markerAlpha/setMarkerTextures/setMarkerScale、RaceSexPanel pressed_toggle_id_ + setVisible clear、instantiator の marker 2 テクスチャ、`Renderer::onTouchEvent`（共用・触った関数）、pin 2 本）。allowlist 2 行（verified, commit_added=14693c37）。証跡 PNG は 1280x800/256色 保存（std 62.0/62.4、生 1920x1200 から縮小）。docs/todo.md は #8 in_progress。
+- **検証**: host ALL GREEN 188 TU（`toggle marker: pressed alpha 255, non-pressed 0` / `pressed toggle: CANCEL clear resets to -1`）。emulator-5554 1920x1200: テクスチャ id 196/197、hold-base 31925 px bbox(112,275)-(766,354)、released-hold 27925、released-base 4111（値テキストのみ）。#355.1 PSS 中央値: title 1,017,058 / Main 1,051,057 / Hair 1,044,188 kB、texture loaded 183→199→199（emulator は代理指標、実機 OOM 再現条件ではない）。
+- **未確認**: 実機 `G0011K0602760BPN`（#355）。`#241` 実装（D10 v745a 確認済み）。
+- **次**: `#241` 9-slice UV（D10=v745a_d10_9slice_uv.md）、`#355.1` 実機再測、`#362`/`#363`。
+
 ## 2026-12-28 (44) — evidence 整理（038 close / 230 / 234 / 273）と untracked 仕分け
 
 - **裁定**: untracked 証跡は A 案（untracked のみ量子化して commit、tracked は不変）。#038 は子チケット（#8/#14/#7/#241/#228）へ分割済みのため before 証跡と同時に close。

@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 22ea580bd21c4ea2b2fdc6a0b8b79d868e67f758 -->
+<!-- hash: 218338aeb86bc51565f81c08256c4025da6c58ea -->
 
 ## todo
 
@@ -10,8 +10,6 @@
   > ai-todo:#236  RE v676/v677 で『Age は slider で user6=SetFloat(marker)、template 103 に値テキスト子が無く原作に Age 数値テキストは無い』を確定。touch では #227 のマーカー（押下中のみ表示）が位置を示すが、数値は見えない。原作に無い要素なので #227（マーカー/値テキスト/トラックの XML 準拠）とは分離する。要件は人間裁定待ち（表示するか/位置/整形）。根拠: tmp/re/v676_toggle_parts.md / v677_toggle_value_text.md。
 - [ ] `      #004` #232 menu_ui_builder の未指定色既定と汎用経路の塗り/枠厚を canon 化する（#230 の残件）。
   > ai-todo:#234  項目: (1) menu_ui_builder の未指定色 → engine 既定 RGB(117,59,33)（現状 red/green/blue 既定 0.0f=黒）。 (2) kLabelColor（race_sex_panel_instantiator.cpp:32）の上書きを削除（(1) が canon になってから。定数を 2 箇所に置かない）。 (3) button 行の UIButton 塗り (0.25,0.25,0.3,0.9)（ui_button.cpp:23）を削除（原作 template 101 は無地。選択フィードバックは alpha 側）。 (4) drawGenericBackground（ui_draw_helper.cpp:452）の枠厚 kGenericBorder=44.0f device px 固定 → s 倍（原作は s=0.5 で 22、現状 2 倍の太さ）。 (5) 汎用経路（menu_ui_builder.cpp:103-104 が alpha 未指定 rect を alpha=1.0）→ 原作は『塗らない』なので alpha 未指定は 0 か quad を出さない。前提: #230 の landed 待ち（同一ファイルを 2 レーンで書かない）。根拠: RE v674（tmp/re/v674_background_occlusion.md）、docs/evidence/229/CORRECTION.md。
-- [ ] `      #008` 【作製・中優先】toggle/slider 行の「マーカー/値テキスト/トラック」を正典 XML に合わせる（#225 の矢印とは別）。
-  > ai-todo:#227  正典（race_sex_menu.xml）: `race_template_toggle_marker` = `dialog_selection_full.dds` w=**parent.width** h=64 x=−10 y=25、alpha=`copy 255; mul parent._mouseover_any`（**行幅いっぱいの hover ハイライト**）／`race_template_toggle_marker_2` = `dialog_selection_cut.dds` w=104 h=64 x=parent.width+15−104 y=25（alpha=sibling(marker)）／`race_template_toggle_value` text = x=parent.width/2, y=(H−me.h)/2+5, justify center, wrap 250（user6）／`race_template_slider_bar` = x=child(horizontal_scroll_left).w, **y=45**, w=parent.w−left−right／`race_template_slider_marker(_2)` = 同型。現状: port の動く青セル（`UIToggle::renderIndex` の `track/count` 幅セル）は XML に根拠が無く、値テキスト（`toggle_value`）も描いていない。`UISlider::render` のトラックは縦中央・全幅で XML（y=45・左右 inset）と不一致。やること: 位置指標を XML の値テキスト / hover ハイライトに置換、スライダトラックの y・inset を XML に合わせる。`ui_toggle.*` は #225 が claim 中、`ui_slider.*` は要 claim。根拠: 2026-12-03 の XML 実測（本文の表）。
 - [ ] `      #010` UIButton のラベル計量を activeFont に追従させる（getGlyphBearingX/getGlyphHeight/getGlyphOffsetY が常に Roboto）
   > ai-todo:#220
 - [ ] `      #011` probe_race_counts.py の出力行順が実機の巡回順と違うため、CSV/TSV の行番号でタップ数を決めると外す。
@@ -114,6 +112,8 @@
 
 ## in_progress
 
+- [ ] `      #008` 【作製・中優先】toggle/slider 行の「マーカー/値テキスト/トラック」を正典 XML に合わせる（#225 の矢印とは別）。
+  > ai-todo:#227  正典（race_sex_menu.xml）: `race_template_toggle_marker` = `dialog_selection_full.dds` w=**parent.width** h=64 x=−10 y=25、alpha=`copy 255; mul parent._mouseover_any`（**行幅いっぱいの hover ハイライト**）／`race_template_toggle_marker_2` = `dialog_selection_cut.dds` w=104 h=64 x=parent.width+15−104 y=25（alpha=sibling(marker)）／`race_template_toggle_value` text = x=parent.width/2, y=(H−me.h)/2+5, justify center, wrap 250（user6）／`race_template_slider_bar` = x=child(horizontal_scroll_left).w, **y=45**, w=parent.w−left−right／`race_template_slider_marker(_2)` = 同型。現状: port の動く青セル（`UIToggle::renderIndex` の `track/count` 幅セル）は XML に根拠が無く、値テキスト（`toggle_value`）も描いていない。`UISlider::render` のトラックは縦中央・全幅で XML（y=45・左右 inset）と不一致。やること: 位置指標を XML の値テキスト / hover ハイライトに置換、スライダトラックの y・inset を XML に合わせる。`ui_toggle.*` は #225 が claim 中、`ui_slider.*` は要 claim。根拠: 2026-12-03 の XML 実測（本文の表）。
 - [ ] `      #009` SkillsMenu + ClassMenu ウィザードの移植（旧 #217 C から分離）。
   > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
