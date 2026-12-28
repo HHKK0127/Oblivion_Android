@@ -128,6 +128,15 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 - `race_sex_menu.xml` の正典: raw md5 `d367341334fa89101ba4fc077edb52fe` / 22156B / CRLF / 705 行（`D:\re\XML_CANONICAL.txt`）。
 - `docs/evidence/fixtures/` 以外にバイナリ（BSA/ESM/DDS/NIF）を置かない。
 
+## ストレージ（C: 容量対策・D:\ 使用ルール — 2026-12-28 ユーザー指示）
+
+- C: は 951GB 中 残り約 20GB（2026-12-28 時点）で逼迫している。**新規の worktree・ビルド生成物・一時ファイルは D: を優先**する（D: は 3.7TB / 残り 3.5TB）。
+- worktree は `D:\Oblivion_work\worktrees\<name>`（WSL: `/mnt/d/Oblivion_work/worktrees/<name>`）に作る。`C:\Users\hiroki.kogarumai\` や WSL ホーム配下に新規 worktree を作らない。`local.properties` は main からコピーする。
+- main repo の `app\build` / `app\.cxx` は `D:\Oblivion_work\main\app-build` / `app-cxx` への **junction**。WSL からは symlink に見えるが実体は D:。C: 側の実体ディレクトリへ戻さない・消さない。作り直すときは D: に作って `cmd.exe /c mklink /J <link> <target>`。
+- 大きな一時生成物は D: へ: `HOST_ARTIFACTS_DIR=/mnt/d/Oblivion_work/host_art/<task>`、`TMPDIR=/mnt/d/Oblivion_work/tmp/<task>`、エミュレータ raw キャプチャや NDK ログも `/mnt/d/Oblivion_work/tmp/...`。小さなログ（数十 KB）は従来どおり `/tmp/opencode/` で可。
+- Android AVD は `D:\android_avd`。`C:\Users\hiroki.kogarumai\.android\avd` はそこへの junction。
+- `C:\Users\hiroki.kogarumai\AppData\Local\Android\Sdk` と `D:\re\` は既存配置のまま。100MB を超える新規生成物を C: に書く前に D: を選ぶ。
+
 ## precheck（コミット前検査）
 
 - コミット前に **`python scripts/precheck.py`** を実行する（引数なし＝git 変更ファイル、`--all`＝追跡下全体、ファイル列指定も可、`--strict`＝レーン WARN を FAIL に昇格）。**FAIL（テキスト検出・構造検査・`--all` の baseline 増加）は終了コード 2**。WARN は exit 0。

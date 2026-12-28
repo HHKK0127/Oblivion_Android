@@ -41,6 +41,13 @@
 - If `complete_task` returns `PLAN_TOKEN_MISMATCH` at apply time, pass the SAME arguments to dry-run and apply (including `--reason`): the plan token hashes state AND arguments.
 - Workaround: run `complete_task <id> --expected-version <v>` explicitly without `--plan-token` (verified with tsumugi 0.3.0).
 
+## Storage (added 2026-12-28, user directive — binding)
+- C: is nearly full (~21 GB free / 951 GB); use D: (3.5 TB free) for new worktrees and large build artifacts.
+- Create worktrees under `D:\Oblivion_work\worktrees\<name>` (WSL `/mnt/d/Oblivion_work/worktrees/<name>`), never under `C:\Users\hiroki.kogarumai\` or the WSL home. Copy `local.properties` from main.
+- `app\build` and `app\.cxx` in the main repo are junctions to `D:\Oblivion_work\main\app-build` and `app-cxx`; never replace them with real directories on C:.
+- Put large temp artifacts under `/mnt/d/Oblivion_work/tmp/<task>` or `/mnt/d/Oblivion_work/host_art/<task>`; small logs may stay in `/tmp/opencode/`.
+- Android AVD lives at `D:\android_avd` via junction `C:\Users\hiroki.kogarumai\.android\avd`.
+
 ## External hypotheses (added 2026-12-28, user directive)
 - Never copy code or data from external projects; only concept-level hypotheses may be referenced.
 - Mark external hypotheses as "外部 PR 由来の未検証仮説" and do NOT turn them into claims until verified by tmp/re measurements.
