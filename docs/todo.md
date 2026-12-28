@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 0d6f979b79df8335d2cbcf24d85c46e007d51d27 -->
+<!-- hash: 3c3db59fdcd92da62c5f960b0a4ae0e9e15569c2 -->
 
 ## todo
 
@@ -107,6 +107,12 @@
   > Default path smoke (headless emulator) は self-hosted runner 導入まで warn-only。PR の mergeStateStatus が UNSTABLE でも blocking 7 チェックが SUCCESS なら merge 可。run 全体の conclusion が success でも本ジョブのみ failure になる（master の fe9fa8cd / PR #9 で再現）。
 - [ ] `      #363` 【tooling・中優先】tsumugi complete_task の plan_token は引数込みでハッシュされる旨を明記（dry-run と apply の引数差で PLAN_TOKEN_MISMATCH）
   > 再現（tsumugi 0.2.14 / 0.3.0 で確認）: complete_task <id> --expected-version <v> --dry-run --json（--reason なし）で plan_token を取得し、同じ token を --reason 付き apply に渡すと PLAN_TOKEN_MISMATCH。0.2.14 は『state changed since the dry run』、0.3.0 は『state or arguments changed since the dry-run』と表示。実体は plan_token が引数込みでハッシュされるためで、バグではなく仕様。回避: dry-run と apply に同一の引数（--reason を含む）を渡す、または --expected-version のみで --plan-token を付けずに実行。要望: 0.2.14 の誤解を招く文言改善（0.3.0 で改善済み）と help に『plan_token は引数込み』の明記。
+- [ ] `      #364` 【解析・中】#255 残RE: race_name(id 10) タップの発火エッジと確認文の主語・冠詞実値
+  > #255 残差分の RE 依頼。(1) 4-0 名前欄タップ arm: race_name (id 10) タップが DOWN/UP どちらで arm するか（v751 はタブ行のみ UP 確定、race_name は未確定）。(2) D5 確認文の主語: race 名（tmp/re/y_apply_name_990.md X-4-1 0x5CCB3B.. は [base+0xE8]=race→TESFullName）か player 名（tmp/re/v717_name_field.md:128 / v352b）かの裁定、および冠詞実文字列 [0xB38660]/[0xB38668] の実行時値。正典: tmp/re/y_apply_name_990.md、v717_name_field.md、v753_b39440_cmp.md、v769_name_unchanged.md。確定後に #255 で 4-0 と D5 を実装。
+- [ ] `      #365` 【解析・中】#288 FaceGen 残RE: S7 外部重み供給元・0x54f5e0 連動・顔DDS age(BlockA)・head[0] _50.NIF
+  > #288 残差の RE 依頼（tmp/re/v1012_facegen_stages.md の部分確定/未確定を確定へ）。(1) S7 外部アニメ重み供給元（v1012:435 [部分確定]）と修飾 8/11・9/10 連動 (0x54f5e0)。(2) 顔DDS age %d 意味と BlockA 読み込み（v1012:432、facegen_sidecar.cpp:362 は純関数のみ）。(3) head[0] LOD _50.NIF の +0xc0 条件（v1012:437 [未確定]）。(4) BSNiNodeBiped 手続き生成の要否。確定後に #288 の S6/S7 を実装。
+- [ ] `      #366` 【作製・低】title 復帰時に TitleScreen の fontStyleReleased / フォント状態を初期化する
+  > 2026-12-28 #275 エミュレータ検証で発見（#275/#255 の差分とは無関係の既存挙動）。Pause Quit→title 復帰時、TitleScreen::fontStyleReleased が true のまま initialize() されないため applyPlainFontStyle が再実行されず title menu が太字ブラックアウトラインになる。さらに同じ状態で New Game すると chargen の Race/Face/Hair (UIButton) ラベルが白く薄いまま（初回は dark/outline 付きで見える）。title 背景の loading_background.png フォールバックは emulator の外部 oblivion_assets が videos/ を含まない古い展開だったためで別件（再展開で map_loop.mp4 動画背景が再生）。再現: emulator-5554, after APK 7bf27813a19bed0dc854c3f4b227193a。証跡 raw /tmp/opencode/emu_18_quit.png, /tmp/opencode/emu_19_second_newgame_after.png（画素: emu_13 と emu_18_quit の差分は menu 行 y=913..979 の 20549px のみ）。
 
 ## in_progress
 

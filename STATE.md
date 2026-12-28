@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (49) — #275 emulator before/after 証跡 / #288 NDK+実データ host / RE 起票
+
+- **裁定**: `#275` の reset を emulator 上で before/after 差分確認（Hair 残留 → Main）。`#288` は現 HEAD の NDK ビルドと実データ host 再実行を確認し、残 RE を `#365`、`#275` 検証中に発見した title 復帰フォント状態を `#366` に起票。どちらも実機受入は未確認のため open 維持。
+- **反映**: `docs/evidence/275/`（README + MANIFEST + before/after 圧縮 PNG 2 枚）、`docs/evidence/288/ndk_build_2026-12-28.md`、tsumugi `#275` v6 note / `#288` v14 note / `#364`（#255 残RE: 4-0 click edge・D5 主語/冠詞） / `#365`（#288 残RE） / `#366`（title 復帰 font 状態）。`docs/todo.md` export。
+- **検証**: `#275` before APK `8d51071d49cc9909a661421ad3f7563e`（f7ce13e5 + ignored assets 同期）と after APK `7bf27813a19bed0dc854c3f4b227193a`（964f53e4）を emulator-5554 1920x1200 で同一手順: New→Hair→console `chargenpanel`×2。before=Hair 残留、after=Main。保存 PNG は 1280x800/256 色（std 18.2 / 14.3）。`#288`: `gradlew.bat assembleDebug` BUILD SUCCESSFUL in 11m 46s、APK md5 `7bf27813…` size 239182165、arm64-v8a/armeabi-v7a/x86_64 の `libnative-lib.so` を確認。実データ host 再実行 ALL GREEN、`FaceGenSidecarTests 169/169`。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355` / `#288` 受入）。`#255` 残差分（4-0 / D5 / D6 / D8-D10 / D11）。emulator の title 背景は外部 `oblivion_assets` が古く `loading_background.png` にフォールバックしていた（削除・再展開後 `map_loop.mp4` 動画再生を確認）。Quit→title 復帰時の menu フォント太字化と 2 回目 chargen の白いボタン文字は `#366`（既存の `TitleScreen::fontStyleReleased` 未リセット、今回差分外）。console 経由 `chargenpanel` は GL 非スレッドで 9-slice が dark fallback（前後同じ）。
+- **次**: 証跡 allowlist 行（`commit_added` は証跡追加コミット）→ push → CI。`#364`/`#365` の RE 確定後に `#255` 4-0・D5 と `#288` S6/S7。`#366` は独立修正。`#275`/`#255`/`#288` は実機/残差分待ちで open。
+
 ## 2026-12-28 (48) — #275 chargen 再表示初期化 / #255 名前検証 Unit A（並行実装）
 
 - **裁定**: `#275` と `#255` の独立 2 単位を並行実装。どちらも verifier APPROVE、host ALL GREEN、precheck/syntax OK。実機/エミュレータ未確認のため両タスクは open 維持（`#275` は画面受入、`#255` は残差分 D5/D6/D8-D11 と 4-0）。

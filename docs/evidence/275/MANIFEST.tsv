@@ -1,0 +1,4 @@
+size_bytes	path	sha256	status	reason
+3075	docs/evidence/275/README.md	808f7e1d799c9879424f3bfe41981499f57761c3e8fecee564845ef793f902d0	kept	新規追加
+374934	docs/evidence/275/before_reopen_hair_1920x1200.png	a49e3a7e6c7d10794c9e7906a3aec6ef783397869aa0efc1679ef36d94168d77	kept	量子化 1280px/256色/optimize
+370519	docs/evidence/275/after_reopen_main_1920x1200.png	3b28b73f3b5a0f3da20650633ca5d01ebd5647e52d117a9a0dc36b17280b6650	kept	量子化 1280px/256色/optimize
