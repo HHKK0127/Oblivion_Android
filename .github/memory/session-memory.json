@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T13:05:00Z",
+  "lastUpdated": "2026-12-28T13:00:51Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17358,15 +17358,122 @@
         "gotcha"
       ],
       "content": "exe の文字前進は record の +0x24 + 0x2C + 0x30 を float→int で丸めた値（0x577166..0x577173）。tahoma_bold_small.fnt の非空 141 record 中 140 が (+0x2C,+0x30)=(0,-1)、1 件が (-1,-1) なので原作の前進はほぼ『幅−1』。port は +0x24 のみ（=幅）で 1px/字 広い。space は record が空（+0x24=0）で、port は fontSize*0.35 を合成しているが原作の空白幅の出所は未確定。この差は折返し境界に効くため、book の行数一致（port と oracle）を原作一致と呼ばない。global な font metric 変更は別チケット。"
+    },
+    {
+      "id": "opencode-session-move-oblivion-android-20261213",
+      "timestamp": "2026-12-12T16:53:58Z",
+      "priority": "medium",
+      "category": "configuration",
+      "tags": [
+        "session",
+        "workdir",
+        "oblivion-android",
+        "harness",
+        "opencode"
+      ],
+      "content": "opencode セッションの作業ディレクトリを /mnt/c/Users/hiroki.kogarumai/Oblivion_Android へ移動した（2026-12-13）。session move の戻り値: sessionID=ses_daa93d9c9ffeco7XGW4VyHnUkg / directory=/mnt/c/Users/hiroki.kogarumai/Oblivion_Android。移動先は git リポジトリ（Is directory a git repo: yes）。移動に伴い同 repo の AGENTS.md が有効化: Loop Mode は L1 レポート専用（STATE.md を先に確認、L2 は人間が明示するまで不可）、変更は worktree 分離、L2+ は verifier サブエージェントでレビュー。記憶の正本は .github/memory/session-memory.json。知り方: 命令で確認（session move ツールの戻り値・AGENTS.md の読み込み通知）。"
+    },
+    {
+      "id": "opencode-re-analysis-methods-research-20261227",
+      "timestamp": "2026-12-27T07:18:19Z",
+      "category": "reference",
+      "priority": "medium",
+      "tags": [
+        "re",
+        "imozuru",
+        "obng",
+        "analysis-methods",
+        "research",
+        "oblivion"
+      ],
+      "content": "2026-12-27 imozuru 調査『バイナリ解析手法の一次資料』(~ /research/re-analysis-methods: report.html, extracts.json 31主張/50引用照合OK, corpus total 47/saved_verified 41, sources/ に一次資料)。要点: (1) OBNG は同じ検体 Oblivion.exe 1.2.0.416 md5 cdd2f0c5eff198d4f26b7b5b54ce4930 を解析。証拠4印 read/measured/derived/unverified、Ghidra 疑似コードは証拠にせず命令が勝つ、アドレスは逆アセンブル+独立資料の一致で確定 (obng-agents.md:58-66)。(2) OBNG は 21,240 関数をスライス化し map→3 refuters(instruction fidelity/consistency/behaviour)→rebuild→review→verified (obng-re-workflow.md:3-20,81-99)。rea-all 全関数逆コンパイル 21,240 files/205MB/27分、tes4decomp 名前27,399(関数22,027, 開始点21,240中16,644命名) (obng-re-readme.md:23-30, obng-agents.md:42-46)。tes4decomp は読み取り専用でコード持込禁止 (obng-decomp-levers-spec.md:9-13)。(3) madpai static recon: PE triage/RTTI/string xrefs/AOB sigs、Oblivion は 1,715 vtable/1,482 class、GMST 378/382、711 float一致 (madpai-static-recon.md, madpai-oblivion-exe-recon.md)。(4) 評価: ISSTA2024 Hex-Rays 意味的正しさ約55%、DecompileBench LLM は可読性優位だが機能的正しさ52.2%低い、D-Helix は Ghidra/angr 93K関数で4,515誤り+未知バグ17、LLM RE survey 48本、differential testing=McKeeman1998、mutation=ICSE2021 (2021 arXiv:2103.07189)。(5) 未取得: DeMillo1978(有料)、Intel SDM Vol2+、DBI比較等。利用時は sources/ の原文を確認（ここは索引）。"
+    },
+    {
+      "id": "opencode-claims-query-and-trust-doc-20261227",
+      "timestamp": "2026-12-27T07:18:19Z",
+      "category": "configuration",
+      "priority": "medium",
+      "tags": [
+        "jsonl",
+        "query-claims",
+        "trust",
+        "negative-control",
+        "ci",
+        "354-dialogue-result"
+      ],
+      "content": "2026-12-27 knowledge/JSONL 閲覧整備と CI: branch 354-dialogue-result の commit e0d44991 (scripts/query_claims.py 追加: stats/files/search/show; knowledge/README.md 日本語化; gen targets none→[]), bc5b51f9 (README show v1043-claim 修正・負引数拒否), b9dc47fc (docs/agent/trust_and_negative_controls.md + docs/evidence/357; AGENTS.md ポインタ), e7f59523 (表記nit)。knowledge/re/claims.jsonl=50,818 records/850 files sha256 9ee6ec683fa9e1d963a8c270eff7a9865440d13cdf31241406a0c986c70f7e88; gen_claims_jsonl.py --check OK, precheck OK。e7f59523 を push 済、CI success: Android CI 52068036959 / Real-data gates 52068039991 (2026-12-27 15:46 JST)。未マージ。master 側に別実装の claims JSONL (854ca629, 50,742 records, certainty=status, tickets空) があり divergence 未解決。主ツリー AGENTS.md の JSONL 節は未コミットのまま。"
+    },
+    {
+      "id": "opencode-d-storage-rule-20261228",
+      "timestamp": "2026-12-28T13:00:51Z",
+      "priority": "high",
+      "category": "constraint",
+      "tags": [
+        "storage",
+        "d-drive",
+        "worktree",
+        "build",
+        "avd",
+        "rule",
+        "capacity"
+      ],
+      "content": "2026-12-28 ユーザー指示: C: 逼迫（951GB 中 残り15GB）対策として D:\\ 使用ルールを制定。AGENTS.md「ストレージ（C: 容量対策・D:\\ 使用ルール — 2026-12-28 ユーザー指示）」と loop-constraints.md「Storage」に binding で追記（commit e1b22995 / e2751982、CI Android 52294856169・Real-data 52294856214 success / Android 52297489906・Real-data 52297490033 success）。要点: 新規 worktree は D:\\Oblivion_work\\worktrees\\<name>（WSL /mnt/d/Oblivion_work/worktrees/<name>）に作り local.properties と gitignored app/src/main/assets（videos/*.mp4・loading_background.png 等 18 ファイル）を main からコピーする。main repo の app\\build→D:\\Oblivion_work\\main\\app-build、app\\.cxx→D:\\Oblivion_work\\main\\app-cxx、.android\\avd→D:\\android_avd を junction 化し、C: 空きは 15GB→68GB（93% 使用）、D: 残り 3.4TB。大きな一時物は /mnt/d/Oblivion_work/tmp/<task>・host_art/<task>。D: worktree で dubious ownership なら safe.directory 追加。他セッション ses_e55f5e1e1ffeqZJLiJKVdeB9rI へ通知 delivered=true。"
+    },
+    {
+      "id": "opencode-chargen-275-255-20261228",
+      "timestamp": "2026-12-28T13:00:51Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "chargen",
+        "275",
+        "255",
+        "race-sex-panel",
+        "name-validation",
+        "emulator",
+        "ci"
+      ],
+      "content": "2026-12-28 #275/#255 Unit A land（host+verifier APPROVE、CI Android 52254822132/Real-data 52254822053 success）。#275 cd37298f: setChargenUi(Panel) が毎回 RaceSexPanel::init() を呼び、init() は旧 Element::widget を removeChild 後に elements_ をクリアし current_page_=PAGE_MAIN/scroll_rows_=0/scroll_drag/name_input_active_=false/pressed_toggle_id_=-1 をリセット（initialize() は初回のみ）。host pin #275 reopen、emulator before/after 証跡 docs/evidence/275（before Hair 残留/after Main、before APK 8d51071d/after 7bf27813、console chargenpanel 経路は GL 非スレッドで背景 dark fallback が前後共通）。#255 Unit A 1348078e: D1 0x20 のみ全空白拒否・内部空白/TAB 許可、D2 current_name 比較廃止、D3 placeholder 「Enter character name.」拒否＋renderer seed 変更、D4 拒否文言「You must first enter a valid name.」1 本、D7 コメント。残り #255: 4-0 click edge・D5 主語/冠詞（#364 RE待ち）、D6 書込時点、D8-D10、D11 caret 0x7F は port font glyph 未確認のため _ 維持。両タスク open（実機受入/残差分待ち）。"
+    },
+    {
+      "id": "opencode-title-bg-and-font-20261228",
+      "timestamp": "2026-12-28T13:00:51Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "title",
+        "emulator",
+        "avd",
+        "video",
+        "font",
+        "366",
+        "30",
+        "31"
+      ],
+      "content": "2026-12-28 title 調査: emulator の title 背景が loading_background.png になっていた原因は外部 /sdcard/Android/data/com.example.oblivion/files/oblivion_assets が古い展開（version.txt=6 で videos/ 無し）のため GameRenderer.findTitleVideoFile が null だったこと。oblivion_assets を削除して再展開すると videos/map_loop.mp4 等 7 本が展開され TitleScreen は動画背景（地図）を再生（logcat Title background playing: .../map_loop.mp4）。コード不具合ではない（#30 note）。worktree ビルドは gitignored assets が無いと APK から loading_background 等が欠け fallback 背景になる（#31 note、18 files）。Pause Quit→title 復帰時は TitleScreen::fontStyleReleased=true が initialize() で戻らず title menu が太字黒 outline・2 回目 chargen の Race/Face/Hair ラベルが白っぽくなる既存バグがあり #366 起票、修正 commit fe38e886（D: worktree 366-title-font、TitleScreen::initialize で restoreSavedFontStyle→fontStyleReleased=false、APK build/emulator 検証中）。"
+    },
+    {
+      "id": "opencode-facegen-288-20261228",
+      "timestamp": "2026-12-28T13:00:51Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "288",
+        "facegen",
+        "ndk",
+        "host-tests",
+        "arm64"
+      ],
+      "content": "2026-12-28 #288 実機不要検証: HEAD 964f53e4 で gradlew.bat assembleDebug BUILD SUCCESSFUL in 11m46s、APK md5 7bf27813a19bed0dc854c3f4b227193a size 239182165、lib/arm64-v8a/libnative-lib.so 17953344（+armeabi-v7a/x86_64）。実データ host 再実行 ALL GREEN、FaceGenSidecarTests 169/169（ログ /tmp/opencode/host_288.log、証跡 docs/evidence/288/ndk_build_2026-12-28.md）。残 RE は #365（S7 外部重み、0x54f5e0、顔DDS age、head[0] _50.NIF、BSNiNodeBiped）、#255 残 RE は #364。実機 G0011K0602760BPN 受入は未実施（未接続）。"
     }
   ],
   "metadata": {
-    "totalEntries": 1169,
+    "totalEntries": 1176,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-12T13:05:00Z",
-    "entry_count": 1169,
-    "last_updated": "2026-12-12T13:05:00Z"
+    "lastUpdated": "2026-12-28T13:00:51Z",
+    "entry_count": 1176,
+    "last_updated": "2026-12-28T13:00:51Z"
   },
-  "last_updated": "2026-12-12T13:05:00Z"
+  "last_updated": "2026-12-28T13:00:51Z"
 }
