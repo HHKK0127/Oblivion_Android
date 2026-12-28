@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (50) — D:\ 使用ルール追加と C: 容量移設（ユーザー指示）
+
+- **裁定**: C: 逼迫（残り 15GB / 951GB）のため、新規 worktree・大きなビルド生成物・一時ファイルを D: へ置くルールを `AGENTS.md`「ストレージ（C: 容量対策・D:\ 使用ルール）」と `loop-constraints.md`「Storage」に追加（binding）。他セッション `ses_e55f5e1e1ffeqZJLiJKVdeB9rI` へ通知（delivered=true）。
+- **反映**: 実体を D: へ移設し junction 化: `app\build`→`D:\Oblivion_work\main\app-build`、`app\.cxx`→`D:\Oblivion_work\main\app-cxx`、`.android\avd`→`D:\android_avd`。今後の worktree は `D:\Oblivion_work\worktrees\<name>`、大きな一時物は `/mnt/d/Oblivion_work/tmp` / `host_art`。`app/.cxx` は junction 化で untracked 表示になるため `.git/info/exclude` に追加（ローカル）。
+- **検証**: `emulator.exe -list-avds` = `Pixel_API34` / `Tablet_PlayStore_API37`。junctions 3 本を `dir /AL` で確認。C: free 15GB→68GB（93% 使用）、D: 残り 3.4TB。commit `e1b22995` push、CI Android `52294856169` / Real-data `52294856214`（push 時点; Real-data success、Android は Build debug APK 実行中）。
+- **未確認**: `52294856169` の最終結果。D: 上の新規 junction で以後の NDK ビルドが従来どおり通るか（次回ビルドで確認）。
+- **次**: CI 緑を確認。次の作業から worktree を D: に作成し、#366（title 復帰 fontStyleReleased 未リセット）または #364/#365 の RE 結果待ち。`#275`/`#255`/`#288` は実機・残差分待ちで open。
+
 ## 2026-12-28 (49) — #275 emulator before/after 証跡 / #288 NDK+実データ host / RE 起票
 
 - **裁定**: `#275` の reset を emulator 上で before/after 差分確認（Hair 残留 → Main）。`#288` は現 HEAD の NDK ビルドと実データ host 再実行を確認し、残 RE を `#365`、`#275` 検証中に発見した title 復帰フォント状態を `#366` に起票。どちらも実機受入は未確認のため open 維持。

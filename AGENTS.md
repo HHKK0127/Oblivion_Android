@@ -131,7 +131,7 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 ## ストレージ（C: 容量対策・D:\ 使用ルール — 2026-12-28 ユーザー指示）
 
 - C: は 951GB 中 残り約 20GB（2026-12-28 時点）で逼迫している。**新規の worktree・ビルド生成物・一時ファイルは D: を優先**する（D: は 3.7TB / 残り 3.5TB）。
-- worktree は `D:\Oblivion_work\worktrees\<name>`（WSL: `/mnt/d/Oblivion_work/worktrees/<name>`）に作る。`C:\Users\hiroki.kogarumai\` や WSL ホーム配下に新規 worktree を作らない。`local.properties` は main からコピーする。
+- worktree は `D:\Oblivion_work\worktrees\<name>`（WSL: `/mnt/d/Oblivion_work/worktrees/<name>`）に作る。`C:\Users\hiroki.kogarumai\` や WSL ホーム配下に新規 worktree を作らない。`local.properties` は main からコピーする。**gitignored の `app/src/main/assets`（`videos/*.mp4`, `textures/ui/loading_background.png` など）も main からコピーする**（`cp -a app/src/main/assets/. <worktree>/app/src/main/assets/`）。欠けると APK が fallback 背景になりタイトル動画も入らない（#31）。`dubious ownership` が出たら `git config --global --add safe.directory <worktree>`。
 - main repo の `app\build` / `app\.cxx` は `D:\Oblivion_work\main\app-build` / `app-cxx` への **junction**。WSL からは symlink に見えるが実体は D:。C: 側の実体ディレクトリへ戻さない・消さない。作り直すときは D: に作って `cmd.exe /c mklink /J <link> <target>`。
 - 大きな一時生成物は D: へ: `HOST_ARTIFACTS_DIR=/mnt/d/Oblivion_work/host_art/<task>`、`TMPDIR=/mnt/d/Oblivion_work/tmp/<task>`、エミュレータ raw キャプチャや NDK ログも `/mnt/d/Oblivion_work/tmp/...`。小さなログ（数十 KB）は従来どおり `/tmp/opencode/` で可。
 - Android AVD は `D:\android_avd`。`C:\Users\hiroki.kogarumai\.android\avd` はそこへの junction。
