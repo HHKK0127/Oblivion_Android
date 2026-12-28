@@ -1039,14 +1039,17 @@ bool RaceSexPanelTests::runAllTests() {
     {
         // Helper: a panel with two races and callbacks that record what happened.
         auto makePanel = [](RaceSexPanel& p, int& notifies, int& confirms, bool& lastYes,
-                            int& commits) {
+                            int& commits, std::string* lastMessage = nullptr) {
             p.init();
             p.setAvailableRaces({{0x100, "Imperial", "The Imperial race."},
                                  {0x101, "Orc", "The Orc race."}});
             p.setCurrentRaceFormID(0x100);
             p.setCurrentName("Bendu Olo");
             p.setPlayerName("Bendu Olo");
-            p.setOnNotify([&notifies](const std::string&) { ++notifies; });
+            p.setOnNotify([&notifies, lastMessage](const std::string& body) {
+                ++notifies;
+                if (lastMessage) *lastMessage = body;
+            });
             p.setOnConfirm([&confirms, &lastYes](const std::string& body,
                                                  std::function<void(bool)> done) {
                 ++confirms;
@@ -1056,31 +1059,62 @@ bool RaceSexPanelTests::runAllTests() {
             p.setOnCommit([&commits]() { ++commits; });
         };
 
-        // (a) unchanged name -> notify only, no commit.
+        // (a) #255 D3: the sEnterName placeholder is rejected (one reject text).
         {
             RaceSexPanel p;
             int notifies = 0, confirms = 0, commits = 0;
             bool lastYes = false;
-            makePanel(p, notifies, confirms, lastYes, commits);
-            p.setCurrentPage(Page::PAGE_MAIN);
+            std::string message;
+            makePanel(p, notifies, confirms, lastYes, commits, &message);
+            p.setPlayerName(RaceSexPanel::kEnterNamePlaceholder);
             const auto action = p.handleDone();
-            record("done: unchanged name -> notify, no commit",
+            record("done: placeholder name -> notify, no commit",
                    action == RaceSexPanel::DoneAction::Notify && notifies == 1 &&
-                       confirms == 0 && commits == 0 && !p.isConfirmed(),
-                   "notify=" + std::to_string(notifies) + " commit=" + std::to_string(commits));
+                       confirms == 0 && commits == 0 && !p.isConfirmed() &&
+                       message == "You must first enter a valid name.",
+                   "notify=" + std::to_string(notifies) + " message=" + message);
         }
 
-        // (b) name with a space -> notify only.
+        // (b) #255 D1: internal spaces are allowed; only an all-space name is
+        // rejected. D2: a name equal to the player's current name is allowed.
         {
             RaceSexPanel p;
             int notifies = 0, confirms = 0, commits = 0;
             bool lastYes = false;
-            makePanel(p, notifies, confirms, lastYes, commits);
+            std::string message;
+            makePanel(p, notifies, confirms, lastYes, commits, &message);
             p.setPlayerName("Bendu Olo Jr");
             const auto action = p.handleDone();
-            record("done: name with a space -> notify, no commit",
-                   action == RaceSexPanel::DoneAction::Notify && notifies == 1 && commits == 0,
-                   "notify=" + std::to_string(notifies) + " commit=" + std::to_string(commits));
+            record("done: name with an internal space -> confirm, no reject",
+                   action == RaceSexPanel::DoneAction::Confirm && notifies == 0 &&
+                       confirms == 1 && commits == 1,
+                   "notify=" + std::to_string(notifies) + " confirm=" +
+                       std::to_string(confirms));
+
+            RaceSexPanel q;
+            int qnotifies = 0, qconfirms = 0, qcommits = 0;
+            bool qlastYes = false;
+            std::string qmessage;
+            makePanel(q, qnotifies, qconfirms, qlastYes, qcommits, &qmessage);
+            q.setPlayerName("   ");
+            const auto spaces_action = q.handleDone();
+            record("done: all-space name -> notify, no commit",
+                   spaces_action == RaceSexPanel::DoneAction::Notify && qnotifies == 1 &&
+                       qcommits == 0 && qmessage == "You must first enter a valid name.",
+                   "notify=" + std::to_string(qnotifies) + " message=" + qmessage);
+
+            // D2: matching current_name_ ("Bendu Olo") is not a rejection.
+            RaceSexPanel r;
+            int rnotifies = 0, rconfirms = 0, rcommits = 0;
+            bool rlastYes = false;
+            std::string rmessage;
+            makePanel(r, rnotifies, rconfirms, rlastYes, rcommits, &rmessage);
+            const auto same_action = r.handleDone();
+            record("done: name equal to current name -> confirm (no unchanged reject)",
+                   same_action == RaceSexPanel::DoneAction::Confirm && rnotifies == 0 &&
+                       rconfirms == 1 && rcommits == 1,
+                   "notify=" + std::to_string(rnotifies) + " confirm=" +
+                       std::to_string(rconfirms));
         }
 
         // (c) empty name -> notify only.
@@ -1088,11 +1122,14 @@ bool RaceSexPanelTests::runAllTests() {
             RaceSexPanel p;
             int notifies = 0, confirms = 0, commits = 0;
             bool lastYes = false;
-            makePanel(p, notifies, confirms, lastYes, commits);
+            std::string message;
+            makePanel(p, notifies, confirms, lastYes, commits, &message);
             p.setPlayerName("");
             const auto action = p.handleDone();
             record("done: empty name -> notify, no commit",
-                   action == RaceSexPanel::DoneAction::Notify && notifies == 1 && commits == 0);
+                   action == RaceSexPanel::DoneAction::Notify && notifies == 1 && commits == 0 &&
+                       message == "You must first enter a valid name.",
+                   "notify=" + std::to_string(notifies) + " message=" + message);
         }
 
         // (d) valid new name -> confirm; Yes -> commit.

@@ -10983,14 +10983,14 @@ void Renderer::setChargenUi(ChargenUi ui) {
             Player* player = playerController->getPlayer().get();
             // spec §10.1: race_name shows the player's current name.
             //
-            // The original compares the entered name against the saved name
-            // [0xB39440] (spec §10.3; V-653-1 still unresolved), which is empty
-            // on a New Game, so "unchanged" cannot fire there. Seed only the
-            // display name and leave the comparison target empty; an empty
-            // player_name_ would be rejected as Empty, so default it to a
-            // placeholder (the IME overwrites it once race_name is tapped, #181).
-            raceSexPanel->setPlayerName(player->name.empty() ? std::string("Adventurer")
-                                                             : player->name);
+            // #255 / y_apply_name_990 X-4: the original compares the field
+            // against the placeholder sEnterName "Enter character name."
+            // ([0xB39440]), not against the saved name, and Done rejects that
+            // placeholder. Seed the placeholder while the player has no name
+            // (the IME overwrites it once race_name is tapped, #181).
+            raceSexPanel->setPlayerName(player->name.empty()
+                                            ? std::string(RaceSexPanel::kEnterNamePlaceholder)
+                                            : player->name);
             raceSexPanel->setCurrentName(std::string());
             raceSexPanel->setCurrentRaceFormID(player->raceFormID);
             // V-631-1b: seed the Gender toggle from the player (0=Male/1=Female).

@@ -1098,11 +1098,19 @@ std::string RaceSexPanel::nameDisplayText(const std::string& name, bool active) 
 }
 
 RaceSexPanel::NameCheck RaceSexPanel::validateName(const std::string& name) const {
+    // Canon: 0x5CCAA0..0x5CCADD compares each byte against 0x20 only and rejects
+    // when no non-space byte exists; 0x5CCADF strcmp's the field against the
+    // placeholder sEnterName. TAB/control/high bytes count as non-space.
     if (name.empty()) return NameCheck::Empty;
+    if (name == kEnterNamePlaceholder) return NameCheck::Placeholder;
+    bool any_non_space = false;
     for (char c : name) {
-        if (c == ' ' || c == '\t') return NameCheck::HasSpace;
+        if (c != ' ') {
+            any_non_space = true;
+            break;
+        }
     }
-    if (name == current_name_) return NameCheck::Unchanged;
+    if (!any_non_space) return NameCheck::SpacesOnly;
     return NameCheck::Ok;
 }
 
@@ -1122,15 +1130,9 @@ const char* RaceSexPanel::articleFor(const std::string& name) {
 RaceSexPanel::DoneAction RaceSexPanel::handleDone() {
     const NameCheck check = validateName(player_name_);
     if (check != NameCheck::Ok) {
-        // Notify only; no commit (spec §10.3).
-        std::string body;
-        switch (check) {
-            case NameCheck::Empty: body = "You must enter a name."; break;
-            case NameCheck::HasSpace: body = "Names cannot contain spaces."; break;
-            case NameCheck::Unchanged: body = "That is already your name."; break;
-            default: break;
-        }
-        if (on_notify_) on_notify_(body);
+        // Notify only; no commit (spec §10.3). Canon uses the single
+        // sNoNameCharacter string for every rejection (0x5CCBB7).
+        if (on_notify_) on_notify_(kNoNameMessage);
         return DoneAction::Notify;
     }
     if (on_confirm_) {

@@ -378,10 +378,14 @@ public:
     }
 
     // --- Name + confirm + commit (spec §10.1/§10.3) ---
-    // The original rejects a name that is empty, contains a space, or is
-    // unchanged from the current one (0x5CCA77). `player_name_` is the entered /
-    // shown name; `current_name_` is the player's current name (the baseline).
-    enum class NameCheck { Ok, Empty, HasSpace, Unchanged };
+    // Canon (tmp/re/y_apply_name_990.md X-4, #255): Done(Main) rejects an empty
+    // name, an all-space name (0x20 only), or an exact match with the
+    // placeholder sEnterName "Enter character name.". Internal spaces are
+    // allowed and there is no comparison against the player's current name.
+    // `player_name_` is the entered / shown name.
+    static constexpr const char* kEnterNamePlaceholder = "Enter character name.";
+    static constexpr const char* kNoNameMessage = "You must first enter a valid name.";
+    enum class NameCheck { Ok, Empty, SpacesOnly, Placeholder };
     NameCheck validateName(const std::string& name) const;
     void setCurrentName(const std::string& name) { current_name_ = name; }
     const std::string& currentName() const { return current_name_; }
