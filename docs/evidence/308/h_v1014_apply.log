@@ -1,0 +1,79 @@
+# h_v1014_apply.log — #308 v1014 未収載 7 claim 適用（2026-12-28）
+
+## 1. 入力
+- `tmp/re/v1014_code_uncovered_claims.tsv` の 7 行（v1014-001..007、status=confirmed）を `tmp/re/v1014_extract_rules.md` front-matter の claims ブロックへ追加。
+- 対象 7 target: `0x40DBCB`, `0x52AF40`, `0x5016D0`, `0x50E9D0`, `0x507320`, `0x62AE3C`, `0x511720`。
+- 実命令の根拠は v1014 §3（`/mnt/d/re/objdump_text.txt`）。本作業では再解析せず v1014 の confirmed を適用。
+- v1014 本文は不変。front-matter に claims 7 件と `値表: claims.tsv#5902-5908, targets.tsv` を追加。
+- 抽出ノイズ 5 規則は未適用（抽出器 `/tmp/opencode/p1_extract.py` は現存せず、v1014 §7 のとおり後段フィルタは提案のまま）。
+
+## 2. 生成コマンド（worktree: /mnt/d/Oblivion_work/worktrees/wt-308-v1014）
+```text
+$ python3 scripts/precheck.py tmp/re/v1014_extract_rules.md
+FAIL: front-matter: tmp/re/v1014_extract_rules.md: 値表: 行が無い（claims 7 件）
+...（v1014 以降の claims 範囲が +7 ずれた 738 structural）
+$ python3 scripts/gen_data_tsv.py
+corpus_index.tsv: rows=850 bytes=148583 sha256=eee72d79d94f2b29a4f25bfbbd7a6e538dd76ea6903a0898562091af6910ebe9
+claims.tsv: rows=50764 bytes=10297604 sha256=764dc8846766bdc04fdd8668c4bfaf08391fcaf7c7816202d34155d29497dc5b
+targets.tsv: rows=50764 bytes=1005765 sha256=919fab6f3d02aaebc3462d912e791b0c9c78934b46d13259186ece74a9af1f2d
+evidence.tsv: rows=2087 bytes=37535 sha256=fbb06db37f410ae22f257fc9484758dfa889297bf38965aca0b061cf9bb44468
+ids_ledger.tsv: rows=824 bytes=72507 sha256=55c78c4f560e3805f91c4c7161f0be62e9b02969fa7e54510aedc01909965e1b
+open_questions.tsv: rows=8 bytes=1772 sha256=009ae7d1128c7395d5a2f8527e58d6e9b9cf62fb0638295619371b5eb636938c
+total_bytes=11563766 limit_bytes=20971520 dest=docs/data
+$ python3 scripts/gen_claims_jsonl.py
+gen_claims_jsonl: wrote .../knowledge/re/claims.jsonl files=850 records=50824 bytes=27814062 sha256=e555f557a61f1f17dfb4b8a77b902b2b305ad89f91876ef4a588fadc7fb0baf0
+$ python3 scripts/test_code_ref_audit.py --write-audit
+WROTE .../tmp/re/v1003_code_ref_audit.tsv rows=31894
+```
+
+## 3. 監査の前後（`scripts/test_code_ref_audit.py`）
+基準値（変更前・`docs/evidence/308/e_ref_audit.log`）:
+```text
+audit rows=31894 gate_total=298 gate_unmatched=158 (53.02%) addr_code_total=1772 addr_code_unmatched=730 (41.20%)
+status_by_scope={'info': {'unmatched': 30055, 'hypothesis': 1240, 'confirmed': 300, 'refuted': 1}, 'gate': {'hypothesis': 111, 'confirmed': 29, 'unmatched': 158}}
+```
+変更後（実測）:
+```text
+audit rows=31894 gate_total=298 gate_unmatched=147 (49.33%) addr_code_total=1772 addr_code_unmatched=719 (40.58%)
+status_by_scope={'info': {'unmatched': 30051, 'hypothesis': 1240, 'confirmed': 304, 'refuted': 1}, 'gate': {'hypothesis': 111, 'confirmed': 40, 'unmatched': 147}} unverifiable_rows=1351 refuted_rows=1 refuted_unallowed=0
+refuted: app/src/main/cpp/game/condition_system.h:7 target=0x56AD60 claim_uid=v444-005 scope=info
+CODE REF AUDIT: ALL PASS
+```
+- 7 target が code 上の 15 行に一致（gate 11 行 + info 4 行）し、すべて `confirmed` へ遷移。
+- gate の hypothesis 111 は不変（新規 confirmed のみ追加）。audit 行数 31894 は不変。
+- `docs/data/claims.tsv` 50757 → 50764 行、`targets.tsv` 同数。JSONL records 50818 → 50824（v1014 の旧 scalar `v1014-claim` 1 件が claims_array の 7 件へ置換され +6）。
+- `gen_data_tsv.py` の正規手順により corpus の `値表:` claims 範囲行が再生成された（v1014 の追加分 +7 が後続ファイルの範囲をずらすため）。
+
+## 4. sample 20 行の検証と負例
+`tmp/re/v1003_unmatched_sample.tsv` の 20 行（抽出ノイズ 13 / コーパス未収載 7）:
+- コーパス未収載 7 行は全て一致解決: `0x40DBCB` v1014-001 / `0x52AF40` v1014-002 / `0x5016D0` v1014-003 / `0x50E9D0` v1014-004 / `0x507320` v1014-005 / `0x62AE3C` v1014-006 / `0x511720` v1014-007（`confirmed`）。
+- 抽出ノイズ 13 行は unmatched のまま（matched 0）。
+- `scripts/test_code_ref_audit.py` の sample 検査を「全行 gate 行の存在を確認し、抽出ノイズ/住所不在行は unmatched 維持、コーパス未収載行は claims 追加による matched 化を許容」へ更新（claim 追加のたびに sample 検査が壊れないため）。
+- 負例（実測）:
+```text
+current sample errors: []
+neg noise matched errors: ["sample:3: 抽出ノイズ row unexpectedly matched: ('app/src/main/cpp/assets/dds_loader.h', '22', '0x35545844')"]
+uncovered matched errors: []
+```
+
+## 5. テスト
+```text
+$ python3 scripts/gen_data_tsv.py --check
+gen_data_tsv: CHECK OK (.../docs/data, 6 files, 11563766 bytes)
+$ python3 scripts/gen_claims_jsonl.py --check
+gen_claims_jsonl: CHECK OK (.../knowledge/re/claims.jsonl, records=50824, bytes=27814062, sha256=e555f557a61f1f17dfb4b8a77b902b2b305ad89f91876ef4a588fadc7fb0baf0)
+$ python3 scripts/test_data_tsv.py
+PASS gen_data_tsv.py --check: gen_data_tsv: CHECK OK (.../docs/data, 6 files, 11563766 bytes)
+PASS gen_value_tables.py --check: gen_value_tables: CHECK OK (.../docs/data, 6 files, 251024 bytes)
+PASS integrity: A_rows=105297 A_bytes=11563766 B_rows=2479 B_bytes=251024 value_line_files=790 referenced_tables=6 v954_sha256=872e6de45582627dce7f1d7173e7731cd37bdef5fa4d66a4b463e25a3560b5d4
+DATA TSV INTEGRITY: ALL PASS
+$ python3 scripts/test_gen_data_tsv.py
+PASS neg1_1byte_corrupt: exit=2 stderr=gen_data_tsv: CHECK FAILED: claims.tsv
+PASS neg2_claim_uid_delete: errors=3 first=claims: seq not contiguous for v003
+PASS neg3_targets_orphan: errors=2 first=targets:50766: orphan claim_uid: v999-999
+A-SYSTEM TSV CONTROLS: ALL PASS
+$ python3 scripts/test_code_ref_audit.py
+CODE REF AUDIT: ALL PASS
+$ python3 scripts/precheck.py
+（結果は末尾追記）
+```

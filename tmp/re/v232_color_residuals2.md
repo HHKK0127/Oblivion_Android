@@ -78,7 +78,7 @@ claims:
   - {target: -, status: hypothesis, text: "| GameSetting 表示 FUN_00513e90 (0x514068/0x5141a0) | `\"GameSetting %s >> UNKNOWN TYPE\"` コンソール出力のみ。クラッシュなし・値非表示 |"}
   - {target: -, status: hypothesis, text: "| INISetting 表示 (0x5142c9/0x514460) | jump table (type0-6) 範囲外 default → `\"INISetting %s >> UNKNOWN TYPE\"` コンソール出力。値解釈なし・クラッシュなし |"}
   - {target: -, status: hypothesis, text: "| N-3 | レジストリ書き出し (FUN_004a8bc0) は type8 を `dwType=8` blob で書くが、読み戻し系 `0x4A8D85` 帯の期待型計算は type8 → 4 (REG_DWORD) を算出する。将来 'a' キーを登録した場合の RegQueryValueExA 型不一致時のフォールバック動作（値破棄か生読みか）は未検証 |"}
-値表: claims.tsv#15529-15598, targets.tsv
+値表: claims.tsv#15536-15605, targets.tsv
 
 # v232 — 色/描画残点 第2束（v219 N-1 / N-2）の EXE 実測解明
 

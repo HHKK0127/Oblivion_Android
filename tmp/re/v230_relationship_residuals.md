@@ -34,7 +34,7 @@ claims:
   - {target: -, status: hypothesis, text: "3. **jni_bridge の fGlobalTimeMultiplier frame-dt 乗算**（§3-2）: エンジン RE §54.3（ゲーム時計 `0x47D170` 限定・`settings_manager.h:36-51` 自身の注記）と機構不整合。現在は恒常1.0で沈静化しているが、同名 GMST を持つプラグインで沈静化が破れる。[PORT] 対応判断待ち。優先度 低。"}
   - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、v218 §9 と同一バイナリ）。VA→file: .text +0x400C00 / .rdata +0x400E00 / .data +0x401400。"}
   - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）。再逆アセンブル対象: `0x4A8040`（GMST ESM ハンドラ）/ `0x4A7D60`（値適用）/ `0x4A78D0`（先頭文字型判別）/ `0x4510E0`（DATA 4B 転送）/ `0x55E000`（hash lookup）。"}
-値表: claims.tsv#15326-15351, targets.tsv
+値表: claims.tsv#15333-15358, targets.tsv
 
 # v230_relationship_residuals.md — データ関係性マップ残点4件の照合結果
 

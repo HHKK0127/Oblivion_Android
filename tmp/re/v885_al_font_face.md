@@ -29,7 +29,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 0x88936 の `<FONT color=FFFFFF>` が本文で実際に何色として描画されるか（`FFFFFF` は白。黒背景で不可視になる可能性は描画側の話で未検証）。"}
   - {target: -, status: hypothesis, text: "- `\\x94` を含む色値（0x1db36）の解釈。cp1252 の曲引用符と読めるが、エンジンがどう扱うかは未確認。"}
   - {target: -, status: hypothesis, text: "- `<font fact=5>`（0x624dc）は `face` の綴り誤りとして扱うか、無視するかの裁定が要る（ゲーム側の実挙動は未確認）。"}
-値表: claims.tsv#45031-45051, targets.tsv
+値表: claims.tsv#45038-45058, targets.tsv
 
 # v885 — 書籍本文の `<font face=N>` 使用量（Oblivion.esm 実測）
 

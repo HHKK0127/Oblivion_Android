@@ -27967,7 +27967,7 @@ app/src/main/cpp/CMakeLists.txt	448	0x00B12DC0	unmatched	-	info
 app/src/main/cpp/jni_bridge.cpp	255	0x47D170	hypothesis	v318-030	info
 app/src/main/cpp/jni_bridge.cpp	256	0xB06704	hypothesis	v277-032	info
 app/src/main/cpp/jni_bridge.cpp	264	0x40DBB9	unmatched	-	info
-app/src/main/cpp/jni_bridge.cpp	264	0x40DBCB	unmatched	-	info
+app/src/main/cpp/jni_bridge.cpp	264	0x40DBCB	confirmed	v1014-001	info
 app/src/main/cpp/assets/bsa_reader.h	18	0x00415342	unmatched	-	info
 app/src/main/cpp/assets/bsa_reader.h	22	0x00000001	hypothesis	v177-063	gate
 app/src/main/cpp/assets/bsa_reader.h	23	0x00000002	confirmed	v934-021	gate
@@ -28500,9 +28500,9 @@ app/src/main/cpp/system/scene_time_throttle.h	7	0x40D8C2	unmatched	-	gate
 app/src/main/cpp/system/scene_time_throttle.h	8	0xB33E9C	hypothesis	v193a-024	gate
 app/src/main/cpp/system/scene_time_throttle.h	8	0xB33E90	hypothesis	v318-017	gate
 app/src/main/cpp/system/scene_time_throttle.h	9	0xB333B8	unmatched	-	gate
-app/src/main/cpp/system/scene_time_throttle.h	10	0x50E9D0	unmatched	-	gate
+app/src/main/cpp/system/scene_time_throttle.h	10	0x50E9D0	confirmed	v1014-004	gate
 app/src/main/cpp/system/scene_time_throttle.h	10	0x40DBB9	unmatched	-	gate
-app/src/main/cpp/system/scene_time_throttle.h	10	0x40DBCB	unmatched	-	gate
+app/src/main/cpp/system/scene_time_throttle.h	10	0x40DBCB	confirmed	v1014-001	gate
 app/src/main/cpp/system/scene_time_throttle.h	14	0xB2E2E0	unmatched	-	gate
 app/src/main/cpp/system/scene_time_throttle.h	17	0xB2E2E8	unmatched	-	gate
 app/src/main/cpp/system/scene_time_throttle.h	17	0xB2E2EC	unmatched	-	gate
@@ -28514,8 +28514,8 @@ app/src/main/cpp/system/scene_time_throttle.h	24	0xBA7914	unmatched	-	gate
 app/src/main/cpp/system/scene_time_throttle.h	24	0xBA7918	unmatched	-	gate
 app/src/main/cpp/system/scene_time_throttle.h	37	0x40D8C2	unmatched	-	gate
 app/src/main/cpp/system/scene_time_throttle.h	39	0x40DBB9	unmatched	-	gate
-app/src/main/cpp/system/scene_time_throttle.h	39	0x40DBCB	unmatched	-	gate
-app/src/main/cpp/system/scene_time_throttle.h	59	0x50E9D0	unmatched	-	gate
+app/src/main/cpp/system/scene_time_throttle.h	39	0x40DBCB	confirmed	v1014-001	gate
+app/src/main/cpp/system/scene_time_throttle.h	59	0x50E9D0	confirmed	v1014-004	gate
 app/src/main/cpp/system/scene_time_throttle.h	71	0xB2E2E0	unmatched	-	info
 app/src/main/cpp/system/scene_time_throttle.h	80	0xB333B8	unmatched	-	info
 app/src/main/cpp/system/scene_time_throttle.h	83	0xB2E2E0	unmatched	-	info
@@ -28525,7 +28525,7 @@ app/src/main/cpp/system/settings_manager.h	40	0x0057ACC0	hypothesis	v185-088	gat
 app/src/main/cpp/system/settings_manager.h	41	0x4D92BB	unmatched	-	gate
 app/src/main/cpp/system/settings_manager.h	41	0x5F72A8	unmatched	-	gate
 app/src/main/cpp/system/settings_manager.h	41	0x62A247	unmatched	-	gate
-app/src/main/cpp/system/settings_manager.h	41	0x62AE3C	unmatched	-	gate
+app/src/main/cpp/system/settings_manager.h	41	0x62AE3C	confirmed	v1014-006	gate
 app/src/main/cpp/system/settings_manager.h	42	0xA30634	hypothesis	v256-150	gate
 app/src/main/cpp/system/settings_manager.h	48	0x00B374F0	unmatched	-	gate
 app/src/main/cpp/system/settings_manager.h	48	0x00B374F8	unmatched	-	gate
@@ -30758,7 +30758,7 @@ rust/vm_table.json	12	0x513280	unmatched	-	info
 rust/vm_table.json	18	0xb0c900	unmatched	-	info
 rust/vm_table.json	19	0x5003f0	unmatched	-	info
 rust/vm_table.json	25	0xb0c928	unmatched	-	info
-rust/vm_table.json	26	0x507320	unmatched	-	info
+rust/vm_table.json	26	0x507320	confirmed	v1014-005	info
 rust/vm_table.json	32	0xb0c950	unmatched	-	info
 rust/vm_table.json	33	0x50b780	unmatched	-	info
 rust/vm_table.json	39	0xb0c978	unmatched	-	info
@@ -30784,7 +30784,7 @@ rust/vm_table.json	103	0x507650	unmatched	-	info
 rust/vm_table.json	109	0xb0cb08	unmatched	-	info
 rust/vm_table.json	110	0x501670	unmatched	-	info
 rust/vm_table.json	116	0xb0cb30	unmatched	-	info
-rust/vm_table.json	117	0x5016d0	unmatched	-	info
+rust/vm_table.json	117	0x5016d0	confirmed	v1014-003	info
 rust/vm_table.json	123	0xb0cb58	unmatched	-	info
 rust/vm_table.json	124	0x5017e0	unmatched	-	info
 rust/vm_table.json	130	0xb0cb80	unmatched	-	info
@@ -31448,7 +31448,7 @@ rust/vm_table.json	2441	0x501390	unmatched	-	info
 rust/vm_table.json	2447	0xb0ff38	unmatched	-	info
 rust/vm_table.json	2448	0x506af0	unmatched	-	info
 rust/vm_table.json	2454	0xb0ff60	unmatched	-	info
-rust/vm_table.json	2455	0x50e9d0	unmatched	-	info
+rust/vm_table.json	2455	0x50e9d0	confirmed	v1014-004	info
 rust/vm_table.json	2461	0xb0ff88	unmatched	-	info
 rust/vm_table.json	2462	0x50a3e0	unmatched	-	info
 rust/vm_table.json	2468	0xb0ffb0	unmatched	-	info
@@ -31838,13 +31838,13 @@ rust/crates/vm-handlers/src/lib.rs	50	0x502C40	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	51	0x502D30	hypothesis	v097-034	gate
 rust/crates/vm-handlers/src/lib.rs	52	0x502D80	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	53	0x502DD0	hypothesis	v097-169	gate
-rust/crates/vm-handlers/src/lib.rs	55	0x5016D0	unmatched	-	gate
+rust/crates/vm-handlers/src/lib.rs	55	0x5016D0	confirmed	v1014-003	gate
 rust/crates/vm-handlers/src/lib.rs	56	0x5017E0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	57	0x501960	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	58	0x5150A0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	60	0x501F50	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	61	0x50AF90	hypothesis	v081-122	gate
-rust/crates/vm-handlers/src/lib.rs	63	0x507320	unmatched	-	gate
+rust/crates/vm-handlers/src/lib.rs	63	0x507320	confirmed	v1014-005	gate
 rust/crates/vm-handlers/src/lib.rs	64	0x507650	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	65	0x50A150	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	66	0x50A240	unmatched	-	gate
@@ -31859,7 +31859,7 @@ rust/crates/vm-handlers/src/lib.rs	77	0x5107A0	hypothesis	v396-021	gate
 rust/crates/vm-handlers/src/lib.rs	78	0x51AC70	hypothesis	v190-006	gate
 rust/crates/vm-handlers/src/lib.rs	80	0x508950	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	81	0x510E60	hypothesis	v161-117	gate
-rust/crates/vm-handlers/src/lib.rs	82	0x511720	unmatched	-	gate
+rust/crates/vm-handlers/src/lib.rs	82	0x511720	confirmed	v1014-007	gate
 rust/crates/vm-handlers/src/lib.rs	83	0x517300	hypothesis	v330-019	gate
 rust/crates/vm-handlers/src/lib.rs	84	0x517320	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	85	0x518F00	unmatched	-	gate
@@ -31874,7 +31874,7 @@ rust/crates/vm-handlers/src/lib.rs	94	0x529FF0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	95	0x52A570	hypothesis	v176-034	gate
 rust/crates/vm-handlers/src/lib.rs	96	0x52ACC0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	97	0x52ADF0	unmatched	-	gate
-rust/crates/vm-handlers/src/lib.rs	98	0x52AF40	unmatched	-	gate
+rust/crates/vm-handlers/src/lib.rs	98	0x52AF40	confirmed	v1014-002	gate
 rust/crates/vm-handlers/src/lib.rs	99	0x52B0C0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	100	0x52F010	hypothesis	v286-018	gate
 rust/crates/vm-handlers/src/lib.rs	101	0x52F330	hypothesis	v536-010	gate
@@ -31885,10 +31885,10 @@ rust/crates/vm-handlers/src/lib.rs	105	0x515AF0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	138	0x702000	hypothesis	v419-025	gate
 rust/crates/vm-handlers/src/lib.rs	155	0x4FDE30	hypothesis	v097-341	info
 rust/crates/vm-handlers/src/lib.rs	238	0x4FDE30	hypothesis	v097-341	info
-rust/crates/vm-handlers/src/lib.rs	245	0x507320	unmatched	-	gate
+rust/crates/vm-handlers/src/lib.rs	245	0x507320	confirmed	v1014-005	gate
 rust/crates/vm-handlers/src/lib.rs	313	0x502CB0	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	314	0x50AF90	hypothesis	v081-122	gate
-rust/crates/vm-handlers/src/lib.rs	315	0x507320	unmatched	-	gate
+rust/crates/vm-handlers/src/lib.rs	315	0x507320	confirmed	v1014-005	gate
 rust/crates/vm-handlers/src/lib.rs	316	0x50A150	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	317	0x507650	unmatched	-	gate
 rust/crates/vm-handlers/src/lib.rs	338	0x4FAE80	hypothesis	v097-039	gate

@@ -295,7 +295,7 @@ claims:
   - {target: -, status: hypothesis, text: "5. **本タスク §3.2 初出の手動 .rdata 走査がセクション base 誤り（-0x200）** → imm32_refs3 正値（0xA33C6C 等）へ訂正。"}
   - {target: -, status: hypothesis, text: "6. **中間物 `v242_15`「BOOK band +0x64 書手」→ `FUN_004B5200` は TESObjectARMO ctor 断片**（§4.3 付記）。"}
   - {target: -, status: hypothesis, text: "- **§7.5 追補の証跡**: `v242x_s7b`（T1 21件・T2 6件の raw 実読／正規化ループ 0x4161C0-0x416220 逐語）・`s7c`（`(F7|81) [reg+0x58],imm32` と `mov eax,[reg+0x58];test eax,imm32` の2走査＝bit24/bit21 とも **0 件**）・`s7d`/`s7e`（ctor `FUN_00416430` の +0x58/+0x60 既定 0 実測・`FUN_00415F10` は +0x58 非初期化）・`s7g`（`FUN_00415960` の `0x70000`/`0x180000` 実測）・`s4b..s4l`/`s5b..s5e`/`s6a..s6g`（§4-§6）。"}
-値表: claims.tsv#16248-16534, targets.tsv
+値表: claims.tsv#16255-16541, targets.tsv
 
 # v242_opcode_gt_names11.md — opcode/GT 殘点 第11束（V-231-1..8）
 

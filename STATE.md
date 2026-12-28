@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (51) — #308 v1014 未収載 7 claim の適用
+
+- **裁定**: `#308` の残点のうち、`v1014` §4 の未収載 7 claim（`Oblivion.exe` .text 実命令確認済み・status confirmed）を corpus へ適用する。抽出ノイズ 5 規則は抽出器 `/tmp/opencode/p1_extract.py` が現存せず後段フィルタ提案のままのため未適用。
+- **反映**: `tmp/re/v1014_extract_rules.md` front-matter に claims 7 件（`v1014-001`..`v1014-007`）と `値表: claims.tsv#5902-5908, targets.tsv` を追加（本文は不変）。`gen_data_tsv.py` により A 系 6 TSV と corpus の `値表:` 範囲（+7 シフト分）を再生成、`gen_claims_jsonl.py` で `knowledge/re/claims.jsonl` を再生成、`test_code_ref_audit.py --write-audit` で `tmp/re/v1003_code_ref_audit.tsv` を更新。`scripts/test_code_ref_audit.py` の sample 検査は、ノイズ/住所不在行の unmatched 維持は保持しつつ「コーパス未収載」行が claims 追加で matched になることを許容する形へ更新。証跡 `docs/evidence/308/h_v1014_apply.log`。
+- **検証**: `gen_data_tsv.py --check` OK（claims/targets 50757→50764 行）、`gen_claims_jsonl.py --check` OK（50818→50824 records、sha256 `e555f557…`）、`test_data_tsv.py` ALL PASS、`test_gen_data_tsv.py` ALL PASS、`test_code_ref_audit.py` ALL PASS（gate 298: unmatched 158→147 = 53.02%→49.33%、matched 140→151 = hyp 111 + conf 40、addr_code unmatched 730→719 = 41.20%→40.58%、audit rows 31894 不変、refuted 1 は allowlist）、sample 20 行は未収載 7 件が全て confirmed へ解決・ノイズ 13 件は unmatched 維持（負例: ノイズ行を matched にすると FAIL）。`precheck --all` / `precheck` は後述の結果を参照。
+- **未確認**: 抽出ノイズ 5 規則の適用（抽出器不在のため未実施）、`#308` の完了条件（5 規則未適用のまま close するか）の人間裁定。
+- **次**: verifier レビュー → push → CI 両 workflow 確認 → `#308` 完了条件の裁定。
+
 ## 2026-12-28 (50) — D:\ 使用ルール追加と C: 容量移設（ユーザー指示）
 
 - **裁定**: C: 逼迫（残り 15GB / 951GB）のため、新規 worktree・大きなビルド生成物・一時ファイルを D: へ置くルールを `AGENTS.md`「ストレージ（C: 容量対策・D:\ 使用ルール）」と `loop-constraints.md`「Storage」に追加（binding）。他セッション `ses_e55f5e1e1ffeqZJLiJKVdeB9rI` へ通知（delivered=true）。

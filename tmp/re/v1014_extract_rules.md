@@ -7,6 +7,15 @@ targets: 0x40DBCB, 0x52AF40, 0x5016D0, 0x50E9D0, 0x507320, 0x62AE3C, 0x511720
 evidence: tmp/re/v1003_unmatched_sample.tsv, tmp/re/v1001_code_targets.tsv, tmp/re/v1003_code_ref_audit.tsv, docs/evidence/308/e_ref_audit.log
 created: 2026-12-19
 split: none
+claims:
+  - {target: 0x40DBCB, status: confirmed, text: "`0x40DBCB` は .text 実命令 `88 1d b8 33 b3 00` (`mov BYTE PTR ds:0xb333b8,bl`)。直前 0x40DBC5 は `mov BYTE PTR ds:0xb3b77c,bl`、直後 0x40DBD1 は `call 0x4f5db0`。app/src/main/cpp/system/scene_time_throttle.h:39 が参照するラッチ格納 4 連 (0x40DBB9/0x40DBBF/0x40DBC5/0x40DBCB) の最終格納。bl の値の由来と 0xb333b8 の意味名は未確認。"}
+  - {target: 0x52AF40, status: confirmed, text: "`0x52AF40` は .text 関数入口の実命令 `55` (`push ebp`)、続く `8b ec` (`mov ebp,esp`)、`83 ec 0c` (`sub esp,0xc`)、`a1 ac 0a b3 00` (`mov eax,ds:0xb30aac`)、`33 c5` (`xor eax,ebp`)。直前 0x52AF3E は `ret`、0x52AF3F は `int3`。rust/crates/vm-handlers/src/lib.rs:98 の known_names は `QuestTarget_UpdateUI` と呼ぶが名前の正否は未確認。"}
+  - {target: 0x5016D0, status: confirmed, text: "`0x5016D0` は .text 関数入口の実命令 `83 ec 08` (`sub esp,0x8`)、続く `8b 54 24 20` (`mov edx,[esp+0x20]`)、`56` (`push esi`)、`8b 74 24 18` (`mov esi,[esp+0x18]`)。直前 0x5016CE-0x5016CF は `int3`×2。rust/crates/vm-handlers/src/lib.rs:55 の known_names は `Script_SetActorValue` と呼ぶが名前の正否は未確認。"}
+  - {target: 0x50E9D0, status: confirmed, text: "`0x50E9D0` は .text 関数入口の実命令 `51` (`push ecx`)、続く `8b 4c 24 1c` (`mov ecx,[esp+0x1c]`)、`8b 54 24 18` (`mov edx,[esp+0x18]`)、`8d 04 24` (`lea eax,[esp]`)。直前 0x50E9CE-0x50E9CF は `int3`×2。app/src/main/cpp/system/scene_time_throttle.h:59 の記述は本関数入口を指す。"}
+  - {target: 0x507320, status: confirmed, text: "`0x507320` は .text 関数入口の実命令 `6a ff` (`push 0xffffffff`)、続く `68 c8 6d 9b 00` (`push 0x9b6dc8`)、`64 a1 00 00 00 00` (`mov eax,fs:0x0`)、`50` (`push eax`) で SEH プロローグ。直前 0x50731E-0x50731F は `int3`×2。rust/crates/vm-handlers/src/lib.rs:63 の known_names は `Script_AddItem` と呼ぶが名前の正否は未確認。"}
+  - {target: 0x62AE3C, status: confirmed, text: "`0x62AE3C` は .text 実命令 `80 3d 08 32 b1 00 00` (`cmp BYTE PTR ds:0xb13208,0x0`)、直後 `0f 84 96 00 00 00` (`je 0x62aedf`)。直前 0x62AE3A は `ff d0` (`call eax`)。グローバル 0xb13208 の意味名と分岐の意義は未確認。"}
+  - {target: 0x511720, status: confirmed, text: "`0x511720` は .text 関数入口の実命令 `83 ec 08` (`sub esp,0x8`)、続く `8b 4c 24 20` (`mov ecx,[esp+0x20]`)、`8b 54 24 1c` (`mov edx,[esp+0x1c]`)、`8d 04 24` (`lea eax,[esp]`)。直前 0x51171E-0x51171F は `int3`×2。rust/crates/vm-handlers/src/lib.rs:82 の known_names は `SetCameraFOV_Console` と呼ぶが名前の正否は未確認。"}
+値表: claims.tsv#5902-5908, targets.tsv
 
 # v1014 — addr:code 抽出ノイズの除外規則提案と未収載 7 件
 

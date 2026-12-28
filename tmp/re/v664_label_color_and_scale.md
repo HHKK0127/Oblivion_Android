@@ -102,7 +102,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 2026-12-02 probe1–6（`D:\\re\\v664_probe*.py` / `*_out.txt`）。色系 trait（`red`=`0xFCC`/`green`=`0xFCD`/`blue`=`0xFCE`/`alpha`=`0xFA7`）と text 既定色（`FUN_00581CC0`→`0xA40098`=255.0f）を同定。port の変換規則（`min(sw/1280, sh/960)`、letterbox、float、共通）を確認。0.439 は未確定。"}
   - {target: -, status: hypothesis, text: "- 2026-12-03 追補節を追加。状態別色上書きを描画命令側で確認/反証（probe7–25、`D:\\re\\v664_probe*.py`）。RGB は状態で変わらず alpha のみ状態依存、かつ `<text>` 既定色は白でなく `RGB(117,59,33)`（TileText vt+0x04 = `FUN_00592250`、生成 `FUN_00590330` が呼ぶ）と確定。節1(c) の `FUN_00581CC0` は誤同定（カーソル）。"}
   - {target: -, status: hypothesis, text: "- 2026-12-03 追補2 を追加（probe26–36、`D:\\re\\v664_probe2[6-9].py` / `v664_probe3[0-6].py`）。背景の出所（原作 = `Menus\\GenericBackground\\center_background.dds`、実機 `(62,62,73)` は port の solid／PNG 復号）、グリフ直下コントラスト（原作 7.19:1、port 1.41:1、median は背景支配）、`<text>` 全 7 件の唯一経路（`text`→`0x387`→TileText、名前表と factory jump table）、alpha 無効時 128、`0x5905F0` = 隣の Tile3D vtable slot+0x04 を確定。追補の 1.21:1 を訂正。"}
-値表: claims.tsv#36320-36413, targets.tsv
+値表: claims.tsv#36327-36420, targets.tsv
 
 # v664 — ラベル色とキャンバス変換（色値と変換規則）
 

@@ -161,7 +161,7 @@ def summarize(rows: list[list[str]], code_rows: list[dict]) -> dict:
     }
 
 
-def check_sample_file(path: Path, gate_unmatched_keys: set[tuple[str, str, str]]) -> list[str]:
+def check_sample_file(path: Path, gate_status: dict[tuple[str, str, str], str]) -> list[str]:
     errors: list[str] = []
     if not path.is_file():
         return [f"unmatched sample not found: {path}"]
@@ -176,8 +176,13 @@ def check_sample_file(path: Path, gate_unmatched_keys: set[tuple[str, str, str]]
             errors.append(f"sample:{i}: bad category: {cat}")
         counts[cat] = counts.get(cat, 0) + 1
         key = (r.get("path", ""), r.get("line", ""), r.get("target", ""))
-        if key not in gate_unmatched_keys:
-            errors.append(f"sample:{i}: not a gate unmatched row: {key}")
+        status = gate_status.get(key)
+        if status is None:
+            errors.append(f"sample:{i}: not a gate row: {key}")
+        elif cat in ("抽出ノイズ", "住所が実在しない") and status != "unmatched":
+            # "コーパス未収載" rows may become matched after claims are added;
+            # noise and non-existent-address rows must stay unmatched.
+            errors.append(f"sample:{i}: {cat} row unexpectedly matched: {key}")
     return errors
 
 
@@ -213,10 +218,10 @@ def main(argv=None) -> int:
         elif args.audit.read_bytes() != data:
             errors.append(f"audit file differs from current inputs: {args.audit}")
         if args.claims == CLAIMS and args.audit == AUDIT:
-            gate_unmatched = {
-                (r[0], r[1], r[2]) for r in rows if r[5] == "gate" and r[3] == "unmatched"
+            gate_status = {
+                (r[0], r[1], r[2]): r[3] for r in rows if r[5] == "gate"
             }
-            errors.extend(check_sample_file(args.sample, gate_unmatched))
+            errors.extend(check_sample_file(args.sample, gate_status))
 
     summary = summarize(rows, code_rows)
     if len(rows) != 31894:

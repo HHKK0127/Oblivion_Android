@@ -30,7 +30,7 @@ claims:
   - {target: -, status: hypothesis, text: "| D | `+0x2C0`（「HP 更新通知」vs 系統別 3 通り） | 同上（候補記載のみ） | **裁定待ち**（系統別に書く旨のみ GT 側で明記） |"}
   - {target: -, status: hypothesis, text: "| E | `+0xF8`（EDL extra 0x14 位置+回転保存セッター） | **確定扱いで反映済**: GT §4.1.1 に確定記載 + docs §41.3 行を訂正（D6） | 残なし（正式名 [要深掘] = V-163b） |"}
   - {target: -, status: hypothesis, text: "- V144 がスキップした GT 管轄 3 件（v167 S2/S4/S5 = relmap **R1/R12/R13**）はすべて本タスクで回収済み: R1 = GT §4.1 + docs §17.2/§41.3（G3/D1–D5）、R12 = GT §6 運用ルール + §7 注記（G5/G6）、R13 = GT §2 `0x5072B0`（G2）。"}
-値表: claims.tsv#10325-10346, targets.tsv
+値表: claims.tsv#10332-10353, targets.tsv
 
 # v168_v143_apply_log.md — V143【要承認】GT 反映バッチ（GT_CHEATSHEET + RE_EXE_REPORT）適用ログ
 
