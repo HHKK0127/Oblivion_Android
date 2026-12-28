@@ -12,6 +12,7 @@
 $ python3 scripts/precheck.py tmp/re/v1014_extract_rules.md
 FAIL: front-matter: tmp/re/v1014_extract_rules.md: 値表: 行が無い（claims 7 件）
 ...（v1014 以降の claims 範囲が +7 ずれた 738 structural）
+precheck: FAIL (738 structural, 0 text hit(s))
 $ python3 scripts/gen_data_tsv.py
 corpus_index.tsv: rows=850 bytes=148583 sha256=eee72d79d94f2b29a4f25bfbbd7a6e538dd76ea6903a0898562091af6910ebe9
 claims.tsv: rows=50764 bytes=10297604 sha256=764dc8846766bdc04fdd8668c4bfaf08391fcaf7c7816202d34155d29497dc5b
@@ -75,5 +76,7 @@ A-SYSTEM TSV CONTROLS: ALL PASS
 $ python3 scripts/test_code_ref_audit.py
 CODE REF AUDIT: ALL PASS
 $ python3 scripts/precheck.py
-（結果は末尾追記）
+precheck: OK
+$ python3 scripts/precheck.py --all
+precheck: OK --all (133 hit(s) <= baseline 166; pre-existing)
 ```
