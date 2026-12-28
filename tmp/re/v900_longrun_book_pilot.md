@@ -85,7 +85,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 最新ログ（31_pages_racefixed_log）は `screen=1920x1200` / `canvasScale=1.2500`。"}
   - {target: -, status: hypothesis, text: "- 紙基準の device 期待値（s=1.25、paper 240/65 1440x1070）:"}
   - {target: -, status: hypothesis, text: "19 行下端 = 141 + 665*1.25 = 972（紙 1135 の内側）。0x38B2F のインクは 1200（画面端）で切れる。"}
-値表: claims.tsv#45800-45876, targets.tsv
+値表: claims.tsv#45819-45895, targets.tsv
 
 # 長時間ランブック: book パイロット完遂と評価器の配線判断
 

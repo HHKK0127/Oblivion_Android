@@ -32,7 +32,7 @@ claims:
   - {target: -, status: hypothesis, text: "0x0001F4C2 img=1 with_dims=1 desc=960"}
   - {target: -, status: hypothesis, text: "0x0008B60A img=2 with_dims=2 desc=143"}
   - {target: -, status: hypothesis, text: "0x000982EF img=1 with_dims=1 desc=644"}
-値表: claims.tsv#45877-45900, targets.tsv
+値表: claims.tsv#45896-45919, targets.tsv
 
 # v901 — BOOK 887 冊の `<IMG` 全数調査（#271 前段・read-only）
 

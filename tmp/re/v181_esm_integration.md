@@ -46,7 +46,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **失敗メカニズム**: パーサー（0x44DCF0）がスタブ判定なしで第 1 パス（0x450080: FormID 事前登録）/ 第 2 パスで 85 B 超えを読み込み、EOF で read()=0 → parse failed。"}
   - {target: -, status: hypothesis, text: "| 8-c | DLC SCPT 653 ブロックの構造仮説 | ESM と同じ prologue(0x001D)/tail(0x0011) 構造を持つという仮説を framing 完走で検証（v176 §9: DLC SCPT 行）。破れは新規事実として記録 | `v176` §9 |"}
   - {target: -, status: hypothesis, text: "| R-c | v176 N8 の 12 ファイル 16 箇所（incl 慣例注記 + 0x0011/0x001D 2 行更新）は F1 バッチ待ち（本タスク未編集） | 中 | F1 バッチ |"}
-値表: claims.tsv#11298-11335, targets.tsv
+値表: claims.tsv#11317-11354, targets.tsv
 
 # v181_esm_integration.md — 束A: ESM 統合ドキュメント化（Q1–Q6 統合 + Q7/Q8 仕様）
 

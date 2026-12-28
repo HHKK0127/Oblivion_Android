@@ -110,7 +110,7 @@ claims:
   - {target: -, status: hypothesis, text: "| N-3 | V176-f の交差母集団を **UNDET15 のうち scda 非収録 8 件**（0x0117/0x0158/0x101F/0x10C5/0x10C9/0x10F2/0x111B/0x113D）に短縮した件を v176 仕様へ追記（本タスクは編集禁止） | 低 | F1 / walk 時 |"}
   - {target: -, status: hypothesis, text: "| N-5 | 29 opid 中 7 件は「§67.9 理由未特定（UNDET）」と「SCPT 実測使用あり」の**併存**。V181 の impl 実体調査時の優先度材料（0x0016 は頻度 10,480 で最優先） | 低 | V181 |"}
   - {target: -, status: hypothesis, text: "| 1 | `probe_harness.py selftest` | 着手時 **4/4 PASS** / 完了時再実行 **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560） |"}
-値表: claims.tsv#12449-12550, targets.tsv
+値表: claims.tsv#12468-12569, targets.tsv
 
 # v189_esm_ledger_residuals.md — ESM/台帳/CSV 接続残点の束（分析専任・編集なし）
 
