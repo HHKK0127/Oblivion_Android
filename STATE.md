@@ -2,13 +2,21 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-28 (48) — #275 chargen 再表示初期化 / #255 名前検証 Unit A（並行実装）
+
+- **裁定**: `#275` と `#255` の独立 2 単位を並行実装。どちらも verifier APPROVE、host ALL GREEN、precheck/syntax OK。実機/エミュレータ未確認のため両タスクは open 維持（`#275` は画面受入、`#255` は残差分 D5/D6/D8-D11 と 4-0）。
+- **実装**: `cd37298f` `#275`: `setChargenUi(Panel)` が毎回 `RaceSexPanel::init()` を呼ぶ（`initialize()` は生成時のみ）。`init()` は旧 `Element::widget` を `removeChild` 後に `elements_` をクリアし、`scroll_rows_` / `scroll_drag` / `name_input_active_` / `pressed_toggle_id_` をリセット。`1348078e` `#255` Unit A: D1（0x20 のみ全空白拒否、内部空白許可）/ D2（`current_name_` 比較廃止）/ D3（placeholder `"Enter character name."` 拒否、renderer seed を placeholder に）/ D4（拒否文言を `"You must first enter a valid name."` 1 本に）/ D7（ヘッダ契約コメント）。
+- **検証**: host `ALL GREEN`（`/tmp/opencode/host_275b.log` / `host_255b.log`。#275 reopen pin、#255 placeholder/内部空白/全空白/current 一致 pin）。`precheck: OK`、`syntax_check_ui: OK (8 device-only TU(s))`。push `1348078e` → CI Android `52254822132` / Real-data `52254822053`。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355`、未接続）・エミュレータ停止中（`adb devices` 空）。`#255` 残り: 4-0 名前欄タップ arm（click edge 要RE）、D5 確認文主語対立、D6 書込時点、D8/D9/D10（`#016` と要裁定）、D11 caret 0x7F（port フォント glyph 未確認）。`#288` 調査: S2/S6/S7 は多く既存 land 済み、残りは RE 未確定（S7 外部重み、0x54f5e0、顔DDS age）と実機必須。
+- **次**: CI 緑確認。`#275` はエミュレータ before/after 検証、`#255` は 4-0 の click edge を `#RE` 起票して確認後に着手、`#288` は現 HEAD の NDK arm64 ビルドと host 再実行、RE 未確定分を `#RE` 起票。
+
 ## 2026-12-28 (47) — loop-triage L1（report-only）: High Priority / Watch List 更新（#8 stage 4 push / close 整理後）
 
 - **裁定**: L1 report-only（week 1 自動修正なし）。#8 stage 4 の push（`14693c37` / `8d2d4ba6` / `55153bd6`）、`#038` / `#014` / `#228` / `#241` / `#7` の close、`#8` の in_progress 継続（stage 4 done、close は人間裁定待ち）、`#355.1` 隔離 PSS 記録、`#362` close 条件、`#363` 回避策を反映し `## High Priority` / `## Watch List` を現況へ差し替える。コード変更なし。
 - **反映**: `STATE.md` の `## High Priority` / `## Watch List` を更新（本節を先頭に追記）。
-- **検証**: HEAD `3011b479` = `origin/master`（`git status -sb`）。Actions: `Real-data gates (synthetic fixtures)` `52242780951` success / `Android CI` `52242780958` in_progress（`3011b479`、2026-12-28T06:50:57Z）。tsumugi open（project）: high todo `#261` / `#355` / `#355.1`、medium todo `#362` / `#363`、in_progress `#308` / `#008` / `#009` / `#016`。`#355.1` 隔離 PSS 中央値: title 1,017,402 / Main 1,051,515 / Hair 1,044,854 kB（最終 APK md5 `9a68ed9139cf0019eefafd1ed673829b`、title_ok=1 の 3 run）。working tree: tracked `M .github/memory/session-memory.json`、untracked なし。
-- **未確認**: `Android CI` `52242780958` の最終結果（in_progress）。実機 `G0011K0602760BPN`（`#355`）。`#8` close 裁定。
-- **次**: `3011b479` の CI 完走確認。人間の `#8` close 裁定、`#355` 実機再測。week 1 のため自動修正なし。
+- **検証**: HEAD `3011b479` = `origin/master`（`git status -sb`）。Actions: `3011b479` は `Real-data gates (synthetic fixtures)` `52242780951` success / `Android CI` `52242780958` success（11m3s、2026-12-28T06:50:57Z）。親セッションの記録 commit `f7ce13e5` も `Real-data gates` `52244407090` success / `Android CI` `52244407114` success（12m33s、2026-12-28T07:02:34Z）。tsumugi open（project）: high todo `#261` / `#355` / `#355.1`、medium todo `#362` / `#363`、in_progress `#308` / `#008` / `#009` / `#016`。`#355.1` 隔離 PSS 中央値: title 1,017,402 / Main 1,051,515 / Hair 1,044,854 kB（最終 APK md5 `9a68ed9139cf0019eefafd1ed673829b`、title_ok=1 の 3 run）。working tree: tracked `M .github/memory/session-memory.json`、untracked なし。
+- **未確認**: 実機 `G0011K0602760BPN`（`#355`）。`#8` close 裁定。
+- **次**: 人間の `#8` close 裁定、`#355` 実機再測。week 1 のため自動修正なし。
 
 ## 2026-12-28 (46) — #241 close（D10 実装済み確認）と #355.1 確定
 
@@ -1348,7 +1356,7 @@ Last run: 2026-11-05 (a) — RE loop: V261-V277 landed (v268-v286), V277 done in
 
 ## High Priority (loop is acting or waiting on human)
 
-- **master `3011b479` の CI 確認中**: `Real-data gates (synthetic fixtures)` `52242780951` success / `Android CI` `52242780958` in_progress（2026-12-28T06:50:57Z、docs loop rules の commit）。Next: CI 完走を確認し、赤なら失敗ジョブのログを読む。Estimate: 確認のみ。
+- **master CI は緑（確認完了）**: `3011b479` = `Real-data gates` `52242780951` success / `Android CI` `52242780958` success、`f7ce13e5` = `Real-data gates` `52244407090` success / `Android CI` `52244407114` success。Next: なし。
 - **tsumugi `#355`（high・todo・lane:infra）/ `#355.1`（high・todo・lane:infra）: 実機 `G0011K0602760BPN` で ESM ロード中に lowmemorykiller kill（ピーク RSS 約 1.2GB > MemTotal 1.8GB）**。`#355.1` は隔離再測を記録済み（emulator 代理指標・最終 APK md5 `9a68ed9139cf0019eefafd1ed673829b`・3 run 中央値: title 1,017,402 / Main 1,051,515 / Hair 1,044,854 kB）。Next: 実機到着後に同手順で再測、native heap 削減候補の絞り込み。実機は未確認。
 - **tsumugi `#8`（medium・in_progress）: stage 4 は実装・push 済み（`14693c37` / `8d2d4ba6` / `55153bd6`）**。Next: close は人間裁定待ち。L1 は着手しない。
 - **tsumugi `#362`（medium・todo）: `Default path smoke (headless emulator)` は warn-only 運用（`88104659` で明文化）**。close 条件: self-hosted runner 導入まで close せず `[ ]` のまま維持。Next: 監視のみ。
