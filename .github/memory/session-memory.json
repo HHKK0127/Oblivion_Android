@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-28T14:45:18Z",
+  "lastUpdated": "2026-12-28T15:10:54Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17499,15 +17499,30 @@
         "367"
       ],
       "content": "2026-12-28 ユーザー提供・保存依頼の title 背景調査情報: TitleScreen::renderBackground (title_screen.cpp:751-766) は videoBackgroundActive && videoBackgroundTexture!=0 なら動画背景、それ以外は textures/ui/loading_background.png にフォールバック。GameRenderer::findTitleVideoFile (GameRenderer.kt:407-416) は context.getExternalFilesDir(null)/oblivion_assets/videos/<name> か videos/<name> のみ探索する。emulator-5554 の実状態は /sdcard/Android/data/com.example.oblivion/files/oblivion_assets が存在（version.txt=6）だが videos/ ディレクトリが無く map_loop.mp4/oblivion_iv_logo.mp4 未展開だったため title video が初期化されず静的 loading_background.png にフォールバックしていた。APK 内には assets/videos/map_loop.mp4 10,010,588 B が同梱。外部 oblivion_assets を削除して再展開すると videos/ に7本が展開され、logcat Title background playing: .../map_loop.mp4 で動画背景が再生された。これは emulator の外部展開済み assets が古いことによるもので #275/#255 変更起因ではない（変更前後で背景画素同一、画面差分は menu 行 y=913..979 の 20,549 px のみ）。関連: title 復帰時の fontStyleReleased 未リセット + activeFont 残留は #366 として 2923b967 で修正（evidence docs/evidence/366/、before/after APK 7bf27813/ae8f49a8、dark ink 19770→15225）。2回目 chargen の Race/Face/Hair ラベル白文字は #367 に分離。Quit→title2 の背景が loading_background に戻るのは title video が releaseTitleVideo 後に再初期化されない別件（#30 note）。"
+    },
+    {
+      "id": "opencode-chargen-367-button-label-20261229",
+      "timestamp": "2026-12-28T15:10:54Z",
+      "priority": "low",
+      "category": "decision",
+      "tags": [
+        "367",
+        "chargen",
+        "ui",
+        "button",
+        "label-color",
+        "emulator"
+      ],
+      "content": "2026-12-29 #367 RaceSexPanel の Race/Face/Hair ボタン行ラベル色修正: commit b9278e9e。UIButton の labelColor 既定白 (1,1,1) を、toggle/slider 行ラベルと同じ engine default ink RGB(117,59,33)（kLabelColor、#230/v686: race_template_button の text は色未指定で TileText default）に setLabelColor(glm::vec3(kLabelColor.x,y,z)) で変更。D: worktree 367-button-label で x86_64 単一 ABI build（gradlew assembleDebug -Pandroid.injected.build.abi=x86_64、APK は app/build/intermediates/apk/debug/app-debug.apk、md5 95a3db1c136ce4e5ab0d41ae153fd44e、6m37s）。emulator-5554 の2回目 chargen で before ae8f49a8 / after 95a3db1c: changed=2018px bbox(407,289)-(467,546) のボタン文字のみ、bright>215 5654→3944、inklike 0→526、証跡 docs/evidence/367/。Done/Player 色とボタン位置/フォントは対象外、実機未確認。"
     }
   ],
   "metadata": {
-    "totalEntries": 1178,
+    "totalEntries": 1179,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-28T14:45:18Z",
-    "entry_count": 1178,
-    "last_updated": "2026-12-28T14:45:18Z"
+    "lastUpdated": "2026-12-28T15:10:54Z",
+    "entry_count": 1179,
+    "last_updated": "2026-12-28T15:10:54Z"
   },
-  "last_updated": "2026-12-28T14:45:18Z"
+  "last_updated": "2026-12-28T15:10:54Z"
 }

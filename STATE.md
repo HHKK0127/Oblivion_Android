@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-29 (53) — #367 RaceSexPanel ボタン行ラベルを ink 色に
+
+- **裁定**: `#367` は `UIButton` 既定の白 `labelColor` を engine default ink `RGB(117,59,33)`（`#230` / `v686`: template 101 の text は色未指定、TileText default）へ合わせる。色のみの修正で、ボタン行のラベル位置/フォント（XML user2/user6）と `Done`/`Player` の色は対象外。
+- **実装**: `b9278e9e` `fix(chargen): use ink label colour for RaceSexPanel button rows (#367)`（`app/src/main/cpp/ui/race_sex_panel_instantiator.cpp` +5 行: `button->setLabelColor(glm::vec3(kLabelColor.x, kLabelColor.y, kLabelColor.z))`）。D: worktree `D:\Oblivion_work\worktrees\367-button-label`、x86_64 単一 ABI ビルド `gradlew.bat assembleDebug -Pandroid.injected.build.abi=x86_64`（APK `95a3db1c136ce4e5ab0d41ae153fd44e`、`lib/x86_64` のみ）。ビルド途中失敗 2 回: glm vec4→vec3 functional cast 不可、glm 旧版に `.r/.g/.b` 無し（`.x/.y/.z` へ）→ 修正後 BUILD SUCCESSFUL 6m37s。
+- **検証**: emulator-5554 1920x1200、before APK `ae8f49a8…`（#366 後） / after `95a3db1c…` の 2 回目 chargen 比較: changed=2018 px / bbox=(407,289)-(467,546)（Race/Face/Hair 文字のみ）、bright(>215) 5654→3944、inklike 0→526。証跡 `docs/evidence/367/`（README+MANIFEST+圧縮 PNG、std 62.5/62.3）。
+- **未確認**: 実機 `G0011K0602760BPN` 未確認。`Done` と名前欄 `Player` は白のまま（対象外）。`e907fcd7` の Android CI は後続 `731a4cfe` push で cancelled（Real-data success）— 後続 push の CI success で覆う想定。
+- **次**: 証跡 allowlist（commit_added=本証跡コミット）→ push → CI。#367 は CI 後に close。
+
 ## 2026-12-28 (52) — #366 title 復帰フォント修正（emulator before/after）
 
 - **裁定**: `#366` は `TitleScreen::initialize()` で title の plain style と active font を毎回復元する。原因は `fontStyleReleased=true` の残留に加え、`loadUiFonts()` が `uiFontsLoaded` で早期 return し game/chargen の `TahomaBoldSmall` が activeFont に残っていたこと。2 回目 chargen の Race/Face/Hair 白文字は別問題として `#367` に分離。title2 背景が loading_background になるのは title video 未再初期化（`#30` note）。

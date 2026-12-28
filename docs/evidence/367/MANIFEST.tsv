@@ -1,0 +1,4 @@
+size_bytes	path	sha256	status	reason
+2604	docs/evidence/367/README.md	9025c3dede32f9bd52d8191b058643ae0d8ec4f57cc6e5a6b79814adc1430eee	kept	新規追加
+651702	docs/evidence/367/before_chargen2_white_labels_1920x1200.png	43e4d894a0ed59d28dccbd087bac1aae9657921915087053ac53c9b1ce101e1b	kept	量子化 1280px/256色/optimize
+651012	docs/evidence/367/after_chargen2_ink_labels_1920x1200.png	9e36f1e50eea9ca643a20f820751dee7fd527e53063b1a6115e35fe4c4eed0ca	kept	量子化 1280px/256色/optimize
