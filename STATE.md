@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-29 (56) — #257 BSAFileExtractor iter_files sticky file_struct 修正
+
+- **裁定**: `BSAArchive.iter_files` の `file_struct` がレコード間で持ち越され、圧縮レコード直後の非圧縮レコードを zlib で読んで失敗する。レコードごとに `uncompressed_file_struct` から選び直し、`archive_flags.files_compressed != bool(size & COMPRESSED_MASK)` のときだけ compressed とする（header 既定と size ビットの XOR）。
+- **反映**: `.gitignore:45` で未追跡の `tools/BSAFileExtractor/bethesda-structs/bethesda_structs/archive/bsa.py` をローカル修正（commit `338953a0` で gitlink を外した経緯によりリポジトリ差分なし）。証跡 `docs/evidence/257/bsa_iter_files_fix.md`（branch `257-bsa-iter-files`、commit `6bfa968`、push 済み）。
+- **検証**: 修正前 SI 2695 件で `Error -3 while decompressing data: incorrect header check` / Misc 115 件 OK。修正後 SI `3017/3017`（抽出 3017 files / 243M）、Misc `115/115`、DLCFrostcrag `49/49`、DLCOrrery `90/90`、DLCHorseArmor `46/46`（圧縮既定 ON の回帰も解消）。CLI 展開: SI exit=0 3017 files / Misc exit=0 115 files。CI: Real-data gates `52460768711` success、Android CI `52460763497` 結果は下記。
+- **未確認**: リポジトリ外のローカルツール修正のため fresh clone には差分が乗らない（`tools/BSAFileExtractor` は元々未追跡）。検証は Python 3.12 + construct 2.10.70 / attrs 26.1.0 / lz4 4.4.5 を一時ディレクトリへ導入して実施。
+- **次**: #258（10.0.2.0→10.2.0.0 canon 更新・人間裁定待ち）または #288 残実装。
+
 ## 2026-12-29 (55) — #365 FaceGen 残RE canon v1046
 
 - **裁定**: S7 外部重み供給元は会話ボイス `FUN_005F7310`→`FUN_00493D50`（animData +0x7c/+0xa0/+0xa4/+0xa8）と AI/actor 群 `FUN_006282B0`(+0x80)・`FUN_00601790`/`FUN_00603500`(+0xc8/+0xd0/+0x78)・+0x9c 群に限定。+0xac/+0xb0/+0xc4/+0xcc の外部呼出は 0 件。`553FEE` は animData +0xc4 ではなく BSFaceGenNiNode +0xc4 (`55D090`) と訂正。修飾 8/11・9/10 は `54F5E0` で `max(0,差)` に分離し `0<w<=1` のみ適用（i=8:max(0,w8-w11), 11:max(0,w11-w8), 9:max(0,w9-w10), 10:max(0,w10-w9)、14..16 skip）。顔 DDS age は `5551C0` の `6EDD30(T,0,0,0,F)`→floor→ftol 下位 byte で、`551A00` は `Textures\%s%c%d.dds`（0..100、10 刻み fallback）。BlockA は T+0x25C の 20×0x20（+0=1,+4=50,+0xC data 50f32,+0x18 scale,+0x1C offset）。`0xB120B0` は .data の読取専用 `0xFFFFFFFF`（参照は `52d01e` の読取のみ、INI 表は 0xB120B4 起点）、F+0xC0 は常に -1 で `555c2c` の `cmp`,0; jne により `_50.NIF` 分岐は到達不能。`52DED0` は容器 2 個と animData のみでメッシュ手続き生成なし。

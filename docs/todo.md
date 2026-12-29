@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: ef64aa1365181eceb1102c64523ec03d70a02035 -->
+<!-- hash: 4a6f33b7236d040084b0ee05126fda22d738cc50 -->
 
 ## todo
 
@@ -62,8 +62,6 @@
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
   > D9 文言訂正: 原作 OK は stats を再計算しない（0x5C2F20 は見た目適用のみ、stats/name writer 0）。port が stats 再計算しているなら『削除』が正しい。D9 は『原作に合わせ stats 再計算を外す』と読み替える。
-- [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
-  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #258` 【解析/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
 - [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
@@ -110,6 +108,8 @@
   > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
+- [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 

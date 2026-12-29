@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-28T18:30:48Z",
+  "lastUpdated": "2026-12-29T06:09:20Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17550,15 +17550,30 @@
         "v1046"
       ],
       "content": "#365 FaceGen 残RE canon v1046 (tmp/re/v1046_facegen_residuals.md, 19 claims, branch 365-facegen-residuals, commits 7dd66678 + 40b73fd8). 確定: BSFaceGenAnimationData vtable 0xA6424C。外部重み供給元は会話ボイス FUN_005F7310→FUN_00493D50 (animData +0x7c/+0xa0/+0xa4/+0xa8) と AI/actor 群 FUN_006282B0(+0x80)・FUN_00601790/FUN_00603500(+0xc8/+0xd0/+0x78)・+0x9c 群。+0xac/+0xb0/+0xc4/+0xcc の外部呼出は 0 件。553FEE は animData +0xc4 ではなく BSFaceGenNiNode +0xc4 (55D090) と訂正。修飾 8/11・9/10 は 0x54F5E0 で out1=max(0,-x)/out2=max(0,x) (x=b-a) に分離し 0<w<=1 のみ適用 (i=8:max(0,w8-w11), 11:max(0,w11-w8), 9:max(0,w9-w10), 10:max(0,w10-w9), 14..16 skip)。顔DDS age は 5551C0 の 6EDD30(T,0,0,0,F)→floor→ftol 下位 byte を slot0 のみ 551A00 へ渡す。551A00 は Textures\\%s%c%d.dds (0..100、gender 0=M/1=F、末尾拡張子を切る、不在は (age/10)*10 から 10 刻み fallback、全滅で空文字)。BlockA は T+0x25C の 20×0x20 (+0=1,+4=50,+0xC data 50f32,+0x18 scale,+0x1C offset)、6EE270 が si.ctl tail を読む。0xB120B0 は .data の 0xFFFFFFFF で参照は 52d01e の読取のみ、INI 表は 0xB120B4 起点。F+0xC0 は 527e1b と 52cd50 で -1、555c2c の cmp,0; jne で _50.NIF 分岐は到達不能。52DED0 は容器 2 個と animData のみでメッシュ手続き生成なし。部分確定: F 先頭 0x30B コンテナを埋める 5221C0 経路のデータ由来。CI Android 52351659358 success / Real-data 52351665351 success (head 40b73fd8)。"
+    },
+    {
+      "id": "opencode-257-bsa-iter-files-20261229",
+      "timestamp": "2026-12-29T06:09:20Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "257",
+        "bsa",
+        "BSAFileExtractor",
+        "iter_files",
+        "sticky",
+        "fix"
+      ],
+      "content": "#257 BSAFileExtractor (local untracked tools/BSAFileExtractor/bethesda-structs) の iter_files sticky file_struct 修正。file_struct をレコードごとに uncompressed から選び直し、archive_flags.files_compressed != bool(size & COMPRESSED_MASK) のときだけ compressed。修正前 SI 2695 件で zlib Error -3 (非圧縮 upperbody.obj/hand.obj/arms.obj が圧縮直後)、修正後 SI 3017/3017 抽出 (243M)・Misc 115/115・DLCFrostcrag 49/49・DLCOrrery 90/90・DLCHorseArmor 46/46。証跡 docs/evidence/257/bsa_iter_files_fix.md (branch 257-bsa-iter-files, commit 6bfa968)。tools/BSAFileExtractor は .gitignore:45 で未追跡のためリポジトリ差分なし。"
     }
   ],
   "metadata": {
-    "totalEntries": 1181,
+    "totalEntries": 1182,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-28T18:30:48Z",
-    "entry_count": 1181,
-    "last_updated": "2026-12-28T18:30:48Z"
+    "lastUpdated": "2026-12-29T06:09:20Z",
+    "entry_count": 1182,
+    "last_updated": "2026-12-29T06:09:20Z"
   },
   "last_updated": "2026-12-28T15:10:54Z"
 }
