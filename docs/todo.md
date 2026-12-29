@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 4a6f33b7236d040084b0ee05126fda22d738cc50 -->
+<!-- hash: 27ce2f73a023627a8559a78ef313a2d195e777a4 -->
 
 ## todo
 
@@ -20,7 +20,7 @@
   > ai-todo:#173  現状は slot 3 を『init』、slot 11 を『handler』と記述しているが、xOBSE 一次資料＋我々の実読で正しくは slot3=HandleClick（例 RaceSexMenu=0x5CC200）／slot11=Update 相当（例 RaceSexMenu=0x5CE570）／slot12=HandleKeyboardInput（0x5C3DD0）。該当箇所: 2977行（列ヘッダ `[0] dtor | [3] init | [11] handler`）／3040行（`[3]=FUN_005cc200（大規模キャラクタ生成初期化）`）／3123行 §29.4（`**[3] init FUN_005cc200**: 1586 行の大規模初期化`）／3078行 §29.2 HUDMainMenu（`[3] init FUN_005a68c0`）／3097行 §29.3 DialogMenu（`[3] init FUN_0059f010`）。正しくは RaceSexMenu の構築＝non-virtual builder FUN_005ca010（chargen 専用・0x40C 直値。v615）で、FUN_005cc200 は buttonID を `GetTile(elem,page).user0` と比較して分岐するクリックハンドラ（v623 §3）。#104 により docs/RE_EXE_REPORT.md は自動コミット対象外のため承認が必要。訂正は他メニュー（HUDMain/Dialog 等）の slot3 記述にも波及するため、§29 全体の整合を取る。根拠: tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md §0/§2/§3。
 - [ ] `      #029` 【作製・低優先（#164 verifier 残 nit）】導入ムービー C-1 コミット 5292aa37 の verifier APPROVE 時に残った nit 4件を整理する。
   > ai-todo:#168  ①LOGO_DISPLAY（title_screen.h:24・cpp:402/442/1051/1111）が到達不能化（transitionToLogo 削除で代入元ゼロ）＝enum と未到達ハンドラ＋renderLogoDisplay（cpp:624・呼び出し cpp:443 のみ）と logoFadeAlpha 系が同種の残骸。削除するか「press any key」待ちを残すかは v598(e)（splash→iv ロゴ→メインメニューのみ）と整合させて判断。②New Game 経路で setIntroMovieActive(false) が無条件で music/tes4title を再生（title_screen.cpp:546）。原版 0x6A9C00 は音楽システム再開でありタイトルテーマ限定ではないため、chargen 突入時は移植側の付加。実測では同フレームで updateAreaBgm が上書きするため実害軽微。③startIntroMovie 先頭の finishIntroMovie() が資源ゼロ時に early return し introMovieCompleted をクリアしないため、release 後に完了コールバックが配送された場合のみ次回 New Game が1フレームで終了し得る（MediaPlayer は release 後コールバックを配送しないため確率極小）。④renderIntroMovieOverlay が GL_DEPTH_TEST 無効・ブレンド有効のまま戻る（title_screen.cpp:585-587）。描画パス先頭で深度再設定のため実害なし。
-- [ ] `      #030` 【未再現・診断追加済み】タイトル画面の背景動画（map_loop.mp4）が流れず静止画フォールバックになる（再発時にこのログを見る）
+- [ ] `      #030` 【低】title 背景が loading_background にフォールバック（外部 assets の videos 未展開＋復帰時 title video 未再初期化）
   > ai-todo:#166  【実測ログ（2026-11-18 04:46:54・正しい APK 228.1MB）】GameRenderer: Title background selected: map_loop.mp4 → GameRenderer: map_loop.mp4 not found at either oblivion_assets/videos/ or videos/ in /storage/emulated/0/Android/data/com.example.oblivion/files。同じ起動で法務・ロゴ列は再生された（Video playback completed oblivion_legal.mp4）。【真因（コードで確定・連鎖）】①AssetExtractor.extractVideos()（AssetExtractor.kt:92-147）は動画を external filesDir 直下の videos/ へ展開する（:107）。②GameRenderer.findTitleVideoFile（:325-334）は oblivion_assets/videos/ と videos/ の2段だけ見て、見つからなければ null を返す＝**APK 内 assets/videos/ を読む第3段を持たない**。③一方 IntroVideoActivity.findVideoFile（:206-240）は第3段として assets/videos/* を cacheDir へ copy する処理を持つ（:231-239）＝同じアプリ内の**非対称**が欠落の実体。④しかも展開自体が飛んでいる: 11-17 03:50 に assets/videos を欠落させた worktree ビルドをインストールした状態で起動 → assets.list(videos) が空 → No videos directory in assets（:97）で extractVideos が中身ゼロで完了 → profileInstalled マーカーが立つ → 以後は Skipping full asset extraction (profileInstalled exists) で**永久に再生成されない**。【影響】タイトル画面の演出が欠落。加えて initBinkVideo の videoBasePath も oblivion_assets/videos を見るため、#164（OP 動画）にも同じ欠落が効く。【方針候補】①本命＝findTitleVideoFile に第3段を追加（動く実装をそのまま流用: assets.open(videos/name) → cacheDir/name → File で返す。APK 内に動画8本 82.9MB が入っているのはエントリ突合済み＝built 2629 / reference 2629・assets 1709/1709）②恒久化＝profileInstalled があっても videos/ が無いときは extractVideos を走らせる③応急＝profileInstalled を削除して再展開（**ESM 安全性確認済**: listBundledGameData()（:253-260）は .bsa/.esm のみ対象で、APK 内 assets/data は README.md 1件だけ＝file count 1。よって復元済みの files/data/Oblivion.esm 277,504,985B は書換・削除されない）。【検証】emu でタイトル背景が動く／Title video initialized: textureId=.. が出る／not found at either が出ないこと。【関連】#165（worktree の asset 突合＝本件の上流）・#164（OP 動画・videoBasePath が同じ場所を見る）・原版のメニュー背景が動画か自体は RE 依頼 U1③（tmp/re/handoff_20261118_..._bundle.md 追記、TODO_re49.md の U 節）。
 - [ ] `      #031` 【プロセス・低優先（再現した自分の失敗2件）】**worktree 立ち上げ時の asset 欠落と、検証スクリプトの $apk 誤指定を構造的に防ぐ**。
   > ai-todo:#165  【実害①】2026-11-18、`git worktree add` した `fix-chargen-ime-inset` には `.gitignore` 済みの `app/src/main/assets/videos/`（8本 82.9MB）と `assets/textures/ui/*.png`（7枚）が**作られておらず**、そこからビルドした APK（141.1MB／master 238MB）はタイトル背景動画 `map_loop.mp4` が無音で欠落 → **ユーザーが実機で「タイトル画面の動画が再生されない、前は出ていた」と指摘**して発覚（コード退行ではない）。【実害②】同じ日、`chk_ime.ps1` の `$apk` が別 worktree のビルド（#159 コード未収録）を指したまま2回の emu 検証を行い、「`IME cover changed` が0件＝経路が死んでいる」と**誤診**した（実際は未インストール）。【方針候補（推測でなく手順化）】①worktree 作成直後に main ツリーの `app/src/main/assets` を突合し欠落ファイルを Copy-Item で補完する（`local.properties` の複製と同じ定例手順に足す）②検証スクリプト冒頭に `$apk` の `LastWriteTime` と**APK サイズ出力**を入れ、master ビルド（238MB 級）と比較して 100MB 単位で小さければ asset 欠落として止める③AGENTS.md / oblivion-android-dev skill の worktree 手順に上記2つを書き込む（現在の記載: worktree を「あらゆるコード変更の試み」に使うとあるが asset の扱いは無記載＝docs と実務のギャップ）。【検証】手順化した内容で新規 worktree を作り、`app-debug.apk` が master 相当サイズになりタイトル動画が再生されること。関連: #159（誤診の当事者）/AGENTS.md の Safety 節
@@ -72,8 +72,6 @@
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #268` 【作製・低】book_menu user8 の page-turn クリック音を鳴らす（原作 0x599AD0 が set、port 未使用）
   > book_menu.xml の再読で前提を更新: book_prev (line 183) にも <clicksound><copy src=BookMenu trait=user8/></clicksound> がある。user8 の書き手は next だけでなく prev も含む（両方）。よって実装は prev/next の両方で user8 を鳴らす。page turn の scrollwheel 用という注記も同じ trait。
-- [ ] `      #275` 【作製・中】chargen 再表示で init()/状態を初期化する（current_page_/scroll_rows_ 持ち越し）
-  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #276` 【作製・低】Done ラベルを user5 で Return に切り替え、scale を統一する
   > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #277` の lane 軸
@@ -108,8 +106,6 @@
   > ai-todo:#224  原作 open 経路: ClassMenu ウィザード `0x5976B0` → SkillsMenu builder `FUN_005d6390`（vtable `0xA6D71C`, `0x5D6397 push 0x408`）。属性 8 行（mode1）/ 技能 21 行（mode0）。RaceSex の行集合とは分離。前提: v668（tmp/re/v668_skillsmenu_scope.md）。未確認 U-1: `chargen_skill_template`(`0xA6D758`) が Misc.bsa に 0 件（出荷 skills_menu.xml は `skills_template` のみ）→ 実行時の別名登録か版差か。順序判断: SkillsMenu 単独では呼び出し元（ClassMenu）が無く画面確認できないため、ClassMenu 自体をいつ移植するかを人間が決める。
 - [ ] `      #016` 【作製・低優先・既存穴（非退行）】chargen::commit の適用ガードを class（CharactergenClass）比較へ（race 不変の前提を撤回）
   > ai-todo:#205  layer が走らず、**前の race の属性/skill/spell が残る**。#204 の変更前から同じ挙動なので退行ではない。race を「無し」に戻す操作が入るなら、resetAttributes()/resetSkills() へ戻す経路が要る。V-664-2 の続き or #202 周辺。今は直さない。
-- [ ] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
-  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [ ] `      #308` 指示書 v1: corpus 整備（front-matter 付与・multiclaim 分割・値表データ化・app 参照テスト）と解析 AJ/AK/AL
   > 2026-12-17 §1.1 着手前調査で停止条件に該当: tmp/re/v*.md は 789 件（tracked 734 / untracked 55）。ファイル名に vNNN が無い旧ファイルが 4 件あり id を一致させられない: v_data_relmap.md, v_data_relmap2.md, v_review_batch1_20261027.md, v_spell_870.md。さらに vNNN 接頭辞が重複するファイル群が 23 組 50 件（例: v75a/v75b, v182_asset_integration* 3 件, v184_* 3 件, v193/v193b）。front-matter は未付与・本文未変更。方針裁定（4 件の id 付与/改名/除外、重複 vNNN の id 扱い、untracked 55 件の扱い）を待って停止中。他作業（§1.3 以降、AJ/AK/AL）は未着手。
 
@@ -181,6 +177,8 @@
   > 対応依頼先 RE session: ses_e55f5e1e1ffeqZJLiJKVdeB9rI lane:re 依頼キュー。優先度は #327 / #328 の後。 bhkPackedNiTriStripsShape の engine 生成経路。fixture 待ちの場合はその旨を維持。
 - [x] `      #256` 【解析】スクロールの真の供給元を再探索（0x5B6CC4 反証後）
   > 貼り直し: レース一覧の移動は arrow button の式で足りている可能性が高い。 vertical_scroll.xml: user3=1（arrow step, :18）、user4=10（bar jump, :19）。marker の _value_scrolled_to = 現在値 + (bottom.clicked - top.clicked)*user3 + (bottomside.clicked - topside.clicked)*user4 + ... （:126-150）。clicked は 0/1 パルス。 → 一覧移動 = scroll bar の (bottom-top)*user3（±1/click）、button 行は user0 += clicked + user3（user3=0, 選択 index）。『scrollbar を探す』ではなく『アロー式の移動で確定し、他メニューも同型か』に縮む。
+- [x] `      #257` 【修正】BSAFileExtractor の SI BSA 展開バグ（iter_files の sticky file_struct）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [x] `      #259` 【作製・低】#246 残件: 呪文 0 件で開く MAG パネルにプレースホルダ（「呪文なし」）を出す
   > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
@@ -230,6 +228,8 @@
   > 【未解決の内訳（2026-12-14）】docs/evidence/271/05_unresolved_breakdown.md - 10 冊 19 枚: resolved 0 / unresolved 19。すべて `AssetManager: File not found: Book/*.dds`。 - width/height/src の欠落は 0（バニラ全 299 枚でも 0）。未解決の理由は属性ではなくパス解決。 - 行区切りは ESM 属性由来なので failures=0 と両立。属性欠落時の既定幅は #274（低）。
 - [x] `      #274` 【作製・低】book &lt;IMG> の width/height 属性が無い場合の既定幅
   > 2026-12-14: #273 に吸収して close。既定幅 200px [推測]、IMG_NO_ATTR ログ、高さは acc+0 を #273 側で扱う。
+- [x] `      #275` 【作製・中】chargen 再表示で init()/状態を初期化する（current_page_/scroll_rows_ 持ち越し）
+  > 2026-12-20 ユーザー指示: 本セッション(lane:chargen)の担当へ移管
 - [x] `      #279` 【修正・中】INGR/ALCH/MISC/CLOT/APPA/LIGH/DOOR/FLOR のレイアウトを xEdit/UESP/実 ESM に合わせる
   > 【2026-12-15 8 レコード実 ESM 実測・実装 完了】 - 証拠: docs/evidence/esm_diff/{INGR,ALCH,MISC,CLOT,APPA,LIGH,DOOR,FLOR}.md と probe_8records.py。EsmLayoutTests 153/153、HOST RUNNER ALL GREEN。 - 1 レコード 1 コミット: 6cddac12(INGR), e7a5d717(ALCH), eef3d9d2(MISC), 3cc21706(CLOT), 0da0d013(APPA), ced2471e(LIGH), d1fa9f12(DOOR), 63a420a4(FLOR), 675bdb18(probe)。 - 型ずれ/タグ誤り: APPA DATA 13B (Type u8@0, Value u32@1, Weight f32@5, Quality f32@9; 旧コードは存在しない APPA サブレコード参照で全ずれ)、LIGH DATA 32/24B (Time s32, Radius u32, Value@24/Weight@28 逆順、24B 未読)、FLOR INGR/CNTO→PFIG/PFPC。 - 追加実装: INGR/ALCH の ENIT flags u8@4/ICON/SCRI/EFIT actorValue/SCIT、MISC の ICON/SCRI、CLOT の BMDT/ANAM/SCRI/ICON/ICO2/MOD*(ARMO と同型)、DOOR の BNAM/TNAM(DOOR に DATA は無い)、LIGH の FNAM/SNAM/SCRI。 - DATA 一致で変更なし: INGR/ALCH weight 4B、MISC value/weight 8B、CLOT value/weight 8B、DOOR DATA 不在。 - 実データでも判別不能として記録: LIGH 24B 末尾 8B は全 561 件 0 で xEdit(Falloff/FOV) と UESP(Value/Weight, 既定 1/90) が食い違い→読まない。MISC の wbMISCActorValueDecider union 分岐は 0 件。ENIT Value の符号 (s32 vs dword) は全非負で不能。
 - [x] `      #280` 【作製・中】グリフごとの縦メトリクス（g34/g28）で本文の縦位置を合わせる（book）
