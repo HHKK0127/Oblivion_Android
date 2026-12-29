@@ -162,7 +162,7 @@ claims:
   - {target: -, status: hypothesis, text: "送り = `+0x24 + +0x2c + +0x30`、行高 = `f2i(グリフ[+0x28] - グリフ[+0x34] + FontData[0])`、"}
   - {target: -, status: hypothesis, text: "- 残る確認は 2 点: (a) `FUN_00576AB0` の `F-0x58`（縦）の供給元と、1 回で 1 行だけ描く"}
   - {target: -, status: hypothesis, text: "構造の呼び出し側（BookMenu 0x5928A4 周辺）での行カーソル 32 の消費箇所、"}
-値表: claims.tsv#45235-45388, targets.tsv
+値表: claims.tsv#45240-45393, targets.tsv
 
 # v887 AN — inline `<font face=N>` の寸法・送り（read-only RE）
 

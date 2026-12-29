@@ -118,7 +118,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `tmp/re/cache/named_funcs.txt`（境界）・`vtable_index.tsv`（Script 行 L1213: `55 slots / COLL 0x00ABD748 / TD 0x00B03358`）・`opcode_table.json`"}
   - {target: -, status: hypothesis, text: "1. **`scriptType` を `Script` の正規フィールドとして持つ**: SCHR(+16) → `Script+0x28` の対応が EXE 側で三経路とも一致したので、移植側は `Script.header.scriptType` を SCHR デコード時に1箇所で赋值すればよい（EXE は 20 バイト直書き＋後続 `ret` スタブなので、パース処理を入れる余地がある）。"} # precheck: allow-cn
   - {target: -, status: hypothesis, text: "3. **`SysWindow+0xbc` 相当物は「選択リファレンス」型で持つ**: Script への直結ではなく `ref → extra0x12 → Script` の遅延解決なので、参照が変わったときだけ再解決（`cmp + je`）する既存パターンをそのまま採れる。"}
-値表: claims.tsv#8653-8762, targets.tsv
+値表: claims.tsv#8658-8767, targets.tsv
 
 # V141: b19 §5 quest バイト残点束 5 件の確定（シード local_18[10] / SysWindow+0xbc / ESM 供給源 / ラベル欠落 / 派生クラス）
 

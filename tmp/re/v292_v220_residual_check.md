@@ -29,7 +29,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `ESCE|0x44E3B1|formType 0x0C` → 44 件（v227 §4・v235/v236 ESCE 系）"}
   - {target: -, status: hypothesis, text: "- `0x450C20|TESFile::Read|0x9828C0` → 48 件"}
   - {target: -, status: hypothesis, text: "- `FUN_00413890|0x41B820|ENIT|FUN_00417220` → 95 件"}
-値表: claims.tsv#21236-21256, targets.tsv
+値表: claims.tsv#21241-21261, targets.tsv
 
 # v292 — V220 残点8件＋GTドラフト6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
 

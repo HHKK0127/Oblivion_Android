@@ -134,7 +134,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **git（read-only のみ）**: `git status --porcelain` / `git diff -- <6 files>` / `git diff --stat <6 files>` / `git diff --stat 1e3c4651 -- <6 files>` / `git log -1 -- <file>` / `git log --all -S \"<string>\" -- <file>` / `git show --stat --format=fuller 10c30800|1e3c4651` / `git for-each-ref --contains` / `git reflog -15` / `git branch -a` / `git worktree list` / `git stash list`（空）。**commit/add/push/stash/checkout/reset は一切未実行。**"}
   - {target: -, status: hypothesis, text: "- **セッション記録（読取のみ）**: `C:\\Users\\hiroki.kogarumai\\.local\\share\\opencode\\opencode.db`（mode=ro で open・全表走査）／`C:\\Users\\hiroki.kogarumai\\.copilot\\session-state\\9427ac74-...\\events.jsonl`（604MB・全行走査）／`.ai-todo\\state\\audit.log`・`TODO.md`／`%TEMP%\\opencode\\archive_re_sessions.py`（読取）。"}
   - {target: -, status: hypothesis, text: "- **git 差分の内容（§4-3）**: `git diff` で6ファイル +19/−32 を全数取得、`git diff 1e3c4651 -- <6 files>` が空＝checkpoint と一致することを確認。"}
-値表: claims.tsv#15805-15930, targets.tsv
+値表: claims.tsv#15810-15935, targets.tsv
 
 # v236_port_mgef_settings_residuals2.md — 移植 MGEF/設定 残点第2束（5件）
 
