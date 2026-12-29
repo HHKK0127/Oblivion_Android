@@ -6,7 +6,7 @@ Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --w
 
 - **裁定**: `BSAArchive.iter_files` の `file_struct` がレコード間で持ち越され、圧縮レコード直後の非圧縮レコードを zlib で読んで失敗する。レコードごとに `uncompressed_file_struct` から選び直し、`archive_flags.files_compressed != bool(size & COMPRESSED_MASK)` のときだけ compressed とする（header 既定と size ビットの XOR）。
 - **反映**: `.gitignore:45` で未追跡の `tools/BSAFileExtractor/bethesda-structs/bethesda_structs/archive/bsa.py` をローカル修正（commit `338953a0` で gitlink を外した経緯によりリポジトリ差分なし）。証跡 `docs/evidence/257/bsa_iter_files_fix.md`（branch `257-bsa-iter-files`、commit `6bfa968`、push 済み）。
-- **検証**: 修正前 SI 2695 件で `Error -3 while decompressing data: incorrect header check` / Misc 115 件 OK。修正後 SI `3017/3017`（抽出 3017 files / 243M）、Misc `115/115`、DLCFrostcrag `49/49`、DLCOrrery `90/90`、DLCHorseArmor `46/46`（圧縮既定 ON の回帰も解消）。CLI 展開: SI exit=0 3017 files / Misc exit=0 115 files。CI: Real-data gates `52460768711` success、Android CI `52460763497` 結果は下記。
+- **検証**: 修正前 SI 2695 件で `Error -3 while decompressing data: incorrect header check` / Misc 115 件 OK。修正後 SI `3017/3017`（抽出 3017 files / 243M）、Misc `115/115`、DLCFrostcrag `49/49`、DLCOrrery `90/90`、DLCHorseArmor `46/46`（圧縮既定 ON の回帰も解消）。CLI 展開: SI exit=0 3017 files / Misc exit=0 115 files。CI: Real-data gates `52460768711` success、Android CI `52460763497` success（head `6bfa968`）。
 - **未確認**: リポジトリ外のローカルツール修正のため fresh clone には差分が乗らない（`tools/BSAFileExtractor` は元々未追跡）。検証は Python 3.12 + construct 2.10.70 / attrs 26.1.0 / lz4 4.4.5 を一時ディレクトリへ導入して実施。
 - **次**: #258（10.0.2.0→10.2.0.0 canon 更新・人間裁定待ち）または #288 残実装。
 
