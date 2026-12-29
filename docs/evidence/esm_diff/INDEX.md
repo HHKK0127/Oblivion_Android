@@ -80,6 +80,8 @@ LAND    | DATA flags 4B, VHGT (offset+1089 deltas), BTXT/ATXT/VTXT/VTEX | VNML/V
 
 ## 未実装バックログ（tsumugi #284）
 
+2026-12-29 再棚卸し: `BACKLOG_INVENTORY.md`（HEAD `465d9028` 時点の 20 件短リストと個別チケット案 T1〜T8。`CONSUMERS.md` の 2026-12-16 以降の接続済み差分を反映）。
+
 高優先（挙動に効く / 消費側が近い）:
 1. RACE の MNAM/FNAM fallback 見直し（`npc_manager.cpp` のメッシュ解決、`#003` 実機確認と同時）と `startingHealth` caller（`#016` 段 2）。
 2. Calc Min/Max と直接配置の PC level offset 解決（NPC_/CREA）。
