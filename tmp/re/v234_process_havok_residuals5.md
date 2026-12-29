@@ -116,7 +116,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **§2 のスロット算術**: 全13件で `disp/4 = index` を再計算（0x0C→3 / 0x44→17 / 0xA4→41 / 0xA8→42 / 0xAC→43 / 0xE4→57 / 0x104→65 / 0x10C→67 / 0x114→69 / 0x14C→83 / 0x164→89 / 0x170→92 / 0x1AC→107）。FVF 0x104 = XYZRHW|TEX1 → 16+8 = 24 = DrawPrimitiveUP stride `0x18` と前後一致。"}
   - {target: -, status: hypothesis, text: "- **§2 の ESI 経路は2系統とも同一指**: `FUN_004104C0`（ctx[1] 格納 `0x4104FC` → FEE0 arg0 → `*_Dst=param_1` L9016）とフレーム関数直読（`0x4108C5`）がいずれも `[0xB350D8+0x280]` = CreateDevice out（`0x76A513 lea esi,[ebp+0x280]`）に収束。mov-store 候補7件の内訳 = renderer ctor ゼロ化1（`FUN_007641A0`）+ teardown Release→0 1（`FUN_0076B5D0`）+ 別クラス誤検出5 で合計7（CreateDevice の lea 書手は mov-store 候補の対象外）＝ `v234_2f` の文脈 dump と一致。"}
   - {target: -, status: hypothesis, text: "- **§3 の数値**: `0xA9A2B8` = 11,117,240（10進→16進一致）; レコード stride 12（`0x30-0x24` = `0x3C-0x30` = 12）; 初期化子走査範囲 `0xA2F77C-0xA283D0` = 29,612 B = 7,403スロット（NULL エントリはスキップ、列末境界 `0xA2F77C` の値は0）; thunk 引数は `v234_3c` のスタック積み順と `FUN_0090D190` の読み順（[esp+4]→[this+0] …）が一致。"}
-値表: claims.tsv#15647-15754, targets.tsv
+値表: claims.tsv#15659-15766, targets.tsv
 
 # v234_process_havok_residuals5.md — process/Havok 残点第5束（V-228-1..3）
 

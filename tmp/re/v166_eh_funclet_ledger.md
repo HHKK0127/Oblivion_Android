@@ -53,7 +53,7 @@ claims:
   - {target: -, status: hypothesis, text: "5. **E9 → 0x980EA4 = 2,663 = FuncInfo 数**（thunk 内 2,658 + thunk 外 5 + 端数 0、`0x9D7C57/7A/A8/D5/CF0` を明示列挙）。"}
   - {target: -, status: hypothesis, text: "7. v156 分類器逐語再実装: catchstub **467**（v156 469、差 2 = decode 窓端の int3 有無）/ **`jmp→0x980EA4` 466 完全一致** / `0x4027D0` 1。"}
   - {target: -, status: hypothesis, text: "9. `0x9A9D50` = L3 のみ（v155 §5 interior-4 の 4 件と一致）。I1–I10 10 アドレスと CSV 行集合の交差 **0**。"}
-値表: claims.tsv#10260-10304, targets.tsv
+値表: claims.tsv#10272-10316, targets.tsv
 
 # V166: C++例外 funclet 帯 TryBlockMap 一括走査 — 台帳化（665 → 10,742 エントリ）
 

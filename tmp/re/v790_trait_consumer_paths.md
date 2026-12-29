@@ -21,7 +21,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 既存の補強証拠: `s56_xml_onlyif.md` §1.4「`<onlyif src=\"...\" trait=\"userN\"/>` 形式も存在し、op1 = 該当 trait の実値」。`§1.3` のトークン表（dispatch `0x58C33E`→`0x58C411`、`0x7D1 copy` / `0x7DC lt`）。"}
   - {target: -, status: hypothesis, text: "- コンパイル時の name→id lookup 関数そのもの（`0x58A0A0` は insert。lookup は対称関数だが本便は eval 側 (`+0x18`) で名前解決を確認。lookup 本体は `[部分確定]`）。"}
   - {target: -, status: hypothesis, text: "- ユーザー指示 2026-12-09（v789 パターン 9 の一般化）。XML = `menus/` 実測、C++ = `/tmp/opencode/objdump_text.txt` 実読（`0x58ABC6`/`0x58A0A0`/`0x58C381`/`0x58C595`/`0x58B220`/`0x58BEE0`）。`app/` 非接触・読み取り専用。"}
-値表: claims.tsv#43494-43506, targets.tsv
+値表: claims.tsv#43506-43518, targets.tsv
 
 # v790 — trait 消費の 2 経路（C++ 即値読み vs XML 名前解決）総ざらい
 

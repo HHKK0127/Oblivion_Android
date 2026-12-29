@@ -214,7 +214,7 @@ claims:
   - {target: -, status: hypothesis, text: "3. emit ヒストグラム: 即値 27 種の件数が §2-6 表の行合計と **27/27 一致**、DYN 1（0x60F346）。check ヒストグラム: 即値 20 種 + DYN 2 = **22/22 一致**。"}
   - {target: -, status: hypothesis, text: "5. 孤児 mask 5 種一致・逆方向 0 / push 0x12 = 11 / mask2 push 6/6 / OnAlarm jt 5/5 / RTTI slot+0x170 = 7 クラス。"}
   - {target: -, status: hypothesis, text: "- `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（§8 着手時・本節完了直前の 2 回、bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl=0x504560）。"}
-値表: claims.tsv#8118-8323, targets.tsv
+値表: claims.tsv#8130-8335, targets.tsv
 
 # V138: b16 §4 OnAlarm 残点束 6 件の裁定（local 語彙・emit key・種別 0x12・mask 突合・+0x44 裁定・22/77 対応表）
 

@@ -30645,7 +30645,7 @@ app/src/main/cpp/ui/race_sex_panel.h	654	0xB3B4C8	hypothesis	v570-045	info
 app/src/main/cpp/ui/race_sex_panel.h	654	0xB3B4C9	hypothesis	v370-021	info
 app/src/main/cpp/ui/race_sex_panel_instantiator.cpp	25	0xA6AEC4	hypothesis	v612-016	info
 app/src/main/cpp/ui/race_sex_panel_instantiator.cpp	30	20261203	unmatched	-	info
-app/src/main/cpp/ui/text_renderer.cpp	571	0x573f10	hypothesis	v368-006	info
+app/src/main/cpp/ui/text_renderer.cpp	571	0x573f10	confirmed	v1049-003	info
 app/src/main/cpp/ui/text_renderer.cpp	761	0x577120	hypothesis	v891-001	info
 app/src/main/cpp/ui/text_renderer.cpp	945	0x577120	hypothesis	v891-001	info
 app/src/main/cpp/ui/text_renderer.cpp	958	0x57715C	hypothesis	v891-004	info
@@ -30653,7 +30653,7 @@ app/src/main/cpp/ui/text_renderer.cpp	958	0x577173	unmatched	-	info
 app/src/main/cpp/ui/text_renderer.cpp	974	0x574784	unmatched	-	info
 app/src/main/cpp/ui/text_renderer.cpp	974	0x5747A1	unmatched	-	info
 app/src/main/cpp/ui/text_renderer.h	104	0x577120	hypothesis	v891-001	info
-app/src/main/cpp/ui/text_renderer.h	145	0x573f10	hypothesis	v368-006	info
+app/src/main/cpp/ui/text_renderer.h	145	0x573f10	confirmed	v1049-003	info
 app/src/main/cpp/ui/text_wrap.cpp	51	0x575F6F	hypothesis	v679-056	info
 app/src/main/cpp/ui/ui_active_effects.cpp	20	addEffec	unmatched	-	info
 app/src/main/cpp/ui/ui_active_effects.h	48	addEffec	unmatched	-	info
@@ -30686,7 +30686,7 @@ app/src/main/cpp/ui/ui_book_reader.cpp	1068	0x575358	unmatched	-	info
 app/src/main/cpp/ui/ui_book_reader.cpp	1068	0x5753ce	unmatched	-	info
 app/src/main/cpp/ui/ui_book_reader.cpp	1113	0x576c4b	unmatched	-	info
 app/src/main/cpp/ui/ui_book_reader.cpp	1113	0x576c66	unmatched	-	info
-app/src/main/cpp/ui/ui_book_reader.cpp	1117	0x573f10	hypothesis	v368-006	info
+app/src/main/cpp/ui/ui_book_reader.cpp	1117	0x573f10	confirmed	v1049-003	info
 app/src/main/cpp/ui/ui_book_reader.cpp	1118	0x575000	unmatched	-	info
 app/src/main/cpp/ui/ui_book_reader.h	63	0x595da0	hypothesis	v910-025	info
 app/src/main/cpp/ui/ui_book_reader.h	107	0x5960a5	unmatched	-	info

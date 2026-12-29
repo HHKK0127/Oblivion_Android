@@ -116,7 +116,7 @@ claims:
   - {target: -, status: hypothesis, text: "10. `FUN_0047D170` の heap 版利用（`FUN_005AD0D0`/`FUN_005AD980` が `[obj+0x54]` を this に同一ヘルパ呼出し）が、シングルトン `0xB33E90` が「タイマークラスの1インスタンス」であることの副証。"}
   - {target: -, status: hypothesis, text: "- コリジョンフィルタは「実行時に差替可能な4インターフェイス集約体」として設計し、既定を allow-all（hkNullCollisionFilter 相当）にしておけば、レイヤー行列実装（bhkCollisionFilter 相当）を後から差し込む構成を再現できる。差替え API は ahkWorld+0x78 setter（`FUN_0089D340`）が参照。"}
   - {target: -, status: hypothesis, text: "- Player の Get3D（slot83）はプレイヤー専用オーバーライドで1st person アタッチブロック（+0x5C8）を惰性生成する。移植版でも「Get3D の前に1st person ブロックを確実に構築」するオーバーライド構造を再現すると、Show1stPerson 切替時の挙動が原文と一致する。"}
-値表: claims.tsv#15205-15312, targets.tsv
+値表: claims.tsv#15217-15324, targets.tsv
 
 # v228_process_havok_residuals4.md — process/Havok 残点第4束（V-222-1..4）
 
