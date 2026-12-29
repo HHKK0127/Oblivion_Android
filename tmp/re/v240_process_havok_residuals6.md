@@ -95,7 +95,7 @@ claims:
   - {target: -, status: hypothesis, text: "2. **[残] descriptor `+0x20`（thunk 引数10）の意味**（低）: 全サンプル0。保存されるが用途不明。"}
   - {target: -, status: hypothesis, text: "4. **[残] `'__data__'` セクションのファクトリノード完全同定**（低）: `0xB30590` の `'__data__'` 文字列と対応するノード/初期化子が特定できていない（'__types__' ノード `0xB30598` のみ確定。`0xB305A0=0xBA94BC`（'__types__' の out 槽）等の並列構造は一部推定）。"}
   - {target: -, status: hypothesis, text: "5. **[残] `FUN_00940D60` の受信クラス名**（低）: `[0xBA94BC]`（レジストリ実体）の消費者で `.rdata` vtable 列（0xA9C8C0/0xA9C99C/0xAA21F8）から間接呼出し＝live。受信側 packfile reader 系クラスの名称未特定。"}
-値表: claims.tsv#16124-16210, targets.tsv
+値表: claims.tsv#16133-16219, targets.tsv
 
 # v240_process_havok_residuals6.md — process/Havok 残点第6束（V-234-1/2）
 

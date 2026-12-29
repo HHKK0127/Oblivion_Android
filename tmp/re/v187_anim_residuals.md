@@ -125,7 +125,7 @@ claims:
   - {target: -, status: hypothesis, text: "（0x51AC70 呼び出し 29 箇所のシャント解析、TESAnimGroup 設定関数の特定）。"}
   - {target: -, status: hypothesis, text: "- **N4（低）**: NiControllerManager slot+0x1C=0x6C4E50（SetTarget 候補）と真の"}
   - {target: -, status: hypothesis, text: "GetDuration/真の ActivateSequence（非仮想候補 0x6C4890-0x6C4BD0 帯）の残り整理。"}
-値表: claims.tsv#12197-12313, targets.tsv
+値表: claims.tsv#12206-12322, targets.tsv
 
 # V175 / 束G: アニメーション残件束 — s75_anim 残点 C1–C4 解析 (v187)
 

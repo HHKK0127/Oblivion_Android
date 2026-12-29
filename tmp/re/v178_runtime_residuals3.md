@@ -166,7 +166,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 19 | Actor/REFR vtable 近傍 | +0x190=ゲート・近傍は家族固有 | Actor 0xA6E074 / REFR 0xA46C44 実測 | OK |"}
   - {target: -, status: hypothesis, text: "| 20 | 0x4FA110 エラー文 | 再コンパイル勧告 | 0xA49A68 実測（先頭 \"Variable ID %08X not found…\"） | OK |"}
   - {target: -, status: hypothesis, text: "| 21 | FAB20 'f/l/s' 消費 3B | i16 読取 | 0x4FADF5 `add eax,2`（tag 1B と合計 3B） | OK |"}
-値表: claims.tsv#11084-11241, targets.tsv
+値表: claims.tsv#11093-11250, targets.tsv
 
 # V178: opcode 実行時残点 第3束（7件）— FireEvent 本文実行主体 / %変数タグ 'X'・'n'・'z' emit と 0x4FCA30 / 0x45A500 述語 / type0x3D の共有理由 / Process slot+0x190 / Begin u32 上位 consumer / 's' consume 詳細
 

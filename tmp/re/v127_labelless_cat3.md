@@ -50,7 +50,7 @@ claims:
   - {target: -, status: hypothesis, text: "| R4 | **V146: pad=0 かつ非分岐先エントリ（0x98787C 型）の第 3 シード要否検討** | 中 | CRT entry スタブ 0x98787C は Seed A/B とも不該当（ret 直後隣接 + 外部分岐先ではない + v090 §5-1 の動的接続）。領域には包含されるがエントリ点として可視化するには「terminator 直後隣接 + accept」の無条件許容が必要。誤検出率（data 混入）見積もりを先に出すことを条件に。 |"}
   - {target: -, status: hypothesis, text: "| R5 | **V147: tail 帯域の巨大 Cat-3 領域（D3DX/CRT/16B スタブ帯）の同定と Ghidra 欠落理由の調査** | 高 | `[0x9A9D80,0x9D8020)` 189KB/668 エントリ、`[0xA001F0,0xA0A290)` 41KB/2,294 エントリ等、0x980000 以降に全 Cat-3 の 63%（6,475 件）が集中。Ghidra が 189KB に 1 関数も登録していない理由（分析未到達か関数削除履歴か）と、帯域の正体（D3DX ライブラリ/CRT/16B 揃えスロット）の同定。 |"}
   - {target: -, status: hypothesis, text: "| R6 | **V148: I1 の 140 スタブ群（0xA10EB0–0xA12380 + .rdata テーブル 0xA2EFF0–0xA2F22C）の役割解読と登録** | 中 | 各スタブはテーブル 1 エントリ対 1 スタブで独立登録。テーブルの読み手（dispatcher）特定と、func_list 相当への追記（V136 案の I1 1 行ではカバーできない 139 ブロックの扱いを含む）。 |"}
-値表: claims.tsv#6595-6636, targets.tsv
+値表: claims.tsv#6604-6645, targets.tsv
 
 # V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定
 

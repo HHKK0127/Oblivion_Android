@@ -147,7 +147,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `v250_scan11.py`（0x982D85/0x98BEEB/0x98D5B8/0x98BD5E/_abort・[0xBAA5EC] 参照走査・0x982D85 の .rdata 出現 735・vtable 0xA3904C/0xA3AA98・0xA69684..C8）"}
   - {target: -, status: hypothesis, text: "- `v250_scan12.py`（0x98DDEC=set_purecall_handler・slot5/6 具象 thunk・メッセージテーブル [0xB311E8]）"}
   - {target: -, status: hypothesis, text: "`docs/Oblivion_decompiled.c`（:52139-52215 TAC コールバック / :71756- FUN_0045AD00 / :290895-290953 FUN_00585330/0x5853F0 /"}
-値表: claims.tsv#17370-17508, targets.tsv
+値表: claims.tsv#17379-17517, targets.tsv
 
 # v250_port_saveslot_residuals4.md — 移植セーブ経路残点第4束（N-37..N-40 裁定）
 

@@ -96,7 +96,7 @@ claims:
   - {target: -, status: hypothesis, text: "5. **[残] node4/node5 の vtable slot2..4 が定数（`0x34`/`FLT_MAX`/`π`）である理由**（低）: v245 §5(3) の未了点。`hkReferencedObject` レイアウト（`+4`=u16 size / `+6`=u16 refcount）は本バッチで複数クラスに確認済みだが、当該 vt の実 slot 数は未確定。"}
   - {target: -, status: hypothesis, text: "- **VA 換算**: `imm32_refs3()`（セクション個別 raw）を使用。E8 走査は `e8_callers`（.text raw 起点 0x400C00 換算）。v245 §8 の罠（raw/VA 混同）は踏襲回避。"}
   - {target: -, status: hypothesis, text: "- **数値の相互整合**: `magic 0x57E0E057`（§2）と `slot4=write`（§3）は同一関数 `FUN_0090DA40` を根拠に一致。`SweptTransforms/Shapes/Phantoms→0x94A630`、`ConvexRadius→0x94BE00`（§4）は v245 §5(3) の「node4=0xBA9510 / node5=0xBA9514」と一致。"}
-値表: claims.tsv#16958-17045, targets.tsv
+値表: claims.tsv#16967-17054, targets.tsv
 
 # v247_process_havok_residuals9.md — process/Havok 残点第9束（V-245-9）
 

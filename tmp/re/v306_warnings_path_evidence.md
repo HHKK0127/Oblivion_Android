@@ -118,7 +118,7 @@ claims:
   - {target: 0x494480, status: hypothesis, text: "- 両者とも getter 0x494480 の実行時パスを %s へ注入 → 0x4A7A60 → ch1 → no-op で**出力されない**。「See Warnings.txt」固定文言帯と同族別系統。[確定]"}
   - {target: -, status: hypothesis, text: "3. **§4 残点「0xA37B78/0xA52A98 全文」の確定**:"}
   - {target: -, status: hypothesis, text: "- `0xA37B78` = `\"DataHandler: unrecognized form\\r\\nLook in the %s file for more info.\\r\\n\"`（68+NUL・参照 1 件 0x44F769）"}
-値表: claims.tsv#21715-21824, targets.tsv
+値表: claims.tsv#21724-21833, targets.tsv
 
 # v306 — REF 変更状態フォーマッタ呼び出し元帯の「警告生成経路」静的棚卸し（命令証拠付き）
 
