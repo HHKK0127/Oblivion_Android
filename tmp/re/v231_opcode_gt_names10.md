@@ -185,7 +185,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `v231_37.py` `mov byte [x+0x90],imm` 全走査＋HighProcess RTTI→vtable / `v231_38.py` HighProcess/LowProcess vt[0x370]＋school sound ブロック / `v231_39.py` `FUN_00654D00` 全文"}
   - {target: -, status: hypothesis, text: "- `v231_40.py` `FUN_0041BB80` の EDID/formID push 全列 / `v231_41.py` `mov [reg+0x78/0x7C/0x80],reg` マジック帯走査 / `v231_42.py` `FUN_005806D0`/`FUN_00583E60`/`FUN_005A4980` 冒頭"}
   - {target: -, status: hypothesis, text: "- **訂正まとめ**: (1) v227「+0x7C = VFX/new 0x4C」→ formID 変換されることと矛盾（V-231-8）。(2) v227「ENIT type enum 1/3 未解明」→ 付与先カテゴリとして確定（(U)）。(3) v227「school グローバルの正体 未解明」→ TESSound\\* の MagicFailureSound 6 学校分として確定（(Z)）。(4) v227「bit23 ホルダクラス名未取得」→ AlarmPackage として確定（(Y)）。(5) v221「vt[0x370] 型引数の意味」→ HighProcess 実装 `FUN_00654D00` の分岐として部分確定（(X)）。"}
-値表: claims.tsv#15388-15564, targets.tsv
+値表: claims.tsv#15396-15572, targets.tsv
 
 # v231_opcode_gt_names10.md — opcode/GT 殘点 第10束（V-227-1..7）
 

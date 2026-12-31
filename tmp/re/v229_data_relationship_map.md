@@ -28,7 +28,7 @@ claims:
   - {target: -, status: hypothesis, text: "1st/3rd: +0x104/+0x5C8 ← byte [Player+0x588]=Show1stPerson"}
   - {target: -, status: hypothesis, text: "| INI 既定値 | 637 ノード・INI_REG_ADD(0x4040E0) | IniDefaultEntry→OblivionIni 4索引 | **kFromBoth provenance で対応**（V200 で 84キー=同梱ini由来確定） |"}
   - {target: -, status: hypothesis, text: "| Controls | 0xB02BB8 空白なし29件 | key_only_fallback | 表記差 A/B 判定待ち（[PORT] ゲート・V219-4） |"}
-値表: claims.tsv#15342-15361, targets.tsv
+値表: claims.tsv#15350-15369, targets.tsv
 
 # v229_data_relationship_map.md — データ関係性マップ（graphify 実証 × RE 確定分の統合）
 

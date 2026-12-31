@@ -111,7 +111,7 @@ claims:
   - {target: -, status: hypothesis, text: "2. v241 §1-3「TESObjectCELL: slot19(+0x4C)=0x4D1EB0(FUN_004D1E40)」→ 正: 0x4D1EB0 は FUN_004D1E40（0x4D1E40-0x4D1EAC）とは int3 境界で別関数。decompiled の FUN_004d1e40 本文は slot19 実装ではない。"}
   - {target: -, status: hypothesis, text: "3. v241 §1-4「0x4CBCED…capstone skipdata 誤読」→ 正: 実在の `call [esp+0x2C]`（param_6 コールバック）。+0x174 ディスパッチ（2箇所）も実在。skipdata 誤読ではなく判定規則（base=esp）の問題。結論（slot11 相当0件）は不変。"}
   - {target: -, status: hypothesis, text: "4. v241 §1-4「尾分岐 E9 FUN_00518000(0x519320)」→ 補足: 0x519320 は FUN_00518000 の ret 後に置かれた独立 5B サンクで、参照は Script/BirthSign の vtable slot#11 の2件のみ（静的呼出し文脈は存在しない）。"}
-値表: claims.tsv#16656-16758, targets.tsv
+値表: claims.tsv#16664-16766, targets.tsv
 
 # v244_port_saveslot_residuals.md — 移植セーブ経路残点束（N-24..N-27 裁定）
 

@@ -53,7 +53,7 @@ claims:
   - {target: -, status: hypothesis, text: "5. **v218 補遺2ドラフトの fAlpha 既定値訂正**（項1-1）: `0x00000000` → **0.5f (0x3F000000)**。`copilot_ini_registries.txt` への補遺適用時に反映すること（本タスクでは成果物編集禁止のため未適用）。"}
   - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（image_base 0x400000, x86 PE32, 7,898,624 B）。Steam 配下 `C:\\Program Files (x86)\\Steam\\steamapps\\common\\Oblivion\\` の `Oblivion.exe` / `Oblivion_default.ini`（12,766 B）/ `OblivionLauncher.exe`（1,662,976 B）は**読取のみ**。"}
   - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）、.text VA 0x401000/file 0x400、.rdata VA 0xA28000/file 0x627200、.data VA 0xB02000/file 0x700C00。"}
-値表: claims.tsv#15041-15085, targets.tsv
+値表: claims.tsv#15049-15093, targets.tsv
 
 # V223: INI/文書整備束第4 — wrapper 経由ノード全数化・GECK 消費者不在裁定・Controls 判断材料・crosscheck2 正規化方針・0xB08164 name* 注記
 

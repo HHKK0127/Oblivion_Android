@@ -23,7 +23,7 @@ claims:
   - {target: -, status: hypothesis, text: "- v668 の結論（`tmp/re/v668_skillsmenu_scope.md:90-93`）と一致: EXE は `chargen_skill_template`（`0xA6D758`、参照は `0x5D6296` の 1 件）を引くが、データ側は `skills_template`。"}
   - {target: -, status: hypothesis, text: "- N3（BSA 走査が空振りでないこと）: `Misc.bsa` 同一ファイルを「構造化パース（誤り）」と「生バイト走査（正）」の 2 手法で当てた。誤パースは XML 断片をファイル名として出力したが、生バイト走査は `menus\\chargen` 0x70C / `race_sex_menu.xml` 0xFC0 を再現。→ needle のヒットは実在で、パーサの取り違えではない `[BSA]`。"}
   - {target: -, status: hypothesis, text: "- `chargen_skill_template`（EXE `0xA6D758`）が有名無実か、実機で SkillsMenu の行が生成されるかは未確定（v668 U-1 継続）。本稿は「どのアーカイブにも無い」ことの確定まで。"}
-値表: claims.tsv#36450-36464, targets.tsv
+値表: claims.tsv#36458-36472, targets.tsv
 
 # v665 BSA と UI データの所在（#217/#218/#224 の前提）
 
