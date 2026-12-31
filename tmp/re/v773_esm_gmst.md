@@ -391,7 +391,7 @@ claims:
   - {target: -, status: hypothesis, text: "| `fMoveRunMult` | f | 3.0 | 0x000104cc |"}
   - {target: -, status: hypothesis, text: "| `fMoveCharWalkMax` | f | 130.0 | 0x000104ca |"}
   - {target: -, status: hypothesis, text: "| `fMoveCharWalkMin` | f | 90.0 | 0x000104c8 |"}
-値表: claims.tsv#42481-42863, targets.tsv
+値表: claims.tsv#42487-42869, targets.tsv
 
 # v773 — `Oblivion.esm` の GMST 実値（read-only 全件抽出）
 

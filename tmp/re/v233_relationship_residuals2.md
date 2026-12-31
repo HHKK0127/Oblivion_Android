@@ -49,7 +49,7 @@ claims:
   - {target: -, status: hypothesis, text: "004A8E30 mov al,bl / ret 4 ; 戻り値 = 成功フラグのみ"}
   - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（7,898,624 B、v218/v230 と同一バイナリ）。VA↔file: .text +0x400C00 / .rdata +0x400E00 / .data +0x401400（本タスクで PE セクション表を手動解析し image_base=0x400000 を確認のうえ使用）。"}
   - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）。本タスクの再逆アセンブル対象: 0x4A8CF0（RegCloseKey ラッパ）/ **0x4A8D20-0x4A8E40（RegSettings reader＝N-3 解明の核心）** / 0x4A8E50（dump ヘルパ）/ .text 全体 E8 call スキャン（0x419A70: 1,312 site / 0x41BAE0: 992 site）。IAT 実解決（RegQueryValueExA=0xA28010 等）。vtable 実読: 0xA404F8（INI 系）/ **0xA4059C（RegSettings 系）**。"}
-値表: claims.tsv#15611-15651, targets.tsv
+値表: claims.tsv#15617-15657, targets.tsv
 
 # v233_relationship_residuals2.md — 設定・関係性残点第2束（7件）の照合結果
 

@@ -184,7 +184,7 @@ claims:
   - {target: -, status: hypothesis, text: "「`_stricmp`（大小無視、0x98262d）」へ訂正する（`<FONT` 3 件が効くため実害あり）。"}
   - {target: -, status: hypothesis, text: "（`0x5928a4` の呼び出し元で文字列が分割済みか）。未確定のまま実装すると、"}
   - {target: -, status: hypothesis, text: "- ini 上書き（`0x65c620`）のキー名は別チケット。既定値で進めて問題ない範囲かは、"}
-値表: claims.tsv#45064-45239, targets.tsv
+値表: claims.tsv#45070-45245, targets.tsv
 
 # v886 AM — book `<font face=N>` の保持範囲（read-only RE）
 

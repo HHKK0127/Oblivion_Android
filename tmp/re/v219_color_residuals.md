@@ -65,7 +65,7 @@ claims:
   - {target: -, status: hypothesis, text: "| `r` | 7 | 1 | 色 0xRRGGBBAA（`rDebugTextColor:Menu`=0xFFFBE9FF → 下位8bit=AA=FF、上位24bit=RRGGBB=FFFBE9。EXE 側 type7 の pack は `%u` 4値経路と併用され、v209 §4B の RRGGBBAA 判定に一致） |"}
   - {target: -, status: hypothesis, text: "- 項目2-2/2-3 の pack/expand 実装（`u1<<24|u2<<16|u3<<8|u4` = 最上位バイトが先頭グループ）および v209 本体の消費側 `0x571900` 実測と矛盾しない。"}
   - {target: -, status: hypothesis, text: "| N-1 | DebugText band (`0x571000-0x574000`) に assert TU 文字列が存在せず、`FUN_005723E0` の TU（ソースファイル名）直接証拠が未取得。命名は RTTI/文字列/xref からの推定に留まる |"}
-値表: claims.tsv#14690-14746, targets.tsv
+値表: claims.tsv#14696-14752, targets.tsv
 
 # v219 — 色/描画系 残点4件の EXE 実測解明
 

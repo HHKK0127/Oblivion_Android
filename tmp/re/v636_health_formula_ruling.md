@@ -19,7 +19,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **呼び出し元 `FUN_005222d0` @0x52263C**: `0x522624 getAttr(5)` と `0x52262f getAttr(0)` を取り、`PUSH getAttr(5); PUSH getAttr(0); CALL 0x00548020`。関数内 `[ESP+8]` に入るのは **`getAttr(5)`**。"}
   - {target: -, status: hypothesis, text: "- **`FUN_00547f80`（NPC base health）** @0x547F92: `(arg4+arg8) × [0xB37BE8]`（`fNPCAttributeHealthMult`=0.5）。"}
   - {target: -, status: hypothesis, text: "- **属性名テーブル** `0xA65B78`〜: `sAttributeNameStrength, sAttributeNameIntelligence, sAttributeNameWillpower, sAttributeNameAgility, sAttributeNameSpeed, sAttributeNameEndurance, sAttributeNamePersonality, sAttributeNameLuck` → **index 5 = Endurance**。"}
-値表: claims.tsv#35247-35257, targets.tsv
+値表: claims.tsv#35253-35263, targets.tsv
 
 # v636 — #200 health 定数の確定: PC base health = Endurance × fPCBaseHealthMult(2.0)
 

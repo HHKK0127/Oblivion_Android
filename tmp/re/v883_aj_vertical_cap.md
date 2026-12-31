@@ -141,7 +141,7 @@ claims:
   - {target: -, status: hypothesis, text: "1. `0x576700..0x576745` の D 追跡で分岐A の writeback 値（測定幅／測定高）を確定し、v740 の「`0xFCB←f2i(0xFD4)` 両経路共通」を訂正するか裁定する。"}
   - {target: -, status: hypothesis, text: "2. book の per-page 行数は「`0xFCA`=680（高さ）× `user7`=32（lineheight）」の消費側（HTML/`<text>` レイアウト）を別レーンで追う。本レーンの結論は「0x592390 は 680 を入れるだけで行数を出さない」。"}
   - {target: -, status: hypothesis, text: "3. 261.2.1 の実装前提として、`wrapwidth`/`wraplimit`/`wraplines` の 3 値と `ishtml` 分岐（`0x5926A8`）を port の入力仕様に固定する。"}
-値表: claims.tsv#44725-44857, targets.tsv
+値表: claims.tsv#44731-44863, targets.tsv
 
 # v883 AJ — `0x592390` の per-page line cap 入力（`[esp+0x2c]` / `[esp+0x1c]`）
 

@@ -163,7 +163,7 @@ claims:
   - {target: -, status: hypothesis, text: "| argdesc 0xB0A11C | 13 件中 10 件が 0x4FDE30 | 13 / 10 | OK（§1.3 再現） |"}
   - {target: -, status: hypothesis, text: "| `FUN_004fcce0` 起動チェック | `[0xB10270],0x1171` と `[0xB0C8A0],0x183` | 0x4FCCE0 / 0x4FCCFC で同値、不一致時 `call 0x404EC0` | OK（GT §3 probe 一致） |"}
   - {target: -, status: hypothesis, text: "| idx162/532 entry VA | 0xB0C898 / 0xB10268（+8=GT の cmp 先） | 同左 | OK |"}
-値表: claims.tsv#7296-7450, targets.tsv
+値表: claims.tsv#7302-7456, targets.tsv
 
 # V132: オペコード表 +0x1C 例外 dispatcher 4 件の切り分け
 

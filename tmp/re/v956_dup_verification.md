@@ -15,7 +15,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **生バイト 6 件**: `call @0x65A9C6`/`@0x65AC82` → ともに `0x6AE0A0`（F2-6）/ `0x403B00` = `C6 81 D5 1B 00 00 0B`（O4-4 の mov byte [ecx+0x1BD5],0x0B）/ `0x58372F` = `push 1 / push 0x1E / mov ecx,ebx / call 0x403520`（O4-1）/ `0x6ACB14` = `cmp byte [edi+0xA6],0`（disp32 エンコード、F2-1）/ f64 `[0xA785E8]` = **1e-05**（F2-5）。"}
   - {target: -, status: hypothesis, text: "- **disp32 全走査 4 件**: `0x1BD5` = .text 1 hit `@0x403B02` / `0xA785E8` = .text 1 hit `@0x6B6FA8`・.rdata 0・.data 0。"}
   - {target: -, status: hypothesis, text: "- **capstone 2 件 + 既定表 1 件**: `0x6AD030..0x6ADE30` の `test ?,0x4` = **0**（F2-2）・同範囲 `[esi+0xDC]` 参照 = **24** / ResetBindings の `0x1BCA..0x1BD1` → `0x20..0x27` = 8/8（O4-6）。"}
-値表: claims.tsv#49599-49603, targets.tsv
+値表: claims.tsv#49605-49609, targets.tsv
 
 # v956_dup_verification — V172 重複実行セッションの検証記録（新規保存ファイル）
 
