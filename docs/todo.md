@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: cc49783ed01dd8361ebe6aa12e0e5f44aebde461 -->
+<!-- hash: 1668efd55f67be347e8ca8a00cb5389fb6d4b873 -->
 
 ## todo
 
@@ -28,7 +28,7 @@
   > ai-todo:#102  GraphifyのEXTRACTED/INFERRED/AMBIGUOUSを維持し、重複・矛盾・推測を登録しない。完了条件: 同期対象、根拠、関連TODO、未確定事項の関係を確認し、`STATE.md`に結果を記録する。   `#在庫:低優先`
 - [ ] `      #039` 外部確認リスト（静的解析で確定不可・人間/実機アクション待ちの追跡）: ①実 .ess サンプルの取得（#76 時 8 系統検索で不在確定・取得後は SAVE_LOAD_RE_FOLLOWUP_v313.md §1 の動的照合5項=ヘッダs
   > ai-todo:#82  ize照合/offset38境界/圧縮物理位置/change form・global・quest・cell・AI 実境界/FUN_45D5F0 name-thumb 実データ照合が実行可能に）②B13 型実機 .data ダンプ（=既存 #63 と同一・相互参照）③ContainerMenu の実機再オープン挙動確認（別セッション系・ophilosophy 参照）④実 .ess ヘッダ長と実ファイル総長の照合・⑤圧縮データの物理位置確認（①入手後の副次項目）。取得手段=ユーザー実行待ち。関連: #63/#76/指示書 SAVE_LOAD_RE_FOLLOWUP_v313.md     `#在庫:承認待ち`
-- [ ] `      #040` docs 反映候補のゲート加算（v303 §確認 RE 証拠）: TES4SAVEGAME マジック＋version ゲート閾値列（0x1c/0x2e/0x34/0x37/0x38/0x51/0x52）と『ess_file_obj_load
+- [ ] `      #040` docs 反映候補のゲート加算（v303/v1024 確認 RE 証拠）: TES4SAVEGAME ヘッダ・version ゲート実値・ess_file_* 誤称・+0x94 SYSTEMTIME/version 125・実 .ess 残点
   > ai-todo:#66  は完全 .ess パーサでない』注記、未解決域（圧縮ペイロード位置・change forms/globals/quests/cells/AI の完全境界）の docs/RE_EXE_REPORT.md 追記案は承認待ち — #47/#20 の一括適用時に合算（単独では編集しない）。移植側 OBLV フォーマット（save_format_version.h・タグ PLYR/INVT/SPLL/QSTS/WLDS/SCRP/CNTR/MERC・REF 変更表なし）との差分表も素材化    `#在庫:承認待ち`
 - [ ] `      #041` B13型実機ダンプ要求: table1/table2（[0xB33398]+0x20 経由・+0x1B9B/+0x1B7E の 29B カテゴリ→index 表）と 9/238 スロット配列の実データ値域取得 — slot0/index0
   > ai-todo:#63  不変条件の最終裁定に必要（ユーザー実行待ち・根拠 tmp/re/v302 §件1/残点1）    `#在庫:RE`

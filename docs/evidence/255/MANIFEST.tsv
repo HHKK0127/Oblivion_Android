@@ -1,0 +1,5 @@
+size_bytes	path	sha256	status	reason
+3012	docs/evidence/255/README.md	3a6680fd314259be6aa1b7f09641b4f4324b910011ac58f0dfb31d756e5e4581	kept	新規追加
+576422	docs/evidence/255/before_confirm_player_1920x1200.png	967b54afc8c19ee1c7997ad6da0d0bc364720bbd57c54eaffa864f836c73f42c	kept	量子化 1280px/256色/optimize
+581354	docs/evidence/255/after_confirm_race_1920x1200.png	a7ee4362c19125349a8125abd1d83893e4b9a568562c7e89592c7da85ebb0f55	kept	量子化 1280px/256色/optimize
+272913	docs/evidence/255/after_name_armed_typed_1920x1200.png	2fcee65cf97293b50e689f3b3d1b29b86fde447938dd7242818ac04c3ae8b760	kept	量子化 1280px/256色/optimize

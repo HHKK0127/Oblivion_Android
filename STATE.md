@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (60) — #288 S7 修飾 split/skip・#255 4-0/D5/D6
+
+- **裁定**: `#288` は v1046 §2.3（`54F5E0`/`55C900`）の Look 8/11・9/10 差分と HeadPitch/Roll/Yaw(14..16) skip を host 実装（外部アニメ重み供給は未実装のため見た目変化なし）。`#255` は v1044 により 4-0（race_name id10 は UP arm）、D5（race 名主語 + `Are you sure you want to be a/an <Race>?`）、D6（armed クリックで dispatch 前に `Player.name` 書込）を実装。D8-D11 は残り（D9/D10/D11 裁定待ち、D8 追加 RE）。
+- **実装**: `906b3b1e` `fix(facegen): split look modifiers and skip head morphs (#288)`（`facegen_sidecar.cpp` + tests。実 TRI LookDown/Up、合成 LookLeft/Right、合成 Head* skip 陰性対照、SquintLeft 通常適用。verifier 初回 REJECT→修正→APPROVE）。`f24a4a9a` `fix(chargen): name field UP arm, race confirm prompt, early name write (#255)`（`renderer.cpp` 触った関数: `Renderer::onTouchEvent` / `Renderer::setChargenUi`、`race_sex_panel.{h,cpp}` に `disarmNameForClick`、tests。verifier 初回 REJECT→cycler 経路の書込漏れを集約修正→APPROVE）。
+- **検証**: host real-data 両方 ALL GREEN（`#288` FaceGenSidecarTests 173/173: `/tmp/opencode/host_288_s7c.log`、`#255` RaceSexPanelTests D5/D6 pin: `/tmp/opencode/host_255_remain3.log`、precheck OK）。emulator-5554: before APK `95a3db1c` / after `28eea075`（x86_64 単一 ABI）で、D5 が `a Player?` → `Are you sure you want to be an Argonian?`、4-0 が名前欄タップで IME 開 + `Tester_` 入力（`CharacterNameBridge: Character name input opened`）。証跡 `docs/evidence/255/`（README/MANIFEST/PNG 3枚）と `docs/evidence/288/s7_modifiers_unit.md`。
+- **未確認**: 実機 `G0011K0602760BPN`。`#255` D8（追加RE）・D9/D10/D11（裁定待ち）。`#288` 14..16 skip の別経路・外部重み供給・実機受入。`#040` 差分適用・`#004` Unit C・`#278` 再撮は未実施。
+- **次**: 証跡 allowlist（commit_added=本 docs commit）→ push → CI。`#255`/`#288` は残差分待ちで todo 維持。
+
 ## 2027-01-01 (59) — #284 v1053 セーブ復元 ACBS・#227 v1054 UI 描画順/camera
 
 - **裁定**: `#284 T1` はセーブロード `FUN_00465860` が `Player[+0x1C]` を再設定せず起動時の FormID 7 `TESNPC*` を保持（`FUN_00464440(1)` は `byte[0xB33398]+4==0` 分岐で `0x464778` Player スキップ）。FormID 7 ACBS level 復元は changeFlags bit 0x10（Base Data）経由のみで、`FUN_00467CA0` が 16B ACBS を `TESActorBaseData+4` へ memcpy、`FUN_00467AF0` が対称保存、`FUN_00467270` が level 書込後に bit 0x10 を立てる。実 .ess 検体（Level 1、5,527 件）の FormID 7 は changeFlags `0x10000228`（bit 0x10=0）で level 1 のまま、NPC_ 1679 件は `0x21C`（bit 0x10 あり）。`#227` は `0x57F170` の順序（3DMenu→UI タイル木→Interface 2D camera→movie overlay→Interface 2D シーン、World は描画せず）、`0x40FA20` が movie overlay 専用 2D quad pass、Menu root 挿入 `0x6AA320` と `0x58FBA0` の +0x34→node+0 深さ優先（後着優先）、`0x57E7C0` が投影行列ビルダではなく Cursor/MenuManager スカラ更新（v596 訂正）、Interface 2D camera near=10.0/far=20480.0/FOV 75° を確定。

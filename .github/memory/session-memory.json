@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T16:12:58Z",
+  "lastUpdated": "2026-12-31T18:38:50Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17698,15 +17698,48 @@
         "v1054"
       ],
       "content": "#227 v1054 (branch 227-residual-canon commit 648d341, tmp/re/v1054_ui_draw_order_z_camera.md 8 claims). 0x57F170 は 3DMenu→UI タイル木 (LoadingMenu 特例/0x5903E0)→Interface 2D camera→movie overlay 0x410810→Interface 2D シーン 0x70E0A0 の順、World 0xB3339C は描画しない。0x40FA20 は movie overlay 専用 2D quad pass (ZENABLE=0/ZWRITE=0/ALPHATEST=0xF/ALPHABLEND=0)、メニュー UI から呼ばれない。0x772CD0 は汎用 key-value 挿入で SetRenderState ではない (v1052 訂正)。0x590420→0x58DBD0→0x590330→0x58DA00→0x58D1C0→0x6AA320 で Menus Root (+0x68) の +0x34 側先頭へ挿入、0x58FBA0 は +0x34→node+0 深さ優先 (同一親は後着優先)。0x57E7C0 は投影行列ビルダではなく Cursor translate クランプ + 0xFAB*-0.008 + MenuManager+0x20..0x34 スカラ + 0x707370 のみ (v596 訂正)。Interface 2D camera は near=10.0/far=20480.0/FOV 75° (0x411160、0x70C190)。CI Android 52992539612 / Real-data 52992545287 success。tsumugi #227 v28。"
+    },
+    {
+      "id": "opencode-facegen-s7-modifiers-20270101",
+      "timestamp": "2026-12-31T18:38:50Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "288",
+        "facegen",
+        "s7",
+        "modifier",
+        "54f5e0",
+        "55c900",
+        "host-tests"
+      ],
+      "content": "2027-01-01 #288 S7 修飾 unit land 906b3b1e: v1046 §2.3 準拠で LookDown(8)/LookUp(11)=max(0,w8-w11)/max(0,w11-w8)、LookLeft(9)/LookRight(10)=max(0,w9-w10)/max(0,w10-w9)、HeadPitch/Roll/Yaw(14..16) skip、SquintLeft/Right(12/13) 通常。facegen_sidecar.cpp:493 付近、tests に実 TRI LookDown/LookUp、合成 LookLeft/Right、合成 Head* skip（旧実装で FAIL する陰性対照）、SquintLeft 通常適用を追加。host real-data ALL GREEN FaceGenSidecarTests 173/173（/tmp/opencode/host_288_s7c.log）、precheck OK、verifier 初回 REJECT（実 TRI に Head* が無く skip テストが空）→合成 TRI 化→APPROVE。証跡 docs/evidence/288/s7_modifiers_unit.md。外部重み供給は未実装のため実機/emulator 表示変化なし、実機受入未確認。"
+    },
+    {
+      "id": "opencode-chargen-255-d5-d6-4-0-20270101",
+      "timestamp": "2026-12-31T18:38:50Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "255",
+        "364",
+        "chargen",
+        "4-0",
+        "d5",
+        "d6",
+        "race-sex-panel",
+        "emulator"
+      ],
+      "content": "2027-01-01 #255 4-0/D5/D6 land f24a4a9a（#364 v1044 準拠）。4-0: Renderer::onTouchEvent の DOWN で NAME_INPUT_ID(10) を widget 無しで press 記録、UP action==1 かつ nameRect 内で handleClick(10)（inactive tap=arm+clear、armed re-tap=disarm 保持）、CANCEL/外で clear。D5: handleDone の確認文を selectedRaceName 主語 + 実文字列「Are you sure you want to be a/an <Race>?」（冠詞は race 先頭 aeiouAEIOU）に変更。D6: RaceSexPanel::disarmNameForClick() に disarm+on_name_write_ を集約し handleClick/cycleRaceFromTap/stepToggleFromTap 全経路で dispatch 前に書込、Renderer::setChargenUi で Player.name 配線。host ALL GREEN（D5/D6 pin /tmp/opencode/host_255_remain3.log）、precheck OK、verifier 初回 REJECT（cycler 経路書込漏れ）→修正→APPROVE。emulator-5554: before APK 95a3db1c / after 28eea075（x86_64 単一 ABI）で confirm が「a Player?」→「Are you sure you want to be an Argonian?」、名前欄タップで IME 開 + Tester_ 入力（CharacterNameBridge: Character name input opened）、証跡 docs/evidence/255/。D8（追加RE）/D9・D10・D11（裁定待ち）は残り。"
     }
   ],
   "metadata": {
-    "totalEntries": 1190,
+    "totalEntries": 1192,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-31T16:12:58Z",
-    "entry_count": 1190,
-    "last_updated": "2026-12-31T16:12:58Z"
+    "lastUpdated": "2026-12-31T18:38:50Z",
+    "entry_count": 1192,
+    "last_updated": "2026-12-31T18:38:50Z"
   },
-  "last_updated": "2026-12-31T16:12:58Z"
+  "last_updated": "2026-12-31T18:38:50Z"
 }
