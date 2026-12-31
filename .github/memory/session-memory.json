@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T13:41:17Z",
+  "lastUpdated": "2026-12-31T16:12:58Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17665,15 +17665,48 @@
         "v623"
       ],
       "content": "#26 承認適用: docs/RE_EXE_REPORT.md の Menu vtable ラベルを v623 §0/§2 に基づき訂正 (branch 26-menu-vtable-labels commit 0e6ed06, +31/-25)。§28.2 [3]=HandleClick / [11]=Update 相当(Unk_0B) / [12]=HandleKeyboardInput(基底既定 FUN_006fe080、RaceSexMenu 0x5C3DD0)。§28.3 表ヘッダ、§28.5 GenericMenu/HUDMainMenu/DialogMenu/RaceSexMenu/ClassMenu のラベル、§29.2/29.3/29.4/29.5 の [3]/[11] 見出し、SleepWaitMenu slot[3] 記述 2 箇所 (5574/8390 周辺) を訂正。RaceSexMenu の構築は非仮想 builder FUN_005ca010、FUN_005cc200 はクリックハンドラと明記。precheck OK、CI Android 52970650462 / Real-data 52970661129 success。tsumugi #26 done (v8)。"
+    },
+    {
+      "id": "opencode-284-save-restore-20270101",
+      "timestamp": "2026-12-31T16:12:58Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "284",
+        "T1",
+        "ESS",
+        "ACBS",
+        "save",
+        "restore",
+        "changeFlags",
+        "v1053"
+      ],
+      "content": "#284 T1 v1053 (branch 284-t1-canon commit 8b46b9d, tmp/re/v1053_player_base_save_restore.md 6 claims + docs/evidence/esm_diff/ACBS_SAVE_RESTORE.md). セーブロード FUN_00465860 に Player[+0x1C] 再設定なし、末尾 FUN_00464440(1) は byte[0xB33398]+4==0 分岐 0x464689 → 0x464778 で Player スキップ、起動 0x40680E の FormID 7 TESNPC* 保持。FormID 7 ACBS level 復元は changeFlags bit 0x10 (Base Data) 経由のみ: FUN_00467CA0 が 0x467D5F test bl,0x10 で 16B ACBS を TESActorBaseData+4 へ memcpy、FUN_00467AF0 が対称保存、FUN_00467270 が level 書込後に bit 0x10 を立てる。実 .ess 検体 (md5 fc32efaeb90d26141d3dc4a325ac10e7、5,527件) の FormID 7 は offset 0x25660/changeFlags 0x10000228 (bit0x10=0) で level 1 のまま、NPC_ 1679 件は 0x21C (bit0x10あり)、例 0x34E71 tail[8:24] に ACBS level=10。CI Android 52990405051 / Real-data 52990410399 success。tsumugi #284 v15。"
+    },
+    {
+      "id": "opencode-227-ui-draw-order-20270101",
+      "timestamp": "2026-12-31T16:12:58Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "227",
+        "UI",
+        "draw order",
+        "camera",
+        "near",
+        "far",
+        "v1054"
+      ],
+      "content": "#227 v1054 (branch 227-residual-canon commit 648d341, tmp/re/v1054_ui_draw_order_z_camera.md 8 claims). 0x57F170 は 3DMenu→UI タイル木 (LoadingMenu 特例/0x5903E0)→Interface 2D camera→movie overlay 0x410810→Interface 2D シーン 0x70E0A0 の順、World 0xB3339C は描画しない。0x40FA20 は movie overlay 専用 2D quad pass (ZENABLE=0/ZWRITE=0/ALPHATEST=0xF/ALPHABLEND=0)、メニュー UI から呼ばれない。0x772CD0 は汎用 key-value 挿入で SetRenderState ではない (v1052 訂正)。0x590420→0x58DBD0→0x590330→0x58DA00→0x58D1C0→0x6AA320 で Menus Root (+0x68) の +0x34 側先頭へ挿入、0x58FBA0 は +0x34→node+0 深さ優先 (同一親は後着優先)。0x57E7C0 は投影行列ビルダではなく Cursor translate クランプ + 0xFAB*-0.008 + MenuManager+0x20..0x34 スカラ + 0x707370 のみ (v596 訂正)。Interface 2D camera は near=10.0/far=20480.0/FOV 75° (0x411160、0x70C190)。CI Android 52992539612 / Real-data 52992545287 success。tsumugi #227 v28。"
     }
   ],
   "metadata": {
-    "totalEntries": 1188,
+    "totalEntries": 1190,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-31T13:41:17Z",
-    "entry_count": 1188,
-    "last_updated": "2026-12-31T13:41:17Z"
+    "lastUpdated": "2026-12-31T16:12:58Z",
+    "entry_count": 1190,
+    "last_updated": "2026-12-31T16:12:58Z"
   },
-  "last_updated": "2026-12-31T13:41:17Z"
+  "last_updated": "2026-12-31T16:12:58Z"
 }

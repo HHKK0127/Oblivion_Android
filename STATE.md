@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (59) — #284 v1053 セーブ復元 ACBS・#227 v1054 UI 描画順/camera
+
+- **裁定**: `#284 T1` はセーブロード `FUN_00465860` が `Player[+0x1C]` を再設定せず起動時の FormID 7 `TESNPC*` を保持（`FUN_00464440(1)` は `byte[0xB33398]+4==0` 分岐で `0x464778` Player スキップ）。FormID 7 ACBS level 復元は changeFlags bit 0x10（Base Data）経由のみで、`FUN_00467CA0` が 16B ACBS を `TESActorBaseData+4` へ memcpy、`FUN_00467AF0` が対称保存、`FUN_00467270` が level 書込後に bit 0x10 を立てる。実 .ess 検体（Level 1、5,527 件）の FormID 7 は changeFlags `0x10000228`（bit 0x10=0）で level 1 のまま、NPC_ 1679 件は `0x21C`（bit 0x10 あり）。`#227` は `0x57F170` の順序（3DMenu→UI タイル木→Interface 2D camera→movie overlay→Interface 2D シーン、World は描画せず）、`0x40FA20` が movie overlay 専用 2D quad pass、Menu root 挿入 `0x6AA320` と `0x58FBA0` の +0x34→node+0 深さ優先（後着優先）、`0x57E7C0` が投影行列ビルダではなく Cursor/MenuManager スカラ更新（v596 訂正）、Interface 2D camera near=10.0/far=20480.0/FOV 75° を確定。
+- **反映**: `#284` branch `284-t1-canon` commit `8b46b9d`（`tmp/re/v1053_player_base_save_restore.md` 6 claims + `docs/evidence/esm_diff/ACBS_SAVE_RESTORE.md`）。`#227` branch `227-residual-canon` commit `648d341`（`tmp/re/v1054_ui_draw_order_z_camera.md` 8 claims）。tsumugi note 追加: `#284` v15、`#227` v28。
+- **検証**: 両 branch で `gen_data_tsv.py` / `gen_claims_jsonl.py` / `test_code_ref_audit.py --write-audit` 後に `test_data_tsv` / `test_precheck_v2` / `test_precheck_frontmatter` / `test_claims_jsonl` / `precheck` すべて ALL PASS。CI: `284-t1-canon` Android `52990405051` success / Real-data `52990410399` success、`227-residual-canon` Android `52992539612` success / Real-data `52992545287` success。
+- **未確認**: `#284` はレベルアップ後実セーブでの bit 0x10 観測、同一プロセスで古いセーブ読込時のメモリ既存値残存、`byte[0xB33398]+4` 非0書込不在（部分確定）、CREA change 実例0件。`#227` は最終 projection matrix 式/clip z、UI 実 D3D ステート、World と UI の最終順序、複数メニュー attach 順。各 branch は未マージ。
+- **次**: 未マージ branch の merge/PR 承認待ち。
+
 ## 2026-12-31 (58) — #26 Menu vtable slot ラベル訂正（承認適用）
 
 - **裁定**: 人間承認を受け、`#26` の `docs/RE_EXE_REPORT.md` 誤ラベルを v623 §0/§2 に基づき訂正。Menu vtable slot 3=`HandleClick`、slot 11=`Update 相当（Unk_0B）`、slot 12=`HandleKeyboardInput`（旧記述の `[3] init` / `[11] handler` / `[12] 共通処理` は誤り）。RaceSexMenu の構築は非仮想 builder `FUN_005ca010`、`FUN_005cc200` はクリックハンドラ。
