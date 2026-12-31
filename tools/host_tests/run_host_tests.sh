@@ -561,6 +561,12 @@ python3 scripts/check_evidence_env.py
 python3 scripts/test_check_evidence_env.py
 echo "::endgroup::" >&2
 
+# Workflow helper controls (CI watcher / worktree preparation; temp fixtures only).
+echo "::group::Workflow helper controls" >&2
+python3 scripts/test_ci_watch.py
+python3 scripts/test_worktree_prepare.py
+echo "::endgroup::" >&2
+
 # T-7: verify original EXE / ESM / dump md5 against scripts/data/original_artifacts.tsv.
 # Missing real data is INCONCLUSIVE only with OBLIVION_ALLOW_NO_REAL_DATA=1
 # (Ruling 22); an existing file with a mismatched md5 is always FAIL.
