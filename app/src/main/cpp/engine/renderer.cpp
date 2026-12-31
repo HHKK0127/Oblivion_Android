@@ -9624,6 +9624,11 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                         raceSexPanel->stepToggleFromTap(id, pane_x, pane_w);
                     }
                     raceSexPanel->applyLayout();
+                } else if (id == RaceSexPanel::NAME_INPUT_ID) {
+                    // #255 4-0 (v1044 §1): race_name (id 10) is armed by the
+                    // UP click, not DOWN, and has no registered widget. Keep its
+                    // press id so the UP handler below can dispatch handleClick(10).
+                    chargenPressedId = id;
                 } else if (id >= 0) {
                     // #225: the original fires its menu click (clicked = 0xfe1)
                     // on the mouse-UP edge (FUN_004031E0 mode=2; v701), so a tab
@@ -9657,6 +9662,15 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                     raceSexPanel->handleClick(chargenPressedId);
                 }
                 chargenPressedButton = nullptr;
+                chargenPressedId = -1;
+            } else if (action == 1 &&
+                       chargenPressedId == RaceSexPanel::NAME_INPUT_ID &&
+                       raceSexPanel->hitTestScreen(x, y) ==
+                           RaceSexPanel::NAME_INPUT_ID) {
+                // #255 4-0: released inside race_name -> UP click arms/disarms.
+                raceSexPanel->handleClick(RaceSexPanel::NAME_INPUT_ID);
+                chargenPressedId = -1;
+            } else if (chargenPressedId == RaceSexPanel::NAME_INPUT_ID) {
                 chargenPressedId = -1;
             }
             raceSexPanel->endScrollDrag();
@@ -10959,6 +10973,14 @@ void Renderer::setChargenUi(ChargenUi ui) {
                 // land in the world with the joystick and the combat buttons still
                 // hidden (only Legacy's onConfirm reached it) (#161).
                 startGame();
+            });
+            // #255 D6 (v769/v990): while race_name is armed, the original
+            // writes the field to the player's name (0x5CC272 -> 0x5C30C0)
+            // before id dispatch/validation.
+            raceSexPanel->setOnNameWrite([this](const std::string& name) {
+                if (playerController && playerController->getPlayer()) {
+                    playerController->getPlayer()->name = name;
+                }
             });
             // #288 LT-3a S2: slider changes are supplied on the panel's
             // per-frame update tick through to the FaceGen input state.

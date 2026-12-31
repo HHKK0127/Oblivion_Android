@@ -492,7 +492,7 @@ bool RaceSexPanel::handleClick(int arg1) {
     // tap deactivates without clearing; while it is disarmed the branch runs
     // 0x5C2730, which clears the editor before arming it.
     const bool was_name_active = name_input_active_;
-    setNameInputActive(false);
+    disarmNameForClick();
     if (arg1 == NAME_INPUT_ID) {
         // spec §10.1: 0x5CC8AE -> 0x5C2730 -> FUN_0057ff20(editor, "") clears
         // +0x18/+0x20, then FUN_0057dd90(editor, 1) arms with the cursor at the
@@ -904,11 +904,21 @@ void RaceSexPanel::cycleRace(int delta) {
     setSelectedRaceIndex(i);
 }
 
+void RaceSexPanel::disarmNameForClick() {
+    const bool was_active = name_input_active_;
+    setNameInputActive(false);
+    // #255 D6 / v769/v990: when the editor was active, 0x5CC200 disarms it and
+    // unconditionally writes the field to the player's name (0x5CC272 ->
+    // 0x5C30C0) before validating/dispatching the clicked id. Every click
+    // path that disarms race_name must go through here.
+    if (was_active && on_name_write_) on_name_write_(player_name_);
+}
+
 void RaceSexPanel::cycleRaceFromTap(float pane_local_x, float row_width) {
     // spec §10.1: the renderer routes the index cyclers here instead of
     // handleClick, so this must disarm race_name itself — the original disarms on
     // every click (FUN_005CC200 head).
-    setNameInputActive(false);
+    disarmNameForClick();
     // spec §10.4: the left half steps back, the right half steps forward.
     cycleRace(pane_local_x >= row_width * 0.5f ? +1 : -1);
 }
@@ -916,7 +926,7 @@ void RaceSexPanel::cycleRaceFromTap(float pane_local_x, float row_width) {
 void RaceSexPanel::stepToggleFromTap(int id, float pane_local_x, float row_width) {
     // spec §10.1: as with cycleRaceFromTap, the renderer bypasses handleClick for
     // the index cyclers, so disarm race_name here too.
-    setNameInputActive(false);
+    disarmNameForClick();
     // spec §10.9: the tapped half of the row steps the index; the ends wrap
     // (same <mod> as the race toggle, V-654-3).
     Element* e = find_element_mutable(id);
@@ -1136,8 +1146,12 @@ RaceSexPanel::DoneAction RaceSexPanel::handleDone() {
         return DoneAction::Notify;
     }
     if (on_confirm_) {
-        const std::string body =
-            std::string(articleFor(player_name_)) + " " + player_name_ + "?";
+        // #255 D5 / v1044 §2: the confirm prompt's subject is the selected
+        // race (0x5CCB26 -> race TESFullName), with the static strings
+        // "Are you sure you want to be a/an" and the "%s %s?" format.
+        const std::string& race_name = selectedRaceName();
+        const std::string body = std::string("Are you sure you want to be ") +
+                                 articleFor(race_name) + " " + race_name + "?";
         on_confirm_(body, [this](bool yes) {
             if (yes) commit();
         });

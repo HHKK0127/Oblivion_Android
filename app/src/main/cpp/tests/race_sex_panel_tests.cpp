@@ -1174,6 +1174,33 @@ bool RaceSexPanelTests::runAllTests() {
                    std::string(RaceSexPanel::articleFor("Martin")) == "a" &&
                    std::string(RaceSexPanel::articleFor("")) == "a");
 
+        // #255 D5 / v1044 §2: the confirm prompt's subject is the selected
+        // race and the wording is the canon static strings + "%s %s?".
+        {
+            RaceSexPanel p;
+            std::string body;
+            p.init();
+            p.setAvailableRaces({{0x100, "Argonian", "d"}, {0x101, "Breton", "d"}});
+            std::function<void(const std::string&, std::function<void(bool)>)> cb =
+                [&body](const std::string& b, std::function<void(bool)> done) {
+                    body = b;
+                    done(false);
+                };
+            p.setOnConfirm(cb);
+            p.setPlayerName("Martin");
+            p.setSelectedRaceIndex(0);
+            const auto argAction = p.handleDone();
+            const std::string argon = body;
+            p.setSelectedRaceIndex(1);
+            const auto bretonAction = p.handleDone();
+            record("done: confirm prompt uses race name with canon a/an wording",
+                   argAction == RaceSexPanel::DoneAction::Confirm &&
+                       argon == "Are you sure you want to be an Argonian?" &&
+                       bretonAction == RaceSexPanel::DoneAction::Confirm &&
+                       body == "Are you sure you want to be a Breton?",
+                   "argon='" + argon + "' breton='" + body + "'");
+        }
+
         // (g) race toggle: the ends wrap (V-654-3), no-op when unchanged.
         {
             RaceSexPanel p;
@@ -2356,6 +2383,42 @@ bool RaceSexPanelTests::runAllTests() {
         p.setVisible(false);
         record("hidden panel: isNameInputActive() false even when armed",
                !p.isNameInputActive());
+    }
+
+    // --- #255 D6 (v769/v990): armed name edit writes before id dispatch ---
+    {
+        RaceSexPanel p;
+        p.init();
+        p.setScreenSize(1280, 960);
+        p.setVisible(true);
+        std::vector<std::string> writes;
+        p.setOnNameWrite([&writes](const std::string& name) {
+            writes.push_back(name);
+        });
+        p.handleClick(RaceSexPanel::GENDER_TOGGLE_ID);  // inactive: no write
+        const size_t inactiveWrites = writes.size();
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);  // arm + clear
+        p.setPlayerName("Bendu Olo");
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);  // armed re-tap: disarm + write
+        record("name write: armed click writes before dispatch, inactive does not",
+               inactiveWrites == 0 && writes.size() == 1 &&
+                   writes[0] == "Bendu Olo" && !p.isNameInputActive(),
+               "inactive=" + std::to_string(inactiveWrites) +
+                   " writes=" + std::to_string(writes.size()) +
+                   (writes.empty() ? "" : " last=" + writes[0]));
+        // The index cyclers bypass handleClick, but they are still clicks at
+        // the FUN_005CC200 head: disarm + write must happen there too.
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        p.setPlayerName("Race Olo");
+        p.cycleRaceFromTap(0.0f, 100.0f);
+        p.handleClick(RaceSexPanel::NAME_INPUT_ID);
+        p.setPlayerName("Eyes Olo");
+        p.stepToggleFromTap(RaceSexPanel::EYES_TOGGLE_ID, 0.0f, 100.0f);
+        record("name write: cycler paths disarming race_name also write",
+               writes.size() == 3 && writes[1] == "Race Olo" &&
+                   writes[2] == "Eyes Olo" && !p.isNameInputActive(),
+               "writes=" + std::to_string(writes.size()) +
+                   (writes.size() > 2 ? " last=" + writes[2] : ""));
     }
 
     // --- #181: the name width clamp (spec §10.1) ---

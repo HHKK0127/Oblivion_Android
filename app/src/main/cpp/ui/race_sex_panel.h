@@ -415,6 +415,12 @@ public:
         on_confirm_ = std::move(cb);
     }
     void setOnCommit(std::function<void()> cb) { on_commit_ = std::move(cb); }
+    // #255 D6 (v769/v990, 0x5CC272 -> 0x5C30C0): fired when race_name was
+    // armed and a click arrives, before id dispatch/validation. The owner
+    // writes the field into Player.name.
+    void setOnNameWrite(std::function<void(const std::string&)> cb) {
+        on_name_write_ = std::move(cb);
+    }
 
     // --- Geometry (spec §9) ---
     // Units are the menu's own pixels on the 1280x960 UI canvas; the panel
@@ -705,6 +711,9 @@ private:
     // Arms/disarms the race_name edit and repaints the label, which carries the
     // caret (the original refreshes race_name right after 0x57dd90).
     void setNameInputActive(bool active);
+    // #255 D6: shared click-head disarm that first writes an armed field to
+    // the owner (0x5CC263 disarm + 0x5CC272 -> 0x5C30C0 write).
+    void disarmNameForClick();
     // The player's current name, the baseline for the "unchanged" check.
     std::string current_name_;
     // V-631-1b: the Gender toggle's value (false = Male, true = Female). Seeded
@@ -722,6 +731,7 @@ private:
     std::function<void(const std::string&)> on_notify_;
     std::function<void(const std::string&, std::function<void(bool)>)> on_confirm_;
     std::function<void()> on_commit_;
+    std::function<void(const std::string&)> on_name_write_;
 
     // Random / Reset state (spec §10.7): the MSVC LCG seed and the per-button
     // "dialog already shown" flags (the original's [0xB3B4C8]/[0xB3B4C9]).
