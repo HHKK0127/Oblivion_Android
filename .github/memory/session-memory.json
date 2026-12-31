@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T11:50:54Z",
+  "lastUpdated": "2026-12-31T13:41:17Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17648,15 +17648,32 @@
         "approval"
       ],
       "content": "#258/#4/#26/#43 静的調査 (2026-12-29, reports /tmp/opencode/analysis/*, repo 未編集)。#258: 3本は 10.2.0.0 (0x0A020000)、base 8032+SI 1438=9470 で 0x0A000200=0、base 10.1.0.x 90件は bhk/bhkTransformShape 0。既修正 block.rs:1443 等、longrun_state.md:257,259,260,263 と docs/todo.md 残存、fixture 追加/記録/close は裁定待ち。 #4: 根拠完備は (4) drawGenericBackground 枠厚 44 device px→44*s のみ。他は kind 別既定 (TileText=117/59/33, TileRect alpha0, TileImage alpha255)・kLabelColor 一元化・UIButton 既定塗り・alpha 一行適用で裁定待ち。 #26: docs/RE_EXE_REPORT.md:2921/2923/2924/2939/3040-3042/3123 は v623 で即適用可、2977 は列ヘッダではなく RaceSexMenu 行。 #43: v296 は 400 行で行番号多数ずれ、現在行 A1=12283/A2=12545/A3=12259/A4=12749直後/B1=544直後/B2=1083直後/D1=310直後、TODO.md は削除済み、次 bak381〜。"
+    },
+    {
+      "id": "opencode-26-menu-vtable-labels-20261231",
+      "timestamp": "2026-12-31T13:41:17Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "26",
+        "docs",
+        "vtable",
+        "Menu",
+        "HandleClick",
+        "Update",
+        "HandleKeyboardInput",
+        "v623"
+      ],
+      "content": "#26 承認適用: docs/RE_EXE_REPORT.md の Menu vtable ラベルを v623 §0/§2 に基づき訂正 (branch 26-menu-vtable-labels commit 0e6ed06, +31/-25)。§28.2 [3]=HandleClick / [11]=Update 相当(Unk_0B) / [12]=HandleKeyboardInput(基底既定 FUN_006fe080、RaceSexMenu 0x5C3DD0)。§28.3 表ヘッダ、§28.5 GenericMenu/HUDMainMenu/DialogMenu/RaceSexMenu/ClassMenu のラベル、§29.2/29.3/29.4/29.5 の [3]/[11] 見出し、SleepWaitMenu slot[3] 記述 2 箇所 (5574/8390 周辺) を訂正。RaceSexMenu の構築は非仮想 builder FUN_005ca010、FUN_005cc200 はクリックハンドラと明記。precheck OK、CI Android 52970650462 / Real-data 52970661129 success。tsumugi #26 done (v8)。"
     }
   ],
   "metadata": {
-    "totalEntries": 1187,
+    "totalEntries": 1188,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-31T11:50:54Z",
-    "entry_count": 1187,
-    "last_updated": "2026-12-31T11:50:54Z"
+    "lastUpdated": "2026-12-31T13:41:17Z",
+    "entry_count": 1188,
+    "last_updated": "2026-12-31T13:41:17Z"
   },
-  "last_updated": "2026-12-31T11:50:54Z"
+  "last_updated": "2026-12-31T13:41:17Z"
 }

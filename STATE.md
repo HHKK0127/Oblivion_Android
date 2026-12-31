@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2026-12-31 (58) — #26 Menu vtable slot ラベル訂正（承認適用）
+
+- **裁定**: 人間承認を受け、`#26` の `docs/RE_EXE_REPORT.md` 誤ラベルを v623 §0/§2 に基づき訂正。Menu vtable slot 3=`HandleClick`、slot 11=`Update 相当（Unk_0B）`、slot 12=`HandleKeyboardInput`（旧記述の `[3] init` / `[11] handler` / `[12] 共通処理` は誤り）。RaceSexMenu の構築は非仮想 builder `FUN_005ca010`、`FUN_005cc200` はクリックハンドラ。
+- **反映**: branch `26-menu-vtable-labels` commit `0e6ed06`（`docs/RE_EXE_REPORT.md` のみ +31/-25）。§28.2 slot 表、§28.3 表ヘッダ、§28.5 GenericMenu/HUDMainMenu/DialogMenu/RaceSexMenu/ClassMenu、§29.2〜29.5 見出し（[3]/[11]）、SleepWaitMenu の slot[3] 記述 2 箇所を訂正。tsumugi `#26` note 追記 (v6) 後 `complete_task` で done (v8、commit `0e6ed06`)。
+- **検証**: `precheck.py docs/RE_EXE_REPORT.md` OK、`git diff --check` OK。CI: Android CI `52970650462` success、Real-data gates `52970661129` success（head `0e6ed06`）。
+- **未確認**: `§29` の各関数のゲーム的意味名の完全同定は元の詳細逆コンパイル記述を維持（ラベルのみ更新）。`#29` 等の `RE_EXE_REPORT` 以外の docs に同種の slot 表記が残るかは未走査。
+- **次**: 未マージ branch の承認待ち。
+
 ## 2026-12-31 (57) — 静的解析 #227 TileText 正典 v1047/v1049/v1050/v1052・#284 T1 v1048/v1051・re-probe ツール・#40 差分ドラフト
 
 - **裁定**: `#227` は v1047 に続き残点 R1〜R8・R10 を v1049/v1050/v1052 で確定。`P+0x2c` は layout node+0x0c のページ数コピー（v758 の `P+0x0C` 説を訂正）、`<font>` 未指定は `[singleton-4]` OOB、plain 送りは `0x573F10` の 3 項式（`0x575FD4` 2 項は折返し幅計測）、font `+0x14` writer は `0x586BF4`/`0x586C2C`、色式は `R/G/B/A /255`（v781 訂正）、clicked `[esi+0x98]` は `Tile*`（v799 訂正）、`0x707370` は NiNode 更新ラッパ、`P+0x34`→`TileText+0x50`、UI 描画は子配列 index 順、id90 globals は 8B key/display 文字列ペア、`0x57E7C0` は frame loop 内 state 2/5 で毎反復、factory `0x405` は名前登録のみ残存。`#284 T1` は `FUN_004677f0` のレベル規則（flags bit7 gate→PC加算→calcMin→calcMax→下限1、0=無効）と `Player[+0x1C]=TESNPC*`（FormID 7、ACBS level=1）、setter `0x40680E`/`0x5284FF`、level-up `FUN_0066C3E0` と `SetLevel` `0x1133` が `FUN_00467270` で書くことを確定。ACBS 実データは NPC_ 2482 / CREA 914 で既存 docs と全数一致、bit7=1 は NPC_ 1568 / CREA 284。`#40` は `0x51` が帯内・全 `.text` の `cmp al,imm8` で 0 件（根拠なし）、`ess_file_load`/`ess_file_obj_load` はメニュー XML 系関数の誤称と確定し、docs 差分 A〜H をドラフト化（未適用）。`#258`/`#4`/`#26`/`#43` は監査完了で人間裁定・承認待ち。
