@@ -93,7 +93,7 @@ claims:
   - {target: -, status: hypothesis, text: "4. **[残] descriptor `+0xC`（m_numImplementedInterfaces）の live 読手最終確認**（低）: 既知消費17系で未検出（write-only 傾向）。`FUN_0090E860` の `cmp [ebp+0xC]` は別構造体（serializer 系、+0x48/+0x50 を持つ）と判明済みで、残るはフィールドを持つ hkClass 本体を this とする全関数の機械走査。"}
   - {target: -, status: hypothesis, text: "5. **[残] ノード2-5 のレジストリ命名**（低）: out=`0xBA94E8`（vt 0xAA28A4, 8B, 読手2件）/ `0xBA950C`（vt 0xAA2A0C, 0x1C＋0x7D0 バッファ, 読手30件）/ `0xBA9510`・`0xBA9514`（vt 0xAA2BD0, 読手各2件）。'__data__' 無関係は確認済み（本タスク範囲外の未命名）。"}
   - {target: -, status: hypothesis, text: "6. **[訂正記録]** v240 §2A-2・§4-6 の「`FUN_0040D4D0+0x165C` → `FUN_00406360`」および「`FUN_00942170+0x37C` → `FUN_00940D60`」は本 md §5(c)・§6(c) で訂正。後続バッチでの GT/ledger 反映は本タスクの禁止範囲のため未実施。"}
-値表: claims.tsv#16554-16638, targets.tsv
+値表: claims.tsv#16562-16646, targets.tsv
 
 # v243_process_havok_residuals7.md — process/Havok 残点第7束（V-236-7）
 

@@ -134,7 +134,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **外部資料の扱い**: 一次資料は Havok 5.1.0r1 公開ソース（`sigmaco/havok-v5.1.0r1-b2007.09.19`、BUILD #20070919）のヘッダ。**5.1 の記述を 4.0 へ外挿していない**（version 差を明記）。"}
   - {target: -, status: hypothesis, text: "- **本バッチ出力**（`%TEMP%\\opencode\\`）: `v249_r1_out.txt`（globals/dispatchers/owner）、`v249_r2_out.txt`（wrapper/node4-5 反復）、`v249_r3_out.txt`（vt 帯・slot 表・静的スロット表）、`v249_r4_out.txt`（ctor/init 探索）、`v249_r5_out.txt`（vt 帯構造・小関数）、`v249_r6_out.txt`（owner band 全断・refs）、`v249_r7_out.txt`（静的登録列）、`v249_r8_out.txt`（list head・create 関数）、`v249_r9_out.txt`（walker 本体）、`v249_r10_out.txt`（9 ノード全数）、`v249_r11_out.txt`（ノード/定数/walker）、`v249_r12_out.txt`（`'snap'` descriptor・0x68F970）、`v249_r13_out.txt`（node2 vt・header writer・0x942D70）、`v249_const_out.txt`（定数センサス）"}
   - {target: -, status: hypothesis, text: "2. **v245 §5(3) / v247 §4 の「`0x68F970` = purecall 系」**: 実体は **`ret 4` の空スタブ**（`v249_r12_out.txt` (e)）。「purecall」ではなく「空仮想関数」と表記するのが正確（§2）。"}
-値表: claims.tsv#17256-17381, targets.tsv
+値表: claims.tsv#17264-17389, targets.tsv
 
 # v249_process_havok_residuals10.md — process/Havok 残点第10束（V-247-10）
 

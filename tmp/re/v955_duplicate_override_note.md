@@ -12,7 +12,7 @@ split: none
 claims:
   - {target: -, status: hypothesis, text: "- **Q11 DDS（DXT1/3/5）**: `copilot_archive/dds_decode_probe.py`（**7,434 B**）＋ `s73_bsa_dds_tel.md` ＋ 拡張テーブル `0xB25380`（NIF/KF/DDS/WAV＝v180 L123、GT §規則により引用前に probe 要）。"}
   - {target: -, status: hypothesis, text: "- `probe_harness.py selftest` → **4/4 PASS**（着手時実行・`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl`）。"}
-値表: claims.tsv#49604-49605, targets.tsv
+値表: claims.tsv#49612-49613, targets.tsv
 
 # v955_duplicate_override_note.md — V170 重複起動と上書き事故の記録＋Q9-Q12 出典マップ（新規ファイル）
 

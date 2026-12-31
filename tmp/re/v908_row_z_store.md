@@ -22,7 +22,7 @@ claims:
   - {target: -, status: hypothesis, text: "573f6a fld [ecx+0x34] ; glyph +0x34 = 縦オフセット（実 .fnt の f[13]）"}
   - {target: -, status: hypothesis, text: "573fb0..573fb6 fld [ecx+0x34] + [edx+0x8] - [ecx+0x28] ; v1.z、+0x28 = インク高（f[10]）"}
   - {target: -, status: hypothesis, text: "'A' ink w=27 h(+0x28)=27 lsb=0 rsb=-1 vert(+0x34)=21"}
-値表: claims.tsv#46291-46304, targets.tsv
+値表: claims.tsv#46299-46312, targets.tsv
 
 # v908 — 行 z の store（acc か acc + 35 か）と .fnt の縦メトリクス
 

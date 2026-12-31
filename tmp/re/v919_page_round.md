@@ -67,7 +67,7 @@ claims:
   - {target: 0x000228F1, status: hypothesis, text: "0x000228F1: image line accBefore=0.0 pageBreakBefore=0 logicalStart=1"}
   - {target: 0x00022DB0, status: hypothesis, text: "0x00022DB0: (scroll, flags=1) lines=6 pages=1（1024 画像、book 判定なし）"}
   - {target: 0x3AA3, status: hypothesis, text: "- 0x3AA3 は 2 枚目画像の行で `pageBreakBefore=1`、0x228F1 は画像の前の行で"}
-値表: claims.tsv#46893-46951, targets.tsv
+値表: claims.tsv#46901-46959, targets.tsv
 
 # v919 — ページ数の丸め（#261.002.002, Lane J）
 

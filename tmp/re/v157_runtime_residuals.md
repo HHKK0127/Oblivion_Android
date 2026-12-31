@@ -261,7 +261,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 23 | cond 呼出し引数 | 4 push + add esp,0x10 / impl 経由 4 push | 両経路実測 | OK |"}
   - {target: -, status: hypothesis, text: "| 24 | wrapper ret / 呼出し数 | ret 0x20 / ret 0xC | 0x51790E / 0x517A28、call 4 件/1 件 | OK |"}
   - {target: -, status: hypothesis, text: "**内部整合の総括**: 上記 25 検証項目すべて OK。既存 §9 の 15 項目とも矛盾なし（矛盾する §1.1 の注釈・§3.3/3.4・§4.2・§9 の 0x517A3C のみ本節で訂正）。"}
-値表: claims.tsv#8952-9204, targets.tsv
+値表: claims.tsv#8960-9212, targets.tsv
 
 # V157: opcode 実行時残点束（executor arg8/arg9・Begin ペイロード・%変数バイト列・+0x24 消費者・flagA・R1 arg 再利用・0x50D020 ループ）
 

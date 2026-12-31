@@ -21,7 +21,7 @@ claims:
   - {target: -, status: hypothesis, text: "### 残点5 — fAlpha 既定値訂正（0x00000000 → 0.5f / 0x3F000000）の適用 【未解消・適用待ち】"}
   - {target: -, status: hypothesis, text: "- **再調査を要する（実質 RE 残点）: 1 件** — 残点3 の対象範囲（`0xA1B480` 帯全数）"}
   - {target: -, status: hypothesis, text: "- needle 一覧（すべて `tmp/re/v2[6-8]*.md`、v264/v275 は補助参照）: `0xA1B480|0xB07CFC` → 5 件（v264 L134/136/160・v275 L13/53）／`fAlpha` → 0／`registries` → 0／`ShockBolt|Xenon|Absorb|閾値` → 8 件（全件ロック強度系）／`Controls` → 7 件（全件 UIMenu id ルータ系）／`0xA1B480`（tmp/re 全体）→ v223 L185/191/203 と台帳 row219・.bak 群のみ"}
-値表: claims.tsv#21269-21281, targets.tsv
+値表: claims.tsv#21277-21289, targets.tsv
 
 # v293 — V219 残点6件の後続ラウンド照合（クローズ可否判定）（2026-11-05）
 

@@ -44,7 +44,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl。着手時・完了時の 2 回確認）。"}
   - {target: -, status: hypothesis, text: "- 内部整合: 統合 CSV 再計算 **61/61 PASS** / ヘッダ完全再走査 **11/11 PASS** / V86 集合 **対称差 0** / A 節 214 の L3 収録 **214/214**・L4 **213/214**（欠落 1 は interior-4 の `0x990D10` のみ）/ V140-66 収録 **55/66**（欠落 11 = 保留 6 + 確定 5、拒否理由 8+3 を全件実測）/ I1–I10 の台帳 0/10・pad 10/10・V86 節 10/10 / 1,132 列挙 **1,132 = 767 + 365 = 1,132 行**。"}
   - {target: -, status: hypothesis, text: "| S4 | **V159: 第 7 入力源（V96/V140 E8 直接列挙）の層化 L7** | 中 | 統合表に未収録の 11 件（確定 5: `0x98347E` `0x983DC3` `0x983DDB` `0x988837` `0x99C8B1` / 保留 6 = V144 対象）を `L7=V96E8` 列として CSV に追加し、31,905 → 31,916 へ。全 11 件は `call_targets.json` で E8 ターゲット実測済み。V144/V152 と論点共有 |"}
-値表: claims.tsv#8841-8876, targets.tsv
+値表: claims.tsv#8849-8884, targets.tsv
 
 # V155: ラベル/台帳の 6 層統合住所テーブル（VA キー 1 本）
 
