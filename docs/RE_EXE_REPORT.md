@@ -2918,12 +2918,14 @@ CRT は PE の DLL import ではなく静的リンクされている [確定]。
 | [0] | デストラクタ | クラス固有、基底破棄呼出→`operator delete` |
 | [1] | スカラ削除デストラクタ | 同上＋`param_2 & 1` 分岐 |
 | [2] | 共通スタブ | ほぼ常に `FUN_0060cf60`（no-op/非対応既定） |
-| [3] | 初期化 / コンストラクト | クラス固有（tile 構築・イベント登録） |
+| [3] | HandleClick | クリックハンドラ（`buttonID`, `clickedTile`）。例: RaceSexMenu `FUN_005cc200` |
 | [6][7] | 共通処理 | `FUN_00890b90` |
-| [11] | メニュー固有ハンドラ | 未実装既定は `FUN_0060d0a0` |
-| [12] | 共通処理 | `FUN_006fe080` |
+| [11] | Update 相当（Unk_0B） | メニュー固有の更新処理。未実装既定は `FUN_0060d0a0`（例: RaceSexMenu `FUN_005ce570`） |
+| [12] | HandleKeyboardInput | キーボード入力ハンドラ。基底既定 `FUN_006fe080`（例: RaceSexMenu `FUN_005c3dd0`） |
 | [13] | 共通デストラクタ系 | クラス固有の小関数 |
 | [14] | 共通処理 | `FUN_00725da0`（一部はメニュー固有 15 番以降に拡張） |
+
+※ スロット 3/11/12 の意味名は xOBSE `GameMenus.h` の Menu vtable と `tmp/re/v623_user_handleclick_xmlids_nametable_ruling.md` §0/§2 による。旧記述の「[3] init」「[11] handler」は誤り。
 
 **共通関数（複数メニューで共有）**: `FUN_0060cf60`（既定スタブ）/
 `FUN_0060d0a0`（既定ハンドラ）/ `FUN_006fe080` / `FUN_00890b90` /
@@ -2936,7 +2938,7 @@ MSVC スカラデストラクタの定型。例: 基底 `Menu::FUN_005853f0`。
 
 ### 28.3 実メニュー vtable 一覧（ベースアドレス / スロット数 / 主要スロット関数）
 
-| # | クラス名 | ベース | slots | [0] dtor | [3] init | [11] handler |
+| # | クラス名 | ベース | slots | [0] dtor | [3] HandleClick | [11] Update 相当 |
 |---|---|---|---|---|---|---|
 | 1 | Menu（基底） | 00a696dc | 15 | FUN_005853f0 | FUN_0060cf60 | FUN_0060d0a0 |
 | 2 | ControlsMenu | 00a69ff4 | 19 | FUN_00587520 | FUN_0059c5e0 | FUN_0059bd80 |
@@ -3016,7 +3018,7 @@ slots>15 のメニューは、[15] 以降に固有の追加仮想関数（リス
 - **基底 Menu**: `FUN_005853f0`（デストラクタ）。スロット [0]..[14] のうち大半が
   既定スタブ `FUN_0060cf60` で、実質的にイベントディスパッチ基盤のみを持つ。
 - **GenericMenu**: [0]=`FUN_005a3ce0`（デストラクタ: `func_0x005a3c60` 呼出）、
-  [3]=`FUN_005a3d80`（初期化）、[13]=`FUN_005a3cd0`。§23.5 の設定項目ハンドラ
+  [3]=`FUN_005a3d80`（HandleClick）、[13]=`FUN_005a3cd0`。§23.5 の設定項目ハンドラ
   `FUN_005a3ff0` は ID `0xfae..0xfc2`（21 個）の設定スライダー/トグルを構築し、
   `func_0x00588bd0(設定ID)` で各設定値を読み、グローバル配列 `0xb3b2e0` に格納、
   `uRam00b3b2d8=*(param_1+0x34)` / `iRam00b3b2dc=param_2` を更新する。
@@ -3030,18 +3032,20 @@ slots>15 のメニューは、[15] 以降に固有の追加仮想関数（リス
 - **FUN_00579970**: メニュー `0xfa8` 系の更新処理。グローバル
   `iRam00b3a6d8` / `piRam00b3a6dc` で前回値を保持し、vtable
   `[0xc]`/`[0x10]`/`[0x14]`（set 系）を呼び出す。
-- **HUDMainMenu**: [0]=`FUN_005a6ae0`、[1]=`FUN_005a55f0`、[3]=`FUN_005a68c0`、
-  [8]=`FUN_005a6940`、[11]=`FUN_005a6de0`、[13]=`FUN_005a6840`。
-  HUD 常駐メニュー（体力/魔力/コンパス等）の更新系。
+- **HUDMainMenu**: [0]=`FUN_005a6ae0`、[1]=`FUN_005a55f0`、[3]=`FUN_005a68c0`
+  （HandleClick）、[8]=`FUN_005a6940`、[11]=`FUN_005a6de0`（Update 相当）、
+  [13]=`FUN_005a6840`。HUD 常駐メニュー（体力/魔力/コンパス等）のクリック処理と更新系。
 - **DialogMenu**: [0]=`FUN_0059e660`、[1]=`FUN_0059d8f0`、[2]=`FUN_0059da30`
-  （PersuasionMenu の [2] と共有）、[3]=`FUN_0059f010`、[4]=`FUN_0059db70`、
-  [5]=`FUN_0059dca0`、[11]=`FUN_0059f640`。
+  （PersuasionMenu の [2] と共有）、[3]=`FUN_0059f010`（HandleClick）、
+  [4]=`FUN_0059db70`、[5]=`FUN_0059dca0`、[11]=`FUN_0059f640`（Update 相当）。
 - **RaceSexMenu（chargen）**: [0]=`FUN_005c4e20`、[2]=`FUN_005c2790`、
-  [3]=`FUN_005cc200`（大規模キャラクタ生成初期化）、[10]=`FUN_005c2870`、
-  [11]=`FUN_005ce570`、[12]=`FUN_005c3dd0`。新規ゲーム開始（§21）時に
-  人種・性別・外見の選択 UI を構築する。
-- **ClassMenu**: [0]=`FUN_00596fc0`、[3]=`FUN_00596fe0`、[11]=`FUN_005976b0`、
-  [13]=`FUN_00596ce0`、[14]=`FUN_00596980`。chargen のクラス選択。
+  [3]=`FUN_005cc200`（HandleClick。buttonID を tile の user0 と比較して分岐）、
+  [10]=`FUN_005c2870`、[11]=`FUN_005ce570`（Update 相当）、
+  [12]=`FUN_005c3dd0`（HandleKeyboardInput）。新規ゲーム開始（§21）時の
+  人種・性別・外見の選択 UI の構築は非仮想 builder `FUN_005ca010` が行う。
+- **ClassMenu**: [0]=`FUN_00596fc0`、[3]=`FUN_00596fe0`（HandleClick）、
+  [11]=`FUN_005976b0`（Update 相当）、[13]=`FUN_00596ce0`、[14]=`FUN_00596980`。
+  chargen のクラス選択。
 
 ### 28.6 Android 移植向けメモ
 
@@ -3075,12 +3079,12 @@ slots>15 のメニューは、[15] 以降に固有の追加仮想関数（リス
 
 ### 29.2 HUDMainMenu
 
-- **[3] init `FUN_005a68c0`**: `func_0x00589b70(0x3ec)`（メニュー 0x3ec の取得）→
+- **[3] HandleClick `FUN_005a68c0`**: `func_0x00589b70(0x3ec)`（メニュー 0x3ec の取得）→
   `func_0x005898f0` → `func_0x00589390(0xfb1)` → `func_0x00588bd0()` の値が
   `_UNK_00a2faa8` と一致するとき、スタック上のスロット値 9/10/0xb/0xc に応じて
   `FUN_005a5e80` / `005a5ef0` / `005a5f60` / `005a5fd0` を呼び分ける。
   HUD 常駐要素のサブ初期化（体力/魔力/コンパス等の個別スロット）。
-- **[11] handler `FUN_005a6de0`**: HUD の毎フレーム更新（重量級）。
+- **[11] Update 相当 `FUN_005a6de0`**: HUD の毎フレーム更新（重量級）。
   `func_0x006ecc80`（HUD 有効判定）後、`this+0x54`/`+0x4c`/`+0x44`（サブ要素）の
   有無で分岐し、`*piRam00b333c4`（PlayerCharacter vtable）の `+0x174`/`+0x1e0`/
   `+0x198`/`+0x19d` を呼んで座標・向き・名前を取得。取得値は
@@ -3094,7 +3098,7 @@ slots>15 のメニューは、[15] 以降に固有の追加仮想関数（リス
 
 ### 29.3 DialogMenu
 
-- **[3] init `FUN_0059f010(int* this, int id)`**: ボタン ID `id` ごとに分岐。
+- **[3] HandleClick `FUN_0059f010(int* this, int id)`**: ボタン ID `id` ごとに分岐。
   - `id > 99`（数値入力・テキスト文字列 ID）: `func_0x00588c10(0xfde)` で
     テキストボックス取得、`func_0x0058ceb0(0xfa1, 1.0)`、`func_0x006b8660`
     （IME/文字入力状態）を処理。`func_0x006b8650` の結果から `this+0x22` と
@@ -3110,7 +3114,7 @@ slots>15 のメニューは、[15] 以降に固有の追加仮想関数（リス
     `func_0x005d9590`（0x10）を呼ぶ。
   - `id == 3` / `10`: `func_0x0057de50(2)`、`this[0x19] = 0`。
   → 「説得・賄賂・盗む・呪文・アイテム」等の各アクション ID ハンドラ。
-- **[11] handler `FUN_0059f640(int this)`**: 戻り値はメニュー ID。
+- **[11] Update 相当 `FUN_0059f640(int this)`**: 戻り値はメニュー ID。
   `func_0x00578fe0()`（現在メニュー ID）が `0x3f1`/`0x3f0`/`0x40d`/`0x404`/`0x40b`/
   `0x419`（ダイアログ系・コンソール系）のいずれかなら処理をスキップ。
   `cRam00b3b298` フラグで `func_0x006b7220`/`func_0x006b7190`（テキスト入力の
@@ -3120,18 +3124,20 @@ slots>15 のメニューは、[15] 以降に固有の追加仮想関数（リス
 
 ### 29.4 RaceSexMenu（chargen）
 
-- **[3] init `FUN_005cc200(int this, int id)`**: 1586 行の大規模初期化。
-  スタック上に多数の一時 UI/リスト項目オブジェクト（`apuStack_338` 等）を構築。
+- **[3] HandleClick `FUN_005cc200(int this, int id)`**: 1586 行の大規模クリックハンドラ（init ではない）。
+  buttonID (`id`) を tile の user0 (`0xFAE`) と比較して分岐する。スタック上に
+  一時 UI/リスト項目オブジェクト（`apuStack_338` 等）を構築する。
   - `func_0x00419b10`（93 回）＝リスト/配列への追加、`func_0x00588bd0`（71 回）
     ＝ゲーム設定値の読み出し、`func_0x005c3440`（28 回）/`func_0x005c3110`（24 回）
     ＝ RaceSex 固有のヘルパ（人種・顔・髪・目の項目生成）。
   - `func_0x0058ceb0(id, value)` で UI 要素値を設定、`func_0x00579c10`（4 回）
     で選択確定メッセージを生成。
-  → 新規ゲーム開始（§21）時の**人種・性別・外見・髪型・目の選択 UI を構築**する。
+  → 新規ゲーム開始（§21）時の人種・性別・外見・髪型・目の選択 UI の構築は
+  非仮想 builder `FUN_005ca010` が行う（本関数はクリック処理）。
 
 ### 29.5 ClassMenu（chargen）
 
-- **[11] handler `FUN_005976b0(int* this)`**: `func_0x00578fe0()` が `0x41b`
+- **[11] Update 相当 `FUN_005976b0(int* this)`**: `func_0x00578fe0()` が `0x41b`
   （ClassMenu のメニュー ID）と等しいとき `cRam00b3b274 = 1` を立てて戻る。
   それ以外では `cRam00b3b274` が立っていれば選択インデックス `this[0x16]` を
   増減し、`switch(this[0x16])` で分岐する。
@@ -5571,7 +5577,7 @@ audio_menu.xml の行順は master, voice, effect, foot, music。`FUN_006ad030` 
   `if (DAT_00b13208 != '\0' && *piVar4 != 0)` かつ距離 <= 2×基準で
   `FUN_0057acc0(*piVar4, param_1[0x88], 0, DAT_00a30634)` を実行（字幕発行）。
   `param_1[0x87]` は字幕残時間。
-- **rest/wait の消費者は `FUN_005D6A80`**（SleepWaitMenu vtable `0x00a6d7c4` スロット[3] 更新ハンドラ。
+- **rest/wait の消費者は `FUN_005D6A80`**（SleepWaitMenu vtable `0x00a6d7c4` スロット[3] HandleClick ハンドラ。
   Ghidra は本関数を未認識のため DisasmRange で生命令を取得した）。
 
 ```
@@ -8387,7 +8393,7 @@ FUN_00465130(esi, "autosave", 0, 0);
 - **travel**: `0x004B7D69`（セル遷移処理の末尾）
   `if ([0xB13230] && [0xB13228] && <travel flag> && <cell changed>) [0xB33B00+0x18] |= 0x8000;`
   = `bSaveOnInteriorExteriorSwitch` と `bSaveOnTravel` の**両方**が真のときのみ遅延オートセーブ要求を立てる。
-- **rest / wait**: `0x005D6A80`（SleepWaitMenu 更新ハンドラ、vtable `0x00A6D7C4` スロット[3]）
+- **rest / wait**: `0x005D6A80`（SleepWaitMenu [3] HandleClick ハンドラ、vtable `0x00A6D7C4`）
   `AL=[esi+0x4C]; if ((AL && [0xB13218]) || [0xB13220]) FUN_00466B70([0xB33B00]);`
   rest 分岐 = 0x5D6AB0 / wait 分岐 = 0x5D6ABD。
 - **FUN_0066F420**（移動系, 691 insn）先頭: `mov eax,[esi]; call [eax+0x25C]; if (false) goto 0x66FD74; if ([0xB13228]) FUN_00466B70(...)`
