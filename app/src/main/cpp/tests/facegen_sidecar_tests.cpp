@@ -1251,6 +1251,31 @@ bool FaceGenSidecarTests::runAllTests() {
                            std::to_string(statOut[728][1]) + "," +
                            std::to_string(statOut[728][2]));
             }
+            // #288 S7 (v1046 §2.3): LookDown(8)/LookUp(11) use max(0, diff).
+            {
+                facegen::FaceGenAnimationWeights combo;
+                combo.modifier[8] = 0.6f;   // LookDown
+                combo.modifier[11] = 0.2f;  // LookUp -> LookDown effective 0.4
+                std::vector<std::array<float, 3>> comboOut;
+                facegen::FaceGenAnimationWeights direct;
+                direct.modifier[8] = 0.4f;
+                std::vector<std::array<float, 3>> directOut;
+                facegen::FaceGenAnimationWeights onlyDown;
+                onlyDown.modifier[8] = 0.6f;
+                std::vector<std::array<float, 3>> onlyDownOut;
+                const bool ok =
+                    facegen::applyTriMorphs(tri, combo, base, comboOut) &&
+                    facegen::applyTriMorphs(tri, direct, base, directOut) &&
+                    facegen::applyTriMorphs(tri, onlyDown, base, onlyDownOut);
+                record("S7 look diff: LookDown 0.6 - LookUp 0.2 == LookDown 0.4",
+                       ok && comboOut == directOut && comboOut != onlyDownOut,
+                       "changed=" +
+                           std::to_string(comboOut != base) +
+                           " directEq=" + std::to_string(comboOut == directOut) +
+                           " differsFromDirect06=" +
+                           std::to_string(comboOut != onlyDownOut));
+            }
+
             weights = facegen::FaceGenAnimationWeights{};
             weights.phoneme[0] = 1.0f;  // Aah
             std::vector<std::array<float, 3>> phonemeOut;
@@ -1767,6 +1792,65 @@ bool FaceGenSidecarTests::runAllTests() {
             }
         }
 
+    }
+
+    // #288 S7 (v1046 §2.3): LookLeft(9)/LookRight(10) synthetic TRI. Old
+    // additive behavior gives 0.2*left + 0.6*right; the 54F5E0 split gives
+    // max(0, w10 - w9) = 0.4 on LookRight only.
+    {
+        facegen::TriData synth;
+        synth.vertexCount = 2;
+        synth.vertices.assign(2, {0.0f, 0.0f, 0.0f});
+        facegen::TriMorphDifference left;
+        left.label = "LookLeft";
+        left.deltas = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}};
+        synth.differences.push_back(left);
+        facegen::TriMorphDifference right;
+        right.label = "LookRight";
+        right.deltas = {{2.0f, 0.0f, 0.0f}, {0.0f, 2.0f, 0.0f}};
+        synth.differences.push_back(right);
+        // HeadPitch/Roll/Yaw exist in the synthetic TRI so the skip test has a
+        // real delta to suppress (Imperial TRI has no such Md/Ms labels).
+        for (const char* label : {"HeadPitch", "HeadRoll", "HeadYaw"}) {
+            facegen::TriMorphDifference head;
+            head.label = label;
+            head.deltas = {{3.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 0.0f}};
+            synth.differences.push_back(head);
+        }
+        // SquintLeft(12) is not split/skipped: it stays a normal modifier.
+        facegen::TriMorphDifference squint;
+        squint.label = "SquintLeft";
+        squint.deltas = {{0.5f, 0.0f, 0.0f}, {0.0f, 0.5f, 0.0f}};
+        synth.differences.push_back(squint);
+        synth.morphDifferenceCount = static_cast<uint32_t>(synth.differences.size());
+        facegen::FaceGenAnimationWeights combo;
+        combo.modifier[9] = 0.2f;   // LookLeft
+        combo.modifier[10] = 0.6f;  // LookRight -> effective 0.4
+        std::vector<std::array<float, 3>> base(2, {0.0f, 0.0f, 0.0f});
+        std::vector<std::array<float, 3>> out;
+        const bool ok = facegen::applyTriMorphs(synth, combo, base, out);
+        record("S7 look diff: LookLeft 0.2 - LookRight 0.6 == LookRight 0.4",
+               ok && out.size() == 2 && near(out[0][0], 0.8f, 1e-5f) &&
+                   near(out[0][1], 0.0f, 1e-5f) && near(out[1][1], 0.8f, 1e-5f),
+               ok && out.size() == 2
+                   ? std::to_string(out[0][0]) + "," +
+                         std::to_string(out[1][1])
+                   : std::string("apply failed"));
+        facegen::FaceGenAnimationWeights head;
+        head.modifier[14] = 1.0f;
+        head.modifier[15] = 1.0f;
+        head.modifier[16] = 1.0f;
+        std::vector<std::array<float, 3>> headOut;
+        record("S7 modifier head pitch/roll/yaw skipped",
+               facegen::applyTriMorphs(synth, head, base, headOut) &&
+                   headOut == base);
+        facegen::FaceGenAnimationWeights squintWeights;
+        squintWeights.modifier[12] = 1.0f;
+        std::vector<std::array<float, 3>> squintOut;
+        record("S7 modifier SquintLeft 12 still applies normally",
+               facegen::applyTriMorphs(synth, squintWeights, base, squintOut) &&
+                   squintOut.size() == 2 && near(squintOut[0][0], 0.5f, 1e-5f) &&
+                   near(squintOut[1][1], 0.5f, 1e-5f));
     }
 
     const auto t1 = std::chrono::high_resolution_clock::now();

@@ -487,7 +487,22 @@ bool applyTriMorphs(const TriData& tri,
                        outVertices)) {
         return false;
     }
-    if (!applyCategory(tri, weights.modifier, kModifierLabels, baseVertices,
+    // #288 S7 (v1046 §2.3, 0x54F5E0/0x55C900): the look pairs are split into
+    // max(0, difference) before applying, and HeadPitch/Roll/Yaw (14..16) are
+    // skipped by the 0x55C900 jump table.
+    std::array<float, 17> modifierWeights = weights.modifier;
+    const float lookDown = modifierWeights[8];
+    const float lookLeft = modifierWeights[9];
+    const float lookRight = modifierWeights[10];
+    const float lookUp = modifierWeights[11];
+    modifierWeights[8] = std::max(0.0f, lookDown - lookUp);    // LookDown
+    modifierWeights[11] = std::max(0.0f, lookUp - lookDown);   // LookUp
+    modifierWeights[9] = std::max(0.0f, lookLeft - lookRight); // LookLeft
+    modifierWeights[10] = std::max(0.0f, lookRight - lookLeft); // LookRight
+    modifierWeights[14] = 0.0f;  // HeadPitch
+    modifierWeights[15] = 0.0f;  // HeadRoll
+    modifierWeights[16] = 0.0f;  // HeadYaw
+    if (!applyCategory(tri, modifierWeights, kModifierLabels, baseVertices,
                        outVertices)) {
         return false;
     }
