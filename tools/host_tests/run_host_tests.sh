@@ -555,6 +555,11 @@ python3 scripts/gen_claims_jsonl.py --check
 python3 scripts/test_claims_jsonl.py
 echo "::endgroup::" >&2
 
+# Static RE probe helper controls (synthetic PE fixture; no real EXE required).
+echo "::group::RE probe controls" >&2
+python3 scripts/test_re_probe.py
+echo "::endgroup::" >&2
+
 # T-7: verify original EXE / ESM / dump md5 against scripts/data/original_artifacts.tsv.
 # Missing real data is INCONCLUSIVE only with OBLIVION_ALLOW_NO_REAL_DATA=1
 # (Ruling 22); an existing file with a mismatched md5 is always FAIL.
