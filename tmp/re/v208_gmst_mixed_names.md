@@ -40,7 +40,7 @@ claims:
   - {target: -, status: hypothesis, text: "1. **rel6 §6 / RE_EXE_REPORT §43 の訂正ドラフト**（GMST→INI レジストリノードへの再分類、「2,304+1」の撤回、「CALL 0x4000E0」誤記修正）— 本タスクは docs 編集禁止のため未着手。"}
   - {target: -, status: hypothesis, text: "2. `copilot_ini_registries.txt` の補遺候補: bLightAttenuation 12 件（実登録 node 0xB08138–0xB08190）+ wrapper 経由登録（fAlpha:Water 等）。走査パターンの改善提案（site-pattern ではなく node 参照 + call target で検出）。"}
   - {target: -, status: hypothesis, text: "4. GameSetting map 0xB35574 の実ランタイム内容（ESM 読込時の上書き後）と 2,304 static の対応は本タスク範囲外（s50 は static 登録表）。"}
-値表: claims.tsv#14199-14230, targets.tsv
+値表: claims.tsv#14205-14236, targets.tsv
 
 # V208: s50 GMST dump 網羅性の再走査 — 「`<設定名>:<セクション名>` 混在名」全数抽出と登録経路判定
 

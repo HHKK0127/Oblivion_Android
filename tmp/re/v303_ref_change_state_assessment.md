@@ -10,7 +10,7 @@ split: none
 claims:
   - {target: -, status: hypothesis, text: "header fields. The documented thresholds are `0x1c`, `0x2e`, `0x34`,"}
   - {target: -, status: hypothesis, text: "`0x37`, `0x38`, `0x51`, and `0x52`."}
-値表: claims.tsv#21502-21503, targets.tsv
+値表: claims.tsv#21508-21509, targets.tsv
 
 # REF change state `.ess` assessment
 

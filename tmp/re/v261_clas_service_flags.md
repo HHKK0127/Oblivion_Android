@@ -68,7 +68,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **b07**（TESClass vtable 0xA52C6C・TD/COL）、**b13**（二次 vtable: TESFullName/TESDescription/TESTexture disp）、**b14**（TESForm→TESForm TESClass スロット対応）、**b22 §4.3**（GetIsClassDefault の 0x662750/FormType==5 照合）、**v236/v237**（ReadRecord 一般形・DATA 生コピー）、**v185/v189**（opcodetable）、**v259**（TD+8 inline 名）。"}
   - {target: -, status: hypothesis, text: "- `tmp/re/v261_funclassext.txt`（TESClass 関数群 0x51BE70-0x51C680 disasm）"}
   - {target: -, status: hypothesis, text: "- 仕様参照の出典: UESP TES4 CLAS ページ検索スニペット（DATA=48/52 バイト）のみ取得。本文裏取りは HTTP 503 で**未完了**＝EXE 実測 0x34 上限のみが確定。TES4 NPC_ ACBS=0x10 は EXE 実測（0x528378 push 0x10）で確定、gold フィールド名のみ未裏取り。OpenTES4/xOBSE/COEF は参照せず。"}
-値表: claims.tsv#18749-18808, targets.tsv
+値表: claims.tsv#18755-18814, targets.tsv
 
 # V261: CLAS（TESClass）サービスフラグ表と原版商人判定経路（TODO 257・依頼3）
 

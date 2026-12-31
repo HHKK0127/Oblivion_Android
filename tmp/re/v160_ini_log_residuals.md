@@ -166,7 +166,7 @@ claims:
   - {target: -, status: hypothesis, text: "- R9: レンジ内 call 8 + 直後 2 = 10、スランク 0xA232E0 + 0xA23550..5F0（CS 2 + Setting 10）、CSV 非一致 11/11"}
   - {target: -, status: hypothesis, text: "| v158 §3-7（[0xB34D8C] 1 件） | 一致 | **1 件で一致** |"}
   - {target: -, status: hypothesis, text: "| v091 §1.2 の obj+0x114 4 行 | 一致 | **4/4 一致**（0xB07BEC 全ゼロ = 「RTTI 無し」行含む） |"}
-値表: claims.tsv#9561-9718, targets.tsv
+値表: claims.tsv#9567-9724, targets.tsv
 
 # V160: INI/Setting/Log 残点束の解明（Oblivion.exe v1.2.0416 Steam）
 

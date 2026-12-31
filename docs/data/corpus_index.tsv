@@ -97,6 +97,7 @@ v1042	tmp/re/v1042_settings_copy_null_ruling.md	確定	v1042 — #42 Settings/Co
 v1043	tmp/re/v1043_combat_magic_formula_audit.md	確定	v1043 — #245 戦闘・魔法・アーマー・疲労の計算式突合（UESP 一次資料 × EXE 実装 × ESM 実値）	none		2026-12-25
 v1048	tmp/re/v1048_acbs_calcminmax_level_ruling.md	確定	v1048 — #284/T1 ACBS calcMin/calcMax と PC Level Offset のレベル解決規則（FUN_004677f0）	none		2026-12-30
 v1051	tmp/re/v1051_player_base_level_identity.md	確定	v1051 — #284/T1 Player[+0x1C] は TESNPC*（FormID 7）で ACBS level 初期値 1、setter は起動 0x40680E と NPC_ ローダ 0x5284FF の 2 件	none		2026-12-31
+v1053	tmp/re/v1053_player_base_save_restore.md	確定	v1053 — #284/T1 セーブロードの Player[+0x1C] 保持と FormID 7 ACBS level 復元（changeFlags bit 0x10）	none		2027-01-01
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26

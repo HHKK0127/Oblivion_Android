@@ -69,7 +69,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `0x646717` の関数 0x646600 の上位呼び出し（ドロップ/取出し UI のどこか）は未特定。"}
   - {target: -, status: hypothesis, text: "- port 修正（別チケット・実装レーン）: `decodeBook` を `flags=DATA[0]`, `teaches=DATA[1]`（0xFF=none）, `value=u32@2`, `weight=f32@6` に直し、skill book 判定を `teaches != 0xFF` にする。`+4` 読みと `flags&1` 判定を削除。"}
   - {target: -, status: hypothesis, text: "- `docs/gotchas.md` 候補: 「TES4 BOOK の DATA は 10 B（Flags u8 / Teaches s8 / Value u32 / Weight f32）。エンジンは +0x88 に先頭 2 B だけを取る。+4 は Value 上位 + Weight 下位」。"}
-値表: claims.tsv#44668-44728, targets.tsv
+値表: claims.tsv#44674-44734, targets.tsv
 
 # v881 レーン AH — BOOK DATA フラグ全ビット調査（read-only）
 
