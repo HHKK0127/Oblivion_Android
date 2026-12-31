@@ -42,7 +42,7 @@ claims:
   - {target: -, status: hypothesis, text: "| §4 Q12 国勢調査 | 16 | DOOR 501 / door refs 6,949 / XTEL 4,397（len28 100%・相互リンク 4,396）/ XTEL 28B レイアウト byte 確認 / 0x66EAF0・0x6AB160 フロー確定 |"}
   - {target: -, status: hypothesis, text: "| R-ii | Misc.bsa のヘッダが s73 サンプル（folders 8 / flags 0x0）と s76 census（folders 10 / flags 0x703）で**不一致**（fileCount 115 は一致）。別インストールの同名 BSA と推定だが未突合 | 低 | 次回 BSA アクセス時の突合（本タスクでは再読禁止で保留） |"}
   - {target: -, status: hypothesis, text: "| R-v | Q9 の s76 Remaining（GOTY .cab 内 BSA 版検証 / zlib windowBits・level 実測 / 0x42F567 multi-BSA 登録ポリシー）、Q12 の XTEL[20] 0x80000000 意味・0x4D40D0 完全 disasm・FT 到着ロジック完全化 — いずれも本体/深掘り前提で既存のまま | 低 | 既存タスク（TODO R5 は v104 拒否確定により対象外化可） |"}
-値表: claims.tsv#11356-11388, targets.tsv
+値表: claims.tsv#11365-11397, targets.tsv
 
 # v182a_asset_integration.md — 束B: アセット形式統合（Q9–Q12 統合）
 

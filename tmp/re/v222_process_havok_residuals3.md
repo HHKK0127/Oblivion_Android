@@ -142,7 +142,7 @@ claims:
   - {target: -, status: hypothesis, text: "- [0xB3BCF0] 相当（経過実秒）は、毎フレーム Δt(実秒) を加算し、待機1時間ステップで `3600/TimeScale`（＝1ゲーム時間の実秒）を加算する二経路設計を再現。"}
   - {target: -, status: hypothesis, text: "- ahkWorld は作成時に allow-all フィルタ（+0x78）を内蔵する。移植版ではフィルタを差替可能インターフェイス（4 フィルタの集約）として保持すること。"}
   - {target: -, status: hypothesis, text: "- 補助コンテナ（0x154、アドオン記録16個）は process ヒエラルキーとは**別物**として分離実装。Player の第2コンテナは Show1stPerson フラグ（Player byte +0x588）で選択。"}
-値表: claims.tsv#14898-15031, targets.tsv
+値表: claims.tsv#14907-15040, targets.tsv
 
 # v222_process_havok_residuals3.md — process/Havok 残点第3束（V-217-1..7 ＋ v204 継続1件）
 

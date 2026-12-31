@@ -102,7 +102,7 @@ claims:
   - {target: -, status: hypothesis, text: "8. `FUN_006600D0` 本体（`flag ? [this+0x5C8] : [this+0x104]`）と caller 38 件の比較パターンが整合。"}
   - {target: -, status: hypothesis, text: "9. 12B エントリ構造（`FUN_00484420` 構築 / `FUN_00484470`+`0x4526E0` 破棄）が asm と decompiled（v200 §2-4(3)）で一致。"}
   - {target: -, status: hypothesis, text: "10. `FUN_00582160` のシングルトン（`0xB3A6E0`/size 0x134/ctor 0x5802B0）と `FUN_005821F0` caller 3 件の `FUN_00582160(0,1)` パターンが一致。"}
-値表: claims.tsv#14070-14163, targets.tsv
+値表: claims.tsv#14079-14172, targets.tsv
 
 # v204_process_residuals2.md — V187 process 細部束 残留7件（V204 サブ分析）
 

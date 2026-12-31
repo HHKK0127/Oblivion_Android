@@ -83,7 +83,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）。"}
   - {target: -, status: hypothesis, text: "- 内部整合（一致した項目のみ列挙、13 件）: ①ヘッダ 21,232 = v127/GT ②台帳 21,597 = GT ③Cat-3 JSON 10,476・tail 6,874 = v156 §0 ④巨大帯 json_starts vs 公式 entries: 832/832・2,294/2,294・1,450/1,450・140/140（664/668 は 4 件差のみ） ⑤capstone E8 137,421 sites = cache 137,421、`call 0x446CB0`=347・`0x4FB5F0`=22 = GT ⑥v092 表 renderer 98 行/gap 50・state 67 行/gap 54 = v092 記載と一致 ⑦vtable 1,715 / slots 29,063 = GT、COL 不一致 0 ⑧`.?AV` 1,529 + `.?AU` 18 = 1,547 = GT TypeDescriptor 1,547 ⑨tail E8/E9 = 17 = v156 §1-5 の 17 ⑩tail 台帳 3,802 = v156 §2-1 ⑪vtable-slot 参照 28 ⊂ data 参照（28/28 一致） ⑫XCU 先頭 267 の台帳 45 = v156 §1-4 ⑬data-only 帯域別合計 6,633 = 全体センサスの code-edge=0 6,633。"}
   - {target: -, status: hypothesis, text: "移植時は tail 帯域を「リンカ生成の間接起動物」としてコード化せず、**(a) .CRT$XCU 相当の静的初期化配列を起動時に順に呼ぶラムダ群**（NiRTTI/Havok 登録・GameSetting 設定・グローバル構築）、**(b) MSVC EH funclet は try/catch 言語構造へ直列化**、**(c) `__purecall` 相当は未実装仮想関数の到達時に abort** と再表現するのが素直である。gap50/54 と t1 の未ラベル 28 件は実体を持つ実関数（getter・GetType スタブ・共有 what）なので、vtable スロット表（vtable_index.tsv）を移植側のインターフェース定義の一次資料として使う価値が高い。RTTI 名簿（.data 0xB02008–0xB329F0、1,547 件）はクラス階層の検証に使えるが、v137 の 0xB01A08 は使わず 0xB02008 から数えること。"}
-値表: claims.tsv#8885-8959, targets.tsv
+値表: claims.tsv#8894-8968, targets.tsv
 
 # V156: tail 帯域（0x980000+）Cat-3 の正体と Ghidra 欠落理由
 

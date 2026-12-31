@@ -34,7 +34,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **出所フラグ**（`IniSource` = `kFromFile 0x01 / kFromEngine 0x02 / kFromBoth 0x03`）: **84/84 が `kFromFile`**（`v210_flags.txt`）。移植側は既に「同梱ファイル由来」と正しく分類している。"}
   - {target: -, status: hypothesis, text: "| Archive の `SMaster*FileName`（BSA ファイル名7件中6件）等は、移植が実運用値として補った系統 | **7件中6件の数え方は正しい**（移植の BSA 系7件 = `sArchiveList` ＋ `SMaster*` 6件、うち port-only は6件）。ただしそれは「実運用値の補完」ではなく**同梱ファイル由来**（値は `Oblivion - Meshes.bsa` 等で完全一致）。RE 側は単一キー `sArchiveList`（カンマ連結, node 0xB04458）で保持しており、移植は `sArchiveList`(kFromBoth) と `SMaster*`×6(kFromFile) を**両方**保持している |"}
   - {target: -, status: hypothesis, text: "| `%TEMP%\\opencode\\v210_controls_fn.txt`（0x404400 曲出関数） | 6,299 B |"}
-値表: claims.tsv#14335-14360, targets.tsv
+値表: claims.tsv#14344-14369, targets.tsv
 
 # V210: 移植のみ84キーの出所特定（rel1 §5-2 の追跡）
 

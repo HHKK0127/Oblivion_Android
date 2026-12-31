@@ -120,7 +120,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 浮動小数点定数: 0xA2FF44 = **2048.0f**、0xA65258 = 16384.0f、0xA31C80 = 10.0f"}
   - {target: -, status: hypothesis, text: "- L204225-204350 FUN_0050ff70（svs 実装、call なし確認）／L204354 が次のヘッダ = FUN_00510480（**0x510150・0x5101E0 のヘッダ欠落**）"}
   - {target: -, status: hypothesis, text: "- L757098+ FUN_0084abc0（`puVar7 = F0; if (!(param_4[7]&0x80)) puVar7 = DC`）"}
-値表: claims.tsv#8026-8137, targets.tsv
+値表: claims.tsv#8035-8146, targets.tsv
 
 # V137: v080/§70.15(6) 残不明点 4 件の解明（Oblivion.exe v1.2.0416 Steam）
 

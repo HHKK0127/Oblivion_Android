@@ -224,7 +224,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 7 | `+0x11D` 代入全数 | 4 件（値 5 の書手 0 件） |"}
   - {target: -, status: hypothesis, text: "| 8 | `+0x11C` byte 書手 | **4 件以上**（`0x65698E` ロード復元を含む） |"}
   - {target: -, status: hypothesis, text: "| 10 | `push 0x53` 全走査 / `FUN_0041F7F0` callers | 16 サイト / **4 件** |"}
-値表: claims.tsv#13100-13314, targets.tsv
+値表: claims.tsv#13109-13323, targets.tsv
 
 # v193_subagent_supplement.md — opcode/GT slot 残点 第4束（サブエージェント分析補遺）
 

@@ -116,7 +116,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **VA 換算**: 全て `vc.va2off()` / `imm32_refs3()`（セクション個別 raw）／`e8_callers`（.text raw 起点 0x400C00）。v245 §8 の raw/VA 混同罠は非踏襲。§3 で「命令先頭 vs int3 後方 1 バイト」の教訓 1 件（0xA12340 系 4 ノードは命令先頭で imm 照合が必要だった）を §3 証拠 A に明記。"}
   - {target: -, status: hypothesis, text: "2. **v249 §2 証拠 C/裁定「0x34=52（整数）を含む 3 語組・表示既定値（頂点上限 52…）と推定」**: 3 語は **float `{FLT_EPSILON, FLT_MAX, HK_PI}`**（0x34000000=1.19209e-7）。整数 52 の読みは本バッチで置換（§4）。家系 hkDisplayGeometry/Shape の旁証は增强（9 名 enum 一致）。"}
   - {target: -, status: hypothesis, text: "3. **v249 §6-5 ドラフト 2「`0x68F970` = purecall ではなく空スタブ」を補完**: purecall は **`0x982D85`**（_purecall 本体確定 §6 証拠B・hkProcessHandler の連続 6 純粋仮想 slot と一致）。`0x68F970`（ret 4 共有空仮想）との**二種併存**が正しい記述。"}
-値表: claims.tsv#17529-17636, targets.tsv
+値表: claims.tsv#17538-17645, targets.tsv
 
 # v251_process_havok_residuals11.md — process/Havok 残点第11束（V-249-11）
 

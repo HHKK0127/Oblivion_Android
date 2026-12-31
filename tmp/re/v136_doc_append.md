@@ -49,7 +49,7 @@ claims:
   - {target: -, status: hypothesis, text: "| `v140_e8_66_finalization.md`（新規 66 件 = 確定 60 / 保留 6 / 除外 0、A 節 64 件 = A41/B15/C8、報告書改訂不要） | (4c) と数値体系 | **矛盾なし** — 本タスクで 66 件リストと I1–I10 の重複 **0/10** を機械照合（`0x40DF80` は A 節 pass 150 側）。v140 自身が「(2)(4b) は独立再検証と一致」と宣言 | **V140 突合行を追加**（整合の明示） |"}
   - {target: -, status: hypothesis, text: "| `v132_exception_dispatcher.md`（opcode table 533 行 / 第 2 センチネル opid `0x1171`） | §70.16 (4c) | **無関係（別トピック）・矛盾なし** — 同ファイルは全 361 行で「533 行」は opcode_table.json の行数を指す | 該当なし |"}
   - {target: -, status: hypothesis, text: "5. **書込後検証（差分の局所化）**: (a) bare LF == 0、(b) `(4c)` 出現 == 1、(c) 行数増分 == 挿入行数（挿入前 12,318+1 行相当から +N、N は実挿入行数）、(d) old/new バイト差分が「anchor 直前の挿入テキストのみ」であること（前半一致 + 差分 + 後半一致の 3 分割で照合）、(e) SHA256 が事前 `1B9E3DFF…40627` から意図どおり変化していること。"}
-値表: claims.tsv#7985-8025, targets.tsv
+値表: claims.tsv#7994-8034, targets.tsv
 
 # V136: 台帳追記提案の適用ドラフト（RE_EXE_REPORT §70.16 (4c) 追加 + func_list 追記行別紙）
 
