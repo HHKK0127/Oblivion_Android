@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-29T06:09:20Z",
+  "lastUpdated": "2026-12-31T11:50:54Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17565,15 +17565,98 @@
         "fix"
       ],
       "content": "#257 BSAFileExtractor (local untracked tools/BSAFileExtractor/bethesda-structs) の iter_files sticky file_struct 修正。file_struct をレコードごとに uncompressed から選び直し、archive_flags.files_compressed != bool(size & COMPRESSED_MASK) のときだけ compressed。修正前 SI 2695 件で zlib Error -3 (非圧縮 upperbody.obj/hand.obj/arms.obj が圧縮直後)、修正後 SI 3017/3017 抽出 (243M)・Misc 115/115・DLCFrostcrag 49/49・DLCOrrery 90/90・DLCHorseArmor 46/46。証跡 docs/evidence/257/bsa_iter_files_fix.md (branch 257-bsa-iter-files, commit 6bfa968)。tools/BSAFileExtractor は .gitignore:45 で未追跡のためリポジトリ差分なし。"
+    },
+    {
+      "id": "opencode-227-tiletext-residuals-20261231",
+      "timestamp": "2026-12-31T11:50:54Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "227",
+        "tiletext",
+        "re",
+        "canon",
+        "v1047",
+        "v1049",
+        "v1050",
+        "v1052"
+      ],
+      "content": "#227 TileText 残点 canon v1047/v1049/v1050/v1052 (227-tiletext-canon 46176f5c, 227-residual-canon 8e2a1e4c/476dc8b1/39fc662d). 確定: P+0x2c は layout node+0x0c のページ数 (v758 の P+0x0C を訂正)、<font> 未指定は [singleton-4] OOB、plain 送り 0x573F10 の3項 (0x575FD4 2項は折返し幅計測)、font+0x14 writer 0x586BF4/0x586C2C、色式 R/G/B/A 各/255 (v781 訂正)、clicked [esi+0x98]=Tile* (v799 訂正)、0x707370 は NiNode 更新ラッパ (slot+0x60=0x70A0D0→parent+0x94=0x709EC0)、P+0x34→TileText+0x50、UI 描画は子配列 index 順 (0x579CF0→0x57F170→0x58E870)、id90 globals は 8B key/display 文字列ペア (FormID ではない)、0x57E7C0 は frame loop state 2/5 で毎反復、factory 0x405 は名前登録のみ残存・他3件は欠番理由未確認。全 CI success。未確認: メニュー横断描画順/UI Z/near-far、実行時 user0、#137 実機。"
+    },
+    {
+      "id": "opencode-284-acbs-level-20261231",
+      "timestamp": "2026-12-31T11:50:54Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "284",
+        "esm",
+        "acbs",
+        "calcMin",
+        "calcMax",
+        "playerLevel",
+        "re",
+        "canon",
+        "v1048",
+        "v1051"
+      ],
+      "content": "#284 T1 ACBS level canon v1048/v1051 (branch 284-t1-canon commits 80170949/e678947d/a2e9dad8). FUN_004677f0: flags bit7=0 は raw level、bit7=1 は Player vt+0x170→[Player+0x1C]+0x32 s16 加算→calcMin→calcMax→下限1、calcMin/calcMax=0 は無効。Player[+0x1C] は TESNPC* (FormID 7、EDID Player、ACBS flags=0/level=1/calcMin=1)。setter は 0x40680E と NPC_ローダ末尾 0x5284FF のみ。level-up FUN_0066C3E0 と SetLevel 0x1133 は FUN_00467270 で ACBS level を書く (call 0x467270 は .text 3 件)。ACBS 実データ: NPC_ 2482 / CREA 914、bit7=1 NPC_1568/CREA284、bit7=0 かつ calcMin/Max 非0 NPC_352/CREA218、現行 resolveNpcLevel との不一致 P=0 で NPC_169/CREA58。docs/evidence/esm_diff/ACBS_CROSSTAB.md 追加。全 CI success。未確認: セーブロード復元、chargen 中 SetLevel、RTTI 未取得3件。"
+    },
+    {
+      "id": "opencode-re-probe-tool-20261231",
+      "timestamp": "2026-12-31T11:50:54Z",
+      "priority": "low",
+      "category": "reference",
+      "tags": [
+        "re",
+        "tool",
+        "scripts",
+        "re_probe",
+        "objdump",
+        "rtti"
+      ],
+      "content": "静解析補助ツール scripts/re_probe.py を追加 (branch re-probe-tool commit 876f3ef)。pe-info/bytes/str/rtti/find-ptr/disasm/xref サブコマンド、既定 PE /mnt/d/re/Oblivion.exe、objdump は OBLIVION_OBJDUMP または --objdump (既定 /tmp/opencode/objdump_text.txt)。scripts/test_re_probe.py は合成 PE フィクスチャで正負 11 件 ALL PASS、tools/host_tests/run_host_tests.sh に RE probe controls 登録。CI Android 52907106066 / Real-data 52907111857 success。"
+    },
+    {
+      "id": "opencode-40-docs-diff-draft-20261231",
+      "timestamp": "2026-12-31T11:50:54Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "40",
+        "docs",
+        "v303",
+        "v1024",
+        "ess",
+        "version",
+        "draft"
+      ],
+      "content": "#40 docs 差分ドラフト /tmp/opencode/analysis/40_docs_diff_draft.md (337 行、未適用)。0x51 は帯 0x440000..0x470000 の cmp [reg+0x7c],imm8 が 0 件・全 .text 境界検証済み cmp al,imm8 33 件にも 0 件で根拠なし (raw 4 候補は偽陽性)。ess_file_load 0x585410 はメニュー XML テンプレート名解決、ess_file_obj_load 0x58CF40 はメニュー XML パーサで .ess と無関係、.ess ヘッダは FUN_0045DBC0/FUN_0045D5F0。runtime version は offset12=0x00 1B/offset13=0x7D 1B/offset30 u32 (ess-parser lib.rs:23 の bytes12..15 u32 と不一致)。#40 は #47/#20 一括承認待ち、docs/RE_EXE_REPORT.md 差分 A〜H と任意 I/J を提示。"
+    },
+    {
+      "id": "opencode-static-notes-258-4-26-43-20261231",
+      "timestamp": "2026-12-31T11:50:54Z",
+      "priority": "medium",
+      "category": "reference",
+      "tags": [
+        "258",
+        "4",
+        "26",
+        "43",
+        "re",
+        "review",
+        "approval"
+      ],
+      "content": "#258/#4/#26/#43 静的調査 (2026-12-29, reports /tmp/opencode/analysis/*, repo 未編集)。#258: 3本は 10.2.0.0 (0x0A020000)、base 8032+SI 1438=9470 で 0x0A000200=0、base 10.1.0.x 90件は bhk/bhkTransformShape 0。既修正 block.rs:1443 等、longrun_state.md:257,259,260,263 と docs/todo.md 残存、fixture 追加/記録/close は裁定待ち。 #4: 根拠完備は (4) drawGenericBackground 枠厚 44 device px→44*s のみ。他は kind 別既定 (TileText=117/59/33, TileRect alpha0, TileImage alpha255)・kLabelColor 一元化・UIButton 既定塗り・alpha 一行適用で裁定待ち。 #26: docs/RE_EXE_REPORT.md:2921/2923/2924/2939/3040-3042/3123 は v623 で即適用可、2977 は列ヘッダではなく RaceSexMenu 行。 #43: v296 は 400 行で行番号多数ずれ、現在行 A1=12283/A2=12545/A3=12259/A4=12749直後/B1=544直後/B2=1083直後/D1=310直後、TODO.md は削除済み、次 bak381〜。"
     }
   ],
   "metadata": {
-    "totalEntries": 1182,
+    "totalEntries": 1187,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-29T06:09:20Z",
-    "entry_count": 1182,
-    "last_updated": "2026-12-29T06:09:20Z"
+    "lastUpdated": "2026-12-31T11:50:54Z",
+    "entry_count": 1187,
+    "last_updated": "2026-12-31T11:50:54Z"
   },
-  "last_updated": "2026-12-28T15:10:54Z"
+  "last_updated": "2026-12-31T11:50:54Z"
 }
