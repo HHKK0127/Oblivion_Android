@@ -482,7 +482,9 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
                                          float x, float y, float w, float h,
                                          int screenW, int screenH, float alpha) {
     const glm::vec4 white(1.0f, 1.0f, 1.0f, alpha);
-    const float solid = kGenericBorder;
+    // #004 Unit C / v681/v723/v767: _border_thickness = 44 is authored on the
+    // 1280x960 canvas, so the device thickness is 44 * canvasScale(screenW, screenH).
+    const float solid = kGenericBorder * canvasScale(screenW, screenH);
     const float solidU = kGenericSolidAxis / kGenericTileAxis;
     const float bottomV = kGenericBottomAxis / kGenericTileAxis;
     const float rightU = kGenericRightAxis / kGenericTileAxis;
