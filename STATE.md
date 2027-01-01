@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (65) — エミュレータ計測ルール v1.0・#355.1 旧値 invalid
+
+- **裁定**: `docs/evidence/_env/EMULATOR_RULES.md` v1.0（適用開始日 2027-01-01、adoption_commit `2af965db`）を制定。3 水準計測・変更量の直接測定・生データ保存・n/除外記録・run 定義 `(task, stage, scale_level, APK)`・軸省略規定・readiness gate 表・legacy 管理・機械検査を規定。`avd_config.ini` は現行 AVD 実値（x86_64 / 1920x1200 / 240dpi / RAM 4096 / `gpu.enabled=no` / `gpu.mode=auto`、config sha256 `d1dd99a2…`）と別キーの `launch_args`（`-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect`、`avd_launch_mismatch=yes`）。`#004` は s=1.25 / s=0.5 のみで s=1.0 なし・測定量は枠厚のみ・生原本 sha256 なしのため `legacy.tsv` に登録（`docs/evidence/004/`）。`#355.1` の既存値（title/Main/Hair 計測、および HUD の 1 run PSS）は v1.0 適用前のため **invalid**、再測対象。再測は #004/D10 修正の run に相乗りさせず、v1.0 ヘッダで独立実施（メモリは stage を使用し、scale_level は 1 水準固定の `省略軸` として撮影前に宣言）。
+- **実装**: branch `workflow-tools` commits `2af965db`（`EMULATOR_RULES.md` / `avd_config.ini` / `legacy.tsv` / `scripts/check_evidence_env.py` / `scripts/test_check_evidence_env.py` / `run_host_tests.sh` 配線 / `AGENTS.md` リンク）と `2fc97b15`（`adoption_commit` 固定）。`check_evidence_env.py` は固定 adoption_commit からの `git diff --diff-filter=AM` を対象に、README ヘッダ（APK before/after md5・AVD 名・avd_config_sha256）、PNG ファイル名の色数/解像度、s=1.0 の欠落/単独 WARN、RAW_MANIFEST 不在 FAIL、legacy 除外（adoption 時の既存ファイルのみ、legacy 配下の新規は検査）を検査する。陰性対照は `scripts/test_check_evidence_env.py` でホストスイートに登録（9 ケース ALL PASS）。
+- **検証**: `test_check_evidence_env.py` / `test_ci_watch.py` / `test_worktree_prepare.py` ALL PASS、`precheck.py` OK。CI: `workflow-tools` の `2fc97b15` を実行中（Android CI `53138337949` / Real-data gates `53138342042`）。
+- **未確認**: `#355.1` の v1.0 再測は未実施。`#004` のエッジ uMax 3 水準再測（D10 修正と同一 run）は未実施。CI shallow clone では固定 adoption_commit が履歴に無い場合 SKIP するため、CI で強制するには `fetch-depth: 0` の設定変更（要承認）が必要。
+- **次**: `workflow-tools` の CI 緑を確認し merge 承認待ち。`#355.1` と `#004` uMax は v1.0 ヘッダで再計測。
+
 ## 2027-01-01 (64) — #241 D10 エッジ UV canvas 単位修正・#261 1b review 修正
 
 - **裁定**: `#004` Unit C の `solid=44*s` 化後も `drawGenericBackground` の length 軸 UV は `w_device/texW` のままで、canon の `width_canvas/filewidth` に対し `s` 倍ずれていた（v745a/v755）。`w/h` を `canvasScale` で canvas 単位へ戻してから `sliceAxisUV` に渡す。corner の `solidU`/`bottomV`/`rightU` と `solid` は不変。`#261` 1b は `bookFont` canary を `KingthingsRegular` 比較へ戻し、`book menu:` ログに `fontIndex` を追加、`closeBook()` で `bookMenuXml_` キャッシュをクリアしてゲームデータ差し替えを次回 open で反映。
