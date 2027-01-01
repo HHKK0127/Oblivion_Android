@@ -1,0 +1,10 @@
+stage	run	total_pss_kb	total_rss_kb	native_heap_pss_kb	graphics_pss_kb	gl_mtrack_kb	unknown_pss_kb	mem_total_kb	texture_upload_events	captured_at	gate	hud_state
+title	1	1017798	1123676	969964	0		11284	4016108	0	2027-01-01T13:45:29Z	Found 15 races	off/not-rendered
+title	2	1017661	1123476	969840	0		11292	4016108	0	2027-01-01T13:46:56Z	Found 15 races	off/not-rendered
+title	3	1017933	1123780	969748	0		11285	4016108	0	2027-01-01T13:48:20Z	Found 15 races	off/not-rendered
+chargen-main	1	1031837	1140636	981296	0		11292	4016108	8	2027-01-01T13:49:52Z	Game started! Opening character creation	off/not-rendered
+chargen-main	2	1031592	1140408	981160	0		11296	4016108	9	2027-01-01T13:51:21Z	Game started! Opening character creation	off/not-rendered
+chargen-main	3	1032493	1141204	982104	0		11300	4016108	8	2027-01-01T13:52:41Z	Game started! Opening character creation	off/not-rendered
+hud	1	1045453	1154496	994472	0		11296	4016108	14	2027-01-01T14:27:23Z	startGame() called - skipping launcher and title screen	on (debug build default; 2-finger gesture not injectable via adb)
+hud	2	1045739	1154904	994424	0		11300	4016108	14	2027-01-01T14:28:55Z	startGame() called - skipping launcher and title screen	on (debug build default; 2-finger gesture not injectable via adb)
+hud	3	1051144	1160312	999796	0		11296	4016108	14	2027-01-01T14:30:42Z	startGame() called - skipping launcher and title screen	on (debug build default; 2-finger gesture not injectable via adb)
