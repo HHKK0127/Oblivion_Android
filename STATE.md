@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (62) — #278 v1038 注記訂正・#280 後 0x3AA3/0x73A62 再撮
+
+- **裁定**: `tmp/re/v1038_book_lineheight_and_z.md` の `[line+0x20]` 記述（§1-c / :55 / :133）は TextPage+0x20 の誤記。capstone probe（`D:\re\probe_278_textpage.py`、出力 `/tmp/opencode/probe_278_textpage.txt`）で `0x577930: mov [edi+0x20],eax` の edi が vtable `0xa68a60` の TextPage this であること（`0x577a10` ctor が `[esi+0x20]=0x23` の直後に `0x577840` を呼ぶ `0x577a83`、`0x577b40` も `0x577b85` で呼ぶ）、`line+0x20` は `0x5778bf` の `push ebx = (n-1)*TextPage[+0x20]` であること、描画 `0x576c4b..0x576c62` が `[line+0x20]+[line+0x18]` を z から引くこと、`0x57793b..0x577946` がページ高さ判定に使うことを確認。
+- **反映**: `3081b2e5` `docs(re): correct v1038 TextPage+0x20 attribution (#278)`（旧文は残置し §6 追記 + claim 追記、`knowledge/re/claims.jsonl` 再生成 50,824 records、`gen_claims_jsonl --check` OK）。`05c3dc28` 再撮証跡（`docs/evidence/273/93_after_280_3aa3.png` / `94_after_280_73a62.png` / `93_recapture_after_280.md`）+ `b6015c47` allowlist。
+- **検証**: #280 後 APK md5 `25441335bbaa9ca73159dd9357d2e02c`（master d670963b、x86_64 単一 ABI）で emulator-5554 1920x1200 再撮。0x3AA3 アート下端 4 列 (x=400/600/800/1200) が before 90 と同値 169/171/174/161（陰性対照）。0x73A62: 赤 D bbox x298..395 y372..447 不変、タイトル上端 203→197（予測 198.6、'T' g34=21）、"Skyrim" 上端 422→416（予測 417.3）、"u" 上端 433→429（予測 428.8、'u' g34=13）。
+- **未確認**: TextPage+0x20 の (n-1) 行高は未実装・裁定待ち。実機 `G0011K0602760BPN` では未撮影。`ui_book_reader.cpp` の行送りは一律 35 のまま。
+- **次**: `#278` 残りは TextPage+0x20 実装の人間裁定。`#004` 残りは色系裁定待ち。A 群の `#227`/`#284`/`#308` 残解析へ。
+
 ## 2027-01-01 (61) — #004 Unit C generic 9-slice 枠厚 44×canvasScale
 
 - **裁定**: `#004` Unit C（v681/v723/v767）— `_border_thickness = 44` は 1280x960 canvas 単位なので device 厚 = `44 * canvasScale(W,H)`。`drawGenericBackground` は device px rect の外側に枠を描く契約で、shadow span（52/45, 51/45）も `solid` 比例。`ui_level_up_menu.cpp` の `kBorderSize` は別スコープ（解析どおり未変更）。
