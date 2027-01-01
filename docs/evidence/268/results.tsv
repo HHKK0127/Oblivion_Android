@@ -1,0 +1,8 @@
+run	apk	audio_enabled	menu_clickSound	load_complete(variant:sampleId:status)	play_count	plays(variant:sampleId)	book_sound(click:variant:result)	page_turned
+after_audio_r1	after	on	5	0:1:0,1:2:0,2:3:0	1	1:2	5:1:requested	1
+after_noaudio_r1	after	no	5	1:2:0,0:1:0,2:3:0	1	0:1	5:0:requested	1
+after_noaudio_r2	after	no	5	0:1:0,1:2:0,2:3:0	1	1:2	5:1:requested	1
+after_noaudio_r3	after	no	5	0:1:0,1:2:0,2:3:0	1	1:2	5:1:requested	1
+before_noaudio_r1	before	no	-	-	0	-	-	1
+before_noaudio_r2	before	no	-	-	0	-	-	1
+before_noaudio_r3	before	no	-	-	0	-	-	1
