@@ -571,20 +571,26 @@ void TextRenderer::appendMixedRun(const std::vector<unsigned int>& codepoints, f
         if (it != atlas.glyphs.end()) {
             const OblivionGlyph& g = it->second;
 
-            float gw = g.width * fontScale;
-            float gh = g.height * fontScale;
-            float posX = currentX + g.bearing_x * fontScale;
             // y is the top of a capital cell. Cells are tight boxes around their own ink,
             // so shift each glyph down until its ink bottom reaches the shared baseline.
             // Book body (#280): the original draws each glyph from z + g34 to
             // z + g34 - g28 (0x573f10), with y = the row's z face / baseline, so the
             // per-glyph .fnt +0x34 decides the top and +0x28 (g.height) the height.
-            float posY;
-            if (bookStrictGlyphs_) {
-                posY = currentY - g.vertical_offset * fontScale;
-            } else {
-                posY = currentY + (atlas.capBaseline - g.baseline_rel) * fontScale;
-            }
+            oblivion::ui::GlyphMetricSource source;
+            source.usable = true;
+            source.bearingX = g.bearing_x;
+            source.width = g.width;
+            source.height = g.height;
+            source.topOffset = bookStrictGlyphs_
+                                   ? -g.vertical_offset
+                                   : (atlas.capBaseline - g.baseline_rel);
+            source.atlasFontSize = atlas.fontSize;
+            const oblivion::ui::GlyphMetrics gm =
+                oblivion::ui::scaleGlyphMetrics(source, fontScale);
+            float gw = gm.width;
+            float gh = gm.height;
+            float posX = currentX + gm.bearingX;
+            float posY = currentY + gm.offsetY;
 
             const float vertices[24] = {
                 posX,        posY,        g.u0, g.v0,
@@ -749,13 +755,15 @@ float TextRenderer::getTextWidth(const std::string& text, float scale, FontType 
     // Latin/Japanese string is laid out exactly as it will be drawn.
     std::vector<unsigned int> codepoints = decodeUtf8(text);
 
-    // Use Oblivion font metrics when the requested font is not Roboto
-    if (font != FontType::Roboto) {
+    // Use Oblivion font metrics when the requested font is not Roboto and its
+    // atlas is usable; an invalid or unloaded face falls back to Roboto below.
+    const bool useOblivion = font != FontType::Roboto &&
+                             oblivion::ui::isValidFontType(font) &&
+                             oblivionFonts[static_cast<int>(font)].textureId != 0 &&
+                             !oblivionFonts[static_cast<int>(font)].glyphs.empty();
+    if (useOblivion) {
         int idx = static_cast<int>(font);
         const OblivionFontAtlas& atlas = oblivionFonts[idx];
-        if (atlas.textureId == 0 || atlas.glyphs.empty()) {
-            return 0.0f;
-        }
         float fontScale = scale * (atlas.fontSize / 22.0f) * fontSizeMultiplier_;
         // CJK metrics are authored at FONT_SIZE; the Oblivion faces are not, so scale
         // the JP advances by the em ratio to keep a mixed string uniform.
@@ -823,35 +831,63 @@ float TextRenderer::getTextWidth(const std::string& text, float scale, FontType 
     return fontData->glyphCache[32];  // ASCII 32 = space
 }
 
-float TextRenderer::getGlyphBearingX(char ch) const {
-    if (!fontData) return 0.0f;
-    unsigned int codepoint = (unsigned char)ch;
-    auto it = fontData->glyphCache.find(codepoint);
-    if (it != fontData->glyphCache.end()) {
-        return it->second.bearingX;
+oblivion::ui::GlyphMetrics TextRenderer::resolveActiveGlyphMetrics(
+    unsigned int codepoint, float scale) const {
+    oblivion::ui::GlyphMetricSource face;
+    if (activeFont != FontType::Roboto &&
+        oblivion::ui::isValidFontType(activeFont)) {
+        const OblivionFontAtlas& atlas = oblivionFonts[static_cast<int>(activeFont)];
+        if (atlas.textureId != 0 && !atlas.glyphs.empty()) {
+            auto it = atlas.glyphs.find(codepoint);
+            if (it != atlas.glyphs.end()) {
+                const OblivionGlyph& g = it->second;
+                face.usable = true;
+                face.bearingX = g.bearing_x;
+                face.width = g.width;
+                face.height = g.height;
+                face.topOffset = bookStrictGlyphs_
+                                     ? -g.vertical_offset
+                                     : (atlas.capBaseline - g.baseline_rel);
+                face.atlasFontSize = atlas.fontSize;
+            }
+        }
     }
-    return 0.0f;
+
+    oblivion::ui::GlyphMetricSource roboto;
+    if (fontData != nullptr) {
+        auto it = fontData->glyphCache.find(codepoint);
+        if (it != fontData->glyphCache.end()) {
+            const Glyph& g = it->second;
+            roboto.usable = true;
+            roboto.bearingX = g.bearingX;
+            roboto.width = (g.x1 - g.x0) * ATLAS_WIDTH;
+            roboto.height = (g.y1 - g.y0) * ATLAS_HEIGHT;
+            roboto.topOffset = static_cast<float>(FONT_SIZE) + g.bearingY;
+        }
+    }
+
+    return oblivion::ui::resolveGlyphMetrics(activeFont, face, roboto, scale,
+                                             fontSizeMultiplier_);
+}
+
+float TextRenderer::getGlyphBearingX(char ch) const {
+    // Caller contract: unscaled by the caller's scale (the caller multiplies
+    // this by its label scale).
+    return resolveActiveGlyphMetrics(static_cast<unsigned char>(ch), 1.0f)
+        .bearingX;
 }
 
 float TextRenderer::getGlyphHeight(char ch, float scale) const {
-    if (!fontData) return 0.0f;
-    unsigned int codepoint = (unsigned char)ch;
-    auto it = fontData->glyphCache.find(codepoint);
-    if (it == fontData->glyphCache.end()) return 0.0f;
-    const Glyph& g = it->second;
-    return (g.y1 - g.y0) * ATLAS_HEIGHT * scale;
+    return resolveActiveGlyphMetrics(static_cast<unsigned char>(ch), scale)
+        .height;
 }
 
 float TextRenderer::getGlyphOffsetY(char ch, float scale) const {
     // The y passed to renderText is interpreted as the baseline of the text area.
     // Returns the y offset (downward) where the glyph bitmap is placed relative to
-    // that baseline. For most glyphs, this is (FONT_SIZE + bearingY) * scale.
-    if (!fontData) return 0.0f;
-    unsigned int codepoint = (unsigned char)ch;
-    auto it = fontData->glyphCache.find(codepoint);
-    if (it == fontData->glyphCache.end()) return FONT_SIZE * scale;
-    const Glyph& g = it->second;
-    return (FONT_SIZE + g.bearingY) * scale;
+    // that baseline. For Roboto glyphs, this is (FONT_SIZE + bearingY) * scale.
+    return resolveActiveGlyphMetrics(static_cast<unsigned char>(ch), scale)
+        .offsetY;
 }
 
 void TextRenderer::setScreenSize(int width, int height) {

@@ -1,4 +1,5 @@
 #include "ui_book_reader.h"
+#include "font_metrics.h"
 #include "menu_ui_builder.h"
 #include "placeholder_assets.h"
 #include "ui_draw_helper.h"
@@ -737,7 +738,7 @@ void UIBookReader::paginate(const std::string& body) {
         for (size_t i = 0; i < lines.size(); ++i) {
             if (i > 0) page.push_back('\n');
             page += lines[i].text;
-            contentHeightXml += lineHeightVirtual(lines[i].face);
+            contentHeightXml += oblivion::ui::lineHeightVirtual(lines[i].face);
         }
         pages.push_back(std::move(page));
         scrollMax_ = std::max(0.0f, contentHeightXml - kScrollWindowHeightXml +
@@ -757,7 +758,7 @@ void UIBookReader::paginate(const std::string& body) {
         bool pageStarted = false;
         std::string page;
         for (const WrappedLine& ln : lines) {
-            const float hl = lineHeightVirtual(ln.face);
+            const float hl = oblivion::ui::lineHeightVirtual(ln.face);
             const float accBefore = acc;
             const bool breakBefore = pageStarted && ln.logicalStart &&
                 (ln.pageBreakBefore || acc + hl > kBookWrapLimitXml);
@@ -1167,7 +1168,8 @@ void UIBookReader::renderBody() {
             // glyph from baseline - g34 to baseline - g34 + g28 using the .fnt
             // +0x34 / +0x28 of that glyph (0x573f10). The BookIMG quad grows up
             // from the z face (0x575000: v0=(x,0,z+H) has UV v=0, v1=(x,0,z)).
-            const float linePitch = lineHeightVirtual(bookFace) * canvasScale;
+            const float linePitch =
+                oblivion::ui::lineHeightVirtual(bookFace) * canvasScale;
             const float baseline = y + linePitch;
             float x = x0;
             std::string run;

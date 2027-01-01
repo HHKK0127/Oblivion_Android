@@ -150,19 +150,9 @@ private:
     static constexpr float kPaperUvMaxV = 856.0f / 1024.0f;
 
     static constexpr float kBookWrapLimitXml = 680.0f;
-    // Line height per face, virtual px. 0xB12E08[font] = {35,35,30,60,60} maps to
-    // the five .fnt faces; <user7>32 has no consuming instruction yet (#270), so
-    // it is not used. Daedric/Handwritten are tall (60/66 px ink) and need 60.
-    static constexpr float lineHeightVirtual(FontType f) {
-        switch (f) {
-            case FontType::TahomaBoldSmall: return 30.0f;
-            case FontType::Daedric:         return 60.0f;
-            case FontType::Handwritten:     return 60.0f;
-            case FontType::KingthingsShadowed: return 35.0f;
-            case FontType::KingthingsRegular:  return 35.0f;
-            default:                        return 35.0f;
-        }
-    }
+    // Line height per face comes from oblivion::ui::lineHeightVirtual
+    // (ui/font_metrics.h, moved out of this panel so TextRenderer and the host
+    // suite share the single 0xB12E08[font] table).
     // Effective TextRenderer fontScale for the body (advance_screen / advance_raw).
     // The original draws the .fnt at its design size and the page is scaled by
     // menuScale; the global readability multiplier (kDefaultFontSizeMultiplier)

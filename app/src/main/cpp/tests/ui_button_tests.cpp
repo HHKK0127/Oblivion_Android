@@ -1,6 +1,9 @@
 #include "ui_button_tests.h"
 
 #include "ui/ui_button.h"
+#include "ui/font_metrics.h"
+
+#include <cmath>
 
 void UIButtonTests::record(const std::string& name, bool passed,
                            const std::string& msg, float ms) {
@@ -124,6 +127,194 @@ bool UIButtonTests::runAllTests() {
                    " before=" + (pressedBeforeHide ? "true" : "false") +
                    " up=" + (up ? "true" : "false") +
                    " after=" + (button.isPressed() ? "true" : "false"));
+    }
+
+    // #10: glyph metrics follow activeFont. Pins use the tracked .fnt values
+    // (ink width/height from the record, capBaseline - baseline_rel measured from
+    // the atlas PNG) at scale 1.0 with the renderer's default multiplier 1.15.
+    {
+        const auto approx = [](float a, float b) {
+            return std::fabs(a - b) <= 1e-3f;
+        };
+        const float mult = 1.15f;
+
+        // Line-height table 0xB12E08[font] = {35,35,30,60,60}.
+        const bool lineHeightsOk =
+            oblivion::ui::lineHeightVirtual(FontType::Roboto) == 35.0f &&
+            oblivion::ui::lineHeightVirtual(FontType::KingthingsRegular) == 35.0f &&
+            oblivion::ui::lineHeightVirtual(FontType::KingthingsShadowed) == 35.0f &&
+            oblivion::ui::lineHeightVirtual(FontType::TahomaBoldSmall) == 30.0f &&
+            oblivion::ui::lineHeightVirtual(FontType::Daedric) == 60.0f &&
+            oblivion::ui::lineHeightVirtual(FontType::Handwritten) == 60.0f &&
+            oblivion::ui::lineHeightVirtual(static_cast<FontType>(99)) == 35.0f;
+        record("line height table matches 0xB12E08[font]", lineHeightsOk,
+               std::string("Roboto=") +
+                   std::to_string(oblivion::ui::lineHeightVirtual(FontType::Roboto)) +
+                   " Tahoma=" +
+                   std::to_string(
+                       oblivion::ui::lineHeightVirtual(FontType::TahomaBoldSmall)) +
+                   " Daedric=" +
+                   std::to_string(oblivion::ui::lineHeightVirtual(FontType::Daedric)));
+
+        // Roboto glyph metrics: atlas bitmap 17x23, bearingX 1, topOffset 9
+        // (FONT_SIZE 32 + bearingY -23), scaled linearly by the caller scale.
+        {
+            oblivion::ui::GlyphMetricSource roboto;
+            roboto.usable = true;
+            roboto.bearingX = 1.0f;
+            roboto.width = 17.0f;
+            roboto.height = 23.0f;
+            roboto.topOffset = 9.0f;
+            oblivion::ui::GlyphMetricSource unusedFace;
+            const oblivion::ui::GlyphMetrics m =
+                oblivion::ui::resolveGlyphMetrics(FontType::Roboto, unusedFace,
+                                                  roboto, 2.0f, mult);
+            const bool ok = approx(m.bearingX, 1.0f) && approx(m.width, 34.0f) &&
+                            approx(m.height, 46.0f) && approx(m.offsetY, 18.0f);
+            record("Roboto glyph metrics scale linearly", ok,
+                   "bearingX=" + std::to_string(m.bearingX) +
+                       " width=" + std::to_string(m.width) +
+                       " height=" + std::to_string(m.height) +
+                       " offsetY=" + std::to_string(m.offsetY));
+        }
+
+        // Face-specific pins from the tracked .fnt files. A face glyph with
+        // bearing_x 0 uses the (atlasFontSize / 22) * 1.15 magnification.
+        struct FacePin {
+            FontType face;
+            const char* glyph;
+            float atlasFontSize;
+            float width;
+            float height;
+            float topOffset;
+            float expectedWidth;
+            float expectedHeight;
+            float expectedOffset;
+        };
+        const FacePin pins[] = {
+            // kingthings_regular: 'A' w27 h27 top 24-24=0; 'u' w22 h19 top 24-16=8.
+            {FontType::KingthingsRegular, "A", 28.0f, 27.0f, 27.0f, 0.0f,
+             39.51818f, 39.51818f, 0.0f},
+            {FontType::KingthingsRegular, "u", 28.0f, 22.0f, 19.0f, 8.0f,
+             32.2f, 27.80909f, 11.70909f},
+            // kingthings_shadowed: capBaseline 29; 'A' w35 h36; 'u' w30 h29 top 8.
+            {FontType::KingthingsShadowed, "A", 35.0f, 35.0f, 36.0f, 0.0f,
+             64.03409f, 65.86364f, 0.0f},
+            {FontType::KingthingsShadowed, "u", 35.0f, 30.0f, 29.0f, 8.0f,
+             54.88636f, 53.05682f, 14.63636f},
+            // tahoma_bold_small: capBaseline 16; 'A' w17 h18; 'u' w14 h15 top 3.
+            {FontType::TahomaBoldSmall, "A", 22.0f, 17.0f, 18.0f, 0.0f,
+             19.55f, 20.7f, 0.0f},
+            {FontType::TahomaBoldSmall, "u", 22.0f, 14.0f, 15.0f, 3.0f,
+             16.1f, 17.25f, 3.45f},
+            // daedric_font: capBaseline 44; 'A' w25 h50; 'M' w27 h47 top 1.
+            {FontType::Daedric, "A", 55.0f, 25.0f, 50.0f, 0.0f,
+             71.875f, 143.75f, 0.0f},
+            {FontType::Daedric, "M", 55.0f, 27.0f, 47.0f, 1.0f,
+             77.625f, 135.125f, 2.875f},
+            // handwritten: capBaseline 34; 'A' w34 h32 top 5; 'u' w16 h25 top 12.
+            {FontType::Handwritten, "A", 57.0f, 34.0f, 32.0f, 5.0f,
+             101.30455f, 95.34545f, 14.89773f},
+            {FontType::Handwritten, "u", 57.0f, 16.0f, 25.0f, 12.0f,
+             47.67273f, 74.48864f, 35.75455f},
+        };
+        oblivion::ui::GlyphMetricSource roboto;
+        roboto.usable = true;
+        roboto.bearingX = 1.0f;
+        roboto.width = 17.0f;
+        roboto.height = 23.0f;
+        roboto.topOffset = 9.0f;
+        bool allPinsOk = true;
+        std::string pinFailure;
+        for (const FacePin& pin : pins) {
+            oblivion::ui::GlyphMetricSource face;
+            face.usable = true;
+            face.bearingX = 0.0f;  // loader tightens cells to bearing_x 0
+            face.width = pin.width;
+            face.height = pin.height;
+            face.topOffset = pin.topOffset;
+            face.atlasFontSize = pin.atlasFontSize;
+            const oblivion::ui::GlyphMetrics m =
+                oblivion::ui::resolveGlyphMetrics(pin.face, face, roboto, 1.0f, mult);
+            const bool ok = approx(m.bearingX, 0.0f) &&
+                            approx(m.width, pin.expectedWidth) &&
+                            approx(m.height, pin.expectedHeight) &&
+                            approx(m.offsetY, pin.expectedOffset);
+            if (!ok) {
+                allPinsOk = false;
+                pinFailure = std::string(pin.glyph) + " got width=" +
+                             std::to_string(m.width) + " height=" +
+                             std::to_string(m.height) + " offsetY=" +
+                             std::to_string(m.offsetY);
+                break;
+            }
+        }
+        record("Oblivion face glyph metrics match .fnt pins", allPinsOk,
+               allPinsOk ? "10 face/glyph pins OK" : pinFailure);
+
+        // A nonzero face bearingX is scaled by the face factor (handwritten 'A'
+        // record left side bearing is -4, though the loader folds it into advance).
+        {
+            oblivion::ui::GlyphMetricSource face;
+            face.usable = true;
+            face.bearingX = -4.0f;
+            face.width = 34.0f;
+            face.height = 32.0f;
+            face.topOffset = 5.0f;
+            face.atlasFontSize = 57.0f;
+            const oblivion::ui::GlyphMetrics m = oblivion::ui::resolveGlyphMetrics(
+                FontType::Handwritten, face, roboto, 1.0f, mult);
+            const bool ok = approx(m.bearingX, -11.91818f);
+            record("Oblivion face bearingX scales by face factor", ok,
+                   "bearingX=" + std::to_string(m.bearingX));
+        }
+
+        // Unknown/unloaded faces fall back to Roboto metrics, never zero.
+        {
+            oblivion::ui::GlyphMetricSource face;
+            face.usable = true;
+            face.width = 25.0f;
+            face.height = 50.0f;
+            face.topOffset = 1.0f;
+            face.atlasFontSize = 55.0f;
+            const auto checkFallback = [&](const char* name, FontType active,
+                                           const oblivion::ui::GlyphMetricSource& src) {
+                const oblivion::ui::GlyphMetrics m =
+                    oblivion::ui::resolveGlyphMetrics(active, src, roboto, 2.0f, mult);
+                const bool ok = approx(m.bearingX, 1.0f) &&
+                                approx(m.width, 34.0f) &&
+                                approx(m.height, 46.0f) &&
+                                approx(m.offsetY, 18.0f);
+                record(name, ok,
+                       "bearingX=" + std::to_string(m.bearingX) +
+                           " width=" + std::to_string(m.width) +
+                           " height=" + std::to_string(m.height) +
+                           " offsetY=" + std::to_string(m.offsetY));
+            };
+            checkFallback("invalid FontType falls back to Roboto",
+                          static_cast<FontType>(99), face);
+            oblivion::ui::GlyphMetricSource unloadedFace;
+            checkFallback("unloaded face falls back to Roboto", FontType::Daedric,
+                          unloadedFace);
+            oblivion::ui::GlyphMetricSource zeroSizeFace = face;
+            zeroSizeFace.atlasFontSize = 0.0f;
+            checkFallback("face with zero atlas size falls back to Roboto",
+                          FontType::Daedric, zeroSizeFace);
+        }
+
+        // When neither source is usable the nominal Roboto cell keeps height and
+        // offsetY non-zero (FONT_SIZE * scale = 64 at scale 2), so centering does
+        // not collapse.
+        {
+            oblivion::ui::GlyphMetricSource none;
+            const oblivion::ui::GlyphMetrics m = oblivion::ui::resolveGlyphMetrics(
+                FontType::TahomaBoldSmall, none, none, 2.0f, mult);
+            const bool ok = approx(m.bearingX, 0.0f) && approx(m.width, 0.0f) &&
+                            approx(m.height, 64.0f) && approx(m.offsetY, 64.0f);
+            record("nominal fallback cell is non-zero", ok,
+                   "height=" + std::to_string(m.height) +
+                       " offsetY=" + std::to_string(m.offsetY));
+        }
     }
 
     return getFailCount() == 0;

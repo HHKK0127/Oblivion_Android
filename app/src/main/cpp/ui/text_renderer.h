@@ -11,19 +11,8 @@
 // text_renderer.cpp via STB_TRUETYPE_IMPLEMENTATION; including the header here
 // only exposes the fontinfo struct needed by the CJK atlas.
 #include "../include/stb_truetype.h"
-
-/**
- * @brief Font type selector for Oblivion original fonts
- */
-enum class FontType : uint8_t {
-    Roboto = 0,
-    Daedric = 1,
-    KingthingsRegular = 2,
-    KingthingsShadowed = 3,
-    Handwritten = 4,
-    TahomaBoldSmall = 5,
-    COUNT = 6
-};
+#include "font_type.h"
+#include "font_metrics.h"
 
 /**
  * @brief Text rendering system supporting both TTF (stb_truetype) and Oblivion .fnt fonts
@@ -287,6 +276,11 @@ private:
     bool fontOutlineEnabled_ = true;
     float fontOutlineWidth_ = 1.0f;
     glm::vec4 fontOutlineColor_ = glm::vec4(0.0f, 0.0f, 0.0f, 0.9f);
+
+    // Resolves a glyph's metrics for the active face, falling back to Roboto
+    // when the active face has no usable atlas/glyph data.
+    oblivion::ui::GlyphMetrics resolveActiveGlyphMetrics(unsigned int codepoint,
+                                                          float scale) const;
 
     void compileShaders();
     void drawOblivionText(const std::string& text, float x, float y,
