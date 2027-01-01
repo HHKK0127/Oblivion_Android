@@ -459,7 +459,7 @@ Menus\Map\map_border_*.dds                   # マップ枠
 
 | カテゴリ | 形式 | 統合容易度 |
 |---------|------|----------|
-| `sound/fx/*.wav` | PCM WAV | [DONE] OpenAL-Softで直接再生可能 |
+| `sound/fx/*.wav` | PCM WAV | [DONE] JNI SoundPool/MediaPlayer で再生可能（OpenAL は未リンク） |
 | `sound/fx/ambient/*.wav` | PCM WAV | [DONE] 同上 |
 | `sound/voice/*.mp3` | MP3 | [WARN] デコードが必要 |
 
@@ -527,7 +527,7 @@ ffmpeg -i input.mp3 -acodec pcm_s16le -ar 44100 -ac 2 output.wav
 | # | 素材 | 理由 | 工数 |
 |---|------|------|------|
 | 1 | **UIレイアウトXML** | 既存UIコードと直接連携可能 | 3-5日 |
-| 2 | **WAV効果音** | OpenALでそのまま使用可能 | 1-2日 |
+| 2 | **WAV効果音** | JNI SoundPool/MediaPlayer で再生可能（OpenAL は未リンク） | 1-2日 |
 | 3 | **メニュー文字列** | ローカリゼーションに統合 | 0.5日 |
 
 ### 優先度B（Phase 9後半）

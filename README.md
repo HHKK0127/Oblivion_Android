@@ -252,6 +252,7 @@ ATK button → PlayerController.attack()
 
 - The ~40 MB figure in older notes is a **debug HUD display value (heap-style readout, not PSS)** and is not comparable to the < 1 GB PSS target.
 - Note: `#355.1` was measured before the v1.0 emulator measurement rules; run2 was excluded (missing title flag), Hair has no readiness gate, and HUD is n=1. These figures are pre-v1.0 reference only and are invalid under v1.0.
+- The FPS/CPU/frame-time figures (`60 fps`, `< 0.1%`, `16.67 ms`) are debug HUD readings under the `-no-window` headless emulator, not device-level measurements.
 - Stability validation (not yet run): a 5-hour continuous session with periodic PSS sampling to confirm it does not grow monotonically.
 
 ---
@@ -396,9 +397,9 @@ When **Debug Mode: ON**, real-time display:
 ```
 
 #### Performance Baselines
-- **Frame Time**: 16.67 ms @ 60 FPS (very consistent)
+- **Frame Time**: 16.67 ms @ 60 FPS (very consistent; debug HUD reading under the -no-window headless emulator, not a device measurement)
 - **Memory Heap**: 49 MB total, 82% utilization (legacy HUD/heap readout, not PSS)
-- **CPU Top Processes**: Not in top 38 (< 0.1%)
+- **CPU Top Processes**: Not in top 38 (< 0.1%; HUD/emulator reading, not a device measurement)
 - **Battery Drain**: 1-2%/hour at 50% brightness
 
 ---
@@ -858,6 +859,7 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 
 - 旧テスト記録の約 40 MB は **デバッグ HUD の表示値（ヒープ系の読み値、PSS ではない）** であり、< 1 GB の PSS 目標とは比較できません。
 - 注: `#355.1` は v1.0 エミュレータ計測ルール適用前の計測です（run2 は title フラグ欠落で除外、Hair は gate 未整備、HUD は n=1）。v1.0 では invalid 扱いの参考値です。
+- FPS/CPU/フレームタイムの値（`60 fps`、`< 0.1%`、`16.67 ms`）は `-no-window` ヘッドレス・デバッグ HUD の読み値であり、実機計測ではありません。
 - 安定性の検証条件（未計測）: 5 時間連続稼働させ、PSS を定期採取して単調増加しないことを確認する。
 
 ---
@@ -1003,9 +1005,9 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
 #### パフォーマンス基準
-- **フレームタイム**: 16.67 ms @ 60 FPS（非常に安定）
+- **フレームタイム**: 16.67 ms @ 60 FPS（非常に安定。`-no-window` ヘッドレス・デバッグ HUD の読み値で、実機計測ではない）
 - **メモリヒープ**: 合計49 MB、使用率82%（旧 HUD/ヒープ計測、PSS ではない）
-- **CPU上位プロセス**: 上位38位外（0.1%未満）
+- **CPU上位プロセス**: 上位38位外（0.1%未満。HUD/エミュレータ読み値で、実機計測ではない）
 - **バッテリー消費**: 輝度50%で1-2%/時
 
 ---

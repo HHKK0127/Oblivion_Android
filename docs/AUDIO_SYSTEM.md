@@ -74,9 +74,9 @@ public:
 ### 条件付きコンパイル
 
 ```cmake
-find_package(OpenAL CONFIG QUIET)  # optional; current Android build: OpenAL_DIR-NOTFOUND
+find_package(OpenAL CONFIG QUIET)  # optional, not linked: OpenAL_DIR-NOTFOUND
 # Audio playback uses the JNI MediaPlayer/SoundPool path (audio_manager.cpp + jni_audio_bridge.cpp)
-# regardless of OpenAL_FOUND. include/AL/{al,alc}.h provide no-op stubs.
+# OpenAL is not linked in the current build; include/AL/{al,alc}.h provide no-op stubs.
 ```
 
 現行ビルド（OpenAL 未リンク）の挙動:
@@ -434,12 +434,12 @@ adb logcat | grep "MainActivity"
 
 ### 実装チェックリスト
 
-#### Week 1: OpenAL統合＆基本
-- [x] OpenAL device/context初期化
+#### Week 1: オーディオ基盤＆基本（OpenAL は未リンク）
+- [x] JNI オーディオ初期化（OpenAL device/context は未使用・no-op スタブ）
 - [x] AudioClip構造体定義
 - [x] AudioSource構造体定義
-- [x] Audio3Dリスナー管理
-- [x] CMakeLists.txt OpenAL統合
+- [x] Audio3Dリスナー管理（メタデータのみ）
+- [x] CMakeLists.txt オーディオ設定（OpenAL は optional・未リンク）
 
 #### Week 2: BGMシステム（進行中）
 - [ ] WAVファイル読み込み実装
@@ -464,8 +464,8 @@ adb logcat | grep "MainActivity"
 
 ## 参考資料
 
-- [OpenAL-Soft Documentation](https://openal-soft.org/)
-- [OpenAL 1.1 Specification](https://openal.org/documentation/openal-1.1-specification.pdf)
+- [Android MediaPlayer](https://developer.android.com/reference/android/media/MediaPlayer)
+- [Android SoundPool](https://developer.android.com/reference/android/media/SoundPool)
 - [Android Audio Best Practices](https://developer.android.com/guide/topics/media-apps/audio-app)
 
 ---
