@@ -9,6 +9,7 @@ These rules are loaded by opencode before loop work.
 - 既定の一覧は自分の lane で絞る。`tsumugi list` の snapshot は assignee を返さないため、DB を直接引く:
   `python3 -c "import sqlite3;print(sqlite3.connect('~/.local/share/tsumugi/todo.db').execute(\"select id,status,title from tasks where assignee='lane:chargen' and status='todo'\").fetchall())"`
 - 1 件の全文は `tsumugi show <id>`。保留は `tsumugi list --status blocked`。
+- 文書・報告・コミット本文で tsumugi のチケットを指すときは `t#<id>` と書く（`#<id>` は GitHub issue と混同する）。
 ## Loop Mode
 
 - Start in L1 report-only mode.

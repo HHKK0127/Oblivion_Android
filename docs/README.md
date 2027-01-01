@@ -1,8 +1,10 @@
 # Oblivion Android - ドキュメント目次
 
-**最終更新**: 2026-09-27  
-**バージョン**: 0.9.10  
-**ステータス**: Phase 64 完了、Phase 65 進行中（計画の正典は [../plan.md](../plan.md)）
+> **The Elder Scrolls IV: Oblivion の購入済みデータ（BSA/ESM）が必要です。** ゲームデータは本リポジトリに含まれていません（[../README.md](../README.md) 参照）。
+
+**最終更新**: 2027-01-01  
+**バージョン**: 0.1.0  
+**ステータス**: Phase 68 完了、Phase 65 / 67 / 69 / 70 進行中、Phase 66 保留（計画の正典は [../plan.md](../plan.md)、バージョンは `app/build.gradle` が唯一の定義）
 
 ---
 
@@ -170,7 +172,7 @@ docs/
 | レンダリング | OpenGL ES 3.0 |
 | ネイティブコード | C++17 (NDK r26.1) |
 | Java連携 | JNI (Java Native Interface) |
-| オーディオ | OpenAL-Soft + Android MediaPlayer |
+| オーディオ | JNI Audio Bridge（Android MediaPlayer + SoundPool。OpenAL は未リンク） |
 | ビルドシステム | CMake 3.16+ / Gradle 9.4+ |
 | 対象API | Android 10+ (API 29+) |
 
@@ -180,32 +182,42 @@ docs/
 
 ### バージョン情報
 
-- **現在バージョン**: 0.9.10
-- **現在フェーズ**: Phase 65 (フル世界レンダリング)
+- **現在バージョン**: 0.1.0
+- **現在フェーズ**: Phase 65 / 67 / 69 / 70 進行中（Phase 68 完了、Phase 66 保留）
 - **目標**: v1.0.0リリース
+- **公開リリース**: 0 件（配布 APK なし。実行には購入済みの BSA/ESM が必要）
 - **計画の正典**: [../plan.md](../plan.md)（Phase 9〜72）
 
 ### 完了フェーズ
 
-- [DONE] Phase 1: 基盤構築
-- [DONE] Phase 2: アセット管理
-- [DONE] Phase 3: ゲームワールド
-- [DONE] Phase 4: NPC＆インタラクション
-- [DONE] Phase 5: 戦闘＆クエスト
-- [DONE] Phase 6: パフォーマンス最適化
-- [DONE] Phase 7: リリース準備
-- [DONE] Phase 8: オーディオシステム
-- [DONE] Phase 9〜64: 完了（各 Phase の詳細は [../plan.md](../plan.md) を参照）
+- [DONE] Phase 1〜64: 完了（フェーズ一覧は [../README.md](../README.md) のフェーズ表を参照）
 - [IN PROGRESS] Phase 65: フル世界レンダリング（静的オブジェクト）
+- [PENDING] Phase 66: キャラクターと AI
+- [IN PROGRESS] Phase 67: スクリプトVM互換性
+- [DONE] Phase 68: ESM データ駆動ゲームシステムと GUI
+- [IN PROGRESS] Phase 69: セーブフォーマット v5
+- [IN PROGRESS] Phase 70: モッドとロード順
 
 ### パフォーマンス
 
 | 指標 | 目標 | 実績 |
 |------|------|------|
 | FPS | 30 fps | 60 fps [DONE] |
-| メモリ | < 1 GB | 40 MB [DONE] |
 | CPU | < 10% | < 0.1% [DONE] |
+| メモリ | < 1 GB | 40 MB（HUD/ヒープ表示値、PSS ではない） | 未達（PSS 約 1.0 GB / 実機 OOM #355）[NOT MET] |
+| 安定性 | 5 時間 | 未検証（30 秒 smoke のみ）[NOT VERIFIED] |
 | APKサイズ | < 100 MB | デバッグ 115.4 MiB（3 ABI + ローカル動画 82.9 MiB 込み）。動画を除くと約 32.5 MiB [NOTE] |
+
+**メモリ (PSS)** — emulator-5554（1920x1200、stage ごとに `am force-stop` → 再起動、3 run 中央値、APK md5 `9a68ed91…`、出典: `STATE.md` (45)/(46)・tsumugi #355.1）:
+
+| 指標 | 目標 | エミュレータ実測 | 実機 |
+|------|------|------|------|
+| PSS | < 1 GB | 約 1.0 GB（title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB） | ESM ロード中に OOM kill（#355）— 未達 |
+
+- 旧テスト記録の約 40 MB はデバッグ HUD の表示値（ヒープ系の読み値で PSS ではない）であり、< 1 GB の PSS 目標とは比較できません。
+- 注: `#355.1` は v1.0 エミュレータ計測ルール適用前の計測です（run2 は title フラグ欠落で除外、Hair は gate 未整備、HUD は n=1）。v1.0 では invalid 扱いの参考値です。
+- FPS / CPU / フレーム時間は `-no-window` ヘッドレス・デバッグ HUD の読み値であり、実機計測ではありません。
+- 安定性の検証条件（未計測）: 5 時間連続稼働させ、PSS を定期採取して単調増加しないことを確認する。
 
 ---
 
@@ -218,7 +230,7 @@ A: このREADME.mdから始めてください。全体像を理解した後、AR
 A: ASSET_GUIDE.mdを参照してください。ISO抽出、BSA展開、Androidプロジェクトへの配置方法を詳細に説明しています。
 
 **Q: オーディオシステムの実装状況は?**  
-A: AUDIO_SYSTEM.mdを参照してください。OpenAL-Soft統合、JNI Audio Bridge、MediaPlayer連携の詳細があります。
+A: AUDIO_SYSTEM.mdを参照してください。JNI Audio Bridge（MediaPlayer/SoundPool）の詳細があります。現行 Android ビルドに OpenAL-Soft はリンクしていません。
 
 **Q: 開発履歴を確認したい**  
 A: DEVELOPMENT_HISTORY.mdを参照してください。Phase 1からPhase 9までの全開発履歴が記載されています。
@@ -244,14 +256,14 @@ A: IMPLEMENTATION_GUIDE.mdのトラブルシューティングセクションを
 - [Android JNI Tips](https://developer.android.com/training/articles/perf-jni)
 - [OpenGL ES 3.0](https://www.khronos.org/registry/OpenGL-Refpages/es3/)
 - [Android NDK Guide](https://developer.android.com/ndk/guides)
-- [OpenAL-Soft](https://openal-soft.org/)
 
 ### 関連ファイル
 - `app/build.gradle` - Gradleビルド設定
 - `app/src/main/cpp/CMakeLists.txt` - CMakeビルド設定
 - `CHANGELOG.md` - 変更履歴
+- [../THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) - 同梱サードパーティのライセンス一覧
 
 ---
 
-**最終更新**: 2026-09-27  
-**ステータス**: Phase 64 完了、Phase 65 進行中
+**最終更新**: 2027-01-01  
+**ステータス**: Phase 68 完了、Phase 65 / 67 / 69 / 70 進行中、Phase 66 保留

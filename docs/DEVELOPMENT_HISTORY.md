@@ -26,7 +26,7 @@
 
 ## プロジェクト概要
 
-Oblivion Androidは、The Elder Scrolls: OblivionのネイティブAndroid移植プロジェクトです。OpenGL ES 3.0を使用した3Dレンダリング、JNIブリッジによるJava/C++連携、OpenAL-Softによる3Dオーディオなど、オリジナルゲームの体験をAndroid上で再現することを目標としています。
+Oblivion Androidは、The Elder Scrolls: OblivionのネイティブAndroid移植プロジェクトです。OpenGL ES 3.0を使用した3Dレンダリング、JNIブリッジによるJava/C++連携、JNI MediaPlayer/SoundPool によるオーディオ再生など、オリジナルゲームの体験をAndroid上で再現することを目標としています。
 
 ### 技術スタック
 
@@ -35,7 +35,7 @@ Oblivion Androidは、The Elder Scrolls: OblivionのネイティブAndroid移植
 | レンダリング | OpenGL ES 3.0 |
 | ネイティブコード | C++17 (NDK r26.1) |
 | Java連携 | JNI (Java Native Interface) |
-| オーディオ | OpenAL-Soft + Android MediaPlayer |
+| オーディオ | JNI Audio Bridge（Android MediaPlayer + SoundPool。OpenAL は未リンク） |
 | ビルドシステム | CMake 3.16+ / Gradle 9.4+ |
 | 対象API | Android 10+ (API 29+) |
 
@@ -314,8 +314,8 @@ DEBUG: ON
 
 ### 主要成果
 
-1. **OpenAL-Soft統合**
-   - CMake検出＆条件付きコンパイル
+1. **オーディオ基盤（OpenAL-Soft は未リンク）**
+   - JNI MediaPlayer/SoundPool 経路（CMake の OpenAL 検出は optional）
    - グレースフルフォールバック
 
 2. **オーディオデータ構造**

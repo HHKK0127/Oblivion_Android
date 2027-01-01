@@ -669,8 +669,8 @@ if (worldManager != nullptr) {
 - Fade-in/out transitions
 
 ### Phase 8: Audio System
-- OpenAL-Soft integration
-- 3D sound positioning
+- JNI audio bridge (Android MediaPlayer + SoundPool); OpenAL is not linked in the current Android build
+- Position metadata only (Audio3D/SoundEffectManager attenuation is not connected to playback)
 - Music and ambient effects
 
 ---

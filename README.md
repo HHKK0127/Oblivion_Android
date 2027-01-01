@@ -1,5 +1,7 @@
 # Oblivion Android - In-progress Native Port
 
+> **Requires a legitimate, purchased copy of The Elder Scrolls IV: Oblivion. Game data (BSA/ESM) is not included in this repository; supply it from your own installation.**
+
 ![Status](https://img.shields.io/badge/status-Phase%2065%2B%20in%20progress-brightgreen)
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
 ![Android](https://img.shields.io/badge/android-10%2B-green)
@@ -10,7 +12,7 @@
 
 An in-progress native Android port of The Elder Scrolls IV: Oblivion, built in C++17 with OpenGL ES 3.0 and the Android NDK, with the pure-logic asset and plugin layers implemented in Rust behind a C ABI.
 
-**0.1.0 — Phase 64 complete (all 20 missing ESM record types decoded and verified against the real Oblivion.esm). Phase 65 (full world rendering) is in progress, Phase 68 (ESM-driven game systems and GUI) is complete, and the pure-logic asset and plugin layers are being migrated to Rust (Phases 1-3 done).**
+**0.1.0 — Phase 64 complete. Phase 65 (full world rendering), Phase 67 (full script VM compatibility), Phase 69 (persistence) and Phase 70 (mods and load order) are in progress; Phase 66 (characters and AI) is pending; Phase 68 (ESM-driven game systems and GUI) is complete. The pure-logic asset and plugin layers run in Rust behind a C ABI.**
 
 The app version is defined in exactly one place: `app/build.gradle` (`versionName` / `versionCode`).
 Version labels that appear next to phase numbers in the Development Phases table below are historical
@@ -35,7 +37,7 @@ development tags, not release versions.
 - [x] **Debug HUD** - FPS, frame time, memory, system info overlay
 - [x] **Settings System** - Persistent debug mode and language preferences
 - [x] **Save/Load System** - Game state persistence with slot management
-- [x] **OpenAL 3D Audio** - Spatial audio with distance attenuation
+- [x] **Audio (JNI MediaPlayer + SoundPool)** - BGM/voice via MediaPlayer, short SE via SoundPool; OpenAL is not linked and no 3D/distance attenuation is applied in the current Android build
 - [x] **RetroFilter Effects** - Pixelation, scanlines, color reduction, CRT distortion, film grain
 - [x] **Complete UI & HUD System** (Phase 9-24) - Inventory, Map, Character Sheet, Quest Log, Dialogue, Pause Menu, Combat HUD, etc.
 
@@ -49,7 +51,7 @@ development tags, not release versions.
 - [FEAT] Real-time combat between NPCs
 - [FEAT] **NEW**: Save/Load game state with slot management (Phase 8)
 - [FEAT] **NEW**: Settings menu with debug mode toggle and RetroFilter effects (Phase 8)
-- [FEAT] **NEW**: 3D spatial audio with distance attenuation (Phase 8)
+- [FEAT] **NEW**: Audio playback via JNI MediaPlayer/SoundPool (Phase 8; OpenAL is not linked)
 - [FEAT] **NEW**: Complete Graphical UI and HUD systems (Phase 9-24)
 - [FEAT] **NEW**: ESM data integration - 40 record types, NpcManager, Container, Player initialization, Status effects (Phase 28)
 - [FEAT] **NEW**: NAVM pathfinding runtime integration, DIAL/INFO dialogue with faction branching, REFR world object placement, 4 spell effects (Phase 29)
@@ -194,7 +196,7 @@ The engine uses a layered architecture with **Imperial Weave** as the central co
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐  │
 │  │ Animation    │ │ Skeleton     │ │ AudioManager │ │ Audio3D    │  │
 │  │ Player       │ │ (skeleton)   │ │(audio_mgr)   │ │ (audio_3d) │  │
-│  │(anim_player) │ │ Bone system  │ │ OpenAL       │ │ Spatial    │  │
+│  │(anim_player) │ │ Bone system  │ │ JNI audio    │ │ Metadata   │  │
 │  └──────────────┘ └──────────────┘ └──────────────┘ └────────────┘  │
 └─────────────────────────────────────────────────────────────────────┘
                             │
@@ -209,7 +211,7 @@ The engine uses a layered architecture with **Imperial Weave** as the central co
                             │
 ┌───────────────────────────▼─────────────────────────────────────────┐
 │                      Third-Party Libraries                          │
-│  Jolt Physics │ OpenAL │ GLM │ stb_image │ stb_truetype             │
+│  Jolt Physics │ GLM │ stb_image │ stb_truetype                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -237,10 +239,21 @@ ATK button → PlayerController.attack()
 | Metric | Target | Actual | Status |
 | --- | --- | --- | --- |
 | **FPS** | 30 fps | 60 fps | [x] EXCEED |
-| **Memory** | < 1 GB | 40 MB | [x] PASS |
 | **CPU** | < 10% | < 0.1% | [x] EXCEED |
+| **Memory** | < 1 GB | 40 MB (HUD/heap readout, not PSS) | [ ] NOT MET (PSS ~1.0 GB / device OOM #355) |
 | **Startup** | < 30 sec | 18-25 sec | [x] PASS |
-| **Stability** | 5 hours | 30+ sec | [x] PASS |
+| **Stability** | 5 hours | not verified (only 30+ sec smoke runs) | [ ] NOT VERIFIED |
+
+**Memory (PSS)** — `adb shell dumpsys meminfo <pid>` TOTAL PSS, emulator-5554 (1920x1200), isolated per stage (`am force-stop` → relaunch), 3-run medians (APK md5 `9a68ed91…`; source: `STATE.md` (45)/(46), tsumugi #355.1):
+
+| Metric | Target | Emulator actual | Device |
+| --- | --- | --- | --- |
+| **PSS** | < 1 GB | ~1.0 GB (title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB) | OOM kill during ESM load (#355) — NOT MET |
+
+- The ~40 MB figure in older notes is a **debug HUD display value (heap-style readout, not PSS)** and is not comparable to the < 1 GB PSS target.
+- Note: `#355.1` was measured before the v1.0 emulator measurement rules; run2 was excluded (missing title flag), Hair has no readiness gate, and HUD is n=1. These figures are pre-v1.0 reference only and are invalid under v1.0.
+- The FPS/CPU/frame-time figures (`60 fps`, `< 0.1%`, `16.67 ms`) are debug HUD readings under the `-no-window` headless emulator, not device-level measurements.
+- Stability validation (not yet run): a 5-hour continuous session with periodic PSS sampling to confirm it does not grow monotonically.
 
 ---
 
@@ -257,8 +270,8 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install cargo-ndk
 
 # Clone repository
-git clone https://github.com/oblivion-android/oblivion-android.git
-cd oblivion-android
+git clone https://github.com/HHKK0127/Oblivion_Android.git
+cd Oblivion_Android
 ```
 
 The Rust sources live in this repository under `rust/` (vendored from the former sibling
@@ -273,8 +286,12 @@ keep the workspace elsewhere or the build machine has no network. See [plan.md](
 
 # Output
 # Location: app/build/outputs/apk/release/app-release.apk
-# Size: ~8 MB
+# Measured debug build (2026-12): 115.4 MiB with 3 ABIs + 82.9 MiB local videos
+# (~32.5 MiB without videos). Release APK size is not measured.
 ```
+
+#### Release status
+No public releases or APK downloads are published yet (GitHub Releases: 0). Build from source and supply game data from your own purchased copy. Whether an APK that includes Oblivion game assets (BSA/ESM, videos) can be redistributed is a separate question from the source-code license in [LICENSE](LICENSE); game assets must not be redistributed.
 
 #### Install on Device
 ```bash
@@ -363,7 +380,7 @@ When **Debug Mode: ON**, real-time display:
 [x] Installation: Success
 [x] Launch: 25 seconds
 [x] FPS: 60 (stable)
-[x] Memory: 42 MB
+[x] Memory: 42 MB (HUD/heap readout, not PSS)
 [x] Duration: 30+ seconds no crash
 [x] Thermal: 38°C
 ```
@@ -373,16 +390,16 @@ When **Debug Mode: ON**, real-time display:
 [x] Installation: Success (WiFi ADB)
 [x] Launch: 18 seconds
 [x] FPS: 60 (stable)
-[x] Memory: 45 MB
+[x] Memory: 45 MB (HUD/heap readout, not PSS)
 [x] Duration: 30+ seconds no crash
 [x] Thermal: 39°C
 [x] Resolution: 2032×3048 (ultra-HD)
 ```
 
 #### Performance Baselines
-- **Frame Time**: 16.67 ms @ 60 FPS (very consistent)
-- **Memory Heap**: 49 MB total, 82% utilization
-- **CPU Top Processes**: Not in top 38 (< 0.1%)
+- **Frame Time**: 16.67 ms @ 60 FPS (very consistent; debug HUD reading under the -no-window headless emulator, not a device measurement)
+- **Memory Heap**: 49 MB total, 82% utilization (legacy HUD/heap readout, not PSS)
+- **CPU Top Processes**: Not in top 38 (< 0.1%; HUD/emulator reading, not a device measurement)
 - **Battery Drain**: 1-2%/hour at 50% brightness
 
 ---
@@ -390,7 +407,7 @@ When **Debug Mode: ON**, real-time display:
 ### [ARCH] Project Structure
 
 ```
-oblivion-android/
+Oblivion_Android/
 ├── app/src/main/
 │   ├── java/com/example/oblivion/
 │   │   ├── MainActivity.java
@@ -435,7 +452,7 @@ oblivion-android/
 | Phase 6 | Optimization | [x] Complete | Performance, testing, docs |
 | Phase 7 | Release Prep | [x] Complete | Documentation |
 | Phase 7.1 | Enhanced Features | [x] Complete | Save/Load, improved UI |
-| Phase 8 | Audio & Post-Processing | [x] Complete | OpenAL 3D Audio, RetroFilter, SaveLoadUI |
+| Phase 8 | Audio & Post-Processing | [x] Complete | JNI audio (MediaPlayer/SoundPool), RetroFilter, SaveLoadUI |
 | Phase 24 | Complete UI & HUD System | [x] Complete | Inventory, Map, Quests, HUD |
 | Phase 25 | BSA/ESM Parsing Engine | [x] Complete | BSA archive reader, ESM file parser with full GRUP hierarchy |
 | Phase 26 | ESM Data-Driven World | [x] Complete | CELL, NPC_, WEAP, REFR, LAND, WRLD, SPEL, LVLI/LVLC, NAVM, ARMO record parsing from Oblivion.esm |
@@ -445,7 +462,7 @@ oblivion-android/
 | Phase 30 | NIF Skeleton/Skinning + Collision + Animation | [~] Core complete | Skeleton/skinning, collision, NiControllerManager/Sequence parsing, AnimationPlayer runtime, and integration tests are complete. NiKeyframeController/NiKeyframeData/NiTransformController readers and controller-reference resolution remain pending the Rust/RE contract; they are intentionally inert rather than guessed. |
 | Phase 31 | PlayerController Integration + World Loading | [x] Complete | Steps 1-10: WorldEntity struct with NIFCache, WorldLoader (loadStatic/loadDynamic/loadActor), PlayerController extended (Skeleton+AnimationPlayer+CharacterController integration, hysteresis animation state machine, fixed/variable timestep separation, combat stance+attack), WorldEntity rendering with skinning shader, PlayerController wired to actor skeleton/animation |
 | Phase 32 | Animation & Audio Integration | [x] Complete | AnimationSubscriber (EventBus→AnimationPlayer bridge), AudioSubscriber (EventBus→AudioManager bridge), SpellSelectionPanel UI, AnimationPlayer.findSequenceByName(), WorldLoader entity storage + NPC→Entity mapping, Imperial Weave Event.targetId field |
-| Phase 33 | Combat Sound Assets + NPC Spatial Audio | [x] Complete | Dedicated combat sounds (hit_blade/blunt/axe/unarmed, block, parry, dodge, death), NPC spatial audio callback, AudioSubscriber event→sound mappings |
+| Phase 33 | Combat Sound Assets + NPC Spatial Audio | [x] Complete | Dedicated combat sounds (hit_blade/blunt/axe/unarmed, block, parry, dodge, death), NPC sound-position callback (position metadata only; SoundPool playback is 2D), AudioSubscriber event→sound mappings |
 | Phase 34 | Weapon-Type Sounds + Quick-Slot Spells | [x] Complete | Weapon-type hit sound routing (CombatManager→AudioSubscriber), SpellSelectionPanel school colors, Quick-slot spells (F1-F4) |
 | Phase 35 | Radiant AI System | [x] Complete | AI Package System (15 types), Priority-based PackageStack, AIScheduler (24h time-based), NavMesh pathfinding, Stuck detection, Default daily schedule, Combat/Flee override |
 | Phase 36 | Jolt Physics Integration | [x] Complete | PhysicsManager singleton, CharacterVirtual player/NPC, HeightFieldShape terrain, Fixed timestep (1/60s), Raycast API, ImperialWeave phase integration |
@@ -465,11 +482,11 @@ oblivion-android/
 | Phase 64 | Real Data Pipeline | [x] Complete | Decode all 20 missing ESM record types (ACHR, ACRE, PGRD, GMST, LTEX, WATR, AMMO, GLOB, FURN, IDLE, LSCR, SGST, EFSH, SLGM, CSTY, ...), fix BSA v103 folder table, verified on emulator against real Oblivion.esm, build success on 4 ABIs |
 | Phase 65 | Full World Rendering | [~] In Progress | Terrain mesh + LTEX/VTXT layer blending, WATR water material, WTHR sky dome, door transitions (XTEL), interior REFR NIF geometry, landscape LOD blocks from the shipped BSAs (object LOD and on-device verification remain) |
 | Phase 66 | Characters and AI | [ ] Pending | ACHR/ACRE placement, NPC_/CREA decode, skeleton/animation (KF), PACK, PGRD pathfinding, face generation, lip sync (skeleton + animation readers already byte-exact on the corpus) |
-| Phase 67 | Full Script VM Compatibility | [~] In Progress | SCDA instruction format byte-verified (2,393/2,393 blocks walk to an exact end), opcode table re-derived from the real ESM; native SCDA decoder/VM branch awaiting merge |
+| Phase 67 | Full Script VM Compatibility | [~] In Progress | Extends the Phase 37 prototype. SCDA instruction format byte-verified (2,393/2,393 blocks walk to an exact end), opcode table re-derived from the real ESM; native SCDA decoder/VM branch awaiting merge |
 | Phase 68 | Game Systems and GUI | [x] Complete | ESM-driven inventory, weapons, enchantments and factions with real FormIDs; merchant shops from `NPC_` `CNTO`, `UIShop` barter screen, single shared player inventory |
 | Phase 69 | Persistence | [~] In Progress | Save format v5 - container contents, quest state, script globals, merchant `MERC` block, loading-screen progress bar |
 | Phase 70 | Mods and Load Order | [~] In Progress | `plugins.txt` parse/serialise/order, FormID index remapping, `Oblivion.ini` settings layer, Data Files launcher screen |
-| Phase 37 | Script VM | [x] Complete | Oblivion VM bytecode interpreter (47 opcodes), 118 game functions (Tier 1+2), ScriptManager, ExecutionContext, disassembler |
+| Phase 37 | Script VM (initial prototype) | [x] Complete (historical) | Oblivion VM bytecode interpreter (47 opcodes), 118 game functions (Tier 1+2), ScriptManager, ExecutionContext, disassembler. Current full SCDA compatibility is tracked as Phase 67. |
 | Phase 38 | Script VM Testing | [x] Complete | 20 unit tests (ExecutionContext, ScriptVM, Opcodes, ScriptFunctions, ScriptManager), build verification |
 | Phase 39 | Quest Flow System | [x] Complete | QuestFlowController, QuestStageManager, QuestObjectiveTracker, QuestRewards, QuestRecord parsing |
 | Phase 40 | NPC Dialogue Tree | [x] Complete | DialogueTree, DialogueRunner, DialogueFilterEngine, DialogueHistory, DialogueRecord, DialogueIntegration |
@@ -550,7 +567,7 @@ See [docs/README.md](docs/README.md) for complete documentation.
 
 ### [START] Future Enhancements (Phase 37+)
 
-- [SYS] Script VM (Oblivion script execution) - Phase 37 (Complete)
+- [SYS] Script VM (Oblivion script execution) - Phase 37 prototype complete (historical); full compatibility in Phase 67 (in progress)
 - [MAP] Map with quest markers - Phase 56 (Complete)
 - [PERF] Device-side ESM rendering verification - Phase 57 (Complete)
 - [GAME] Controller support - Phase 58 (Complete)
@@ -637,7 +654,7 @@ Found a bug? Please:
 
 #### Development Statistics
 - **Total Development Time**: ~15 weeks
-- **Total Commits**: 60+
+- **Total Commits**: 2,080 at master 235032e0 (2027-01-01)
 - **Bug Fixes**: 30+
 - **Features Implemented**: 30+
 - **Performance Optimizations**: 10+
@@ -665,7 +682,7 @@ Found a bug? Please:
 #### Libraries
 - GLM (Mathematics)
 - Jolt Physics (Physics)
-- OpenAL-Soft (Audio)
+- JNI audio bridge (Android MediaPlayer + SoundPool; OpenAL is not linked)
 - stb_image.h (PNG loading)
 
 #### Tools
@@ -703,7 +720,8 @@ Found a bug? Please:
 
 ### [LIC] License
 
-See [LICENSE](LICENSE) for full terms.
+See [LICENSE](LICENSE) for full terms and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled third-party components.
 
 Proprietary - Experimental Port
 *Not licensed for commercial use or redistribution*
@@ -719,10 +737,10 @@ Proprietary - Experimental Port
 
 ---
 
-**Status**: Phase 65 in progress, Phase 68 complete — ESM-driven game systems and merchant trade landed; pure-logic asset/plugin layers migrating to Rust (Phases 1-3 done)
-**Last Updated**: 2026-11-29
+**Status**: Phase 65 / 67 / 69 / 70 in progress, Phase 66 pending, Phase 68 complete
+**Last Updated**: 2027-01-01
 **Version**: 0.1.0
-**Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, OpenAL 3D Audio, RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Spatial Audio (Phase 33), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder), Endurance-derived maxHealth with race ATTR modifiers (#197)
+**Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, JNI Audio (MediaPlayer/SoundPool), RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Sound Position Callback (Phase 33, metadata only), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder), Endurance-derived maxHealth with race ATTR modifiers (#197)
 
 **Next**: Phase 65 remainder (object LOD `.lod`/`.cmp` loader + on-device verification), Phase 66 (characters and AI), Phase 70 (mods and load order)
 
@@ -734,9 +752,11 @@ Proprietary - Experimental Port
 
 ## 日本語
 
+> **The Elder Scrolls IV: Oblivion の購入済みデータ（BSA/ESM）が必要です。** ゲームデータは本リポジトリに含まれていません。
+
 The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版です。C++17 と OpenGL ES 3.0、Android NDK で構築され、純粋ロジックのアセット/プラグイン層は Rust で C ABI 経由に実装しています。
 
-**0.1.0 — Phase 64 完了（20種の不足していたESMレコードタイプをすべてデコードし、実機のOblivion.esmで検証済み）。Phase 65 (フルワールドレンダリング) は進行中、Phase 68 (ESMデータ駆動のゲームシステムとGUI) は完了、純粋ロジック層のRust移行が進行中（Phase 1-3 完了）です。**
+**0.1.0 — Phase 64 完了。Phase 65（フルワールドレンダリング）、Phase 67（スクリプトVM互換性）、Phase 69（永続化）、Phase 70（モッドとロード順）は進行中、Phase 66（キャラクターとAI）は保留、Phase 68（ESMデータ駆動のゲームシステムとGUI）は完了です。純粋ロジックのアセット/プラグイン層は Rust で C ABI 経由に実装しています。**
 
 アプリのバージョンは `app/build.gradle`（`versionName` / `versionCode`）の 1 箇所のみで定義します。
 以下の開発フェーズ表でフェーズ番号の隣に付いているバージョン表記は開発時の履歴タグであり、リリース版数ではありません。
@@ -760,7 +780,7 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 - [x] **デバッグHUD** - FPS・フレームタイム・メモリ・システム情報オーバーレイ
 - [x] **設定システム** - デバッグモード・言語設定の永続化
 - [x] **セーブ/ロード** - スロット管理付きゲーム状態の永続化
-- [x] **OpenAL 3Dオーディオ** - 距離減衰付き空間オーディオ
+- [x] **オーディオ (JNI MediaPlayer + SoundPool)** - BGM/ボイスは MediaPlayer、短い SE は SoundPool。現行 Android ビルドに OpenAL はリンクされておらず、3D/距離減衰は適用されません
 - [x] **レトロフィルター** - ピクセル化・スキャンライン・色数制限・CRT歪み・フィルムグレイン
 - [x] **完全なUI・HUDシステム** (Phase 9-24) - インベントリ、マップ、ステータス、クエストログ、会話、ポーズ、戦闘HUD等
 
@@ -774,12 +794,12 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 - [FEAT] NPC間リアルタイム戦闘
 - [FEAT] **新機能**: スロット管理付きセーブ/ロード (Phase 8)
 - [FEAT] **新機能**: デバッグモード・レトロフィルター設定 (Phase 8)
-- [FEAT] **新機能**: 距離減衰付き3D空間オーディオ (Phase 8)
+- [FEAT] **新機能**: JNI MediaPlayer/SoundPool によるオーディオ再生 (Phase 8、OpenAL 未リンク)
 - [FEAT] **新機能**: 完全なグラフィカルUIとHUDシステムの実装 (Phase 9-24)
 - [FEAT] **新機能**: ESMデータ統合 - 40種レコード、NPCマネージャー、コンテナ、プレイヤー初期化、ステータス効果 (Phase 28)
 - [FEAT] **新機能**: NAVMパスファインディングランタイム統合、派閥分岐付きDIAL/INFO会話、REFRワールドオブジェクト配置、4つの呪文エフェクト (Phase 29)
 - [FEAT] **新機能**: Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel (Phase 32)
-- [FEAT] **新機能**: 専用コンバットサウンド、NPC空間オーディオ (Phase 33)
+- [FEAT] **新機能**: 専用コンバットサウンド、NPC サウンド位置コールバック (Phase 33、位置メタデータのみ)
 - [FEAT] **新機能**: 武器タイプサウンドルーティング、クイックスロット呪文 (Phase 34)
 - [FEAT] **新機能**: Radiant AIシステム - AIパッケージシステム、スケジューラ、NavMeshパスファインディング統合 (Phase 35)
 - [FEAT] **新機能**: Distant LODシステム - LODメッシュ生成、視錐台カリング、HorizonRing山岳 (Phase 50)
@@ -826,10 +846,21 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 | 指標 | 目標 | 実測 | 状態 |
 | --- | --- | --- | --- |
 | **FPS** | 30 fps | 60 fps | [x] 超過 |
-| **メモリ** | < 1 GB | 40 MB | [x] 合格 |
 | **CPU** | < 10% | < 0.1% | [x] 超過 |
+| **メモリ** | < 1 GB | 40 MB（HUD/ヒープ表示値、PSS ではない） | [ ] 未達（PSS 約 1.0 GB / 実機 OOM #355） |
 | **起動時間** | < 30秒 | 18-25秒 | [x] 合格 |
-| **安定性** | 5時間 | 30秒以上 | [x] 合格 |
+| **安定性** | 5時間 | 未検証（30秒以上の smoke のみ） | [ ] 未検証 |
+
+**メモリ (PSS)** — emulator-5554（1920x1200）で stage ごとに隔離（`am force-stop` → 再起動）して 3 run 計測した `adb shell dumpsys meminfo <pid>` の TOTAL PSS 中央値（APK md5 `9a68ed91…`、出典: `STATE.md` (45)/(46)・tsumugi #355.1）:
+
+| 指標 | 目標 | エミュレータ実測 | 実機 |
+| --- | --- | --- | --- |
+| **PSS** | < 1 GB | 約 1.0 GB（title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB） | ESM ロード中に OOM kill（#355）— 未達 |
+
+- 旧テスト記録の約 40 MB は **デバッグ HUD の表示値（ヒープ系の読み値、PSS ではない）** であり、< 1 GB の PSS 目標とは比較できません。
+- 注: `#355.1` は v1.0 エミュレータ計測ルール適用前の計測です（run2 は title フラグ欠落で除外、Hair は gate 未整備、HUD は n=1）。v1.0 では invalid 扱いの参考値です。
+- FPS/CPU/フレームタイムの値（`60 fps`、`< 0.1%`、`16.67 ms`）は `-no-window` ヘッドレス・デバッグ HUD の読み値であり、実機計測ではありません。
+- 安定性の検証条件（未計測）: 5 時間連続稼働させ、PSS を定期採取して単調増加しないことを確認する。
 
 ---
 
@@ -846,8 +877,8 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install cargo-ndk
 
 # リポジトリのクローン
-git clone https://github.com/oblivion-android/oblivion-android.git
-cd oblivion-android
+git clone https://github.com/HHKK0127/Oblivion_Android.git
+cd Oblivion_Android
 ```
 
 Rustソースはこのリポジトリの `rust/` に統合されています（2026-11-09 に旧姉妹ディレクトリ
@@ -863,8 +894,12 @@ Rustソースはこのリポジトリの `rust/` に統合されています（2
 
 # 出力先
 # Location: app/build/outputs/apk/release/app-release.apk
-# サイズ: 約8 MB
+# 実測デバッグビルド（2026-12 計測）: 3 ABI + ローカル動画 82.9 MiB 込みで 115.4 MiB
+# （動画を除くと約 32.5 MiB）。リリース APK のサイズは未計測。
 ```
+
+#### リリース状況
+公開リリースや配布 APK はありません（GitHub Releases 0 件）。ソースからビルドし、ゲームデータは購入済みのものを自身で用意してください。Oblivion のゲーム資産（BSA/ESM・動画）を含む APK を再配布できるかは [LICENSE](LICENSE) のソースコードライセンスとは別問題であり、ゲーム資産を再配布しないでください。
 
 #### デバイスへのインストール
 ```bash
@@ -953,7 +988,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 [x] インストール: 成功
 [x] 起動: 25秒
 [x] FPS: 60（安定）
-[x] メモリ: 42 MB
+[x] メモリ: 42 MB（HUD/ヒープ表示値、PSS ではない）
 [x] 継続: 30秒以上クラッシュなし
 [x] 温度: 38°C
 ```
@@ -963,16 +998,16 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 [x] インストール: 成功（WiFi ADB）
 [x] 起動: 18秒
 [x] FPS: 60（安定）
-[x] メモリ: 45 MB
+[x] メモリ: 45 MB（HUD/ヒープ表示値、PSS ではない）
 [x] 継続: 30秒以上クラッシュなし
 [x] 温度: 39°C
 [x] 解像度: 2032×3048（ウルトラHD）
 ```
 
 #### パフォーマンス基準
-- **フレームタイム**: 16.67 ms @ 60 FPS（非常に安定）
-- **メモリヒープ**: 合計49 MB、使用率82%
-- **CPU上位プロセス**: 上位38位外（0.1%未満）
+- **フレームタイム**: 16.67 ms @ 60 FPS（非常に安定。`-no-window` ヘッドレス・デバッグ HUD の読み値で、実機計測ではない）
+- **メモリヒープ**: 合計49 MB、使用率82%（旧 HUD/ヒープ計測、PSS ではない）
+- **CPU上位プロセス**: 上位38位外（0.1%未満。HUD/エミュレータ読み値で、実機計測ではない）
 - **バッテリー消費**: 輝度50%で1-2%/時
 
 ---
@@ -980,7 +1015,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ### [ARCH] プロジェクト構成
 
 ```
-oblivion-android/
+Oblivion_Android/
 ├── app/src/main/
 │   ├── java/com/example/oblivion/
 │   │   ├── MainActivity.java
@@ -1026,7 +1061,7 @@ oblivion-android/
 | Phase 6 | 最適化 | [x] 完了 | パフォーマンス、テスト、ドキュメント |
 | Phase 7 | リリース準備 | [x] 完了 | ドキュメント |
 | Phase 7.1 | 拡張機能 | [x] 完了 | セーブ/ロード、改善されたUI |
-| Phase 8 | オーディオ＆ポストプロセス | [x] 完了 | OpenAL 3Dオーディオ、レトロフィルター、セーブ/ロードUI |
+| Phase 8 | オーディオ＆ポストプロセス | [x] 完了 | JNI オーディオ (MediaPlayer/SoundPool)、レトロフィルター、セーブ/ロードUI |
 | Phase 24 | 完全なUI＆HUDシステム | [x] 完了 | インベントリ、マップ、クエスト、HUD |
 | Phase 25 | BSA/ESMパースエンジン | [x] 完了 | BSAアーカイブリーダー、完全GRUP階層付きESMパーサー |
 | Phase 26 | ESMデータ駆動ワールド | [x] 完了 | Oblivion.esm からの10種レコードパース |
@@ -1036,7 +1071,7 @@ oblivion-android/
 | Phase 30 | NIFスケルトン/スキニング＋衝突＋アニメーション | [~] コア完了 | スケルトン/スキニング、衝突、NiControllerManager/Sequence解析、AnimationPlayerランタイム、統合テストは完了。NiKeyframeController/NiKeyframeData/NiTransformControllerのリーダーとコントローラー参照解決は、Rust/RE契約確定待ちのため未実装（推測実装を避けて明示的に停止） |
 | Phase 31 | PlayerController統合＋ワールドロード | [x] 完了 | Step 1-10: WorldEntity構造体（NIFCache付き）、WorldLoader（loadStatic/loadDynamic/loadActor）、PlayerController拡張（Skeleton＋AnimationPlayer＋CharacterController統合、ヒステリシス付きアニメーション状態マシン、固定/可変タイムステップ分離、戦闘構え＋攻撃）、WorldEntityスキニングシェーダー描画、PlayerControllerスケルトン/アニメーション統合 |
 | Phase 32 | アニメーション＆オーディオ統合 | [x] 完了 | AnimationSubscriber（EventBus→AnimationPlayerブリッジ）、AudioSubscriber（EventBus→AudioManagerブリッジ）、SpellSelectionPanel UI、AnimationPlayer.findSequenceByName()、WorldLoaderエンティティストレージ＋NPC→Entityマッピング、Imperial Weave Event.targetIdフィールド |
-| Phase 33 | コンバットサウンド＋NPC空間オーディオ | [x] 完了 | 専用コンバットサウンド（hit_blade/blunt/axe/unarmed、block、parry、dodge、death）、NPC空間オーディオコールバック、AudioSubscriberイベント→サウンドマッピング |
+| Phase 33 | コンバットサウンド＋NPC空間オーディオ | [x] 完了 | 専用コンバットサウンド（hit_blade/blunt/axe/unarmed、block、parry、dodge、death）、NPC サウンド位置コールバック（位置メタデータのみ）、AudioSubscriberイベント→サウンドマッピング |
 | Phase 34 | 武器タイプサウンド＋クイックスロット呪文 | [x] 完了 | 武器タイプヒットサウンドルーティング（CombatManager→AudioSubscriber）、SpellSelectionPanel学校カラー、クイックスロット呪文（F1-F4） |
 | Phase 35 | Radiant AIシステム | [x] 完了 | AIパッケージシステム（15種）、優先度ベースPackageStack、AIScheduler（24h時間ベース）、NavMeshパスファインディング、スタック検出、デフォルト日課、コンバット/フリーオーバーライド |
 | Phase 36 | Jolt Physics統合 | [x] 完了 | PhysicsManagerシングルトン、CharacterVirtual player/NPC、HeightFieldShape地形、固定タイムステップ（1/60s）、Raycast API、ImperialWeaveフェーズ統合 |
@@ -1047,16 +1082,32 @@ oblivion-android/
 | Phase 54 | Imperial Weave v4.0 | [x] 完了 | 15フェーズパイプライン、ImperialWeaveConfig、ServiceLocator、12イベントタイプ、フレームバジェット（16.6ms） |
 | Phase 55 | エンジンポリッシュ＆最適化 | [x] 完了 | FrameBudgetManager、MemoryDefrag、ShaderCache、OcclusionCuller、BatchRenderer、FaceGenブラッシュアップ、Jolt Physics拡張 |
 | Phase 56 | Gamebryo完成 | [x] 完了 | ParticleSystem（7プリセット）、PostProcessPipeline（8エフェクト）、WaterRenderer（Gerstner波、6種）、SkyWeatherSystem（8天候、昼夜）、SceneGraph（階層、AABB）、MaterialSystem（8テクスチャスロット、8デフォルト） |
+| Phase 58 | アセット最適化 | [x] 完了 | AssetExtractor、TextureCompressor（ASTC/ETC2）、AudioCompressor（WAV→OGG/MP3）、LODSystem |
+| Phase 59 | パフォーマンス最適化 | [x] 完了 | OcclusionCuller（階層Zバッファ）、ShaderCache（LRUキャッシュ）、MemoryPool（オブジェクトプール） |
+| Phase 60 | 最終テスト＆リリース | [x] 完了 | ビルド検証、APK解析、圧縮ツール |
+| Phase 61 | SpeedTreeレンダラー検証 | [x] 完了 | SpeedTreeレンダラー検証（plan.md 参照） |
 | Phase 62 | Foundation | [x] 完了 | Gradle定義の統合、バージョン一貫性（build.gradleを唯一の情報源に）、Kotlin DSL競合の除去、テストスイート接続、法的監査 |
 | Phase 63 | Performance Foundation | [x] 完了 | TextRendererのバッチ処理（グリフアトラス＋インスタンシング）、毎フレームのLOGI削除、glGetProgramivキャッシュ、描画コール結合 |
 | Phase 64 | 実データパイプライン | [x] 完了 | 20種の不足ESMレコードタイプを全デコード（ACHR、ACRE、PGRD、GMST、LTEX、WATR、AMMO、GLOB、FURN、IDLE、LSCR、SGST、EFSH、SLGM、CSTY他）、BSA v103フォルダテーブル修正、エミュレータで実Oblivion.esm検証、4 ABIでビルド成功 |
 | Phase 65 | フルワールドレンダリング | [~] 進行中 | LTEX/VTXTレイヤーブレンド付き地形メッシュ、WATR由来の水マテリアル、WTHR由来のスカイドーム、ドア遷移（XTEL）、屋内REFR NIFジオメトリ、同梱BSAからのランドスケープLODブロック。残件: オブジェクトLOD（`.lod`/`.cmp`）ローダーと実機検証 |
-| Phase 66 | キャラクターとAI | [ ] 保留 | 走るアニメーション、NPCの攻撃、装備表示、AI状態遷移。資産側は準備完了、ゲームロジックの追加待ち |
-| Phase 67 | スクリプトVM拡張 | [~] 進行中 | `hhkk0127-script-vm-expansion` ブランチは完全な実装済み（2,393 SCDAオペコード、2,393/2,393バイト一致で検証済み）。未マージのネイティブSCDA分岐とのブロック解除待ち |
+| Phase 66 | キャラクターとAI | [ ] 保留 | ACHR/ACRE 配置、NPC_/CREA デコード、スケルトン/アニメーション（KF）、PACK、PGRD パスファインディング、フェイス生成（EGM）、リップシンク（LIP）。スケルトン・アニメーションリーダーはコーパスでバイト一致検証済み |
+| Phase 67 | スクリプトVM拡張 | [~] 進行中 | Phase 37 のプロトタイプを拡張。`hhkk0127-script-vm-expansion` ブランチは完全な実装済み（2,393 SCDAオペコード、2,393/2,393バイト一致で検証済み）。未マージのネイティブSCDA分岐とのブロック解除待ち |
 | Phase 68 | ESMデータ駆動ゲームシステム | [x] 完了 | ゲームの状態の唯一の実装はESMデータ。インベントリ（`InventoryManager::loadItemsFromESM`）、武器（`CombatManager::loadWeaponsFromESM`）、エンチャント（`EnchantingSystem::loadEnchantmentsFromESM`）、派閥（FACTレコードから解決）。ハードコードFormIDはすべて置換済み。商店は元の `NPC_` `CNTO` リストから構築され、`UIShop` 取引画面、`merchants` / `useshop` コンソールコマンド、単一インベントリ |
 | Phase 69 | セーブフォーマットv5 | [~] 進行中 | コンテナ内容、クエスト状態、スクリプトグローバル、商店の所持金/在庫（`MERC` ブロック）を永続化。`tests/merchant_persistence_tests.cpp`（39チェック） |
 | Phase 70 | モッドとロード順 | [~] 進行中 | `plugins.txt` の解析/保存/整列、FormIDインデックス再マッピング、`Oblivion.ini` 設定レイヤー（settings.txt > Oblivion.ini > 既定値）、データファイルランチャー画面 |
-| Phase 37 | スクリプトVM | [x] 完了 | Oblivion VMバイトコードインタプリタ（47オプコード）、118ゲーム関数（Tier 1+2）、ScriptManager、ExecutionContext、逆アセンブラ |
+| Phase 37 | スクリプトVM（初期プロトタイプ） | [x] 完了（履歴） | Oblivion VMバイトコードインタプリタ（47オペコード）、118ゲーム関数（Tier 1+2）、ScriptManager、ExecutionContext、逆アセンブラ。現在の完全なSCDA互換は Phase 67 で管理 |
+| Phase 38 | スクリプトVMテスト | [x] 完了 | 20 ユニットテスト（ExecutionContext、ScriptVM、Opcodes、ScriptFunctions、ScriptManager）、ビルド検証 |
+| Phase 39 | クエストフローシステム | [x] 完了 | QuestFlowController、QuestStageManager、QuestObjectiveTracker、QuestRewards、QuestRecord パース |
+| Phase 40 | NPC 会話ツリー | [x] 完了 | DialogueTree、DialogueRunner、DialogueFilterEngine、DialogueHistory、DialogueRecord、DialogueIntegration |
+| Phase 41 | バイナリセーブシステム | [x] 完了 | SaveManager（バイナリ形式）、SaveSlotManager、AutoSave、Serializable インターフェース、システム登録 |
+| Phase 42 | ゲームループ統合 | [x] 完了 | StateManager、InputRouter、GameLoopCoordinator、SceneRenderer、DebugConsole、PerformanceProfiler |
+| Phase 43 | UI/UX システム | [x] 完了 | TouchGestureHandler、MenuTransitionManager、HudLayout、ControlSchemeManager、AccessibilityManager |
+| Phase 44 | パフォーマンス最適化 | [x] 完了 | MemoryPool、RenderOptimizer、AsyncTaskManager、CacheManager、ProfilerDashboard |
+| Phase 45 | ユニットテスト | [x] 完了 | 37 テストケース、+1,089 行 |
+| Phase 46 | アセットパイプライン | [x] 完了 | TextureManager、MeshLoader、WorldDataLoader、BSA/ESM/NIF リーダー（+2,487 行） |
+| Phase 47 | オーディオシステム | [x] 完了 | AudioDecoder、BgmManager、SoundEffectManager（+2,176 行） |
+| Phase 48 | 統合テスト | [x] 完了 | 12 統合テストケース（+1,159 行） |
+| Phase 49 | コントロール＆入力 | [x] 完了 | GamepadMapper、TouchCalibration、InputVisualizer、HudCustomizer（+1,812 行） |
 
 ---
 
@@ -1102,7 +1153,7 @@ oblivion-android/
 - ~~イベントバスシステムなし~~ [x] Imperial Weave EventBus実装（Phase 32）
 - ~~アニメーション/オーディオサブスクライバなし~~ [x] AnimationSubscriber/AudioSubscriber実装（Phase 32）
 - ~~コンバットサウンドなし~~ [x] 専用コンバットサウンド実装（Phase 33）
-- ~~NPC空間オーディオなし~~ [x] NPC空間オーディオコールバック実装（Phase 33）
+- ~~NPC空間オーディオなし~~ [x] NPC サウンド位置コールバック実装（Phase 33、位置メタデータのみ）
 - ~~武器タイプサウンドルーティングなし~~ [x] 武器タイプヒットサウンドルーティング実装（Phase 34）
 - ~~クイックスロット呪文なし~~ [x] F1-F4クイックスロット呪文実装（Phase 34）
 - ~~Radiant AIシステムなし~~ [x] AIパッケージシステム＋スケジューラ実装（Phase 35）
@@ -1124,7 +1175,7 @@ oblivion-android/
 
 ### [START] 将来の拡張 (Phase 37+)
 
-- [SYS] スクリプトVM（Oblivionスクリプト実行） - Phase 37（完了）
+- [SYS] スクリプトVM（Oblivionスクリプト実行） - Phase 37 のプロトタイプ完了（履歴）、完全互換は Phase 67（進行中）
 - [MAP] クエストマーカー付きマップ - Phase 56（完了）
 - [PERF] デバイス上でのESMレンダリング検証 - Phase 57（完了）
 - [GAME] コントローラー対応 - Phase 58（完了）
@@ -1211,7 +1262,7 @@ oblivion-android/
 
 #### 開発統計
 - **総開発時間**: 約15週間
-- **総コミット数**: 60以上
+- **総コミット数**: 2,080（master 235032e0、2027-01-01 時点）
 - **バグ修正**: 30以上
 - **実装機能数**: 30以上
 - **パフォーマンス最適化**: 10以上
@@ -1239,7 +1290,7 @@ oblivion-android/
 #### ライブラリ
 - GLM（数学）
 - Jolt Physics（物理）
-- OpenAL-Soft（オーディオ）
+- JNI オーディオブリッジ（Android MediaPlayer + SoundPool、OpenAL 未リンク）
 - stb_image.h（PNG読み込み）
 
 #### ツール
@@ -1277,7 +1328,8 @@ oblivion-android/
 
 ### [LIC] ライセンス
 
-詳細は [LICENSE](LICENSE) を参照してください。
+プロジェクトの条件は [LICENSE](LICENSE)、同梱サードパーティコンポーネントは
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
 
 独自ライセンス - 実験的移植
 *商業使用または再配布のライセンスはありません*
@@ -1293,11 +1345,11 @@ oblivion-android/
 
 ---
 
-**状態**: Phase 65 進行中、Phase 68 完了 - ESMデータ駆動のゲームシステムと商店取引が完了。純粋ロジックのアセット/プラグイン層はRust移行中（Phase 1-3 完了）
+**状態**: Phase 65 / 67 / 69 / 70 進行中、Phase 66 保留、Phase 68 完了
 
-**最終更新**: 2026-11-29
+**最終更新**: 2027-01-01
 **バージョン**: 0.1.0
 
-**機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、OpenAL 3Dオーディオ、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC空間オーディオ（Phase 33）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー、Endurance由来のmaxHealthと種族ATTR補正 (#197)
+**機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、JNI オーディオ（MediaPlayer/SoundPool）、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC サウンド位置コールバック（Phase 33、位置メタデータのみ）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー、Endurance由来のmaxHealthと種族ATTR補正 (#197)
 
 **次回**: Phase 65 の残件（オブジェクトLOD `.lod`/`.cmp` ローダー＋実機検証）、Phase 66（キャラクターとAI）、Phase 70（モッドとロード順）
