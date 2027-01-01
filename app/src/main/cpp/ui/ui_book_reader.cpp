@@ -562,6 +562,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
     // book_menu_traits.h). The fallback only runs when the asset is missing.
     bool menuOk = false;
     std::string menuError;
+    int fontIndex = oblivion::ui::kBookMenuFallbackFontIndex;
     if (menuXmlLoader_) {
         if (bookMenuXml_.empty()) {
             std::string xml;
@@ -573,6 +574,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
             if (traits.ok) {
                 pageWidthXml_ = traits.page_width;
                 wrapWidthXml_ = traits.wrap_width;
+                fontIndex = traits.font_index;
                 bodyFont_ = static_cast<FontType>(oblivion::ui::MenuUiBuilder::fontIndex(
                     std::to_string(traits.font_index)));
                 menuOk = true;
@@ -595,9 +597,9 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
              menuError.c_str(), pageWidthXml_, wrapWidthXml_,
              textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?");
     }
-    LOGI("book menu: wrap=%.0f page=%.0f font=%s source=%s",
+    LOGI("book menu: wrap=%.0f page=%.0f font=%s fontIndex=%d source=%s",
          wrapWidthXml_, pageWidthXml_,
-         textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?",
+         textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?", fontIndex,
          menuOk ? "book_menu.xml" : "fallback");
 
     ImageStats imgStats;
@@ -647,6 +649,9 @@ void UIBookReader::closeBook() {
     pages.clear();
     releaseImageTextures();
     releasePaperTexture();
+    // #261 1b review: drop the cached menus/book_menu.xml on close so a replaced
+    // game-data directory is picked up on the next open without a process restart.
+    bookMenuXml_.clear();
     imageSrcs_.clear();
     bookTitle.clear();
     spread_ = 0;
@@ -715,9 +720,9 @@ void UIBookReader::paginate(const std::string& body) {
     const float mult = TextRenderer::kDefaultFontSizeMultiplier;
     const float activeSize = textRenderer->getFontSize(wrapFace);
     const float effFontScale = bodyScale_ * (activeSize / 22.0f) * mult;
-    // The evaluated face is pinned for wrap and draw. WRONG_FONT stays in the
-    // log format for compatibility but is structurally unreachable now.
-    const bool bookFont = wrapFace == bodyFont_;
+    // Keep the Kingthings_Regular canary: retail book_menu.xml evaluates user5=1
+    // (Kingthings_Regular), so any other wrap face is still reported as WRONG_FONT.
+    const bool bookFont = wrapFace == FontType::KingthingsRegular;
     const float expectRatio = mult / wrapWidthXml;
     const float actualRatio = bodyWidth > 0.0f ? effFontScale / bodyWidth : 0.0f;
     const bool ratioOk = std::fabs(actualRatio - expectRatio) <= 1e-6f;

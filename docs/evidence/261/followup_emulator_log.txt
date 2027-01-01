@@ -1,0 +1,4 @@
+01-01 11:49:38.426  9922  9922 I ConsoleInputBridge: Console command: readbook 0x00003AA3
+01-01 11:49:38.439  9922  9922 I UIComponent: book menu: wrap=510 page=510 font=Kingthings Regular fontIndex=1 source=book_menu.xml
+01-01 11:49:38.486  9922  9922 I UIComponent: paginate: bodyChars=32 bodyWidth=637.50 scale=0.9821 fontScale=1.4375 font=Kingthings Regular fontSize=28.0 screen=1920x1200 canvasScale=1.2500 ratio=0.00225490 expect=0.00225490 wrapLimit=680 lines=3 pages=2
+01-01 11:49:38.486  9922  9922 I Renderer: Book opened: 0x00003AA3 'Tome of Unlife' (121 chars)

@@ -484,7 +484,8 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
     const glm::vec4 white(1.0f, 1.0f, 1.0f, alpha);
     // #004 Unit C / v681/v723/v767: _border_thickness = 44 is authored on the
     // 1280x960 canvas, so the device thickness is 44 * canvasScale(screenW, screenH).
-    const float solid = kGenericBorder * canvasScale(screenW, screenH);
+    const float canvasScaleValue = canvasScale(screenW, screenH);
+    const float solid = kGenericBorder * canvasScaleValue;
     const float solidU = kGenericSolidAxis / kGenericTileAxis;
     const float bottomV = kGenericBottomAxis / kGenericTileAxis;
     const float rightU = kGenericRightAxis / kGenericTileAxis;
@@ -498,8 +499,13 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
     // texture is the crop region and filewidth/fileheight are that texture's size. The
     // original divides by filewidth = texW * (zoom/100) / [esi+0x40] (0x58F092 / 0x58F0BB);
     // the port keeps those two factors as constants (defaults 100 and 1.0 -> fileScale 1.0).
-    // The length axis samples only the first w/h px and is drawn 1:1, so uMax/vMax is
-    // w/filewidth (or h/fileheight), never 1.0: 0..1 is only right when w == filewidth.
+    // The length axis samples only the first w/h canvas px and is drawn 1:1, so
+    // uMax/vMax is w/filewidth (or h/fileheight) in canvas units, never 1.0: 0..1 is
+    // only right when w == filewidth. #241 D10: w/h arrive in device px, so convert
+    // them back to canvas units before dividing by the canvas-space filewidth;
+    // dividing device px would scale the sampled span by canvasScale (at s=1.25 a
+    // 800-canvas span would sample 1000/1024 instead of 800/1024).
+    const float deviceToCanvas = canvasScaleValue > 0.0f ? 1.0f / canvasScaleValue : 1.0f;
     // The size comes from TextureLoader's upload-time registry (all slices are loaded
     // via loadTextureFromAsset); a missing entry falls back to the stretched 0..1 UV.
     const float fileScale = (kGenericTextureZoom / 100.0f) / kGenericTileScale;
@@ -521,10 +527,10 @@ void UIDrawHelper::drawGenericBackground(const GLuint slices[9],
         const float fileAxis = textureAxis(tex, useWidth) * fileScale;
         return fileAxis > 0.0f ? length / fileAxis : 1.0f;
     };
-    const float topU = sliceAxisUV(slices[1], w, true);
-    const float bottomU = sliceAxisUV(slices[2], w, true);
-    const float leftV = sliceAxisUV(slices[3], h, false);
-    const float rightAxisV = sliceAxisUV(slices[4], h, false);
+    const float topU = sliceAxisUV(slices[1], w * deviceToCanvas, true);
+    const float bottomU = sliceAxisUV(slices[2], w * deviceToCanvas, true);
+    const float leftV = sliceAxisUV(slices[3], h * deviceToCanvas, false);
+    const float rightAxisV = sliceAxisUV(slices[4], h * deviceToCanvas, false);
 
     if (slices[0] != 0) {
         drawTexturedQuad(x, y, w, h, slices[0], white, screenW, screenH);

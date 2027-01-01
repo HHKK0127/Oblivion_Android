@@ -1,0 +1,14 @@
+size_bytes	path	sha256	status	reason
+5994	docs/evidence/241/README.md	c8306766c46832b981cc24514d0d1c8349730a16a398232f7c36c64c88e00add	kept	新規追加（#241 D10 canvas 単位 UV 修正レポート）
+664369	docs/evidence/241/after_1280x960_full.png	1b9eb9bc2471c2869608cb54d2b94ba742fee064175f5502a56594b3ca849bb8	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
+33354	docs/evidence/241/after_1280x960_topband.png	492bf9180bc198bf4a6eb01616bf98bec94c6aff153bc493df6d270c36562a59	kept	新規追加（native crop、無縮小）
+611716	docs/evidence/241/after_1920x1200_full.png	e9bafcf0c6c25ffb7a604471e5739e1408c5eaf0c85a8d94bff827c943e11929	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
+48151	docs/evidence/241/after_1920x1200_topband.png	47563cdba0aff1ff2d8ab6734ffc62ef1528844db55312cb4f8d6920a971534d	kept	新規追加（native crop、無縮小）
+311280	docs/evidence/241/after_960x480_full.png	67803e94838cf6e0f866306e6113b43d2e58f9b295475801573a232e87e45e03	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
+11650	docs/evidence/241/after_960x480_topband.png	00c2ea7f805f7a7c012ea9da7bb2f5e58f9a762abe9d5031c4f095437887476f	kept	新規追加（native crop、無縮小）
+684231	docs/evidence/241/before_1280x960_full.png	863a510899925a5f6fc3181b98f45af1b0ccbd6167c4f390a21267f57ee843fb	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
+33236	docs/evidence/241/before_1280x960_topband.png	6e7e9684c7f2cc50a7ee9c6c14dc7a07f3128b8af65cb3283b531c02a564607d	kept	新規追加（native crop、無縮小）
+600116	docs/evidence/241/before_1920x1200_full.png	f98561bed9b51378dd6abc846525ab4557a82ace73cb35e1801fb6a5bc7d23af	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
+49821	docs/evidence/241/before_1920x1200_topband.png	b682826c717703a62ef54fbaedbe93117c154d2dc1a899f191108f2f9e2159b5	kept	新規追加（native crop、無縮小）
+299223	docs/evidence/241/before_960x480_full.png	6a161f7f9dbb8ad571375a051c879af620f6f110d6644a8d51e3dd75c0906953	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
+9990	docs/evidence/241/before_960x480_topband.png	41756f6a7878849f5b7115c25713f31822dc6631cdbc7393b9a94b391f41aaca	kept	新規追加（native crop、無縮小）

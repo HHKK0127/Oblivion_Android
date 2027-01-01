@@ -8,3 +8,5 @@ size_bytes	path	sha256	status	reason
 577541	docs/evidence/261/before_3aa3_1920x1200.png	fb3b381133383d6923f44934eee68aadcac8ec77d29665746b9e5da2ef33b49b	kept	量子化 1280x800 256色 optimize
 565159	docs/evidence/261/before_73a62_1920x1200.png	5d8849e0f11a8bbdcc8eb69c5a8201890e792ea837d0b73e1e2c1a259ec947f2	kept	量子化 1280x800 256色 optimize
 2521	docs/evidence/261/before_log.txt	18e1dacb4f2d20f3ed2a9b869eb01b8b111324a00e34f4e7cc40d3ce5e122dfb	kept	ログ抽出（logcat）
+1399	docs/evidence/261/followup_2027-01-01.md	c29c9b218a09f1f26860480637dc1db02e2eefd657eb732f294ead0290932446	kept	新規追加（#261 1b follow-up: canary/キャッシュ）
+577	docs/evidence/261/followup_emulator_log.txt	6979ad4e677c1820df4d4be29f6431f1444ef9a62a43f143fec68535dfbd7e63	kept	新規追加（#261 follow-up emulator ログ）
