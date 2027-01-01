@@ -1,9 +1,9 @@
 id: v1038
 title: v1038 — #270 BookMenu.user7=32 (lineheight) の消費者不在と 0x576AB0 位置構造体 F-0x58 (z) の供給元
-claim: book_menu.xml:22 の BookMenu root user7=32 (0xFB5) を読む XML 参照・命令は 0 件（死 trait）。本文の行送りは 0xB12E08[font]（book=35）と [line+0x20]（glyph 実寸由来の追加分）から作られ、32 は使わない。0x576AB0 が 0x573F10 に渡す位置構造体 3 要素（S+0x2c / S+0x30 / S+0x34 = v887 の F-0x60 / F-0x5C / F-0x58）の第 3 要素は 0x576CEA の mov [esp+0x48],ebx が書く。ebx は 0x576C70 が [S+0x28] から読む行 z で、0x576C62 fisub が (line+0x18)+(line+0x20) を減算し、初期値は ds:0xB3F9B0（.data の未初期化テール = 0）。
+claim: book_menu.xml:22 の BookMenu root user7=32 (0xFB5) を読む XML 参照・命令は 0 件（死 trait）。本文の行送りは 0xB12E08[font]（book=35）と [line+0x20]（glyph 実寸由来の追加分）から作られ、32 は使わない。0x576AB0 が 0x573F10 に渡す位置構造体 3 要素（S+0x2c / S+0x30 / S+0x34 = v887 の F-0x60 / F-0x5C / F-0x58）の第 3 要素は 0x576CEA の mov [esp+0x48],ebx が書く。ebx は 0x576C70 が [S+0x28] から読む行 z で、0x576C62 fisub が (line+0x18)+(line+0x20) を減算し、初期値は ds:0xB3F9B0（.data の未初期化テール = 0）。【2027-01-01 #278 訂正】本文 §1-c/:55 と §5/:133 の `[line+0x20]` は TextPage+0x20 の誤記。0x577930 の書込先は 0x577840 の this（vtable 0xa68a60 の TextPage）の +0x20 で、line+0x20 は 0x5778bf が TextPage+0x18/0x20 から渡す `(n-1)*lineHeight` 派生値（通常行 0）。詳細は §6。
 status: confirmed
 kind: 確定
-targets: 0xFB5, 0xA6B334, 0x595DA0, 0x595DD6, 0x595E39, 0x592390, 0xB12E08, 0x576AB0, 0x573F10, 0x576CEA, 0x576C70, 0x576C62, 0x576C4B, 0x576C52, 0x576BDC, 0xB3F9B0, 0x577362, 0x577373, 0x577930
+targets: 0xFB5, 0xA6B334, 0x595DA0, 0x595DD6, 0x595E39, 0x592390, 0xB12E08, 0x576AB0, 0x573F10, 0x576CEA, 0x576C70, 0x576C62, 0x576C4B, 0x576C52, 0x576BDC, 0xB3F9B0, 0x577362, 0x577373, 0x577930, 0x577A10, 0x577A83, 0x577B85, 0x5778BF, 0x57793B
 evidence: 確定(命令), 確定(XML), 確定(データ)
 created: 2026-12-24
 split: none
@@ -132,3 +132,14 @@ F-0x58 = S+0x34   （構造体 +8）  ← 本項の対象
 
 - 移植側の本ページ行送りは `0xB12E08[font]`（book=35）+ `[line+0x20]`（glyph 実寸分）で実装し、`user7=32` は読まない（`:22` のコメントを正典にしない）。
 - #270 の残項目は本票で解消（`F-0x58` = `0x576CEA`、user7 consumer = 0）。
+
+## 6. 追記（2027-01-01, #278）— `[line+0x20]` 注記の訂正 [確定(命令)]
+
+§1-c の「追加行高 `[line+0x20]` は `0x57791D..0x577930` が ... で作る」と、§5 の「+ `[line+0x20]`（glyph 実寸分）」は **書き換えずに残し**、ここで訂正する（旧記述の誤りは「`0x577930` の書込先が `TextPage+0x20` であること」を `line+0x20` と取り違えた点）。
+
+- `0x577930: mov dword ptr [edi+0x20], eax` の `edi` は `0x577840` の `ecx`（this）。`0x577a10` ctor は `[esi] = 0xa68a60`（vtable）を書き、`[esi+0x20] = 0x23`（35）を初期化した直後に `ecx=esi` で `0x577840` を呼ぶ（`0x577a7c` / `0x577a83`）。`0x577b40` も既存ページへ `0x577840` を呼ぶ（`0x577b85`）。よって書込先は **TextPage+0x20**（vtable `0xa68a60` オブジェクトの段落改行用行高マルチプライヤ、初期値 35）。
+- 行ノード（`0x577710` ctor、0x34 B）の `+0x18` は `0x577373` が `0xB12E08[font]`（book=35）を格納。`+0x20` は `0x5778bf: push ebx` で渡される値で、`ebx = (n-1) * [edi+0x20]`（`0x577871` / `0x577874` / `0x577879`）。すなわち行ノードの `[line+0x20]` は `(n-1)*TextPage[+0x20]` であり、通常の 1 行目は 0。
+- 描画 `0x576c4b: mov eax,[ecx+0x20]` → `0x576c52: add eax,[ecx+0x18]` → `0x576c62: fisub [esp+0x1c]` は `[line+0x20]+[line+0x18]` を z から引く（通常行 = 0+35 = 35）。
+- ページ分割側 `0x57793b..0x577946` は `[line+0x18] + [edi+0x14] + [line+0x20]` を `[edi+0x1c]`（ページ高さ）と比較する。TextPage+0x20 は各段落の処理末尾に先頭グリフの `f2i(glyph[+0x28] - glyph[+0x34] + FontData[0])` で上書きされる（`0x57791d..0x57792b`、'A'=34・'D'=33・'g'=39 等。初回/先頭段落は ctor 既定 35）。
+- 再現: 2027-01-01、`D:\re\Oblivion.exe` に対し read-only probe `/mnt/d/re/probe_278_textpage.py`（capstone、`uv run --with capstone python D:\re\probe_278_textpage.py`）を実行。出力 `/tmp/opencode/probe_278_textpage.txt`（302 行）。確認箇所: `0x577930` / `0x5778bf` / `0x577a10..0x577a83` / `0x577b85` / `0x576c4b..0x576c62` / `0x57793b..0x577946`。
+- 移植への影響: `ui_book_reader.cpp:711`（paginate）と `:1120`（render）は改行ごとに一律 35。原作は 2 段落目以降の `(n-1)` 行が前段落先頭グリフ由来の TextPage+0x20 を使うため、ページ位置・z 段が最大 `(n-1)*1 design` ずれ得る（<p> 2 連で 1 design）。実装は未着手・人間裁定待ち。
