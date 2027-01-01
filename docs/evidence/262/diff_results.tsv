@@ -1,0 +1,16 @@
+level	pair	changed_gt20_px	bbox_x0	bbox_y0	bbox_x1	bbox_y1	inside_expected
+1280x960	before_r1_vs_after_r1	18756	388	497	709	730	1
+1280x960	A/A_before_r1_vs_r2	0	-	-	-	-	-
+1280x960	A/A_after_r1_vs_r2	0	-	-	-	-	-
+1280x960	before_r2_vs_after_r2	18756	388	497	709	730	1
+1280x960	before_r3_vs_after_r3	18756	388	497	709	730	1
+1920x1200	before_r1_vs_after_r1	29382	645	622	1047	912	1
+1920x1200	A/A_before_r1_vs_r2	0	-	-	-	-	-
+1920x1200	A/A_after_r1_vs_r2	0	-	-	-	-	-
+1920x1200	before_r2_vs_after_r2	29382	645	622	1047	912	1
+1920x1200	before_r3_vs_after_r3	29382	645	622	1047	912	1
+960x480	before_r1_vs_after_r1	4780	354	249	514	364	1
+960x480	A/A_before_r1_vs_r2	0	-	-	-	-	-
+960x480	A/A_after_r1_vs_r2	0	-	-	-	-	-
+960x480	before_r2_vs_after_r2	4780	354	249	514	364	1
+960x480	before_r3_vs_after_r3	4780	354	249	514	364	1
