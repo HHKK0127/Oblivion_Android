@@ -259,6 +259,7 @@ A: IMPLEMENTATION_GUIDE.mdのトラブルシューティングセクションを
 - `app/build.gradle` - Gradleビルド設定
 - `app/src/main/cpp/CMakeLists.txt` - CMakeビルド設定
 - `CHANGELOG.md` - 変更履歴
+- [../THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) - 同梱サードパーティのライセンス一覧
 
 ---
 

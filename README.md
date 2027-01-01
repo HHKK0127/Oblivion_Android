@@ -717,7 +717,8 @@ Found a bug? Please:
 
 ### [LIC] License
 
-See [LICENSE](LICENSE) for full terms.
+See [LICENSE](LICENSE) for full terms and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled third-party components.
 
 Proprietary - Experimental Port
 *Not licensed for commercial use or redistribution*
@@ -1321,7 +1322,8 @@ Oblivion_Android/
 
 ### [LIC] ライセンス
 
-詳細は [LICENSE](LICENSE) を参照してください。
+プロジェクトの条件は [LICENSE](LICENSE)、同梱サードパーティコンポーネントは
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
 
 独自ライセンス - 実験的移植
 *商業使用または再配布のライセンスはありません*
