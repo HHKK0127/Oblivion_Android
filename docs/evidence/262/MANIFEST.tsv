@@ -1,12 +1,12 @@
 size_bytes	path	sha256	status	reason
 13586	docs/evidence/262/RAW_MANIFEST.tsv	b9e57c30ca5442fabf4f00471b9a005edc64075636591110c8cb429642f4376f	verified	#262 raw capture manifest
 11974	docs/evidence/262/README.md	3329483caa7e2bf0ea9957cfc78602aac3872f352a89d976b0e2d7991d680634	verified	#262 inventory name wrap v1.0 evidence (3 levels x before/after x n=3)
-431158	docs/evidence/262/after_q256_1280x960.png	3d463c172093b364a2785264845c1d75a485c3c2486fa5747d276619f246532c	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_r1_1280x960/screen.png
-767045	docs/evidence/262/after_q256_1920x1200.png	e2a365b1751855876c57ac3df82a42ebebf60fbdbe3636b3086ea708cfaa67c0	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_r1_1920x1200/screen.png
-176533	docs/evidence/262/after_q256_960x480.png	ae2463c753424bcf72b53f5d8ac6099979f077bbfdfb6891c927fd62b1c1573b	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_r1_960x480/screen.png
-433374	docs/evidence/262/before_q256_1280x960.png	12ec18bfef37bb3a88dd00ab8fa76cd98e7ccdb1ca62248139fccd5b56075bb4	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/before_r1_1280x960/screen.png
-762627	docs/evidence/262/before_q256_1920x1200.png	5897ec0c61c90d67df9c938ac643fdcba9dca8d11d9175bb640156fb2d766b2e	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/before_r1_1920x1200/screen.png
-175737	docs/evidence/262/before_q256_960x480.png	6ca21550b07234bdda39b3398c28fb2a115018c677dcef10bbac1e8214557471	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/before_r1_960x480/screen.png
+431158	docs/evidence/262/after_q256_1280x960.png	3d463c172093b364a2785264845c1d75a485c3c2486fa5747d276619f246532c	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_1280x960_r1/screen.png
+767045	docs/evidence/262/after_q256_1920x1200.png	e2a365b1751855876c57ac3df82a42ebebf60fbdbe3636b3086ea708cfaa67c0	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_1920x1200_r1/screen.png
+176533	docs/evidence/262/after_q256_960x480.png	ae2463c753424bcf72b53f5d8ac6099979f077bbfdfb6891c927fd62b1c1573b	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_960x480_r1/screen.png
+433374	docs/evidence/262/before_q256_1280x960.png	12ec18bfef37bb3a88dd00ab8fa76cd98e7ccdb1ca62248139fccd5b56075bb4	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/before_1280x960_r1/screen.png
+762627	docs/evidence/262/before_q256_1920x1200.png	5897ec0c61c90d67df9c938ac643fdcba9dca8d11d9175bb640156fb2d766b2e	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/before_1920x1200_r1/screen.png
+175737	docs/evidence/262/before_q256_960x480.png	6ca21550b07234bdda39b3398c28fb2a115018c677dcef10bbac1e8214557471	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/before_960x480_r1/screen.png
 10997	docs/evidence/262/capture_262.py	c99cf80b8ab0257f84c2cc51a6a5131c8adefdeead3da0a8a84ebe671cfe907b	verified	#262 capture script
 813	docs/evidence/262/diff_results.tsv	b0e1699ba1d988634c4f3cd12ca0af7788ca1cc1a9c2d1bf6584d44b692b15b8	verified	#262 before/after and A/A diffs
 10502	docs/evidence/262/measure_262.py	2b182ea8f870b814b85bbda125edfd013fdad3e43a6916bdbaf11bfe11431317	verified	#262 analysis script
