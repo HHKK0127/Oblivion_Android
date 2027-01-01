@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T12:26:35Z",
+  "lastUpdated": "2027-01-01T15:39:14Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17811,15 +17811,60 @@
         "evidence"
       ],
       "content": "2027-01-01 land 743df919 fix(ui,book): #241 D10 x #004: drawGenericBackground の sliceAxisUV に w/h（device px）を渡していたため canon の width_canvas/filewidth に対し s 倍ずれていた。deviceToCanvas=1/canvasScale を掛けて修正（solid=44*s・corner UV は不変）。emulator 3 水準 before dc63ab42 / after eb0e7b96: chargen BG 560x740 canvas, edge_top 1024: uMax 1280x960 0.546875->0.546875（s=1 陰性対照、上帯 diff>20 0/13640 max1）, 1920x1200 0.683594->0.546875（13.2%? 53.1% band diff 11535/21728）, 960x480 0.273438->0.546875（1581/3410）; vMax 0.722656 / 0.903320->0.722656 / 0.361328->0.722656; 内側最大差分 1。evidence docs/evidence/241/（raw は D:\\Oblivion_work\\evidence\\241\\raw、MANIFEST、allowlist 12 行 commit_added 743df919）。同時に #261 1b review 修正: bookFont canary を KingthingsRegular 比較へ戻し book menu ログに fontIndex 追加、closeBook() で bookMenuXml_.clear()。emulator after ログ fontIndex=1 wrap=510 page=510 source=book_menu.xml、paginate lines=3 pages=2 不変。host ALL GREEN /tmp/opencode/host_241_261.log:3217。実機・原典 wrap モード RE は未確認。"
+    },
+    {
+      "id": "opencode-3551-emulator-pss-v1-20270102",
+      "timestamp": "2027-01-01T15:39:14Z",
+      "priority": "high",
+      "category": "measurement",
+      "tags": [
+        "355.1",
+        "emulator",
+        "pss",
+        "v1.0",
+        "evidence",
+        "workflow-tools"
+      ],
+      "content": "2027-01-02 #355.1 v1.0 再計測を workflow-tools 3680613a で実施（docs/evidence/355_1/、計測スクリプト measure_pss.py、raw D:/Oblivion_work/evidence_raw/355_1、42 files）。APK md5 caeb6635d4e3f816d777425b9d33f0c9 / sha256 d13970eb…（master c2fee3a1・app コード 743df919）。cold boot(-no-snapshot) / 1920x1200 固定(省略軸 scale_level) / stage ごとに am force-stop→start / n=3。中央値 kB: PSS title 1,017,798 / chargen-main 1,031,837 / hud 1,045,739（run 間 max-min 272 / 901 / 5,691）、Native Heap 969,840 / 981,296 / 994,472、MemTotal 全 run 4,016,108、Graphics 0、GL mtrack null。hud は debug build 既定で DebugHUD 表示（gesture 注入不可）を明記。chargen-hair は §1.1 gate 未整備で対象外。hud r1 初回は Yes 座標誤り(960,635)で gate timeout→破棄、958,634 で再取得。check_evidence_env OK、content_guard OK。"
+    },
+    {
+      "id": "opencode-004-umax-v1-remeasure-20270102",
+      "timestamp": "2027-01-01T15:39:14Z",
+      "priority": "high",
+      "category": "measurement",
+      "tags": [
+        "004",
+        "241",
+        "umax",
+        "v1.0",
+        "emulator",
+        "evidence",
+        "workflow-tools"
+      ],
+      "content": "2027-01-02 #004 エッジ uMax を v1.0 で再計測（docs/evidence/004_umax/、workflow-tools 3680613a + b790a461 allowlist、raw D:/Oblivion_work/evidence_raw/004）。D10 743df919 の親子 APK: before dc63ab42…(master 235032e0) / after caeb6635…(master c2fee3a1=code 743df919)。3 水準 1280x960(s=1.0 wm override)/1920x1200(s=1.25)/960x480(s=0.5) × before/after × n=3、stage chargen-main 固定。uMax/vMax は before 0.683594/0.903320(1920)・0.273438/0.361328(960) → after 全水準 0.546875/0.722656、s=1.0 不変(陰性対照)。上エッジ diff>20: 1280 0/0/0、1920 11536/11536/11535（bbox (400,83,786,135)）、960 1581/1581/1581（bbox (160,33,314,53)）。右エッジ 0 / 27602,27601,27603 / 3573,3590,3583。内側 max diff 1・>20 全0、A/A >20 全0。check_evidence_env OK 17 files、content_guard OK 6468 paths/508 rows、precheck OK。実機 GPU は未確認。"
+    },
+    {
+      "id": "opencode-adoption-commit-merge-trap-20270102",
+      "timestamp": "2027-01-01T15:39:14Z",
+      "priority": "high",
+      "category": "gotcha",
+      "tags": [
+        "emulator-rules",
+        "check_evidence_env",
+        "workflow-tools",
+        "adoption_commit",
+        "merge"
+      ],
+      "content": "罠（2027-01-02 実測）: workflow-tools は adoption_commit 2af965db が古い master 基点 53c4d049 の上にある。workflow-tools に origin/master を merge すると、check_evidence_env.py の git diff --diff-filter=AM 2af965db が master 側の pre-v1.0 evidence（241/255/261/273/288 等）を新規追加と誤認して FAIL する（ローカルで merge 43354241 を作り確認、git reset --soft で破棄）。また legacy.tsv でも救えない（legacy_matches は adoption commit 時点で path が存在することを要求し、これらは adoption 後に master で生まれたため）。workflow-tools を master へ merge する前に adoption_commit の基準（tree/日付ベース）再定義か legacy 拡張の裁定が必要。workflow-tools 単体（master 非 merge）では check_evidence_env OK。"
     }
   ],
   "metadata": {
-    "totalEntries": 1197,
+    "totalEntries": 1200,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-01T12:26:35Z",
-    "entry_count": 1197,
-    "last_updated": "2027-01-01T12:26:35Z"
+    "lastUpdated": "2027-01-01T15:39:14Z",
+    "entry_count": 1200,
+    "last_updated": "2027-01-01T15:39:14Z"
   },
-  "last_updated": "2027-01-01T12:26:35Z"
+  "last_updated": "2027-01-01T15:39:14Z"
 }
