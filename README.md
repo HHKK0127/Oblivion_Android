@@ -283,8 +283,12 @@ keep the workspace elsewhere or the build machine has no network. See [plan.md](
 
 # Output
 # Location: app/build/outputs/apk/release/app-release.apk
-# Size: ~8 MB
+# Measured debug build (2026-12): 115.4 MiB with 3 ABIs + 82.9 MiB local videos
+# (~32.5 MiB without videos). Release APK size is not measured.
 ```
+
+#### Release status
+No public releases or APK downloads are published yet (GitHub Releases: 0). Build from source and supply game data from your own purchased copy. Whether an APK that includes Oblivion game assets (BSA/ESM, videos) can be redistributed is a separate question from the source-code license in [LICENSE](LICENSE); game assets must not be redistributed.
 
 #### Install on Device
 ```bash
@@ -647,7 +651,7 @@ Found a bug? Please:
 
 #### Development Statistics
 - **Total Development Time**: ~15 weeks
-- **Total Commits**: 60+
+- **Total Commits**: 2,080 at master 235032e0 (2027-01-01)
 - **Bug Fixes**: 30+
 - **Features Implemented**: 30+
 - **Performance Optimizations**: 10+
@@ -883,8 +887,12 @@ Rustソースはこのリポジトリの `rust/` に統合されています（2
 
 # 出力先
 # Location: app/build/outputs/apk/release/app-release.apk
-# サイズ: 約8 MB
+# 実測デバッグビルド（2026-12 計測）: 3 ABI + ローカル動画 82.9 MiB 込みで 115.4 MiB
+# （動画を除くと約 32.5 MiB）。リリース APK のサイズは未計測。
 ```
+
+#### リリース状況
+公開リリースや配布 APK はありません（GitHub Releases 0 件）。ソースからビルドし、ゲームデータは購入済みのものを自身で用意してください。Oblivion のゲーム資産（BSA/ESM・動画）を含む APK を再配布できるかは [LICENSE](LICENSE) のソースコードライセンスとは別問題であり、ゲーム資産を再配布しないでください。
 
 #### デバイスへのインストール
 ```bash
@@ -1247,7 +1255,7 @@ Oblivion_Android/
 
 #### 開発統計
 - **総開発時間**: 約15週間
-- **総コミット数**: 60以上
+- **総コミット数**: 2,080（master 235032e0、2027-01-01 時点）
 - **バグ修正**: 30以上
 - **実装機能数**: 30以上
 - **パフォーマンス最適化**: 10以上
