@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T02:05:30Z",
+  "lastUpdated": "2027-01-01T08:21:41Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17778,15 +17778,31 @@
         "merge"
       ],
       "content": "2027-01-01 罠: Android CI の WIP limit (unmerged branches) は active(<=7d) 未マージ branch が block-limit 10 を超えると fail する（stale >30d は active に数えない）。#255/#288 の push 53019325098 はコード系全 success でも他セッション由来 active 11 本で failure。解消: 人間承認を得て docs-only の origin/26-menu-vtable-labels（1 file docs/RE_EXE_REPORT.md）を f10189dc で merge commit し remote branch を削除（push 53040103441 / real-data 53040103306 success）。push 前に scripts/check_wip_limit.py 相当の active 数（origin 未マージ branch のうち最終 commit <=7d）を確認すること。merge/削除は人間承認が必要。"
+    },
+    {
+      "id": "opencode-261-book-1b-book-menu-traits-20270101",
+      "timestamp": "2027-01-01T08:21:41Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "261",
+        "book",
+        "book_menu.xml",
+        "menu_xml_interpreter",
+        "user0",
+        "emulator",
+        "host-tests"
+      ],
+      "content": "2027-01-01 #261 stage 1b land 436550df: MenuEvalContext::menu_trait_overrides を追加し menuTrait() が XML より先にruntime値を返す。book_menu_traits.h の resolveBookMenuTraits(xml,is_scroll) が BookMenu.user0=1.0 (Scroll)/2.0 (book)（v881 0x59604d/0x5960a5）を override して book_page_1_text/book_scroll_text の wrapwidth と font を評価: book 510 / scroll 490 (user4-20) / font index 1 (Kingthings_Regular)。XML既定 user0=0 は 260+510=770 で陰性対照（v900 stage3 の bit0=0→260 は誤り）。UIBookReader は MenuXmlLoader（Renderer::initDeferredUiPanelsA renderer.cpp:1162 で assetManager->loadFileData(\"menus/book_menu.xml\")）経由、kBookPageWidthXml/kScrollWrapWidthXml/kBookFontSize/本文 Kingthings 直書きを撤去し bodyScale は getFontSize(bodyFont_) から算出。host MenuXmlTests 238/238 ALL GREEN (/tmp/opencode/host_261.log:3217)、verifier APPROVE。emulator-5554 1920x1200 before 25441335 / after 0cb3027e: book menu wrap=510 page=510 font=Kingthings Regular source=book_menu.xml (0x3AA3/0x73A62)、scroll 0x1C162 wrap=490 page=510、paginate/scroll 数値 before 一致、debug HUD 外 changed>20=0px。証跡 docs/evidence/261 (96adfe68) + allowlist (978262c1)。残 #261.002.007 実機 footer nav のみ。#261 は done 化（残は子チケット）。"
     }
   ],
   "metadata": {
-    "totalEntries": 1195,
+    "totalEntries": 1196,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-01T02:05:30Z",
-    "entry_count": 1195,
-    "last_updated": "2027-01-01T02:05:30Z"
+    "lastUpdated": "2027-01-01T08:21:41Z",
+    "entry_count": 1196,
+    "last_updated": "2027-01-01T08:21:41Z"
   },
-  "last_updated": "2027-01-01T02:05:30Z"
+  "last_updated": "2027-01-01T08:21:41Z"
 }
