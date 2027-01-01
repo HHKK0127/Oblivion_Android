@@ -172,7 +172,7 @@ docs/
 | レンダリング | OpenGL ES 3.0 |
 | ネイティブコード | C++17 (NDK r26.1) |
 | Java連携 | JNI (Java Native Interface) |
-| オーディオ | OpenAL-Soft + Android MediaPlayer |
+| オーディオ | JNI Audio Bridge（Android MediaPlayer + SoundPool。OpenAL は未リンク） |
 | ビルドシステム | CMake 3.16+ / Gradle 9.4+ |
 | 対象API | Android 10+ (API 29+) |
 
@@ -204,6 +204,7 @@ docs/
 |------|------|------|
 | FPS | 30 fps | 60 fps [DONE] |
 | CPU | < 10% | < 0.1% [DONE] |
+| メモリ | < 1 GB | 40 MB（HUD/ヒープ表示値、PSS ではない） | 未達（PSS 約 1.0 GB / 実機 OOM #355）[NOT MET] |
 | 安定性 | 5 時間 | 未検証（30 秒 smoke のみ）[NOT VERIFIED] |
 | APKサイズ | < 100 MB | デバッグ 115.4 MiB（3 ABI + ローカル動画 82.9 MiB 込み）。動画を除くと約 32.5 MiB [NOTE] |
 
@@ -214,6 +215,7 @@ docs/
 | PSS | < 1 GB | 約 1.0 GB（title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB） | ESM ロード中に OOM kill（#355）— 未達 |
 
 - 旧テスト記録の約 40 MB はデバッグ HUD の表示値（ヒープ系の読み値で PSS ではない）であり、< 1 GB の PSS 目標とは比較できません。
+- 注: `#355.1` は v1.0 エミュレータ計測ルール適用前の計測です（run2 は title フラグ欠落で除外、Hair は gate 未整備、HUD は n=1）。v1.0 では invalid 扱いの参考値です。
 - 安定性の検証条件（未計測）: 5 時間連続稼働させ、PSS を定期採取して単調増加しないことを確認する。
 
 ---
@@ -227,7 +229,7 @@ A: このREADME.mdから始めてください。全体像を理解した後、AR
 A: ASSET_GUIDE.mdを参照してください。ISO抽出、BSA展開、Androidプロジェクトへの配置方法を詳細に説明しています。
 
 **Q: オーディオシステムの実装状況は?**  
-A: AUDIO_SYSTEM.mdを参照してください。OpenAL-Soft統合、JNI Audio Bridge、MediaPlayer連携の詳細があります。
+A: AUDIO_SYSTEM.mdを参照してください。JNI Audio Bridge（MediaPlayer/SoundPool）の詳細があります。現行 Android ビルドに OpenAL-Soft はリンクしていません。
 
 **Q: 開発履歴を確認したい**  
 A: DEVELOPMENT_HISTORY.mdを参照してください。Phase 1からPhase 9までの全開発履歴が記載されています。
@@ -253,7 +255,6 @@ A: IMPLEMENTATION_GUIDE.mdのトラブルシューティングセクションを
 - [Android JNI Tips](https://developer.android.com/training/articles/perf-jni)
 - [OpenGL ES 3.0](https://www.khronos.org/registry/OpenGL-Refpages/es3/)
 - [Android NDK Guide](https://developer.android.com/ndk/guides)
-- [OpenAL-Soft](https://openal-soft.org/)
 
 ### 関連ファイル
 - `app/build.gradle` - Gradleビルド設定

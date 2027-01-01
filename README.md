@@ -37,7 +37,7 @@ development tags, not release versions.
 - [x] **Debug HUD** - FPS, frame time, memory, system info overlay
 - [x] **Settings System** - Persistent debug mode and language preferences
 - [x] **Save/Load System** - Game state persistence with slot management
-- [x] **OpenAL 3D Audio** - Spatial audio with distance attenuation
+- [x] **Audio (JNI MediaPlayer + SoundPool)** - BGM/voice via MediaPlayer, short SE via SoundPool; OpenAL is not linked and no 3D/distance attenuation is applied in the current Android build
 - [x] **RetroFilter Effects** - Pixelation, scanlines, color reduction, CRT distortion, film grain
 - [x] **Complete UI & HUD System** (Phase 9-24) - Inventory, Map, Character Sheet, Quest Log, Dialogue, Pause Menu, Combat HUD, etc.
 
@@ -51,7 +51,7 @@ development tags, not release versions.
 - [FEAT] Real-time combat between NPCs
 - [FEAT] **NEW**: Save/Load game state with slot management (Phase 8)
 - [FEAT] **NEW**: Settings menu with debug mode toggle and RetroFilter effects (Phase 8)
-- [FEAT] **NEW**: 3D spatial audio with distance attenuation (Phase 8)
+- [FEAT] **NEW**: Audio playback via JNI MediaPlayer/SoundPool (Phase 8; OpenAL is not linked)
 - [FEAT] **NEW**: Complete Graphical UI and HUD systems (Phase 9-24)
 - [FEAT] **NEW**: ESM data integration - 40 record types, NpcManager, Container, Player initialization, Status effects (Phase 28)
 - [FEAT] **NEW**: NAVM pathfinding runtime integration, DIAL/INFO dialogue with faction branching, REFR world object placement, 4 spell effects (Phase 29)
@@ -196,7 +196,7 @@ The engine uses a layered architecture with **Imperial Weave** as the central co
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐  │
 │  │ Animation    │ │ Skeleton     │ │ AudioManager │ │ Audio3D    │  │
 │  │ Player       │ │ (skeleton)   │ │(audio_mgr)   │ │ (audio_3d) │  │
-│  │(anim_player) │ │ Bone system  │ │ OpenAL       │ │ Spatial    │  │
+│  │(anim_player) │ │ Bone system  │ │ JNI audio    │ │ Metadata   │  │
 │  └──────────────┘ └──────────────┘ └──────────────┘ └────────────┘  │
 └─────────────────────────────────────────────────────────────────────┘
                             │
@@ -211,7 +211,7 @@ The engine uses a layered architecture with **Imperial Weave** as the central co
                             │
 ┌───────────────────────────▼─────────────────────────────────────────┐
 │                      Third-Party Libraries                          │
-│  Jolt Physics │ OpenAL │ GLM │ stb_image │ stb_truetype             │
+│  Jolt Physics │ GLM │ stb_image │ stb_truetype                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -240,6 +240,7 @@ ATK button → PlayerController.attack()
 | --- | --- | --- | --- |
 | **FPS** | 30 fps | 60 fps | [x] EXCEED |
 | **CPU** | < 10% | < 0.1% | [x] EXCEED |
+| **Memory** | < 1 GB | 40 MB (HUD/heap readout, not PSS) | [ ] NOT MET (PSS ~1.0 GB / device OOM #355) |
 | **Startup** | < 30 sec | 18-25 sec | [x] PASS |
 | **Stability** | 5 hours | not verified (only 30+ sec smoke runs) | [ ] NOT VERIFIED |
 
@@ -250,6 +251,7 @@ ATK button → PlayerController.attack()
 | **PSS** | < 1 GB | ~1.0 GB (title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB) | OOM kill during ESM load (#355) — NOT MET |
 
 - The ~40 MB figure in older notes is a **debug HUD display value (heap-style readout, not PSS)** and is not comparable to the < 1 GB PSS target.
+- Note: `#355.1` was measured before the v1.0 emulator measurement rules; run2 was excluded (missing title flag), Hair has no readiness gate, and HUD is n=1. These figures are pre-v1.0 reference only and are invalid under v1.0.
 - Stability validation (not yet run): a 5-hour continuous session with periodic PSS sampling to confirm it does not grow monotonically.
 
 ---
@@ -449,7 +451,7 @@ Oblivion_Android/
 | Phase 6 | Optimization | [x] Complete | Performance, testing, docs |
 | Phase 7 | Release Prep | [x] Complete | Documentation |
 | Phase 7.1 | Enhanced Features | [x] Complete | Save/Load, improved UI |
-| Phase 8 | Audio & Post-Processing | [x] Complete | OpenAL 3D Audio, RetroFilter, SaveLoadUI |
+| Phase 8 | Audio & Post-Processing | [x] Complete | JNI audio (MediaPlayer/SoundPool), RetroFilter, SaveLoadUI |
 | Phase 24 | Complete UI & HUD System | [x] Complete | Inventory, Map, Quests, HUD |
 | Phase 25 | BSA/ESM Parsing Engine | [x] Complete | BSA archive reader, ESM file parser with full GRUP hierarchy |
 | Phase 26 | ESM Data-Driven World | [x] Complete | CELL, NPC_, WEAP, REFR, LAND, WRLD, SPEL, LVLI/LVLC, NAVM, ARMO record parsing from Oblivion.esm |
@@ -459,7 +461,7 @@ Oblivion_Android/
 | Phase 30 | NIF Skeleton/Skinning + Collision + Animation | [~] Core complete | Skeleton/skinning, collision, NiControllerManager/Sequence parsing, AnimationPlayer runtime, and integration tests are complete. NiKeyframeController/NiKeyframeData/NiTransformController readers and controller-reference resolution remain pending the Rust/RE contract; they are intentionally inert rather than guessed. |
 | Phase 31 | PlayerController Integration + World Loading | [x] Complete | Steps 1-10: WorldEntity struct with NIFCache, WorldLoader (loadStatic/loadDynamic/loadActor), PlayerController extended (Skeleton+AnimationPlayer+CharacterController integration, hysteresis animation state machine, fixed/variable timestep separation, combat stance+attack), WorldEntity rendering with skinning shader, PlayerController wired to actor skeleton/animation |
 | Phase 32 | Animation & Audio Integration | [x] Complete | AnimationSubscriber (EventBus→AnimationPlayer bridge), AudioSubscriber (EventBus→AudioManager bridge), SpellSelectionPanel UI, AnimationPlayer.findSequenceByName(), WorldLoader entity storage + NPC→Entity mapping, Imperial Weave Event.targetId field |
-| Phase 33 | Combat Sound Assets + NPC Spatial Audio | [x] Complete | Dedicated combat sounds (hit_blade/blunt/axe/unarmed, block, parry, dodge, death), NPC spatial audio callback, AudioSubscriber event→sound mappings |
+| Phase 33 | Combat Sound Assets + NPC Spatial Audio | [x] Complete | Dedicated combat sounds (hit_blade/blunt/axe/unarmed, block, parry, dodge, death), NPC sound-position callback (position metadata only; SoundPool playback is 2D), AudioSubscriber event→sound mappings |
 | Phase 34 | Weapon-Type Sounds + Quick-Slot Spells | [x] Complete | Weapon-type hit sound routing (CombatManager→AudioSubscriber), SpellSelectionPanel school colors, Quick-slot spells (F1-F4) |
 | Phase 35 | Radiant AI System | [x] Complete | AI Package System (15 types), Priority-based PackageStack, AIScheduler (24h time-based), NavMesh pathfinding, Stuck detection, Default daily schedule, Combat/Flee override |
 | Phase 36 | Jolt Physics Integration | [x] Complete | PhysicsManager singleton, CharacterVirtual player/NPC, HeightFieldShape terrain, Fixed timestep (1/60s), Raycast API, ImperialWeave phase integration |
@@ -679,7 +681,7 @@ Found a bug? Please:
 #### Libraries
 - GLM (Mathematics)
 - Jolt Physics (Physics)
-- OpenAL-Soft (Audio)
+- JNI audio bridge (Android MediaPlayer + SoundPool; OpenAL is not linked)
 - stb_image.h (PNG loading)
 
 #### Tools
@@ -737,7 +739,7 @@ Proprietary - Experimental Port
 **Status**: Phase 65 / 67 / 69 / 70 in progress, Phase 66 pending, Phase 68 complete
 **Last Updated**: 2027-01-01
 **Version**: 0.1.0
-**Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, OpenAL 3D Audio, RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Spatial Audio (Phase 33), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder), Endurance-derived maxHealth with race ATTR modifiers (#197)
+**Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, JNI Audio (MediaPlayer/SoundPool), RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Sound Position Callback (Phase 33, metadata only), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder), Endurance-derived maxHealth with race ATTR modifiers (#197)
 
 **Next**: Phase 65 remainder (object LOD `.lod`/`.cmp` loader + on-device verification), Phase 66 (characters and AI), Phase 70 (mods and load order)
 
@@ -777,7 +779,7 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 - [x] **デバッグHUD** - FPS・フレームタイム・メモリ・システム情報オーバーレイ
 - [x] **設定システム** - デバッグモード・言語設定の永続化
 - [x] **セーブ/ロード** - スロット管理付きゲーム状態の永続化
-- [x] **OpenAL 3Dオーディオ** - 距離減衰付き空間オーディオ
+- [x] **オーディオ (JNI MediaPlayer + SoundPool)** - BGM/ボイスは MediaPlayer、短い SE は SoundPool。現行 Android ビルドに OpenAL はリンクされておらず、3D/距離減衰は適用されません
 - [x] **レトロフィルター** - ピクセル化・スキャンライン・色数制限・CRT歪み・フィルムグレイン
 - [x] **完全なUI・HUDシステム** (Phase 9-24) - インベントリ、マップ、ステータス、クエストログ、会話、ポーズ、戦闘HUD等
 
@@ -791,12 +793,12 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 - [FEAT] NPC間リアルタイム戦闘
 - [FEAT] **新機能**: スロット管理付きセーブ/ロード (Phase 8)
 - [FEAT] **新機能**: デバッグモード・レトロフィルター設定 (Phase 8)
-- [FEAT] **新機能**: 距離減衰付き3D空間オーディオ (Phase 8)
+- [FEAT] **新機能**: JNI MediaPlayer/SoundPool によるオーディオ再生 (Phase 8、OpenAL 未リンク)
 - [FEAT] **新機能**: 完全なグラフィカルUIとHUDシステムの実装 (Phase 9-24)
 - [FEAT] **新機能**: ESMデータ統合 - 40種レコード、NPCマネージャー、コンテナ、プレイヤー初期化、ステータス効果 (Phase 28)
 - [FEAT] **新機能**: NAVMパスファインディングランタイム統合、派閥分岐付きDIAL/INFO会話、REFRワールドオブジェクト配置、4つの呪文エフェクト (Phase 29)
 - [FEAT] **新機能**: Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel (Phase 32)
-- [FEAT] **新機能**: 専用コンバットサウンド、NPC空間オーディオ (Phase 33)
+- [FEAT] **新機能**: 専用コンバットサウンド、NPC サウンド位置コールバック (Phase 33、位置メタデータのみ)
 - [FEAT] **新機能**: 武器タイプサウンドルーティング、クイックスロット呪文 (Phase 34)
 - [FEAT] **新機能**: Radiant AIシステム - AIパッケージシステム、スケジューラ、NavMeshパスファインディング統合 (Phase 35)
 - [FEAT] **新機能**: Distant LODシステム - LODメッシュ生成、視錐台カリング、HorizonRing山岳 (Phase 50)
@@ -844,6 +846,7 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 | --- | --- | --- | --- |
 | **FPS** | 30 fps | 60 fps | [x] 超過 |
 | **CPU** | < 10% | < 0.1% | [x] 超過 |
+| **メモリ** | < 1 GB | 40 MB（HUD/ヒープ表示値、PSS ではない） | [ ] 未達（PSS 約 1.0 GB / 実機 OOM #355） |
 | **起動時間** | < 30秒 | 18-25秒 | [x] 合格 |
 | **安定性** | 5時間 | 未検証（30秒以上の smoke のみ） | [ ] 未検証 |
 
@@ -854,6 +857,7 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 | **PSS** | < 1 GB | 約 1.0 GB（title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB） | ESM ロード中に OOM kill（#355）— 未達 |
 
 - 旧テスト記録の約 40 MB は **デバッグ HUD の表示値（ヒープ系の読み値、PSS ではない）** であり、< 1 GB の PSS 目標とは比較できません。
+- 注: `#355.1` は v1.0 エミュレータ計測ルール適用前の計測です（run2 は title フラグ欠落で除外、Hair は gate 未整備、HUD は n=1）。v1.0 では invalid 扱いの参考値です。
 - 安定性の検証条件（未計測）: 5 時間連続稼働させ、PSS を定期採取して単調増加しないことを確認する。
 
 ---
@@ -1055,7 +1059,7 @@ Oblivion_Android/
 | Phase 6 | 最適化 | [x] 完了 | パフォーマンス、テスト、ドキュメント |
 | Phase 7 | リリース準備 | [x] 完了 | ドキュメント |
 | Phase 7.1 | 拡張機能 | [x] 完了 | セーブ/ロード、改善されたUI |
-| Phase 8 | オーディオ＆ポストプロセス | [x] 完了 | OpenAL 3Dオーディオ、レトロフィルター、セーブ/ロードUI |
+| Phase 8 | オーディオ＆ポストプロセス | [x] 完了 | JNI オーディオ (MediaPlayer/SoundPool)、レトロフィルター、セーブ/ロードUI |
 | Phase 24 | 完全なUI＆HUDシステム | [x] 完了 | インベントリ、マップ、クエスト、HUD |
 | Phase 25 | BSA/ESMパースエンジン | [x] 完了 | BSAアーカイブリーダー、完全GRUP階層付きESMパーサー |
 | Phase 26 | ESMデータ駆動ワールド | [x] 完了 | Oblivion.esm からの10種レコードパース |
@@ -1065,7 +1069,7 @@ Oblivion_Android/
 | Phase 30 | NIFスケルトン/スキニング＋衝突＋アニメーション | [~] コア完了 | スケルトン/スキニング、衝突、NiControllerManager/Sequence解析、AnimationPlayerランタイム、統合テストは完了。NiKeyframeController/NiKeyframeData/NiTransformControllerのリーダーとコントローラー参照解決は、Rust/RE契約確定待ちのため未実装（推測実装を避けて明示的に停止） |
 | Phase 31 | PlayerController統合＋ワールドロード | [x] 完了 | Step 1-10: WorldEntity構造体（NIFCache付き）、WorldLoader（loadStatic/loadDynamic/loadActor）、PlayerController拡張（Skeleton＋AnimationPlayer＋CharacterController統合、ヒステリシス付きアニメーション状態マシン、固定/可変タイムステップ分離、戦闘構え＋攻撃）、WorldEntityスキニングシェーダー描画、PlayerControllerスケルトン/アニメーション統合 |
 | Phase 32 | アニメーション＆オーディオ統合 | [x] 完了 | AnimationSubscriber（EventBus→AnimationPlayerブリッジ）、AudioSubscriber（EventBus→AudioManagerブリッジ）、SpellSelectionPanel UI、AnimationPlayer.findSequenceByName()、WorldLoaderエンティティストレージ＋NPC→Entityマッピング、Imperial Weave Event.targetIdフィールド |
-| Phase 33 | コンバットサウンド＋NPC空間オーディオ | [x] 完了 | 専用コンバットサウンド（hit_blade/blunt/axe/unarmed、block、parry、dodge、death）、NPC空間オーディオコールバック、AudioSubscriberイベント→サウンドマッピング |
+| Phase 33 | コンバットサウンド＋NPC空間オーディオ | [x] 完了 | 専用コンバットサウンド（hit_blade/blunt/axe/unarmed、block、parry、dodge、death）、NPC サウンド位置コールバック（位置メタデータのみ）、AudioSubscriberイベント→サウンドマッピング |
 | Phase 34 | 武器タイプサウンド＋クイックスロット呪文 | [x] 完了 | 武器タイプヒットサウンドルーティング（CombatManager→AudioSubscriber）、SpellSelectionPanel学校カラー、クイックスロット呪文（F1-F4） |
 | Phase 35 | Radiant AIシステム | [x] 完了 | AIパッケージシステム（15種）、優先度ベースPackageStack、AIScheduler（24h時間ベース）、NavMeshパスファインディング、スタック検出、デフォルト日課、コンバット/フリーオーバーライド |
 | Phase 36 | Jolt Physics統合 | [x] 完了 | PhysicsManagerシングルトン、CharacterVirtual player/NPC、HeightFieldShape地形、固定タイムステップ（1/60s）、Raycast API、ImperialWeaveフェーズ統合 |
@@ -1147,7 +1151,7 @@ Oblivion_Android/
 - ~~イベントバスシステムなし~~ [x] Imperial Weave EventBus実装（Phase 32）
 - ~~アニメーション/オーディオサブスクライバなし~~ [x] AnimationSubscriber/AudioSubscriber実装（Phase 32）
 - ~~コンバットサウンドなし~~ [x] 専用コンバットサウンド実装（Phase 33）
-- ~~NPC空間オーディオなし~~ [x] NPC空間オーディオコールバック実装（Phase 33）
+- ~~NPC空間オーディオなし~~ [x] NPC サウンド位置コールバック実装（Phase 33、位置メタデータのみ）
 - ~~武器タイプサウンドルーティングなし~~ [x] 武器タイプヒットサウンドルーティング実装（Phase 34）
 - ~~クイックスロット呪文なし~~ [x] F1-F4クイックスロット呪文実装（Phase 34）
 - ~~Radiant AIシステムなし~~ [x] AIパッケージシステム＋スケジューラ実装（Phase 35）
@@ -1284,7 +1288,7 @@ Oblivion_Android/
 #### ライブラリ
 - GLM（数学）
 - Jolt Physics（物理）
-- OpenAL-Soft（オーディオ）
+- JNI オーディオブリッジ（Android MediaPlayer + SoundPool、OpenAL 未リンク）
 - stb_image.h（PNG読み込み）
 
 #### ツール
@@ -1344,6 +1348,6 @@ Oblivion_Android/
 **最終更新**: 2027-01-01
 **バージョン**: 0.1.0
 
-**機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、OpenAL 3Dオーディオ、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC空間オーディオ（Phase 33）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー、Endurance由来のmaxHealthと種族ATTR補正 (#197)
+**機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、JNI オーディオ（MediaPlayer/SoundPool）、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC サウンド位置コールバック（Phase 33、位置メタデータのみ）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー、Endurance由来のmaxHealthと種族ATTR補正 (#197)
 
 **次回**: Phase 65 の残件（オブジェクトLOD `.lod`/`.cmp` ローダー＋実機検証）、Phase 66（キャラクターとAI）、Phase 70（モッドとロード順）

@@ -4,6 +4,8 @@
 **バージョン**: 0.8.0  
 **ステータス**: [DONE] アーキテクチャ＆統合完了
 
+> **現状訂正（2027-01-01）**: 現行 Android ビルドは OpenAL-Soft をリンクしていません（`CMakeLists.txt` の OpenAL は任意で `OpenAL_DIR-NOTFOUND`、`include/AL/{al,alc}.h` は no-op スタブ）。再生は JNI 経由の Android `MediaPlayer`（BGM/Voice）と `SoundPool`（SE）のみです。`Audio3D` / `SoundEffectManager` の 3D 位置・距離減衰コードは現行再生経路に接続されておらず、3D 空間オーディオは適用されません。以下の OpenAL 前提の記述は歴史的経緯として残しています。
+
 ---
 
 ## 目次
@@ -22,7 +24,7 @@
 
 ## 概要
 
-Phase 8で実装されたオーディオシステムは、OpenAL-SoftとJava MediaPlayerのハイブリッドアーキテクチャを採用しています。C++側のAudioManagerがゲームロジックを制御し、JNI Audio Bridge経由でAndroidのMediaPlayer/SoundPoolに再生を委譲します。
+現行のオーディオシステムは、C++側の AudioManager がゲームロジックを制御し、JNI Audio Bridge 経由で Android の MediaPlayer（BGM/Voice）と SoundPool（SE）に再生を委譲する構成です。OpenAL-Soft は現行ビルドにリンクされていません。
 
 ### 主要コンポーネント
 
@@ -63,7 +65,7 @@ MediaPlayer.start()
 ```cpp
 class AudioManager {
 public:
-    bool initialize();          // OpenAL device/context初期化
+    bool initialize();          // オーディオ初期化（現行は JNI MediaPlayer/SoundPool）
     void update(float dt);      // フレーム更新
     void cleanup();             // リソースクリーンアップ
 };
@@ -72,20 +74,15 @@ public:
 ### 条件付きコンパイル
 
 ```cmake
-if(OpenAL_FOUND)
-    add_compile_definitions(AUDIO_SYSTEM_ENABLED)
-    target_sources(native-lib PRIVATE audio/audio_manager.cpp audio/audio_3d.cpp)
-    target_link_libraries(native-lib OpenAL::OpenAL)
-else()
-    message(WARNING "OpenAL not found - audio system disabled")
-endif()
+find_package(OpenAL CONFIG QUIET)  # optional; current Android build: OpenAL_DIR-NOTFOUND
+# Audio playback uses the JNI MediaPlayer/SoundPool path (audio_manager.cpp + jni_audio_bridge.cpp)
+# regardless of OpenAL_FOUND. include/AL/{al,alc}.h provide no-op stubs.
 ```
 
-OpenALが利用できない場合：
-- オーディオシステム初期化をスキップ
-- `audioManager`メンバーは`nullptr`
-- すべてのオーディオ呼び出しは条件付きコンパイルで除外
-- ゲームは音声なしで動作（クラッシュしない）
+現行ビルド（OpenAL 未リンク）の挙動:
+- `AudioManager` は JNI MediaPlayer/SoundPool 経路で動作する
+- `Audio3D` / `SoundEffectManager` の 3D 位置・距離減衰は再生経路に未接続
+- 3D 空間オーディオは適用されない
 
 ---
 

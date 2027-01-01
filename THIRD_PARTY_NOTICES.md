@@ -24,7 +24,7 @@ the Legal Notice in [README.md](README.md).
 
 The six static Rust libraries built for Android (`plugin_ffi`, `assets_ffi`,
 `bsa_ffi`, `nif_ffi`, `dds_ffi`, `esm_ffi`) are in-repository workspace crates
-(`rust/crates/*`, MIT). Their transitive third-party dependencies, obtained
+(`rust/crates/*`). These in-repository crates have no per-crate LICENSE files; they are covered by the repository's own [LICENSE](LICENSE) (proprietary). Their transitive third-party dependencies, obtained
 from `cargo metadata` on this tree, are:
 
 | Crate | Version | License (SPDX) |
@@ -56,7 +56,10 @@ licenses.
   Android MediaPlayer/SoundPool JNI bridge (`jni_audio_bridge.cpp`), and
   `app/src/main/cpp/include/AL/{al.h,alc.h}` are inline no-op stubs. The
   built APK contains only `libc++_shared.so` and `libnative-lib.so`; there is
-  no `libopenal*.so`/`.a` in the repository or APK.
+  no `libopenal*.so`/`.a` in the repository or APK. The in-tree `Audio3D` /
+  `SoundEffectManager` distance-attenuation code is not connected to the Java
+  MediaPlayer/SoundPool playback path (no source position or attenuation is
+  passed to playback), so no 3D spatial audio is applied.
   **TODO (if OpenAL is enabled later):** if a future build links or bundles
   OpenAL-Soft (LGPL-2.1), add its notice here and provide relink means
   (shared library, or object files/source offer as required by LGPL §6)
