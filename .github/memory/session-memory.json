@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T15:39:14Z",
+  "lastUpdated": "2027-01-01T16:37:12Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17856,15 +17856,29 @@
         "merge"
       ],
       "content": "罠（2027-01-02 実測）: workflow-tools は adoption_commit 2af965db が古い master 基点 53c4d049 の上にある。workflow-tools に origin/master を merge すると、check_evidence_env.py の git diff --diff-filter=AM 2af965db が master 側の pre-v1.0 evidence（241/255/261/273/288 等）を新規追加と誤認して FAIL する（ローカルで merge 43354241 を作り確認、git reset --soft で破棄）。また legacy.tsv でも救えない（legacy_matches は adoption commit 時点で path が存在することを要求し、これらは adoption 後に master で生まれたため）。workflow-tools を master へ merge する前に adoption_commit の基準（tree/日付ベース）再定義か legacy 拡張の裁定が必要。workflow-tools 単体（master 非 merge）では check_evidence_env OK。"
+    },
+    {
+      "id": "opencode-emulator-rules-land-and-wt-rebase-20270102",
+      "timestamp": "2027-01-01T16:37:12Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "emulator-rules",
+        "adoption_commit",
+        "workflow-tools",
+        "355.1",
+        "004"
+      ],
+      "content": "2027-01-02 追記: emulator rules/avd_config/checker は master に 3b786d60 / 8fb3430e で再適用され adoption_commit=3b786d60（旧 workflow-tools 2af965db/2fc97b15 は置換）。#355.1 と #004_umax の evidence + allowlist 6 行は master 804a9885 に land（workflow-tools 3680613a/b790a461 と同内容、README の adoption_commit 表記は 3b786d60 へ更新）。CI: master 804a9885 Android CI 53165233346 success / Real-data 53165233494 success。workflow-tools は origin/master へ rebase し rules/evidence 差分を落とし tooling 3 commits（6f900a31/90b7ac2c/e6dd9ca6, tip e6dd9ca2）のみ残して force-with-lease push。罠: worktree から commit すると tsumugi hook が worktree 固有 project の todo.md を export して commit に混入する。hook は TSUMUGI_PROJECT を読むが、main project を指定して docs/todo.md を stages すると sync が余計な 16 tasks を main DB に追加し main docs/todo.md を汚す（今回 id 368..383 を削除し export で復元）。worktree の commit は todo.md 差分を案内しないよう注意。"
     }
   ],
   "metadata": {
-    "totalEntries": 1200,
+    "totalEntries": 1201,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-01T15:39:14Z",
-    "entry_count": 1200,
-    "last_updated": "2027-01-01T15:39:14Z"
+    "lastUpdated": "2027-01-01T16:37:12Z",
+    "entry_count": 1201,
+    "last_updated": "2027-01-01T16:37:12Z"
   },
-  "last_updated": "2027-01-01T15:39:14Z"
+  "last_updated": "2027-01-01T16:37:12Z"
 }
