@@ -2,6 +2,10 @@
 
 #include "ui/ui_button.h"
 #include "ui/font_metrics.h"
+// text_wrap.cpp is not part of the host SOURCES list; include it here so the
+// inventory wrap pins (#262) exercise the exact production algorithm without
+// changing the host test gate.
+#include "ui/text_wrap.cpp"
 
 #include <cmath>
 
@@ -315,6 +319,42 @@ bool UIButtonTests::runAllTests() {
                    "height=" + std::to_string(m.height) +
                        " offsetY=" + std::to_string(m.offsetY));
         }
+    }
+
+    // #262: inventory item-name wrap pins against the shared text_wrap
+    // algorithm (host stub measures 8 px per UTF-8 byte at scale 1; no ellipsis
+    // and hard codepoint splits keep the XML wraplines=2 canon).
+    {
+        TextRenderer renderer;
+        const auto wordLines =
+            text_wrap::wrapText(&renderer, "Leather Helm", 80.0f, 1.0f, 2);
+        const bool wordOk = wordLines.size() == 2 &&
+                            wordLines[0] == "Leather" &&
+                            wordLines[1] == "Helm";
+        record("wrap space candidate splits Leather Helm", wordOk,
+               "lines=" + std::to_string(wordLines.size()));
+
+        const auto cjkLines =
+            text_wrap::wrapText(&renderer, "日本語アイテム名", 72.0f, 1.0f, 2);
+        const bool cjkOk = cjkLines.size() == 2 &&
+                           cjkLines[0] == "日本語-" &&
+                           cjkLines[1] == "アイテ-";
+        record("wrap CJK breaks by codepoint and stops at wraplines", cjkOk,
+               "lines=" + std::to_string(cjkLines.size()));
+
+        const auto cappedLines =
+            text_wrap::wrapText(&renderer, "abcdefghij", 16.0f, 1.0f, 2);
+        const bool cappedOk = cappedLines.size() == 2 &&
+                              cappedLines[0] == "ab-" &&
+                              cappedLines[1] == "cd-";
+        record("wrap drops lines past maxLines without ellipsis", cappedOk,
+               "lines=" + std::to_string(cappedLines.size()));
+
+        const auto allLines =
+            text_wrap::wrapText(&renderer, "abcdefghij", 16.0f, 1.0f, 0);
+        const bool allOk = allLines.size() == 5 && allLines[4] == "ij";
+        record("wrap keeps all lines when maxLines is zero", allOk,
+               "lines=" + std::to_string(allLines.size()));
     }
 
     return getFailCount() == 0;

@@ -1,6 +1,7 @@
 #include "ui_inventory_panel.h"
 
 #include "text_renderer.h"
+#include "text_wrap.h"
 #include "ui_draw_helper.h"
 #include "../engine/texture_loader.h"
 #include "../inventory/item_factory.h"
@@ -12,6 +13,7 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 #undef LOG_TAG
 #undef LOGD
@@ -86,6 +88,10 @@ constexpr float kItemMarkerY = 7.0f;
 constexpr float kItemMarkerWidth = 635.0f;
 constexpr float kItemMarkerHeight = 64.0f;
 constexpr float kItemNameX = 80.0f;
+// inv_item_name <wrapwidth> 280, <wraplines> 2 (inventory_menu.xml:2202-2221).
+// Canon v736: wrap at the last space/'~' and drop lines beyond wraplines.
+constexpr float kItemNameWrap = 280.0f;
+constexpr int kItemNameMaxLines = 2;
 constexpr float kItemCountX = 70.0f;
 constexpr float kItemColumnX[4] = {418.0f, 491.0f, 551.0f, 612.0f};
 constexpr float kHeaderIconX[4] = {300.0f, 375.0f, 435.0f, 495.0f};
@@ -1001,8 +1007,23 @@ void UIInventoryPanel::drawItemRow(int rowIndex, float top) {
                        s);
         }
 
-        drawUiText(textRenderer, item.name, ox + (kWindowX + kItemNameX) * s, textY,
-                   Justify::Left, kRowTextColor, s);
+        const std::vector<std::string> nameLines = text_wrap::wrapText(
+            textRenderer, item.name, kItemNameWrap * s, s, kItemNameMaxLines);
+        // Same line pitch as the message box / subtitle panels (getTextHeight =
+        // FONT_SIZE * scale). A single line resolves to centeredTextY exactly;
+        // a multi-line block is centred in the row as a whole.
+        const float linePitch =
+            (textRenderer != nullptr) ? textRenderer->getTextHeight(s) : 0.0f;
+        const float capHeight =
+            (textRenderer != nullptr) ? textRenderer->getTextCapHeight(s) : 0.0f;
+        const float nameBlockHeight =
+            capHeight + linePitch * (static_cast<float>(nameLines.size()) - 1.0f);
+        const float nameTopY = rowTopPx + (kRowHeight * s - nameBlockHeight) * 0.5f;
+        for (size_t i = 0; i < nameLines.size(); ++i) {
+            drawUiText(textRenderer, nameLines[i], ox + (kWindowX + kItemNameX) * s,
+                       nameTopY + linePitch * static_cast<float>(i), Justify::Left,
+                       kRowTextColor, s);
+        }
 
         const int count = std::min(row.columnCount, 4);
         for (int c = 0; c < count; ++c) {
