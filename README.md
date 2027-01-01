@@ -1,5 +1,7 @@
 # Oblivion Android - In-progress Native Port
 
+> **Requires a legitimate, purchased copy of The Elder Scrolls IV: Oblivion. Game data (BSA/ESM) is not included in this repository; supply it from your own installation.**
+
 ![Status](https://img.shields.io/badge/status-Phase%2065%2B%20in%20progress-brightgreen)
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
 ![Android](https://img.shields.io/badge/android-10%2B-green)
@@ -257,8 +259,8 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install cargo-ndk
 
 # Clone repository
-git clone https://github.com/oblivion-android/oblivion-android.git
-cd oblivion-android
+git clone https://github.com/HHKK0127/Oblivion_Android.git
+cd Oblivion_Android
 ```
 
 The Rust sources live in this repository under `rust/` (vendored from the former sibling
@@ -390,7 +392,7 @@ When **Debug Mode: ON**, real-time display:
 ### [ARCH] Project Structure
 
 ```
-oblivion-android/
+Oblivion_Android/
 ├── app/src/main/
 │   ├── java/com/example/oblivion/
 │   │   ├── MainActivity.java
@@ -734,6 +736,8 @@ Proprietary - Experimental Port
 
 ## 日本語
 
+> **The Elder Scrolls IV: Oblivion の購入済みデータ（BSA/ESM）が必要です。** ゲームデータは本リポジトリに含まれていません。
+
 The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版です。C++17 と OpenGL ES 3.0、Android NDK で構築され、純粋ロジックのアセット/プラグイン層は Rust で C ABI 経由に実装しています。
 
 **0.1.0 — Phase 64 完了（20種の不足していたESMレコードタイプをすべてデコードし、実機のOblivion.esmで検証済み）。Phase 65 (フルワールドレンダリング) は進行中、Phase 68 (ESMデータ駆動のゲームシステムとGUI) は完了、純粋ロジック層のRust移行が進行中（Phase 1-3 完了）です。**
@@ -846,8 +850,8 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install cargo-ndk
 
 # リポジトリのクローン
-git clone https://github.com/oblivion-android/oblivion-android.git
-cd oblivion-android
+git clone https://github.com/HHKK0127/Oblivion_Android.git
+cd Oblivion_Android
 ```
 
 Rustソースはこのリポジトリの `rust/` に統合されています（2026-11-09 に旧姉妹ディレクトリ
@@ -980,7 +984,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ### [ARCH] プロジェクト構成
 
 ```
-oblivion-android/
+Oblivion_Android/
 ├── app/src/main/
 │   ├── java/com/example/oblivion/
 │   │   ├── MainActivity.java

@@ -1,5 +1,7 @@
 # Oblivion Android - ドキュメント目次
 
+> **The Elder Scrolls IV: Oblivion の購入済みデータ（BSA/ESM）が必要です。** ゲームデータは本リポジトリに含まれていません（[../README.md](../README.md) 参照）。
+
 **最終更新**: 2026-09-27  
 **バージョン**: 0.9.10  
 **ステータス**: Phase 64 完了、Phase 65 進行中（計画の正典は [../plan.md](../plan.md)）
