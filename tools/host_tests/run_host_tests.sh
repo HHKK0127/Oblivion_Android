@@ -555,6 +555,12 @@ python3 scripts/gen_claims_jsonl.py --check
 python3 scripts/test_claims_jsonl.py
 echo "::endgroup::" >&2
 
+# Emulator evidence environment rules (docs/evidence/_env/EMULATOR_RULES.md §10).
+echo "::group::Evidence environment checks" >&2
+python3 scripts/check_evidence_env.py
+python3 scripts/test_check_evidence_env.py
+echo "::endgroup::" >&2
+
 # T-7: verify original EXE / ESM / dump md5 against scripts/data/original_artifacts.tsv.
 # Missing real data is INCONCLUSIVE only with OBLIVION_ALLOW_NO_REAL_DATA=1
 # (Ruling 22); an existing file with a mismatched md5 is always FAIL.

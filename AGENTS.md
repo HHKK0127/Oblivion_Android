@@ -74,7 +74,7 @@ Safety と Loop Mode は §0 より優先する。この節の規則は、以降
 - Record test evidence in `STATE.md`.
 - verifier には依頼文・差分・合格条件を渡す。実装者の要約は渡さない（要約に引っ張られる）。
 - 新しい計測器・ゲートを足したら、まず陰性対照を 1 回通す。壊した入力で落ちること（または落ちない理由）を確認する。測れない計測器は 0 件で緑になる。
-- 実機確認は `pm clear` から既定経路を 3 run。エミュレータは 1280x960 / 240dpi / rotation 1 固定。
+- 実機確認は `pm clear` から既定経路を 3 run。エミュレータは 1280x960 / 240dpi / rotation 1 固定。エミュレータ計測の詳細・証跡要件は `docs/evidence/_env/EMULATOR_RULES.md` と `docs/evidence/_env/avd_config.ini` に従う（legacy は `docs/evidence/_env/legacy.tsv`）。
 - **画面寸法を扱う回は一次資料を保存する**: `adb shell wm size` と `adb shell dumpsys window | grep -i inset`（nav bar 方式で控除が変わる）の出力を `docs/evidence/<ticket>/` に残す。コミット本文は後から書き換えられ、数値の一次資料にならない。実機の実例: Echo Show 5 = 表示 960x480 / surface 960x421（nav bar 59px 控除）→ `layoutScale=421/960=0.439`（v672）。
 - 実機 run の logcat とスクショは `docs/evidence/<ticket>/` に残し、パスをコミット本文に書く。
 - 通すために検証を弱めない。アサーション緩和、スコープ縮小、網羅率の切り下げ、チェックの skip、snapshot の再基準化で緑にしない。弱めたら「弱めた」と書く。チェック自体が誤りだと思うなら、チェック名と理由を書いて止まる。
