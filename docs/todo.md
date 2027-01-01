@@ -2,7 +2,7 @@
 <!-- format: 2 -->
 <!-- idw: 3 -->
 <!-- gid: 10 -->
-<!-- hash: 1668efd55f67be347e8ca8a00cb5389fb6d4b873 -->
+<!-- hash: 1c387e7bf7755366a17ccf4216ff1c8cac74c2fa -->
 
 ## todo
 
@@ -54,16 +54,12 @@
   > 押下中に指が行外へ出ても marker（および Done の hover overlay）が消えない。原作は位置ベース (mouseover) なので、行外に出た時点で消灯する。  対象: renderer.cpp の MOVE 経路。押下中の button に hover を再計算させ、行外で消灯・戻れば再点灯（視覚のみ）。UP の発火条件 releasedInside は既に正しいので、遷移の正しさには影響しない。  実測: docs/evidence/234/17-21（17 vs 18=5222px 保持中 marker 残存、17 vs 20=5222px 行内保持 marker）。関連: #225 / #234 / #229。
 - [ ] `      #231` fixture ESM に hair/eyes/color を持たせ Hair ページを検証可能にする
   > 現行の emulator fixture は単一テストレース "A test race (A)" で、chargen は Race ページ（Gender/Race/Done）のみ。外見ウィジェット（Hair/Eyes/Color）や Main/Face タブが無く、Hair ページ（Style/Hair Color）を実機検証できない。  #211（外見適用）の受入には、hair/eyes/color を持つレースを fixture ESM に足し、Hair ページ（Style id214 / Hair Color id215 / Eyes id204）を開いて live 適用とシードを確認できる必要がある。  証拠: docs/evidence/697/00_chargen_race_page.png（Race ページのみ）。関連: #211 / v691 / v697。
-- [ ] `      #232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
-  > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
 - [ ] `      #242` task-id 一括書換（#NNN→t#N）: 除外整備済み・本体は人間ゲート
   > docs/task_id_map.md に除外（docs/task_id_map.md 自身, STATE.md, tmp/re/TODO_re49.md, logcat, fixtures, 色/上流/vtable 番号）と対応表 223 件。ドライラン tokens=2778（除外追加後）。衝突 #192/#193→t#78 と要確認 #2007/#2009/#015 を手作業。書換本体は人間承認後（L2）。
 - [ ] `      #255` 【作製】chargen 名前/OK を原作準拠へ寄せる（Y の D1..D11 差分）
   > D9 文言訂正: 原作 OK は stats を再計算しない（0x5C2F20 は見た目適用のみ、stats/name writer 0）。port が stats 再計算しているなら『削除』が正しい。D9 は『原作に合わせ stats 再計算を外す』と読み替える。
 - [ ] `      #258` 【解析/裁定】10.0.2.0 fixture の実在と 10.1.0.x=真に0 の canon 更新
   > 裁定 (2026-12-11): longrun_state の『10.0.2.0 … fixture 0』を実測 3 本で上書き。 base に 10.0.2.0 の実検体 3 本が実在（arswingblade01 / artraplongspikes01 / trigzone02、bhkTransformShape 含む）。88B/4B はこれらで確定できる。 10.1.0.x は『全コーパスで真に 0』（SI 0 / base 90 中 bhkTransformShape 0）で canon 固定。 #236 の前提は 10.0.2.0 側（実検体 3 本）で進められる。検体は docs/evidence/ 系に置く。
-- [ ] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
-  > 現状（2026-12-12）: 1a は commit 02eea8c9 / c132377a、evidence は docs/evidence/pilot_1a/（00_provenance, 02_condition1, 03_1a_wrap, 04_device_log, 05_crlf_ruling, oracle_wrap.py）。幅の根拠は book_menu.xml:15-19 の user4=510（user0=true）＋ exe 0x596067。canvasScale は 1.25（screen=1920x1200）。残: LF/<br> のモデル（t#261.4/261.5）、端末復帰待ち（t#261.6/261.7）。
 - [ ] `#261.2.007` 【端末待ち】実機 app=1128 で book footer の nav 遮蔽を判定
   > 端末待ちの手順を docs/evidence/device_queue/2026-12-13_plan.md にまとめた。使う前後に mCurrentFocus を確認し、APK sha と inset を控える。手順と期待ログは同ファイル §3。
 - [ ] `      #262` 【作製】inventory の名前/数値列の接触（固定 x）
@@ -93,8 +89,6 @@
   > 計測計画（2026-12-28）: emulator-5554 で chargen 到達可能な stage ごと（title / chargen Main / Hair / Face 等）に adb shell dumpsys meminfo <pid> の TOTAL PSS を 3 回ずつ取り中央値で比較する。候補: (a) chargen のテクスチャ常駐数、(b) seedChargenRaces の再実行回数、(c) race/sex パネルの再生成。実機到着時に同じ手順で再測して差を見る。注意: エミュレータ計測は代理指標であり実機 OOM（MemTotal 1.8GB）の再現条件ではない。
 - [ ] `      #362` 【CI・中優先】Default path smoke (headless emulator) の warn-only 運用を明文化（self-hosted runner 導入まで）
   > Default path smoke (headless emulator) は self-hosted runner 導入まで warn-only。PR の mergeStateStatus が UNSTABLE でも blocking 7 チェックが SUCCESS なら merge 可。run 全体の conclusion が success でも本ジョブのみ failure になる（master の fe9fa8cd / PR #9 で再現）。
-- [ ] `      #363` 【tooling・中優先】tsumugi complete_task の plan_token は引数込みでハッシュされる旨を明記（dry-run と apply の引数差で PLAN_TOKEN_MISMATCH）
-  > 再現（tsumugi 0.2.14 / 0.3.0 で確認）: complete_task <id> --expected-version <v> --dry-run --json（--reason なし）で plan_token を取得し、同じ token を --reason 付き apply に渡すと PLAN_TOKEN_MISMATCH。0.2.14 は『state changed since the dry run』、0.3.0 は『state or arguments changed since the dry-run』と表示。実体は plan_token が引数込みでハッシュされるためで、バグではなく仕様。回避: dry-run と apply に同一の引数（--reason を含む）を渡す、または --expected-version のみで --plan-token を付けずに実行。要望: 0.2.14 の誤解を招く文言改善（0.3.0 で改善済み）と help に『plan_token は引数込み』の明記。
 
 ## in_progress
 
@@ -150,6 +144,8 @@
   > ai-todo:#62  x0] 読出し）＝移植では空文字短絡を明示的に持つべき（根拠: tmp/re/v302 §件1・docs候補1）     `#在庫:低優先`
 - [x] `      #228` 【作製・中優先】chargen Done の押下 marker を canon に寄せる（marker 撤去＋clip stopgap 整理）
   > 根拠: tmp/re/v702_done_rect_marker_clip.md（Done = <include src=button_long.xml>、button_long を使う要素は Done の 1 つのみ [確定(XML)]）。v686 §h: Done は hover テクスチャ差し替えで marker 対象外。  現状（HEAD 3c46b222）: race_sex_panel_instantiator.cpp:162 で Done に setMarkerTexture/setMarkerScale を設定。ui_button.cpp:148-152 の clip 節（markerTop=15·s, h = btnSize.y − 15·s）で 44 canvas の Done 矩形内に収める（実測 marker 106x37 device、clip 発動）。この clip は行ボタン（93 canvas）では発動せず Done 専用の stopgap。  撤去時の作業: 1. race_sex_panel_instantiator.cpp の Done setMarkerTexture/setMarkerScale を削除 2. ui_button.cpp:148-152 の clip 節を整理（Done 専用なので不要化） 3. Done の押下フィードバックは button_long の hover 差し替え（v686 §h）へ。塗りは既定 alpha 0.9（53706453）で復帰するため無フィードバックにはならない 4. docs/evidence/234 の 01〜08 と README_234_nostick.md の Done 記述を更新（Done = marker なし・塗りあり）  退避パッチ: tmp/re/patch_done_marker_off_20261207_154955.patch（gitignore 対象＝ローカルのみ。内容は Done の setMarkerTexture/setMarkerScale を削除する 6+/3- ハンク）。  注意（起票時）: 2026-12-07 15:49 時点で並行レーンが #234 ③ を稼働中（tmp/re/v705_button_template_hover.md 15:46 作成、v701 15:45 更新）。v705 は「marker を付けるべき要素」を切り分け中で本チケットのスコープに重なる。着手前に v705 の結論と #234 ③ の landing を確認すること。  関連: #225（タブ遷移 DOWN→UP）と同じ「canon の clicked/hover へ寄せる」系。
+- [x] `      #232` canvasScale への集約（UIInventoryPanel / ui_container_menu / loading_screen / ui_sleep_wait_menu）
+  > UIDrawHelper::canvasScale(screenW, screenH) を新設（base 1280x960）し、drawGenericBackground と RaceSexPanel::layoutScale() をこれへ委譲した（#234 ⑤）。残る同式の重複コピーを canvasScale へ集約する: - UIInventoryPanel::onScreenResize（min(width/kCanvasWidth, height/kCanvasHeight)、ui_inventory_panel.cpp:374） - ui_container_menu（scaleX_/scaleY_、ui_container_menu.cpp:278-279。※これは min でなく軸別） - loading_screen（scaleX/scaleY、loading_screen.cpp:117 等。軸別） - ui_sleep_wait_menu（scaleX()/scaleY()、ui_sleep_wait_menu.cpp:294/298。軸別）  注意（ui_container_menu）: drawGenericBackground に渡す幅は `1280.0f * sx`（= 既にスケール済みの device 値、ui_container_menu.cpp:752）。canvasScale は min を取るので結果は同じだが、**渡す幅が既にスケール済み**という前提に依存する。集約時に軸別スケール（scaleX_/scaleY_）か min かを整理すること。  順序: chargen と描画経路のみ先に揃え、この集約は分離（ずれた時に切り分けるため）。関連 #234 ⑤ / v681。
 - [x] `      #235` chargen パネルが title 上に描画されているのに、タッチは title 枝が消費する
   > ## 症状 chargen パネル（`raceSexPanel`）は `showTitleScreen` 真でも title の上に描画される（`renderer.cpp:5238-5245`「Character creation overlay on top of title screen」）が、`Renderer::onTouchEvent` は **title 枝が先に早期 return**（`:8424-8430`）するため、パネル矩形上のタップも title が消費し、パネルは押下を受けない。→ **描画と入力の非対称**（見えている物と押せる物が違う）。  ## 対象 - `app/src/main/cpp/engine/renderer.cpp:8424-8430`（早期 return: `if (showTitleScreen && titleScreen) { dispatchTitleDialogTouch(...); titleScreen->onTouchEvent(x,y,action); return; }`） - `app/src/main/cpp/engine/renderer.cpp:5238-5245`（描画: `if (isPanelChargenActive()) { raceSexPanel->update/render(); }`） - `:8440`（本来の chargen ゲート。title 枝により到達しない）  ## 修正方向 title 枝（8424）の**前**に chargen のゲートを置く。ただし panel は全画面でないので、**パネル矩形の外は title に落とす**: - `isPanelChargenActive() && raceSexPanel->hitTestScreen(x,y) >= 0` なら chargen 経路へ - それ以外は従来どおり title 枝へ （`hitTestScreen` は scroll/done/name/行を含むので、パネル内の非ボタン領域も chargen 側で消費する。パネル矩形そのもので切りたい場合は別途 rect 判定。DOWN だけでなく UP/MOVE の経路も対称にすること。）  ## 陰性対照 - パネル外（画面右の余白）をタップ → **title 側が反応**する（chargen が消費しない）。  ## 誘発条件 `showTitleScreen` が false になるのは New Game でデータ到着後（`:5183`）。→ 罠は **title のまま `chargenpanel` コンソール等で panel を重ねたとき**。修正後は New Game 経由でも同じ経路（panel の上は chargen）を通る。  ## 関連 `#217`（ラベル/rect） / `#234`（chargen UI） / `t#225`（タブ UP 遷移。`:8424` の消費で UP 遷移が効かない状態がある）。  ## 根拠 `tmp/re/v708b_marker_hold_check.md` 追記8（2026-12-08）。未確定: 撮影時の `showTitleScreen` 真偽（log の `Game started!` / `chargenpanel`）。
 - [x] `      #236` 【解析・低】NIF オラクルでペイロード値を検証する（型被覆の次段）
@@ -183,6 +179,8 @@
   > 基準画像を docs/evidence/246/02_after_0spell_empty_panel.png に取得（clearspells 後の空箱）。test hook `clearspells` で 0 件を作れる。
 - [x] `      #260` 【作製・低】コンソール clearspells: 呪文状態を空にする test hook
   > landed: commit 8b710ec3（push 済み、HEAD=origin/master=8b710ec3）。  実装: `ui/game_console.h`（GameSystemRefs::clearSpells ＋ cmdClearSpells 宣言）、`ui/game_console.cpp`（registerCommand("clearspells") ＋ cmdClearSpells）、`engine/renderer.cpp` ref 1 行。  実機確認（G0011K0602760BPN、実 ESM、before/after 両ビルド）: - after: `console clearspells: known=3 equipped=0` → MAG で `Opened spell selection panel with 0 spells`（空パネルが開く）。 - before（早期 return を一時的に戻したビルド）: MAG で `No spells available for player`（パネル開かず）。 - 3 件ケース（回帰）: `Opened spell selection panel with 3 spells`。 証拠: docs/evidence/246/{01,02,03}_*、README。
+- [x] `      #261` 【作製】book reader ページ分割パイロット（1a → 1a-2 → 1b）
+  > 現状（2026-12-12）: 1a は commit 02eea8c9 / c132377a、evidence は docs/evidence/pilot_1a/（00_provenance, 02_condition1, 03_1a_wrap, 04_device_log, 05_crlf_ruling, oracle_wrap.py）。幅の根拠は book_menu.xml:15-19 の user4=510（user0=true）＋ exe 0x596067。canvasScale は 1.25（screen=1920x1200）。残: LF/<br> のモデル（t#261.4/261.5）、端末復帰待ち（t#261.6/261.7）。
 - [x] `  #261.001` 1a 横折り返し（510×canvasScale・oracle 突合）
 - [x] `  #261.002` 1a-2 縦・ページ境界・pagecount（0xFEF）
   > blocker は外した（tsumugi は親が blocked だと子も blocked にするため、子 5 件を blocker にすると『261.2 が子を待ち、子が親に止められる』デッドロックになる）。着手条件は description に残す: 261.2.1〜261.2.5 が閉じてから。261.2.3 は 2026-12-12 に done。
@@ -369,6 +367,8 @@
   > 【結果 2026-12-27】commit cb0404bb: knowledge/claims.schema.json (draft 2020-12) + docs/evidence/360/01_claims_schema_and_diff.md。354 50,818/0 errors、master 50,742/50,742 errors (id pattern + certainty type)。差分: +9 files v1035-v1043(9 records), 48 files/67 records trailing # precheck: allow-cn 取りこぼし, statement 1件差, tickets 11,192 vs 0、certainty semantics、id形式。統一案は 354 意味論を正典、merge は人間承認待ち。verifier 確認中。
 - [x] `      #361` 【CI・中優先】354 側 host test に gen_claims_jsonl.py --check を追加（ゲート変更・承認依頼）
   > 【結果 2026-12-27】commit cb0404bb: tools/host_tests/run_host_tests.sh の Data TSV checks に gen_claims_jsonl.py --check と test_claims_jsonl.py を追加 (ゲート変更はユーザー指示)。scripts/test_claims_jsonl.py は build_records を1レコードに差し替え --check 判定経路を高速検証 (standalone ALL PASS / pytest 4 passed in 2.17s)。実データ --check OK (64.25s WSL)。precheck OK。verifier 確認中、push 済みで CI 52084383225/52084390173 確認中。
+- [x] `      #363` 【tooling・中優先】tsumugi complete_task の plan_token は引数込みでハッシュされる旨を明記（dry-run と apply の引数差で PLAN_TOKEN_MISMATCH）
+  > 再現（tsumugi 0.2.14 / 0.3.0 で確認）: complete_task <id> --expected-version <v> --dry-run --json（--reason なし）で plan_token を取得し、同じ token を --reason 付き apply に渡すと PLAN_TOKEN_MISMATCH。0.2.14 は『state changed since the dry run』、0.3.0 は『state or arguments changed since the dry-run』と表示。実体は plan_token が引数込みでハッシュされるためで、バグではなく仕様。回避: dry-run と apply に同一の引数（--reason を含む）を渡す、または --expected-version のみで --plan-token を付けずに実行。要望: 0.2.14 の誤解を招く文言改善（0.3.0 で改善済み）と help に『plan_token は引数込み』の明記。
 - [x] `      #364` 【解析・中】#255 残RE: race_name(id 10) タップの発火エッジと確認文の主語・冠詞実値
   > #255 残差分の RE 依頼。(1) 4-0 名前欄タップ arm: race_name (id 10) タップが DOWN/UP どちらで arm するか（v751 はタブ行のみ UP 確定、race_name は未確定）。(2) D5 確認文の主語: race 名（tmp/re/y_apply_name_990.md X-4-1 0x5CCB3B.. は [base+0xE8]=race→TESFullName）か player 名（tmp/re/v717_name_field.md:128 / v352b）かの裁定、および冠詞実文字列 [0xB38660]/[0xB38668] の実行時値。正典: tmp/re/y_apply_name_990.md、v717_name_field.md、v753_b39440_cmp.md、v769_name_unchanged.md。確定後に #255 で 4-0 と D5 を実装。
 - [x] `      #365` 【解析・中】#288 FaceGen 残RE: S7 外部重み供給元・0x54f5e0 連動・顔DDS age(BlockA)・head[0] _50.NIF
