@@ -2577,6 +2577,28 @@ bool RaceSexPanelTests::runAllTests() {
                "held=" + std::to_string(held) + " cleared=" + std::to_string(cleared));
     }
 
+    // #229: toggle rows change their value on the UP edge only when the release
+    // is a real UP on the same row pressed on DOWN; drag-away / different row /
+    // CANCEL never commit.
+    {
+        const int style = RaceSexPanel::STYLE_TOGGLE_ID;
+        const bool sameRowUp =
+            RaceSexPanel::toggleTapCommits(style, style, true);
+        const bool otherRowUp =
+            RaceSexPanel::toggleTapCommits(style, RaceSexPanel::EYES_TOGGLE_ID,
+                                           true);
+        const bool cancelSameRow =
+            RaceSexPanel::toggleTapCommits(style, style, false);
+        const bool noPending =
+            RaceSexPanel::toggleTapCommits(-1, -1, true);
+        record("#229 toggle tap commits only on UP released on the pressed row",
+               sameRowUp && !otherRowUp && !cancelSameRow && !noPending,
+               std::string("same=") + (sameRowUp ? "true" : "false") +
+                   " other=" + (otherRowUp ? "true" : "false") +
+                   " cancel=" + (cancelSameRow ? "true" : "false") +
+                   " none=" + (noPending ? "true" : "false"));
+    }
+
     // #275: chargen re-open must reset per-open UI state. setChargenUi(Panel)
     // now calls init() on every open; init() resets the page, scroll offset,
     // name edit and held toggle instead of carrying them into the next run.

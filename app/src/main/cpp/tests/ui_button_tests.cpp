@@ -133,6 +133,89 @@ bool UIButtonTests::runAllTests() {
                    " after=" + (button.isPressed() ? "true" : "false"));
     }
 
+    // #230: while a press is held, MOVE follows the pointer position without
+    // firing: leaving the rect clears pressed, re-entering restores it, and the
+    // click only fires on an UP released inside (re-entry included).
+    {
+        UIButton button("move-held");
+        button.initialize();
+        button.setPosition(0.0f, 0.0f);
+        button.setSize(200.0f, 50.0f);
+        int clicks = 0;
+        button.setOnClick([&clicks]() { ++clicks; });
+        const bool down = button.onTouchDown(100.0f, 25.0f, 0);
+        const bool pressedDown = button.isPressed();
+        const bool moveOut = button.onTouchMove(300.0f, 25.0f, 0.0f, 0.0f, 0);
+        const bool clearedOutside = !button.isPressed();
+        const bool moveIn = button.onTouchMove(100.0f, 25.0f, 0.0f, 0.0f, 0);
+        const bool restoredInside = button.isPressed();
+        const bool noClickOnMove = clicks == 0;
+        const bool upInside = button.onTouchUp(100.0f, 25.0f, 0);
+        record("move while held: outside clears, inside restores, UP inside fires once",
+               down && pressedDown && !moveOut && clearedOutside && moveIn &&
+                   restoredInside && noClickOnMove && upInside && clicks == 1 &&
+                   !button.isPressed(),
+               std::string("down=") + (down ? "true" : "false") +
+                   " moveOut=" + (moveOut ? "true" : "false") +
+                   " cleared=" + (clearedOutside ? "true" : "false") +
+                   " moveIn=" + (moveIn ? "true" : "false") +
+                   " restored=" + (restoredInside ? "true" : "false") +
+                   " clicks=" + std::to_string(clicks));
+    }
+
+    // #230: an UP released outside clears the held visual and does not fire;
+    // with no active press a MOVE never starts one.
+    {
+        UIButton button("up-outside");
+        button.initialize();
+        button.setPosition(0.0f, 0.0f);
+        button.setSize(200.0f, 50.0f);
+        int clicks = 0;
+        button.setOnClick([&clicks]() { ++clicks; });
+        const bool down = button.onTouchDown(100.0f, 25.0f, 0);
+        button.onTouchMove(300.0f, 25.0f, 0.0f, 0.0f, 0);
+        const bool upOutside = button.onTouchUp(300.0f, 25.0f, 0);
+        const bool released = !button.isPressed() && clicks == 0;
+        // Held state was cleared on release: a later move inside cannot re-press.
+        const bool moveAfterRelease =
+            button.onTouchMove(100.0f, 25.0f, 0.0f, 0.0f, 0);
+        record("UP outside after move clears pressed and does not fire",
+               down && !upOutside && released && moveAfterRelease &&
+                   !button.isPressed() && clicks == 0,
+               std::string("upOutside=") + (upOutside ? "true" : "false") +
+                   " clicks=" + std::to_string(clicks) +
+                   " pressed=" + (button.isPressed() ? "true" : "false"));
+    }
+
+    // #230: MOVE with no press active must not latch a press.
+    {
+        UIButton button("move-no-press");
+        button.initialize();
+        button.setPosition(0.0f, 0.0f);
+        button.setSize(200.0f, 50.0f);
+        int clicks = 0;
+        button.setOnClick([&clicks]() { ++clicks; });
+        button.onTouchMove(100.0f, 25.0f, 0.0f, 0.0f, 0);
+        record("MOVE without DOWN never presses or fires",
+               !button.isPressed() && clicks == 0,
+               std::string("pressed=") + (button.isPressed() ? "true" : "false") +
+                   " clicks=" + std::to_string(clicks));
+    }
+
+    // #230: UP clears the held latch, so a following MOVE inside stays off.
+    {
+        UIButton button("up-clears-held");
+        button.initialize();
+        button.setPosition(0.0f, 0.0f);
+        button.setSize(200.0f, 50.0f);
+        button.onTouchDown(100.0f, 25.0f, 0);
+        button.onTouchUp(100.0f, 25.0f, 0);
+        button.onTouchMove(100.0f, 25.0f, 0.0f, 0.0f, 0);
+        record("UP clears held latch: later MOVE inside stays released",
+               !button.isPressed(),
+               std::string("pressed=") + (button.isPressed() ? "true" : "false"));
+    }
+
     // #10: glyph metrics follow activeFont. Pins use the tracked .fnt values
     // (ink width/height from the record, capBaseline - baseline_rel measured from
     // the atlas PNG) at scale 1.0 with the renderer's default multiplier 1.15.

@@ -939,6 +939,12 @@ void RaceSexPanel::stepToggleFromTap(int id, float pane_local_x, float row_width
     e->index = i + e->index_min;
 }
 
+bool RaceSexPanel::toggleTapCommits(int pressed_toggle_id, int release_row_id,
+                                    bool is_real_up) {
+    return is_real_up && pressed_toggle_id >= 0 &&
+           release_row_id == pressed_toggle_id;
+}
+
 int RaceSexPanel::toggleIndex(int id) const {
     const Element* e = find_element(id);
     return (e != nullptr && e->type == ElemType::Toggle) ? e->index : 0;

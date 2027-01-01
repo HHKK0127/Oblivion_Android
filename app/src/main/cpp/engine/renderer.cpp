@@ -9407,6 +9407,20 @@ static UIButton* chargenPressedButton = nullptr;
 // #225: the id pressed on DOWN, so the page change can fire on UP (the
 // original's clicked edge) only when the release stays inside the button.
 static int chargenPressedId = -1;
+// #229: the toggle row (index cycler or Gender) pressed on DOWN. DOWN only
+// latches the marker; the value change runs on UP when the release stays on
+// this same row. Separate from chargenPressedId (button / name paths).
+static int chargenPressedToggleId = -1;
+
+// #229: toggle rows whose value change fires on the UP edge. 204/211/214/215
+// are the index cyclers; 210 Gender flips a bool through handleClick.
+static bool isChargenToggleRowId(int id) {
+    return id == RaceSexPanel::EYES_TOGGLE_ID ||
+           id == RaceSexPanel::RACE_TOGGLE_ID ||
+           id == RaceSexPanel::STYLE_TOGGLE_ID ||
+           id == RaceSexPanel::HAIR_COLOR_TOGGLE_ID ||
+           id == RaceSexPanel::GENDER_TOGGLE_ID;
+}
 
 // t#235: while the title screen is up the chargen panel can still be drawn on
 // top of it (see the render gate above). A gesture belongs to exactly one of the
@@ -9591,24 +9605,97 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
             // scroll-drag case, so no marker lingers while the list is dragged).
             chargenPressedButton = nullptr;
             chargenPressedId = -1;
+            chargenPressedToggleId = -1;
             raceSexPanel->clearPressedToggle();  // #8 stage 4: no press survives a gesture
             if (!raceSexPanel->beginScrollDrag(x, y)) {
                 const int id = raceSexPanel->hitTestScreen(x, y);
-                if (id == RaceSexPanel::RACE_TOGGLE_ID ||
-                    id == RaceSexPanel::STYLE_TOGGLE_ID ||
-                    id == RaceSexPanel::HAIR_COLOR_TOGGLE_ID ||
-                    id == RaceSexPanel::EYES_TOGGLE_ID) {
-                    // #8 stage 4: touch substitute for the canon hover marker;
-                    // the marker alpha is 255 while the row is held.
+                if (isChargenToggleRowId(id)) {
+                    // #229: the original fires its click (and the toggle's value
+                    // change) on the UP edge (v701). DOWN only latches the row
+                    // and shows the pressed marker (#8 stage 4: touch substitute
+                    // for the canon hover marker; alpha 255 while held). The
+                    // value change runs on UP below only when the release stays
+                    // on this same row.
                     raceSexPanel->setPressedToggle(id);
-                    // spec §10.4/§10.9: the panel owns the left/right decision
-                    // from the tapped half of the row. 211 cycles the race; 204
-                    // Eyes / 214 Style / 215 Hair Color step their index cycler.
+                    chargenPressedToggleId = id;
+                } else if (id == RaceSexPanel::NAME_INPUT_ID) {
+                    // #255 4-0 (v1044 §1): race_name (id 10) is armed by the
+                    // UP click, not DOWN, and has no registered widget. Keep its
+                    // press id so the UP handler below can dispatch handleClick(10).
+                    chargenPressedId = id;
+                } else if (id >= 0) {
+                    // #225: the original fires its menu click (clicked = 0xfe1)
+                    // on the mouse-UP edge (FUN_004031E0 mode=2; v701), so a tab
+                    // must NOT navigate on DOWN - that hid the row before its
+                    // press marker could show. Press the button here (marker shows
+                    // while held) and run handleClick on UP below, which also
+                    // matches the original: a press that leaves the row does not
+                    // navigate. Toggles also commit on UP (#229); sliders keep
+                    // their own drag path (#008/#227).
+                    if (UIComponent* hit = raceSexPanel->widgetForId(id)) {
+                        if (auto* button = dynamic_cast<UIButton*>(hit)) {
+                            if (button->onTouchDown(x, y, pointerId)) {
+                                chargenPressedButton = button;
+                                chargenPressedId = id;
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (action == 2) {
+            raceSexPanel->updateScrollDrag(y);
+            if (!raceSexPanel->isScrollDragging()) {
+                if (chargenPressedButton) {
+                    // #230: while a button row (tab / Done) is held, MOVE
+                    // updates its visual from the pointer position: leaving the
+                    // rect clears the marker / hover overlay, re-entering
+                    // restores it, without firing (UP still decides the click).
+                    chargenPressedButton->onTouchMove(x, y, 0.0f, 0.0f, pointerId);
+                } else if (chargenPressedToggleId >= 0) {
+                    // #230: while a toggle row is held, MOVE moves the pressed
+                    // marker to the toggle row under the pointer (hidden when
+                    // off any toggle row). The commit target stays the id
+                    // latched on DOWN, so a hover on another row never becomes
+                    // the click target.
+                    const int hoverId = raceSexPanel->hitTestScreen(x, y);
+                    if (isChargenToggleRowId(hoverId)) {
+                        raceSexPanel->setPressedToggle(hoverId);
+                    } else {
+                        raceSexPanel->clearPressedToggle();
+                    }
+                }
+            }
+        } else if (action == 1 || action == 3 || action == 6) {
+            // #234 item 3: release the button pressed on DOWN (its marker/overlay
+            // goes off). #225: the original navigates on the UP edge, so run the
+            // page change here - only on a real UP (action 1) released inside the
+            // button (onTouchUp returns true), which excludes a release-outside
+            // drag and a CANCEL.
+            if (chargenPressedButton) {
+                const bool releasedInside = chargenPressedButton->onTouchUp(x, y, pointerId);
+                if (action == 1 && releasedInside && chargenPressedId >= 0) {
+                    raceSexPanel->handleClick(chargenPressedId);
+                }
+                chargenPressedButton = nullptr;
+                chargenPressedId = -1;
+            } else if (chargenPressedToggleId >= 0) {
+                // #229: a toggle commits only on a real UP released on the SAME
+                // row pressed on DOWN (drag-away, release on another row and
+                // CANCEL do not change the value). The renderer owns the
+                // gesture's pending id because the touch state lives here; the
+                // panel provides toggleTapCommits() and the value-change
+                // helpers. Compute the tapped half at the UP point.
+                const int pendingToggleId = chargenPressedToggleId;
+                chargenPressedToggleId = -1;
+                const int releaseId =
+                    action == 1 ? raceSexPanel->hitTestScreen(x, y) : -1;
+                if (RaceSexPanel::toggleTapCommits(pendingToggleId, releaseId,
+                                                   action == 1)) {
                     const float s = raceSexPanel->layoutScale();
                     const float pane_x = (x - raceSexPanel->panelOriginX()) / s;
                     const float pane_w = static_cast<float>(
                         raceSexPanel->paneWidth(raceSexPanel->currentPage()));
-                    if (id == RaceSexPanel::RACE_TOGGLE_ID) {
+                    if (pendingToggleId == RaceSexPanel::RACE_TOGGLE_ID) {
                         // #016 stage 2b: live-apply the race when (and only
                         // when) the Race toggle actually changes the selection.
                         // Not on frame ticks or slider edits: a re-apply resets
@@ -9635,49 +9722,21 @@ void Renderer::onTouchEvent(int pointerId, float x, float y, int action) {
                                      player->raceHeight, player->raceWeight);
                             }
                         }
+                    } else if (pendingToggleId ==
+                               RaceSexPanel::GENDER_TOGGLE_ID) {
+                        // #229: Gender is a bool UIToggle (widgetForId returns
+                        // a UIToggle, not a UIButton), so route the UP tap to
+                        // handleClick, which flips checked/gender_female_ and
+                        // refreshes the Style index range.
+                        raceSexPanel->handleClick(RaceSexPanel::GENDER_TOGGLE_ID);
                     } else {
-                        raceSexPanel->stepToggleFromTap(id, pane_x, pane_w);
+                        // spec §10.9: 204 Eyes / 214 Style / 215 Hair Color
+                        // step their index cycler by the tapped half.
+                        raceSexPanel->stepToggleFromTap(pendingToggleId, pane_x,
+                                                        pane_w);
                     }
                     raceSexPanel->applyLayout();
-                } else if (id == RaceSexPanel::NAME_INPUT_ID) {
-                    // #255 4-0 (v1044 §1): race_name (id 10) is armed by the
-                    // UP click, not DOWN, and has no registered widget. Keep its
-                    // press id so the UP handler below can dispatch handleClick(10).
-                    chargenPressedId = id;
-                } else if (id >= 0) {
-                    // #225: the original fires its menu click (clicked = 0xfe1)
-                    // on the mouse-UP edge (FUN_004031E0 mode=2; v701), so a tab
-                    // must NOT navigate on DOWN - that hid the row before its
-                    // press marker could show. Press the button here (marker shows
-                    // while held) and run handleClick on UP below, which also
-                    // matches the original: a press that leaves the row does not
-                    // navigate. Toggles/sliders keep the DOWN path (separate
-                    // widgets, not the button row).
-                    if (UIComponent* hit = raceSexPanel->widgetForId(id)) {
-                        if (auto* button = dynamic_cast<UIButton*>(hit)) {
-                            if (button->onTouchDown(x, y, pointerId)) {
-                                chargenPressedButton = button;
-                                chargenPressedId = id;
-                            }
-                        }
-                    }
                 }
-            }
-        } else if (action == 2) {
-            raceSexPanel->updateScrollDrag(y);
-        } else if (action == 1 || action == 3 || action == 6) {
-            // #234 item 3: release the button pressed on DOWN (its marker/overlay
-            // goes off). #225: the original navigates on the UP edge, so run the
-            // page change here - only on a real UP (action 1) released inside the
-            // button (onTouchUp returns true), which excludes a release-outside
-            // drag and a CANCEL.
-            if (chargenPressedButton) {
-                const bool releasedInside = chargenPressedButton->onTouchUp(x, y, pointerId);
-                if (action == 1 && releasedInside && chargenPressedId >= 0) {
-                    raceSexPanel->handleClick(chargenPressedId);
-                }
-                chargenPressedButton = nullptr;
-                chargenPressedId = -1;
             } else if (action == 1 &&
                        chargenPressedId == RaceSexPanel::NAME_INPUT_ID &&
                        raceSexPanel->hitTestScreen(x, y) ==

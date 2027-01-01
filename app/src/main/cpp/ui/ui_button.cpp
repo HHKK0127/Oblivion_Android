@@ -43,6 +43,7 @@ UIButton::UIButton(const std::string& name)
       enabled(true),
       pressed(false),
       hovered(false),
+      touchHeld(false),
       normalColor(0.25f, 0.25f, 0.3f, 0.9f),
       pressedColor(0.15f, 0.15f, 0.18f, 1.0f),
       hoverColor(0.35f, 0.35f, 0.4f, 0.95f),
@@ -207,16 +208,43 @@ bool UIButton::onEvent(const UIEvent& event) {
         // (and the press marker / pressed fill) would stick. Other event types
         // keep the visibility guard.
         if (event.type == UIEventType::TOUCH_UP) {
+            touchHeld = false;
             pressed = false;
             updateVisualState();
         }
         return false;
     }
 
-    glm::vec2 absPos = getAbsolutePosition();
-    if (!contains(event.x, event.y)) {
+    const bool inside = contains(event.x, event.y);
+
+    // #230: while a press latched on DOWN is still held, MOVE updates the visual
+    // from the pointer position without firing. Leaving the rect hides the
+    // marker / Done hover overlay and clears the quick-tap tail; re-entering
+    // restores the pressed visual. Without an active press a MOVE is ignored.
+    if (event.type == UIEventType::TOUCH_MOVE) {
+        if (touchHeld) {
+            if (inside) {
+                if (!pressed) {
+                    pressed = true;
+                    pressedAtMs = steadyMillis();
+                    updateVisualState();
+                }
+            } else {
+                if (pressed) {
+                    pressed = false;
+                    updateVisualState();
+                }
+                pressedAtMs = -MARKER_TAIL_MS * 1000;
+            }
+        }
+        return inside;
+    }
+
+    if (!inside) {
         if (event.type == UIEventType::TOUCH_UP) {
+            touchHeld = false;
             pressed = false;
+            pressedAtMs = -MARKER_TAIL_MS * 1000;
             updateVisualState();
         }
         return false;
@@ -224,6 +252,7 @@ bool UIButton::onEvent(const UIEvent& event) {
 
     switch (event.type) {
         case UIEventType::TOUCH_DOWN:
+            touchHeld = true;
             pressed = true;
             // #234 item 3: stamp the press so render() can keep the marker up for
             // a short tail after a fast tap (see MARKER_TAIL_MS).
@@ -232,8 +261,13 @@ bool UIButton::onEvent(const UIEvent& event) {
             updateVisualState();
             return true;
 
-        case UIEventType::TOUCH_UP:
-            if (pressed) {
+        case UIEventType::TOUCH_UP: {
+            // An inside release ends the held press even if a MOVE outside had
+            // already cleared the visual; it still counts as a click (the
+            // original fires on release while hovering the pressed row).
+            const bool wasHeld = touchHeld;
+            touchHeld = false;
+            if (pressed || wasHeld) {
                 pressed = false;
                 updateVisualState();
                 // Fire click callback on release (standard button behavior)
@@ -246,10 +280,7 @@ bool UIButton::onEvent(const UIEvent& event) {
                 }
             }
             return true;
-
-        case UIEventType::TOUCH_MOVE:
-            // Keep pressed state while inside
-            return true;
+        }
 
         default:
             return true;
@@ -266,6 +297,14 @@ bool UIButton::onTouchUp(float x, float y, int pointerId) {
     return onEvent(event);
 }
 
+bool UIButton::onTouchMove(float x, float y, float dx, float dy,
+                           int pointerId) {
+    UIEvent event(UIEventType::TOUCH_MOVE, x, y, pointerId);
+    event.dx = dx;
+    event.dy = dy;
+    return onEvent(event);
+}
+
 void UIButton::setLabel(const std::string& text) {
     label = text;
 }
@@ -273,7 +312,9 @@ void UIButton::setLabel(const std::string& text) {
 void UIButton::setEnabled(bool e) {
     enabled = e;
     if (!enabled) {
+        touchHeld = false;
         pressed = false;
+        pressedAtMs = -MARKER_TAIL_MS * 1000;
     }
     updateVisualState();
 }

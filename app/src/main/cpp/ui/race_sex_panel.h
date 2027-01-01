@@ -319,6 +319,12 @@ public:
     // spec §10.9: step an index-cycler toggle (211/214/215) by the tapped half of
     // the row; wraps at the ends. The value lives in the Element descriptor.
     void stepToggleFromTap(int id, float pane_local_x, float row_width);
+    // #229: a toggle's value change commits only on a real UP (is_real_up, not
+    // CANCEL) released on the same row id pressed on DOWN. Pure so the host
+    // suite pins the rule; the renderer owns the gesture's pending id because
+    // the touch state lives on Renderer::onTouchEvent.
+    static bool toggleTapCommits(int pressed_toggle_id, int release_row_id,
+                                 bool is_real_up);
     // Current index of an index-cycler toggle (0 for a non-toggle / unknown id).
     int toggleIndex(int id) const;
     // spec §10.9 / #210: the index cycler's range (template user4/user5; default

@@ -29,6 +29,8 @@ public:
     bool onEvent(const UIEvent& event) override;
     bool onTouchDown(float x, float y, int pointerId) override;
     bool onTouchUp(float x, float y, int pointerId) override;
+    bool onTouchMove(float x, float y, float dx, float dy,
+                     int pointerId = 0) override;
 
     // === Label ===
     void setLabel(const std::string& text);
@@ -116,6 +118,10 @@ private:
     bool enabled;
     bool pressed;
     bool hovered;
+    // #230: true from an inside TOUCH_DOWN until UP/CANCEL/hidden release. MOVE
+    // updates the pressed visual only while this is true, so a MOVE can never
+    // start a press on its own.
+    bool touchHeld;
 
     // Colors
     glm::vec4 normalColor;
