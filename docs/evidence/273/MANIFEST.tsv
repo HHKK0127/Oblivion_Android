@@ -28,3 +28,6 @@ size_bytes	path	sha256	status	reason
 2041	docs/evidence/273/after_run.txt	8cdfb9e58d8a8b493a1968b98622d44e8081b218ddb47594fbbb6882131ba292	tracked	既存 tracked（変更なし）
 1833	docs/evidence/273/before_run.txt	48b39980dba000f0823748921e00af0c42e92dfc1e8eb895defa35a482354c11	tracked	既存 tracked（変更なし）
 2259	docs/evidence/273/run_3books.sh	fa363c591f7ca42b5da66a4d2e697ba2c4fee3f7d7d2404ec8831b07ebbd9042	tracked	既存 tracked（変更なし）
+4292	docs/evidence/273/93_recapture_after_280.md	f65ee3e9da4b04d5965fd198b7d944983cb5df85965b9d3b96e42009d3847247	kept	新規追加（#280 後再撮の記録）
+2604595	docs/evidence/273/93_after_280_3aa3.png	21e0e7b1cf585b0d54e500cb2c6b408649a4136ef81118301f43b3d012f91930	kept	新規追加（#280 後再撮 1920x1200 生キャプチャ）
+2669545	docs/evidence/273/94_after_280_73a62.png	769ed02a819a46e119816deac0360f2b7ce477cba86a75bf9d3f543180edee67	kept	新規追加（#280 後再撮 1920x1200 生キャプチャ）
