@@ -2,6 +2,7 @@
 
 #include "menu_xml_tests.h"
 
+#include "../ui/book_menu_traits.h"
 #include "../ui/menu_ui_builder.h"
 #include "../ui/menu_xml_interpreter.h"
 #include "../ui/xml_parser.h"
@@ -1390,6 +1391,73 @@ bool MenuXmlTests::runAllTests() {
                             record("loadStringsXml duplicate id is last-wins",
                                    strings["_done"] == "Finished");
                         }
+                    }
+
+                    // --- 21. #261 1b: BookMenu runtime user0 and text tile traits -----------
+                    {
+                        // Shape of menus/book_menu.xml: <user4> onlyifnot-gates the
+                        // 260 copy, then adds 510; the text tiles copy user4/user5.
+                        const std::string xml =
+                            "<menu name=\"BookMenu\">"
+                            "  <user0> 0 </user0>"
+                            "  <user4>"
+                            "    <copy> 260 </copy>"
+                            "    <onlyifnot src=\"me()\" trait=\"user0\"/>"
+                            "    <add> 510 </add>"
+                            "  </user4>"
+                            "  <user5> 1 </user5>"
+                            "  <image name=\"book_background\">"
+                            "    <rect name=\"book_page_1_pane\">"
+                            "      <text name=\"book_page_1_text\">"
+                            "        <wrapwidth><copy src=\"BookMenu\" trait=\"user4\"/></wrapwidth>"
+                            "        <font><copy src=\"BookMenu\" trait=\"user5\"/></font>"
+                            "      </text>"
+                            "    </rect>"
+                            "  </image>"
+                            "  <image name=\"book_background_scroll\">"
+                            "    <text name=\"book_scroll_text\">"
+                            "      <wrapwidth><copy src=\"BookMenu\" trait=\"user4\"/>"
+                            "        <sub> 20 </sub></wrapwidth>"
+                            "      <font><copy src=\"BookMenu\" trait=\"user5\"/></font>"
+                            "    </text>"
+                            "  </image>"
+                            "</menu>";
+                        const oblivion::ui::BookMenuTraits book =
+                            oblivion::ui::resolveBookMenuTraits(xml, false);
+                        record("book menu traits: book user0=2 evaluates user4/wrap 510",
+                               book.ok && book.error.empty() && near(book.page_width, 510.0f) &&
+                                   near(book.wrap_width, 510.0f) && book.font_index == 1);
+                        const oblivion::ui::BookMenuTraits scroll =
+                            oblivion::ui::resolveBookMenuTraits(xml, true);
+                        record("book menu traits: scroll user0=1 gives wrap 490 (user4 - 20)",
+                               scroll.ok && near(scroll.page_width, 510.0f) &&
+                                   near(scroll.wrap_width, 490.0f) &&
+                                   scroll.font_index == 1);
+                        // Negative control: without the runtime override the XML default
+                        // user0=0 keeps the 260 copy, so user4 evaluates to 770.
+                        MenuDef raw;
+                        std::string err;
+                        MenuXmlInterpreter::buildMenuDef(xml, raw, err);
+                        const ResolvedMenu deflt = MenuXmlInterpreter::resolveMenu(raw, MenuEvalContext{});
+                        const auto u4 = deflt.traits.find("user4");
+                        record("book menu traits: XML default user0 yields 770 (override needed)",
+                               u4 != deflt.traits.end() && near(u4->second.toNumber(), 770.0f));
+                        // A direct override reaches menuTrait() through every reference.
+                        MenuEvalContext ov;
+                        ov.menu_trait_overrides["user0"] = EvalValue::makeNumber(1.0f);
+                        const ResolvedMenu resolved = MenuXmlInterpreter::resolveMenu(raw, ov);
+                        const auto u4ov = resolved.traits.find("user4");
+                        record("book menu traits: menu_trait_overrides user0=1 -> user4=510",
+                               u4ov != resolved.traits.end() &&
+                                   near(u4ov->second.toNumber(), 510.0f));
+                        record("book menu traits: malformed XML fails cleanly",
+                               !oblivion::ui::resolveBookMenuTraits("<menu name=\"BookMenu\">",
+                                                                    false)
+                                    .ok);
+                        record("book menu traits: missing text widget fails cleanly",
+                               !oblivion::ui::resolveBookMenuTraits(
+                                    "<menu name=\"BookMenu\"><user4>510</user4></menu>", false)
+                                    .ok);
                     }
 
                     const auto t1 = std::chrono::high_resolution_clock::now();

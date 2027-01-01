@@ -474,6 +474,8 @@ public:
 
     static EvalValue menuTrait(const std::string& trait, const MenuEvalContext& ctx, int depth) {
         if (depth > kMaxEvalDepth || !ctx.menu_def) return EvalValue{};
+        const auto override_it = ctx.menu_trait_overrides.find(trait);
+        if (override_it != ctx.menu_trait_overrides.end()) return override_it->second;
         const auto it = ctx.menu_def->traits.find(trait);
         if (it != ctx.menu_def->traits.end() && it->second.has_expr) {
             MenuEvalContext sub = ctx;

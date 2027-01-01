@@ -4,6 +4,7 @@
 #include "text_renderer.h"
 #include "../assets/dds_decode.h"
 #include "book_image_cache.h"
+#include "book_menu_traits.h"
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -31,6 +32,9 @@ public:
     // stretched onto the tag-sized quad, so this only supplies pixels.
     using ImageTextureResolver =
         std::function<bool(const std::string& src, oblivion::RgbaImage& out)>;
+    // Supplies menus/book_menu.xml for #261 1b: wrapwidth and base font come
+    // from the BookMenu traits evaluated through the menu XML interpreter.
+    using MenuXmlLoader = std::function<bool(std::string& xml_out)>;
 
     explicit UIBookReader(const std::string& title = "");
     ~UIBookReader() override = default;
@@ -52,6 +56,7 @@ public:
     void setImageTextureResolver(ImageTextureResolver resolver) {
         imageTextureResolver_ = std::move(resolver);
     }
+    void setMenuXmlLoader(MenuXmlLoader loader) { menuXmlLoader_ = std::move(loader); }
 
     void closeBook();
 
@@ -82,7 +87,15 @@ private:
     TextRenderer* textRenderer = nullptr;
     ImageSizeResolver imageSizeResolver_;
     ImageTextureResolver imageTextureResolver_;
+    MenuXmlLoader menuXmlLoader_;
     CloseCallback onClose;
+
+    // #261 1b: menus/book_menu.xml cached after the first successful load and
+    // the traits evaluated from it for the book currently open.
+    std::string bookMenuXml_;
+    float pageWidthXml_ = oblivion::ui::kBookMenuFallbackPageWidth;
+    float wrapWidthXml_ = oblivion::ui::kBookMenuFallbackPageWidth;
+    FontType bodyFont_ = FontType::KingthingsRegular;
 
     // Book <IMG> textures (#273): the src table is built by stripMarkup, the
     // textures are uploaded lazily on the render thread and evicted by a
@@ -137,7 +150,6 @@ private:
     static constexpr float kPaperUvMaxV = 856.0f / 1024.0f;
 
     static constexpr float kBookWrapLimitXml = 680.0f;
-    static constexpr float kBookFontSize = 28.0f; // kingthings_regular.fnt offset 0
     // Line height per face, virtual px. 0xB12E08[font] = {35,35,30,60,60} maps to
     // the five .fnt faces; <user7>32 has no consuming instruction yet (#270), so
     // it is not used. Daedric/Handwritten are tall (60/66 px ink) and need 60.

@@ -1,4 +1,5 @@
 #include "ui_book_reader.h"
+#include "menu_ui_builder.h"
 #include "placeholder_assets.h"
 #include "ui_draw_helper.h"
 #include "book_image_token.h"
@@ -48,7 +49,8 @@ std::string hexCps(const std::string& s, size_t n = 40) {
 // drawn size is the XML value times min(screenW/1280, screenH/960).
 constexpr float kMenuCanvasWidth = 1280.0f;
 constexpr float kMenuCanvasHeight = 960.0f;
-constexpr float kBookPageWidthXml = 510.0f;   // <user4> with user0 = true
+// #261 1b: page width (BookMenu.user4) and wrap width come from
+// menus/book_menu.xml through book_menu_traits.h, no fixed width here.
 constexpr float kBookWindowX = 45.0f;         // book_page_1_window <x>
 constexpr float kBookWindowY = 45.0f;         // book_page_1_window <y>
 constexpr float kBookWindowHeightXml = 600.0f; // book_page_1_window <height>
@@ -76,7 +78,6 @@ constexpr float kScrollWindowY = 156.0f;             // book_scroll_window <y>
 constexpr float kScrollWindowWidthXml = 530.0f;      // BookMenu.user4 + 20
 constexpr float kScrollWindowHeightXml = 623.0f;     // roller.y - 116
 constexpr float kScrollTextX = 10.0f;                // book_scroll_text <x>
-constexpr float kScrollWrapWidthXml = 490.0f;        // BookMenu.user4 - 20
 constexpr float kScrollBarX = 562.0f;                // window.width + 32, inside window
 constexpr float kScrollBarY = 32.0f;                 // inside window
 constexpr float kScrollBarWidthXml = 20.0f;          // vertical_scroll.xml:7
@@ -192,7 +193,7 @@ bool tagAttributeNumber(const std::string& tag, const std::string& key, uint32_t
 std::string stripMarkup(const std::string& in,
                         const std::function<bool(const std::string&, uint32_t&, uint32_t&)>& resolveImage,
                         ImageStats& stats, std::vector<std::string>& srcs,
-                        bool scroll) {
+                        bool scroll, float pageWidthXml) {
     std::string out;
     out.reserve(in.size());
 
@@ -278,7 +279,7 @@ std::string stripMarkup(const std::string& in,
             } else {
                 stats.unresolved++;
             }
-            if (layoutW > static_cast<uint32_t>(kBookPageWidthXml)) {
+            if (layoutW > static_cast<uint32_t>(pageWidthXml)) {
                 stats.overwidth++;
             }
             if (hasH && hEsm >= kBookImageTallMinPx) {
@@ -556,10 +557,53 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
          getAbsolutePosition().x, getAbsolutePosition().y, size.x, size.y, scale,
          isScroll_ ? " scroll=1" : "");
 
+    // #261 1b: wrapwidth and base font come from menus/book_menu.xml evaluated
+    // the way BookMenu::Open does (user0 = 1.0 Scroll / 2.0 book; see
+    // book_menu_traits.h). The fallback only runs when the asset is missing.
+    bool menuOk = false;
+    std::string menuError;
+    if (menuXmlLoader_) {
+        if (bookMenuXml_.empty()) {
+            std::string xml;
+            if (menuXmlLoader_(xml) && !xml.empty()) bookMenuXml_ = std::move(xml);
+        }
+        if (!bookMenuXml_.empty()) {
+            const oblivion::ui::BookMenuTraits traits =
+                oblivion::ui::resolveBookMenuTraits(bookMenuXml_, isScroll_);
+            if (traits.ok) {
+                pageWidthXml_ = traits.page_width;
+                wrapWidthXml_ = traits.wrap_width;
+                bodyFont_ = static_cast<FontType>(oblivion::ui::MenuUiBuilder::fontIndex(
+                    std::to_string(traits.font_index)));
+                menuOk = true;
+            } else {
+                menuError = traits.error;
+            }
+        } else {
+            menuError = "menus/book_menu.xml unavailable";
+        }
+    } else {
+        menuError = "no menu XML loader";
+    }
+    if (!menuOk) {
+        pageWidthXml_ = oblivion::ui::kBookMenuFallbackPageWidth;
+        wrapWidthXml_ = isScroll_ ? oblivion::ui::kBookMenuFallbackScrollWrapWidth
+                                  : oblivion::ui::kBookMenuFallbackPageWidth;
+        bodyFont_ = static_cast<FontType>(oblivion::ui::MenuUiBuilder::fontIndex(
+            std::to_string(oblivion::ui::kBookMenuFallbackFontIndex)));
+        LOGW("book menu: %s; using fallback page=%.0f wrap=%.0f font=%s",
+             menuError.c_str(), pageWidthXml_, wrapWidthXml_,
+             textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?");
+    }
+    LOGI("book menu: wrap=%.0f page=%.0f font=%s source=%s",
+         wrapWidthXml_, pageWidthXml_,
+         textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?",
+         menuOk ? "book_menu.xml" : "fallback");
+
     ImageStats imgStats;
     std::vector<std::string> srcs;
     const std::string stripped = stripMarkup(body, imageSizeResolver_, imgStats, srcs,
-                                             isScroll_);
+                                             isScroll_, pageWidthXml_);
     // The src table follows the pages: the draw pass indexes it from the tokens.
     releaseImageTextures();
     imageSrcs_ = std::move(srcs);
@@ -578,7 +622,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
             LOGW("IMG_OVERWIDTH: book='%s' %d/%d image(s) wider than %.0f design px "
                  "- left unbroken and unresized (no clip)",
                  bookTitle.c_str(), imgStats.overwidth, imgStats.images,
-                 kBookPageWidthXml);
+                 pageWidthXml_);
         }
         if (imgStats.tall > 0) {
             LOGW("IMG_TALL: book='%s' %d/%d image(s) at or above %u design px "
@@ -616,16 +660,11 @@ void UIBookReader::closeBook() {
 void UIBookReader::paginate(const std::string& body) {
     pages.clear();
 
-    // book_menu.xml:104 sets book_page_1_text's <wrapwidth> from BookMenu.user4.
-    // For a book, user0 is 1 (book_menu.xml:11 comment "false = scroll, true =
-    // book"; 0x596067 writes user0 from the book record), so the <user4> node
-    // book_menu.xml:15-19 evaluates to 0 + 510: the 260 is dropped by
-    // <onlyifnot ... trait="user0"/>. 1b replaces kBookPageWidthXml with the
-    // value supplied by the menu evaluator.
+    // book_menu.xml:104 / :420 set the text tiles' <wrapwidth> from
+    // BookMenu.user4 (scroll subtracts 20 in its own expression); openBook()
+    // evaluated those traits through the menu XML evaluator (#261 1b).
     const float canvasScale = menuScale();
-    // #261.008: scroll wraps at BookMenu.user4 - 20 = 490 (book_menu.xml:420-423),
-    // has no wraplimit (INT_MAX) and never paginates.
-    const float wrapWidthXml = isScroll_ ? kScrollWrapWidthXml : kBookPageWidthXml;
+    const float wrapWidthXml = wrapWidthXml_;
     const float bodyWidth = wrapWidthXml * canvasScale;
     // The .fnt advances are design-canvas pixels: Kingthings 'A' has a 27 px ink
     // box at fontSize 28, Tahoma 'A' 18 px at 22. The page width above is
@@ -633,7 +672,9 @@ void UIBookReader::paginate(const std::string& body) {
     //   advance_screen = raw_advance * fontScale,  fontScale = canvasScale * mult.
     // bodyScale_ is that target; the renderer applies the (pinned) global
     // multiplier, so wrap and draw share the same bodyScale_ and the same mult.
-    bodyScale_ = canvasScale * (22.0f / kBookFontSize);
+    // The design size is the evaluated face's .fnt offset 0 (28 for Kingthings).
+    const float faceSize = textRenderer ? textRenderer->getFontSize(bodyFont_) : 0.0f;
+    bodyScale_ = faceSize > 0.0f ? canvasScale * (22.0f / faceSize) : canvasScale;
 
     // A zero width would loop forever in wrapText; say why the page is unbroken so
     // the next run does not have to rediscover it.
@@ -653,10 +694,11 @@ void UIBookReader::paginate(const std::string& body) {
     // width matches the drawn width.
     textRenderer->setBookStyle(true);
 
-    // Pin the fixed readability multiplier and the book glyph policy only for
-    // this call. Measuring uses an explicit face, so the render thread's font
-    // churn cannot change the wrap.
-    const FontType wrapFace = FontType::KingthingsRegular;
+    // Pin the fixed readability multiplier and the book glyph policy for this
+    // call. #261 1b: the base face is the one evaluated from BookMenu.user5;
+    // it is passed explicitly here and set only around renderBody, so the
+    // render thread's font churn cannot change the wrap.
+    const FontType wrapFace = bodyFont_;
     const float savedMult = textRenderer->getFontSizeMultiplier();
     textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
     textRenderer->setBookStrictGlyphs(true);
@@ -666,14 +708,16 @@ void UIBookReader::paginate(const std::string& body) {
     textRenderer->setFontSizeMultiplier(savedMult);
 
     // Wrap and draw must use one scale. The port lays the book out as the
-    // original (raw advance vs a 510-unit page) scaled by the global readability
-    // multiplier, so the invariant is fontScale / bodyWidth == mult / 510. Use
-    // the size of the face actually active and log it, so a wrong face cannot
-    // hide behind a healthy-looking scale.
+    // original (raw advance vs a wrapwidth-unit page) scaled by the global
+    // readability multiplier, so the invariant is fontScale / bodyWidth ==
+    // mult / wrapwidth. Use the size of the face actually active and log it,
+    // so a wrong face cannot hide behind a healthy-looking scale.
     const float mult = TextRenderer::kDefaultFontSizeMultiplier;
     const float activeSize = textRenderer->getFontSize(wrapFace);
     const float effFontScale = bodyScale_ * (activeSize / 22.0f) * mult;
-    const bool bookFont = wrapFace == FontType::KingthingsRegular;
+    // The evaluated face is pinned for wrap and draw. WRONG_FONT stays in the
+    // log format for compatibility but is structurally unreachable now.
+    const bool bookFont = wrapFace == bodyFont_;
     const float expectRatio = mult / wrapWidthXml;
     const float actualRatio = bodyWidth > 0.0f ? effFontScale / bodyWidth : 0.0f;
     const bool ratioOk = std::fabs(actualRatio - expectRatio) <= 1e-6f;
@@ -697,7 +741,7 @@ void UIBookReader::paginate(const std::string& body) {
         scrollDragging_ = false;
         LOGI("scroll: wrap=%.0f rows=%zu contentH=%.1f windowH=%.0f max=%.1f "
              "step=%.0f jump=%.0f take=%d",
-             kScrollWrapWidthXml, lines.size(), contentHeightXml,
+             wrapWidthXml, lines.size(), contentHeightXml,
              kScrollWindowHeightXml, scrollMax_, kScrollStepXml, kScrollJumpXml,
              isTakeVisible() ? 1 : 0);
     } else {
@@ -1094,9 +1138,11 @@ void UIBookReader::renderBody() {
 
     // The face is set only here and restored afterwards; the wrap already used
     // it explicitly, so the render thread's font churn cannot change either.
+    // #261 1b: the face is the one evaluated from BookMenu.user5.
     const FontType savedFont = textRenderer->getActiveFont();
     const float savedMult = textRenderer->getFontSizeMultiplier();
-    textRenderer->setActiveFont(FontType::KingthingsRegular);
+    const FontType bookFace = bodyFont_;
+    textRenderer->setActiveFont(bookFace);
     textRenderer->setFontSizeMultiplier(TextRenderer::kDefaultFontSizeMultiplier);
     textRenderer->setBookStrictGlyphs(true);
 
@@ -1116,8 +1162,7 @@ void UIBookReader::renderBody() {
             // glyph from baseline - g34 to baseline - g34 + g28 using the .fnt
             // +0x34 / +0x28 of that glyph (0x573f10). The BookIMG quad grows up
             // from the z face (0x575000: v0=(x,0,z+H) has UV v=0, v1=(x,0,z)).
-            const float linePitch =
-                lineHeightVirtual(FontType::KingthingsRegular) * canvasScale;
+            const float linePitch = lineHeightVirtual(bookFace) * canvasScale;
             const float baseline = y + linePitch;
             float x = x0;
             std::string run;
@@ -1127,8 +1172,7 @@ void UIBookReader::renderBody() {
                     if (!run.empty()) {
                         textRenderer->renderText(run, x, baseline,
                             glm::vec3(0.12f, 0.09f, 0.06f), bodyScale_);
-                        x += textRenderer->getTextWidth(
-                            run, bodyScale_, FontType::KingthingsRegular);
+                        x += textRenderer->getTextWidth(run, bodyScale_, bookFace);
                         run.clear();
                     }
                     const float imageTop =

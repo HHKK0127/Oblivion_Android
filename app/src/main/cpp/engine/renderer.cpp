@@ -1157,6 +1157,16 @@ bool Renderer::initDeferredUiPanelsA() {
             });
         bookReaderUI->setImageTextureResolver(oblivion::makeBookImageTextureResolver(
             [this] { return assetManager.get(); }));
+        // #261 1b: wrapwidth and base font are evaluated from the shipped
+        // menus/book_menu.xml (loose or BSA) through the menu XML evaluator.
+        bookReaderUI->setMenuXmlLoader([this](std::string& xmlOut) {
+            if (!assetManager) return false;
+            const std::vector<uint8_t> data =
+                assetManager->loadFileData("menus/book_menu.xml");
+            if (data.empty()) return false;
+            xmlOut.assign(reinterpret_cast<const char*>(data.data()), data.size());
+            return true;
+        });
         LOGI("UIBookReader initialized successfully");
     }
 

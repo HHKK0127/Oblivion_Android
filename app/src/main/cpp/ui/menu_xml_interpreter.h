@@ -104,6 +104,10 @@ struct MenuEvalContext {
     // True while evaluating a menu-level trait: me() then refers to the menu.
     bool self_is_menu = false;
     const std::map<std::string, std::string>* strings = nullptr;  // strings.xml table
+    // Runtime menu trait values written by engine code after the XML is
+    // loaded (e.g. BookMenu::Open writes user0 = 1.0 for Scroll / 2.0 for a
+    // book). menuTrait() returns these before evaluating the XML expression.
+    std::map<std::string, EvalValue> menu_trait_overrides;
         // Console flag backing the device tokens &xbox;/&xenon;/&xboxhint;. The
         // shipped menus gate console-only arrangements behind them (button hints,
         // left-stick lists, ...); on a touch device they resolve to false.
