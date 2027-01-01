@@ -1,0 +1,23 @@
+=== 0x00003AA3
+01-01 08:04:46.262  5294  5294 I ConsoleInputBridge: Console command: readbook 0x00003AA3
+01-01 08:04:46.266  5294  5294 I UIComponent: book menu: wrap=510 page=510 font=Kingthings Regular source=book_menu.xml
+01-01 08:04:46.275  5294  5294 I UIComponent: paginate: bodyChars=32 bodyWidth=637.50 scale=0.9821 fontScale=1.4375 font=Kingthings Regular fontSize=28.0 screen=1920x1200 canvasScale=1.2500 ratio=0.00225490 expect=0.00225490 wrapLimit=680 lines=3 pages=2
+01-01 08:04:46.278  5294  5294 I UIComponent: IMG: book='Tome of Unlife' images=2 resolved=2 unresolved=0 fallback=0 overwidth=0 tall=2 pages=2
+01-01 08:04:46.279  5294  5294 W UIComponent: IMG_TALL: book='Tome of Unlife' 2/2 image(s) at or above 646 design px (height is not accumulated: acc + 0)
+01-01 08:04:46.280  5294  5294 I Renderer: Book opened: 0x00003AA3 'Tome of Unlife' (121 chars)
+=== 0x00073A62
+01-01 08:04:46.279  5294  5294 W UIComponent: IMG_TALL: book='Tome of Unlife' 2/2 image(s) at or above 646 design px (height is not accumulated: acc + 0)
+01-01 08:04:46.280  5294  5294 I Renderer: Book opened: 0x00003AA3 'Tome of Unlife' (121 chars)
+01-01 08:05:03.438  5294  5294 I ConsoleInputBridge: Console command: readbook 0x00073A62
+01-01 08:05:03.441  5294  5294 I UIComponent: book menu: wrap=510 page=510 font=Kingthings Regular source=book_menu.xml
+01-01 08:05:03.446  5294  5294 I UIComponent: paginate: bodyChars=3965 bodyWidth=637.50 scale=0.9821 fontScale=1.4375 font=Kingthings Regular fontSize=28.0 screen=1920x1200 canvasScale=1.2500 ratio=0.00225490 expect=0.00225490 wrapLimit=680 lines=189 pages=2
+01-01 08:05:03.548  5294  5294 I UIComponent: IMG: book='The Legendary Sancre Tor' images=1 resolved=1 unresolved=0 fallback=0 overwidth=0 tall=0 pages=2
+01-01 08:05:03.549  5294  5294 I Renderer: Book opened: 0x00073A62 'The Legendary Sancre Tor' (4148 chars)
+=== 0x0001C162
+01-01 08:05:03.548  5294  5294 I UIComponent: IMG: book='The Legendary Sancre Tor' images=1 resolved=1 unresolved=0 fallback=0 overwidth=0 tall=0 pages=2
+01-01 08:05:03.549  5294  5294 I Renderer: Book opened: 0x00073A62 'The Legendary Sancre Tor' (4148 chars)
+01-01 08:05:21.788  5294  5294 I ConsoleInputBridge: Console command: readbook 0x0001C162
+01-01 08:05:21.791  5294  5294 I UIComponent: book menu: wrap=490 page=510 font=Kingthings Regular source=book_menu.xml
+01-01 08:05:21.798  5294  5294 I UIComponent: scroll: wrap=490 rows=213 contentH=7455.0 windowH=623 max=6862.0 step=35 jump=588 take=1
+01-01 08:05:21.800  5294  5294 I UIComponent: paginate: bodyChars=4467 bodyWidth=612.50 scale=0.9821 fontScale=1.4375 font=Kingthings Regular fontSize=28.0 screen=1920x1200 canvasScale=1.2500 ratio=0.00234694 expect=0.00234694 wrapLimit=2147483648 lines=213 pages=1
+01-01 08:05:21.926  5294  5294 I Renderer: Book opened: 0x0001C162 'Akaviri Diary Translation' (4576 chars)

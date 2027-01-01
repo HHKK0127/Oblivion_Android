@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (63) — #261 1b wrapwidth/base font を book_menu.xml 評価器から供給
+
+- **裁定**: `#261` の残りは 1b のみ（1a / 1a-2 / `#261.008` scroll は landed、子 `#261.002.007` は実機待ち）。評価器の実値: `BookMenu.user0` は Scroll=1.0 / book=2.0（`0x59604d`/`0x5960a5`、v881）で両方 truthy → `book_menu.xml:15-19` の `onlyifnot` が accumulator を 0 にし `user4=510`。scroll の text tile は自式で `-20` → `490`。`user5=1` → Kingthings_Regular。XML 既定 `user0=0` なら 260+510=770（陰性対照）。v900 stage3 の「DATA bit0=0 で user4=260」は誤りで、正しくは 510（v900 note 5 / v1038）。
+- **実装**: `436550d` `feat(book): evaluate wrapwidth and base font from book_menu.xml (#261)`。`MenuEvalContext::menu_trait_overrides`（`menu_xml_interpreter.{h,cpp}`、`menuTrait` が XML より先に返す）、`ui/book_menu_traits.h`（新規、`resolveBookMenuTraits(xml,is_scroll)`）、`UIBookReader` の `MenuXmlLoader` / `book menu:` ログ / `paginate`・`renderBody` の評価値化（`kBookPageWidthXml`/`kScrollWrapWidthXml`/`kBookFontSize`/本文 Kingthings 直書き撤去、footer は不変）、`Renderer::initDeferredUiPanelsA`（`renderer.cpp:1162`）で `menus/book_menu.xml` ローダ配線、`menu_xml_tests.cpp` 6 テスト追加（238/238 PASS）。
+- **検証**: host real-data ALL GREEN（`/tmp/opencode/host_261.log:3217`、MenuXmlTests `:1069-1072`）、precheck OK（WARN renderer.cpp 1）、verifier APPROVE（非ブロッキング nit 反映: 関数名・bookFont コメント）。emulator-5554 1920x1200 before APK `25441335` / after `0cb3027e`: after `book menu: wrap=510 page=510 font=Kingthings Regular source=book_menu.xml`（0x3AA3/0x73A62）、scroll 0x1C162 `wrap=490 page=510`、`paginate`/`scroll` 数値（bodyWidth 637.50/612.50、lines 3/189/213、pages、max=6862）before と一致。画面差分は debug HUD 領域外で changed>20 = 0 px。証跡 `docs/evidence/261/`。
+- **未確認**: 非 Kingthings の `user5` は実機未検証（retail は全 book 1）。`#261.002.007` 実機 footer nav 遮蔽は端末待ち。実機 `G0011K0602760BPN` 未確認。
+- **次**: 証跡 allowlist → push → CI。`#261` は子 `#261.002.007` 待ちのため open 維持、`#229`/`#230` 等へ。
+
 ## 2027-01-01 (62) — #278 v1038 注記訂正・#280 後 0x3AA3/0x73A62 再撮
 
 - **裁定**: `tmp/re/v1038_book_lineheight_and_z.md` の `[line+0x20]` 記述（§1-c / :55 / :133）は TextPage+0x20 の誤記。capstone probe（`D:\re\probe_278_textpage.py`、出力 `/tmp/opencode/probe_278_textpage.txt`）で `0x577930: mov [edi+0x20],eax` の edi が vtable `0xa68a60` の TextPage this であること（`0x577a10` ctor が `[esi+0x20]=0x23` の直後に `0x577840` を呼ぶ `0x577a83`、`0x577b40` も `0x577b85` で呼ぶ）、`line+0x20` は `0x5778bf` の `push ebx = (n-1)*TextPage[+0x20]` であること、描画 `0x576c4b..0x576c62` が `[line+0x20]+[line+0x18]` を z から引くこと、`0x57793b..0x577946` がページ高さ判定に使うことを確認。
