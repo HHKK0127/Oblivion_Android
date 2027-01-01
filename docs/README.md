@@ -2,9 +2,9 @@
 
 > **The Elder Scrolls IV: Oblivion の購入済みデータ（BSA/ESM）が必要です。** ゲームデータは本リポジトリに含まれていません（[../README.md](../README.md) 参照）。
 
-**最終更新**: 2026-09-27  
-**バージョン**: 0.9.10  
-**ステータス**: Phase 64 完了、Phase 65 進行中（計画の正典は [../plan.md](../plan.md)）
+**最終更新**: 2027-01-01  
+**バージョン**: 0.1.0  
+**ステータス**: Phase 68 完了、Phase 65 / 67 / 69 / 70 進行中、Phase 66 保留（計画の正典は [../plan.md](../plan.md)、バージョンは `app/build.gradle` が唯一の定義）
 
 ---
 
@@ -182,23 +182,20 @@ docs/
 
 ### バージョン情報
 
-- **現在バージョン**: 0.9.10
-- **現在フェーズ**: Phase 65 (フル世界レンダリング)
+- **現在バージョン**: 0.1.0
+- **現在フェーズ**: Phase 65 / 67 / 69 / 70 進行中（Phase 68 完了、Phase 66 保留）
 - **目標**: v1.0.0リリース
 - **計画の正典**: [../plan.md](../plan.md)（Phase 9〜72）
 
 ### 完了フェーズ
 
-- [DONE] Phase 1: 基盤構築
-- [DONE] Phase 2: アセット管理
-- [DONE] Phase 3: ゲームワールド
-- [DONE] Phase 4: NPC＆インタラクション
-- [DONE] Phase 5: 戦闘＆クエスト
-- [DONE] Phase 6: パフォーマンス最適化
-- [DONE] Phase 7: リリース準備
-- [DONE] Phase 8: オーディオシステム
-- [DONE] Phase 9〜64: 完了（各 Phase の詳細は [../plan.md](../plan.md) を参照）
+- [DONE] Phase 1〜64: 完了（フェーズ一覧は [../README.md](../README.md) のフェーズ表を参照）
 - [IN PROGRESS] Phase 65: フル世界レンダリング（静的オブジェクト）
+- [PENDING] Phase 66: キャラクターと AI
+- [IN PROGRESS] Phase 67: スクリプトVM互換性
+- [DONE] Phase 68: ESM データ駆動ゲームシステムと GUI
+- [IN PROGRESS] Phase 69: セーブフォーマット v5
+- [IN PROGRESS] Phase 70: モッドとロード順
 
 ### パフォーマンス
 
@@ -264,5 +261,5 @@ A: IMPLEMENTATION_GUIDE.mdのトラブルシューティングセクションを
 
 ---
 
-**最終更新**: 2026-09-27  
-**ステータス**: Phase 64 完了、Phase 65 進行中
+**最終更新**: 2027-01-01  
+**ステータス**: Phase 68 完了、Phase 65 / 67 / 69 / 70 進行中、Phase 66 保留

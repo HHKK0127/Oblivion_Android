@@ -12,7 +12,7 @@
 
 An in-progress native Android port of The Elder Scrolls IV: Oblivion, built in C++17 with OpenGL ES 3.0 and the Android NDK, with the pure-logic asset and plugin layers implemented in Rust behind a C ABI.
 
-**0.1.0 — Phase 64 complete (all 20 missing ESM record types decoded and verified against the real Oblivion.esm). Phase 65 (full world rendering) is in progress, Phase 68 (ESM-driven game systems and GUI) is complete, and the pure-logic asset and plugin layers are being migrated to Rust (Phases 1-3 done).**
+**0.1.0 — Phase 64 complete. Phase 65 (full world rendering), Phase 67 (full script VM compatibility), Phase 69 (persistence) and Phase 70 (mods and load order) are in progress; Phase 66 (characters and AI) is pending; Phase 68 (ESM-driven game systems and GUI) is complete. The pure-logic asset and plugin layers run in Rust behind a C ABI.**
 
 The app version is defined in exactly one place: `app/build.gradle` (`versionName` / `versionCode`).
 Version labels that appear next to phase numbers in the Development Phases table below are historical
@@ -475,11 +475,11 @@ Oblivion_Android/
 | Phase 64 | Real Data Pipeline | [x] Complete | Decode all 20 missing ESM record types (ACHR, ACRE, PGRD, GMST, LTEX, WATR, AMMO, GLOB, FURN, IDLE, LSCR, SGST, EFSH, SLGM, CSTY, ...), fix BSA v103 folder table, verified on emulator against real Oblivion.esm, build success on 4 ABIs |
 | Phase 65 | Full World Rendering | [~] In Progress | Terrain mesh + LTEX/VTXT layer blending, WATR water material, WTHR sky dome, door transitions (XTEL), interior REFR NIF geometry, landscape LOD blocks from the shipped BSAs (object LOD and on-device verification remain) |
 | Phase 66 | Characters and AI | [ ] Pending | ACHR/ACRE placement, NPC_/CREA decode, skeleton/animation (KF), PACK, PGRD pathfinding, face generation, lip sync (skeleton + animation readers already byte-exact on the corpus) |
-| Phase 67 | Full Script VM Compatibility | [~] In Progress | SCDA instruction format byte-verified (2,393/2,393 blocks walk to an exact end), opcode table re-derived from the real ESM; native SCDA decoder/VM branch awaiting merge |
+| Phase 67 | Full Script VM Compatibility | [~] In Progress | Extends the Phase 37 prototype. SCDA instruction format byte-verified (2,393/2,393 blocks walk to an exact end), opcode table re-derived from the real ESM; native SCDA decoder/VM branch awaiting merge |
 | Phase 68 | Game Systems and GUI | [x] Complete | ESM-driven inventory, weapons, enchantments and factions with real FormIDs; merchant shops from `NPC_` `CNTO`, `UIShop` barter screen, single shared player inventory |
 | Phase 69 | Persistence | [~] In Progress | Save format v5 - container contents, quest state, script globals, merchant `MERC` block, loading-screen progress bar |
 | Phase 70 | Mods and Load Order | [~] In Progress | `plugins.txt` parse/serialise/order, FormID index remapping, `Oblivion.ini` settings layer, Data Files launcher screen |
-| Phase 37 | Script VM | [x] Complete | Oblivion VM bytecode interpreter (47 opcodes), 118 game functions (Tier 1+2), ScriptManager, ExecutionContext, disassembler |
+| Phase 37 | Script VM (initial prototype) | [x] Complete (historical) | Oblivion VM bytecode interpreter (47 opcodes), 118 game functions (Tier 1+2), ScriptManager, ExecutionContext, disassembler. Current full SCDA compatibility is tracked as Phase 67. |
 | Phase 38 | Script VM Testing | [x] Complete | 20 unit tests (ExecutionContext, ScriptVM, Opcodes, ScriptFunctions, ScriptManager), build verification |
 | Phase 39 | Quest Flow System | [x] Complete | QuestFlowController, QuestStageManager, QuestObjectiveTracker, QuestRewards, QuestRecord parsing |
 | Phase 40 | NPC Dialogue Tree | [x] Complete | DialogueTree, DialogueRunner, DialogueFilterEngine, DialogueHistory, DialogueRecord, DialogueIntegration |
@@ -560,7 +560,7 @@ See [docs/README.md](docs/README.md) for complete documentation.
 
 ### [START] Future Enhancements (Phase 37+)
 
-- [SYS] Script VM (Oblivion script execution) - Phase 37 (Complete)
+- [SYS] Script VM (Oblivion script execution) - Phase 37 prototype complete (historical); full compatibility in Phase 67 (in progress)
 - [MAP] Map with quest markers - Phase 56 (Complete)
 - [PERF] Device-side ESM rendering verification - Phase 57 (Complete)
 - [GAME] Controller support - Phase 58 (Complete)
@@ -729,8 +729,8 @@ Proprietary - Experimental Port
 
 ---
 
-**Status**: Phase 65 in progress, Phase 68 complete — ESM-driven game systems and merchant trade landed; pure-logic asset/plugin layers migrating to Rust (Phases 1-3 done)
-**Last Updated**: 2026-11-29
+**Status**: Phase 65 / 67 / 69 / 70 in progress, Phase 66 pending, Phase 68 complete
+**Last Updated**: 2027-01-01
 **Version**: 0.1.0
 **Features**: Graphical UI, Textured Panels & Buttons, Sound Effects, SaveLoadUI, OpenAL 3D Audio, RetroFilter Effects, Enhanced DebugHUD, ESM Data Integration (40 record types), NpcManager ESM, Container ESM, Player RACE/CLAS/BSGN, Status Effects, NAVM Pathfinding, DIAL/INFO Dialogue, REFR Placement, Spell Effects (8 types), Alchemy, Book Reader, Faction Manager, Loot Generator, NIF Skeleton/Skinning, Animation System, Collision Detection, Integration Tests (Phase 30), WorldEntity + WorldLoader + PlayerController Integration (Phase 31), Imperial Weave EventBus + 12-phase coordinator, AnimationSubscriber, AudioSubscriber, SpellSelectionPanel (Phase 32), Dedicated Combat Sounds, NPC Spatial Audio (Phase 33), Weapon-Type Sound Routing, Quick-Slot Spells (Phase 34), Radiant AI System (Phase 35), Jolt Physics Integration (Phase 36), Distant LOD (Phase 50), SpeedTree Vegetation (Phase 51), FaceGen (Phase 52), Bink Video (Phase 53), Imperial Weave v4.0 (Phase 54), Engine Polish (Phase 55), Gamebryo Complete: Particle/PostProcess/Water/SkyWeather/SceneGraph/Material (Phase 56), UI Bug Fixes & Comment Translation (Phase 57), Gradle Unification & Version Consistency (Phase 62), TextRenderer Glyph Batching (Phase 63), ESM Real Data Pipeline - all 20 secondary record types decoded (Phase 64), Landscape LOD from shipped BSAs (Phase 65), ESM Game Systems Integration & Merchant Trade (Phase 68), Save Format v5 - containers, quest state, script globals, merchants (Phase 69), plugins.txt Load Order & FormID Remapping (Phase 70), Rust Pure-Logic Layers (BSA/NIF/DDS readers, FormID index, plugin list, asset paths, mesh builder), Endurance-derived maxHealth with race ATTR modifiers (#197)
 
@@ -748,7 +748,7 @@ Proprietary - Experimental Port
 
 The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版です。C++17 と OpenGL ES 3.0、Android NDK で構築され、純粋ロジックのアセット/プラグイン層は Rust で C ABI 経由に実装しています。
 
-**0.1.0 — Phase 64 完了（20種の不足していたESMレコードタイプをすべてデコードし、実機のOblivion.esmで検証済み）。Phase 65 (フルワールドレンダリング) は進行中、Phase 68 (ESMデータ駆動のゲームシステムとGUI) は完了、純粋ロジック層のRust移行が進行中（Phase 1-3 完了）です。**
+**0.1.0 — Phase 64 完了。Phase 65（フルワールドレンダリング）、Phase 67（スクリプトVM互換性）、Phase 69（永続化）、Phase 70（モッドとロード順）は進行中、Phase 66（キャラクターとAI）は保留、Phase 68（ESMデータ駆動のゲームシステムとGUI）は完了です。純粋ロジックのアセット/プラグイン層は Rust で C ABI 経由に実装しています。**
 
 アプリのバージョンは `app/build.gradle`（`versionName` / `versionCode`）の 1 箇所のみで定義します。
 以下の開発フェーズ表でフェーズ番号の隣に付いているバージョン表記は開発時の履歴タグであり、リリース版数ではありません。
@@ -1067,16 +1067,32 @@ Oblivion_Android/
 | Phase 54 | Imperial Weave v4.0 | [x] 完了 | 15フェーズパイプライン、ImperialWeaveConfig、ServiceLocator、12イベントタイプ、フレームバジェット（16.6ms） |
 | Phase 55 | エンジンポリッシュ＆最適化 | [x] 完了 | FrameBudgetManager、MemoryDefrag、ShaderCache、OcclusionCuller、BatchRenderer、FaceGenブラッシュアップ、Jolt Physics拡張 |
 | Phase 56 | Gamebryo完成 | [x] 完了 | ParticleSystem（7プリセット）、PostProcessPipeline（8エフェクト）、WaterRenderer（Gerstner波、6種）、SkyWeatherSystem（8天候、昼夜）、SceneGraph（階層、AABB）、MaterialSystem（8テクスチャスロット、8デフォルト） |
+| Phase 58 | アセット最適化 | [x] 完了 | AssetExtractor、TextureCompressor（ASTC/ETC2）、AudioCompressor（WAV→OGG/MP3）、LODSystem |
+| Phase 59 | パフォーマンス最適化 | [x] 完了 | OcclusionCuller（階層Zバッファ）、ShaderCache（LRUキャッシュ）、MemoryPool（オブジェクトプール） |
+| Phase 60 | 最終テスト＆リリース | [x] 完了 | ビルド検証、APK解析、圧縮ツール |
+| Phase 61 | SpeedTreeレンダラー検証 | [x] 完了 | SpeedTreeレンダラー検証（plan.md 参照） |
 | Phase 62 | Foundation | [x] 完了 | Gradle定義の統合、バージョン一貫性（build.gradleを唯一の情報源に）、Kotlin DSL競合の除去、テストスイート接続、法的監査 |
 | Phase 63 | Performance Foundation | [x] 完了 | TextRendererのバッチ処理（グリフアトラス＋インスタンシング）、毎フレームのLOGI削除、glGetProgramivキャッシュ、描画コール結合 |
 | Phase 64 | 実データパイプライン | [x] 完了 | 20種の不足ESMレコードタイプを全デコード（ACHR、ACRE、PGRD、GMST、LTEX、WATR、AMMO、GLOB、FURN、IDLE、LSCR、SGST、EFSH、SLGM、CSTY他）、BSA v103フォルダテーブル修正、エミュレータで実Oblivion.esm検証、4 ABIでビルド成功 |
 | Phase 65 | フルワールドレンダリング | [~] 進行中 | LTEX/VTXTレイヤーブレンド付き地形メッシュ、WATR由来の水マテリアル、WTHR由来のスカイドーム、ドア遷移（XTEL）、屋内REFR NIFジオメトリ、同梱BSAからのランドスケープLODブロック。残件: オブジェクトLOD（`.lod`/`.cmp`）ローダーと実機検証 |
-| Phase 66 | キャラクターとAI | [ ] 保留 | 走るアニメーション、NPCの攻撃、装備表示、AI状態遷移。資産側は準備完了、ゲームロジックの追加待ち |
-| Phase 67 | スクリプトVM拡張 | [~] 進行中 | `hhkk0127-script-vm-expansion` ブランチは完全な実装済み（2,393 SCDAオペコード、2,393/2,393バイト一致で検証済み）。未マージのネイティブSCDA分岐とのブロック解除待ち |
+| Phase 66 | キャラクターとAI | [ ] 保留 | ACHR/ACRE 配置、NPC_/CREA デコード、スケルトン/アニメーション（KF）、PACK、PGRD パスファインディング、フェイス生成（EGM）、リップシンク（LIP）。スケルトン・アニメーションリーダーはコーパスでバイト一致検証済み |
+| Phase 67 | スクリプトVM拡張 | [~] 進行中 | Phase 37 のプロトタイプを拡張。`hhkk0127-script-vm-expansion` ブランチは完全な実装済み（2,393 SCDAオペコード、2,393/2,393バイト一致で検証済み）。未マージのネイティブSCDA分岐とのブロック解除待ち |
 | Phase 68 | ESMデータ駆動ゲームシステム | [x] 完了 | ゲームの状態の唯一の実装はESMデータ。インベントリ（`InventoryManager::loadItemsFromESM`）、武器（`CombatManager::loadWeaponsFromESM`）、エンチャント（`EnchantingSystem::loadEnchantmentsFromESM`）、派閥（FACTレコードから解決）。ハードコードFormIDはすべて置換済み。商店は元の `NPC_` `CNTO` リストから構築され、`UIShop` 取引画面、`merchants` / `useshop` コンソールコマンド、単一インベントリ |
 | Phase 69 | セーブフォーマットv5 | [~] 進行中 | コンテナ内容、クエスト状態、スクリプトグローバル、商店の所持金/在庫（`MERC` ブロック）を永続化。`tests/merchant_persistence_tests.cpp`（39チェック） |
 | Phase 70 | モッドとロード順 | [~] 進行中 | `plugins.txt` の解析/保存/整列、FormIDインデックス再マッピング、`Oblivion.ini` 設定レイヤー（settings.txt > Oblivion.ini > 既定値）、データファイルランチャー画面 |
-| Phase 37 | スクリプトVM | [x] 完了 | Oblivion VMバイトコードインタプリタ（47オプコード）、118ゲーム関数（Tier 1+2）、ScriptManager、ExecutionContext、逆アセンブラ |
+| Phase 37 | スクリプトVM（初期プロトタイプ） | [x] 完了（履歴） | Oblivion VMバイトコードインタプリタ（47オペコード）、118ゲーム関数（Tier 1+2）、ScriptManager、ExecutionContext、逆アセンブラ。現在の完全なSCDA互換は Phase 67 で管理 |
+| Phase 38 | スクリプトVMテスト | [x] 完了 | 20 ユニットテスト（ExecutionContext、ScriptVM、Opcodes、ScriptFunctions、ScriptManager）、ビルド検証 |
+| Phase 39 | クエストフローシステム | [x] 完了 | QuestFlowController、QuestStageManager、QuestObjectiveTracker、QuestRewards、QuestRecord パース |
+| Phase 40 | NPC 会話ツリー | [x] 完了 | DialogueTree、DialogueRunner、DialogueFilterEngine、DialogueHistory、DialogueRecord、DialogueIntegration |
+| Phase 41 | バイナリセーブシステム | [x] 完了 | SaveManager（バイナリ形式）、SaveSlotManager、AutoSave、Serializable インターフェース、システム登録 |
+| Phase 42 | ゲームループ統合 | [x] 完了 | StateManager、InputRouter、GameLoopCoordinator、SceneRenderer、DebugConsole、PerformanceProfiler |
+| Phase 43 | UI/UX システム | [x] 完了 | TouchGestureHandler、MenuTransitionManager、HudLayout、ControlSchemeManager、AccessibilityManager |
+| Phase 44 | パフォーマンス最適化 | [x] 完了 | MemoryPool、RenderOptimizer、AsyncTaskManager、CacheManager、ProfilerDashboard |
+| Phase 45 | ユニットテスト | [x] 完了 | 37 テストケース、+1,089 行 |
+| Phase 46 | アセットパイプライン | [x] 完了 | TextureManager、MeshLoader、WorldDataLoader、BSA/ESM/NIF リーダー（+2,487 行） |
+| Phase 47 | オーディオシステム | [x] 完了 | AudioDecoder、BgmManager、SoundEffectManager（+2,176 行） |
+| Phase 48 | 統合テスト | [x] 完了 | 12 統合テストケース（+1,159 行） |
+| Phase 49 | コントロール＆入力 | [x] 完了 | GamepadMapper、TouchCalibration、InputVisualizer、HudCustomizer（+1,812 行） |
 
 ---
 
@@ -1144,7 +1160,7 @@ Oblivion_Android/
 
 ### [START] 将来の拡張 (Phase 37+)
 
-- [SYS] スクリプトVM（Oblivionスクリプト実行） - Phase 37（完了）
+- [SYS] スクリプトVM（Oblivionスクリプト実行） - Phase 37 のプロトタイプ完了（履歴）、完全互換は Phase 67（進行中）
 - [MAP] クエストマーカー付きマップ - Phase 56（完了）
 - [PERF] デバイス上でのESMレンダリング検証 - Phase 57（完了）
 - [GAME] コントローラー対応 - Phase 58（完了）
@@ -1313,9 +1329,9 @@ Oblivion_Android/
 
 ---
 
-**状態**: Phase 65 進行中、Phase 68 完了 - ESMデータ駆動のゲームシステムと商店取引が完了。純粋ロジックのアセット/プラグイン層はRust移行中（Phase 1-3 完了）
+**状態**: Phase 65 / 67 / 69 / 70 進行中、Phase 66 保留、Phase 68 完了
 
-**最終更新**: 2026-11-29
+**最終更新**: 2027-01-01
 **バージョン**: 0.1.0
 
 **機能**: グラフィカルUI、テクスチャパネル＆ボタン、効果音、セーブ/ロードUI、OpenAL 3Dオーディオ、レトロフィルター効果、強化デバッグHUD、ESMデータ統合（40種レコード）、NPCマネージャーESM、コンテナESM、プレイヤーRACE/CLAS/BSGN、ステータス効果、NAVMパスファインディング、DIAL/INFO会話、REFR配置、呪文エフェクト（8種）、錬金術、書籍リーダー、派閥マネージャー、ルートジェネレーター、NIFスケルトン/スキニング、アニメーションシステム、衝突判定、統合テスト（Phase 30）、WorldEntity＋WorldLoader＋PlayerController統合（Phase 31）、Imperial Weave EventBus＋12フェーズコーディネーター、AnimationSubscriber、AudioSubscriber、SpellSelectionPanel（Phase 32）、専用コンバットサウンド、NPC空間オーディオ（Phase 33）、武器タイプサウンドルーティング、クイックスロット呪文（Phase 34）、Radiant AIシステム（Phase 35）、Jolt Physics統合（Phase 36）、Distant LOD（Phase 50）、SpeedTree植生（Phase 51）、FaceGen（Phase 52）、Binkビデオ（Phase 53）、Imperial Weave v4.0（Phase 54）、エンジンポリッシュ（Phase 55）、Gamebryo完成：パーティクル/ポストプロセス/水/天候/シーングラフ/マテリアル（Phase 56）、UIバグ修正＆コメント翻訳（Phase 57）、Gradle統合＆バージョン一貫性（Phase 62）、TextRendererグリフバッチ処理（Phase 63）、ESM実データパイプライン - 20種の不足レコードタイプを全デコード（Phase 64）、フルワールドレンダリング - LTEX/VTXT地形・水・空・ドア遷移・屋内ジオメトリ・LOD（Phase 65）、ESMゲームシステム統合＆商店取引（Phase 68）、セーブフォーマットv5 - コンテナ・クエスト・スクリプトグローバル・商店（Phase 69）、plugins.txtロード順＆FormID再マッピング（Phase 70）、Rust純粋ロジック層 - BSA/NIF/DDSリーダー・FormIDインデックス・プラグインリスト・アセットパス・メッシュビルダー、Endurance由来のmaxHealthと種族ATTR補正 (#197)
