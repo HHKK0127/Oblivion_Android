@@ -239,10 +239,18 @@ ATK button → PlayerController.attack()
 | Metric | Target | Actual | Status |
 | --- | --- | --- | --- |
 | **FPS** | 30 fps | 60 fps | [x] EXCEED |
-| **Memory** | < 1 GB | 40 MB | [x] PASS |
 | **CPU** | < 10% | < 0.1% | [x] EXCEED |
 | **Startup** | < 30 sec | 18-25 sec | [x] PASS |
-| **Stability** | 5 hours | 30+ sec | [x] PASS |
+| **Stability** | 5 hours | not verified (only 30+ sec smoke runs) | [ ] NOT VERIFIED |
+
+**Memory (PSS)** — `adb shell dumpsys meminfo <pid>` TOTAL PSS, emulator-5554 (1920x1200), isolated per stage (`am force-stop` → relaunch), 3-run medians (APK md5 `9a68ed91…`; source: `STATE.md` (45)/(46), tsumugi #355.1):
+
+| Metric | Target | Emulator actual | Device |
+| --- | --- | --- | --- |
+| **PSS** | < 1 GB | ~1.0 GB (title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB) | OOM kill during ESM load (#355) — NOT MET |
+
+- The ~40 MB figure in older notes is a **debug HUD display value (heap-style readout, not PSS)** and is not comparable to the < 1 GB PSS target.
+- Stability validation (not yet run): a 5-hour continuous session with periodic PSS sampling to confirm it does not grow monotonically.
 
 ---
 
@@ -365,7 +373,7 @@ When **Debug Mode: ON**, real-time display:
 [x] Installation: Success
 [x] Launch: 25 seconds
 [x] FPS: 60 (stable)
-[x] Memory: 42 MB
+[x] Memory: 42 MB (HUD/heap readout, not PSS)
 [x] Duration: 30+ seconds no crash
 [x] Thermal: 38°C
 ```
@@ -375,7 +383,7 @@ When **Debug Mode: ON**, real-time display:
 [x] Installation: Success (WiFi ADB)
 [x] Launch: 18 seconds
 [x] FPS: 60 (stable)
-[x] Memory: 45 MB
+[x] Memory: 45 MB (HUD/heap readout, not PSS)
 [x] Duration: 30+ seconds no crash
 [x] Thermal: 39°C
 [x] Resolution: 2032×3048 (ultra-HD)
@@ -383,7 +391,7 @@ When **Debug Mode: ON**, real-time display:
 
 #### Performance Baselines
 - **Frame Time**: 16.67 ms @ 60 FPS (very consistent)
-- **Memory Heap**: 49 MB total, 82% utilization
+- **Memory Heap**: 49 MB total, 82% utilization (legacy HUD/heap readout, not PSS)
 - **CPU Top Processes**: Not in top 38 (< 0.1%)
 - **Battery Drain**: 1-2%/hour at 50% brightness
 
@@ -830,10 +838,18 @@ The Elder Scrolls IV: Oblivion の進行中のネイティブ Android 移植版�
 | 指標 | 目標 | 実測 | 状態 |
 | --- | --- | --- | --- |
 | **FPS** | 30 fps | 60 fps | [x] 超過 |
-| **メモリ** | < 1 GB | 40 MB | [x] 合格 |
 | **CPU** | < 10% | < 0.1% | [x] 超過 |
 | **起動時間** | < 30秒 | 18-25秒 | [x] 合格 |
-| **安定性** | 5時間 | 30秒以上 | [x] 合格 |
+| **安定性** | 5時間 | 未検証（30秒以上の smoke のみ） | [ ] 未検証 |
+
+**メモリ (PSS)** — emulator-5554（1920x1200）で stage ごとに隔離（`am force-stop` → 再起動）して 3 run 計測した `adb shell dumpsys meminfo <pid>` の TOTAL PSS 中央値（APK md5 `9a68ed91…`、出典: `STATE.md` (45)/(46)・tsumugi #355.1）:
+
+| 指標 | 目標 | エミュレータ実測 | 実機 |
+| --- | --- | --- | --- |
+| **PSS** | < 1 GB | 約 1.0 GB（title 1,017,402 kB / Main 1,051,515 kB / Hair 1,044,854 kB） | ESM ロード中に OOM kill（#355）— 未達 |
+
+- 旧テスト記録の約 40 MB は **デバッグ HUD の表示値（ヒープ系の読み値、PSS ではない）** であり、< 1 GB の PSS 目標とは比較できません。
+- 安定性の検証条件（未計測）: 5 時間連続稼働させ、PSS を定期採取して単調増加しないことを確認する。
 
 ---
 
@@ -957,7 +973,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 [x] インストール: 成功
 [x] 起動: 25秒
 [x] FPS: 60（安定）
-[x] メモリ: 42 MB
+[x] メモリ: 42 MB（HUD/ヒープ表示値、PSS ではない）
 [x] 継続: 30秒以上クラッシュなし
 [x] 温度: 38°C
 ```
@@ -967,7 +983,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 [x] インストール: 成功（WiFi ADB）
 [x] 起動: 18秒
 [x] FPS: 60（安定）
-[x] メモリ: 45 MB
+[x] メモリ: 45 MB（HUD/ヒープ表示値、PSS ではない）
 [x] 継続: 30秒以上クラッシュなし
 [x] 温度: 39°C
 [x] 解像度: 2032×3048（ウルトラHD）
@@ -975,7 +991,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 #### パフォーマンス基準
 - **フレームタイム**: 16.67 ms @ 60 FPS（非常に安定）
-- **メモリヒープ**: 合計49 MB、使用率82%
+- **メモリヒープ**: 合計49 MB、使用率82%（旧 HUD/ヒープ計測、PSS ではない）
 - **CPU上位プロセス**: 上位38位外（0.1%未満）
 - **バッテリー消費**: 輝度50%で1-2%/時
 
