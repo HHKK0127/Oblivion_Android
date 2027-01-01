@@ -70,6 +70,9 @@ class GameRenderer : GLSurfaceView.Renderer {
         external fun nativeInitAudioBridge(assetManager: AssetManager, mainActivity: Any)
 
         @JvmStatic
+        external fun nativeClearAudioActivity()
+
+        @JvmStatic
         external fun nativeSetAudioCacheDir(path: String)
 
         @JvmStatic

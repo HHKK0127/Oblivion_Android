@@ -96,6 +96,8 @@ private:
     float pageWidthXml_ = oblivion::ui::kBookMenuFallbackPageWidth;
     float wrapWidthXml_ = oblivion::ui::kBookMenuFallbackPageWidth;
     FontType bodyFont_ = FontType::KingthingsRegular;
+    // #268: BookMenu.user8 clicksound id for the open book (0 = silent).
+    int clickSoundId_ = 0;
 
     // Book <IMG> textures (#273): the src table is built by stripMarkup, the
     // textures are uploaded lazily on the render thread and evicted by a
@@ -164,6 +166,10 @@ private:
     void renderBody();
     void renderPageFooter();
     void setScrollValue(float value, const char* source);
+    // #268: requests the page-turn clicksound once when a page/scroll actually
+    // changes. Silent for id 0 or unmapped ids; playback goes through the JNI
+    // bridge's dedicated SoundPool (no OpenAL/AudioManager dependency).
+    void playPageTurnSound();
     bool scrollBarHit(float x, float y, bool& onMarker) const;
 
     float getBodyTop() const;

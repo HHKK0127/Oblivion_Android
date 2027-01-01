@@ -3,11 +3,13 @@ package com.example.oblivion
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.SoundPool
 import android.net.Uri
 import android.os.Bundle
+import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.widget.Button
@@ -28,6 +30,15 @@ class MainActivity : Activity() {
     private var soundPool: SoundPool? = null
     private val loadedSounds = mutableMapOf<String, Int>() // filename → soundId
     private var spLoadListener: SoundPool.OnLoadCompleteListener? = null
+    // #268: dedicated SoundPool for BookMenu page-turn clicks (UIMenuTabs).
+    // Separate from the generic SE soundPool; assets are loaded directly.
+    // @Volatile: read from the JNI/render thread by playBookClick(), written on
+    // the UI thread by initializeBookClickPool()/cleanupAudio().
+    @Volatile
+    private var bookClickPool: SoundPool? = null
+    private val bookClickLock = Any()
+    private val bookClickSampleIds = IntArray(BOOK_CLICK_VARIANT_COUNT) { 0 }
+    private val bookClickReady = BooleanArray(BOOK_CLICK_VARIANT_COUNT) { false }
     private var debugButtonPanel: LinearLayout? = null
     private var debugOverlayContainer: FrameLayout? = null
     private var consoleInputBridge: ConsoleInputBridge? = null
@@ -58,6 +69,14 @@ class MainActivity : Activity() {
 
         private const val REQUEST_CODE_PICK_DATA_FOLDER = 1001
         private const val DATA_DIR_NAME = "data"
+
+        // #268: UIMenuTabs 3-wav variants (tmp/re/v970_sound_paths.md).
+        private const val BOOK_CLICK_VARIANT_COUNT = 3
+        private val BOOK_CLICK_ASSET_PATHS = arrayOf(
+            "audio/sounds/ui/menu/tabs/ui_menu_tab_01.wav",
+            "audio/sounds/ui/menu/tabs/ui_menu_tab_02.wav",
+            "audio/sounds/ui/menu/tabs/ui_menu_tab_03.wav"
+        )
 
         // Game data source selection (APK bundled vs. Steam data copied via SAF)
         private const val PREF_NAME = "game_data"
@@ -108,6 +127,13 @@ class MainActivity : Activity() {
 
     fun playSE(filename: String) {
         runOnUiThread { playSEInternal(filename) }
+    }
+
+    // #268: called from JNI (audio/jni_audio_bridge.cpp) on the render/JNI
+    // thread. SoundPool.play() is thread-safe, so play directly; sampleId/ready
+    // visibility is guarded by bookClickLock.
+    fun playBookClick(variant: Int) {
+        playBookClickInternal(variant)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -646,6 +672,19 @@ class MainActivity : Activity() {
                 Log.i(TAG, "SoundPool initialized for SE (max 5 sounds)")
 
                 try {
+                    // SoundPool is created and assets are load()ed on the UI
+                    // thread; schedule onto the main thread if initializeAudio
+                    // is ever invoked elsewhere.
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        initializeBookClickPool()
+                    } else {
+                        runOnUiThread { initializeBookClickPool() }
+                    }
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to initialize book click SoundPool", e)
+                }
+
+                try {
                     GameRenderer.nativeInitAudioBridge(assets, this)
                     Log.i(TAG, "Audio bridge initialized with AssetManager and MainActivity")
                 } catch (e: Exception) {
@@ -727,6 +766,13 @@ class MainActivity : Activity() {
         super.onDestroy()
         Log.i(TAG, "onDestroy - cleaning up audio")
         cleanupAudio()
+        try {
+            // #268 (GH #8): release the Activity global ref cached by the JNI
+            // audio bridge so Activity recreation cannot leak/stack references.
+            GameRenderer.nativeClearAudioActivity()
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to clear native audio activity: ${e.message}")
+        }
         if (instance === this) {
             instance = null
         }
@@ -861,6 +907,100 @@ class MainActivity : Activity() {
         }
     }
 
+    // #268 pool parameters (canonical):
+    // - SoundPool.Builder().setMaxStreams(2): current click + one bounded overlap
+    // - AudioAttributes USAGE_GAME + CONTENT_TYPE_SONIFICATION
+    // - assets are PCM16 stereo 44.1 kHz WAV loaded with assets.openFd()
+    // Guarded so Activity recreation / repeated initializeAudio calls before
+    // destroy do not stack a second pool. Must run on the UI thread.
+    private fun initializeBookClickPool() {
+        if (bookClickPool != null) {
+            Log.i(TAG, "BookClick SoundPool already initialized; keeping existing pool")
+            return
+        }
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_GAME)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        val pool = SoundPool.Builder()
+            .setMaxStreams(2)
+            .setAudioAttributes(attrs)
+            .build()
+        synchronized(bookClickLock) {
+            bookClickSampleIds.fill(0)
+            bookClickReady.fill(false)
+        }
+        pool.setOnLoadCompleteListener { _, sampleId, status ->
+            val variant = synchronized(bookClickLock) {
+                val idx = bookClickSampleIds.indexOf(sampleId)
+                if (status == 0 && idx >= 0) {
+                    bookClickReady[idx] = true
+                }
+                idx
+            }
+            if (status != 0) {
+                Log.w(TAG, "BookClick SE load failed: variant=$variant sampleId=$sampleId status=$status")
+            } else if (variant < 0) {
+                Log.w(TAG, "BookClick SE load complete: unknown sampleId=$sampleId status=$status")
+            } else {
+                Log.i(TAG, "BookClick SE load complete: variant=$variant sampleId=$sampleId status=$status ready=true")
+            }
+        }
+        bookClickPool = pool
+        for (variant in 0 until BOOK_CLICK_VARIANT_COUNT) {
+            val assetPath = BOOK_CLICK_ASSET_PATHS[variant]
+            try {
+                val afd = assets.openFd(assetPath)
+                val sampleId = try {
+                    pool.load(afd, 1)
+                } finally {
+                    afd.close()
+                }
+                if (sampleId == 0) {
+                    Log.w(TAG, "BookClick SE load returned 0: variant=$variant path=$assetPath")
+                    synchronized(bookClickLock) {
+                        bookClickSampleIds[variant] = 0
+                        bookClickReady[variant] = false
+                    }
+                    continue
+                }
+                synchronized(bookClickLock) {
+                    bookClickSampleIds[variant] = sampleId
+                    bookClickReady[variant] = false
+                }
+                Log.i(TAG, "BookClick SE load requested: variant=$variant sampleId=$sampleId path=$assetPath")
+            } catch (e: Exception) {
+                Log.w(TAG, "BookClick SE load threw: variant=$variant path=$assetPath error=${e.message}", e)
+                synchronized(bookClickLock) {
+                    bookClickSampleIds[variant] = 0
+                    bookClickReady[variant] = false
+                }
+            }
+        }
+        Log.i(TAG, "BookClick SoundPool initialized for page-turn clicks (maxStreams=2 usage=game contentType=sonification)")
+    }
+
+    private fun playBookClickInternal(variant: Int) {
+        if (variant < 0 || variant >= BOOK_CLICK_VARIANT_COUNT) {
+            Log.w(TAG, "BookClick SE skipped: invalid variant=$variant")
+            return
+        }
+        val sp = bookClickPool
+        if (sp == null) {
+            Log.w(TAG, "BookClick SE skipped: variant=$variant not-ready (pool not initialized)")
+            return
+        }
+        val sampleId = synchronized(bookClickLock) {
+            if (bookClickReady[variant]) bookClickSampleIds[variant] else 0
+        }
+        if (sampleId == 0) {
+            Log.w(TAG, "BookClick SE skipped: variant=$variant not-ready (load not complete)")
+            return
+        }
+        sp.play(sampleId, 1.0f, 1.0f, 0, 0, 1.0f)
+        Log.i(TAG, "BookClick SE play: variant=$variant sampleId=$sampleId")
+    }
+
     private fun cleanupAudio() {
         try {
             mediaPlayer?.let {
@@ -879,6 +1019,16 @@ class MainActivity : Activity() {
             loadedSounds.clear()
             spLoadListener = null
             soundPool = null
+
+            bookClickPool?.let {
+                it.release()
+                Log.i(TAG, "BookClick SoundPool released")
+            }
+            bookClickPool = null
+            synchronized(bookClickLock) {
+                bookClickSampleIds.fill(0)
+                bookClickReady.fill(false)
+            }
         } catch (e: Exception) {
             Log.e(TAG, "Error during audio cleanup", e)
         }

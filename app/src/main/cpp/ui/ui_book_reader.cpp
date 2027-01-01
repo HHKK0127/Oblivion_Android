@@ -1,5 +1,6 @@
 #include "ui_book_reader.h"
 #include "font_metrics.h"
+#include "../audio/jni_audio_bridge.h"
 #include "menu_ui_builder.h"
 #include "placeholder_assets.h"
 #include "ui_draw_helper.h"
@@ -11,6 +12,7 @@
 #include <cctype>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <sstream>
 
 #ifndef LOG_TAG
@@ -518,6 +520,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
     scrollMax_ = 0.0f;
     scrollDragging_ = false;
     touchDown_ = false;
+    clickSoundId_ = 0;
 
     // book_menu.xml:107 sets the body font from BookMenu.user5, which is 1
     // (1-based: 1 = Kingthings_Regular, menu_ui_builder.cpp:44-63). The face is
@@ -576,6 +579,7 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
                 pageWidthXml_ = traits.page_width;
                 wrapWidthXml_ = traits.wrap_width;
                 fontIndex = traits.font_index;
+                clickSoundId_ = traits.click_sound_id;
                 bodyFont_ = static_cast<FontType>(oblivion::ui::MenuUiBuilder::fontIndex(
                     std::to_string(traits.font_index)));
                 menuOk = true;
@@ -598,10 +602,10 @@ void UIBookReader::openBook(const std::string& title, const std::string& body,
              menuError.c_str(), pageWidthXml_, wrapWidthXml_,
              textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?");
     }
-    LOGI("book menu: wrap=%.0f page=%.0f font=%s fontIndex=%d source=%s",
+    LOGI("book menu: wrap=%.0f page=%.0f font=%s fontIndex=%d clickSound=%d source=%s",
          wrapWidthXml_, pageWidthXml_,
          textRenderer ? textRenderer->getFontTypeName(bodyFont_) : "?", fontIndex,
-         menuOk ? "book_menu.xml" : "fallback");
+         clickSoundId_, menuOk ? "book_menu.xml" : "fallback");
 
     ImageStats imgStats;
     std::vector<std::string> srcs;
@@ -653,6 +657,7 @@ void UIBookReader::closeBook() {
     // #261 1b review: drop the cached menus/book_menu.xml on close so a replaced
     // game-data directory is picked up on the next open without a process restart.
     bookMenuXml_.clear();
+    clickSoundId_ = 0;
     imageSrcs_.clear();
     bookTitle.clear();
     spread_ = 0;
@@ -874,13 +879,17 @@ bool UIBookReader::onTouchDown(float x, float y, int pointerId) {
     }
 
     if (spread_ > 0 && isInsideFooterButton("Prev", kBookPrevRightXml, true, x, y)) {
+        const int previous = spread_;
         spread_ = std::max(0, spread_ - 2);
+        if (spread_ != previous) playPageTurnSound();
         return true;
     }
 
     if (spread_ + 2 < static_cast<int>(pages.size()) &&
         isInsideFooterButton("Next", kBookNextX, false, x, y)) {
+        const int previous = spread_;
         spread_ += 2;
+        if (spread_ != previous) playPageTurnSound();
         return true;
     }
 
@@ -925,8 +934,33 @@ void UIBookReader::scrollByWheelSteps(int steps) {
     if (!isVisible() || !isScroll_ || steps == 0) return;
     // 0x595da0: wheel writes marker.user9 = -trunc(input/120), pulse consumed by
     // _value_scrolled_to as (user9 + user10) * bar.user3 = steps * 35.
-    setScrollValue(scrollValue_ + static_cast<float>(steps) * kScrollStepXml,
-                   "wheel");
+    const float next = std::clamp(
+        scrollValue_ + static_cast<float>(steps) * kScrollStepXml, 0.0f, scrollMax_);
+    const bool changed = next != scrollValue_;
+    setScrollValue(next, "wheel");
+    // #268: the scrollwheel handler reads BookMenu.user8 (0x595ef9..0x595f18);
+    // a clamped edge step that moves nothing stays silent.
+    if (changed) playPageTurnSound();
+}
+
+void UIBookReader::playPageTurnSound() {
+    if (clickSoundId_ <= 0) return;
+    // Canon: id 5 selects UIMenuTabs, whose 3 wavs are chosen with rand()%3
+    // (tmp/re/v918_pageturn_sound.md, tmp/re/v970_sound_paths.md). The Android
+    // dedicated SoundPool (maxStreams 2) handles overlapping presses; the JNI
+    // bridge calls MainActivity.playBookClick directly from this render/JNI
+    // thread (no UI-thread posting for play; only pool creation/load runs on
+    // the UI thread) and logs readiness there.
+    const int variant =
+        oblivion::ui::bookPageTurnVariant(clickSoundId_, std::rand());
+    if (variant < 0) {
+        LOGI("book sound: click=%d variant=%d result=unmapped", clickSoundId_,
+             variant);
+        return;
+    }
+    const bool requested = jni_audio_call_play_book_click(variant);
+    LOGI("book sound: click=%d variant=%d result=%s", clickSoundId_, variant,
+         requested ? "requested" : "no-bridge");
 }
 
 void UIBookReader::onScrollWheel(float delta) {

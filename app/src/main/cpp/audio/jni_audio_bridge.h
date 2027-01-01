@@ -2,6 +2,7 @@
 
 #include <jni.h>
 #include <android/asset_manager.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,10 +28,19 @@ void jni_audio_set_java_vm(JavaVM* vm);
 
 /**
  * @brief Set MainActivity instance to audio system
- * Object for JNI method calls
+ * Owns a single global reference to the Activity and caches its method IDs.
+ * Any previous reference is deleted safely before the new one is stored.
  * @param activity jobject of MainActivity instance
  */
 void jni_audio_set_main_activity(jobject activity);
+
+/**
+ * @brief Clear the cached MainActivity global reference and method IDs
+ * Called from MainActivity.onDestroy() and native teardown. Safe to call
+ * more than once; the stored reference is nulled before deletion so the same
+ * jobject cannot be DeleteGlobalRef'd twice.
+ */
+void jni_audio_clear_main_activity();
 
 /**
  * @brief Set the cache directory used to stage BSA audio for Java playback
@@ -63,6 +73,14 @@ void jni_audio_call_stop_bgm();
  * @param path Audio file path (relative to assets/)
  */
 void jni_audio_call_play_se(const char* path);
+
+/**
+ * @brief Execute book page-turn click playback from Java side
+ * Calls MainActivity.playBookClick(int) on the dedicated book click SoundPool.
+ * @param variant Normalized UIMenuTabs variant index (0..2)
+ * @return true when the JNI call was dispatched, false if the bridge is not ready
+ */
+bool jni_audio_call_play_book_click(int variant);
 
 #ifdef __cplusplus
 }

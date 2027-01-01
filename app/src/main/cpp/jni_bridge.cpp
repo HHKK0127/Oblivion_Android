@@ -42,6 +42,7 @@ extern "C" {
     void jni_audio_set_asset_manager(AAssetManager* mgr);
     void jni_audio_set_java_vm(JavaVM* vm);
     void jni_audio_set_main_activity(jobject activity);
+    void jni_audio_clear_main_activity();
 }
 
 // Exposes the active Renderer to other translation units.
@@ -160,16 +161,13 @@ Java_com_example_oblivion_GameRenderer_nativeInitAudioBridge(
     jni_audio_set_java_vm(vm);
     LOGD("JavaVM set");
 
-    // Set MainActivity instance
+    // Set MainActivity instance. Pass the local jobject directly:
+    // jni_audio_set_main_activity() owns the single global reference (and
+    // deletes any previous one), so creating one here would leak a second ref
+    // per call (GH #8).
     if (mainActivity) {
-        // Create global reference for long-term storage
-        jobject globalMainActivity = env->NewGlobalRef(mainActivity);
-        if (!globalMainActivity) {
-            LOGE("Failed to create global reference for MainActivity");
-            return;
-        }
-        jni_audio_set_main_activity(globalMainActivity);
-        LOGD("MainActivity global reference set");
+        jni_audio_set_main_activity(mainActivity);
+        LOGD("MainActivity reference passed to audio bridge (bridge owns global ref)");
     } else {
         LOGE("MainActivity object is null");
         return;
@@ -179,6 +177,17 @@ Java_com_example_oblivion_GameRenderer_nativeInitAudioBridge(
 #endif
 
     LOGI("Asset manager bridge initialized successfully");
+}
+
+// #268: release the Activity global reference when MainActivity is destroyed
+// (GH issue #8 global-ref leak). Safe to call repeatedly; method IDs are reset
+// with the reference by jni_audio_clear_main_activity().
+extern "C" JNIEXPORT void JNICALL
+Java_com_example_oblivion_GameRenderer_nativeClearAudioActivity(
+        [[maybe_unused]] JNIEnv* env,
+        [[maybe_unused]] jclass clazz) {
+    LOGI("nativeClearAudioActivity called");
+    jni_audio_clear_main_activity();
 }
 
 // Set viewport with handle parameter
@@ -338,6 +347,8 @@ Java_com_example_oblivion_GameRenderer_nativeCleanup(
     // Phase 66 P19: drop the frame timestamp so the next renderer's first frame
     // measures from its own start rather than from the previous session.
     g_hasLastFrameTime = false;
+    // Native teardown path: drop the cached Activity global ref and method IDs.
+    jni_audio_clear_main_activity();
 }
 
 extern "C" JNIEXPORT void JNICALL

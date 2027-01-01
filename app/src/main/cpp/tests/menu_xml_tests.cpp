@@ -1433,6 +1433,44 @@ bool MenuXmlTests::runAllTests() {
                                scroll.ok && near(scroll.page_width, 510.0f) &&
                                    near(scroll.wrap_width, 490.0f) &&
                                    scroll.font_index == 1);
+                        // #268: user8 is optional; absent means silent (0), not an error.
+                        record("book menu traits: missing user8 -> ok and sound id 0",
+                               book.ok && book.click_sound_id == 0 &&
+                                   scroll.ok && scroll.click_sound_id == 0);
+                        auto withUser8 = [&](const char* value) {
+                            std::string copy = xml;
+                            const size_t pos = copy.rfind("</menu>");
+                            copy.insert(pos, std::string("  <user8> ") + value +
+                                                 " </user8>");
+                            return copy;
+                        };
+                        const oblivion::ui::BookMenuTraits book5 =
+                            oblivion::ui::resolveBookMenuTraits(withUser8("5"), false);
+                        const oblivion::ui::BookMenuTraits scroll5 =
+                            oblivion::ui::resolveBookMenuTraits(withUser8("5"), true);
+                        record("book menu traits: user8=5 -> click_sound_id 5 (book/scroll)",
+                               book5.ok && book5.click_sound_id == 5 &&
+                                   scroll5.ok && scroll5.click_sound_id == 5);
+                        const oblivion::ui::BookMenuTraits book0 =
+                            oblivion::ui::resolveBookMenuTraits(withUser8("0"), false);
+                        record("book menu traits: user8=0 -> click_sound_id 0",
+                               book0.ok && book0.click_sound_id == 0);
+                        // #268: pure variant mapping (no AudioManager/OpenAL dependency).
+                        // Only id 5 is confirmed; the returned variant selects the
+                        // dedicated SoundPool sample 0..2.
+                        record("book sound variant: id 5 maps 0/1/2",
+                               oblivion::ui::bookPageTurnVariant(5, 0) == 0 &&
+                                   oblivion::ui::bookPageTurnVariant(5, 1) == 1 &&
+                                   oblivion::ui::bookPageTurnVariant(5, 2) == 2);
+                        record("book sound variant: id 5 normalizes negative/large indices",
+                               oblivion::ui::bookPageTurnVariant(5, -1) == 2 &&
+                                   oblivion::ui::bookPageTurnVariant(5, -2) == 1 &&
+                                   oblivion::ui::bookPageTurnVariant(5, 4) == 1 &&
+                                   oblivion::ui::bookPageTurnVariant(5, 100) == 1);
+                        record("book sound variant: id 0 and unknown ids -> none",
+                               oblivion::ui::bookPageTurnVariant(0, 0) == -1 &&
+                                   oblivion::ui::bookPageTurnVariant(6, 1) == -1 &&
+                                   oblivion::ui::bookPageTurnVariant(99, 2) == -1);
                         // Negative control: without the runtime override the XML default
                         // user0=0 keeps the 260 copy, so user4 evaluates to 770.
                         MenuDef raw;
