@@ -2,7 +2,7 @@
 
 - version: 1.0
 - 適用開始日: 2027-01-01
-- adoption_commit: PENDING
+- adoption_commit: 3b786d6031d02e0577a6e60d3a6e91a185ebf34e
 - 変更履歴:
   - 2027-01-01 v1.0 初版（#004 の取りこぼしを受け、環境固定・3 水準・生データ・n と除外・メモリ・入力・機械検査・legacy を規定）
   - 2027-01-02 v1.0 追補（§0 音声全般 -no-audio の判定不能、§1 CI smoke の AVD は証跡対象外を明記）
