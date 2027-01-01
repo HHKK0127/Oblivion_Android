@@ -166,7 +166,8 @@ def wait_for_ci(
     dispatch_workflow,
     *,
     dispatch: bool = False,
-    timeout: float = 1800.0,
+    redispatch: bool = False,
+    timeout: float = 2700.0,
     interval: float = 20.0,
     sleep=time.sleep,
     clock=time.monotonic,
@@ -175,6 +176,7 @@ def wait_for_ci(
     """Poll until all workflows finish; return (exit_code, latest_runs)."""
     deadline = clock() + timeout
     dispatched = False
+    await_new: dict[str, object] = {}
     last_line: dict[str, str] = {}
     latest: dict[str, dict | None] = {}
     while True:
@@ -183,11 +185,28 @@ def wait_for_ci(
             latest = evaluate_runs(runs, head_sha, workflow_names)
             if dispatch and not dispatched:
                 missing = [wf for wf, run in latest.items() if run is None]
+                if redispatch:
+                    missing += [
+                        wf
+                        for wf, run in latest.items()
+                        if run is not None
+                        and run.get("status") == "completed"
+                        and run.get("conclusion") != "success"
+                    ]
                 if missing:
                     for workflow_file in missing:
+                        previous = latest.get(workflow_file)
+                        await_new[workflow_file] = (
+                            previous.get("databaseId") if previous else None
+                        )
                         dispatch_workflow(workflow_file)
                     out(f"dispatch: {', '.join(missing)} (branch={branch})")
                 dispatched = True
+            for workflow_file in list(await_new):
+                current = latest.get(workflow_file)
+                current_id = current.get("databaseId") if current else None
+                if current_id is not None and current_id != await_new[workflow_file]:
+                    del await_new[workflow_file]
         except GhError as exc:
             out(f"待機中 (gh 一時エラー): {exc}")
             if clock() >= deadline:
@@ -208,7 +227,7 @@ def wait_for_ci(
                 out(line)
                 last_line[workflow_file] = line
 
-        if all(
+        if not await_new and all(
             run is not None and run.get("status") == "completed"
             for run in latest.values()
         ):
@@ -227,7 +246,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--branch", help="対象 branch（省略時は現在の branch）")
     parser.add_argument("--dispatch", action="store_true", help="run が無い workflow を起動する")
-    parser.add_argument("--timeout", type=float, default=1800.0)
+    parser.add_argument(
+        "--redispatch",
+        action="store_true",
+        help="既存 run が completed で success 以外なら新しい run を起動する（--dispatch と併用）",
+    )
+    parser.add_argument("--timeout", type=float, default=2700.0)
     parser.add_argument("--interval", type=float, default=20.0)
     parser.add_argument("--gh", help="gh 実行ファイルのパス")
     parser.add_argument("--workflow", action="append", help="workflow ファイル名（複数可）")
@@ -291,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
         list_runs,
         dispatch_workflow,
         dispatch=args.dispatch,
+        redispatch=args.redispatch,
         timeout=args.timeout,
         interval=args.interval,
     )

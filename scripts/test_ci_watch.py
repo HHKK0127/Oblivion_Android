@@ -102,6 +102,32 @@ def main() -> int:
     ok = code == 2 and any("タイムアウト" in m for m in messages)
     fails = check("timeout_exit_two", ok, f"code={code}", fails)
 
+    clock = FakeClock()
+    existing_failed = [
+        {"databaseId": 1, "workflowName": "Android CI", "status": "completed", "conclusion": "failure", "headSha": "h"},
+        {"databaseId": 2, "workflowName": "Real-data gates", "status": "completed", "conclusion": "success", "headSha": "h"},
+    ]
+    state_r: list[dict] = list(existing_failed)
+    redispatched: list[str] = []
+
+    def list_runs_r() -> list[dict]:
+        return list(state_r)
+
+    def dispatch_r(name: str) -> None:
+        redispatched.append(name)
+        state_r.append(
+            {"databaseId": 3, "workflowName": "Android CI", "status": "completed", "conclusion": "success", "headSha": "h"}
+        )
+
+    messages = []
+    code, latest_r = ci_watch.wait_for_ci(
+        "topic", "h", names, list_runs_r, dispatch_r,
+        dispatch=True, redispatch=True, timeout=100, interval=10,
+        sleep=clock.sleep, clock=clock.monotonic, out=messages.append,
+    )
+    ok = code == 0 and redispatched == ["android.yml"] and latest_r["android.yml"]["databaseId"] == 3
+    fails = check("redispatch_failed_workflow", ok, f"code={code} dispatched={redispatched}", fails)
+
     def fake_runner(cmd: list[str], cwd: str) -> subprocess.CompletedProcess[str]:
         payload = '[{"name":"Android CI","path":".github/workflows/android.yml"}]'
         return subprocess.CompletedProcess(cmd, 0, payload, "")
