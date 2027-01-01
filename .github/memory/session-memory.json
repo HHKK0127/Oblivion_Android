@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T08:21:41Z",
+  "lastUpdated": "2027-01-01T12:26:35Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17794,15 +17794,32 @@
         "host-tests"
       ],
       "content": "2027-01-01 #261 stage 1b land 436550df: MenuEvalContext::menu_trait_overrides を追加し menuTrait() が XML より先にruntime値を返す。book_menu_traits.h の resolveBookMenuTraits(xml,is_scroll) が BookMenu.user0=1.0 (Scroll)/2.0 (book)（v881 0x59604d/0x5960a5）を override して book_page_1_text/book_scroll_text の wrapwidth と font を評価: book 510 / scroll 490 (user4-20) / font index 1 (Kingthings_Regular)。XML既定 user0=0 は 260+510=770 で陰性対照（v900 stage3 の bit0=0→260 は誤り）。UIBookReader は MenuXmlLoader（Renderer::initDeferredUiPanelsA renderer.cpp:1162 で assetManager->loadFileData(\"menus/book_menu.xml\")）経由、kBookPageWidthXml/kScrollWrapWidthXml/kBookFontSize/本文 Kingthings 直書きを撤去し bodyScale は getFontSize(bodyFont_) から算出。host MenuXmlTests 238/238 ALL GREEN (/tmp/opencode/host_261.log:3217)、verifier APPROVE。emulator-5554 1920x1200 before 25441335 / after 0cb3027e: book menu wrap=510 page=510 font=Kingthings Regular source=book_menu.xml (0x3AA3/0x73A62)、scroll 0x1C162 wrap=490 page=510、paginate/scroll 数値 before 一致、debug HUD 外 changed>20=0px。証跡 docs/evidence/261 (96adfe68) + allowlist (978262c1)。残 #261.002.007 実機 footer nav のみ。#261 は done 化（残は子チケット）。"
+    },
+    {
+      "id": "opencode-241-d10-canvas-uv-261-followup-20270101",
+      "timestamp": "2027-01-01T12:26:35Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "241",
+        "004",
+        "261",
+        "uv",
+        "canvasScale",
+        "book_menu",
+        "emulator",
+        "evidence"
+      ],
+      "content": "2027-01-01 land 743df919 fix(ui,book): #241 D10 x #004: drawGenericBackground の sliceAxisUV に w/h（device px）を渡していたため canon の width_canvas/filewidth に対し s 倍ずれていた。deviceToCanvas=1/canvasScale を掛けて修正（solid=44*s・corner UV は不変）。emulator 3 水準 before dc63ab42 / after eb0e7b96: chargen BG 560x740 canvas, edge_top 1024: uMax 1280x960 0.546875->0.546875（s=1 陰性対照、上帯 diff>20 0/13640 max1）, 1920x1200 0.683594->0.546875（13.2%? 53.1% band diff 11535/21728）, 960x480 0.273438->0.546875（1581/3410）; vMax 0.722656 / 0.903320->0.722656 / 0.361328->0.722656; 内側最大差分 1。evidence docs/evidence/241/（raw は D:\\Oblivion_work\\evidence\\241\\raw、MANIFEST、allowlist 12 行 commit_added 743df919）。同時に #261 1b review 修正: bookFont canary を KingthingsRegular 比較へ戻し book menu ログに fontIndex 追加、closeBook() で bookMenuXml_.clear()。emulator after ログ fontIndex=1 wrap=510 page=510 source=book_menu.xml、paginate lines=3 pages=2 不変。host ALL GREEN /tmp/opencode/host_241_261.log:3217。実機・原典 wrap モード RE は未確認。"
     }
   ],
   "metadata": {
-    "totalEntries": 1196,
+    "totalEntries": 1197,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-01T08:21:41Z",
-    "entry_count": 1196,
-    "last_updated": "2027-01-01T08:21:41Z"
+    "lastUpdated": "2027-01-01T12:26:35Z",
+    "entry_count": 1197,
+    "last_updated": "2027-01-01T12:26:35Z"
   },
-  "last_updated": "2027-01-01T08:21:41Z"
+  "last_updated": "2027-01-01T12:26:35Z"
 }

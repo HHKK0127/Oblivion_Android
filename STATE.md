@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (64) — #241 D10 エッジ UV canvas 単位修正・#261 1b review 修正
+
+- **裁定**: `#004` Unit C の `solid=44*s` 化後も `drawGenericBackground` の length 軸 UV は `w_device/texW` のままで、canon の `width_canvas/filewidth` に対し `s` 倍ずれていた（v745a/v755）。`w/h` を `canvasScale` で canvas 単位へ戻してから `sliceAxisUV` に渡す。corner の `solidU`/`bottomV`/`rightU` と `solid` は不変。`#261` 1b は `bookFont` canary を `KingthingsRegular` 比較へ戻し、`book menu:` ログに `fontIndex` を追加、`closeBook()` で `bookMenuXml_` キャッシュをクリアしてゲームデータ差し替えを次回 open で反映。
+- **実装**: `743df919` `fix(ui,book): canvas-space edge UV and book menu cache/canary (#241, #261)`（`ui/ui_draw_helper.cpp`、`ui/ui_book_reader.cpp`、証跡 `docs/evidence/241/`、`docs/evidence/261/followup_2027-01-01.md` + log）。
+- **検証**: host real-data `HOST RUNNER: ALL GREEN`（`/tmp/opencode/host_241_261.log:3217`）。emulator-5554 before APK `dc63ab42…` / after `eb0e7b96…`、3 水準（1280x960 s=1.0 / 1920x1200 s=1.25 / 960x480 s=0.5）: uMax 0.546875（s=1 不変）/ 0.683594→0.546875 / 0.273438→0.546875、vMax 0.722656 / 0.903320→0.722656 / 0.361328→0.722656。上エッジ不透明帯の差分 >20 px: s=1 0/13,640（max 1）、1920 11,535/21,728、960 1,581/3,410。内側領域 max diff 1。`#261` after ログ `book menu: wrap=510 page=510 font=Kingthings Regular fontIndex=1 source=book_menu.xml`、paginate lines=3 pages=2 不変。raw は `D:\Oblivion_work\evidence\241\raw\`。verifier 初回は allowlist 未追加のみで REJECT → allowlist 12 行を同ブランチ次コミットで追加（content_guard 6492 paths / 537 rows OK）。
+- **未確認**: 実機 GPU/sampler、原典の wrap モード RE（port は `GL_CLAMP_TO_EDGE`）、ゲームデータディレクトリ差し替えの実機確認。
+- **次**: 本ブランチを master へ ff-merge し push/CI。その後 README 修正 PR（`docs/readme-accuracy`、local 5 commits 保留中）へ戻る。
+
 ## 2027-01-01 (63) — #261 1b wrapwidth/base font を book_menu.xml 評価器から供給
 
 - **裁定**: `#261` の残りは 1b のみ（1a / 1a-2 / `#261.008` scroll は landed、子 `#261.002.007` は実機待ち）。評価器の実値: `BookMenu.user0` は Scroll=1.0 / book=2.0（`0x59604d`/`0x5960a5`、v881）で両方 truthy → `book_menu.xml:15-19` の `onlyifnot` が accumulator を 0 にし `user4=510`。scroll の text tile は自式で `-20` → `490`。`user5=1` → Kingthings_Regular。XML 既定 `user0=0` なら 260+510=770（陰性対照）。v900 stage3 の「DATA bit0=0 で user4=260」は誤りで、正しくは 510（v900 note 5 / v1038）。
