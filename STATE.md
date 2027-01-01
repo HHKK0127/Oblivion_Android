@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-01 (61) — #004 Unit C generic 9-slice 枠厚 44×canvasScale
+
+- **裁定**: `#004` Unit C（v681/v723/v767）— `_border_thickness = 44` は 1280x960 canvas 単位なので device 厚 = `44 * canvasScale(W,H)`。`drawGenericBackground` は device px rect の外側に枠を描く契約で、shadow span（52/45, 51/45）も `solid` 比例。`ui_level_up_menu.cpp` の `kBorderSize` は別スコープ（解析どおり未変更）。
+- **実装**: `f604008` `fix(ui): scale generic 9-slice border by canvasScale (#004)`（`ui_draw_helper.cpp:487` の 1 行 + コメント 2 行）。
+- **検証**: emulator-5554（before APK md5 `506322475f742f48b19efaa3fd84c845` / after `ea70a5d276ee9aa0ff98c4890250e6d4`、x86_64 単一 ABI）。chargen 上端枠: 1920x1200 (s=1.25) before 44 → after 55 device（outer y 94→83、inner y=138 不変）、960x480 (s=0.5) before 44 → after 22（outer y 11→33、inner y=55 不変）。Options 1920 パネル左枠 (row y=600): inner x=840、border 開始 x=796 → 785（44→55）。証跡 `docs/evidence/004/`（README/MANIFEST/PNG 12）。host real-data `HOST RUNNER: ALL GREEN`（`/tmp/opencode/host_004.log:3217`）、precheck OK、verifier APPROVE。
+- **未確認**: 960x480 での Options 回帰は未撮影。`ui_level_up_menu.cpp:349-351` の事前 44 拡張は s≠1 で `44+44*s` になる（既存不整合・別スコープ）。実機未確認。
+- **次**: `#004` 残りは裁定待ち（kind 別既定色・ラベル色一元化・共有 UIButton 既定色）。`#278` の v1038 注記訂正・再撮へ。
+
 ## 2027-01-01 (60) — #288 S7 修飾 split/skip・#255 4-0/D5/D6
 
 - **裁定**: `#288` は v1046 §2.3（`54F5E0`/`55C900`）の Look 8/11・9/10 差分と HeadPitch/Roll/Yaw(14..16) skip を host 実装（外部アニメ重み供給は未実装のため見た目変化なし）。`#255` は v1044 により 4-0（race_name id10 は UP arm）、D5（race 名主語 + `Are you sure you want to be a/an <Race>?`）、D6（armed クリックで dispatch 前に `Player.name` 書込）を実装。D8-D11 は残り（D9/D10/D11 裁定待ち、D8 追加 RE）。
