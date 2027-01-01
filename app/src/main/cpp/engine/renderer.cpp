@@ -3116,7 +3116,12 @@ bool Renderer::initDeferredMapAndInventoryUi() {
         invPanel->setTextRenderer(textRenderer.get());
         // No setSize/setPosition: inventory_menu.xml lays the sheet out against
         // the full screen, so the panel derives its own scale and origin from the
-        // screen size it receives through onScreenResize().
+        // screen size it receives through onScreenResize(). This panel is built
+        // after the initial deferred layout resize, so registerComponent() does not
+        // deliver it; hand it the current screen size here (otherwise it keeps
+        // UIComponent's 1920x1080 default at every resolution).
+        invPanel->setScreenSize(static_cast<int>(screenWidth),
+                                static_cast<int>(screenHeight));
         invPanel->setVisible(false);
         uiSystem->registerComponent(invPanel, 15);
         uiInventoryPanel = invPanel.get();
