@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-31T18:38:50Z",
+  "lastUpdated": "2027-01-01T02:05:30Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17731,15 +17731,62 @@
         "emulator"
       ],
       "content": "2027-01-01 #255 4-0/D5/D6 land f24a4a9a（#364 v1044 準拠）。4-0: Renderer::onTouchEvent の DOWN で NAME_INPUT_ID(10) を widget 無しで press 記録、UP action==1 かつ nameRect 内で handleClick(10)（inactive tap=arm+clear、armed re-tap=disarm 保持）、CANCEL/外で clear。D5: handleDone の確認文を selectedRaceName 主語 + 実文字列「Are you sure you want to be a/an <Race>?」（冠詞は race 先頭 aeiouAEIOU）に変更。D6: RaceSexPanel::disarmNameForClick() に disarm+on_name_write_ を集約し handleClick/cycleRaceFromTap/stepToggleFromTap 全経路で dispatch 前に書込、Renderer::setChargenUi で Player.name 配線。host ALL GREEN（D5/D6 pin /tmp/opencode/host_255_remain3.log）、precheck OK、verifier 初回 REJECT（cycler 経路書込漏れ）→修正→APPROVE。emulator-5554: before APK 95a3db1c / after 28eea075（x86_64 単一 ABI）で confirm が「a Player?」→「Are you sure you want to be an Argonian?」、名前欄タップで IME 開 + Tester_ 入力（CharacterNameBridge: Character name input opened）、証跡 docs/evidence/255/。D8（追加RE）/D9・D10・D11（裁定待ち）は残り。"
+    },
+    {
+      "id": "opencode-004-bordercale-unitc-20270101",
+      "timestamp": "2027-01-01T02:05:30Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "004",
+        "ui_draw_helper",
+        "canvasScale",
+        "border",
+        "9slice",
+        "emulator",
+        "host-tests"
+      ],
+      "content": "2027-01-01 #004 Unit C land f604008: ui_draw_helper.cpp drawGenericBackground の solid = kGenericBorder * canvasScale(screenW, screenH)（_border_thickness=44 は 1280x960 canvas 単位、v681/v723/v767）。shadow span (52/45, 51/45) も solid 比例。emulator-5554 before APK 506322475f742f48b19efaa3fd84c845 / after ea70a5d276ee9aa0ff98c4890250e6d4: chargen 上端枠 1920x1200 s=1.25 44→55 device（outer y 94→83, inner y=138 不変）、960x480 s=0.5 44→22（outer 11→33, inner y=55 不変）。Options 1920 左枠 row600 inner x=840, border 796→785（44→55）。証跡 docs/evidence/004（commit eb6d1bf8, allowlist d670963b）。host real-data ALL GREEN (/tmp/opencode/host_004.log:3217)、precheck OK、verifier APPROVE。ui_level_up_menu の事前 44 拡張は別スコープ。残り 4 点（kind別既定色/ラベル色一元化/共有UIButton既定色/shadow span）は裁定待ち。"
+    },
+    {
+      "id": "opencode-278-v1038-textpage-note-recapture-20270101",
+      "timestamp": "2027-01-01T02:05:30Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "278",
+        "280",
+        "v1038",
+        "book",
+        "lineheight",
+        "textpage",
+        "probe",
+        "emulator"
+      ],
+      "content": "2027-01-01 #278 v1038 注記訂正 3081b2e5: tmp/re/v1038 §1-c/:55 と §5/:133 の [line+0x20] は TextPage+0x20 の誤記（旧文残置、§6 追記 + claim 追記、claims.jsonl 再生成 50824 records）。capstone probe D:\\re\\probe_278_textpage.py（出力 /tmp/opencode/probe_278_textpage.txt）: 0x577930 mov [edi+0x20],eax の edi は vtable 0xa68a60 TextPage（ctor 0x577a10 が [esi+0x20]=0x23 直後に 0x577840 呼出 0x577a83、0x577b40 も 0x577b85）、line+0x20 は 0x5778bf の push ebx=(n-1)*TextPage[+0x20]、0x576c4b..0x576c62 が [line+0x20]+[line+0x18] を z から減算、0x57793b..0x577946 はページ高さ判定。再撮 05c3dc28/b6015c47/d8440596（APK md5 25441335bbaa9ca73159dd9357d2e02c, emulator-5554 1920x1200）: 0x3AA3 アート下端 4 列 (400/600/800/1200) が before 90 と同値 169/171/174/161（陰性対照）。0x73A62 赤 D bbox x298..395 y372..447 不変、タイトル上端 203→197（予測 198.6）、Skyrim 上端 422→416（417.3）、u 上端 433→429（428.8）。証跡 docs/evidence/273/93_recapture_after_280.md。残: TextPage+0x20 の (n-1) 行高実装は裁定待ち、実機未確認。"
+    },
+    {
+      "id": "opencode-ci-wip-limit-unmerged-branch-gate-20270101",
+      "timestamp": "2027-01-01T02:05:30Z",
+      "priority": "high",
+      "category": "error-solution",
+      "tags": [
+        "ci",
+        "wip-limit",
+        "unmerged-branches",
+        "gate",
+        "merge"
+      ],
+      "content": "2027-01-01 罠: Android CI の WIP limit (unmerged branches) は active(<=7d) 未マージ branch が block-limit 10 を超えると fail する（stale >30d は active に数えない）。#255/#288 の push 53019325098 はコード系全 success でも他セッション由来 active 11 本で failure。解消: 人間承認を得て docs-only の origin/26-menu-vtable-labels（1 file docs/RE_EXE_REPORT.md）を f10189dc で merge commit し remote branch を削除（push 53040103441 / real-data 53040103306 success）。push 前に scripts/check_wip_limit.py 相当の active 数（origin 未マージ branch のうち最終 commit <=7d）を確認すること。merge/削除は人間承認が必要。"
     }
   ],
   "metadata": {
-    "totalEntries": 1192,
+    "totalEntries": 1195,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2026-12-31T18:38:50Z",
-    "entry_count": 1192,
-    "last_updated": "2026-12-31T18:38:50Z"
+    "lastUpdated": "2027-01-01T02:05:30Z",
+    "entry_count": 1195,
+    "last_updated": "2027-01-01T02:05:30Z"
   },
-  "last_updated": "2026-12-31T18:38:50Z"
+  "last_updated": "2027-01-01T02:05:30Z"
 }
