@@ -18,6 +18,18 @@ APKS = ("before", "after")
 RUNS = 3
 THRESHOLD = 20
 
+# Debug build HUD overlay actually drawn on top of the GL surface in these
+# captures: the Android debug toggle button (btn_debug_toggle, 36dp + margin
+# 10dp at top|start). wm density=240 (1dp=1.5px) puts its geometric rect at
+# device (15,15,69,69); the drawing measured from before_<WxH>_r1/screen.png
+# matches that (solid fill x[16,68), 1px semi-transparent AA ring at the
+# border). The full rect including the AA ring is excluded because the button
+# is alpha 0.7 and the ring blends the scene. The native DebugHUD text is not
+# drawn at the chargen-main stage, so this is the only overlay. Counting
+# domains subtract this rectangle so that total/changed/max/bbox share one
+# domain.
+HUD_RECT_DEVICE = (15, 15, 69, 69)
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -37,56 +49,58 @@ def load(path: Path) -> np.ndarray:
     return np.asarray(Image.open(path).convert("RGB"), dtype=np.int16)
 
 
+def hud_domain(xa: int, xb: int, ya: int, yb: int) -> np.ndarray:
+    """Boolean mask over device px [xa,xb)x[ya,yb): True outside HUD_RECT_DEVICE."""
+    xs = np.arange(xa, xb)[None, :]
+    ys = np.arange(ya, yb)[:, None]
+    hx0, hy0, hx1, hy1 = HUD_RECT_DEVICE
+    hud = (xs >= hx0) & (xs < hx1) & (ys >= hy0) & (ys < hy1)
+    return ~hud
+
+
 def diff_metrics(before: np.ndarray, after: np.ndarray, level: tuple[int, int]) -> dict:
     height, width = before.shape[:2]
     s = min(width / 1280.0, height / 960.0)
     diff = np.max(np.abs(before - after), axis=2)
 
-    def box(x0: float, y0: float, x1: float, y1: float, hud_guard: bool) -> np.ndarray:
+    def box(x0: float, y0: float, x1: float, y1: float) -> tuple[np.ndarray, np.ndarray, int, int]:
         xa, xb = max(0, int(round(x0 * s))), min(width, int(round(x1 * s)))
         ya, yb = max(0, int(round(y0 * s))), min(height, int(round(y1 * s)))
-        d = diff[ya:yb, xa:xb]
-        if hud_guard:
-            mask = np.ones_like(d, dtype=bool)
-            hx, hy = int(round(320 * s)), int(round(300 * s))
-            # global mask: exclude x<320s, y<300s
-            ys = np.arange(ya, yb)[:, None]
-            xs = np.arange(xa, xb)[None, :]
-            mask = ~((xs < hx) & (ys < hy))
-            d = np.where(mask, d, 0)
-            return d
-        return d
+        return diff[ya:yb, xa:xb], hud_domain(xa, xb, ya, yb), xa, ya
 
-    top = box(70, 66, 630, 110, True)
-    right = box(630, 110, 674, 850, True)
-    inner = box(74, 114, 626, 846, True)
-
-    def stats(region: np.ndarray) -> tuple[int, int, int]:
-        total = int(region.size)
-        changed = int((region > THRESHOLD).sum())
-        maxv = int(region.max()) if total else 0
+    def stats(region: np.ndarray, domain: np.ndarray) -> tuple[int, int, int]:
+        masked = np.where(domain, region, 0)
+        total = int(domain.sum())
+        changed = int((masked > THRESHOLD).sum())
+        maxv = int(masked.max()) if total else 0
         return changed, total, maxv
 
-    top_changed, top_total, top_max = stats(top)
-    right_changed, right_total, right_max = stats(right)
-    inner_changed, inner_total, inner_max = stats(inner)
-    ys, xs = np.where(top > THRESHOLD)
-    bbox = None
-    if len(xs):
-        xa, xb = int(round(70 * s)), int(round(630 * s))
-        ya, yb = int(round(66 * s)), int(round(110 * s))
-        bbox = (int(xs.min()) + xa, int(ys.min()) + ya, int(xs.max()) + xa, int(ys.max()) + ya)
+    def bbox(region: np.ndarray, domain: np.ndarray, xa: int, ya: int) -> tuple[int, int, int, int] | None:
+        masked = np.where(domain, region, 0)
+        ys, xs = np.where(masked > THRESHOLD)
+        if not len(xs):
+            return None
+        return (int(xs.min()) + xa, int(ys.min()) + ya, int(xs.max()) + xa + 1, int(ys.max()) + ya + 1)
+
+    top, top_dom, top_xa, top_ya = box(70, 66, 630, 110)
+    right, right_dom, right_xa, right_ya = box(630, 110, 674, 850)
+    inner, inner_dom, inner_xa, inner_ya = box(74, 114, 626, 846)
+
+    top_changed, top_total, top_max = stats(top, top_dom)
+    right_changed, right_total, right_max = stats(right, right_dom)
+    inner_changed, inner_total, inner_max = stats(inner, inner_dom)
     return {
         "top_changed": top_changed,
         "top_total": top_total,
         "top_max": top_max,
+        "top_bbox": bbox(top, top_dom, top_xa, top_ya),
         "right_changed": right_changed,
         "right_total": right_total,
         "right_max": right_max,
+        "right_bbox": bbox(right, right_dom, right_xa, right_ya),
         "inner_changed": inner_changed,
         "inner_total": inner_total,
         "inner_max": inner_max,
-        "top_bbox": bbox,
     }
 
 
