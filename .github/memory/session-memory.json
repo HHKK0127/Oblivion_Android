@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T12:23:15Z",
+  "lastUpdated": "2027-01-02T12:44:49Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17937,15 +17937,29 @@
         "v1.0"
       ],
       "content": "2027-01-02 #004 uMax 証跡の HUD 除外を実 bbox に置換し master 6fee6e87 へ push（branch 004-umax-evidence-fix、verifier APPROVE、CI Android 53295130652 / Real-data 53295130600 success）。前回の `x<320s かつ y<300s` の粗い箱は実 HUD よりはるかに大きく、上エッジ ROI の 44.6%（全水準）と内側 ROI の約 11.3%（1920 は 11.4%）を差分 0 にし、かつ total は ROI 全体のままで分母と分子が不一致だった。HUD の正体 = debug build の Android debug toggle ボタン btn_debug_toggle（36dp+margin10dp, top|start、density 240 で device 固定 rect x[15,69) y[15,69)、solid x[16,68) + 1px AA。native DebugHUD テキストは chargen-main では未描画）。measure_umax.py に HUD_RECT_DEVICE=(15,15,69,69) と hud_domain を追加し、各 ROI から実 bbox のみを除いたドメインで changed/total/max/bbox を同一化、right_bbox も追加。raw から再計算（再撮影なし）。新値: 上エッジ changed>20 1920 11,536→19,720（/39,200, bbox(90,83,787,136)）、960 1,581→2,353（/5,412, bbox(69,33,315,54)）、1280 0（/24,640）。右エッジ 27,602/27,601/27,603（/49,896）・3,573/3,590/3,583（/8,140）は不変（右 ROI は x≥630s>320s で旧箱の除外 0）。inner_total 960 101,016→100,632。上・右両エッジの期待 bbox を撮影前宣言。960 上エッジはボタンが帯 x[35,69) を覆うため下限値。check_evidence_env 明示パス OK / content_guard OK(6580/561) / precheck OK。"
+    },
+    {
+      "id": "opencode-wip-drain-merge7-close3-20270102",
+      "timestamp": "2027-01-02T12:44:49Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "wip",
+        "merge",
+        "canon",
+        "workflow-tools",
+        "re-probe-tool"
+      ],
+      "content": "2027-01-02 WIP 解消: active 12(>block10) で新規 branch 不可のため、CI 緑の未マージ branch を棚卸しし merge 7 / close 3。merge: workflow-tools(ci_watch/worktree_prepare)・re-probe-tool(scripts/re_probe.py)・227-tiletext-canon(v1047)・254-bhk-packed-collection(#254 canon)・284-esm-backlog(BACKLOG_INVENTORY)・364-race-name-canon(v1044)・365-facegen-residuals(v1046)。canon merge は git merge -X theirs で競合(値表行/docs/data/claims.jsonl)を解決し gen_data_tsv/gen_claims_jsonl/test_code_ref_audit --write-audit を再生成。罠: 364/365 branch は tsumugi hook が worktree の docs/todo.md を 5 行に潰した状態で commit 済みで、merge すると master の 781 行が潰れる。git restore --source=HEAD --staged --worktree docs/todo.md で除外必須。検証: gen --check / precheck / 4 tests ALL PASS、docs/data 11,629,925 bytes、claims.jsonl 50949 records。WIP active 12→3(262-inventory-wrap/evidence-268/state-355-invalid、close 候補)。master 7a5a78f6。"
     }
   ],
   "metadata": {
-    "totalEntries": 1205,
+    "totalEntries": 1206,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-02T12:23:15Z",
-    "entry_count": 1205,
-    "last_updated": "2027-01-02T12:23:15Z"
+    "lastUpdated": "2027-01-02T12:44:49Z",
+    "entry_count": 1206,
+    "last_updated": "2027-01-02T12:44:49Z"
   },
-  "last_updated": "2027-01-02T12:23:15Z"
+  "last_updated": "2027-01-02T12:44:49Z"
 }

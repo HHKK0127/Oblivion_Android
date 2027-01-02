@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-02 (73) — WIP 解消: canon/tooling 7 本を merge、active 12→3
+
+- **裁定**: WIP 上限（active 12 > block 10）で新規 branch が作れないため、CI 緑の未マージ branch を棚卸しし、merge 7 / close 3 と判定した。merge 対象は app コードを含まない（canon/tooling/docs）7 本: `workflow-tools`（ci_watch/worktree_prepare tooling 3 commits）、`re-probe-tool`（`scripts/re_probe.py` + test + run_host_tests 配線）、`227-tiletext-canon`（v1047）、`254-bhk-packed-collection`（#254 bhkPackedNiTriStripsShape canon）、`284-esm-backlog`（BACKLOG_INVENTORY + T1-T8 提案）、`364-race-name-canon`（v1044 race_name click edge/主語冠詞）、`365-facegen-residuals`（v1046 facegen residuals）。close 3 本は master が内容を包含: `262-inventory-wrap`（master が同修正＋テスト 83 行を保持、branch は旧）、`evidence-268`（master に #268 証跡 landed）、`state-355-invalid`（master に STATE(65) landed）。
+- **実装/反映**: master へ 8 commit（`59943bce` re-probe-tool / `494921d8` workflow-tools / `f2cbd75e` 227-tiletext-canon / `036cd03e` 254 / `6b3500f4` 284-esm-backlog / `7e634780` 364 / `37bb7b0b` 365 / `7a5a78f6` origin/master 取込）。canon merge は `git merge -X theirs` で競合（`tmp/re` 値表行・`docs/data/*`・`claims.jsonl`）を解決し、`gen_data_tsv` / `gen_claims_jsonl` / `test_code_ref_audit --write-audit` を再生成。`365`/`364` branch が tsumugi hook で壊した `docs/todo.md`（5 行）は `git restore --source=HEAD` で除外（master は 781 行を維持）。
+- **検証**: 各 merge で `gen_data_tsv --check` / `gen_claims_jsonl --check` / `precheck` OK、`test_data_tsv`・`test_gen_data_tsv`・`test_claims_jsonl`・`test_code_ref_audit` ALL PASS。`docs/data` 6 ファイル `11,629,925` bytes、`knowledge/re/claims.jsonl` records=50949、`v1003_code_ref_audit.tsv` 31895 行。**WIP: active 12 → 3**（`262-inventory-wrap` / `evidence-268` / `state-355-invalid`、いずれも close 候補）、warn/block とも解除。
+- **未確認**: master `7a5a78f6` の CI（実行中）。close 3 本の branch 削除は人間承認待ち（削除は承認対象）。
+- **次**: CI 緑を確認 → close 3 本の削除承認 → `t#368`+`t#369`（#230 verifier nit、1 branch）→ `chargen-hair` gate ログ追加＋`EMULATOR_RULES §1.1` 表更新（同一 commit）→ Hair PSS 計測。
+
 ## 2027-01-02 (72) — #004 uMax 証跡の HUD 除外を実 bbox に置換（分母/分子/最大の定義域を一致）
 
 - **裁定**: 前回 (71) の P1 対応は REJECT（`x<320s かつ y<300s` の粗い箱が実 HUD よりはるかに大きく、上エッジ ROI の 44.6%（全水準）と内側 ROI の約 11.3%（1920 は 11.4%）を差分 0 にし、かつ `total` は ROI 全体のままで分母と分子の定義域が不一致だった）。HUD の正体を確定: debug build の Android debug toggle ボタン `btn_debug_toggle`（36dp + margin 10dp, top|start、density 240 で device px 固定、実測 rect x[15,69) y[15,69)。solid 充填 x[16,68) と外周 1px の alpha 0.7 AA リング。native DebugHUD テキストは chargen-main では未描画）。各 ROI からこの実 bbox のみを除いたドメインで changed/total/max/bbox を同一にし、raw から再計算（再撮影なし）。上・右両エッジの期待 bbox を撮影前宣言として記述。右エッジ ROI は x≥630s>320s で旧箱の除外が 0（数値は新旧同一）。
