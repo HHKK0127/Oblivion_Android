@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T12:44:49Z",
+  "lastUpdated": "2027-01-02T15:05:33Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17951,15 +17951,32 @@
         "re-probe-tool"
       ],
       "content": "2027-01-02 WIP 解消: active 12(>block10) で新規 branch 不可のため、CI 緑の未マージ branch を棚卸しし merge 7 / close 3。merge: workflow-tools(ci_watch/worktree_prepare)・re-probe-tool(scripts/re_probe.py)・227-tiletext-canon(v1047)・254-bhk-packed-collection(#254 canon)・284-esm-backlog(BACKLOG_INVENTORY)・364-race-name-canon(v1044)・365-facegen-residuals(v1046)。canon merge は git merge -X theirs で競合(値表行/docs/data/claims.jsonl)を解決し gen_data_tsv/gen_claims_jsonl/test_code_ref_audit --write-audit を再生成。罠: 364/365 branch は tsumugi hook が worktree の docs/todo.md を 5 行に潰した状態で commit 済みで、merge すると master の 781 行が潰れる。git restore --source=HEAD --staged --worktree docs/todo.md で除外必須。検証: gen --check / precheck / 4 tests ALL PASS、docs/data 11,629,925 bytes、claims.jsonl 50949 records。WIP active 12→3(262-inventory-wrap/evidence-268/state-355-invalid、close 候補)。master 7a5a78f6。"
+    },
+    {
+      "id": "opencode-hud-field-split-gate-hardening-20270103",
+      "timestamp": "2027-01-02T15:05:33Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "evidence",
+        "emulator-rules",
+        "check_evidence_env",
+        "hud",
+        "ci",
+        "t370",
+        "004",
+        "241"
+      ],
+      "content": "2027-01-03 hud フィールド分割と証跡ゲート実効化を master ff1dfecf へ push（061f8ae9..ff1dfecf、verifier APPROVE、CI Android 53313584330 / Real-data 53313584336 success）。① rules §1.8/§9/§10 と checker の hud を hud(native): <off|on>（消せる native DebugHUD テキスト）と hud_overlay: <btn_debug_toggle の device rect と ROI 重なり>（非表示不可の Android debug ボタン、density 240 で x[15,69) y[15,69)）に分割。既存 6 証跡 README（004_umax/229/230/262/268/355_1）も 2 行化。② measure_umax.py に EXPECTED_HUD_OVERLAP（1280/1920 は 0、960 は top 748・inner 384）と重なり検出 SystemExit、README に s=1.0 非重複は 1 px 差（ROI 左端 70 vs ボタン右端 69）を明記。③ t#370: check_evidence_env.py に NON_CAPTURE_DIRS=('docs/evidence/esm_diff',) を追加し非 capture corpus を除外、SKIP 時に WARN 出力＋GITHUB_STEP_SUMMARY 追記、host tests ジョブ checkout に fetch-depth: 0（shallow clone で SKIP し CI が緑のまま §10 が効いていなかった）。テストに positive_non_capture_exempt / negative_adoption_missing_skip_warn を追加。④ #262 の 3 水準証跡は docs/evidence/262/ に既存（起票不要）。⑤ docs/evidence/241/README.md 先頭に ../004_umax への参照 1 行、241 を legacy.tsv に登録（pre-v1.0・capture header 無し）。⑥ branch close: local 262-inventory-wrap/state-355-invalid 削除、remote 004-umax-evidence-fix/227-residual-canon/262-inventory-wrap/284-t1-canon 削除（worktree 保持の local 4 本は据え置き）。検証: check_evidence_env OK 62 / test ALL PASS / content_guard OK 6580 561 / precheck OK。verifier nit: 230/MANIFEST.tsv の非 README 8 行が origin/master から既に stale。"
     }
   ],
   "metadata": {
-    "totalEntries": 1206,
+    "totalEntries": 1207,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-02T12:44:49Z",
-    "entry_count": 1206,
-    "last_updated": "2027-01-02T12:44:49Z"
+    "lastUpdated": "2027-01-02T15:05:33Z",
+    "entry_count": 1207,
+    "last_updated": "2027-01-02T15:05:33Z"
   },
-  "last_updated": "2027-01-02T12:44:49Z"
+  "last_updated": "2027-01-02T15:05:33Z"
 }
