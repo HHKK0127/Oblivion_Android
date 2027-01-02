@@ -175,7 +175,7 @@ claims:
   - {target: -, status: hypothesis, text: "- V1: `E8→0x4040E0` 637 = 静的 635 + 動的 2 ✓"}
   - {target: -, status: hypothesis, text: "- V2: 動的ノード 2 = once-guard 2 件（float 0xB35260 bit1 / int 0xB3526C bit0）✓"}
   - {target: -, status: hypothesis, text: "- V8: `0x114 = 4 + 0x104 + 4 + 4 + 4`（オブジェクトレイアウトと RTTI 帰属が整合）✓"}
-値表: claims.tsv#7058-7224, targets.tsv
+値表: claims.tsv#7067-7233, targets.tsv
 
 # V130: INI 設定系の残点束（type c/h/a・lpDefault・動的ノード・0xB07AD8・path 衝突・s60 照合）
 

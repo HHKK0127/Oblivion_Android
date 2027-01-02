@@ -141,7 +141,7 @@ claims:
   - {target: -, status: hypothesis, text: "移植では opcode テーブルの `+0x18` を「単一の絶対ハンドラ配列」として実装しないこと。band1（イベント idx、opid≤0x1E）のみテーブル idx 直接参照、band2/band3 は「opid→エントリ先頭解決（FCA30 相当: 0x100..0x182→base+31*0x28、0x1000..0x1170→base+163*0x28）→ 相対 impl 参照」という **2 経路の非対称**を再現する必要がある。AdvancePCSkill/ModPCSkill は同一関数へのエイリアス2登録、OutputMemContexts/ResetMemContexts は MEM_DEBUG 未実装スタブの二重登録として移植すれば挙動差は生じない（rmc の argdesc=NULL は FAE80 早期リターンを誘発するが合流後の観測は同一）。本体は実装しない（分析専任）。"}
   - {target: -, status: hypothesis, text: "- `python \"%TEMP%\\opencode\\probe_harness.py\" selftest` → **4/4 PASS**（bytes@0x504050 / bytes@0x4FB580 / string@0xA7035C / opid0x0015 impl）— 再試行セッション冒頭と本項実行時の 2 回で一致。"}
   - {target: -, status: hypothesis, text: "- 独立再検証: `v131_10_verify.py` → **37/37 PASS**（7.1）。内部整合: opid→idx 10/10、ディスパッチ列 6/6、アンカー 3/3、呼出し数 4/4（うち GT 一致 2 件 = 0x446CB0=347 / FCA30=3）。"}
-値表: claims.tsv#7225-7357, targets.tsv
+値表: claims.tsv#7234-7366, targets.tsv
 
 # V131: +0x18 ハンドラの band2/band3 実行時到達経路と共有 impl 意味論
 

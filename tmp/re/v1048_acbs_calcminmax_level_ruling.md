@@ -13,7 +13,7 @@ claims:
   - {target: 0x467807, status: confirmed, text: "FUN_004677f0 の PC Level Offset 加算元は Player vt+0x170 (v448: [vt+0x170]=0x4D9B40 = mov eax,[ecx+0x1C]; ret) の返り値 +0x32 s16 (= +0x24 + 0xE, TESActorBaseData の level)。レベルアップ FUN_0066c3e0 は 0x66c45e-0x66c47b で FUN_005e02e0 (vt+0x170 経由の base 取得) の返り値 +0x24 を FUN_004677f0 で読んで +1 し FUN_00467270 で word[+0xE] へ書き戻す。`[確定(命令)]`"}
   - {target: 0x5e1fd0, status: confirmed, text: "Actor レベル取得は 0x5e1fd0 (vt+0x170 で base を取り +0x24 を FUN_004677f0 へ jmp)。CREA のレベル依存 stat virtual 群 (0x51c980 等) は ACBS flags bit7 を gate に FUN_004677f0 の結果を stat へ反映し、NPC 自動計算 FUN_005222d0 も先頭で FUN_004677f0 を呼ぶ。calcMin/calcMax はレベル取得の段階で既に適用される。`[確定(命令)]`"}
   - {target: 0x4677f0, status: confirmed, text: "現行 resolveNpcLevel (npc_manager.cpp:207-214) は level<0 のときだけ playerLevel を加算し (playerLevel==0 は 1 に clamp)、ACBS flags bit7 を見ず calcMin/calcMax を一切適用しない。直接配置 renderer.cpp:4885 (createTestScenario) と :8224 (ensureInteriorActorsPlaced) は createNPCFromESM に playerLevel を渡さず既定 0。calcMin/calcMax の本番 consumer は 0 件 (esm_reader とテスト pin のみ)。`[確定(コード)]`"}
-値表: claims.tsv#5909-5913, targets.tsv
+値表: claims.tsv#5918-5922, targets.tsv
 
 # v1048 — #284/T1 ACBS calcMin/calcMax と PC Level Offset のレベル解決規則
 

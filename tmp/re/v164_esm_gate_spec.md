@@ -83,7 +83,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 2 | capstone 全文走査（`.text` raw `0x400` / size `0x626E00`） | 命令数 **2,258,215**（GT §4 と一致） |"}
   - {target: -, status: hypothesis, text: "| 3 | `call` 先カウント vs `cache/call_targets.json` | `0x56A3B0`=1 / `0x56A9C0`=1 / `0x450C20`=239 / `0x56AC50`=3 → **4/4 一致** |"}
   - {target: -, status: hypothesis, text: "| 5 | `FUN_0056A9C0` 本体の正規化パターン | `&0x1f\\|0x80` / `&0x1f\\|0x20` / `&0x1f` / `*(short*)(p+8)=X` / `param_2-0x1000<0x171` / `0x170<param_2` → **6/6 実在** |"}
-値表: claims.tsv#10233-10307, targets.tsv
+値表: claims.tsv#10242-10316, targets.tsv
 
 # V164: ESM 接点の事前整備 — 解禁時走査仕様（TODO serial 154 / V154・低）
 

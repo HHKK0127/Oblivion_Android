@@ -116,7 +116,7 @@ claims:
   - {target: -, status: hypothesis, text: "| TESForm vtable `+0x08/+0x0C/+0xB4/+0xB8` | v121_step2 | **一致**（`0x46B800/0x46B870/0x46B7A0/0x46B7D0`） |"}
   - {target: -, status: hypothesis, text: "| formID=+0xC | — | **4 系統の独立証拠**（桁抽出/アロケータ/逆経路/文字列）で一致 |"}
   - {target: -, status: hypothesis, text: "| 2026-10-28 | V163: slot 残点6件を確定 — `+8`=**フォーム属性同期ヘルパ CopyFormAttrs**（`0x46B800`、同ブロックに copy/compare 警告 `+0xB4/+0xB8`・`IsDifferent` `+0xC`）/ **GetFormID=仮想関数なし＝`TESForm+0xC` 直接アクセス**（4候補否定: `0x88D370`=[obj+0x1EC]・`0x943410`=TESEnchantableForm+0x10・`0x4133D1`=ガード付きgetter・`0x5204C9`=別物、文字列化=未登録 `0x47E190`）/ `+0x2D0`=**アイテム使用系アクション起動**（arg=TESBoundObject 系・event mask4・`+0x628` 保持）/ `+0x36C`=**状態バイト確定**（ゲート{0,4,9}=書込値に実在 `FUN_00654f10`）/ `+0xF8`=**EDL extra 0x14 の位置+回転保存**（`+0xF0/+0xF4` 三兄弟）・`+0x188`=REFR 系クラス述語 vs Process 系時間積算・`+0x2E4`=process `+0x11D` 隣接 `+0x11C` 状態取得＋Actor 版 float 更新。出典 `tmp/re/v163_gt_slot_semantics.md` |"}
-値表: claims.tsv#10125-10232, targets.tsv
+値表: claims.tsv#10134-10241, targets.tsv
 
 # V163: GT slot 語義の残点 6 件 — 訂正前→訂正後ドラフト（分析成果物・編集なし）
 

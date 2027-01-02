@@ -53,7 +53,7 @@ claims:
   - {target: -, status: hypothesis, text: "`v280_spot.py`: begin/end imm32・ループ `call eax`・関数フレーム境界・`0xA10EB0` の `call 0x7B7250` を全一致確認。"}
   - {target: -, status: hypothesis, text: "- `0x981C6B` の第1引数（ebx）の意味、`[0xAA3E84]` callback（ループ後 `cmp dword [0xAA3E84],0` 帯）、`[0xBABC18]` の正体（v093 残点2）— 依頼の範囲外。"}
   - {target: -, status: hypothesis, text: "| `%TEMP%\\opencode\\v280_spot.py` | 走査ループ/関数境界/0xA10EB0 のバイト確認（本日新規） |"}
-値表: claims.tsv#49819-49861, targets.tsv
+値表: claims.tsv#49828-49870, targets.tsv
 
 # v960_crt_init_table_walker.md — 依頼3: CRT 初期化テーブル 0xA2ED04..0xA2F1B0（299 エントリ）の走査側特定（v093-bundle 2026-11-05）
 

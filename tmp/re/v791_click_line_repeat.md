@@ -75,7 +75,7 @@ claims:
   - {target: -, status: hypothesis, text: "- メニュー cmd テーブル（`vtable+0xC` / `+0x10`）の各 id ハンドラ一覧（本便は dispatch site を 2 本確認。ハンドラ表そのものは未列挙）。"}
   - {target: -, status: hypothesis, text: "- `0x5898F0` の戻り `ebp` のクラス名。"}
   - {target: -, status: hypothesis, text: "- ユーザー指示 2026-12-09（v790 の残り census 盲点）。XML = `menus/` 実測、C++ = `/tmp/opencode/objdump_text.txt` 実読（`0x588BD0`/`0x58B220`/`0x57FC27`/`0x57FBF1`/`0x58A6F0-0x58A960`/`0x58A9EA`）。`app/` 非接触・読み取り専用。"}
-値表: claims.tsv#43574-43640, targets.tsv
+値表: claims.tsv#43583-43649, targets.tsv
 
 # v791 — 残る census 盲点の分類（click / repeat / line / returnvalue）
 

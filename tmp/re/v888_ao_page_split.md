@@ -249,7 +249,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `0x5779BC`〜`0x5779C6` のフォント別カウンタ（`page+0x24+font*4`）が何を数えるか（文字数か行数か）は未確定。"}
   - {target: -, status: hypothesis, text: "3. `0xB12E08` の書き手（フォント読込側）を `0x57xxxx` 帯で追い、`{35,35,30,60,60}` が"}
   - {target: -, status: hypothesis, text: "4. port 側は §判定の port 規則をそのまま入れ、`<hr>` の分岐（`cap != 0x7fffffff`）と"}
-値表: claims.tsv#45456-45696, targets.tsv
+値表: claims.tsv#45465-45705, targets.tsv
 
 # v888 AO — ページ分割の契機と高さの積算（book pilot / TileText HTML ページング）
 

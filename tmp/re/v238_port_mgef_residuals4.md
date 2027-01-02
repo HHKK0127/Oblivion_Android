@@ -73,7 +73,7 @@ claims:
   - {target: -, status: hypothesis, text: "| N-20 | v237 §3-2 の「0x9FEC80/CA0/CC0 = NiTMap 系メンバ3個」記述と本タスク実測（2-dword ペア書換）の差異: v237 本文は無編集のままとし、以後の参照では本タスク §2-2 を正とする（訂正ドラフト提示済み・適用は [PORT] 要承認） | 低 |"}
   - {target: -, status: hypothesis, text: "（N-15/N-16/N-17 の扱い: **N-15 は §1 で解明（slot9=Save・pointer7 二重表示と常時 NULL・slot46 型確証・FUN_00512540 棄却。残余は N-18/N-19）／N-16 は §2 で解明（NiPSys 登録フック・0xB3C0BB は無害トークン）／N-17 は §3 で最終裁定成立（bookkeeping 確定・盲経路4系統ゼロ）。**）"}
   - {target: -, status: hypothesis, text: "- **EXE**: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（PE 手動解析: ImageBase 0x400000。.text VA 0x401000 raw 0x400 / .rdata VA 0xA28000 raw 0x627200 / .data VA 0xB02000 raw 0x700C00 rawsize 0x30C00（超えは BSS）／.tls 0xBAC000・.rsrc 0xBAD000・.bind 0xBAF000）。capstone 5.0.7（skipdata＋detail・operand access 利用）。"}
-値表: claims.tsv#16083-16147, targets.tsv
+値表: claims.tsv#16092-16156, targets.tsv
 
 # v238_port_mgef_residuals4.md — 移植 MGEF/設定 残点第4束（3件）
 

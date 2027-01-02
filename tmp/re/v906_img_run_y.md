@@ -222,7 +222,7 @@ claims:
   - {target: -, status: hypothesis, text: "- menu `<image>`（紙）の実装関数そのもの（`0x575000` を通らないことは確定、実体は未特定）。"}
   - {target: -, status: hypothesis, text: "2. 要素の配置（テキスト塊の原点が上端か下端か）を 1 点読む（`0x5928a4` の前後と"}
   - {target: -, status: hypothesis, text: "`vtable+0x84` の実装）。1 行画像の本の見え方がこれで決まる。"}
-値表: claims.tsv#46009-46222, targets.tsv
+値表: claims.tsv#46018-46231, targets.tsv
 
 # v906 — book `<IMG>` の y は上端か、高さを引くか（RE L2 裁定）
 

@@ -93,7 +93,7 @@ claims:
   - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata＋detail）。本タスクの再逆アセンブル/走査: .text 線形走査 225.8 万命令×2 回（tail/head 共起・indirect dispatch・imm/mem 絶対参照）／0x415800・0x415BC0・0x416000 仮想関数本体／0x9FE700–0x9FEE80 初期化帯（スチューブ全23＋member 初期化3＋サンク）／0x68EAB0–0x68EB60 ディスパッチ／0x68DA10・0x68DA30・0x4040E0・0x49F450/460/470/480・0x401000–0x401060 サンク／0x981C40–0x981D80 CRT 走査機／0x682590・0x6833F0・0xA25E10・0xA25F50 ウィンドウ／.rdata 0xA28000–0xA2B800 dword ダンプ（初期化テーブル特定）。"}
   - {target: -, status: hypothesis, text: "- **セッション記録（読取のみ）**: `C:\\Users\\hiroki.kogarumai\\.copilot\\session-state\\9427ac74-...\\events.jsonl`（save-memory payload 抽出。timestamp 1793535138128 = 2026-11-01 21:12:18 JST）。"}
   - {target: -, status: hypothesis, text: "- **ESM 本体: 未アクセス**（再スキャン禁止を遵守）。web 資料: 未取得（+0x90/+0x94 の語義は推定のまま・確度中と明記）。"}
-値表: claims.tsv#15998-16082, targets.tsv
+値表: claims.tsv#16007-16091, targets.tsv
 
 # v237_port_mgef_settings_residuals3.md — 移植 MGEF/設定 残点第3束（6件）
 

@@ -198,7 +198,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 実測: ExtraAction `vt 0xA357F4` → `col 0xAB4FE8` → `td 0xB03E58` → `.?AVExtraAction@@`、ExtraScript `vt 0xA35884` → `col 0xAB5378` → `td 0xB03BB8` → `.?AVExtraScript@@`（**vtable_index #650/#711 の col/td 列と 2/2 一致**）。"}
   - {target: -, status: hypothesis, text: "- 罠: `dword[vt+4]` は **COL ではなく slot1 impl**（0x428F60 / 0x41DF70）→ `vt+4` を COL とみなす読み方は**誤り**（本セッションで一度踏んだ）。"}
   - {target: -, status: hypothesis, text: "- 本追記で新規に引用した地址: `vt-4`/`col+12`/`td+8` の3式と `0x428F60`/`0x41DF70`（slot1 impl）、いずれも生バイト逆読で確認。"}
-値表: claims.tsv#9260-9449, targets.tsv
+値表: claims.tsv#9269-9458, targets.tsv
 
 # V158: CC/slot ⇔ opcode 書手の双方向マップ＋残点束 8 件の裁定
 

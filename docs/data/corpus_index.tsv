@@ -95,6 +95,7 @@ v1040	tmp/re/v1040_mgef_assoc_flags.md	確定	v1040 — #282 MGEF DATA+8 (Assoc 
 v1041	tmp/re/v1041_empty_spell_list_string.md	確定	v1041 — #263 空の呪文リスト（MagicMenu 0 件）に原作文言は無い	none		2026-12-24
 v1042	tmp/re/v1042_settings_copy_null_ruling.md	確定	v1042 — #42 Settings/Controls 文字列コピー null 経路（0x57C240 は [0x0] 読み、0x59BE50 は別関数で安全）	none		2026-12-24
 v1043	tmp/re/v1043_combat_magic_formula_audit.md	確定	v1043 — #245 戦闘・魔法・アーマー・疲労の計算式突合（UESP 一次資料 × EXE 実装 × ESM 実値）	none		2026-12-25
+v1047	tmp/re/v1047_tiletext_menu_residuals.md	確定	v1047 — #227 TileText 経路の静的確定（送り幅 3 項/2 項・justify・font 解決）と残点・#137 非再現の範囲	none		2026-12-29
 v1048	tmp/re/v1048_acbs_calcminmax_level_ruling.md	確定	v1048 — #284/T1 ACBS calcMin/calcMax と PC Level Offset のレベル解決規則（FUN_004677f0）	none		2026-12-30
 v1049	tmp/re/v1049_tiletext_residuals_r1_r10.md	確定	v1049 — #227 TileText 残点 R1〜R8・R10 の追加確定（font未設定OOB・送り式・fontフラグwriter・色式・clicked訂正）	none		2026-12-30
 v1050	tmp/re/v1050_tiletext_pagecount_wrap_ui_input.md	確定	v1050 — #227 TileText 残点追加確定（pagecount 転記・WrapParams+0x18・0x57D7A0 単位・id90 遷移・XInput・UI 投影）	none		2026-12-31

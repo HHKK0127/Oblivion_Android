@@ -16,7 +16,7 @@ claims:
   - {target: 0x590420, status: confirmed, text: "0x590420 (XML メニュー生成) は代表 call site (0x57D9E1、0x581E74、0x59387E、0x5953B6、0x596301、0x5965E6 等) で ecx=[MenuManager+0x68] (Menus Root) を親に取り、0x58DBD0→0x590330→tile の vtable slot1 0x58DA00→0x58D1C0→0x6AA320 で親の子リストへ root タイルを接続する。RaceSexMenu 等も同経路のため専用描画順分岐は 0x57F170/0x58FBA0/0x5903E0 に無い。`[確定(命令)]`"}
   - {target: 0x57e7c0, status: confirmed, text: "0x57E7C0 は投影行列ビルダではない。Cursor タイルの NiNode +0x54/+0x58/+0x5C (x/y/z) を仮想解像度と実解像度でクランプし +0x54/+0x5C へ戻し (0x57E956..0x57E95B)、+0x58 に GetFloat(0xFAB)*-0.008 を入れ (0x57E8C3)、MenuManager +0x20..+0x34 にスカラ 6 個を保存して (0x57E982..0x57E988、0x57E9C4/9D2/EA03)、0x57EA14 で Cursor node に 0x707370 を呼ぶだけ。camera/レンダラ投影行列の設定は無い。v596 §2.4/V-596-3 の直交投影 ±仮想/2 はこの関数の誤読。`[確定(命令)]`"}
   - {target: 0x411160, status: confirmed, text: "Interface 2D シーン 'Menu' (0x405B80、scene+0xE8=1) の camera は 0x4114E0→0x70D590 で生成され、0x411160(75.0,1) で frustum を設定する。half-FOV=75°*π/180*0.5、tan(37.5°)=0.7673 を 0x983AF0 で計算し、scene+0xE8=1 分岐は左右 ±tan、上下 ±tan*(H/W)。0x70C190 が camera+0xFC(near)=10.0 (_DAT_00b03134)、camera+0x100(far)=20480.0 (_DAT_00a31bac; 0x410EE0 は scene+0xE8!=0 で同値返却)、camera+0x104(flag)=0 (0x70DE60(0))、camera+0x10C=2048.0、camera+0x120=1.0 を保存する。scene+0xE8=0 の 3DMenu は 0.75/aspect 系分岐で far は可変。最終 projection matrix 式と clip z は未確定。`[確定(命令)]`"}
-値表: claims.tsv#5955-5962, targets.tsv
+値表: claims.tsv#5964-5971, targets.tsv
 
 # v1054 — #227 UI 描画順・movie overlay Z ステート・Interface 2D camera near/far
 
