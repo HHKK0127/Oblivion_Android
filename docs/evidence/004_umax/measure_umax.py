@@ -30,6 +30,24 @@ THRESHOLD = 20
 # domain.
 HUD_RECT_DEVICE = (15, 15, 69, 69)
 
+# Fixed HUD∩ROI overlap in device px, keyed by (level, roi). The counting
+# domain is the ROI minus this overlap, so any change to the debug button rect
+# or to an ROI must update this table and results.tsv. The assert in
+# diff_metrics fails loudly otherwise, so an accidental overlap cannot quietly
+# shrink the domain. Note the s=1.0 non-overlap is only 1 px wide (ROI left 70
+# vs button right 69), so a small density/margin change re-introduces it.
+EXPECTED_HUD_OVERLAP = {
+    ("1280x960", "top"): 0,
+    ("1280x960", "right"): 0,
+    ("1280x960", "inner"): 0,
+    ("1920x1200", "top"): 0,
+    ("1920x1200", "right"): 0,
+    ("1920x1200", "inner"): 0,
+    ("960x480", "top"): 748,
+    ("960x480", "right"): 0,
+    ("960x480", "inner"): 384,
+}
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -85,6 +103,17 @@ def diff_metrics(before: np.ndarray, after: np.ndarray, level: tuple[int, int]) 
     top, top_dom, top_xa, top_ya = box(70, 66, 630, 110)
     right, right_dom, right_xa, right_ya = box(630, 110, 674, 850)
     inner, inner_dom, inner_xa, inner_ya = box(74, 114, 626, 846)
+
+    # total = ROI area - HUD overlap; assert the overlap matches the fixed table.
+    key = f"{width}x{height}"
+    for name, dom in (("top", top_dom), ("right", right_dom), ("inner", inner_dom)):
+        overlap = dom.size - int(dom.sum())
+        expected = EXPECTED_HUD_OVERLAP[(key, name)]
+        if overlap != expected:
+            raise SystemExit(
+                f"HUD overlap changed for {key}/{name}: {overlap} != {expected}. "
+                "Update EXPECTED_HUD_OVERLAP and results.tsv (button rect or ROI changed)."
+            )
 
     top_changed, top_total, top_max = stats(top, top_dom)
     right_changed, right_total, right_max = stats(right, right_dom)

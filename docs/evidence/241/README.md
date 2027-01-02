@@ -1,5 +1,7 @@
 # #241 D10 × #004 Unit C — 9-slice エッジ UV を canvas 単位へ修正
 
+> 本値は n=1 かつ独自 ROI。n=3・実 bbox 除外の権威値は [docs/evidence/004_umax/README.md](../004_umax/README.md)（上エッジ changed>20 は 1920 19,720 / 960 2,353）。
+
 ```
 主張: 9-slice の length 軸 UV（uMax/vMax）が device px / texW になっていたため
       canvas 単位（w/s / texW）へ直すと、s=1.25 で uMax 0.683594→0.546875、

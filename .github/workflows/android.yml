@@ -139,6 +139,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # check_evidence_env.py diffs docs/evidence/ against the adoption
+          # commit pinned in EMULATOR_RULES.md. A shallow clone cannot resolve
+          # that commit, so the gate silently SKIPs; fetch full history.
+          fetch-depth: 0
 
       # assets/esm_reader.cpp and assets/bsa_reader.cpp include <zlib.h> and link
       # with -lz, so the dev headers must be present. Installing an already

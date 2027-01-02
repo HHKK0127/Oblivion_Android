@@ -19,7 +19,8 @@ avd_config_version: 0
 launch_args: 通常 run（before_noaudio_r1..3 / after_noaudio_r1..3）= `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save`、audio-enabled run（after_audio_r1）= `-no-window -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save`（`-no-audio` なし） / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: wm size=1920x1200 native（override なし、各 run env.txt [wm_size]） / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races` → chargen:`Game started! Opening character creation` → book 表示:`UIComponent: paginate:`（book 画面用の独自 gate。各 run logcat.txt に記録）
-hud: on (debug build 既定、判定は logcat のみで画面 HUD 領域は対象外)
+hud(native): on（判定は logcat のみで画面 HUD 領域は対象外）
+hud_overlay: btn_debug_toggle の device rect x[15,69) y[15,69)（固定 device px、非表示不可）。本証跡に画面 ROI は無い。
 stage: hud（startGame 後、Debug Console で `readbook 0x0008209A` を実行して book を表示）
 scale_level: 1920x1200（s=1.25, native）
 省略軸: scale_level（音声ロジックのみの変更で解像度・スケール非依存のため撮影前に宣言） / stage（book 画面に固定）

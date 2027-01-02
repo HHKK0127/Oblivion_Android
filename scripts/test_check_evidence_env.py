@@ -51,7 +51,8 @@ def readme_text(
         "launch_args": "-no-window -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save / avd_launch_mismatch: no",
         "screen": "wm size=1280x960 / density=240 / rotation=0 / insets=insets.txt / native=1920x1200",
         "起動条件": "cold boot / sys.boot_completed=1 / readiness gate=Found 15 races",
-        "hud": "on (debug build default; ROI 外)",
+        "hud(native)": "off",
+        "hud_overlay": "btn_debug_toggle x[15,69) y[15,69); ROI と重ならない",
         "stage": "title",
         "scale_level": "1.0",
         "省略軸": "なし",
@@ -165,6 +166,17 @@ def main() -> int:
         ok = r.returncode == 0 and "OK:" in r.stdout
         fails = check("positive_compliant", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails)
 
+        # Non-capture corpus under docs/evidence/ is exempt from the header check.
+        esm_dir = root / "docs" / "evidence" / "esm_diff"
+        esm_dir.mkdir(parents=True, exist_ok=True)
+        (esm_dir / "ACBS_CROSSTAB.md").write_text("corpus\n", encoding="utf-8")
+        r = run_cli(root)
+        ok = r.returncode == 0 and "OK:" in r.stdout and "esm_diff" not in r.stdout
+        fails = check(
+            "positive_non_capture_exempt", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails
+        )
+        (esm_dir / "ACBS_CROSSTAB.md").unlink()
+
         readme = evidence / "README.md"
         original = readme.read_text(encoding="utf-8")
 
@@ -181,11 +193,21 @@ def main() -> int:
         )
 
         readme.write_text(
-            "\n".join(line for line in original.splitlines() if not line.startswith("hud:")) + "\n",
+            "\n".join(
+                line
+                for line in original.splitlines()
+                if not line.startswith("hud(native):") and not line.startswith("hud_overlay:")
+            )
+            + "\n",
             encoding="utf-8",
         )
         r = run_cli(root)
-        ok = r.returncode == 2 and "hud" in r.stdout and "ヘッダ項目不足" in r.stdout
+        ok = (
+            r.returncode == 2
+            and "hud(native)" in r.stdout
+            and "hud_overlay" in r.stdout
+            and "ヘッダ項目不足" in r.stdout
+        )
         fails = check("negative_hud_missing", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails)
 
         readme.write_text(
@@ -265,6 +287,18 @@ def main() -> int:
         r = run_cli(root)
         ok = r.returncode == 2 and "docs/evidence/legacy" in r.stdout
         fails = check("legacy_new_file_checked", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails)
+
+        # Missing adoption commit -> SKIP must be a visible WARN, not silent.
+        rules.write_text(
+            "- version: 1.0\n- 適用開始日: 2027-01-01\n"
+            "- adoption_commit: 0000000000000000000000000000000000000000\n",
+            encoding="utf-8",
+        )
+        r = run_cli(root)
+        ok = r.returncode == 0 and "WARN" in r.stdout and "SKIP" in r.stdout
+        fails = check(
+            "negative_adoption_missing_skip_warn", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails
+        )
 
     print("EVIDENCE ENV CONTROLS:", "ALL PASS" if fails == 0 else f"{fails} FAIL")
     return 1 if fails else 0

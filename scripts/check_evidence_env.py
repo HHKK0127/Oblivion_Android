@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -22,6 +23,10 @@ RULES_REL = "docs/evidence/_env/EMULATOR_RULES.md"
 AVD_REL = "docs/evidence/_env/avd_config.ini"
 AVD_HISTORY_REL = "docs/evidence/_env/avd_config_history.tsv"
 LEGACY_REL = "docs/evidence/_env/legacy.tsv"
+# Non-capture evidence corpora under docs/evidence/ that are not emulator
+# captures and therefore have no capture README (no APK/AVD/hud header). They
+# are excluded from the v1.0 header check.
+NON_CAPTURE_DIRS = ("docs/evidence/esm_diff",)
 REQUIRED_HEADER = (
     "主張",
     "変更",
@@ -34,7 +39,8 @@ REQUIRED_HEADER = (
     "launch_args",
     "screen",
     "起動条件",
-    "hud",
+    "hud(native)",
+    "hud_overlay",
     "stage",
     "scale_level",
     "省略軸",
@@ -247,9 +253,10 @@ def check_directory(
         errors.append(f"{rel_dir}/README.md: avd_config_sha256 がありません")
     elif match and expected_avd_sha and match.group(1).lower() != expected_avd_sha:
         errors.append(f"{rel_dir}/README.md: avd_config_sha256 不一致")
-    hud = fields.get("hud")
-    if hud is not None and not hud.strip():
-        errors.append(f"{rel_dir}/README.md: hud 行が空")
+    for hud_key in ("hud(native)", "hud_overlay"):
+        hud = fields.get(hud_key)
+        if hud is not None and not hud.strip():
+            errors.append(f"{rel_dir}/README.md: {hud_key} 行が空")
     measure = fields.get("測定量")
     if measure is not None and not measure.strip():
         warnings.append(f"{rel_dir}/README.md: 測定量 行が空")
@@ -303,8 +310,13 @@ def run_check(
         return 2, [str(exc)], [], None
     targets, skip_reason = collect_targets(root, adoption, explicit_paths)
     if skip_reason:
-        print(f"SKIP: {skip_reason}")
-        return 0, [], [], skip_reason
+        message = f"check_evidence_env SKIP: {skip_reason}"
+        print(f"WARN: {message}")
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as handle:
+                handle.write(f"- WARN: {message}\n")
+        return 0, [], [message], skip_reason
     try:
         avd_history = load_avd_history(root, root / AVD_REL)
     except CheckError as exc:
@@ -315,6 +327,7 @@ def run_check(
         for p in targets
         if p.startswith("docs/evidence/")
         and not p.startswith("docs/evidence/_env/")
+        and not any(p == d or p.startswith(d + "/") for d in NON_CAPTURE_DIRS)
         and not legacy_matches(root, p, legacy, adoption)
         and (root / p).is_file()
     ]

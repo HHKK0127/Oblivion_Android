@@ -21,7 +21,8 @@ avd_config_version: 0
 launch_args: `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save` / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: 3 水準（wm size override）: 1280x960 (s=1.0) / 1920x1200 (s=1.25, native と同値) / 960x480 (s=0.5) / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200。撮影後 `wm size reset` / `wm density reset` で Physical 1920x1200 / density 240 / rotation 0 を確認
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races` → chargen:`Game started! Opening character creation` → startGame:`chargen commit applied` → console:`Console opened` → inventory:`Inventory UI opened`（各 run logcat.txt に記録）
-hud: on (debug build 既定、ROI 外・A/A 0 px で非寄与)
+hud(native): off（chargen-main では native DebugHUD テキストは描画されない）
+hud_overlay: btn_debug_toggle の device rect x[15,69) y[15,69)（固定 device px、非表示不可）。ROI x[40s,685s) y[90s,576s) と 960x480 のみ x[20,69)×y[45,69)=1,176 px 重なる（1920/1280 は 0）。ボタンは before/after で同一のため changed>20 には寄与しない。
 stage: hud（startGame 後、Debug Console に `openmenu inventory` を入力して在庫画面を表示）
 scale_level: 1280x960 (s=1.0 wm size override) / 1920x1200 (s=1.25) / 960x480 (s=0.5)
 省略軸: なし

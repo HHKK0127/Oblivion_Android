@@ -1,5 +1,5 @@
 size_bytes	path	sha256	status	reason
-5994	docs/evidence/241/README.md	c8306766c46832b981cc24514d0d1c8349730a16a398232f7c36c64c88e00add	kept	新規追加（#241 D10 canvas 単位 UV 修正レポート）
+6185	docs/evidence/241/README.md	0ac5c5c073afc69a52d29492d16ef23ed6efc41fa36d0ff753d297d3489d8525	kept	新規追加（#241 D10 canvas 単位 UV 修正レポート）
 664369	docs/evidence/241/after_1280x960_full.png	1b9eb9bc2471c2869608cb54d2b94ba742fee064175f5502a56594b3ca849bb8	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）
 33354	docs/evidence/241/after_1280x960_topband.png	492bf9180bc198bf4a6eb01616bf98bec94c6aff153bc493df6d270c36562a59	kept	新規追加（native crop、無縮小）
 611716	docs/evidence/241/after_1920x1200_full.png	e9bafcf0c6c25ffb7a604471e5739e1408c5eaf0c85a8d94bff827c943e11929	kept	新規追加（256色 quantize、full: 1280x960 / 1280x800 / 960x480）

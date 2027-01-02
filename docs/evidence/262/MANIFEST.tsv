@@ -1,6 +1,6 @@
 size_bytes	path	sha256	status	reason
 13586	docs/evidence/262/RAW_MANIFEST.tsv	b9e57c30ca5442fabf4f00471b9a005edc64075636591110c8cb429642f4376f	verified	#262 raw capture manifest
-12059	docs/evidence/262/README.md	897a7011bceacc8531109253ed80ebdcaa3884c5ef24e15905165fcb552b6433	verified	#262 inventory name wrap v1.0 evidence (3 levels x before/after x n=3)
+12383	docs/evidence/262/README.md	14b353a962eb014ec33e52284e968c461fc96a724a3bf59cd2bc889232ba8c7c	verified	#262 inventory name wrap v1.0 evidence (3 levels x before/after x n=3)
 431158	docs/evidence/262/after_q256_1280x960.png	3d463c172093b364a2785264845c1d75a485c3c2486fa5747d276619f246532c	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_1280x960_r1/screen.png
 767045	docs/evidence/262/after_q256_1920x1200.png	e2a365b1751855876c57ac3df82a42ebebf60fbdbe3636b3086ea708cfaa67c0	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_1920x1200_r1/screen.png
 176533	docs/evidence/262/after_q256_960x480.png	ae2463c753424bcf72b53f5d8ac6099979f077bbfdfb6891c927fd62b1c1573b	verified	#262 r1 256-color preview of D:/Oblivion_work/evidence_raw/262/after_960x480_r1/screen.png

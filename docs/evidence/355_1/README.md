@@ -17,12 +17,13 @@ avd_config_version: 0
 launch_args: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save / avd_launch_mismatch: yes（avd_config.ini は launch_args=-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect を記録。実効起動は cold boot のため -no-snapshot-load -no-snapshot-save を追加）
 screen: wm size=1920x1200 / wm density=240 / rotation=0 / insets=RAW_MANIFEST.tsv の env/insets.txt / AVD native size=1920x1200
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races`、chargen-main:`Game started! Opening character creation`、hud:`startGame() called - skipping launcher and title screen`
-hud: on (debug build 既定、stage hud の計測状態)
+hud(native): on（stage hud の計測状態）
+hud_overlay: btn_debug_toggle の device rect x[15,69) y[15,69)（固定 device px、非表示不可）。本証跡は PSS 計測で画面 ROI は無い。
 stage: title / chargen-main / hud（各 n=3。run ごとに am force-stop → am start）
 scale_level: 1920x1200 (s=1.25)
 省略軸: scale_level（1920x1200 固定。メモリ計測であり解像度は変更対象でないため。#355.1 は stage 間の PSS/native 比較が目的）
 入力: 物理 px（origin top-left、1920x1200）。title=起動のみ。chargen-main=起動→gate 後 `input tap 717 943`（title New。gate `Found 15 races` 後）→ gate。hud=chargen-main 手順→gate 後 2.5s → `input tap 625 990`（chargen Done）→ 2.5s → `input tap 958 634`（確認ダイアログ Yes）→ gate `startGame()` → 2s → `input tap 960 744`（開始ダイアログ OK）→ 5s
-測定量: `dumpsys meminfo com.example.oblivion` の TOTAL PSS / TOTAL RSS / Native Heap / Graphics / GL mtrack / Unknown（kB）、`/proc/meminfo` の MemTotal（kB）、logcat の `Texture uploaded: ID=` 件数。各 stage の min / 中央値 / max。撮影前に確定。hud は debug build 既定で DebugHUD 表示（2-finger double-tap は adb から注入不可）のため `hud: on (debug build default; stage hud の計測状態)` として測る。
+測定量: `dumpsys meminfo com.example.oblivion` の TOTAL PSS / TOTAL RSS / Native Heap / Graphics / GL mtrack / Unknown（kB）、`/proc/meminfo` の MemTotal（kB）、logcat の `Texture uploaded: ID=` 件数。各 stage の min / 中央値 / max。撮影前に確定。hud は debug build 既定で DebugHUD 表示（2-finger double-tap は adb から注入不可）のため `hud(native): on (debug build default; stage hud の計測状態)` として測る。
 計測スクリプト: docs/evidence/355_1/measure_pss.py + sha256 d28521aef2e8a1367315819a002d887747ed18d51ec7006fc34f62ba6858c848
 raw: RAW_MANIFEST.tsv（生の置き場 D:/Oblivion_work/evidence_raw/355_1/<stage>_r<N>/）
 陰性対照 / A-A: 同一 APK の title r1 vs r2 は PSS 1,017,798 vs 1,017,661 kB（差 137 kB、0.013%）で、変更対象を含まない同一入力列のばらつき床を示す。stage 内 3 run の max-min は PSS で title 272 / chargen-main 901 / hud 5,691 kB。
