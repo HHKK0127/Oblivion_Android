@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-01T16:37:12Z",
+  "lastUpdated": "2027-01-02T05:58:30Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17870,15 +17870,31 @@
         "004"
       ],
       "content": "2027-01-02 追記: emulator rules/avd_config/checker は master に 3b786d60 / 8fb3430e で再適用され adoption_commit=3b786d60（旧 workflow-tools 2af965db/2fc97b15 は置換）。#355.1 と #004_umax の evidence + allowlist 6 行は master 804a9885 に land（workflow-tools 3680613a/b790a461 と同内容、README の adoption_commit 表記は 3b786d60 へ更新）。CI: master 804a9885 Android CI 53165233346 success / Real-data 53165233494 success。workflow-tools は origin/master へ rebase し rules/evidence 差分を落とし tooling 3 commits（6f900a31/90b7ac2c/e6dd9ca6, tip e6dd9ca2）のみ残して force-with-lease push。罠: worktree から commit すると tsumugi hook が worktree 固有 project の todo.md を export して commit に混入する。hook は TSUMUGI_PROJECT を読むが、main project を指定して docs/todo.md を stages すると sync が余計な 16 tasks を main DB に追加し main docs/todo.md を汚す（今回 id 368..383 を削除し export で復元）。worktree の commit は todo.md 差分を案内しないよう注意。"
+    },
+    {
+      "id": "opencode-229-230-chargen-touch-evidence-land-20270102",
+      "timestamp": "2027-01-02T05:58:30Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "229",
+        "230",
+        "chargen",
+        "touch",
+        "evidence",
+        "v1.0",
+        "emulator"
+      ],
+      "content": "2027-01-02 #229/#230 chargen タッチ修正を master a8a2e569 へ land（実装 f8e03986 / 証跡 b2e77869 / allowlist 325e9331 / STATE a8a2e569）。v1.0 3 水準（1280x960/1920x1200/960x480）× before/after × n=3。after #229: drag_out/cancel/other_row=0 px、tap_race 1536/2482/427 px・log_tap_up=1、gender_up 1203/1916/337 px、before は DOWN 発火（drag_out 1536/2482/427・cancel 1350/2149/356・tap 1666/2648/445・other_row 1818/2858/499、gender 0）。after #230: move_out=move_back=shown（tab 3780/5878/900、done 6489/10585/901、toggle 14246/22473/3711）、before move_out=move_back=0、main_after_up=0。A/A 0 px。verifier 実装・証跡とも APPROVE。master CI 53255886459 success（WIP pass）。罠: emulator 復元データの /data/data は SELinux category が残り title gate timeout → chcon -R u:object_r:app_data_file:s0 が必要。実機 G0011K0602760BPN タッチ感は未確認。slider タップは #8 残りへ。"
     }
   ],
   "metadata": {
-    "totalEntries": 1201,
+    "totalEntries": 1202,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-01T16:37:12Z",
-    "entry_count": 1201,
-    "last_updated": "2027-01-01T16:37:12Z"
+    "lastUpdated": "2027-01-02T05:58:30Z",
+    "entry_count": 1202,
+    "last_updated": "2027-01-02T05:58:30Z"
   },
-  "last_updated": "2027-01-01T16:37:12Z"
+  "last_updated": "2027-01-02T05:58:30Z"
 }
