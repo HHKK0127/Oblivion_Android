@@ -100,7 +100,7 @@ claims:
   - {target: -, status: hypothesis, text: "1. **[残] OEP `0xBAF2ED`（RVA 0x7AF2ED）→ CRT startup（`0x98787C`/`0x98769C`）の間接経路**（低）: OEP 帯は間接 call45件の保護/初期化スタブ型で、`WinMainCRTStartup` への接続は未追跡（`e8(0x98769C)`=NONE・`e8(0x98787C)`=NONE）。"}
   - {target: -, status: hypothesis, text: "2. **[残] packfile B クラス（`0xA9C990`）の SDK 正式名と `__classindex__`/`__dataindex__` の出所**（低）: 標準 binary セクション（`__classnames__/__types__/__data__`）と不一致。Web 4系統で該当なし＝負証拠のみ。"}
   - {target: -, status: hypothesis, text: "5. **[残] descriptor `+0xC` のマップ値経路**（低）: `FUN_009546D0`（vtable→descriptor マップ）の値を経由する動的読手のみ理論残（§4 補記。実運用未使用と裁定済み・確度: 高）。"}
-値表: claims.tsv#16767-16858, targets.tsv
+値表: claims.tsv#16774-16865, targets.tsv
 
 # v245_process_havok_residuals8.md — process/Havok 残点第8束（V-238-8）
 

@@ -61,7 +61,7 @@ claims:
   - {target: 0x5C3440, status: hypothesis, text: "python D:\\re\\u148_1.py   # commit 4 ブロック / site1 / 0x5C3440"}
   - {target: 0x419b10, status: hypothesis, text: "python D:\\re\\u148_2.py   # sections / tail / 0x419b10 / registry raw"}
   - {target: 0x5C3440, status: hypothesis, text: "python D:\\re\\u148_5.py   # 0x5C3440 全命令 + 4 引数"}
-値表: claims.tsv#36020-36072, targets.tsv
+値表: claims.tsv#36027-36079, targets.tsv
 
 # v647 — commit の `paneX` は group ごとに固定（遷移は hub/leaf 構造）
 

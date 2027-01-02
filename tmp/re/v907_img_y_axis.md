@@ -131,7 +131,7 @@ claims:
   - {target: -, status: hypothesis, text: "- 画像だけの行の行ステップ（line+0x18=0 / line+0x20=(n-1)*35、v904 追記5 の読み）で"}
   - {target: -, status: hypothesis, text: "- `0x575000` が描くメッシュのノード変換（font renderer 経由）に追加の反転が無いことは"}
   - {target: -, status: hypothesis, text: "3. `0xb3f9b0` の実行時書き手（共有 transform）を必要なら別件で追う（本質問の判定には不要）。"}
-値表: claims.tsv#46193-46315, targets.tsv
+値表: claims.tsv#46200-46322, targets.tsv
 
 # v907 — BookIMG クワッドの画面方向（+z が上か下か）
 

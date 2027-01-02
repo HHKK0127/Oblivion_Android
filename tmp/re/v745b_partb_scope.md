@@ -66,7 +66,7 @@ claims:
   - {target: -, status: hypothesis, text: "const int kNoLimit = 0x7fffffff;"}
   - {target: -, status: hypothesis, text: "- **D8 の非対称**: height 側（`0xFCA`←layout 高さ / 分岐 B で `f2i(0xFD5)`）の port は `0xFCA`/`0xFCB` を保持しないため未実装。E8 は「ishtml>0 で宣言幅採用」まで。"}
   - {target: -, status: hypothesis, text: "- **font 表フラグ（`0x576A30()+0x14`）**: v743/v742 で writer 0 件・実質常に 0。port に相当なし（E8 の fontflag 条件は実質 `ishtml>0` のみ）。"}
-値表: claims.tsv#41238-41294, targets.tsv
+値表: claims.tsv#41245-41301, targets.tsv
 
 # v745 — Part B 棚卸し（wrap/justify の port 実装スコープ）
 
