@@ -55,5 +55,25 @@ flag=0 (0x70cf00)                   flag!=0 (0x70cde8)
 
 - 行列の物理レイアウト（row-major か column-major か）と、非単位カメラ回転時の最終配置。
 - 実際に GPU に渡す D3D レンダーステート・トランスフォームの適用点（`NiDX9RenderState` 経由）。
-- `byte[camera+0x104]!=0`（アフィン）を使うシーンが存在するか（`0x70DE60` の非 0 呼出元）。
+- **アフィン（`byte[camera+0x104]!=0`）を使うシーンの到達性**: `0x70DE60` 経由の非 0 呼出元は **0 件**（§5、9 caller すべて 0 を渡す）[確定(命令)]。残る経路は `0x70C190` (SetFrustum) の入力 struct `byte+0x18` で、**14 caller の値を追跡していないため未確定** [未確定]。到達するならアフィン行列が使われ、到達しないなら `0x70CC90` の `0x70CDE8` 経路は死コード。
 - 複数メニュー同時 open の attach 順（v1054 からの継続）。
+
+## 5. `0x70DE60` の call site 走査（アフィン到達性）
+
+`.text` 全体で `call 0x70DE60` は 9 件。各 call 直前の push 値を逆アセンブルで確認した（全件 0）:
+
+```text
+site        func        arg の由来
+0x4111A2    0x411160    push 0
+0x482754    0x4826F0    push edi  (0x482723 xor edi,edi → 0)
+0x49A3D7    0x49A200    push esi  (0x49A320 xor esi,esi → 0)
+0x4D0760    0x4D06C0    push ebp  (0x4D06F3 xor ebp,ebp → 0)
+0x4D0CD3    0x4D0C20    push ebp  (0x4D0C4F xor ebp,ebp → 0)
+0x70D5D6    0x70D590    push 0    (ctor の初期化)
+0x76A8BD    0x76A707    push 0
+0x7D4954    0x7D47A2    push 0
+0x814276    0x814160    push 0
+```
+
+- `0x70CC90`（投影行列ビルダ）の E8 call は `0x70D66F`（ctor `0x70D590` 内）の 1 件のみ。
+- `0x70C190` 直前の `0x711580` は `fsincos×3` で 3×3 回転行列を作る関数（`rep movsd` 9 dword）であり frustum flag builder ではない。frustum struct は呼出側で構築されるため、`byte+0x18` の追跡には 14 caller 側の走査が要る（未実施）。
