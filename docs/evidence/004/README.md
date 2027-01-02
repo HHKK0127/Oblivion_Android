@@ -1,5 +1,6 @@
 # #004 Unit C — generic 9-slice border thickness 44 × canvasScale
 
+- v1.0 再計測（エッジ uMax/vMax、3 水準 × before/after × n=3、D10 修正）は [docs/evidence/004_umax/README.md](../004_umax/README.md) を参照。この文書は Unit C（枠厚 44 × canvasScale）の legacy 証跡。
 - 対象: `app/src/main/cpp/ui/ui_draw_helper.cpp` `UIDrawHelper::drawGenericBackground` の `solid = kGenericBorder`（44 device px 固定）を `kGenericBorder * canvasScale(screenW, screenH)` へ変更（v681 / v723 / v767: `_border_thickness = 44` は 1280x960 canvas 単位）。
 - 変更は 1 行（+ 理由コメント）。`canvasScale` は実装済み（`ui_draw_helper.cpp:259`）で、9-slice の shadow span（bottom 52/45, right 51/45）も `solid` に比例して拡縮される。
 

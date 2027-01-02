@@ -1,5 +1,5 @@
 size_bytes	path	sha256	status	reason
-3843	docs/evidence/004/README.md	9ba735dc0b4465ffdc29b854a330137bfd0c1f8f69c020e44e657f85333ae4aa	kept	新規追加
+4078	docs/evidence/004/README.md	c5692edd4e2e4b42d1906c98ef6175b78b2bf04c3498fcc657493c5b73656f4d	kept	新規追加
 657177	docs/evidence/004/after_chargen_1920_full.png	b6d74fd6281573e5266657f3379737b4376d279de8621b7be9e029f44fdfb22c	kept	量子化 1280x800/960x480 256色 optimize
 60632	docs/evidence/004/after_chargen_1920_topborder.png	53c27df94e3857dbf0ef8c2f099b037ba2dbbd5f8941476f72807ea0f540f800	kept	原生 crop（無縮小）
 216446	docs/evidence/004/after_chargen_960_full.png	257698b6aed329279bfe097c0ac021e3e58a991d979c661d6b0bec8b2116bb11	kept	量子化 1280x800/960x480 256色 optimize
