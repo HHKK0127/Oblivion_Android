@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-02 (72) — #004 uMax 証跡の HUD 除外を実 bbox に置換（分母/分子/最大の定義域を一致）
+
+- **裁定**: 前回 (71) の P1 対応は REJECT（`x<320s かつ y<300s` の粗い箱が実 HUD よりはるかに大きく、上エッジ ROI の 44.6%（全水準）と内側 ROI の約 11.3%（1920 は 11.4%）を差分 0 にし、かつ `total` は ROI 全体のままで分母と分子の定義域が不一致だった）。HUD の正体を確定: debug build の Android debug toggle ボタン `btn_debug_toggle`（36dp + margin 10dp, top|start、density 240 で device px 固定、実測 rect x[15,69) y[15,69)。solid 充填 x[16,68) と外周 1px の alpha 0.7 AA リング。native DebugHUD テキストは chargen-main では未描画）。各 ROI からこの実 bbox のみを除いたドメインで changed/total/max/bbox を同一にし、raw から再計算（再撮影なし）。上・右両エッジの期待 bbox を撮影前宣言として記述。右エッジ ROI は x≥630s>320s で旧箱の除外が 0（数値は新旧同一）。
+- **実装/反映**: `6fee6e87 docs(evidence): recompute 004 uMax edge ROI without HUD over-masking` を master へ push（`a95425fe..6fee6e87`）。`measure_umax.py`（`HUD_RECT_DEVICE=(15,15,69,69)`、`hud_domain`、`right_bbox` 追加）、`results.tsv`、`README.md`、`MANIFEST.tsv`。新値: 上エッジ changed>20 は 1920 11,536→19,720（total 39,200、bbox (90,83,787,136)）、960 1,581→2,353（total 5,412、bbox (69,33,315,54)）、1280 0（/24,640）。右エッジ 27,602/27,601/27,603（/49,896）・3,573/3,590/3,583（/8,140）は不変。inner_total 960 101,016→100,632。
+- **検証**: verifier 2 回（1 回目 REJECT: README の「右エッジ 1920 の 26%」が AND マスクの事実に反する → 訂正、nit の HUD bbox AA 込み (15,15,69,69) 化と 11.4% 丸めを反映）→ APPROVE（独立再計算で全 12 行一致、実測 bbox 一致）。`check_evidence_env.py` 明示パス OK、`content_guard.py` OK（6580 paths / 561 rows）、`precheck.py` OK。CI: Android CI `53295130652` success / Real-data gates `53295130600` success。
+- **未確認**: 再撮影なし（q256 PNG・RAW_MANIFEST 不変）。実機 GPU 未確認。960 上エッジはボタンが帯 x[35,69) を覆うため下限値。`hud: off` 再撮は現行ビルドに実行時の非表示手段が無く要コード変更。
+- **次**: `docs/evidence/esm_diff` の `check_evidence_env` FAIL（284 merge の新規 ACBS 証跡に README 無し。CI は shallow clone で未検出）は gate 変更の承認待ち（t#370）。WIP 棚卸し（active 12 本）と `workflow-tools`/`re-probe-tool` の merge 承認待ち。別セッションが 227/284 の merge（master `a95425fe` まで）を実施済み。
+
 ## 2027-01-02 (71) — #004 uMax 証跡 README 修正（HUD 重なり・UTC 統一・式と画素の区別）
 
 - **裁定**: `#004 uMax` v1.0 証跡のレビュー指摘 P1–P4 を README/Manifest 修正で反映（再撮影なし）。① `hud:` 行の「ROI 外」が誤り（上エッジ ROI `x[70s,630s) y[66s,110s)` と HUD 箱 `x<320s`・`y<300s` が重なる）。`measure_umax.py` の `hud_guard` が重なりを差分 0 にして集計し、残る A/A max 10 < 閾値 20 で changed>20 に非寄与、と書き直し。② APK `built` と install ts / captured_at を単一時間軸 UTC+`Z` に統一（`built (mtime) 2027-01-01T13:11:31Z` / `13:12:32Z`、install `14:37:04Z` / `14:53:24Z`、保存コピー mtime でビルド時刻ではない旨を明記）。③ uMax/vMax は canon 式 `w_canvas/1024`・`h_canvas/1024` から算出し、画素差分は方向確認のみ（0.546875 を画素から測ったのではない）の 1 行を追加。④ `docs/evidence/004/README.md` から `../004_umax/README.md` へリンク追加、撮影後行を簡素化。両 `MANIFEST.tsv` の README 行 size/sha を更新。
