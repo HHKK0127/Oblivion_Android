@@ -76,4 +76,13 @@ site        func        arg の由来
 ```
 
 - `0x70CC90`（投影行列ビルダ）の E8 call は `0x70D66F`（ctor `0x70D590` 内）の 1 件のみ。
-- `0x70C190` 直前の `0x711580` は `fsincos×3` で 3×3 回転行列を作る関数（`rep movsd` 9 dword）であり frustum flag builder ではない。frustum struct は呼出側で構築されるため、`byte+0x18` の追跡には 14 caller 側の走査が要る（未実施）。
+- `0x70C190` 直前の `0x711580` は `fsincos×3` で 3×3 回転行列を作る関数（`rep movsd` 9 dword）であり frustum flag builder ではない。frustum struct は呼出側で構築されるため、`byte+0x18` の追跡には 14 caller 側の走査が要る。
+
+## 6. 追記（2027-01-02）— `0x70C190` caller の `byte+0x18` 走査によりアフィン到達を閉じる
+
+`call 0x70C190` の 14 site を含む 12 関数（`0x4111A5` / `0x41147C` / `0x482E21` / `0x49A200` / `0x49C152` / `0x4D06C0` / `0x4D0C20` / `0x510507` / `0x53B367` / `0x586000` / `0x7D45E1` / `0x7D4B6A`）を objdump で全走査し、`mov byte [reg+0x18], <何か>` は **0 件**。
+
+- したがって frustum flag `byte[camera+0x104]` を非 0 にする経路は、`0x70DE60`（9/9 が 0）と `0x70C190`（caller に `byte+0x18` 書込 0 件）の両方で見つからない。
+- NiFrustum 相当の ctor `0x47CEC0`（vtable `0xa3d0f0`）は `+0x4..+0x14` を 0、`byte[+0x18]=0`（`bl=0`）に初期化する。`byte[+0x18]=1` を書く唯一の近傍 `0x47CF75` は lazy-init ガード（`cmp byte[+0x18],0` → 0 なら `byte[+0x18]=1`）で frustum ではない。
+- 結論: **`0x70CC90` のアフィン経路（`0x70CDE8`）は実運用で到達しない**（flag は常に 0）。`[確定(命令)]`（callee が別途 struct を組んで flag を立てる可能性は残るが、ctor が 0 初期化し、+0x18 書込は当該 caller 群と ctor の 0 のみ）。
+- 追記時点の v1055 §4 の「アフィン到達は未確定」は、本節で置き換える（旧文は残置）。
