@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T10:08:33Z",
+  "lastUpdated": "2027-01-02T12:23:15Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17920,15 +17920,32 @@
         "manifest"
       ],
       "content": "2027-01-02 #004 uMax v1.0 証跡のレビュー指摘 P1-P4 を README/Manifest 修正で反映し master dc09ee5c へ push（再撮影なし、branch 004-umax-evidence-fix、verifier APPROVE）。① hud: 行の『ROI 外』は誤り: 上エッジ ROI x[70s,630s) y[66s,110s) と HUD 箱 x<320s・y<300s が重なる。measure_umax.py の hud_guard が重なりを差分 0 にし、残る A/A max 10 < 閾値 20 で changed>20 に非寄与、と書き直した。② APK built と install ts / captured_at を単一時間軸 UTC+Z に統一（built (mtime) 2027-01-01T13:11:31Z / 13:12:32Z、install 14:37:04Z / 14:53:24Z、保存コピー mtime でビルド時刻ではない旨明記）。③ uMax/vMax は canon 式 w_canvas/1024・h_canvas/1024 から算出、画素差分は方向確認のみ（0.546875 を画素から測ったのではない）と 1 行追加。④ docs/evidence/004/README.md から ../004_umax/README.md へリンク追加、撮影後行を簡素化。両 MANIFEST.tsv の README 行 size/sha を更新。検証: check_evidence_env.py OK(62)・test_check_evidence_env.py ALL PASS・content_guard.py OK(6569/561)・precheck.py OK。CI: Real-data gates 53281098157 success / Android CI 53281098092 success。"
+    },
+    {
+      "id": "opencode-004-umax-hud-exclusion-recompute-20270102",
+      "timestamp": "2027-01-02T12:23:15Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "004",
+        "umax",
+        "evidence",
+        "hud",
+        "check_evidence_env",
+        "roi",
+        "emulator-rules",
+        "v1.0"
+      ],
+      "content": "2027-01-02 #004 uMax 証跡の HUD 除外を実 bbox に置換し master 6fee6e87 へ push（branch 004-umax-evidence-fix、verifier APPROVE、CI Android 53295130652 / Real-data 53295130600 success）。前回の `x<320s かつ y<300s` の粗い箱は実 HUD よりはるかに大きく、上エッジ ROI の 44.6%（全水準）と内側 ROI の約 11.3%（1920 は 11.4%）を差分 0 にし、かつ total は ROI 全体のままで分母と分子が不一致だった。HUD の正体 = debug build の Android debug toggle ボタン btn_debug_toggle（36dp+margin10dp, top|start、density 240 で device 固定 rect x[15,69) y[15,69)、solid x[16,68) + 1px AA。native DebugHUD テキストは chargen-main では未描画）。measure_umax.py に HUD_RECT_DEVICE=(15,15,69,69) と hud_domain を追加し、各 ROI から実 bbox のみを除いたドメインで changed/total/max/bbox を同一化、right_bbox も追加。raw から再計算（再撮影なし）。新値: 上エッジ changed>20 1920 11,536→19,720（/39,200, bbox(90,83,787,136)）、960 1,581→2,353（/5,412, bbox(69,33,315,54)）、1280 0（/24,640）。右エッジ 27,602/27,601/27,603（/49,896）・3,573/3,590/3,583（/8,140）は不変（右 ROI は x≥630s>320s で旧箱の除外 0）。inner_total 960 101,016→100,632。上・右両エッジの期待 bbox を撮影前宣言。960 上エッジはボタンが帯 x[35,69) を覆うため下限値。check_evidence_env 明示パス OK / content_guard OK(6580/561) / precheck OK。"
     }
   ],
   "metadata": {
-    "totalEntries": 1204,
+    "totalEntries": 1205,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-02T10:08:33Z",
-    "entry_count": 1204,
-    "last_updated": "2027-01-02T10:08:33Z"
+    "lastUpdated": "2027-01-02T12:23:15Z",
+    "entry_count": 1205,
+    "last_updated": "2027-01-02T12:23:15Z"
   },
-  "last_updated": "2027-01-02T10:08:33Z"
+  "last_updated": "2027-01-02T12:23:15Z"
 }
