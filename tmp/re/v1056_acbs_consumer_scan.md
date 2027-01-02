@@ -48,6 +48,6 @@ claims:
 
 ## 3. 未確認
 
+- **フィールド単位の直読み消費者は列挙しない**（方法論）: TESActorBaseData の `calcMin`/`calcMax` は NPC obj `+0x34`/`+0x36` だが、objdump 全体で `word [reg+0x34]` は **7,563 件**、`[reg+0x36]` は 55 件と衝突が多く、オフセット走査では ACBS 消費者を一意に絞れない。したがって **ACBS level/calcMin/calcMax の消費者は `FUN_004677F0` の 15 caller（§1）を権威集合として扱う**。オフセット直読みの再走査はしない（同じ 7,563 件を数え直すことになる）。
 - `byte[0xB33398+4]` の書き手を**ポインタ引数経由**（base を渡された側）まで追う完全 taint 解析は未実施（本 claim は明示 `[base+4]` 書込の走査に限る）。
-- `0x5EA456` の所属関数 head と、`0x5E1FD0` の tail jmp 経路の詳細。
-- calcMin/calcMax / level を **ACBS ブロック（16B）を直接コピーして読む**関数の網羅（本 v は FUN_004677f0 の caller 列挙であり、フィールド単位の直読み走査は未実施）。
+- `0x5EA456` の所属関数 head は `0x5EA380`（§2 で確定）。`0x5E1FD0` の tail jmp 経路の詳細は未追跡。
