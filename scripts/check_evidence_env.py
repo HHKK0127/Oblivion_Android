@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES_REL = "docs/evidence/_env/EMULATOR_RULES.md"
 AVD_REL = "docs/evidence/_env/avd_config.ini"
+AVD_HISTORY_REL = "docs/evidence/_env/avd_config_history.tsv"
 LEGACY_REL = "docs/evidence/_env/legacy.tsv"
 REQUIRED_HEADER = (
     "主張",
@@ -29,9 +30,11 @@ REQUIRED_HEADER = (
     "APK 実機(撮影前)",
     "APK 実機(撮影後)",
     "AVD",
+    "avd_config_version",
     "launch_args",
     "screen",
     "起動条件",
+    "hud",
     "stage",
     "scale_level",
     "省略軸",
@@ -70,6 +73,64 @@ def sha256_file(path: Path) -> str:
 def parse_adoption_commit(rules_text: str) -> str | None:
     match = re.search(r"adoption_commit\s*[:=]\s*([0-9a-fA-F]{7,40})", rules_text)
     return match.group(1) if match else None
+
+
+def parse_config_version(path: Path) -> int | None:
+    if not path.exists():
+        return None
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("config_version"):
+            if "=" not in stripped:
+                return None
+            value = stripped.split("=", 1)[1].strip()
+            return int(value) if value.isdigit() else None
+    return None
+
+
+def load_avd_history(root: Path, avd_path: Path) -> dict[int, str]:
+    history = root / AVD_HISTORY_REL
+    if not history.exists():
+        raise CheckError(f"{AVD_HISTORY_REL} がありません")
+    entries: dict[int, str] = {}
+    with history.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        expected = ["version", "sha256", "path", "date", "reason"]
+        if reader.fieldnames != expected:
+            raise CheckError(
+                f"{AVD_HISTORY_REL} のヘッダが {'/'.join(expected)} ではありません"
+            )
+        for row in reader:
+            raw_version = (row.get("version") or "").strip()
+            if not raw_version.isdigit():
+                raise CheckError(f"{AVD_HISTORY_REL} に不正な version: {row}")
+            version = int(raw_version)
+            if version in entries:
+                raise CheckError(f"{AVD_HISTORY_REL} に重複する version: {version}")
+            digest = (row.get("sha256") or "").strip().lower()
+            rel = (row.get("path") or "").strip()
+            if not re.fullmatch(r"[0-9a-f]{64}", digest) or not rel:
+                raise CheckError(f"{AVD_HISTORY_REL} に不完全な行: {row}")
+            if not (row.get("date") or "").strip() or not (row.get("reason") or "").strip():
+                raise CheckError(f"{AVD_HISTORY_REL} に date/reason 欠落: {row}")
+            version_path = root / rel
+            if not version_path.is_file():
+                raise CheckError(f"{AVD_HISTORY_REL}: version {version} の path がありません: {rel}")
+            if sha256_file(version_path) != digest:
+                raise CheckError(f"{AVD_HISTORY_REL}: version {version} の sha256 不一致 ({rel})")
+            entries[version] = digest
+    if not entries:
+        raise CheckError(f"{AVD_HISTORY_REL} に版がありません")
+    current_version = parse_config_version(avd_path)
+    if current_version is None:
+        raise CheckError(f"{AVD_REL}: config_version がありません")
+    if current_version not in entries:
+        raise CheckError(f"{AVD_REL}: config_version {current_version} が履歴にありません")
+    if current_version != max(entries):
+        raise CheckError(f"{AVD_REL}: config_version {current_version} が履歴の最新版ではありません")
+    if entries[current_version] != sha256_file(avd_path):
+        raise CheckError(f"{AVD_REL}: 現行版の sha256 が履歴と一致しません")
+    return entries
 
 
 def load_legacy(path: Path) -> list[tuple[str, str]]:
@@ -148,7 +209,7 @@ def parse_header(readme: Path) -> dict[str, str]:
 
 
 def check_directory(
-    root: Path, evidence_dir: Path, target_files: list[str], avd_sha: str | None
+    root: Path, evidence_dir: Path, target_files: list[str], avd_history: dict[int, str]
 ) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -172,10 +233,23 @@ def check_directory(
     match = SHA256_RE.search(avd_line)
     if "AVD" in fields and not re.search(r"emulator-\d+", avd_line):
         errors.append(f"{rel_dir}/README.md: AVD 名がありません")
+    expected_avd_sha: str | None = None
+    if "avd_config_version" in fields:
+        raw_version = fields.get("avd_config_version", "").strip()
+        if not raw_version.isdigit():
+            errors.append(f"{rel_dir}/README.md: avd_config_version が数値ではありません")
+        else:
+            version = int(raw_version)
+            expected_avd_sha = avd_history.get(version)
+            if expected_avd_sha is None:
+                errors.append(f"{rel_dir}/README.md: avd_config_version {version} は履歴にありません")
     if "AVD" in fields and not match:
         errors.append(f"{rel_dir}/README.md: avd_config_sha256 がありません")
-    elif match and avd_sha and match.group(1).lower() != avd_sha:
+    elif match and expected_avd_sha and match.group(1).lower() != expected_avd_sha:
         errors.append(f"{rel_dir}/README.md: avd_config_sha256 不一致")
+    hud = fields.get("hud")
+    if hud is not None and not hud.strip():
+        errors.append(f"{rel_dir}/README.md: hud 行が空")
     measure = fields.get("測定量")
     if measure is not None and not measure.strip():
         warnings.append(f"{rel_dir}/README.md: 測定量 行が空")
@@ -231,8 +305,11 @@ def run_check(
     if skip_reason:
         print(f"SKIP: {skip_reason}")
         return 0, [], [], skip_reason
-    avd_path = root / AVD_REL
-    avd_sha = sha256_file(avd_path) if avd_path.exists() else None
+    try:
+        avd_history = load_avd_history(root, root / AVD_REL)
+    except CheckError as exc:
+        print(f"FAIL: {exc}")
+        return 2, [str(exc)], [], None
     filtered = [
         p
         for p in targets
@@ -250,7 +327,7 @@ def run_check(
         by_dir.setdefault(evidence_dir, []).append(rel)
     for evidence_dir in sorted(by_dir):
         dir_errors, dir_warnings = check_directory(
-            root, evidence_dir, by_dir[evidence_dir], avd_sha
+            root, evidence_dir, by_dir[evidence_dir], avd_history
         )
         errors.extend(dir_errors)
         warnings.extend(dir_warnings)

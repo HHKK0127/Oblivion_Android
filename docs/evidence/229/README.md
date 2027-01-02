@@ -18,9 +18,11 @@ APK(after): md5 b4c39cc267bdb6e93c83c57e65aa1540 / sha256 e1daf379c5a9a99bc53821
 APK 実機(撮影前): before pm path=package:/data/app/~~BdwKclQCQLfVIH96Q3BtzA==/com.example.oblivion-FemXULv_JWnASgnuECkazw==/base.apk / sha256=01d71fae7e5e6b74178daa7c2485f1a7c63b6609750f1150505177f8d589cdf2 / install ts 2027-01-02 00:13:54（`lastUpdateTime`）; after pm path=package:/data/app/~~lrHRqnv4b9ww7R9KroH-DQ==/com.example.oblivion-yW_Z1_KS8v4Y8KaF5USpkg==/base.apk / sha256=e1daf379c5a9a99bc53821a2d32fe70bffdfecbbf70022c82ab36d8ba85d64b8 / install ts 2027-01-02 00:41:28（`lastUpdateTime`）
 APK 実機(撮影後): before series 終了時 `before_device_post.txt` で同じ pm path / sha256=01d71fae7e5e6b74178daa7c2485f1a7c63b6609750f1150505177f8d589cdf2（00:31:40Z）、after series 終了時 `after_device_post.txt` で同じ pm path / sha256=e1daf379c5a9a99bc53821a2d32fe70bffdfecbbf70022c82ab36d8ba85d64b8（00:57:05Z）（各 run の env.txt も同一 sha256）
 AVD: emulator-5554 / Pixel_API34 / 1920x1200 native / 240dpi / x86_64 / Android 14 (API 34) / avd_config_sha256 bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545
+avd_config_version: 0
 launch_args: `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save` / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: 3 水準（wm size override）: 1280x960 (s=1.0) / 1920x1200 (s=1.25, native と同値) / 960x480 (s=0.5) / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200。撮影後 `wm size reset` / `wm density reset` で Physical 1920x1200 / density 240 / rotation 0 を確認
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races` → chargen:`Game started! Opening character creation`（各 run の renderer_stages.txt / logcat.txt に記録）
+hud: on (debug build 既定、ROI 外・A/A 0 px で非寄与)
 stage: chargen-main（Race タブ表示）
 scale_level: 1280x960 (s=1.0 wm size override) / 1920x1200 (s=1.25) / 960x480 (s=0.5)
 省略軸: なし
@@ -31,25 +33,25 @@ raw: RAW_MANIFEST.tsv（生の置き場 D:/Oblivion_work/evidence_raw/229/<apk>_
 陰性対照 / A-A: A/A（before r1 vs r2、after r1 vs r2）は 3 水準とも 4 ショット × ROI で changed>20 = 0 px。before は A/B/C/D の各段で `chargen race live apply` が増え ROI に差分が出る（変更検出の陽性対照）。Gender は before で 0 px（UP 発火が無い側の対照）。
 除外条件（撮影前定義）: readiness gate timeout（title 180s / chargen 30s）、起動失敗、screencap サイズ不一致、A/A 非再現（同一入力の反復で A/A 差分>0 の run は無効）。適用: after 1280x960 r1 の初回 attempt は再インストール後に復元したデータへ SELinux context 不整合が残り title gate timeout（`D:/Oblivion_work/evidence_raw/229/invalid/after_1280x960_r1_attempt1/`、`chcon -R u:object_r:app_data_file:s0` で復旧）。attempt を除外して r1 を再取得。置換前後の中央値差は無し（元 attempt は画像なし・ゲート未達）、結論に影響なし。最終シリーズ 18 run は全 run 成功。
 run: n=3 / APK 2 × scale_level 3 × r1..r3 = 18 run / 除外=after 1280x960 r1 初回 attempt（title gate timeout、r1 再取得）
-結果: 3 run とも同一値（min=max=中央値）。after: tap_race 1536 / 2482 / 427 px（bbox (295,328,111,23) / (369,410,139,29) / (148,164,55,12)）で log_tap_up=1、drag_out / cancel / other_row は 0 px かつ log 0、gender_up=gender_total 1203 / 1916 / 337 px（bbox (307,235,89,23) / (383,294,112,28) / (153,117,45,12)）。before: drag_out 1536 / 2482 / 427 px、cancel 1350 / 2149 / 356 px、tap 1666 / 2648 / 445 px、other_row 1818 / 2858 / 499 px、gender 0 px、log_drag_down=1・log_cancel_down=1・log_tap_down=1・log_other_row=1。各値の全 run は results.tsv、bbox と A/A は diff_results.tsv。
+結果: 3 run とも同一値（min=max=中央値）。after: tap_race 1536 / 2482 / 427 px（bbox (295,328,111,23) / (369,410,139,29) / (148,164,55,12)）で log_tap_up=1、drag_out / cancel / other_row は 0 px かつ log 0、gender_down は 0 px（09→10 Gender DOWN 中は値テキスト不変）、gender_up=gender_total 1203 / 1916 / 337 px（bbox (307,235,89,23) / (383,294,112,28) / (153,117,45,12)）。before: drag_out 1536 / 2482 / 427 px、cancel 1350 / 2149 / 356 px、tap 1666 / 2648 / 445 px、other_row 1818 / 2858 / 499 px、gender_down / gender_up / gender_total 0 px、log_drag_down=1・log_cancel_down=1・log_tap_down=1・log_other_row=1。各値の全 run は results.tsv、bbox と A/A は diff_results.tsv。
 エミュレータで判定不能: 実機タッチの遅延・接触面積・実機 GPU/フォントラスタ。swiftshader_indirect のソフトウェア GL で観測した画素と Renderer ログのみを根拠とする。実機 `G0011K0602760BPN` でのタッチ感は未確認。
 
 ## 結果（生キャプチャから算出、3 run 全記録）
 
 ```text
-level      apk     drag_out px   cancel px   tap px   other_row px   gender_up px   log per run (chargen race live apply)          A/A
-1280x960   before  1536          1350        1666     1818           0              drag_down=1 cancel_down=1 tap_down=1 other_row=1   0 px
-1280x960   after   0             0           1536     0              1203           tap_up=1 only                                    0 px
-1920x1200  before  2482          2149        2648     2858           0              drag_down=1 cancel_down=1 tap_down=1 other_row=1   0 px
-1920x1200  after   0             0           2482     0              1916           tap_up=1 only                                    0 px
-960x480    before  427           356         445      499            0              drag_down=1 cancel_down=1 tap_down=1 other_row=1   0 px
-960x480    after   0             0           427      0              337            tap_up=1 only                                    0 px
+level      apk     drag_out px   cancel px   tap px   other_row px   gender_down px   gender_up px   log per run (chargen race live apply)          A/A
+1280x960   before  1536          1350        1666     1818           0                0              drag_down=1 cancel_down=1 tap_down=1 other_row=1   0 px
+1280x960   after   0             0           1536     0              0                1203           tap_up=1 only                                    0 px
+1920x1200  before  2482          2149        2648     2858           0                0              drag_down=1 cancel_down=1 tap_down=1 other_row=1   0 px
+1920x1200  after   0             0           2482     0              0                1916           tap_up=1 only                                    0 px
+960x480    before  427           356         445      499            0                0              drag_down=1 cancel_down=1 tap_down=1 other_row=1   0 px
+960x480    after   0             0           427      0              0                337            tap_up=1 only                                    0 px
 ```
 
 - 3 run の値は min=max=中央値（`results.tsv`）。差分 bbox は `diff_results.tsv` に全 run 分。
 - after の差分 bbox（r1..r3 同一）: 1280x960 tap `(295,328,111,23)` / gender `(307,235,89,23)`、1920x1200 tap `(369,410,139,29)` / gender `(383,294,112,28)`、960x480 tap `(148,164,55,12)` / gender `(153,117,45,12)`。すべて撮影前に宣言した値テキスト ROI（Race `[220,480)×[306,366)`、Gender `[220,480)×[213,273)` canvas）内。
 - before の差分 bbox: drag 1280 `(295,328,111,23)` / 1920 `(369,410,139,29)` / 960 `(148,164,55,12)`、cancel `(308,328,85,23)` / `(385,410,106,29)` / `(154,164,42,12)`、tap `(292,328,117,23)` / `(365,410,146,29)` / `(146,164,58,12)`、other_row `(292,328,117,28)` / `(365,410,146,35)` / `(146,164,58,14)`（すべて Race 値 ROI 内）。
-- tap_race の差分は Race 値テキストが次レースへ切り替わった量（`log_tap_up=1`）。gender_up は Male/Female 値テキストの切り替わり（before はどちらの操作でも 0 px）。
+- tap_race の差分は Race 値テキストが次レースへ切り替わった量（`log_tap_up=1`）。gender_down は before/after 全水準 0 px（09→10 Gender DOWN 中は値テキスト不変）、gender_up は Male/Female 値テキストの切り替わり（before はどちらの操作でも 0 px）。
 - DebugHUD（debug build 既定）と旧タッチボタンは値テキスト ROI 外にあり、A/A 0 px で差分に寄与しないことを確認。
 
 ## 生データ（リポジトリ外）

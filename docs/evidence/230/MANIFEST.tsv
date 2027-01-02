@@ -1,6 +1,6 @@
 size_bytes	path	sha256	status	reason
 87286	docs/evidence/230/RAW_MANIFEST.tsv	e8cadb0f4a12d05c3228c96017be1d322025e4a6db46b784bdefe7399fb20861	verified	#230 raw capture manifest
-15717	docs/evidence/230/README.md	7462447d043dc8a07e4364b7547e5c355ede49d42aeba88fc7a63da461cafdb7	verified	#230 held-marker v1.0 evidence section prepended; 2026-12-04 legacy text preserved below
+15966	docs/evidence/230/README.md	6fd4ef786c6c1987d436d294c73f9ec13950da1351edd90320f1eac29bacef26	verified	#230 held-marker v1.0 evidence section prepended; 2026-12-04 legacy text preserved below
 1276728	docs/evidence/230/after_hair.png	9aaf2e25f9ad965831078a8af62489a8b0401a2cf6d0667313fafc3e95fc3053	tracked	既存 tracked（変更なし）
 625487	docs/evidence/230/after_hair_panelcrop.png	58de57c55ca9436e4f98f95aaa174374a89a425ed0303d86018aed7355b02735	tracked	既存 tracked（変更なし）
 1110776	docs/evidence/230/after_main.png	e0c1ca5feead8e65f50e582f12912ecb6c40ea44e556106baa35376dd8527340	tracked	既存 tracked（変更なし）

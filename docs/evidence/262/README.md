@@ -17,9 +17,11 @@ APK(after): md5 dd5480130d30475d2880236e89431f59 / sha256 397471db770191143421c3
 APK 実機(撮影前): before pm path=package:/data/app/~~o33f0vj7V9Z5mAuAgLEr3Q==/com.example.oblivion-fd_ZgQk5rtNl3mtTWE3UjQ==/base.apk / sha256=1143acc1c3572f2c6061c7e1fdb42484e85c7b9cb4e514c3d1a9e33d8296c5ce / install ts 2027-01-01 19:01:46（`lastUpdateTime`）; after pm path=package:/data/app/~~Y3U9IZSWvO_yiL0rP-liKQ==/com.example.oblivion-tdH6O0GjIvIsdLUi5eBsAg==/base.apk / sha256=397471db770191143421c3f82ccb597697d5bac83b619e3c7ebff819c8fab520 / install ts 2027-01-01 19:13:07（`lastUpdateTime`）
 APK 実機(撮影後): before series 終了時 `before_device.txt` で pm path=...fd_ZgQk5... / sha256=1143acc1c3572f2c6061c7e1fdb42484e85c7b9cb4e514c3d1a9e33d8296c5ce、after series 終了時 `after_device.txt` で pm path=...tdH6O0Gj... / sha256=397471db770191143421c3f82ccb597697d5bac83b619e3c7ebff819c8fab520（各 run の env.txt も同一 sha256）
 AVD: emulator-5554 / Pixel_API34 / 1920x1200 native / 240dpi / x86_64 / Android 14 (API 34) / avd_config_sha256 bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545
+avd_config_version: 0
 launch_args: `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save` / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: 3 水準（wm size override）: 1280x960 (s=1.0) / 1920x1200 (s=1.25, native と同値) / 960x480 (s=0.5) / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200。撮影後 `wm size reset` / `wm density reset` で Physical 1920x1200 / density 240 / rotation 0 を確認
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races` → chargen:`Game started! Opening character creation` → startGame:`chargen commit applied` → console:`Console opened` → inventory:`Inventory UI opened`（各 run logcat.txt に記録）
+hud: on (debug build 既定、ROI 外・A/A 0 px で非寄与)
 stage: hud（startGame 後、Debug Console に `openmenu inventory` を入力して在庫画面を表示）
 scale_level: 1280x960 (s=1.0 wm size override) / 1920x1200 (s=1.25) / 960x480 (s=0.5)
 省略軸: なし

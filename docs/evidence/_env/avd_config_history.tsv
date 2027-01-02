@@ -1,0 +1,3 @@
+version	sha256	path	date	reason
+0	bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545	docs/evidence/_env/avd_config_v0.ini	2027-01-01	initial snapshot (pre config_version); launch_args lacked -no-snapshot-load -no-snapshot-save
+1	3e222f355c01f3b4e5aaae4a1229bcc8ba773859868e7ceefe9386c7bea8a78b	docs/evidence/_env/avd_config.ini	2027-01-02	add config_version=1; move -no-snapshot-load -no-snapshot-save into default launch_args; avd_launch_mismatch=no for normal runs

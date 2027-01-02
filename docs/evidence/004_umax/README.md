@@ -14,9 +14,11 @@ APK(after): md5 caeb6635d4e3f816d777425b9d33f0c9 / sha256 d13970ebe45cef53c01bba
 APK 実機(撮影前): before pm path=package:/data/app/~~PBJRvuCsz2yXNfhMMg_G5w==/com.example.oblivion-OktfoxBmxuN_mvgnBCtumA==/base.apk / sha256=1f8a549f01866b7e795ca44ff517320575f47a9eb7b74ad0f88899084c8b26a8 / install ts 2027-01-01 14:37:04; after pm path=package:/data/app/~~yKzOSIcQAiVbM2r504D5JA==/com.example.oblivion-2rtL3LgUrl2DutYSgnB85w==/base.apk / sha256=d13970ebe45cef53c01bba2045559674a8771360ee8495fc48a3b74a0f925e8c / install ts 2027-01-01 14:53:24（端末時計）
 APK 実機(撮影後): before series 終了時 after_device.txt ではなく before_device.txt で sha256=1f8a549f01866b7e795ca44ff517320575f47a9eb7b74ad0f88899084c8b26a8 を確認（14:53:17）; after series 終了時 pm path=/data/app/~~yKzOSIcQAiVbM2r504D5JA==/com.example.oblivion-2rtL3LgUrl2DutYSgnB85w==/base.apk / sha256=d13970ebe45cef53c01bba2045559674a8771360ee8495fc48a3b74a0f925e8c（15:10:15、撮影後の再取得でも一致）
 AVD: emulator-5554 / Pixel_API34 / 1920x1200 native / 240dpi / x86_64 / Android 14 (API 34) / avd_config_sha256 bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545
+avd_config_version: 0
 launch_args: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: 3 水準（wm size override）: 1280x960 (s=1.0) / 1920x1200 (s=1.25) / 960x480 (s=0.5) / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200。撮影後 `wm size reset` で Physical size: 1920x1200・density 240・rotation 0 を確認
 起動条件: cold boot / sys.boot_completed=1 / readiness gate=title `Found 15 races` → chargen-main `Game started! Opening character creation`（各 run logcat.txt に記録）
+hud: on (debug build 既定、ROI 外・HUD 除外領域 x<320s かつ y<300s)
 stage: chargen-main（New 後）
 scale_level: 1280x960 (s=1.0 wm size override) / 1920x1200 (s=1.25) / 960x480 (s=0.5)
 省略軸: stage（レイアウト変更のため chargen-main に固定。他 stage は未検証）

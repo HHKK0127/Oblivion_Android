@@ -1,6 +1,6 @@
 size_bytes	path	sha256	status	reason
 12875	docs/evidence/004_umax/RAW_MANIFEST.tsv	eeb4ce041de51c245073fd94cc2322a45ea9024eaa435680bfaca4bf59eef2f0	verified	#004 uMax capture/analysis artifact
-8047	docs/evidence/004_umax/README.md	017bda161771d0382c50c69afae869f22b25cca1e6bffc89fdb5ad7460916272	verified	#004 uMax 3-level before/after n=3 evidence
+8148	docs/evidence/004_umax/README.md	d4a55979c3510bcedbf5fce46e7c57bbcb5becb3e95f2c858c9bfb8f45463219	verified	#004 uMax 3-level before/after n=3 evidence
 661346	docs/evidence/004_umax/after_q256_1280x960.png	c36e88511d37d6f98a7fadc811894c203f20f9b1efe7db7d6990b2d97fe1adf8	verified	v1.0 quantized 256-color preview of D:/Oblivion_work/evidence_raw/004/after_1280x960_r1/screen.png
 1149951	docs/evidence/004_umax/after_q256_1920x1200.png	3e3f24d8872dc290a14fd62321c6608318ad882a6de1dd14c1dc2e701c09c67f	verified	v1.0 quantized 256-color preview of D:/Oblivion_work/evidence_raw/004/after_1920x1200_r1/screen.png
 303038	docs/evidence/004_umax/after_q256_960x480.png	e45c6b75b7bd08005bfd1f93f0523c4e144a09a6ac8ce910b5b354bab8bb5e52	verified	v1.0 quantized 256-color preview of D:/Oblivion_work/evidence_raw/004/after_960x480_r1/screen.png

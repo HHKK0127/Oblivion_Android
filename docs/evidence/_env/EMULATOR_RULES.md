@@ -7,6 +7,7 @@
   - 2027-01-01 v1.0 初版（#004 の取りこぼしを受け、環境固定・3 水準・生データ・n と除外・メモリ・入力・機械検査・legacy を規定）
   - 2027-01-02 v1.0 追補（§0 音声全般 -no-audio の判定不能、§1 CI smoke の AVD は証跡対象外を明記）
   - 2027-01-02 v1.0 追補2（§0 音声: 現行 OpenAL は未リンクの no-op stub で SoundPool 経路の load/play ログが対象と明記）
+  - 2027-01-02 v1.0 追補3（§1 avd_config の版管理・起動引数既定・SELinux 復旧、§1.6 rotation 正典=0、§9 に avd_config_version と hud、§10 検査拡張）
 
 ## 0. 原則
 
@@ -20,19 +21,19 @@
 
 ## 1. 環境の固定
 
-1. AVD 定義を `docs/evidence/_env/avd_config.ini` として追跡し、各 evidence の README ヘッダに `avd_config_sha256`（`avd_config.ini` の sha256）を書く。設定が動いたら証跡間で比較できないことが判る。
+1. AVD 定義を `docs/evidence/_env/avd_config.ini` として追跡し、各 evidence の README ヘッダに `avd_config_version` と `avd_config_sha256` を書く。版ごとの sha256・path・理由は `docs/evidence/_env/avd_config_history.tsv` に記録し、旧版は `docs/evidence/_env/avd_config_v<N>.ini` として残す（履歴の path もそこへ向ける）。設定を変えたら `avd_config.ini` の `config_version` を上げ、履歴に理由を追記し、旧版を消さない。ヘッダの version と sha256 は履歴の同じ版の組と一致させる。
 2. 固定項目: ABI、`hw.lcd.width/height`、`hw.lcd.density`、GPU モード、RAM、API レベル、device id。
 3. debug HUD の固定は §1.8 参照。
 4. cold boot から起動し、`sys.boot_completed=1` を待ってから開始。snapshot 復帰は記録に残す。
-5. 実効起動引数を `launch_args` として必須記載する（例: `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect`）。AVD の `config.ini` と引数が食い違う場合、実効値は引数側。食い違い自体を README ヘッダに `avd_launch_mismatch: yes` と残す。
+5. 実効起動引数を `launch_args` として必須記載する。通常 run の既定値は `avd_config.ini` の `launch_args`（`-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save`）。実行した引数が既定と一致するときは README ヘッダに `avd_launch_mismatch: no`、既定から外れたときだけ `avd_launch_mismatch: yes` とし、差分と理由を書く（例: 音声 run で `-no-audio` を外す）。AVD `config.ini` の `hw.gpu.enabled=no` / `hw.gpu.mode=auto` と `-gpu swiftshader_indirect` の差は既定引数に含めて固定するため mismatch に数えない。
 6. 撮影前に次を確認し、実値を README ヘッダに書く。
    - `dumpsys power` に Awake、`dumpsys window | grep -i -E 'keyguard|mDreamingLockscreen'` の出力をファイルに保存しキーガード非表示を確認
-   - `settings get system user_rotation` が想定値
+   - `settings get system user_rotation` が想定値（rotation 正典は 0。全 v1.0 証跡は rotation=0 で撮影）
    - `svc power stayon true`（終了時に復元）
 7. readiness gate: 画面ごとの操作可能ログを待つ。gate は timeout（既定 20 秒）付きで、timeout した run は無効として記録し、黙って再試行しない。gate ログは下表で固定する。
-8. DebugHUD は OFF を既定とし、`DEBUG: OFF` を確認してから撮る。HUD 自体が検証対象のときだけ ON とし、`hud: on (対象)` と書く。
+8. DebugHUD は OFF を既定とし、`DEBUG: OFF` を確認してから撮る。HUD 自体が検証対象のときだけ ON とし、README ヘッダに §9 の `hud:` を必ず書く（`hud: off`、ON 時は `hud: on (対象)`）。
 9. `wm size` / `wm density` / `settings put` を変えたら、復元手順を README ヘッダに書き、復元後に `wm size` を再取得して既定と一致することを確認する。不一致なら記録して失敗扱い。
-10. CI smoke のエミュレータ AVD はローカル計測用 AVD とは別物であり証跡の対象外（別 AVD）。証跡はローカル AVD のみを対象とし、`avd_config_sha256` は `docs/evidence/_env/avd_config.ini`（ローカル AVD）を指す。
+10. CI smoke のエミュレータ AVD はローカル計測用 AVD とは別物であり証跡の対象外（別 AVD）。証跡はローカル AVD のみを対象とし、`avd_config_version` と `avd_config_sha256` は `docs/evidence/_env/avd_config_history.tsv` のローカル AVD の版を指す。
 
 ### 1.1 Readiness gate 画面別ログ
 
@@ -44,6 +45,12 @@
 | hud（startGame 後） | `startGame() called - skipping launcher and title screen` | `chargen commit applied` は commit 確認用 |
 
 - この表の gate 文字列を変更する場合は、同じコミットで表も更新する。過去 evidence の gate 記録は、その時点の version の表で読む。
+
+### 1.2 再インストール後の既知失敗と復旧
+
+1. APK 再インストール後、復元した `/data/data/com.example.oblivion/files` に SELinux context 不整合が残り、title readiness gate が timeout することがある（既知失敗）。
+2. 復旧は `adb shell chcon -R u:object_r:app_data_file:s0 /data/data/com.example.oblivion/files`。`restorecon` だけではカテゴリが残るため復旧しない。
+3. 失敗した attempt は黙って再試行せず、§6.2 の除外として raw に保存し（例: `invalid/`）、理由と復旧手順を README の除外条件に書いてから再取得する。
 
 ## 2. APK の同定
 
@@ -123,9 +130,11 @@ APK(after): <md5> / <sha256> / built <ts> / <ABI> / <versionName> / <versionCode
 APK 実機(撮影前): pm path=<...> / sha256=<...> / install ts <ts>
 APK 実機(撮影後): pm path=<...> / sha256=<...>
 AVD: emulator-5554 / <WxH> / <dpi> / avd_config_sha256 <sha>
+avd_config_version: <N>
 launch_args: <...> / avd_launch_mismatch: <yes|no>
 screen: wm size=<...> / wm density=<...> / rotation=<...> / insets=<path> / AVD native size=<...>
 起動条件: <cold boot|snapshot> / sys.boot_completed=<...> / readiness gate=<ログ行>
+hud: <off|on (対象)>
 stage: <title|chargen-main|chargen-hair|hud>
 scale_level: <...>
 省略軸: <軸（理由）。無ければ「なし」>
@@ -141,15 +150,17 @@ run: n=<n> / 除外=<番号と理由>
 ```
 
 - single series（before のみ）の証跡は `APK(after): n/a (single series)` と書く。
+- `avd_config_version` と `avd_config_sha256` は同じ版の組で書く。`hud:` は `off` または `on (対象)` を書く。
+- rotation は正典の 0 を書く。
 
 ## 10. 機械的強制
 
-1. `scripts/check_evidence_env.py` に分離して `run_host_tests.sh` から呼ぶ（`content_guard.py` には足さない）。README ヘッダの md5 / AVD 名 / avd_config_sha256 を検査し、色数と解像度は PNG ファイル名 `*_q<色数>_<WxH>.png` から検査する（`MANIFEST.tsv` の 5 列は変えない）。
+1. `scripts/check_evidence_env.py` に分離して `run_host_tests.sh` から呼ぶ（`content_guard.py` には足さない）。README ヘッダの md5 / AVD 名 / avd_config_version / avd_config_sha256（`avd_config_history.tsv` の版と照合）/ hud を検査し、色数と解像度は PNG ファイル名 `*_q<色数>_<WxH>.png` から検査する（`MANIFEST.tsv` の 5 列は変えない）。
 2. レイアウト系タスクで 1280x960 の PNG が 1 枚も無ければ WARN（`#004` 型）、1280x960 以外が 1 枚も無ければ WARN（`s=1.0` 単独）。
 3. 生ファイルの sha256 が `RAW_MANIFEST.tsv` に無い縮小画像は **FAIL → `verified` にしない → 人が `legacy.tsv` に理由付きで追記して免除**の順に扱う。検査器は `legacy.tsv` を自動で書き換えない。
 4. `測定量` 行が空の evidence README を WARN。
 5. legacy は `docs/evidence/_env/legacy.tsv`（`path`、`reason`、`declared_at`）で一元的に管理する。legacy ディレクトリ配下でも適用開始日以降に追加された新規ファイルは legacy を継承せず検査対象。
-6. 陰性対照は検査器自身のテスト（ホストスイート）に入れる（md5 欠落 / avd_config_sha256 不一致 / 測定量行なし / s=1.0 欠落 / RAW_MANIFEST 不在）。手で 5 ケース流す運用にしない。
+6. 陰性対照は検査器自身のテスト（ホストスイート）に入れる（md5 欠落 / avd_config_sha256 不一致 / avd_config_version 不一致・未知 / hud 欠落 / 測定量行なし / s=1.0 欠落 / RAW_MANIFEST 不在 / 履歴 sha256 不一致）。手で少数ケースを流す運用にしない。
 7. 検査対象:
    - 対象 = `git diff --name-status --diff-filter=AM <adoption_commit> -- docs/evidence/` ＋未追跡の `docs/evidence/` 配下ファイル。`adoption_commit` は本書冒頭に固定した hash を使う。
    - 除外 = `docs/evidence/_env/legacy.tsv` に載る path。ただし legacy ディレクトリ配下の新規ファイルは除外しない。
@@ -161,3 +172,4 @@ run: n=<n> / 除外=<番号と理由>
 新ルールは遡及適用しない。適用開始日以降の evidence のみ対象。
 `#004` は s=1.25 / s=0.5 の 2 水準のみで、s=1.0 が無く、測定量も枠厚だけでエッジ uMax を測っていない。保存物は 1280x800 / 960x480 の 256 色量子化版で、生原本の sha256 管理も無い。したがって既存 `#004` の数値は raw lock 無しの subdued として扱い、ルール適用後に「エッジ uMax を 3 水準で測る」evidence を追加して置き換える。
 `docs/evidence/_env/legacy.tsv` に `docs/evidence/004/` を `reason: pre-v1.0 evidence: s=1.25/s=0.5 only, no s=1.0, border thickness only, no raw lock`、`declared_at: 2027-01-01` で登録済み（既存ファイルのみ免除、新規追加ファイルは検査対象）。
+追補3 の `hud:` / `avd_config_version` は既存 v1.0 証跡にも遡って記録する（既存分は `avd_config_version: 0` = 版管理導入前の `avd_config_v0.ini` に対応）。

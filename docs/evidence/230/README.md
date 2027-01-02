@@ -18,9 +18,11 @@ APK(after): md5 b4c39cc267bdb6e93c83c57e65aa1540 / sha256 e1daf379c5a9a99bc53821
 APK 実機(撮影前): before pm path=package:/data/app/~~BdwKclQCQLfVIH96Q3BtzA==/com.example.oblivion-FemXULv_JWnASgnuECkazw==/base.apk / sha256=01d71fae7e5e6b74178daa7c2485f1a7c63b6609750f1150505177f8d589cdf2 / install ts 2027-01-02 00:13:54（`lastUpdateTime`）; after pm path=package:/data/app/~~lrHRqnv4b9ww7R9KroH-DQ==/com.example.oblivion-yW_Z1_KS8v4Y8KaF5USpkg==/base.apk / sha256=e1daf379c5a9a99bc53821a2d32fe70bffdfecbbf70022c82ab36d8ba85d64b8 / install ts 2027-01-02 00:41:28（`lastUpdateTime`）
 APK 実機(撮影後): before series 終了時 `before_device_post.txt` で同じ pm path / sha256=01d71fae7e5e6b74178daa7c2485f1a7c63b6609750f1150505177f8d589cdf2（00:40:23Z）、after series 終了時 `after_device_post.txt` で同じ pm path / sha256=e1daf379c5a9a99bc53821a2d32fe70bffdfecbbf70022c82ab36d8ba85d64b8（01:14:41Z）（各 run の env.txt も同一 sha256）
 AVD: emulator-5554 / Pixel_API34 / 1920x1200 native / 240dpi / x86_64 / Android 14 (API 34) / avd_config_sha256 bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545
+avd_config_version: 0
 launch_args: `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save` / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: 3 水準（wm size override）: 1280x960 (s=1.0) / 1920x1200 (s=1.25, native と同値) / 960x480 (s=0.5) / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200。撮影後 `wm size reset` / `wm density reset` で Physical 1920x1200 / density 240 / rotation 0 を確認
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races` → chargen:`Game started! Opening character creation`（各 run の renderer_stages.txt / logcat.txt に記録）
+hud: on (debug build 既定、ROI 外・A/A 0 px で非寄与)
 stage: chargen-main（Main、Race タブ）
 scale_level: 1280x960 (s=1.0 wm size override) / 1920x1200 (s=1.25) / 960x480 (s=0.5)
 省略軸: なし
@@ -51,6 +53,7 @@ level      apk     tab shown/out/back px   done shown/out/back px   toggle shown
 - before の shown bbox は tab / done で after と同一、toggle は 1280 `(90,313,512,63)` / 1920 `(112,391,641,79)` / 960 `(45,157,256,32)` で、move_out / move_back は 0 px（marker が残留し続ける）。
 - toggle の shown 画素数は before 15786 / 24954 / 4145、after 14246 / 22473 / 3711（押下中描画の差分。move_out / move_back が shown と同値であることが追従の指標）。
 - DebugHUD（debug build 既定）と旧タッチボタンは各 ROI 外にあり、A/A 0 px で差分に寄与しないことを確認。
+- Gender 行は未対応: Gender toggle 行の pressed marker 非描画（t#368）と hidden release の `pressedAtMs` 未消去（t#369）は #230 の対象外。
 
 ## 生データ（リポジトリ外）
 

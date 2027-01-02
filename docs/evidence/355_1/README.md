@@ -13,9 +13,11 @@ APK(after): n/a (single series)
 APK 実機(撮影前): pm path=/data/app/~~y3ovko-4p5O9kg_ad31ppg==/com.example.oblivion-uJt1--8w9k8x5W_5aihYZA==/base.apk / sha256=d13970ebe45cef53c01bba2045559674a8771360ee8495fc48a3b74a0f925e8c / install ts 2027-01-01 13:16:58（端末時計）
 APK 実機(撮影後): pm path=/data/app/~~yKzOSIcQAiVbM2r504D5JA==/com.example.oblivion-2rtL3LgUrl2DutYSgnB85w==/base.apk / sha256=d13970ebe45cef53c01bba2045559674a8771360ee8495fc48a3b74a0f925e8c（#004 撮影後にも再取得して一致確認）
 AVD: emulator-5554 / Pixel_API34 / 1920x1200 / 240dpi / x86_64 / Android 14 (API 34) / avd_config_sha256 bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545
+avd_config_version: 0
 launch_args: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save / avd_launch_mismatch: yes（avd_config.ini は launch_args=-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect を記録。実効起動は cold boot のため -no-snapshot-load -no-snapshot-save を追加）
 screen: wm size=1920x1200 / wm density=240 / rotation=0 / insets=RAW_MANIFEST.tsv の env/insets.txt / AVD native size=1920x1200
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races`、chargen-main:`Game started! Opening character creation`、hud:`startGame() called - skipping launcher and title screen`
+hud: on (debug build 既定、stage hud の計測状態)
 stage: title / chargen-main / hud（各 n=3。run ごとに am force-stop → am start）
 scale_level: 1920x1200 (s=1.25)
 省略軸: scale_level（1920x1200 固定。メモリ計測であり解像度は変更対象でないため。#355.1 は stage 間の PSS/native 比較が目的）

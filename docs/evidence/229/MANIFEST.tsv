@@ -1,7 +1,7 @@
 size_bytes	path	sha256	status	reason
 2079	docs/evidence/229/CORRECTION.md	92b67696861ea5709fff87521ee1def786cafeeb915b2d8f859fafbdf7323307	legacy	#229 commit message correction (legacy)
 69816	docs/evidence/229/RAW_MANIFEST.tsv	12ac0caf16f96bd2e35822c9f04eb4c3aa40d9a20702deca26b183852e09f224	verified	#229 raw capture manifest
-11444	docs/evidence/229/README.md	ff007d781e439622579fb61a53250d6423c366829d40f9cc2f9fec35a0047e19	verified	#229 toggle UP-edge v1.0 evidence (3 levels x before/after x n=3)
+11855	docs/evidence/229/README.md	1f3991fa4a4d9e1fbf353110fa6f207a187ac239831db4bf6b78f329c15171e6	verified	#229 toggle UP-edge v1.0 evidence (3 levels x before/after x n=3)
 989391	docs/evidence/229/after_main.png	5f7e63b8b575cd65ab81633baa1159d0e1ddce90bed9207432f7fd3f86e525a5	legacy	legacy evidence (adoption 前, unchanged)
 605467	docs/evidence/229/after_q256_1280x960.png	0a30c876e2f445ab62dd58838e87103185f3d596cb350ed9ec8d96c944e15f5a	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/after_1280x960_r1/04_drag_up_out.png
 1061726	docs/evidence/229/after_q256_1920x1200.png	588f26c9c8b9080620bfea44c0c64826229e4539c6dc16b4a00411c32559be01	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/after_1920x1200_r1/04_drag_up_out.png

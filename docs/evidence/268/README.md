@@ -15,9 +15,11 @@ APK(after): md5 e430f41e8afbe9f5b512c8f94329868c / sha256 2b8e3013cadf1f9e6612b9
 APK 実機(撮影前): before pm path=package:/data/app/~~vVDStJmZlgkjs3ErEaoFeg==/com.example.oblivion-X21E--SeQoAQ8n5utvt7Xw==/base.apk / sha256=00e3cb4d846923ee56a0d1e747536820333053cb7b2b2e25e02d2f4cbcfa719a / install ts 2027-01-01 18:32:07（`lastUpdateTime`）; after pm path=package:/data/app/~~gfHJ3Gto0ZcdRiX8XgliQA==/com.example.oblivion-_joHDz-gepf_zCeIhLIwjw==/base.apk / sha256=2b8e3013cadf1f9e6612b95d0ae1166c4bb9563f11d958f024c1ffacc3078540 / install ts 2027-01-01 17:41:19（`lastUpdateTime`）
 APK 実機(撮影後): before series 終了時 `before_device.txt`（2027-01-01T18:36:40Z）で pm path=...X21E--... / sha256=00e3cb4d846923ee56a0d1e747536820333053cb7b2b2e25e02d2f4cbcfa719a、after series 終了時 `after_device.txt`（2027-01-01T18:30:19Z）で pm path=..._joHDz-... / sha256=2b8e3013cadf1f9e6612b95d0ae1166c4bb9563f11d958f024c1ffacc3078540（各 run の env.txt も同一 sha256）
 AVD: emulator-5554 / Pixel_API34 / 1920x1200 native / 240dpi / x86_64 / Android 14 (API 34) / avd_config_sha256 bc28ff78bc30188052493cc80f6f9ccd2f978dd710f32f09c1c9b793cb33f545
+avd_config_version: 0
 launch_args: 通常 run（before_noaudio_r1..3 / after_noaudio_r1..3）= `-no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save`、audio-enabled run（after_audio_r1）= `-no-window -no-boot-anim -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save`（`-no-audio` なし） / avd_launch_mismatch: yes（avd_config.ini は -no-snapshot 系を含まない。cold boot のため追加）
 screen: wm size=1920x1200 native（override なし、各 run env.txt [wm_size]） / wm density=240 / rotation=0 / insets=各 run の env.txt [insets]（RAW_MANIFEST.tsv） / AVD native size=1920x1200
 起動条件: cold boot（-no-snapshot-load -no-snapshot-save） / sys.boot_completed=1 / readiness gate=title:`Found 15 races` → chargen:`Game started! Opening character creation` → book 表示:`UIComponent: paginate:`（book 画面用の独自 gate。各 run logcat.txt に記録）
+hud: on (debug build 既定、判定は logcat のみで画面 HUD 領域は対象外)
 stage: hud（startGame 後、Debug Console で `readbook 0x0008209A` を実行して book を表示）
 scale_level: 1920x1200（s=1.25, native）
 省略軸: scale_level（音声ロジックのみの変更で解像度・スケール非依存のため撮影前に宣言） / stage（book 画面に固定）

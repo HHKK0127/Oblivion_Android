@@ -36,7 +36,9 @@ def run_cli(root: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def readme_text(avd_sha: str, overrides: dict[str, str] | None = None) -> str:
+def readme_text(
+    avd_sha: str, overrides: dict[str, str] | None = None, avd_version: str = "1"
+) -> str:
     values = {
         "主張": "s=1.0/1.25 の枠 uMax が before/after で変わる",
         "変更": "abc1234",
@@ -45,9 +47,11 @@ def readme_text(avd_sha: str, overrides: dict[str, str] | None = None) -> str:
         "APK 実機(撮影前)": "pm path=/x / sha256=1 / install ts 2027-01-01T00:01:00Z",
         "APK 実機(撮影後)": "pm path=/x / sha256=1",
         "AVD": f"emulator-5554 / 1920x1200 / 240 / avd_config_sha256 {avd_sha}",
-        "launch_args": "-no-window -gpu swiftshader_indirect / avd_launch_mismatch: yes",
-        "screen": "wm size=1280x960 / density=240 / rotation=1 / insets=insets.txt / native=1920x1200",
+        "avd_config_version": avd_version,
+        "launch_args": "-no-window -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save / avd_launch_mismatch: no",
+        "screen": "wm size=1280x960 / density=240 / rotation=0 / insets=insets.txt / native=1920x1200",
         "起動条件": "cold boot / sys.boot_completed=1 / readiness gate=Found 15 races",
+        "hud": "on (debug build default; ROI 外)",
         "stage": "title",
         "scale_level": "1.0",
         "省略軸": "なし",
@@ -81,10 +85,13 @@ def write_evidence(
     overrides: dict[str, str] | None = None,
     pngs: list[str] | None = None,
     with_raw: bool = True,
+    avd_version: str = "1",
 ) -> Path:
     d = root / "docs" / "evidence" / name
     d.mkdir(parents=True, exist_ok=True)
-    (d / "README.md").write_text(readme_text(avd_sha, overrides), encoding="utf-8")
+    (d / "README.md").write_text(
+        readme_text(avd_sha, overrides, avd_version), encoding="utf-8"
+    )
     if pngs is None:
         pngs = ["before_q256_1280x960.png", "after_q256_1920x1200.png"]
     for png in pngs:
@@ -110,9 +117,24 @@ def main() -> int:
         git(root, "init", "-q")
         env_dir = root / "docs" / "evidence" / "_env"
         env_dir.mkdir(parents=True)
+        avd_old = env_dir / "avd_config_v0.ini"
+        avd_old.write_text(
+            "abi.type=x86_64\nlaunch_args=-gpu swiftshader_indirect\n", encoding="utf-8"
+        )
+        old_sha = hashlib.sha256(avd_old.read_bytes()).hexdigest()
         avd = env_dir / "avd_config.ini"
-        avd.write_text("abi.type=x86_64\nlaunch_args=-gpu swiftshader_indirect\n", encoding="utf-8")
+        avd.write_text(
+            "config_version=1\nabi.type=x86_64\n"
+            "launch_args=-gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save\n",
+            encoding="utf-8",
+        )
         avd_sha = hashlib.sha256(avd.read_bytes()).hexdigest()
+        (env_dir / "avd_config_history.tsv").write_text(
+            "version\tsha256\tpath\tdate\treason\n"
+            f"0\t{old_sha}\tdocs/evidence/_env/avd_config_v0.ini\t2027-01-01\tinitial\n"
+            f"1\t{avd_sha}\tdocs/evidence/_env/avd_config.ini\t2027-01-02\tadd snapshot args\n",
+            encoding="utf-8",
+        )
         rules = env_dir / "EMULATOR_RULES.md"
         rules.write_text(
             "- version: 1.0\n- 適用開始日: 2027-01-01\n- adoption_commit: PENDING\n",
@@ -145,6 +167,55 @@ def main() -> int:
 
         readme = evidence / "README.md"
         original = readme.read_text(encoding="utf-8")
+
+        readme.write_text(
+            original.replace("avd_config_version: 1", "avd_config_version: 0").replace(
+                avd_sha, old_sha
+            ),
+            encoding="utf-8",
+        )
+        r = run_cli(root)
+        ok = r.returncode == 0 and "OK:" in r.stdout
+        fails = check(
+            "positive_archived_avd_version", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails
+        )
+
+        readme.write_text(
+            "\n".join(line for line in original.splitlines() if not line.startswith("hud:")) + "\n",
+            encoding="utf-8",
+        )
+        r = run_cli(root)
+        ok = r.returncode == 2 and "hud" in r.stdout and "ヘッダ項目不足" in r.stdout
+        fails = check("negative_hud_missing", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails)
+
+        readme.write_text(
+            original.replace("avd_config_version: 1", "avd_config_version: 99"), encoding="utf-8"
+        )
+        r = run_cli(root)
+        ok = r.returncode == 2 and "avd_config_version 99 は履歴にありません" in r.stdout
+        fails = check(
+            "negative_avd_version_unknown", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails
+        )
+
+        readme.write_text(
+            original.replace("avd_config_version: 1", "avd_config_version: 0"), encoding="utf-8"
+        )
+        r = run_cli(root)
+        ok = r.returncode == 2 and "avd_config_sha256 不一致" in r.stdout
+        fails = check(
+            "negative_avd_version_sha_mismatch", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails
+        )
+
+        old_bytes = avd_old.read_bytes()
+        avd_old.write_bytes(old_bytes + b"\n")
+        readme.write_text(original, encoding="utf-8")
+        r = run_cli(root)
+        ok = r.returncode == 2 and "sha256 不一致" in r.stdout and "avd_config_history" in r.stdout
+        fails = check(
+            "negative_history_sha_mismatch", ok, f"rc={r.returncode} out={r.stdout.strip()}", fails
+        )
+        avd_old.write_bytes(old_bytes)
+
         readme.write_text(original.replace("APK(before): 0123456789abcdef0123456789abcdef", "APK(before): missing"), encoding="utf-8")
         r = run_cli(root)
         ok = r.returncode == 2 and "md5" in r.stdout

@@ -1,6 +1,6 @@
 size_bytes	path	sha256	status	reason
 7269	docs/evidence/268/RAW_MANIFEST.tsv	d9f00499cca09ddb19c3262e9ff62a9c02d8254381c858e5d4668e91b6301fd7	verified	raw capture manifest
-10003	docs/evidence/268/README.md	04ea21d057ea575c1532bfe538f4269355fb886ec310b0e0661da7e632fdc4bd	verified	#268 book page-turn click SoundPool v1.0 evidence (before/after)
+10112	docs/evidence/268/README.md	3174445ee5ba22b675e2be72938a8d4903361ca1698b52f814bcaf1a64e61eaf	verified	#268 book page-turn click SoundPool v1.0 evidence (before/after)
 7840	docs/evidence/268/capture_268.py	6d597dd04ea4d8ddbc109cd8951b9f0979c076b20865cae85f4ce7aecfc7365a	verified	#268 capture script
 2339	docs/evidence/268/measure_268.py	749124700016724b36bc610a034bfe0b532b3aa8ddbcdcd4550a9126cecc6c03	verified	#268 analysis script
 547	docs/evidence/268/results.tsv	bfcdb64b1f02d2bb51d05fa44c5454f838a0c8f723225d2ff916e4d4c3fdfa75	verified	#268 parsed results
