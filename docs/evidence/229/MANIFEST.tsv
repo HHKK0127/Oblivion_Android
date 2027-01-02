@@ -1,0 +1,20 @@
+size_bytes	path	sha256	status	reason
+2079	docs/evidence/229/CORRECTION.md	92b67696861ea5709fff87521ee1def786cafeeb915b2d8f859fafbdf7323307	legacy	#229 commit message correction (legacy)
+69816	docs/evidence/229/RAW_MANIFEST.tsv	12ac0caf16f96bd2e35822c9f04eb4c3aa40d9a20702deca26b183852e09f224	verified	#229 raw capture manifest
+11444	docs/evidence/229/README.md	ff007d781e439622579fb61a53250d6423c366829d40f9cc2f9fec35a0047e19	verified	#229 toggle UP-edge v1.0 evidence (3 levels x before/after x n=3)
+989391	docs/evidence/229/after_main.png	5f7e63b8b575cd65ab81633baa1159d0e1ddce90bed9207432f7fd3f86e525a5	legacy	legacy evidence (adoption 前, unchanged)
+605467	docs/evidence/229/after_q256_1280x960.png	0a30c876e2f445ab62dd58838e87103185f3d596cb350ed9ec8d96c944e15f5a	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/after_1280x960_r1/04_drag_up_out.png
+1061726	docs/evidence/229/after_q256_1920x1200.png	588f26c9c8b9080620bfea44c0c64826229e4539c6dc16b4a00411c32559be01	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/after_1920x1200_r1/04_drag_up_out.png
+222138	docs/evidence/229/after_q256_960x480.png	872eac43ab28789da9a04cfd667a6ae6f078901d2c9115f0a40c0bffcdc60fb1	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/after_960x480_r1/04_drag_up_out.png
+1185585	docs/evidence/229/after_race.png	57da56d503b7b18f88d3a771350307833c3581187b31ba6b711671cb00eb27a7	legacy	legacy evidence (adoption 前, unchanged)
+2549770	docs/evidence/229/after_title.png	c992c3c6264d98960918af6198bd1daa5b9e696024a0aada74053906bc306e52	legacy	legacy evidence (adoption 前, unchanged)
+390277	docs/evidence/229/before_q256_1280x960.png	cba2604847a8e2dc23056bc63e98a412af0847b148fdfae6ee23a3495a381d76	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/before_1280x960_r1/04_drag_up_out.png
+609009	docs/evidence/229/before_q256_1920x1200.png	5527d9d74b4ed2cd44a30800d68d271e532d8f490962af1cd3f25bf62825e19a	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/before_1920x1200_r1/04_drag_up_out.png
+108469	docs/evidence/229/before_q256_960x480.png	4671ddd62e59e03d85e2c2853b7933208c870931c9ed4a44236f044b5709bc2c	verified	#229 r1 256-color preview of D:/Oblivion_work/evidence_raw/229/before_960x480_r1/04_drag_up_out.png
+11542	docs/evidence/229/capture_229.py	91edbf7c2867a403ede074fc47c677f87d798728ea5c7a6f43974f040a5f5294	verified	#229 capture script
+5634	docs/evidence/229/diff_results.tsv	8d1c159f719001c5d07c7e57c1df87a5f49d2b79e37b395a5e6a890693b9b324	verified	#229 before/after and A/A diffs
+398080	docs/evidence/229/logcat-229-negative.txt	4b643f925cbdbd9ec0075e26ba3aebc30f7d4d93f89309c86e2aa49e88221faf	legacy	legacy evidence (adoption 前, unchanged)
+427802	docs/evidence/229/logcat-229.txt	9a3b05ca20a9011947204f38e9fa384b0689225dc0b200ff6f2d27de0a6a7f39	legacy	legacy evidence (adoption 前, unchanged)
+7765	docs/evidence/229/measure_229.py	ed99d6ae99ed04c970bd02b20771165b4dc3c3be15c17b9e77313dc52fbab5b4	verified	#229 analysis script
+63120	docs/evidence/229/negative_race_solid.png	b068d380efefb55b7ad0bba22af8ce26af6d3dba3c013b995aa21100df47dc1c	legacy	legacy evidence (adoption 前, unchanged)
+1357	docs/evidence/229/results.tsv	08c95b605639cacd07586d8f1b93e7a90fcfbc04d2e2183b09e5f419a4588fe6	verified	#229 per-run measurements
