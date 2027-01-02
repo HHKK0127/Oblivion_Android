@@ -15,7 +15,7 @@ claims:
   - {target: -, status: hypothesis, text: "## 6. 再計測（2026-12-09, HEAD `42ecb090`）"}
   - {target: -, status: hypothesis, text: "- **3 種の確認**: `#[0-9]+;`（セミコロン付き）＝ **0 件** ✓。8 桁日付（`#20090216`/`#20070919`）は lookahead により 4 桁 regex が**部分一致しない**（出現 16 だが候補 0）✓。`#1234` は regex に **5 回マッチするが対応表に無い**ため `$&`（不変）＝**置換 0** ✓（所在は `skills/loop-triage/SKILL.md` 以外に `tmp/re/00_numbering_ledger.md`・`tmp/re/v766_taskid_manual.md` にも増えた。いずれも不変）。"}
   - {target: -, status: hypothesis, text: "- (b)(c) を置換しない根拠: `#1234` は例示 PR、`#20090216`/`#20070919` は 8 桁日付で 4 桁チケット番号でない（前方一致の誤爆）。"}
-値表: claims.tsv#42405-42411, targets.tsv
+値表: claims.tsv#42434-42440, targets.tsv
 
 # v766 — task-id 一括書換の手作業リスト（読むだけ・置換しない）
 

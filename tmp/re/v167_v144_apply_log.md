@@ -35,7 +35,7 @@ claims:
   - {target: -, status: hypothesis, text: "| S6 | R14: v081 の `0x7B14BE`（2B 差）/ V5 表見出し `opid` / `cc×8` 飽和 | ドラフト元（v096 残1 / v094 §e R-f/R-g）が本タスクの指定ドラフトリスト外、対象ファイル（`v081_shader_ini_residual.md` / `v005_ghidra_gaps_report.md`）も B グループ対象外 → 「不明ならスキップ」に該当。**部分的カバー**: `0x7B14C0`（正値）は本タスクで docs へ挿入した (4c) 表 I6 行に反映済み | 親セッションで可否裁定（v096/v094 ドラフトを明示した再タスク） |"}
   - {target: -, status: hypothesis, text: "| S8 | b16 §4-3（行 203）の「種別 0x12 の**グローバルレジストリ**（[0xba9de4]…）から引く」表現 | v138 §3 訂正表の対象は §2-4 / §2-5 / §4-1 の 3 行のみで §4-3 は明示されていない（訂正表外のため未編集） | 次ラウンドで v138 §3 の追記対象に含めるか裁定 |"}
   - {target: -, status: hypothesis, text: "| docs SHA256 | `1B9E3DFF…40627` → **`f7f09ffecb569898186eb943c07909f1c8948f0947e3d2195688cd3f3dbbb770`**。bak16 との difflib 突合で **差分ハング = 予定 6 件のみ**（予定外差分 0） |"}
-値表: claims.tsv#10381-10407, targets.tsv
+値表: claims.tsv#10410-10436, targets.tsv
 
 # v167_v144_apply_log.md — V144【要承認】訂正束14件 + V136 (4c) の適用ログ
 

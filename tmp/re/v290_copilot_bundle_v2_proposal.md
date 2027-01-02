@@ -21,7 +21,7 @@ claims:
   - {target: -, status: hypothesis, text: "1. **v261 L59 の「GetBarterGold … @0x4F5A80 経由 opid 0x10F8」は誤記**: GetBarterGold の正 opid は **`0x1108`**（index 427）。`0x10F8` は `modpcfame`。`SCRIPT_OPCODE_TABLE` 側（0x1108）は正 → v261 本文に訂正注記が要る（既存本体は無編集）。"}
   - {target: -, status: hypothesis, text: "2. **v261 L59/L94 の「fame/infamy 系(0x5F1910@0x1D)」** → 依頼2-1 の再検証結果で確定後に注記（v279/v280 の 0x1D=Mercantile 確定と両立させる）。"}
   - {target: -, status: hypothesis, text: "- 検証: 着手時に `probe_harness.py selftest` **4/4 PASS**（`bytes@0x504050` / `bytes@0x4FB580` / `string@0xA7035C` / `opid0x0015 impl@0x504560`）。"}
-値表: claims.tsv#21260-21272, targets.tsv
+値表: claims.tsv#21289-21301, targets.tsv
 
 # RE 依頼バンドル v2（提案）— 会話テーマ→商人判定の具象表 / GetBarterGold 詳細 — 2026-11-05
 

@@ -52,7 +52,7 @@ claims:
   - {target: -, status: hypothesis, text: "| N-27 | FUN_005D3230（コンソール save 経路）の param_1=0,0,0 引数とメッセージ 0x40f の対応、および Menu 決定系（セーブメニュー UI→FUN_00465130）の具体的な menu-ID 到達が未走査（経路の性質は裁定済み＝.ess、特定のみ残る粒度） | 低 |"}
   - {target: -, status: hypothesis, text: "- **EXE**: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（PE 手動解析: ImageBase 0x400000。.text VA 0x401000 raw 0x400 / .rdata VA 0xA28000 raw 0x627200 / .data VA 0xB02000 raw 0x700C00 rawsize 0x30C00）。capstone 5.0.7（skipdata＋detail）。"}
   - {target: -, status: hypothesis, text: "- **本タスクの走査規模**: decompiled.c 全関数マーカー索引化＋.text 総当り（indirect call/jmp [reg+disp] 全数、add→call パターン、direct E8/E9 呼出し元、imm32 参照、CRT 初期化テーブル、記述子構築 call 0x70E220）。scanA(ディスパッチ/セーブチェーン呼出し)・scanB(vtable スロット実測)・scanC(disp 全数)・scanD(エンジン帯フィルタ)・scanE(トークン/CRT)・scanF(0xB33A34 参照/記述子/文字列)・scanG(0x749280機構)・scanH(フラグ書手)・scanI(文字列/呼出し)・scanJ(band 分類/vtable 参照)・scanK(add→call/jmp/direct callers)。"}
-値表: claims.tsv#16287-16330, targets.tsv
+値表: claims.tsv#16316-16359, targets.tsv
 
 # v241_port_mgef_residuals6.md — 移植 MGEF 残点第6束（N-21..N-23 裁定）
 

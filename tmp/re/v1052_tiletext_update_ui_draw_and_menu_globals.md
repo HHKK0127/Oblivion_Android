@@ -17,7 +17,7 @@ claims:
   - {target: 0x5c4340, status: confirmed, text: "race_sex_menu.xml に sMain/sShape 等の tile name は存在せず、候補 19 件が共通して対応する XML は template race_template_pane (<rect name=\"race_pane\">、id 100、<user0>0</user0>、:247-275) のみ。XML の user0 literal 0 は 0x5C4340 が引数値で上書きするため、候補 tile の実 user0 は静的固定値ではなく実行時の 0xB3B5D4 連番 (0x5C4381..0x5C439B)。`[確定(命令)]`"}
   - {target: 0x58a5ff, status: confirmed, text: "factory 0x587D20 の default 4 件のうち 0x405(1029) は名前登録 0x58A0A0 に &BirthSignMenu; として登録される (0x58A5FF push 0x405、0x58A604 push 0xA6A774) が factory jump table は default 0x588794 を指し、EXE に birthsign_menu.xml のパス文字列も生成関数も無い (§59.4)。0x407(1031)/0x409(1033)/0x41A(1050) は名前登録 push が objdump 全体で 0 件、factory target も無く、XML パスも無い。4 件の欠番理由は未確認 (1029 のみ名前登録だけ残存まで確定)。`[確定(命令)]`"}
   - {target: 0x58e870, status: hypothesis, text: "UI render 0x57F170 (frame loop 0x579F39) は 0x57F36E で 0x58FBA0 → 0x58FC3E で 0x58E870/0x58E876 を呼び、0x58E870 は子配列 +0xB0/+0xB6 を index 0..N-1 で走査 (0x58F8E2..0x58F901) し TileText (class id 0x387) の vtable+8 (0x592390) を呼ぶ。同一メニュー内の描画順は子配列 index 順。メニュー横断順・3D シーンとの前後・UI の Z ステート/near-far は未確認。`[部分確定]`"}
-値表: claims.tsv#5949-5957, targets.tsv
+値表: claims.tsv#5978-5986, targets.tsv
 
 # v1052 — #227 最終残点（更新ラッパ・P+0x34・UI 描画順・globals・0x57E7C0・factory 欠番）
 

@@ -206,7 +206,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `v248_scanK.py`（0x4E0000..0x540000 の直値・dword 読み走査＝該当 0 件の負証拠）"}
   - {target: -, status: hypothesis, text: "- `v248_scanL.py`（コマンド表消費関数の `[reg+0x10..0x13]` 全走査 / byte アクセス 26 件の全列挙）"}
   - {target: -, status: hypothesis, text: "- `v248_scanM.py`（0xA69670..0xA696C0 ダンプ / COL 3 件のデコードと型名 / 0x982D85 / 0x5844D0 / 0x584470）"}
-値表: claims.tsv#17122-17319, targets.tsv
+値表: claims.tsv#17151-17348, targets.tsv
 
 # v248_port_saveslot_residuals3.md — 移植セーブ経路残点第3束（N-32..N-36 裁定）
 

@@ -104,7 +104,7 @@ claims:
   - {target: -, status: hypothesis, text: "12. **+0xE4..F0 alloc 直書き 0 件**: ctor D6 全読（150 行 disasm）で +0xE4..F0 への `call 0x401F00` が存在せず、`push 8` の結果が +0x174 へ向くことのみを確認（v193 §2-177e と再現一致）。"}
   - {target: -, status: hypothesis, text: "- **ノックダウン状態機械**: 7 値 FSM を移植版のアクター状態として再現する場合、要点は (a) impulse 受信で 2 → 1（倒れ）→ 3（GetUp 探索）→ 5（アニメ再生）→ 0/6（復帰）という**直列のライフサイクル**と、anim なし ragdoll 経路（4→3）の分岐、(b) 途中割り込みは「相手死亡（vt+0x198）」「既に state6」「GetKnockedState==6」の3ガードで遮断される設計、(c) OnKnockout イベント（mask 0x40）は state 进入時と state1/2 の更新時に**再送出**されること。GetUp アニム欠落時はエラーログ＋vt+0x2F8（後始末）へフォールバックするため、アニメ資産が無い環境でも**状態がスタックしない**。値の bool 化（{3,4}→true）はスクリプト公開面のため再現する価値があるが、内部は 0..6 の整数で保持すること。"} # precheck: allow-cn
   - {target: -, status: hypothesis, text: "- **キー入力の sentinel 値**: `0x80000000 | VK` 形式の保留マーカーは移植版でも「押下中特殊キー」のスタックとして使えるが、+0x11C というオフセット依存の暗黙共有は避け、専用の `pendingKey` フィールドへ分離すること（本 EXE でも process と UI の同名オフセットは無関係＝この教训の実例）。"} # precheck: allow-cn
-値表: claims.tsv#13772-13867, targets.tsv
+値表: claims.tsv#13801-13896, targets.tsv
 
 # v200_process_list_residuals.md — V187: process/list 束（KnockedState 値名・+0xE4..F0 元素型）
 

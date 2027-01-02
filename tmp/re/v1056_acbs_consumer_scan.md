@@ -14,7 +14,7 @@ claims:
   - {target: 0x40f47f, status: confirmed, text: "byte[0xB33398+4] への明示書込は 0x40F47F の `mov byte[eax+4],0` のみ (eax=[0xB33398]、0x40F476 直後)。ctor 0x404A03 の初期化も 0。このグローバルを参照する約 181 関数を objdump で走査した範囲では、byte[+4] に非0を書く命令は見つからない。`[確定(命令)]`（ポインタ引数経由の書き手の完全 taint 解析は未実施のため [部分確定] を含む）"}
   - {target: 0x51c980, status: confirmed, text: "0x51C980 帯 (CREA stat のレベル依存 virtual) が FUN_004677f0 を 8 回呼ぶ (0x51c99a から 0x51cc17 まで)。これは v1048 v1051 の『CREA のレベル依存 stat virtual 群が FUN_004677f0 を gate に読む』記述と一致し、消費者は stat 計算のみで ACBS calcMin/calcMax を別途読む関数は無い。`[確定(命令)]`"}
   - {target: 0x5e1fd0, status: confirmed, text: "0x5E1FD0 (vt+0x170 で base を取り +0x24 を FUN_004677f0 へ jmp) の E8 call は .text に 0 件 (tail jmp 経由)。FUN_004677f0 を直接 call するのは 0x5EA456 のみで、これは別関数 (0x5E1FD0 呼出側) からの call。`[部分確定]`（0x5EA456 の所属関数 head は未確定）"}
-値表: claims.tsv#5979-5984, targets.tsv
+値表: claims.tsv#6008-6013, targets.tsv
 
 # v1056 — #284/T1 FUN_004677f0 の全 call site と [0xB33398]+4 の静的書込走査
 

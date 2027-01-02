@@ -20,7 +20,7 @@ claims:
   - {target: 0x58bee0, status: confirmed, text: "0x58BEE0(slot, force) の arg は force フラグ。値が旧値と等しく 0x589770()==0 のとき arg=0 なら 0x58C93B へスキップ、arg=1 なら 0x58C8F8 の適用処理を実行する。`[確定(命令)]`"}
   - {target: 0x5825e4, status: confirmed, text: "0x5825E4/0x5825FA は [esi+0x98] (Tile*) を this として SetFloat(0xFE1) に 1.0→0.0 を書く (push ecx はスロット確保で fstp [esp] が値に置換)。[esi+0x98] は float 値ではなく tile ポインタ。C++ の clicked 書込 10 site は全て 1.0/0.0。`[確定(命令)]`"}
   - {target: 0x588794, status: confirmed, text: "class factory 0x587D20 の default 4 件 (id 1029/1031/1033/1050) は 0x588794 で文字列 'Unknown menu class!' を 0x4A7A60 に出し、xor eax,eax で NULL を返す。`[確定(命令)]`"}
-値表: claims.tsv#5923-5934, targets.tsv
+値表: claims.tsv#5952-5963, targets.tsv
 
 # v1049 — #227 TileText 残点 R1〜R8・R10 の追加確定
 

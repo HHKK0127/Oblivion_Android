@@ -15,7 +15,7 @@ claims:
   - {target: 0x70cf00, status: confirmed, text: "byte[+0x104]==0 のとき (je 成立) 0x70CF00..0x70D04F を実行し、near(N)=camera+0xfc、far(F)=camera+0x100、左右 ±tan(FOV/2)、上下 ±tan*(H/W) から行列を組む。unicorn 実行 (N=10,F=20480,FOV75°,H/W=1200/1920) の出力 16 float: [0,0,1.303225,0][0,2.085161,0,0][1.000489,0,0,-10.004885][1,0,0,0]。1.303225=2/(R-L), 2.085161=2/(T-B), 1.000489=F/(F-N), -10.004885=-N*F/(F-N)。`[確定(命令)]`"}
   - {target: 0x70cde8, status: confirmed, text: "byte[+0x104]!=0 のとき (je 不成立) 0x70CDE8..0x70CEFF を実行する。unicorn 実行 (同パラメータ) の出力 16 float: [0,0,1.303225,0][0,2.085161,0,0][20470,0,0,-204700][0,0,0,1]。x/y スケール (1.303225/2.085161) は透視経路と同一で、z/w 成分が (F-N)=20470 と -(F-N)*N=-204700、最終行が (0,0,0,1) のアフィン形式。`[確定(命令)]`"}
   - {target: 0x411160, status: confirmed, text: "0x411160 は Interface 2D シーン (scene+0xe8=1) の frustum を組む。0x41118e fmul [0xa31c78](=π/180) → 0x411198 fmul [0xa2faa0](=0.5) で FOV75° の半角を rad 化 → 0x4111f5 call 0x983af0 (tan) → 左右 ±tan、上下 ±tan*(H/W) を作り camera+0xec..+0xf8、near/far を camera+0xfc/+0x100、0x4111a2 call 0x70de60(0) で flag=0 にする。far は 0x4111a7 call 0x410ee0 が scene+0xe8!=0 で _DAT_00a31bac=20480.0 を返す。camera+0x10c=far/near (0x4111c2 fdiv) = 2048.0。`[確定(命令)]`"}
-値表: claims.tsv#5972-5978, targets.tsv
+値表: claims.tsv#6001-6007, targets.tsv
 
 # v1055 — #227 Interface 2D camera の投影行列式（byte[+0x104] 分岐と透視スカラー）
 
