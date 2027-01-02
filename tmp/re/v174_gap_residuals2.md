@@ -54,7 +54,7 @@ claims:
   - {target: -, status: hypothesis, text: "- **Rs4**: buggy `{'direct':164,'memabs':6210}`（P3 unlabeled 40,724 / mix 40,502+222 / band 009E27B0..009E4200 = v140 公表一致）/ fixed `{'direct':164,'memabs':13}`（band 00700A9A..00700F06 = v162/v165 一致）。FF15 総サイト 7,035。"}
   - {target: -, status: hypothesis, text: "- **Rs5**: v140d_out の実行行 `66 not in R1+adj: 6 -> 0x4672D0 0x4F65B0 0x4F7750 0x4F7800 0x4F78B0 0x4F7EF0` / `66 in R1+adj: 60` を直接確認。"}
   - {target: -, status: hypothesis, text: "- 新規スクリプト（すべて `%TEMP%\\opencode\\`）: `v174_p1.py`（R-l+R-m）/ `v174_p2.py`（R-m hint/name + R-a/R-h 初回）/ `v174_p3.py`（.rdata 全域スキャン）/ `v174_p4.py`（FuncInfo 検証 + vtable 参照）/ `v174_p5.py`・`v174_p5dbg.py`（R-f 定義探索）/ `v174_p6.py`（R-f 再現+突合）/ `v174_p7.py`（Rs4 memabs）/ `v174_p8.py`（0x980EA4/Rs5）。"}
-値表: claims.tsv#10835-10880, targets.tsv
+値表: claims.tsv#10879-10924, targets.tsv
 
 # V174 — gap/E8 残点と read_ptr 防御修正束の裁定（tmp/re/v174_gap_residuals2.md）
 

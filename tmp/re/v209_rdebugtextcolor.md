@@ -103,7 +103,7 @@ claims:
   - {target: -, status: hypothesis, text: "3. **`>>8` の B 桁＝alpha 強制 0xFF が常に成り立つかは ReadOne 経路のみで確認**（bare hex 6 桁経路＝移植の sHexColor 相当は EXE 側に存在しない。移植固有の拡張なので注意）。"}
   - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（image_base 0x400000, x86 PE32）"}
   - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）、.text VA 0x401000/file 0x400、.rdata 0xA28000/0x627200、.data 0xB02000/0x700C00"}
-値表: claims.tsv#14220-14314, targets.tsv
+値表: claims.tsv#14264-14358, targets.tsv
 
 # V209: `rDebugTextColor` packed 色バイト順の RE 裏取り（2026-10-31）
 

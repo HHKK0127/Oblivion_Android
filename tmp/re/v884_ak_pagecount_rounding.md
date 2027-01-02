@@ -193,7 +193,7 @@ claims:
   - {target: -, status: hypothesis, text: "1. 0x577840 / 0x577A10 を読み、ページ確定条件（高さ・行数・タグ）と S+0x24（pagenum）の使われ方を確定する。"}
   - {target: -, status: hypothesis, text: "2. BookMenu（vtable 0xA6B334、本体 0x595C00〜0x596100）で pagenum をどう進め、pagecount をどこから得るかを追う。"}
   - {target: -, status: hypothesis, text: "必要なら `push $0xfd7` / `push $0xfef` 以外の経路（trait ツリー直読み）を探す。"}
-値表: claims.tsv#44853-45037, targets.tsv
+値表: claims.tsv#44897-45081, targets.tsv
 
 # v884 AK — Book pagecount の丸め（task 261.2.2）
 

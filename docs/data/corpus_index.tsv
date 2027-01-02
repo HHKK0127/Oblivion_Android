@@ -95,6 +95,11 @@ v1040	tmp/re/v1040_mgef_assoc_flags.md	確定	v1040 — #282 MGEF DATA+8 (Assoc 
 v1041	tmp/re/v1041_empty_spell_list_string.md	確定	v1041 — #263 空の呪文リスト（MagicMenu 0 件）に原作文言は無い	none		2026-12-24
 v1042	tmp/re/v1042_settings_copy_null_ruling.md	確定	v1042 — #42 Settings/Controls 文字列コピー null 経路（0x57C240 は [0x0] 読み、0x59BE50 は別関数で安全）	none		2026-12-24
 v1043	tmp/re/v1043_combat_magic_formula_audit.md	確定	v1043 — #245 戦闘・魔法・アーマー・疲労の計算式突合（UESP 一次資料 × EXE 実装 × ESM 実値）	none		2026-12-25
+v1049	tmp/re/v1049_tiletext_residuals_r1_r10.md	確定	v1049 — #227 TileText 残点 R1〜R8・R10 の追加確定（font未設定OOB・送り式・fontフラグwriter・色式・clicked訂正）	none		2026-12-30
+v1050	tmp/re/v1050_tiletext_pagecount_wrap_ui_input.md	確定	v1050 — #227 TileText 残点追加確定（pagecount 転記・WrapParams+0x18・0x57D7A0 単位・id90 遷移・XInput・UI 投影）	none		2026-12-31
+v1052	tmp/re/v1052_tiletext_update_ui_draw_and_menu_globals.md	確定	v1052 — #227 最終残点（0x707370 更新ラッパ・P+0x34 consumer・UI 描画順・id90 globals・0x57E7C0 呼出・factory 欠番）	none		2026-12-31
+v1054	tmp/re/v1054_ui_draw_order_z_camera.md	確定	v1054 — #227 UI 描画順・movie overlay Z ステート・Interface 2D camera near/far（v596 訂正）	none		2027-01-01
+v1055	tmp/re/v1055_ui_camera_projection_matrix.md	確定	v1055 — #227 Interface 2D camera の投影行列式（byte[+0x104] 分岐と透視スカラー）	none		2027-01-02
 v121	tmp/re/v121_gt_corrections.md	確定	V121: GT 不整合 5 件の訂正案（分析成果物・編集前レポート）	none		2026-10-26
 v126	tmp/re/v126_bind_crt_bootstrap.md	確定	V126: .bind 複号ブートストラップ → CRT startup 接続の解読と CRT 関数境界の確定	none		2026-10-26
 v127	tmp/re/v127_labelless_cat3.md	確定	V127: ラベルなし関数列挙の第3カテゴリ（デコンパイル無領域）と gap 内複数ブロックの独立性判定	none		2026-10-26

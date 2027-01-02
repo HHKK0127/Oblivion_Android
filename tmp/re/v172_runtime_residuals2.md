@@ -190,7 +190,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 11 | 0x977C50 共有 opcode | 7 件 | 7/7（v158 の「7 個」を全数確認） | OK |"}
   - {target: -, status: hypothesis, text: "| 12 | +0x58 direct_store 行 | 5 件 | 5/5（TestLocalMap×2/ShowPivot×2/SetPos×1） | OK |"}
   - {target: -, status: hypothesis, text: "| 14 | 0x4E3F30 の script 帯直接呼出し | 0 | 0（0x49F950 の script 帯は 0x447490 のみ、dispatcher なし） | OK |"}
-値表: claims.tsv#10522-10703, targets.tsv
+値表: claims.tsv#10566-10747, targets.tsv
 
 # V172: opcode 実行時残点 第2束（12件）— Begin u32 / +0x24 / FAB20 タグ表 / R1 scratch / RunScript 8引数 / emit wrapper 所有者 / serial キャッシュ / type0x3D / Update 内部順序 / 台帳結合 / +0x58 帰属 / slot+0x190
 

@@ -37,7 +37,7 @@ claims:
   - {target: -, status: hypothesis, text: "ledger has 0x40DF80/0x98769C/0x981C6B : False / False / False"}
   - {target: -, status: hypothesis, text: "E8->0x98769C : [] E9->0x98769C : ['0x987881'](内部)"}
   - {target: -, status: hypothesis, text: "`v280_spot.py`: gap 境界 4 点（ret/int3/start/ret 0x10/int3）+ `call 0x40C350` と `call WinMain` の rel32 解析先を全一致確認。"}
-値表: claims.tsv#49725-49751, targets.tsv
+値表: claims.tsv#49769-49795, targets.tsv
 
 # v959_gap_caller_winmain.md — 依頼2: FUN_0040c350 唯一呼出し元 0x40F580（無名 gap）の特定（v093-bundle 2026-11-05）
 

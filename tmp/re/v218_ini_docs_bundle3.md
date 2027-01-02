@@ -115,7 +115,7 @@ claims:
   - {target: -, status: hypothesis, text: "5. **`uQuadraticMethod` 隣の 0xB08164**（項2）: node 0xB08160(uQuadraticMethod) の name* スロットであり独立ノードではないことを実測で確定。v208 の「node 0xB08138–0xB08190」は「13 スロット中 12 ノード」の注記付きで読むこと。優先度 低（メモ）。"}
   - {target: -, status: hypothesis, text: "- EXE: `D:\\Cargo\\Ghidra\\temp\\Oblivion_Steam版\\Oblivion.exe`（image_base 0x400000, x86 PE32, 7,898,624 B, SHA-256 `a8f313845c1545e9a60e1e995961eef4c033115da9443f6d756341df3c2b7dc6`）。比較用に `D:\\Cargo\\Ghidra\\temp\\OblivionStandalone.exe`（同 SHA-256 = 同一バイナリ）。"}
   - {target: -, status: hypothesis, text: "- capstone 5.0.7（skipdata）、.text VA 0x401000/file 0x400、.rdata VA 0xA28000/file 0x627200、.data VA 0xB02000/file 0x700C00。"}
-値表: claims.tsv#14578-14684, targets.tsv
+値表: claims.tsv#14622-14728, targets.tsv
 
 # V218: INI/文書整備束第3 — rel6/§43 訂正ドラフト・registries 補遺・未参照リテラル・Controls 表記差・母集団差・文書訂正・GameSetting map 仕様化
 
