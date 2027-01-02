@@ -139,7 +139,7 @@ claims:
   - {target: -, status: hypothesis, text: "- weapon type 名テーブル（6 本、`0xB086D0`）は enum→文字列表としてそのまま移植可能。"}
   - {target: -, status: hypothesis, text: "- ゲーム時計（0xB332E0 相当）は「現在時刻(時, 0..24 wrap)＋時間尺度」の2フィールドとし、経過秒クロック（0xB3BCF0 相当）へは実時間/ゲーム時間の両パスで加算する設計を再現。INI キーは持ちたない runtime 値として扱う。"}
   - {target: -, status: hypothesis, text: "- Havok 起動順序: メモリ（bhkMemory＋printf）→ レジストリ登録 → HavokError グローバル差替え → world 構築（ahkWorld ctor が `[0xBA7FB0]` 等のグローバルを読む）の順を保つこと。"}
-値表: claims.tsv#14552-14682, targets.tsv
+値表: claims.tsv#14571-14701, targets.tsv
 
 # v217_process_havok_residuals2.md — process/Havok 残点第2束（V-204-1..5 ＋ v205 残点5件）
 

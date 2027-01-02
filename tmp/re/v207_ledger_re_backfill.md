@@ -14,7 +14,7 @@ claims:
   - {target: -, status: hypothesis, text: "| 4 | `opencode-re-v167-letter-audit-20261031` | 2026-10-31T10:05:00Z | medium | re | letter-row 55件棚卸し v180（(a)解決21 / (b)人間待ち9 / (c)未着手25 → 8束化して V169–V176 として起票、ロードマップ接続・KPI影響・人間判断6件） |"}
   - {target: -, status: hypothesis, text: "| 5 | `opencode-re-docs-entrust-9value-20261031` | 2026-10-31T10:05:00Z | high | re | 正本改訂連託（§70.14 12→9値訂正の RE セッション連託・14:56:37 配信/受領/対象行特定/編集着手、rel3 §1-C 必須2件 A-1/A-2 は 10-30 適用済み、擬似5件は V201 起票済、真 dangling 3件・実質リンク切れ率 4.09%） |"}
   - {target: -, status: hypothesis, text: "| 6 | `opencode-re-backfill-status-20261031` | 2026-10-31T10:05:00Z | medium | status | バックフィル完了時の現況サマリ（残課題: V168 Ghidra 台帳反映バッチ H1–H7 待ち、V191/V192 未着手、V193 AddTopic [PORT] 起票のみ、V201/V203 未着手、Supermemory 反映は V204 別タスク・sync 禁止、GT/docs 待ちドラフト一覧） |"}
-値表: claims.tsv#14287-14292, targets.tsv
+値表: claims.tsv#14306-14311, targets.tsv
 
 # V207: 台帳 session-memory.json への RE 側成果バックフィル（2026-10-26〜10-30 分）
 

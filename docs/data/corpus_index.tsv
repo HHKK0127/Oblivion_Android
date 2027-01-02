@@ -97,6 +97,7 @@ v1042	tmp/re/v1042_settings_copy_null_ruling.md	確定	v1042 — #42 Settings/Co
 v1043	tmp/re/v1043_combat_magic_formula_audit.md	確定	v1043 — #245 戦闘・魔法・アーマー・疲労の計算式突合（UESP 一次資料 × EXE 実装 × ESM 実値）	none		2026-12-25
 v1044	tmp/re/v1044_race_name_click_confirm_subject.md	確定	v1044 — #364/#255 残RE: race_name(id 10) タップの発火エッジと確認文の主語・冠詞実値	none		2026-12-29
 v1045	tmp/re/v1045_bhk_packed_shape_collection_path.md	確定	v1045 — #254 bhkPackedNiTriStripsShape の engine 側 hkShapeCollection 生成経路（20.0.0.5 実検体）	none		2026-12-29
+v1046	tmp/re/v1046_facegen_residuals.md	確定	v1046 — #365 FaceGen 残RE: S7 外部重み供給元・修飾 8/11・9/10 連動・顔 DDS age(BlockA)・_50.NIF 到達不能・BSNiNodeBiped 容器	none		2026-12-29
 v1047	tmp/re/v1047_tiletext_menu_residuals.md	確定	v1047 — #227 TileText 経路の静的確定（送り幅 3 項/2 項・justify・font 解決）と残点・#137 非再現の範囲	none		2026-12-29
 v1048	tmp/re/v1048_acbs_calcminmax_level_ruling.md	確定	v1048 — #284/T1 ACBS calcMin/calcMax と PC Level Offset のレベル解決規則（FUN_004677f0）	none		2026-12-30
 v1049	tmp/re/v1049_tiletext_residuals_r1_r10.md	確定	v1049 — #227 TileText 残点 R1〜R8・R10 の追加確定（font未設定OOB・送り式・fontフラグwriter・色式・clicked訂正）	none		2026-12-30

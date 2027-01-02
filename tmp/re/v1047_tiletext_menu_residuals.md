@@ -17,7 +17,7 @@ claims:
   - {target: 0x578b7a, status: hypothesis, text: "pagenum(0xFD7) は 0x578C10→0x578960 の node+0x18 に入り、0x578B7A でデクリメントされるスキップカウンタ。大小比較命令は 0 件。node vtable 0xA68A70 の RTTI は NiTList<class TextPage::FontManager*> で、フィールド解釈の不一致は部分確定。`[部分確定]`"}
   - {target: 0x6ff8a0, status: hypothesis, text: "TileText の描画出口は 0x590580（ノード構築）→0x6FF8A0（描画）。depth(0xFAB) は translate.y に -0.008*depth で入る別軸視差でソートキーではなく、子は vtable 0xA7E38C の +0x84=0x70AF00 で append される。TileText 自身は背景/子→自テキストの順。メニューバッチ横断の最終順と UI カメラ向きは未確定。`[部分確定]`"}
   - {target: 0x5825e4, status: confirmed, text: "clicked(0xFE1) は C++ 側では write-only で、push 0xFE1 は登録 1 + SetFloat 10 の 11 site、GetFloat は 0。値は fld1(1) 4 site / fldz(0) 4 site / [esi+0x98] 2 site。XML 側は add/sub の ±1 ステップのみで mul 0。`[確定(命令)][確定(XML)]`"}
-値表: claims.tsv#5938-5946, targets.tsv
+値表: claims.tsv#5957-5965, targets.tsv
 
 # v1047 — #227 TileText 経路の静的確定と残点・#137 非再現の範囲
 

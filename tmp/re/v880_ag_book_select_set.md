@@ -36,7 +36,7 @@ claims:
   - {target: -, status: hypothesis, text: "5. **DESC 長 0 の扱い** → `00001101` の `DESC=b'\\x00'` を「長さ 1」と数えず 0 と数えることを確認"}
   - {target: -, status: hypothesis, text: "- `00022B05` の不正タグ行が原作でどう解釈されるか（行単位で切れるか）は未実行。"}
   - {target: -, status: hypothesis, text: "- ファイル名の FormID は 8 桁大文字 16 進（例 `000AA07E`）。小文字指定が必要ならリネームが要る。"}
-値表: claims.tsv#44734-44761, targets.tsv
+値表: claims.tsv#44753-44780, targets.tsv
 
 # v880 AG — BOOK(DESC) 試験集合の選定（read-only）
 

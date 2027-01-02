@@ -144,7 +144,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `v246_scanY.py`（Y1: 0x5ACB40 実命令 / Y2: `mov ecx,0xB0613C` 40 件の後続 call / Y4: TESFlora ctor）"}
   - {target: -, status: hypothesis, text: "- `v246_scanZ.py`（Z1: FUN_0055E000 / Z3: 0xB0613C 参照の opcode 分類 / Z4: 0xA69680）"}
   - {target: -, status: hypothesis, text: "- `v246_scanAA.py`（AA1: key 等値 / AA2: `*out=[node+8]` / AA3: 0x42BBxx 帯）"}
-値表: claims.tsv#16927-17062, targets.tsv
+値表: claims.tsv#16946-17081, targets.tsv
 
 # v246_port_saveslot_residuals2.md — 移植セーブ経路残点第2束（N-28..N-31 裁定）
 
