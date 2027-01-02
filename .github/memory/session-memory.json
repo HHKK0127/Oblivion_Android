@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T05:58:30Z",
+  "lastUpdated": "2027-01-02T07:27:53Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17886,15 +17886,32 @@
         "emulator"
       ],
       "content": "2027-01-02 #229/#230 chargen タッチ修正を master a8a2e569 へ land（実装 f8e03986 / 証跡 b2e77869 / allowlist 325e9331 / STATE a8a2e569）。v1.0 3 水準（1280x960/1920x1200/960x480）× before/after × n=3。after #229: drag_out/cancel/other_row=0 px、tap_race 1536/2482/427 px・log_tap_up=1、gender_up 1203/1916/337 px、before は DOWN 発火（drag_out 1536/2482/427・cancel 1350/2149/356・tap 1666/2648/445・other_row 1818/2858/499、gender 0）。after #230: move_out=move_back=shown（tab 3780/5878/900、done 6489/10585/901、toggle 14246/22473/3711）、before move_out=move_back=0、main_after_up=0。A/A 0 px。verifier 実装・証跡とも APPROVE。master CI 53255886459 success（WIP pass）。罠: emulator 復元データの /data/data は SELinux category が残り title gate timeout → chcon -R u:object_r:app_data_file:s0 が必要。実機 G0011K0602760BPN タッチ感は未確認。slider タップは #8 残りへ。"
+    },
+    {
+      "id": "opencode-evidence-rules-hardening-avd-version-20270102",
+      "timestamp": "2027-01-02T07:27:53Z",
+      "priority": "high",
+      "category": "decision",
+      "tags": [
+        "emulator-rules",
+        "v1.0",
+        "avd_config",
+        "check_evidence_env",
+        "evidence",
+        "avd_config_version",
+        "hud",
+        "rotation"
+      ],
+      "content": "2027-01-02 v1.0 証跡ルール追補3を master 305acfae へ land（branch rules-evidence-hardening、verifier APPROVE）。EMULATOR_RULES §9 に hud 追加、既存 6 証跡 README に hud と avd_config_version:0 を追記し MANIFEST の README size/sha 更新。#229 結果表に gender_down（全水準 0 px）、#230 に Gender 未対応（t#368/t#369）。rotation 正典=0 を AGENTS と rules §1.6 に統一。SELinux 不整合は chcon -R u:object_r:app_data_file:s0 /data/data/com.example.oblivion/files で復旧（restorecon 不可）。avd_config は config_version=1（sha 3e222f35…）・旧版 avd_config_v0.ini（sha bc28ff78…）・history.tsv で版管理、launch_args に -no-snapshot-load -no-snapshot-save、通常 run は avd_launch_mismatch:no。check_evidence_env.py は history の版/path/sha・現行 config_version・README の版+sha 組・hud を検査、test に陰性対照 5 種追加。CI: branch 53262111482 は WIP limit active>10 のみ failure、master CI 53264733839 success / Real-data 53264733804 success。罠: check_wip_limit.py はローカルで refs/heads と refs/remotes/origin を二重計上するためローカル件数は CI より多く出る（CI fresh clone は remote のみ）。"
     }
   ],
   "metadata": {
-    "totalEntries": 1202,
+    "totalEntries": 1203,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-02T05:58:30Z",
-    "entry_count": 1202,
-    "last_updated": "2027-01-02T05:58:30Z"
+    "lastUpdated": "2027-01-02T07:27:53Z",
+    "entry_count": 1203,
+    "last_updated": "2027-01-02T07:27:53Z"
   },
-  "last_updated": "2027-01-02T05:58:30Z"
+  "last_updated": "2027-01-02T07:27:53Z"
 }
