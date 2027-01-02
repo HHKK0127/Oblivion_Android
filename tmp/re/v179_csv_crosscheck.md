@@ -34,7 +34,7 @@ claims:
   - {target: -, status: hypothesis, text: "0x001D incl = 2,321 + 72 = 2,393 ✅ (v176 target)"}
   - {target: -, status: hypothesis, text: "- 台帳 §67.6 の現行 112 行はすべて tail-excl 値（mismatch 0）= **incl GT への更新前状態**。v176 の「110 行不変・2 行（:10932 `0x001D`=2,321 / :10933 `0x0011`=2,023）のみ更新」裁定と完全整合。N8 の 12 ファイル 16 箇所は F1 バッチ待ち（本タスクでは未編集）。"}
   - {target: -, status: hypothesis, text: "| R1 | v170 の dup 4 VA（`009B055A` 等）は自己申告済みだが、台帳反映バッチ（relmap §4-#1）で **backlog 側を drop するか二重登録するか**の裁定が必要 | 中（反映バッチ時） |"}
-値表: claims.tsv#11259-11284, targets.tsv
+値表: claims.tsv#11265-11290, targets.tsv
 
 # v179: 台帳 CSV 突合（未突合組合せ一括消化）【分析報告・編集なし】
 

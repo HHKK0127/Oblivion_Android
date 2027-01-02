@@ -74,7 +74,7 @@ claims:
   - {target: -, status: hypothesis, text: "| `v142_p7_actor.py` | **Actor vtable slot 実体＋「new(0x154)→FUN_00478730」3 呼出し点の ecx 経路実証**（0x667E2E で [ebp+0x5C8] 格納を発見） |"}
   - {target: -, status: hypothesis, text: "| `v142_p8_setter.py` | vtable+0x16C 実体探索＋関連文脈（\"This npc … already been used.\" 等） |"}
   - {target: -, status: hypothesis, text: "| `v142_p9_thunks.py` | **`mov eax,[ecx+0x104];ret` thunk 0x4349A0 の .rdata 参照 = 0xA6FE04 を発見**、+0x150 getter thunk 0x42BB10 の Process 系 vtable 参照を発見 |"}
-値表: claims.tsv#8780-8845, targets.tsv
+値表: claims.tsv#8786-8851, targets.tsv
 
 # V142: §70.10 残 2 件の確定報告（s\*Description の ESM 置換 / FUN_00478780 の型）
 

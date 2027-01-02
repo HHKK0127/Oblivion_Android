@@ -183,7 +183,7 @@ claims:
   - {target: -, status: hypothesis, text: "4. extra ctor type byte **2/2**: `FUN_0042A5E0`→`0x3f`、`FUN_0042A840`→`0x41`。"}
   - {target: -, status: hypothesis, text: "5. GetDisabled cond `0x4F60E0` 逆アセンブル 51命令: `shr …,0xb`（flag bit11）と `call 0x4fa560`（集合判定）**両方確認**。"}
   - {target: -, status: hypothesis, text: "6. .text imm32 走査 **3/3 一致**: `0xB361AC`=249 / `0xB361CC`=6 / `0xB361D0`=2（b17 §2-3・§4-6 と一致）。"}
-値表: claims.tsv#8341-8515, targets.tsv
+値表: claims.tsv#8347-8521, targets.tsv
 
 # V139: b17 §4 第2テーブル残点束 7 件の裁定
 

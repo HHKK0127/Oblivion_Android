@@ -15,7 +15,7 @@ claims:
   - {target: -, status: hypothesis, text: "| `tools/adb.execurrent` | `b3f05000-ea69-47e2-b41c-3609e36adb69` | 2026-10-04T15:37:20Z | buildverification 記録内の破損パス。他ヒットは relcheck エントリ（`opencode-ledger-staleness-repair-20261029`）が誤記として言及しただけ |"}
   - {target: -, status: hypothesis, text: "| `docs/PHASE9_PLAN.md` | `0fc5cbf9-ae2f-4456-9dfe-57dc66834e24` | 2026-09-27T02:07:00Z | merge gate エントリ。統合・削除の事実は自記録済み（歴史として許容）。現行形での引用リスクに対し注記を追加 |"}
   - {target: -, status: hypothesis, text: "- 事前バックアップ: `.github/memory/session-memory.json.bak-20261031`（651,061 bytes、ロールバック未使用）。"}
-値表: claims.tsv#14360-14366, targets.tsv
+値表: claims.tsv#14366-14372, targets.tsv
 
 # V214 台帳参照訂正レポート（2026-10-31）
 
