@@ -30,7 +30,7 @@ claims:
   - {target: -, status: hypothesis, text: "sSpecialization cands: ['0xa5d55d', '0xa5e194']"}
   - {target: -, status: hypothesis, text: "abs32(0xA5E194) : [('.text', '0x9f0d56')]"}
   - {target: -, status: hypothesis, text: "- なし（依頼1の範囲は完全に確定）。v081 が定数を 0x4009D0 とした原因の特定は v093 残点4のまま（軽微・記録のみ）。"}
-値表: claims.tsv#49749-49768, targets.tsv
+値表: claims.tsv#49772-49791, targets.tsv
 
 # v958_sSpecialization_gmst_count.md — 依頼1: sSpecialization 登録経路 → GMST 377 vs 378（v093-bundle 2026-11-05）
 

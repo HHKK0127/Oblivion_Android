@@ -20,7 +20,7 @@ claims:
   - {target: -, status: hypothesis, text: "0x0006BD47 4 4 1"}
   - {target: -, status: hypothesis, text: "vanilla では寸法欠落 0・非数値 1（0x00088935 の `height=325\"`）なので、0 件が正常。"}
   - {target: -, status: hypothesis, text: "- scroll の 510 幅でも同じ検証をする（0x982EF は IMG 512x690）。"}
-値表: claims.tsv#45949-45960, targets.tsv
+値表: claims.tsv#45972-45983, targets.tsv
 
 # v903 — `pages=` 基準の分離（IMG を含む冊を旧基準から外す）
 

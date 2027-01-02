@@ -31364,7 +31364,7 @@ rust/vm_table.json	2147	0x505d50	hypothesis	v097-091	info
 rust/vm_table.json	2153	0xb0f8a8	unmatched	-	info
 rust/vm_table.json	2154	0x505d70	hypothesis	v097-092	info
 rust/vm_table.json	2160	0xb0f8d0	unmatched	-	info
-rust/vm_table.json	2161	0x50cd30	hypothesis	v414-010	info
+rust/vm_table.json	2161	0x50cd30	confirmed	v1051-005	info
 rust/vm_table.json	2167	0xb0f8f8	unmatched	-	info
 rust/vm_table.json	2168	0x50cfb0	unmatched	-	info
 rust/vm_table.json	2174	0xb0f920	unmatched	-	info

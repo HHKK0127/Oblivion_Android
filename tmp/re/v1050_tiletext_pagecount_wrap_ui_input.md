@@ -16,7 +16,7 @@ claims:
   - {target: 0x5cc280, status: confirmed, text: "RaceSexMenu クリックハンドラ 0x5CC200..0x5CDA23 の id=90 分岐は、クリック tile の 0xFAE(user0) を候補 19 件と順に比較し、等値で 0x5CCA77/0x5CCA09/0x5CC9C4/0x5CC97F、全不一致で 0x5CC816 の fallthrough へ分岐する。fallthrough は [esi+0x3c] の 0xFB3=1.0 を書き、クリック tile の 0xFAE/0xFAF を候補 0xB38F70 の値で更新して 0x5CD9C5 へ抜ける。`[確定(命令)]`"}
   - {target: 0x5c9650, status: confirmed, text: "0x5c9650 (ret 0x14、5 引数) の唯一の呼出は 0x5CCFCC。arg3 の名前を 0x5c3110 で tile 解決し、[esi+0x3c] の tile に 0xFB3=2.0 (0xA379B4=2.0f)、クリック tile [esi+4] に候補の 0xFA8(id)→0xFAE、0xFD0→0xFAF を SetFloat する。arg5 byte が非 0 なら 0x5c6af0(esi, tile, 0) を呼び、[esi+0x34] の tile に 0xFB7=-999999.0 (0xA6906C)→0.0 を書く。メニュー遷移そのものではなく選択適用ヘルパ。`[確定(命令)]`"}
   - {target: 0x580ba0, status: confirmed, text: "0x580BA0 (XInput/ゲームパッド入力、呼出元 0x58367A) のコマンド→trait は 1→0xFF1(xup)、2→0xFF2(xdown)、4→0xFF3(xleft)、3→0xFF4(xright)、9→0xFF7(xbuttona)、10→0xFF8(xbuttonb)、11→0xFF9(xbuttonx)、12→0xFFA(xbuttony)、13→0xFFB(xbuttonlt)、14→0xFFC(xbuttonrt)、15→0xFFD(xbuttonlb)、16→0xFFE(xbuttonrb)、5→0x1001(xbuttonstart)。名前は登録会 0x58A0A0 (0x58AE90..0x58AF24) の文字列で確定し、0xFFF/0x1000 は不使用。0xFFFFFFFE は menu tile 自身を xbuttona(9) として扱う (0x580E12..0x580E19)。`[確定(命令)]`"}
-値表: claims.tsv#5921-5928, targets.tsv
+値表: claims.tsv#5926-5933, targets.tsv
 
 # v1050 — #227 TileText 残点追加確定（v1049 後続）
 

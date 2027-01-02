@@ -33,7 +33,7 @@ claims:
   - {target: -, status: hypothesis, text: "- `book_background` の内容は左上 1150x854、表示矩形 1152x856 の外に alpha>0 は 0。"}
   - {target: -, status: hypothesis, text: "- 停止条件2（`book_background` の透明余白）: **発火**。外接矩形 1150x854@(1,0) は 1152x856 と一致しない。"}
   - {target: -, status: hypothesis, text: "- 紙の 1150x854 と 1152x856 の 2 px 差が「アーティストの 1 px 透明縁」か「別の矩形」かは未確定（画素は 1 px 縁が透明なことしか言わない）。"}
-値表: claims.tsv#45961-45985, targets.tsv
+値表: claims.tsv#45984-46008, targets.tsv
 
 # v905 — Book DDS 174 件を画素で測る（#273「ストレッチか UV クロップか」の前提）
 
