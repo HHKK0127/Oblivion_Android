@@ -2,6 +2,14 @@
 
 Rust host-tests baseline: **198 passed / 31 suites**（`cargo test --offline --workspace` from `rust/`。テストを足したらここを更新。194 → 197 は #186、197 → 198 は #236 の bhkMeshShape テスト）。
 
+## 2027-01-02 (71) — #004 uMax 証跡 README 修正（HUD 重なり・UTC 統一・式と画素の区別）
+
+- **裁定**: `#004 uMax` v1.0 証跡のレビュー指摘 P1–P4 を README/Manifest 修正で反映（再撮影なし）。① `hud:` 行の「ROI 外」が誤り（上エッジ ROI `x[70s,630s) y[66s,110s)` と HUD 箱 `x<320s`・`y<300s` が重なる）。`measure_umax.py` の `hud_guard` が重なりを差分 0 にして集計し、残る A/A max 10 < 閾値 20 で changed>20 に非寄与、と書き直し。② APK `built` と install ts / captured_at を単一時間軸 UTC+`Z` に統一（`built (mtime) 2027-01-01T13:11:31Z` / `13:12:32Z`、install `14:37:04Z` / `14:53:24Z`、保存コピー mtime でビルド時刻ではない旨を明記）。③ uMax/vMax は canon 式 `w_canvas/1024`・`h_canvas/1024` から算出し、画素差分は方向確認のみ（0.546875 を画素から測ったのではない）の 1 行を追加。④ `docs/evidence/004/README.md` から `../004_umax/README.md` へリンク追加、撮影後行を簡素化。両 `MANIFEST.tsv` の README 行 size/sha を更新。
+- **実装/反映**: `dc09ee5c` `docs(evidence): correct 004 uMax HUD overlap and UTC timestamps` を master へ push（`62020bcd..dc09ee5c`）。
+- **検証**: verifier APPROVE（blocking なし。nit の +0900 旧表記の括弧内残り削除・`main にあった既存 before APK の保存コピー` の語順修正を反映）。`check_evidence_env.py` OK（62 対象ファイル）、`test_check_evidence_env.py` ALL PASS、`content_guard.py` OK（6569 paths / 561 rows）、`precheck.py` OK。Real-data gates `53281098157` success、Android CI `53281098092` success。
+- **未確認**: 再撮影なし（証跡の数値・PNG・RAW_MANIFEST は不変）。実機 `G0011K0602760BPN` 待ち項目は継続。
+- **次**: 人裁定待ち・実機待ち項目の継続。
+
 ## 2027-01-02 (70) — v1.0 証跡ルール追補3・AVD 設定版管理と checker 強化
 
 - **裁定**: v1.0 証跡ルールの穴 8 点を反映。① `EMULATOR_RULES.md` §9 テンプレに `hud:` を追加し、既存 6 証跡 README ヘッダに `hud:` と `avd_config_version: 0` を追記。② `#229` 結果表に `gender_down`（09→10 Gender DOWN 中、before/after 全水準 0 px）を追加。③ rotation 正典=0（全 v1.0 証跡 rotation=0）を `AGENTS.md` と rules §1.6 に統一。④ SELinux context 不整合の既知失敗と `chcon -R u:object_r:app_data_file:s0 /data/data/com.example.oblivion/files` 復旧手順を rules §1.2 に追加。⑤ `avd_config.ini` に `config_version=1`、旧版を `avd_config_v0.ini`（sha `bc28ff78…`）、履歴を `avd_config_history.tsv` に記録し、変更時は版を上げ旧版を残す。新 sha `3e222f35…`。⑥ `launch_args` 既定に `-no-snapshot-load -no-snapshot-save` を含め通常 run `avd_launch_mismatch: no`、逸脱時のみ yes。⑦ Gender 行未対応は tsumugi `t#368`（pressed marker 非描画）・`t#369`（hidden release で `pressedAtMs` 未消去）へ起票し `#230` README に 1 行追記。⑧ `#004` uMax は `docs/evidence/004_umax/`・master `804a9885` で再計測済みを確認し再実測せず（tsumugi `t#4` に注記）。

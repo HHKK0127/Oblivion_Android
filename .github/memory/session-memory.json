@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2027-01-02T07:27:53Z",
+  "lastUpdated": "2027-01-02T10:08:33Z",
   "entries": [
     {
       "timestamp": "2026-10-19T15:00:00Z",
@@ -17903,15 +17903,32 @@
         "rotation"
       ],
       "content": "2027-01-02 v1.0 証跡ルール追補3を master 305acfae へ land（branch rules-evidence-hardening、verifier APPROVE）。EMULATOR_RULES §9 に hud 追加、既存 6 証跡 README に hud と avd_config_version:0 を追記し MANIFEST の README size/sha 更新。#229 結果表に gender_down（全水準 0 px）、#230 に Gender 未対応（t#368/t#369）。rotation 正典=0 を AGENTS と rules §1.6 に統一。SELinux 不整合は chcon -R u:object_r:app_data_file:s0 /data/data/com.example.oblivion/files で復旧（restorecon 不可）。avd_config は config_version=1（sha 3e222f35…）・旧版 avd_config_v0.ini（sha bc28ff78…）・history.tsv で版管理、launch_args に -no-snapshot-load -no-snapshot-save、通常 run は avd_launch_mismatch:no。check_evidence_env.py は history の版/path/sha・現行 config_version・README の版+sha 組・hud を検査、test に陰性対照 5 種追加。CI: branch 53262111482 は WIP limit active>10 のみ failure、master CI 53264733839 success / Real-data 53264733804 success。罠: check_wip_limit.py はローカルで refs/heads と refs/remotes/origin を二重計上するためローカル件数は CI より多く出る（CI fresh clone は remote のみ）。"
+    },
+    {
+      "id": "opencode-004-umax-evidence-readme-fix-20270102",
+      "timestamp": "2027-01-02T10:08:33Z",
+      "priority": "medium",
+      "category": "decision",
+      "tags": [
+        "004",
+        "umax",
+        "evidence",
+        "v1.0",
+        "hud",
+        "utc",
+        "emulator-rules",
+        "manifest"
+      ],
+      "content": "2027-01-02 #004 uMax v1.0 証跡のレビュー指摘 P1-P4 を README/Manifest 修正で反映し master dc09ee5c へ push（再撮影なし、branch 004-umax-evidence-fix、verifier APPROVE）。① hud: 行の『ROI 外』は誤り: 上エッジ ROI x[70s,630s) y[66s,110s) と HUD 箱 x<320s・y<300s が重なる。measure_umax.py の hud_guard が重なりを差分 0 にし、残る A/A max 10 < 閾値 20 で changed>20 に非寄与、と書き直した。② APK built と install ts / captured_at を単一時間軸 UTC+Z に統一（built (mtime) 2027-01-01T13:11:31Z / 13:12:32Z、install 14:37:04Z / 14:53:24Z、保存コピー mtime でビルド時刻ではない旨明記）。③ uMax/vMax は canon 式 w_canvas/1024・h_canvas/1024 から算出、画素差分は方向確認のみ（0.546875 を画素から測ったのではない）と 1 行追加。④ docs/evidence/004/README.md から ../004_umax/README.md へリンク追加、撮影後行を簡素化。両 MANIFEST.tsv の README 行 size/sha を更新。検証: check_evidence_env.py OK(62)・test_check_evidence_env.py ALL PASS・content_guard.py OK(6569/561)・precheck.py OK。CI: Real-data gates 53281098157 success / Android CI 53281098092 success。"
     }
   ],
   "metadata": {
-    "totalEntries": 1203,
+    "totalEntries": 1204,
     "compressedCount": 123,
     "sessionCount": 44,
-    "lastUpdated": "2027-01-02T07:27:53Z",
-    "entry_count": 1203,
-    "last_updated": "2027-01-02T07:27:53Z"
+    "lastUpdated": "2027-01-02T10:08:33Z",
+    "entry_count": 1204,
+    "last_updated": "2027-01-02T10:08:33Z"
   },
-  "last_updated": "2027-01-02T07:27:53Z"
+  "last_updated": "2027-01-02T10:08:33Z"
 }
