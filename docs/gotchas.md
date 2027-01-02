@@ -387,3 +387,10 @@ AGENTS.md の Learnings（振る舞い）とは別。ここは**ドメイン知�
 - **原因**: 作業ツリーのファイルが LF でも、`edit` が CRLF で書き戻すことがある（2026-12-23 実測: `docs/gotchas.md` が 0→382 CRLF）。
 - **正しい手順**: `python3 -c "p='docs/gotchas.md'; d=open(p,'rb').read().replace(b'\r\n',b'\n'); open(p,'wb').write(d)"` で LF に戻してから `git diff --stat` を確認する。全行差分なら CRLF 化を疑う。
 - **確認方法**: `python3 -c "d=open('docs/gotchas.md','rb').read(); print(d.count(b'\r\n'))"` が 0。
+
+## 28. tsumugi `complete_task` の plan_token は引数込みでハッシュされる
+
+- **症状**: `complete_task <id> --expected-version <v> --dry-run` で得た `plan_token` を、`--reason` 付きの apply に渡すと `PLAN_TOKEN_MISMATCH`（0.2.14 は「state changed since the dry run」、0.3.0 は「state or arguments changed since the dry-run」）。
+- **原因**: `plan_token` は state だけでなく引数全体をハッシュしている。dry-run と apply で `--reason` / `--commit` の有無が違うと不一致になる（バグではなく仕様）。
+- **正しい手順**: dry-run と apply に同一の引数（`--expected-version` / `--reason` / `--commit` を含む）を渡す。または `--plan-token` を付けず `--expected-version` だけで実行する。`add_note` も同様に dry-run の token と同じ本文を渡す。
+- **確認方法**: 同一引数で `complete_task ... --dry-run --json` → `complete_task ... --plan-token <token> --json` が成功し、version と status が進む（例: #26 dry-run/apply 同一引数で done v8）。

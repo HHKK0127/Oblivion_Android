@@ -118,6 +118,7 @@ ByroRedux の `docs/smoke-tests/<gate>.sh` に相当。**既定経路が成立�
 - 項目ごとの RE 目視ではなく、**画像差分**をゲートにする（スケールするのはこちら）。
 - **暫定（V688 → 解決 2026-11-24）**: エミュレータの PNG ゴールデンは **V688a park**（hosted runner に hypervisor 無し＝ubuntu は KVM 無し / macOS arm64 は HVF 無し / TCG は adb に登録されず）のため未採取のまま。代替として **host smoke（`smoke-host` ジョブ・A 案）** を追加し、その golden `docs/evidence/golden/newgame-no-esm.json` を CI linux-gnu で採取して blocking 化した（`compare_golden.py` に JSON 完全一致モードを追加）。エミュレータの `smoke` ジョブは self-hosted runner（KVM/HVF あり）が用意できるまで `continue-on-error: true` ＋ `if: github.event_name != 'push'` で残す。`--require` は**外さない**。
 - **実機での確認**（#178 の修正・既定 `Panel` の表示/タップ）は `docs/smoke-tests/manual-device.md` の**手動チェックリスト**で行う（emulator が hosted runner で動かないため唯一の実機経路。リリース前に必須）。
+- **Default path smoke (headless emulator) の warn-only 運用（#362・self-hosted runner 導入まで）**: 本ジョブは hosted runner に hypervisor が無いため通常は起動せず、`continue-on-error: true` の warn-only（PR では `mergeStateStatus=UNSTABLE` になり得るが、blocking 7 チェックのうち本ジョブ以外が SUCCESS なら merge 可）。run 全体の conclusion が `success` でも本ジョブだけ `failure` になることがある（master `fe9fa8cd` / PR #9 で再現）。#362 は self-hosted runner が入るまで close せず open のまま維持する。
 
 ---
 
